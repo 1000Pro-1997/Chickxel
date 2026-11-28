@@ -6,7 +6,7 @@ namespace Chickxel.App;
 
 /// <summary>
 /// Chickxel 정보: 왼쪽 = 이름·버전·한 줄 설명, 저장소·릴리스·Discord(제보·아이디어)·문제 신고·홈페이지 링크, 라이선스, 오픈 소스 고지, AI CLI(Claude·Codex) 안내, 설정 파일 위치.
-/// 오른쪽 = 후원 묶음: 감사 글, 커피 단추, 커피를 사 주고 공개를 고른 사람 목록(서버 <c>GET /api/supporters</c> — 창을 열 때마다 새로 받고, 받지 못하면 마지막에 받은 목록).
+/// 오른쪽 = 후원 묶음: 감사 글, 칙셀 마을 가기 단추(후원은 마을에서), 커피를 사 주고 공개를 고른 사람 목록(서버 <c>GET /api/supporters</c> — 창을 열 때마다 새로 받고, 받지 못하면 마지막에 받은 목록).
 /// </summary>
 public sealed class AboutDialog : DialogBase
 {
@@ -57,13 +57,10 @@ public sealed class AboutDialog : DialogBase
         settings.Margin = new Thickness(3, 10, 3, 3);
         left.Children.Add(settings.HelpAt("files-settings", anchor: "The settings folder"));
 
-        // 오른쪽: 후원 묶음(감사 글 · 커피 단추 · 공개를 고른 후원자 · 병아리 마을 가기)
-        var coffee = Ui.CoffeeButton(UiStrings.About_BuyCoffee, (_, _) => Updater.OpenUrl(this, AppInfo.SupportUrl)).Tip(AppInfo.SupportUrl);
-        var village = Ui.Button(VectorIcon.House, UiStrings.About_Village, (_, _) => Updater.OpenUrl(this, AppInfo.VillageUrl)).Tip(AppInfo.VillageUrl);
+        // 오른쪽: 후원 묶음(감사 글 · 칙셀 마을 가기 · 공개를 고른 후원자)
+        var village = Ui.VillageButton(this);
         village.HorizontalAlignment = HorizontalAlignment.Stretch;
         village.HorizontalContentAlignment = HorizontalAlignment.Center;
-        coffee.HorizontalAlignment = HorizontalAlignment.Stretch;
-        coffee.HorizontalContentAlignment = HorizontalAlignment.Center;
         _supportersNote = new TextBlock { Foreground = AppTheme.DimTextBrush, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(3, 2, 3, 2) };
         var support = new StackPanel
         {
@@ -72,11 +69,10 @@ public sealed class AboutDialog : DialogBase
             Children =
             {
                 new TextBlock { Text = UiStrings.About_SupportThanks, Foreground = AppTheme.TextBrush, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(3, 2, 3, 2) },
-                coffee.HelpAt(page, anchor: "Supporting development"),
+                village.HelpAt(page, anchor: "Supporting development"),
                 Ui.Label(UiStrings.About_SupportersTitle, bold: true),
                 new ScrollViewer { Content = _supporters, MaxHeight = 360, HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled },
                 _supportersNote,
-                village,
             },
         };
         var columns = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 16 };

@@ -23,6 +23,7 @@ lang-select.2,"<span class=""highlight"">픽셀 아트 편집기.</span>","<span
 lang-select.3,"프레임·레이어·부위·스킨을 그리고, 저장하면 PNG 스프라이트 시트와 Unity <code>.meta</code>가 함께 만들어집니다.","Draw frames, layers, parts and skins — every save writes a PNG sprite sheet and Unity <code>.meta</code> alongside."
 lang-select.4,다운로드,Download
 hero.guide,사용 가이드,Guide
+hero.github,GitHub에 별 주기,Star on GitHub
 hero.support,후원하기,Support
 lang-select.5,"바로 받기: <a href=""download.html?os=windows"">Windows</a> · <a href=""download.html?os=mac-arm64"">macOS (Apple Silicon)</a> · <a href=""download.html?os=mac-x64"">macOS (Intel)</a> · <a href=""download.html?os=linux-x64"">Linux (x64)</a> · <a href=""download.html?os=linux-arm64"">Linux (ARM64)</a>","Direct download: <a href=""download.html?os=windows"">Windows</a> · <a href=""download.html?os=mac-arm64"">macOS (Apple Silicon)</a> · <a href=""download.html?os=mac-x64"">macOS (Intel)</a> · <a href=""download.html?os=linux-x64"">Linux (x64)</a> · <a href=""download.html?os=linux-arm64"">Linux (ARM64)</a>"
 lang-select.6,"<span class=""fact"">무료</span><span class=""fact"">소스 공개</span><span class=""fact"">Windows 10/11</span><span class=""fact"">macOS 12+</span><span class=""fact"">Linux</span><span class=""fact"">설치할 것 없음</span>","<span class=""fact"">Free</span><span class=""fact"">Source available</span><span class=""fact"">Windows 10/11</span><span class=""fact"">macOS 12+</span><span class=""fact"">Linux</span><span class=""fact"">Nothing to install</span>"

@@ -326,7 +326,7 @@ internal static class StartShots
                 ShotKit.FindText(w, UiStrings.About_Discord, ancestorControl: true),
                 ShotKit.FindText(w, UiStrings.S_AboutDialog_AboutDialog_9A9BD8295A, ancestorControl: true),
                 versionRect,
-                ShotKit.FindText(w, UiStrings.About_BuyCoffee, ancestorControl: true),
+                ShotKit.FindText(w, UiStrings.About_Village, ancestorControl: true),
             ]);
         });
     }

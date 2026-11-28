@@ -24,8 +24,6 @@ public static class AppInfo
     public const string ThirdPartyNoticesUrl = AppUpdate.RepoUrl + "/blob/main/THIRD-PARTY-NOTICES.md";
     /// <summary>버그 제보·불편한 점·아이디어를 받는 Discord 서버의 공개 초대 링크.</summary>
     public const string DiscordUrl = "https://discord.gg/Avw7aUVxqr";
-    /// <summary>Chickxel 개발 후원 페이지.</summary>
-    public const string SupportUrl = "https://buymeacoffee.com/chickxel";
     /// <summary>홈페이지(한국어 쪽; 영어 쪽은 뒤에 "en/"). 같은 사이트가 커뮤니티 서비스(갤러리·에셋·로그인)와 온라인 에셋 목록도 낸다.</summary>
     public const string WebsiteUrl = "https://chickxel.com/";
     /// <summary>홈페이지의 에셋 상점(패키지 목록) 쪽.</summary>
@@ -33,7 +31,7 @@ public static class AppInfo
 
     /// <summary>지금 UI 언어의 홈페이지 주소(한국어가 아니면 영어 쪽).</summary>
     public static string LocalizedWebsiteUrl => UiLanguage.Current == UiLanguage.Korean ? WebsiteUrl : WebsiteUrl + "en/";
-    /// <summary>홈페이지의 병아리 마을(커피를 사 준 사람마다 병아리 한 마리가 사는 픽셀 마을), 지금 UI 언어 쪽.</summary>
+    /// <summary>홈페이지의 칙셀 마을(커피를 사 준 사람마다 병아리 한 마리가 사는 픽셀 마을 — 후원도 거기서), 지금 UI 언어 쪽.</summary>
     public static string VillageUrl => LocalizedWebsiteUrl + "village";
 
     /// <summary>

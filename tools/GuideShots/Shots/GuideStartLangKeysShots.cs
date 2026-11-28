@@ -75,7 +75,7 @@ internal static class GuideStartLangKeysShots
             side,
             page,
             ShotKit.FindText(w, UiStrings.Help_OpenWebsite, ancestorControl: true),
-            ShotKit.FindText(w, UiStrings.Help_Support, ancestorControl: true),
+            ShotKit.FindText(w, UiStrings.About_Village, ancestorControl: true),
         ]);
         w.Close();
     }

@@ -198,16 +198,16 @@ public static class Ui
         return b.Tip(AppInfo.DiscordUrl);
     }
 
-    /// <summary>후원(커피 보내기) 단추: 커피 아이콘, 눈에 띄는 커피 노랑 바탕 + 어두운 글자·아이콘(마우스를 올려도 색 유지).</summary>
-    public static Button CoffeeButton(string text, EventHandler<RoutedEventArgs> onClick)
+    /// <summary>칙셀 마을 가기 단추(후원 자리): 집 아이콘, 눈에 띄는 노랑 바탕 + 어두운 글자·아이콘(마우스를 올려도 색 유지), 누르면 홈페이지의 칙셀 마을.</summary>
+    public static Button VillageButton(Window owner)
     {
         var ink = AppTheme.Brush(Color.FromRgb(0x23, 0x1A, 0x0E));
-        var b = Button(VectorIcon.Coffee, text, onClick);
+        var b = Button(VectorIcon.House, UiStrings.About_Village, (_, _) => Updater.OpenUrl(owner, AppInfo.VillageUrl));
         b.Background = AppTheme.Brush(Color.FromRgb(0xFF, 0xD2, 0x3F));
         b.Foreground = ink;
         if (b.Content is StackPanel { Children: [IconView view, ..] }) view.Foreground = ink;
         KeepFillOnHover(b);
-        return b;
+        return b.Tip(AppInfo.VillageUrl);
     }
 
     /// <summary>아이콘만 있는 단추(뜻은 풍선 <paramref name="tip"/>으로).</summary>

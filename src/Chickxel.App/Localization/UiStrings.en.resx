@@ -2291,7 +2291,6 @@ Unconfirmed changes made in this window are discarded and the window closes. If 
   <data name="Help_ClearSearch" xml:space="preserve"><value>Clear search</value></data>
   <data name="Help_NoResults" xml:space="preserve"><value>No results</value></data>
   <data name="Help_OpenWebsite" xml:space="preserve"><value>Open on website</value></data>
-  <data name="Help_Support" xml:space="preserve"><value>Send a coffee</value></data>
   <data name="Help_WatchVideo" xml:space="preserve"><value>Watch the video on the website</value></data>
   <data name="Help_WatchLarger" xml:space="preserve"><value>Watch larger on the website</value></data>
   <data name="Help_Previous" xml:space="preserve"><value>Previous</value></data>
@@ -2458,11 +2457,10 @@ Press the question mark button at the top right to see what the AI can do, with 
   <data name="Refs_Tool_ReadOnly" xml:space="preserve"><value>"{id}" is built in and can't be changed.</value></data>
   <data name="About_Discord" xml:space="preserve"><value>Discord (bugs and ideas)</value></data>
   <data name="About_Website" xml:space="preserve"><value>Website</value></data>
-  <data name="About_BuyCoffee" xml:space="preserve"><value>Buy the developer a coffee</value></data>
   <data name="About_SupportGroup" xml:space="preserve"><value>Support</value></data>
   <data name="About_SupportThanks" xml:space="preserve"><value>Heartfelt thanks to everyone who bought a coffee. You keep Chickxel going.</value></data>
   <data name="About_SupportersTitle" xml:space="preserve"><value>Coffee supporters</value></data>
-  <data name="About_Village" xml:space="preserve"><value>Visit Chick Village</value></data>
+  <data name="About_Village" xml:space="preserve"><value>Visit Chickxel Village</value></data>
   <data name="About_SupportersLoading" xml:space="preserve"><value>Loading the list…</value></data>
   <data name="About_SupportersEmpty" xml:space="preserve"><value>Waiting for the first coffee. Leave your name when you buy one (and don't make the message private) and it shows up here.</value></data>
   <data name="About_SupportersOffline" xml:space="preserve"><value>Couldn't get the supporter list (check your internet connection).</value></data>

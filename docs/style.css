@@ -166,8 +166,10 @@ pre code { background: none; border: 0; padding: 0; }
 }
 .btn.support { background: #ff813f; border-color: #ff813f; color: #fff; }
 .btn.support:hover { background: #e96f2f; border-color: #e96f2f; }
-.btn.instagram, .btn.x, .btn.youtube { color: #fff; }
-.btn.instagram .icon, .btn.x .icon, .btn.youtube .icon { fill: currentColor; stroke: none; }
+.btn.instagram, .btn.x, .btn.youtube, .btn.github { color: #fff; }
+.btn.instagram .icon, .btn.x .icon, .btn.youtube .icon, .btn.github .icon { fill: currentColor; stroke: none; }
+.btn.github { background: #24292f; border-color: var(--line); }
+.btn.github:hover { background: #32383f; }
 .btn.instagram, .btn.instagram:hover { background: linear-gradient(45deg, #f09433, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888); border-color: transparent; }
 .btn.instagram:hover { filter: brightness(1.1); }
 .btn.x { background: #000; border-color: var(--line); }
