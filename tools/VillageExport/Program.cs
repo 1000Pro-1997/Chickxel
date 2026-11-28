@@ -187,7 +187,16 @@ for (int y = 0; y < rows; y++)
 int[] Spot(Point at, int face, int dy = 0) { var (cx, cy) = Center(at); return [cx, cy + dy, face]; }
 bool Named(TileCell cell, params string[] words) => TileName(cell) is var n && words.Any(n.Contains);
 var chairs = data.Map.Floor(things).Where(kv => Named(kv.Value, "chair", "의자")).Select(kv => Spot(kv.Key, 0, 3)).ToList();
-var beds = data.Map.Floor(things).Where(kv => Named(kv.Value, "bed", "침대")).Select(kv => Spot(kv.Key, 0, 1)).ToList();
+// 침대: 누울 자리 + 침대 그림(세운 것 번호)과 이불이 시작하는 줄(그림 위에서, 빨간 이불색이 반 넘는 첫 줄 — 나무색은 초록이 파랑보다 훨씬 높아 빠짐)
+// — 누우면 그 줄 아래를 병아리 위에 다시 그려 덮는다
+var beds = data.Map.Floor(things).Where(kv => Named(kv.Value, "bed", "침대")).Select(kv =>
+{
+    int draw = sortedOwners.FindIndex(o => o.Floor == things && o.At == kv.Key);
+    var image = draw >= 0 && sortedDraws[draw][0] >= 0 ? atlas[sortedDraws[draw][0]] : null;
+    int blanket = image is null ? -1 : Enumerable.Range(0, image.Height).FirstOrDefault(y =>
+        Enumerable.Range(0, image.Width).Count(x => image[x, y] is var p && p.A != 0 && p.R > p.G + 80 && Math.Abs(p.G - p.B) < 30) * 2 > image.Width, -1);
+    return Spot(kv.Key, 0, 1).Concat(new[] { draw, blanket }).ToArray();
+}).ToList();
 var chests = data.Map.Floor(things).Where(kv => Named(kv.Value, "chest", "상자", "crate")).Select(kv => Spot(kv.Key, 2)).ToList();
 var flowers = data.Map.Floor(decor).Concat(data.Map.Floor(things))
     .Where(kv => TileName(kv.Value) is var n && (n.Contains("flower") || n.Contains("꽃") || n.Contains("sunflower")))

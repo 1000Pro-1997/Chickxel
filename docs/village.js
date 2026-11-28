@@ -400,8 +400,13 @@
       ctx.fillRect(x - 4, y, 8, 1);
     }
     var pose = c.path ? 1 + Math.floor(c.walked / 2) % 4 : (t + (c.me ? 0 : hash(c.x | 0, 3) * 3000)) % 3400 < 120 || lying ? 5 : 0;
-    var sy = y - CH - hop - (sitting ? 3 : 0);
+    var sy = y - CH - hop - (sitting ? 3 : 0) - (lying ? 4 : 0); // 누우면 얼굴이 베개 위(이불 위)로 오게
     ctx.drawImage(atlas, sheet[0] + pose * CW, sheet[1] + c.face * CH, CW, CH, x - CW / 2, sy, CW, CH);
+    // 침대에 누우면 이불(침대 그림의 이불 줄 아래)을 병아리 위에 덮는다
+    if (lying && c.seat[3] >= 0 && c.seat[4] >= 0) {
+      var bed = standing[c.seat[3]], br = sprites[spriteAt(bed.id, 0)], row = c.seat[4];
+      ctx.drawImage(atlas, br[0], br[1] + row, br[2], br[3] - row, bed.x, bed.y + row, br[2], br[3] - row);
+    }
     // 들고 있는 것: 머리 위
     if (c.carry) drawItem(ctx, c.carry, x, sy - 2, t);
     var a = c.act;
