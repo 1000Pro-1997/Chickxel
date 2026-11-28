@@ -85,6 +85,16 @@ pre code { background: none; border: 0; padding: 0; }
 .world-names { position: fixed; left: 0; right: 0; top: var(--top); bottom: 0; pointer-events: none; overflow: hidden; }
 .village-name { position: absolute; left: 0; top: 0; padding: 1px 8px; border-radius: 999px; background: rgba(27, 43, 38, .82); border: 1px solid rgba(255, 255, 255, .18); color: #fff; font-size: 12px; font-weight: 700; line-height: 1.5; white-space: nowrap; will-change: transform; }
 .village-name.active { background: #ffcc33; border-color: #ffcc33; color: #3b2a06; }
+.village-name.me { background: #ffcc33; border-color: #3b2a06; color: #3b2a06; }
+/* 내 병아리: 머리 위 할 수 있는 것 단추 · 알림 · 들고 있는 것과 상자 */
+.play-actions { position: fixed; left: 0; top: var(--top); z-index: 3; display: flex; gap: 6px; pointer-events: none; will-change: transform; }
+.play-actions[hidden] { display: none; }
+.play-actions button { pointer-events: auto; padding: 6px 12px; border: 2px solid #3b2a06; border-radius: 999px; background: #ffcc33; color: #3b2a06; font: inherit; font-size: 13px; font-weight: 800; white-space: nowrap; cursor: pointer; box-shadow: 0 3px 0 #b8860b; }
+.play-actions button:hover { background: #ffd95c; }
+.play-toast { position: fixed; left: 50%; bottom: 24px; z-index: 3; margin: 0; padding: 8px 16px; transform: translateX(-50%); border: 1px solid var(--line); border-radius: 999px; background: rgba(21, 22, 27, .92); color: #fff; font-size: 14px; font-weight: 700; white-space: nowrap; }
+.play-bag { position: fixed; left: 50%; top: calc(var(--top) + 12px); z-index: 2; padding: 6px 14px; transform: translateX(-50%); border: 1px solid var(--line); border-radius: 999px; background: rgba(21, 22, 27, .88); color: var(--ink); font: inherit; font-size: 13px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.play-bag[hidden], .play-toast[hidden] { display: none; }
+.village-card .play-hint { color: var(--ink); }
 .village-card, .village-residents, .village-zoom { position: fixed; z-index: 2; background: rgba(21, 22, 27, .88); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 12px 32px rgba(0, 0, 0, .35); backdrop-filter: blur(6px); }
 .village-card { left: 16px; top: calc(var(--top) + 16px); width: 300px; padding: 14px 16px 16px; }
 .village-card h1 { margin: 0 0 6px; font-size: 19px; color: var(--ink-deep); }
@@ -142,6 +152,8 @@ pre code { background: none; border: 0; padding: 0; }
   .village-card .btn { width: auto; padding: 7px 10px; }
   .village-card .village-own { margin: 4px 0 0; }
   .village-residents { top: auto; bottom: 16px; right: 70px; left: 16px; width: auto; max-height: 30vh; }
+  .play-bag { top: auto; bottom: 76px; }
+  .play-toast { bottom: 124px; }
 }
 
 /* 단추 */

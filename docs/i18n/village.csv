@@ -72,3 +72,27 @@ crop.wheat,밀,Wheat
 crop.tomato,토마토,Tomato
 crop.pumpkin,호박,Pumpkin
 crop.sunflower,해바라기,Sunflower
+play.hint,"아무 곳이나 누르면 내 병아리가 그리로 가서 근처에서 놀아요. 가까이 있는 것은 위에 뜨는 단추로 할 수 있어요(키보드: 방향키·WASD로 걷고 스페이스로 행동).","Tap anywhere and your chick walks there and plays with what's nearby. Things close by show a button above it (keyboard: arrow keys or WASD to walk, Space to act)."
+play.me,나,Me
+play.fish,낚시하기,Fish
+play.net,나비 잡기,Catch a butterfly
+play.plant,심기,Plant
+play.water,물 주기,Water
+play.harvest,수확하기,Harvest
+play.store,상자에 넣기,Put in the chest
+play.open,상자 보기,Open the chest
+play.sit,앉기,Sit
+play.sleep,눕기,Lie down
+play.up,일어나기,Get up
+play.hop,뛰어놀기,Play
+play.caught,잡았다: {item},Caught: {item}
+play.missed,놓쳤다…,It got away…
+play.harvested,수확: {item},Harvested: {item}
+play.stored,상자에 넣음: {item},Put in the chest: {item}
+play.chest,상자,Chest
+play.chestEmpty,상자가 비어 있어요.,The chest is empty.
+play.carrying,들고 있는 것,Carrying
+fish.carp,붕어,Crucian carp
+fish.goldfish,금붕어,Goldfish
+fish.sweetfish,은어,Sweetfish
+item.butterfly,나비,Butterfly

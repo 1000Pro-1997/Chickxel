@@ -50,6 +50,7 @@
 <section class="village-card">
 <h1>{{village.title}}</h1>
 <p>{{village.thanks}}</p>
+<p class="play-hint">{{play.hint}}</p>
 <p id="village-art-error" role="status" hidden>{{village.artError}}</p>
 <a class="btn support" href="https://buymeacoffee.com/chickxel" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg>{{village.buy}}</a>
 <button class="btn village-own" type="button" id="my-chick-open">{{chick.title}}</button>
@@ -74,6 +75,15 @@
 <button type="button" id="zoom-fit" title="{{village.zoomFit}}" aria-label="{{village.zoomFit}}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></button>
 <button type="button" id="zoom-full" title="{{village.fullscreen}}" aria-label="{{village.fullscreen}}" aria-pressed="false"><svg class="icon full-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg><svg class="icon full-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg></button>
 </div>
+<div class="play-actions" id="play-actions" aria-live="polite"></div>
+<p class="play-toast" id="play-toast" role="status" aria-live="polite" hidden></p>
+<button type="button" class="play-bag" id="play-bag" hidden><span id="play-bag-text"></span></button>
+<div id="play-text" hidden data-me="{{play.me}}" data-fish="{{play.fish}}" data-net="{{play.net}}" data-plant="{{play.plant}}" data-water="{{play.water}}"
+  data-harvest="{{play.harvest}}" data-store="{{play.store}}" data-open="{{play.open}}" data-sit="{{play.sit}}" data-sleep="{{play.sleep}}" data-up="{{play.up}}" data-hop="{{play.hop}}"
+  data-caught="{{play.caught}}" data-missed="{{play.missed}}" data-harvested="{{play.harvested}}" data-stored="{{play.stored}}" data-chest="{{play.chest}}"
+  data-chest-empty="{{play.chestEmpty}}" data-carrying="{{play.carrying}}" data-carp="{{fish.carp}}" data-goldfish="{{fish.goldfish}}" data-sweetfish="{{fish.sweetfish}}"
+  data-butterfly="{{item.butterfly}}" data-carrot="{{crop.carrot}}" data-cabbage="{{crop.cabbage}}" data-wheat="{{crop.wheat}}" data-tomato="{{crop.tomato}}"
+  data-pumpkin="{{crop.pumpkin}}" data-sunflower="{{crop.sunflower}}"></div>
 </div>
 <dialog class="my-chick" id="my-chick" aria-labelledby="my-chick-title">
 <h2 id="my-chick-title">{{chick.title}}</h2>
@@ -120,7 +130,7 @@
 <button class="btn" type="button" id="my-chick-close">{{chick.close}}</button>
 </dialog>
 <script src="{{root}}nav.js?v=20261128c"></script>
-<script src="{{root}}village.js?v=20261129i" data-tiles="{{root}}assets/village/tiles.png?v=auto" data-tilemap="{{root}}assets/village/tilemap.json?v=auto" data-atlas="{{root}}assets/village/objects.png?v=auto" data-scene="{{root}}assets/village/scene.json?v=auto"></script>
+<script src="{{root}}village.js?v=20261129q" data-world="{{root}}assets/village/world.json?v=auto" data-atlas="{{root}}assets/village/world.png?v=auto"></script>
 <script src="{{root}}village-chick.js?v=20261129b"></script>
 </body>
 </html>

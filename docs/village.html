@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="en" href="https://chickxel.com/en/village">
 <link rel="icon" href="assets/icon-256.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=9c63565612">
+<link rel="stylesheet" href="style.css?v=b8dbdab793">
 <script src="/static/analytics.js" defer></script>
 </head>
 <body class="village-page">
@@ -50,6 +50,7 @@
 <section class="village-card">
 <h1>칙셀 마을</h1>
 <p>Chickxel을 후원해 주신 분들께 감사드립니다. 병아리들이 평화롭게 살 공간을 마련했습니다. 마을은 앞으로도 계속 업데이트될 예정입니다.</p>
+<p class="play-hint">아무 곳이나 누르면 내 병아리가 그리로 가서 근처에서 놀아요. 가까이 있는 것은 위에 뜨는 단추로 할 수 있어요(키보드: 방향키·WASD로 걷고 스페이스로 행동).</p>
 <p id="village-art-error" role="status" hidden>마을 그림을 불러오지 못했어요.</p>
 <a class="btn support" href="https://buymeacoffee.com/chickxel" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg>커피 사 주고 마을에 살기</a>
 <button class="btn village-own" type="button" id="my-chick-open">내 병아리</button>
@@ -74,6 +75,15 @@
 <button type="button" id="zoom-fit" title="마을 전체 보기" aria-label="마을 전체 보기"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></button>
 <button type="button" id="zoom-full" title="전체 화면" aria-label="전체 화면" aria-pressed="false"><svg class="icon full-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg><svg class="icon full-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg></button>
 </div>
+<div class="play-actions" id="play-actions" aria-live="polite"></div>
+<p class="play-toast" id="play-toast" role="status" aria-live="polite" hidden></p>
+<button type="button" class="play-bag" id="play-bag" hidden><span id="play-bag-text"></span></button>
+<div id="play-text" hidden data-me="나" data-fish="낚시하기" data-net="나비 잡기" data-plant="심기" data-water="물 주기"
+  data-harvest="수확하기" data-store="상자에 넣기" data-open="상자 보기" data-sit="앉기" data-sleep="눕기" data-up="일어나기" data-hop="뛰어놀기"
+  data-caught="잡았다: {item}" data-missed="놓쳤다…" data-harvested="수확: {item}" data-stored="상자에 넣음: {item}" data-chest="상자"
+  data-chest-empty="상자가 비어 있어요." data-carrying="들고 있는 것" data-carp="붕어" data-goldfish="금붕어" data-sweetfish="은어"
+  data-butterfly="나비" data-carrot="당근" data-cabbage="양배추" data-wheat="밀" data-tomato="토마토"
+  data-pumpkin="호박" data-sunflower="해바라기"></div>
 </div>
 <dialog class="my-chick" id="my-chick" aria-labelledby="my-chick-title">
 <h2 id="my-chick-title">내 병아리</h2>
@@ -120,7 +130,7 @@
 <button class="btn" type="button" id="my-chick-close">닫기</button>
 </dialog>
 <script src="nav.js?v=20261128c"></script>
-<script src="village.js?v=20261129i" data-tiles="assets/village/tiles.png?v=625e29b5be" data-tilemap="assets/village/tilemap.json?v=e74e93a17f" data-atlas="assets/village/objects.png?v=4fabe2a3fd" data-scene="assets/village/scene.json?v=a62927a52e"></script>
+<script src="village.js?v=20261129q" data-world="assets/village/world.json?v=auto" data-atlas="assets/village/world.png?v=auto"></script>
 <script src="village-chick.js?v=20261129b"></script>
 </body>
 </html>
