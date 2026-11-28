@@ -373,6 +373,7 @@
 
   function update(c, now, dt) {
     if (c.release && now > c.release) { c.carry = null; c.release = 0; }
+    c.stepping = false;
     if (c.me && keysMove(c, dt)) return;
     if (c.act) {
       if (now >= c.act.end) finishAct(c, now);
@@ -399,7 +400,7 @@
       ctx.fillRect(x - 5, y - 1, 10, 2);
       ctx.fillRect(x - 4, y, 8, 1);
     }
-    var pose = c.path ? 1 + Math.floor(c.walked / 2) % 4 : (t + (c.me ? 0 : hash(c.x | 0, 3) * 3000)) % 3400 < 120 || lying ? 5 : 0;
+    var pose = c.path || c.stepping ? 1 + Math.floor(c.walked / 2) % 4 : (t + (c.me ? 0 : hash(c.x | 0, 3) * 3000)) % 3400 < 120 || lying ? 5 : 0;
     var sy = y - CH - hop - (sitting ? 3 : 0) - (lying ? 4 : 0); // 누우면 얼굴이 베개 위(이불 위)로 오게
     ctx.drawImage(atlas, sheet[0] + pose * CW, sheet[1] + c.face * CH, CW, CH, x - CW / 2, sy, CW, CH);
     // 침대에 누우면 이불(침대 그림의 이불 줄 아래)을 병아리 위에 덮는다
@@ -603,8 +604,11 @@
     c.act = null; c.path = null;
     var len = Math.hypot(dx, dy), s = c.speed * 1.15 * dt;
     var nx = c.x + dx / len * s, ny = c.y + dy / len * s;
+    // 키로 걸으면 이번 장에 실제로 움직였을 때만 걷는 그림(벽에 막혀 제자리면 서 있는 그림)
+    var ox = c.x, oy = c.y;
     if (free(nx, c.y)) { c.walked += Math.abs(nx - c.x); c.x = nx; }
     if (free(c.x, ny)) { c.walked += Math.abs(ny - c.y); c.y = ny; }
+    c.stepping = c.x !== ox || c.y !== oy;
     c.face = faceOf(dx, dy);
     lastInput = performance.now();
     return true;
