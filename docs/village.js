@@ -758,7 +758,9 @@
     if (tap && e.type === 'pointerup' && e.timeStamp - tap.at < 600) {
       var w = toWorld(e.clientX, e.clientY);
       lastInput = performance.now();
-      if (buildMode) buildAt(w); else pressed(w, e.clientX, e.clientY);
+      // 내 병아리 창이 떠 있으면 바깥(마을)을 누를 때 닫기만 한다
+      if (!panel.hidden) closePanel();
+      else if (buildMode) buildAt(w); else pressed(w, e.clientX, e.clientY);
     }
     tap = null;
   }
@@ -837,13 +839,15 @@
 
   // ---------------------------------------------------------------- 내 병아리 창: 창고·코인·팔기·상점·알아서 할 일·짓기
   var panel = document.getElementById('play-panel'), panelTab = 'storage';
-  function openPanel(tab) { panelTab = tab || 'storage'; panel.hidden = false; renderPanel(); }
+  // 카드의 "내 병아리" 단추·마을에서 내 병아리를 누르면 화면 가운데에 크게 뜬다(Esc·닫기·바깥 누르기로 닫음)
+  function openPanel(tab) { panelTab = tab || 'storage'; panel.hidden = false; closeInfo(); renderPanel(); }
+  document.getElementById('play-open').addEventListener('click', function () { openPanel(); });
   function closePanel() { panel.hidden = true; }
   function renderPanel() {
     if (panel.hidden) return;
     panel.textContent = '';
     var head = el('div', 'play-panel-head');
-    head.appendChild(el('strong', '', say('play.me')));
+    head.appendChild(el('strong', '', panel.dataset.title || say('play.me')));
     var close = el('button', 'play-panel-close', say('play.close'));
     close.type = 'button'; close.addEventListener('click', closePanel);
     head.appendChild(close);
@@ -877,6 +881,11 @@
       });
       body.appendChild(sell);
       if (S.me.sold_today) body.appendChild(el('p', 'play-note', say('play.soldToday')));
+      // 후원 인증·꾸미기(예전 "내 병아리" 창)
+      var support = el('button', 'play-support', panel.dataset.support || '');
+      support.type = 'button';
+      support.addEventListener('click', function () { closePanel(); document.getElementById('my-chick-open').click(); });
+      body.appendChild(support);
     } else if (panelTab === 'shop') {
       body.appendChild(el('p', 'play-coins', say('play.coins') + ' ' + S.me.coins));
       var list = S.catalog.shop.map(function (s) { return { id: s.id, price: s.price, name: itemName(s.id) }; });

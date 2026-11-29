@@ -53,7 +53,8 @@
 <p class="play-hint">{{play.hint}}</p>
 <p id="village-art-error" role="status" hidden>{{village.artError}}</p>
 <a class="btn support" href="https://buymeacoffee.com/chickxel" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg>{{village.buy}}</a>
-<button class="btn village-own" type="button" id="my-chick-open">{{chick.title}}</button>
+<button class="btn village-own" type="button" id="play-open">{{chick.title}}</button>
+<button type="button" id="my-chick-open" hidden>{{chick.title}}</button>
 </section>
 <aside class="village-residents folded" id="residents" aria-label="{{village.residents}}">
 <div class="residents-head">
@@ -76,7 +77,7 @@
 <button type="button" id="zoom-full" title="{{village.fullscreen}}" aria-label="{{village.fullscreen}}" aria-pressed="false"><svg class="icon full-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg><svg class="icon full-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg></button>
 </div>
 <div class="play-info" id="play-info" role="dialog" aria-live="polite" hidden></div>
-<aside class="play-panel" id="play-panel" aria-label="{{play.me}}" hidden></aside>
+<aside class="play-panel" id="play-panel" aria-label="{{chick.title}}" data-title="{{chick.title}}" data-support="{{play.support}}" hidden></aside>
 <div class="play-build-bar" id="play-build-bar" hidden></div>
 <div class="play-joystick" id="play-joystick" aria-hidden="true" hidden><span></span></div>
 <p class="play-toast" id="play-toast" role="status" aria-live="polite" hidden></p>
@@ -127,7 +128,7 @@
 <button class="btn" type="button" id="my-chick-close">{{chick.close}}</button>
 </dialog>
 <script src="{{root}}nav.js?v=20261128c"></script>
-<script src="{{root}}village.js?v=20261130a" data-world="{{root}}assets/village/world.json?v=auto" data-atlas="{{root}}assets/village/world.png?v=auto"></script>
+<script src="{{root}}village.js?v=20261130b" data-world="{{root}}assets/village/world.json?v=auto" data-atlas="{{root}}assets/village/world.png?v=auto"></script>
 <script src="{{root}}village-chick.js?v=20261129b"></script>
 </body>
 </html>

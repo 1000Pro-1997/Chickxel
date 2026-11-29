@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="en" href="https://chickxel.com/en/village">
 <link rel="icon" href="assets/icon-256.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=5a9e3c2177">
+<link rel="stylesheet" href="style.css?v=7dfdb322a1">
 <script src="/static/analytics.js" defer></script>
 </head>
 <body class="village-page">
@@ -53,7 +53,8 @@
 <p class="play-hint">내 병아리를 누르면 창고와 할 일이 나와요. 나무·덤불·밭·물가 같은 것을 누르면 무엇인지와 할 수 있는 일이 보여요(움직이기: 방향키·WASD, 휴대폰은 화면을 끌어 조이스틱).</p>
 <p id="village-art-error" role="status" hidden>마을 그림을 불러오지 못했어요.</p>
 <a class="btn support" href="https://buymeacoffee.com/chickxel" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg>커피 사 주고 마을에 살기</a>
-<button class="btn village-own" type="button" id="my-chick-open">내 병아리</button>
+<button class="btn village-own" type="button" id="play-open">내 병아리</button>
+<button type="button" id="my-chick-open" hidden>내 병아리</button>
 </section>
 <aside class="village-residents folded" id="residents" aria-label="마을 주민">
 <div class="residents-head">
@@ -76,7 +77,7 @@
 <button type="button" id="zoom-full" title="전체 화면" aria-label="전체 화면" aria-pressed="false"><svg class="icon full-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg><svg class="icon full-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg></button>
 </div>
 <div class="play-info" id="play-info" role="dialog" aria-live="polite" hidden></div>
-<aside class="play-panel" id="play-panel" aria-label="나" hidden></aside>
+<aside class="play-panel" id="play-panel" aria-label="내 병아리" data-title="내 병아리" data-support="후원 인증·병아리 꾸미기" hidden></aside>
 <div class="play-build-bar" id="play-build-bar" hidden></div>
 <div class="play-joystick" id="play-joystick" aria-hidden="true" hidden><span></span></div>
 <p class="play-toast" id="play-toast" role="status" aria-live="polite" hidden></p>
@@ -127,7 +128,7 @@
 <button class="btn" type="button" id="my-chick-close">닫기</button>
 </dialog>
 <script src="nav.js?v=20261128c"></script>
-<script src="village.js?v=20261130a" data-world="assets/village/world.json?v=auto" data-atlas="assets/village/world.png?v=auto"></script>
+<script src="village.js?v=20261130b" data-world="assets/village/world.json?v=auto" data-atlas="assets/village/world.png?v=auto"></script>
 <script src="village-chick.js?v=20261129b"></script>
 </body>
 </html>
