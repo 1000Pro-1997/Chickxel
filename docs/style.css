@@ -122,7 +122,11 @@ pre code { background: none; border: 0; padding: 0; }
 .play-joystick span { position: absolute; left: 30px; top: 30px; width: 32px; height: 32px; border-radius: 50%; background: rgba(255, 204, 51, .9); }
 .play-toast { position: fixed; left: 50%; bottom: 80px; z-index: 5; margin: 0; padding: 8px 16px; transform: translateX(-50%); border: 1px solid var(--line); border-radius: 999px; background: rgba(21, 22, 27, .92); color: #fff; font-size: 14px; font-weight: 700; white-space: nowrap; }
 .play-info[hidden], .play-panel[hidden], .play-build-bar[hidden], .play-joystick[hidden], .play-toast[hidden] { display: none; }
-.village-card .play-hint { color: var(--ink); }
+/* 조작법: PC(마우스)와 터치 화면에 맞는 목록만 보인다. 키는 초록 단축키 칩 */
+.village-keys { margin: 0 0 12px; padding: 0; list-style: none; color: var(--ink); font-size: 13px; line-height: 1.9; }
+.village-keys kbd { font-family: inherit; font-size: 12px; background: rgba(74, 222, 128, .14); border-color: rgba(74, 222, 128, .55); color: #86efac; font-weight: 700; }
+.village-keys.touch { display: none; }
+@media (hover: none) and (pointer: coarse) { .village-keys.pc { display: none; } .village-keys.touch { display: block; } }
 .village-card, .village-residents, .village-zoom { position: fixed; z-index: 2; background: rgba(21, 22, 27, .88); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 12px 32px rgba(0, 0, 0, .35); backdrop-filter: blur(6px); }
 .village-card { left: 16px; top: calc(var(--top) + 16px); width: 300px; padding: 14px 16px 16px; }
 .village-card h1 { margin: 0 0 6px; font-size: 19px; color: var(--ink-deep); }

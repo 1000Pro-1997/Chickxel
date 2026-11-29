@@ -824,7 +824,17 @@
   // ---------------------------------------------------------------- 누르기·끌기: 마우스는 끌면 화면 옮기기, 손가락은 끌면 조이스틱, 조금도 안 끌고 떼면 누르기
   var pointers = new Map(), pinch = 0, tap = null, stick = null;
   var joystick = document.getElementById('play-joystick'), knob = joystick.firstElementChild;
+  // PC 우클릭: 내 병아리가 그곳으로 걸어간다(알아서 할 일은 잠깐 쉬었다가 다시)
+  screen.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   screen.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button === 2) {
+      var w = toWorld(e.clientX, e.clientY);
+      closeInfo(); closePanel();
+      lastInput = performance.now(); follow = 'me'; markActive();
+      me.rest = performance.now() + MANUAL_PAUSE;
+      walkTo(me, w.x, w.y, function () { me.rest = performance.now() + MANUAL_PAUSE; });
+      return;
+    }
     screen.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     tap = pointers.size === 1 ? { x: e.clientX, y: e.clientY, at: e.timeStamp, touch: e.pointerType !== 'mouse' } : null;
@@ -881,7 +891,8 @@
   function stopStick() { stick = null; joystick.hidden = true; }
 
   // 키보드: 방향키·WASD로 걷기(벽을 따라 미끄러짐). 입력 칸·창이 열렸을 때는 쓰지 않는다
-  var held = {}, lastInput = 0;
+  // 직접 움직인 뒤(키·조이스틱·우클릭) 이만큼 지나야 알아서 할 일을 다시 한다
+  var held = {}, lastInput = 0, MANUAL_PAUSE = 8000;
   function typing(e) { return e.target && (e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)); }
   var KEY = { ArrowLeft: 'l', a: 'l', A: 'l', ArrowRight: 'r', d: 'r', D: 'r', ArrowUp: 'u', w: 'u', W: 'u', ArrowDown: 'd', s: 'd', S: 'd' };
   window.addEventListener('keydown', function (e) {
@@ -896,7 +907,7 @@
     if (stick && (Math.abs(stick.dx) > 0.15 || Math.abs(stick.dy) > 0.15)) { dx = stick.dx; dy = stick.dy; }
     if (!dx && !dy) return false;
     if (c.seat) standUp(c);
-    c.act = null; c.path = null; c.then = null;
+    c.act = null; c.path = null; c.then = null; c.rest = performance.now() + MANUAL_PAUSE;
     var len = Math.hypot(dx, dy), s = c.speed * 1.15 * dt * Math.min(1, len);
     var nx = c.x + dx / len * s, ny = c.y + dy / len * s, ox = c.x, oy = c.y;
     if (free(nx, c.y)) { c.walked += Math.abs(nx - c.x); c.x = nx; }
