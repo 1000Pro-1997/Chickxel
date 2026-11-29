@@ -90,6 +90,23 @@
         }
     return -1;
   }
+  // 마을 입구(spawn)에서 걸어서 갈 수 있는 칸(4방향): 주민이 갈 곳은 여기서만 고른다
+  var reach = new Uint8Array(GW * GH);
+  function computeReach() {
+    reach.fill(0);
+    var s = nearestFree(world.spawn[0], world.spawn[1]);
+    if (s < 0) return;
+    var queue = new Int32Array(GW * GH), head = 0, tail = 0;
+    queue[tail++] = s; reach[s] = 1;
+    while (head < tail) {
+      var i = queue[head++], x = i % GW;
+      [x > 0 ? i - 1 : -1, x < GW - 1 ? i + 1 : -1, i - GW, i + GW].forEach(function (n) {
+        if (n >= 0 && n < GW * GH && !reach[n] && !blocked[n]) { reach[n] = 1; queue[tail++] = n; }
+      });
+    }
+  }
+  function reachable(x, y) { var gx = Math.floor(x / G), gy = Math.floor(y / G); return gx >= 0 && gy >= 0 && gx < GW && gy < GH && reach[gy * GW + gx] === 1; }
+  computeReach();
   var cost = new Float32Array(GW * GH), came = new Int32Array(GW * GH), stamp = new Uint32Array(GW * GH), closedAt = new Uint32Array(GW * GH), search = 0;
   // A*(8방향, 모서리 질러가기 없음) → 세상 px 점들(곧게 보이는 구간은 줄임). 못 가면 null
   function findPath(sx, sy, tx, ty) {
@@ -290,6 +307,7 @@
       dynamicStanding.push({ base: base, tree: id, draw: function (ctx) { paint(ctx, id2, Math.round(cx - r[2] / 2), base - r[3] + 1); } });
       if (t.state === 'tree') for (var gx = Math.floor((cx - 4) / G); gx <= Math.floor((cx + 3) / G); gx++) blocked[Math.floor((base - 3) / G) * GW + gx] = 1;
     });
+    computeReach();
   }
   function edgeMask(layer, kind, x, y) {
     return (has(layer, kind, x, y - 1) ? 1 : 0) | (has(layer, kind, x + 1, y) ? 2 : 0) | (has(layer, kind, x, y + 1) ? 4 : 0) | (has(layer, kind, x - 1, y) ? 8 : 0);
@@ -347,10 +365,21 @@
   var DIR = [[0, 1], [1, 0], [0, -1], [-1, 0]];
   function faceOf(dx, dy) { return Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? WEST : EAST) : (dy < 0 ? NORTH : SOUTH); }
   function makeChick(name, isMe) {
-    var p = nearSpawn();
+    var p = isMe && savedSpot() || nearSpawn();
     return { name: name, me: isMe, x: p.x, y: p.y, face: SOUTH, walked: 0, path: null, speed: isMe ? 30 : 16, act: null, rest: isMe ? 0 : between(0, 4),
-      seat: null, label: null, then: null, stepping: false };
+      seat: null, label: null, then: null, stepping: false, seed: nameSeed(name), k: null, plan: null };
   }
+  // 내 병아리 자리는 브라우저에 남겨 새로고침해도 그 자리에서 다시 시작
+  var SPOT_KEY = 'chickxel.village.me';
+  function savedSpot() {
+    try { var v = JSON.parse(localStorage.getItem(SPOT_KEY)); if (v && reachable(v[0], v[1])) return { x: v[0], y: v[1] }; } catch (e) { /* 처음 */ }
+    return null;
+  }
+  function saveSpot() {
+    var p = me.seat && me.back ? me.back : me;
+    try { localStorage.setItem(SPOT_KEY, JSON.stringify([Math.round(p.x), Math.round(p.y)])); } catch (e) { /* 저장 못 하면 다음엔 입구에서 */ }
+  }
+  window.addEventListener('pagehide', saveSpot);
   function nearSpawn() {
     for (var k = 0; k < 60; k++) {
       var x = world.spawn[0] + between(-24, 24), y = world.spawn[1] + between(2, 26);
@@ -572,18 +601,77 @@
     return false;
   }
 
-  // 주민(공개 후원자): 마을을 걷고, 앉고, 낚시 흉내, 뛰어놀기
+  // 주민(공개 후원자): 이름과 서버 시각만으로 정해지는 일정 — 새로고침해도, 다른 사람 화면에서도 같은 자리에 있다.
+  // SLOT마다 앞 칸의 목적지에서 새 목적지로 걸어가(늦으면 빨리 걸음) 앉기·자기·낚시·뛰기·서 있기를 한다. 동네(home)는 한 시간마다 바뀐다.
+  var SLOT = 30000;
+  function nameSeed(name) { var h = 2166136261; for (var i = 0; i < name.length; i++) h = Math.imul(h ^ name.charCodeAt(i), 16777619); return h >>> 0; }
+  function seeded(seed) {
+    var s = seed >>> 0;
+    return function () { s = (s + 0x6D2B79F5) | 0; var t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  function seededPoint(rand, x, y, rad) {
+    for (var k = 0; k < 60; k++) {
+      var px = rad ? x + (rand() * 2 - 1) * rad : 8 + rand() * (WW - 16), py = rad ? y + (rand() * 2 - 1) * rad : 8 + rand() * (WH - 16);
+      if (reachable(px, py)) return { x: Math.round(px), y: Math.round(py) };
+    }
+    return { x: world.spawn[0], y: world.spawn[1] };
+  }
+  function homeOf(c, hour) { return seededPoint(seeded(c.seed ^ Math.imul(hour + 7, 0x9E3779B1)), 0, 0, 0); }
+  function planOf(c, k) {
+    var r = seeded(c.seed ^ Math.imul(k, 0x85EBCA6B)), roll = r();
+    var near = function (list, dy) { var s = list[Math.floor(r() * list.length)]; return s && reachable(s[0], s[1] + dy) ? s : null; };
+    var s;
+    if (roll < 0.08 && (s = near(world.fish, 0))) return { x: s[0], y: s[1], kind: 'fish', spot: s };
+    if (roll < 0.16 && (s = near(world.chairs, 10))) return { x: s[0], y: s[1] + 10, kind: 'sit', spot: s };
+    if (roll < 0.2 && (s = near(world.beds, 14))) return { x: s[0], y: s[1] + 14, kind: 'sleep', spot: s };
+    var home = homeOf(c, Math.floor(k * SLOT / 3600000)), p = seededPoint(r, home.x, home.y, 90);
+    return { x: p.x, y: p.y, kind: r() < 0.35 ? 'hop' : 'idle' };
+  }
+  function perfAt(ms) { return performance.now() - (serverNow() - ms); }
+  function residentAt(c) {
+    var st = serverNow(), k = Math.floor(st / SLOT);
+    if (c.k !== k) {
+      var from = planOf(c, k - 1), to = planOf(c, k), pts = findPath(from.x, from.y, to.x, to.y) || [];
+      pts = [{ x: from.x, y: from.y }].concat(pts, [{ x: to.x, y: to.y }]);
+      var cum = [0];
+      for (var i = 1; i < pts.length; i++) cum.push(cum[i - 1] + dist(pts[i - 1].x, pts[i - 1].y, pts[i].x, pts[i].y));
+      var len = cum[cum.length - 1];
+      c.k = k; c.plan = { to: to, pts: pts, cum: cum, len: len, speed: Math.max(16, len / (SLOT * 0.6 / 1000)) };
+      if (c.seat) { c.seat = null; } c.act = null;
+    }
+    var pl = c.plan, start = k * SLOT, d = (st - start) / 1000 * pl.speed;
+    if (d < pl.len) {
+      var j = 1; while (j < pl.cum.length - 1 && pl.cum[j] < d) j++;
+      var a = pl.pts[j - 1], b = pl.pts[j], seg = pl.cum[j] - pl.cum[j - 1], f = seg > 0 ? (d - pl.cum[j - 1]) / seg : 1;
+      c.x = a.x + (b.x - a.x) * f; c.y = a.y + (b.y - a.y) * f;
+      if (seg > 0) c.face = faceOf(b.x - a.x, b.y - a.y);
+      c.walked = d; c.stepping = true; c.seat = null; c.act = null;
+      return;
+    }
+    var to2 = pl.to, arrived = start + pl.len / pl.speed * 1000, end = start + SLOT;
+    c.x = to2.x; c.y = to2.y;
+    if (to2.kind === 'sit' || to2.kind === 'sleep') {
+      if (!c.seat && !seatTaken(to2.spot, c)) { c.seat = to2.spot; c.back = { x: to2.x, y: to2.y }; c.act = { kind: to2.kind, start: perfAt(arrived), end: perfAt(end) + 1e9, opts: { spot: to2.spot } }; }
+      if (c.seat) { c.x = c.seat[0]; c.y = c.seat[1]; c.face = SOUTH; }
+    } else if (to2.kind === 'fish') {
+      c.face = to2.spot[2];
+      if (!c.act) c.act = { kind: 'fish', start: perfAt(arrived), end: perfAt(end) + 1e9, opts: { spot: to2.spot } };
+    } else if (to2.kind === 'hop' && st < arrived + 1200) {
+      if (!c.act) c.act = { kind: 'hop', start: perfAt(arrived), end: perfAt(arrived + 1200), opts: {} };
+    } else c.act = null;
+  }
+  // 내 병아리(창고가 꽉 차 알아서 할 일을 못 할 때): 마을을 걷고, 앉고, 뛰어놀기
   function residentTurn(c) {
     var r = Math.random();
-    if (r < 0.1 && world.fish.length) { var s = pick(world.fish); walkTo(c, s[0], s[1], function () { startAct(c, 'fish', { face: s[2], spot: s[2] !== undefined ? s : null }); }); }
-    else if (r < 0.18 && world.chairs.length) { var ch = pick(world.chairs); walkTo(c, ch[0], ch[1] + 10, function () { if (!seatTaken(ch, c)) startAct(c, 'sit', { spot: ch }); }); }
+    if (r < 0.15 && world.chairs.length) { var ch = pick(world.chairs); walkTo(c, ch[0], ch[1] + 10, function () { if (!seatTaken(ch, c)) startAct(c, 'sit', { spot: ch }); }); }
     else if (r < 0.75) { var p = randomFreePoint(); walkTo(c, p.x, p.y, Math.random() < 0.3 ? function () { startAct(c, 'hop'); } : null); }
     else startAct(c, 'hop');
   }
 
   function update(c, now, dt) {
     c.stepping = false;
-    if (c.me && keysMove(c, dt)) return;
+    if (!c.me) { residentAt(c); return; }
+    if (keysMove(c, dt)) return;
     if (c.act) { if (now >= c.act.end) finishAct(c); return; }
     if (c.path) {
       var target = c.path[0], dx = target.x - c.x, dy = target.y - c.y, d = Math.hypot(dx, dy), stepLen = c.speed * dt;
@@ -596,12 +684,9 @@
       return;
     }
     if (now < c.rest) return;
-    if (c.me) {
-      if (task !== 'none' && storageFull) { residentTurn(c); return; }
-      if (task !== 'none' && !busy && runTask()) return;
-      c.rest = now + 3000;
-    }
-    else residentTurn(c);
+    if (task !== 'none' && storageFull) { residentTurn(c); return; }
+    if (task !== 'none' && !busy && runTask()) return;
+    c.rest = now + 3000;
   }
 
   // ---------------------------------------------------------------- 그리기
@@ -828,8 +913,10 @@
     if (t.type === 'me') { closeInfo(); openPanel(); return; }
     showInfo(t, w);
   }
+  // 누른 타일에 네모를 두르고, 설명은 그 타일 위 가운데에 붙인다
   function showInfo(t, w) {
-    infoTarget = t; infoAt = w;
+    infoTarget = t;
+    infoAt = { x: Math.floor(w.x / T), y: Math.floor(w.y / T) };
     renderInfo();
     info.hidden = false;
   }
@@ -1129,6 +1216,12 @@
     for (; mi < moving.length; mi++) moving[mi].draw(sctx);
     world.overhead.forEach(function (d) { paint(sctx, spriteAt(d[0], step), d[1], d[2]); });
     butterflies.forEach(function (b) { if (!b.gone) drawButterfly(sctx, b, now); });
+    // 누른 타일 표시
+    if (infoTarget && !info.hidden) {
+      sctx.lineWidth = 2 / cam.z;
+      sctx.strokeStyle = 'rgba(20,16,8,0.55)'; sctx.strokeRect(infoAt.x * T - 1 / cam.z, infoAt.y * T - 1 / cam.z, T + 2 / cam.z, T + 2 / cam.z);
+      sctx.strokeStyle = 'rgba(255,255,255,0.95)'; sctx.strokeRect(infoAt.x * T + 1 / cam.z, infoAt.y * T + 1 / cam.z, T - 2 / cam.z, T - 2 / cam.z);
+    }
     // 짓기 모드: 마우스 밑 칸 테두리, 내 땅 테두리
     if (buildMode) {
       sctx.strokeStyle = 'rgba(255,204,51,0.9)'; sctx.lineWidth = 1 / cam.z * 2;
@@ -1149,12 +1242,13 @@
       s.el.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px) translate(-50%,-100%)';
     });
     if (infoTarget && !info.hidden) {
-      var ip = toScreen(infoAt.x, infoAt.y);
-      info.style.transform = 'translate(' + Math.round(ip.x) + 'px,' + Math.round(ip.y - 12) + 'px) translate(-50%,-100%)';
+      var ip = toScreen(infoAt.x * T + T / 2, infoAt.y * T);
+      info.style.transform = 'translate(' + Math.round(ip.x) + 'px,' + Math.round(ip.y - 6) + 'px) translate(-50%,-100%)';
       if (Math.floor(now / 1000) !== infoTick) { infoTick = Math.floor(now / 1000); renderInfo(); }
     }
+    if (now - spotSavedAt > 2000) { spotSavedAt = now; saveSpot(); }
     requestAnimationFrame(frame);
   }
-  var infoTick = 0;
+  var infoTick = 0, spotSavedAt = 0;
   requestAnimationFrame(frame);
 })(document.currentScript);
