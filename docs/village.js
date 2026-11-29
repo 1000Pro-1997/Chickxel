@@ -191,16 +191,27 @@
   }
   function applyWorld(data) {
     S.offset = data.now - Date.now();
-    S.me = data.me;
     S.catalog = data.catalog;
     S.lots = {}; data.lots.forEach(function (l) { S.lots[l.id] = l; });
     S.builds = {}; data.builds.forEach(function (b) { S.builds[b.layer + ':' + key(b.x, b.y)] = b; });
     S.crops = {}; data.crops.forEach(function (c) { S.crops[key(c.x, c.y)] = c; });
     S.trees = {}; data.trees.forEach(function (t) { S.trees[t.id] = t; });
     S.bushes = {}; data.bushes.forEach(function (b) { S.bushes[b.id] = b; });
+    applyMe(data.me);
+    // 후원자: 자리를 비운 동안 서버가 대신 한 알아서 할 일
+    var away = data.me && data.me.offline_gained || [];
+    if (away.length) toast(say('play.away') + ' ' + away.map(function (g) { return itemName(g.item) + ' ×' + g.count; }).join(', '));
     worldChanged();
   }
-  function applyMe(me) { if (me) { S.me = me; renderPanel(); } }
+  // 창고가 꽉 찼는지(얻으려다 서버가 storage_full이라 한 뒤 ~ 빈 칸이나 덜 찬 칸이 생길 때까지): 꽉 차면 알아서 할 일 대신 돌아다닌다
+  var storageFull = false;
+  function applyMe(m) {
+    if (!m) return;
+    S.me = m;
+    task = m.task || 'none';
+    if (m.slots.some(function (s) { return !s || s.count < 10; })) storageFull = false;
+    renderPanel();
+  }
   var online = false;
   async function refresh() {
     try {
@@ -402,7 +413,7 @@
       return res;
     } catch (e) {
       toast(errorText(e));
-      if (e.code === 'storage_full' || e.error === 'storage_full') task = 'none', renderPanel();
+      if (e.code === 'storage_full' || e.error === 'storage_full') storageFull = true;
       return null;
     } finally { busy = false; }
   }
@@ -531,8 +542,8 @@
   }
 
   // ---------------------------------------------------------------- 알아서 할 일(내 병아리를 누른 메뉴에서 고름)
+  // 알아서 할 일(서버에 저장 — 후원자만 쉬기 말고 고를 수 있고, 자리를 비운 동안에도 서버가 창고가 찰 때까지 대신 함)
   var task = 'none';
-  try { task = localStorage.getItem('chickxel.village.task') || 'none'; } catch (e) { /* 기본 쉬기 */ }
   function nearest(list, f) { var best = null, bd = 1e9; list.forEach(function (x) { var p = f(x); if (!p) return; var d = dist(me.x, me.y, p[0], p[1]); if (d < bd) { bd = d; best = x; } }); return best; }
   function runTask() {
     if (!S.me) return false;
@@ -585,7 +596,11 @@
       return;
     }
     if (now < c.rest) return;
-    if (c.me) { if (task !== 'none' && !busy && runTask()) return; c.rest = now + 3000; }
+    if (c.me) {
+      if (task !== 'none' && storageFull) { residentTurn(c); return; }
+      if (task !== 'none' && !busy && runTask()) return;
+      c.rest = now + 3000;
+    }
     else residentTurn(c);
   }
 
@@ -902,16 +917,19 @@
         body.appendChild(row);
       });
     } else if (panelTab === 'task') {
+      var resident = !!S.me.supporter;
       ['none', 'fish', 'farm', 'wood', 'gather'].forEach(function (k) {
         var b = el('button', 'play-task', say('task.' + k));
         b.type = 'button'; b.setAttribute('aria-pressed', String(task === k));
-        b.addEventListener('click', function () {
-          task = k;
-          try { localStorage.setItem('chickxel.village.task', k); } catch (e) { /* 이번만 */ }
-          me.rest = 0; renderPanel();
+        b.disabled = k !== 'none' && !resident;
+        b.addEventListener('click', async function () {
+          try { var r = await api('/api/village/task', { task: k }); applyMe(r.me); me.rest = 0; }
+          catch (e) { toast(errorText(e)); }
         });
         body.appendChild(b);
+        if (k === 'none' && !resident) body.appendChild(el('p', 'play-note', say('play.residentsOnly')));
       });
+      if (resident && storageFull && task !== 'none') body.appendChild(el('p', 'play-note', say('play.full')));
     } else {
       var note = buildNote();
       if (note) body.appendChild(el('p', 'play-note', note));

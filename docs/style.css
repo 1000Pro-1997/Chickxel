@@ -113,6 +113,7 @@ pre code { background: none; border: 0; padding: 0; }
 .play-row-price { color: var(--muted); font-size: 12px; }
 .play-panel .play-task { display: block; width: 100%; margin-bottom: 6px; border: 1px solid var(--line); background: none; color: var(--ink); text-align: left; }
 .play-panel .play-task[aria-pressed="true"] { border-color: #ffcc33; background: #ffcc33; color: #3b2a06; }
+.play-panel .play-task:disabled { color: var(--muted); opacity: .5; cursor: not-allowed; }
 .play-panel .play-primary, .play-panel .play-support { width: 100%; margin-top: 6px; }
 .play-panel .play-support { border-color: var(--line); background: var(--soft); color: var(--ink); }
 .play-note { margin: 8px 0; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
