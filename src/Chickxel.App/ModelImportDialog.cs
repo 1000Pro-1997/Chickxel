@@ -69,9 +69,10 @@ public sealed partial class ModelImportDialog : DialogBase
     /// <summary>빛이 카메라 뒤쪽 반구에 있는지(<see cref="ModelRenderSettings.LightBack"/>).</summary>
     private bool _lightBehind;
     /// <summary>
-    /// 빛 자리: 앞뒤 막대가 정한 단면(구를 화면과 나란히 자른 원 = 노란 원)의 앞뒤 <see cref="_lightPlane"/>(정면에서 잰 각도)와 그 원 안 자리 —
-    /// 가운데에서 떨어진 비율 <see cref="_lightFraction"/>(0 = 가운데, 1 = 테두리)과 화면 안 방향 <see cref="_lightTurn"/>(라디안, 오른쪽 = 0 · 위 = π/2).
-    /// 빛 방향 = 모델 가운데에서 그 자리 쪽. 방향이 없을 때(가운데) 쓰려고 마지막 방향을 둔다.
+    /// 빛 자리: 빛은 화면을 뚫고 나가는 원기둥(반지름 = 노란 원, 늘 같은 크기) 위·안에 놓인다. <see cref="_lightPlane"/> = 앞뒤 막대 자리
+    /// (0 = 원기둥 앞 끝, 90 = 모델 가운데 높이의 옆, 180 = 뒤 끝), 노란 원 안 자리 = 가운데에서 떨어진 비율 <see cref="_lightFraction"/>(0 = 가운데, 1 = 테두리)과
+    /// 화면 안 방향 <see cref="_lightTurn"/>(라디안, 오른쪽 = 0 · 위 = π/2). 빛 방향 = 모델 가운데에서 그 자리 쪽(<see cref="ModelPreview.LightAngles"/>).
+    /// 방향이 없을 때(옆 높이의 가운데) 쓰려고 마지막 방향을 둔다.
     /// </summary>
     private double _lightPlane = 45, _lightFraction = 1, _lightTurn = Math.PI / 2;
     /// <summary><see cref="PlaceLight"/>가 마지막으로 넣은 빛 가로·세로·뒤쪽 — 숫자 칸·프리셋으로 빛이 바뀌었는지 알아본다(바뀌면 그 방향의 테두리 자리로).</summary>
@@ -101,7 +102,7 @@ public sealed partial class ModelImportDialog : DialogBase
     /// <summary>가장자리 다듬기 단계(콤보 순서): 끔 = 1, 2×2, 4×4, 8×8 표본.</summary>
     private static readonly int[] SmoothLevels = [1, 2, 4, 8];
 
-    /// <param name="path">모델 파일 경로(<paramref name="scene"/>을 읽어 온 파일, 모델 없이 열면 null).</param>
+    /// <param name="path">모델 파일 경로(<paramref name="scene"/>을 읽어 온 파일, 모델 없이 열거나 앱에서 만든 장면(픽셀로 3D 만들기)이면 null — 장면 이름으로 부름).</param>
     /// <param name="scene">읽은 장면(null이면 모델 없이 열고 끌어 놓기·'모델 열기…'를 기다림).</param>
     /// <param name="folder">모델이 없을 때 '모델 열기…' 창의 처음 폴더.</param>
     public ModelImportDialog(string? path, ModelScene? scene, string? folder = null) : base(UiStrings.Model_Title, UiStrings.Model_Import)
@@ -117,7 +118,8 @@ public sealed partial class ModelImportDialog : DialogBase
         };
         SetScene(scene, resetColors: true);
         ModelPath = path;
-        _fileName = path is null ? "" : Path.GetFileName(path);
+        // 파일 없이 받은 장면(픽셀로 3D 만들기)은 장면 이름으로 부른다
+        _fileName = path is null ? scene?.Name ?? "" : Path.GetFileName(path);
         _folder = path is null ? folder : Path.GetDirectoryName(path);
         _size = new SizeField(1, 2048, 128, 128, 70).Presets(Ui.SpriteSizes).RecentKey("model.size");
         _yaw = Ui.Num(-360, 360, 0, 70, decimals: 1, increment: 15).Unit("°");
@@ -582,6 +584,24 @@ public sealed partial class ModelImportDialog : DialogBase
             Ui.Warn(this, UiStrings.FormatModel_ImportAnimationResult(added: added, files: paths.Count) + (notes.Count > 0 ? "\n\n" + string.Join("\n", notes) : ""));
     }
 
+    /// <summary>
+    /// 다른 창에서 정한 보는 각도·빛·픽셀 다듬기·외곽선으로 바꾼다(픽셀로 3D 만들기 → 3D로 그리기). 크기·확대·보기 방식·프레임 설정은 그대로.
+    /// </summary>
+    public void ApplyLook(ModelRenderSettings look)
+    {
+        ArgumentNullException.ThrowIfNull(look);
+        var now = RenderSettings;
+        Load(now with
+        {
+            Yaw = look.Yaw, Pitch = look.Pitch, Roll = look.Roll,
+            LightYaw = look.LightYaw, LightPitch = look.LightPitch, LightBack = look.LightBack,
+            Supersample = look.Supersample, HardAlpha = look.HardAlpha, Colors = look.Colors,
+            OutlineOuter = look.OutlineOuter, OutlineOutside = look.OutlineOutside, OutlineInner = look.OutlineInner,
+            OutlineCrease = look.OutlineCrease, OutlineColorEdge = look.OutlineColorEdge, OutlineObjects = look.OutlineObjects,
+            OutlineWidth = look.OutlineWidth, OutlineColorMode = look.OutlineColorMode, OutlineColor = look.OutlineColor, OutlineDarken = look.OutlineDarken,
+        }, FrameOptions);
+    }
+
     /// <summary>값을 모두 칸에 넣는다(프리셋·처음 값 — 애니메이션 방식인데 이 모델에 애니메이션이 없으면 한 장).</summary>
     private void Load(ModelRenderSettings r, ModelFrameOptions f)
     {
@@ -758,7 +778,8 @@ public sealed partial class ModelImportDialog : DialogBase
         SyncLightPlane(r);
         _preview.SetLightPlane(_lightPlane, _lightFraction, _lightTurn);
         _lightDepth.Value = _lightPlane;
-        _lightDepthValue.Text = $"{_lightDepth.Value:0}°";
+        // 막대는 원기둥 위 앞뒤 자리, 숫자는 빛이 정면에서 실제로 돌아간 각도
+        _lightDepthValue.Text = $"{LightDepthOf(r):0}°";
         _estimate.Text = _scene is null ? "" : UiStrings.FormatModel_Estimate(frames: frames.Count, width: r.Width, height: r.Height, ms: ModelFrames.DurationMs(o));
         _syncing = false;
         Schedule();
@@ -773,22 +794,21 @@ public sealed partial class ModelImportDialog : DialogBase
     }
 
     /// <summary>
-    /// 빛이 단면 자리(<see cref="PlaceLight"/>)가 아닌 곳에서 바뀌었으면(숫자 칸·프리셋·처음 값) 그 빛 방향의 테두리 자리로 맞춘다
-    /// (앞뒤 = 그 방향이 정면에서 돈 각도, 원 안 비율 1).
+    /// 빛이 원기둥 자리(<see cref="PlaceLight"/>)가 아닌 곳에서 바뀌었으면(숫자 칸·프리셋·처음 값) 그 빛 방향의 원기둥 자리로 맞춘다
+    /// (<see cref="ModelPreview.LightPlace"/> — 옆에 가까우면 해를 테두리에, 앞·뒤에 가까우면 막대를 끝에).
     /// </summary>
     private void SyncLightPlane(ModelRenderSettings r)
     {
         var now = (_lightYaw.NumValue(), _lightPitch.NumValue(), _lightBehind);
         if (now == _placed) return;
         _placed = now;
-        _lightPlane = LightDepthOf(r);
-        _lightFraction = 1;
-        double ly = r.LightYaw * Math.PI / 180, lp = r.LightPitch * Math.PI / 180;
-        double x = Math.Sin(ly) * Math.Cos(lp), y = Math.Sin(lp);
-        if (x * x + y * y > 1e-6) _lightTurn = Math.Atan2(y, x);
+        var (plane, fraction, turn) = ModelPreview.LightPlace(r.LightYaw, r.LightPitch, r.LightBack);
+        _lightPlane = plane;
+        _lightFraction = fraction;
+        if (turn is { } t) _lightTurn = t;
     }
 
-    /// <summary>앞뒤 막대: 단면을 정면에서 <paramref name="degrees"/>도(0 = 정면, 180 = 정뒤)로 옮긴다 — 원 안 자리(비율·방향)는 그대로.</summary>
+    /// <summary>앞뒤 막대: 빛을 원기둥 위 앞뒤 <paramref name="degrees"/>(0 = 앞 끝, 90 = 옆, 180 = 뒤 끝)로 옮긴다 — 노란 원과 해 자리는 그대로.</summary>
     private void SetLightDepth(double degrees)
     {
         _lightPlane = Math.Clamp(degrees, 0, 180);
@@ -796,30 +816,25 @@ public sealed partial class ModelImportDialog : DialogBase
     }
 
     /// <summary>
-    /// 해 손잡이: 노란 원을 평면으로 보고 그 안 아무 데나 놓는다(<paramref name="x"/>·<paramref name="y"/> = 빛 구 반지름으로 나눈 화면 자리, 오른쪽·위 +).
-    /// 원 밖으로 끌면 테두리에 붙는다. 앞뒤(원의 크기)는 막대가 정한다.
+    /// 해 손잡이: 노란 원(늘 같은 크기)을 평면으로 보고 그 안 아무 데나 놓는다(<paramref name="x"/>·<paramref name="y"/> = 노란 원 반지름으로 나눈 화면 자리, 오른쪽·위 +).
+    /// 원 밖으로 끌면 테두리에 붙는다. 앞뒤는 막대가 정한다.
     /// </summary>
     private void MoveLight(double x, double y)
     {
-        double ring = Math.Sin(_lightPlane * Math.PI / 180), r = Math.Sqrt(x * x + y * y);
-        if (ring < 1e-3) return;
-        _lightFraction = Math.Min(1, r / ring);
-        if (r > 1e-6) _lightTurn = Math.Atan2(y, x);
+        ModelPreview.MoveSun(x, y, ref _lightFraction, ref _lightTurn);
         PlaceLight();
     }
 
-    /// <summary>빛을 단면 자리(앞뒤 <see cref="_lightPlane"/>, 원 안 <see cref="_lightFraction"/>·<see cref="_lightTurn"/>) 쪽으로 두고 빛 가로·세로 값과 뒤쪽 여부를 맞춘다.</summary>
+    /// <summary>빛을 원기둥 자리(앞뒤 <see cref="_lightPlane"/>, 원 안 <see cref="_lightFraction"/>·<see cref="_lightTurn"/>) 쪽으로 두고 빛 가로·세로 값과 뒤쪽 여부를 맞춘다.</summary>
     private void PlaceLight()
     {
-        double v = _lightPlane * Math.PI / 180, ring = Math.Sin(v) * _lightFraction;
-        var dir = new System.Numerics.Vector3((float)(ring * Math.Cos(_lightTurn)), (float)(ring * Math.Sin(_lightTurn)), (float)Math.Cos(v));
-        // 옆(90°) 단면의 가운데는 모델 가운데라 방향이 없다 — 그대로 둔다.
-        if (dir.Length() < 1e-3f) return;
-        dir = System.Numerics.Vector3.Normalize(dir);
+        // 옆 높이에서 원 가운데는 모델 가운데라 방향이 없다 — 그대로 둔다.
+        if (ModelPreview.LightAngles(_lightPlane, _lightFraction, _lightTurn) is not { } angles) return;
+        var (yaw, pitch, back) = angles;
         _syncing = true;
-        _lightYaw.Value = Math.Clamp((decimal)Math.Round(Math.Atan2(dir.X, Math.Abs(dir.Z)) * 180 / Math.PI, 1), _lightYaw.Minimum, _lightYaw.Maximum);
-        _lightPitch.Value = Math.Clamp((decimal)Math.Round(Math.Asin(Math.Clamp(dir.Y, -1, 1)) * 180 / Math.PI, 1), _lightPitch.Minimum, _lightPitch.Maximum);
-        _lightBehind = dir.Z < 0;
+        _lightYaw.Value = Math.Clamp((decimal)Math.Round(yaw, 1), _lightYaw.Minimum, _lightYaw.Maximum);
+        _lightPitch.Value = Math.Clamp((decimal)Math.Round(pitch, 1), _lightPitch.Minimum, _lightPitch.Maximum);
+        _lightBehind = back;
         _placed = (_lightYaw.NumValue(), _lightPitch.NumValue(), _lightBehind);
         _syncing = false;
         Sync();
@@ -1109,20 +1124,19 @@ public sealed partial class ModelImportDialog : DialogBase
     /// 두 결과가 같은 프레임을 보며, 왼쪽에 카메라 고리·축·빛 핸들을 겹쳐 그린다. X·Y 고리는 모델 공간의 원(X축·Y축 둘레)을 지금 보는 방향으로 비춰 그려
     /// 모델을 돌리면 함께 돌고(카메라 쪽 반은 진하게, 뒤쪽 반은 흐리게), 바깥 Z 고리는 화면 회전이라 화면에 붙어 있다.
     /// </summary>
-    private sealed class ModelPreview : Control
+    internal sealed class ModelPreview : Control
     {
         private const double Pane = 330;
         private static readonly Avalonia.Point Center = new(Pane / 2, Pane / 2);
         private static readonly Avalonia.Point AxisCenter = new(43, Pane - 44);
         /// <summary>
-        /// 빛 구(모델 가운데 둘레의 큰 원 — 빛이 놓이는 구를 반으로 잘라 본 것): 해 손잡이 자리 = 빛 방향의 화면 성분(가운데 = 정면·정뒤, 테두리 = 옆).
-        /// 왼쪽 세로 막대가 구 위의 앞뒤(0° = 카메라 쪽 정면 ~ 180° = 정뒤)를 정한다.
+        /// 노란 원(빛 원기둥을 화면에서 본 둘레 — 늘 같은 크기): 해 손잡이 자리 = 빛 자리의 화면 성분(가운데 = 원기둥 축, 테두리 = 원기둥 겉).
+        /// 왼쪽 세로 막대가 원기둥 위의 앞뒤(앞 끝 ~ 옆 ~ 뒤 끝)를 정한다.
         /// </summary>
         private const double LightRadius = 148;
         /// <summary>빛 앞뒤 세로 막대(원본 칸 왼쪽 가장자리): x와 위(앞, 0°)·아래(뒤, 180°) 끝.</summary>
         private const double DepthX = 9, DepthTop = 46, DepthBottom = 236;
-        /// <summary>빛 구 테두리(흐린 점선)와 노란 원(해가 도는 단면 — 앞쪽 반 실선, 뒤쪽 반 점선).</summary>
-        private static readonly Pen LightCirclePen = new(new SolidColorBrush(Color.FromArgb(60, 255, 211, 91)), 1.5) { DashStyle = new DashStyle([4, 4], 0) };
+        /// <summary>노란 원(앞쪽 반이면 실선, 뒤쪽 반이면 점선).</summary>
         private static readonly Pen ConstraintPen = new(new SolidColorBrush(Color.FromArgb(230, 255, 211, 91)), 2);
         private static readonly Pen ConstraintBackPen = new(new SolidColorBrush(Color.FromArgb(200, 255, 211, 91)), 2) { DashStyle = new DashStyle([5, 4], 0) };
         private static readonly Pen DepthTrackPen = new(new SolidColorBrush(Color.FromArgb(150, 220, 230, 240)), 3) { LineCap = PenLineCap.Round };
@@ -1167,14 +1181,14 @@ public sealed partial class ModelImportDialog : DialogBase
         private Vector _viewOffset;
         private Avalonia.Point? _pan;
         private ModelRenderSettings _orientation = new();
-        /// <summary>빛 단면(노란 원)의 앞뒤(°)와 원 안 자리(비율 0~1, 방향 라디안) — 창이 <see cref="SetLightPlane"/>로 넣는다.</summary>
+        /// <summary>빛 앞뒤 막대 자리(0~180)와 노란 원 안 자리(비율 0~1, 방향 라디안) — 창이 <see cref="SetLightPlane"/>로 넣는다.</summary>
         private double _lightPlane = 45, _lightFraction = 1, _lightTurn = Math.PI / 2;
         private System.Numerics.Vector3 _right, _up, _back;
 
         public event Action<double, double>? Rotated;
         public event Action<double>? Rolled;
         public event Action<double, double>? Faced;
-        /// <summary>해 손잡이를 끎: 빛 구 반지름으로 나눈 화면 자리(x 오른쪽 · y 위 +, 노란 원 안을 평면으로).</summary>
+        /// <summary>해 손잡이를 끎: 노란 원 반지름으로 나눈 화면 자리(x 오른쪽 · y 위 +, 노란 원 안을 평면으로).</summary>
         public event Action<double, double>? LightMoved;
         /// <summary>빛 앞뒤 막대를 끎(정면에서 잰 각도 0~180°).</summary>
         public event Action<double>? LightDepthMoved;
@@ -1183,6 +1197,9 @@ public sealed partial class ModelImportDialog : DialogBase
 
         /// <summary>지금 미리보기를 끌고 있는지.</summary>
         public bool Dragging => _drag is not null;
+
+        /// <summary>칸 하나만(픽셀 그림 — 픽셀로 3D 만들기). 고리·축·빛 손잡이는 그 칸에 그대로.</summary>
+        public bool SinglePane { get; init; }
 
         public ModelPreview()
         {
@@ -1231,14 +1248,62 @@ public sealed partial class ModelImportDialog : DialogBase
             InvalidateVisual();
         }
 
+        /// <summary>한 칸 미리보기(<see cref="SinglePane"/>)의 그림.</summary>
+        public void Show(PixelImage image)
+        {
+            _original = Copy(image, _original);
+            InvalidateVisual();
+        }
+
+        /// <summary>
+        /// 빛 자리(앞뒤 막대 <paramref name="plane"/> 0~180 — 원기둥 앞 끝 ~ 뒤 끝, 노란 원 안 비율 <paramref name="fraction"/>·방향 <paramref name="turn"/>)의
+        /// 빛 가로·세로 각도(도)와 뒤쪽 여부. 빛은 원기둥(반지름 1, 앞뒤 −1~1) 위 자리 쪽이라, 테두리에 둔 해는 앞 끝에서 정면과 45°, 가운데 막대에서 옆(90°).
+        /// 옆 높이(90)에서 원 가운데처럼 방향이 없으면 null.
+        /// </summary>
+        public static (double Yaw, double Pitch, bool Back)? LightAngles(double plane, double fraction, double turn)
+        {
+            var dir = new System.Numerics.Vector3((float)(fraction * Math.Cos(turn)), (float)(fraction * Math.Sin(turn)), (float)CylinderDepth(plane));
+            if (dir.Length() < 1e-3f) return null;
+            dir = System.Numerics.Vector3.Normalize(dir);
+            return (Math.Atan2(dir.X, Math.Abs(dir.Z)) * 180 / Math.PI, Math.Asin(Math.Clamp(dir.Y, -1, 1)) * 180 / Math.PI, dir.Z < 0);
+        }
+
+        /// <summary>앞뒤 막대 자리(0~180) → 원기둥 위 앞뒤(1 = 앞 끝, 0 = 옆, −1 = 뒤 끝).</summary>
+        private static double CylinderDepth(double plane) => 1 - Math.Clamp(plane, 0, 180) / 90;
+
+        /// <summary>
+        /// <see cref="LightAngles"/>의 거꾸로: 빛 방향(가로·세로 각도, 뒤쪽 여부)을 원기둥 위 자리로 — 해를 테두리에 두거나(옆에 가까우면) 막대를 끝에 둔다(앞·뒤에 가까우면).
+        /// </summary>
+        public static (double Plane, double Fraction, double? Turn) LightPlace(double yaw, double pitch, bool back)
+        {
+            double ly = yaw * Math.PI / 180, lp = pitch * Math.PI / 180;
+            double x = Math.Sin(ly) * Math.Cos(lp), y = Math.Sin(lp), z = (back ? -1 : 1) * Math.Cos(ly) * Math.Cos(lp);
+            double r = Math.Sqrt(x * x + y * y), scale = 1 / Math.Max(1e-9, Math.Max(r, Math.Abs(z)));
+            return ((1 - z * scale) * 90, Math.Min(1, r * scale), r > 1e-6 ? Math.Atan2(y, x) : null);
+        }
+
+        /// <summary>해 손잡이를 (<paramref name="x"/>, <paramref name="y"/>)(노란 원 반지름으로 나눈 화면 자리)로 끌 때 노란 원 안 비율·방향 — 원 밖이면 테두리에 붙는다.</summary>
+        public static void MoveSun(double x, double y, ref double fraction, ref double turn)
+        {
+            double r = Math.Sqrt(x * x + y * y);
+            fraction = Math.Min(1, r);
+            if (r > 1e-6) turn = Math.Atan2(y, x);
+        }
+
+        /// <summary>칸 하나에 맞춘 그림의 화면 사각형(보기 확대·옮김 포함).</summary>
+        private Rect ImageDest(PixelSize size, double left)
+        {
+            double fit = Math.Min(Pane / size.Width, Pane / size.Height) * _viewScale;
+            double baseX = (Pane - size.Width * fit / _viewScale) / 2 * _viewScale, baseY = (Pane - size.Height * fit / _viewScale) / 2 * _viewScale;
+            return new Rect(left + baseX + _viewOffset.X, baseY + _viewOffset.Y, size.Width * fit, size.Height * fit);
+        }
+
         /// <summary>칸 하나에 그림을 맞춰 그리고 보기 확대·옮김을 입힌다(칸 밖은 잘림). 픽셀 결과는 계단 그대로.</summary>
         private void DrawImage(DrawingContext g, WriteableBitmap? bmp, double left, bool pixel)
         {
             if (bmp is null) return;
             var size = bmp.PixelSize;
-            double fit = Math.Min(Pane / size.Width, Pane / size.Height) * _viewScale;
-            double baseX = (Pane - size.Width * fit / _viewScale) / 2 * _viewScale, baseY = (Pane - size.Height * fit / _viewScale) / 2 * _viewScale;
-            var dest = new Rect(left + baseX + _viewOffset.X, baseY + _viewOffset.Y, size.Width * fit, size.Height * fit);
+            var dest = ImageDest(size, left);
             using (g.PushClip(new Rect(left, 0, Pane, Pane)))
             {
                 AppTheme.DrawChecker(g, dest, 8);
@@ -1254,9 +1319,13 @@ public sealed partial class ModelImportDialog : DialogBase
         public override void Render(DrawingContext g)
         {
             g.FillRectangle(AppTheme.BackBrush, new Rect(Bounds.Size));
-            DrawImage(g, _original, 0, false);
-            DrawImage(g, _pixel, Pane + 4, true);
-            g.DrawLine(AxisPen, new Avalonia.Point(Pane + 2, 0), new Avalonia.Point(Pane + 2, Pane));
+            DrawImage(g, _original, 0, SinglePane);
+            DrawHighlight(g);
+            if (!SinglePane)
+            {
+                DrawImage(g, _pixel, Pane + 4, true);
+                g.DrawLine(AxisPen, new Avalonia.Point(Pane + 2, 0), new Avalonia.Point(Pane + 2, Pane));
+            }
             if (_hover.Length != 0 || _active.Length != 0)
             {
                 // X = pitch, Y = yaw, Z = roll. X·Y 고리는 모델과 함께 돌고, 바깥 Z 고리는 화면에 붙어 있다.
@@ -1268,6 +1337,28 @@ public sealed partial class ModelImportDialog : DialogBase
             DrawAxes(g);
             DrawSun(g);
             DrawDepth(g);
+        }
+
+        private static readonly Pen HighlightPen = new(new SolidColorBrush(Color.FromRgb(255, 211, 91)), 1.5);
+        /// <summary>한 칸 미리보기 그림 위에 겹쳐 그릴 선(그림 픽셀 좌표) — 캔버스에서 가리키는 칸의 상자.</summary>
+        private IReadOnlyList<(System.Numerics.Vector2 A, System.Numerics.Vector2 B)> _highlight = [];
+
+        /// <summary>그림 위에 겹칠 선들(그림 픽셀 좌표, 빈 목록 = 없음).</summary>
+        public void SetHighlight(IReadOnlyList<(System.Numerics.Vector2 A, System.Numerics.Vector2 B)> lines)
+        {
+            _highlight = lines;
+            InvalidateVisual();
+        }
+
+        private void DrawHighlight(DrawingContext g)
+        {
+            if (_highlight.Count == 0 || _original is null) return;
+            var size = _original.PixelSize;
+            var dest = ImageDest(size, 0);
+            double sx = dest.Width / size.Width, sy = dest.Height / size.Height;
+            using (g.PushClip(new Rect(0, 0, Pane, Pane)))
+                foreach (var (a, b) in _highlight)
+                    g.DrawLine(HighlightPen, new Avalonia.Point(dest.X + a.X * sx, dest.Y + a.Y * sy), new Avalonia.Point(dest.X + b.X * sx, dest.Y + b.Y * sy));
         }
 
         /// <summary>
@@ -1348,32 +1439,25 @@ public sealed partial class ModelImportDialog : DialogBase
                 }
         }
 
-        /// <summary>해 손잡이 자리: 빛 구 가운데에서 노란 원(반지름 = 구 × sin 앞뒤) 안의 자리(비율 × 방향).</summary>
+        /// <summary>해 손잡이 자리: 노란 원 가운데에서 비율 × 방향.</summary>
         private Avalonia.Point SunPoint()
         {
-            double ring = LightRadius * Math.Sin(_lightPlane * Math.PI / 180) * _lightFraction;
+            double ring = LightRadius * _lightFraction;
             return new Avalonia.Point(Center.X + ring * Math.Cos(_lightTurn), Center.Y - ring * Math.Sin(_lightTurn));
         }
 
-        /// <summary>빛 단면이 정면에서 몇 도(0 = 카메라 쪽 정면, 180 = 정뒤).</summary>
+        /// <summary>앞뒤 막대 자리(0 = 원기둥 앞 끝, 90 = 옆, 180 = 뒤 끝).</summary>
         private double LightDepth() => _lightPlane;
 
         /// <summary>
-        /// 해 손잡이와 빛 구: 가리키거나 끄는 동안 구의 테두리(점선)와 노란 원 — 지금 앞뒤에서 화면과 나란히 자른 구의 단면(반지름 = 구 × sin 앞뒤,
-        /// 앞쪽 반이면 실선·뒤쪽 반이면 점선)이 보이고, 해는 그 원을 평면으로 보고 원 안 아무 데나 놓인다(가운데 = 정면·정뒤 쪽, 테두리 = 구 위).
-        /// 앞뒤 막대를 움직이면 노란 원이 커졌다 작아지며 앞뒤로 간다.
+        /// 해 손잡이와 노란 원: 가리키거나 끄는 동안 노란 원(빛 원기둥 둘레 — 앞뒤 막대와 상관없이 늘 같은 크기, 앞쪽 반이면 실선·뒤쪽 반이면 점선)이 보이고,
+        /// 해는 그 원 안 아무 데나 놓인다(가운데 = 원기둥 축 = 정면·옆·정뒤 쪽, 테두리 = 원기둥 겉). 막대를 움직여도 원과 해 자리는 그대로이고 빛만 앞뒤로 간다.
         /// </summary>
         private void DrawSun(DrawingContext g)
         {
             var p = SunPoint();
             bool lit = _hover is "sun" or "depth" || _active is "sun" or "depth";
-            if (lit)
-            {
-                double depth = LightDepth();
-                double ring = LightRadius * Math.Sin(depth * Math.PI / 180);
-                g.DrawEllipse(null, LightCirclePen, Center, LightRadius, LightRadius);
-                g.DrawEllipse(null, depth <= 90 ? ConstraintPen : ConstraintBackPen, Center, ring, ring);
-            }
+            if (lit) g.DrawEllipse(null, LightDepth() <= 90 ? ConstraintPen : ConstraintBackPen, Center, LightRadius, LightRadius);
             for (int n = 0; n < 8; n++)
             {
                 double a = n * Math.PI / 4;
@@ -1421,7 +1505,7 @@ public sealed partial class ModelImportDialog : DialogBase
             return "orbit";
         }
 
-        /// <summary>해 끌기: 커서 자리를 빛 구 반지름으로 나눠 알린다(창이 노란 원 안으로 맞춤 — 원 크기는 앞뒤 막대가 정함).</summary>
+        /// <summary>해 끌기: 커서 자리를 노란 원 반지름으로 나눠 알린다(창이 원 안으로 맞춤 — 원 크기는 늘 같음).</summary>
         private void MoveSun(Avalonia.Point p) => LightMoved?.Invoke((p.X - Center.X) / LightRadius, (Center.Y - p.Y) / LightRadius);
 
         protected override void OnPointerPressed(PointerPressedEventArgs e)

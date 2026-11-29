@@ -25,13 +25,14 @@ public sealed class ToolSlotButton : ToggleButton
 
     /// <param name="tools">칸의 도구(이름). 첫 도구가 처음 보이는 도구.</param>
     /// <param name="keyText">도구 단축키 표기(바뀌면 <see cref="RefreshTip"/>).</param>
-    public ToolSlotButton(IReadOnlyList<(ToolKind Tool, string Name)> tools, Func<ToolKind, string> keyText)
+    /// <param name="iconSize">칸 아이콘 크기(작은 도구 막대 — 픽셀로 3D 만들기 — 는 줄여 씀).</param>
+    public ToolSlotButton(IReadOnlyList<(ToolKind Tool, string Name)> tools, Func<ToolKind, string> keyText, double iconSize = Icons.Size)
     {
         if (tools.Count == 0) throw new ArgumentException(UiStrings.S_ToolSlotButton_ToolSlotButton_3CFF705466, nameof(tools));
         _tools = tools;
         _keyText = keyText;
         Current = tools[0].Tool;
-        _icon = MainForm.IconImage(Icons.For(Current), Icons.Size);
+        _icon = MainForm.IconImage(Icons.For(Current), iconSize);
         var content = new Grid { Children = { _icon } };
         if (IsGroup)
             content.Children.Add(new Path

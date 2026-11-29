@@ -216,12 +216,16 @@ public static class TileMapRenderer
                 for (int i = 0; i < 4; i++)
                 {
                     var other = around[i].Set;
+                    var cellSet = around[i].Cell.AutoTile != 0 ? tileset.FindAutoTile(around[i].Cell.AutoTile) : null;
                     int state = other is not null && (other.Id == set.Id || other.CornerRank >= set.CornerRank) ? 1
-                        : set.CornerTarget.Length > 0 && around[i].Cell.AutoTile != 0 && tileset.FindAutoTile(around[i].Cell.AutoTile) is { } t
-                            && string.Equals(t.JoinName, set.CornerTarget, StringComparison.Ordinal) ? 2 : 0;
+                        : set.CornerTarget.Length > 0 && cellSet is not null && string.Equals(cellSet.JoinName, set.CornerTarget, StringComparison.Ordinal) ? 2
+                        : set.CornerPeer.Length > 0 && cellSet is not null && string.Equals(cellSet.JoinName, set.CornerPeer, StringComparison.Ordinal) ? 3 : 0;
                     index = index * b + state;
                 }
                 if (index >= set.CornerTiles.Length || set.CornerTiles[index] is not (> 0 and var tile)) continue;
+                if (set.CornerVariants.TryGetValue(index, out var more) && more.Length > 0
+                    && (int)(AutoTiler.Hash(c.X, c.Y, set.Id) % (ulong)(more.Length + 1)) is > 0 and var pick && more[pick - 1] > 0)
+                    tile = more[pick - 1];
                 // 고르기·지우기가 가리킬 칸: 이 세트로 찍은 칸 중 남동쪽부터
                 int owner = 3;
                 while (owner > 0 && around[owner].Set?.Id != set.Id) owner--;

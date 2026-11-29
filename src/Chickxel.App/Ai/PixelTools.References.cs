@@ -220,7 +220,7 @@ public sealed partial class PixelTools
             if (src.Width > MaxPixelRegion || src.Height > MaxPixelRegion)
                 throw new ToolError(UiStrings.FormatRefs_Tool_TooLargeForPixels(width: src.Width, height: src.Height, max: MaxPixelRegion));
             info["frame"] = f;
-            return TextResult(info.ToJsonString(JsonOptions) + "\n" + PixelRows(src, new Rectangle(0, 0, src.Width, src.Height)));
+            return TextResult(info.ToJsonString(JsonOptions) + "\n" + PixelRows(src, new Rectangle(0, 0, src.Width, src.Height), Point.Empty));
         }
 
         PixelImage image;

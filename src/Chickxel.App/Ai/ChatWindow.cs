@@ -771,7 +771,8 @@ public sealed partial class ChatWindow : Window
         (UiStrings.Chat_Help_GroupLayers, UiStrings.Chat_Help_GroupLayers_Text, ["add_layer", "set_layer", "set_current"]),
         (UiStrings.Chat_Help_GroupParts, UiStrings.Chat_Help_GroupParts_Text, ["add_empty_layer", "add_part", "set_part", "move_layer", "delete_layer"]),
         (UiStrings.Chat_Help_GroupTilemap, UiStrings.Chat_Help_GroupTilemap_Text,
-            ["get_tilemap", "set_tiles", "paint_auto_tile", "clear_tiles", "set_tile_floor", "add_tilemap_layer", "add_tile", "set_tile", "delete_tile"]),
+            ["get_tilemap", "set_tiles", "paint_auto_tile", "clear_tiles", "set_tile_floor", "add_tilemap_layer", "add_tile", "set_tile", "delete_tile",
+             "get_tile_image", "get_tile_pixels", "draw_tile_pixels"]),
         (UiStrings.Chat_Help_GroupSkins, UiStrings.Chat_Help_GroupSkins_Text, ["list_skins", "add_skin", "set_skin", "edit_skin", "list_skin_presets", "save_skin_preset", "apply_skin_preset"]),
         (UiStrings.Chat_Help_GroupEffects, UiStrings.Chat_Help_GroupEffects_Text,
             ["list_effect_types", "get_effects", "add_effect", "set_effect", "remove_effect", "apply_effects", "expand_canvas_for_effects"]),
@@ -1519,7 +1520,7 @@ public sealed partial class ChatWindow : Window
             "draw_pixels" or "set_pixels" or "draw_shape" or "fill" or "clear" or "replace_color" or
             "add_part" or "set_part" or "move_layer" or "delete_layer" or "set_skin" or "edit_skin" or "apply_skin_preset" or
             "add_effect" or "set_effect" or "remove_effect" or "apply_effects" or "resize_canvas" or
-            "set_tiles" or "paint_auto_tile" or "clear_tiles" or "set_tile_floor" or "add_tilemap_layer" or "add_tile" or "set_tile" or "delete_tile";
+            "set_tiles" or "paint_auto_tile" or "clear_tiles" or "set_tile_floor" or "add_tilemap_layer" or "add_tile" or "set_tile" or "delete_tile" or "draw_tile_pixels";
 
         private void HookSession(IChatSession s)
         {

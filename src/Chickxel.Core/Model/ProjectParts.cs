@@ -734,6 +734,12 @@ public sealed class ExportSettings
     /// <summary>JPG 품질 1~100.</summary>
     public int JpegQuality { get => _jpegQuality; set => _jpegQuality = Math.Clamp(value, 1, 100); }
 
+    /// <summary>
+    /// 색 바꾸기용으로 내보낸다(<see cref="Edit.TintBase"/>): 시트 그림을 밝기만 남긴 흰색 명암으로 바꾸고 가장 밝은 곳을 흰색으로 — 엔진에서 스프라이트 색(Unity SpriteRenderer.color,
+    /// Godot modulate)을 고르면 그 색으로 칠해진다. 프레임 시트는 모든 프레임을 한 묶음, 레이어 아틀라스는 레이어마다 한 묶음으로 맞춘다. 프로젝트 그림은 그대로.
+    /// </summary>
+    public bool TintBase { get; set; }
+
     /// <summary>두 결과가 같이 쓰는 시트 설정.</summary>
     public SheetOptions Common { get; private set; } = new();
 
@@ -821,6 +827,7 @@ public sealed class ExportSettings
         PartsFileName = other.PartsFileName;
         ImageFormat = other.ImageFormat;
         JpegQuality = other.JpegQuality;
+        TintBase = other.TintBase;
         Common.CopyFrom(other.Common);
         PartsOverride = other.PartsOverride?.Clone();
         SingleFrameIndex = other.SingleFrameIndex;

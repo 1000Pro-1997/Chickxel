@@ -26,7 +26,8 @@ public sealed partial class MainForm
 
     /// <summary>
     /// 지금 프로젝트의 타일셋 <paramref name="tilesetKey"/>에 든 타일 <paramref name="tileId"/>(그 타일셋 안의 Id) 그림을 새 탭에서 고친다(이미 고치는 중이면 그 탭을 고름).
-    /// 캔버스 = 차지 칸(기준 자리)이고 그림은 그림 위치(<see cref="TileDef.DrawOffset"/>)에 놓여, 차지 칸 밖으로 솟은 부분은 캔버스 밖 그림으로 보인다 — 밖에 더 그려도 된다.
+    /// 캔버스 = 타일 그림(움직이는 타일은 프레임마다 한 장), 캔버스 피벗은 그림 가운데에서 시작한다 — 저장하면 피벗 자리가 차지 칸 가운데에 오도록 놓인다
+    /// (<see cref="SaveTileImageEdit"/>). 캔버스 밖에 그린 것도 그림에 들어간다.
     /// </summary>
     private void EditTileImageOnCanvas(string tilesetKey, int tileId)
     {
@@ -37,13 +38,14 @@ public sealed partial class MainForm
             ShowDocument(open.Doc);
             return;
         }
-        var project = new SpriteProject(def.Width * ts.CellWidth, def.Height * ts.CellHeight);
+        var project = new SpriteProject(def.Image.Width, def.Image.Height);
         for (int f = 1; f < def.FrameCount; f++) project.AddFrame();
         for (int f = 0; f < def.FrameCount; f++)
         {
-            project.SetFullCel(0, f, def.FrameImage(f).Clone(), def.DrawOffset);
+            project.SetFullCel(0, f, def.FrameImage(f).Clone(), Point.Empty);
             if (def.IsAnimated) project.SetFrameDuration(f, def.FrameMs);
         }
+        project.Sprite.DefaultPivot = Pivot.Center;
         project.History.Clear();
         project.IsDirty = false;
         var edit = new TileImageEdit(owner, ts.Key, tileId);
@@ -105,8 +107,9 @@ public sealed partial class MainForm
 
     /// <summary>
     /// 고친 문서를 타일 그림으로 쓴다: 프레임마다 보이는 일반 레이어를 캔버스 밖 그림까지 합쳐(레이어 불투명도만 — 효과는 빼고), 모든 프레임의 그림을 감싼
-    /// 사각형을 그림으로 한다. 캔버스(차지 칸) 왼쪽 위에서 그 사각형까지가 그림 위치가 되므로 위·옆·아래 어디로 넓혀도 차지 칸에 맞는 자리에 그려진다.
-    /// 프레임이 여럿이면 움직이는 타일(장당 시간 = 첫 프레임 길이). 타일셋을 가진 문서가 닫혔거나 타일이 지워졌으면 알리고 쓰지 않는다. 썼으면 true.
+    /// 사각형을 그림으로 하고, 첫 프레임의 캔버스 피벗 자리가 차지 칸 가운데에 오도록 그림 위치(<see cref="TileDef.DrawOffset"/>)를 정한다
+    /// (픽셀 단위로 반올림 — 반 픽셀에 걸리면 오른쪽·아래로 한 픽셀). 피벗을 가운데에서 옮겼으면 탭의 그림도 그만큼 옮기고 피벗을 가운데로 되돌려
+    /// 다시 저장해도 같은 자리. 프레임이 여럿이면 움직이는 타일(장당 시간 = 첫 프레임 길이). 타일셋을 가진 문서가 닫혔거나 타일이 지워졌으면 알리고 쓰지 않는다. 썼으면 true.
     /// </summary>
     private bool SaveTileImageEdit(TileImageEdit edit)
     {
@@ -129,11 +132,45 @@ public sealed partial class MainForm
             return false;
         }
         int frameMs = Math.Max(TileDef.MinFrameMs, p.Frames[0].DurationMs);
-        var next = def.WithFrames(result.Frames, result.Frames.Count > 1 ? frameMs : def.FrameMs) with { DrawOffset = result.Offset };
+        // 피벗일 때·캔버스 가운데일 때 지도에 놓일 차지 칸의 왼쪽 위(캔버스 좌표): 그 반대가 그림 위치에 더할 거리, 둘의 차이가 탭을 다시 맞출 거리
+        var footprint = new Size(def.Width * ts.CellWidth, def.Height * ts.CellHeight);
+        var (pivotX, pivotY) = p.GetFramePivot(0).ToLocalPixel(p.Width, p.Height);
+        var cellAtPivot = TileImagePlacement.FootprintAt(footprint, pivotX, pivotY);
+        var cellAtCenter = TileImagePlacement.FootprintAt(footprint, p.Width / 2f, p.Height / 2f);
+        var offset = new Point(result.Offset.X - cellAtPivot.X, result.Offset.Y - cellAtPivot.Y);
+        var next = def.WithFrames(result.Frames, result.Frames.Count > 1 ? frameMs : def.FrameMs) with { DrawOffset = offset };
         edit.Owner.EditTileset(UiStrings.TileImage_Label, TilesetEdit.ReplaceTile(ts, next));
+        var shift = new Point(cellAtCenter.X - cellAtPivot.X, cellAtCenter.Y - cellAtPivot.Y);
+        if (shift != Point.Empty) RecenterTileImageDoc(p, shift);
         p.IsDirty = false;
-        ShowMessage(UiStrings.FormatTileImage_Saved(name: TileVisuals.TileName(def), count: result.Frames.Count));
+        string name = TileVisuals.TileName(def);
+        ShowMessage(shift == Point.Empty
+            ? UiStrings.FormatTileImage_Saved(name: name, count: result.Frames.Count)
+            : UiStrings.FormatTileImage_SavedMoved(name: name, count: result.Frames.Count, x: shift.X, y: shift.Y));
         return true;
+    }
+
+    /// <summary>
+    /// 피벗에 맞춰 저장한 뒤 탭도 타일과 같게(실행취소 한 단계): 일반 레이어 그림을 <paramref name="shift"/>만큼 옮기고 캔버스 피벗을 가운데로 되돌린다 —
+    /// 탭이 늘 "피벗 = 캔버스 가운데 = 칸 가운데에 오는 자리"인 지금 타일 모습을 보여 준다.
+    /// </summary>
+    private static void RecenterTileImageDoc(SpriteProject p, Point shift)
+    {
+        p.Edit(UiStrings.TileImage_Recenter, ProjectChange.Pixels | ProjectChange.Frames | ProjectChange.Settings, () =>
+        {
+            for (int i = 0; i < p.Layers.Count; i++)
+            {
+                if (p.Layers[i].Kind != LayerKind.Normal) continue;
+                for (int f = 0; f < p.Frames.Count; f++)
+                {
+                    var (image, origin) = p.GetFullCel(i, f);
+                    if (!image.GetOpaqueBounds().IsEmpty) p.SetFullCel(i, f, image, new Point(origin.X + shift.X, origin.Y + shift.Y));
+                }
+            }
+            for (int f = 0; f < p.Frames.Count; f++)
+                if (p.Frames[f].Pivot is not null) p.SetFramePivot(f, null);
+            p.Sprite.DefaultPivot = Pivot.Center;
+        });
     }
 
     /// <summary>
@@ -194,4 +231,17 @@ public sealed partial class MainForm
                 _ => false,
             };
     }
+}
+
+/// <summary>타일 그림 고치기 탭의 놓이는 자리: 캔버스 피벗이 차지 칸 가운데에 온다(저장·캔버스의 칸 테두리가 같은 셈을 씀).</summary>
+internal static class TileImagePlacement
+{
+    /// <summary>
+    /// 피벗 (<paramref name="pivotX"/>, <paramref name="pivotY"/>)(캔버스 픽셀)일 때 지도에서 그림이 놓일 차지 칸의 왼쪽 위(캔버스 좌표) —
+    /// 칸 가운데 − 피벗을 픽셀 단위로 반올림(반 픽셀이면 그림이 오른쪽·아래로 한 픽셀).
+    /// </summary>
+    public static Point FootprintAt(Size footprint, float pivotX, float pivotY)
+        => new(-Round(footprint.Width / 2f - pivotX), -Round(footprint.Height / 2f - pivotY));
+
+    private static int Round(float v) => (int)Math.Round(v, MidpointRounding.AwayFromZero);
 }

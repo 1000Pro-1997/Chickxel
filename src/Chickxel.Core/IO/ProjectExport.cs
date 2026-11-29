@@ -645,13 +645,19 @@ public static partial class ProjectExport
     private static IReadOnlyList<SheetFile> BuildFrameSheets(SpriteProject project, string baseName, WorkStage? stage, EffectRenderCache cache)
     {
         int scale = Sheet(project).Frames.Scale;
-        return FrameOutputs(project, baseName)
+        var files = FrameOutputs(project, baseName)
             .Select(o => new SheetFile(o.Name,
                 project.Sprite.Mode == SpriteMode.Single
                     ? SingleSheet(project, baseName, o.Variants[0], stage, cache, scale)
                     : FrameSheet(project, baseName, o.Frames, o.Tag, o.Variants, stage, cache, scale),
                 o.Tag, Variant: o.Variants.Count == 1 ? o.Variants[0] : null))
             .ToList();
+        // 색 바꾸기용: 모든 파일의 모든 칸을 한 묶음으로(가장 밝은 곳 = 흰색 — 프레임마다 밝기가 흔들리지 않게)
+        if (Sheet(project).TintBase)
+            Edit.TintBase.Apply(files.SelectMany(f => f.Sheet.Entries.Count == 0
+                ? [(f.Sheet.Image, f.Sheet.Image.Bounds)]
+                : f.Sheet.Entries.Select(e => (f.Sheet.Image, e.Rect))));
+        return files;
     }
 
     /// <summary>프레임 하나를 스킨 표대로 입혀 합성(표에 없는 레이어는 지금 스킨, 내보내기에서 뺀 레이어는 자손째 제외).</summary>
@@ -947,6 +953,10 @@ public static partial class ProjectExport
                 Sheet(project).Parts.Scale);
             files.Add(new SheetFile(file.Name, sheet, tag, file.Key.Part, file.Key.SkinName));
         }
+        // 색 바꾸기용: 레이어마다 한 묶음(모든 프레임·스킨·나눈 파일) — 레이어마다 가장 밝은 곳이 흰색이라 SpriteRenderer마다 고른 색 그대로 칠해진다
+        if (Sheet(project).TintBase)
+            foreach (var group in files.SelectMany(f => f.Sheet.Entries.Select(e => (f.Sheet.Image, e))).GroupBy(t => t.e.Part))
+                Edit.TintBase.Apply(group.Select(t => (t.Image, t.e.Rect)));
         return files;
     }
 

@@ -91,6 +91,27 @@ public static class ModelRenderer
     }
 
     /// <summary>
+    /// 월드 자리 <paramref name="point"/>가 <see cref="Render"/>의 그림에서 놓이는 자리(픽셀 단위, 왼쪽 위 = (0, 0)) — 정사영만(원근 설정이어도 정사영으로 셈).
+    /// 칸·모서리 표시를 그림 위에 겹쳐 그릴 때 쓴다. 카메라 계산은 <see cref="Rasterizer"/>와 같다.
+    /// </summary>
+    public static Vector2 ProjectOrthographic(Vector3 point, ModelRenderSettings settings, ModelBounds fit)
+    {
+        ArgumentNullException.ThrowIfNull(settings);
+        var s = Sanitized.From(settings);
+        float yaw = s.Yaw * (MathF.PI / 180), pitch = s.Pitch * (MathF.PI / 180), roll = s.Roll * (MathF.PI / 180);
+        var back = new Vector3(MathF.Sin(yaw) * MathF.Cos(pitch), MathF.Sin(pitch), MathF.Cos(yaw) * MathF.Cos(pitch));
+        var right0 = new Vector3(MathF.Cos(yaw), 0, -MathF.Sin(yaw));
+        var up0 = Vector3.Normalize(Vector3.Cross(back, right0));
+        var right = right0 * MathF.Cos(roll) + up0 * MathF.Sin(roll);
+        var up = up0 * MathF.Cos(roll) - right0 * MathF.Sin(roll);
+        int shortOut = Math.Min(s.Width, s.Height);
+        double scale = Math.Max(1, shortOut - 2 * s.OutlineMargin) * 0.5, half = fit.Radius / s.Zoom;
+        double cx = s.Width * 0.5 + s.PanX * shortOut, cy = s.Height * 0.5 + s.PanY * shortOut;
+        var d = point - fit.Center;
+        return new Vector2((float)(cx + Vector3.Dot(d, right) / half * scale), (float)(cy - Vector3.Dot(d, up) / half * scale));
+    }
+
+    /// <summary>
     /// <paramref name="mesh"/>를 <paramref name="settings"/>대로 그린다. 카메라는 <paramref name="fit"/>(보통 <see cref="Bounds"/> 또는 여러 자세를 합친 범위)에 맞춘다.
     /// 범위가 비었거나 그릴 삼각형이 없으면 바탕만 칠한 그림.
     /// <para>

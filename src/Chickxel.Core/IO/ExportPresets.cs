@@ -28,6 +28,7 @@ public sealed class ExportPreset
     /// <summary>게임 엔진(null = 적용할 때 프로젝트의 엔진을 그대로).</summary>
     public ExportEngine? Engine { get; set; }
     public bool GodotScene { get; set; }
+    public bool TintBase { get; set; }
     public bool WriteSpriteLibrary { get; set; }
     public bool WritePrefab { get; set; }
     public bool WriteAnimations { get; set; }
@@ -46,6 +47,7 @@ public sealed class ExportPreset
         JpegQuality = x.JpegQuality,
         Engine = x.Engine,
         GodotScene = x.GodotScene,
+        TintBase = x.TintBase,
         WriteSpriteLibrary = x.WriteSpriteLibrary,
         WritePrefab = x.WritePrefab,
         WriteAnimations = x.WriteAnimations,
@@ -66,6 +68,7 @@ public sealed class ExportPreset
         x.JpegQuality = JpegQuality;
         if ((Engine ?? WriteMeta switch { true => ExportEngine.Unity, false => ExportEngine.None, null => (ExportEngine?)null }) is { } engine) x.Engine = engine;
         x.GodotScene = GodotScene;
+        x.TintBase = TintBase;
         x.WriteSpriteLibrary = WriteSpriteLibrary;
         x.WritePrefab = WritePrefab;
         x.WriteAnimations = WriteAnimations;
@@ -82,7 +85,7 @@ public sealed class ExportPreset
     public ExportPreset Clone(string? name = null) => new()
     {
         Name = name ?? Name, ExportOnSave = ExportOnSave, ExportFrames = ExportFrames, ExportParts = ExportParts,
-        ImageFormat = ImageFormat, JpegQuality = JpegQuality, WriteMeta = WriteMeta, Engine = Engine, GodotScene = GodotScene, WriteSpriteLibrary = WriteSpriteLibrary,
+        ImageFormat = ImageFormat, JpegQuality = JpegQuality, WriteMeta = WriteMeta, Engine = Engine, GodotScene = GodotScene, TintBase = TintBase, WriteSpriteLibrary = WriteSpriteLibrary,
         WritePrefab = WritePrefab, WriteAnimations = WriteAnimations, Sheet = Sheet.Clone(), PartsSheet = PartsSheet?.Clone(),
     };
 }

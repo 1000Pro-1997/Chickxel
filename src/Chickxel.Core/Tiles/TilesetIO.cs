@@ -81,6 +81,10 @@ public static class TilesetIO
         public List<int>? CornerTiles { get; set; }
         public int? CornerRank { get; set; }
         public string? CornerTarget { get; set; }
+        /// <summary>모서리 격자 상태 3 이웃 무리(<see cref="AutoTileSet.CornerPeer"/>).</summary>
+        public string? CornerPeer { get; set; }
+        /// <summary>모서리 그림 바꿔 쓰기(<see cref="AutoTileSet.CornerVariants"/>: 차례 → 다른 타일 Id). 이 판을 모르는 Chickxel은 무시하고 첫 그림만 그린다.</summary>
+        public Dictionary<string, List<int>>? CornerVariants { get; set; }
     }
 
     private sealed class RuleDto
@@ -178,6 +182,9 @@ public static class TilesetIO
                 CornerTiles = a.IsCorner ? [.. a.CornerTiles] : null,
                 CornerRank = a.IsCorner && a.CornerRank != 0 ? a.CornerRank : null,
                 CornerTarget = a.IsCorner && a.CornerTarget.Length > 0 ? a.CornerTarget : null,
+                CornerPeer = a.IsCorner && a.CornerPeer.Length > 0 ? a.CornerPeer : null,
+                CornerVariants = a.IsCorner && !a.CornerVariants.IsEmpty
+                    ? a.CornerVariants.OrderBy(kv => kv.Key).ToDictionary(kv => kv.Key.ToString(CultureInfo.InvariantCulture), kv => kv.Value.ToList()) : null,
             }).ToList(),
             Sort = tileset.SortMode == TileSortMode.ByPosition ? "position" : null,
         };
@@ -328,9 +335,11 @@ public static class TilesetIO
                 Tiles = [.. (r.Tiles ?? []).Where(c => c is { Length: >= 1 } && c[0] > 0).Select(c => new AutoTileChoice(c[0], c.Length > 1 ? Math.Max(1, c[1]) : 1))],
             })],
             // 모서리 칸 상태 수의 4제곱이 아니면 칸 규칙 세트로 읽는다
-            CornerTiles = a.CornerTiles is { } ct && ct.Count == (int)Math.Pow(string.IsNullOrWhiteSpace(a.CornerTarget) ? 2 : 3, 4) ? [.. ct] : [],
+            CornerTiles = a.CornerTiles is { } ct && ct.Count == (int)Math.Pow(AutoTileSet.CornerBaseOf(a.CornerTarget, a.CornerPeer), 4) ? [.. ct] : [],
             CornerRank = a.CornerRank ?? 0,
             CornerTarget = a.CornerTarget?.Trim() ?? "",
+            CornerPeer = a.CornerPeer?.Trim() ?? "",
+            CornerVariants = ReadCornerVariants(a),
         }).ToList();
         return new Tileset
         {
@@ -343,5 +352,17 @@ public static class TilesetIO
             AutoTiles = [.. autoTiles],
             SortMode = dto.Sort == "position" ? TileSortMode.ByPosition : TileSortMode.ByFloor,
         };
+    }
+
+    /// <summary>모서리 그림 바꿔 쓰기: 올바른 차례(모서리 표 안)의 0보다 큰 Id만. 모서리 표가 없거나 잘못되면 없음.</summary>
+    private static ImmutableDictionary<int, ImmutableArray<int>> ReadCornerVariants(AutoTileDto a)
+    {
+        int count = (int)Math.Pow(AutoTileSet.CornerBaseOf(a.CornerTarget, a.CornerPeer), 4);
+        if (a.CornerVariants is null || a.CornerTiles?.Count != count) return ImmutableDictionary<int, ImmutableArray<int>>.Empty;
+        var b = ImmutableDictionary.CreateBuilder<int, ImmutableArray<int>>();
+        foreach (var (key, ids) in a.CornerVariants)
+            if (int.TryParse(key, NumberStyles.None, CultureInfo.InvariantCulture, out int index) && index < count && ids?.Where(t => t > 0).ToImmutableArray() is { Length: > 0 } list)
+                b[index] = list;
+        return b.ToImmutable();
     }
 }

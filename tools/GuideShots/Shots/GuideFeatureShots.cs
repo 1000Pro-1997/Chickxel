@@ -119,11 +119,11 @@ internal static class GuideFeatureShots
         ShotKit.Set(t, "Thumbnails", false);
         Ctx(m).Structural(() => Project(m).SetCel(Layer(m, "Body"), 2, null));
         k.Settle(350);
-        // The image toggle occupies the title's rightmost end; marks identify toggle and dot/empty cells.
-        var icon = ShotKit.Get<Control>(t, "_thumbIcon");
+        // The Image | Dots choice occupies the title's rightmost end; marks identify it and the dot/empty cells.
+        var icon = ShotKit.Get<Control>(t, "_thumbMode");
         var body = Row(m, Layer(m, "Body"));
         var dots = new Rect(body.X + 270, body.Y, 5 * 20, 22);
-        k.Save(m, crop: R(m, t), marks: [R(m, icon).Inflate(6), dots], firstNumber: 20);
+        k.Save(m, crop: R(m, t), marks: [R(m, icon).Inflate(3), dots], firstNumber: 20);
     }
 
     [Shot("screen-timeline-copy-image")]

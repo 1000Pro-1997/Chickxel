@@ -1,0 +1,1356 @@
+using Chickxel.App.Localization;
+using Chickxel.Core.Edit;
+using Chickxel.Core.Model;
+using Chickxel.Core.Scene3D;
+
+namespace Chickxel.App;
+
+/// <summary>
+/// 픽셀로 3D 만들기: 정면을 그리면 왼쪽·오른쪽·위에서 드러나는 면마다 캔버스가 생기고(<see cref="PixelModel"/>), 그 면들을 그리면 3D 덩어리가 되어
+/// 오른쪽 미리보기(3D 모델 가져오기와 같은 고리·축·빛 손잡이)에서 돌려 볼 수 있다. 그리기는 메인 편집기와 같은 캔버스(<see cref="PixelCanvas"/>)와
+/// 색 패널(<see cref="ColorPanel"/>)로 한다 — 창만의 편집 상태(<see cref="EditorContext"/>)에 고른 캔버스 하나를 작은 프로젝트로 열어
+/// (옆면·윗면이면 아래에 흐린 자동 모양, 위에 면이 지나지 않는 줄을 가린 잠긴 레이어) 그린 것을 모델로 옮긴다.
+/// '3D로 그리기'로 닫으면 부른 쪽이 3D 모델 가져오기 창으로 넘긴다. 창을 어떻게 닫든 그린 것은 <see cref="Model"/>에 남는다.
+/// </summary>
+public sealed class PixelModelDialog : DialogBase
+{
+    private const int MaxUndo = 100;
+    /// <summary>흐린 자동 모양 레이어·가린 줄 레이어의 불투명도.</summary>
+    private const byte GuideOpacity = 90, BlockedOpacity = 170;
+    private static readonly Color32 BlockedColor = new(16, 16, 20);
+
+    private PixelModel _model;
+    /// <summary>지금 캔버스: −1 = 정면, 0 이상 = <see cref="PixelModel.Faces"/> 안 번호.</summary>
+    private int _selected = -1;
+    private readonly Func<(PixelImage? Image, string? Error)>? _documentFront;
+    private readonly ListBox _list;
+    private readonly EditorContext _ctx = new();
+    private readonly PixelCanvas _canvas;
+    private readonly ColorPanel _colors;
+    private readonly PixelModelGuide _guide = new() { Width = 214, Height = 150 };
+    private readonly GroupBox _guideBox;
+    private readonly ModelImportDialog.ModelPreview _preview;
+    private readonly NumericUpDown _width, _height, _depth;
+    private readonly ComboBox _shape;
+    /// <summary>생략한 면의 최대 두께(0 = 깊이 전체).</summary>
+    private readonly NumericUpDown _autoDepth;
+    /// <summary>캔버스에서 마우스가 가리키는 칸(캔버스 좌표, 밖이면 null)과 미리보기 그림을 그린 설정·맞춤 범위 — 3D에 노란 상자로 보인다.</summary>
+    private Point? _hoverCell;
+    private (ModelRenderSettings Settings, ModelBounds Fit)? _shown;
+    private readonly TextBlock _canvasTitle, _canvasHint, _summary;
+    private readonly Button _autoFill, _clear, _undo, _redo, _spin;
+    /// <summary>'색만 칠하기': 켜면 칠해도 모양이 그대로인 곳(파란 테두리 안)만 칠해진다(그 영역을 선택으로 둠).</summary>
+    private readonly ToggleButton _colorOnly;
+    /// <summary>캔버스 옆 작은 도구 막대(메인 도구 막대와 같은 칸 — 글씨·피벗·9-slice는 뺌).</summary>
+    private readonly List<ToolSlotButton> _toolSlots = [];
+    private readonly ToolOptionsPanel _toolOptions;
+    /// <summary>캔버스 크기 모드(Ctrl+Alt+C)에서 원래 그림이 놓일 자리(새 캔버스 좌표) — 적용할 때 옆면·윗면을 같이 옮기려고.</summary>
+    private Rectangle _resizeImage;
+    private readonly List<PixelModel> _undoStack = [], _redoStack = [];
+    /// <summary>마지막으로 확정한 모델 사본(캔버스에서 그린 것이 확정되면 그 전 상태로 실행 취소 목록에 들어감).</summary>
+    private PixelModel _committed;
+    /// <summary>캔버스에 연 프로젝트와 그리는 레이어·자동 모양 레이어 번호(정면이면 자동 모양 레이어 없음 = −1).</summary>
+    private SpriteProject? _project;
+    private int _drawLayer, _guideLayer = -1;
+    /// <summary>미리보기를 만든 때의 모델 사본과 그 덩어리(흐린 자동 모양도 이것으로).</summary>
+    private (PixelModel Model, PixelModelSolid Solid)? _built;
+    /// <summary>그리지 않은(자동) 면을 열었을 때 그리는 레이어에 칠해 둔 자동 모양 — 그대로면 면은 자동, 고치면 null(그 그림이 면의 그림). 정면·그린 면이면 null.</summary>
+    private PixelImage? _autoGhost;
+    private PosedMesh? _mesh;
+    private ModelBounds _fit;
+    private bool _building, _buildAgain, _rendering, _renderAgain, _syncing;
+    /// <summary>캔버스 크기 모드를 적용해 모델에 옮기기를 기다리는 중(그 사이 캔버스 그림을 모델로 읽지 않음 — 옆면이 두 번 밀리지 않게).</summary>
+    private bool _resizePending;
+    private double _yaw = 30, _pitch = 20, _roll;
+    /// <summary>빛 자리(3D 모델 가져오기와 같음): 원기둥 위 앞뒤 막대 자리(0 = 앞 끝 ~ 180 = 뒤 끝)와 노란 원 안 비율·방향(라디안).</summary>
+    private double _lightPlane = 45, _lightFraction = 1, _lightTurn = Math.PI / 2;
+    private double _lightYaw, _lightPitch;
+    private bool _lightBack;
+    private readonly DispatcherTimer _spinTimer;
+    /// <summary>미리보기의 픽셀 다듬기·외곽선(3D 모델 가져오기와 같은 설정 — '3D로 그리기'로 넘기면 가져오기 창도 이 값으로 시작).</summary>
+    private readonly ComboBox _smooth, _outlineObjects, _outlineColorMode;
+    private readonly NumericUpDown _colorCount, _crease, _colorEdge, _outlineWidth, _darken;
+    private readonly CheckBox _hardAlpha, _outer, _outside, _inner, _creaseOn, _colorEdgeOn;
+    private readonly Button _outlineColor;
+    private Color32 _outlineColorValue;
+    /// <summary>지난번 창의 다듬기·외곽선(앱을 끌 때까지 다음 창의 처음 값).</summary>
+    private static ModelRenderSettings s_lastLook = new() { Supersample = 1, OutlineOuter = true };
+    /// <summary>가장자리 다듬기 단계(콤보 순서) — 3D 모델 가져오기와 같음.</summary>
+    private static readonly int[] SmoothLevels = [1, 2, 4, 8];
+
+    /// <param name="model">그릴 모델(창이 고쳐 쓴다 — 닫은 뒤 <see cref="Model"/>).</param>
+    /// <param name="primary">처음 기본색.</param>
+    /// <param name="recentColors">처음 최근 색.</param>
+    /// <param name="palettes">색 패널 팔레트(메인과 같은 것 — 고치면 <see cref="PalettesEdited"/>).</param>
+    /// <param name="pickerMode">색 고르기 방식.</param>
+    /// <param name="toolKeyText">도구 단축키 표기(도구 막대 풍선).</param>
+    /// <param name="documentFront">'문서 그림을 정면으로'가 쓸 그림(문서가 없으면 null — 단추를 숨김).</param>
+    public PixelModelDialog(PixelModel model, Color32 primary, IEnumerable<Color32> recentColors, IEnumerable<NamedPalette> palettes,
+        ColorPickerMode pickerMode, Func<ToolKind, string> toolKeyText, Func<(PixelImage? Image, string? Error)>? documentFront)
+        : base(UiStrings.PixelModel_Title, UiStrings.PixelModel_Render)
+    {
+        _model = model;
+        _committed = model.Clone();
+        _documentFront = documentFront;
+        CancelButtonControl.Content = UiStrings.S_Ui_CloseOnly_11312F9A81;
+        // 창 크기를 바꿀 수 있다(최대화 포함) — 캔버스 칸이 남는 자리를 채운다.
+        CanResize = true;
+        SizeToContent = SizeToContent.Manual;
+        Width = 1500;
+        Height = 880;
+        MinWidth = 1250;
+        MinHeight = 660;
+
+        // ── 왼쪽: 캔버스 목록 · 정면에서 이 면 · 크기 · 생략한 면 ──
+        _list = new ListBox { Height = 230, Width = 214 };
+        _list.SelectionChanged += (_, _) =>
+        {
+            if (_syncing || _list.SelectedItem is not ListBoxItem { Tag: int index }) return;
+            _selected = index;
+            ShowCanvas();
+        };
+        _width = Ui.Num(1, PixelModel.MaxSize, model.Width, 60);
+        _height = Ui.Num(1, PixelModel.MaxSize, model.Height, 60);
+        _depth = Ui.Num(1, PixelModel.MaxSize, model.Depth, 60).Presets(4, 8, 12, 16, 24, 32).Tip(UiStrings.PixelModel_DepthTip);
+        _width.ValueChanged += (_, _) => Resize();
+        _height.ValueChanged += (_, _) => Resize();
+        _depth.ValueChanged += (_, _) =>
+        {
+            if (_syncing || (int)_depth.NumValue() == _model.Depth) return;
+            PushUndo();
+            _model.SetDepth((int)_depth.NumValue());
+            ModelEdited(listChanged: false);
+        };
+        // 순서 = PixelModelShape 값 순서
+        _shape = Ui.Combo(180, UiStrings.PixelModel_ShapeAuto, UiStrings.PixelModel_ShapeStraight, UiStrings.PixelModel_ShapeRound);
+        _shape.SelectionChanged += (_, _) =>
+        {
+            if (_syncing || (PixelModelShape)Math.Max(0, _shape.SelectedIndex) == _model.Shape) return;
+            PushUndo();
+            _model.Shape = (PixelModelShape)Math.Max(0, _shape.SelectedIndex);
+            ModelEdited(listChanged: false, refreshCanvas: false);
+        };
+        _autoDepth = Ui.Num(0, PixelModel.MaxSize, model.AutoDepth, 60).ZeroIsUnlimited(0, 2, 4, 6, 8, 12, 16).Tip(UiStrings.PixelModel_AutoDepthTip);
+        _autoDepth.ValueChanged += (_, _) =>
+        {
+            if (_syncing || (int)_autoDepth.NumValue() == _model.AutoDepth) return;
+            PushUndo();
+            _model.AutoDepth = (int)_autoDepth.NumValue();
+            ModelEdited(listChanged: false, refreshCanvas: false);
+        };
+
+        Grid Rows(params (string Label, Control Content)[] rows)
+        {
+            var grid = new Grid { ColumnDefinitions = { new ColumnDefinition(GridLength.Auto) { SharedSizeGroup = "label" }, new ColumnDefinition(GridLength.Star) } };
+            foreach (var (label, content) in rows)
+            {
+                int row = grid.RowDefinitions.Count;
+                grid.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+                var l = Ui.Label(label);
+                l.VerticalAlignment = VerticalAlignment.Center;
+                Grid.SetRow(l, row);
+                Grid.SetRow(content, row);
+                Grid.SetColumn(content, 1);
+                content.HorizontalAlignment = HorizontalAlignment.Left;
+                grid.Children.Add(l);
+                grid.Children.Add(content);
+            }
+            return grid;
+        }
+        _guideBox = Ui.Group(UiStrings.PixelModel_GuideTitle, _guide);
+        var left = new StackPanel
+        {
+            Spacing = 2,
+            Width = 238,
+            Children =
+            {
+                Ui.Group(UiStrings.PixelModel_Canvases, new StackPanel
+                {
+                    Spacing = 2,
+                    Children = { Ui.Row(Ui.Label(UiStrings.PixelModel_CanvasesLead), Ui.InfoBadge(UiStrings.PixelModel_CanvasesInfo)), _list },
+                }),
+                _guideBox,
+                Ui.Group(UiStrings.PixelModel_GroupSize, Rows(
+                    (UiStrings.PixelModel_FrontSize, Ui.Row(_width, Ui.Label("×"), _height)),
+                    (UiStrings.PixelModel_Depth, _depth))),
+                Ui.Group(UiStrings.PixelModel_GroupAuto, new StackPanel
+                {
+                    Spacing = 2,
+                    Children =
+                    {
+                        Ui.Row(_shape, Ui.InfoBadge(UiStrings.PixelModel_ShapeInfo)),
+                        Ui.Row(Ui.Label(UiStrings.PixelModel_AutoDepth), _autoDepth),
+                    },
+                }),
+            },
+        };
+        Grid.SetIsSharedSizeScope(left, true);
+
+        // ── 가운데: 색 패널 · 작은 도구 막대 · 메인과 같은 캔버스 ──
+        _ctx.Primary = primary;
+        _ctx.RecentColors.AddRange(recentColors.Take(EditorContext.MaxRecentColors));
+        _colors = new ColorPanel(_ctx) { Width = 240 };
+        _colors.SetPalettes(palettes);
+        _colors.PickerMode = pickerMode;
+        _colors.PalettesChanged += (_, _) => PalettesEdited = true;
+        _canvas = new PixelCanvas(_ctx);
+        _canvas.HoverChanged += (_, p) =>
+        {
+            _hoverCell = p;
+            UpdateHighlight();
+        };
+        _ctx.ProjectChanged += (_, e) =>
+        {
+            if (_syncing) return;
+            // 캔버스 크기 모드를 적용함: 정면·깊이를 같이 바꾼다
+            if (e.Change.HasFlag(ProjectChange.Canvas))
+            {
+                _resizePending = true;
+                Dispatcher.UIThread.Post(ResizeFromCanvas);
+                return;
+            }
+            // 끄는 동안의 알림은 미리 옮기기만, 획을 확정(스트로크가 닫힘)할 때 실행 취소 한 단계
+            if (e.Change.HasFlag(ProjectChange.Pixels)) ReadCanvas(commit: _project is not { IsStrokeActive: true });
+        };
+        // 끄는 동안에도 미리보기가 따라오게(그린 셀이 바뀐 때만)
+        _ctx.ViewChanged += (_, _) =>
+        {
+            if (!_syncing) ReadCanvas(commit: false);
+        };
+        _ctx.CanvasResizeChanged += (_, _) =>
+        {
+            if (_ctx.IsCanvasResizing) _resizeImage = _ctx.CanvasResizeImage;
+        };
+        _ctx.ToolChanged += (_, _) => SyncTools();
+        var toolStack = new StackPanel { Orientation = Orientation.Vertical, Spacing = 1 };
+        foreach (var slotTools in MainForm.ToolSlotTools(t => t is not (ToolKind.Text or ToolKind.Pivot or ToolKind.Slice)))
+        {
+            var slot = new ToolSlotButton(slotTools, toolKeyText, ToolIconSize);
+            slot.ToolPicked += t =>
+            {
+                _ctx.Tool = t;
+                SyncTools();
+                _canvas.Focus();
+            };
+            _toolSlots.Add(slot);
+            toolStack.Children.Add(slot);
+        }
+        var toolBar = new Border
+        {
+            Background = AppTheme.PanelBrush,
+            BorderBrush = AppTheme.BorderBrush,
+            BorderThickness = new Thickness(1),
+            Padding = new Thickness(1, 3),
+            Width = ToolIconSize + 12,
+            Child = new ScrollViewer { Content = toolStack, VerticalScrollBarVisibility = ScrollBarVisibility.Hidden, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled },
+        };
+        _undo = Ui.IconButton(VectorIcon.Undo2, UiStrings.PixelModel_Undo, (_, _) => Undo());
+        _redo = Ui.IconButton(VectorIcon.Redo2, UiStrings.PixelModel_Redo, (_, _) => Redo());
+        _autoFill = Ui.Button(VectorIcon.Sparkles, UiStrings.PixelModel_AutoFill, (_, _) => AutoFill()).Tip(UiStrings.PixelModel_AutoFillTip);
+        _clear = Ui.Button(VectorIcon.Trash, UiStrings.PixelModel_Clear, (_, _) => ClearCanvas()).Tip(UiStrings.PixelModel_ClearTip);
+        _colorOnly = new ToggleButton { Content = Ui.IconLabel(VectorIcon.Brush, UiStrings.PixelModel_ColorOnly) }.Tip(UiStrings.PixelModel_ColorOnlyTip);
+        _colorOnly.IsCheckedChanged += (_, _) => ApplyColorOnly();
+        _canvasTitle = Ui.Label("", bold: true);
+        _canvasHint = Ui.Label("");
+        _canvasHint.Foreground = AppTheme.DimTextBrush;
+        _canvasHint.TextWrapping = TextWrapping.Wrap;
+        var sizeHint = Ui.Label(UiStrings.PixelModel_CanvasSizeHint);
+        sizeHint.Foreground = AppTheme.DimTextBrush;
+        sizeHint.TextWrapping = TextWrapping.Wrap;
+        var head = new StackPanel { Spacing = 4, Margin = new Thickness(0, 0, 0, 4), Children = { _canvasTitle, Ui.Row(_undo, _redo, _autoFill, _clear, _colorOnly) } };
+        var foot = new StackPanel { Spacing = 2, Margin = new Thickness(0, 4, 0, 0), Children = { _canvasHint, sizeHint } };
+        DockPanel.SetDock(head, Dock.Top);
+        DockPanel.SetDock(foot, Dock.Bottom);
+        var middle = new DockPanel
+        {
+            Children = { head, foot, new Border { BorderBrush = AppTheme.BorderBrush, BorderThickness = new Thickness(1), Child = _canvas } },
+        };
+        var colorsBox = new Border { BorderBrush = AppTheme.BorderBrush, BorderThickness = new Thickness(1), Child = _colors };
+
+        // ── 오른쪽: 3D 미리보기(3D 모델 가져오기와 같은 돌리기·빛 손잡이) ──
+        _preview = new ModelImportDialog.ModelPreview { SinglePane = true, Width = 330, Height = 330 };
+        // 끄는 쪽으로 모델이 돈다(3D 모델 가져오기와 같음)
+        _preview.Rotated += (dx, dy) =>
+        {
+            _yaw = Wrap(_yaw - dx * 0.5);
+            _pitch = Math.Clamp(_pitch + dy * 0.5, -90, 90);
+            RenderPreview();
+        };
+        _preview.Rolled += degrees =>
+        {
+            _roll = Wrap(_roll + degrees);
+            RenderPreview();
+        };
+        _preview.Faced += (yaw, pitch) =>
+        {
+            (_yaw, _pitch, _roll) = (yaw, pitch, 0);
+            RenderPreview();
+        };
+        _preview.LightMoved += (x, y) =>
+        {
+            ModelImportDialog.ModelPreview.MoveSun(x, y, ref _lightFraction, ref _lightTurn);
+            PlaceLight();
+        };
+        _preview.LightDepthMoved += degrees =>
+        {
+            _lightPlane = Math.Clamp(degrees, 0, 180);
+            PlaceLight();
+        };
+        _spin = Ui.IconButton(VectorIcon.Play, UiStrings.PixelModel_Spin, (_, _) => ToggleSpin());
+        _spinTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(50) };
+        _spinTimer.Tick += (_, _) =>
+        {
+            _yaw = Wrap(_yaw + 3);
+            RenderPreview();
+        };
+        _summary = Ui.Label("");
+        var right = Ui.Group(UiStrings.PixelModel_Preview, new StackPanel
+        {
+            Spacing = 4,
+            Children =
+            {
+                new Border { BorderBrush = AppTheme.BorderBrush, BorderThickness = new Thickness(1), Child = _preview, HorizontalAlignment = HorizontalAlignment.Left },
+                Ui.Row(Ui.Button(UiStrings.PixelModel_ViewFront, (_, _) => Face(0, 0)), Ui.Button(UiStrings.PixelModel_ViewAngle, (_, _) => Face(30, 20)),
+                    Ui.Button(UiStrings.PixelModel_ViewSide, (_, _) => Face(90, 0)), Ui.Button(UiStrings.PixelModel_ViewTop, (_, _) => Face(0, 90)), _spin,
+                    Ui.InfoBadge(UiStrings.PixelModel_PreviewHint)),
+                _summary,
+            },
+        });
+
+        // 미리보기 아래: 3D 모델 가져오기와 같은 픽셀 다듬기·외곽선(접을 수 있음)
+        var look = s_lastLook;
+        _smooth = Ui.Combo(120, UiStrings.Model_SmoothOff, "2×2", "4×4", "8×8").Tip(UiStrings.Model_SmoothTip);
+        _smooth.SelectedIndex = Math.Max(0, Array.IndexOf(SmoothLevels, look.Supersample));
+        _colorCount = Ui.Num(0, 64, look.Colors, 60).Presets(0, 4, 8, 12, 16, 24, 32).Tip(UiStrings.Model_ColorsTip);
+        _hardAlpha = Ui.Check(UiStrings.Model_HardAlpha, look.HardAlpha).Tip(UiStrings.Model_HardAlphaTip);
+        _outer = Ui.Check(UiStrings.Model_OutlineOuter, look.OutlineOuter).Tip(UiStrings.Model_OutlineOuterTip);
+        _outside = Ui.Check(UiStrings.Model_OutlineOutside, look.OutlineOutside).Tip(UiStrings.Model_OutlineOutsideTip);
+        _inner = Ui.Check(UiStrings.Model_OutlineInner, look.OutlineInner).Tip(UiStrings.Model_OutlineInnerTip);
+        _creaseOn = Ui.Check(UiStrings.Model_OutlineCrease, look.OutlineCrease > 0).Tip(UiStrings.Model_OutlineCreaseTip);
+        _crease = Ui.Num(1, 179, look.OutlineCrease > 0 ? (decimal)look.OutlineCrease : 60, 60, increment: 5).Unit("°").Tip(UiStrings.Model_OutlineCreaseTip);
+        _colorEdgeOn = Ui.Check(UiStrings.Model_OutlineColorEdge, look.OutlineColorEdge > 0).Tip(UiStrings.Model_OutlineColorEdgeTip);
+        _colorEdge = Ui.Num(1, 100, look.OutlineColorEdge > 0 ? (decimal)look.OutlineColorEdge : 15, 60, increment: 5).Presets(5, 10, 15, 25, 40).Tip(UiStrings.Model_OutlineColorEdgeTip);
+        // 순서 = ModelOutlineObjects 값 순서
+        _outlineObjects = Ui.Combo(200, UiStrings.Model_OutlineObjectsOff, UiStrings.Model_OutlineObjectsNodes, UiStrings.Model_OutlineObjectsConnected)
+            .Tip(UiStrings.Model_OutlineObjectsTip);
+        _outlineObjects.SelectedIndex = (int)look.OutlineObjects;
+        _outlineWidth = Ui.Num(1, 3, look.OutlineWidth, 50).Unit("px");
+        _outlineColorMode = Ui.Combo(145, UiStrings.Model_OutlineFixed, UiStrings.Model_OutlineDarken).Tip(UiStrings.Model_OutlineColorTip);
+        _outlineColorMode.SelectedIndex = look.OutlineColorMode == ModelOutlineColor.Darken ? 1 : 0;
+        _outlineColor = Ui.Button("", (_, _) => Dispatcher.UIThread.Post(PickOutlineColor)).Tip(UiStrings.Model_OutlineColorPick);
+        SetOutlineColor(look.OutlineColor);
+        _darken = Ui.Num(0, 100, (decimal)Math.Round(look.OutlineDarken * 100), 60, increment: 5).Unit("%").Tip(UiStrings.Model_OutlineDarkenTip);
+        foreach (var c in new[] { _smooth, _outlineObjects, _outlineColorMode }) c.SelectionChanged += (_, _) => LookChanged();
+        foreach (var n in new[] { _colorCount, _crease, _colorEdge, _outlineWidth, _darken }) n.ValueChanged += (_, _) => LookChanged();
+        foreach (var c in new[] { _hardAlpha, _outer, _outside, _inner, _creaseOn, _colorEdgeOn }) c.IsCheckedChanged += (_, _) => LookChanged();
+        var tidyBox = Ui.Foldable(Ui.Group(UiStrings.Model_PixelTidy, Rows(
+            (UiStrings.Model_Smooth, _smooth),
+            (UiStrings.Model_Colors, Ui.Row(_colorCount, _hardAlpha)))));
+        var outlineBox = Ui.Foldable(Ui.Group(UiStrings.Model_Outline, Rows(
+            (UiStrings.Model_OutlineShape, Ui.Row(_outer, _outside, _inner)),
+            (UiStrings.Model_OutlineObjects, _outlineObjects),
+            (UiStrings.Model_OutlineSurface, Ui.Row(_creaseOn, _crease, _colorEdgeOn, _colorEdge)),
+            (UiStrings.Model_OutlineLook, Ui.Row(Ui.Label(UiStrings.Model_OutlineWidth), _outlineWidth, _outlineColorMode, _outlineColor, _darken)))));
+        var rightTop = new StackPanel { Spacing = 2, Children = { right, tidyBox, outlineBox } };
+        Grid.SetIsSharedSizeScope(rightTop, true);
+        SyncLook();
+
+        // 그 아래: 메인 창과 같은 도구 설정(지금 도구의 브러시 크기·도형·채우기 등)
+        _toolOptions = new ToolOptionsPanel(_ctx);
+        var rightColumn = new DockPanel
+        {
+            Width = 450,
+            Children =
+            {
+                rightTop,
+                new Border { BorderBrush = AppTheme.BorderBrush, BorderThickness = new Thickness(1), Margin = new Thickness(2, 4, 2, 0), Child = _toolOptions },
+            },
+        };
+        DockPanel.SetDock(rightTop, Dock.Top);
+
+        // 칸: 왼쪽 목록 | 색 패널 | 도구 막대 | 캔버스(남는 폭) | 미리보기·도구 설정. 대화상자 본문(StackPanel)은 높이를 주지 않으므로 바깥 DockPanel의 채우기 칸에 바로 둔다.
+        var columns = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,Auto,Auto,*,Auto") };
+        left.VerticalAlignment = VerticalAlignment.Top;
+        colorsBox.Margin = new Thickness(10, 0, 0, 0);
+        toolBar.Margin = new Thickness(4, 0, 4, 0);
+        rightColumn.Margin = new Thickness(10, 0, 0, 0);
+        Control[] cells = [left, colorsBox, toolBar, middle, rightColumn];
+        for (int i = 0; i < cells.Length; i++)
+        {
+            Grid.SetColumn(cells[i], i);
+            columns.Children.Add(cells[i]);
+        }
+        var root = (DockPanel)Content!;
+        root.Children.Remove((Control)Body.Parent!);
+        root.Children.Add(columns);
+
+        var open = Ui.Button(VectorIcon.FolderOpen, UiStrings.PixelModel_Open, (_, _) => Dispatcher.UIThread.Post(OpenFile));
+        var save = Ui.Button(VectorIcon.Save, UiStrings.PixelModel_Save, (_, _) => Dispatcher.UIThread.Post(SaveFile));
+        // 초기화: 정면·옆면·윗면 그림과 생략한 면 설정을 비운다(크기·깊이는 그대로, 실행 취소로 되돌림)
+        var reset = Ui.Button(VectorIcon.Refresh, UiStrings.PixelModel_Reset, (_, _) => Dispatcher.UIThread.Post(ResetModel)).Tip(UiStrings.PixelModel_ResetTip);
+        reset.Background = AppTheme.UnsavedBrush;
+        reset.Foreground = Brushes.White;
+        if (reset.Content is StackPanel { Children: [IconView icon, ..] }) icon.Foreground = Brushes.White;
+        Ui.KeepFillOnHover(reset);
+        var footer = Ui.Row(open, save, reset);
+        if (documentFront is not null)
+            footer.Children.Add(Ui.Button(VectorIcon.Image, UiStrings.PixelModel_FromDocument, (_, _) => FromDocument()).Tip(UiStrings.PixelModel_FromDocumentTip));
+        AddFooterLeft(footer);
+
+        OkButton.Click += (_, _) =>
+        {
+            if (_model.Build().Count > 0) return;
+            DialogResult = DialogResult.None;
+            Ui.Info(this, UiStrings.PixelModel_Empty);
+        };
+        // 실행 취소·다시 실행·도구 키는 캔버스가 받기 전에(메인 창에서는 메인 창이 받는 키)
+        AddHandler(KeyDownEvent, OnPreviewKey, RoutingStrategies.Tunnel);
+        Closed += (_, _) =>
+        {
+            _spinTimer.Stop();
+            _ctx.SetProject(null);
+        };
+
+        PlaceLight();
+        _ctx.Tool = ToolKind.Pencil;
+        SyncTools();
+        ModelEdited(listChanged: true);
+    }
+
+    /// <summary>지금 모델(창을 닫은 뒤에도 — 실행 취소로 바뀐 사본일 수 있음).</summary>
+    public PixelModel Model => _model;
+    /// <summary>닫을 때의 기본색·최근 색(메인 편집기로 돌려줌).</summary>
+    public Color32 Primary => _ctx.Primary;
+    public IReadOnlyList<Color32> RecentColors => _ctx.RecentColors;
+    /// <summary>색 패널의 팔레트를 고쳤는지와 지금 팔레트(메인 색 패널로 돌려줌).</summary>
+    public bool PalettesEdited { get; private set; }
+    public IReadOnlyList<NamedPalette> Palettes => _colors.Palettes;
+
+    private PixelModelFace? SelectedFace => _selected >= 0 && _selected < _model.Faces.Count ? _model.Faces[_selected] : null;
+
+    private static double Wrap(double degrees) => (degrees % 360 + 540) % 360 - 180;
+
+    // ───────────── 도구 ─────────────
+
+    /// <summary>작은 도구 막대의 아이콘 크기(메인 도구 막대는 32).</summary>
+    private const int ToolIconSize = 22;
+
+    /// <summary>도구 막대 칸이 지금 도구를 보이게(묶음 칸은 그 도구로 바뀜).</summary>
+    private void SyncTools()
+    {
+        foreach (var slot in _toolSlots)
+        {
+            slot.SetCurrent(_ctx.Tool);
+            slot.IsChecked = slot.Current == _ctx.Tool;
+        }
+    }
+
+    // ───────────── 캔버스 크기(Ctrl+Alt+C) ─────────────
+
+    /// <summary>
+    /// 캔버스 크기 모드를 적용한 뒤: 정면이면 정면 크기, 옆면이면 깊이(가로)·정면 높이(세로), 윗면이면 정면 너비(가로)·깊이(세로)를 바꾸고,
+    /// 정면을 늘린 쪽에 맞춰 옆면·윗면도 옮긴 다음 그 캔버스를 크기 바꾼 그림으로 둔다. 깊이는 정면 쪽에서 잰 자리를 지킨다(옆면은 정면 반대쪽으로 늘리면 그대로 이어짐).
+    /// 칸 수가 1~<see cref="PixelModel.MaxSize"/> 밖이면 알리고 되돌린다.
+    /// </summary>
+    private void ResizeFromCanvas()
+    {
+        _resizePending = false;
+        if (_project is not { } p || _ctx.Project != p) return;
+        var face = SelectedFace;
+        int nw = p.Width, nh = p.Height;
+        if (_resizeImage.Location.IsEmpty && (face is null ? nw == _model.Width && nh == _model.Height : nw == face.Canvas.Width && nh == face.Canvas.Height))
+            return;
+        if (nw > PixelModel.MaxSize || nh > PixelModel.MaxSize)
+        {
+            Ui.Info(this, UiStrings.FormatPixelModel_SizeLimit(max: PixelModel.MaxSize));
+            ShowCanvas();
+            return;
+        }
+        var cel = p.GetCel(_drawLayer, 0)?.Clone() ?? new PixelImage(nw, nh);
+        var (ox, oy) = (_resizeImage.X, _resizeImage.Y);
+        PushUndo(_committed);
+        if (face is null) _model.SetFront(cel, ox, oy);
+        else
+        {
+            var (side, number) = (face.Side, face.Number);
+            if (face.IsBack)
+            {
+                // 뒷면 = 정면 크기를 뒤에서 본 것: 캔버스에서 늘린 쪽은 정면에서 좌우가 바뀐 쪽
+                int fx = nw - _model.Width - ox;
+                if (nw != _model.Width || nh != _model.Height || fx != 0 || oy != 0)
+                {
+                    var front = new PixelImage(nw, nh);
+                    front.Blit(_model.Front, fx, oy);
+                    _model.SetFront(front, fx, oy);
+                }
+            }
+            else
+            {
+                bool vertical = face.IsVertical;
+                // 정면 쪽 길이(옆면 = 높이, 윗면·아랫면 = 너비)
+                if (vertical ? nw != _model.Width || ox != 0 : nh != _model.Height || oy != 0)
+                {
+                    var front = new PixelImage(vertical ? nw : _model.Width, vertical ? _model.Height : nh);
+                    front.Blit(_model.Front, vertical ? ox : 0, vertical ? 0 : oy);
+                    _model.SetFront(front, vertical ? ox : 0, vertical ? 0 : oy);
+                }
+                int depth = vertical ? nh : nw;
+                if (depth != _model.Depth) _model.SetDepth(depth);
+            }
+            if (_model.Faces.FirstOrDefault(f => f.Side == side && f.Number == number) is { } now && now.Canvas.Width == nw && now.Canvas.Height == nh)
+                for (int y = 0; y < nh; y++)
+                    for (int x = 0; x < nw; x++)
+                        now.Canvas.Set(x, y, now.Accepts(x, y) ? cel.Get(x, y) : Color32.Transparent);
+        }
+        ModelEdited(listChanged: true);
+    }
+
+    // ───────────── 실행 취소 ─────────────
+
+    private void PushUndo() => PushUndo(_model.Clone());
+
+    private void PushUndo(PixelModel before)
+    {
+        _undoStack.Add(before);
+        if (_undoStack.Count > MaxUndo) _undoStack.RemoveAt(0);
+        _redoStack.Clear();
+        UpdateUndoButtons();
+    }
+
+    private void Undo() => Step(_undoStack, _redoStack);
+
+    private void Redo() => Step(_redoStack, _undoStack);
+
+    private void Step(List<PixelModel> from, List<PixelModel> to)
+    {
+        if (from.Count == 0 || _project is { IsStrokeActive: true }) return;
+        to.Add(_model.Clone());
+        _model = from[^1];
+        from.RemoveAt(from.Count - 1);
+        ModelEdited(listChanged: true);
+    }
+
+    private void UpdateUndoButtons()
+    {
+        _undo.IsEnabled = _undoStack.Count > 0;
+        _redo.IsEnabled = _redoStack.Count > 0;
+    }
+
+    // ───────────── 모델 바꾸기 ─────────────
+
+    /// <summary>정면 크기 칸: 정면을 아래 가운데에 붙여 늘리거나 줄인다(옆면·윗면도 같이 옮김).</summary>
+    private void Resize()
+    {
+        if (_syncing) return;
+        int w = (int)_width.NumValue(), h = (int)_height.NumValue();
+        if (w == _model.Width && h == _model.Height) return;
+        PushUndo();
+        var (dx, dy) = PixelImage.AnchorOffset(_model.Width, _model.Height, w, h, Anchor.BottomCenter);
+        _model.SetFront(_model.Front.ResizeCanvas(w, h, Anchor.BottomCenter), dx, dy);
+        ModelEdited(listChanged: true);
+    }
+
+    private void FromDocument()
+    {
+        if (_documentFront is null) return;
+        var (image, error) = _documentFront();
+        if (image is null)
+        {
+            Ui.Info(this, error ?? UiStrings.PixelModel_DocumentEmpty);
+            return;
+        }
+        PushUndo();
+        _model.SetFront(image, (image.Width - _model.Width) / 2, image.Height - _model.Height);
+        ModelEdited(listChanged: true);
+    }
+
+    private void AutoFill()
+    {
+        if (SelectedFace is not { } face || Ghost() is not { } view) return;
+        PushUndo();
+        for (int y = 0; y < view.Height; y++)
+            for (int x = 0; x < view.Width; x++)
+                if (face.Accepts(x, y) && face.Canvas.Get(x, y).A == 0 && view.Get(x, y).A > 0) face.Canvas.Set(x, y, view.Get(x, y));
+        ModelEdited(listChanged: false);
+        RefreshList();
+    }
+
+    private void ClearCanvas()
+    {
+        var image = SelectedFace?.Canvas ?? _model.Front;
+        if (image.IsRegionEmpty(image.Bounds)) return;
+        PushUndo();
+        image.Clear();
+        ModelEdited(listChanged: _selected < 0, frontEdited: _selected < 0);
+        RefreshList();
+    }
+
+    /// <summary>
+    /// 캔버스 프로젝트의 그린 셀을 모델로 옮긴다(면이 지나지 않는 줄은 빼고). <paramref name="commit"/>이면 그리기가 확정된 것 —
+    /// 그 전 상태를 실행 취소 목록에 넣는다. 끄는 동안(확정 전)에는 바뀐 때만 미리보기를 다시 만든다.
+    /// </summary>
+    private void ReadCanvas(bool commit)
+    {
+        if (_project is null || _ctx.Project != _project || _resizePending || _ctx.IsCanvasResizing) return;
+        // 그리지 않은 면에 칠해 둔 자동 모양 그대로면 모델은 그대로(자동) — 한 칸이라도 고치면 그 그림 전체가 이 면의 그림이 된다
+        if (_autoGhost is not null)
+        {
+            var now = _project.GetCel(_drawLayer, 0);
+            if (now is null ? _autoGhost.IsRegionEmpty(_autoGhost.Bounds) : now.ContentEquals(_autoGhost)) return;
+            _autoGhost = null;
+            _autoFill.IsEnabled = true;
+        }
+        var cel = _project.GetCel(_drawLayer, 0);
+        var face = SelectedFace;
+        var target = face?.Canvas ?? _model.Front;
+        if (target.Width != _project.Width || target.Height != _project.Height) return;
+        bool changed = false;
+        for (int y = 0; y < target.Height; y++)
+            for (int x = 0; x < target.Width; x++)
+            {
+                var c = face is null || face.Accepts(x, y) ? cel?.Get(x, y) ?? Color32.Transparent : Color32.Transparent;
+                if (target.Get(x, y) == c) continue;
+                target.Set(x, y, c);
+                changed = true;
+            }
+        if (commit)
+        {
+            // 확정 전에 옮겨 둔 변경도 이 한 단계로 묶는다(끄는 동안 미리 옮겼어도 확정 전 사본은 그대로)
+            if (changed || !SameCanvas(_committed)) PushUndo(_committed);
+            ModelEdited(listChanged: true, frontEdited: face is null || face.IsBack, refreshCanvas: false);
+        }
+        // 뒷면은 정면 밖에도 그려 덩어리 모양(면 나누기)을 바꾸므로 정면처럼 다시 나눈다
+        else if (changed) ModelEdited(listChanged: false, frontEdited: face is null || face.IsBack, refreshCanvas: false, live: true);
+    }
+
+    /// <summary>확정한 사본과 지금 고른 캔버스가 같은지.</summary>
+    private bool SameCanvas(PixelModel committed)
+    {
+        if (SelectedFace is not { } face) return committed.Front.ContentEquals(_model.Front);
+        return _selected < committed.Faces.Count && committed.Faces[_selected].Canvas.ContentEquals(face.Canvas);
+    }
+
+    /// <summary>
+    /// 모델을 고친 뒤: 정면을 고쳤으면 면을 다시 나누고, 숫자 칸·목록을 맞추고, <paramref name="refreshCanvas"/>면 캔버스를 다시 열고, 미리보기를 다시 만든다.
+    /// <paramref name="live"/>가 아니면(확정) 지금 모델을 확정 사본으로 남긴다.
+    /// </summary>
+    private void ModelEdited(bool listChanged, bool frontEdited = false, bool refreshCanvas = true, bool live = false)
+    {
+        if (frontEdited)
+        {
+            int before = _model.Faces.Count;
+            _model.FrontChanged();
+            listChanged |= before != _model.Faces.Count;
+        }
+        _syncing = true;
+        try
+        {
+            _width.Value = _model.Width;
+            _height.Value = _model.Height;
+            _depth.Value = _model.Depth;
+            _shape.SelectedIndex = (int)_model.Shape;
+            _autoDepth.Value = _model.AutoDepth;
+        }
+        finally
+        {
+            _syncing = false;
+        }
+        if (listChanged) RefreshList();
+        if (refreshCanvas) ShowCanvas();
+        else UpdateGuide();
+        if (!live) _committed = _model.Clone();
+        UpdateUndoButtons();
+        ScheduleBuild();
+    }
+
+    // ───────────── 캔버스 목록·보이기 ─────────────
+
+    /// <summary>캔버스 이름: 그 쪽에서 바로 보이는 면은 "왼쪽", 숨은 겹은 "왼쪽 · 안쪽 1"처럼 겹 차례.</summary>
+    private static string FaceName(PixelModelFace f)
+    {
+        var name = f.Side switch
+        {
+            PixelModelSide.Back => UiStrings.PixelModel_FaceBack,
+            PixelModelSide.Left => UiStrings.PixelModel_FaceLeft,
+            PixelModelSide.Right => UiStrings.PixelModel_FaceRight,
+            PixelModelSide.Top => UiStrings.PixelModel_FaceTop,
+            _ => UiStrings.PixelModel_FaceBottom,
+        };
+        return f.Layer > 0 ? name + " · " + UiStrings.FormatPixelModel_FaceInner(number: f.Layer) : name;
+    }
+
+    /// <summary>목록을 다시 채운다(고른 캔버스는 같은 쪽·번호의 면으로 이어감, 없으면 정면 — 바뀌면 캔버스도 다시 엶).</summary>
+    private void RefreshList()
+    {
+        var keep = SelectedFace is { } sel ? (sel.Side, sel.Number) : default((PixelModelSide, int)?);
+        int was = _selected;
+        _syncing = true;
+        try
+        {
+            _list.Items.Clear();
+            var brushes = ShareBrushes();
+            _list.Items.Add(Item(UiStrings.PixelModel_Front, null, -1, null,
+                _model.FrontShare() is { } frontShare && brushes.TryGetValue(-1, out var frontBrush) ? ShareChip(-1, frontShare, frontBrush) : null));
+            int select = 0;
+            for (int i = 0; i < _model.Faces.Count; i++)
+            {
+                var f = _model.Faces[i];
+                string tip = f.IsVertical
+                    ? UiStrings.FormatPixelModel_ColumnsTip(first: f.First + 1, last: f.Last + 1)
+                    : UiStrings.FormatPixelModel_RowsTip(first: f.First + 1, last: f.Last + 1);
+                _list.Items.Add(Item(FaceName(f), f.IsDrawn ? UiStrings.PixelModel_StateDrawn : UiStrings.PixelModel_StateAuto, i, tip,
+                    _model.Share(f) is { } share && brushes.TryGetValue(i, out var brush) ? ShareChip(i, share, brush) : null));
+                if (keep is { } k && f.Side == k.Item1 && f.Number == k.Item2) select = i + 1;
+            }
+            _list.SelectedIndex = select;
+            _selected = select - 1;
+        }
+        finally
+        {
+            _syncing = false;
+        }
+        if (_selected != was) ShowCanvas();
+    }
+
+    private static ListBoxItem Item(string name, string? state, int index, string? tip, Control? chip = null)
+    {
+        var row = new DockPanel();
+        if (state is not null)
+        {
+            var s = Ui.Label(state);
+            s.Foreground = AppTheme.DimTextBrush;
+            DockPanel.SetDock(s, Dock.Right);
+            row.Children.Add(s);
+        }
+        if (chip is not null)
+        {
+            DockPanel.SetDock(chip, Dock.Right);
+            row.Children.Add(chip);
+        }
+        row.Children.Add(Ui.Label(name));
+        return new ListBoxItem { Content = row, Tag = index, Padding = new Thickness(6, 2) }.Tip(tip);
+    }
+
+    /// <summary>서로 나눠 맡는 면끼리 같은 색인 몫 태그 색(묶음마다 다른 색, 목록 차례로 돌려 씀).</summary>
+    private static readonly IBrush[] ShareBrushPalette =
+    [
+        new SolidColorBrush(Color.FromRgb(58, 120, 200)),
+        new SolidColorBrush(Color.FromRgb(200, 112, 40)),
+        new SolidColorBrush(Color.FromRgb(60, 150, 80)),
+        new SolidColorBrush(Color.FromRgb(150, 80, 200)),
+        new SolidColorBrush(Color.FromRgb(30, 150, 160)),
+        new SolidColorBrush(Color.FromRgb(200, 70, 130)),
+        new SolidColorBrush(Color.FromRgb(160, 140, 40)),
+        new SolidColorBrush(Color.FromRgb(190, 60, 60)),
+    ];
+
+    /// <summary>
+    /// 몫 태그 색: 서로 나눠 맡는 면(<see cref="PixelModel.SharePairs"/>)을 이어 묶고, 묶음마다 다른 색을 목록 차례(정면 → 면 차례)로 준다. 키 = 면 번호(−1 = 정면).
+    /// </summary>
+    private Dictionary<int, IBrush> ShareBrushes()
+    {
+        var parent = new Dictionary<int, int>();
+        int Find(int a)
+        {
+            while (parent.TryGetValue(a, out int p) && p != a) a = p;
+            return a;
+        }
+        foreach (var (a, b) in _model.SharePairs())
+        {
+            parent.TryAdd(a, a);
+            parent.TryAdd(b, b);
+            int ra = Find(a), rb = Find(b);
+            if (ra != rb) parent[Math.Max(ra, rb)] = Math.Min(ra, rb);
+        }
+        var colorOf = new Dictionary<int, IBrush>();
+        var result = new Dictionary<int, IBrush>();
+        foreach (int i in parent.Keys.Order())
+        {
+            int root = Find(i);
+            if (!colorOf.TryGetValue(root, out var brush)) colorOf[root] = brush = ShareBrushPalette[colorOf.Count % ShareBrushPalette.Length];
+            result[i] = brush;
+        }
+        return result;
+    }
+
+    /// <summary>목록 줄의 몫(<paramref name="index"/> = 면 번호, −1 = 정면): 정한 칸 수(null = 자동)와 지금 맡는 칸 수.</summary>
+    private int? ReachOf(int index) => index < 0 ? _model.FrontReach : _model.Faces[index].Reach;
+
+    private int? ShareOf(int index) => index < 0 ? _model.FrontShare() : index < _model.Faces.Count ? _model.Share(_model.Faces[index]) : null;
+
+    /// <summary>
+    /// 맞은편 면과 함께 그린 면의 몫 태그("N칸" — 정한 값이면 채우고 자동이면 테두리만). <paramref name="index"/>는 면 번호(−1 = 정면). 누르면 몫을 바꾸는 작은 창.
+    /// </summary>
+    private Border ShareChip(int index, int share, IBrush brush)
+    {
+        var text = Ui.Label("");
+        text.FontSize = 11;
+        var chip = new Border
+        {
+            Child = text,
+            Tag = index,
+            BorderBrush = brush,
+            BorderThickness = new Thickness(1),
+            CornerRadius = new CornerRadius(3),
+            Padding = new Thickness(5, 0),
+            Margin = new Thickness(0, 0, 6, 0),
+            VerticalAlignment = VerticalAlignment.Center,
+            Cursor = new Cursor(StandardCursorType.Hand),
+        };
+        StyleChip(chip, share);
+        chip.Tip(UiStrings.PixelModel_ShareTip);
+        chip.PointerPressed += (_, e) =>
+        {
+            e.Handled = true;
+            EditShare(chip, index);
+        };
+        return chip;
+    }
+
+    private void StyleChip(Border chip, int share)
+    {
+        int index = (int)chip.Tag!;
+        var brush = chip.BorderBrush;
+        bool set = ReachOf(index) is not null;
+        chip.Background = set ? brush : Brushes.Transparent;
+        var text = (TextBlock)chip.Child!;
+        text.Text = UiStrings.FormatPixelModel_ShareCells(cells: share);
+        text.Foreground = set ? Brushes.White : AppTheme.TextBrush;
+    }
+
+    /// <summary>목록을 다시 만들지 않고 몫 태그만 지금 값으로(맞은편 몫도 같이 바뀌므로 모두).</summary>
+    private void UpdateShareChips()
+    {
+        foreach (var item in _list.Items.OfType<ListBoxItem>())
+            if (item.Content is DockPanel row && row.Children.OfType<Border>().FirstOrDefault() is { Tag: int i } chip && ShareOf(i) is { } share)
+                StyleChip(chip, share);
+    }
+
+    /// <summary>
+    /// 몫 태그를 누름: 칸 수(0 ~ 나누는 길이 — 옆면은 정면 너비, 윗면·아랫면은 높이, 정면·뒷면은 깊이)와 '자동' 단추가 있는 작은 창 — 바꾸는 즉시 적용(실행 취소 됨).
+    /// </summary>
+    private void EditShare(Control anchor, int index)
+    {
+        if (ShareOf(index) is not { } share) return;
+        var face = index < 0 ? null : _model.Faces[index];
+        int max = face switch
+        {
+            null or { IsBack: true } => _model.Depth,
+            { IsVertical: true } => _model.Height,
+            _ => _model.Width,
+        };
+        var cells = Ui.Num(0, max, share, 60);
+        void Apply(int? reach)
+        {
+            if (index < 0)
+            {
+                if (_model.FrontReach == reach) return;
+                PushUndo();
+                _model.FrontReach = reach;
+            }
+            else
+            {
+                // 실행 취소·다시 실행으로 모델이 바뀌었으면 같은 자리의 면
+                if (index >= _model.Faces.Count || _model.Faces[index] is not { } f || f.Side != face!.Side || f.Number != face.Number || f.Reach == reach) return;
+                PushUndo();
+                f.Reach = reach;
+            }
+            ModelEdited(listChanged: false, refreshCanvas: false);
+            UpdateShareChips();
+        }
+        cells.ValueChanged += (_, _) =>
+        {
+            if (!_syncing) Apply((int)cells.NumValue());
+        };
+        var auto = Ui.Button(VectorIcon.Refresh, UiStrings.PixelModel_ShareAuto, (_, _) =>
+        {
+            Apply(null);
+            if (ShareOf(index) is { } now)
+            {
+                _syncing = true;
+                try { cells.Value = now; }
+                finally { _syncing = false; }
+            }
+        }).Tip(UiStrings.PixelModel_ShareAutoTip);
+        var lead = Ui.Label(UiStrings.PixelModel_ShareLead);
+        lead.TextWrapping = TextWrapping.Wrap;
+        lead.MaxWidth = 260;
+        lead.Foreground = AppTheme.DimTextBrush;
+        var flyout = new Flyout
+        {
+            Placement = PlacementMode.RightEdgeAlignedTop,
+            Content = new StackPanel { Spacing = 6, Margin = new Thickness(4), Children = { Ui.Row(Ui.Label(UiStrings.PixelModel_ShareCellsLabel), cells, auto), lead } },
+        };
+        PopupMenus.Show(anchor, flyout);
+    }
+
+    /// <summary>
+    /// 고른 캔버스를 작은 프로젝트로 캔버스에 연다: 정면이면 그리는 레이어 하나, 옆면·윗면이면 아래 흐린 자동 모양(잠김) · 그리는 레이어 ·
+    /// 위 면이 지나지 않는 줄 가림(잠김). 크기가 같으면 보기 확대·자리는 그대로.
+    /// </summary>
+    private void ShowCanvas()
+    {
+        var face = SelectedFace;
+        var image = face?.Canvas ?? _model.Front;
+        bool sameSize = _project is { } old && old.Width == image.Width && old.Height == image.Height;
+        SpriteProject p;
+        if (face is null)
+        {
+            p = SpriteProject.FromImage(image, UiStrings.PixelModel_LayerDraw);
+            _drawLayer = 0;
+            _guideLayer = -1;
+            _autoGhost = null;
+        }
+        else
+        {
+            // 그리지 않은 면은 자동 모양을 그리는 레이어에 칠해 둔다(지우개로 깎고 연필로 더하기 — 고치기 전까지는 자동 그대로), 그린 면은 아래에 흐리게
+            bool auto = !face.IsDrawn;
+            var ghost = Ghost();
+            p = SpriteProject.FromImage(auto ? new PixelImage(image.Width, image.Height) : ghost ?? new PixelImage(image.Width, image.Height), UiStrings.PixelModel_LayerGuide);
+            p.Layers[0].Locked = true;
+            p.Layers[0].Opacity = GuideOpacity;
+            p.AddLayer(null, UiStrings.PixelModel_LayerDraw);
+            var draw = auto ? ghost : image;
+            p.SetCel(1, 0, draw is null || draw.IsRegionEmpty(draw.Bounds) ? null : draw.Clone());
+            _autoGhost = auto ? ghost?.Clone() ?? new PixelImage(image.Width, image.Height) : null;
+            var blocked = new PixelImage(image.Width, image.Height);
+            for (int y = 0; y < image.Height; y++)
+                for (int x = 0; x < image.Width; x++)
+                    if (!face.Accepts(x, y)) blocked.Set(x, y, BlockedColor);
+            var cover = p.AddLayer(null, UiStrings.PixelModel_LayerBlocked);
+            cover.Locked = true;
+            cover.Opacity = BlockedOpacity;
+            if (!blocked.IsRegionEmpty(blocked.Bounds)) p.SetCel(2, 0, blocked);
+            _drawLayer = 1;
+            _guideLayer = 0;
+        }
+        p.History.Clear();
+        _syncing = true;
+        try
+        {
+            _project = p;
+            _ctx.SetProject(p);
+            _ctx.SetCurrentLayer(_drawLayer);
+        }
+        finally
+        {
+            _syncing = false;
+        }
+        if (!sameSize) Dispatcher.UIThread.Post(_canvas.FitToWindow, DispatcherPriority.Background);
+        _canvasTitle.Text = face is null ? UiStrings.PixelModel_Front : FaceName(face);
+        _canvasHint.Text = face?.Side switch
+        {
+            null => UiStrings.PixelModel_HintFront,
+            PixelModelSide.Back => UiStrings.PixelModel_HintBack,
+            PixelModelSide.Left => UiStrings.PixelModel_HintLeft,
+            PixelModelSide.Right => UiStrings.PixelModel_HintRight,
+            PixelModelSide.Top => UiStrings.PixelModel_HintTop,
+            _ => UiStrings.PixelModel_HintBottom,
+        };
+        _autoFill.IsEnabled = face is not null && _autoGhost is null;
+        UpdateShapeGuide();
+        UpdateGuide();
+    }
+
+    /// <summary>'정면에서 이 면': 정면 그림 위에 고른 면이 드러나는 칸(정면을 고르면 상자를 숨김).</summary>
+    private void UpdateGuide()
+    {
+        var face = SelectedFace;
+        _guideBox.IsVisible = face is not null;
+        if (face is not null)
+            _guide.Show(_model.Front, _model.EdgeCells(face),
+                [.. _model.FacesOf(face.Side).Where(f => f != face).SelectMany(_model.EdgeCells)]);
+    }
+
+    /// <summary>고른 면 쪽에서 본 지금 덩어리(마지막으로 만든 미리보기 기준 — 면이 달라졌으면 없음).</summary>
+    private PixelImage? Ghost()
+    {
+        if (_selected < 0 || _built is not { } built || built.Model.Faces.Count != _model.Faces.Count) return null;
+        var face = built.Model.Faces[_selected];
+        var mine = _model.Faces[_selected];
+        if (face.Side != mine.Side || face.Canvas.Width != mine.Canvas.Width || face.Canvas.Height != mine.Canvas.Height) return null;
+        return built.Model.View(built.Solid, face);
+    }
+
+    /// <summary>
+    /// 캔버스의 자동 모양을 새 덩어리로 바꾼다(그리는 중이면 다음에): 아직 고치지 않은 면이면 그리는 레이어에 칠해 둔 자동 모양을, 그린 면이면 아래 흐린 레이어를.
+    /// </summary>
+    private void UpdateGhostLayer()
+    {
+        if (_guideLayer < 0 || _project is not { } p || p.IsStrokeActive || _ctx.Project != p) return;
+        var ghost = Ghost();
+        if (ghost is null) return;
+        int layer = _autoGhost is not null ? _drawLayer : _guideLayer;
+        if (p.GetCel(layer, 0) is { } now ? now.ContentEquals(ghost) : ghost.IsRegionEmpty(ghost.Bounds)) return;
+        _syncing = true;
+        try
+        {
+            p.SetCel(layer, 0, ghost.IsRegionEmpty(ghost.Bounds) ? null : ghost.Clone());
+            p.History.Clear();
+            if (_autoGhost is not null) _autoGhost = ghost;
+        }
+        finally
+        {
+            _syncing = false;
+        }
+    }
+
+    /// <summary>
+    /// 칠해도 모양이 그대로인 곳(정면은 칠한 칸, 옆면·윗면은 지금 덩어리를 그 쪽에서 본 칸 — 덩어리가 아직 안 맞으면 없음)을
+    /// 캔버스에 파란 테두리로 보이고, '색만 칠하기'가 켜져 있으면 그 영역을 선택으로 둔다.
+    /// </summary>
+    private void UpdateShapeGuide()
+    {
+        var image = SelectedFace is null ? _model.Front : Ghost();
+        PixelMask? mask = null;
+        if (image is not null)
+        {
+            var bits = new bool[image.Width * image.Height];
+            bool any = false;
+            for (int y = 0; y < image.Height; y++)
+                for (int x = 0; x < image.Width; x++)
+                    if (image.Get(x, y).A > 0) any = bits[y * image.Width + x] = true;
+            if (any) mask = new PixelMask(image.Bounds, bits);
+        }
+        _canvas.GuideRegion = mask;
+        ApplyColorOnly();
+    }
+
+    /// <summary>'색만 칠하기'를 캔버스 선택으로: 켜져 있으면 파란 테두리 안을 선택(그리기가 그 안으로만), 꺼지면 선택 해제. 그리는 중이면 다음에.</summary>
+    private void ApplyColorOnly()
+    {
+        if (_project is not { } p || _ctx.Project != p || p.IsStrokeActive) return;
+        var sel = _ctx.Selection;
+        _syncing = true;
+        try
+        {
+            if (_colorOnly.IsChecked == true && _canvas.GuideRegion is { } region) sel.Select(_ctx.EditImageOrEmpty, region);
+            else if (sel.HasSelection) sel.Deselect(_ctx.EditImageOrEmpty);
+        }
+        finally
+        {
+            _syncing = false;
+        }
+    }
+
+    // ───────────── 미리보기 ─────────────
+
+    /// <summary>덩어리와 삼각형 묶음을 뒤에서 다시 만든다(만드는 중이면 끝난 뒤 한 번 더).</summary>
+    private void ScheduleBuild()
+    {
+        if (_building)
+        {
+            _buildAgain = true;
+            return;
+        }
+        _building = true;
+        var snapshot = _model.Clone();
+        Task.Run(() =>
+        {
+            var solid = snapshot.Build();
+            return (snapshot, solid, solid.Mesh());
+        }).ContinueWith(t => Dispatcher.UIThread.Post(() =>
+        {
+            _building = false;
+            if (t.IsCompletedSuccessfully)
+            {
+                var (model, solid, mesh) = t.Result;
+                _built = (model, solid);
+                _mesh = mesh;
+                // 맞춤 범위 = 칸 상자 전체(정면·깊이 그대로 — 그리는 동안 크기가 흔들리지 않게)
+                _fit = new ModelBounds(new System.Numerics.Vector3(-model.Width / 2f, -model.Height / 2f, -model.Depth / 2f),
+                    new System.Numerics.Vector3(model.Width / 2f, model.Height / 2f, model.Depth / 2f));
+                _summary.Text = UiStrings.FormatPixelModel_Summary(cells: solid.Count, faces: model.Faces.Count);
+                UpdateGhostLayer();
+                UpdateShapeGuide();
+                RenderPreview();
+            }
+            if (_buildAgain)
+            {
+                _buildAgain = false;
+                ScheduleBuild();
+            }
+        }), TaskScheduler.Default);
+    }
+
+    private void Face(double yaw, double pitch)
+    {
+        (_yaw, _pitch, _roll) = (yaw, pitch, 0);
+        RenderPreview();
+    }
+
+    /// <summary>빛을 단면 자리 쪽으로 둔다(3D 모델 가져오기와 같은 계산 — 방향이 없으면 그대로).</summary>
+    private void PlaceLight()
+    {
+        if (ModelImportDialog.ModelPreview.LightAngles(_lightPlane, _lightFraction, _lightTurn) is { } light)
+            (_lightYaw, _lightPitch, _lightBack) = light;
+        RenderPreview();
+    }
+
+    private void ToggleSpin()
+    {
+        if (_spinTimer.IsEnabled) _spinTimer.Stop();
+        else _spinTimer.Start();
+        _spin.Content = Ui.Icon(_spinTimer.IsEnabled ? VectorIcon.Pause : VectorIcon.Play, 14);
+    }
+
+    /// <summary>
+    /// 미리보기 그리기 설정(크기 빼고): 보는 각도·빛과 픽셀 다듬기·외곽선 — '3D로 그리기'로 3D 모델 가져오기 창에 넘긴다(<see cref="ModelImportDialog.ApplyLook"/>).
+    /// </summary>
+    public ModelRenderSettings Look => new()
+    {
+        Yaw = (float)_yaw,
+        Pitch = (float)_pitch,
+        Roll = (float)_roll,
+        LightYaw = (float)_lightYaw,
+        LightPitch = (float)_lightPitch,
+        LightBack = _lightBack,
+        Ambient = 0.5f,
+        LightStrength = 0.7f,
+        Supersample = SmoothLevels[Math.Clamp(_smooth.SelectedIndex, 0, SmoothLevels.Length - 1)],
+        HardAlpha = _hardAlpha.On(),
+        Colors = (int)_colorCount.NumValue() == 1 ? 2 : (int)_colorCount.NumValue(),
+        OutlineOuter = _outer.On(),
+        OutlineOutside = _outside.On(),
+        OutlineInner = _inner.On(),
+        OutlineCrease = _creaseOn.On() ? (float)_crease.NumValue() : 0,
+        OutlineColorEdge = _colorEdgeOn.On() ? (float)_colorEdge.NumValue() : 0,
+        OutlineObjects = (ModelOutlineObjects)Math.Max(0, _outlineObjects.SelectedIndex),
+        OutlineWidth = (int)_outlineWidth.NumValue(),
+        OutlineColorMode = _outlineColorMode.SelectedIndex == 1 ? ModelOutlineColor.Darken : ModelOutlineColor.Fixed,
+        OutlineColor = _outlineColorValue,
+        OutlineDarken = (float)_darken.NumValue() / 100f,
+    };
+
+    /// <summary>다듬기·외곽선 칸이 바뀜: 쓸 수 없는 칸을 끄고, 다음 창의 처음 값으로 남기고, 다시 그린다.</summary>
+    private void LookChanged()
+    {
+        SyncLook();
+        s_lastLook = Look;
+        RenderPreview();
+    }
+
+    /// <summary>켠 외곽선에 따라 딸린 칸을 켜고 끈다(3D 모델 가져오기와 같음).</summary>
+    private void SyncLook()
+    {
+        bool outline = _outer.On() || _inner.On() || _creaseOn.On() || _colorEdgeOn.On() || _outlineObjects.SelectedIndex > 0;
+        _outside.IsEnabled = _outer.On();
+        _crease.IsEnabled = _creaseOn.On();
+        _colorEdge.IsEnabled = _colorEdgeOn.On();
+        _outlineWidth.IsEnabled = _outlineColorMode.IsEnabled = outline;
+        _outlineColor.IsEnabled = outline && _outlineColorMode.SelectedIndex == 0;
+        _darken.IsEnabled = outline && _outlineColorMode.SelectedIndex == 1;
+    }
+
+    private void PickOutlineColor()
+    {
+        if (Ui.PickColor(this, _outlineColorValue, UiStrings.Model_OutlineColorPick) is not { } c) return;
+        SetOutlineColor(c.WithAlpha(255));
+        LookChanged();
+    }
+
+    private void SetOutlineColor(Color32 c)
+    {
+        _outlineColorValue = c;
+        _outlineColor.Content = new Border
+        {
+            Width = 28,
+            Height = 14,
+            CornerRadius = new CornerRadius(2),
+            BorderBrush = AppTheme.BorderBrush,
+            BorderThickness = new Thickness(1),
+            Background = AppTheme.Brush(c.ToColor()),
+        };
+    }
+
+    private void RenderPreview()
+    {
+        var fit = _fit;
+        // 칸 하나가 결과 2~3픽셀쯤(픽셀 그림처럼 또렷하게)
+        int size = Math.Clamp((int)Math.Ceiling(fit.Radius * 2 * 2.4), 48, 320);
+        var settings = Look with { Width = size, Height = size };
+        _preview.SetOrientation(settings);
+        _preview.SetLightPlane(_lightPlane, _lightFraction, _lightTurn);
+        if (_mesh is not { } mesh) return;
+        if (_rendering)
+        {
+            _renderAgain = true;
+            return;
+        }
+        _rendering = true;
+        Task.Run(() => ModelRenderer.Render(mesh, settings, fit)).ContinueWith(t => Dispatcher.UIThread.Post(() =>
+        {
+            _rendering = false;
+            if (t.IsCompletedSuccessfully)
+            {
+                _preview.Show(t.Result);
+                _shown = (settings, fit);
+                UpdateHighlight();
+            }
+            if (_renderAgain)
+            {
+                _renderAgain = false;
+                RenderPreview();
+            }
+        }), TaskScheduler.Default);
+    }
+
+    /// <summary>상자 모서리 12개(꼭짓점 번호 쌍 — 번호의 비트 0·1·2 = x·y·z 쪽).</summary>
+    private static readonly (int A, int B)[] BoxEdges = [(0, 1), (2, 3), (4, 5), (6, 7), (0, 2), (1, 3), (4, 6), (5, 7), (0, 4), (1, 5), (2, 6), (3, 7)];
+
+    /// <summary>캔버스에서 가리키는 칸이 3D의 어느 칸인지 미리보기에 노란 테두리 상자로 보인다(가리키는 칸이 없거나 아직 미리보기가 없으면 지움).</summary>
+    private void UpdateHighlight()
+    {
+        if (_hoverCell is not { } cell || _shown is not { } shown || _built is not { } built
+            || _selected >= built.Model.Faces.Count
+            || built.Model.Pick(built.Solid, _selected < 0 ? null : built.Model.Faces[_selected], cell.X, cell.Y) is not { } v)
+        {
+            _preview.SetHighlight([]);
+            return;
+        }
+        var box = built.Solid.CellBox(v.X, v.Y, v.Z);
+        var corners = new System.Numerics.Vector2[8];
+        for (int i = 0; i < 8; i++)
+        {
+            var p = new System.Numerics.Vector3((i & 1) == 0 ? box.Min.X : box.Max.X, (i & 2) == 0 ? box.Min.Y : box.Max.Y, (i & 4) == 0 ? box.Min.Z : box.Max.Z);
+            corners[i] = ModelRenderer.ProjectOrthographic(p, shown.Settings, shown.Fit);
+        }
+        _preview.SetHighlight([.. BoxEdges.Select(e => (corners[e.A], corners[e.B]))]);
+    }
+
+    // ───────────── 파일 ─────────────
+
+    private static FileFilter Filter => new(UiStrings.PixelModel_FileFilter, "*" + PixelModelFile.Extension);
+
+    private void ResetModel()
+    {
+        if (Ui.Ask(this, UiStrings.PixelModel_ResetQuestion, UiStrings.PixelModel_Reset, MessageButtons.OKCancel, MessageIcon.Warning) != DialogResult.OK) return;
+        PushUndo();
+        _model = new PixelModel(new PixelImage(_model.Width, _model.Height), _model.Depth);
+        _selected = -1;
+        ModelEdited(listChanged: true);
+    }
+
+    private void OpenFile()
+    {
+        if (Ui.OpenFile(this, UiStrings.PixelModel_Open, null, Filter) is not { } path) return;
+        try
+        {
+            var loaded = PixelModelFile.Load(path);
+            PushUndo();
+            _model = loaded;
+            _selected = -1;
+            ModelEdited(listChanged: true);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
+        {
+            Ui.Error(this, UiStrings.FormatPixelModel_OpenFailed(message: ex.Message));
+        }
+    }
+
+    private void SaveFile()
+    {
+        if (Ui.SaveFile(this, UiStrings.PixelModel_Save, null, "model" + PixelModelFile.Extension, PixelModelFile.Extension, Filter) is not { } path) return;
+        try
+        {
+            PixelModelFile.Save(_model, path);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            Ui.Error(this, UiStrings.FormatPixelModel_SaveFailed(message: ex.Message));
+        }
+    }
+
+    // ───────────── 키 ─────────────
+
+    private void OnPreviewKey(object? sender, KeyEventArgs e)
+    {
+        if (e.Handled || e.Source is TextBox) return;
+        bool cmd = Ui.HasCommand(e.KeyModifiers), shift = e.KeyModifiers.HasFlag(KeyModifiers.Shift), alt = e.KeyModifiers.HasFlag(KeyModifiers.Alt);
+        // 캔버스 크기·변형 모드: Enter = 적용, Esc = 취소(창을 닫지 않음) — 메인 창과 같음
+        if (_ctx.IsCanvasResizing || _ctx.IsTransforming)
+        {
+            if (e.Key == Key.Enter && !cmd && !shift)
+            {
+                _ctx.CommitFloating();
+                e.Handled = true;
+                return;
+            }
+            if (e.Key == Key.Escape)
+            {
+                if (_ctx.IsCanvasResizing) _ctx.CancelCanvasResize();
+                else _ctx.CancelTransform();
+                e.Handled = true;
+                return;
+            }
+        }
+        ToolKind? tool = null;
+        switch (e.Key)
+        {
+            case Key.C when cmd && alt:
+                if (_ctx.BeginCanvasResize() is null) _canvas.Focus();
+                break;
+            case Key.Z when cmd && !shift:
+                if (_ctx.IsCanvasResizing) _ctx.CancelCanvasResize();
+                else Undo();
+                break;
+            case Key.Z when cmd && shift:
+            case Key.Y when cmd:
+                Redo();
+                break;
+            case Key.B when !cmd && !alt:
+                tool = ToolKind.Pencil;
+                break;
+            case Key.E when !cmd && !alt:
+                tool = ToolKind.Eraser;
+                break;
+            case Key.G when !cmd && !alt:
+                tool = ToolKind.Fill;
+                break;
+            case Key.I when !cmd && !alt:
+                tool = ToolKind.Picker;
+                break;
+            default:
+                return;
+        }
+        if (tool is { } t) _ctx.Tool = t;
+        e.Handled = true;
+    }
+}
+
+/// <summary>'정면에서 이 면': 정면 그림을 흐리게 크게 보이고, 고른 면이 드러나는 칸을 파란 테두리로 표시한다.</summary>
+internal sealed class PixelModelGuide : Control
+{
+    private static readonly IPen MarkPen = AppTheme.Pen(AppTheme.AccentColor, 2);
+    private static readonly IPen OtherPen = AppTheme.Pen(AppTheme.FavoriteColor, 1.5);
+    private WriteableBitmap? _bmp;
+    private IReadOnlyList<(int X, int Y)> _marks = [], _others = [];
+
+    /// <param name="marks">고른 면이 드러나는 칸(파랑).</param>
+    /// <param name="others">같은 쪽 다른 겹의 칸(노랑).</param>
+    public void Show(PixelImage front, IReadOnlyList<(int X, int Y)> marks, IReadOnlyList<(int X, int Y)> others)
+    {
+        if (_bmp is { } old && old.PixelSize.Width == front.Width && old.PixelSize.Height == front.Height) ImageUtil.CopyToBitmap(front, old);
+        else
+        {
+            _bmp?.Dispose();
+            _bmp = ImageUtil.ToBitmap(front);
+        }
+        _marks = marks;
+        _others = others;
+        InvalidateVisual();
+    }
+
+    public override void Render(DrawingContext g)
+    {
+        g.FillRectangle(AppTheme.BackBrush, new Rect(Bounds.Size));
+        if (_bmp is null) return;
+        Rect dest;
+        using (g.PushOpacity(0.6))
+            dest = ImageUtil.DrawFitted(g, _bmp, new Rectangle(0, 0, _bmp.PixelSize.Width, _bmp.PixelSize.Height), new Rect(Bounds.Size).Deflate(4), checker: true);
+        double s = dest.Width / _bmp.PixelSize.Width;
+        Rect Cell(int x, int y) => new Rect(dest.X + x * s, dest.Y + y * s, s, s).Deflate(Math.Min(1, s / 4));
+        foreach (var (x, y) in _others) g.DrawRectangle(null, OtherPen, Cell(x, y));
+        foreach (var (x, y) in _marks) g.DrawRectangle(null, MarkPen, Cell(x, y));
+    }
+}

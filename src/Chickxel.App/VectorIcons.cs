@@ -199,6 +199,10 @@ public enum VectorIcon
     Shirt,
     /// <summary>글자 T(그림판 글자 도구 — Lucide type).</summary>
     Type,
+    /// <summary>페인트 통(채우기 도구 — Lucide paint-bucket).</summary>
+    PaintBucket,
+    /// <summary>다시 실행(Lucide redo-2).</summary>
+    Redo2,
 }
 
 public static class VectorIcons
@@ -547,6 +551,14 @@ public static class VectorIcons
         VectorIcon.Plug => ["M12 22v-5", "M9 8V2", "M15 8V2", "M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z"],
         VectorIcon.MessageSquare => ["M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"],
         VectorIcon.Type => ["M4 7V4h16v3", "M9 20h6", "M12 4v16"],
+        VectorIcon.PaintBucket =>
+        [
+            "m19 11-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2c.8.8 2 .8 2.8 0L19 11Z",
+            "m5 2 5 5",
+            "M2 13h15",
+            "M22 20a2 2 0 1 1-4 0c0-1.6 1.7-2.4 2-4 .3 1.6 2 2.4 2 4Z",
+        ],
+        VectorIcon.Redo2 => ["m15 14 5-5-5-5", "M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"],
         _ => [],
     };
 

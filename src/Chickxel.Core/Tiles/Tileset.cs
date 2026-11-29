@@ -220,6 +220,12 @@ public sealed record AutoTileSet
     /// </summary>
     public ImmutableArray<int> CornerTiles { get; init; } = [];
 
+    /// <summary>
+    /// 모서리 그림 바꿔 쓰기: <see cref="CornerTiles"/> 차례 → 같은 자리에 번갈아 쓸 다른 타일 Id. 모서리 자리마다 정해진 값(<see cref="AutoTiler.Hash"/>)으로
+    /// <c>CornerTiles[차례]</c>와 이것들 중 하나를 그린다 — 넓은 풀밭·물이 16px마다 같은 그림으로 되풀이되지 않게(그릴 때마다 같은 결과).
+    /// </summary>
+    public ImmutableDictionary<int, ImmutableArray<int>> CornerVariants { get; init; } = ImmutableDictionary<int, ImmutableArray<int>>.Empty;
+
     /// <summary>모서리 격자 세트끼리 겹치는 차례: 높은 세트가 위에 그려지고, 낮은 세트는 높은 세트 칸 아래까지 메운다.</summary>
     public int CornerRank { get; init; }
 
@@ -229,8 +235,17 @@ public sealed record AutoTileSet
     /// <summary>모서리 격자 세트인지.</summary>
     public bool IsCorner => !CornerTiles.IsDefaultOrEmpty;
 
-    /// <summary>모서리 칸 상태 수(<see cref="CornerTarget"/>가 있으면 3, 없으면 2) — <see cref="CornerTiles"/>는 이것의 4제곱 개.</summary>
-    public int CornerBase => CornerTarget.Length > 0 ? 3 : 2;
+    /// <summary>
+    /// 모서리 격자 칸 상태 3으로 칠 이웃 무리 이름(<see cref="JoinName"/>, 이 세트보다 차례가 낮은 것만 — 높으면 이미 덮음). 같은 길로 이어지는 다른 재료(돌길 옆 흙길)에 쓴다:
+    /// 그 칸은 모양으로는 덮인 것으로 쳐서 둘 사이에 가장자리·둥근 모서리가 생기지 않고, 이 세트 그림은 그 칸 자리를 비워 아래(그 세트 그림)가 보인다. 비면 없음.
+    /// </summary>
+    public string CornerPeer { get; init; } = "";
+
+    /// <summary>모서리 칸 상태 수(<see cref="CornerPeer"/>가 있으면 4, <see cref="CornerTarget"/>가 있으면 3, 없으면 2) — <see cref="CornerTiles"/>는 이것의 4제곱 개.</summary>
+    public int CornerBase => CornerPeer.Length > 0 ? 4 : CornerTarget.Length > 0 ? 3 : 2;
+
+    /// <summary>파일의 모서리 표가 맞는 길이인지 볼 때 쓰는 칸 상태 수(<see cref="CornerBase"/>와 같은 규칙).</summary>
+    public static int CornerBaseOf(string? target, string? peer) => !string.IsNullOrWhiteSpace(peer) ? 4 : !string.IsNullOrWhiteSpace(target) ? 3 : 2;
 
     /// <summary>규칙 중 "뭐라도 있음" 조건을 쓰는 것이 있는지.</summary>
     public bool UsesFilled => Rules.Any(r => r.Filled != 0);

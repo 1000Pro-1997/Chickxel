@@ -1052,6 +1052,9 @@ Alpha is kept and fully transparent pixels are unchanged. One undo step.</value>
   <data name="Ai_Tile_NotPrimary" xml:space="preserve"><value>Tile {tile} doesn't belong to this layer's first tileset, so it can't be changed here</value></data>
   <data name="Ai_Tile_NothingToChange" xml:space="preserve"><value>Give at least one value to change</value></data>
   <data name="Ai_Layer_CannotDeleteLast" xml:space="preserve"><value>The last layer can't be deleted</value></data>
+  <data name="Ai_Tile_TooBig" xml:space="preserve"><value>A tile picture can't be larger than {max} pixels on a side</value></data>
+  <data name="TileOptions_EraseAllFloors" xml:space="preserve"><value>Erase on all floors</value></data>
+  <data name="TileOptions_EraseAllFloorsTip" xml:space="preserve"><value>When on, the eraser and right-click erase the top tile under the pointer on every visible floor. When off (default) they only erase on the floor of the tile you picked. A fixed floor always wins.</value></data>
   <data name="AiTools_Tilemap" xml:space="preserve"><value>Tilemaps</value></data>
   <data name="AiTools_Tilemap_Tip" xml:space="preserve"><value>Read tilemaps, place or erase tiles, paint with auto tiles, change floor settings, add tilemap layers, and add, change or delete tileset tiles.</value></data>
   <data name="Chat_Help_GroupTilemap" xml:space="preserve"><value>Tilemaps</value></data>
@@ -2301,7 +2304,10 @@ Unconfirmed changes made in this window are discarded and the window closes. If 
   <data name="Timeline_AppendLayerCopyTip" xml:space="preserve"><value>Add a copy of the last layer</value></data>
   <data name="Timeline_AppendFrameTip" xml:space="preserve"><value>Add empty frame (drag right and release to add several)</value></data>
   <data name="Timeline_AppendFrameCopyTip" xml:space="preserve"><value>Add a copy of the last frame (drag right and release to add several)</value></data>
-  <data name="Timeline_ThumbnailsTip" xml:space="preserve"><value>Show or hide frame thumbnails (when off, frame columns get narrow and a dot marks cels with pixels)</value></data>
+  <data name="Timeline_ViewImage" xml:space="preserve"><value>Image</value></data>
+  <data name="Timeline_ViewImageTip" xml:space="preserve"><value>Shows a thumbnail of each cel in the frame columns.</value></data>
+  <data name="Timeline_ViewDots" xml:space="preserve"><value>Dots</value></data>
+  <data name="Timeline_ViewDotsTip" xml:space="preserve"><value>Narrows the frame columns and marks cels with pixels by a dot (to see many frames at once).</value></data>
   <data name="Shortcuts_NextLayerRowButtons" xml:space="preserve"><value>Plus / copy button in next layer row</value></data>
   <data name="Shortcuts_NextLayerRowActions" xml:space="preserve"><value>Add empty layer / add a copy of the last layer</value></data>
   <data name="Chat_NewChat_Tip" xml:space="preserve"><value>Show past chats. Type a message below to start a new chat.</value></data>
@@ -4304,7 +4310,7 @@ If you don't, the set stays as it was.</value></data>
   <data name="TileTool_Select" xml:space="preserve"><value>Cell select</value></data>
   <data name="TileTool_AutoTile" xml:space="preserve"><value>Auto tile brush</value></data>
   <data name="TileTool_BrushHint" xml:space="preserve"><value>Places the tiles picked in the Tileset panel on the grid. Right button = erase, Alt = picker, X/Y/Z = flip/rotate.</value></data>
-  <data name="TileTool_EraserHint" xml:space="preserve"><value>Erases the tile covering a cell (big tiles as a whole). With a fixed floor, only that floor.</value></data>
+  <data name="TileTool_EraserHint" xml:space="preserve"><value>Erases the tile under the pointer on the picked tile's floor (big tiles as a whole; with a fixed floor, only that floor). Right button = erase the top tile under the pointer on any floor.</value></data>
   <data name="TileTool_RectHint" xml:space="preserve"><value>Fills the dragged cell rectangle with the brush (or auto tile set). Drag with the right button to erase.</value></data>
   <data name="TileTool_FillHint" xml:space="preserve"><value>Fills connected cells holding the same tile (or empty). Right button = erase them.</value></data>
   <data name="TileTool_PickerHint" xml:space="preserve"><value>Picks a tile from the map into the brush (or the auto tile set it was painted with).</value></data>
@@ -4398,16 +4404,18 @@ If you don't, the set stays as it was.</value></data>
   <data name="Tileset_AddTilesetTip" xml:space="preserve"><value>Stack another tileset on this tilemap layer, like palettes: its tiles and auto tiles can be placed on the same layer. Only tilesets with the same cell size.</value></data>
   <data name="Tileset_HeaderTip" xml:space="preserve"><value>Double-click to rename · right-click = menu</value></data>
   <data name="TileImage_TabTitle" xml:space="preserve"><value>Tile image: {name}</value><comment>name = 타일 이름</comment></data>
-  <data name="TileImage_Bar" xml:space="preserve"><value>Editing tile image: {name} — the canvas is the footprint (the anchor); what you draw outside the canvas is part of the image too (grow it up or sideways for glows and trees). One image per frame. The tile changes only when you press Save to tile.</value><comment>name = 타일 이름</comment></data>
-  <data name="TileImage_EditHint" xml:space="preserve"><value>Opened the tile image in a new tab. The canvas is the footprint; parts that rise above it show outside the canvas. Press Save to tile below the tab (Ctrl+S) when done.</value></data>
+  <data name="TileImage_Bar" xml:space="preserve"><value>Editing tile image: {name} — the canvas is the tile image, and the tile is placed so the canvas pivot (the image center at first) sits on the cell center (for big tiles, the center of the whole footprint). The blue outline is the cell it covers on the map. What you draw outside the canvas is part of the image too. One image per frame. The tile changes only when you press Save to tile.</value><comment>name = 타일 이름</comment></data>
+  <data name="TileImage_EditHint" xml:space="preserve"><value>Opened the tile image in a new tab. The canvas is the tile image with the pivot at its center; saving puts the pivot on the cell center (move the pivot to choose another point). Press Save to tile below the tab (Ctrl+S) when done.</value></data>
   <data name="TileImage_Save" xml:space="preserve"><value>Save to tile</value></data>
-  <data name="TileImage_SaveTip" xml:space="preserve"><value>Merges each frame's visible layers including what's outside the canvas and saves the box around all frames as the tile's images, positioned relative to the canvas (footprint). One undo step; layer effects are left out.</value></data>
+  <data name="TileImage_SaveTip" xml:space="preserve"><value>Merges each frame's visible layers including what's outside the canvas and saves the box around all frames as the tile's images, placed so the canvas pivot sits on the cell center. One undo step; layer effects are left out.</value></data>
   <data name="TileImage_Empty" xml:space="preserve"><value>The image is empty, so there is nothing to save.</value></data>
   <data name="TileImage_CloseTip" xml:space="preserve"><value>Closes this document (asks whether to save to the tile if you edited it without saving)</value></data>
   <data name="TileImage_TargetGone" xml:space="preserve"><value>Can't save: the document with the tileset was closed or the tile was deleted.</value></data>
   <data name="TileImage_TooManyFrames" xml:space="preserve"><value>Animated tiles can have up to {max} images. Remove some frames.</value><comment>max = 최대 장 수</comment></data>
   <data name="TileImage_Label" xml:space="preserve"><value>Edit tile image</value></data>
   <data name="TileImage_Saved" xml:space="preserve"><value>Saved to tile: {name} — {count} image(s)</value><comment>name = 타일 이름, count = 그림 수</comment></data>
+  <data name="TileImage_SavedMoved" xml:space="preserve"><value>Saved to tile: {name} — {count} image(s), moved {x}, {y} px so the pivot sits on the cell center (the tab's pivot is centered again)</value><comment>name = 타일 이름, count = 그림 수, x·y = 옮긴 픽셀(오른쪽·아래가 +)</comment></data>
+  <data name="TileImage_Recenter" xml:space="preserve"><value>Move to pivot</value><comment>실행취소 이름: 타일에 저장하며 그림을 피벗에 맞춰 옮기고 피벗을 가운데로</comment></data>
   <data name="TileImage_ApplyConfirm" xml:space="preserve"><value>Save the edited image to the tile?</value></data>
   <data name="Tileset_DefaultFloorInfo" xml:space="preserve"><value>The floor this tile goes to when floors are set to "Auto".</value></data>
   <data name="Tileset_Footprint" xml:space="preserve"><value>Footprint</value></data>
@@ -4740,6 +4748,11 @@ Cancel: keep the files and only remove the row.</value></data>
   <data name="Export_EngineGodotTip" xml:space="preserve"><value>Writes a Godot 4 SpriteFrames resource (.tres) from the frame sheet. Each tag becomes an animation with the same frame durations and looping. Inside a Godot project the image is referenced with a res:// path. The layer atlas is not used.</value></data>
   <data name="Export_GodotScene" xml:space="preserve"><value>Scene (.tscn, AnimatedSprite2D)</value></data>
   <data name="Export_GodotSceneTip" xml:space="preserve"><value>Also writes an AnimatedSprite2D scene that uses the SpriteFrames. It draws pixels as they are (Nearest), puts the canvas pivot at the node origin and autoplays the first animation.</value></data>
+  <data name="Export_TintBase" xml:space="preserve"><value>Export for tinting (white shading)</value></data>
+  <data name="Export_TintBaseTip" xml:space="preserve"><value>Turns the exported picture into white shading that keeps only brightness, with the brightest spot made white. Pick a color in Unity's SpriteRenderer Color or Godot's Modulate and the sprite is painted in it.</value></data>
+  <data name="Export_TintBaseInfo" xml:space="preserve"><value>When on, the exported frame sheets and layer atlases become white-to-black shading (the project's pictures stay as they are). The sprite color you pick in the engine is multiplied in, so white areas show exactly that color and darker areas a correspondingly darker shade of it — handy for recoloring one drawing into enemies, items or team colors.
+
+Brightness is measured the way the eye sees it (linear luminance), so blue, red and green don't end up as the same gray. The frame sheet stretches all frames together and the layer atlas each layer separately so its brightest spot becomes white (no brightness flicker between frames, and each layer shows the picked color exactly). Transparency is kept. A picture with several original colors keeps those differences only as brightness.</value></data>
   <data name="Export_EngineJson" xml:space="preserve"><value>JSON (Aseprite format, Phaser, PixiJS and more)</value></data>
   <data name="Export_EngineJsonTip" xml:space="preserve"><value>Writes a .json with the same name for each frame sheet file: cell positions, original size, frame durations, tags (frameTags) and the cell names of each tag (animations). Phaser's load.aseprite, PixiJS Spritesheet and others read it.</value></data>
   <data name="Export_EngineNeedsFrames" xml:space="preserve"><value>Made only when the frame sheet is exported.</value></data>
@@ -5172,4 +5185,81 @@ How to earn XP
   <data name="StoreDownload_Working" xml:space="preserve"><value>Downloading the effect from the store…</value></data>
   <data name="StoreDownload_Done" xml:space="preserve"><value>Downloaded from the store: {0} {1}. Select the effect in the effects window's effect list and press Update to switch to the latest source.</value></data>
   <data name="StoreDownload_NotFound" xml:space="preserve"><value>Couldn't find this effect in the store (it may have been taken down).</value></data>
+  <data name="PixelModel_Title" xml:space="preserve"><value>Pixel to 3D</value></data>
+  <data name="PixelModel_Render" xml:space="preserve"><value>Render in 3D…</value></data>
+  <data name="PixelModel_Canvases" xml:space="preserve"><value>Canvases</value></data>
+  <data name="PixelModel_CanvasesLead" xml:space="preserve"><value>Front and exposed faces</value></data>
+  <data name="PixelModel_CanvasesInfo" xml:space="preserve"><value>Drawing the front creates one canvas for each view: back, left, right, top and bottom. Everything seen at once from a side goes on one canvas even when it is split up (such as a stepped circle outline). Only faces hidden behind another part, like the inner legs of an n-shaped arch, get separate inner 1, inner 2… canvases (in Where on the front the chosen face is blue and the other layers on that side are yellow).
+
+A canvas you leave empty (auto), or an empty row, follows another side face drawn on the same row (a top or bottom face follows another one on the same column). If none is drawn, the Omitted faces setting decides the shape, so drawing a single outer side is enough for the other faces to follow it. Thickness carved by a side shows right away in the auto shape of the top canvas. When two opposite faces (front and back, left and right, top and bottom) are both drawn they split the space between them, and a tag in the list shows how many cells each handles.</value></data>
+  <data name="PixelModel_Front" xml:space="preserve"><value>Front</value></data>
+  <data name="PixelModel_FaceLeft" xml:space="preserve"><value>Left</value></data>
+  <data name="PixelModel_FaceRight" xml:space="preserve"><value>Right</value></data>
+  <data name="PixelModel_FaceTop" xml:space="preserve"><value>Top</value></data>
+  <data name="PixelModel_FaceBottom" xml:space="preserve"><value>Bottom</value></data>
+  <data name="PixelModel_FaceBack" xml:space="preserve"><value>Back</value></data>
+  <data name="PixelModel_FaceInner" xml:space="preserve"><value>inner {number}</value></data>
+  <data name="PixelModel_StateDrawn" xml:space="preserve"><value>drawn</value></data>
+  <data name="PixelModel_StateAuto" xml:space="preserve"><value>auto</value></data>
+  <data name="PixelModel_RowsTip" xml:space="preserve"><value>Rows {first}–{last}</value></data>
+  <data name="PixelModel_ColumnsTip" xml:space="preserve"><value>Columns {first}–{last}</value></data>
+  <data name="PixelModel_GroupSize" xml:space="preserve"><value>Size</value></data>
+  <data name="PixelModel_FrontSize" xml:space="preserve"><value>Front</value></data>
+  <data name="PixelModel_Depth" xml:space="preserve"><value>Depth</value></data>
+  <data name="PixelModel_DepthTip" xml:space="preserve"><value>Cells stacked back from the front (width of side canvases, height of top canvases)</value></data>
+  <data name="PixelModel_GroupAuto" xml:space="preserve"><value>Omitted faces</value></data>
+  <data name="PixelModel_ShapeAuto" xml:space="preserve"><value>Auto (round stays round)</value></data>
+  <data name="PixelModel_ShapeStraight" xml:space="preserve"><value>Straight</value></data>
+  <data name="PixelModel_ShapeRound" xml:space="preserve"><value>Round</value></data>
+  <data name="PixelModel_ShapeInfo" xml:space="preserve"><value>Thickness where neither a side nor a top face is drawn. Straight pushes the front back through the whole depth (a box); Round turns each row around its width as the diameter (a circle becomes a ball, a square a cylinder). Auto makes a front part round when it is close to a circle or ellipse, and straight otherwise.</value></data>
+  <data name="PixelModel_AutoDepth" xml:space="preserve"><value>Max thickness</value></data>
+  <data name="PixelModel_AutoDepthTip" xml:space="preserve"><value>Where neither a side nor a top face is drawn, stacks only up to this many cells, centered in the depth; with Round the widest row gets this thickness. 0 (∞) uses the whole depth.</value></data>
+  <data name="PixelModel_SizeLimit" xml:space="preserve"><value>The front size and depth go up to {max} cells. The change was undone.</value></data>
+  <data name="PixelModel_CanvasSizeHint" xml:space="preserve"><value>Ctrl+Alt+C = canvas size (front and back: front size; side: width = depth, height = front height; top and bottom: width = front width, height = depth) · Enter applies, Esc cancels</value></data>
+  <data name="PixelModel_Undo" xml:space="preserve"><value>Undo (Ctrl+Z)</value></data>
+  <data name="PixelModel_Redo" xml:space="preserve"><value>Redo (Ctrl+Y)</value></data>
+  <data name="PixelModel_AutoFill" xml:space="preserve"><value>Fill in auto shape</value></data>
+  <data name="PixelModel_AutoFillTip" xml:space="preserve"><value>Draws the faint auto shape into the empty cells of this canvas, as a starting point to edit.</value></data>
+  <data name="PixelModel_Clear" xml:space="preserve"><value>Clear</value></data>
+  <data name="PixelModel_ClearTip" xml:space="preserve"><value>Empties this canvas (a side or top face goes back to auto).</value></data>
+  <data name="PixelModel_ColorOnly" xml:space="preserve"><value>Color only</value></data>
+  <data name="PixelModel_ColorOnlyTip" xml:space="preserve"><value>When on, painting stays inside the blue outline (where painting doesn't change the shape), so only colors change and the thickness stays. The eraser still carves.</value></data>
+  <data name="PixelModel_ShareCells" xml:space="preserve"><value>{cells} cells</value></data>
+  <data name="PixelModel_ShareTip" xml:space="preserve"><value>Where two opposite faces (front and back, left and right, top and bottom) are both drawn, how many cells this face handles (counted from its own edge — those cells follow only this face's shape). Click to change. A filled tag is a set value; an outlined one is auto.</value></data>
+  <data name="PixelModel_ShareCellsLabel" xml:space="preserve"><value>Cells</value></data>
+  <data name="PixelModel_ShareAuto" xml:space="preserve"><value>Auto</value></data>
+  <data name="PixelModel_ShareAutoTip" xml:space="preserve"><value>Clears the set count: half each if the opposite face is auto too, otherwise whatever the opposite face leaves.</value></data>
+  <data name="PixelModel_ShareLead" xml:space="preserve"><value>Where two opposite faces are both drawn, the space between them is split: this many cells from this edge follow only this face's shape, the rest follow the opposite face (width for sides, height for top and bottom, depth for front and back). If both are set and cells are left in between, those keep only where both faces overlap.</value></data>
+  <data name="PixelModel_HintFront" xml:space="preserve"><value>Draw the front. Painted cells are stacked through the depth into a 3D shape, and a canvas for each face exposed to the back, left, right, top and bottom appears in the list on the left.</value></data>
+  <data name="PixelModel_HintLeft" xml:space="preserve"><value>Draw the view from the left. Across is depth (the right edge is the front), down is the same rows as the front. Only painted cells keep thickness, and their colors color the side. A face you haven't touched comes painted with the auto shape: erase to carve it and draw to add; once you change a cell, the picture becomes this face's drawing. Blue cells in Where on the front show where this face appears; darkened rows are rows this face does not cross (drawing there is ignored).</value></data>
+  <data name="PixelModel_HintRight" xml:space="preserve"><value>Draw the view from the right. Across is depth (the left edge is the front), down is the same rows as the front. Only painted cells keep thickness, and their colors color the side. A face you haven't touched comes painted with the auto shape: erase to carve it and draw to add; once you change a cell, the picture becomes this face's drawing. Blue cells in Where on the front show where this face appears; darkened rows are rows this face does not cross (drawing there is ignored).</value></data>
+  <data name="PixelModel_HintTop" xml:space="preserve"><value>Draw the view from above. Across is the same columns as the front, down is depth (the bottom edge is the front). Only painted cells keep thickness, and their colors color the top. A face you haven't touched comes painted with the auto shape: erase to carve it and draw to add; once you change a cell, the picture becomes this face's drawing. Blue cells in Where on the front show where this face appears; darkened columns are columns this face does not cross (drawing there is ignored).</value></data>
+  <data name="PixelModel_HintBottom" xml:space="preserve"><value>Draw the view from below. Across is the same columns as the front, down is depth (the top edge is the front). Only painted cells keep thickness, and their colors color the bottom. Columns also drawn on the top split the height (the cell tag in the list). A face you haven't touched comes painted with the auto shape: erase to carve it and draw to add; once you change a cell, the picture becomes this face's drawing. Blue cells in Where on the front show where this face appears; darkened columns are columns this face does not cross (drawing there is ignored).</value></data>
+  <data name="PixelModel_HintBack" xml:space="preserve"><value>Draw the view from behind (the front's size, mirrored left to right). It splits the depth with the front (half each by default, the cell tag in the list), and the back part follows this picture: emptied cells carve the back, cells painted where the front is empty add a block only at the back, and painted colors color the back. A face you haven't touched comes painted with the auto shape: erase to carve it and draw to add; once you change a cell, the picture becomes this face's drawing.</value></data>
+  <data name="PixelModel_Preview" xml:space="preserve"><value>3D preview</value></data>
+  <data name="PixelModel_PreviewHint" xml:space="preserve"><value>Drag to turn · drag a ring for one axis · click an axis tip to face it · sun handle and the front/back bar on the left move the light · wheel zooms</value></data>
+  <data name="PixelModel_GuideTitle" xml:space="preserve"><value>Where on the front</value></data>
+  <data name="PixelModel_LayerGuide" xml:space="preserve"><value>Auto shape</value></data>
+  <data name="PixelModel_LayerDraw" xml:space="preserve"><value>Drawing</value></data>
+  <data name="PixelModel_LayerBlocked" xml:space="preserve"><value>Rows not crossed</value></data>
+  <data name="PixelModel_ViewFront" xml:space="preserve"><value>Front</value></data>
+  <data name="PixelModel_ViewAngle" xml:space="preserve"><value>Angled</value></data>
+  <data name="PixelModel_ViewSide" xml:space="preserve"><value>Side</value></data>
+  <data name="PixelModel_ViewTop" xml:space="preserve"><value>Top</value></data>
+  <data name="PixelModel_Spin" xml:space="preserve"><value>Spin / stop</value></data>
+  <data name="PixelModel_Summary" xml:space="preserve"><value>{cells} cells · {faces} faces</value></data>
+  <data name="PixelModel_Open" xml:space="preserve"><value>Open…</value></data>
+  <data name="PixelModel_Save" xml:space="preserve"><value>Save…</value></data>
+  <data name="PixelModel_Reset" xml:space="preserve"><value>Reset</value></data>
+  <data name="PixelModel_ResetTip" xml:space="preserve"><value>Clears the front and every side and top drawing and puts the omitted-face settings back to their defaults (size and depth stay; Undo brings it back).</value></data>
+  <data name="PixelModel_ResetQuestion" xml:space="preserve"><value>Clear the front and all side and top drawings? Undo (Ctrl+Z) brings them back.</value></data>
+  <data name="PixelModel_FileFilter" xml:space="preserve"><value>Pixel to 3D</value></data>
+  <data name="PixelModel_FromDocument" xml:space="preserve"><value>Use document as front</value></data>
+  <data name="PixelModel_FromDocumentTip" xml:space="preserve"><value>Replaces the front with the visible picture of the document's current frame, trimmed to its content. Side and top drawings move to the faces they overlap most.</value></data>
+  <data name="PixelModel_Empty" xml:space="preserve"><value>There are no cells yet. Draw the front first.</value></data>
+  <data name="PixelModel_DocumentEmpty" xml:space="preserve"><value>The current frame has no visible picture.</value></data>
+  <data name="PixelModel_DocumentTooLarge" xml:space="preserve"><value>The picture is larger than {max}×{max} ({width}×{height}). Crop or shrink it and try again.</value></data>
+  <data name="PixelModel_OpenFailed" xml:space="preserve"><value>Couldn't open the file: {message}</value></data>
+  <data name="PixelModel_SaveFailed" xml:space="preserve"><value>Couldn't save: {message}</value></data>
+  <data name="PixelModel_Opened" xml:space="preserve"><value>Pixel to 3D: new document with {frames} frames ({width}×{height})</value></data>
 </root>

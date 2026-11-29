@@ -67,7 +67,7 @@ public sealed partial class PixelTools
     [
         "get_document", "get_image", "get_pixels", "list_skins", "list_skin_presets", "list_effect_types", "get_effects",
         "get_script_api", "preview_effects", "get_effect_maker_source", "check_effect_maker", "list_script_effects", "get_script_effect_source",
-        "search_references", "get_reference", "get_style_rules", "get_tilemap",
+        "search_references", "get_reference", "get_style_rules", "get_tilemap", "get_tile_image", "get_tile_pixels",
     ];
     /// <summary>문서 밖(참고 자료 보관소·개인 에셋·효과 만들기 편집기)에만 쓰는 도구(문서를 고치지 않으므로 "지금 그림만"이어도 됨).</summary>
     private static readonly HashSet<string> LibraryTools = ["add_reference", "set_reference_info", "save_script_effect", "set_effect_maker_source", "set_effect_maker_preview"];
@@ -570,6 +570,9 @@ public sealed partial class PixelTools
                 "add_tile" => AddTile(name, a),
                 "set_tile" => SetTile(name, a),
                 "delete_tile" => DeleteTile(name, a),
+                "get_tile_image" => GetTileImage(a),
+                "get_tile_pixels" => GetTilePixels(a),
+                "draw_tile_pixels" => DrawTilePixels(name, a),
                 "list_skins" => ListSkins(),
                 "list_skin_presets" => ListSkinPresets(),
                 "save_skin_preset" => SaveSkinPreset(name, a),
@@ -800,14 +803,15 @@ public sealed partial class PixelTools
             throw new ToolError(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_PixelTools_GetPixels_253D7F232C,r.Width,r.Height,MaxPixelRegion,MaxPixelRegion));
         var src = Source(p, frame, layer);
         var header = string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_PixelTools_GetPixels_E9751A4291,r.X,r.Y,r.Width,r.Height,frame,(layer is { } l ? $"layer {l}" : UiStrings.S_PixelTools_GetPixels_B41D2BDA18));
-        return TextResult(header + PixelRows(src, r));
+        return TextResult(header + PixelRows(src, r, Point.Empty));
     }
 
     /// <summary>
     /// 영역의 픽셀을 draw_pixels 모양 글로: "legend:" 줄들(<c>A = #RRGGBB</c>, 투명 = '.'), "rows:" 아래 x 눈금 줄(백·십·일의 자리, 캔버스 좌표)과
     /// 줄마다 "y|" 머리 + 픽셀 글자. 색이 너무 많으면 도구 오류. 눈금은 AI가 넓은 그림에서 칸을 세다 틀리는 것을 줄인다(측정: 측정/2026-11-14-AI-픽셀-표현.md).
+    /// <paramref name="origin"/> = <paramref name="src"/>의 (0,0) 픽셀이 놓인 좌표(<paramref name="r"/>·눈금은 그 좌표계).
     /// </summary>
-    private static string PixelRows(PixelImage src, Rectangle r)
+    private static string PixelRows(PixelImage src, Rectangle r, Point origin)
     {
         var codes = new Dictionary<Color32, char>();
         var legend = new List<(char Code, Color32 Color)>();
@@ -818,7 +822,7 @@ public sealed partial class PixelTools
         {
             for (int x = 0; x < r.Width; x++)
             {
-                var c = src.Get(r.X + x, r.Y + y);
+                var c = src.Get(r.X + x - origin.X, r.Y + y - origin.Y);
                 if (c.A == 0)
                 {
                     chars[x] = '.';
@@ -844,11 +848,19 @@ public sealed partial class PixelTools
         if (anyTransparent) sb.Append(". = transparent\n");
         sb.Append("rows:\n");
         int lastX = r.X + r.Width - 1, lastY = r.Y + r.Height - 1;
-        int pad = lastY.ToString(CultureInfo.InvariantCulture).Length;
-        foreach (int place in lastX >= 100 ? new[] { 100, 10, 1 } : lastX >= 10 ? new[] { 10, 1 } : new[] { 1 })
+        int pad = Math.Max(lastY.ToString(CultureInfo.InvariantCulture).Length, r.Y.ToString(CultureInfo.InvariantCulture).Length);
+        // 음수 x(타일 좌표의 기준 칸 왼쪽)는 부호 줄('-') + 절댓값 자리 줄로 적는다.
+        if (r.X < 0)
         {
             sb.Append(' ', pad + 1);
-            for (int x = r.X; x <= lastX; x++) sb.Append((char)('0' + x / place % 10));
+            for (int x = r.X; x <= lastX; x++) sb.Append(x < 0 ? '-' : ' ');
+            sb.Append('\n');
+        }
+        int widest = Math.Max(Math.Abs(r.X), Math.Abs(lastX));
+        foreach (int place in widest >= 100 ? new[] { 100, 10, 1 } : widest >= 10 ? new[] { 10, 1 } : new[] { 1 })
+        {
+            sb.Append(' ', pad + 1);
+            for (int x = r.X; x <= lastX; x++) sb.Append((char)('0' + Math.Abs(x) / place % 10));
             sb.Append('\n');
         }
         for (int y = 0; y < rows.Length; y++)
@@ -861,22 +873,7 @@ public sealed partial class PixelTools
     private JsonObject DrawPixels(string tool, JsonObject? a)
     {
         var t = EditTarget(a);
-        int x0 = ReqInt(a, "x", -CoordLimit, CoordLimit), y0 = ReqInt(a, "y", -CoordLimit, CoordLimit);
-        var rowNodes = ReqArray(a, "rows");
-        var rows = new string[rowNodes.Count];
-        for (int i = 0; i < rows.Length; i++)
-            rows[i] = AsString(rowNodes[i]) ?? throw new ToolError(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_PixelTools_DrawPixels_F2344C45D2,i));
-        StripRowNumbers(rows, Arg(a, "legend") as JsonObject);
-        if (Arg(a, "legend") is not JsonObject legendNode) throw new ToolError(UiStrings.S_PixelTools_DrawPixels_BF7428FA5E);
-        var legend = new Dictionary<char, Color32>();
-        foreach (var (key, value) in legendNode)
-        {
-            if (key.Length != 1) throw new ToolError(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_PixelTools_DrawPixels_6BDAD1B426,key));
-            if (key[0] == ' ') continue; // 공백은 항상 "그대로 둠"
-            var text = AsString(value) ?? throw new ToolError(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_PixelTools_DrawPixels_0668E3491C,key));
-            legend[key[0]] = Paint(ParseColor(text, $"legend[\"{key}\"]"));
-        }
-        if (legend.Count == 0) throw new ToolError(UiStrings.S_PixelTools_DrawPixels_CFA63047A0);
+        var (x0, y0, rows, legend) = RowsArgs(a);
 
         int outside = 0;
         int changed = Stroke(tool, t, img =>
@@ -898,6 +895,28 @@ public sealed partial class PixelTools
         return Done(tool, changed, t, outside > 0 ? string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_PixelTools_DrawPixels_E040619801,outside) : "");
     }
 
+    /// <summary>draw_pixels 모양 인자: 왼쪽 위 x·y, 줄(get_pixels의 "y|" 머리는 뗌), 범례(글자 → 칠할 색, 공백은 늘 그대로 둠).</summary>
+    private (int X, int Y, string[] Rows, Dictionary<char, Color32> Legend) RowsArgs(JsonObject? a)
+    {
+        int x0 = ReqInt(a, "x", -CoordLimit, CoordLimit), y0 = ReqInt(a, "y", -CoordLimit, CoordLimit);
+        var rowNodes = ReqArray(a, "rows");
+        var rows = new string[rowNodes.Count];
+        for (int i = 0; i < rows.Length; i++)
+            rows[i] = AsString(rowNodes[i]) ?? throw new ToolError(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_PixelTools_DrawPixels_F2344C45D2,i));
+        StripRowNumbers(rows, Arg(a, "legend") as JsonObject);
+        if (Arg(a, "legend") is not JsonObject legendNode) throw new ToolError(UiStrings.S_PixelTools_DrawPixels_BF7428FA5E);
+        var legend = new Dictionary<char, Color32>();
+        foreach (var (key, value) in legendNode)
+        {
+            if (key.Length != 1) throw new ToolError(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_PixelTools_DrawPixels_6BDAD1B426,key));
+            if (key[0] == ' ') continue; // 공백은 항상 "그대로 둠"
+            var text = AsString(value) ?? throw new ToolError(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_PixelTools_DrawPixels_0668E3491C,key));
+            legend[key[0]] = Paint(ParseColor(text, $"legend[\"{key}\"]"));
+        }
+        if (legend.Count == 0) throw new ToolError(UiStrings.S_PixelTools_DrawPixels_CFA63047A0);
+        return (x0, y0, rows, legend);
+    }
+
     /// <summary>
     /// get_pixels 글을 그대로 옮긴 줄("12|AAB.")이면 앞의 "y|"를 뗀다. 모든 줄이 그 모양이고 '|'가 범례 글자가 아닐 때만(그 밖에는 손대지 않음).
     /// </summary>
@@ -909,6 +928,7 @@ public sealed partial class PixelTools
         {
             int j = 0;
             while (j < rows[i].Length && rows[i][j] == ' ') j++;
+            if (j < rows[i].Length && rows[i][j] == '-') j++;
             int digits = j;
             while (j < rows[i].Length && char.IsAsciiDigit(rows[i][j])) j++;
             if (j == digits || j >= rows[i].Length || rows[i][j] != '|') return;

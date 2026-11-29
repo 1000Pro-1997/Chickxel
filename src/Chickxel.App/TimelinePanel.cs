@@ -36,10 +36,8 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
     private readonly PreviewPanel _preview;
     private readonly TimelineGrid _grid;
     private readonly TextBlock _info;
-    /// <summary>제목 줄 오른쪽 끝 프레임 미리보기(썸네일) 켜기/끄기 단추의 아이콘.</summary>
-    private readonly IconView _thumbIcon;
-    /// <summary>제목 줄 오른쪽 끝 프레임 미리보기 켜기/끄기 단추.</summary>
-    private readonly Border _thumbButton;
+    /// <summary>제목 줄 오른쪽 끝 프레임 칸 보기 고르기: 그림(셀 미리보기) | 점(좁은 칸, 그림이 있는 칸에 점).</summary>
+    private readonly TabStrip _thumbMode = new(TabStripKind.Segmented) { Focusable = false, IsTabStop = false, Margin = new Thickness(0, 1, 3, 1) };
 
     public TimelinePanel(EditorContext ctx, PreviewPanel preview)
     {
@@ -61,9 +59,15 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
         DockPanel.SetDock(title, Dock.Left);
         headerRow.Children.Add(title);
         // 스킨 관리 창은 이름 칸의 스킨 칩(클릭)·레이어 우클릭·프레임·레이어 메뉴에서 연다.
-        _thumbButton = ThumbnailToggleButton(out _thumbIcon);
-        DockPanel.SetDock(_thumbButton, Dock.Right);
-        headerRow.Children.Add(_thumbButton);
+        _thumbMode.Add(UiStrings.Timeline_ViewImage, (g, r, b) => VectorIcons.Draw(g, VectorIcon.Image, r, 12, b), UiStrings.Timeline_ViewImageTip);
+        _thumbMode.Add(UiStrings.Timeline_ViewDots, (g, r, b) => VectorIcons.Draw(g, VectorIcon.Circle, r, 8, b, filled: true), UiStrings.Timeline_ViewDotsTip);
+        _thumbMode.SelectedIndex = 0;
+        _thumbMode.SelectionChanged += (_, _) =>
+        {
+            if (_thumbMode.SelectedIndex >= 0) _grid.Thumbnails = _thumbMode.SelectedIndex == 0;
+        };
+        DockPanel.SetDock(_thumbMode, Dock.Right);
+        headerRow.Children.Add(_thumbMode);
         headerRow.Children.Add(_info);
         var header = new Border { Height = 24, Background = AppTheme.BackBrush, Padding = new Thickness(6, 0, 0, 0), Child = headerRow };
         DockPanel.SetDock(header, Dock.Top);
@@ -100,7 +104,7 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
     (HelpTarget Target, Rect Area)? IHelpTargetSource.HelpTargetFor(Control c, Avalonia.Point local)
     {
         if (ReferenceEquals(c, _grid)) return _grid.HelpTargetAt(local);
-        if (ReferenceEquals(c, _thumbButton) || ReferenceEquals(c, _grid.HorizontalBar)) return (new("screen-timeline", Anchor: "Compact view and scrolling"), new Rect(c.Bounds.Size));
+        if (ReferenceEquals(c, _thumbMode) || ReferenceEquals(c, _grid.HorizontalBar)) return (new("screen-timeline", Anchor: "Compact view and scrolling"), new Rect(c.Bounds.Size));
         if (ReferenceEquals(c, this)) return (new("screen-timeline"), new Rect(c.Bounds.Size));
         return null;
     }
@@ -127,7 +131,7 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
 
     /// <summary>
     /// 프레임 미리보기(셀 썸네일)를 보이는지(기본 켬, 설정에 저장). 끄면 프레임 칸이 좁아지고 그림이 있는 칸에 흰 점만 보인다.
-    /// 제목 줄 오른쪽 끝 단추로 켜고 끈다.
+    /// 제목 줄 오른쪽 끝 '그림 | 점' 고르기로 바꾼다.
     /// </summary>
     public bool Thumbnails
     {
@@ -135,7 +139,7 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
         set
         {
             _grid.Thumbnails = value;
-            _thumbIcon.Icon = value ? VectorIcon.Image : VectorIcon.ImageOff;
+            _thumbMode.SelectedIndex = value ? 0 : 1;
         }
     }
 
@@ -144,34 +148,6 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
     {
         get => _grid.NameWidth;
         set => _grid.NameWidth = value;
-    }
-
-    /// <summary>제목 줄 오른쪽 끝의 납작한 프레임 미리보기 켜기/끄기 단추(아이콘 = 지금 상태, 마우스를 올리면 밝게).</summary>
-    private Border ThumbnailToggleButton(out IconView icon)
-    {
-        var ink = new IconView(VectorIcon.Image, AppTheme.DimTextBrush) { Width = 14, Height = 14, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
-        var b = new Border
-        {
-            Width = 22,
-            Height = 20,
-            Margin = new Thickness(0, 0, 3, 0),
-            CornerRadius = new CornerRadius(3),
-            Background = Brushes.Transparent,
-            VerticalAlignment = VerticalAlignment.Center,
-            Cursor = new Cursor(StandardCursorType.Hand),
-            Child = ink,
-        };
-        ToolTip.SetTip(b, UiStrings.Timeline_ThumbnailsTip);
-        b.PointerEntered += (_, _) => { b.Background = AppTheme.HoverBrush; ink.Foreground = AppTheme.TextBrush; };
-        b.PointerExited += (_, _) => { b.Background = Brushes.Transparent; ink.Foreground = AppTheme.DimTextBrush; };
-        b.PointerPressed += (_, e) =>
-        {
-            if (!e.GetCurrentPoint(b).Properties.IsLeftButtonPressed) return;
-            e.Handled = true;
-            Thumbnails = !Thumbnails;
-        };
-        icon = ink;
-        return b;
     }
 
     // ───────────── 동작 ─────────────

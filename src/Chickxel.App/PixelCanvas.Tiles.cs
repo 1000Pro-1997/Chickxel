@@ -14,6 +14,7 @@ public sealed partial class PixelCanvas
     private static readonly IPen TileCursorPen = AppTheme.Pen(AppTheme.AccentColor, 1.5);
     private static readonly IPen TileErasePen = AppTheme.Pen(Color.FromArgb(230, 255, 90, 90), 1.5);
     private static readonly IPen TileSelectionPen = AppTheme.Pen(Color.FromRgb(90, 170, 255), 1.5, Dash);
+    private static readonly IPen TileFootprintPen = AppTheme.Pen(Color.FromRgb(90, 170, 255), 1.5);
     private static readonly IBrush TileRectBrush = new SolidColorBrush(Color.FromArgb(50, 90, 170, 255));
     private static readonly IPen TileWarnPen = AppTheme.Pen(AppTheme.WarningColor, 2, Dash);
     private static readonly IBrush TileHudBrush = new SolidColorBrush(Color.FromArgb(215, 22, 22, 26));
@@ -27,6 +28,8 @@ public sealed partial class PixelCanvas
     private PlacedTile? _tileHoverTile;
     private Point _tileDragStart, _tileDragCell;
     private bool _tileErase;
+    /// <summary>자유 층에서 끌어 지울 때 마지막으로 지운 격자 칸(격자 층 타일은 칸마다 한 번만).</summary>
+    private Point? _tileEraseGrid;
     private bool _tileDragFree;
     private PlacedTile? _freeDragTile;
     private Point _freeDragOffset, _freeDragTarget;
@@ -50,7 +53,9 @@ public sealed partial class PixelCanvas
             return false;
         }
         var tool = (mods & KeyModifiers.Alt) != 0 ? TileTool.Picker : _ctx.TileTool;
+        if (tool == TileTool.Picker && _ctx.TileTool != TileTool.Picker) _altUsed = true; // Alt 스포이드: Alt를 떼도 메뉴가 열리지 않게
         _tileErase = button == MouseButton.Right;
+        _tileEraseGrid = _ctx.CurrentTiles is { } d0 && _ctx.CurrentTileset is { } ts0 ? d0.CellAt(ts0, px.X, px.Y) : null;
         _tileDragTool = tool;
         var data = _ctx.CurrentTiles;
         var under = tool is TileTool.Select or TileTool.Eraser || _tileErase ? _ctx.TileUnder(px) : null;
@@ -115,6 +120,16 @@ public sealed partial class PixelCanvas
             foreach (var step in Raster.Line(from, to).Skip(1))
                 _ctx.TileStrokeAt(new Point(_tileDragStart.X + step.X * ts.CellWidth, _tileDragStart.Y + step.Y * ts.CellHeight), false);
         }
+        else if (_tileDragFree && (_tileDragTool == TileTool.Eraser || _tileErase && _tileDragTool is TileTool.Brush or TileTool.AutoTile))
+        {
+            // 자유 층(픽셀 좌표)에서 끌어 지우기: 마우스 밑 자유 층 물건은 닿을 때마다, 격자 층 타일은 칸마다 한 번(아래층까지 파 내려가지 않게).
+            var grid = _ctx.CurrentTiles is { } d && _ctx.CurrentTileset is { } set ? d.CellAt(set, px.X, px.Y) : cell;
+            if (_ctx.TileUnder(px) is { } hit && _ctx.CurrentTiles?.IsFreeFloor(hit.Floor) == true || grid != _tileEraseGrid)
+            {
+                _ctx.TileStrokeAt(cell, true, px);
+                _tileEraseGrid = grid;
+            }
+        }
         else if (!_tileDragFree && _tileDragTool is (TileTool.Brush or TileTool.Eraser or TileTool.AutoTile))
             foreach (var c in Raster.Line(_tileDragCell, cell).Skip(1)) _ctx.TileStrokeAt(c, _tileErase, c == cell ? px : null);
         _tileDragCell = cell;
@@ -177,6 +192,17 @@ public sealed partial class PixelCanvas
         InvalidateVisual();
     }
 
+    /// <summary>
+    /// 타일 그림 고치기 탭: 지도에 놓이면 그림이 들어갈 차지 칸(파란 테두리) — 캔버스 피벗(끄는 중이면 미리보기)이 칸 가운데에 오는 자리.
+    /// </summary>
+    private void DrawTileImageFootprint(DrawingContext g)
+    {
+        if (_ctx.Project is not { } p || _ctx.TileImageFootprint?.Invoke(p) is not { } size || _peekPrevious) return;
+        var (px, py) = _ctx.IsPivotCanvasTarget && _ctx.CurrentFrame == 0 ? (_ctx.PivotPixel.X, _ctx.PivotPixel.Y) : p.GetFramePivot(0).ToLocalPixel(p.Width, p.Height);
+        var at = TileImagePlacement.FootprintAt(size, px, py);
+        g.DrawRectangle(null, TileFootprintPen, ToRect(ImageToScreen(new System.Drawing.Rectangle(at.X, at.Y, size.Width, size.Height))));
+    }
+
     // ───────────── 그리기 ─────────────
 
     /// <summary>타일맵 화면 위에 칸 격자·칸 선택·끄는 사각형·찍을 것 미리보기·칸 정보를 그린다.</summary>
@@ -216,9 +242,8 @@ public sealed partial class PixelCanvas
         var one = ToRect(ImageToScreen(TilePixelRect(data, ts, new Rectangle(cell, new Size(1, 1)))));
         if (erasing || tool is TileTool.Picker or TileTool.Select)
         {
-            // 지우기는 고정한 층(자동 타일 붓이면 세트의 층)이 잠겼을 때만 막힘
-            int? eraseFloor = tool == TileTool.AutoTile ? _ctx.CurrentAutoTileSet?.Floor : _ctx.TileFloor;
-            bool eraseLocked = erasing && (_ctx.TileEditBlocker() is not null || eraseFloor is { } ef && data.IsFloorLocked(ef));
+            // 지우기는 지울 층(고정한 층·고른 타일의 층)이 모두 잠겼을 때만 막힘
+            bool eraseLocked = erasing && (_ctx.TileEditBlocker() is not null || _ctx.EraseFloors is { Count: > 0 } eraseFloors && eraseFloors.All(data.IsFloorLocked));
             g.DrawRectangle(null, eraseLocked ? TileWarnPen : erasing ? TileErasePen : TileCursorPen, one);
             if (eraseLocked) DrawTileWarnIcon(g, one, TileFloorState.Locked, true);
             return;

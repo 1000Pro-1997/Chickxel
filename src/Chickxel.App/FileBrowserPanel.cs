@@ -1065,7 +1065,11 @@ public sealed partial class FileBrowserPanel : UserControl
         {
             if (done) return;
             box.Focus();
-            box.SelectAll();
+            // 확장자 앞까지만 고른다(바로 쳐서 이름만 바꾸게 — 확장자를 지워도 Rename이 다시 붙임).
+            var text = box.Text ?? "";
+            var ext = Path.GetExtension(item.Path);
+            box.SelectionStart = 0;
+            box.SelectionEnd = ext.Length > 0 && text.Length > ext.Length && text.EndsWith(ext, StringComparison.OrdinalIgnoreCase) ? text.Length - ext.Length : text.Length;
         }, DispatcherPriority.Loaded);
     }
 

@@ -11,7 +11,7 @@ public sealed partial class ToolOptionsPanel
     private TilePickCard _tilePick = null!;
     private TileFloorList _tileFloors = null!;
     private ToggleButton _tileFlipX = null!, _tileFlipY = null!, _tileRotate = null!;
-    private CheckBox _tileRandom = null!;
+    private CheckBox _tileRandom = null!, _tileEraseAll = null!;
     private Control _tileTransformRow = null!, _tileRandomRow = null!;
 
     private GroupBox BuildTileOptions()
@@ -25,8 +25,9 @@ public sealed partial class ToolOptionsPanel
         _tileRandom = Check(UiStrings.TileOptions_Random, UiStrings.TileOptions_RandomTip, v => _ctx.TileRandom = v);
         _tileRandom.Content = Ui.IconLabel(VectorIcon.Shuffle, UiStrings.TileOptions_Random, iconAfter: true);
         _tileRandomRow = _tileRandom;
+        _tileEraseAll = Check(UiStrings.TileOptions_EraseAllFloors, UiStrings.TileOptions_EraseAllFloorsTip, v => _ctx.TileEraseAllFloors = v);
         _tilePick = new TilePickCard(_ctx, 32);
-        _tileBox = Ui.Group(UiStrings.TileOptions_Title, Ui.Stack(_tilePick, new TileAutoPartsView(_ctx), _tileTransformRow, _tileRandomRow));
+        _tileBox = Ui.Group(UiStrings.TileOptions_Title, Ui.Stack(_tilePick, new TileAutoPartsView(_ctx), _tileTransformRow, _tileRandomRow, _tileEraseAll));
         _tileFloors = new TileFloorList(_ctx);
         _tileFloorBox = Ui.Group(UiStrings.Tileset_Floors, _tileFloors);
         _ctx.TileStateChanged += (_, _) => { if (_tileBox.IsVisible) RefreshTiles(); };
@@ -79,6 +80,8 @@ public sealed partial class ToolOptionsPanel
         bool stamping = tool is TileTool.Brush or TileTool.Rect or TileTool.Fill;
         _tileTransformRow.IsVisible = stamping;
         _tileRandomRow.IsVisible = stamping;
+        // 지우개, 그리고 오른쪽 버튼으로 지우는 붓·자동 타일·사각형·채우기
+        _tileEraseAll.IsVisible = tool is TileTool.Eraser or TileTool.Brush or TileTool.AutoTile or TileTool.Rect or TileTool.Fill;
         _updating = true;
         try
         {
@@ -88,6 +91,7 @@ public sealed partial class ToolOptionsPanel
             _tileRotate.IsChecked = (t & TileTransform.Rotate90) != 0;
             _tileRotate.IsEnabled = ts?.CanRotate ?? false;
             _tileRandom.IsChecked = _ctx.TileRandom;
+            _tileEraseAll.IsChecked = _ctx.TileEraseAllFloors;
         }
         finally
         {

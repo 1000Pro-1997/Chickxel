@@ -226,7 +226,7 @@ internal sealed record TilePick(
         var tool = ctx.TileTool;
         if (tool == TileTool.Eraser)
         {
-            int[] floors = ctx.TileFloor is { } f ? [ts.ValidFloor(f)] : [];
+            int[] floors = [.. ctx.EraseFloors ?? []];
             return new TilePick(true, UiStrings.TilePick_Eraser, "",
                 floors.Length > 0 ? FloorText(ts, floors) : UiStrings.TilePick_FloorTopVisible, StateOf(data, floors), floors, [], VectorIcon.Eraser);
         }

@@ -71,6 +71,8 @@ public sealed class AppSettings
     public bool TileListHideAutoTiles { get; set; } = true;
     public bool TileShowAutoParts { get; set; } = true;
     public int TileSlotSize { get; set; }
+    /// <summary>타일 지우기를 고른 타일의 층이 아니라 보이는 모든 층에서(기본 꺼짐).</summary>
+    public bool TileEraseAllFloors { get; set; }
     /// <summary>픽셀 격자를 보이기 시작하는 배율.</summary>
     public int PixelGridMinZoom { get; set; } = 6;
     /// <summary>타일 모드 반복 겹 수(0 = 자동).</summary>

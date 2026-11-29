@@ -389,6 +389,8 @@ public sealed partial class EditorContext
     }
     /// <summary>타임라인의 이름 칸에서 선택한 레이어 번호. 선택하지 않았으면 현재 레이어만.</summary>
     public Func<List<int>>? SelectedStrokeLayers { get; set; }
+    /// <summary>타일 그림 고치기 문서면 그 타일의 차지 칸 크기(px, 캔버스에 지도에 놓일 칸 테두리를 그림), 아니면 null.</summary>
+    public Func<SpriteProject, System.Drawing.Size?>? TileImageFootprint { get; set; }
 
     public (int First, int Last)? StrokeLayerSpan()
     {

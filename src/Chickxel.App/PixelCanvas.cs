@@ -56,6 +56,8 @@ public sealed partial class PixelCanvas : Control
     /// <summary>자유 선택: 지금 놓으면 선택될 영역 테두리(파란 점선, 어두운 바탕선 위).</summary>
     private static readonly IPen LassoPreviewPen = AppTheme.Pen(Color.FromRgb(90, 170, 255), 1.5, Dash);
     private static readonly IPen LassoPreviewBackPen = AppTheme.Pen(Color.FromArgb(150, 0, 0, 0), 2.5);
+    /// <summary><see cref="GuideRegion"/> 테두리(파란 실선, 어두운 바탕선 위).</summary>
+    private static readonly IPen GuideRegionPen = AppTheme.Pen(Color.FromRgb(70, 160, 255), 1.5);
     /// <summary>파일 끌어 오기: 캔버스 둘레 강조(강조색)와 그림이 들어갈 자리(강조색 점선, 옅게 채움).</summary>
     private static readonly IPen DropHighlightPen = AppTheme.Pen(Color.FromArgb(200, AppTheme.AccentColor.R, AppTheme.AccentColor.G, AppTheme.AccentColor.B), 2);
     private static readonly IPen DropGhostPen = AppTheme.Pen(AppTheme.AccentColor, 1.5, Dash);
@@ -205,6 +207,20 @@ public sealed partial class PixelCanvas : Control
     private static readonly IBrush WandRemoveBrush = new SolidColorBrush(Color.FromArgb(110, 255, 80, 80));
     /// <summary>모양 선택의 테두리 선분(이미지 좌표, 픽셀 모서리). 선택이 바뀌면 다시 만든다.</summary>
     private List<(Point A, Point B)>? _selectionOutline;
+    private PixelMask? _guideRegion;
+    private List<(Point A, Point B)>? _guideOutline;
+
+    /// <summary>캔버스 위에 파란 실선 테두리로 보일 안내 영역(이미지 좌표, null이면 없음) — 픽셀로 3D 만들기의 '칠해도 모양이 그대로인 곳'.</summary>
+    public PixelMask? GuideRegion
+    {
+        get => _guideRegion;
+        set
+        {
+            _guideRegion = value;
+            _guideOutline = null;
+            InvalidateVisual();
+        }
+    }
     /// <summary>그라데이션 도구로 끄는 중인 끝점(이미지 좌표, Shift 각도 고정 반영).</summary>
     private Point _gradientEnd;
 
@@ -370,6 +386,12 @@ public sealed partial class PixelCanvas : Control
             _mods = e.RoutedEvent == KeyDownEvent ? _mods | held : _mods & ~held;
             UpdateCursor(ScreenToPixel(_mouseScreen));
             if (_ctx.Tool == ToolKind.MagicWand) InvalidateVisual();   // 미리보기가 합치기에 따라 바뀜
+        }
+        // 타일맵: Alt를 누르거나 떼면 마우스를 움직이지 않아도 바로 스포이드(커서·칸 미리보기)로 바꾼다.
+        if (e.Key is Key.LeftAlt or Key.RightAlt && _drag == DragMode.None && IsPointerOver && _ctx.IsTilemapSelected)
+        {
+            _mods = e.RoutedEvent == KeyDownEvent ? _mods | KeyModifiers.Alt : _mods & ~KeyModifiers.Alt;
+            InvalidateVisual();
         }
         // 변형·캔버스 크기를 끄는 도중 Ctrl(⌘)·Alt·Shift를 누르거나 떼면 마우스를 움직이지 않아도 바로 다시 센다(처음부터 그 키를 누르고 끈 것처럼).
         if (ModifierOf(e.Key) is { } modifier && _drag is DragMode.TransformScale or DragMode.TransformMargin or DragMode.TransformRotate or DragMode.CanvasResizeEdge)
@@ -1046,6 +1068,7 @@ public sealed partial class PixelCanvas : Control
         if (_showPixelGrid && _zoom >= _pixelGridMinZoom) DrawPixelGrid(g, src);
         if (_showTileGrid) DrawTileGrid(g, src);
         if (_ctx.IsTilemapSelected) DrawTileOverlay(g);
+        DrawTileImageFootprint(g);
         var imgRect = ImageScreenRect;
         g.DrawRectangle(null, BorderPen, new Rect(imgRect.X - 0.5, imgRect.Y - 0.5, imgRect.Width + 1, imgRect.Height + 1));
         DrawSymmetryGuides(g);
@@ -1059,6 +1082,7 @@ public sealed partial class PixelCanvas : Control
         if (pivots && !_peekPrevious) DrawAllPivots(g);
         else if (_ctx.Tool == ToolKind.Pivot && _ctx.IsArrangeParentSelected && !_peekPrevious) DrawPartPivots(g);
         if (pivots || _ctx.Tool == ToolKind.Pivot && !_ctx.IsTilemapSelected) DrawPivot(g);
+        if (_guideRegion is { } guideRegion && !_ctx.IsTransforming) DrawGuideRegion(g, guideRegion);
         if (_ctx.IsTransforming) { if (!_peekPrevious) DrawTransform(g); }
         else if (_ctx.Selection.HasSelection) DrawSelection(g);
         DrawWandPreview(g);
@@ -1731,6 +1755,22 @@ public sealed partial class PixelCanvas : Control
 
         // 픽셀 모서리를 화면 픽셀 가운데로(1px 선이 번지지 않게).
         Avalonia.Point OutlinePoint(Point p) => new(_offset.X + p.X * _zoom + 0.5, _offset.Y + p.Y * _zoom + 0.5);
+    }
+
+    /// <summary><see cref="GuideRegion"/>의 테두리를 파란 실선으로.</summary>
+    private void DrawGuideRegion(DrawingContext g, PixelMask region)
+    {
+        _guideOutline ??= MaskOutline(region);
+        var geo = new StreamGeometry();
+        using (var c = geo.Open())
+            foreach (var (a, b) in _guideOutline)
+            {
+                c.BeginFigure(new Avalonia.Point(_offset.X + a.X * _zoom + 0.5, _offset.Y + a.Y * _zoom + 0.5), false);
+                c.LineTo(new Avalonia.Point(_offset.X + b.X * _zoom + 0.5, _offset.Y + b.Y * _zoom + 0.5));
+                c.EndFigure(false);
+            }
+        g.DrawGeometry(null, LassoPreviewBackPen, geo);
+        g.DrawGeometry(null, GuideRegionPen, geo);
     }
 
     /// <summary>영역 테두리: 안팎이 갈리는 픽셀 모서리를 가로·세로로 이어 붙인 선분들(이미지 좌표).</summary>
@@ -4216,7 +4256,12 @@ public sealed partial class PixelCanvas : Control
         if (KeyState.IsDown(Key.Space)) { Cursor = HandCursor; return; }
         if (_ctx.IsCanvasResizing) { Cursor = CanvasResizeCursor(_mouseScreen); return; }
         if (_ctx.IsTransforming) { Cursor = TransformCursor(_mouseScreen); return; }
-        if (_ctx.IsTilemapSelected) { Cursor = CrossCursor; return; }
+        if (_ctx.IsTilemapSelected)
+        {
+            // 타일 스포이드(도구, 또는 Alt를 누르고 있는 동안)
+            Cursor = _ctx.TileTool == TileTool.Picker || _drag == DragMode.None && (KeyState.IsDown(Key.LeftAlt) || KeyState.IsDown(Key.RightAlt)) ? PickerCursor.Value : CrossCursor;
+            return;
+        }
         if (_ctx.Tool == ToolKind.Slice && SliceHitAt(_mouseScreen) is { } hit)
         {
             Cursor = hit.Edge is SliceEdge.Left or SliceEdge.Right ? SizeWeCursor : SizeNsCursor;

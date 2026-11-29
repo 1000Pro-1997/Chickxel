@@ -559,13 +559,13 @@ public class TilemapTests
     }
 
     /// <summary>모서리 격자 세트: 모서리마다 차례 = 북서·북동·남서·남동(덮음 = 1)인 4×4 그림(Id 100 + 차례, 색 = 차례), 반 칸 당겨 놓음.</summary>
-    private static (Tileset Tileset, AutoTileSet Set) CornerSample(int rank = 0, int setId = 9, int idBase = 100, string target = "")
+    private static (Tileset Tileset, AutoTileSet Set) CornerSample(int rank = 0, int setId = 9, int idBase = 100, string target = "", string peer = "")
     {
-        int count = target.Length > 0 ? 81 : 16;
+        int count = (int)Math.Pow(AutoTileSet.CornerBaseOf(target, peer), 4);
         var ts = Sample();
         var set = new AutoTileSet
         {
-            Id = setId, Name = "corner" + setId, Floor = 1, CornerRank = rank, CornerTarget = target,
+            Id = setId, Name = "corner" + setId, Floor = 1, CornerRank = rank, CornerTarget = target, CornerPeer = peer,
             Rules = [new AutoTileRule { Tiles = [new AutoTileChoice(1)] }],
             CornerTiles = [.. Enumerable.Range(0, count).Select(i => i == 0 ? 0 : idBase + i)],
         };
@@ -623,6 +623,45 @@ public class TilemapTests
         using var zip = new ZipArchive(new MemoryStream(bytes), ZipArchiveMode.Read);
         using var json = zip.GetEntry(TilesetIO.JsonEntryName)!.Open();
         Assert.Equal(TilesetIO.CornerVersion, JsonNode.Parse(json)!["version"]!.GetValue<int>());
+    }
+
+    [Fact]
+    public void CornerVariants_PickAPictureByCornerPosition_TheSameEveryTime()
+    {
+        var (ts, set) = CornerSample();
+        // 꽉 찬 모서리(차례 15)에 두 장 더: 색 (50,·,·)·(60,·,·)
+        var extra = new[] { 300, 301 }.Select((id, i) => new TileDef { Id = id, Floor = 1, Image = Solid(4, 4, new Color32((byte)(50 + i * 10), 0, 7)), DrawOffset = new Point(-2, -2) });
+        set = set with { CornerVariants = ImmutableDictionary<int, ImmutableArray<int>>.Empty.Add(15, [300, 301]) };
+        ts = ts with { Tiles = [.. ts.Tiles, .. extra], AutoTiles = [set] };
+        var cells = Enumerable.Range(0, 12).SelectMany(y => Enumerable.Range(0, 12).Select(x => new Point(x, y))).ToList();
+        var map = AutoTiler.Paint(ts, TileMap.Empty, set, cells);
+        var area = new Rectangle(0, 0, 48, 48);
+        var img = TileMapRenderer.RenderArea(ts, map, Point.Empty, area);
+        // 안쪽 모서리(4px 간격, 칸 사이)의 색: 세 그림이 모두 나오고, 다시 그려도 같다
+        var inner = Enumerable.Range(1, 10).SelectMany(y => Enumerable.Range(1, 10).Select(x => img[x * 4, y * 4].R)).ToHashSet();
+        Assert.Equal(new HashSet<byte> { 15, 50, 60 }, inner);
+        Assert.Equal(img.Pixels, TileMapRenderer.RenderArea(ts, map, Point.Empty, area).Pixels);
+        // 가장자리 모서리(바꿔 쓰기 없는 차례)는 그대로
+        Assert.Equal(1, img[0, 0].R);
+        // 파일에 남는다
+        var loaded = TilesetIO.FromBytes(TilesetIO.ToBytes(ts)).FindAutoTile(set.Id)!;
+        Assert.Equal([300, 301], loaded.CornerVariants[15].ToArray());
+    }
+
+    [Fact]
+    public void CornerPeer_GetsItsOwnState_SoTheHigherSetLeavesThatCellToThePeer()
+    {
+        var (low, dirt) = CornerSample(rank: 0, setId: 9, idBase: 100);
+        var (high, stone) = CornerSample(rank: 1, setId: 10, idBase: 1000, peer: "corner9");
+        var ts = low with { Tiles = [.. low.Tiles, .. high.Tiles.Where(t => t.Id >= 1000)], AutoTiles = [dirt, stone] };
+        var map = AutoTiler.Paint(ts, TileMap.Empty, dirt, [new Point(0, 0)]);
+        map = AutoTiler.Paint(ts, map, stone, [new Point(1, 0)]);
+        var img = TileMapRenderer.RenderArea(ts, map, Point.Empty, new Rectangle(0, 0, 12, 8));
+        // 모서리 (1,1): 돌길 차례 = ((3·4 + 1)·4 + 0)·4 + 0 = 208 (북서 흙 = 상태 3, 북동 돌 = 1) — 그림 색 R = 208
+        Assert.Equal((byte)208, img[4, 4].R);
+        var loaded = TilesetIO.FromBytes(TilesetIO.ToBytes(ts)).FindAutoTile(stone.Id)!;
+        Assert.Equal("corner9", loaded.CornerPeer);
+        Assert.Equal(256, loaded.CornerTiles.Length);
     }
 
     [Fact]

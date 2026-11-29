@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using System.Globalization;
 using System.Text.Json.Nodes;
 using Chickxel.App.Localization;
@@ -19,12 +20,19 @@ public sealed partial class PixelTools
     private const string TileCoordNote = "Grid floors use cell coordinates (cell (0,0) = top-left cell at the tilemap origin); free floors (free = true in get_tilemap) use pixel " +
                                          "coordinates of the tile's anchor relative to the origin.";
 
+    /// <summary>타일 그림은 칸으로 잘리지 않는다는 안내(모델이 칸 넘침을 걱정하지 않게).</summary>
+    private const string TileDrawNote = "Tile pictures are NEVER clipped to cells: a picture can be any size and is drawn whole at its anchor cell's top-left + drawOffset, " +
+                                        "overflowing into neighboring cells (and past the canvas edge) in any direction, over or under other tiles by draw order. The footprint " +
+                                        "(w×h cells) is only the cells the tile occupies on its floor (what it replaces and collides with), not the drawing bounds — e.g. a 16×40 tree " +
+                                        "with a 1×1 footprint and drawOffset (0,-24) stands on one cell and its crown covers the cells above.";
+
     private static IEnumerable<JsonObject> TilemapToolDefinitions() =>
     [
         Tool("get_tilemap",
             "Read a tilemap layer as JSON: cell size, origin, canvas size in cells, tilesets, floors [{id,name,free,hidden,locked,count}], autoTiles [{id,name,floor,corner}] " +
             "(corner = corner-grid set: rounded terrain drawn between cells), and placed cells [[floor,x,y,tile,autoTile,transform]] inside the region (autoTile 0 = a fixed tile; " +
-            "transform bits 1 = flip x, 2 = flip y, 4 = rotate 90°). With include_tiles also tiles [{id,name,floor,w,h (cells),frames,drawClass}] (ground/sorted/overhead). " +
+            "transform bits 1 = flip x, 2 = flip y, 4 = rotate 90°). With include_tiles also tiles [{id,name,floor,w,h (footprint in cells),px (picture width×height in pixels)," +
+            "drawOffset [x,y] (picture top-left relative to the anchor cell's top-left, in pixels),frames,drawClass (ground/sorted/overhead)}]. " + TileDrawNote + " " +
             TileCoordNote + " Look at the result with get_image. At most 4000 cells are listed (truncated = true if more).",
             new JsonObject
             {
@@ -40,7 +48,7 @@ public sealed partial class PixelTools
         Tool("set_tiles",
             "Place or erase individual tiles on a tilemap layer (one undo step). Each cell: {x, y, tile (tile id; 0 = erase), floor (default: the tile's floor; required to erase), " +
             "flip_x, flip_y, rotate (quarter turns 0-3)}. Placed tiles are fixed (not auto tiles); neighboring auto tiles on grid floors reconnect. A big tile covers its whole " +
-            "footprint and replaces tiles it overlaps on that floor. " + TileCoordNote,
+            "footprint and replaces tiles it overlaps on that floor; its picture may extend beyond the footprint and is drawn uncut. " + TileCoordNote,
             new JsonObject
             {
                 ["layer"] = Int("Tilemap layer index. Default: current layer.", 0),
@@ -102,8 +110,9 @@ public sealed partial class PixelTools
             "layer"),
         Tool("add_tile",
             "Add a tile to the first tileset of a tilemap layer, cut from a canvas region (one undo step): x/y/width/height in canvas pixels of `frame` and `source_layer` " +
-            "(default: the visible composite). The picture sits at the bottom of its footprint (cells_w × cells_h, default: the picture size rounded up to cells), so tall " +
-            "pictures rise above it. Returns the new tile id.",
+            "(default: the visible composite). Footprint cells_w × cells_h (default: the picture size rounded up to cells); the picture is drawn at offset_x/offset_y " +
+            "(default: centered horizontally on the footprint and standing on its bottom edge, so tall or wide pictures stick out — give cells_w/cells_h 1 for things that " +
+            "stand on one cell). " + TileDrawNote + " Returns the new tile id.",
             new JsonObject
             {
                 ["layer"] = Int("Tilemap layer index. Default: current layer.", 0),
@@ -117,12 +126,16 @@ public sealed partial class PixelTools
                 ["height"] = Int("Region height in pixels.", 1),
                 ["cells_w"] = Int("Footprint width in cells.", 1, Tileset.MaxFootprint),
                 ["cells_h"] = Int("Footprint height in cells.", 1, Tileset.MaxFootprint),
+                ["offset_x"] = Int("Picture left relative to the anchor cell's left in pixels (negative = extends left)."),
+                ["offset_y"] = Int("Picture top relative to the anchor cell's top in pixels (negative = extends up)."),
                 ["draw_class"] = Enum("Draw group: ground (floor), sorted (stands up; sorted by its base line), overhead (always on top).", "ground", "sorted", "overhead"),
             },
             "x", "y", "width", "height"),
         Tool("set_tile",
-            "Change a tile of the first tileset of a tilemap layer (one undo step): name, floor, draw_class, and/or its picture from a canvas region (same arguments as add_tile). " +
-            "Every map using the tile shows the change.",
+            "Change a tile of the first tileset of a tilemap layer (one undo step): name, floor, draw_class, offset_x/offset_y, and/or its picture from a canvas region (same " +
+            "arguments as add_tile). A new picture without offsets keeps the old picture's horizontal center and bottom line, so a redrawn tree stays on the same spot even " +
+            "if it is wider or taller; pass offset_x/offset_y (see drawOffset in get_tilemap include_tiles) to place it exactly. To touch up the existing picture pixel by pixel use " +
+            "get_tile_image / get_tile_pixels / draw_tile_pixels instead. Every map using the tile shows the change. " + TileDrawNote,
             new JsonObject
             {
                 ["layer"] = Int("Tilemap layer index. Default: current layer.", 0),
@@ -136,6 +149,8 @@ public sealed partial class PixelTools
                 ["y"] = Int("New picture: region top in canvas pixels."),
                 ["width"] = Int("New picture: region width in pixels.", 1),
                 ["height"] = Int("New picture: region height in pixels.", 1),
+                ["offset_x"] = Int("Picture left relative to the anchor cell's left in pixels."),
+                ["offset_y"] = Int("Picture top relative to the anchor cell's top in pixels."),
             },
             "tile"),
         Tool("delete_tile",
@@ -146,6 +161,52 @@ public sealed partial class PixelTools
                 ["tile"] = Int("Tile id.", 1),
             },
             "tile"),
+        Tool("get_tile_image",
+            "Look at a registered tile's own picture as a PNG (enlarged, transparent = checkerboard), covering the picture and its footprint. The text gives the tile-space " +
+            "bounds: (0,0) = the anchor cell's top-left, footprint = (0,0)..(w×cellWidth, h×cellHeight), picture at drawOffset. Use this before editing a tile.",
+            new JsonObject
+            {
+                ["layer"] = Int("Tilemap layer index. Default: current layer.", 0),
+                ["tile"] = Int("Tile id.", 1),
+                ["frame"] = Int("Picture index of an animated tile (default 0).", 0),
+                ["scale"] = Int("Integer zoom factor (default: long side about 512 px).", 1, 16),
+            },
+            "tile"),
+        Tool("get_tile_pixels",
+            "Read a registered tile's picture pixels as text, exactly like get_pixels, in tile-space coordinates (see get_tile_image; negative y = above the anchor cell). " +
+            "Default region: the picture plus its footprint (at most 128×128). The rows can be edited and sent back to draw_tile_pixels.",
+            new JsonObject
+            {
+                ["layer"] = Int("Tilemap layer index. Default: current layer.", 0),
+                ["tile"] = Int("Tile id.", 1),
+                ["frame"] = Int("Picture index of an animated tile (default 0).", 0),
+                ["x"] = Int("Region left in tile space."),
+                ["y"] = Int("Region top in tile space."),
+                ["width"] = Int("Region width.", 1),
+                ["height"] = Int("Region height.", 1),
+            },
+            "tile"),
+        Tool("draw_tile_pixels",
+            "Edit a registered tile's picture in place (one undo step; every map using the tile updates), like draw_pixels but in tile-space coordinates (see get_tile_image). " +
+            "The picture is NOT limited to its current size or the footprint: drawing outside it grows the picture (e.g. a taller crown above the tree, a wider shadow), " +
+            "and transparent margins are trimmed afterwards, keeping everything at the same spot on the map. Map a character to \"transparent\" to erase. " +
+            "Animated tiles: `frame` edits one picture, omit it to apply the same pixels to every picture.",
+            new JsonObject
+            {
+                ["layer"] = Int("Tilemap layer index. Default: current layer.", 0),
+                ["tile"] = Int("Tile id (in the layer's first tileset).", 1),
+                ["frame"] = Int("Picture index of an animated tile (default: all pictures).", 0),
+                ["x"] = Int("Tile-space x of the first character of each row."),
+                ["y"] = Int("Tile-space y of the first row (negative = above the anchor cell)."),
+                ["rows"] = new JsonObject { ["type"] = "array", ["items"] = new JsonObject { ["type"] = "string" }, ["description"] = "One string per pixel row, top to bottom." },
+                ["legend"] = new JsonObject
+                {
+                    ["type"] = "object",
+                    ["additionalProperties"] = new JsonObject { ["type"] = "string" },
+                    ["description"] = "Map of single character -> color (" + ColorFormat + ").",
+                },
+            },
+            "tile", "x", "y", "rows", "legend"),
     ];
 
     private readonly record struct TileTarget(SpriteProject Project, int Index, Layer Layer, TilemapData Data, Tileset Tileset);
@@ -230,7 +291,8 @@ public sealed partial class PixelTools
         if (OptBool(a, "include_tiles") == true)
             o["tiles"] = new JsonArray([.. ts.Tiles.Where(d => onlyFloor is null || d.Floor == onlyFloor).Select(d => (JsonNode)new JsonObject
             {
-                ["id"] = d.Id, ["name"] = d.Name, ["floor"] = d.Floor, ["w"] = d.Width, ["h"] = d.Height, ["frames"] = d.FrameCount, ["drawClass"] = DrawClassName(d.DrawClass),
+                ["id"] = d.Id, ["name"] = d.Name, ["floor"] = d.Floor, ["w"] = d.Width, ["h"] = d.Height, ["px"] = $"{d.Image.Width}×{d.Image.Height}",
+                ["drawOffset"] = new JsonArray(d.DrawOffset.X, d.DrawOffset.Y), ["frames"] = d.FrameCount, ["drawClass"] = DrawClassName(d.DrawClass),
             })]);
         if (OptBool(a, "include_cells") != false)
         {
@@ -440,11 +502,11 @@ public sealed partial class PixelTools
         var def = new TileDef
         {
             Id = id, Name = OptString(a, "name")?.Trim() ?? "", Image = image, Width = cw, Height = ch, Floor = floor,
-            DrawOffset = TileDef.BottomAligned(image.Height, ch, ts.CellHeight),
+            DrawOffset = OffsetArg(a, new Point((cw * ts.CellWidth - image.Width) / 2, TileDef.BottomAligned(image.Height, ch, ts.CellHeight).Y)),
             DrawClass = DrawClassOf(OptEnum(a, "draw_class", "ground", "sorted", "overhead") ?? "ground"), PaletteX = px, PaletteY = py,
         };
         t.Project.EditTileset(Label(tool), ts with { Tiles = [.. ts.Tiles, def] });
-        return TextResult($"{tool}: added tile {id} \"{def.Name}\" ({image.Width}×{image.Height}px, {cw}×{ch} cells, floor {floor}) to tileset \"{ts.Name}\"");
+        return TextResult($"{tool}: added tile {id} \"{def.Name}\" ({image.Width}×{image.Height}px drawn at offset ({def.DrawOffset.X},{def.DrawOffset.Y}), {cw}×{ch} cell footprint, floor {floor}) to tileset \"{ts.Name}\"");
     }
 
     /// <summary>타일셋 목록에서 비어 있는 첫 자리(한 줄 8칸).</summary>
@@ -470,7 +532,8 @@ public sealed partial class PixelTools
         if (floor is { } f && ts.FloorOrder(f) < 0) throw new ToolError(UiStrings.FormatAi_Tile_UnknownFloor(floor: f));
         var drawClass = OptEnum(a, "draw_class", "ground", "sorted", "overhead");
         var image = TileImageArg(t.Project, a);
-        if (name is null && floor is null && drawClass is null && image is null) throw new ToolError(UiStrings.Ai_Tile_NothingToChange);
+        bool offset = Arg(a, "offset_x") is not null || Arg(a, "offset_y") is not null;
+        if (name is null && floor is null && drawClass is null && image is null && !offset) throw new ToolError(UiStrings.Ai_Tile_NothingToChange);
         var next = def with
         {
             Name = name?.Trim() ?? def.Name,
@@ -478,11 +541,16 @@ public sealed partial class PixelTools
             DrawClass = drawClass is null ? def.DrawClass : DrawClassOf(drawClass),
             Image = image ?? def.Image,
             Frames = image is null ? def.Frames : [],
-            DrawOffset = image is null ? def.DrawOffset : TileDef.BottomAligned(image.Height, def.Height, ts.CellHeight),
+            DrawOffset = OffsetArg(a, image is null ? def.DrawOffset
+                : new Point(def.DrawOffset.X + (def.Image.Width - image.Width) / 2, def.DrawOffset.Y + def.Image.Height - image.Height)),
         };
         t.Project.EditTileset(Label(tool), ts with { Tiles = [.. ts.Tiles.Select(d => d.Id == id ? next : d)] });
-        return TextResult($"{tool}: tile {id} \"{next.Name}\" — floor {next.Floor}, {DrawClassName(next.DrawClass)}, {next.Image.Width}×{next.Image.Height}px");
+        return TextResult($"{tool}: tile {id} \"{next.Name}\" — floor {next.Floor}, {DrawClassName(next.DrawClass)}, {next.Image.Width}×{next.Image.Height}px drawn at offset ({next.DrawOffset.X},{next.DrawOffset.Y}), {next.Width}×{next.Height} cell footprint");
     }
+
+    /// <summary>그림 위치 인자(offset_x, offset_y — 빠진 축은 <paramref name="fallback"/>).</summary>
+    private static Point OffsetArg(JsonObject? a, Point fallback)
+        => new(OptInt(a, "offset_x", -CoordLimit, CoordLimit) ?? fallback.X, OptInt(a, "offset_y", -CoordLimit, CoordLimit) ?? fallback.Y);
 
     private JsonObject DeleteTile(string tool, JsonObject? a)
     {
@@ -497,6 +565,8 @@ public sealed partial class PixelTools
             {
                 Rules = [.. s.Rules.Select(r => r with { Tiles = [.. r.Tiles.Where(c => c.Tile != id)] })],
                 CornerTiles = s.IsCorner ? [.. s.CornerTiles.Select(c => c == id ? 0 : c)] : s.CornerTiles,
+                CornerVariants = s.CornerVariants.IsEmpty ? s.CornerVariants
+                    : s.CornerVariants.Select(kv => (kv.Key, Ids: kv.Value.Remove(id))).Where(kv => kv.Ids.Length > 0).ToImmutableDictionary(kv => kv.Key, kv => kv.Ids),
             })],
         };
         int removed = 0;
@@ -507,5 +577,90 @@ public sealed partial class PixelTools
             return keep.Count == map.Count ? map : TileMap.FromCells(keep);
         });
         return TextResult($"{tool}: deleted tile {id} from tileset \"{ts.Name}\" and {removed} placed copies");
+    }
+
+    // ───────────── 타일 그림 읽기·고치기(타일 좌표: 기준 칸 왼쪽 위 = (0,0)) ─────────────
+
+    /// <summary>읽을 타일(레이어의 합친 타일셋에서 — 둘째 타일셋 타일도 읽을 수 있음).</summary>
+    private static TileDef ReadTile(TileTarget t, JsonObject? a)
+    {
+        int id = ReqInt(a, "tile", 1);
+        return t.Tileset.Find(id) ?? throw new ToolError(UiStrings.FormatAi_Tile_UnknownTile(tile: id));
+    }
+
+    private static Rectangle PictureRect(TileDef d) => new(d.DrawOffset.X, d.DrawOffset.Y, d.Image.Width, d.Image.Height);
+
+    /// <summary>그림과 차지 칸을 함께 덮는 타일 좌표 사각형.</summary>
+    private static Rectangle TileView(TileDef d, Tileset ts) => Rectangle.Union(PictureRect(d), new Rectangle(0, 0, d.Width * ts.CellWidth, d.Height * ts.CellHeight));
+
+    /// <summary>타일 그림 <paramref name="frame"/>을 타일 좌표 <paramref name="area"/> 크기 그림에 놓은 것.</summary>
+    private static PixelImage TileSpace(TileDef d, int frame, Rectangle area)
+    {
+        var image = new PixelImage(area.Width, area.Height);
+        image.Blit(d.FrameImage(frame), d.DrawOffset.X - area.X, d.DrawOffset.Y - area.Y);
+        return image;
+    }
+
+    private static string TileSpaceText(TileDef d, Tileset ts)
+        => $"tile {d.Id} \"{d.Name}\": footprint {d.Width}×{d.Height} cells = tile-space x 0..{d.Width * ts.CellWidth - 1}, y 0..{d.Height * ts.CellHeight - 1}; " +
+           $"picture {d.Image.Width}×{d.Image.Height}px at drawOffset ({d.DrawOffset.X},{d.DrawOffset.Y}) = x {d.DrawOffset.X}..{d.DrawOffset.X + d.Image.Width - 1}, " +
+           $"y {d.DrawOffset.Y}..{d.DrawOffset.Y + d.Image.Height - 1}; {d.FrameCount} picture(s)";
+
+    private JsonObject GetTileImage(JsonObject? a)
+    {
+        var t = TilemapTarget(a, mutate: false);
+        var def = ReadTile(t, a);
+        int frame = OptInt(a, "frame", 0, def.FrameCount - 1) ?? 0;
+        var view = TileView(def, t.Tileset);
+        var (png, zoom) = Enlarge(TileSpace(def, frame, view), OptInt(a, "scale", 1, 16));
+        return ImageResult(png, $"{TileSpaceText(def, t.Tileset)}. Image {zoom}, picture {frame}; its top-left pixel is tile-space ({view.X},{view.Y}).");
+    }
+
+    private JsonObject GetTilePixels(JsonObject? a)
+    {
+        var t = TilemapTarget(a, mutate: false);
+        var def = ReadTile(t, a);
+        int frame = OptInt(a, "frame", 0, def.FrameCount - 1) ?? 0;
+        var view = TileView(def, t.Tileset);
+        int x = OptInt(a, "x", -CoordLimit, CoordLimit) ?? view.X, y = OptInt(a, "y", -CoordLimit, CoordLimit) ?? view.Y;
+        int w = OptInt(a, "width", 1, CoordLimit) ?? Math.Max(1, view.Right - x), h = OptInt(a, "height", 1, CoordLimit) ?? Math.Max(1, view.Bottom - y);
+        if (w > MaxPixelRegion || h > MaxPixelRegion)
+            throw new ToolError(string.Format(CultureInfo.CurrentCulture, UiStrings.S_PixelTools_GetPixels_253D7F232C, w, h, MaxPixelRegion, MaxPixelRegion));
+        var text = $"{TileSpaceText(def, t.Tileset)}. Region x={x} y={y} {w}×{h}, picture {frame}:\n";
+        return TextResult(text + PixelRows(def.FrameImage(frame), new Rectangle(x, y, w, h), def.DrawOffset));
+    }
+
+    private JsonObject DrawTilePixels(string tool, JsonObject? a)
+    {
+        var t = TilemapTarget(a, mutate: true);
+        var ts = PrimaryTileset(t);
+        int id = ReqInt(a, "tile", 1);
+        var def = ts.Find(id) ?? throw new ToolError(t.Tileset.Find(id) is null ? UiStrings.FormatAi_Tile_UnknownTile(tile: id) : UiStrings.FormatAi_Tile_NotPrimary(tile: id));
+        int? only = OptInt(a, "frame", 0, def.FrameCount - 1);
+        var (x0, y0, rows, legend) = RowsArgs(a);
+        int widest = rows.Length == 0 ? 0 : rows.Max(r => r.Length);
+        if (widest == 0) throw new ToolError(UiStrings.Ai_Tile_NothingToChange);
+        var area = Rectangle.Union(PictureRect(def), new Rectangle(x0, y0, widest, rows.Length));
+        if (area.Width > PixelImage.MaxSize || area.Height > PixelImage.MaxSize)
+            throw new ToolError(UiStrings.FormatAi_Tile_TooBig(max: PixelImage.MaxSize));
+        var frames = new List<PixelImage>(def.FrameCount);
+        int changed = 0;
+        for (int f = 0; f < def.FrameCount; f++)
+        {
+            var image = TileSpace(def, f, area);
+            if (only is null || only == f)
+                for (int i = 0; i < rows.Length; i++)
+                    for (int j = 0; j < rows[i].Length; j++)
+                        if (legend.TryGetValue(rows[i][j], out var color) && image.Set(x0 + j - area.X, y0 + i - area.Y, color)) changed++;
+            frames.Add(image);
+        }
+        if (changed == 0) return TextResult($"{tool}: no pixel changed on tile {id}");
+        var box = Rectangle.Empty;
+        foreach (var image in frames)
+            if (image.GetOpaqueBounds() is { IsEmpty: false } opaque) box = box.IsEmpty ? opaque : Rectangle.Union(box, opaque);
+        if (box.IsEmpty) throw new ToolError(UiStrings.TileImage_Empty);
+        var next = def.WithFrames([.. frames.Select(f => f.Crop(box))], def.FrameMs) with { DrawOffset = new Point(area.X + box.X, area.Y + box.Y) };
+        t.Project.EditTileset(Label(tool), TilesetEdit.ReplaceTile(ts, next));
+        return TextResult($"{tool}: changed {changed} pixels; {TileSpaceText(next, ts)}");
     }
 }

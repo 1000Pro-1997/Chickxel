@@ -67,12 +67,11 @@ public sealed class TileStamp(IReadOnlyList<StampCell> cells)
 public sealed partial class EditorContext
 {
     private TileTool _tileTool = TileTool.Brush;
-    // 마지막으로 쓴 칠하기 도구(붓·자동 타일 붓·사각형·채우기) — 타일을 고르면 지우개·스포이드·칸 선택에서 이 도구로 돌아온다
-    private TileTool _lastPaintTileTool = TileTool.Brush;
     private TileStamp? _tileStamp;
     private TileTransform _tileTransform;
     private int? _tileFloor;
     private bool _tileRandom;
+    private bool _tileEraseAllFloors;
     private int _autoTileSet;
     private Rectangle? _tileSelection;
     private bool _showTileCells = true;
@@ -229,7 +228,6 @@ public sealed partial class EditorContext
         {
             if (_tileTool == value) return;
             _tileTool = value;
-            if (value is TileTool.Brush or TileTool.AutoTile or TileTool.Rect or TileTool.Fill) _lastPaintTileTool = value;
             if (value == TileTool.AutoTile) _autoSource = true;
             else if (value == TileTool.Brush) _autoSource = false;
             ToolChanged?.Invoke(this, EventArgs.Empty);
@@ -238,14 +236,12 @@ public sealed partial class EditorContext
     }
 
     /// <summary>
-    /// 타일(<paramref name="autoSet"/> = false)이나 자동 타일 세트(true)를 골랐을 때 도구를 맞춘다: 마지막으로 쓴 칠하기 도구를 그대로 쓰고
-    /// (지우개·스포이드·칸 선택 중이면 그 앞의 칠하기 도구로), 점 찍기만 고른 것에 맞는 붓(타일 붓 / 자동 타일 붓)으로 바꾼다.
+    /// 타일(<paramref name="autoSet"/> = false)이나 자동 타일 세트(true)를 골랐을 때: 도구는 그대로 둔다(지우개·스포이드·칸 선택·사각형·채우기 그대로 —
+    /// 지우개는 고른 것의 층에서 지운다). 붓을 들고 있으면 고른 것에 맞는 붓(타일 붓 / 자동 타일 붓)으로만 바꾼다.
     /// </summary>
     public void PickTileTool(bool autoSet)
     {
-        var tool = _tileTool is TileTool.Brush or TileTool.AutoTile or TileTool.Rect or TileTool.Fill ? _tileTool : _lastPaintTileTool;
-        if (tool is TileTool.Brush or TileTool.AutoTile) tool = autoSet ? TileTool.AutoTile : TileTool.Brush;
-        TileTool = tool;
+        if (_tileTool is TileTool.Brush or TileTool.AutoTile) TileTool = autoSet ? TileTool.AutoTile : TileTool.Brush;
     }
 
     /// <summary>붓에 든 타일들(없으면 null).</summary>
@@ -270,6 +266,31 @@ public sealed partial class EditorContext
     {
         get => _tileFloor;
         set { if (_tileFloor == value) return; _tileFloor = value; TileChanged(); }
+    }
+
+    /// <summary>지우개·오른쪽 버튼 지우기가 고른 타일의 층이 아니라 보이는 모든 층에서 지울지(층을 고정했으면 늘 그 층).</summary>
+    public bool TileEraseAllFloors
+    {
+        get => _tileEraseAllFloors;
+        set { if (_tileEraseAllFloors == value) return; _tileEraseAllFloors = value; TileChanged(); }
+    }
+
+    /// <summary>
+    /// 지우기가 볼 층: 고정한 층 → 그 층, <see cref="TileEraseAllFloors"/> → null(보이는 모든 층), 아니면 지금 고른 것(자동 타일 세트·붓의 타일 — 지우개를 들고 있어도
+    /// 마지막으로 고른 것)의 층. 고른 것이 없으면 null.
+    /// </summary>
+    public IReadOnlyList<int>? EraseFloors
+    {
+        get
+        {
+            if (CurrentTileset is not { } ts) return null;
+            if (_tileFloor is { } f) return [ts.ValidFloor(f)];
+            if (_tileEraseAllFloors) return null;
+            if ((_autoSource || _tileTool == TileTool.AutoTile) && CurrentAutoTileSet is { } set) return [set.Floor];
+            if (EffectiveStamp is { Cells.Count: > 0 } stamp)
+                return [.. stamp.Cells.Select(c => ts.ValidFloor(c.Floor ?? ts.Find(c.Cell.Tile)?.Floor ?? 0)).Distinct()];
+            return null;
+        }
     }
 
     /// <summary>붓에 여러 타일이 들었으면 칸마다 하나를 무작위로 찍는다.</summary>
@@ -368,26 +389,23 @@ public sealed partial class EditorContext
         if (Project is not { IsTileStrokeActive: true } p || CurrentTilemap is not { } layer || CurrentTileset is not { } ts) return;
         var data = layer.Tiles!;
         var map = data.Map;
-        if (_tileTool == TileTool.AutoTile && CurrentAutoTileSet is { } set)
+        // 지우기(지우개, 어느 붓이든 우클릭): 마우스 밑에 보이는 타일(모서리 격자는 반 칸 어긋난 그림 기준). 지우개 우클릭은 층과 관계없이 보이는 맨 위 타일.
+        if (erase || _tileTool == TileTool.Eraser)
+        {
+            bool pixelCell = IsFreeTilemap || _tileTool == TileTool.AutoTile && CurrentAutoTileSet is { } freeSet && data.IsFreeFloor(freeSet.Floor);
+            map = EraseCell(ts, data, map, cell, px ?? (pixelCell ? new Point(cell.X + data.Origin.X, cell.Y + data.Origin.Y) : CellCenter(ts, data, cell)),
+                anyFloor: erase && _tileTool == TileTool.Eraser);
+        }
+        else if (_tileTool == TileTool.AutoTile && CurrentAutoTileSet is { } set)
         {
             if (data.IsFloorLocked(set.Floor)) { WarnLockedFloor(); return; }
             if (data.IsFreeFloor(set.Floor))
             {
-                if (erase)
-                {
-                    var point = px ?? new Point(cell.X + data.Origin.X, cell.Y + data.Origin.Y);
-                    if (TileMapRenderer.HitTest(ts, map, data.Origin, point, f => f == set.Floor,
-                            freeFloor: data.IsFreeFloor) is { } hit)
-                        map = map.With(hit.Floor, hit.At, null);
-                }
-                else if (_tileStrokeDone.Add(cell) && TileVisuals.Standalone(ts, set, cell) is { } tile)
+                if (_tileStrokeDone.Add(cell) && TileVisuals.Standalone(ts, set, cell) is { } tile)
                     map = map.With(set.Floor, cell, tile);
             }
-            else
-                map = erase ? AutoTiler.Erase(ts, map, set, [cell], gridFloor: f => !data.IsFreeFloor(f))
-                    : AutoTiler.Paint(ts, map, set, [cell], f => !data.IsFloorLocked(f), gridFloor: f => !data.IsFreeFloor(f));
+            else map = AutoTiler.Paint(ts, map, set, [cell], f => !data.IsFloorLocked(f), gridFloor: f => !data.IsFreeFloor(f));
         }
-        else if (erase || _tileTool == TileTool.Eraser) map = EraseCell(ts, data, map, cell, px ?? CellCenter(ts, data, cell));
         else if (EffectiveStamp is { } stamp)
         {
             bool firstFree = data.IsFreeFloor(FloorFor(ts, _tileFloor, stamp.Cells[0]));
@@ -457,19 +475,18 @@ public sealed partial class EditorContext
     }
 
     /// <summary>
-    /// 점 <paramref name="px"/>(칸 <paramref name="cell"/>)의 타일 하나를 지운 맵: 층을 고정했으면 그 층, 아니면 보이고 잠기지 않은 층에서.
-    /// 위치로 그리는 타일셋은 점이 있으면 세운 것·머리 위 타일을 그림 기준으로 먼저 찾고(솟거나 내려온 그림을 눌러도 그 타일), 없으면 칸을 덮은 위층부터.
-    /// 둘레 자동 타일은 다시 고른다.
+    /// 점 <paramref name="px"/>(칸 <paramref name="cell"/>)의 타일 하나를 지운 맵: <see cref="EraseFloors"/>의 잠기지 않은 층에서(없거나 <paramref name="anyFloor"/>면 보이고 잠기지 않은 모든 층).
+    /// 점이 있으면 그 점에 그림이 보이는 그 층들의 맨 위 타일(솟은 나무, 반 칸 어긋난 모서리 격자 땅도 그 타일)을 지우고,
+    /// 그 점에 그림이 없으면 칸을 덮은 위층부터. 둘레 자동 타일은 다시 고른다.
     /// </summary>
-    private TileMap EraseCell(Tileset ts, TilemapData data, TileMap map, Point cell, Point? px)
+    private TileMap EraseCell(Tileset ts, TilemapData data, TileMap map, Point cell, Point? px, bool anyFloor = false)
     {
-        bool FloorOk(int f) => !data.IsFloorLocked(f) && (_tileFloor is { } only ? f == only : data.ShowsFloor(f));
-        if (px is { } point && TileMapRenderer.HitTest(ts, map, data.Origin, point, FloorOk, freeFloor: data.IsFreeFloor) is { } placed
-            && data.IsFreeFloor(placed.Floor))
-            return map.With(placed.Floor, placed.At, null);
-        Func<TileDrawClass, bool>? byImage = px is not null && ts.SortMode == TileSortMode.ByPosition ? c => c != TileDrawClass.Ground : null;
+        var only = anyFloor ? null : EraseFloors;
+        bool FloorOk(int f) => !data.IsFloorLocked(f) && (only is not null ? only.Contains(f) : data.ShowsFloor(f));
+        PlacedTile? pixelHit = px is { } point ? TileMapRenderer.HitTest(ts, map, data.Origin, point, FloorOk, freeFloor: data.IsFreeFloor) : null;
+        if (pixelHit is { } free && data.IsFreeFloor(free.Floor)) return map.With(free.Floor, free.At, null);
         var gridCell = px is { } at ? data.CellAt(ts, at.X, at.Y) : cell;
-        if (TileUnder(ts, data, map, gridCell, px ?? default, FloorOk, byImage) is not { } hit) return map;
+        if ((pixelHit ?? TileUnder(ts, data, map, gridCell, px ?? default, FloorOk, null)) is not { } hit) return map;
         if (hit.Cell.AutoTile != 0 && ts.FindAutoTile(hit.Cell.AutoTile) is { } set)
             return AutoTiler.Erase(ts, map, set.Floor == hit.Floor ? set : set with { Floor = hit.Floor }, [hit.At],
                 gridFloor: f => !data.IsFreeFloor(f));
@@ -656,7 +673,7 @@ public sealed partial class EditorContext
 
     /// <summary>
     /// 스포이드: 점 <paramref name="px"/>에 보이는 맨 위 타일(그림 기준, <see cref="TileUnder(Point)"/>)을 붓에 든다(그 층·뒤집기 그대로). 자동 타일로 찍은 칸이면 그 세트를 고른다.
-    /// 도구는 <see cref="PickTileTool"/>처럼 마지막 칠하기 도구로 돌아간다. 집은 것이 없으면 false.
+    /// 도구는 <see cref="PickTileTool"/>대로 그대로 둔다(붓이면 고른 것에 맞는 붓으로). 집은 것이 없으면 false.
     /// </summary>
     public bool TilePick(Point px)
     {

@@ -1605,6 +1605,7 @@ public static partial class ProjectIO
         x.PartsFileName = LocalPathCipher.UnprotectCurrent(string.IsNullOrWhiteSpace(e.PartsFileName) ? null : e.PartsFileName);
         x.ImageFormat = Enum.IsDefined(e.ImageFormat) ? e.ImageFormat : ExportImageFormat.Png;
         x.JpegQuality = e.JpegQuality;
+        x.TintBase = e.TintBase == true;
         x.SingleFrameIndex = e.SingleFrame;
         // 엔진이 없던 파일: Unity .meta 켬 = Unity, 끔·자동 = 없음(자동은 경로를 아는 Load가 다시 정함 — LegacyAutoEngine)
         x.Engine = e.Engine is { } engine && Enum.IsDefined(engine) ? engine : e.WriteMeta == true ? ExportEngine.Unity : ExportEngine.None;
@@ -2224,6 +2225,8 @@ public static partial class ProjectIO
         public bool ExportParts { get; set; } = true;
         public ExportImageFormat ImageFormat { get; set; } = ExportImageFormat.Png;
         public int JpegQuality { get; set; } = 90;
+        /// <summary>색 바꾸기용 흰색 명암으로 내보내기(없으면 꺼짐).</summary>
+        public bool? TintBase { get; set; }
         public string? PartsFileName { get; set; }
         public int SingleFrame { get; set; }
         /// <summary>예전 Unity .meta 설정(null = 자동). 새 파일은 <see cref="Engine"/>을 쓰고 이 값은 예전 버전이 읽도록 Unity면 true, 아니면 false.</summary>
@@ -2284,6 +2287,7 @@ public static partial class ProjectIO
             PartsFileName = x.PartsFileName,
             ImageFormat = x.ImageFormat,
             JpegQuality = x.JpegQuality,
+            TintBase = x.TintBase ? true : null,
             SingleFrame = x.SingleFrameIndex,
             WriteMeta = x.Engine == ExportEngine.Unity,
             Engine = x.Engine,

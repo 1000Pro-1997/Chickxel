@@ -62,6 +62,10 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         [ToolKind.Move], [ToolKind.Dodge], [ToolKind.Dither], [ToolKind.ReplaceBrush], [ToolKind.Pivot], [ToolKind.Slice],
     ];
 
+    /// <summary>도구 막대 칸(<see cref="ToolSlots"/>)에서 <paramref name="keep"/>인 도구만 남긴 칸들(빈 칸은 뺌) — 다른 창의 작은 도구 막대가 쓴다.</summary>
+    internal static IReadOnlyList<IReadOnlyList<(ToolKind Tool, string Name)>> ToolSlotTools(Func<ToolKind, bool> keep)
+        => [.. ToolSlots.Select(s => (IReadOnlyList<(ToolKind, string)>)[.. s.Where(keep).Select(t => (t, ToolName(t)))]).Where(s => s.Count > 0)];
+
     /// <summary>도구 이름(예: "연필").</summary>
     internal static string ToolName(ToolKind tool) => ToolDefs.First(d => d.Tool == tool).Name;
     /// <summary>도구 설명(도구 막대 묶음 목록의 풍선).</summary>
@@ -223,6 +227,8 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         _preview = new PreviewPanel(_ctx);
         _timeline = new TimelinePanel(_ctx, _preview);
         _ctx.SelectedStrokeLayers = _timeline.SelectedLayersForStroke;
+        _ctx.TileImageFootprint = p => TileImageEditOf(p) is { } edit && edit.Owner.Tilesets.TryGetValue(edit.TilesetKey, out var ts) && ts.Find(edit.TileId) is { } def
+            ? new Size(def.Width * ts.CellWidth, def.Height * ts.CellHeight) : null;
 
         var canvasHost = BuildPaneArea();
         AttachWindowDrop();
@@ -872,7 +878,9 @@ public sealed partial class MainForm : Window, Ai.IAiHost
             WithIcon(DocCmd("새 타일맵 레이어…", UiStrings.Tile_MenuAddLayer, _timeline.AddTilemapLayer, "Alt+Shift+N", KeyScope.NotInText, (Key.N, Alt | Shift)), VectorIcon.Grid3x3),
             DocCmd("타일맵을 레이어로 변환", UiStrings.Tile_MenuConvert, () => _timeline.ConvertTilemap(_ctx.CurrentLayer)),
             DocCmd("부위 크기…", MainStrings.Menu_FrameLayer_Command_186, _timeline.ResizePart),
-            DocCmd("레이어 이름 바꾸기", MainStrings.Menu_FrameLayer_BeginRenameLayer_188, _timeline.BeginRenameLayer, "F2", KeyScope.NotInText, (Key.F2, NoMods)),
+            // 파일 탐색기에 포커스가 있으면 F2는 탐색기의 파일 이름 바꾸기가 받는다(창의 미리 받기가 먼저 돌아 레이어 이름 바꾸기가 가로채지 않게).
+            DocKeyCmd("레이어 이름 바꾸기", MainStrings.Menu_FrameLayer_BeginRenameLayer_188, _timeline.BeginRenameLayer,
+                () => { if (_browser.IsKeyboardFocusWithin) return false; _timeline.BeginRenameLayer(); return true; }, "F2", KeyScope.NotInText, (Key.F2, NoMods)),
             DocCmd("이전 스킨(현재 그룹)", MainStrings.Menu_FrameLayer_StepSkin_190, () => StepSkin(-1), "Alt+[", KeyScope.NotInText, (Key.OemOpenBrackets, Alt)),
             DocCmd("다음 스킨(현재 그룹)", MainStrings.Menu_FrameLayer_StepSkin_192, () => StepSkin(1), "Alt+]", KeyScope.NotInText, (Key.OemCloseBrackets, Alt)),
             DocCmd("스킨 관리…", MainStrings.Menu_FrameLayer_OpenSkinManager_194, () => _timeline.OpenSkinManager(null)),
@@ -950,7 +958,8 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         // 3D: 3D 모델과 3D 효과
         var threeD = TopMenu("3D(_D)", MainStrings.Menu_3D);
         AddItems(threeD,
-            WithIcon(Cmd("3D 모델 열기…", MainStrings.Menu_3D_OpenModel, OpenModelWindow), VectorIcon.Cube));
+            WithIcon(Cmd("3D 모델 열기…", MainStrings.Menu_3D_OpenModel, OpenModelWindow), VectorIcon.Cube),
+            WithIcon(Cmd("픽셀로 3D 만들기…", MainStrings.Menu_3D_PixelModel, ShowPixelModel), VectorIcon.Cube));
 
         // 도움말
         var help = TopMenu("도움말(_H)", MainStrings.Menu_Help);
@@ -1377,6 +1386,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         _ctx.ShapeOrthogonal = s.ShapeOrthogonal;
         _ctx.PencilOrthogonal = s.PencilOrthogonal;
         _ctx.RightButtonErases = s.RightButtonErases;
+        _ctx.TileEraseAllFloors = s.TileEraseAllFloors;
         _ctx.MoveWrap = s.MoveWrap;
         _ctx.TransformResample = s.TransformResample;
         _ctx.GradientStops = ParseGradientStops(s.GradientStops) ?? EditorContext.DefaultGradientStops;
@@ -1621,6 +1631,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         s.ShapeOrthogonal = _ctx.ShapeOrthogonal;
         s.PencilOrthogonal = _ctx.PencilOrthogonal;
         s.RightButtonErases = _ctx.RightButtonErases;
+        s.TileEraseAllFloors = _ctx.TileEraseAllFloors;
         s.MoveWrap = _ctx.MoveWrap;
         s.TransformResample = _ctx.TransformResample;
         s.GradientStops = _ctx.GradientStops.Select(g => FormattableString.Invariant($"{g.Position:0.####}:{g.Color.ToHex()}")).ToList();

@@ -2,25 +2,26 @@
 
 When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This English file is the original; write the same section in Korean in `CHANGELOG.ko.md` with the same heading (`## vX.Y.Z (date)`). Optional `CHANGELOG.<language>.md` files use the same headings. Inside a section, give each change a one-line summary subheading (`### Subheading`) followed directly by two to five short bullet points (`- Sentence`). The release notes and the app's update window read these version sections, preferring the selected UI language and falling back to English.
 
-## v1.14.155 (2026-11-27)
+## v1.14.156 (2026-11-29)
+
+### Export for tinting
+- A new export option turns frame sheets and layer atlases into white shading with the brightest spot made white, so picking a color in Unity's SpriteRenderer or Godot's Modulate paints the sprite in that color.
+- Brightness follows how the eye sees it, frames share one brightness scale, and each atlas layer is scaled on its own. Transparency and the project's own pictures are unchanged.
+
+### Pixel to 3D
+- 3D > Pixel to 3D… turns a drawn front into a 3D block model: every face exposed to the left, right and top gets its own canvas, so an n-shaped arch gets two left and two right side canvases (outer and inner legs).
+- Drawing a side or top canvas carves the depth and colors that face; empty canvases or rows follow another face drawn on the same row, so drawing one outer side is enough.
+- Back and bottom canvases join the left, right and top ones; the back can also add blocks behind places the front leaves empty. When two opposite faces are both drawn (front and back, left and right, top and bottom), each shapes half of the space between them by default. A tag in the canvas list shows how many cells each covers, faces that split with each other share a tag color, and clicking a tag changes the count (for example 1 cell on the left and the rest from the right).
+- Where nothing is drawn, round fronts become balls and other shapes are pushed straight back (or choose Straight or Round).
+- You draw with the same canvas and color panel as the main editor, and the preview has the 3D model import window's rings, axis tips and sun handle for turning the model and moving the light.
+- Render in 3D hands the model to the 3D model import window for angles, light, outlines and turntable frames in a new tab. Work can be saved as a `.chickxel-3d` file.
 
 ### A shorter, easier-to-search F1 guide
 - Every page now starts with what the feature is for and when to use it, and the text is about a third shorter (Korean and English).
 - Long pages are split (182 → 226 pages), and the big Screen layout chapter is now separate Timeline, Layer effects, Making script effects, Asset manager and Export and sharing chapters.
 - Choosing help with F1 still opens the matching spot on the split pages. 28 outdated screenshots and the tool clips were retaken.
 
-### Game engine projects and favorites on the start screen
-- The project table now gathers recent projects from Unity Hub, the Godot project manager, the Unreal editor and Aseprite, favorites first.
-- Double-clicking opens the folder where art usually goes (Unity Assets, Unreal Content, a Sprites/Art folder inside when there is one).
-- Click the star next to a recent folder or file to pin it to a new Favorites list at the top left; paths that no longer exist are dropped with a notice.
-
-### Script effects just run
-- The script trust prompt and every "allow to run" step are gone; script effects always run in the same sandbox (no files, network or .NET, time and memory limits per call).
-- Projects remember which store package each downloaded script effect came from, so someone who opens the file without it gets "Get from store" on the timeline effect row.
-
-### Supporters and the chick village
-- About Chickxel has a Support group: thanks, the coffee button, the names of people who bought a coffee (refreshed at most every 30 minutes) and a button to the chick supporters village on the website.
-- After a while of use, saving once asks whether you would like to star Chickxel on GitHub (it uses the GitHub CLI when signed in).
+### Chicks walk smoothly in the village
 - Village chicks move smoothly between world pixels and use four-direction walking sprites, with idle blinks when they stop.
 - With reduced motion enabled, chicks stay still while you pan, zoom or select a resident.
 
@@ -45,13 +46,42 @@ When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This 
 - Switching a populated free floor back to the grid snaps each object to its nearest cell; overlapping tile footprints keep the closest object, and tiles from that floor's auto tile sets connect to their neighbors again. Undo restores every original placement.
 - Files with free floors are saved in a new format version, so older Chickxel versions refuse them instead of misplacing every object. Tilesets that store a per-floor draw order do the same.
 - Auto tile sets can draw on a corner grid: each picture sits between cells and is chosen from the four cells around that corner, so terrain edges stay straight while corners round off smoothly. Higher-ranked terrain covers lower terrain, and a target group such as water gets its own banks and foam. Tilesets that use corner sets are saved in a new format version.
+- A corner grid set can hold several pictures for the same corner shape; each corner position picks one with a fixed hash (the same every time it is drawn), so wide grass or water no longer repeats the same picture every 16 pixels.
+- A corner grid set can name a peer group (stone path's peer is the dirt path): where the two meet they join straight at the cell edge with no border or rounded corner between them, so the two paths read as one road.
 - Movement test draws and collides with objects on free floors at their real positions, and Delete clears free-floor objects inside a cell selection.
 
 ### The AI can read and edit tilemaps
 - Both the in-app AI chat and the external AI connection get a new Tilemaps tool group: read a tilemap layer (floors, auto tile sets, placed cells), place or erase tiles, paint terrain with auto tiles, and clear areas.
 - The AI can also switch floors between free and grid placement, hide or lock them, add tilemap layers and delete layers.
-- It can cut a canvas region into a new tileset tile, change a tile's name, floor, draw group or picture, and delete tiles along with their placed copies.
+- It can cut a canvas region into a new tileset tile, change a tile's name, floor, draw group, picture or picture offset, and delete tiles along with their placed copies. The AI is told that tile pictures are never clipped to cells, and a replaced picture keeps the old one's center and bottom line.
+- It can open a registered tile's picture (image or pixel text) and edit it in place, in coordinates where (0,0) is the anchor cell's top-left; drawing outside the picture grows it, so the part of a tree above its cell can be edited too.
 - Every change is one undo step, locked layers and floors are never changed, and the group can be turned off in the AI tool settings.
+
+### Smaller changes
+- Picking a tile or an autotile set (also with the eyedropper) no longer changes the tool: the eraser, eyedropper, selection, rectangle and fill stay (the eraser then erases on the picked tile's floor). Only a brush switches between the tile brush and the autotile brush to match what you picked.
+- The tile eraser now removes the tile highlighted under the pointer; clicking corner-grid terrain (drawn half a cell off) or a tall picture used to erase a different cell or nothing.
+- The tile eraser and right-click with the tile or autotile brush only erase on the floor of the tile (or autotile set) you picked, so erasing with ground picked leaves trees and objects alone. Right-clicking with the eraser erases the top tile under the pointer on any floor, and "Erase on all floors" in the tool options always does. Drag-erasing that starts on a free-floor object keeps erasing past the first one.
+- F2 in the file browser renames the selected file again instead of starting a layer rename, with only the name before the extension selected.
+- On a tilemap, holding Alt switches to the eyedropper cursor right away without moving the mouse, and releasing Alt after an Alt+click pick no longer opens the menu bar.
+- The tile image tab's canvas is now the tile image itself, with the canvas pivot starting at the image center. Saving places the tile so the pivot sits on the cell center (for big tiles, the center of the whole footprint), so saving as is centers the image on the cell; move the pivot to choose another point. Half pixels (odd sizes) snap right and down. A blue outline on the canvas shows the cell the tile covers on the map and follows the pivot while you drag it. Saving after moving the pivot also moves the tab's picture by the same amount, puts its pivot back in the center and reports the distance (one undo step).
+- The coffee support buttons in the About window and the Help window are now a yellow "Visit Chickxel Village" button; supporting now happens in Chickxel Village on the website. The separate village button at the bottom of the About window merged into it.
+- The timeline's thumbnail toggle is now a Picture | Dots switch.
+- The AI now numbers frames from 1 like the timeline when it talks about them.
+
+## v1.14.155 (2026-11-27)
+
+### Game engine projects and favorites on the start screen
+- The project table now gathers recent projects from Unity Hub, the Godot project manager, the Unreal editor and Aseprite, favorites first.
+- Double-clicking opens the folder where art usually goes (Unity Assets, Unreal Content, a Sprites/Art folder inside when there is one).
+- Click the star next to a recent folder or file to pin it to a new Favorites list at the top left; paths that no longer exist are dropped with a notice.
+
+### Script effects just run
+- The script trust prompt and every "allow to run" step are gone; script effects always run in the same sandbox (no files, network or .NET, time and memory limits per call).
+- Projects remember which store package each downloaded script effect came from, so someone who opens the file without it gets "Get from store" on the timeline effect row.
+
+### Supporters and the chick village
+- About Chickxel has a Support group: thanks, the coffee button, the names of people who bought a coffee (refreshed at most every 30 minutes) and a button to the chick supporters village on the website.
+- After a while of use, saving once asks whether you would like to star Chickxel on GitHub (it uses the GitHub CLI when signed in).
 
 ### Outside-canvas view for every layer
 - Outside: Opaque / Translucent now shows what lies outside the canvas on every visible layer (normal and tilemap), whichever layer or tool is selected.

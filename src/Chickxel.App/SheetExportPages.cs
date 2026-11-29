@@ -109,7 +109,11 @@ public sealed class SheetExportPages
             EngineChoice(ExportEngine.Unity, UiStrings.Export_EngineUnity, UiStrings.Export_EngineUnityTip, unityOptions),
             EngineChoice(ExportEngine.Godot, UiStrings.Export_EngineGodot, UiStrings.Export_EngineGodotTip, godotOptions),
             EngineChoice(ExportEngine.Json, UiStrings.Export_EngineJson, UiStrings.Export_EngineJsonTip, jsonOptions));
-        _formatOptions = Ui.Stack(engines, JpegQualityLine());
+        // 색 바꾸기용(흰색 명암): 엔진에서 스프라이트 색을 골라 칠할 바탕으로
+        var tint = Toggle(UiStrings.Export_TintBase, p => X(p).TintBase, (p, v) => X(p).TintBase = v, UiStrings.Export_TintBase).Tip(UiStrings.Export_TintBaseTip);
+        var tintLine = Line(tint, Ui.InfoBadge(UiStrings.Export_TintBaseInfo));
+        tintLine.Margin = new Thickness(0, 6, 0, 0);
+        _formatOptions = Ui.Stack(engines, JpegQualityLine(), tintLine);
         _formatOptions.Margin = new Thickness(0, 2, 0, 0);
 
         // ── 왼쪽: 설정(위에서 아래로) ──
