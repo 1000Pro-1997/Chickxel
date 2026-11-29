@@ -247,6 +247,100 @@ cropArt["wheat"] = wheat.Length > 0 ? wheat : [Add(LoadObject("wheat").Flatten(0
 int[] stages = [Add(Seeds()), Add(Sprout(false)), Add(Sprout(true))];
 int[] fishArt = [Add(Fish(0x5f9bd4, 0x2f5f99)), Add(Fish(0xf0a040, 0xb86a20)), Add(Fish(0xd8dee6, 0x8a96a3))];
 
+// ───── 공용 세상: 나무·덤불·후원자 땅·지을 것 ─────
+int SpriteOf(int id) => id >= 0 ? id : anims[-id - 1][0];
+// 나무 = 자유 층 그림(번호 = 세운 것 차례에서 나온 순서): [세운 것 번호, 줄기 가운데 x, 기준선 y, 줄기 칸 x, 칸 y]
+var trees = new List<int[]>();
+for (int i = 0; i < sortedOwners.Count; i++)
+{
+    if (!data.IsFreeFloor(sortedOwners[i].Floor)) continue;
+    var d = sortedDraws[i];
+    int cx = d[1] + atlas[SpriteOf(d[0])].Width / 2, line = d[3];
+    trees.Add([i, cx, line, Math.Clamp(cx / C, 0, cols - 1), Math.Clamp((line - 1) / C, 0, rows - 1)]);
+}
+int[] treeArt = trees.Select(t => SpriteOf(sortedDraws[t[0]][0])).Distinct().ToArray();
+int stump = Add(ts.Tiles.First(t => t.Name.Contains("stump") || t.Name.Contains("그루터기")).Image);
+int sapling = Add(Sapling());
+// 덤불(물건 층): [세운 것 번호, 칸 x, 칸 y, 열매 딴 덤불 그림]
+var bushes = data.Map.Floor(things).Where(kv => Named(kv.Value, "bush", "덤불")).OrderBy(kv => kv.Key.Y).ThenBy(kv => kv.Key.X).Select(kv =>
+{
+    int draw = sortedOwners.FindIndex(o => o.Floor == things && o.At == kv.Key);
+    return new[] { draw, kv.Key.X, kv.Key.Y, draw >= 0 ? Add(Picked(atlas[SpriteOf(sortedDraws[draw][0])])) : -1 };
+}).Where(b => b[0] >= 0).ToList();
+
+// 지을 것 그림: 모서리 격자 세트(길·바닥) = 네 칸 덮임(북서 8·북동 4·남서 2·남동 1) 16가지, 테두리 이음 세트(벽·울타리·밭) = 이웃(북 1·동 2·남 4·서 8) 16가지,
+// 한 장짜리(가구) — 그림마다 [그림, 그림 위치 x, y](모서리는 모서리 점, 나머지는 칸 왼쪽 위 기준)
+int[]? Pic(TileDef? def, Func<PixelImage, PixelImage>? tint = null) => def is null ? null : [Add(tint is null ? def.Image : tint(def.Image)), def.DrawOffset.X, def.DrawOffset.Y];
+object CornerArt(string name, Func<PixelImage, PixelImage>? tint = null)
+{
+    var set = Set(name);
+    int b = set.CornerBase;
+    var tiles = Enumerable.Range(0, 16).Select(mask =>
+    {
+        int index = 0;
+        for (int bit = 3; bit >= 0; bit--) index = index * b + ((mask >> bit) & 1);
+        return index > 0 && index < set.CornerTiles.Length && set.CornerTiles[index] > 0 ? Pic(ts.Find(set.CornerTiles[index]), tint) : null;
+    }).ToArray();
+    return new { type = "corner", tiles };
+}
+object EdgeArt(string name)
+{
+    var set = Set(name);
+    var center = new Point(4, 4);
+    var tiles = Enumerable.Range(0, 16).Select(mask =>
+    {
+        var cells = new List<Point> { center };
+        for (int k = 0; k < 4; k++) if ((mask >> k & 1) != 0) cells.Add(new Point(center.X + new[] { 0, 1, 0, -1 }[k], center.Y + new[] { -1, 0, 1, 0 }[k]));
+        var painted = AutoTiler.Paint(ts, TileMap.Empty, set, cells);
+        return painted.Get(set.Floor, center) is { } cell ? Pic(ts.Find(cell.Tile)) : null;
+    }).ToArray();
+    return new { type = "edge", tiles };
+}
+object Single(Func<TileDef, bool> which) => new { type = "single", tile = Pic(ts.Tiles.First(which)) };
+var buildArt = new Dictionary<string, object>
+{
+    ["dirt_path"] = CornerArt("흙"), ["stone_path"] = CornerArt("돌길"), ["wood_floor"] = CornerArt("나무 바닥"),
+    ["gold_floor"] = CornerArt("나무 바닥", Gold), ["farm_plot"] = EdgeArt("밭 (16픽셀 연결)"),
+    ["wood_wall"] = EdgeArt("나무 벽"), ["stone_wall"] = EdgeArt("돌 벽"), ["fence"] = EdgeArt("울타리 (16픽셀 연결)"),
+    ["chest"] = Single(t => t.Name == "상자"), ["table"] = Single(t => t.Name.Contains("table")), ["chair"] = Single(t => t.Name.Contains("chair")),
+    ["bed"] = Single(t => t.Name.Contains("bed")), ["rug"] = new { type = "single", tile = new[] { Add(Rug()), 0, 0 } },
+};
+
+// 후원자 땅(kit --add-lots가 남긴 lots.json): 칸 x·y·w·h·표지판 칸
+var lots = File.Exists(Path.Combine(folder, "lots.json"))
+    ? JsonSerializer.Deserialize<LotSpot[]>(File.ReadAllText(Path.Combine(folder, "lots.json")), new JsonSerializerOptions(JsonSerializerDefaults.Web))!
+    : [];
+
+// 서버용 칸 지도(Chickxel-server/src/village/map.json): g 풀 · d 길·흙(짓기 가능) · w 물 · b 다리 · h 언덕 위 · x 막힘(벽·물건·울타리·밭·절벽·계단·나무 줄기)
+var solid = new HashSet<Point>(data.Map.Floor(walls).Keys.Concat(data.Map.Floor(things).Keys).Concat(data.Map.Floor(fences).Keys).Concat(plotCells).Concat(stairs)
+    .Concat(data.Map.Floor(decor).Where(kv => TileName(kv.Value).Contains("table")).Select(kv => kv.Key)).Concat(trees.Select(t => new Point(t[3], t[4]))));
+string pathSets = string.Join("|", new[] { "흙", "돌길", "나무 바닥" });
+var cellChars = new char[cols * rows];
+for (int y = 0; y < rows; y++)
+    for (int x = 0; x < cols; x++)
+    {
+        var at = new Point(x, y);
+        string set = ts.FindAutoTile(SetAt(x, y))?.Name ?? "";
+        cellChars[y * cols + x] = Bridge(x, y) ? 'b' : Water(x, y) ? 'w' : solid.Contains(at) || blocked[x * C / G + 1, y * C / G + 1] && blocked[x * C / G + 2, y * C / G + 2] ? 'x'
+            : upper[x, y] ? 'h' : pathSets.Split('|').Contains(set) ? 'd' : 'g';
+    }
+var publicPlots = plotCells.OrderBy(p => p.Y).ThenBy(p => p.X).Select(p => new[] { p.X, p.Y }).ToArray();
+var serverMap = new
+{
+    cols, rows, cell = C, cells = new string(cellChars),
+    lots = lots.Select(l => new { l.Id, l.X, l.Y, l.W, l.H, l.Sign }),
+    trees = trees.Select((t, i) => new { id = i, x = t[3], y = t[4] }),
+    bushes = bushes.Select((b, i) => new { id = i, x = b[1], y = b[2] }),
+    plots = publicPlots,
+    fish = fish.Select(f => new[] { f[0] / C, f[1] / C }),
+};
+string serverDir = Path.GetFullPath(Path.Combine(folder, "..", "Chickxel-server", "src", "village"));
+if (Directory.Exists(Path.GetDirectoryName(serverDir)))
+{
+    Directory.CreateDirectory(serverDir);
+    File.WriteAllText(Path.Combine(serverDir, "map.json"), JsonSerializer.Serialize(serverMap, new JsonSerializerOptions(JsonSerializerDefaults.Web)) + "\n");
+}
+
 var (sheet, rects) = Pack(atlas);
 PngIO.Save(sheet, Path.Combine(output, "world.png"));
 var walk = Enumerable.Range(0, gh).Select(y => string.Concat(Enumerable.Range(0, gw).Select(x => blocked[x, y] ? '1' : '0'))).ToArray();
@@ -256,7 +350,8 @@ var world = new
     size = new[] { sheet.Width, sheet.Height }, sprites = rects, anims,
     ground = groundDraws, sorted = sortedDraws, overhead = overheadDraws, walk,
     spawn = new[] { spawn.X, spawn.Y }, door, fish, chairs, beds, chests, flowers, plots,
-    art = new { chicks, can, crops = cropArt, stages, fish = fishArt },
+    trees, bushes, lots, builds = buildArt,
+    art = new { chicks, can, crops = cropArt, stages, fish = fishArt, trees = treeArt, stump, sapling },
 };
 var json = new JsonSerializerOptions(JsonSerializerDefaults.Web);
 File.WriteAllText(Path.Combine(output, "world.json"), JsonSerializer.Serialize(world, json) + "\n");
@@ -264,7 +359,7 @@ foreach (var old in new[] { "tiles.png", "tilemap.json", "objects.png", "scene.j
     File.Delete(Path.Combine(output, old));
 Console.WriteLine($"{map.Width}×{map.Height}: {groundDraws.Count} ground, {sortedDraws.Count} sorted, {overheadDraws.Count} overhead draws, " +
     $"{atlas.Count} sprites ({sheet.Width}×{sheet.Height}), {anims.Count} animations ({samples}×{step} ms), {plots.Count} plots, " +
-    $"{fish.Count} fishing spots, {chairs.Count} chairs, {beds.Count} beds, {chests.Count} chests, {flowers.Count} flowers.");
+    $"{fish.Count} fishing spots, {chairs.Count} chairs, {beds.Count} beds, {chests.Count} chests, {flowers.Count} flowers, {trees.Count} trees, {bushes.Count} bushes, {lots.Length} lots.");
 
 SpriteProject LoadObject(string name) => ProjectIO.Load(Path.Combine(folder, "objects", name + ".chickxel"));
 
@@ -292,6 +387,70 @@ static PixelImage Sprout(bool big)
     void Leaf(int x, int y, bool left) { img[x, y] = leaf; img[left ? x - 1 : x + 1, y - 1] = leaf; img[x, y + 1] = dark; }
     Leaf(2, 1, true); Leaf(4, 1, false);
     if (big) { Leaf(2, 4, true); Leaf(4, 5, false); }
+    return img;
+}
+
+// 어린 나무(9×12): 가는 줄기, 잎 덩어리 둘(왼쪽 위 밝음), 맨 아래 그림자
+static PixelImage Sapling()
+{
+    var img = new PixelImage(9, 12);
+    Color32 trunk = Hex(0x6e4126), dark = Hex(0x335a1d), mid = Hex(0x4d822d), light = Hex(0x79ab3e);
+    for (int y = 6; y < 11; y++) img[4, y] = trunk;
+    void Blob(int cx, int cy, int r)
+    {
+        for (int y = -r; y <= r; y++)
+            for (int x = -r; x <= r; x++)
+                if (x * x + y * y <= r * r + 1) img[cx + x, cy + y] = x + y < -r / 2 ? light : x + y > r ? dark : mid;
+    }
+    Blob(4, 3, 3); Blob(2, 6, 2); Blob(6, 6, 2);
+    img[3, 11] = img[4, 11] = img[5, 11] = new Color32(16, 30, 10, 90);
+    return img;
+}
+
+// 열매를 딴 덤불: 초록이 아닌 열매·꽃 색(빨강·파랑·하양 점)을 그 덤불의 가장 흔한 초록으로
+static PixelImage Picked(PixelImage bush)
+{
+    var img = bush.Clone();
+    var greens = img.Pixels.Where(p => p.A != 0 && p.G > p.R + 10 && p.G > p.B + 10).GroupBy(p => p).OrderByDescending(g => g.Count()).ToList();
+    if (greens.Count == 0) return img;
+    var leaf = greens[0].Key;
+    for (int i = 0; i < img.Pixels.Length; i++)
+    {
+        var p = img.Pixels[i];
+        bool berry = p.A != 0 && (p.R > p.G + 30 || p.B > p.G + 10 || p.R > 200 && p.G > 200 && p.B > 200);
+        if (berry) img.Pixels[i] = leaf;
+    }
+    return img;
+}
+
+// 금바닥: 나무 바닥 그림의 밝기를 금빛 색 띠로
+static PixelImage Gold(PixelImage wood)
+{
+    Color32[] ramp = [Hex(0x5a3a08), Hex(0x8a5e10), Hex(0xb8861c), Hex(0xdcae32), Hex(0xf2d266), Hex(0xfff0a8)];
+    var img = wood.Clone();
+    for (int i = 0; i < img.Pixels.Length; i++)
+    {
+        var p = img.Pixels[i];
+        if (p.A == 0) continue;
+        double lum = (0.299 * p.R + 0.587 * p.G + 0.114 * p.B) / 255;
+        var c = ramp[Math.Clamp((int)(lum * 1.6 * ramp.Length), 0, ramp.Length - 1)];
+        img.Pixels[i] = c.WithAlpha(p.A);
+    }
+    return img;
+}
+
+// 양탄자(16×16): 붉은 바탕, 금빛 테두리 두 줄, 가운데 마름모 무늬
+static PixelImage Rug()
+{
+    var img = new PixelImage(16, 16);
+    Color32 red = Hex(0xa8323a), dark = Hex(0x7a1f28), gold = Hex(0xe8b84a), cream = Hex(0xf2e2b8);
+    for (int y = 1; y < 15; y++)
+        for (int x = 1; x < 15; x++)
+        {
+            bool edge = x == 1 || y == 1 || x == 14 || y == 14, inner = x == 3 || y == 3 || x == 12 || y == 12;
+            int d = Math.Abs(x - 7) + Math.Abs(y - 7);
+            img[x, y] = edge ? dark : inner && x >= 3 && x <= 12 && y >= 3 && y <= 12 ? gold : d == 3 ? cream : d < 3 ? gold : red;
+        }
     return img;
 }
 
@@ -325,3 +484,5 @@ static (PixelImage Image, int[][] Rects) Pack(List<PixelImage> sprites)
         result.Blit(sprites[i], sprites[i].Bounds, rects[i][0], rects[i][1]);
     return (result, rects);
 }
+
+sealed record LotSpot(int Id, int X, int Y, int W, int H, int[] Sign);

@@ -72,27 +72,96 @@ crop.wheat,밀,Wheat
 crop.tomato,토마토,Tomato
 crop.pumpkin,호박,Pumpkin
 crop.sunflower,해바라기,Sunflower
-play.hint,"아무 곳이나 누르면 내 병아리가 그리로 가서 근처에서 놀아요. 가까이 있는 것은 위에 뜨는 단추로 할 수 있어요(키보드: 방향키·WASD로 걷고 스페이스로 행동).","Tap anywhere and your chick walks there and plays with what's nearby. Things close by show a button above it (keyboard: arrow keys or WASD to walk, Space to act)."
+play.hint,"내 병아리를 누르면 창고와 할 일이 나와요. 나무·덤불·밭·물가 같은 것을 누르면 무엇인지와 할 수 있는 일이 보여요(움직이기: 방향키·WASD, 휴대폰은 화면을 끌어 조이스틱).","Tap your chick for its storage and tasks. Tap a tree, bush, plot or the water to see what it is and what you can do (move: arrow keys or WASD; on a phone, drag for the joystick)."
 play.me,나,Me
 play.fish,낚시하기,Fish
-play.net,나비 잡기,Catch a butterfly
+play.net,나비 잡기,Catch the butterfly
 play.plant,심기,Plant
 play.water,물 주기,Water
 play.harvest,수확하기,Harvest
-play.store,상자에 넣기,Put in the chest
-play.open,상자 보기,Open the chest
+play.chop,나무 캐기,Chop
+play.gather,채집하기,Gather
 play.sit,앉기,Sit
 play.sleep,눕기,Lie down
 play.up,일어나기,Get up
 play.hop,뛰어놀기,Play
-play.caught,잡았다: {item},Caught: {item}
+play.open,창고 열기,Open storage
+play.got,창고에 들어감: {item},Into storage: {item}
 play.missed,놓쳤다…,It got away…
-play.harvested,수확: {item},Harvested: {item}
-play.stored,상자에 넣음: {item},Put in the chest: {item}
+play.storage,창고,Storage
+play.coins,코인,Coins
+play.sell,모두 팔기,Sell everything
+play.soldToday,오늘은 이미 팔았어요. 내일 다시 팔 수 있어요.,You already sold today. You can sell again tomorrow.
+play.sold,{item}코인을 벌었어요,You earned {item} coins
+play.shop,상점,Shop
+play.build,짓기,Build
+play.remove,허물기,Remove
+play.close,닫기,Close
+play.task,알아서 할 일,Auto task
+task.none,쉬기,Relax
+task.fish,낚시,Fishing
+task.farm,농사,Farming
+task.wood,나무 캐기,Chopping trees
+task.gather,채집,Gathering
+play.slot,창고 한 칸 늘리기,One more storage slot
+play.buy,사기,Buy
+play.price,{item}코인,{item} coins
+play.full,창고가 가득 찼어요. 팔아서 비워 주세요.,Your storage is full. Sell to make room.
+play.noCoins,코인이 모자라요.,Not enough coins.
+play.noItems,재료가 창고에 없어요.,The materials aren't in your storage.
+play.guestBuild,게스트는 건설할 수 없습니다. 로그인하면 길을 깔 수 있어요.,Guests can't build. Sign in to lay paths.
+play.lotOnly,후원자 땅에서만 지을 수 있어요.,You can build this only on a supporter lot.
+play.notYourLot,다른 사람의 땅이에요.,This is someone else's lot.
+play.noLot,먼저 내 땅을 고르세요.,Pick your lot first.
+play.blocked,거기에는 지을 수 없어요.,You can't build there.
+play.public,공용 땅,Public land
+play.lotOf,{item}의 땅,{item}'s lot
+play.lotFree,빈 땅 — 후원 인증하면 고를 수 있어요,Free lot — verified supporters can pick it
+play.pickLot,이 땅 고르기,Pick this lot
+play.myLot,내 땅,My lot
+play.regrow,다시 자라기까지 {item},Grows back in {item}
+play.stump,그루터기,Stump
+play.sapling,어린 나무 — 다 자라기까지 {item},Sapling — grown in {item}
+play.ripe,다 자랐어요,Ready to harvest
+play.growing,자라는 중 — {item} 남음,Growing — {item} left
+play.emptyPlot,빈 밭,Empty plot
+play.wait,조금만 기다려 주세요.,Wait a moment.
+play.offline,마을 서버에 연결하지 못했어요.,Couldn't reach the village server.
+play.waterSpot,물가,Water
+play.tree,나무,Tree
+play.bush,덤불,Bush
+play.bed,침대,Bed
+play.chair,의자,Chair
 play.chest,상자,Chest
-play.chestEmpty,상자가 비어 있어요.,The chest is empty.
-play.carrying,들고 있는 것,Carrying
-fish.carp,붕어,Crucian carp
-fish.goldfish,금붕어,Goldfish
-fish.sweetfish,은어,Sweetfish
-item.butterfly,나비,Butterfly
+play.sign,표지판,Sign
+play.cost,재료,Cost
+play.emptySlot,빈 칸,Empty
+play.fishSpot,낚시터,Fishing spot
+item.wood,나무,Wood
+item.stone,돌,Stone
+item.berry,열매,Berries
+item.fish_carp,붕어,Crucian carp
+item.fish_goldfish,금붕어,Goldfish
+item.fish_sweetfish,은어,Sweetfish
+item.butterfly_yellow,노랑나비,Yellow butterfly
+item.butterfly_pink,분홍나비,Pink butterfly
+item.butterfly_white,흰나비,White butterfly
+item.butterfly_blue,파랑나비,Blue butterfly
+item.butterfly_orange,주황나비,Orange butterfly
+item.stone_wall,석제 벽,Stone wall
+item.gold_floor,금바닥,Gold floor
+item.rug,양탄자,Rug
+item.farm_plot,밭,Farm plot
+build.dirt_path,흙길,Dirt path
+build.stone_path,돌길,Stone path
+build.wood_floor,나무 바닥,Wooden floor
+build.gold_floor,금바닥,Gold floor
+build.farm_plot,밭,Farm plot
+build.rug,양탄자,Rug
+build.wood_wall,나무 벽,Wooden wall
+build.stone_wall,석제 벽,Stone wall
+build.fence,울타리,Fence
+build.chest,상자,Chest
+build.table,탁자,Table
+build.chair,의자,Chair
+build.bed,침대,Bed

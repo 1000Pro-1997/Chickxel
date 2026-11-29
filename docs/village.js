@@ -1,10 +1,9 @@
-// 칙셀 마을(후원자 마을, village.html — 위 막대의 노란 "칙셀 마을" 메뉴 항목으로 온다).
-// 지도는 앱의 village-unified.chickxel을 tools/VillageExport가 내보낸 world.json·world.png: 앱과 같은 차례(바닥 → 기준선 순서로 세운 것 → 머리 위)로
-// 그린다. 바닥은 움직이는 장(물·물가·폭포)마다 한 번씩 미리 그려 두고, 세운 것·작물·병아리·나비는 발 자리(기준선) 순서로 겹친다.
-// 내 병아리(이 브라우저의 방문자): 누르면 그리로 걸어가 도착한 곳 근처에서 할 수 있는 것을 하나 골라 하고, 가까이 있는 것은 머리 위 단추로 고른다
-// (키보드: 방향키·WASD로 걷기, 스페이스로 첫 단추). 가만히 두면 알아서 논다. 할 수 있는 것: 다리 끝에서 낚시, 뜰채로 나비 잡기, 밭에 심기·물 주기·수확,
-// 들고 가서 상자에 넣기, 의자에 앉기, 침대에 눕기, 뛰어놀기. 밭(울타리 묶음)마다 작물 한 종류(처음 심을 때 무작위)이고, 밭·상자는 이 브라우저에 저장한다.
-// 후원자 병아리(공개 주민 목록)는 마을 곳곳을 알아서 다니며 논다. 끌어서 옮기고 휠·두 손가락·단추로 확대하며, 주민 이름을 누르면 따라간다.
+// 칙셀 마을(후원자 마을, village.html — 위 막대의 노란 "칙셀 마을" 메뉴 항목으로 온다). 모두가 같은 마을을 본다.
+// 지도: 앱의 village-unified.chickxel을 tools/VillageExport가 내보낸 world.json·world.png(앱과 같은 그리는 차례, 걸을 수 있는 곳, 놀 거리 자리, 지을 것 그림).
+// 마을 상태(나무·새싹·덤불·작물·길·건물·후원자 땅)와 내 창고·코인은 서버(/api/village/*): 처음과 10초마다 받고, 행동할 때마다 그 결과로 고친다.
+// 조작: 방향키·WASD(휴대폰은 화면을 끌면 조이스틱)로 걷고, 물건·타일을 누르면 무엇인지와 할 수 있는 일이 뜬다 — 고르면 걸어가서 한다.
+// 내 병아리를 누르면 창고(칸마다 10개, 버릴 수 없고 하루 한 번 모두 팔기), 상점, 알아서 할 일(낚시·농사·나무 캐기·채집), 짓기가 나온다.
+// 짓기: 게스트는 못 하고, 로그인하면 남의 땅이 아닌 곳에 흙길·돌길, 후원자는 고른 내 땅 안에서 무엇이든. 후원자 병아리(공개 주민)는 알아서 돌아다닌다.
 (async function (script) {
   'use strict';
   var screen = document.getElementById('world');
@@ -16,8 +15,17 @@
   function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
   function between(a, b) { return a + Math.random() * (b - a); }
   function dist(ax, ay, bx, by) { return Math.hypot(ax - bx, ay - by); }
-  var textEl = document.getElementById('play-text');
-  function say(key, item) { var s = (textEl && textEl.dataset[key]) || key; return item === undefined ? s : s.replace('{item}', item); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  var TEXT = {};
+  try { TEXT = JSON.parse(document.getElementById('play-text').textContent); } catch (e) { /* 글 없이도 돌아감 */ }
+  function say(key, item) { var s = TEXT[key] || key; return item === undefined ? s : s.replace('{item}', item); }
+  function itemName(id) { return TEXT['item.' + id] || TEXT['crop.' + id] || id; }
+  function duration(ms) {
+    var s = Math.max(0, Math.ceil(ms / 1000));
+    if (s >= 86400) return Math.floor(s / 86400) + 'd ' + Math.floor(s % 86400 / 3600) + 'h';
+    if (s >= 3600) return Math.floor(s / 3600) + ':' + String(Math.floor(s % 3600 / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  }
 
   // ---------------------------------------------------------------- 그림·지도 읽기
   var world, atlas = new Image(), frames = [];
@@ -39,27 +47,38 @@
     return;
   }
   var WW = world.width, WH = world.height, T = world.cell, G = world.grid, STEP = world.step, SAMPLES = world.samples;
+  var COLS = WW / T, ROWS = WH / T;
   var sprites = world.sprites, anims = world.anims, art = world.art;
-  // 그림 번호: 0 이상 = 그 그림, 음수 = 움직이는 그림(장 차례 frame)
   function spriteAt(id, frame) { return id >= 0 ? id : anims[-id - 1][frame % anims[-id - 1].length]; }
   function paint(ctx, id, x, y) { var r = sprites[id]; ctx.drawImage(atlas, r[0], r[1], r[2], r[3], x, y, r[2], r[3]); }
   for (var f = 0; f < SAMPLES; f++) {
-    var c = canvas(WW, WH), g = c.getContext('2d');
-    world.ground.forEach(function (d) { paint(g, spriteAt(d[0], f), d[1], d[2]); });
-    frames.push(c);
+    var fc = canvas(WW, WH), fg = fc.getContext('2d');
+    world.ground.forEach(function (d) { paint(fg, spriteAt(d[0], f), d[1], d[2]); });
+    frames.push(fc);
   }
-  // 세운 것(기준선 순서 그대로) — 문은 병아리가 가까이 오면 열린다(문 그림을 치워 문간이 보이게)
   var standing = world.sorted.map(function (d) { return { id: d[0], x: d[1], y: d[2], base: d[3] }; });
   var door = world.door && world.door.draw >= 0 ? { draw: standing[world.door.draw], x: world.door.x + T / 2, y: world.door.y + T / 2, open: 0 } : null;
+  // 세운 것 번호 → 나무·덤불·침대·의자·상자·표지판
+  var treeOfDraw = {}, bushOfDraw = {};
+  world.trees.forEach(function (t, i) { treeOfDraw[t[0]] = i; });
+  world.bushes.forEach(function (b, i) { bushOfDraw[b[0]] = i; });
 
   // ---------------------------------------------------------------- 걸을 수 있는 곳(4px 칸) · 길 찾기
-  var GW = WW / G, GH = WH / G, blocked = new Uint8Array(GW * GH);
-  world.walk.forEach(function (row, y) { for (var x = 0; x < GW; x++) blocked[y * GW + x] = row.charCodeAt(x) === 49; });
+  var GW = WW / G, GH = WH / G, baseBlocked = new Uint8Array(GW * GH), blocked = new Uint8Array(GW * GH);
+  world.walk.forEach(function (row, y) { for (var x = 0; x < GW; x++) baseBlocked[y * GW + x] = row.charCodeAt(x) === 49; });
+  blocked.set(baseBlocked);
+  function blockCell(cx, cy, inset) {
+    for (var gy = cy * T / G; gy < (cy + 1) * T / G; gy++)
+      for (var gx = cx * T / G; gx < (cx + 1) * T / G; gx++) {
+        var lx = gx * G - cx * T, ly = gy * G - cy * T;
+        if (lx + G <= inset || ly + G <= inset || lx >= T - inset || ly >= T - inset) continue;
+        blocked[gy * GW + gx] = 1;
+      }
+  }
   function free(x, y) {
     var gx = Math.floor(x / G), gy = Math.floor(y / G);
     return gx >= 0 && gy >= 0 && gx < GW && gy < GH && !blocked[gy * GW + gx];
   }
-  // 가장 가까운 걸을 수 있는 칸(번호)
   function nearestFree(x, y) {
     var gx = Math.max(0, Math.min(GW - 1, Math.floor(x / G))), gy = Math.max(0, Math.min(GH - 1, Math.floor(y / G)));
     for (var r = 0; r < 24; r++)
@@ -77,27 +96,27 @@
     var start = nearestFree(sx, sy), goal = nearestFree(tx, ty);
     if (start < 0 || goal < 0) return null;
     search++;
-    var heap = [start], gxGoal = goal % GW, gyGoal = Math.floor(goal / GW);
+    var heap = [start], score = new Map(), gxGoal = goal % GW, gyGoal = Math.floor(goal / GW);
     function h(i) { var dx = Math.abs(i % GW - gxGoal), dy = Math.abs(Math.floor(i / GW) - gyGoal); return Math.max(dx, dy) + 0.414 * Math.min(dx, dy); }
-    var score = {}; score[start] = h(start);
-    cost[start] = 0; came[start] = -1; stamp[start] = search;
-    function push(i, s) { score[i] = s; heap.push(i); var k = heap.length - 1; while (k > 0) { var p = (k - 1) >> 1; if (score[heap[p]] <= s) break; heap[k] = heap[p]; heap[p] = i; k = p; } }
+    function sc(i) { return score.get(i); }
+    function push(i, s) { score.set(i, s); heap.push(i); var k = heap.length - 1; while (k > 0) { var p = (k - 1) >> 1; if (sc(heap[p]) <= s) break; heap[k] = heap[p]; heap[p] = i; k = p; } }
     function pop() {
-      var top = heap[0], last = heap.pop();
+      var top = heap[0], lastItem = heap.pop();
       if (heap.length) {
-        heap[0] = last; var k = 0;
+        heap[0] = lastItem; var k = 0;
         for (;;) {
           var l = k * 2 + 1, r = l + 1, m = k;
-          if (l < heap.length && score[heap[l]] < score[heap[m]]) m = l;
-          if (r < heap.length && score[heap[r]] < score[heap[m]]) m = r;
+          if (l < heap.length && sc(heap[l]) < sc(heap[m])) m = l;
+          if (r < heap.length && sc(heap[r]) < sc(heap[m])) m = r;
           if (m === k) break;
           var tmp = heap[m]; heap[m] = heap[k]; heap[k] = tmp; k = m;
         }
       }
       return top;
     }
+    score.set(start, h(start)); cost[start] = 0; came[start] = -1; stamp[start] = search;
     var found = false, guard = 0;
-    while (heap.length && guard++ < 40000) {
+    while (heap.length && guard++ < 60000) {
       var cur = pop();
       if (closedAt[cur] === search) continue;
       closedAt[cur] = search;
@@ -123,7 +142,6 @@
     cells.reverse();
     var pts = cells.map(function (i) { return { x: i % GW * G + G / 2, y: Math.floor(i / GW) * G + G / 2 }; });
     if (free(tx, ty)) pts[pts.length - 1] = { x: tx, y: ty };
-    // 보이는 곳까지 곧게: 앞 점에서 막힘 없이 닿는 마지막 점만 남긴다
     var out = [pts[0]], k = 0;
     while (k < pts.length - 1) {
       var j = pts.length - 1;
@@ -145,64 +163,171 @@
     return { x: world.spawn[0], y: world.spawn[1] };
   }
 
-  // ---------------------------------------------------------------- 밭·상자(이 브라우저에 저장)
-  var CROPS = Object.keys(art.crops);
-  var SAVE_KEY = 'chickxel.village.farm.v1';
-  var GROW = [25, 60, 105]; // 심고 나서 새싹·큰 새싹·다 자람까지(초)
-  var farm = load();
-  function load() {
-    var saved = null;
-    try { saved = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch (e) { /* 처음부터 */ }
-    var ok = saved && saved.plots && saved.plots.length === world.plots.length &&
-      saved.plots.every(function (p, i) { return p.cells.length === world.plots[i].cells.length; });
-    if (ok) return saved;
-    return {
-      plots: world.plots.map(function (p) {
-        return { crop: p.crop, cells: p.planted.map(function (planted) { return planted ? 1 : 0; }) };
-      }),
-      chest: {}, carry: null
-    };
+  // ---------------------------------------------------------------- 서버: 마을 상태 · 내 창고
+  var S = { me: null, lots: {}, builds: {}, crops: {}, trees: {}, bushes: {}, catalog: null, offset: 0 };
+  function serverNow() { return Date.now() + S.offset; }
+  function key(x, y) { return x + ',' + y; }
+  async function api(path, body) {
+    var init = { credentials: 'same-origin', headers: { Accept: 'application/json' } };
+    if (body) { init.method = 'POST'; init.headers['Content-Type'] = 'application/json'; init.headers['X-Requested-With'] = 'chickxel'; init.body = JSON.stringify(body); }
+    var res;
+    try { res = await fetch(path, init); } catch (e) { throw { code: 'offline' }; }
+    var data = null;
+    try { data = await res.json(); } catch (e) { /* 빈 응답 */ }
+    if (!res.ok) {
+      var d = data && data.detail, code = d && (d.code || d[0] && d[0].code) || data && data.error || 'offline';
+      throw { code: code, error: data && data.error };
+    }
+    return data;
   }
-  function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(farm)); } catch (e) { /* 저장 못 해도 놀 수는 있음 */ } }
-  // 밭 칸 하나: 0 = 빈 흙, 그 밖은 심은 시각(ms, 1 = 처음부터 다 자람)
-  var plotCells = [];
-  world.plots.forEach(function (p, pi) {
-    p.cells.forEach(function (c, ci) { plotCells.push({ plot: pi, index: ci, x: c[0], y: c[1], cx: c[0] + T / 2, cy: c[1] + T / 2, seed: hash(c[0], c[1]) }); });
-  });
-  // 심은 시각은 벽시계(Date.now)로 — 페이지를 다시 열어도 그만큼 자라 있다
-  function stageOf(cell) {
-    var t = farm.plots[cell.plot].cells[cell.index];
-    if (!t) return -1;
-    var age = (Date.now() - t) / 1000;
-    return age >= GROW[2] ? 3 : age >= GROW[1] ? 2 : age >= GROW[0] ? 1 : 0;
+  // 서버 오류 → 알림 글. 그새 다른 사람이 바꾼 것(벤 나무·딴 덤불·거둔 작물 …)이면 마을을 다시 받는다
+  var STALE = ['chopped', 'not_grown', 'not_ready', 'no_crop', 'watered', 'not_ripe', 'busy', 'not_found', 'lot_taken'];
+  function errorText(e) {
+    var code = e && (e.code || e.error);
+    if (STALE.indexOf(code) >= 0) { refresh(); return say('play.wait'); }
+    return say({ storage_full: 'play.full', no_coins: 'play.noCoins', no_items: 'play.noItems', guest_build: 'play.guestBuild', lot_only: 'play.lotOnly',
+      not_supporter: 'play.lotOnly', not_your_lot: 'play.notYourLot', not_yours: 'play.notYourLot', no_lot: 'play.noLot', blocked: 'play.blocked',
+      occupied: 'play.blocked', not_plot: 'play.blocked', sold_today: 'play.soldToday', rate_limited: 'play.wait', offline: 'play.offline' }[code] || 'play.offline');
   }
-  function cropName(key) { return say(key); }
-  function itemName(item) { return item.kind === 'fish' ? say(['carp', 'goldfish', 'sweetfish'][item.type]) : item.kind === 'butterfly' ? say('butterfly') : cropName(item.type); }
-  function itemKey(item) { return item.kind === 'crop' ? item.type : item.kind === 'fish' ? ['carp', 'goldfish', 'sweetfish'][item.type] : 'butterfly'; }
+  function applyWorld(data) {
+    S.offset = data.now - Date.now();
+    S.me = data.me;
+    S.catalog = data.catalog;
+    S.lots = {}; data.lots.forEach(function (l) { S.lots[l.id] = l; });
+    S.builds = {}; data.builds.forEach(function (b) { S.builds[b.layer + ':' + key(b.x, b.y)] = b; });
+    S.crops = {}; data.crops.forEach(function (c) { S.crops[key(c.x, c.y)] = c; });
+    S.trees = {}; data.trees.forEach(function (t) { S.trees[t.id] = t; });
+    S.bushes = {}; data.bushes.forEach(function (b) { S.bushes[b.id] = b; });
+    worldChanged();
+  }
+  function applyMe(me) { if (me) { S.me = me; renderPanel(); } }
+  var online = false;
+  async function refresh() {
+    try {
+      applyWorld(await api('/api/village/world'));
+      online = true;
+    } catch (e) {
+      if (online || !S.me) toast(errorText(e));
+      online = false;
+    }
+  }
+  refresh();
+  setInterval(function () { if (!document.hidden) refresh(); }, 10000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(); });
+
+  // 땅 주인: 칸 → 후원자 땅(world.lots + 서버의 주인)
+  function lotAt(x, y) {
+    for (var i = 0; i < world.lots.length; i++) {
+      var l = world.lots[i];
+      if (x >= l.x && y >= l.y && x < l.x + l.w && y < l.y + l.h) return l;
+    }
+    return null;
+  }
+  function lotInfo(l) { return l && S.lots[l.id] || null; }
+  function othersLot(x, y) { var l = lotAt(x, y), s = lotInfo(l); return !!(l && !(s && s.mine)); }
+  function myLotCell(x, y) { var s = lotInfo(lotAt(x, y)); return !!(s && s.mine); }
+
+  // ---------------------------------------------------------------- 지을 것 그리기(바닥 층은 한 장에 미리, 세운 것은 기준선 순서)
+  var buildGround = canvas(WW, WH), dynamicStanding = [];
+  var GROUND_LAYERS = ['ground', 'deco'];
+  function has(layer, kind, x, y) { var b = S.builds[layer + ':' + key(x, y)]; return !!(b && b.kind === kind); }
+  function layerOf(kind) { var b = S.catalog && S.catalog.builds.filter(function (c) { return c.id === kind; })[0]; return b ? b.layer : 'object'; }
+  function worldChanged() {
+    var g = buildGround.getContext('2d');
+    g.clearRect(0, 0, WW, WH);
+    blocked.set(baseBlocked);
+    dynamicStanding = [];
+    var list = Object.keys(S.builds).map(function (k) { return S.builds[k]; });
+    GROUND_LAYERS.forEach(function (layer) {
+      var kinds = {};
+      list.forEach(function (b) { if (b.layer === layer) (kinds[b.kind] = kinds[b.kind] || []).push(b); });
+      Object.keys(kinds).forEach(function (kind) {
+        var a = world.builds[kind];
+        if (!a) return;
+        if (a.type === 'corner') {
+          var corners = {};
+          kinds[kind].forEach(function (b) { [[0, 0], [1, 0], [0, 1], [1, 1]].forEach(function (d) { corners[key(b.x + d[0], b.y + d[1])] = [b.x + d[0], b.y + d[1]]; }); });
+          Object.keys(corners).forEach(function (k) {
+            var cx = corners[k][0], cy = corners[k][1];
+            var mask = (has(layer, kind, cx - 1, cy - 1) ? 8 : 0) | (has(layer, kind, cx, cy - 1) ? 4 : 0) | (has(layer, kind, cx - 1, cy) ? 2 : 0) | (has(layer, kind, cx, cy) ? 1 : 0);
+            var tile = a.tiles[mask];
+            if (tile) paint(g, tile[0], cx * T + tile[1], cy * T + tile[2]);
+          });
+        } else {
+          kinds[kind].forEach(function (b) {
+            var tile = a.type === 'edge' ? a.tiles[edgeMask(layer, kind, b.x, b.y)] : a.tile;
+            if (tile) paint(g, tile[0], b.x * T + tile[1], b.y * T + tile[2]);
+          });
+        }
+      });
+    });
+    list.forEach(function (b) {
+      if (b.layer !== 'object') return;
+      var a = world.builds[b.kind];
+      if (!a) return;
+      var tile = a.type === 'edge' ? a.tiles[edgeMask('object', b.kind, b.x, b.y)] : a.tile;
+      if (!tile) return;
+      dynamicStanding.push({ base: b.y * T + T, draw: function (ctx) { paint(ctx, tile[0], b.x * T + tile[1], b.y * T + tile[2]); } });
+      blockCell(b.x, b.y, b.kind === 'chair' ? 3 : 1);
+    });
+    // 새싹·자란 나무(서버): 줄기 자리 막기
+    Object.keys(S.trees).forEach(function (id) {
+      var t = S.trees[id];
+      if (id.charAt(0) !== 's') return;
+      var cx = t.x * T + T / 2, base = t.y * T + T - 2;
+      var id2 = t.state === 'tree' ? art.trees[Math.floor(hash(t.x, t.y) * art.trees.length)] : art.sapling, r = sprites[id2];
+      dynamicStanding.push({ base: base, tree: id, draw: function (ctx) { paint(ctx, id2, Math.round(cx - r[2] / 2), base - r[3] + 1); } });
+      if (t.state === 'tree') for (var gx = Math.floor((cx - 4) / G); gx <= Math.floor((cx + 3) / G); gx++) blocked[Math.floor((base - 3) / G) * GW + gx] = 1;
+    });
+  }
+  function edgeMask(layer, kind, x, y) {
+    return (has(layer, kind, x, y - 1) ? 1 : 0) | (has(layer, kind, x + 1, y) ? 2 : 0) | (has(layer, kind, x, y + 1) ? 4 : 0) | (has(layer, kind, x - 1, y) ? 8 : 0);
+  }
 
   // ---------------------------------------------------------------- 나비
   var flowers = world.flowers.length ? world.flowers : [world.spawn];
-  var BUTTERFLY_COLORS = ['#ffe36b', '#ffb3c1', '#ffffff', '#9fd4ff', '#ffa94d'];
+  var BUTTERFLY = [['yellow', '#ffe36b'], ['pink', '#ffb3c1'], ['white', '#ffffff'], ['blue', '#9fd4ff'], ['orange', '#ffa94d']];
   var butterflies = [];
-  for (var b = 0; b < Math.min(7, flowers.length + 2); b++) butterflies.push(newButterfly(b));
+  for (var bi = 0; bi < Math.min(10, flowers.length + 2); bi++) butterflies.push(newButterfly(bi));
   function newButterfly(k) {
-    var home = pick(flowers);
-    return { home: home, phase: Math.random() * 10, color: BUTTERFLY_COLORS[k % BUTTERFLY_COLORS.length], gone: 0, x: home[0], y: home[1] };
+    var home = pick(flowers), kind = BUTTERFLY[Math.floor(Math.random() * BUTTERFLY.length)];
+    return { home: home, phase: Math.random() * 10, name: kind[0], color: kind[1], gone: 0, x: home[0], y: home[1] };
   }
   function moveButterflies(t) {
-    butterflies.forEach(function (f, k) {
-      if (f.gone) { if (t > f.gone) Object.assign(f, newButterfly(k)); return; }
-      var a = t / 2400 + f.phase;
-      f.x = f.home[0] + Math.sin(a) * 22 + Math.sin(a * 2.7) * 6;
-      f.y = f.home[1] - 10 + Math.sin(a * 1.9) * 12;
+    butterflies.forEach(function (b, k) {
+      if (b.gone) { if (t > b.gone) Object.assign(b, newButterfly(k)); return; }
+      var a = t / 2400 + b.phase;
+      b.x = b.home[0] + Math.sin(a) * 22 + Math.sin(a * 2.7) * 6;
+      b.y = b.home[1] - 10 + Math.sin(a * 1.9) * 12;
     });
   }
-  function drawButterfly(ctx, f, t) {
-    var x = Math.round(f.x), y = Math.round(f.y), open = Math.floor((t + f.phase * 300) / 140) % 2;
-    ctx.fillStyle = 'rgba(12,28,8,0.25)'; ctx.fillRect(x - 1, y + 12, 3, 1);
+  function drawButterfly(ctx, b, t, x, y) {
+    x = Math.round(x === undefined ? b.x : x); y = Math.round(y === undefined ? b.y : y);
+    var open = Math.floor((t + b.phase * 300) / 140) % 2;
     ctx.fillStyle = '#1c2a14'; ctx.fillRect(x, y, 1, 2);
-    ctx.fillStyle = f.color;
+    ctx.fillStyle = b.color;
     if (open) { ctx.fillRect(x - 2, y - 1, 2, 2); ctx.fillRect(x + 1, y - 1, 2, 2); } else { ctx.fillRect(x - 1, y, 1, 2); ctx.fillRect(x + 1, y, 1, 2); }
+  }
+
+  // ---------------------------------------------------------------- 작물(서버): 칸마다 하나
+  var STAGE_MS = [30000, 90000, 180000];
+  // 물을 주면 서버가 심은 시각을 30초 당긴다 — 단계는 심은 시각부터 지난 시간만으로
+  function cropStage(c) {
+    var age = serverNow() - c.planted_ms;
+    return age >= STAGE_MS[2] ? 3 : age >= STAGE_MS[1] ? 2 : age >= STAGE_MS[0] ? 1 : 0;
+  }
+  function cropLeft(c) { return STAGE_MS[2] - (serverNow() - c.planted_ms); }
+  var plotSet = {};
+  world.plots.forEach(function (p) { p.cells.forEach(function (c) { plotSet[key(c[0] / T, c[1] / T)] = true; }); });
+  function isPlot(x, y) { return plotSet[key(x, y)] || has('ground', 'farm_plot', x, y); }
+  function cropDraws(t, out) {
+    Object.keys(S.crops).forEach(function (k) {
+      var c = S.crops[k], stage = cropStage(c), cx = c.x * T, cy = c.y * T, base = cy + 14, id, x, y, r;
+      if (stage < 3) { id = art.stages[stage]; r = sprites[id]; x = cx + Math.floor((T - r[2]) / 2); y = base - r[3]; }
+      else if (c.kind === 'wheat') { var list = art.crops.wheat; id = list[Math.floor(hash(c.x, c.y) * list.length)]; r = sprites[id]; x = cx + Math.floor((T - r[2]) / 2); y = cy + T - r[3]; }
+      else { var frs = art.crops[c.kind] || art.crops.carrot; id = frs[Math.floor(t / 700 + hash(c.x, c.y) * 4) % frs.length]; r = sprites[id]; x = cx + Math.floor((T - r[2]) / 2); y = base - r[3] + 1; }
+      out.push({ base: base, draw: function (ctx) { paint(ctx, id, x, y); } });
+    });
   }
 
   // ---------------------------------------------------------------- 병아리
@@ -210,10 +335,10 @@
   var CW = 16, CH = 14, sheet = sprites[art.chicks];
   var DIR = [[0, 1], [1, 0], [0, -1], [-1, 0]];
   function faceOf(dx, dy) { return Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? WEST : EAST) : (dy < 0 ? NORTH : SOUTH); }
-  function makeChick(name, me) {
-    var p = me && farm.pos && free(farm.pos[0], farm.pos[1]) ? { x: farm.pos[0], y: farm.pos[1] } : nearSpawn();
-    return { name: name, me: me, x: p.x, y: p.y, face: SOUTH, walked: 0, path: null, speed: me ? 26 : 16, act: null, rest: me ? 0 : between(0, 4),
-      carry: me ? farm.carry : null, seat: null, hop: 0, label: null, then: null };
+  function makeChick(name, isMe) {
+    var p = nearSpawn();
+    return { name: name, me: isMe, x: p.x, y: p.y, face: SOUTH, walked: 0, path: null, speed: isMe ? 30 : 16, act: null, rest: isMe ? 0 : between(0, 4),
+      seat: null, label: null, then: null, stepping: false };
   }
   function nearSpawn() {
     for (var k = 0; k < 60; k++) {
@@ -222,57 +347,33 @@
     }
     return randomFreePoint();
   }
-  var me = makeChick(say('me'), true);
+  var me = makeChick(say('play.me'), true);
   var residents = [];
   function chicks() { return [me].concat(residents); }
-
-  // 지금 서 있는 곳 근처에서 할 수 있는 것들
-  var NEAR = 20;
   function seatTaken(seat, who) { return chicks().some(function (c) { return c !== who && c.seat === seat; }); }
-  function options(c, now) {
-    var list = [];
-    if (c.seat) { list.push({ kind: 'up' }); return list; }
-    world.chests.forEach(function (s) {
-      if (dist(c.x, c.y, s[0], s[1] + 10) < NEAR + 4) list.push(c.carry ? { kind: 'store', spot: s } : c.me ? { kind: 'open', spot: s } : null);
-    });
-    plotCells.forEach(function (cell) {
-      if (Math.abs(c.x - cell.cx) > 11 || Math.abs(c.y - cell.cy) > 11) return;
-      var stage = stageOf(cell);
-      if (stage < 0) list.push({ kind: 'plant', cell: cell });
-      else if (stage < 3) list.push({ kind: 'water', cell: cell });
-      else if (!c.carry) list.push({ kind: 'harvest', cell: cell });
-    });
-    if (!c.carry) {
-      world.fish.forEach(function (s) { if (dist(c.x, c.y, s[0], s[1]) < NEAR) list.push({ kind: 'fish', spot: s }); });
-      butterflies.forEach(function (f) { if (!f.gone && dist(c.x, c.y - 6, f.x, f.y) < 26) list.push({ kind: 'net', butterfly: f }); });
-    }
-    world.chairs.forEach(function (s) { if (dist(c.x, c.y, s[0], s[1]) < NEAR && !seatTaken(s, c)) list.push({ kind: 'sit', spot: s }); });
-    world.beds.forEach(function (s) { if (dist(c.x, c.y, s[0], s[1]) < NEAR + 6 && !seatTaken(s, c)) list.push({ kind: 'sleep', spot: s }); });
-    list = list.filter(Boolean);
-    // 같은 종류는 하나만(가장 가까운 것)
-    var seen = {};
-    list = list.filter(function (o) { if (seen[o.kind]) return false; seen[o.kind] = 1; return true; });
-    list.push({ kind: 'hop' });
-    return list;
-  }
 
-  var RESIDENT_SKIP = ['plant', 'water', 'harvest', 'store', 'open'];
-  function startAct(c, o, now) {
-    // 주민은 밭 일·상자는 하지 않는다(이 브라우저의 밭·상자는 내 것) — 대신 제자리에서 논다
-    if (!c.me && RESIDENT_SKIP.indexOf(o.kind) >= 0) o = { kind: 'hop' };
+  // 할 일 하나: 걸어가서(approach) 그림(kind, 시간)을 보인 뒤 서버에 알린다(server) — 내 병아리만 서버, 주민은 흉내만
+  var ACT_MS = { fish: [2400, 5000], net: [500, 500], plant: [900, 900], water: [1500, 1500], harvest: [600, 600], chop: [1800, 1800], gather: [1000, 1000],
+    hop: [1200, 1200], sit: [6000, 12000], sleep: [8000, 16000] };
+  function walkTo(c, x, y, then) {
+    if (c.seat) standUp(c);
+    c.act = null;
+    var path = findPath(c.x, c.y, x, y);
+    c.path = path && path.length > 1 ? path.slice(1) : null;
+    c.then = then || null;
+    if (!c.path) arrive(c);
+  }
+  function arrive(c) { var then = c.then; c.then = null; if (then) then(); }
+  function startAct(c, kind, opts) {
     c.path = null;
-    var dur = { plant: 0.9, water: 1.6, harvest: 0.6, store: 0.5, open: 0.3, fish: between(2.4, 5), net: 0.55, hop: 1.2, up: 0.2,
-      sit: c.me ? 1e9 : between(6, 12), sleep: c.me ? 1e9 : between(8, 16) }[o.kind];
-    c.act = { kind: o.kind, o: o, start: now, end: now + dur * 1000 };
-    if (o.spot) c.face = faceOf(o.spot[0] - c.x, o.spot[1] - c.y);
-    if (o.cell) c.face = faceOf(o.cell.cx - c.x, o.cell.cy - c.y) || SOUTH;
-    if (o.butterfly) c.face = faceOf(o.butterfly.x - c.x, o.butterfly.y + 6 - c.y);
-    if (o.kind === 'fish') c.face = o.spot[2];
-    if (o.kind === 'sit' || o.kind === 'sleep') {
-      c.seat = o.spot; c.back = { x: c.x, y: c.y };
-      c.x = o.spot[0]; c.y = o.spot[1]; c.face = SOUTH;
+    var range = ACT_MS[kind], ms = between(range[0], range[1]);
+    if (c.me && (kind === 'sit' || kind === 'sleep')) ms = 1e9;
+    c.act = { kind: kind, start: performance.now(), end: performance.now() + ms, opts: opts || {} };
+    if (opts && opts.face !== undefined) c.face = opts.face;
+    if (kind === 'sit' || kind === 'sleep') {
+      c.seat = opts.spot; c.back = { x: c.x, y: c.y };
+      c.x = opts.spot[0]; c.y = opts.spot[1]; c.face = SOUTH;
     }
-    if (o.kind === 'up') standUp(c);
   }
   function standUp(c) {
     if (!c.seat) return;
@@ -280,117 +381,214 @@
     c.seat = null; c.x = back.x; c.y = back.y; c.act = null;
   }
   function nearestPoint(x, y) { var i = nearestFree(x, y); return i < 0 ? { x: x, y: y } : { x: i % GW * G + G / 2, y: Math.floor(i / GW) * G + G / 2 }; }
-  function finishAct(c, now) {
-    var a = c.act, o = a.o;
+  function finishAct(c) {
+    var a = c.act;
     c.act = null;
-    c.rest = now + (c.me ? 600 : between(1500, 4500));
-    if (o.kind === 'plant') {
-      var plot = farm.plots[o.cell.plot];
-      if (!plot.crop) plot.crop = pick(CROPS);
-      plot.cells[o.cell.index] = Date.now();
-      if (c.me) save();
-    } else if (o.kind === 'water') {
-      var cells = farm.plots[o.cell.plot].cells;
-      if (cells[o.cell.index] > 1) cells[o.cell.index] -= 20000;
-      if (c.me) save();
-    } else if (o.kind === 'harvest') {
-      var p = farm.plots[o.cell.plot];
-      p.cells[o.cell.index] = 0;
-      c.carry = { kind: 'crop', type: p.crop || 'carrot' };
-      if (c.me) { farm.carry = c.carry; save(); toast(say('harvested', itemName(c.carry))); }
-    } else if (o.kind === 'store') {
-      if (c.me) {
-        var key = itemKey(c.carry);
-        farm.chest[key] = (farm.chest[key] || 0) + 1;
-        toast(say('stored', itemName(c.carry)));
-        farm.carry = null; save();
-      }
-      c.carry = null;
-    } else if (o.kind === 'open') {
-      toast(chestText());
-    } else if (o.kind === 'fish') {
-      if (Math.random() < 0.7) {
-        c.carry = { kind: 'fish', type: Math.floor(Math.random() * art.fish.length) };
-        c.splash = { at: now, x: o.spot[0] + DIR[o.spot[2]][0] * 14, y: o.spot[1] + DIR[o.spot[2]][1] * 14 };
-        if (c.me) { farm.carry = c.carry; save(); toast(say('caught', itemName(c.carry))); }
-        else c.release = now + 2500;
-      } else if (c.me) toast(say('missed'));
-    } else if (o.kind === 'net') {
-      var f = o.butterfly;
-      if (!f.gone && dist(c.x, c.y - 6, f.x, f.y) < 30 && Math.random() < 0.8) {
-        f.gone = now + 20000;
-        c.carry = { kind: 'butterfly', color: f.color };
-        if (c.me) { farm.carry = c.carry; save(); toast(say('caught', itemName(c.carry))); }
-        else c.release = now + 2000;
-      } else if (c.me) toast(say('missed'));
-    } else if (o.kind === 'sit' || o.kind === 'sleep') standUp(c);
-  }
-  function chestText() {
-    var keys = Object.keys(farm.chest).filter(function (k) { return farm.chest[k] > 0; });
-    if (!keys.length) return say('chestEmpty');
-    return say('chest') + ': ' + keys.map(function (k) { return say(k) + ' ' + farm.chest[k]; }).join(' · ');
+    c.rest = performance.now() + (c.me ? 400 : between(1500, 4500));
+    if (a.kind === 'sit' || a.kind === 'sleep') standUp(c);
+    if (a.opts.done) a.opts.done();
   }
 
-  // 걸어가서 할 것: then = 도착하면 할 것(없으면 근처에서 무작위)
-  function walkTo(c, x, y, then) {
-    if (c.seat) standUp(c);
-    c.act = null;
-    var path = findPath(c.x, c.y, x, y);
-    c.path = path && path.length > 1 ? path.slice(1) : null;
-    c.then = then || null;
-    if (!c.path) arrive(c, performance.now());
+  // 서버에 행동 알리기(내 병아리): 얻은 것은 창고로, 바뀐 것은 그 자리로
+  var busy = false;
+  async function serverAct(body) {
+    if (busy) return null;
+    busy = true;
+    try {
+      var res = await api('/api/village/act', body);
+      applyMe(res.me);
+      if (res.change) applyChangeFor(body, res.change);
+      (res.gained || []).forEach(function (g) { toast(say('play.got', itemName(g.item) + (g.count > 1 ? ' ×' + g.count : ''))); });
+      return res;
+    } catch (e) {
+      toast(errorText(e));
+      if (e.code === 'storage_full' || e.error === 'storage_full') task = 'none', renderPanel();
+      return null;
+    } finally { busy = false; }
   }
-  function arrive(c, now) {
-    var list = options(c, now);
-    var want = c.then;
-    c.then = null;
-    if (want === 'any') {
-      var real = list.filter(function (o) { return o.kind !== 'hop' && o.kind !== 'open' && o.kind !== 'up'; });
-      startAct(c, real.length ? pick(real) : list[list.length - 1], now);
-    } else if (want) {
-      var match = list.filter(function (o) { return o.kind === want; })[0];
-      if (match) startAct(c, match, now);
+  function applyChangeFor(body, change) {
+    if (body.kind === 'plant' || body.kind === 'water') S.crops[key(body.x, body.y)] = change;
+    else if (body.kind === 'harvest') delete S.crops[key(body.x, body.y)];
+    else if (body.kind === 'chop') { if (change.state === 'gone') delete S.trees[body.tree]; else S.trees[body.tree] = change; }
+    else if (body.kind === 'gather') S.bushes[body.bush] = change;
+    worldChanged();
+  }
+
+  // ---------------------------------------------------------------- 누를 수 있는 것 찾기(세상 점 → 대상)
+  function treeState(i) { return S.trees['m' + i]; }
+  function bushLeft(i) { var b = S.bushes[i]; return b ? b.ready_ms - serverNow() : 0; }
+  function targetAt(wx, wy) {
+    if (dist(wx, wy, me.x, me.y - 7) < 9) return { type: 'me' };
+    for (var k = 0; k < butterflies.length; k++) { var b = butterflies[k]; if (!b.gone && dist(wx, wy, b.x, b.y) < 6) return { type: 'butterfly', b: b }; }
+    // 세운 것(그림 사각형 안, 앞에 그려지는 것 먼저)
+    for (var i = standing.length - 1; i >= 0; i--) {
+      var o = standing[i], r = sprites[spriteAt(o.id, 0)];
+      if (wx < o.x || wy < o.y || wx >= o.x + r[2] || wy >= o.y + r[3]) continue;
+      if (treeOfDraw[i] !== undefined) return { type: 'tree', id: 'm' + treeOfDraw[i], tree: world.trees[treeOfDraw[i]] };
+      if (bushOfDraw[i] !== undefined) return { type: 'bush', id: bushOfDraw[i], bush: world.bushes[bushOfDraw[i]] };
+      var spot = [].concat(world.beds.map(function (s) { return ['bed', s]; }), world.chairs.map(function (s) { return ['chair', s]; }), world.chests.map(function (s) { return ['chest', s]; }))
+        .filter(function (p) { return Math.floor(p[1][0] / T) === Math.floor((o.x + r[2] / 2) / T) && Math.abs(p[1][1] - o.base) < 20; })[0];
+      if (spot) return { type: spot[0], spot: spot[1] };
+      var lot = world.lots.filter(function (l) { return l.sign[0] === Math.floor((o.x + r[2] / 2) / T) && l.sign[1] === Math.floor((o.base - 1) / T); })[0];
+      if (lot) return { type: 'sign', lot: lot };
+      break;
     }
+    for (var s = 0; s < dynamicStanding.length; s++) {
+      var d = dynamicStanding[s];
+      if (d.tree && Math.abs(wx - (S.trees[d.tree].x * T + T / 2)) < 7 && wy < d.base && wy > d.base - 24) return { type: 'tree', id: d.tree };
+    }
+    var cx = Math.floor(wx / T), cy = Math.floor(wy / T);
+    for (var f = 0; f < world.fish.length; f++) {
+      var fs = world.fish[f], tx = fs[0] + DIR[fs[2]][0] * 14, ty = fs[1] + DIR[fs[2]][1] * 14;
+      if (dist(wx, wy, fs[0], fs[1]) < 10 || dist(wx, wy, tx, ty) < 12) return { type: 'fish', i: f, spot: fs };
+    }
+    if (isPlot(cx, cy)) return { type: 'plot', x: cx, y: cy };
+    return { type: 'tile', x: cx, y: cy };
   }
 
-  // 알아서 놀기: 할 거리 자리 하나를 골라 가거나, 아무 데나 걷거나, 제자리에서 논다
-  function autonomous(c, now) {
-    var r = Math.random(), target = null, then = 'any';
-    function spotOf(list, dy) { var s = pick(list); return s && { x: s[0], y: s[1] + (dy || 0) }; }
-    if (r < 0.12 && world.fish.length && !c.carry) target = spotOf(world.fish);
-    else if (r < 0.22 && world.chairs.length) target = spotOf(world.chairs, 10);
-    else if (r < 0.28 && world.beds.length) target = spotOf(world.beds, 14);
-    else if (r < 0.42 && !c.carry) { var f = pick(butterflies.filter(function (x) { return !x.gone; })); if (f) target = { x: f.x, y: f.y + 8 }; }
-    else if (r < 0.6 && plotCells.length) {
-      var cell = c.me ? pick(plotCells.filter(function (p) { var s = stageOf(p); return s < 3 || !c.carry; })) : pick(plotCells);
-      if (cell) target = { x: cell.cx, y: cell.cy };
-      if (!c.me) then = null;
-    } else if (r < 0.7 && c.carry && c.me && world.chests.length) target = spotOf(world.chests, 12);
-    else if (r < 0.9) { target = randomFreePoint(); then = Math.random() < 0.3 ? 'hop' : null; }
-    if (!target) { startAct(c, { kind: 'hop' }, now); return; }
-    walkTo(c, target.x, target.y, then);
+  // 대상마다 이름·상태 줄과 할 수 있는 일([글, 할 것])
+  function describe(t) {
+    var lines = [], acts = [], now = serverNow();
+    function owner(x, y) {
+      var l = lotAt(x, y), s = lotInfo(l);
+      return !l ? say('play.public') : s && s.mine ? say('play.myLot') : s && s.owner ? say('play.lotOf', s.owner) : say('play.lotFree');
+    }
+    if (t.type === 'tree') {
+      var st = t.id.charAt(0) === 'm' ? treeState(t.id.slice(1)) : S.trees[t.id], tx = t.tree ? t.tree[3] : st.x, ty = t.tree ? t.tree[4] : st.y;
+      if (st && st.state === 'stump') return { title: say('play.stump'), lines: [owner(tx, ty)], acts: [] };
+      if (st && st.state === 'sapling') return { title: say('play.tree'), lines: [say('play.sapling', duration(st.since_ms + 2 * 86400000 - now)), owner(tx, ty)], acts: [] };
+      lines.push(owner(tx, ty));
+      if (!othersLot(tx, ty)) acts.push([say('play.chop'), function () { doTree(t); }]);
+      return { title: say('play.tree'), lines: lines, acts: acts };
+    }
+    if (t.type === 'bush') {
+      var left = bushLeft(t.id);
+      lines.push(left > 0 ? say('play.regrow', duration(left)) : '', owner(t.bush[1], t.bush[2]));
+      if (left <= 0 && !othersLot(t.bush[1], t.bush[2])) acts.push([say('play.gather'), function () { doBush(t); }]);
+      return { title: say('play.bush'), lines: lines.filter(Boolean), acts: acts };
+    }
+    if (t.type === 'plot') {
+      var c = S.crops[key(t.x, t.y)], mine = !othersLot(t.x, t.y);
+      if (!c) { lines.push(say('play.emptyPlot')); if (mine) acts.push([say('play.plant'), function () { doPlot(t, 'plant'); }]); }
+      else {
+        var stage = cropStage(c);
+        lines.push(itemName(c.kind) + ' — ' + (stage === 3 ? say('play.ripe') : say('play.growing', duration(cropLeft(c)))));
+        if (mine && stage === 3) acts.push([say('play.harvest'), function () { doPlot(t, 'harvest'); }]);
+        if (mine && stage < 3 && c.watered_stage < stage) acts.push([say('play.water'), function () { doPlot(t, 'water'); }]);
+      }
+      lines.push(owner(t.x, t.y));
+      return { title: say('play.emptyPlot').split(' ').pop(), lines: lines, acts: acts };
+    }
+    if (t.type === 'fish') return { title: say('play.fishSpot'), lines: [owner(Math.floor(t.spot[0] / T), Math.floor(t.spot[1] / T))], acts: [[say('play.fish'), function () { doFish(t); }]] };
+    if (t.type === 'butterfly') return { title: itemName('butterfly_' + t.b.name), lines: [], acts: [[say('play.net'), function () { doNet(t.b); }]] };
+    if (t.type === 'chest') return { title: say('play.chest'), lines: [], acts: [[say('play.open'), function () { walkTo(me, t.spot[0], t.spot[1] + 12, function () { openPanel(); }); }]] };
+    if (t.type === 'bed') return { title: say('play.bed'), lines: [], acts: seatTaken(t.spot, me) ? [] : [[say('play.sleep'), function () { doSeat(t.spot, 'sleep'); }]] };
+    if (t.type === 'chair') return { title: say('play.chair'), lines: [], acts: seatTaken(t.spot, me) ? [] : [[say('play.sit'), function () { doSeat(t.spot, 'sit'); }]] };
+    if (t.type === 'sign') {
+      var s = lotInfo(t.lot);
+      lines.push(s && s.owner ? say('play.lotOf', s.owner) : say('play.lotFree'));
+      if (S.me && S.me.supporter && !S.me.lot && !(s && s.owner)) acts.push([say('play.pickLot'), function () { claimLot(t.lot); }]);
+      return { title: say('play.sign'), lines: lines, acts: acts };
+    }
+    var b = ['object', 'deco', 'ground'].map(function (layer) { return S.builds[layer + ':' + key(t.x, t.y)]; }).filter(Boolean)[0];
+    return { title: b ? say('build.' + b.kind) : owner(t.x, t.y), lines: b ? [owner(t.x, t.y)] : [], acts: [] };
+  }
+
+  // 대상으로 가서 하기
+  function doTree(t) {
+    var st = t.tree ? null : S.trees[t.id], cx = t.tree ? t.tree[1] : st.x * T + T / 2, base = t.tree ? t.tree[2] : st.y * T + T - 2;
+    walkTo(me, cx + (me.x < cx ? -8 : 8), base + 2, function () {
+      startAct(me, 'chop', { face: me.x < cx ? EAST : WEST, done: function () { serverAct({ kind: 'chop', tree: t.id }); } });
+    });
+  }
+  function doBush(t) {
+    var cx = t.bush[1] * T + T / 2, cy = t.bush[2] * T + T;
+    walkTo(me, cx, cy + 4, function () { startAct(me, 'gather', { face: NORTH, done: function () { serverAct({ kind: 'gather', bush: t.id }); } }); });
+  }
+  function doPlot(t, kind) {
+    walkTo(me, t.x * T + T / 2, t.y * T + T / 2 + 6, function () {
+      startAct(me, kind, { face: NORTH, done: function () { serverAct({ kind: kind, x: t.x, y: t.y }); } });
+    });
+  }
+  function doFish(t) {
+    walkTo(me, t.spot[0], t.spot[1], function () {
+      startAct(me, 'fish', { face: t.spot[2], spot: t.spot, done: function () { serverAct({ kind: 'fish', spot: t.i }).then(function (r) { if (r) me.splash = { at: performance.now(), x: t.spot[0] + DIR[t.spot[2]][0] * 14, y: t.spot[1] + DIR[t.spot[2]][1] * 14 }; }); } });
+    });
+  }
+  function doNet(b) {
+    walkTo(me, b.x, b.y + 10, function () {
+      startAct(me, 'net', { face: faceOf(b.x - me.x, b.y + 6 - me.y), done: function () {
+        if (b.gone || dist(me.x, me.y - 6, b.x, b.y) > 32) { toast(say('play.missed')); return; }
+        b.gone = performance.now() + 20000;
+        serverAct({ kind: 'butterfly', color: b.name });
+      } });
+    });
+  }
+  function doSeat(spot, kind) { walkTo(me, spot[0], spot[1] + (kind === 'sleep' ? 14 : 10), function () { if (!seatTaken(spot, me)) startAct(me, kind, { spot: spot }); }); }
+  async function claimLot(lot) {
+    try { await api('/api/me/village/lot', { lot: lot.id }); await refresh(); toast(say('play.myLot')); }
+    catch (e) { toast(errorText(e)); }
+  }
+
+  // ---------------------------------------------------------------- 알아서 할 일(내 병아리를 누른 메뉴에서 고름)
+  var task = 'none';
+  try { task = localStorage.getItem('chickxel.village.task') || 'none'; } catch (e) { /* 기본 쉬기 */ }
+  function nearest(list, f) { var best = null, bd = 1e9; list.forEach(function (x) { var p = f(x); if (!p) return; var d = dist(me.x, me.y, p[0], p[1]); if (d < bd) { bd = d; best = x; } }); return best; }
+  function runTask() {
+    if (!S.me) return false;
+    var now = serverNow();
+    if (task === 'fish' && world.fish.length) { var i = Math.floor(Math.random() * world.fish.length); doFish({ i: i, spot: world.fish[i] }); return true; }
+    if (task === 'wood') {
+      var tr = nearest(world.trees.map(function (t, k) { return k; }), function (k) {
+        var st = treeState(k), t = world.trees[k];
+        return st && st.state !== 'tree' || othersLot(t[3], t[4]) ? null : [t[1], t[2]];
+      });
+      if (tr !== null) { doTree({ id: 'm' + tr, tree: world.trees[tr] }); return true; }
+    }
+    if (task === 'gather') {
+      var bu = nearest(world.bushes.map(function (b, k) { return k; }), function (k) { var b = world.bushes[k]; return bushLeft(k) > 0 || othersLot(b[1], b[2]) ? null : [b[1] * T + 8, b[2] * T + 8]; });
+      if (bu !== null) { doBush({ id: bu, bush: world.bushes[bu] }); return true; }
+    }
+    if (task === 'farm') {
+      var cells = Object.keys(plotSet).map(function (k) { var p = k.split(','); return [+p[0], +p[1]]; })
+        .concat(Object.keys(S.builds).filter(function (k) { return S.builds[k].kind === 'farm_plot' && S.builds[k].mine; }).map(function (k) { return [S.builds[k].x, S.builds[k].y]; }))
+        .filter(function (p) { return !othersLot(p[0], p[1]); });
+      function want(p) { var c = S.crops[key(p[0], p[1])]; if (!c) return 'plant'; var s = cropStage(c); return s === 3 ? 'harvest' : c.watered_stage < s ? 'water' : null; }
+      var ripe = cells.filter(function (p) { return want(p) === 'harvest'; }), todo = ripe.length ? ripe : cells.filter(function (p) { return want(p); });
+      var cell = nearest(todo, function (p) { return [p[0] * T + 8, p[1] * T + 8]; });
+      if (cell) { doPlot({ x: cell[0], y: cell[1] }, want(cell)); return true; }
+    }
+    return false;
+  }
+
+  // 주민(공개 후원자): 마을을 걷고, 앉고, 낚시 흉내, 뛰어놀기
+  function residentTurn(c) {
+    var r = Math.random();
+    if (r < 0.1 && world.fish.length) { var s = pick(world.fish); walkTo(c, s[0], s[1], function () { startAct(c, 'fish', { face: s[2], spot: s[2] !== undefined ? s : null }); }); }
+    else if (r < 0.18 && world.chairs.length) { var ch = pick(world.chairs); walkTo(c, ch[0], ch[1] + 10, function () { if (!seatTaken(ch, c)) startAct(c, 'sit', { spot: ch }); }); }
+    else if (r < 0.75) { var p = randomFreePoint(); walkTo(c, p.x, p.y, Math.random() < 0.3 ? function () { startAct(c, 'hop'); } : null); }
+    else startAct(c, 'hop');
   }
 
   function update(c, now, dt) {
-    if (c.release && now > c.release) { c.carry = null; c.release = 0; }
     c.stepping = false;
     if (c.me && keysMove(c, dt)) return;
-    if (c.act) {
-      if (now >= c.act.end) finishAct(c, now);
-      return;
-    }
+    if (c.act) { if (now >= c.act.end) finishAct(c); return; }
     if (c.path) {
       var target = c.path[0], dx = target.x - c.x, dy = target.y - c.y, d = Math.hypot(dx, dy), stepLen = c.speed * dt;
       if (d > 0.01) c.face = faceOf(dx, dy);
       if (d <= stepLen) {
         c.x = target.x; c.y = target.y; c.walked += d;
         c.path.shift();
-        if (!c.path.length) { c.path = null; arrive(c, now); }
+        if (!c.path.length) { c.path = null; arrive(c); }
       } else { c.x += dx / d * stepLen; c.y += dy / d * stepLen; c.walked += stepLen; }
       return;
     }
-    if (c.me ? now - lastInput > 15000 && now > c.rest : now > c.rest) autonomous(c, now);
+    if (now < c.rest) return;
+    if (c.me) { if (task !== 'none' && !busy && runTask()) return; c.rest = now + 3000; }
+    else residentTurn(c);
   }
+
   // ---------------------------------------------------------------- 그리기
   function drawChick(ctx, c, t) {
     var x = c.x, y = c.y, lying = c.seat && c.act && c.act.kind === 'sleep', sitting = c.seat && !lying;
@@ -401,15 +599,12 @@
       ctx.fillRect(x - 4, y, 8, 1);
     }
     var pose = c.path || c.stepping ? 1 + Math.floor(c.walked / 2) % 4 : (t + (c.me ? 0 : hash(c.x | 0, 3) * 3000)) % 3400 < 120 || lying ? 5 : 0;
-    var sy = y - CH - hop - (sitting ? 3 : 0) - (lying ? 4 : 0); // 누우면 얼굴이 베개 위(이불 위)로 오게
+    var sy = y - CH - hop - (sitting ? 3 : 0) - (lying ? 4 : 0);
     ctx.drawImage(atlas, sheet[0] + pose * CW, sheet[1] + c.face * CH, CW, CH, x - CW / 2, sy, CW, CH);
-    // 침대에 누우면 이불(침대 그림의 이불 줄 아래)을 병아리 위에 덮는다
     if (lying && c.seat[3] >= 0 && c.seat[4] >= 0) {
       var bed = standing[c.seat[3]], br = sprites[spriteAt(bed.id, 0)], row = c.seat[4];
       ctx.drawImage(atlas, br[0], br[1] + row, br[2], br[3] - row, bed.x, bed.y + row, br[2], br[3] - row);
     }
-    // 들고 있는 것: 머리 위
-    if (c.carry) drawItem(ctx, c.carry, x, sy - 2, t);
     var a = c.act;
     if (!a) return;
     var p = (t - a.start) / (a.end - a.start);
@@ -417,11 +612,11 @@
       var wx = x + (c.face === WEST ? -12 : 4), wy = y - 8;
       paint(ctx, art.can, wx, wy);
       ctx.fillStyle = '#bfe6ff';
-      var dstep = Math.floor(t / 120) % 4;
-      ctx.fillRect(wx + (c.face === WEST ? -1 : 8), wy + 3 + dstep, 1, 1);
-      ctx.fillRect(wx + (c.face === WEST ? 0 : 9), wy + 3 + (dstep + 2) % 4, 1, 1);
-    } else if (a.kind === 'fish') {
-      var d = DIR[a.o.spot[2]], tipX = x + d[0] * 8, tipY = y - 10 + d[1] * 2;
+      var ds = Math.floor(t / 120) % 4;
+      ctx.fillRect(wx + (c.face === WEST ? -1 : 8), wy + 3 + ds, 1, 1);
+      ctx.fillRect(wx + (c.face === WEST ? 0 : 9), wy + 3 + (ds + 2) % 4, 1, 1);
+    } else if (a.kind === 'fish' && a.opts.spot) {
+      var d = DIR[a.opts.spot[2]], tipX = x + d[0] * 8, tipY = y - 10 + d[1] * 2;
       var bobX = x + d[0] * 18, bobY = y + d[1] * 18 - 2 + (Math.floor(t / 400) % 2);
       ctx.fillStyle = '#6b4a2a'; line(ctx, x + d[0] * 2, y - 6, tipX, tipY - 4);
       ctx.fillStyle = 'rgba(240,240,230,0.8)'; line(ctx, tipX, tipY - 4, bobX, bobY);
@@ -433,8 +628,13 @@
       ctx.fillStyle = '#8a5a32'; line(ctx, hx, hy, nx, ny);
       ctx.fillStyle = 'rgba(235,245,255,0.85)';
       ctx.fillRect(nx - 2, ny - 3, 5, 1); ctx.fillRect(nx - 2, ny + 1, 5, 1); ctx.fillRect(nx - 3, ny - 2, 1, 3); ctx.fillRect(nx + 3, ny - 2, 1, 3);
-    } else if (a.kind === 'plant' || a.kind === 'harvest') {
-      ctx.fillStyle = '#6e4126';
+    } else if (a.kind === 'chop') {
+      // 도끼: 손잡이 + 날, 장마다 위아래로
+      var up = Math.floor(t / 220) % 2, ax = x + (c.face === WEST ? -7 : 5), ay = y - 9 + up * 3;
+      ctx.fillStyle = '#8a5a32'; line(ctx, x + (c.face === WEST ? -2 : 2), y - 5, ax, ay);
+      ctx.fillStyle = '#c8ced6'; ctx.fillRect(ax - 1, ay - 2, 3, 3);
+    } else if (a.kind === 'plant' || a.kind === 'harvest' || a.kind === 'gather') {
+      ctx.fillStyle = a.kind === 'gather' ? '#c8364a' : '#6e4126';
       var k = Math.floor(t / 150) % 2;
       ctx.fillRect(x + (c.face === WEST ? -7 : 5), y - 2 - k, 2, 1);
     } else if (lying) {
@@ -456,36 +656,21 @@
     var n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) | 0;
     for (var i = 0; i <= n; i++) ctx.fillRect(Math.round(x0 + (x1 - x0) * i / (n || 1)), Math.round(y0 + (y1 - y0) * i / (n || 1)), 1, 1);
   }
-  function drawItem(ctx, item, x, y, t) {
-    var bob = Math.floor(t / 300) % 2;
-    if (item.kind === 'butterfly') {
-      var open = Math.floor(t / 140) % 2;
-      ctx.fillStyle = '#1c2a14'; ctx.fillRect(x, y - 3 - bob, 1, 2);
-      ctx.fillStyle = item.color;
-      if (open) { ctx.fillRect(x - 2, y - 4 - bob, 2, 2); ctx.fillRect(x + 1, y - 4 - bob, 2, 2); } else { ctx.fillRect(x - 1, y - 3 - bob, 1, 2); ctx.fillRect(x + 1, y - 3 - bob, 1, 2); }
-      return;
-    }
-    var id = item.kind === 'fish' ? art.fish[item.type] : art.crops[item.type][0], r = sprites[id];
-    paint(ctx, id, Math.round(x - r[2] / 2), Math.round(y - r[3] - bob));
-  }
-  // 작물: 밭 칸마다 하나(발 자리 = 칸 아래쪽)
-  function cropDraws(now, t, out) {
-    plotCells.forEach(function (cell) {
-      var stage = stageOf(cell);
-      if (stage < 0) return;
-      var crop = farm.plots[cell.plot].crop || 'carrot', base = cell.y + 14, id, x, y;
-      if (stage < 3) {
-        id = art.stages[stage]; var r = sprites[id];
-        x = cell.x + Math.floor((T - r[2]) / 2); y = base - r[3];
-      } else if (crop === 'wheat') {
-        var list = art.crops.wheat; id = list[Math.floor(cell.seed * list.length)];
-        var rw = sprites[id]; x = cell.x + Math.floor((T - rw[2]) / 2); y = cell.y + T - rw[3];
-      } else {
-        var art2 = art.crops[crop]; id = art2[Math.floor(t / 700 + cell.seed * 4) % art2.length];
-        var rc = sprites[id]; x = cell.x + Math.floor((T - rc[2]) / 2); y = base - rc[3] + 1;
-      }
-      out.push({ base: base, draw: function (ctx) { paint(ctx, id, x, y); } });
-    });
+  // 아이템 그림(창고 칸): 그림이 있으면 그 그림, 없으면 간단한 픽셀 그림
+  function itemIcon(id) {
+    var c = canvas(20, 20), g = c.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    function sprite(sid) { var r = sprites[sid]; var s = Math.min(1, 18 / Math.max(r[2], r[3])); g.drawImage(atlas, r[0], r[1], r[2], r[3], Math.round((20 - r[2] * s) / 2), Math.round((20 - r[3] * s) / 2), r[2] * s, r[3] * s); }
+    var crop = art.crops[id], fishIndex = ['fish_carp', 'fish_goldfish', 'fish_sweetfish'].indexOf(id), b = BUTTERFLY.filter(function (x) { return 'butterfly_' + x[0] === id; })[0];
+    var buildPic = world.builds[id] && (world.builds[id].tile || world.builds[id].tiles && world.builds[id].tiles[15] || world.builds[id].tiles && world.builds[id].tiles[0]);
+    if (crop) sprite(crop[0]);
+    else if (fishIndex >= 0) sprite(art.fish[fishIndex]);
+    else if (b) { g.fillStyle = '#1c2a14'; g.fillRect(9, 7, 2, 6); g.fillStyle = b[1]; g.fillRect(4, 5, 5, 5); g.fillRect(11, 5, 5, 5); g.fillRect(5, 11, 4, 3); g.fillRect(11, 11, 4, 3); }
+    else if (id === 'wood') { g.fillStyle = '#6e4126'; g.fillRect(3, 7, 14, 6); g.fillStyle = '#a5683b'; g.fillRect(3, 7, 14, 2); g.fillStyle = '#e0b880'; g.fillRect(14, 8, 3, 4); }
+    else if (id === 'stone') { g.fillStyle = '#6b7280'; g.fillRect(4, 7, 12, 8); g.fillStyle = '#9aa3ad'; g.fillRect(5, 6, 8, 4); }
+    else if (id === 'berry') { g.fillStyle = '#c8364a'; [[5, 7], [10, 6], [8, 11], [13, 10]].forEach(function (p) { g.fillRect(p[0], p[1], 3, 3); }); }
+    else if (buildPic) sprite(buildPic[0]);
+    return c;
   }
 
   // ---------------------------------------------------------------- 카메라·화면
@@ -494,8 +679,7 @@
   var cam = { x: me.x, y: me.y, z: 4 }, goal = null, follow = 'me';
   var vw = 0, vh = 0, dpr = 1, offX = 0, offY = 0;
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var last = 0, lastInput = -1e9, framePending = false;
-  function requestDraw() { if (framePending) return; framePending = true; requestAnimationFrame(frame); }
+  var last = 0;
   function minZoom() { return Math.max(vw / WW, vh / WH); }
   function fitZoom() { return Math.min(8, Math.max(minZoom(), Math.min(vw / WW, vh / WH) * 1.02)); }
   function clamp() {
@@ -510,7 +694,6 @@
     vw = rect.width; vh = rect.height; offX = rect.left; offY = rect.top;
     screen.width = Math.round(vw * dpr); screen.height = Math.round(vh * dpr);
     clamp();
-    requestDraw();
   }
   window.addEventListener('resize', resize);
   resize();
@@ -527,36 +710,40 @@
   document.addEventListener('fullscreenchange', onFull);
   document.addEventListener('webkitfullscreenchange', onFull);
   clamp();
-
-  function fit() { follow = null; goal = { x: WW / 2, y: WH / 2, z: fitZoom() }; markActive(); requestDraw(); }
+  function fit() { follow = null; goal = { x: WW / 2, y: WH / 2, z: fitZoom() }; markActive(); }
   function zoomAt(factor, sx, sy) {
     var wx = cam.x + (sx - vw / 2) / cam.z, wy = cam.y + (sy - vh / 2) / cam.z;
     cam.z = Math.min(8, Math.max(minZoom(), cam.z * factor));
     if (follow === null) { cam.x = wx - (sx - vw / 2) / cam.z; cam.y = wy - (sy - vh / 2) / cam.z; }
     goal = null;
     clamp();
-    requestDraw();
   }
   function toWorld(clientX, clientY) { return { x: cam.x + (clientX - offX - vw / 2) / cam.z, y: cam.y + (clientY - offY - vh / 2) / cam.z }; }
+  function toScreen(wx, wy) { return { x: (wx - cam.x) * cam.z + vw / 2, y: (wy - cam.y) * cam.z + vh / 2 }; }
 
-  // 끌기 · 두 손가락 확대 · 누르기(조금도 끌지 않고 뗌 = 그리로 가기)
-  var pointers = new Map(), pinch = 0, tap = null;
+  // ---------------------------------------------------------------- 누르기·끌기: 마우스는 끌면 화면 옮기기, 손가락은 끌면 조이스틱, 조금도 안 끌고 떼면 누르기
+  var pointers = new Map(), pinch = 0, tap = null, stick = null;
+  var joystick = document.getElementById('play-joystick'), knob = joystick.firstElementChild;
   screen.addEventListener('pointerdown', function (e) {
     screen.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    tap = pointers.size === 1 ? { x: e.clientX, y: e.clientY, at: e.timeStamp } : null;
-    if (pointers.size === 2) { var p = Array.from(pointers.values()); pinch = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y); }
+    tap = pointers.size === 1 ? { x: e.clientX, y: e.clientY, at: e.timeStamp, touch: e.pointerType !== 'mouse' } : null;
+    if (pointers.size === 2) { stopStick(); var p = Array.from(pointers.values()); pinch = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y); }
   });
   screen.addEventListener('pointermove', function (e) {
     var prev = pointers.get(e.pointerId);
+    if (buildMode && e.pointerType === 'mouse') hover = toWorld(e.clientX, e.clientY);
     if (!prev) return;
-    if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 6) tap = null;
-    if (pointers.size === 1 && !tap && Math.hypot(e.clientX - prev.x, e.clientY - prev.y) > 0) {
+    if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 8) {
+      if (tap.touch && pointers.size === 1 && !buildMode) startStick(tap.x, tap.y);
+      tap = null;
+    }
+    if (stick) moveStick(e.clientX, e.clientY);
+    else if (pointers.size === 1 && !tap && (e.pointerType === 'mouse' || buildMode)) {
       screen.classList.add('dragging');
       follow = null; goal = null; markActive();
       cam.x -= (e.clientX - prev.x) / cam.z; cam.y -= (e.clientY - prev.y) / cam.z;
       clamp();
-      requestDraw();
     }
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pointers.size === 2) {
@@ -567,12 +754,11 @@
   });
   function release(e) {
     pointers.delete(e.pointerId); pinch = 0;
-    if (pointers.size === 0) screen.classList.remove('dragging');
+    if (pointers.size === 0) { screen.classList.remove('dragging'); stopStick(); }
     if (tap && e.type === 'pointerup' && e.timeStamp - tap.at < 600) {
       var w = toWorld(e.clientX, e.clientY);
       lastInput = performance.now();
-      follow = 'me'; markActive();
-      walkTo(me, w.x, w.y, 'any');
+      if (buildMode) buildAt(w); else pressed(w, e.clientX, e.clientY);
     }
     tap = null;
   }
@@ -582,92 +768,226 @@
   document.getElementById('zoom-in').addEventListener('click', function () { zoomAt(1.4, vw / 2, vh / 2); });
   document.getElementById('zoom-out').addEventListener('click', function () { zoomAt(1 / 1.4, vw / 2, vh / 2); });
   document.getElementById('zoom-fit').addEventListener('click', fit);
+  function startStick(x, y) { stick = { x: x, y: y, dx: 0, dy: 0 }; joystick.hidden = false; joystick.style.transform = 'translate(' + (x - offX) + 'px,' + (y - offY) + 'px)'; knob.style.transform = ''; follow = 'me'; }
+  function moveStick(x, y) {
+    var dx = x - stick.x, dy = y - stick.y, len = Math.hypot(dx, dy), max = 40;
+    if (len > max) { dx = dx / len * max; dy = dy / len * max; }
+    stick.dx = dx / max; stick.dy = dy / max;
+    knob.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+    lastInput = performance.now();
+  }
+  function stopStick() { stick = null; joystick.hidden = true; }
 
-  // 키보드: 방향키·WASD로 걷기(벽을 따라 미끄러짐), 스페이스·Enter = 첫 단추. 입력 칸에서는 쓰지 않는다
-  var held = {};
+  // 키보드: 방향키·WASD로 걷기(벽을 따라 미끄러짐). 입력 칸·창이 열렸을 때는 쓰지 않는다
+  var held = {}, lastInput = 0;
   function typing(e) { return e.target && (e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)); }
   var KEY = { ArrowLeft: 'l', a: 'l', A: 'l', ArrowRight: 'r', d: 'r', D: 'r', ArrowUp: 'u', w: 'u', W: 'u', ArrowDown: 'd', s: 'd', S: 'd' };
   window.addEventListener('keydown', function (e) {
     if (typing(e) || document.querySelector('dialog[open]')) return;
-    if (KEY[e.key]) { held[KEY[e.key]] = true; lastInput = performance.now(); follow = 'me'; markActive(); e.preventDefault(); requestDraw(); return; }
-    if (e.key === ' ') {
-      var first = actionsHost.querySelector('button');
-      if (first) { first.click(); e.preventDefault(); }
-    }
+    if (e.key === 'Escape') { closeInfo(); closePanel(); setBuild(null); return; }
+    if (KEY[e.key]) { held[KEY[e.key]] = true; lastInput = performance.now(); follow = 'me'; markActive(); e.preventDefault(); }
   });
   window.addEventListener('keyup', function (e) { if (KEY[e.key]) held[KEY[e.key]] = false; });
   window.addEventListener('blur', function () { held = {}; });
   function keysMove(c, dt) {
     var dx = (held.r ? 1 : 0) - (held.l ? 1 : 0), dy = (held.d ? 1 : 0) - (held.u ? 1 : 0);
+    if (stick && (Math.abs(stick.dx) > 0.15 || Math.abs(stick.dy) > 0.15)) { dx = stick.dx; dy = stick.dy; }
     if (!dx && !dy) return false;
     if (c.seat) standUp(c);
-    c.act = null; c.path = null;
-    var len = Math.hypot(dx, dy), s = c.speed * 1.15 * dt;
-    var nx = c.x + dx / len * s, ny = c.y + dy / len * s;
-    // 키로 걸으면 이번 장에 실제로 움직였을 때만 걷는 그림(벽에 막혀 제자리면 서 있는 그림)
-    var ox = c.x, oy = c.y;
+    c.act = null; c.path = null; c.then = null;
+    var len = Math.hypot(dx, dy), s = c.speed * 1.15 * dt * Math.min(1, len);
+    var nx = c.x + dx / len * s, ny = c.y + dy / len * s, ox = c.x, oy = c.y;
     if (free(nx, c.y)) { c.walked += Math.abs(nx - c.x); c.x = nx; }
     if (free(c.x, ny)) { c.walked += Math.abs(ny - c.y); c.y = ny; }
     c.stepping = c.x !== ox || c.y !== oy;
     c.face = faceOf(dx, dy);
-    lastInput = performance.now();
     return true;
   }
 
-  // 머리 위 단추(가까이 할 수 있는 것) · 알림 · 들고 있는 것
-  var actionsHost = document.getElementById('play-actions');
+  // ---------------------------------------------------------------- 누른 것 보기(이름·상태·할 수 있는 일)
+  var info = document.getElementById('play-info'), infoTarget = null, infoAt = null;
+  function pressed(w, sx, sy) {
+    var t = targetAt(w.x, w.y);
+    if (t.type === 'me') { closeInfo(); openPanel(); return; }
+    showInfo(t, w);
+  }
+  function showInfo(t, w) {
+    infoTarget = t; infoAt = w;
+    renderInfo();
+    info.hidden = false;
+  }
+  function renderInfo() {
+    if (!infoTarget) return;
+    var d = describe(infoTarget);
+    info.textContent = '';
+    info.appendChild(el('strong', '', d.title));
+    d.lines.forEach(function (l) { info.appendChild(el('p', '', l)); });
+    if (d.acts.length) {
+      var row = el('div', 'play-info-acts');
+      d.acts.forEach(function (a) {
+        var b = el('button', '', a[0]);
+        b.type = 'button';
+        b.addEventListener('click', function () { closeInfo(); lastInput = performance.now(); follow = 'me'; a[1](); });
+        row.appendChild(b);
+      });
+      info.appendChild(row);
+    }
+  }
+  function closeInfo() { info.hidden = true; infoTarget = null; }
+
+  // ---------------------------------------------------------------- 내 병아리 창: 창고·코인·팔기·상점·알아서 할 일·짓기
+  var panel = document.getElementById('play-panel'), panelTab = 'storage';
+  function openPanel(tab) { panelTab = tab || 'storage'; panel.hidden = false; renderPanel(); }
+  function closePanel() { panel.hidden = true; }
+  function renderPanel() {
+    if (panel.hidden) return;
+    panel.textContent = '';
+    var head = el('div', 'play-panel-head');
+    head.appendChild(el('strong', '', say('play.me')));
+    var close = el('button', 'play-panel-close', say('play.close'));
+    close.type = 'button'; close.addEventListener('click', closePanel);
+    head.appendChild(close);
+    panel.appendChild(head);
+    var tabs = el('div', 'play-tabs');
+    [['storage', 'play.storage'], ['shop', 'play.shop'], ['task', 'play.task'], ['build', 'play.build']].forEach(function (p) {
+      var b = el('button', '', say(p[1]));
+      b.type = 'button'; b.setAttribute('aria-pressed', String(panelTab === p[0]));
+      b.addEventListener('click', function () { panelTab = p[0]; renderPanel(); });
+      tabs.appendChild(b);
+    });
+    panel.appendChild(tabs);
+    if (!S.me) { panel.appendChild(el('p', 'play-note', say('play.offline'))); return; }
+    var body = el('div', 'play-panel-body');
+    panel.appendChild(body);
+    if (panelTab === 'storage') {
+      body.appendChild(el('p', 'play-coins', say('play.coins') + ' ' + S.me.coins));
+      var grid = el('div', 'play-slots');
+      S.me.slots.forEach(function (s) {
+        var cell = el('div', 'play-slot' + (s ? '' : ' empty'));
+        if (s) { cell.appendChild(itemIcon(s.item)); cell.appendChild(el('span', 'play-count', String(s.count))); cell.title = itemName(s.item) + ' ×' + s.count; }
+        else cell.title = say('play.emptySlot');
+        grid.appendChild(cell);
+      });
+      body.appendChild(grid);
+      var sell = el('button', 'play-primary', say('play.sell'));
+      sell.type = 'button';
+      sell.disabled = S.me.sold_today || !S.me.slots.some(Boolean);
+      sell.addEventListener('click', async function () {
+        try { var r = await api('/api/village/sell', {}); applyMe(r.me); toast(say('play.sold', r.earned)); } catch (e) { toast(errorText(e)); }
+      });
+      body.appendChild(sell);
+      if (S.me.sold_today) body.appendChild(el('p', 'play-note', say('play.soldToday')));
+    } else if (panelTab === 'shop') {
+      body.appendChild(el('p', 'play-coins', say('play.coins') + ' ' + S.me.coins));
+      var list = S.catalog.shop.map(function (s) { return { id: s.id, price: s.price, name: itemName(s.id) }; });
+      if (S.me.slot_count < 12) list.push({ id: 'slot', price: S.catalog.slot_price !== undefined ? S.catalog.slot_price : 300 * Math.pow(2, S.me.slot_count - 4), name: say('play.slot') });
+      list.forEach(function (s) {
+        var row = el('div', 'play-row');
+        if (s.id !== 'slot') row.appendChild(itemIcon(s.id));
+        row.appendChild(el('span', 'play-row-name', s.name));
+        row.appendChild(el('span', 'play-row-price', say('play.price', s.price)));
+        var b = el('button', '', say('play.buy'));
+        b.type = 'button'; b.disabled = S.me.coins < s.price;
+        b.addEventListener('click', async function () { try { var r = await api('/api/village/buy', { item: s.id }); applyMe(r.me); } catch (e) { toast(errorText(e)); } });
+        row.appendChild(b);
+        body.appendChild(row);
+      });
+    } else if (panelTab === 'task') {
+      ['none', 'fish', 'farm', 'wood', 'gather'].forEach(function (k) {
+        var b = el('button', 'play-task', say('task.' + k));
+        b.type = 'button'; b.setAttribute('aria-pressed', String(task === k));
+        b.addEventListener('click', function () {
+          task = k;
+          try { localStorage.setItem('chickxel.village.task', k); } catch (e) { /* 이번만 */ }
+          me.rest = 0; renderPanel();
+        });
+        body.appendChild(b);
+      });
+    } else {
+      var note = buildNote();
+      if (note) body.appendChild(el('p', 'play-note', note));
+      S.catalog.builds.forEach(function (b) {
+        var row = el('div', 'play-row');
+        row.appendChild(itemIcon(b.id));
+        row.appendChild(el('span', 'play-row-name', say('build.' + b.id)));
+        var costText = Object.keys(b.cost || {}).map(function (k) { return itemName(k) + ' ' + b.cost[k]; }).join(', ');
+        row.appendChild(el('span', 'play-row-price', costText));
+        var btn = el('button', '', say('play.build'));
+        btn.type = 'button'; btn.disabled = !canBuild(b);
+        btn.addEventListener('click', function () { setBuild(b.id); closePanel(); });
+        row.appendChild(btn);
+        body.appendChild(row);
+      });
+      var rm = el('button', '', say('play.remove'));
+      rm.type = 'button'; rm.disabled = S.me.actor === 'g';
+      rm.addEventListener('click', function () { setBuild('remove'); closePanel(); });
+      body.appendChild(rm);
+    }
+  }
+  function buildNote() {
+    if (S.me.actor === 'g') return say('play.guestBuild');
+    if (!S.me.supporter) return say('play.lotOnly');
+    if (!S.me.lot) return say('play.noLot');
+    return '';
+  }
+  function canBuild(b) {
+    if (S.me.actor === 'g') return false;
+    if (b.where === 'anywhere') return true;
+    return !!(S.me.supporter && S.me.lot);
+  }
+
+  // 짓기 모드: 고른 것을 누르는 칸에(허물기면 그 칸 맨 위 것을 허묾), 아래 막대에 고른 것과 끝내기
+  var buildMode = null, hover = null, buildBar = document.getElementById('play-build-bar');
+  function setBuild(kind) {
+    buildMode = kind;
+    buildBar.hidden = !kind;
+    buildBar.textContent = '';
+    if (!kind) return;
+    buildBar.appendChild(el('span', '', kind === 'remove' ? say('play.remove') : say('build.' + kind)));
+    var done = el('button', '', say('play.close'));
+    done.type = 'button'; done.addEventListener('click', function () { setBuild(null); });
+    buildBar.appendChild(done);
+  }
+  async function buildAt(w) {
+    var x = Math.floor(w.x / T), y = Math.floor(w.y / T);
+    try {
+      if (buildMode === 'remove') {
+        var top = ['object', 'deco', 'ground'].filter(function (l) { return S.builds[l + ':' + key(x, y)]; })[0];
+        if (!top) return;
+        var r = await api('/api/village/remove', { x: x, y: y, layer: top });
+        delete S.builds[top + ':' + key(x, y)];
+        applyMe(r.me);
+      } else {
+        var res = await api('/api/village/build', { x: x, y: y, kind: buildMode });
+        var b = res.build || { x: x, y: y, layer: layerOf(buildMode), kind: buildMode, mine: true };
+        S.builds[b.layer + ':' + key(b.x, b.y)] = b;
+        applyMe(res.me);
+      }
+      worldChanged();
+    } catch (e) { toast(errorText(e)); }
+  }
+
+  // ---------------------------------------------------------------- 알림
   var toastEl = document.getElementById('play-toast'), toastTimer = 0;
-  var bag = document.getElementById('play-bag'), bagText = document.getElementById('play-bag-text');
   function toast(text) {
     toastEl.textContent = text; toastEl.hidden = false;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.hidden = true; }, 2600);
-  }
-  bag.addEventListener('click', function () { toast(chestText()); });
-  var shownKey = '';
-  function updateActions(now) {
-    var list = me.act || me.path ? (me.seat ? [{ kind: 'up' }] : []) : options(me, now);
-    var key = list.map(function (o) { return o.kind; }).join(',');
-    if (key !== shownKey) {
-      shownKey = key;
-      actionsHost.textContent = '';
-      list.forEach(function (o) {
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.textContent = say(o.kind === 'net' ? 'net' : o.kind);
-        btn.dataset.kind = o.kind;
-        btn.addEventListener('click', function () {
-          lastInput = performance.now();
-          var fresh = options(me, performance.now()).filter(function (x) { return x.kind === btn.dataset.kind; })[0];
-          if (fresh) startAct(me, fresh, performance.now());
-          shownKey = '';
-          requestDraw();
-        });
-        actionsHost.appendChild(btn);
-      });
-    }
-    actionsHost.style.transform = 'translate(' + ((me.x - cam.x) * cam.z + vw / 2) + 'px,' + ((me.y - CH - 4 - cam.y) * cam.z + vh / 2 - 24) + 'px) translate(-50%,-100%)';
-    actionsHost.hidden = list.length === 0;
-    var carrying = me.carry ? say('carrying') + ': ' + itemName(me.carry) : '';
-    var total = Object.keys(farm.chest).reduce(function (s, k) { return s + farm.chest[k]; }, 0);
-    var text = [carrying, total ? say('chest') + ' ' + total : ''].filter(Boolean).join(' · ');
-    bag.hidden = !text;
-    if (bagText.textContent !== text) bagText.textContent = text;
+    toastTimer = setTimeout(function () { toastEl.hidden = true; }, 2800);
   }
 
   // ---------------------------------------------------------------- 주민 목록(접기·펴기, 이름 찾기, 누르면 따라가기)
   var list = document.getElementById('resident-list');
   var searchBox = document.getElementById('resident-search');
-  var panel = document.getElementById('residents');
+  var residentsPanel = document.getElementById('residents');
   var toggle = document.getElementById('residents-toggle');
-  var body = document.getElementById('residents-body');
+  var residentsBody = document.getElementById('residents-body');
   function setFolded(folded) {
-    body.hidden = folded;
-    panel.classList.toggle('folded', folded);
+    residentsBody.hidden = folded;
+    residentsPanel.classList.toggle('folded', folded);
     toggle.setAttribute('aria-expanded', String(!folded));
     try { localStorage.setItem('chickxel.village.open', folded ? '0' : '1'); } catch (e) { /* 기억 못 해도 됨 */ }
   }
-  toggle.addEventListener('click', function () { setFolded(!body.hidden); });
+  toggle.addEventListener('click', function () { setFolded(!residentsBody.hidden); });
   try { if (localStorage.getItem('chickxel.village.open') === '1') setFolded(false); } catch (e) { /* 기본은 접힘 */ }
   function filter() {
     var q = searchBox.value.trim().toLowerCase(), shown = 0;
@@ -684,39 +1004,30 @@
     var first = [].find.call(list.children, function (li) { return !li.hidden; });
     if (first) first.firstChild.click();
   });
-  function markActive() {
-    [].forEach.call(list.children, function (li, i) { li.firstChild.setAttribute('aria-pressed', String(follow === i)); });
-  }
+  function markActive() { [].forEach.call(list.children, function (li, i) { li.firstChild.setAttribute('aria-pressed', String(follow === i)); }); }
   function label(text, mine) {
-    var el = document.createElement('span');
-    el.className = 'village-name' + (mine ? ' me' : '');
-    el.textContent = text;
-    namesHost.appendChild(el);
-    return el;
+    var e = el('span', 'village-name' + (mine ? ' me' : ''), text);
+    namesHost.appendChild(e);
+    return e;
   }
   me.label = label(me.name, true);
+  var signLabels = world.lots.map(function (l) { var e = label('', false); e.classList.add('lot'); return { lot: l, el: e }; });
   function showResidents(entries) {
     residents.forEach(function (r) { r.label.remove(); });
     if (typeof follow === 'number') follow = 'me';
     residents = entries.map(function (entry) { var r = makeChick(entry.name, false); r.label = label(entry.name, false); return r; });
     list.textContent = '';
     residents.forEach(function (r, i) {
-      var li = document.createElement('li');
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.textContent = r.name;
-      btn.addEventListener('click', function () {
-        follow = follow === i ? 'me' : i; goal = null; markActive();
-        requestDraw();
-      });
-      li.appendChild(btn);
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button'; b.textContent = r.name;
+      b.addEventListener('click', function () { follow = follow === i ? 'me' : i; goal = null; markActive(); });
+      li.appendChild(b);
       list.appendChild(li);
     });
     document.getElementById('resident-count').textContent = String(entries.length);
     document.getElementById('residents-empty').hidden = entries.length > 0;
     markActive();
     filter();
-    requestDraw();
   }
   async function loadResidents() {
     try {
@@ -729,23 +1040,20 @@
     }
   }
   loadResidents();
-  document.addEventListener('chickxel:residents-changed', loadResidents);
-  window.addEventListener('pagehide', function () { farm.pos = [Math.round(me.x), Math.round(me.y)]; farm.carry = me.carry; save(); });
+  document.addEventListener('chickxel:residents-changed', function () { loadResidents(); refresh(); });
 
   // ---------------------------------------------------------------- 한 장
   function frame(now) {
-    framePending = false;
     var t = still ? 0 : now;
     var dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
     last = now;
     var all = chicks();
     all.forEach(function (c) { update(c, now, dt); });
-    moveButterflies(t);
+    moveButterflies(now);
     if (door) {
       var near = all.some(function (c) { return dist(c.x, c.y, door.x, door.y) < 20; });
       door.open = Math.max(0, Math.min(1, door.open + (near ? 4 : -3) * dt));
     }
-    // 카메라: 따라가는 병아리 쪽으로(가까이), 또는 '전체 보기' 쪽으로 — 지수 감속
     var target = goal, rate = 4, who = follow === 'me' ? me : typeof follow === 'number' ? residents[follow] : null;
     if (who) { target = { x: who.x, y: who.y - 6, z: Math.max(cam.z, follow === 'me' ? cam.z : 5) }; rate = 2.6; }
     if (target) {
@@ -764,9 +1072,10 @@
     var view = { x0: cam.x - hw - 2, x1: cam.x + hw + 2, y0: cam.y - hh - 2, y1: cam.y + hh + 2 };
     var step = Math.floor(t / STEP) % SAMPLES;
     sctx.drawImage(frames[step], 0, 0);
+    sctx.drawImage(buildGround, 0, 0);
     // 세운 것과 움직이는 것: 발 자리가 위인 것부터(같으면 움직이는 것이 앞)
-    var moving = [];
-    cropDraws(now, t, moving);
+    var moving = dynamicStanding.slice();
+    cropDraws(t, moving);
     all.forEach(function (c) {
       var base = c.seat ? c.seat[1] + 8 : c.y;
       moving.push({ base: base + 0.5, draw: function (ctx) { drawChick(ctx, c, t); } });
@@ -779,17 +1088,46 @@
       if (door && o === door.draw && door.open > 0.5) continue;
       var id = spriteAt(o.id, step), r = sprites[id];
       if (o.x + r[2] < view.x0 || o.x > view.x1 || o.y + r[3] < view.y0 || o.y > view.y1) continue;
+      var tree = treeOfDraw[i];
+      if (tree !== undefined && treeState(tree)) {
+        // 벤 나무: 그 자리에 그루터기
+        var ts = sprites[art.stump], tr = world.trees[tree];
+        paint(sctx, art.stump, Math.round(tr[1] - ts[2] / 2), tr[2] - ts[3]);
+        continue;
+      }
+      var bush = bushOfDraw[i];
+      if (bush !== undefined && bushLeft(bush) > 0) id = world.bushes[bush][3];
       paint(sctx, id, o.x, o.y);
     }
     for (; mi < moving.length; mi++) moving[mi].draw(sctx);
     world.overhead.forEach(function (d) { paint(sctx, spriteAt(d[0], step), d[1], d[2]); });
-    butterflies.forEach(function (f) { if (!f.gone) drawButterfly(sctx, f, t); });
-    // 이름표(HTML): 병아리 머리 위
+    butterflies.forEach(function (b) { if (!b.gone) drawButterfly(sctx, b, now); });
+    // 짓기 모드: 마우스 밑 칸 테두리, 내 땅 테두리
+    if (buildMode) {
+      sctx.strokeStyle = 'rgba(255,204,51,0.9)'; sctx.lineWidth = 1 / cam.z * 2;
+      world.lots.forEach(function (l) { if (myLotCell(l.x, l.y)) sctx.strokeRect(l.x * T, l.y * T, l.w * T, l.h * T); });
+      if (hover) { sctx.strokeStyle = buildMode === 'remove' ? 'rgba(255,90,90,0.95)' : 'rgba(255,255,255,0.95)'; sctx.strokeRect(Math.floor(hover.x / T) * T, Math.floor(hover.y / T) * T, T, T); }
+    }
+    // 이름표(HTML): 병아리 머리 위, 땅 표지판 위
     all.forEach(function (c, i) {
-      c.label.style.transform = 'translate(' + ((c.x - cam.x) * cam.z + vw / 2) + 'px,' + ((c.y - CH - 2 - cam.y) * cam.z + vh / 2) + 'px) translate(-50%,-100%)';
+      var p = toScreen(c.x, c.y - CH - 2);
+      c.label.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px) translate(-50%,-100%)';
       c.label.classList.toggle('active', i > 0 && follow === i - 1);
     });
-    updateActions(now);
-    requestDraw();
+    signLabels.forEach(function (s) {
+      var info2 = lotInfo(s.lot), text = info2 && info2.owner ? say('play.lotOf', info2.owner) : '';
+      if (s.el.textContent !== text) s.el.textContent = text;
+      s.el.hidden = !text;
+      var p = toScreen(s.lot.sign[0] * T + T / 2, s.lot.sign[1] * T - 8);
+      s.el.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px) translate(-50%,-100%)';
+    });
+    if (infoTarget && !info.hidden) {
+      var ip = toScreen(infoAt.x, infoAt.y);
+      info.style.transform = 'translate(' + Math.round(ip.x) + 'px,' + Math.round(ip.y - 12) + 'px) translate(-50%,-100%)';
+      if (Math.floor(now / 1000) !== infoTick) { infoTick = Math.floor(now / 1000); renderInfo(); }
+    }
+    requestAnimationFrame(frame);
   }
+  var infoTick = 0;
+  requestAnimationFrame(frame);
 })(document.currentScript);
