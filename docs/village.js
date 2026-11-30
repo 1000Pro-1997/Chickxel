@@ -377,9 +377,14 @@
 
   // ---------------------------------------------------------------- 양·닭(서버는 잡힌 것만 안다)
   // 자리는 id와 서버 시각만으로 정해진다(주민 일정 residentAt처럼) — 새로고침해도, 다른 사람 화면에서도 같은 자리.
-  // 양·닭은 몇 마리씩 무리 지어 제 목장 한 곳(zones.meadow의 네모 하나)을 아주 천천히 걷다 멈춰 풀을 뜯는다(무리 가운데는 5분마다 그 목장 안에서 옮김).
-  // 모두 길 찾기로 걸을 수 있는 땅만 지난다(물·나무 위로 가지 않음). 슬라임은 동굴(던전)에만 산다
-  var BEAST = { sheep: { slot: 30000, flock: 3, rad: 22, walk: 0.5, speed: 5 }, chicken: { slot: 24000, flock: 4, rad: 18, walk: 0.4, speed: 6 } };
+  // 종류마다 사는 목장이 하나: 양은 가장 서쪽, 닭은 가장 남쪽 목장(zones.meadow의 네모). 한 종류는 모두 한 무리로 뭉쳐 아주 천천히 걷다 멈춰 풀을 뜯는다
+  // (무리 가운데는 5분마다 그 목장 안에서 옮김). 모두 길 찾기로 걸을 수 있는 땅만 지난다(물·나무 위로 가지 않음). 슬라임은 동굴(던전)에만 산다
+  var BEAST = { sheep: { slot: 30000, rad: 22, walk: 0.5, speed: 5, home: 'west' }, chicken: { slot: 24000, rad: 16, walk: 0.4, speed: 6, home: 'south' } };
+  // 목장 네모들 중 한쪽 끝(west = 왼쪽 변이 가장 왼쪽, south = 아래 변이 가장 아래). 같으면 넓은 쪽
+  function homeRect(rects, side) {
+    var edge = function (r) { return side === 'west' ? r[0] : -(r[1] + r[3]); };
+    return rects.slice().sort(function (p, q) { return edge(p) - edge(q) || q[2] * q[3] - p[2] * p[3]; })[0];
+  }
   var HERD_MS = 300000;
   var beasts = [], beastSig = '', herdCache = new Map(), poofs = [];
   function zoneRects(name) { return world.zones && world.zones[name] || []; }
@@ -417,12 +422,10 @@
     (list || []).forEach(function (c) {
       var o = BEAST[c.kind], rects = zoneRects(c.zone);
       if (!o || !rects.length) return;
-      for (var n = 0; n < c.count; n++) {
-        // 무리는 목장 네모 하나에만 산다(네모 사이를 가로지르지 않게)
-        var flock = o.flock ? Math.floor(n / o.flock) : n, own = o.flock ? [rects[flock % rects.length]] : rects;
-        beasts.push({ id: c.kind + ':' + n, kind: c.kind, rects: own, flock: flock, seed: nameSeed(c.kind + ':' + n),
+      var own = [homeRect(rects, o.home)];
+      for (var n = 0; n < c.count; n++)
+        beasts.push({ id: c.kind + ':' + n, kind: c.kind, rects: own, flock: 0, seed: nameSeed(c.kind + ':' + n),
           k: null, from: null, to: null, path: null, x: 0, y: 0, face: -1, moving: false, hidden: true });
-      }
     });
   }
   // 무리 가운데(h번째 2분): 무리마다 구역 어디든
