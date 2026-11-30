@@ -325,7 +325,7 @@ dungeon.noPotions,물약이 하나도 없어요. 맨몸으로 내려가면 위�
 dungeon.skip,건너뛰기,Skip
 dungeon.win,{item}층을 깼어요!,Floor {item} cleared!
 dungeon.lose,쓰러졌어요…,Knocked out…
-dungeon.loseNote,정신을 차려 보니 로비예요. 잡은 몬스터의 전리품은 챙겼어요.,You wake up back in the lobby. Loot from the monsters you beat is safe.
+dungeon.loseNote,쓰러져서 잡은 몬스터의 전리품을 하나도 못 챙겼어요. 마을 한가운데에서 정신을 차려요.,You dropped all the loot from the monsters you beat. You wake up in the middle of the village.
 dungeon.unlocked,다음 층이 열렸어요.,The next floor is open now.
 dungeon.allClear,맨 아래층까지 깼어요. 이제 동굴의 영웅이에요.,You cleared the deepest floor. Hero of the cave!
 dungeon.gains,챙긴 것,Loot
@@ -333,6 +333,7 @@ dungeon.noGains,이번엔 챙긴 것이 없어요.,Nothing this time.
 dungeon.lost,창고가 꽉 차서 두고 온 것: {item},Left behind because storage was full: {item}
 dungeon.usedPotions,마신 물약 {item}개,Potions used: {item}
 dungeon.back,로비로,Back to the lobby
+dungeon.wake,마을에서 깨어나기,Wake up in the village
 dungeon.hp,체력,HP
 dungeon.atk,공격력,Attack
 dungeon.poison,독,Poison

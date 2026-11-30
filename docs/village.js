@@ -2517,15 +2517,15 @@
     renderDunHud();
     dun.dark = 1; fadeTo(0, 450);
   }
-  function leaveScene() {
+  // 마을로 나온다: 들어갔던 입구 앞, 또는 at(쓰러졌을 때는 마을 가운데)
+  function leaveScene(at) {
     dun.dig = null; setKeep(false);
     fadeTo(1, 350, function () {
-      var door = (dun.place === 'mine' ? mine : cave).door;
+      var door = at || (dun.place === 'mine' ? mine : cave).door;
       roomLabels.forEach(function (l) { l.el.remove(); }); roomLabels = [];
-      scene = null; useMap(villageMap);
+      scene = null; useMap(villageMap); dun.fight = null;
       stage.classList.remove('in-scene'); namesHost.classList.remove('scene');
       dunHost.hidden = true; closeDunPanel(); dunCard.hidden = true; dunSkip.hidden = true; dunKeep.hidden = true;
-      // 마을에서는 들어갔던 입구 앞에 다시 선다
       me.x = door[0]; me.y = door[1]; me.face = SOUTH; me.path = null; me.act = null; me.then = null;
       me.rest = performance.now() + MANUAL_PAUSE; follow = 'me'; markActive();
       cam.z = villageZoom; cam.x = me.x; cam.y = me.y - 6; clamp();
@@ -2776,17 +2776,20 @@
     if (!win) dunCard.appendChild(el('p', '', say('dungeon.loseNote')));
     else if (F.floor >= lastFloor) dunCard.appendChild(el('p', '', say('dungeon.allClear')));
     else if (F.floor > F.prev) dunCard.appendChild(el('p', '', say('dungeon.unlocked')));
-    dunCard.appendChild(el('strong', '', say('dungeon.gains')));
-    var gained = F.res.gained || [], lost = F.res.lost || [];
-    if (gained.length) {
-      var grid = el('div', 'dungeon-loot');
-      gained.forEach(function (g) { var c = el('span', 'dungeon-loot-item'); c.appendChild(itemIcon(g.item)); c.appendChild(el('span', 'play-count', '×' + g.count)); grid.appendChild(c); });
-      dunCard.appendChild(grid);
-    } else dunCard.appendChild(el('p', 'play-note', say('dungeon.noGains')));
-    if (lost.length) dunCard.appendChild(el('p', 'play-note', say('dungeon.lost', lost.map(function (g) { return itemName(g.item) + ' ×' + g.count; }).join(', '))));
+    if (win) {
+      dunCard.appendChild(el('strong', '', say('dungeon.gains')));
+      var gained = F.res.gained || [], lost = F.res.lost || [];
+      if (gained.length) {
+        var grid = el('div', 'dungeon-loot');
+        gained.forEach(function (g) { var c = el('span', 'dungeon-loot-item'); c.appendChild(itemIcon(g.item)); c.appendChild(el('span', 'play-count', '×' + g.count)); grid.appendChild(c); });
+        dunCard.appendChild(grid);
+      } else dunCard.appendChild(el('p', 'play-note', say('dungeon.noGains')));
+      if (lost.length) dunCard.appendChild(el('p', 'play-note', say('dungeon.lost', lost.map(function (g) { return itemName(g.item) + ' ×' + g.count; }).join(', '))));
+    }
     if (F.used) dunCard.appendChild(el('p', 'play-note', say('dungeon.usedPotions', F.used)));
-    var back = el('button', 'dungeon-back', say('dungeon.back'));
-    back.type = 'button'; back.addEventListener('click', backToLobby);
+    // 이기면 로비로, 쓰러지면 마을 가운데(처음 들어오는 자리)에서 깨어난다
+    var back = el('button', 'dungeon-back', say(win ? 'dungeon.back' : 'dungeon.wake'));
+    back.type = 'button'; back.addEventListener('click', win ? backToLobby : function () { dunCard.hidden = true; leaveScene(world.spawn); });
     dunCard.appendChild(back);
     dunCard.hidden = false;
   }
