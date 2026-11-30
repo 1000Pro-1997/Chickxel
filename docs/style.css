@@ -151,6 +151,13 @@ pre code { background: none; border: 0; padding: 0; }
 .play-cook-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 6px; padding: 8px; border: 1px solid rgba(255, 150, 60, .45); border-radius: 14px; background: rgba(255, 150, 60, .08); }
 .play-slots.play-food { grid-template-columns: repeat(6, 1fr); }
 .play-food canvas, .play-cook-slots canvas { width: 44px; height: 44px; image-rendering: pixelated; }
+/* 모루 제작: 줄마다 곡괭이·광석 확률·재료 칩(창고에 있는 수/필요한 수, 모자라면 붉게) */
+.play-craft { flex-wrap: wrap; }
+.play-craft-sub { display: block; color: var(--muted); font-size: 12px; font-weight: 600; }
+.play-craft-cost { display: flex; flex-wrap: wrap; gap: 4px; }
+.play-craft-mat { display: inline-flex; align-items: center; gap: 2px; padding: 1px 7px 1px 2px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.play-row .play-craft-mat canvas { width: 20px; height: 20px; }
+.play-craft-mat.short { border-color: rgba(232, 72, 60, .6); color: #ff9a8a; }
 /* 도감: village.js가 그린 픽셀 책 — 가죽 표지·종이 쪽은 9조각 border-image(3배로 키움), 갈래는 위에 꽂힌 책갈피 끈 */
 .village-codex { width: min(900px, calc(100vw - 16px)); max-width: none; max-height: calc(100dvh - 16px); padding: 34px 4px 4px; border: 0; background: none; color: #3b2a14; overflow: auto; }
 .village-codex::backdrop { background: rgba(8, 10, 14, .72); }
@@ -188,18 +195,18 @@ pre code { background: none; border: 0; padding: 0; }
   .codex-tabs button { padding: 6px 8px 13px; font-size: 12px; }
   .codex-tabs button[aria-pressed="true"] { padding-bottom: 22px; }
 }
-/* 동굴(지하 던전): 마을 위를 덮는 장면 — village.js가 그린 픽셀 캔버스 위에 이름표 단추·코인과 물약·상인/승강기 창·싸움 결과 카드. 창은 돌 테두리 상자 */
-.dungeon { position: fixed; left: 0; right: 0; top: var(--top); bottom: 0; z-index: 4; overflow: hidden; background: #0d0a08; color: var(--ink); }
+/* 동굴·던전·광산: 방은 마을 캔버스에 그리고(village.js), 이 덮개는 그 위의 HTML만 — 코인과 물약·곡괭이, 상인/승강기 창, 싸움 결과 카드, 건너뛰기·계속 캐기. 창은 돌 테두리 상자 */
+.dungeon { position: fixed; left: 0; right: 0; top: var(--top); bottom: 0; z-index: 4; overflow: hidden; pointer-events: none; color: var(--ink); }
+.dungeon > * { pointer-events: auto; }
 .dungeon[hidden], .dungeon [hidden] { display: none; }
-.dungeon-view { display: block; width: 100%; height: 100%; touch-action: none; }
-.dungeon-tags { position: absolute; inset: 0; pointer-events: none; }
+/* 방 안에서는 마을 소개·주민 목록·마을 이름표를 숨기고 방의 이름표만 */
+.village-stage.in-scene .village-card, .village-stage.in-scene .village-residents { display: none; }
+.world-names.scene .village-name:not(.me):not(.scene-name) { display: none; }
+.village-name.scene-name { background: rgba(27, 20, 14, .85); border-color: #ffcc33; color: #ffe58a; }
 .dungeon button { padding: 6px 12px; border: 2px solid #3b2a06; border-radius: 999px; background: #ffcc33; color: #3b2a06; font: inherit; font-size: 13px; font-weight: 800; white-space: nowrap; cursor: pointer; }
 .dungeon button:disabled { border-color: var(--line); background: var(--soft); color: var(--muted); cursor: not-allowed; }
-.dungeon .dungeon-tag { position: absolute; left: 0; top: 0; padding: 3px 10px; border: 2px solid #ffcc33; background: rgba(27, 20, 14, .88); color: #ffe58a; font-size: 12.5px; pointer-events: auto; will-change: transform; }
-.dungeon .dungeon-tag:hover { background: #ffcc33; color: #3b2a06; }
-.dungeon-hud { position: absolute; left: 12px; top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 6px 12px; border: 2px solid #5a4a3e; background: rgba(20, 15, 11, .9); box-shadow: 0 0 0 2px #1a1410; color: #fff; font-size: 13.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.dungeon-hud { position: absolute; left: 12px; bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 6px 12px; border: 2px solid #5a4a3e; background: rgba(20, 15, 11, .9); box-shadow: 0 0 0 2px #1a1410; color: #fff; font-size: 13.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .dungeon-hud:empty { display: none; }
-.dungeon.fighting .dungeon-hud { top: auto; bottom: 16px; }
 .dungeon-coins { color: #ffe58a; }
 .dungeon-pot { display: inline-flex; align-items: center; gap: 2px; }
 .dungeon-pot canvas { width: 26px; height: 26px; image-rendering: pixelated; }
@@ -221,7 +228,14 @@ pre code { background: none; border: 0; padding: 0; }
 .dungeon-loot-item canvas { width: 48px; height: 48px; image-rendering: pixelated; }
 .dungeon-loot-item .play-count { right: 4px; bottom: 2px; font-size: 13px; }
 .dungeon .dungeon-back { width: 100%; margin-top: 8px; }
-.dungeon .dungeon-skip { position: absolute; right: 16px; bottom: 16px; border-color: var(--line); background: rgba(21, 22, 27, .9); color: #fff; }
+.dungeon .dungeon-skip { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); border-color: var(--line); background: rgba(21, 22, 27, .9); color: #fff; }
+/* 광산: 계속 캐기 단추(켜면 노랑), 곡괭이 상인 창의 지금 곡괭이·종류 목록(지금 쓰는 것은 노란 테) */
+.dungeon .dungeon-keep { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); border-color: var(--line); background: rgba(21, 22, 27, .9); color: #fff; }
+.dungeon .dungeon-keep[aria-pressed="true"] { border-color: #3b2a06; background: #ffcc33; color: #3b2a06; }
+@media (max-width: 640px) { .dungeon .dungeon-skip, .dungeon .dungeon-keep { bottom: 72px; } }
+.dungeon-holding { margin: 0 0 6px; color: #fff; font-weight: 800; }
+.dungeon-subhead { display: block; margin: 12px 0 2px; color: #ffe58a; font-size: 13px; }
+.dungeon .play-row.dungeon-best { box-shadow: inset 3px 0 0 #ffcc33; padding-left: 6px; }
 /* 조작법: PC(마우스)와 터치 화면에 맞는 목록만 보인다. 키는 초록 단축키 칩 */
 .village-keys { margin: 0 0 12px; padding: 0; list-style: none; color: var(--ink); font-size: 13px; line-height: 1.9; }
 .village-keys kbd { font-family: inherit; font-size: 12px; background: rgba(74, 222, 128, .14); border-color: rgba(74, 222, 128, .55); color: #86efac; font-weight: 700; }

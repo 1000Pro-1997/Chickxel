@@ -195,6 +195,12 @@ item.potion_medium,중간 물약,Medium potion
 item.potion_large,큰 물약,Large potion
 item.poison_gel,독젤,Poison gel
 item.slime_crown,슬라임 왕관,Slime crown
+item.copper,구리,Copper
+item.diamond,다이아몬드,Diamond
+item.wood_pickaxe,나무 곡괭이,Wooden pickaxe
+item.stone_pickaxe,돌 곡괭이,Stone pickaxe
+item.iron_pickaxe,철 곡괭이,Iron pickaxe
+item.diamond_pickaxe,다이아몬드 곡괭이,Diamond pickaxe
 item.berry_red,빨간 열매,Red berries
 item.berry_blue,파란 열매,Blue berries
 play.bushOf,{item} 덤불,Bush ({item})
@@ -239,6 +245,12 @@ desc.potion_medium,체력 60 회복. 병이 커진 만큼 용기도 조금 커�
 desc.potion_large,체력 150 회복. 다 마시면 배가 출렁인다. 슬라임처럼.,Restores 150 HP. Your belly sloshes afterwards. Like a slime.
 desc.poison_gel,독슬라임이 남긴 보라색 젤. 만지면 손이 저릿하다. 그런데 왜 만졌어요?,Purple gel from a poison slime. Tingles when touched. Why did you touch it?
 desc.slime_crown,슬라임 왕이 쓰던 왕관. 진짜 금이지만 아직도 조금 끈적하다.,"The crown of the King Slime. Real gold, and still a little sticky."
+desc.copper,동전 색깔의 금속. 동전이 될 생각은 전혀 없다.,The color of coins. Has no plans to become one.
+desc.diamond,반짝임의 끝판왕. 바위 속에서 수백 년 동안 이 순간만 기다렸다.,The final boss of sparkle. Waited centuries inside a rock for this exact moment.
+desc.wood_pickaxe,나무로 돌을 캐겠다는 용기. 생각보다 잘 된다.,The courage to mine rock with wood. Works better than expected.
+desc.stone_pickaxe,돌로 돌을 캔다. 돌끼리는 서로 봐주지 않는다.,Rock against rock. Rocks show each other no mercy.
+desc.iron_pickaxe,어른의 곡괭이. 휘두르기도 전에 바위가 먼저 겁을 먹는다.,A grown-up pickaxe. The rocks flinch before you even swing.
+desc.diamond_pickaxe,다이아몬드로 다이아몬드를 캔다. 사치인지 효율인지는 각자 판단.,Mining diamonds with diamonds. Luxury or efficiency? You decide.
 build.dirt_path,흙길,Dirt path
 build.stone_path,돌길,Stone path
 build.wood_floor,나무 바닥,Wooden floor
@@ -253,6 +265,7 @@ build.table,탁자,Table
 build.chair,의자,Chair
 build.bed,침대,Bed
 build.cook_pot,솥·모닥불,Pot and campfire
+build.anvil,모루,Anvil
 creature.sheep,양,Sheep
 creature.chicken,닭,Chicken
 creature.slime,슬라임,Slime
@@ -343,9 +356,9 @@ play.eat,먹기,Eat
 play.ate,먹었어요: {item},You ate: {item}
 play.noBuff,먹어도 아무 효과가 없어요.,Eating it does nothing.
 play.minutes,{item}분,{item} min
-play.keepTools,모두 팔기에서도 도구(기본 칼)는 팔지 않고 창고에 남겨요.,Selling everything keeps your tools (the basic sword) in storage.
+play.keepTools,"모두 팔기에서도 도구(칼, 곡괭이)는 팔지 않고 창고에 남겨요.","Selling everything keeps your tools (sword, pickaxes) in storage."
 play.owned,가지고 있음,Owned
-play.shopNote,"상점에서는 원재료만 팔아요. 칼과 물약은 동굴 안 상인에게서, 요리 재료는 직접 기르고 잡아서 모아요.","The shop sells only raw materials. Swords and potions come from the cave merchants, and cooking ingredients you grow and catch yourself."
+play.shopNote,"상점에서는 원재료만 팔아요. 칼과 물약은 동굴, 곡괭이는 광산의 상인에게서 사고, 요리 재료는 직접 기르고 잡아서 모아요.","The shop sells only raw materials. Swords and potions come from the cave merchants, pickaxes from the mine, and cooking ingredients you grow and catch yourself."
 play.removeNote,완성된 것을 허물면 재료를 돌려받지 못해요. 짓기 전 청사진을 취소하면 돌려받아요.,Removing something finished gives nothing back. Cancelling a blueprint before it is built returns the materials.
 codex.title,도감,Codex
 codex.items,원재료·아이템,Materials and items
@@ -365,3 +378,21 @@ codex.zone,사는 곳,Lives in
 codex.drops,얻는 것,Drops
 codex.stats,능력치,Stats
 codex.locked,아직 발견하지 못했어요.,Not discovered yet.
+mine.title,광산,Mine
+mine.closed,광산 문이 아직 닫혀 있어요. 조금 뒤에 다시 와 주세요.,The mine is still closed. Come back a little later.
+mine.merchant,곡괭이 상인,Pickaxe merchant
+dungeon.ride,타기,Ride
+mine.keep,계속 캐기,Keep mining
+mine.holding,지금 곡괭이: {item},Pickaxe in use: {item}
+mine.none,곡괭이 없음,No pickaxe
+mine.chance,광석 확률 {item},Ore chance {item}
+mine.noPickaxe,곡괭이가 있어야 캘 수 있어요. 곡괭이 상인에게서 나무 곡괭이를 사 주세요.,You need a pickaxe to mine. Buy a wooden pickaxe from the pickaxe merchant.
+mine.pickaxes,곡괭이 종류,Pickaxes
+mine.craftHint,모루에서 만들어요,Made at an anvil
+mine.note,좋은 곡괭이일수록 돌 대신 광석이 자주 나와요. 창고에 있는 가장 좋은 곡괭이를 알아서 써요.,Better pickaxes find ore instead of stone more often. Your best pickaxe in storage is used automatically.
+craft.open,제작하기,Craft
+craft.make,만들기,Make
+craft.done,만들었어요: {item},Crafted: {item}
+craft.notMine,내 땅의 모루만 쓸 수 있어요.,You can only use an anvil on your own lot.
+craft.notAnvil,여기에는 모루가 없어요.,There is no anvil here.
+craft.note,재료는 창고에서 꺼내 쓰고 만든 곡괭이는 창고에 들어가요.,Materials come out of your storage and the new pickaxe goes into it.

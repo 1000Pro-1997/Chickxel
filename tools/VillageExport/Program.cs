@@ -1,7 +1,7 @@
 // 칙셀 마을(village.html)용으로 village-unified.chickxel을 내보낸다: docs/assets/village/world.png(그림 모음) + world.json.
 // 지도는 앱과 똑같은 그리는 차례(바닥 → 기준선 순서로 세운 것 → 머리 위)로 그림 하나하나를 적고, 움직이는 타일은 한 바퀴를 같은 간격으로 찍어
 // 바뀌는 그림 차례로 적는다. 걸을 수 있는 곳(4px 칸), 놀 거리 자리(낚시·침대·의자·상자·꽃·문·공용 모닥불), 밭 묶음, 동물 무리 자리(zones),
-// 작물·물고기·병아리 그림도 함께 낸다. 동굴 입구(kit --cave, 물건 층 여러 칸 그림)는 아귀 칸과 들어갈 때 설 자리(cave)로 낸다.
+// 작물·물고기·병아리 그림도 함께 낸다. 동굴·광산 입구(kit --cave·--mine, 물건 층 여러 칸 그림)는 아귀 칸과 들어갈 때 설 자리(cave·mine)로 낸다.
 using System.Drawing;
 using System.Security.Cryptography;
 using System.Text.Json;
@@ -320,6 +320,7 @@ var buildArt = new Dictionary<string, object>
     ["wood_wall"] = EdgeArt("나무 벽"), ["stone_wall"] = EdgeArt("돌 벽"), ["fence"] = EdgeArt("울타리 (16픽셀 연결)"),
     ["chest"] = Single(t => t.Name == "상자"), ["table"] = Single(t => t.Name.Contains("table")), ["chair"] = Single(t => t.Name.Contains("chair")),
     ["bed"] = Single(t => t.Name.Contains("bed")), ["rug"] = new { type = "single", tile = new[] { Add(Rug()), 0, 0 } },
+    ["anvil"] = new { type = "single", tile = new[] { Add(Anvil()), 0, 0 } },
 };
 
 // 후원자 땅(kit --add-lots가 남긴 lots.json): 칸 x·y·w·h·표지판 칸
@@ -327,33 +328,29 @@ var lots = File.Exists(Path.Combine(folder, "lots.json"))
     ? JsonSerializer.Deserialize<LotSpot[]>(File.ReadAllText(Path.Combine(folder, "lots.json")), new JsonSerializerOptions(JsonSerializerDefaults.Web))!
     : [];
 
-// 공용 모닥불 자리(cooks): 시작 자리에서 가장 가까운, 길(흙·돌길)과 맞닿은 트인 풀 칸 하나(둘레 여덟 칸 중 여섯 이상이 걸을 수 있는 곳) — 서 있지 못하게 막는다
+// 들어가는 곳(물건 층 여러 칸 그림 하나, kit --cave·--mine): 아귀 칸 = 차지 칸 아래 줄 서쪽 끝(동쪽은 바위·흙 덩이), 들어갈 때 설 자리 = 아귀 바로 앞(남쪽) 칸 위쪽
+(int x, int y, int[] door) Entrance(string name)
+{
+    var found = tilemap.Floor(things).Where(kv => TileName(kv.Value) == name).ToList();
+    if (found.Count != 1) throw new InvalidDataException($"Expected one {name} on the things floor, found {found.Count}.");
+    var foot = new Rectangle(found[0].Key, ts.Footprint(found[0].Value));
+    int[] door = [foot.X * C + C / 2, foot.Bottom * C + 6];
+    if (foot.Bottom >= rows || blocked[door[0] / G, door[1] / G]) throw new InvalidDataException($"The door of {name} at {door[0]},{door[1]} is not walkable.");
+    return (foot.X, foot.Bottom - 1, door);
+}
+var (caveX, caveY, caveDoor) = Entrance("키트 cave-entrance");
+var cave = new { x = caveX, y = caveY, door = caveDoor };
+var (mineX, mineY, mineDoor) = Entrance("키트 mine-entrance");
+var mine = new { x = mineX, y = mineY, door = mineDoor };
+
+// 목장 고를 때 쓰는 것: 땅 둘레 한 칸, 칸 전체가 걸을 수 있는지
 var nearLot = new HashSet<Point>(lots.SelectMany(l => Enumerable.Range(l.Y - 1, l.H + 2).SelectMany(y => Enumerable.Range(l.X - 1, l.W + 2).Select(x => new Point(x, y)))));
 bool CellOpen(int x, int y) => x >= 0 && y >= 0 && x < cols && y < rows && Enumerable.Range(0, C / G).All(j => Enumerable.Range(0, C / G).All(i => !blocked[x * C / G + i, y * C / G + j]));
-bool PathSet(string set) => set is "흙" or "돌길";
-var spawnCell = new Point(spawn.X / C, spawn.Y / C);
-var cook = Enumerable.Range(0, rows).SelectMany(y => Enumerable.Range(0, cols).Select(x => new Point(x, y)))
-    .Where(p => SetName(p.X, p.Y) == "풀" && !upper[p.X, p.Y] && !nearLot.Contains(p) && CellOpen(p.X, p.Y)
-        && dirs.Any(d => PathSet(SetName(p.X + d[0], p.Y + d[1])) && !upper[Math.Clamp(p.X + d[0], 0, cols - 1), Math.Clamp(p.Y + d[1], 0, rows - 1)])
-        && Enumerable.Range(-1, 3).Sum(j => Enumerable.Range(-1, 3).Count(i => (i != 0 || j != 0) && CellOpen(p.X + i, p.Y + j))) >= 6)
-    .OrderBy(p => (p.X - spawnCell.X) * (p.X - spawnCell.X) + (p.Y - spawnCell.Y) * (p.Y - spawnCell.Y)).ThenBy(p => p.Y).ThenBy(p => p.X)
-    .Cast<Point?>().FirstOrDefault() ?? throw new InvalidDataException("No open grass beside a path for the public cook spot.");
-BlockCell(cook, 1);
-int[][] cooks = [[cook.X, cook.Y]];
 
-// 동굴 입구(물건 층 여러 칸 그림 하나, kit --cave): 아귀 칸 = 차지 칸 아래 줄 서쪽 끝(동쪽은 바위 덩이), 들어갈 때 설 자리 = 아귀 바로 앞(남쪽) 칸 위쪽
-var caveTiles = tilemap.Floor(things).Where(kv => Named(kv.Value, "cave", "동굴")).ToList();
-if (caveTiles.Count != 1) throw new InvalidDataException($"Expected one cave entrance on the things floor, found {caveTiles.Count}.");
-var caveFoot = new Rectangle(caveTiles[0].Key, ts.Footprint(caveTiles[0].Value));
-var caveCell = new Point(caveFoot.X, caveFoot.Bottom - 1);
-int[] caveDoor = [caveCell.X * C + C / 2, caveFoot.Bottom * C + 6];
-if (caveFoot.Bottom >= rows || blocked[caveDoor[0] / G, caveDoor[1] / G]) throw new InvalidDataException($"The cave door {caveDoor[0]},{caveDoor[1]} is not walkable.");
-var cave = new { x = caveCell.X, y = caveCell.Y, door = caveDoor };
-
-// 서버용 칸 지도(Chickxel-server/src/village/map.json): g 풀 · d 길·흙(짓기 가능) · w 물 · b 다리 · h 언덕 위 · x 막힘(벽·물건·울타리·밭·절벽·계단·나무 줄기·모닥불)
+// 서버용 칸 지도(Chickxel-server/src/village/map.json): g 풀 · d 길·흙(짓기 가능) · w 물 · b 다리 · h 언덕 위 · x 막힘(벽·물건·울타리·밭·절벽·계단·나무 줄기)
 var solid = new HashSet<Point>(tilemap.Floor(walls).Keys.Concat(tilemap.Floor(fences).Keys).Concat(plotCells).Concat(stairs)
     .Concat(tilemap.Floor(things).SelectMany(kv => Enumerable.Range(0, ts.Footprint(kv.Value).Height).SelectMany(j => Enumerable.Range(0, ts.Footprint(kv.Value).Width).Select(i => new Point(kv.Key.X + i, kv.Key.Y + j)))))
-    .Concat(tilemap.Floor(decor).Where(kv => TileName(kv.Value).Contains("table")).Select(kv => kv.Key)).Concat(trees.Select(t => new Point(t[3], t[4]))).Append(cook));
+    .Concat(tilemap.Floor(decor).Where(kv => TileName(kv.Value).Contains("table")).Select(kv => kv.Key)).Concat(trees.Select(t => new Point(t[3], t[4]))));
 string pathSets = string.Join("|", new[] { "흙", "돌길", "나무 바닥" });
 var cellChars = new char[cols * rows];
 for (int y = 0; y < rows; y++)
@@ -378,7 +375,7 @@ var serverMap = new
     bushes = bushes.Select((b, i) => new { id = i, x = b[1], y = b[2], berry = b[4] == 1 ? "berry_blue" : "berry_red" }),
     plots = publicPlots,
     fish = fish.Select(f => new[] { f[0] / C, f[1] / C }),
-    zones, cooks, cave = new[] { cave.x, cave.y },
+    zones, cave = new[] { cave.x, cave.y }, mine = new[] { mine.x, mine.y },
 };
 string serverDir = Path.GetFullPath(Path.Combine(folder, "..", "Chickxel-server", "src", "village"));
 bool server = Directory.Exists(Path.GetDirectoryName(serverDir));
@@ -397,7 +394,7 @@ var world = new
     size = new[] { sheet.Width, sheet.Height }, sprites = rects, anims,
     ground = groundDraws, sorted = sortedDraws, overhead = overheadDraws, walk,
     spawn = new[] { spawn.X, spawn.Y }, door, fish, chairs, beds, chests, flowers, plots,
-    trees, bushes, lots, zones, cooks, cave, builds = buildArt,
+    trees, bushes, lots, zones, cave, mine, builds = buildArt,
     art = new { chicks, can, crops = cropArt, stages, fish = fishArt, trees = treeArt, stump, sapling },
 };
 var json = new JsonSerializerOptions(JsonSerializerDefaults.Web);
@@ -407,7 +404,8 @@ foreach (var old in new[] { "tiles.png", "tilemap.json", "objects.png", "scene.j
 Console.WriteLine($"{map.Width}×{map.Height}: {groundDraws.Count} ground, {sortedDraws.Count} sorted, {overheadDraws.Count} overhead draws, " +
     $"{atlas.Count} sprites ({sheet.Width}×{sheet.Height}), {anims.Count} animations ({samples}×{step} ms), {plots.Count} plots, " +
     $"{fish.Count} fishing spots, {chairs.Count} chairs, {beds.Count} beds, {chests.Count} chests, {flowers.Count} flowers, {trees.Count} trees, {bushes.Count} bushes, {lots.Length} lots.");
-Console.WriteLine($"zones: meadow {string.Join(" ", zones.meadow.Select(r => $"[{string.Join(",", r)}]"))}; cook {cook.X},{cook.Y}; cave {cave.x},{cave.y} door {caveDoor[0]},{caveDoor[1]}.");
+Console.WriteLine($"zones: meadow {string.Join(" ", zones.meadow.Select(r => $"[{string.Join(",", r)}]"))}; " +
+    $"cave {cave.x},{cave.y} door {caveDoor[0]},{caveDoor[1]}; mine {mine.x},{mine.y} door {mineDoor[0]},{mineDoor[1]}.");
 
 SpriteProject LoadObject(string name) => ProjectIO.Load(Path.Combine(folder, "objects", name + ".chickxel"));
 
@@ -501,6 +499,46 @@ static PixelImage Rug()
             int d = Math.Abs(x - 7) + Math.Abs(y - 7);
             img[x, y] = edge ? dark : inner && x >= 3 && x <= 12 && y >= 3 && y <= 12 ? gold : d == 3 ? cream : d < 3 ? gold : red;
         }
+    return img;
+}
+
+// 모루(16×16): 나무 그루터기(윗면 나이테·앞면 껍질) 위에 짙은 쇠 모루(왼쪽으로 뾰족한 뿔, 잘록한 허리, 넓은 받침, 윗면 밝은 줄), 바깥 1px 짙은 외곽선
+static PixelImage Anvil()
+{
+    var img = new PixelImage(16, 16);
+    Color32 line = Hex(0x23262e), wood = Hex(0x2e1d0e), top = Hex(0xc8955c), ring = Hex(0xa8703f), bark = Hex(0x7a5230), barkDark = Hex(0x5a3a20);
+    Color32 lit = Hex(0xb8c2d2), face = Hex(0x8690a2), iron = Hex(0x5a6272), shade = Hex(0x3c4250);
+    void Fill(int x0, int y0, int w, int h, Color32 c) { for (int y = y0; y < y0 + h; y++) for (int x = x0; x < x0 + w; x++) img[x, y] = c; }
+    // 그루터기: 윗면(y 10…11) + 앞면 껍질(y 12…14), 오른쪽 어둡게
+    Fill(4, 10, 8, 2, top);
+    img[6, 10] = ring; img[9, 11] = ring;
+    Fill(4, 12, 8, 3, bark);
+    Fill(10, 12, 2, 3, barkDark);
+    img[6, 13] = barkDark; img[8, 12] = barkDark;
+    // 모루: 받침(y 9), 허리(y 7…8), 몸통(y 5…6) + 뿔(왼쪽), 윗면(y 4) 밝은 줄
+    Fill(5, 9, 6, 1, shade);
+    Fill(6, 7, 4, 2, iron);
+    img[9, 7] = shade; img[9, 8] = shade;
+    Fill(4, 4, 9, 3, face);
+    Fill(4, 4, 9, 1, lit);
+    Fill(4, 6, 9, 1, iron);
+    Fill(12, 5, 1, 2, shade);
+    img[3, 5] = face; img[2, 5] = iron; img[3, 4] = lit;
+    // 외곽선: 불투명 칸 4방향 바깥 빈 칸(쇠는 짙은 쇠색, 나무는 짙은 나무색)
+    var edge = new List<(int X, int Y, Color32 C)>();
+    for (int y = 0; y < 16; y++)
+        for (int x = 0; x < 16; x++)
+        {
+            if (img[x, y].A != 0) continue;
+            foreach (var (dx, dy) in new[] { (1, 0), (-1, 0), (0, 1), (0, -1) })
+            {
+                int nx = x + dx, ny = y + dy;
+                if (nx < 0 || ny < 0 || nx > 15 || ny > 15 || img[nx, ny].A == 0) continue;
+                edge.Add((x, y, ny >= 10 ? wood : line));
+                break;
+            }
+        }
+    foreach (var (x, y, c) in edge) img[x, y] = c;
     return img;
 }
 
