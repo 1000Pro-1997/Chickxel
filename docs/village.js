@@ -360,9 +360,10 @@
 
   // ---------------------------------------------------------------- 양·닭·슬라임(서버는 잡힌 것만 안다)
   // 자리는 id와 서버 시각만으로 정해진다(주민 일정 residentAt처럼) — 새로고침해도, 다른 사람 화면에서도 같은 자리.
-  // 양·닭은 몇 마리씩 무리 지어 목장(zones.meadow)을 걷다 멈춰 풀을 뜯고(무리 가운데는 2분마다 옮김), 슬라임은 북쪽 들판(zones.wild)을 통통 튄다
-  var BEAST = { sheep: { slot: 12000, flock: 3, rad: 22, walk: 0.45, speed: 14 }, chicken: { slot: 8000, flock: 4, rad: 18, walk: 0.35, speed: 20 }, slime: { slot: 7000, rad: 40 } };
-  var HERD_MS = 120000, SLIME_HOME_MS = 180000, HOP_MS = 560;
+  // 양·닭은 몇 마리씩 무리 지어 제 목장 한 곳(zones.meadow의 네모 하나)을 아주 천천히 걷다 멈춰 풀을 뜯고(무리 가운데는 5분마다 그 목장 안에서 옮김),
+  // 슬라임은 북쪽 들판(zones.wild)의 제 동네에서 느릿느릿 튄다. 모두 길 찾기로 걸을 수 있는 땅만 지난다(물·나무 위로 가지 않음)
+  var BEAST = { sheep: { slot: 30000, flock: 3, rad: 22, walk: 0.5, speed: 5 }, chicken: { slot: 24000, flock: 4, rad: 18, walk: 0.4, speed: 6 }, slime: { slot: 20000, rad: 36, speed: 5 } };
+  var HERD_MS = 300000, HOP_MS = 900;
   var beasts = [], beastSig = '', herdCache = new Map(), poofs = [];
   function zoneRects(name) { return world.zones && world.zones[name] || []; }
   function inZone(rects, x, y) { return rects.some(function (r) { return x >= r[0] * T && y >= r[1] * T && x < (r[0] + r[2]) * T && y < (r[1] + r[3]) * T; }); }
@@ -399,9 +400,12 @@
     (list || []).forEach(function (c) {
       var o = BEAST[c.kind], rects = zoneRects(c.zone);
       if (!o || !rects.length) return;
-      for (var n = 0; n < c.count; n++)
-        beasts.push({ id: c.kind + ':' + n, kind: c.kind, rects: rects, flock: o.flock ? Math.floor(n / o.flock) : n, seed: nameSeed(c.kind + ':' + n),
-          k: null, from: null, to: null, x: 0, y: 0, face: -1, moving: false, lift: 0, squash: 0, hidden: true });
+      for (var n = 0; n < c.count; n++) {
+        // 무리는 목장 네모 하나에만 산다(네모 사이를 가로지르지 않게)
+        var flock = o.flock ? Math.floor(n / o.flock) : n, own = o.flock ? [rects[flock % rects.length]] : rects;
+        beasts.push({ id: c.kind + ':' + n, kind: c.kind, rects: own, flock: flock, seed: nameSeed(c.kind + ':' + n),
+          k: null, from: null, to: null, path: null, x: 0, y: 0, face: -1, moving: false, lift: 0, squash: 0, hidden: true });
+      }
     });
   }
   // 무리 가운데(h번째 2분): 무리마다 구역 어디든
@@ -413,33 +417,53 @@
     }
     return herdCache.get(k);
   }
-  // k번째 칸의 목적지: 양·닭은 제 무리 가운데 둘레, 슬라임은 3분마다 바뀌는 제 동네 둘레
+  // k번째 칸의 목적지: 양·닭은 제 무리 가운데 둘레, 슬라임은 제 동네(늘 같음) 둘레
   function beastPoint(b, k) {
     var o = BEAST[b.kind], home = b.kind === 'slime'
-      ? zonePoint(seeded(b.seed ^ Math.imul(Math.floor(k * o.slot / SLIME_HOME_MS) + 1, 0x9E3779B1)), b.rects, 0, 0, 0)
+      ? (b.home || (b.home = zonePoint(seeded(b.seed ^ 0x9E3779B1), b.rects, 0, 0, 0)))
       : herdCenter(b, Math.floor(k * o.slot / HERD_MS));
     return home && (zonePoint(seeded(b.seed ^ Math.imul(k, 0x85EBCA6B)), b.rects, home.x, home.y, o.rad) || home);
   }
-  // 서버 시각 st의 자리·모습: 칸 앞쪽에 걷고(슬라임은 몇 번 뛰어) 나머지는 그 자리에서 쉰다
+  // from → to 길(걸을 수 있는 칸만): 점들과 누적 거리
+  function beastPath(from, to) {
+    var mid = findPath(from.x, from.y, to.x, to.y);
+    // 길이 없고 곧게도 못 가면(물 건너편 등) 제자리
+    if (!mid && !lineOpen(from.x, from.y, to.x, to.y)) to = from;
+    var pts = [{ x: from.x, y: from.y }].concat(mid || [], [{ x: to.x, y: to.y }]), cum = [0];
+    for (var i = 1; i < pts.length; i++) cum.push(cum[i - 1] + dist(pts[i - 1].x, pts[i - 1].y, pts[i].x, pts[i].y));
+    return { pts: pts, cum: cum, len: cum[cum.length - 1], to: to };
+  }
+  function alongPath(pa, d) {
+    var j = 1;
+    while (j < pa.cum.length - 1 && pa.cum[j] < d) j++;
+    var a = pa.pts[j - 1], c = pa.pts[j], seg = pa.cum[j] - pa.cum[j - 1], f = seg > 0 ? Math.max(0, Math.min(1, (d - pa.cum[j - 1]) / seg)) : 1;
+    return { x: a.x + (c.x - a.x) * f, y: a.y + (c.y - a.y) * f, dx: c.x - a.x };
+  }
+  // 서버 시각 st의 자리·모습: 칸 앞쪽에 아주 천천히 걷고(슬라임은 몇 번 뛰어) 나머지는 그 자리에서 쉰다
   function beastAt(b, st) {
     var o = BEAST[b.kind], k = Math.floor(st / o.slot);
-    if (b.k !== k) { b.from = b.k === k - 1 ? b.to : beastPoint(b, k - 1); b.to = beastPoint(b, k); b.k = k; }
-    b.hidden = !b.from || !b.to || (S.creatures[b.id] || 0) > st;
-    if (b.hidden) return;
-    var ms = st - k * o.slot, dx = b.to.x - b.from.x, dy = b.to.y - b.from.y, d = Math.hypot(dx, dy), p;
-    if (dx) b.face = dx < 0 ? -1 : 1;
-    b.lift = 0; b.squash = 0; b.moving = false;
-    if (b.kind === 'slime') {
-      var hops = Math.max(1, Math.min(Math.floor(o.slot * 0.7 / HOP_MS), Math.ceil(d / 10))), i = Math.floor(ms / HOP_MS), q = ms % HOP_MS / HOP_MS;
-      if (i >= hops || d < 1) { b.x = b.to.x; b.y = b.to.y; b.squash = (ms + b.seed % 1400) % 1400 < 180 ? 1 : 0; return; }
-      var s = Math.max(0, Math.min(1, (q - 0.2) / 0.6));
-      p = (i + s) / hops; b.lift = Math.sin(s * Math.PI) * 5; b.squash = s <= 0 || s >= 1 ? 1 : -1; b.moving = true;
-    } else {
-      var walkMs = Math.min(o.slot * 0.95, Math.max(o.slot * (o.walk + hash(b.seed & 0xffff, k) * 0.2), d / o.speed * 1000));
-      p = Math.min(1, ms / walkMs);
-      b.moving = p < 1 && d > 1;
+    if (b.k !== k) {
+      b.from = beastPoint(b, k - 1); b.to = beastPoint(b, k); b.k = k;
+      b.path = b.from && b.to ? beastPath(b.from, b.to) : null;
     }
-    b.x = b.from.x + dx * p; b.y = b.from.y + dy * p;
+    b.hidden = !b.path || (S.creatures[b.id] || 0) > st;
+    if (b.hidden) return;
+    var ms = st - k * o.slot, len = b.path.len, p;
+    b.lift = 0; b.squash = 0; b.moving = false;
+    // 걷는 시간: 정한 속도로 걸리는 만큼(칸의 95%까지)
+    var walkMs = Math.min(o.slot * 0.95, Math.max(o.slot * ((o.walk || 0.3) + hash(b.seed & 0xffff, k) * 0.1), len / o.speed * 1000));
+    if (b.kind === 'slime') {
+      var hops = Math.max(1, Math.min(Math.floor(walkMs / HOP_MS), Math.ceil(len / 6))), i = Math.floor(ms / HOP_MS), q = ms % HOP_MS / HOP_MS;
+      if (i >= hops || len < 1) { b.x = b.path.to.x; b.y = b.path.to.y; b.squash = (ms + b.seed % 1400) % 1400 < 180 ? 1 : 0; return; }
+      var s = Math.max(0, Math.min(1, (q - 0.2) / 0.6));
+      p = (i + s) / hops; b.lift = Math.sin(s * Math.PI) * 4; b.squash = s <= 0 || s >= 1 ? 1 : -1; b.moving = true;
+    } else {
+      p = Math.min(1, ms / walkMs);
+      b.moving = p < 1 && len > 1;
+    }
+    var at = alongPath(b.path, p * len);
+    b.x = at.x; b.y = at.y;
+    if (at.dx) b.face = at.dx < 0 ? -1 : 1;
   }
   // 그림: 왼쪽을 보는 모습으로 짜고 오른쪽을 보면 뒤집는다. (x, y) = 발 밑 가운데
   function pixels(ctx, ox, oy, w, face) {
