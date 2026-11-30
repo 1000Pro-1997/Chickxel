@@ -1058,8 +1058,8 @@
     // 칼 없이 사냥: 앞으로 콕 쪼기
     var a0 = c.act;
     if (a0 && a0.kind === 'attack' && !a0.opts.sword) x += Math.round(Math.sin(Math.min(1, (t - a0.start) / (a0.end - a0.start)) * Math.PI) * 3) * (c.face === WEST ? -1 : 1);
-    // 게스트의 내 병아리: 유령처럼 반투명·푸르스름하게 둥둥 떠다닌다(다리 안 움직임, 그림자 옅게)
-    var ghost = c.me && S.me && S.me.actor === 'g';
+    // 마을 주민(후원자)이 아닌 사람(게스트·로그인만 한 사람)의 내 병아리: 유령처럼 반투명·푸르스름하게 둥둥 떠다닌다(다리 안 움직임, 그림자 옅게)
+    var ghost = c.me && S.me && !S.me.supporter;
     var float = ghost ? 3 + Math.sin(t / 450) * 1.5 : 0;
     if (!c.seat) {
       ctx.fillStyle = ghost ? 'rgba(12,28,8,0.18)' : 'rgba(12,28,8,0.4)';
