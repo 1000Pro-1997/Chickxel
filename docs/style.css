@@ -122,6 +122,62 @@ pre code { background: none; border: 0; padding: 0; }
 .play-joystick span { position: absolute; left: 30px; top: 30px; width: 32px; height: 32px; border-radius: 50%; background: rgba(255, 204, 51, .9); }
 .play-toast { position: fixed; left: 50%; bottom: 80px; z-index: 5; margin: 0; padding: 8px 16px; transform: translateX(-50%); border: 1px solid var(--line); border-radius: 999px; background: rgba(21, 22, 27, .92); color: #fff; font-size: 14px; font-weight: 700; white-space: nowrap; }
 .play-info[hidden], .play-panel[hidden], .play-build-bar[hidden], .play-joystick[hidden], .play-toast[hidden] { display: none; }
+/* 내 병아리 창 머리의 도감 단추, 누를 수 있는 창고 칸, 고른 칸 설명, 먹은 효과 칩, 솥에 넣을 재료 고르기 */
+.play-panel-btns { display: flex; gap: 6px; }
+.play-panel .play-panel-codex { display: inline-flex; align-items: center; gap: 6px; }
+.play-panel-codex canvas { width: 18px; height: 18px; image-rendering: pixelated; }
+.play-panel .play-slot { padding: 0; border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 255, 255, .05); color: inherit; }
+.play-panel .play-slot[aria-pressed="true"] { border: 2px solid #ffcc33; background: rgba(255, 204, 51, .12); }
+.play-panel .play-slot:disabled { border-color: var(--line); background: rgba(255, 255, 255, .03); opacity: .45; }
+.play-panel .play-slot.empty:disabled { border-style: dashed; opacity: 1; }
+.play-slot-info { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: -2px 0 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 255, 255, .04); }
+.play-slot-info strong { color: #fff; }
+.play-slot-info button { margin-left: auto; }
+.play-slot-info .play-note { flex: 1 1 100%; margin: 0; }
+.play-buffs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.play-buff { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px 2px 4px; border: 1px solid #ffcc33; border-radius: 999px; background: rgba(255, 204, 51, .12); color: #ffe58a; font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.play-buff canvas { width: 20px; height: 20px; image-rendering: pixelated; }
+.play-cook-head { margin: 0 0 4px; font-weight: 800; color: #fff; }
+.play-cook-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 6px; padding: 8px; border: 1px solid rgba(255, 150, 60, .45); border-radius: 14px; background: rgba(255, 150, 60, .08); }
+.play-slots.play-food { grid-template-columns: repeat(6, 1fr); }
+.play-food canvas, .play-cook-slots canvas { width: 44px; height: 44px; image-rendering: pixelated; }
+/* 도감: village.js가 그린 픽셀 책 — 가죽 표지·종이 쪽은 9조각 border-image(3배로 키움), 갈래는 위에 꽂힌 책갈피 끈 */
+.village-codex { width: min(900px, calc(100vw - 16px)); max-width: none; max-height: calc(100dvh - 16px); padding: 34px 4px 4px; border: 0; background: none; color: #3b2a14; overflow: auto; }
+.village-codex::backdrop { background: rgba(8, 10, 14, .72); }
+.codex-book { position: relative; padding: 8px; border: 24px solid transparent; border-image: var(--codex-cover) 8 fill / 24px stretch; image-rendering: pixelated; }
+.codex-tabs { position: absolute; left: 8px; top: -58px; display: flex; align-items: flex-start; gap: 6px; }
+.codex-tabs button { padding: 7px 12px 15px; border: 0; background: var(--ribbon); color: #fff; font: inherit; font-size: 13px; font-weight: 800; text-shadow: 0 2px 0 rgba(0, 0, 0, .35); cursor: pointer;
+  box-shadow: inset 3px 0 0 rgba(0, 0, 0, .28), inset -3px 0 0 rgba(0, 0, 0, .28), inset 0 3px 0 rgba(255, 255, 255, .28);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, calc(50% + 6px) 100%, calc(50% + 6px) calc(100% - 3px), calc(50% + 3px) calc(100% - 3px), calc(50% + 3px) calc(100% - 6px), calc(50% - 3px) calc(100% - 6px), calc(50% - 3px) calc(100% - 3px), calc(50% - 6px) calc(100% - 3px), calc(50% - 6px) 100%, 0 100%); }
+.codex-tabs button[aria-pressed="false"] { filter: brightness(.8); }
+.codex-tabs button[aria-pressed="true"] { padding-bottom: 33px; }
+.codex-tabs button:focus-visible, .codex-close:focus-visible, .codex-grid button:focus-visible { outline: 3px solid #ffcc33; outline-offset: 2px; }
+.codex-close { position: absolute; right: 0; top: -56px; padding: 5px 12px; border: 0; background: #f6ead0; color: #3b2a14; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: inset 0 0 0 3px #2a170b, inset 0 -6px 0 #e6d2a4; }
+.codex-spread { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; min-height: 420px;
+  background: linear-gradient(90deg, transparent calc(50% - 3px), #4a2a14 calc(50% - 3px), #4a2a14 calc(50% + 3px), transparent calc(50% + 3px)); }
+.codex-page { min-width: 0; padding: 8px 10px 12px; border: 12px solid transparent; border-image: var(--codex-paper) 4 fill / 12px stretch; }
+.codex-page h2 { margin: 0 0 2px; color: #5a2e12; font-size: 22px; letter-spacing: .04em; }
+.codex-progress { margin: 0 0 10px; color: #8a6a3c; font-size: 12.5px; font-weight: 700; }
+.codex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 6px; max-height: 380px; overflow-y: auto; padding: 2px; }
+.codex-grid button { display: grid; place-items: center; aspect-ratio: 1; padding: 0; border: 0; background: #ead8b0; box-shadow: inset 0 0 0 2px #c4a46c; cursor: pointer; }
+.codex-grid button:hover { background: #f2e4c2; }
+.codex-grid button[aria-pressed="true"] { background: #fff2c4; box-shadow: inset 0 0 0 3px #e0a020; }
+.codex-grid canvas { width: 40px; height: 40px; image-rendering: pixelated; }
+.codex-detail > canvas { display: block; width: 100px; height: 100px; margin: 6px auto 8px; image-rendering: pixelated; }
+.codex-detail h3 { margin: 0 0 8px; color: #3b2a14; font-size: 20px; text-align: center; }
+.codex-detail p { margin: 6px 0; color: #5a4024; font-size: 13.5px; line-height: 1.55; }
+.codex-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-bottom: 8px; }
+.codex-tags span { padding: 1px 7px; background: #5a2e12; color: #f6ead0; font-size: 11.5px; font-weight: 700; }
+.codex-box { margin: 8px 0; padding: 7px 10px; background: #efdfba; box-shadow: inset 0 0 0 2px #d2b47c; }
+.codex-box strong { display: block; color: #8a5a20; font-size: 12px; }
+.codex-box p { margin: 2px 0 0; }
+.codex-locked { color: #8a6a3c; font-style: italic; }
+@media (max-width: 640px) {
+  .codex-spread { grid-template-columns: 1fr; min-height: 0; background: none; }
+  .codex-grid { max-height: 210px; }
+  .codex-tabs button { padding: 6px 8px 13px; font-size: 12px; }
+  .codex-tabs button[aria-pressed="true"] { padding-bottom: 22px; }
+}
 /* 조작법: PC(마우스)와 터치 화면에 맞는 목록만 보인다. 키는 초록 단축키 칩 */
 .village-keys { margin: 0 0 12px; padding: 0; list-style: none; color: var(--ink); font-size: 13px; line-height: 1.9; }
 .village-keys kbd { font-family: inherit; font-size: 12px; background: rgba(74, 222, 128, .14); border-color: rgba(74, 222, 128, .55); color: #86efac; font-weight: 700; }

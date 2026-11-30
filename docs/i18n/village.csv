@@ -90,7 +90,7 @@ play.removeLeft,{item} 뒤 다 허물어짐,Removed in {item}
 play.queued,차례 기다리는 중({item} 뒤 시작),Waiting its turn (starts in {item})
 play.cancel,취소,Cancel
 play.placed,청사진을 놓았어요. 하나씩 1시간에 걸쳐 지어요.,Blueprint placed. Each one takes an hour to build.
-play.removing,허물 곳으로 표시했어요. 1시간에 걸쳐 허물어요.,Marked for removal. It takes an hour.
+play.removing,허물 곳으로 표시했어요. 1시간에 걸쳐 허물고 재료는 돌려받지 못해요.,Marked for removal. It takes an hour and gives nothing back.
 play.leaveNote,마을 주민이 아니면 마을을 떠날 때 짓던 청사진이 사라지고 재료는 돌려받아요.,"If you are not a resident, your blueprints vanish when you leave and the materials come back."
 play.me,나,Me
 play.fish,낚시하기,Fish
@@ -170,10 +170,24 @@ item.butterfly_pink,분홍나비,Pink butterfly
 item.butterfly_white,흰나비,White butterfly
 item.butterfly_blue,파랑나비,Blue butterfly
 item.butterfly_orange,주황나비,Orange butterfly
-item.stone_wall,석제 벽,Stone wall
-item.gold_floor,금바닥,Gold floor
-item.rug,양탄자,Rug
-item.farm_plot,밭,Farm plot
+item.compost,거름,Compost
+item.cotton,솜,Cotton
+item.leather,가죽,Leather
+item.iron,철,Iron
+item.silver,은,Silver
+item.gold,금,Gold
+item.sword,기본 칼,Basic sword
+item.mutton,양고기,Mutton
+item.chicken_meat,닭고기,Chicken meat
+item.feather,깃털,Feather
+item.gel,젤,Gel
+item.meat_stew,고기 스튜,Meat stew
+item.grilled_fish,생선구이,Grilled fish
+item.berry_jam,열매잼,Berry jam
+item.veggie_soup,채소 수프,Vegetable soup
+item.pumpkin_pie,호박파이,Pumpkin pie
+item.seed_cookie,씨앗 쿠키,Seed cookie
+item.junk_porridge,쓰레기죽,Junk porridge
 build.dirt_path,흙길,Dirt path
 build.stone_path,돌길,Stone path
 build.wood_floor,나무 바닥,Wooden floor
@@ -187,3 +201,77 @@ build.chest,상자,Chest
 build.table,탁자,Table
 build.chair,의자,Chair
 build.bed,침대,Bed
+build.cook_pot,솥·모닥불,Pot and campfire
+creature.sheep,양,Sheep
+creature.chicken,닭,Chicken
+creature.slime,슬라임,Slime
+creatureDesc.sheep,목장에서 무리 지어 다니며 풀을 뜯어요.,Wanders the meadow in a flock and grazes.
+creatureDesc.chicken,목장을 종종걸음으로 다니며 모이를 쪼아요.,Trots around the meadow pecking at seeds.
+creatureDesc.slime,북쪽 들판을 통통 튀어 다녀요. 불을 피우는 젤이 나와요.,Bounces around the northern field. Drops the gel that keeps fires burning.
+zone.meadow,목장,Meadow
+zone.wild,북쪽 들판,Northern field
+tag.raw,원재료,Raw material
+tag.tool,도구,Tool
+tag.food,식재료,Ingredient
+tag.meal,요리,Meal
+tag.meat,고기,Meat
+tag.fish,생선,Fish
+tag.veg,채소,Vegetable
+tag.grain,곡식,Grain
+tag.fruit,과일,Fruit
+buff.hunter,사냥꾼,Hunter
+buff.angler,낚시꾼,Angler
+buff.swift,빠른 걸음,Swift
+buff.gatherer,채집꾼,Gatherer
+buff.lucky,행운,Lucky
+buff.farmer,농부,Farmer
+buffDesc.hunter,사냥하면 두 배로 얻어요.,Hunting gives twice as much.
+buffDesc.angler,금붕어가 더 잘 낚이고 가끔 한 마리 더 낚여요.,Goldfish bite more often and sometimes you catch one more.
+buffDesc.swift,걸음이 1.5배 빨라져요.,You walk 1.5 times faster.
+buffDesc.gatherer,나무를 캐거나 채집할 때 하나 더 얻어요.,Chopping and gathering give one more.
+buffDesc.lucky,무언가 얻을 때 가끔 하나 더 얻어요.,Sometimes you get one extra of whatever you gain.
+buffDesc.farmer,수확할 때 하나 더 얻어요.,Harvesting gives one more.
+play.hunt,사냥하기,Hunt
+play.needSword,칼이 있어야 잡을 수 있어요. 상점에서 기본 칼을 사 주세요.,You need a sword to catch this. Buy a basic sword in the shop.
+play.respawn,잡혔어요 — 다시 나타나기까지 {item},Caught — back in {item}
+play.dead,벌써 잡혔어요. 조금 뒤에 다시 나타나요.,Already caught. It will be back soon.
+play.fireLeft,불 꺼지기까지 {item},Fire goes out in {item}
+play.fireOut,불이 꺼져 있어요.,The fire is out.
+play.light,불 피우기(젤 1개),Light the fire (1 gel)
+play.lit,불을 피웠어요. 10분 동안 타요.,The fire is lit. It burns for 10 minutes.
+play.noGel,젤이 없어요. 북쪽 들판의 슬라임에게서 얻을 수 있어요.,You have no gel. Slimes in the northern field drop it.
+play.cook,요리하기,Cook
+play.cookPick,창고의 식재료 네 개를 골라 솥에 넣으세요. 넣은 칸을 누르면 다시 빼요.,Pick four ingredients from your storage. Tap a filled slot to take it out.
+play.noFood,창고에 식재료가 없어요.,You have no ingredients in storage.
+play.willMake,만들어질 요리: {item},This will make: {item}
+play.cooked,요리 완성: {item},Cooked: {item}
+play.needFire,불을 먼저 피워야 요리할 수 있어요.,Light the fire before cooking.
+play.noFire,불이 꺼졌어요. 젤로 먼저 불을 피워 주세요.,The fire is out. Light it with gel first.
+play.notFood,먹을 수 있는 재료만 솥에 넣을 수 있어요.,Only edible ingredients can go into the pot.
+play.notCook,여기서는 요리할 수 없어요.,Cooking is not possible here.
+play.eat,먹기,Eat
+play.ate,먹었어요: {item},You ate: {item}
+play.noBuff,먹어도 아무 효과가 없어요.,Eating it does nothing.
+play.minutes,{item}분,{item} min
+play.keepTools,모두 팔기에서도 도구(기본 칼)는 팔지 않고 창고에 남겨요.,Selling everything keeps your tools (the basic sword) in storage.
+play.owned,가지고 있음,Owned
+play.shopNote,상점에서는 원재료와 도구만 팔아요. 요리 재료는 직접 기르고 잡아서 모아요.,The shop sells only raw materials and tools. Grow and catch cooking ingredients yourself.
+play.removeNote,완성된 것을 허물면 재료를 돌려받지 못해요. 짓기 전 청사진을 취소하면 돌려받아요.,Removing something finished gives nothing back. Cancelling a blueprint before it is built returns the materials.
+codex.title,도감,Codex
+codex.items,원재료·아이템,Materials and items
+codex.meals,요리,Meals
+codex.creatures,몬스터·동물,Monsters and animals
+codex.unknown,???,???
+codex.progress,{item} 발견,{item} found
+codex.recipe,요리법,Recipe
+codex.hint,재료 힌트: {item},Hint: {item}
+codex.need,{item}개 이상,{item} or more
+codex.without,{item} 없이,no {item}
+codex.junk,어느 요리법에도 맞지 않으면 만들어져요.,Made when the ingredients match no recipe.
+codex.effect,먹으면,When eaten
+codex.sell,팔면 {item}코인,Sells for {item} coins
+codex.notSold,도구라서 팔지 않아요.,Tools are never sold.
+codex.zone,사는 곳,Lives in
+codex.drops,얻는 것,Drops
+codex.needs,{item}이 있어야 잡을 수 있어요.,You need a {item} to catch it.
+codex.locked,아직 발견하지 못했어요.,Not discovered yet.

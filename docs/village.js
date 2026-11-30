@@ -2,8 +2,9 @@
 // 지도: 앱의 village-unified.chickxel을 tools/VillageExport가 내보낸 world.json·world.png(앱과 같은 그리는 차례, 걸을 수 있는 곳, 놀 거리 자리, 지을 것 그림).
 // 마을 상태(나무·새싹·덤불·작물·길·건물·후원자 땅)와 내 창고·코인은 서버(/api/village/*): 처음과 10초마다 받고, 행동할 때마다 그 결과로 고친다.
 // 조작: 방향키·WASD(휴대폰은 화면을 끌면 조이스틱)로 걷고, 물건·타일을 누르면 무엇인지와 할 수 있는 일이 뜬다 — 고르면 걸어가서 한다.
-// 내 병아리를 누르면 창고(칸마다 10개, 버릴 수 없고 하루 한 번 모두 팔기), 상점, 알아서 할 일(낚시·농사·나무 캐기·채집), 짓기가 나온다.
+// 내 병아리를 누르면 창고(칸마다 10개, 버릴 수 없고 하루 한 번 모두 팔기 — 도구는 남김, 요리는 눌러서 먹기), 상점(원재료·도구), 알아서 할 일(낚시·농사·나무 캐기·채집), 짓기, 도감이 나온다.
 // 짓기: 게스트는 못 하고, 로그인하면 남의 땅이 아닌 곳에 흙길·돌길, 후원자는 고른 내 땅 안에서 무엇이든. 후원자 병아리(공개 주민)는 알아서 돌아다닌다.
+// 목장에는 양·닭 무리, 북쪽 들판에는 슬라임(칼이 있어야 잡음)이 돌아다니고, 솥·모닥불에 젤로 불을 피워 재료 넷으로 요리한다.
 (async function (script) {
   'use strict';
   var screen = document.getElementById('world');
@@ -181,7 +182,7 @@
   }
 
   // ---------------------------------------------------------------- 서버: 마을 상태 · 내 창고
-  var S = { me: null, lots: {}, builds: {}, crops: {}, trees: {}, bushes: {}, jobs: [], catalog: null, offset: 0 };
+  var S = { me: null, lots: {}, builds: {}, crops: {}, trees: {}, bushes: {}, jobs: [], catalog: null, items: {}, creatures: {}, fires: {}, offset: 0 };
   function serverNow() { return Date.now() + S.offset; }
   function key(x, y) { return x + ',' + y; }
   async function api(path, body) {
@@ -202,19 +203,27 @@
   function errorText(e) {
     var code = e && (e.code || e.error);
     if (STALE.indexOf(code) >= 0) { refresh(); return say('play.wait'); }
+    // 잡힌 동물·꺼진 불: 알림은 그대로, 마을은 새로 받아 화면을 맞춘다
+    if (code === 'dead' || code === 'no_fire') refresh();
     return say({ storage_full: 'play.full', no_coins: 'play.noCoins', no_items: 'play.noItems', guest_build: 'play.guestBuild', lot_only: 'play.lotOnly',
       not_supporter: 'play.lotOnly', not_your_lot: 'play.notYourLot', not_yours: 'play.notYourLot', no_lot: 'play.noLot', blocked: 'play.blocked',
-      occupied: 'play.blocked', not_plot: 'play.blocked', sold_today: 'play.soldToday', rate_limited: 'play.wait', offline: 'play.offline' }[code] || 'play.offline');
+      occupied: 'play.blocked', not_plot: 'play.blocked', sold_today: 'play.soldToday', rate_limited: 'play.wait', offline: 'play.offline',
+      dead: 'play.dead', no_sword: 'play.needSword', no_fire: 'play.noFire', not_food: 'play.notFood', not_cook: 'play.notCook' }[code] || 'play.offline');
   }
   function applyWorld(data) {
     S.offset = data.now - Date.now();
     S.catalog = data.catalog;
+    S.items = {}; (data.catalog.items || []).forEach(function (i) { S.items[i.id] = i; });
     S.lots = {}; data.lots.forEach(function (l) { S.lots[l.id] = l; });
     S.builds = {}; data.builds.forEach(function (b) { S.builds[b.layer + ':' + key(b.x, b.y)] = b; });
     S.crops = {}; data.crops.forEach(function (c) { S.crops[key(c.x, c.y)] = c; });
     S.trees = {}; data.trees.forEach(function (t) { S.trees[t.id] = t; });
     S.bushes = {}; data.bushes.forEach(function (b) { S.bushes[b.id] = b; });
     S.jobs = data.jobs || [];
+    // 잡혀서 아직 안 나타난 동물(id → 다시 나타나는 시각), 붙어 있는 불(칸 → 꺼지는 시각)
+    S.creatures = data.creatures || {};
+    S.fires = {}; (data.fires || []).forEach(function (f) { S.fires[key(f.x, f.y)] = f.until_ms; });
+    setupBeasts(data.catalog.creatures);
     applyMe(data.me);
     // 후원자: 자리를 비운 동안 서버가 대신 한 알아서 할 일
     var away = data.me && data.me.offline_gained || [];
@@ -291,7 +300,7 @@
       });
     });
     list.forEach(function (b) {
-      if (b.layer !== 'object') return;
+      if (b.layer !== 'object' || b.kind === 'cook_pot') return;
       var a = world.builds[b.kind];
       if (!a) return;
       var tile = a.type === 'edge' ? a.tiles[edgeMask('object', b.kind, b.x, b.y)] : a.tile;
@@ -299,6 +308,14 @@
       dynamicStanding.push({ base: b.y * T + T, draw: function (ctx) { paint(ctx, tile[0], b.x * T + tile[1], b.y * T + tile[2]); } });
       blockCell(b.x, b.y, b.kind === 'chair' ? 3 : 1);
     });
+    // 솥·모닥불(지도의 공용 자리 + 지은 cook_pot)은 코드로 그린다. 금바닥 칸은 반짝이 자리
+    cooks = (world.cooks || []).map(function (c) { return { x: c[0], y: c[1] }; })
+      .concat(list.filter(function (b) { return b.kind === 'cook_pot'; }).map(function (b) { return { x: b.x, y: b.y, built: true }; }));
+    cooks.forEach(function (s) {
+      dynamicStanding.push({ base: s.y * T + T - 1, draw: function (ctx, t) { drawCook(ctx, s.x * T + 8, s.y * T + 14, fireLeft(s) > 0, t); } });
+      blockCell(s.x, s.y, 2);
+    });
+    goldCells = list.filter(function (b) { return b.kind === 'gold_floor'; }).map(function (b) { return [b.x, b.y]; });
     // 새싹·자란 나무(서버): 줄기 자리 막기
     Object.keys(S.trees).forEach(function (id) {
       var t = S.trees[id];
@@ -339,6 +356,211 @@
     if (open) { ctx.fillRect(x - 2, y - 1, 2, 2); ctx.fillRect(x + 1, y - 1, 2, 2); } else { ctx.fillRect(x - 1, y, 1, 2); ctx.fillRect(x + 1, y, 1, 2); }
   }
 
+  // ---------------------------------------------------------------- 양·닭·슬라임(서버는 잡힌 것만 안다)
+  // 자리는 id와 서버 시각만으로 정해진다(주민 일정 residentAt처럼) — 새로고침해도, 다른 사람 화면에서도 같은 자리.
+  // 양·닭은 몇 마리씩 무리 지어 목장(zones.meadow)을 걷다 멈춰 풀을 뜯고(무리 가운데는 2분마다 옮김), 슬라임은 북쪽 들판(zones.wild)을 통통 튄다
+  var BEAST = { sheep: { slot: 12000, flock: 3, rad: 22, walk: 0.45, speed: 14 }, chicken: { slot: 8000, flock: 4, rad: 18, walk: 0.35, speed: 20 }, slime: { slot: 7000, rad: 40 } };
+  var HERD_MS = 120000, SLIME_HOME_MS = 180000, HOP_MS = 560;
+  var beasts = [], beastSig = '', herdCache = new Map(), poofs = [];
+  function zoneRects(name) { return world.zones && world.zones[name] || []; }
+  function inZone(rects, x, y) { return rects.some(function (r) { return x >= r[0] * T && y >= r[1] * T && x < (r[0] + r[2]) * T && y < (r[1] + r[3]) * T; }); }
+  // 지도에서 막힌 곳만 본다(지은 것은 안 봄 — 누구 화면에서나 같게)
+  function openGround(x, y) { var gx = Math.floor(x / G), gy = Math.floor(y / G); return gx >= 0 && gy >= 0 && gx < GW && gy < GH && !baseBlocked[gy * GW + gx]; }
+  // 구역 안의 빈 점: rad가 있으면 (x, y) 둘레, 없으면 구역 어디든(넓은 네모일수록 자주). 못 찾으면 null
+  function zonePoint(rand, rects, x, y, rad) {
+    var area = 0;
+    rects.forEach(function (r) { area += r[2] * r[3]; });
+    for (var k = 0; area && k < 40; k++) {
+      var px, py;
+      if (rad) { px = x + (rand() * 2 - 1) * rad; py = y + (rand() * 2 - 1) * rad; }
+      else {
+        var a = rand() * area, r = rects[0];
+        for (var i = 0; i < rects.length; i++) { r = rects[i]; a -= r[2] * r[3]; if (a < 0) break; }
+        px = (r[0] + 0.5 + rand() * (r[2] - 1)) * T; py = (r[1] + 0.5 + rand() * (r[3] - 1)) * T;
+      }
+      // 둘레에서 고를 때는 가운데에서 곧게 걸어갈 수 있는 점만(무리가 울타리·통나무를 뚫고 지나가지 않게)
+      if (inZone(rects, px, py) && openGround(px - 5, py) && openGround(px + 5, py) && openGround(px, py - 4) && (!rad || lineOpen(x, y, px, py)))
+        return { x: Math.round(px), y: Math.round(py) };
+    }
+    return null;
+  }
+  function lineOpen(ax, ay, bx, by) {
+    var n = Math.ceil(dist(ax, ay, bx, by) / 2);
+    for (var i = 1; i < n; i++) if (!openGround(ax + (bx - ax) * i / n, ay + (by - ay) * i / n)) return false;
+    return true;
+  }
+  // catalog.creatures(종류·구역·마릿수) → 한 마리씩. 구역이 지도에 없거나 그릴 줄 모르는 종류는 뺀다
+  function setupBeasts(list) {
+    var sig = JSON.stringify((list || []).map(function (c) { return [c.kind, c.zone, c.count]; }));
+    if (sig === beastSig) return;
+    beastSig = sig; beasts = []; herdCache.clear();
+    (list || []).forEach(function (c) {
+      var o = BEAST[c.kind], rects = zoneRects(c.zone);
+      if (!o || !rects.length) return;
+      for (var n = 0; n < c.count; n++)
+        beasts.push({ id: c.kind + ':' + n, kind: c.kind, rects: rects, flock: o.flock ? Math.floor(n / o.flock) : n, seed: nameSeed(c.kind + ':' + n),
+          k: null, from: null, to: null, x: 0, y: 0, face: -1, moving: false, lift: 0, squash: 0, hidden: true });
+    });
+  }
+  // 무리 가운데(h번째 2분): 무리마다 구역 어디든
+  function herdCenter(b, h) {
+    var k = b.kind + ':' + b.flock + ':' + h;
+    if (!herdCache.has(k)) {
+      if (herdCache.size > 200) herdCache.clear();
+      herdCache.set(k, zonePoint(seeded(nameSeed(b.kind) ^ Math.imul(b.flock + 1, 0x27D4EB2D) ^ Math.imul(h + 1, 0x165667B1)), b.rects, 0, 0, 0));
+    }
+    return herdCache.get(k);
+  }
+  // k번째 칸의 목적지: 양·닭은 제 무리 가운데 둘레, 슬라임은 3분마다 바뀌는 제 동네 둘레
+  function beastPoint(b, k) {
+    var o = BEAST[b.kind], home = b.kind === 'slime'
+      ? zonePoint(seeded(b.seed ^ Math.imul(Math.floor(k * o.slot / SLIME_HOME_MS) + 1, 0x9E3779B1)), b.rects, 0, 0, 0)
+      : herdCenter(b, Math.floor(k * o.slot / HERD_MS));
+    return home && (zonePoint(seeded(b.seed ^ Math.imul(k, 0x85EBCA6B)), b.rects, home.x, home.y, o.rad) || home);
+  }
+  // 서버 시각 st의 자리·모습: 칸 앞쪽에 걷고(슬라임은 몇 번 뛰어) 나머지는 그 자리에서 쉰다
+  function beastAt(b, st) {
+    var o = BEAST[b.kind], k = Math.floor(st / o.slot);
+    if (b.k !== k) { b.from = b.k === k - 1 ? b.to : beastPoint(b, k - 1); b.to = beastPoint(b, k); b.k = k; }
+    b.hidden = !b.from || !b.to || (S.creatures[b.id] || 0) > st;
+    if (b.hidden) return;
+    var ms = st - k * o.slot, dx = b.to.x - b.from.x, dy = b.to.y - b.from.y, d = Math.hypot(dx, dy), p;
+    if (dx) b.face = dx < 0 ? -1 : 1;
+    b.lift = 0; b.squash = 0; b.moving = false;
+    if (b.kind === 'slime') {
+      var hops = Math.max(1, Math.min(Math.floor(o.slot * 0.7 / HOP_MS), Math.ceil(d / 10))), i = Math.floor(ms / HOP_MS), q = ms % HOP_MS / HOP_MS;
+      if (i >= hops || d < 1) { b.x = b.to.x; b.y = b.to.y; b.squash = (ms + b.seed % 1400) % 1400 < 180 ? 1 : 0; return; }
+      var s = Math.max(0, Math.min(1, (q - 0.2) / 0.6));
+      p = (i + s) / hops; b.lift = Math.sin(s * Math.PI) * 5; b.squash = s <= 0 || s >= 1 ? 1 : -1; b.moving = true;
+    } else {
+      var walkMs = Math.min(o.slot * 0.95, Math.max(o.slot * (o.walk + hash(b.seed & 0xffff, k) * 0.2), d / o.speed * 1000));
+      p = Math.min(1, ms / walkMs);
+      b.moving = p < 1 && d > 1;
+    }
+    b.x = b.from.x + dx * p; b.y = b.from.y + dy * p;
+  }
+  // 그림: 왼쪽을 보는 모습으로 짜고 오른쪽을 보면 뒤집는다. (x, y) = 발 밑 가운데
+  function pixels(ctx, ox, oy, w, face) {
+    return function (color, dx, dy, pw, ph) { pw = pw || 1; ctx.fillStyle = color; ctx.fillRect(face < 0 ? ox + dx : ox + w - dx - pw, oy + dy, pw, ph || 1); };
+  }
+  // step: 걸을 때 0·1(다리 번갈아 듦), 서 있으면 -1. graze = 고개 숙여 풀 뜯기
+  function drawSheep(ctx, x, y, face, step, graze) {
+    var p = pixels(ctx, x - 7, y - 11, 14, face), wool = '#f4f0e6', shade = '#cfc7b6', dark = '#3f352f', hy = graze ? 3 : 0;
+    p(dark, 4, 9, 1, step === 0 ? 1 : 2); p(dark, 6, 9, 1, step === 1 ? 1 : 2); p(dark, 9, 9, 1, step === 0 ? 1 : 2); p(dark, 11, 9, 1, step === 1 ? 1 : 2);
+    p(wool, 4, 3, 8); p(wool, 3, 4, 10, 4); p(shade, 4, 8, 8); p(shade, 10, 6, 3, 2); p('#ffffff', 5, 4, 4); p(wool, 13, 4, 1, 2);
+    p(dark, 0, 3 + hy, 4, 3); p(dark, 1, 6 + hy, 2); p(wool, 1, 2 + hy, 3); p('#6b5d52', 3, 3 + hy); p('#ffffff', 1, 4 + hy);
+  }
+  // peck = 고개 숙여 모이 쪼기
+  function drawHen(ctx, x, y, face, step, peck) {
+    var p = pixels(ctx, x - 5, y - 10, 10, face), white = '#fbfaf4', shade = '#dcd7c8', red = '#e0453a', hx = peck ? -1 : 0, hy = peck ? 3 : 0;
+    p('#e8a33c', 4, 8, 1, step === 0 ? 1 : 2); p('#e8a33c', 6, 8, 1, step === 1 ? 1 : 2);
+    p(white, 8, 1); p(white, 7, 2, 2, 3); p(shade, 8, 4);
+    p(white, 3, 4, 6); p(white, 2, 5, 7, 2); p(shade, 3, 7, 5); p('#e9e4d6', 4, 5, 3); p('#e9e4d6', 5, 6, 2);
+    p(white, 2, 4, 2); p(white, 1 + hx, 1 + hy, 3, 3); p(red, 1 + hx, hy, 2); p('#f0a030', hx, 2 + hy); p('#2a2a2a', 2 + hx, 2 + hy); p(red, 1 + hx, 3 + hy);
+  }
+  // squash: 1 = 납작(뛰기 전·내려앉을 때), -1 = 길쭉(공중), lift = 뜬 높이
+  function drawSlime(ctx, x, y, lift, squash) {
+    var w = squash > 0 ? 14 : squash < 0 ? 10 : 12, h = squash > 0 ? 7 : squash < 0 ? 11 : 9, top = Math.round(y - lift) - h, sw = Math.round(10 - lift);
+    ctx.fillStyle = 'rgba(12,28,8,0.35)'; ctx.fillRect(x - (sw >> 1), y - 1, sw, 2);
+    for (var r = 0; r < h; r++) {
+      var hw = Math.max(1, Math.round(w / 2 * Math.sqrt(1 - Math.pow((h - 1 - r) / h, 2))));
+      ctx.fillStyle = '#2f7d32'; ctx.fillRect(x - hw, top + r, hw * 2, 1);
+      if (r > 0 && r < h - 1 && hw > 1) { ctx.fillStyle = r >= h - 3 ? '#5cbf4a' : '#74d45e'; ctx.fillRect(x - hw + 1, top + r, hw * 2 - 2, 1); }
+    }
+    ctx.fillStyle = '#d8ffc8'; ctx.fillRect(x - Math.round(w / 4) - 1, top + 2, 2, 1);
+    var ey = top + Math.round(h * 0.5) - 1;
+    ctx.fillStyle = '#1a2a14'; ctx.fillRect(x - 3, ey, 1, 2); ctx.fillRect(x + 2, ey, 1, 2);
+  }
+  function drawBeast(ctx, b, t) {
+    var x = Math.round(b.x), y = Math.round(b.y);
+    if (b.kind === 'slime') { drawSlime(ctx, x, y, b.lift, b.squash); return; }
+    ctx.fillStyle = 'rgba(12,28,8,0.35)'; ctx.fillRect(x - 5, y - 1, 10, 2);
+    var step = b.moving ? Math.floor(t / 150) % 2 : -1, rest = !b.moving && (t + b.seed % 5000) % 5000 < (b.kind === 'sheep' ? 2200 : 700);
+    (b.kind === 'sheep' ? drawSheep : drawHen)(ctx, x, y, b.face, step, rest);
+  }
+  function creatureIcon(kind) {
+    var c = canvas(20, 20), g = c.getContext('2d');
+    if (kind === 'slime') drawSlime(g, 10, 17, 0, 0); else if (kind === 'sheep') drawSheep(g, 10, 16, -1, -1, false); else drawHen(g, 10, 16, -1, -1, false);
+    return c;
+  }
+  // 잡은 자리에 흩어지는 흰 연기
+  function drawPoofs(ctx, now) {
+    poofs = poofs.filter(function (f) { return now - f.at < 500; });
+    poofs.forEach(function (f) {
+      var s = (now - f.at) / 500, r = 3 + s * 6;
+      ctx.fillStyle = 'rgba(255,255,255,' + (1 - s).toFixed(2) + ')';
+      for (var i = 0; i < 8; i++) ctx.fillRect(Math.round(f.x + Math.cos(i * Math.PI / 4) * r), Math.round(f.y - 5 + Math.sin(i * Math.PI / 4) * r * 0.7), 2, 2);
+    });
+  }
+
+  // ---------------------------------------------------------------- 솥·모닥불: 지도의 공용 자리(world.cooks) + 내 땅에 지은 cook_pot. 젤 하나로 10분 불이 붙고, 그동안 식재료 넷으로 요리
+  var cooks = [], goldCells = [];
+  function fireLeft(s) { return (S.fires[key(s.x, s.y)] || 0) - serverNow(); }
+  // (bx, by) = 모닥불 밑 가운데. 삼발이·장작·솥·앞쪽 돌, 불이 붙으면 흔들리는 불꽃과 김
+  function drawCook(ctx, bx, by, lit, t) {
+    if (lit) { ctx.fillStyle = 'rgba(255,150,60,0.25)'; ctx.fillRect(bx - 8, by - 4, 16, 6); }
+    ctx.fillStyle = '#3a2a1c'; line(ctx, bx - 6, by - 1, bx - 1, by - 15); line(ctx, bx + 5, by - 1, bx, by - 15);
+    ctx.fillStyle = lit ? '#5a3a22' : '#4a3a2e'; ctx.fillRect(bx - 5, by - 3, 10, 2);
+    ctx.fillStyle = lit ? '#8a5a32' : '#5e5048'; ctx.fillRect(bx - 4, by - 4, 3, 1); ctx.fillRect(bx + 1, by - 4, 3, 1);
+    if (lit) {
+      var fr = Math.floor(t / 110);
+      for (var i = -3; i <= 3; i++) {
+        var h = Math.max(1, 4 - Math.abs(i) + Math.floor(hash(fr * 7 + i, 31) * 3));
+        for (var j = 0; j < h; j++) {
+          ctx.fillStyle = j === h - 1 ? '#e8483c' : j === h - 2 ? '#ff8a3d' : Math.abs(i) <= 1 ? '#ffe36b' : '#ffa94d';
+          ctx.fillRect(bx + i, by - 4 - j, 1, 1);
+        }
+      }
+    } else { ctx.fillStyle = '#a3a19a'; ctx.fillRect(bx - 2, by - 4, 4, 1); }
+    ctx.fillStyle = '#5a606a'; ctx.fillRect(bx - 6, by - 14, 12, 1);
+    ctx.fillStyle = lit ? '#c8783a' : '#1c1f24'; ctx.fillRect(bx - 5, by - 13, 10, 1);
+    ctx.fillStyle = '#2b2f36'; ctx.fillRect(bx - 5, by - 12, 10, 4); ctx.fillRect(bx - 4, by - 8, 8, 1); ctx.fillRect(bx - 7, by - 13, 1, 2); ctx.fillRect(bx + 6, by - 13, 1, 2);
+    ctx.fillStyle = '#6b7280'; ctx.fillRect(bx - 4, by - 12, 1, 2);
+    if (lit) for (var z = 0; z < 3; z++) {
+      var age = (t / 1400 + z / 3) % 1;
+      ctx.fillStyle = 'rgba(255,255,255,' + (0.55 * (1 - age)).toFixed(2) + ')';
+      ctx.fillRect(Math.round(bx - 3 + z * 3 + Math.sin(age * 6 + z) * 1.2), Math.round(by - 15 - age * 9), 1, 1);
+    }
+    [-7, -4, -1, 2, 5].forEach(function (sx) { ctx.fillStyle = '#7d828b'; ctx.fillRect(bx + sx, by - 1, 2, 2); ctx.fillStyle = '#b0b5bd'; ctx.fillRect(bx + sx, by - 1, 2, 1); });
+  }
+  // 금바닥: 칸마다 몇 초에 한 번, 칸 안 아무 데서나 반짝
+  function drawSparkles(ctx, t, view) {
+    goldCells.forEach(function (c) {
+      var x = c[0] * T, y = c[1] * T;
+      if (x + T < view.x0 || x > view.x1 || y + T < view.y0 || y > view.y1) return;
+      var period = 2600 + hash(c[0], c[1]) * 3000, shifted = t + hash(c[1], c[0]) * period, n = Math.floor(shifted / period), ph = (shifted - n * period) / 480;
+      if (ph >= 1) return;
+      var sx = x + 3 + Math.floor(hash(n, c[0] * 97 + c[1]) * 10), sy = y + 3 + Math.floor(hash(c[0] * 97 + c[1], n) * 10), arm = ph < 0.25 || ph > 0.75 ? 0 : ph < 0.4 || ph > 0.6 ? 1 : 2;
+      ctx.fillStyle = 'rgba(255,255,255,0.95)'; ctx.fillRect(sx, sy, 1, 1);
+      if (arm) { ctx.fillStyle = 'rgba(255,240,160,0.9)'; ctx.fillRect(sx - arm, sy, arm, 1); ctx.fillRect(sx + 1, sy, arm, 1); ctx.fillRect(sx, sy - arm, 1, arm); ctx.fillRect(sx, sy + 1, 1, arm); }
+    });
+  }
+
+  // ---------------------------------------------------------------- 아이템 종류(catalog.items의 tags)·요리법(catalog.recipes)·도감
+  function itemTags(id) { var it = S.items[id]; return it && it.tags || []; }
+  function isFood(id) { return itemTags(id).indexOf('food') >= 0; }
+  function isMeal(id) { return itemTags(id).indexOf('meal') >= 0; }
+  function recipes() { return S.catalog && S.catalog.recipes || []; }
+  function recipeOf(id) { return recipes().filter(function (r) { return r.id === id; })[0] || null; }
+  function hasCodex(k) { return !!(S.me && S.me.codex && S.me.codex.indexOf(k) >= 0); }
+  function countOf(id) { return S.me ? S.me.slots.reduce(function (n, s) { return n + (s && s.item === id ? s.count : 0); }, 0) : 0; }
+  function creatureSpec(kind) { return (S.catalog && S.catalog.creatures || []).filter(function (c) { return c.kind === kind; })[0] || null; }
+  // 재료 넷 → 요리(서버와 같은 차례: 처음 맞는 요리법, 없으면 쓰레기죽). needs의 이름은 종류(tag)이거나 아이템 id
+  function recipeFor(items) {
+    function count(t) { return items.filter(function (id) { return id === t || itemTags(id).indexOf(t) >= 0; }).length; }
+    var r = recipes().filter(function (r) {
+      return (r.needs || []).every(function (n) { return count(n[0]) >= n[1]; }) && (r.without || []).every(function (w) { return count(w) === 0; });
+    })[0];
+    return r ? r.id : 'junk_porridge';
+  }
+  function tagName(t) { return TEXT['tag.' + t] ? say('tag.' + t) : itemName(t); }
+  function recipeText(r) {
+    return (r.needs || []).map(function (n) { return say('codex.need', tagName(n[0]) + ' ' + n[1]); })
+      .concat((r.without || []).map(function (w) { return say('codex.without', tagName(w)); })).join(', ');
+  }
+  function buffLine(r) { return say('buff.' + r.buff) + ' · ' + say('play.minutes', r.minutes) + ' — ' + say('buffDesc.' + r.buff); }
+  function buffLeft(id) { return (S.me && S.me.buffs && S.me.buffs[id] || 0) - serverNow(); }
+
   // ---------------------------------------------------------------- 작물(서버): 칸마다 하나
   var STAGE_MS = [30000, 90000, 180000];
   // 물을 주면 서버가 심은 시각을 30초 당긴다 — 단계는 심은 시각부터 지난 시간만으로
@@ -372,8 +594,8 @@
     return { name: name, me: isMe, x: p.x, y: p.y, face: SOUTH, walked: 0, path: null, speed: isMe ? 30 : 16, act: null, rest: isMe ? 0 : between(0, 4),
       seat: null, label: null, then: null, stepping: false, seed: nameSeed(name), k: null, plan: null };
   }
-  // 내 병아리 자리는 브라우저에 남겨 새로고침해도 그 자리에서 다시 시작
-  var SPOT_KEY = 'chickxel.village.me';
+  // 내 병아리 자리는 브라우저에 남겨 새로고침해도 그 자리에서 다시 시작(지도 크기가 바뀌면 키를 바꿔 예전 자리를 버림: 북쪽 들판을 붙여 60줄)
+  var SPOT_KEY = 'chickxel.village.me.' + world.height;
   function savedSpot() {
     try { var v = JSON.parse(localStorage.getItem(SPOT_KEY)); if (v && reachable(v[0], v[1])) return { x: v[0], y: v[1] }; } catch (e) { /* 처음 */ }
     return null;
@@ -397,7 +619,7 @@
 
   // 할 일 하나: 걸어가서(approach) 그림(kind, 시간)을 보인 뒤 서버에 알린다(server) — 내 병아리만 서버, 주민은 흉내만
   var ACT_MS = { fish: [2400, 5000], net: [500, 500], plant: [900, 900], water: [1500, 1500], harvest: [600, 600], chop: [1800, 1800], gather: [1000, 1000],
-    hop: [1200, 1200], sit: [6000, 12000], sleep: [8000, 16000] };
+    hop: [1200, 1200], sit: [6000, 12000], sleep: [8000, 16000], attack: [700, 700], light: [900, 900], cook: [1800, 1800] };
   function walkTo(c, x, y, then) {
     if (c.seat) standUp(c);
     c.act = null;
@@ -434,11 +656,11 @@
 
   // 서버에 행동 알리기(내 병아리): 얻은 것은 창고로, 바뀐 것은 그 자리로
   var busy = false;
-  async function serverAct(body) {
+  async function serverAct(body, path) {
     if (busy) return null;
     busy = true;
     try {
-      var res = await api('/api/village/act', body);
+      var res = await api(path || '/api/village/act', body);
       applyMe(res.me);
       if (res.change) applyChangeFor(body, res.change);
       (res.gained || []).forEach(function (g) { toast(say('play.got', itemName(g.item) + (g.count > 1 ? ' ×' + g.count : ''))); });
@@ -462,6 +684,10 @@
   function bushLeft(i) { var b = S.bushes[i]; return b ? b.ready_ms - serverNow() : 0; }
   function targetAt(wx, wy) {
     if (dist(wx, wy, me.x, me.y - 7) < 9) return { type: 'me' };
+    for (var q = beasts.length - 1; q >= 0; q--) {
+      var bt = beasts[q];
+      if (!bt.hidden && Math.abs(wx - bt.x) < 8 && wy < bt.y + 2 && wy > bt.y - 12 - bt.lift) return { type: 'creature', b: bt };
+    }
     for (var k = 0; k < butterflies.length; k++) { var b = butterflies[k]; if (!b.gone && dist(wx, wy, b.x, b.y) < 6) return { type: 'butterfly', b: b }; }
     // 세운 것(그림 사각형 안, 앞에 그려지는 것 먼저)
     for (var i = standing.length - 1; i >= 0; i--) {
@@ -483,6 +709,7 @@
     var cx = Math.floor(wx / T), cy = Math.floor(wy / T);
     var jb = jobAt(cx, cy);
     if (jb) return { type: 'job', job: jb, x: cx, y: cy };
+    for (var ci = 0; ci < cooks.length; ci++) if (cooks[ci].x === cx && cooks[ci].y === cy) return { type: 'cook', spot: cooks[ci] };
     for (var f = 0; f < world.fish.length; f++) {
       var fs = world.fish[f], tx = fs[0] + DIR[fs[2]][0] * 14, ty = fs[1] + DIR[fs[2]][1] * 14;
       if (dist(wx, wy, fs[0], fs[1]) < 10 || dist(wx, wy, tx, ty) < 12) return { type: 'fish', i: f, spot: fs };
@@ -503,6 +730,22 @@
     function owner(x, y) {
       var l = lotAt(x, y), s = lotInfo(l);
       return !l ? say('play.public') : s && s.mine ? say('play.myLot') : s && s.owner ? say('play.lotOf', s.owner) : say('play.lotFree');
+    }
+    if (t.type === 'creature') {
+      var bt = t.b, gone = (S.creatures[bt.id] || 0) - now, spec = creatureSpec(bt.kind);
+      if (gone > 0) lines.push(say('play.respawn', duration(gone)));
+      else if (spec && spec.needs && !countOf(spec.needs)) lines.push(say('play.needSword'));
+      else acts.push([say('play.hunt'), function () { doHunt(bt); }]);
+      return { title: say('creature.' + bt.kind), lines: lines, acts: acts };
+    }
+    if (t.type === 'cook') {
+      var fire = fireLeft(t.spot);
+      lines.push(fire > 0 ? say('play.fireLeft', duration(fire)) : say('play.fireOut'), owner(t.spot.x, t.spot.y));
+      if (!othersLot(t.spot.x, t.spot.y)) {
+        acts.push([say('play.light'), function () { doLight(t.spot); }]);
+        if (fire > 0) acts.push([say('play.cook'), function () { openCook(t.spot); }]);
+      }
+      return { title: say('build.cook_pot'), lines: lines, acts: acts };
     }
     if (t.type === 'tree') {
       var st = t.id.charAt(0) === 'm' ? treeState(t.id.slice(1)) : S.trees[t.id], tx = t.tree ? t.tree[3] : st.x, ty = t.tree ? t.tree[4] : st.y;
@@ -633,6 +876,44 @@
     });
   }
   function doSeat(spot, kind) { walkTo(me, spot[0], spot[1] + (kind === 'sleep' ? 14 : 10), function () { if (!seatTaken(spot, me)) startAct(me, kind, { spot: spot }); }); }
+  // 사냥: 움직이는 동물 옆까지 걸어가(멀어졌으면 몇 번 더 쫓아감) 칼을 휘두르거나 쪼고 서버에 알린다
+  function doHunt(b, tries) {
+    tries = tries || 0;
+    walkTo(me, b.x + (me.x < b.x ? -10 : 10), b.y, function () {
+      if (b.hidden) { toast(say('play.dead')); return; }
+      if (dist(me.x, me.y, b.x, b.y) > 18) { if (tries < 4) doHunt(b, tries + 1); else toast(say('play.missed')); return; }
+      startAct(me, 'attack', { face: me.x < b.x ? EAST : WEST, sword: countOf('sword') > 0, done: function () {
+        serverAct({ kind: 'hunt', creature: b.id }).then(function (r) {
+          if (!r) return;
+          var ch = r.change, spec = creatureSpec(b.kind), until = typeof ch === 'number' ? ch : ch && (ch.dead_until_ms || ch.until_ms);
+          S.creatures[b.id] = until || serverNow() + (spec ? spec.respawn_ms : 300000);
+          poofs.push({ x: b.x, y: b.y, at: performance.now() });
+        });
+      } });
+    });
+  }
+  // 솥 옆(왼쪽이나 오른쪽)에 서서 솥을 본다
+  function nearCook(s, kind, done) {
+    var bx = s.x * T + 8, side = me.x < bx ? -12 : 12;
+    walkTo(me, bx + side, s.y * T + 14, function () { startAct(me, kind, { face: side < 0 ? EAST : WEST, done: done }); });
+  }
+  function doLight(s) {
+    if (!countOf('gel')) { toast(say('play.noGel')); return; }
+    nearCook(s, 'light', function () {
+      serverAct({ x: s.x, y: s.y }, '/api/village/light').then(function (r) {
+        if (r && r.fire) { S.fires[key(r.fire.x, r.fire.y)] = r.fire.until_ms; toast(say('play.lit')); }
+      });
+    });
+  }
+  function doCook(s, items) {
+    nearCook(s, 'cook', function () {
+      serverAct({ x: s.x, y: s.y, items: items }, '/api/village/cook').then(function (r) {
+        var made = r && (r.recipe || r.gained && r.gained[0] && r.gained[0].item);
+        if (made) toast(say('play.cooked', itemName(made)));
+      });
+    });
+  }
+  function doEat(id) { serverAct({ item: id }, '/api/village/eat').then(function (r) { if (r) toast(say('play.ate', itemName(id))); }); }
   async function claimLot(lot) {
     try { await api('/api/me/village/lot', { lot: lot.id }); await refresh(); toast(say('play.myLot')); }
     catch (e) { toast(errorText(e)); }
@@ -739,6 +1020,8 @@
   function update(c, now, dt) {
     c.stepping = false;
     if (!c.me) { residentAt(c); return; }
+    // 열매잼(swift)을 먹은 동안 1.5배 빨리 걷는다
+    c.speed = buffLeft('swift') > 0 ? 45 : 30;
     if (keysMove(c, dt)) return;
     if (c.act) { if (now >= c.act.end) finishAct(c); return; }
     if (c.path) {
@@ -762,6 +1045,9 @@
   function drawChick(ctx, c, t) {
     var x = c.x, y = c.y, lying = c.seat && c.act && c.act.kind === 'sleep', sitting = c.seat && !lying;
     var hop = c.act && c.act.kind === 'hop' ? Math.abs(Math.sin((t - c.act.start) / 1000 * Math.PI * 3)) * 4 : 0;
+    // 칼 없이 사냥: 앞으로 콕 쪼기
+    var a0 = c.act;
+    if (a0 && a0.kind === 'attack' && !a0.opts.sword) x += Math.round(Math.sin(Math.min(1, (t - a0.start) / (a0.end - a0.start)) * Math.PI) * 3) * (c.face === WEST ? -1 : 1);
     // 게스트의 내 병아리: 유령처럼 반투명·푸르스름하게 둥둥 떠다닌다(다리 안 움직임, 그림자 옅게)
     var ghost = c.me && S.me && S.me.actor === 'g';
     var float = ghost ? 3 + Math.sin(t / 450) * 1.5 : 0;
@@ -819,6 +1105,32 @@
       ctx.fillStyle = a.kind === 'gather' ? '#c8364a' : '#6e4126';
       var k = Math.floor(t / 150) % 2;
       ctx.fillRect(x + (c.face === WEST ? -7 : 5), y - 2 - k, 2, 1);
+    } else if (a.kind === 'attack') {
+      // 칼: 위에서 앞으로 휘두름. 맞는 순간 앞쪽에 반짝
+      var dir = c.face === WEST ? -1 : 1;
+      if (a.opts.sword) {
+        var ang = (-80 + Math.min(1, p) * 130) * Math.PI / 180, hx = x + dir * 3, hy = y - 6;
+        ctx.fillStyle = '#dfe5ec'; line(ctx, hx + dir * Math.cos(ang) * 2, hy + Math.sin(ang) * 2, hx + dir * Math.cos(ang) * 8, hy + Math.sin(ang) * 8);
+        ctx.fillStyle = '#c8a040'; ctx.fillRect(Math.round(hx + dir * Math.cos(ang) * 2), Math.round(hy + Math.sin(ang) * 2), 1, 1);
+        ctx.fillStyle = '#6e4126'; ctx.fillRect(Math.round(hx), Math.round(hy), 1, 1);
+      }
+      if (p > 0.45 && p < 0.75) {
+        var ix = Math.round(x + dir * 11), iy = Math.round(y - 6);
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(ix, iy - 2, 1, 5); ctx.fillRect(ix - 2, iy, 5, 1);
+        ctx.fillStyle = '#ffe36b'; ctx.fillRect(ix - 1, iy - 1, 1, 1); ctx.fillRect(ix + 1, iy + 1, 1, 1);
+      }
+    } else if (a.kind === 'light' || a.kind === 'cook') {
+      var fd = c.face === WEST ? -1 : 1;
+      if (a.kind === 'light') {
+        // 부싯돌 불똥
+        var sp = Math.floor(t / 90) % 3;
+        ctx.fillStyle = sp ? '#ffe36b' : '#ff8a3d';
+        ctx.fillRect(Math.round(x + fd * (6 + sp)), Math.round(y - 4 - sp), 1, 1); ctx.fillRect(Math.round(x + fd * (8 - sp)), Math.round(y - 6 + sp), 1, 1);
+      } else {
+        // 국자로 젓기
+        var stir = Math.round(Math.sin(t / 160) * 1.5);
+        ctx.fillStyle = '#8a5a32'; line(ctx, x + fd * 3, y - 7, x + fd * 8 + stir, y - 14);
+      }
     } else if (lying) {
       ctx.fillStyle = '#ffffff';
       for (var z = 0; z < 3; z++) {
@@ -851,7 +1163,105 @@
     else if (id === 'wood') { g.fillStyle = '#6e4126'; g.fillRect(3, 7, 14, 6); g.fillStyle = '#a5683b'; g.fillRect(3, 7, 14, 2); g.fillStyle = '#e0b880'; g.fillRect(14, 8, 3, 4); }
     else if (id === 'stone') { g.fillStyle = '#6b7280'; g.fillRect(4, 7, 12, 8); g.fillStyle = '#9aa3ad'; g.fillRect(5, 6, 8, 4); }
     else if (id === 'berry') { g.fillStyle = '#c8364a'; [[5, 7], [10, 6], [8, 11], [13, 10]].forEach(function (p) { g.fillRect(p[0], p[1], 3, 3); }); }
+    else if (ICON[id]) ICON[id](function (color, x, y, w, h) { g.fillStyle = color; g.fillRect(x, y, w || 1, h || 1); }, function (color, cx, cy, r) {
+      g.fillStyle = color;
+      for (var dy = -r; dy <= r; dy++) { var hw = Math.round(Math.sqrt(r * r - dy * dy)); g.fillRect(cx - hw, cy + dy, hw * 2 + 1, 1); }
+    }, g);
     else if (buildPic) sprite(buildPic[0]);
+    return c;
+  }
+  // 새 아이템 그림(20×20): p(색, x, y, 너비, 높이) = 네모, o(색, 가운데 x, y, 반지름) = 둥근 덩이
+  function ingot(p, base, light, dark) {
+    p(dark, 7, 5, 7); p(dark, 6, 6); p(dark, 5, 7); p(dark, 4, 8); p(dark, 14, 6); p(dark, 15, 7); p(dark, 16, 8);
+    p(light, 7, 6, 7); p(light, 6, 7, 9); p(light, 5, 8, 11);
+    p(base, 4, 9, 13, 5); p(dark, 3, 9, 1, 5); p(dark, 17, 9, 1, 5); p(dark, 4, 14, 13); p('#ffffff', 8, 7, 3);
+  }
+  // 나무 그릇에 담긴 국: bits = 건더기 [색, x, y, 너비]
+  function bowl(p, soup, bits) {
+    [[7, 2], [8, 1], [12, 3], [13, 2]].forEach(function (q) { p('rgba(255,255,255,0.7)', q[0], q[1]); });
+    p(soup, 5, 6, 10); p(soup, 4, 7, 12);
+    bits.forEach(function (b) { p(b[0], b[1], b[2], b[3] || 1); });
+    p('#c08a52', 3, 8, 14); p('#8a5a32', 3, 9, 14, 3); p('#8a5a32', 4, 12, 12, 2); p('#8a5a32', 6, 14, 8); p('#6e4126', 7, 15, 6); p('#a8703e', 5, 10, 3);
+  }
+  var ICON = {
+    compost: function (p) {
+      p('#5fae4a', 10, 0, 1, 3); p('#7ccf5e', 11, 1, 2); p('#7ccf5e', 8, 1, 2);
+      p('#4a3020', 8, 2, 4); p('#4a3020', 7, 3, 6, 2); p('#8a6a40', 7, 5, 6, 2); p('#e0c080', 8, 6, 4);
+      p('#b08a5a', 5, 7, 10); p('#b08a5a', 4, 8, 12, 9); p('#b08a5a', 5, 17, 10); p('#8a6a40', 13, 9, 2, 8); p('#8a6a40', 5, 16, 10);
+      p('#4a3020', 7, 11, 2, 2); p('#4a3020', 10, 12, 2, 2); p('#4a3020', 8, 14);
+    },
+    cotton: function (p, o) {
+      p('#7a5a3a', 9, 14, 2, 4); p('#5fae4a', 7, 15, 2); p('#5fae4a', 11, 15, 2);
+      o('#d6dbe6', 7, 9, 4); o('#d6dbe6', 13, 8, 4); o('#d6dbe6', 10, 12, 4);
+      o('#ffffff', 7, 8, 3); o('#ffffff', 13, 7, 3); o('#ffffff', 10, 11, 3); o('#ffffff', 10, 5, 3);
+    },
+    leather: function (p) {
+      p('#6e4126', 5, 3, 10); p('#6e4126', 3, 5, 14, 10); p('#6e4126', 4, 4, 12, 12); p('#6e4126', 5, 16, 10);
+      p('#a0663a', 5, 4, 10); p('#a0663a', 4, 5, 12, 10); p('#a0663a', 5, 15, 10); p('#b8804e', 5, 5, 4, 2);
+      [6, 8, 10, 12].forEach(function (x) { p('#ecd29c', x, 6); p('#ecd29c', x + 1, 13); });
+      [8, 10].forEach(function (y) { p('#ecd29c', 6, y + 1); p('#ecd29c', 13, y); });
+    },
+    iron: function (p) { ingot(p, '#7d838c', '#b4bac2', '#3d424a'); },
+    silver: function (p) { ingot(p, '#c3cad4', '#eef2f7', '#6b7380'); },
+    gold: function (p) { ingot(p, '#e0a820', '#ffe27a', '#8a6010'); },
+    sword: function (p) {
+      for (var i = 0; i < 10; i++) { p('#eef2f6', 7 + i, 12 - i); p('#9aa3ad', 7 + i, 13 - i); }
+      p('#ffffff', 17, 2);
+      [[4, 11], [5, 12], [6, 13], [7, 14], [8, 15]].forEach(function (q) { p('#c8a040', q[0], q[1]); });
+      p('#6e4126', 5, 14); p('#6e4126', 4, 15); p('#6e4126', 3, 16); p('#e0b84a', 2, 17, 2);
+    },
+    mutton: function (p, o) {
+      p('#f4efe6', 13, 13, 2, 2); p('#f4efe6', 14, 14, 2, 2); p('#f4efe6', 16, 15, 3, 2); p('#f4efe6', 15, 16, 2, 3); p('#d6cfc2', 17, 17);
+      o('#f4d6c8', 9, 9, 6); o('#c8505a', 9, 9, 5); o('#9a3640', 11, 11, 3); o('#c8505a', 10, 10, 2); p('#f0a0a8', 7, 7, 2); p('#f0a0a8', 9, 11, 2);
+    },
+    chicken_meat: function (p, o) {
+      p('#f4efe6', 12, 12, 2, 2); p('#f4efe6', 13, 13, 2, 2); p('#f4efe6', 15, 14, 3, 2); p('#f4efe6', 14, 15, 2, 3);
+      o('#d88a7a', 8, 8, 5); o('#f2b4a4', 8, 8, 4); p('#ffd8cc', 6, 5, 3); p('#d88a7a', 10, 11, 2);
+    },
+    feather: function (p) {
+      for (var i = 0; i < 12; i++) {
+        var x = 5 + Math.round(i * 0.8), y = 17 - i, w = i < 3 ? 0 : i < 9 ? 2 : 1;
+        if (w) { p('#ffffff', x - w, y, w); p('#e3e7ee', x + 1, y, w); }
+        p('#8a8f98', x, y);
+      }
+    },
+    gel: function (p, o) { o('#2f7d32', 10, 12, 6); o('#74d45e', 10, 12, 5); p('#2f7d32', 4, 17, 13); p('#d8ffc8', 7, 9, 2); p('#2f7d32', 14, 3, 2, 3); p('#74d45e', 14, 4, 1); },
+    meat_stew: function (p) { bowl(p, '#9a5a2a', [['#5a2a12', 6, 6, 2], ['#5a2a12', 10, 6, 2], ['#f08a30', 13, 7], ['#5fae4a', 8, 7]]); },
+    veggie_soup: function (p) { bowl(p, '#a8cf52', [['#f08a30', 6, 6, 2], ['#e04a3a', 11, 7], ['#4a8a2a', 9, 6, 2], ['#f08a30', 13, 7]]); },
+    junk_porridge: function (p) { bowl(p, '#8a8a68', [['#5c5c44', 6, 7, 2], ['#b4b494', 9, 6], ['#b4b494', 12, 7, 2], ['#5c5c44', 11, 6]]); },
+    grilled_fish: function (p) {
+      p('#d8b070', 0, 10, 20);
+      p('#7a4a22', 6, 7, 7); p('#7a4a22', 4, 8, 11, 5); p('#7a4a22', 6, 13, 7);
+      p('#c8823a', 5, 8, 9, 3); p('#e8b070', 5, 11, 9); p('#e8b070', 6, 12, 7); p('#5a2a12', 8, 8, 1, 4); p('#5a2a12', 11, 8, 1, 4);
+      p('#7a4a22', 15, 9, 1, 3); p('#c8823a', 16, 8, 1, 5); p('#7a4a22', 17, 7, 1, 2); p('#7a4a22', 17, 12, 1, 2); p('#f4efe6', 6, 9);
+    },
+    berry_jam: function (p) {
+      p('#dfe8ee', 4, 8, 12, 10); p('#c8364a', 5, 9, 10, 8); p('#8a1a2a', 5, 16, 10); p('#ffd0d8', 6, 10, 1, 4);
+      p('#f6ead0', 8, 11, 5, 3); p('#c8364a', 9, 12, 3);
+      p('#f4efe6', 3, 4, 14, 3); [5, 9, 13].forEach(function (x) { p('#e04a5a', x, 4, 2); p('#e04a5a', x - 2, 5, 2); }); p('#e04a5a', 15, 5, 2);
+      p('#8a5a32', 4, 7, 12);
+    },
+    pumpkin_pie: function (p) {
+      p('#9aa3ad', 2, 13, 16, 2); p('#6b7280', 3, 15, 14);
+      p('#b07a30', 3, 6, 14, 8); p('#b07a30', 4, 5, 12); p('#b07a30', 4, 14, 12);
+      p('#d8a050', 4, 6, 12, 7); p('#e8782a', 6, 7, 8, 5); p('#f4a050', 7, 7, 3); p('#fff8ec', 9, 8, 3, 2); p('#ffffff', 10, 8);
+      [3, 6, 9, 12, 15].forEach(function (x) { p('#f0c070', x, 5); });
+    },
+    seed_cookie: function (p, o) {
+      o('#9a6a32', 10, 10, 7); o('#d8a860', 10, 10, 6); p('#f0c888', 6, 5, 4); p('#b88848', 12, 14, 3);
+      [[7, 8], [11, 6], [13, 10], [8, 12], [10, 9], [5, 10], [12, 13]].forEach(function (q) { p('#3a2a1c', q[0], q[1], 1, 2); });
+    },
+    cook_pot: function (p, o, g) { drawCook(g, 10, 18, true, 0); }
+  };
+  function silhouette(c) {
+    var g = c.getContext('2d');
+    g.globalCompositeOperation = 'source-atop'; g.fillStyle = '#3b2a1a'; g.fillRect(0, 0, c.width, c.height);
+    return c;
+  }
+  // 도감 단추의 작은 책
+  function bookIcon() {
+    var c = canvas(12, 12), g = c.getContext('2d');
+    [['#3b2a06', 1, 1, 10, 10], ['#a0522d', 2, 2, 8, 8], ['#7a3a1a', 2, 2, 1, 8], ['#f6ead0', 3, 9, 7, 1], ['#ffcc33', 5, 4, 3, 2]].forEach(function (r) { g.fillStyle = r[0]; g.fillRect(r[1], r[2], r[3], r[4]); });
     return c;
   }
 
@@ -1038,14 +1448,22 @@
   function openPanel(tab) { panelTab = tab || 'storage'; panel.hidden = false; closeInfo(); renderPanel(); }
   document.getElementById('play-open').addEventListener('click', function () { openPanel(); });
   function closePanel() { panel.hidden = true; }
+  var slotPick = null, buffChips = [];
   function renderPanel() {
     if (panel.hidden) return;
     panel.textContent = '';
+    buffChips = [];
     var head = el('div', 'play-panel-head');
     head.appendChild(el('strong', '', panel.dataset.title || say('play.me')));
+    var headBtns = el('div', 'play-panel-btns');
+    var book = el('button', 'play-panel-codex');
+    book.type = 'button'; book.appendChild(bookIcon()); book.appendChild(el('span', '', say('codex.title')));
+    book.addEventListener('click', openCodex);
+    headBtns.appendChild(book);
     var close = el('button', 'play-panel-close', say('play.close'));
     close.type = 'button'; close.addEventListener('click', closePanel);
-    head.appendChild(close);
+    headBtns.appendChild(close);
+    head.appendChild(headBtns);
     panel.appendChild(head);
     var tabs = el('div', 'play-tabs');
     [['storage', 'play.storage'], ['shop', 'play.shop'], ['task', 'play.task'], ['build', 'play.build']].forEach(function (p) {
@@ -1060,14 +1478,20 @@
     panel.appendChild(body);
     if (panelTab === 'storage') {
       body.appendChild(el('p', 'play-coins', say('play.coins') + ' ' + S.me.coins));
+      renderBuffs(body);
+      // 칸을 누르면 아래에 그 아이템 설명(요리면 먹은 효과와 먹기)
       var grid = el('div', 'play-slots');
-      S.me.slots.forEach(function (s) {
-        var cell = el('div', 'play-slot' + (s ? '' : ' empty'));
-        if (s) { cell.appendChild(itemIcon(s.item)); cell.appendChild(el('span', 'play-count', String(s.count))); cell.title = itemName(s.item) + ' ×' + s.count; }
-        else cell.title = say('play.emptySlot');
+      S.me.slots.forEach(function (s, i) {
+        if (!s) { var empty = el('div', 'play-slot empty'); empty.title = say('play.emptySlot'); grid.appendChild(empty); return; }
+        var cell = el('button', 'play-slot');
+        cell.type = 'button'; cell.title = itemName(s.item) + ' ×' + s.count; cell.setAttribute('aria-pressed', String(slotPick === i));
+        cell.appendChild(itemIcon(s.item)); cell.appendChild(el('span', 'play-count', String(s.count)));
+        cell.addEventListener('click', function () { slotPick = slotPick === i ? null : i; renderPanel(); });
         grid.appendChild(cell);
       });
       body.appendChild(grid);
+      var picked = slotPick !== null && S.me.slots[slotPick];
+      if (picked) body.appendChild(slotInfo(picked));
       var sell = el('button', 'play-primary', say('play.sell'));
       sell.type = 'button';
       sell.disabled = S.me.sold_today || !S.me.slots.some(Boolean);
@@ -1075,6 +1499,7 @@
         try { var r = await api('/api/village/sell', {}); applyMe(r.me); toast(say('play.sold', r.earned)); } catch (e) { toast(errorText(e)); }
       });
       body.appendChild(sell);
+      body.appendChild(el('p', 'play-note', say('play.keepTools')));
       if (S.me.sold_today) body.appendChild(el('p', 'play-note', say('play.soldToday')));
       // 후원 인증·꾸미기(예전 "내 병아리" 창)
       var support = el('button', 'play-support', panel.dataset.support || '');
@@ -1083,19 +1508,21 @@
       body.appendChild(support);
     } else if (panelTab === 'shop') {
       body.appendChild(el('p', 'play-coins', say('play.coins') + ' ' + S.me.coins));
-      var list = S.catalog.shop.map(function (s) { return { id: s.id, price: s.price, name: itemName(s.id) }; });
+      // 도구(기본 칼)는 하나면 된다: 가지고 있으면 사기 대신 "가지고 있음"
+      var list = S.catalog.shop.map(function (s) { return { id: s.id, price: s.price, name: itemName(s.id), owned: itemTags(s.id).indexOf('tool') >= 0 && countOf(s.id) > 0 }; });
       if (S.me.slot_count < 12) list.push({ id: 'slot', price: S.catalog.slot_price !== undefined ? S.catalog.slot_price : 300 * Math.pow(2, S.me.slot_count - 4), name: say('play.slot') });
       list.forEach(function (s) {
         var row = el('div', 'play-row');
         if (s.id !== 'slot') row.appendChild(itemIcon(s.id));
         row.appendChild(el('span', 'play-row-name', s.name));
-        row.appendChild(el('span', 'play-row-price', say('play.price', s.price)));
+        row.appendChild(el('span', 'play-row-price', s.owned ? say('play.owned') : say('play.price', s.price)));
         var b = el('button', '', say('play.buy'));
-        b.type = 'button'; b.disabled = S.me.coins < s.price;
+        b.type = 'button'; b.disabled = s.owned || S.me.coins < s.price;
         b.addEventListener('click', async function () { try { var r = await api('/api/village/buy', { item: s.id }); applyMe(r.me); } catch (e) { toast(errorText(e)); } });
         row.appendChild(b);
         body.appendChild(row);
       });
+      body.appendChild(el('p', 'play-note', say('play.shopNote')));
     } else if (panelTab === 'task') {
       var resident = !!S.me.supporter;
       ['none', 'fish', 'farm', 'wood', 'gather'].forEach(function (k) {
@@ -1110,6 +1537,8 @@
         if (k === 'none' && !resident) body.appendChild(el('p', 'play-note', say('play.residentsOnly')));
       });
       if (resident && storageFull && task !== 'none') body.appendChild(el('p', 'play-note', say('play.full')));
+    } else if (panelTab === 'cook') {
+      if (cookSpot) renderCook(body);
     } else {
       var note = buildNote();
       if (note) body.appendChild(el('p', 'play-note', note));
@@ -1126,6 +1555,7 @@
         row.appendChild(btn);
         body.appendChild(row);
       });
+      body.appendChild(el('p', 'play-note', say('play.removeNote')));
       var rm = el('button', '', say('play.remove'));
       rm.type = 'button'; rm.disabled = S.me.actor === 'g';
       rm.addEventListener('click', function () { setBuild('remove'); closePanel(); });
@@ -1142,6 +1572,175 @@
     if (S.me.actor === 'g') return false;
     if (b.where === 'anywhere') return true;
     return !!(S.me.supporter && S.me.lot);
+  }
+  function slotInfo(s) {
+    var box = el('div', 'play-slot-info'), it = S.items[s.item], rc = recipeOf(s.item);
+    box.appendChild(el('strong', '', itemName(s.item) + ' ×' + s.count));
+    if (isMeal(s.item)) {
+      var eat = el('button', '', say('play.eat'));
+      eat.type = 'button'; eat.addEventListener('click', function () { doEat(s.item); });
+      box.appendChild(eat);
+      box.appendChild(el('p', 'play-note', rc && rc.buff ? buffLine(rc) : say('play.noBuff')));
+    } else if (it) box.appendChild(el('p', 'play-note', itemTags(s.item).indexOf('tool') >= 0 ? say('codex.notSold') : say('codex.sell', it.sell)));
+    return box;
+  }
+  // 먹은 효과: 칩마다 그 효과를 주는 요리 그림과 남은 시간(1초마다 글만 고침, 끝나면 창을 다시 그림)
+  function renderBuffs(host) {
+    var buffs = S.me.buffs || {}, now = serverNow(), ids = Object.keys(buffs).filter(function (k) { return buffs[k] > now; });
+    if (!ids.length) return;
+    var row = el('div', 'play-buffs');
+    ids.forEach(function (id) {
+      var chip = el('span', 'play-buff'), from = recipes().filter(function (r) { return r.buff === id; })[0], text = el('span', '');
+      chip.title = say('buffDesc.' + id);
+      if (from) chip.appendChild(itemIcon(from.id));
+      chip.appendChild(text);
+      buffChips.push({ el: text, id: id, until: buffs[id] });
+      row.appendChild(chip);
+    });
+    host.appendChild(row);
+    updateBuffChips();
+  }
+  function updateBuffChips() {
+    var now = serverNow(), over = false;
+    buffChips.forEach(function (c) { if (c.until <= now) over = true; c.el.textContent = say('buff.' + c.id) + ' ' + duration(c.until - now); });
+    if (over) renderPanel();
+  }
+
+  // 요리 고르기(솥을 누르고 "요리하기"): 창고의 식재료 중 넷을 솥 칸에 넣고 요리하면 솥 옆으로 걸어가 젓는다. 만들어 본 요리면 이름을 미리 알려 준다
+  var cookSpot = null, cookPicked = [];
+  function openCook(s) { cookSpot = s; cookPicked = []; openPanel('cook'); }
+  function renderCook(body) {
+    var s = cookSpot, left = fireLeft(s), have = {};
+    body.appendChild(el('p', 'play-cook-head', say('build.cook_pot') + ' · ' + (left > 0 ? say('play.fireLeft', duration(left)) : say('play.fireOut'))));
+    body.appendChild(el('p', 'play-note', say('play.cookPick')));
+    var pot = el('div', 'play-cook-slots');
+    for (var i = 0; i < 4; i++) pot.appendChild(cookSlot(i));
+    body.appendChild(pot);
+    var guess = cookPicked.length === 4 ? recipeFor(cookPicked) : null;
+    if (guess && (hasCodex('food:' + guess) || hasCodex('item:' + guess))) body.appendChild(el('p', 'play-note', say('play.willMake', itemName(guess))));
+    S.me.slots.forEach(function (sl) { if (sl && isFood(sl.item)) have[sl.item] = (have[sl.item] || 0) + sl.count; });
+    cookPicked.forEach(function (id) { have[id]--; });
+    var ids = Object.keys(have);
+    if (!ids.length) body.appendChild(el('p', 'play-note', say('play.noFood')));
+    var grid = el('div', 'play-slots play-food');
+    ids.forEach(function (id) {
+      var b = el('button', 'play-slot');
+      b.type = 'button'; b.title = itemName(id); b.disabled = have[id] <= 0 || cookPicked.length >= 4;
+      b.appendChild(itemIcon(id)); b.appendChild(el('span', 'play-count', String(have[id])));
+      b.addEventListener('click', function () { cookPicked.push(id); renderPanel(); });
+      grid.appendChild(b);
+    });
+    body.appendChild(grid);
+    if (left <= 0) body.appendChild(el('p', 'play-note', say('play.needFire')));
+    var go = el('button', 'play-primary', say('play.cook'));
+    go.type = 'button'; go.disabled = cookPicked.length < 4 || left <= 0;
+    go.addEventListener('click', function () { var items = cookPicked.slice(); cookPicked = []; closePanel(); doCook(s, items); });
+    body.appendChild(go);
+  }
+  // 솥 칸 하나: 넣은 것을 누르면 뺀다
+  function cookSlot(i) {
+    var id = cookPicked[i], b = el('button', 'play-slot' + (id ? '' : ' empty'));
+    b.type = 'button'; b.disabled = !id; b.title = id ? itemName(id) : say('play.emptySlot');
+    if (id) { b.appendChild(itemIcon(id)); b.addEventListener('click', function () { cookPicked.splice(i, 1); renderPanel(); }); }
+    return b;
+  }
+
+  // ---------------------------------------------------------------- 도감(내 병아리 창의 단추): 픽셀 책. 왼쪽 쪽은 칸 목록, 오른쪽 쪽은 고른 것의 설명
+  // 모은 적 있는 것(me.codex)만 그림·이름이 보이고, 못 찾은 것은 검은 그림자와 ???. 요리는 못 만들어 봤어도 재료 힌트 하나는 보인다
+  var codexEl = document.getElementById('village-codex'), codexTab = 'items', codexPick = 0;
+  var CODEX_TABS = [['items', 'codex.items', '#b8323f'], ['meals', 'codex.meals', '#c98a12'], ['creatures', 'codex.creatures', '#3f7f46']];
+  // 책 테두리 그림(9조각 border-image): n×n 칸마다 색. e = 가장자리에서 몇 칸, cx·cy = 가까운 모서리에서 가로·세로 몇 칸
+  function frameImage(n, colorAt) {
+    var c = canvas(n, n), g = c.getContext('2d');
+    for (var y = 0; y < n; y++)
+      for (var x = 0; x < n; x++) {
+        var cx = Math.min(x, n - 1 - x), cy = Math.min(y, n - 1 - y), col = colorAt(Math.min(cx, cy), cx, cy, cy <= cx ? y < n / 2 : x < n / 2);
+        if (col) { g.fillStyle = col; g.fillRect(x, y, 1, 1); }
+      }
+    return 'url("' + c.toDataURL() + '")';
+  }
+  // 가죽 표지: 깎은 모서리·검은 테두리·밝은 위/왼쪽 어두운 아래/오른쪽·안쪽 홈·모서리 금장식
+  codexEl.style.setProperty('--codex-cover', frameImage(24, function (e, cx, cy, lit) {
+    if (cx + cy < 2) return null;
+    if (e === 0 || cx + cy === 2) return '#2a170b';
+    if (cx >= 2 && cx <= 5 && cy >= 2 && cy <= 5) return cx === 2 || cy === 2 || cx === 5 || cy === 5 ? '#8a6010' : cx === 3 && cy === 3 ? '#fff0a0' : '#e0b040';
+    if (e === 1) return lit ? '#a8703e' : '#55321a';
+    if (e === 6) return '#4a2a14';
+    return e === 7 ? '#8a5634' : '#7a4a2a';
+  }));
+  // 종이 쪽: 갈색 테두리, 안쪽으로 한 칸 누런 그림자
+  codexEl.style.setProperty('--codex-paper', frameImage(12, function (e, cx, cy) {
+    if (cx + cy < 1) return null;
+    return e === 0 ? '#7a5a30' : e === 1 ? '#e6d2a4' : '#f6ead0';
+  }));
+  codexEl.addEventListener('click', function (e) { if (e.target === codexEl) codexEl.close(); });
+  function codexEntries(tab) {
+    if (tab === 'creatures') return (S.catalog && S.catalog.creatures || []).map(function (c) {
+      return { keys: ['creature:' + c.kind], name: say('creature.' + c.kind), icon: function () { return creatureIcon(c.kind); }, creature: c };
+    });
+    return (S.catalog && S.catalog.items || []).filter(function (i) { return (tab === 'meals') === ((i.tags || []).indexOf('meal') >= 0); }).map(function (i) {
+      return { keys: tab === 'meals' ? ['food:' + i.id, 'item:' + i.id] : ['item:' + i.id], name: itemName(i.id), icon: function () { return itemIcon(i.id); }, item: i };
+    });
+  }
+  function codexKnown(e) { return e.keys.some(hasCodex); }
+  function openCodex() { codexPick = 0; renderCodex(); if (!codexEl.open) codexEl.showModal(); }
+  // focus: 다시 그린 뒤 눌린 갈래('.codex-tabs')나 칸('.codex-grid')으로 초점을 돌려놓기
+  function renderCodex(focus) {
+    codexEl.textContent = '';
+    var book = el('div', 'codex-book'), tabs = el('div', 'codex-tabs');
+    CODEX_TABS.forEach(function (tb) {
+      var b = el('button', '', say(tb[1]));
+      b.type = 'button'; b.style.setProperty('--ribbon', tb[2]); b.setAttribute('aria-pressed', String(codexTab === tb[0]));
+      b.addEventListener('click', function () { codexTab = tb[0]; codexPick = 0; renderCodex('.codex-tabs'); });
+      tabs.appendChild(b);
+    });
+    var close = el('button', 'codex-close', say('play.close'));
+    close.type = 'button'; close.addEventListener('click', function () { codexEl.close(); });
+    var entries = codexEntries(codexTab), found = entries.filter(codexKnown).length;
+    var left = el('section', 'codex-page'), right = el('section', 'codex-page codex-detail');
+    var title = el('h2', '', say('codex.title'));
+    title.id = 'codex-title';
+    left.appendChild(title);
+    left.appendChild(el('p', 'codex-progress', say(CODEX_TABS.filter(function (tb) { return tb[0] === codexTab; })[0][1]) + ' · ' + say('codex.progress', found + ' / ' + entries.length)));
+    var grid = el('div', 'codex-grid');
+    entries.forEach(function (e, i) {
+      var known = codexKnown(e), b = el('button');
+      b.type = 'button'; b.title = known ? e.name : say('codex.unknown'); b.setAttribute('aria-pressed', String(i === codexPick));
+      b.appendChild(known ? e.icon() : silhouette(e.icon()));
+      b.addEventListener('click', function () { codexPick = i; renderCodex('.codex-grid'); });
+      grid.appendChild(b);
+    });
+    left.appendChild(grid);
+    if (!entries.length) left.appendChild(el('p', 'codex-locked', say('play.offline')));
+    if (entries[codexPick]) codexDetail(right, entries[codexPick]);
+    var spread = el('div', 'codex-spread');
+    spread.appendChild(left); spread.appendChild(right);
+    book.appendChild(spread); book.appendChild(tabs); book.appendChild(close);
+    codexEl.appendChild(book);
+    var f = focus && codexEl.querySelector(focus + ' [aria-pressed="true"]');
+    if (f) f.focus();
+  }
+  function codexDetail(host, e) {
+    var known = codexKnown(e);
+    function box(label, text) { var b = el('div', 'codex-box'); b.appendChild(el('strong', '', label)); b.appendChild(el('p', '', text)); host.appendChild(b); }
+    host.appendChild(known ? e.icon() : silhouette(e.icon()));
+    host.appendChild(el('h3', '', known ? e.name : say('codex.unknown')));
+    if (e.item) {
+      var tags = e.item.tags || [], rc = recipeOf(e.item.id);
+      if (known && tags.length) { var row = el('div', 'codex-tags'); tags.forEach(function (t) { row.appendChild(el('span', '', say('tag.' + t))); }); host.appendChild(row); }
+      if (codexTab === 'meals') {
+        box(say('codex.recipe'), !rc ? say('codex.junk') : known ? recipeText(rc) : rc.needs && rc.needs.length ? say('codex.hint', tagName(rc.needs[0][0])) : say('codex.unknown'));
+        if (known) box(say('codex.effect'), rc && rc.buff ? buffLine(rc) : say('play.noBuff'));
+      }
+      if (known) host.appendChild(el('p', '', tags.indexOf('tool') >= 0 ? say('codex.notSold') : say('codex.sell', e.item.sell)));
+    } else {
+      var c = e.creature;
+      box(say('codex.zone'), say('zone.' + c.zone));
+      box(say('codex.drops'), (c.drops || []).map(function (d) { return hasCodex('item:' + d[0]) ? itemName(d[0]) : say('codex.unknown'); }).join(', '));
+      if (c.needs) host.appendChild(el('p', '', say('codex.needs', itemName(c.needs))));
+      if (known) host.appendChild(el('p', '', say('creatureDesc.' + c.kind)));
+    }
+    if (!known) host.appendChild(el('p', 'codex-locked', say('codex.locked')));
   }
 
   // 짓기 모드: 고른 것을 누르는 칸에(허물기면 그 칸 맨 위 것을 허묾), 아래 막대에 고른 것과 끝내기
@@ -1285,9 +1884,15 @@
     var step = Math.floor(t / STEP) % SAMPLES;
     sctx.drawImage(frames[step], 0, 0);
     sctx.drawImage(buildGround, 0, 0);
-    // 세운 것과 움직이는 것: 발 자리가 위인 것부터(같으면 움직이는 것이 앞)
-    var moving = dynamicStanding.slice();
+    if (!still) drawSparkles(sctx, now, view);
+    // 세운 것과 움직이는 것: 발 자리가 위인 것부터(같으면 움직이는 것이 앞). 동물 자리는 화면 밖이어도 매번 셈(누를 때 씀)
+    var moving = dynamicStanding.slice(), st = serverNow();
     cropDraws(t, moving);
+    beasts.forEach(function (b) {
+      beastAt(b, st);
+      if (b.hidden || b.x < view.x0 - 10 || b.x > view.x1 + 10 || b.y < view.y0 || b.y > view.y1 + 16) return;
+      moving.push({ base: b.y, draw: function (ctx) { drawBeast(ctx, b, t); } });
+    });
     all.forEach(function (c) {
       var base = c.seat ? c.seat[1] + 8 : c.y;
       moving.push({ base: base + 0.5, draw: function (ctx) { drawChick(ctx, c, t); } });
@@ -1296,7 +1901,7 @@
     var mi = 0;
     for (var i = 0; i < standing.length; i++) {
       var o = standing[i];
-      while (mi < moving.length && moving[mi].base <= o.base) moving[mi++].draw(sctx);
+      while (mi < moving.length && moving[mi].base <= o.base) moving[mi++].draw(sctx, t);
       if (door && o === door.draw && door.open > 0.5) continue;
       var id = spriteAt(o.id, step), r = sprites[id];
       if (o.x + r[2] < view.x0 || o.x > view.x1 || o.y + r[3] < view.y0 || o.y > view.y1) continue;
@@ -1311,14 +1916,16 @@
       if (bush !== undefined && bushLeft(bush) > 0) id = world.bushes[bush][3];
       paint(sctx, id, o.x, o.y);
     }
-    for (; mi < moving.length; mi++) moving[mi].draw(sctx);
+    for (; mi < moving.length; mi++) moving[mi].draw(sctx, t);
     drawJobs(sctx);
     // 다 된 청사진이 있으면 서버에서 새로 받기(몇 초에 한 번)
     if (S.jobs.length && now - jobRefreshAt > 3000 && S.jobs.some(function (j) { return j.end_ms <= serverNow(); })) { jobRefreshAt = now; refresh(); }
     world.overhead.forEach(function (d) { paint(sctx, spriteAt(d[0], step), d[1], d[2]); });
     butterflies.forEach(function (b) { if (!b.gone) drawButterfly(sctx, b, now); });
-    // 누른 타일 표시
-    if (infoTarget && !info.hidden) {
+    drawPoofs(sctx, now);
+    // 누른 타일 표시(동물은 움직이니 타일 대신 설명만 따라다님)
+    var heldBeast = infoTarget && !info.hidden && infoTarget.type === 'creature' ? infoTarget.b : null;
+    if (infoTarget && !info.hidden && !heldBeast) {
       sctx.lineWidth = 2 / cam.z;
       sctx.strokeStyle = 'rgba(20,16,8,0.55)'; sctx.strokeRect(infoAt.x * T - 1 / cam.z, infoAt.y * T - 1 / cam.z, T + 2 / cam.z, T + 2 / cam.z);
       sctx.strokeStyle = 'rgba(255,255,255,0.95)'; sctx.strokeRect(infoAt.x * T + 1 / cam.z, infoAt.y * T + 1 / cam.z, T - 2 / cam.z, T - 2 / cam.z);
@@ -1343,13 +1950,14 @@
       s.el.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px) translate(-50%,-100%)';
     });
     if (infoTarget && !info.hidden) {
-      var ip = toScreen(infoAt.x * T + T / 2, infoAt.y * T);
+      var ip = heldBeast ? toScreen(heldBeast.x, heldBeast.y - 12 - heldBeast.lift) : toScreen(infoAt.x * T + T / 2, infoAt.y * T);
       info.style.transform = 'translate(' + Math.round(ip.x) + 'px,' + Math.round(ip.y - 6) + 'px) translate(-50%,-100%)';
       if (Math.floor(now / 1000) !== infoTick) { infoTick = Math.floor(now / 1000); renderInfo(); }
     }
+    if (Math.floor(now / 1000) !== chipTick) { chipTick = Math.floor(now / 1000); if (!panel.hidden && buffChips.length) updateBuffChips(); }
     if (now - spotSavedAt > 2000) { spotSavedAt = now; saveSpot(); }
     requestAnimationFrame(frame);
   }
-  var infoTick = 0, spotSavedAt = 0, jobRefreshAt = 0;
+  var infoTick = 0, chipTick = 0, spotSavedAt = 0, jobRefreshAt = 0;
   requestAnimationFrame(frame);
 })(document.currentScript);
