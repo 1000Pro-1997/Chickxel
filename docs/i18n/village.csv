@@ -91,7 +91,9 @@ play.queued,차례 기다리는 중({item} 뒤 시작),Waiting its turn (starts 
 play.cancel,취소,Cancel
 play.placed,청사진을 놓았어요. 하나씩 1시간에 걸쳐 지어요.,Blueprint placed. Each one takes an hour to build.
 play.removing,허물 곳으로 표시했어요. 1시간에 걸쳐 허물고 재료는 돌려받지 못해요.,Marked for removal. It takes an hour and gives nothing back.
-play.leaveNote,마을 주민이 아니면 마을을 떠날 때 짓던 청사진이 사라지고 재료는 돌려받아요.,"If you are not a resident, your blueprints vanish when you leave and the materials come back."
+play.lockSupporter,후원자 전용,Supporters only
+play.lockLogin,로그인 필요,Sign in first
+play.lockLot,땅을 먼저 고르세요,Pick a lot first
 play.me,나,Me
 play.fish,낚시하기,Fish
 play.net,나비 잡기,Catch the butterfly

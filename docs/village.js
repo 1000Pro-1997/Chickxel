@@ -1556,38 +1556,50 @@
     } else if (panelTab === 'cook') {
       if (cookSpot) renderCook(body);
     } else {
-      var note = buildNote();
-      if (note) body.appendChild(el('p', 'play-note', note));
-      if (S.me.actor !== 'g' && !S.me.supporter) body.appendChild(el('p', 'play-note', say('play.leaveNote')));
+      // 허물기는 맨 위, 지을 수 없는 줄은 반투명 검정 + 자물쇠(후원자 전용 / 로그인 필요 / 땅 먼저 고르기)
+      var rm = el('button', 'play-remove', say('play.remove'));
+      rm.type = 'button'; rm.disabled = S.me.actor === 'g';
+      rm.addEventListener('click', function () { setBuild('remove'); closePanel(); });
+      body.appendChild(rm);
+      body.appendChild(el('p', 'play-note', say('play.removeNote')));
       S.catalog.builds.forEach(function (b) {
-        var row = el('div', 'play-row');
+        var row = el('div', 'play-row'), lock = lockReason(b);
         row.appendChild(itemIcon(b.id));
         row.appendChild(el('span', 'play-row-name', say('build.' + b.id)));
         var costText = Object.keys(b.cost || {}).map(function (k) { return itemName(k) + ' ' + b.cost[k]; }).join(', ');
         row.appendChild(el('span', 'play-row-price', costText));
-        var btn = el('button', '', say('play.build'));
-        btn.type = 'button'; btn.disabled = !canBuild(b);
-        btn.addEventListener('click', function () { setBuild(b.id); closePanel(); });
-        row.appendChild(btn);
+        if (lock) {
+          row.classList.add('locked');
+          var veil = el('span', 'play-lock');
+          veil.appendChild(lockIcon());
+          veil.appendChild(el('span', '', say(lock)));
+          row.appendChild(veil);
+        } else {
+          var btn = el('button', '', say('play.build'));
+          btn.type = 'button';
+          btn.addEventListener('click', function () { setBuild(b.id); closePanel(); });
+          row.appendChild(btn);
+        }
         body.appendChild(row);
       });
-      body.appendChild(el('p', 'play-note', say('play.removeNote')));
-      var rm = el('button', '', say('play.remove'));
-      rm.type = 'button'; rm.disabled = S.me.actor === 'g';
-      rm.addEventListener('click', function () { setBuild('remove'); closePanel(); });
-      body.appendChild(rm);
     }
   }
-  function buildNote() {
-    if (S.me.actor === 'g') return say('play.guestBuild');
-    if (!S.me.supporter) return say('play.lotOnly');
-    if (!S.me.lot) return say('play.noLot');
-    return '';
+  // 지을 수 없는 까닭(글 키), 지을 수 있으면 null
+  function lockReason(b) {
+    if (b.where === 'anywhere') return S.me.actor === 'g' ? 'play.lockLogin' : null;
+    if (!S.me.supporter) return 'play.lockSupporter';
+    return S.me.lot ? null : 'play.lockLot';
   }
-  function canBuild(b) {
-    if (S.me.actor === 'g') return false;
-    if (b.where === 'anywhere') return true;
-    return !!(S.me.supporter && S.me.lot);
+  // 자물쇠(24×24 선 아이콘, Lucide lock)
+  function lockIcon() {
+    var ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('class', 'icon'); svg.setAttribute('aria-hidden', 'true');
+    [['rect', { x: 3, y: 11, width: 18, height: 11, rx: 2 }], ['path', { d: 'M7 11V7a5 5 0 0 1 10 0v4' }]].forEach(function (p) {
+      var e = document.createElementNS(ns, p[0]);
+      Object.keys(p[1]).forEach(function (k) { e.setAttribute(k, p[1][k]); });
+      svg.appendChild(e);
+    });
+    return svg;
   }
   function slotInfo(s) {
     var box = el('div', 'play-slot-info'), it = S.items[s.item], rc = recipeOf(s.item);
