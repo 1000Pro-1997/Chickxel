@@ -5,7 +5,7 @@ namespace Chickxel.App;
 
 /// <summary>
 /// 스킨 설정 창(모드리스, 하나만): 위 "스킨 프리셋" 카드 줄(썸네일 = 그 프리셋을 입힌 지금 프레임), 아래 "레이어 스킨" — 스킨이 둘 이상인 레이어마다
-/// (타임라인처럼 위→아래, 나무 깊이만큼 들여 써서) 스킨 카드 줄. 카드를 누르면 바로 입히고, 우클릭 메뉴로 복제·이름·삭제·순서를 고친다
+/// (타임라인처럼 위→아래, 나무 깊이만큼 들여 써서) 스킨 카드 묶음(창 폭에서 줄을 바꿔 늘어놓고, 레이어 이름 줄을 누르면 접고 편다). 카드를 누르면 바로 입히고, 우클릭 메뉴로 복제·이름·삭제·순서를 고친다
 /// (실행취소됨 — 이 창에서도 실행취소·다시 실행 단축키가 듣는다). 스킨 카드를 Ctrl/⌘+클릭하면 프리셋에 넣을 스킨으로 고르고(레이어마다 하나),
 /// 아래 "프리셋으로 등록…"이 고른 스킨(고른 것이 없으면 지금 스킨 전체)을 프리셋으로 등록한다.
 /// 프로젝트 변경·현재 프레임 변경·다른 프로젝트 열기 때 약 100ms 늦춰 다시 만든다(그리는 중에는 끝날 때까지 미룸).
@@ -17,7 +17,6 @@ public sealed class SkinManagerWindow : Window
     private const string Page = "parts-skin-manager";
     private const string PresetsPage = "parts-outfits";
     private static readonly Cursor HandCursor = new(StandardCursorType.Hand);
-    private static readonly Cursor PanCursor = new(StandardCursorType.SizeWestEast);
     /// <summary>처음 크기(예전 680×720의 1.7배 — 화면보다 크면 화면 안으로 줄임).</summary>
     private const double StartWidth = 680 * 1.7, StartHeight = 720 * 1.7;
 
@@ -39,8 +38,8 @@ public sealed class SkinManagerWindow : Window
     /// <summary>강조할 레이어(칩·메뉴로 열었을 때 — 스킨이 하나뿐이어도 줄을 보임), 다음 다시 만들기에서 그 줄로 스크롤할지.</summary>
     private Layer? _focus;
     private bool _scrollToFocus;
-    /// <summary>레이어 줄의 가로 스크롤 위치(카드를 눌러 다시 만들어도 보던 자리 그대로).</summary>
-    private readonly Dictionary<Layer, double> _scrollX = new(ReferenceEqualityComparer.Instance);
+    /// <summary>접어 둔 레이어 줄(카드를 눌러 다시 만들어도 접은 채 그대로).</summary>
+    private readonly HashSet<Layer> _folded = new(ReferenceEqualityComparer.Instance);
 
     private SkinManagerWindow(EditorContext ctx)
     {
@@ -133,54 +132,6 @@ public sealed class SkinManagerWindow : Window
     }
 
     /// <summary>
-    /// 레이어 줄의 카드를 한 가로 스크롤로 묶고, 카드 사이 빈 곳을 잡아 좌우로 끌면 통째로 옮긴다.
-    /// 카드·단추는 누르기를 먼저 처리하므로 여기까지 오지 않는다(카드 끌기 = 순서 바꾸기 그대로).
-    /// </summary>
-    private ScrollViewer PanScroll(Layer layer, Control content)
-    {
-        var sv = new ScrollViewer
-        {
-            Content = content,
-            HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
-            VerticalScrollBarVisibility = ScrollBarVisibility.Disabled,
-            Background = Brushes.Transparent,
-        };
-        Avalonia.Point? press = null;
-        double pressOffset = 0;
-        sv.PointerPressed += (_, e) =>
-        {
-            if (!e.GetCurrentPoint(sv).Properties.IsLeftButtonPressed) return;
-            press = e.GetPosition(sv);
-            pressOffset = sv.Offset.X;
-            sv.Cursor = PanCursor;
-            e.Pointer.Capture(sv);
-            e.Handled = true;
-        };
-        sv.PointerMoved += (_, e) =>
-        {
-            if (press is not { } start) return;
-            double max = Math.Max(0, sv.Extent.Width - sv.Viewport.Width);
-            sv.Offset = sv.Offset.WithX(Math.Clamp(pressOffset - (e.GetPosition(sv).X - start.X), 0, max));
-        };
-        void End()
-        {
-            press = null;
-            sv.Cursor = null;
-        }
-        sv.PointerReleased += (_, e) =>
-        {
-            if (press is null) return;
-            End();
-            e.Pointer.Capture(null);
-        };
-        sv.PointerCaptureLost += (_, _) => End();
-        sv.ScrollChanged += (_, _) => _scrollX[layer] = sv.Offset.X;
-        if (_scrollX.TryGetValue(layer, out var x) && x > 0)
-            Dispatcher.UIThread.Post(() => sv.Offset = sv.Offset.WithX(x), DispatcherPriority.Loaded);
-        return sv;
-    }
-
-    /// <summary>
     /// 스킨 설정 창을 연다(이미 열려 있으면 앞으로). <paramref name="focus"/>가 있으면 그 레이어 줄을 강조하고 그 줄로 스크롤한다
     /// (스킨이 하나뿐인 레이어도 줄을 보여 거기서 스킨을 더할 수 있다).
     /// </summary>
@@ -248,7 +199,7 @@ public sealed class SkinManagerWindow : Window
         _presetWarning = null;
         _scrollToFocus = false;
         _picked.Clear();
-        _scrollX.Clear();
+        _folded.Clear();
         Schedule();
     }
 
@@ -456,7 +407,7 @@ public sealed class SkinManagerWindow : Window
 
     // ───────────── 레이어 스킨 ─────────────
 
-    /// <summary>레이어 한 줄(나무 깊이만큼 들여 씀): 이름 + 스킨 카드(끌어서 순서, 맨 앞 = 기본) + 새 스킨/복제.</summary>
+    /// <summary>레이어 한 줄(나무 깊이만큼 들여 씀): 이름 줄(누르면 접고 폄) + 스킨 카드(줄 바꿈, 끌어서 순서, 맨 앞 = 기본) + 새 스킨/복제.</summary>
     private Control LayerRow(SpriteProject p, Layer layer, int index, int frame)
     {
         bool focused = ReferenceEquals(layer, _focus);
@@ -470,17 +421,18 @@ public sealed class SkinManagerWindow : Window
             Margin = new Thickness(0, 0, 0, 4),
         };
 
-        // 카드는 한 줄로 늘어놓아 끌어서 순서를 바꾼다(맨 앞 = 기본 스킨). 누르기만 하면 그 스킨을 입힌다.
-        var cards = new StackPanel { Orientation = Orientation.Horizontal };
+        // 카드는 창 폭에서 줄을 바꿔 늘어놓고 끌어서 순서를 바꾼다(맨 앞 = 기본 스킨). 누르기만 하면 그 스킨을 입힌다.
+        var cards = new WrapPanel { Orientation = Orientation.Horizontal };
         var drag = new DragReorder(Orientation.Horizontal);
         drag.Moved += (from, to) => Dispatcher.UIThread.Post(() => SkinOps.MoveSkin(_ctx, layer, from, to));
         var skins = layer.Skins;
+        // 카드 그림 = 타임라인 칸과 같은 썸네일(효과 없이)을 이 레이어 스킨들이 칠한 자리로 자른 것(그린 것만 꽉 차게 — SpriteProject.RenderSkinThumbnails)
+        var thumbs = p.RenderSkinThumbnails(index, frame, skins);
         _picked.TryGetValue(layer, out var picked);
         for (int i = 0; i < skins.Count; i++)
         {
             var skin = skins[i];
-            // 카드 그림 = 타임라인 칸과 같은 썸네일(효과 없이, 그 레이어 자리로 자름 — SpriteProject.RenderCelThumbnail)
-            var bmp = p.RenderCelThumbnail(index, frame, skin) is { } thumb ? Track(thumb) : null;
+            var bmp = thumbs[i] is { } thumb ? Track(thumb) : null;
             var card = Card(bmp, CardThumb, i == 0 ? string.Format(global::System.Globalization.CultureInfo.CurrentCulture, UiStrings.S_SkinManagerWindow_GroupRow_3C53E562C4, skin.Name) : skin.Name,
                     ReferenceEquals(skin, layer.ActiveSkin), ReferenceEquals(skin, picked), missing: false, empty: SizeOf(p, layer, index))
                 .HelpAt(Page, anchor: "In a card's right-click menu");
@@ -496,6 +448,11 @@ public sealed class SkinManagerWindow : Window
         // 단추는 카드 줄 끝에(등록하지 않은 줄이라 끄는 동안 제자리를 지킨다).
         cards.Children.Add(new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(4, 0), Children = { add, dup } });
 
+        // 이름 줄을 누르면 카드 묶음을 접고 편다(접은 레이어는 기억해 다시 만들어도 접힌 채)
+        var head = new Border { Child = name };
+        var body = (FoldBody)Ui.FoldableHeader(head, cards);
+        if (_folded.Contains(layer)) body.SetOpen(false, animate: false);
+        body.OpennessChanged += () => { if (body.IsOpen) _folded.Remove(layer); else _folded.Add(layer); };
         return new Border
         {
             Margin = new Thickness(p.DepthOf(layer) * IndentStep, 0, 0, 0),
@@ -504,7 +461,7 @@ public sealed class SkinManagerWindow : Window
             BorderThickness = new Thickness(focused ? 2 : 1),
             CornerRadius = new CornerRadius(3),
             Padding = new Thickness(6),
-            Child = new StackPanel { Children = { name, PanScroll(layer, cards) } },
+            Child = new StackPanel { Children = { head, body } },
         }.HelpAt(Page, anchor: "A skin card is the thumbnail");
     }
 

@@ -4013,6 +4013,7 @@ TOML (Codex CLI and the ChatGPT desktop app):
   <data name="Timeline_AddSkinToLayer" xml:space="preserve"><value>Add skin</value></data>
   <data name="Timeline_AddSkinToLayer_Copy" xml:space="preserve"><value>Duplicate current drawing…</value></data>
   <data name="Timeline_AddSkinToSubtree" xml:space="preserve"><value>With children…</value></data>
+  <data name="Timeline_SkinMenuPreview" xml:space="preserve"><value>Show as previews</value></data>
   <data name="Timeline_AddSkin_Prompt" xml:space="preserve"><value>Name of the new skin for "{0}":</value></data>
   <data name="Timeline_AddSkinToSubtree_Prompt" xml:space="preserve"><value>Name of the skin to add to "{0}" and all its descendants (a skin preset with the same name is created too):</value></data>
   <data name="Timeline_AddSkinToSubtree_Done" xml:space="preserve"><value>Added skin "{2}" to "{0}" and {1} descendant layers and saved it as skin preset "{3}".</value></data>

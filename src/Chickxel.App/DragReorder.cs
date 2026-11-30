@@ -133,6 +133,8 @@ public sealed class ReorderAutoScroll
 /// 그 줄이 불투명한 강조 바탕으로 떠서(다른 줄 위에) 포인터를 따라오고, 다른 줄은 120ms 동안 미끄러져 놓을 자리에 틈을 연다(같은 부모의 고정된 줄도 함께 다시 쌓임).
 /// 놓으면 <see cref="Moved"/>(원래 번호, 옮긴 뒤 번호)를 한 번 부른다 — 부르는 쪽이 실행취소 한 단계로 반영하고 목록을 다시 만든다.
 /// Esc · 붙잡기를 잃음 · 목록 옆(가로축) 밖에서 놓기는 취소(줄이 제자리로 돌아감). 스크롤되는 목록이면 가장자리에서 자동으로 스크롤한다.
+/// 부모가 <see cref="WrapPanel"/>이면(줄 바꿈 카드 묶음) 칸이 가로·세로로 따라오고, 놓을 자리는 끄는 칸 가운데에서 가장 가까운 칸 자리,
+/// 다른 칸은 미리보기 순서대로 칸 자리들을 차례로 채운다(칸 크기가 같다고 봄). 이때는 묶음 밖으로 크게 벗어나 놓으면 취소하고 자동 스크롤은 없다.
 /// 누르기만 하고 떼면 아무것도 하지 않으므로 클릭(고르기)은 그대로 된다. 단추·체크 상자·글 상자를 누른 것은 끌기가 아니다.
 /// </summary>
 public sealed class DragReorder
@@ -151,11 +153,14 @@ public sealed class DragReorder
     private List<Control> _siblings = new();
     private double[] _starts = [], _sizes = [];
     private int[] _itemSibling = [];
+    /// <summary>줄 바꿈 묶음(<see cref="WrapPanel"/>)에서 끄는 중인지와, 그때 형제 칸들의 제자리.</summary>
+    private bool _wrap;
+    private Rect[] _rects = [];
     private int _to;
     private Avalonia.Point _lastInScroll, _lastInPanel;
     private IPointer? _pointer;
     private TopLevel? _top;
-    private readonly Dictionary<Control, ReorderTween> _tweens = new();
+    private readonly Dictionary<Control, ReorderTween> _tweens = new(), _tweensY = new();
     private readonly DispatcherTimer _anim = new() { Interval = TimeSpan.FromMilliseconds(16) };
     private readonly ReorderAutoScroll _autoScroll;
     /// <summary>뜬 줄의 원래 바탕(직접 정했던 값, 아니면 스타일 값으로 되돌리도록 null 속성).</summary>
@@ -269,8 +274,9 @@ public sealed class DragReorder
         if (_from < 0 || !ReferenceEquals(_handle, handle)) return;
         if (!_dragging) { _from = -1; return; }
         e.Handled = true;
-        // 목록 옆(가로축)으로 크게 벗어나 놓으면 취소.
-        bool outside = _scroll is { } sv ? Across(e.GetPosition(sv)) is var c && (c < -32 || c > Across(sv.Bounds.Size) + 32)
+        // 목록 옆(가로축)으로 크게 벗어나 놓으면 취소(줄 바꿈 묶음은 묶음 밖 어디로든).
+        bool outside = _wrap && _panel is { } box ? !new Rect(box.Bounds.Size).Inflate(32).Contains(e.GetPosition(box))
+            : _scroll is { } sv ? Across(e.GetPosition(sv)) is var c && (c < -32 || c > Across(sv.Bounds.Size) + 32)
             : _panel is { } panel && Across(e.GetPosition(panel)) is var d && (d < -32 || d > Across(panel.Bounds.Size) + 32);
         End(commit: !outside, animate: outside);
     }
@@ -285,25 +291,30 @@ public sealed class DragReorder
     {
         var panel = _panel!;
         // 같은 부모의 모든 줄(고정된 줄 포함)을 제자리 순서로: 등록한 줄은 자리를 바꾸고 나머지는 자리(번호)를 지킨다.
-        _siblings = panel.Children.Where(c => c.IsVisible).OrderBy(c => Along(c.Bounds)).ToList();
+        // 줄 바꿈 묶음은 배치 차례(위 줄부터, 줄 안은 왼쪽부터).
+        _wrap = panel is WrapPanel;
+        var visible = panel.Children.Where(c => c.IsVisible);
+        _siblings = (_wrap ? visible.OrderBy(c => c.Bounds.Y).ThenBy(c => c.Bounds.X) : visible.OrderBy(c => Along(c.Bounds))).ToList();
         _itemSibling = _items.Select(x => _siblings.IndexOf(x.Item)).ToArray();
-        if (_itemSibling.Any(s => s < 0)) { _from = -1; _siblings = new(); return; }
+        if (_itemSibling.Any(s => s < 0)) { _from = -1; _siblings = new(); _wrap = false; return; }
         _starts = _siblings.Select(c => Along(c.Bounds)).ToArray();
         _sizes = _siblings.Select(c => Length(c.Bounds)).ToArray();
+        _rects = _siblings.Select(c => c.Bounds).ToArray();
         _dragging = true;
         _pointer = pointer;
         _to = _from;
-        _scroll = panel.FindAncestorOfType<ScrollViewer>();
+        _scroll = _wrap ? null : panel.FindAncestorOfType<ScrollViewer>();
         foreach (var c in _siblings)
         {
             c.RenderTransform = new TranslateTransform();
             _tweens[c] = default;
+            _tweensY[c] = default;
         }
         var dragged = _items[_from].Item;
         dragged.ZIndex = 100;
         dragged.Opacity = 1;
         Lift(dragged);
-        dragged.Cursor = new Cursor(_axis == Orientation.Vertical ? StandardCursorType.SizeNorthSouth : StandardCursorType.SizeWestEast);
+        dragged.Cursor = new Cursor(_wrap ? StandardCursorType.SizeAll : _axis == Orientation.Vertical ? StandardCursorType.SizeNorthSouth : StandardCursorType.SizeWestEast);
         pointer.Capture(_handle);
         _top = TopLevel.GetTopLevel(panel);
         _top?.AddHandler(InputElement.KeyDownEvent, OnKeyDown, RoutingStrategies.Tunnel);
@@ -334,6 +345,7 @@ public sealed class DragReorder
     private void Update()
     {
         if (!_dragging) return;
+        if (_wrap) { UpdateWrap(); return; }
         long now = System.Diagnostics.Stopwatch.GetTimestamp();
         int fromSib = _itemSibling[_from];
         double offset = Along(_lastInPanel) - Along(_press);
@@ -362,6 +374,43 @@ public sealed class DragReorder
         Animate();
     }
 
+    /// <summary>줄 바꿈 묶음: 끄는 칸은 묶음 안에서 포인터를 따라오고, 놓을 자리는 그 가운데에서 가장 가까운 칸 자리.</summary>
+    private void UpdateWrap()
+    {
+        long now = System.Diagnostics.Stopwatch.GetTimestamp();
+        int fromSib = _itemSibling[_from];
+        var home = _rects[fromSib];
+        var size = _panel!.Bounds.Size;
+        double dx = Math.Clamp(_lastInPanel.X - _press.X, -home.X, Math.Max(-home.X, size.Width - home.Right));
+        double dy = Math.Clamp(_lastInPanel.Y - _press.Y, -home.Y, Math.Max(-home.Y, size.Height - home.Bottom));
+        var center = home.Center + new Avalonia.Point(dx, dy);
+        // 등록한 칸들의 자리(배치 차례) — 등록 순서와 배치 차례가 같다
+        var slots = _itemSibling.OrderBy(s => s).ToArray();
+        int to = 0;
+        double best = double.MaxValue;
+        for (int k = 0; k < slots.Length; k++)
+        {
+            var v = _rects[slots[k]].Center - center;
+            double d = v.X * v.X + v.Y * v.Y;
+            if (d < best) { best = d; to = k; }
+        }
+        _to = to;
+        var order = ReorderCore.Order(_items.Count, _from, _to);
+        for (int k = 0; k < order.Length; k++)
+        {
+            var c = _siblings[_itemSibling[order[k]]];
+            var own = _rects[_itemSibling[order[k]]];
+            var tx = _tweens[c];
+            var ty = _tweensY[c];
+            bool dragged = order[k] == _from;
+            tx.Go(dragged ? dx : _rects[slots[k]].X - own.X, now, animate: !dragged);
+            ty.Go(dragged ? dy : _rects[slots[k]].Y - own.Y, now, animate: !dragged);
+            _tweens[c] = tx;
+            _tweensY[c] = ty;
+        }
+        Animate();
+    }
+
     private void Animate()
     {
         long now = System.Diagnostics.Stopwatch.GetTimestamp();
@@ -371,10 +420,17 @@ public sealed class DragReorder
             if (!_tweens.TryGetValue(c, out var tween)) continue;
             moving |= !tween.Settle(now);
             _tweens[c] = tween;
+            var tweenY = default(ReorderTween);
+            if (_wrap && _tweensY.TryGetValue(c, out tweenY))
+            {
+                moving |= !tweenY.Settle(now);
+                _tweensY[c] = tweenY;
+            }
             if (c.RenderTransform is TranslateTransform t)
             {
                 double v = tween.At(now);
-                if (_axis == Orientation.Vertical) t.Y = v;
+                if (_wrap) { t.X = v; t.Y = tweenY.At(now); }
+                else if (_axis == Orientation.Vertical) t.Y = v;
                 else t.X = v;
             }
         }
@@ -417,7 +473,10 @@ public sealed class DragReorder
         // 취소: 모든 줄이 제자리로 미끄러져 돌아간다.
         long now = System.Diagnostics.Stopwatch.GetTimestamp();
         foreach (var c in _siblings)
+        {
             if (_tweens.TryGetValue(c, out var tween)) { tween.Go(0, now, animate: true); _tweens[c] = tween; }
+            if (_tweensY.TryGetValue(c, out var tweenY)) { tweenY.Go(0, now, animate: true); _tweensY[c] = tweenY; }
+        }
         Animate();
     }
 
@@ -432,5 +491,7 @@ public sealed class DragReorder
         }
         _siblings = new();
         _tweens.Clear();
+        _tweensY.Clear();
+        _wrap = false;
     }
 }

@@ -218,6 +218,26 @@ public sealed partial class SpriteProject
     }
 
     /// <summary>
+    /// 한 레이어의 여러 스킨 카드 그림(스킨 설정·스킨 고르기 창): 스킨마다 <see cref="RenderCelThumbnail"/>을 그린 뒤, 모든 스킨에서 칠한 픽셀을 합친 자리로 잘라
+    /// 캔버스·부위 크기가 아니라 그린 것만 꽉 차게 보인다(같은 레이어 카드끼리는 같은 자리·배율이라 크기·위치를 견줄 수 있다). 빈 셀은 null.
+    /// </summary>
+    public PixelImage?[] RenderSkinThumbnails(int layerIndex, int frameIndex, IReadOnlyList<Skin> skins)
+    {
+        var images = new PixelImage?[skins.Count];
+        var drawn = Rectangle.Empty;
+        for (int i = 0; i < skins.Count; i++)
+        {
+            if (RenderCelThumbnail(layerIndex, frameIndex, skins[i]) is not { } image) continue;
+            images[i] = image;
+            if (image.GetOpaqueBounds() is { IsEmpty: false } r) drawn = drawn.IsEmpty ? r : Rectangle.Union(drawn, r);
+        }
+        if (drawn.IsEmpty) return images;
+        for (int i = 0; i < images.Length; i++)
+            if (images[i] is { } image && drawn.Size != image.Size) images[i] = image.Crop(drawn);
+        return images;
+    }
+
+    /// <summary>
     /// 효과를 끈 프레임 합성 순서표(캔버스에서 효과 보기를 끈 화면 — 고칠 그림 그대로): 보이는 레이어 셀을 그리는 차례대로 제자리에 불투명도(조상까지 곱한 값)로 겹치고
     /// 레이어 효과는 그리지 않는다. 다만 칠한 픽셀이 없는 일반 레이어 셀에 효과가 그림을 만들면(글씨 효과 등) 그 레이어는 효과까지
     /// (<see cref="PlanCelThumbnail"/>와 같은 규칙). <paramref name="layerFilter"/>가 false인 레이어는 자기 그림을 뺀다(자식은 따로 거름).

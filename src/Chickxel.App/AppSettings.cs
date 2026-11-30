@@ -41,6 +41,8 @@ public sealed class AppSettings
     public bool FilesVisible { get; set; } = true;
     /// <summary>왼쪽 칸의 효과 목록(도구 막대 효과 단추)을 보이는지 — 파일 브라우저와 함께 켜면 위아래로 나눔.</summary>
     public bool EffectListVisible { get; set; }
+    /// <summary>타임라인 스킨 칩 메뉴에서 스킨 목록을 이름 대신 그림 카드로 보이는지("미리보기로 보기").</summary>
+    public bool SkinMenuPreview { get; set; }
     /// <summary>효과 목록 패널에서 즐겨찾기한 효과·프리셋(상자 열쇠 <see cref="EffectTile.Key"/> — 에셋 ID, 앱에 든 효과는 <c>effect:</c> + 종류 ID). 목록 맨 위에 보인다.</summary>
     public List<string> EffectFavorites { get; set; } = new();
     public int LeftWidth { get; set; } = 230;

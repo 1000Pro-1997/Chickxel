@@ -9317,6 +9317,7 @@ TOML(Codex CLI·ChatGPT 데스크톱 앱):
   <data name="Timeline_AddSkinToLayer" xml:space="preserve"><value>스킨 추가</value><comment>레이어 우클릭 하위 메뉴·이름 입력 창 제목</comment></data>
   <data name="Timeline_AddSkinToLayer_Copy" xml:space="preserve"><value>지금 그림 복제…</value><comment>'스킨 추가' 하위 항목: 지금 스킨 그림을 복제한 새 스킨</comment></data>
   <data name="Timeline_AddSkinToSubtree" xml:space="preserve"><value>자식까지…</value><comment>'스킨 추가' 하위 항목(자식이 있을 때): 그 레이어와 자손 모두에 같은 이름 스킨 + 같은 이름 스킨 프리셋</comment></data>
+  <data name="Timeline_SkinMenuPreview" xml:space="preserve"><value>미리보기로 보기</value><comment>스킨 칩 메뉴의 체크 항목: 켜면 스킨 목록을 그림 카드로</comment></data>
   <data name="Timeline_AddSkin_Prompt" xml:space="preserve"><value>'{0}'에 더할 스킨 이름:</value><comment>{0}=레이어 이름</comment></data>
   <data name="Timeline_AddSkinToSubtree_Prompt" xml:space="preserve"><value>'{0}'와(과) 모든 자손 레이어에 더할 스킨 이름(같은 이름의 스킨 프리셋도 만듭니다):</value><comment>{0}=레이어 이름</comment></data>
   <data name="Timeline_AddSkinToSubtree_Done" xml:space="preserve"><value>'{0}'와(과) 자손 레이어 {1}개에 스킨 '{2}'를 더하고 스킨 프리셋 '{3}'(으)로 등록했습니다.</value><comment>{0}=레이어 이름, {1}=자손 수, {2}=새 스킨 이름, {3}=프리셋 이름</comment></data>

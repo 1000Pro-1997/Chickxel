@@ -78,11 +78,13 @@ public sealed class SkinPickerWindow : DialogBase
                 if (choices.Count == 0) continue;
                 var wrap = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(indent + 20, 0, 0, 2) }.HelpAt(page, anchor: "⑥");
                 int index = project.IndexOf(layer);
-                foreach (var skin in choices)
+                // 스킨 설정 카드와 같은 썸네일(효과 없이, 이 레이어 스킨들이 칠한 자리로 잘라 그린 것만 꽉 차게)
+                var thumbs = project.RenderSkinThumbnails(index, frame, choices);
+                for (int c = 0; c < choices.Count; c++)
                 {
+                    var skin = choices[c];
                     bool first = ReferenceEquals(skin, layer.BaseSkin);
-                    // 타임라인 칸·스킨 설정 카드와 같은 썸네일(효과 없이, 그 레이어 자리로 자름)
-                    var picture = project.RenderCelThumbnail(index, frame, skin) ?? new PixelImage(1, 1);
+                    var picture = thumbs[c] ?? new PixelImage(1, 1);
                     var skinBox = SkinBox(ImageUtil.MakeThumbnail(picture, ThumbSize),
                         first ? string.Format(global::System.Globalization.CultureInfo.CurrentCulture, UiStrings.S_SkinPickerWindow_SkinPickerWindow_20A6248C03, skin.Name) : skin.Name, options, skin);
                     skinBox.Tip(first

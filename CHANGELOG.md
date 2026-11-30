@@ -2,6 +2,25 @@
 
 When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This English file is the original; write the same section in Korean in `CHANGELOG.ko.md` with the same heading (`## vX.Y.Z (date)`). Optional `CHANGELOG.<language>.md` files use the same headings. Inside a section, give each change a one-line summary subheading (`### Subheading`) followed directly by two to five short bullet points (`- Sentence`). The release notes and the app's update window read these version sections, preferring the selected UI language and falling back to English.
 
+## v1.14.158 (2026-12-01)
+
+### Skin menu can show the skins as pictures
+- The skin chip menu on the timeline has a new Show as previews check item above Skin settings. When it is on, the skins appear as picture cards (six per row, the current one outlined in blue) and a click applies one.
+- The choice is remembered for next time.
+
+### Skin settings cards wrap and fold
+- In Skin settings, a layer's skin cards wrap onto new rows instead of scrolling sideways, and drag-to-reorder works across rows.
+- Click a layer's name row to fold or unfold its cards; folded layers stay folded while the window refreshes.
+
+### Skin cards show just what is drawn
+- Skin cards in Skin settings and Choose skins are cropped to what the layer's skins actually draw, so small parts such as eyes or a shirt fill the card instead of sitting tiny on the whole canvas.
+
+### Name boxes confirm with Enter
+- In every window that asks for a name (skins, presets, palettes, folders and more), Enter in the text box confirms and the OK button is blue. With the suggestion list open, Enter only picks from the list.
+
+### Other fixes and improvements
+- Korean input in name boxes works from the first key: switching between Korean and English with the Han/Eng key no longer fails until you paste something.
+
 ## v1.14.157 (2026-11-30)
 
 ### Paint on an empty parent layer

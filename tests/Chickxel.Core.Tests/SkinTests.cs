@@ -31,6 +31,27 @@ public class SkinTests
         return (p, g, head, arm);
     }
 
+    [Fact]
+    public void SkinThumbnails_CropToWhatTheSkinsDrew()
+    {
+        var p = new SpriteProject(8, 8);
+        var hair = p.AddPart(p.AddEmptyParent("body"), "Hair", 8, 8, new Point(0, 0));
+        Paint(p, hair, 0, 2, 1, Red);
+        var curly = p.AddSkin(hair, "curly");
+        Paint(p, hair, 0, 4, 3, Blue);
+        p.AddSkin(hair, "bald");
+
+        var thumbs = p.RenderSkinThumbnails(p.IndexOf(hair), 0, hair.Skins);
+
+        // 두 스킨이 칠한 자리를 합친 (2,1)–(4,3) 3×3으로, 같은 자리에서 잘림 · 빈 스킨은 null
+        Assert.Equal(new Size(3, 3), thumbs[0]!.Size);
+        Assert.Equal(Red, thumbs[0]![0, 0]);
+        Assert.Equal(new Size(3, 3), thumbs[1]!.Size);
+        Assert.Equal(Blue, thumbs[1]![2, 2]);
+        Assert.Same(curly, hair.Skins[1]);
+        Assert.Null(thumbs[2]);
+    }
+
     // ───────────── 모델 ─────────────
 
     [Fact]

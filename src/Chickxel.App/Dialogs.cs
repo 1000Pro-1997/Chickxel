@@ -449,7 +449,10 @@ public sealed class GridSettingsDialog : DialogBase
     public Size TileSize => new(_tileSize.Size.Width, _tileSize.Size.Height);
 }
 
-/// <summary>한 줄 입력(선택 목록 제안 포함 가능).</summary>
+/// <summary>
+/// 한 줄 입력(선택 목록 제안 포함 가능) — 이름 정하는 곳에 쓴다. 사용자가 따로 정한 예외로, 입력칸에서 Enter = 확인이고 확인 단추는 강조색(파란색)이다
+/// (제안 목록이 펼쳐져 있으면 Enter는 목록에서 고르기만 한다).
+/// </summary>
 public sealed class InputDialog : DialogBase
 {
     private readonly AutoCompleteBox _box;
@@ -466,11 +469,24 @@ public sealed class InputDialog : DialogBase
         };
         Body.Children.Add(Ui.Label(prompt));
         Body.Children.Add(_box);
+        OkButton.Background = AppTheme.AccentBrush;
+        OkButton.Foreground = Brushes.White;
+        OkButton.FontWeight = FontWeight.Bold;
+        OkButton.HorizontalContentAlignment = HorizontalAlignment.Center;
+        // 입력칸의 Enter = 확인(제안 목록이 펼쳐져 있으면 AutoCompleteBox가 목록에서 고르게 둔다). 안쪽 TextBox가 Enter를 먼저 가져가므로 내려가는 길(Tunnel)에서 받는다.
+        // 한글 조합 중 Enter는 입력기가 가져가 여기 오지 않는다.
+        _box.AddHandler(KeyDownEvent, (_, e) =>
+        {
+            if (e.Key != Key.Enter || _box.IsDropDownOpen || e.KeyModifiers != KeyModifiers.None) return;
+            e.Handled = true;
+            DialogResult = DialogResult.OK;
+        }, RoutingStrategies.Tunnel);
         Opened += (_, _) =>
         {
-            _box.Focus();
-            // 안쪽 TextBox의 글자를 모두 고른다.
+            // 안쪽 TextBox에 바로 포커스를 주고 글자를 모두 고른다. AutoCompleteBox에 먼저 주면 Avalonia가 입력기를 바깥 상자에 붙여
+            // 한/영 전환·한글 조합이 안 된다(ImeRefresh가 되살리지만 처음부터 맞게).
             if (_box.GetVisualDescendants().OfType<TextBox>().FirstOrDefault() is { } tb) { tb.Focus(); tb.SelectAll(); }
+            else _box.Focus();
         };
     }
 
