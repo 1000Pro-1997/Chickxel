@@ -349,12 +349,14 @@
   var plotSet = {};
   world.plots.forEach(function (p) { p.cells.forEach(function (c) { plotSet[key(c[0] / T, c[1] / T)] = true; }); });
   function isPlot(x, y) { return plotSet[key(x, y)] || has('ground', 'farm_plot', x, y); }
+  // 작물은 밭 칸 가운데에 심은 것처럼: 줄기 밑동(그림 아래 끝)이 칸 가운데에 오고, 위로는 윗칸까지 자란다
   function cropDraws(t, out) {
     Object.keys(S.crops).forEach(function (k) {
-      var c = S.crops[k], stage = cropStage(c), cx = c.x * T, cy = c.y * T, base = cy + 14, id, x, y, r;
-      if (stage < 3) { id = art.stages[stage]; r = sprites[id]; x = cx + Math.floor((T - r[2]) / 2); y = base - r[3]; }
-      else if (c.kind === 'wheat') { var list = art.crops.wheat; id = list[Math.floor(hash(c.x, c.y) * list.length)]; r = sprites[id]; x = cx + Math.floor((T - r[2]) / 2); y = cy + T - r[3]; }
-      else { var frs = art.crops[c.kind] || art.crops.carrot; id = frs[Math.floor(t / 700 + hash(c.x, c.y) * 4) % frs.length]; r = sprites[id]; x = cx + Math.floor((T - r[2]) / 2); y = base - r[3] + 1; }
+      var c = S.crops[k], stage = cropStage(c), cx = c.x * T, cy = c.y * T, base = cy + Math.floor(T / 2) + 1, id, x, y, r;
+      if (stage < 3) id = art.stages[stage];
+      else if (c.kind === 'wheat') { var list = art.crops.wheat; id = list[Math.floor(hash(c.x, c.y) * list.length)]; }
+      else { var frs = art.crops[c.kind] || art.crops.carrot; id = frs[Math.floor(t / 700 + hash(c.x, c.y) * 4) % frs.length]; }
+      r = sprites[id]; x = cx + Math.floor((T - r[2]) / 2); y = base - r[3];
       out.push({ base: base, draw: function (ctx) { paint(ctx, id, x, y); } });
     });
   }
