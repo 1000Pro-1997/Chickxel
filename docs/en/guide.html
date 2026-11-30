@@ -120,7 +120,7 @@
 <ol><li><a href="#screen-export">Export dialog</a></li><li><a href="#screen-export-sheet">Sheet settings</a></li><li><a href="#screen-export-engine">Game engine files</a></li><li><a href="#screen-export-unity-import">Unity Import Settings</a></li><li><a href="#screen-gif">Exporting GIF, APNG and frame PNGs</a></li><li><a href="#screen-gallery">Upload to gallery</a></li></ol>
 </li>
 <li><a href="#model">Importing 3D models</a>
-<ol><li><a href="#model-open">Opening 3D models</a></li><li><a href="#model-import">The import window</a></li><li><a href="#model-view">Size, angle, light and shading</a></li><li><a href="#model-pixel">Pixel cleanup and outlines</a></li><li><a href="#model-frames">Frames: single image, turntable, animation</a></li><li><a href="#model-animation">Attaching animations from other files</a></li></ol>
+<ol><li><a href="#model-open">Opening 3D models</a></li><li><a href="#model-import">The import window</a></li><li><a href="#model-view">Size, angle, light and shading</a></li><li><a href="#model-pixel">Pixel cleanup and outlines</a></li><li><a href="#model-frames">Frames: single image, turntable, animation</a></li><li><a href="#model-animation">Attaching animations from other files</a></li><li><a href="#model-pixel3d">Pixel to 3D</a></li><li><a href="#model-pixel3d-faces">Front and exposed faces</a></li><li><a href="#model-pixel3d-rules">Thickness rules and omitted faces</a></li><li><a href="#model-pixel3d-share">Back, bottom and opposite faces</a></li><li><a href="#model-pixel3d-lines">Straight lines</a></li><li><a href="#model-pixel3d-preview">Preview and Render in 3D</a></li></ol>
 </li>
 <li><a href="#pixelate">Pixelate AI images</a>
 <ol><li><a href="#pixelate-open">Opening the window and loading a source</a></li><li><a href="#pixelate-view">Source and preview</a></li><li><a href="#pixelate-candidates">Candidates and scores</a></li><li><a href="#pixelate-zoom">Enlarged view and color decision</a></li><li><a href="#pixelate-color-edit">Excluding and pinning colors</a></li><li><a href="#pixelate-presets">Presets and Clean up</a></li><li><a href="#pixelate-settings">Settings column and Quick settings</a></li><li><a href="#pixelate-background">Background and frames</a></li><li><a href="#pixelate-grid">Pixel grid and output size</a></li><li><a href="#pixelate-grid-local">Local cell correction</a></li><li><a href="#pixelate-palette">Cell color and palette</a></li><li><a href="#pixelate-distance">Color distance and dithering</a></li><li><a href="#pixelate-cleanup">Cleanup and outlines</a></li><li><a href="#pixelate-optimize">Auto optimize</a></li><li><a href="#pixelate-optimize-settings">Auto Optimize Settings window</a></li><li><a href="#pixelate-score">Score terms and weights</a></li><li><a href="#pixelate-criteria">Optimize criteria</a></li><li><a href="#pixelate-fidelity">How Fidelity is measured</a></li><li><a href="#pixelate-output">Output</a></li><li><a href="#pixelate-ai">Refining with AI (experimental)</a></li></ol>
@@ -409,7 +409,7 @@
 </ul>
 
 <h3 id="start-first-run">First launch</h3>
-<p>On Windows and macOS, you need to get past your operating system's security warning the first time (Linux shows no warning). Once the app starts, the start screen appears with no document open; choose the folder or Unity project you want to work in.</p>
+<p>On Windows and macOS, you need to get past your operating system's security warning the first time (Linux shows no warning). Once the app starts, the start screen appears with no document open; choose the folder or game engine project you want to work in.</p>
 <h4>Getting past the security warning</h4>
 <p>The app isn't developer-signed, so Windows and macOS show a warning the first time.</p>
 <ul>
@@ -419,12 +419,12 @@
 </ul>
 <p>The homepage download button opens the <a href="download.html">illustrated download guide</a>. On Windows, open the ZIP file's Properties and select <strong>Unblock</strong> before extracting to avoid the protected-PC warning. If Edge stops the download as 'not commonly downloaded', choose <strong>More options → Keep → Show more → Keep anyway</strong>. PCs with Smart App Control enabled may block the app without offering a Run button.</p>
 <h4>Start screen</h4>
-<figure class="shot"><img src="../assets/guide/start-first-run.png" alt="Chickxel's first screen with no document: the start screen in the middle with the Open folder button, recent folders and recent files lists and the Unity Hub project list, and the file browser on the left" width="1600" height="932" loading="lazy"><figcaption>① Open folder… · ② Recent folders · ③ File browser (shows the images once you choose a folder) · ④ Unity Hub project list</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/start-first-run.png" alt="Chickxel's first screen with no document: the start screen in the middle with the Open folder button, the favorites, recent folders and recent files lists (a star at the left of each row) and the game engine project list, and the file browser on the left" width="1600" height="932" loading="lazy"><figcaption>① Open folder… · ② Recent folders (the star on the left = favorite) · ③ File browser (shows the images once you choose a folder) · ④ Game engine project list</figcaption></figure>
 <ul class="marks">
 <li>① <strong>Open folder…</strong> picks a folder with your images. <strong>New project…</strong> next to it opens the <a href="#start-new-project">New project</a> dialog.</li>
-<li>② Double-click a row in the <strong>Recent folders</strong> or <strong><a class="term" href="#files-open">Recent files</a></strong> list, or select it and press <kbd>Enter</kbd>, to open it.</li>
+<li>② Double-click a row in the <strong>Recent folders</strong> or <strong><a class="term" href="#files-open">Recent files</a></strong> list, or select it and press <kbd>Enter</kbd>, to open it. Click the star at the left of a row to fill it yellow and add the row to the <strong>Favorites</strong> list at the top (folders first, then files). Click the star again to remove it. Favorites survive a settings reset. If the folder or file of a row you open no longer exists, Chickxel tells you and removes it from the lists.</li>
 <li>③ Once you choose a folder, the <a class="term" href="#screen-file-browser">file browser</a> on the left shows its images.</li>
-<li>④ Double-click a project registered in Unity Hub to open its <code>Assets</code> folder. If the list is empty or can't be read, a note appears; <strong>Refresh project list</strong> reads it again.</li>
+<li>④ Collects the projects recently opened in Unity Hub, the Godot Project Manager, the Unreal Editor and Aseprite, showing the engine (version), name, folder to open and last modified time. Favorite projects come first, then the most recent. Double-click one to open the folder best suited for art (<code>Assets</code> for Unity, the project folder for Godot, <code>Content</code> for Unreal, the folder with the recent file for Aseprite). If it has a folder such as <code>Sprites</code>, <code>Art</code> or <code>Textures</code>, that folder opens. If the list is empty or can't be read, a note appears; <strong>Refresh project list</strong> reads it again.</li>
 </ul>
 <p>After opening a document you can return to the start screen with <strong>File &gt; Start screen</strong>.</p>
 <p>The <a href="#start-tutorial">Tutorials</a> window also opens at every launch. It lets you learn the key features by following along on screen, and you can turn it off in that window.</p>
@@ -512,7 +512,7 @@
 <li>A guide window opened from a dialog stays open after you close the dialog.</li>
 </ul>
 <h4>Guide window</h4>
-<figure class="shot"><img src="../assets/guide/start-help-3.png" alt="The guide window: a search term in the search box at the top left with results below it, the selected page on the right, and the Send a coffee and Open on website buttons above it" width="1000" height="672" loading="lazy"><figcaption>⑤ Search box · ⑥ Contents (search results while searching) · ⑦ Selected page · ⑧ Open on website · ⑨ Send a coffee</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/start-help-3.png" alt="The guide window: a search term in the search box at the top left with results below it, the selected page on the right, and the Open on website and Visit Chickxel Village buttons above it" width="1000" height="672" loading="lazy"><figcaption>⑤ Search box · ⑥ Contents (search results while searching) · ⑦ Selected page · ⑧ Open on website · ⑨ Visit Chickxel Village</figcaption></figure>
 <ul class="marks">
 <li>⑤ Type words in the search box to search the whole guide. Choose a result with <kbd>↑</kbd>/<kbd>↓</kbd> and open it with <kbd>Enter</kbd>. Matches are highlighted in yellow on the page.</li>
 <li>⑥ With an empty search box this is the contents by chapter. Expand a chapter and click a page name to open it.</li>
@@ -581,7 +581,7 @@
 <p>Report bugs, annoyances and feature ideas on Discord or GitHub Issues. Including your version and the steps to reproduce helps get them fixed quickly.</p>
 <h4>Where to report</h4>
 <figure class="shot"><img src="../assets/guide/start-feedback.png" alt="The Help menu open with the Report a bug or idea (Discord)… and About Chickxel… items marked" width="285" height="284" loading="lazy"><figcaption>① Help menu · ② Report a bug or idea (Discord)… · ③ About Chickxel…</figcaption></figure>
-<figure class="shot"><img src="../assets/guide/start-feedback-2.png" alt="The About Chickxel window: version, the GitHub repository, Releases, Discord and Report an issue buttons, the Website and Buy the developer a coffee buttons, license and AI chat notes" width="543" height="513" loading="lazy"><figcaption>④ Discord (bugs and ideas) · ⑤ Report an issue (GitHub Issues) · ⑥ Version · ⑦ Buy the developer a coffee (yellow button)</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/start-feedback-2.png" alt="The About Chickxel window: version, the GitHub repository, Releases, Discord, Report an issue and Website buttons, the Support group on the right (a thank-you note, the Visit Chickxel Village button and the coffee supporters list), license and AI chat notes" width="543" height="513" loading="lazy"><figcaption>④ Discord (bugs and ideas) · ⑤ Report an issue (GitHub Issues) · ⑥ Version · ⑦ Visit Chickxel Village (yellow house button)</figcaption></figure>
 <p>Please post bugs, annoyances and feature ideas on the <a href="https://discord.gg/Avw7aUVxqr" target="_blank" rel="noopener">Chickxel Discord</a>. In the app, ① <strong>Help</strong> &gt; ② <strong>Report a bug or idea (Discord)…</strong> opens it directly; in the ③ <strong>Help &gt; About Chickxel…</strong> window, the ④ <strong>Discord</strong> button does the same. If you have a GitHub account, you can also use <a href="https://github.com/1000Pro-1997/Chickxel/issues" target="_blank" rel="noopener">GitHub Issues</a> (⑤ <strong>Report an issue</strong> in the About window).</p>
 <h4>What to include in a bug report</h4>
 <p>When reporting a bug, including the following helps get it fixed quickly:</p>
@@ -592,7 +592,9 @@
 <li><strong><a class="term" href="#files-crash-log">Error log</a></strong>: if an error dialog appeared, its log file (<a href="#files-crash-log">When errors occur</a>). A screenshot helps too.</li>
 </ul>
 <h4>Supporting development</h4>
-<p>To support development, use <a href="https://buymeacoffee.com/chickxel" target="_blank" rel="noopener">Support Chickxel development</a> on the website, the <strong>Visit Chickxel Village</strong> button at the top right of the in-app guide (F1), or ⑦ <strong>Visit Chickxel Village</strong> in ③ <strong>Help &gt; About Chickxel…</strong>. The <strong>Website</strong> button in the same window opens the Chickxel website in the app's language.</p>
+<p>To support development, click the ⑦ <strong>Visit Chickxel Village</strong> button at the top right of the in-app guide (F1) or in the Support group on the right of ③ <strong>Help &gt; About Chickxel…</strong>. Chickxel Village on the website opens in your browser, and you support development from there. The <strong>Website</strong> button in the same window opens the Chickxel website in the app's language.</p>
+<p>If you leave your name when buying a coffee, it appears in the <strong>Coffee supporters</strong> list in the About window, on the website and in Chickxel Village. Without a name, or with a private message, it doesn't appear. The About window gets the list when opened (at most every 30 minutes) and shows the last list received if it can't reach the server.</p>
+<p>After you've applied AI pixel cleanup three times or used the app for over 30 minutes in total, saving shows the <strong>Star Chickxel</strong> window once. <strong>Star on GitHub</strong> stars the repository right away if the GitHub CLI (<code>gh</code>) is signed in; otherwise it opens the repository page in your browser.</p>
 
 <h3 id="start-account">Chickxel account</h3>
 <p>A Chickxel account is needed only to <a href="#screen-gallery">upload pictures to the chickxel.com gallery</a> and <a href="#screen-asset-manager">share assets</a>. Drawing, saving and exporting don't need it.</p>
@@ -829,11 +831,11 @@
 <p>To choose how artwork beyond the canvas is shown, see <a href="#screen-outside-canvas">Outside-canvas view</a>.</p>
 
 <h3 id="screen-outside-canvas">Outside-canvas view</h3>
-<p>Use the Outside button on the <a class="term" href="#screen-top-bar">top bar</a> to choose how artwork beyond the <a class="term" href="#screen-canvas">canvas</a> is shown. Saved artwork and exports don't change.</p>
+<p>Use the Outside button on the <a class="term" href="#screen-top-bar">top bar</a> to choose how artwork beyond the <a class="term" href="#screen-canvas">canvas</a> is shown. It applies the same way to every visible <a class="term" href="#screen-timeline">layer</a>, whichever layer or tool is selected. Saved artwork and exports don't change.</p>
 <figure class="shot"><img src="../assets/guide/screen-top-bar-outside.png" alt="Outside: Translucent split button on the top bar with its list open and Translucent selected" width="174" height="124" loading="lazy"><figcaption>① Outside-canvas view button and list showing the current selection</figcaption></figure>
 <p>Click ① <strong>Outside: view state</strong> to cycle <strong>Opaque → Translucent → Hidden</strong>, or open the list with its arrow or a right-click. The choice is kept across launches.</p>
 <figure class="shot"><img src="../assets/guide/screen-top-bar-compare-outside.png" alt="Three real canvas renders of the same red stroke crossing the canvas edge with Opaque Translucent and Hidden outside views" width="1306" height="644" loading="lazy"><figcaption>Left: Opaque · Middle: Translucent (40%) · Right: Hidden</figcaption></figure>
-<p>Tilemaps, floating selections, resize and transform previews, and the <a class="term" href="#parts-concept">child layers</a> of an <a class="term" href="#parts-concept">empty layer</a> follow this view outside the canvas too.</p>
+<p>Normal layers and tilemaps, <a class="term" href="#parts-concept">child layers</a> under a parent, floating selections, and resize and transform previews follow this view outside the canvas too. Layer opacity is applied, and Translucent is applied once to the combined image.</p>
 
 <h3 id="screen-common-controls">Number fields and menus</h3>
 <figure class="clip"><img src="../assets/guide/screen-common-controls.webp" alt="Clicking the up/down buttons at the right end of the Size field in Tool options to step by one, dragging up and down on them, picking a value from the right-click list, then clicking the field and typing a number" width="432" height="442" loading="lazy"></figure>
@@ -1501,8 +1503,8 @@
 <li>New frames go outside tags, so tags don't grow; copied <a class="term" href="#screen-cel-links">linked cels</a> join their original group.</li>
 </ul>
 <h4>Compact view and scrolling</h4>
-<figure class="shot"><img src="../assets/guide/screen-timeline-compact.png" alt="Timeline with frame previews disabled: narrow low rows containing white dots and blank cels" width="711" height="350" loading="lazy"><figcaption>⑳ Frame-preview toggle · ㉑ Compact frame cels</figcaption></figure>
-<p>Switch off frame previews with ⑳ the image button at the right end of the title bar to make ㉑ the cels smaller, with only a white dot where there is art (on by default; remembered).</p>
+<figure class="shot"><img src="../assets/guide/screen-timeline-compact.png" alt="Timeline with the view set to Dots: the Image/Dots choice at the right end of the title bar, and white dots and blank cels in narrow low frame cells" width="711" height="350" loading="lazy"><figcaption>⑳ View choice (Image/Dots) · ㉑ Narrow low frame cells in Dots view</figcaption></figure>
+<p>Choose how frame cells look with ⑳ <strong>Image</strong> / <strong>Dots</strong> at the right end of the title bar. <strong>Image</strong> shows a preview of each cel; <strong>Dots</strong> makes ㉑ the cells low and narrow, with only a white dot where there is art (handy with many frames). It starts on <strong>Image</strong>, and your choice is remembered.</p>
 <ul>
 <li>Drag the border between layer names and frames to set the name width (140–600 px); double-click it to reset to 270 px. The width is remembered.</li>
 <li>The wheel scrolls layer rows; <kbd>Shift</kbd>+wheel or <kbd>Ctrl</kbd>+wheel scrolls frame columns. The horizontal scrollbar sits right below the title bar.</li>
@@ -1524,7 +1526,7 @@
 <tr><td>⑰ Layer name</td><td>Rename, Opacity…, Effects…, Show/Lock, <a class="term" href="#tools-pivot">Canvas pivot</a> representative, <strong>New</strong> (layer, empty, tilemap, child), Duplicate, <strong>Move out of parent</strong>, Move up/down, Merge down, Delete</td></tr>
 <tr><td>⑱ Empty area (such as the top-left cell)</td><td>New layer (<span class="key" data-cmd="프레임·레이어/새 레이어"><kbd>Shift</kbd>+<kbd>N</kbd></span>), New <a class="term" href="#parts-concept">empty layer</a> (<span class="key" data-cmd="프레임·레이어/새 빈 레이어"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></span>), New <a class="term" href="#tilemap">tilemap layer</a> (<span class="key" data-cmd="프레임·레이어/새 타일맵 레이어…"><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></span>), New <a class="term" href="#parts-concept">child layer</a>… (<span class="key" data-cmd="프레임·레이어/새 자식 레이어…"><kbd>Shift</kbd>+<kbd>P</kbd></span>), Empty frame at end, Copy last frame to end</td></tr>
 <tr><td>Tag</td><td>Tag properties…, Play this tag, Delete (<a href="#screen-tags">Tags</a>)</td></tr>
-<tr><td><a class="term" href="#screen-effect-timeline">Effect row</a></td><td>Effect settings…, change the range, Turn on/off, Delete, <a class="term" href="#screen-layer-effects">Apply permanently</a>, <strong>Expand <a class="term" href="#screen-canvas">canvas</a>…</strong>, Copy/Paste (see <a href="#screen-effect-timeline">effect rows</a>)</td></tr>
+<tr><td><a class="term" href="#screen-effect-timeline">Effect row</a></td><td>Effect settings…, <strong>Download from store</strong> (Store effects missing from your library), change the range, Turn on/off, Delete, <a class="term" href="#screen-layer-effects">Apply permanently</a>, <strong>Expand <a class="term" href="#screen-canvas">canvas</a>…</strong>, Copy/Paste (see <a href="#screen-effect-timeline">effect rows</a>)</td></tr>
 </tbody>
 </table></div>
 <h4>Good to know</h4>
@@ -1705,7 +1707,7 @@
 <tr><td><a href="#screen-effect-settings">Effect range and common settings</a></td><td><a class="term" href="#screen-effect-settings">Effect range</a>, speed and repeat, moving the <a class="term" href="#tools-pivot">pivot</a> along, keeping the end look, <a class="term" href="#screen-effect-settings">effect padding</a></td></tr>
 <tr><td><a href="#screen-effect-timeline">Effect rows in the timeline</a></td><td>Adding effects in the <a class="term" href="#screen-timeline">timeline</a>, dragging ranges, moving and copying effects</td></tr>
 <tr><td><a href="#screen-effect-recipes">Effect presets</a></td><td>Saving several effects with their values and inserting them in one go</td></tr>
-<tr><td><a href="#screen-script-effects">Script effects</a> · <a href="#screen-script-api">Script API</a></td><td>Using and editing effects written in JavaScript, allowing them to run, the rules for writing scripts</td></tr>
+<tr><td><a href="#screen-script-effects">Script effects</a> · <a href="#screen-script-api">Script API</a></td><td>Using and editing effects written in JavaScript, and the rules for writing scripts</td></tr>
 <tr><td><a href="#screen-effect-maker">Effect Maker</a></td><td>Making, previewing, checking and publishing new <a class="term" href="#screen-script-effects">script effects</a></td></tr>
 <tr><td><a href="#screen-asset-manager">Asset Manager</a> · <a href="#screen-asset-publish">Publish online</a></td><td>Getting effects from <a class="term" href="#screen-asset-manager-store">the Store</a>, exchanging files, publishing your own effects</td></tr>
 </tbody>
@@ -1980,7 +1982,7 @@
 <figure class="shot"><img src="../assets/guide/screen-layer-effects-pivot-tip.png" alt="Effects dialog with Shake before Rotate and Move pivot along checked, with its displacement tooltip visible" width="379" height="446" loading="lazy"><figcaption>⑤ Move pivot along and its tooltip</figcaption></figure>
 <p>With Rotate after Shake, ⑤ <strong>Move pivot along</strong> (on by default) makes the <a class="term" href="#tools-transform">rotation center</a> follow the shaking image. Turn it off to shake only the image and keep the rotation center in place.</p>
 <ul>
-<li>The row appears only for effects that report movement: the official Shake and Bob (1.0.2 or later) and <a class="term" href="#screen-script-effects">script effects</a> with <code>ctx.movePivot</code> in the source that are <a class="term" href="#screen-script-effects">allowed to run</a>.</li>
+<li>The row appears only for effects that report movement: the official Shake and Bob (1.0.2 or later) and <a class="term" href="#screen-script-effects">script effects</a> with <code>ctx.movePivot</code> in the source.</li>
 <li>The moved center is used by later effects that work around a center point, such as Rotate and Squash & stretch.</li>
 <li>With a <a class="term" href="#screen-timeline">layer</a> that has its own size selected, the pivot marker follows the moved position, and the original spot is shown as a small circle and dotted line.</li>
 </ul>
@@ -2019,6 +2021,7 @@
 <thead><tr><th>Menu item</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td><strong>Effect settings…</strong></td><td>Opens the effects dialog with that effect selected (same as double-clicking the box).</td></tr>
+<tr><td><strong>Download from store</strong></td><td>Projects also record which Store package each Store effect came from. This item appears only when the person opening the project doesn't have that effect (the same source or its original Store asset) in their library; it downloads the package's latest version into the library. Then select the effect in the <a href="#screen-effects-dialog">effects dialog</a>'s effect list and click <strong>Update</strong> to switch to the latest source.</td></tr>
 <tr><td><strong>To all frames</strong> · <strong>This frame only</strong> · <strong>From this frame to end</strong> · <strong>From start to this frame</strong></td><td>Changes the effect range relative to the right-clicked frame.</td></tr>
 <tr><td><strong>On</strong> / <strong>Off</strong></td><td>Turns the effect on or off without deleting it.</td></tr>
 <tr><td><strong>Delete</strong></td><td>Deletes the effect (<kbd>Delete</kbd>).</td></tr>
@@ -2087,7 +2090,7 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Page</th><th>What it covers</th></tr></thead>
 <tbody>
-<tr><td><a href="#screen-script-effects">Script effects</a></td><td>Adding script effects in the <a class="term" href="#screen-effects-dialog">effects dialog</a>, saving them as assets, allowing them to run and fixing ones that can't draw</td></tr>
+<tr><td><a href="#screen-script-effects">Script effects</a></td><td>Adding script effects in the <a class="term" href="#screen-effects-dialog">effects dialog</a>, saving them as assets and fixing ones that can't draw</td></tr>
 <tr><td><a href="#screen-script-effects-settings">Script settings</a></td><td>Using color, list, angle, point, <a class="term" href="#screen-timeline">layer</a>, <a class="term" href="#screen-effect-motion">seed</a>, text, font and position settings</td></tr>
 <tr><td><a href="#screen-script-effects-editor">Script editor</a></td><td>Editing the source of an effect on a layer, finding errors and using autocompletion</td></tr>
 <tr><td><a href="#screen-script-api">Script API</a></td><td>Shape of a source, the new-script skeleton and declaration keys</td></tr>
@@ -2113,24 +2116,16 @@
 <li>① After the <a class="term" href="#screen-effect-list">official effects</a> and Text, the Effects tab has tiles for received script effects and your own. Double-click a tile or drag it into the effect list. New scripts are made in the <a href="#screen-effect-maker">Effect Maker</a>.</li>
 <li>② With a script effect selected, the top of the settings shows its name, author and a status line (time per <a class="term" href="#screen-timeline">frame</a>, or an error). The first 12 characters of the source's fingerprint (hash) show too.</li>
 <li>③ <strong>Edit script…</strong> opens the <a href="#screen-script-effects-editor">script editor</a>. <strong>Open JS file…</strong> replaces this effect's code with a JS file (settings with the same name keep their values).</li>
-<li>④ <strong>Save as asset</strong>: saves this effect as one of your script effects, to reuse from the Effects tab and the <a href="#screen-asset-manager">Asset Manager</a> and to edit in the <a class="term" href="#screen-effect-maker">Effect Maker</a>. Only scripts allowed to run can be saved, and the same effect is saved once.</li>
+<li>④ <strong>Save as asset</strong>: saves this effect as one of your script effects, to reuse from the Effects tab and the <a href="#screen-asset-manager">Asset Manager</a> and to edit in the <a class="term" href="#screen-effect-maker">Effect Maker</a>. The same effect is saved only once.</li>
 <li>⑤ The settings come from the declared <code>settings</code> chosen by the effect's author (see <a href="#screen-script-effects-settings">Script settings</a>). <a class="term" href="#screen-effect-motion">Animated effects</a> also get <strong>Speed</strong> and <strong>Repeat</strong>.</li>
 </ul>
 <h4>Script effect assets</h4>
 <ul>
-<li>Received and own script effect tiles have a code icon at the top right. The tooltip shows the description and <a class="term" href="#screen-asset-manager-store">the Store</a> name (or the author), and says so when the script isn't allowed to run.</li>
+<li>Received and own script effect tiles have a code icon at the top right. The tooltip shows the description and <a class="term" href="#screen-asset-manager-store">the Store</a> name (or the author).</li>
 <li>Right-click your own script tile for <strong>Edit in Effect Maker</strong>, Delete and <strong>Show in <a class="term" href="#screen-asset-manager">Asset Manager</a></strong>; received effects only have <strong>Show in Asset Manager</strong>.</li>
 <li>Presets and asset files with script effects include their sources.</li>
-<li>In the <a href="#screen-asset-manager">Asset Manager</a> they have the kind <strong>Script effect</strong> under the <strong>Effects</strong> filter. Details list the author, hash, <strong>Script run</strong> and setting names.</li>
+<li>In the <a href="#screen-asset-manager">Asset Manager</a> they have the kind <strong>Script effect</strong> under the <strong>Effects</strong> filter. Details list the author, <strong>Source hash</strong> and setting names.</li>
 <li>To edit a received effect, make your own copy with <strong>Copy to My Assets</strong>.</li>
-</ul>
-<h4>Allowing scripts to run</h4>
-<figure class="shot"><img src="../assets/guide/screen-script-effects-3.png" alt="Run script effects window: checkbox, name, author and hash for each script, Run and Don't run buttons" width="484" height="245" loading="lazy"><figcaption>⑰ Checkbox, name, author and hash for each script · ⑱ Run and Don't run</figcaption></figure>
-<p>Opening a project with scripts you haven't seen before shows the <strong>Run script effects?</strong> window. ⑰ Each script has a checkbox, name, author and hash; ⑱ <strong>Run</strong> runs only the checked ones and <strong>Don&#x27;t run</strong> runs none.</p>
-<ul>
-<li>Your choice is remembered on this computer for each effect. Effects that don't run aren't drawn but stay in the project; allow them later with <strong>Allow to run</strong> in the settings.</li>
-<li>These run without asking: sources written or imported on this computer, your own script effects, effects installed with the Asset Manager, sources written by the AI and official effects (older versions too).</li>
-<li>Sources set to <strong>Don&#x27;t run</strong> stay blocked until you allow or reinstall them.</li>
 </ul>
 <h4>When a script can't draw</h4>
 <p>A script effect that can't draw gets a warning icon at the end of its effect list row and on its <a class="term" href="#screen-timeline">timeline</a> <a class="term" href="#screen-effect-timeline">effect row</a>. Hover the icon in the effect list for the reason.</p>
@@ -2138,7 +2133,6 @@
 <thead><tr><th>Status</th><th>Cause and fix</th></tr></thead>
 <tbody>
 <tr><td>Missing source</td><td>The project lacks the source. Open the same JS file with <strong>Open JS file…</strong> in the settings.</td></tr>
-<tr><td>Not allowed</td><td>The script isn't allowed to run. Click <strong>Allow to run</strong> in the settings.</td></tr>
 <tr><td>Source error</td><td>The code has syntax errors. Fix them in the editor.</td></tr>
 <tr><td>Failed</td><td>A frame went over the <a href="#screen-script-api-tips">limits</a> or an error occurred while running. Only this effect is skipped on that frame.</td></tr>
 <tr><td>Stopped</td><td>It failed 3 times in a row and stopped. Fix it, then click <strong>Run again</strong> in the settings or turn the effect off and on.</td></tr>
@@ -2146,7 +2140,7 @@
 </table></div>
 <h4>Good to know</h4>
 <ul>
-<li>Scripts run in an isolated engine with no file or network access, within time and memory limits per frame.</li>
+<li>Script effects always run without asking. Scripts run in an isolated engine with no access to files, the network or .NET, within time, statement and memory limits on every call.</li>
 </ul>
 
 <h3 id="screen-script-effects-settings">Script settings</h3>
@@ -2221,7 +2215,7 @@
 <tbody>
 <tr><td><code>name</code></td><td>Effect name (1–100 characters, required)</td></tr>
 <tr><td><code>description</code></td><td>Short description (up to 200 characters); the initial short description when publishing</td></tr>
-<tr><td><code>author</code></td><td>Author name (shown in the run confirmation window)</td></tr>
+<tr><td><code>author</code></td><td>Author name (shown in the <a class="term" href="#screen-effects-dialog">effects dialog</a> settings and the <a class="term" href="#screen-asset-manager">Asset Manager</a>)</td></tr>
 <tr><td><code>language</code></td><td>Language of the name, description and setting labels (<code>"ko"</code>, <code>"en"</code>, <code>"zh-Hans"</code> …)</td></tr>
 <tr><td><code>translations</code></td><td>Other languages as <code>{ name, description, labels }</code>; labels translate setting labels, choice labels and group titles</td></tr>
 <tr><td><code>tags</code></td><td>Up to 8 <a class="term" href="#screen-tags">tags</a> of lowercase English letters, digits and hyphens; used as tags when publishing</td></tr>
@@ -2726,7 +2720,6 @@
 <li>Edit a received gradient in the gradient <strong>Presets</strong> window and click <strong>Save to My Assets</strong> to keep the original and make your own copy (see <a href="#tools-gradient">Gradient</a>).</li>
 <li>On first launch, old effect presets and <a class="term" href="#tools-gradient">gradient presets</a> move into My assets; the old files stay in the <a class="term" href="#files-settings">settings folder</a> as <code>…backup-date.json</code>.</li>
 <li>If you change one of your published assets, 'modified' appears next to its version.</li>
-<li>Script effects installed through the Asset Manager draw without asking.</li>
 </ul>
 
 <h3 id="screen-asset-manager-store">Store and updates</h3>
@@ -2745,6 +2738,7 @@
 <li>When it finishes, the asset appears on the Installed tab and wherever that kind is used.</li>
 </ol>
 <p>Click <strong>Open in Chickxel</strong> on a chickxel.com package page and Chickxel comes to the front (starting if needed) with that package selected on the Store tab. Nothing is installed until you click <strong>Install</strong>. On Windows, this works after you have started Chickxel once (see <a href="#start-install">Installation</a>).</p>
+<p>If someone else's project has a Store effect that isn't in your library, right-click its <a class="term" href="#screen-effect-timeline">effect row</a> in the <a class="term" href="#screen-timeline">timeline</a> and choose <strong>Download from store</strong> to get the package's latest version (see <a href="#screen-effect-timeline">Effect rows in the timeline</a>).</p>
 <h4>Updates tab</h4>
 <ul>
 <li><strong>Check for updates</strong> downloads the online list again and shows, for each asset with a new version, an 'Installed 1.0.0 → new version 1.1.0' row and an <strong>Update to …</strong> button.</li>
@@ -3752,7 +3746,7 @@
 <li>shrink the <a href="#tools-canvas-size">canvas size</a> (enlarge it again to get them back)</li>
 <li>duplicate a layer or <a class="term" href="#screen-timeline">frame</a>, or merge down (they are copied or merged too)</li>
 </ul>
-<p>With the Move tool selected, pixels outside the canvas show faded (40%). Use <a href="#screen-outside-canvas">Outside view</a> on the <a class="term" href="#screen-top-bar">top bar</a> to show them opaque or hide them.</p>
+<p>Pixels outside the canvas on every visible layer show faded (40%) at first. Use <a href="#screen-outside-canvas">Outside view</a> on the <a class="term" href="#screen-top-bar">top bar</a> to show them opaque or hide them.</p>
 <ul>
 <li>Exports, the preview and effects use only the inside of the canvas.</li>
 <li>Pixels outside the canvas are saved in the <a class="term" href="#files-roles">project file</a>. Older versions of Chickxel don't read them.</li>
@@ -3764,7 +3758,7 @@
 <li>Tools that work there: <a class="term" href="#tools-pencil">Pencil</a>, Gradient Pencil, Shape Pen, <a class="term" href="#tools-eraser">Eraser</a>, Shape, <a class="term" href="#tools-dodge">Dodge/burn</a>, <a class="term" href="#tools-dither">Dithering</a>, <a class="term" href="#tools-replace-brush">Replace color brush</a>, Fill, <a class="term" href="#tools-picker">Eyedropper</a></li>
 <li>You can draw up to 4096px around the canvas; it is one undo step together with the inside.</li>
 <li>Fill clicked outside the canvas fills only outside the canvas.</li>
-<li>With a selection or in tile mode, only the inside of the canvas is painted. Other layers' pixels outside the canvas aren't shown.</li>
+<li>With a selection or in tile mode, only the inside of the canvas is painted. Other layers' pixels outside the canvas show too, following the Outside view.</li>
 </ul>
 
 <h3 id="tools-transform">Transform mode (current cel)</h3>
@@ -4499,6 +4493,7 @@
 <li>⑧ <strong>Game engine</strong>: chooses the engine files written with the images: None (default), Unity, Godot 4 or JSON (see <a href="#screen-export-engine">Game engine files</a>).</li>
 <li>⑨ Prefab, ⑩ Animation and ⑪ Files to be created: shown when Unity is chosen in ⑧.</li>
 </ul>
+<p>Below the game engine and JPG quality in the Format group is the <strong>Export for tinting (white shading)</strong> checkbox (see Exporting for recoloring under <a href="#screen-export-sheet">Sheet settings</a>).</p>
 <h4>Export buttons</h4>
 <ul class="marks">
 <li>⑮ <strong>Export</strong> (blue button): writes only the selected row with the current settings, without saving the <code>.chickxel</code>. A sheet row closes the dialog; an animation row keeps it open.</li>
@@ -4557,12 +4552,17 @@
 <li><strong>layer atlas</strong> section: name (empty = the frame sheet name + <code>_parts</code>), keep original positions (auto layout; on at first), <a href="#parts-sprite-library">Sprite Library</a> (Unity only) and path. For which layers go in, see <a href="#parts-export">layer atlas</a>.</li>
 <li>The folder and sheet names are saved encrypted so only this computer can read them. Opened on another computer or by another user, they go back to the defaults (the project folder and name) (see <a href="#files-roles">File types and where they go</a>).</li>
 </ul>
+<h4>Exporting for recoloring</h4>
+<p>Turn on <strong>Export for tinting (white shading)</strong> to tint one sprite in many colors in your engine. The exported frame sheets and layer atlases become white-to-black shading. Export on save and the preview do the same.</p>
+<p>Each pixel keeps only its brightness (linear luminance 0.2126 R + 0.7152 G + 0.0722 B), stretched so the brightest pixel becomes white. A frame sheet is stretched as one set across all frames and split files; a layer atlas per layer.</p>
+<p>Alpha is kept, and an all-black image becomes white. The project artwork doesn't change. The setting is saved in the <a class="term" href="#files-roles">project file</a> and in export presets.</p>
+<p>Pick a color with Unity SpriteRenderer <strong>Color</strong> or Godot <strong>Modulate</strong>: white areas take that color as is, dark areas a darker shade of it. GIF, APNG and PNG per frame don't use it.</p>
 <h4>Sheet presets</h4>
 <figure class="shot"><img src="../assets/guide/screen-export-4.png" alt="Popup opened by the Preset button at the right of the Format title row: save, load, manage, reset to defaults" width="384" height="177" loading="lazy"><figcaption>㉙ Preset popup</figcaption></figure>
 <ul class="marks">
 <li>㉙ <strong>Preset</strong> (right end of the Format title row): saves the selected sheet row's settings under a name so you can load them in other projects. It has built-in presets, reset to defaults, rename, overwrite, delete and JSON export/import.</li>
 </ul>
-<p>A preset holds the file format, scale, JPG quality, game engine and export on save. Per-project values such as file names, folders, chosen skins and excluded layers aren't included.</p>
+<p>A preset holds the file format, scale, JPG quality, export for recoloring, game engine and export on save. Per-project values such as file names, folders, chosen skins and excluded layers aren't included.</p>
 
 <h3 id="screen-export-engine">Game engine files</h3>
 <p>Read this to put your sheets straight into a game engine such as Unity or Godot. Pick the engine under <strong>Game engine</strong> in the Format group, and the files that engine reads are written with the images.</p>
@@ -4687,6 +4687,7 @@
 <h2>Importing 3D models</h2>
 <p>Draws a GLB, glTF, OBJ or FBX 3D model at the size, angle and light you choose and imports it as pixel-art <a class="term" href="#screen-timeline">frames</a>. Use it to make game sprites such as 8-direction sprites, isometric props and walk cycles.</p>
 <p>Opening a model shows the <strong><a class="term" href="#model-import">Import 3D model</a></strong> window; <strong>Import</strong> opens a new tab with one image per frame. The frames are ordinary images you can edit.</p>
+<p>Without a 3D model file, you can draw the front and sides in pixels in <a href="#model-pixel3d">Pixel to 3D</a> to build a 3D block, then make sprites from it in the same import window.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Page</th><th>Read it when</th></tr></thead>
 <tbody>
@@ -4696,6 +4697,12 @@
 <tr><td><a href="#model-pixel">Pixel cleanup and outlines</a></td><td>You clean up semi-transparency, colors and outlines for pixel art</td></tr>
 <tr><td><a href="#model-frames">Frames: single image, turntable, animation</a></td><td>You choose between a single image, several directions or an animation</td></tr>
 <tr><td><a href="#model-animation">Attaching animations from other files</a></td><td>You attach animations downloaded from <a class="term" href="#model-animation">Mixamo</a> or elsewhere to a character</td></tr>
+<tr><td><a href="#model-pixel3d">Pixel to 3D</a></td><td>You want to build a 3D block by drawing its front and sides in pixels</td></tr>
+<tr><td><a href="#model-pixel3d-faces">Front and exposed faces</a></td><td>You want to know how the side and top canvases are split and what to draw on them</td></tr>
+<tr><td><a href="#model-pixel3d-rules">Thickness rules and omitted faces</a></td><td>You want to know how drawn faces carve the thickness and what shape undrawn places get</td></tr>
+<tr><td><a href="#model-pixel3d-share">Back, bottom and opposite faces</a></td><td>You draw the back or bottom, or set how two opposite faces split the thickness</td></tr>
+<tr><td><a href="#model-pixel3d-lines">Straight lines</a></td><td>You want a slanted edge to be a straight slope instead of a cell staircase</td></tr>
+<tr><td><a href="#model-pixel3d-preview">Preview and Render in 3D</a></td><td>You turn the block around and hand it to the import window</td></tr>
 </tbody>
 </table></div>
 
@@ -4768,8 +4775,8 @@
 <li>⑪ Click a dot on the axis gizmo to view along that axis. Hollow dots are the opposite side.</li>
 <li>⑫ Drag a ring to turn the model. The X ring sets the vertical angle, the Y ring the horizontal angle.</li>
 <li>⑬ Drag the outer Z ring to tilt the image.</li>
-<li>⑭ Drag the sun to set where the light comes from. The closer to the center of the yellow circle, the more the light comes from the front. A hollow sun means light from behind.</li>
-<li>⑮ Moving the bar down moves the light from the front (0°) to the back (180°). It's the same value as <strong>Light front/back</strong> in the settings.</li>
+<li>⑭ Drag the sun to set where the light comes from. The light sits on a cylinder running into the screen (its radius is the yellow circle): with the sun on the circle's edge, the light comes from 45° off the front when ⑮ the bar is at its top end and from the side (90°) when the bar is in the middle. For light from straight in front or straight behind, put the sun in the middle of the circle. A hollow sun means light from behind.</li>
+<li>⑮ The bar sets where along the cylinder the light sits: the top end is the front end of the cylinder, the middle is the side and the bottom end is the back end. Moving it keeps the yellow circle's size and the sun where they are and moves only the light forward or back. It's the same light as <strong>Light front/back</strong> in the settings.</li>
 </ul>
 <h4>Presets</h4>
 <figure class="shot"><img src="../assets/guide/model-import-2.png" alt="The preset list opened, showing the eight built-in presets and saved My RPG 8-dir 40px, with Save and Delete marked 16 to 18" width="503" height="326" loading="lazy"><figcaption>⑯ Preset list (eight built-ins followed by saved ones) · ⑰ Save… · ⑱ Delete</figcaption></figure>
@@ -4806,7 +4813,7 @@
 <tr><td>③ <strong>Projection</strong></td><td><strong>Orthographic</strong> keeps sizes equal at any distance, as most game sprites do; <strong>Perspective</strong> makes near parts larger. <strong>Field of view</strong> (5–120°) applies to perspective only.</td></tr>
 <tr><td>④ <strong>Zoom</strong></td><td>At 100% the model just fits the shorter side (10–1000%). <strong>Fit</strong> goes back to 100%.</td></tr>
 <tr><td>⑤ <strong>Light direction</strong></td><td>Where light comes from (horizontal, vertical), relative to the camera. In a <a class="term" href="#model-frames">turntable</a> the same side stays lit in every <a class="term" href="#screen-timeline">frame</a>.</td></tr>
-<tr><td>⑥ <strong>Light front/back</strong></td><td>Moves the light from the front (0°) through the side (90°) to the back (180°). It's the same value as the front/back bar left of Original.</td></tr>
+<tr><td>⑥ <strong>Light front/back</strong></td><td>Moves the light from the front through the side to the back. It's the same light as the front/back bar left of Original; the number next to it isn't the bar position but how far the light actually turns from the front (0° = front, 90° = side, 180° = straight behind).</td></tr>
 <tr><td>⑦ <strong>Brightness</strong></td><td><strong>Ambient</strong> (0–100%) is the brightness of faces the light doesn't reach; <strong>Light strength</strong> (0–200%) is what the light adds to lit faces.</td></tr>
 <tr><td>⑧ <strong>Shading steps</strong></td><td>0 shades smoothly; 2–16 cut the shading into that many bands, like cel shading.</td></tr>
 <tr><td>⑨ <strong>Edge smoothing</strong></td><td><strong>Off (crisp)</strong> gives crisp stepped edges; 2×2, 4×4 and 8×8 give smooth ones. Turning off <strong>Textures</strong> uses only the material base colors.</td></tr>
@@ -4916,6 +4923,159 @@
 <li>Choose one in the animation list, set it up with a preset (Side view, Character animation and so on) and import.</li>
 </ol>
 <p>If you see "ASCII FBX files can't be read", download again from Mixamo with Format <strong>FBX Binary</strong>. Mixamo animations don't attach to characters from elsewhere, because the bone names don't match.</p>
+
+<h3 id="model-pixel3d">Pixel to 3D</h3>
+<p>Draw a front view and this window stacks its cells through a depth into a 3D block; draw the faces exposed to the back, sides, top and bottom to set thickness and color. When you're done, hand it to the <a class="term" href="#model-import">Import 3D model</a> window to make 8-direction sprites or <a class="term" href="#model-frames">turntable</a> <a class="term" href="#screen-timeline">frames</a>. Use it to draw small props and characters from several angles without a 3D program.</p>
+<h4>Opening and saving</h4>
+<ul>
+<li>Open it with <strong>3D &gt; Pixel to 3D…</strong>. The first time, the visible picture of the current frame (trimmed to its content, up to 128×128) becomes the front; with no document open, the front is an empty 16×16. The depth starts at the front width.</li>
+<li>What you draw is remembered per document until you quit the app, so reopening continues where you left off. To keep it, use <strong>Save…</strong> at the bottom of the window to save a <code>.chickxel-3d</code> file, and <strong>Open…</strong> to open it again.</li>
+</ul>
+<h4>Parts of the window</h4>
+<figure class="shot"><img src="../assets/guide/model-pixel3d.png" alt="The Pixel to 3D window with the front canvas of a stone gate open, with the canvas list, Size, Omitted faces, color panel, toolbar, canvas header, canvas, Straight lines, 3D preview, Pixel cleanup and Outline, tool settings, the bottom buttons and Render in 3D marked 1 to 13" width="1500" height="912" loading="lazy"><figcaption>The front canvas of a stone gate example: ① Canvas list · ② Size · ③ Omitted faces · ④ Color panel · ⑤ Toolbar · ⑥ Canvas name and header row · ⑦ Canvas · ⑧ Straight lines · ⑨ 3D preview · ⑩ Pixel cleanup and Outline · ⑪ Tool settings · ⑫ Open…, Save…, Reset, Use document as front · ⑬ Render in 3D…</figcaption></figure>
+<ul class="marks">
+<li>① <strong>Canvases</strong>: the front and the exposed-face canvases (in the order front, back, left, right, top, bottom). The word on the right is <strong>drawn</strong> for a face you've drawn and <strong>auto</strong> for one you haven't, and a face that shares space with the opposite face gets a <a class="term" href="#model-pixel3d-share">share tag</a>. Hover a row to see which rows or columns the face spans.</li>
+<li>② Changing <strong>Front</strong> width × height (1–128) grows or shrinks the front from the bottom center and moves the side and top drawings with it. <strong>Depth</strong> (1–128) is how many cells are stacked back from the front.</li>
+<li>③ <strong><a class="term" href="#model-pixel3d-rules">Omitted faces</a></strong>: the thickness shape where neither a side nor a top is drawn, and <strong>Max thickness</strong> (see <a href="#model-pixel3d-rules">Thickness rules and omitted faces</a>).</li>
+<li>④ The same color panel as the main window (<a class="term" href="#screen-palette">primary</a> and <a class="term" href="#screen-palette">secondary</a> colors, palettes, color editor, <a class="term" href="#screen-color-picker">recent colors</a>). When the window closes, the chosen colors and edited palettes go back to the main window.</li>
+<li>⑤ The same <a class="term" href="#screen-toolbar">toolbar</a> as the main window, with small icons. Press and hold or right-click a grouped slot to open it. There are no Text, <a class="term" href="#tools-pivot">Pivot</a> or <a class="term" href="#tools-nine-slice">9-slice</a> tools.</li>
+<li>⑥ The selected <a class="term" href="#screen-canvas">canvas</a>'s name with an <a class="term" href="#screen-common-controls">info box</a> (what the canvas is and the size shortcut), and below it Undo (Ctrl+Z), Redo (Ctrl+Y), <strong>Fill in auto shape</strong>, <strong>Clear</strong> and <strong>Color only</strong>. Clear empties the canvas (a side or top goes back to auto).</li>
+<li>⑦ The same canvas as the main window, with zoom, panning and the Alt <a class="term" href="#tools-picker">eyedropper</a>. Places where painting doesn't change the shape have a blue outline (see <a href="#model-pixel3d-faces">Front and exposed faces</a>).</li>
+<li>⑧ <strong>Straight lines</strong>: the lines drawn on this canvas with the line shape (see <a href="#model-pixel3d-lines">Straight lines</a>).</li>
+<li>⑨ <strong>3D preview</strong>: turn the block around to check it (see <a href="#model-pixel3d-preview">Preview and Render in 3D</a>).</li>
+<li>⑩ The same <strong>Pixel cleanup</strong> and <strong>Outline</strong> boxes as in Import 3D model. Click a title row to fold or unfold it.</li>
+<li>⑪ The same tool settings as the main window (brush, options, symmetry and so on).</li>
+<li>⑫ <strong>Open…</strong> and <strong>Save…</strong> open and save <code>.chickxel-3d</code> files. The red <strong>Reset</strong> asks first, then clears the front and every side and top drawing and puts the omitted-face settings (shape and max thickness) back to their defaults. Size and depth stay, and Undo brings it back. <strong>Use document as front</strong> (only with a document open) replaces the front with the current frame's picture and moves side and top drawings to the faces they overlap most.</li>
+<li>⑬ <strong>Render in 3D…</strong> hands the block to the Import 3D model window (see <a href="#model-pixel3d-preview">Preview and Render in 3D</a>).</li>
+</ul>
+<h4>Good to know</h4>
+<ul>
+<li>The window can be resized (and maximized); the canvas fills the spare width.</li>
+<li>Ctrl+Alt+C is the <a class="term" href="#tools-canvas-size">canvas size mode</a>. On the front and back it changes the front size; on a side, width = depth and height = front height; on the top and bottom, width = front width and height = depth. Enter applies and Esc cancels; going past 128 cells shows a message and undoes it. Resizing from a side or top keeps the depth measured from the front.</li>
+<li>In the window, Ctrl+Y and Ctrl+Shift+Z redo, B is the <a class="term" href="#tools-pencil">Pencil</a>, E the <a class="term" href="#tools-eraser">Eraser</a>, G Fill and I the Eyedropper.</li>
+<li>Closing the window with <strong>Close</strong> keeps what you've drawn.</li>
+</ul>
+
+<h3 id="model-pixel3d-faces">Front and exposed faces</h3>
+<p>Drawing the front adds an exposed-face <a class="term" href="#screen-canvas">canvas</a> to the list for each view from the back, left, right, top and bottom. Draw the shape seen from that side on its canvas to set the thickness and color.</p>
+<h4>How faces are split</h4>
+<figure class="shot"><img src="../assets/guide/model-pixel3d-faces.png" alt="The Left · inner 1 canvas of the stone gate, with its row in the list, Where on the front, the four darkened rows at the top and the leg rows painted with the auto shape marked 1 to 4" width="1034" height="880" loading="lazy"><figcaption>Left · inner 1 of the stone gate (the inner side of the right leg): ① The canvas in the list · ② Where on the front (blue = this face, yellow = other layers on the same side) · ③ Rows not crossed (darkened) · ④ Auto shape painted in (blue outline)</figcaption></figure>
+<ul class="marks">
+<li>① Sides are split row by row, counting the parts from the left (or right); parts with the same count share one canvas. Everything seen at once from that side goes on one <strong>Left</strong> canvas even when it's split up (such as a stepped circle outline); only faces hidden behind another part get their own <strong>Left · inner 1</strong>… canvases. An n-shaped arch has two left canvases (outer, and inner 1 = the inner side of the right leg), two right ones and one top. The top is split column by column counting from above, the bottom counting from below.</li>
+<li>② <strong>Where on the front</strong> shows the front with the cells where the chosen face appears in blue and the other <a class="term" href="#screen-timeline">layers</a> on the same side in yellow. It's hidden when the front is selected.</li>
+<li>③ A face canvas opens with <a class="term" href="#screen-timeline">locked layers</a>. The top one, <strong>Rows not crossed</strong>, darkens the rows this face doesn't cross; anything drawn there is ignored.</li>
+<li>④ An untouched (auto) face opens with the shape it would get if left undrawn painted right on the drawing layer. Erase to carve it and draw to add; once you change a single cell, the whole picture becomes that face's drawing (<strong>drawn</strong> in the list). Left as it is, it stays auto and follows changes to the front and other faces.</li>
+</ul>
+<p>On a drawn face, the locked layer underneath, <strong>Auto shape</strong>, shows the auto shape faintly. <strong>Fill in auto shape</strong> draws that faint shape into the empty cells as a starting point to edit. It's off on an auto face, which is already painted.</p>
+<h4>The top and canvas directions</h4>
+<figure class="shot"><img src="../assets/guide/model-pixel3d-faces-2.png" alt="The top canvas of the stone gate, with the Top row in the list and the top row of the canvas, where stone shows instead of moss, marked 5 and 6" width="1034" height="880" loading="lazy"><figcaption>The same gate's top: ⑤ Top in the list (auto) · ⑥ The back row carved by the sides (the moss row leaves out its back cell, so the stone below shows)</figcaption></figure>
+<ul class="marks">
+<li>⑤ The top canvas is front width × depth, with the front at its bottom edge (as if laid above the front picture).</li>
+<li>⑥ Thickness carved by the sides shows right away in the top canvas's auto shape. Here the left and right faces leave out the back cell of the moss row, so the back row shows the stone below. Each face keeps its own colors.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>Canvas</th><th>Across</th><th>Down</th><th>Front side</th></tr></thead>
+<tbody>
+<tr><td>Front</td><td>Front width</td><td>Front height</td><td>—</td></tr>
+<tr><td>Back</td><td>Front width</td><td>Front height</td><td>Seen from behind (mirrored left to right)</td></tr>
+<tr><td>Left</td><td>Depth</td><td>Front height</td><td>Right edge</td></tr>
+<tr><td>Right</td><td>Depth</td><td>Front height</td><td>Left edge</td></tr>
+<tr><td>Top</td><td>Front width</td><td>Depth</td><td>Bottom edge</td></tr>
+<tr><td>Bottom</td><td>Front width</td><td>Depth</td><td>Top edge</td></tr>
+</tbody>
+</table></div>
+<h4>The blue outline and Color only</h4>
+<ul>
+<li>The blue outline on the canvas marks where painting doesn't change the shape: the painted cells on the front, and on a side or top, the cells of the current block seen from that side.</li>
+<li>Turn on <strong>Color only</strong> in the header row to paint only inside that outline, so you change colors without changing thickness (the area becomes the <a class="term" href="#tools-select">selection</a>). The <a class="term" href="#tools-eraser">eraser</a> still carves.</li>
+</ul>
+<h4>Faces at different heights</h4>
+<figure class="shot"><img src="../assets/guide/model-pixel3d-faces-3.png" alt="The bottom canvas of the stone gate. Under the legs on both sides the outline is orange and under the lintel in the middle it is green, with the same colors in Where on the front. Marked 7 and 8" width="1034" height="880" loading="lazy"><figcaption>The gate's bottom: ⑦ Under the legs (orange) and under the lintel (green) in different outline colors · ⑧ The same colors in Where on the front</figcaption></figure>
+<ul class="marks">
+<li>⑦ When one canvas mixes faces exposed at different places (under the legs and under the lintel on the bottom, a part sticking out forward on a side), lines whose exposed end cell is at the same height form a group, and each group gets its own outline color (orange, green, pink, purple, teal, red, lime in that order), drawn slightly inside the block's shape. Separate lines at the same height share a color; only heights more than one cell apart form different groups. A round edge that steps one cell at a time is one group, and with only one group nothing is shown.</li>
+<li>⑧ The cells in <strong>Where on the front</strong> use the same colors.</li>
+</ul>
+<p>The front and back canvases look at the front and back depth of the block at each cell and group cells with the same two depths into a layer with one outline color (for example, places painted only on the back that don't reach the front). Separate cells with the same thickness share a color; only thicknesses more than one cell apart form different layers.</p>
+
+<h3 id="model-pixel3d-rules">Thickness rules and omitted faces</h3>
+<p>How drawn faces carve the block, and the omitted-face settings that decide the thickness where no face is drawn.</p>
+<h4>Rules</h4>
+<ul>
+<li>Only the painted cells of drawn sides, tops and bottoms keep thickness; with several faces drawn, only where they all overlap remains. The painted colors color those faces; the front and undrawn sides use the front colors.</li>
+<li>An undrawn <a class="term" href="#screen-canvas">canvas</a> or row follows another side drawn on the same row (tops and bottoms follow another face on the same column). On an arch, drawing just one outer side gives the other leg the same thickness and colors.</li>
+<li>Where no face is drawn at all, the <strong>Omitted faces</strong> settings apply (below).</li>
+</ul>
+<h4>Omitted face shapes</h4>
+<figure class="shot"><img src="../assets/guide/model-pixel3d-rules-compare.png" alt="Three blocks built from the same red circle front: Straight, Round, and Straight with max thickness 4. The left is a cylinder, the middle a ball and the right a thin coin" width="884" height="300" loading="lazy"><figcaption>Left: Straight · Middle: Round · Right: Straight + Max thickness 4 — a 16×16 circle front, depth 16, 50° horizontal and 20° vertical, enlarged 4×</figcaption></figure>
+<p>The same circle becomes a cylinder through the whole depth with Straight and a ball with Round; with a max thickness it becomes a thin coin in the middle of the depth.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Setting</th><th>Shape</th></tr></thead>
+<tbody>
+<tr><td>Straight</td><td>Pushes the front straight back through the whole depth (a box). This is the default.</td></tr>
+<tr><td>Round</td><td>Turns each row around its width as the diameter (a circle becomes a ball, a square a cylinder).</td></tr>
+<tr><td>Auto (round stays round)</td><td>Makes a front part round when it's close to a circle or ellipse (overlapping the ellipse that fits its box by 85% or more), and straight otherwise.</td></tr>
+<tr><td>Max thickness</td><td>Stacks only up to this many cells, centered in the depth; with Round the widest row gets this thickness. ∞ (0) uses the whole depth. It doesn't affect drawn faces, and it's saved in the <code>.chickxel-3d</code> file.</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="model-pixel3d-share">Back, bottom and opposite faces</h3>
+<p>You can draw the back and bottom too; when two opposite faces (front and back, left and right, top and bottom) are both drawn, they split the thickness between them.</p>
+<h4>The back and bottom canvases</h4>
+<ul>
+<li><strong>Back</strong> is a single <a class="term" href="#screen-canvas">canvas</a> the size of the front, seen from behind (mirrored left to right), and crosses every row. It splits the depth with the front, and the back part follows the back drawing: emptied cells carve the back, cells painted where the front is empty add a block only at the back, and the painted colors color the back. The block's outline is the front and back combined, so the sides, top and bottom are split along that shape.</li>
+<li><strong>Bottom</strong> is front width × depth, with the front at its top edge. It's split column by column counting from below (the same rule as the top).</li>
+</ul>
+<h4>Share tags</h4>
+<p>Where two opposite faces are both drawn, the space between them is split: the width of the row's part for left and right, the height of the column's part for top and bottom, and the depth for front and back (the front always counts as drawn, so drawing the back splits the depth). From each edge, that face's share of cells follows only its shape. By default each takes half; with an odd count the first one (left, top, front) takes one more.</p>
+<figure class="shot"><img src="../assets/guide/model-pixel3d-share.png" alt="The canvas list of the stone gate with its back drawn and the small window opened from the Left share tag, with the filled Left tag, the outlined Right tag, the Front and Back tags, the Cells number and the Auto button marked 1 to 5" width="500" height="372" loading="lazy"><figcaption>The stone gate with its back drawn, after clicking the Left tag: ① A set share (filled tag, 9 cells) · ② An auto share (outlined, the remaining 5 cells) · ③ Front and back shares (a group in another color) · ④ Cells · ⑤ Auto</figcaption></figure>
+<ul class="marks">
+<li>① When a face shares space, its row in the list gets a share tag with its cell count (the front row too). A set value shows as a filled <a class="term" href="#screen-tags">tag</a>.</li>
+<li>② An auto share is only outlined. If you set one side, the opposite side takes the rest.</li>
+<li>③ Faces that share with each other have the same color; linked pairs form one group, and each group has its own color (blue, orange, green, purple, teal, pink, ochre, red in that order).</li>
+<li>④ Clicking a tag opens a small window. Changing <strong>Cells</strong> (0 to the front width for sides, 0 to the height for top and bottom, 0 to the depth for front and back) applies at once, and Undo reverts it.</li>
+<li>⑤ <strong>Auto</strong> clears the set value.</li>
+</ul>
+<p>If both are set and cells are left in between, those keep only where both faces overlap. Shares are saved in the file.</p>
+<h4>Inner front and back faces</h4>
+<p>When the side, top or bottom canvases carve out the middle of the depth so that a row of cells splits into a front and a back piece, <strong>Front · inner N</strong> (the front of the back piece) and <strong>Back · inner N</strong> (the back of the front piece, mirrored) canvases appear at the bottom of the list once the preview is built.</p>
+<p>Inner faces change no shape, only color. Cells outside the exposed area are covered and ignored, and unpainted cells use the front colors. When the carved shape changes, the exposed cells follow it and painted colors stay where they are. They're saved in the file and undoable; canvas resizing (Ctrl+Alt+C) and straight lines aren't available.</p>
+
+<h3 id="model-pixel3d-lines">Straight lines</h3>
+<p>Turns an edge drawn with a line into a straight slope in 3D instead of a cell staircase. Use it to make roofs, wedges and slanted edges smooth.</p>
+<figure class="shot"><img src="../assets/guide/model-pixel3d-lines.png" alt="The left canvas of a wedge-shaped wooden crate, with the canvas showing a slanted straight line, the Straight lines list holding Line 1, and the 3D preview with a smooth slope marked 1 to 3" width="957" height="826" loading="lazy"><figcaption>The left face of a wedge example: ① The straight line on the canvas (thin accent color) · ② The Straight lines list · ③ The straight slope in the preview</figcaption></figure>
+<ul class="marks">
+<li>① On the selected <a class="term" href="#screen-canvas">canvas</a>, painting with the <a class="term" href="#tools-shape">shape tool</a>'s line, or a Shift+click straight line of the <a class="term" href="#tools-pencil">Pencil</a> or <a class="term" href="#tools-gradient-pencil">Gradient pencil</a>, makes that line a straight line shown as a thin accent-colored line on the canvas. Other shapes such as ellipses, curves and rectangles, and the <a class="term" href="#tools-curve-pen">curve pen</a>, stay plain pixels.</li>
+<li>② Lines you draw are listed as Line N in <strong>Straight lines</strong>, and the one selected in the list shows in thick yellow on the canvas. Clicking a row switches to the curve pen and reopens the line's two ends; move them and confirm (Enter or switching tools) to erase the old cells and repaint a straight line between the new ends in its color and width (one undo step; Esc leaves it as it was). The trash button removes only the line and keeps the drawing; <strong>Clear</strong> removes lines too.</li>
+<li>③ In 3D, the line's cell staircase is replaced by the hexagon joining the squares of its two end cells (the end square slid along the line). A slanted line becomes a flat straight slope, a line drawn along the edge of a block turns that edge into a straight slope, and a line running through the inside of the picture changes nothing.</li>
+</ul>
+<h4>With and without a straight line</h4>
+<figure class="shot"><img src="../assets/guide/model-pixel3d-lines-compare.png" alt="Two wedges with the same painted cells. The left slope is a cell staircase; the right one, with a straight line, is smooth" width="464" height="236" loading="lazy"><figcaption>Left: the same cells painted without a line · Right: a straight line — 12×10 front, depth 14, 55° horizontal and 35° vertical, enlarged 4×</figcaption></figure>
+<p>With the same painted cells, the slope is a cell staircase without a straight line and smooth with one.</p>
+<h4>Good to know</h4>
+<ul>
+<li>Where you erase cells, both the hexagon and the line on the canvas break. A cell erased once leaves the line for good when the stroke is confirmed, so painting it again doesn't reconnect it. A line whose cells are all erased disappears from the list.</li>
+<li>With no straight lines, the block is made of plain cells as before.</li>
+<li>Lines move along when faces move or the depth or front size changes, and they're saved in the <code>.chickxel-3d</code> file.</li>
+</ul>
+
+<h3 id="model-pixel3d-preview">Preview and Render in 3D</h3>
+<p>Turn the block around to check it, then use <strong>Render in 3D…</strong> to hand it to the <a class="term" href="#model-import">Import 3D model</a> window and make <a class="term" href="#screen-timeline">frames</a>.</p>
+<figure class="shot"><img src="../assets/guide/model-pixel3d-preview.png" alt="One cell of the right leg on the front canvas pointed at, with that cell, the 3D preview showing a yellow box, the view buttons, the spin button, the cell and face count, Pixel cleanup and Outline marked 1 to 7" width="957" height="745" loading="lazy"><figcaption>Pointing at the right leg on the front canvas: ① The cell pointed at · ② 3D preview (yellow box = that cell) · ③ Front, Angled, Side, Top · ④ Spin · ⑤ Cell and face count · ⑥ Pixel cleanup · ⑦ Outline</figcaption></figure>
+<ul class="marks">
+<li>① Hovering over the <a class="term" href="#screen-canvas">canvas</a> shows the 3D cell that canvas cell points at as a yellow box in the preview: on the front, the frontmost cell at that spot; on a side or top, the first cell reached from that side at that row and depth; on an empty spot, where the face would be. It follows as you turn the model.</li>
+<li>② The handles are the same as in Import 3D model (see <a href="#model-import">Handles in Original</a>): drag to turn, use the X/Y rings and the outer Z ring to turn one axis, click an axis tip to face it, move the light with the sun handle and the front/back bar on the left, and scroll to zoom.</li>
+<li>③ These buttons view the block from the front, at an angle, from the side and from above. The <a class="term" href="#screen-common-controls">info box</a> at the end of the row sums up the controls.</li>
+<li>④ Click to keep spinning, and again to stop.</li>
+<li>⑤ The number of stacked cells and face canvases.</li>
+<li>⑥ The same edge smoothing, colors and no semi-transparency as in Import 3D model (see <a href="#model-pixel">Pixel cleanup and outlines</a>).</li>
+<li>⑦ The same silhouette, object edges, surface edges and line style. Fold ⑥ and ⑦ with their title rows; their values become the next window's starting values until you quit the app.</li>
+</ul>
+<h4>Render in 3D</h4>
+<ul>
+<li><strong>Render in 3D…</strong> opens the Import 3D model window (scene name = document name-3d). It starts with this window's view angle, light, cleanup and outline; size and frames are the import window's last values.</li>
+<li>Set the angle, light, outline and <a class="term" href="#model-frames">turntable</a> and import to open a new tab (see <a href="#model-frames">Frames</a>). Canceling the import brings you back to <a class="term" href="#model-pixel3d">Pixel to 3D</a>.</li>
+<li>With no cells, a message says <strong>There are no cells yet. Draw the front first.</strong></li>
+</ul>
 </section>
 
 <section class="doc" id="pixelate">
@@ -5208,8 +5368,8 @@
 </tbody>
 </table></div>
 <ul>
-<li>Built-in presets start with a 300-second time limit (Quick check: 30 seconds).</li>
-<li>Settings without a preset start at 2000 trials and 120 seconds. New presets and copies take the budget shown on the left.</li>
+<li>Built-in presets start with no time limit (0, shown as ∞), so they end by trial count only (Quick check: 30 seconds). 120 or 300 seconds left over from older versions become unlimited too; other times you set and your own presets stay as they are.</li>
+<li>Settings without a preset start at 2000 trials and no time limit. New presets and copies take the budget shown on the left.</li>
 <li>No built-in preset removes the background or dithers.</li>
 </ul>
 
@@ -5629,13 +5789,14 @@
 <thead><tr><th>Setting</th><th>Details</th></tr></thead>
 <tbody>
 <tr><td><strong>Trials</strong></td><td>Maximum tries (0–10000, 0 = no limit).</td></tr>
-<tr><td><strong>Seconds</strong></td><td>Maximum time per preset (0–600 seconds, 0 = no limit). Built-in presets start at 300 seconds, settings without a preset at 120.</td></tr>
+<tr><td><strong>Seconds</strong></td><td>Maximum time per preset (0–600 seconds, 0 = no limit). Built-in presets and settings without a preset start with no limit.</td></tr>
 <tr><td><strong><a class="term" href="#screen-timeline">Frames</a> to sample</strong></td><td>With more frames than this, only some are used to search faster (default 5, 0 = all).</td></tr>
 <tr><td><strong>Target colors</strong> · <strong>Auto</strong> · <strong>Strict</strong></td><td>More colors than this lowers the score. <strong>Auto</strong> (default) ignores it; <strong>Strict</strong> also penalizes too few.</td></tr>
 <tr><td><strong><a class="term" href="#pixelate-score">Fidelity</a></strong> · <strong>Cell color</strong> · <strong>Scoring <a class="term" href="#pixelate-distance">color distance</a> (major shift, cell match)</strong></td><td>How Fidelity is measured (<a href="#pixelate-fidelity">How Fidelity is measured</a>).</td></tr>
 <tr><td><strong>Score weights (0 = ignore)</strong></td><td>Each <a class="term" href="#pixelate-score">score term</a>'s weight (<a href="#pixelate-score">Score terms and weights</a>).</td></tr>
 </tbody>
 </table></div>
+<p>The Trials and Seconds fields show 0 (no limit) as ∞. Typing ∞ also sets 0, and 0 in the right-click example list shows as ∞ too.</p>
 <h4>Per-step Optimize</h4>
 <p>Only steps with ② <strong>Optimize</strong> on are varied; the others use their values as set.</p>
 <div class="table-wrap"><table>
@@ -5855,9 +6016,11 @@
 <h3 id="parts-arrange">Arranging (empty layer selected)</h3>
 <figure class="shot"><img src="../assets/guide/parts-arrange.png" alt="Canvas with the empty layer Character selected: Head clicked and selected with a solid blue border, the mouse over Legs showing a dotted border and a Legs 34×25 label, and labeled blue child pivots plus a large orange parent pivot" width="768" height="788" loading="lazy"><figcaption>① Hovered child layer (dotted border + label) · ② Clicked, selected child layer (solid blue border) · ③ Child layer pivot (blue dot) · ④ Parent pivot (orange marker)</figcaption></figure>
 <p>Select an <a class="term" href="#parts-concept">empty layer</a> to see the whole <a class="term" href="#screen-timeline">frame</a> on the <a class="term" href="#screen-canvas">canvas</a> and drag its <a class="term" href="#parts-concept">child layers</a> into place. Moves here apply to every frame.</p>
+<p>With a painting tool (<a class="term" href="#tools-pencil">Pencil</a>, Gradient Pencil, Shape Pen, <a class="term" href="#tools-curve-pen">Curve Pen</a>, <a class="term" href="#tools-eraser">Eraser</a>, Fill, Gradient, Shape, <a class="term" href="#tools-dodge">Dodge/burn</a>, <a class="term" href="#tools-dither">Dithering</a> or <a class="term" href="#tools-replace-brush">Replace color brush</a>) you draw on the <a class="term" href="#parts-concept">parent layer</a> itself instead of moving children. Other tools drag children into place as long as the parent has no pixels of its own.</p>
+<p>Once the first stroke gives the parent pixels, it becomes a normal <a class="term" href="#screen-timeline">layer</a>. From then on the <a class="term" href="#tools-move">Move tool</a> moves the parent and its children together.</p>
 <h4>Selecting and moving</h4>
 <ul>
-<li>① Hover a child to see a dotted border with its name and size. Where <a class="term" href="#screen-timeline">layers</a> overlap, the selected layer comes first, otherwise the topmost one painted there.</li>
+<li>① Hover a child to see a dotted border with its name and size. Where layers overlap, the selected layer comes first, otherwise the topmost one painted there.</li>
 <li>Click to ② select a child. Click again to cycle through the layers beneath it. Click an empty area or press <span class="key" data-cmd="편집/선택 해제(캔버스)"><kbd>Esc</kbd></span> to deselect.</li>
 <li>Drag and drop to move it. Every frame moves by the same amount; per-frame differences stay.</li>
 <li>Arrow keys move it 1px, <kbd>Shift</kbd>+arrow keys 8px.</li>
@@ -5868,7 +6031,7 @@
 <p>If the parent uses <a class="term" href="#parts-auto-layout">auto layout</a>, you're asked <strong>This layer&#x27;s parent uses auto layout. Turn off auto layout and move it?</strong> before moving. After confirming, drag again; with the arrow keys or <strong>Position…</strong> the move happens right away.</p>
 <h4>Pivot markers</h4>
 <ul>
-<li>③ Child pivots are blue dots; ④ the large orange marker is the <a class="term" href="#parts-concept">parent layer</a>'s <a class="term" href="#tools-pivot">pivot</a>, which the <a href="#tools-pivot">Pivot tool</a> edits.</li>
+<li>③ Child pivots are blue dots; ④ the large orange marker is the parent layer's <a class="term" href="#tools-pivot">pivot</a>, which the <a href="#tools-pivot">Pivot tool</a> edits.</li>
 <li>Click the text of the canvas chip at the <a class="term" href="#screen-timeline">timeline</a>'s top left to target the <a class="term" href="#tools-pivot">canvas pivot</a> (the sheet and Unity export pivot).</li>
 <li>Turn on the <strong>Pivot</strong> view in the <a class="term" href="#screen-top-bar">top bar</a> to show every visible pivot with labels; with it off, they show only while the <a class="term" href="#tools-pivot">Pivot tool</a> is selected (<a href="#screen-canvas">Canvas</a>).</li>
 </ul>
@@ -6208,21 +6371,28 @@
 <tbody>
 <tr><td>Tile brush</td><td><span class="key" data-cmd="도구/연필"><kbd>B</kbd></span></td><td>Places the tiles picked in the <a class="term" href="#tilemap-panel">Tileset panel</a>, in the same arrangement.</td></tr>
 <tr><td>Auto tile brush</td><td><span class="key" data-cmd="도구/그라데이션 연필"><kbd>Shift</kbd>+<kbd>B</kbd></span></td><td>Paints with the picked <a class="term" href="#tilemap-autotile">auto tile set</a>; edges follow the neighbors (<a href="#tilemap-autotile">Auto tiles</a>).</td></tr>
-<tr><td><span class="nolink">Tile eraser</span></td><td><span class="key" data-cmd="도구/지우개"><kbd>E</kbd></span></td><td>Drag to erase the visible tile under the pointer; <a class="term" href="#tilemap-big-tiles">big tiles</a> go whole. With a fixed floor, only that floor.</td></tr>
+<tr><td><span class="nolink">Tile eraser</span></td><td><span class="key" data-cmd="도구/지우개"><kbd>E</kbd></span></td><td>Erases the highlighted tile under the pointer (the topmost tile whose image shows there). Clicking a rising image erases that tile; <a class="term" href="#tilemap-big-tiles">big tiles</a> go whole (see Which floor is erased).</td></tr>
 <tr><td>Tile rectangle</td><td><span class="key" data-cmd="도구/도형"><kbd>R</kbd></span></td><td>Fills the dragged rectangle with the brush or set.</td></tr>
 <tr><td>Tile fill</td><td><span class="key" data-cmd="도구/채우기"><kbd>G</kbd></span></td><td>Fills connected cells that look the same (see Fill).</td></tr>
-<tr><td>Tile picker</td><td><span class="key" data-cmd="도구/스포이드"><kbd>I</kbd></span></td><td>Picks the visible tile under the pointer, or its auto tile set, into the brush.</td></tr>
+<tr><td>Tile picker</td><td><span class="key" data-cmd="도구/스포이드"><kbd>I</kbd></span></td><td>Picks the visible tile under the pointer, or its auto tile set, and returns to the painting tool you were using.</td></tr>
 <tr><td>Cell select</td><td><span class="key" data-cmd="도구/선택 칸(다음 선택 도구)"><kbd>M</kbd></span></td><td>Selects a rectangle of cells (see Selecting and copying cells).</td></tr>
 </tbody>
 </table></div>
 <h4>Mouse and keys</h4>
 <ul>
-<li>The right button erases.</li>
+<li>With the brushes, rectangle and fill, the right button erases (see Which floor is erased).</li>
 <li>Hold <kbd>Alt</kbd> to pick a tile from the map.</li>
 <li><span class="key" data-cmd="도구/기본색 ↔ 보조색"><kbd>X</kbd></span>, <span class="key" data-cmd="도구/타일 붓 상하 뒤집기"><kbd>Y</kbd></span> and <span class="key" data-cmd="도구/타일 붓 돌리기"><kbd>Z</kbd></span> flip the brush horizontally or vertically and turn it 90°. Turning needs square cells.</li>
 </ul>
 <h4>Picking and erasing visible images</h4>
-<p>The picker and cell info use the image visible under the pointer, not just its cell: picking a tree's canopy picks the tree. In position-sorted <a class="term" href="#tilemap">tilesets</a> the <a class="term" href="#tools-eraser">eraser</a> also works on rising images. Rectangle and fill still use cells.</p>
+<p>The picker, cell info and <a class="term" href="#tools-eraser">eraser</a> use the image visible under the pointer, not just its cell: clicking a tree's canopy picks the tree. Rectangle and fill still use cells.</p>
+<h4>Which floor is erased</h4>
+<ul>
+<li>The <span class="nolink">eraser</span> (left button) and the right button of the brushes, rectangle and fill erase only on the floor of the tile or auto tile set you picked, even while you hold the <span class="nolink">eraser</span>.</li>
+<li>With a fixed floor it erases there; with nothing picked, on all visible floors. The <a class="term" href="#tilemap-pick">pick card</a> and the floor list show the floor being erased.</li>
+<li>The <span class="nolink">eraser</span>'s right button erases the top tile under the pointer on any floor (except locked or hidden ones). Turn on <strong>Erase on all floors</strong> (off by default) in the <a class="term" href="#screen-tool-settings">tool options</a> to make the left button do the same.</li>
+<li>A drag that starts on a free-floor object keeps erasing the free-floor objects it passes; grid-floor tiles are erased one per cell.</li>
+</ul>
 <h4>Fill</h4>
 <p>Tile fill fills connected cells where all visible floors look the same, placing on the target floor. So you can fill just the inside of a wall drawn on another floor. Auto-tiled areas count as one region.</p>
 <h4>Selecting and copying cells</h4>
@@ -6241,6 +6411,7 @@
 <li>⑤ Tile list: grouped by floor, hiding tiles used by auto tile sets (<a href="#tilemap-settings">view settings</a>). Click, drag or Shift-click cells to put them in the brush as arranged. Double-click switches to the <a class="term" href="#tilemap-tools">tile brush</a>.</li>
 <li>⑥ Add tileset: opens one more tileset on this layer (<a href="#tilemap-multi">Using several tilesets</a>).</li>
 </ul>
+<p>Clicking a tile, an auto tile set or a part, or picking one with the picker, keeps the painting tool you used last (brush, rectangle or fill). If you were on the <a class="term" href="#tools-eraser">eraser</a>, picker or cell select, you go back to the painting tool before it. The brush switches between the tile brush and the auto tile brush to match what you picked. For example, if you fill rectangles, use the eraser, then click a set, you keep the rectangle and paint with that set.</p>
 <h4>What the list shows</h4>
 <div class="table-wrap"><table>
 <thead><tr><th>Mark</th><th>Meaning</th></tr></thead>
@@ -6284,14 +6455,14 @@
 <p>The Tiles group in the <a class="term" href="#screen-tool-settings">tool options</a> shows what you will place and on which floor.</p>
 <ul class="marks">
 <li>① Pick card: the image, name and target floor. A locked or hidden floor turns it orange with a lock or closed eye.</li>
-<li>② Parts: the tiles of the <a class="term" href="#tilemap-autotile">auto tile set</a>. Click one to place just that tile by hand, to replace a shape the set picked. Click the set again to return to the <a class="term" href="#tilemap-tools">auto tile brush</a>.</li>
+<li>② Parts: the tiles of the <a class="term" href="#tilemap-autotile">auto tile set</a>. Click one to place just that tile by hand, to replace a shape the set picked. Click the set again to paint with the set again.</li>
 </ul>
 <figure class="shot"><img src="../assets/guide/tilemap-pick-2.png" alt="Tiles group with the pine tile picked for the tile brush: the flip/rotate buttons and the Random check box below the card" width="300" height="163" loading="lazy"><figcaption>③ Flip/rotate · ④ Random</figcaption></figure>
 <ul class="marks">
 <li>③ Flip horizontally or vertically, turn 90° (square cells only), or reset. Keys work too (<a href="#tilemap-tools">Tile tools</a>).</li>
 <li>④ Random: with several tiles in the brush, each cell gets one at random.</li>
 </ul>
-<p>③ and ④ show only with the tile brush, rectangle and fill.</p>
+<p>③ and ④ show only with the <a class="term" href="#tilemap-tools">tile brush</a>, rectangle and fill.</p>
 
 <h3 id="tilemap-floors">Floors</h3>
 <figure class="shot"><img src="../assets/guide/tilemap-floors.png" alt="Floors group in the tool options: Auto is off and the Ground row is picked with a blue background and bold name, the locked Background wall row has a yellow lock and name, each row has an eye, lock, cell count and up/down buttons, and Add floor is below" width="308" height="233" loading="lazy"><figcaption>① Auto · ② Picked floor (left bar = floor being placed on) · ③ Visibility · ④ Lock · ⑤ Placed cells · ⑥ Up/down · ⑦ Add floor</figcaption></figure>
@@ -6309,6 +6480,16 @@
 <h4>Floor view</h4>
 <figure class="shot"><img src="../assets/guide/tilemap-floors-compare.png" alt="The same map side by side in three floor views: All floors as is, Focus floor with only the Ground floor clear and the rest translucent, and Floor only showing only the Ground floor" width="2368" height="448" loading="lazy"><figcaption>Left: All floors · Middle: Focus floor · Right: Floor only (target floor = Ground)</figcaption></figure>
 <p>The floor view buttons affect only the <a class="term" href="#screen-canvas">canvas</a>. <strong>Focus floor</strong> shows the target floor clearly and the rest translucent. <strong>Floor only</strong> hides the rest.</p>
+<h4>Free floors</h4>
+<p>On a <strong>free floor</strong>, tiles go on 1-pixel anchor points instead of cells. Lay ground, floors and walls as auto tiles on grid floors, and put trees, flowers and furniture exactly where you want on a free floor. Right-click a floor row and turn on <strong>Free floor (place objects at pixel coordinates)</strong>. Free floors show a bold teal name in the floor list.</p>
+<ul>
+<li>The brush places one tile per click. Overlapping images don't erase each other, but one anchor point holds only one tile.</li>
+<li>An auto tile set doesn't join its neighbors here; it stamps its main shape as a single tile. Dragging places them a tile width apart, as one undo step.</li>
+<li>Drag a visible image with Cell select to move it; the <span class="nolink">eraser</span> removes the one image you click. Delete after a cell <a class="term" href="#tools-select">selection</a> also removes objects whose anchor is inside it (copy and cut work on grid floors only). Use rectangle and fill on grid floors.</li>
+<li>In <a class="term" href="#screen-play-test">Movement test</a>, free-floor objects are drawn and collide at their actual pixel positions.</li>
+</ul>
+<p>Turning a floor with tiles into a free floor moves them to matching anchor points, and auto tiles freeze into single tiles with their current shape.</p>
+<p>Turning it off snaps each anchor to the nearest cell (exactly half a cell goes right/down) and keeps only the tile closest to its anchor where they overlap. Tiles of that floor's auto tile sets join their neighbors again. Either way, one undo step restores the previous layout.</p>
 
 <h3 id="tilemap-choose">Choosing and managing tilesets</h3>
 <figure class="shot"><img src="../assets/guide/tilemap-choose.png" alt="Add tileset window: the Dungeon props row, a grayed-out Sandbox surface & caves row marked Open, the UI icons row with an orange note about its cell size, the built-in tileset row, and the Manage tilesets… button" width="450" height="342" loading="lazy"><figcaption>① Open · ② Tileset with a different cell size · ③ Built-in tileset · ④ Manage tilesets…</figcaption></figure>
@@ -6403,18 +6584,20 @@
 <p>Drag over cells in the tile list, right-click and choose ④ <strong>Merge into big tile</strong> to make a new big tile (the originals stay). It is grayed out when floor splitting or hiding rearranges the shown cells.</p>
 
 <h3 id="tilemap-edit-image">Editing tile images</h3>
-<figure class="shot"><img src="../assets/guide/tilemap-edit-image.png" alt="A new tab with the tree tile image: an accent bar under the tab with the Save to tile button, a 16×16 canvas holding the trunk, and the leaves showing outside the canvas above and to the sides" width="958" height="560" loading="lazy"><figcaption>① Tile image tab · ② Canvas = footprint · ③ Image rising outside the footprint · ④ Save to tile</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/tilemap-edit-image.png" alt="A new tab with the tree tile image: an accent bar under the tab with the Save to tile button, the whole tree on a 32×44 canvas, and a blue outline in its middle showing the cell it lands on in the map" width="958" height="560" loading="lazy"><figcaption>① Tile image tab · ② Canvas = tile image · ③ Cell on the map (blue outline) · ④ Save to tile</figcaption></figure>
 <p><strong>Edit image…</strong> in a tile's right-click menu or the settings opens the image in a new tab to repaint with the pixel tools.</p>
 <ul class="marks">
 <li>① The tab is named "Tile image: tile name".</li>
-<li>② The <a class="term" href="#screen-canvas">canvas</a> is the tile's <a class="term" href="#tilemap-big-tiles">footprint</a>.</li>
-<li>③ Parts beyond the footprint show outside the canvas; anything you draw there is included.</li>
+<li>② The <a class="term" href="#screen-canvas">canvas</a> is the whole tile image.</li>
+<li>③ The blue outline is the cell the tile lands on in the map (the whole <a class="term" href="#tilemap-big-tiles">footprint</a> for <a class="term" href="#tilemap-big-tiles">big tiles</a>). Anything drawn outside the canvas is included too.</li>
 <li>④ The tile changes only when you press <strong>Save to tile</strong> under the tab (<span class="key" data-cmd="파일/저장(+ 시트 내보내기)"><kbd>Ctrl</kbd>+<kbd>S</kbd></span>).</li>
 </ul>
+<h4>The pivot sets where it lands</h4>
+<p>The <a class="term" href="#tools-pivot">canvas pivot</a> starts at the image center. Save to tile sets the image offset so the <a class="term" href="#tools-pivot">pivot</a> lands on the cell center in the map (the center of the whole footprint for big tiles). Saving as is stands the image in the middle of its cell. Move the <a href="#tools-pivot">pivot</a> to put that spot on the cell center instead (using the first <a class="term" href="#screen-timeline">frame</a>'s pivot; half pixels round right/down). The blue outline follows while you drag. On save, the tab's image shifts by the same amount, the pivot returns to the center, and a notice shows the distance moved.</p>
 <h4>What Save to tile writes</h4>
 <ul>
 <li>Visible <a class="term" href="#screen-timeline">layers</a> are merged, including outside the canvas, and cropped to the image. <a class="term" href="#screen-layer-effects">Layer effects</a> are left out.</li>
-<li>An <a class="term" href="#tilemap-animated">animated tile</a> opens with one <a class="term" href="#screen-timeline">frame</a> per image; <a class="term" href="#screen-timeline-duration">frame duration</a> is the time per image. Up to 64.</li>
+<li>An <a class="term" href="#tilemap-animated">animated tile</a> opens with one frame per image; <a class="term" href="#screen-timeline-duration">frame duration</a> is the time per image. Up to 64.</li>
 <li>Closing the tab with changes asks whether to save them to the tile.</li>
 </ul>
 
@@ -6466,6 +6649,14 @@
 <p>Use <strong>something there</strong> for shapes that touch other tiles. Built-in water checks the Ground and Front floors: under stone it fills without a surface, but in front of a background wall the surface stays.</p>
 <h4>Painting</h4>
 <p>The tile rectangle and fill also paint with the picked set. To replace a chosen shape, pick a tile from <a href="#tilemap-pick">parts</a> and place it by hand.</p>
+<h4>Corner-grid auto tiles</h4>
+<p>A <strong>corner-grid</strong> set doesn't place a tile per cell. At each cell corner it looks at the four cells around it and draws the chosen image half a cell offset. Straight edges follow cell borders; only the corners round off.</p>
+<ul>
+<li>Higher ground draws over lower ground, and the lower ground fills in underneath.</li>
+<li>Against a ground set as its neighbor (like a dirt path next to cobblestone) it joins straight along the cell border, without an edge.</li>
+<li>With several images for the same corner, each spot always gets the same one, so the pattern doesn't repeat. The picker and <span class="nolink">eraser</span> act on the cell that made the corner image you click.</li>
+</ul>
+<p>Corner-grid sets can't be made in the <a class="term" href="#tilemap">tileset</a> settings yet. You can paint with tilesets that already use them.</p>
 
 <h3 id="tilemap-animated">Animated tiles</h3>
 <figure class="shot"><img src="../assets/guide/tilemap-animated.png" alt="Animated tile window for the torch: four frames with earlier, later, duplicate and remove buttons at the top left, 150 ms per frame and a 600 ms loop, the tileset list below with the coin picked and an orange note that a different size can't be added, and a 3×3 tiled playback preview on the right" width="704" height="616" loading="lazy"><figcaption>① Frames · ② Move earlier/later, duplicate, remove · ③ Time per frame, one loop · ④ Tileset list · ⑤ Add as frames · ⑥ Preview · ⑦ Play/pause · ⑧ Tile 3×3</figcaption></figure>
@@ -6551,6 +6742,7 @@
 <li>Saving the project also writes changes to the tileset file.</li>
 <li>Opening reads the tileset file, or uses the project copy with a notice if it's missing. <strong>Reload from tileset file</strong> rereads it any time.</li>
 <li>In another project, use <strong>Import tileset file…</strong> in the tileset manager.</li>
+<li>Files with <a class="term" href="#tilemap-floors">free floors</a>, and tilesets that use a drawing order within floors, are saved in a newer format that older Chickxel versions can't open.</li>
 </ul>
 </section>
 
@@ -6852,8 +7044,9 @@
 <tr><td><strong>Draw</strong></td><td>Paints blocks of pixels or single pixels, lines, rectangles, ellipses, fills, clears, and replaces colors.</td><td><code>draw_pixels</code> <code>set_pixels</code> <code>draw_shape</code> <code>fill</code> <code>clear</code> <code>replace_color</code></td></tr>
 <tr><td><strong>Frames and animation</strong></td><td>Adds frames (optionally as copies) or deletes them, and sets frame durations and animation <a class="term" href="#screen-tags">tags</a>. Links <a class="term" href="#screen-timeline">cels</a> across frames, unlinks them and recolors links.</td><td><code>add_frame</code> <code>delete_frame</code> <code>set_frame_duration</code> <code>add_tag</code> <code>link_cels</code> <code>unlink_cels</code> <code>set_link_color</code></td></tr>
 <tr><td><strong>Layers</strong></td><td>Adds layers, changes their name, visibility, opacity, and <a class="term" href="#tools-pivot">pivot</a>, and picks the frame and layer shown in the editor.</td><td><code>add_layer</code> <code>set_layer</code> <code>set_current</code></td></tr>
-<tr><td><strong><a class="term" href="#parts-concept">Layer tree</a></strong></td><td>Creates <a class="term" href="#parts-concept">empty layers</a> and <a class="term" href="#parts-concept">child layers</a> to split a character into layers such as head, body, and arms, and sets their position, size and parent.</td><td><code>add_group</code> <code>add_part</code> <code>set_part</code></td></tr>
-<tr><td><strong><a class="term" href="#parts-skins">Skins</a> and <a class="term" href="#parts-outfits">skin presets</a></strong></td><td>Creates alternative drawings of a layer (such as clothes), switches between them, and saves or applies skin presets.</td><td><code>list_skins</code> <code>add_skin</code> <code>set_skin</code> <code>edit_skin</code> <code>list_outfits</code> <code>save_outfit</code> <code>apply_outfit</code></td></tr>
+<tr><td><strong><a class="term" href="#parts-concept">Layer tree</a></strong></td><td>Creates <a class="term" href="#parts-concept">empty layers</a> and <a class="term" href="#parts-concept">child layers</a> to split a character into layers such as head, body, and arms, and sets their position, size and parent.</td><td><code>add_empty_layer</code> <code>add_part</code> <code>set_part</code> <code>move_layer</code> <code>delete_layer</code></td></tr>
+<tr><td><strong><a href="#tilemap">Tilemaps</a></strong></td><td>Reads <a class="term" href="#tilemap">tilemap layers</a>, places or erases tiles, paints ground with <a class="term" href="#tilemap-autotile">auto tiles</a>, and changes floor settings and adds, changes or deletes <a class="term" href="#tilemap">tileset</a> tiles.</td><td><code>get_tilemap</code> <code>set_tiles</code> <code>paint_auto_tile</code> <code>clear_tiles</code> <code>set_tile_floor</code> <code>add_tilemap_layer</code> <code>add_tile</code> <code>set_tile</code> <code>delete_tile</code> <code>get_tile_image</code> <code>get_tile_pixels</code> <code>draw_tile_pixels</code></td></tr>
+<tr><td><strong><a class="term" href="#parts-skins">Skins</a> and <a class="term" href="#parts-outfits">skin presets</a></strong></td><td>Creates alternative drawings of a layer (such as clothes), switches between them, and saves or applies skin presets.</td><td><code>list_skins</code> <code>add_skin</code> <code>set_skin</code> <code>edit_skin</code> <code>list_skin_presets</code> <code>save_skin_preset</code> <code>apply_skin_preset</code></td></tr>
 <tr><td><strong><a href="#ai-effects">Layer effects</a></strong></td><td>Adds, changes, and removes <a class="term" href="#screen-layer-effects">layer effects</a> that leave the drawing untouched, such as outlines, shadows, glow, hit flashes, shaking, and appear/disappear. When asked, it also applies them permanently or enlarges the <a class="term" href="#screen-canvas">canvas</a> to fit them.</td><td><code>list_effect_types</code> <code>get_effects</code> <code>add_effect</code> <code>set_effect</code> <code>remove_effect</code> <code>apply_effects</code> <code>expand_canvas_for_effects</code></td></tr>
 <tr><td><strong><a href="#ai-effects">Effect making</a></strong></td><td>Writes <a class="term" href="#screen-script-effects">script effects</a> (JavaScript) for looks the installed effects (the <a class="term" href="#screen-effect-list">official effects</a> and your packages) can&#x27;t make and checks them on the <a class="term" href="#screen-effect-maker">preview chick</a>. Saves a finished script as a personal script effect and opens it in the <a class="term" href="#screen-effect-maker">Effect Maker</a> (you upload it yourself). While the Effect Maker is open it can read, rewrite and validate the source in its editor.</td><td><code>get_script_api</code> <code>write_script_effect</code> <code>preview_effects</code> <code>save_script_effect</code> <code>list_script_effects</code> <code>get_script_effect_source</code> <code>get_effect_maker_source</code> <code>set_effect_maker_source</code> <code>set_effect_maker_preview</code> <code>check_effect_maker</code></td></tr>
 <tr><td><strong>Canvas and colors</strong></td><td>Changes the canvas size, the canvas (export) pivot and its <a class="term" href="#tools-pivot">representative layer</a>, the <a class="term" href="#screen-palette">palette</a> colors, and the <a class="term" href="#screen-palette">primary</a> and <a class="term" href="#screen-palette">secondary</a> colors.</td><td><code>resize_canvas</code> <code>set_canvas_pivot</code> <code>set_palette</code> <code>set_colors</code></td></tr>
@@ -6864,6 +7057,12 @@
 </tbody>
 </table></div>
 <p>Turning a group off in <a href="#ai-generate-tips">Tools the AI can use</a> keeps the AI from using its tools. The view and drawing tools are always on.</p>
+<h4>Tilemap tools</h4>
+<ul>
+<li>Grid floor coordinates are in cells; <a class="term" href="#tilemap-floors">free floor</a> coordinates are pixels from the grid origin. Auto-tile painting (<code>paint_auto_tile</code>) works on grid floors only. Each changing call is one undo step, and <a class="term" href="#screen-timeline">locked layers</a> and floors aren't changed.</li>
+<li>The AI knows tile art isn't clipped to its cell and can spill into neighboring cells or past the canvas, and that occupied cells are for occupancy and collision, not the art's extent. Changing only the art keeps the original's horizontal center and baseline.</li>
+<li><code>add_tile</code>, <code>set_tile</code> and <code>delete_tile</code> cut a canvas area to add, change or remove tiles in the layer's first tileset. <code>get_tile_pixels</code> and <code>draw_tile_pixels</code> edit a registered tile's art in place. Tile coordinates start at (0,0) at the top left of the base cell, and drawing outside the art enlarges it.</li>
+</ul>
 <h4>Tool lines</h4>
 <p>The ①② tool lines show each tool the AI called and how long it took (e.g. <code>get_image (22s)</code>). A failed tool also shows the error.</p>
 <h4>Linked cels</h4>
@@ -6986,6 +7185,7 @@ rows:
 <h4>Tools the AI can use</h4>
 <p>㉗ Turns the editor tools the AI may use on or off by group; the AI can't use tools in a group that is off. Reading the document, viewing the image and drawing pixels are always on, so they aren't listed.</p>
 <p>Image generation is set by the <a href="#ai-generate-settings">drawing mode</a>, not this list. <strong>Ask the user</strong> exists only in the chat, and the <a href="#ai-external">external AI connection</a> has its own choices.</p>
+<p>The <strong>Tilemaps</strong> group is on at first. The in-app <a class="term" href="#ai">AI chat</a> and <a href="#ai-external">external AI connections</a> use the same tools.</p>
 <h4>The Edit tip window</h4>
 <figure class="shot"><img src="../assets/guide/ai-generate-8.png" alt="The Edit tip window opened with the pencil button of Characters and people: the tip description, a multi-line text box, Reset to default, Save and Cancel" width="630" height="522" loading="lazy"><figcaption>㉘ Tip text box · ㉙ Reset to default · ㉚ Save</figcaption></figure>
 <ul class="marks">
@@ -7626,7 +7826,6 @@ tool_timeout_sec = 3600</code></pre>
 <tr><td><a href="#ai-references">AI references</a> <span class="term-aka nolink">(reference library)</span></td><td>A library of images, notes and rules on your computer that the AI looks through before drawing.</td></tr>
 <tr><td><a href="#ai-setup-status">AI Status window</a> <span class="term-aka nolink">(AI Status and Settings)</span></td><td>The window that checks CLI installation, version, sign-in and <a class="term" href="#ai-how">MCP</a> connection, and installs or signs in.</td></tr>
 <tr><td><a href="#ai-edits">AI tools</a> <span class="term-aka nolink">(MCP tools)</span></td><td>The editor functions Chickxel exposes over MCP for the AI to read and edit the image.</td></tr>
-<tr><td><a href="#screen-script-effects">allowing scripts to run</a> <span class="term-aka nolink">(allowed to run)</span></td><td>Deciding that a <a class="term" href="#screen-script-effects">script effect</a> you haven't seen before may run on this computer.</td></tr>
 <tr><td><a href="#screen-effect-motion">animated effect</a> <span class="term-aka nolink">(animated effects)</span></td><td>An effect that changes over its effect range (flash, shake, explode and so on).</td></tr>
 <tr><td><a href="#tilemap-animated">animated tile</a> <span class="term-aka nolink">(animated tiles)</span></td><td>A tile that cycles through several images at a set time per image.</td></tr>
 <tr><td><a href="#screen-file-browser">app trash</a></td><td>Chickxel's own trash that keeps deleted files and old export outputs for a while (separate from the Windows or macOS trash; File &gt; View <a class="term" href="#screen-file-browser">app trash</a>…).</td></tr>
@@ -7673,7 +7872,7 @@ tool_timeout_sec = 3600</code></pre>
 <tr><td><a href="#ai-generate-settings">Draw pixels directly</a></td><td>A drawing mode where the AI places pixels one by one with the pixel tools.</td></tr>
 <tr><td><a href="#ai-generate-settings">Drawing settings</a> <span class="term-aka nolink">(drawing settings)</span></td><td>The chat panel that sets the drawing mode and generation options.</td></tr>
 <tr><td><a href="#screen-effect-settings">easing</a></td><td>How an <a class="term" href="#screen-effect-motion">animated effect</a> speeds up and slows down over its range.</td></tr>
-<tr><td><a href="#screen-effect-maker">Effect Maker</a></td><td>The window for writing, previewing and publishing script effects.</td></tr>
+<tr><td><a href="#screen-effect-maker">Effect Maker</a></td><td>The window for writing, previewing and publishing <a class="term" href="#screen-script-effects">script effects</a>.</td></tr>
 <tr><td><a href="#screen-effect-settings">effect padding</a></td><td>The space an effect reserves outside the image to draw in (outline thickness, shadow offset and so on).</td></tr>
 <tr><td><a href="#screen-effect-recipes">effect preset</a> <span class="term-aka nolink">(effect presets)</span></td><td>Several effects and their values saved together under a name.</td></tr>
 <tr><td><a href="#screen-effect-settings">effect range</a> <span class="term-aka nolink">(effect ranges)</span></td><td>The frames an effect applies to: all frames or a start–end frame.</td></tr>
@@ -7691,6 +7890,7 @@ tool_timeout_sec = 3600</code></pre>
 <tr><td><a href="#files-save">export on save</a></td><td>The checkbox on each export list row; when on, that row's outputs are made whenever you save. The sheet row of a new project has it on.</td></tr>
 <tr><td><a href="#files-roles">export path encryption</a></td><td>Writing a <a class="term" href="#files-roles">project file</a>'s export folder and names locked with this install's own key (<code>local-path-key.bin</code>), so others can't see your folder paths.</td></tr>
 <tr><td><a href="#screen-export-sheet">export preset</a> <span class="term-aka nolink">(export presets)</span></td><td>Named export settings you can reuse in other projects.</td></tr>
+<tr><td><a href="#model-pixel3d-faces">exposed face</a> <span class="term-aka nolink">(exposed faces)</span></td><td>In <a class="term" href="#model-pixel3d">Pixel to 3D</a>, the canvas made for each face of the front picture seen from the back, left, right, top or bottom; the shape drawn there sets the thickness and color.</td></tr>
 <tr><td><a href="#screen-effects-frames">Extend frames</a></td><td>An effects dialog setting that adds frames to an effect's range to create animation frames.</td></tr>
 <tr><td><a href="#ai-external">external AI connection</a></td><td>A setting that lets other AI apps use the running Chickxel's editor tools through <code>Chickxel --mcp</code>.</td></tr>
 <tr><td><a href="#tools-picker">eyedropper</a></td><td>A tool that picks a canvas color into the <a class="term" href="#screen-palette">primary</a> or <a class="term" href="#screen-palette">secondary color</a>.</td></tr>
@@ -7710,6 +7910,7 @@ tool_timeout_sec = 3600</code></pre>
 <tr><td><a href="#screen-timeline">frame header</a> <span class="term-aka nolink">(frame headers)</span></td><td>The frame number cell in the timeline's top row; click it to select the frame.</td></tr>
 <tr><td><a href="#screen-export">frame sheet</a></td><td>A PNG with every frame laid out in a grid.</td></tr>
 <tr><td><a href="#pixelate-background">frame split</a></td><td>The step that splits a source with several frames into one frame each.</td></tr>
+<tr><td><a href="#tilemap-floors">free floor</a> <span class="term-aka nolink">(free floors)</span></td><td>A <a class="term" href="#tilemap-floors">tile floor</a> where tiles sit on 1-pixel anchor points instead of cells, for objects like trees and furniture that shouldn't snap to the grid.</td></tr>
 <tr><td><a href="#ai-generate">Generate image → pixelate</a></td><td>A drawing mode that makes a picture with Codex image generation and converts it to pixel art.</td></tr>
 <tr><td><a href="#screen-gif">GIF animation</a> <span class="term-aka nolink">(animated PNG)</span></td><td>An <a class="term" href="#screen-export">Export dialog</a> format that makes a single animation file (GIF or APNG) for sharing.</td></tr>
 <tr><td><a href="#tools-gradient-pencil">gradient pencil</a></td><td>A pencil that paints along the stroke in gradient colors.</td></tr>
@@ -7757,6 +7958,7 @@ tool_timeout_sec = 3600</code></pre>
 <tr><td><a href="#start-new-project">New project dialog</a></td><td>The dialog that creates a new document from a canvas size and a background setting.</td></tr>
 <tr><td><a href="#screen-common-controls">number field</a> <span class="term-aka nolink">(number fields)</span></td><td>A field you change by clicking to type, using the up/down buttons at its right end, or picking from its right-click list.</td></tr>
 <tr><td><a href="#screen-effect-list">official effect</a> <span class="term-aka nolink">(official effects)</span></td><td>The 23 script effects the app installs by default (Outline, Shadow, Hit flash and so on).</td></tr>
+<tr><td><a href="#model-pixel3d-rules">omitted face</a> <span class="term-aka nolink">(omitted faces)</span></td><td>In Pixel to 3D, a place where no <a class="term" href="#model-pixel3d-faces">exposed face</a> is drawn; its thickness follows the Straight, Round or Auto shape and the max thickness setting.</td></tr>
 <tr><td><a href="#screen-top-bar">onion skin</a></td><td>A view option that overlays neighboring frames translucently.</td></tr>
 <tr><td><a href="#pixelate-criteria">Optimize criteria</a></td><td>The per-preset budget (trials, seconds) and scoring rules for Clean up and <a class="term" href="#pixelate-optimize">Auto optimize</a>.</td></tr>
 <tr><td><a href="#screen-palette">palette</a></td><td>A list of colors to paint with. You can stack several and switch between them.</td></tr>
@@ -7776,6 +7978,7 @@ tool_timeout_sec = 3600</code></pre>
 <tr><td><a href="#screen-top-bar-view">pixel grid</a></td><td>A view option that outlines every pixel when zoomed in.</td></tr>
 <tr><td><a href="#tools-pencil">pixel perfect</a></td><td>An option that removes the doubled L-shaped pixels at stair corners when drawing at size 1, leaving a one-pixel line.</td></tr>
 <tr><td><a href="#tools-shape">Pixel steps</a></td><td>A setting that joins the pixels of shape lines and curves, or of pencil, <a class="term" href="#tools-gradient-pencil">gradient pencil</a> and eraser strokes, diagonally (Diagonal) or only sideways and up/down (Orthogonal); the <a class="term" href="#tools-shape">Shape tool</a> and the pencil remember it separately.</td></tr>
+<tr><td><a href="#model-pixel3d">Pixel to 3D</a></td><td>The window where you draw the front and the faces exposed to the sides, top, bottom and back in pixels to build a 3D block, then hand it to <a class="term" href="#model-import">Import 3D model</a> to make sprites.</td></tr>
 <tr><td><a href="#pixelate">Pixelate AI image</a> <span class="term-aka nolink">(Pixelate)</span></td><td>The window that turns AI-made or large images into clean pixel art.</td></tr>
 <tr><td><a href="#tools-move">pixels outside the canvas</a></td><td>Pixels pushed past the canvas edge. They are kept and can be brought back.</td></tr>
 <tr><td><a href="#pixelate-distance">Prefer shade family</a></td><td>Prefers a palette color of the cell's own hue family over a different hue of similar lightness.</td></tr>
@@ -7810,6 +8013,7 @@ tool_timeout_sec = 3600</code></pre>
 <tr><td><a href="#files-settings">settings folder</a> <span class="term-aka nolink">(app settings folder)</span></td><td>The Chickxel folder holding preferences, <a class="term" href="#files-history">undo history</a>, the app trash and logs (<code>%AppData%\Chickxel</code> on Windows).</td></tr>
 <tr><td><a href="#tools-shape-pen">shape pen</a> <span class="term-aka nolink">(shape set)</span></td><td>A drawing tool that stamps small pictures (leaves, flowers, sparkles, chick characters and more) from the chosen set. Eight built-in sets come with it; you can make your own sets, edit them on the canvas, and get or publish sets in the Store.</td></tr>
 <tr><td><a href="#tools-shape">Shape tool</a></td><td>A tool that drags out 11 shapes such as lines, curves, rectangles, ellipses and stars.</td></tr>
+<tr><td><a href="#model-pixel3d-share">share tag</a> <span class="term-aka nolink">(share tags)</span></td><td>In the Pixel to 3D canvas list, the tag that shows and changes how many cells a face takes when two opposite faces split the thickness.</td></tr>
 <tr><td><a href="#screen-top-bar-view">show effects on canvas</a></td><td>A view option that decides whether <a class="term" href="#screen-layer-effects">layer effects</a> are shown on the editing canvas.</td></tr>
 <tr><td><a href="#parts-skins">skin</a> <span class="term-aka nolink">(skins)</span></td><td>One set of drawings for a layer (outfit, body type and so on). Each layer can keep several and swap between them.</td></tr>
 <tr><td><a href="#parts-timeline">skin chip</a> <span class="term-aka nolink">(skin chips)</span></td><td>The small label after the timeline name of a layer with more than one skin, showing its current skin; click it for the skin list and Skin settings….</td></tr>
@@ -7819,7 +8023,7 @@ tool_timeout_sec = 3600</code></pre>
 <tr><td><a href="#tilemap-autotile">something there</a></td><td>An auto tile condition (orange triangle) that matches when the neighbor holds the same group or any tile on the chosen floors.</td></tr>
 <tr><td><a href="#screen-tabs">split view</a></td><td>The canvas divided into left and right panes showing two documents.</td></tr>
 <tr><td><a href="#parts-sprite-library">Sprite Library</a></td><td>The .spriteLib asset Unity uses to swap skins.</td></tr>
-<tr><td><a href="#start-first-run">start screen</a></td><td>The screen shown with no document open, where you choose a folder, recent file or Unity Hub project.</td></tr>
+<tr><td><a href="#start-first-run">start screen</a></td><td>The screen shown with no document open, where you choose a folder, favorite, recent file or game engine project.</td></tr>
 <tr><td><a href="#screen-status-bar">status bar</a></td><td>The bottom line showing coordinates, color, size and save state.</td></tr>
 <tr><td><a href="#ai-references">style rules</a></td><td>The pixel-art rules the AI follows when drawing: the built-in rules plus your own rules.md.</td></tr>
 <tr><td><a href="#tools-brush">symmetry drawing</a> <span class="term-aka nolink">(horizontal symmetry, vertical symmetry)</span></td><td>An option that also draws on the opposite side of the canvas center (or pivot) axis.</td></tr>

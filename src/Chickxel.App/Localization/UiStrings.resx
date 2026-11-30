@@ -8662,7 +8662,6 @@ Esc·바깥 누르기: 닫기</value></data>
   <data name="ScriptEffect_Time" xml:space="preserve"><value>지금 미리보기에서 프레임당 {ms}ms</value><comment>ms = 마지막으로 계산한 프레임 하나의 시간.</comment></data>
   <data name="ScriptEffect_NotRunYet" xml:space="preserve"><value>아직 계산하지 않았습니다.</value></data>
   <data name="ScriptEffect_MissingSource" xml:space="preserve"><value>원문이 프로젝트에 없어 그리지 않습니다. 같은 JS 파일을 열면 다시 그립니다.</value></data>
-  <data name="ScriptEffect_Allow" xml:space="preserve"><value>실행 허용</value></data>
   <data name="ScriptEffect_Invalid" xml:space="preserve"><value>원문에 오류가 있어 그리지 않습니다.</value></data>
   <data name="ScriptEffect_Failed" xml:space="preserve"><value>그리지 못한 프레임이 있습니다(그 프레임에서는 이 효과만 건너뜀).</value></data>
   <data name="ScriptEffect_Suspended" xml:space="preserve"><value>연속 {count}번 실패해 계산을 멈췄습니다. 고친 뒤 다시 실행하거나 효과를 껐다 켜세요.</value><comment>count = 멈추기까지 연속 실패 횟수.</comment></data>
@@ -8694,9 +8693,6 @@ Esc·바깥 누르기: 닫기</value></data>
   <data name="ScriptEditor_ApplyTip" xml:space="preserve"><value>원문을 해석해 효과에 적용합니다(Ctrl+Enter).</value></data>
   <data name="ScriptEditor_Applied" xml:space="preserve"><value>적용했습니다.</value></data>
   <data name="ScriptEditor_Errors" xml:space="preserve"><value>오류 {count}개 — 고친 뒤 다시 적용하세요.</value><comment>count = 오류 수.</comment></data>
-  <data name="ScriptTrust_Title" xml:space="preserve"><value>스크립트 효과 실행 확인</value></data>
-  <data name="ScriptTrust_Run" xml:space="preserve"><value>실행</value></data>
-  <data name="ScriptTrust_DontRun" xml:space="preserve"><value>실행 안 함</value></data>
   <data name="EffectRecipe_GroupRow" xml:space="preserve"><value>{0} · 프리셋 효과 {1}개</value></data>
   <data name="EffectRecipe_GroupTip" xml:space="preserve"><value>매개변수 프리셋: 값을 바꾸면 연결된 효과 설정이 함께 바뀝니다. 펼치면 구성 효과를 따로 고칠 수 있습니다.</value></data>
   <data name="EffectRecipe_PanelHint" xml:space="preserve"><value>이 프리셋은 아래 값으로 조절합니다. 값 하나가 연결된 여러 효과 설정을 함께 바꿉니다.</value></data>
@@ -8730,7 +8726,6 @@ Esc·바깥 누르기: 닫기</value></data>
   <data name="RecipeParams_Count" xml:space="preserve"><value>매개변수 {0}개</value></data>
   <data name="Assets_ContentsScripts" xml:space="preserve"><value>스크립트 효과 {0}개</value></data>
   <data name="Assets_KindScript" xml:space="preserve"><value>스크립트 효과</value></data>
-  <data name="Assets_ScriptRun" xml:space="preserve"><value>스크립트 실행</value></data>
   <data name="Assets_ScriptHash" xml:space="preserve"><value>원문 해시</value></data>
   <data name="Assets_ScriptSettingCount" xml:space="preserve"><value>설정 {0}개</value></data>
   <data name="EffectPreset_ScriptTileTip" xml:space="preserve"><value>직접 만든 효과입니다. 두 번 누르거나 효과 목록으로 끌어 넣습니다. 우클릭하면 효과 만들기에서 고치거나 삭제합니다.</value></data>
@@ -10516,6 +10511,12 @@ Enter나 다른 도구·레이어·프레임으로 바꾸면 기본색(오른쪽
   <data name="PixelModel_ShapeStraight" xml:space="preserve"><value>곧게</value></data>
   <data name="PixelModel_ShapeRound" xml:space="preserve"><value>둥글게</value></data>
   <data name="PixelModel_ShapeInfo" xml:space="preserve"><value>옆면도 윗면도 그리지 않은 곳의 두께 모양입니다. 곧게는 정면을 깊이만큼 그대로 밀고(상자), 둥글게는 가로줄마다 그 폭을 지름으로 둥글게 돌립니다(원은 공, 네모는 원기둥). 자동은 정면 덩어리가 원·타원에 가까우면 둥글게, 아니면 곧게 만듭니다.</value></data>
+  <data name="PixelModel_Guides" xml:space="preserve"><value>곧은 선</value></data>
+  <data name="PixelModel_GuidesLead" xml:space="preserve"><value>선 도형으로 그은 선</value></data>
+  <data name="PixelModel_GuidesInfo" xml:space="preserve"><value>이 캔버스에서 도형 도구의 선으로 칠하면 그 선이 여기 쌓이고 캔버스에 가는 선으로 보입니다(원·곡선·사각형 같은 다른 도형과 곡선 펜은 그냥 픽셀). 3D에서는 그 선이 칠한 칸 계단 대신 양 끝 칸을 잇는 육각형(끝 사각형이 선을 따라 미끄러진 자리)이 면 모양이 되어, 비스듬한 선이 곧은 비탈이 됩니다. 덩어리 둘레를 따라 그은 선은 그 둘레가 곧은 비탈이 되고, 칸을 지운 곳은 거기서 끊깁니다(한 번 지운 칸은 다시 칠해도 이어지지 않음). 목록에서 줄을 누르면 곡선 펜 손잡이로 양 끝이 다시 열려, 끝점을 옮기고 확정(Enter)하면 예전 칸을 지우고 곧은 선을 같은 색으로 다시 칠합니다(Esc는 그대로). 휴지통은 그림은 두고 선만 뺍니다. 곧은 선이 없으면 칸 그대로의 덩어리입니다.</value></data>
+  <data name="PixelModel_GuidesEmpty" xml:space="preserve"><value>아직 없습니다 — 도형 도구의 선으로 칠하면 생깁니다.</value></data>
+  <data name="PixelModel_GuideLine" xml:space="preserve"><value>직선 {number}</value><comment>곧은 선 목록: 선 도형으로 그은 것의 차례</comment></data>
+  <data name="PixelModel_GuideDelete" xml:space="preserve"><value>이 선 빼기(그림은 그대로)</value></data>
   <data name="PixelModel_AutoDepth" xml:space="preserve"><value>최대 두께</value><comment>생략한 면 묶음: 자동 모양의 두께 한도(칸, ∞ = 깊이 전체)</comment></data>
   <data name="PixelModel_AutoDepthTip" xml:space="preserve"><value>옆면도 윗면도 그리지 않은 곳을 이 두께(칸)까지만 쌓습니다. 깊이 가운데에 두고, 둥글게는 가장 넓은 줄이 이 두께가 됩니다. 0(∞)이면 깊이 전체.</value></data>
   <data name="PixelModel_SizeLimit" xml:space="preserve"><value>정면 크기와 깊이는 {max}칸까지입니다. 되돌렸습니다.</value></data>

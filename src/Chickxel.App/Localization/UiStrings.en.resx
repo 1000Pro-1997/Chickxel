@@ -3358,7 +3358,6 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="ScriptEffect_Time" xml:space="preserve"><value>{ms} ms per frame in the current preview</value></data>
   <data name="ScriptEffect_NotRunYet" xml:space="preserve"><value>Not computed yet.</value></data>
   <data name="ScriptEffect_MissingSource" xml:space="preserve"><value>The source is not in this project, so this effect is not drawn. Open the same JS file to draw it again.</value></data>
-  <data name="ScriptEffect_Allow" xml:space="preserve"><value>Allow to run</value></data>
   <data name="ScriptEffect_Invalid" xml:space="preserve"><value>The source has errors, so this effect is not drawn.</value></data>
   <data name="ScriptEffect_Failed" xml:space="preserve"><value>Some frames failed (only this effect is skipped on those frames).</value></data>
   <data name="ScriptEffect_Suspended" xml:space="preserve"><value>Stopped after {count} failures in a row. Fix it and run again, or turn the effect off and on.</value></data>
@@ -3390,9 +3389,6 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="ScriptEditor_ApplyTip" xml:space="preserve"><value>Parses the source and applies it to the effect (Ctrl+Enter).</value></data>
   <data name="ScriptEditor_Applied" xml:space="preserve"><value>Applied.</value></data>
   <data name="ScriptEditor_Errors" xml:space="preserve"><value>Errors: {count} — fix them and apply again.</value></data>
-  <data name="ScriptTrust_Title" xml:space="preserve"><value>Run script effects?</value></data>
-  <data name="ScriptTrust_Run" xml:space="preserve"><value>Run</value></data>
-  <data name="ScriptTrust_DontRun" xml:space="preserve"><value>Don't run</value></data>
   <data name="EffectRecipe_GroupRow" xml:space="preserve"><value>{0} · preset, {1} effects</value></data>
   <data name="EffectRecipe_GroupTip" xml:space="preserve"><value>Parameter preset: changing a value updates every linked effect setting together. Expand it to edit the effects inside.</value></data>
   <data name="EffectRecipe_PanelHint" xml:space="preserve"><value>Adjust this preset with the values below. One value changes all of its linked effect settings together.</value></data>
@@ -3426,7 +3422,6 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="RecipeParams_Count" xml:space="preserve"><value>{0} parameters</value></data>
   <data name="Assets_ContentsScripts" xml:space="preserve"><value>Script effects: {0}</value></data>
   <data name="Assets_KindScript" xml:space="preserve"><value>Script effect</value></data>
-  <data name="Assets_ScriptRun" xml:space="preserve"><value>Script run</value></data>
   <data name="Assets_ScriptHash" xml:space="preserve"><value>Source hash</value></data>
   <data name="Assets_ScriptSettingCount" xml:space="preserve"><value>{0} settings</value></data>
   <data name="EffectPreset_ScriptTileTip" xml:space="preserve"><value>An effect you made. Double-click or drag into the effect list. Right-click to edit it in the Effect Maker or delete it.</value></data>
@@ -5212,6 +5207,12 @@ A canvas you leave empty (auto), or an empty row, follows another side face draw
   <data name="PixelModel_ShapeStraight" xml:space="preserve"><value>Straight</value></data>
   <data name="PixelModel_ShapeRound" xml:space="preserve"><value>Round</value></data>
   <data name="PixelModel_ShapeInfo" xml:space="preserve"><value>Thickness where neither a side nor a top face is drawn. Straight pushes the front back through the whole depth (a box); Round turns each row around its width as the diameter (a circle becomes a ball, a square a cylinder). Auto makes a front part round when it is close to a circle or ellipse, and straight otherwise.</value></data>
+  <data name="PixelModel_Guides" xml:space="preserve"><value>Straight lines</value></data>
+  <data name="PixelModel_GuidesLead" xml:space="preserve"><value>Lines drawn with the line shape</value></data>
+  <data name="PixelModel_GuidesInfo" xml:space="preserve"><value>On this canvas, painting with the shape tool's line keeps that line here and shows it as a thin line on the canvas (other shapes such as ellipses, curves and rectangles, and the curve pen, stay plain pixels). In 3D the line's cell staircase is replaced by the hexagon joining its two end cells (the end square slid along the line), so a slanted line becomes a straight slope. A line drawn along the edge of a painted block turns that edge into a straight slope, and the shape stops where you erased its cells (cells erased once stay out even if you paint them again). Click a row in the list to reopen its two ends with curve pen handles; move an end and confirm (Enter) to erase the old cells and repaint the straight line in the same color (Esc keeps it). The trash button removes only the line and keeps the drawing. With no straight lines the model is built from plain cells.</value></data>
+  <data name="PixelModel_GuidesEmpty" xml:space="preserve"><value>None yet — paint with the line shape to add one.</value></data>
+  <data name="PixelModel_GuideLine" xml:space="preserve"><value>Line {number}</value></data>
+  <data name="PixelModel_GuideDelete" xml:space="preserve"><value>Remove this line (the drawing stays)</value></data>
   <data name="PixelModel_AutoDepth" xml:space="preserve"><value>Max thickness</value></data>
   <data name="PixelModel_AutoDepthTip" xml:space="preserve"><value>Where neither a side nor a top face is drawn, stacks only up to this many cells, centered in the depth; with Round the widest row gets this thickness. 0 (∞) uses the whole depth.</value></data>
   <data name="PixelModel_SizeLimit" xml:space="preserve"><value>The front size and depth go up to {max} cells. The change was undone.</value></data>

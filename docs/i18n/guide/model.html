@@ -2,6 +2,7 @@
 <h2>{{model.1}}</h2>
 <p>{{model.2}}</p>
 <p>{{model.3}}</p>
+<p>{{model.4}}</p>
 <div class="table-wrap"><table>
 <thead><tr><th>{{model.h1}}</th><th>{{model.h2}}</th></tr></thead>
 <tbody>
@@ -11,6 +12,12 @@
 <tr><td><a href="#model-pixel">{{model-pixel.1}}</a></td><td>{{model.p-pixel}}</td></tr>
 <tr><td><a href="#model-frames">{{model-frames.1}}</a></td><td>{{model.p-frames}}</td></tr>
 <tr><td><a href="#model-animation">{{model-animation.1}}</a></td><td>{{model.p-animation}}</td></tr>
+<tr><td><a href="#model-pixel3d">{{model-pixel3d.1}}</a></td><td>{{model.p-pixel3d}}</td></tr>
+<tr><td><a href="#model-pixel3d-faces">{{model-pixel3d-faces.1}}</a></td><td>{{model.p-pixel3d-faces}}</td></tr>
+<tr><td><a href="#model-pixel3d-rules">{{model-pixel3d-rules.1}}</a></td><td>{{model.p-pixel3d-rules}}</td></tr>
+<tr><td><a href="#model-pixel3d-share">{{model-pixel3d-share.1}}</a></td><td>{{model.p-pixel3d-share}}</td></tr>
+<tr><td><a href="#model-pixel3d-lines">{{model-pixel3d-lines.1}}</a></td><td>{{model.p-pixel3d-lines}}</td></tr>
+<tr><td><a href="#model-pixel3d-preview">{{model-pixel3d-preview.1}}</a></td><td>{{model.p-pixel3d-preview}}</td></tr>
 </tbody>
 </table></div>
 
@@ -231,4 +238,157 @@
 <li>{{model-animation.mx4}}</li>
 </ol>
 <p>{{model-animation.mx-error}}</p>
+
+<h3 id="model-pixel3d">{{model-pixel3d.1}}</h3>
+<p>{{model-pixel3d.intro}}</p>
+<h4>{{model-pixel3d.open-title}}</h4>
+<ul>
+<li>{{model-pixel3d.open}}</li>
+<li>{{model-pixel3d.keep}}</li>
+</ul>
+<h4>{{model-pixel3d.parts-title}}</h4>
+<figure class="shot"><img src="{{root}}assets/guide/model-pixel3d.png" alt="{{model-pixel3d.alt}}" width="1500" height="912" loading="lazy"><figcaption>{{model-pixel3d.caption}}</figcaption></figure>
+<ul class="marks">
+<li>{{model-pixel3d.m1}}</li>
+<li>{{model-pixel3d.m2}}</li>
+<li>{{model-pixel3d.m3}}</li>
+<li>{{model-pixel3d.m4}}</li>
+<li>{{model-pixel3d.m5}}</li>
+<li>{{model-pixel3d.m6}}</li>
+<li>{{model-pixel3d.m7}}</li>
+<li>{{model-pixel3d.m8}}</li>
+<li>{{model-pixel3d.m9}}</li>
+<li>{{model-pixel3d.m10}}</li>
+<li>{{model-pixel3d.m11}}</li>
+<li>{{model-pixel3d.m12}}</li>
+<li>{{model-pixel3d.m13}}</li>
+</ul>
+<h4>{{model-pixel3d.notes-title}}</h4>
+<ul>
+<li>{{model-pixel3d.resize}}</li>
+<li>{{model-pixel3d.canvas-size}}</li>
+<li>{{model-pixel3d.keys}}</li>
+<li>{{model-pixel3d.close}}</li>
+</ul>
+
+<h3 id="model-pixel3d-faces">{{model-pixel3d-faces.1}}</h3>
+<p>{{model-pixel3d-faces.intro}}</p>
+<h4>{{model-pixel3d-faces.split-title}}</h4>
+<figure class="shot"><img src="{{root}}assets/guide/model-pixel3d-faces.png" alt="{{model-pixel3d-faces.alt}}" width="1034" height="880" loading="lazy"><figcaption>{{model-pixel3d-faces.caption}}</figcaption></figure>
+<ul class="marks">
+<li>{{model-pixel3d-faces.split}}</li>
+<li>{{model-pixel3d-faces.guide}}</li>
+<li>{{model-pixel3d-faces.blocked}}</li>
+<li>{{model-pixel3d-faces.auto}}</li>
+</ul>
+<p>{{model-pixel3d-faces.drawn}}</p>
+<h4>{{model-pixel3d-faces.top-title}}</h4>
+<figure class="shot"><img src="{{root}}assets/guide/model-pixel3d-faces-2.png" alt="{{model-pixel3d-faces.alt2}}" width="1034" height="880" loading="lazy"><figcaption>{{model-pixel3d-faces.caption2}}</figcaption></figure>
+<ul class="marks">
+<li>{{model-pixel3d-faces.top}}</li>
+<li>{{model-pixel3d-faces.carved}}</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>{{model-pixel3d-faces.h-canvas}}</th><th>{{model-pixel3d-faces.h-across}}</th><th>{{model-pixel3d-faces.h-down}}</th><th>{{model-pixel3d-faces.h-front}}</th></tr></thead>
+<tbody>
+<tr><td>{{UiStrings.PixelModel_Front}}</td><td>{{model-pixel3d-faces.width}}</td><td>{{model-pixel3d-faces.height}}</td><td>—</td></tr>
+<tr><td>{{UiStrings.PixelModel_FaceBack}}</td><td>{{model-pixel3d-faces.width}}</td><td>{{model-pixel3d-faces.height}}</td><td>{{model-pixel3d-faces.back-front}}</td></tr>
+<tr><td>{{UiStrings.PixelModel_FaceLeft}}</td><td>{{model-pixel3d-faces.depth}}</td><td>{{model-pixel3d-faces.height}}</td><td>{{model-pixel3d-faces.right-edge}}</td></tr>
+<tr><td>{{UiStrings.PixelModel_FaceRight}}</td><td>{{model-pixel3d-faces.depth}}</td><td>{{model-pixel3d-faces.height}}</td><td>{{model-pixel3d-faces.left-edge}}</td></tr>
+<tr><td>{{UiStrings.PixelModel_FaceTop}}</td><td>{{model-pixel3d-faces.width}}</td><td>{{model-pixel3d-faces.depth}}</td><td>{{model-pixel3d-faces.bottom-edge}}</td></tr>
+<tr><td>{{UiStrings.PixelModel_FaceBottom}}</td><td>{{model-pixel3d-faces.width}}</td><td>{{model-pixel3d-faces.depth}}</td><td>{{model-pixel3d-faces.top-edge}}</td></tr>
+</tbody>
+</table></div>
+<h4>{{model-pixel3d-faces.paint-title}}</h4>
+<ul>
+<li>{{model-pixel3d-faces.blue}}</li>
+<li>{{model-pixel3d-faces.color-only}}</li>
+</ul>
+<h4>{{model-pixel3d-faces.surface-title}}</h4>
+<figure class="shot"><img src="{{root}}assets/guide/model-pixel3d-faces-3.png" alt="{{model-pixel3d-faces.alt3}}" width="1034" height="880" loading="lazy"><figcaption>{{model-pixel3d-faces.caption3}}</figcaption></figure>
+<ul class="marks">
+<li>{{model-pixel3d-faces.surfaces}}</li>
+<li>{{model-pixel3d-faces.surface-spots}}</li>
+</ul>
+<p>{{model-pixel3d-faces.front-layers}}</p>
+
+<h3 id="model-pixel3d-rules">{{model-pixel3d-rules.1}}</h3>
+<p>{{model-pixel3d-rules.intro}}</p>
+<h4>{{model-pixel3d-rules.rules-title}}</h4>
+<ul>
+<li>{{model-pixel3d-rules.drawn}}</li>
+<li>{{model-pixel3d-rules.follow}}</li>
+<li>{{model-pixel3d-rules.none}}</li>
+</ul>
+<h4>{{model-pixel3d-rules.auto-title}}</h4>
+<figure class="shot"><img src="{{root}}assets/guide/model-pixel3d-rules-compare.png" alt="{{model-pixel3d-rules.compare-alt}}" width="884" height="300" loading="lazy"><figcaption>{{model-pixel3d-rules.compare-caption}}</figcaption></figure>
+<p>{{model-pixel3d-rules.compare}}</p>
+<div class="table-wrap"><table>
+<thead><tr><th>{{model-pixel3d-rules.h-setting}}</th><th>{{model-pixel3d-rules.h-does}}</th></tr></thead>
+<tbody>
+<tr><td>{{UiStrings.PixelModel_ShapeStraight}}</td><td>{{model-pixel3d-rules.straight}}</td></tr>
+<tr><td>{{UiStrings.PixelModel_ShapeRound}}</td><td>{{model-pixel3d-rules.round}}</td></tr>
+<tr><td>{{UiStrings.PixelModel_ShapeAuto}}</td><td>{{model-pixel3d-rules.auto}}</td></tr>
+<tr><td>{{UiStrings.PixelModel_AutoDepth}}</td><td>{{model-pixel3d-rules.max}}</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="model-pixel3d-share">{{model-pixel3d-share.1}}</h3>
+<p>{{model-pixel3d-share.intro}}</p>
+<h4>{{model-pixel3d-share.canvases-title}}</h4>
+<ul>
+<li>{{model-pixel3d-share.back}}</li>
+<li>{{model-pixel3d-share.bottom}}</li>
+</ul>
+<h4>{{model-pixel3d-share.split-title}}</h4>
+<p>{{model-pixel3d-share.split}}</p>
+<figure class="shot"><img src="{{root}}assets/guide/model-pixel3d-share.png" alt="{{model-pixel3d-share.alt}}" width="500" height="372" loading="lazy"><figcaption>{{model-pixel3d-share.caption}}</figcaption></figure>
+<ul class="marks">
+<li>{{model-pixel3d-share.m1}}</li>
+<li>{{model-pixel3d-share.m2}}</li>
+<li>{{model-pixel3d-share.m3}}</li>
+<li>{{model-pixel3d-share.m4}}</li>
+<li>{{model-pixel3d-share.m5}}</li>
+</ul>
+<p>{{model-pixel3d-share.both}}</p>
+<h4>{{model-pixel3d-share.inner-title}}</h4>
+<p>{{model-pixel3d-share.inner}}</p>
+<p>{{model-pixel3d-share.inner-paint}}</p>
+
+<h3 id="model-pixel3d-lines">{{model-pixel3d-lines.1}}</h3>
+<p>{{model-pixel3d-lines.intro}}</p>
+<figure class="shot"><img src="{{root}}assets/guide/model-pixel3d-lines.png" alt="{{model-pixel3d-lines.alt}}" width="957" height="826" loading="lazy"><figcaption>{{model-pixel3d-lines.caption}}</figcaption></figure>
+<ul class="marks">
+<li>{{model-pixel3d-lines.draw}}</li>
+<li>{{model-pixel3d-lines.list}}</li>
+<li>{{model-pixel3d-lines.solid}}</li>
+</ul>
+<h4>{{model-pixel3d-lines.compare-title}}</h4>
+<figure class="shot"><img src="{{root}}assets/guide/model-pixel3d-lines-compare.png" alt="{{model-pixel3d-lines.compare-alt}}" width="464" height="236" loading="lazy"><figcaption>{{model-pixel3d-lines.compare-caption}}</figcaption></figure>
+<p>{{model-pixel3d-lines.compare}}</p>
+<h4>{{model-pixel3d-lines.notes-title}}</h4>
+<ul>
+<li>{{model-pixel3d-lines.erase}}</li>
+<li>{{model-pixel3d-lines.none}}</li>
+<li>{{model-pixel3d-lines.move}}</li>
+</ul>
+
+<h3 id="model-pixel3d-preview">{{model-pixel3d-preview.1}}</h3>
+<p>{{model-pixel3d-preview.intro}}</p>
+<figure class="shot"><img src="{{root}}assets/guide/model-pixel3d-preview.png" alt="{{model-pixel3d-preview.alt}}" width="957" height="745" loading="lazy"><figcaption>{{model-pixel3d-preview.caption}}</figcaption></figure>
+<ul class="marks">
+<li>{{model-pixel3d-preview.hover}}</li>
+<li>{{model-pixel3d-preview.handles}}</li>
+<li>{{model-pixel3d-preview.views}}</li>
+<li>{{model-pixel3d-preview.spin}}</li>
+<li>{{model-pixel3d-preview.summary}}</li>
+<li>{{model-pixel3d-preview.tidy}}</li>
+<li>{{model-pixel3d-preview.outline}}</li>
+</ul>
+<h4>{{model-pixel3d-preview.render-title}}</h4>
+<ul>
+<li>{{model-pixel3d-preview.render}}</li>
+<li>{{model-pixel3d-preview.import}}</li>
+<li>{{model-pixel3d-preview.empty}}</li>
+</ul>
 </section>

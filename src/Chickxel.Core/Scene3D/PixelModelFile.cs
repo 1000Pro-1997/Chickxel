@@ -28,6 +28,7 @@ public static class PixelModelFile
                 ["layer"] = f.Layer,
                 ["lines"] = new JsonArray([.. Enumerable.Range(0, f.Covers.Length).Where(i => f.Covers[i]).Select(i => (JsonNode)i)]),
                 ["canvas"] = Encode(f.Canvas),
+                ["guides"] = Guides(f.Guides),
                 ["reach"] = f.Reach,
             });
         var root = new JsonObject
@@ -38,6 +39,7 @@ public static class PixelModelFile
             ["height"] = model.Height,
             ["depth"] = model.Depth,
             ["shape"] = model.Shape.ToString().ToLowerInvariant(),
+            ["frontGuides"] = Guides(model.FrontGuides),
             ["autoDepth"] = model.AutoDepth,
             ["frontReach"] = model.FrontReach,
             ["front"] = Encode(model.Front),
@@ -66,9 +68,10 @@ public static class PixelModelFile
             if (w < 1 || h < 1 || d < 1 || w > PixelModel.MaxSize || h > PixelModel.MaxSize || d > PixelModel.MaxSize) throw new InvalidDataException("size");
             var model = new PixelModel(Decode(root["front"]!.GetValue<string>(), w, h), d);
             if (Enum.TryParse<PixelModelShape>(root["shape"]?.GetValue<string>(), true, out var shape)) model.Shape = shape;
+            model.RestoreFrontGuides(ReadGuides(root["frontGuides"]));
             model.AutoDepth = Math.Clamp(root["autoDepth"]?.GetValue<int>() ?? 0, 0, PixelModel.MaxSize);
             model.FrontReach = root["frontReach"]?.GetValue<int>();
-            var saved = new List<(PixelModelSide, int, bool[], PixelImage, int?)>();
+            var saved = new List<(PixelModelSide, int, bool[], PixelImage, List<PixelModelGuide>, int?)>();
             foreach (var node in root["faces"]?.AsArray() ?? [])
             {
                 if (node is null || !Enum.TryParse<PixelModelSide>(node["side"]?.GetValue<string>(), true, out var side)) continue;
@@ -83,7 +86,7 @@ public static class PixelModelFile
                     _ => (d, h),
                 };
                 var canvas = Decode(node["canvas"]!.GetValue<string>(), cw, ch);
-                saved.Add((side, node["layer"]?.GetValue<int>() ?? 0, covers, canvas, node["reach"]?.GetValue<int>()));
+                saved.Add((side, node["layer"]?.GetValue<int>() ?? 0, covers, canvas, ReadGuides(node["guides"]), node["reach"]?.GetValue<int>()));
             }
             model.Restore(saved);
             return model;
@@ -92,6 +95,38 @@ public static class PixelModelFile
         {
             throw new InvalidDataException(ex.Message, ex);
         }
+    }
+
+    /// <summary>곧은 선들: 양 끝 칸 가운데(x, y), 두께, 남은 칸(x, y를 번갈아).</summary>
+    private static JsonArray? Guides(List<PixelModelGuide> guides)
+    {
+        if (guides.Count == 0) return null;
+        static JsonNode R(float v) => Math.Round(v, 4);
+        var list = new JsonArray();
+        foreach (var g in guides)
+            list.Add(new JsonObject
+            {
+                ["a"] = new JsonArray(R(g.A.X), R(g.A.Y)),
+                ["b"] = new JsonArray(R(g.B.X), R(g.B.Y)),
+                ["width"] = g.Width,
+                ["cells"] = new JsonArray([.. g.Cells.SelectMany(c => new[] { (JsonNode)c.X, c.Y })]),
+            });
+        return list;
+    }
+
+    private static List<PixelModelGuide> ReadGuides(JsonNode? node)
+    {
+        var list = new List<PixelModelGuide>();
+        foreach (var g in node?.AsArray() ?? [])
+        {
+            if (g?["a"] is not JsonArray a || g["b"] is not JsonArray b || a.Count < 2 || b.Count < 2) continue;
+            var c = (g["cells"]?.AsArray() ?? []).Select(n => n!.GetValue<int>()).ToArray();
+            var cells = new (int, int)[c.Length / 2];
+            for (int i = 0; i < cells.Length; i++) cells[i] = (c[2 * i], c[2 * i + 1]);
+            list.Add(new PixelModelGuide(new(a[0]!.GetValue<float>(), a[1]!.GetValue<float>()), new(b[0]!.GetValue<float>(), b[1]!.GetValue<float>()),
+                g["width"]?.GetValue<float>() ?? 1, cells));
+        }
+        return list;
     }
 
     private static string Encode(PixelImage image)

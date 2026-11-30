@@ -2,6 +2,24 @@
 
 When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This English file is the original; write the same section in Korean in `CHANGELOG.ko.md` with the same heading (`## vX.Y.Z (date)`). Optional `CHANGELOG.<language>.md` files use the same headings. Inside a section, give each change a one-line summary subheading (`### Subheading`) followed directly by two to five short bullet points (`- Sentence`). The release notes and the app's update window read these version sections, preferring the selected UI language and falling back to English.
 
+## v1.14.157 (2026-11-30)
+
+### Paint on an empty parent layer
+- An empty parent layer (such as one that used to be a group) now takes paint tools: the pencil, eraser, fill, shapes and the rest draw on the parent itself instead of only arranging its children. Other tools still drag the children around until the parent has its own drawing.
+
+### Pixel to 3D shows which cells are the same surface
+- When one canvas mixes surfaces at different heights (the bottom of a hammer's head and the bottom of its handle), each surface gets its own colored outline on the canvas.
+- Where on the front marks the matching edge cells in the same colors; stepped round outlines stay one surface.
+- The front and back canvases outline cells of different thickness too, such as cells painted only on the back that stop short of the front.
+
+### Straight slopes from lines in Pixel to 3D
+- Painting with the line shape, or a Shift+click straight line with the pencil, keeps the line, shown as a thin line on the canvas and listed under the canvas (other shapes and the curve pen stay plain pixels). Click a row to reopen its two ends with curve pen handles: confirming erases the old cells and repaints the straight line in the same color. The trash button removes only the line.
+- In 3D the line's cell staircase becomes the hexagon joining its two end cells, so a slanted line is a straight slope, and a line along a block's edge turns that edge into a slope. Erasing cells cuts the line there for good. Canvases without lines stay blocky.
+- Omitted faces now default to Straight, and the canvas notes moved into an info badge next to the canvas name.
+
+### Inner front and back faces in Pixel to 3D
+- When the side, top or bottom canvases carve out the middle of the depth, the hidden faces that look forward or back get their own canvases (Front · inner 1, Back · inner 1, …) for color only. Unpainted cells keep the front color, and painted colors stay put when the carved shape changes.
+
 ## v1.14.156 (2026-11-29)
 
 ### Export for tinting

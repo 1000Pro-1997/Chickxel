@@ -120,7 +120,7 @@
 <ol><li><a href="#screen-export">내보내기 창</a></li><li><a href="#screen-export-sheet">시트 설정</a></li><li><a href="#screen-export-engine">게임 엔진 파일</a></li><li><a href="#screen-export-unity-import">Unity Import Settings</a></li><li><a href="#screen-gif">GIF · APNG · 프레임 PNG로 내보내기</a></li><li><a href="#screen-gallery">갤러리에 올리기</a></li></ol>
 </li>
 <li><a href="#model">3D 모델 가져오기</a>
-<ol><li><a href="#model-open">3D 모델 열기</a></li><li><a href="#model-import">가져오기 창</a></li><li><a href="#model-view">크기·각도·빛·명암</a></li><li><a href="#model-pixel">픽셀 다듬기·외곽선</a></li><li><a href="#model-frames">프레임: 한 장·돌려 보기·애니메이션</a></li><li><a href="#model-animation">다른 파일의 애니메이션 붙이기</a></li></ol>
+<ol><li><a href="#model-open">3D 모델 열기</a></li><li><a href="#model-import">가져오기 창</a></li><li><a href="#model-view">크기·각도·빛·명암</a></li><li><a href="#model-pixel">픽셀 다듬기·외곽선</a></li><li><a href="#model-frames">프레임: 한 장·돌려 보기·애니메이션</a></li><li><a href="#model-animation">다른 파일의 애니메이션 붙이기</a></li><li><a href="#model-pixel3d">픽셀로 3D 만들기</a></li><li><a href="#model-pixel3d-faces">정면과 드러나는 면</a></li><li><a href="#model-pixel3d-rules">두께 규칙과 생략한 면</a></li><li><a href="#model-pixel3d-share">뒤·아래와 맞은편 면</a></li><li><a href="#model-pixel3d-lines">곧은 선</a></li><li><a href="#model-pixel3d-preview">미리보기와 3D로 그리기</a></li></ol>
 </li>
 <li><a href="#pixelate">AI 그림 픽셀로 정리</a>
 <ol><li><a href="#pixelate-open">창 열기와 원본 넣기</a></li><li><a href="#pixelate-view">원본과 미리보기</a></li><li><a href="#pixelate-candidates">후보와 점수</a></li><li><a href="#pixelate-zoom">크게 보기와 색 판정</a></li><li><a href="#pixelate-color-edit">색 빼기와 고정 색</a></li><li><a href="#pixelate-presets">프리셋과 정리하기</a></li><li><a href="#pixelate-settings">설정 칸과 간편 설정</a></li><li><a href="#pixelate-background">배경 지우기와 프레임 나누기</a></li><li><a href="#pixelate-grid">픽셀 격자와 결과 크기</a></li><li><a href="#pixelate-grid-local">칸 경계 지역 보정</a></li><li><a href="#pixelate-palette">칸 색과 팔레트</a></li><li><a href="#pixelate-distance">색 거리와 디더링</a></li><li><a href="#pixelate-cleanup">정리와 외곽선</a></li><li><a href="#pixelate-optimize">자동 최적화</a></li><li><a href="#pixelate-optimize-settings">자동 최적화 설정 창</a></li><li><a href="#pixelate-score">점수 항목과 비중</a></li><li><a href="#pixelate-criteria">최적화 기준</a></li><li><a href="#pixelate-fidelity">원본과 닮음 재는 법</a></li><li><a href="#pixelate-output">넣기</a></li><li><a href="#pixelate-ai">AI로 다듬기 (실험)</a></li></ol>
@@ -409,7 +409,7 @@
 </ul>
 
 <h3 id="start-first-run">처음 실행할 때</h3>
-<p>Windows와 macOS에서는 처음 한 번 운영체제의 보안 경고를 넘겨야 합니다(Linux는 경고가 없음). 앱이 켜지면 문서 없이 시작 화면이 보이고, 여기서 작업할 폴더나 Unity 프로젝트를 고릅니다.</p>
+<p>Windows와 macOS에서는 처음 한 번 운영체제의 보안 경고를 넘겨야 합니다(Linux는 경고가 없음). 앱이 켜지면 문서 없이 시작 화면이 보이고, 여기서 작업할 폴더나 게임 엔진 프로젝트를 고릅니다.</p>
 <h4>보안 경고 넘기기</h4>
 <p>개발자 서명이 없는 앱이라 Windows와 macOS에서는 처음 한 번 경고가 뜹니다.</p>
 <ul>
@@ -419,12 +419,12 @@
 </ul>
 <p><a href="download.html">그림과 함께 보는 내려받기 안내</a>는 홈페이지의 다운로드 단추에서도 열립니다. Windows ZIP 파일은 압축을 풀기 전에 속성 → <strong>차단 해제</strong>하면 PC 보호 경고를 건너뛸 수 있습니다. Edge에서 '일반적으로 다운로드되지 않습니다'가 뜨면 <strong>기타 옵션 → 유지 → 더 보기 → 그래도 계속</strong>을 고르세요. 스마트 앱 컨트롤이 켜진 PC는 실행 단추 없이 차단될 수 있습니다.</p>
 <h4>시작 화면</h4>
-<figure class="shot"><img src="assets/guide/start-first-run.png" alt="문서 없이 켠 Chickxel 첫 화면: 가운데 시작 화면에 폴더 열기 단추, 최근 폴더·최근 파일 목록, Unity Hub 프로젝트 목록이 있고 왼쪽에 파일 브라우저가 있는 모습" width="1600" height="932" loading="lazy"><figcaption>① 폴더 열기(Open folder…) · ② 최근 폴더 · ③ 파일 브라우저(폴더를 고르면 그림이 보이는 곳) · ④ Unity Hub 프로젝트 목록</figcaption></figure>
+<figure class="shot"><img src="assets/guide/start-first-run.png" alt="문서 없이 켠 Chickxel 첫 화면: 가운데 시작 화면에 폴더 열기 단추, 즐겨찾기·최근 폴더·최근 파일 목록(줄 왼쪽에 별), 게임 엔진 프로젝트 목록이 있고 왼쪽에 파일 브라우저가 있는 모습" width="1600" height="932" loading="lazy"><figcaption>① 폴더 열기(Open folder…) · ② 최근 폴더(왼쪽 별 = 즐겨찾기) · ③ 파일 브라우저(폴더를 고르면 그림이 보이는 곳) · ④ 게임 엔진 프로젝트 목록</figcaption></figure>
 <ul class="marks">
 <li>① <strong>폴더 열기…</strong>로 그림이 있는 폴더를 고릅니다. 옆의 <strong>새 프로젝트…</strong>는 <a href="#start-new-project">새 프로젝트</a> 창을 엽니다.</li>
-<li>② <strong>최근 폴더</strong>·<strong><a class="term" href="#files-open">최근 파일</a></strong> 목록의 줄을 더블클릭하거나 골라 <kbd>Enter</kbd>를 누르면 바로 엽니다.</li>
+<li>② <strong>최근 폴더</strong>·<strong><a class="term" href="#files-open">최근 파일</a></strong> 목록의 줄을 더블클릭하거나 골라 <kbd>Enter</kbd>를 누르면 바로 엽니다. 줄 왼쪽의 별을 누르면 별이 노랗게 채워지고 맨 위 <strong>즐겨찾기</strong> 목록(폴더 먼저, 그다음 파일)에 들어갑니다. 별을 다시 누르면 빠집니다. 즐겨찾기는 설정을 초기화해도 남습니다. 연 줄의 폴더·파일이 없어졌으면 알린 뒤 목록에서 뺍니다.</li>
 <li>③ 폴더를 고르면 왼쪽 <a class="term" href="#screen-file-browser">파일 브라우저</a>에 그 폴더의 그림이 보입니다.</li>
-<li>④ Unity Hub에 등록된 프로젝트는 이 목록에서 더블클릭하면 그 프로젝트의 <code>Assets</code> 폴더를 엽니다. 목록이 비었거나 읽지 못하면 안내가 보이고, <strong>프로젝트 목록 새로 고침</strong>로 다시 읽습니다.</li>
+<li>④ Unity Hub·Godot 프로젝트 관리자·Unreal 편집기·Aseprite에서 최근에 연 프로젝트를 모아 엔진(버전)·이름·열 폴더·마지막 수정을 보입니다. 즐겨찾기한 프로젝트가 먼저, 그다음 최근 순입니다. 더블클릭하면 그림을 두기 알맞은 폴더를 엽니다(Unity는 <code>Assets</code>, Godot은 프로젝트 폴더, Unreal은 <code>Content</code>, Aseprite는 최근 파일이 든 폴더). 그 아래에 <code>Sprites</code>·<code>Art</code>·<code>Textures</code> 같은 폴더가 있으면 그 폴더를 엽니다. 목록이 비었거나 읽지 못하면 안내가 보이고, <strong>프로젝트 목록 새로 고침</strong>로 다시 읽습니다.</li>
 </ul>
 <p>문서를 연 뒤에도 <strong>파일 &gt; 시작 화면</strong>으로 시작 화면을 다시 볼 수 있습니다.</p>
 <p>켤 때마다 <a href="#start-tutorial">튜토리얼</a> 창도 함께 뜹니다. 대표 기능을 화면에서 따라 하며 배울 수 있고, 필요 없으면 그 창에서 끌 수 있습니다.</p>
@@ -512,7 +512,7 @@
 <li>대화상자에서 연 사용 가이드 창은 그 대화상자를 닫아도 남습니다.</li>
 </ul>
 <h4>사용 가이드 창</h4>
-<figure class="shot"><img src="assets/guide/start-help-3.png" alt="사용 가이드 창: 왼쪽 위 검색 칸에 검색어를 넣어 아래에 검색 결과가 보이고, 오른쪽에 고른 쪽과 위에 커피 보내기·홈페이지에서 열기 단추가 있는 모습" width="1000" height="672" loading="lazy"><figcaption>⑤ 검색 칸 · ⑥ 목차(검색 중에는 검색 결과) · ⑦ 고른 쪽 · ⑧ 홈페이지에서 열기(Open on website) · ⑨ 커피 보내기(Send a coffee)</figcaption></figure>
+<figure class="shot"><img src="assets/guide/start-help-3.png" alt="사용 가이드 창: 왼쪽 위 검색 칸에 검색어를 넣어 아래에 검색 결과가 보이고, 오른쪽에 고른 쪽과 위에 홈페이지에서 열기·칙셀 마을 가기 단추가 있는 모습" width="1000" height="672" loading="lazy"><figcaption>⑤ 검색 칸 · ⑥ 목차(검색 중에는 검색 결과) · ⑦ 고른 쪽 · ⑧ 홈페이지에서 열기(Open on website) · ⑨ 칙셀 마을 가기(Visit Chickxel Village)</figcaption></figure>
 <ul class="marks">
 <li>⑤ 검색 칸에 낱말을 적으면 가이드 전체를 찾습니다. <kbd>↑</kbd>/<kbd>↓</kbd>로 고르고 <kbd>Enter</kbd>로 엽니다. 연 쪽에서는 찾은 말이 노랗게 칠해집니다.</li>
 <li>⑥ 검색 칸이 비어 있으면 장별 목차입니다. 장을 펼치고 쪽 이름을 누르면 엽니다.</li>
@@ -581,7 +581,7 @@
 <p>버그, 불편한 점, 바라는 기능은 Discord나 GitHub Issues로 알려 주세요. 버전과 재현 순서를 함께 적으면 빨리 고칠 수 있습니다.</p>
 <h4>제보하는 곳</h4>
 <figure class="shot"><img src="assets/guide/start-feedback.png" alt="도움말 메뉴를 펼쳐 제보·아이디어 (Discord)…와 Chickxel 정보… 항목을 표시한 모습" width="285" height="284" loading="lazy"><figcaption>① 도움말(Help) 메뉴 · ② 제보·아이디어 (Discord)… · ③ Chickxel 정보…(About Chickxel…)</figcaption></figure>
-<figure class="shot"><img src="assets/guide/start-feedback-2.png" alt="Chickxel 정보 창: 버전, GitHub 저장소·릴리스·Discord·문제 신고 단추, 홈페이지·개발자에게 커피 사주기 단추, 라이선스와 AI 채팅 안내" width="543" height="513" loading="lazy"><figcaption>④ Discord(버그·아이디어) · ⑤ 문제 신고(Report an issue, GitHub Issues) · ⑥ 버전 · ⑦ 개발자에게 커피 사주기(Buy the developer a coffee, 노란 단추)</figcaption></figure>
+<figure class="shot"><img src="assets/guide/start-feedback-2.png" alt="Chickxel 정보 창: 버전, GitHub 저장소·릴리스·Discord·문제 신고·홈페이지 단추, 오른쪽 후원 묶음(감사 글, 칙셀 마을 가기 단추, 커피를 사 주신 분들 목록), 라이선스와 AI 채팅 안내" width="543" height="513" loading="lazy"><figcaption>④ Discord(버그·아이디어) · ⑤ 문제 신고(Report an issue, GitHub Issues) · ⑥ 버전 · ⑦ 칙셀 마을 가기(Visit Chickxel Village, 노란 집 단추)</figcaption></figure>
 <p>버그, 불편한 점, 바라는 기능은 <a href="https://discord.gg/Avw7aUVxqr" target="_blank" rel="noopener">Chickxel Discord</a>에 남겨 주세요. 앱에서는 ① <strong>도움말</strong> &gt; ② <strong>제보·아이디어 (Discord)…</strong>로 바로 열 수 있고, ③ <strong>도움말 &gt; Chickxel 정보…</strong> 창의 ④ <strong>Discord</strong> 단추로도 열 수 있습니다. GitHub 계정이 있다면 <a href="https://github.com/1000Pro-1997/Chickxel/issues" target="_blank" rel="noopener">GitHub Issues</a>(정보 창의 ⑤ <strong>문제 신고</strong>)에 올려도 됩니다.</p>
 <h4>버그를 알릴 때 적을 것</h4>
 <p>버그를 알릴 때 다음을 함께 적어 주면 빨리 고칠 수 있습니다.</p>
@@ -592,7 +592,9 @@
 <li><strong><a class="term" href="#files-crash-log">오류 로그</a></strong>: 오류 창이 떴다면 그 로그 파일(<a href="#files-crash-log">오류가 생겼을 때</a>). 화면 캡처도 도움이 됩니다.</li>
 </ul>
 <h4>개발 후원하기</h4>
-<p>개발을 응원하고 싶다면 홈페이지의 <a href="https://buymeacoffee.com/chickxel" target="_blank" rel="noopener">개발 후원하기</a>, 에디터의 사용 가이드(F1) 창 오른쪽 위 <strong>칙셀 마을 가기</strong> 단추, 또는 ③ <strong>도움말 &gt; Chickxel 정보…</strong> 창의 ⑦ <strong>칙셀 마을 가기</strong> 단추를 누르세요. 같은 창의 <strong>홈페이지</strong> 단추는 앱 언어에 맞는 Chickxel 홈페이지를 엽니다.</p>
+<p>개발을 응원하고 싶다면 사용 가이드(F1) 창 오른쪽 위나 ③ <strong>도움말 &gt; Chickxel 정보…</strong> 창 오른쪽 후원 묶음의 ⑦ <strong>칙셀 마을 가기</strong> 단추를 누르세요. 홈페이지의 칙셀 마을이 브라우저에 열리고, 후원은 마을에서 합니다. 같은 창의 <strong>홈페이지</strong> 단추는 앱 언어에 맞는 Chickxel 홈페이지를 엽니다.</p>
+<p>커피를 살 때 이름을 남기면 정보 창의 <strong>커피를 사 주신 분들</strong> 목록, 홈페이지, 칙셀 마을에 나옵니다. 이름이 없거나 메시지를 비공개로 하면 나오지 않습니다. 정보 창은 열 때 목록을 받고(30분에 한 번), 서버에 닿지 못하면 마지막에 받은 목록을 보입니다.</p>
+<p><a class="term" href="#pixelate">AI 그림 픽셀로 정리</a>를 세 번 적용했거나 앱을 모두 30분 넘게 쓴 뒤 저장하면 <strong>Chickxel에 별 주기</strong> 창이 한 번만 뜹니다. <strong>GitHub에 별 주기</strong>을 누르면 GitHub CLI(<code>gh</code>)에 로그인돼 있으면 바로 별을 찍고, 아니면 브라우저로 저장소 쪽을 엽니다.</p>
 
 <h3 id="start-account">Chickxel 계정</h3>
 <p>Chickxel 계정은 chickxel.com <a href="#screen-gallery">갤러리에 그림을 올리고</a> <a href="#screen-asset-manager">에셋을 공유할</a> 때만 씁니다. 그리기·저장·내보내기에는 필요 없습니다.</p>
@@ -829,11 +831,11 @@
 <p>캔버스 밖으로 나간 그림의 표시는 <a href="#screen-outside-canvas">캔버스 밖 그림 보기</a>에서 고릅니다.</p>
 
 <h3 id="screen-outside-canvas">캔버스 밖 그림 보기</h3>
-<p><a class="term" href="#screen-top-bar">위 막대</a>의 밖 보기 단추로 <a class="term" href="#screen-canvas">캔버스</a> 밖으로 나간 그림을 어떻게 보일지 고릅니다. 저장되는 그림과 내보내기는 바뀌지 않습니다.</p>
+<p><a class="term" href="#screen-top-bar">위 막대</a>의 밖 보기 단추로 <a class="term" href="#screen-canvas">캔버스</a> 밖으로 나간 그림을 어떻게 보일지 고릅니다. 고른 <a class="term" href="#screen-timeline">레이어</a>나 도구와 상관없이 보이는 모든 레이어에 똑같이 적용됩니다. 저장되는 그림과 내보내기는 바뀌지 않습니다.</p>
 <figure class="shot"><img src="assets/guide/screen-top-bar-outside.png" alt="위 막대의 밖: 반투명 분할 단추에서 연 목록; 현재 선택은 반투명으로 보기" width="174" height="124" loading="lazy"><figcaption>① 캔버스 밖 그림 보기 단추와 현재 선택을 표시한 목록</figcaption></figure>
 <p>① <strong>밖: 보기 상태</strong>를 누르면 <strong>진하게 보기 → 반투명으로 보기 → 안 보기</strong>로 바뀝니다. 화살표나 우클릭으로 목록을 열어 고를 수도 있습니다. 고른 상태는 다음 실행에도 남습니다.</p>
 <figure class="shot"><img src="assets/guide/screen-top-bar-compare-outside.png" alt="같은 캔버스 밖 붉은 획을 진하게 보기·반투명으로 보기·안 보기로 나란히 비교한 실제 캔버스 화면" width="1306" height="644" loading="lazy"><figcaption>왼쪽: 진하게 보기 · 가운데: 반투명으로 보기(40%) · 오른쪽: 안 보기</figcaption></figure>
-<p>타일맵, <a class="term" href="#tools-select-edit">떠 있는 선택</a>, 크기 조절과 변형 미리보기, <a class="term" href="#parts-concept">빈 레이어</a>의 <a class="term" href="#parts-concept">자식 레이어</a>도 캔버스 밖 부분은 이 보기를 따릅니다.</p>
+<p>일반 레이어와 타일맵, 부모 아래의 <a class="term" href="#parts-concept">자식 레이어</a>, <a class="term" href="#tools-select-edit">떠 있는 선택</a>, 크기 조절과 변형 미리보기도 캔버스 밖 부분은 이 보기를 따릅니다. 레이어 불투명도가 반영되고, 반투명은 합친 그림 전체에 한 번 적용됩니다.</p>
 
 <h3 id="screen-common-controls">숫자 칸과 메뉴 다루기</h3>
 <figure class="clip"><img src="assets/guide/screen-common-controls.webp" alt="도구 설정의 크기 칸 오른쪽 끝 위/아래 단추를 눌러 한 칸씩 바꾸고, 단추 위에서 위아래로 끌어 바꾸고, 우클릭 목록에서 값을 고른 뒤, 칸을 눌러 숫자를 입력하는 모습" width="432" height="442" loading="lazy"></figure>
@@ -1501,8 +1503,8 @@
 <li>새 프레임은 태그 밖에 붙어 태그가 늘어나지 않고, 복사한 링크 칸은 원래 묶음에 들어갑니다.</li>
 </ul>
 <h4>간단히 보기와 스크롤</h4>
-<figure class="shot"><img src="assets/guide/screen-timeline-compact.png" alt="프레임 썸네일을 끈 타임라인: 낮고 좁은 칸의 흰 점과 빈 칸" width="711" height="350" loading="lazy"><figcaption>⑳ 프레임 미리보기 단추 · ㉑ 낮고 좁은 프레임 칸</figcaption></figure>
-<p>제목 줄 오른쪽 끝 ⑳ 그림 단추로 프레임 미리보기를 끄면 ㉑ 칸이 작아지고, 그림 있는 칸에는 흰 점만 보입니다(기본 켬, 다음 실행에도 기억).</p>
+<figure class="shot"><img src="assets/guide/screen-timeline-compact.png" alt="보기를 점으로 고른 타임라인: 제목 줄 오른쪽 끝 그림·점 고르기, 낮고 좁은 프레임 칸의 흰 점과 빈 칸" width="711" height="350" loading="lazy"><figcaption>⑳ 보기 고르기(그림·점) · ㉑ 점 보기의 낮고 좁은 프레임 칸</figcaption></figure>
+<p>제목 줄 오른쪽 끝 ⑳ <strong>그림</strong>·<strong>점</strong> 고르기로 프레임 칸 보기를 정합니다. <strong>그림</strong>은 칸마다 셀 미리보기를 보이고, <strong>점</strong>은 ㉑ 칸을 낮고 좁게 해 그림이 있는 칸에 흰 점만 보입니다(프레임이 많을 때 한눈에). 처음은 <strong>그림</strong>이고, 고른 것은 다음 실행에도 기억합니다.</p>
 <ul>
 <li>레이어 이름과 프레임 사이 경계선을 끌면 이름 폭이 140~600px로 바뀌고, 더블클릭하면 270px로 돌아갑니다(폭도 기억).</li>
 <li>휠은 레이어 행을, <kbd>Shift</kbd>+휠이나 <kbd>Ctrl</kbd>+휠은 프레임 열을 스크롤합니다. 가로 스크롤 막대는 제목 줄 바로 아래에 있습니다.</li>
@@ -1524,7 +1526,7 @@
 <tr><td>⑰ 레이어 이름</td><td>이름 바꾸기, 불투명도…, 효과…, 보이기·잠금, <a class="term" href="#tools-pivot">캔버스 피벗</a> 대표, <strong>새로 만들기</strong>(새 레이어·빈·타일맵·자식), 복제, <strong>부모에서 꺼내기</strong>, 위로·아래로, 아래와 병합, 삭제</td></tr>
 <tr><td>⑱ 빈 곳(왼쪽 위 칸 등)</td><td>새 레이어(<span class="key" data-cmd="프레임·레이어/새 레이어"><kbd>Shift</kbd>+<kbd>N</kbd></span>), 새 <a class="term" href="#parts-concept">빈 레이어</a>(<span class="key" data-cmd="프레임·레이어/새 빈 레이어"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></span>), 새 <a class="term" href="#tilemap">타일맵 레이어</a>(<span class="key" data-cmd="프레임·레이어/새 타일맵 레이어…"><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></span>), 새 <a class="term" href="#parts-concept">자식 레이어</a>…(<span class="key" data-cmd="프레임·레이어/새 자식 레이어…"><kbd>Shift</kbd>+<kbd>P</kbd></span>), 끝에 빈 프레임, 끝에 마지막 프레임 복사</td></tr>
 <tr><td>태그</td><td>태그 속성…, 이 태그 재생, 삭제(<a href="#screen-tags">태그</a>)</td></tr>
-<tr><td><a class="term" href="#screen-effect-timeline">효과 줄</a></td><td>효과 설정…, 범위 바꾸기, 켜기/끄기, 삭제, <a class="term" href="#screen-layer-effects">영구 적용</a>, <strong><a class="term" href="#screen-canvas">캔버스</a> 늘리기…</strong>, 복사·붙여넣기(<a href="#screen-effect-timeline">효과 줄</a>)</td></tr>
+<tr><td><a class="term" href="#screen-effect-timeline">효과 줄</a></td><td>효과 설정…, <strong><a class="term" href="#screen-asset-manager-store">상점</a>에서 받기</strong>(내 라이브러리에 없는 상점 효과), 범위 바꾸기, 켜기/끄기, 삭제, <a class="term" href="#screen-layer-effects">영구 적용</a>, <strong><a class="term" href="#screen-canvas">캔버스</a> 늘리기…</strong>, 복사·붙여넣기(<a href="#screen-effect-timeline">효과 줄</a>)</td></tr>
 </tbody>
 </table></div>
 <h4>알아 두기</h4>
@@ -1705,7 +1707,7 @@
 <tr><td><a href="#screen-effect-settings">효과 범위와 공통 설정</a></td><td><a class="term" href="#screen-effect-settings">효과 범위</a>, 빠르기·반복, <a class="term" href="#screen-effect-settings">중심(피벗) 같이 옮기기</a>, <a class="term" href="#screen-effect-settings">끝 모습 이어 가기</a>, <a class="term" href="#screen-effect-settings">효과 여백</a></td></tr>
 <tr><td><a href="#screen-effect-timeline">타임라인의 효과 줄</a></td><td><a class="term" href="#screen-timeline">타임라인</a>에서 효과를 넣고, 범위를 끌어 바꾸고, 옮기고, 복사하기</td></tr>
 <tr><td><a href="#screen-effect-recipes">효과 프리셋</a></td><td>여러 효과와 값을 묶어 저장하고 한 번에 넣기</td></tr>
-<tr><td><a href="#screen-script-effects">스크립트 효과</a> · <a href="#screen-script-api">스크립트 API</a></td><td>JavaScript로 쓴 효과를 쓰고 고치기, <a class="term" href="#screen-script-effects">실행 허락</a>, 스크립트를 쓰는 규칙</td></tr>
+<tr><td><a href="#screen-script-effects">스크립트 효과</a> · <a href="#screen-script-api">스크립트 API</a></td><td>JavaScript로 쓴 효과를 쓰고 고치기, 스크립트를 쓰는 규칙</td></tr>
 <tr><td><a href="#screen-effect-maker">효과 만들기</a></td><td>새 <a class="term" href="#screen-script-effects">스크립트 효과</a>를 만들고 미리 보고 검증하고 올리기</td></tr>
 <tr><td><a href="#screen-asset-manager">에셋 관리자</a> · <a href="#screen-asset-publish">온라인에 올리기</a></td><td><a class="term" href="#screen-asset-manager-store">상점</a>에서 효과 받기, 파일로 주고받기, 내 효과를 공개하기</td></tr>
 </tbody>
@@ -1980,7 +1982,7 @@
 <figure class="shot"><img src="assets/guide/screen-layer-effects-pivot-tip.png" alt="흔들기 다음에 회전 효과를 둔 효과 창에서 중심(피벗) 같이 옮기기 체크와 이동 거리 설명 풍선을 연 모습" width="379" height="446" loading="lazy"><figcaption>⑤ 중심(피벗) 같이 옮기기와 설명 풍선</figcaption></figure>
 <p>흔들기 뒤에 회전을 두면, ⑤ <strong>중심(피벗) 같이 옮기기</strong>(기본 켬)이 <a class="term" href="#tools-transform">회전 중심</a>도 흔들리는 그림을 따라가게 합니다. 끄면 그림만 흔들리고 회전 중심은 그대로입니다.</p>
 <ul>
-<li>이 줄은 옮긴 거리를 알리는 효과에만 보입니다: 공식 흔들기·둥실둥실(1.0.2 이상)과, 원문에 <code>ctx.movePivot</code>이 있고 실행을 허락한 <a class="term" href="#screen-script-effects">스크립트 효과</a>.</li>
+<li>이 줄은 옮긴 거리를 알리는 효과에만 보입니다: 공식 흔들기·둥실둥실(1.0.2 이상)과, 원문에 <code>ctx.movePivot</code>이 있는 <a class="term" href="#screen-script-effects">스크립트 효과</a>.</li>
 <li>옮겨진 중심은 회전·늘었다 줄기처럼 기준점을 쓰는 뒤 효과에 쓰입니다.</li>
 <li>자기 크기가 있는 <a class="term" href="#screen-timeline">레이어</a>를 고르면 피벗 표시도 옮긴 자리를 따라가고, 원래 자리는 작은 원과 점선으로 보입니다.</li>
 </ul>
@@ -2019,6 +2021,7 @@
 <thead><tr><th>메뉴</th><th>하는 일</th></tr></thead>
 <tbody>
 <tr><td><strong>효과 설정…</strong></td><td>그 효과를 고른 채 효과 창을 엽니다(상자를 두 번 눌러도 같음).</td></tr>
+<tr><td><strong><a class="term" href="#screen-asset-manager-store">상점</a>에서 받기</strong></td><td>프로젝트에는 상점에서 받은 효과가 어느 상점 패키지에서 왔는지도 저장됩니다. 이 항목은 프로젝트를 연 사람의 라이브러리에 그 효과(같은 원문이나 원본 상점 에셋)가 없을 때만 보이고, 그 패키지의 최신 버전을 받아 라이브러리에 넣습니다. 받은 뒤 <a href="#screen-effects-dialog">효과 창</a> 효과 목록에서 그 효과를 고르고 <strong>업데이트</strong>을 누르면 최신 원문으로 바뀝니다.</td></tr>
 <tr><td><strong>모든 프레임으로</strong> · <strong>이 프레임만</strong> · <strong>이 프레임부터 끝까지</strong> · <strong>처음부터 이 프레임까지</strong></td><td>우클릭한 프레임을 기준으로 효과 범위를 바꿉니다.</td></tr>
 <tr><td><strong>켜기</strong> / <strong>끄기</strong></td><td>효과를 지우지 않고 켜고 끕니다.</td></tr>
 <tr><td><strong>삭제</strong></td><td>효과를 지웁니다(<kbd>Delete</kbd>).</td></tr>
@@ -2087,7 +2090,7 @@
 <div class="table-wrap"><table>
 <thead><tr><th>쪽</th><th>다루는 것</th></tr></thead>
 <tbody>
-<tr><td><a href="#screen-script-effects">스크립트 효과</a></td><td><a class="term" href="#screen-effects-dialog">효과 창</a>에서 스크립트 효과를 넣고, 에셋으로 저장하고, 실행을 허락하고, 그리지 못할 때 고치기</td></tr>
+<tr><td><a href="#screen-script-effects">스크립트 효과</a></td><td><a class="term" href="#screen-effects-dialog">효과 창</a>에서 스크립트 효과를 넣고, 에셋으로 저장하고, 그리지 못할 때 고치기</td></tr>
 <tr><td><a href="#screen-script-effects-settings">스크립트 설정 칸</a></td><td>색·목록·각도·점·<a class="term" href="#screen-timeline">레이어</a>·<a class="term" href="#screen-effect-motion">시드</a>·글·글꼴·위치 설정 칸 쓰기</td></tr>
 <tr><td><a href="#screen-script-effects-editor">스크립트 편집 창</a></td><td>레이어에 넣은 효과의 원문을 고치고, 오류를 찾고, 자동 완성 쓰기</td></tr>
 <tr><td><a href="#screen-script-api">스크립트 API</a></td><td>원문의 꼴, 새 스크립트 뼈대, 선언 키</td></tr>
@@ -2113,24 +2116,16 @@
 <li>① 효과 탭의 <a class="term" href="#screen-effect-list">공식 효과</a>·글씨 다음에 받은 스크립트 효과와 내 스크립트 효과 상자가 있습니다. 두 번 누르거나 효과 목록으로 끌어 넣습니다. 새 스크립트는 <a href="#screen-effect-maker">효과 만들기</a>에서 만듭니다.</li>
 <li>② 스크립트 효과를 고르면 설정 칸 맨 위에 이름·작성자와 상태 줄(<a class="term" href="#screen-timeline">프레임</a>당 걸린 시간 또는 오류)이 보입니다. 원문을 구별하는 지문(해시)의 앞 12자도 함께 보입니다.</li>
 <li>③ <strong>스크립트 편집…</strong>은 <a href="#screen-script-effects-editor">스크립트 편집 창</a>을 엽니다. <strong>JS 파일 열기…</strong>는 이 효과의 코드를 JS 파일 내용으로 바꿉니다(이름이 같은 설정은 값을 이어 씀).</li>
-<li>④ <strong>에셋으로 저장</strong>: 이 효과를 내 스크립트 효과로 저장해 효과 탭과 <a href="#screen-asset-manager">에셋 관리자</a>에서 다시 쓰고, <a class="term" href="#screen-effect-maker">효과 만들기</a>에서 고칩니다. 실행을 허용한 스크립트만 저장되고, 같은 효과는 한 번만 저장됩니다.</li>
+<li>④ <strong>에셋으로 저장</strong>: 이 효과를 내 스크립트 효과로 저장해 효과 탭과 <a href="#screen-asset-manager">에셋 관리자</a>에서 다시 쓰고, <a class="term" href="#screen-effect-maker">효과 만들기</a>에서 고칩니다. 같은 효과는 한 번만 저장됩니다.</li>
 <li>⑤ 설정 칸은 효과를 만든 사람이 정한 설정(<code>settings</code>)으로 만들어집니다(<a href="#screen-script-effects-settings">스크립트 설정 칸</a>). <a class="term" href="#screen-effect-motion">움직이는 효과</a>면 <strong>빠르기</strong>와 <strong>반복</strong>도 있습니다.</li>
 </ul>
 <h4>스크립트 효과 에셋</h4>
 <ul>
-<li>받은 효과와 내 스크립트 효과 상자에는 오른쪽 위에 코드 아이콘이 있습니다. 풍선에는 설명과 상점 이름(없으면 작성자)이 보이고, 실행을 허용하지 않았으면 그렇게 적힙니다.</li>
+<li>받은 효과와 내 스크립트 효과 상자에는 오른쪽 위에 코드 아이콘이 있습니다. 풍선에는 설명과 상점 이름(없으면 작성자)이 보입니다.</li>
 <li>내 스크립트 상자를 우클릭하면 <strong>효과 만들기에서 편집</strong>·삭제·<strong><a class="term" href="#screen-asset-manager">에셋 관리자</a>에서 보기</strong>가 있고, 받은 효과는 <strong>에셋 관리자에서 보기</strong>만 있습니다.</li>
 <li>스크립트 효과가 든 프리셋을 저장하거나 에셋 파일로 내보내면 원문이 함께 들어갑니다.</li>
-<li><a href="#screen-asset-manager">에셋 관리자</a>에서는 종류 <strong>스크립트 효과</strong>로 <strong>효과</strong> 거르기에 보입니다. 상세에는 작성자·해시·<strong>스크립트 실행</strong>·설정 이름이 나옵니다.</li>
+<li><a href="#screen-asset-manager">에셋 관리자</a>에서는 종류 <strong>스크립트 효과</strong>로 <strong>효과</strong> 거르기에 보입니다. 상세에는 작성자·<strong>원문 해시</strong>·설정 이름이 나옵니다.</li>
 <li>받은 효과를 고치려면 <strong><a class="term" href="#screen-asset-manager">내 에셋</a>으로 복사</strong>로 내 사본을 만듭니다.</li>
-</ul>
-<h4>스크립트 실행 허락</h4>
-<figure class="shot"><img src="assets/guide/screen-script-effects-3.png" alt="스크립트 효과 실행 확인 창: 스크립트마다 체크 상자·이름·작성자·해시, 실행·실행 안 함 단추" width="484" height="245" loading="lazy"><figcaption>⑰ 스크립트마다 체크·이름·작성자·해시 · ⑱ 실행·실행 안 함</figcaption></figure>
-<p>처음 보는 스크립트가 든 프로젝트를 열면 <strong>스크립트 효과 실행 확인</strong> 창이 뜹니다. ⑰ 스크립트마다 체크 상자·이름·작성자·해시가 보이고, ⑱ <strong>실행</strong>은 체크한 것만, <strong>실행 안 함</strong>은 아무것도 실행하지 않습니다.</p>
-<ul>
-<li>고른 결과는 효과마다 이 컴퓨터에 기억합니다. 실행하지 않은 효과는 그리지 않고 프로젝트에 남으며, 나중에 설정 칸의 <strong>실행 허용</strong>으로 허용합니다.</li>
-<li>묻지 않고 실행하는 것: 이 컴퓨터에서 쓰거나 가져온 원문, 내 스크립트 효과, 에셋 관리자로 설치한 효과, AI가 쓴 원문, 공식 효과(예전 판 포함).</li>
-<li><strong>실행 안 함</strong>을 고른 원문은 허용하거나 다시 설치할 때까지 막혀 있습니다.</li>
 </ul>
 <h4>그리지 못할 때</h4>
 <p>그리지 못하는 스크립트 효과는 효과 목록 줄 끝과 <a class="term" href="#screen-timeline">타임라인</a> <a class="term" href="#screen-effect-timeline">효과 줄</a>에 경고 아이콘이 붙습니다. 효과 목록의 아이콘에 마우스를 올리면 까닭이 보입니다.</p>
@@ -2138,7 +2133,6 @@
 <thead><tr><th>상태</th><th>까닭과 푸는 법</th></tr></thead>
 <tbody>
 <tr><td>원문 없음</td><td>프로젝트에 원문이 없습니다. 설정 칸의 <strong>JS 파일 열기…</strong>로 같은 JS 파일을 엽니다.</td></tr>
-<tr><td>실행 허락 안 함</td><td>실행을 허락하지 않은 스크립트입니다. 설정 칸의 <strong>실행 허용</strong>을 누릅니다.</td></tr>
 <tr><td>원문 오류</td><td>코드에 문법 오류가 있습니다. 편집 창에서 고칩니다.</td></tr>
 <tr><td>실패</td><td>한 프레임 계산이 <a href="#screen-script-api-tips">한도</a>를 넘었거나 실행 중 오류가 났습니다. 그 프레임에서 이 효과만 건너뜁니다.</td></tr>
 <tr><td>멈춤</td><td>연속 3번 실패해 멈췄습니다. 고친 뒤 설정 칸의 <strong>다시 실행</strong>을 누르거나 효과를 껐다 켭니다.</td></tr>
@@ -2146,7 +2140,7 @@
 </table></div>
 <h4>알아 두기</h4>
 <ul>
-<li>스크립트는 파일·네트워크에 닿지 못하는 따로 떨어진 실행기에서, 프레임마다 시간·메모리 한도 안에서만 돕니다.</li>
+<li>스크립트 효과는 묻지 않고 늘 실행됩니다. 스크립트는 파일·네트워크·.NET에 닿지 못하는 따로 떨어진 실행기에서, 호출마다 시간·문장 수·메모리 한도 안에서만 돕니다.</li>
 </ul>
 
 <h3 id="screen-script-effects-settings">스크립트 설정 칸</h3>
@@ -2221,7 +2215,7 @@
 <tbody>
 <tr><td><code>name</code></td><td>효과 이름(1~100자, 꼭 적음)</td></tr>
 <tr><td><code>description</code></td><td>짧은 설명(200자까지). 올릴 때 짧은 설명의 처음 값</td></tr>
-<tr><td><code>author</code></td><td>작성자 이름(실행 확인 창에 보임)</td></tr>
+<tr><td><code>author</code></td><td>작성자 이름(<a class="term" href="#screen-effects-dialog">효과 창</a> 설정 칸과 <a class="term" href="#screen-asset-manager">에셋 관리자</a>에 보임)</td></tr>
 <tr><td><code>language</code></td><td>이름·설명·설정 이름을 적은 언어(<code>"ko"</code>, <code>"en"</code>, <code>"zh-Hans"</code> …)</td></tr>
 <tr><td><code>translations</code></td><td>다른 언어의 <code>{ name, description, labels }</code>. labels는 설정 이름·고르기 항목·묶음 제목의 번역</td></tr>
 <tr><td><code>tags</code></td><td>영어 소문자·숫자·하이픈 <a class="term" href="#screen-tags">태그</a> 8개까지. 올릴 때 태그로 쓰임</td></tr>
@@ -2726,7 +2720,6 @@
 <li>받은 그라데이션은 그라데이션 <strong>프리셋</strong> 창에서 고친 뒤 <strong>내 에셋으로 저장</strong>을 누르면 원본은 두고 사본이 생깁니다(<a href="#tools-gradient">그라데이션</a>).</li>
 <li>처음 실행할 때 예전 효과 프리셋과 <a class="term" href="#tools-gradient">그라데이션 프리셋</a>은 내 에셋으로 옮겨지고, 예전 파일은 <a class="term" href="#files-settings">설정 폴더</a>에 <code>…backup-날짜.json</code>으로 남습니다.</li>
 <li>올린 내 에셋을 올린 뒤 고치면 버전 옆에 '고침'이 붙습니다.</li>
-<li>에셋 관리자로 설치한 스크립트 효과는 실행을 묻지 않고 바로 그립니다.</li>
 </ul>
 
 <h3 id="screen-asset-manager-store">상점과 업데이트</h3>
@@ -2745,6 +2738,7 @@
 <li>끝나면 에셋이 설치됨 탭과 그 종류를 쓰는 곳에 들어갑니다.</li>
 </ol>
 <p>chickxel.com 패키지 쪽에서 <strong>Chickxel에서 열기</strong>를 누르면 Chickxel이 앞으로 나오고(꺼져 있으면 켜짐) 상점 탭이 그 패키지를 고른 채 열립니다. 설치는 <strong>설치</strong>를 눌러야 됩니다. Windows에서는 Chickxel을 한 번 켠 뒤부터 됩니다(<a href="#start-install">설치</a>).</p>
+<p>다른 사람의 프로젝트에 내 라이브러리에 없는 상점 효과가 있으면, 그 <a class="term" href="#screen-effect-timeline">효과 줄</a>을 <a class="term" href="#screen-timeline">타임라인</a>에서 우클릭해 <strong>상점에서 받기</strong>로 그 패키지의 최신 버전을 받습니다(<a href="#screen-effect-timeline">타임라인의 효과 줄</a>).</p>
 <h4>업데이트 탭</h4>
 <ul>
 <li><strong>업데이트 확인</strong>을 누르면 온라인 목록을 다시 받아, 새 버전이 있는 에셋마다 '설치됨 1.0.0 → 새 버전 1.1.0' 줄과 <strong>…(으)로 업데이트</strong> 단추를 보입니다.</li>
@@ -3752,7 +3746,7 @@
 <li><a href="#tools-canvas-size">캔버스 크기</a>를 줄일 때(다시 키우면 돌아옴)</li>
 <li>레이어·<a class="term" href="#screen-timeline">프레임</a>을 복제하거나 아래로 합칠 때(함께 복사·합쳐짐)</li>
 </ul>
-<p>이동 도구를 고르면 캔버스 밖 그림이 흐리게(40%) 보입니다. <a class="term" href="#screen-top-bar">위 막대</a>의 <a href="#screen-outside-canvas">밖 보기</a>로 진하게 보거나 숨깁니다.</p>
+<p>캔버스 밖 그림은 보이는 모든 레이어에서 처음에 흐리게(40%) 보입니다. <a class="term" href="#screen-top-bar">위 막대</a>의 <a href="#screen-outside-canvas">밖 보기</a>로 진하게 보거나 숨깁니다.</p>
 <ul>
 <li>내보내기·미리보기·효과에는 캔버스 안만 쓰입니다.</li>
 <li>캔버스 밖 그림도 <a class="term" href="#files-roles">프로젝트 파일</a>에 저장됩니다. 예전 버전 Chickxel은 읽지 않습니다.</li>
@@ -3764,7 +3758,7 @@
 <li>쓸 수 있는 도구: <a class="term" href="#tools-pencil">연필</a>·<a class="term" href="#tools-gradient-pencil">그라데이션 연필</a>·<a class="term" href="#tools-shape-pen">모양 펜</a>·<a class="term" href="#tools-eraser">지우개</a>·도형·<a class="term" href="#tools-dodge">밝게/어둡게</a>·<a class="term" href="#tools-dither">디더링</a>·<a class="term" href="#tools-replace-brush">색 바꾸기 브러시</a>·채우기·스포이드</li>
 <li>캔버스 둘레 4096px까지 그릴 수 있고, 안쪽과 함께 실행취소 한 단계입니다.</li>
 <li>채우기로 캔버스 밖을 누르면 캔버스 밖만 채웁니다.</li>
-<li><a class="term" href="#tools-select">선택 영역</a>이 있거나 <a class="term" href="#screen-top-bar-view">타일 모드</a>면 캔버스 안에만 칠합니다. 다른 레이어의 캔버스 밖 그림은 보이지 않습니다.</li>
+<li><a class="term" href="#tools-select">선택 영역</a>이 있거나 <a class="term" href="#screen-top-bar-view">타일 모드</a>면 캔버스 안에만 칠합니다. 다른 레이어의 캔버스 밖 그림도 밖 보기대로 함께 보입니다.</li>
 </ul>
 
 <h3 id="tools-transform">변형 모드 (지금 셀)</h3>
@@ -4499,6 +4493,7 @@
 <li>⑧ <strong>게임 엔진</strong>: 이미지와 함께 쓸 엔진 파일을 고릅니다. 없음(기본)·Unity·Godot 4·JSON 중 하나입니다(<a href="#screen-export-engine">게임 엔진 파일</a>).</li>
 <li>⑨ 프리팹·⑩ 애니메이션·⑪ 만들어질 파일: ⑧에서 Unity를 고르면 보입니다.</li>
 </ul>
+<p>형식 묶음의 게임 엔진·JPG 품질 아래에는 <strong>색 바꾸기용으로 내보내기(흰색 명암)</strong> 체크 상자가 있습니다(<a href="#screen-export-sheet">시트 설정</a>의 색 바꾸기용 내보내기).</p>
 <h4>내보내기 단추</h4>
 <ul class="marks">
 <li>⑮ <strong>내보내기</strong>(파란 단추): <code>.chickxel</code>을 저장하지 않고 고른 줄만 지금 설정대로 씁니다. 시트 줄은 창을 닫으며 쓰고, 애니메이션 줄은 창을 연 채 씁니다.</li>
@@ -4557,12 +4552,17 @@
 <li><strong>레이어 아틀라스</strong> 묶음: 이름(비우면 프레임 시트 이름 + <code>_parts</code>), 원래 위치 유지(자동 배치일 때, 처음 켬), <a href="#parts-sprite-library">Sprite Library</a>(Unity일 때만), 경로. 들어가는 레이어는 <a href="#parts-export">레이어 아틀라스</a>를 봅니다.</li>
 <li>폴더와 시트 이름은 이 컴퓨터에서만 풀리게 암호화해 저장합니다. 다른 컴퓨터나 다른 사용자가 열면 기본값(프로젝트 폴더, 프로젝트 이름)으로 돌아갑니다(<a href="#files-roles">파일의 종류와 저장 위치</a>).</li>
 </ul>
+<h4>색 바꾸기용 내보내기</h4>
+<p>엔진에서 같은 스프라이트를 여러 색으로 칠해 쓰고 싶을 때 <strong>색 바꾸기용으로 내보내기(흰색 명암)</strong>를 켭니다. 내보내는 프레임 시트와 레이어 아틀라스가 흰색~검정 명암이 됩니다. 저장할 때 내보내기와 미리보기도 같습니다.</p>
+<p>픽셀마다 밝기(선형 휘도 0.2126 R + 0.7152 G + 0.0722 B)만 남기고, 가장 밝은 픽셀이 흰색이 되게 늘립니다. 프레임 시트는 모든 프레임과 나눈 파일을 한 묶음으로, 레이어 아틀라스는 레이어마다 따로 맞춥니다.</p>
+<p>알파는 그대로이고, 전부 검정이면 흰색이 됩니다. 프로젝트 그림은 바뀌지 않습니다. 이 설정은 <a class="term" href="#files-roles">프로젝트 파일</a>과 내보내기 프리셋에 저장됩니다.</p>
+<p>Unity SpriteRenderer의 <strong>Color</strong>나 Godot의 <strong>Modulate</strong>로 색을 고르면 흰 곳은 그 색 그대로, 어두운 곳은 어두운 그 색이 됩니다. GIF·APNG·프레임마다 PNG에는 쓰지 않습니다.</p>
 <h4>설정 프리셋</h4>
 <figure class="shot"><img src="assets/guide/screen-export-4.png" alt="형식 묶음 제목 줄 오른쪽의 프리셋 단추로 연 팝업: 지금 설정 저장, 불러오기, 관리, 기본 설정으로" width="384" height="177" loading="lazy"><figcaption>㉙ 프리셋(Preset) 팝업</figcaption></figure>
 <ul class="marks">
 <li>㉙ <strong>프리셋</strong>(형식 묶음 제목 줄 오른쪽 끝): 고른 시트 줄의 설정을 이름 붙여 저장하고 다른 프로젝트에서 불러옵니다. 기본 제공 프리셋, 기본 설정으로, 이름 바꾸기·덮어쓰기·삭제, JSON 내보내기/가져오기가 있습니다.</li>
 </ul>
-<p>프리셋에는 파일 형식·배율·JPG 품질·게임 엔진·저장할 때 내보내기가 들어갑니다. 파일 이름·폴더·고른 스킨·뺀 레이어처럼 프로젝트마다 다른 값은 들어가지 않습니다.</p>
+<p>프리셋에는 파일 형식·배율·JPG 품질·색 바꾸기용 내보내기·게임 엔진·저장할 때 내보내기가 들어갑니다. 파일 이름·폴더·고른 스킨·뺀 레이어처럼 프로젝트마다 다른 값은 들어가지 않습니다.</p>
 
 <h3 id="screen-export-engine">게임 엔진 파일</h3>
 <p>만든 시트를 Unity·Godot 같은 게임 엔진에 바로 넣고 싶을 때 봅니다. 형식 묶음의 <strong>게임 엔진</strong>에서 엔진을 고르면, 그 엔진이 읽는 파일을 이미지와 함께 씁니다.</p>
@@ -4687,6 +4687,7 @@
 <h2>3D 모델 가져오기</h2>
 <p>GLB·glTF·OBJ·FBX 3D 모델을 정한 크기·각도·빛으로 그려 픽셀 그림 <a class="term" href="#screen-timeline">프레임</a>으로 가져옵니다. 8방향 스프라이트, 아이소메트릭 소품, 걷기 애니메이션 같은 게임 스프라이트를 만들 때 씁니다.</p>
 <p>모델을 열면 <strong><a class="term" href="#model-import">3D 모델 가져오기</a></strong> 창이 뜨고, <strong>가져오기</strong>를 누르면 프레임마다 한 장인 새 탭이 열립니다. 가져온 프레임은 보통 그림이라 그대로 고칠 수 있습니다.</p>
+<p>3D 모델 파일이 없어도 <a href="#model-pixel3d">픽셀로 3D 만들기</a>에서 정면과 옆면을 픽셀로 그려 3D 덩어리를 만들고, 같은 가져오기 창으로 스프라이트를 뽑을 수 있습니다.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>쪽</th><th>이럴 때 읽기</th></tr></thead>
 <tbody>
@@ -4696,6 +4697,12 @@
 <tr><td><a href="#model-pixel">픽셀 다듬기·외곽선</a></td><td>반투명·색 수·외곽선을 픽셀 그림답게 다듬을 때</td></tr>
 <tr><td><a href="#model-frames">프레임: 한 장·돌려 보기·애니메이션</a></td><td>한 장, 여러 방향, 애니메이션 중 무엇으로 뽑을지 정할 때</td></tr>
 <tr><td><a href="#model-animation">다른 파일의 애니메이션 붙이기</a></td><td><a class="term" href="#model-animation">믹사모</a> 등에서 받은 애니메이션을 캐릭터에 붙일 때</td></tr>
+<tr><td><a href="#model-pixel3d">픽셀로 3D 만들기</a></td><td>픽셀로 정면·옆면을 그려 3D 덩어리를 만들고 싶을 때</td></tr>
+<tr><td><a href="#model-pixel3d-faces">정면과 드러나는 면</a></td><td>옆면·윗면 <a class="term" href="#screen-canvas">캔버스</a>가 어떻게 나뉘고 무엇을 그리는지 알고 싶을 때</td></tr>
+<tr><td><a href="#model-pixel3d-rules">두께 규칙과 생략한 면</a></td><td>그린 면이 두께를 어떻게 깎는지, 그리지 않은 곳이 어떤 모양이 되는지 알고 싶을 때</td></tr>
+<tr><td><a href="#model-pixel3d-share">뒤·아래와 맞은편 면</a></td><td>뒷면·아랫면을 그리거나 맞은편 두 면이 두께를 나누는 몫을 정할 때</td></tr>
+<tr><td><a href="#model-pixel3d-lines">곧은 선</a></td><td>비스듬한 모서리를 칸 계단 대신 곧은 비탈로 만들 때</td></tr>
+<tr><td><a href="#model-pixel3d-preview">미리보기와 3D로 그리기</a></td><td>만든 덩어리를 돌려 보고 3D 모델 가져오기로 넘길 때</td></tr>
 </tbody>
 </table></div>
 
@@ -4768,8 +4775,8 @@
 <li>⑪ 축 표시의 동그라미를 누르면 그 축 쪽에서 봅니다. 속 빈 동그라미는 반대쪽입니다.</li>
 <li>⑫ 고리를 끌면 모델이 돕니다. X 고리는 세로 각도, Y 고리는 가로 각도입니다.</li>
 <li>⑬ 바깥 Z 고리를 끌면 그림을 기울입니다.</li>
-<li>⑭ 해를 끌어 빛이 오는 방향을 정합니다. 노란 원 가운데일수록 정면에서 빛이 옵니다. 속 빈 해는 뒤에서 오는 빛입니다.</li>
-<li>⑮ 막대를 내리면 빛이 앞(0°)에서 뒤(180°)로 옮겨 갑니다. 설정의 <strong>빛 앞뒤</strong>와 같은 값입니다.</li>
+<li>⑭ 해를 끌어 빛이 오는 쪽을 정합니다. 빛은 화면을 뚫고 나가는 원기둥(반지름 = 노란 원) 위에 있어, 해를 원 테두리에 두면 ⑮ 막대가 위 끝일 때 정면과 45°, 가운데일 때 옆(90°)에서 빛이 옵니다. 정면이나 정뒤에서 오는 빛은 해를 원 가운데에 둡니다. 속 빈 해는 뒤에서 오는 빛입니다.</li>
+<li>⑮ 막대는 빛이 원기둥 위 앞뒤 어디에 있는지입니다. 위 끝은 원기둥 앞 끝, 가운데는 옆, 아래 끝은 뒤 끝입니다. 움직여도 노란 원 크기와 해 자리는 그대로이고 빛만 앞뒤로 갑니다. 설정의 <strong>빛 앞뒤</strong>와 같은 빛입니다.</li>
 </ul>
 <h4>프리셋</h4>
 <figure class="shot"><img src="assets/guide/model-import-2.png" alt="프리셋 목록을 펼친 모습. 기본 제공 여덟 개와 저장한 My RPG 8-dir 40px, 저장·지우기 단추에 16~18번 표시" width="503" height="326" loading="lazy"><figcaption>⑯ 프리셋 목록(기본 제공 여덟 개 뒤에 저장한 것) · ⑰ 저장… · ⑱ 지우기</figcaption></figure>
@@ -4806,7 +4813,7 @@
 <tr><td>③ <strong>보기 방식</strong></td><td><strong>정사영</strong>은 멀어도 크기가 같아 게임 스프라이트에 흔하고, <strong>원근</strong>은 가까운 곳이 커 보입니다. <strong>시야각</strong>(5~120°)은 원근에만 씁니다.</td></tr>
 <tr><td>④ <strong>확대</strong></td><td>100%면 모델이 짧은 변에 꼭 맞습니다(10~1000%). <strong>맞춤</strong>은 100%로 되돌립니다.</td></tr>
 <tr><td>⑤ <strong>빛 방향</strong></td><td>빛이 오는 쪽(가로·세로, 카메라 기준)입니다. <a class="term" href="#model-frames">돌려 보기</a>에서도 <a class="term" href="#screen-timeline">프레임</a>마다 같은 쪽이 밝습니다.</td></tr>
-<tr><td>⑥ <strong>빛 앞뒤</strong></td><td>빛을 앞(0°)에서 옆(90°), 뒤(180°)로 옮깁니다. 원본 칸 왼쪽의 앞/뒤 막대와 같은 값입니다.</td></tr>
+<tr><td>⑥ <strong>빛 앞뒤</strong></td><td>빛을 앞에서 옆, 뒤로 옮깁니다. 원본 칸 왼쪽의 앞/뒤 막대와 같은 빛이고, 옆 숫자는 막대 자리가 아니라 빛이 정면에서 실제로 돌아간 각도(0° = 정면, 90° = 옆, 180° = 정뒤)입니다.</td></tr>
 <tr><td>⑦ <strong>밝기</strong></td><td><strong>주변광</strong>(0~100%)은 빛을 받지 않는 면의 밝기, <strong>빛 세기</strong>(0~200%)는 빛을 받는 면에 더하는 밝기입니다.</td></tr>
 <tr><td>⑧ <strong>명암 단계</strong></td><td>0이면 부드럽게, 2~16이면 그 수의 밝기 띠로 끊어 셀 셰이딩처럼 칠합니다.</td></tr>
 <tr><td>⑨ <strong>가장자리 다듬기</strong></td><td><strong>끔(또렷하게)</strong>는 가장자리가 또렷한 계단이고, 2×2·4×4·8×8은 부드럽습니다. <strong>텍스처</strong>를 끄면 재질 바탕 색만 씁니다.</td></tr>
@@ -4916,6 +4923,159 @@
 <li>애니메이션 목록에서 하나를 고르고 프리셋(옆모습·캐릭터 애니메이션 등)으로 맞춘 뒤 가져옵니다.</li>
 </ol>
 <p>"글자(ASCII) FBX는 읽지 못합니다"가 뜨면 믹사모에서 Format을 <strong>FBX Binary</strong>로 다시 받습니다. 믹사모가 아닌 캐릭터에 믹사모 애니메이션을 붙이면 뼈 이름이 맞지 않아 붙지 않습니다.</p>
+
+<h3 id="model-pixel3d">픽셀로 3D 만들기</h3>
+<p>정면 그림을 그리면 그 칸을 깊이만큼 쌓아 3D 덩어리를 만들고, 뒤·옆·위·아래에서 <a class="term" href="#model-pixel3d-faces">드러나는 면</a>을 그려 두께와 색을 정하는 창입니다. 다 만들면 <a class="term" href="#model-import">3D 모델 가져오기</a> 창으로 넘겨 8방향 스프라이트나 <a class="term" href="#model-frames">돌려 보기</a> <a class="term" href="#screen-timeline">프레임</a>으로 뽑습니다. 3D 프로그램 없이 작은 소품·캐릭터를 여러 각도로 그리고 싶을 때 씁니다.</p>
+<h4>여는 방법과 저장</h4>
+<ul>
+<li><strong>3D &gt; 픽셀로 3D 만들기…</strong>로 엽니다. 처음 열면 지금 프레임의 보이는 그림(빈 둘레는 잘라 냄, 128×128까지)이 정면이 되고, 문서가 없으면 빈 16×16 정면으로 엽니다. 깊이 처음 값은 정면 너비입니다.</li>
+<li>그린 것은 문서마다 앱을 끌 때까지 기억해, 다시 열면 이어서 그립니다. 오래 두려면 창 아래 <strong>저장…</strong>로 <code>.chickxel-3d</code> 파일에 저장하고 <strong>열기…</strong>로 다시 엽니다.</li>
+</ul>
+<h4>창의 각 부분</h4>
+<figure class="shot"><img src="assets/guide/model-pixel3d.png" alt="픽셀로 3D 만들기 창에서 돌 문 정면 캔버스를 연 모습. 캔버스 목록, 크기, 생략한 면, 색 패널, 도구 막대, 캔버스 위 줄, 캔버스, 곧은 선, 3D 미리보기, 픽셀 다듬기·외곽선, 도구 설정, 아래 단추들, 3D로 그리기 단추에 1~13번 표시" width="1500" height="912" loading="lazy"><figcaption>돌 문 예시의 정면 캔버스: ① 캔버스 목록 · ② 크기 · ③ 생략한 면 · ④ 색 패널 · ⑤ 도구 막대 · ⑥ 캔버스 이름과 위 줄 · ⑦ 캔버스 · ⑧ 곧은 선 · ⑨ 3D 미리보기 · ⑩ 픽셀 다듬기·외곽선 · ⑪ 도구 설정 · ⑫ 열기…·저장…·초기화·문서 그림을 정면으로 · ⑬ 3D로 그리기…</figcaption></figure>
+<ul class="marks">
+<li>① <strong><a class="term" href="#screen-canvas">캔버스</a></strong>: 정면과 드러나는 면 캔버스 목록입니다(정면 · 뒤 · 왼쪽 · 오른쪽 · 위 · 아래 차례). 오른쪽 글자는 그린 면이면 <strong>그림</strong>, 아직 그리지 않은 면이면 <strong>자동</strong>이고, 맞은편 면과 나눠 맡는 곳이 있으면 <a class="term" href="#model-pixel3d-share">몫 태그</a>가 붙습니다. 줄에 마우스를 올리면 그 면이 지나는 줄 번호가 보입니다.</li>
+<li>② <strong>정면</strong> 가로×세로(1~128)를 바꾸면 정면을 아래 가운데 기준으로 늘리거나 줄이고 옆면·윗면도 같이 옮깁니다. <strong>깊이</strong>(1~128)는 정면에서 뒤로 쌓는 칸 수입니다.</li>
+<li>③ <strong><a class="term" href="#model-pixel3d-rules">생략한 면</a></strong>: 옆면도 윗면도 그리지 않은 곳의 두께 모양과 <strong>최대 두께</strong>입니다(<a href="#model-pixel3d-rules">두께 규칙과 생략한 면</a>).</li>
+<li>④ 메인 창과 같은 색 패널(<a class="term" href="#screen-palette">기본색</a>·<a class="term" href="#screen-palette">보조색</a>, <a class="term" href="#screen-palette">팔레트</a>, 색 편집기, <a class="term" href="#screen-color-picker">최근 색</a>)입니다. 창을 닫으면 고른 색과 고친 팔레트가 메인 창으로 돌아갑니다.</li>
+<li>⑤ 메인 창과 같은 <a class="term" href="#screen-toolbar">도구 막대</a>(작은 아이콘)입니다. 묶음 칸은 길게 누르거나 우클릭해 펼칩니다. 글씨·<a class="term" href="#tools-pivot">피벗</a>·<a class="term" href="#tools-nine-slice">9-slice</a> 도구는 없습니다.</li>
+<li>⑥ 고른 캔버스 이름과 <a class="term" href="#screen-common-controls">정보박스</a>(그 캔버스 설명·크기 <a class="term" href="#shortcuts-customize">단축키</a>), 그 아래 실행 취소(Ctrl+Z) · 다시 실행(Ctrl+Y) · <strong>자동 모양 넣기</strong> · <strong>비우기</strong> · <strong>색만 칠하기</strong>입니다. 비우기는 그 캔버스를 비웁니다(옆면·윗면은 다시 자동).</li>
+<li>⑦ 메인 창과 같은 캔버스입니다. 확대·옮기기·Alt <a class="term" href="#tools-picker">스포이드</a>가 그대로이고, 칠해도 모양이 그대로인 곳은 파란 테두리로 보입니다(<a href="#model-pixel3d-faces">정면과 드러나는 면</a>).</li>
+<li>⑧ <strong>곧은 선</strong>: 이 캔버스에 선 도형으로 그은 선 목록입니다(<a href="#model-pixel3d-lines">곧은 선</a>).</li>
+<li>⑨ <strong>3D 미리보기</strong>: 만든 덩어리를 돌려 봅니다(<a href="#model-pixel3d-preview">미리보기와 3D로 그리기</a>).</li>
+<li>⑩ 3D 모델 가져오기와 같은 <strong>픽셀 다듬기</strong>·<strong>외곽선</strong> 묶음입니다. 제목 줄을 눌러 접고 펼칩니다.</li>
+<li>⑪ 메인 창과 같은 <a class="term" href="#screen-tool-settings">도구 설정</a>(브러시·옵션·대칭 등)입니다.</li>
+<li>⑫ <strong>열기…</strong>·<strong>저장…</strong>는 <code>.chickxel-3d</code> 파일을 열고 저장합니다. 빨간 <strong>초기화</strong>은 물은 뒤 정면·옆면·윗면 그림을 모두 지우고 생략한 면 설정(모양·최대 두께)을 처음 값으로 되돌립니다. 크기·깊이는 그대로이고 실행 취소로 되돌릴 수 있습니다. <strong>문서 그림을 정면으로</strong>(문서를 연 때만)는 정면을 지금 프레임 그림으로 바꾸고, 옆면·윗면 그림은 가장 많이 겹치는 면으로 옮깁니다.</li>
+<li>⑬ <strong>3D로 그리기…</strong>는 3D 모델 가져오기 창으로 넘깁니다(<a href="#model-pixel3d-preview">미리보기와 3D로 그리기</a>).</li>
+</ul>
+<h4>알아 두기</h4>
+<ul>
+<li>창 크기를 바꿀 수 있고(최대화 포함), 캔버스 칸이 남는 폭을 채웁니다.</li>
+<li>Ctrl+Alt+C는 <a class="term" href="#tools-canvas-size">캔버스 크기 모드</a>입니다. 정면·뒤는 정면 크기를, 옆면은 가로 = 깊이·세로 = 정면 높이를, 윗면·아랫면은 가로 = 정면 너비·세로 = 깊이를 바꿉니다. Enter로 적용하고 Esc로 취소하며, 128칸을 넘으면 알리고 되돌립니다. 옆면·윗면에서 바꿔도 정면 쪽에서 잰 깊이는 그대로입니다.</li>
+<li>창 안에서 Ctrl+Y·Ctrl+Shift+Z는 다시 실행, B는 <a class="term" href="#tools-pencil">연필</a>, E는 <a class="term" href="#tools-eraser">지우개</a>, G는 채우기, I는 스포이드입니다.</li>
+<li><strong>닫기</strong>로 닫아도 그린 것은 남습니다.</li>
+</ul>
+
+<h3 id="model-pixel3d-faces">정면과 드러나는 면</h3>
+<p>정면을 그리면 뒤·왼쪽·오른쪽·위·아래에서 보이는 모습마다 드러나는 면 <a class="term" href="#screen-canvas">캔버스</a>가 목록에 생깁니다. 그 캔버스에 그 쪽에서 본 모양을 그려 두께와 색을 정합니다.</p>
+<h4>면 나누기</h4>
+<figure class="shot"><img src="assets/guide/model-pixel3d-faces.png" alt="돌 문의 왼쪽 · 안쪽 1 캔버스를 연 모습. 목록의 그 줄, 정면에서 이 면, 어둡게 가린 위 네 줄, 자동 모양이 칠해진 다리 줄에 1~4번 표시" width="1034" height="880" loading="lazy"><figcaption>돌 문의 왼쪽 · 안쪽 1(오른쪽 다리의 안쪽 옆면): ① 목록의 그 캔버스 · ② 정면에서 이 면(파랑 = 이 면, 노랑 = 같은 쪽 다른 겹) · ③ 지나지 않는 줄(어둡게) · ④ 칠해 둔 자동 모양(파란 테두리)</figcaption></figure>
+<ul class="marks">
+<li>① 옆면은 가로줄마다 덩어리를 왼쪽(오른쪽)에서 센 차례로 나누고, 같은 차례끼리 한 캔버스입니다. 그 쪽에서 한꺼번에 보이는 것은 떨어져 있어도(계단처럼 이어진 원 테두리 등) <strong>왼쪽</strong> 하나에 그리고, 다른 덩어리 뒤에 숨은 면만 <strong>왼쪽 · 안쪽 1</strong>… 캔버스로 따로 생깁니다. n 모양 아치는 왼쪽이 둘(바깥, 안쪽 1 = 오른쪽 다리의 안쪽), 오른쪽이 둘, 위가 하나입니다. 윗면은 세로줄마다 위에서, 아랫면은 아래에서 센 차례로 나눕니다.</li>
+<li>② <strong>정면에서 이 면</strong>는 정면 그림 위에 고른 면이 드러나는 칸을 파랑으로, 같은 쪽의 다른 겹을 노랑으로 보입니다. 정면을 고르면 숨습니다.</li>
+<li>③ 면 캔버스에는 <a class="term" href="#screen-timeline">잠긴 레이어</a>가 함께 열립니다. 위 <strong>지나지 않는 줄</strong>는 이 면이 지나지 않는 줄을 어둡게 가리고, 거기 그린 것은 쓰지 않습니다.</li>
+<li>④ 아직 고치지 않은(자동) 면을 열면 그리지 않을 때 만들어질 모양이 그리는 <a class="term" href="#screen-timeline">레이어</a>에 그대로 칠해져 있습니다. <a class="term" href="#tools-eraser">지우개</a>로 깎고 <a class="term" href="#tools-pencil">연필</a>로 더하면 되고, 한 칸이라도 고치면 그 그림 전체가 그 면의 그림(목록의 <strong>그림</strong>)이 됩니다. 그대로 두면 계속 자동이라 정면이나 다른 면이 바뀌면 따라 바뀝니다.</li>
+</ul>
+<p>그린 면은 아래 잠긴 레이어 <strong>자동 모양</strong>에 자동 모양이 흐리게 보입니다. <strong>자동 모양 넣기</strong>는 그 흐린 모양을 빈 칸에 그려 넣습니다(고쳐 그릴 출발점). 자동 면에서는 이미 칠해져 있으므로 꺼집니다.</p>
+<h4>윗면과 캔버스 방향</h4>
+<figure class="shot"><img src="assets/guide/model-pixel3d-faces-2.png" alt="돌 문의 위 캔버스를 연 모습. 목록의 위 줄과, 이끼 아래 돌이 보이는 맨 위 한 줄에 5·6번 표시" width="1034" height="880" loading="lazy"><figcaption>같은 돌 문의 위: ⑤ 목록의 위(자동) · ⑥ 옆면이 깎은 맨 뒤 줄(이끼 줄은 맨 뒤 한 칸을 비워 그 아래 돌이 보임)</figcaption></figure>
+<ul class="marks">
+<li>⑤ 윗면 캔버스는 정면 너비 × 깊이이고 아래 끝이 정면입니다(정면 그림 위에 붙여 놓은 모양).</li>
+<li>⑥ 옆면으로 깎은 두께는 윗면 캔버스의 자동 모양에 바로 보입니다. 여기서는 왼쪽·오른쪽 면이 이끼 줄의 맨 뒤 한 칸을 비워, 맨 뒤 줄에서는 그 아래 돌이 보입니다. 색은 면마다 따로입니다.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>캔버스</th><th>가로</th><th>세로</th><th>정면 쪽</th></tr></thead>
+<tbody>
+<tr><td>정면</td><td>정면 너비</td><td>정면 높이</td><td>—</td></tr>
+<tr><td>뒤</td><td>정면 너비</td><td>정면 높이</td><td>뒤에서 본 모습(좌우 뒤집힘)</td></tr>
+<tr><td>왼쪽</td><td>깊이</td><td>정면 높이</td><td>오른쪽 끝</td></tr>
+<tr><td>오른쪽</td><td>깊이</td><td>정면 높이</td><td>왼쪽 끝</td></tr>
+<tr><td>위</td><td>정면 너비</td><td>깊이</td><td>아래 끝</td></tr>
+<tr><td>아래</td><td>정면 너비</td><td>깊이</td><td>위 끝</td></tr>
+</tbody>
+</table></div>
+<h4>파란 테두리와 색만 칠하기</h4>
+<ul>
+<li>캔버스의 파란 테두리는 칠해도 모양이 그대로인 곳입니다. 정면은 칠한 칸, 옆면·윗면은 지금 덩어리를 그 쪽에서 본 칸입니다.</li>
+<li>위 줄의 <strong>색만 칠하기</strong>를 켜면 그 테두리 안만 칠해져, 두께는 그대로 두고 색만 바꿀 수 있습니다(그 영역을 선택으로 둠). 지우개는 켜져 있어도 깎습니다.</li>
+</ul>
+<h4>높이가 다른 면</h4>
+<figure class="shot"><img src="assets/guide/model-pixel3d-faces-3.png" alt="돌 문의 아래 캔버스. 양쪽 다리 아래는 주황, 가운데 들보 아래는 초록 테두리이고 정면에서 이 면의 칸도 같은 색. 7·8번 표시" width="1034" height="880" loading="lazy"><figcaption>돌 문의 아래: ⑦ 다리 아래(주황)와 들보 아래(초록)가 다른 색 테두리 · ⑧ 정면에서 이 면의 칸도 같은 색</figcaption></figure>
+<ul class="marks">
+<li>⑦ 한 캔버스 안에 드러나는 자리가 다른 면이 섞이면(아랫면의 다리 아래와 들보 아래, 옆면에서 앞으로 튀어나온 부분 등) 드러나는 끝 칸 높이가 같은 줄끼리 한 묶음으로 나눠, 묶음마다 다른 색 테두리(주황·초록·분홍·보라·청록·빨강·연두 차례)를 덩어리 모양 안쪽으로 조금 들여 그립니다. 떨어진 줄이라도 높이가 같으면 같은 색이고, 한 칸 넘게 다른 높이만 다른 묶음입니다. 한 칸씩 계단지는 둥근 둘레는 한 묶음이고, 묶음이 하나면 표시가 없습니다.</li>
+<li>⑧ <strong>정면에서 이 면</strong>의 칸 표시도 같은 색입니다.</li>
+</ul>
+<p>정면·뒷면 캔버스는 칸마다 그 자리 덩어리의 앞뒤 두 끝 깊이를 보고, 두 깊이가 같은 칸끼리 한 층으로 묶어 같은 색 테두리를 그립니다(뒷면에만 칠해 정면까지 오지 않는 곳 등). 떨어진 칸이라도 두께가 같으면 같은 색이고, 한 칸 넘게 다른 두께만 다른 층입니다.</p>
+
+<h3 id="model-pixel3d-rules">두께 규칙과 생략한 면</h3>
+<p>그린 면이 덩어리를 어떻게 깎는지와, 아무 면도 그리지 않은 곳의 두께를 정하는 생략한 면 설정입니다.</p>
+<h4>규칙</h4>
+<ul>
+<li>그린 옆면·윗면·아랫면의 칠한 칸만 두께로 남고, 여러 면을 그렸으면 모두 겹치는 곳만 남습니다. 칠한 색이 그 면의 색이고, 정면과 그리지 않은 쪽은 정면 색입니다.</li>
+<li>그리지 않은 <a class="term" href="#screen-canvas">캔버스</a>나 그리지 않은 줄은 같은 줄을 그린 다른 옆면(윗면·아랫면은 같은 세로줄의 다른 면)을 따릅니다. 아치는 바깥 옆면 하나만 그려도 나머지 다리가 같은 두께·색이 됩니다.</li>
+<li>아무 면도 그리지 않은 곳은 <strong>생략한 면</strong> 설정을 따릅니다(아래).</li>
+</ul>
+<h4>생략한 면 모양</h4>
+<figure class="shot"><img src="assets/guide/model-pixel3d-rules-compare.png" alt="같은 빨간 원 정면을 곧게, 둥글게, 곧게와 최대 두께 4로 만든 세 덩어리. 왼쪽은 원기둥, 가운데는 공, 오른쪽은 얇은 동전" width="884" height="300" loading="lazy"><figcaption>왼쪽: 곧게 · 가운데: 둥글게 · 오른쪽: 곧게 + 최대 두께 4 — 16×16 원 정면, 깊이 16, 가로 50°·세로 20°, 4배</figcaption></figure>
+<p>같은 원이 곧게는 깊이 전체의 원기둥, 둥글게는 공이 되고, 최대 두께를 두면 깊이 가운데의 얇은 동전이 됩니다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>설정</th><th>모양</th></tr></thead>
+<tbody>
+<tr><td>곧게</td><td>정면을 깊이 전체로 곧게 밉니다(상자). 처음 값입니다.</td></tr>
+<tr><td>둥글게</td><td>가로줄마다 그 폭을 지름으로 둥글게 돌립니다(원은 공, 네모는 원기둥).</td></tr>
+<tr><td>자동(둥근 것은 둥글게)</td><td>정면 덩어리가 원·타원에 가까우면(상자에 꼭 맞는 타원과 85% 이상 겹치면) 둥글게, 아니면 곧게 만듭니다.</td></tr>
+<tr><td>최대 두께</td><td>그 두께(칸)까지만 깊이 가운데에 쌓습니다. 둥글게는 가장 넓은 줄이 그 두께가 됩니다. ∞(0)이면 깊이 전체입니다. 그린 면에는 상관없고, <code>.chickxel-3d</code> 파일에 저장됩니다.</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="model-pixel3d-share">뒤·아래와 맞은편 면</h3>
+<p>뒷면과 아랫면도 그릴 수 있고, 맞은편 두 면(정면·뒤, 왼쪽·오른쪽, 위·아래)을 둘 다 그리면 그 사이 두께를 나눠 맡습니다.</p>
+<h4>뒤·아래 캔버스</h4>
+<ul>
+<li><strong>뒤</strong>는 정면과 같은 크기를 뒤에서 본 모습(좌우 뒤집힘) 하나로, 모든 줄을 지납니다. 정면과 깊이를 나눠 맡아 뒤쪽은 뒷면 그림 모양을 따릅니다. 비운 칸은 뒤쪽이 깎이고, 정면에 없는 칸에 칠하면 뒤쪽에만 덩어리가 생기며, 칠한 색이 뒷면 색입니다. 덩어리 자리는 정면과 뒷면을 합친 모양이라 옆면·윗면·아랫면도 그 모양으로 나뉩니다.</li>
+<li><strong>아래</strong>는 정면 너비 × 깊이이고 위 끝이 정면입니다. 세로줄마다 아래에서 센 차례로 나눕니다(윗면과 같은 규칙).</li>
+</ul>
+<h4>몫 태그</h4>
+<p>맞은편 두 면을 둘 다 그린 곳은 사이를 나눕니다. 왼쪽·오른쪽은 가로 덩어리 폭, 위·아래는 세로 덩어리 높이, 정면·뒤는 깊이를 나누고(정면은 늘 그린 것으로 쳐서 뒤를 그리면 나눔), 한쪽 끝에서 그 면의 몫만큼은 그 면 모양만 따릅니다. 기본은 반씩이고, 홀수면 앞쪽(왼쪽·위·정면)이 하나 더 맡습니다.</p>
+<figure class="shot"><img src="assets/guide/model-pixel3d-share.png" alt="뒷면까지 그린 돌 문의 캔버스 목록과 왼쪽 몫 태그를 눌러 연 작은 창. 채운 왼쪽 태그, 테두리만 있는 오른쪽 태그, 정면·뒤 태그, 맡는 칸 숫자, 자동 단추에 1~5번 표시" width="500" height="372" loading="lazy"><figcaption>뒷면까지 그린 돌 문에서 왼쪽 태그를 누른 모습: ① 정한 몫(채운 태그, 9칸) · ② 자동 몫(테두리만, 맞은편 나머지 5칸) · ③ 정면·뒤 몫(다른 색 묶음) · ④ 맡는 칸 · ⑤ 자동</figcaption></figure>
+<ul class="marks">
+<li>① 나누는 곳이 있으면 목록 줄에 몫 태그 'N칸'이 붙습니다(정면 줄에도). 정한 값은 채운 <a class="term" href="#screen-tags">태그</a>입니다.</li>
+<li>② 자동이면 테두리만 있습니다. 한쪽만 정하면 맞은편이 나머지를 맡습니다.</li>
+<li>③ 서로 나눠 맡는 면끼리 같은 색이고, 이어진 쌍은 한 묶음이며, 묶음마다 다른 색(파랑·주황·초록·보라·청록·분홍·황토·빨강 차례)입니다.</li>
+<li>④ 태그를 누르면 작은 창이 뜹니다. <strong>맡는 칸</strong>(옆면 0~정면 너비, 위·아래 0~높이, 정면·뒤 0~깊이)를 바꾸면 바로 적용되고 실행 취소로 되돌릴 수 있습니다.</li>
+<li>⑤ <strong>자동</strong>는 정한 값을 지웁니다.</li>
+</ul>
+<p>둘 다 정해 사이가 남으면 그 칸은 두 면이 겹치는 곳만 남습니다. 몫은 파일에 저장됩니다.</p>
+<h4>정면·뒷면 안쪽 면</h4>
+<p>옆·위·아래 <a class="term" href="#screen-canvas">캔버스</a>로 깊이 가운데를 파내 칸 줄이 앞뒤로 갈라지면, 미리보기를 만든 뒤 목록 맨 아래에 <strong>정면 · 안쪽 N</strong>(뒤쪽 토막의 앞면)과 <strong>뒤 · 안쪽 N</strong>(앞쪽 토막의 뒷면, 좌우 뒤집힘) 캔버스가 생깁니다.</p>
+<p>안쪽 면은 모양을 바꾸지 않고 색만 칠합니다. 드러나는 칸 밖은 가려 쓰지 않고, 칠하지 않은 칸은 정면 색입니다. 파낸 모양이 바뀌면 드러나는 칸이 따라 바뀌고 칠한 색은 그 자리에 남습니다. 파일과 실행 취소에 들어가고, 캔버스 크기 바꾸기(Ctrl+Alt+C)와 곧은 선은 없습니다.</p>
+
+<h3 id="model-pixel3d-lines">곧은 선</h3>
+<p>선으로 그은 모서리를 3D에서 칸 계단 대신 곧은 비탈로 만듭니다. 지붕·쐐기·비스듬한 모서리를 매끈하게 만들 때 씁니다.</p>
+<figure class="shot"><img src="assets/guide/model-pixel3d-lines.png" alt="쐐기 모양 나무 상자의 왼쪽 캔버스. 비스듬한 곧은 선이 그어진 캔버스, 직선 1이 든 곧은 선 목록, 매끈한 비탈이 보이는 3D 미리보기에 1~3번 표시" width="957" height="826" loading="lazy"><figcaption>쐐기 예시의 왼쪽: ① 캔버스 위 곧은 선(가는 강조색) · ② 곧은 선 목록 · ③ 미리보기의 곧은 비탈</figcaption></figure>
+<ul class="marks">
+<li>① 고른 <a class="term" href="#screen-canvas">캔버스</a>에서 <a class="term" href="#tools-shape">도형 도구</a>의 선이나, <a class="term" href="#tools-pencil">연필</a>·<a class="term" href="#tools-gradient-pencil">그라데이션 연필</a>의 Shift+클릭 직선을 칠하는 색으로 그으면 그 선이 곧은 선이 되어 캔버스에 가는 강조색 선으로 보입니다. 원·곡선·사각형 같은 다른 도형과 <a class="term" href="#tools-curve-pen">곡선 펜</a>은 그냥 픽셀입니다.</li>
+<li>② 그은 선은 <strong>곧은 선</strong> 목록에 '직선 N'으로 쌓이고, 목록에서 고른 선은 캔버스에 굵은 노랑으로 보입니다. 줄을 누르면 도구가 곡선 펜으로 바뀌며 양 끝 점이 다시 열리고, 끝점을 옮겨 확정하면(Enter·도구 바꾸기) 예전 칸을 지우고 고친 양 끝을 잇는 곧은 선을 그때 색·두께로 다시 칠합니다(실행 취소 한 단계, Esc는 그대로). 휴지통 단추는 선만 빼고 그림은 그대로 두고, <strong>비우기</strong>는 선도 지웁니다.</li>
+<li>③ 3D에서는 선이 칠한 칸 계단 대신 양 끝 칸 사각형을 잇는 육각형(끝 사각형이 선을 따라 미끄러진 자리)이 면 모양이 됩니다. 비스듬한 선은 곧은 비탈 판이 되고, 덩어리 둘레를 따라 그은 선은 그 둘레가 곧은 비탈이 되며, 그림 안을 지나는 선은 그대로입니다.</li>
+</ul>
+<h4>곧은 선이 있을 때와 없을 때</h4>
+<figure class="shot"><img src="assets/guide/model-pixel3d-lines-compare.png" alt="같은 칸을 칠한 쐐기 두 개. 왼쪽은 비탈이 칸 계단, 오른쪽은 곧은 선으로 매끈한 비탈" width="464" height="236" loading="lazy"><figcaption>왼쪽: 선 없이 같은 칸을 칠함 · 오른쪽: 곧은 선 — 12×10 정면, 깊이 14, 가로 55°·세로 35°, 4배</figcaption></figure>
+<p>칠한 칸이 같아도 곧은 선이 없으면 비탈이 칸 계단이고, 곧은 선이면 매끈한 비탈입니다.</p>
+<h4>알아 두기</h4>
+<ul>
+<li>칸을 지운 곳은 육각형도 캔버스의 선도 끊깁니다. 한 번 지운 칸은 획을 확정할 때 그 선에서 영영 빠져, 다시 칠해도 이어지지 않습니다. 칸이 다 지워진 선은 목록에서도 없어집니다.</li>
+<li>곧은 선이 없으면 예전과 같은 칸 덩어리입니다.</li>
+<li>면을 옮기거나 깊이·정면 크기를 바꾸면 선도 같이 옮겨지고, <code>.chickxel-3d</code> 파일에 저장됩니다.</li>
+</ul>
+
+<h3 id="model-pixel3d-preview">미리보기와 3D로 그리기</h3>
+<p>만든 덩어리를 돌려 보며 확인하고, <strong>3D로 그리기…</strong>로 <a class="term" href="#model-import">3D 모델 가져오기</a> 창에 넘겨 <a class="term" href="#screen-timeline">프레임</a>을 뽑습니다.</p>
+<figure class="shot"><img src="assets/guide/model-pixel3d-preview.png" alt="정면 캔버스의 오른쪽 다리 칸 하나를 가리킨 모습. 그 칸, 노란 상자가 보이는 3D 미리보기, 보기 단추, 돌리기 단추, 칸·면 수, 픽셀 다듬기, 외곽선에 1~7번 표시" width="957" height="745" loading="lazy"><figcaption>정면 캔버스의 오른쪽 다리를 가리킨 모습: ① 가리킨 칸 · ② 3D 미리보기(노란 상자 = 그 칸) · ③ 정면·비스듬히·옆·위 · ④ 돌리기 · ⑤ 칸·면 수 · ⑥ 픽셀 다듬기 · ⑦ 외곽선</figcaption></figure>
+<ul class="marks">
+<li>① <a class="term" href="#screen-canvas">캔버스</a>에 마우스를 올리면 미리보기에 그 칸이 가리키는 3D 칸이 노란 테두리 상자로 보입니다. 정면은 그 자리에서 가장 앞 칸, 옆면·윗면은 그 줄·깊이에서 그 쪽에서 처음 닿는 칸이고, 빈 곳이면 면이 있을 자리입니다. 돌려도 따라갑니다.</li>
+<li>② 손잡이는 3D 모델 가져오기와 같습니다(<a href="#model-import">원본 칸의 손잡이</a>). 끌어 돌리고, X·Y 고리와 바깥 Z 고리로 한 축만 돌리고, 축 끝을 누르면 그 면에서 보고, 해 손잡이와 왼쪽 앞/뒤 막대로 빛을 옮기고, 휠로 확대합니다.</li>
+<li>③ 단추로 정면·비스듬히·옆·위에서 봅니다. 단추 줄 끝 <a class="term" href="#screen-common-controls">정보박스</a>에 다루는 법이 있습니다.</li>
+<li>④ 누르면 계속 돌고, 다시 누르면 멈춥니다.</li>
+<li>⑤ 쌓인 칸 수와 면 캔버스 수입니다.</li>
+<li>⑥ 3D 모델 가져오기와 같은 가장자리 다듬기·색 수·반투명 없애기입니다(<a href="#model-pixel">픽셀 다듬기·외곽선</a>).</li>
+<li>⑦ 같은 윤곽·오브젝트 경계·면 경계·선 모양입니다. ⑥·⑦은 제목 줄로 접고 펼치고, 값은 앱을 끌 때까지 다음 창의 처음 값이 됩니다.</li>
+</ul>
+<h4>3D로 그리기</h4>
+<ul>
+<li><strong>3D로 그리기…</strong>를 누르면 3D 모델 가져오기 창(장면 이름 = 문서 이름-3d)이 뜹니다. 만들기 창의 보는 각도·빛·다듬기·외곽선으로 시작하고, 크기·프레임은 가져오기 창의 지난 값입니다.</li>
+<li>각도·빛·외곽선·<a class="term" href="#model-frames">돌려 보기</a>를 정하고 가져오면 새 탭이 열립니다(<a href="#model-frames">프레임</a>). 가져오기를 취소하면 만들기 창으로 돌아갑니다.</li>
+<li>쌓인 칸이 없으면 <strong>쌓인 칸이 없습니다. 먼저 정면을 그리세요.</strong> 알림이 뜹니다.</li>
+</ul>
 </section>
 
 <section class="doc" id="pixelate">
@@ -5208,8 +5368,8 @@
 </tbody>
 </table></div>
 <ul>
-<li>기본 제공 프리셋의 처음 제한 시간은 300초입니다(빠른 확인 30초).</li>
-<li>프리셋 없이 시작하는 설정은 시도 2000번·120초로 시작합니다. 새 프리셋과 복사본은 그때 왼쪽의 예산을 가져갑니다.</li>
+<li>기본 제공 프리셋의 처음 제한 시간은 무제한(0, ∞)이라 시도 수로만 끝납니다(빠른 확인은 30초). 예전 판에서 남은 120초·300초도 무제한으로 바뀌고, 직접 정한 다른 시간과 사용자 프리셋은 그대로입니다.</li>
+<li>프리셋 없이 시작하는 설정은 시도 2000번·무제한으로 시작합니다. 새 프리셋과 복사본은 그때 왼쪽의 예산을 가져갑니다.</li>
 <li>기본 제공 프리셋은 모두 배경을 지우지 않고 <a class="term" href="#tools-dither">디더링</a>이 없습니다.</li>
 </ul>
 
@@ -5629,13 +5789,14 @@
 <thead><tr><th>설정</th><th>설명</th></tr></thead>
 <tbody>
 <tr><td><strong>시도</strong></td><td>최대 시도 횟수(0~10000, 0 = 제한 없음).</td></tr>
-<tr><td><strong>초</strong></td><td>프리셋 하나에 쓸 최대 시간(0~600초, 0 = 제한 없음). 기본 제공 프리셋은 300초, 프리셋 없는 설정은 120초로 시작합니다.</td></tr>
+<tr><td><strong>초</strong></td><td>프리셋 하나에 쓸 최대 시간(0~600초, 0 = 제한 없음). 기본 제공 프리셋과 프리셋 없는 설정은 무제한으로 시작합니다.</td></tr>
 <tr><td><strong>뽑아서 찾을 <a class="term" href="#screen-timeline">프레임</a></strong></td><td>프레임이 이보다 많으면 일부만 뽑아 빨리 찾습니다(기본 5, 0 = 모두).</td></tr>
 <tr><td><strong>목표 색 수</strong> · <strong>자동</strong> · <strong>강제</strong></td><td>결과 색이 이보다 많으면 점수를 깎습니다. <strong>자동</strong>(기본)면 보지 않고, <strong>강제</strong>면 모자라도 깎습니다.</td></tr>
 <tr><td><strong><a class="term" href="#pixelate-score">원본과 닮음</a></strong> · <strong>칸 대표 색</strong> · <strong>점수용 <a class="term" href="#pixelate-distance">색 거리</a>(주요 색 변화·칸끼리 닮음)</strong></td><td>원본과 닮음을 재는 법(<a href="#pixelate-fidelity">원본과 닮음 재는 법</a>).</td></tr>
 <tr><td><strong><a class="term" href="#pixelate-score">점수 항목</a>별 비중(0 = 제외)</strong></td><td>점수 항목마다의 비중(<a href="#pixelate-score">점수 항목과 비중</a>).</td></tr>
 </tbody>
 </table></div>
+<p>시도·초 칸은 0(제한 없음)이면 ∞로 보입니다. ∞를 입력해도 0이 되고, 우클릭 예시 값 목록의 0도 ∞로 보입니다.</p>
 <h4>단계별 최적화</h4>
 <p>② <strong>최적화</strong>를 켠 단계만 최적화가 값을 바꿔 봅니다. 끈 단계는 적힌 값 그대로 씁니다.</p>
 <div class="table-wrap"><table>
@@ -5855,9 +6016,11 @@
 <h3 id="parts-arrange">배치하기(빈 레이어 선택)</h3>
 <figure class="shot"><img src="assets/guide/parts-arrange.png" alt="빈 레이어 Character를 고른 캔버스: Head를 클릭해 파란 실선으로 고른 상태, Legs 위에 마우스를 올려 점선 테두리와 Legs 34×25 이름표가 보이고, 자식마다 이름표가 붙은 파란 피벗과 큰 주황 부모 피벗이 있는 모습" width="768" height="788" loading="lazy"><figcaption>① 마우스를 올린 자식 레이어(점선 테두리 + 이름표) · ② 클릭해 고른 자식 레이어(파란 실선) · ③ 자식 레이어 피벗(파란 점) · ④ 부모 피벗(주황 표시)</figcaption></figure>
 <p><a class="term" href="#parts-concept">빈 레이어</a>를 고르면 <a class="term" href="#screen-canvas">캔버스</a>에 <a class="term" href="#screen-timeline">프레임</a> 전체가 보이고, <a class="term" href="#parts-concept">자식 레이어</a>를 끌어 자리를 정합니다. 여기서 옮기면 모든 프레임이 함께 옮겨집니다.</p>
+<p>칠하는 도구(<a class="term" href="#tools-pencil">연필</a>·<a class="term" href="#tools-gradient-pencil">그라데이션 연필</a>·<a class="term" href="#tools-shape-pen">모양 펜</a>·<a class="term" href="#tools-curve-pen">곡선 펜</a>·<a class="term" href="#tools-eraser">지우개</a>·채우기·그라데이션·도형·<a class="term" href="#tools-dodge">밝게/어둡게</a>·<a class="term" href="#tools-dither">디더링</a>·<a class="term" href="#tools-replace-brush">색 바꾸기 브러시</a>)를 들면 자식을 옮기지 않고 그 <a class="term" href="#parts-concept">부모 레이어</a>에 그립니다. 다른 도구는 부모에 제 그림이 한 칸도 없는 동안 자식을 끌어 배치합니다.</p>
+<p>첫 획으로 부모에 그림이 생기면 보통 <a class="term" href="#screen-timeline">레이어</a>가 됩니다. 그다음에는 <a class="term" href="#tools-move">이동 도구</a>가 부모와 자식을 함께 옮깁니다.</p>
 <h4>고르고 옮기기</h4>
 <ul>
-<li>① 자식 위에 마우스를 올리면 점선 테두리와 이름·크기가 보입니다. 겹친 곳에서는 고른 <a class="term" href="#screen-timeline">레이어</a>가, 없으면 그 자리에 칠한 위쪽 레이어가 먼저입니다.</li>
+<li>① 자식 위에 마우스를 올리면 점선 테두리와 이름·크기가 보입니다. 겹친 곳에서는 고른 레이어가, 없으면 그 자리에 칠한 위쪽 레이어가 먼저입니다.</li>
 <li>클릭하면 ② 고른 자식이 됩니다. 다시 누르면 겹친 아래 레이어로 차례로 돕니다. 빈 곳을 클릭하거나 <span class="key" data-cmd="편집/선택 해제(캔버스)"><kbd>Esc</kbd></span>를 누르면 풀립니다.</li>
 <li>끌어 놓으면 위치가 바뀝니다. 모든 프레임이 같은 만큼 옮겨지고, 프레임마다 둔 차이는 남습니다.</li>
 <li>방향키로 1px, <kbd>Shift</kbd>+방향키로 8px 옮깁니다.</li>
@@ -5868,7 +6031,7 @@
 <p>부모가 <a class="term" href="#parts-auto-layout">자동 배치</a> 중이면 옮기기 전에 <strong>이 레이어의 부모는 자동 배치 중입니다. 자동 배치를 풀고 옮길까요?</strong>를 묻습니다. 끌기는 확인한 뒤 다시 끌어야 하고, 방향키와 <strong>위치…</strong>는 확인하면 바로 옮겨집니다.</p>
 <h4>피벗 표시</h4>
 <ul>
-<li>③ 자식 레이어 <a class="term" href="#tools-pivot">피벗</a>은 파란 점, ④ 큰 주황 표시는 <a href="#tools-pivot">피벗 도구</a>로 고칠 <a class="term" href="#parts-concept">부모 레이어</a>의 피벗입니다.</li>
+<li>③ 자식 레이어 <a class="term" href="#tools-pivot">피벗</a>은 파란 점, ④ 큰 주황 표시는 <a href="#tools-pivot">피벗 도구</a>로 고칠 부모 레이어의 피벗입니다.</li>
 <li><a class="term" href="#screen-timeline">타임라인</a> 왼쪽 위 캔버스 칩의 글자를 누르면 큰 표시가 <a class="term" href="#tools-pivot">캔버스 피벗</a>(시트·Unity 내보내기 피벗)이 됩니다.</li>
 <li><a class="term" href="#screen-top-bar">위 막대</a>의 <strong>피벗</strong> 보기를 켜면 보이는 모든 피벗이 이름표와 함께 보입니다. 끄면 <a class="term" href="#tools-pivot">피벗 도구</a>를 쓸 때만 보입니다(<a href="#screen-canvas">캔버스</a>).</li>
 </ul>
@@ -6208,21 +6371,28 @@
 <tbody>
 <tr><td>타일 붓</td><td><span class="key" data-cmd="도구/연필"><kbd>B</kbd></span></td><td><a class="term" href="#tilemap-panel">타일셋 패널</a>에서 고른 타일을 그 모양 그대로 찍습니다.</td></tr>
 <tr><td>자동 타일 붓</td><td><span class="key" data-cmd="도구/그라데이션 연필"><kbd>Shift</kbd>+<kbd>B</kbd></span></td><td>고른 <a class="term" href="#tilemap-autotile">자동 타일 세트</a>로 칠합니다. 경계 모양이 저절로 골라집니다(<a href="#tilemap-autotile">자동 타일</a>).</td></tr>
-<tr><td><span class="nolink">타일 지우개</span></td><td><span class="key" data-cmd="도구/지우개"><kbd>E</kbd></span></td><td>끌어 마우스 아래 보이는 타일을 지웁니다. <a class="term" href="#tilemap-big-tiles">큰 타일</a>은 통째로, 층을 고정하면 그 층만 지웁니다.</td></tr>
+<tr><td><span class="nolink">타일 지우개</span></td><td><span class="key" data-cmd="도구/지우개"><kbd>E</kbd></span></td><td>마우스를 올리면 강조되는 타일(그림이 보이는 맨 위 타일)을 지웁니다. 솟은 그림을 눌러도 그 타일이 지워지고, <a class="term" href="#tilemap-big-tiles">큰 타일</a>은 통째로 지웁니다(아래 지울 층).</td></tr>
 <tr><td>타일 사각형</td><td><span class="key" data-cmd="도구/도형"><kbd>R</kbd></span></td><td>끌어 그린 사각형을 붓이나 세트로 채웁니다.</td></tr>
 <tr><td>타일 채우기</td><td><span class="key" data-cmd="도구/채우기"><kbd>G</kbd></span></td><td>이어진 같은 모습의 칸을 채웁니다(아래 채우기).</td></tr>
-<tr><td><span class="nolink">타일 스포이드</span></td><td><span class="key" data-cmd="도구/스포이드"><kbd>I</kbd></span></td><td>마우스 아래 보이는 타일(자동 타일이면 그 세트)을 붓에 집습니다.</td></tr>
+<tr><td><span class="nolink">타일 스포이드</span></td><td><span class="key" data-cmd="도구/스포이드"><kbd>I</kbd></span></td><td>마우스 아래 보이는 타일(자동 타일이면 그 세트)을 집고, 쓰던 칠하기 도구로 돌아갑니다.</td></tr>
 <tr><td>칸 선택</td><td><span class="key" data-cmd="도구/선택 칸(다음 선택 도구)"><kbd>M</kbd></span></td><td>칸 사각형을 고릅니다(아래 칸 선택과 복사).</td></tr>
 </tbody>
 </table></div>
 <h4>마우스와 키</h4>
 <ul>
-<li>오른쪽 버튼으로 찍으면 지웁니다.</li>
+<li>붓·자동 타일 붓·사각형·채우기에서 오른쪽 버튼은 지웁니다(아래 지울 층).</li>
 <li><kbd>Alt</kbd>를 누르는 동안은 맵에서 타일을 집습니다.</li>
 <li><span class="key" data-cmd="도구/기본색 ↔ 보조색"><kbd>X</kbd></span>·<span class="key" data-cmd="도구/타일 붓 상하 뒤집기"><kbd>Y</kbd></span>·<span class="key" data-cmd="도구/타일 붓 돌리기"><kbd>Z</kbd></span>로 붓을 좌우·상하로 뒤집고 90° 돌립니다. 돌리기는 정사각형 칸만 됩니다.</li>
 </ul>
 <h4>보이는 그림에서 집고 지우기</h4>
-<p><a class="term" href="#tools-picker">스포이드</a>와 칸 정보는 칸이 아니라 마우스 아래 보이는 그림으로 타일을 고릅니다. 솟은 나무 윗부분을 집으면 그 나무가 골라집니다. 위치로 그리는 <a class="term" href="#tilemap">타일셋</a>에서는 <a class="term" href="#tools-eraser">지우개</a>도 솟은 그림을 눌러 지웁니다. 사각형·채우기는 칸 기준입니다.</p>
+<p><a class="term" href="#tools-picker">스포이드</a>·칸 정보·<a class="term" href="#tools-eraser">지우개</a>는 칸이 아니라 마우스 아래 보이는 그림으로 타일을 고릅니다. 솟은 나무 윗부분을 누르면 그 나무가 골라집니다. 사각형·채우기는 칸 기준입니다.</p>
+<h4>지울 층</h4>
+<ul>
+<li><span class="nolink">지우개</span>(왼쪽 버튼)와 붓·사각형·채우기의 오른쪽 버튼은 지금 고른 타일이나 자동 타일 세트의 층에서만 지웁니다. <span class="nolink">지우개</span>를 들고 있어도 마지막으로 고른 것의 층입니다.</li>
+<li>층을 고정했으면 그 층, 고른 것이 없으면 보이는 모든 층에서 지웁니다. 지울 층은 <a class="term" href="#tilemap-pick">지금 찍을 것</a> 카드와 층 목록에 보입니다.</li>
+<li><span class="nolink">지우개</span>의 오른쪽 버튼은 층과 관계없이 마우스 밑 맨 위 타일을 지웁니다(잠긴·숨긴 층 제외). <a class="term" href="#screen-tool-settings">도구 설정</a>의 <strong>모든 층에서 지우기</strong>(기본 꺼짐)를 켜면 왼쪽 버튼도 그렇게 지웁니다.</li>
+<li><a class="term" href="#tilemap-floors">자유 층</a> 물건 위에서 시작해 끌면 지나가는 자유 층 물건을 계속 지우고, 격자 층 타일은 칸마다 하나씩 지웁니다.</li>
+</ul>
 <h4>채우기</h4>
 <p>보이는 층을 겹친 모습이 같은 이어진 칸을 채우고, 찍을 층에 찍습니다. 그래서 다른 층에 그린 벽 안쪽만 채울 수 있습니다. 자동 타일로 칠한 곳은 한 영역으로 칩니다.</p>
 <h4>칸 선택과 복사</h4>
@@ -6236,11 +6406,12 @@
 <ul class="marks">
 <li>① 머리글: 화살표로 접고 폅니다. 숫자는 타일 수이고, 이름을 두 번 누르면 이름을 바꿉니다. 지금 붓이 이 타일셋 것이면 아래에 강조선이 생깁니다.</li>
 <li>② 메뉴 단추: 머리글 메뉴를 엽니다. 머리글 우클릭도 같습니다.</li>
-<li>③ <a class="term" href="#tilemap-autotile">자동 타일 세트</a>: 아래 색 띠는 무리입니다(같은 색 = 같은 무리). 누르면 <a class="term" href="#tilemap-tools">자동 타일 붓</a>으로 칠하고, 두 번 누르면 고치고, 우클릭하면 메뉴가 나옵니다.</li>
+<li>③ <a class="term" href="#tilemap-autotile">자동 타일 세트</a>: 아래 색 띠는 무리입니다(같은 색 = 같은 무리). 누르면 그 세트로 칠하고, 두 번 누르면 고치고, 우클릭하면 메뉴가 나옵니다.</li>
 <li>④ 마지막 더하기 칸은 새 자동 타일 세트를 만듭니다(<a href="#tilemap-autotile">자동 타일</a>).</li>
-<li>⑤ 타일 목록: 층별로 모여 있고, 자동 타일 세트에 쓴 타일은 감춥니다(<a href="#tilemap-settings">보기 설정</a>). 누르거나 끌거나 Shift로 여러 칸을 고르면 그 모양대로 붓에 듭니다. 두 번 누르면 타일 붓이 됩니다.</li>
+<li>⑤ 타일 목록: 층별로 모여 있고, 자동 타일 세트에 쓴 타일은 감춥니다(<a href="#tilemap-settings">보기 설정</a>). 누르거나 끌거나 Shift로 여러 칸을 고르면 그 모양대로 붓에 듭니다. 두 번 누르면 <a class="term" href="#tilemap-tools">타일 붓</a>이 됩니다.</li>
 <li>⑥ 타일셋 더하기: 이 레이어에 타일셋을 하나 더 엽니다(<a href="#tilemap-multi">여러 타일셋 함께 쓰기</a>).</li>
 </ul>
+<p>타일·자동 타일 세트·구성 타일을 누르거나 <a class="term" href="#tools-picker">스포이드</a>로 집어도, 마지막으로 쓴 칠하기 도구(붓·사각형·채우기)를 그대로 씁니다. <a class="term" href="#tools-eraser">지우개</a>·스포이드·칸 선택 중이었으면 그 앞의 칠하기 도구로 돌아갑니다. 붓은 고른 것에 맞춰 타일 붓과 자동 타일 붓 사이를 오갑니다. 예를 들어 사각형으로 칠하다 지우개를 쓰고 세트를 누르면, 사각형 그대로 그 세트로 칠합니다.</p>
 <h4>목록의 표시</h4>
 <div class="table-wrap"><table>
 <thead><tr><th>표시</th><th>뜻</th></tr></thead>
@@ -6284,14 +6455,14 @@
 <p><a class="term" href="#screen-tool-settings">도구 설정</a>의 타일 묶음은 무엇을 어느 층에 찍는지 보여 줍니다.</p>
 <ul class="marks">
 <li>① 지금 찍을 것: 그림과 이름, 들어갈 층이 보입니다. 층이 잠기거나 숨겨져 있으면 주황색에 자물쇠나 감은 눈이 붙습니다.</li>
-<li>② 구성: <a class="term" href="#tilemap-autotile">자동 타일 세트</a>의 타일들입니다. 하나를 누르면 그 타일만 손으로 찍는 붓이 되어, 자동으로 고른 모양을 바꿀 때 씁니다. 세트를 다시 누르면 <a class="term" href="#tilemap-tools">자동 타일 붓</a>으로 돌아갑니다.</li>
+<li>② 구성: <a class="term" href="#tilemap-autotile">자동 타일 세트</a>의 타일들입니다. 하나를 누르면 그 타일만 손으로 찍는 붓이 되어, 자동으로 고른 모양을 바꿀 때 씁니다. 세트를 다시 누르면 다시 세트로 칠합니다.</li>
 </ul>
 <figure class="shot"><img src="assets/guide/tilemap-pick-2.png" alt="타일 붓으로 소나무 타일을 고른 타일 묶음: 카드 아래 뒤집기·회전 단추 줄과 무작위 찍기 체크 상자" width="300" height="163" loading="lazy"><figcaption>③ 뒤집기·회전 · ④ 무작위 찍기</figcaption></figure>
 <ul class="marks">
 <li>③ 좌우·상하 뒤집기, 90° 돌리기(정사각형 칸만), 되돌리기입니다. 키로도 됩니다(<a href="#tilemap-tools">타일 도구</a>).</li>
 <li>④ 무작위 찍기: 붓에 타일이 여럿이면 칸마다 하나를 무작위로 찍습니다.</li>
 </ul>
-<p>③ ④는 타일 붓·사각형·채우기를 쓸 때만 보입니다.</p>
+<p>③ ④는 <a class="term" href="#tilemap-tools">타일 붓</a>·사각형·채우기를 쓸 때만 보입니다.</p>
 
 <h3 id="tilemap-floors">층</h3>
 <figure class="shot"><img src="assets/guide/tilemap-floors.png" alt="도구 설정의 층 묶음: 자동이 꺼지고 Ground 줄이 파란 바탕·굵은 이름으로 골라져 있고, 잠긴 Background wall 줄은 자물쇠와 이름이 노랑, 줄마다 눈·자물쇠·칸 수·위아래 단추, 아래 층 더하기" width="308" height="233" loading="lazy"><figcaption>① 자동 · ② 고른 층(왼쪽 막대 = 지금 찍을 층) · ③ 보이기 · ④ 잠금 · ⑤ 찍은 칸 수 · ⑥ 위로·아래로 · ⑦ 층 더하기</figcaption></figure>
@@ -6309,6 +6480,16 @@
 <h4>층 보기</h4>
 <figure class="shot"><img src="assets/guide/tilemap-floors-compare.png" alt="같은 맵을 세 가지 층 보기로 나란히 놓은 그림: 모든 층은 그대로, 고른 층 강조는 바닥 층만 또렷하고 나머지는 반투명, 고른 층만은 바닥 층만 보임" width="2368" height="448" loading="lazy"><figcaption>왼쪽: 모든 층 · 가운데: 고른 층 강조 · 오른쪽: 고른 층만 (찍을 층 = 바닥)</figcaption></figure>
 <p>층 보기 단추는 <a class="term" href="#screen-canvas">캔버스</a>에서만 층을 가립니다. <strong>고른 층 강조</strong>는 찍을 층만 또렷이, 나머지는 반투명하게 보입니다. <strong>고른 층만</strong>은 나머지를 감춥니다.</p>
+<h4>자유 층</h4>
+<p><strong>자유 층</strong>에는 타일을 칸이 아니라 1픽셀 단위의 기준점에 놓습니다. 땅·바닥·벽은 격자 층에 자동 타일로 깔고, 나무·꽃·가구는 자유 층에 원하는 자리에 둡니다. 층 줄을 우클릭하고 <strong>자유 층 (픽셀 좌표로 물건 배치)</strong>를 켭니다. 자유 층은 층 목록에서 굵은 청록색 이름입니다.</p>
+<ul>
+<li>붓은 누를 때마다 한 개를 놓습니다. 그림이 겹쳐도 서로 지우지 않지만, 같은 기준점에는 하나만 놓입니다.</li>
+<li>자동 타일 세트는 이웃과 잇지 않고 대표 모양을 낱개로 찍습니다. 끌면 타일 폭만큼 띄워 이어 놓고, 한 번에 실행취소됩니다.</li>
+<li>칸 선택으로 보이는 그림을 끌어 옮기고, <span class="nolink">지우개</span>로 누른 그림 하나를 지웁니다. 칸 선택 뒤 Delete는 기준점이 범위 안에 있는 물건도 지웁니다(복사·잘라내기는 격자 층만). 사각형·채우기는 격자 층에서 씁니다.</li>
+<li><a class="term" href="#screen-play-test">움직임 테스트</a>에서도 자유 층 물건은 실제 픽셀 자리에 그려지고 부딪힙니다.</li>
+</ul>
+<p>그림이 있는 층을 자유 층으로 바꾸면 놓인 타일이 그 자리의 기준점으로 옮겨지고, 자동 타일은 지금 모양의 낱개 타일로 굳습니다.</p>
+<p>다시 끄면 기준점을 가장 가까운 칸에 맞추고(정확히 반 칸이면 오른쪽·아래 칸), 겹치는 타일은 기준점에 더 가까운 하나만 남깁니다. 그 층의 자동 타일 세트 타일은 다시 이웃과 이어집니다. 어느 쪽이든 실행취소 한 단계로 되돌립니다.</p>
 
 <h3 id="tilemap-choose">타일셋 고르기와 관리</h3>
 <figure class="shot"><img src="assets/guide/tilemap-choose.png" alt="타일셋 더하기 창: Dungeon props 줄, 열려 있음이 붙은 흐린 샌드박스 지상·동굴 줄, 칸 크기가 달라 주황 글이 붙은 UI icons 줄, 기본 타일셋 줄, 아래 타일셋 관리… 단추" width="450" height="342" loading="lazy"><figcaption>① 열려 있음 · ② 칸 크기가 다른 타일셋 · ③ 기본 타일셋 · ④ 타일셋 관리…</figcaption></figure>
@@ -6403,18 +6584,20 @@
 <p>타일 목록에서 여러 칸을 끌어 고르고 우클릭 ④ <strong>큰 타일로 합치기</strong>를 누르면 큰 타일이 새로 생깁니다(원래 타일은 그대로). 층별 나누기나 감추기로 칸이 목록 자리와 다르면 흐려집니다.</p>
 
 <h3 id="tilemap-edit-image">타일 그림 고치기</h3>
-<figure class="shot"><img src="assets/guide/tilemap-edit-image.png" alt="나무 타일 그림을 연 새 탭: 탭 아래 강조색 막대(타일에 저장 단추), 16×16 캔버스에 나무 줄기가 있고 잎은 캔버스 위와 옆의 캔버스 밖에 보임" width="958" height="560" loading="lazy"><figcaption>① 타일 그림 탭 · ② 캔버스 = 차지 칸 · ③ 차지 칸 밖으로 솟은 그림 · ④ 타일에 저장</figcaption></figure>
+<figure class="shot"><img src="assets/guide/tilemap-edit-image.png" alt="나무 타일 그림을 연 새 탭: 탭 아래 강조색 막대(타일에 저장 단추), 32×44 캔버스에 나무 그림 전체가 있고 그 가운데에 지도에 놓일 칸을 보이는 파란 테두리" width="958" height="560" loading="lazy"><figcaption>① 타일 그림 탭 · ② 캔버스 = 타일 그림 · ③ 지도에 놓일 칸(파란 테두리) · ④ 타일에 저장</figcaption></figure>
 <p>타일 우클릭이나 설정 창의 <strong>그림 고치기…</strong>로 타일 그림을 새 탭에 열어 픽셀 도구로 고칩니다.</p>
 <ul class="marks">
 <li>① 탭 이름은 "타일 그림: 타일 이름"입니다.</li>
-<li>② <a class="term" href="#screen-canvas">캔버스</a>는 타일의 <a class="term" href="#tilemap-big-tiles">차지 칸</a>입니다.</li>
-<li>③ 차지 칸 밖으로 솟은 부분은 <a class="term" href="#tools-move">캔버스 밖 그림</a>으로 보이고, 밖에 더 그려도 들어갑니다.</li>
+<li>② <a class="term" href="#screen-canvas">캔버스</a>는 타일 그림 전체입니다.</li>
+<li>③ 파란 테두리는 지도에 놓였을 때의 칸입니다(<a class="term" href="#tilemap-big-tiles">큰 타일</a>은 <a class="term" href="#tilemap-big-tiles">차지 칸</a> 전체). 캔버스 밖에 그려도 그림에 들어갑니다.</li>
 <li>④ 탭 아래 <strong>타일에 저장</strong>(<span class="key" data-cmd="파일/저장(+ 시트 내보내기)"><kbd>Ctrl</kbd>+<kbd>S</kbd></span>)을 눌러야 타일이 바뀝니다.</li>
 </ul>
+<h4>피벗 = 놓이는 기준</h4>
+<p><a class="term" href="#tools-pivot">캔버스 피벗</a>은 그림 가운데에서 시작합니다. 타일에 저장하면 <a class="term" href="#tools-pivot">피벗</a> 자리가 지도에서 칸 가운데(큰 타일은 차지 칸 전체의 가운데)에 오도록 그림 위치가 정해집니다. 그대로 저장하면 그림이 칸 가운데에 섭니다. <a href="#tools-pivot">피벗</a>을 옮기면 그 자리가 칸 가운데로 갑니다(첫 <a class="term" href="#screen-timeline">프레임</a> 피벗 기준, 반 픽셀이면 오른쪽·아래 픽셀). 끄는 동안 파란 테두리가 따라 움직입니다. 저장하면 탭의 그림이 같은 만큼 옮겨지고 피벗은 다시 가운데로 돌아가며, 옮긴 거리가 알림에 나옵니다.</p>
 <h4>타일에 저장되는 것</h4>
 <ul>
 <li>보이는 <a class="term" href="#screen-timeline">레이어</a>를 캔버스 밖까지 합쳐, 그림을 감싼 크기로 씁니다. <a class="term" href="#screen-layer-effects">레이어 효과</a>는 빠집니다.</li>
-<li><a class="term" href="#tilemap-animated">움직이는 타일</a>은 그림마다 <a class="term" href="#screen-timeline">프레임</a> 하나로 열리고, <a class="term" href="#screen-timeline-duration">프레임 길이</a>가 장당 시간입니다. 64장까지입니다.</li>
+<li><a class="term" href="#tilemap-animated">움직이는 타일</a>은 그림마다 프레임 하나로 열리고, <a class="term" href="#screen-timeline-duration">프레임 길이</a>가 장당 시간입니다. 64장까지입니다.</li>
 <li>고친 채 탭을 닫으면 타일에 저장할지 묻습니다.</li>
 </ul>
 
@@ -6466,6 +6649,14 @@
 <p><strong>뭐라도 있음</strong>은 다른 타일에 닿는 모양에 씁니다. 기본 타일셋의 물은 바닥·앞 층을 보아 위에 돌이 있으면 수면 없이 꽉 차고, 배경 벽 앞에서는 수면이 남습니다.</p>
 <h4>칠하기</h4>
 <p>타일 사각형과 채우기도 고른 세트로 칠합니다. 자동으로 고른 모양을 바꾸려면 <a href="#tilemap-pick">구성</a>에서 타일을 골라 손으로 찍습니다.</p>
+<h4>모서리 격자 자동 타일</h4>
+<p><strong>모서리 격자</strong> 세트는 칸마다 타일을 놓지 않고, 칸 모서리마다 둘레 네 칸을 보고 고른 그림을 반 칸 어긋난 자리에 그립니다. 곧은 가장자리는 칸 경계를 따르고 모서리만 둥글어집니다.</p>
+<ul>
+<li>높은 땅이 낮은 땅 위에 그려지고, 낮은 땅은 그 아래까지 메웁니다.</li>
+<li>이웃으로 정한 땅(돌길 옆 흙길 같은)과는 가장자리 없이 칸 경계에서 곧게 이어집니다.</li>
+<li>같은 모서리에 그림이 여러 장이면 자리마다 늘 같은 하나를 골라 무늬가 반복되지 않습니다. <a class="term" href="#tools-picker">스포이드</a>·<span class="nolink">지우개</span>는 누른 모서리 그림을 만든 칸을 다룹니다.</li>
+</ul>
+<p>모서리 격자 세트는 아직 <a class="term" href="#tilemap-settings">타일셋 설정 창</a>에서 만들 수 없습니다. 이 방식으로 만든 <a class="term" href="#tilemap">타일셋</a>을 가져와 칠할 수 있습니다.</p>
 
 <h3 id="tilemap-animated">움직이는 타일</h3>
 <figure class="shot"><img src="assets/guide/tilemap-animated.png" alt="횃불 타일의 움직이는 타일 창: 왼쪽 위 그림 차례 4장과 앞뒤로·복제·빼기 단추, 한 장 시간 150ms·한 바퀴 600ms, 아래 타일셋 목록에서 동전을 골라 크기가 달라 더할 수 없다는 주황 글, 오른쪽 3×3로 이어 본 재생 미리보기" width="704" height="616" loading="lazy"><figcaption>① 그림 차례 · ② 앞뒤로 옮기기·복제·빼기 · ③ 한 장 시간·한 바퀴 · ④ 타일셋 목록 · ⑤ 그림으로 더하기 · ⑥ 미리보기 · ⑦ 재생·멈춤 · ⑧ 3×3로 이어 보기</figcaption></figure>
@@ -6551,6 +6742,7 @@
 <li>파일이 있으면 프로젝트를 저장할 때 바뀐 타일셋도 그 파일에 씁니다.</li>
 <li>열 때는 타일셋 파일을 읽고, 없으면 프로젝트 사본을 쓰고 알립니다. <strong>타일셋 파일에서 다시 읽기</strong>로 언제든 다시 읽습니다.</li>
 <li>다른 프로젝트에서는 타일셋 관리 창의 <strong>타일셋 파일 가져오기…</strong>로 가져옵니다.</li>
+<li><a class="term" href="#tilemap-floors">자유 층</a>이 있는 파일과, 층 안 그리는 차례를 쓰는 타일셋은 새 형식으로 저장되어 옛 판 Chickxel에서는 열리지 않습니다.</li>
 </ul>
 </section>
 
@@ -6852,8 +7044,9 @@
 <tr><td><strong>그리기</strong></td><td>픽셀 블록 칠하기, 점 찍기, 선·사각형·원, 채우기, 지우기, 색 바꾸기.</td><td><code>draw_pixels</code> <code>set_pixels</code> <code>draw_shape</code> <code>fill</code> <code>clear</code> <code>replace_color</code></td></tr>
 <tr><td><strong>프레임·애니메이션</strong></td><td>프레임을 더하거나(복사 포함) 지우고, 프레임 시간과 애니메이션 <a class="term" href="#screen-tags">태그</a>를 정합니다. 여러 프레임의 <a class="term" href="#screen-timeline">셀</a>을 링크로 묶거나 풀고 링크 색을 바꿉니다.</td><td><code>add_frame</code> <code>delete_frame</code> <code>set_frame_duration</code> <code>add_tag</code> <code>link_cels</code> <code>unlink_cels</code> <code>set_link_color</code></td></tr>
 <tr><td><strong>레이어</strong></td><td>레이어를 더하고 이름·보이기·불투명도·<a class="term" href="#tools-pivot">피벗</a>을 바꾸며, 편집기에서 보는 프레임·레이어를 고릅니다.</td><td><code>add_layer</code> <code>set_layer</code> <code>set_current</code></td></tr>
-<tr><td><strong><a class="term" href="#parts-concept">레이어 나무</a></strong></td><td><a class="term" href="#parts-concept">빈 레이어</a>와 <a class="term" href="#parts-concept">자식 레이어</a>를 만들어 캐릭터를 머리·몸·팔 같은 레이어로 나누고, 위치·크기·부모를 정합니다.</td><td><code>add_group</code> <code>add_part</code> <code>set_part</code></td></tr>
-<tr><td><strong><a class="term" href="#parts-skins">스킨</a>·<a class="term" href="#parts-outfits">스킨 프리셋</a></strong></td><td>레이어마다 다른 그림(옷 등)을 만들어 바꾸고, 스킨 프리셋을 저장·적용합니다.</td><td><code>list_skins</code> <code>add_skin</code> <code>set_skin</code> <code>edit_skin</code> <code>list_outfits</code> <code>save_outfit</code> <code>apply_outfit</code></td></tr>
+<tr><td><strong><a class="term" href="#parts-concept">레이어 나무</a></strong></td><td><a class="term" href="#parts-concept">빈 레이어</a>와 <a class="term" href="#parts-concept">자식 레이어</a>를 만들어 캐릭터를 머리·몸·팔 같은 레이어로 나누고, 위치·크기·부모를 정합니다.</td><td><code>add_empty_layer</code> <code>add_part</code> <code>set_part</code> <code>move_layer</code> <code>delete_layer</code></td></tr>
+<tr><td><strong><a href="#tilemap">타일맵</a></strong></td><td><a class="term" href="#tilemap">타일맵 레이어</a>를 읽고 타일을 놓거나 지우며, <a class="term" href="#tilemap-autotile">자동 타일</a>로 땅을 칠하고, 층 설정과 <a class="term" href="#tilemap">타일셋</a>의 타일을 더하거나 고치거나 지웁니다.</td><td><code>get_tilemap</code> <code>set_tiles</code> <code>paint_auto_tile</code> <code>clear_tiles</code> <code>set_tile_floor</code> <code>add_tilemap_layer</code> <code>add_tile</code> <code>set_tile</code> <code>delete_tile</code> <code>get_tile_image</code> <code>get_tile_pixels</code> <code>draw_tile_pixels</code></td></tr>
+<tr><td><strong><a class="term" href="#parts-skins">스킨</a>·<a class="term" href="#parts-outfits">스킨 프리셋</a></strong></td><td>레이어마다 다른 그림(옷 등)을 만들어 바꾸고, 스킨 프리셋을 저장·적용합니다.</td><td><code>list_skins</code> <code>add_skin</code> <code>set_skin</code> <code>edit_skin</code> <code>list_skin_presets</code> <code>save_skin_preset</code> <code>apply_skin_preset</code></td></tr>
 <tr><td><strong><a href="#ai-effects">레이어 효과</a></strong></td><td>외곽선·그림자·빛·피격 번쩍임·흔들기·나타나기/사라지기 같은 <a class="term" href="#screen-layer-effects">레이어 효과</a>(그림은 그대로 둠)를 넣고 고치고 지웁니다. 부탁하면 <a class="term" href="#screen-layer-effects">영구 적용</a>하거나 효과에 맞춰 <a class="term" href="#screen-canvas">캔버스</a>를 늘립니다.</td><td><code>list_effect_types</code> <code>get_effects</code> <code>add_effect</code> <code>set_effect</code> <code>remove_effect</code> <code>apply_effects</code> <code>expand_canvas_for_effects</code></td></tr>
 <tr><td><strong><a href="#ai-effects">효과 만들기</a></strong></td><td>설치된 효과(<a class="term" href="#screen-effect-list">공식 효과</a>와 내 패키지)로 안 되는 모습은 <a class="term" href="#screen-script-effects">스크립트 효과</a>(JavaScript)로 직접 짜서 넣고, 병아리에 입힌 미리보기로 확인합니다. 다 만든 스크립트는 개인 스크립트 효과로 저장해 <a class="term" href="#screen-effect-maker">효과 만들기</a> 창에서 엽니다(올리기는 직접). 효과 만들기 창이 열려 있으면 그 편집기의 원문을 읽고 고치고 검증합니다.</td><td><code>get_script_api</code> <code>write_script_effect</code> <code>preview_effects</code> <code>save_script_effect</code> <code>list_script_effects</code> <code>get_script_effect_source</code> <code>get_effect_maker_source</code> <code>set_effect_maker_source</code> <code>set_effect_maker_preview</code> <code>check_effect_maker</code></td></tr>
 <tr><td><strong>캔버스·색</strong></td><td>캔버스 크기와 캔버스(내보내기) 피벗·<a class="term" href="#tools-pivot">대표 레이어</a>, <a class="term" href="#screen-palette">팔레트</a> 색, 주·보조 색을 바꿉니다.</td><td><code>resize_canvas</code> <code>set_canvas_pivot</code> <code>set_palette</code> <code>set_colors</code></td></tr>
@@ -6864,6 +7057,12 @@
 </tbody>
 </table></div>
 <p><a href="#ai-generate-tips">AI가 쓸 수 있는 도구</a>에서 묶음을 끄면 AI가 그 도구를 쓰지 못합니다. 그림 보기·그리기 도구는 늘 켜져 있습니다.</p>
+<h4>타일맵 도구</h4>
+<ul>
+<li>격자 층 좌표는 칸, <a class="term" href="#tilemap-floors">자유 층</a> 좌표는 격자 원점에서 센 픽셀입니다. 자동 타일로 칠하기(<code>paint_auto_tile</code>)는 격자 층에만 됩니다. 바꾸는 호출마다 실행취소 한 단계이고, <a class="term" href="#screen-timeline">잠긴 레이어</a>·층은 고치지 않습니다.</li>
+<li>AI는 타일 그림이 칸에 잘리지 않고 이웃 칸이나 캔버스 밖으로 넘쳐 그려지고, <a class="term" href="#tilemap-big-tiles">차지 칸</a>은 그림 범위가 아니라 차지·부딪침 칸이라는 것을 압니다. 그림만 바꾸면 원래 그림의 가로 가운데와 바닥선을 지킵니다.</li>
+<li><code>add_tile</code>·<code>set_tile</code>·<code>delete_tile</code>은 캔버스 영역을 잘라 레이어의 첫 타일셋에 타일을 더하고 고치고 지웁니다. <code>get_tile_pixels</code>·<code>draw_tile_pixels</code>는 등록된 타일 그림을 그 자리에서 고칩니다. 타일 좌표는 기준 칸 왼쪽 위가 (0,0)이고, 그림 밖에 그리면 그림이 넓어집니다.</li>
+</ul>
 <h4>도구 줄</h4>
 <p>①·② 도구 줄은 AI가 부른 도구와 걸린 시간을 보입니다(예: <code>get_image (22s)</code>). 실패한 도구에는 오류 글이 붙습니다.</p>
 <h4>셀 링크</h4>
@@ -6986,6 +7185,7 @@ rows:
 <h4>AI가 쓸 수 있는 도구</h4>
 <p>㉗ AI가 쓸 편집기 도구를 묶음마다 켜고 끕니다. 끈 묶음의 도구는 AI가 쓸 수 없습니다. 문서 읽기·그림 보기·픽셀 그리기는 늘 켜져 있어 목록에 없습니다.</p>
 <p>그림 생성은 이 목록이 아니라 <a href="#ai-generate-settings">그리는 방식</a>이 정합니다. <strong>사용자에게 묻기</strong>는 채팅에만 있고, <a href="#ai-external">외부 AI 연결</a>은 따로 켜고 끕니다.</p>
+<p><strong>타일맵</strong> 묶음은 처음에 켜져 있습니다. 앱 안 <a class="term" href="#ai">AI 채팅</a>과 <a href="#ai-external">외부 AI 연결</a>에서 같은 도구를 씁니다.</p>
 <h4>요령 고치기 창</h4>
 <figure class="shot"><img src="assets/guide/ai-generate-8.png" alt="사람·캐릭터 요령의 연필 단추로 연 요령 고치기 창: 요령 설명, 여러 줄 글 칸, 기본값으로·저장·취소" width="630" height="522" loading="lazy"><figcaption>㉘ 요령 글 칸 · ㉙ 기본값으로 · ㉚ 저장</figcaption></figure>
 <ul class="marks">
@@ -7668,6 +7868,7 @@ tool_timeout_sec = 3600</code></pre>
 <tr><td><a href="#ai-edits">도구 줄</a></td><td>AI가 부른 편집기 도구와 결과·걸린 시간을 보이는 채팅의 한 줄입니다.</td></tr>
 <tr><td><a href="#tools-text">도트 글꼴</a></td><td>픽셀 단위로 그려진 글꼴입니다. 앱에 Galmuri·Unifont 등이 들어 있습니다.</td></tr>
 <tr><td><a href="#tools-shape">도형 도구</a></td><td>선·곡선·사각형·원·별 등 11가지 모양을 끌어서 그리는 도구입니다.</td></tr>
+<tr><td><a href="#model-pixel3d-faces">드러나는 면</a></td><td><a class="term" href="#model-pixel3d">픽셀로 3D 만들기</a>에서 정면 그림이 뒤·왼쪽·오른쪽·위·아래 쪽으로 보이는 면마다 생기는 캔버스로, 그 쪽에서 본 모양이 두께와 색을 정합니다.</td></tr>
 <tr><td><a href="#tools-dither">디더링</a></td><td>두 색을 점 무늬로 섞어 멀리서 그 사이 색처럼 보이게 하는 기법입니다. 디더링 도구·그라데이션·팔레트 변환에서 씁니다.</td></tr>
 <tr><td><a href="#tools-select-edit">떠 있는 선택</a></td><td>떼어 옮기거나 붙여 넣은 뒤 아직 내려놓지 않은 선택 내용입니다.</td></tr>
 <tr><td><a href="#start-account-rewards">레벨 보상</a></td><td>2~100레벨마다 하나씩 받는 프로필 꾸미기(칭호·레벨 배지·테두리·효과·카드·이름 효과)로, 칸마다 기본은 자동입니다.</td></tr>
@@ -7684,6 +7885,7 @@ tool_timeout_sec = 3600</code></pre>
 <tr><td><a href="#pixelate-distance">명암 계열 우선</a></td><td>칸 색과 같은 색상 계열의 팔레트 색이 있으면 밝기가 비슷한 다른 색상보다 그 계열을 먼저 고르는 설정입니다.</td></tr>
 <tr><td><a href="#tools-shape-pen">모양 펜</a> <span class="term-aka nolink">(모양 세트)</span></td><td>고른 세트의 작은 그림(나뭇잎·꽃·반짝이·병아리 캐릭터 등)을 도장처럼 찍는 그리기 도구입니다. 기본 세트 여덟 가지가 있고, 내 세트를 만들거나 캔버스에서 고치고, <a class="term" href="#screen-asset-manager-store">상점</a>에서 받거나 올릴 수 있습니다.</td></tr>
 <tr><td><a href="#pixelate-criteria">목표 색 수</a></td><td>결과 색 수가 넘으면(강제면 모자라도) 점수를 깎는 기준 색 수입니다.</td></tr>
+<tr><td><a href="#model-pixel3d-share">몫 태그</a></td><td>픽셀로 3D 만들기의 캔버스 목록에서 맞은편 두 면이 두께를 나눌 때 그 면이 맡는 칸 수를 보이고 바꾸는 <a class="term" href="#screen-tags">태그</a>입니다.</td></tr>
 <tr><td><a href="#screen-tabs">문서 탭</a></td><td>열린 문서마다 캔버스 위에 하나씩 생기는 탭입니다.</td></tr>
 <tr><td><a href="#tilemap-autotile">뭐라도 있음</a></td><td>같은 무리이거나 정한 층에 어떤 타일이든 있으면 맞는 <a class="term" href="#tilemap-autotile">자동 타일</a> 조건입니다(주황 세모).</td></tr>
 <tr><td><a href="#screen-effect-maker">미리보기 병아리</a></td><td>효과·프리셋 미리보기에서 효과를 입혀 보이는 번호 붙은 병아리 그림 20가지입니다.</td></tr>
@@ -7716,6 +7918,7 @@ tool_timeout_sec = 3600</code></pre>
 <tr><td><a href="#pixelate-color-edit">색 빼기</a></td><td>고른 결과에서 한 색을 없애 그 픽셀을 원본에 가장 가까운 남은 색으로 바꾸는 것입니다.</td></tr>
 <tr><td><a href="#pixelate-zoom">색 판정</a></td><td>크게 보기에서 픽셀 하나의 색이 단계마다 어떻게 정해졌는지 보여 주는 줄입니다.</td></tr>
 <tr><td><a href="#tools-dodge">색조 이동</a></td><td>밝게 할수록 노랑 쪽, 어둡게 할수록 파랑·보라 쪽으로 색상을 함께 돌리는 명암 방식입니다(<a class="term" href="#tools-dodge">밝게/어둡게</a>의 기본 방식).</td></tr>
+<tr><td><a href="#model-pixel3d-rules">생략한 면</a></td><td>픽셀로 3D 만들기에서 아무 <a class="term" href="#model-pixel3d-faces">드러나는 면</a>도 그리지 않은 곳으로, 곧게·둥글게·자동 모양과 최대 두께 설정대로 두께가 정해집니다.</td></tr>
 <tr><td><a href="#tools-line-cleanup">선 정리</a></td><td>지금 레이어의 외곽선·안쪽 선을 찾아 고른 계단의 1px 직선과 원호로 다시 그리는 편집 메뉴 명령입니다.</td></tr>
 <tr><td><a href="#tools-select">선택 영역</a></td><td>선택 도구로 고른 범위입니다. 칠하기·지우기·이동이 그 안에서만 됩니다.</td></tr>
 <tr><td><a href="#files-settings">설정 폴더</a> <span class="term-aka nolink">(앱 설정 폴더)</span></td><td>환경 설정·<a class="term" href="#files-history">실행취소 기록</a>·<a class="term" href="#screen-file-browser">앱 휴지통</a>·로그가 있는 Chickxel 폴더입니다(Windows <code>%AppData%\Chickxel</code>).</td></tr>
@@ -7728,7 +7931,6 @@ tool_timeout_sec = 3600</code></pre>
 <tr><td><a href="#tools-select-wand">스마트 선택</a></td><td>클릭한 곳과 비슷한 색 영역을 고르는 선택 도구입니다(채우기와 같은 설정).</td></tr>
 <tr><td><a href="#tools-select-wand">스마트 선택 미리보기</a></td><td><a class="term" href="#tools-select-wand">스마트 선택</a>으로 마우스를 올린 곳을 누르면 새로 선택될 칸을 파랗게, 빠질 칸을 빨갛게 미리 덮어 보이는 기능입니다.</td></tr>
 <tr><td><a href="#screen-script-api">스크립트 API</a></td><td>스크립트 효과 원문에서 쓰는 선언·설정·img·ctx 같은 이름과 규칙입니다.</td></tr>
-<tr><td><a href="#screen-script-effects">스크립트 실행 허락</a> <span class="term-aka nolink">(실행 허락)</span></td><td>처음 보는 스크립트 효과를 이 컴퓨터에서 돌려도 된다고 정하는 것입니다.</td></tr>
 <tr><td><a href="#screen-script-effects">스크립트 효과</a></td><td>JavaScript로 만든 효과입니다.</td></tr>
 <tr><td><a href="#parts-skins">스킨</a></td><td>한 레이어에 그려 둔 그림 한 벌(의상·체형 등)입니다. 레이어마다 여러 벌을 두고 바꿔 끼웁니다.</td></tr>
 <tr><td><a href="#parts-skin-manager">스킨 설정 창</a></td><td><a class="term" href="#parts-outfits">스킨 프리셋</a>과 레이어마다의 스킨을 카드로 보고 고치는 창입니다.</td></tr>
@@ -7738,7 +7940,7 @@ tool_timeout_sec = 3600</code></pre>
 <tr><td><a href="#ai-references">스타일 규칙</a></td><td>AI가 그릴 때 지키는 픽셀 아트 규칙입니다. 기본 규칙과 내 <code>rules.md</code>로 이루어집니다.</td></tr>
 <tr><td><a href="#tools-picker">스포이드</a></td><td>캔버스의 색을 집어 <a class="term" href="#screen-palette">기본색</a>·<a class="term" href="#screen-palette">보조색</a>으로 정하는 도구입니다.</td></tr>
 <tr><td><a href="#screen-effect-motion">시드</a></td><td>무작위 효과의 모양을 정하는 숫자로, 같은 <a class="term" href="#screen-effect-motion">시드</a>면 늘 같은 모양입니다.</td></tr>
-<tr><td><a href="#start-first-run">시작 화면</a></td><td>문서가 없을 때 보이는 화면으로, 폴더·<a class="term" href="#files-open">최근 파일</a>·Unity Hub 프로젝트를 고릅니다.</td></tr>
+<tr><td><a href="#start-first-run">시작 화면</a></td><td>문서가 없을 때 보이는 화면으로, 폴더·즐겨찾기·<a class="term" href="#files-open">최근 파일</a>·게임 엔진 프로젝트를 고릅니다.</td></tr>
 <tr><td><a href="#files-history">실행취소 기록</a></td><td>닫았다 열어도 남는 실행취소 단계 기록입니다.</td></tr>
 <tr><td><a href="#screen-file-browser">앱 휴지통</a></td><td>지운 파일과 옛 내보내기 결과를 잠시 보관하는 Chickxel 자체 휴지통입니다(Windows·macOS 휴지통과 따로, 파일 &gt; 앱 휴지통 보기…).</td></tr>
 <tr><td><a href="#screen-top-bar">양파 껍질</a></td><td>앞뒤 프레임을 반투명하게 겹쳐 보여 주는 보기 옵션입니다.</td></tr>
@@ -7750,7 +7952,7 @@ tool_timeout_sec = 3600</code></pre>
 <tr><td><a href="#files-crash-log">오류 로그</a></td><td>예상하지 못한 오류의 내용을 적은 파일로, 설정 폴더의 <code>Logs</code>에 최근 20개가 남습니다.</td></tr>
 <tr><td><a href="#tools-basics">오른쪽 버튼 = 지우개</a></td><td>연필·<a class="term" href="#tools-gradient-pencil">그라데이션 연필</a>·도형·채우기의 오른쪽 버튼이 보조색 대신 지우게 하는 옵션입니다.</td></tr>
 <tr><td><a href="#screen-asset-publish">온라인에 올리기</a></td><td>내 에셋 하나를 Chickxel 계정으로 상점과 chickxel.com에 공개하는 창입니다.</td></tr>
-<tr><td><a href="#screen-tags">왕복</a></td><td>끝 프레임에서 되돌아오며 재생하는 <a class="term" href="#screen-tags">태그</a> 방향입니다.</td></tr>
+<tr><td><a href="#screen-tags">왕복</a></td><td>끝 프레임에서 되돌아오며 재생하는 태그 방향입니다.</td></tr>
 <tr><td><a href="#pixelate-cleanup">외곽선 1px 맞추기</a></td><td>AI 그림의 두꺼운 바깥 외곽선을 1px로 만드는 방법(크기를 줄여서·외곽선만 얇게·벡터로 다시 그리기·끔)입니다.</td></tr>
 <tr><td><a href="#ai-external">외부 AI 연결</a></td><td>다른 AI 앱이 <code>Chickxel --mcp</code>로 켜져 있는 Chickxel의 편집기 도구를 쓰게 하는 설정입니다.</td></tr>
 <tr><td><a href="#tilemap-animated">움직이는 타일</a></td><td>그림 여러 장을 정한 시간마다 차례로 돌리는 타일입니다.</td></tr>
@@ -7773,6 +7975,7 @@ tool_timeout_sec = 3600</code></pre>
 <tr><td><a href="#tilemap-autotile">자동 타일 세트</a> <span class="term-aka nolink">(자동 타일)</span></td><td>칸마다 둘레 8칸을 보고 경계 모양의 타일을 골라 놓는 규칙 묶음입니다.</td></tr>
 <tr><td><a href="#parts-concept">자식 레이어</a></td><td>다른 레이어 아래에 든 레이어입니다. 자기 크기와 위치가 있고 부모 그림 위에 그려집니다.</td></tr>
 <tr><td><a href="#tools-select">자유 선택</a></td><td>테두리를 그려 그 안을 고르는 선택 도구입니다.</td></tr>
+<tr><td><a href="#tilemap-floors">자유 층</a></td><td>타일을 칸 대신 1픽셀 기준점에 놓는 <a class="term" href="#tilemap-floors">타일 층</a>입니다. 나무·가구처럼 칸에 맞추지 않을 물건에 씁니다.</td></tr>
 <tr><td><a href="#screen-timeline">잠긴 레이어</a> <span class="term-aka nolink">(레이어 잠금)</span></td><td>타임라인의 자물쇠로 잠가 그리기와 AI 편집을 막은 레이어입니다.</td></tr>
 <tr><td><a href="#files-save">저장 시 내보내기</a></td><td>내보내기 목록의 줄마다 있는 체크로, 켜면 저장할 때 그 줄의 결과물을 함께 만듭니다. 새 프로젝트의 시트 줄은 켜져 있습니다.</td></tr>
 <tr><td><a href="#files-revert">저장한 내용으로 되돌리기</a></td><td>저장하지 않은 수정을 버리고 디스크의 파일을 다시 읽는 명령입니다.</td></tr>
@@ -7840,6 +8043,7 @@ tool_timeout_sec = 3600</code></pre>
 <tr><td><a href="#screen-top-bar-view">픽셀 격자</a></td><td>확대했을 때 픽셀마다 경계선을 보이는 보기 옵션입니다.</td></tr>
 <tr><td><a href="#tools-shape">픽셀 잇기</a></td><td>도형의 선·곡선과 연필·그라데이션 연필·지우개 획의 픽셀을 대각선으로도 이을지(대각선) 가로·세로로만 이을지(ㄱ자) 정하는 설정입니다(도형과 연필은 따로 기억).</td></tr>
 <tr><td><a href="#tools-pencil">픽셀 퍼펙트</a></td><td>크기 1로 그릴 때 계단 모서리의 ㄱ자 겹 픽셀을 빼서 한 픽셀 두께의 선을 남기는 옵션입니다.</td></tr>
+<tr><td><a href="#model-pixel3d">픽셀로 3D 만들기</a></td><td>정면과 옆·위·아래·뒤에서 드러나는 면을 픽셀로 그려 3D 덩어리를 만들고, <a class="term" href="#model-import">3D 모델 가져오기</a>로 넘겨 스프라이트로 뽑는 창입니다.</td></tr>
 <tr><td><a href="#model-frames">한 바퀴 돌려 보기</a> <span class="term-aka nolink">(돌려 보기)</span></td><td>3D 모델을 한 바퀴 돌리며 같은 간격의 방향마다 한 장씩 그리는 프레임 방식으로, 8방향 스프라이트를 만들 때 씁니다.</td></tr>
 <tr><td><a href="#tools-fill">허용 오차</a></td><td>채우기·스마트 선택이 같은 색으로 볼 색 차이의 한도입니다.</td></tr>
 <tr><td><a href="#language-change">화면 언어</a></td><td>메뉴·창·안내 글에 쓰는 언어입니다. 바꾸면 다시 시작해야 적용됩니다.</td></tr>

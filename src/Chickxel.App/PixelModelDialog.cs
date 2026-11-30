@@ -27,17 +27,26 @@ public sealed class PixelModelDialog : DialogBase
     private readonly EditorContext _ctx = new();
     private readonly PixelCanvas _canvas;
     private readonly ColorPanel _colors;
-    private readonly PixelModelGuide _guide = new() { Width = 214, Height = 150 };
+    private readonly FrontSpotView _guide = new() { Width = 214, Height = 150 };
     private readonly GroupBox _guideBox;
     private readonly ModelImportDialog.ModelPreview _preview;
     private readonly NumericUpDown _width, _height, _depth;
     private readonly ComboBox _shape;
+    /// <summary>고른 캔버스의 벡터 모양 목록(원 도형·곡선 펜으로 그린 선 — 고르면 캔버스에 노랗게, 줄마다 지우기).</summary>
+    private readonly ListBox _guideList;
+    private readonly TextBlock _guidesEmpty;
+    /// <summary>캔버스 제목 옆 정보박스(그 캔버스 설명 · 캔버스 크기 단축키).</summary>
+    private readonly InfoBadge _canvasInfo;
+    /// <summary>목록에서 고른 벡터 모양(없으면 −1).</summary>
+    private int _selectedGuide = -1;
+    /// <summary>이번 그리기에서 벡터 모양을 더했다(그림이 그대로여도 실행 취소 한 단계로).</summary>
+    private bool _guideAdded;
     /// <summary>생략한 면의 최대 두께(0 = 깊이 전체).</summary>
     private readonly NumericUpDown _autoDepth;
     /// <summary>캔버스에서 마우스가 가리키는 칸(캔버스 좌표, 밖이면 null)과 미리보기 그림을 그린 설정·맞춤 범위 — 3D에 노란 상자로 보인다.</summary>
     private Point? _hoverCell;
     private (ModelRenderSettings Settings, ModelBounds Fit)? _shown;
-    private readonly TextBlock _canvasTitle, _canvasHint, _summary;
+    private readonly TextBlock _canvasTitle, _summary;
     private readonly Button _autoFill, _clear, _undo, _redo, _spin;
     /// <summary>'색만 칠하기': 켜면 칠해도 모양이 그대로인 곳(파란 테두리 안)만 칠해진다(그 영역을 선택으로 둠).</summary>
     private readonly ToggleButton _colorOnly;
@@ -195,6 +204,7 @@ public sealed class PixelModelDialog : DialogBase
         _colors.PalettesChanged += (_, _) => PalettesEdited = true;
         // 피벗 표시는 메인 창의 설정 — 면 캔버스에는 피벗이 없으므로 끔(레이어 이름 표시가 캔버스 가운데를 가림)
         _canvas = new PixelCanvas(_ctx) { ShowPivot = false };
+        _canvas.VectorDrawn += OnVectorDrawn;
         _canvas.HoverChanged += (_, p) =>
         {
             _hoverCell = p;
@@ -252,14 +262,33 @@ public sealed class PixelModelDialog : DialogBase
         _colorOnly = new ToggleButton { Content = Ui.IconLabel(VectorIcon.Brush, UiStrings.PixelModel_ColorOnly) }.Tip(UiStrings.PixelModel_ColorOnlyTip);
         _colorOnly.IsCheckedChanged += (_, _) => ApplyColorOnly();
         _canvasTitle = Ui.Label("", bold: true);
-        _canvasHint = Ui.Label("");
-        _canvasHint.Foreground = AppTheme.DimTextBrush;
-        _canvasHint.TextWrapping = TextWrapping.Wrap;
-        var sizeHint = Ui.Label(UiStrings.PixelModel_CanvasSizeHint);
-        sizeHint.Foreground = AppTheme.DimTextBrush;
-        sizeHint.TextWrapping = TextWrapping.Wrap;
-        var head = new StackPanel { Spacing = 4, Margin = new Thickness(0, 0, 0, 4), Children = { _canvasTitle, Ui.Row(_undo, _redo, _autoFill, _clear, _colorOnly) } };
-        var foot = new StackPanel { Spacing = 2, Margin = new Thickness(0, 4, 0, 0), Children = { _canvasHint, sizeHint } };
+        _canvasInfo = Ui.InfoBadge("");
+        var head = new StackPanel
+        {
+            Spacing = 4,
+            Margin = new Thickness(0, 0, 0, 4),
+            Children = { Ui.Row(_canvasTitle, _canvasInfo), Ui.Row(_undo, _redo, _autoFill, _clear, _colorOnly) },
+        };
+        _guideList = new ListBox { Height = 104 };
+        _guideList.SelectionChanged += (_, _) =>
+        {
+            if (_syncing) return;
+            _selectedGuide = _guideList.SelectedItem is ListBoxItem { Tag: int i } ? i : -1;
+            UpdateGuideLines();
+            if (_selectedGuide >= 0) _canvas.Focus();
+        };
+        _guidesEmpty = Ui.Label(UiStrings.PixelModel_GuidesEmpty);
+        _guidesEmpty.Foreground = AppTheme.DimTextBrush;
+        _guidesEmpty.TextWrapping = TextWrapping.Wrap;
+        var foot = new Border
+        {
+            Margin = new Thickness(0, 4, 0, 0),
+            Child = Ui.Group(UiStrings.PixelModel_Guides, new StackPanel
+            {
+                Spacing = 2,
+                Children = { Ui.Row(Ui.Label(UiStrings.PixelModel_GuidesLead), Ui.InfoBadge(UiStrings.PixelModel_GuidesInfo)), _guidesEmpty, _guideList },
+            }),
+        };
         DockPanel.SetDock(head, Dock.Top);
         DockPanel.SetDock(foot, Dock.Bottom);
         var middle = new DockPanel
@@ -577,7 +606,8 @@ public sealed class PixelModelDialog : DialogBase
         PushUndo();
         for (int y = 0; y < view.Height; y++)
             for (int x = 0; x < view.Width; x++)
-                if (face.Accepts(x, y) && face.Canvas.Get(x, y).A == 0 && view.Get(x, y).A > 0) face.Canvas.Set(x, y, view.Get(x, y));
+                if (face.Accepts(x, y) && face.Canvas.Get(x, y).A == 0 && view.Get(x, y).A > 0)
+                    face.Canvas.Set(x, y, view.Get(x, y));
         ModelEdited(listChanged: false);
         RefreshList();
     }
@@ -588,6 +618,7 @@ public sealed class PixelModelDialog : DialogBase
         if (image.IsRegionEmpty(image.Bounds)) return;
         PushUndo();
         image.Clear();
+        (SelectedFace?.Guides ?? _model.FrontGuides).Clear();
         ModelEdited(listChanged: _selected < 0, frontEdited: _selected < 0);
         RefreshList();
     }
@@ -625,7 +656,8 @@ public sealed class PixelModelDialog : DialogBase
             // 지운 칸은 벡터 모양에서도 영영 뺀다(다른 그림으로 그 칸을 다시 칠해도 선이 다시 이어지지 않게) — 칸이 다 지워진 모양은 없앰
             PruneGuides(target);
             // 확정 전에 옮겨 둔 변경도 이 한 단계로 묶는다(끄는 동안 미리 옮겼어도 확정 전 사본은 그대로)
-            if (changed || !SameCanvas(_committed)) PushUndo(_committed);
+            if (changed || _guideAdded || !SameCanvas(_committed)) PushUndo(_committed);
+            _guideAdded = false;
             ModelEdited(listChanged: true, frontEdited: face is null || face.IsBack, refreshCanvas: false);
         }
         // 뒷면은 정면 밖에도 그려 덩어리 모양(면 나누기)을 바꾸므로 정면처럼 다시 나눈다
@@ -683,7 +715,11 @@ public sealed class PixelModelDialog : DialogBase
         }
         if (listChanged) RefreshList();
         if (refreshCanvas) ShowCanvas();
-        else UpdateGuide();
+        else
+        {
+            UpdateGuide();
+            UpdateGuides();
+        }
         if (!live) _committed = _model.Clone();
         UpdateUndoButtons();
         ScheduleBuild();
@@ -965,7 +1001,7 @@ public sealed class PixelModelDialog : DialogBase
         }
         if (!sameSize) Dispatcher.UIThread.Post(_canvas.FitToWindow, DispatcherPriority.Background);
         _canvasTitle.Text = face is null ? UiStrings.PixelModel_Front : FaceName(face);
-        _canvasHint.Text = face?.Side switch
+        _canvasInfo.Tip = (face switch
         {
             null => UiStrings.PixelModel_HintFront,
             { IsInner: true } => UiStrings.PixelModel_HintInner,
@@ -974,9 +1010,11 @@ public sealed class PixelModelDialog : DialogBase
             { Side: PixelModelSide.Right } => UiStrings.PixelModel_HintRight,
             { Side: PixelModelSide.Top } => UiStrings.PixelModel_HintTop,
             _ => UiStrings.PixelModel_HintBottom,
-        };
+        }) + (face is { IsInner: true } ? "" : "\n\n" + UiStrings.PixelModel_CanvasSizeHint);
         _autoFill.IsEnabled = face is not null && _autoGhost is null;
         UpdateShapeGuide();
+        _selectedGuide = -1;
+        UpdateGuides();
         UpdateGuide();
     }
 
@@ -985,10 +1023,29 @@ public sealed class PixelModelDialog : DialogBase
     {
         var face = SelectedFace;
         _guideBox.IsVisible = face is not null;
-        if (face is not null)
-            _guide.Show(_model.Front, _model.EdgeCells(face),
-                [.. _model.FacesOf(face.Side).Where(f => f != face).SelectMany(_model.EdgeCells)]);
+        if (face is null) return;
+        var marks = _model.EdgeCells(face);
+        var surfaces = SurfaceGroups(face);
+        _guide.Show(_model.Front, marks,
+            [.. _model.FacesOf(face.Side).Where(f => f != face).SelectMany(_model.EdgeCells)],
+            surfaces.Count == 0 ? null : [.. marks.Select(m => surfaces.FirstOrDefault(s => s.Lines[face.IsVertical ? m.X : m.Y]).Color)]);
     }
+
+    /// <summary>한 캔버스 안의 높이가 다른 면 테두리 색(파랑·노랑과 겹치지 않게, 묶음 차례로 돌려 씀).</summary>
+    private static readonly Color[] SurfaceColors =
+    [
+        Color.FromRgb(240, 130, 40),
+        Color.FromRgb(70, 200, 90),
+        Color.FromRgb(235, 90, 180),
+        Color.FromRgb(165, 105, 240),
+        Color.FromRgb(40, 200, 200),
+        Color.FromRgb(235, 70, 70),
+        Color.FromRgb(175, 215, 60),
+    ];
+
+    /// <summary>고른 면을 드러나는 자리가 같은 줄끼리 나눈 묶음(<see cref="PixelModel.Surfaces"/>)과 묶음마다 색 — 묶음이 하나뿐이면 빈 목록.</summary>
+    private List<(bool[] Lines, Color Color)> SurfaceGroups(PixelModelFace face)
+        => [.. _model.Surfaces(face).Select((lines, i) => (lines, SurfaceColors[i % SurfaceColors.Length]))];
 
     /// <summary>고른 면 쪽에서 본 지금 덩어리(마지막으로 만든 미리보기 기준 — 면이 달라졌으면 없음).</summary>
     private PixelImage? Ghost()
@@ -1041,6 +1098,19 @@ public sealed class PixelModelDialog : DialogBase
             if (any) mask = new PixelMask(image.Bounds, bits);
         }
         _canvas.GuideRegion = mask;
+        // 한 캔버스에 높이가 다른 면이 섞이면 같은 면 줄끼리 같은 색 테두리(덩어리가 맞으면 그 모양 안만)
+        List<(PixelMask, Color)>? surfaces = null;
+        if (SelectedFace is { } face && _project is { } p && p.Width == face.Canvas.Width && p.Height == face.Canvas.Height)
+            foreach (var (lines, color) in SurfaceGroups(face))
+            {
+                var bits = new bool[p.Width * p.Height];
+                bool any = false;
+                for (int y = 0; y < p.Height; y++)
+                    for (int x = 0; x < p.Width; x++)
+                        if (face.Accepts(x, y) && lines[face.FromCanvas(x, y).Line] && (image is null || image.Get(x, y).A > 0))
+                            any = bits[y * p.Width + x] = true;
+                if (any) (surfaces ??= []).Add((new PixelMask(new Rectangle(0, 0, p.Width, p.Height), bits), color));
+            }
         // 정면·뒷면: 평면 그림으로는 같아 보여도 깊이가 다른 층(뒷면에만 칠해 튀어나온 곳 등)마다 다른 색 테두리
         if ((SelectedFace is null || SelectedFace.IsBack) && _project is { } fp && _built is { } built && built.Model.Faces.Count == _model.Faces.Count)
         {
@@ -1050,7 +1120,101 @@ public sealed class PixelModelDialog : DialogBase
                 foreach (var (cells, i) in built.Model.Layers(built.Solid, builtFace).Select((c, i) => (c, i)))
                     (surfaces ??= []).Add((new PixelMask(new Rectangle(0, 0, w, h), cells), SurfaceColors[i % SurfaceColors.Length]));
         }
+        _canvas.GuideSurfaces = surfaces;
         ApplyColorOnly();
+    }
+
+    /// <summary>고른 캔버스의 곧은 선(정면이면 정면의 것).</summary>
+    private List<PixelModelGuide> CurrentGuides => SelectedFace?.Guides ?? _model.FrontGuides;
+
+    /// <summary>선 도형으로 그을 때: 그 선을 고른 캔버스의 곧은 선으로 더한다(다시 연 선이면 그 자리를 바꿈 — 그리기와 같은 실행 취소 한 단계).</summary>
+    private void OnVectorDrawn(PixelCanvas.DrawnVector v)
+    {
+        // 안쪽 면은 색만 칠하므로 곧은 선은 두지 않음
+        if (_project is null || _ctx.Project != _project || SelectedFace is { IsInner: true }) return;
+        var guides = CurrentGuides;
+        var guide = new PixelModelGuide(v.A, v.B, v.Width, [.. v.Cells.Select(c => (c.X, c.Y))]);
+        int at = v.Edits is null ? -1 : guides.FindIndex(g => ReferenceEquals(g, v.Edits));
+        if (at >= 0) guides[at] = guide;
+        else guides.Add(guide);
+        _guideAdded = true;
+        _selectedGuide = at >= 0 ? at : guides.Count - 1;
+        // 그림이 그대로면(이미 칠한 칸 위에 그음) 그리기 확정이 오지 않으므로, 획이 끝난 뒤 여기서 실행 취소 한 단계로
+        Dispatcher.UIThread.Post(() =>
+        {
+            if (!_guideAdded) return;
+            _guideAdded = false;
+            PushUndo(_committed);
+            ModelEdited(listChanged: false, refreshCanvas: false);
+        }, DispatcherPriority.Background);
+    }
+
+    /// <summary>목록에서 고른 곧은 선을 캔버스에서 곡선 펜 손잡이(양 끝 점)로 다시 연다 — 확정하면 예전 칸을 지우고 고친 선을 그때 색으로 다시 칠함.</summary>
+    private void EditGuide(int index)
+    {
+        if (index < 0 || index >= CurrentGuides.Count || _project is not { } p || _ctx.Project != p || p.IsStrokeActive) return;
+        var g = CurrentGuides[index];
+        var image = SelectedFace?.Canvas ?? _model.Front;
+        var color = g.Cells.Select(c => image.Contains(c.X, c.Y) ? image.Get(c.X, c.Y) : default).FirstOrDefault(c => c.A > 0);
+        if (color.A == 0) color = _ctx.Primary;
+        _canvas.EditVectorPath(g.A, g.B, g.Width, [.. g.Cells.Select(c => new System.Drawing.Point(c.X, c.Y))], color, g);
+        _canvas.Focus();
+    }
+
+    /// <summary>곧은 선 하나를 지운다(그림은 그대로, 실행 취소 한 단계).</summary>
+    private void DeleteGuide(int index)
+    {
+        if (index < 0 || index >= CurrentGuides.Count || _project is { IsStrokeActive: true }) return;
+        PushUndo();
+        CurrentGuides.RemoveAt(index);
+        _selectedGuide = -1;
+        ModelEdited(listChanged: false, refreshCanvas: false);
+    }
+
+    /// <summary>곧은 선 목록(번호, 줄마다 지우기 단추)과 캔버스 위 선을 지금 캔버스 것으로.</summary>
+    private void UpdateGuides()
+    {
+        var guides = CurrentGuides;
+        if (_selectedGuide >= guides.Count) _selectedGuide = -1;
+        _syncing = true;
+        try
+        {
+            _guideList.Items.Clear();
+            for (int i = 0; i < guides.Count; i++)
+            {
+                int index = i;
+                var delete = Ui.IconButton(VectorIcon.Trash, UiStrings.PixelModel_GuideDelete, (_, _) => DeleteGuide(index));
+                var row = new DockPanel();
+                DockPanel.SetDock(delete, Dock.Right);
+                row.Children.Add(delete);
+                row.Children.Add(Ui.IconLabel(VectorIcon.LineDiagonal, UiStrings.FormatPixelModel_GuideLine(number: i + 1)));
+                var item = new ListBoxItem { Content = row, Tag = i, Padding = new Thickness(6, 1) };
+                // 줄을 누르면(지우기 단추 말고) 캔버스에서 손잡이로 다시 엶 — 이미 고른 줄도
+                item.Tapped += (_, e) =>
+                {
+                    if (e.Source is Avalonia.Visual v && Avalonia.VisualTree.VisualExtensions.FindAncestorOfType<Button>(v, includeSelf: true) is not null) return;
+                    EditGuide(index);
+                };
+                _guideList.Items.Add(item);
+            }
+            _guideList.SelectedIndex = _selectedGuide;
+        }
+        finally
+        {
+            _syncing = false;
+        }
+        _guidesEmpty.IsVisible = guides.Count == 0;
+        _guideList.IsVisible = guides.Count > 0;
+        UpdateGuideLines();
+    }
+
+    /// <summary>캔버스 위 곧은 선 — 칠한 칸을 지운 곳은 빼고 남은 토막만(<see cref="PixelModelGuide.Remaining"/>).</summary>
+    private void UpdateGuideLines()
+    {
+        var image = SelectedFace?.Canvas ?? _model.Front;
+        bool Painted(int x, int y) => image.Contains(x, y) && image.Get(x, y).A > 0;
+        _canvas.VectorGuides = [.. CurrentGuides.SelectMany((g, i) => g.Remaining(Painted)
+            .Select(r => ((IReadOnlyList<System.Numerics.Vector2>)[r.From, r.To], false, i == _selectedGuide)))];
     }
 
     /// <summary>'색만 칠하기'를 캔버스 선택으로: 켜져 있으면 파란 테두리 안을 선택(그리기가 그 안으로만), 꺼지면 선택 해제. 그리는 중이면 다음에.</summary>
@@ -1364,16 +1528,18 @@ public sealed class PixelModelDialog : DialogBase
 }
 
 /// <summary>'정면에서 이 면': 정면 그림을 흐리게 크게 보이고, 고른 면이 드러나는 칸을 파란 테두리로 표시한다.</summary>
-internal sealed class PixelModelGuide : Control
+internal sealed class FrontSpotView : Control
 {
     private static readonly IPen MarkPen = AppTheme.Pen(AppTheme.AccentColor, 2);
     private static readonly IPen OtherPen = AppTheme.Pen(AppTheme.FavoriteColor, 1.5);
     private WriteableBitmap? _bmp;
     private IReadOnlyList<(int X, int Y)> _marks = [], _others = [];
+    private IReadOnlyList<IPen>? _markPens;
 
     /// <param name="marks">고른 면이 드러나는 칸(파랑).</param>
     /// <param name="others">같은 쪽 다른 겹의 칸(노랑).</param>
-    public void Show(PixelImage front, IReadOnlyList<(int X, int Y)> marks, IReadOnlyList<(int X, int Y)> others)
+    /// <param name="markColors">칸마다 색(<paramref name="marks"/>와 같은 차례 — 한 캔버스 안의 높이가 다른 면을 캔버스 테두리와 같은 색으로), null이면 모두 파랑.</param>
+    public void Show(PixelImage front, IReadOnlyList<(int X, int Y)> marks, IReadOnlyList<(int X, int Y)> others, IReadOnlyList<Color>? markColors = null)
     {
         if (_bmp is { } old && old.PixelSize.Width == front.Width && old.PixelSize.Height == front.Height) ImageUtil.CopyToBitmap(front, old);
         else
@@ -1383,6 +1549,7 @@ internal sealed class PixelModelGuide : Control
         }
         _marks = marks;
         _others = others;
+        _markPens = markColors is null ? null : [.. markColors.Select(c => AppTheme.Pen(c, 2))];
         InvalidateVisual();
     }
 
@@ -1396,6 +1563,7 @@ internal sealed class PixelModelGuide : Control
         double s = dest.Width / _bmp.PixelSize.Width;
         Rect Cell(int x, int y) => new Rect(dest.X + x * s, dest.Y + y * s, s, s).Deflate(Math.Min(1, s / 4));
         foreach (var (x, y) in _others) g.DrawRectangle(null, OtherPen, Cell(x, y));
-        foreach (var (x, y) in _marks) g.DrawRectangle(null, MarkPen, Cell(x, y));
+        for (int i = 0; i < _marks.Count; i++)
+            g.DrawRectangle(null, _markPens is { } pens && i < pens.Count ? pens[i] : MarkPen, Cell(_marks[i].X, _marks[i].Y));
     }
 }

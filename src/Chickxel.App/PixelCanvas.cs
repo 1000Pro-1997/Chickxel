@@ -58,6 +58,9 @@ public sealed partial class PixelCanvas : Control
     private static readonly IPen LassoPreviewBackPen = AppTheme.Pen(Color.FromArgb(150, 0, 0, 0), 2.5);
     /// <summary><see cref="GuideRegion"/> 테두리(파란 실선, 어두운 바탕선 위).</summary>
     private static readonly IPen GuideRegionPen = AppTheme.Pen(Color.FromRgb(70, 160, 255), 1.5);
+    /// <summary><see cref="VectorGuides"/> 선(강조색, 고른 것은 노랑).</summary>
+    private static readonly IPen VectorGuidePen = AppTheme.Pen(AppTheme.AccentColor, 1.5);
+    private static readonly IPen VectorGuideSelectedPen = AppTheme.Pen(AppTheme.FavoriteColor, 2.5);
     /// <summary>파일 끌어 오기: 캔버스 둘레 강조(강조색)와 그림이 들어갈 자리(강조색 점선, 옅게 채움).</summary>
     private static readonly IPen DropHighlightPen = AppTheme.Pen(Color.FromArgb(200, AppTheme.AccentColor.R, AppTheme.AccentColor.G, AppTheme.AccentColor.B), 2);
     private static readonly IPen DropGhostPen = AppTheme.Pen(AppTheme.AccentColor, 1.5, Dash);
@@ -221,6 +224,46 @@ public sealed partial class PixelCanvas : Control
             InvalidateVisual();
         }
     }
+    private IReadOnlyList<(PixelMask Region, Color Color)>? _guideSurfaces;
+    private List<(List<(Point A, Point B)> Outline, PixelMask Region, IPen Pen)>? _guideSurfaceOutlines;
+
+    /// <summary>
+    /// 캔버스 위에 영역마다 그 색 실선 테두리로 보일 안내 영역들(이미지 좌표, 테두리는 영역 안쪽으로 조금 들여 그려 맞닿은 영역도 둘 다 보임, null이면 없음)
+    /// — 픽셀로 3D 만들기에서 한 캔버스 안의 높이가 다른 면.
+    /// </summary>
+    public IReadOnlyList<(PixelMask Region, Color Color)>? GuideSurfaces
+    {
+        get => _guideSurfaces;
+        set
+        {
+            _guideSurfaces = value;
+            _guideSurfaceOutlines = null;
+            InvalidateVisual();
+        }
+    }
+    private IReadOnlyList<(IReadOnlyList<System.Numerics.Vector2> Points, bool Closed, bool Selected)>? _vectorGuides;
+
+    /// <summary>캔버스 위에 가는 선으로 보일 벡터 모양들(이미지 좌표 꺾은선, 고른 것은 굵은 노랑, null이면 없음) — 픽셀로 3D 만들기의 곧은 선.</summary>
+    public IReadOnlyList<(IReadOnlyList<System.Numerics.Vector2> Points, bool Closed, bool Selected)>? VectorGuides
+    {
+        get => _vectorGuides;
+        set
+        {
+            _vectorGuides = value;
+            InvalidateVisual();
+        }
+    }
+
+    /// <summary>칠하는 색으로 그은 선 도형이 칠해진 직후(실행 취소 단계가 닫히기 전) — 양 끝과 칠한 칸. 다른 도형·곡선은 알리지 않음.</summary>
+    public event Action<DrawnVector>? VectorDrawn;
+
+    /// <summary>
+    /// 그은 곧은 선: 양 끝 칸 가운데(이미지 좌표), 선 두께, 칠한 칸, 다시 연 선이면 그때 넘긴 표(<see cref="EditVectorPath"/>, 아니면 null).
+    /// </summary>
+    public readonly record struct DrawnVector(System.Numerics.Vector2 A, System.Numerics.Vector2 B, float Width, IReadOnlyList<Point> Cells, object? Edits);
+
+    /// <summary>그리는 곧은 선(선 도형, 연필 Shift+클릭 직선)의 시작·끝점(Shift 각도 고정 반영)·칠한 칸(획을 마칠 때 곧은 선으로 알림).</summary>
+    private (Point Start, Point End, List<Point> Cells)? _shapeVector;
     /// <summary>그라데이션 도구로 끄는 중인 끝점(이미지 좌표, Shift 각도 고정 반영).</summary>
     private Point _gradientEnd;
 
@@ -1082,6 +1125,8 @@ public sealed partial class PixelCanvas : Control
         if (pivots && !_peekPrevious) DrawAllPivots(g);
         else if (_ctx.Tool == ToolKind.Pivot && _ctx.IsArrangeParentSelected && !_peekPrevious) DrawPartPivots(g);
         if (pivots || _ctx.Tool == ToolKind.Pivot && !_ctx.IsTilemapSelected) DrawPivot(g);
+        if (_vectorGuides is { Count: > 0 } vectors && !_ctx.IsTransforming) DrawVectorGuides(g, vectors);
+        if (_guideSurfaces is { Count: > 0 } surfaces && !_ctx.IsTransforming) DrawGuideSurfaces(g, surfaces);
         if (_guideRegion is { } guideRegion && !_ctx.IsTransforming) DrawGuideRegion(g, guideRegion);
         if (_ctx.IsTransforming) { if (!_peekPrevious) DrawTransform(g); }
         else if (_ctx.Selection.HasSelection) DrawSelection(g);
@@ -1755,6 +1800,67 @@ public sealed partial class PixelCanvas : Control
 
         // 픽셀 모서리를 화면 픽셀 가운데로(1px 선이 번지지 않게).
         Avalonia.Point OutlinePoint(Point p) => new(_offset.X + p.X * _zoom + 0.5, _offset.Y + p.Y * _zoom + 0.5);
+    }
+
+    /// <summary><see cref="VectorGuides"/>: 꺾은선마다 어두운 바탕선 위에 강조색(고른 것은 노랑) 선.</summary>
+    private void DrawVectorGuides(DrawingContext g, IReadOnlyList<(IReadOnlyList<System.Numerics.Vector2> Points, bool Closed, bool Selected)> vectors)
+    {
+        foreach (var (points, closed, selected) in vectors.OrderBy(v => v.Selected))
+        {
+            if (points.Count < 2) continue;
+            var geo = new StreamGeometry();
+            using (var c = geo.Open())
+            {
+                Avalonia.Point Screen(System.Numerics.Vector2 p) => new(_offset.X + p.X * _zoom, _offset.Y + p.Y * _zoom);
+                c.BeginFigure(Screen(points[0]), false);
+                for (int i = 1; i < points.Count; i++) c.LineTo(Screen(points[i]));
+                c.EndFigure(closed);
+            }
+            g.DrawGeometry(null, LassoPreviewBackPen, geo);
+            g.DrawGeometry(null, selected ? VectorGuideSelectedPen : VectorGuidePen, geo);
+        }
+    }
+
+    /// <summary>
+    /// 칠하는 색으로 그은 곧은 선(선 도형, 연필·그라데이션 연필의 Shift+클릭 직선)이면 획을 마치기 직전에 양 끝 칸 가운데를 잇는 곧은 선으로 알린다
+    /// (점 하나면 알리지 않음, 다른 도형은 그냥 픽셀).
+    /// </summary>
+    private void NotifyShapeVector()
+    {
+        if (_shapeVector is not { } e || VectorDrawn is null || _strokeColor.A == 0 || e.End == e.Start) return;
+        VectorDrawn(new DrawnVector(new(e.Start.X + 0.5f, e.Start.Y + 0.5f), new(e.End.X + 0.5f, e.End.Y + 0.5f), _ctx.BrushSize, e.Cells, null));
+    }
+
+    /// <summary>다시 연 곧은 선(<see cref="EditVectorPath"/>)을 칠한 뒤 고친 양 끝으로 알린다.</summary>
+    private void NotifyEditedVector(CurvePenDraft draft, List<Point> pixels)
+    {
+        if (VectorDrawn is null || draft.Edits is null || draft.Nodes.Count < 2) return;
+        var (a, b) = (draft.Nodes[0].Point, draft.Nodes[^1].Point);
+        VectorDrawn(new DrawnVector(new((float)a.X, (float)a.Y), new((float)b.X, (float)b.Y), draft.Width, pixels, draft.Edits));
+    }
+
+    /// <summary><see cref="GuideSurfaces"/>: 영역마다 그 색 테두리를 영역 안쪽으로 조금 들여서(맞닿은 두 영역의 테두리가 겹치지 않게).</summary>
+    private void DrawGuideSurfaces(DrawingContext g, IReadOnlyList<(PixelMask Region, Color Color)> surfaces)
+    {
+        _guideSurfaceOutlines ??= [.. surfaces.Select(s => (MaskOutline(s.Region), s.Region, (IPen)AppTheme.Pen(s.Color, 1.5)))];
+        double inset = Math.Min(3, _zoom / 4);
+        foreach (var (outline, region, pen) in _guideSurfaceOutlines)
+        {
+            var geo = new StreamGeometry();
+            using (var c = geo.Open())
+                foreach (var (a, b) in outline)
+                {
+                    // 안쪽: 가로 선분은 시작 칸이 들어 있으면 아래, 세로 선분은 시작 칸이 들어 있으면 오른쪽
+                    double d = region.Contains(a.X, a.Y) ? inset : -inset;
+                    bool across = a.Y == b.Y;
+                    double ox = across ? 0 : d, oy = across ? d : 0;
+                    c.BeginFigure(new Avalonia.Point(_offset.X + a.X * _zoom + ox + 0.5, _offset.Y + a.Y * _zoom + oy + 0.5), false);
+                    c.LineTo(new Avalonia.Point(_offset.X + b.X * _zoom + ox + 0.5, _offset.Y + b.Y * _zoom + oy + 0.5));
+                    c.EndFigure(false);
+                }
+            g.DrawGeometry(null, LassoPreviewBackPen, geo);
+            g.DrawGeometry(null, pen, geo);
+        }
     }
 
     /// <summary><see cref="GuideRegion"/>의 테두리를 파란 실선으로.</summary>
@@ -2449,6 +2555,8 @@ public sealed partial class PixelCanvas : Control
                     BeginCurveBend();
                     break;
                 }
+                if (_strokeTool == ToolKind.Shape) NotifyShapeVector();
+                _shapeVector = null;
                 EndPixelStroke();
                 break;
             case DragMode.Fill:
@@ -2584,6 +2692,7 @@ public sealed partial class PixelCanvas : Control
     private void BeginPixelStroke(ToolKind tool, MouseButton button, Point start)
     {
         _ctx.CommitFloating();
+        _shapeVector = null;
         _ctx.BeginStroke();
         var img = _ctx.EditImage!;
         _strokeBase = img.Clone();

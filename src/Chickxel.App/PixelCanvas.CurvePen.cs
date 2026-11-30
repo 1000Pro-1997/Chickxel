@@ -52,6 +52,11 @@ public sealed partial class PixelCanvas
         public List<Point>? Pixels { get; set; }
         /// <summary><see cref="Pixels"/>를 만들 때의 픽셀 퍼펙트 설정(바뀌면 다시 셈).</summary>
         public bool PixelsPerfect { get; set; }
+        /// <summary>다시 연 곧은 선(<see cref="EditVectorPath"/>): 칠하기 전에 지울 예전 칸, 그때 색, 선 두께, 알릴 때 돌려줄 표.</summary>
+        public IReadOnlyList<Point>? Erase { get; init; }
+        public Color32? Color { get; init; }
+        public float Width { get; init; } = 1;
+        public object? Edits { get; init; }
 
         /// <summary>손으로 고친 경로로 바꾼다(다시 맞추지 않음).</summary>
         public void Edit(List<BezierNode> nodes)
@@ -263,6 +268,43 @@ public sealed partial class PixelCanvas
         return draft.Pixels;
     }
 
+    /// <summary>칠할 칸: 미리 보던 선(다시 연 곧은 선이면 양 끝만 남겨 곧게)에 그 선의 두께를 입힌다.</summary>
+    private List<Point> CurvePenStrokePixels(CurvePenDraft draft)
+    {
+        if (draft.Edits is not null && (draft.Nodes.Count != 2 || draft.Closed || !draft.Nodes.All(n => n.InRetracted && n.OutRetracted)))
+        {
+            draft.Edit([BezierNode.At(draft.Nodes[0].Point), BezierNode.At(draft.Nodes[^1].Point)]);
+            draft.Closed = false;
+        }
+        var pixels = CurvePenPixels(draft);
+        int width = (int)MathF.Round(draft.Width);
+        if (width <= 1) return pixels;
+        var set = new HashSet<Point>();
+        var wide = new List<Point>();
+        foreach (var p in pixels)
+            foreach (var b in Chickxel.Core.Edit.Raster.Brush(p.X, p.Y, width, _ctx.BrushShape))
+                if (set.Add(b)) wide.Add(b);
+        return wide;
+    }
+
+    /// <summary>
+    /// 곧은 선을 곡선 펜 손잡이로 다시 연다(도구를 곡선 펜으로, 양 끝 점 둘): 끝점을 옮기고 확정하면 예전 칸 <paramref name="erase"/>를 지우고
+    /// 고친 양 끝을 잇는 곧은 선을 <paramref name="color"/>·두께 <paramref name="width"/>로 칠한 뒤 <see cref="VectorDrawn"/>에 <paramref name="edits"/>를 실어 알린다. 취소하면 그대로.
+    /// </summary>
+    public void EditVectorPath(System.Numerics.Vector2 a, System.Numerics.Vector2 b, float width, IReadOnlyList<Point> erase, Color32 color, object edits)
+    {
+        _ctx.Tool = ToolKind.CurvePen;
+        CommitCurve();
+        _curvePen = new CurvePenDraft(MouseButton.Left)
+        {
+            Cell = (_ctx.CurrentLayer, _ctx.CurrentFrame), Nodes = [BezierNode.At((a.X, a.Y)), BezierNode.At((b.X, b.Y))],
+            Erase = erase, Color = color, Width = width, Edits = edits,
+        };
+        _curvePenSelected = null;
+        Message?.Invoke(this, UiStrings.CurvePen_Pending);
+        InvalidateVisual();
+    }
+
     /// <summary>미리 보던 경로를 칠한다(실행취소 한 단계). 미리 보던 경로가 없었으면 false.</summary>
     private bool CommitCurvePen()
     {
@@ -272,9 +314,14 @@ public sealed partial class PixelCanvas
         // 빈 셀은 EditImage가 null이지만 획을 시작하면(BeginPixelStroke) 셀이 생긴다.
         if (_ctx.CanEdit && !_ctx.IsArrangeParentSelected && !_ctx.IsTilemapSelected)
         {
-            var pixels = CurvePenPixels(draft);
+            var pixels = CurvePenStrokePixels(draft);
             BeginPixelStroke(ToolKind.CurvePen, draft.Button, pixels.Count > 0 ? pixels[0] : Point.Empty);
+            if (draft.Color is { } color) _strokeColor = color;
+            if (draft.Erase is { } erase)
+                foreach (var m in erase)
+                    if (_ctx.Selection.Clip is not { } clip || clip.Contains(m)) Put(_ctx.EditImage!, m, Color32.Transparent);
             Plot(_ctx.EditImage!, Targets(pixels), _strokeColor, _ctx.Selection.Clip);
+            NotifyEditedVector(draft, pixels);
             _ctx.NotifyPixels();
             EndPixelStroke();
         }

@@ -99,6 +99,28 @@ public static class Shapes
     public static Point SnapLineEnd(Point start, Point end) => Raster.SnapAngle(start, end, LineSnapDegrees);
 
     /// <summary>
+    /// 곡선(<see cref="Curve"/>)이 지나는 이어진 자리를 <paramref name="steps"/>등분한 점들(칸 번호 좌표 — 칸 가운데가 정수, 처음·끝 포함).
+    /// 칠한 1픽셀 선이 아니라 그 선이 따르는 곡선 자체(벡터로 기억할 때).
+    /// </summary>
+    public static List<(double X, double Y)> CurvePath(Point a, Point b, Point through, bool arc, int steps = 32)
+    {
+        var pts = new List<(double, double)>(steps + 1);
+        if (arc && ArcThrough(a, b, through) is { } circle)
+        {
+            var (ux, uy, r, start, sweep) = circle;
+            for (int k = 0; k <= steps; k++) pts.Add((ux + r * Math.Cos(start + sweep * k / steps), uy + r * Math.Sin(start + sweep * k / steps)));
+            return pts;
+        }
+        double cx = 2 * through.X - (a.X + b.X) / 2.0, cy = 2 * through.Y - (a.Y + b.Y) / 2.0;
+        for (int k = 0; k <= steps; k++)
+        {
+            double t = (double)k / steps, u = 1 - t;
+            pts.Add((u * u * a.X + 2 * u * t * cx + t * t * b.X, u * u * a.Y + 2 * u * t * cy + t * t * b.Y));
+        }
+        return pts;
+    }
+
+    /// <summary>
     /// 곡선: <paramref name="a"/>에서 <paramref name="b"/>까지 <paramref name="through"/>를 지난다.
     /// 보통은 2차 베지어(가운데 t = ½가 through를 지남), <paramref name="arc"/>면 세 점을 지나는 원의 호(Shift).
     /// 끊김 없는 1픽셀 선이다. <paramref name="orthogonal"/>면 ㄱ자 4방향으로 잇고, 아니면 계단 모서리의 겹 픽셀을 뺀다(픽셀 퍼펙트).

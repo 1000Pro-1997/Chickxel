@@ -313,16 +313,16 @@ internal static class TilemapShots
         var ts = Sandbox(main);
         ShotKit.Call(main, "EditTileImageOnCanvas", ts.Key, TileAt(ts, 0, 0));
         k.Settle(600);
-        // 나무 그림(차지 칸 기준 x -8~24, y -28~16)이 다 보이게 확대하고 그 가운데를 캔버스 가운데에 둔다
+        // 캔버스 = 나무 그림 전체(피벗 = 그림 가운데). 다 보이게 확대하고 그림 가운데를 화면 가운데에 둔다
         var pc = ShotKit.Get<PixelCanvas>(main, "_canvas");
+        var p = Ctx(main).Project!;
         const int zoom = 8;
         pc.SetZoom(zoom);
         k.Settle(300);
-        ShotKit.Set(pc, "_offset", new DPoint((int)(pc.Bounds.Width / 2 - 8 * zoom), (int)(pc.Bounds.Height / 2 + 6 * zoom)));
+        ShotKit.Set(pc, "_offset", new DPoint((int)(pc.Bounds.Width / 2 - p.Width / 2.0 * zoom), (int)(pc.Bounds.Height / 2 - p.Height / 2.0 * zoom)));
         pc.InvalidateVisual();
         k.Settle(400);
         var canvas = Canvas(main);
-        var p = Ctx(main).Project!;
         var tl = CanvasPoint(main, 0, 0);
         var br = CanvasPoint(main, p.Width, p.Height);
         var bar = ShotKit.All<Button>(main).First(b => Has(b, UiStrings.TileImage_Save)).FindAncestorOfType<Border>()!;
@@ -330,9 +330,14 @@ internal static class TilemapShots
         var tab = ShotKit.All<TextBlock>(main).First(t => t.Text?.StartsWith(title, StringComparison.Ordinal) == true && t.IsEffectivelyVisible);
         var area = ShotKit.Bounds(tab, main).Union(ShotKit.Bounds(canvas, main));
         area = new Rect(ShotKit.Bounds(canvas, main).X, area.Y - 6, ShotKit.Bounds(canvas, main).Width, area.Height + 6);
-        // ① 탭 ② 캔버스 = 차지 칸 ③ 캔버스 밖 그림 ④ 타일에 저장
-        var image = new Rect(CanvasPoint(main, -8, -28), CanvasPoint(main, 24, 16));
-        k.Save(main, crop: area, marks: [ShotKit.Bounds(tab, main).Inflate(new Thickness(8, 4)), new Rect(tl, br), new Rect(image.X, image.Y, image.Width, tl.Y - image.Y), FindButton(bar, UiStrings.TileImage_Save)]);
+        // ① 탭 ② 캔버스 = 타일 그림 ③ 파란 테두리 = 지도에 놓인 칸 ④ 타일에 저장
+        var def = ts.Find(TileAt(ts, 0, 0))!;
+        var size = new System.Drawing.Size(def.Width * ts.CellWidth, def.Height * ts.CellHeight);
+        // 앱의 TileImagePlacement.FootprintAt과 같은 셈(피벗 = 그림 가운데가 칸 가운데)
+        static int R(float v) => (int)Math.Round(v, MidpointRounding.AwayFromZero);
+        var at = new System.Drawing.Point(-R(size.Width / 2f - p.Width / 2f), -R(size.Height / 2f - p.Height / 2f));
+        var cell = new Rect(CanvasPoint(main, at.X, at.Y), CanvasPoint(main, at.X + size.Width, at.Y + size.Height)).Inflate(3);
+        k.Save(main, crop: area, marks: [ShotKit.Bounds(tab, main).Inflate(new Thickness(8, 4)), new Rect(tl, br).Inflate(6), cell, FindButton(bar, UiStrings.TileImage_Save)]);
     }
 
     // ───────────── 자동 타일 · 움직이는 타일 ─────────────

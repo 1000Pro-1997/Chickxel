@@ -46,12 +46,13 @@ public enum PixelModelShape
 /// </summary>
 public sealed class PixelModelFace
 {
-    internal PixelModelFace(PixelModelSide side, int layer, bool[] covers, PixelImage canvas)
+    internal PixelModelFace(PixelModelSide side, int layer, bool[] covers, PixelImage canvas, List<PixelModelGuide>? guides = null)
     {
         Side = side;
         Layer = layer;
         Covers = covers;
         Canvas = canvas;
+        Guides = guides ?? [];
         First = Array.IndexOf(covers, true);
         Last = Array.LastIndexOf(covers, true);
     }
@@ -72,6 +73,8 @@ public sealed class PixelModelFace
     public int Last { get; }
     public int LineCount => Covers.Count(c => c);
     public PixelImage Canvas { get; internal set; }
+    /// <summary>이 캔버스에 선 도형으로 그은 곧은 선(그린 차례 — <see cref="PixelModelGuide"/>).</summary>
+    public List<PixelModelGuide> Guides { get; internal set; }
 
     /// <summary>
     /// 맞은편 면과 함께 그렸을 때 이 면이 맡는 칸 수(이 쪽 끝에서 센 칸 — 그 칸은 이 면의 모양만, 나머지는 맞은편 면을 따름).
@@ -147,7 +150,7 @@ public sealed class PixelModelFace
         }
     }
 
-    internal PixelModelFace Clone() => new(Side, Layer, (bool[])Covers.Clone(), Canvas.Clone()) { Number = Number, Reach = Reach };
+    internal PixelModelFace Clone() => new(Side, Layer, (bool[])Covers.Clone(), Canvas.Clone(), [.. Guides]) { Number = Number, Reach = Reach, Mask = Mask };
 }
 
 /// <summary>
@@ -158,7 +161,7 @@ public sealed class PixelModelFace
 /// 그런 면도 없으면 <see cref="Shape"/>대로 곧게 밀거나 둥글게 돌린다.
 /// <para>좌표: x 오른쪽, y 아래(그림 줄), z 정면에서 뒤로(0 = 정면). 3D로 내보낼 때는 +Y 위, 정면이 +Z 쪽(<see cref="ModelScene"/> 규칙).</para>
 /// </summary>
-public sealed class PixelModel
+public sealed partial class PixelModel
 {
     /// <summary>정면 너비·높이와 깊이의 최대 칸 수.</summary>
     public const int MaxSize = 128;
@@ -193,13 +196,15 @@ public sealed class PixelModel
         ArgumentNullException.ThrowIfNull(front);
         CheckSize(front.Width, front.Height, depth);
         Front = front;
+        FrontGuides = [];
         Depth = depth;
         Analyse([]);
     }
 
-    private PixelModel(PixelImage front, int depth, PixelModelShape shape)
+    private PixelModel(PixelImage front, List<PixelModelGuide> frontGuides, int depth, PixelModelShape shape)
     {
         Front = front;
+        FrontGuides = frontGuides;
         Depth = depth;
         Shape = shape;
     }
@@ -212,11 +217,13 @@ public sealed class PixelModel
 
     /// <summary>정면 그림(고치면 <see cref="FrontChanged"/>를 부른다).</summary>
     public PixelImage Front { get; private set; }
+    /// <summary>정면 캔버스에 그은 곧은 선(<see cref="PixelModelFace.Guides"/>와 같음).</summary>
+    public List<PixelModelGuide> FrontGuides { get; private set; }
     public int Width => Front.Width;
     public int Height => Front.Height;
     /// <summary>깊이(칸 수, 정면에서 뒤로).</summary>
     public int Depth { get; private set; }
-    public PixelModelShape Shape { get; set; } = PixelModelShape.Auto;
+    public PixelModelShape Shape { get; set; } = PixelModelShape.Straight;
     /// <summary>
     /// 생략한 면의 최대 두께(칸 수, 0 = 깊이 전체). 깊이 가운데에 두고, 곧게는 이 두께만큼, 둥글게는 가장 넓은 줄이 이 두께가 되게 돌린다. 깊이보다 크면 깊이까지.
     /// </summary>
@@ -237,7 +244,7 @@ public sealed class PixelModel
 
     public PixelModel Clone()
     {
-        var copy = new PixelModel(Front.Clone(), Depth, Shape) { AutoDepth = AutoDepth, FrontReach = FrontReach };
+        var copy = new PixelModel(Front.Clone(), [.. FrontGuides], Depth, Shape) { AutoDepth = AutoDepth, FrontReach = FrontReach };
         foreach (var (key, canvas) in _inner) copy._inner[key] = canvas.Clone();
         copy._faces.AddRange(_faces.Select(f => f.IsInner ? copy.InnerFace(f.Side, f.Layer, f.Mask!) : f.Clone()));
         copy._retired.AddRange(_retired.Select(f => f.Clone()));
@@ -284,6 +291,7 @@ public sealed class PixelModel
             _inner[key] = moved;
         }
         Front = front;
+        FrontGuides = [.. FrontGuides.Select(g => g.Moved(offsetX, offsetY))];
         Analyse(old);
     }
 
@@ -295,7 +303,18 @@ public sealed class PixelModel
         int old = Depth;
         Depth = depth;
         foreach (var f in _faces.Concat(_retired))
-            if (!f.IsBack) f.Canvas = Redepth(f, old, depth);
+            if (f.Side is not (PixelModelSide.Back or PixelModelSide.Front))
+            {
+                f.Canvas = Redepth(f, old, depth);
+                // 정면이 캔버스 오른쪽(왼쪽 면)·아래쪽(윗면) 끝이면 깊이가 는 만큼 모양도 옮김
+                int shift = depth - old;
+                f.Guides = f.Side switch
+                {
+                    PixelModelSide.Left => [.. f.Guides.Select(g => g.Moved(shift, 0))],
+                    PixelModelSide.Top => [.. f.Guides.Select(g => g.Moved(0, shift))],
+                    _ => f.Guides,
+                };
+            }
     }
 
     private PixelImage Redepth(PixelModelFace f, int oldDepth, int depth)
@@ -348,24 +367,11 @@ public sealed class PixelModel
             var covers = new bool[lines];
             for (int i = 0; i < f.Covers.Length; i++)
                 if (f.Covers[i] && (uint)(i + shift) < (uint)lines) covers[i + shift] = true;
-            PixelImage canvas;
-            if (vertical)
-            {
-                canvas = new PixelImage(width, Depth);
-                canvas.Blit(f.Canvas, dx, 0);
-            }
-            else if (f.IsBack)
-            {
-                // 뒤에서 본 그림이라 정면 x가 오른쪽에서부터: 새 캔버스 x = 새 너비 − 1 − (x + dx)
-                canvas = new PixelImage(width, height);
-                canvas.Blit(f.Canvas, width - Width - dx, dy);
-            }
-            else
-            {
-                canvas = new PixelImage(Depth, height);
-                canvas.Blit(f.Canvas, 0, dy);
-            }
-            list.Add(new PixelModelFace(f.Side, f.Layer, covers, canvas) { Reach = f.Reach });
+            // 뒤에서 본 그림은 정면 x가 오른쪽에서부터: 새 캔버스 x = 새 너비 − 1 − (x + dx)
+            var (ox, oy, cw, ch) = vertical ? (dx, 0, width, Depth) : f.IsBack ? (width - Width - dx, dy, width, height) : (0, dy, Depth, height);
+            var canvas = new PixelImage(cw, ch);
+            canvas.Blit(f.Canvas, ox, oy);
+            list.Add(new PixelModelFace(f.Side, f.Layer, covers, canvas, [.. f.Guides.Select(g => g.Moved(ox, oy))]) { Reach = f.Reach });
         }
         return list;
     }
@@ -564,6 +570,7 @@ public sealed class PixelModel
             if (usedNew[i] || usedOld[j]) continue;
             usedNew[i] = usedOld[j] = true;
             _faces[i].Canvas = old[j].Canvas;
+            _faces[i].Guides = old[j].Guides;
             _faces[i].Reach = old[j].Reach;
         }
         _retired.Clear();
@@ -664,7 +671,7 @@ public sealed class PixelModel
         for (int x = 0; x < w; x++)
             vertCols[x] = [.. Enumerable.Range(0, _faces.Count).Where(i => _faces[i].IsVertical && drawn[i][x])];
         // 정면·뒷면이 깊이를 나눠 맡는다: 정면 몫 깊이까지는 정면 그림, 그 뒤는 뒷면 그림(뒷면을 그리지 않은 줄은 정면 그림 그대로)
-        int backFrom = Shares(FrontReach, _faces[_back].Reach, d).A;
+        int backFrom = BackFrom;
 
         var filled = new bool[w * h * d];
         for (int y = 0; y < h; y++)
@@ -672,37 +679,21 @@ public sealed class PixelModel
             {
                 int p = y * w + x;
                 if (!_solid[p]) continue;
+                var r = Rule(p, drawn, sideRows, vertCols);
                 bool frontHas = Front.Pixels[p].A > 0;
-                bool backHas = drawn[_back][y] ? _faces[_back].At(y, x).A > 0 : frontHas;
-                int lf = _left[p], rf = _right[p], tf = _top[p], bf = _bottom[p];
-                bool ownL = drawn[lf][y], ownR = drawn[rf][y], ownT = drawn[tf][x], ownB = drawn[bf][x];
-                bool side = ownL || ownR || sideRows[y].Length > 0, vert = ownT || ownB || vertCols[x].Length > 0;
-                // 맞은편 두 면을 다 그린 덩어리: 한쪽 끝에서 그 면 몫만큼은 그 면만, 맞은편 끝에서 맞은편 몫만큼은 맞은편만, 사이는 둘 다
-                bool useL = ownL, useR = ownR, useT = ownT, useB = ownB;
-                if (ownL && ownR)
-                {
-                    var (lc, rc) = Shares(_faces[lf].Reach, _faces[rf].Reach, _runEnd[p] - _runStart[p] + 1);
-                    if (x - _runStart[p] < lc) useR = false;
-                    else if (_runEnd[p] - x < rc) useL = false;
-                }
-                if (ownT && ownB)
-                {
-                    var (tc, bc) = Shares(_faces[tf].Reach, _faces[bf].Reach, _colEnd[p] - _colStart[p] + 1);
-                    if (y - _colStart[p] < tc) useB = false;
-                    else if (_colEnd[p] - y < bc) useT = false;
-                }
+                bool backHas = r.BackRow ? _faces[_back].At(y, x).A > 0 : frontHas;
                 for (int z = 0; z < d; z++)
                 {
                     bool ok;
-                    if (!side && !vert) ok = Auto(p, x, z);
+                    if (!r.Side && !r.Vert) ok = Auto(p, x, z);
                     else
                     {
                         ok = true;
-                        if (ownL || ownR) ok = (!useL || _faces[lf].At(y, z).A > 0) && (!useR || _faces[rf].At(y, z).A > 0);
-                        else if (side) ok = Any(sideRows[y], y, z);
-                        if (ok && vert)
-                            ok = ownT || ownB
-                                ? (!useT || _faces[tf].At(x, z).A > 0) && (!useB || _faces[bf].At(x, z).A > 0)
+                        if (r.OwnSide) ok = (!r.UseL || _faces[r.Lf].At(y, z).A > 0) && (!r.UseR || _faces[r.Rf].At(y, z).A > 0);
+                        else if (r.Side) ok = Any(sideRows[y], y, z);
+                        if (ok && r.Vert)
+                            ok = r.OwnVert
+                                ? (!r.UseT || _faces[r.Tf].At(x, z).A > 0) && (!r.UseB || _faces[r.Bf].At(x, z).A > 0)
                                 : Any(vertCols[x], x, z);
                     }
                     if (ok) ok = z < backFrom ? frontHas : backHas;
@@ -710,6 +701,38 @@ public sealed class PixelModel
                 }
             }
         return new PixelModelSolid(this, filled, drawn, sideRows, vertCols);
+    }
+
+    /// <summary>정면 몫 깊이(그 깊이부터 뒷면 그림을 따름).</summary>
+    private int BackFrom => Shares(FrontReach, _faces[_back].Reach, Depth).A;
+
+    /// <summary>
+    /// 정면 칸 하나의 깊이 규칙: 어느 옆면(Lf·Rf)·윗면·아랫면(Tf·Bf)이 그 칸의 깊이를 깎는지(맞은편 두 면을 다 그렸으면 몫으로 나눠 한쪽만),
+    /// 그 줄을 다른 면이 그렸는지(Side·Vert — 둘 다 없으면 자동 모양), 뒷면을 그린 줄인지(BackRow). 칸 덩어리와 매끈한 표면이 같이 쓴다.
+    /// </summary>
+    private readonly record struct CellRule(int Lf, int Rf, int Tf, int Bf, bool OwnSide, bool OwnVert, bool UseL, bool UseR, bool UseT, bool UseB, bool Side, bool Vert, bool BackRow);
+
+    private CellRule Rule(int p, bool[][] drawn, int[][] sideRows, int[][] vertCols)
+    {
+        int x = p % Width, y = p / Width;
+        int lf = _left[p], rf = _right[p], tf = _top[p], bf = _bottom[p];
+        bool ownL = drawn[lf][y], ownR = drawn[rf][y], ownT = drawn[tf][x], ownB = drawn[bf][x];
+        // 맞은편 두 면을 다 그린 덩어리: 한쪽 끝에서 그 면 몫만큼은 그 면만, 맞은편 끝에서 맞은편 몫만큼은 맞은편만, 사이는 둘 다
+        bool useL = ownL, useR = ownR, useT = ownT, useB = ownB;
+        if (ownL && ownR)
+        {
+            var (lc, rc) = Shares(_faces[lf].Reach, _faces[rf].Reach, _runEnd[p] - _runStart[p] + 1);
+            if (x - _runStart[p] < lc) useR = false;
+            else if (_runEnd[p] - x < rc) useL = false;
+        }
+        if (ownT && ownB)
+        {
+            var (tc, bc) = Shares(_faces[tf].Reach, _faces[bf].Reach, _colEnd[p] - _colStart[p] + 1);
+            if (y - _colStart[p] < tc) useB = false;
+            else if (_colEnd[p] - y < bc) useT = false;
+        }
+        return new CellRule(lf, rf, tf, bf, ownL || ownR, ownT || ownB, useL, useR, useT, useB,
+            ownL || ownR || sideRows[y].Length > 0, ownT || ownB || vertCols[x].Length > 0, drawn[_back][y]);
     }
 
     private bool Any(int[] faces, int line, int z)
@@ -819,14 +842,16 @@ public sealed class PixelModel
     }
 
     /// <summary>저장해 둔 면 캔버스를 지금 면에 되돌린다(파일 읽기 — 맞추는 방법은 정면을 고칠 때와 같음, 크기가 다른 캔버스는 버림).</summary>
-    internal void Restore(IEnumerable<(PixelModelSide Side, int Layer, bool[] Covers, PixelImage Canvas, int? Reach)> saved)
+    internal void Restore(IEnumerable<(PixelModelSide Side, int Layer, bool[] Covers, PixelImage Canvas, List<PixelModelGuide> Guides, int? Reach)> saved)
     {
         var old = new List<PixelModelFace>();
-        foreach (var (side, layer, covers, canvas, reach) in saved)
+        foreach (var (side, layer, covers, canvas, guides, reach) in saved)
         {
             var probe = NewCanvas(side, Depth);
             if (canvas.Width != probe.Width || canvas.Height != probe.Height || covers.Length != (side is PixelModelSide.Top or PixelModelSide.Bottom ? Width : Height)) continue;
-            old.Add(new PixelModelFace(side, layer, covers, canvas) { Reach = reach });
+            // 안쪽 면은 캔버스만(드러나는 칸은 덩어리를 만든 뒤 — ApplyInner)
+            if (side == PixelModelSide.Front || side == PixelModelSide.Back && layer > 0) _inner[(side, layer)] = canvas;
+            else old.Add(new PixelModelFace(side, layer, covers, canvas, guides) { Reach = reach });
         }
         Analyse(old);
     }
@@ -835,6 +860,12 @@ public sealed class PixelModel
     internal IEnumerable<PixelModelFace> SavedFaces => _faces.Concat(_retired).Where(f => !f.IsInner && f.IsDrawn)
         .Concat(_inner.Where(e => !e.Value.IsRegionEmpty(e.Value.Bounds))
             .Select(e => new PixelModelFace(e.Key.Side, e.Key.Layer, Enumerable.Repeat(true, Height).ToArray(), e.Value)));
+
+    /// <summary>파일에서 읽은 정면 벡터 모양.</summary>
+    internal void RestoreFrontGuides(List<PixelModelGuide> guides) => FrontGuides = guides;
+
+    /// <summary>곧은 선이 하나라도 쓰이는지(정면이나 그린 면 — 없으면 칸 그대로의 각진 덩어리, <see cref="PixelModelSolid.Mesh"/>).</summary>
+    public bool HasGuides => FrontGuides.Count > 0 || _faces.Any(f => !f.IsInner && f.Guides.Count > 0 && f.IsDrawn);
 
     /// <summary>
     /// 덩어리에서 정면·뒷면 안쪽 면이 드러나는 칸: 정면 칸마다 깊이 방향 칸 줄이 몇 토막으로 갈라졌는지 보고, 앞에서 센 k번째(1부터) 토막의 앞면은 '정면 · 안쪽 k',
@@ -972,6 +1003,78 @@ public sealed class PixelModel
         return image;
     }
 
+    /// <summary>
+    /// 면 하나를 드러나는 자리로 나눈 것(줄 표시 — 길이 = <see cref="PixelModelFace.Covers"/>): 옆면은 덩어리 끝 칸의 x, 윗면·아랫면은 맨 위·아래 칸의 y를 보고,
+    /// 그 높이가 같은 줄끼리 한 묶음(떨어진 줄이라도 높이가 같으면 같은 면). 한 칸씩 계단지는 둥근 둘레처럼 높이가 한 칸씩 이어지는 것도 한 묶음이고,
+    /// 한 칸 넘게 벌어진 높이(망치 머리 아래와 손잡이 아래)만 다른 묶음. 뒷면이거나 묶음이 하나뿐이면 빈 목록. 줄 순서.
+    /// </summary>
+    public IReadOnlyList<bool[]> Surfaces(PixelModelFace face)
+    {
+        int fi = _faces.IndexOf(face);
+        if (fi < 0 || face.IsBack || face.IsInner) return [];
+        var level = new int[face.Covers.Length];
+        Array.Fill(level, -1);
+        foreach (var (x, y) in EdgeCells(face))
+            level[face.IsVertical ? x : y] = face.IsVertical ? y : x;
+        return GroupByHeight(level, null);
+    }
+
+    /// <summary>
+    /// 칸(또는 줄)마다의 높이 <paramref name="a"/>(와 <paramref name="b"/>, −1 = 없음)로 묶는다: 높이가 같은 것끼리, 그리고 높이가 한 칸씩 이어지는 것끼리 한 묶음
+    /// (자리는 보지 않음 — 떨어져 있어도 같은 높이면 같은 면). 묶음마다 표시 배열, 묶음이 하나뿐이면 빈 목록.
+    /// </summary>
+    private static IReadOnlyList<bool[]> GroupByHeight(int[] a, int[]? b)
+    {
+        var keys = new List<(int A, int B)>();
+        for (int i = 0; i < a.Length; i++)
+            if (a[i] >= 0 && !keys.Contains((a[i], b?[i] ?? 0))) keys.Add((a[i], b?[i] ?? 0));
+        var root = Enumerable.Range(0, keys.Count).ToArray();
+        int Find(int k) => root[k] == k ? k : root[k] = Find(root[k]);
+        for (int i = 0; i < keys.Count; i++)
+            for (int j = i + 1; j < keys.Count; j++)
+                if (Math.Abs(keys[i].A - keys[j].A) <= 1 && Math.Abs(keys[i].B - keys[j].B) <= 1) root[Find(j)] = Find(i);
+        var index = new Dictionary<int, int>();
+        var groups = new List<bool[]>();
+        for (int i = 0; i < a.Length; i++)
+        {
+            if (a[i] < 0) continue;
+            int r = Find(keys.IndexOf((a[i], b?[i] ?? 0)));
+            if (!index.TryGetValue(r, out int g))
+            {
+                index[r] = g = groups.Count;
+                groups.Add(new bool[a.Length]);
+            }
+            groups[g][i] = true;
+        }
+        return groups.Count > 1 ? groups : [];
+    }
+
+    /// <summary>
+    /// 정면·뒷면 캔버스의 층: 칸마다 그 자리 덩어리가 앞뒤로 어디서 어디까지인지(이쪽에서 처음 닿는 칸과 맞은편 끝 칸의 깊이)를 보고,
+    /// 그 두 깊이가 같은 칸끼리 한 층(떨어진 칸이라도 같은 높이면 같은 층, 한 칸씩 이어지는 깊이도 한 층 — <see cref="GroupByHeight"/>).
+    /// 뒷면에만 칠해 정면까지 오지 않는 곳, 옆면으로 깎아 얇아진 곳처럼 평면 그림으로는 같아 보이는 다른 두께를 보이는 데 쓴다.
+    /// 캔버스 칸(가로 × 세로) 표시 목록, 층이 하나뿐이면 빈 목록. <paramref name="face"/>가 null이면 정면, 옆면·윗면·아랫면은 빈 목록(<see cref="Surfaces"/>를 쓸 것).
+    /// </summary>
+    public IReadOnlyList<bool[]> Layers(PixelModelSolid solid, PixelModelFace? face)
+    {
+        ArgumentNullException.ThrowIfNull(solid);
+        if (face is { IsBack: false }) return [];
+        int w = face?.Canvas.Width ?? Width, h = face?.Canvas.Height ?? Height;
+        var near = new int[w * h];
+        var far = new int[w * h];
+        Array.Fill(near, -1);
+        for (int cy = 0; cy < h; cy++)
+            for (int cx = 0; cx < w; cx++)
+            {
+                if (Pick(solid, face, cx, cy) is not { } c || !solid.Filled(c.X, c.Y, c.Z)) continue;
+                int i = cy * w + cx, step = face is null ? -1 : 1, z = face is null ? Depth - 1 : 0;
+                while (!solid.Filled(c.X, c.Y, z)) z += step;
+                near[i] = c.Z;
+                far[i] = z;
+            }
+        return GroupByHeight(near, far);
+    }
+
     /// <summary>정면 그림 위에서 면이 드러나는 칸(옆면은 그 덩어리의 끝 칸, 윗면·아랫면은 맨 위·아래 칸, 뒷면은 모든 칸) — 어느 면을 그리는지 정면에 표시할 때.</summary>
     public IReadOnlyList<(int X, int Y)> EdgeCells(PixelModelFace face)
     {
@@ -1074,6 +1177,9 @@ public sealed class PixelModelSolid
     private readonly bool[] _filled;
     private readonly bool[][] _drawn;
     private readonly int[][] _sideRows, _vertCols;
+    internal bool[][] Drawn => _drawn;
+    internal int[][] SideRows => _sideRows;
+    internal int[][] VertCols => _vertCols;
 
     internal PixelModelSolid(PixelModel model, bool[] filled, bool[][] drawn, int[][] sideRows, int[][] vertCols)
     {
@@ -1162,9 +1268,13 @@ public sealed class PixelModelSolid
 
     private static readonly (int Dx, int Dy, int Dz)[] Steps = [(-1, 0, 0), (1, 0, 0), (0, -1, 0), (0, 1, 0), (0, 0, -1), (0, 0, 1)];
 
-    /// <summary>드러난 칸 면마다 네모(삼각형 둘) — 한 칸 = 1, 가운데가 원점, +Y 위, 정면이 +Z. 꼭짓점 색은 선형광.</summary>
+    /// <summary>
+    /// 삼각형 묶음 — 한 칸 = 1, 가운데가 원점, +Y 위, 정면이 +Z. 꼭짓점 색은 선형광. 곧은 선이 없으면 드러난 칸 면마다 네모(삼각형 둘),
+    /// 있으면(<see cref="PixelModel.HasGuides"/>) 그 선이 칠한 칸 계단을 양 끝 칸을 잇는 육각형으로 바꿔 깎은 표면.
+    /// </summary>
     public PosedMesh Mesh()
     {
+        if (_model.HasGuides) return _model.SmoothMesh(this);
         var pos = new List<Vector3>();
         var normals = new List<Vector3>();
         var colors = new List<Vector4>();
@@ -1204,7 +1314,7 @@ public sealed class PixelModelSolid
         return new PosedMesh([new PosedPrimitive([.. pos], [.. normals], null, [.. colors], [.. indices], Material) { Node = 0 }]);
     }
 
-    private static readonly ModelMaterial Material = new() { Name = "pixel", BaseColor = Vector4.One };
+    internal static readonly ModelMaterial Material = new() { Name = "pixel", BaseColor = Vector4.One };
 
     /// <summary>3D 모델 가져오기 창이 그릴 수 있는 장면(노드 하나, 꼭짓점 색).</summary>
     public ModelScene Scene(string name)
