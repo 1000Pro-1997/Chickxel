@@ -968,15 +968,21 @@
     }
     return { x: world.spawn[0], y: world.spawn[1] };
   }
-  function homeOf(c, hour) { return seededPoint(seeded(c.seed ^ Math.imul(hour + 7, 0x9E3779B1)), 0, 0, 0); }
+  // 주민마다 사는 동네(이름으로 정해져 늘 같음): 걸어갈 곳은 모두 그 동네 안이라 한 칸(30초) 안에 보통 걸음으로 닿는다
+  var HOME_R = 110;
+  function homeOf(c) { return c.home || (c.home = seededPoint(seeded(c.seed ^ 0x9E3779B1), 0, 0, 0)); }
   function planOf(c, k) {
-    var r = seeded(c.seed ^ Math.imul(k, 0x85EBCA6B)), roll = r();
-    var near = function (list, dy) { var s = list[Math.floor(r() * list.length)]; return s && reachable(s[0], s[1] + dy) ? s : null; };
+    var r = seeded(c.seed ^ Math.imul(k, 0x85EBCA6B)), roll = r(), home = homeOf(c);
+    // 낚시터·의자·침대는 동네에서 가까운 것만
+    var near = function (list, dy) {
+      var close = list.filter(function (s) { return dist(s[0], s[1], home.x, home.y) < HOME_R * 1.5 && reachable(s[0], s[1] + dy); });
+      return close.length ? close[Math.floor(r() * close.length)] : null;
+    };
     var s;
     if (roll < 0.08 && (s = near(world.fish, 0))) return { x: s[0], y: s[1], kind: 'fish', spot: s };
     if (roll < 0.16 && (s = near(world.chairs, 10))) return { x: s[0], y: s[1] + 10, kind: 'sit', spot: s };
     if (roll < 0.2 && (s = near(world.beds, 14))) return { x: s[0], y: s[1] + 14, kind: 'sleep', spot: s };
-    var home = homeOf(c, Math.floor(k * SLOT / 3600000)), p = seededPoint(r, home.x, home.y, 90);
+    var p = seededPoint(r, home.x, home.y, HOME_R);
     return { x: p.x, y: p.y, kind: r() < 0.35 ? 'hop' : 'idle' };
   }
   function perfAt(ms) { return performance.now() - (serverNow() - ms); }
@@ -988,7 +994,8 @@
       var cum = [0];
       for (var i = 1; i < pts.length; i++) cum.push(cum[i - 1] + dist(pts[i - 1].x, pts[i - 1].y, pts[i].x, pts[i].y));
       var len = cum[cum.length - 1];
-      c.k = k; c.plan = { to: to, pts: pts, cum: cum, len: len, speed: Math.max(16, len / (SLOT * 0.6 / 1000)) };
+      // 걸음: 보통 16px/초, 길이 멀면 조금만 빨리(최대 28px/초)
+      c.k = k; c.plan = { to: to, pts: pts, cum: cum, len: len, speed: Math.min(28, Math.max(16, len / (SLOT * 0.85 / 1000))) };
       if (c.seat) { c.seat = null; } c.act = null;
     }
     var pl = c.plan, start = k * SLOT, d = (st - start) / 1000 * pl.speed;
