@@ -792,7 +792,7 @@
   // ---------------------------------------------------------------- 카메라·화면
   var namesHost = document.getElementById('world-names');
   var sctx = screen.getContext('2d');
-  var cam = { x: me.x, y: me.y, z: 4 }, goal = null, follow = 'me';
+  var cam = { x: me.x, y: me.y, z: 4 }, goal = null, follow = 'me', followZoom = null;
   var vw = 0, vh = 0, dpr = 1, offX = 0, offY = 0;
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var last = 0;
@@ -831,7 +831,7 @@
     var wx = cam.x + (sx - vw / 2) / cam.z, wy = cam.y + (sy - vh / 2) / cam.z;
     cam.z = Math.min(8, Math.max(minZoom(), cam.z * factor));
     if (follow === null) { cam.x = wx - (sx - vw / 2) / cam.z; cam.y = wy - (sy - vh / 2) / cam.z; }
-    goal = null;
+    goal = null; followZoom = null;
     clamp();
   }
   function toWorld(clientX, clientY) { return { x: cam.x + (clientX - offX - vw / 2) / cam.z, y: cam.y + (clientY - offY - vh / 2) / cam.z }; }
@@ -1161,7 +1161,8 @@
     residents.forEach(function (r, i) {
       var li = document.createElement('li'), b = document.createElement('button');
       b.type = 'button'; b.textContent = r.name;
-      b.addEventListener('click', function () { follow = follow === i ? 'me' : i; goal = null; markActive(); });
+      // 주민을 고르면 처음 한 번만 가까이(배율 5까지) 다가가고, 그 뒤로는 따라가기만 해서 확대·축소는 그대로 된다
+      b.addEventListener('click', function () { follow = follow === i ? 'me' : i; goal = null; followZoom = follow === i ? Math.max(cam.z, 5) : null; markActive(); });
       li.appendChild(b);
       list.appendChild(li);
     });
@@ -1196,7 +1197,7 @@
       door.open = Math.max(0, Math.min(1, door.open + (near ? 4 : -3) * dt));
     }
     var target = goal, rate = 4, who = follow === 'me' ? me : typeof follow === 'number' ? residents[follow] : null;
-    if (who) { target = { x: who.x, y: who.y - 6, z: Math.max(cam.z, follow === 'me' ? cam.z : 5) }; rate = 2.6; }
+    if (who) { target = { x: who.x, y: who.y - 6, z: typeof follow === 'number' && followZoom ? followZoom : cam.z }; rate = 2.6; }
     if (target) {
       var a = still ? 1 : 1 - Math.exp(-rate * dt), az = still ? 1 : 1 - Math.exp(-2.2 * dt);
       cam.x += (target.x - cam.x) * a; cam.y += (target.y - cam.y) * a; cam.z += (target.z - cam.z) * az;
