@@ -121,6 +121,11 @@ pre code { background: none; border: 0; padding: 0; }
 .play-joystick { position: fixed; left: 0; top: var(--top); z-index: 3; width: 96px; height: 96px; margin: -48px 0 0 -48px; border: 2px solid rgba(255, 255, 255, .45); border-radius: 50%; background: rgba(21, 22, 27, .35); pointer-events: none; }
 .play-joystick span { position: absolute; left: 30px; top: 30px; width: 32px; height: 32px; border-radius: 50%; background: rgba(255, 204, 51, .9); }
 .play-toast { position: fixed; left: 50%; bottom: 80px; z-index: 5; margin: 0; padding: 8px 16px; transform: translateX(-50%); border: 1px solid var(--line); border-radius: 999px; background: rgba(21, 22, 27, .92); color: #fff; font-size: 14px; font-weight: 700; white-space: nowrap; }
+/* 아이템 풍선(마우스를 올리면): 이름 + 한 줄 설명 */
+.item-tip { position: fixed; left: 0; top: 0; z-index: 20; max-width: 260px; padding: 8px 11px; border: 2px solid #3b2a06; border-radius: 10px; background: #fff8e6; color: #3b2a06; font-size: 12.5px; line-height: 1.45; pointer-events: none; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); }
+.item-tip[hidden] { display: none; }
+.item-tip strong { display: block; margin-bottom: 2px; font-size: 13.5px; }
+.item-tip span { display: block; color: #6b4a1a; }
 .play-info[hidden], .play-panel[hidden], .play-build-bar[hidden], .play-joystick[hidden], .play-toast[hidden] { display: none; }
 /* 내 병아리 창 머리의 도감 단추, 누를 수 있는 창고 칸, 고른 칸 설명, 먹은 효과 칩, 솥에 넣을 재료 고르기 */
 .play-panel-btns { display: flex; gap: 6px; }

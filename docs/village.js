@@ -19,8 +19,10 @@
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
   var TEXT = {};
   try { TEXT = JSON.parse(document.getElementById('play-text').textContent); } catch (e) { /* 글 없이도 돌아감 */ }
+  // 아이템 이름 더하기·설명(마우스를 올리면 뜨는 풍선)은 따로 적은 묶음에서
+  try { Object.assign(TEXT, JSON.parse(document.getElementById('item-text').textContent)); } catch (e) { /* 설명 없이 */ }
   function say(key, item) { var s = TEXT[key] || key; return item === undefined ? s : s.replace('{item}', item); }
-  function itemName(id) { return TEXT['item.' + id] || TEXT['crop.' + id] || id; }
+  function itemName(id) { return TEXT['item.' + id] || TEXT['crop.' + id] || TEXT['build.' + id] || id; }
   function duration(ms) {
     var s = Math.max(0, Math.ceil(ms / 1000));
     if (s >= 86400) return Math.floor(s / 86400) + 'd ' + Math.floor(s % 86400 / 3600) + 'h';
@@ -759,7 +761,8 @@
       var left = bushLeft(t.id);
       lines.push(left > 0 ? say('play.regrow', duration(left)) : '', owner(t.bush[1], t.bush[2]));
       if (left <= 0 && !othersLot(t.bush[1], t.bush[2])) acts.push([say('play.gather'), function () { doBush(t); }]);
-      return { title: say('play.bush'), lines: lines.filter(Boolean), acts: acts };
+      var berry = world.bushes[t.id] && world.bushes[t.id][4] === 1 ? 'berry_blue' : 'berry_red';
+      return { title: say('play.bushOf', itemName(berry)), lines: lines.filter(Boolean), acts: acts };
     }
     if (t.type === 'plot') {
       var c = S.crops[key(t.x, t.y)], mine = !othersLot(t.x, t.y);
@@ -1162,12 +1165,17 @@
     else if (b) { g.fillStyle = '#1c2a14'; g.fillRect(9, 7, 2, 6); g.fillStyle = b[1]; g.fillRect(4, 5, 5, 5); g.fillRect(11, 5, 5, 5); g.fillRect(5, 11, 4, 3); g.fillRect(11, 11, 4, 3); }
     else if (id === 'wood') { g.fillStyle = '#6e4126'; g.fillRect(3, 7, 14, 6); g.fillStyle = '#a5683b'; g.fillRect(3, 7, 14, 2); g.fillStyle = '#e0b880'; g.fillRect(14, 8, 3, 4); }
     else if (id === 'stone') { g.fillStyle = '#6b7280'; g.fillRect(4, 7, 12, 8); g.fillStyle = '#9aa3ad'; g.fillRect(5, 6, 8, 4); }
-    else if (id === 'berry') { g.fillStyle = '#c8364a'; [[5, 7], [10, 6], [8, 11], [13, 10]].forEach(function (p) { g.fillRect(p[0], p[1], 3, 3); }); }
+    else if (id === 'berry_red' || id === 'berry_blue') {
+      var dark = id === 'berry_red' ? '#8a1a2a' : '#1e3a8a', mid = id === 'berry_red' ? '#c8364a' : '#3b6fd8', hi = id === 'berry_red' ? '#ff9aa8' : '#a8c8ff';
+      g.fillStyle = '#2f6a2a'; g.fillRect(9, 3, 2, 3); g.fillStyle = '#4a8a2a'; g.fillRect(11, 3, 3, 2);
+      [[4, 7], [10, 6], [7, 11], [12, 11]].forEach(function (p) { g.fillStyle = dark; g.fillRect(p[0], p[1], 4, 4); g.fillStyle = mid; g.fillRect(p[0], p[1], 3, 3); g.fillStyle = hi; g.fillRect(p[0], p[1], 1, 1); });
+    }
     else if (ICON[id]) ICON[id](function (color, x, y, w, h) { g.fillStyle = color; g.fillRect(x, y, w || 1, h || 1); }, function (color, cx, cy, r) {
       g.fillStyle = color;
       for (var dy = -r; dy <= r; dy++) { var hw = Math.round(Math.sqrt(r * r - dy * dy)); g.fillRect(cx - hw, cy + dy, hw * 2 + 1, 1); }
     }, g);
     else if (buildPic) sprite(buildPic[0]);
+    c.dataset.item = id;
     return c;
   }
   // 새 아이템 그림(20×20): p(색, x, y, 너비, 높이) = 네모, o(색, 가운데 x, y, 반지름) = 둥근 덩이
@@ -1256,6 +1264,7 @@
   function silhouette(c) {
     var g = c.getContext('2d');
     g.globalCompositeOperation = 'source-atop'; g.fillStyle = '#3b2a1a'; g.fillRect(0, 0, c.width, c.height);
+    delete c.dataset.item;
     return c;
   }
   // 도감 단추의 작은 책
@@ -1705,7 +1714,7 @@
     var grid = el('div', 'codex-grid');
     entries.forEach(function (e, i) {
       var known = codexKnown(e), b = el('button');
-      b.type = 'button'; b.title = known ? e.name : say('codex.unknown'); b.setAttribute('aria-pressed', String(i === codexPick));
+      b.type = 'button'; if (known) b.setAttribute('aria-label', e.name); else b.title = say('codex.unknown'); b.setAttribute('aria-pressed', String(i === codexPick));
       b.appendChild(known ? e.icon() : silhouette(e.icon()));
       b.addEventListener('click', function () { codexPick = i; renderCodex('.codex-grid'); });
       grid.appendChild(b);
@@ -1776,6 +1785,40 @@
       }
     } catch (e) { toast(errorText(e)); }
   }
+
+  // ---------------------------------------------------------------- 아이템 풍선: 마우스를 아이템 그림(또는 그 칸) 위에 올리면 이름과 한 줄 설명
+  var tip = el('div', 'item-tip');
+  tip.hidden = true;
+  document.body.appendChild(tip);
+  function itemUnder(target) {
+    if (!target || !target.closest) return null;
+    var hit = target.closest('[data-item]');
+    if (hit) return hit;
+    var cellEl = target.closest('button, .play-row, .play-slot');
+    return cellEl ? cellEl.querySelector('canvas[data-item]') : null;
+  }
+  function placeTip(e) {
+    var w = tip.offsetWidth, h = tip.offsetHeight, x = e.clientX + 14, y = e.clientY + 16;
+    if (x + w > innerWidth - 8) x = e.clientX - w - 10;
+    if (y + h > innerHeight - 8) y = e.clientY - h - 10;
+    tip.style.transform = 'translate(' + Math.max(8, x) + 'px,' + Math.max(8, y) + 'px)';
+  }
+  document.addEventListener('pointerover', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var hit = itemUnder(e.target);
+    if (!hit) { tip.hidden = true; return; }
+    var id = hit.dataset.item, desc = TEXT['desc.' + id];
+    // 열린 창(도감 등 dialog)은 맨 위 층이라 풍선도 그 안에 넣어야 위에 보인다
+    var host = hit.closest('dialog[open]') || document.body;
+    if (tip.parentNode !== host) host.appendChild(tip);
+    tip.textContent = '';
+    tip.appendChild(el('strong', '', itemName(id)));
+    if (desc) tip.appendChild(el('span', '', desc));
+    tip.hidden = false;
+    placeTip(e);
+  });
+  document.addEventListener('pointermove', function (e) { if (!tip.hidden) { if (!itemUnder(e.target)) tip.hidden = true; else placeTip(e); } });
+  document.addEventListener('pointerdown', function () { tip.hidden = true; });
 
   // ---------------------------------------------------------------- 알림
   var toastEl = document.getElementById('play-toast'), toastTimer = 0;

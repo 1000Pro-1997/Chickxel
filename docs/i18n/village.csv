@@ -188,6 +188,45 @@ item.veggie_soup,채소 수프,Vegetable soup
 item.pumpkin_pie,호박파이,Pumpkin pie
 item.seed_cookie,씨앗 쿠키,Seed cookie
 item.junk_porridge,쓰레기죽,Junk porridge
+item.berry_red,빨간 열매,Red berries
+item.berry_blue,파란 열매,Blue berries
+play.bushOf,{item} 덤불,Bush ({item})
+desc.wood,나무에서 나왔지만 이제 나무가 아니다. 철학적인 장작.,"It came from a tree, but it is not a tree anymore. Philosophical firewood."
+desc.stone,돌이다. 정말로 돌이다. 돌이라서 돌이다.,"A rock. Truly a rock. Rocks mostly by sitting still."
+desc.compost,냄새는 묻지 마세요. 밭은 이걸 아주 좋아합니다.,Do not ask about the smell. Farm plots absolutely love it.
+desc.cotton,구름을 붙잡아 말린 것 같지만 그냥 솜이다.,"Looks like a cloud caught and dried. It is just cotton, though."
+desc.leather,양이 남긴 마지막 선물. 고맙다는 말은 이미 늦었다.,The sheep left this as a parting gift. Too late to say thank you.
+desc.iron,"무겁고, 단단하고, 녹슬 줄도 안다. 어른의 금속.","Heavy, tough, and capable of rust. A grown-up metal."
+desc.silver,반짝이지만 금은 아니다. 본인도 알고 있으니 말하지 마세요.,"Shiny, but not gold. It knows. Please do not bring it up."
+desc.gold,바닥에 깔 만큼 부자라면 이걸 사세요.,For those rich enough to walk on it.
+desc.sword,기본이라고 쓰여 있지만 1500코인. 슬라임이 제일 싫어하는 물건.,"It says basic. It cost 1500 coins. Slimes hate it the most."
+desc.berry_red,새콤달콤한 빨간 열매. 먹으면 볼도 조금 빨개진다.,"Sweet, tart, and red. Your cheeks turn a little red too."
+desc.berry_blue,파란 열매. 왜 파란지는 덤불도 모른다.,Why is it blue? Even the bush does not know.
+desc.fish_carp,붕어빵에는 붕어가 없지만 이 붕어에는 붕어가 가득하다.,"Carp buns have no carp in them. This carp, however, is full of carp."
+desc.fish_goldfish,금붕어지만 금은 아니다. 팔 때는 금처럼 쳐 준다.,"Not actually gold. Sells like it, though."
+desc.fish_sweetfish,은어. 은도 아니고 말도 못 하지만 이름은 근사하다.,"Neither sweet nor chatty, but what a fancy name."
+desc.butterfly_yellow,노랑나비. 봄을 미리 배달하던 중이었다.,It was on its way to deliver spring early.
+desc.butterfly_pink,분홍나비. 귀여움 지수 측정 불가.,Cuteness level: unmeasurable.
+desc.butterfly_white,흰나비. 배추밭 근처에서 수상할 만큼 자주 보인다.,Spotted near cabbages suspiciously often.
+desc.butterfly_blue,파랑나비. 행운을 부른다는 소문이 있다. 소문만.,Rumored to bring luck. Rumored.
+desc.butterfly_orange,주황나비. 당근과 깔맞춤하고 다닌다.,Dresses to match the carrots.
+desc.carrot,토끼가 보면 줄 서는 채소. 눈에 좋다는 말은 아마 사실.,"Rabbits would line up for this. Good for your eyes, probably."
+desc.cabbage,잎이 겹겹이 쌓였지만 양파처럼 울리진 않는다.,"Layers like an onion, but it will not make you cry."
+desc.wheat,빵이 되기 전의 빵. 아직 꿈 많은 나이.,Bread before it was bread. Young and full of dreams.
+desc.tomato,과일인지 채소인지는 다음에 토론합시다.,Fruit or vegetable? Let us save that debate for later.
+desc.pumpkin,마차가 되려다 실패했다. 대신 파이가 될 수 있다.,Failed to become a carriage. Can become pie instead.
+desc.sunflower,해만 바라보는 꽃. 씨앗은 병아리 간식.,Only has eyes for the sun. Its seeds are chick snacks.
+desc.mutton,양고기. 양들이 이 설명을 읽지 않기를 바란다.,Mutton. Let us hope the sheep never read this.
+desc.chicken_meat,닭고기. 병아리 입장에서는 노코멘트.,Chicken. The chick declines to comment.
+desc.feather,가볍다. 바람이 불면 창고 탈출을 시도한다.,Light as air. Tries to escape the storage on windy days.
+desc.gel,슬라임이 남긴 기운. 불이 잘 붙고 손에도 잘 붙는다.,"What is left of a slime. Catches fire easily, and sticks to everything."
+desc.meat_stew,푹 끓인 고기 스튜. 먹으면 사냥 본능이 깨어난다.,Slow-cooked and hearty. Wakes up your inner hunter.
+desc.grilled_fish,노릇하게 구운 생선. 물고기들 사이에 소문이 퍼진다.,Grilled golden. Word spreads among the fish.
+desc.berry_jam,열매를 졸이고 또 졸였다. 발걸음이 가벼워지는 맛.,Berries boiled down to pure joy. Puts a spring in your step.
+desc.veggie_soup,채소만 넣고 끓였다. 건강해지는 소리가 들린다.,Vegetables only. You can hear yourself getting healthier.
+desc.pumpkin_pie,호박의 꿈이 이루어진 순간. 행운이 따라온다.,A pumpkin dream come true. Luck follows you around.
+desc.seed_cookie,해바라기 씨가 콕콕. 농사 손맛이 좋아진다.,Packed with sunflower seeds. Your green thumb gets greener.
+desc.junk_porridge,레시피 없이 만든 결과물. 먹을 수는 있다. 아마도.,What happens without a recipe. Edible. Probably.
 build.dirt_path,흙길,Dirt path
 build.stone_path,돌길,Stone path
 build.wood_floor,나무 바닥,Wooden floor

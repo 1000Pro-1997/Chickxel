@@ -274,11 +274,12 @@ for (int i = 0; i < sortedOwners.Count; i++)
 int[] treeArt = trees.Select(t => SpriteOf(sortedDraws[t[0]][0])).Distinct().ToArray();
 int stump = Add(ts.Tiles.First(t => t.Name.Contains("stump") || t.Name.Contains("그루터기")).Image);
 int sapling = Add(Sapling());
-// 덤불(물건 층): [세운 것 번호, 칸 x, 칸 y, 열매 딴 덤불 그림]
+// 덤불(물건 층): [세운 것 번호, 칸 x, 칸 y, 열매 딴 덤불 그림, 열매 색(0 빨강 · 1 파랑)]
 var bushes = tilemap.Floor(things).Where(kv => Named(kv.Value, "bush", "덤불")).OrderBy(kv => kv.Key.Y).ThenBy(kv => kv.Key.X).Select(kv =>
 {
     int draw = sortedOwners.FindIndex(o => o.Floor == things && o.At == kv.Key);
-    return new[] { draw, kv.Key.X, kv.Key.Y, draw >= 0 ? Add(Picked(atlas[SpriteOf(sortedDraws[draw][0])])) : -1 };
+    var img = draw >= 0 ? atlas[SpriteOf(sortedDraws[draw][0])] : null;
+    return new[] { draw, kv.Key.X, kv.Key.Y, img is null ? -1 : Add(Picked(img)), img is null ? 0 : BerryColor(img) };
 }).Where(b => b[0] >= 0).ToList();
 
 // 지을 것 그림: 모서리 격자 세트(길·바닥) = 네 칸 덮임(북서 8·북동 4·남서 2·남동 1) 16가지, 테두리 이음 세트(벽·울타리·밭) = 이웃(북 1·동 2·남 4·서 8) 16가지,
@@ -364,7 +365,7 @@ var serverMap = new
     cols, rows, cell = C, cells = new string(cellChars),
     lots = lots.Select(l => new { l.Id, l.X, l.Y, l.W, l.H, l.Sign }),
     trees = trees.Select((t, i) => new { id = i, x = t[3], y = t[4] }),
-    bushes = bushes.Select((b, i) => new { id = i, x = b[1], y = b[2] }),
+    bushes = bushes.Select((b, i) => new { id = i, x = b[1], y = b[2], berry = b[4] == 1 ? "berry_blue" : "berry_red" }),
     plots = publicPlots,
     fish = fish.Select(f => new[] { f[0] / C, f[1] / C }),
     zones, cooks,
@@ -483,6 +484,14 @@ static PixelImage Picked(PixelImage bush)
         if (berry) img.Pixels[i] = leaf;
     }
     return img;
+}
+
+// 덤불 열매 색: 빨강 점과 파랑 점 중 많은 쪽(파랑이 더 많으면 1, 아니면 0 = 빨강)
+static int BerryColor(PixelImage bush)
+{
+    int red = bush.Pixels.Count(p => p.A != 0 && p.R > p.G + 30 && p.R > p.B + 30);
+    int blue = bush.Pixels.Count(p => p.A != 0 && p.B > p.G + 10 && p.B > p.R + 10);
+    return blue > red ? 1 : 0;
 }
 
 // 금바닥(16×16): 금빛 네모 한 장, 둘레 1px 짙은 금 테(반짝임은 홈페이지가 가끔 얹음)
