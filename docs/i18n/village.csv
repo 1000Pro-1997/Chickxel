@@ -190,6 +190,11 @@ item.veggie_soup,채소 수프,Vegetable soup
 item.pumpkin_pie,호박파이,Pumpkin pie
 item.seed_cookie,씨앗 쿠키,Seed cookie
 item.junk_porridge,쓰레기죽,Junk porridge
+item.potion_small,작은 물약,Small potion
+item.potion_medium,중간 물약,Medium potion
+item.potion_large,큰 물약,Large potion
+item.poison_gel,독젤,Poison gel
+item.slime_crown,슬라임 왕관,Slime crown
 item.berry_red,빨간 열매,Red berries
 item.berry_blue,파란 열매,Blue berries
 play.bushOf,{item} 덤불,Bush ({item})
@@ -229,6 +234,11 @@ desc.veggie_soup,채소만 넣고 끓였다. 건강해지는 소리가 들린다
 desc.pumpkin_pie,호박의 꿈이 이루어진 순간. 행운이 따라온다.,A pumpkin dream come true. Luck follows you around.
 desc.seed_cookie,해바라기 씨가 콕콕. 농사 손맛이 좋아진다.,Packed with sunflower seeds. Your green thumb gets greener.
 desc.junk_porridge,레시피 없이 만든 결과물. 먹을 수는 있다. 아마도.,What happens without a recipe. Edible. Probably.
+desc.potion_small,체력 25 회복. 딸기맛이라고 쓰여 있지만 아무도 확인한 적 없다.,Restores 25 HP. The label says strawberry. Nobody has checked.
+desc.potion_medium,체력 60 회복. 병이 커진 만큼 용기도 조금 커진다.,"Restores 60 HP. Bigger bottle, slightly bigger courage."
+desc.potion_large,체력 150 회복. 다 마시면 배가 출렁인다. 슬라임처럼.,Restores 150 HP. Your belly sloshes afterwards. Like a slime.
+desc.poison_gel,독슬라임이 남긴 보라색 젤. 만지면 손이 저릿하다. 그런데 왜 만졌어요?,Purple gel from a poison slime. Tingles when touched. Why did you touch it?
+desc.slime_crown,슬라임 왕이 쓰던 왕관. 진짜 금이지만 아직도 조금 끈적하다.,"The crown of the King Slime. Real gold, and still a little sticky."
 build.dirt_path,흙길,Dirt path
 build.stone_path,돌길,Stone path
 build.wood_floor,나무 바닥,Wooden floor
@@ -246,11 +256,15 @@ build.cook_pot,솥·모닥불,Pot and campfire
 creature.sheep,양,Sheep
 creature.chicken,닭,Chicken
 creature.slime,슬라임,Slime
+creature.poison_slime,독슬라임,Poison slime
+creature.king_slime,슬라임 왕,King Slime
 creatureDesc.sheep,목장에서 무리 지어 다니며 풀을 뜯어요.,Wanders the meadow in a flock and grazes.
 creatureDesc.chicken,목장을 종종걸음으로 다니며 모이를 쪼아요.,Trots around the meadow pecking at seeds.
-creatureDesc.slime,북쪽 들판을 통통 튀어 다녀요. 불을 피우는 젤이 나와요.,Bounces around the northern field. Drops the gel that keeps fires burning.
+creatureDesc.slime,"동굴 1층의 말랑한 주민. 맞으면 출렁이고, 화나도 출렁인다. 불 붙이는 젤을 흘린다.","The squishy locals of floor 1. Wobbles when hit, wobbles when angry. Leaks the gel that lights fires."
+creatureDesc.poison_slime,"보라색은 패션이 아니라 경고다. 한 번 닿으면 몇 턴 동안 따끔따끔.","Purple is not a fashion choice, it is a warning. One touch and you tingle for a few turns."
+creatureDesc.king_slime,"동굴 3층의 주인. 왕관은 진짜 금, 몸은 진짜 젤, 덩치도 진짜다.","Ruler of floor 3. The crown is real gold, the body is real gel, and the size is very real."
 zone.meadow,목장,Meadow
-zone.wild,북쪽 들판,Northern field
+zone.cave,동굴 {item}층,Cave floor {item}
 tag.raw,원재료,Raw material
 tag.tool,도구,Tool
 tag.food,식재료,Ingredient
@@ -273,14 +287,49 @@ buffDesc.gatherer,나무를 캐거나 채집할 때 하나 더 얻어요.,Choppi
 buffDesc.lucky,무언가 얻을 때 가끔 하나 더 얻어요.,Sometimes you get one extra of whatever you gain.
 buffDesc.farmer,수확할 때 하나 더 얻어요.,Harvesting gives one more.
 play.hunt,사냥하기,Hunt
-play.needSword,칼이 있어야 잡을 수 있어요. 상점에서 기본 칼을 사 주세요.,You need a sword to catch this. Buy a basic sword in the shop.
+dungeon.title,지하 동굴,Underground cave
+dungeon.cave,동굴,Cave
+dungeon.enter,들어가기,Go in
+dungeon.closed,동굴 안이 아직 조용해요. 조금 뒤에 다시 와 주세요.,It is still quiet in the cave. Come back a little later.
+dungeon.exit,나가기,Exit
+dungeon.potionShop,물약 상인,Potion merchant
+dungeon.weaponShop,무기 상인,Weapon merchant
+dungeon.elevator,승강기,Mine lift
+dungeon.potions,가진 물약 {item},Potions {item}
+dungeon.heal,체력 {item} 회복,Heals {item} HP
+dungeon.potionNote,"싸우다 체력이 40%보다 낮아지면 알아서 마셔요. 모자란 만큼 채우는 가장 작은 물약부터.","Your chick drinks one by itself when HP drops below 40%, starting with the smallest one that covers the gap."
+dungeon.potionFull,물약 가방이 꽉 찼어요. 모두 합쳐 10개까지만 들 수 있어요.,Your potion bag is full. It holds 10 in total.
+dungeon.weaponNote,칼이 창고에 있으면 알아서 들고 싸워요. 공격력 {item},"With a sword in storage, your chick fights with it. Attack {item}"
+dungeon.bought,샀어요: {item},Bought: {item}
+dungeon.pickFloor,내려갈 층을 고르세요. 싸움은 알아서 해요.,Pick a floor to go down to. The fighting happens by itself.
+dungeon.floor,{item}층,Floor {item}
+dungeon.go,내려가기,Go down
+dungeon.locked,이전 층을 깨면 열려요,Clear the floor above to unlock
+dungeon.cleared,깬 층,Cleared
+dungeon.floorLocked,아직 잠긴 층이에요. 이전 층을 먼저 깨 주세요.,That floor is still locked. Clear the one above first.
+dungeon.rest,숨 고르는 중… {item} 뒤에 다시 내려갈 수 있어요.,Catching its breath… you can go down again in {item}.
+dungeon.noPotions,물약이 하나도 없어요. 맨몸으로 내려가면 위험해요.,You have no potions. Going down without any is risky.
+dungeon.skip,건너뛰기,Skip
+dungeon.win,{item}층을 깼어요!,Floor {item} cleared!
+dungeon.lose,쓰러졌어요…,Knocked out…
+dungeon.loseNote,정신을 차려 보니 로비예요. 잡은 몬스터의 전리품은 챙겼어요.,You wake up back in the lobby. Loot from the monsters you beat is safe.
+dungeon.unlocked,다음 층이 열렸어요.,The next floor is open now.
+dungeon.allClear,맨 아래층까지 깼어요. 이제 동굴의 영웅이에요.,You cleared the deepest floor. Hero of the cave!
+dungeon.gains,챙긴 것,Loot
+dungeon.noGains,이번엔 챙긴 것이 없어요.,Nothing this time.
+dungeon.lost,창고가 꽉 차서 두고 온 것: {item},Left behind because storage was full: {item}
+dungeon.usedPotions,마신 물약 {item}개,Potions used: {item}
+dungeon.back,로비로,Back to the lobby
+dungeon.hp,체력,HP
+dungeon.atk,공격력,Attack
+dungeon.poison,독,Poison
 play.respawn,잡혔어요 — 다시 나타나기까지 {item},Caught — back in {item}
 play.dead,벌써 잡혔어요. 조금 뒤에 다시 나타나요.,Already caught. It will be back soon.
 play.fireLeft,불 꺼지기까지 {item},Fire goes out in {item}
 play.fireOut,불이 꺼져 있어요.,The fire is out.
 play.light,불 피우기(젤 1개),Light the fire (1 gel)
 play.lit,불을 피웠어요. 10분 동안 타요.,The fire is lit. It burns for 10 minutes.
-play.noGel,젤이 없어요. 북쪽 들판의 슬라임에게서 얻을 수 있어요.,You have no gel. Slimes in the northern field drop it.
+play.noGel,젤이 없어요. 동굴의 슬라임에게서 얻을 수 있어요.,You have no gel. Slimes in the cave drop it.
 play.cook,요리하기,Cook
 play.cookPick,창고의 식재료 네 개를 골라 솥에 넣으세요. 넣은 칸을 누르면 다시 빼요.,Pick four ingredients from your storage. Tap a filled slot to take it out.
 play.noFood,창고에 식재료가 없어요.,You have no ingredients in storage.
@@ -296,7 +345,7 @@ play.noBuff,먹어도 아무 효과가 없어요.,Eating it does nothing.
 play.minutes,{item}분,{item} min
 play.keepTools,모두 팔기에서도 도구(기본 칼)는 팔지 않고 창고에 남겨요.,Selling everything keeps your tools (the basic sword) in storage.
 play.owned,가지고 있음,Owned
-play.shopNote,상점에서는 원재료와 도구만 팔아요. 요리 재료는 직접 기르고 잡아서 모아요.,The shop sells only raw materials and tools. Grow and catch cooking ingredients yourself.
+play.shopNote,"상점에서는 원재료만 팔아요. 칼과 물약은 동굴 안 상인에게서, 요리 재료는 직접 기르고 잡아서 모아요.","The shop sells only raw materials. Swords and potions come from the cave merchants, and cooking ingredients you grow and catch yourself."
 play.removeNote,완성된 것을 허물면 재료를 돌려받지 못해요. 짓기 전 청사진을 취소하면 돌려받아요.,Removing something finished gives nothing back. Cancelling a blueprint before it is built returns the materials.
 codex.title,도감,Codex
 codex.items,원재료·아이템,Materials and items
@@ -314,5 +363,5 @@ codex.sell,팔면 {item}코인,Sells for {item} coins
 codex.notSold,도구라서 팔지 않아요.,Tools are never sold.
 codex.zone,사는 곳,Lives in
 codex.drops,얻는 것,Drops
-codex.needs,{item}이 있어야 잡을 수 있어요.,You need a {item} to catch it.
+codex.stats,능력치,Stats
 codex.locked,아직 발견하지 못했어요.,Not discovered yet.

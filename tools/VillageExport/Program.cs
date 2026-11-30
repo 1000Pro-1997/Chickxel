@@ -1,7 +1,7 @@
 // 칙셀 마을(village.html)용으로 village-unified.chickxel을 내보낸다: docs/assets/village/world.png(그림 모음) + world.json.
 // 지도는 앱과 똑같은 그리는 차례(바닥 → 기준선 순서로 세운 것 → 머리 위)로 그림 하나하나를 적고, 움직이는 타일은 한 바퀴를 같은 간격으로 찍어
 // 바뀌는 그림 차례로 적는다. 걸을 수 있는 곳(4px 칸), 놀 거리 자리(낚시·침대·의자·상자·꽃·문·공용 모닥불), 밭 묶음, 동물 무리 자리(zones),
-// 작물·물고기·병아리 그림도 함께 낸다. 지도가 지난번 world.json보다 북쪽으로 늘었으면 서버 자료 옮기기용 map-shift.json(옛 나무·덤불 번호 → 새 번호)도 쓴다.
+// 작물·물고기·병아리 그림도 함께 낸다. 동굴 입구(kit --cave, 물건 층 여러 칸 그림)는 아귀 칸과 들어갈 때 설 자리(cave)로 낸다.
 using System.Drawing;
 using System.Security.Cryptography;
 using System.Text.Json;
@@ -29,10 +29,6 @@ PlacedTile OnCanvas(PlacedTile t) => t with
     At = data.IsFreeFloor(t.Floor) ? new Point(t.At.X + data.Origin.X, t.At.Y + data.Origin.Y) : new Point(t.At.X + data.Origin.X / C, t.At.Y + data.Origin.Y / C),
 };
 var tilemap = TileMap.FromCells(data.Map.All.Select(OnCanvas));
-
-// 지난번 내보낸 world.json(지도가 북쪽으로 늘었는지 보고 옛 나무·덤불 번호를 새 번호에 잇는다)
-string worldPath = Path.Combine(output, "world.json");
-var previous = File.Exists(worldPath) ? JsonSerializer.Deserialize<PreviousWorld>(File.ReadAllText(worldPath), new JsonSerializerOptions(JsonSerializerDefaults.Web)) : null;
 
 // ───── 층·세트 이름 ─────
 int FloorId(string name) => ts.Floors.FirstOrDefault(f => f.Name == name)?.Id ?? throw new InvalidDataException($"Missing floor: {name}");
@@ -168,7 +164,13 @@ foreach (var (at, cell) in tilemap.Floor(walls))
     if (cell.AutoTile != doorSet) BlockCell(at);
 foreach (var (at, _) in tilemap.Floor(fences)) BlockCell(at, 2);
 foreach (var (at, cell) in tilemap.Floor(things))
-    if (!startCrops.ContainsKey(at)) BlockCell(at, Named(cell, "chair", "의자") ? 3 : 1);
+    if (!startCrops.ContainsKey(at))
+    {
+        // 여러 칸 물건(동굴 입구)은 차지 칸 전체
+        int inset = Named(cell, "chair", "의자") ? 3 : 1;
+        var size = ts.Footprint(cell);
+        BlockRect(at.X * C + inset, at.Y * C + inset, size.Width * C - inset * 2, size.Height * C - inset * 2);
+    }
 foreach (var (at, cell) in tilemap.Floor(decor))
     if (TileName(cell).Contains("table")) BlockCell(at, 1);
 // 자유 층(나무): 기준선 위 줄기 자리만
@@ -339,8 +341,18 @@ var cook = Enumerable.Range(0, rows).SelectMany(y => Enumerable.Range(0, cols).S
 BlockCell(cook, 1);
 int[][] cooks = [[cook.X, cook.Y]];
 
+// 동굴 입구(물건 층 여러 칸 그림 하나, kit --cave): 아귀 칸 = 차지 칸 아래 줄 서쪽 끝(동쪽은 바위 덩이), 들어갈 때 설 자리 = 아귀 바로 앞(남쪽) 칸 위쪽
+var caveTiles = tilemap.Floor(things).Where(kv => Named(kv.Value, "cave", "동굴")).ToList();
+if (caveTiles.Count != 1) throw new InvalidDataException($"Expected one cave entrance on the things floor, found {caveTiles.Count}.");
+var caveFoot = new Rectangle(caveTiles[0].Key, ts.Footprint(caveTiles[0].Value));
+var caveCell = new Point(caveFoot.X, caveFoot.Bottom - 1);
+int[] caveDoor = [caveCell.X * C + C / 2, caveFoot.Bottom * C + 6];
+if (caveFoot.Bottom >= rows || blocked[caveDoor[0] / G, caveDoor[1] / G]) throw new InvalidDataException($"The cave door {caveDoor[0]},{caveDoor[1]} is not walkable.");
+var cave = new { x = caveCell.X, y = caveCell.Y, door = caveDoor };
+
 // 서버용 칸 지도(Chickxel-server/src/village/map.json): g 풀 · d 길·흙(짓기 가능) · w 물 · b 다리 · h 언덕 위 · x 막힘(벽·물건·울타리·밭·절벽·계단·나무 줄기·모닥불)
-var solid = new HashSet<Point>(tilemap.Floor(walls).Keys.Concat(tilemap.Floor(things).Keys).Concat(tilemap.Floor(fences).Keys).Concat(plotCells).Concat(stairs)
+var solid = new HashSet<Point>(tilemap.Floor(walls).Keys.Concat(tilemap.Floor(fences).Keys).Concat(plotCells).Concat(stairs)
+    .Concat(tilemap.Floor(things).SelectMany(kv => Enumerable.Range(0, ts.Footprint(kv.Value).Height).SelectMany(j => Enumerable.Range(0, ts.Footprint(kv.Value).Width).Select(i => new Point(kv.Key.X + i, kv.Key.Y + j)))))
     .Concat(tilemap.Floor(decor).Where(kv => TileName(kv.Value).Contains("table")).Select(kv => kv.Key)).Concat(trees.Select(t => new Point(t[3], t[4]))).Append(cook));
 string pathSets = string.Join("|", new[] { "흙", "돌길", "나무 바닥" });
 var cellChars = new char[cols * rows];
@@ -354,11 +366,9 @@ for (int y = 0; y < rows; y++)
     }
 
 // 동물 무리 자리(zones, 칸 사각형 [x, y, w, h]): 양·닭(meadow) = 마을 안 트인 풀밭(모든 칸이 걸을 수 있는 'g' 풀 칸, 후원자 땅 둘레 밖)에서 큰 것부터
-// 서로 한 칸 띄운 4곳(4×3 이상), 슬라임(wild) = 북쪽 들판(들풀·그 길, 물 빼고)에서 가장자리 한 칸을 뺀 곳에서 큰 것부터 3곳(6×6 이상)
+// 서로 한 칸 띄운 4곳(4×3 이상)
 bool Meadow(int x, int y) => cellChars[y * cols + x] == 'g' && SetName(x, y) == "풀" && !nearLot.Contains(new Point(x, y)) && CellOpen(x, y);
-bool Field(int x, int y) => x >= 0 && y >= 0 && x < cols && y < rows && (SetName(x, y) == "들풀" || SetName(x, y) == "모래" && Enumerable.Range(0, y).All(k => SetName(x, k) is "들풀" or "모래"));
-bool Wild(int x, int y) => Enumerable.Range(-1, 3).All(j => Enumerable.Range(-1, 3).All(i => Field(x + i, y + j)));
-var zones = new { meadow = Rects(cols, rows, Meadow, 4, 4, 3, 1), wild = Rects(cols, rows, Wild, 3, 6, 6, 0) };
+var zones = new { meadow = Rects(cols, rows, Meadow, 4, 4, 3, 1) };
 var publicPlots = plotCells.OrderBy(p => p.Y).ThenBy(p => p.X).Select(p => new[] { p.X, p.Y }).ToArray();
 var serverMap = new
 {
@@ -368,7 +378,7 @@ var serverMap = new
     bushes = bushes.Select((b, i) => new { id = i, x = b[1], y = b[2], berry = b[4] == 1 ? "berry_blue" : "berry_red" }),
     plots = publicPlots,
     fish = fish.Select(f => new[] { f[0] / C, f[1] / C }),
-    zones, cooks,
+    zones, cooks, cave = new[] { cave.x, cave.y },
 };
 string serverDir = Path.GetFullPath(Path.Combine(folder, "..", "Chickxel-server", "src", "village"));
 bool server = Directory.Exists(Path.GetDirectoryName(serverDir));
@@ -376,31 +386,6 @@ if (server)
 {
     Directory.CreateDirectory(serverDir);
     File.WriteAllText(Path.Combine(serverDir, "map.json"), JsonSerializer.Serialize(serverMap, new JsonSerializerOptions(JsonSerializerDefaults.Web)) + "\n");
-}
-
-// 지도가 북쪽으로 늘었으면(지난번 world.json보다 높음) 옛 나무(칸 아닌 줄기 가운데 x·기준선 y)·덤불(칸)을 그만큼 내린 자리로 새 번호에 잇는다 — 서버 자료 옮기기용
-if (previous is not null && map.Height > previous.Height)
-{
-    int shift = map.Height - previous.Height;
-    if (shift % C != 0) throw new InvalidDataException($"The map grew by {shift}px, not whole cells.");
-    var treeAt = trees.Select((t, i) => (Key: (t[1], t[2]), Index: i)).GroupBy(t => t.Key).ToDictionary(g => g.Key, g => new Queue<int>(g.Select(t => t.Index)));
-    var bushAt = bushes.Select((b, i) => (Key: (b[1], b[2]), Index: i)).ToDictionary(b => b.Key, b => b.Index);
-    var treeShift = new SortedDictionary<int, int>();
-    var bushShift = new SortedDictionary<int, int>();
-    for (int i = 0; i < previous.Trees.Length; i++)
-        if (treeAt.TryGetValue((previous.Trees[i][1], previous.Trees[i][2] + shift), out var q) && q.Count > 0) treeShift[i] = q.Dequeue();
-    for (int i = 0; i < previous.Bushes.Length; i++)
-        if (bushAt.TryGetValue((previous.Bushes[i][1], previous.Bushes[i][2] + shift / C), out int j)) bushShift[i] = j;
-    if (treeShift.Count != previous.Trees.Length || bushShift.Count != previous.Bushes.Length)
-        throw new InvalidDataException($"Only {treeShift.Count}/{previous.Trees.Length} old trees and {bushShift.Count}/{previous.Bushes.Length} old bushes found at their shifted places.");
-    if (server)
-        File.WriteAllText(Path.Combine(serverDir, "map-shift.json"), JsonSerializer.Serialize(new
-        {
-            dy = shift / C,
-            trees = treeShift.ToDictionary(kv => kv.Key.ToString(), kv => kv.Value),
-            bushes = bushShift.ToDictionary(kv => kv.Key.ToString(), kv => kv.Value),
-        }, new JsonSerializerOptions(JsonSerializerDefaults.Web)) + "\n");
-    Console.WriteLine($"Map grew {shift / C} rows north: {treeShift.Count} trees, {bushShift.Count} bushes mapped to new indices (map-shift.json).");
 }
 
 var (sheet, rects) = Pack(atlas);
@@ -412,7 +397,7 @@ var world = new
     size = new[] { sheet.Width, sheet.Height }, sprites = rects, anims,
     ground = groundDraws, sorted = sortedDraws, overhead = overheadDraws, walk,
     spawn = new[] { spawn.X, spawn.Y }, door, fish, chairs, beds, chests, flowers, plots,
-    trees, bushes, lots, zones, cooks, builds = buildArt,
+    trees, bushes, lots, zones, cooks, cave, builds = buildArt,
     art = new { chicks, can, crops = cropArt, stages, fish = fishArt, trees = treeArt, stump, sapling },
 };
 var json = new JsonSerializerOptions(JsonSerializerDefaults.Web);
@@ -422,7 +407,7 @@ foreach (var old in new[] { "tiles.png", "tilemap.json", "objects.png", "scene.j
 Console.WriteLine($"{map.Width}×{map.Height}: {groundDraws.Count} ground, {sortedDraws.Count} sorted, {overheadDraws.Count} overhead draws, " +
     $"{atlas.Count} sprites ({sheet.Width}×{sheet.Height}), {anims.Count} animations ({samples}×{step} ms), {plots.Count} plots, " +
     $"{fish.Count} fishing spots, {chairs.Count} chairs, {beds.Count} beds, {chests.Count} chests, {flowers.Count} flowers, {trees.Count} trees, {bushes.Count} bushes, {lots.Length} lots.");
-Console.WriteLine($"zones: meadow {string.Join(" ", zones.meadow.Select(r => $"[{string.Join(",", r)}]"))}, wild {string.Join(" ", zones.wild.Select(r => $"[{string.Join(",", r)}]"))}; cook {cook.X},{cook.Y}.");
+Console.WriteLine($"zones: meadow {string.Join(" ", zones.meadow.Select(r => $"[{string.Join(",", r)}]"))}; cook {cook.X},{cook.Y}; cave {cave.x},{cave.y} door {caveDoor[0]},{caveDoor[1]}.");
 
 SpriteProject LoadObject(string name) => ProjectIO.Load(Path.Combine(folder, "objects", name + ".chickxel"));
 
@@ -584,4 +569,3 @@ static List<int[]> Rects(int cols, int rows, Func<int, int, bool> ok, int count,
 }
 
 sealed record LotSpot(int Id, int X, int Y, int W, int H, int[] Sign);
-sealed record PreviousWorld(int Height, int[][] Trees, int[][] Bushes);

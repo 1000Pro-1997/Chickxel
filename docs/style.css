@@ -188,6 +188,40 @@ pre code { background: none; border: 0; padding: 0; }
   .codex-tabs button { padding: 6px 8px 13px; font-size: 12px; }
   .codex-tabs button[aria-pressed="true"] { padding-bottom: 22px; }
 }
+/* 동굴(지하 던전): 마을 위를 덮는 장면 — village.js가 그린 픽셀 캔버스 위에 이름표 단추·코인과 물약·상인/승강기 창·싸움 결과 카드. 창은 돌 테두리 상자 */
+.dungeon { position: fixed; left: 0; right: 0; top: var(--top); bottom: 0; z-index: 4; overflow: hidden; background: #0d0a08; color: var(--ink); }
+.dungeon[hidden], .dungeon [hidden] { display: none; }
+.dungeon-view { display: block; width: 100%; height: 100%; touch-action: none; }
+.dungeon-tags { position: absolute; inset: 0; pointer-events: none; }
+.dungeon button { padding: 6px 12px; border: 2px solid #3b2a06; border-radius: 999px; background: #ffcc33; color: #3b2a06; font: inherit; font-size: 13px; font-weight: 800; white-space: nowrap; cursor: pointer; }
+.dungeon button:disabled { border-color: var(--line); background: var(--soft); color: var(--muted); cursor: not-allowed; }
+.dungeon .dungeon-tag { position: absolute; left: 0; top: 0; padding: 3px 10px; border: 2px solid #ffcc33; background: rgba(27, 20, 14, .88); color: #ffe58a; font-size: 12.5px; pointer-events: auto; will-change: transform; }
+.dungeon .dungeon-tag:hover { background: #ffcc33; color: #3b2a06; }
+.dungeon-hud { position: absolute; left: 12px; top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 6px 12px; border: 2px solid #5a4a3e; background: rgba(20, 15, 11, .9); box-shadow: 0 0 0 2px #1a1410; color: #fff; font-size: 13.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.dungeon-hud:empty { display: none; }
+.dungeon.fighting .dungeon-hud { top: auto; bottom: 16px; }
+.dungeon-coins { color: #ffe58a; }
+.dungeon-pot { display: inline-flex; align-items: center; gap: 2px; }
+.dungeon-pot canvas { width: 26px; height: 26px; image-rendering: pixelated; }
+.dungeon-cap { color: var(--muted); }
+.dungeon-panel, .dungeon-card { position: absolute; left: 50%; top: 50%; width: min(460px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow-y: auto; padding: 14px 18px 18px; transform: translate(-50%, -50%);
+  border: 3px solid #6b5a4a; background: rgba(28, 22, 17, .97); box-shadow: 0 0 0 3px #1a1410, inset 0 0 0 2px #3a2e26, 0 24px 64px rgba(0, 0, 0, .6); }
+.dungeon-panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.dungeon-panel-head strong { color: #fff; font-size: 19px; }
+.dungeon .dungeon-close { border-color: var(--line); background: var(--soft); color: var(--ink); }
+.dungeon .play-row { border-bottom-color: #3a2e26; }
+.dungeon-sub { display: block; color: var(--muted); font-size: 12px; font-weight: 600; }
+.dungeon-card { text-align: center; }
+.dungeon-card h2 { margin: 2px 0 6px; font-size: 24px; color: #ffe58a; }
+.dungeon-card.lose h2 { color: #ff9a8a; }
+.dungeon-card > p { margin: 0 0 10px; color: var(--body); font-size: 14px; }
+.dungeon-card > strong { display: block; margin: 6px 0; color: #fff; }
+.dungeon-loot { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 8px; }
+.dungeon-loot-item { position: relative; display: grid; place-items: center; width: 64px; height: 64px; border: 2px solid #5a4a3e; background: rgba(255, 255, 255, .05); }
+.dungeon-loot-item canvas { width: 48px; height: 48px; image-rendering: pixelated; }
+.dungeon-loot-item .play-count { right: 4px; bottom: 2px; font-size: 13px; }
+.dungeon .dungeon-back { width: 100%; margin-top: 8px; }
+.dungeon .dungeon-skip { position: absolute; right: 16px; bottom: 16px; border-color: var(--line); background: rgba(21, 22, 27, .9); color: #fff; }
 /* 조작법: PC(마우스)와 터치 화면에 맞는 목록만 보인다. 키는 초록 단축키 칩 */
 .village-keys { margin: 0 0 12px; padding: 0; list-style: none; color: var(--ink); font-size: 13px; line-height: 1.9; }
 .village-keys kbd { font-family: inherit; font-size: 12px; background: rgba(74, 222, 128, .14); border-color: rgba(74, 222, 128, .55); color: #86efac; font-weight: 700; }
