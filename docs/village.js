@@ -690,17 +690,31 @@
   }
 
   // ---------------------------------------------------------------- 그리기
+  var ghostCanvas = document.createElement('canvas'); ghostCanvas.width = CW; ghostCanvas.height = CH;
   function drawChick(ctx, c, t) {
     var x = c.x, y = c.y, lying = c.seat && c.act && c.act.kind === 'sleep', sitting = c.seat && !lying;
     var hop = c.act && c.act.kind === 'hop' ? Math.abs(Math.sin((t - c.act.start) / 1000 * Math.PI * 3)) * 4 : 0;
+    // 게스트의 내 병아리: 유령처럼 반투명·푸르스름하게 둥둥 떠다닌다(다리 안 움직임, 그림자 옅게)
+    var ghost = c.me && S.me && S.me.actor === 'g';
+    var float = ghost ? 3 + Math.sin(t / 450) * 1.5 : 0;
     if (!c.seat) {
-      ctx.fillStyle = 'rgba(12,28,8,0.4)';
+      ctx.fillStyle = ghost ? 'rgba(12,28,8,0.18)' : 'rgba(12,28,8,0.4)';
       ctx.fillRect(x - 5, y - 1, 10, 2);
       ctx.fillRect(x - 4, y, 8, 1);
     }
-    var pose = c.path || c.stepping ? 1 + Math.floor(c.walked / 2) % 4 : (t + (c.me ? 0 : hash(c.x | 0, 3) * 3000)) % 3400 < 120 || lying ? 5 : 0;
-    var sy = y - CH - hop - (sitting ? 3 : 0) - (lying ? 4 : 0);
-    ctx.drawImage(atlas, sheet[0] + pose * CW, sheet[1] + c.face * CH, CW, CH, x - CW / 2, sy, CW, CH);
+    var pose = ghost ? 0 : c.path || c.stepping ? 1 + Math.floor(c.walked / 2) % 4 : (t + (c.me ? 0 : hash(c.x | 0, 3) * 3000)) % 3400 < 120 || lying ? 5 : 0;
+    var sy = y - CH - hop - float - (sitting ? 3 : 0) - (lying ? 4 : 0);
+    if (ghost) {
+      var g = ghostCanvas.getContext('2d');
+      g.globalCompositeOperation = 'copy';
+      g.drawImage(atlas, sheet[0] + pose * CW, sheet[1] + c.face * CH, CW, CH, 0, 0, CW, CH);
+      g.globalCompositeOperation = 'source-atop';
+      g.fillStyle = 'rgba(215,235,255,0.4)';
+      g.fillRect(0, 0, CW, CH);
+      ctx.globalAlpha = 0.68 + Math.sin(t / 700) * 0.08;
+      ctx.drawImage(ghostCanvas, Math.round(x - CW / 2), Math.round(sy));
+      ctx.globalAlpha = 1;
+    } else ctx.drawImage(atlas, sheet[0] + pose * CW, sheet[1] + c.face * CH, CW, CH, x - CW / 2, sy, CW, CH);
     if (lying && c.seat[3] >= 0 && c.seat[4] >= 0) {
       var bed = standing[c.seat[3]], br = sprites[spriteAt(bed.id, 0)], row = c.seat[4];
       ctx.drawImage(atlas, br[0], br[1] + row, br[2], br[3] - row, bed.x, bed.y + row, br[2], br[3] - row);
