@@ -181,7 +181,7 @@
   }
 
   // ---------------------------------------------------------------- 서버: 마을 상태 · 내 창고
-  var S = { me: null, lots: {}, builds: {}, crops: {}, trees: {}, bushes: {}, catalog: null, offset: 0 };
+  var S = { me: null, lots: {}, builds: {}, crops: {}, trees: {}, bushes: {}, jobs: [], catalog: null, offset: 0 };
   function serverNow() { return Date.now() + S.offset; }
   function key(x, y) { return x + ',' + y; }
   async function api(path, body) {
@@ -214,6 +214,7 @@
     S.crops = {}; data.crops.forEach(function (c) { S.crops[key(c.x, c.y)] = c; });
     S.trees = {}; data.trees.forEach(function (t) { S.trees[t.id] = t; });
     S.bushes = {}; data.bushes.forEach(function (b) { S.bushes[b.id] = b; });
+    S.jobs = data.jobs || [];
     applyMe(data.me);
     // 후원자: 자리를 비운 동안 서버가 대신 한 알아서 할 일
     var away = data.me && data.me.offline_gained || [];
@@ -480,6 +481,8 @@
       if (d.tree && Math.abs(wx - (S.trees[d.tree].x * T + T / 2)) < 7 && wy < d.base && wy > d.base - 24) return { type: 'tree', id: d.tree };
     }
     var cx = Math.floor(wx / T), cy = Math.floor(wy / T);
+    var jb = jobAt(cx, cy);
+    if (jb) return { type: 'job', job: jb, x: cx, y: cy };
     for (var f = 0; f < world.fish.length; f++) {
       var fs = world.fish[f], tx = fs[0] + DIR[fs[2]][0] * 14, ty = fs[1] + DIR[fs[2]][1] * 14;
       if (dist(wx, wy, fs[0], fs[1]) < 10 || dist(wx, wy, tx, ty) < 12) return { type: 'fish', i: f, spot: fs };
@@ -491,6 +494,12 @@
   // 대상마다 이름·상태 줄과 할 수 있는 일([글, 할 것])
   function describe(t) {
     var lines = [], acts = [], now = serverNow();
+    if (t.type === 'job') {
+      var j = t.job;
+      lines.push(jobLine(j), ownerOfJob(j));
+      if (j.mine) acts.push([say('play.cancel'), function () { cancelJob(j); }]);
+      return { title: say('play.blueprint') + ' · ' + say('build.' + j.kind), lines: lines, acts: acts };
+    }
     function owner(x, y) {
       var l = lotAt(x, y), s = lotInfo(l);
       return !l ? say('play.public') : s && s.mine ? say('play.myLot') : s && s.owner ? say('play.lotOf', s.owner) : say('play.lotFree');
@@ -534,6 +543,63 @@
     }
     var b = ['object', 'deco', 'ground'].map(function (layer) { return S.builds[layer + ':' + key(t.x, t.y)]; }).filter(Boolean)[0];
     return { title: b ? say('build.' + b.kind) : owner(t.x, t.y), lines: b ? [owner(t.x, t.y)] : [], acts: [] };
+  }
+
+  // ---------------------------------------------------------------- 청사진(짓기·허물기 하나에 1시간, 사람마다 차례대로)
+  function jobAt(x, y) { for (var i = 0; i < S.jobs.length; i++) if (S.jobs[i].x === x && S.jobs[i].y === y) return S.jobs[i]; return null; }
+  function jobLine(j) {
+    var now = serverNow();
+    if (now < j.start_ms) return say('play.queued', duration(j.start_ms - now));
+    return say(j.op === 'remove' ? 'play.removeLeft' : 'play.buildLeft', duration(Math.max(0, j.end_ms - now)));
+  }
+  function ownerOfJob(j) {
+    var l = lotAt(j.x, j.y), s = lotInfo(l);
+    return !l ? say('play.public') : s && s.mine ? say('play.myLot') : s && s.owner ? say('play.lotOf', s.owner) : say('play.lotFree');
+  }
+  async function cancelJob(j) {
+    try {
+      var r = await api('/api/village/cancel', { id: j.id });
+      S.jobs = S.jobs.filter(function (q) { return q.id !== j.id; });
+      applyMe(r.me);
+    } catch (e) { toast(errorText(e)); }
+  }
+  // 그 짓는 것의 그림 하나(이어 붙는 바닥 종류는 그림 대신 칸만 칠함)
+  function jobTile(kind) {
+    var a = world.builds[kind];
+    if (!a || a.type === 'corner') return null;
+    return a.type === 'edge' ? a.tiles[0] : a.tile;
+  }
+  var blueCache = {};
+  function blueSprite(id) {
+    if (blueCache[id]) return blueCache[id];
+    var r = sprites[id], c = document.createElement('canvas');
+    c.width = r[2]; c.height = r[3];
+    var g = c.getContext('2d');
+    g.drawImage(atlas, r[0], r[1], r[2], r[3], 0, 0, r[2], r[3]);
+    g.globalCompositeOperation = 'source-atop';
+    g.fillStyle = 'rgba(90,170,255,0.8)';
+    g.fillRect(0, 0, r[2], r[3]);
+    return (blueCache[id] = c);
+  }
+  function drawJobs(ctx) {
+    var now = serverNow(), lw = 1 / cam.z;
+    S.jobs.forEach(function (j) {
+      var x = j.x * T, y = j.y * T, tile = jobTile(j.kind);
+      // 파란 모눈 바탕 + 점선 테두리, 지을 것은 파랗게 비친 그림, 허물 것은 X
+      ctx.fillStyle = 'rgba(60,140,255,0.28)'; ctx.fillRect(x, y, T, T);
+      ctx.fillStyle = 'rgba(200,230,255,0.35)';
+      for (var k = 4; k < T; k += 4) { ctx.fillRect(x + k, y, lw, T); ctx.fillRect(x, y + k, T, lw); }
+      if (j.op === 'build' && tile) { ctx.globalAlpha = 0.7; ctx.drawImage(blueSprite(tile[0]), x + tile[1], y + tile[2]); ctx.globalAlpha = 1; }
+      ctx.strokeStyle = 'rgba(200,230,255,0.95)'; ctx.lineWidth = lw * 1.5; ctx.setLineDash([2, 2]);
+      ctx.strokeRect(x + lw, y + lw, T - 2 * lw, T - 2 * lw);
+      ctx.setLineDash([]);
+      if (j.op === 'remove') { ctx.beginPath(); ctx.moveTo(x + 3, y + 3); ctx.lineTo(x + T - 3, y + T - 3); ctx.moveTo(x + T - 3, y + 3); ctx.lineTo(x + 3, y + T - 3); ctx.stroke(); }
+      if (now >= j.start_ms) {
+        var p = Math.max(0, Math.min(1, (now - j.start_ms) / (j.end_ms - j.start_ms)));
+        ctx.fillStyle = 'rgba(10,20,40,0.75)'; ctx.fillRect(x + 1, y + T - 3, T - 2, 2);
+        ctx.fillStyle = '#8fd0ff'; ctx.fillRect(x + 1, y + T - 3, (T - 2) * p, 2);
+      }
+    });
   }
 
   // 대상으로 가서 하기
@@ -1047,6 +1113,7 @@
     } else {
       var note = buildNote();
       if (note) body.appendChild(el('p', 'play-note', note));
+      if (S.me.actor !== 'g' && !S.me.supporter) body.appendChild(el('p', 'play-note', say('play.leaveNote')));
       S.catalog.builds.forEach(function (b) {
         var row = el('div', 'play-row');
         row.appendChild(itemIcon(b.id));
@@ -1089,22 +1156,25 @@
     done.type = 'button'; done.addEventListener('click', function () { setBuild(null); });
     buildBar.appendChild(done);
   }
+  // 누르면 바로 지어지지 않고 청사진이 놓인다(하나에 1시간, 내 차례대로). 허물기 모드에서 내 청사진을 누르면 취소
   async function buildAt(w) {
     var x = Math.floor(w.x / T), y = Math.floor(w.y / T);
     try {
+      var mine = jobAt(x, y);
       if (buildMode === 'remove') {
+        if (mine && mine.mine) { await cancelJob(mine); return; }
         var top = ['object', 'deco', 'ground'].filter(function (l) { return S.builds[l + ':' + key(x, y)]; })[0];
         if (!top) return;
         var r = await api('/api/village/remove', { x: x, y: y, layer: top });
-        delete S.builds[top + ':' + key(x, y)];
+        if (r.job) S.jobs.push(Object.assign({ mine: true }, r.job));
         applyMe(r.me);
+        toast(say('play.removing'));
       } else {
         var res = await api('/api/village/build', { x: x, y: y, kind: buildMode });
-        var b = res.build || { x: x, y: y, layer: layerOf(buildMode), kind: buildMode, mine: true };
-        S.builds[b.layer + ':' + key(b.x, b.y)] = b;
+        if (res.job) S.jobs.push(Object.assign({ mine: true }, res.job));
         applyMe(res.me);
+        toast(say('play.placed'));
       }
-      worldChanged();
     } catch (e) { toast(errorText(e)); }
   }
 
@@ -1242,6 +1312,9 @@
       paint(sctx, id, o.x, o.y);
     }
     for (; mi < moving.length; mi++) moving[mi].draw(sctx);
+    drawJobs(sctx);
+    // 다 된 청사진이 있으면 서버에서 새로 받기(몇 초에 한 번)
+    if (S.jobs.length && now - jobRefreshAt > 3000 && S.jobs.some(function (j) { return j.end_ms <= serverNow(); })) { jobRefreshAt = now; refresh(); }
     world.overhead.forEach(function (d) { paint(sctx, spriteAt(d[0], step), d[1], d[2]); });
     butterflies.forEach(function (b) { if (!b.gone) drawButterfly(sctx, b, now); });
     // 누른 타일 표시
@@ -1277,6 +1350,6 @@
     if (now - spotSavedAt > 2000) { spotSavedAt = now; saveSpot(); }
     requestAnimationFrame(frame);
   }
-  var infoTick = 0, spotSavedAt = 0;
+  var infoTick = 0, spotSavedAt = 0, jobRefreshAt = 0;
   requestAnimationFrame(frame);
 })(document.currentScript);

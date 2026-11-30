@@ -84,6 +84,14 @@ keys.moveThere,그곳으로 이동,Walk there
 keys.look,살펴보기,Look
 keys.pan,화면 옮기기,Pan the map
 keys.zoom,확대·축소,Zoom
+play.blueprint,청사진,Blueprint
+play.buildLeft,{item} 뒤 완성,Done in {item}
+play.removeLeft,{item} 뒤 다 허물어짐,Removed in {item}
+play.queued,차례 기다리는 중({item} 뒤 시작),Waiting its turn (starts in {item})
+play.cancel,취소,Cancel
+play.placed,청사진을 놓았어요. 하나씩 1시간에 걸쳐 지어요.,Blueprint placed. Each one takes an hour to build.
+play.removing,허물 곳으로 표시했어요. 1시간에 걸쳐 허물어요.,Marked for removal. It takes an hour.
+play.leaveNote,마을 주민이 아니면 마을을 떠날 때 짓던 청사진이 사라지고 재료는 돌려받아요.,"If you are not a resident, your blueprints vanish when you leave and the materials come back."
 play.me,나,Me
 play.fish,낚시하기,Fish
 play.net,나비 잡기,Catch the butterfly
