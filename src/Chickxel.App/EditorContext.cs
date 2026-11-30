@@ -176,6 +176,11 @@ public sealed partial class EditorContext
     public static bool IsSelectionTool(ToolKind t)
         => t is ToolKind.Select or ToolKind.EllipseSelect or ToolKind.Lasso or ToolKind.MagicWand;
 
+    /// <summary>픽셀을 칠하거나 지우는 도구 — 자식만 있는 빈 부모를 골라도 자식 배치 대신 그 부모 레이어에 그린다.</summary>
+    public static bool IsPaintTool(ToolKind t)
+        => t is ToolKind.Pencil or ToolKind.GradientPencil or ToolKind.ShapePen or ToolKind.CurvePen or ToolKind.Eraser or ToolKind.Fill or ToolKind.Gradient or ToolKind.Shape
+            or ToolKind.Dodge or ToolKind.Dither or ToolKind.ReplaceBrush;
+
     public Color32 Primary
     {
         get => _primary;
@@ -647,18 +652,23 @@ public sealed partial class EditorContext
         => Project is { } p && p.Layers.Count > 0 ? p.Layers[Math.Clamp(_layer, 0, p.Layers.Count - 1)] : null;
 
     /// <summary>현재 레이어가 자리 있는 레이어면 그 레이어, 아니면 null(자식 배치 중인 빈 부모는 캔버스 크기로 보므로 null).</summary>
-    public Layer? CurrentPart => CurrentLayerObject is { IsPart: true } l && !IsArrangeParent(l) ? l : null;
+    public Layer? CurrentPart => CurrentLayerObject is { IsPart: true } l && !ArrangesChildren(l) ? l : null;
 
-    /// <summary>현재 레이어가 자식 배치 모드인 빈 부모인지(자식이 있고 제 셀이 없는 자리 있는 레이어 — 캔버스에서 자식을 끌어 배치).</summary>
-    public bool IsArrangeParentSelected => CurrentLayerObject is { } l && IsArrangeParent(l);
+    /// <summary>
+    /// 현재 레이어가 자식 배치 모드인 빈 부모인지(자식이 있고 제 셀이 없는 자리 있는 레이어 — 캔버스에서 자식을 끌어 배치).
+    /// 칠하는 도구(<see cref="IsPaintTool"/>)를 들면 배치 대신 그 부모에 그린다(첫 획으로 제 셀이 생기면 보통 레이어).
+    /// </summary>
+    public bool IsArrangeParentSelected => CurrentLayerObject is { } l && ArrangesChildren(l);
 
     /// <summary>자식 배치 모드인 빈 부모를 골랐으면 그 레이어, 자리 있는 레이어를 골랐으면 그 부모(없으면 null).</summary>
     public Layer? CurrentArrangeParent => CurrentLayerObject switch
     {
-        { } l when IsArrangeParent(l) => l,
+        { } l when ArrangesChildren(l) => l,
         { IsPart: true } part => part.Parent,
         _ => null,
     };
+
+    private bool ArrangesChildren(Layer layer) => !IsPaintTool(_tool) && IsArrangeParent(layer);
 
     /// <summary>자식이 있고 제 셀(지금 스킨)이 하나도 없는 자리 있는 레이어(예전 그룹)인지.</summary>
     public bool IsArrangeParent(Layer layer)

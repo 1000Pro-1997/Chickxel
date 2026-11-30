@@ -1138,7 +1138,7 @@ public sealed partial class PixelCanvas : Control
     /// 이때 그 셀의 캔버스 밖 그림은 칠하는 중인 작업 그림으로 보이고, 그 위에 그리고 색을 집는다.
     /// </summary>
     private bool EditsOutside
-        => !_tiledMode && !_ctx.IsTransforming && !_ctx.IsCanvasResizing && (IsPaintTool(_ctx.Tool) || _ctx.Tool == ToolKind.Picker)
+        => !_tiledMode && !_ctx.IsTransforming && !_ctx.IsCanvasResizing && (EditorContext.IsPaintTool(_ctx.Tool) || _ctx.Tool == ToolKind.Picker)
            && _ctx.Project is { } p && p.Layers[_ctx.CurrentLayer].Kind == LayerKind.Normal;
 
     /// <summary>
@@ -2068,10 +2068,6 @@ public sealed partial class PixelCanvas : Control
         ZoomStep(step, ToInt(e.GetPosition(this)));
     }
 
-    private static bool IsPaintTool(ToolKind t)
-        => t is ToolKind.Pencil or ToolKind.GradientPencil or ToolKind.ShapePen or ToolKind.CurvePen or ToolKind.Eraser or ToolKind.Fill or ToolKind.Gradient or ToolKind.Shape
-            or ToolKind.Dodge or ToolKind.Dither or ToolKind.ReplaceBrush;
-
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
         base.OnPointerPressed(e);
@@ -2151,12 +2147,12 @@ public sealed partial class PixelCanvas : Control
         var tool = _ctx.Tool;
         bool alt = (mods & KeyModifiers.Alt) != 0;
         // Alt+클릭: 임시 스포이드(곡선 펜의 고정점·손잡이 위면 곡선 펜이 받음 — 모서리 바꾸기·손잡이 끊기)
-        if (IsPaintTool(tool) && alt && !(button == MouseButton.Left && CurvePenTakesAlt(loc)))
+        if (EditorContext.IsPaintTool(tool) && alt && !(button == MouseButton.Left && CurvePenTakesAlt(loc)))
         {
             tool = ToolKind.Picker;
             _altUsed = true;
         }
-        if (IsPaintTool(tool) && !_ctx.CanEdit)
+        if (EditorContext.IsPaintTool(tool) && !_ctx.CanEdit)
         {
             Message?.Invoke(this, UiStrings.S_PixelCanvas_OnPointerPressed_F29C349441);
             return;
@@ -2175,6 +2171,9 @@ public sealed partial class PixelCanvas : Control
                 var strokeFrom = (mods & KeyModifiers.Shift) != 0 && _lastStrokeEnd is { } from ? from : px;
                 if (_gradientStroke is not null) StartGradientStroke(strokeFrom, px);
                 else foreach (var p in StrokeLine(strokeFrom, px, _strokeOrthogonal)) StampAt(p);
+                // Shift+클릭 직선은 선 도형과 같이 곧은 선으로(픽셀로 3D 만들기)
+                if (strokeFrom != px && tool is ToolKind.Pencil or ToolKind.GradientPencil)
+                    _shapeVector = (strokeFrom, px, [.. StrokeLine(strokeFrom, px, _strokeOrthogonal).SelectMany(p => Raster.Brush(p.X, p.Y, _ctx.BrushSize, _ctx.BrushShape))]);
                 _ctx.NotifyPixels();
                 _drag = DragMode.Stroke;
                 break;
@@ -2439,6 +2438,8 @@ public sealed partial class PixelCanvas : Control
                 break;
             case DragMode.Stroke:
                 _lastStrokeEnd = Wrap(_lastPx);
+                NotifyShapeVector();
+                _shapeVector = null;
                 EndPixelStroke();
                 break;
             case DragMode.Shape:
@@ -2851,6 +2852,7 @@ public sealed partial class PixelCanvas : Control
             ? Shapes.Fill(_strokeShape, _startPx, end, shift)
             : WithBrush(Shapes.Outline(_strokeShape, _startPx, end, shift));
         Plot(img, Targets(pts), _strokeColor, _ctx.Selection.Clip);
+        _shapeVector = _strokeShape.Kind == ShapeKind.Line ? (_startPx, shift ? Shapes.SnapLineEnd(_startPx, end) : end, [.. pts]) : null;
         _ctx.NotifyPixels();
     }
 
@@ -4283,7 +4285,7 @@ public sealed partial class PixelCanvas : Control
             return;
         }
         if (_ctx.Tool == ToolKind.Picker
-            || IsPaintTool(_ctx.Tool) && (KeyState.IsDown(Key.LeftAlt) || KeyState.IsDown(Key.RightAlt))
+            || EditorContext.IsPaintTool(_ctx.Tool) && (KeyState.IsDown(Key.LeftAlt) || KeyState.IsDown(Key.RightAlt))
                && (new Rectangle(0, 0, _ctx.CanvasWidth, _ctx.CanvasHeight).Contains(px) || OutsideColorAt(px) is not null))
         {
             Cursor = PickerCursor.Value;

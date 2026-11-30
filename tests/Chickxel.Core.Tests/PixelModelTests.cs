@@ -321,6 +321,14 @@ public class PixelModelTests
         Assert.True(!solid.Filled(2, 0, 1) && solid.Filled(2, 0, 2) && solid.Filled(2, 0, 3));
         Assert.Equal(Green, solid.FaceColor(2, 0, 2, 4));
         Assert.Equal([(2, 0)], grow.EdgeCells(grow.FacesOf(PixelModelSide.Right).Single()));
+        // 뒷면에서 보면 같은 평면이지만 정면까지 오는 칸(x 0)과 뒤쪽 깊이에만 있는 칸(x 1·2)은 다른 층 — 뒷면 캔버스는 좌우가 뒤집힘
+        var layers = grow.Layers(solid, grow.FacesOf(PixelModelSide.Back).Single());
+        Assert.Equal(2, layers.Count);
+        Assert.Contains(layers, l => l[2] && !l[0] && !l[1]);
+        Assert.Empty(new PixelModel(Front("###"), 4).Layers(new PixelModel(Front("###"), 4).Build(), null));
+        // 떨어진 칸이라도 두께가 같으면 한 층(대각선으로만 닿는 원호 칸들)
+        var apart = new PixelModel(Front("#.", ".#"), 4);
+        Assert.Empty(apart.Layers(apart.Build(), null));
 
         // 정면과 뒷면이 나눠 맡으면 그 쌍이 몫 태그 묶음(정면 = −1)
         Assert.Contains((-1, grow.Faces.ToList().IndexOf(grow.FacesOf(PixelModelSide.Back).Single())), grow.SharePairs());

@@ -193,7 +193,8 @@ public sealed class PixelModelDialog : DialogBase
         _colors.SetPalettes(palettes);
         _colors.PickerMode = pickerMode;
         _colors.PalettesChanged += (_, _) => PalettesEdited = true;
-        _canvas = new PixelCanvas(_ctx);
+        // 피벗 표시는 메인 창의 설정 — 면 캔버스에는 피벗이 없으므로 끔(레이어 이름 표시가 캔버스 가운데를 가림)
+        _canvas = new PixelCanvas(_ctx) { ShowPivot = false };
         _canvas.HoverChanged += (_, p) =>
         {
             _hoverCell = p;
@@ -460,6 +461,12 @@ public sealed class PixelModelDialog : DialogBase
         int nw = p.Width, nh = p.Height;
         if (_resizeImage.Location.IsEmpty && (face is null ? nw == _model.Width && nh == _model.Height : nw == face.Canvas.Width && nh == face.Canvas.Height))
             return;
+        // 안쪽 면은 덩어리를 만든 뒤 생기는 색 칠하기 캔버스 — 크기는 정면·뒷면에서 바꿈
+        if (face is { IsInner: true })
+        {
+            ShowCanvas();
+            return;
+        }
         if (nw > PixelModel.MaxSize || nh > PixelModel.MaxSize)
         {
             Ui.Info(this, UiStrings.FormatPixelModel_SizeLimit(max: PixelModel.MaxSize));
@@ -615,6 +622,8 @@ public sealed class PixelModelDialog : DialogBase
             }
         if (commit)
         {
+            // 지운 칸은 벡터 모양에서도 영영 뺀다(다른 그림으로 그 칸을 다시 칠해도 선이 다시 이어지지 않게) — 칸이 다 지워진 모양은 없앰
+            PruneGuides(target);
             // 확정 전에 옮겨 둔 변경도 이 한 단계로 묶는다(끄는 동안 미리 옮겼어도 확정 전 사본은 그대로)
             if (changed || !SameCanvas(_committed)) PushUndo(_committed);
             ModelEdited(listChanged: true, frontEdited: face is null || face.IsBack, refreshCanvas: false);
@@ -628,6 +637,23 @@ public sealed class PixelModelDialog : DialogBase
     {
         if (SelectedFace is not { } face) return committed.Front.ContentEquals(_model.Front);
         return _selected < committed.Faces.Count && committed.Faces[_selected].Canvas.ContentEquals(face.Canvas);
+    }
+
+    /// <summary>고른 캔버스의 벡터 모양에서 지금 그림에 칠해져 있지 않은 칸을 빼고(<see cref="PixelModelGuide.Pruned"/>), 칸이 하나도 안 남은 모양은 지운다.</summary>
+    private void PruneGuides(PixelImage image)
+    {
+        var guides = CurrentGuides;
+        bool Painted(int x, int y) => image.Contains(x, y) && image.Get(x, y).A > 0;
+        for (int i = guides.Count - 1; i >= 0; i--)
+        {
+            if (guides[i].Pruned(Painted) is { } kept) guides[i] = kept;
+            else
+            {
+                guides.RemoveAt(i);
+                if (_selectedGuide == i) _selectedGuide = -1;
+                else if (_selectedGuide > i) _selectedGuide--;
+            }
+        }
     }
 
     /// <summary>
@@ -670,6 +696,7 @@ public sealed class PixelModelDialog : DialogBase
     {
         var name = f.Side switch
         {
+            PixelModelSide.Front => UiStrings.PixelModel_Front,
             PixelModelSide.Back => UiStrings.PixelModel_FaceBack,
             PixelModelSide.Left => UiStrings.PixelModel_FaceLeft,
             PixelModelSide.Right => UiStrings.PixelModel_FaceRight,
@@ -941,10 +968,11 @@ public sealed class PixelModelDialog : DialogBase
         _canvasHint.Text = face?.Side switch
         {
             null => UiStrings.PixelModel_HintFront,
-            PixelModelSide.Back => UiStrings.PixelModel_HintBack,
-            PixelModelSide.Left => UiStrings.PixelModel_HintLeft,
-            PixelModelSide.Right => UiStrings.PixelModel_HintRight,
-            PixelModelSide.Top => UiStrings.PixelModel_HintTop,
+            { IsInner: true } => UiStrings.PixelModel_HintInner,
+            { Side: PixelModelSide.Back } => UiStrings.PixelModel_HintBack,
+            { Side: PixelModelSide.Left } => UiStrings.PixelModel_HintLeft,
+            { Side: PixelModelSide.Right } => UiStrings.PixelModel_HintRight,
+            { Side: PixelModelSide.Top } => UiStrings.PixelModel_HintTop,
             _ => UiStrings.PixelModel_HintBottom,
         };
         _autoFill.IsEnabled = face is not null && _autoGhost is null;
@@ -1013,6 +1041,15 @@ public sealed class PixelModelDialog : DialogBase
             if (any) mask = new PixelMask(image.Bounds, bits);
         }
         _canvas.GuideRegion = mask;
+        // 정면·뒷면: 평면 그림으로는 같아 보여도 깊이가 다른 층(뒷면에만 칠해 튀어나온 곳 등)마다 다른 색 테두리
+        if ((SelectedFace is null || SelectedFace.IsBack) && _project is { } fp && _built is { } built && built.Model.Faces.Count == _model.Faces.Count)
+        {
+            var builtFace = SelectedFace is null ? null : built.Model.Faces[_selected];
+            int w = builtFace?.Canvas.Width ?? built.Model.Width, h = builtFace?.Canvas.Height ?? built.Model.Height;
+            if (fp.Width == w && fp.Height == h)
+                foreach (var (cells, i) in built.Model.Layers(built.Solid, builtFace).Select((c, i) => (c, i)))
+                    (surfaces ??= []).Add((new PixelMask(new Rectangle(0, 0, w, h), cells), SurfaceColors[i % SurfaceColors.Length]));
+        }
         ApplyColorOnly();
     }
 
@@ -1048,19 +1085,27 @@ public sealed class PixelModelDialog : DialogBase
         Task.Run(() =>
         {
             var solid = snapshot.Build();
-            return (snapshot, solid, solid.Mesh());
+            return (snapshot, solid, solid.Mesh(), snapshot.InnerLayers(solid));
         }).ContinueWith(t => Dispatcher.UIThread.Post(() =>
         {
             _building = false;
             if (t.IsCompletedSuccessfully)
             {
-                var (model, solid, mesh) = t.Result;
+                var (model, solid, mesh, inner) = t.Result;
                 _built = (model, solid);
                 _mesh = mesh;
                 // 맞춤 범위 = 칸 상자 전체(정면·깊이 그대로 — 그리는 동안 크기가 흔들리지 않게)
                 _fit = new ModelBounds(new System.Numerics.Vector3(-model.Width / 2f, -model.Height / 2f, -model.Depth / 2f),
                     new System.Numerics.Vector3(model.Width / 2f, model.Height / 2f, model.Depth / 2f));
                 _summary.Text = UiStrings.FormatPixelModel_Summary(cells: solid.Count, faces: model.Faces.Count);
+                // 정면·뒷면 안쪽 면(깊이 가운데를 파내 생긴 숨은 앞·뒤 면)은 덩어리를 만든 뒤 정해진다 — 바뀌면 목록을 고치고 한 번 더 만든다
+                if (_project is not { IsStrokeActive: true } && model.Width == _model.Width && model.Height == _model.Height && model.Depth == _model.Depth
+                    && _model.ApplyInner(inner))
+                {
+                    RefreshList();
+                    _committed = _model.Clone();
+                    _buildAgain = true;
+                }
                 UpdateGhostLayer();
                 UpdateShapeGuide();
                 RenderPreview();

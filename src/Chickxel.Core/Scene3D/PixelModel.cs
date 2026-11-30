@@ -5,8 +5,8 @@ using Chickxel.Core.Pixelate;
 namespace Chickxel.Core.Scene3D;
 
 /// <summary>
-/// 픽셀로 3D 만들기에서 정면 말고 따로 그리는 쪽: 뒤에서 본 면 · 왼쪽에서 본 면 · 오른쪽에서 본 면 · 위에서 본 면 · 아래에서 본 면.
-/// 목록·면 차례는 이 값 순서.
+/// 픽셀로 3D 만들기에서 정면 말고 따로 그리는 쪽: 뒤에서 본 면 · 왼쪽에서 본 면 · 오른쪽에서 본 면 · 위에서 본 면 · 아래에서 본 면 · 정면 쪽 안쪽 면.
+/// 면 차례는 이 값 순서(안쪽 정면·뒷면은 덩어리를 만든 뒤 맨 뒤에 붙음).
 /// </summary>
 public enum PixelModelSide
 {
@@ -15,6 +15,8 @@ public enum PixelModelSide
     Right,
     Top,
     Bottom,
+    /// <summary>정면 쪽을 보지만 다른 덩어리 뒤에 숨은 면(위·아래·옆에서 깊이 가운데를 파내 생김) — 겹 차례 1부터, 색만 칠함.</summary>
+    Front,
 }
 
 /// <summary>옆면·윗면을 그리지 않은(생략한) 곳의 두께 모양.</summary>
@@ -57,6 +59,11 @@ public sealed class PixelModelFace
     public PixelModelSide Side { get; }
     /// <summary>그 쪽에서 센 겹 차례(0 = 가장 바깥 — 그 쪽에서 곧바로 보임, 1 이상 = 다른 덩어리 뒤에 숨은 안쪽 면).</summary>
     public int Layer { get; }
+    /// <summary>
+    /// 정면·뒷면의 안쪽 면(<see cref="IsInner"/>)이 드러나는 캔버스 칸(가로 × 세로 — 그 밖에는 그리지 않음). 3D 덩어리를 만든 뒤 정해지고(<see cref="PixelModel.ApplyInner"/>)
+    /// 모양은 바꾸지 않고 색만 칠한다. 다른 면은 null.
+    /// </summary>
+    public bool[]? Mask { get; internal set; }
     /// <summary>같은 쪽 면 가운데 차례(1부터 — 겹 차례, 그다음 첫 줄 순서).</summary>
     public int Number { get; internal set; }
     /// <summary>면이 지나는 줄: 옆면·뒷면은 가로줄(y), 윗면·아랫면은 세로줄(x).</summary>
@@ -80,15 +87,18 @@ public sealed class PixelModelFace
 
     /// <summary>세로줄로 나누는 면(윗면·아랫면).</summary>
     public bool IsVertical => Side is PixelModelSide.Top or PixelModelSide.Bottom;
-    public bool IsBack => Side == PixelModelSide.Back;
+    /// <summary>뒤에서 곧바로 보이는 뒷면(모양을 깎음 — 안쪽 뒷면은 아님).</summary>
+    public bool IsBack => Side == PixelModelSide.Back && Layer == 0;
+    /// <summary>정면·뒷면의 안쪽 면(다른 덩어리 뒤에 숨어 앞·뒤를 보는 면 — 색만 칠함, <see cref="Mask"/>).</summary>
+    public bool IsInner => Side == PixelModelSide.Front || Side == PixelModelSide.Back && Layer > 0;
     /// <summary>줄 하나의 길이: 옆면·윗면·아랫면은 깊이, 뒷면은 정면 너비.</summary>
     private int Depth => IsVertical ? Canvas.Height : Canvas.Width;
 
-    /// <summary>줄 <paramref name="line"/>·깊이 <paramref name="z"/>(0 = 정면, 뒷면은 정면 x)의 캔버스 자리.</summary>
+    /// <summary>줄 <paramref name="line"/>·깊이 <paramref name="z"/>(0 = 정면, 뒷면·정면 안쪽은 정면 x)의 캔버스 자리.</summary>
     public (int X, int Y) CanvasPoint(int line, int z) => Side switch
     {
         PixelModelSide.Left or PixelModelSide.Back => (Depth - 1 - z, line),
-        PixelModelSide.Right => (z, line),
+        PixelModelSide.Right or PixelModelSide.Front => (z, line),
         PixelModelSide.Top => (line, Depth - 1 - z),
         _ => (line, z),
     };
@@ -97,15 +107,16 @@ public sealed class PixelModelFace
     public (int Line, int Z) FromCanvas(int x, int y) => Side switch
     {
         PixelModelSide.Left or PixelModelSide.Back => (y, Depth - 1 - x),
-        PixelModelSide.Right => (y, x),
+        PixelModelSide.Right or PixelModelSide.Front => (y, x),
         PixelModelSide.Top => (x, Depth - 1 - y),
         _ => (x, y),
     };
 
-    /// <summary>캔버스 자리가 면이 지나는 줄 안인지(그 밖에는 그리지 않음).</summary>
+    /// <summary>캔버스 자리가 면이 지나는 줄 안인지(그 밖에는 그리지 않음 — 안쪽 면은 드러나는 칸 안인지).</summary>
     public bool Accepts(int x, int y)
     {
         if (!Canvas.Contains(x, y)) return false;
+        if (Mask is { } mask) return mask[y * Canvas.Width + x];
         int line = IsVertical ? x : y;
         return Covers[line];
     }
@@ -159,6 +170,8 @@ public sealed class PixelModel
     private readonly List<PixelModelFace> _faces = [];
     /// <summary>정면을 고치다 사라진 면 중 그린 것이 있던 면(다시 생기면 그 그림을 되찾음).</summary>
     private readonly List<PixelModelFace> _retired = [];
+    /// <summary>정면·뒷면 안쪽 면의 캔버스(쪽·겹 차례마다, 정면 크기 — 안쪽 면이 잠깐 사라져도 그린 색은 남음).</summary>
+    private readonly Dictionary<(PixelModelSide Side, int Layer), PixelImage> _inner = [];
 
     private Run[][] _rows = [];
     private Run[][] _cols = [];
@@ -225,7 +238,8 @@ public sealed class PixelModel
     public PixelModel Clone()
     {
         var copy = new PixelModel(Front.Clone(), Depth, Shape) { AutoDepth = AutoDepth, FrontReach = FrontReach };
-        copy._faces.AddRange(_faces.Select(f => f.Clone()));
+        foreach (var (key, canvas) in _inner) copy._inner[key] = canvas.Clone();
+        copy._faces.AddRange(_faces.Select(f => f.IsInner ? copy.InnerFace(f.Side, f.Layer, f.Mask!) : f.Clone()));
         copy._retired.AddRange(_retired.Select(f => f.Clone()));
         copy.CopyAnalysis(this);
         return copy;
@@ -262,6 +276,13 @@ public sealed class PixelModel
         ArgumentNullException.ThrowIfNull(front);
         CheckSize(front.Width, front.Height, Depth);
         var old = Shifted(offsetX, offsetY, front.Width, front.Height);
+        // 안쪽 면 캔버스도 정면처럼(뒷면 쪽은 좌우가 뒤집혀 늘린 쪽이 바뀜)
+        foreach (var key in _inner.Keys.ToList())
+        {
+            var moved = new PixelImage(front.Width, front.Height);
+            moved.Blit(_inner[key], key.Side == PixelModelSide.Back ? front.Width - Width - offsetX : offsetX, offsetY);
+            _inner[key] = moved;
+        }
         Front = front;
         Analyse(old);
     }
@@ -295,15 +316,32 @@ public sealed class PixelModel
     private PixelImage NewCanvas(PixelModelSide side, int depth) => side switch
     {
         PixelModelSide.Top or PixelModelSide.Bottom => new PixelImage(Width, depth),
-        PixelModelSide.Back => new PixelImage(Width, Height),
+        PixelModelSide.Back or PixelModelSide.Front => new PixelImage(Width, Height),
         _ => new PixelImage(depth, Height),
     };
+
+    /// <summary>안쪽 면 캔버스(없으면 빈 정면 크기로 만듦 — 크기가 다르면 새로).</summary>
+    private PixelImage InnerCanvas(PixelModelSide side, int layer)
+    {
+        if (!_inner.TryGetValue((side, layer), out var canvas) || canvas.Width != Width || canvas.Height != Height)
+            _inner[(side, layer)] = canvas = new PixelImage(Width, Height);
+        return canvas;
+    }
+
+    /// <summary>드러나는 칸 <paramref name="mask"/>의 안쪽 면(캔버스는 <see cref="_inner"/>의 것, 줄 = 그 칸이 있는 가로줄).</summary>
+    private PixelModelFace InnerFace(PixelModelSide side, int layer, bool[] mask)
+    {
+        var covers = new bool[Height];
+        for (int i = 0; i < mask.Length; i++)
+            if (mask[i]) covers[i / Width] = true;
+        return new PixelModelFace(side, layer, covers, InnerCanvas(side, layer)) { Mask = mask, Number = layer };
+    }
 
     /// <summary>지금 면과 남겨 둔 면을 새 크기(<paramref name="width"/> × <paramref name="height"/>)의 줄로 옮긴 것(맞춰 볼 예전 면 목록).</summary>
     private List<PixelModelFace> Shifted(int dx, int dy, int width, int height)
     {
         var list = new List<PixelModelFace>();
-        foreach (var f in _faces.Concat(_retired))
+        foreach (var f in _faces.Concat(_retired).Where(f => !f.IsInner))
         {
             bool vertical = f.IsVertical;
             int shift = vertical ? dx : dy, lines = vertical ? width : height;
@@ -343,6 +381,8 @@ public sealed class PixelModel
     private void Analyse(List<PixelModelFace> old)
     {
         int w = Width, h = Height, n = w * h;
+        // 안쪽 면은 덩어리를 만든 뒤 정해지므로(ApplyInner) 크기가 같으면 그대로 다시 붙여 둔다
+        var inner = _faces.Where(f => f.IsInner && f.Mask!.Length == n).ToList();
         // 뒷면 캔버스는 정면과 같은 크기를 좌우 뒤집어 본 것(예전 면 목록은 이미 새 크기로 옮겨 둠)
         var backCanvas = old.FirstOrDefault(f => f.IsBack)?.Canvas;
         if (backCanvas is not null && (backCanvas.Width != w || backCanvas.Height != h)) backCanvas = null;
@@ -443,6 +483,7 @@ public sealed class PixelModel
             foreach (var f in _faces.Where(f => f.Side == side)) f.Number = k++;
         }
         Inherit(old);
+        foreach (var f in inner) _faces.Add(InnerFace(f.Side, f.Layer, f.Mask!));
         AnalyseComponents();
     }
 
@@ -790,8 +831,74 @@ public sealed class PixelModel
         Analyse(old);
     }
 
-    /// <summary>저장할 면: 지금 면과 남겨 둔(사라진) 면 중 그린 것.</summary>
-    internal IEnumerable<PixelModelFace> SavedFaces => _faces.Concat(_retired).Where(f => f.IsDrawn);
+    /// <summary>저장할 면: 지금 면과 남겨 둔(사라진) 면 중 그린 것, 칠한 안쪽 면 캔버스(지금 드러나지 않아도).</summary>
+    internal IEnumerable<PixelModelFace> SavedFaces => _faces.Concat(_retired).Where(f => !f.IsInner && f.IsDrawn)
+        .Concat(_inner.Where(e => !e.Value.IsRegionEmpty(e.Value.Bounds))
+            .Select(e => new PixelModelFace(e.Key.Side, e.Key.Layer, Enumerable.Repeat(true, Height).ToArray(), e.Value)));
+
+    /// <summary>
+    /// 덩어리에서 정면·뒷면 안쪽 면이 드러나는 칸: 정면 칸마다 깊이 방향 칸 줄이 몇 토막으로 갈라졌는지 보고, 앞에서 센 k번째(1부터) 토막의 앞면은 '정면 · 안쪽 k',
+    /// 뒤에서 센 k번째 토막의 뒷면은 '뒤 · 안쪽 k'(뒷면 캔버스처럼 좌우 뒤집힘). 옆·위·아래에서 깊이 가운데를 파내면 생긴다. 정면 안쪽 → 뒤 안쪽, 겹 차례 순서.
+    /// </summary>
+    public IReadOnlyList<(PixelModelSide Side, int Layer, bool[] Mask)> InnerLayers(PixelModelSolid solid)
+    {
+        ArgumentNullException.ThrowIfNull(solid);
+        int w = Width, h = Height, d = Depth;
+        var masks = new SortedDictionary<(PixelModelSide Side, int Layer), bool[]>(
+            Comparer<(PixelModelSide Side, int Layer)>.Create((a, b) => a.Side != b.Side ? (a.Side == PixelModelSide.Front ? -1 : 1) : a.Layer.CompareTo(b.Layer)));
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
+            {
+                int runs = 0;
+                for (int z = 0; z < d; z++)
+                    if (solid.Filled(x, y, z) && (z == 0 || !solid.Filled(x, y, z - 1))) runs++;
+                for (int k = 1; k < runs; k++)
+                {
+                    Mask(PixelModelSide.Front, k)[y * w + x] = true;
+                    Mask(PixelModelSide.Back, k)[y * w + w - 1 - x] = true;
+                }
+            }
+        return [.. masks.Select(e => (e.Key.Side, e.Key.Layer, e.Value))];
+
+        bool[] Mask(PixelModelSide side, int layer)
+        {
+            if (!masks.TryGetValue((side, layer), out var m)) masks[(side, layer)] = m = new bool[w * h];
+            return m;
+        }
+    }
+
+    /// <summary>안쪽 면을 <paramref name="layers"/>(<see cref="InnerLayers"/>)로 바꾼다(면 목록 맨 뒤, 캔버스는 쪽·겹 차례마다 이어감). 바뀐 것이 있었는지.</summary>
+    public bool ApplyInner(IReadOnlyList<(PixelModelSide Side, int Layer, bool[] Mask)> layers)
+    {
+        ArgumentNullException.ThrowIfNull(layers);
+        var now = _faces.Where(f => f.IsInner).ToList();
+        if (now.Count == layers.Count && now.Zip(layers).All(p => p.First.Side == p.Second.Side && p.First.Layer == p.Second.Layer
+                && p.First.Mask!.AsSpan().SequenceEqual(p.Second.Mask)))
+            return false;
+        _faces.RemoveAll(f => f.IsInner);
+        foreach (var (side, layer, mask) in layers)
+            if (mask.Length == Width * Height) _faces.Add(InnerFace(side, layer, mask));
+        return true;
+    }
+
+    /// <summary>안쪽 면 칸 (<paramref name="cx"/>, <paramref name="cy"/>)이 가리키는 3D 칸: 그 쪽에서 센 겹 차례째 토막의 그 쪽 끝 칸(없으면 null).</summary>
+    private static (int X, int Y, int Z)? InnerCell(PixelModelSolid solid, PixelModelFace face, int cx, int cy)
+    {
+        bool front = face.Side == PixelModelSide.Front;
+        int d = solid.Depth, x = front ? cx : solid.Width - 1 - cx, k = -1;
+        if ((uint)x >= (uint)solid.Width || (uint)cy >= (uint)solid.Height) return null;
+        for (int i = 0; i < d; i++)
+        {
+            int z = front ? i : d - 1 - i;
+            if (solid.Filled(x, cy, z) && (i == 0 || !solid.Filled(x, cy, front ? z - 1 : z + 1)) && ++k == face.Layer) return (x, cy, z);
+        }
+        return null;
+    }
+
+    /// <summary>안쪽 면 캔버스의 색(<paramref name="layer"/>번째 토막, 정면 칸 x, y — 칠하지 않았으면 null).</summary>
+    internal Color32? InnerColor(PixelModelSide side, int layer, int x, int y)
+        => _inner.TryGetValue((side, layer), out var canvas) && canvas.Width == Width && canvas.Height == Height
+           && canvas.Get(side == PixelModelSide.Front ? x : Width - 1 - x, y) is { A: > 0 } c ? c : null;
 
     /// <summary>
     /// 면 <paramref name="face"/> 쪽에서 본 덩어리(그 면의 캔버스 좌표 — 그 면이 지나는 줄만, 그 면의 덩어리만): 생략한 줄은 무엇이 만들어지는지 흐리게 보이고,
@@ -803,6 +910,15 @@ public sealed class PixelModel
         int fi = _faces.IndexOf(face);
         if (fi < 0) throw new ArgumentException(null, nameof(face));
         var image = NewCanvas(face.Side, Depth);
+        if (face.IsInner)
+        {
+            // 안쪽 면: 드러나는 칸마다 그 토막 끝 칸의 지금 색
+            int dir = face.Side == PixelModelSide.Front ? PixelModelSolid.FrontDir : PixelModelSolid.Back;
+            for (int cy = 0; cy < image.Height; cy++)
+                for (int cx = 0; cx < image.Width; cx++)
+                    if (face.Accepts(cx, cy) && InnerCell(solid, face, cx, cy) is { } c) image.Set(cx, cy, solid.FaceColor(c.X, c.Y, c.Z, dir));
+            return image;
+        }
         int d = Depth;
         for (int line = 0; line < face.Covers.Length; line++)
         {
@@ -862,6 +978,13 @@ public sealed class PixelModel
         int fi = _faces.IndexOf(face);
         var cells = new List<(int, int)>();
         if (fi < 0) return cells;
+        if (face.IsInner)
+        {
+            for (int cy = 0; cy < Height; cy++)
+                for (int cx = 0; cx < Width; cx++)
+                    if (face.Accepts(cx, cy)) cells.Add((face.Side == PixelModelSide.Front ? cx : Width - 1 - cx, cy));
+            return cells;
+        }
         if (face.IsBack)
         {
             for (int y = 0; y < Height; y++)
@@ -902,6 +1025,7 @@ public sealed class PixelModel
         }
         int fi = _faces.IndexOf(face);
         if (fi < 0 || !face.Accepts(cx, cy)) return null;
+        if (face.IsInner) return InnerCell(solid, face, cx, cy);
         var (line, depth) = face.FromCanvas(cx, cy);
         if (face.IsBack)
         {
@@ -1016,9 +1140,24 @@ public sealed class PixelModelSolid
                         break;
                     }
         }
+        else if (dir is FrontDir or Back && Layer(x, y, z, dir == FrontDir) is var k and > 0)
+            // 다른 토막 뒤에 숨은 앞·뒤 면: 안쪽 면 캔버스 색(칠하지 않았으면 바탕 색)
+            color = _model.InnerColor(dir == FrontDir ? PixelModelSide.Front : PixelModelSide.Back, k, x, y);
         else if (dir == Back && _model.BackFace is var back and >= 0 && _drawn[back][y] && faces[back].At(y, x) is { A: > 0 } cb)
             color = cb;
         return (color ?? _model.BaseColor(x, y)).WithAlpha(255);
+    }
+
+    /// <summary>칸 (x, y, z)가 깊이 방향 칸 줄에서 앞(<paramref name="fromFront"/>) 또는 뒤에서 센 몇 번째 토막인지(0 = 가장 바깥).</summary>
+    private int Layer(int x, int y, int z, bool fromFront)
+    {
+        int k = -1;
+        for (int i = 0; ; i++)
+        {
+            int zz = fromFront ? i : Depth - 1 - i;
+            if (Filled(x, y, zz) && (i == 0 || !Filled(x, y, fromFront ? zz - 1 : zz + 1))) k++;
+            if (zz == z) return Math.Max(0, k);
+        }
     }
 
     private static readonly (int Dx, int Dy, int Dz)[] Steps = [(-1, 0, 0), (1, 0, 0), (0, -1, 0), (0, 1, 0), (0, 0, -1), (0, 0, 1)];

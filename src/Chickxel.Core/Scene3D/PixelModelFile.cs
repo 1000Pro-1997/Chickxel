@@ -79,7 +79,7 @@ public static class PixelModelFile
                 var (cw, ch) = side switch
                 {
                     PixelModelSide.Top or PixelModelSide.Bottom => (w, d),
-                    PixelModelSide.Back => (w, h),
+                    PixelModelSide.Back or PixelModelSide.Front => (w, h),
                     _ => (d, h),
                 };
                 var canvas = Decode(node["canvas"]!.GetValue<string>(), cw, ch);
