@@ -57,8 +57,8 @@ core.23,"<span class=""core-tag"">팔레트 사용</span>","<span class=""core-t
 core.24,팔레트로 색 바꾸기,Recoloring with a palette
 core.25.aria-label,"팔레트 메뉴에서 연 팔레트 색으로 변환 창에서 대상, 색 고르는 규칙(가장 가까운 색의 색 거리 OKLab, 밝기 순서, 색상 먼저)과 디더링을 바꿔 가며 전·후 미리보기를 보고, 캐릭터 그림을 차가운 색 팔레트로 바꾸는 모습","In the Convert to palette colors window opened from the palette menu, switching the target, the color matching rule (Nearest color with OKLab color distance, Brightness order, Hue first) and dithering while watching the before/after preview, then converting the character to a cool-toned palette"
 core.29,"<span class=""core-tag"">스킨 설정</span>","<span class=""core-tag"">Skins</span>"
-core.30,타일·아이템 스킨,Tile and item skins
-core.31.aria-label,블록 타일과 아이템 부위를 한 그룹에 두고 나무판·흙·광석 스킨으로 바꿔 보는 모습,"Keeping a block tile and its item parts in one group and switching between plank, dirt and ore skins"
+core.30,캐릭터 스킨 바꿔 끼우기,Swapping character skins
+core.31.aria-label,부위로 나눈 캐릭터의 타임라인 스킨 칩을 눌러 미리보기 카드에서 머리 모양과 옷 스킨을 골라 바꿔 입히는 모습,"Clicking the timeline skin chips of a character split into parts and picking hairstyle and outfit skins from the preview cards"
 core.32,"<span class=""core-tag"">유니티 연동</span>","<span class=""core-tag"">Unity integration</span>"
 core.33,피벗 연동,Pivot sync
 core.34.aria-label,"피벗 도구로 몸 레이어의 피벗을 발밑으로 옮기고, 그림자 레이어와 Props 그룹(부위마다 파란 점)의 따로 둔 피벗을 본 뒤, 타임라인 캔버스 칩으로 캔버스 피벗을 고치고 몸 레이어를 캔버스 피벗 대표 레이어(이름 앞 왕관)로 정하는 모습","Moving the Body layer's pivot to the feet with the Pivot tool, showing the separate pivots of the Shadow layer and the Props group (a blue dot per part), then editing the canvas pivot from the timeline canvas chip and making Body the canvas pivot representative layer (crown before its name)"
