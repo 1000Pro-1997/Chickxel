@@ -32,6 +32,11 @@
   - 묶는 기준 예: 3D 가져오기 = 출력 · 카메라 · 빛 · 픽셀 다듬기 · 외곽선, 환경 설정 일반 = 언어 · 실행취소 · 저장 · 앱.
 - 상자 수가 늘어 창이 너무 길어지면 빈자리(미리보기 아래 등)에 상자를 옮기거나 두 칸으로 나눠, 창이 화면을 넘지 않게 합니다. 긴 안내 글은 줄 바꿈(`TextWrapping.Wrap` + `MaxWidth`)이나 정보박스로 창이 옆으로 넓어지지 않게 합니다.
 
+## 크기 입력은 SizeField로
+
+- 가로 × 세로 크기를 받는 곳은 숫자 상자 둘을 따로 놓지 않고 공용 `SizeField`(`src/Chickxel.App/SizeField.cs`, 비율 고정 사슬 단추 포함)를 씁니다. 사슬이 필요 없는 곳만 `link: false`로 끕니다.
+  - 우클릭 예시·최근 값·단위·사슬 풍선 도움말은 `Presets`·`RecentKey`·`unit`·`LinkTip`으로 붙이고, 값은 `Size`로 읽고 쓰며(넣을 때는 사슬로 따라 바꾸지 않음) 바뀜은 `Changed`로 받습니다.
+
 ## 도움말 변경은 대기 목록으로
 
 - 사용자가 반영하라고 하기 전에는 도움말(원본 `docs/i18n/guide.html`·`guide.csv`와 장마다 나눈 `docs/i18n/guide/*.html`·`*.csv`, 거기서 만드는 `docs/guide.html`, `docs/en/guide.html`, `src/Chickxel.App/Assets/Help/*.json`)을 고치지 않습니다.

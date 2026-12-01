@@ -1,10 +1,12 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
+using Avalonia.Input;
 using Avalonia.VisualTree;
 using Chickxel.App;
 using Chickxel.App.Localization;
 using Chickxel.Core.Model;
+using Chickxel.Core.Scene3D;
 
 namespace GuideShots;
 
@@ -457,6 +459,139 @@ internal static class TutorialShots
         Console.WriteLine("done: " + string.Join(", ", App.Settings.TutorialsDone));
         after.Close();
         Console.WriteLine("tutorial check pictures -> " + outDir);
+    }
+
+    [Shot("tutorial-check-pixelmodel")]
+    public static void CheckPixelModel(ShotKit k)
+    {
+        ShotKit.UseLanguage(UiLanguage.Korean);
+        var outDir = Path.Combine(Path.GetDirectoryName(k.WorkDir)!, "tutorial-check-pixelmodel");
+        Directory.CreateDirectory(outDir);
+        var m = ScreenDemo.Open(k, width: 1600, height: 900);
+        ScreenDemo.Build(k, m, group: false);
+        var original = ScreenDemo.Project(m);
+        var originalDrawing = original.Flatten(0);
+        TutorialWindow.Open(m, App.Settings);
+        k.Settle(500);
+        var welcome = TutorialWindow.Current!;
+        var card = ShotKit.All<Border>(welcome).Single(b => b.Tag is TutorialKind.PixelModel);
+        if (!ShotKit.All<AnimatedImage>(card).Any(a => a.IsEffectivelyVisible && a.Bounds.Width > 0))
+            throw new InvalidOperationException("pixelmodel: featured card animation missing");
+        Snap(k, welcome, outDir, "window");
+        k.Click(ShotKit.All<Button>(card).Single());
+
+        const string menu = "3D/픽셀로 3D 만들기…";
+        Exception? importError = null;
+        Expect(k, m, outDir, "pixelmodel.open", () => k.Dialog(() => k.Command(menu), w =>
+        {
+            var dlg = (PixelModelDialog)w;
+            Point At(int x, int y) => PixelModelShots.Cells(w, x, y, 1, 1).Center;
+            var shapes = ShotKit.Get<ListBox>(w, "_shapeFootList");
+            var views = ShotKit.Get<ListBox>(w, "_list");
+            PixelModelPrimitive? cut = null;
+            Expect(k, m, outDir, "pixelmodel.circle", () =>
+            {
+                if (NextShown(w) || dlg.Model.Front.GetOpaqueBounds().Width != 0)
+                    throw new InvalidOperationException("pixelmodel.circle: existing drawing or ungated step");
+                k.Drag(w, At(3, 4), At(11, 12), mods: RawInputModifiers.Shift);
+            }, auto: true);
+            Expect(k, m, outDir, "pixelmodel.depth", () =>
+            {
+                var depth = ShotKit.Get<NumericUpDown>(w, "_depth");
+                depth.Value = 12;
+            });
+            Expect(k, m, outDir, "pixelmodel.sphere", () =>
+            {
+                k.Click(ShotKit.Get<ToggleButton>(w, "_shapeTool"));
+                k.Drag(w, At(14, 10), At(21, 17), mods: RawInputModifiers.Shift);
+                if (dlg.Model.Primitives.Single().Kind != PixelModelPrimitiveKind.Sphere ||
+                    !ShotKit.All<ToolSlotButton>(w).Any(b => b.Current == ToolKind.Pencil && b.IsChecked == true))
+                    throw new InvalidOperationException("pixelmodel.sphere: expected a sphere and pencil tool");
+            }, auto: true);
+            Expect(k, m, outDir, "pixelmodel.move", () =>
+            {
+                var overlay = OverlayLayer.GetOverlayLayer(w)!;
+                if (!ShotKit.All<AnimatedImage>(overlay).Any(a => a.IsEffectivelyVisible && a.Bounds.Width > 0))
+                    throw new InvalidOperationException("pixelmodel.move: tutorial animation not shown");
+                var row = (ListBoxItem)shapes.Items[1]!;
+                k.Click(ShotKit.All<ToggleButton>(row).Single());
+                TutorialSpotlight.Tick();
+                Snap(k, w, outDir, "pixelmodel.moving");
+                k.Drag(w, At(18, 14), At(18, 17));
+            });
+            Expect(k, m, outDir, "pixelmodel.position", () =>
+            {
+                var panel = ShotKit.Bounds(ShotKit.Get<Control>(w, "_shapePlace"), w);
+                var centerX = ShotKit.Get<NumericUpDown>(w, "_shapeX");
+                if (HoleOf(w) is not { } hole || !hole.Contains(ShotKit.Center(centerX, w))
+                    || Math.Abs(hole.Center.X - panel.Center.X) > 1 || Math.Abs(hole.Center.Y - panel.Center.Y) > 1)
+                    throw new InvalidOperationException("pixelmodel.position: position and size panel is not highlighted");
+                var xBefore = dlg.Model.Primitives.Single().X;
+                k.Click(ShotKit.All<TextBox>(centerX).Single());
+                k.Key(w, Key.Up);
+                if (dlg.Model.Primitives.Single().X != xBefore + 1)
+                    throw new InvalidOperationException("pixelmodel.position: changing center X did not move the sphere");
+            });
+            Expect(k, m, outDir, "pixelmodel.face", () =>
+            {
+                int right = dlg.Model.Faces.ToList().FindIndex(f => f.Side == PixelModelSide.Right && f.Layer == 0) + 1;
+                if (right == 0) throw new InvalidOperationException("pixelmodel.face: right view unavailable");
+                k.Click((ListBoxItem)views.Items[right]!);
+                k.Click(ShotKit.All<ToolSlotButton>(w).Single(b => b.Current == ToolKind.Eraser));
+                var sphere = dlg.Model.Primitives.Single();
+                k.Click(w, At(sphere.Z + sphere.Thickness / 2, sphere.Y + sphere.Height / 2));
+                cut = dlg.Model.Primitives.Single();
+                if (cut.HorizontalHoles is null) throw new InvalidOperationException("pixelmodel.face: side erasure did not cut the sphere");
+            });
+            Expect(k, m, outDir, "pixelmodel.drawing", () =>
+            {
+                k.Click((ListBoxItem)shapes.Items[0]!);
+                k.Click((ListBoxItem)views.Items[0]!);
+                k.Click(w, At(2, 15));
+                k.Click(w, At(6, 12), mods: RawInputModifiers.Shift);
+                if (dlg.Model.FrontGuides.Count != 1)
+                    throw new InvalidOperationException("pixelmodel.drawing: pencil Shift-click did not create a straight line");
+
+                k.Click(ShotKit.All<ToolSlotButton>(w).Single(b => b.Current == ToolKind.Shape));
+                var line = ShotKit.All<Button>(ShotKit.Get<Control>(w, "_toolOptions"))
+                    .Single(b => b.IsEffectivelyVisible && ToolTip.GetTip(b) as string == UiStrings.Shape_Line);
+                k.Click(line);
+                k.Drag(w, At(9, 12), At(13, 15));
+                if (dlg.Model.FrontGuides.Count != 2)
+                    throw new InvalidOperationException("pixelmodel.drawing: the line tool did not create a straight line");
+                if (dlg.Model.Primitives.Single() != cut)
+                    throw new InvalidOperationException("pixelmodel.drawing: regular drawing modified the sphere");
+            });
+            if (TutorialSpotlight.CurrentStepId != "pixelmodel.render") throw new InvalidOperationException("pixelmodel.render: step not reached");
+            Snap(k, w, outDir, "pixelmodel.render");
+            // 첫 모달의 콜백이 반환된 뒤에 명령이 가져오기 창을 연다.
+            ShotKit.Later(150, () =>
+            {
+                var import = k.Windows.OfType<ModelImportDialog>().SingleOrDefault(w => w.IsVisible);
+                try
+                {
+                    if (import is null) throw new InvalidOperationException("pixelmodel.import: import dialog missing");
+                    Expect(k, m, outDir, "pixelmodel.import", () => k.Click(ShotKit.Get<Control>(import, "OkButton"), settleMs: 0), auto: true);
+                }
+                catch (Exception e)
+                {
+                    importError = e;
+                    if (import is { IsVisible: true }) import.Close();
+                }
+            });
+            k.Click(ShotKit.Get<Control>(w, "OkButton"), settleMs: 0);
+        }), auto: true);
+        if (importError is not null) throw new InvalidOperationException("pixelmodel: failed to import", importError);
+        Expect(k, m, outDir, "pixelmodel.done", () =>
+        {
+            var output = ScreenDemo.Project(m);
+            if (ReferenceEquals(output, original) || output.Flatten(0).GetOpaqueBounds().Width == 0 || !original.Flatten(0).ContentEquals(originalDrawing))
+                throw new InvalidOperationException("pixelmodel.done: missing output or original drawing changed");
+        });
+        Ended(k, "pixelmodel");
+        if (!App.Settings.TutorialsDone.Contains(nameof(TutorialKind.PixelModel)))
+            throw new InvalidOperationException("pixelmodel: missing completion mark");
+        Console.WriteLine("pixelmodel tutorial pictures -> " + outDir);
     }
 
     private static void Start(ShotKit k, MainForm m, TutorialKind kind)

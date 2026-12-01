@@ -2,6 +2,28 @@
 
 When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This English file is the original; write the same section in Korean in `CHANGELOG.ko.md` with the same heading (`## vX.Y.Z (date)`). Optional `CHANGELOG.<language>.md` files use the same headings. Inside a section, give each change a one-line summary subheading (`### Subheading`) followed directly by two to five short bullet points (`- Sentence`). The release notes and the app's update window read these version sections, preferring the selected UI language and falling back to English.
 
+## v1.14.159 (2026-12-01)
+
+### Learn to make 3D from pixels
+- A new featured tutorial shows how to give a pixel circle depth and move, paint, or erase a separate sphere from different sides.
+- Practice without changing your current drawing, then render the result as pixel art in a new tab.
+- The shape editing step includes a short animation showing which pencil to click and how to drag the sphere.
+- A separate step highlights the Position and size controls when explaining the X, Y, and Z coordinates.
+- The drawing step explains how to turn an outer edge into a smooth slope with pencil Shift-click or the line shape, with a short animation of the Shift-click.
+
+### 3D shapes in Pixel to 3D (beta)
+- The cube button at the bottom of the toolbar draws a sphere, box, hemisphere, cylinder, cone, pyramid or torus that fits the dragged box on the front canvas. Shift draws a square, right-click cancels.
+- After one shape the tool switches back to Pencil; press the cube button again for more.
+- The pencil next to Delete in the shape list edits a shape: set its center X, Y, Z and size, click a canvas cell to move the center there, or drag to move it.
+- Shapes show in all six views and the unfolded net, even without a front drawing. With a shape picked, painting and erasing only touch that shape; Edit drawing changes only the canvas drawing.
+- Pencil and fill paint the surface seen from the current side, and erasing cuts a hole along that axis that painting from either end fills again. Painted colors and holes are saved in the file.
+
+### Pixel to 3D faces, net and opposite sides
+- Exposed edge cells at different heights get their own colored group, and the picked face is outlined in the 3D preview.
+- The Net toggle next to the canvas list unfolds the front, sides, top, bottom and back around each other.
+- Erasing or filling a cell on one of two opposite drawn faces changes the matching cell on the other side too, and the share window outlines where the two sides split.
+- Pixel tidy and outline moved under Omitted faces, and the front width × height has a lock-ratio chain.
+
 ## v1.14.158 (2026-12-01)
 
 ### Skin menu can show the skins as pictures

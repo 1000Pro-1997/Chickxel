@@ -1,7 +1,9 @@
 using System.Numerics;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Headless;
+using Avalonia.Input;
 using Chickxel.App;
 using Chickxel.App.Localization;
 using Chickxel.Core.Edit;
@@ -131,6 +133,134 @@ internal static class PixelModelShots
             Wait(2000);
             withWindow(w);
         }, settleMs: 1500);
+    }
+
+    /// <summary>대표 기능 카드 움짤: 정면에 원을 그리면 3D 미리보기에 깊이가 생기는 모습.</summary>
+    [Shot("clip-tutorial-pixel-model-card")]
+    public static void TutorialCard(ShotKit k)
+    {
+        var m = ScreenDemo.Open(k, width: 1600, height: 950);
+        Open(k, m, new PixelModel(new PixelImage(24, 24), 12), w =>
+        {
+            ShotKit.Call(w, "TutorialUseFilledEllipse");
+            ShotKit.Pump(250);
+            var preview = F<Control>(w, "_preview");
+            var offset = new Avalonia.Vector(Math.Round((m.ClientSize.Width - w.ClientSize.Width) / 2),
+                Math.Round(Math.Max(0, (m.ClientSize.Height - w.ClientSize.Height - ShotKit.TitleHeight) / 2)) + ShotKit.TitleHeight);
+            var previewCenter = ShotKit.Bounds(preview, w).Center + offset;
+            var canvasCenter = Cells(w, 11, 11, 2, 2).Center + offset;
+            Rect Crop(Point c) => new(Math.Round(c.X - 121), Math.Round(c.Y - 144), 242, 288);
+            using var rec = new ClipRecorder(k, m, default, frameMs: 100)
+            {
+                Regions = [Crop(canvasCenter), Crop(previewCenter)],
+                Cursor = ClipCursor.Cross,
+                Modifiers = RawInputModifiers.Shift,
+            };
+            var from = Cells(w, 7, 7, 1, 1).Center + offset;
+            var to = Cells(w, 16, 16, 1, 1).Center + offset;
+            rec.Place(from);
+            rec.Hold(550);
+            rec.Drag(from, to, 1100);
+            rec.Move(previewCenter + new Avalonia.Vector(0, 110), 450);
+            rec.Hold(950);
+            if (F<PixelModel>(w, "_model").Front.GetOpaqueBounds().Width != 10)
+                throw new InvalidOperationException("tutorial card: no circle drawn");
+            rec.Save("src/Chickxel.App/Assets/Tutorial/card-pixel-model", ClipFormat.WebP, webpLossless: false, webpQuality: 82, webpWidth: 528);
+        }, primary: new Color32(255, 150, 64, 255));
+    }
+
+    /// <summary>도형 목록의 연필을 눌러 중심 표시를 켜고, 캔버스에서 구를 끌어 옮긴다.</summary>
+    [Shot("clip-tutorial-pixelmodel-move")]
+    public static void TutorialMove(ShotKit k)
+    {
+        ShotKit.UseLanguage(UiLanguage.Korean);
+        var m = ScreenDemo.Open(k, width: 1600, height: 900);
+        var orange = new Color32(255, 150, 64, 255);
+        var model = new PixelModel(new PixelImage(24, 24), 12);
+        var sphere = new PixelModelPrimitive
+        {
+            Kind = PixelModelPrimitiveKind.Sphere, X = 14, Y = 15, Z = 2,
+            Width = 8, Height = 8, Thickness = 8, Color = orange,
+        };
+        model.Primitives.Add(sphere);
+        Open(k, m, model, w =>
+        {
+            w.Height = 700;
+            Wait(200);
+            F<PixelCanvas>(w, "_canvas").FitToWindow();
+            Wait(200);
+            var row = (ListBoxItem)F<ListBox>(w, "_shapeFootList").Items[1]!;
+            var pencil = ShotKit.All<ToggleButton>(row).Single();
+            var offset = new Avalonia.Vector(Math.Round((m.ClientSize.Width - w.ClientSize.Width) / 2),
+                Math.Round(Math.Max(0, (m.ClientSize.Height - w.ClientSize.Height - ShotKit.TitleHeight) / 2)) + ShotKit.TitleHeight);
+            var area = Cells(w, 9, 15, 13, 10).Union(ShotKit.Bounds(row, w)).Inflate(10).Translate(offset);
+            var edit = ShotKit.Bounds(pencil, w).Center + offset;
+            var from = Cells(w, 18, 19, 1, 1).Center + offset;
+            var to = Cells(w, 13, 19, 1, 1).Center + offset;
+            using var rec = new ClipRecorder(k, m, area, frameMs: 80);
+            rec.Place(edit + new Avalonia.Vector(-34, 0));
+            rec.Hold(600);
+            rec.Click(edit, moveMs: 350, afterMs: 600);
+            rec.Cursor = ClipCursor.Cross;
+            rec.Drag(from, to, 850);
+            rec.Hold(120);
+            rec.Hold(1200);
+
+            if (model.Primitives.Single() is not { X: 9, Y: 15 })
+                throw new InvalidOperationException("tutorial move: dragging the sphere did not move its center");
+            rec.Save("src/Chickxel.App/Assets/Tutorial/clip-pixelmodel-move", ClipFormat.WebP, webpLossless: false, webpQuality: 82, webpWidth: 720);
+        }, primary: orange);
+    }
+
+    /// <summary>정면의 계단진 비탈 바깥선을 연필로 찍고 Shift+클릭으로 이으면 3D 미리보기의 계단이 매끈한 경사면이 되는 모습.</summary>
+    [Shot("clip-tutorial-pixelmodel-slope")]
+    public static void TutorialSlope(ShotKit k)
+    {
+        ShotKit.UseLanguage(UiLanguage.Korean);
+        var m = ScreenDemo.Open(k, width: 1600, height: 950);
+        var orange = new Color32(255, 150, 64, 255);
+        var line = new Color32(190, 90, 30, 255);
+        const int W = 16, H = 12;
+        var front = new PixelImage(W, H);
+        var edge = Shapes.Connect(new System.Drawing.Point(0, H - 1), new System.Drawing.Point(W - 1, 0), orthogonal: false);
+        for (int x = 0; x < W; x++)
+        {
+            int top = edge.Where(p => p.X == x).Min(p => p.Y);
+            for (int y = top; y < H; y++) front.Set(x, y, orange);
+        }
+        var model = new PixelModel(front, 12);
+        Open(k, m, model, w =>
+        {
+            Wait(400);
+            var preview = F<Control>(w, "_preview");
+            var offset = new Avalonia.Vector(Math.Round((m.ClientSize.Width - w.ClientSize.Width) / 2),
+                Math.Round(Math.Max(0, (m.ClientSize.Height - w.ClientSize.Height - ShotKit.TitleHeight) / 2)) + ShotKit.TitleHeight);
+            var canvas = Cells(w, 0, 0, W, H).Translate(offset);
+            var previewCenter = ShotKit.Bounds(preview, w).Center + offset;
+            var canvasArea = new Rect(canvas.Center.X - 160, canvas.Center.Y - 150, 320, 300);
+            var previewArea = new Rect(Math.Round(previewCenter.X - 150), Math.Round(previewCenter.Y - 150), 300, 300);
+            using var rec = new ClipRecorder(k, m, default, frameMs: 80)
+            {
+                Regions = [canvasArea, previewArea],
+                Cursor = ClipCursor.Cross,
+            };
+            var from = Cells(w, 0, H - 1, 1, 1).Center + offset;
+            var to = Cells(w, W - 1, 0, 1, 1).Center + offset;
+            rec.Place(from + new Avalonia.Vector(-40, 30));
+            rec.Hold(700);
+            rec.Click(from, moveMs: 400, afterMs: 500);
+            rec.Note(to + new Avalonia.Vector(-90, -40), "Shift+클릭", ok: true);
+            rec.Modifiers = RawInputModifiers.Shift;
+            rec.Click(to, moveMs: 700, afterMs: 300);
+            rec.Modifiers = RawInputModifiers.None;
+            rec.ClearNotes();
+            rec.Hold(400);
+            rec.Move(to + new Avalonia.Vector(40, 30), 400);
+            rec.Hold(1600);
+            if (F<PixelModel>(w, "_model").FrontGuides.Count != 1)
+                throw new InvalidOperationException("tutorial slope: pencil Shift-click did not create a straight line");
+            rec.Save("src/Chickxel.App/Assets/Tutorial/clip-pixelmodel-slope", ClipFormat.WebP, webpLossless: false, webpQuality: 82, webpWidth: 720);
+        }, primary: line);
     }
 
     /// <summary>캔버스 목록에서 <paramref name="face"/>를 고른다(null = 정면).</summary>
@@ -392,7 +522,7 @@ internal static class PixelModelShots
     }
 
     /// <summary>캔버스 칸 (<paramref name="x"/>, <paramref name="y"/>)부터 <paramref name="width"/>×<paramref name="height"/>의 창 좌표.</summary>
-    private static Rect Cells(Window w, int x, int y, int width, int height)
+    internal static Rect Cells(Window w, int x, int y, int width, int height)
     {
         var canvas = F<Control>(w, "_canvas");
         Point At(double px, double py) => canvas.TranslatePoint((Point)ShotKit.Call(canvas, "ImageToScreen", px, py)!, w)!.Value;

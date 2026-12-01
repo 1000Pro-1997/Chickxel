@@ -32,7 +32,7 @@ public sealed partial class PixelCanvas : Control
 
     private enum DragMode { None, Pan, Stroke, Shape, Gradient, Fill, Picker, Marquee, Lasso, MoveSelection, MoveLayer, MoveText, Pivot, Arrange, Slice,
         TransformMove, TransformScale, TransformMargin, TransformImageMove, TransformRotate, TransformPivot, CanvasResizeEdge, CanvasResizeMove,
-        TextCreate, TextSelect, TextResize, TextMoveBox, Tile, CurvePen, CurvePenHandle }
+        TextCreate, TextSelect, TextResize, TextMoveBox, Tile, CurvePen, CurvePenHandle, Box }
 
     /// <summary>변형 모드에서 화면 위치가 가리키는 것.</summary>
     private enum TransformHit { None, Move, Scale, Rotate, Pivot }
@@ -253,6 +253,52 @@ public sealed partial class PixelCanvas : Control
             InvalidateVisual();
         }
     }
+
+    /// <summary>
+    /// 설정하면 왼쪽 끌기가 도구 대신 사각형 고르기가 된다: 끄는 동안 사각형을 보이고, 떼면 고른 칸 사각형(이미지 좌표, 캔버스 밖으로 나가도 됨 — Shift = 정사각형)으로 부른다.
+    /// 픽셀로 3D 만들기의 3D 도형 도구.
+    /// </summary>
+    public Action<Rectangle>? BoxPicked
+    {
+        get => _boxPicked;
+        set
+        {
+            _boxPicked = value;
+            UpdateCursor();
+            InvalidateVisual();
+        }
+    }
+    private Action<Rectangle>? _boxPicked;
+    /// <summary>사각형 고르기에서 지금 끈 끝 칸.</summary>
+    private Point _boxEnd;
+
+    /// <summary>사각형 고르기 중 미리 볼 모양: 고른 사각형 → 칠해질 칸(이미지 좌표, null이면 사각형만) — 3D 도형을 정면에 비춘 모양.</summary>
+    public Func<Rectangle, PixelMask?>? BoxPreview { get; set; }
+
+    /// <summary>
+    /// 설정하면 왼쪽 끌기가 도구 대신 칸 끌기가 된다: 누른 칸과 뗀 칸(이미지 좌표, 같으면 누르기만 함)으로 부른다 — 끄는 동안 <see cref="CellDragPreview"/> 모양을 보임.
+    /// 픽셀로 3D 만들기의 3D 도형 옮기기. <see cref="BoxPicked"/>보다 먼저.
+    /// </summary>
+    public Action<Point, Point>? CellDragged
+    {
+        get => _cellDragged;
+        set
+        {
+            _cellDragged = value;
+            UpdateCursor();
+            InvalidateVisual();
+        }
+    }
+    private Action<Point, Point>? _cellDragged;
+
+    /// <summary>칸 끌기 중 미리 볼 모양: 누른 칸·지금 칸 → 칸(이미지 좌표, null이면 없음).</summary>
+    public Func<Point, Point, PixelMask?>? CellDragPreview { get; set; }
+
+    /// <summary>칸 끌기의 기준점(움직이는 중이면 시작·끝 칸을 받아 새 기준점을 표시).</summary>
+    internal Func<Point?, Point?, Avalonia.Point?>? CellDragCenter { get; set; }
+
+    /// <summary>캔버스 끌기를 도구 대신 받는 중인지(사각형 고르기·칸 끌기).</summary>
+    private bool DragTakenOver => _boxPicked is not null || _cellDragged is not null;
 
     /// <summary>칠하는 색으로 그은 선 도형이 칠해진 직후(실행 취소 단계가 닫히기 전) — 양 끝과 칠한 칸. 다른 도형·곡선은 알리지 않음.</summary>
     public event Action<DrawnVector>? VectorDrawn;
@@ -1133,6 +1179,9 @@ public sealed partial class PixelCanvas : Control
         DrawWandPreview(g);
         if (_drag == DragMode.Lasso) DrawLasso(g);
         if (_drag == DragMode.Gradient) DrawGradientGuide(g);
+        if (_drag == DragMode.Box) DrawBoxPick(g);
+        if (CellDragCenter?.Invoke(_drag == DragMode.Box ? _startPx : null, _drag == DragMode.Box ? _boxEnd : null) is { } center)
+            DrawPivotMark(g, ImageToScreen(center.X, center.Y), PivotActivePen);
         DrawStrokeLinePreview(g);
         DrawTextEditing(g);
         DrawCurvePreview(g);
@@ -2018,7 +2067,7 @@ public sealed partial class PixelCanvas : Control
 
     private void DrawBrushCursor(DrawingContext g)
     {
-        if (_cursorPx is not { } p || _drag == DragMode.Pan || !UsesBrush(_ctx.Tool) || _ctx.IsArrangeParentSelected || _ctx.IsTilemapSelected || _ctx.IsTransforming) return;
+        if (_cursorPx is not { } p || _drag == DragMode.Pan || DragTakenOver || !UsesBrush(_ctx.Tool) || _ctx.IsArrangeParentSelected || _ctx.IsTilemapSelected || _ctx.IsTransforming) return;
         var brush = _ctx.Brush;
         var cells = new HashSet<Point>(brush.Offsets.Select(o => new Point(p.X + o.X, p.Y + o.Y)));
         DrawMirrorGhosts(g, cells);
@@ -2247,6 +2296,15 @@ public sealed partial class PixelCanvas : Control
             return;
         }
 
+        if (DragTakenOver)
+        {
+            if (button != MouseButton.Left) return;
+            _boxEnd = px;
+            _drag = DragMode.Box;
+            e.Pointer.Capture(this);
+            InvalidateVisual();
+            return;
+        }
         var mods = e.KeyModifiers;
         // Ctrl(⌘)을 캔버스 밖에서 누르고 들어와 누른 경우도 임시 이동 도구로
         if (Ui.HasCommand(mods)) BeginTempMove();
@@ -2427,6 +2485,11 @@ public sealed partial class PixelCanvas : Control
                 if (px == _lastPx) return;
                 DrawShape(px);
                 break;
+            case DragMode.Box:
+                if (px == _boxEnd) return;
+                _boxEnd = px;
+                InvalidateVisual();
+                break;
             case DragMode.Gradient:
                 if (px == _lastPx) return;
                 DrawGradient(px);
@@ -2569,6 +2632,11 @@ public sealed partial class PixelCanvas : Control
                 FinishCurvePenHandle();
                 UpdateCurvePenHover(location);
                 UpdateCursor(ScreenToPixel(location));
+                break;
+            case DragMode.Box:
+                InvalidateVisual();
+                if (_cellDragged is { } dragged) dragged(_startPx, _boxEnd);
+                else _boxPicked?.Invoke(BoxPickRect());
                 break;
             case DragMode.Gradient:
                 if (_gradientEnd == _startPx)
@@ -2757,6 +2825,14 @@ public sealed partial class PixelCanvas : Control
     /// <summary>도형(또는 브러시 획)을 그리는 중에 반대쪽 버튼을 누르면 그 획을 취소한다. 취소했으면 true.</summary>
     private bool TryCancelByOtherButton(PointerPoint pt, IPointer pointer)
     {
+        if (_drag == DragMode.Box && pt.Properties.PointerUpdateKind == PointerUpdateKind.RightButtonPressed)
+        {
+            // 사각형 고르기 중 오른쪽 버튼 = 취소
+            _drag = DragMode.None;
+            pointer.Capture(null);
+            InvalidateVisual();
+            return true;
+        }
         if (_drag is not (DragMode.Shape or DragMode.Stroke or DragMode.Gradient or DragMode.Tile or DragMode.CurvePen or DragMode.CurvePenHandle)) return false;
         var kind = pt.Properties.PointerUpdateKind;
         bool other = (_dragButton == MouseButton.Left && kind == PointerUpdateKind.RightButtonPressed)
@@ -3039,6 +3115,55 @@ public sealed partial class PixelCanvas : Control
         Gradient.Apply(img, _startPx, end, _ctx.GradientStops, _ctx.GradientInterpolation, _ctx.GradientDither, _ctx.Selection.Clip, _ctx.GradientAlphaStops, _ctx.GradientColorSpace);
         _ctx.NotifyPixels();
         InvalidateVisual();
+    }
+
+    /// <summary>사각형 고르기(<see cref="BoxPicked"/>)의 지금 사각형: 누른 칸과 끈 칸을 모두 담고, Shift면 긴 변에 맞춘 정사각형(누른 칸 쪽 모서리 고정).</summary>
+    private Rectangle BoxPickRect()
+    {
+        int dx = _boxEnd.X - _startPx.X, dy = _boxEnd.Y - _startPx.Y;
+        if ((_mods & KeyModifiers.Shift) != 0)
+        {
+            int side = Math.Max(Math.Abs(dx), Math.Abs(dy));
+            dx = dx < 0 ? -side : side;
+            dy = dy < 0 ? -side : side;
+        }
+        return new Rectangle(Math.Min(_startPx.X, _startPx.X + dx), Math.Min(_startPx.Y, _startPx.Y + dy), Math.Abs(dx) + 1, Math.Abs(dy) + 1);
+    }
+
+    private static readonly IBrush BoxPreviewFill = AppTheme.Brush(Color.FromArgb(90, 255, 255, 255));
+    private static readonly IPen BoxPreviewPen = AppTheme.Pen(Color.FromArgb(160, 255, 255, 255), 1, Dash);
+
+    /// <summary>
+    /// 사각형 고르기·칸 끌기 중: 미리 볼 모양(<see cref="BoxPreview"/>·<see cref="CellDragPreview"/>)이 있으면 그 칸을 옅게 칠하고 테두리를,
+    /// 사각형 고르기면 상자를 점선으로(모양이 없으면 상자만).
+    /// </summary>
+    private void DrawBoxPick(DrawingContext g)
+    {
+        var r = BoxPickRect();
+        var rect = new Rect(ImageToScreen(r.X, r.Y), ImageToScreen(r.Right, r.Bottom));
+        var preview = _cellDragged is not null ? CellDragPreview?.Invoke(_startPx, _boxEnd) : BoxPreview?.Invoke(r);
+        if (preview is not { } mask)
+        {
+            if (_cellDragged is not null) return;
+            g.DrawRectangle(null, CursorOutlineBackPen, rect);
+            g.DrawRectangle(null, CursorOutlineFrontPen, rect);
+            return;
+        }
+        if (_cellDragged is null) g.DrawRectangle(null, BoxPreviewPen, rect);
+        var m = mask.Bounds;
+        for (int y = m.Top; y < m.Bottom; y++)
+            for (int x = m.Left; x < m.Right; x++)
+                if (mask.Contains(x, y)) g.FillRectangle(BoxPreviewFill, new Rect(ImageToScreen(x, y), ImageToScreen(x + 1, y + 1)));
+        var geo = new StreamGeometry();
+        using (var c = geo.Open())
+            foreach (var (a, b) in MaskOutline(mask))
+            {
+                c.BeginFigure(ImageToScreen(a.X, a.Y), false);
+                c.LineTo(ImageToScreen(b.X, b.Y));
+                c.EndFigure(false);
+            }
+        g.DrawGeometry(null, CursorOutlineBackPen, geo);
+        g.DrawGeometry(null, CursorOutlineFrontPen, geo);
     }
 
     /// <summary>그라데이션을 끄는 동안 시작점·끝점을 잇는 안내선.</summary>
@@ -4367,6 +4492,7 @@ public sealed partial class PixelCanvas : Control
         if (KeyState.IsDown(Key.Space)) { Cursor = HandCursor; return; }
         if (_ctx.IsCanvasResizing) { Cursor = CanvasResizeCursor(_mouseScreen); return; }
         if (_ctx.IsTransforming) { Cursor = TransformCursor(_mouseScreen); return; }
+        if (DragTakenOver) { Cursor = _cellDragged is not null ? SizeAllCursor : CrossCursor; return; }
         if (_ctx.IsTilemapSelected)
         {
             // 타일 스포이드(도구, 또는 Alt를 누르고 있는 동안)

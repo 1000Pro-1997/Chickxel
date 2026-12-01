@@ -5019,6 +5019,20 @@ Enter, or switching tool, layer or frame, paints it in the primary color (second
   <data name="Tutorial_Md_Look" xml:space="preserve"><value>The groups on the right shape the result: camera (angle, zoom), light (direction, shading steps), pixel cleanup (colors, edges), and outline. The preset at the top changes them all at once. Try them as much as you like.</value></data>
   <data name="Tutorial_Md_Import" xml:space="preserve"><value>Press [[{button}]] to render the frames with these settings and open them in a new tab. Try it.</value></data>
   <data name="Tutorial_Md_Done" xml:space="preserve"><value>The imported chick frames are now on the canvas in a new tab. Go ahead and touch them up freely with tools like the pencil and eraser.</value></data>
+  <data name="Tutorial_PixelModel_Title" xml:space="preserve"><value>Make 3D from pixels</value></data>
+  <data name="Tutorial_PixelModel_Desc" xml:space="preserve"><value>Give a pixel circle depth, then add a sphere and edit it from different sides.</value></data>
+  <data name="Tutorial_Pm_Open" xml:space="preserve"><value>Choose [[{menu}]]. For this lesson, you'll open a blank practice canvas instead of your current drawing.</value></data>
+  <data name="Tutorial_Pm_Circle" xml:space="preserve"><value>The filled [[{tool}]] tool is ready. Hold [[Shift]] and drag near one side of the front canvas to draw a small circle. Watch the circle take on depth in the preview.</value></data>
+  <data name="Tutorial_Pm_Depth" xml:space="preserve"><value>Change [[{depth}]] on the left. The circle gets thicker or thinner in the 3D preview without having to redraw it.</value></data>
+  <data name="Tutorial_Pm_Sphere" xml:space="preserve"><value>Click the cube at the bottom of the left toolbar ([[{tool}]]). Hold [[Shift]] and drag in an empty part of the front canvas to add a [[{sphere}]]. The sphere is separate from the front drawing. The tool switches back to the pencil when you release.</value></data>
+  <data name="Tutorial_Pm_EditShape" xml:space="preserve"><value>Under the canvas, click the pencil ([[{edit}]]) next to the sphere's delete button to open its editing controls.</value></data>
+  <data name="Tutorial_Pm_Move" xml:space="preserve"><value>The sphere's center is now marked on the canvas. Drag the sphere a little to move it.</value></data>
+  <data name="Tutorial_Pm_Position" xml:space="preserve"><value>In [[{group}]] on the right, change the [[center X, Y, and Z]] values to place the sphere precisely. You can also change its size and thickness here.</value></data>
+  <data name="Tutorial_Pm_Face" xml:space="preserve"><value>On the left, open a [[left, right, top, or bottom]] face. While the sphere is selected in the shape list, the [[{pencil}]] and [[{eraser}]] paint or cut through only that sphere.</value></data>
+  <data name="Tutorial_Pm_Drawing" xml:space="preserve"><value>Choose [[{drawing}]] and return to [[{front}]]. Drawing with the [[{pencil}]] leaves the sphere and its holes unchanged.&#10;&#10;For a slanted edge, click the starting point with the pencil and [[Shift-click]] the end, or choose [[{line}]] in the [[{shape}]] tool settings and drag. An outer edge drawn this way becomes a smooth slope in 3D instead of a pixel staircase.</value></data>
+  <data name="Tutorial_Pm_Render" xml:space="preserve"><value>Click [[{button}]] to turn this 3D model into pixel art. In the next window you can choose the angle and frames.</value></data>
+  <data name="Tutorial_Pm_Done" xml:space="preserve"><value>The result opens in a new tab, ready to edit like any pixel drawing. Your original drawing hasn't changed.</value></data>
+  <data name="Tutorial_Pm_RenderCanceled" xml:space="preserve"><value>No pixel drawing was opened in a new tab. Your original drawing hasn't changed.</value></data>
   <data name="Tutorial_More" xml:space="preserve"><value>Learn more</value></data>
   <data name="Tutorial_NeedsFirst" xml:space="preserve"><value>Finish these first:</value></data>
   <data name="Tutorial_Maker_Title" xml:space="preserve"><value>Effect Maker</value></data>
@@ -5231,7 +5245,12 @@ A canvas you leave empty (auto), or an empty row, follows another side face draw
   <data name="PixelModel_ShareCellsLabel" xml:space="preserve"><value>Cells</value></data>
   <data name="PixelModel_ShareAuto" xml:space="preserve"><value>Auto</value></data>
   <data name="PixelModel_ShareAutoTip" xml:space="preserve"><value>Clears the set count: half each if the opposite face is auto too, otherwise whatever the opposite face leaves.</value></data>
-  <data name="PixelModel_ShareLead" xml:space="preserve"><value>Where two opposite faces are both drawn, the space between them is split: this many cells from this edge follow only this face's shape, the rest follow the opposite face (width for sides, height for top and bottom, depth for front and back). If both are set and cells are left in between, those keep only where both faces overlap.</value></data>
+  <data name="PixelModel_ShareLead" xml:space="preserve"><value>Where two opposite faces are both drawn, the space between them is split: this many cells from this edge follow only this face's shape, the rest follow the opposite face (width for sides, height for top and bottom, depth for front and back). If both are set and cells are left in between, those keep only where both faces overlap. While this is open, the split shows as a plane in the 3D preview.</value></data>
+  <data name="PixelModel_ShareMode" xml:space="preserve"><value>Split</value></data>
+  <data name="PixelModel_ShareFlat" xml:space="preserve"><value>Flat</value></data>
+  <data name="PixelModel_ShareFlatTip" xml:space="preserve"><value>Count the cells from this end of everything the two faces draw together and cut there once, so the split is always a flat plane (pieces that don't reach the plane go entirely to the nearer face).</value></data>
+  <data name="PixelModel_ShareFollowEdge" xml:space="preserve"><value>Follow edge</value></data>
+  <data name="PixelModel_ShareFollowEdgeTip" xml:space="preserve"><value>Count the cells from this end of each row's piece (auto = the middle of each row), so on a slanted front the split leans along that edge. The opposite face changes too.</value></data>
   <data name="PixelModel_HintFront" xml:space="preserve"><value>Draw the front. Painted cells are stacked through the depth into a 3D shape, and a canvas for each face exposed to the back, left, right, top and bottom appears in the list on the left.</value></data>
   <data name="PixelModel_HintLeft" xml:space="preserve"><value>Draw the view from the left. Across is depth (the right edge is the front), down is the same rows as the front. Only painted cells keep thickness, and their colors color the side. A face you haven't touched comes painted with the auto shape: erase to carve it and draw to add; once you change a cell, the picture becomes this face's drawing. Blue cells in Where on the front show where this face appears; darkened rows are rows this face does not cross (drawing there is ignored).</value></data>
   <data name="PixelModel_HintRight" xml:space="preserve"><value>Draw the view from the right. Across is depth (the left edge is the front), down is the same rows as the front. Only painted cells keep thickness, and their colors color the side. A face you haven't touched comes painted with the auto shape: erase to carve it and draw to add; once you change a cell, the picture becomes this face's drawing. Blue cells in Where on the front show where this face appears; darkened rows are rows this face does not cross (drawing there is ignored).</value></data>
@@ -5244,12 +5263,54 @@ A canvas you leave empty (auto), or an empty row, follows another side face draw
   <data name="PixelModel_GuideTitle" xml:space="preserve"><value>Where on the front</value></data>
   <data name="PixelModel_LayerGuide" xml:space="preserve"><value>Auto shape</value></data>
   <data name="PixelModel_LayerDraw" xml:space="preserve"><value>Drawing</value></data>
+  <data name="PixelModel_LayerShapes" xml:space="preserve"><value>3D shapes</value></data>
+  <data name="PixelModel_PaintShapesTip" xml:space="preserve"><value>Select a shape in the list to paint or erase only that shape from the current view. Erasing cuts along the viewing axis; painting a cut cell from the same axis fills the hole. Choose Edit drawing to change only the canvas drawing.</value></data>
   <data name="PixelModel_LayerBlocked" xml:space="preserve"><value>Rows not crossed</value></data>
   <data name="PixelModel_ViewFront" xml:space="preserve"><value>Front</value></data>
   <data name="PixelModel_ViewAngle" xml:space="preserve"><value>Angled</value></data>
   <data name="PixelModel_ViewSide" xml:space="preserve"><value>Side</value></data>
   <data name="PixelModel_ViewTop" xml:space="preserve"><value>Top</value></data>
   <data name="PixelModel_Spin" xml:space="preserve"><value>Spin / stop</value></data>
+  <data name="PixelModel_FaceOutline" xml:space="preserve"><value>Show face</value></data>
+  <data name="PixelModel_FaceOutlineTip" xml:space="preserve"><value>When on, the face picked in the list is outlined where it sits in 3D (blue for a single group; when faces at different heights share the canvas, each group uses the same color as on the canvas and in Where on the front). The yellow box for the hovered canvas cell shows either way.</value></data>
+  <data name="PixelModel_Net" xml:space="preserve"><value>Unfold</value></data>
+  <data name="PixelModel_NetTip" xml:space="preserve"><value>When on, the canvas list becomes an unfolded net: the front sits in the middle with the left, right, top and bottom faces attached along their shared edges, the back next to the right face, and inner faces in a row below. Faces show how they look in 3D right now (auto faces show the auto shape); click one to open that canvas.</value></data>
+  <data name="PixelModel_Shape3D" xml:space="preserve"><value>3D shapes</value></data>
+  <data name="PixelModel_Beta" xml:space="preserve"><value>Beta</value></data>
+  <data name="PixelModel_Shape3DTip" xml:space="preserve"><value>3D shapes (beta): drag on the front canvas to add a 3D shape such as a sphere, cylinder or cone. Pick the shape in the tool settings. Adding one shape switches back to Pencil. Shift = square, right button while dragging = cancel.</value></data>
+  <data name="PixelModel_Shape3DInfo" xml:space="preserve"><value>Drag on the front canvas to add a 3D shape that fits the box and switch back to Pencil. Use the pencil button next to Delete to set the shape's center and size or move it on the canvas. Paint and cut shapes from the front, back, left, right, top or bottom. Shapes are stored separately from the canvas drawings.</value></data>
+  <data name="PixelModel_KindBox" xml:space="preserve"><value>Box</value></data>
+  <data name="PixelModel_KindSphere" xml:space="preserve"><value>Sphere</value></data>
+  <data name="PixelModel_KindHemisphere" xml:space="preserve"><value>Hemisphere</value></data>
+  <data name="PixelModel_KindCylinder" xml:space="preserve"><value>Cylinder</value></data>
+  <data name="PixelModel_KindCone" xml:space="preserve"><value>Cone</value></data>
+  <data name="PixelModel_KindPyramid" xml:space="preserve"><value>Pyramid</value></data>
+  <data name="PixelModel_KindTorus" xml:space="preserve"><value>Torus</value></data>
+  <data name="PixelModel_ShapeLook" xml:space="preserve"><value>Shape</value></data>
+  <data name="PixelModel_ShapeKind" xml:space="preserve"><value>Type</value></data>
+  <data name="PixelModel_ShapeDirection" xml:space="preserve"><value>Direction</value></data>
+  <data name="PixelModel_ShapeDirectionTip" xml:space="preserve"><value>Where the cone or pyramid tip and the hemisphere dome point, or the axis of a cylinder or torus (front = toward the viewer)</value></data>
+  <data name="PixelModel_ShapeTop" xml:space="preserve"><value>Tip size</value></data>
+  <data name="PixelModel_ShapeTopTip" xml:space="preserve"><value>How wide to cut the cone or pyramid tip, as a % of the base (0 = sharp)</value></data>
+  <data name="PixelModel_ShapeTube" xml:space="preserve"><value>Tube</value></data>
+  <data name="PixelModel_ShapeTubeTip" xml:space="preserve"><value>Torus tube thickness as a % of the outer diameter (100 = no hole)</value></data>
+  <data name="PixelModel_ShapeList" xml:space="preserve"><value>Shape list</value></data>
+  <data name="PixelModel_ShapeListEmpty" xml:space="preserve"><value>None yet — drag on the front canvas to add a shape.</value></data>
+  <data name="PixelModel_ShapeItem" xml:space="preserve"><value>{kind} {width}×{height}×{depth}</value></data>
+  <data name="PixelModel_ShapeDelete" xml:space="preserve"><value>Delete</value></data>
+  <data name="PixelModel_ShapeRecolor" xml:space="preserve"><value>Use current color</value></data>
+  <data name="PixelModel_ShapeRecolorTip" xml:space="preserve"><value>Paint the picked shape with the current (primary) color</value></data>
+  <data name="PixelModel_ShapeFootLead" xml:space="preserve"><value>Edit a shape with the pencil next to Delete</value></data>
+  <data name="PixelModel_ShapeNone" xml:space="preserve"><value>Edit drawing</value></data>
+  <data name="PixelModel_ShapeNoneTip" xml:space="preserve"><value>Deselect the shape and edit only the canvas drawing.</value></data>
+  <data name="PixelModel_ShapeEdit" xml:space="preserve"><value>Edit 3D shape</value></data>
+  <data name="PixelModel_ShapeMoveTip" xml:space="preserve"><value>Edit: set center X, Y and Z. Click a canvas cell to move the center there, or drag to move the shape by that amount. Click this button again or pick another tool to finish editing.</value></data>
+  <data name="PixelModel_ShapePlace" xml:space="preserve"><value>Position and size</value></data>
+  <data name="PixelModel_ShapeCenter" xml:space="preserve"><value>Center</value></data>
+  <data name="PixelModel_ShapeSize" xml:space="preserve"><value>Size</value></data>
+  <data name="PixelModel_ShapeCenterDepthTip" xml:space="preserve"><value>Depth of the shape center (0 = front, larger = further back)</value></data>
+  <data name="PixelModel_ShapeThickness" xml:space="preserve"><value>Thickness</value></data>
+  <data name="PixelModel_ShapeThicknessTip" xml:space="preserve"><value>Front-to-back thickness of the shape box in cells (anything past the model depth is cut off)</value></data>
   <data name="PixelModel_Summary" xml:space="preserve"><value>{cells} cells · {faces} faces</value></data>
   <data name="PixelModel_Open" xml:space="preserve"><value>Open…</value></data>
   <data name="PixelModel_Save" xml:space="preserve"><value>Save…</value></data>

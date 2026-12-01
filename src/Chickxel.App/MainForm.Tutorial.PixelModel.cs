@@ -1,0 +1,149 @@
+using Chickxel.App.Localization;
+using Chickxel.Core.Model;
+using Chickxel.Core.Scene3D;
+
+namespace Chickxel.App;
+
+public sealed partial class MainForm
+{
+    private const string TutorialPixelModelOpenStep = "pixelmodel.open";
+    private const string PixelModelCommand = "3D/픽셀로 3D 만들기…";
+
+    private T? VisibleTutorialWindow<T>() where T : Window => OwnedWindows.OfType<T>().FirstOrDefault(w => w.IsVisible);
+
+    private List<TutorialStep> PixelModelTutorial()
+    {
+        PixelModelDialog? D() => VisibleTutorialWindow<PixelModelDialog>();
+        PixelModelDialog? editor = null;
+        ModelImportDialog? import = null;
+        ModelImportDialog? I()
+        {
+            var visible = VisibleTutorialWindow<ModelImportDialog>();
+            if (visible is not null) import = visible;
+            return visible;
+        }
+        Control Focus(Func<PixelModelDialog, Control> target) => D() is { } d ? target(d) : I()?.TutorialImport ?? _canvas;
+        bool HasSphere(PixelModelDialog d) => d.Model.Primitives.Count > 0;
+        string EditShapeHint() => UiStrings.FormatTutorial_Pm_EditShape(edit: UiStrings.PixelModel_ShapeEdit);
+        PixelModelPrimitive? sphereBefore = null;
+        PixelImage? frontBefore = null;
+        int depthBefore = 0;
+        var original = _ctx.Project;
+
+        return
+        [
+            new()
+            {
+                Id = TutorialPixelModelOpenStep,
+                Text = () => UiStrings.FormatTutorial_Pm_Open(menu: MenuPath(PixelModelCommand)),
+                Target = () => (Control?)D()?.TutorialPreview ?? I()?.TutorialImport ?? TopMenuOf(PixelModelCommand),
+                MenuItem = () => Command(PixelModelCommand).Item,
+                Done = () => D() is not null,
+                Required = true,
+                AutoAdvance = true,
+            },
+            new()
+            {
+                Id = "pixelmodel.circle",
+                Enter = () => D()?.TutorialUseFilledEllipse(),
+                Text = () => UiStrings.FormatTutorial_Pm_Circle(tool: UiStrings.Shape_Ellipse),
+                Target = () => Focus(d => d.TutorialCanvas),
+                Done = () => D()?.TutorialFront.GetOpaqueBounds().Width > 0,
+                Required = true,
+                AutoAdvance = true,
+            },
+            new()
+            {
+                Id = "pixelmodel.depth",
+                Enter = () => depthBefore = D()?.Model.Depth ?? 0,
+                Text = () => UiStrings.FormatTutorial_Pm_Depth(depth: UiStrings.PixelModel_Depth),
+                Target = () => Focus(d => d.TutorialDepth),
+                KeepClear = () => D() is { } d ? (d.TutorialPreview, new Rect(d.TutorialPreview.Bounds.Size)) : null,
+                Done = () => D() is { } d && d.Model.Depth != depthBefore,
+                Required = true,
+            },
+            new()
+            {
+                Id = "pixelmodel.sphere",
+                Text = () => UiStrings.FormatTutorial_Pm_Sphere(tool: UiStrings.PixelModel_Shape3D, sphere: UiStrings.PixelModel_KindSphere),
+                Target = () => Focus(d => d.TutorialShapeToolOn || HasSphere(d) ? d.TutorialCanvas : d.TutorialShapeTool),
+                Done = () => D() is { } d && HasSphere(d),
+                Required = true,
+                AutoAdvance = true,
+            },
+            new()
+            {
+                Id = "pixelmodel.move",
+                Enter = () => sphereBefore = D()?.Model.Primitives.FirstOrDefault(),
+                Clips = [new("pixelmodel-move")],
+                Text = () => D()?.TutorialMovingShape == true ? UiStrings.Tutorial_Pm_Move : EditShapeHint(),
+                Target = () => Focus(d => d.TutorialMovingShape ? d.TutorialCanvas : d.TutorialShapeList),
+                Done = () => D()?.Model.Primitives.FirstOrDefault() is { } after && sphereBefore is { } before
+                    && (after.X != before.X || after.Y != before.Y || after.Z != before.Z),
+                Required = true,
+            },
+            new()
+            {
+                Id = "pixelmodel.position",
+                Text = () => D()?.TutorialMovingShape == true
+                    ? UiStrings.FormatTutorial_Pm_Position(group: UiStrings.PixelModel_ShapePlace)
+                    : EditShapeHint(),
+                // 다른 면에서 '이전'으로 돌아온 경우에는 연필 단추로 편집을 다시 연다.
+                Target = () => Focus(d => d.TutorialMovingShape ? d.TutorialShapePosition : d.TutorialShapeList),
+            },
+            new()
+            {
+                Id = "pixelmodel.face",
+                Enter = () => D()?.TutorialFinishMovingShape(),
+                Text = () => UiStrings.FormatTutorial_Pm_Face(pencil: MainStrings.Tool_Pencil_Name, eraser: MainStrings.Tool_Eraser_Name),
+                Target = () => Focus(d => d.TutorialOnSide ? d.TutorialCanvas : d.TutorialViews),
+                PassThrough = true,
+                Done = () => D()?.TutorialOnSide == true,
+                Required = true,
+            },
+            new()
+            {
+                Id = "pixelmodel.drawing",
+                Enter = () =>
+                {
+                    D()?.TutorialUsePencil();
+                    frontBefore = D()?.TutorialFront.Clone();
+                },
+                Clips = [new("pixelmodel-slope")],
+                Text = () => UiStrings.FormatTutorial_Pm_Drawing(drawing: UiStrings.PixelModel_ShapeNone, front: UiStrings.PixelModel_Front,
+                    pencil: MainStrings.Tool_Pencil_Name, shape: MainStrings.Tool_Shape_Name, line: UiStrings.Shape_Line),
+                Target = () => Focus(d => d.TutorialShapeSelected ? d.TutorialShapeList : d.TutorialOnFront ? d.TutorialCanvas : d.TutorialViews),
+                KeepClear = () => D()?.TutorialShapeOptions is { } panel ? (panel, new Rect(panel.Bounds.Size)) : null,
+                PassThrough = true,
+                Done = () => D() is { TutorialShapeSelected: false, TutorialOnFront: true } d
+                    && frontBefore is not null && !d.TutorialFront.ContentEquals(frontBefore),
+                Required = true,
+            },
+            new()
+            {
+                Id = "pixelmodel.render",
+                Enter = () => editor = D(),
+                Text = () => UiStrings.FormatTutorial_Pm_Render(button: UiStrings.PixelModel_Render),
+                Target = () => Focus(d => d.TutorialRender),
+                Done = () => editor is { IsVisible: false, DialogResult: DialogResult.OK },
+                Required = true,
+                AutoAdvance = true,
+            },
+            new()
+            {
+                Id = "pixelmodel.import",
+                Text = () => UiStrings.FormatTutorial_Md_Import(button: UiStrings.Model_Import),
+                Target = () => I()?.TutorialImport ?? _canvas,
+                Done = () => import is { IsVisible: false, DialogResult: DialogResult.OK },
+                Required = true,
+                AutoAdvance = true,
+            },
+            new()
+            {
+                Id = "pixelmodel.done",
+                Text = () => ReferenceEquals(_ctx.Project, original) ? UiStrings.Tutorial_Pm_RenderCanceled : UiStrings.Tutorial_Pm_Done,
+                Target = () => _canvas,
+            },
+        ];
+    }
+}

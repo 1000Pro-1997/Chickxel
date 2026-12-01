@@ -18,37 +18,47 @@ public sealed partial class MainForm
     /// </summary>
     private void ShowPixelModel()
     {
-        _ctx.CommitFloating();
-        var project = _ctx.Project;
-        PixelModel? model = project is null ? _loosePixelModel : _pixelModels.TryGetValue(project, out var kept) ? kept : null;
+        bool practice = TutorialSpotlight.CurrentStepId == TutorialPixelModelOpenStep;
+        if (!practice) _ctx.CommitFloating();
+        var project = practice ? null : _ctx.Project;
+        PixelModel? model = practice ? new PixelModel(new PixelImage(24, 24), 16)
+            : project is null ? _loosePixelModel : _pixelModels.TryGetValue(project, out var kept) ? kept : null;
         if (model is null)
         {
             var front = project is null ? null : PixelModelFront().Image;
             front ??= new PixelImage(16, 16);
             model = new PixelModel(front, Math.Clamp(front.Width, 1, PixelModel.MaxSize));
         }
-        string name = project is null ? "pixel-3d" : Path.GetFileNameWithoutExtension(_ctx.Project?.DisplayName ?? "pixel-3d") + "-3d";
+        string name = practice ? UiStrings.Tutorial_ExampleTitle
+            : project is null ? "pixel-3d" : Path.GetFileNameWithoutExtension(project.DisplayName) + "-3d";
         while (true)
         {
-            var dlg = new PixelModelDialog(model, _ctx.Primary, _ctx.RecentColors, _colors.Palettes, _colors.PickerMode, ToolKeyText,
+            var dlg = new PixelModelDialog(model, practice ? new Color32(255, 150, 64, 255) : _ctx.Primary, _ctx.RecentColors, _colors.Palettes, _colors.PickerMode, ToolKeyText,
                 project is null ? null : PixelModelFront);
             var result = dlg.ShowDialog(this);
             model = dlg.Model;
-            // 창에서 고른 색·최근 색·고친 팔레트를 메인 편집기로
-            _ctx.Primary = dlg.Primary;
-            foreach (var c in dlg.RecentColors.Reverse()) _ctx.PushRecentColor(c);
-            if (dlg.PalettesEdited)
+            if (!practice)
             {
-                _colors.SetPalettes(dlg.Palettes);
-                _settings.Palettes = _colors.Palettes.Select(PaletteSetting.From).ToList();
+                // 창에서 고른 색·최근 색·고친 팔레트를 메인 편집기로
+                _ctx.Primary = dlg.Primary;
+                foreach (var c in dlg.RecentColors.Reverse()) _ctx.PushRecentColor(c);
+                if (dlg.PalettesEdited)
+                {
+                    _colors.SetPalettes(dlg.Palettes);
+                    _settings.Palettes = _colors.Palettes.Select(PaletteSetting.From).ToList();
+                }
+                if (project is null) _loosePixelModel = model;
+                else _pixelModels.AddOrUpdate(project, model);
             }
-            if (project is null) _loosePixelModel = model;
-            else _pixelModels.AddOrUpdate(project, model);
             if (result != DialogResult.OK) return;
             var import = new ModelImportDialog(null, model.Build().Scene(name));
             // 만들기 창에서 돌려 본 각도·빛과 다듬기·외곽선으로 시작
             import.ApplyLook(dlg.Look);
-            if (import.ShowDialog(this) != DialogResult.OK) continue;
+            if (import.ShowDialog(this) != DialogResult.OK)
+            {
+                if (practice) return;
+                continue;
+            }
             var anim = RenderModel(this, import);
             if (anim is null) return;
             var doc = SpriteProject.FromFrames(anim.Images, anim.DurationsMs, name);

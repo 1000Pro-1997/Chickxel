@@ -27,18 +27,19 @@ public enum TutorialKind
     Tilemap,
     /// <summary>레이어 묶기와 스킨(부모·자식 레이어 · 스킨 갈아 끼우기 · 겹쳐 쌓기).</summary>
     Skins,
+    /// <summary>픽셀로 3D 만들기(정면 그림 · 3D 도형 · 면 편집).</summary>
+    PixelModel,
 }
 
 /// <summary>
-/// 튜토리얼 창(모드리스, 하나만): 위에 Chickxel 대표 기능 넷(그림을 픽셀 아트로 · 3D를 픽셀 아트로 · 효과 쓰기 · AI로 그리기)을 예시 움짤과 함께 큰 카드로,
-/// 아래 "더 알아보기"에 나머지(효과 만들기 · 캔버스 다루기 · 레이어와 프레임 · 레이어 묶기와 스킨 · 타일맵 · 내보내기 · 레벨)를 작은 카드로(한 줄에 넷) 보인다.
+/// 튜토리얼 창(모드리스, 하나만): 위에 Chickxel 대표 기능을 예시 움짤과 함께 큰 카드로,
+/// 아래 "더 알아보기"에 나머지를 작은 카드로 보인다. 화면이 좁으면 카드가 다음 줄로 넘어간다.
 /// 카드를 누르면 창을 닫고 그 튜토리얼을 시작한다.
 /// 먼저 마쳐야 하는 튜토리얼이 있는 카드(효과 만들기 = AI로 그리기 + 효과 쓰기)는 잠겨 있고 남은 선행 튜토리얼을 단추로 보인다.
 /// 켤 때마다 뜨고(<see cref="AppSettings.ShowTutorialOnStart"/>), "다시 보지 않기"를 켜고 닫으면 다음부터 뜨지 않는다. 도움말 메뉴·메뉴 줄 오른쪽 학사모 단추로 언제든 다시 연다.
 /// </summary>
 public sealed class TutorialWindow : Window
 {
-    /// <summary>카드 바깥 폭(큰 카드 넷, 작은 카드는 한 줄에 넷 — 같은 폭)과 카드 사이, 카드 안쪽 폭(바깥 폭 − 안쪽 여백 10 × 2 − 테두리 1 × 2).</summary>
     private const double CardWidth = 286, Gap = 12, CardInner = CardWidth - 22;
 
     /// <summary>먼저 마쳐야 하는 튜토리얼.</summary>
@@ -55,6 +56,7 @@ public sealed class TutorialWindow : Window
         TutorialKind.Effects => UiStrings.Tutorial_Effects_Title,
         TutorialKind.Ai => UiStrings.Tutorial_Ai_Title,
         TutorialKind.Model => UiStrings.Tutorial_Model_Title,
+        TutorialKind.PixelModel => UiStrings.Tutorial_PixelModel_Title,
         TutorialKind.EffectMaker => UiStrings.Tutorial_Maker_Title,
         TutorialKind.Export => UiStrings.Tutorial_Export_Title,
         TutorialKind.LayersFrames => UiStrings.Tutorial_Layers_Title,
@@ -77,7 +79,13 @@ public sealed class TutorialWindow : Window
         Title = UiStrings.Tutorial_Title;
         Icon = owner.Icon;
         Background = AppTheme.BackBrush;
-        SizeToContent = SizeToContent.WidthAndHeight;
+        var screen = owner.Screens.ScreenFromWindow(owner) ?? owner.Screens.Primary;
+        double screenWidth = screen is null ? 1280 : screen.WorkingArea.Width / screen.Scaling;
+        double maxWidth = 4 * CardWidth + 3 * Gap;
+        Width = Math.Clamp(screenWidth - 32, 320, maxWidth + 40);
+        if (screen is not null) MaxHeight = Math.Max(320, screen.WorkingArea.Height / screen.Scaling - 48);
+        SizeToContent = SizeToContent.Height;
+        double contentWidth = Width - 40;
         CanResize = false;
         ShowInTaskbar = false;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
@@ -90,14 +98,15 @@ public sealed class TutorialWindow : Window
         [
             (TutorialKind.Pixelate, HelpWindow.MediaOpener("feature-pixelate"), UiStrings.Tutorial_Pixelate_Desc),
             (TutorialKind.Model, () => typeof(TutorialWindow).Assembly.GetManifestResourceStream("Chickxel.Tutorial.card-model.webp"), UiStrings.Tutorial_Model_Desc),
+            (TutorialKind.PixelModel, () => typeof(TutorialWindow).Assembly.GetManifestResourceStream("Chickxel.Tutorial.card-pixel-model.webp"), UiStrings.Tutorial_PixelModel_Desc),
             (TutorialKind.Effects, HelpWindow.MediaOpener("feature-effect-drop"), UiStrings.Tutorial_Effects_Desc),
             (TutorialKind.Ai, HelpWindow.MediaOpener("feature-ai-draw"), UiStrings.Tutorial_Ai_Desc),
         ];
-        var cards = new StackPanel { Orientation = Orientation.Horizontal, Spacing = Gap };
-        foreach (var (kind, media, desc) in big.OrderBy(c => Done(c.Kind))) cards.Children.Add(Card(kind, media, desc));
+        int columns = Math.Clamp((int)((contentWidth + Gap) / (210 + Gap)), 1, big.Length);
+        var cards = CardGrid(columns, big.OrderBy(c => Done(c.Kind)).Select(c => Card(c.Kind, c.Media, c.Desc)));
 
         var moreHeading = new TextBlock { Text = UiStrings.Tutorial_More, FontSize = 15, FontWeight = FontWeight.Bold, Foreground = AppTheme.TextBrush, Margin = new Thickness(0, 18, 0, 8) };
-        // 작은 카드는 한 줄에 넷씩(큰 카드와 같은 폭), 모든 칸이 같은 높이라 아래 끝의 단추 자리가 같다.
+        // 작은 카드는 넓은 화면에서 한 줄에 넷. 같은 줄의 단추 자리를 맞춘다.
         (TutorialKind Kind, VectorIcon Icon, string Desc)[] smallCards =
         [
             (TutorialKind.EffectMaker, VectorIcon.Sparkles, UiStrings.Tutorial_Maker_Desc),
@@ -108,14 +117,8 @@ public sealed class TutorialWindow : Window
             (TutorialKind.Export, VectorIcon.Upload, UiStrings.Tutorial_Export_Desc),
             (TutorialKind.Level, VectorIcon.Star, UiStrings.Tutorial_Level_Desc),
         ];
-        var small = smallCards.OrderBy(c => Done(c.Kind)).Select(c => SmallCard(c.Kind, c.Icon, c.Desc));
-        // 칸 사이(Gap)는 카드마다 오른쪽·아래 여백으로, 줄 끝·마지막 줄에서는 그만큼 바깥 여백을 줄여 큰 카드 줄과 폭을 맞춘다.
-        var more = new UniformGrid { Columns = 4, Margin = new Thickness(0, 0, -Gap, -Gap) };
-        foreach (var card in small)
-        {
-            card.Margin = new Thickness(0, 0, Gap, Gap);
-            more.Children.Add(card);
-        }
+        int smallColumns = Math.Clamp((int)((contentWidth + Gap) / (CardWidth + Gap)), 1, 4);
+        var more = CardGrid(smallColumns, smallCards.OrderBy(c => Done(c.Kind)).Select(c => SmallCard(c.Kind, c.Icon, c.Desc)));
 
         _dontShow = Ui.Check(UiStrings.Tutorial_DontShow, !settings.ShowTutorialOnStart).Tip(UiStrings.Tutorial_DontShowTip);
         _dontShow.VerticalAlignment = VerticalAlignment.Center;
@@ -125,13 +128,10 @@ public sealed class TutorialWindow : Window
         bottom.Children.Add(close);
         bottom.Children.Add(_dontShow);
 
-        Content = new StackPanel
-        {
-            Margin = new Thickness(20, 16, 20, 16),
-            // 한 줄에 카드 넷이 다 들어가는 폭(이보다 좁으면 넷째 카드가 잘림).
-            MaxWidth = 4 * CardWidth + 3 * Gap,
-            Children = { heading, intro, cards, moreHeading, more, bottom },
-        };
+        var stack = new StackPanel { Children = { heading, intro, cards, moreHeading, more } };
+        var scroll = new ScrollViewer { Content = stack, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
+        DockPanel.SetDock(bottom, Dock.Bottom);
+        Content = new DockPanel { Margin = new Thickness(20, 16, 20, 16), Children = { bottom, scroll } };
 
         KeyDown += (_, e) =>
         {
@@ -147,6 +147,18 @@ public sealed class TutorialWindow : Window
             _settings.ShowTutorialOnStart = show;
             _settings.Save();
         };
+    }
+
+    private static UniformGrid CardGrid(int columns, IEnumerable<Control> cards)
+    {
+        // 카드 오른쪽과 아래에 간격을 두고, 마지막 줄·칸 바깥의 간격은 뺀다.
+        var grid = new UniformGrid { Columns = columns, Margin = new Thickness(0, 0, -Gap, -Gap) };
+        foreach (var card in cards)
+        {
+            card.Margin = new Thickness(0, 0, Gap, Gap);
+            grid.Children.Add(card);
+        }
+        return grid;
     }
 
     private bool Done(TutorialKind kind) => _settings.TutorialsDone.Contains(kind.ToString());
@@ -176,9 +188,10 @@ public sealed class TutorialWindow : Window
     {
         var missing = Prerequisites(kind).Where(p => !Done(p)).ToList();
         bool locked = missing.Count > 0, done = Done(kind);
-        var title = new TextBlock { Text = TitleOf(kind), FontSize = 13.5, FontWeight = FontWeight.Bold, Foreground = AppTheme.TextBrush, VerticalAlignment = VerticalAlignment.Center };
-        var head = Ui.Row(new IconView(locked ? VectorIcon.Lock : icon, locked ? AppTheme.DimTextBrush : HelpWindow.Yellow) { Width = 16, Height = 16, VerticalAlignment = VerticalAlignment.Center }, title);
-        if (done) head.Children.Add(DoneMark());
+        var head = CardTitle(kind, done, 13.5, new IconView(locked ? VectorIcon.Lock : icon, locked ? AppTheme.DimTextBrush : HelpWindow.Yellow)
+        {
+            Width = 16, Height = 16, Margin = new Thickness(0, 6, 6, 0), VerticalAlignment = VerticalAlignment.Top,
+        });
         var top = new StackPanel { Spacing = 6, Children = { head } };
         top.Children.Add(new TextBlock { Text = description, Foreground = AppTheme.DimTextBrush, FontSize = AppTheme.SmallFontSize, TextWrapping = TextWrapping.Wrap });
         var bottom = new StackPanel { Spacing = 4, Margin = new Thickness(0, 10, 0, 0) };
@@ -201,7 +214,7 @@ public sealed class TutorialWindow : Window
             bottom.Children.Add(start);
         }
         DockPanel.SetDock(bottom, Dock.Bottom);
-        var stack = new DockPanel { Width = CardInner, LastChildFill = true, Children = { bottom, top } };
+        var stack = new DockPanel { LastChildFill = true, Children = { bottom, top } };
         var card = new Border
         {
             Background = AppTheme.PanelBrush,
@@ -249,23 +262,26 @@ public sealed class TutorialWindow : Window
     {
         void Begin() => this.Begin(kind);
         bool done = Done(kind);
-        var stack = new StackPanel { Spacing = 6, Width = CardInner };
+        var stack = new StackPanel { Spacing = 6 };
         if (AnimatedImage.TryCreate(media) is { } clip)
         {
             // 움짤 비율이 조금씩 달라(16:9 · 800×484) 같은 높이로 위를 맞춰 아래를 자른다(눌러 펴지 않게 캔버스에 원래 비율로).
             clip.Width = CardInner;
             var frame = new Canvas { Width = CardInner, Height = Math.Round(CardInner * 9 / 16), ClipToBounds = true, Children = { clip } };
-            stack.Children.Add(new Border { CornerRadius = new CornerRadius(6), ClipToBounds = true, Child = frame });
+            stack.Children.Add(new Border
+            {
+                CornerRadius = new CornerRadius(6), ClipToBounds = true,
+                Child = new Viewbox { Child = frame, Stretch = Stretch.Uniform },
+            });
         }
-        var heading = new TextBlock { Text = TitleOf(kind), FontSize = 15, FontWeight = FontWeight.Bold, Foreground = AppTheme.TextBrush, VerticalAlignment = VerticalAlignment.Center };
-        var row = Ui.Row(heading);
-        if (done) row.Children.Add(DoneMark());
-        row.Margin = new Thickness(0, 4, 0, 0);
-        stack.Children.Add(row);
-        stack.Children.Add(new TextBlock { Text = description, Foreground = AppTheme.DimTextBrush, TextWrapping = TextWrapping.Wrap, Height = 60 });
+        var heading = CardTitle(kind, done, 15);
+        heading.Margin = new Thickness(0, 4, 0, 0);
+        stack.Children.Add(heading);
+        stack.Children.Add(new TextBlock { Text = description, Foreground = AppTheme.DimTextBrush, TextWrapping = TextWrapping.Wrap });
         var start = Ui.Button(done ? VectorIcon.Refresh : VectorIcon.Play, done ? UiStrings.Tutorial_Again : UiStrings.Tutorial_Start, (_, _) => Begin());
         start.HorizontalAlignment = HorizontalAlignment.Left;
-        stack.Children.Add(start);
+        start.Margin = new Thickness(0, 8, 0, 0);
+        DockPanel.SetDock(start, Dock.Bottom);
         var card = new Border
         {
             Background = AppTheme.PanelBrush,
@@ -275,7 +291,7 @@ public sealed class TutorialWindow : Window
             CornerRadius = new CornerRadius(10),
             Padding = new Thickness(10),
             Cursor = new Cursor(StandardCursorType.Hand),
-            Child = stack,
+            Child = new DockPanel { Children = { start, stack } },
             Tag = kind,
         };
         card.PointerEntered += (_, _) => card.BorderBrush = HelpWindow.Yellow;
@@ -285,5 +301,23 @@ public sealed class TutorialWindow : Window
             if (e.InitialPressMouseButton == MouseButton.Left && !e.Handled) Begin();
         };
         return card;
+    }
+
+    private static DockPanel CardTitle(TutorialKind kind, bool done, double fontSize, Control? icon = null)
+    {
+        var row = new DockPanel();
+        if (icon is not null) row.Children.Add(icon);
+        if (done)
+        {
+            var mark = DoneMark();
+            DockPanel.SetDock(mark, Dock.Right);
+            row.Children.Add(mark);
+        }
+        row.Children.Add(new TextBlock
+        {
+            Text = TitleOf(kind), FontSize = fontSize, FontWeight = FontWeight.Bold, Foreground = AppTheme.TextBrush,
+            TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center,
+        });
+        return row;
     }
 }

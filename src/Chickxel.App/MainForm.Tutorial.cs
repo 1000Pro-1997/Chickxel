@@ -5,7 +5,7 @@ using Chickxel.Core.Model;
 
 namespace Chickxel.App;
 
-// 튜토리얼: 켤 때 뜨는 튜토리얼 창(TutorialWindow), 메뉴 줄 오른쪽 학사모 단추, 세 가지 따라 하기(TutorialSpotlight 단계 목록).
+// 튜토리얼: 켤 때 뜨는 튜토리얼 창(TutorialWindow), 메뉴 줄 오른쪽 학사모 단추, 따라 하기(TutorialSpotlight 단계 목록).
 // 단계마다 비추는 컨트롤·넘어갈 조건·예시 파일은 저장소 루트 튜토리얼.md에 적어 두고, GuideShots tutorial-check로 점검한다.
 public sealed partial class MainForm
 {
@@ -69,6 +69,7 @@ public sealed partial class MainForm
             TutorialKind.Effects => EffectsTutorial(),
             TutorialKind.Ai => AiTutorial(),
             TutorialKind.Model => ModelTutorial(),
+            TutorialKind.PixelModel => PixelModelTutorial(),
             TutorialKind.EffectMaker => EffectMakerTutorial(),
             TutorialKind.Export => ExportTutorial(),
             TutorialKind.LayersFrames => LayersFramesTutorial(),
@@ -87,7 +88,16 @@ public sealed partial class MainForm
                 _settings.Save();
             }
             TutorialWindow.Open(this, _settings);
-        }, () => TutorialWindow.Open(this, _settings));
+        }, () =>
+        {
+            if (kind == TutorialKind.PixelModel)
+            {
+                // 예제 창만 닫고 원래 작업으로 돌아간다. 이미 닫힌 창은 OwnedWindows에 없다.
+                VisibleTutorialWindow<PixelModelDialog>()?.Close();
+                VisibleTutorialWindow<ModelImportDialog>()?.Close();
+            }
+            TutorialWindow.Open(this, _settings);
+        });
     }
 
     /// <summary>

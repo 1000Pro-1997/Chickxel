@@ -30,6 +30,7 @@ public static class PixelModelFile
                 ["canvas"] = Encode(f.Canvas),
                 ["guides"] = Guides(f.Guides),
                 ["reach"] = f.Reach,
+                ["followEdge"] = f.FollowEdge ? true : null,
             });
         var root = new JsonObject
         {
@@ -44,6 +45,7 @@ public static class PixelModelFile
             ["frontReach"] = model.FrontReach,
             ["front"] = Encode(model.Front),
             ["faces"] = faces,
+            ["primitives"] = Primitives(model.Primitives),
         };
         AtomicFile.WriteText(path, root.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
     }
@@ -71,7 +73,7 @@ public static class PixelModelFile
             model.RestoreFrontGuides(ReadGuides(root["frontGuides"]));
             model.AutoDepth = Math.Clamp(root["autoDepth"]?.GetValue<int>() ?? 0, 0, PixelModel.MaxSize);
             model.FrontReach = root["frontReach"]?.GetValue<int>();
-            var saved = new List<(PixelModelSide, int, bool[], PixelImage, List<PixelModelGuide>, int?)>();
+            var saved = new List<(PixelModelSide, int, bool[], PixelImage, List<PixelModelGuide>, int?, bool)>();
             foreach (var node in root["faces"]?.AsArray() ?? [])
             {
                 if (node is null || !Enum.TryParse<PixelModelSide>(node["side"]?.GetValue<string>(), true, out var side)) continue;
@@ -86,8 +88,10 @@ public static class PixelModelFile
                     _ => (d, h),
                 };
                 var canvas = Decode(node["canvas"]!.GetValue<string>(), cw, ch);
-                saved.Add((side, node["layer"]?.GetValue<int>() ?? 0, covers, canvas, ReadGuides(node["guides"]), node["reach"]?.GetValue<int>()));
+                saved.Add((side, node["layer"]?.GetValue<int>() ?? 0, covers, canvas, ReadGuides(node["guides"]), node["reach"]?.GetValue<int>(),
+                    node["followEdge"]?.GetValue<bool>() ?? false));
             }
+            model.Primitives.AddRange(ReadPrimitives(root["primitives"]));
             model.Restore(saved);
             return model;
         }
@@ -95,6 +99,79 @@ public static class PixelModelFile
         {
             throw new InvalidDataException(ex.Message, ex);
         }
+    }
+
+    /// <summary>3D 도형(베타): 모양·방향은 이름, 상자·깊이·끝면·관 굵기, 색은 ARGB 16진수.</summary>
+    private static JsonArray? Primitives(List<PixelModelPrimitive> shapes)
+    {
+        if (shapes.Count == 0) return null;
+        var list = new JsonArray();
+        foreach (var s in shapes)
+        {
+            var shape = new JsonObject
+            {
+                ["kind"] = s.Kind.ToString().ToLowerInvariant(),
+                ["x"] = s.X,
+                ["y"] = s.Y,
+                ["width"] = s.Width,
+                ["height"] = s.Height,
+                ["z"] = s.Z,
+                ["thickness"] = s.Thickness,
+                ["direction"] = s.Direction.ToString().ToLowerInvariant(),
+                ["top"] = s.Top,
+                ["tube"] = s.Tube,
+                ["color"] = s.Color.Argb.ToString("X8"),
+            };
+            WriteImage(shape, "paint", s.Paint);
+            WriteImage(shape, "holes", s.Holes);
+            WriteImage(shape, "backPaint", s.BackPaint);
+            WriteImage(shape, "leftPaint", s.LeftPaint);
+            WriteImage(shape, "rightPaint", s.RightPaint);
+            WriteImage(shape, "topPaint", s.TopPaint);
+            WriteImage(shape, "bottomPaint", s.BottomPaint);
+            WriteImage(shape, "horizontalHoles", s.HorizontalHoles);
+            WriteImage(shape, "verticalHoles", s.VerticalHoles);
+            list.Add(shape);
+        }
+        return list;
+    }
+
+    private static List<PixelModelPrimitive> ReadPrimitives(JsonNode? node)
+    {
+        var list = new List<PixelModelPrimitive>();
+        foreach (var s in node?.AsArray() ?? [])
+        {
+            if (s is null || !Enum.TryParse<PixelModelPrimitiveKind>(s["kind"]?.GetValue<string>(), true, out var kind)) continue;
+            Enum.TryParse<PixelModelDirection>(s["direction"]?.GetValue<string>(), true, out var direction);
+            int Int(string key, int fallback) => s[key]?.GetValue<int>() ?? fallback;
+            PixelImage? ReadImage(string key)
+                => s[key]?.GetValue<string>() is { } data && Int(key + "Width", 0) is var w and > 0 && Int(key + "Height", 0) is var h and > 0
+                    ? Decode(data, w, h) : null;
+            list.Add(new PixelModelPrimitive
+            {
+                Kind = kind,
+                X = Int("x", 0),
+                Y = Int("y", 0),
+                Width = Math.Clamp(Int("width", 1), 1, PixelModel.MaxSize),
+                Height = Math.Clamp(Int("height", 1), 1, PixelModel.MaxSize),
+                Z = Int("z", 0),
+                Thickness = Math.Clamp(Int("thickness", 1), 1, PixelModel.MaxSize),
+                Direction = direction,
+                Top = Math.Clamp(Int("top", 0), 0, 100),
+                Tube = Math.Clamp(Int("tube", 40), 10, 100),
+                Color = new Color32(Convert.ToUInt32(s["color"]?.GetValue<string>() ?? "FFFFFFFF", 16)),
+                Paint = ReadImage("paint"),
+                Holes = ReadImage("holes"),
+                BackPaint = ReadImage("backPaint"),
+                LeftPaint = ReadImage("leftPaint"),
+                RightPaint = ReadImage("rightPaint"),
+                TopPaint = ReadImage("topPaint"),
+                BottomPaint = ReadImage("bottomPaint"),
+                HorizontalHoles = ReadImage("horizontalHoles"),
+                VerticalHoles = ReadImage("verticalHoles"),
+            });
+        }
+        return list;
     }
 
     /// <summary>곧은 선들: 양 끝 칸 가운데(x, y), 두께, 남은 칸(x, y를 번갈아).</summary>
@@ -127,6 +204,14 @@ public static class PixelModelFile
                 g["width"]?.GetValue<float>() ?? 1, cells));
         }
         return list;
+    }
+
+    private static void WriteImage(JsonObject node, string key, PixelImage? image)
+    {
+        if (image is null) return;
+        node[key] = Encode(image);
+        node[key + "Width"] = image.Width;
+        node[key + "Height"] = image.Height;
     }
 
     private static string Encode(PixelImage image)

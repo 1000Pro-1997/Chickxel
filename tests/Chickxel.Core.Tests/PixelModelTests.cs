@@ -249,6 +249,122 @@ public class PixelModelTests
     }
 
     [Fact]
+    public void Primitives_add_cells_outside_the_drawing_in_their_own_color()
+    {
+        // 빈 정면(8×8, 깊이 8)에 구 하나: 가운데 칸은 차고 상자 모서리는 비고, 면 색은 도형 색
+        var model = new PixelModel(new PixelImage(8, 8), 8);
+        model.Primitives.Add(new PixelModelPrimitive { Kind = PixelModelPrimitiveKind.Sphere, Width = 8, Height = 8, Thickness = 8, Color = Blue });
+        var solid = model.Build();
+        Assert.True(solid.Occupied(4, 4, 4));
+        Assert.False(solid.Occupied(0, 0, 0));
+        Assert.False(solid.Filled(4, 4, 4));
+        Assert.Equal(Blue, solid.FaceColor(4, 0, 4, 2));
+        // 구 부피 ≈ π/6 × 8³ ≈ 268
+        Assert.InRange(solid.Count, 230, 300);
+        // 매끈한 겉면: 캔버스 덩어리(빈 묶음) 뒤에 도형 묶음 하나, 칸 면(축 방향 법선)이 아닌 비스듬한 법선이 있음
+        var mesh = solid.Mesh();
+        Assert.Equal(2, mesh.Primitives.Count);
+        Assert.Empty(mesh.Primitives[0].Indices);
+        Assert.Contains(mesh.Primitives[1].Normals, n => Math.Abs(n.X) > 0.3f && Math.Abs(n.Y) > 0.3f);
+
+        // 위를 향한 반구: 바닥 줄은 가득, 맨 위 줄은 가운데만
+        model.Primitives[0] = model.Primitives[0] with { Kind = PixelModelPrimitiveKind.Hemisphere, Direction = PixelModelDirection.Up };
+        solid = model.Build();
+        Assert.True(solid.Occupied(0, 7, 4) && solid.Occupied(7, 7, 4));
+        Assert.False(solid.Occupied(0, 0, 4));
+        Assert.True(solid.Occupied(4, 0, 4));
+
+        // 앞을 향한 도넛: 가운데 구멍은 비고 고리는 참
+        model.Primitives[0] = model.Primitives[0] with { Kind = PixelModelPrimitiveKind.Torus, Direction = PixelModelDirection.Front, Tube = 40 };
+        solid = model.Build();
+        Assert.False(solid.Occupied(4, 4, 4));
+        Assert.True(solid.Occupied(1, 4, 4));
+    }
+
+    [Fact]
+    public void Primitives_survive_file_round_trip_clone_and_front_resize()
+    {
+        var model = new PixelModel(Arch(), 5);
+        var cone = new PixelModelPrimitive
+        {
+            Kind = PixelModelPrimitiveKind.Cone, X = 1, Y = 2, Width = 4, Height = 3, Z = 1, Thickness = 3,
+            Direction = PixelModelDirection.Left, Top = 25, Tube = 60, Color = Green,
+        };
+        model.Primitives.Add(cone);
+        Assert.Equal(cone, model.Clone().Primitives.Single());
+        var path = Path.Combine(Path.GetTempPath(), $"pixel3d-{Guid.NewGuid():N}{PixelModelFile.Extension}");
+        try
+        {
+            PixelModelFile.Save(model, path);
+            Assert.Equal(cone, PixelModelFile.Load(path).Primitives.Single());
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+        // 정면을 오른쪽 아래로 붙여 늘리면(예전 그림이 (2, 2)에 놓임) 도형도 같이 옮김
+        model.SetFront(model.Front.ResizeCanvas(8, 7, Anchor.BottomRight), 2, 2);
+        Assert.Equal((3, 4), (model.Primitives[0].X, model.Primitives[0].Y));
+    }
+
+    [Fact]
+    public void Erased_primitive_cell_cuts_a_square_hole_through_the_shape()
+    {
+        // 8×8×8 구의 가운데 칸 (4, 4)를 뚫음: 그 칸은 앞뒤로 비고, 겉면 조각은 그 칸 안에 하나도 없고, 둘레에 벽이 선다
+        var model = new PixelModel(new PixelImage(8, 8), 8);
+        var holes = new PixelImage(8, 8);
+        holes.Set(4, 4, Color32.Black);
+        model.Primitives.Add(new PixelModelPrimitive { Kind = PixelModelPrimitiveKind.Sphere, Width = 8, Height = 8, Thickness = 8, Color = Blue, Holes = holes });
+        var solid = model.Build();
+        Assert.All(Enumerable.Range(0, 8), z => Assert.False(solid.Occupied(4, 4, z)));
+        Assert.True(solid.Occupied(3, 4, 4));
+        var prim = solid.Mesh().Primitives[1];
+        // 메시 x·y = 칸 x − 4, 4 − 칸 y: 뚫은 칸 안쪽은 x ∈ (0, 1), y ∈ (−1, 0)
+        for (int t = 0; t < prim.Indices.Length; t += 3)
+        {
+            var c = (prim.Positions[prim.Indices[t]] + prim.Positions[prim.Indices[t + 1]] + prim.Positions[prim.Indices[t + 2]]) / 3;
+            Assert.False(c.X > 0.01f && c.X < 0.99f && c.Y < -0.01f && c.Y > -0.99f);
+        }
+        Assert.Contains(prim.Normals, n => n == System.Numerics.Vector3.UnitX);
+
+        var path = Path.Combine(Path.GetTempPath(), $"pixel3d-{Guid.NewGuid():N}{PixelModelFile.Extension}");
+        try
+        {
+            PixelModelFile.Save(model, path);
+            Assert.True(PixelModelFile.Load(path).Primitives.Single().HoleAt(4, 4));
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
+    [Fact]
+    public void Painted_primitive_colors_its_cells_and_surface_texture_and_survives_the_file()
+    {
+        // 4×4 상자 도형의 왼쪽 위 칸만 초록으로 칠함: 그 칸은 초록, 나머지는 도형 색, 겉면은 칠한 그림을 입힌 묶음
+        var model = new PixelModel(new PixelImage(6, 6), 4);
+        var paint = new PixelImage(4, 4);
+        paint.Set(0, 0, Green);
+        model.Primitives.Add(new PixelModelPrimitive { X = 1, Y = 1, Width = 4, Height = 4, Thickness = 4, Color = Blue, Paint = paint });
+        Assert.Equal(Green, model.Primitives[0].ColorAt(1, 1));
+        Assert.Equal(Blue, model.Primitives[0].ColorAt(2, 1));
+        var shape = model.Build().Mesh().Primitives[^1];
+        Assert.NotNull(shape.Uvs);
+        Assert.True(shape.Material.Texture is { } tex && tex.Get(0, 0) == Green && tex.Get(1, 0) == Blue);
+        var path = Path.Combine(Path.GetTempPath(), $"pixel3d-{Guid.NewGuid():N}{PixelModelFile.Extension}");
+        try
+        {
+            PixelModelFile.Save(model, path);
+            Assert.True(PixelModelFile.Load(path).Primitives.Single().Paint!.ContentEquals(paint));
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
+    [Fact]
     public void Left_and_right_faces_drawn_on_the_same_row_split_the_width()
     {
         // 폭 6 상자: 왼쪽 면은 깊이 전체, 오른쪽 면은 깊이 1~2를 비움(구멍)
@@ -279,6 +395,83 @@ public class PixelModelTests
         Assert.True(solid.Filled(0, 0, 1));
         Assert.All([1, 2, 3, 4, 5], x => Assert.True(Hole(solid, x)));
         Assert.Equal((1, 2), (model.Share(left), model.Share(right)));
+    }
+
+    [Fact]
+    public void Erasing_a_shared_face_cell_also_erases_the_opposite_face_so_the_last_edit_wins()
+    {
+        // 왼쪽·오른쪽 면을 둘 다 꽉 채운 폭 6 상자에서 왼쪽 면의 깊이 2를 지우면 오른쪽 몫까지 줄 전체가 비어야 한다
+        var model = new PixelModel(Front("######"), 4);
+        var left = model.FacesOf(PixelModelSide.Left).Single();
+        var right = model.FacesOf(PixelModelSide.Right).Single();
+        FillFace(left, 0, 3, Blue);
+        FillFace(right, 0, 3, Green);
+        var (lx, ly) = left.CanvasPoint(0, 2);
+        left.Canvas.Set(lx, ly, Color32.Transparent);
+        Assert.False(model.LinkOpposite(left, [(lx, ly, Color32.Transparent)]));
+        var solid = model.Build();
+        Assert.All(Enumerable.Range(0, 6), x => Assert.False(solid.Filled(x, 0, 2)));
+        // 다시 채우면 맞은편도 채우되 맞은편에 이미 있는 색은 건드리지 않음(비었던 칸이면 고친 색)
+        left.Canvas.Set(lx, ly, Blue);
+        model.LinkOpposite(left, [(lx, ly, Blue)]);
+        Assert.Equal(Blue, right.At(0, 2));
+        Assert.All(Enumerable.Range(0, 6), x => Assert.True(model.Build().Filled(x, 0, 2)));
+        Assert.Equal(Green, right.At(0, 1));
+
+        // 정면 칸을 지우면 뒷면을 그렸어도 그 칸 뒤쪽까지 비움
+        var back = model.FacesOf(PixelModelSide.Back).Single();
+        FillFace(back, 0, 5, Red);
+        model.Front.Set(0, 0, Color32.Transparent);
+        Assert.False(model.LinkOpposite(null, [(0, 0, Color32.Transparent)]));
+        Assert.Equal(0, back.At(0, 0).A);
+    }
+
+    [Fact]
+    public void ShareDivider_marks_where_opposite_faces_split_a_run()
+    {
+        // 폭 6 상자, 왼쪽·오른쪽 다 그림: 기본 반씩 → x = 3 경계(메시 x = 3 − 6/2 = 0)의 세로 판 한 칸(앞·뒤 끝 변 + 위·아래 변)
+        var model = new PixelModel(Front("######"), 4);
+        var left = model.FacesOf(PixelModelSide.Left).Single();
+        FillFace(left, 0, 3, Blue);
+        FillFace(model.FacesOf(PixelModelSide.Right).Single(), 0, 3, Green);
+        int li = model.Faces.ToList().IndexOf(left);
+        var segs = model.ShareDivider(li);
+        Assert.Equal(4, segs.Count);
+        Assert.All(segs, s => Assert.True(s.A.X == 0 && s.B.X == 0));
+        // 왼쪽이 한 칸만 맡으면 경계도 x = 1(메시 −2)로
+        left.Reach = 1;
+        Assert.All(model.ShareDivider(li), s => Assert.True(s.A.X == -2 && s.B.X == -2));
+        // 맞은편을 그리지 않았으면 나누는 곳 없음
+        Assert.Empty(new PixelModel(Front("######"), 4).ShareDivider(0));
+    }
+
+    [Fact]
+    public void Flat_split_cuts_every_run_at_one_place_and_follow_edge_cuts_each_run_from_its_ends()
+    {
+        // 비스듬한 띠: 줄마다 덩어리가 한 칸씩 오른쪽으로 밀림. 왼쪽 면은 꽉 참, 오른쪽 면은 깊이 1~2를 비움(구멍)
+        var model = new PixelModel(Front(
+            "####..",
+            ".####.",
+            "..####"), 4);
+        var left = model.FacesOf(PixelModelSide.Left).Single();
+        var right = model.FacesOf(PixelModelSide.Right).Single();
+        FillFace(left, 0, 3, Blue);
+        FillFace(right, 0, 0, Green);
+        FillFace(right, 3, 3, Green);
+        int li = model.Faces.ToList().IndexOf(left);
+
+        // 평평하게(기본): 함께 그린 범위 x 0~5의 가운데 x = 3에서 모든 줄을 자름 — 판은 한 자리(메시 x = 0)
+        var solid = model.Build();
+        Assert.True(solid.Filled(2, 0, 1) && solid.Filled(2, 2, 1));
+        Assert.False(solid.Filled(3, 0, 1) || solid.Filled(3, 2, 1));
+        Assert.All(model.ShareDivider(li), s => Assert.True(s.A.X == 0 && s.B.X == 0));
+
+        // 면 끝 따라: 줄마다 그 덩어리 가운데에서 — 첫 줄은 x = 2, 셋째 줄은 x = 4에서 자름
+        left.FollowEdge = right.FollowEdge = true;
+        solid = model.Build();
+        Assert.False(solid.Filled(2, 0, 1));
+        Assert.True(solid.Filled(3, 2, 1));
+        Assert.Equal(3, model.ShareDivider(li).Select(s => s.A.X).Distinct().Count());
     }
 
     [Fact]
@@ -348,10 +541,32 @@ public class PixelModelTests
         Assert.Equal([0, 1, 4, 5], Enumerable.Range(0, 6).Where(x => bottom[0][x]));
         Assert.Equal([2, 3], Enumerable.Range(0, 6).Where(x => bottom[1][x]));
         Assert.Equal(2, model.Surfaces(model.FacesOf(PixelModelSide.Left).Single()).Count);
-        // 한 칸씩 계단지는 둘레와 평평한 윗면은 한 면(묶음 없음)
+        // 평평한 윗면은 한 면(묶음 없음), 한 칸씩 계단지는 둘레도 높이가 다르면 다른 면 — 같은 높이(맨 위·아래 줄)는 떨어져도 한 묶음
         Assert.Empty(model.Surfaces(model.FacesOf(PixelModelSide.Top).Single()));
         var round = new PixelModel(Front(".##.", "####", "####", ".##."), 4);
-        Assert.Empty(round.Surfaces(round.FacesOf(PixelModelSide.Left).Single()));
+        var sides = round.Surfaces(round.FacesOf(PixelModelSide.Left).Single());
+        Assert.Equal(2, sides.Count);
+        Assert.Equal([0, 3], Enumerable.Range(0, 4).Where(y => sides[0][y]));
+        Assert.Equal([1, 2], Enumerable.Range(0, 4).Where(y => sides[1][y]));
+    }
+
+    [Fact]
+    public void FaceOutline_traces_each_height_of_a_face_on_its_own_plane()
+    {
+        // 왼쪽 면: 맨 위·아래 줄은 x 1, 가운데 두 줄은 x 0 — 줄마다 깊이 4칸 띠, 높이가 같은 띠끼리 같은 묶음
+        var round = new PixelModel(Front(".##.", "####", "####", ".##."), 4);
+        var lines = round.FaceOutline(round.Build(), round.FacesOf(PixelModelSide.Left).Single());
+        // 메시 좌표 x = 칸 x − 너비/2: x 1 면은 −1, x 0 면은 −2
+        Assert.All(lines.Where(l => l.Group == 0), l => Assert.True(l.A.X == -1 && l.B.X == -1));
+        Assert.All(lines.Where(l => l.Group == 1), l => Assert.True(l.A.X == -2 && l.B.X == -2));
+        // 떨어진 띠 둘(1 × 4, 둘레 10씩)과 가운데 2 × 4(둘레 12)
+        Assert.Equal(20, lines.Count(l => l.Group == 0));
+        Assert.Equal(12, lines.Count(l => l.Group == 1));
+        // 묶음이 하나면 −1: 네모의 왼쪽 면은 2 × 3 한 장
+        var box = new PixelModel(Front("##", "##"), 3);
+        var single = box.FaceOutline(box.Build(), box.FacesOf(PixelModelSide.Left).Single());
+        Assert.Equal(10, single.Count);
+        Assert.All(single, l => Assert.Equal(-1, l.Group));
     }
 
     /// <summary>매끈한 표면의 옆 둘레 꼭짓점(앞·뒤 판 위가 아닌 것)의 정면 좌표 (x, y) — 메시 좌표는 가운데 원점·위가 +Y.</summary>

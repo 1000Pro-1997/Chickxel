@@ -1340,13 +1340,16 @@ public sealed partial class ModelImportDialog : DialogBase
         }
 
         private static readonly Pen HighlightPen = new(new SolidColorBrush(Color.FromRgb(255, 211, 91)), 1.5);
-        /// <summary>한 칸 미리보기 그림 위에 겹쳐 그릴 선(그림 픽셀 좌표) — 캔버스에서 가리키는 칸의 상자.</summary>
+        /// <summary>한 칸 미리보기 그림 위에 겹쳐 그릴 선(그림 픽셀 좌표)과 선마다 펜 — 캔버스에서 가리키는 칸의 상자, 고른 면의 테두리.</summary>
         private IReadOnlyList<(System.Numerics.Vector2 A, System.Numerics.Vector2 B)> _highlight = [];
+        private IPen[] _highlightPens = [];
 
-        /// <summary>그림 위에 겹칠 선들(그림 픽셀 좌표, 빈 목록 = 없음).</summary>
-        public void SetHighlight(IReadOnlyList<(System.Numerics.Vector2 A, System.Numerics.Vector2 B)> lines)
+        /// <summary>그림 위에 겹칠 선들(그림 픽셀 좌표, 빈 목록 = 없음)과 선마다 색(null = 노랑).</summary>
+        public void SetHighlight(IReadOnlyList<(System.Numerics.Vector2 A, System.Numerics.Vector2 B, Color? Color)> lines)
         {
-            _highlight = lines;
+            var pens = new Dictionary<Color, IPen>();
+            _highlight = [.. lines.Select(l => (l.A, l.B))];
+            _highlightPens = [.. lines.Select(l => l.Color is { } c ? pens.TryGetValue(c, out var p) ? p : pens[c] = new Pen(new SolidColorBrush(c), 1.5) : HighlightPen)];
             InvalidateVisual();
         }
 
@@ -1357,8 +1360,11 @@ public sealed partial class ModelImportDialog : DialogBase
             var dest = ImageDest(size, 0);
             double sx = dest.Width / size.Width, sy = dest.Height / size.Height;
             using (g.PushClip(new Rect(0, 0, Pane, Pane)))
-                foreach (var (a, b) in _highlight)
-                    g.DrawLine(HighlightPen, new Avalonia.Point(dest.X + a.X * sx, dest.Y + a.Y * sy), new Avalonia.Point(dest.X + b.X * sx, dest.Y + b.Y * sy));
+                for (int i = 0; i < _highlight.Count; i++)
+                {
+                    var (a, b) = _highlight[i];
+                    g.DrawLine(_highlightPens[i], new Avalonia.Point(dest.X + a.X * sx, dest.Y + a.Y * sy), new Avalonia.Point(dest.X + b.X * sx, dest.Y + b.Y * sy));
+                }
         }
 
         /// <summary>
