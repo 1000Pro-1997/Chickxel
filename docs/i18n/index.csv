@@ -35,9 +35,6 @@ core.7.aria-label,Codex 채팅에 32×32 나무 통을 그려 달라고 하자 A
 core.8,"<span class=""core-tag"">픽셀로 정리</span>","<span class=""core-tag"">Pixelate</span>"
 core.9,이미지를 픽셀 아트로,Turning images into pixel art
 core.10.aria-label,"AI로 그린 캐릭터 그림을 픽셀로 정리 창에 붙여 넣자 후보가 만들어지고, 크게 보기에서 결과와 원본을 칸 단위로 비교하는 모습","Pasting an AI-drawn character into the Pixelate window, candidates being built, and comparing the result with the source cell by cell in the enlarged view"
-core.11,"<span class=""core-tag"">픽셀로 정리</span>","<span class=""core-tag"">Pixelate</span>"
-core.12,색 빼기·더하기,Removing and adding colors
-core.13.aria-label,"픽셀로 정리 크게 보기에서 색 견본을 눌러 쓰인 곳을 보고, 우클릭으로 색을 빼고, 원본에서 색을 집어 고정 색으로 더하는 모습","In the Pixelate enlarged view, clicking color swatches to see where they are used, right-clicking to remove colors, and picking a color from the source as a pinned color"
 core.pixel3d.tag,"<span class=""core-tag"">3D</span>","<span class=""core-tag"">3D</span>"
 core.pixel3d.title,2D → 3D → 픽셀,2D → 3D → pixels
 core.pixel3d.aria-label,"픽셀로 3D 만들기 창에서 정면 그림에 옆면·윗면 같은 면을 그려 3D 미리보기의 상자를 세우고, 돌려 보며 픽셀 아트로 다시 그리는 모습","In the Pixel to 3D window, drawing the side and top faces around the front drawing to build a box in the 3D preview, turning it and rendering it back to pixel art"
