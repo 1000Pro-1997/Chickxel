@@ -358,9 +358,12 @@ pre code { background: none; border: 0; padding: 0; }
 
 /* 첫 화면 */
 .hero { padding: 84px 0 72px; background: radial-gradient(60% 70% at 78% 30%, rgba(255, 208, 47, .07), transparent 70%), radial-gradient(50% 60% at 10% 0%, rgba(138, 160, 255, .08), transparent 70%); }
-.hero-grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 56px; align-items: center; }
+/* 제목(.hero-head)은 두 칸을 다 써서 한 줄로 그림 위까지 걸치고, 그 아래 왼쪽에 설명·단추, 오른쪽에 그림 */
+.hero-grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); column-gap: 56px; row-gap: 0; align-items: start; }
+.hero-head { grid-column: 1 / -1; }
 .hero .eyebrow { margin-bottom: 18px; }
-.hero h1 { margin: 0 0 24px; font-size: clamp(40px, 5vw, 64px); font-weight: 650; line-height: 1.06; letter-spacing: -.06em; color: var(--ink-deep); }
+.hero h1 { margin: 0 0 28px; font-size: clamp(40px, 5vw, 64px); font-weight: 650; line-height: 1.06; letter-spacing: -.06em; color: var(--ink-deep); }
+.hero-board { margin-top: 6px; }
 .highlight { background: linear-gradient(transparent 70%, rgba(255, 208, 47, .55) 70%); }
 .hero .lead { margin: 0; max-width: 560px; font-size: 18px; line-height: 1.7; color: var(--lead); }
 .hero .buttons { margin-top: 30px; gap: 6px; }
@@ -608,7 +611,9 @@ td { color: var(--body); }
 .mark { display: inline-grid; place-items: center; width: 22px; height: 22px; margin: 0 6px; border-radius: 50%; background: #e5484d; box-shadow: 0 0 0 2px #fff; color: #fff; font: 800 12px/1 Inter, system-ui, sans-serif; vertical-align: 1px; }
 
 @media (max-width: 960px) {
-  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
+  .hero-head { margin-bottom: -40px; }
+  .hero-board { margin-top: 0; }
   .features, .downloads { grid-template-columns: 1fr 1fr; }
   .core-media { width: min(300px, 100%); }
   .guide-paths { grid-template-columns: 1fr; }
