@@ -1,0 +1,194 @@
+<!doctype html>
+<!-- tools/build-docs.py가 docs/i18n/village.html(틀)·village.csv(언어별 문구)로 만든 파일입니다. 이 파일을 직접 고치지 말고 docs/i18n을 고친 뒤 다시 만드세요. -->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Деревня Chickxel — Chickxel</title>
+<meta name="description" content="Деревня Chickxel — уютный дом для цыплят, созданный в благодарность всем, кто поддерживает Chickxel. Впереди новые обновления.">
+<link rel="canonical" href="https://chickxel.com/ru/village">
+<link rel="alternate" hreflang="ko" href="https://chickxel.com/village">
+<link rel="alternate" hreflang="en" href="https://chickxel.com/en/village">
+<link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/village">
+<link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/village">
+<link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/village">
+<link rel="alternate" hreflang="es" href="https://chickxel.com/es/village">
+<link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/village">
+<link rel="alternate" hreflang="de" href="https://chickxel.com/de/village">
+<link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/village">
+<link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/village">
+<link rel="alternate" hreflang="id" href="https://chickxel.com/id/village">
+<link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/village">
+<link rel="alternate" hreflang="th" href="https://chickxel.com/th/village">
+<link rel="alternate" hreflang="x-default" href="https://chickxel.com/en/village">
+<script>
+// 처음 온 사람은 브라우저 언어로(이 쪽에 없는 언어면 영어). 고른 언어는 기억한다.
+(function () {
+  // 검색 엔진은 넘기지 않는다(로봇은 브라우저 언어가 대개 영어라 다른 언어 쪽이 늘 영어로 넘어가 색인되지 않음 — 언어별 쪽은 hreflang으로 알려 줌)
+  if (/bot|crawl|spider|slurp|yeti|daum|mediapartners/i.test(navigator.userAgent || '')) return;
+  var langs = ["ko", "en", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de", "pt", "ru", "id", "vi", "th"];
+  function find(code) {
+    code = String(code || '').toLowerCase();
+    var want = /^zh-(tw|hk|mo|hant)/.test(code) ? 'zh-hant' : /^zh/.test(code) ? 'zh-hans' : code.split('-')[0];
+    for (var i = 0; i < langs.length; i++) if (langs[i].toLowerCase() === want) return langs[i];
+    return null;
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('chickxel-lang'); } catch (e) {}
+  var want = saved && langs.indexOf(saved) >= 0 ? saved : null;
+  var browser = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+  for (var i = 0; !want && i < browser.length; i++) want = find(browser[i]);
+  want = want || 'en';
+  if (want !== 'ru') location.replace('../' + (want === 'ko' ? '' : want + '/') + 'village.html' + location.search + location.hash);
+})();
+</script>
+<link rel="icon" href="../assets/icon-256.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../style.css?v=46a98a5683">
+<script src="/static/analytics.js" defer></script>
+</head>
+<body class="village-page">
+<header class="top">
+<div class="bar">
+<a class="brand" href="index.html"><span class="brand-mark"><img class="pixel" src="../assets/icon.png" alt=""></span><span class="brand-text">Chickxel</span></a>
+<nav class="nav" aria-label="Главное меню">
+<a href="index.html">Главная</a>
+<a href="https://chickxel.com/gallery">Галерея</a>
+<a href="https://chickxel.com/packages">Ассеты</a>
+<a href="../en/guide.html">Руководство</a>
+<a class="nav-village" href="village.html" aria-current="page">Деревня Chickxel</a>
+</nav>
+<div class="account-menu" id="account-menu">
+<button class="account-btn" type="button" aria-expanded="false" aria-controls="account-dropdown"><span class="account-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="label">Аккаунт</span><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="menu" id="account-dropdown" hidden>
+<div class="menu-head" data-when="in" hidden><span class="account-icon"></span><div><strong></strong><span></span></div></div>
+<a class="menu-item" data-when="in" href="https://chickxel.com/me" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Мой аккаунт</a>
+<a class="menu-item" data-when="admin" href="https://chickxel.com/admin" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Админ</a>
+<a class="menu-item" data-when="out" href="https://chickxel.com/login"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>Войти</a>
+<div class="menu-sep"></div>
+<button class="menu-item lang-toggle" type="button" aria-expanded="false" aria-controls="lang-list"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>Язык</span><span class="lang-current" lang="ru">Русский</span><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="lang-list" id="lang-list" hidden>
+<a class="menu-item" href="../village.html" data-lang="ko" hreflang="ko" lang="ko"><span>한국어</span></a>
+<a class="menu-item" href="../en/village.html" data-lang="en" hreflang="en" lang="en"><span>English</span></a>
+<a class="menu-item" href="../ja/village.html" data-lang="ja" hreflang="ja" lang="ja"><span>日本語</span></a>
+<a class="menu-item" href="../zh-Hans/village.html" data-lang="zh-Hans" hreflang="zh-Hans" lang="zh-Hans"><span>简体中文</span></a>
+<a class="menu-item" href="../zh-Hant/village.html" data-lang="zh-Hant" hreflang="zh-Hant" lang="zh-Hant"><span>繁體中文</span></a>
+<a class="menu-item" href="../es/village.html" data-lang="es" hreflang="es" lang="es"><span>Español</span></a>
+<a class="menu-item" href="../fr/village.html" data-lang="fr" hreflang="fr" lang="fr"><span>Français</span></a>
+<a class="menu-item" href="../de/village.html" data-lang="de" hreflang="de" lang="de"><span>Deutsch</span></a>
+<a class="menu-item" href="../pt/village.html" data-lang="pt" hreflang="pt" lang="pt"><span>Português</span></a>
+<a class="menu-item" href="../ru/village.html" data-lang="ru" hreflang="ru" lang="ru"><span>Русский</span></a>
+<a class="menu-item" href="../id/village.html" data-lang="id" hreflang="id" lang="id"><span>Bahasa Indonesia</span></a>
+<a class="menu-item" href="../vi/village.html" data-lang="vi" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a>
+<a class="menu-item" href="../th/village.html" data-lang="th" hreflang="th" lang="th"><span>ไทย</span></a>
+</div>
+<div class="menu-sep"></div>
+<a class="menu-item discord" href="https://discord.gg/Avw7aUVxqr" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Discord</a>
+<button class="menu-item" type="button" data-when="in" data-logout hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>Выйти</button>
+</div>
+</div>
+</div>
+</header>
+<div class="village-stage" id="stage">
+<canvas id="world" class="world" role="img" aria-label="Деревня Chickxel"></canvas>
+<div class="world-names" id="world-names" aria-hidden="true"></div>
+
+<section class="village-card">
+<h1>Деревня Chickxel</h1>
+<p>Спасибо всем, кто поддерживает Chickxel. Мы создали уютное место, где живут цыплята. Деревня будет расти с новыми обновлениями.</p>
+<ul class="village-keys pc">
+<li><kbd>WASD</kbd> <kbd>Стрелки</kbd> - Ходьба</li>
+<li><kbd>Правый клик</kbd> - Идти туда</li>
+<li><kbd>Клик</kbd> - Осмотреть</li>
+<li><kbd>Перетаскивание</kbd> - Двигать карту</li>
+<li><kbd>Колёсико</kbd> - Масштаб</li>
+</ul>
+<ul class="village-keys touch">
+<li><kbd>Перетаскивание</kbd> - Ходьба</li>
+<li><kbd>Касание</kbd> - Осмотреть</li>
+<li><kbd>Щипок</kbd> - Масштаб</li>
+</ul>
+<p id="village-art-error" role="status" hidden>Не удалось загрузить изображения деревни.</p>
+<a class="btn support" href="https://buymeacoffee.com/chickxel" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg>Угостить кофе и заселиться</a>
+<button class="btn village-own" type="button" id="play-open">Мой цыплёнок</button>
+<button type="button" id="my-chick-open" hidden>Мой цыплёнок</button>
+</section>
+<aside class="village-residents folded" id="residents" aria-label="Жители">
+<div class="residents-head">
+<strong>Жители</strong><span id="resident-count"></span>
+<button type="button" class="residents-toggle" id="residents-toggle" aria-expanded="false" aria-controls="residents-body" title="Свернуть или развернуть список жителей" aria-label="Свернуть или развернуть список жителей"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+</div>
+<div class="residents-body" id="residents-body" hidden>
+<label class="residents-search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="resident-search" placeholder="Найти имя" aria-label="Найти имя" autocomplete="off"></label>
+<ul id="resident-list"></ul>
+<p class="residents-empty" id="residents-empty" hidden>Деревня пока пуста. Ждём первого жителя.</p>
+<p class="residents-empty" id="residents-none" hidden>Жителя с таким именем нет.</p>
+<p class="residents-empty" id="residents-error" hidden>Не удалось загрузить список жителей.</p>
+</div>
+</aside>
+
+<div class="village-zoom" role="group" aria-label="Масштаб">
+<button type="button" id="zoom-in" title="Приблизить" aria-label="Приблизить"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
+<button type="button" id="zoom-out" title="Отдалить" aria-label="Отдалить"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+<button type="button" id="zoom-fit" title="Показать всю деревню" aria-label="Показать всю деревню"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></button>
+<button type="button" id="zoom-full" title="Полный экран" aria-label="Полный экран" aria-pressed="false"><svg class="icon full-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg><svg class="icon full-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg></button>
+</div>
+<div class="play-info" id="play-info" role="dialog" aria-live="polite" hidden></div>
+<aside class="play-panel" id="play-panel" aria-label="Мой цыплёнок" data-title="Мой цыплёнок" data-support="Подтвердить поддержку · настроить цыплёнка" hidden></aside>
+<div class="play-build-bar" id="play-build-bar" hidden></div>
+<div class="play-joystick" id="play-joystick" aria-hidden="true" hidden><span></span></div>
+<section class="dungeon" id="dungeon" aria-label="Подземная пещера" hidden></section>
+<p class="play-toast" id="play-toast" role="status" aria-live="polite" hidden></p>
+<script type="application/json" id="play-text">{"crop.carrot":"Морковь","crop.cabbage":"Капуста","crop.wheat":"Пшеница","crop.tomato":"Помидор","crop.pumpkin":"Тыква","crop.sunflower":"Подсолнух","play.me":"Я","play.fish":"Рыбачить","play.net":"Поймать бабочку","play.plant":"Посадить","play.water":"Полить","play.harvest":"Собрать урожай","play.chop":"Рубить","play.gather":"Собирать","play.sit":"Сесть","play.sleep":"Прилечь","play.up":"Встать","play.hop":"Играть","play.open":"Открыть склад","play.got":"На склад: {item}","play.missed":"Ускользнула…","play.storage":"Склад","play.coins":"Монеты","play.sell":"Продать всё","play.soldToday":"Сегодня вы уже продавали. Снова можно будет завтра.","play.sold":"Получено монет: {item}","play.shop":"Магазин","play.build":"Строить","play.remove":"Снести","play.close":"Закрыть","play.task":"Автозадача","task.none":"Отдых","task.fish":"Рыбалка","task.farm":"Фермерство","task.wood":"Рубка деревьев","task.gather":"Собирательство","play.slot":"Ещё одна ячейка склада","play.buy":"Купить","play.price":"Монет: {item}","play.full":"Склад полон. Продайте что-нибудь, чтобы освободить место.","play.noCoins":"Не хватает монет.","play.noItems":"На складе нет нужных материалов.","play.guestBuild":"Гости не могут строить. Войдите, чтобы прокладывать дорожки.","play.lotOnly":"Это можно построить только на участке спонсора.","play.notYourLot":"Это чужой участок.","play.noLot":"Сначала выберите свой участок.","play.blocked":"Здесь строить нельзя.","play.public":"Общая земля","play.lotOf":"Участок: {item}","play.lotFree":"Свободный участок — его может выбрать подтверждённый спонсор","play.pickLot":"Выбрать этот участок","play.myLot":"Мой участок","play.regrow":"Отрастёт через {item}","play.stump":"Пень","play.sapling":"Саженец — вырастет через {item}","play.ripe":"Пора собирать","play.growing":"Растёт — осталось {item}","play.emptyPlot":"Пустая грядка","play.wait":"Подождите немного.","play.offline":"Не удалось связаться с сервером деревни.","play.waterSpot":"Вода","play.tree":"Дерево","play.bush":"Куст","play.bed":"Кровать","play.chair":"Стул","play.chest":"Сундук","play.sign":"Табличка","play.cost":"Цена","play.emptySlot":"Пусто","play.fishSpot":"Рыбное место","play.residentsOnly":"Это доступно только жителям деревни.","play.away":"Собрано, пока вас не было:","play.blueprint":"Чертёж","play.buildLeft":"Готово через {item}","play.removeLeft":"Снос через {item}","play.queued":"Ждёт очереди (начало через {item})","play.cancel":"Отмена","play.placed":"Чертёж размещён. Каждый строится час.","play.removing":"Отмечено на снос. Это займёт час, и ничего не вернётся.","item.wood":"Древесина","item.stone":"Камень","item.berry":"Ягоды","item.fish_carp":"Карась","item.fish_goldfish":"Золотая рыбка","item.fish_sweetfish":"Аю","item.butterfly_yellow":"Жёлтая бабочка","item.butterfly_pink":"Розовая бабочка","item.butterfly_white":"Белая бабочка","item.butterfly_blue":"Синяя бабочка","item.butterfly_orange":"Оранжевая бабочка","build.dirt_path":"Грунтовая дорожка","build.stone_path":"Каменная дорожка","build.wood_floor":"Деревянный пол","build.gold_floor":"Золотой пол","build.farm_plot":"Грядка","build.rug":"Коврик","build.wood_wall":"Деревянная стена","build.stone_wall":"Каменная стена","build.fence":"Забор","build.chest":"Сундук","build.table":"Стол","build.chair":"Стул","build.bed":"Кровать","item.compost":"Компост","item.cotton":"Хлопок","item.leather":"Кожа","item.iron":"Железо","item.silver":"Серебро","item.gold":"Золото","item.sword":"Простой меч","item.mutton":"Баранина","item.chicken_meat":"Курятина","item.feather":"Перо","item.gel":"Слизь","item.meat_stew":"Мясное рагу","item.grilled_fish":"Жареная рыба","item.berry_jam":"Ягодный джем","item.veggie_soup":"Овощной суп","item.pumpkin_pie":"Тыквенный пирог","item.seed_cookie":"Печенье с семечками","item.junk_porridge":"Каша-мешанина","build.cook_pot":"Котелок и костёр","creature.sheep":"Овца","creature.chicken":"Курица","creature.slime":"Слайм","creatureDesc.sheep":"Бродит по лугу с отарой и щиплет траву.","creatureDesc.chicken":"Семенит по лугу и клюёт зёрнышки.","creatureDesc.slime":"Мягкие местные жители 1-го этажа. Трясутся от ударов, трясутся от злости. Оставляют слизь, от которой разгорается огонь.","zone.meadow":"Луг","tag.raw":"Сырьё","tag.tool":"Инструмент","tag.food":"Ингредиент","tag.meal":"Блюдо","tag.meat":"Мясо","tag.fish":"Рыба","tag.veg":"Овощ","tag.grain":"Зерно","tag.fruit":"Фрукт","buff.hunter":"Охотник","buff.angler":"Рыболов","buff.swift":"Быстроногий","buff.gatherer":"Собиратель","buff.lucky":"Везунчик","buff.farmer":"Фермер","buffDesc.hunter":"Охота приносит вдвое больше.","buffDesc.angler":"Золотые рыбки клюют чаще, а иногда попадается на одну больше.","buffDesc.swift":"Вы ходите в 1,5 раза быстрее.","buffDesc.gatherer":"Рубка и сбор дают на одну единицу больше.","buffDesc.lucky":"Иногда любой добычи достаётся на одну больше.","buffDesc.farmer":"Урожай даёт на одну единицу больше.","play.hunt":"Охотиться","play.respawn":"Поймано — вернётся через {item}","play.dead":"Уже поймано. Скоро вернётся.","play.fireLeft":"Огонь погаснет через {item}","play.fireOut":"Огонь погас.","play.light":"Разжечь огонь (1 слизь)","play.lit":"Огонь разожжён. Он горит 10 минут.","play.noGel":"У вас нет слизи. Её оставляют слаймы в пещере.","play.cook":"Готовить","play.cookPick":"Выберите четыре ингредиента со склада. Коснитесь заполненной ячейки, чтобы убрать его.","play.noFood":"На складе нет ингредиентов.","play.willMake":"Получится: {item}","play.cooked":"Приготовлено: {item}","play.needFire":"Перед готовкой разожгите огонь.","play.noFire":"Огонь погас. Сначала разожгите его слизью.","play.notFood":"В котелок можно класть только съедобные ингредиенты.","play.notCook":"Здесь готовить нельзя.","play.eat":"Съесть","play.ate":"Вы съели: {item}","play.noBuff":"Ничего не происходит.","play.minutes":"{item} мин","play.keepTools":"При продаже всего инструменты (меч, кирки) остаются на складе.","play.owned":"Есть","play.shopNote":"В магазине продаётся только сырьё. Мечи и зелья — у торговцев в пещере, кирки — в шахте, а ингредиенты для готовки вы выращиваете и ловите сами.","play.removeNote":"Снос готовой постройки ничего не возвращает. Если отменить чертёж до постройки, материалы вернутся.","codex.title":"Энциклопедия","codex.items":"Материалы и предметы","codex.meals":"Блюда","codex.creatures":"Монстры и животные","codex.unknown":"???","codex.progress":"Найдено: {item}","codex.recipe":"Рецепт","codex.hint":"Подсказка: {item}","codex.need":"{item} или больше","codex.without":"без: {item}","codex.junk":"Получается, когда ингредиенты не подходят ни под один рецепт.","codex.effect":"Эффект при поедании","codex.sell":"Цена продажи: {item}","codex.notSold":"Инструменты не продаются.","codex.zone":"Обитает","codex.drops":"Добыча","codex.locked":"Ещё не обнаружено."}</script>
+<script type="application/json" id="item-text">{"item.berry_red":"Красные ягоды","item.berry_blue":"Синие ягоды","play.bushOf":"Куст ({item})","play.lockSupporter":"Только для спонсоров","play.lockLogin":"Сначала войдите","play.lockLot":"Сначала выберите участок","desc.wood":"Пришла из дерева, но деревом уже не является. Философские дрова.","desc.stone":"Камень. Самый настоящий камень. Лучше всего умеет лежать.","desc.compost":"Про запах не спрашивайте. Грядки от него в восторге.","desc.cotton":"Похоже на пойманное и высушенное облако. Но это просто хлопок.","desc.leather":"Прощальный подарок от овцы. Сказать спасибо уже поздно.","desc.iron":"Тяжёлое, крепкое и умеет ржаветь. Взрослый металл.","desc.silver":"Блестит, но не золото. Оно в курсе. Пожалуйста, не напоминайте.","desc.gold":"Для тех, кто так богат, что может по нему ходить.","desc.sword":"Называется простым. Стоил 1500 монет. Слаймы ненавидят его больше всего.","desc.berry_red":"Сладкие, кисленькие и красные. Щёки тоже слегка краснеют.","desc.berry_blue":"Почему синие? Даже куст не знает.","desc.fish_carp":"Кто сказал, что в рыбных палочках нет рыбы? В этом карасе карася — до краёв.","desc.fish_goldfish":"На самом деле не золотая. Но продаётся как золотая.","desc.fish_sweetfish":"Её ещё зовут сладкой рыбой. Не сладкая и не болтливая, зато какое имя.","desc.butterfly_yellow":"Летела досрочно доставить весну.","desc.butterfly_pink":"Уровень милоты: не поддаётся измерению.","desc.butterfly_white":"Подозрительно часто замечена возле капусты.","desc.butterfly_blue":"Говорят, приносит удачу. Говорят.","desc.butterfly_orange":"Одевается в тон морковке.","desc.carrot":"Кролики выстроились бы за ней в очередь. Полезна для глаз. Наверное.","desc.cabbage":"Слоёная, как лук, но до слёз не доведёт.","desc.wheat":"Хлеб, пока он ещё не хлеб. Юная и полная мечтаний.","desc.tomato":"Фрукт или овощ? Оставим этот спор на потом.","desc.pumpkin":"Каретой стать не вышло. Зато может стать пирогом.","desc.sunflower":"Смотрит только на солнце. Его семечки — лакомство для цыплят.","desc.mutton":"Баранина. Будем надеяться, овцы этого не прочтут.","desc.chicken_meat":"Курятина. Цыплёнок от комментариев воздерживается.","desc.feather":"Лёгкое как воздух. В ветреные дни пытается сбежать со склада.","desc.gel":"Всё, что осталось от слайма. Легко горит и прилипает ко всему.","desc.meat_stew":"Долго томлёное и сытное. Пробуждает внутреннего охотника.","desc.grilled_fish":"Зажарена до золотистой корочки. Среди рыб ходят слухи.","desc.berry_jam":"Ягоды, уваренные до чистой радости. Шаг становится пружинистым.","desc.veggie_soup":"Только овощи. Слышно, как вы становитесь здоровее.","desc.pumpkin_pie":"Тыквенная мечта сбылась. Удача ходит за вами по пятам.","desc.seed_cookie":"Битком набито семечками подсолнуха. Рука садовода становится ещё легче.","desc.junk_porridge":"Вот что бывает без рецепта. Съедобно. Наверное.","dungeon.cave":"Пещера","dungeon.enter":"Войти","dungeon.closed":"В пещере пока тихо. Загляните чуть позже.","dungeon.exit":"Выйти","dungeon.potionShop":"Торговец зельями","dungeon.weaponShop":"Торговец оружием","dungeon.elevator":"Шахтный лифт","dungeon.potions":"Зелья: {item}","dungeon.heal":"Лечит HP: {item}","dungeon.potionNote":"Когда HP падает ниже 40%, цыплёнок сам выпивает зелье — самое маленькое из тех, что покрывают недостачу.","dungeon.potionFull":"Сумка для зелий полна. Всего в неё помещается 10.","dungeon.weaponNote":"Если на складе есть меч, цыплёнок сражается им. Атака {item}","dungeon.bought":"Куплено: {item}","dungeon.pickFloor":"Выберите этаж для спуска. Бой идёт сам по себе.","dungeon.floor":"Этаж {item}","dungeon.go":"Спуститься","dungeon.locked":"Пройдите этаж выше, чтобы открыть","dungeon.cleared":"Пройдено","dungeon.floorLocked":"Этот этаж ещё закрыт. Сначала пройдите тот, что выше.","dungeon.rest":"Переводит дух… снова спуститься можно через {item}.","dungeon.noPotions":"У вас нет зелий. Спускаться без них рискованно.","dungeon.skip":"Пропустить","dungeon.win":"Этаж {item} пройден!","dungeon.lose":"Вы без сознания…","dungeon.loseNote":"Вся добыча с побеждённых монстров потеряна. Вы очнулись посреди деревни.","dungeon.unlocked":"Следующий этаж открыт.","dungeon.allClear":"Вы прошли самый глубокий этаж. Герой пещеры!","dungeon.gains":"Добыча","dungeon.noGains":"На этот раз ничего.","dungeon.lost":"Осталось из-за полного склада: {item}","dungeon.usedPotions":"Использовано зелий: {item}","dungeon.back":"Назад в лобби","dungeon.wake":"Очнуться в деревне","dungeon.hp":"HP","dungeon.atk":"Атака","dungeon.poison":"Яд","zone.cave":"Пещера, этаж {item}","codex.stats":"Характеристики","item.potion_small":"Малое зелье","item.potion_medium":"Среднее зелье","item.potion_large":"Большое зелье","item.poison_gel":"Ядовитая слизь","item.slime_crown":"Корона слайма","desc.potion_small":"Восстанавливает 25 HP. На этикетке написано «клубника». Никто не проверял.","desc.potion_medium":"Восстанавливает 60 HP. Бутылка больше, смелости — чуть больше.","desc.potion_large":"Восстанавливает 150 HP. Потом в животе булькает. Как у слайма.","desc.poison_gel":"Фиолетовая слизь ядовитого слайма. Щиплет при касании. Зачем вы её трогали?","desc.slime_crown":"Корона Короля слаймов. Настоящее золото, и всё ещё слегка липкая.","creature.poison_slime":"Ядовитый слайм","creature.king_slime":"Король слаймов","creatureDesc.poison_slime":"Фиолетовый — не модный выбор, а предупреждение. Одно касание — и несколько ходов вас пощипывает.","creatureDesc.king_slime":"Правитель 3-го этажа. Корона — настоящее золото, тело — настоящая слизь, а размер — очень даже настоящий.","mine.title":"Шахта","mine.closed":"Шахта пока закрыта. Загляните чуть позже.","mine.merchant":"Торговец кирками","dungeon.ride":"Поехать","mine.keep":"Копать дальше","mine.holding":"Кирка в руках: {item}","mine.none":"Нет кирки","mine.chance":"Шанс руды {item}","mine.noPickaxe":"Чтобы копать, нужна кирка. Купите деревянную кирку у торговца кирками.","mine.pickaxes":"Кирки","mine.craftHint":"Делается на наковальне","mine.note":"Чем лучше кирка, тем чаще вместо камня попадается руда. Автоматически используется лучшая кирка со склада.","craft.open":"Ремесло","craft.make":"Сделать","craft.done":"Сделано: {item}","craft.notMine":"Наковальней можно пользоваться только на своём участке.","craft.notAnvil":"Здесь нет наковальни.","craft.note":"Материалы берутся со склада, а новая кирка кладётся туда же.","build.anvil":"Наковальня","item.copper":"Медь","item.diamond":"Алмаз","item.wood_pickaxe":"Деревянная кирка","item.stone_pickaxe":"Каменная кирка","item.iron_pickaxe":"Железная кирка","item.diamond_pickaxe":"Алмазная кирка","desc.copper":"Цвета монет. Становиться монетой не собирается.","desc.diamond":"Финальный босс блеска. Веками ждал в камне именно этого момента.","desc.wood_pickaxe":"Отвага долбить камень деревом. Работает лучше, чем ожидалось.","desc.stone_pickaxe":"Камень против камня. Камни друг друга не щадят.","desc.iron_pickaxe":"Взрослая кирка. Камни вздрагивают ещё до замаха.","desc.diamond_pickaxe":"Добывать алмазы алмазом. Роскошь или эффективность? Решать вам."}</script>
+</div>
+<dialog class="my-chick" id="my-chick" aria-labelledby="my-chick-title">
+<h2 id="my-chick-title">Мой цыплёнок</h2>
+<p class="my-chick-status" id="my-chick-status" role="status" aria-live="polite"
+  data-loading="Загружаем вашего цыплёнка." data-error="Что-то пошло не так. Попробуйте чуть позже." data-sent="Если пожертвование можно привязать к этому аккаунту, мы пришлём вам код на email. Он действует 10 минут."
+  data-bad-code="Код неверный или устарел. Проверьте код или запросите новый." data-saved="Настройки цыплёнка сохранены." data-ineligible="Настройка и публичный показ приостановлены: сейчас нет привязанного пожертвования, которое бы подходило."></p>
+<a class="btn" id="my-chick-login" href="/login" hidden>Войти</a>
+<button type="button" class="btn" id="my-chick-start" hidden>Подтвердить поддержку</button>
+<form id="my-chick-email" hidden>
+<fieldset><legend>Подтвердить поддержку</legend>
+<p>Мы используем ваш email только для проверки пожертвования и отправки кода. В деревне он никогда не показывается. <a href="/privacy">Политика конфиденциальности</a></p>
+<label>Email, указанный при пожертвовании<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+<button class="btn" type="submit">Отправить код</button>
+</fieldset>
+</form>
+<form id="my-chick-code" hidden>
+<fieldset><legend>Подтвердите email</legend>
+<label>Шестизначный код подтверждения<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+<button class="btn" type="submit">Привязать к аккаунту</button>
+<button class="btn" type="button" id="my-chick-retry">Ввести email заново</button>
+</fieldset>
+</form>
+<form id="my-chick-edit" hidden>
+<fieldset><legend>Настроить цыплёнка</legend>
+<img class="my-chick-preview pixel" id="my-chick-preview" alt="">
+<label>Внешний вид<select name="mascot">
+<option value="original">Обычный</option><option value="knight">Рыцарь</option>
+<option value="wizard">Волшебник</option><option value="pirate">Пират</option>
+<option value="viking">Викинг</option><option value="ninja">Ниндзя</option>
+<option value="king">Король</option><option value="astronaut">Космонавт</option>
+<option value="archer">Лучник</option><option value="healer">Целитель</option>
+<option value="gamer">Геймер</option><option value="painter">Художник</option>
+<option value="designer">Дизайнер</option><option value="hatch">Только вылупился</option>
+</select></label>
+<label>Культура на грядке<select name="crop">
+<option value="carrot">Морковь</option><option value="cabbage">Капуста</option>
+<option value="wheat">Пшеница</option><option value="tomato">Помидор</option>
+<option value="pumpkin">Тыква</option><option value="sunflower">Подсолнух</option>
+</select></label>
+<label class="my-chick-check"><input name="public" type="checkbox">Показывать моего цыплёнка и имя в Chickxel в деревне</label>
+<button class="btn" type="submit">Сохранить</button>
+</fieldset>
+</form>
+<button class="btn" type="button" id="my-chick-close">Закрыть</button>
+</dialog>
+<dialog class="village-codex" id="village-codex" aria-labelledby="codex-title"></dialog>
+<script src="../nav.js?v=20261202"></script>
+<script src="../village.js?v=20261201e" data-world="../assets/village/world.json?v=b38b3e239f" data-atlas="../assets/village/world.png?v=1063a43b91"></script>
+<script src="../village-chick.js?v=20261129b"></script>
+</body>
+</html>

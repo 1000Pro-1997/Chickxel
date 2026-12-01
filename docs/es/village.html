@@ -1,0 +1,194 @@
+<!doctype html>
+<!-- tools/build-docs.py가 docs/i18n/village.html(틀)·village.csv(언어별 문구)로 만든 파일입니다. 이 파일을 직접 고치지 말고 docs/i18n을 고친 뒤 다시 만드세요. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Aldea Chickxel — Chickxel</title>
+<meta name="description" content="Aldea Chickxel, un hogar tranquilo para los pollitos, creado para agradecer a todas las personas que apoyan Chickxel. Llegarán más novedades.">
+<link rel="canonical" href="https://chickxel.com/es/village">
+<link rel="alternate" hreflang="ko" href="https://chickxel.com/village">
+<link rel="alternate" hreflang="en" href="https://chickxel.com/en/village">
+<link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/village">
+<link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/village">
+<link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/village">
+<link rel="alternate" hreflang="es" href="https://chickxel.com/es/village">
+<link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/village">
+<link rel="alternate" hreflang="de" href="https://chickxel.com/de/village">
+<link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/village">
+<link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/village">
+<link rel="alternate" hreflang="id" href="https://chickxel.com/id/village">
+<link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/village">
+<link rel="alternate" hreflang="th" href="https://chickxel.com/th/village">
+<link rel="alternate" hreflang="x-default" href="https://chickxel.com/en/village">
+<script>
+// 처음 온 사람은 브라우저 언어로(이 쪽에 없는 언어면 영어). 고른 언어는 기억한다.
+(function () {
+  // 검색 엔진은 넘기지 않는다(로봇은 브라우저 언어가 대개 영어라 다른 언어 쪽이 늘 영어로 넘어가 색인되지 않음 — 언어별 쪽은 hreflang으로 알려 줌)
+  if (/bot|crawl|spider|slurp|yeti|daum|mediapartners/i.test(navigator.userAgent || '')) return;
+  var langs = ["ko", "en", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de", "pt", "ru", "id", "vi", "th"];
+  function find(code) {
+    code = String(code || '').toLowerCase();
+    var want = /^zh-(tw|hk|mo|hant)/.test(code) ? 'zh-hant' : /^zh/.test(code) ? 'zh-hans' : code.split('-')[0];
+    for (var i = 0; i < langs.length; i++) if (langs[i].toLowerCase() === want) return langs[i];
+    return null;
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('chickxel-lang'); } catch (e) {}
+  var want = saved && langs.indexOf(saved) >= 0 ? saved : null;
+  var browser = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+  for (var i = 0; !want && i < browser.length; i++) want = find(browser[i]);
+  want = want || 'en';
+  if (want !== 'es') location.replace('../' + (want === 'ko' ? '' : want + '/') + 'village.html' + location.search + location.hash);
+})();
+</script>
+<link rel="icon" href="../assets/icon-256.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../style.css?v=46a98a5683">
+<script src="/static/analytics.js" defer></script>
+</head>
+<body class="village-page">
+<header class="top">
+<div class="bar">
+<a class="brand" href="index.html"><span class="brand-mark"><img class="pixel" src="../assets/icon.png" alt=""></span><span class="brand-text">Chickxel</span></a>
+<nav class="nav" aria-label="Menú principal">
+<a href="index.html">Inicio</a>
+<a href="https://chickxel.com/gallery">Galería</a>
+<a href="https://chickxel.com/packages">Recursos</a>
+<a href="../en/guide.html">Guía</a>
+<a class="nav-village" href="village.html" aria-current="page">Aldea Chickxel</a>
+</nav>
+<div class="account-menu" id="account-menu">
+<button class="account-btn" type="button" aria-expanded="false" aria-controls="account-dropdown"><span class="account-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="label">Cuenta</span><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="menu" id="account-dropdown" hidden>
+<div class="menu-head" data-when="in" hidden><span class="account-icon"></span><div><strong></strong><span></span></div></div>
+<a class="menu-item" data-when="in" href="https://chickxel.com/me" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Mi cuenta</a>
+<a class="menu-item" data-when="admin" href="https://chickxel.com/admin" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Administración</a>
+<a class="menu-item" data-when="out" href="https://chickxel.com/login"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>Iniciar sesión</a>
+<div class="menu-sep"></div>
+<button class="menu-item lang-toggle" type="button" aria-expanded="false" aria-controls="lang-list"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>Idioma</span><span class="lang-current" lang="es">Español</span><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="lang-list" id="lang-list" hidden>
+<a class="menu-item" href="../village.html" data-lang="ko" hreflang="ko" lang="ko"><span>한국어</span></a>
+<a class="menu-item" href="../en/village.html" data-lang="en" hreflang="en" lang="en"><span>English</span></a>
+<a class="menu-item" href="../ja/village.html" data-lang="ja" hreflang="ja" lang="ja"><span>日本語</span></a>
+<a class="menu-item" href="../zh-Hans/village.html" data-lang="zh-Hans" hreflang="zh-Hans" lang="zh-Hans"><span>简体中文</span></a>
+<a class="menu-item" href="../zh-Hant/village.html" data-lang="zh-Hant" hreflang="zh-Hant" lang="zh-Hant"><span>繁體中文</span></a>
+<a class="menu-item" href="../es/village.html" data-lang="es" hreflang="es" lang="es"><span>Español</span></a>
+<a class="menu-item" href="../fr/village.html" data-lang="fr" hreflang="fr" lang="fr"><span>Français</span></a>
+<a class="menu-item" href="../de/village.html" data-lang="de" hreflang="de" lang="de"><span>Deutsch</span></a>
+<a class="menu-item" href="../pt/village.html" data-lang="pt" hreflang="pt" lang="pt"><span>Português</span></a>
+<a class="menu-item" href="../ru/village.html" data-lang="ru" hreflang="ru" lang="ru"><span>Русский</span></a>
+<a class="menu-item" href="../id/village.html" data-lang="id" hreflang="id" lang="id"><span>Bahasa Indonesia</span></a>
+<a class="menu-item" href="../vi/village.html" data-lang="vi" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a>
+<a class="menu-item" href="../th/village.html" data-lang="th" hreflang="th" lang="th"><span>ไทย</span></a>
+</div>
+<div class="menu-sep"></div>
+<a class="menu-item discord" href="https://discord.gg/Avw7aUVxqr" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Discord</a>
+<button class="menu-item" type="button" data-when="in" data-logout hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>Cerrar sesión</button>
+</div>
+</div>
+</div>
+</header>
+<div class="village-stage" id="stage">
+<canvas id="world" class="world" role="img" aria-label="Aldea Chickxel"></canvas>
+<div class="world-names" id="world-names" aria-hidden="true"></div>
+
+<section class="village-card">
+<h1>Aldea Chickxel</h1>
+<p>Gracias a todas las personas que apoyan Chickxel. Hemos creado un lugar tranquilo para que vivan los pollitos. La aldea seguirá creciendo con futuras actualizaciones.</p>
+<ul class="village-keys pc">
+<li><kbd>WASD</kbd> <kbd>Flechas</kbd> - Moverse</li>
+<li><kbd>Clic derecho</kbd> - Ir allí</li>
+<li><kbd>Clic</kbd> - Mirar</li>
+<li><kbd>Arrastrar</kbd> - Mover el mapa</li>
+<li><kbd>Rueda</kbd> - Zoom</li>
+</ul>
+<ul class="village-keys touch">
+<li><kbd>Arrastrar</kbd> - Moverse</li>
+<li><kbd>Tocar</kbd> - Mirar</li>
+<li><kbd>Pellizcar</kbd> - Zoom</li>
+</ul>
+<p id="village-art-error" role="status" hidden>No se pudieron cargar las imágenes de la aldea.</p>
+<a class="btn support" href="https://buymeacoffee.com/chickxel" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg>Invita a un café y múdate</a>
+<button class="btn village-own" type="button" id="play-open">Mi pollito</button>
+<button type="button" id="my-chick-open" hidden>Mi pollito</button>
+</section>
+<aside class="village-residents folded" id="residents" aria-label="Vecinos">
+<div class="residents-head">
+<strong>Vecinos</strong><span id="resident-count"></span>
+<button type="button" class="residents-toggle" id="residents-toggle" aria-expanded="false" aria-controls="residents-body" title="Plegar o desplegar los vecinos" aria-label="Plegar o desplegar los vecinos"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+</div>
+<div class="residents-body" id="residents-body" hidden>
+<label class="residents-search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="resident-search" placeholder="Buscar un nombre" aria-label="Buscar un nombre" autocomplete="off"></label>
+<ul id="resident-list"></ul>
+<p class="residents-empty" id="residents-empty" hidden>La aldea aún está vacía. Esperando al primer vecino.</p>
+<p class="residents-empty" id="residents-none" hidden>No hay ningún vecino con ese nombre.</p>
+<p class="residents-empty" id="residents-error" hidden>No se pudo cargar la lista de vecinos.</p>
+</div>
+</aside>
+
+<div class="village-zoom" role="group" aria-label="Zoom">
+<button type="button" id="zoom-in" title="Acercar" aria-label="Acercar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
+<button type="button" id="zoom-out" title="Alejar" aria-label="Alejar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+<button type="button" id="zoom-fit" title="Ver toda la aldea" aria-label="Ver toda la aldea"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></button>
+<button type="button" id="zoom-full" title="Pantalla completa" aria-label="Pantalla completa" aria-pressed="false"><svg class="icon full-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg><svg class="icon full-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg></button>
+</div>
+<div class="play-info" id="play-info" role="dialog" aria-live="polite" hidden></div>
+<aside class="play-panel" id="play-panel" aria-label="Mi pollito" data-title="Mi pollito" data-support="Verificar apoyo · personalizar pollito" hidden></aside>
+<div class="play-build-bar" id="play-build-bar" hidden></div>
+<div class="play-joystick" id="play-joystick" aria-hidden="true" hidden><span></span></div>
+<section class="dungeon" id="dungeon" aria-label="Cueva subterránea" hidden></section>
+<p class="play-toast" id="play-toast" role="status" aria-live="polite" hidden></p>
+<script type="application/json" id="play-text">{"crop.carrot":"Zanahoria","crop.cabbage":"Repollo","crop.wheat":"Trigo","crop.tomato":"Tomate","crop.pumpkin":"Calabaza","crop.sunflower":"Girasol","play.me":"Yo","play.fish":"Pescar","play.net":"Cazar la mariposa","play.plant":"Plantar","play.water":"Regar","play.harvest":"Cosechar","play.chop":"Talar","play.gather":"Recolectar","play.sit":"Sentarse","play.sleep":"Tumbarse","play.up":"Levantarse","play.hop":"Jugar","play.open":"Abrir almacén","play.got":"Al almacén: {item}","play.missed":"Se escapó…","play.storage":"Almacén","play.coins":"Monedas","play.sell":"Vender todo","play.soldToday":"Ya vendiste hoy. Podrás volver a vender mañana.","play.sold":"Ganaste monedas: {item}","play.shop":"Tienda","play.build":"Construir","play.remove":"Quitar","play.close":"Cerrar","play.task":"Tarea automática","task.none":"Descansar","task.fish":"Pescando","task.farm":"Cultivando","task.wood":"Talando árboles","task.gather":"Recolectando","play.slot":"Un hueco más en el almacén","play.buy":"Comprar","play.price":"Monedas: {item}","play.full":"Tu almacén está lleno. Vende para hacer sitio.","play.noCoins":"No tienes suficientes monedas.","play.noItems":"No tienes los materiales en el almacén.","play.guestBuild":"Los invitados no pueden construir. Inicia sesión para trazar caminos.","play.lotOnly":"Solo puedes construir esto en una parcela de quien apoya.","play.notYourLot":"Esta parcela es de otra persona.","play.noLot":"Elige tu parcela primero.","play.blocked":"No puedes construir ahí.","play.public":"Terreno público","play.lotOf":"Parcela de {item}","play.lotFree":"Parcela libre: quien apoye y esté verificado puede elegirla","play.pickLot":"Elegir esta parcela","play.myLot":"Mi parcela","play.regrow":"Vuelve a crecer en {item}","play.stump":"Tocón","play.sapling":"Brote: crece en {item}","play.ripe":"Listo para cosechar","play.growing":"Creciendo: faltan {item}","play.emptyPlot":"Parcela de cultivo vacía","play.wait":"Espera un momento.","play.offline":"No se pudo conectar con el servidor de la aldea.","play.waterSpot":"Agua","play.tree":"Árbol","play.bush":"Arbusto","play.bed":"Cama","play.chair":"Silla","play.chest":"Cofre","play.sign":"Cartel","play.cost":"Coste","play.emptySlot":"Vacío","play.fishSpot":"Lugar de pesca","play.residentsOnly":"Solo los vecinos de la aldea pueden hacer esto.","play.away":"Recolectado mientras no estabas:","play.blueprint":"Plano","play.buildLeft":"Listo en {item}","play.removeLeft":"Se quita en {item}","play.queued":"Esperando turno (empieza en {item})","play.cancel":"Cancelar","play.placed":"Plano colocado. Cada uno tarda una hora en construirse.","play.removing":"Marcado para quitar. Tarda una hora y no devuelve nada.","item.wood":"Madera","item.stone":"Piedra","item.berry":"Bayas","item.fish_carp":"Carpín","item.fish_goldfish":"Pez dorado","item.fish_sweetfish":"Ayu","item.butterfly_yellow":"Mariposa amarilla","item.butterfly_pink":"Mariposa rosa","item.butterfly_white":"Mariposa blanca","item.butterfly_blue":"Mariposa azul","item.butterfly_orange":"Mariposa naranja","build.dirt_path":"Camino de tierra","build.stone_path":"Camino de piedra","build.wood_floor":"Suelo de madera","build.gold_floor":"Suelo de oro","build.farm_plot":"Parcela de cultivo","build.rug":"Alfombra","build.wood_wall":"Muro de madera","build.stone_wall":"Muro de piedra","build.fence":"Valla","build.chest":"Cofre","build.table":"Mesa","build.chair":"Silla","build.bed":"Cama","item.compost":"Abono","item.cotton":"Algodón","item.leather":"Cuero","item.iron":"Hierro","item.silver":"Plata","item.gold":"Oro","item.sword":"Espada básica","item.mutton":"Carne de cordero","item.chicken_meat":"Carne de pollo","item.feather":"Pluma","item.gel":"Gel","item.meat_stew":"Guiso de carne","item.grilled_fish":"Pescado a la brasa","item.berry_jam":"Mermelada de bayas","item.veggie_soup":"Sopa de verduras","item.pumpkin_pie":"Pastel de calabaza","item.seed_cookie":"Galleta de semillas","item.junk_porridge":"Gachas raras","build.cook_pot":"Olla y fogata","creature.sheep":"Oveja","creature.chicken":"Gallina","creature.slime":"Slime","creatureDesc.sheep":"Pasea por la pradera en rebaño y pasta.","creatureDesc.chicken":"Trota por la pradera picoteando semillas.","creatureDesc.slime":"Los blanditos vecinos del piso 1. Tiemblan si les pegas, tiemblan si se enfadan. Sueltan el gel que enciende el fuego.","zone.meadow":"Pradera","tag.raw":"Materia prima","tag.tool":"Herramienta","tag.food":"Ingrediente","tag.meal":"Comida","tag.meat":"Carne","tag.fish":"Pescado","tag.veg":"Verdura","tag.grain":"Cereal","tag.fruit":"Fruta","buff.hunter":"Cazador","buff.angler":"Pescador","buff.swift":"Veloz","buff.gatherer":"Recolector","buff.lucky":"Suertudo","buff.farmer":"Granjero","buffDesc.hunter":"La caza da el doble.","buffDesc.angler":"Los peces dorados pican más a menudo y a veces pescas uno más.","buffDesc.swift":"Caminas 1,5 veces más rápido.","buffDesc.gatherer":"Talar y recolectar dan uno más.","buffDesc.lucky":"A veces consigues uno extra de lo que obtienes.","buffDesc.farmer":"Cosechar da uno más.","play.hunt":"Cazar","play.respawn":"Atrapado: vuelve en {item}","play.dead":"Ya atrapado. Volverá pronto.","play.fireLeft":"El fuego se apaga en {item}","play.fireOut":"El fuego está apagado.","play.light":"Encender el fuego (1 gel)","play.lit":"El fuego está encendido. Arde durante 10 minutos.","play.noGel":"No tienes gel. Lo sueltan los slimes de la cueva.","play.cook":"Cocinar","play.cookPick":"Elige cuatro ingredientes de tu almacén. Toca un hueco lleno para sacarlo.","play.noFood":"No tienes ingredientes en el almacén.","play.willMake":"Esto preparará: {item}","play.cooked":"Cocinado: {item}","play.needFire":"Enciende el fuego antes de cocinar.","play.noFire":"El fuego está apagado. Enciéndelo antes con gel.","play.notFood":"Solo los ingredientes comestibles pueden ir a la olla.","play.notCook":"Aquí no se puede cocinar.","play.eat":"Comer","play.ate":"Comiste: {item}","play.noBuff":"Comerlo no hace nada.","play.minutes":"{item} min","play.keepTools":"Al vender todo, tus herramientas (espada, picos) se quedan en el almacén.","play.owned":"En propiedad","play.shopNote":"La tienda solo vende materias primas. Las espadas y pociones vienen de los vendedores de la cueva, los picos de la mina, y los ingredientes de cocina los cultivas y atrapas tú.","play.removeNote":"Quitar algo terminado no devuelve nada. Cancelar un plano antes de construirlo devuelve los materiales.","codex.title":"Enciclopedia","codex.items":"Materiales y objetos","codex.meals":"Comidas","codex.creatures":"Monstruos y animales","codex.unknown":"???","codex.progress":"Descubiertos: {item}","codex.recipe":"Receta","codex.hint":"Pista: {item}","codex.need":"{item} o más","codex.without":"sin {item}","codex.junk":"Sale cuando los ingredientes no coinciden con ninguna receta.","codex.effect":"Al comerlo","codex.sell":"Se vende por {item} monedas","codex.notSold":"Las herramientas nunca se venden.","codex.zone":"Vive en","codex.drops":"Botín","codex.locked":"Aún no descubierto."}</script>
+<script type="application/json" id="item-text">{"item.berry_red":"Bayas rojas","item.berry_blue":"Bayas azules","play.bushOf":"Arbusto ({item})","play.lockSupporter":"Solo para quienes apoyan","play.lockLogin":"Inicia sesión primero","play.lockLot":"Elige una parcela primero","desc.wood":"Salió de un árbol, pero ya no es un árbol. Leña filosófica.","desc.stone":"Una piedra. Muy piedra. Su gran talento es quedarse quieta.","desc.compost":"No preguntes por el olor. A las parcelas de cultivo les encanta.","desc.cotton":"Parece una nube atrapada y puesta a secar. Pero solo es algodón.","desc.leather":"La oveja lo dejó como regalo de despedida. Ya es tarde para darle las gracias.","desc.iron":"Pesado, duro y capaz de oxidarse. Un metal de adultos.","desc.silver":"Brilla, pero no es oro. Lo sabe. Por favor, no se lo recuerdes.","desc.gold":"Para quienes son tan ricos que caminan sobre él.","desc.sword":"Dice básica. Costó 1500 monedas. Los slimes la odian más que a nada.","desc.berry_red":"Dulce, ácida y roja. Tus mejillas también se ponen un poco rojas.","desc.berry_blue":"¿Por qué es azul? Ni el arbusto lo sabe.","desc.fish_carp":"Los pastelitos de pez no llevan pez. Este carpín, en cambio, va lleno de carpín.","desc.fish_goldfish":"No es de oro de verdad. Pero se vende como si lo fuera.","desc.fish_sweetfish":"Ni dulce ni charlatán, pero qué nombre tan elegante.","desc.butterfly_yellow":"Iba de camino a entregar la primavera por adelantado.","desc.butterfly_pink":"Nivel de ternura: imposible de medir.","desc.butterfly_white":"Vista cerca de los repollos con sospechosa frecuencia.","desc.butterfly_blue":"Dicen que trae suerte. Eso dicen.","desc.butterfly_orange":"Se viste a juego con las zanahorias.","desc.carrot":"Los conejos harían cola por esto. Buena para la vista, seguramente.","desc.cabbage":"Tiene capas como una cebolla, pero no te hará llorar.","desc.wheat":"Pan antes de ser pan. Joven y lleno de sueños.","desc.tomato":"¿Fruta o verdura? Dejemos ese debate para otro día.","desc.pumpkin":"No llegó a ser carroza. Puede llegar a ser pastel.","desc.sunflower":"Solo tiene ojos para el sol. Sus pipas son el aperitivo de los pollitos.","desc.mutton":"Carne de cordero. Esperemos que las ovejas nunca lean esto.","desc.chicken_meat":"Pollo. El pollito prefiere no hacer comentarios.","desc.feather":"Ligera como el aire. Intenta escaparse del almacén los días de viento.","desc.gel":"Lo que queda de un slime. Arde con facilidad y se pega a todo.","desc.meat_stew":"A fuego lento y contundente. Despierta al cazador que llevas dentro.","desc.grilled_fish":"Dorado a la brasa. Entre los peces ya corre la voz.","desc.berry_jam":"Bayas reducidas a pura alegría. Te da saltitos al andar.","desc.veggie_soup":"Solo verduras. Casi se oye cómo te vuelves más sano.","desc.pumpkin_pie":"El sueño de una calabaza hecho realidad. La suerte te sigue a todas partes.","desc.seed_cookie":"Repleta de pipas de girasol. Tu mano para las plantas mejora aún más.","desc.junk_porridge":"Lo que pasa sin receta. Comestible. Probablemente.","dungeon.cave":"Cueva","dungeon.enter":"Entrar","dungeon.closed":"La cueva aún está tranquila. Vuelve un poco más tarde.","dungeon.exit":"Salir","dungeon.potionShop":"Vendedor de pociones","dungeon.weaponShop":"Vendedor de armas","dungeon.elevator":"Ascensor de la mina","dungeon.potions":"Pociones {item}","dungeon.heal":"Cura {item} PV","dungeon.potionNote":"Tu pollito se bebe una solo cuando sus PV bajan del 40 %, empezando por la más pequeña que cubra lo que falta.","dungeon.potionFull":"Tu bolsa de pociones está llena. Caben 10 en total.","dungeon.weaponNote":"Con una espada en el almacén, tu pollito lucha con ella. Ataque {item}","dungeon.bought":"Comprado: {item}","dungeon.pickFloor":"Elige a qué piso bajar. El combate ocurre solo.","dungeon.floor":"Piso {item}","dungeon.go":"Bajar","dungeon.locked":"Supera el piso de arriba para desbloquearlo","dungeon.cleared":"Superado","dungeon.floorLocked":"Ese piso aún está bloqueado. Supera primero el de arriba.","dungeon.rest":"Recuperando el aliento… podrás volver a bajar en {item}.","dungeon.noPotions":"No tienes pociones. Bajar sin ninguna es arriesgado.","dungeon.skip":"Saltar","dungeon.win":"¡Piso {item} superado!","dungeon.lose":"Fuera de combate…","dungeon.loseNote":"Perdiste todo el botín de los monstruos que derrotaste. Te despiertas en el centro de la aldea.","dungeon.unlocked":"El siguiente piso ya está abierto.","dungeon.allClear":"Superaste el piso más profundo. ¡Héroe de la cueva!","dungeon.gains":"Botín","dungeon.noGains":"Nada esta vez.","dungeon.lost":"Se quedó atrás por tener el almacén lleno: {item}","dungeon.usedPotions":"Pociones usadas: {item}","dungeon.back":"Volver al vestíbulo","dungeon.wake":"Despertar en la aldea","dungeon.hp":"PV","dungeon.atk":"Ataque","dungeon.poison":"Veneno","zone.cave":"Cueva, piso {item}","codex.stats":"Estadísticas","item.potion_small":"Poción pequeña","item.potion_medium":"Poción mediana","item.potion_large":"Poción grande","item.poison_gel":"Gel venenoso","item.slime_crown":"Corona de slime","desc.potion_small":"Recupera 25 PV. La etiqueta dice fresa. Nadie lo ha comprobado.","desc.potion_medium":"Recupera 60 PV. Botella más grande, valor un poquito más grande.","desc.potion_large":"Recupera 150 PV. Luego la barriga te hace chof chof. Como un slime.","desc.poison_gel":"Gel morado de un slime venenoso. Hormiguea al tocarlo. ¿Por qué lo tocaste?","desc.slime_crown":"La corona del Rey Slime. Oro de verdad, y todavía un poco pegajosa.","creature.poison_slime":"Slime venenoso","creature.king_slime":"Rey Slime","creatureDesc.poison_slime":"El morado no es una moda, es una advertencia. Un toque y te hormiguea durante unos turnos.","creatureDesc.king_slime":"Soberano del piso 3. La corona es de oro de verdad, el cuerpo es gel de verdad y el tamaño es muy de verdad.","mine.title":"Mina","mine.closed":"La mina aún está cerrada. Vuelve un poco más tarde.","mine.merchant":"Vendedor de picos","dungeon.ride":"Subir","mine.keep":"Seguir picando","mine.holding":"Pico en uso: {item}","mine.none":"Sin pico","mine.chance":"Probabilidad de mineral {item}","mine.noPickaxe":"Necesitas un pico para picar. Compra un pico de madera al vendedor de picos.","mine.pickaxes":"Picos","mine.craftHint":"Se fabrica en un yunque","mine.note":"Los mejores picos encuentran mineral en lugar de piedra más a menudo. Se usa automáticamente el mejor pico de tu almacén.","craft.open":"Fabricar","craft.make":"Fabricar","craft.done":"Fabricado: {item}","craft.notMine":"Solo puedes usar un yunque en tu propia parcela.","craft.notAnvil":"Aquí no hay ningún yunque.","craft.note":"Los materiales salen de tu almacén y el nuevo pico entra en él.","build.anvil":"Yunque","item.copper":"Cobre","item.diamond":"Diamante","item.wood_pickaxe":"Pico de madera","item.stone_pickaxe":"Pico de piedra","item.iron_pickaxe":"Pico de hierro","item.diamond_pickaxe":"Pico de diamante","desc.copper":"Del color de las monedas. No tiene planes de convertirse en una.","desc.diamond":"El jefe final del brillo. Esperó siglos dentro de una roca justo para este momento.","desc.wood_pickaxe":"El valor de picar roca con madera. Funciona mejor de lo esperado.","desc.stone_pickaxe":"Piedra contra piedra. Entre piedras no hay piedad.","desc.iron_pickaxe":"Un pico de adultos. Las rocas se estremecen antes de que golpees.","desc.diamond_pickaxe":"Picar diamantes con diamantes. ¿Lujo o eficiencia? Tú decides."}</script>
+</div>
+<dialog class="my-chick" id="my-chick" aria-labelledby="my-chick-title">
+<h2 id="my-chick-title">Mi pollito</h2>
+<p class="my-chick-status" id="my-chick-status" role="status" aria-live="polite"
+  data-loading="Cargando tu pollito." data-error="Algo salió mal. Inténtalo de nuevo en un momento." data-sent="Si se puede vincular una donación a esta cuenta, te enviaremos un código por correo. Caduca en 10 minutos."
+  data-bad-code="El código es incorrecto o ha caducado. Revisa el código o pide uno nuevo." data-saved="Se guardaron los ajustes de tu pollito." data-ineligible="La personalización y la visibilidad pública están en pausa porque ahora mismo no hay ninguna donación vinculada válida."></p>
+<a class="btn" id="my-chick-login" href="/login" hidden>Iniciar sesión</a>
+<button type="button" class="btn" id="my-chick-start" hidden>Verifica tu apoyo</button>
+<form id="my-chick-email" hidden>
+<fieldset><legend>Verifica tu apoyo</legend>
+<p>Solo usamos tu correo para comprobar tu donación y enviarte el código. Nunca aparece en la aldea. <a href="/privacy">Política de privacidad</a></p>
+<label>Correo usado en tu donación<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+<button class="btn" type="submit">Enviar código de verificación</button>
+</fieldset>
+</form>
+<form id="my-chick-code" hidden>
+<fieldset><legend>Confirma tu correo</legend>
+<label>Código de verificación de seis dígitos<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+<button class="btn" type="submit">Vincular a mi cuenta</button>
+<button class="btn" type="button" id="my-chick-retry">Volver a introducir el correo</button>
+</fieldset>
+</form>
+<form id="my-chick-edit" hidden>
+<fieldset><legend>Personalizar mi pollito</legend>
+<img class="my-chick-preview pixel" id="my-chick-preview" alt="">
+<label>Aspecto del pollito<select name="mascot">
+<option value="original">Original</option><option value="knight">Caballero</option>
+<option value="wizard">Mago</option><option value="pirate">Pirata</option>
+<option value="viking">Vikingo</option><option value="ninja">Ninja</option>
+<option value="king">Rey</option><option value="astronaut">Astronauta</option>
+<option value="archer">Arquero</option><option value="healer">Sanador</option>
+<option value="gamer">Gamer</option><option value="painter">Pintor</option>
+<option value="designer">Diseñador</option><option value="hatch">Recién nacido</option>
+</select></label>
+<label>Cultivo de la granja<select name="crop">
+<option value="carrot">Zanahoria</option><option value="cabbage">Repollo</option>
+<option value="wheat">Trigo</option><option value="tomato">Tomate</option>
+<option value="pumpkin">Calabaza</option><option value="sunflower">Girasol</option>
+</select></label>
+<label class="my-chick-check"><input name="public" type="checkbox">Mostrar mi pollito y mi nombre de Chickxel en la aldea</label>
+<button class="btn" type="submit">Guardar</button>
+</fieldset>
+</form>
+<button class="btn" type="button" id="my-chick-close">Cerrar</button>
+</dialog>
+<dialog class="village-codex" id="village-codex" aria-labelledby="codex-title"></dialog>
+<script src="../nav.js?v=20261202"></script>
+<script src="../village.js?v=20261201e" data-world="../assets/village/world.json?v=b38b3e239f" data-atlas="../assets/village/world.png?v=1063a43b91"></script>
+<script src="../village-chick.js?v=20261129b"></script>
+</body>
+</html>

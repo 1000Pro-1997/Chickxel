@@ -1,0 +1,194 @@
+<!doctype html>
+<!-- tools/build-docs.py가 docs/i18n/village.html(틀)·village.csv(언어별 문구)로 만든 파일입니다. 이 파일을 직접 고치지 말고 docs/i18n을 고친 뒤 다시 만드세요. -->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Desa Chickxel — Chickxel</title>
+<meta name="description" content="Desa Chickxel, rumah damai bagi para anak ayam yang dibuat sebagai ucapan terima kasih untuk semua pendukung Chickxel. Pembaruan lainnya segera hadir.">
+<link rel="canonical" href="https://chickxel.com/id/village">
+<link rel="alternate" hreflang="ko" href="https://chickxel.com/village">
+<link rel="alternate" hreflang="en" href="https://chickxel.com/en/village">
+<link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/village">
+<link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/village">
+<link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/village">
+<link rel="alternate" hreflang="es" href="https://chickxel.com/es/village">
+<link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/village">
+<link rel="alternate" hreflang="de" href="https://chickxel.com/de/village">
+<link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/village">
+<link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/village">
+<link rel="alternate" hreflang="id" href="https://chickxel.com/id/village">
+<link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/village">
+<link rel="alternate" hreflang="th" href="https://chickxel.com/th/village">
+<link rel="alternate" hreflang="x-default" href="https://chickxel.com/en/village">
+<script>
+// 처음 온 사람은 브라우저 언어로(이 쪽에 없는 언어면 영어). 고른 언어는 기억한다.
+(function () {
+  // 검색 엔진은 넘기지 않는다(로봇은 브라우저 언어가 대개 영어라 다른 언어 쪽이 늘 영어로 넘어가 색인되지 않음 — 언어별 쪽은 hreflang으로 알려 줌)
+  if (/bot|crawl|spider|slurp|yeti|daum|mediapartners/i.test(navigator.userAgent || '')) return;
+  var langs = ["ko", "en", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de", "pt", "ru", "id", "vi", "th"];
+  function find(code) {
+    code = String(code || '').toLowerCase();
+    var want = /^zh-(tw|hk|mo|hant)/.test(code) ? 'zh-hant' : /^zh/.test(code) ? 'zh-hans' : code.split('-')[0];
+    for (var i = 0; i < langs.length; i++) if (langs[i].toLowerCase() === want) return langs[i];
+    return null;
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('chickxel-lang'); } catch (e) {}
+  var want = saved && langs.indexOf(saved) >= 0 ? saved : null;
+  var browser = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+  for (var i = 0; !want && i < browser.length; i++) want = find(browser[i]);
+  want = want || 'en';
+  if (want !== 'id') location.replace('../' + (want === 'ko' ? '' : want + '/') + 'village.html' + location.search + location.hash);
+})();
+</script>
+<link rel="icon" href="../assets/icon-256.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../style.css?v=46a98a5683">
+<script src="/static/analytics.js" defer></script>
+</head>
+<body class="village-page">
+<header class="top">
+<div class="bar">
+<a class="brand" href="index.html"><span class="brand-mark"><img class="pixel" src="../assets/icon.png" alt=""></span><span class="brand-text">Chickxel</span></a>
+<nav class="nav" aria-label="Menu utama">
+<a href="index.html">Beranda</a>
+<a href="https://chickxel.com/gallery">Galeri</a>
+<a href="https://chickxel.com/packages">Aset</a>
+<a href="../en/guide.html">Panduan</a>
+<a class="nav-village" href="village.html" aria-current="page">Desa Chickxel</a>
+</nav>
+<div class="account-menu" id="account-menu">
+<button class="account-btn" type="button" aria-expanded="false" aria-controls="account-dropdown"><span class="account-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="label">Akun</span><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="menu" id="account-dropdown" hidden>
+<div class="menu-head" data-when="in" hidden><span class="account-icon"></span><div><strong></strong><span></span></div></div>
+<a class="menu-item" data-when="in" href="https://chickxel.com/me" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Akun saya</a>
+<a class="menu-item" data-when="admin" href="https://chickxel.com/admin" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Admin</a>
+<a class="menu-item" data-when="out" href="https://chickxel.com/login"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>Masuk</a>
+<div class="menu-sep"></div>
+<button class="menu-item lang-toggle" type="button" aria-expanded="false" aria-controls="lang-list"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>Bahasa</span><span class="lang-current" lang="id">Bahasa Indonesia</span><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="lang-list" id="lang-list" hidden>
+<a class="menu-item" href="../village.html" data-lang="ko" hreflang="ko" lang="ko"><span>한국어</span></a>
+<a class="menu-item" href="../en/village.html" data-lang="en" hreflang="en" lang="en"><span>English</span></a>
+<a class="menu-item" href="../ja/village.html" data-lang="ja" hreflang="ja" lang="ja"><span>日本語</span></a>
+<a class="menu-item" href="../zh-Hans/village.html" data-lang="zh-Hans" hreflang="zh-Hans" lang="zh-Hans"><span>简体中文</span></a>
+<a class="menu-item" href="../zh-Hant/village.html" data-lang="zh-Hant" hreflang="zh-Hant" lang="zh-Hant"><span>繁體中文</span></a>
+<a class="menu-item" href="../es/village.html" data-lang="es" hreflang="es" lang="es"><span>Español</span></a>
+<a class="menu-item" href="../fr/village.html" data-lang="fr" hreflang="fr" lang="fr"><span>Français</span></a>
+<a class="menu-item" href="../de/village.html" data-lang="de" hreflang="de" lang="de"><span>Deutsch</span></a>
+<a class="menu-item" href="../pt/village.html" data-lang="pt" hreflang="pt" lang="pt"><span>Português</span></a>
+<a class="menu-item" href="../ru/village.html" data-lang="ru" hreflang="ru" lang="ru"><span>Русский</span></a>
+<a class="menu-item" href="../id/village.html" data-lang="id" hreflang="id" lang="id"><span>Bahasa Indonesia</span></a>
+<a class="menu-item" href="../vi/village.html" data-lang="vi" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a>
+<a class="menu-item" href="../th/village.html" data-lang="th" hreflang="th" lang="th"><span>ไทย</span></a>
+</div>
+<div class="menu-sep"></div>
+<a class="menu-item discord" href="https://discord.gg/Avw7aUVxqr" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Discord</a>
+<button class="menu-item" type="button" data-when="in" data-logout hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>Keluar</button>
+</div>
+</div>
+</div>
+</header>
+<div class="village-stage" id="stage">
+<canvas id="world" class="world" role="img" aria-label="Desa Chickxel"></canvas>
+<div class="world-names" id="world-names" aria-hidden="true"></div>
+
+<section class="village-card">
+<h1>Desa Chickxel</h1>
+<p>Terima kasih untuk semua yang mendukung Chickxel. Kami membuat tempat yang damai untuk ditinggali para anak ayam. Desa ini akan terus berkembang lewat pembaruan berikutnya.</p>
+<ul class="village-keys pc">
+<li><kbd>WASD</kbd> <kbd>Panah</kbd> - Gerak</li>
+<li><kbd>Klik kanan</kbd> - Jalan ke sana</li>
+<li><kbd>Klik</kbd> - Lihat</li>
+<li><kbd>Seret</kbd> - Geser peta</li>
+<li><kbd>Roda</kbd> - Zoom</li>
+</ul>
+<ul class="village-keys touch">
+<li><kbd>Seret</kbd> - Gerak</li>
+<li><kbd>Ketuk</kbd> - Lihat</li>
+<li><kbd>Cubit</kbd> - Zoom</li>
+</ul>
+<p id="village-art-error" role="status" hidden>Gambar desa tidak dapat dimuat.</p>
+<a class="btn support" href="https://buymeacoffee.com/chickxel" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg>Traktir kopi dan pindah ke sini</a>
+<button class="btn village-own" type="button" id="play-open">Anak ayamku</button>
+<button type="button" id="my-chick-open" hidden>Anak ayamku</button>
+</section>
+<aside class="village-residents folded" id="residents" aria-label="Penduduk">
+<div class="residents-head">
+<strong>Penduduk</strong><span id="resident-count"></span>
+<button type="button" class="residents-toggle" id="residents-toggle" aria-expanded="false" aria-controls="residents-body" title="Lipat atau buka daftar penduduk" aria-label="Lipat atau buka daftar penduduk"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+</div>
+<div class="residents-body" id="residents-body" hidden>
+<label class="residents-search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="resident-search" placeholder="Cari nama" aria-label="Cari nama" autocomplete="off"></label>
+<ul id="resident-list"></ul>
+<p class="residents-empty" id="residents-empty" hidden>Desa masih kosong. Menunggu penduduk pertama.</p>
+<p class="residents-empty" id="residents-none" hidden>Tidak ada penduduk dengan nama itu.</p>
+<p class="residents-empty" id="residents-error" hidden>Daftar penduduk tidak dapat dimuat.</p>
+</div>
+</aside>
+
+<div class="village-zoom" role="group" aria-label="Zoom">
+<button type="button" id="zoom-in" title="Perbesar" aria-label="Perbesar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
+<button type="button" id="zoom-out" title="Perkecil" aria-label="Perkecil"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+<button type="button" id="zoom-fit" title="Tampilkan seluruh desa" aria-label="Tampilkan seluruh desa"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></button>
+<button type="button" id="zoom-full" title="Layar penuh" aria-label="Layar penuh" aria-pressed="false"><svg class="icon full-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg><svg class="icon full-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg></button>
+</div>
+<div class="play-info" id="play-info" role="dialog" aria-live="polite" hidden></div>
+<aside class="play-panel" id="play-panel" aria-label="Anak ayamku" data-title="Anak ayamku" data-support="Verifikasi dukungan · hias anak ayam" hidden></aside>
+<div class="play-build-bar" id="play-build-bar" hidden></div>
+<div class="play-joystick" id="play-joystick" aria-hidden="true" hidden><span></span></div>
+<section class="dungeon" id="dungeon" aria-label="Gua bawah tanah" hidden></section>
+<p class="play-toast" id="play-toast" role="status" aria-live="polite" hidden></p>
+<script type="application/json" id="play-text">{"crop.carrot":"Wortel","crop.cabbage":"Kubis","crop.wheat":"Gandum","crop.tomato":"Tomat","crop.pumpkin":"Labu","crop.sunflower":"Bunga matahari","play.me":"Saya","play.fish":"Memancing","play.net":"Tangkap kupu-kupu","play.plant":"Tanam","play.water":"Siram","play.harvest":"Panen","play.chop":"Tebang","play.gather":"Kumpulkan","play.sit":"Duduk","play.sleep":"Berbaring","play.up":"Bangun","play.hop":"Main","play.open":"Buka gudang","play.got":"Masuk gudang: {item}","play.missed":"Lolos deh…","play.storage":"Gudang","play.coins":"Koin","play.sell":"Jual semua","play.soldToday":"Anda sudah menjual hari ini. Anda bisa menjual lagi besok.","play.sold":"Anda mendapat {item} koin","play.shop":"Toko","play.build":"Bangun","play.remove":"Hapus","play.close":"Tutup","play.task":"Tugas otomatis","task.none":"Santai","task.fish":"Memancing","task.farm":"Bertani","task.wood":"Menebang pohon","task.gather":"Mengumpulkan","play.slot":"Satu slot gudang lagi","play.buy":"Beli","play.price":"{item} koin","play.full":"Gudang Anda penuh. Jual barang untuk memberi ruang.","play.noCoins":"Koin tidak cukup.","play.noItems":"Bahannya tidak ada di gudang Anda.","play.guestBuild":"Tamu tidak bisa membangun. Masuk untuk membuat jalan.","play.lotOnly":"Ini hanya bisa dibangun di lahan pendukung.","play.notYourLot":"Ini lahan orang lain.","play.noLot":"Pilih lahan Anda dulu.","play.blocked":"Anda tidak bisa membangun di sana.","play.public":"Tanah umum","play.lotOf":"Lahan milik {item}","play.lotFree":"Lahan kosong — pendukung terverifikasi bisa memilihnya","play.pickLot":"Pilih lahan ini","play.myLot":"Lahanku","play.regrow":"Tumbuh lagi dalam {item}","play.stump":"Tunggul","play.sapling":"Bibit pohon — tumbuh dalam {item}","play.ripe":"Siap panen","play.growing":"Sedang tumbuh — sisa {item}","play.emptyPlot":"Petak kosong","play.wait":"Tunggu sebentar.","play.offline":"Tidak dapat terhubung ke server desa.","play.waterSpot":"Air","play.tree":"Pohon","play.bush":"Semak","play.bed":"Kasur","play.chair":"Kursi","play.chest":"Peti","play.sign":"Papan nama","play.cost":"Biaya","play.emptySlot":"Kosong","play.fishSpot":"Tempat memancing","play.residentsOnly":"Hanya penduduk desa yang bisa melakukan ini.","play.away":"Terkumpul selama Anda pergi:","play.blueprint":"Cetak biru","play.buildLeft":"Selesai dalam {item}","play.removeLeft":"Dihapus dalam {item}","play.queued":"Menunggu giliran (mulai dalam {item})","play.cancel":"Batal","play.placed":"Cetak biru dipasang. Masing-masing butuh satu jam untuk dibangun.","play.removing":"Ditandai untuk dihapus. Butuh satu jam dan tidak mengembalikan apa pun.","item.wood":"Kayu","item.stone":"Batu","item.berry":"Beri","item.fish_carp":"Ikan mas koki liar","item.fish_goldfish":"Ikan mas","item.fish_sweetfish":"Ikan ayu","item.butterfly_yellow":"Kupu-kupu kuning","item.butterfly_pink":"Kupu-kupu merah muda","item.butterfly_white":"Kupu-kupu putih","item.butterfly_blue":"Kupu-kupu biru","item.butterfly_orange":"Kupu-kupu oranye","build.dirt_path":"Jalan tanah","build.stone_path":"Jalan batu","build.wood_floor":"Lantai kayu","build.gold_floor":"Lantai emas","build.farm_plot":"Petak ladang","build.rug":"Karpet","build.wood_wall":"Dinding kayu","build.stone_wall":"Dinding batu","build.fence":"Pagar","build.chest":"Peti","build.table":"Meja","build.chair":"Kursi","build.bed":"Kasur","item.compost":"Kompos","item.cotton":"Kapas","item.leather":"Kulit","item.iron":"Besi","item.silver":"Perak","item.gold":"Emas","item.sword":"Pedang dasar","item.mutton":"Daging domba","item.chicken_meat":"Daging ayam","item.feather":"Bulu","item.gel":"Gel","item.meat_stew":"Semur daging","item.grilled_fish":"Ikan bakar","item.berry_jam":"Selai beri","item.veggie_soup":"Sup sayur","item.pumpkin_pie":"Pai labu","item.seed_cookie":"Kue biji","item.junk_porridge":"Bubur asal-asalan","build.cook_pot":"Panci dan api unggun","creature.sheep":"Domba","creature.chicken":"Ayam","creature.slime":"Slime","creatureDesc.sheep":"Berkeliaran di padang rumput berkelompok sambil merumput.","creatureDesc.chicken":"Berlari-lari kecil di padang rumput sambil mematuk biji.","creatureDesc.slime":"Warga kenyal lantai 1. Bergoyang kalau dipukul, bergoyang kalau marah. Meneteskan gel untuk menyalakan api.","zone.meadow":"Padang rumput","tag.raw":"Bahan mentah","tag.tool":"Alat","tag.food":"Bahan masakan","tag.meal":"Masakan","tag.meat":"Daging","tag.fish":"Ikan","tag.veg":"Sayur","tag.grain":"Biji-bijian","tag.fruit":"Buah","buff.hunter":"Pemburu","buff.angler":"Pemancing","buff.swift":"Gesit","buff.gatherer":"Pengumpul","buff.lucky":"Beruntung","buff.farmer":"Petani","buffDesc.hunter":"Hasil berburu jadi dua kali lipat.","buffDesc.angler":"Ikan mas lebih sering menggigit, dan kadang dapat satu ekor lagi.","buffDesc.swift":"Berjalan 1,5 kali lebih cepat.","buffDesc.gatherer":"Menebang dan mengumpulkan memberi satu tambahan.","buffDesc.lucky":"Kadang Anda mendapat satu tambahan dari apa pun yang diperoleh.","buffDesc.farmer":"Panen memberi satu tambahan.","play.hunt":"Berburu","play.respawn":"Tertangkap — kembali dalam {item}","play.dead":"Sudah tertangkap. Sebentar lagi akan kembali.","play.fireLeft":"Api padam dalam {item}","play.fireOut":"Apinya sudah padam.","play.light":"Nyalakan api (1 gel)","play.lit":"Api menyala. Akan menyala selama 10 menit.","play.noGel":"Anda tidak punya gel. Slime di gua menjatuhkannya.","play.cook":"Masak","play.cookPick":"Pilih empat bahan masakan dari gudang. Ketuk slot yang terisi untuk mengeluarkannya.","play.noFood":"Tidak ada bahan masakan di gudang.","play.willMake":"Akan jadi: {item}","play.cooked":"Dimasak: {item}","play.needFire":"Nyalakan api sebelum memasak.","play.noFire":"Apinya padam. Nyalakan dulu dengan gel.","play.notFood":"Hanya bahan yang bisa dimakan yang boleh masuk panci.","play.notCook":"Tidak bisa memasak di sini.","play.eat":"Makan","play.ate":"Anda makan: {item}","play.noBuff":"Memakannya tidak berefek apa-apa.","play.minutes":"{item} mnt","play.keepTools":"Jual semua tetap menyimpan alat Anda (pedang, beliung) di gudang.","play.owned":"Dimiliki","play.shopNote":"Toko hanya menjual bahan mentah. Pedang dan ramuan dari pedagang di gua, beliung dari tambang, dan bahan masakan Anda tanam dan tangkap sendiri.","play.removeNote":"Menghapus bangunan yang sudah jadi tidak mengembalikan apa pun. Membatalkan cetak biru sebelum dibangun akan mengembalikan bahannya.","codex.title":"Ensiklopedia","codex.items":"Bahan dan barang","codex.meals":"Masakan","codex.creatures":"Monster dan hewan","codex.unknown":"???","codex.progress":"Ditemukan: {item}","codex.recipe":"Resep","codex.hint":"Petunjuk: {item}","codex.need":"{item} atau lebih","codex.without":"tanpa {item}","codex.junk":"Terbuat saat bahan tidak cocok dengan resep mana pun.","codex.effect":"Saat dimakan","codex.sell":"Harga jual {item} koin","codex.notSold":"Alat tidak pernah dijual.","codex.zone":"Habitat","codex.drops":"Jatuhan","codex.locked":"Belum ditemukan."}</script>
+<script type="application/json" id="item-text">{"item.berry_red":"Beri merah","item.berry_blue":"Beri biru","play.bushOf":"Semak ({item})","play.lockSupporter":"Khusus pendukung","play.lockLogin":"Masuk dulu","play.lockLot":"Pilih lahan dulu","desc.wood":"Asalnya dari pohon, tapi sekarang sudah bukan pohon. Kayu bakar yang filosofis.","desc.stone":"Batu. Benar-benar batu. Kerjanya kebanyakan diam saja.","desc.compost":"Jangan tanya soal baunya. Petak ladang suka sekali dengan ini.","desc.cotton":"Seperti awan yang ditangkap lalu dijemur. Tapi ya, ini cuma kapas.","desc.leather":"Kenang-kenangan perpisahan dari si domba. Sudah terlambat untuk berterima kasih.","desc.iron":"Berat, kuat, dan bisa berkarat. Logam versi dewasa.","desc.silver":"Berkilau, tapi bukan emas. Ia tahu kok. Tolong jangan diungkit.","desc.gold":"Untuk mereka yang cukup kaya untuk menginjaknya.","desc.sword":"Katanya dasar. Harganya 1500 koin. Paling dibenci para slime.","desc.berry_red":"Manis, asam, dan merah. Pipi Anda juga ikut sedikit memerah.","desc.berry_blue":"Kenapa warnanya biru? Semaknya sendiri juga tidak tahu.","desc.fish_carp":"Kue ikan tidak ada ikannya. Tapi ikan yang satu ini, isinya ikan semua.","desc.fish_goldfish":"Sebenarnya bukan emas. Tapi harga jualnya seperti emas.","desc.fish_sweetfish":"Tidak manis dan tidak cerewet, tapi namanya keren juga.","desc.butterfly_yellow":"Tadinya sedang dalam perjalanan mengantar musim semi lebih awal.","desc.butterfly_pink":"Tingkat kelucuan: tak terukur.","desc.butterfly_white":"Sering terlihat di dekat kubis. Terlalu sering, mencurigakan.","desc.butterfly_blue":"Katanya membawa keberuntungan. Katanya.","desc.butterfly_orange":"Bajunya sengaja disamakan dengan wortel.","desc.carrot":"Kelinci rela antre demi ini. Bagus untuk mata, mungkin.","desc.cabbage":"Berlapis-lapis seperti bawang, tapi tidak bikin menangis.","desc.wheat":"Roti sebelum jadi roti. Masih muda dan penuh mimpi.","desc.tomato":"Buah atau sayur? Debatnya kita simpan untuk nanti.","desc.pumpkin":"Gagal jadi kereta kencana. Tapi bisa jadi pai.","desc.sunflower":"Matanya hanya untuk matahari. Bijinya camilan anak ayam.","desc.mutton":"Daging domba. Semoga para domba tidak pernah membaca ini.","desc.chicken_meat":"Daging ayam. Si anak ayam menolak berkomentar.","desc.feather":"Ringan seperti udara. Saat berangin, ia mencoba kabur dari gudang.","desc.gel":"Sisa-sisa slime. Mudah terbakar, dan lengket ke mana-mana.","desc.meat_stew":"Dimasak pelan-pelan dan mengenyangkan. Membangkitkan jiwa pemburu dalam diri Anda.","desc.grilled_fish":"Dibakar sampai keemasan. Kabarnya sudah menyebar di kalangan ikan.","desc.berry_jam":"Beri yang direbus jadi kebahagiaan murni. Langkah Anda jadi lebih ringan.","desc.veggie_soup":"Isinya sayur saja. Terdengar suara tubuh Anda makin sehat.","desc.pumpkin_pie":"Mimpi si labu jadi kenyataan. Keberuntungan mengikuti Anda.","desc.seed_cookie":"Penuh biji bunga matahari. Tangan dingin Anda makin dingin.","desc.junk_porridge":"Inilah jadinya kalau masak tanpa resep. Bisa dimakan. Mungkin.","dungeon.cave":"Gua","dungeon.enter":"Masuk","dungeon.closed":"Gua masih sepi. Kembalilah sebentar lagi.","dungeon.exit":"Keluar","dungeon.potionShop":"Pedagang ramuan","dungeon.weaponShop":"Pedagang senjata","dungeon.elevator":"Lift tambang","dungeon.potions":"Ramuan {item}","dungeon.heal":"Memulihkan {item} HP","dungeon.potionNote":"Anak ayam Anda meminumnya sendiri saat HP di bawah 40%, dimulai dari yang terkecil yang cukup untuk menutup kekurangannya.","dungeon.potionFull":"Tas ramuan Anda penuh. Muat 10 secara total.","dungeon.weaponNote":"Jika ada pedang di gudang, anak ayam Anda bertarung dengannya. Serangan {item}","dungeon.bought":"Dibeli: {item}","dungeon.pickFloor":"Pilih lantai tujuan. Pertarungan berjalan otomatis.","dungeon.floor":"Lantai {item}","dungeon.go":"Turun","dungeon.locked":"Selesaikan lantai di atasnya untuk membuka","dungeon.cleared":"Selesai","dungeon.floorLocked":"Lantai itu masih terkunci. Selesaikan lantai di atasnya dulu.","dungeon.rest":"Sedang mengatur napas… Anda bisa turun lagi dalam {item}.","dungeon.noPotions":"Anda tidak punya ramuan. Turun tanpa ramuan itu berisiko.","dungeon.skip":"Lewati","dungeon.win":"Lantai {item} selesai!","dungeon.lose":"Pingsan…","dungeon.loseNote":"Semua jarahan dari monster yang dikalahkan hilang. Anda terbangun di tengah desa.","dungeon.unlocked":"Lantai berikutnya sekarang terbuka.","dungeon.allClear":"Anda menyelesaikan lantai terdalam. Pahlawan gua!","dungeon.gains":"Jarahan","dungeon.noGains":"Kali ini tidak dapat apa-apa.","dungeon.lost":"Tertinggal karena gudang penuh: {item}","dungeon.usedPotions":"Ramuan terpakai: {item}","dungeon.back":"Kembali ke lobi","dungeon.wake":"Bangun di desa","dungeon.hp":"HP","dungeon.atk":"Serangan","dungeon.poison":"Racun","zone.cave":"Gua lantai {item}","codex.stats":"Statistik","item.potion_small":"Ramuan kecil","item.potion_medium":"Ramuan sedang","item.potion_large":"Ramuan besar","item.poison_gel":"Gel beracun","item.slime_crown":"Mahkota slime","desc.potion_small":"Memulihkan 25 HP. Labelnya bilang rasa stroberi. Belum ada yang mengecek.","desc.potion_medium":"Memulihkan 60 HP. Botol lebih besar, keberanian sedikit lebih besar.","desc.potion_large":"Memulihkan 150 HP. Perut Anda jadi bergoyang-goyang sesudahnya. Seperti slime.","desc.poison_gel":"Gel ungu dari slime beracun. Kesemutan kalau disentuh. Kenapa Anda menyentuhnya?","desc.slime_crown":"Mahkota Raja Slime. Emas asli, dan masih agak lengket.","creature.poison_slime":"Slime beracun","creature.king_slime":"Raja Slime","creatureDesc.poison_slime":"Ungu bukan soal gaya, itu peringatan. Sekali sentuh, Anda kesemutan beberapa giliran.","creatureDesc.king_slime":"Penguasa lantai 3. Mahkotanya emas asli, badannya gel asli, dan ukurannya benar-benar nyata.","mine.title":"Tambang","mine.closed":"Tambang masih tutup. Kembalilah sebentar lagi.","mine.merchant":"Pedagang beliung","dungeon.ride":"Naik","mine.keep":"Terus menambang","mine.holding":"Beliung dipakai: {item}","mine.none":"Tanpa beliung","mine.chance":"Peluang bijih {item}","mine.noPickaxe":"Anda perlu beliung untuk menambang. Beli beliung kayu dari pedagang beliung.","mine.pickaxes":"Beliung","mine.craftHint":"Dibuat di landasan tempa","mine.note":"Beliung yang lebih baik lebih sering menemukan bijih daripada batu. Beliung terbaik di gudang Anda dipakai otomatis.","craft.open":"Tempa","craft.make":"Buat","craft.done":"Dibuat: {item}","craft.notMine":"Anda hanya bisa memakai landasan tempa di lahan sendiri.","craft.notAnvil":"Tidak ada landasan tempa di sini.","craft.note":"Bahan diambil dari gudang Anda, dan beliung baru dimasukkan ke sana.","build.anvil":"Landasan tempa","item.copper":"Tembaga","item.diamond":"Berlian","item.wood_pickaxe":"Beliung kayu","item.stone_pickaxe":"Beliung batu","item.iron_pickaxe":"Beliung besi","item.diamond_pickaxe":"Beliung berlian","desc.copper":"Warnanya seperti koin. Tapi tidak berniat jadi koin.","desc.diamond":"Bos terakhir dari segala kilau. Menunggu berabad-abad di dalam batu demi momen ini.","desc.wood_pickaxe":"Keberanian menambang batu dengan kayu. Ternyata lumayan juga.","desc.stone_pickaxe":"Batu lawan batu. Sesama batu tidak saling kasihan.","desc.iron_pickaxe":"Beliung versi dewasa. Batu-batu sudah gemetar sebelum diayunkan.","desc.diamond_pickaxe":"Menambang berlian dengan berlian. Mewah atau efisien? Anda yang putuskan."}</script>
+</div>
+<dialog class="my-chick" id="my-chick" aria-labelledby="my-chick-title">
+<h2 id="my-chick-title">Anak ayamku</h2>
+<p class="my-chick-status" id="my-chick-status" role="status" aria-live="polite"
+  data-loading="Memuat anak ayam Anda." data-error="Terjadi kesalahan. Coba lagi sebentar lagi." data-sent="Jika ada donasi yang bisa ditautkan ke akun ini, kami akan mengirimkan kode lewat email. Kode berlaku 10 menit."
+  data-bad-code="Kode salah atau kedaluwarsa. Periksa kodenya atau minta kode baru." data-saved="Pengaturan anak ayam Anda telah disimpan." data-ineligible="Kustomisasi dan tampilan publik dijeda karena saat ini tidak ada donasi tertaut yang memenuhi syarat."></p>
+<a class="btn" id="my-chick-login" href="/login" hidden>Masuk</a>
+<button type="button" class="btn" id="my-chick-start" hidden>Verifikasi dukungan Anda</button>
+<form id="my-chick-email" hidden>
+<fieldset><legend>Verifikasi dukungan Anda</legend>
+<p>Email Anda hanya dipakai untuk memeriksa donasi dan mengirim kode. Email tidak pernah tampil di desa. <a href="/privacy">Kebijakan privasi</a></p>
+<label>Email yang dipakai untuk donasi<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+<button class="btn" type="submit">Kirim kode verifikasi</button>
+</fieldset>
+</form>
+<form id="my-chick-code" hidden>
+<fieldset><legend>Konfirmasi email Anda</legend>
+<label>Kode verifikasi enam digit<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+<button class="btn" type="submit">Tautkan ke akun saya</button>
+<button class="btn" type="button" id="my-chick-retry">Masukkan email lagi</button>
+</fieldset>
+</form>
+<form id="my-chick-edit" hidden>
+<fieldset><legend>Hias anak ayamku</legend>
+<img class="my-chick-preview pixel" id="my-chick-preview" alt="">
+<label>Penampilan anak ayam<select name="mascot">
+<option value="original">Asli</option><option value="knight">Ksatria</option>
+<option value="wizard">Penyihir</option><option value="pirate">Bajak laut</option>
+<option value="viking">Viking</option><option value="ninja">Ninja</option>
+<option value="king">Raja</option><option value="astronaut">Astronaut</option>
+<option value="archer">Pemanah</option><option value="healer">Penyembuh</option>
+<option value="gamer">Gamer</option><option value="painter">Pelukis</option>
+<option value="designer">Desainer</option><option value="hatch">Baru menetas</option>
+</select></label>
+<label>Tanaman ladang<select name="crop">
+<option value="carrot">Wortel</option><option value="cabbage">Kubis</option>
+<option value="wheat">Gandum</option><option value="tomato">Tomat</option>
+<option value="pumpkin">Labu</option><option value="sunflower">Bunga matahari</option>
+</select></label>
+<label class="my-chick-check"><input name="public" type="checkbox">Tampilkan anak ayam dan nama Chickxel saya di desa</label>
+<button class="btn" type="submit">Simpan</button>
+</fieldset>
+</form>
+<button class="btn" type="button" id="my-chick-close">Tutup</button>
+</dialog>
+<dialog class="village-codex" id="village-codex" aria-labelledby="codex-title"></dialog>
+<script src="../nav.js?v=20261202"></script>
+<script src="../village.js?v=20261201e" data-world="../assets/village/world.json?v=b38b3e239f" data-atlas="../assets/village/world.png?v=1063a43b91"></script>
+<script src="../village-chick.js?v=20261129b"></script>
+</body>
+</html>

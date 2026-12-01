@@ -1,0 +1,207 @@
+<!doctype html>
+<!-- tools/build-docs.py가 docs/i18n/download.html(틀)·download.csv(언어별 문구)로 만든 파일입니다. 이 파일을 직접 고치지 말고 docs/i18n을 고친 뒤 다시 만드세요. -->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Скачать Chickxel — первый запуск</title>
+<meta name="description" content="Скачайте Chickxel и посмотрите в картинках, как пройти предупреждение безопасности Windows и macOS при первом запуске и как запустить программу в Linux.">
+<meta property="og:title" content="Скачать Chickxel — первый запуск">
+<meta property="og:description" content="Скачайте Chickxel и посмотрите в картинках, как пройти предупреждение безопасности Windows и macOS при первом запуске и как запустить программу в Linux.">
+<meta property="og:image" content="https://chickxel.com/assets/hero.jpg">
+<meta property="og:image:width" content="1660">
+<meta property="og:image:height" content="822">
+<meta property="og:url" content="https://chickxel.com/ru/download">
+<link rel="canonical" href="https://chickxel.com/ru/download">
+<link rel="alternate" hreflang="ko" href="https://chickxel.com/download">
+<link rel="alternate" hreflang="en" href="https://chickxel.com/en/download">
+<link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/download">
+<link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/download">
+<link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/download">
+<link rel="alternate" hreflang="es" href="https://chickxel.com/es/download">
+<link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/download">
+<link rel="alternate" hreflang="de" href="https://chickxel.com/de/download">
+<link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/download">
+<link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/download">
+<link rel="alternate" hreflang="id" href="https://chickxel.com/id/download">
+<link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/download">
+<link rel="alternate" hreflang="th" href="https://chickxel.com/th/download">
+<link rel="alternate" hreflang="x-default" href="https://chickxel.com/en/download">
+<link rel="icon" href="../assets/icon-256.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../style.css?v=46a98a5683">
+<script src="/static/analytics.js" defer></script>
+<script>
+// 처음 온 사람은 브라우저 언어로(이 쪽에 없는 언어면 영어). 고른 언어는 기억한다.
+(function () {
+  // 검색 엔진은 넘기지 않는다(로봇은 브라우저 언어가 대개 영어라 다른 언어 쪽이 늘 영어로 넘어가 색인되지 않음 — 언어별 쪽은 hreflang으로 알려 줌)
+  if (/bot|crawl|spider|slurp|yeti|daum|mediapartners/i.test(navigator.userAgent || '')) return;
+  var langs = ["ko", "en", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de", "pt", "ru", "id", "vi", "th"];
+  function find(code) {
+    code = String(code || '').toLowerCase();
+    var want = /^zh-(tw|hk|mo|hant)/.test(code) ? 'zh-hant' : /^zh/.test(code) ? 'zh-hans' : code.split('-')[0];
+    for (var i = 0; i < langs.length; i++) if (langs[i].toLowerCase() === want) return langs[i];
+    return null;
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('chickxel-lang'); } catch (e) {}
+  var want = saved && langs.indexOf(saved) >= 0 ? saved : null;
+  var browser = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+  for (var i = 0; !want && i < browser.length; i++) want = find(browser[i]);
+  want = want || 'en';
+  if (want !== 'ru') location.replace('../' + (want === 'ko' ? '' : want + '/') + 'download.html' + location.search + location.hash);
+})();
+</script>
+</head>
+<body class="dl-page">
+<header class="top">
+<div class="bar">
+<a class="brand" href="index.html"><span class="brand-mark"><img class="pixel" src="../assets/icon.png" alt=""></span><span class="brand-text">Chickxel</span></a>
+<nav class="nav" aria-label="Главное меню">
+<a href="index.html">Главная</a>
+<a href="https://chickxel.com/gallery">Галерея</a>
+<a href="https://chickxel.com/packages">Ассеты</a>
+<a href="../en/guide.html">Руководство</a>
+<a class="nav-village" href="village.html">Деревня Chickxel</a>
+</nav>
+<div class="account-menu" id="account-menu">
+<button class="account-btn" type="button" aria-expanded="false" aria-controls="account-dropdown"><span class="account-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="label">Аккаунт</span><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="menu" id="account-dropdown" hidden>
+<div class="menu-head" data-when="in" hidden><span class="account-icon"></span><div><strong></strong><span></span></div></div>
+<a class="menu-item" data-when="in" href="https://chickxel.com/me" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Мой аккаунт</a>
+<a class="menu-item" data-when="admin" href="https://chickxel.com/admin" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Админ</a>
+<a class="menu-item" data-when="out" href="https://chickxel.com/login"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>Войти</a>
+<div class="menu-sep"></div>
+<button class="menu-item lang-toggle" type="button" aria-expanded="false" aria-controls="lang-list"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>Язык</span><span class="lang-current" lang="ru">Русский</span><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="lang-list" id="lang-list" hidden>
+<a class="menu-item" href="../download.html" data-lang="ko" hreflang="ko" lang="ko"><span>한국어</span></a>
+<a class="menu-item" href="../en/download.html" data-lang="en" hreflang="en" lang="en"><span>English</span></a>
+<a class="menu-item" href="../ja/download.html" data-lang="ja" hreflang="ja" lang="ja"><span>日本語</span></a>
+<a class="menu-item" href="../zh-Hans/download.html" data-lang="zh-Hans" hreflang="zh-Hans" lang="zh-Hans"><span>简体中文</span></a>
+<a class="menu-item" href="../zh-Hant/download.html" data-lang="zh-Hant" hreflang="zh-Hant" lang="zh-Hant"><span>繁體中文</span></a>
+<a class="menu-item" href="../es/download.html" data-lang="es" hreflang="es" lang="es"><span>Español</span></a>
+<a class="menu-item" href="../fr/download.html" data-lang="fr" hreflang="fr" lang="fr"><span>Français</span></a>
+<a class="menu-item" href="../de/download.html" data-lang="de" hreflang="de" lang="de"><span>Deutsch</span></a>
+<a class="menu-item" href="../pt/download.html" data-lang="pt" hreflang="pt" lang="pt"><span>Português</span></a>
+<a class="menu-item" href="../ru/download.html" data-lang="ru" hreflang="ru" lang="ru"><span>Русский</span></a>
+<a class="menu-item" href="../id/download.html" data-lang="id" hreflang="id" lang="id"><span>Bahasa Indonesia</span></a>
+<a class="menu-item" href="../vi/download.html" data-lang="vi" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a>
+<a class="menu-item" href="../th/download.html" data-lang="th" hreflang="th" lang="th"><span>ไทย</span></a>
+</div>
+<div class="menu-sep"></div>
+<a class="menu-item discord" href="https://discord.gg/Avw7aUVxqr" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Discord</a>
+<button class="menu-item" type="button" data-when="in" data-logout hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>Выйти</button>
+</div>
+</div>
+</div>
+</header>
+
+<main>
+<section class="hero dl-hero">
+<div class="wrap">
+<span class="eyebrow">Download</span>
+<h1>Спасибо, что скачали Chickxel</h1>
+<p class="lead" id="dl-start" hidden>Загрузка <code id="dl-file"></code> начинается. Если ничего не происходит, нажмите <a id="dl-retry" href="#">Скачать снова</a>.</p>
+<p class="lead" id="dl-pick">Нажмите на файл для вашего компьютера, чтобы начать загрузку. Чтобы узнать чип Mac, откройте меню Apple → «Об этом Mac»; в Linux выполните в терминале <code>uname -m</code> (<code>x86_64</code> = x64, <code>aarch64</code> = ARM64).</p>
+<div class="buttons dl-files">
+<a class="btn" data-os="windows" href="https://github.com/1000Pro-1997/Chickxel/releases/latest/download/Chickxel-windows-x64.zip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Windows</a>
+<a class="btn" data-os="mac-arm64" href="https://github.com/1000Pro-1997/Chickxel/releases/latest/download/Chickxel-macos-arm64.zip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>macOS · Apple Silicon</a>
+<a class="btn" data-os="mac-x64" href="https://github.com/1000Pro-1997/Chickxel/releases/latest/download/Chickxel-macos-x64.zip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>macOS · Intel</a>
+<a class="btn" data-os="linux-x64" href="https://github.com/1000Pro-1997/Chickxel/releases/latest/download/Chickxel-linux-x64.zip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Linux · x64</a>
+<a class="btn" data-os="linux-arm64" href="https://github.com/1000Pro-1997/Chickxel/releases/latest/download/Chickxel-linux-arm64.zip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Linux · ARM64</a>
+</div>
+<p class="note-line">После загрузки выполните шаги ниже для первого запуска, а затем попробуйте первые шаги из <a href="../en/guide.html#start-install">руководства</a>.</p>
+</div>
+</section>
+
+<section class="section dl-os" id="windows">
+<div class="wrap dl-doc">
+<div class="section-title"><span class="eyebrow">Windows</span><h2>Если при первом запуске появилось синее предупреждение</h2><p>Chickxel создаёт независимый разработчик, и у приложения пока нет цифровой подписи (сертификата издателя, признанного Microsoft), поэтому Windows один раз останавливает его как незнакомое приложение. Это не значит, что с файлом что-то не так.</p></div>
+<p>Щёлкните правой кнопкой по скачанному <code>Chickxel-windows-x64.zip</code>, выберите <strong>Извлечь все</strong> и дважды щёлкните <code>Chickxel.exe</code> в распакованной папке.</p>
+<figure class="mock">
+<div class="ss" aria-hidden="true">
+<svg class="ss-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+<div class="ss-title">Система Windows защитила ваш компьютер</div>
+<p>Фильтр SmartScreen в Microsoft Defender предотвратил запуск неопознанного приложения. Его запуск может подвергнуть ваш компьютер риску.</p>
+<p><span class="ss-link">Подробнее</span><span class="mark">1</span></p>
+<div class="ss-buttons"><span class="ss-btn">Не выполнять</span></div>
+</div>
+<figcaption>Окно «Система Windows защитила ваш компьютер» при первом запуске (перерисовано с настоящего окна). ① Подробнее</figcaption>
+</figure>
+<p>Когда появится <strong>Система Windows защитила ваш компьютер</strong>, нажмите ① <strong>Подробнее</strong>. Кнопка <strong>Не выполнять</strong> просто закроет окно, не запуская Chickxel.</p>
+<figure class="mock">
+<div class="ss" aria-hidden="true">
+<svg class="ss-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+<div class="ss-title">Система Windows защитила ваш компьютер</div>
+<p>Фильтр SmartScreen в Microsoft Defender предотвратил запуск неопознанного приложения. Его запуск может подвергнуть ваш компьютер риску.</p>
+<p class="ss-info">Приложение: Chickxel.exe<br>Издатель: Неизвестный издатель<span class="mark">2</span></p>
+<div class="ss-buttons"><span class="mark">3</span><span class="ss-btn">Выполнить в любом случае</span><span class="ss-btn">Не выполнять</span></div>
+</div>
+<figcaption>Окно после нажатия «Подробнее». ② Издатель ③ Выполнить в любом случае</figcaption>
+</figure>
+<p>② Издатель отображается как <strong>Неизвестный издатель</strong>, потому что у приложения нет подписи. Нажмите ③ <strong>Выполнить в любом случае</strong>, чтобы открыть Chickxel; больше это окно не появится.</p>
+<div class="note"><p><strong>Чтобы окно не появлялось вовсе</strong>: перед распаковкой щёлкните zip правой кнопкой → <strong>Свойства</strong>, отметьте внизу <strong>Разблокировать</strong>, нажмите <strong>OK</strong> и затем распакуйте.</p></div>
+<div class="note"><p><strong>Если Edge задерживает загрузку</strong>: когда в списке загрузок написано, что файл «скачивают нечасто», откройте меню <strong>Другие действия</strong> (три точки) в этой строке → <strong>Сохранить</strong> → <strong>Показать больше</strong> → <strong>Всё равно сохранить</strong>.</p></div>
+<div class="note"><p><strong>Если запуск заблокирован без кнопки запуска</strong>: на ПК с включённым <strong>Интеллектуальным управлением приложениями</strong> неподписанные приложения не запускаются. Мы не советуем его отключать; сообщите нам в <a href="https://discord.gg/Avw7aUVxqr" target="_blank" rel="noopener">Discord</a> или в <a href="https://github.com/1000Pro-1997/Chickxel/issues">Issues</a>.</p></div>
+<h3>Установка без предупреждения (PowerShell)</h3>
+<p>Откройте <strong>PowerShell</strong> из меню «Пуск», вставьте строку ниже и нажмите Enter. Последняя версия скачается с GitHub, установится в <code>%LOCALAPPDATA%\Programs\Chickxel</code>, в меню «Пуск» добавится ярлык, и программа запустится. Так как файл скачивается не браузером, окно «Система Windows защитила ваш компьютер» не появится.</p>
+<div class="cmd"><code>irm https://raw.githubusercontent.com/1000Pro-1997/Chickxel/main/install.ps1 | iex</code><button class="cmd-copy" type="button" title="Копировать" aria-label="Копировать"><svg class="icon copy" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="icon done" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></div>
+</div>
+</section>
+
+<section class="section alt dl-os" id="macos">
+<div class="wrap dl-doc">
+<div class="section-title"><span class="eyebrow">macOS</span><h2>Если вы видите предупреждение о «неустановленном разработчике»</h2><p>Chickxel не подписан Apple Developer ID, поэтому macOS один раз предупреждает вас. Это не значит, что с файлом что-то не так.</p></div>
+<ol>
+<li>Дважды щёлкните скачанный zip, чтобы распаковать его, затем перенесите <code>Chickxel.app</code> в папку <strong>Программы</strong>.</li>
+<li>Щёлкните правой кнопкой по <code>Chickxel.app</code>, выберите <strong>Открыть</strong> и ещё раз нажмите <strong>Открыть</strong> в диалоге.</li>
+<li>Если всё равно не открывается, зайдите в <strong>Системные настройки → Конфиденциальность и безопасность</strong> и нажмите внизу <strong>Всё равно открыть</strong>.</li>
+</ol>
+<h3>Установка без предупреждения (Терминал)</h3>
+<p>Вставьте строку ниже в приложение <strong>Терминал</strong> и нажмите Enter. Последняя версия для чипа вашего Mac скачается с GitHub, установится как <code>/Applications/Chickxel.app</code> и откроется.</p>
+<div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/1000Pro-1997/Chickxel/main/install.sh | sh</code><button class="cmd-copy" type="button" title="Копировать" aria-label="Копировать"><svg class="icon copy" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="icon done" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></div>
+</div>
+</section>
+
+<section class="section dl-os" id="linux">
+<div class="wrap dl-doc">
+<div class="section-title"><span class="eyebrow">Linux</span><h2>Запуск в Linux</h2><p>Chickxel работает на настольном Linux для x64 и ARM64 (Ubuntu, Fedora, Debian и другие). Больше ничего устанавливать не нужно, и при первом запуске предупреждений нет.</p></div>
+<ol>
+<li>Распакуйте скачанный zip, затем дважды щёлкните <code>Chickxel</code> в распакованной папке или выполните <code>./Chickxel</code> в терминале.</li>
+<li>Если не запускается, включите <strong>Разрешить выполнение файла как программы</strong> в свойствах файла или выполните <code>chmod +x Chickxel</code> в терминале.</li>
+<li>Автообновление заменяет файл <code>Chickxel</code> новой версией, поэтому храните его в папке, куда ваш аккаунт может писать (например, в домашней папке).</li>
+</ol>
+<h3>Установка из терминала</h3>
+<p>Вставьте строку ниже в терминал и нажмите Enter. Последняя версия для вашего процессора скачается с GitHub, установится в <code>~/.local/share/Chickxel</code>, добавится в меню приложений и запустится. sudo не нужен.</p>
+<div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/1000Pro-1997/Chickxel/main/install.sh | sh</code><button class="cmd-copy" type="button" title="Копировать" aria-label="Копировать"><svg class="icon copy" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="icon done" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></div>
+</div>
+</section>
+
+<section class="section" id="community">
+<div class="wrap dl-doc">
+<div class="section-title"><h2>Новости и сообщество</h2><p>Discord — самое быстрое место для сообщений об ошибках, вопросов и идей. Если установка не удалась или Безопасность Windows поместила файл в карантин, напишите нам там, указав имя из уведомления.</p></div>
+<div class="dl-social">
+<div class="dl-big">
+<a class="btn discord big" href="https://discord.gg/Avw7aUVxqr" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span><strong>Присоединиться к Discord</strong><small>Отчёты, вопросы и новости обновлений</small></span></a>
+<a class="btn support big" href="https://buymeacoffee.com/chickxel" target="_blank" rel="noopener"><span class="cup"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="steam-line" d="M10 2v2"/><path class="steam-line" d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path class="steam-line" d="M6 2v2"/></svg><i class="puff" aria-hidden="true"></i><i class="puff" aria-hidden="true"></i><i class="puff" aria-hidden="true"></i></span><span><strong>Поддержать</strong><small>Угостить кофе</small></span></a>
+</div>
+<div class="buttons">
+<a class="btn instagram" href="https://www.instagram.com/chickxel/" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>Instagram</a>
+<a class="btn youtube" href="https://www.youtube.com/@CHICKXEL" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a>
+<a class="btn x" href="https://x.com/CHICKXEL" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg>X</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<span><strong>Chickxel</strong> · <a href="https://github.com/1000Pro-1997/Chickxel/blob/main/LICENSE">Лицензия с открытым исходным кодом</a> · © 2026 천성훈 (1000Pro-1997) · Связь: <a href="mailto:chickxel@chickxel.com">chickxel@chickxel.com</a></span>
+<span><a href="https://github.com/1000Pro-1997/Chickxel">GitHub</a> · <a href="https://github.com/1000Pro-1997/Chickxel/releases">Релизы</a> · <a href="https://discord.gg/Avw7aUVxqr" target="_blank" rel="noopener">Discord</a> · <a href="https://github.com/1000Pro-1997/Chickxel/issues">Сообщить о проблеме</a> · <a href="https://github.com/1000Pro-1997/Chickxel/blob/main/THIRD-PARTY-NOTICES.md">Уведомления об open source</a></span>
+</div>
+</footer>
+<script src="../nav.js?v=20261202"></script>
+<script src="../download.js?v=20261107"></script>
+</body>
+</html>

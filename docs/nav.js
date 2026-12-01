@@ -51,9 +51,20 @@
   var btn = box.querySelector('.account-btn');
   var menu = box.querySelector('.menu');
 
+  // 언어 줄(.lang-toggle)을 누르면 언어 목록이 펼쳐진다. 메뉴를 닫으면 다시 접는다.
+  var langToggle = menu.querySelector('.lang-toggle');
+  var langList = menu.querySelector('.lang-list');
+  function setLangOpen(open) {
+    if (!langToggle || !langList) return;
+    langList.hidden = !open;
+    langToggle.setAttribute('aria-expanded', String(open));
+  }
+  if (langToggle) langToggle.addEventListener('click', function () { setLangOpen(langList.hidden); });
+
   function setOpen(open) {
     menu.hidden = !open;
     btn.setAttribute('aria-expanded', String(open));
+    if (!open) setLangOpen(false);
   }
   btn.addEventListener('click', function () { setOpen(menu.hidden); });
   document.addEventListener('click', function (e) { if (!box.contains(e.target)) setOpen(false); });

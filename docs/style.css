@@ -22,10 +22,22 @@
   --top: 72px;
   font-family: Inter, Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
 }
+/* 한자·가나는 그 언어 글꼴로(한국어 글꼴이 먼저면 같은 한자가 한국식 모양으로 보임), 타이 문자는 Inter·Pretendard에 없어 그 언어 글꼴로,
+   베트남어는 성조 글자가 있는 글꼴로(한국어 글꼴에는 없어 글자가 섞여 보임). 언어 목록의 이름도 그 언어 글꼴로. */
+.lang-list a, :root:lang(vi), .lang-list :lang(vi) { font-family: Inter, "Segoe UI", -apple-system, "Helvetica Neue", Roboto, Arial, system-ui, sans-serif; }
+.lang-list :lang(ko) { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; }
+:root:lang(ja), .lang-list :lang(ja) { font-family: Inter, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", system-ui, sans-serif; }
+:root:lang(zh-Hans), .lang-list :lang(zh-Hans) { font-family: Inter, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; }
+:root:lang(zh-Hant), .lang-list :lang(zh-Hant) { font-family: Inter, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; }
+:root:lang(th), .lang-list :lang(th) { font-family: Inter, "Noto Sans Thai", "Leelawadee UI", Thonburi, Tahoma, system-ui, sans-serif; }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--top) + 12px); }
 body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.6; font-size: 16px; letter-spacing: -.018em; word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; }
+/* 중국어·일본어는 띄어쓰기가 없어 keep-all이면 줄이 낱말 사이에서 끊기지 않는다 */
+body:lang(ja), body:lang(zh-Hans), body:lang(zh-Hant) { word-break: normal; letter-spacing: 0; }
+/* 일본어는 지원하는 브라우저(Chrome 119+)에서 문절 단위로 줄을 바꾼다 */
+body:lang(ja) { word-break: auto-phrase; }
 a { color: var(--blue); text-decoration: none; }
 a:hover { text-decoration: underline; }
 img.pixel { image-rendering: pixelated; }
@@ -58,7 +70,7 @@ pre code { background: none; border: 0; padding: 0; }
 .account-icon { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; overflow: hidden; background: #2a2c34; color: var(--muted); }
 .account-icon .icon { width: 16px; height: 16px; }
 .account-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 40; width: 240px; padding: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 16px 40px var(--shadow); }
+.menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 40; width: 256px; padding: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 16px 40px var(--shadow); }
 .menu-head { display: flex; align-items: center; gap: 10px; padding: 8px 10px 10px; }
 .menu-head .account-icon { width: 36px; height: 36px; }
 .menu-head > div { min-width: 0; line-height: 1.35; }
@@ -66,13 +78,21 @@ pre code { background: none; border: 0; padding: 0; }
 .menu-head strong { color: var(--ink-deep); font-size: 14px; }
 .menu-head > div > span { color: var(--muted); font-size: 12.5px; }
 .menu-sep { height: 1px; margin: 6px 4px; background: var(--line-soft); }
-.menu-label { padding: 6px 10px 2px; color: var(--muted); font-size: 12px; font-weight: 700; }
 .menu-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: 9px; background: none; color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 600; text-align: left; cursor: pointer; }
 .menu-item:hover, .menu-item:focus-visible { background: var(--hover); text-decoration: none; outline: none; }
 .menu-item .icon { width: 16px; height: 16px; color: var(--muted); }
 .menu-item .tick { margin-left: auto; color: var(--accent); visibility: hidden; }
 .menu-item[aria-current="true"] .tick { visibility: visible; }
 .menu-item.discord .icon { color: #5865f2; fill: currentColor; stroke: none; }
+/* 언어: 지금 언어를 보이는 한 줄을 누르면 두 칸 목록이 펼쳐진다(언어가 많아도 메뉴가 짧게) */
+.lang-toggle .lang-current { margin-left: auto; color: var(--muted); font-weight: 500; white-space: nowrap; }
+.lang-toggle .chev { width: 14px; height: 14px; transition: transform .15s; }
+.lang-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.lang-list { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 2px 0 4px; }
+.lang-list[hidden] { display: none; }
+.lang-list .menu-item { min-width: 0; padding: 6px 10px; font-size: 13px; font-weight: 500; }
+.lang-list .menu-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lang-list .menu-item[aria-current="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
 /* "칙셀 마을" 메뉴 항목(후원자 마을 village.html): 회색 항목 사이에서 노란색 — 에셋 사이트 site.css와 같은 모양 */
 .nav a.nav-village { color: var(--accent); }
 .nav a.nav-village:hover { background: var(--accent-soft); color: var(--accent); }

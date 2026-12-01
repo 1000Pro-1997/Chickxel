@@ -1,0 +1,194 @@
+<!doctype html>
+<!-- tools/build-docs.py가 docs/i18n/village.html(틀)·village.csv(언어별 문구)로 만든 파일입니다. 이 파일을 직접 고치지 말고 docs/i18n을 고친 뒤 다시 만드세요. -->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Làng Chickxel — Chickxel</title>
+<meta name="description" content="Làng Chickxel, mái nhà yên bình cho những chú gà con, được tạo ra để cảm ơn mọi người đã ủng hộ Chickxel. Sẽ còn nhiều cập nhật nữa.">
+<link rel="canonical" href="https://chickxel.com/vi/village">
+<link rel="alternate" hreflang="ko" href="https://chickxel.com/village">
+<link rel="alternate" hreflang="en" href="https://chickxel.com/en/village">
+<link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/village">
+<link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/village">
+<link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/village">
+<link rel="alternate" hreflang="es" href="https://chickxel.com/es/village">
+<link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/village">
+<link rel="alternate" hreflang="de" href="https://chickxel.com/de/village">
+<link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/village">
+<link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/village">
+<link rel="alternate" hreflang="id" href="https://chickxel.com/id/village">
+<link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/village">
+<link rel="alternate" hreflang="th" href="https://chickxel.com/th/village">
+<link rel="alternate" hreflang="x-default" href="https://chickxel.com/en/village">
+<script>
+// 처음 온 사람은 브라우저 언어로(이 쪽에 없는 언어면 영어). 고른 언어는 기억한다.
+(function () {
+  // 검색 엔진은 넘기지 않는다(로봇은 브라우저 언어가 대개 영어라 다른 언어 쪽이 늘 영어로 넘어가 색인되지 않음 — 언어별 쪽은 hreflang으로 알려 줌)
+  if (/bot|crawl|spider|slurp|yeti|daum|mediapartners/i.test(navigator.userAgent || '')) return;
+  var langs = ["ko", "en", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de", "pt", "ru", "id", "vi", "th"];
+  function find(code) {
+    code = String(code || '').toLowerCase();
+    var want = /^zh-(tw|hk|mo|hant)/.test(code) ? 'zh-hant' : /^zh/.test(code) ? 'zh-hans' : code.split('-')[0];
+    for (var i = 0; i < langs.length; i++) if (langs[i].toLowerCase() === want) return langs[i];
+    return null;
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('chickxel-lang'); } catch (e) {}
+  var want = saved && langs.indexOf(saved) >= 0 ? saved : null;
+  var browser = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+  for (var i = 0; !want && i < browser.length; i++) want = find(browser[i]);
+  want = want || 'en';
+  if (want !== 'vi') location.replace('../' + (want === 'ko' ? '' : want + '/') + 'village.html' + location.search + location.hash);
+})();
+</script>
+<link rel="icon" href="../assets/icon-256.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../style.css?v=46a98a5683">
+<script src="/static/analytics.js" defer></script>
+</head>
+<body class="village-page">
+<header class="top">
+<div class="bar">
+<a class="brand" href="index.html"><span class="brand-mark"><img class="pixel" src="../assets/icon.png" alt=""></span><span class="brand-text">Chickxel</span></a>
+<nav class="nav" aria-label="Menu chính">
+<a href="index.html">Trang chủ</a>
+<a href="https://chickxel.com/gallery">Thư viện ảnh</a>
+<a href="https://chickxel.com/packages">Tài nguyên</a>
+<a href="../en/guide.html">Hướng dẫn</a>
+<a class="nav-village" href="village.html" aria-current="page">Làng Chickxel</a>
+</nav>
+<div class="account-menu" id="account-menu">
+<button class="account-btn" type="button" aria-expanded="false" aria-controls="account-dropdown"><span class="account-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="label">Tài khoản</span><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="menu" id="account-dropdown" hidden>
+<div class="menu-head" data-when="in" hidden><span class="account-icon"></span><div><strong></strong><span></span></div></div>
+<a class="menu-item" data-when="in" href="https://chickxel.com/me" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Tài khoản của tôi</a>
+<a class="menu-item" data-when="admin" href="https://chickxel.com/admin" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Quản trị</a>
+<a class="menu-item" data-when="out" href="https://chickxel.com/login"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>Đăng nhập</a>
+<div class="menu-sep"></div>
+<button class="menu-item lang-toggle" type="button" aria-expanded="false" aria-controls="lang-list"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>Ngôn ngữ</span><span class="lang-current" lang="vi">Tiếng Việt</span><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="lang-list" id="lang-list" hidden>
+<a class="menu-item" href="../village.html" data-lang="ko" hreflang="ko" lang="ko"><span>한국어</span></a>
+<a class="menu-item" href="../en/village.html" data-lang="en" hreflang="en" lang="en"><span>English</span></a>
+<a class="menu-item" href="../ja/village.html" data-lang="ja" hreflang="ja" lang="ja"><span>日本語</span></a>
+<a class="menu-item" href="../zh-Hans/village.html" data-lang="zh-Hans" hreflang="zh-Hans" lang="zh-Hans"><span>简体中文</span></a>
+<a class="menu-item" href="../zh-Hant/village.html" data-lang="zh-Hant" hreflang="zh-Hant" lang="zh-Hant"><span>繁體中文</span></a>
+<a class="menu-item" href="../es/village.html" data-lang="es" hreflang="es" lang="es"><span>Español</span></a>
+<a class="menu-item" href="../fr/village.html" data-lang="fr" hreflang="fr" lang="fr"><span>Français</span></a>
+<a class="menu-item" href="../de/village.html" data-lang="de" hreflang="de" lang="de"><span>Deutsch</span></a>
+<a class="menu-item" href="../pt/village.html" data-lang="pt" hreflang="pt" lang="pt"><span>Português</span></a>
+<a class="menu-item" href="../ru/village.html" data-lang="ru" hreflang="ru" lang="ru"><span>Русский</span></a>
+<a class="menu-item" href="../id/village.html" data-lang="id" hreflang="id" lang="id"><span>Bahasa Indonesia</span></a>
+<a class="menu-item" href="../vi/village.html" data-lang="vi" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a>
+<a class="menu-item" href="../th/village.html" data-lang="th" hreflang="th" lang="th"><span>ไทย</span></a>
+</div>
+<div class="menu-sep"></div>
+<a class="menu-item discord" href="https://discord.gg/Avw7aUVxqr" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Discord</a>
+<button class="menu-item" type="button" data-when="in" data-logout hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>Đăng xuất</button>
+</div>
+</div>
+</div>
+</header>
+<div class="village-stage" id="stage">
+<canvas id="world" class="world" role="img" aria-label="Làng Chickxel"></canvas>
+<div class="world-names" id="world-names" aria-hidden="true"></div>
+
+<section class="village-card">
+<h1>Làng Chickxel</h1>
+<p>Cảm ơn tất cả mọi người đã ủng hộ Chickxel. Chúng mình đã làm một nơi yên bình để các chú gà con sinh sống. Ngôi làng sẽ tiếp tục lớn lên qua các bản cập nhật.</p>
+<ul class="village-keys pc">
+<li><kbd>WASD</kbd> <kbd>Phím mũi tên</kbd> - Di chuyển</li>
+<li><kbd>Chuột phải</kbd> - Đi tới đó</li>
+<li><kbd>Nhấp</kbd> - Xem</li>
+<li><kbd>Kéo</kbd> - Kéo bản đồ</li>
+<li><kbd>Con lăn</kbd> - Thu phóng</li>
+</ul>
+<ul class="village-keys touch">
+<li><kbd>Kéo</kbd> - Di chuyển</li>
+<li><kbd>Chạm</kbd> - Xem</li>
+<li><kbd>Chụm</kbd> - Thu phóng</li>
+</ul>
+<p id="village-art-error" role="status" hidden>Không tải được hình ảnh ngôi làng.</p>
+<a class="btn support" href="https://buymeacoffee.com/chickxel" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg>Mời cà phê và dọn vào ở</a>
+<button class="btn village-own" type="button" id="play-open">Gà con của tôi</button>
+<button type="button" id="my-chick-open" hidden>Gà con của tôi</button>
+</section>
+<aside class="village-residents folded" id="residents" aria-label="Cư dân">
+<div class="residents-head">
+<strong>Cư dân</strong><span id="resident-count"></span>
+<button type="button" class="residents-toggle" id="residents-toggle" aria-expanded="false" aria-controls="residents-body" title="Thu gọn hoặc mở rộng danh sách cư dân" aria-label="Thu gọn hoặc mở rộng danh sách cư dân"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+</div>
+<div class="residents-body" id="residents-body" hidden>
+<label class="residents-search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="resident-search" placeholder="Tìm tên" aria-label="Tìm tên" autocomplete="off"></label>
+<ul id="resident-list"></ul>
+<p class="residents-empty" id="residents-empty" hidden>Làng vẫn còn trống. Đang chờ cư dân đầu tiên.</p>
+<p class="residents-empty" id="residents-none" hidden>Không có cư dân nào tên như vậy.</p>
+<p class="residents-empty" id="residents-error" hidden>Không tải được danh sách cư dân.</p>
+</div>
+</aside>
+
+<div class="village-zoom" role="group" aria-label="Thu phóng">
+<button type="button" id="zoom-in" title="Phóng to" aria-label="Phóng to"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
+<button type="button" id="zoom-out" title="Thu nhỏ" aria-label="Thu nhỏ"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+<button type="button" id="zoom-fit" title="Xem toàn bộ làng" aria-label="Xem toàn bộ làng"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></button>
+<button type="button" id="zoom-full" title="Toàn màn hình" aria-label="Toàn màn hình" aria-pressed="false"><svg class="icon full-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg><svg class="icon full-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg></button>
+</div>
+<div class="play-info" id="play-info" role="dialog" aria-live="polite" hidden></div>
+<aside class="play-panel" id="play-panel" aria-label="Gà con của tôi" data-title="Gà con của tôi" data-support="Xác minh ủng hộ · trang trí gà con" hidden></aside>
+<div class="play-build-bar" id="play-build-bar" hidden></div>
+<div class="play-joystick" id="play-joystick" aria-hidden="true" hidden><span></span></div>
+<section class="dungeon" id="dungeon" aria-label="Hang động dưới lòng đất" hidden></section>
+<p class="play-toast" id="play-toast" role="status" aria-live="polite" hidden></p>
+<script type="application/json" id="play-text">{"crop.carrot":"Cà rốt","crop.cabbage":"Bắp cải","crop.wheat":"Lúa mì","crop.tomato":"Cà chua","crop.pumpkin":"Bí ngô","crop.sunflower":"Hướng dương","play.me":"Tôi","play.fish":"Câu cá","play.net":"Bắt bướm","play.plant":"Trồng","play.water":"Tưới nước","play.harvest":"Thu hoạch","play.chop":"Chặt","play.gather":"Hái","play.sit":"Ngồi","play.sleep":"Nằm xuống","play.up":"Đứng dậy","play.hop":"Chơi đùa","play.open":"Mở kho đồ","play.got":"Đã cất vào kho: {item}","play.missed":"Nó chạy mất rồi…","play.storage":"Kho đồ","play.coins":"Xu","play.sell":"Bán hết","play.soldToday":"Hôm nay bạn đã bán rồi. Ngày mai có thể bán tiếp.","play.sold":"Bạn kiếm được {item} xu","play.shop":"Cửa hàng","play.build":"Xây","play.remove":"Dỡ bỏ","play.close":"Đóng","play.task":"Tự làm việc","task.none":"Nghỉ ngơi","task.fish":"Câu cá","task.farm":"Làm nông","task.wood":"Chặt cây","task.gather":"Hái lượm","play.slot":"Thêm một ô kho đồ","play.buy":"Mua","play.price":"{item} xu","play.full":"Kho đồ đã đầy. Hãy bán bớt để có chỗ.","play.noCoins":"Không đủ xu.","play.noItems":"Kho đồ không có đủ nguyên liệu.","play.guestBuild":"Khách không thể xây. Hãy đăng nhập để làm đường.","play.lotOnly":"Chỉ có thể xây cái này trên lô đất của người ủng hộ.","play.notYourLot":"Đây là lô đất của người khác.","play.noLot":"Hãy chọn lô đất của bạn trước.","play.blocked":"Không thể xây ở đó.","play.public":"Đất công","play.lotOf":"Lô đất của {item}","play.lotFree":"Lô đất trống — người ủng hộ đã xác minh có thể chọn","play.pickLot":"Chọn lô đất này","play.myLot":"Lô đất của tôi","play.regrow":"Mọc lại sau {item}","play.stump":"Gốc cây","play.sapling":"Cây non — lớn sau {item}","play.ripe":"Đã có thể thu hoạch","play.growing":"Đang lớn — còn {item}","play.emptyPlot":"Ô đất trống","play.wait":"Chờ một chút nhé.","play.offline":"Không kết nối được máy chủ của làng.","play.waterSpot":"Nước","play.tree":"Cây","play.bush":"Bụi cây","play.bed":"Giường","play.chair":"Ghế","play.chest":"Rương","play.sign":"Biển hiệu","play.cost":"Chi phí","play.emptySlot":"Trống","play.fishSpot":"Chỗ câu cá","play.residentsOnly":"Chỉ cư dân trong làng mới làm được việc này.","play.away":"Thu được khi bạn vắng mặt:","play.blueprint":"Bản thiết kế","play.buildLeft":"Xong sau {item}","play.removeLeft":"Dỡ bỏ sau {item}","play.queued":"Đang chờ lượt (bắt đầu sau {item})","play.cancel":"Hủy","play.placed":"Đã đặt bản thiết kế. Mỗi công trình mất một giờ để xây.","play.removing":"Đã đánh dấu dỡ bỏ. Mất một giờ và không hoàn lại gì.","item.wood":"Gỗ","item.stone":"Đá","item.berry":"Quả mọng","item.fish_carp":"Cá diếc","item.fish_goldfish":"Cá vàng","item.fish_sweetfish":"Cá ayu","item.butterfly_yellow":"Bướm vàng","item.butterfly_pink":"Bướm hồng","item.butterfly_white":"Bướm trắng","item.butterfly_blue":"Bướm xanh lam","item.butterfly_orange":"Bướm cam","build.dirt_path":"Đường đất","build.stone_path":"Đường đá","build.wood_floor":"Sàn gỗ","build.gold_floor":"Sàn vàng","build.farm_plot":"Ô đất nông trại","build.rug":"Thảm","build.wood_wall":"Tường gỗ","build.stone_wall":"Tường đá","build.fence":"Hàng rào","build.chest":"Rương","build.table":"Bàn","build.chair":"Ghế","build.bed":"Giường","item.compost":"Phân bón","item.cotton":"Bông","item.leather":"Da","item.iron":"Sắt","item.silver":"Bạc","item.gold":"Vàng","item.sword":"Kiếm cơ bản","item.mutton":"Thịt cừu","item.chicken_meat":"Thịt gà","item.feather":"Lông vũ","item.gel":"Gel","item.meat_stew":"Thịt hầm","item.grilled_fish":"Cá nướng","item.berry_jam":"Mứt quả mọng","item.veggie_soup":"Canh rau","item.pumpkin_pie":"Bánh bí ngô","item.seed_cookie":"Bánh quy hạt","item.junk_porridge":"Cháo thập cẩm","build.cook_pot":"Nồi và lửa trại","creature.sheep":"Cừu","creature.chicken":"Gà","creature.slime":"Slime","creatureDesc.sheep":"Đi lang thang theo đàn trên đồng cỏ và gặm cỏ.","creatureDesc.chicken":"Lon ton quanh đồng cỏ mổ hạt.","creatureDesc.slime":"Cư dân mềm mềm của tầng 1. Bị đánh thì rung, giận cũng rung. Rỉ ra gel dùng để nhóm lửa.","zone.meadow":"Đồng cỏ","tag.raw":"Nguyên liệu thô","tag.tool":"Công cụ","tag.food":"Nguyên liệu nấu ăn","tag.meal":"Món ăn","tag.meat":"Thịt","tag.fish":"Cá","tag.veg":"Rau","tag.grain":"Ngũ cốc","tag.fruit":"Trái cây","buff.hunter":"Thợ săn","buff.angler":"Cần thủ","buff.swift":"Nhanh nhẹn","buff.gatherer":"Hái lượm","buff.lucky":"May mắn","buff.farmer":"Nhà nông","buffDesc.hunter":"Đi săn được gấp đôi.","buffDesc.angler":"Cá vàng cắn câu thường hơn và đôi khi câu thêm được một con.","buffDesc.swift":"Đi nhanh hơn 1,5 lần.","buffDesc.gatherer":"Chặt cây và hái lượm được thêm một cái.","buffDesc.lucky":"Thỉnh thoảng nhận thêm một cái của bất cứ thứ gì bạn thu được.","buffDesc.farmer":"Thu hoạch được thêm một cái.","play.hunt":"Săn","play.respawn":"Đã bắt — quay lại sau {item}","play.dead":"Đã bị bắt rồi. Sẽ sớm quay lại thôi.","play.fireLeft":"Lửa tắt sau {item}","play.fireOut":"Lửa đã tắt.","play.light":"Nhóm lửa (1 gel)","play.lit":"Lửa đã cháy. Cháy trong 10 phút.","play.noGel":"Bạn không có gel. Slime trong hang sẽ rơi ra gel.","play.cook":"Nấu ăn","play.cookPick":"Chọn bốn nguyên liệu trong kho. Chạm vào ô đã có để lấy ra.","play.noFood":"Kho đồ không có nguyên liệu nấu ăn.","play.willMake":"Sẽ nấu ra: {item}","play.cooked":"Đã nấu: {item}","play.needFire":"Hãy nhóm lửa trước khi nấu.","play.noFire":"Lửa đã tắt. Hãy nhóm lửa bằng gel trước.","play.notFood":"Chỉ nguyên liệu ăn được mới cho vào nồi được.","play.notCook":"Không thể nấu ăn ở đây.","play.eat":"Ăn","play.ate":"Bạn đã ăn: {item}","play.noBuff":"Ăn món này chẳng có tác dụng gì.","play.minutes":"{item} phút","play.keepTools":"Bán hết vẫn giữ lại công cụ (kiếm, cuốc chim) trong kho.","play.owned":"Đang có","play.shopNote":"Cửa hàng chỉ bán nguyên liệu thô. Kiếm và bình thuốc mua từ người bán trong hang, cuốc chim mua ở hầm mỏ, còn nguyên liệu nấu ăn thì bạn tự trồng và tự bắt.","play.removeNote":"Dỡ bỏ công trình đã xong sẽ không hoàn lại gì. Hủy bản thiết kế trước khi xây xong sẽ được trả lại nguyên liệu.","codex.title":"Bách khoa","codex.items":"Nguyên liệu và vật phẩm","codex.meals":"Món ăn","codex.creatures":"Quái vật và động vật","codex.unknown":"???","codex.progress":"Đã khám phá: {item}","codex.recipe":"Công thức","codex.hint":"Gợi ý: {item}","codex.need":"Từ {item} trở lên","codex.without":"không có {item}","codex.junk":"Nấu ra khi nguyên liệu không khớp công thức nào.","codex.effect":"Khi ăn","codex.sell":"Giá bán: {item} xu","codex.notSold":"Công cụ không bao giờ được bán.","codex.zone":"Nơi sống","codex.drops":"Vật phẩm rơi","codex.locked":"Chưa được khám phá."}</script>
+<script type="application/json" id="item-text">{"item.berry_red":"Quả mọng đỏ","item.berry_blue":"Quả mọng xanh","play.bushOf":"Bụi cây ({item})","play.lockSupporter":"Chỉ dành cho người ủng hộ","play.lockLogin":"Hãy đăng nhập trước","play.lockLot":"Hãy chọn lô đất trước","desc.wood":"Đến từ cái cây, nhưng giờ không còn là cây nữa. Củi triết học.","desc.stone":"Một hòn đá. Đá thật sự. Sở trường là ngồi yên.","desc.compost":"Đừng hỏi về mùi. Ô đất nông trại thì mê nó lắm.","desc.cotton":"Trông như một đám mây bị bắt về phơi khô. Nhưng thật ra chỉ là bông thôi.","desc.leather":"Món quà chia tay chú cừu để lại. Giờ cảm ơn thì đã muộn.","desc.iron":"Nặng, cứng và biết gỉ. Một kim loại người lớn.","desc.silver":"Lấp lánh, nhưng không phải vàng. Nó biết mà. Đừng nhắc nữa.","desc.gold":"Dành cho ai giàu đến mức lát cả đường đi.","desc.sword":"Tên là cơ bản. Giá 1500 xu. Slime ghét nó nhất.","desc.berry_red":"Ngọt, chua và đỏ. Má bạn cũng ửng đỏ theo.","desc.berry_blue":"Sao lại màu xanh? Đến bụi cây cũng không biết.","desc.fish_carp":"Bánh cá thì không có cá. Còn con cá diếc này thì toàn là cá.","desc.fish_goldfish":"Không phải vàng thật. Nhưng bán được giá như vàng.","desc.fish_sweetfish":"Chẳng ngọt cũng chẳng nói nhiều, nhưng cái tên nghe sang ghê.","desc.butterfly_yellow":"Nó đang trên đường mang mùa xuân đến sớm.","desc.butterfly_pink":"Độ dễ thương: không đo nổi.","desc.butterfly_white":"Hay bị bắt gặp gần bắp cải một cách đáng ngờ.","desc.butterfly_blue":"Nghe đồn mang lại may mắn. Nghe đồn thôi.","desc.butterfly_orange":"Ăn mặc cho hợp với cà rốt.","desc.carrot":"Thỏ sẽ xếp hàng vì nó. Chắc là tốt cho mắt.","desc.cabbage":"Nhiều lớp như củ hành, nhưng không làm bạn khóc.","desc.wheat":"Bánh mì khi chưa thành bánh mì. Còn trẻ và đầy mơ mộng.","desc.tomato":"Trái cây hay rau? Để cuộc tranh luận đó lại sau nhé.","desc.pumpkin":"Không thành được cỗ xe ngựa. Nhưng thành bánh thì được.","desc.sunflower":"Chỉ biết nhìn mặt trời. Hạt của nó là đồ ăn vặt của gà con.","desc.mutton":"Thịt cừu. Mong là cừu không bao giờ đọc được dòng này.","desc.chicken_meat":"Thịt gà. Gà con xin miễn bình luận.","desc.feather":"Nhẹ như không khí. Ngày gió to cứ tìm cách trốn khỏi kho.","desc.gel":"Phần còn lại của slime. Dễ bắt lửa và dính vào mọi thứ.","desc.meat_stew":"Hầm lâu, đậm đà. Đánh thức thợ săn trong bạn.","desc.grilled_fish":"Nướng vàng ruộm. Tin đồn lan khắp đàn cá.","desc.berry_jam":"Quả mọng nấu cô lại thành niềm vui. Bước chân nhẹ tênh.","desc.veggie_soup":"Toàn rau. Nghe được cả tiếng mình khỏe lên.","desc.pumpkin_pie":"Giấc mơ của bí ngô thành hiện thực. May mắn theo bạn khắp nơi.","desc.seed_cookie":"Đầy hạt hướng dương. Tay trồng trọt của bạn càng khéo hơn.","desc.junk_porridge":"Kết quả khi nấu không có công thức. Ăn được. Chắc vậy.","dungeon.cave":"Hang động","dungeon.enter":"Đi vào","dungeon.closed":"Trong hang vẫn còn yên ắng. Lát nữa quay lại nhé.","dungeon.exit":"Ra ngoài","dungeon.potionShop":"Người bán thuốc","dungeon.weaponShop":"Người bán vũ khí","dungeon.elevator":"Thang máy hầm mỏ","dungeon.potions":"Bình thuốc: {item}","dungeon.heal":"Hồi {item} HP","dungeon.potionNote":"Gà con tự uống một bình khi HP dưới 40%, bắt đầu từ bình nhỏ nhất đủ bù phần thiếu.","dungeon.potionFull":"Túi thuốc đã đầy. Chứa tối đa 10 bình.","dungeon.weaponNote":"Có kiếm trong kho thì gà con sẽ dùng nó để chiến đấu. Tấn công {item}","dungeon.bought":"Đã mua: {item}","dungeon.pickFloor":"Chọn tầng muốn xuống. Trận đấu sẽ tự diễn ra.","dungeon.floor":"Tầng {item}","dungeon.go":"Đi xuống","dungeon.locked":"Vượt qua tầng trên để mở khóa","dungeon.cleared":"Đã vượt qua","dungeon.floorLocked":"Tầng đó vẫn đang khóa. Hãy vượt qua tầng trên trước.","dungeon.rest":"Đang lấy lại sức… có thể xuống tiếp sau {item}.","dungeon.noPotions":"Bạn không có bình thuốc nào. Xuống mà không có thuốc thì nguy hiểm đấy.","dungeon.skip":"Bỏ qua","dungeon.win":"Đã vượt qua tầng {item}!","dungeon.lose":"Bị hạ gục…","dungeon.loseNote":"Bạn đã đánh rơi hết chiến lợi phẩm từ quái vật đã hạ. Bạn tỉnh dậy ở giữa làng.","dungeon.unlocked":"Tầng tiếp theo đã mở.","dungeon.allClear":"Bạn đã vượt qua tầng sâu nhất. Anh hùng của hang động!","dungeon.gains":"Chiến lợi phẩm","dungeon.noGains":"Lần này không có gì.","dungeon.lost":"Bị bỏ lại vì kho đồ đầy: {item}","dungeon.usedPotions":"Bình thuốc đã dùng: {item}","dungeon.back":"Về sảnh","dungeon.wake":"Tỉnh dậy trong làng","dungeon.hp":"HP","dungeon.atk":"Tấn công","dungeon.poison":"Độc","zone.cave":"Hang tầng {item}","codex.stats":"Chỉ số","item.potion_small":"Bình thuốc nhỏ","item.potion_medium":"Bình thuốc vừa","item.potion_large":"Bình thuốc lớn","item.poison_gel":"Gel độc","item.slime_crown":"Vương miện slime","desc.potion_small":"Hồi 25 HP. Nhãn ghi vị dâu. Chưa ai kiểm chứng.","desc.potion_medium":"Hồi 60 HP. Chai to hơn, can đảm cũng nhỉnh hơn chút.","desc.potion_large":"Hồi 150 HP. Uống xong bụng óc ách. Như slime vậy.","desc.poison_gel":"Gel tím từ slime độc. Chạm vào thấy tê tê. Mà sao bạn lại chạm vào?","desc.slime_crown":"Vương miện của Vua Slime. Vàng thật, và vẫn còn hơi dính.","creature.poison_slime":"Slime độc","creature.king_slime":"Vua Slime","creatureDesc.poison_slime":"Màu tím không phải thời trang, mà là lời cảnh báo. Chạm một cái là tê tê vài lượt.","creatureDesc.king_slime":"Kẻ thống trị tầng 3. Vương miện là vàng thật, thân là gel thật, và kích thước thì to thật sự.","mine.title":"Hầm mỏ","mine.closed":"Hầm mỏ vẫn đang đóng cửa. Lát nữa quay lại nhé.","mine.merchant":"Người bán cuốc chim","dungeon.ride":"Đi thang","mine.keep":"Tiếp tục đào","mine.holding":"Cuốc chim đang dùng: {item}","mine.none":"Không có cuốc chim","mine.chance":"Tỉ lệ ra quặng {item}","mine.noPickaxe":"Bạn cần cuốc chim để đào. Hãy mua cuốc chim gỗ từ người bán cuốc chim.","mine.pickaxes":"Cuốc chim","mine.craftHint":"Chế tạo ở đe","mine.note":"Cuốc chim tốt hơn sẽ đào ra quặng thay vì đá thường xuyên hơn. Cuốc chim tốt nhất trong kho sẽ được dùng tự động.","craft.open":"Chế tạo","craft.make":"Chế tạo","craft.done":"Đã chế tạo: {item}","craft.notMine":"Bạn chỉ có thể dùng đe trên lô đất của mình.","craft.notAnvil":"Ở đây không có đe.","craft.note":"Nguyên liệu được lấy từ kho đồ, và cuốc chim mới sẽ được cất vào đó.","build.anvil":"Đe","item.copper":"Đồng","item.diamond":"Kim cương","item.wood_pickaxe":"Cuốc chim gỗ","item.stone_pickaxe":"Cuốc chim đá","item.iron_pickaxe":"Cuốc chim sắt","item.diamond_pickaxe":"Cuốc chim kim cương","desc.copper":"Màu của đồng xu. Nhưng chẳng có ý định trở thành đồng xu.","desc.diamond":"Trùm cuối của sự lấp lánh. Đã chờ hàng thế kỷ trong đá cho đúng khoảnh khắc này.","desc.wood_pickaxe":"Dũng khí đào đá bằng gỗ. Hiệu quả hơn bạn tưởng.","desc.stone_pickaxe":"Đá đấu với đá. Đá chẳng nương tay với nhau.","desc.iron_pickaxe":"Một cây cuốc chim người lớn. Đá đã run trước cả khi bạn vung.","desc.diamond_pickaxe":"Đào kim cương bằng kim cương. Xa xỉ hay hiệu quả? Bạn quyết định."}</script>
+</div>
+<dialog class="my-chick" id="my-chick" aria-labelledby="my-chick-title">
+<h2 id="my-chick-title">Gà con của tôi</h2>
+<p class="my-chick-status" id="my-chick-status" role="status" aria-live="polite"
+  data-loading="Đang tải gà con của bạn." data-error="Đã có lỗi xảy ra. Hãy thử lại sau giây lát." data-sent="Nếu có khoản ủng hộ liên kết được với tài khoản này, chúng mình sẽ gửi mã qua email. Mã hết hạn sau 10 phút."
+  data-bad-code="Mã không đúng hoặc đã hết hạn. Hãy kiểm tra lại hoặc yêu cầu mã mới." data-saved="Đã lưu thiết lập cho gà con của bạn." data-ineligible="Tính năng trang trí và hiển thị công khai đang tạm dừng vì hiện không có khoản ủng hộ liên kết nào hợp lệ."></p>
+<a class="btn" id="my-chick-login" href="/login" hidden>Đăng nhập</a>
+<button type="button" class="btn" id="my-chick-start" hidden>Xác minh ủng hộ</button>
+<form id="my-chick-email" hidden>
+<fieldset><legend>Xác minh ủng hộ</legend>
+<p>Chúng mình chỉ dùng email để kiểm tra khoản ủng hộ và gửi mã. Email không bao giờ hiện trong làng. <a href="/privacy">Chính sách quyền riêng tư</a></p>
+<label>Email bạn dùng khi ủng hộ<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+<button class="btn" type="submit">Gửi mã xác minh</button>
+</fieldset>
+</form>
+<form id="my-chick-code" hidden>
+<fieldset><legend>Xác nhận email</legend>
+<label>Mã xác minh 6 chữ số<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+<button class="btn" type="submit">Liên kết với tài khoản của tôi</button>
+<button class="btn" type="button" id="my-chick-retry">Nhập lại email</button>
+</fieldset>
+</form>
+<form id="my-chick-edit" hidden>
+<fieldset><legend>Trang trí gà con</legend>
+<img class="my-chick-preview pixel" id="my-chick-preview" alt="">
+<label>Ngoại hình gà con<select name="mascot">
+<option value="original">Nguyên bản</option><option value="knight">Hiệp sĩ</option>
+<option value="wizard">Phù thủy</option><option value="pirate">Cướp biển</option>
+<option value="viking">Viking</option><option value="ninja">Ninja</option>
+<option value="king">Vua</option><option value="astronaut">Phi hành gia</option>
+<option value="archer">Cung thủ</option><option value="healer">Thầy thuốc</option>
+<option value="gamer">Game thủ</option><option value="painter">Họa sĩ</option>
+<option value="designer">Nhà thiết kế</option><option value="hatch">Mới nở</option>
+</select></label>
+<label>Cây trồng ở nông trại<select name="crop">
+<option value="carrot">Cà rốt</option><option value="cabbage">Bắp cải</option>
+<option value="wheat">Lúa mì</option><option value="tomato">Cà chua</option>
+<option value="pumpkin">Bí ngô</option><option value="sunflower">Hướng dương</option>
+</select></label>
+<label class="my-chick-check"><input name="public" type="checkbox">Hiện gà con và tên Chickxel của tôi trong làng</label>
+<button class="btn" type="submit">Lưu</button>
+</fieldset>
+</form>
+<button class="btn" type="button" id="my-chick-close">Đóng</button>
+</dialog>
+<dialog class="village-codex" id="village-codex" aria-labelledby="codex-title"></dialog>
+<script src="../nav.js?v=20261202"></script>
+<script src="../village.js?v=20261201e" data-world="../assets/village/world.json?v=b38b3e239f" data-atlas="../assets/village/world.png?v=1063a43b91"></script>
+<script src="../village-chick.js?v=20261129b"></script>
+</body>
+</html>

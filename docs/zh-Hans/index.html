@@ -1,0 +1,219 @@
+<!doctype html>
+<!-- tools/build-docs.py가 docs/i18n/index.html(틀)·index.csv(언어별 문구)로 만든 파일입니다. 이 파일을 직접 고치지 말고 docs/i18n을 고친 뒤 다시 만드세요. -->
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chickxel — 游戏像素画编辑器</title>
+<meta name="description" content="Chickxel 是一款面向 Unity 2D 游戏的免费像素画编辑器。可绘制帧、图层、部件和皮肤，每次保存都会导出 PNG 精灵图集和 Unity .meta。支持 Windows、macOS 和 Linux。">
+<meta name="naver-site-verification" content="ab9da99c6467a622c080389bb03bf02ef28466a3">
+<meta property="og:title" content="Chickxel — 游戏像素画编辑器">
+<meta property="og:description" content="Chickxel 是一款面向 Unity 2D 游戏的免费像素画编辑器。可绘制帧、图层、部件和皮肤，每次保存都会导出 PNG 精灵图集和 Unity .meta。支持 Windows、macOS 和 Linux。">
+<meta property="og:image" content="https://chickxel.com/assets/hero.jpg">
+<meta property="og:image:width" content="1660">
+<meta property="og:image:height" content="822">
+<meta property="og:url" content="https://chickxel.com/zh-Hans/">
+<link rel="canonical" href="https://chickxel.com/zh-Hans/">
+<link rel="alternate" hreflang="ko" href="https://chickxel.com/">
+<link rel="alternate" hreflang="en" href="https://chickxel.com/en/">
+<link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/">
+<link rel="alternate" hreflang="es" href="https://chickxel.com/es/">
+<link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/">
+<link rel="alternate" hreflang="de" href="https://chickxel.com/de/">
+<link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/">
+<link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/">
+<link rel="alternate" hreflang="id" href="https://chickxel.com/id/">
+<link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/">
+<link rel="alternate" hreflang="th" href="https://chickxel.com/th/">
+<link rel="alternate" hreflang="x-default" href="https://chickxel.com/en/">
+<link rel="icon" href="../assets/icon-256.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../style.css?v=46a98a5683">
+<script src="/static/analytics.js" defer></script>
+<script>
+// 처음 온 사람은 브라우저 언어로(이 쪽에 없는 언어면 영어). 고른 언어는 기억한다.
+(function () {
+  // 검색 엔진은 넘기지 않는다(로봇은 브라우저 언어가 대개 영어라 다른 언어 쪽이 늘 영어로 넘어가 색인되지 않음 — 언어별 쪽은 hreflang으로 알려 줌)
+  if (/bot|crawl|spider|slurp|yeti|daum|mediapartners/i.test(navigator.userAgent || '')) return;
+  var langs = ["ko", "en", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de", "pt", "ru", "id", "vi", "th"];
+  function find(code) {
+    code = String(code || '').toLowerCase();
+    var want = /^zh-(tw|hk|mo|hant)/.test(code) ? 'zh-hant' : /^zh/.test(code) ? 'zh-hans' : code.split('-')[0];
+    for (var i = 0; i < langs.length; i++) if (langs[i].toLowerCase() === want) return langs[i];
+    return null;
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('chickxel-lang'); } catch (e) {}
+  var want = saved && langs.indexOf(saved) >= 0 ? saved : null;
+  var browser = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+  for (var i = 0; !want && i < browser.length; i++) want = find(browser[i]);
+  want = want || 'en';
+  if (want !== 'zh-Hans') location.replace('../' + (want === 'ko' ? '' : want + '/') + '' + location.search + location.hash);
+})();
+</script>
+</head>
+<body>
+<header class="top">
+<div class="bar">
+<a class="brand" href="index.html"><span class="brand-mark"><img class="pixel" src="../assets/icon.png" alt=""></span><span class="brand-text">Chickxel</span></a>
+<nav class="nav" aria-label="主菜单">
+<a href="index.html" aria-current="page">首页</a>
+<a href="https://chickxel.com/gallery">作品展</a>
+<a href="https://chickxel.com/packages">素材</a>
+<a href="../en/guide.html">指南</a>
+<a class="nav-village" href="village.html">Chickxel 村</a>
+</nav>
+<div class="account-menu" id="account-menu">
+<button class="account-btn" type="button" aria-expanded="false" aria-controls="account-dropdown"><span class="account-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="label">账户</span><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="menu" id="account-dropdown" hidden>
+<div class="menu-head" data-when="in" hidden><span class="account-icon"></span><div><strong></strong><span></span></div></div>
+<a class="menu-item" data-when="in" href="https://chickxel.com/me" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>我的账户</a>
+<a class="menu-item" data-when="admin" href="https://chickxel.com/admin" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>管理</a>
+<a class="menu-item" data-when="out" href="https://chickxel.com/login"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>登录</a>
+<div class="menu-sep"></div>
+<button class="menu-item lang-toggle" type="button" aria-expanded="false" aria-controls="lang-list"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>语言</span><span class="lang-current" lang="zh-Hans">简体中文</span><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="lang-list" id="lang-list" hidden>
+<a class="menu-item" href="../index.html" data-lang="ko" hreflang="ko" lang="ko"><span>한국어</span></a>
+<a class="menu-item" href="../en/index.html" data-lang="en" hreflang="en" lang="en"><span>English</span></a>
+<a class="menu-item" href="../ja/index.html" data-lang="ja" hreflang="ja" lang="ja"><span>日本語</span></a>
+<a class="menu-item" href="../zh-Hans/index.html" data-lang="zh-Hans" hreflang="zh-Hans" lang="zh-Hans"><span>简体中文</span></a>
+<a class="menu-item" href="../zh-Hant/index.html" data-lang="zh-Hant" hreflang="zh-Hant" lang="zh-Hant"><span>繁體中文</span></a>
+<a class="menu-item" href="../es/index.html" data-lang="es" hreflang="es" lang="es"><span>Español</span></a>
+<a class="menu-item" href="../fr/index.html" data-lang="fr" hreflang="fr" lang="fr"><span>Français</span></a>
+<a class="menu-item" href="../de/index.html" data-lang="de" hreflang="de" lang="de"><span>Deutsch</span></a>
+<a class="menu-item" href="../pt/index.html" data-lang="pt" hreflang="pt" lang="pt"><span>Português</span></a>
+<a class="menu-item" href="../ru/index.html" data-lang="ru" hreflang="ru" lang="ru"><span>Русский</span></a>
+<a class="menu-item" href="../id/index.html" data-lang="id" hreflang="id" lang="id"><span>Bahasa Indonesia</span></a>
+<a class="menu-item" href="../vi/index.html" data-lang="vi" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a>
+<a class="menu-item" href="../th/index.html" data-lang="th" hreflang="th" lang="th"><span>ไทย</span></a>
+</div>
+<div class="menu-sep"></div>
+<a class="menu-item discord" href="https://discord.gg/Avw7aUVxqr" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Discord</a>
+<button class="menu-item" type="button" data-when="in" data-logout hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>退出登录</button>
+</div>
+</div>
+</div>
+</header>
+
+<main>
+<section class="hero">
+<div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="eyebrow">Pixel art editor for games</span>
+<h1><span class="highlight">像素画编辑器。</span></h1>
+<p class="lead">绘制帧、图层、部件和皮肤——每次保存都会同时写出 PNG 精灵图集和 Unity <code>.meta</code>。</p>
+<div class="buttons">
+<a class="btn expand open primary" id="main-download" href="#download"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span class="label">下载</span></a>
+<span class="row-break" aria-hidden="true"></span>
+<a class="btn expand" href="../en/guide.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span class="label">指南</span></a>
+<a class="btn expand github" href="https://github.com/1000Pro-1997/Chickxel" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="label">在 GitHub 上点星</span></a>
+<a class="btn expand discord" href="https://discord.gg/Avw7aUVxqr" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span class="label">Discord</span></a>
+<a class="btn expand instagram" href="https://www.instagram.com/chickxel/" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span class="label">Instagram</span></a>
+<a class="btn expand x" href="https://x.com/CHICKXEL" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg><span class="label">X</span></a>
+<a class="btn expand youtube" href="https://www.youtube.com/@CHICKXEL" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span class="label">YouTube</span></a>
+<a class="btn expand support" href="https://buymeacoffee.com/chickxel" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg><span class="label">支持</span></a>
+</div>
+<p class="os-links">直接下载：<a href="download.html?os=windows">Windows</a> · <a href="download.html?os=mac-arm64">macOS (Apple Silicon)</a> · <a href="download.html?os=mac-x64">macOS (Intel)</a> · <a href="download.html?os=linux-x64">Linux (x64)</a> · <a href="download.html?os=linux-arm64">Linux (ARM64)</a></p>
+<div class="facts"><span class="fact">免费</span><span class="fact">源码公开</span><span class="fact">Windows 10/11</span><span class="fact">macOS 12+</span><span class="fact">Linux</span><span class="fact">无需安装</span></div>
+</div>
+<div class="hero-board"><video src="../assets/hero.mp4" poster="../assets/hero.jpg" autoplay loop muted playsinline preload="metadata" width="1660" height="822" aria-label="Chickxel 编辑器：用自动图块画笔在瓦片地图上绘制地形（左侧为图块集，中间为画布，右侧为预览和楼层）"></video></div>
+</div>
+</section>
+
+<section class="section core" id="core">
+<div class="wrap">
+<div class="section-title"><span class="eyebrow">Key features</span><h2>主要功能</h2><p>最常用的功能，直接看演示。指南中的<a href="../en/guide.html#featured-common">快速上手</a>也有介绍。</p></div>
+<div class="core-grid">
+<a class="core-card" href="../en/guide.html#featured-ai-draw">
+<div class="core-card-head"><h3>用 AI 绘画</h3></div>
+<div class="core-card-media"><video src="../assets/feature-ai-draw.mp4" poster="../assets/feature-ai-draw.jpg" autoplay loop muted playsinline preload="metadata" aria-label="让 Codex 聊天画一个 32×32 的木桶，AI 在画布上把它画出来"></video></div>
+</a>
+<a class="core-card" href="../en/guide.html#featured-pixelate-convert">
+<div class="core-card-head"><span class="core-tag">像素化</span><h3>把图片变成像素画</h3></div>
+<div class="core-card-media"><video src="../assets/feature-pixelate.mp4" poster="../assets/feature-pixelate.jpg" autoplay loop muted playsinline preload="metadata" aria-label="将 AI 画的角色粘贴到像素化窗口，生成候选结果，并在放大视图中逐格与原图对比"></video></div>
+</a>
+<a class="core-card" href="../en/guide.html#model-pixel3d">
+<div class="core-card-head"><span class="core-tag">3D</span><h3>2D → 3D → 像素</h3></div>
+<div class="core-card-media"><video src="../assets/feature-pixel3d.mp4" poster="../assets/feature-pixel3d.jpg" autoplay loop muted playsinline preload="metadata" aria-label="在像素转 3D 窗口中，围绕正面图绘制侧面和顶面，在 3D 预览中搭出方块，旋转后再渲染回像素画"></video></div>
+</a>
+<a class="core-card" href="../en/guide.html#featured-effects">
+<div class="core-card-head"><span class="core-tag">动画效果</span><h3>效果</h3></div>
+<div class="core-card-media"><video src="../assets/feature-effects.mp4" poster="../assets/feature-effects.jpg" autoplay loop muted playsinline preload="metadata" aria-label="在效果窗口中为木桶精灵添加多个效果，设置帧范围并播放动画"></video></div>
+</a>
+<a class="core-card" href="../en/guide.html#featured-palette-web">
+<div class="core-card-head"><span class="core-tag">使用调色板</span><h3>导入 Lospec 调色板</h3></div>
+<div class="core-card-media"><video src="../assets/feature-palette.mp4" poster="../assets/feature-palette.jpg" autoplay loop muted playsinline preload="metadata" aria-label="在调色板网页窗口中浏览 Lospec 调色板，查看示例作品，并导入为新调色板"></video></div>
+</a>
+<a class="core-card" href="../en/guide.html#featured-palette-convert">
+<div class="core-card-head"><span class="core-tag">使用调色板</span><h3>用调色板重新上色</h3></div>
+<div class="core-card-media"><video src="../assets/feature-convert.mp4" poster="../assets/feature-convert.jpg" autoplay loop muted playsinline preload="metadata" aria-label="从调色板菜单打开“转换为调色板颜色”窗口，一边看前后对比预览，一边切换目标、颜色匹配规则（OKLab 色差最近色、亮度顺序、色相优先）和抖动，然后把角色转换为冷色调调色板"></video></div>
+</a>
+<a class="core-card" href="../en/guide.html#featured-skins">
+<div class="core-card-head"><span class="core-tag">皮肤</span><h3>切换角色皮肤</h3></div>
+<div class="core-card-media"><video src="../assets/feature-skins-character.mp4" poster="../assets/feature-skins-character.jpg" autoplay loop muted playsinline preload="metadata" aria-label="点击拆分为部件的角色的时间轴皮肤标签，从预览卡片中选择发型和服装皮肤"></video></div>
+</a>
+<a class="core-card" href="../en/guide.html#featured-pivot">
+<div class="core-card-head"><span class="core-tag">Unity 联动</span><h3>轴心同步</h3></div>
+<div class="core-card-media"><video src="../assets/feature-pivot.mp4" poster="../assets/feature-pivot.jpg" autoplay loop muted playsinline preload="metadata" aria-label="用轴心工具把 Body 图层的轴心移到脚下，显示 Shadow 图层和 Props 组各自的轴心（每个部件一个蓝点），再从时间轴画布标签编辑画布轴心，并将 Body 设为画布轴心代表图层（名称前显示王冠）"></video></div>
+</a>
+<a class="core-card" href="../en/guide.html#featured-export">
+<div class="core-card-head"><h3>导出</h3></div>
+<div class="core-card-media"><video src="../assets/feature-export-settings.mp4" poster="../assets/feature-export-settings.jpg" autoplay loop muted playsinline preload="metadata" aria-label="在导出窗口中将游戏引擎切换为 Unity，将皮肤切换为所选皮肤，把所有皮肤打包进一张图；再切换为每个皮肤一个文件，将写出 12 个文件；加大单元格间距时预览即时更新"></video></div>
+</a>
+</div>
+</div>
+</section>
+
+<section class="section alt" id="features">
+<div class="wrap">
+<div class="section-title"><span class="eyebrow">Features</span><h2>功能一览</h2><p>绘制可直接放进游戏的精灵，所需功能一应俱全。</p></div>
+<div class="features">
+<div class="card"><span class="num">01</span><h3>直接保存到 Unity</h3><p>每次保存都会写出 PNG 精灵图集和 Unity <code>.meta</code>（含切片和轴心）。可以直接在 Unity 项目文件夹里工作。</p></div>
+<div class="card"><span class="num">02</span><h3>帧 · 图层 · 标签</h3><p>在时间轴上管理帧和图层，用标签划分动画。通过洋葱皮和实时预览检查动作。</p></div>
+<div class="card"><span class="num">03</span><h3>部件和皮肤</h3><p>把角色拆成头、身体、手臂等部件来绘制，用皮肤更换服装和装备。还能导出 Unity Sprite Library。</p></div>
+<div class="card"><span class="num">04</span><h3>图层效果</h3><p>无需改动像素，即可添加描边、阴影、发光，或抖动、爆炸、淡出等动画效果。繁重的效果在后台计算，编辑器不会卡住。</p></div>
+<div class="card"><span class="num">05</span><h3>AI 聊天</h3><p>在自己的电脑上与 Claude Code 或 Codex 对话来绘制和编辑。使用你自己的账户，无需 API 密钥，每一步都可撤销。</p></div>
+<div class="card"><span class="num">06</span><h3>调色板和语言</h3><p>导入 Lospec 调色板，一步转换为调色板颜色。内置韩语和英语，也可以用 CSV 自行添加任何语言。</p></div>
+<div class="card"><span class="num">07</span><h3>脚本效果</h3><p>用 JavaScript 打造自己的效果和控件。来自陌生项目的脚本会在运行前请求许可。</p></div>
+<div class="card"><span class="num">08</span><h3>素材管理器</h3><p>将效果配方和渐变保存为素材包，或从在线目录中单独浏览、安装和更新。也可以提交你自己的素材。</p></div>
+<div class="card"><span class="num">09</span><h3>可调节的效果配方</h3><p>把多个效果组合成一个配方，只公开你想一起调节的设置。</p></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="download">
+<div class="wrap">
+<div class="section-title"><span class="eyebrow">Download</span><h2>下载</h2><p>解压即可运行。有新版本时应用会提醒你并自动更新。</p></div>
+<div class="downloads">
+<a class="download" href="download.html?os=windows"><strong>Windows</strong><span>Windows 10/11 · x64</span><span class="get"><svg class="icon" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>下载 zip</span></a>
+<a class="download" href="download.html?os=mac-arm64"><strong>macOS · Apple Silicon</strong><span>M1 或更新 · macOS 12+</span><span class="get"><svg class="icon" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>下载 zip</span></a>
+<a class="download" href="download.html?os=mac-x64"><strong>macOS · Intel</strong><span>Intel Mac · macOS 12+</span><span class="get"><svg class="icon" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>下载 zip</span></a>
+<a class="download" href="download.html?os=linux-x64"><strong>Linux · x64</strong><span>64 位 PC · Ubuntu、Fedora、Debian 等</span><span class="get"><svg class="icon" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>下载 zip</span></a>
+<a class="download" href="download.html?os=linux-arm64"><strong>Linux · ARM64</strong><span>64 位 ARM · Raspberry Pi 4/5 等</span><span class="get"><svg class="icon" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>下载 zip</span></a>
+</div>
+<div class="install">
+<div class="install-head"><h3>从终端安装</h3><div class="install-tabs" role="tablist" aria-label="从终端安装"><button type="button" role="tab" data-os="windows" aria-selected="true">Windows</button><button type="button" role="tab" data-os="mac" aria-selected="false">macOS</button><button type="button" role="tab" data-os="linux" aria-selected="false">Linux</button></div></div>
+<div data-pane="windows"><p>将下面这行粘贴到 <strong>PowerShell</strong> 并按 Enter，即可从 GitHub 下载最新版本、安装并启动。由于文件不是通过浏览器下载的，不会出现“Windows 已保护你的电脑”。</p><div class="cmd"><code>irm https://raw.githubusercontent.com/1000Pro-1997/Chickxel/main/install.ps1 | iex</code><button class="cmd-copy" type="button" title="复制" aria-label="复制"><svg class="icon copy" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="icon done" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></div></div>
+<div data-pane="mac"><p>将下面这行粘贴到<strong>终端</strong> App 并按 Enter，即可从 GitHub 下载适合你 Mac 芯片的最新版本，安装到 <code>/Applications</code> 并打开。</p><div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/1000Pro-1997/Chickxel/main/install.sh | sh</code><button class="cmd-copy" type="button" title="复制" aria-label="复制"><svg class="icon copy" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="icon done" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></div></div>
+<div data-pane="linux"><p>将下面这行粘贴到终端并按 Enter，即可从 GitHub 下载适合你 CPU 的最新版本，安装到 <code>~/.local/share/Chickxel</code>，添加到应用程序菜单并启动。</p><div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/1000Pro-1997/Chickxel/main/install.sh | sh</code><button class="cmd-copy" type="button" title="复制" aria-label="复制"><svg class="icon copy" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="icon done" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></div></div>
+</div>
+<p class="note-line">首次启动时如出现警告，请参阅<a href="download.html">首次启动帮助</a>。各版本的更新内容见<a href="https://github.com/1000Pro-1997/Chickxel/releases">版本发布</a>页面。</p>
+<div class="buttons note-line"><a class="btn discord" href="https://discord.gg/Avw7aUVxqr" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span>Bug 与想法：欢迎加入 Discord</span></a>
+<a class="btn support" href="https://buymeacoffee.com/chickxel" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg>支持 Chickxel 开发</a></div>
+<div class="supporters" hidden><h3>咖啡支持者</h3><p>衷心感谢每一位请 Chickxel 开发者喝咖啡的朋友。请咖啡时留下名字，就会显示在这里。</p><ul class="supporter-list"></ul></div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<span><strong>Chickxel</strong> · <a href="https://github.com/1000Pro-1997/Chickxel/blob/main/LICENSE">源码公开许可</a> · © 2026 천성훈 (1000Pro-1997) · 联系 <a href="mailto:chickxel@chickxel.com">chickxel@chickxel.com</a></span>
+<span><a href="https://github.com/1000Pro-1997/Chickxel">GitHub</a> · <a href="https://github.com/1000Pro-1997/Chickxel/releases">版本发布</a> · <a href="https://discord.gg/Avw7aUVxqr" target="_blank" rel="noopener">Discord</a> · <a href="https://github.com/1000Pro-1997/Chickxel/issues">反馈问题</a> · <a href="https://github.com/1000Pro-1997/Chickxel/blob/main/THIRD-PARTY-NOTICES.md">开源声明</a></span>
+</div>
+</footer>
+<script src="../nav.js?v=20261202"></script>
+<script src="../download.js?v=20261107"></script>
+</body>
+</html>

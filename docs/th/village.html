@@ -1,0 +1,194 @@
+<!doctype html>
+<!-- tools/build-docs.py가 docs/i18n/village.html(틀)·village.csv(언어별 문구)로 만든 파일입니다. 이 파일을 직접 고치지 말고 docs/i18n을 고친 뒤 다시 만드세요. -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>หมู่บ้าน Chickxel — Chickxel</title>
+<meta name="description" content="หมู่บ้าน Chickxel บ้านแสนสงบของเหล่าลูกเจี๊ยบ สร้างขึ้นเพื่อขอบคุณทุกคนที่สนับสนุน Chickxel และจะมีอัปเดตเพิ่มอีกเรื่อย ๆ">
+<link rel="canonical" href="https://chickxel.com/th/village">
+<link rel="alternate" hreflang="ko" href="https://chickxel.com/village">
+<link rel="alternate" hreflang="en" href="https://chickxel.com/en/village">
+<link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/village">
+<link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/village">
+<link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/village">
+<link rel="alternate" hreflang="es" href="https://chickxel.com/es/village">
+<link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/village">
+<link rel="alternate" hreflang="de" href="https://chickxel.com/de/village">
+<link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/village">
+<link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/village">
+<link rel="alternate" hreflang="id" href="https://chickxel.com/id/village">
+<link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/village">
+<link rel="alternate" hreflang="th" href="https://chickxel.com/th/village">
+<link rel="alternate" hreflang="x-default" href="https://chickxel.com/en/village">
+<script>
+// 처음 온 사람은 브라우저 언어로(이 쪽에 없는 언어면 영어). 고른 언어는 기억한다.
+(function () {
+  // 검색 엔진은 넘기지 않는다(로봇은 브라우저 언어가 대개 영어라 다른 언어 쪽이 늘 영어로 넘어가 색인되지 않음 — 언어별 쪽은 hreflang으로 알려 줌)
+  if (/bot|crawl|spider|slurp|yeti|daum|mediapartners/i.test(navigator.userAgent || '')) return;
+  var langs = ["ko", "en", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de", "pt", "ru", "id", "vi", "th"];
+  function find(code) {
+    code = String(code || '').toLowerCase();
+    var want = /^zh-(tw|hk|mo|hant)/.test(code) ? 'zh-hant' : /^zh/.test(code) ? 'zh-hans' : code.split('-')[0];
+    for (var i = 0; i < langs.length; i++) if (langs[i].toLowerCase() === want) return langs[i];
+    return null;
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('chickxel-lang'); } catch (e) {}
+  var want = saved && langs.indexOf(saved) >= 0 ? saved : null;
+  var browser = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+  for (var i = 0; !want && i < browser.length; i++) want = find(browser[i]);
+  want = want || 'en';
+  if (want !== 'th') location.replace('../' + (want === 'ko' ? '' : want + '/') + 'village.html' + location.search + location.hash);
+})();
+</script>
+<link rel="icon" href="../assets/icon-256.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../style.css?v=46a98a5683">
+<script src="/static/analytics.js" defer></script>
+</head>
+<body class="village-page">
+<header class="top">
+<div class="bar">
+<a class="brand" href="index.html"><span class="brand-mark"><img class="pixel" src="../assets/icon.png" alt=""></span><span class="brand-text">Chickxel</span></a>
+<nav class="nav" aria-label="เมนูหลัก">
+<a href="index.html">หน้าแรก</a>
+<a href="https://chickxel.com/gallery">แกลเลอรี</a>
+<a href="https://chickxel.com/packages">แอสเซต</a>
+<a href="../en/guide.html">คู่มือ</a>
+<a class="nav-village" href="village.html" aria-current="page">หมู่บ้าน Chickxel</a>
+</nav>
+<div class="account-menu" id="account-menu">
+<button class="account-btn" type="button" aria-expanded="false" aria-controls="account-dropdown"><span class="account-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="label">บัญชี</span><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="menu" id="account-dropdown" hidden>
+<div class="menu-head" data-when="in" hidden><span class="account-icon"></span><div><strong></strong><span></span></div></div>
+<a class="menu-item" data-when="in" href="https://chickxel.com/me" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>บัญชีของฉัน</a>
+<a class="menu-item" data-when="admin" href="https://chickxel.com/admin" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>ผู้ดูแล</a>
+<a class="menu-item" data-when="out" href="https://chickxel.com/login"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>เข้าสู่ระบบ</a>
+<div class="menu-sep"></div>
+<button class="menu-item lang-toggle" type="button" aria-expanded="false" aria-controls="lang-list"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>ภาษา</span><span class="lang-current" lang="th">ไทย</span><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="lang-list" id="lang-list" hidden>
+<a class="menu-item" href="../village.html" data-lang="ko" hreflang="ko" lang="ko"><span>한국어</span></a>
+<a class="menu-item" href="../en/village.html" data-lang="en" hreflang="en" lang="en"><span>English</span></a>
+<a class="menu-item" href="../ja/village.html" data-lang="ja" hreflang="ja" lang="ja"><span>日本語</span></a>
+<a class="menu-item" href="../zh-Hans/village.html" data-lang="zh-Hans" hreflang="zh-Hans" lang="zh-Hans"><span>简体中文</span></a>
+<a class="menu-item" href="../zh-Hant/village.html" data-lang="zh-Hant" hreflang="zh-Hant" lang="zh-Hant"><span>繁體中文</span></a>
+<a class="menu-item" href="../es/village.html" data-lang="es" hreflang="es" lang="es"><span>Español</span></a>
+<a class="menu-item" href="../fr/village.html" data-lang="fr" hreflang="fr" lang="fr"><span>Français</span></a>
+<a class="menu-item" href="../de/village.html" data-lang="de" hreflang="de" lang="de"><span>Deutsch</span></a>
+<a class="menu-item" href="../pt/village.html" data-lang="pt" hreflang="pt" lang="pt"><span>Português</span></a>
+<a class="menu-item" href="../ru/village.html" data-lang="ru" hreflang="ru" lang="ru"><span>Русский</span></a>
+<a class="menu-item" href="../id/village.html" data-lang="id" hreflang="id" lang="id"><span>Bahasa Indonesia</span></a>
+<a class="menu-item" href="../vi/village.html" data-lang="vi" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a>
+<a class="menu-item" href="../th/village.html" data-lang="th" hreflang="th" lang="th"><span>ไทย</span></a>
+</div>
+<div class="menu-sep"></div>
+<a class="menu-item discord" href="https://discord.gg/Avw7aUVxqr" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Discord</a>
+<button class="menu-item" type="button" data-when="in" data-logout hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>ออกจากระบบ</button>
+</div>
+</div>
+</div>
+</header>
+<div class="village-stage" id="stage">
+<canvas id="world" class="world" role="img" aria-label="หมู่บ้าน Chickxel"></canvas>
+<div class="world-names" id="world-names" aria-hidden="true"></div>
+
+<section class="village-card">
+<h1>หมู่บ้าน Chickxel</h1>
+<p>ขอบคุณทุกคนที่สนับสนุน Chickxel เราสร้างที่อยู่แสนสงบให้เหล่าลูกเจี๊ยบ และหมู่บ้านจะเติบโตขึ้นเรื่อย ๆ ในอัปเดตต่อไป</p>
+<ul class="village-keys pc">
+<li><kbd>WASD</kbd> <kbd>ปุ่มลูกศร</kbd> - เดิน</li>
+<li><kbd>คลิกขวา</kbd> - เดินไปที่นั่น</li>
+<li><kbd>คลิก</kbd> - ดู</li>
+<li><kbd>ลาก</kbd> - เลื่อนแผนที่</li>
+<li><kbd>ล้อเมาส์</kbd> - ซูม</li>
+</ul>
+<ul class="village-keys touch">
+<li><kbd>ลาก</kbd> - เดิน</li>
+<li><kbd>แตะ</kbd> - ดู</li>
+<li><kbd>จีบนิ้ว</kbd> - ซูม</li>
+</ul>
+<p id="village-art-error" role="status" hidden>โหลดภาพหมู่บ้านไม่ได้</p>
+<a class="btn support" href="https://buymeacoffee.com/chickxel" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg>เลี้ยงกาแฟแล้วย้ายเข้ามา</a>
+<button class="btn village-own" type="button" id="play-open">ลูกเจี๊ยบของฉัน</button>
+<button type="button" id="my-chick-open" hidden>ลูกเจี๊ยบของฉัน</button>
+</section>
+<aside class="village-residents folded" id="residents" aria-label="ผู้อยู่อาศัย">
+<div class="residents-head">
+<strong>ผู้อยู่อาศัย</strong><span id="resident-count"></span>
+<button type="button" class="residents-toggle" id="residents-toggle" aria-expanded="false" aria-controls="residents-body" title="ย่อหรือขยายรายชื่อผู้อยู่อาศัย" aria-label="ย่อหรือขยายรายชื่อผู้อยู่อาศัย"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+</div>
+<div class="residents-body" id="residents-body" hidden>
+<label class="residents-search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="resident-search" placeholder="ค้นหาชื่อ" aria-label="ค้นหาชื่อ" autocomplete="off"></label>
+<ul id="resident-list"></ul>
+<p class="residents-empty" id="residents-empty" hidden>หมู่บ้านยังว่างอยู่ รอผู้อยู่อาศัยคนแรก</p>
+<p class="residents-empty" id="residents-none" hidden>ไม่มีผู้อยู่อาศัยชื่อนี้</p>
+<p class="residents-empty" id="residents-error" hidden>โหลดรายชื่อผู้อยู่อาศัยไม่ได้</p>
+</div>
+</aside>
+
+<div class="village-zoom" role="group" aria-label="ซูม">
+<button type="button" id="zoom-in" title="ซูมเข้า" aria-label="ซูมเข้า"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
+<button type="button" id="zoom-out" title="ซูมออก" aria-label="ซูมออก"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+<button type="button" id="zoom-fit" title="ดูทั้งหมู่บ้าน" aria-label="ดูทั้งหมู่บ้าน"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></button>
+<button type="button" id="zoom-full" title="เต็มจอ" aria-label="เต็มจอ" aria-pressed="false"><svg class="icon full-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg><svg class="icon full-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg></button>
+</div>
+<div class="play-info" id="play-info" role="dialog" aria-live="polite" hidden></div>
+<aside class="play-panel" id="play-panel" aria-label="ลูกเจี๊ยบของฉัน" data-title="ลูกเจี๊ยบของฉัน" data-support="ยืนยันการสนับสนุน · แต่งลูกเจี๊ยบ" hidden></aside>
+<div class="play-build-bar" id="play-build-bar" hidden></div>
+<div class="play-joystick" id="play-joystick" aria-hidden="true" hidden><span></span></div>
+<section class="dungeon" id="dungeon" aria-label="ถ้ำใต้ดิน" hidden></section>
+<p class="play-toast" id="play-toast" role="status" aria-live="polite" hidden></p>
+<script type="application/json" id="play-text">{"crop.carrot":"แครอท","crop.cabbage":"กะหล่ำปลี","crop.wheat":"ข้าวสาลี","crop.tomato":"มะเขือเทศ","crop.pumpkin":"ฟักทอง","crop.sunflower":"ทานตะวัน","play.me":"ฉัน","play.fish":"ตกปลา","play.net":"จับผีเสื้อ","play.plant":"ปลูก","play.water":"รดน้ำ","play.harvest":"เก็บเกี่ยว","play.chop":"ตัดไม้","play.gather":"เก็บ","play.sit":"นั่ง","play.sleep":"นอนลง","play.up":"ลุกขึ้น","play.hop":"เล่น","play.open":"เปิดคลัง","play.got":"เข้าคลัง: {item}","play.missed":"หนีไปซะแล้ว…","play.storage":"คลัง","play.coins":"เหรียญ","play.sell":"ขายทั้งหมด","play.soldToday":"วันนี้ขายไปแล้ว พรุ่งนี้ขายได้อีก","play.sold":"ได้รับ {item} เหรียญ","play.shop":"ร้านค้า","play.build":"สร้าง","play.remove":"รื้อ","play.close":"ปิด","play.task":"งานอัตโนมัติ","task.none":"พักผ่อน","task.fish":"ตกปลา","task.farm":"ทำฟาร์ม","task.wood":"ตัดต้นไม้","task.gather":"เก็บของ","play.slot":"เพิ่มช่องคลังอีก 1 ช่อง","play.buy":"ซื้อ","play.price":"{item} เหรียญ","play.full":"คลังเต็มแล้ว ขายของเพื่อเพิ่มที่ว่าง","play.noCoins":"เหรียญไม่พอ","play.noItems":"ไม่มีวัตถุดิบในคลัง","play.guestBuild":"ผู้เยี่ยมชมสร้างไม่ได้ เข้าสู่ระบบเพื่อปูทาง","play.lotOnly":"สร้างได้เฉพาะบนที่ดินของผู้สนับสนุน","play.notYourLot":"นี่คือที่ดินของคนอื่น","play.noLot":"เลือกที่ดินของคุณก่อน","play.blocked":"สร้างตรงนั้นไม่ได้","play.public":"ที่ดินสาธารณะ","play.lotOf":"ที่ดินของ {item}","play.lotFree":"ที่ดินว่าง — ผู้สนับสนุนที่ยืนยันแล้วเลือกได้","play.pickLot":"เลือกที่ดินนี้","play.myLot":"ที่ดินของฉัน","play.regrow":"งอกใหม่ใน {item}","play.stump":"ตอไม้","play.sapling":"ต้นกล้า — โตใน {item}","play.ripe":"พร้อมเก็บเกี่ยว","play.growing":"กำลังโต — เหลือ {item}","play.emptyPlot":"แปลงว่าง","play.wait":"รอสักครู่","play.offline":"เชื่อมต่อเซิร์ฟเวอร์หมู่บ้านไม่ได้","play.waterSpot":"น้ำ","play.tree":"ต้นไม้","play.bush":"พุ่มไม้","play.bed":"เตียง","play.chair":"เก้าอี้","play.chest":"หีบ","play.sign":"ป้าย","play.cost":"ราคา","play.emptySlot":"ว่าง","play.fishSpot":"จุดตกปลา","play.residentsOnly":"เฉพาะผู้อยู่อาศัยในหมู่บ้านเท่านั้นที่ทำได้","play.away":"เก็บได้ระหว่างที่คุณไม่อยู่:","play.blueprint":"แบบร่าง","play.buildLeft":"เสร็จใน {item}","play.removeLeft":"รื้อเสร็จใน {item}","play.queued":"รอคิว (เริ่มใน {item})","play.cancel":"ยกเลิก","play.placed":"วางแบบร่างแล้ว แต่ละชิ้นใช้เวลาสร้าง 1 ชั่วโมง","play.removing":"ทำเครื่องหมายรื้อแล้ว ใช้เวลา 1 ชั่วโมงและไม่ได้อะไรคืน","item.wood":"ไม้","item.stone":"หิน","item.berry":"เบอร์รี","item.fish_carp":"ปลาไน","item.fish_goldfish":"ปลาทอง","item.fish_sweetfish":"ปลาอายุ","item.butterfly_yellow":"ผีเสื้อสีเหลือง","item.butterfly_pink":"ผีเสื้อสีชมพู","item.butterfly_white":"ผีเสื้อสีขาว","item.butterfly_blue":"ผีเสื้อสีฟ้า","item.butterfly_orange":"ผีเสื้อสีส้ม","build.dirt_path":"ทางดิน","build.stone_path":"ทางหิน","build.wood_floor":"พื้นไม้","build.gold_floor":"พื้นทอง","build.farm_plot":"แปลงผัก","build.rug":"พรม","build.wood_wall":"กำแพงไม้","build.stone_wall":"กำแพงหิน","build.fence":"รั้ว","build.chest":"หีบ","build.table":"โต๊ะ","build.chair":"เก้าอี้","build.bed":"เตียง","item.compost":"ปุ๋ยหมัก","item.cotton":"ฝ้าย","item.leather":"หนัง","item.iron":"เหล็ก","item.silver":"เงิน","item.gold":"ทอง","item.sword":"ดาบพื้นฐาน","item.mutton":"เนื้อแกะ","item.chicken_meat":"เนื้อไก่","item.feather":"ขนนก","item.gel":"เจล","item.meat_stew":"สตูว์เนื้อ","item.grilled_fish":"ปลาย่าง","item.berry_jam":"แยมเบอร์รี","item.veggie_soup":"ซุปผัก","item.pumpkin_pie":"พายฟักทอง","item.seed_cookie":"คุกกี้เมล็ดพืช","item.junk_porridge":"โจ๊กมั่ว","build.cook_pot":"หม้อและกองไฟ","creature.sheep":"แกะ","creature.chicken":"ไก่","creature.slime":"สไลม์","creatureDesc.sheep":"เดินเป็นฝูงกินหญ้าในทุ่ง","creatureDesc.chicken":"เดินต๊อก ๆ จิกเมล็ดพืชทั่วทุ่ง","creatureDesc.slime":"ชาวบ้านนุ่มนิ่มของชั้น 1 โดนตีก็ดุ๊กดิ๊ก โกรธก็ดุ๊กดิ๊ก ทิ้งเจลที่ใช้จุดไฟไว้","zone.meadow":"ทุ่งหญ้า","tag.raw":"วัตถุดิบ","tag.tool":"เครื่องมือ","tag.food":"ส่วนผสม","tag.meal":"อาหาร","tag.meat":"เนื้อ","tag.fish":"ปลา","tag.veg":"ผัก","tag.grain":"ธัญพืช","tag.fruit":"ผลไม้","buff.hunter":"นักล่า","buff.angler":"นักตกปลา","buff.swift":"ว่องไว","buff.gatherer":"นักเก็บของ","buff.lucky":"โชคดี","buff.farmer":"ชาวไร่","buffDesc.hunter":"ล่าได้ของ 2 เท่า","buffDesc.angler":"ปลาทองกินเบ็ดบ่อยขึ้น และบางครั้งได้เพิ่มอีก 1 ตัว","buffDesc.swift":"เดินเร็วขึ้น 1.5 เท่า","buffDesc.gatherer":"ตัดไม้และเก็บของได้เพิ่มอีก 1","buffDesc.lucky":"บางครั้งได้ของที่ได้รับเพิ่มอีก 1","buffDesc.farmer":"เก็บเกี่ยวได้เพิ่มอีก 1","play.hunt":"ล่า","play.respawn":"จับแล้ว — กลับมาใน {item}","play.dead":"จับไปแล้ว เดี๋ยวก็กลับมา","play.fireLeft":"ไฟดับใน {item}","play.fireOut":"ไฟดับแล้ว","play.light":"จุดไฟ (เจล 1)","play.lit":"จุดไฟแล้ว ลุกได้ 10 นาที","play.noGel":"ไม่มีเจล สไลม์ในถ้ำทำหล่นไว้","play.cook":"ทำอาหาร","play.cookPick":"เลือกส่วนผสม 4 อย่างจากคลัง แตะช่องที่ใส่แล้วเพื่อเอาออก","play.noFood":"ไม่มีส่วนผสมในคลัง","play.willMake":"จะได้: {item}","play.cooked":"ทำเสร็จแล้ว: {item}","play.needFire":"จุดไฟก่อนทำอาหาร","play.noFire":"ไฟดับแล้ว จุดด้วยเจลก่อน","play.notFood":"ใส่ได้เฉพาะส่วนผสมที่กินได้","play.notCook":"ทำอาหารที่นี่ไม่ได้","play.eat":"กิน","play.ate":"กินแล้ว: {item}","play.noBuff":"กินแล้วไม่มีผลอะไร","play.minutes":"{item} นาที","play.keepTools":"ขายทั้งหมดจะเก็บเครื่องมือ (ดาบ พลั่ว) ไว้ในคลัง","play.owned":"มีแล้ว","play.shopNote":"ร้านค้าขายแค่วัตถุดิบ ดาบและยาซื้อจากพ่อค้าในถ้ำ พลั่วจากเหมือง ส่วนผสมอาหารต้องปลูกและจับเอง","play.removeNote":"รื้อสิ่งที่สร้างเสร็จแล้วจะไม่ได้อะไรคืน ยกเลิกแบบร่างก่อนสร้างเสร็จจะได้วัตถุดิบคืน","codex.title":"สารานุกรม","codex.items":"วัตถุดิบและไอเทม","codex.meals":"อาหาร","codex.creatures":"มอนสเตอร์และสัตว์","codex.unknown":"???","codex.progress":"ค้นพบ {item}","codex.recipe":"สูตร","codex.hint":"คำใบ้: {item}","codex.need":"{item} ขึ้นไป","codex.without":"ไม่มี {item}","codex.junk":"ได้เมื่อส่วนผสมไม่ตรงกับสูตรใดเลย","codex.effect":"เมื่อกิน","codex.sell":"ขายได้ {item} เหรียญ","codex.notSold":"เครื่องมือขายไม่ได้","codex.zone":"ที่อยู่","codex.drops":"ของที่ดรอป","codex.locked":"ยังไม่ค้นพบ"}</script>
+<script type="application/json" id="item-text">{"item.berry_red":"เบอร์รีแดง","item.berry_blue":"เบอร์รีน้ำเงิน","play.bushOf":"พุ่มไม้ ({item})","play.lockSupporter":"เฉพาะผู้สนับสนุน","play.lockLogin":"เข้าสู่ระบบก่อน","play.lockLot":"เลือกที่ดินก่อน","desc.wood":"มาจากต้นไม้ แต่ไม่ใช่ต้นไม้อีกแล้ว ฟืนสายปรัชญา","desc.stone":"หิน หินจริง ๆ งานหลักคือนั่งนิ่ง ๆ","desc.compost":"อย่าถามเรื่องกลิ่น แต่แปลงผักชอบมันสุด ๆ","desc.cotton":"ดูเหมือนก้อนเมฆที่จับมาตากแห้ง แต่ก็แค่ฝ้ายนั่นแหละ","desc.leather":"ของขวัญอำลาจากแกะ จะขอบคุณก็สายไปแล้ว","desc.iron":"หนัก แกร่ง และขึ้นสนิมได้ โลหะของผู้ใหญ่","desc.silver":"แวววาวแต่ไม่ใช่ทอง มันรู้ตัวดี อย่าพูดถึงเลยนะ","desc.gold":"สำหรับคนรวยพอจะเอามาปูพื้นเดิน","desc.sword":"บอกว่าพื้นฐาน แต่ราคา 1500 เหรียญ สไลม์เกลียดที่สุด","desc.berry_red":"หวาน เปรี้ยว และแดง แก้มคุณก็แดงตามนิดหน่อย","desc.berry_blue":"ทำไมถึงเป็นสีน้ำเงิน? พุ่มไม้เองก็ไม่รู้","desc.fish_carp":"ขนมปลาไม่มีปลาอยู่ข้างใน แต่ปลาไนตัวนี้มีปลาเต็มตัว","desc.fish_goldfish":"ไม่ได้เป็นทองจริง แต่ขายได้ราคาเหมือนทอง","desc.fish_sweetfish":"ไม่ได้อายุยืนหรือหวานอะไร แต่ชื่อเก๋ใช่ย่อย","desc.butterfly_yellow":"กำลังจะไปส่งฤดูใบไม้ผลิล่วงหน้า","desc.butterfly_pink":"ระดับความน่ารัก: วัดไม่ได้","desc.butterfly_white":"เห็นแถวกะหล่ำปลีบ่อยจนน่าสงสัย","desc.butterfly_blue":"ลือกันว่านำโชค ลือกันนะ","desc.butterfly_orange":"แต่งตัวให้เข้ากับแครอท","desc.carrot":"กระต่ายต่อแถวรอแน่ ดีต่อสายตา มั้งนะ","desc.cabbage":"เป็นชั้น ๆ เหมือนหัวหอม แต่ไม่ทำให้น้ำตาไหล","desc.wheat":"ขนมปังก่อนจะเป็นขนมปัง ยังเยาว์และเปี่ยมความฝัน","desc.tomato":"ผลไม้หรือผัก? เก็บไว้เถียงกันทีหลังนะ","desc.pumpkin":"กลายเป็นรถม้าไม่สำเร็จ แต่กลายเป็นพายได้","desc.sunflower":"มองแต่ดวงอาทิตย์ เมล็ดเป็นขนมของลูกเจี๊ยบ","desc.mutton":"เนื้อแกะ หวังว่าแกะจะไม่ได้อ่านข้อความนี้","desc.chicken_meat":"เนื้อไก่ ลูกเจี๊ยบขอไม่แสดงความคิดเห็น","desc.feather":"เบาหวิว วันที่ลมแรงพยายามหนีออกจากคลัง","desc.gel":"สิ่งที่เหลือจากสไลม์ ติดไฟง่าย และติดไปทุกอย่าง","desc.meat_stew":"ตุ๋นช้า ๆ อิ่มท้อง ปลุกนักล่าในตัวคุณ","desc.grilled_fish":"ย่างจนเหลืองทอง ข่าวลือแพร่ไปทั่วหมู่ปลา","desc.berry_jam":"เบอร์รีเคี่ยวจนกลายเป็นความสุขล้วน ๆ ก้าวเท้าเบาสบาย","desc.veggie_soup":"ผักล้วน ๆ ได้ยินเสียงตัวเองสุขภาพดีขึ้นเลย","desc.pumpkin_pie":"ความฝันของฟักทองเป็นจริง โชคตามติดตัว","desc.seed_cookie":"อัดแน่นด้วยเมล็ดทานตะวัน มือปลูกผักยิ่งเก่งขึ้น","desc.junk_porridge":"ผลลัพธ์ของการทำอาหารแบบไม่มีสูตร กินได้ มั้งนะ","dungeon.cave":"ถ้ำ","dungeon.enter":"เข้าไป","dungeon.closed":"ในถ้ำยังเงียบอยู่ กลับมาใหม่อีกสักพัก","dungeon.exit":"ออก","dungeon.potionShop":"พ่อค้ายา","dungeon.weaponShop":"พ่อค้าอาวุธ","dungeon.elevator":"ลิฟต์เหมือง","dungeon.potions":"ยาฟื้นฟู {item}","dungeon.heal":"ฟื้นฟู {item} HP","dungeon.potionNote":"ลูกเจี๊ยบจะดื่มเองเมื่อ HP ต่ำกว่า 40% โดยเริ่มจากขวดเล็กที่สุดที่ฟื้นฟูได้พอ","dungeon.potionFull":"กระเป๋ายาเต็มแล้ว ใส่ได้ทั้งหมด 10 ขวด","dungeon.weaponNote":"ถ้ามีดาบในคลัง ลูกเจี๊ยบจะใช้ดาบสู้ พลังโจมตี {item}","dungeon.bought":"ซื้อแล้ว: {item}","dungeon.pickFloor":"เลือกชั้นที่จะลงไป การต่อสู้จะเกิดขึ้นเอง","dungeon.floor":"ชั้น {item}","dungeon.go":"ลงไป","dungeon.locked":"ผ่านชั้นก่อนหน้าเพื่อปลดล็อก","dungeon.cleared":"ผ่านแล้ว","dungeon.floorLocked":"ชั้นนั้นยังล็อกอยู่ ผ่านชั้นก่อนหน้าก่อน","dungeon.rest":"กำลังพักหายใจ… ลงไปอีกได้ใน {item}","dungeon.noPotions":"ไม่มียาฟื้นฟูเลย ลงไปมือเปล่าเสี่ยงนะ","dungeon.skip":"ข้าม","dungeon.win":"ผ่านชั้น {item} แล้ว!","dungeon.lose":"หมดสติ…","dungeon.loseNote":"ของที่ได้จากมอนสเตอร์หล่นหายหมด คุณตื่นขึ้นกลางหมู่บ้าน","dungeon.unlocked":"ชั้นถัดไปเปิดแล้ว","dungeon.allClear":"ผ่านชั้นลึกที่สุดแล้ว ฮีโร่แห่งถ้ำ!","dungeon.gains":"ของที่ได้","dungeon.noGains":"รอบนี้ไม่ได้อะไร","dungeon.lost":"ทิ้งไว้เพราะคลังเต็ม: {item}","dungeon.usedPotions":"ยาที่ใช้: {item}","dungeon.back":"กลับล็อบบี้","dungeon.wake":"ตื่นในหมู่บ้าน","dungeon.hp":"HP","dungeon.atk":"พลังโจมตี","dungeon.poison":"พิษ","zone.cave":"ถ้ำชั้น {item}","codex.stats":"ค่าสถานะ","item.potion_small":"ยาฟื้นฟูเล็ก","item.potion_medium":"ยาฟื้นฟูกลาง","item.potion_large":"ยาฟื้นฟูใหญ่","item.poison_gel":"เจลพิษ","item.slime_crown":"มงกุฎสไลม์","desc.potion_small":"ฟื้นฟู 25 HP ฉลากบอกว่ารสสตรอว์เบอร์รี ยังไม่มีใครเช็ก","desc.potion_medium":"ฟื้นฟู 60 HP ขวดใหญ่ขึ้น ความกล้าเพิ่มขึ้นนิดนึง","desc.potion_large":"ฟื้นฟู 150 HP ดื่มแล้วท้องกระฉอก เหมือนสไลม์","desc.poison_gel":"เจลสีม่วงจากสไลม์พิษ แตะแล้วซ่า ๆ ไปแตะทำไมล่ะ?","desc.slime_crown":"มงกุฎของราชาสไลม์ ทองแท้ แต่ยังเหนียวหนึบนิด ๆ","creature.poison_slime":"สไลม์พิษ","creature.king_slime":"ราชาสไลม์","creatureDesc.poison_slime":"สีม่วงไม่ใช่แฟชั่น แต่คือคำเตือน แตะทีเดียวซ่าไปหลายเทิร์น","creatureDesc.king_slime":"ผู้ปกครองชั้น 3 มงกุฎทองแท้ ตัวเป็นเจลแท้ และขนาดก็ใหญ่จริง ๆ","mine.title":"เหมือง","mine.closed":"เหมืองยังปิดอยู่ กลับมาใหม่อีกสักพัก","mine.merchant":"พ่อค้าพลั่ว","dungeon.ride":"ขึ้น","mine.keep":"ขุดต่อ","mine.holding":"พลั่วที่ใช้: {item}","mine.none":"ไม่มีพลั่ว","mine.chance":"โอกาสเจอแร่ {item}","mine.noPickaxe":"ต้องมีพลั่วถึงจะขุดได้ ซื้อพลั่วไม้จากพ่อค้าพลั่ว","mine.pickaxes":"พลั่ว","mine.craftHint":"ทำที่ทั่งตีเหล็ก","mine.note":"พลั่วยิ่งดียิ่งเจอแร่แทนหินบ่อยขึ้น พลั่วที่ดีที่สุดในคลังจะถูกใช้อัตโนมัติ","craft.open":"ประดิษฐ์","craft.make":"สร้าง","craft.done":"ประดิษฐ์แล้ว: {item}","craft.notMine":"ใช้ทั่งตีเหล็กได้เฉพาะในที่ดินของคุณ","craft.notAnvil":"ที่นี่ไม่มีทั่งตีเหล็ก","craft.note":"วัตถุดิบจะถูกหักจากคลัง และพลั่วใหม่จะเข้าคลัง","build.anvil":"ทั่งตีเหล็ก","item.copper":"ทองแดง","item.diamond":"เพชร","item.wood_pickaxe":"พลั่วไม้","item.stone_pickaxe":"พลั่วหิน","item.iron_pickaxe":"พลั่วเหล็ก","item.diamond_pickaxe":"พลั่วเพชร","desc.copper":"สีเหมือนเหรียญ แต่ไม่มีแผนจะเป็นเหรียญ","desc.diamond":"บอสใหญ่แห่งความวิบวับ รอในก้อนหินมาหลายร้อยปีเพื่อช่วงเวลานี้","desc.wood_pickaxe":"ความกล้าที่จะขุดหินด้วยไม้ ใช้ได้ดีเกินคาด","desc.stone_pickaxe":"หินปะทะหิน หินไม่ปรานีหินด้วยกัน","desc.iron_pickaxe":"พลั่วของผู้ใหญ่ หินสะดุ้งตั้งแต่ยังไม่ทันเหวี่ยง","desc.diamond_pickaxe":"ขุดเพชรด้วยเพชร หรูหราหรือคุ้มค่า? คุณตัดสินเอง"}</script>
+</div>
+<dialog class="my-chick" id="my-chick" aria-labelledby="my-chick-title">
+<h2 id="my-chick-title">ลูกเจี๊ยบของฉัน</h2>
+<p class="my-chick-status" id="my-chick-status" role="status" aria-live="polite"
+  data-loading="กำลังโหลดลูกเจี๊ยบของคุณ" data-error="เกิดข้อผิดพลาด ลองใหม่อีกครั้งในอีกสักครู่" data-sent="หากมีการบริจาคที่เชื่อมกับบัญชีนี้ได้ เราจะส่งรหัสทางอีเมล รหัสหมดอายุใน 10 นาที"
+  data-bad-code="รหัสไม่ถูกต้องหรือหมดอายุ ตรวจสอบรหัสหรือขอรหัสใหม่" data-saved="บันทึกการตั้งค่าลูกเจี๊ยบแล้ว" data-ineligible="การแต่งตัวและการแสดงต่อสาธารณะถูกพักไว้ เพราะตอนนี้ไม่มีการบริจาคที่เชื่อมไว้ซึ่งมีสิทธิ์"></p>
+<a class="btn" id="my-chick-login" href="/login" hidden>เข้าสู่ระบบ</a>
+<button type="button" class="btn" id="my-chick-start" hidden>ยืนยันการสนับสนุน</button>
+<form id="my-chick-email" hidden>
+<fieldset><legend>ยืนยันการสนับสนุน</legend>
+<p>เราใช้อีเมลเพื่อตรวจสอบการบริจาคและส่งรหัสเท่านั้น และจะไม่แสดงในหมู่บ้าน <a href="/privacy">นโยบายความเป็นส่วนตัว</a></p>
+<label>อีเมลที่ใช้บริจาค<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+<button class="btn" type="submit">ส่งรหัสยืนยัน</button>
+</fieldset>
+</form>
+<form id="my-chick-code" hidden>
+<fieldset><legend>ยืนยันอีเมล</legend>
+<label>รหัสยืนยัน 6 หลัก<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+<button class="btn" type="submit">เชื่อมกับบัญชีของฉัน</button>
+<button class="btn" type="button" id="my-chick-retry">กรอกอีเมลใหม่</button>
+</fieldset>
+</form>
+<form id="my-chick-edit" hidden>
+<fieldset><legend>แต่งลูกเจี๊ยบของฉัน</legend>
+<img class="my-chick-preview pixel" id="my-chick-preview" alt="">
+<label>ลุคลูกเจี๊ยบ<select name="mascot">
+<option value="original">ดั้งเดิม</option><option value="knight">อัศวิน</option>
+<option value="wizard">พ่อมด</option><option value="pirate">โจรสลัด</option>
+<option value="viking">ไวกิ้ง</option><option value="ninja">นินจา</option>
+<option value="king">ราชา</option><option value="astronaut">นักบินอวกาศ</option>
+<option value="archer">นักธนู</option><option value="healer">นักบวช</option>
+<option value="gamer">เกมเมอร์</option><option value="painter">จิตรกร</option>
+<option value="designer">ดีไซเนอร์</option><option value="hatch">เพิ่งฟักออกจากไข่</option>
+</select></label>
+<label>พืชในแปลง<select name="crop">
+<option value="carrot">แครอท</option><option value="cabbage">กะหล่ำปลี</option>
+<option value="wheat">ข้าวสาลี</option><option value="tomato">มะเขือเทศ</option>
+<option value="pumpkin">ฟักทอง</option><option value="sunflower">ทานตะวัน</option>
+</select></label>
+<label class="my-chick-check"><input name="public" type="checkbox">แสดงลูกเจี๊ยบและชื่อ Chickxel ของฉันในหมู่บ้าน</label>
+<button class="btn" type="submit">บันทึก</button>
+</fieldset>
+</form>
+<button class="btn" type="button" id="my-chick-close">ปิด</button>
+</dialog>
+<dialog class="village-codex" id="village-codex" aria-labelledby="codex-title"></dialog>
+<script src="../nav.js?v=20261202"></script>
+<script src="../village.js?v=20261201e" data-world="../assets/village/world.json?v=b38b3e239f" data-atlas="../assets/village/world.png?v=1063a43b91"></script>
+<script src="../village-chick.js?v=20261129b"></script>
+</body>
+</html>

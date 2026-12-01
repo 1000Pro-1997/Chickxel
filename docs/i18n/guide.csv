@@ -5,8 +5,6 @@ head.3.content,Chickxel은 Unity 2D 게임을 위한 무료 픽셀 아트 편집
 head.4.content,사용 가이드 — Chickxel,Guide — Chickxel
 head.5.content,Chickxel은 Unity 2D 게임을 위한 무료 픽셀 아트 편집기입니다. 프레임·레이어·자식 레이어·스킨을 그리고 저장할 때 PNG 스프라이트 시트와 Unity .meta를 함께 내보냅니다. Windows·macOS·Linux.,"Chickxel is a free pixel art editor for Unity 2D games. Draw frames, layers, child layers and skins, and export a PNG sprite sheet with Unity .meta every time you save. Windows, macOS and Linux."
 head.6.content,https://chickxel.com/assets/hero.jpg,https://chickxel.com/assets/hero.jpg
-head.canonical,https://chickxel.com/guide,https://chickxel.com/en/guide
-head.7.script,  if (want !== 'ko') location.replace('en/' + 'guide.html' + location.search + location.hash);,  if (want !== 'en') location.replace('../' + 'guide.html' + location.search + location.hash);
 nav.main,주 메뉴,Main menu
 nav.home,홈,Home
 nav.gallery,갤러리,Gallery
@@ -108,7 +106,7 @@ guide-home.10,"<a href=""#featured-ai-draw""><strong>AI로 그림 그리기</str
 guide-home.11,"<a href=""#featured-effects""><strong>레이어 효과로 애니메이션 만들기</strong></a>","<a href=""#featured-effects""><strong>Animate with layer effects</strong></a>"
 guide-home.12,"<a href=""#featured-skins""><strong>스킨 바꿔 끼우기</strong></a>","<a href=""#featured-skins""><strong>Switch skins</strong></a>"
 guide-home.13,"<a href=""#featured-export""><strong>스프라이트 시트 내보내기</strong></a>","<a href=""#featured-export""><strong>Export a sprite sheet</strong></a>"
-guide-home.14,"앱에서 {{key:도움말/대상 도움말}}을 누르고 궁금한 단추나 칸을 누르면 그 설명이 바로 열립니다. 기능 이름을 알면 왼쪽 검색에 입력하세요.","In the app, press {{key:도움말/대상 도움말}} and click any button or field to open its explanation. If you know the feature name, type it in the search box on the left."
+guide-home.14,앱에서 {{key:도움말/대상 도움말}}을 누르고 궁금한 단추나 칸을 누르면 그 설명이 바로 열립니다. 기능 이름을 알면 왼쪽 검색에 입력하세요.,"In the app, press {{key:도움말/대상 도움말}} and click any button or field to open its explanation. If you know the feature name, type it in the search box on the left."
 language-fix.6,"
 <span><strong>Chickxel</strong> · <a href=""https://github.com/1000Pro-1997/Chickxel/blob/main/LICENSE"">소스 공개 라이선스</a> · © 2026 천성훈 (1000Pro-1997) · 문의 <a href=""mailto:chickxel@chickxel.com"">chickxel@chickxel.com</a></span>
 <span><a href=""https://github.com/1000Pro-1997/Chickxel"">GitHub</a> · <a href=""https://github.com/1000Pro-1997/Chickxel/releases"">릴리스</a> · <a href=""https://discord.gg/Avw7aUVxqr"" target=""_blank"" rel=""noopener"">Discord</a> · <a href=""https://github.com/1000Pro-1997/Chickxel/issues"">문제 신고</a> · <a href=""https://github.com/1000Pro-1997/Chickxel/blob/main/THIRD-PARTY-NOTICES.md"">오픈 소스 고지</a></span>

@@ -10,6 +10,12 @@ Sources (docs/i18n/):
                                        `dotnet run --project tools/GuideShots -- --shortcuts docs/i18n/shortcuts.json`);
                                        the website shows ⌘⌥⇧ on macOS and the app's F1 guide shows the user's own keys
                  {{selected:<lang>}}   " selected" on the page of that language (language picker)
+                 {{canonical}}         this page's address in this language (https://chickxel.com/<lang>/<page>)
+                 {{alternates}}        <link rel="alternate" hreflang> for every language of this page + x-default (English)
+                 {{langscript}}        script that sends a first visit to the browser's language (or the remembered
+                                       chickxel-lang choice) among this page's languages, English otherwise
+                 {{langmenu}}          account-menu language row ({{nav.language}} + current language) and the
+                                       folded two-column list of this page's languages (names in LANGUAGE_NAMES)
                  {{MainStrings.Name}}  an app string (src/Chickxel.App/Localization or
                  {{UiStrings.Name}}    src/Chickxel.Core/Localization <Table>.resx / <Table>.<lang>.resx),
                                        so tool and menu names match the app
@@ -28,8 +34,9 @@ Sources (docs/i18n/):
                Text inside an element with class="nolink" (e.g. <span class="nolink">연필</span> for an icon name)
                is never linked.
 
-Output: docs/<page>.html for Korean and docs/<lang>/<page>.html for every other column,
-then `tools/build-help.py` regenerates src/Chickxel.App/Assets/Help/help.<lang>.json.
+Output: docs/<page>.html for Korean and docs/<lang>/<page>.html for every other column, docs/sitemap.xml for every
+page and language, then `tools/build-help.py` regenerates src/Chickxel.App/Assets/Help/help.<lang>.json.
+Pages of a language that has no guide link to the English guide. App strings of a language the app lacks are English.
 
     python tools/build-docs.py           # write pages + in-app guide
     python tools/build-docs.py --check   # exit 1 if a page is out of date, a key is unknown/unused,
@@ -59,6 +66,15 @@ PLACEHOLDER = re.compile(r"\{\{(key:[^{}]+|[\w.:\-]+)\}\}")
 INCLUDE = re.compile(r"^\{\{include:([\w./\-]+)\}\}[ \t]*\r?$", re.M)
 SHORTCUTS = SRC / "shortcuts.json"
 MODIFIERS = ("Ctrl", "Control", "Meta", "Alt", "Shift")
+SITE = "https://chickxel.com/"
+# 언어 메뉴에 보일 이름(그 언어 자신의 표기) — 앱의 LanguagePicker.CommonLanguages와 같은 차례.
+LANGUAGE_NAMES = {
+    "ko": "한국어", "en": "English", "ja": "日本語", "zh-Hans": "简体中文", "zh-Hant": "繁體中文", "es": "Español",
+    "fr": "Français", "de": "Deutsch", "pt": "Português", "ru": "Русский", "id": "Bahasa Indonesia", "vi": "Tiếng Việt", "th": "ไทย",
+}
+GLOBE = ('<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/>'
+         '<path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>')
+CHEVRON = '<svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
 
 _resx_cache: dict[tuple[str, str], dict[str, str]] = {}
 _shortcuts: dict[str, list[str]] | None = None
@@ -100,7 +116,10 @@ def resx(table: str, lang: str) -> dict[str, str]:
 
     values = load(base)
     if lang != BASE_LANG:
-        values = {**values, **load(base.with_name(f"{table}.{lang}.resx"))}
+        # 앱에 그 언어 문구가 없으면 영어(앱 화면과 같음), 있으면 그 위에 덮는다.
+        values = {**values, **load(base.with_name(f"{table}.en.resx"))}
+        if lang != "en":
+            values = {**values, **load(base.with_name(f"{table}.{lang}.resx"))}
     _resx_cache[(table, lang)] = values
     return values
 
@@ -180,7 +199,64 @@ def term_names(t: dict[str, dict[str, str]], lang: str) -> list[str]:
     return [n.strip() for n in cell(t["names"], lang).split("|") if n.strip()]
 
 
-def render(template: str, strings: dict[str, dict[str, str]], lang: str, page: str, used: set[str]) -> str:
+def page_file(page: str) -> str:
+    """그 쪽의 파일 이름(첫 쪽은 폴더 주소 그대로라 빈 값)."""
+    return "" if page == "index" else f"{page}.html"
+
+
+def page_url(page: str, lang: str) -> str:
+    """검색 엔진에 알리는 주소(Cloudflare Pages는 .html 없이도 연다)."""
+    return SITE + ("" if lang == BASE_LANG else f"{lang}/") + ("" if page == "index" else page)
+
+
+def lang_script(page: str, lang: str, langs: list[str]) -> str:
+    """
+    처음 온 사람을 브라우저 언어(navigator.languages 차례)의 쪽으로, 고른 언어(chickxel-lang)가 있으면 그 쪽으로 보낸다.
+    그 쪽에 없는 언어면 영어. 중국어는 zh-TW·zh-HK·zh-Hant → 번체, 나머지 zh → 간체, 그 밖은 첫 부분(pt-BR → pt)으로 찾는다.
+    """
+    root = "" if lang == BASE_LANG else "../"
+    return f"""// 처음 온 사람은 브라우저 언어로(이 쪽에 없는 언어면 영어). 고른 언어는 기억한다.
+(function () {{
+  // 검색 엔진은 넘기지 않는다(로봇은 브라우저 언어가 대개 영어라 다른 언어 쪽이 늘 영어로 넘어가 색인되지 않음 — 언어별 쪽은 hreflang으로 알려 줌)
+  if (/bot|crawl|spider|slurp|yeti|daum|mediapartners/i.test(navigator.userAgent || '')) return;
+  var langs = {json.dumps(langs)};
+  function find(code) {{
+    code = String(code || '').toLowerCase();
+    var want = /^zh-(tw|hk|mo|hant)/.test(code) ? 'zh-hant' : /^zh/.test(code) ? 'zh-hans' : code.split('-')[0];
+    for (var i = 0; i < langs.length; i++) if (langs[i].toLowerCase() === want) return langs[i];
+    return null;
+  }}
+  var saved = null;
+  try {{ saved = localStorage.getItem('chickxel-lang'); }} catch (e) {{}}
+  var want = saved && langs.indexOf(saved) >= 0 ? saved : null;
+  var browser = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+  for (var i = 0; !want && i < browser.length; i++) want = find(browser[i]);
+  want = want || 'en';
+  if (want !== '{lang}') location.replace('{root}' + (want === '{BASE_LANG}' ? '' : want + '/') + '{page_file(page)}' + location.search + location.hash);
+}})();"""
+
+
+def alternates(page: str, langs: list[str]) -> str:
+    lines = [f'<link rel="alternate" hreflang="{l}" href="{page_url(page, l)}">' for l in langs]
+    lines.append(f'<link rel="alternate" hreflang="x-default" href="{page_url(page, "en")}">')
+    return "\n".join(lines)
+
+
+def lang_menu(page: str, lang: str, langs: list[str], label: str) -> str:
+    """계정 메뉴의 언어: 지금 언어를 보이는 한 줄(누르면 펼침) + 두 칸으로 놓은 언어 목록(언어가 많아도 메뉴가 길어지지 않게)."""
+    root = "" if lang == BASE_LANG else "../"
+    items = []
+    for l in langs:
+        href = root + ("" if l == BASE_LANG else f"{l}/") + (page_file(page) or "index.html")
+        name = LANGUAGE_NAMES[l]
+        items.append(f'<a class="menu-item" href="{href}" data-lang="{l}" hreflang="{l}" lang="{l}"><span>{name}</span></a>')
+    return (f'<button class="menu-item lang-toggle" type="button" aria-expanded="false" aria-controls="lang-list">{GLOBE}'
+            f'<span>{html.escape(label)}</span><span class="lang-current" lang="{lang}">{LANGUAGE_NAMES[lang]}</span>{CHEVRON}</button>\n'
+            f'<div class="lang-list" id="lang-list" hidden>\n' + "\n".join(items) + "\n</div>")
+
+
+def render(template: str, strings: dict[str, dict[str, str]], lang: str, page: str, used: set[str], langs: list[str],
+           guide_langs: list[str]) -> str:
     root = "" if lang == BASE_LANG else "../"
 
     def value(key: str, depth: int) -> str:
@@ -188,6 +264,15 @@ def render(template: str, strings: dict[str, dict[str, str]], lang: str, page: s
             return root
         if key == "lang":
             return lang
+        if key == "canonical":
+            return page_url(page, lang)
+        if key == "alternates":
+            return alternates(page, langs)
+        if key == "langscript":
+            return lang_script(page, lang, langs)
+        if key == "langmenu":
+            used.add("nav.language")
+            return lang_menu(page, lang, langs, cell(strings["nav.language"], lang))
         if key == "glossary":
             return glossary_table()
         if key.startswith("toc:"):
@@ -228,6 +313,9 @@ def render(template: str, strings: dict[str, dict[str, str]], lang: str, page: s
     terms = glossary_terms(strings, page)
     used.update(k for k in strings if TERM_KEY.match(k))
     text = fill_toc(expand(template, 0), page)
+    # 가이드가 없는 언어의 쪽은 가이드 링크를 영어 가이드로.
+    if page != "guide" and lang not in guide_langs:
+        text = text.replace('href="guide.html', 'href="../en/guide.html')
     return link_terms(text, terms, lang, page) if terms else text
 
 
@@ -441,13 +529,19 @@ def main() -> int:
     check = "--check" in sys.argv[1:]
     stale: list[str] = []
     version = style_version()
+    guide_langs = page_strings("guide")[0] if (SRC / "guide.csv").exists() else []
+    sitemap: list[tuple[str, list[str]]] = []
     for template_path in sorted(SRC.glob("*.html")):
         page = template_path.stem
         langs, strings = page_strings(page)
+        unknown = [l for l in langs if l not in LANGUAGE_NAMES]
+        if unknown:
+            raise SystemExit(f"{page}.csv: add the language name of {', '.join(unknown)} to LANGUAGE_NAMES")
+        sitemap.append((page, langs))
         template = load_template(template_path)
         used: set[str] = set()
         for lang in langs:
-            text = STYLE_REF.sub(lambda m: m.group(1) + version, render(template, strings, lang, page, used))
+            text = STYLE_REF.sub(lambda m: m.group(1) + version, render(template, strings, lang, page, used, langs, guide_langs))
             text = VILLAGE_ART_REF.sub(village_art_version, text)
             if lang == BASE_LANG and (problems := lint_guide(text, page)):
                 print("\n".join(problems), file=sys.stderr)
@@ -465,6 +559,23 @@ def main() -> int:
         if unused:
             print(f"{page}.csv: unused keys: {', '.join(unused)}", file=sys.stderr)
             return 1
+    # sitemap.xml: 모든 쪽·언어(서로의 hreflang 포함)와 서버 쪽(갤러리·에셋).
+    entries = []
+    for page, langs in sorted(sitemap, key=lambda p: ["index", "guide", "download", "village"].index(p[0])
+                              if p[0] in ("index", "guide", "download", "village") else 99):
+        links = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{page_url(page, l)}"/>' for l in langs)
+        entries += [f"  <url>\n    <loc>{page_url(page, l)}</loc>{links}\n  </url>" for l in langs]
+    entries += [f"  <url>\n    <loc>{SITE}{p}</loc>\n  </url>" for p in ("gallery", "packages")]
+    sitemap_text = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+                    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+                    + "\n".join(entries) + "\n</urlset>\n")
+    sitemap_path = DOCS / "sitemap.xml"
+    if not sitemap_path.exists() or sitemap_path.read_text(encoding="utf-8") != sitemap_text:
+        if check:
+            stale.append(str(sitemap_path.relative_to(ROOT)))
+        else:
+            sitemap_path.write_text(sitemap_text, encoding="utf-8")
+            print(f"wrote {sitemap_path.relative_to(ROOT)}")
     not_found = DOCS / "404.html"
     if not_found.exists():
         text = not_found.read_text(encoding="utf-8")

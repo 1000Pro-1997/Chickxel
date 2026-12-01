@@ -1,0 +1,194 @@
+<!doctype html>
+<!-- tools/build-docs.py가 docs/i18n/village.html(틀)·village.csv(언어별 문구)로 만든 파일입니다. 이 파일을 직접 고치지 말고 docs/i18n을 고친 뒤 다시 만드세요. -->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Chickxel 村莊 — Chickxel</title>
+<meta name="description" content="Chickxel 村莊是為了感謝所有支持 Chickxel 的人而打造的小雞們的寧靜家園。更多更新即將到來。">
+<link rel="canonical" href="https://chickxel.com/zh-Hant/village">
+<link rel="alternate" hreflang="ko" href="https://chickxel.com/village">
+<link rel="alternate" hreflang="en" href="https://chickxel.com/en/village">
+<link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/village">
+<link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/village">
+<link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/village">
+<link rel="alternate" hreflang="es" href="https://chickxel.com/es/village">
+<link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/village">
+<link rel="alternate" hreflang="de" href="https://chickxel.com/de/village">
+<link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/village">
+<link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/village">
+<link rel="alternate" hreflang="id" href="https://chickxel.com/id/village">
+<link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/village">
+<link rel="alternate" hreflang="th" href="https://chickxel.com/th/village">
+<link rel="alternate" hreflang="x-default" href="https://chickxel.com/en/village">
+<script>
+// 처음 온 사람은 브라우저 언어로(이 쪽에 없는 언어면 영어). 고른 언어는 기억한다.
+(function () {
+  // 검색 엔진은 넘기지 않는다(로봇은 브라우저 언어가 대개 영어라 다른 언어 쪽이 늘 영어로 넘어가 색인되지 않음 — 언어별 쪽은 hreflang으로 알려 줌)
+  if (/bot|crawl|spider|slurp|yeti|daum|mediapartners/i.test(navigator.userAgent || '')) return;
+  var langs = ["ko", "en", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de", "pt", "ru", "id", "vi", "th"];
+  function find(code) {
+    code = String(code || '').toLowerCase();
+    var want = /^zh-(tw|hk|mo|hant)/.test(code) ? 'zh-hant' : /^zh/.test(code) ? 'zh-hans' : code.split('-')[0];
+    for (var i = 0; i < langs.length; i++) if (langs[i].toLowerCase() === want) return langs[i];
+    return null;
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('chickxel-lang'); } catch (e) {}
+  var want = saved && langs.indexOf(saved) >= 0 ? saved : null;
+  var browser = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+  for (var i = 0; !want && i < browser.length; i++) want = find(browser[i]);
+  want = want || 'en';
+  if (want !== 'zh-Hant') location.replace('../' + (want === 'ko' ? '' : want + '/') + 'village.html' + location.search + location.hash);
+})();
+</script>
+<link rel="icon" href="../assets/icon-256.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../style.css?v=46a98a5683">
+<script src="/static/analytics.js" defer></script>
+</head>
+<body class="village-page">
+<header class="top">
+<div class="bar">
+<a class="brand" href="index.html"><span class="brand-mark"><img class="pixel" src="../assets/icon.png" alt=""></span><span class="brand-text">Chickxel</span></a>
+<nav class="nav" aria-label="主選單">
+<a href="index.html">首頁</a>
+<a href="https://chickxel.com/gallery">作品集</a>
+<a href="https://chickxel.com/packages">資源</a>
+<a href="../en/guide.html">使用指南</a>
+<a class="nav-village" href="village.html" aria-current="page">Chickxel 村莊</a>
+</nav>
+<div class="account-menu" id="account-menu">
+<button class="account-btn" type="button" aria-expanded="false" aria-controls="account-dropdown"><span class="account-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="label">帳戶</span><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="menu" id="account-dropdown" hidden>
+<div class="menu-head" data-when="in" hidden><span class="account-icon"></span><div><strong></strong><span></span></div></div>
+<a class="menu-item" data-when="in" href="https://chickxel.com/me" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>我的帳戶</a>
+<a class="menu-item" data-when="admin" href="https://chickxel.com/admin" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>管理</a>
+<a class="menu-item" data-when="out" href="https://chickxel.com/login"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>登入</a>
+<div class="menu-sep"></div>
+<button class="menu-item lang-toggle" type="button" aria-expanded="false" aria-controls="lang-list"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>語言</span><span class="lang-current" lang="zh-Hant">繁體中文</span><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="lang-list" id="lang-list" hidden>
+<a class="menu-item" href="../village.html" data-lang="ko" hreflang="ko" lang="ko"><span>한국어</span></a>
+<a class="menu-item" href="../en/village.html" data-lang="en" hreflang="en" lang="en"><span>English</span></a>
+<a class="menu-item" href="../ja/village.html" data-lang="ja" hreflang="ja" lang="ja"><span>日本語</span></a>
+<a class="menu-item" href="../zh-Hans/village.html" data-lang="zh-Hans" hreflang="zh-Hans" lang="zh-Hans"><span>简体中文</span></a>
+<a class="menu-item" href="../zh-Hant/village.html" data-lang="zh-Hant" hreflang="zh-Hant" lang="zh-Hant"><span>繁體中文</span></a>
+<a class="menu-item" href="../es/village.html" data-lang="es" hreflang="es" lang="es"><span>Español</span></a>
+<a class="menu-item" href="../fr/village.html" data-lang="fr" hreflang="fr" lang="fr"><span>Français</span></a>
+<a class="menu-item" href="../de/village.html" data-lang="de" hreflang="de" lang="de"><span>Deutsch</span></a>
+<a class="menu-item" href="../pt/village.html" data-lang="pt" hreflang="pt" lang="pt"><span>Português</span></a>
+<a class="menu-item" href="../ru/village.html" data-lang="ru" hreflang="ru" lang="ru"><span>Русский</span></a>
+<a class="menu-item" href="../id/village.html" data-lang="id" hreflang="id" lang="id"><span>Bahasa Indonesia</span></a>
+<a class="menu-item" href="../vi/village.html" data-lang="vi" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a>
+<a class="menu-item" href="../th/village.html" data-lang="th" hreflang="th" lang="th"><span>ไทย</span></a>
+</div>
+<div class="menu-sep"></div>
+<a class="menu-item discord" href="https://discord.gg/Avw7aUVxqr" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Discord</a>
+<button class="menu-item" type="button" data-when="in" data-logout hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>登出</button>
+</div>
+</div>
+</div>
+</header>
+<div class="village-stage" id="stage">
+<canvas id="world" class="world" role="img" aria-label="Chickxel 村莊"></canvas>
+<div class="world-names" id="world-names" aria-hidden="true"></div>
+
+<section class="village-card">
+<h1>Chickxel 村莊</h1>
+<p>感謝每一位支持 Chickxel 的朋友。我們為小雞們打造了一個寧靜的住處。村莊會隨著未來的更新持續成長。</p>
+<ul class="village-keys pc">
+<li><kbd>WASD</kbd> <kbd>方向鍵</kbd> - 移動</li>
+<li><kbd>右鍵</kbd> - 走過去</li>
+<li><kbd>點擊</kbd> - 查看</li>
+<li><kbd>拖曳</kbd> - 平移地圖</li>
+<li><kbd>滾輪</kbd> - 縮放</li>
+</ul>
+<ul class="village-keys touch">
+<li><kbd>拖曳</kbd> - 移動</li>
+<li><kbd>輕觸</kbd> - 查看</li>
+<li><kbd>雙指縮放</kbd> - 縮放</li>
+</ul>
+<p id="village-art-error" role="status" hidden>無法載入村莊圖片。</p>
+<a class="btn support" href="https://buymeacoffee.com/chickxel" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg>請杯咖啡，搬進村莊</a>
+<button class="btn village-own" type="button" id="play-open">我的小雞</button>
+<button type="button" id="my-chick-open" hidden>我的小雞</button>
+</section>
+<aside class="village-residents folded" id="residents" aria-label="居民">
+<div class="residents-head">
+<strong>居民</strong><span id="resident-count"></span>
+<button type="button" class="residents-toggle" id="residents-toggle" aria-expanded="false" aria-controls="residents-body" title="收合或展開居民名單" aria-label="收合或展開居民名單"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+</div>
+<div class="residents-body" id="residents-body" hidden>
+<label class="residents-search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="resident-search" placeholder="搜尋名字" aria-label="搜尋名字" autocomplete="off"></label>
+<ul id="resident-list"></ul>
+<p class="residents-empty" id="residents-empty" hidden>村莊還空蕩蕩的，正在等待第一位居民。</p>
+<p class="residents-empty" id="residents-none" hidden>找不到這個名字的居民。</p>
+<p class="residents-empty" id="residents-error" hidden>無法載入居民名單。</p>
+</div>
+</aside>
+
+<div class="village-zoom" role="group" aria-label="縮放">
+<button type="button" id="zoom-in" title="放大" aria-label="放大"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
+<button type="button" id="zoom-out" title="縮小" aria-label="縮小"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+<button type="button" id="zoom-fit" title="顯示整個村莊" aria-label="顯示整個村莊"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></button>
+<button type="button" id="zoom-full" title="全螢幕" aria-label="全螢幕" aria-pressed="false"><svg class="icon full-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg><svg class="icon full-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg></button>
+</div>
+<div class="play-info" id="play-info" role="dialog" aria-live="polite" hidden></div>
+<aside class="play-panel" id="play-panel" aria-label="我的小雞" data-title="我的小雞" data-support="驗證贊助 · 裝扮小雞" hidden></aside>
+<div class="play-build-bar" id="play-build-bar" hidden></div>
+<div class="play-joystick" id="play-joystick" aria-hidden="true" hidden><span></span></div>
+<section class="dungeon" id="dungeon" aria-label="地下洞窟" hidden></section>
+<p class="play-toast" id="play-toast" role="status" aria-live="polite" hidden></p>
+<script type="application/json" id="play-text">{"crop.carrot":"紅蘿蔔","crop.cabbage":"高麗菜","crop.wheat":"小麥","crop.tomato":"番茄","crop.pumpkin":"南瓜","crop.sunflower":"向日葵","play.me":"我","play.fish":"釣魚","play.net":"捕捉蝴蝶","play.plant":"種植","play.water":"澆水","play.harvest":"收成","play.chop":"砍伐","play.gather":"採集","play.sit":"坐下","play.sleep":"躺下","play.up":"起身","play.hop":"玩耍","play.open":"打開倉庫","play.got":"放進倉庫：{item}","play.missed":"被牠逃走了…","play.storage":"倉庫","play.coins":"金幣","play.sell":"全部賣出","play.soldToday":"今天已經賣過了，明天才能再賣。","play.sold":"獲得 {item} 金幣","play.shop":"商店","play.build":"建造","play.remove":"拆除","play.close":"關閉","play.task":"自動任務","task.none":"休息","task.fish":"釣魚中","task.farm":"種田中","task.wood":"砍樹中","task.gather":"採集中","play.slot":"增加一格倉庫","play.buy":"購買","play.price":"{item} 金幣","play.full":"倉庫滿了，賣掉一些騰出空間吧。","play.noCoins":"金幣不夠。","play.noItems":"倉庫裡沒有所需材料。","play.guestBuild":"訪客無法建造。登入後就能鋪路。","play.lotOnly":"只能在贊助者的土地上建造。","play.notYourLot":"這是別人的土地。","play.noLot":"請先選擇你的土地。","play.blocked":"那裡無法建造。","play.public":"公有地","play.lotOf":"{item}的土地","play.lotFree":"空地 — 已驗證的贊助者可以選擇","play.pickLot":"選擇這塊土地","play.myLot":"我的土地","play.regrow":"{item}後重新長出","play.stump":"樹樁","play.sapling":"樹苗 — {item}後長大","play.ripe":"可以收成了","play.growing":"生長中 — 剩餘 {item}","play.emptyPlot":"空田地","play.wait":"請稍候。","play.offline":"無法連線到村莊伺服器。","play.waterSpot":"水邊","play.tree":"樹","play.bush":"灌木叢","play.bed":"床","play.chair":"椅子","play.chest":"箱子","play.sign":"告示牌","play.cost":"費用","play.emptySlot":"空","play.fishSpot":"釣魚點","play.residentsOnly":"只有村莊居民才能這麼做。","play.away":"你不在時採集到的：","play.blueprint":"藍圖","play.buildLeft":"{item}後完成","play.removeLeft":"{item}後拆除","play.queued":"排隊中（{item}後開始）","play.cancel":"取消","play.placed":"已放置藍圖。每個需要一小時建造。","play.removing":"已標記拆除。需要一小時，且不會返還任何東西。","item.wood":"木材","item.stone":"石頭","item.berry":"莓果","item.fish_carp":"鯽魚","item.fish_goldfish":"金魚","item.fish_sweetfish":"香魚","item.butterfly_yellow":"黃蝴蝶","item.butterfly_pink":"粉紅蝴蝶","item.butterfly_white":"白蝴蝶","item.butterfly_blue":"藍蝴蝶","item.butterfly_orange":"橘蝴蝶","build.dirt_path":"泥土路","build.stone_path":"石板路","build.wood_floor":"木地板","build.gold_floor":"黃金地板","build.farm_plot":"田地","build.rug":"地毯","build.wood_wall":"木牆","build.stone_wall":"石牆","build.fence":"柵欄","build.chest":"箱子","build.table":"桌子","build.chair":"椅子","build.bed":"床","item.compost":"堆肥","item.cotton":"棉花","item.leather":"皮革","item.iron":"鐵","item.silver":"銀","item.gold":"金","item.sword":"基本劍","item.mutton":"羊肉","item.chicken_meat":"雞肉","item.feather":"羽毛","item.gel":"凝膠","item.meat_stew":"燉肉","item.grilled_fish":"烤魚","item.berry_jam":"莓果果醬","item.veggie_soup":"蔬菜湯","item.pumpkin_pie":"南瓜派","item.seed_cookie":"種子餅乾","item.junk_porridge":"大雜燴粥","build.cook_pot":"鍋子與營火","creature.sheep":"羊","creature.chicken":"雞","creature.slime":"史萊姆","creatureDesc.sheep":"成群在草原上漫步吃草。","creatureDesc.chicken":"在草原上小跑步啄著種子。","creatureDesc.slime":"第 1 層軟綿綿的在地居民。被打會晃，生氣也會晃。會漏出能生火的凝膠。","zone.meadow":"草原","tag.raw":"原料","tag.tool":"工具","tag.food":"食材","tag.meal":"料理","tag.meat":"肉類","tag.fish":"魚類","tag.veg":"蔬菜","tag.grain":"穀物","tag.fruit":"水果","buff.hunter":"獵人","buff.angler":"釣客","buff.swift":"迅捷","buff.gatherer":"採集者","buff.lucky":"幸運","buff.farmer":"農夫","buffDesc.hunter":"狩獵所得加倍。","buffDesc.angler":"金魚更常上鉤，有時還會多釣到一條。","buffDesc.swift":"走路速度變為 1.5 倍。","buffDesc.gatherer":"砍伐與採集多得一個。","buffDesc.lucky":"有時獲得的東西會多一個。","buffDesc.farmer":"收成多得一個。","play.hunt":"狩獵","play.respawn":"已捕獲 — {item}後回來","play.dead":"已經被抓走了，很快就會回來。","play.fireLeft":"{item}後熄滅","play.fireOut":"火熄了。","play.light":"生火（1 個凝膠）","play.lit":"火點起來了，會燃燒 10 分鐘。","play.noGel":"你沒有凝膠。洞窟裡的史萊姆會掉落。","play.cook":"烹飪","play.cookPick":"從倉庫挑四樣食材。輕觸已放入的格子可以取出。","play.noFood":"倉庫裡沒有食材。","play.willMake":"將會做出：{item}","play.cooked":"做好了：{item}","play.needFire":"烹飪前請先生火。","play.noFire":"火熄了。請先用凝膠生火。","play.notFood":"只有可食用的食材才能放進鍋裡。","play.notCook":"這裡無法烹飪。","play.eat":"吃","play.ate":"你吃了：{item}","play.noBuff":"吃了也沒有效果。","play.minutes":"{item} 分鐘","play.keepTools":"全部賣出時，工具（劍、十字鎬）會留在倉庫。","play.owned":"持有","play.shopNote":"商店只賣原料。劍和藥水向洞窟商人購買，十字鎬在礦坑取得，烹飪食材則要自己種、自己抓。","play.removeNote":"拆除已完成的建築不會返還任何東西。在建好之前取消藍圖會退還材料。","codex.title":"圖鑑","codex.items":"材料與道具","codex.meals":"料理","codex.creatures":"怪物與動物","codex.unknown":"???","codex.progress":"已發現：{item}","codex.recipe":"食譜","codex.hint":"提示：{item}","codex.need":"{item}以上","codex.without":"不含{item}","codex.junk":"食材不符合任何食譜時會做出這個。","codex.effect":"食用效果","codex.sell":"售價 {item} 金幣","codex.notSold":"工具無法出售。","codex.zone":"棲息地","codex.drops":"掉落物","codex.locked":"尚未發現。"}</script>
+<script type="application/json" id="item-text">{"item.berry_red":"紅莓果","item.berry_blue":"藍莓果","play.bushOf":"灌木叢（{item}）","play.lockSupporter":"限贊助者","play.lockLogin":"請先登入","play.lockLot":"請先選擇土地","desc.wood":"來自樹，但已經不是樹了。充滿哲理的柴火。","desc.stone":"一顆石頭。貨真價實的石頭。主要工作是靜靜待著。","desc.compost":"別問味道。田地超愛它。","desc.cotton":"看起來像抓來曬乾的雲。不過就只是棉花。","desc.leather":"羊留下的離別禮物。現在說謝謝已經太遲了。","desc.iron":"又重又硬，還會生鏽。大人的金屬。","desc.silver":"閃亮，但不是金。它自己知道，請別提起。","desc.gold":"給有錢到能踩在上面走的人。","desc.sword":"說是基本款，卻要 1500 金幣。史萊姆最討厭它。","desc.berry_red":"酸酸甜甜紅通通。吃了連臉頰都紅了一點。","desc.berry_blue":"為什麼是藍的？連灌木叢自己都不知道。","desc.fish_carp":"鯛魚燒裡沒有鯛魚，但這條鯽魚裡滿滿都是鯽魚。","desc.fish_goldfish":"其實不是金子做的。不過賣價很像。","desc.fish_sweetfish":"不甜也不香，名字倒是很講究。","desc.butterfly_yellow":"正要去提早送來春天。","desc.butterfly_pink":"可愛指數：無法測量。","desc.butterfly_white":"很常在高麗菜附近出沒，十分可疑。","desc.butterfly_blue":"據說會帶來好運。據說。","desc.butterfly_orange":"穿搭跟紅蘿蔔一個色系。","desc.carrot":"兔子會為它排隊。大概對眼睛很好。","desc.cabbage":"像洋蔥一樣一層層，但不會讓你流淚。","desc.wheat":"成為麵包之前的麵包。年輕又充滿夢想。","desc.tomato":"水果還是蔬菜？這個爭論改天再說吧。","desc.pumpkin":"沒能變成南瓜馬車，但可以變成派。","desc.sunflower":"眼裡只有太陽。種子是小雞的零食。","desc.mutton":"羊肉。希望羊永遠不會讀到這段。","desc.chicken_meat":"雞肉。小雞拒絕發表評論。","desc.feather":"輕如空氣。颳風的日子會試圖逃出倉庫。","desc.gel":"史萊姆留下的東西。很容易著火，而且什麼都黏。","desc.meat_stew":"慢火燉煮，紮實飽足。喚醒你內心的獵人。","desc.grilled_fish":"烤得金黃酥脆。魚群之間已經傳開了。","desc.berry_jam":"把莓果熬成純粹的快樂。腳步都輕快了起來。","desc.veggie_soup":"只有蔬菜。聽得見自己變健康的聲音。","desc.pumpkin_pie":"南瓜的夢想成真了。好運會一路跟著你。","desc.seed_cookie":"塞滿了葵花子。你的綠手指變得更綠了。","desc.junk_porridge":"沒照食譜就會變成這樣。能吃。應該吧。","dungeon.cave":"洞窟","dungeon.enter":"進去","dungeon.closed":"洞窟裡還很安靜，晚點再來吧。","dungeon.exit":"離開","dungeon.potionShop":"藥水商人","dungeon.weaponShop":"武器商人","dungeon.elevator":"礦坑升降梯","dungeon.potions":"藥水 {item}","dungeon.heal":"恢復 {item} HP","dungeon.potionNote":"HP 低於 40% 時，小雞會自己喝一瓶，從能補滿差距的最小瓶開始喝。","dungeon.potionFull":"藥水袋滿了，總共只能裝 10 瓶。","dungeon.weaponNote":"倉庫裡有劍時，小雞會拿劍戰鬥。攻擊力 {item}","dungeon.bought":"已購買：{item}","dungeon.pickFloor":"選擇要下去的樓層。戰鬥會自動進行。","dungeon.floor":"第 {item} 層","dungeon.go":"下去","dungeon.locked":"通關上一層即可解鎖","dungeon.cleared":"已通關","dungeon.floorLocked":"那一層還沒解鎖。請先通關上一層。","dungeon.rest":"正在喘口氣…{item}後可以再下去。","dungeon.noPotions":"你沒有藥水。不帶藥水下去很危險。","dungeon.skip":"跳過","dungeon.win":"第 {item} 層通關！","dungeon.lose":"被打倒了…","dungeon.loseNote":"打倒怪物得到的戰利品全部掉光了。你在村莊中央醒來。","dungeon.unlocked":"下一層開放了。","dungeon.allClear":"你通關了最深的樓層。洞窟英雄！","dungeon.gains":"戰利品","dungeon.noGains":"這次什麼都沒有。","dungeon.lost":"倉庫已滿而留下的：{item}","dungeon.usedPotions":"使用的藥水：{item}","dungeon.back":"返回大廳","dungeon.wake":"在村莊醒來","dungeon.hp":"HP","dungeon.atk":"攻擊力","dungeon.poison":"中毒","zone.cave":"洞窟第 {item} 層","codex.stats":"能力值","item.potion_small":"小藥水","item.potion_medium":"中藥水","item.potion_large":"大藥水","item.poison_gel":"毒凝膠","item.slime_crown":"史萊姆王冠","desc.potion_small":"恢復 25 HP。標籤寫著草莓口味，但沒人確認過。","desc.potion_medium":"恢復 60 HP。瓶子更大，勇氣也稍微大一點。","desc.potion_large":"恢復 150 HP。喝完肚子會晃來晃去，像史萊姆一樣。","desc.poison_gel":"毒史萊姆的紫色凝膠。摸了會刺刺麻麻的。你為什麼要摸？","desc.slime_crown":"史萊姆王的王冠。純金打造，但還是有點黏。","creature.poison_slime":"毒史萊姆","creature.king_slime":"史萊姆王","creatureDesc.poison_slime":"紫色不是時尚選擇，是警告。碰一下就會麻上好幾回合。","creatureDesc.king_slime":"第 3 層的統治者。王冠是純金，身體是純凝膠，體型也是貨真價實地大。","mine.title":"礦坑","mine.closed":"礦坑還沒開放，晚點再來吧。","mine.merchant":"十字鎬商人","dungeon.ride":"搭乘","mine.keep":"繼續挖礦","mine.holding":"使用中的十字鎬：{item}","mine.none":"沒有十字鎬","mine.chance":"礦石機率 {item}","mine.noPickaxe":"挖礦需要十字鎬。去十字鎬商人那裡買一把木十字鎬吧。","mine.pickaxes":"十字鎬","mine.craftHint":"在鐵砧製作","mine.note":"越好的十字鎬越常挖到礦石而不是石頭。會自動使用倉庫裡最好的十字鎬。","craft.open":"製作","craft.make":"製作","craft.done":"製作完成：{item}","craft.notMine":"只能在自己的土地上使用鐵砧。","craft.notAnvil":"這裡沒有鐵砧。","craft.note":"材料會從倉庫扣除，新的十字鎬會放進倉庫。","build.anvil":"鐵砧","item.copper":"銅","item.diamond":"鑽石","item.wood_pickaxe":"木十字鎬","item.stone_pickaxe":"石十字鎬","item.iron_pickaxe":"鐵十字鎬","item.diamond_pickaxe":"鑽石十字鎬","desc.copper":"金幣的顏色。但沒打算變成金幣。","desc.diamond":"閃亮界的最終頭目。在石頭裡等了好幾百年，就為了這一刻。","desc.wood_pickaxe":"用木頭挖石頭的勇氣。比想像中好用。","desc.stone_pickaxe":"以石攻石。石頭對石頭毫不留情。","desc.iron_pickaxe":"大人的十字鎬。還沒揮下去，石頭就先發抖了。","desc.diamond_pickaxe":"用鑽石挖鑽石。奢侈還是效率？由你決定。"}</script>
+</div>
+<dialog class="my-chick" id="my-chick" aria-labelledby="my-chick-title">
+<h2 id="my-chick-title">我的小雞</h2>
+<p class="my-chick-status" id="my-chick-status" role="status" aria-live="polite"
+  data-loading="正在載入你的小雞。" data-error="發生錯誤，請稍後再試。" data-sent="如果有可連結到此帳戶的贊助，我們會寄驗證碼到你的信箱。驗證碼 10 分鐘內有效。"
+  data-bad-code="驗證碼錯誤或已過期。請檢查驗證碼或重新申請。" data-saved="已儲存小雞的設定。" data-ineligible="目前沒有符合資格的已連結贊助，因此裝扮與公開顯示暫停中。"></p>
+<a class="btn" id="my-chick-login" href="/login" hidden>登入</a>
+<button type="button" class="btn" id="my-chick-start" hidden>驗證贊助</button>
+<form id="my-chick-email" hidden>
+<fieldset><legend>驗證贊助</legend>
+<p>你的電子郵件只會用來確認贊助並寄送驗證碼，絕不會出現在村莊裡。 <a href="/privacy">隱私權政策</a></p>
+<label>贊助時使用的電子郵件<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+<button class="btn" type="submit">寄送驗證碼</button>
+</fieldset>
+</form>
+<form id="my-chick-code" hidden>
+<fieldset><legend>確認電子郵件</legend>
+<label>六位數驗證碼<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+<button class="btn" type="submit">連結到我的帳戶</button>
+<button class="btn" type="button" id="my-chick-retry">重新輸入電子郵件</button>
+</fieldset>
+</form>
+<form id="my-chick-edit" hidden>
+<fieldset><legend>裝扮我的小雞</legend>
+<img class="my-chick-preview pixel" id="my-chick-preview" alt="">
+<label>小雞外觀<select name="mascot">
+<option value="original">原版</option><option value="knight">騎士</option>
+<option value="wizard">巫師</option><option value="pirate">海盜</option>
+<option value="viking">維京人</option><option value="ninja">忍者</option>
+<option value="king">國王</option><option value="astronaut">太空人</option>
+<option value="archer">弓箭手</option><option value="healer">治療師</option>
+<option value="gamer">玩家</option><option value="painter">畫家</option>
+<option value="designer">設計師</option><option value="hatch">剛孵出來</option>
+</select></label>
+<label>農場作物<select name="crop">
+<option value="carrot">紅蘿蔔</option><option value="cabbage">高麗菜</option>
+<option value="wheat">小麥</option><option value="tomato">番茄</option>
+<option value="pumpkin">南瓜</option><option value="sunflower">向日葵</option>
+</select></label>
+<label class="my-chick-check"><input name="public" type="checkbox">在村莊中顯示我的小雞與 Chickxel 名稱</label>
+<button class="btn" type="submit">儲存</button>
+</fieldset>
+</form>
+<button class="btn" type="button" id="my-chick-close">關閉</button>
+</dialog>
+<dialog class="village-codex" id="village-codex" aria-labelledby="codex-title"></dialog>
+<script src="../nav.js?v=20261202"></script>
+<script src="../village.js?v=20261201e" data-world="../assets/village/world.json?v=b38b3e239f" data-atlas="../assets/village/world.png?v=1063a43b91"></script>
+<script src="../village-chick.js?v=20261129b"></script>
+</body>
+</html>

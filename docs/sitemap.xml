@@ -4,11 +4,209 @@
     <loc>https://chickxel.com/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/"/>
   </url>
   <url>
     <loc>https://chickxel.com/en/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/"/>
+  </url>
+  <url>
+    <loc>https://chickxel.com/ja/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/"/>
+  </url>
+  <url>
+    <loc>https://chickxel.com/zh-Hans/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/"/>
+  </url>
+  <url>
+    <loc>https://chickxel.com/zh-Hant/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/"/>
+  </url>
+  <url>
+    <loc>https://chickxel.com/es/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/"/>
+  </url>
+  <url>
+    <loc>https://chickxel.com/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/"/>
+  </url>
+  <url>
+    <loc>https://chickxel.com/de/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/"/>
+  </url>
+  <url>
+    <loc>https://chickxel.com/pt/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/"/>
+  </url>
+  <url>
+    <loc>https://chickxel.com/ru/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/"/>
+  </url>
+  <url>
+    <loc>https://chickxel.com/id/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/"/>
+  </url>
+  <url>
+    <loc>https://chickxel.com/vi/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/"/>
+  </url>
+  <url>
+    <loc>https://chickxel.com/th/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/"/>
   </url>
   <url>
     <loc>https://chickxel.com/guide</loc>
@@ -24,11 +222,417 @@
     <loc>https://chickxel.com/download</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/download"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/download"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/download"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/download"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/download"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/download"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/download"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/download"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/download"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/download"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/download"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/download"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/download"/>
   </url>
   <url>
     <loc>https://chickxel.com/en/download</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/download"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/download"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/download"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/download"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/download"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/download"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/download"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/download"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/download"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/download"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/download"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/download"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/download"/>
+  </url>
+  <url>
+    <loc>https://chickxel.com/ja/download</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/download"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/download"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/download"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/download"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/download"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/download"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/download"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/download"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/download"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/download"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/download"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/download"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/download"/>
+  </url>
+  <url>
+    <loc>https://chickxel.com/zh-Hans/download</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/download"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/download"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/download"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/download"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/download"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/download"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/download"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/download"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/download"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/download"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/download"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/download"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/download"/>
+  </url>
+  <url>
+    <loc>https://chickxel.com/zh-Hant/download</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/download"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/download"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/download"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/download"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/download"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/download"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/download"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/download"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/download"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/download"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/download"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/download"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/download"/>
+  </url>
+  <url>
+    <loc>https://chickxel.com/es/download</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/download"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/download"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/download"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/download"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/download"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/download"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/download"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/download"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/download"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/download"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/download"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/download"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/download"/>
+  </url>
+  <url>
+    <loc>https://chickxel.com/fr/download</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/download"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/download"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/download"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/download"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/download"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/download"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/download"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/download"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/download"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/download"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/download"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/download"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/download"/>
+  </url>
+  <url>
+    <loc>https://chickxel.com/de/download</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/download"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/download"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/download"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/download"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/download"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/download"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/download"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/download"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/download"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/download"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/download"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/download"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/download"/>
+  </url>
+  <url>
+    <loc>https://chickxel.com/pt/download</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/download"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/download"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/download"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/download"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/download"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/download"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/download"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/download"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/download"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/download"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/download"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/download"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/download"/>
+  </url>
+  <url>
+    <loc>https://chickxel.com/ru/download</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/download"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/download"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/download"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/download"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/download"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/download"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/download"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/download"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/download"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/download"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/download"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/download"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/download"/>
+  </url>
+  <url>
+    <loc>https://chickxel.com/id/download</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/download"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/download"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/download"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/download"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/download"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/download"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/download"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/download"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/download"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/download"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/download"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/download"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/download"/>
+  </url>
+  <url>
+    <loc>https://chickxel.com/vi/download</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/download"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/download"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/download"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/download"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/download"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/download"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/download"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/download"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/download"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/download"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/download"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/download"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/download"/>
+  </url>
+  <url>
+    <loc>https://chickxel.com/th/download</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/download"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/download"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/download"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/download"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/download"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/download"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/download"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/download"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/download"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/download"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/download"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/download"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/download"/>
+  </url>
+  <url>
+    <loc>https://chickxel.com/village</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/village"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/village"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/village"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/village"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/village"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/village"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/village"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/village"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/village"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/village"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/village"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/village"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/village"/>
+  </url>
+  <url>
+    <loc>https://chickxel.com/en/village</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/village"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/village"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/village"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/village"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/village"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/village"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/village"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/village"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/village"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/village"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/village"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/village"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/village"/>
+  </url>
+  <url>
+    <loc>https://chickxel.com/ja/village</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/village"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/village"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/village"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/village"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/village"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/village"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/village"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/village"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/village"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/village"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/village"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/village"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/village"/>
+  </url>
+  <url>
+    <loc>https://chickxel.com/zh-Hans/village</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/village"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/village"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/village"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/village"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/village"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/village"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/village"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/village"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/village"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/village"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/village"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/village"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/village"/>
+  </url>
+  <url>
+    <loc>https://chickxel.com/zh-Hant/village</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/village"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/village"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/village"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/village"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/village"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/village"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/village"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/village"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/village"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/village"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/village"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/village"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/village"/>
+  </url>
+  <url>
+    <loc>https://chickxel.com/es/village</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/village"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/village"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/village"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/village"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/village"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/village"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/village"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/village"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/village"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/village"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/village"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/village"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/village"/>
+  </url>
+  <url>
+    <loc>https://chickxel.com/fr/village</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/village"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/village"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/village"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/village"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/village"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/village"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/village"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/village"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/village"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/village"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/village"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/village"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/village"/>
+  </url>
+  <url>
+    <loc>https://chickxel.com/de/village</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/village"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/village"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/village"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/village"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/village"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/village"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/village"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/village"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/village"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/village"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/village"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/village"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/village"/>
+  </url>
+  <url>
+    <loc>https://chickxel.com/pt/village</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/village"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/village"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/village"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/village"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/village"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/village"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/village"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/village"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/village"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/village"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/village"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/village"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/village"/>
+  </url>
+  <url>
+    <loc>https://chickxel.com/ru/village</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/village"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/village"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/village"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/village"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/village"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/village"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/village"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/village"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/village"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/village"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/village"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/village"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/village"/>
+  </url>
+  <url>
+    <loc>https://chickxel.com/id/village</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/village"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/village"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/village"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/village"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/village"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/village"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/village"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/village"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/village"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/village"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/village"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/village"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/village"/>
+  </url>
+  <url>
+    <loc>https://chickxel.com/vi/village</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/village"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/village"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/village"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/village"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/village"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/village"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/village"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/village"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/village"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/village"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/village"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/village"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/village"/>
+  </url>
+  <url>
+    <loc>https://chickxel.com/th/village</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chickxel.com/village"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chickxel.com/en/village"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/village"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/village"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/village"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chickxel.com/es/village"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/village"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chickxel.com/de/village"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/village"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/village"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://chickxel.com/id/village"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/village"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://chickxel.com/th/village"/>
   </url>
   <url>
     <loc>https://chickxel.com/gallery</loc>

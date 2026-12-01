@@ -1,0 +1,194 @@
+<!doctype html>
+<!-- tools/build-docs.py가 docs/i18n/village.html(틀)·village.csv(언어별 문구)로 만든 파일입니다. 이 파일을 직접 고치지 말고 docs/i18n을 고친 뒤 다시 만드세요. -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Chickxel村 — Chickxel</title>
+<meta name="description" content="Chickxelを応援してくださる皆さんへの感謝を込めて作った、ひよこたちののどかな村、Chickxel村。今後もアップデート予定です。">
+<link rel="canonical" href="https://chickxel.com/ja/village">
+<link rel="alternate" hreflang="ko" href="https://chickxel.com/village">
+<link rel="alternate" hreflang="en" href="https://chickxel.com/en/village">
+<link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/village">
+<link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/village">
+<link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/village">
+<link rel="alternate" hreflang="es" href="https://chickxel.com/es/village">
+<link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/village">
+<link rel="alternate" hreflang="de" href="https://chickxel.com/de/village">
+<link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/village">
+<link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/village">
+<link rel="alternate" hreflang="id" href="https://chickxel.com/id/village">
+<link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/village">
+<link rel="alternate" hreflang="th" href="https://chickxel.com/th/village">
+<link rel="alternate" hreflang="x-default" href="https://chickxel.com/en/village">
+<script>
+// 처음 온 사람은 브라우저 언어로(이 쪽에 없는 언어면 영어). 고른 언어는 기억한다.
+(function () {
+  // 검색 엔진은 넘기지 않는다(로봇은 브라우저 언어가 대개 영어라 다른 언어 쪽이 늘 영어로 넘어가 색인되지 않음 — 언어별 쪽은 hreflang으로 알려 줌)
+  if (/bot|crawl|spider|slurp|yeti|daum|mediapartners/i.test(navigator.userAgent || '')) return;
+  var langs = ["ko", "en", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de", "pt", "ru", "id", "vi", "th"];
+  function find(code) {
+    code = String(code || '').toLowerCase();
+    var want = /^zh-(tw|hk|mo|hant)/.test(code) ? 'zh-hant' : /^zh/.test(code) ? 'zh-hans' : code.split('-')[0];
+    for (var i = 0; i < langs.length; i++) if (langs[i].toLowerCase() === want) return langs[i];
+    return null;
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('chickxel-lang'); } catch (e) {}
+  var want = saved && langs.indexOf(saved) >= 0 ? saved : null;
+  var browser = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+  for (var i = 0; !want && i < browser.length; i++) want = find(browser[i]);
+  want = want || 'en';
+  if (want !== 'ja') location.replace('../' + (want === 'ko' ? '' : want + '/') + 'village.html' + location.search + location.hash);
+})();
+</script>
+<link rel="icon" href="../assets/icon-256.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../style.css?v=46a98a5683">
+<script src="/static/analytics.js" defer></script>
+</head>
+<body class="village-page">
+<header class="top">
+<div class="bar">
+<a class="brand" href="index.html"><span class="brand-mark"><img class="pixel" src="../assets/icon.png" alt=""></span><span class="brand-text">Chickxel</span></a>
+<nav class="nav" aria-label="メインメニュー">
+<a href="index.html">ホーム</a>
+<a href="https://chickxel.com/gallery">ギャラリー</a>
+<a href="https://chickxel.com/packages">アセット</a>
+<a href="../en/guide.html">ガイド</a>
+<a class="nav-village" href="village.html" aria-current="page">Chickxel村</a>
+</nav>
+<div class="account-menu" id="account-menu">
+<button class="account-btn" type="button" aria-expanded="false" aria-controls="account-dropdown"><span class="account-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="label">アカウント</span><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="menu" id="account-dropdown" hidden>
+<div class="menu-head" data-when="in" hidden><span class="account-icon"></span><div><strong></strong><span></span></div></div>
+<a class="menu-item" data-when="in" href="https://chickxel.com/me" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>マイアカウント</a>
+<a class="menu-item" data-when="admin" href="https://chickxel.com/admin" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>管理</a>
+<a class="menu-item" data-when="out" href="https://chickxel.com/login"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>ログイン</a>
+<div class="menu-sep"></div>
+<button class="menu-item lang-toggle" type="button" aria-expanded="false" aria-controls="lang-list"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>言語</span><span class="lang-current" lang="ja">日本語</span><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="lang-list" id="lang-list" hidden>
+<a class="menu-item" href="../village.html" data-lang="ko" hreflang="ko" lang="ko"><span>한국어</span></a>
+<a class="menu-item" href="../en/village.html" data-lang="en" hreflang="en" lang="en"><span>English</span></a>
+<a class="menu-item" href="../ja/village.html" data-lang="ja" hreflang="ja" lang="ja"><span>日本語</span></a>
+<a class="menu-item" href="../zh-Hans/village.html" data-lang="zh-Hans" hreflang="zh-Hans" lang="zh-Hans"><span>简体中文</span></a>
+<a class="menu-item" href="../zh-Hant/village.html" data-lang="zh-Hant" hreflang="zh-Hant" lang="zh-Hant"><span>繁體中文</span></a>
+<a class="menu-item" href="../es/village.html" data-lang="es" hreflang="es" lang="es"><span>Español</span></a>
+<a class="menu-item" href="../fr/village.html" data-lang="fr" hreflang="fr" lang="fr"><span>Français</span></a>
+<a class="menu-item" href="../de/village.html" data-lang="de" hreflang="de" lang="de"><span>Deutsch</span></a>
+<a class="menu-item" href="../pt/village.html" data-lang="pt" hreflang="pt" lang="pt"><span>Português</span></a>
+<a class="menu-item" href="../ru/village.html" data-lang="ru" hreflang="ru" lang="ru"><span>Русский</span></a>
+<a class="menu-item" href="../id/village.html" data-lang="id" hreflang="id" lang="id"><span>Bahasa Indonesia</span></a>
+<a class="menu-item" href="../vi/village.html" data-lang="vi" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a>
+<a class="menu-item" href="../th/village.html" data-lang="th" hreflang="th" lang="th"><span>ไทย</span></a>
+</div>
+<div class="menu-sep"></div>
+<a class="menu-item discord" href="https://discord.gg/Avw7aUVxqr" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Discord</a>
+<button class="menu-item" type="button" data-when="in" data-logout hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>ログアウト</button>
+</div>
+</div>
+</div>
+</header>
+<div class="village-stage" id="stage">
+<canvas id="world" class="world" role="img" aria-label="Chickxel村"></canvas>
+<div class="world-names" id="world-names" aria-hidden="true"></div>
+
+<section class="village-card">
+<h1>Chickxel村</h1>
+<p>Chickxelを応援してくださる皆さん、ありがとうございます。ひよこたちが暮らせるのどかな場所を作りました。村はこれからのアップデートでさらに大きくなっていきます。</p>
+<ul class="village-keys pc">
+<li><kbd>WASD</kbd> <kbd>矢印キー</kbd> - 移動</li>
+<li><kbd>右クリック</kbd> - そこへ歩く</li>
+<li><kbd>クリック</kbd> - 見回す</li>
+<li><kbd>ドラッグ</kbd> - マップを動かす</li>
+<li><kbd>ホイール</kbd> - ズーム</li>
+</ul>
+<ul class="village-keys touch">
+<li><kbd>ドラッグ</kbd> - 移動</li>
+<li><kbd>タップ</kbd> - 見回す</li>
+<li><kbd>ピンチ</kbd> - ズーム</li>
+</ul>
+<p id="village-art-error" role="status" hidden>村の画像を読み込めませんでした。</p>
+<a class="btn support" href="https://buymeacoffee.com/chickxel" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg>コーヒーをおごって入居する</a>
+<button class="btn village-own" type="button" id="play-open">マイひよこ</button>
+<button type="button" id="my-chick-open" hidden>マイひよこ</button>
+</section>
+<aside class="village-residents folded" id="residents" aria-label="住民">
+<div class="residents-head">
+<strong>住民</strong><span id="resident-count"></span>
+<button type="button" class="residents-toggle" id="residents-toggle" aria-expanded="false" aria-controls="residents-body" title="住民リストを折りたたむ/広げる" aria-label="住民リストを折りたたむ/広げる"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+</div>
+<div class="residents-body" id="residents-body" hidden>
+<label class="residents-search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="resident-search" placeholder="名前を検索" aria-label="名前を検索" autocomplete="off"></label>
+<ul id="resident-list"></ul>
+<p class="residents-empty" id="residents-empty" hidden>村はまだ空っぽです。最初の住民を待っています。</p>
+<p class="residents-empty" id="residents-none" hidden>その名前の住民はいません。</p>
+<p class="residents-empty" id="residents-error" hidden>住民リストを読み込めませんでした。</p>
+</div>
+</aside>
+
+<div class="village-zoom" role="group" aria-label="ズーム">
+<button type="button" id="zoom-in" title="拡大" aria-label="拡大"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
+<button type="button" id="zoom-out" title="縮小" aria-label="縮小"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+<button type="button" id="zoom-fit" title="村全体を表示" aria-label="村全体を表示"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></button>
+<button type="button" id="zoom-full" title="全画面" aria-label="全画面" aria-pressed="false"><svg class="icon full-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg><svg class="icon full-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg></button>
+</div>
+<div class="play-info" id="play-info" role="dialog" aria-live="polite" hidden></div>
+<aside class="play-panel" id="play-panel" aria-label="マイひよこ" data-title="マイひよこ" data-support="応援を確認 · ひよこをカスタマイズ" hidden></aside>
+<div class="play-build-bar" id="play-build-bar" hidden></div>
+<div class="play-joystick" id="play-joystick" aria-hidden="true" hidden><span></span></div>
+<section class="dungeon" id="dungeon" aria-label="地下洞窟" hidden></section>
+<p class="play-toast" id="play-toast" role="status" aria-live="polite" hidden></p>
+<script type="application/json" id="play-text">{"crop.carrot":"ニンジン","crop.cabbage":"キャベツ","crop.wheat":"小麦","crop.tomato":"トマト","crop.pumpkin":"カボチャ","crop.sunflower":"ヒマワリ","play.me":"自分","play.fish":"釣る","play.net":"チョウを捕まえる","play.plant":"植える","play.water":"水やり","play.harvest":"収穫","play.chop":"伐る","play.gather":"採集","play.sit":"座る","play.sleep":"横になる","play.up":"起きる","play.hop":"遊ぶ","play.open":"倉庫を開く","play.got":"倉庫へ: {item}","play.missed":"逃げられた…","play.storage":"倉庫","play.coins":"コイン","play.sell":"全部売る","play.soldToday":"今日はもう売りました。また明日売れます。","play.sold":"{item}コインを手に入れました","play.shop":"ショップ","play.build":"建てる","play.remove":"撤去","play.close":"閉じる","play.task":"自動作業","task.none":"のんびり","task.fish":"釣り","task.farm":"畑仕事","task.wood":"木こり","task.gather":"採集","play.slot":"倉庫の枠を1つ追加","play.buy":"買う","play.price":"{item}コイン","play.full":"倉庫がいっぱいです。売って空きを作りましょう。","play.noCoins":"コインが足りません。","play.noItems":"倉庫に材料がありません。","play.guestBuild":"ゲストは建てられません。ログインして道を敷きましょう。","play.lotOnly":"これはサポーターの区画にしか建てられません。","play.notYourLot":"ここは他の人の区画です。","play.noLot":"まず自分の区画を選んでください。","play.blocked":"そこには建てられません。","play.public":"共有地","play.lotOf":"{item}の区画","play.lotFree":"空き区画 — 確認済みのサポーターが選べます","play.pickLot":"この区画を選ぶ","play.myLot":"自分の区画","play.regrow":"再生まで{item}","play.stump":"切り株","play.sapling":"苗木 — 成長まで{item}","play.ripe":"収穫できます","play.growing":"成長中 — 残り{item}","play.emptyPlot":"空いた畑","play.wait":"少しお待ちください。","play.offline":"村のサーバーに接続できませんでした。","play.waterSpot":"水辺","play.tree":"木","play.bush":"茂み","play.bed":"ベッド","play.chair":"椅子","play.chest":"チェスト","play.sign":"看板","play.cost":"費用","play.emptySlot":"空き","play.fishSpot":"釣り場","play.residentsOnly":"村の住民だけができます。","play.away":"留守の間に集めたもの:","play.blueprint":"設計図","play.buildLeft":"完成まで{item}","play.removeLeft":"撤去まで{item}","play.queued":"順番待ち(開始まで{item})","play.cancel":"キャンセル","play.placed":"設計図を置きました。1つ建てるのに1時間かかります。","play.removing":"撤去予定にしました。1時間かかり、何も戻ってきません。","item.wood":"木材","item.stone":"石","item.berry":"ベリー","item.fish_carp":"フナ","item.fish_goldfish":"金魚","item.fish_sweetfish":"アユ","item.butterfly_yellow":"黄色いチョウ","item.butterfly_pink":"ピンクのチョウ","item.butterfly_white":"白いチョウ","item.butterfly_blue":"青いチョウ","item.butterfly_orange":"オレンジのチョウ","build.dirt_path":"土の道","build.stone_path":"石畳","build.wood_floor":"木の床","build.gold_floor":"金の床","build.farm_plot":"畑","build.rug":"ラグ","build.wood_wall":"木の壁","build.stone_wall":"石の壁","build.fence":"柵","build.chest":"チェスト","build.table":"テーブル","build.chair":"椅子","build.bed":"ベッド","item.compost":"堆肥","item.cotton":"綿","item.leather":"革","item.iron":"鉄","item.silver":"銀","item.gold":"金","item.sword":"ふつうの剣","item.mutton":"羊肉","item.chicken_meat":"鶏肉","item.feather":"羽根","item.gel":"ジェル","item.meat_stew":"肉シチュー","item.grilled_fish":"焼き魚","item.berry_jam":"ベリージャム","item.veggie_soup":"野菜スープ","item.pumpkin_pie":"パンプキンパイ","item.seed_cookie":"タネクッキー","item.junk_porridge":"ごちゃまぜ粥","build.cook_pot":"鍋とたき火","creature.sheep":"羊","creature.chicken":"ニワトリ","creature.slime":"スライム","creatureDesc.sheep":"群れで草原をうろつき、草を食べる。","creatureDesc.chicken":"草原をトコトコ歩きながらタネをついばむ。","creatureDesc.slime":"1階のぷにぷにした住人。叩かれるとぷるぷる、怒ってもぷるぷる。火をつけるジェルを落とす。","zone.meadow":"草原","tag.raw":"素材","tag.tool":"道具","tag.food":"食材","tag.meal":"料理","tag.meat":"肉","tag.fish":"魚","tag.veg":"野菜","tag.grain":"穀物","tag.fruit":"果物","buff.hunter":"ハンター","buff.angler":"釣り名人","buff.swift":"俊足","buff.gatherer":"採集名人","buff.lucky":"幸運","buff.farmer":"農家","buffDesc.hunter":"狩りで得られる量が2倍になります。","buffDesc.angler":"金魚がよくかかり、ときどきもう1匹釣れます。","buffDesc.swift":"歩く速さが1.5倍になります。","buffDesc.gatherer":"伐採と採集で1つ多く手に入ります。","buffDesc.lucky":"手に入るものがときどき1つ増えます。","buffDesc.farmer":"収穫で1つ多く手に入ります。","play.hunt":"狩る","play.respawn":"捕獲済み — 復活まで{item}","play.dead":"もう捕まえました。すぐに戻ってきます。","play.fireLeft":"火が消えるまで{item}","play.fireOut":"火が消えています。","play.light":"火をつける(ジェル1個)","play.lit":"火がつきました。10分間燃えます。","play.noGel":"ジェルがありません。洞窟のスライムが落とします。","play.cook":"料理する","play.cookPick":"倉庫から食材を4つ選んでください。埋まった枠をタップすると取り出せます。","play.noFood":"倉庫に食材がありません。","play.willMake":"できるもの: {item}","play.cooked":"完成: {item}","play.needFire":"料理の前に火をつけてください。","play.noFire":"火が消えています。先にジェルで火をつけてください。","play.notFood":"鍋には食べられる食材しか入れられません。","play.notCook":"ここでは料理できません。","play.eat":"食べる","play.ate":"食べたもの: {item}","play.noBuff":"食べても何も起きません。","play.minutes":"{item}分","play.keepTools":"全部売っても、道具(剣、ツルハシ)は倉庫に残ります。","play.owned":"所持","play.shopNote":"ショップでは素材だけを売っています。剣とポーションは洞窟の商人、ツルハシは鉱山で手に入り、料理の食材は自分で育てたり捕まえたりします。","play.removeNote":"完成したものを撤去しても何も戻りません。建つ前の設計図をキャンセルすると材料が戻ります。","codex.title":"図鑑","codex.items":"素材とアイテム","codex.meals":"料理","codex.creatures":"モンスターと動物","codex.unknown":"???","codex.progress":"発見数: {item}","codex.recipe":"レシピ","codex.hint":"ヒント: {item}","codex.need":"{item}以上","codex.without":"{item}なし","codex.junk":"どのレシピにも合わない食材で作るとできます。","codex.effect":"食べると","codex.sell":"売値: {item}コイン","codex.notSold":"道具は売れません。","codex.zone":"生息地","codex.drops":"ドロップ","codex.locked":"まだ見つけていません。"}</script>
+<script type="application/json" id="item-text">{"item.berry_red":"赤いベリー","item.berry_blue":"青いベリー","play.bushOf":"茂み({item})","play.lockSupporter":"サポーター限定","play.lockLogin":"先にログインしてください","play.lockLot":"先に区画を選んでください","desc.wood":"木から生まれたけれど、もう木ではない。哲学的な薪。","desc.stone":"石です。正真正銘の石。主にじっとしているのが仕事。","desc.compost":"においについては聞かないで。畑はこれが大好き。","desc.cotton":"雲を捕まえて干したみたい。でも、ただの綿です。","desc.leather":"羊が残していった置き土産。お礼を言うにはもう遅い。","desc.iron":"重くて丈夫、そして錆びることもできる。大人の金属。","desc.silver":"ピカピカだけど金じゃない。本人もわかっている。その話はしないであげて。","desc.gold":"上を歩けるほどのお金持ちのために。","desc.sword":"「ふつう」と書いてある。1500コインした。スライムがいちばん嫌うもの。","desc.berry_red":"甘くて酸っぱくて赤い。ほっぺも少し赤くなる。","desc.berry_blue":"なぜ青いのか? 茂みも知らない。","desc.fish_carp":"たい焼きにタイは入っていない。でもこのフナは、フナでいっぱい。","desc.fish_goldfish":"本物の金ではない。でも金みたいに売れる。","desc.fish_sweetfish":"甘くもないしおしゃべりでもないけれど、なんとも上品な名前。","desc.butterfly_yellow":"ひと足早く春を届けに行く途中でした。","desc.butterfly_pink":"かわいさレベル:測定不能。","desc.butterfly_white":"キャベツの近くで妙によく見かける。","desc.butterfly_blue":"幸運を呼ぶと噂されている。あくまで噂。","desc.butterfly_orange":"ニンジンとおそろいのコーデ。","desc.carrot":"ウサギが行列を作る一品。目にいい、たぶん。","desc.cabbage":"タマネギみたいに何層もあるけど、泣かされることはない。","desc.wheat":"パンになる前のパン。若くて夢いっぱい。","desc.tomato":"果物か野菜か? その議論はまた今度にしよう。","desc.pumpkin":"馬車にはなれなかった。代わりにパイにはなれる。","desc.sunflower":"太陽しか見ていない。タネはひよこのおやつ。","desc.mutton":"羊肉。羊がこれを読まないことを祈ろう。","desc.chicken_meat":"鶏肉。ひよこはノーコメントです。","desc.feather":"空気のように軽い。風の強い日は倉庫から脱走しようとする。","desc.gel":"スライムのなれの果て。よく燃えるし、何にでもくっつく。","desc.meat_stew":"じっくり煮込んだ食べごたえのある一皿。内なるハンターが目を覚ます。","desc.grilled_fish":"こんがり黄金色。魚たちの間で噂が広まっている。","desc.berry_jam":"ベリーを煮詰めた純粋な喜び。足取りが軽くなる。","desc.veggie_soup":"野菜だけ。健康になっていく音が聞こえる。","desc.pumpkin_pie":"カボチャの夢が叶った姿。幸運がついてくる。","desc.seed_cookie":"ヒマワリのタネがぎっしり。農業の腕がさらに上がる。","desc.junk_porridge":"レシピなしで作るとこうなる。食べられる。たぶん。","dungeon.cave":"洞窟","dungeon.enter":"入る","dungeon.closed":"洞窟はまだ静かです。少ししてからまた来てください。","dungeon.exit":"出る","dungeon.potionShop":"ポーション商人","dungeon.weaponShop":"武器商人","dungeon.elevator":"鉱山リフト","dungeon.potions":"ポーション {item}","dungeon.heal":"HPを{item}回復","dungeon.potionNote":"HPが40%を下回ると、ひよこが自分で1本飲みます。足りない分を補える一番小さいものから使います。","dungeon.potionFull":"ポーション袋がいっぱいです。合計10本まで入ります。","dungeon.weaponNote":"倉庫に剣があると、ひよこはそれで戦います。攻撃力 {item}","dungeon.bought":"購入: {item}","dungeon.pickFloor":"降りる階を選んでください。戦闘は自動で進みます。","dungeon.floor":"{item}階","dungeon.go":"降りる","dungeon.locked":"上の階をクリアすると解放","dungeon.cleared":"クリア済み","dungeon.floorLocked":"その階はまだ解放されていません。先に上の階をクリアしてください。","dungeon.rest":"ひと息ついています… {item}後にまた降りられます。","dungeon.noPotions":"ポーションがありません。持たずに降りるのは危険です。","dungeon.skip":"スキップ","dungeon.win":"{item}階クリア!","dungeon.lose":"やられた…","dungeon.loseNote":"倒したモンスターの戦利品をすべて落としてしまいました。村の真ん中で目を覚まします。","dungeon.unlocked":"次の階が開きました。","dungeon.allClear":"最深部をクリアしました。洞窟の英雄です!","dungeon.gains":"戦利品","dungeon.noGains":"今回は何もありません。","dungeon.lost":"倉庫がいっぱいで置いてきたもの: {item}","dungeon.usedPotions":"使ったポーション: {item}","dungeon.back":"ロビーに戻る","dungeon.wake":"村で目を覚ます","dungeon.hp":"HP","dungeon.atk":"攻撃力","dungeon.poison":"毒","zone.cave":"洞窟{item}階","codex.stats":"ステータス","item.potion_small":"ポーション(小)","item.potion_medium":"ポーション(中)","item.potion_large":"ポーション(大)","item.poison_gel":"毒ジェル","item.slime_crown":"スライムの王冠","desc.potion_small":"HPを25回復。ラベルにはイチゴ味とある。誰も確かめていない。","desc.potion_medium":"HPを60回復。ビンが大きいぶん、勇気もちょっと大きい。","desc.potion_large":"HPを150回復。飲んだあとはお腹がちゃぷちゃぷ。スライムみたいに。","desc.poison_gel":"毒スライムの紫色のジェル。触るとピリピリする。なぜ触ったの?","desc.slime_crown":"キングスライムの王冠。本物の金で、まだちょっとベタベタ。","creature.poison_slime":"毒スライム","creature.king_slime":"キングスライム","creatureDesc.poison_slime":"紫はおしゃれではなく警告です。一度触れると数ターンピリピリする。","creatureDesc.king_slime":"3階の支配者。王冠は本物の金、体は本物のジェル、そして大きさも本物。","mine.title":"鉱山","mine.closed":"鉱山はまだ閉まっています。少ししてからまた来てください。","mine.merchant":"ツルハシ商人","dungeon.ride":"乗る","mine.keep":"掘り続ける","mine.holding":"使用中のツルハシ: {item}","mine.none":"ツルハシなし","mine.chance":"鉱石の確率 {item}","mine.noPickaxe":"掘るにはツルハシが必要です。ツルハシ商人から木のツルハシを買いましょう。","mine.pickaxes":"ツルハシ","mine.craftHint":"金床で作れます","mine.note":"良いツルハシほど、石ではなく鉱石が見つかりやすくなります。倉庫にある一番良いツルハシが自動で使われます。","craft.open":"クラフト","craft.make":"作る","craft.done":"作成: {item}","craft.notMine":"金床は自分の区画でしか使えません。","craft.notAnvil":"ここに金床はありません。","craft.note":"材料は倉庫から使われ、新しいツルハシは倉庫に入ります。","build.anvil":"金床","item.copper":"銅","item.diamond":"ダイヤモンド","item.wood_pickaxe":"木のツルハシ","item.stone_pickaxe":"石のツルハシ","item.iron_pickaxe":"鉄のツルハシ","item.diamond_pickaxe":"ダイヤモンドのツルハシ","desc.copper":"コインの色。コインになる予定はない。","desc.diamond":"キラキラのラスボス。この瞬間のために、岩の中で何世紀も待っていた。","desc.wood_pickaxe":"木で岩を掘る勇気。思ったより使える。","desc.stone_pickaxe":"石には石を。石同士に情けは無用。","desc.iron_pickaxe":"大人のツルハシ。振る前から岩がひるむ。","desc.diamond_pickaxe":"ダイヤモンドでダイヤモンドを掘る。贅沢か効率か? 判断はおまかせ。"}</script>
+</div>
+<dialog class="my-chick" id="my-chick" aria-labelledby="my-chick-title">
+<h2 id="my-chick-title">マイひよこ</h2>
+<p class="my-chick-status" id="my-chick-status" role="status" aria-live="polite"
+  data-loading="ひよこを読み込んでいます。" data-error="問題が発生しました。しばらくしてからもう一度お試しください。" data-sent="このアカウントに紐付けられる寄付があれば、メールでコードをお送りします。有効期限は10分です。"
+  data-bad-code="コードが正しくないか、期限切れです。コードを確認するか、新しいコードをリクエストしてください。" data-saved="ひよこの設定を保存しました。" data-ineligible="現在対象となる紐付け済みの寄付がないため、カスタマイズと公開は一時停止中です。"></p>
+<a class="btn" id="my-chick-login" href="/login" hidden>ログイン</a>
+<button type="button" class="btn" id="my-chick-start" hidden>応援を確認</button>
+<form id="my-chick-email" hidden>
+<fieldset><legend>応援を確認</legend>
+<p>メールアドレスは寄付の確認とコードの送信にのみ使用します。村に表示されることはありません。 <a href="/privacy">プライバシーポリシー</a></p>
+<label>寄付に使ったメールアドレス<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+<button class="btn" type="submit">確認コードを送信</button>
+</fieldset>
+</form>
+<form id="my-chick-code" hidden>
+<fieldset><legend>メールアドレスの確認</legend>
+<label>6桁の確認コード<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+<button class="btn" type="submit">アカウントに紐付ける</button>
+<button class="btn" type="button" id="my-chick-retry">メールアドレスを再入力</button>
+</fieldset>
+</form>
+<form id="my-chick-edit" hidden>
+<fieldset><legend>ひよこをカスタマイズ</legend>
+<img class="my-chick-preview pixel" id="my-chick-preview" alt="">
+<label>ひよこの見た目<select name="mascot">
+<option value="original">オリジナル</option><option value="knight">騎士</option>
+<option value="wizard">魔法使い</option><option value="pirate">海賊</option>
+<option value="viking">バイキング</option><option value="ninja">忍者</option>
+<option value="king">王様</option><option value="astronaut">宇宙飛行士</option>
+<option value="archer">弓使い</option><option value="healer">ヒーラー</option>
+<option value="gamer">ゲーマー</option><option value="painter">画家</option>
+<option value="designer">デザイナー</option><option value="hatch">生まれたて</option>
+</select></label>
+<label>畑の作物<select name="crop">
+<option value="carrot">ニンジン</option><option value="cabbage">キャベツ</option>
+<option value="wheat">小麦</option><option value="tomato">トマト</option>
+<option value="pumpkin">カボチャ</option><option value="sunflower">ヒマワリ</option>
+</select></label>
+<label class="my-chick-check"><input name="public" type="checkbox">村にひよことChickxelの名前を表示する</label>
+<button class="btn" type="submit">保存</button>
+</fieldset>
+</form>
+<button class="btn" type="button" id="my-chick-close">閉じる</button>
+</dialog>
+<dialog class="village-codex" id="village-codex" aria-labelledby="codex-title"></dialog>
+<script src="../nav.js?v=20261202"></script>
+<script src="../village.js?v=20261201e" data-world="../assets/village/world.json?v=b38b3e239f" data-atlas="../assets/village/world.png?v=1063a43b91"></script>
+<script src="../village-chick.js?v=20261129b"></script>
+</body>
+</html>
