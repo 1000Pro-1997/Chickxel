@@ -53,6 +53,9 @@ public static class Ui
     /// <summary>정보박스(<see cref="App.InfoBadge"/>): 긴 설명을 담는 작은 "i" — 마우스를 올리거나 누르면 풍선.</summary>
     public static InfoBadge InfoBadge(string tip) => new(tip);
 
+    /// <summary>글 아래에 예시 그림(<paramref name="picture"/>가 만듦)이 함께 뜨는 정보박스.</summary>
+    public static InfoBadge InfoBadge(string tip, Func<Control> picture) => new(tip, picture);
+
     /// <summary>패널 위쪽 제목 줄(DockPanel 위에 붙임).</summary>
     public static Border Header(string text)
     {

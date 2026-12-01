@@ -56,6 +56,9 @@ public sealed partial class PixelTools
     /// </summary>
     public EditScope? Scope { get; set; }
 
+    /// <summary>그림 생성(<c>generate_pixel_art</c>)에 쓸 AI id: 채팅이 보낼 때 그 탭으로 정한다("gemini"면 Gemini API, 그 밖은 Codex CLI).</summary>
+    public string ImageProvider { get; set; } = "codex";
+
     /// <summary>지금 실행하는 도구가 외부 AI 연결(<see cref="McpScope.External"/>)에서 왔는지(<see cref="Call"/> 동안만).</summary>
     private bool _external;
 

@@ -498,6 +498,9 @@ public sealed partial class PixelModelDialog : DialogBase
             DialogResult = DialogResult.None;
             Ui.Info(this, UiStrings.PixelModel_Empty);
         };
+        // '3D로 그리기' 옆: 지금 모델을 3D 파일(GLB)로 저장(창은 그대로)
+        var exportGlb = Ui.Button(UiStrings.PixelModel_ExportGlb, (_, _) => Dispatcher.UIThread.Post(ExportGlb)).Tip(UiStrings.PixelModel_ExportGlbTip);
+        AddFooter(exportGlb, OkButton);
         // 실행 취소·다시 실행·도구 키는 캔버스가 받기 전에(메인 창에서는 메인 창이 받는 키)
         AddHandler(KeyDownEvent, OnPreviewKey, RoutingStrategies.Tunnel);
         Closed += (_, _) =>
@@ -1716,6 +1719,27 @@ public sealed partial class PixelModelDialog : DialogBase
         try
         {
             PixelModelFile.Save(_model, path);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            Ui.Error(this, UiStrings.FormatPixelModel_SaveFailed(message: ex.Message));
+        }
+    }
+
+    /// <summary>지금 모델을 GLB(glTF 2.0 바이너리)로 저장한다: 미리보기·'3D로 그리기'와 같은 메시(1칸 = 1단위, 칸 색은 꼭짓점 색, 칠한 3D 도형은 텍스처).</summary>
+    private void ExportGlb()
+    {
+        var solid = _model.Build();
+        if (solid.Count == 0)
+        {
+            Ui.Info(this, UiStrings.PixelModel_Empty);
+            return;
+        }
+        if (Ui.SaveFile(this, UiStrings.PixelModel_ExportGlb, null, "model" + GltfWriter.Extension, GltfWriter.Extension,
+                new FileFilter(UiStrings.PixelModel_GlbFilter, "*" + GltfWriter.Extension)) is not { } path) return;
+        try
+        {
+            GltfWriter.Write(solid.Scene(Path.GetFileNameWithoutExtension(path)), path);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {

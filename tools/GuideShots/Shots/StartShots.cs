@@ -187,7 +187,7 @@ internal static class StartShots
             TutorialWindow.Open(main, App.Settings);
             k.Settle(1000);
             var w = TutorialWindow.Current ?? throw new InvalidOperationException("tutorial window did not open");
-            var body = (StackPanel)w.Content!;
+            var body = (StackPanel)ShotKit.Find<ScrollViewer>(w).Content!;
             var more = (Panel)body.Children[4];
             k.Save(w, "start-tutorial-2", firstNumber: 2, marks:
             [

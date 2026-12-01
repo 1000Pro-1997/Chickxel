@@ -42,8 +42,11 @@ public sealed class AiDrawSettings
     public const int MinSize = 8, MaxSize = 256;
     /// <summary>애니메이션 프레임 수 범위.</summary>
     public const int MinFrames = 2, MaxFrames = 12;
-    /// <summary>그림을 만들 수 있는 AI(채팅 탭 id).</summary>
-    public const string GeneratingProvider = "codex";
+    /// <summary>그림을 만들 수 있는 AI(채팅 탭 id): Codex(Codex CLI 이미지 생성), Gemini(베타 — Gemini API 이미지 생성).</summary>
+    public static readonly IReadOnlyList<string> GeneratingProviders = ["codex", "gemini"];
+
+    /// <summary>그 채팅 탭이 그림 생성을 쓸 수 있는지.</summary>
+    public static bool CanGenerate(string provider) => GeneratingProviders.Contains(provider);
 
     public AiDrawMode Mode { get; set; } = AiDrawMode.Auto;
 
@@ -70,12 +73,12 @@ public sealed class AiDrawSettings
     public Dictionary<string, int> FrameCounts { get; set; } = AiDrawActions.DefaultFrameCounts();
 
     /// <summary>
-    /// 이번 차례의 그리는 방식. Claude는 늘 직접 찍는다. Codex 자동 모드는 채팅의 "지금 그림만"이 켜져 열린 그림만 고칠 때(<paramref name="currentFileOnly"/>)는 직접 찍고,
+    /// 이번 차례의 그리는 방식. Claude는 늘 직접 찍는다. Codex·Gemini 자동 모드는 채팅의 "지금 그림만"이 켜져 열린 그림만 고칠 때(<paramref name="currentFileOnly"/>)는 직접 찍고,
     /// 아니면 그림 생성 → 픽셀 변환을 먼저 한다(생성이 안 되면 직접 찍기로 — 모델에게 알리는 글은 <c>AiCli.DrawingModeLine</c>).
     /// </summary>
     public AiDrawMode EffectiveMode(string provider, bool currentFileOnly)
     {
-        if (provider != GeneratingProvider) return AiDrawMode.Direct;
+        if (!CanGenerate(provider)) return AiDrawMode.Direct;
         if (Mode != AiDrawMode.Auto) return Mode;
         return currentFileOnly ? AiDrawMode.Direct : AiDrawMode.Generate;
     }

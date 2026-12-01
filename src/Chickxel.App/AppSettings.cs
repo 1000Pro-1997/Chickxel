@@ -207,8 +207,8 @@ public sealed class AppSettings
     /// <summary>오른쪽 미리보기를 제목 줄만 남기고 접음(펼쳤을 때 높이는 <see cref="PreviewHeight"/>).</summary>
     public bool PreviewCollapsed { get; set; }
 
-    // AI 채팅(Claude Code·Codex)
-    /// <summary>채팅에 쓰는 CLI("claude" / "codex", 모르는 값 = claude).</summary>
+    // AI 채팅(Claude Code·Codex·Gemini CLI)
+    /// <summary>채팅에 쓰는 CLI("claude" / "codex" / "gemini", 모르는 값 = claude).</summary>
     public string ChatProvider { get; set; } = "claude";
     /// <summary>채팅의 "지금 그림만": 보낼 때 열린 문서 하나만 AI가 고침(다른 파일은 열거나 만들지 않음). 두 탭이 같이 씀. 잠긴 레이어는 이 설정과 관계없이 늘 건드리지 않는다.</summary>
     public bool AiCurrentFileOnly { get; set; }
@@ -237,6 +237,10 @@ public sealed class AppSettings
     public string? CodexModel { get; set; }
     /// <summary>codex 실행 파일 경로를 직접 정함(null = 자동으로 찾음).</summary>
     public string? CodexPath { get; set; }
+    /// <summary>Gemini CLI 모델(null = Gemini CLI 기본값 "auto", "pro"/"flash"/"flash-lite" 또는 모델 이름).</summary>
+    public string? GeminiModel { get; set; }
+    /// <summary>gemini 실행 파일 경로를 직접 정함(null = 자동으로 찾음).</summary>
+    public string? GeminiPath { get; set; }
     public int ChatX { get; set; } = -1;
     public int ChatY { get; set; } = -1;
     public int ChatWidth { get; set; } = 420;

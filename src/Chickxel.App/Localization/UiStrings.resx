@@ -8248,7 +8248,7 @@ Esc·바깥 누르기: 닫기</value></data>
   <data name="AiDraw_Mode_Generate_Text" xml:space="preserve"><value>Codex가 이미지 생성으로 그림을 만들면 채팅에 원본과 변환하기 단추가 나옵니다. 변환하기를 누르면 픽셀로 정리 창이 열리고, 거기서 직접 변환해 넣습니다(자동으로 변환하지 않음). 애니메이션은 아래에서 고른 방식으로 생성합니다(기본값: 한 장의 스프라이트 시트). 한 장에 30초~1분 30초쯤 걸립니다. Claude 탭은 직접 찍기로 그리며, "Codex에 맡겨"처럼 부탁하면 그 그림만 Codex로 생성합니다.</value></data>
   <data name="AiDraw_Mode_Direct" xml:space="preserve"><value>직접 찍기</value></data>
   <data name="AiDraw_Mode_Direct_Text" xml:space="preserve"><value>AI가 픽셀 도구로 한 점씩 그립니다. 작은 수정이나 점 단위로 정확히 고칠 때 알맞습니다.</value></data>
-  <data name="AiDraw_Mode_ClaudeWarning" xml:space="preserve"><value>Claude는 그림을 만들 수 없어 직접 찍기로 그립니다. 그림 생성은 Codex 탭에서 쓸 수 있습니다.</value></data>
+  <data name="AiDraw_Mode_ClaudeWarning" xml:space="preserve"><value>Claude는 그림을 만들 수 없어 직접 찍기로 그립니다. 그림 생성은 Codex 탭이나 Gemini(베타) 탭에서 쓸 수 있습니다.</value></data>
   <data name="AiDraw_Codex_Checking" xml:space="preserve"><value>Codex CLI 상태 확인 중…</value></data>
   <data name="AiDraw_Codex_Ready" xml:space="preserve"><value>Codex CLI: 로그인됨 — 그림을 생성할 수 있습니다.</value></data>
   <data name="AiDraw_Codex_NotInstalled" xml:space="preserve"><value>Codex CLI가 없어 그림을 생성할 수 없습니다(직접 찍기로 그립니다). Codex 탭에서 설치할 수 있습니다.</value></data>
@@ -8817,6 +8817,7 @@ Esc·바깥 누르기: 닫기</value></data>
   <data name="ImageMarkup_Title" xml:space="preserve"><value>그림에 표시해 고치기</value></data>
   <data name="ImageMarkup_Draw" xml:space="preserve"><value>그리기</value></data>
   <data name="ImageMarkup_DrawTip" xml:space="preserve"><value>끌어서 고칠 곳에 선을 긋습니다</value></data>
+  <data name="ImageMarkup_ColorTip" xml:space="preserve"><value>선 색 고르기 (그은 선은 그 색 그대로)</value></data>
   <data name="ImageMarkup_Comment" xml:space="preserve"><value>댓글</value></data>
   <data name="ImageMarkup_CommentTip" xml:space="preserve"><value>그림을 눌러 번호 표시를 놓고 댓글을 씁니다. 놓인 표시를 누르면 글을 고칩니다</value></data>
   <data name="ImageMarkup_Erase" xml:space="preserve"><value>지우기</value></data>
@@ -8830,6 +8831,29 @@ Esc·바깥 누르기: 닫기</value></data>
   <data name="ImageMarkup_ImagesLine" xml:space="preserve"><value>{0} 원본, {1} 표시한 그림</value><comment>AI에게 보내는 글. 0 = 원본 그림 칩, 1 = 표시를 얹은 그림 칩.</comment></data>
   <data name="ImageMarkup_CommentsHeader" xml:space="preserve"><value>댓글(그림 위 번호 · 위치는 그림 왼쪽 위 기준 가로·세로 %):</value><comment>AI에게 보내는 글.</comment></data>
   <data name="ImageMarkup_CommentLine" xml:space="preserve"><value>{0}. (x {1}%, y {2}%) {3}</value><comment>AI에게 보내는 댓글 한 줄. 0 = 번호, 1 = 가로 %, 2 = 세로 %, 3 = 댓글 글.</comment></data>
+  <data name="Chat_SketchPad" xml:space="preserve"><value>그림판</value></data>
+  <data name="Chat_SketchPadTip" xml:space="preserve"><value>빈 그림에 선을 긋고 번호 댓글을 달아 AI에게 보냅니다(비율을 고를 수 있음).</value></data>
+  <data name="ImageMarkup_SketchTitle" xml:space="preserve"><value>그림판</value></data>
+  <data name="ImageMarkup_SketchInfo" xml:space="preserve"><value>흰 빈 그림에 원하는 모양을 그리고 아래에 설명을 적어 AI에게 보냅니다. 위에서 그림 비율을 고르고, 그리기로 선을 긋고, 댓글로 번호 표시와 짧은 설명을 붙이고, 지우기로 표시를 뺍니다. 보내면 그린 그림과 댓글 목록(번호와 위치)이 함께 갑니다.</value></data>
+  <data name="ImageMarkup_SketchWatermark" xml:space="preserve"><value>그린 그림에 대해 설명하세요</value></data>
+  <data name="ImageMarkup_SketchSendTip" xml:space="preserve"><value>Enter — 그린 그림과 댓글을 함께 보냅니다 (Shift+Enter 줄바꿈)</value></data>
+  <data name="ImageMarkup_SketchLine" xml:space="preserve"><value>{0} 사용자가 그린 그림</value><comment>AI에게 보내는 글. 0 = 그림판에서 그린 그림 칩.</comment></data>
+  <data name="ImageMarkup_RatioTip" xml:space="preserve"><value>그림의 가로:세로 비율. 바꾸면 이미 그린 선과 댓글은 새 비율에 맞춰 늘어납니다.</value></data>
+  <data name="Ai_BetaName" xml:space="preserve"><value>{0} (베타)</value><comment>AI 목록 이름. 0 = AI 이름(Gemini).</comment></data>
+  <data name="Gemini_AccountText" xml:space="preserve"><value>유료 Gemini API 키·Vertex AI·기업용 Gemini Code Assist 인증(개인 Google 계정 로그인은 2026년 6월부터 Gemini CLI에서 막혔습니다)</value></data>
+  <data name="Gemini_ChooserTip" xml:space="preserve"><value>Gemini(베타): 이 컴퓨터의 Gemini CLI와 그 인증(유료 Gemini API 키 등)으로 대화합니다. Chickxel은 키를 받지 않습니다. 개인 Google 계정 로그인은 Gemini CLI가 더 이상 받지 않습니다.</value></data>
+  <data name="Gemini_PathExample" xml:space="preserve"><value>예: /opt/homebrew/bin/gemini</value></data>
+  <data name="Gemini_Auth_ApiKey" xml:space="preserve"><value>Gemini API 키</value></data>
+  <data name="Gemini_Auth_Google" xml:space="preserve"><value>Google 계정 로그인(개인 계정은 막힘)</value></data>
+  <data name="Gemini_Model_Default" xml:space="preserve"><value>기본 (auto)</value></data>
+  <data name="Gemini_Model_DefaultTip" xml:space="preserve"><value>Gemini CLI 설정의 기본 모델(없으면 auto — Gemini CLI가 고름)</value></data>
+  <data name="Gemini_Model_ProTip" xml:space="preserve"><value>복잡한 작업용 Pro 모델</value></data>
+  <data name="Gemini_Model_FlashTip" xml:space="preserve"><value>빠르고 균형 잡힌 Flash 모델</value></data>
+  <data name="Gemini_Model_FlashLiteTip" xml:space="preserve"><value>가장 빠르고 값싼 Flash Lite 모델</value></data>
+  <data name="AiDraw_Gemini_Ready" xml:space="preserve"><value>Gemini API 키를 찾았습니다 — 그림 생성(베타)을 쓸 수 있습니다.</value></data>
+  <data name="AiDraw_Gemini_NoKey" xml:space="preserve"><value>Gemini API 키를 찾지 못해 그림을 생성할 수 없습니다(직접 찍기로 그림). 환경 변수 GEMINI_API_KEY나 ~/.gemini/.env에 키를 두세요.</value></data>
+  <data name="AiDraw_Error_GeminiKey" xml:space="preserve"><value>Gemini 그림 생성(베타)에는 Gemini API 키가 필요하지만 찾지 못했습니다. 환경 변수 GEMINI_API_KEY나 ~/.gemini/.env에 키를 두거나, 직접 찍기로 그리세요.</value></data>
+  <data name="AiDraw_Error_GeminiAuth" xml:space="preserve"><value>Gemini API 키로 그림을 만들지 못했습니다(키가 틀렸거나 권한이 없음): {0}</value><comment>0 = Gemini API가 준 오류 글.</comment></data>
   <data name="Chat_SendQueuesTip" xml:space="preserve"><value>Enter — 지금 차례가 끝나면 보냅니다</value></data>
   <data name="EffectMaker_Uploaded" xml:space="preserve"><value>올린 효과</value></data>
   <data name="EffectMaker_UploadedModified" xml:space="preserve"><value>올린 효과 · 고침</value></data>
@@ -10052,7 +10076,11 @@ CIEDE2000: 눈에 보이는 색차 ΔE00으로 잽니다(100% ≈ ΔE 120). 더 
   <data name="Export_TintBaseTip" xml:space="preserve"><value>내보낼 그림을 밝기만 남긴 흰색 명암으로 바꾸고 가장 밝은 곳을 흰색으로 맞춥니다. Unity SpriteRenderer의 Color, Godot의 Modulate로 색을 고르면 그 색으로 칠해집니다.</value></data>
   <data name="Export_TintBaseInfo" xml:space="preserve"><value>켜면 내보내는 프레임 시트와 레이어 아틀라스가 흰색~검정 명암 그림이 됩니다(프로젝트 그림은 그대로). 엔진에서 스프라이트 색을 고르면 그림 색에 곱해지므로, 흰 곳은 고른 색 그대로, 어두운 곳은 그만큼 어두운 그 색이 됩니다 — 같은 그림 하나로 색만 다른 적·아이템·팀 색을 만들 때 씁니다.
 
-밝기는 사람이 보는 밝기(선형광 휘도)로 재서 파랑·빨강·초록이 같은 밝기의 회색이 되지 않고, 프레임 시트는 모든 프레임을, 레이어 아틀라스는 레이어마다 묶어 가장 밝은 곳을 흰색으로 늘립니다(프레임마다 밝기가 흔들리지 않고, 레이어마다 고른 색이 그대로 나옴). 투명도는 그대로입니다. 원래 색이 여러 가지인 그림은 색 차이가 밝기 차이로만 남습니다.</value></data>
+밝기는 사람이 보는 밝기(선형광 휘도)로 재서 파랑·빨강·초록이 같은 밝기의 회색이 되지 않고, 프레임 시트는 모든 프레임을, 레이어 아틀라스는 레이어·스킨마다 묶어 가장 밝은 곳을 흰색으로 늘립니다(프레임마다 밝기가 흔들리지 않고, 어느 부위·스킨으로 바꿔 끼워도 고른 색이 그대로 나옴). 투명도는 그대로입니다. 원래 색이 여러 가지인 그림은 색 차이가 밝기 차이로만 남습니다.</value></data>
+  <data name="Export_TintBaseExample_Original" xml:space="preserve"><value>원래 색</value><comment>색 바꾸기용 내보내기 예시 그림 아래 글</comment></data>
+  <data name="Export_TintBaseExample_Exported" xml:space="preserve"><value>내보낸 그림</value></data>
+  <data name="Export_TintBaseExample_Red" xml:space="preserve"><value>빨강으로</value><comment>엔진에서 빨강을 곱한 모습</comment></data>
+  <data name="Export_TintBaseExample_Blue" xml:space="preserve"><value>파랑으로</value></data>
   <data name="Export_EngineJson" xml:space="preserve"><value>JSON(Aseprite 형식, Phaser·PixiJS 등)</value></data>
   <data name="Export_EngineJsonTip" xml:space="preserve"><value>프레임 시트 파일마다 같은 이름의 .json을 씁니다. 칸 자리, 원래 크기, 프레임 길이, 태그(frameTags), 태그마다 칸 이름 목록(animations)이 들어갑니다. Phaser의 load.aseprite, PixiJS Spritesheet 등이 읽습니다.</value></data>
   <data name="Export_EngineNeedsFrames" xml:space="preserve"><value>프레임 시트를 내보내야 만들어집니다.</value></data>
@@ -10501,6 +10529,9 @@ Enter나 다른 도구·레이어·프레임으로 바꾸면 기본색(오른쪽
   <data name="StoreDownload_NotFound" xml:space="preserve"><value>상점에서 이 효과를 찾지 못했습니다(내려갔을 수 있습니다).</value></data>
   <data name="PixelModel_Title" xml:space="preserve"><value>픽셀로 3D 만들기</value><comment>3D 메뉴: 정면·옆면·윗면을 그려 3D 덩어리를 만드는 창 제목</comment></data>
   <data name="PixelModel_Render" xml:space="preserve"><value>3D로 그리기…</value><comment>픽셀로 3D 만들기 확인 단추: 3D 모델 가져오기 창으로 넘김</comment></data>
+  <data name="PixelModel_ExportGlb" xml:space="preserve"><value>3D 파일로 저장…</value><comment>픽셀로 3D 만들기: 모델을 GLB 파일로 저장하는 단추</comment></data>
+  <data name="PixelModel_ExportGlbTip" xml:space="preserve"><value>지금 모델을 3D 파일(GLB, glTF 2.0)로 저장합니다. Blender·Unity·Godot 같은 3D 프로그램에서 열 수 있습니다. 한 칸이 1단위이고 칸 색은 꼭짓점 색으로 들어갑니다.</value></data>
+  <data name="PixelModel_GlbFilter" xml:space="preserve"><value>3D 모델 (GLB)</value></data>
   <data name="PixelModel_Canvases" xml:space="preserve"><value>캔버스</value></data>
   <data name="PixelModel_CanvasesLead" xml:space="preserve"><value>정면과 드러나는 면</value></data>
   <data name="PixelModel_CanvasesInfo" xml:space="preserve"><value>정면을 그리면 뒤·왼쪽·오른쪽·위·아래에서 보이는 모습마다 캔버스가 하나씩 생깁니다. 그 쪽에서 한꺼번에 보이는 것은 떨어져 있어도(계단처럼 이어진 원 테두리 등) 한 캔버스에 그립니다. n 모양 아치의 안쪽 다리처럼 다른 덩어리 뒤에 숨은 면만 '안쪽 1'·'안쪽 2'… 캔버스로 따로 생깁니다('정면에서 이 면'에서 고른 면은 파랑, 같은 쪽 다른 겹은 노랑).

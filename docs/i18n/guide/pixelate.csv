@@ -828,9 +828,9 @@ pixelate-output.19,"<a href=""#pixelate-ai"">AI(실험)</a> 단계의 선택을 
 pixelate-ai.1,AI로 다듬기 (실험),Refining with AI (experimental)
 pixelate-ai.2,"정리한 결과를 AI에게 더 다듬어 달라고 하고 싶을 때 씁니다. 넣은 뒤 AI 채팅에 부탁 글과 그림을 채워 두고, 보내기는 직접 누릅니다.","Use this to ask AI to refine the result further. After inserting, the AI chat is filled with a request and images; you press send yourself."
 pixelate-ai.3.alt,AI(실험) 단계,The AI (experimental) step
-pixelate-ai.4,① 적용 후 AI로 다듬기 · ② 부탁 글(Prompt) · ③ 모델(Claude·Codex) · ④ AI 참고 자료에 더하기 · ⑤ AI에게 후보 평가 부탁 · ⑥ 보낼 후보 수(Candidates to send),① Touch up with AI after applying · ② Prompt · ③ Model (Claude or Codex) · ④ Add the source to AI references · ⑤ Ask AI to rank candidates · ⑥ Candidates to send
+pixelate-ai.4,① 적용 후 AI로 다듬기 · ② 부탁 글(Prompt) · ③ 모델(Claude·Codex·Gemini (베타)) · ④ AI 참고 자료에 더하기 · ⑤ AI에게 후보 평가 부탁 · ⑥ 보낼 후보 수(Candidates to send),"① Touch up with AI after applying · ② Prompt · ③ Model (Claude, Codex or Gemini (beta)) · ④ Add the source to AI references · ⑤ Ask AI to rank candidates · ⑥ Candidates to send"
 pixelate-ai.5.alt,모델 목록을 펼친 모습,The model list open
-pixelate-ai.6,⑦ 모델 목록(Claude·Codex),"⑦ Model list (Claude, Codex)"
+pixelate-ai.6,⑦ 모델 목록(Claude·Codex·Gemini (베타)),"⑦ Model list (Claude, Codex, Gemini (beta))"
 pixelate-ai.settings,설정,Settings
 pixelate-ai.7,설정,Setting
 pixelate-ai.8,하는 일,What it does
@@ -839,7 +839,7 @@ pixelate-ai.10,켜면 적용한 뒤 채팅이 열리고 원본과 ② 부탁 글
 pixelate-ai.17,② 부탁 글,② Prompt
 pixelate-ai.18,채팅에 채울 부탁 글입니다. 기본 글은 외곽선·얼굴·흩어진 픽셀을 고치고 팔레트·크기는 그대로 두라는 내용입니다. 옆 단추로 기본 글로 돌아갑니다.,"The request put in the chat. The default asks to fix outlines, the face and stray pixels while keeping the palette and size. The button next to it restores the default."
 pixelate-ai.11,③ 모델,③ Model
-pixelate-ai.12,⑦ 목록에서 Claude·Codex를 고릅니다.,Choose Claude or Codex from ⑦ the list.
+pixelate-ai.12,⑦ 목록에서 Claude·Codex·Gemini (베타)를 고릅니다.,"Choose Claude, Codex or Gemini (beta) from ⑦ the list."
 pixelate-ai.13,④ <strong>{{UiStrings.Pixelate_Ai_AddReference}}</strong>,④ <strong>{{UiStrings.Pixelate_Ai_AddReference}}</strong>
 pixelate-ai.14,"적용할 때 원본을 <a href=""#ai-references"">AI 참고 자료</a>에 넣습니다.","Adds the source to the <a href=""#ai-references"">AI references</a> when applying."
 pixelate-ai.15,⑤ <strong>{{UiStrings.Pixelate_Ai_Rank}}</strong>,⑤ <strong>{{UiStrings.Pixelate_Ai_Rank}}</strong>

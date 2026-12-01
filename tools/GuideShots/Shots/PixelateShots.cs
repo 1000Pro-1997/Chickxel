@@ -734,7 +734,9 @@ internal static class PixelateShots
         k.Settle(500);
         var list = PixelateKit.DropDownBounds(provider, dlg);
         var sb = ShotKit.Bounds(section, dlg);
-        k.Save(dlg, "pixelate-ai-2", crop: new Rect(sb.X - 14, sb.Y - 14, sb.Width + 28, Math.Max(list.Bottom + 20, ShotKit.Bounds(provider, dlg).Bottom + 80) - sb.Y + 14),
+        // 목록이 위로 펼쳐져도 담기게 위쪽을 목록 머리까지 넓힌다.
+        var top = Math.Max(0, Math.Min(sb.Y - 14, list.Y - 20));
+        k.Save(dlg, "pixelate-ai-2", crop: new Rect(sb.X - 14, top, sb.Width + 28, Math.Max(list.Bottom + 20, ShotKit.Bounds(provider, dlg).Bottom + 80) - top),
             marks: [list], firstNumber: 7);
         provider.IsDropDownOpen = false;
     }

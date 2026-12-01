@@ -137,6 +137,16 @@ public enum VectorIcon
     Cylinder,
     /// <summary>등각 정육면체(도형 도구 주사위 — 직접 그린 경로).</summary>
     Cube,
+    /// <summary>적도선이 있는 구(픽셀로 3D 만들기 3D 도형 — 직접 그린 경로).</summary>
+    Sphere,
+    /// <summary>바닥이 평평한 반구(3D 도형 — 직접 그린 경로).</summary>
+    Hemisphere,
+    /// <summary>원뿔(3D 도형 — 직접 그린 경로).</summary>
+    Cone,
+    /// <summary>사각뿔(3D 도형 — 직접 그린 경로).</summary>
+    Pyramid,
+    /// <summary>도넛(3D 도형 — 직접 그린 경로).</summary>
+    Torus,
     /// <summary>대각선 직선(도형 도구 선 — 직접 그린 경로).</summary>
     LineDiagonal,
     /// <summary>위로 휜 곡선(도형 도구 곡선 — 직접 그린 경로).</summary>
@@ -500,6 +510,11 @@ public static class VectorIcons
         VectorIcon.Spiral => ["M10.5 12a1.5 1.5 0 0 1 3 0a3 3 0 0 1-6 0a4.5 4.5 0 0 1 9 0a6 6 0 0 1-12 0a7.5 7.5 0 0 1 15 0"],
         VectorIcon.Cylinder => ["M4 6a8 3 0 1 0 16 0a8 3 0 1 0-16 0z", "M4 6v12a8 3 0 0 0 16 0V6"],
         VectorIcon.Cube => ["M12 2 21 7v10l-9 5-9-5V7Z", "m3 7 9 5 9-5", "M12 12v10"],
+        VectorIcon.Sphere => [Circle(12, 12, 9), "M3 12a9 3.5 0 0 0 18 0"],
+        VectorIcon.Hemisphere => ["M3 16a9 9 0 0 1 18 0", "M3 16a9 3 0 1 0 18 0a9 3 0 1 0-18 0z"],
+        VectorIcon.Cone => ["M3 18 12 3l9 15", "M3 18a9 3 0 0 0 18 0"],
+        VectorIcon.Pyramid => ["M12 3 3 17l9 4 9-4Z", "M12 3v18"],
+        VectorIcon.Torus => ["M2 12a10 6 0 1 0 20 0a10 6 0 1 0-20 0z", "M7.5 11.5a5 2 0 0 0 9 0", "M9 12.4a3.5 1.5 0 0 1 6 0"],
         VectorIcon.LineDiagonal => ["M4 20 20 4"],
         VectorIcon.Curve => ["M3 19Q12 1 21 19"],
         VectorIcon.LoaderCircle => ["M21 12a9 9 0 1 1-6.219-8.56"],

@@ -2944,7 +2944,7 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="AiDraw_Mode_Generate_Text" xml:space="preserve"><value>When Codex generates an image, the chat shows the original with a Convert button. Convert opens the Pixelate window, where you convert it and insert it yourself (nothing is converted automatically). Animations use the selected method below (default: one sprite sheet). Each image takes about 30 to 90 seconds. The Claude tab draws pixels directly; ask it to "let Codex do it" to generate just that drawing with Codex.</value></data>
   <data name="AiDraw_Mode_Direct" xml:space="preserve"><value>Draw pixels directly</value></data>
   <data name="AiDraw_Mode_Direct_Text" xml:space="preserve"><value>The AI places pixels one by one with the pixel tools. Best for small fixes and exact pixel-level edits.</value></data>
-  <data name="AiDraw_Mode_ClaudeWarning" xml:space="preserve"><value>Claude can't create images, so it draws pixels directly. Image generation is available in the Codex tab.</value></data>
+  <data name="AiDraw_Mode_ClaudeWarning" xml:space="preserve"><value>Claude can't create images, so it draws pixels directly. Image generation is available in the Codex tab and the Gemini (beta) tab.</value></data>
   <data name="AiDraw_Codex_Checking" xml:space="preserve"><value>Checking Codex CLI…</value></data>
   <data name="AiDraw_Codex_Ready" xml:space="preserve"><value>Codex CLI: logged in — image generation is ready.</value></data>
   <data name="AiDraw_Codex_NotInstalled" xml:space="preserve"><value>Codex CLI was not found, so images can't be generated (pixels are drawn directly). You can install it from the Codex tab.</value></data>
@@ -3513,6 +3513,7 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="ImageMarkup_Title" xml:space="preserve"><value>Mark up the image</value></data>
   <data name="ImageMarkup_Draw" xml:space="preserve"><value>Draw</value></data>
   <data name="ImageMarkup_DrawTip" xml:space="preserve"><value>Drag to draw lines over the parts to change</value></data>
+  <data name="ImageMarkup_ColorTip" xml:space="preserve"><value>Choose the line color (lines already drawn keep their color)</value></data>
   <data name="ImageMarkup_Comment" xml:space="preserve"><value>Comment</value></data>
   <data name="ImageMarkup_CommentTip" xml:space="preserve"><value>Click the image to place a numbered mark and write a comment. Click a placed mark to edit its text</value></data>
   <data name="ImageMarkup_Erase" xml:space="preserve"><value>Erase</value></data>
@@ -3526,6 +3527,29 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="ImageMarkup_ImagesLine" xml:space="preserve"><value>{0} original, {1} marked-up image</value></data>
   <data name="ImageMarkup_CommentsHeader" xml:space="preserve"><value>Comments (numbers on the image · positions are horizontal/vertical % from the image's top-left):</value></data>
   <data name="ImageMarkup_CommentLine" xml:space="preserve"><value>{0}. (x {1}%, y {2}%) {3}</value></data>
+  <data name="Chat_SketchPad" xml:space="preserve"><value>Sketch pad</value></data>
+  <data name="Chat_SketchPadTip" xml:space="preserve"><value>Draw lines and add numbered comments on a blank image and send it to the AI (aspect ratio selectable).</value></data>
+  <data name="ImageMarkup_SketchTitle" xml:space="preserve"><value>Sketch pad</value></data>
+  <data name="ImageMarkup_SketchInfo" xml:space="preserve"><value>Sketch what you want on a blank white image, describe it below and send it to the AI. Pick the aspect ratio at the top, draw lines, add numbered comments with short notes, and erase marks you don't need. Sending includes the sketch and the list of comments (numbers and positions).</value></data>
+  <data name="ImageMarkup_SketchWatermark" xml:space="preserve"><value>Describe your sketch</value></data>
+  <data name="ImageMarkup_SketchSendTip" xml:space="preserve"><value>Enter — sends the sketch and the comments (Shift+Enter for a new line)</value></data>
+  <data name="ImageMarkup_SketchLine" xml:space="preserve"><value>{0} sketch drawn by the user</value></data>
+  <data name="ImageMarkup_RatioTip" xml:space="preserve"><value>Width:height of the image. Changing it stretches lines and comments already drawn to the new ratio.</value></data>
+  <data name="Ai_BetaName" xml:space="preserve"><value>{0} (beta)</value></data>
+  <data name="Gemini_AccountText" xml:space="preserve"><value>a paid Gemini API key, Vertex AI or business Gemini Code Assist (personal Google account sign-in has been blocked in Gemini CLI since June 2026)</value></data>
+  <data name="Gemini_ChooserTip" xml:space="preserve"><value>Gemini (beta): chats through the Gemini CLI on this computer and its authentication (such as a paid Gemini API key). Chickxel never asks for the key. Gemini CLI no longer accepts personal Google account sign-in.</value></data>
+  <data name="Gemini_PathExample" xml:space="preserve"><value>e.g. /opt/homebrew/bin/gemini</value></data>
+  <data name="Gemini_Auth_ApiKey" xml:space="preserve"><value>Gemini API key</value></data>
+  <data name="Gemini_Auth_Google" xml:space="preserve"><value>Google sign-in (personal accounts blocked)</value></data>
+  <data name="Gemini_Model_Default" xml:space="preserve"><value>Default (auto)</value></data>
+  <data name="Gemini_Model_DefaultTip" xml:space="preserve"><value>The default model in your Gemini CLI settings (auto if unset — Gemini CLI picks)</value></data>
+  <data name="Gemini_Model_ProTip" xml:space="preserve"><value>Pro model for complex tasks</value></data>
+  <data name="Gemini_Model_FlashTip" xml:space="preserve"><value>Fast, balanced Flash model</value></data>
+  <data name="Gemini_Model_FlashLiteTip" xml:space="preserve"><value>Fastest, cheapest Flash Lite model</value></data>
+  <data name="AiDraw_Gemini_Ready" xml:space="preserve"><value>Gemini API key found — image generation (beta) is ready.</value></data>
+  <data name="AiDraw_Gemini_NoKey" xml:space="preserve"><value>No Gemini API key was found, so images can't be generated (pixels are drawn directly). Put the key in the GEMINI_API_KEY environment variable or ~/.gemini/.env.</value></data>
+  <data name="AiDraw_Error_GeminiKey" xml:space="preserve"><value>Gemini image generation (beta) needs a Gemini API key, which was not found. Put the key in the GEMINI_API_KEY environment variable or ~/.gemini/.env, or draw pixels directly.</value></data>
+  <data name="AiDraw_Error_GeminiAuth" xml:space="preserve"><value>Couldn't generate the image with the Gemini API key (wrong key or no access): {0}</value></data>
   <data name="Chat_SendQueuesTip" xml:space="preserve"><value>Enter — sent when the current turn finishes</value></data>
   <data name="EffectMaker_Uploaded" xml:space="preserve"><value>Published</value></data>
   <data name="EffectMaker_UploadedModified" xml:space="preserve"><value>Published · edited</value></data>
@@ -4748,7 +4772,11 @@ Cancel: keep the files and only remove the row.</value></data>
   <data name="Export_TintBaseTip" xml:space="preserve"><value>Turns the exported picture into white shading that keeps only brightness, with the brightest spot made white. Pick a color in Unity's SpriteRenderer Color or Godot's Modulate and the sprite is painted in it.</value></data>
   <data name="Export_TintBaseInfo" xml:space="preserve"><value>When on, the exported frame sheets and layer atlases become white-to-black shading (the project's pictures stay as they are). The sprite color you pick in the engine is multiplied in, so white areas show exactly that color and darker areas a correspondingly darker shade of it — handy for recoloring one drawing into enemies, items or team colors.
 
-Brightness is measured the way the eye sees it (linear luminance), so blue, red and green don't end up as the same gray. The frame sheet stretches all frames together and the layer atlas each layer separately so its brightest spot becomes white (no brightness flicker between frames, and each layer shows the picked color exactly). Transparency is kept. A picture with several original colors keeps those differences only as brightness.</value></data>
+Brightness is measured the way the eye sees it (linear luminance), so blue, red and green don't end up as the same gray. The frame sheet stretches all frames together and the layer atlas each layer and skin separately so its brightest spot becomes white (no brightness flicker between frames, and every part and skin you swap in shows the picked color exactly). Transparency is kept. A picture with several original colors keeps those differences only as brightness.</value></data>
+  <data name="Export_TintBaseExample_Original" xml:space="preserve"><value>Original</value></data>
+  <data name="Export_TintBaseExample_Exported" xml:space="preserve"><value>Exported</value></data>
+  <data name="Export_TintBaseExample_Red" xml:space="preserve"><value>Tinted red</value></data>
+  <data name="Export_TintBaseExample_Blue" xml:space="preserve"><value>Tinted blue</value></data>
   <data name="Export_EngineJson" xml:space="preserve"><value>JSON (Aseprite format, Phaser, PixiJS and more)</value></data>
   <data name="Export_EngineJsonTip" xml:space="preserve"><value>Writes a .json with the same name for each frame sheet file: cell positions, original size, frame durations, tags (frameTags) and the cell names of each tag (animations). Phaser's load.aseprite, PixiJS Spritesheet and others read it.</value></data>
   <data name="Export_EngineNeedsFrames" xml:space="preserve"><value>Made only when the frame sheet is exported.</value></data>
@@ -5197,6 +5225,9 @@ How to earn XP
   <data name="StoreDownload_NotFound" xml:space="preserve"><value>Couldn't find this effect in the store (it may have been taken down).</value></data>
   <data name="PixelModel_Title" xml:space="preserve"><value>Pixel to 3D</value></data>
   <data name="PixelModel_Render" xml:space="preserve"><value>Render in 3D…</value></data>
+  <data name="PixelModel_ExportGlb" xml:space="preserve"><value>Save as 3D file…</value></data>
+  <data name="PixelModel_ExportGlbTip" xml:space="preserve"><value>Saves the current model as a 3D file (GLB, glTF 2.0) that opens in 3D apps such as Blender, Unity and Godot. One cell is one unit and cell colors are stored as vertex colors.</value></data>
+  <data name="PixelModel_GlbFilter" xml:space="preserve"><value>3D model (GLB)</value></data>
   <data name="PixelModel_Canvases" xml:space="preserve"><value>Canvases</value></data>
   <data name="PixelModel_CanvasesLead" xml:space="preserve"><value>Front and exposed faces</value></data>
   <data name="PixelModel_CanvasesInfo" xml:space="preserve"><value>Drawing the front creates one canvas for each view: back, left, right, top and bottom. Everything seen at once from a side goes on one canvas even when it is split up (such as a stepped circle outline). Only faces hidden behind another part, like the inner legs of an n-shaped arch, get separate inner 1, inner 2… canvases (in Where on the front the chosen face is blue and the other layers on that side are yellow).

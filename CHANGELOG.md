@@ -2,7 +2,32 @@
 
 When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This English file is the original; write the same section in Korean in `CHANGELOG.ko.md` with the same heading (`## vX.Y.Z (date)`). Optional `CHANGELOG.<language>.md` files use the same headings. Inside a section, give each change a one-line summary subheading (`### Subheading`) followed directly by two to five short bullet points (`- Sentence`). The release notes and the app's update window read these version sections, preferring the selected UI language and falling back to English.
 
-## 미배포
+## v1.14.160 (2026-12-02)
+
+### Gemini (beta) in AI chat
+- The Claude/Codex switch in the chat header is now a list: Claude, Codex and Gemini (beta).
+- Gemini talks through the Gemini CLI on this computer and needs a paid Gemini API key, Vertex AI or Gemini Code Assist sign-in (personal Google accounts are blocked by the Gemini CLI).
+- With a Gemini API key, the Gemini tab can also generate images (beta); without one it draws pixel by pixel.
+- Gemini (beta) is also offered in the effect maker and Pixelate AI choices; the effect maker AI panel now picks the AI from a list.
+
+### Sketch pad in AI chat
+- A new Sketch pad button next to Attach canvas opens a blank white picture to draw on and comment, then sends it to the AI.
+- Pick the aspect ratio (1:1 to 16:9, long side 1024 px); lines and comments stretch to fit when you change it.
+- The Draw button in the sketch pad and image markup window has a color circle for the line color.
+
+### Save Pixel to 3D models as 3D files
+- A new Save as 3D file… button saves the model as a GLB (glTF 2.0) file you can open in Blender, Unity or Godot.
+- One cell is one unit, cell colors become vertex colors, and painted 3D shapes get a PNG texture.
+
+### 3D shape type as icon buttons
+- In Pixel to 3D, the 3D shape type is picked with icon buttons (box, sphere, hemisphere, cylinder, cone, pyramid, torus) instead of a dropdown.
+
+### Export for tinting per skin
+- Layer atlases now bring the brightest spot of each layer and skin to white, so a bright skin no longer turns the other skins grey.
+- The info box for this option shows an example: original colors, the exported white shading, and red and blue tints.
+
+### Tool flyout shortcuts
+- Shortcuts in the grouped tool list show as green key chips, like in tooltips.
 
 ### Erasing a 3D shape leaves no curved slivers
 - In Pixel to 3D, erasing part of a round 3D shape (a cylinder seen along its axis, a sphere, and so on) now also removes the thin curved pieces along the edge of the erased area.

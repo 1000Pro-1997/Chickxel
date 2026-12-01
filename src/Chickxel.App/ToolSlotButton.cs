@@ -163,16 +163,18 @@ public sealed class ToolSlotButton : ToggleButton
                 VerticalAlignment = VerticalAlignment.Center,
                 FontWeight = current ? FontWeight.Bold : FontWeight.Normal,
             };
-            var shortcut = new TextBlock
-            {
-                Text = Ui.Shortcut(_keyText(tool)),
-                Foreground = AppTheme.DimTextBrush,
-                VerticalAlignment = VerticalAlignment.Center,
-                Margin = new Thickness(20, 0, 0, 0),
-            };
+            // 단축키는 풍선 도움말과 같은 초록 코드 칸(키가 없으면 칸 없음).
+            var row = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto"), Children = { icon, label } };
             Grid.SetColumn(label, 1);
-            Grid.SetColumn(shortcut, 2);
-            var row = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto"), Children = { icon, label, shortcut } };
+            if (_keyText(tool) is { Length: > 0 } key)
+            {
+                var shortcut = ShortcutTip.Chip(Ui.Shortcut(key));
+                shortcut.VerticalAlignment = VerticalAlignment.Center;
+                shortcut.HorizontalAlignment = HorizontalAlignment.Right;
+                shortcut.Margin = new Thickness(20, 0, 0, 0);
+                Grid.SetColumn(shortcut, 2);
+                row.Children.Add(shortcut);
+            }
             var item = new Button
             {
                 Content = row,

@@ -337,6 +337,12 @@ internal static class AiShots
             ShotKit.Call(dlg, "SetStatus", ShotKit.Get<Control>(cards["claude"]!, "_cliIcon"), ShotKit.Get<TextBlock>(cards["claude"]!, "_cliText"), Level("Ok"),
                 UiStrings.AiStatus_VersionPath.Replace("{version}", "2.1.4 (Claude Code)", StringComparison.Ordinal).Replace("{path}", @"%USERPROFILE%\.local\bin\claude.exe", StringComparison.Ordinal));
             ShotKit.Call(cards["codex"]!, "Apply", codex);
+            // Gemini CLI(베타): 설치되어 Gemini API 키로 인증됨(로그아웃 단추 없음).
+            var gemini = Activator.CreateInstance(healthType, AiProvider.Gemini, @"%APPDATA%\npm\gemini.cmd", "0.9.0", null,
+                new AuthStatus(true, null, null, UiStrings.Gemini_Auth_ApiKey, null), Level("Ok"), null)!;
+            ShotKit.Call(cards["gemini"]!, "Apply", gemini);
+            ShotKit.Call(dlg, "SetStatus", ShotKit.Get<Control>(cards["gemini"]!, "_cliIcon"), ShotKit.Get<TextBlock>(cards["gemini"]!, "_cliText"), Level("Ok"),
+                UiStrings.AiStatus_VersionPath.Replace("{version}", "0.9.0", StringComparison.Ordinal).Replace("{path}", @"%APPDATA%\npm\gemini.cmd", StringComparison.Ordinal));
             ShotKit.Get<ProgressBar>(dlg, "_progress").IsVisible = false;
             ShotKit.Get<TextBlock>(dlg, "_message").Text = UiStrings.AiStatus_CheckComplete;
             ShotKit.Get<Button>(dlg, "_recheck").IsEnabled = true;
@@ -366,10 +372,16 @@ internal static class AiShots
         k.Settle(100);
         ShotKit.Call(tab, "Send");
         k.Settle(400);
-        var toggle = ShotKit.Get<Control>(chat.Window, "_providerToggle");
+        var toggle = ShotKit.Get<ComboBox>(chat.Window, "_providerToggle");
         WidenGutter(k, chat, Claude);
         var pending = chat.Field<Control>(Claude, "_pending");
-        k.Save(chat.Window, marks: [toggle, Room(pending, chat.Window)], firstNumber: 4);
+        // ④ AI 고르기 목록을 펼쳐 둔다(작업 중인 Codex 이름 뒤에 점).
+        toggle.IsDropDownOpen = true;
+        k.Settle(500);
+        var listRect = Enumerable.Range(0, toggle.ItemCount).Select(i => PopupRect((Control)toggle.ContainerFromIndex(i)!, chat.Window)).Aggregate((a, b) => a.Union(b));
+        k.Save(chat.Window, marks: [ShotKit.Bounds(toggle, chat.Window).Union(listRect), Room(pending, chat.Window)], firstNumber: 4);
+        toggle.IsDropDownOpen = false;
+        k.Settle(200);
     }
 
     [Shot("ai-chat")]
@@ -518,6 +530,46 @@ internal static class AiShots
             Union(d, 1, input, send),
         ]);
         d.Close();
+        k.Settle(100);
+
+        // ⑧⑨ 그림판: 입력 줄의 "그림판"으로 연 흰 빈 그림(4:3)에 선 하나와 댓글 하나.
+        ShotKit.Call(chat.Window, "OpenSketchPad");
+        k.Settle(500);
+        var s = k.Windows.Last(x => x.GetType().Name == "ImageMarkupWindow");
+        s.Width = 640;
+        s.Height = 700;
+        k.Settle(300);
+        var ratios = ShotKit.All<Chickxel.App.TabStrip>(s).First();
+        ratios.SelectedIndex = 1;
+        k.Settle(300);
+        board = ShotKit.Get<Control>(s, "_board");
+        Point SAt(double x, double y)
+        {
+            var area = (Rect)ShotKit.Call(board, "ImageArea", board.Bounds.Size)!;
+            return board.TranslatePoint(new Point(area.X + x * area.Width, area.Y + y * area.Height), s) ?? throw new InvalidOperationException("board not attached");
+        }
+        // 집 모양: 지붕 삼각형과 몸통 네모를 한 획으로.
+        Point[] house = [new(0.3, 0.85), new(0.3, 0.45), new(0.5, 0.2), new(0.7, 0.45), new(0.7, 0.85), new(0.3, 0.85)];
+        s.MouseMove(SAt(house[0].X, house[0].Y));
+        s.MouseDown(SAt(house[0].X, house[0].Y), MouseButton.Left);
+        for (int seg = 1; seg < house.Length; seg++)
+            for (int i = 1; i <= 10; i++)
+            {
+                var a = house[seg - 1];
+                var b = house[seg];
+                s.MouseMove(SAt(a.X + (b.X - a.X) * i / 10, a.Y + (b.Y - a.Y) * i / 10));
+                k.Settle(8);
+            }
+        s.MouseUp(SAt(house[^1].X, house[^1].Y), MouseButton.Left);
+        k.Settle(150);
+        k.Click(ShotKit.Get<ToggleButton[]>(s, "_tools")[1]);
+        k.Click(s, SAt(0.5, 0.65));
+        k.Type(s, "Wooden door here");
+        k.Key(s, Key.Enter);
+        ShotKit.Get<TextBox>(s, "_input").Text = "Draw a 32x32 pixel house like this sketch";
+        k.Settle(300);
+        k.Save(s, "ai-image-markup-2", marks: [(Control)ratios.Parent!, Room(board, s, left: 0, up: 0).Deflate(4)], firstNumber: 8);
+        s.Close();
         k.Settle(100);
     }
 

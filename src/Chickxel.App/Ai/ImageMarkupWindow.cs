@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text;
 using Avalonia.VisualTree;
 using Chickxel.App.Localization;
+using Chickxel.Core.Edit;
 using Chickxel.Core.IO;
 
 namespace Chickxel.App.Ai;
@@ -10,14 +11,23 @@ namespace Chickxel.App.Ai;
 /// 대화 속 그림에 표시해 AI에게 고쳐 달라고 하는 창(모달이 아님): 위 도구 막대(그리기 · 댓글 · 지우기, 되돌리기), 가운데 그림(그 위에 부드러운 선과
 /// 번호 붙은 댓글 표시를 그림), 아래 설명 입력 칸과 보내기 단추. 보내면 원본 그림과(표시가 있으면) 표시를 얹은 그림을 첨부하고,
 /// 두 그림을 가리키는 칩과 댓글 목록(번호 · 그림 기준 위치 % · 글)을 설명 글 뒤에 붙인다.
+/// 그림판(<see cref="Sketch"/>)은 같은 창을 흰 빈 그림으로 연다: 도구 막대 아래에서 비율을 고르고, 보내면 그린 그림 하나와 댓글 목록만 간다.
 /// 입력 칸 안 Enter = 보내기, Shift+Enter = 줄바꿈, Esc = 창 닫기(댓글을 쓰는 중이면 그 편집만 취소).
 /// </summary>
 internal sealed class ImageMarkupWindow : Window
 {
     /// <summary>이 길이(긴 변, px) 이하면 픽셀 아트로 본다(최근접으로 그리고, 픽셀 아트 첨부로 보냄).</summary>
     private const int PixelArtSide = 256;
+    /// <summary>그림판 빈 그림의 긴 변(px).</summary>
+    private const int SketchSide = 1024;
 
-    private readonly Bitmap _image;
+    /// <summary>그림판에서 고른 비율(<see cref="CanvasRatio.Presets"/> 번호, 앱을 켜 둔 동안 기억).</summary>
+    private static int s_sketchRatio;
+
+    /// <summary>그림(그림판이면 이 창이 만든 흰 그림 — 비율을 바꾸면 바뀌고 창을 닫으면 놓음).</summary>
+    private Bitmap _image;
+    /// <summary>그림판(빈 그림에 그려 보냄)인지.</summary>
+    private readonly bool _sketch;
     private readonly Func<string, IReadOnlyList<ChatAttachment>, bool> _send;
     private readonly MarkupBoard _board;
     private readonly TextBox _input;
@@ -28,12 +38,23 @@ internal sealed class ImageMarkupWindow : Window
     /// <param name="image">대화 속 그림(픽셀 아트 작은 그림일 수도, 1024px 생성 원본일 수도).</param>
     /// <param name="send">보내기: (저장 모양 글 — 그림 칩 토큰 포함, 첨부 목록) → 보냈으면(또는 대기 줄에 넣었으면) true(창을 닫음), 아니면 false(창 유지).</param>
     public ImageMarkupWindow(Bitmap image, Func<string, IReadOnlyList<ChatAttachment>, bool> send)
+        : this(image, send, sketch: false)
+    {
+    }
+
+    /// <summary>그림판: 지난번에 고른 비율의 흰 빈 그림으로 연다.</summary>
+    /// <param name="send">보내기(<see cref="ImageMarkupWindow(Bitmap, Func{string, IReadOnlyList{ChatAttachment}, bool})"/>와 같음).</param>
+    public static ImageMarkupWindow Sketch(Func<string, IReadOnlyList<ChatAttachment>, bool> send)
+        => new(BlankImage(CanvasRatio.Presets[s_sketchRatio]), send, sketch: true);
+
+    private ImageMarkupWindow(Bitmap image, Func<string, IReadOnlyList<ChatAttachment>, bool> send, bool sketch)
     {
         ArgumentNullException.ThrowIfNull(image);
         ArgumentNullException.ThrowIfNull(send);
         _image = image;
         _send = send;
-        Title = UiStrings.ImageMarkup_Title;
+        _sketch = sketch;
+        Title = sketch ? UiStrings.ImageMarkup_SketchTitle : UiStrings.ImageMarkup_Title;
         Width = 780;
         Height = 760;
         MinWidth = 460;
@@ -41,7 +62,7 @@ internal sealed class ImageMarkupWindow : Window
         ShowInTaskbar = false;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
 
-        _board = new MarkupBoard(image, IsPixelArt(image));
+        _board = new MarkupBoard(image, IsPixelArt(image)) { StrokeColor = s_strokeColor };
         _tools =
         [
             ToolButton(VectorIcon.Pencil, UiStrings.ImageMarkup_Draw, UiStrings.ImageMarkup_DrawTip, MarkupTool.Draw),
@@ -53,12 +74,13 @@ internal sealed class ImageMarkupWindow : Window
         _undo.IsEnabled = false;
         _board.Changed += () => _undo.IsEnabled = _board.CanUndo;
         SelectTool(MarkupTool.Draw);
+        if (_tools[0].Content is Panel drawContent) drawContent.Children.Add(ColorSwatch());
 
         var toolRow = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 2 };
         toolRow.Children.AddRange(_tools);
         toolRow.Children.Add(new Border { Width = 1, Background = AppTheme.BorderBrush, Margin = new Thickness(4, 3) });
         toolRow.Children.Add(_undo);
-        var info = Ui.InfoBadge(UiStrings.ImageMarkup_Info);
+        var info = Ui.InfoBadge(sketch ? UiStrings.ImageMarkup_SketchInfo : UiStrings.ImageMarkup_Info);
         info.VerticalAlignment = VerticalAlignment.Center;
         info.Margin = new Thickness(4, 0, 2, 0);
         toolRow.Children.Add(info);
@@ -82,6 +104,8 @@ internal sealed class ImageMarkupWindow : Window
             if (ChatImages.ToPixelImage(_image) is { } img) ImageActions.SaveAs(this, img, "chickxel-chat.png");
         });
         var fileButtons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center, Children = { copy, save } };
+        // 그림판은 원본이 빈 그림이라 복사·저장 단추를 두지 않는다.
+        fileButtons.IsVisible = !sketch;
         var top = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto,*"), Margin = new Thickness(0, 0, 0, 8) };
         Grid.SetColumn(toolbar, 1);
         Grid.SetColumn(fileButtons, 2);
@@ -89,17 +113,42 @@ internal sealed class ImageMarkupWindow : Window
         top.Children.Add(fileButtons);
         DockPanel.SetDock(top, Dock.Top);
 
+        // 그림판: 도구 막대 아래 비율 고르기(바꾸면 같은 긴 변의 흰 그림으로 바꾸고, 그린 선·댓글은 그림 기준 자리라 새 비율에 맞춰 늘어남).
+        var ratioRow = new StackPanel { IsVisible = sketch };
+        if (sketch)
+        {
+            var ratios = new TabStrip(TabStripKind.Segmented);
+            foreach (var (w, h) in CanvasRatio.Presets) ratios.Add($"{w}:{h}");
+            ratios.SelectedIndex = s_sketchRatio;
+            ratios.Tip(UiStrings.ImageMarkup_RatioTip);
+            ratios.SelectionChanged += (_, _) =>
+            {
+                if (ratios.SelectedIndex < 0 || ratios.SelectedIndex == s_sketchRatio) return;
+                s_sketchRatio = ratios.SelectedIndex;
+                var old = _image;
+                _image = BlankImage(CanvasRatio.Presets[s_sketchRatio]);
+                _board.SetImage(_image);
+                old.Dispose();
+            };
+            var row = Ui.Row(Ui.Label(UiStrings.CanvasRatio_Ratio), ratios);
+            row.HorizontalAlignment = HorizontalAlignment.Center;
+            row.Margin = new Thickness(0, 0, 0, 8);
+            ratioRow.Children.Add(row);
+            Closed += (_, _) => _image.Dispose();
+        }
+        DockPanel.SetDock(ratioRow, Dock.Top);
+
         _input = new TextBox
         {
             AcceptsReturn = true,
             TextWrapping = TextWrapping.Wrap,
             MinHeight = 54,
             MaxHeight = 140,
-            Watermark = UiStrings.ImageMarkup_Watermark,
+            Watermark = sketch ? UiStrings.ImageMarkup_SketchWatermark : UiStrings.ImageMarkup_Watermark,
         };
         ScrollViewer.SetVerticalScrollBarVisibility(_input, ScrollBarVisibility.Auto);
         _input.AddHandler(KeyDownEvent, OnInputKeyDown, RoutingStrategies.Tunnel);
-        var sendButton = Ui.Button(VectorIcon.ArrowUp, UiStrings.ImageMarkup_Send, (_, _) => Send()).Tip(UiStrings.ImageMarkup_SendTip);
+        var sendButton = Ui.Button(VectorIcon.ArrowUp, UiStrings.ImageMarkup_Send, (_, _) => Send()).Tip(sketch ? UiStrings.ImageMarkup_SketchSendTip : UiStrings.ImageMarkup_SendTip);
         sendButton.Background = AppTheme.AccentBrush;
         sendButton.Foreground = Brushes.White;
         sendButton.VerticalAlignment = VerticalAlignment.Bottom;
@@ -122,12 +171,62 @@ internal sealed class ImageMarkupWindow : Window
             ClipToBounds = true,
             Child = _board,
         };
-        Content = new DockPanel { Margin = new Thickness(10), Children = { top, bottom, boardFrame } };
+        Content = new DockPanel { Margin = new Thickness(10), Children = { top, ratioRow, bottom, boardFrame } };
         Opened += (_, _) => Dispatcher.UIThread.Post(() => _input.Focus(), DispatcherPriority.Background);
+    }
+
+    /// <summary>긋는 선의 색(창을 다시 열어도 앱을 켜 둔 동안 기억).</summary>
+    private static Color s_strokeColor = MarkupBoard.DefaultStrokeColor;
+
+    /// <summary>
+    /// 그리기 단추 안의 색 원: 지금 선 색을 보이고, 누르면 색 고르기 창을 띄워 그 색으로 바꾼다(그리기 도구도 고름).
+    /// 원을 누른 것은 단추까지 가지 않게 막는다.
+    /// </summary>
+    private Control ColorSwatch()
+    {
+        var dot = new Avalonia.Controls.Shapes.Ellipse
+        {
+            Width = 12,
+            Height = 12,
+            Fill = new SolidColorBrush(s_strokeColor),
+            Stroke = Brushes.White,
+            StrokeThickness = 1.5,
+        };
+        var host = new Border
+        {
+            Padding = new Thickness(3),
+            Margin = new Thickness(2, -2, -6, -2),
+            Background = Brushes.Transparent,
+            Cursor = new Cursor(StandardCursorType.Hand),
+            VerticalAlignment = VerticalAlignment.Center,
+            Child = dot,
+        }.Tip(UiStrings.ImageMarkup_ColorTip);
+        host.PointerPressed += (_, e) =>
+        {
+            if (!e.GetCurrentPoint(host).Properties.IsLeftButtonPressed) return;
+            e.Handled = true;
+            if (Ui.PickColor(this, s_strokeColor.ToColor32(), UiStrings.ImageMarkup_ColorTip) is not { } picked) return;
+            s_strokeColor = picked.WithAlpha(255).ToColor();
+            dot.Fill = new SolidColorBrush(s_strokeColor);
+            _board.StrokeColor = s_strokeColor;
+            SelectTool(MarkupTool.Draw);
+        };
+        return host;
     }
 
     /// <summary>긴 변이 <see cref="PixelArtSide"/> 이하인 작은 그림(픽셀 아트로 봄).</summary>
     private static bool IsPixelArt(Bitmap image) => Math.Max(image.PixelSize.Width, image.PixelSize.Height) <= PixelArtSide;
+
+    /// <summary>그림판의 흰 빈 그림: 긴 변 <see cref="SketchSide"/>, 가로:세로 = <paramref name="ratio"/>.</summary>
+    private static Bitmap BlankImage((int Width, int Height) ratio)
+    {
+        int w = ratio.Width >= ratio.Height ? SketchSide : Math.Max(1, (int)Math.Round((double)SketchSide * ratio.Width / ratio.Height));
+        int h = ratio.Height >= ratio.Width ? SketchSide : Math.Max(1, (int)Math.Round((double)SketchSide * ratio.Height / ratio.Width));
+        var bitmap = new RenderTargetBitmap(new PixelSize(w, h), new Vector(96, 96));
+        using (var g = bitmap.CreateDrawingContext())
+            g.FillRectangle(Brushes.White, new Rect(0, 0, w, h));
+        return bitmap;
+    }
 
     /// <summary>도구 막대의 도구 단추(한 번에 하나만 켜짐).</summary>
     private ToggleButton ToolButton(VectorIcon icon, string text, string tip, MarkupTool tool)
@@ -180,33 +279,40 @@ internal sealed class ImageMarkupWindow : Window
 
     /// <summary>
     /// 보내기: 표시도 글도 없으면 아무것도 안 함. 첨부 = 원본(+ 표시가 있으면 표시를 얹은 그림), 글 = 사용자 글 + (표시가 있으면) 두 그림 칩 줄과 댓글 목록,
-    /// 표시가 없으면 원본 칩 + 사용자 글. 받는 쪽이 받으면 창을 닫는다.
+    /// 표시가 없으면 원본 칩 + 사용자 글. 그림판은 그린 것이 없으면 보내지 않고, 그린 그림 하나와 그 칩 줄·댓글 목록만 보낸다. 받는 쪽이 받으면 창을 닫는다.
     /// </summary>
     private void Send()
     {
         _board.CommitEdit();
         var note = (_input.Text ?? "").Trim();
         bool marked = _board.HasMarks;
-        if (!marked && note.Length == 0) return;
+        if (!marked && (_sketch || note.Length == 0)) return;
         var original = ChatImageTokens.Token(ChatImageTokens.StoredLabel, 1);
-        var attachments = new List<ChatAttachment> { OriginalAttachment() };
+        var attachments = new List<ChatAttachment>();
         string text;
-        if (!marked) text = original + " " + note;
+        if (_sketch)
+        {
+            attachments.Add(_board.RenderMarked());
+            var sb = new StringBuilder();
+            if (note.Length > 0) sb.Append(note).Append("\n\n");
+            sb.Append(string.Format(CultureInfo.CurrentCulture, UiStrings.ImageMarkup_SketchLine, original));
+            AppendComments(sb);
+            text = sb.ToString();
+        }
+        else if (!marked)
+        {
+            attachments.Add(OriginalAttachment());
+            text = original + " " + note;
+        }
         else
         {
+            attachments.Add(OriginalAttachment());
             attachments.Add(_board.RenderMarked());
             var sb = new StringBuilder();
             if (note.Length > 0) sb.Append(note).Append("\n\n");
             sb.Append(string.Format(CultureInfo.CurrentCulture, UiStrings.ImageMarkup_ImagesLine,
                 original, ChatImageTokens.Token(ChatImageTokens.StoredLabel, 2)));
-            var comments = _board.Comments;
-            if (comments.Count > 0)
-            {
-                sb.Append("\n\n").Append(UiStrings.ImageMarkup_CommentsHeader);
-                for (int i = 0; i < comments.Count; i++)
-                    sb.Append('\n').Append(string.Format(CultureInfo.CurrentCulture, UiStrings.ImageMarkup_CommentLine,
-                        i + 1, Percent(comments[i].At.X), Percent(comments[i].At.Y), comments[i].Text));
-            }
+            AppendComments(sb);
             text = sb.ToString();
         }
         if (_send(text, attachments))
@@ -217,6 +323,17 @@ internal sealed class ImageMarkupWindow : Window
         // 받지 않았으면 이번에 만든 미리보기를 놓는다(원본 비트맵은 대화 쪽 것이라 두고).
         foreach (var a in attachments)
             if (!ReferenceEquals(a.Thumb, _image)) a.Thumb.Dispose();
+    }
+
+    /// <summary>댓글이 있으면 머리 줄과 댓글 목록(번호 · 그림 기준 위치 % · 글)을 붙인다.</summary>
+    private void AppendComments(StringBuilder sb)
+    {
+        var comments = _board.Comments;
+        if (comments.Count == 0) return;
+        sb.Append("\n\n").Append(UiStrings.ImageMarkup_CommentsHeader);
+        for (int i = 0; i < comments.Count; i++)
+            sb.Append('\n').Append(string.Format(CultureInfo.CurrentCulture, UiStrings.ImageMarkup_CommentLine,
+                i + 1, Percent(comments[i].At.X), Percent(comments[i].At.Y), comments[i].Text));
     }
 
     /// <summary>그림 기준 0~1 좌표 → 정수 %(반올림).</summary>
@@ -266,15 +383,16 @@ internal sealed class ImageMarkupWindow : Window
         private const double MinStep = 1.5;
 
         private static readonly IBrush MarkBrush = AppTheme.Brush(Color.FromRgb(255, 59, 48));
-        private static readonly IPen ScreenStrokePen = StrokePen(1);
+        /// <summary>선의 처음 색(댓글 표시와 같은 빨강).</summary>
+        public static readonly Color DefaultStrokeColor = Color.FromRgb(255, 59, 48);
         private static readonly IPen ScreenOutlinePen = OutlinePen(1);
         private static readonly IPen ErasePen = AppTheme.Pen(AppTheme.TextColor, 1);
         private static readonly IPen BubblePen = AppTheme.Pen(AppTheme.BorderColor, 1);
 
-        private readonly Bitmap _image;
+        private Bitmap _image;
         private readonly bool _pixelArt;
         /// <summary>선(점 = 그림 기준 0~1, 그린 순서).</summary>
-        private readonly List<List<Avalonia.Point>> _strokes = [];
+        private readonly List<MarkupStroke> _strokes = [];
         private readonly List<MarkupComment> _comments = [];
         /// <summary>되돌리기 동작(마지막 것이 위).</summary>
         private readonly Stack<Action> _undo = new();
@@ -282,7 +400,7 @@ internal sealed class ImageMarkupWindow : Window
         private readonly Surface _surface;
         private readonly TextBox _editorText;
         /// <summary>지금 긋는 선.</summary>
-        private List<Avalonia.Point>? _drawing;
+        private MarkupStroke? _drawing;
         /// <summary>지우개로 끄는 중: 이번 끌기에서 지운 것을 되살리는 동작(지운 순서).</summary>
         private List<Action>? _erased;
         private Avalonia.Point _lastErase;
@@ -336,7 +454,24 @@ internal sealed class ImageMarkupWindow : Window
 
         public bool HasMarks => _strokes.Count > 0 || _comments.Count > 0;
 
+        /// <summary>새로 긋는 선의 색(이미 그은 선은 그은 색 그대로).</summary>
+        public Color StrokeColor { get; set; } = DefaultStrokeColor;
+
+        /// <summary>선 하나: 점(그림 기준 0~1, 그린 순서)과 그은 색.</summary>
+        private sealed class MarkupStroke(Color color) : List<Avalonia.Point>
+        {
+            public Color Color { get; } = color;
+        }
+
         public IReadOnlyList<MarkupComment> Comments => _comments;
+
+        /// <summary>그림을 바꾼다(그림판 비율 바꾸기). 선·댓글은 그림 기준 0~1 자리라 그대로 새 그림에 맞춰 놓인다.</summary>
+        public void SetImage(Bitmap image)
+        {
+            _image = image;
+            InvalidateArrange();
+            _surface.InvalidateVisual();
+        }
 
         public MarkupTool Tool
         {
@@ -350,8 +485,8 @@ internal sealed class ImageMarkupWindow : Window
             }
         }
 
-        private static IPen StrokePen(double unit)
-            => new Pen(MarkBrush, StrokeWidth * unit) { LineCap = PenLineCap.Round, LineJoin = PenLineJoin.Round }.ToImmutable();
+        private static IPen StrokePen(IBrush brush, double width)
+            => new Pen(brush, width) { LineCap = PenLineCap.Round, LineJoin = PenLineJoin.Round };
 
         private static IPen OutlinePen(double unit) => new Pen(Brushes.White, 2 * unit).ToImmutable();
 
@@ -432,16 +567,16 @@ internal sealed class ImageMarkupWindow : Window
             AppTheme.DrawChecker(g, area, 6);
             using (g.PushRenderOptions(new RenderOptions { BitmapInterpolationMode = _pixelArt ? BitmapInterpolationMode.None : BitmapInterpolationMode.HighQuality }))
                 g.DrawImage(_image, new Rect(_image.Size), area);
-            DrawMarks(g, area, 1, ScreenStrokePen, ScreenOutlinePen);
+            DrawMarks(g, area, 1, ScreenOutlinePen);
             if (_tool == MarkupTool.Erase && _pointer is { } p) g.DrawEllipse(null, ErasePen, p, EraseRadius, EraseRadius);
             if (_hover >= 0 && _hover < _comments.Count && !ReferenceEquals(_comments[_hover], _editing) && _comments[_hover].Text.Length > 0)
                 DrawBubble(g, bounds, ToView(area, _comments[_hover].At), _comments[_hover].Text);
         }
 
         /// <summary>선과 번호 원을 <paramref name="area"/>(그림 자리)에 그린다. <paramref name="unit"/> = 화면 기준 크기의 배수.</summary>
-        private void DrawMarks(DrawingContext g, Rect area, double unit, IPen strokePen, IPen outlinePen)
+        private void DrawMarks(DrawingContext g, Rect area, double unit, IPen outlinePen)
         {
-            foreach (var stroke in _strokes) DrawStroke(g, area, stroke, strokePen, StrokeWidth * unit);
+            foreach (var stroke in _strokes) DrawStroke(g, area, stroke, StrokeWidth * unit);
             double r = MarkerRadius * unit;
             for (int i = 0; i < _comments.Count; i++)
             {
@@ -452,13 +587,14 @@ internal sealed class ImageMarkupWindow : Window
             }
         }
 
-        /// <summary>선 하나: 점 사이를 중점 2차 곡선으로 이어 부드럽게(점 하나면 동그란 점).</summary>
-        private static void DrawStroke(DrawingContext g, Rect area, List<Avalonia.Point> points, IPen pen, double width)
+        /// <summary>선 하나를 그 색으로: 점 사이를 중점 2차 곡선으로 이어 부드럽게(점 하나면 동그란 점).</summary>
+        private static void DrawStroke(DrawingContext g, Rect area, MarkupStroke points, double width)
         {
+            var brush = new SolidColorBrush(points.Color);
             var first = ToView(area, points[0]);
             if (points.Count == 1)
             {
-                g.DrawEllipse(MarkBrush, null, first, width / 2, width / 2);
+                g.DrawEllipse(brush, null, first, width / 2, width / 2);
                 return;
             }
             var geometry = new StreamGeometry();
@@ -474,7 +610,7 @@ internal sealed class ImageMarkupWindow : Window
                 ctx.LineTo(ToView(area, points[^1]));
                 ctx.EndFigure(false);
             }
-            g.DrawGeometry(null, pen, geometry);
+            g.DrawGeometry(null, StrokePen(brush, width), geometry);
         }
 
         /// <summary>마우스를 올린 댓글의 글 풍선(원 오른쪽, 모자라면 왼쪽).</summary>
@@ -509,7 +645,7 @@ internal sealed class ImageMarkupWindow : Window
                 using (g.PushRenderOptions(new RenderOptions { BitmapInterpolationMode = _pixelArt ? BitmapInterpolationMode.None : BitmapInterpolationMode.HighQuality }))
                     g.DrawImage(_image, new Rect(_image.Size), area);
                 double unit = Math.Max(1, Math.Max(w, h) / ExportUnitSide);
-                DrawMarks(g, area, unit, StrokePen(unit), OutlinePen(unit));
+                DrawMarks(g, area, unit, OutlinePen(unit));
             }
             using var ms = new MemoryStream();
             bitmap.Save(ms);
@@ -534,7 +670,7 @@ internal sealed class ImageMarkupWindow : Window
             {
                 case MarkupTool.Draw:
                     if (!area.Contains(at)) return;
-                    _drawing = [ToImage(area, at)];
+                    _drawing = new MarkupStroke(StrokeColor) { ToImage(area, at) };
                     _strokes.Add(_drawing);
                     e.Pointer.Capture(this);
                     break;

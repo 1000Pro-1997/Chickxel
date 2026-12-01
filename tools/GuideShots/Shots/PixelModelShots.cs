@@ -297,7 +297,7 @@ internal static class PixelModelShots
 
     /// <summary>
     /// 창 전체(정면 캔버스): ① 캔버스 목록 ② 크기 ③ 생략한 면 ④ 색 패널 ⑤ 도구 막대 ⑥ 캔버스 위 줄 ⑦ 캔버스 ⑧ 곧은 선 ⑨ 3D 미리보기
-    /// ⑩ 픽셀 다듬기·외곽선 ⑪ 도구 설정 ⑫ 열기·저장·초기화·문서 그림을 정면으로 ⑬ 3D로 그리기.
+    /// ⑩ 픽셀 다듬기·외곽선(왼쪽 칸) ⑪ 도구 설정 ⑫ 열기·저장·초기화·문서 그림을 정면으로 ⑬ 3D로 그리기 ⑭ 3D 파일로 저장 ⑮ 3D 도형 단추 ⑯ 3D 도형 목록.
     /// </summary>
     [Shot("model-pixel3d")]
     public static void Overview(ShotKit k)
@@ -314,6 +314,7 @@ internal static class PixelModelShots
             var outline = Group(UiStrings.Model_Outline);
             var open = ShotKit.FindText(w, UiStrings.PixelModel_Open, ancestorControl: true);
             var footer = (Control)open.Parent!;
+            var glb = ShotKit.FindText(w, UiStrings.PixelModel_ExportGlb, ancestorControl: true);
             k.Save(w, "model-pixel3d", marks:
             [
                 Box(Group(UiStrings.PixelModel_Canvases), w),
@@ -329,7 +330,55 @@ internal static class PixelModelShots
                 Box(F<Control>(w, "_toolOptions"), w, 2),
                 Box(footer, w, 2),
                 Box(F<Button>(w, "OkButton"), w, 2),
+                Box(glb, w, 2),
+                Box(F<Control>(w, "_shapeTool"), w, 1),
+                Box(F<Control>(w, "_shapeFoot"), w),
             ]);
+        });
+    }
+
+    /// <summary>전개도: ① 켜고 끄기 ② 펼친 그림(고른 위 = 파란 테두리) ③ 가리킨 오른쪽 면(다른 캔버스의 같은 칸이 노랑) ④ 미리보기의 그 면 테두리.</summary>
+    [Shot("model-pixel3d-net")]
+    public static void Net(ShotKit k)
+    {
+        var m = k.Main();
+        Open(k, m, Gate(), w =>
+        {
+            var toggle = ShotKit.All<ToggleButton>(w).First(t => ShotKit.All<TextBlock>(t).Any(b => b.Text == UiStrings.PixelModel_Net));
+            toggle.IsChecked = true;
+            Wait(800);
+            try
+            {
+                var model = F<PixelModel>(w, "_model");
+                Select(w, f => f.Side == PixelModelSide.Top);
+                Away(w);
+                var net = F<Control>(w, "_net");
+                int hover = model.Faces.ToList().FindIndex(f => f.Side == PixelModelSide.Right && f.Layer == 0);
+                ShotKit.Call(net, "SetHover", hover);
+                Wait(800);
+                // 가리킨 면의 자리: Fit()의 배율·왼쪽 위 × 칸 사각형(_cells — _faces와 같은 순서)
+                const System.Reflection.BindingFlags Private = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+                var fit = (System.Runtime.CompilerServices.ITuple)ShotKit.Call(net, "Fit")!;
+                double scale = (double)fit[0]!;
+                var origin = net.TranslatePoint((Point)fit[1]!, w)!.Value;
+                var rects = (System.Drawing.Rectangle[])net.GetType().GetField("_cells", Private)!.GetValue(net)!;
+                var faces = ((System.Collections.IEnumerable)net.GetType().GetField("_faces", Private)!.GetValue(net)!).Cast<System.Runtime.CompilerServices.ITuple>()
+                    .Select(t => (int)t[0]!.GetType().GetProperty("Index")!.GetValue(t[0])!).ToList();
+                var r = rects[faces.IndexOf(hover)];
+                var face = new Rect(origin.X + r.X * scale, origin.Y + r.Y * scale, r.Width * scale, r.Height * scale);
+                k.Save(w, "model-pixel3d-net", marks:
+                [
+                    Box(toggle, w, 2),
+                    Box(net, w, 2),
+                    face.Inflate(3),
+                    Box(F<Control>(w, "_preview"), w, 2),
+                ], firstNumber: 9);
+            }
+            finally
+            {
+                toggle.IsChecked = false;
+                Wait(300);
+            }
         });
     }
 
@@ -425,6 +474,7 @@ internal static class PixelModelShots
             var auto = ShotKit.FindText(body, UiStrings.PixelModel_ShareAuto, ancestorControl: true);
             var list = Titled(w, UiStrings.PixelModel_Canvases);
             var pop = InWindow(body, w);
+            var mode = ShotKit.All<Chickxel.App.TabStrip>(body).First();
             var area = ShotKit.Bounds(list, w).Union(pop).Inflate(14);
             k.Save(w, "model-pixel3d-share", crop: area, marks:
             [
@@ -433,7 +483,13 @@ internal static class PixelModelShots
                 Box(front, w, 2).Union(Box(backChip, w, 2)),
                 InWindow(cells, w).Inflate(3),
                 InWindow(auto, w).Inflate(3),
+                InWindow(mode, w).Inflate(3),
             ]);
+            // 몫 창을 연 동안 미리보기에 그리는 나누는 판(몫 태그와 같은 색)
+            k.Save(w, "model-pixel3d-share-2", crop: Box(Titled(w, UiStrings.PixelModel_Preview), w, 6), marks:
+            [
+                Box(F<Control>(w, "_preview"), w, 2),
+            ], firstNumber: 7);
         });
     }
 
@@ -473,7 +529,8 @@ internal static class PixelModelShots
     // ───────────── 미리보기 ─────────────
 
     /// <summary>
-    /// 캔버스에서 가리킨 칸(①)이 미리보기에 노란 상자로(② 미리보기) · ③ 보기 단추 · ④ 돌리기 · ⑤ 칸·면 수 · ⑥ 픽셀 다듬기 · ⑦ 외곽선.
+    /// 캔버스에서 가리킨 칸(①)이 미리보기에 노란 상자로(② 미리보기) · ③ 보기 단추 · ④ 돌리기 · ⑤ 칸·면 수 · ⑥ 면 표시,
+    /// 그리고 왼쪽 면을 고르고 가리키지 않을 때 ⑦ 그 면의 테두리(파랑).
     /// </summary>
     [Shot("model-pixel3d-preview")]
     public static void Preview(ShotKit k)
@@ -487,11 +544,9 @@ internal static class PixelModelShots
             HoverCell(w, cx, cy);
             var canvas = F<Control>(w, "_canvas");
             var preview = Titled(w, UiStrings.PixelModel_Preview);
-            var tidy = Titled(w, UiStrings.Model_PixelTidy);
-            var outline = Titled(w, UiStrings.Model_Outline);
             var front = ShotKit.FindText(preview, UiStrings.PixelModel_ViewFront, ancestorControl: true);
             var topView = ShotKit.FindText(preview, UiStrings.PixelModel_ViewTop, ancestorControl: true);
-            var area = ShotKit.Bounds(canvas, w).Union(ShotKit.Bounds(preview, w)).Union(ShotKit.Bounds(outline, w)).Inflate(8);
+            var area = ShotKit.Bounds(canvas, w).Union(ShotKit.Bounds(preview, w)).Inflate(8);
             k.Save(w, "model-pixel3d-preview", crop: area, marks:
             [
                 Cells(w, cx, cy, 1, 1).Inflate(4),
@@ -499,9 +554,82 @@ internal static class PixelModelShots
                 ShotKit.Bounds(front, w).Union(ShotKit.Bounds(topView, w)).Inflate(3),
                 Box(F<Control>(w, "_spin"), w, 2),
                 Box(F<Control>(w, "_summary"), w, 2),
-                Box(tidy, w),
-                Box(outline, w),
+                Box(F<Control>(w, "_faceOutline"), w, 2),
             ]);
+
+            // 왼쪽 바깥 면을 고르고 캔버스를 가리키지 않음: 그 면이 3D에서 차지하는 곳의 테두리
+            Select(w, f => f.Side == PixelModelSide.Left && f.Layer == 0);
+            Away(w);
+            var field = typeof(PixelModelDialog).GetField("_hoverCell", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!;
+            field.SetValue(w, null);
+            ShotKit.Call(w, "UpdateHighlight");
+            Wait(300);
+            k.Save(w, "model-pixel3d-preview-2", crop: Box(preview, w, 6), marks:
+            [
+                Box(F<Control>(w, "_preview"), w, 2),
+            ], firstNumber: 7);
+        });
+    }
+
+    // ───────────── 3D 도형 ─────────────
+
+    /// <summary>정면 그림 없이 구 하나와 원기둥 하나를 둔 24×24, 깊이 16 모델.</summary>
+    private static PixelModel ShapeDemo()
+    {
+        var model = new PixelModel(new PixelImage(24, 24), 16);
+        model.Primitives.Add(new PixelModelPrimitive { Kind = PixelModelPrimitiveKind.Sphere, X = 2, Y = 3, Width = 11, Height = 11, Z = 3, Thickness = 11, Color = Apple });
+        model.Primitives.Add(new PixelModelPrimitive { Kind = PixelModelPrimitiveKind.Cylinder, X = 14, Y = 10, Width = 8, Height = 12, Z = 4, Thickness = 8, Color = Wood, Direction = PixelModelDirection.Up });
+        return model;
+    }
+
+    /// <summary>
+    /// 3D 도형 도구를 켠 정면: ① 3D 도형 단추 ② 모양 단추 줄 ③ 방향·끝면 크기·관 굵기 ④ 캔버스의 도형 ⑤ 캔버스 아래 3D 도형 목록,
+    /// 그리고 구를 편집: ⑥ 연필 단추 ⑦ 자리·크기 ⑧ 중심 표시.
+    /// </summary>
+    [Shot("model-pixel3d-shapes")]
+    public static void Shapes3D(ShotKit k)
+    {
+        var m = k.Main();
+        Open(k, m, ShapeDemo(), w =>
+        {
+            Select(w, null);
+            F<ToggleButton>(w, "_shapeTool").IsChecked = true;
+            Wait(800);
+            Away(w);
+            var look = F<Control>(w, "_shapeLook");
+            var kinds = ShotKit.All<WrapPanel>(look).First();
+            var direction = F<Control>(w, "_shapeDirection");
+            var tube = F<Control>(w, "_shapeTube");
+            var canvas = F<Control>(w, "_canvas");
+            var foot = F<Control>(w, "_shapeFoot");
+            var panel = F<Control>(w, "_shapePanel");
+            var area = ShotKit.Bounds(ToolBar(w), w).Union(ShotKit.Bounds(canvas, w)).Union(ShotKit.Bounds(foot, w)).Union(ShotKit.Bounds(panel, w))
+                .Union(ShotKit.Bounds(Titled(w, UiStrings.PixelModel_Preview), w)).Inflate(8);
+            k.Save(w, "model-pixel3d-shapes", crop: area, marks:
+            [
+                Box(F<Control>(w, "_shapeTool"), w, 1),
+                Box(kinds, w, 2),
+                ShotKit.Bounds(direction, w).Union(ShotKit.Bounds(tube, w)).Inflate(3),
+                Cells(w, 2, 3, 20, 19).Inflate(3),
+                Box(foot, w),
+            ]);
+
+            // 구 편집(연필 단추): 자리·크기와 캔버스의 중심 표시
+            F<ToggleButton>(w, "_shapeTool").IsChecked = false;
+            ShotKit.Call(w, "ToggleMoveShape", 0);
+            Wait(800);
+            Away(w);
+            var row = (ListBoxItem)F<ListBox>(w, "_shapeFootList").Items[1]!;
+            var pencil = ShotKit.All<ToggleButton>(row).Single();
+            var sphere = F<PixelModel>(w, "_model").Primitives[0];
+            var center = (Point)ShotKit.Call(w, "ProjectCenterMark", sphere)!;
+            k.Save(w, "model-pixel3d-shapes-2", crop: area, marks:
+            [
+                Box(pencil, w, 2),
+                Box(F<Control>(w, "_shapePlace"), w),
+                Cells(w, (int)center.X - 1, (int)center.Y - 1, 2, 2).Inflate(4),
+            ], firstNumber: 6);
+            ShotKit.Call(w, "StopMoveShape");
         });
     }
 

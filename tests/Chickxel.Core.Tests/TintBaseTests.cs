@@ -65,4 +65,35 @@ public class TintBaseTests
         Assert.True(dark.R == dark.G && dark.G == dark.B && dark.R < 255);
         Assert.Equal(new Color32(180, 60, 60), p.GetCel(0, 0)!.Get(0, 0));
     }
+
+    [Fact]
+    public void Layer_atlas_makes_the_brightest_pixel_of_every_skin_white()
+    {
+        var p = new SpriteProject(2, 1);
+        var part = p.AddPart(p.AddEmptyParent("char"), "Hair", 2, 1, new System.Drawing.Point(0, 0));
+        void Paint(Color32 a, Color32 b)
+        {
+            var cel = p.BeginCelStroke(p.IndexOf(part), 0);
+            cel.Set(0, 0, a);
+            cel.Set(1, 0, b);
+            Assert.True(p.CommitCelStroke("paint"));
+        }
+        Paint(new Color32(250, 240, 200), new Color32(120, 110, 90));
+        var dark = p.AddSkin(part, "dark");
+        Paint(new Color32(90, 60, 40), new Color32(45, 30, 20));
+        p.Export.ExportParts = true;
+        p.Export.Common.Skins = SkinSource.Selected;
+        p.Export.TintBase = true;
+        var sheet = Assert.Single(ProjectExport.BuildPartsSheets(p, "t")).Sheet;
+        foreach (var skin in part.Skins)
+        {
+            // 첫 스킨(기본) 칸은 스킨 없이 적힌다
+            var cell = sheet.Entries.Single(e => e.Part == part && (e.Skin ?? part.BaseSkin) == skin).Rect;
+            var bright = sheet.Image.Get(cell.X, cell.Y);
+            Assert.Equal(new Color32(255, 255, 255), bright);
+            var shade = sheet.Image.Get(cell.X + 1, cell.Y);
+            Assert.True(shade.R == shade.G && shade.G == shade.B && shade.R < 255);
+        }
+        Assert.Contains(dark, part.Skins);
+    }
 }

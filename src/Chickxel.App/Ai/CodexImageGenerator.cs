@@ -11,6 +11,24 @@ namespace Chickxel.App.Ai;
 /// <summary>그림 생성·변환 실패(사용자·AI에게 그대로 보여 줄 문구).</summary>
 public sealed class AiDrawException(string message) : Exception(message);
 
+/// <summary>그림 생성 도구(<c>generate_pixel_art</c>)가 쓰는 이미지 생성기: Codex CLI(<see cref="CodexImageGenerator"/>) 또는 Gemini API(<see cref="GeminiImageGenerator"/>, 베타).</summary>
+public interface IAiImageGenerator
+{
+    /// <summary>결과 요약에 쓰는 이름("Codex" / "Gemini").</summary>
+    string Name { get; }
+
+    /// <summary>생성기에 실제로 보낼 지시(채팅의 생성 프롬프트 카드에도 보임). <paramref name="landscape"/> = 가로로 긴 시트.</summary>
+    string Instruction(string prompt, bool transparent, int attachedImages, bool landscape = false);
+
+    /// <summary>생성 전 논리 스프라이트 크기를 대상 설명과 선택적 참고 그림으로 판정한다(그림은 만들지 않음).</summary>
+    Task<int> SuggestSizeAsync(string subject, string? image, CancellationToken ct);
+
+    /// <summary>
+    /// 그림 한 장을 만들어 <paramref name="outputFile"/>(PNG)에 쓴다. 취소하면 <see cref="OperationCanceledException"/>, 실패하면 <see cref="AiDrawException"/>.
+    /// </summary>
+    Task GenerateAsync(string instruction, IReadOnlyList<string> images, string outputFile, CancellationToken ct, bool landscape = false);
+}
+
 /// <summary>
 /// 사용자의 Codex CLI 로그인으로 그림 한 장을 만든다: 빈 작업 폴더에서 <c>codex exec --json --ephemeral</c>를 띄워(셸·웹·앱·플러그인·MCP 도구는 끄고
 /// 이미지 생성만 켬) "이 프롬프트로 이미지 생성 도구를 한 번 불러라"고 시킨다. 함께 보낼 그림은 <c>-i</c>로 붙인다(프롬프트의 Image 1, 2… 순서).
@@ -19,10 +37,15 @@ public sealed class AiDrawException(string message) : Exception(message);
 /// Codex가 그림을 저장하는 <c>$CODEX_HOME/generated_images/&lt;스레드 id&gt;/*.png</c>에서 가장 새 파일을 찾아 복사한다(원본은 Codex 폴더에 남김).
 /// </para>
 /// </summary>
-public sealed class CodexImageGenerator(string codexPath, string? model)
+public sealed class CodexImageGenerator(string codexPath, string? model) : IAiImageGenerator
 {
     /// <summary>그림 한 장에 기다리는 최대 시간.</summary>
     private static readonly TimeSpan Timeout = TimeSpan.FromMinutes(6);
+
+    public string Name => "Codex";
+
+    public string Instruction(string prompt, bool transparent, int attachedImages, bool landscape = false)
+        => AiDrawPrompts.CodexInstruction(prompt, transparent, attachedImages, landscape);
 
     /// <summary>생성 전 논리 스프라이트 크기를 대상 설명과 선택적 참고 그림으로 판정한다. 이미지 생성 도구는 쓰지 않는다.</summary>
     public async Task<int> SuggestSizeAsync(string subject, string? image, CancellationToken ct)
@@ -112,7 +135,7 @@ public sealed class CodexImageGenerator(string codexPath, string? model)
     /// 그림 한 장을 만들어 <paramref name="outputFile"/>(PNG)에 복사한다. 취소하면 프로세스를 끝내고 <see cref="OperationCanceledException"/>,
     /// 실패하면 <see cref="AiDrawException"/>(로그인이 풀렸으면 그 안내).
     /// </summary>
-    public async Task GenerateAsync(string instruction, IReadOnlyList<string> images, string outputFile, CancellationToken ct)
+    public async Task GenerateAsync(string instruction, IReadOnlyList<string> images, string outputFile, CancellationToken ct, bool landscape = false)
     {
         await CodexProvider.LoadFeaturesAsync(codexPath, ct).ConfigureAwait(false);
         var work = Path.Combine(Path.GetTempPath(), "chickxel-codex", "imagegen");

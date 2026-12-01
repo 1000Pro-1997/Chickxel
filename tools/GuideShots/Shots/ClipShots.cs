@@ -704,6 +704,8 @@ internal static class ClipShots
 
         // ② 몸 레이어의 1~4프레임 칸을 끌어 고른다(넣을 프레임 범위 — 5·6프레임은 그대로라 재생하면 차이가 보임).
         rec.Drag(CellCenter(m, "Body", 0), CellCenter(m, "Body", 3), 900);
+        // 지금 프레임을 2프레임(터지기가 퍼지기 시작한 프레임)으로 — 끄는 동안 넣은 모습 미리보기가 캔버스에 잘 보이도록(고른 칸은 그대로).
+        ScreenDemo.Ctx(m).SetCurrent(p.IndexOf(body), 1);
         rec.Hold(700);
 
         // ③ 터지기 상자를 고른 칸으로 끌어 놓는다(움직이는 효과라 재생하면 넣은 범위가 잘 보임).
@@ -711,7 +713,13 @@ internal static class ClipShots
             && ((string)c.GetType().GetProperty("Title")!.GetValue(c)!).Contains("Explode", StringComparison.OrdinalIgnoreCase));
         rec.Move(rec.At(tile), 800);
         rec.Hold(400);
-        rec.Drag(rec.At(tile), CellCenter(m, "Body", 2), 1100);
+        // 끄는 동안 칸 위에 머물러 넣은 모습 미리보기(캔버스·미리보기 창)가 보이게 한 뒤 놓는다.
+        rec.Move(rec.At(tile));
+        rec.Down();
+        rec.Hold(120);
+        rec.Move(CellCenter(m, "Body", 2), 1100, ease: false);
+        rec.Hold(1500);
+        rec.Up();
         rec.Hold(1200);
         if (body.Effects.Count == 0) throw new InvalidOperationException("effect not dropped");
 
@@ -729,6 +737,226 @@ internal static class ClipShots
         ctx.SetCurrent(bi, 0);
         rec.Hold(800);
         rec.Save("docs/assets/feature-effect-drop", ClipFormat.Mp4);
+    }
+
+    // ───────────── 스킨(부모 레이어 아래 자식 레이어마다 스킨) ─────────────
+
+    /// <summary>만든 파일을 예시 폴더(<see cref="ScreenDemo.FolderName"/>)로 옮긴다 — 제목 줄 경로가 <see cref="PrettyTitle"/>로 예시 경로가 되게.</summary>
+    private static string InDemoFolder(ShotKit k, string built)
+    {
+        var dir = Path.Combine(k.WorkDir, ScreenDemo.FolderName);
+        Directory.CreateDirectory(dir);
+        var path = Path.Combine(dir, Path.GetFileName(built));
+        File.Move(built, path, overwrite: true);
+        return path;
+    }
+
+    /// <summary>타임라인 레이어 이름 줄의 스킨 칩(창 좌표).</summary>
+    private static Rect SkinChipRect(MainForm m, Layer layer)
+    {
+        var g = TimelineGrid(m);
+        var row = (Rect)ShotKit.Call(g, "LayerNameRect", ScreenDemo.Project(m).IndexOf(layer))!;
+        var (x, w) = ((int, int))ShotKit.Call(g, "SkinChip", layer)!;
+        return new Rect(g.TranslatePoint(new Point(row.X + x, row.Y), m)!.Value, new Size(w, row.Height));
+    }
+
+    /// <summary>스킨 칩을 눌러 펼친 목록에서 <paramref name="skin"/>을 고른다(첫 스킨은 "이름 (기본)").</summary>
+    private static void PickSkin(ClipRecorder rec, MainForm m, Layer layer, string skin, Point rest, int holdMs = 1100)
+    {
+        var chip = SkinChipRect(m, layer);
+        rec.Click(chip.Center, 700, pressMs: 100, afterMs: 500);
+        string header = layer.Skins[0].Name == skin
+            ? string.Format(System.Globalization.CultureInfo.CurrentCulture, UiStrings.S_TimelinePanel_SkinMenuItems_38CB630C12, skin) : skin;
+        var at = rec.At(MenuItemNamed(header));
+        rec.Move(at, 450);
+        rec.Hold(200);
+        rec.Click(at, 0, pressMs: 100, afterMs: 200);
+        rec.Move(rest, 450);
+        rec.Hold(holdMs);
+        if (layer.ActiveSkin?.Name != skin) throw new InvalidOperationException($"skin {skin} not picked on {layer.Name}");
+    }
+
+    /// <summary>스킨 설정 창에서 제목이 <paramref name="title"/>인 카드.</summary>
+    private static Control SkinCard(Window w, string title)
+        => ShotKit.All<TextBlock>(w).First(t => t.IsEffectivelyVisible && t.Text == title).GetVisualAncestors().OfType<Border>()
+               .First(b => b.Child is not null && b.Width > 0);
+
+    /// <summary>
+    /// 스킨 바꿔 끼우기: 부위·스킨 예시(빈 부모 Character 아래 Head·Body·Legs, Gear 아래 Weapon)에서 Head 스킨 칩으로 모자 → 기사 머리,
+    /// Body 칩으로 좀비 몸을 골라 보고, 칩 메뉴의 스킨 설정…에서 프리셋 카드(Zombie → Knight set)로 여러 레이어를 한꺼번에 바꾼다.
+    /// </summary>
+    [Shot("clip-feature-skins")]
+    public static void Skins(ShotKit k)
+    {
+        var path = InDemoFolder(k, PartsSample.Build(k));
+        App.Settings.BottomHeight = 300;
+        App.Settings.FilesVisible = false;
+        App.Settings.SkinMenuPreview = false;
+        var m = k.Main(path, null, 1280, 656);
+        ShotKit.Call(ShotKit.Get<Control>(m, "_canvas"), "FitToWindow");
+        PartsSample.Select(k, m, "Head");
+        k.Settle(400);
+        var p = ScreenDemo.Project(m);
+        var head = p.Layers.First(l => l.Name == "Head");
+        var body = p.Layers.First(l => l.Name == "Body");
+        using var rec = new ClipRecorder(k, m, new Rect(0, 0, 1280, 656), titleBar: true, frameMs: 42) { TitleFilter = PrettyTitle(k) };
+        var rest = SkinChipRect(m, head).Center + new Vector(-150, 4);
+        rec.Place(rest);
+        rec.Hold(800);
+
+        // 레이어마다 스킨 칩: 머리만 모자 → 다시 기사, 몸만 좀비.
+        PickSkin(rec, m, head, PartsSample.HatSkin, rest);
+        rec.MarkPoster();
+        PickSkin(rec, m, head, "knight", rest, 700);
+        PickSkin(rec, m, body, "zombie", rest);
+
+        // 스킨 설정 창: 프리셋 카드 하나로 여러 레이어가 함께 바뀐다.
+        rec.Click(SkinChipRect(m, head).Center, 700, pressMs: 100, afterMs: 500);
+        var open = rec.At(MenuItemNamed(UiStrings.S_TimelinePanel_SkinMenuItems_B61606E9A0));
+        rec.Move(open, 450);
+        rec.Hold(250);
+        rec.Click(open, 0, pressMs: 100, afterMs: 0);
+        var w = typeof(SkinManagerWindow).GetField("_instance", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!.GetValue(null) as Window
+            ?? throw new InvalidOperationException("skin settings not opened");
+        // 창을 줄여 왼쪽에 두어 캔버스·미리보기의 캐릭터가 바뀌는 모습이 함께 보이게(녹화기는 처음 본 자리에 창을 둔다).
+        w.Width = 540;
+        w.Height = 600 - ShotKit.TitleHeight;
+        ShotKit.Pump(300);
+        ((Dictionary<Window, Point>)typeof(ClipRecorder).GetField("_dialogs", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!.GetValue(rec)!)[w] = new Point(8, 40);
+        rec.Hold(900);
+        foreach (var name in new[] { "Zombie", PartsSample.PresetName })
+        {
+            var card = rec.At(SkinCard(w, name));
+            rec.Move(card, 800);
+            rec.Hold(200);
+            rec.Click(card, 0, pressMs: 100, afterMs: 1400);
+        }
+        if (head.ActiveSkin?.Name != "knight" || body.ActiveSkin?.Name != "knight") throw new InvalidOperationException("preset not applied");
+        w.Close();
+        rec.Hold(1200);
+        rec.Save("docs/assets/feature-skins", ClipFormat.Mp4);
+    }
+
+    private const string TileGroup = "block";
+    private static readonly string[] TileSkins = ["plank", "dirt", "ore"];
+
+    /// <summary>재료(<paramref name="skin"/>)의 색: 바탕 · 어두운 결 · 밝은 점.</summary>
+    private static (Color32 Base, Color32 Dark, Color32 Light) TileColors(string skin) => skin switch
+    {
+        "plank" => (new(176, 124, 70), new(118, 78, 40), new(214, 168, 106)),
+        "dirt" => (new(122, 86, 56), new(84, 58, 38), new(150, 112, 78)),
+        _ => (new(120, 124, 132), new(78, 80, 88), new(70, 130, 235)),
+    };
+
+    /// <summary>16×16 블록 타일: 나무판은 가로 결, 흙은 흩어진 점, 광석은 돌에 파란 덩이.</summary>
+    private static PixelImage TileArt(string skin)
+    {
+        var (b, d, l) = TileColors(skin);
+        return Fill(16, 16, (x, y) =>
+        {
+            if (x == 0 || y == 0 || x == 15 || y == 15) return d;
+            int h = (x * 7 + y * 13 + x * y) % 11;
+            return skin switch
+            {
+                "plank" => y % 5 == 0 ? d : (x + y * 3) % 9 == 0 ? l : b,
+                "dirt" => h == 0 ? d : h == 5 ? l : b,
+                _ => (x / 4 + y / 4) % 3 == 0 && (x % 4) != 0 && (y % 4) != 0 ? l : h == 3 ? d : b,
+            };
+        });
+    }
+
+    /// <summary>10×10 아이템: 1 = 네모 조각, 2 = 동그란 덩이, 3 = 마름모(재료 색, 어두운 테두리).</summary>
+    private static PixelImage ItemArt(string skin, int item)
+    {
+        var (b, d, l) = TileColors(skin);
+        var transparent = new Color32(0, 0, 0, 0);
+        return Fill(10, 10, (x, y) =>
+        {
+            double cx = x - 4.5, cy = y - 4.5;
+            double r = item switch { 1 => Math.Max(Math.Abs(cx), Math.Abs(cy)), 2 => Math.Sqrt(cx * cx + cy * cy), _ => Math.Abs(cx) + Math.Abs(cy) };
+            double edge = item == 3 ? 5 : 4.5;
+            if (r > edge) return transparent;
+            if (r > edge - 1.1) return d;
+            return cx < -1 && cy < -1 ? l : b;
+        });
+    }
+
+    /// <summary>
+    /// 타일·아이템 스킨 예시(64×16): 빈 부모 "block" 아래 tile(16×16)과 item_1~3(10×10)을 자식으로 두고,
+    /// 부모에서 하위 트리 스킨 plank · dirt · ore(같은 이름 프리셋)로 재료마다 그린 파일.
+    /// </summary>
+    private static string BuildTiles(ShotKit k)
+    {
+        var p = new SpriteProject(64, 16);
+        var group = p.AddPart(null, TileGroup, 64, 16, System.Drawing.Point.Empty);
+        var items = new Layer[3];
+        for (int i = 3; i >= 1; i--) items[i - 1] = p.AddPart(group, "item_" + i, 10, 10, new System.Drawing.Point(19 + (i - 1) * 15, 3));
+        var tile = p.AddPart(group, "tile", 16, 16, System.Drawing.Point.Empty);
+        p.DeleteLayer(p.IndexOf(p.Layers.First(l => l.Kind == LayerKind.Normal)));
+        foreach (var l in PartsSample.Subtree(p, group)) p.RenameSkin(l, l.Skins[0], TileSkins[0]);
+        for (int s = 1; s < TileSkins.Length; s++) p.AddSkinToSubtree(group, TileSkins[s]);
+        foreach (var skin in TileSkins)
+        {
+            PartsSample.Wear(p, group, skin);
+            p.SetCel(p.IndexOf(tile), 0, TileArt(skin));
+            for (int i = 0; i < 3; i++) p.SetCel(p.IndexOf(items[i]), 0, ItemArt(skin, i + 1));
+        }
+        PartsSample.Wear(p, group, TileSkins[0]);
+        // 스킨이 하나뿐인 레이어는 프리셋에 담기지 않으므로 스킨을 다 만든 뒤에 저장.
+        p.SaveSkinPreset(TileSkins[0]);
+        var path = Path.Combine(k.WorkDir, "block" + SpriteProject.FileExtension);
+        ProjectIO.Save(p, path);
+        return path;
+    }
+
+    /// <summary>
+    /// 타일·아이템 스킨: 부모 block 아래 tile · item_1~3 자식 레이어(모두 plank 스킨)에서, 미리보기 아래 프리셋 상자로 dirt → ore를 고르면
+    /// 모든 자식이 함께 바뀌고, tile 스킨 칩으로 그 레이어만 plank로 돌려 본 뒤 프리셋으로 다시 맞춘다.
+    /// </summary>
+    [Shot("clip-feature-skins-tiles")]
+    public static void SkinsTiles(ShotKit k)
+    {
+        var path = InDemoFolder(k, BuildTiles(k));
+        App.Settings.BottomHeight = 260;
+        App.Settings.FilesVisible = false;
+        App.Settings.ShowPivot = false;
+        App.Settings.SkinMenuPreview = false;
+        var m = k.Main(path, null, 1280, 656);
+        ShotKit.Call(ShotKit.Get<Control>(m, "_canvas"), "FitToWindow");
+        var p = ScreenDemo.Project(m);
+        var group = p.Layers.First(l => l.Name == TileGroup);
+        var tile = p.Layers.First(l => l.Name == "tile");
+        PartsSample.Select(k, m, TileGroup);
+        k.Settle(400);
+        using var rec = new ClipRecorder(k, m, new Rect(0, 0, 1280, 656), titleBar: true, frameMs: 42) { TitleFilter = PrettyTitle(k) };
+        var rest = SkinChipRect(m, tile).Center + new Vector(-150, 4);
+        rec.Place(rest);
+        rec.Hold(900);
+
+        void Preset(string name)
+        {
+            // 프리셋을 입히면 스킨 줄이 다시 만들어지므로 상자를 매번 찾는다.
+            var combo = ShotKit.All<ComboBox>(ShotKit.Get<Control>(m, "_preview")).First(c => c.IsEffectivelyVisible && c.PlaceholderText == UiStrings.Preview_PresetPlaceholder);
+            var box = rec.At(combo);
+            rec.Click(box, 800, pressMs: 100, afterMs: 500);
+            var item = ShotKit.OpenPopups.Where(pop => pop.Child is not null).SelectMany(pop => ShotKit.All<ComboBoxItem>(pop.Child!))
+                .First(i => i.IsEffectivelyVisible && (i.Content as string) == name);
+            var at = rec.At(item);
+            rec.Move(at, 400);
+            rec.Hold(200);
+            rec.Click(at, 0, pressMs: 100, afterMs: 300);
+            rec.Move(box + new Vector(-60, 70), 400);
+            rec.Hold(1300);
+            if (PartsSample.Subtree(p, group).Any(l => l.ActiveSkin?.Name != name)) throw new InvalidOperationException($"preset {name} not applied");
+        }
+        Preset("dirt");
+        Preset("ore");
+        rec.MarkPoster();
+        Preset("plank");
+        // 한 레이어만: tile 스킨 칩으로 ore(아이템은 plank 그대로).
+        PickSkin(rec, m, tile, "ore", rest, 1600);
+        rec.Hold(600);
+        rec.Save("docs/assets/feature-skins-tiles", ClipFormat.Mp4);
     }
 
     // ───────────── 내보내기(단계마다 영상 하나: 창 열기 · 설정 · 저장) ─────────────

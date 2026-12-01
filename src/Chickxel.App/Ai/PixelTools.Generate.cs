@@ -95,7 +95,7 @@ public sealed partial class PixelTools
     private static IEnumerable<JsonObject> GenerateToolDefinitions()
     {
         yield return Tool(GenerateTool,
-            "Draw new pixel art with Codex image generation (the user's own Codex login). The app does not convert the result automatically: " +
+            "Draw new pixel art with image generation (the user's own Codex login, or the Gemini API key in the Gemini tab). The app does not convert the result automatically: " +
             "the chat shows the generated original with a Convert button, and the user converts it to pixel art in the Pixelate window " +
             "(auto-optimized grid and palette, 1px outline, background removal are chosen there) and inserts it from there. In automatic " +
             "mode, animations are requested as coherent pixel-art GIF frames: the image generator outputs PNG frames, so the app assembles " +
@@ -226,8 +226,7 @@ public sealed partial class PixelTools
             SizeTarget = size,
         };
 
-        // 결과를 넣지 않으므로(사용자가 정리 창에서 변환해 넣음) 문서가 없어도 된다.
-        var codexPath = AiProvider.Codex.Locate(_host.Settings) ?? throw new ToolError(UiStrings.AiDraw_Error_NoCodex);
+        var generator = CreateImageGenerator();
 
         int count = animation is null ? 1 : frames ?? (poses.Count >= AiDrawSettings.MinFrames ? poses.Count : options.FramesFor(animation));
         var plan = AiDrawPlanner.Plan(animation, count, poses);
@@ -269,7 +268,6 @@ public sealed partial class PixelTools
         _aiDrawCts = cts;
         try
         {
-            var generator = new CodexImageGenerator(codexPath, _host.Settings.CodexModel);
             if (autoPrompt && requestedSize is null)
             {
                 Report(progress, UiStrings.AiDraw_Progress_Size);
@@ -301,7 +299,7 @@ public sealed partial class PixelTools
                 var prompt = turnMessage.Trim() is { Length: > 0 } typed ? typed : subject;
                 prompts.Add(prompt);
                 firstImage = _jobs.FramePath(jobId, 0);
-                var instruction = AiDrawPrompts.CodexInstruction(prompt, request.Transparent, turnFiles.Count);
+                var instruction = generator.Instruction(prompt, request.Transparent, turnFiles.Count);
                 AiDrawPromptReady?.Invoke(instruction, 1, 1);
                 await generator.GenerateAsync(instruction, turnFiles, firstImage, cts.Token);
                 source = LoadGenerated(firstImage);
@@ -313,9 +311,9 @@ public sealed partial class PixelTools
                 var prompt = AiDrawPrompts.Sheet(request, plan, layout, firstRoles);
                 prompts.Add(prompt);
                 firstImage = _jobs.SheetPath(jobId);
-                var instruction = AiDrawPrompts.CodexInstruction(prompt, request.Transparent, firstFiles.Count, landscape: true);
+                var instruction = generator.Instruction(prompt, request.Transparent, firstFiles.Count, landscape: true);
                 AiDrawPromptReady?.Invoke(instruction, 1, 1);
-                await generator.GenerateAsync(instruction, firstFiles, firstImage, cts.Token);
+                await generator.GenerateAsync(instruction, firstFiles, firstImage, cts.Token, landscape: true);
                 source = LoadGenerated(firstImage);
             }
             else
@@ -340,7 +338,7 @@ public sealed partial class PixelTools
                     var prompt = animatedGif ? AiDrawPrompts.GifFrame(request, f, roles) : AiDrawPrompts.Frame(request, f, roles);
                     prompts.Add(prompt);
                     var output = _jobs.FramePath(jobId, f.Index);
-                    var instruction = AiDrawPrompts.CodexInstruction(prompt, request.Transparent, files.Count);
+                    var instruction = generator.Instruction(prompt, request.Transparent, files.Count);
                     AiDrawPromptReady?.Invoke(instruction, f.Index + 1, count);
                     await generator.GenerateAsync(instruction, files, output, cts.Token);
                     images.Add(LoadGenerated(output));
@@ -390,7 +388,7 @@ public sealed partial class PixelTools
 
             var (png, zoom) = Enlarge(source, null);
             var summary = (animatedGif ? $"Generated {count} animation frames and assembled an animated GIF" : sheet ? $"Generated one sprite sheet with {count} frames" : $"Generated {count} image(s)") +
-                          $" with Codex image generation (\"{name}\", {source.Width}x{source.Height} px original" +
+                          $" with {generator.Name} image generation (\"{name}\", {source.Width}x{source.Height} px original" +
                           (style is not null ? $", pixel-art style reference: {style.Item.Id}" : "") +
                           $"). The image shows the generated original{(count > 1 ? " frames side by side" : "")} at {zoom}. " +
                           "It was NOT converted or inserted: " +
@@ -404,6 +402,18 @@ public sealed partial class PixelTools
         {
             _aiDrawCts = null;
         }
+    }
+
+    /// <summary>
+    /// 그림 생성기: 차례를 도는 채팅 탭이 Gemini면 Gemini API(베타 — 키가 없으면 안내), 아니면 Codex CLI(없으면 안내).
+    /// 결과를 넣지 않으므로(사용자가 정리 창에서 변환해 넣음) 문서가 없어도 된다.
+    /// </summary>
+    private IAiImageGenerator CreateImageGenerator()
+    {
+        if (ImageProvider == AiProvider.Gemini.Id)
+            return new GeminiImageGenerator(GeminiConfig.ApiKey() ?? throw new ToolError(UiStrings.AiDraw_Error_GeminiKey));
+        var codexPath = AiProvider.Codex.Locate(_host.Settings) ?? throw new ToolError(UiStrings.AiDraw_Error_NoCodex);
+        return new CodexImageGenerator(codexPath, _host.Settings.CodexModel);
     }
 
     /// <summary>생성 기록의 원본을 정리 창에 넣을 모양: 프레임이 여럿이고 격자가 맞으면 칸마다 한 프레임(정리 창이 그 격자로 나눔), 아니면 한 장.</summary>

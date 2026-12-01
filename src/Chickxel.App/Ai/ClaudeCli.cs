@@ -40,6 +40,7 @@ public sealed partial class ClaudeProvider : AiProvider
     public override string AccountText => UiStrings.S_ClaudeCli_AccountText_B2D662EB6E;
     public override IReadOnlyList<string> LoginArgs { get; } = ["auth", "login"];
     public override bool LoginTakesCode => true;
+    public override IReadOnlyList<string>? LogoutArgs => ["auth", "logout"];
     public override string PathExample => UiStrings.S_ClaudeCli_PathExample_1B14AE488B;
 
     public override IReadOnlyList<(string Title, string Command)> InstallCommands

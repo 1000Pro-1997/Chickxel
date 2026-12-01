@@ -953,9 +953,10 @@ public static partial class ProjectExport
                 Sheet(project).Parts.Scale);
             files.Add(new SheetFile(file.Name, sheet, tag, file.Key.Part, file.Key.SkinName));
         }
-        // 색 바꾸기용: 레이어마다 한 묶음(모든 프레임·스킨·나눈 파일) — 레이어마다 가장 밝은 곳이 흰색이라 SpriteRenderer마다 고른 색 그대로 칠해진다
+        // 색 바꾸기용: 레이어·스킨마다 한 묶음(모든 프레임·나눈 파일) — 스킨마다 가장 밝은 곳이 흰색이라, 엔진에서 어느 스킨으로 바꿔 끼워도 고른 색 그대로 칠해진다
+        // (레이어의 스킨을 한 묶음으로 하면 밝은 스킨 하나 때문에 다른 스킨이 회색으로 어두워짐).
         if (Sheet(project).TintBase)
-            foreach (var group in files.SelectMany(f => f.Sheet.Entries.Select(e => (f.Sheet.Image, e))).GroupBy(t => t.e.Part))
+            foreach (var group in files.SelectMany(f => f.Sheet.Entries.Select(e => (f.Sheet.Image, e))).GroupBy(t => (t.e.Part, t.e.Skin)))
                 Edit.TintBase.Apply(group.Select(t => (t.Image, t.e.Rect)));
         return files;
     }

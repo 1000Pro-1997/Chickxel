@@ -279,6 +279,7 @@ internal static class PartsShots
     {
         // 미리보기 스킨 줄이 두 줄 안에 다 보이게 오른쪽 칸을 넓힌다.
         App.Settings.RightWidth = 760;
+        App.Settings.SkinMenuPreview = false;
         var main = Open(k);
         var ctx = Ctx(main);
         var head = Layer(main, "Head");
@@ -292,28 +293,29 @@ internal static class PartsShots
         // ① Head의 스킨 ② 캔버스의 Head(초록 얼굴) ③ Body의 스킨(knight 그대로)
         k.Save(main, crop: crop, marks: [ChipRect(main, hi), PartOnCanvas(main, head).Inflate(4), ChipRect(main, bi)]);
 
-        // ④ 스킨 목록 ⑤ 스킨 설정… (Head 스킨 칩을 누른 메뉴)
+        // ④ 스킨 목록 ⑤ 미리보기로 보기 ⑥ 스킨 설정… (Head 스킨 칩을 누른 메뉴)
         k.Click(main, ChipRect(main, hi).Center, settleMs: 450);
         var settings = MenuItemByText(UiStrings.S_TimelinePanel_SkinMenuItems_B61606E9A0);
-        var choices = OpenMenuItems().Where(m => m.IsVisible && !ReferenceEquals(m, settings)).Select(m => InTop(main, m)).Aggregate((a, b) => a.Union(b));
+        var previewToggle = MenuItemByText(UiStrings.Timeline_SkinMenuPreview);
+        var choices = OpenMenuItems().Where(m => m.IsVisible && !ReferenceEquals(m, settings) && !ReferenceEquals(m, previewToggle)).Select(m => InTop(main, m)).Aggregate((a, b) => a.Union(b));
         var menu = OpenPopupsRect(main) ?? throw new InvalidOperationException("skin chip menu did not open");
-        k.Save(main, "parts-per-part-2", crop: RowRect(main, hi).Union(menu).Inflate(14), marks: [choices, InTop(main, settings)], firstNumber: 4);
+        k.Save(main, "parts-per-part-2", crop: RowRect(main, hi).Union(menu).Inflate(14), marks: [choices, InTop(main, previewToggle), InTop(main, settings)], firstNumber: 4);
         CloseMenus(k, main);
 
-        // ⑥ 스킨 프리셋 상자 ⑦ 레이어마다 스킨 상자(Head) ⑧ 설정… (미리보기 아래 스킨 줄)
+        // ⑦ 스킨 프리셋 상자 ⑧ 레이어마다 스킨 상자(Head) ⑨ 설정… (미리보기 아래 스킨 줄)
         var preview = Preview(main);
         var row = ShotKit.Get<Panel>(preview, "_skins").Children;
         var presetBox = row.OfType<ComboBox>().First();
         var headItem = row.First(c => ShotKit.All<TextBlock>(c).Any(t => t.Text == "Head"));
         var manage = row.OfType<Button>().Last();
-        k.SaveControl(preview, "parts-per-part-3", pad: 2, marks: [presetBox, headItem, manage], firstNumber: 6);
+        k.SaveControl(preview, "parts-per-part-3", pad: 2, marks: [presetBox, headItem, manage], firstNumber: 7);
 
-        // ⑨ 스킨: zombie 하위 메뉴 (Head 우클릭)
+        // ⑩ 스킨: zombie 하위 메뉴 (Head 우클릭)
         RightClickRow(k, main, hi);
         var skin = MenuItemStarting(UiStrings.S_TimelinePanel_ShowLayerMenu_07F7E49A77);
         skin.IsSubMenuOpen = true;
         k.Settle(400);
-        SaveMenu(k, main, "parts-per-part-4", hi, [skin], 9);
+        SaveMenu(k, main, "parts-per-part-4", hi, [skin], 10);
         CloseMenus(k, main);
     }
 

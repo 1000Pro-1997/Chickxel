@@ -51,7 +51,10 @@ public sealed partial class ChatWindow : Window
     private readonly AppSettings _settings;
 
     private readonly TextBlock _status;
-    private readonly TabStrip _providerToggle;
+    /// <summary>AI 고르기(Claude · Codex · Gemini 베타) 목록. 항목 이름 뒤 점 = 그 탭이 답을 쓰는 중.</summary>
+    private readonly ComboBox _providerToggle;
+    /// <summary>AI 목록 항목(<see cref="AiProvider.All"/> 순서).</summary>
+    private readonly List<ProviderChoice> _providerChoices;
     /// <summary>보이는 탭의 모델 칸을 담는 자리.</summary>
     private readonly Border _modelHost;
     private readonly Button _newChat;
@@ -116,7 +119,7 @@ public sealed partial class ChatWindow : Window
         }
         else WindowStartupLocation = WindowStartupLocation.CenterOwner;
 
-        // ── 머리줄: 로그인 상태 · AI(Claude/Codex) 탭 · 모델 · 새 대화
+        // ── 머리줄: 로그인 상태 · AI(Claude/Codex/Gemini) 목록 · 모델 · 새 대화
         _status = new TextBlock
         {
             Foreground = AppTheme.DimTextBrush,
@@ -126,19 +129,15 @@ public sealed partial class ChatWindow : Window
         };
         _tabs = [.. AiProvider.All.Select((p, i) => new ChatTab(this, p, i))];
         _visible = _tabs[AiProvider.All.ToList().IndexOf(AiProvider.FromId(settings.ChatProvider))];
-        _providerToggle = new TabStrip(TabStripKind.Segmented)
+        _providerChoices = [.. AiProvider.All.Select(p => new ProviderChoice(p))];
+        _providerToggle = new ComboBox
         {
             VerticalAlignment = VerticalAlignment.Center,
             Margin = new Thickness(3, 0),
+            ItemsSource = _providerChoices,
+            ItemTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<ProviderChoice>((c, _) => c is null ? null : ProviderChoiceView(c)),
+            SelectedIndex = _visible.Index,
         };
-        // 글자 뒤 점 = 그 탭이 답을 쓰는 중(SetIconVisible로 켜고 끔)
-        foreach (var p in AiProvider.All)
-        {
-            int i = _providerToggle.Add(p.Name, (g, r, b) => VectorIcons.Draw(g, VectorIcon.Dot, r, 8, b, filled: true),
-                string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_ChatWindow_ChatWindow_02EFD3D4E7,p.Name,p.ProductName,p.AccountText), iconAfter: true);
-            _providerToggle.SetIconVisible(i, false);
-        }
-        _providerToggle.SelectedIndex = _visible.Index;
         _providerToggle.SelectionChanged += (_, _) => OnProviderToggled();
         _modelHost = new Border { VerticalAlignment = VerticalAlignment.Center };
         _newChat = Ui.Button(UiStrings.S_ChatWindow_ChatWindow_ACBC4AE706, (_, _) => _visible.NewConversation());
@@ -197,7 +196,7 @@ public sealed partial class ChatWindow : Window
         var chatColumn = new DockPanel { Children = { headerBorder, _body } };
         // 대상 도움말(F1): 머리줄의 상태 글(로그인 계정)·AI 탭·모델·새 대화·그리기 설정·"?"는 그것을 설명하는 가이드 자리로.
         _status.HelpAt("ai-setup", anchor: "Signing in");
-        _providerToggle.HelpAt("ai-open", anchor: "Claude and Codex tabs");
+        _providerToggle.HelpAt("ai-open", anchor: "Choosing the AI: Claude, Codex, Gemini");
         _modelHost.HelpAt("ai-chat", anchor: "Choosing a model");
         _newChat.HelpAt("ai-history");
         _drawSettings.HelpAt("ai-generate-settings", anchor: "Drawing settings");
@@ -335,7 +334,7 @@ public sealed partial class ChatWindow : Window
 
     // ───────────── 탭 ─────────────
 
-    /// <summary>Claude ↔ Codex 단추: 보이는 탭만 바꾼다(어느 탭의 세션·차례도 멈추지 않음). 고른 AI는 설정에 바로 남긴다.</summary>
+    /// <summary>AI 목록에서 고름: 보이는 탭만 바꾼다(어느 탭의 세션·차례도 멈추지 않음). 고른 AI는 설정에 바로 남긴다.</summary>
     private void OnProviderToggled()
     {
         if (_providerToggle.SelectedIndex < 0) return;
@@ -354,8 +353,43 @@ public sealed partial class ChatWindow : Window
         _modelHost.Child = tab.Model;
         _body.Child = tab.Root;
         RefreshHeader();
-        RefreshDrawSettings();
+        RefreshDrawSettings(checkCodex: true);
         if (_opened) tab.Activate();
+    }
+
+    /// <summary>AI 목록 항목 하나: 그 AI와, 그 탭이 답을 쓰는 중인지(목록 이름 뒤 점).</summary>
+    private sealed class ProviderChoice(AiProvider provider) : System.ComponentModel.INotifyPropertyChanged
+    {
+        public AiProvider Provider { get; } = provider;
+
+        private bool _running;
+
+        public bool Running
+        {
+            get => _running;
+            set
+            {
+                if (_running == value) return;
+                _running = value;
+                PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(Running)));
+            }
+        }
+
+        public event System.ComponentModel.PropertyChangedEventHandler? PropertyChanged;
+    }
+
+    /// <summary>AI 목록 항목 모양: 이름(베타 꼬리표 포함) + 답을 쓰는 중이면 점. 풍선은 어떤 프로그램·계정으로 대화하는지.</summary>
+    private static Control ProviderChoiceView(ProviderChoice choice)
+    {
+        var dot = new IconView(VectorIcon.Dot, AppTheme.AccentBrush) { Filled = true, Width = 8, Height = 8, VerticalAlignment = VerticalAlignment.Center };
+        dot.Bind(IsVisibleProperty, new Avalonia.Data.Binding(nameof(ProviderChoice.Running)) { Source = choice });
+        return new StackPanel
+        {
+            Orientation = Orientation.Horizontal,
+            Spacing = 5,
+            Background = Brushes.Transparent,
+            Children = { new TextBlock { Text = choice.Provider.DisplayName, VerticalAlignment = VerticalAlignment.Center }, dot },
+        }.Tip(choice.Provider.ChooserTip);
     }
 
     /// <summary>머리줄 상태 글·새 대화 단추를 보이는 탭에 맞춘다(도움말 칸은 탭과 상관없이 늘 열 수 있다).</summary>
@@ -368,10 +402,10 @@ public sealed partial class ChatWindow : Window
     /// <summary>차례가 도는 탭(없으면 null). 차례는 모든 탭을 통틀어 하나만 돈다.</summary>
     private ChatTab? RunningTab => _tabs.FirstOrDefault(t => t.IsRunning);
 
-    /// <summary>Claude·Codex 중 하나라도 로그인해 채팅 화면인지(튜토리얼 'AI로 그리기'가 연결됨을 알림).</summary>
+    /// <summary>AI 가운데 하나라도 로그인해 채팅 화면인지(튜토리얼 'AI로 그리기'가 연결됨을 알림).</summary>
     internal bool AnyProviderReady => _tabs.Any(t => t.InChat);
 
-    /// <summary>위쪽 Claude·Codex 고르기 줄(튜토리얼 'AI로 그리기'가 비춤).</summary>
+    /// <summary>위쪽 AI 고르기 목록(튜토리얼 'AI로 그리기'가 비춤).</summary>
     internal Control TutorialProviderToggle => _providerToggle;
 
     /// <summary>위쪽 그리기 설정 단추(튜토리얼 'AI로 그리기'가 비춤).</summary>
@@ -393,7 +427,7 @@ public sealed partial class ChatWindow : Window
     {
         foreach (var t in _tabs)
         {
-            _providerToggle.SetIconVisible(t.Index, t.IsRunning);
+            _providerChoices[t.Index].Running = t.IsRunning;
             t.UpdateInputState();
             t.RefreshSteps();
         }
@@ -486,6 +520,10 @@ public sealed partial class ChatWindow : Window
     /// <summary>대화 속 그림을 누르면: 그림에 그리기·댓글로 표시해 AI에게 고쳐 달라고 하는 창(보내면 보이는 탭의 대화로 — 차례가 돌면 대기 줄).</summary>
     private void OpenImageMarkup(Bitmap bmp)
         => new ImageMarkupWindow(bmp, (text, attachments) => _visible.SendComposed(text, attachments)).Show(this);
+
+    /// <summary>입력 줄의 "그림판": 흰 빈 그림(비율 고르기)에 그리기·댓글로 그려 보내는 창(보내면 보이는 탭의 대화로 — 차례가 돌면 대기 줄).</summary>
+    private void OpenSketchPad()
+        => ImageMarkupWindow.Sketch((text, attachments) => _visible.SendComposed(text, attachments)).Show(this);
 
     /// <summary>
     /// 대화 속 그림 아래 "새 레이어로 넣기": 그 그림을 지금 문서의 현재 프레임에 새 레이어로(열린 문서가 없으면 새 탭의 새 문서로) 다시 넣는다.
@@ -1033,6 +1071,7 @@ public sealed partial class ChatWindow : Window
             };
             var imageButton = Ui.Button(UiStrings.S_ChatWindow_ChatTab_B428204BA3, (_, _) => _imageInput.AttachFile()).Tip(UiStrings.S_ChatWindow_ChatTab_046C36A571);
             var canvasButton = Ui.Button(UiStrings.S_ChatWindow_ChatTab_F9D4399092, (_, _) => AttachCanvas()).Tip(UiStrings.S_ChatWindow_ChatTab_B9C7852D0E);
+            var sketchButton = Ui.Button(UiStrings.Chat_SketchPad, (_, _) => _w.OpenSketchPad()).Tip(UiStrings.Chat_SketchPadTip);
             _scopeToggle = new ToggleButton
             {
                 Content = UiStrings.Chat_FileOnly,
@@ -1046,15 +1085,17 @@ public sealed partial class ChatWindow : Window
             _sendButton = Ui.Button(UiStrings.S_ChatWindow_ChatTab_CF5843D1B0, (_, _) => Send()).Tip("Enter");
             _stopButton = Ui.Button(UiStrings.S_ChatWindow_ChatTab_1CB431966C, (_, _) => StopTurn());
             _stopButton.IsVisible = false;
-            var buttons = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,Auto,Auto,*,Auto,Auto"), Margin = new Thickness(0, 4, 0, 0) };
+            var buttons = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,Auto,Auto,Auto,*,Auto,Auto"), Margin = new Thickness(0, 4, 0, 0) };
             buttons.Children.Add(imageButton);
             Grid.SetColumn(canvasButton, 1);
             buttons.Children.Add(canvasButton);
-            Grid.SetColumn(_scopeToggle, 2);
+            Grid.SetColumn(sketchButton, 2);
+            buttons.Children.Add(sketchButton);
+            Grid.SetColumn(_scopeToggle, 3);
             buttons.Children.Add(_scopeToggle);
-            Grid.SetColumn(_sendButton, 4);
+            Grid.SetColumn(_sendButton, 5);
             buttons.Children.Add(_sendButton);
-            Grid.SetColumn(_stopButton, 5);
+            Grid.SetColumn(_stopButton, 6);
             buttons.Children.Add(_stopButton);
             _questionHost = new StackPanel();
             _updateHost = new StackPanel();
@@ -1304,6 +1345,7 @@ public sealed partial class ChatWindow : Window
             if (status.Error is { } err) stack.Children.Add(WrapText(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_ChatWindow_ShowLogin_BDF84EA2D9,err), error: true));
             var info = new StackPanel { Spacing = 6 };
             var login = Ui.Button(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_ChatWindow_ShowLogin_86A2C2515E,p.Name), (_, _) => StartLogin(info));
+            login.IsVisible = p.SupportsHiddenLogin;
             var terminal = Ui.Button(UiStrings.S_ChatWindow_ShowLogin_F93C9FEC46, (_, _) => StartTerminalLogin(info)).Tip(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_ChatWindow_ShowLogin_B35819C965,p.Command,string.Join(' ', p.LoginArgs)));
             var recheck = Ui.Button(UiStrings.S_ChatWindow_ShowLogin_E9BFEE873E, (_, _) => Recheck());
             stack.Children.Add(new WrapPanel { Children = { login, terminal, recheck } });
@@ -1721,13 +1763,14 @@ public sealed partial class ChatWindow : Window
             var ctx = _w._ctx;
             var scope = _w._settings.AiCurrentFileOnly && ctx.Project is { } sp ? new EditScope(sp) : null;
             _w._mcp.Tools.Scope = scope;
+            _w._mcp.Tools.ImageProvider = Provider.Id;
             // 마지막 차례를 지운 대화: CLI 세션에서는 차례를 뺄 수 없으므로 새 세션으로 보내고, 남은 대화 정리를 앞에 붙인다.
             var modelText = ChatImageTokens.ToModel(text);
             var message = scope is null ? modelText : UiStrings.FormatChat_FileOnly_Prefix(name: scope.Project.DisplayName, text: modelText);
             // 그리는 방식: Claude는 직접 찍기. Codex 자동 모드는 "지금 그림만"이 켜졌으면 직접 찍고, 아니면 그림 생성을 먼저(안 되면 직접 찍기).
             var drawingMode = _w._settings.AiDraw.EffectiveMode(Provider.Id, scope is not null);
             bool fallback = drawingMode == AiDrawMode.Generate && _w._settings.AiDraw.Mode == AiDrawMode.Auto;
-            message = AiCli.DrawingModeLine(drawingMode, Provider.Id == AiDrawSettings.GeneratingProvider, fallback) + "\n" + message;
+            message = AiCli.DrawingModeLine(drawingMode, AiDrawSettings.CanGenerate(Provider.Id), fallback) + "\n" + message;
             // "팔레트 색만 사용": 처음부터 팔레트 색으로 그리게 활성 팔레트 색을 알린다(도구도 다른 색은 가장 가까운 팔레트 색으로 바꿈).
             if (_w._settings.AiDraw.PaletteOnly && new PaletteLock(_w._mcp.Tools.Host.Palette) is { IsEmpty: false } palette)
                 message = AiCli.PaletteLine(palette) + "\n" + message;

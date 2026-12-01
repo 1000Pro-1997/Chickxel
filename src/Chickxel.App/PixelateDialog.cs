@@ -1366,7 +1366,7 @@ public sealed partial class PixelateDialog : DialogBase
 
         // ── AI
         _aiTouch = Ui.Check(UiStrings.Pixelate_Ai_TouchUp, _opt.AiTouchUp);
-        _aiProvider = Ui.Combo(110, [.. Ai.AiProvider.All.Select(p => p.Name)]);
+        _aiProvider = Ui.Combo(130, [.. Ai.AiProvider.All.Select(p => p.DisplayName)]);
         _aiProvider.SelectedIndex = Math.Max(0, Ai.AiProvider.All.ToList().IndexOf(Ai.AiProvider.FromId(_opt.AiProvider)));
         _aiPrompt = new TextBox
         {

@@ -256,7 +256,7 @@ public sealed partial class ChatWindow
             _modeAuto.IsChecked = o.Mode == AiDrawMode.Auto;
             _modeGenerate!.IsChecked = o.Mode == AiDrawMode.Generate;
             _modeDirect!.IsChecked = o.Mode == AiDrawMode.Direct;
-            _modeWarning!.IsVisible = _visible.Provider.Id != AiDrawSettings.GeneratingProvider;
+            _modeWarning!.IsVisible = !AiDrawSettings.CanGenerate(_visible.Provider.Id);
             _autoPrompt!.IsChecked = o.AutoPrompt;
             _paletteOnly!.IsChecked = o.PaletteOnly;
             _styleCombo!.SelectedIndex = (int)o.StyleReference;
@@ -312,7 +312,7 @@ public sealed partial class ChatWindow
         _animWarning!.IsVisible = mode == AiDrawMode.Generate && _animCombo.SelectedIndex == 1;
         bool autoPrompt = _autoPrompt!.On();
         foreach (var row in _autoPromptRows) row.IsEnabled = autoPrompt;
-        bool guidesUnused = mode == AiDrawMode.Generate && !autoPrompt && _visible.Provider.Id == AiDrawSettings.GeneratingProvider;
+        bool guidesUnused = mode == AiDrawMode.Generate && !autoPrompt && AiDrawSettings.CanGenerate(_visible.Provider.Id);
         _assistView!.Guides.IsEnabled = !guidesUnused;
         _guidesUnused!.IsVisible = guidesUnused;
     }
@@ -338,10 +338,18 @@ public sealed partial class ChatWindow
         UpdateDrawOptionsEnabled();
     }
 
-    /// <summary>그림 생성에 쓰는 Codex CLI의 설치·로그인 상태를 설정 칸에 보인다.</summary>
+    /// <summary>
+    /// 보이는 탭의 그림 생성 준비 상태를 설정 칸에 보인다: Gemini 탭(베타)이면 Gemini API 키가 있는지, 그 밖은 그림 생성에 쓰는 Codex CLI의 설치·로그인.
+    /// </summary>
     private async Task CheckCodexAsync()
     {
-        if (_codexChecking || _codexStatus is null) return;
+        if (_codexStatus is null) return;
+        if (_visible.Provider == AiProvider.Gemini)
+        {
+            _codexStatus.Text = GeminiConfig.ApiKey() is null ? UiStrings.AiDraw_Gemini_NoKey : UiStrings.AiDraw_Gemini_Ready;
+            return;
+        }
+        if (_codexChecking) return;
         _codexChecking = true;
         _codexStatus.Text = UiStrings.AiDraw_Codex_Checking;
         string text;
@@ -361,7 +369,8 @@ public sealed partial class ChatWindow
         {
             _codexChecking = false;
         }
-        if (!_shutdown) _codexStatus.Text = text;
+        // 확인하는 동안 Gemini 탭으로 바꿨으면 그 탭의 안내를 덮지 않는다.
+        if (!_shutdown && _visible.Provider != AiProvider.Gemini) _codexStatus.Text = text;
     }
 
     /// <summary>

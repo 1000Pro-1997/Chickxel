@@ -1,3 +1,4 @@
+using Chickxel.App.Localization;
 using System.Text.Json.Nodes;
 
 namespace Chickxel.App.Ai;
@@ -77,34 +78,46 @@ public interface IChatSession : IDisposable
 }
 
 /// <summary>
-/// 채팅에 쓰는 AI CLI 하나(Claude Code / Codex): 찾기·설치 안내·로그인·모델 목록·대화 만들기.
+/// 채팅에 쓰는 AI CLI 하나(Claude Code / Codex / Gemini CLI): 찾기·설치 안내·로그인·모델 목록·대화 만들기.
 /// 로그인 정보는 각 CLI가 보관하며 Chickxel은 읽지 않는다.
 /// </summary>
 public abstract class AiProvider
 {
     public static readonly AiProvider Claude = new ClaudeProvider();
     public static readonly AiProvider Codex = new CodexProvider();
+    public static readonly AiProvider Gemini = new GeminiProvider();
 
-    /// <summary>채팅 창 전환 단추 순서.</summary>
-    public static IReadOnlyList<AiProvider> All { get; } = [Claude, Codex];
+    /// <summary>채팅 창 AI 목록 순서.</summary>
+    public static IReadOnlyList<AiProvider> All { get; } = [Claude, Codex, Gemini];
 
     /// <summary>설정 값으로 찾는다(모르는 값·null = Claude).</summary>
     public static AiProvider FromId(string? id) => All.FirstOrDefault(p => p.Id == id) ?? Claude;
 
     /// <summary>설정에 저장하는 값.</summary>
     public abstract string Id { get; }
-    /// <summary>창 제목·차례 이름("Claude" / "Codex").</summary>
+    /// <summary>창 제목·차례 이름("Claude" / "Codex" / "Gemini").</summary>
     public abstract string Name { get; }
-    /// <summary>설치할 프로그램 이름("Claude Code" / "Codex CLI").</summary>
+    /// <summary>AI 목록에 보일 이름(베타면 꼬리표를 붙임).</summary>
+    public string DisplayName => IsBeta ? string.Format(global::System.Globalization.CultureInfo.CurrentCulture, UiStrings.Ai_BetaName, Name) : Name;
+    /// <summary>아직 시험 중인 연결(목록 이름에 베타를 붙임).</summary>
+    public virtual bool IsBeta => false;
+    /// <summary>설치할 프로그램 이름("Claude Code" / "Codex CLI" / "Gemini CLI").</summary>
     public abstract string ProductName { get; }
     /// <summary>실행 파일 이름(확장자 없음).</summary>
     public abstract string Command { get; }
     /// <summary>로그인 안내에 쓰는 계정 설명.</summary>
     public abstract string AccountText { get; }
+    /// <summary>AI 목록 항목의 풍선 도움말(어떤 프로그램과 계정으로 대화하는지).</summary>
+    public virtual string ChooserTip
+        => string.Format(global::System.Globalization.CultureInfo.CurrentCulture, UiStrings.S_ChatWindow_ChatWindow_02EFD3D4E7, Name, ProductName, AccountText);
     /// <summary>로그인 명령 인자(숨은 로그인·터미널 로그인).</summary>
     public abstract IReadOnlyList<string> LoginArgs { get; }
     /// <summary>숨은 로그인이 브라우저가 보여 준 인증 코드를 입력받는지.</summary>
     public abstract bool LoginTakesCode { get; }
+    /// <summary>창 없이 로그인 명령을 돌려 주소를 보여 주는 로그인을 쓸 수 있는지(아니면 터미널 로그인만).</summary>
+    public virtual bool SupportsHiddenLogin => true;
+    /// <summary>로그아웃 명령 인자(null = CLI에 로그아웃 명령이 없음 — 상태 창에서 단추를 감춤).</summary>
+    public virtual IReadOnlyList<string>? LogoutArgs => ["logout"];
     /// <summary>설치 명령(제목, 명령) — 이 OS에 맞는 것이 먼저.</summary>
     public abstract IReadOnlyList<(string Title, string Command)> InstallCommands { get; }
     /// <summary>경로 직접 지정 칸의 예.</summary>

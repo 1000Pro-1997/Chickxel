@@ -20,6 +20,7 @@ public class AiDrawTests
         Assert.Equal(AiDrawMode.Generate, s.EffectiveMode("codex", currentFileOnly: false));
         Assert.Equal(AiDrawMode.Direct, s.EffectiveMode("codex", currentFileOnly: true));
         Assert.Equal(AiDrawMode.Direct, s.EffectiveMode("claude", currentFileOnly: false));
+        Assert.Equal(AiDrawMode.Generate, s.EffectiveMode("gemini", currentFileOnly: false));
         // 직접 고른 방식은 "지금 그림만"과 관계없이 그대로.
         s.Mode = AiDrawMode.Generate;
         Assert.Equal(AiDrawMode.Generate, s.EffectiveMode("codex", currentFileOnly: true));

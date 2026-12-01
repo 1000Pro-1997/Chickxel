@@ -13,14 +13,21 @@ public sealed partial class PixelModelDialog
     private static string[] DirectionNames =>
         [UiStrings.PixelModel_FaceTop, UiStrings.PixelModel_FaceBottom, UiStrings.PixelModel_FaceLeft, UiStrings.PixelModel_FaceRight, UiStrings.PixelModel_Front, UiStrings.PixelModel_FaceBack];
 
-    /// <summary>모양 콤보 순서 = <see cref="PixelModelPrimitiveKind"/> 값 순서.</summary>
-    private static string[] KindNames =>
-        [UiStrings.PixelModel_KindBox, UiStrings.PixelModel_KindSphere, UiStrings.PixelModel_KindHemisphere, UiStrings.PixelModel_KindCylinder,
-            UiStrings.PixelModel_KindCone, UiStrings.PixelModel_KindPyramid, UiStrings.PixelModel_KindTorus];
+    /// <summary>모양 단추(순서 = <see cref="PixelModelPrimitiveKind"/> 값 순서): 아이콘, 이름.</summary>
+    private static (VectorIcon Icon, string Name)[] KindDefs =>
+    [
+        (VectorIcon.Cube, UiStrings.PixelModel_KindBox), (VectorIcon.Sphere, UiStrings.PixelModel_KindSphere),
+        (VectorIcon.Hemisphere, UiStrings.PixelModel_KindHemisphere), (VectorIcon.Cylinder, UiStrings.PixelModel_KindCylinder),
+        (VectorIcon.Cone, UiStrings.PixelModel_KindCone), (VectorIcon.Pyramid, UiStrings.PixelModel_KindPyramid),
+        (VectorIcon.Torus, UiStrings.PixelModel_KindTorus),
+    ];
 
     private ToggleButton _shapeTool = null!;
     private Control _shapePanel = null!;
-    private ComboBox _shapeKind = null!, _shapeDirection = null!;
+    private ComboBox _shapeDirection = null!;
+    /// <summary>모양 칸에서 고른 모양(단추 하나가 켜짐).</summary>
+    private PixelModelPrimitiveKind _shapeKind = PixelModelPrimitiveKind.Sphere;
+    private Button[] _shapeKindButtons = [];
     private NumericUpDown _shapeTop = null!, _shapeTube = null!, _shapeX = null!, _shapeY = null!, _shapeZ = null!, _shapeThickness = null!;
     private SizeField _shapeSize = null!;
     private ListBox _shapeList = null!;
@@ -51,13 +58,28 @@ public sealed partial class PixelModelDialog
         }.Tip(UiStrings.PixelModel_Shape3DTip);
         _shapeTool.IsCheckedChanged += (_, _) => ApplyShapeTool();
 
-        _shapeKind = Ui.Combo(130, KindNames);
-        _shapeKind.SelectedIndex = (int)PixelModelPrimitiveKind.Sphere;
+        var kindRow = new WrapPanel { Orientation = Orientation.Horizontal };
+        _shapeKindButtons = new Button[KindDefs.Length];
+        for (int i = 0; i < KindDefs.Length; i++)
+        {
+            var kind = (PixelModelPrimitiveKind)i;
+            var b = Ui.Button("", (_, _) => SetShapeKind(kind), 30);
+            b.Height = 26;
+            b.Padding = new Thickness(0);
+            b.Margin = new Thickness(1);
+            b.Focusable = false;
+            b.HorizontalContentAlignment = HorizontalAlignment.Center;
+            b.VerticalContentAlignment = VerticalAlignment.Center;
+            b.Content = Ui.Icon(KindDefs[i].Icon, 16);
+            b.Tip(KindDefs[i].Name);
+            _shapeKindButtons[i] = b;
+            kindRow.Children.Add(b);
+        }
+        ShowShapeKind();
         _shapeDirection = Ui.Combo(130, DirectionNames).Tip(UiStrings.PixelModel_ShapeDirectionTip);
         _shapeDirection.SelectedIndex = (int)PixelModelDirection.Up;
         _shapeTop = Ui.Num(0, 100, 0, 60, increment: 10).Presets(0, 25, 50, 75).Unit("%").Tip(UiStrings.PixelModel_ShapeTopTip);
         _shapeTube = Ui.Num(10, 100, 40, 60, increment: 10).Presets(20, 30, 40, 60, 80).Unit("%").Tip(UiStrings.PixelModel_ShapeTubeTip);
-        _shapeKind.SelectionChanged += (_, _) => ShapeLookChanged();
         _shapeDirection.SelectionChanged += (_, _) => ShapeLookChanged();
         _shapeTop.ValueChanged += (_, _) => ShapeLookChanged();
         _shapeTube.ValueChanged += (_, _) => ShapeLookChanged();
@@ -88,7 +110,7 @@ public sealed partial class PixelModelDialog
         _shapeThickness.ValueChanged += (_, _) => EditShape(s => ResizeShape(s, s.Width, s.Height, (int)_shapeThickness.NumValue()));
 
         _shapeLook = Ui.Group(UiStrings.PixelModel_ShapeLook, ShapeRows(
-            (UiStrings.PixelModel_ShapeKind, _shapeKind),
+            (UiStrings.PixelModel_ShapeKind, kindRow),
             (UiStrings.PixelModel_ShapeDirection, _shapeDirection),
             (UiStrings.PixelModel_ShapeTop, _shapeTop),
             (UiStrings.PixelModel_ShapeTube, _shapeTube)));
@@ -217,7 +239,7 @@ public sealed partial class PixelModelDialog
     /// <summary>모양 칸의 값(모양·방향·끝면·관 굵기)을 <paramref name="shape"/>에 넣는다.</summary>
     private PixelModelPrimitive ReadLook(PixelModelPrimitive shape) => shape with
     {
-        Kind = (PixelModelPrimitiveKind)Math.Max(0, _shapeKind.SelectedIndex),
+        Kind = _shapeKind,
         Direction = (PixelModelDirection)Math.Max(0, _shapeDirection.SelectedIndex),
         Top = (int)_shapeTop.NumValue(),
         Tube = (int)_shapeTube.NumValue(),
@@ -232,10 +254,26 @@ public sealed partial class PixelModelDialog
 
     private void UpdateShapeLookEnabled()
     {
-        var kind = (PixelModelPrimitiveKind)Math.Max(0, _shapeKind.SelectedIndex);
+        var kind = _shapeKind;
         _shapeDirection.IsEnabled = kind is not (PixelModelPrimitiveKind.Box or PixelModelPrimitiveKind.Sphere);
         _shapeTop.IsEnabled = kind is PixelModelPrimitiveKind.Cone or PixelModelPrimitiveKind.Pyramid;
         _shapeTube.IsEnabled = kind == PixelModelPrimitiveKind.Torus;
+    }
+
+    /// <summary>모양 단추를 눌렀음: 그 모양을 켜고 고른 도형에 적용.</summary>
+    private void SetShapeKind(PixelModelPrimitiveKind kind)
+    {
+        if (_shapeKind == kind) return;
+        _shapeKind = kind;
+        ShowShapeKind();
+        ShapeLookChanged();
+    }
+
+    /// <summary>고른 모양 단추만 강조색으로.</summary>
+    private void ShowShapeKind()
+    {
+        for (int i = 0; i < _shapeKindButtons.Length; i++)
+            _shapeKindButtons[i].Background = i == (int)_shapeKind ? AppTheme.AccentBrush : AppTheme.InputBrush;
     }
 
     /// <summary>고른 도형을 바꾼다(실행 취소 한 단계, 고른 도형이 없거나 값을 옮기는 중이면 아무것도 안 함).</summary>
@@ -293,7 +331,7 @@ public sealed partial class PixelModelDialog
             for (int i = 0; i < shapes.Count; i++)
             {
                 var s = shapes[i];
-                var text = UiStrings.FormatPixelModel_ShapeItem(kind: KindNames[(int)s.Kind], width: s.Width, height: s.Height, depth: s.Thickness);
+                var text = UiStrings.FormatPixelModel_ShapeItem(kind: KindDefs[(int)s.Kind].Name, width: s.Width, height: s.Height, depth: s.Thickness);
                 _shapeList.Items.Add(new ListBoxItem { Tag = i, Content = Ui.Row(Swatch(s), Ui.Label(text)) });
                 // 캔버스 아래 목록: 도형 중심과 모양을 편집하는 연필·지우기 단추.
                 int index = i;
@@ -487,7 +525,8 @@ public sealed partial class PixelModelDialog
             _shapeSyncing = true;
             try
             {
-                _shapeKind.SelectedIndex = (int)s.Kind;
+                _shapeKind = s.Kind;
+                ShowShapeKind();
                 _shapeDirection.SelectedIndex = (int)s.Direction;
                 _shapeTop.Value = s.Top;
                 _shapeTube.Value = s.Tube;

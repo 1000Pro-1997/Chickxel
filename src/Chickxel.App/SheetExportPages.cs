@@ -111,7 +111,7 @@ public sealed class SheetExportPages
             EngineChoice(ExportEngine.Json, UiStrings.Export_EngineJson, UiStrings.Export_EngineJsonTip, jsonOptions));
         // 색 바꾸기용(흰색 명암): 엔진에서 스프라이트 색을 골라 칠할 바탕으로
         var tint = Toggle(UiStrings.Export_TintBase, p => X(p).TintBase, (p, v) => X(p).TintBase = v, UiStrings.Export_TintBase).Tip(UiStrings.Export_TintBaseTip);
-        var tintLine = Line(tint, Ui.InfoBadge(UiStrings.Export_TintBaseInfo));
+        var tintLine = Line(tint, Ui.InfoBadge(UiStrings.Export_TintBaseInfo, TintBaseExample));
         tintLine.Margin = new Thickness(0, 6, 0, 0);
         _formatOptions = Ui.Stack(engines, JpegQualityLine(), tintLine);
         _formatOptions.Margin = new Thickness(0, 2, 0, 0);
@@ -1393,5 +1393,76 @@ public sealed class SheetExportPages
             }
             AppTheme.DrawTextIn(g, string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_UnityExportDialog_Render_16815EEA0C,bw,bh,_sheet.Entries.Count), new Rect(2, bounds.Height - 14, Math.Max(1, bounds.Width - 4), 14), AppTheme.DimTextBrush, small);
         }
+    }
+
+    /// <summary>
+    /// 색 바꾸기용 내보내기 정보박스의 예시: 16×13 초록 슬라임 원본 → 내보낸 흰색 명암(<see cref="Chickxel.Core.Edit.TintBase"/>) → 엔진에서 빨강·파랑을 곱한 모습
+    /// (엔진처럼 선형광에서 곱함). 픽셀은 3배 최근접으로 키운다.
+    /// </summary>
+    private static Control TintBaseExample()
+    {
+        const int w = 16, h = 13;
+        var original = new PixelImage(w, h);
+        bool Inside(int x, int y)
+        {
+            if (x < 0 || y < 0 || x >= w || y >= h) return false;
+            double dx = (x + 0.5 - w / 2.0) / (w / 2.0), dy = (y + 0.5 - 8.5) / (y < 8.5 ? 8.0 : 4.6);
+            return dx * dx + dy * dy <= 1;
+        }
+        Color32 outline = new(28, 66, 34), shade = new(52, 120, 48), mid = new(86, 176, 66), light = new(150, 222, 104), shine = new(236, 252, 220);
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
+            {
+                if (!Inside(x, y)) continue;
+                bool edge = !Inside(x - 1, y) || !Inside(x + 1, y) || !Inside(x, y - 1) || !Inside(x, y + 1);
+                // 왼쪽 위가 밝고 오른쪽 아래가 어두운 둥근 몸
+                double t = (x - 4.0) / w + (y - 3.0) / h;
+                original.Set(x, y, edge ? outline : t < 0.25 ? light : t < 0.8 ? mid : shade);
+            }
+        original.Set(4, 4, shine);
+        original.Set(5, 4, shine);
+        original.Set(4, 5, shine);
+        foreach (var (ex, ey) in new[] { (5, 7), (5, 8), (10, 7), (10, 8) }) original.Set(ex, ey, outline);
+
+        var white = original.Clone();
+        Chickxel.Core.Edit.TintBase.Apply(white);
+        static byte Srgb(double linear) => (byte)Math.Clamp((int)Math.Round(255 * (linear <= 0.0031308 ? linear * 12.92 : 1.055 * Math.Pow(linear, 1 / 2.4) - 0.055)), 0, 255);
+        static byte Mul(byte g, byte t) => Srgb(Chickxel.Core.Pixelate.OkLab.ToLinear(g) * Chickxel.Core.Pixelate.OkLab.ToLinear(t));
+        PixelImage Tinted(Color32 tint)
+        {
+            var img = white.Clone();
+            for (int i = 0; i < img.Pixels.Length; i++)
+                if (img.Pixels[i] is { A: > 0 } c) img.Pixels[i] = new Color32(Mul(c.R, tint.R), Mul(c.G, tint.G), Mul(c.B, tint.B), c.A);
+            return img;
+        }
+        Control Card(PixelImage image, string caption)
+        {
+            var picture = new Image { Source = ImageUtil.ToBitmap(image), Width = w * 3, Height = h * 3, Stretch = Stretch.Fill };
+            RenderOptions.SetBitmapInterpolationMode(picture, BitmapInterpolationMode.None);
+            return new StackPanel
+            {
+                Spacing = 3,
+                Children =
+                {
+                    picture,
+                    new TextBlock { Text = caption, FontSize = AppTheme.SmallFontSize, HorizontalAlignment = HorizontalAlignment.Center },
+                },
+            };
+        }
+        Control Arrow() => new IconView(VectorIcon.ArrowRight, AppTheme.DimTextBrush) { Width = 14, Height = 14, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, h * 1.5 - 7, 0, 0) };
+        return new StackPanel
+        {
+            Orientation = Orientation.Horizontal,
+            Spacing = 8,
+            Children =
+            {
+                Card(original, UiStrings.Export_TintBaseExample_Original),
+                Arrow(),
+                Card(white, UiStrings.Export_TintBaseExample_Exported),
+                Arrow(),
+                Card(Tinted(new Color32(232, 72, 72)), UiStrings.Export_TintBaseExample_Red),
+                Card(Tinted(new Color32(80, 140, 245)), UiStrings.Export_TintBaseExample_Blue),
+            },
+        };
     }
 }

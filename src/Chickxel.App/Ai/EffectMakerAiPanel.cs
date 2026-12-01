@@ -30,7 +30,7 @@ internal sealed class EffectMakerAiPanel : Border
     private readonly AppSettings _settings;
     private readonly Action _openChat;
     private readonly Func<PixelImage?> _canvasImage, _previewFrame;
-    private readonly TabStrip _providers;
+    private readonly ComboBox _providers;
     /// <summary>모델 칸(보내기 왼쪽). AI 채팅 창과 같은 설정 값(<see cref="AiProvider.GetModel"/>)을 읽고 쓴다.</summary>
     private readonly ComboBox _model;
     /// <summary>모델 칸(<see cref="_model"/>)의 목록·고르기·설정 저장.</summary>
@@ -86,9 +86,10 @@ internal sealed class EffectMakerAiPanel : Border
         const string page = "screen-effect-maker-ai";
         this.HelpAt(page, anchor: "AI panel");
 
-        // ── 머리줄: 제목 · AI(Claude/Codex) · 새 대화 · 닫기, 아래 상태 글
-        _providers = new TabStrip(TabStripKind.Segmented) { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(3, 0) };
-        foreach (var p in AiProvider.All) _providers.Add(p.Name, tip: p.ProductName);
+        // ── 머리줄: 제목 · AI 목록 · 새 대화 · 닫기, 아래 상태 글 (AI가 셋이라 나란한 단추는 제목을 가림 — 채팅 창처럼 목록으로)
+        _providers = Ui.Combo(110, [.. AiProvider.All.Select(p => p.DisplayName)]);
+        _providers.VerticalAlignment = VerticalAlignment.Center;
+        _providers.Margin = new Thickness(3, 0);
         _providers.SelectedIndex = AiProvider.All.ToList().IndexOf(_provider);
         _providers.SelectionChanged += (_, _) => OnProviderChanged();
         _newChat = Ui.Button(UiStrings.S_ChatWindow_ChatWindow_ACBC4AE706, (_, _) => NewConversation()).Tip(UiStrings.EffectMakerAi_NewChatTip);
@@ -109,7 +110,7 @@ internal sealed class EffectMakerAiPanel : Border
             BorderThickness = new Thickness(0, 0, 0, 1),
             Padding = new Thickness(6, 4),
             Child = new StackPanel { Children = { headerRow, _status } },
-        }.HelpAt(page, anchor: "The header has the Claude/Codex switch");
+        }.HelpAt(page, anchor: "The header has the AI list");
         DockPanel.SetDock(header, Dock.Top);
 
         // ── 채팅 화면: 대화(안내 글로 시작) + 그림 칩 입력란·첨부 단추·보내기/멈춤

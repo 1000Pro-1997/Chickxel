@@ -406,7 +406,7 @@ internal sealed class AiStatusDialog : DialogBase
             _login.IsEnabled = health.Path is not null && health.Auth?.LoggedIn != true;
             _logout.IsEnabled = health.Path is not null && health.Auth?.LoggedIn == true;
             _login.IsVisible = health.Auth?.LoggedIn != true;
-            _logout.IsVisible = health.Auth?.LoggedIn == true;
+            _logout.IsVisible = health.Auth?.LoggedIn == true && _provider.LogoutArgs is not null;
         }
     }
 }

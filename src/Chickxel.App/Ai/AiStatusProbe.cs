@@ -149,7 +149,7 @@ internal static class AiStatusProbe
 
     internal static async Task<string?> LogoutAsync(AiProvider provider, string path, CancellationToken cancellationToken)
     {
-        IReadOnlyList<string> args = provider.Id == "claude" ? ["auth", "logout"] : ["logout"];
+        if (provider.LogoutArgs is not { } args) return null;
         var run = await AiCli.RunAsync(path, args, cancellationToken, timeoutSeconds: 30).ConfigureAwait(false);
         if (run.Error is { } error) return error;
         return run.ExitCode == 0 ? null : ExitFailure(run, 500);
@@ -160,6 +160,8 @@ internal static class AiStatusProbe
     {
         if (provider.Id == "claude")
             return await CheckClaudeMcpAsync(path, mcp, cancellationToken).ConfigureAwait(false);
+        if (provider.Id == "gemini")
+            return await CheckGeminiMcpAsync(path, mcp, cancellationToken).ConfigureAwait(false);
 
         try { mcp.Start(); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidOperationException)
@@ -188,6 +190,36 @@ internal static class AiStatusProbe
         {
             return (AiHealthLevel.Error, UiStrings.AiStatus_McpConfigUnreadable);
         }
+    }
+
+    /// <summary>
+    /// 채팅과 같은 시스템 설정(<see cref="GeminiConfig.WriteSystemSettings"/>)으로 <c>gemini mcp list</c>를 돌린다. Gemini CLI가 chickxel 서버에 실제로
+    /// 붙어 보고 "Connected"라고 하면 연결 성공이다. 모델 요청은 보내지 않는다.
+    /// </summary>
+    private static async Task<(AiHealthLevel Level, string? Error)> CheckGeminiMcpAsync(
+        string path, McpServer mcp, CancellationToken cancellationToken)
+    {
+        string settingsFile;
+        try { settingsFile = GeminiConfig.WriteSystemSettings(mcp, webSearch: false); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidOperationException)
+        {
+            return (AiHealthLevel.Error, e.Message);
+        }
+        var run = await AiCli.RunAsync(path, ["mcp", "list"], cancellationToken, timeoutSeconds: 30,
+                environment: new Dictionary<string, string>
+                {
+                    ["GEMINI_CLI_SYSTEM_SETTINGS_PATH"] = settingsFile,
+                    [GeminiConfig.TokenVariable] = mcp.Token,
+                    ["NO_COLOR"] = "1",
+                })
+            .ConfigureAwait(false);
+        if (run.Error is not null) return (AiHealthLevel.Error, run.Error);
+        var line = AiCli.StripAnsi(run.Stdout + "\n" + run.Stderr).Split('\n', StringSplitOptions.TrimEntries)
+            .FirstOrDefault(l => l.Contains(McpServer.ServerName + ":", StringComparison.Ordinal));
+        if (line is null) return (AiHealthLevel.Error, run.ExitCode == 0 ? UiStrings.AiStatus_McpConfigMissing : ExitFailure(run, 500));
+        return line.EndsWith("- Connected", StringComparison.Ordinal)
+            ? (AiHealthLevel.Ok, null)
+            : (AiHealthLevel.Error, line);
     }
 
     /// <summary>

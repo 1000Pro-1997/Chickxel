@@ -1,7 +1,7 @@
 key,ko,en
 #name,한국어,English
-ai.1,AI 채팅 (Claude · Codex),AI chat (Claude · Codex)
-ai.intro.1,"AI 채팅은 이 컴퓨터에 설치한 <strong>Claude Code</strong>나 <strong>Codex CLI</strong>에게 말로 부탁해 열린 그림을 고치게 하는 창입니다. AI는 픽셀을 찍고, 프레임·레이어·스킨·레이어 효과를 다루고, Codex로 원본 그림을 생성합니다. API 키는 필요 없고 사용량은 내 Claude·ChatGPT 구독에서 차감됩니다.","AI chat is a window where you ask <strong>Claude Code</strong> or <strong>Codex CLI</strong>, installed on this computer, to edit the open image in plain words. The AI places pixels, works with frames, layers, skins and layer effects, and generates source pictures with Codex. No API key is needed; usage counts against your own Claude or ChatGPT subscription."
+ai.1,AI 채팅 (Claude · Codex · Gemini),AI chat (Claude · Codex · Gemini)
+ai.intro.1,"AI 채팅은 이 컴퓨터에 설치한 <strong>Claude Code</strong>나 <strong>Codex CLI</strong>, <strong>Gemini CLI</strong>(베타)에게 말로 부탁해 열린 그림을 고치게 하는 창입니다. AI는 픽셀을 찍고, 프레임·레이어·스킨·레이어 효과를 다루고, Codex나 Gemini로 원본 그림을 생성합니다. Claude·Codex는 API 키 없이 내 Claude·ChatGPT 구독에서 사용량이 차감됩니다.","AI chat is a window where you ask <strong>Claude Code</strong>, <strong>Codex CLI</strong> or <strong>Gemini CLI</strong> (beta), installed on this computer, to edit the open image in plain words. The AI places pixels, works with frames, layers, skins and layer effects, and generates source pictures with Codex or Gemini. Claude and Codex need no API key; usage counts against your own Claude or ChatGPT subscription."
 ai.intro.th1,묶음,Category
 ai.intro.th2,쪽,Pages
 ai.intro.g1,시작하기,Getting started
@@ -17,9 +17,9 @@ ai.intro.safety-3,"<strong>지금 그림만</strong>: 켜면 AI가 열린 그림
 ai.intro.safety-4,"<strong>저장과 도구</strong>: AI는 부탁할 때만 저장하고 Chickxel 도구만 씁니다. 웹 검색도 시킬 때만 합니다(<a href=""#ai-how"">작동 방식과 연결</a>).","<strong>Saving and tools</strong>: the AI saves only when asked and uses only Chickxel's tools. It searches the web only when you ask (<a href=""#ai-how"">How it works</a>)."
 ai-overview.1,무엇을 할 수 있나요,What it can do
 ai-overview.2,"편집기 안에서 AI와 대화하며 그림을 만들고 고칩니다. ""검은 테두리를 넣어 줘""처럼 말로 부탁하면(①) AI가 열린 그림을 직접 고칩니다(②).","Chat with an AI inside the editor to create and edit images. Ask in plain words, like ""add a black outline"" (①), and the AI edits the open image directly (②)."
-ai-overview.3,"API 키는 필요 없습니다. 컴퓨터에 설치한 <strong>Claude Code</strong>(Claude 구독) 또는 <strong>Codex CLI</strong>(ChatGPT 구독)를 쓰고, 사용량은 그 구독에서 차감됩니다. 쓸 AI는 ③ 탭에서 고릅니다.","No API key is needed. Chickxel uses <strong>Claude Code</strong> (Claude subscription) or <strong>Codex CLI</strong> (ChatGPT subscription) installed on your computer, and usage counts against that subscription. Pick the AI with the ③ tabs."
+ai-overview.3,"Claude·Codex는 API 키가 필요 없습니다. 컴퓨터에 설치한 <strong>Claude Code</strong>(Claude 구독) 또는 <strong>Codex CLI</strong>(ChatGPT 구독)를 쓰고, 사용량은 그 구독에서 차감됩니다. <strong>Gemini CLI</strong>(베타)는 유료 Gemini API 키 같은 인증이 있어야 합니다. 쓸 AI는 ③ 목록에서 고릅니다.","Claude and Codex need no API key. Chickxel uses <strong>Claude Code</strong> (Claude subscription) or <strong>Codex CLI</strong> (ChatGPT subscription) installed on your computer, and usage counts against that subscription. <strong>Gemini CLI</strong> (beta) needs sign-in such as a paid Gemini API key. Pick the AI in the ③ list."
 ai-overview.4.alt,AI 채팅 창에 &quot;캐릭터에 1px 흰 외곽선을 넣어 줘&quot;를 부탁해 캔버스의 캐릭터에 외곽선이 들어간 모습,Asking the AI chat to &quot;Add a 1px white outline to the character&quot; and the outline appearing on the canvas
-ai-overview.5,① 말로 한 부탁 · ② AI가 직접 고친 열린 그림 · ③ Claude·Codex 탭,① Your request in plain words · ② The open image the AI edited · ③ Claude / Codex tabs
+ai-overview.5,① 말로 한 부탁 · ② AI가 직접 고친 열린 그림 · ③ AI 고르기 목록,① Your request in plain words · ② The open image the AI edited · ③ AI list
 ai-overview.h-tasks,부탁할 수 있는 일,What you can ask for
 ai-overview.th-task,할 일,Task
 ai-overview.th-example,예시 부탁,Example request
@@ -34,7 +34,7 @@ ai-overview.t-script,새 효과 만들기(스크립트),New effects (scripts)
 ai-overview.t-refs,내 참고 자료 따라 그리기,Draw from your references
 ai-overview.h-need,필요한 것,What you need
 ai-setup.1,처음 한 번: 설치와 로그인,One-time setup: install and log in
-ai-setup.lead,Chickxel에는 Claude Code와 Codex CLI가 들어 있지 않아 처음 한 번 설치하고 로그인해야 합니다. 채팅 창의 단추로 둘 다 할 수 있습니다.,"Chickxel doesn't include Claude Code or Codex CLI, so install one and sign in once. The chat window's buttons do both."
+ai-setup.lead,Chickxel에는 Claude Code·Codex CLI·Gemini CLI가 들어 있지 않아 처음 한 번 설치하고 로그인해야 합니다. 채팅 창의 단추로 할 수 있습니다.,"Chickxel doesn't include Claude Code, Codex CLI or Gemini CLI, so install one and sign in once. The chat window's buttons do it."
 ai-setup.h-install,CLI 설치하기,Installing a CLI
 ai-setup.6.alt,"Claude Code를 찾지 못했을 때의 채팅 창: 설치 단추, 설치 명령과 복사 단추, 직접 경로 지정, 다시 확인","The chat window when Claude Code is not found: install button, install commands with Copy buttons, manual path and Check again"
 ai-setup.7,① 터미널에서 설치하고 로그인(Install and log in via terminal) · ② 명령 복사(Copy) · ③ 직접 경로 지정 · ④ 다시 확인(Check again),① Install and log in via terminal · ② Copy the command · ③ Set path manually · ④ Check again
@@ -59,9 +59,14 @@ ai-setup.path-1,Chickxel이 CLI 실행 파일을 찾아 직접 실행하므로 P
 ai-setup.path-2,저장된 경로가 실패하면 알려진 다른 위치에서 작동하는 CLI로 저절로 바꿉니다.,"If the saved path fails, Chickxel switches to a working CLI in another known location."
 ai-setup.15,macOS ChatGPT 앱에 든 Codex CLI도 저절로 찾습니다.,The Codex CLI bundled with the macOS ChatGPT app is found automatically.
 ai-setup.16,"Windows에서 명령줄이 너무 길면(약 32,000자) 실행하지 않고 ""명령줄이 너무 깁니다"" 오류를 보입니다.","On Windows, a command line that is too long (about 32,000 characters) isn't started, and a ""command line is too long"" error is shown."
+ai-setup.h-gemini,Gemini (베타),Gemini (beta)
+ai-setup.gemini-1,"Gemini CLI는 <code>npm install -g @google/gemini-cli</code>로 설치합니다. 설치 단추도 이 명령을 씁니다.","Gemini CLI is installed with <code>npm install -g @google/gemini-cli</code>; the install button runs this command too."
+ai-setup.gemini-2,"2026년 6월 18일부터 Gemini CLI는 개인 Google 계정 로그인(무료·AI Pro·Ultra)을 막았습니다. 유료 Gemini API 키, Vertex AI, 기업용 Gemini Code Assist 인증이 있어야 씁니다.","Since June 18, 2026, Gemini CLI blocks personal Google account sign-in (free, AI Pro, Ultra). You need a paid Gemini API key, Vertex AI or business Gemini Code Assist."
+ai-setup.gemini-3,"로그인 화면에는 <strong>터미널에서 로그인</strong>만 있습니다. 터미널에 뜬 <code>gemini</code>에서 인증 방식을 고릅니다.","The sign-in screen has only <strong>Log in via terminal</strong>. Choose the sign-in method in the <code>gemini</code> that opens in the terminal."
+ai-setup.gemini-4,"로그인했는지는 Gemini CLI 설정의 인증 방식, 환경 변수, <code>~/.gemini/.env</code>의 키로 판단합니다. Chickxel은 키를 받지 않습니다.","Sign-in is detected from the sign-in method in Gemini CLI's settings, environment variables and the key in <code>~/.gemini/.env</code>. Chickxel never asks for the key."
 ai-setup-status.1,AI 상태 및 설정 창,The AI Status and Settings window
-ai-setup.10.alt,"처음 쓸 때 뜨는 AI 상태 창: Claude Code는 설치·로그인·실제 CLI 연결 확인됨, Codex CLI는 설치 안 됨","The AI Status window shown on first use: Claude Code installed, signed in and the live CLI connection passed, Codex CLI not installed"
-ai-setup.11,⑦ Claude Code 설치·로그인·MCP 연결 확인됨 · ⑧ Codex CLI 설치 안 됨 · ⑨ 확인하고 AI 열기(Continue to AI),"⑦ Claude Code installed, signed in and connected over MCP · ⑧ Codex CLI not installed · ⑨ Continue to AI"
+ai-setup.10.alt,"처음 쓸 때 뜨는 AI 상태 창: Claude Code는 설치·로그인·실제 CLI 연결 확인됨, Codex CLI는 설치 안 됨, Gemini CLI는 Gemini API 키로 준비됨(로그아웃 단추 없음)","The AI Status window shown on first use: Claude Code installed, signed in and the live CLI connection passed, Codex CLI not installed, Gemini CLI ready with a Gemini API key (no sign-out button)"
+ai-setup.11,"⑦ Claude Code 설치·로그인·MCP 연결 확인됨 · ⑧ Codex CLI 설치 안 됨 · ⑨ 확인하고 AI 열기(Continue to AI)","⑦ Claude Code installed, signed in and connected over MCP · ⑧ Codex CLI not installed · ⑨ Continue to AI"
 ai-setup-status.lead,<strong>{{UiStrings.AiStatus_Title}}</strong> 창은 CLI 설치·로그인·편집기 연결을 점검합니다. 모델에 요청을 보내지 않아 AI 사용량이 들지 않습니다.,"The <strong>{{UiStrings.AiStatus_Title}}</strong> window checks the CLI installation, sign-in and editor connection. It sends no model request, so it uses no AI usage."
 ai-setup.5,"Chickxel이 설치·로그인 상태를 확인해 ⑦ 준비됨, ⑧ 설치 안 됨처럼 보이고, ⑨ <strong>확인하고 AI 열기</strong>로 채팅을 엽니다.","Chickxel checks the install and login status (⑦ ready, ⑧ not installed); ⑨ <strong>Continue to AI</strong> opens the chat."
 ai-setup.status-open,이 창은 채팅 창을 열 때마다 먼저 뜹니다. 언제든 <strong>AI &gt; {{UiStrings.AiStatus_OpenMenu}}</strong>나 <strong>환경 설정 &gt; {{UiStrings.AiStatus_SettingsTab}}</strong>의 <strong>{{UiStrings.AiStatus_Open}}</strong>로 열 수 있습니다.,It appears first each time you open the chat window. Open it anytime with <strong>AI &gt; {{UiStrings.AiStatus_OpenMenu}}</strong> or <strong>{{UiStrings.AiStatus_Open}}</strong> in <strong>Preferences &gt; {{UiStrings.AiStatus_SettingsTab}}</strong>.
@@ -77,7 +82,7 @@ ai-setup.th-button,단추,Button
 ai-setup.th-does,하는 일,What it does
 ai-setup.btn-install,"실행할 명령을 보여 주고, 승인하면 터미널에서 설치·업데이트와 로그인을 합니다. 끝나면 저절로 다시 확인합니다.","Shows the commands to run and, once you approve, installs or updates and signs in in a terminal. It checks again automatically afterwards."
 ai-setup.btn-login,터미널에서 로그인 명령을 엽니다. 끝나면 저절로 다시 확인합니다.,"Opens the CLI's sign-in command in a terminal, then checks again automatically."
-ai-setup.btn-logout,물어본 뒤 로그아웃합니다. Chickxel은 비밀번호나 토큰을 저장하지 않습니다.,Signs out after asking. Chickxel doesn't store passwords or tokens.
+ai-setup.btn-logout,"물어본 뒤 로그아웃합니다. Chickxel은 비밀번호나 토큰을 저장하지 않습니다. Gemini 카드에는 없습니다(Gemini CLI에 로그아웃 명령이 없음).","Signs out after asking. Chickxel doesn't store passwords or tokens. The Gemini card has none (Gemini CLI has no sign-out command)."
 ai-setup.btn-path,쓸 CLI 실행 파일을 직접 고릅니다.,Lets you pick the CLI executable to use.
 ai-setup.btn-auto,직접 고른 경로를 지우고 알려진 위치에서 다시 찾습니다.,Clears the chosen path and searches the known locations again.
 ai-setup.btn-recheck,모든 줄을 다시 점검합니다.,Checks every row again.
@@ -93,16 +98,16 @@ ai-open.2,① 메뉴 아래 막대 오른쪽의 <strong>AI 채팅</strong> 단�
 ai-open.3,메뉴 ② <strong>AI</strong> &gt; ③ <strong>AI 채팅</strong>,Menu ② <strong>AI</strong> &gt; ③ <strong>AI chat</strong>
 ai-open.4,{{key:AI/AI 채팅}}(③ 항목 오른쪽에 적혀 있음),{{key:AI/AI 채팅}} (shown next to ③)
 ai-open.7,"채팅은 따로 뜨는 창이며 크기를 기억하고, 앱을 닫을 때 열려 있었다면 다음에 다시 열립니다. 창 자리는 <a href=""#ai-setup-status"">AI 상태 및 설정</a>의 <strong>{{UiStrings.AiStatus_CenterChat}}</strong>를 따릅니다.","The chat is a separate window that remembers its size and reopens next time if it was open when you quit. Its position follows <strong>{{UiStrings.AiStatus_CenterChat}}</strong> in <a href=""#ai-setup-status"">AI Status and Settings</a>."
-ai-open.h-tabs,Claude 탭과 Codex 탭,Claude and Codex tabs
-ai-tabs.5.alt,Codex 탭이 작업 중일 때 Claude 탭에서 보내자 입력란 위 대기 줄에 메시지가 들어간 모습,Sending from the Claude tab while the Codex tab is busy: the message goes into the queue above the input box
-ai-tabs.6,④ Claude·Codex 탭(작업 중인 Codex 뒤에 점) · ⑤ 대기 줄에 들어간 메시지,④ Claude / Codex tabs (a dot after the busy Codex) · ⑤ Message waiting in the queue
-ai-tabs.2,"④ 탭마다 대화·입력란·첨부·모델이 따로 있고, 탭을 바꿔도 대화는 이어집니다.","Each ④ tab has its own conversation, input box, attachments and model, and conversations carry on when you switch."
-ai-tabs.3,"답을 받는 중에 다른 탭으로 가도 작업은 계속되고, 일하는 탭 이름 뒤에 점이 붙습니다.",Work continues if you switch tabs during a reply; a dot shows after the busy tab's name.
-ai-tabs.4,"<strong>한 번에 한 탭만</strong> 일합니다. 그동안 다른 탭에서 보낸 글은 ⑤ 대기 줄에서 기다렸다가 차례대로 보내집니다(<a href=""#ai-chat"">대화하기</a>).","<strong>Only one tab works at a time.</strong> Messages sent from the other tab meanwhile wait in the ⑤ queue and go out in order (<a href=""#ai-chat"">Chatting</a>)."
+ai-open.h-tabs,AI 고르기: Claude · Codex · Gemini,"Choosing the AI: Claude, Codex, Gemini"
+ai-tabs.5.alt,Codex가 작업 중일 때 머리줄의 AI 목록을 펼친 모습과 Claude에서 보낸 메시지가 입력란 위 대기 줄에 들어간 모습,The AI list in the header opened while Codex is busy; a message sent from Claude waits in the queue above the input box
+ai-tabs.6,④ AI 고르기 목록(Claude · Codex · Gemini (베타) — 작업 중인 Codex 뒤에 점) · ⑤ 대기 줄에 들어간 메시지,④ AI list (Claude · Codex · Gemini (beta) — a dot after the busy Codex) · ⑤ Message waiting in the queue
+ai-tabs.2,"④ 머리줄 목록에서 쓸 AI를 고릅니다. AI마다 대화·입력란·첨부·모델이 따로 있고, 바꿔도 대화는 이어집니다.","Pick the AI in the ④ list in the header. Each AI has its own conversation, input box, attachments and model, and conversations carry on when you switch."
+ai-tabs.3,"답을 받는 중에 다른 AI로 바꿔도 작업은 계속되고, 목록에서 일하는 AI 이름 뒤에 점이 붙습니다.","Work continues if you switch AI during a reply; a dot shows after the busy AI's name in the list."
+ai-tabs.4,"<strong>한 번에 한 AI만</strong> 일합니다. 그동안 다른 AI에서 보낸 글은 ⑤ 대기 줄에서 기다렸다가 차례대로 보내집니다(<a href=""#ai-chat"">대화하기</a>).","<strong>Only one AI works at a time.</strong> Messages sent from another AI meanwhile wait in the ⑤ queue and go out in order (<a href=""#ai-chat"">Chatting</a>)."
 ai-how.1,작동 방식과 연결,How it works
 ai-how.2,"AI가 그림을 어떻게 고치고 내 데이터가 어디로 가는지 알고 싶을 때 보는 쪽입니다. AI 모델은 Chickxel 밖에 있고, 설치한 AI 프로그램(CLI)이 모델과 대화하며 Chickxel의 편집기 도구를 씁니다.","Read this when you want to know how the AI edits your image and where your data goes. The AI model isn't inside Chickxel: the AI program you installed (the CLI) talks to the model and uses Chickxel's editor tools."
 ai-how.step1,보내기를 누르면 Chickxel이 CLI를 실행해 글과 첨부 그림을 넘깁니다.,"When you press Send, Chickxel starts the CLI and passes it your text and images."
-ai-how.step2,CLI가 로그인한 구독으로 Anthropic 또는 OpenAI 모델에 요청합니다.,The CLI sends the request to the Anthropic or OpenAI model with your signed-in subscription.
+ai-how.step2,"CLI가 로그인한 구독이나 인증으로 Anthropic, OpenAI, Google 모델에 요청합니다.","The CLI sends the request to the Anthropic, OpenAI or Google model with your sign-in."
 ai-how.step3,모델이 도구를 부르면 편집기가 실행해 결과를 돌려줍니다. 채팅에는 도구마다 도구 줄이 생깁니다.,"When the model calls a tool, the editor runs it and returns the result. Each call appears as a tool line in the chat."
 ai-how.step4,답이 끝나면 그 차례에 바뀐 것이 실행취소 한 단계로 묶입니다.,"When the reply ends, everything changed in that turn is grouped into one undo step."
 ai-how.h-server,"편집기와 연결되는 방식","How the AI reaches the editor"
@@ -114,15 +119,16 @@ ai-how.th-cli,CLI,CLI
 ai-how.th-limits,"제한","Limits"
 ai-how.limit-claude,"기본 도구는 웹 검색·웹 읽기만 남기고 끕니다. 내 설정에 등록한 다른 도구 서버는 쓰지 않습니다.","Built-in tools are off except web search and web fetch. Other tool servers in your settings aren't used."
 ai-how.limit-codex,"셸·브라우저·이미지 생성을 끄고, 파일을 바꿀 수 없는 상태로 실행합니다. 작업 폴더의 <code>AGENTS.md</code> 같은 문서는 읽지 않습니다.","The shell, browser and image generation are off, and it runs without permission to change files. Project documents such as <code>AGENTS.md</code> aren't read."
+ai-how.limit-gemini,"Chickxel 도구만 허용하고, 기본 도구는 웹 검색이나 읽기 하나만 남깁니다. 작업 폴더의 <code>GEMINI.md</code> 같은 문서는 읽지 않습니다.","Only Chickxel's tools are allowed, and of the built-in tools only web search or reading. Project documents such as <code>GEMINI.md</code> aren't read."
 ai-how.limit-web,"웹 검색은 사용자가 찾아보라고 시킬 때만 씁니다(<a href=""#ai-references"">참고 자료</a>).","Web search is used only when you ask the AI to look something up (<a href=""#ai-references"">References</a>)."
-ai-how.limit-gen,"<a href=""#ai-generate"">그림 생성</a> 때만 이미지 생성을 켠 Codex CLI를 따로 실행합니다.","<a href=""#ai-generate"">Image generation</a> starts a separate Codex CLI with image generation on, just for that picture."
+ai-how.limit-gen,"<a href=""#ai-generate"">그림 생성</a> 때만 이미지 생성을 켠 Codex CLI를 따로 실행합니다. Gemini는 Gemini API를 직접 부릅니다.","<a href=""#ai-generate"">Image generation</a> starts a separate Codex CLI with image generation on, just for that picture. Gemini calls the Gemini API directly."
 ai-how.limit-maker,"<a href=""#screen-effect-maker"">효과 만들기</a>의 AI 칸은 문서·참고 자료 읽기와 그 편집기의 원문 바꾸기만 할 수 있습니다.","The AI pane in <a href=""#screen-effect-maker"">Effect Maker</a> can only read the document and references and replace that editor's source."
 ai-how.h-data,어디로 가고 어디에 남나요,What is sent and what is stored
 ai-how.data-1,보낸 글·그림과 AI가 도구로 본 그림·문서 정보는 CLI를 거쳐 그 회사의 모델로 갑니다. 웹 검색을 시키면 검색어와 읽은 페이지도 갑니다.,"Your messages and images, and whatever the AI looks at with tools, go through the CLI to that company's model. A web search also sends the search terms and the pages read."
 ai-how.data-2,"대화는 이 컴퓨터의 <code>&lt;설정 폴더&gt;/Chickxel/Chats/</code>에 저장됩니다(<a href=""#ai-history"">지난 대화 이어 하기</a>).","Chats are saved on this computer under <code>&lt;settings folder&gt;/Chickxel/Chats/</code> (<a href=""#ai-history"">Continuing past chats</a>)."
 ai-chat.1,대화하기,Chatting
 ai-chat.lead,"AI에게 그림을 그리거나 고쳐 달라고 부탁할 때 쓰는 창입니다. 입력란에 부탁을 쓰고 보내면 AI가 답하며 열린 그림을 고칩니다.","Use this window to ask the AI to draw or edit. Type a request in the input box and send it; the AI replies and edits the open image."
-ai-chat.20.alt,"대화 중인 채팅 창: 보내기, 이미지…, 캔버스 첨부, 모델, 새 대화, 물음표, 마지막 메시지의 연필·휴지통","The chat window in a conversation: Send, Image…, Attach canvas, model, New chat, question mark, and the pencil and trash under the last message"
+ai-chat.20.alt,"대화 중인 채팅 창: 보내기, 이미지…, 캔버스 첨부, 그림판, 모델, 새 대화, 물음표, 마지막 메시지의 연필·휴지통","The chat window in a conversation: Send, Image…, Attach canvas, Sketch pad, model, New chat, question mark, and the pencil and trash under the last message"
 ai-chat.21,"① 보내기(Send) · ② 이미지…(Image…) · ③ 캔버스 첨부(Attach canvas) · ④ 모델 · ⑤ 새 대화(New chat) · ⑥ 물음표 단추 · ⑦ <span class=""nolink"">연필</span>(수정)·휴지통(삭제)",① Send · ② Image… · ③ Attach canvas · ④ Model · ⑤ New chat · ⑥ Question mark button · ⑦ Pencil (edit) and trash (delete)
 ai-chat.22.alt,답을 받는 동안 보내기 자리에 나오는 정지 단추,The Stop button shown in place of Send while a reply is coming in
 ai-chat.23,⑧ 정지(Stop),⑧ Stop
@@ -134,6 +140,8 @@ ai-chat.6,참고 그림 붙이기,Attach a reference image
 ai-chat.7,"② <strong>이미지…</strong>, 그림 붙여 넣기(<kbd class=""os-keep"">Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>V</kbd>), 그림 파일을 입력란에 끌어 놓기","② <strong>Image…</strong>, paste a picture (<kbd class=""os-keep"">Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>V</kbd>), or drop image files on the input box"
 ai-chat.8,지금 프레임 보여 주기,Show the current frame
 ai-chat.9,③ <strong>캔버스 첨부</strong>,③ <strong>Attach canvas</strong>
+ai-chat.sketch,빈 그림에 그려 보여 주기,Show a quick sketch
+ai-chat.sketch-how,"<strong>캔버스 첨부</strong> 오른쪽 <strong>{{UiStrings.Chat_SketchPad}}</strong>(<a href=""#ai-image-markup"">그림판</a>)","<strong>{{UiStrings.Chat_SketchPad}}</strong> to the right of <strong>Attach canvas</strong> (<a href=""#ai-image-markup"">Sketch pad</a>)"
 ai-chat.10,모델 바꾸기,Change model
 ai-chat.11,"위쪽 ④ <strong>모델</strong> 목록. 다음 메시지부터 적용됩니다.","The ④ <strong>Model</strong> list at the top; applies from the next message."
 ai-chat.12,지난 대화 보기·새 대화 시작,See past chats / start a new one
@@ -148,6 +156,7 @@ ai-chat.h-model,모델 고르기,Choosing a model
 ai-chat.25.alt,모델 목록을 펼친 모습: 첫 칸은 기본과 실제로 쓰일 모델,The model list open: the first entry is Default with the model actually used
 ai-chat.26,⑨ 기본(Default) · 실제로 쓰일 모델,⑨ Default · the model actually used
 ai-chat.24,"⑨ <strong>기본</strong>은 그 CLI에 설정된 모델이며 실제 이름이 함께 보입니다. 마우스를 올리면 모델 설명이 보입니다.","⑨ <strong>Default</strong> is the model set in that CLI, shown with its real name. Hover a model for its description."
+ai-chat.model-gemini,"Gemini (베타)의 모델은 <strong>{{UiStrings.Gemini_Model_Default}}</strong>·Pro·Flash·Flash Lite입니다.","Gemini (beta) models are <strong>{{UiStrings.Gemini_Model_Default}}</strong>, Pro, Flash and Flash Lite."
 ai-chat.model-saved,"고른 모델은 AI마다 기억되고, <a href=""#screen-effect-maker"">효과 만들기</a>의 AI 칸도 같은 모델을 씁니다.","The chosen model is remembered per AI, and the <a href=""#screen-effect-maker"">Effect Maker</a> AI pane uses it too."
 ai-chat.h-chips,그림 붙이기와 그림 칩,Attaching images: image chips
 ai-chat.32.alt,입력란의 그림 칩(#1)에 마우스를 올려 작은 미리보기가 뜬 모습,Hovering the image chip (#1) in the input box shows a small preview
@@ -177,8 +186,8 @@ ai-chat.46,"⑳ <strong>{{UiStrings.Chat_Pending_SendNow}}</strong>: 지금 도�
 ai-image-markup.1,그림에 표시해 고치기,Marking up an image to fix
 ai-image-markup.lead,대화 속 그림이나 결과 카드의 <strong>{{UiStrings.Chat_ImageMarkup_Open}}</strong>을 누르면 이 창이 열립니다. 고칠 곳을 선과 번호 댓글로 짚어 AI에게 보냅니다.,"Click an image in the chat, or <strong>{{UiStrings.Chat_ImageMarkup_Open}}</strong> on a result card, to open this window. Mark the spots to fix with lines and numbered comments and send it to the AI."
 ai-image-markup.shot.alt,"차례 끝 캔버스 모습을 눌러 연 그림 표시 창: 위 도구 막대, 이미지 복사·저장 단추, 귀 둘레에 그은 선과 재킷의 댓글 1이 있는 그림, 아래 입력 칸과 보내기","The image markup window opened from the canvas snapshot at the end of a turn: the toolbar at the top, the copy and save image buttons, the picture with a line drawn around the ears and comment 1 on the jacket, and the input box and Send at the bottom"
-ai-image-markup.shot,① 그리기(Draw) · ② 댓글(Comment) · ③ 지우기(Erase) · ④ 되돌리기 · ⑤ 이미지 복사·이미지 저장 · ⑥ 표시한 그림 · ⑦ 입력 칸과 보내기(Send),① Draw · ② Comment · ③ Erase · ④ Undo · ⑤ Copy image · Save image · ⑥ The marked picture · ⑦ Input box and Send
-ai-image-markup.m1,① <strong>{{UiStrings.ImageMarkup_Draw}}</strong>(처음 고른 도구): 끌어서 고칠 곳에 빨간 선을 긋습니다.,① <strong>{{UiStrings.ImageMarkup_Draw}}</strong> (selected at first): drag to draw a red line where you want a change.
+ai-image-markup.shot,① 그리기(Draw)와 색 원 · ② 댓글(Comment) · ③ 지우기(Erase) · ④ 되돌리기 · ⑤ 이미지 복사·이미지 저장 · ⑥ 표시한 그림 · ⑦ 입력 칸과 보내기(Send),① Draw and its color circle · ② Comment · ③ Erase · ④ Undo · ⑤ Copy image · Save image · ⑥ The marked picture · ⑦ Input box and Send
+ai-image-markup.m1,"① <strong>{{UiStrings.ImageMarkup_Draw}}</strong>(처음 고른 도구): 끌어서 고칠 곳에 선을 긋습니다. 단추 안 색 원을 누르면 색 고르기 창이 떠 새로 긋는 선의 색을 바꿉니다(이미 그은 선은 그대로, 고른 색은 앱을 끌 때까지 기억).","① <strong>{{UiStrings.ImageMarkup_Draw}}</strong> (selected at first): drag to draw a line where you want a change. Click the color circle in the button to pick the color of new lines (lines already drawn keep theirs; the color is remembered until you quit)."
 ai-image-markup.m2,"② <strong>{{UiStrings.ImageMarkup_Comment}}</strong>: 누른 자리에 번호 원을 놓고 짧은 글을 씁니다(<kbd>Enter</kbd> 확정, <kbd>Esc</kbd> 취소). 번호를 누르면 글을 고칩니다.","② <strong>{{UiStrings.ImageMarkup_Comment}}</strong>: click to place a numbered circle and type a short note (<kbd>Enter</kbd> to confirm, <kbd>Esc</kbd> to cancel). Click a number to edit its note."
 ai-image-markup.m3,③ <strong>{{UiStrings.ImageMarkup_Erase}}</strong>: 누르거나 끌어 지나간 표시를 지웁니다.,③ <strong>{{UiStrings.ImageMarkup_Erase}}</strong>: click or drag to remove the marks you pass over.
 ai-image-markup.m4,④ 되돌리기: 마지막 표시 더하기·지우기를 되돌립니다(입력 칸 밖에서 <kbd>Ctrl</kbd>+<kbd>Z</kbd>).,④ Undo: undoes the last mark added or erased (<kbd>Ctrl</kbd>+<kbd>Z</kbd> outside the input box).
@@ -189,6 +198,12 @@ ai-image-markup.h-send,보내면 가는 것,What gets sent
 ai-image-markup.send-1,"원본 그림과, 표시가 있으면 표시를 얹은 그림이 함께 첨부됩니다. 글 아래에는 댓글 목록(번호 · 자리 % · 글)이 붙습니다.","The original picture is attached, plus a copy with your marks if you made any. The comment list (number · position in % · note) follows your text."
 ai-image-markup.send-2,"표시 없이 글만 쓰면 원본과 글만 가고, 둘 다 없으면 보내지 않습니다.","With text but no marks, only the original and your text are sent; with neither, nothing is sent."
 ai-image-markup.send-3,"메시지는 지금 보이는 탭의 대화로 가고 창이 닫힙니다. 차례가 돌고 있으면 <a href=""#ai-chat"">대기 줄</a>에 들어가고, 그 AI가 준비되지 않았으면 보내지 않고 알립니다.","The message goes to the tab shown in the chat window, and this window closes. If a turn is running it joins the <a href=""#ai-chat"">queue</a>; if that AI isn't set up yet, you're warned and nothing is sent."
+ai-image-markup.h-sketch,그림판,Sketch pad
+ai-image-markup.sketch.alt,"그림판 창: 도구 막대 아래 비율 목록, 흰 빈 그림에 그린 선과 댓글 1, 아래 입력 칸","The Sketch pad window: the ratio list under the toolbar, lines and comment 1 drawn on a white blank picture, and the input box"
+ai-image-markup.sketch.cap,⑧ 비율(Ratio) · ⑨ 그린 그림,⑧ Ratio · ⑨ The sketch
+ai-image-markup.sketch-1,"채팅 입력 줄의 <strong>{{UiStrings.Chat_SketchPad}}</strong>를 누르면 같은 창이 흰 빈 그림으로 열립니다. 원하는 모양을 그려 AI에게 보여 줄 때 씁니다.","<strong>{{UiStrings.Chat_SketchPad}}</strong> in the chat input row opens the same window with a white blank picture. Use it to show the AI a shape you want."
+ai-image-markup.sketch-2,"⑧ 비율은 1:1·4:3·3:4·3:2·2:3·16:9·9:16이고 긴 변은 1024px입니다. 바꾸면 이미 그린 선과 댓글이 새 비율에 맞춰 늘어나고, 고른 비율은 앱을 끌 때까지 기억합니다.","⑧ Ratios are 1:1, 4:3, 3:4, 3:2, 2:3, 16:9 and 9:16, with the long side 1024 px. Changing it stretches what you drew to the new ratio; the ratio is remembered until you quit."
+ai-image-markup.sketch-3,"⑨ 그린 그림 한 장과 댓글 목록만 갑니다. 그린 것이 없으면 보내지 않습니다. 이미지 복사·저장 단추는 없습니다.","Only ⑨ the sketch and the comment list are sent; with nothing drawn, nothing is sent. There are no copy or save image buttons."
 ai-questions.1,AI가 일하는 동안: 질문·알림·진행,"While the AI works: questions, notices, progress"
 ai-questions.6.alt,"그리기 전에 걷는 방향을 묻는 질문 카드: 질문, 오른쪽 보기·왼쪽 보기, 직접 입력, 취소","The question card asking which way the character should walk before drawing: the question, Facing right and Facing left, Other, Cancel"
 ai-questions.7,① 질문 · ② 선택지(오른쪽 보기 Facing right · 왼쪽 보기 Facing left) · ③ 직접 입력(Other) · ④ 취소(Cancel),① Question · ② Options (Facing right · Facing left) · ③ Other · ④ Cancel
@@ -265,9 +280,10 @@ ai-edits.h-pixels,"알아 두기: AI가 읽는 픽셀 글","Good to know: the pi
 ai-edits.pixels-1,"AI가 정확한 픽셀을 볼 때는 그림이 글자로 바뀌어 전달됩니다. 글자마다 색이 정해져 있고(<code>.</code>은 투명), 위에 x 좌표, 줄 앞에 y 좌표가 붙습니다. 예:","When the AI reads exact pixels, the image is sent as text. Each character stands for a color (<code>.</code> is transparent), with x coordinates on top and the y coordinate at the start of each row. For example:"
 ai-edits.pixels-2,"AI는 이 좌표로 자리를 찾으므로 넓은 그림에서도 덜 틀립니다.","The AI finds positions from these coordinates, so it misplaces fewer pixels in wide images."
 ai-generate.1,그림 생성 → 픽셀 변환,Generate image → pixelate
-ai-generate.2,"말로 부탁해 큰 그림을 만든 뒤 픽셀 아트로 바꾸고 싶을 때 씁니다. Codex 탭에서 부탁하면 Codex가 원본 그림을 만들고, 픽셀 아트 변환은 직접 합니다.","Use this when you want a full picture made from your words and then turned into pixel art. Ask the Codex tab; Codex makes a source picture, and you convert it to pixel art yourself."
+ai-generate.2,"말로 부탁해 큰 그림을 만든 뒤 픽셀 아트로 바꾸고 싶을 때 씁니다. Codex 탭이나 Gemini (베타) 탭에서 부탁하면 원본 그림을 만들고, 픽셀 아트 변환은 직접 합니다.","Use this when you want a full picture made from your words and then turned into pixel art. Ask in Codex or Gemini (beta); it makes a source picture, and you convert it to pixel art yourself."
 ai-generate.h-steps,그림 생성하기,Generating a picture
 ai-generate.step-1,"Codex 탭에서 그릴 것을 부탁합니다. 내 ChatGPT 로그인을 쓰고(API 키 없음), 한 장에 30~90초쯤 걸립니다.",Ask the Codex tab for what to draw. It uses your ChatGPT login (no API key) and takes about 30–90 seconds per image.
+ai-generate.gemini,"<strong>Gemini (베타)</strong>: Gemini CLI에는 그림 생성 도구가 없어, Gemini API 키(환경 변수 <code>GEMINI_API_KEY</code>·<code>GOOGLE_API_KEY</code> 또는 <code>~/.gemini/.env</code>)로 Gemini API의 Nano Banana(<code>gemini-nano-banana-2.1</code>)를 직접 부릅니다. 키가 없으면 직접 찍기로 그립니다.","<strong>Gemini (beta)</strong>: Gemini CLI has no image tool, so Chickxel calls Nano Banana (<code>gemini-nano-banana-2.1</code>) in the Gemini API directly with your Gemini API key (the <code>GEMINI_API_KEY</code> or <code>GOOGLE_API_KEY</code> environment variable, or <code>~/.gemini/.env</code>). Without a key, it draws pixels directly."
 ai-generate.step-2,끝나면 채팅에 원본 그림이 담긴 결과 카드가 붙습니다. 저절로 변환하거나 넣지는 않습니다.,"When it's done, a result card with the original appears in the chat. Nothing is converted or inserted automatically."
 ai-generate.step-3,"<strong>{{UiStrings.AiDraw_Convert}}</strong>을 눌러 <a href=""#pixelate"">AI 그림 픽셀로 정리</a> 창에서 변환하고 새 레이어나 새 문서로 넣습니다.","Press <strong>{{UiStrings.AiDraw_Convert}}</strong>, convert it in the <a href=""#pixelate"">Pixelate AI images</a> window and insert it as a new layer or document."
 ai-generate.h-card,결과 카드,Result card
@@ -293,7 +309,7 @@ ai-generate.28,"<strong>{{UiStrings.AiDraw_Anim_Sheet}}</strong>(기본) · <str
 ai-generate.25,⑪ <strong>애니메이션 기본 프레임 수</strong>,⑪ <strong>Default animation frames</strong>
 ai-generate.26,대기 4 · 걷기 6 · 달리기 6 · 공격 6 · 점프 6 · 피격 3 · 쓰러짐 5(2~12로 바꿈). 채팅에서 수를 말하면 그 수를 씁니다.,Idle 4 · Walk 6 · Run 6 · Attack 6 · Jump 6 · Hurt 3 · Death 5 (2–12). A count you give in the chat wins.
 ai-generate.7,"<strong>크기</strong>: 채팅에서 말한 크기는 대략의 힌트입니다. 결과 크기·배경 지우기·넣을 곳은 <a href=""#pixelate"">AI 그림 픽셀로 정리</a> 창에서 정합니다.","<strong>Size</strong>: a size you mention is only a rough hint. Result size, background removal and where to insert are set in the <a href=""#pixelate"">Pixelate AI images</a> window."
-ai-generate.8,<strong>배경</strong>: 배경을 말하지 않으면 투명한 빈 배경으로 그립니다.,"<strong>Background</strong>: unless you mention one, the image gets a plain transparent background."
+ai-generate.8,"<strong>배경</strong>: 배경을 말하지 않으면 투명한 빈 배경으로 그립니다. Gemini는 투명 배경을 만들지 못해 단색 배경으로 그립니다.","<strong>Background</strong>: unless you mention one, the image gets a plain transparent background. Gemini can't make transparency, so it uses a single flat color."
 ai-generate.h-anim,애니메이션과 참고 이미지,Animations and reference images
 ai-generate.35.alt,걷는 애니메이션을 부탁해 스프라이트 시트를 생성 중인 진행 줄,The progress line while a walk animation is generated as one sprite sheet
 ai-generate.36,⑰ 스프라이트 시트 생성 중 진행 줄 · ⑱ 정지(Stop),⑰ Progress line while generating the sprite sheet · ⑱ Stop
@@ -302,12 +318,12 @@ ai-generate.44,<strong>참고 이미지를 픽셀 아트로</strong>: 그림을 
 ai-generate.h-claude,Claude 탭에서,In the Claude tab
 ai-generate.39.alt,Claude 탭의 그리기 설정: 그림 생성 옆 빨간 경고 아이콘과 그 풍선,Drawing settings in the Claude tab: the red alert icon next to Generate image and its tooltip
 ai-generate.40,㉑ 빨간 경고 아이콘과 풍선,㉑ Red alert icon and its tooltip
-ai-generate.34,"Claude는 그림을 만들 수 없어 늘 직접 찍기로 그리고, 그리기 설정의 그림 생성 옆에 ㉑ 빨간 경고 아이콘이 보입니다. ""Codex에 맡겨""라고 분명히 부탁하면 그 그림만 Codex로 생성합니다.","Claude can't create images, so it always draws pixels directly, and a ㉑ red alert icon shows next to image generation in drawing settings. Explicitly ask it to ""let Codex do it"" to generate that picture with Codex."
+ai-generate.34,"Claude는 그림을 만들 수 없어 늘 직접 찍기로 그리고, 그리기 설정의 그림 생성 옆에 ㉑ 빨간 경고 아이콘이 보입니다. 그림 생성은 Codex 탭이나 Gemini (베타) 탭에서 씁니다. ""Codex에 맡겨""라고 분명히 부탁하면 그 그림만 Codex로 생성합니다.","Claude can't create images, so it always draws pixels directly, and a ㉑ red alert icon shows next to image generation in drawing settings. Use image generation in Codex or Gemini (beta). Explicitly ask it to ""let Codex do it"" to generate that picture with Codex."
 ai-generate-settings.1,그리기 설정,Drawing settings
 ai-generate.9.alt,Codex 탭에서 그리기 설정 칸을 연 모습(직접 찍기를 고름),The drawing settings panel opened in the Codex tab (Draw pixels directly chosen)
-ai-generate.10,① 그리기 설정 단추(열려 있으면 빨간 X) · ② Codex CLI 상태 · ③ 정보 아이콘 · ④ 자동 · ⑤ 그림 생성 → 픽셀 변환 · ⑥ 직접 찍기 · ⑦ 팔레트 색만 사용,① Drawing settings button (a red X while open) · ② Codex CLI status · ③ Info icon · ④ Auto · ⑤ Generate image → pixelate · ⑥ Draw pixels directly · ⑦ Use palette colors only
+ai-generate.10,① 그리기 설정 단추(열려 있으면 빨간 X) · ② 그림 생성 상태 · ③ 정보 아이콘 · ④ 자동 · ⑤ 그림 생성 → 픽셀 변환 · ⑥ 직접 찍기 · ⑦ 팔레트 색만 사용,① Drawing settings button (a red X while open) · ② Image generation status · ③ Info icon · ④ Auto · ⑤ Generate image → pixelate · ⑥ Draw pixels directly · ⑦ Use palette colors only
 ai-generate.3,"AI가 그림을 새로 생성할지, 픽셀을 한 점씩 직접 찍을지 정할 때 씁니다. 채팅 창 위쪽 ① <strong>{{UiStrings.AiDraw_Settings_Title}}</strong> 단추(슬라이더 아이콘)로 열고 닫습니다.","Use the drawing settings panel to choose whether the AI generates a new picture or places pixels one by one. Open and close it with the ① <strong>{{UiStrings.AiDraw_Settings_Title}}</strong> button (sliders icon) at the top of the chat."
-ai-generate-settings.status,② Codex CLI 상태(로그인됨 / 설치 안 됨 / 로그인 안 됨)가 맨 위에 보입니다.,② Codex CLI status (logged in / not installed / not logged in) shows at the top.
+ai-generate-settings.status,"② 맨 위에 그림 생성 상태가 보입니다. Codex·Claude 탭은 Codex CLI 상태(로그인됨 / 설치 안 됨 / 로그인 안 됨), Gemini (베타) 탭은 Gemini API 키를 찾았는지입니다.","② Image generation status shows at the top: Codex CLI status (logged in / not installed / not logged in) in the Codex and Claude tabs, and whether a Gemini API key was found in the Gemini (beta) tab."
 ai-generate.4,③ 이름이나 정보 아이콘에 마우스를 올리면 긴 설명이 보입니다.,③ Hover over an option or its info icon for a longer explanation.
 ai-generate.5,"④ <strong>{{UiStrings.AiDraw_Mode_Auto}}</strong>(기본): <a href=""#ai-file-only"">지금 그림만</a>이 켜져 있으면 직접 찍고, 아니면 그림 생성을 먼저 해 봅니다. 생성이 안 되면 직접 찍습니다(정지로 멈춘 때는 빼고).","④ <strong>{{UiStrings.AiDraw_Mode_Auto}}</strong> (default): places pixels when <a href=""#ai-file-only"">Current file only</a> is on, and otherwise tries image generation first. If generation fails, it places pixels instead (not after Stop)."
 ai-generate-settings.mode-gen,"⑤ <strong>그림 생성 → 픽셀 변환</strong>: 늘 그림을 생성합니다(<a href=""#ai-generate"">그림 생성 → 픽셀 변환</a>).","⑤ <strong>Generate image → pixelate</strong>: always generates an image (<a href=""#ai-generate"">Generate image → pixelate</a>)."
@@ -543,6 +559,9 @@ term.claude-code.def,Anthropic의 명령줄 AI 도구입니다. Claude 구독으
 term.codex-cli,Codex CLI,Codex CLI
 term.codex-cli.to,ai-setup,
 term.codex-cli.def,OpenAI의 명령줄 AI 도구입니다. ChatGPT 구독으로 로그인해 Codex 탭과 그림 생성에 씁니다.,"OpenAI's command-line AI tool. Signed in with a ChatGPT subscription, it powers the Codex tab and image generation."
+term.gemini-cli,Gemini CLI,Gemini CLI
+term.gemini-cli.to,ai-setup,
+term.gemini-cli.def,"Google의 명령줄 AI 도구입니다. 유료 Gemini API 키 같은 인증으로 AI 채팅의 Gemini (베타)에서 씁니다.","Google's command-line AI tool. With sign-in such as a paid Gemini API key, it powers Gemini (beta) in AI chat."
 term.mcp,MCP,MCP
 term.mcp.to,ai-how,
 term.mcp.def,AI CLI가 Chickxel 편집기 도구를 부르는 연결 방식(Model Context Protocol)입니다.,"Model Context Protocol, the connection the AI CLI uses to call Chickxel's editor tools."
