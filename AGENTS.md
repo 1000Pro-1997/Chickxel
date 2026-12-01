@@ -61,6 +61,14 @@
 
 - 홈페이지(`docs/` 아래 틀·문구·스타일·스크립트와 거기서 만든 HTML)를 고치면 `python tools/build-docs.py`로 다시 만든 뒤, 따로 묻지 않고 바로 커밋하고 푸시합니다.
 
+## Windows·macOS를 오가며 작업
+
+- 사용자는 Windows와 macOS 두 기기에서 번갈아 작업합니다. 작업을 시작할 때 `git pull --rebase --autostash origin main`으로 다른 기기에서 올린 커밋을 먼저 받습니다.
+- 푸시하기 전에도 같은 명령으로 받은 뒤 푸시합니다. 받기가 실패하면(충돌 등) 푸시하지 말고 멈춰서 알립니다.
+- 경로는 `Path.Combine`·`/`로 만들고 `\`를 코드에 박지 않습니다. 파일 이름은 대소문자만 다른 이름을 만들지 않습니다(CI의 Linux는 대소문자를 가림).
+- 줄 끝은 `.gitattributes`(`* text=auto`)가 맞추므로 손으로 바꾸지 않습니다. 셸 스크립트는 LF이고, 새 스크립트는 `git update-index --chmod=+x`로 실행 권한을 줍니다(Windows는 권한을 기록하지 않음).
+- GitHub Actions의 macOS 작업이 러너를 받지 못해 취소되면 `rerun unacquired jobs` 워크플로가 자동으로 다시 돌립니다(세 번째 시도까지). 코드 문제가 아니므로 고치지 않습니다.
+
 ## 측정 결과 정리
 
 - 성능·호환성 등을 재면 결과를 `측정/YYYY-MM-DD-주제.md` 파일 하나로 남기고 `측정/README.md` 목록에 한 줄 더합니다(한국어).
