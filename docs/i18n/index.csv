@@ -30,9 +30,6 @@ lang-select.6,"<span class=""fact"">무료</span><span class=""fact"">소스 공
 lang-select.8.alt,"Chickxel 편집 화면: 타일맵에 자동 타일 붓으로 지형을 칠하는 모습(왼쪽 타일셋, 가운데 캔버스, 오른쪽 미리보기와 층)","Chickxel editor: painting terrain on a tilemap with the auto tile brush (tilesets on the left, canvas in the middle, preview and floors on the right)"
 core.1,대표 기능,Key features
 core.2,"Chickxel을 쓰면서 가장 자주 만나는 기능을 움직이는 화면과 함께 소개합니다. 사용 가이드의 <a href=""guide.html#featured-common"">빠른 작업</a>에서도 볼 수 있습니다.","The features you'll use most, shown in action. Also in the guide under <a href=""guide.html#featured-common"">Quick tasks</a>."
-core.3,"<span class=""core-tag"">공통 기능</span>","<span class=""core-tag"">Common controls</span>"
-core.4,숫자 칸 바꾸는 법,Changing number fields
-core.5.alt,"피벗 X 칸 오른쪽 끝의 위/아래 단추를 눌러 한 칸씩 바꾸고, 단추 위에서 위아래로 끌어 바꾸고, 우클릭 목록에서 값을 고른 뒤, Y 칸을 눌러 숫자를 입력하는 모습","Clicking the up/down buttons at the right end of the pivot X field to step by one, dragging up and down on them, picking a value from the right-click list, then clicking the Y field and typing a number"
 core.6,AI로 그리기,Drawing with AI
 core.7.aria-label,Codex 채팅에 32×32 나무 통을 그려 달라고 하자 AI가 캔버스에 나무 통을 그리는 모습,"Asking Codex chat to draw a 32×32 wooden barrel, and the AI drawing it on the canvas"
 core.zoom.tag,"<span class=""core-tag"">픽셀로 정리</span>","<span class=""core-tag"">Pixelate</span>"
