@@ -39,11 +39,8 @@ core.pixel3d.tag,"<span class=""core-tag"">3D</span>","<span class=""core-tag"">
 core.pixel3d.title,2D → 3D → 픽셀,2D → 3D → pixels
 core.pixel3d.aria-label,"픽셀로 3D 만들기 창에서 정면 그림에 옆면·윗면 같은 면을 그려 3D 미리보기의 상자를 세우고, 돌려 보며 픽셀 아트로 다시 그리는 모습","In the Pixel to 3D window, drawing the side and top faces around the front drawing to build a box in the 3D preview, turning it and rendering it back to pixel art"
 core.14,"<span class=""core-tag"">애니메이션 효과</span>","<span class=""core-tag"">Animation effects</span>"
-core.15,효과 겹치기,Stacking effects
+core.15,효과,Effects
 core.16.aria-label,나무 통 그림에 효과 창에서 여러 효과를 차례로 추가하고 프레임 범위를 정해 애니메이션으로 재생하는 모습,"Adding several effects to a barrel sprite in the effects window, setting frame ranges, and playing the animation"
-core.17,"<span class=""core-tag"">애니메이션 효과</span>","<span class=""core-tag"">Animation effects</span>"
-core.18,효과 클리핑,Effect clipping
-core.19.aria-label,효과 창에서 아래 효과에 바로 위 효과에 클리핑을 켜자 그 효과가 위 효과의 픽셀에만 적용되는 모습,"Turning on Clip to effect above for the lower effect in the effects window, so it applies only to the pixels of the effect above"
 core.20,"<span class=""core-tag"">팔레트 사용</span>","<span class=""core-tag"">Using palettes</span>"
 core.21,Lospec 팔레트 가져오기,Importing Lospec palettes
 core.22.aria-label,팔레트 웹 창에서 Lospec 팔레트를 둘러보고 예시 그림을 확인한 뒤 새 팔레트로 가져오는 모습,"Browsing Lospec palettes in the Palette web window, checking the example art, and importing one as a new palette"
