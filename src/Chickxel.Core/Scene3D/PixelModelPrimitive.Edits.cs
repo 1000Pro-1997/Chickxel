@@ -29,25 +29,72 @@ public sealed partial record PixelModelPrimitive
             ?? (side != PixelModelSide.Front ? ProjectedPaintAt(PixelModelSide.Front, x, y, z) : null)
             ?? Color.WithAlpha(255);
 
-    /// <summary>해당 방향의 축으로 이 칸을 뚫었는지.</summary>
+    /// <summary>해당 방향의 축으로 이 칸을 뚫었는지(<see cref="ProjectionCut"/>).</summary>
     public bool ProjectionHoleAt(PixelModelSide side, int x, int y, int z)
     {
         if (HoleProjection(side) is not { } holes) return false;
         var (u, v, width, height) = ProjectionPoint(side, x - X, y - Y, z - Z);
-        return SampleProjection(holes, u, v, width, height).A > 0;
+        return u >= 0 && u < width && v >= 0 && v < height && ProjectionCut(holes, side, u, v, Covers(x, y, z));
     }
 
     /// <summary>도형 상자 안의 이 칸이 어느 축으로든 뚫렸는지.</summary>
     public bool IsCut(int x, int y, int z)
     {
         if (Holes is null && HorizontalHoles is null && VerticalHoles is null) return false;
+        bool covered = Covers(x, y, z);
         x -= X;
         y -= Y;
         z -= Z;
         if (!IsLocalCell(x, y, z)) return false;
-        return (Holes is { } front && ProjectionPixel(front, x, y, Width, Height).A > 0)
-            || (HorizontalHoles is { } horizontal && ProjectionPixel(horizontal, z, y, Thickness, Height).A > 0)
-            || (VerticalHoles is { } vertical && ProjectionPixel(vertical, x, z, Width, Thickness).A > 0);
+        return (Holes is { } front && ProjectionCut(front, PixelModelSide.Front, x, y, covered))
+            || (HorizontalHoles is { } horizontal && ProjectionCut(horizontal, PixelModelSide.Left, z, y, covered))
+            || (VerticalHoles is { } vertical && ProjectionCut(vertical, PixelModelSide.Top, x, z, covered));
+    }
+
+    /// <summary>
+    /// 구멍 그림 <paramref name="holes"/>의 투영 칸 (<paramref name="u"/>, <paramref name="v"/>)를 뚫었는지. 그 칸을 지나는 축에 도형 칸(가운데가 도형 안)이 하나도 없으면
+    /// 매끈한 곡면만 걸친 가장자리라 캔버스에서 지울 수 없으므로, 둘레 8칸 가운데 도형이 지나는 칸이 모두 뚫렸을 때 뚫린 것으로 본다(지운 자리 옆에 곡면 조각이 남지 않게).
+    /// <paramref name="covered"/> = 그 축의 칸 하나가 도형 안인 것을 이미 앎.
+    /// </summary>
+    private bool ProjectionCut(PixelImage holes, PixelModelSide side, int u, int v, bool covered)
+    {
+        var (width, height) = ProjectionSize(side);
+        if (ProjectionPixel(holes, u, v, width, height).A > 0) return true;
+        if (covered || AxisCovered(side, u, v)) return false;
+        bool any = false;
+        for (int dv = -1; dv <= 1; dv++)
+            for (int du = -1; du <= 1; du++)
+            {
+                int nu = u + du, nv = v + dv;
+                if (du == 0 && dv == 0 || nu < 0 || nv < 0 || nu >= width || nv >= height || !AxisCovered(side, nu, nv)) continue;
+                if (ProjectionPixel(holes, nu, nv, width, height).A == 0) return false;
+                any = true;
+            }
+        return any;
+    }
+
+    private (int Width, int Height) ProjectionSize(PixelModelSide side) => side switch
+    {
+        PixelModelSide.Left or PixelModelSide.Right => (Thickness, Height),
+        PixelModelSide.Top or PixelModelSide.Bottom => (Width, Thickness),
+        _ => (Width, Height),
+    };
+
+    /// <summary>투영 칸 (u, v)를 지나는 축(상자 좌표)에 가운데가 도형 안인 칸이 있는지.</summary>
+    private bool AxisCovered(PixelModelSide side, int u, int v)
+    {
+        switch (side)
+        {
+            case PixelModelSide.Left or PixelModelSide.Right:
+                for (int x = 0; x < Width; x++) if (Covers(X + x, Y + v, Z + u)) return true;
+                return false;
+            case PixelModelSide.Top or PixelModelSide.Bottom:
+                for (int y = 0; y < Height; y++) if (Covers(X + u, Y + y, Z + v)) return true;
+                return false;
+            default:
+                for (int z = 0; z < Thickness; z++) if (Covers(X + u, Y + v, Z + z)) return true;
+                return false;
+        }
     }
 
     /// <summary>모델 좌표의 칸을 한 방향에서 고친다. 투명이면 축을 따라 뚫고, 아니면 그 축의 구멍만 메우고 이 면을 칠한다.</summary>

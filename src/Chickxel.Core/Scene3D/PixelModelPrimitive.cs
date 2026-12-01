@@ -67,12 +67,11 @@ public sealed partial record PixelModelPrimitive
     /// </summary>
     public PixelImage? Holes { get; init; }
 
-    /// <summary>정면 칸 (<paramref name="x"/>, <paramref name="y"/>)을 지워 뚫었는지(상자 크기가 그림과 다르면 비율로 찾음).</summary>
+    /// <summary>정면 칸 (<paramref name="x"/>, <paramref name="y"/>)을 지워 뚫었는지(상자 크기가 그림과 다르면 비율로 찾음 — 지울 수 없는 가장자리 칸은 <see cref="ProjectionCut"/>).</summary>
     public bool HoleAt(int x, int y)
     {
         if (Holes is not { } h || h.Width <= 0 || h.Height <= 0 || x < X || y < Y || x >= X + Width || y >= Y + Height) return false;
-        int hx = (int)((long)(x - X) * h.Width / Width), hy = (int)((long)(y - Y) * h.Height / Height);
-        return h.Get(hx, hy).A > 0;
+        return ProjectionCut(h, PixelModelSide.Front, x - X, y - Y, covered: false);
     }
 
     /// <summary>정면 칸 (<paramref name="x"/>, <paramref name="y"/>)의 도형 색(칠한 색, 없으면 <see cref="Color"/> — 상자 크기가 칠한 그림과 다르면 비율로 찾음, 늘 불투명).</summary>

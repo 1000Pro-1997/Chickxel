@@ -185,4 +185,35 @@ public class PixelModelPrimitiveEditsTests
         Assert.Equal(Red, resized.ProjectedPaintAt(PixelModelSide.Left, 6, 9, 10));
         Assert.True(resized.IsCut(8, 7, 10));
     }
+
+    [Theory]
+    [InlineData(PixelModelSide.Front, false)]
+    [InlineData(PixelModelSide.Front, true)]
+    [InlineData(PixelModelSide.Left, true)]
+    [InlineData(PixelModelSide.Top, true)]
+    public void Erasing_every_visible_cell_of_a_half_leaves_no_curved_slivers_at_its_edge(PixelModelSide side, bool directional)
+    {
+        // 축이 보는 쪽인 원기둥: 그 쪽에서 보면 원 — 원 가장자리 칸은 가운데가 원 밖이라 지울 수 없어도 곡면이 걸친다
+        var direction = side switch { PixelModelSide.Left => PixelModelDirection.Left, PixelModelSide.Top => PixelModelDirection.Up, _ => PixelModelDirection.Front };
+        var shape = new PixelModelPrimitive { Kind = PixelModelPrimitiveKind.Cylinder, Width = 24, Height = 24, Thickness = 24, Direction = direction, Color = Color32.White };
+        if (directional) shape = shape.EditProjection(PixelModelSide.Back, [(0, 0, 23, Red)]);
+        // 그 쪽에서 보이는 칸 가운데 절반(앞·옆에서는 아래 y ≥ 12, 위에서는 뒤 z ≥ 12)을 모두 지움 — 지우면 축을 따라 뚫림
+        var edits = new List<(int X, int Y, int Z, Color32 Color)>();
+        for (int z = 0; z < 24; z++)
+            for (int y = 0; y < 24; y++)
+                for (int x = 0; x < 24; x++)
+                    if (shape.Covers(x, y, z) && (side == PixelModelSide.Top ? z : y) >= 12) edits.Add((x, y, z, Color32.Transparent));
+        shape = shape.EditProjection(side, edits);
+
+        var model = new PixelModel(new PixelImage(24, 24), 24);
+        model.Primitives.Add(shape);
+        var mesh = model.Build().Mesh();
+        // 메시 좌표: 가운데 원점, +Y 위, 정면 +Z — 지운 절반(y < 0, 위에서 지웠으면 z < 0)에 남은 겉면이 없어야 함
+        foreach (var prim in mesh.Primitives)
+            for (int i = 0; i < prim.Indices.Length; i += 3)
+            {
+                var c = (prim.Positions[prim.Indices[i]] + prim.Positions[prim.Indices[i + 1]] + prim.Positions[prim.Indices[i + 2]]) / 3;
+                Assert.False((side == PixelModelSide.Top ? -c.Z : -c.Y) > 0.05f, $"surface left at {c}");
+            }
+    }
 }

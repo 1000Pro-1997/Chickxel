@@ -2,6 +2,12 @@
 
 When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This English file is the original; write the same section in Korean in `CHANGELOG.ko.md` with the same heading (`## vX.Y.Z (date)`). Optional `CHANGELOG.<language>.md` files use the same headings. Inside a section, give each change a one-line summary subheading (`### Subheading`) followed directly by two to five short bullet points (`- Sentence`). The release notes and the app's update window read these version sections, preferring the selected UI language and falling back to English.
 
+## 미배포
+
+### Erasing a 3D shape leaves no curved slivers
+- In Pixel to 3D, erasing part of a round 3D shape (a cylinder seen along its axis, a sphere, and so on) now also removes the thin curved pieces along the edge of the erased area.
+- These edge cells could not be erased because their centers lie just outside the shape.
+
 ## v1.14.159 (2026-12-01)
 
 ### Learn to make 3D from pixels
