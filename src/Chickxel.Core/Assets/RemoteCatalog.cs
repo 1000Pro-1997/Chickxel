@@ -55,10 +55,10 @@ public sealed record RemoteCatalogEntry
     public SemVersion SemanticVersion => SemVersion.TryParse(Version, out var v) ? v : new SemVersion(0, 0, 0);
 
     /// <summary>화면 언어의 이름(번역 → <see cref="Name"/>).</summary>
-    public string DisplayName => AssetTranslations.Find(Translations, CultureInfo.CurrentUICulture, t => t.Name) ?? Name;
+    public string DisplayName => AssetTranslations.Find(Translations, CultureInfo.CurrentUICulture, t => t.Name, Name, Summary) ?? Name;
 
     /// <summary>화면 언어의 짧은 설명(번역 → <see cref="Summary"/>).</summary>
-    public string DisplaySummary => AssetTranslations.Find(Translations, CultureInfo.CurrentUICulture, t => t.Summary) ?? Summary;
+    public string DisplaySummary => AssetTranslations.Find(Translations, CultureInfo.CurrentUICulture, t => t.Summary, Name, Summary) ?? Summary;
 
     /// <summary>
     /// 이 앱에 설치할 수 없는 정확한 까닭(지금 UI 언어). 설치할 수 있으면 null.

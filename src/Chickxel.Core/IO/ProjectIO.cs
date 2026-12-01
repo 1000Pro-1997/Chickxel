@@ -1004,7 +1004,7 @@ public static partial class ProjectIO
             if (!flat.IsRegionEmpty(flat.Bounds)) project.SetCelRaw(part, frame, flat);
         }
         // 스프라이트들을 담는 빈 부모 레이어(캔버스 크기, 자리 (0,0) — 피벗은 캔버스 기준이던 예전 그룹 피벗과 같은 점)
-        var parent = new Layer(project.UniqueLayerName("부위"))
+        var parent = new Layer(project.UniqueLayerName(Localization.DomainStrings.Project_LegacyPartsLayerName))
         {
             Kind = LayerKind.Part,
             PartSize = new Size(canvasW, canvasH),
@@ -1462,7 +1462,7 @@ public static partial class ProjectIO
         var list = new List<string>();
         foreach (var n in names)
         {
-            var name = string.IsNullOrWhiteSpace(n) ? "스킨" : n.Trim();
+            var name = string.IsNullOrWhiteSpace(n) ? Localization.DomainStrings.Project_DefaultSkinName : n.Trim();
             var unique = name;
             for (int i = 2; list.Contains(unique); i++) unique = $"{name} {i}";
             list.Add(unique);

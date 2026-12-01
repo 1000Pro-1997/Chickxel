@@ -125,14 +125,20 @@ static class Program
         return exitCode;
     }
 
-    /// <summary>문구를 읽기 전에(창·정적 필드보다 먼저) 설정을 읽고 화면 언어를 정한다. 처음 켤 때(또는 고른 언어의 CSV를 지웠으면) 컴퓨터 언어로 고른다.</summary>
+    /// <summary>
+    /// 문구를 읽기 전에(창·정적 필드보다 먼저) 설정을 읽고 화면 언어를 정한다. 처음 켤 때(또는 고른 언어의 CSV를 지웠으면) 컴퓨터 언어로 고른다.
+    /// 설정을 읽는 동안 만드는 문구(예전 형식을 옮길 때의 이름)도 한국어 기본 리소스로 떨어지지 않게, 읽기 전에 컴퓨터 언어로 먼저 정해 둔다.
+    /// </summary>
     private static void ApplyLanguage()
     {
-        App.Settings = AppSettings.Load();
         var languages = Localization.UiLanguage.Available();
+        var detected = Localization.UiLanguage.Detect(Localization.UiLanguage.SystemCulture, languages);
+        Localization.UiLanguage.Apply(detected);
+        App.Settings = AppSettings.Load();
         if (App.Settings.Language is not { } language || !languages.Any(l => string.Equals(l.Code, language, StringComparison.OrdinalIgnoreCase)))
-            App.Settings.Language = Localization.UiLanguage.Detect(Localization.UiLanguage.SystemCulture, languages);
-        Localization.UiLanguage.Apply(App.Settings.Language);
+            App.Settings.Language = detected;
+        if (!string.Equals(App.Settings.Language, Localization.UiLanguage.Current, StringComparison.OrdinalIgnoreCase))
+            Localization.UiLanguage.Apply(App.Settings.Language);
     }
 
     /// <summary>같은 실행 파일로 새로 띄운다(빌드 출력을 <c>dotnet Chickxel.App.dll</c>로 돌렸으면 dll을 인수로).</summary>

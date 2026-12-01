@@ -182,7 +182,7 @@ public class ModelLoaderTests : IDisposable
         // 부모: Y축 90° 회전, 자식: x로 2 이동 → 월드에서 자식 원점은 (0,0,−2).
         var path = WriteFile("tree.glb", g.Glb(
             "\"meshes\":[{\"primitives\":[{\"attributes\":{\"POSITION\":0},\"indices\":1}]}]," +
-            $"\"nodes\":[{{\"children\":[1],\"rotation\":[0,{h},0,{h}]}},{{\"mesh\":0,\"translation\":[2,0,0]}}]"));
+            string.Create(System.Globalization.CultureInfo.InvariantCulture, $"\"nodes\":[{{\"children\":[1],\"rotation\":[0,{h},0,{h}]}},{{\"mesh\":0,\"translation\":[2,0,0]}}]")));
 
         var scene = ModelLoader.Load(path);
         Assert.Equal(0, scene.Nodes[1].Parent);

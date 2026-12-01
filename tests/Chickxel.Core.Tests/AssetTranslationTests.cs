@@ -107,6 +107,9 @@ public class AssetTranslationTests
             Assert.Equal(("霓虹", "霓虹效果"), (read.DisplayName, read.DisplaySummary));
             CultureInfo.CurrentUICulture = new CultureInfo("ko-KR");
             Assert.Equal(("네온", "네온 효과"), (read.DisplayName, read.DisplaySummary));
+            // 번역이 없는 언어(CSV로 더한 화면 언어): 기본 값이 한국어라 이름은 영어 번역, 영어 설명이 없으면 기본 설명
+            CultureInfo.CurrentUICulture = new CultureInfo("ru-RU");
+            Assert.Equal(("Neon", "네온 효과"), (read.DisplayName, read.DisplaySummary));
         }
         finally
         {

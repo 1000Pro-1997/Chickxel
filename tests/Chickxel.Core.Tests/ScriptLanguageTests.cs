@@ -65,6 +65,23 @@ public class ScriptLanguageTests
         Assert.Equal("Color", ScriptTranslations.NameFor(translations, "Base", C("en-US")));
     }
 
+    [Fact]
+    public void A_language_without_translation_falls_back_to_english_unless_the_base_is_english_or_unknown()
+    {
+        var translations = new Dictionary<string, ScriptTranslation>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["en"] = new("Shine", null, new Dictionary<string, string>()),
+        };
+        // 한국어로 선언한 효과(공식 효과처럼): CSV로 더한 러시아어 화면은 한국어 대신 영어
+        Assert.Equal("Shine", ScriptTranslations.NameFor(translations, "반짝임", C("ru-RU"), "ko"));
+        Assert.Equal("반짝임", ScriptTranslations.NameFor(translations, "반짝임", C("ko-KR"), "ko"));
+        // 설명은 영어 번역에도 없으면 선언 값
+        Assert.Equal("빛", ScriptTranslations.DescriptionFor(translations, "빛", C("ru"), "ko"));
+        // 선언 언어가 영어거나 모르면 선언 값
+        Assert.Equal("Base", ScriptTranslations.NameFor(translations, "Base", C("ru"), "en-GB"));
+        Assert.Equal("Base", ScriptTranslations.NameFor(translations, "Base", C("ru")));
+    }
+
     [Theory]
     [InlineData("language: 3,")]
     [InlineData("language: '',")]

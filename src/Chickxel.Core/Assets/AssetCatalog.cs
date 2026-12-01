@@ -38,10 +38,10 @@ public sealed record AssetStoreLink
     public SemVersion SemanticVersion => SemVersion.TryParse(Version, out var v) ? v : new SemVersion(0, 0, 0);
 
     /// <summary>화면 언어의 목록 이름(번역 → <see cref="Name"/>).</summary>
-    public string DisplayName => AssetTranslations.Find(Translations, CultureInfo.CurrentUICulture, t => t.Name) ?? Name;
+    public string DisplayName => AssetTranslations.Find(Translations, CultureInfo.CurrentUICulture, t => t.Name, Name, Description) ?? Name;
 
     /// <summary>화면 언어의 목록 설명(번역 → <see cref="Description"/>, 없으면 null).</summary>
-    public string? DisplayDescription => AssetTranslations.Find(Translations, CultureInfo.CurrentUICulture, t => t.Summary) ?? Description;
+    public string? DisplayDescription => AssetTranslations.Find(Translations, CultureInfo.CurrentUICulture, t => t.Summary, Name, Description) ?? Description;
 
     /// <summary>패키지 <paramref name="manifest"/>에서 받은 에셋 <paramref name="assetId"/>의 연결(내용 해시 <paramref name="contentHash"/>).</summary>
     public static AssetStoreLink FromManifest(AssetManifest manifest, string assetId, string contentHash) => new()

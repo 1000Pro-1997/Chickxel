@@ -53,13 +53,13 @@ internal static class ChatHistoryViews
         }
     }
 
-    /// <summary>목록의 날짜: 오늘이면 시각, 올해면 월·일, 아니면 짧은 날짜.</summary>
+    /// <summary>목록의 날짜: 오늘이면 시각, 올해면 월·일, 아니면 짧은 날짜. 숫자 형식은 지역 설정, 달 이름이 드는 월·일은 화면 언어로 쓴다.</summary>
     public static string When(DateTime utc)
     {
         var local = utc.ToLocalTime();
         var now = DateTime.Now;
         var culture = CultureInfo.CurrentCulture;
-        return local.Date == now.Date ? local.ToString("t", culture) : local.Year == now.Year ? local.ToString("M", culture) : local.ToString("d", culture);
+        return local.Date == now.Date ? local.ToString("t", culture) : local.Year == now.Year ? local.ToString("M", CultureInfo.CurrentUICulture) : local.ToString("d", culture);
     }
 
     /// <summary>

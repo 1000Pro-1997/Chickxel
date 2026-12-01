@@ -13,6 +13,20 @@ public class TranslationCsvTests
     }
 
     [Fact]
+    public void Rule_rows_are_written_under_the_name_row_and_ignored_on_read()
+    {
+        var writer = new StringWriter();
+        TranslationCsv.Write(writer, ["T.A"], [new TranslationColumn("ja", "日本語", new Dictionary<string, string> { ["T.A"] = "あ" })],
+            ["Keep {0}, as is."]);
+        var lines = writer.ToString().Split("\r\n");
+        Assert.Equal("#rule,\"Keep {0}, as is.\"", lines[2]);
+
+        var sheet = TranslationCsv.Read(new StringReader(writer.ToString()));
+        Assert.Equal(["T.A"], sheet.Keys);
+        Assert.Equal("あ", Assert.Single(sheet.Columns).Values["T.A"]);
+    }
+
+    [Fact]
     public void Values_with_separators_quotes_newlines_and_edge_spaces_survive_a_round_trip()
     {
         var values = new Dictionary<string, string>
@@ -54,6 +68,15 @@ public class TranslationCsvTests
         var sheet = TranslationCsv.Read(new StringReader("key,fr\nT.A,old\nT.A,new\n"));
         Assert.Equal(["T.A"], sheet.Keys);
         Assert.Equal("new", sheet.Columns[0].Values["T.A"]);
+    }
+
+    [Fact]
+    public void Hash_columns_are_notes_not_languages()
+    {
+        var sheet = TranslationCsv.Read(new StringReader("key,ja,#ja status,#source\nT.A,,To translate,Hello\n"));
+        Assert.Equal(["ja"], sheet.Columns.Select(c => c.Code));
+        Assert.Equal(["#ja status", "#source"], sheet.Notes.Select(c => c.Code));
+        Assert.Equal("Hello", sheet.Notes[1].Values["T.A"]);
     }
 
     [Theory]

@@ -193,7 +193,7 @@ public static class CrashGuard
         if (UnsavedProjects is not { } source) return;
         void Save()
         {
-            var stamp = DateTime.Now.ToString("yyyyMMdd-HHmmss");
+            var stamp = DateTime.Now.ToString("yyyyMMdd-HHmmss", System.Globalization.CultureInfo.InvariantCulture);
             int n = 0;
             foreach (var p in source())
             {

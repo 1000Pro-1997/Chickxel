@@ -60,7 +60,7 @@ internal static class MiniYaml
             int indent = 0;
             while (indent < trimmedEnd.Length && trimmedEnd[indent] == ' ') indent++;
             var body = trimmedEnd[indent..];
-            if (body.StartsWith('#') || body.StartsWith('%') || body.StartsWith("---")) continue;
+            if (body.StartsWith('#') || body.StartsWith('%') || body.StartsWith("---", StringComparison.Ordinal)) continue;
             lines.Add(new Line(indent, body));
         }
         if (lines.Count == 0) return new YamlMapping();
@@ -68,7 +68,7 @@ internal static class MiniYaml
         return ParseBlock(lines, ref pos, lines[0].Indent);
     }
 
-    private static bool IsSequenceItem(string text) => text == "-" || text.StartsWith("- ");
+    private static bool IsSequenceItem(string text) => text == "-" || text.StartsWith("- ", StringComparison.Ordinal);
 
     private static YamlNode ParseBlock(List<Line> lines, ref int pos, int indent)
         => IsSequenceItem(lines[pos].Text) ? ParseSequence(lines, ref pos, indent) : ParseMapping(lines, ref pos, indent);

@@ -21,11 +21,12 @@ internal sealed class NumberExpression : IValueConverter
     }
 
     public bool IsExpression(string? text)
-        => text is not null && new Parser(text, _box.NumberFormat ?? CultureInfo.CurrentCulture.NumberFormat).TryEvaluate(out _);
+        => text is not null && new Parser(AcceptPoint(text, Format), Format).TryEvaluate(out _);
     public bool IsArithmeticInput(string? text)
     {
         if (string.IsNullOrEmpty(text)) return false;
         if (EndsInOperator(text)) return true;
+        text = AcceptPoint(text, Format);
         if (_original is not null)
         {
             if (_original.Convert(text, typeof(decimal?), null, CultureInfo.CurrentCulture) is decimal) return false;
@@ -41,11 +42,12 @@ internal sealed class NumberExpression : IValueConverter
     {
         if (value is not string text || text.Length == 0) return _original?.Convert(value, targetType, parameter, culture);
         if (EndsInOperator(text)) throw new FormatException("Incomplete numeric expression.");
+        text = AcceptPoint(text, _box.NumberFormat ?? culture.NumberFormat);
 
         // Let the editor (or its custom converter) handle literals, including grouping, percent suffixes and exponents.
         if (_original is not null)
         {
-            var literal = _original.Convert(value, targetType, parameter, culture);
+            var literal = _original.Convert(text, targetType, parameter, culture);
             if (literal is decimal) return literal;
         }
         else if (decimal.TryParse(text, _box.ParsingNumberStyle, _box.NumberFormat, out var literal))
@@ -69,6 +71,15 @@ internal sealed class NumberExpression : IValueConverter
             return string.Format(_box.NumberFormat, _box.FormatString, value);
         return (value as decimal?)?.ToString(_box.FormatString, _box.NumberFormat);
     }
+
+    private NumberFormatInfo Format => _box.NumberFormat ?? CultureInfo.CurrentCulture.NumberFormat;
+
+    /// <summary>
+    /// Regions whose decimal separator is "," and whose group separator is not "." (ru, fr, ...) also accept "." as the decimal point,
+    /// as typed from an English keyboard habit or the numeric keypad. Regions grouping with "." (de, es, pt-BR) keep "." as grouping.
+    /// </summary>
+    internal static string AcceptPoint(string text, NumberFormatInfo format)
+        => format.NumberDecimalSeparator == "," && format.NumberGroupSeparator != "." && text.Contains('.') ? text.Replace('.', ',') : text;
 
     private static int DecimalPlaces(string format)
     {

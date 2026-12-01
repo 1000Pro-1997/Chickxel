@@ -162,6 +162,7 @@
   <data name="Project_DefaultLayerName" xml:space="preserve"><value>레이어 {number}</value><comment>number = 새 프로젝트에서 만든 레이어 번호. 기존 파일의 이름은 바꾸지 않음.</comment></data>
   <data name="Project_DefaultSkinName" xml:space="preserve"><value>스킨</value></data>
   <data name="Project_BaseSkinName" xml:space="preserve"><value>기본</value><comment>레이어의 첫 스킨 이름(새 레이어·스킨이 없던 예전 파일). 저장된 이름은 바꾸지 않음.</comment></data>
+  <data name="Project_LegacyPartsLayerName" xml:space="preserve"><value>부위</value><comment>예전(버전 1) 아틀라스 파일을 읽을 때 스프라이트들을 담는 빈 부모 레이어 이름.</comment></data>
   <data name="Project_DefaultPresetName" xml:space="preserve"><value>프리셋</value></data>
   <data name="ExportPreset_ImportedSuffix" xml:space="preserve"><value> (가져옴)</value><comment>기본 제공 프리셋과 이름이 겹치는 가져온 프리셋의 새 저장 이름.</comment></data>
   <data name="Project_CopiedName" xml:space="preserve"><value>{name} 복사</value><comment>name = 복제할 스킨의 이름.</comment></data>

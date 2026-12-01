@@ -62,7 +62,7 @@ public static class UiLanguage
             foreach (var path in Directory.EnumerateFiles(Folder, "*.csv"))
             {
                 var code = Path.GetFileNameWithoutExtension(path);
-                if (!TranslationCsv.IsValidCode(code) || ReadColumn(code) is not { } column) continue;
+                if (!TranslationCsv.IsValidCode(code) || ReadFile(code) is not { Column: { } column }) continue;
                 custom[code] = column.Name;
             }
         }
@@ -108,12 +108,16 @@ public static class UiLanguage
         CultureInfo.CurrentUICulture = culture;
     }
 
-    /// <summary>언어 폴더의 CSV 번역(표, 키) → 문구. 없거나 읽지 못하면 null.</summary>
+    /// <summary>
+    /// 언어 폴더의 CSV 번역(표, 키) → 문구. 없거나 읽지 못하면 null. 내장에 없는 언어는 번역할 때와 영어 원문이 달라진 문구를 빼서(<see cref="FreshValues"/>)
+    /// 그 문구는 영어로 보인다.
+    /// </summary>
     private static Dictionary<(string Table, string Key), string>? LoadOverlay(string code)
     {
-        if (ReadColumn(code) is not { } column) return null;
+        if (ReadFile(code) is not { Column: { } column } file) return null;
+        var values = IsBuiltIn(code) ? column.Values : FreshValues(column.Values, file.Source, EnglishValues());
         var overlay = new Dictionary<(string Table, string Key), string>();
-        foreach (var (key, value) in column.Values)
+        foreach (var (key, value) in values)
         {
             if (Split(key) is { } id) overlay[id] = value;
         }
@@ -126,8 +130,11 @@ public static class UiLanguage
         return dot > 0 && dot < key.Length - 1 ? (key[..dot], key[(dot + 1)..]) : null;
     }
 
-    /// <summary>언어 폴더의 <c>&lt;코드&gt;.csv</c>에서 그 코드의 열(없으면 첫 언어 열). 없거나 읽지 못하면 null.</summary>
-    private static TranslationColumn? ReadColumn(string code)
+    /// <summary>
+    /// 언어 폴더의 <c>&lt;코드&gt;.csv</c>: 그 코드의 열(없으면 첫 언어 열)과 번역할 때의 영어 원문(<see cref="TranslationCsv.SourceColumn"/> — 예전 파일에는 없어 null).
+    /// 없거나 읽지 못하면 null.
+    /// </summary>
+    private static (TranslationColumn? Column, IReadOnlyDictionary<string, string>? Source)? ReadFile(string code)
     {
         var path = CsvPath(code);
         if (!File.Exists(path)) return null;
@@ -135,12 +142,39 @@ public static class UiLanguage
         {
             using var reader = new StreamReader(path, Encoding.UTF8);
             var sheet = TranslationCsv.Read(reader);
-            return sheet.Columns.FirstOrDefault(c => Same(c.Code, code)) ?? sheet.Columns.FirstOrDefault();
+            var column = sheet.Columns.FirstOrDefault(c => Same(c.Code, code)) ?? sheet.Columns.FirstOrDefault();
+            var source = sheet.Notes.FirstOrDefault(n => Same(n.Code, TranslationCsv.SourceColumn))?.Values;
+            return (column, source);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
         {
             return null;
         }
+    }
+
+    /// <summary>
+    /// 지금도 맞는 번역만: 원문을 적어 둔 칸은 그 원문이 지금 영어 문구와 같을 때만 남긴다(앱에서 문구를 고치면 그 번역은 영어로 돌아감).
+    /// 원문이 없는 칸(예전 파일)은 그대로 둔다.
+    /// </summary>
+    private static Dictionary<string, string> FreshValues(IReadOnlyDictionary<string, string> values, IReadOnlyDictionary<string, string>? source,
+        IReadOnlyDictionary<string, string> english)
+        => values.Where(v => source is null || !source.TryGetValue(v.Key, out var was) || english.TryGetValue(v.Key, out var now) && was == now)
+            .ToDictionary(v => v.Key, v => v.Value, StringComparer.Ordinal);
+
+    /// <summary>모든 문구 키의 지금 영어 문구(영어 리소스, 없으면 기본 리소스 — 번역이 비었을 때 화면에 보이는 것과 같음).</summary>
+    private static Dictionary<string, string> EnglishValues()
+    {
+        var english = CultureInfo.GetCultureInfo(English);
+        var values = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var (table, resources) in Tables)
+        {
+            var set = resources.GetResourceSet(CultureInfo.InvariantCulture, true, true)!;
+            foreach (System.Collections.DictionaryEntry e in set)
+            {
+                if (resources.GetString((string)e.Key, english) is { } s) values[table + "." + (string)e.Key] = s;
+            }
+        }
+        return values;
     }
 
     /// <summary>모든 문구 키(표 순서, 표 안에서는 키 순).</summary>
@@ -175,23 +209,66 @@ public static class UiLanguage
     }
 
     /// <summary>
+    /// 내보낸 번역 CSV 맨 위 <c>#rule</c> 줄에 적는 번역 규칙(번역자와 번역 AI가 읽음 — 어느 언어로 옮기든 읽도록 영어).
+    /// 앱 문구의 형식(자리 표시자, 메뉴 액세스 키, 단축키 괄호, 코드 이름)과 복수형이 없다는 제약을 알린다.
+    /// </summary>
+    private static readonly string[] TranslationRules =
+    [
+        "TRANSLATION RULES for Chickxel (a pixel-art editor). Rows starting with # are notes and are ignored on import. Translate from the en column into your language's column; never change the key column. An empty cell shows the English text.",
+        "Add a new language as a new column: the first-row header is the language code (e.g. ru, ja, pt-BR), the #name row is the language's own name (e.g. Русский).",
+        "Placeholders: keep every {0}, {1}, {name}, {count}... exactly as written (same braces, same name). You may move them within the sentence, but never translate, drop or add them. Doubled braces {{ and }} are literal braces; keep them doubled.",
+        "Plurals: each text has ONE form used for every number. In languages whose words change with the number (Russian, Ukrainian, Polish, Czech, Arabic...), do not pick a form that is only right for some numbers. Rephrase as label + colon + number (\"Кадров: {0}\" instead of \"{0} кадров\"), or use a wording that is correct for any number.",
+        "Menu access keys: an underscore before a letter (_File, F_rame) marks the Alt key. Keep exactly one underscore before a letter of your translation; if your script has no Latin letters, append it as (_F) like the Korean text does.",
+        "Keyboard shortcuts in parentheses, such as (Ctrl+S) or (Shift+G, Ctrl+Z), stay exactly as they are (the app reads them); separate several shortcuts with a comma. Do not translate key names (Ctrl, Shift, Alt, Enter, Esc, Space, F1).",
+        "Keep unchanged: text in `backticks`, code and API names (effect, ctx, render, img.data...), JSON keys, file names and extensions, URLs, and product names (Chickxel, Unity, Aseprite, Claude, Codex, Gemini, Discord, Lospec).",
+        "Keep line breaks inside a cell, the trailing … on commands that open a window, and symbols such as ×, %, px, °.",
+        "Space is tight: keep menu items, buttons, tabs and labels about as short as the English. Tooltips and notes may be longer.",
+        "Use the neutral, concise tone of software UIs in your language, and translate the same concept with the same word everywhere (layer, frame, cel, palette, effect, tile, tilemap, skin, pivot, preset).",
+    ];
+
+    /// <summary>
     /// 번역 CSV로 내보낸다: 모든 문구 키 × (내장 언어(CSV를 덮은 결과) + CSV로 더한 언어).
-    /// 새 언어는 이 파일에 언어 코드 열을 더해 번역한 뒤 <see cref="ImportCsv"/>로 넣는다.
+    /// CSV로 더한 언어는 지금도 맞는 번역만 채우고, 그 옆 참고 열(<c>#코드 …</c>)에 번역할 문구(새 문구·영어 원문이 바뀐 문구)와 바뀐 문구의 예전 번역을 적는다 —
+    /// 빈 칸을 채워 다시 넣으면 된다. 새 언어는 이 파일에 언어 코드 열을 더해 번역한 뒤 <see cref="ImportCsv"/>로 넣는다.
     /// </summary>
     public static void ExportCsv(string path)
     {
+        var keys = AllKeys();
+        var english = EnglishValues();
         var columns = new List<TranslationColumn>();
         foreach (var lang in Available())
         {
             var values = lang.BuiltIn ? BuiltInValues(lang.Code) : new Dictionary<string, string>(StringComparer.Ordinal);
-            if (lang.Csv && ReadColumn(lang.Code) is { } column)
+            var file = lang.Csv ? ReadFile(lang.Code) : null;
+            if (file is { Column: { } column })
             {
-                foreach (var (key, value) in column.Values) values[key] = value;
+                if (lang.BuiltIn)
+                    foreach (var (key, value) in column.Values) values[key] = value;
+                else
+                {
+                    values = FreshValues(column.Values, file.Value.Source, english);
+                    columns.Add(new TranslationColumn(lang.Code, lang.Name, values));
+                    var status = new Dictionary<string, string>(StringComparer.Ordinal);
+                    var old = new Dictionary<string, string>(StringComparer.Ordinal);
+                    foreach (var key in keys)
+                    {
+                        if (values.ContainsKey(key)) continue;
+                        if (column.Values.TryGetValue(key, out var stale))
+                        {
+                            status[key] = UiStrings.Language_CsvStatusChanged;
+                            old[key] = stale;
+                        }
+                        else status[key] = UiStrings.Language_CsvStatusNew;
+                    }
+                    columns.Add(new TranslationColumn("#" + lang.Code + " " + UiStrings.Language_CsvStatusHeader, "", status));
+                    columns.Add(new TranslationColumn("#" + lang.Code + " " + UiStrings.Language_CsvOldHeader, "", old));
+                    continue;
+                }
             }
             columns.Add(new TranslationColumn(lang.Code, lang.Name, values));
         }
         using var writer = new StreamWriter(path, false, new UTF8Encoding(true));
-        TranslationCsv.Write(writer, AllKeys(), columns);
+        TranslationCsv.Write(writer, keys, columns, TranslationRules);
     }
 
     /// <summary>CSV로 넣은 언어 하나: 코드·이름·담은 문구 수(내장 언어는 내장 문구와 다른 것만).</summary>
@@ -215,6 +292,7 @@ public static class UiLanguage
         var imported = new List<ImportedLanguage>();
         var invalid = new List<string>();
         Directory.CreateDirectory(Folder);
+        Dictionary<string, string>? english = null;
         foreach (var column in sheet.Columns)
         {
             if (!TranslationCsv.IsValidCode(column.Code))
@@ -235,8 +313,16 @@ public static class UiLanguage
                 File.Delete(old);
             if (values.Count > 0 || builtIn.Code is null)
             {
+                // 새 언어는 번역마다 그때의 영어 원문을 함께 적어 둔다 — 앱에서 그 영어 문구가 바뀌면 그 번역은 영어로 보이고, 다음에 받은 CSV에서 다시 번역할 칸이 된다.
+                var columns = new List<TranslationColumn> { new(code, name, values) };
+                if (builtIn.Code is null)
+                {
+                    english ??= EnglishValues();
+                    var source = values.Keys.Where(english.ContainsKey).ToDictionary(k => k, k => english[k], StringComparer.Ordinal);
+                    columns.Add(new TranslationColumn(TranslationCsv.SourceColumn, "", source));
+                }
                 using var writer = new StreamWriter(target, false, new UTF8Encoding(true));
-                TranslationCsv.Write(writer, known.Where(values.ContainsKey).ToList(), [new TranslationColumn(code, name, values)]);
+                TranslationCsv.Write(writer, known.Where(values.ContainsKey).ToList(), columns);
             }
             imported.Add(new ImportedLanguage(code, name, values.Count));
         }

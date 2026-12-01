@@ -45,8 +45,9 @@ public static partial class ScriptTranslations
     public static bool IsLanguageCode(string code) => code.Length <= 35 && LanguageCode().IsMatch(code);
 
     /// <summary>
-    /// <paramref name="culture"/>에 맞는 번역 값(<paramref name="pick"/>이 null이 아닌 첫 번역). 없거나, 그보다 먼저 <paramref name="baseLanguage"/>
-    /// (선언 값의 언어)에 닿으면 null(선언 값을 씀).
+    /// <paramref name="culture"/>에 맞는 번역 값(<paramref name="pick"/>이 null이 아닌 첫 번역). 그보다 먼저 <paramref name="baseLanguage"/>
+    /// (선언 값의 언어)에 닿으면 null(선언 값을 씀). 화면 언어 차례에 번역이 없고 선언 언어를 알며 영어가 아니면 영어 번역(화면 문구처럼 영어로 대신 —
+    /// CSV로 더한 언어에서 한국어로 선언한 공식 효과가 한국어로 보이지 않게). 그것도 없으면 null.
     /// </summary>
     public static string? Find(IReadOnlyDictionary<string, ScriptTranslation> translations, CultureInfo culture, Func<ScriptTranslation, string?> pick,
         string? baseLanguage = null)
@@ -57,7 +58,29 @@ public static partial class ScriptTranslations
             if (baseLanguage is not null && string.Equals(c.Name, baseLanguage, StringComparison.OrdinalIgnoreCase)) return null;
             if (translations.TryGetValue(c.Name, out var translation) && pick(translation) is { } value) return value;
         }
-        return null;
+        return EnglishFallback(translations, pick, baseLanguage);
+    }
+
+    /// <summary>
+    /// 화면 언어에 맞는 값이 없을 때 대신 쓸 영어 번역: 선언 언어 <paramref name="baseLanguage"/>를 알고 영어(<c>en</c>, <c>en-GB</c> 등)가 아닐 때만.
+    /// 선언 언어를 모르면 null(선언 값이 영어일 수도 있음).
+    /// </summary>
+    public static string? EnglishFallback<T>(IReadOnlyDictionary<string, T> translations, Func<T, string?> pick, string? baseLanguage)
+    {
+        if (baseLanguage is null || LanguageOf(CultureOf(baseLanguage)) is "en") return null;
+        return translations.TryGetValue("en", out var english) ? pick(english) : null;
+    }
+
+    private static CultureInfo CultureOf(string code)
+    {
+        try
+        {
+            return CultureInfo.GetCultureInfo(code);
+        }
+        catch (CultureNotFoundException)
+        {
+            return CultureInfo.InvariantCulture;
+        }
     }
 
     /// <summary>화면 언어 <paramref name="culture"/>가 선언 값의 언어 <paramref name="baseLanguage"/>(또는 그 아래 언어)인지: 찾는 차례에 그 언어가 있는지.</summary>

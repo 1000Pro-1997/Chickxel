@@ -138,14 +138,13 @@ public sealed class LoopbackReceiver : IDisposable
         }
     }
 
-    /// <summary>브라우저에 보이는 작은 쪽(한국어와 영어 두 줄). 화면 글자 외에 아무것도 불러오지 않는다.</summary>
+    /// <summary>브라우저에 보이는 작은 쪽(화면 언어 한 줄). 화면 글자 외에 아무것도 불러오지 않는다.</summary>
     private static string Page(bool ok)
     {
-        string ko = ok ? "Chickxel에 로그인했습니다. 창을 닫아도 됩니다." : "로그인하지 못했습니다. Chickxel로 돌아가 다시 시도하세요.";
-        string en = ok ? "You are signed in to Chickxel. You can close this window." : "Sign-in failed. Return to Chickxel and try again.";
+        string text = WebUtility.HtmlEncode(ok ? Localization.CoreStrings.Login_BrowserDone : Localization.CoreStrings.Login_BrowserFailed);
         return "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width\"><title>Chickxel</title></head>"
                + "<body style=\"font-family:system-ui,sans-serif;background:#1e1f22;color:#e6e6e6;display:flex;align-items:center;justify-content:center;min-height:90vh;margin:0\">"
-               + $"<main style=\"text-align:center\"><h1 style=\"font-size:20px\">Chickxel</h1><p>{ko}</p><p>{en}</p></main></body></html>";
+               + $"<main style=\"text-align:center\"><h1 style=\"font-size:20px\">Chickxel</h1><p>{text}</p></main></body></html>";
     }
 
     public void Dispose()

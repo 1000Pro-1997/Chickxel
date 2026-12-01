@@ -231,7 +231,8 @@ public sealed class FileInfoDialog : DialogBase
     private static string SizeText(long bytes)
         => UiStrings.FormatFileInfo_SizeValue(size: AppTrash.FormatSize(bytes), bytes: bytes.ToString("N0", CultureInfo.CurrentCulture));
 
-    private static string DateText(DateTime local) => local.ToString("F", CultureInfo.CurrentCulture);
+    /// <summary>긴 날짜·시각. 요일·달 이름이 든 형식이라 화면 언어로 쓴다(지역 형식이면 영어 화면에 러시아어 달 이름 등이 섞임).</summary>
+    private static string DateText(DateTime local) => local.ToString("F", CultureInfo.CurrentUICulture);
 
     private static string PixelSize(int width, int height) => $"{width}×{height}px";
 

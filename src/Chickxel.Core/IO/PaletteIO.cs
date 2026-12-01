@@ -38,7 +38,7 @@ public static class PaletteIO
         foreach (var raw in text.Split('\n'))
         {
             var line = raw.Trim();
-            if (line.Length == 0 || line.StartsWith(';') || line.StartsWith("//")) continue;
+            if (line.Length == 0 || line.StartsWith(';') || line.StartsWith("//", StringComparison.Ordinal)) continue;
             var token = line.Split((char[]?)null, 2, StringSplitOptions.RemoveEmptyEntries)[0];
             var hex = token.TrimStart('#');
             if (hex.Length is 6 or 8 && Color32.TryParseHex(hex, out var c)) list.Add(c);

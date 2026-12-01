@@ -2524,5 +2524,128 @@ When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This 
 - Editing and importing the `ko` or `en` columns overrides the built-in text.
 - Deleting the CSV from the folder opened by **Open language folder** restores the original text.
 
-## Older versions
-Versions before v1.14.23 are described in Korean only, in [CHANGELOG.ko.md](CHANGELOG.ko.md).
+## v1.14.22 (2026-10-24)
+- Enter no longer confirms the layer effects window. Confirming a number or color entry does not close the window; press the OK button to apply.
+- New layer effect **Fade in/out**: raises or lowers the opacity of the whole drawing over the effect range.
+- The **Scatter** of the Burst effect can be set separately horizontally (X) and vertically (Y). The single value of older projects is used for both.
+- The effects window groups **Extend frames** and **Expand canvas to fit effects** in one **Common settings** area and shows the effect and range that Extend frames is based on.
+
+## v1.14.21 (2026-10-24)
+- Canvas size mode adds **Anchor at canvas center**: changing the size with the numbers or handles keeps the center and moves both edges together.
+- The **Radial rotation** of Gradient change adds an overall rotation angle. Negative angles turn the other way, and older projects keep their one-turn default.
+- Gradients in effect colors add static and moving **Linear, Radial, Square and Circular** styles. You can set the direction, count and angle and make them move over the frames of the effect range.
+
+## v1.14.20 (2026-10-23)
+- The before/after previews in the effects window are shown at the canvas size that applies after OK, with the same zoom and position for every frame. The default auto-expand style is **Expand around center**.
+- Gradient change gets the existing **Color shift** and a new **Radial rotation** style. The radial style turns the colors around the center of the drawing once over the effect range.
+
+## v1.14.19 (2026-10-23)
+- The effect type tabs become a single row of **Basic / Custom**, and **Save all effects** saves the current effect list and its clipping in one go.
+- Clipped reflections and afterimages of an outline also use only the outline pixels instead of the original. Auto-expanding the canvas is on by default, and **Expand around center** is added.
+- The before/after previews fit the actual drawing and open in a large window when clicked. Rotation takes negative angles for the other direction, and the default anchor is the pivot.
+
+## v1.14.18 (2026-10-23)
+- New **Clip to effect above**: applies an effect only to the pixels changed by the non-clipped effect before it. Clipping a Color overlay under an Outline, for example, makes a gradient outline without touching the original.
+- Effect types get **Basic effects / Custom** tabs. Save a base effect together with the clipped effects that follow it under a name, add it again from its preview card, and rename or delete it.
+
+## v1.14.17 (2026-10-23)
+- Text shown to users in the app and core moved into Korean resource files. Translations can later be added as `.resx` files per language; text without a translation is shown in Korean.
+- Shortcut command IDs, saved names and built-in preset identifiers stay the same for compatibility with existing files and settings; only the display names were separated.
+
+## v1.14.16 (2026-10-22)
+- When the AI cannot find Gpixel's internal MCP tools, the chat shows a connection diagnosis. It tells apart requests that never reached the server, a wrong auth token and a connection dropped before the tool list arrived, and also shows the connection status reported by Claude Code.
+
+## v1.14.15 (2026-10-22)
+- If the Claude Code or Codex CLI is missing, AI chat can install it and sign in in a visible terminal after you confirm the install command. If npm for Codex is missing, Node.js is installed with winget or a SHA-256-verified official Node.js LTS download on Windows, and with Homebrew or nvm on macOS. The chat opens once installing and signing in are done.
+
+## v1.14.14 (2026-10-22)
+- Spatial gradients are now handled by `Color overlay`, and the old `Gradient overlay` becomes **Gradient change**. With shared color and opacity stops, the color of the whole drawing changes over time from the first to the last frame of the effect range. It supports interpolation, dithering, speed, repeat and ping-pong, and old spatial gradients are converted automatically to a `Color overlay` that looks the same.
+
+## v1.14.13 (2026-10-22)
+- The popup of effect color fields uses **exactly the same square, honeycomb, color wheel and sliders** as the main color editor. Choosing `Gradient` opens the shared gradient editor right inside the effect settings, without a separate popup or an `Edit stops` button.
+
+## v1.14.12 (2026-10-22)
+- Clicking an effect color field opens a popup with the color editor next to the main palette, recent colors and the eyedropper instead of a separate dialog. Choosing `Gradient` opens the shared gradient editor at once without going through an `Edit stops` button.
+
+## v1.14.11 (2026-10-22)
+- Afterimages follow the past frames of other effects such as Shake, Bob and Rotate. The paint range of Edge light/shade can be set from 1 to 16 px, and the horizontal and vertical strength of Squash and stretch can be set separately.
+- The effect color window shows the main palette on the right and previews the canvas while you pick. Effect colors can be a solid color or a gradient and share the main gradient stop editor. The color alpha of Color overlay and Gradient overlay also counts toward strength.
+
+## v1.14.10 (2026-10-21)
+- Fixed setting Inner glow to `1~10` first and then dragging another effect past the old end, like `1~15` or `2~14`, cancelling the change. The shared timeline now grows to 15 or 14 frames, and Inner glow `1~10` and the new effect range stay independent.
+
+## v1.14.9 (2026-10-21)
+- Fixed the whole animation shrinking to 2 frames when one effect was dragged to `1~10` to add frames and another effect was then dragged over copy cells `1~2`. The earlier `1~10` and its added frames stay, and only the later effect is saved with the range `1~2`.
+
+## v1.14.8 (2026-10-21)
+- Fixed frames added by one effect disappearing when the **range number fields** of another effect were changed. Late settings events that arrive while switching effects are also ignored, so the frames added first and the effect that owns them stay as they were.
+
+## v1.14.7 (2026-10-21)
+- The effects window adds **Expand canvas to fit effects**. It enlarges the canvas **as little as needed** or while **keeping the original ratio**, so the enabled effects of the current layer are not cut off in any frame they apply to.
+- Expanding keeps the drawing size and moves all layers, parts, skins and pivots together, and it undoes in one step with the effects and extended frames. If the effects already fit in the canvas, it does not expand again.
+
+## v1.14.6 (2026-10-21)
+- Fixed frames added by one effect disappearing when another effect using the same range picked a range outside the added part.
+
+## v1.14.5 (2026-10-21)
+- Playback in the effects window adds **Selected effect range only** (on by default). Turn it off to play all frames, including the copies that Extend frames will make.
+- Selecting another effect in the list plays it right away from the start of its range, even while stopped. Static effects also play, so you can check their frame range.
+
+## v1.14.4 (2026-10-21)
+- Restored separate frame ranges per effect and the **Frame count / Extend** settings of each effect. The shared range of `v1.14.3` was reverted.
+- The before/after previews of the effects window and the frame pictures below still work the fixed way: an effect shows only when the selected frame is inside that effect's range.
+
+## v1.14.3 (2026-10-21)
+- Effects added together in the effects window used one shared frame range; `v1.14.4` went back to a range per effect.
+- Fixed the before/after previews of the effects window and the frame pictures below still showing effects outside their range.
+
+## v1.14.2 (2026-10-21)
+- Effects window frame strip: cells wrap to the next row when the row is full (instead of scrolling sideways; scrolls vertically past 3 rows). Range marks, dragging and extending past the last cell follow the rows.
+
+## v1.14.1 (2026-10-21)
+- Fixed the app suddenly closing when releasing a range drag in the effects window frame strip (for example after extending past the last cell and dragging back): on release it redrew with the cell count from the drag and read a frame that did not exist. Also fixed clicking a cell that disappeared just before redrawing, and the frame strip keeping the extended cells after removing the extension with "Original frames".
+- **Error log**: an unexpected error no longer closes the app; it shows a notice ("Open log folder", "OK") and writes the details to `<settings folder>/Gpixel/Logs/crash-*.log` (latest 20). Help > **Open error log folder**. When an error forces the app to close, edited documents are saved for recovery in `Gpixel/Recovery/`.
+
+## v1.14.0 (2026-10-21)
+- Effects window **Extend frames**: makes the effect range longer (Original frames / Same ratio / First frame / Last frame / Repeat), and OK adds the frames to the animation (one undo step). The preview and frame strip show the result, and dragging the range end past the last cell of the frame strip also extends it.
+- All symbol-character and emoji icons on buttons, menus, lists and the timeline (play/stop, dice, external link, arrows, star, heart and so on) became line (vector) icons; they no longer turn into color emoji with some fonts and follow the disabled and hover colors.
+
+## v1.13.0 (2026-10-21)
+- New effect **Hologram**: tint, scan lines (flowing), bright band, flicker, glitch and edge glow.
+- The update window shows what changed (read from this file). If it cannot be read, it links to the release page of each version.
+- The right-click list of number boxes has values suited to each field (angles 0, 15, 30, 45, 90°…, strength %, px, ms, FPS and so on), shows the unit and puts recent values at the top.
+- Effect setting names and fields line up in one row.
+- Clicking outside a text field ends the entry in every window (including dialogs such as the effects window).
+
+## v1.12.0 (2026-10-21)
+- **Undo history survives** closing and reopening a file (saved in the app data folder; history of deleted, moved or externally changed files and old history is cleaned up automatically). Turn it on and set the retention period and maximum size in Preferences.
+- **Right-click on a number box = list of example values** (all number boxes). Zoom is also a number box (click = type a value, right-click = fit to screen and zoom list).
+- Right-click a file > **Select image folder**: finds the folder holding the file in the tree and flashes it.
+
+## v1.11.0 (2026-10-21)
+- Canvas size mode (Ctrl+Alt+C): resize with the canvas handles, Ctrl+drag to zoom the drawing, drag inside to move it.
+
+## v1.10.x (2026-10-20)
+- Save and revert buttons on the toolbar, auto save after a short pause (time setting), revert to the saved file.
+- AI chat: separate Claude/Codex tabs (keep running in the background), fix "current layer only".
+- Effects window: effect palette with live thumbnails (double-click or drag in), frame strip under the preview to set the range.
+- New file and new folder buttons at the top of the file browser, right-click popup on the tile grid.
+
+## v1.9.x (2026-10-20 ~ 21)
+- 15 new effects: hit flash, blink, shake, bob, appear/disappear, melt, rotate, afterimage, color cycle, shockwave ring, gradient overlay, inner glow, color replace, hue adjust, reflection (+ dithered shadow).
+- Right-click the grid, tile mode and onion buttons = settings popup (onion frames before/after, strength and so on).
+- Clicking outside a number or text field ends the entry.
+
+## v1.8.0 (2026-10-20)
+- Moving effects (burst, light sweep, squash and stretch), applying effects permanently.
+
+## v1.7.0 (2026-10-20)
+- Unsaved files stay in memory with a red dot on the file icon, and quitting asks once whether to save them all.
+- Merging keeps the groups, skins and layers of a .gpixel file.
+
+## v1.6.x (2026-10-20)
+- Timeline selection (frames, layers, cells, effects), drag-rectangle selection, moving the selection with the arrow keys, copy and paste into a new layer.
+- Temporary move tool while holding Ctrl (⌘), drawing on hidden layers, dragging skin cards to reorder.
+
+## v1.0.0 ~ v1.5.x (2026-10-20)
+- First release: auto update, GIF export, layer effects, multiple palettes, automatic group layout, shared tabs, menus and drag-to-reorder.

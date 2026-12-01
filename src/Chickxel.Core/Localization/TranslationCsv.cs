@@ -5,11 +5,18 @@ namespace Chickxel.Core.Localization;
 /// <summary>번역 CSV의 언어 한 열: 언어 코드(예: "ja"), 표시 이름(예: "日本語"), 문구 키 → 번역(빈 칸은 담지 않음).</summary>
 public sealed record TranslationColumn(string Code, string Name, IReadOnlyDictionary<string, string> Values);
 
-/// <summary>읽은 번역 CSV: 문구 키(파일 순서)와 언어 열들.</summary>
-public sealed record TranslationSheet(IReadOnlyList<string> Keys, IReadOnlyList<TranslationColumn> Columns);
+/// <summary>
+/// 읽은 번역 CSV: 문구 키(파일 순서)와 언어 열들. <see cref="Notes"/> = 머리글이 <c>#</c>로 시작하는 참고 열(번역 상태·예전 번역·번역한 원문 등 — 언어가 아님).
+/// </summary>
+public sealed record TranslationSheet(IReadOnlyList<string> Keys, IReadOnlyList<TranslationColumn> Columns)
+{
+    public IReadOnlyList<TranslationColumn> Notes { get; init; } = [];
+}
 
 /// <summary>
-/// 번역 CSV. 첫 줄 = <c>key,&lt;언어 코드&gt;,…</c>, 둘째 줄(선택) = <c>#name,&lt;언어 이름&gt;,…</c>, 나머지 = 문구 키와 언어별 번역.
+/// 번역 CSV. 첫 줄 = <c>key,&lt;언어 코드&gt;,…</c>, 둘째 줄(선택) = <c>#name,&lt;언어 이름&gt;,…</c>, 그다음(선택) = 번역 규칙 줄 <c>#rule,&lt;규칙&gt;</c>,
+/// 나머지 = 문구 키와 언어별 번역. <c>#name</c> 밖의 <c>#</c>로 시작하는 줄은 읽을 때 건너뛴다(번역자·번역 AI가 읽는 안내).
+/// 첫 줄 머리글이 <c>#</c>로 시작하는 열은 언어가 아닌 참고 열이다(<see cref="TranslationSheet.Notes"/>).
 /// 문구 키 = <c>&lt;표&gt;.&lt;리소스 키&gt;</c>(예: <c>UiStrings.S_AboutDialog_…</c>). 쓸 때는 쉼표·UTF-8(BOM, 엑셀이 한글을 바로 읽음)·CRLF,
 /// 읽을 때는 첫 줄로 구분자(쉼표·세미콜론·탭)를 고른다(지역 설정에 따라 엑셀이 세미콜론으로 저장함).
 /// </summary>
@@ -17,12 +24,17 @@ public static class TranslationCsv
 {
     public const string KeyHeader = "key";
     public const string NameRow = "#name";
+    /// <summary>번역 규칙 줄의 첫 칸(둘째 칸 = 규칙 한 가지). 읽을 때는 건너뛴다.</summary>
+    public const string RuleRow = "#rule";
+    /// <summary>언어 폴더에 넣은 번역 파일의 참고 열: 칸마다 그 번역을 할 때의 영어 원문(원문이 바뀌었는지 보려고).</summary>
+    public const string SourceColumn = "#source";
 
     /// <summary>언어 코드로 쓸 수 있는지(파일 이름이 되므로 영문자·숫자·-·_만, 32자까지).</summary>
     public static bool IsValidCode(string code)
         => code.Length is > 0 and <= 32 && code.All(c => char.IsAsciiLetterOrDigit(c) || c is '-' or '_');
 
-    public static void Write(TextWriter writer, IReadOnlyList<string> keys, IReadOnlyList<TranslationColumn> columns)
+    /// <summary>쓴다. <paramref name="rules"/>를 주면 <c>#name</c> 줄 바로 아래에 규칙마다 <c>#rule</c> 줄을 쓴다.</summary>
+    public static void Write(TextWriter writer, IReadOnlyList<string> keys, IReadOnlyList<TranslationColumn> columns, IReadOnlyList<string>? rules = null)
     {
         var line = new StringBuilder();
         bool first = true;
@@ -52,6 +64,12 @@ public static class TranslationCsv
         Cell(NameRow);
         foreach (var c in columns) Cell(c.Name);
         Flush();
+        foreach (var rule in rules ?? [])
+        {
+            Cell(RuleRow);
+            Cell(rule);
+            Flush();
+        }
         foreach (var key in keys)
         {
             Cell(key);
@@ -86,6 +104,7 @@ public static class TranslationCsv
             var key = row.Count > 0 ? row[0].Trim() : "";
             if (key.Length == 0) continue;
             bool isName = string.Equals(key, NameRow, StringComparison.OrdinalIgnoreCase);
+            if (!isName && key.StartsWith('#')) continue;
             if (!isName && seen.Add(key)) keys.Add(key);
             for (int i = 0; i < codes.Count && i + 1 < row.Count; i++)
             {
@@ -97,12 +116,14 @@ public static class TranslationCsv
         }
 
         var columns = new List<TranslationColumn>();
+        var notes = new List<TranslationColumn>();
         for (int i = 0; i < codes.Count; i++)
         {
             if (codes[i].Length == 0) continue;
-            columns.Add(new TranslationColumn(codes[i], string.IsNullOrWhiteSpace(names[i]) ? codes[i] : names[i], values[i]));
+            var column = new TranslationColumn(codes[i], string.IsNullOrWhiteSpace(names[i]) ? codes[i] : names[i], values[i]);
+            (codes[i].StartsWith('#') ? notes : columns).Add(column);
         }
-        return new TranslationSheet(keys, columns);
+        return new TranslationSheet(keys, columns) { Notes = notes };
     }
 
     /// <summary>첫 줄(따옴표 밖)에 가장 많이 나온 구분자. 없으면 쉼표.</summary>

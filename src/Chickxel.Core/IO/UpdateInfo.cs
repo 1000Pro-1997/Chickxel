@@ -274,12 +274,15 @@ public static class ChangelogNotes
     /// <summary>릴리스에 함께 올리는 한국어 바뀐 점 파일 이름.</summary>
     public const string KoreanAssetName = "CHANGELOG.ko.md";
 
-    /// <summary>화면 언어 절을 먼저 쓰고 없는 버전은 영어 절로 채운다. 영어 절도 없는 옛 버전은 한국어를 쓴다.</summary>
+    /// <summary>
+    /// 화면 언어 절을 먼저 쓰고 없는 버전은 영어 절로 채운다. 한국어 화면은 한국어 절이 없는 버전을 영어로 채우고,
+    /// 다른 언어 화면에는 한국어 절을 쓰지 않는다(모든 버전에 영어 절이 있음).
+    /// </summary>
     public static string ForLanguage(string language, string? localized, string? english, string? korean, SemVersion current, SemVersion latest)
     {
         if (string.Equals(language, "ko", StringComparison.OrdinalIgnoreCase))
             return Between(korean, current, latest, english);
-        var fallback = Between(english, current, latest, korean);
+        var fallback = Between(english, current, latest);
         return string.Equals(language, "en", StringComparison.OrdinalIgnoreCase)
             ? fallback : Between(localized, current, latest, fallback);
     }

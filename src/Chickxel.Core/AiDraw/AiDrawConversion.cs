@@ -109,7 +109,7 @@ public sealed class AiDrawJobStore(string root)
     /// <summary>새 기록 폴더를 만들고 id를 돌려준다(프레임을 먼저 저장해 두려고 — <see cref="Save"/> 전에 생성 중 그림을 넣음).</summary>
     public string Create()
     {
-        var id = DateTime.UtcNow.ToString("yyyyMMdd-HHmmss") + "-" + Guid.NewGuid().ToString("N")[..8];
+        var id = DateTime.UtcNow.ToString("yyyyMMdd-HHmmss", System.Globalization.CultureInfo.InvariantCulture) + "-" + Guid.NewGuid().ToString("N")[..8];
         Directory.CreateDirectory(DirectoryOf(id));
         return id;
     }

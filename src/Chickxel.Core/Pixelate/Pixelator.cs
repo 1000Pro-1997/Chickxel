@@ -89,7 +89,7 @@ public sealed class PixelateSource
         set
         {
             if (value is not null && (value.Width != Cleaned.Width || value.Height != Cleaned.Height))
-                throw new ArgumentException($"외곽선 고침 크기 {value.Width}×{value.Height}가 원본 {Cleaned.Width}×{Cleaned.Height}와 다르다.", nameof(value));
+                throw new ArgumentException($"Outline edits size {value.Width}x{value.Height} differs from the source {Cleaned.Width}x{Cleaned.Height}.", nameof(value));
             _outlineEdits = value;
         }
     }

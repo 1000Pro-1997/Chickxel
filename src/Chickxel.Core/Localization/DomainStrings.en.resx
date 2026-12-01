@@ -154,6 +154,7 @@
   <data name="Project_DefaultLayerName" xml:space="preserve"><value>Layer {number}</value></data>
   <data name="Project_DefaultSkinName" xml:space="preserve"><value>Skin</value></data>
   <data name="Project_BaseSkinName" xml:space="preserve"><value>Default</value></data>
+  <data name="Project_LegacyPartsLayerName" xml:space="preserve"><value>Parts</value></data>
   <data name="Project_DefaultPresetName" xml:space="preserve"><value>Preset</value></data>
   <data name="ExportPreset_ImportedSuffix" xml:space="preserve"><value> (imported)</value></data>
   <data name="Project_CopiedName" xml:space="preserve"><value>{name} copy</value></data>

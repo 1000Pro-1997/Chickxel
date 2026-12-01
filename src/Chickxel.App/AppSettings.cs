@@ -437,14 +437,14 @@ public sealed class AppSettings
     }
 
     /// <summary>
-    /// 예전 형식을 옮긴다: 팔레트 하나(<see cref="Palette"/>) → <see cref="Palettes"/> 첫 항목 "팔레트 1",
+    /// 예전 형식을 옮긴다: 팔레트 하나(<see cref="Palette"/>) → <see cref="Palettes"/> 첫 항목 "팔레트 1"(화면 언어),
     /// 단축키 명령 "AI/Claude 채팅" → "AI/AI 채팅"(Codex가 더해져 이름이 바뀜), 글씨 도구 글꼴(<see cref="TextFont"/>) → <see cref="TextStyle"/>의 글꼴 이름.
     /// </summary>
     private static AppSettings Migrate(AppSettings s)
     {
         if (s.Palette is { } old)
         {
-            s.Palettes ??= [new PaletteSetting { Name = "팔레트 1", Colors = old }];
+            s.Palettes ??= [new PaletteSetting { Name = string.Format(System.Globalization.CultureInfo.CurrentCulture, Localization.UiStrings.S_ColorPanel_NextPaletteName_497ECFC04A, 1), Colors = old }];
             s.Palette = null;
         }
         if (s.Shortcuts is { } keys && keys.Remove("AI/Claude 채팅", out var chat)) keys.TryAdd("AI/AI 채팅", chat);

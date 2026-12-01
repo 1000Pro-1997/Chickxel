@@ -21,10 +21,14 @@
   <data name="Language_Title" xml:space="preserve"><value>언어 (Language)</value><comment>환경 설정 맨 위 묶음 제목. 다른 언어 사용자도 찾도록 영어 단어를 함께 적음.</comment></data>
   <data name="Language_Label" xml:space="preserve"><value>화면 언어</value></data>
   <data name="Language_WithCsv" xml:space="preserve"><value>{name} (CSV로 고침)</value><comment>name = 내장 언어 이름. 언어 폴더의 CSV가 내장 문구 위에 덮어쓸 때 목록에 보이는 이름.</comment></data>
+  <data name="Language_CsvStatusHeader" xml:space="preserve"><value>상태</value><comment>받은 번역 CSV의 참고 열 머리글(앞에 "#언어코드 "가 붙음): 번역할 칸 표시</comment></data>
+  <data name="Language_CsvOldHeader" xml:space="preserve"><value>예전 번역</value><comment>받은 번역 CSV의 참고 열 머리글: 원문이 바뀌기 전의 번역</comment></data>
+  <data name="Language_CsvStatusNew" xml:space="preserve"><value>번역 필요: 새 문구</value></data>
+  <data name="Language_CsvStatusChanged" xml:space="preserve"><value>번역 필요: 영어 원문이 바뀜</value></data>
   <data name="Language_Export" xml:space="preserve"><value>번역 CSV로 내보내기…</value></data>
   <data name="Language_Import" xml:space="preserve"><value>CSV로 언어 추가…</value></data>
   <data name="Language_OpenFolder" xml:space="preserve"><value>언어 폴더 열기</value></data>
-  <data name="Language_Note" xml:space="preserve"><value>바꾼 언어는 Chickxel을 다시 시작하면 적용됩니다. 새 언어: 내보낸 CSV의 첫 줄에 언어 코드 열(예: ja)을 더하고 #name 줄에 언어 이름을 적어 번역한 뒤 "CSV로 언어 추가"로 넣으세요. 같은 언어 코드면 덮어쓰고, 빈 칸은 내장 문구(없으면 영어)로 보입니다. 넣은 언어는 언어 폴더의 CSV 파일을 지우면 없어지고, 내장 언어를 고친 것이면 원래 문구로 돌아갑니다.</value></data>
+  <data name="Language_Note" xml:space="preserve"><value>바꾼 언어는 Chickxel을 다시 시작하면 적용됩니다. 새 언어: 내보낸 CSV의 첫 줄에 언어 코드 열(예: ja)을 더하고 #name 줄에 언어 이름을 적어 번역한 뒤 "CSV로 언어 추가"로 넣으세요. 같은 언어 코드면 덮어쓰고, 빈 칸은 내장 문구(없으면 영어)로 보입니다. 업데이트로 영어 문구가 바뀐 칸은 예전 번역 대신 영어로 보이고, 다시 내보낸 CSV에서는 번역한 칸만 채워지며 옆의 "#코드 상태" 열에 번역할 칸(새 문구·바뀐 문구)이, "#코드 예전 번역" 열에 바뀌기 전 번역이 적힙니다. 넣은 언어는 언어 폴더의 CSV 파일을 지우면 없어지고, 내장 언어를 고친 것이면 원래 문구로 돌아갑니다.</value></data>
   <data name="Language_UndoTitle" xml:space="preserve"><value>실행취소</value></data>
   <data name="Language_Exported" xml:space="preserve"><value>번역 CSV를 내보냈습니다: {path}</value></data>
   <data name="Language_Failed" xml:space="preserve"><value>번역 CSV를 처리하지 못했습니다: {error}</value></data>

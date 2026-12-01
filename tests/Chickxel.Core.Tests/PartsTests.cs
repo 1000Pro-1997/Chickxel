@@ -862,7 +862,7 @@ public class PartsTests
         var p = ProjectIO.Load(path, warnings);
         Assert.Empty(warnings);
         Assert.Equal(new Size(32, 32), p.Size);
-        Assert.Equal(["lag", "Arm", "Body", "Head", "부위"], Names(p)); // 첫 스프라이트 = 맨 위 부위
+        Assert.Equal(["lag", "Arm", "Body", "Head", Chickxel.Core.Localization.DomainStrings.Project_LegacyPartsLayerName], Names(p)); // 첫 스프라이트 = 맨 위 부위
         var group = p.Layers[4];
         Assert.True(group.IsPart && p.HasChildren(group));
         Assert.Null(p.GetCel(4, 0));
@@ -920,7 +920,7 @@ public class PartsTests
         var p = ProjectIO.Load(path, warnings);
         Assert.Contains(warnings, w => w.Contains("합쳤습니다"));
         Assert.Equal(new Size(3 + 1 + 5, 4), p.Size);
-        Assert.Equal(["b", "a", "부위"], Names(p));
+        Assert.Equal(["b", "a", Chickxel.Core.Localization.DomainStrings.Project_LegacyPartsLayerName], Names(p));
         var a = p.Layers[1];
         var b = p.Layers[0];
         Assert.Equal((new Point(0, 0), new Point(4, 0)), (a.PartOffset, b.PartOffset));

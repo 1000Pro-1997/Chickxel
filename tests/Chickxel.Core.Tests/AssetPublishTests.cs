@@ -309,13 +309,16 @@ public class AssetPublishTests
         var previous = System.Globalization.CultureInfo.CurrentUICulture;
         try
         {
+            // 번역이 없는 칸은 기본 값(설명이 한국어)이 화면 언어가 아니어서 영어 번역으로 대신한다.
             System.Globalization.CultureInfo.CurrentUICulture = new System.Globalization.CultureInfo("ja-JP");
-            Assert.Equal(("ネオンヒット", "네온처럼 색을 뒤집는 효과"), (script.Store.DisplayName, script.Store.DisplayDescription));
-            Assert.Equal(("ネオンヒット", "네온처럼 색을 뒤집는 효과"), (page.Packages[0].DisplayName, page.Packages[0].DisplaySummary));
+            Assert.Equal(("ネオンヒット", "Inverts colors like neon."), (script.Store.DisplayName, script.Store.DisplayDescription));
+            Assert.Equal(("ネオンヒット", "Inverts colors like neon."), (page.Packages[0].DisplayName, page.Packages[0].DisplaySummary));
             System.Globalization.CultureInfo.CurrentUICulture = new System.Globalization.CultureInfo("en-US");
             Assert.Equal("Inverts colors like neon.", page.Packages[0].DisplaySummary);
             System.Globalization.CultureInfo.CurrentUICulture = new System.Globalization.CultureInfo("fr-FR");
-            Assert.Equal(("Neon Hit", "네온처럼 색을 뒤집는 효과"), (page.Packages[0].DisplayName, page.Packages[0].DisplaySummary));
+            Assert.Equal(("Neon Hit", "Inverts colors like neon."), (page.Packages[0].DisplayName, page.Packages[0].DisplaySummary));
+            System.Globalization.CultureInfo.CurrentUICulture = new System.Globalization.CultureInfo("ko-KR");
+            Assert.Equal("네온처럼 색을 뒤집는 효과", page.Packages[0].DisplaySummary);
         }
         finally
         {

@@ -71,7 +71,7 @@ public sealed class AppTrash
     /// </summary>
     public Entry? Add(IEnumerable<string> paths, string label)
     {
-        var id = DateTime.UtcNow.ToString("yyyyMMdd-HHmmss-fff") + "-" + Guid.NewGuid().ToString("N")[..6];
+        var id = DateTime.UtcNow.ToString("yyyyMMdd-HHmmss-fff", System.Globalization.CultureInfo.InvariantCulture) + "-" + Guid.NewGuid().ToString("N")[..6];
         var dir = Path.Combine(Root, id);
         Directory.CreateDirectory(dir);
         var entry = new Entry(id, DateTime.UtcNow, label, new List<TrashFile>());

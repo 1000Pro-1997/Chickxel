@@ -6,3 +6,7 @@ TestResults/
 dist/
 .dev/
 .wrangler/
+
+# 로컬 전용(커밋하지 않음): 서버 경로 메모, 임시 시험·측정·스크립트·출력은 .local/ 한곳에
+/서버.md
+.local/

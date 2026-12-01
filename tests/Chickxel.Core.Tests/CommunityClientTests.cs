@@ -131,8 +131,9 @@ public class CommunityClientTests
         using var ok = await Browser.GetAsync($"{root}/callback?code=the-code&state=good-state");
         Assert.Equal(HttpStatusCode.OK, ok.StatusCode);
         string page = await ok.Content.ReadAsStringAsync();
-        Assert.Contains("창을 닫아도 됩니다", page);
-        Assert.Contains("You can close this window", page);
+        // 화면 언어(테스트는 한국어) 한 줄만
+        Assert.Contains(System.Net.WebUtility.HtmlEncode(Chickxel.Core.Localization.CoreStrings.Login_BrowserDone), page);
+        Assert.DoesNotContain("You can close this window", page);
         Assert.Equal("the-code", await wait);
 
         // 끝나면 더 받지 않는다(연결이 거절되거나 성공이 아닌 답).

@@ -207,17 +207,18 @@ public sealed class Updater
 
     /// <summary>
     /// 화면 언어의 <c>CHANGELOG.&lt;code&gt;.md</c> 절을 우선 쓰고, 없는 버전은 영어 <c>CHANGELOG.md</c>로 채운다.
-    /// 영어 절이 없던 예전 릴리스만 한국어로 채워 기존 업데이트 기록도 잃지 않는다.
+    /// 한국어 파일은 한국어 화면에서만 받는다.
     /// </summary>
     private async Task<string?> ChangelogNotesAsync(ReleaseInfo release)
     {
         var language = UiLanguage.Current;
         var englishTask = ChangelogFileAsync(release, ChangelogNotes.EnglishAssetName);
-        var koreanTask = ChangelogFileAsync(release, ChangelogNotes.KoreanAssetName);
+        Task<string?>? koreanTask = language == UiLanguage.Korean ? ChangelogFileAsync(release, ChangelogNotes.KoreanAssetName) : null;
         Task<string?>? localizedTask = language is not (UiLanguage.Korean or UiLanguage.English)
             ? ChangelogFileAsync(release, $"CHANGELOG.{language}.md")
             : null;
-        string? english = await englishTask, korean = await koreanTask;
+        string? english = await englishTask;
+        string? korean = koreanTask is null ? null : await koreanTask;
         string? localized = localizedTask is null ? null : await localizedTask;
         return ChangelogNotes.ForLanguage(language, localized, english, korean, AppInfo.Version, release.Version);
     }

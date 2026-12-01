@@ -100,13 +100,16 @@ public static class AssetTranslations
 
     /// <summary>
     /// <paramref name="culture"/>(보통 화면 언어)에 맞는 값: 그 언어 코드 그대로, 그 위 언어들(<c>zh-Hans-CN</c> → <c>zh-Hans</c> → <c>zh</c>) 차례로
-    /// <paramref name="pick"/>이 null이 아닌 첫 값. 없으면 null(기본 값을 씀).
+    /// <paramref name="pick"/>이 null이 아닌 첫 값. 없으면 기본 값(<paramref name="baseTexts"/> — 이름·설명)의 글자로 짐작한 언어가 화면 언어가 아니고 영어도 아닐 때
+    /// 영어 번역(화면 문구처럼 영어로 대신). 그것도 없으면 null(기본 값을 씀).
     /// </summary>
-    public static string? Find(IReadOnlyDictionary<string, AssetTranslation> translations, CultureInfo culture, Func<AssetTranslation, string?> pick)
+    public static string? Find(IReadOnlyDictionary<string, AssetTranslation> translations, CultureInfo culture, Func<AssetTranslation, string?> pick,
+        params IEnumerable<string?> baseTexts)
     {
         if (translations.Count == 0) return null;
         for (var c = culture; !string.IsNullOrEmpty(c.Name); c = c.Parent)
             if (translations.TryGetValue(c.Name, out var translation) && pick(translation) is { } value) return value;
-        return null;
+        var baseLanguage = ScriptTranslations.GuessLanguage(baseTexts);
+        return ScriptTranslations.Matches(baseLanguage, culture) ? null : ScriptTranslations.EnglishFallback(translations, pick, baseLanguage);
     }
 }

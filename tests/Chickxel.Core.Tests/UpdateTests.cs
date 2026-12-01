@@ -306,7 +306,7 @@ public class UpdateTests
     }
 
     [Fact]
-    public void Changelog_ForLanguage_PrefersAvailableLanguagePerVersion_ThenEnglish_ThenLegacyKorean()
+    public void Changelog_ForLanguage_PrefersAvailableLanguagePerVersion_ThenEnglish_KoreanOnlyForKorean()
     {
         const string japanese = "## v1.13.0\n- 新機能";
         const string english = "## v1.13.0\n- New feature\n\n## v1.12.0\n- Fix";
@@ -314,10 +314,12 @@ public class UpdateTests
         var current = new SemVersion(1, 10, 0);
         var latest = new SemVersion(1, 13, 0);
 
-        Assert.Equal("## v1.13.0\n- 新機能\n\n## v1.12.0\n- Fix\n\n## v1.11.0\n- 옛 기록",
+        Assert.Equal("## v1.13.0\n- 新機能\n\n## v1.12.0\n- Fix",
             ChangelogNotes.ForLanguage("ja", japanese, english, korean, current, latest));
-        Assert.Equal("## v1.13.0\n- New feature\n\n## v1.12.0\n- Fix\n\n## v1.11.0\n- 옛 기록",
+        Assert.Equal("## v1.13.0\n- New feature\n\n## v1.12.0\n- Fix",
             ChangelogNotes.ForLanguage("fr", null, english, korean, current, latest));
+        Assert.Equal("## v1.13.0\n- New feature\n\n## v1.12.0\n- Fix",
+            ChangelogNotes.ForLanguage("en", null, english, korean, current, latest));
         Assert.Equal("## v1.13.0\n- 새 기능\n\n## v1.12.0\n- Fix\n\n## v1.11.0\n- 옛 기록",
             ChangelogNotes.ForLanguage("ko", null, english, korean, current, latest));
     }

@@ -183,4 +183,6 @@
   <data name="RewardSlot_Effect" xml:space="preserve"><value>Effect</value></data>
   <data name="RewardSlot_Card" xml:space="preserve"><value>Card</value></data>
   <data name="RewardSlot_NameStyle" xml:space="preserve"><value>Name effect</value></data>
+  <data name="Login_BrowserDone" xml:space="preserve"><value>You are signed in to Chickxel. You can close this window.</value></data>
+  <data name="Login_BrowserFailed" xml:space="preserve"><value>Sign-in failed. Return to Chickxel and try again.</value></data>
 </root>
