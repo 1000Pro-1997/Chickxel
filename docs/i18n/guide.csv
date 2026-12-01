@@ -16,7 +16,6 @@ nav.coffee,칙셀 마을,Chickxel Village
 nav.admin,관리,Admin
 nav.login,로그인,Sign in
 nav.logout,로그아웃,Sign out
-nav.language,언어,Language
 manual.1,사용 가이드,Guide
 manual.0,"<a href=""#guide-home"">가이드 첫 화면</a>","<a href=""#guide-home"">Guide home</a>"
 manual.2,빠른 작업,Quick tasks

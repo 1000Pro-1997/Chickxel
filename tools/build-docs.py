@@ -14,7 +14,8 @@ Sources (docs/i18n/):
                  {{alternates}}        <link rel="alternate" hreflang> for every language of this page + x-default (English)
                  {{langscript}}        script that sends a first visit to the browser's language (or the remembered
                                        chickxel-lang choice) among this page's languages, English otherwise
-                 {{langmenu}}          account-menu language row ({{nav.language}} + current language) and the
+                 {{langmenu}}          account-menu language row ("Language" in English on every page, so anyone can
+                                       find it, + current language) and the
                                        folded two-column list of this page's languages (names in LANGUAGE_NAMES)
                  {{MainStrings.Name}}  an app string (src/Chickxel.App/Localization or
                  {{UiStrings.Name}}    src/Chickxel.Core/Localization <Table>.resx / <Table>.<lang>.resx),
@@ -242,8 +243,11 @@ def alternates(page: str, langs: list[str]) -> str:
     return "\n".join(lines)
 
 
-def lang_menu(page: str, lang: str, langs: list[str], label: str) -> str:
-    """계정 메뉴의 언어: 지금 언어를 보이는 한 줄(누르면 펼침) + 두 칸으로 놓은 언어 목록(언어가 많아도 메뉴가 길어지지 않게)."""
+def lang_menu(page: str, lang: str, langs: list[str]) -> str:
+    """
+    계정 메뉴의 언어: 지금 언어를 보이는 한 줄(누르면 펼침) + 두 칸으로 놓은 언어 목록(언어가 많아도 메뉴가 길어지지 않게).
+    줄 이름은 어느 쪽에서나 영어 "Language"(읽지 못하는 언어 쪽에 들어와도 찾게).
+    """
     root = "" if lang == BASE_LANG else "../"
     items = []
     for l in langs:
@@ -251,7 +255,7 @@ def lang_menu(page: str, lang: str, langs: list[str], label: str) -> str:
         name = LANGUAGE_NAMES[l]
         items.append(f'<a class="menu-item" href="{href}" data-lang="{l}" hreflang="{l}" lang="{l}"><span>{name}</span></a>')
     return (f'<button class="menu-item lang-toggle" type="button" aria-expanded="false" aria-controls="lang-list">{GLOBE}'
-            f'<span>{html.escape(label)}</span><span class="lang-current" lang="{lang}">{LANGUAGE_NAMES[lang]}</span>{CHEVRON}</button>\n'
+            f'<span lang="en">Language</span><span class="lang-current" lang="{lang}">{LANGUAGE_NAMES[lang]}</span>{CHEVRON}</button>\n'
             f'<div class="lang-list" id="lang-list" hidden>\n' + "\n".join(items) + "\n</div>")
 
 
@@ -271,8 +275,7 @@ def render(template: str, strings: dict[str, dict[str, str]], lang: str, page: s
         if key == "langscript":
             return lang_script(page, lang, langs)
         if key == "langmenu":
-            used.add("nav.language")
-            return lang_menu(page, lang, langs, cell(strings["nav.language"], lang))
+            return lang_menu(page, lang, langs)
         if key == "glossary":
             return glossary_table()
         if key.startswith("toc:"):
