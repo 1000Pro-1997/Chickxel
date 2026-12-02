@@ -31,6 +31,8 @@ public class AnimEngineExportTests
     [InlineData(AnimEase.EaseOut)]
     [InlineData(AnimEase.EaseInOut)]
     [InlineData(AnimEase.Step)]
+    [InlineData(AnimEase.BackIn)]
+    [InlineData(AnimEase.BackOut)]
     public void Hermite_ReproducesEveryEaseExactly_EvenWithSplitKeys(AnimEase ease)
     {
         const double fps = 24;
@@ -50,6 +52,20 @@ public class AnimEngineExportTests
         Assert.Equal(20 / fps, clipped[^1].Time, 1e-12);
         Assert.All(clipped, k => Assert.True(k.Time <= 20 / fps + 1e-12));
         AssertSame(track, clipped, fps, 20);
+    }
+
+    [Theory]
+    [InlineData(AnimEase.ElasticOut)]
+    [InlineData(AnimEase.BounceOut)]
+    public void Baked_KeepsEveryFrameValueOfShapesEnginesCannotFollow(AnimEase ease)
+    {
+        var track = Track(new AnimKey(0, 0, AnimEase.EaseIn), new AnimKey(6, 10, ease), new AnimKey(18, -4, AnimEase.Linear), new AnimKey(20, 2, ease));
+        var baked = track.Baked(AnimCurves.HermiteExact);
+        Assert.All(baked.Keys.SkipLast(1), k => Assert.True(AnimCurves.HermiteExact(k.Ease)));
+        for (int f = 0; f <= 24; f++) Assert.Equal(track.Evaluate(f)!.Value, baked.Evaluate(f)!.Value, 1e-4);
+        // 따라 할 수 있는 모양만이면 그대로
+        var plain = Track(new AnimKey(0, 0, AnimEase.BackOut), new AnimKey(10, 5, ease));
+        Assert.Same(plain, plain.Baked(AnimCurves.HermiteExact));
     }
 
     [Fact]

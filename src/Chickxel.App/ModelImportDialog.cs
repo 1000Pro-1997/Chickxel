@@ -432,6 +432,9 @@ public sealed partial class ModelImportDialog : DialogBase
     /// <summary>그릴 장면(불러온 애니메이션까지 붙은 것 — 가져오기는 이 장면으로 그린다). 모델을 연 뒤에만(가져오기 단추가 그때 켜짐).</summary>
     public ModelScene Scene => _scene ?? throw new InvalidOperationException("no model");
 
+    /// <summary>모델(파일에서 읽었거나 앱에서 만든 장면)이 있는지.</summary>
+    public bool HasModel => _scene is not null;
+
     /// <summary>지금 연 모델 파일(모델 없이 열고 아직 고르지 않았으면 null).</summary>
     public string? ModelPath { get; private set; }
 
@@ -489,11 +492,31 @@ public sealed partial class ModelImportDialog : DialogBase
             return;
         }
         if (scene is null) return;
+        UseScene(scene, path);
+    }
+
+    /// <summary>
+    /// 앱에서 만든 장면(픽셀로 3D 만들기 → 3D로 그리기)으로 바꾸고 그 창의 그리기 설정·맞춤 범위로 시작한다(<see cref="ApplyLook"/>).
+    /// 파일이 없으므로 <see cref="ModelPath"/>는 null, 장면 이름으로 부른다. 이미 열린 창이면 보던 모델 대신 이 장면.
+    /// </summary>
+    public void ShowScene(ModelScene scene, ModelRenderSettings look, ModelBounds fit)
+    {
+        UseScene(scene, null);
+        ApplyLook(look, fit);
+    }
+
+    /// <summary>지금 모델을 바꾼다 — 설정은 그대로, 애니메이션 목록·요약·주의 사항·미리보기만 새 모델로. 파일(<paramref name="path"/>)이면 맞춤 범위는 모델 범위로 돌린다.</summary>
+    private void UseScene(ModelScene scene, string? path)
+    {
         StopPlay();
         SetScene(scene, resetColors: true);
         ModelPath = path;
-        _fileName = name;
-        _folder = Path.GetDirectoryName(path);
+        _fileName = path is null ? scene.Name : Path.GetFileName(path);
+        if (path is not null)
+        {
+            _folder = Path.GetDirectoryName(path);
+            FitOverride = null;
+        }
         _posed = null;
         FillClips(0);
         ShowModelState();
@@ -585,22 +608,19 @@ public sealed partial class ModelImportDialog : DialogBase
     }
 
     /// <summary>
-    /// 다른 창에서 정한 보는 각도·빛·픽셀 다듬기·외곽선으로 바꾼다(픽셀로 3D 만들기 → 3D로 그리기). 크기·확대·보기 방식·프레임 설정은 그대로.
+    /// 다른 창에서 정한 그리기 설정(크기·보는 각도·빛·밝기·픽셀 다듬기·외곽선 — 픽셀로 3D 만들기 → 3D로 그리기)으로 바꾸고,
+    /// <paramref name="fit"/>이 있으면 모델 범위 대신 그 범위에 카메라를 맞춘다(그 창 미리보기와 같은 그림). 프레임 설정은 그대로.
     /// </summary>
-    public void ApplyLook(ModelRenderSettings look)
+    public void ApplyLook(ModelRenderSettings look, ModelBounds? fit = null)
     {
         ArgumentNullException.ThrowIfNull(look);
-        var now = RenderSettings;
-        Load(now with
-        {
-            Yaw = look.Yaw, Pitch = look.Pitch, Roll = look.Roll,
-            LightYaw = look.LightYaw, LightPitch = look.LightPitch, LightBack = look.LightBack,
-            Supersample = look.Supersample, HardAlpha = look.HardAlpha, Colors = look.Colors,
-            OutlineOuter = look.OutlineOuter, OutlineOutside = look.OutlineOutside, OutlineInner = look.OutlineInner,
-            OutlineCrease = look.OutlineCrease, OutlineColorEdge = look.OutlineColorEdge, OutlineObjects = look.OutlineObjects,
-            OutlineWidth = look.OutlineWidth, OutlineColorMode = look.OutlineColorMode, OutlineColor = look.OutlineColor, OutlineDarken = look.OutlineDarken,
-        }, FrameOptions);
+        FitOverride = fit;
+        _posed = null;
+        Load(look, FrameOptions);
     }
+
+    /// <summary>카메라를 맞출 범위(null = 모델의 모든 자세를 담는 범위 — <see cref="ModelFrames.Fit"/>).</summary>
+    public ModelBounds? FitOverride { get; private set; }
 
     /// <summary>값을 모두 칸에 넣는다(프리셋·처음 값 — 애니메이션 방식인데 이 모델에 애니메이션이 없으면 한 장).</summary>
     private void Load(ModelRenderSettings r, ModelFrameOptions f)
@@ -883,7 +903,7 @@ public sealed partial class ModelImportDialog : DialogBase
             int usedCount = 0;
             try
             {
-                var (s, o, frames, poses, fit) = posed ?? Pose(scene, options, cts.Token);
+                var (s, o, frames, poses, fit) = posed ?? Pose(scene, options, FitOverride, cts.Token);
                 // 자유 회전: 첫 자세를 막대 각도(°)만큼 돌려 본다(돌려 보기 자세는 모두 같음)
                 int i = free ? 0 : Math.Clamp(index, 0, frames.Count - 1);
                 view = settings with { Yaw = settings.Yaw + (free ? index : frames[i].YawOffset) };
@@ -940,11 +960,12 @@ public sealed partial class ModelImportDialog : DialogBase
         });
     }
 
-    private static (ModelScene, ModelFrameOptions, IReadOnlyList<ModelFrame>, PosedMesh[], ModelBounds) Pose(ModelScene scene, ModelFrameOptions options, CancellationToken ct)
+    private static (ModelScene, ModelFrameOptions, IReadOnlyList<ModelFrame>, PosedMesh[], ModelBounds) Pose(ModelScene scene, ModelFrameOptions options,
+        ModelBounds? fit, CancellationToken ct)
     {
         var frames = ModelFrames.Plan(scene, options);
         var poses = ModelFrames.Pose(scene, frames, ct);
-        return (scene, options, frames, poses, ModelFrames.Fit(poses));
+        return (scene, options, frames, poses, fit ?? ModelFrames.Fit(poses));
     }
 
     /// <summary>그림에 쓴 색(완전히 투명한 픽셀은 빼고): 많이 쓴 색부터 앞 <see cref="MaxShownColors"/>개와 전체 색 수.</summary>

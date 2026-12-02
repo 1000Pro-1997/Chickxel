@@ -124,7 +124,7 @@ public static partial class AnimEngineExport
     {
         var curves = parts.Select(c =>
         {
-            if (c.Property is not { } p || Moving(o, p) is not { } track) return null;
+            if (c.Property is not { } p || Moving(o, p, AnimCurves.HermiteExact) is not { } track) return null;
             var keys = AnimCurves.Map(AnimCurves.Clip(AnimCurves.FromTrack(track, fps), end), c.Scale);
             return AnimCurves.IsFlat(keys) ? null : keys;
         }).ToArray();
@@ -142,8 +142,8 @@ public static partial class AnimEngineExport
     private static List<HermiteKey>? UnityAlpha(Item item, double fps, int length, double end)
     {
         var chain = item.SelfAndAncestors().ToList();
-        bool ancestorsMove = chain.Skip(1).Any(a => Moving(a.Object, AnimProperty.Opacity) is not null);
-        var own = Moving(item.Object, AnimProperty.Opacity);
+        bool ancestorsMove = chain.Skip(1).Any(a => Moving(a.Object, AnimProperty.Opacity, AnimCurves.HermiteExact) is not null);
+        var own = Moving(item.Object, AnimProperty.Opacity, AnimCurves.HermiteExact);
         if (!ancestorsMove && own is null) return null;
         List<HermiteKey> keys;
         if (!ancestorsMove && OpacityInRange(own!))

@@ -30,13 +30,18 @@ internal sealed class AnimationEditor : DialogBase
     private readonly AnimationStage _stage;
     private readonly AnimationTimeline _timeline;
     private readonly AnimationHierarchy _hierarchy;
-    private readonly ToggleButton _loop;
+    private readonly ToggleButton _loop, _graph;
+    /// <summary>프레임 사이도 이어 그리며 재생(<see cref="AppSettings.AnimSmoothPlayback"/>).</summary>
+    private readonly CheckBox _smooth = Ui.Check(UiStrings.Anim_Smooth, App.Settings.AnimSmoothPlayback);
     private readonly Dictionary<AnimTool, ToggleButton> _toolButtons = new();
     private readonly Button _play;
     private readonly NumericUpDown _frameBox, _fps;
     /// <summary>길이(마지막 키 다음 칸까지 — 정하지 않고 키에서 나옴): "16프레임 · 0.67초".</summary>
     private readonly TextBlock _lengthText = new() { VerticalAlignment = VerticalAlignment.Center, Foreground = AppTheme.DimTextBrush };
     private readonly DispatcherTimer _timer = new();
+    /// <summary>재생 시계: 시작(또는 초당 프레임·이어 그리기를 바꾼) 때부터 흐른 시간 × 초당 프레임 = 나아간 프레임.</summary>
+    private readonly System.Diagnostics.Stopwatch _clock = new();
+    private double _playStart;
 
     // 인스펙터
     private readonly StackPanel _objectPanel = new() { Spacing = 2 };
@@ -114,6 +119,20 @@ internal sealed class AnimationEditor : DialogBase
         _play = Ui.IconButton(VectorIcon.Play, UiStrings.Anim_Play, (_, _) => TogglePlay());
         _loop = new ToggleButton { Content = new IconView(VectorIcon.Repeat) { Width = 14, Height = 14 }, Padding = new Thickness(5, 4), IsChecked = true, Focusable = false }
             .Tip(UiStrings.Anim_LoopTip);
+        _smooth.Focusable = false;
+        _smooth.Tip(UiStrings.Anim_SmoothTip);
+        _smooth.IsCheckedChanged += (_, _) =>
+        {
+            App.Settings.AnimSmoothPlayback = _smooth.On();
+            App.Settings.Save();
+            if (_timer.IsEnabled) StartClock(Frame);
+        };
+        _graph = new ToggleButton { Content = new IconView(VectorIcon.ChartSpline) { Width = 14, Height = 14 }, Padding = new Thickness(5, 4), Focusable = false }
+            .Tip(UiStrings.Anim_GraphTip);
+        _graph.IsCheckedChanged += (_, _) =>
+        {
+            if (_timeline.GraphMode != _graph.On()) _timeline.ShowGraph(_graph.On());
+        };
         _frameBox = Ui.Num(0, 100000, 0, 64);
         _frameBox.ValueChanged += (_, _) =>
         {
@@ -124,7 +143,7 @@ internal sealed class AnimationEditor : DialogBase
         {
             if (_syncing) return;
             Change("fps", () => _scene.Fps = (int)_fps.NumValue());
-            if (_timer.IsEnabled) _timer.Interval = TimeSpan.FromSeconds(1.0 / _scene.Fps);
+            if (_timer.IsEnabled) StartClock(ViewFrame);
         };
         var transport = new WrapPanel
         {
@@ -137,13 +156,15 @@ internal sealed class AnimationEditor : DialogBase
                 _play,
                 Ui.IconButton(VectorIcon.ChevronRight, UiStrings.Anim_NextKey, (_, _) => JumpKey(1)),
                 Ui.IconButton(VectorIcon.SkipForward, UiStrings.Anim_Last, (_, _) => SetFrame(_scene.Length - 1)),
-                _loop,
+                _loop, _smooth,
                 Gap(),
                 Ui.Label(UiStrings.Anim_Frame), _frameBox,
                 Gap(),
                 Ui.Label(UiStrings.Anim_Length), _lengthText, Ui.InfoBadge(UiStrings.Anim_LengthInfo),
                 Gap(),
                 Ui.Label(UiStrings.Anim_Fps), _fps,
+                Gap(),
+                _graph,
             },
         };
         foreach (var c in transport.Children) c.VerticalAlignment = VerticalAlignment.Center;
@@ -196,7 +217,8 @@ internal sealed class AnimationEditor : DialogBase
             }
             return grid;
         }
-        Control Field(AnimProperty p, decimal min, decimal max, int decimals, decimal increment, string? unit = null)
+        // add = 더할 수 칸의 처음 값(null이면 더하기 칸 없음): 수 칸 + 단추 — 누르면 지금 값에 그 수를 더해 지금 프레임에 키
+        Control Field(AnimProperty p, decimal min, decimal max, int decimals, decimal increment, string? unit = null, decimal? add = null)
         {
             var box = Ui.Num(min, max, (decimal)AnimObject.DefaultValue(p) * (p == AnimProperty.Opacity ? 100 : 1), 76, decimals, increment);
             if (unit is not null) box.Unit(unit);
@@ -211,20 +233,27 @@ internal sealed class AnimationEditor : DialogBase
                 SetValue(o, p, v, "field:" + p);
             };
             _fields[p] = (box, mark);
-            return Ui.Row(box, key);
+            if (add is not { } start) return Ui.Row(box, key);
+            var amount = Ui.Num(min, max, start, 64, decimals, increment).Tip(UiStrings.Anim_AddValueAmountTip);
+            if (unit is not null) amount.Unit(unit);
+            var plus = Ui.IconButton(VectorIcon.Plus, UiStrings.Anim_AddValueTip, (_, _) =>
+            {
+                if (Selected is { } o) SetValue(o, p, o.Evaluate(p, Frame) + (float)amount.NumValue(), null);
+            });
+            return Ui.Row(box, key, amount, plus);
         }
         var objectBox = Ui.Group(UiStrings.Anim_GroupObject, Rows(
             (UiStrings.Anim_Name, _name),
             (UiStrings.Anim_Parent, Ui.Row(_parent, Ui.InfoBadge(UiStrings.Anim_ParentInfo))),
             ("", _visible)));
         var positionBox = Ui.Group(UiStrings.Anim_GroupPosition, Rows(
-            ("X", Field(AnimProperty.PositionX, -100000, 100000, 2, 1)),
-            ("Y", Field(AnimProperty.PositionY, -100000, 100000, 2, 1)),
-            ("Z", Field(AnimProperty.PositionZ, -100000, 100000, 2, 1))));
+            ("X", Field(AnimProperty.PositionX, -100000, 100000, 2, 1, add: 1)),
+            ("Y", Field(AnimProperty.PositionY, -100000, 100000, 2, 1, add: 1)),
+            ("Z", Field(AnimProperty.PositionZ, -100000, 100000, 2, 1, add: 1))));
         var rotationBox = Ui.Group(UiStrings.Anim_GroupRotation, Rows(
-            ("X", Field(AnimProperty.RotationX, -36000, 36000, 1, 5, "°")),
-            ("Y", Field(AnimProperty.RotationY, -36000, 36000, 1, 5, "°")),
-            ("Z", Field(AnimProperty.RotationZ, -36000, 36000, 1, 5, "°"))));
+            ("X", Field(AnimProperty.RotationX, -36000, 36000, 1, 5, "°", add: 15)),
+            ("Y", Field(AnimProperty.RotationY, -36000, 36000, 1, 5, "°", add: 15)),
+            ("Z", Field(AnimProperty.RotationZ, -36000, 36000, 1, 5, "°", add: 15))));
         var scaleBox = Ui.Group(UiStrings.Anim_GroupScale, Rows(
             (UiStrings.Anim_ScaleX, Field(AnimProperty.ScaleX, -100, 100, 2, 0.1m)),
             (UiStrings.Anim_ScaleY, Field(AnimProperty.ScaleY, -100, 100, 2, 0.1m)),
@@ -347,6 +376,33 @@ internal sealed class AnimationEditor : DialogBase
         _stage.InvalidateVisual();
     }
 
+    /// <summary>무대 손잡이 좌표계(유니티 Global·Local — X): true = 로컬(고른 오브젝트의 회전을 따른 축), false = 글로벌(장면 가로·세로).</summary>
+    internal bool LocalSpace { get; private set; } = App.Settings.AnimLocalSpace;
+
+    private readonly Button _spaceButton = new()
+    {
+        Padding = new Thickness(2),
+        Margin = new Thickness(1),
+        MinWidth = 0,
+        MinHeight = 0,
+        HorizontalAlignment = HorizontalAlignment.Center,
+        Focusable = false,
+    };
+
+    internal void ToggleSpace()
+    {
+        LocalSpace = !LocalSpace;
+        App.Settings.AnimLocalSpace = LocalSpace;
+        UpdateSpaceButton();
+        _stage.InvalidateVisual();
+    }
+
+    private void UpdateSpaceButton()
+    {
+        _spaceButton.Content = MainForm.IconImage(LocalSpace ? Icons.AnimLocal : Icons.AnimGlobal, Icons.Size);
+        ToolTip.SetTip(_spaceButton, LocalSpace ? UiStrings.Anim_SpaceLocal : UiStrings.Anim_SpaceGlobal);
+    }
+
     /// <summary>무대 왼쪽 세로 도구 막대(메인 그리기 화면과 같은 점 그림 아이콘 칸).</summary>
     private Control BuildToolBar()
     {
@@ -374,11 +430,24 @@ internal sealed class AnimationEditor : DialogBase
             _toolButtons[tool] = button;
             stack.Children.Add(button);
         }
+        // 도구 아래: 손잡이 좌표계(글로벌·로컬) 바꾸기
+        stack.Children.Add(new Border { Height = 1, Margin = new Thickness(4, 3), Background = AppTheme.BorderBrush });
+        _spaceButton.Click += (_, _) => ToggleSpace();
+        UpdateSpaceButton();
+        stack.Children.Add(_spaceButton);
         return EditorLayout.ToolBar(stack);
     }
 
-    /// <summary>타임라인에서 고른 키(오브젝트 id, 값 — null이면 오브젝트 줄의 그 프레임 키 모두, 프레임).</summary>
-    internal (string ObjectId, AnimProperty? Property, int Frame)? SelectedKey { get; set; }
+    /// <summary>타임라인에서 고른 키들(고른 오브젝트 것만 — 다른 오브젝트를 고르면 그 오브젝트 키만 남김).</summary>
+    internal HashSet<KeyRef> SelectedKeys { get; } = new();
+
+    /// <summary>그 줄(값 — null이면 오브젝트의 모든 값)의 키들, <paramref name="frame"/>이 있으면 그 프레임 것만.</summary>
+    internal static IEnumerable<KeyRef> KeysOf(AnimObject o, AnimProperty? property, int? frame = null)
+        => o.Tracks.Where(t => property is null || t.Key == property)
+            .SelectMany(t => t.Value.Keys.Where(k => frame is null || k.Frame == frame).Select(k => new KeyRef(o.Id, t.Key, k.Frame)));
+
+    /// <summary>타임라인 그래프 보기 단추를 그래프 보기 상태에 맞춘다.</summary>
+    internal void SyncGraphButton() => _graph.IsChecked = _timeline.GraphMode;
 
     /// <summary>고친 것이 있는지(저장하지 않음).</summary>
     internal bool Dirty => _dirty;
@@ -386,7 +455,7 @@ internal sealed class AnimationEditor : DialogBase
     internal void Select(AnimObject? o)
     {
         _selectedId = o?.Id;
-        if (SelectedKey is { } k && k.ObjectId != _selectedId) SelectedKey = null;
+        SelectedKeys.RemoveWhere(k => k.ObjectId != _selectedId);
         RefreshList();
         RefreshInspector();
         _stage.InvalidateVisual();
@@ -415,6 +484,7 @@ internal sealed class AnimationEditor : DialogBase
     {
         // 끝(마지막 키 다음 칸) 뒤로도 옮길 수 있다 — 거기서 값을 바꾸면 새 키가 생겨 길이가 늘어남
         Frame = Math.Clamp(frame, 0, MaxFrame);
+        ViewFrame = Frame;
         _syncing = true;
         try { _frameBox.Value = Frame; }
         finally { _syncing = false; }
@@ -422,6 +492,9 @@ internal sealed class AnimationEditor : DialogBase
         _stage.InvalidateVisual();
         _timeline.InvalidateVisual();
     }
+
+    /// <summary>무대에 보이는 시점(프레임, 이어 그리며 재생하는 동안은 소수 — 아니면 <see cref="Frame"/>).</summary>
+    internal double ViewFrame { get; private set; }
 
     /// <summary>지금 프레임으로 옮길 수 있는 끝(타임라인 눈금 끝과 같음).</summary>
     internal const int MaxFrame = 99999;
@@ -452,6 +525,25 @@ internal sealed class AnimationEditor : DialogBase
         RefreshAll();
     }
 
+    private bool _refreshQueued;
+
+    /// <summary>
+    /// 끄는 동안 고쳤다: 무대는 바로 다시 그리고, 계층·인스펙터·타임라인은 쌓인 입력을 다 처리한 뒤 한 번만 맞춘다(마우스가 움직일 때마다 칸을 다시 만들지 않게).
+    /// </summary>
+    internal void EditedLive()
+    {
+        _dirty = true;
+        _stage.InvalidateVisual();
+        if (_refreshQueued) return;
+        _refreshQueued = true;
+        Dispatcher.UIThread.Post(() =>
+        {
+            _refreshQueued = false;
+            UpdateTitle();
+            RefreshAll();
+        }, DispatcherPriority.Background);
+    }
+
     internal void Change(string? merge, Action mutate)
     {
         PushUndo(merge);
@@ -478,7 +570,7 @@ internal sealed class AnimationEditor : DialogBase
         _scene = from[^1];
         from.RemoveAt(from.Count - 1);
         _mergeKey = null;
-        SelectedKey = null;
+        SelectedKeys.Clear();
         _dirty = true;
         UpdateTitle();
         ShowFrame(Frame);
@@ -498,15 +590,20 @@ internal sealed class AnimationEditor : DialogBase
 
     // ───────────── 목록 ─────────────
 
-    /// <summary>목록을 마지막으로 만든 상태(오브젝트·이름·보이기·부모·그림) — 같으면 고른 줄만 맞춘다(끄는 동안 매번 다시 만들지 않게).</summary>
+    /// <summary>
+    /// 목록을 마지막으로 만든 장면과 상태(오브젝트·이름·보이기·부모·그림) — 같으면 고른 줄만 맞춘다(끄는 동안 매번 다시 만들지 않게). 장면이 바뀌면(실행 취소·열기 —
+    /// 오브젝트가 사본으로 바뀜) 글자가 같아도 다시 만든다(목록이 옛 오브젝트를 들고 있으면 고른 줄이 칠해지지 않음).
+    /// </summary>
     private string _listSignature = "";
+    private AnimScene? _listScene;
 
     private void RefreshList()
     {
         var signature = string.Join("|", _scene.Objects.Select(o => $"{o.Id}:{o.Name}:{o.Visible}:{o.ParentId}:{o.Frames.FirstOrDefault()?.GetHashCode()}"));
-        if (signature != _listSignature)
+        if (signature != _listSignature || _scene != _listScene)
         {
             _listSignature = signature;
+            _listScene = _scene;
             _hierarchy.Rebuild();
         }
         if (Selected is { } o) _hierarchy.Reveal(o);
@@ -539,7 +636,7 @@ internal sealed class AnimationEditor : DialogBase
         foreach (var d in docs)
         {
             var item = new MenuItem { Header = d.Name };
-            item.Click += (_, _) => AddProject(d.Project(), null);
+            item.Click += (_, _) => AddProject(d.Project(), d.Name, null);
             fromDoc.Items.Add(item);
         }
         items.Add(fromDoc);
@@ -564,14 +661,22 @@ internal sealed class AnimationEditor : DialogBase
         foreach (var path in paths)
         {
             if (_loadFile(this, path, true) is not { } loaded || ImportObjects(loaded) is not { Count: > 0 } objects) continue;
-            if (at is { } p) Place(Roots(objects, DropOffset(n)), p);
+            if (at is { } p) Place(Roots(objects, DropOffset(n) + CenterOffset(loaded)), p);
             n++;
-            AddImported(objects, loaded.Project);
+            AddImported(objects, loaded.Project, path);
         }
     }
 
     /// <summary>여러 파일을 한 번에 놓을 때 <paramref name="index"/>번째 파일을 비끼는 거리(장면 좌표).</summary>
     private static Vector DropOffset(int index) => new(index * 4, index * 4);
+
+    /// <summary>놓을 자리에 문서는 캔버스 가운데가 오게(뿌리 위치가 캔버스 피벗 기준이므로 피벗에서 가운데까지 거꾸로 옮김). 그림은 피벗이 이미 가운데.</summary>
+    private static Vector CenterOffset(AnimationImport loaded)
+    {
+        if (loaded.Project is not { } project) return default;
+        var pivot = project.GetFramePivot(0);
+        return new Vector(project.Width * (pivot.X - 0.5), project.Height * (0.5 - pivot.Y));
+    }
 
     private static List<string> DroppedFiles(DragEventArgs e)
         => e.DataTransfer.TryGetFiles()?.Select(f => f.TryGetLocalPath()).OfType<string>()
@@ -604,7 +709,7 @@ internal sealed class AnimationEditor : DialogBase
         => [.. objects.Where(o => o.ParentId is null)
             .Select(o => (o, new Vector(o.BaseValue(AnimProperty.PositionX), o.BaseValue(AnimProperty.PositionY)) + offset))];
 
-    /// <summary>뿌리 오브젝트를 <paramref name="at"/>(장면 좌표)으로 옮긴다: 그림은 피벗이, 문서는 캔버스 피벗이 그 자리에 온다.</summary>
+    /// <summary>뿌리 오브젝트를 <paramref name="at"/>(장면 좌표)으로 옮긴다: 뿌리의 놓기 전 위치(장면 원점 기준)만큼 떨어져 놓인다.</summary>
     private static void Place(IEnumerable<(AnimObject Root, Vector Base)> roots, Vector at)
     {
         foreach (var (root, start) in roots)
@@ -616,9 +721,11 @@ internal sealed class AnimationEditor : DialogBase
 
     /// <summary>
     /// 만든 오브젝트를 장면 맨 앞에 넣고 첫 뿌리를 고른다. 그림 오브젝트 이름은 겹치지 않게 바꾼다. 문서이고 장면이 비어 있었으면 유닛당 픽셀을 그 문서 값으로.
+    /// 넣어 온 곳(<paramref name="source"/> — 파일 경로나 문서 이름)을 오브젝트마다 적는다(계층 목록의 색 띠).
     /// </summary>
-    private void AddImported(List<AnimObject> objects, SpriteProject? project)
+    private void AddImported(List<AnimObject> objects, SpriteProject? project, string source)
     {
+        foreach (var o in objects) o.Source = source;
         if (project is null)
             foreach (var o in objects) o.Name = UniqueName(o.Name);
         bool first = _scene.Objects.Count == 0;
@@ -630,13 +737,13 @@ internal sealed class AnimationEditor : DialogBase
         Select(objects.First(o => o.ParentId is null));
     }
 
-    /// <summary>열린 문서를 레이어 그대로 넣는다(문서의 캔버스 피벗이 <paramref name="at"/>, 없으면 장면 원점에).</summary>
-    private void AddProject(SpriteProject project, Vector? at)
+    /// <summary>열린 문서(이름 <paramref name="source"/>)를 레이어 그대로 넣는다(문서의 캔버스 피벗이 <paramref name="at"/>, 없으면 장면 원점에).</summary>
+    private void AddProject(SpriteProject project, string source, Vector? at)
     {
         var objects = AnimProjectImport.FromProject(project);
         if (objects.Count == 0) return;
         if (at is { } p) Place(Roots(objects, default), p);
-        AddImported(objects, project);
+        AddImported(objects, project, source);
     }
 
     // ───────────── 끌어 놓기 미리보기 ─────────────
@@ -670,7 +777,7 @@ internal sealed class AnimationEditor : DialogBase
             foreach (var path in files)
             {
                 if (_loadFile(this, path, false) is not { } loaded || ImportObjects(loaded) is not { Count: > 0 } imported) continue;
-                _dropRoots.AddRange(Roots(imported, DropOffset(n)));
+                _dropRoots.AddRange(Roots(imported, DropOffset(n) + CenterOffset(loaded)));
                 n++;
                 objects.AddRange(imported);
             }
@@ -745,7 +852,7 @@ internal sealed class AnimationEditor : DialogBase
     private void AddSelectedDocument()
     {
         if (_docList.SelectedItem is not ListBoxItem { Tag: AnimationSource d }) return;
-        AddProject(d.Project(), null);
+        AddProject(d.Project(), d.Name, null);
     }
 
     private string UniqueName(string name)
@@ -791,6 +898,9 @@ internal sealed class AnimationEditor : DialogBase
 
     // ───────────── 인스펙터 ─────────────
 
+    /// <summary>부모 목록을 마지막으로 만든 상태(고른 오브젝트·고를 수 있는 부모 id와 이름).</summary>
+    private string _parentKey = "";
+
     private void RefreshInspector()
     {
         _syncing = true;
@@ -802,11 +912,18 @@ internal sealed class AnimationEditor : DialogBase
             {
                 if (!_name.IsFocused) _name.Text = o.Name;
                 _visible.IsChecked = o.Visible;
-                _parent.Items.Clear();
-                _parent.Items.Add(new ComboBoxItem { Content = UiStrings.Anim_ParentNone, Tag = null });
-                foreach (var p in _scene.Objects)
-                    if (p != o && _scene.CanParent(o, p)) _parent.Items.Add(new ComboBoxItem { Content = p.Name, Tag = p.Id });
-                _parent.SelectedItem = _parent.Items.OfType<ComboBoxItem>().FirstOrDefault(i => (string?)i.Tag == o.ParentId);
+                var parents = _scene.Objects.Where(p => p != o && _scene.CanParent(o, p)).ToList();
+                // 고를 수 있는 부모가 그대로면 목록을 다시 만들지 않는다(끄는 동안 매번 만들면 느림)
+                var parentKey = o.Id + "\n" + string.Join("\n", parents.Select(p => p.Id + ":" + p.Name));
+                if (parentKey != _parentKey)
+                {
+                    _parentKey = parentKey;
+                    _parent.Items.Clear();
+                    _parent.Items.Add(new ComboBoxItem { Content = UiStrings.Anim_ParentNone, Tag = null });
+                    foreach (var p in parents) _parent.Items.Add(new ComboBoxItem { Content = p.Name, Tag = p.Id });
+                }
+                if ((_parent.SelectedItem as ComboBoxItem)?.Tag as string != o.ParentId || _parent.SelectedItem is null)
+                    _parent.SelectedItem = _parent.Items.OfType<ComboBoxItem>().FirstOrDefault(i => (string?)i.Tag == o.ParentId);
                 foreach (var (p, (box, mark)) in _fields)
                 {
                     float v = o.Evaluate(p, Frame);
@@ -912,34 +1029,86 @@ internal sealed class AnimationEditor : DialogBase
         });
     }
 
-    /// <summary>타임라인에서 고른 키를 지운다(오브젝트 줄이면 그 프레임의 키 모두).</summary>
-    internal void DeleteSelectedKey()
+    /// <summary>고른 키를 지운다.</summary>
+    internal void DeleteSelectedKeys()
     {
-        if (SelectedKey is not { } k || _scene.Find(k.ObjectId) is not { } o) return;
-        Change(null, () =>
+        if (SelectedKeys.Count == 0) return;
+        var keys = SelectedKeys.ToList();
+        SelectedKeys.Clear();
+        Change(null, () => DeleteKeys(keys));
+    }
+
+    /// <summary>그 줄(값 — null이면 오브젝트의 모든 값)의 키를 지운다. <paramref name="frame"/>이 있으면 그 프레임 키만.</summary>
+    internal void DeleteRowKeys(AnimObject o, AnimProperty? property, int? frame)
+    {
+        var keys = KeysOf(o, property, frame).ToList();
+        if (keys.Count == 0) return;
+        SelectedKeys.ExceptWith(keys);
+        Change(null, () => DeleteKeys(keys));
+    }
+
+    /// <summary>키를 지운다. 키가 모두 없어진 값은 지금 프레임에 보이던 값을 기본값으로 남긴다.</summary>
+    private void DeleteKeys(IEnumerable<KeyRef> keys)
+    {
+        foreach (var group in keys.GroupBy(k => (k.ObjectId, k.Property)))
         {
-            foreach (var (p, t) in o.Tracks.ToList())
-            {
-                if (k.Property is { } only && only != p) continue;
-                float now = o.Evaluate(p, k.Frame);
-                if (t.Remove(k.Frame) && t.Keys.Count == 0)
-                {
-                    o.Tracks.Remove(p);
-                    o.Values[p] = now;
-                }
-            }
-        });
-        SelectedKey = null;
+            var (id, p) = group.Key;
+            if (_scene.Find(id) is not { } o || o.TrackOf(p) is not { } track) continue;
+            float now = o.Evaluate(p, Frame);
+            foreach (var k in group) track.Remove(k.Frame);
+            if (track.Keys.Count > 0) continue;
+            o.Tracks.Remove(p);
+            o.Values[p] = now;
+        }
+    }
+
+    /// <summary>그 줄(값 — null이면 오브젝트의 모든 값)의 키를 모두 고른다.</summary>
+    internal void SelectRowKeys(AnimObject o, AnimProperty? property)
+    {
+        Select(o);
+        SelectedKeys.Clear();
+        SelectedKeys.UnionWith(KeysOf(o, property));
         _timeline.InvalidateVisual();
     }
 
-    /// <summary>키의 모양(다음 키까지 바뀌는 모양)을 바꾼다(오브젝트 줄이면 그 프레임의 키 모두).</summary>
-    internal void SetEase(AnimObject o, AnimProperty? property, int frame, AnimEase ease)
+    /// <summary>키들의 모양(다음 키까지 바뀌는 모양)을 바꾼다.</summary>
+    internal void SetEase(IReadOnlyCollection<KeyRef> keys, AnimEase ease)
         => Change(null, () =>
         {
-            foreach (var (p, t) in o.Tracks)
-                if ((property is null || property == p) && t.At(frame) is { } key) t.Set(key with { Ease = ease });
+            foreach (var k in keys)
+                if (_scene.Find(k.ObjectId)?.TrackOf(k.Property) is { } t && t.At(k.Frame) is { } key) t.Set(key with { Ease = ease });
         });
+
+    /// <summary>
+    /// 키 묶음(<paramref name="originals"/> — 처음 자리의 키)을 프레임 <paramref name="frameDelta"/>, 값 <paramref name="valueDelta"/>만큼 옮긴 자리에 둔다
+    /// (지금은 처음 자리에서 <paramref name="currentDelta"/>프레임 옮긴 자리에 있음). 옮길 자리에 묶음 밖 키가 있거나 0 프레임 앞으로 나가면 false(그대로).
+    /// 옮기면 <paramref name="pushUndo"/>일 때 먼저 실행 취소 사본을 남기고, 고른 키를 새 자리로 바꾼다. 다시 그리기는 부르는 쪽이.
+    /// </summary>
+    internal bool PlaceKeys(IReadOnlyList<(KeyRef Ref, AnimKey Key)> originals, int currentDelta, int frameDelta, float valueDelta, bool pushUndo)
+    {
+        if (originals.Count == 0 || originals.Any(x => x.Key.Frame + frameDelta < 0)) return false;
+        var groups = new List<(AnimTrack Track, List<(KeyRef Ref, AnimKey Key)> Keys)>();
+        foreach (var group in originals.GroupBy(x => (x.Ref.ObjectId, x.Ref.Property)))
+        {
+            if (_scene.Find(group.Key.ObjectId)?.TrackOf(group.Key.Property) is not { } track) return false;
+            var moving = group.Select(x => x.Key.Frame + currentDelta).ToHashSet();
+            if (group.Any(x => !moving.Contains(x.Key.Frame + frameDelta) && track.At(x.Key.Frame + frameDelta) is not null)) return false;
+            groups.Add((track, group.ToList()));
+        }
+        if (pushUndo) PushUndo();
+        SelectedKeys.Clear();
+        foreach (var (track, keys) in groups)
+        {
+            foreach (var x in keys) track.Remove(x.Key.Frame + currentDelta);
+            foreach (var x in keys)
+            {
+                int frame = x.Key.Frame + frameDelta;
+                track.Set(x.Key with { Frame = frame, Value = valueDelta == 0 ? x.Key.Value : MathF.Round(x.Key.Value + valueDelta, 3) });
+                SelectedKeys.Add(x.Ref with { Frame = frame });
+            }
+        }
+        return true;
+    }
 
     /// <summary>앞(-1)·뒤(+1)의 키 프레임으로(고른 오브젝트가 있으면 그 오브젝트 키, 없으면 모든 키).</summary>
     private void JumpKey(int dir)
@@ -961,9 +1130,18 @@ internal sealed class AnimationEditor : DialogBase
             return;
         }
         if (Frame >= _scene.Length - 1) ShowFrame(0);
-        _timer.Interval = TimeSpan.FromSeconds(1.0 / Math.Max(1, _scene.Fps));
+        StartClock(Frame);
         _timer.Start();
         _play.Content = new IconView(VectorIcon.Pause) { Width = 14, Height = 14 };
+    }
+
+    /// <summary>재생 시계를 <paramref name="from"/>(프레임)에서 다시 잰다(재생 시작·초당 프레임이나 이어 그리기를 바꿈).</summary>
+    private void StartClock(double from)
+    {
+        _playStart = from;
+        _clock.Restart();
+        // 이어 그리면 화면 새로 고침 빠르기로, 아니면 한 프레임마다
+        _timer.Interval = TimeSpan.FromSeconds(_smooth.On() ? 1.0 / 60 : 1.0 / Math.Max(1, _scene.Fps));
     }
 
     private void StopPlayback()
@@ -971,13 +1149,31 @@ internal sealed class AnimationEditor : DialogBase
         if (!_timer.IsEnabled) return;
         _timer.Stop();
         _play.Content = new IconView(VectorIcon.Play) { Width = 14, Height = 14 };
+        if (ViewFrame == Frame) return;
+        ViewFrame = Frame;
+        _stage.InvalidateVisual();
     }
 
+    /// <summary>
+    /// 재생 한 걸음: 시계로 지금 시점(프레임, 소수)을 셈 — 반복이면 길이마다 처음으로, 아니면 마지막 프레임에서 멈춤.
+    /// 이어 그리면 무대는 그 시점 그대로(키 사이 값), 프레임 칸·타임라인은 그 시점이 든 프레임. 아니면 프레임 하나씩.
+    /// </summary>
     private void Tick()
     {
-        if (Frame + 1 < _scene.Length) ShowFrame(Frame + 1);
-        else if (_loop.On()) ShowFrame(0);
-        else StopPlayback();
+        int length = Math.Max(1, _scene.Length);
+        double at = _playStart + _clock.Elapsed.TotalSeconds * Math.Max(1, _scene.Fps);
+        if (!_loop.On() && at >= length - 1)
+        {
+            ShowFrame(length - 1);
+            StopPlayback();
+            return;
+        }
+        at %= length;
+        if (!_smooth.On()) at = Math.Floor(at);
+        if ((int)at != Frame) ShowFrame((int)at);
+        if (ViewFrame == at) return;
+        ViewFrame = at;
+        _stage.InvalidateVisual();
     }
 
     // ───────────── 키보드 ─────────────
@@ -993,6 +1189,7 @@ internal sealed class AnimationEditor : DialogBase
             case Key.E when !cmd: SetTool(AnimTool.Rotate); break;
             case Key.R when !cmd: SetTool(AnimTool.Scale); break;
             case Key.P when !cmd: SetTool(AnimTool.Pivot); break;
+            case Key.X when !cmd: ToggleSpace(); break;
             case Key.Z when cmd && shift:
             case Key.Y when cmd: Redo(); break;
             case Key.S when cmd: SaveFile(shift); break;
@@ -1003,8 +1200,11 @@ internal sealed class AnimationEditor : DialogBase
             case Key.OemPeriod when !cmd: JumpKey(1); break;
             case Key.K when !cmd: KeyAll(); break;
             case Key.D when cmd: DuplicateSelected(); break;
+            case Key.A when cmd:
+                if (Selected is { } all) SelectRowKeys(all, null);
+                break;
             case Key.Delete or Key.Back when !cmd:
-                if (SelectedKey is not null) DeleteSelectedKey();
+                if (SelectedKeys.Count > 0) DeleteSelectedKeys();
                 else RemoveSelected();
                 break;
             default: return;
@@ -1060,7 +1260,7 @@ internal sealed class AnimationEditor : DialogBase
         _undo.Clear();
         _redo.Clear();
         _selectedId = null;
-        SelectedKey = null;
+        SelectedKeys.Clear();
         UpdateTitle();
         SetFrame(0);
         _stage.Fit();

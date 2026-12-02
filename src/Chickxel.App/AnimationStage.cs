@@ -10,7 +10,8 @@ namespace Chickxel.App;
 internal enum AnimTool { Move, Rotate, Scale, Pivot }
 
 /// <summary>
-/// 애니메이션 무대: 지금 프레임의 장면을 화면 크기로 그린다(<see cref="AnimRenderer"/> — 내보내기와 같은 그리기, 픽셀은 가까운 픽셀로 돌고 움직임).
+/// 애니메이션 무대: 지금 프레임의 장면을 화면에 그린다 — 자리·모양은 <see cref="AnimRenderer.Layout"/>(내보내기와 같음), 그리기는 그림마다 원근 변환을 걸어
+/// 화면 그리기(GPU)에 맡긴다(가까운 픽셀 — 픽셀이 네모 그대로 돌고 움직임). 끄는 동안 화면 전체를 CPU로 다시 칠하지 않게.
 /// 무대(출력 범위) 밖은 어둡게 덮고, 고른 오브젝트는 테두리·피벗과 지금 도구의 손잡이(옮기기 화살표·돌리기 원·크기 손잡이). 고르기는 계층 목록에서만 —
 /// 무대에서 끌면 고른 오브젝트에 지금 도구를 쓰고 지금 프레임에 키가 생긴다(<see cref="AnimObject.Set"/>). 손잡이(X·Y 화살표·크기 손잡이)를 잡으면 그 축만,
 /// Shift = 옮기기는 한 축·돌리기는 15°·크기는 가로세로 같이. 가운데 단추·Space+끌기 = 화면 옮기기, 휠 = 확대·축소.
@@ -28,20 +29,21 @@ internal sealed class AnimationStage : Control
     private static readonly IBrush YBrush = new SolidColorBrush(Color.FromRgb(110, 200, 90));
     private static readonly IPen XPen = new Pen(XBrush, 2.5), YPen = new Pen(YBrush, 2.5);
     private static readonly IPen RingPen = new Pen(new SolidColorBrush(Color.FromRgb(90, 150, 235)), 2);
+    private static readonly IPen TickPen = new Pen(new SolidColorBrush(Color.FromRgb(90, 150, 235)), 1.5);
+    /// <summary>돌리기 기준선(오브젝트 X축 방향)과 끄기 시작한 때의 기준선(옅게).</summary>
+    private static readonly IPen AnglePen = new Pen(Brushes.White, 2), StartAnglePen = new Pen(new SolidColorBrush(Color.FromArgb(110, 255, 255, 255)), 1.5);
     /// <summary>손잡이 길이(DIP)·돌리기 원 반지름·손잡이를 잡는 거리.</summary>
     private const double Arm = 56, Ring = 48, Grab = 7;
 
     private readonly AnimationEditor _ed;
-    private PixelImage? _buffer;
-    private WriteableBitmap? _bitmap;
+    /// <summary>오브젝트 그림의 비트맵(그림이 바뀌지 않으니 그림마다 한 번 만듦 — 장면에서 빠진 그림은 <see cref="PruneBitmaps"/>가 버림).</summary>
+    private readonly Dictionary<PixelImage, WriteableBitmap> _bitmaps = new(ReferenceEqualityComparer.Instance);
+    private int _bitmapLimit = 64;
     /// <summary>그림 픽셀 하나가 화면 몇 DIP인지(0 = 아직 맞추지 않음).</summary>
     private double _zoom;
     /// <summary>무대 가운데가 화면 가운데에서 떨어진 정도(DIP).</summary>
     private Vector _pan;
     private List<AnimQuad> _quads = [];
-    /// <summary>끌어 놓기 미리보기를 그리는 버퍼(미리보기가 있는 동안만).</summary>
-    private PixelImage? _dropBuffer;
-    private WriteableBitmap? _dropBitmap;
     private IReadOnlyList<AnimObject>? _dropPreview;
 
     /// <summary>잡은 축(None = 둘 다·크기면 가로세로 같이).</summary>
@@ -54,6 +56,10 @@ internal sealed class AnimationStage : Control
     private Vector3 _pivotApplied;
     private Matrix4x4 _toParent = Matrix4x4.Identity;
     private double _perspectiveScale = 1;
+    /// <summary>누른 때 손잡이 X·Y축의 화면 방향(<see cref="HandleAxes"/> — 끄는 동안 그대로).</summary>
+    private Vector _ux = new(1, 0), _uy = new(0, -1);
+    /// <summary>돌리기를 누른 때 오브젝트 X축의 화면 방향(끄는 동안 처음 기준선으로 옅게 그림).</summary>
+    private Vector _rotateStart = new(1, 0);
 
     public AnimationStage(AnimationEditor editor)
     {
@@ -71,12 +77,6 @@ internal sealed class AnimationStage : Control
         set
         {
             _dropPreview = value;
-            if (value is null)
-            {
-                _dropBuffer = null;
-                _dropBitmap?.Dispose();
-                _dropBitmap = null;
-            }
             InvalidateVisual();
         }
     }
@@ -114,25 +114,13 @@ internal sealed class AnimationStage : Control
         g.FillRectangle(scene.Background.A > 0 ? new SolidColorBrush(scene.Background.ToColor()) : AppTheme.BackBrush, new Rect(Bounds.Size));
         DrawGrid(g);
 
-        // 장면(배경은 위에서 칠했으므로 투명으로 그림) — 화면 실제 픽셀 크기로
-        double scaling = TopLevel.GetTopLevel(this)?.RenderScaling ?? 1;
-        int pw = Math.Max(1, (int)Math.Ceiling(Bounds.Width * scaling)), ph = Math.Max(1, (int)Math.Ceiling(Bounds.Height * scaling));
-        if (_buffer is null || _buffer.Width != pw || _buffer.Height != ph)
-        {
-            _buffer = new PixelImage(pw, ph);
-            _bitmap?.Dispose();
-            _bitmap = ImageUtil.NewBitmap(pw, ph);
-        }
-        var background = scene.Background;
-        scene.Background = Color32.Transparent;
-        try { AnimRenderer.Render(scene, _ed.Frame, _buffer, View(scaling)); }
-        finally { scene.Background = background; }
-        ImageUtil.CopyToBitmap(_buffer, _bitmap!);
-        g.DrawImage(_bitmap!, new Rect(0, 0, pw, ph), new Rect(0, 0, pw / scaling, ph / scaling));
-        DrawDropPreview(g, scene, scaling, pw, ph);
+        // 장면: 그림마다 원근 변환(그림 픽셀 → 화면)을 걸어 비트맵을 가까운 픽셀로 그린다
+        _quads = AnimRenderer.Layout(scene, _ed.ViewFrame, View(1));
+        DrawQuads(g, _quads);
+        DrawDropPreview(g, scene);
+        PruneBitmaps(scene);
 
         // 고른 오브젝트: 테두리(자손은 옅게 — 그룹을 고르면 묶인 그림이 보이게)와 지금 도구의 손잡이
-        _quads = AnimRenderer.Layout(scene, _ed.Frame, View(1));
         if (_ed.Selected is { } sel)
         {
             foreach (var quad in _quads)
@@ -140,7 +128,11 @@ internal sealed class AnimationStage : Control
                 if (quad.Object == sel) DrawQuad(g, quad, SelectPen);
                 else if (IsDescendant(scene, quad.Object, sel)) DrawQuad(g, quad, ChildPen);
             }
-            if (PivotScreen(sel) is { } p) DrawGizmo(g, p);
+            if (PivotScreen(sel) is { } p)
+            {
+                var (ux, uy) = _editing ? (_ux, _uy) : HandleAxes(sel);
+                DrawGizmo(g, p, ux, uy);
+            }
         }
         if (scene.Objects.Count == 0)
             AppTheme.DrawText(g, UiStrings.Anim_StageEmpty, new Avalonia.Point(12, 10), AppTheme.DimTextBrush, 12);
@@ -148,21 +140,52 @@ internal sealed class AnimationStage : Control
     }
 
     /// <summary>끌어 놓기 미리보기: 미리보기 오브젝트만 든 장면(지금 장면의 카메라 그대로)을 반투명으로 그리고 테두리를 두른다.</summary>
-    private void DrawDropPreview(DrawingContext g, AnimScene scene, double scaling, int pw, int ph)
+    private void DrawDropPreview(DrawingContext g, AnimScene scene)
     {
         if (_dropPreview is not { Count: > 0 } preview) return;
         var ghost = new AnimScene { Fps = scene.Fps, Perspective = scene.Perspective, CameraDistance = scene.CameraDistance, Objects = [.. preview] };
-        if (_dropBuffer is null || _dropBuffer.Width != pw || _dropBuffer.Height != ph)
+        var quads = AnimRenderer.Layout(ghost, _ed.Frame, View(1));
+        using (g.PushOpacity(0.6)) DrawQuads(g, quads);
+        foreach (var quad in quads) DrawQuad(g, quad, SelectPen);
+    }
+
+    /// <summary>그림들을 차례로(뒤 → 앞) 그린다: 그림 픽셀 → 화면 원근 사상을 변환 행렬로 걸고, 가까운 픽셀·각진 가장자리로.</summary>
+    private void DrawQuads(DrawingContext g, IReadOnlyList<AnimQuad> quads)
+    {
+        using var options = g.PushRenderOptions(new RenderOptions { BitmapInterpolationMode = BitmapInterpolationMode.None, EdgeMode = EdgeMode.Aliased });
+        foreach (var q in quads)
         {
-            _dropBuffer = new PixelImage(pw, ph);
-            _dropBitmap?.Dispose();
-            _dropBitmap = ImageUtil.NewBitmap(pw, ph);
+            if (AnimRenderer.Homography(q.Corners, q.Image.Width, q.Image.Height) is not { } h) continue;
+            // 행 우선 열벡터 사상 → Avalonia 행렬(행벡터 [u v 1] × M)
+            using var transform = g.PushTransform(new Matrix(h[0], h[3], h[6], h[1], h[4], h[7], h[2], h[5], h[8]));
+            using var opacity = g.PushOpacity(q.Opacity);
+            var rect = new Rect(0, 0, q.Image.Width, q.Image.Height);
+            g.DrawImage(BitmapOf(q.Image), rect, rect);
         }
-        AnimRenderer.Render(ghost, _ed.Frame, _dropBuffer, View(scaling));
-        ImageUtil.CopyToBitmap(_dropBuffer, _dropBitmap!);
-        using (g.PushOpacity(0.6))
-            g.DrawImage(_dropBitmap!, new Rect(0, 0, pw, ph), new Rect(0, 0, pw / scaling, ph / scaling));
-        foreach (var quad in AnimRenderer.Layout(ghost, _ed.Frame, View(1))) DrawQuad(g, quad, SelectPen);
+    }
+
+    private WriteableBitmap BitmapOf(PixelImage image)
+    {
+        if (!_bitmaps.TryGetValue(image, out var bmp))
+        {
+            bmp = ImageUtil.NewBitmap(image.Width, image.Height);
+            ImageUtil.CopyToBitmap(image, bmp);
+            _bitmaps[image] = bmp;
+        }
+        return bmp;
+    }
+
+    /// <summary>비트맵이 늘면 장면·미리보기에 더는 없는 그림의 비트맵을 버린다(실행 취소로 돌아올 그림은 다시 만듦).</summary>
+    private void PruneBitmaps(AnimScene scene)
+    {
+        if (_bitmaps.Count <= _bitmapLimit) return;
+        var live = scene.Objects.Concat(_dropPreview ?? []).SelectMany(o => o.Frames).ToHashSet(ReferenceEqualityComparer.Instance);
+        foreach (var image in _bitmaps.Keys.Where(i => !live.Contains(i)).ToList())
+        {
+            _bitmaps[image].Dispose();
+            _bitmaps.Remove(image);
+        }
+        _bitmapLimit = Math.Max(64, _bitmaps.Count * 2);
     }
 
     private static bool IsDescendant(AnimScene scene, AnimObject o, AnimObject ancestor)
@@ -212,32 +235,58 @@ internal sealed class AnimationStage : Control
     private Avalonia.Point? PivotScreen(AnimObject o)
     {
         var scene = _ed.Scene;
-        var world = scene.WorldMatrix(o, _ed.Frame);
+        var world = scene.WorldMatrix(o, _ed.ViewFrame);
         var p = Vector3.Transform(new Vector3(o.PivotX, o.PivotY, 0), world);
         return AnimRenderer.Project(scene, View(1), p, out var s) ? new Avalonia.Point(s.X, s.Y) : null;
     }
 
-    /// <summary>지금 도구의 손잡이를 피벗 자리에 그린다.</summary>
-    private void DrawGizmo(DrawingContext g, Avalonia.Point p)
+    /// <summary>
+    /// 손잡이 축의 화면 방향(단위 — 화면 위가 -y): 글로벌이면 가로·위, 로컬이면 고른 오브젝트의 X축·위(-Y)축을 화면에 비춘 방향(<see cref="ObjectAxes"/>).
+    /// </summary>
+    private (Vector X, Vector Y) HandleAxes(AnimObject o) => _ed.LocalSpace ? ObjectAxes(o) : (new Vector(1, 0), new Vector(0, -1));
+
+    /// <summary>오브젝트의 X축·위(-Y)축을 화면에 비춘 방향(단위, 비출 수 없으면 화면 가로·위).</summary>
+    private (Vector X, Vector Y) ObjectAxes(AnimObject o)
+    {
+        (Vector X, Vector Y) screen = (new Vector(1, 0), new Vector(0, -1));
+        var scene = _ed.Scene;
+        var world = scene.WorldMatrix(o, _ed.ViewFrame);
+        var view = View(1);
+        if (!AnimRenderer.Project(scene, view, Vector3.Transform(new Vector3(o.PivotX, o.PivotY, 0), world), out var p0)) return screen;
+        return (Dir(1, 0) ?? screen.X, Dir(0, -1) ?? screen.Y);
+
+        Vector? Dir(float x, float y)
+        {
+            if (!AnimRenderer.Project(scene, view, Vector3.Transform(new Vector3(o.PivotX + x, o.PivotY + y, 0), world), out var p1)) return null;
+            var d = new Vector(p1.X - p0.X, p1.Y - p0.Y);
+            double length = Math.Sqrt(Dot(d, d));
+            return length < 1e-6 ? null : d / length;
+        }
+    }
+
+    private static double Dot(Vector a, Vector b) => a.X * b.X + a.Y * b.Y;
+
+    /// <summary>지금 도구의 손잡이를 피벗 자리에 그린다(<paramref name="ux"/>·<paramref name="uy"/> = 손잡이 X·Y축 화면 방향 — <see cref="HandleAxes"/>).</summary>
+    private void DrawGizmo(DrawingContext g, Avalonia.Point p, Vector ux, Vector uy)
     {
         switch (_ed.Tool)
         {
             case AnimTool.Move:
-                g.DrawLine(XPen, p, p + new Vector(Arm, 0));
-                g.DrawGeometry(XBrush, null, Triangle(p + new Vector(Arm + 8, 0), new Vector(1, 0)));
-                g.DrawLine(YPen, p, p + new Vector(0, -Arm));
-                g.DrawGeometry(YBrush, null, Triangle(p + new Vector(0, -Arm - 8), new Vector(0, -1)));
-                g.FillRectangle(new SolidColorBrush(Color.FromArgb(120, 255, 255, 255)), new Rect(p.X, p.Y - 16, 16, 16));
+                g.DrawLine(XPen, p, p + ux * Arm);
+                g.DrawGeometry(XBrush, null, Triangle(p + ux * (Arm + 8), ux));
+                g.DrawLine(YPen, p, p + uy * Arm);
+                g.DrawGeometry(YBrush, null, Triangle(p + uy * (Arm + 8), uy));
+                g.DrawGeometry(new SolidColorBrush(Color.FromArgb(120, 255, 255, 255)), null, Polygon(p, p + ux * 16, p + (ux + uy) * 16, p + uy * 16));
                 break;
             case AnimTool.Rotate:
-                g.DrawEllipse(null, RingPen, p, Ring, Ring);
+                DrawRotateGizmo(g, p, ObjectAxes(_ed.Selected!).X);
                 break;
             case AnimTool.Scale:
-                g.DrawLine(XPen, p, p + new Vector(Arm, 0));
-                g.FillRectangle(XBrush, new Rect(p.X + Arm - 4, p.Y - 5, 10, 10));
-                g.DrawLine(YPen, p, p + new Vector(0, -Arm));
-                g.FillRectangle(YBrush, new Rect(p.X - 5, p.Y - Arm - 4, 10, 10));
-                g.FillRectangle(Brushes.White, new Rect(p.X - 5, p.Y - 5, 10, 10));
+                g.DrawLine(XPen, p, p + ux * Arm);
+                g.DrawGeometry(XBrush, null, Square(p + ux * Arm, ux, uy, 5));
+                g.DrawLine(YPen, p, p + uy * Arm);
+                g.DrawGeometry(YBrush, null, Square(p + uy * Arm, ux, uy, 5));
+                g.DrawGeometry(Brushes.White, null, Square(p, ux, uy, 5));
                 return;
         }
         g.DrawEllipse(null, PivotPen, p, 4, 4);
@@ -245,28 +294,65 @@ internal sealed class AnimationStage : Control
         g.DrawLine(PivotPen, p - new Vector(0, 7), p + new Vector(0, 7));
     }
 
+    /// <summary>
+    /// 돌리기 손잡이: 원과 시계 눈금(15°마다, 45°마다 길게 — 화면 가로가 0°), 피벗에서 원까지 기준선(오브젝트 X축 방향). 끄는 동안은 처음 기준선을 옅게 함께.
+    /// </summary>
+    private void DrawRotateGizmo(DrawingContext g, Avalonia.Point p, Vector axis)
+    {
+        g.DrawEllipse(null, RingPen, p, Ring, Ring);
+        for (int i = 0; i < 24; i++)
+        {
+            double a = i * Math.PI / 12;
+            var dir = new Vector(Math.Cos(a), Math.Sin(a));
+            g.DrawLine(TickPen, p + dir * (Ring - (i % 3 == 0 ? 10 : 5)), p + dir * Ring);
+        }
+        if (_editing && _moved) g.DrawLine(StartAnglePen, p, p + _rotateStart * Ring);
+        g.DrawLine(AnglePen, p, p + axis * Ring);
+    }
+
     private static StreamGeometry Triangle(Avalonia.Point tip, Vector dir)
     {
         var side = new Vector(-dir.Y, dir.X) * 6;
         var back = tip - dir * 12;
+        return Polygon(tip, back + side, back - side);
+    }
+
+    /// <summary><paramref name="center"/> 둘레로 손잡이 축(<paramref name="ux"/>·<paramref name="uy"/>)을 따라 돈 네모(반 변 <paramref name="half"/>).</summary>
+    private static StreamGeometry Square(Avalonia.Point center, Vector ux, Vector uy, double half)
+        => Polygon(center + (-ux - uy) * half, center + (ux - uy) * half, center + (ux + uy) * half, center + (uy - ux) * half);
+
+    private static StreamGeometry Polygon(params Avalonia.Point[] points)
+    {
         var geo = new StreamGeometry();
         using var ctx = geo.Open();
-        ctx.BeginFigure(tip, true);
-        ctx.LineTo(back + side);
-        ctx.LineTo(back - side);
+        ctx.BeginFigure(points[0], true);
+        for (int i = 1; i < points.Length; i++) ctx.LineTo(points[i]);
         ctx.EndFigure(true);
         return geo;
     }
 
-    /// <summary>누른 점이 잡은 손잡이 축(옮기기·크기 도구의 X·Y 화살표, 아니면 None).</summary>
+    /// <summary>
+    /// 누른 점이 잡은 손잡이 축(옮기기·크기 도구의 X·Y 화살표, 아니면 None — 축은 <see cref="_ux"/>·<see cref="_uy"/>). 옮기기의 가운데 네모(피벗과 두 축 사이)는
+    /// 화살표 줄기와 겹쳐도 먼저 — 두 축 같이.
+    /// </summary>
     private Axis AxisAt(Avalonia.Point pivot, Avalonia.Point at)
     {
         if (_ed.Tool is not (AnimTool.Move or AnimTool.Scale)) return Axis.None;
         var d = at - pivot;
-        if (d.X > Grab && d.X < Arm + 16 && Math.Abs(d.Y) <= Grab) return Axis.X;
-        if (-d.Y > Grab && -d.Y < Arm + 16 && Math.Abs(d.X) <= Grab) return Axis.Y;
+        double a = Dot(d, _ux), b = Dot(d, _uy);
+        if (_ed.Tool == AnimTool.Move && a >= -2 && a <= 18 && b >= -2 && b <= 18) return Axis.None;
+        if (a > Grab && a < Arm + 16 && Math.Abs(b) <= Grab) return Axis.X;
+        if (b > Grab && b < Arm + 16 && Math.Abs(a) <= Grab) return Axis.Y;
         return Axis.None;
     }
+
+    /// <summary>화면에서 끈 만큼(<paramref name="d"/>)을 잡은 축 방향만 남긴다(None이면 그대로).</summary>
+    private Vector Along(Vector d, Axis axis) => axis switch
+    {
+        Axis.X => _ux * Dot(d, _ux),
+        Axis.Y => _uy * Dot(d, _uy),
+        _ => d,
+    };
 
     // ───────────── 마우스 ─────────────
 
@@ -289,6 +375,8 @@ internal sealed class AnimationStage : Control
         if (!point.Properties.IsLeftButtonPressed || _ed.Selected is not { } o || PivotScreen(o) is not { } pivot) return;
         var scene = _ed.Scene;
         int frame = _ed.Frame;
+        (_ux, _uy) = HandleAxes(o);
+        _rotateStart = ObjectAxes(o).X;
         _axis = AxisAt(pivot, _press);
         _startX = o.Evaluate(AnimProperty.PositionX, frame);
         _startY = o.Evaluate(AnimProperty.PositionY, frame);
@@ -328,12 +416,13 @@ internal sealed class AnimationStage : Control
         int frame = _ed.Frame;
         bool shift = e.KeyModifiers.HasFlag(KeyModifiers.Shift);
         // 손잡이 축 또는 Shift(많이 움직인 한 축)
-        var axis = _axis != Axis.None ? _axis : shift ? Math.Abs(d.X) >= Math.Abs(d.Y) ? Axis.X : Axis.Y : Axis.None;
+        var axis = _axis != Axis.None ? _axis : shift ? Math.Abs(Dot(d, _ux)) >= Math.Abs(Dot(d, _uy)) ? Axis.X : Axis.Y : Axis.None;
         switch (_ed.Tool)
         {
             case AnimTool.Move:
             {
-                var delta = ParentDelta(axis == Axis.Y ? 0 : d.X, axis == Axis.X ? 0 : d.Y);
+                var along = Along(d, axis);
+                var delta = ParentDelta(along.X, along.Y);
                 o.Set(AnimProperty.PositionX, MathF.Round(_startX + delta.X, 2), frame);
                 o.Set(AnimProperty.PositionY, MathF.Round(_startY + delta.Y, 2), frame);
                 break;
@@ -344,25 +433,38 @@ internal sealed class AnimationStage : Control
                 double deg = (a1 - a0) * 180 / Math.PI;
                 if (deg > 180) deg -= 360;
                 else if (deg < -180) deg += 360;
-                if (shift) deg = Math.Round(deg / 15) * 15;
-                o.Set(AnimProperty.RotationZ, (float)Math.Round(_startRot + deg, 1), frame);
+                // Shift = 15° 눈금에 맞춤(돌린 각도가 아니라 회전 값을 맞춰 눈금과 겹치게)
+                double rotation = _startRot + deg;
+                if (shift) rotation = Math.Round(rotation / 15) * 15;
+                o.Set(AnimProperty.RotationZ, (float)Math.Round(rotation, 1), frame);
                 break;
             }
             case AnimTool.Scale:
             {
-                // 오른쪽·위로 끌면 커짐(100 DIP = 배율 1만큼). 손잡이 없이 끌거나 Shift면 가로세로 같이
-                var scaleAxis = shift ? Axis.None : _axis;
-                double fx = 1 + d.X / 100, fy = 1 - d.Y / 100, both = 1 + (d.X - d.Y) / 100;
-                if (scaleAxis == Axis.None) fx = fy = both;
-                if (scaleAxis != Axis.Y) o.Set(AnimProperty.ScaleX, MathF.Round(_startScaleX * (float)fx, 3), frame);
-                if (scaleAxis != Axis.X) o.Set(AnimProperty.ScaleY, MathF.Round(_startScaleY * (float)fy, 3), frame);
+                // 손잡이 쪽으로 끌면 커짐(100 DIP = 배율 1만큼 — 글로벌이면 오른쪽·위). 손잡이 없이(가운데 네모) 끌면 가로세로 같이, Shift = 0.25 단위로 끊김
+                double ax = Dot(d, _ux), ay = Dot(d, _uy);
+                double fx = 1 + ax / 100, fy = 1 + ay / 100, both = 1 + (ax + ay) / 100;
+                if (_axis == Axis.None) fx = fy = both;
+                if (_axis != Axis.Y) o.Set(AnimProperty.ScaleX, ScaleValue(_startScaleX * fx, shift), frame);
+                if (_axis != Axis.X) o.Set(AnimProperty.ScaleY, ScaleValue(_startScaleY * fy, shift), frame);
                 break;
             }
             case AnimTool.Pivot:
-                MovePivot(o, ParentDelta(axis == Axis.Y ? 0 : d.X, axis == Axis.X ? 0 : d.Y), frame);
+            {
+                var along = Along(d, axis);
+                MovePivot(o, ParentDelta(along.X, along.Y), frame);
                 break;
+            }
         }
-        _ed.Edited();
+        _ed.EditedLive();
+    }
+
+    /// <summary>끌어 만든 배율 값: 소수 셋째 자리까지, <paramref name="snap"/>이면 0.25 단위(0이 되면 그 쪽 부호의 0.25 — 그림이 사라지지 않게).</summary>
+    private static float ScaleValue(double value, bool snap)
+    {
+        if (!snap) return (float)Math.Round(value, 3);
+        double snapped = Math.Round(value * 4) / 4;
+        return (float)(snapped != 0 ? snapped : value < 0 ? -0.25 : 0.25);
     }
 
     /// <summary>화면에서 옮긴 만큼(DIP)을 고른 오브젝트 부모 공간의 옮김으로.</summary>

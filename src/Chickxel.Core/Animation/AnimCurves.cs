@@ -7,9 +7,10 @@ namespace Chickxel.Core.Animation;
 internal readonly record struct HermiteKey(double Time, double Value, double InSlope, double OutSlope);
 
 /// <summary>
-/// 키 트랙(<see cref="AnimTrack"/>)을 키를 늘리지 않고 Hermite 곡선으로 옮긴다. 우리 모양(<see cref="AnimEase"/>)은 모두 3차 이하 다항식이라
+/// 키 트랙(<see cref="AnimTrack"/>)을 키를 늘리지 않고 Hermite 곡선으로 옮긴다. 3차 이하 다항식인 모양(<see cref="HermiteExact"/>)은
 /// 키마다 기울기만 맞추면 정확히 같은 곡선이 된다: 구간 A→B(값 차 dv, dt초)에서
-/// Linear 나감(A) = 들어옴(B) = dv/dt, EaseIn 0 · 2dv/dt, EaseOut 2dv/dt · 0, EaseInOut 0 · 0, Step 무한.
+/// Linear 나감(A) = 들어옴(B) = dv/dt, EaseIn 0 · 2dv/dt, EaseOut 2dv/dt · 0, EaseInOut 0 · 0, Step 무한,
+/// BackIn 0 · (3c₃ − 2c₁)dv/dt, BackOut (3c₃ − 2c₁)dv/dt · 0. 그 밖의 모양(출렁임·통통)은 먼저 프레임마다 키로 푼다(<see cref="AnimTrack.Baked"/>).
 /// 중간에 키를 넣어야 할 때(성분 곡선을 한 벡터 곡선으로 합칠 때·끝 자르기)는 그 시각의 값과 미분을 양쪽 기울기로 둬 3차 곡선을 나눈다 — 역시 정확하다.
 /// </summary>
 internal static class AnimCurves
@@ -17,26 +18,22 @@ internal static class AnimCurves
     /// <summary>같은 시각으로 볼 거리(초).</summary>
     private const double TimeEpsilon = 1e-9;
 
-    /// <summary>모양의 미분 Ease'(t)(0~1 진행 기준).</summary>
-    public static double EaseSlope(AnimEase ease, double t) => ease switch
-    {
-        AnimEase.EaseIn => 2 * t,
-        AnimEase.EaseOut => 2 - 2 * t,
-        AnimEase.EaseInOut => 6 * t - 6 * t * t,
-        AnimEase.Step => 0,
-        _ => 1,
-    };
+    /// <summary>Hermite 곡선(3차)으로 정확히 옮길 수 있는 모양.</summary>
+    public static bool HermiteExact(AnimEase ease) => ease is not (AnimEase.ElasticOut or AnimEase.BounceOut);
 
-    /// <summary>구간 하나의 앞 키 나가는 기울기와 뒤 키 들어오는 기울기(초당). 값이 그대로면 0(계단도).</summary>
+    /// <summary>구간 하나의 앞 키 나가는 기울기와 뒤 키 들어오는 기울기(초당). 값이 그대로면 0(계단도). <see cref="HermiteExact"/>인 모양만.</summary>
     public static (double Out, double In) SegmentSlopes(AnimEase ease, double dv, double dt)
     {
         if (dv == 0 || dt <= 0) return (0, 0);
+        const double back = 3 * AnimTrack.BackC3 - 2 * AnimTrack.BackC1;
         return ease switch
         {
             AnimEase.EaseIn => (0, 2 * dv / dt),
             AnimEase.EaseOut => (2 * dv / dt, 0),
             AnimEase.EaseInOut => (0, 0),
             AnimEase.Step => (double.PositiveInfinity, double.PositiveInfinity),
+            AnimEase.BackIn => (0, back * dv / dt),
+            AnimEase.BackOut => (back * dv / dt, 0),
             _ => (dv / dt, dv / dt),
         };
     }

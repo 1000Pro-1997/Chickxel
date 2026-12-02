@@ -14,9 +14,9 @@ public sealed partial class MainForm
     private PixelModel? _loosePixelModel;
 
     /// <summary>
-    /// 3D > 픽셀로 3D 만들기…(·'픽셀로 3D' 탭): 처음이면 지금 프레임의 보이는 그림(빈 둘레는 잘라 냄)을 정면으로 작업 화면 탭(또는 따로 뜬 창)에 연다.
-    /// 이미 열려 있으면 그것을 앞으로. '3D로 그리기'는 3D 모델 가져오기 창으로 넘겨 그린 프레임을 새 문서 탭으로 열고 그리기 화면으로 돌아간다(만들기는 탭에 그대로 —
-    /// 연습 예제만 닫음). 가져오기를 그만두면 만들기로 돌아간다. 닫을 때 그린 모델·색·팔레트를 메인 편집기로 돌려준다.
+    /// 3D > 픽셀로 3D 만들기…(·'픽셀로 3D' 탭): 작업 화면 탭(또는 따로 뜬 창)에 연다 — 처음이면 빈 캔버스(지금 문서 그림은 가져오지 않음 —
+    /// '그리기 탭에 열린 그림 가져오기'로 고름), 그 문서에서 전에 만들던 모델이 있으면 그것. 이미 열려 있으면 그것을 앞으로.
+    /// '3D로 그리기'는 '3D 모델' 탭으로 넘긴다(만들기는 탭에 그대로 — 연습 예제만 닫음). 닫을 때 그린 모델을 그 문서에 남긴다.
     /// </summary>
     private void ShowPixelModel() => ShowPixelModel(null);
 
@@ -33,16 +33,12 @@ public sealed partial class MainForm
         var project = practice ? null : _ctx.Project;
         PixelModel? model = practice ? new PixelModel(new PixelImage(24, 24), 16)
             : project is null ? _loosePixelModel : _pixelModels.TryGetValue(project, out var kept) ? kept : null;
-        if (model is null)
-        {
-            var front = project is null ? null : PixelModelFront(project, _ctx.CurrentFrame).Image;
-            front ??= new PixelImage(16, 16);
-            model = new PixelModel(front, Math.Clamp(front.Width, 1, PixelModel.MaxSize));
-        }
+        // 처음이면 빈 정면(16×16, 깊이 16)
+        model ??= new PixelModel(new PixelImage(16, 16), 16);
         string name = practice ? UiStrings.Tutorial_ExampleTitle
             : project is null ? "pixel-3d" : Path.GetFileNameWithoutExtension(project.DisplayName) + "-3d";
         var dlg = new PixelModelDialog(model, practice ? new Color32(255, 150, 64, 255) : _ctx.Primary, _ctx.RecentColors, _colors.Palettes, _colors.PickerMode, ToolKeyText,
-            practice ? null : PixelModelDocuments, RunCanvasShortcut);
+            practice ? null : PixelModelDocuments, RunCanvasShortcut, practice ? null : d => ExportPixelModel(d, name));
         if (!practice)
         {
             // 색(기본·보조·최근 색)과 팔레트는 그리기 화면과 실시간으로 같이 쓴다. 닫으면 그린 모델을 문서에 남긴다.
@@ -54,7 +50,13 @@ public sealed partial class MainForm
                 else _pixelModels.AddOrUpdate(project, dlg.Model);
             };
         }
-        dlg.Host(this, Workspace.PixelModel, r => r != DialogResult.OK || (RenderPixelModel(dlg, name) && practice), docked);
+        // '3D로 그리기'는 '3D 모델' 작업 화면으로 넘기고 이 창은 그대로(튜토리얼 연습 예제만 닫음)
+        dlg.Host(this, Workspace.PixelModel, r =>
+        {
+            if (r != DialogResult.OK) return true;
+            RenderPixelModel(dlg, name);
+            return practice;
+        }, docked);
     }
 
     /// <summary>
@@ -159,21 +161,37 @@ public sealed partial class MainForm
         };
     }
 
-    /// <summary>'3D로 그리기': 3D 모델 가져오기 창을 거쳐 그린 프레임을 새 문서 탭으로 열고 그리기 화면으로 간다. 열었으면 true.</summary>
-    private bool RenderPixelModel(PixelModelDialog dlg, string name)
+    /// <summary>
+    /// '3D로 그리기': 만든 모델을 '3D 모델' 작업 화면(3D 모델 가져오기 — 탭 안이나 따로 뜬 창, 다른 도구와 같은 규칙)으로 넘기고 그 화면으로 간다.
+    /// 만들기 미리보기와 같은 그림으로 시작한다(크기·각도·빛·다듬기·외곽선, 맞춤 범위 = 칸 상자). 이미 열려 있으면 보던 모델 대신 이 모델.
+    /// 가져오기를 누르면 <see cref="ImportModel"/>이 그린 프레임을 새 문서 탭으로 연다. 픽셀로 3D 만들기 창은 그대로 둔다.
+    /// </summary>
+    private void RenderPixelModel(PixelModelDialog dlg, string name)
     {
-        var import = new ModelImportDialog(null, dlg.Model.Build().Scene(name));
-        // 만들기에서 돌려 본 각도·빛과 다듬기·외곽선으로 시작
-        import.ApplyLook(dlg.Look);
-        if (import.ShowDialog(this) != DialogResult.OK) return false;
-        var anim = RenderModel(this, import);
-        if (anim is null) return false;
+        var scene = dlg.Model.Build().Scene(name);
+        if (WorkspaceTool(Workspace.ModelImport) is ModelImportDialog open)
+        {
+            open.ShowScene(scene, dlg.Look, dlg.Fit);
+            open.BringToFront();
+            return;
+        }
+        var import = new ModelImportDialog(null, scene, _browser.CurrentFolder ?? _settings.LastFolder);
+        import.ApplyLook(dlg.Look, dlg.Fit);
+        import.Host(this, Workspace.ModelImport, r => r != DialogResult.OK || ImportModel(import));
+    }
+
+    /// <summary>
+    /// '픽셀로 내보내기': 만들기 미리보기 그림 그대로(크기·각도·빛·다듬기·외곽선, 맞춤 범위 = 칸 상자) 한 장을 그려 새 문서 탭으로 열고 그리기 화면으로 간다.
+    /// 만들기 창은 그대로 둔다(작업 화면 탭으로 돌아가 이어 고침).
+    /// </summary>
+    private void ExportPixelModel(PixelModelDialog dlg, string name)
+    {
+        var anim = ModelFrames.Render(dlg.Model.Build().Scene(name), dlg.Look, new ModelFrameOptions(), fit: dlg.Fit);
         var doc = SpriteProject.FromFrames(anim.Images, anim.DurationsMs, name);
         OpenInNewTab(new OpenDocument(doc, null));
         doc.IsDirty = true;
         ShowWorkspace(Workspace.Draw);
         ShowMessage(UiStrings.FormatPixelModel_Opened(frames: anim.FrameCount, width: anim.Width, height: anim.Height));
-        return true;
     }
 
     /// <summary>'문서 그림을 정면으로'가 고를 열린 문서 탭들(지금 문서는 지금 프레임, 다른 탭은 그 탭에서 마지막으로 본 프레임).</summary>

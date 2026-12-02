@@ -19,6 +19,17 @@ internal sealed class AnimationHierarchy : Control
     private readonly AnimationEditor _ed;
     private readonly List<(AnimObject Object, int Depth, bool HasChildren)> _rows = new();
     private readonly Dictionary<PixelImage, Bitmap> _thumbs = new();
+    /// <summary>줄마다 나무 선: 위 단계마다 세로선을 이어 그리는지(<c>Continue[k]</c> = k 단계), 같은 부모의 마지막 자식인지.</summary>
+    private readonly List<(bool[] Continue, bool Last)> _guides = new();
+    /// <summary>같은 곳(<see cref="AnimObject.Source"/>)에서 둘 이상 넣어 온 오브젝트의 묶음 번호 — 묶음마다 줄 맨 앞에 같은 색 띠(혼자인 파일은 띠 없음).</summary>
+    private readonly Dictionary<AnimObject, int> _sourceGroup = new();
+    private static readonly IPen GuidePen = new Pen(new SolidColorBrush(Color.FromArgb(90, 255, 255, 255)), 1);
+    private static readonly IBrush[] SourceBrushes =
+    [
+        new SolidColorBrush(Color.FromRgb(230, 126, 34)), new SolidColorBrush(Color.FromRgb(46, 204, 113)), new SolidColorBrush(Color.FromRgb(52, 152, 219)),
+        new SolidColorBrush(Color.FromRgb(155, 89, 182)), new SolidColorBrush(Color.FromRgb(241, 196, 15)), new SolidColorBrush(Color.FromRgb(231, 76, 60)),
+        new SolidColorBrush(Color.FromRgb(26, 188, 156)), new SolidColorBrush(Color.FromRgb(236, 112, 180)),
+    ];
     private double _scrollY;
     private int _hover = -1;
 
@@ -53,11 +64,47 @@ internal sealed class AnimationHierarchy : Control
             _rows.Add((o, depth, hasChildren));
             if (_ed.Collapsed.Contains(o.Id)) hidden.Add(o.Id);
         }
+        BuildGuides();
+        GroupSources(tree.Select(t => t.Object));
         // 지금 쓰는 그림의 썸네일만 남긴다
         var used = _rows.Where(r => r.Object.Frames.Count > 0).Select(r => r.Object.Frames[0]).ToHashSet();
         foreach (var gone in _thumbs.Keys.Where(k => !used.Contains(k)).ToList()) _thumbs.Remove(gone);
         ClampScroll();
         InvalidateVisual();
+    }
+
+    /// <summary>
+    /// 나무 선 자리를 셈(아래 줄부터): 어떤 단계에 그 아래로 같은 단계 줄이(더 얕은 줄을 만나기 전에) 있으면 그 단계 세로선을 잇는다.
+    /// </summary>
+    private void BuildGuides()
+    {
+        _guides.Clear();
+        var open = new List<bool>();
+        var result = new (bool[] Continue, bool Last)[_rows.Count];
+        for (int r = _rows.Count - 1; r >= 0; r--)
+        {
+            int depth = _rows[r].Depth;
+            while (open.Count <= depth) open.Add(false);
+            var cont = new bool[depth + 1];
+            for (int k = 1; k < depth; k++) cont[k] = open[k];
+            result[r] = (cont, !open[depth]);
+            open[depth] = true;
+            for (int k = depth + 1; k < open.Count; k++) open[k] = false;
+        }
+        _guides.AddRange(result);
+    }
+
+    /// <summary>같은 곳에서 넣어 온 오브젝트끼리 묶는다 — 둘 이상인 묶음(레이어가 여럿인 문서 등)만 계층 차례대로 번호.</summary>
+    private void GroupSources(IEnumerable<AnimObject> objects)
+    {
+        _sourceGroup.Clear();
+        var groups = objects.Where(o => o.Source is not null).GroupBy(o => o.Source).Where(gr => gr.Count() > 1);
+        int n = 0;
+        foreach (var group in groups)
+        {
+            foreach (var o in group) _sourceGroup[o] = n;
+            n++;
+        }
     }
 
     /// <summary>고른 오브젝트가 접힌 부모 아래 있으면 펼치고 보이게 굴린다.</summary>
@@ -95,6 +142,7 @@ internal sealed class AnimationHierarchy : Control
             var rowRect = new Rect(0, y, w, RowHeight);
             if (o == _ed.Selected) g.FillRectangle(SelectedBrush, rowRect);
             else if (r == _hover && !_dragging) g.FillRectangle(AppTheme.HoverBrush, rowRect);
+            if (_sourceGroup.TryGetValue(o, out int group)) g.FillRectangle(SourceBrushes[group % SourceBrushes.Length], new Rect(0, y, 3, RowHeight));
             if (_drop is { IntoRow: var into } && into == r) g.DrawRectangle(null, DropPen, rowRect.Deflate(1));
 
             // 눈(숨긴 것은 늘, 보이는 것은 마우스를 올린 줄만)
@@ -103,6 +151,7 @@ internal sealed class AnimationHierarchy : Control
                 VectorIcons.Draw(g, o.Visible ? VectorIcon.Eye : VectorIcon.EyeOff, new Rect(4, y + 4, 14, 14), 14, AppTheme.DimTextBrush, 1.6);
 
             double x = ContentX(depth);
+            DrawGuides(g, r, y, depth, hasChildren);
             if (hasChildren)
                 VectorIcons.Draw(g, _ed.Collapsed.Contains(o.Id) ? VectorIcon.ChevronRight : VectorIcon.ChevronDown, new Rect(x, y + 5, 12, 12), 12, AppTheme.DimTextBrush, 2);
             x += 14;
@@ -120,6 +169,29 @@ internal sealed class AnimationHierarchy : Control
             g.DrawLine(DropPen, new Avalonia.Point(ContentX(depth), y), new Avalonia.Point(w - 4, y));
         }
     }
+
+    /// <summary>
+    /// 나무 선: 위 단계 세로선(그 단계에 아래로 더 있는 동안), 부모에서 내려와 이 줄로 꺾이는 선(마지막 자식이면 여기서 끝), 펼친 부모면 화살표 아래에서 자식으로.
+    /// </summary>
+    private void DrawGuides(DrawingContext g, int r, double y, int depth, bool hasChildren)
+    {
+        var (cont, last) = _guides[r];
+        double mid = Math.Floor(y + RowHeight / 2) + 0.5;
+        for (int k = 1; k < depth; k++)
+            if (cont[k]) VLine(LineX(k), y, y + RowHeight);
+        if (depth > 0)
+        {
+            double lx = LineX(depth);
+            VLine(lx, y, last ? mid : y + RowHeight);
+            g.DrawLine(GuidePen, new Avalonia.Point(lx, mid), new Avalonia.Point(ContentX(depth) + (hasChildren ? -1 : 12), mid));
+        }
+        if (hasChildren && !_ed.Collapsed.Contains(_rows[r].Object.Id)) VLine(LineX(depth + 1), y + 17, y + RowHeight);
+
+        void VLine(double x, double top, double bottom) => g.DrawLine(GuidePen, new Avalonia.Point(x, top), new Avalonia.Point(x, bottom));
+    }
+
+    /// <summary><paramref name="level"/> 단계 줄이 매달린 세로선 자리(부모 펼침 화살표 가운데).</summary>
+    private static double LineX(int level) => Math.Floor(ContentX(level - 1) + 6) + 0.5;
 
     private int DepthOf(AnimObject o)
     {

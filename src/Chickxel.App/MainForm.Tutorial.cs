@@ -78,6 +78,9 @@ public sealed partial class MainForm
             TutorialKind.Skins => SkinsTutorial(),
             _ => LevelTutorial(),
         };
+        // 그리기 화면(캔버스·레이어·타임라인)에서 하는 튜토리얼은 먼저 '그리기' 탭을 누르게 한다(큰 도구 튜토리얼은 첫 단계가 그 도구 탭)
+        if (kind is not (TutorialKind.Pixelate or TutorialKind.Model or TutorialKind.PixelModel or TutorialKind.EffectMaker or TutorialKind.Level))
+            steps.Insert(0, DrawTabStep());
         string title = TutorialWindow.TitleOf(kind);
         Activate();
         TutorialSpotlight.Start(this, title, steps, () =>
@@ -116,6 +119,22 @@ public sealed partial class MainForm
         return path;
     }
 
+    /// <summary>첫 단계: 위 막대의 '그리기' 탭 누르기(이미 그리기 화면이어도 한 번 눌러 어디인지 보게).</summary>
+    private TutorialStep DrawTabStep()
+    {
+        int before = 0;
+        return new()
+        {
+            Id = "workspace.draw",
+            Enter = () => before = DrawTabClicks,
+            Text = () => UiStrings.FormatTutorial_DrawTab(tab: UiStrings.Workspace_Draw),
+            Target = () => WorkspaceTabOf(Workspace.Draw),
+            Done = () => DrawTabClicks > before && _workspace == Workspace.Draw,
+            Required = true,
+            AutoAdvance = true,
+        };
+    }
+
     // ───────────── 그림을 픽셀 아트로 ─────────────
 
     /// <summary>
@@ -138,10 +157,9 @@ public sealed partial class MainForm
             new()
             {
                 Id = "pixelate.open",
-                Text = () => UiStrings.FormatTutorial_Px_Open(menu: MenuPath("AI/AI 그림 픽셀로 정리…"), file: UiStrings.Pixelate_MenuItem),
-                Target = () => TopMenuOf("AI/AI 그림 픽셀로 정리…"),
-                // 메뉴를 열면 그 항목만 빛나고 다른 항목은 누를 수 없다(메뉴 줄의 다른 메뉴도 어두운 곳이라 막힘).
-                MenuItem = () => Command("AI/AI 그림 픽셀로 정리…").Item,
+                Text = () => UiStrings.FormatTutorial_Px_Open(tab: UiStrings.Workspace_Pixelate, file: UiStrings.Pixelate_MenuItem),
+                // 위 막대의 '픽셀로 정리' 탭(메뉴 AI > AI 그림 픽셀로 정리…와 같음)
+                Target = () => WorkspaceTabOf(Workspace.Pixelate),
                 Done = () => D() is not null,
                 Required = true,
                 AutoAdvance = true,
@@ -327,10 +345,9 @@ public sealed partial class MainForm
             new()
             {
                 Id = "model.open",
-                Text = () => UiStrings.FormatTutorial_Md_Open(menu: MenuPath("3D/3D 모델 열기…")),
-                Target = () => TopMenuOf("3D/3D 모델 열기…"),
-                // 메뉴를 열면 그 항목만 빛나고 다른 항목은 누를 수 없다.
-                MenuItem = () => Command("3D/3D 모델 열기…").Item,
+                Text = () => UiStrings.FormatTutorial_Md_Open(tab: UiStrings.Workspace_ModelImport),
+                // 위 막대의 '3D 모델' 탭(메뉴 3D > 3D 모델 열기…와 같음)
+                Target = () => WorkspaceTabOf(Workspace.ModelImport),
                 Done = () => D() is not null,
                 Required = true,
                 AutoAdvance = true,

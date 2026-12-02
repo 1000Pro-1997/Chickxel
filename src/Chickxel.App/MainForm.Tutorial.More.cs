@@ -13,7 +13,7 @@ public sealed partial class MainForm
     // ───────────── 효과 만들기 ─────────────
 
     /// <summary>
-    /// 효과 만들기(AI로 그리기 · 효과 쓰기를 마친 뒤): 효과 목록 아래 '효과 만들기'로 창 열기 → 오른쪽 AI 칸에 효과를 말로 부탁 → 가운데 코드 칸
+    /// 효과 만들기(AI로 그리기 · 효과 쓰기를 마친 뒤): 위 막대의 '효과 만들기' 탭으로 열기 → 오른쪽 AI 칸에 효과를 말로 부탁 → 가운데 코드 칸
     /// → 미리보기 → 왼쪽 내 효과 목록과 넣기·올리기.
     /// </summary>
     private List<TutorialStep> EffectMakerTutorial()
@@ -24,12 +24,8 @@ public sealed partial class MainForm
             new()
             {
                 Id = "maker.open",
-                Enter = () =>
-                {
-                    if (!_effectListShown) SetLeftPanes(_filesShown, true, animate: true);
-                },
-                Text = () => UiStrings.FormatTutorial_Mk_Open(button: UiStrings.EffectMaker_Title, menu: MenuPath("AI/효과 만들기")),
-                Target = () => EffectListButton(UiStrings.EffectMaker_Title),
+                Text = () => UiStrings.FormatTutorial_Mk_Open(tab: UiStrings.EffectMaker_Title, button: UiStrings.EffectMaker_Title, menu: MenuPath("AI/효과 만들기")),
+                Target = () => WorkspaceTabOf(Workspace.EffectMaker),
                 Done = () => M() is not null,
                 Required = true,
                 AutoAdvance = true,

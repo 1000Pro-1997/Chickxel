@@ -67,6 +67,7 @@ internal static class TutorialShots
 
         // ── 레이어와 프레임 ──
         Start(k, m, TutorialKind.LayersFrames);
+        DrawTab(k, m, outDir);
         Control Timeline() => ShotKit.Get<Control>(m, "_timeline");
         Expect(k, m, outDir, "layers.intro", () => ClickBubble(k, m, UiStrings.Tutorial_Next));
         Expect(k, m, outDir, "layers.add", () => ShotKit.Call(Timeline(), "AddLayer"), auto: true);
@@ -109,6 +110,7 @@ internal static class TutorialShots
 
         // ── 레이어 묶기와 스킨: 자식 레이어 창(모달)은 기본 이름 그대로 확인 ──
         Start(k, m, TutorialKind.Skins);
+        DrawTab(k, m, outDir);
         Expect(k, m, outDir, "skins.child", () =>
             k.Dialog(() => ShotKit.Call(Timeline(), "AddChildLayer"), w => k.Click(ShotKit.Get<Control>(w, "OkButton"))), auto: true);
         Expect(k, m, outDir, "skins.tree", () => ClickBubble(k, m, UiStrings.Tutorial_Next));
@@ -121,6 +123,7 @@ internal static class TutorialShots
 
         // ── 캔버스 다루기 ──
         Start(k, m, TutorialKind.Canvas);
+        DrawTab(k, m, outDir);
         Expect(k, m, outDir, "canvas.view", () => ClickBubble(k, m, UiStrings.Tutorial_Next));
         Expect(k, m, outDir, "canvas.ctrl", () => ClickBubble(k, m, UiStrings.Tutorial_Next));
         Expect(k, m, outDir, "canvas.resize", () => k.Command("편집/캔버스 크기…"), auto: true);
@@ -133,6 +136,7 @@ internal static class TutorialShots
 
         // ── 타일맵 ──
         Start(k, m, TutorialKind.Tilemap);
+        DrawTab(k, m, outDir);
         // 타임라인 레이어 이름 우클릭 → 새로 만들기(빛남) → 펼치면 새 타일맵 레이어(빛남), 만들면 바로 다음.
         Expect(k, m, outDir, "tile.create", () =>
         {
@@ -173,6 +177,7 @@ internal static class TutorialShots
 
         // ── 내보내기: 내보내기 창은 모달이라 그 안에서 나머지 단계를 본다 ──
         Start(k, m, TutorialKind.Export);
+        DrawTab(k, m, outDir);
         Expect(k, m, outDir, "export.open", () => k.Dialog(() => ShotKit.Call(m, "OpenExportDialog"), w =>
         {
             Expect(k, m, outDir, "export.list", () => ClickBubble(k, w, UiStrings.Tutorial_Next));
@@ -209,6 +214,7 @@ internal static class TutorialShots
         if (!ShotKit.Get<bool>(m, "_effectListShown")) k.Click(ShotKit.Get<Control>(m, "_tbEffects"));
         k.Settle(300);
         Start(k, m, TutorialKind.Effects);
+        DrawTab(k, m, outDir);
         // 3~5프레임 칸 끌어 고르기(타임라인 셀 묶음) → 효과 단추로 목록 열기.
         Expect(k, m, outDir, "effects.select", () =>
         {
@@ -278,28 +284,8 @@ internal static class TutorialShots
         PixelateDialog Dialog() => k.Windows.OfType<PixelateDialog>().LastOrDefault() ?? throw new InvalidOperationException("pixelate dialog not open");
         bool Running() => ShotKit.Get<bool>(Dialog(), "TutorialRunning");
         // 창은 사용자가 메뉴(AI > AI 그림 픽셀로 정리…)로 연다: 메뉴를 열면 그 항목이 빛나고 같은 메뉴의 다른 항목은 막히는지 본 뒤, 그 메뉴 명령으로.
-        Expect(k, m, outDir, "pixelate.open", () =>
-        {
-            var menu = (MenuItem)ShotKit.Call(m, "TopMenuOf", "AI/AI 그림 픽셀로 정리…")!;
-            menu.IsSubMenuOpen = true;
-            k.Settle(300);
-            TutorialSpotlight.Tick();
-            var session = typeof(TutorialSpotlight).GetField("_session", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!.GetValue(null)!;
-            if (ShotKit.Get<object?>(session, "_menuGlow") is null) throw new InvalidOperationException("pixelate.open: menu item not highlighted while the menu is open");
-            int blocked = ShotKit.Get<System.Collections.IList>(session, "_menuBlocked").Count;
-            if (blocked == 0) throw new InvalidOperationException("pixelate.open: other menu items not blocked");
-            Console.WriteLine($"  menu open: highlighted, {blocked} other items blocked");
-            // 열린 메뉴(따로 뜨는 창)가 말풍선을 덮지 않게 말풍선이 메뉴를 피했는지.
-            var menuRect = ShotKit.Get<Rect?>(session, "_menuRect") ?? throw new InvalidOperationException("pixelate.open: open menu position unknown");
-            var bubble = ShotKit.Get<Border>(session, "_bubble");
-            var bubbleRect = new Rect(Canvas.GetLeft(bubble), Canvas.GetTop(bubble), bubble.Bounds.Width, bubble.Bounds.Height);
-            Console.WriteLine($"  menu={menuRect} bubble={bubbleRect}");
-            if (bubbleRect.Intersects(menuRect)) throw new InvalidOperationException("pixelate.open: the open menu covers the bubble");
-            Snap(k, m, outDir, "pixelate.open-menu");
-            menu.IsSubMenuOpen = false;
-            k.Settle(200);
-            k.Command("AI/AI 그림 픽셀로 정리…");
-        });
+        // 창은 사용자가 위 막대의 '픽셀로 정리' 탭으로 연다(대상이 그 탭인지는 Expect가 비춘 칸으로 봄) — 점검은 같은 일을 하는 메뉴 명령으로.
+        Expect(k, m, outDir, "pixelate.open", () => k.Command("AI/AI 그림 픽셀로 정리…"));
         Expect(k, m, outDir, "pixelate.source", () => ClickBubble(k, Dialog(), UiStrings.Tutorial_Next));
         // 첫 준비를 기다린 뒤 프리셋 하나를 돌리면(실제로는 '같은 색상 계열' 칸 우클릭 → '이 프리셋만 돌리기') 저절로 취소 단계로, 취소하면 저절로 다음으로.
         // 점검 예산이 짧아(2초) 다 돌아 버리기 전에 같은 흐름 안에서 취소한다.
@@ -414,6 +400,7 @@ internal static class TutorialShots
         var probe = typeof(MainForm).Assembly.GetType("Chickxel.App.Ai.AiStatusProbe")!;
         App.Settings.AiStatusDismissedFingerprint = (string)probe.GetMethod("Fingerprint", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!.Invoke(null, [App.Settings])!;
         Start(k, m, TutorialKind.Ai);
+        DrawTab(k, m, outDir);
         Expect(k, m, outDir, "ai.open", () => k.Click(ShotKit.Get<Control>(m, "_tbChat")));
         var chat = WaitFor(k, () => k.Windows.OfType<Chickxel.App.Ai.ChatWindow>().FirstOrDefault(), 10000, "AI chat window")!;
         // 이 컴퓨터에 이미 로그인돼 있으면 로그인 단계는 연결을 확인하는 대로 저절로 넘어간다 — 그 확인을 잠깐 기다린 뒤에도 남아 있을 때만 '다음'.
@@ -592,6 +579,14 @@ internal static class TutorialShots
         if (!App.Settings.TutorialsDone.Contains(nameof(TutorialKind.PixelModel)))
             throw new InvalidOperationException("pixelmodel: missing completion mark");
         Console.WriteLine("pixelmodel tutorial pictures -> " + outDir);
+    }
+
+    /// <summary>그리기 화면 튜토리얼의 첫 단계: 위 막대의 '그리기' 탭을 누르면 저절로 다음으로.</summary>
+    private static void DrawTab(ShotKit k, MainForm m, string outDir)
+    {
+        var ws = typeof(MainForm).GetNestedType("Workspace", System.Reflection.BindingFlags.NonPublic)!;
+        var tab = (Control)ShotKit.Call(m, "WorkspaceTabOf", Enum.Parse(ws, "Draw"))!;
+        Expect(k, m, outDir, "workspace.draw", () => k.Click(tab), auto: true);
     }
 
     private static void Start(ShotKit k, MainForm m, TutorialKind kind)

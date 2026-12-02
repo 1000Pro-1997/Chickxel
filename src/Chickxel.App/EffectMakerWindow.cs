@@ -128,7 +128,6 @@ public sealed class EffectMakerWindow : Window
     private bool _everShown;
     /// <summary>고친 것을 버릴지 이미 물었음(창 닫힘에서 다시 묻지 않음)·정리를 마침.</summary>
     private bool _discardConfirmed, _shutDown;
-    private readonly Button _popOut, _dockIn;
     /// <summary>'효과 만들기' 탭이 있는 본 창(열 때 알린 곳 — 닫으면 그 탭에 알림).</summary>
     private MainForm? _workspaceHost;
 
@@ -212,8 +211,10 @@ public sealed class EffectMakerWindow : Window
         var window = new EffectMakerWindow(ctx);
         s_window = window;
         window._workspaceHost = main;
-        window.UpdateDockButtons();
-        main?.RegisterTool(MainForm.Workspace.EffectMaker, window, window.RequestClose);
+        main?.RegisterTool(MainForm.Workspace.EffectMaker, window, window.RequestClose, window.PopOut, () =>
+        {
+            if (window._workspaceHost is { } host) window.DockInto(host);
+        });
         double step = AiPanelWidth + window._aiHost.Margin.Left;
         if ((docked ?? main?.InWindow(MainForm.Workspace.EffectMaker) != true) && main is not null)
         {
@@ -267,12 +268,12 @@ public sealed class EffectMakerWindow : Window
         _dock = main;
         _awayForScene = false;
         Content = null;
-        // 떼어 낸 내용의 배치 대기를 이 창에서 먼저 비운다(다른 창에 붙인 뒤 이 창의 배치가 돌면 "wrong LayoutManager"로 멈춤)
-        if (_everShown) UpdateLayout();
+        // 떼어 낸 내용의 배치 대기를 이 창에서 먼저 비운다(다른 창에 붙인 뒤 이 창의 배치가 돌면 "wrong LayoutManager"로 멈춤).
+        // 띄운 적 없는 창도 — 만들 때 쌓인 배치 대기가 창을 띄우지 않아도 다음 그리기 때 돈다
+        UpdateLayout();
         main.DockWorkspace(MainForm.Workspace.EffectMaker, _fullContent);
         if (IsVisible) Hide();
         main.SetWorkspaceInWindow(MainForm.Workspace.EffectMaker, false);
-        UpdateDockButtons();
     }
 
     /// <summary>본 창 탭 안의 내용을 따로 뜨는 창으로 옮긴다. 다음에 열 때도 창으로 연다.</summary>
@@ -297,16 +298,9 @@ public sealed class EffectMakerWindow : Window
         Show(main);
         Activate();
         main.SetWorkspaceInWindow(MainForm.Workspace.EffectMaker, true);
-        UpdateDockButtons();
     }
 
-    private void UpdateDockButtons()
-    {
-        _popOut.IsVisible = _dock is not null;
-        _dockIn.IsVisible = _dock is null && _workspaceHost is not null;
-    }
-
-    /// <summary>닫기 단추: 고친 것을 버릴지 물은 뒤 닫는다(창이면 창 닫기와 같음).</summary>
+    /// <summary>끄기(작업 화면 탭 우클릭 '도구 초기화'): 고친 것을 버릴지 물은 뒤 닫는다(창이면 창 닫기와 같음).</summary>
     private void RequestClose()
     {
         if (_dock is null) Close();
@@ -512,13 +506,6 @@ public sealed class EffectMakerWindow : Window
         _upload = Ui.Button(VectorIcon.Upload, UiStrings.EffectMaker_Upload, (_, _) => Upload()).Tip(UiStrings.EffectMaker_UploadTip).HelpAt("screen-effect-maker-check", anchor: "Upload…: saves");
         _upload.Background = AppTheme.AccentBrush;
         _upload.Foreground = Brushes.White;
-        var close = Ui.Button(UiStrings.S_Ui_CloseOnly_11312F9A81, (_, _) => RequestClose(), 90).HelpAt(HelpPage, anchor: "Check, Upload… and Close");
-        // 본 창 탭 안 ↔ 따로 뜨는 창(지금 쓰는 방식의 반대쪽 단추만 보임 — UpdateDockButtons)
-        _popOut = Ui.Button(VectorIcon.ExternalLink, UiStrings.Workspace_PopOut, (_, _) => PopOut()).Tip(UiStrings.Workspace_PopOutTip);
-        _dockIn = Ui.Button(VectorIcon.AppWindow, UiStrings.Workspace_DockIn, (_, _) =>
-        {
-            if (_workspaceHost is { } main) DockInto(main);
-        }).Tip(UiStrings.Workspace_DockInTip);
         // 상태 단추: 누르면 자세한 상태(상태 글과 오류·실행 경로·안내 줄)를 띄운다
         _statusButton = new Button
         {
@@ -536,7 +523,7 @@ public sealed class EffectMakerWindow : Window
         };
         _statusButton.Click += (_, _) => PopupMenus.Show(_statusButton, _statusFlyout);
         var bottom = new DockPanel { Margin = new Thickness(0, 8, 0, 0) };
-        var rightButtons = Ui.Row(_validate, _upload, _popOut, _dockIn, close);
+        var rightButtons = Ui.Row(_validate, _upload);
         DockPanel.SetDock(rightButtons, Dock.Right);
         bottom.Children.Add(rightButtons);
         bottom.Children.Add(Ui.Row(_undo, _copy, _insert, _statusButton));
@@ -613,7 +600,6 @@ public sealed class EffectMakerWindow : Window
             if (!_discardConfirmed && !ConfirmDiscard()) e.Cancel = true;
         };
         Closed += (_, _) => Shutdown();
-        UpdateDockButtons();
         RebuildList();
         LoadRemote(fetch: true);
         UpdateButtons();

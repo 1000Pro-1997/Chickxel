@@ -45,6 +45,10 @@ public sealed class AppSettings
     public List<string>? WorkspacesInWindow { get; set; }
     /// <summary>타임라인 스킨 칩 메뉴에서 스킨 목록을 이름 대신 그림 카드로 보이는지("미리보기로 보기").</summary>
     public bool SkinMenuPreview { get; set; }
+    /// <summary>애니메이션 작업 화면에서 재생할 때 프레임 사이도 이어 그리는지(끄면 초당 프레임대로 한 칸씩 — 그림으로 만든 결과와 같음).</summary>
+    public bool AnimSmoothPlayback { get; set; } = true;
+    /// <summary>애니메이션 무대 손잡이를 고른 오브젝트의 로컬 축으로 그리고 쓰는지(끄면 글로벌 — 장면 가로·세로).</summary>
+    public bool AnimLocalSpace { get; set; }
     /// <summary>효과 목록 패널에서 즐겨찾기한 효과·프리셋(상자 열쇠 <see cref="EffectTile.Key"/> — 에셋 ID, 앱에 든 효과는 <c>effect:</c> + 종류 ID). 목록 맨 위에 보인다.</summary>
     public List<string> EffectFavorites { get; set; } = new();
     public int LeftWidth { get; set; } = 230;

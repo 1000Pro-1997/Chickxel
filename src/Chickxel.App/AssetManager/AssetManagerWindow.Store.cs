@@ -260,13 +260,15 @@ public sealed partial class AssetManagerWindow
                 _remoteList.Items.Add(new ListBoxItem { Content = RemoteRow(entry), Tag = entry, HorizontalContentAlignment = HorizontalAlignment.Stretch });
             if (shown.Count == 0)
             {
-                string empty = _remoteLoading ? UiStrings.Assets_RemoteLoading : _snapshot.Packages.Count > 0 ? UiStrings.Assets_BrowseNoMatch : UiStrings.Assets_BrowseNothing;
-                _remoteList.Items.Add(new ListBoxItem { Content = Ui.Label(empty), IsEnabled = false });
+                Control empty = _remoteLoading ? LoadingRow(UiStrings.Assets_RemoteLoading)
+                    : Ui.Label(_snapshot.Packages.Count > 0 ? UiStrings.Assets_BrowseNoMatch : UiStrings.Assets_BrowseNothing);
+                _remoteList.Items.Add(new ListBoxItem { Content = empty, IsEnabled = false });
             }
             var rows = _remoteList.Items.OfType<ListBoxItem>().Where(item => item.Tag is RemoteCatalogEntry).ToList();
             string? want = _wantedPackageId ?? _remoteSelectId;
             var wanted = rows.FirstOrDefault(item => ((RemoteCatalogEntry)item.Tag!).Id == want);
-            var target = wanted ?? rows.FirstOrDefault();
+            // 링크로 연 패키지가 아직 받는 중인 목록에 없으면 다른 항목을 고르지 않고 상세 칸에 불러오는 중을 보인다
+            var target = wanted ?? (_wantedPackageId is not null && _remoteLoading ? null : rows.FirstOrDefault());
             _remoteList.SelectedItem = target;
             _remoteSelectId = (target?.Tag as RemoteCatalogEntry)?.Id;
             // 링크로 연 패키지: 목록을 다 받은 뒤에도 없으면 알리고 그만 찾는다.
@@ -334,12 +336,27 @@ public sealed partial class AssetManagerWindow
         return panel;
     }
 
+    /// <summary>도는 로딩 아이콘과 글 한 줄(목록 칸 — 받는 동안).</summary>
+    private static Control LoadingRow(string text) => new StackPanel
+    {
+        Orientation = Orientation.Horizontal,
+        Spacing = 8,
+        Children = { new BusySpinner(14) { VerticalAlignment = VerticalAlignment.Center }, Ui.Label(text) },
+    };
+
     private void ShowRemoteDetail()
     {
         _remoteDetail.Children.Clear();
         if (SelectedRemote is not { } entry)
         {
-            _remoteDetail.Children.Add(Dim(UiStrings.Assets_SelectHint));
+            // 받는 중이면(홈페이지 링크로 열었으면 그 패키지를) 불러오는 중이라고 보인다
+            if (_remoteLoading)
+            {
+                var busy = BusySpinner.Busy(_wantedPackageId is { } id ? F(UiStrings.Assets_LinkLoading, id) : UiStrings.Assets_RemoteLoading);
+                busy.Margin = new Thickness(0, 80, 0, 0);
+                _remoteDetail.Children.Add(busy);
+            }
+            else _remoteDetail.Children.Add(Dim(UiStrings.Assets_SelectHint));
             return;
         }
         _remoteDetail.Children.Add(TitleText(entry.DisplayName));

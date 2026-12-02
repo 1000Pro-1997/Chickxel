@@ -114,9 +114,10 @@ public sealed partial class PixelModelDialog : DialogBase
     /// <param name="toolKeyText">도구 단축키 표기(도구 막대 풍선).</param>
     /// <param name="documents">'문서 그림을 정면으로'가 고를 열린 문서 탭들(null이면 단추를 숨김).</param>
     /// <param name="canvasKeys">메인 창과 같은 캔버스 단축키를 이 편집 상태에 적용(<c>MainForm.RunCanvasShortcut</c>).</param>
+    /// <param name="exportPixels">'픽셀로 내보내기': 지금 미리보기 그림을 새 문서로 연다(null이면 단추 없음 — 튜토리얼 연습 등).</param>
     public PixelModelDialog(PixelModel model, Color32 primary, IEnumerable<Color32> recentColors, IEnumerable<NamedPalette> palettes,
         ColorPickerMode pickerMode, Func<ToolKind, string> toolKeyText, Func<IReadOnlyList<DocumentFront>>? documents,
-        Func<KeyEventArgs, EditorContext, Func<ToolKind, bool>, bool>? canvasKeys = null)
+        Func<KeyEventArgs, EditorContext, Func<ToolKind, bool>, bool>? canvasKeys = null, Action<PixelModelDialog>? exportPixels = null)
         : base(UiStrings.PixelModel_Title, UiStrings.PixelModel_Render)
     {
         _model = model;
@@ -491,9 +492,15 @@ public sealed partial class PixelModelDialog : DialogBase
             DialogResult = DialogResult.None;
             Ui.Info(this, UiStrings.PixelModel_Empty);
         };
-        // '3D로 그리기' 옆: 지금 모델을 3D 파일(GLB)로 저장(창은 그대로)
+        // '3D로 그리기' 옆: 지금 모델을 3D 파일(GLB)로 저장(창은 그대로), 지금 미리보기 그림 그대로 새 문서로(가져오기 창을 거치지 않음)
         var exportGlb = Ui.Button(UiStrings.PixelModel_ExportGlb, (_, _) => Dispatcher.UIThread.Post(ExportGlb)).Tip(UiStrings.PixelModel_ExportGlbTip);
         AddFooter(exportGlb, OkButton);
+        if (exportPixels is not null)
+            AddFooter(Ui.Button(VectorIcon.ImageDown, UiStrings.PixelModel_ExportPixels, (_, _) => Dispatcher.UIThread.Post(() =>
+            {
+                if (_model.Build().Count == 0) Ui.Info(this, UiStrings.PixelModel_Empty);
+                else exportPixels(this);
+            })).Tip(UiStrings.PixelModel_ExportPixelsTip), OkButton);
         // 실행 취소·다시 실행·도구 키는 캔버스가 받기 전에(메인 창에서는 메인 창이 받는 키 — 본 창 탭 안이면 그 탭 안에서)
         AddRootHandler(KeyDownEvent, OnPreviewKey, RoutingStrategies.Tunnel);
         Closed += (_, _) =>
@@ -671,7 +678,10 @@ public sealed partial class PixelModelDialog : DialogBase
         ModelEdited(listChanged: true);
     }
 
-    /// <summary>'문서 그림을 정면으로': 열린 문서 탭 목록을 띄워 고른 문서의 그림으로 정면을 바꾼다.</summary>
+    /// <summary>
+    /// '그리기 탭에 열린 그림 가져오기': 그리기 화면에 열린 문서 탭들의 그림을 카드로 보이고(스킨 칩 메뉴의 미리보기처럼 — <see cref="PreviewCards"/>),
+    /// 고르면 그 그림으로 정면을 바꾼다. 비었거나 너무 큰 그림은 흐린 카드(풍선에 까닭).
+    /// </summary>
     private void PickDocument(Control anchor)
     {
         var docs = _documents?.Invoke() ?? [];
@@ -680,22 +690,16 @@ public sealed partial class PixelModelDialog : DialogBase
             Ui.Info(this, UiStrings.PixelModel_NoDocuments);
             return;
         }
-        PopupMenus.Show(anchor, docs.Select(d =>
+        var cards = docs.Select(d =>
         {
-            var item = new MenuItem { Header = d.Name };
-            item.Click += (_, _) => FromDocument(d);
-            return (object)item;
-        }).ToList(), PlacementMode.TopEdgeAlignedLeft);
+            var (image, error) = d.Read();
+            return new PreviewCards.Card(d.Name, image, image is null ? null : () => UseFront(image), Tip: image is null ? error ?? UiStrings.PixelModel_DocumentEmpty : d.Name);
+        }).ToList();
+        PopupMenus.Show(anchor, [PreviewCards.Grid(cards, thumb: 64, columns: 5)], PlacementMode.TopEdgeAlignedLeft);
     }
 
-    private void FromDocument(DocumentFront document)
+    private void UseFront(PixelImage image)
     {
-        var (image, error) = document.Read();
-        if (image is null)
-        {
-            Ui.Info(this, error ?? UiStrings.PixelModel_DocumentEmpty);
-            return;
-        }
         PushUndo();
         _model.SetFront(image, (image.Width - _model.Width) / 2, image.Height - _model.Height);
         ModelEdited(listChanged: true);
@@ -1555,10 +1559,16 @@ public sealed partial class PixelModelDialog : DialogBase
     }
 
     /// <summary>
-    /// 미리보기 그리기 설정(크기 빼고): 보는 각도·빛과 픽셀 다듬기·외곽선 — '3D로 그리기'로 3D 모델 가져오기 창에 넘긴다(<see cref="ModelImportDialog.ApplyLook"/>).
+    /// 미리보기 그리기 설정 전부: 크기·보는 각도·빛·밝기와 픽셀 다듬기·외곽선 — '3D로 그리기'로 3D 모델 가져오기 창에 그대로 넘겨(<see cref="ModelImportDialog.ApplyLook"/>,
+    /// 맞춤 범위는 <see cref="Fit"/>) 미리보기와 같은 그림으로 시작한다.
     /// </summary>
     public ModelRenderSettings Look => new()
     {
+        // 칸 하나가 결과 2~3픽셀쯤(픽셀 그림처럼 또렷하게)
+        Width = PreviewSize,
+        Height = PreviewSize,
+        Projection = ModelProjection.Orthographic,
+        Zoom = 1,
         Yaw = (float)_yaw,
         Pitch = (float)_pitch,
         Roll = (float)_roll,
@@ -1567,6 +1577,8 @@ public sealed partial class PixelModelDialog : DialogBase
         LightBack = _lightBack,
         Ambient = 0.5f,
         LightStrength = 0.7f,
+        ShadeSteps = 0,
+        Textures = true,
         Supersample = SmoothLevels[Math.Clamp(_smooth.SelectedIndex, 0, SmoothLevels.Length - 1)],
         HardAlpha = _hardAlpha.On(),
         Colors = (int)_colorCount.NumValue() == 1 ? 2 : (int)_colorCount.NumValue(),
@@ -1581,6 +1593,11 @@ public sealed partial class PixelModelDialog : DialogBase
         OutlineColor = _outlineColorValue,
         OutlineDarken = (float)_darken.NumValue() / 100f,
     };
+
+    private int PreviewSize => Math.Clamp((int)Math.Ceiling(_fit.Radius * 2 * 2.4), 48, 320);
+
+    /// <summary>미리보기의 맞춤 범위(칸 상자 전체 — 3D로 그릴 때도 이 범위로 맞춰 미리보기와 같은 크기·자리).</summary>
+    public ModelBounds Fit => _fit;
 
     /// <summary>다듬기·외곽선 칸이 바뀜: 쓸 수 없는 칸을 끄고, 다음 창의 처음 값으로 남기고, 다시 그린다.</summary>
     private void LookChanged()
@@ -1626,9 +1643,7 @@ public sealed partial class PixelModelDialog : DialogBase
     private void RenderPreview()
     {
         var fit = _fit;
-        // 칸 하나가 결과 2~3픽셀쯤(픽셀 그림처럼 또렷하게)
-        int size = Math.Clamp((int)Math.Ceiling(fit.Radius * 2 * 2.4), 48, 320);
-        var settings = Look with { Width = size, Height = size };
+        var settings = Look;
         _preview.SetOrientation(settings);
         _preview.SetLightPlane(_lightPlane, _lightFraction, _lightTurn);
         if (_mesh is not { } mesh) return;

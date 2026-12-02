@@ -3009,8 +3009,6 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="Pixelate_GrowCanvasTip" xml:space="preserve"><value>When on, applying first grows the current canvas from the center to the result size if it is smaller (never shrinks; same undo step as the insert). When off, the canvas stays as is and pixels outside it are kept as off-canvas pixels that show when you enlarge the canvas. Add to new tab always makes a new document of the result size.</value></data>
   <data name="Pixelate_ResetCandidates" xml:space="preserve"><value>Reset presets</value></data>
   <data name="Pixelate_ResetCandidatesTip" xml:space="preserve"><value>Resets the candidate row to how it was when the window first opened: the source image stays, while the candidate tiles (including 'Name_1', 'Name_2'… tiles run with edited values), optimize history, removed colors and pinned colors are cleared and the checked preset tiles are made again (optimized again if 'Auto optimize on load' is on). The values on the left and saved presets do not change.</value></data>
-  <data name="Pixelate_Quit" xml:space="preserve"><value>Quit</value></data>
-  <data name="Pixelate_QuitTip" xml:space="preserve"><value>Closes Pixelate for good: drops the source, candidates and any running optimize (Cancel only hides it, so everything is still there next time). Same as 'Close this tool' when right-clicking its tab.</value></data>
   <data name="Ffmpeg_StartFailed" xml:space="preserve"><value>Can't start ffmpeg.</value></data>
   <data name="Ffmpeg_NoFrames" xml:space="preserve"><value>ffmpeg produced no frames (the range is outside the video, or the video can't be read).</value></data>
   <data name="Ffmpeg_MissingTitle" xml:space="preserve"><value>ffmpeg needed</value></data>
@@ -3564,6 +3562,7 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="EffectMaker_WebModified" xml:space="preserve"><value>Edited after downloading or publishing, so it differs from the online version.</value></data>
   <data name="EffectMaker_DownloadUploadedTip" xml:space="preserve"><value>You published this effect with this account. It isn't on this computer yet; click to download, install and open it.</value></data>
   <data name="Assets_LinkNotFound" xml:space="preserve"><value>The package '{0}' opened from the website isn't in the online list. It may have been hidden or removed. If you downloaded it from the website, install it with Import.</value></data>
+  <data name="Assets_LinkLoading" xml:space="preserve"><value>Loading the package '{0}' opened from the website…</value></data>
   <data name="Gallery_Title" xml:space="preserve"><value>Upload to Gallery</value></data>
   <data name="Gallery_Menu" xml:space="preserve"><value>Upload to Gallery…</value></data>
   <data name="Gallery_Upload" xml:space="preserve"><value>Upload</value></data>
@@ -3789,11 +3788,10 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="Workspace_ModelImportTip" xml:space="preserve"><value>Switch to the 3D model import workspace (drop a model file or pick one with Open model…)</value></data>
   <data name="Workspace_Pixelate" xml:space="preserve"><value>Pixelate</value></data>
   <data name="Workspace_PixelateTip" xml:space="preserve"><value>Switch to the Pixelate AI image workspace (cleanup and optimizing keep running while you look at other workspaces)</value></data>
-  <data name="Workspace_CloseTool" xml:space="preserve"><value>Close this tool</value></data>
+  <data name="Workspace_CloseTool" xml:space="preserve"><value>Reset tool</value></data>
   <data name="Workspace_PopOut" xml:space="preserve"><value>Pop out</value></data>
-  <data name="Workspace_PopOutTip" xml:space="preserve"><value>Move this tool to its own window (click its tab at the top to bring it back)</value></data>
   <data name="Workspace_DockIn" xml:space="preserve"><value>Dock in main window</value></data>
-  <data name="Workspace_DockInTip" xml:space="preserve"><value>Move this tool into its tab in the main window</value></data>
+  <data name="Workspace_InWindowTip" xml:space="preserve"><value>In its own window — click to bring that window to the front (right-click → Dock in main window)</value></data>
   <data name="PixelModel_NoDocuments" xml:space="preserve"><value>No documents are open.</value></data>
   <data name="EffectMaker_SceneRemove" xml:space="preserve"><value>Remove scene</value></data>
   <data name="EffectMaker_SceneRemoveTip" xml:space="preserve"><value>Removes the preview scene (saving removes it from the effect too).</value></data>
@@ -3873,8 +3871,10 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="Anim_FpsTip" xml:space="preserve"><value>Frames per second (playback and the frame duration of the rendered frames)</value></data>
   <data name="Anim_ToolMove" xml:space="preserve"><value>Move (W) — drag to key the position at the current frame. Grab the red or green arrow for one axis</value></data>
   <data name="Anim_ToolRotate" xml:space="preserve"><value>Rotate (E) — drag around the pivot to key the rotation at the current frame. Shift = 15° steps</value></data>
-  <data name="Anim_ToolScale" xml:space="preserve"><value>Scale (R) — drag right or up to grow and key the scale at the current frame. Red or green handle = one axis, Shift = both together</value></data>
+  <data name="Anim_ToolScale" xml:space="preserve"><value>Scale (R) — drag toward a handle to grow and key the scale at the current frame. Red or green handle = one axis, center = both together, Shift = steps of 0.25</value></data>
   <data name="Anim_ToolPivot" xml:space="preserve"><value>Pivot (P) — drag to move the pivot (the picture stays put, no key)</value></data>
+  <data name="Anim_SpaceGlobal" xml:space="preserve"><value>Handle space: Global (X) — handles follow the scene's horizontal and vertical axes. Click for Local</value></data>
+  <data name="Anim_SpaceLocal" xml:space="preserve"><value>Handle space: Local (X) — handles follow the selected object's rotation. Click for Global</value></data>
   <data name="Anim_GroupObject" xml:space="preserve"><value>Object</value></data>
   <data name="Anim_Name" xml:space="preserve"><value>Name</value></data>
   <data name="Anim_Parent" xml:space="preserve"><value>Parent</value></data>
@@ -3887,6 +3887,8 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="Anim_ScaleY" xml:space="preserve"><value>Scale Y</value></data>
   <data name="Anim_Opacity" xml:space="preserve"><value>Opacity</value></data>
   <data name="Anim_KeyTip" xml:space="preserve"><value>Key: adds a key with the current value at this frame, or removes it if there is one (filled diamond = key at this frame, outline = keys at other frames)</value></data>
+  <data name="Anim_AddValueAmountTip" xml:space="preserve"><value>Amount to add (negative to subtract) — the add button on the right adds it to the current value</value></data>
+  <data name="Anim_AddValueTip" xml:space="preserve"><value>Add: adds the number on the left to the current value and keys it at this frame</value></data>
   <data name="Anim_GroupPivot" xml:space="preserve"><value>Pivot and image</value></data>
   <data name="Anim_PivotCenter" xml:space="preserve"><value>Center</value></data>
   <data name="Anim_PivotFoot" xml:space="preserve"><value>Bottom center</value></data>
@@ -3940,6 +3942,18 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="Anim_EaseInOut" xml:space="preserve"><value>Ease in and out</value></data>
   <data name="Anim_EaseStep" xml:space="preserve"><value>Step (jump at the next key)</value></data>
   <data name="Anim_DeleteKey" xml:space="preserve"><value>Delete key</value></data>
+  <data name="Anim_EaseBackIn" xml:space="preserve"><value>Back in (pull back, then go)</value></data>
+  <data name="Anim_EaseBackOut" xml:space="preserve"><value>Back out (overshoot, then settle)</value></data>
+  <data name="Anim_EaseElasticOut" xml:space="preserve"><value>Elastic out (wobble to a stop)</value></data>
+  <data name="Anim_EaseBounceOut" xml:space="preserve"><value>Bounce out</value></data>
+  <data name="Anim_ShowGraph" xml:space="preserve"><value>Show graph</value></data>
+  <data name="Anim_SelectAllKeys" xml:space="preserve"><value>Select all keys</value></data>
+  <data name="Anim_DeleteKeyAt" xml:space="preserve"><value>Delete key at frame {0}</value></data>
+  <data name="Anim_DeleteAllKeys" xml:space="preserve"><value>Delete all keys</value></data>
+  <data name="Anim_GraphTip" xml:space="preserve"><value>Graph view: curves of how values change over time. Click a name on the left to show that value, Ctrl(⌘)+click to add it. Drag a key to change its frame and value (Shift = one direction only), right-click a curve to set that segment's shape, double-click it to add a key.</value></data>
+  <data name="Anim_GraphEmpty" xml:space="preserve"><value>Click a value name on the left to see its graph.</value></data>
+  <data name="Anim_Smooth" xml:space="preserve"><value>Smooth</value></data>
+  <data name="Anim_SmoothTip" xml:space="preserve"><value>Draw in-between frames during playback so motion is smooth regardless of the frame rate (preview only — exported images and videos still step at the frame rate). Turn off to see exactly what gets exported.</value></data>
   <data name="EffectMakerAi_CloseTip" xml:space="preserve"><value>Close the AI panel (the conversation is saved and continues next time)</value></data>
   <data name="EffectMakerAi_NewChatTip" xml:space="preserve"><value>Start a new conversation. The current one is saved and can be reopened from the list of past conversations (the editor source stays).</value></data>
   <data name="EffectMakerAi_HistoryOpened" xml:space="preserve"><value>Opened a past conversation. Sending continues the same conversation.</value></data>
@@ -5168,7 +5182,7 @@ Enter, or switching tool, layer or frame, paints it in the primary color (second
   <data name="Tutorial_Ai_Desc" xml:space="preserve"><value>Sign in to Claude or Codex in AI chat, and connect outside AI apps through MCP.</value></data>
   <data name="Tutorial_Model_Title" xml:space="preserve"><value>Turn 3D into pixel art</value></data>
   <data name="Tutorial_Model_Desc" xml:space="preserve"><value>Turn a 3D model into pixel art frames with the angle, light, and outline you want.</value></data>
-  <data name="Tutorial_Md_Open" xml:space="preserve"><value>Let's open the window that turns a 3D model (glb, gltf, obj, fbx) into pixel art. Choose [[{menu}]] from the menu. Later, opening a model file from the Files panel brings up this window too.</value></data>
+  <data name="Tutorial_Md_Open" xml:space="preserve"><value>Let's open the screen that turns a 3D model (glb, gltf, obj, fbx) into pixel art. Click the [[{tab}]] tab in the bar at the top. Later, opening a model file from the Files panel brings up this screen too.</value></data>
   <data name="Tutorial_Md_Load" xml:space="preserve"><value>Drag a model onto this window or use [[{button}]] to load one. An example chick model has been put in. The left is the original model, the right is the pixel result rendered from it.</value></data>
   <data name="Tutorial_Md_Rotate" xml:space="preserve"><value>[[Drag]] the original model on the left to rotate it. The pixel result on the right changes as soon as the view angle does. Use the mouse [[Wheel]] to zoom both panes together.</value></data>
   <data name="Tutorial_Md_Colors" xml:space="preserve"><value>You can change the model's colors too. 'Model colors' under the original pane are the base colors the model uses. Click a swatch to highlight where that color is used, or [[Right-click]] it and choose [[{menu}]] to swap it for another color. Both panes update while you pick, and the model file stays unchanged.</value></data>
@@ -5178,7 +5192,8 @@ Enter, or switching tool, layer or frame, paints it in the primary color (second
   <data name="Tutorial_Md_Done" xml:space="preserve"><value>The imported chick frames are now on the canvas in a new tab. Go ahead and touch them up freely with tools like the pencil and eraser.</value></data>
   <data name="Tutorial_PixelModel_Title" xml:space="preserve"><value>Make 3D from pixels</value></data>
   <data name="Tutorial_PixelModel_Desc" xml:space="preserve"><value>Give a pixel circle depth, then add a sphere and edit it from different sides.</value></data>
-  <data name="Tutorial_Pm_Open" xml:space="preserve"><value>Choose [[{menu}]]. For this lesson, you'll open a blank practice canvas instead of your current drawing.</value></data>
+  <data name="Tutorial_Pm_Open" xml:space="preserve"><value>Click the [[{tab}]] tab in the bar at the top. For this lesson, you'll open a blank practice canvas instead of your current drawing.</value></data>
+  <data name="Tutorial_DrawTab" xml:space="preserve"><value>First click the [[{tab}]] tab in the bar at the top. The canvas, layers and timeline are on the drawing screen.</value></data>
   <data name="Tutorial_Pm_Circle" xml:space="preserve"><value>The filled [[{tool}]] tool is ready. Hold [[Shift]] and drag near one side of the front canvas to draw a small circle. Watch the circle take on depth in the preview.</value></data>
   <data name="Tutorial_Pm_Depth" xml:space="preserve"><value>Change [[{depth}]] on the left. The circle gets thicker or thinner in the 3D preview without having to redraw it.</value></data>
   <data name="Tutorial_Pm_Sphere" xml:space="preserve"><value>Click the cube at the bottom of the left toolbar ([[{tool}]]). Hold [[Shift]] and drag in an empty part of the front canvas to add a [[{sphere}]]. The sphere is separate from the front drawing. The tool switches back to the pencil when you release.</value></data>
@@ -5252,7 +5267,7 @@ Enter, or switching tool, layer or frame, paints it in the primary color (second
   <data name="Tutorial_Ai_Open" xml:space="preserve"><value>Open AI chat with this button. You can also use the menu [[{menu}]] or [[{key}]]. Press it to open the chat.</value></data>
   <data name="Tutorial_Ai_Settings" xml:space="preserve"><value>This button opens the drawing settings, where you choose how the AI draws (auto / generate an image, then pixelate / place pixels directly). The question-mark button next to it shows what the AI can do, with examples.</value></data>
   <data name="Tutorial_Ai_External" xml:space="preserve"><value>AI apps you use outside Chickxel, like Claude Desktop or the Codex app, can also drive Chickxel through MCP. In the menu [[{menu}]], turn on [[Allow external AI apps]] and paste the connection settings shown there into that app's MCP settings. 'How to connect' in that window says where each app keeps them.</value></data>
-  <data name="Tutorial_Mk_Open" xml:space="preserve"><value>The [[{button}]] button under the effect list opens the Effect Maker. You can also use the menu [[{menu}]]. Press it to open the window.</value></data>
+  <data name="Tutorial_Mk_Open" xml:space="preserve"><value>The [[{tab}]] tab in the bar at the top opens the Effect Maker. You can also use the [[{button}]] button under the effect list or the menu [[{menu}]]. Click the tab to open it.</value></data>
   <data name="Tutorial_Mk_Ai" xml:space="preserve"><value>Describe the effect you want in this AI panel and send it, for example 'a light that runs once around the outline'. The AI writes the effect script, and keeps fixing it when you ask. Sign-in is shared with AI chat.</value></data>
   <data name="Tutorial_Mk_Code" xml:space="preserve"><value>The effect script the AI wrote shows here. You can edit it yourself; edits are saved automatically after a moment. Try the effect's settings in the preview settings box below.</value></data>
   <data name="Tutorial_Mk_Preview" xml:space="preserve"><value>This is the preview: the sample image with the effect, played frame by frame. It redraws as soon as the script changes.</value></data>
@@ -5311,7 +5326,7 @@ How to earn XP
   <data name="Tutorial_StepCount" xml:space="preserve"><value>{index} / {count}</value></data>
   <data name="Tutorial_ExampleTitle" xml:space="preserve"><value>Tutorial example</value></data>
   <data name="Tutorial_ExampleLayer" xml:space="preserve"><value>Wolf</value></data>
-  <data name="Tutorial_Px_Open" xml:space="preserve"><value>Let's open the window that turns a regular image, such as AI-made art, into pixel art. Choose [[{menu}]] from the menu. Later you can also right-click an image file in the Files panel on the left: [[Right-click]] → [[{file}]] opens it with that image.</value></data>
+  <data name="Tutorial_Px_Open" xml:space="preserve"><value>Let's open the screen that turns a regular image, such as AI-made art, into pixel art. Click the [[{tab}]] tab in the bar at the top. Later you can also right-click an image file in the Files panel on the left: [[Right-click]] → [[{file}]] opens it with that image.</value></data>
   <data name="Tutorial_Px_Source" xml:space="preserve"><value>This window turns an image into pixel art. Drag an image onto this area, paste it with [[Ctrl+V]], or browse for a file. An example image has been put in.</value></data>
   <data name="Tutorial_Px_Wait" xml:space="preserve"><value>Reading the image and finding its pixel grid. When it's done, you'll right-click a candidate to run it.</value></data>
   <data name="Tutorial_Px_Rerun" xml:space="preserve"><value>Right-click a candidate to run just that preset. [[Right-click]] '{preset}' → [[{menu}]].</value></data>
@@ -5356,6 +5371,8 @@ How to earn XP
   <data name="PixelModel_Render" xml:space="preserve"><value>Render in 3D…</value></data>
   <data name="PixelModel_ExportGlb" xml:space="preserve"><value>Save as 3D file…</value></data>
   <data name="PixelModel_ExportGlbTip" xml:space="preserve"><value>Saves the current model as a 3D file (GLB, glTF 2.0) that opens in 3D apps such as Blender, Unity and Godot. One cell is one unit and cell colors are stored as vertex colors.</value></data>
+  <data name="PixelModel_ExportPixels" xml:space="preserve"><value>Export as pixels</value></data>
+  <data name="PixelModel_ExportPixelsTip" xml:space="preserve"><value>Opens a single pixel image of exactly what the 3D preview shows (view angle, light, size, edge smoothing and outline) in a new document tab. To pick other angles or frames (turntable and so on), use 'Render in 3D'. This window stays open.</value></data>
   <data name="PixelModel_GlbFilter" xml:space="preserve"><value>3D model (GLB)</value></data>
   <data name="PixelModel_Canvases" xml:space="preserve"><value>Canvases</value></data>
   <data name="PixelModel_CanvasesLead" xml:space="preserve"><value>Front and exposed faces</value></data>
@@ -5478,8 +5495,8 @@ A canvas you leave empty (auto), or an empty row, follows another side face draw
   <data name="PixelModel_ResetTip" xml:space="preserve"><value>Clears the front and every side and top drawing and puts the omitted-face settings back to their defaults (size and depth stay; Undo brings it back).</value></data>
   <data name="PixelModel_ResetQuestion" xml:space="preserve"><value>Clear the front and all side and top drawings? Undo (Ctrl+Z) brings them back.</value></data>
   <data name="PixelModel_FileFilter" xml:space="preserve"><value>Pixel to 3D</value></data>
-  <data name="PixelModel_FromDocument" xml:space="preserve"><value>Use document as front</value></data>
-  <data name="PixelModel_FromDocumentTip" xml:space="preserve"><value>Pick an open document tab to replace the front with its visible picture (the frame you were viewing, trimmed to its content). Side and top drawings move to the faces they overlap most.</value></data>
+  <data name="PixelModel_FromDocument" xml:space="preserve"><value>Import picture from the Draw tab</value></data>
+  <data name="PixelModel_FromDocumentTip" xml:space="preserve"><value>Shows previews of the pictures open in the Draw tab and replaces the front with the one you pick (the frame you were viewing, trimmed to its content). Side and top drawings move to the faces they overlap most.</value></data>
   <data name="PixelModel_Empty" xml:space="preserve"><value>There are no cells yet. Draw the front first.</value></data>
   <data name="PixelModel_DocumentEmpty" xml:space="preserve"><value>The current frame has no visible picture.</value></data>
   <data name="PixelModel_DocumentTooLarge" xml:space="preserve"><value>The picture is larger than {max}×{max} ({width}×{height}). Crop or shrink it and try again.</value></data>

@@ -99,21 +99,22 @@ public static class ModelFrames
 
     /// <summary>
     /// 프레임을 모두 그린다(<paramref name="progress"/> = 끝낸 프레임 수). 돌려 보기는 프레임마다 <see cref="ModelRenderSettings.Yaw"/>에 그 프레임의 각도를 더한다.
+    /// 카메라는 <paramref name="fit"/>(null이면 모든 자세를 담는 범위 — <see cref="Fit"/>)에 맞춘다.
     /// 다듬기는 모두 그린 뒤: 반투명 없애기 → 색 줄이기(모든 프레임의 픽셀로 만든 팔레트 하나를 함께 씀 — 프레임마다 색이 흔들리지 않게) → 외곽선
     /// (자리는 프레임마다 그릴 때 찾아 두고 깊이·법선 층은 버려, 프레임이 많아도 메모리는 그림 수만큼).
     /// </summary>
     public static DecodedAnimation Render(ModelScene scene, ModelRenderSettings settings, ModelFrameOptions options, IProgress<int>? progress = null,
-        CancellationToken ct = default)
+        CancellationToken ct = default, ModelBounds? fit = null)
     {
         var frames = Plan(scene, options);
         var poses = Pose(scene, frames, ct);
-        var fit = Fit(poses);
+        var bounds = fit ?? Fit(poses);
         var images = new PixelImage[frames.Count];
         var outlines = settings.HasOutline ? new int[frames.Count][] : null;
         for (int i = 0; i < frames.Count; i++)
         {
             ct.ThrowIfCancellationRequested();
-            var layers = ModelRenderer.RenderLayers(poses[i], settings with { Yaw = settings.Yaw + frames[i].YawOffset }, fit, ct);
+            var layers = ModelRenderer.RenderLayers(poses[i], settings with { Yaw = settings.Yaw + frames[i].YawOffset }, bounds, ct);
             images[i] = layers.Image;
             if (outlines != null) outlines[i] = ModelPixelPass.FindOutline(layers, settings);
             progress?.Report(i + 1);

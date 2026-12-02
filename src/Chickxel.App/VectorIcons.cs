@@ -221,6 +221,8 @@ public enum VectorIcon
     SkipForward,
     /// <summary>돌아가는 두 화살표(반복 재생 — Lucide repeat).</summary>
     Repeat,
+    /// <summary>축과 그 위 곡선(값 그래프 보기 — Lucide chart-spline).</summary>
+    ChartSpline,
 }
 
 public static class VectorIcons
@@ -586,6 +588,7 @@ public static class VectorIcons
         VectorIcon.SkipBack => ["M19 20 9 12l10-8z", "M5 19V5"],
         VectorIcon.SkipForward => ["M5 4l10 8-10 8z", "M19 5v14"],
         VectorIcon.Repeat => ["m17 2 4 4-4 4", "M3 11v-1a4 4 0 0 1 4-4h14", "m7 22-4-4 4-4", "M21 13v1a4 4 0 0 1-4 4H3"],
+        VectorIcon.ChartSpline => ["M3 3v16a2 2 0 0 0 2 2h16", "M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7"],
         _ => [],
     };
 

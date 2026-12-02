@@ -63,6 +63,12 @@ public static class Icons
     /// <summary>애니메이션 크기 도구 아이콘(작은 네모와 바깥으로 뻗는 화살표).</summary>
     public static Bitmap AnimScale => Load("anim_scale");
 
+    /// <summary>애니메이션 손잡이 좌표계 글로벌 아이콘(지구본).</summary>
+    public static Bitmap AnimGlobal => Load("anim_global");
+
+    /// <summary>애니메이션 손잡이 좌표계 로컬 아이콘(상자).</summary>
+    public static Bitmap AnimLocal => Load("anim_local");
+
     private static Bitmap Load(string name)
     {
         if (Cache.TryGetValue(name, out var bmp)) return bmp;

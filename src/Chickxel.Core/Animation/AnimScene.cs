@@ -30,6 +30,14 @@ public enum AnimEase
     EaseInOut,
     /// <summary>다음 키까지 그대로 있다가 한 번에 바뀜.</summary>
     Step,
+    /// <summary>뒤로 살짝 당겼다가 나감(예비 동작).</summary>
+    BackIn,
+    /// <summary>지나쳤다가 돌아와 멈춤.</summary>
+    BackOut,
+    /// <summary>지나쳤다 돌아오며 용수철처럼 출렁이다 멈춤.</summary>
+    ElasticOut,
+    /// <summary>끝에서 공처럼 통통 튀다 멈춤.</summary>
+    BounceOut,
 }
 
 /// <summary>키 하나: 프레임 번호, 값, 다음 키까지 바뀌는 모양.</summary>
@@ -76,15 +84,58 @@ public sealed class AnimTrack
         return _keys[^1].Value;
     }
 
-    /// <summary>0~1 진행을 모양에 맞춰 바꾼다.</summary>
+    /// <summary>0~1 진행을 모양에 맞춰 바꾼다(지나치는 모양은 0~1 밖으로 나감).</summary>
     public static double Ease(AnimEase ease, double t) => ease switch
     {
         AnimEase.EaseIn => t * t,
         AnimEase.EaseOut => 1 - (1 - t) * (1 - t),
         AnimEase.EaseInOut => t * t * (3 - 2 * t),
         AnimEase.Step => t >= 1 ? 1 : 0,
+        AnimEase.BackIn => BackC3 * t * t * t - BackC1 * t * t,
+        AnimEase.BackOut => 1 + BackC3 * (t - 1) * (t - 1) * (t - 1) + BackC1 * (t - 1) * (t - 1),
+        AnimEase.ElasticOut => t <= 0 ? 0 : t >= 1 ? 1 : Math.Pow(2, -10 * t) * Math.Sin((t * 10 - 0.75) * (2 * Math.PI / 3)) + 1,
+        AnimEase.BounceOut => Bounce(t),
         _ => t,
     };
+
+    /// <summary>Back 모양의 당김 세기(easings.net 값 — 약 10% 지나침)와 그 + 1.</summary>
+    internal const double BackC1 = 1.70158, BackC3 = BackC1 + 1;
+
+    private static double Bounce(double t)
+    {
+        const double n = 7.5625, d = 2.75;
+        if (t < 1 / d) return n * t * t;
+        if (t < 2 / d) return n * (t -= 1.5 / d) * t + 0.75;
+        if (t < 2.5 / d) return n * (t -= 2.25 / d) * t + 0.9375;
+        return n * (t -= 2.625 / d) * t + 0.984375;
+    }
+
+    /// <summary>모양이 두 키 값 밖으로 나가는지(지나치거나 당김).</summary>
+    public static bool Overshoots(AnimEase ease) => ease is AnimEase.BackIn or AnimEase.BackOut or AnimEase.ElasticOut;
+
+    /// <summary>
+    /// <paramref name="keep"/>가 아닌 모양의 구간을 프레임마다 키(고르게)로 푼 사본(엔진이 그 모양을 따라 할 수 없을 때 — 프레임마다 값은 같음).
+    /// 풀 구간이 없으면 자기 자신.
+    /// </summary>
+    public AnimTrack Baked(Func<AnimEase, bool> keep)
+    {
+        bool any = false;
+        for (int i = 0; i < _keys.Count - 1; i++) any |= !keep(_keys[i].Ease);
+        if (!any) return this;
+        var baked = new AnimTrack();
+        for (int i = 0; i < _keys.Count; i++)
+        {
+            var k = _keys[i];
+            if (i == _keys.Count - 1 || keep(k.Ease))
+            {
+                baked._keys.Add(k);
+                continue;
+            }
+            baked._keys.Add(k with { Ease = AnimEase.Linear });
+            for (int f = k.Frame + 1; f < _keys[i + 1].Frame; f++) baked._keys.Add(new AnimKey(f, Evaluate(f)!.Value));
+        }
+        return baked;
+    }
 
     /// <summary>
     /// <paramref name="from"/> 프레임의 키를 <paramref name="to"/>로 옮긴다(그 자리에 키가 있으면 덮음). 옮겼으면 true.
@@ -116,6 +167,8 @@ public sealed class AnimObject
     public string Name { get; set; } = "";
     /// <summary>부모 오브젝트 id(없으면 장면 바로 아래).</summary>
     public string? ParentId { get; set; }
+    /// <summary>넣어 온 곳(파일 경로나 열린 문서 이름 — 한 번에 넣은 오브젝트가 같음, 직접 만든 오브젝트는 null). 계층 목록이 같은 곳끼리 같은 색 띠로 묶어 보인다.</summary>
+    public string? Source { get; set; }
     public bool Visible { get; set; } = true;
     /// <summary>그림 프레임(크기가 같지 않아도 됨 — 피벗은 첫 프레임 기준 픽셀 자리). 비었으면 그림 없는 오브젝트(자식을 묶어 옮기는 손잡이 — 그리지 않음).</summary>
     public List<PixelImage> Frames { get; init; } = new();
@@ -176,6 +229,7 @@ public sealed class AnimObject
         Id = newId ? Guid.NewGuid().ToString("N") : Id,
         Name = Name,
         ParentId = ParentId,
+        Source = Source,
         Visible = Visible,
         Frames = [.. Frames],
         FrameDurations = [.. FrameDurations],

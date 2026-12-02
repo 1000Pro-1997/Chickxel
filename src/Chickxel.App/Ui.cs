@@ -863,7 +863,6 @@ public class DialogBase : Window
     private Border? _dockFrame;
     private bool _docked, _everOpened, _closedRaised, _cancelIsEsc;
     private WindowClosingEventArgs? _lastClosing;
-    private Button? _popOut, _dockIn;
     private readonly List<(RoutedEvent Event, Delegate Handler, RoutingStrategies Routes, bool HandledToo)> _rootHandlers = new();
 
     /// <summary>본 창 작업 화면 탭 안에 넣었으면 그 본 창(창은 숨어 있음).</summary>
@@ -898,11 +897,9 @@ public class DialogBase : Window
         _workspace = workspace;
         _onHostedResult = onResult;
         _cancelIsEsc = CancelButtonControl.IsCancel;
-        _popOut = Ui.Button(VectorIcon.ExternalLink, UiStrings.Workspace_PopOut, (_, _) => PopOut()).Tip(UiStrings.Workspace_PopOutTip);
-        _dockIn = Ui.Button(VectorIcon.AppWindow, UiStrings.Workspace_DockIn, (_, _) => DockIn()).Tip(UiStrings.Workspace_DockInTip);
-        _buttons.Children.Insert(0, _dockIn);
-        _buttons.Children.Insert(0, _popOut);
-        main.RegisterTool(workspace, this, close ?? CloseHosted);
+        // 닫기·취소 단추는 숨긴다: 끄기(도구 초기화)와 창으로 떼기·본 창에 넣기는 작업 화면 탭 우클릭 메뉴, 따로 뜬 창은 창 닫기 단추로
+        CancelButtonControl.IsVisible = false;
+        main.RegisterTool(workspace, this, close ?? CloseHosted, PopOut, DockIn);
         Closed += (_, _) =>
         {
             if (_docked) Undock();
@@ -923,12 +920,10 @@ public class DialogBase : Window
         }
         var content = (Control?)Content;
         Content = null;
-        // 떼어 낸 내용의 배치 대기를 이 창에서 먼저 비운다(본 창에 붙인 뒤 이 창의 배치가 돌면 "wrong LayoutManager"로 멈춤)
-        if (IsVisible)
-        {
-            UpdateLayout();
-            Hide();
-        }
+        // 떼어 낸 내용의 배치 대기를 이 창에서 먼저 비운다(본 창에 붙인 뒤 이 창의 배치가 돌면 "wrong LayoutManager"로 멈춤).
+        // 한 번도 띄우지 않은 창도 — 만들면서 칸 값을 넣으면 이 창에 배치 대기가 쌓이고, 그 배치는 창을 띄우지 않아도 다음 그리기 때 돈다
+        UpdateLayout();
+        if (IsVisible) Hide();
         _dockFrame ??= new Border { Focusable = true, Background = AppTheme.BackBrush };
         _dockFrame.Child = content;
         DragDrop.SetAllowDrop(_dockFrame, DragDrop.GetAllowDrop(this));
@@ -938,7 +933,6 @@ public class DialogBase : Window
         _docked = true;
         main.SetWorkspaceInWindow(_workspace, false);
         main.DockWorkspace(_workspace, _dockFrame);
-        UpdateHostButtons();
         // 창을 띄운 적이 없으면 열림 처리(Opened 처리기 — 처음 계산 등)를 지금 한다
         if (!_everOpened) OnOpened(EventArgs.Empty);
     }
@@ -955,7 +949,6 @@ public class DialogBase : Window
         CancelButtonControl.IsCancel = _cancelIsEsc;
         _docked = false;
         Content = content;
-        UpdateHostButtons();
     }
 
     /// <summary>따로 뜨는 창으로 옮겨 띄운다(모달 아님). 다음에도 창으로 연다.</summary>
@@ -970,7 +963,6 @@ public class DialogBase : Window
             Show(main);
         }
         Activate();
-        UpdateHostButtons();
     }
 
     /// <summary>열려 있는 도구를 앞으로: 탭 안이면 그 탭으로 바꾸고, 창이면 띄워 앞으로.</summary>
@@ -982,13 +974,6 @@ public class DialogBase : Window
             if (!IsVisible) Show(main);
             Activate();
         }
-    }
-
-    private void UpdateHostButtons()
-    {
-        if (_popOut is null || _dockIn is null) return;
-        _popOut.IsVisible = _docked;
-        _dockIn.IsVisible = !_docked;
     }
 
     /// <summary>결과 단추·DialogResult: 맡겨 연 것이면 onResult가 닫을지 정하고, 아니면 그 결과로 창을 닫는다.</summary>

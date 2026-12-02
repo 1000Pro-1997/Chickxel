@@ -1769,10 +1769,6 @@ public sealed partial class PixelateDialog : DialogBase
         _resetCandidates.Width = double.NaN;
         _resetCandidates.Margin = new Thickness(0, 0, 8, 0);
         AddFooter(_resetCandidates, _growCanvas);
-        // 끝내기: 취소(숨기기)와 달리 원본·후보·돌던 최적화까지 버리고 정말 닫는다(작업 화면 탭 우클릭 '이 도구 끄기'와 같음)
-        var quit = Ui.Button(UiStrings.Pixelate_Quit, (_, _) => CloseForGood()).Tip(UiStrings.Pixelate_QuitTip);
-        quit.Width = double.NaN;
-        AddFooter(quit, CancelButtonControl);
         // 대상 도움말(F1): 창 아래 단추 — 넣기 쪽의 ⑤~⑦ 그림·목록, 취소는 창 닫기 문단.
         _growCanvas.HelpAt("pixelate-output", anchor: "Grow to image size");
         _newTab.HelpAt("pixelate-output", anchor: "Add to new tab");

@@ -1256,62 +1256,21 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
 
     /// <summary>
     /// 스킨 칩 메뉴의 미리보기 묶음: 스킨마다 그림 카드(스킨 설정 창과 같이 그 레이어 스킨들이 칠한 자리로 잘라 꽉 차게) + 이름, 지금 스킨은 강조 테두리.
-    /// 카드를 누르면 그 스킨을 입히고 메뉴가 닫힌다. 메뉴 항목 하나로 넣되 모양은 카드 묶음만(항목 강조 없음).
+    /// 카드를 누르면 그 스킨을 입히고 메뉴가 닫힌다(<see cref="PreviewCards"/>).
     /// </summary>
     private MenuItem SkinPreviewGrid(SpriteProject p, Layer layer)
     {
         int index = p.IndexOf(layer), frame = Math.Clamp(_ctx.CurrentFrame, 0, Math.Max(0, p.Frames.Count - 1));
         var skins = layer.Skins;
         var thumbs = p.RenderSkinThumbnails(index, frame, skins);
-        const double cardWidth = SkinPreviewThumb + 12;
-        var grid = new WrapPanel { Orientation = Orientation.Horizontal, MaxWidth = SkinPreviewColumns * (cardWidth + 4), Margin = new Thickness(4, 2) };
+        var cards = new List<PreviewCards.Card>(skins.Count);
         for (int i = 0; i < skins.Count; i++)
         {
             var skin = skins[i];
-            bool active = ReferenceEquals(skin, layer.ActiveSkin);
             string title = i == 0 ? string.Format(global::System.Globalization.CultureInfo.CurrentCulture, UiStrings.S_TimelinePanel_SkinMenuItems_38CB630C12, skin.Name) : skin.Name;
-            var image = new Image { Source = ImageUtil.MakeThumbnail(thumbs[i] ?? new PixelImage(1, 1), SkinPreviewThumb), Width = SkinPreviewThumb, Height = SkinPreviewThumb };
-            RenderOptions.SetBitmapInterpolationMode(image, BitmapInterpolationMode.None);
-            var card = new Border
-            {
-                Width = cardWidth,
-                Margin = new Thickness(2),
-                Padding = new Thickness(4, 4, 4, 2),
-                CornerRadius = new CornerRadius(3),
-                BorderThickness = new Thickness(active ? 2 : 1),
-                BorderBrush = active ? AppTheme.AccentBrush : AppTheme.BorderBrush,
-                Background = Brushes.Transparent,
-                Cursor = new Cursor(StandardCursorType.Hand),
-                Child = new StackPanel
-                {
-                    Children =
-                    {
-                        image,
-                        new TextBlock
-                        {
-                            Text = title,
-                            FontSize = AppTheme.SmallFontSize,
-                            Foreground = active ? AppTheme.TextBrush : AppTheme.DimTextBrush,
-                            FontWeight = active ? FontWeight.Bold : FontWeight.Normal,
-                            TextTrimming = TextTrimming.CharacterEllipsis,
-                            HorizontalAlignment = HorizontalAlignment.Center,
-                            Margin = new Thickness(0, 2, 0, 0),
-                        },
-                    },
-                },
-            }.Tip(title);
-            card.PointerEntered += (_, _) => card.Background = AppTheme.HoverBrush;
-            card.PointerExited += (_, _) => card.Background = Brushes.Transparent;
-            card.PointerReleased += (_, e) =>
-            {
-                if (e.InitialPressMouseButton != MouseButton.Left) return;
-                PopupMenus.CloseAll();
-                Dispatcher.UIThread.Post(() => _ctx.SetActiveSkin(layer, skin));
-            };
-            grid.Children.Add(card);
+            cards.Add(new PreviewCards.Card(title, thumbs[i], () => _ctx.SetActiveSkin(layer, skin), ReferenceEquals(skin, layer.ActiveSkin)));
         }
-        // 기본 모양(이름 줄·강조·Click)을 쓰지 않는 항목: 카드 묶음만 그린다
-        return new MenuItem { Template = new Avalonia.Controls.Templates.FuncControlTemplate<MenuItem>((_, _) => grid), Focusable = false };
+        return PreviewCards.Grid(cards, SkinPreviewThumb, SkinPreviewColumns);
     }
 
     /// <summary>레이어 메뉴 "스킨: …" 항목: 스킨 목록 + 이름 바꾸기·삭제·순서(지금 스킨 대상) + 스킨 설정 창.</summary>

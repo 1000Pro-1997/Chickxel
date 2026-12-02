@@ -45,9 +45,9 @@ public sealed partial class MainForm
             new()
             {
                 Id = TutorialPixelModelOpenStep,
-                Text = () => UiStrings.FormatTutorial_Pm_Open(menu: MenuPath(PixelModelCommand)),
-                Target = () => (Control?)D()?.TutorialPreview ?? I()?.TutorialImport ?? TopMenuOf(PixelModelCommand),
-                MenuItem = () => Command(PixelModelCommand).Item,
+                Text = () => UiStrings.FormatTutorial_Pm_Open(tab: UiStrings.Workspace_PixelModel),
+                // 위 막대의 '픽셀로 3D' 탭(메뉴 3D > 픽셀로 3D 만들기…와 같음)
+                Target = () => (Control?)D()?.TutorialPreview ?? I()?.TutorialImport ?? WorkspaceTabOf(Workspace.PixelModel),
                 Done = () => D() is not null,
                 Required = true,
                 AutoAdvance = true,

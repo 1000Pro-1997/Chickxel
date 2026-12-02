@@ -157,10 +157,13 @@ public sealed partial class MainForm
         dlg.Host(this, Workspace.ModelImport, r => r != DialogResult.OK || ImportModel(dlg), docked);
     }
 
-    /// <summary>가져오기 단추: 그린 프레임을 새 문서 탭으로 연다. 열었거나 이미 열린 탭으로 갔으면 true(도구를 닫음), 그리기를 그만두거나 실패하면 false(그대로 둠).</summary>
+    /// <summary>
+    /// 가져오기 단추: 그린 프레임을 새 문서 탭으로 연다. 열었거나 이미 열린 탭으로 갔으면 true(도구를 닫음), 그리기를 그만두거나 실패하면 false(그대로 둠).
+    /// 파일 없이 앱에서 만든 장면(픽셀로 3D 만들기 → 3D로 그리기)은 장면 이름으로 새 문서를 연다.
+    /// </summary>
     private bool ImportModel(ModelImportDialog dlg)
     {
-        if (dlg.ModelPath is not { } path) return false;
+        if (dlg.ModelPath is not { } path) return dlg.HasModel && OpenRenderedScene(dlg);
         if (FindDoc(path) is { } open)
         {
             ShowDocument(open);
@@ -181,6 +184,19 @@ public sealed partial class MainForm
         OpenDecoded(path, anim);
         ShowMessage(MainStrings.FormatOpen_Opened(name: Path.GetFileName(path), frames: anim.FrameCount, width: anim.Width, height: anim.Height,
             ms: anim.DurationsMs.Sum()));
+        return true;
+    }
+
+    /// <summary>앱에서 만든 장면을 그려 장면 이름의 새 문서 탭으로 열고 그리기 화면으로 간다(취소하면 false).</summary>
+    private bool OpenRenderedScene(ModelImportDialog dlg)
+    {
+        var anim = RenderModel(this, dlg);
+        if (anim is null) return false;
+        var doc = SpriteProject.FromFrames(anim.Images, anim.DurationsMs, dlg.Scene.Name);
+        OpenInNewTab(new OpenDocument(doc, null));
+        doc.IsDirty = true;
+        ShowWorkspace(Workspace.Draw);
+        ShowMessage(UiStrings.FormatPixelModel_Opened(frames: anim.FrameCount, width: anim.Width, height: anim.Height));
         return true;
     }
 
@@ -305,12 +321,15 @@ public sealed partial class MainForm
         return anim;
     }
 
-    /// <summary>가져오기 창에서 고른 설정을 다음 처음 값으로 남기고, 그 설정으로 모든 프레임을 그린다(진행 창 — 취소하면 null).</summary>
+    /// <summary>
+    /// 가져오기 창에서 고른 설정을 다음 처음 값으로 남기고, 그 설정으로 모든 프레임을 그린다(진행 창 — 취소하면 null).
+    /// 픽셀로 3D 만들기에서 넘어온 창(맞춤 범위가 정해짐)은 그 창 미리보기 설정이라 다음 처음 값으로 남기지 않는다.
+    /// </summary>
     private static DecodedAnimation? RenderModel(Visual owner, ModelImportDialog dlg)
     {
-        dlg.Remember();
-        var (scene, render, frames) = (dlg.Scene, dlg.RenderSettings, dlg.FrameOptions);
-        return ProgressDialog<DecodedAnimation>.Run(owner, UiStrings.Model_RenderingTitle, UiStrings.FormatModel_Rendering(name: Path.GetFileName(dlg.ModelPath)),
-            ModelFrames.Plan(scene, frames).Count, (progress, token) => ModelFrames.Render(scene, render, frames, progress, token));
+        if (dlg.FitOverride is null) dlg.Remember();
+        var (scene, render, frames, fit) = (dlg.Scene, dlg.RenderSettings, dlg.FrameOptions, dlg.FitOverride);
+        return ProgressDialog<DecodedAnimation>.Run(owner, UiStrings.Model_RenderingTitle, UiStrings.FormatModel_Rendering(name: dlg.ModelPath is { } file ? Path.GetFileName(file) : dlg.Scene.Name),
+            ModelFrames.Plan(scene, frames).Count, (progress, token) => ModelFrames.Render(scene, render, frames, progress, token, fit));
     }
 }

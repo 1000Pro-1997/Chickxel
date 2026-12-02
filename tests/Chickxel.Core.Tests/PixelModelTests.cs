@@ -40,6 +40,31 @@ public class PixelModelTests
     }
 
     [Fact]
+    public void Rendering_the_built_scene_in_the_cell_box_matches_the_editor_preview()
+    {
+        // '3D로 그리기': 3D 모델 가져오기가 만든 장면을 칸 상자 범위로 그리면 만들기 미리보기(덩어리 메시)와 픽셀 하나까지 같다.
+        // 그림이 캔버스를 다 채우지 않아 덩어리 범위가 칸 상자보다 작다(그 범위로 맞추면 더 크게·다른 자리에 그려짐)
+        var model = new PixelModel(Front(
+            "........",
+            ".######.",
+            ".##..##.",
+            ".##..##.",
+            "........"), 4);
+        var solid = model.Build();
+        var box = new ModelBounds(new System.Numerics.Vector3(-model.Width / 2f, -model.Height / 2f, -model.Depth / 2f),
+            new System.Numerics.Vector3(model.Width / 2f, model.Height / 2f, model.Depth / 2f));
+        var look = new ModelRenderSettings
+        {
+            Width = 48, Height = 48, Yaw = 21.5f, Pitch = 5.5f, LightYaw = 0, LightPitch = 63, Ambient = 0.5f, LightStrength = 0.7f,
+            Supersample = 1, OutlineOuter = true,
+        };
+        var preview = ModelRenderer.Render(solid.Mesh(), look, box);
+        var rendered = ModelFrames.Render(solid.Scene("arch"), look, new ModelFrameOptions(), fit: box).Images[0];
+        Assert.Equal(preview.Pixels, rendered.Pixels);
+        Assert.NotEqual(preview.Pixels, ModelFrames.Render(solid.Scene("arch"), look, new ModelFrameOptions()).Images[0].Pixels);
+    }
+
+    [Fact]
     public void Arch_has_two_faces_from_each_side_and_one_from_the_top()
     {
         var model = new PixelModel(Arch(), 4);

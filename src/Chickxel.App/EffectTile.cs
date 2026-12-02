@@ -10,20 +10,27 @@ namespace Chickxel.App;
 /// <summary>
 /// 효과 종류 상자(효과 창 왼쪽 칸과 효과 목록 패널이 같이 씀): 미리보기 그림(같은 정수 배율, 작으면 맞춤 축소 — 움직이는 효과는 <see cref="AssetPreview.Steps"/>칸) + 이름.
 /// 미리보기는 그 효과가 선언한 미리보기 병아리(<see cref="PreviewChicks"/> — 패키지 미리보기와 같음, 없으면 기본 병아리)에 입힌 모습이라 지금 그림과 상관없고,
-/// 에셋 상자는 그린 칸을 카탈로그 항목마다 앱을 켜 둔 동안 간직해 효과 창·효과 목록 패널을 다시 열어도 다시 그리지 않는다(에셋이 바뀌면 카탈로그 항목이 새로 생겨 다시 그림).
+/// 칸은 상자가 화면(스크롤 칸 안)에 들어올 때만 뒤에서 그리고 메모리·디스크에 간직한다(<see cref="EffectThumbs"/>) — 그리는 동안은 도는 로딩 아이콘.
 /// 보통은 위 = 미리보기, 아래 = 이름인 네모 상자이고, <see cref="Compact"/>면 왼쪽 = 작은 미리보기, 오른쪽 = 이름인 한 줄이다.
 /// </summary>
 internal sealed class EffectTile : Control, IDisposable
 {
-    /// <summary>카탈로그 항목마다 그린 미리보기 칸(항목이 없어지면 같이 없어짐).</summary>
-    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<AssetEntry, WriteableBitmap?[]> s_rendered = new();
-    /// <summary>병아리 ID → 병아리 그림(읽기 전용으로만 씀).</summary>
-    private static readonly Dictionary<string, PixelImage> s_chicks = new();
+    /// <summary>그리는 중인 칸을 기다리며 로딩 아이콘을 돌리는 상자들.</summary>
+    private static readonly HashSet<EffectTile> s_waiting = [];
+    private static readonly DispatcherTimer s_spin = new() { Interval = RenderOverlay.FrameInterval };
 
-    private readonly WriteableBitmap?[] _frames;
+    static EffectTile() => s_spin.Tick += (_, _) =>
+    {
+        foreach (var tile in s_waiting) tile.InvalidateVisual();
+    };
+
+    private readonly EffectThumbs.Thumbs _thumbs;
     /// <summary>미리보기 병아리 ID(에셋 선언의 <c>previewChick</c>).</summary>
     private readonly string _chick;
-    private int _shown;
+    /// <summary>보일 칸, 그리고 마지막으로 그린 칸(보일 칸이 아직 없으면 그것을 보임 — 움직이는 효과가 깜박이지 않게).</summary>
+    private int _shown, _drawn = -1;
+    /// <summary>스크롤 칸 안에 보이는지(보일 때만 칸을 그리게 함).</summary>
+    private bool _inView;
     private bool _hover, _helpHover;
 
     public EffectTile(string name, IReadOnlyList<LayerEffect> effects, AssetEntry? entry = null, EffectRecipe? template = null)
@@ -37,7 +44,17 @@ internal sealed class EffectTile : Control, IDisposable
         _codeMark = template?.Scripts.Keys.Any(hash => !OfficialEffects.IsOfficialHash(hash)) == true;
         _chick = entry?.Script?.PreviewChick ?? template?.PreviewChick ?? PreviewChicks.Default;
         int steps = effects.Any(effect => Moves(effect, entry)) ? AssetPreview.Steps : 1;
-        _frames = entry is null ? new WriteableBitmap?[steps] : s_rendered.GetValue(entry, _ => new WriteableBitmap?[steps]);
+        _thumbs = EffectThumbs.Get(effects, _chick, steps);
+        _thumbs.Listeners++;
+        _thumbs.Changed += OnThumbReady;
+        EffectiveViewportChanged += (_, e) =>
+        {
+            bool inView = e.EffectiveViewport.Width > 0 && e.EffectiveViewport.Intersects(new Rect(Bounds.Size));
+            if (inView == _inView) return;
+            _inView = inView;
+            if (inView) EffectThumbs.Request(_thumbs, _shown);
+            else Wait(false);
+        };
         if (entry?.Store is not null && entry.Author is { } author) LoadAvatar(author);
         Cursor = new Cursor(StandardCursorType.Hand);
     }
@@ -75,7 +92,7 @@ internal sealed class EffectTile : Control, IDisposable
     public AssetEntry? Entry { get; }
     /// <summary>넣을 레시피(에셋 항목의 <see cref="AssetEntry.EffectTemplate"/> — 스크립트 원문을 함께 복사함, 앱에 든 효과 종류 상자는 null).</summary>
     public EffectRecipe? Template { get; }
-    public bool Animated => _frames.Length > 1;
+    public bool Animated => _thumbs.Frames.Length > 1;
     /// <summary>즐겨찾기 열쇠: 에셋 상자는 에셋 ID, 앱에 든 효과는 <c>effect:</c> + 종류 ID(<see cref="EffectTileCatalog.Create"/>).</summary>
     public string Key { get; init; }
 
@@ -102,20 +119,19 @@ internal sealed class EffectTile : Control, IDisposable
     /// <summary>한 줄 모양(왼쪽 작은 미리보기, 오른쪽 이름·만든 사람) — 좁은 효과 목록 패널.</summary>
     public bool Compact { get; init; }
 
-    /// <summary><paramref name="step"/>번째 모습을 보인다(그 칸을 처음 볼 때 한 번만 그림).</summary>
+    /// <summary><paramref name="step"/>번째 모습을 보인다(화면에 보이면 그 칸을 처음 볼 때 한 번만 뒤에서 그림).</summary>
     public void Show(int step)
     {
-        step = Math.Clamp(step, 0, _frames.Length - 1);
-        _frames[step] ??= ImageUtil.ToBitmap(AssetPreview.Render(Effects, Chick(_chick), step));
+        step = Math.Clamp(step, 0, _thumbs.Frames.Length - 1);
+        if (_inView) EffectThumbs.Request(_thumbs, step);
         if (_shown == step) return;
         _shown = step;
-        InvalidateVisual();
+        if (_thumbs.Frames[step] is not null) InvalidateVisual();
     }
 
-    private static PixelImage Chick(string id)
+    private void OnThumbReady()
     {
-        if (!s_chicks.TryGetValue(id, out var image)) s_chicks[id] = image = PreviewChicks.Load(id);
-        return image;
+        if (_thumbs.Frames[_shown] is not null || _thumbs.Failed[_shown]) InvalidateVisual();
     }
 
     /// <summary>물음표 자리(상자 좌표): 상자는 오른쪽 위, 한 줄 모양은 오른쪽 가운데.</summary>
@@ -168,12 +184,36 @@ internal sealed class EffectTile : Control, IDisposable
             VectorIcons.Draw(g, VectorIcon.Code, new Rect(codeRight - 14, help.Y, 14, 14), 12, AppTheme.DimTextBrush);
     }
 
+    /// <summary>미리보기: 보일 칸(아직이면 마지막으로 그린 칸), 둘 다 없고 그리는 중이면 도는 로딩 아이콘.</summary>
     private void DrawThumb(DrawingContext g, Rect area)
     {
-        if (_frames[_shown] is not { } bmp) return;
-        var src = new Rectangle(0, 0, bmp.PixelSize.Width, bmp.PixelSize.Height);
-        double fit = Math.Min(area.Width / src.Width, area.Height / src.Height);
-        ImageUtil.DrawFitted(g, bmp, src, area, fit >= 1 ? (int)Math.Floor(fit) : 0, checker: true);
+        var frames = _thumbs.Frames;
+        if (frames[_shown] is not null) _drawn = _shown;
+        if (_drawn >= 0 && frames[_drawn] is { } bmp)
+        {
+            Wait(false);
+            var src = new Rectangle(0, 0, bmp.PixelSize.Width, bmp.PixelSize.Height);
+            double fit = Math.Min(area.Width / src.Width, area.Height / src.Height);
+            ImageUtil.DrawFitted(g, bmp, src, area, fit >= 1 ? (int)Math.Floor(fit) : 0, checker: true);
+            return;
+        }
+        bool loading = _inView && !_thumbs.Failed[_shown];
+        Wait(loading);
+        if (!loading) return;
+        double size = Math.Min(18, Math.Min(area.Width, area.Height) * 0.6);
+        var spin = new Rect(area.Center.X - size / 2, area.Center.Y - size / 2, size, size);
+        double angle = Environment.TickCount64 % 900 / 900.0 * 2 * Math.PI;
+        var c = spin.Center;
+        using (g.PushTransform(Matrix.CreateTranslation(-c.X, -c.Y) * Matrix.CreateRotation(angle) * Matrix.CreateTranslation(c.X, c.Y)))
+            VectorIcons.Draw(g, VectorIcon.LoaderCircle, spin, size, AppTheme.DimTextBrush, 2.5);
+    }
+
+    /// <summary>로딩 아이콘을 돌릴 상자 목록에 넣거나 뺀다(목록이 비면 타이머를 멈춤).</summary>
+    private void Wait(bool waiting)
+    {
+        if (waiting ? !s_waiting.Add(this) : !s_waiting.Remove(this)) return;
+        if (s_waiting.Count == 0) s_spin.Stop();
+        else s_spin.Start();
     }
 
     /// <summary>만든 사람 줄: 상점 에셋이면 프로필 그림, 아니면 사람 아이콘 + 이름.</summary>
@@ -220,13 +260,12 @@ internal sealed class EffectTile : Control, IDisposable
 
     public void Dispose()
     {
+        if (_disposed) return;
         _disposed = true;
-        if (Entry is not null) return; // 에셋 상자의 칸은 카탈로그 항목 몫(다음 상자가 다시 씀)
-        for (int i = 0; i < _frames.Length; i++)
-        {
-            _frames[i]?.Dispose();
-            _frames[i] = null;
-        }
+        Wait(false);
+        // 칸은 같은 효과를 보이는 상자들과 나눠 씀(EffectThumbs가 간직함) — 여기서 버리지 않는다
+        _thumbs.Changed -= OnThumbReady;
+        _thumbs.Listeners--;
     }
 }
 

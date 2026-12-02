@@ -6,7 +6,9 @@ namespace Chickxel.App;
 
 // 작업 화면 탭(블렌더 Layout·Modeling…, 다빈치 리졸브 페이지처럼): 메뉴 아래 막대 왼쪽의 탭으로 창 전체 내용을 바꾼다.
 // 그리기 = 원래 편집기(파일·도구·캔버스·타임라인). 나머지는 큰 도구(픽셀로 3D · 3D 모델 · 픽셀로 정리 · 효과 만들기)를 본 창 안에 넣은 화면이다.
-// 도구는 창으로 뗄 수도 있고(DialogBase.PopOut · EffectMakerWindow), 탭을 누르면 다시 들어온다. 숨긴 탭의 도구도 살아 있어 돌던 일(정리·최적화 등)은 이어진다.
+// 도구는 탭 우클릭 '창으로 떼기'로 따로 뜬 창에서 쓸 수도 있고(DialogBase.PopOut · EffectMakerWindow), 그러면 탭에 창 표시가 붙고 탭을 누르면 그 창을 앞으로 가져온다
+// (다시 넣기는 탭 우클릭 '본 창에 넣기'). 끄기는 탭 우클릭 '도구 초기화'(도구 안에는 닫기·끝내기 단추를 두지 않음).
+// 숨긴 탭의 도구도 살아 있어 돌던 일(정리·최적화 등)은 이어진다.
 public sealed partial class MainForm
 {
     internal enum Workspace { Draw, Animation, PixelModel, ModelImport, Pixelate, EffectMaker }
@@ -18,10 +20,14 @@ public sealed partial class MainForm
         public Control? Content { get; set; }
         public Window? Tool { get; set; }
         public Action? Close { get; set; }
+        public Action? PopOut { get; set; }
+        public Action? DockIn { get; set; }
     }
 
     private Workspace _workspace = Workspace.Draw;
     private readonly Dictionary<Workspace, WorkspaceSlot> _slots = new();
+    /// <summary>애니메이션 탭을 보일지(만드는 동안 배포판에서는 숨김 — 켜면 탭이 다시 보인다).</summary>
+    private const bool AnimationTabEnabled = false;
     /// <summary>그리기가 아닌 화면의 내용이 들어가는 자리(그리기 화면 위에 겹쳐 놓고 보이기만 바꿈 — 그리기 화면의 배치·상태는 그대로).</summary>
     private readonly Panel _workspaceHost = new() { Background = AppTheme.BackBrush, IsVisible = false };
 
@@ -36,21 +42,24 @@ public sealed partial class MainForm
         {
             var tab = new WorkspaceTab(icon, text, tip);
             tab.Click += open;
-            // 열린 도구 탭의 우클릭: 그 도구 끄기(도구 안의 닫기·끝내기 단추와 같음 — 픽셀로 정리는 원본·후보까지 버림)
-            if (kind != Workspace.Draw)
-                PopupMenus.Attach(tab, () => _slots[kind].Close is not { } close ? null : [CloseToolItem(close)]);
+            // 열린 도구 탭의 우클릭: 창으로 떼기·본 창에 넣기, 도구 초기화(끄기 — 다음에 열면 처음부터, 픽셀로 정리는 원본·후보까지 버림)
+            if (kind != Workspace.Draw) PopupMenus.Attach(tab, () => ToolMenu(kind));
             _slots[kind] = new WorkspaceSlot(tab);
             tabs.Children.Add(tab);
         }
-        Add(Workspace.Draw, VectorIcon.Brush, UiStrings.Workspace_Draw, UiStrings.Workspace_DrawTip, () => ShowWorkspace(Workspace.Draw));
+        Add(Workspace.Draw, VectorIcon.Brush, UiStrings.Workspace_Draw, UiStrings.Workspace_DrawTip, () =>
+        {
+            DrawTabClicks++;
+            ShowWorkspace(Workspace.Draw);
+        });
         Add(Workspace.PixelModel, VectorIcon.Cube, UiStrings.Workspace_PixelModel, UiStrings.Workspace_PixelModelTip, () => OpenWorkspace(Workspace.PixelModel));
         Add(Workspace.ModelImport, VectorIcon.Sphere, UiStrings.Workspace_ModelImport, UiStrings.Workspace_ModelImportTip, () => OpenWorkspace(Workspace.ModelImport));
         Add(Workspace.Pixelate, VectorIcon.Grid3x3, UiStrings.Workspace_Pixelate, UiStrings.Workspace_PixelateTip, () => OpenWorkspace(Workspace.Pixelate));
         Add(Workspace.EffectMaker, VectorIcon.Sparkles, UiStrings.EffectMaker_Title, UiStrings.Workspace_EffectMakerTip, () => OpenWorkspace(Workspace.EffectMaker));
-        // 애니메이션은 그리기 바로 옆(그린 그림을 움직이는 곳)
-        var animation = new WorkspaceTab(VectorIcon.Film, UiStrings.Anim_Tab, UiStrings.Anim_TabTip);
+        // 애니메이션은 그리기 바로 옆(그린 그림을 움직이는 곳). 아직 만드는 중이라 탭을 숨긴다(AnimationTabEnabled)
+        var animation = new WorkspaceTab(VectorIcon.Film, UiStrings.Anim_Tab, UiStrings.Anim_TabTip) { IsVisible = AnimationTabEnabled };
         animation.Click += () => OpenWorkspace(Workspace.Animation);
-        PopupMenus.Attach(animation, () => _slots[Workspace.Animation].Close is not { } close ? null : [CloseToolItem(close)]);
+        PopupMenus.Attach(animation, () => ToolMenu(Workspace.Animation));
         _slots[Workspace.Animation] = new WorkspaceSlot(animation);
         tabs.Children.Insert(1, animation);
         animation.HelpAt("animation");
@@ -63,21 +72,31 @@ public sealed partial class MainForm
         return tabs;
     }
 
+    /// <summary>'그리기' 탭을 누른 횟수(튜토리얼의 "그리기 탭을 누르세요" 단계가 봄).</summary>
+    internal int DrawTabClicks { get; private set; }
+
     /// <summary>
-    /// 탭을 눌렀다: 그 도구가 열려 있으면 탭 안으로 들여와 보이고(따로 뜬 창이었으면 본 창 안으로), 닫혀 있으면 새로 탭 안에 연다
+    /// 탭을 눌렀다: 그 도구가 따로 뜬 창으로 열려 있으면 그 창을 앞으로, 탭 안에 있으면 그 화면으로, 닫혀 있으면 새로 탭 안에 연다
     /// (여는 함수가 열린 것을 다시 쓰므로 늘 그 함수로 — 픽셀로 정리는 지금 문서에 넣을 수 있는지도 다시 맞춤).
     /// </summary>
     private void OpenWorkspace(Workspace kind)
     {
+        bool? docked = InSeparateWindow(kind) ? null : true;
         switch (kind)
         {
-            case Workspace.PixelModel: ShowPixelModel(docked: true); break;
-            case Workspace.ModelImport: OpenModelWindow(docked: true); break;
-            case Workspace.Pixelate: ShowPixelate(null, docked: true); break;
-            case Workspace.EffectMaker: EffectMakerWindow.Open(this, _ctx, docked: true); break;
-            case Workspace.Animation: ShowAnimation(docked: true); break;
+            case Workspace.PixelModel: ShowPixelModel(docked); break;
+            case Workspace.ModelImport: OpenModelWindow(docked); break;
+            case Workspace.Pixelate: ShowPixelate(null, docked); break;
+            case Workspace.EffectMaker: EffectMakerWindow.Open(this, _ctx, docked: docked); break;
+            case Workspace.Animation: ShowAnimation(docked); break;
         }
     }
+
+    /// <summary>그 도구가 열려 있고 따로 뜬 창으로 쓰이는지(본 창 탭에 넣지 않음).</summary>
+    private bool InSeparateWindow(Workspace kind) => _slots[kind] is { Tool: not null, Content: null };
+
+    /// <summary>작업 화면 탭(튜토리얼이 "이 탭을 누르세요"로 비춤).</summary>
+    internal Control WorkspaceTabOf(Workspace kind) => _slots[kind].Tab;
 
     /// <summary>작업 화면을 바꾼다. 내용을 넣지 않은 화면이면 그리기로(그 도구가 따로 뜬 창이면 그 창을 앞으로).</summary>
     internal void ShowWorkspace(Workspace workspace)
@@ -114,7 +133,7 @@ public sealed partial class MainForm
     private void UpdateWorkspaceTabs()
     {
         foreach (var (kind, slot) in _slots)
-            slot.Tab.SetState(kind == _workspace, open: kind != Workspace.Draw && slot.Tool is not null);
+            slot.Tab.SetState(kind == _workspace, open: kind != Workspace.Draw && slot.Tool is not null, inWindow: InSeparateWindow(kind));
     }
 
     /// <summary>도구 내용을 본 창의 그 탭에 넣고 그 화면으로 바꾼다.</summary>
@@ -140,12 +159,14 @@ public sealed partial class MainForm
         else UpdateWorkspaceTabs();
     }
 
-    /// <summary>탭의 도구가 열림(탭 안이든 창이든): 탭에 열림 표시와 닫기 단추.</summary>
-    internal void RegisterTool(Workspace kind, Window tool, Action close)
+    /// <summary>탭의 도구가 열림(탭 안이든 창이든): 탭에 열림 표시, 우클릭 메뉴의 끄기·창으로 떼기·본 창에 넣기가 할 일.</summary>
+    internal void RegisterTool(Workspace kind, Window tool, Action close, Action popOut, Action dockIn)
     {
         var slot = _slots[kind];
         slot.Tool = tool;
         slot.Close = close;
+        slot.PopOut = popOut;
+        slot.DockIn = dockIn;
         UpdateWorkspaceTabs();
     }
 
@@ -185,31 +206,45 @@ public sealed partial class MainForm
             if (slot.Content is not null) slot.Close?.Invoke();
     }
 
-    private static MenuItem CloseToolItem(Action close)
+    /// <summary>열린 도구 탭의 우클릭 메뉴: 따로 뜬 창이면 본 창에 넣기, 탭 안이면 창으로 떼기, 그리고 도구 초기화(끄기). 닫혀 있으면 메뉴 없음.</summary>
+    private List<object>? ToolMenu(Workspace kind)
     {
-        var item = new MenuItem { Header = UiStrings.Workspace_CloseTool, Icon = Ui.Icon(VectorIcon.X, 14) };
-        item.Click += (_, _) => close();
-        return item;
+        var slot = _slots[kind];
+        if (slot.Tool is null || slot.Close is not { } close) return null;
+        MenuItem Item(string header, VectorIcon icon, Action action)
+        {
+            var item = new MenuItem { Header = header, Icon = Ui.Icon(icon, 14) };
+            item.Click += (_, _) => Dispatcher.UIThread.Post(action);
+            return item;
+        }
+        var place = InSeparateWindow(kind)
+            ? Item(UiStrings.Workspace_DockIn, VectorIcon.AppWindow, () => slot.DockIn?.Invoke())
+            : Item(UiStrings.Workspace_PopOut, VectorIcon.ExternalLink, () => slot.PopOut?.Invoke());
+        return [place, new Separator(), Item(UiStrings.Workspace_CloseTool, VectorIcon.Refresh, close)];
     }
 
     /// <summary>
     /// 작업 화면 탭 단추: 아이콘과 이름, 지금 화면이면 밝은 바탕과 아래 강조선, 도구가 열려 있으면 글씨가 밝다.
-    /// 끄기는 도구 안의 닫기·끝내기 단추나 탭 우클릭 메뉴로(탭에는 X를 두지 않음).
+    /// 도구를 따로 뜬 창으로 쓰는 동안은 이름 뒤에 작은 창 아이콘(누르면 그 창을 앞으로 — 풍선에 그 안내).
+    /// 끄기·창으로 떼기는 탭 우클릭 메뉴로(탭에는 X를 두지 않음).
     /// </summary>
     private sealed class WorkspaceTab : Border
     {
         private readonly IconView _icon;
         private readonly TextBlock _text;
+        private readonly IconView _window = new(VectorIcon.AppWindow) { Width = 11, Height = 11, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(6, 0, 0, 0), IsVisible = false };
         private readonly Border _underline = new() { Height = 2, VerticalAlignment = VerticalAlignment.Bottom, Background = Brushes.Transparent };
-        private bool _active, _open, _hover;
+        private readonly string _tip;
+        private bool _active, _open, _inWindow, _hover;
 
         public event Action? Click;
 
         public WorkspaceTab(VectorIcon icon, string text, string tip)
         {
+            _tip = tip;
             _icon = new IconView(icon) { Width = 13, Height = 13, VerticalAlignment = VerticalAlignment.Center };
             _text = new TextBlock { Text = text, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(6, 0, 0, 0) };
-            var row = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center, Children = { _icon, _text } };
+            var row = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center, Children = { _icon, _text, _window } };
             Child = new Panel { Children = { new Border { Padding = new Thickness(10, 3, 12, 3), Child = row }, _underline } };
             CornerRadius = new CornerRadius(4, 4, 0, 0);
             Cursor = new Cursor(StandardCursorType.Hand);
@@ -225,10 +260,16 @@ public sealed partial class MainForm
             Refresh();
         }
 
-        public void SetState(bool active, bool open)
+        public void SetState(bool active, bool open, bool inWindow = false)
         {
             _active = active;
             _open = open;
+            if (_inWindow != inWindow)
+            {
+                _inWindow = inWindow;
+                _window.IsVisible = inWindow;
+                this.Tip(inWindow ? _tip + "\n" + UiStrings.Workspace_InWindowTip : _tip);
+            }
             Refresh();
         }
 

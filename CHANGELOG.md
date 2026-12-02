@@ -2,6 +2,51 @@
 
 When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This English file is the original; write the same section in Korean in `CHANGELOG.ko.md` with the same heading (`## vX.Y.Z (date)`). Optional `CHANGELOG.<language>.md` files use the same headings. Inside a section, give each change a one-line summary subheading (`### Subheading`) followed directly by two to five short bullet points (`- Sentence`). The release notes and the app's update window read these version sections, preferring the selected UI language and falling back to English.
 
+## v1.14.161 (2026-12-03)
+
+### Big tools open as workspace tabs
+- Workspace tabs (Draw, Pixel to 3D, 3D model, Pixelate, Effect maker) now sit at the left of the bar under the menu, and big tools open inside the main window instead of separate windows.
+- Tools keep running while you look at another tab.
+- Right-click an open tool's tab for Pop out (or Dock in main window when it is in its own window) and Reset tool; the close and pop-out buttons inside the tools are gone.
+- A tool used in its own window shows a window icon on its tab, and clicking the tab brings that window to the front.
+- The tool name and usage hint moved to the status bar at the bottom.
+
+### Pixel to 3D uses the drawing screen layout
+- Pixel to 3D now uses the same panel layout and toolbar as the drawing screen, and remembers panel sizes you drag.
+- Canvas shortcuts match the drawing screen, including keys you changed.
+- Primary and secondary colors, recent colors and palettes are shared live with the drawing screen.
+
+### Render in 3D goes to the 3D model tab and matches the preview
+- Render in 3D now switches to the 3D model tab instead of opening a separate window, and Pixel to 3D stays open in its tab.
+- The 3D model screen starts with the preview's size, angle, light, brightness, outline and camera framing, so the result matches the Pixel to 3D preview exactly.
+
+### Pixel to 3D starts blank; pick a Draw tab picture from previews
+- Pixel to 3D no longer takes the current document's picture when it first opens; it starts with a blank canvas.
+- The Import picture from the Draw tab button shows preview cards of the open pictures and replaces the front with the one you pick.
+
+### Tutorials start from the workspace tabs
+- Big-tool tutorials have you click that tool's tab in the top bar instead of the menu, and canvas tutorials first have you click the Draw tab.
+
+### Export as pixels in Pixel to 3D
+- Opens a single picture of exactly what the 3D preview shows in a new document tab, without going through the 3D model screen.
+- Use Render in 3D for other angles or turntable frames.
+
+### Effect lists open right away, even with many effects
+- The effects dialog and effect list panel no longer draw every preview before opening; tiles show first and only visible tiles are drawn in the background.
+- Tiles show a spinning loading icon while drawing, and drawn previews are kept on disk so they are not redrawn after restarting.
+
+### Loading indicator for Open in Chickxel
+- When you open an asset from the website, the store detail pane shows a loading icon and message while the list downloads.
+- Another asset is no longer selected for a moment before the download finishes.
+
+### Mark up chat image attachments
+- Attachment previews in the chat input and sent messages offer Edit image to draw lines and add numbered comments.
+
+### English for untranslated names, region number and date fixes
+- In UI languages added by CSV, effect and asset names without a translation show in English instead of Korean.
+- Number boxes accept '.' as the decimal point in regions that use ',' (Russian, French...), and month and weekday names follow the UI language.
+- Translation CSVs remember the English source of each cell, so cells whose English text changed show English and are marked to translate on export.
+
 ## v1.14.160 (2026-12-02)
 
 ### Gemini (beta) in AI chat
