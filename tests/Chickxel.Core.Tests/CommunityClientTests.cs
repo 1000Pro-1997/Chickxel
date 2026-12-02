@@ -309,7 +309,7 @@ public class CommunityClientTests
             $$"""
             { "id": "art2345art2345ab", "title": "Idle", "description": "", "tags": ["idle"], "user": {{UserJson}},
               "image": { "url": "/files/art/art2345art2345ab.gif", "width": 32, "height": 16, "frames": 4, "bytes": 300, "type": "gif" },
-              "likes": 0, "dislikes": 0, "myVote": 0, "createdAt": "2026-11-01T00:00:00Z" }
+              "likes": 0, "myVote": 0, "createdAt": "2026-11-01T00:00:00Z" }
             """);
         byte[] gif = Enumerable.Range(0, 200_000).Select(i => (byte)i).ToArray();
         var reports = new List<double>();
