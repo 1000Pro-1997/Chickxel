@@ -223,6 +223,10 @@ public enum VectorIcon
     Repeat,
     /// <summary>축과 그 위 곡선(값 그래프 보기 — Lucide chart-spline).</summary>
     ChartSpline,
+    /// <summary>왼쪽에 세로 칸이 있는 네모(옆 칸 접기·펴기 — Lucide panel-left).</summary>
+    PanelLeft,
+    /// <summary>물감 팔레트(팔레트 칸 접기·펴기 — Lucide palette).</summary>
+    Palette,
 }
 
 public static class VectorIcons
@@ -589,6 +593,12 @@ public static class VectorIcons
         VectorIcon.SkipForward => ["M5 4l10 8-10 8z", "M19 5v14"],
         VectorIcon.Repeat => ["m17 2 4 4-4 4", "M3 11v-1a4 4 0 0 1 4-4h14", "m7 22-4-4 4-4", "M21 13v1a4 4 0 0 1-4 4H3"],
         VectorIcon.ChartSpline => ["M3 3v16a2 2 0 0 0 2 2h16", "M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7"],
+        VectorIcon.PanelLeft => ["M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z", "M9 3v18"],
+        VectorIcon.Palette =>
+        [
+            "M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z",
+            Circle(13.5, 6.5, 0.5), Circle(17.5, 10.5, 0.5), Circle(6.5, 12.5, 0.5), Circle(8.5, 7.5, 0.5),
+        ],
         _ => [],
     };
 

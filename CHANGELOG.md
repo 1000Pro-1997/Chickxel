@@ -13,6 +13,10 @@ When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This 
 - The website guide and the in-app guide (F1) are translated into the same eight languages. The app opens the guide in your UI language, or the English guide when there is none.
 - Menu and button names in the guide match the app's labels in that language.
 
+### Pixel to 3D: fold side panels, canvas box in its own window
+- Two buttons at the top of the Pixel to 3D toolbar collapse or expand the left panel and the palette panel, like the Files button on the Draw screen. The app remembers which ones you folded.
+- The button at the right of the Canvas box title opens that box in its own small window. It always stays above the main window, hides while you look at another tab, and closing it puts the box back.
+
 ## v1.14.161 (2026-12-03)
 
 ### Big tools open as workspace tabs

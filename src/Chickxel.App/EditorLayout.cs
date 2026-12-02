@@ -24,7 +24,11 @@ internal sealed class EditorLayout
     public RowDefinition BottomRow { get; }
     public RowDefinition PreviewRow { get; }
     public GridSplitter LeftSplitter { get; }
+    public GridSplitter PaletteSplitter { get; }
     public GridSplitter PreviewSplitter { get; }
+
+    /// <summary>접을 수 있는 왼쪽 칸·팔레트 칸(<see cref="SetLeftShown"/>·<see cref="SetPaletteShown"/>).</summary>
+    private readonly Fold _leftFold, _paletteFold;
 
     public EditorLayout(Control left, Control toolBar, Control palette, Control canvas, Control bottom, Control preview, Control toolOptions, EditorLayoutSizes sizes)
     {
@@ -35,17 +39,89 @@ internal sealed class EditorLayout
         PreviewSplitter.BorderBrush = AppTheme.PanelBrush;
         (SplitBottom, BottomRow, _) = MakeRowSplit(canvas, bottom, fixedFirst: false, sizes.Bottom);
         (SplitRight, RightColumn, _) = MakeColumnSplit(SplitBottom, SplitRightDock, fixedFirst: false, sizes.Right);
-        (SplitPalette, PaletteColumn, _) = MakeColumnSplit(palette, SplitRight, fixedFirst: true, sizes.Palette);
+        (SplitPalette, PaletteColumn, PaletteSplitter) = MakeColumnSplit(palette, SplitRight, fixedFirst: true, sizes.Palette);
         var work = new DockPanel { Background = AppTheme.BackBrush };
         DockPanel.SetDock(toolBar, Dock.Left);
         work.Children.Add(toolBar);
         work.Children.Add(SplitPalette);
         (SplitLeft, LeftColumn, LeftSplitter) = MakeColumnSplit(left, work, fixedFirst: true, sizes.Left);
+        _leftFold = new Fold(LeftColumn, SplitLeft, left, LeftSplitter) { Saved = sizes.Left };
+        _paletteFold = new Fold(PaletteColumn, SplitPalette, palette, PaletteSplitter) { Saved = sizes.Palette };
     }
 
-    /// <summary>지금 칸 크기(저장용).</summary>
+    /// <summary>왼쪽 칸이 펴져 있는지.</summary>
+    public bool LeftShown => _leftFold.Shown;
+
+    /// <summary>팔레트 칸이 펴져 있는지.</summary>
+    public bool PaletteShown => _paletteFold.Shown;
+
+    /// <summary>왼쪽 칸을 접거나 편다(<paramref name="animate"/>면 폭이 부드럽게 줄고 늘어남 — 그리기 화면의 파일 칸처럼). 접힌 동안 폭은 기억해 두었다가 펼 때 쓴다.</summary>
+    public void SetLeftShown(bool shown, bool animate = false) => _leftFold.Set(shown, animate);
+
+    /// <summary>팔레트 칸을 접거나 편다(<see cref="SetLeftShown"/>와 같음).</summary>
+    public void SetPaletteShown(bool shown, bool animate = false) => _paletteFold.Set(shown, animate);
+
+    /// <summary>접을 수 있는 고정 폭 칸: 접으면 폭 0과 나눔 막대 숨김, 펴면 접기 전 폭(최소 폭도 되돌림).</summary>
+    private sealed class Fold(ColumnDefinition column, Grid grid, Control content, GridSplitter splitter)
+    {
+        public int Saved;
+        public bool Shown = true;
+        private double _minWidth = MinPanelSize;
+        private DispatcherTimer? _animation;
+
+        /// <summary>지금 폭(접혀 있으면 펼 때의 폭 — 저장용).</summary>
+        public int Width => Shown && _animation is null ? (int)Math.Round(column.ActualWidth) : Saved;
+
+        public void Set(bool shown, bool animate)
+        {
+            if (shown == Shown && _animation is null) return;
+            if (!shown && Shown && _animation is null)
+            {
+                if (column.ActualWidth > 0) Saved = (int)Math.Round(column.ActualWidth);
+                _minWidth = column.MinWidth;
+            }
+            Shown = shown;
+            _animation?.Stop();
+            _animation = null;
+            double target = shown ? ClampSplit(Saved, grid.Bounds.Width) : 0;
+            void Finish()
+            {
+                content.IsVisible = shown;
+                splitter.IsVisible = shown;
+                column.MinWidth = shown ? _minWidth : 0;
+                column.Width = new GridLength(shown ? target : 0);
+            }
+            if (!animate || grid.Bounds.Width <= 0)
+            {
+                Finish();
+                return;
+            }
+            // 움직이는 동안은 칸을 보이게 두고 최소 폭을 풀어 0까지 줄 수 있게 한다(안의 내용은 잘려 보임).
+            content.IsVisible = true;
+            content.ClipToBounds = true;
+            splitter.IsVisible = true;
+            column.MinWidth = 0;
+            double from = column.ActualWidth;
+            var start = DateTime.UtcNow;
+            const double DurationMs = 180;
+            var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(15) };
+            timer.Tick += (_, _) =>
+            {
+                double t = Math.Min(1, (DateTime.UtcNow - start).TotalMilliseconds / DurationMs);
+                column.Width = new GridLength(Math.Max(0, from + (target - from) * (1 - Math.Pow(1 - t, 3))));
+                if (t < 1) return;
+                timer.Stop();
+                if (ReferenceEquals(_animation, timer)) _animation = null;
+                Finish();
+            };
+            _animation = timer;
+            timer.Start();
+        }
+    }
+
+    /// <summary>지금 칸 크기(저장용 — 접힌 칸은 펼 때의 폭).</summary>
     public EditorLayoutSizes Sizes => new(
-        (int)Math.Round(LeftColumn.ActualWidth), (int)Math.Round(PaletteColumn.ActualWidth), (int)Math.Round(RightColumn.ActualWidth),
+        _leftFold.Width, _paletteFold.Width, (int)Math.Round(RightColumn.ActualWidth),
         (int)Math.Round(BottomRow.ActualHeight), (int)Math.Round(PreviewRow.ActualHeight));
 
     /// <summary>칸 크기를 정한다(배치가 끝나 전체 크기를 안 뒤 — 각 칸이 전체 안에 들어가게 맞춤).</summary>

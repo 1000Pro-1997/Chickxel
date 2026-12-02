@@ -877,6 +877,11 @@ public class DialogBase : Window
     /// <summary>화면에 보이는지: 창이면 떠 있는지, 탭 안이면 그 탭을 보고 있는지.</summary>
     internal bool IsOnScreen => _docked ? _dockFrame!.IsEffectivelyVisible : IsVisible;
 
+    /// <summary><see cref="IsOnScreen"/>가 바뀌었을 수 있음(작업 화면 탭이 바뀜, 탭에 넣음·창으로 뗌) — 도구에 딸린 작은 창을 숨기고 보일 때.</summary>
+    protected event Action? OnScreenChanged;
+
+    private void RaiseOnScreenChanged() => OnScreenChanged?.Invoke();
+
     /// <summary>창 전체에 다는 처리기: 탭 안에 넣으면 내용 틀에도 단다(창은 숨어 있어 이벤트가 오지 않음).</summary>
     protected void AddRootHandler<TArgs>(RoutedEvent<TArgs> routedEvent, EventHandler<TArgs> handler,
         RoutingStrategies routes = RoutingStrategies.Direct | RoutingStrategies.Bubble, bool handledEventsToo = false) where TArgs : RoutedEventArgs
@@ -900,8 +905,10 @@ public class DialogBase : Window
         // 닫기·취소 단추는 숨긴다: 끄기(도구 초기화)와 창으로 떼기·본 창에 넣기는 작업 화면 탭 우클릭 메뉴, 따로 뜬 창은 창 닫기 단추로
         CancelButtonControl.IsVisible = false;
         main.RegisterTool(workspace, this, close ?? CloseHosted, PopOut, DockIn);
+        main.WorkspaceChanged += RaiseOnScreenChanged;
         Closed += (_, _) =>
         {
+            main.WorkspaceChanged -= RaiseOnScreenChanged;
             if (_docked) Undock();
             main.ToolClosed(workspace, this);
         };
@@ -935,6 +942,7 @@ public class DialogBase : Window
         main.DockWorkspace(_workspace, _dockFrame);
         // 창을 띄운 적이 없으면 열림 처리(Opened 처리기 — 처음 계산 등)를 지금 한다
         if (!_everOpened) OnOpened(EventArgs.Empty);
+        RaiseOnScreenChanged();
     }
 
     /// <summary>탭 안의 내용을 이 창으로 되돌린다(창은 아직 숨김).</summary>
@@ -963,6 +971,7 @@ public class DialogBase : Window
             Show(main);
         }
         Activate();
+        RaiseOnScreenChanged();
     }
 
     /// <summary>열려 있는 도구를 앞으로: 탭 안이면 그 탭으로 바꾸고, 창이면 띄워 앞으로.</summary>

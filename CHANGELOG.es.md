@@ -12,3 +12,7 @@ Esta es una traducción de CHANGELOG.md (original en inglés) con los mismos enc
 ### La guía en los mismos ocho idiomas
 - La guía del sitio web y la guía integrada en la aplicación (F1) están traducidas a los mismos ocho idiomas. La aplicación abre la guía en el idioma de su interfaz o, si no está disponible en ese idioma, la abre en inglés.
 - Los nombres de los menús y botones que aparecen en la guía coinciden con las etiquetas de la aplicación en ese idioma.
+
+### Pixel a 3D: plegar paneles laterales, cuadro Canvas en su propia ventana
+- Dos botones en la parte superior de la barra de herramientas de Pixel a 3D contraen o expanden el panel izquierdo y el panel de la paleta, como el botón Archivos en la pantalla Dibujar. La aplicación recuerda cuáles plegaste.
+- El botón a la derecha del título del cuadro Canvas abre ese cuadro en su propia ventana pequeña. Siempre permanece por encima de la ventana principal, se oculta mientras miras otra pestaña y, al cerrarla, el cuadro vuelve a su lugar.

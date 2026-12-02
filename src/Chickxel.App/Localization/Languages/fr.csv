@@ -2037,6 +2037,7 @@ Un canevas laissé vide (auto), ou une rangée vide, suit une autre face latéra
 
 A canvas you leave empty (auto), or an empty row, follows another side face drawn on the same row (a top or bottom face follows another one on the same column). If none is drawn, the Omitted faces setting decides the shape, so drawing a single outer side is enough for the other faces to follow it. Thickness carved by a side shows right away in the auto shape of the top canvas. When two opposite faces (front and back, left and right, top and bottom) are both drawn they split the space between them, and a tag in the list shows how many cells each handles."
 UiStrings.PixelModel_CanvasesLead,Avant et faces visibles,Front and exposed faces
+UiStrings.PixelModel_CanvasesPopOutTip,"Ouvrir la zone du canevas dans une fenêtre séparée (affichée uniquement tant que cet onglet est ouvert ; fermer la fenêtre la remet en place)","Open the canvas box in its own window (shown only while this tab is open; closing the window puts it back)"
 UiStrings.PixelModel_Clear,Effacer,Clear
 UiStrings.PixelModel_ClearTip,Vide ce canevas (une face latérale ou du dessus repasse en auto).,Empties this canvas (a side or top face goes back to auto).
 UiStrings.PixelModel_ColorOnly,Couleur seule,Color only
@@ -2060,6 +2061,8 @@ UiStrings.PixelModel_FaceOutlineTip,"Activé, la face choisie dans la liste est 
 UiStrings.PixelModel_FaceRight,Droite,Right
 UiStrings.PixelModel_FaceTop,Dessus,Top
 UiStrings.PixelModel_FileFilter,Pixel to 3D,Pixel to 3D
+UiStrings.PixelModel_FoldLeftTip,"Réduire ou développer le panneau gauche (canevas, taille, nettoyage des pixels, contour)","Collapse or expand the left panel (canvases, size, pixel tidy, outline)"
+UiStrings.PixelModel_FoldPaletteTip,Réduire ou développer le panneau de palette,Collapse or expand the palette panel
 UiStrings.PixelModel_FromDocument,Importer une image de l'onglet Dessin,Import picture from the Draw tab
 UiStrings.PixelModel_FromDocumentTip,"Affiche un aperçu des images ouvertes dans l'onglet Dessin et remplace l'avant par celle choisie (la frame affichée, rognée à son contenu). Les dessins latéraux et du dessus vont sur les faces qu'ils recouvrent le plus.","Shows previews of the pictures open in the Draw tab and replaces the front with the one you pick (the frame you were viewing, trimmed to its content). Side and top drawings move to the faces they overlap most."
 UiStrings.PixelModel_Front,Face avant,Front

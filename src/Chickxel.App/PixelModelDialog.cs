@@ -213,7 +213,7 @@ public sealed partial class PixelModelDialog : DialogBase
             Margin = new Thickness(6, 4, 6, 4),
             Children =
             {
-                Ui.Group(UiStrings.PixelModel_Canvases, new StackPanel
+                BuildCanvasesGroup(new StackPanel
                 {
                     Spacing = 2,
                     Children = { Ui.Row(Ui.Label(UiStrings.PixelModel_CanvasesLead), Ui.InfoBadge(UiStrings.PixelModel_CanvasesInfo), netToggle), _list, _net },
@@ -277,6 +277,8 @@ public sealed partial class PixelModelDialog : DialogBase
             SyncTools();
         };
         var toolStack = new StackPanel { Orientation = Orientation.Vertical, Spacing = 1 };
+        // 맨 위: 왼쪽 칸·팔레트 칸 접기·펴기(그리기 화면의 파일 단추처럼)
+        toolStack.Children.Add(BuildFoldButtons());
         foreach (var slotTools in MainForm.ToolSlotTools(ToolAllowed))
         {
             var slot = new ToolSlotButton(slotTools, toolKeyText);
@@ -465,9 +467,15 @@ public sealed partial class PixelModelDialog : DialogBase
         // 왼쪽 칸은 내용(크기 칸·외곽선 줄)이 좁아지면 잘리므로 최소 폭을 둔다
         _layout.LeftColumn.MinWidth = 220;
         _layout.RightColumn.MinWidth = 360;
+        // 지난번에 접어 둔 칸은 접힌 채로(최소 폭을 정한 뒤 — 펼 때 되돌림)
+        if (App.Settings.PixelModelLeftHidden) _layout.SetLeftShown(false);
+        if (App.Settings.PixelModelPaletteHidden) _layout.SetPaletteShown(false);
+        SyncFoldButtons();
         var root = (DockPanel)Content!;
         root.Children.Remove((Control)Body.Parent!);
         root.Children.Add(_layout.Root);
+        // 캔버스 상자를 따로 뜬 창으로 쓰는 동안: 이 도구가 보이는 동안만 띄운다(다른 탭으로 가면 숨김)
+        OnScreenChanged += SyncCanvasesWindow;
 
         var open = Ui.Button(VectorIcon.FolderOpen, UiStrings.PixelModel_Open, (_, _) => Dispatcher.UIThread.Post(OpenFile));
         var save = Ui.Button(VectorIcon.Save, UiStrings.PixelModel_Save, (_, _) => Dispatcher.UIThread.Post(SaveFile));
@@ -508,6 +516,9 @@ public sealed partial class PixelModelDialog : DialogBase
             _spinTimer.Stop();
             var sizes = _layout.Sizes;
             App.Settings.PixelModelLayout = [sizes.Left, sizes.Palette, sizes.Right, sizes.Bottom, sizes.Preview];
+            App.Settings.PixelModelLeftHidden = !_layout.LeftShown;
+            App.Settings.PixelModelPaletteHidden = !_layout.PaletteShown;
+            _canvasesWindow?.Close();
             _ctx.SetProject(null);
         };
 

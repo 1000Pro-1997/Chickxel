@@ -2037,6 +2037,7 @@ UiStrings.PixelModel_CanvasesInfo,"绘制正面后，会为每个视角各创建
 
 A canvas you leave empty (auto), or an empty row, follows another side face drawn on the same row (a top or bottom face follows another one on the same column). If none is drawn, the Omitted faces setting decides the shape, so drawing a single outer side is enough for the other faces to follow it. Thickness carved by a side shows right away in the auto shape of the top canvas. When two opposite faces (front and back, left and right, top and bottom) are both drawn they split the space between them, and a tag in the list shows how many cells each handles."
 UiStrings.PixelModel_CanvasesLead,正面与外露面,Front and exposed faces
+UiStrings.PixelModel_CanvasesPopOutTip,在独立窗口中打开画布框（仅在此标签页打开时显示；关闭窗口后将放回原位）,"Open the canvas box in its own window (shown only while this tab is open; closing the window puts it back)"
 UiStrings.PixelModel_Clear,清空,Clear
 UiStrings.PixelModel_ClearTip,清空此画布（侧面或顶面恢复为自动）。,Empties this canvas (a side or top face goes back to auto).
 UiStrings.PixelModel_ColorOnly,仅上色,Color only
@@ -2060,6 +2061,8 @@ UiStrings.PixelModel_FaceOutlineTip,开启后，在 3D 中为列表所选的面�
 UiStrings.PixelModel_FaceRight,右,Right
 UiStrings.PixelModel_FaceTop,顶面,Top
 UiStrings.PixelModel_FileFilter,Pixel to 3D,Pixel to 3D
+UiStrings.PixelModel_FoldLeftTip,折叠或展开左侧面板（画布、尺寸、像素整理、轮廓）,"Collapse or expand the left panel (canvases, size, pixel tidy, outline)"
+UiStrings.PixelModel_FoldPaletteTip,折叠或展开调色板面板,Collapse or expand the palette panel
 UiStrings.PixelModel_FromDocument,从绘图标签页导入图像,Import picture from the Draw tab
 UiStrings.PixelModel_FromDocumentTip,显示绘图标签页中已打开图像的预览，并用所选图像（你正在查看的帧，裁去空白边缘）替换正面。侧面和顶面的绘制会移到与其重叠最多的面上。,"Shows previews of the pictures open in the Draw tab and replaces the front with the one you pick (the frame you were viewing, trimmed to its content). Side and top drawings move to the faces they overlap most."
 UiStrings.PixelModel_Front,正面,Front

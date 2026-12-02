@@ -2037,6 +2037,7 @@ UiStrings.PixelModel_CanvasesInfo,"正面を描くと、背面・左・右・上
 
 A canvas you leave empty (auto), or an empty row, follows another side face drawn on the same row (a top or bottom face follows another one on the same column). If none is drawn, the Omitted faces setting decides the shape, so drawing a single outer side is enough for the other faces to follow it. Thickness carved by a side shows right away in the auto shape of the top canvas. When two opposite faces (front and back, left and right, top and bottom) are both drawn they split the space between them, and a tag in the list shows how many cells each handles."
 UiStrings.PixelModel_CanvasesLead,正面と露出面,Front and exposed faces
+UiStrings.PixelModel_CanvasesPopOutTip,キャンバスボックスを別ウィンドウで開く（このタブを開いている間のみ表示。ウィンドウを閉じると元の位置に戻ります）,"Open the canvas box in its own window (shown only while this tab is open; closing the window puts it back)"
 UiStrings.PixelModel_Clear,クリア,Clear
 UiStrings.PixelModel_ClearTip,このキャンバスを空にします (側面・上面は自動に戻ります)。,Empties this canvas (a side or top face goes back to auto).
 UiStrings.PixelModel_ColorOnly,色のみ,Color only
@@ -2060,6 +2061,8 @@ UiStrings.PixelModel_FaceOutlineTip,オンにすると、リストで選んだ�
 UiStrings.PixelModel_FaceRight,右,Right
 UiStrings.PixelModel_FaceTop,上,Top
 UiStrings.PixelModel_FileFilter,Pixel to 3D,Pixel to 3D
+UiStrings.PixelModel_FoldLeftTip,左パネル（キャンバス・サイズ・ピクセル整形・アウトライン）の折りたたみ/展開,"Collapse or expand the left panel (canvases, size, pixel tidy, outline)"
+UiStrings.PixelModel_FoldPaletteTip,パレットパネルの折りたたみ/展開,Collapse or expand the palette panel
 UiStrings.PixelModel_FromDocument,描画タブから画像を読み込む,Import picture from the Draw tab
 UiStrings.PixelModel_FromDocumentTip,描画タブで開いている画像のプレビューを表示し、選んだ画像 (そのタブで表示していたフレームを内容に合わせてトリミング) で正面を置き換えます。側面・上面の絵は最も重なる面へ移動します。,"Shows previews of the pictures open in the Draw tab and replaces the front with the one you pick (the frame you were viewing, trimmed to its content). Side and top drawings move to the faces they overlap most."
 UiStrings.PixelModel_Front,正面,Front

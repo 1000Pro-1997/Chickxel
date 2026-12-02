@@ -12,3 +12,7 @@ Esta é uma tradução do CHANGELOG.md (original em inglês) com os mesmos títu
 ### O guia nos mesmos oito idiomas
 - O guia do site e o guia do aplicativo (F1) foram traduzidos para os mesmos oito idiomas. O aplicativo abre o guia no idioma da sua interface ou, se não houver guia nesse idioma, abre o guia em inglês.
 - Os nomes de menus e botões no guia correspondem aos rótulos do aplicativo nesse idioma.
+
+### Pixel to 3D: recolher painéis laterais, caixa Canvas em janela própria
+- Dois botões no topo da barra de ferramentas do Pixel to 3D recolhem ou expandem o painel esquerdo e o painel da paleta, como o botão Arquivos na tela Desenhar. O app lembra quais painéis você recolheu.
+- O botão à direita do título da caixa Canvas abre essa caixa em uma pequena janela própria. Ela fica sempre acima da janela principal, se oculta enquanto você olha outra aba, e fechá-la devolve a caixa ao lugar.

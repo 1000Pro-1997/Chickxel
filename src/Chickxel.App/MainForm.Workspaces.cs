@@ -134,7 +134,14 @@ public sealed partial class MainForm
     {
         foreach (var (kind, slot) in _slots)
             slot.Tab.SetState(kind == _workspace, open: kind != Workspace.Draw && slot.Tool is not null, inWindow: InSeparateWindow(kind));
+        WorkspaceChanged?.Invoke();
     }
+
+    /// <summary>지금 보이는 작업 화면.</summary>
+    internal Workspace CurrentWorkspace => _workspace;
+
+    /// <summary>작업 화면 탭이 바뀌거나 도구가 탭에 들어가고 빠짐(탭 안 도구가 딸린 작은 창을 숨기고 보일 때).</summary>
+    internal event Action? WorkspaceChanged;
 
     /// <summary>도구 내용을 본 창의 그 탭에 넣고 그 화면으로 바꾼다.</summary>
     internal void DockWorkspace(Workspace kind, Control content)

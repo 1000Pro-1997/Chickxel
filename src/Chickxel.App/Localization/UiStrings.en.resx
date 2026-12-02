@@ -5503,4 +5503,7 @@ A canvas you leave empty (auto), or an empty row, follows another side face draw
   <data name="PixelModel_OpenFailed" xml:space="preserve"><value>Couldn't open the file: {message}</value></data>
   <data name="PixelModel_SaveFailed" xml:space="preserve"><value>Couldn't save: {message}</value></data>
   <data name="PixelModel_Opened" xml:space="preserve"><value>Pixel to 3D: new document with {frames} frames ({width}×{height})</value></data>
+  <data name="PixelModel_FoldLeftTip" xml:space="preserve"><value>Collapse or expand the left panel (canvases, size, pixel tidy, outline)</value></data>
+  <data name="PixelModel_FoldPaletteTip" xml:space="preserve"><value>Collapse or expand the palette panel</value></data>
+  <data name="PixelModel_CanvasesPopOutTip" xml:space="preserve"><value>Open the canvas box in its own window (shown only while this tab is open; closing the window puts it back)</value></data>
 </root>
