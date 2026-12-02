@@ -15,6 +15,14 @@
 <link rel="canonical" href="https://chickxel.com/en/guide">
 <link rel="alternate" hreflang="ko" href="https://chickxel.com/guide">
 <link rel="alternate" hreflang="en" href="https://chickxel.com/en/guide">
+<link rel="alternate" hreflang="ja" href="https://chickxel.com/ja/guide">
+<link rel="alternate" hreflang="zh-Hans" href="https://chickxel.com/zh-Hans/guide">
+<link rel="alternate" hreflang="zh-Hant" href="https://chickxel.com/zh-Hant/guide">
+<link rel="alternate" hreflang="es" href="https://chickxel.com/es/guide">
+<link rel="alternate" hreflang="fr" href="https://chickxel.com/fr/guide">
+<link rel="alternate" hreflang="de" href="https://chickxel.com/de/guide">
+<link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/guide">
+<link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/guide">
 <link rel="alternate" hreflang="x-default" href="https://chickxel.com/en/guide">
 <link rel="icon" href="../assets/icon-256.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -25,7 +33,7 @@
 (function () {
   // 검색 엔진은 넘기지 않는다(로봇은 브라우저 언어가 대개 영어라 다른 언어 쪽이 늘 영어로 넘어가 색인되지 않음 — 언어별 쪽은 hreflang으로 알려 줌)
   if (/bot|crawl|spider|slurp|yeti|daum|mediapartners/i.test(navigator.userAgent || '')) return;
-  var langs = ["ko", "en"];
+  var langs = ["ko", "en", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de", "pt", "ru"];
   function find(code) {
     code = String(code || '').toLowerCase();
     var want = /^zh-(tw|hk|mo|hant)/.test(code) ? 'zh-hant' : /^zh/.test(code) ? 'zh-hans' : code.split('-')[0];
@@ -65,6 +73,14 @@
 <div class="lang-list" id="lang-list" hidden>
 <a class="menu-item" href="../guide.html" data-lang="ko" hreflang="ko" lang="ko"><span>한국어</span></a>
 <a class="menu-item" href="../en/guide.html" data-lang="en" hreflang="en" lang="en"><span>English</span></a>
+<a class="menu-item" href="../ja/guide.html" data-lang="ja" hreflang="ja" lang="ja"><span>日本語</span></a>
+<a class="menu-item" href="../zh-Hans/guide.html" data-lang="zh-Hans" hreflang="zh-Hans" lang="zh-Hans"><span>简体中文</span></a>
+<a class="menu-item" href="../zh-Hant/guide.html" data-lang="zh-Hant" hreflang="zh-Hant" lang="zh-Hant"><span>繁體中文</span></a>
+<a class="menu-item" href="../es/guide.html" data-lang="es" hreflang="es" lang="es"><span>Español</span></a>
+<a class="menu-item" href="../fr/guide.html" data-lang="fr" hreflang="fr" lang="fr"><span>Français</span></a>
+<a class="menu-item" href="../de/guide.html" data-lang="de" hreflang="de" lang="de"><span>Deutsch</span></a>
+<a class="menu-item" href="../pt/guide.html" data-lang="pt" hreflang="pt" lang="pt"><span>Português</span></a>
+<a class="menu-item" href="../ru/guide.html" data-lang="ru" hreflang="ru" lang="ru"><span>Русский</span></a>
 </div>
 <div class="menu-sep"></div>
 <a class="menu-item discord" href="https://discord.gg/Avw7aUVxqr" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Discord</a>
@@ -4947,7 +4963,7 @@
 <li>What you draw is remembered per document until you quit the app, so reopening continues where you left off. To keep it, use <strong>Save…</strong> at the bottom of the window to save a <code>.chickxel-3d</code> file, and <strong>Open…</strong> to open it again.</li>
 </ul>
 <h4>Parts of the window</h4>
-<figure class="shot"><img src="../assets/guide/model-pixel3d.png" alt="The Pixel to 3D window with the front canvas of a stone gate open, with the canvas list, Size, Omitted faces, color panel, toolbar, canvas header, canvas, Straight lines, 3D preview, Pixel cleanup and Outline in the left column, tool settings below the preview, the bottom buttons, Render in 3D, Save as 3D file, the 3D shape button and the 3D shapes list marked 1 to 16" width="1500" height="912" loading="lazy"><figcaption>The front canvas of a stone gate example: ① Canvas list · ② Size · ③ Omitted faces · ④ Color panel · ⑤ Toolbar · ⑥ Canvas name and header row · ⑦ Canvas · ⑧ Straight lines · ⑨ 3D preview · ⑩ Pixel cleanup and Outline · ⑪ Tool settings · ⑫ Open…, Save…, Reset, Use document as front · ⑬ Render in 3D… · ⑭ Save as 3D file… · ⑮ 3D shape button · ⑯ 3D shapes list</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/model-pixel3d.png" alt="The Pixel to 3D window with the front canvas of a stone gate open, with the canvas list, Size, Omitted faces, color panel, toolbar, canvas header, canvas, Straight lines, 3D preview, Pixel cleanup and Outline in the left column, tool settings below the preview, the bottom buttons, Render in 3D, Save as 3D file, the 3D shape button and the 3D shapes list marked 1 to 16" width="1500" height="912" loading="lazy"><figcaption>The front canvas of a stone gate example: ① Canvas list · ② Size · ③ Omitted faces · ④ Color panel · ⑤ Toolbar · ⑥ Canvas name and header row · ⑦ Canvas · ⑧ Straight lines · ⑨ 3D preview · ⑩ Pixel cleanup and Outline · ⑪ Tool settings · ⑫ Open…, Save…, Reset, Import picture from the Draw tab · ⑬ Render in 3D… · ⑭ Save as 3D file… · ⑮ 3D shape button · ⑯ 3D shapes list</figcaption></figure>
 <ul class="marks">
 <li>① <strong>Canvases</strong>: the front and the exposed-face canvases (in the order front, back, left, right, top, bottom). The word on the right is <strong>drawn</strong> for a face you've drawn and <strong>auto</strong> for one you haven't, and a face that shares space with the opposite face gets a <a class="term" href="#model-pixel3d-share">share tag</a>. Hover a row to see which rows or columns the face spans. Turn on <strong>Unfold</strong> in the top row to see an <a class="term" href="#model-pixel3d-faces">unfolded view</a> instead of the list (see <a href="#model-pixel3d-faces">Front and exposed faces</a>).</li>
 <li>② Changing <strong>Front</strong> width × height (1–128) grows or shrinks the front from the bottom center and moves the side and top drawings with it. With the link at the end on, the ratio is kept. <strong>Depth</strong> (1–128) is how many cells are stacked back from the front.</li>
@@ -4960,7 +4976,7 @@
 <li>⑨ <strong>3D preview</strong>: turn the block around to check it (see <a href="#model-pixel3d-preview">Preview and Render in 3D</a>).</li>
 <li>⑩ The same <strong>Pixel cleanup</strong> and <strong>Outline</strong> boxes as in Import 3D model, in the left column below Omitted faces. Click a title row to fold or unfold it. When the left column is taller than the window, it scrolls.</li>
 <li>⑪ Right below the preview, the same tool settings as the main window (brush, options, symmetry and so on). With the <a class="term" href="#model-pixel3d-shapes">3D shape</a> tool on, the shape settings appear here instead.</li>
-<li>⑫ <strong>Open…</strong> and <strong>Save…</strong> open and save <code>.chickxel-3d</code> files. The red <strong>Reset</strong> asks first, then clears the front and every side and top drawing and puts the omitted-face settings (shape and max thickness) back to their defaults. Size and depth stay, and Undo brings it back. <strong>Use document as front</strong> (only with a document open) replaces the front with the current frame's picture and moves side and top drawings to the faces they overlap most.</li>
+<li>⑫ <strong>Open…</strong> and <strong>Save…</strong> open and save <code>.chickxel-3d</code> files. The red <strong>Reset</strong> asks first, then clears the front and every side and top drawing and puts the omitted-face settings (shape and max thickness) back to their defaults. Size and depth stay, and Undo brings it back. <strong>Import picture from the Draw tab</strong> (only with a document open) replaces the front with the current frame's picture and moves side and top drawings to the faces they overlap most.</li>
 <li>⑬ <strong>Render in 3D…</strong> hands the block to the Import 3D model window (see <a href="#model-pixel3d-preview">Preview and Render in 3D</a>).</li>
 <li>⑭ <strong>Save as 3D file…</strong> saves the current model as a GLB file and keeps the window open (see <a href="#model-pixel3d-preview">Preview and Render in 3D</a>).</li>
 <li>⑮ The cube button at the bottom of the toolbar is the 3D shape tool (beta) (see <a href="#model-pixel3d-shapes">3D shapes</a>).</li>

@@ -37,7 +37,8 @@ public sealed class HelpWindow : Window
     /// <summary>마지막에 본 쪽(앱을 켜 둔 동안만).</summary>
     private static string? _lastPageId;
 
-    private readonly bool _korean;
+    /// <summary>보이는 가이드의 언어(<see cref="BookLanguage"/>).</summary>
+    private readonly string _lang;
     private readonly HelpBook _book;
     private readonly List<HelpPage> _pages = new();
     private readonly Dictionary<string, HelpPage> _byId = new();
@@ -102,8 +103,8 @@ public sealed class HelpWindow : Window
 
     private HelpWindow()
     {
-        _korean = UiLanguage.Current == UiLanguage.Korean;
-        _book = LoadBook(_korean ? "ko" : "en");
+        _lang = BookLanguage(UiLanguage.Current);
+        _book = LoadBook(_lang);
         foreach (var chapter in _book.Groups.SelectMany(g => g.Chapters))
         {
             foreach (var page in chapter.Pages)
@@ -217,7 +218,14 @@ public sealed class HelpWindow : Window
             ?? throw new InvalidDataException(name);
     }
 
-    private string PageUrl(string pageId) => $"{AppInfo.WebsiteUrl}{(_korean ? "" : "en/")}guide.html#{pageId}";
+    private string PageUrl(string pageId) => $"{AppInfo.WebsiteUrl}{(_lang == "ko" ? "" : _lang + "/")}guide.html#{pageId}";
+
+    /// <summary>화면 언어 <paramref name="uiCode"/>에 맞는 가이드 언어(홈페이지 언어 폴더 이름 — 브라질 포르투갈어는 "pt"). 그 언어 가이드가 앱에 없으면 영어.</summary>
+    internal static string BookLanguage(string uiCode)
+    {
+        var lang = string.Equals(uiCode, "pt-BR", StringComparison.OrdinalIgnoreCase) ? "pt" : uiCode;
+        return typeof(HelpWindow).Assembly.GetManifestResourceInfo($"Chickxel.Help.help.{lang}.json") is null ? "en" : lang;
+    }
 
     // ───────────── 검색 ─────────────
 
@@ -486,11 +494,11 @@ public sealed class HelpWindow : Window
     /// 한국어 화면에서는 영어 쪽에서 먼저 찾아(영어 가이드 글로 적은 자리) 같은 자리로 옮긴다 — 두 언어 쪽은 같은 틀에서 만들어 블록 차례가 같다.
     /// 거기 없으면(한국어 앱 문자열) 이 쪽에서 찾는다.
     /// </summary>
-    private (int Block, int Row)? AnchorSpot(HelpPage page, string anchor) => AnchorSpot(page, anchor, _korean);
+    private (int Block, int Row)? AnchorSpot(HelpPage page, string anchor) => AnchorSpot(page, anchor, _lang != "en");
 
-    private static (int Block, int Row)? AnchorSpot(HelpPage page, string anchor, bool korean)
+    private static (int Block, int Row)? AnchorSpot(HelpPage page, string anchor, bool translated)
     {
-        if (korean && PagesOf("en").TryGetValue(page.Id, out var english) && FindAnchor(english.Blocks, anchor) is { } spot && SameSpot(english, page, spot))
+        if (translated && PagesOf("en").TryGetValue(page.Id, out var english) && FindAnchor(english.Blocks, anchor) is { } spot && SameSpot(english, page, spot))
             return spot;
         return FindAnchor(page.Blocks, anchor);
     }
@@ -517,7 +525,7 @@ public sealed class HelpWindow : Window
     {
         if (!PagesOf(lang).TryGetValue(t.PageId, out var page)) return false;
         if (t.Shot is { } shot) return page.Blocks.Any(b => b.Type == "shot" && b.Src == shot);
-        return t.Anchor is not { } anchor || AnchorSpot(page, anchor, lang == "ko") is not null;
+        return t.Anchor is not { } anchor || AnchorSpot(page, anchor, lang != "en") is not null;
     }
 
     /// <summary>다른 언어 쪽에서 찾은 자리가 이 쪽에도 같은 모양(블록 종류·줄 수)으로 있는지.</summary>

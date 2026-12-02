@@ -101,8 +101,32 @@ def shortcut_html(command: str, page: str) -> str:
     return f'<span class="key" data-cmd="{html.escape(command)}">{kbds}</span>'
 
 
+# 앱에 담은 번역 CSV의 언어 코드(홈페이지 언어 폴더 이름과 다른 것만).
+APP_LANGUAGE_CODES = {"pt": "pt-BR"}
+APP_LANGUAGES = ROOT / "src" / "Chickxel.App" / "Localization" / "Languages"
+_app_translation_cache: dict[str, dict[str, tuple[str, str]]] = {}
+
+
+def app_translations(lang: str) -> dict[str, tuple[str, str]]:
+    """앱에 담은 번역 CSV(src/Chickxel.App/Localization/Languages/<코드>.csv): "표.키" → (번역, 번역한 영어 원문). 없으면 빈 것."""
+    cached = _app_translation_cache.get(lang)
+    if cached is not None:
+        return cached
+    values: dict[str, tuple[str, str]] = {}
+    path = APP_LANGUAGES / f"{APP_LANGUAGE_CODES.get(lang, lang)}.csv"
+    if path.exists():
+        with open(path, encoding="utf-8-sig", newline="") as f:
+            rows = list(csv.reader(f))
+        source = rows[0].index("#source") if "#source" in rows[0] else None
+        for row in rows[1:]:
+            if row and not row[0].startswith("#") and len(row) > 1 and row[1]:
+                values[row[0]] = (row[1], row[source] if source is not None and len(row) > source else "")
+    _app_translation_cache[lang] = values
+    return values
+
+
 def resx(table: str, lang: str) -> dict[str, str]:
-    """앱 문구 표(<table>.resx = 한국어, <table>.<lang>.resx). 그 언어 파일에 없는 값은 기본(한국어) 값."""
+    """앱 문구 표(<table>.resx = 한국어, <table>.en.resx = 영어, 그 밖은 앱에 담은 번역 CSV). 그 언어 값이 없으면 영어(앱 화면과 같음)."""
     cached = _resx_cache.get((table, lang))
     if cached is not None:
         return cached
@@ -117,10 +141,13 @@ def resx(table: str, lang: str) -> dict[str, str]:
 
     values = load(base)
     if lang != BASE_LANG:
-        # 앱에 그 언어 문구가 없으면 영어(앱 화면과 같음), 있으면 그 위에 덮는다.
         values = {**values, **load(base.with_name(f"{table}.en.resx"))}
         if lang != "en":
-            values = {**values, **load(base.with_name(f"{table}.{lang}.resx"))}
+            # 앱처럼 번역한 영어 원문이 지금 영어 문구와 같은 것만(바뀐 문구는 영어로).
+            prefix = table + "."
+            for key, (text, source) in app_translations(lang).items():
+                if key.startswith(prefix) and (name := key[len(prefix):]) in values and (not source or source == values[name]):
+                    values[name] = text
     _resx_cache[(table, lang)] = values
     return values
 

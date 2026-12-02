@@ -9,6 +9,10 @@ When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This 
 - On first launch Chickxel picks the language that matches your computer, including another region of the same language (for example Portuguese from Portugal opens in Brazilian Portuguese).
 - These languages can still be edited cell by cell with a translation CSV, and a cell whose English text changes in an update shows English until it is translated again.
 
+### The guide in the same eight languages
+- The website guide and the in-app guide (F1) are translated into the same eight languages. The app opens the guide in your UI language, or the English guide when there is none.
+- Menu and button names in the guide match the app's labels in that language.
+
 ## v1.14.161 (2026-12-03)
 
 ### Big tools open as workspace tabs
