@@ -15,7 +15,7 @@ internal sealed record ChatAttachment(byte[] Png, Bitmap Thumb, bool PixelArt);
 
 /// <summary>
 /// AI 대화의 그림 도우미(AI 채팅 창과 효과 만들기 AI 칸이 같이 씀): 첨부 PNG 만들기, 체커 바탕, 그림 칩(입력란·말풍선 같은 모양),
-/// 크게 보기 풍선(복사·저장·첨부 빼기), 말풍선 글 사이 칩, 대화 속 그림의 누르기·우클릭 동작.
+/// 크게 보기 풍선(수정·복사·저장·첨부 빼기), 말풍선 글 사이 칩, 대화 속 그림의 누르기·우클릭 동작.
 /// </summary>
 internal static class ChatImages
 {
@@ -169,8 +169,8 @@ internal static class ChatImages
         return new CheckerBackground { Child = image };
     }
 
-    /// <summary>칩을 누르면: 그림을 크게(긴 변 <see cref="ChipViewSide"/> 안, 작은 그림은 정수 배 최근접) 보이고 복사·저장 단추를 제공한다. <paramref name="remove"/>가 있으면 "첨부 빼기" 단추.</summary>
-    public static void ShowChipFlyout(Control anchor, Bitmap image, Action? remove)
+    /// <summary>칩을 누르면 그림을 크게 보이고 복사·저장 단추를 제공한다. <paramref name="edit"/>와 <paramref name="remove"/>가 있으면 해당 단추도 보인다.</summary>
+    public static void ShowChipFlyout(Control anchor, Bitmap image, Action<Bitmap>? edit = null, Action? remove = null)
     {
         var px = image.PixelSize;
         double k = Math.Min((double)ChipViewSide / Math.Max(1, px.Width), (double)ChipViewSide / Math.Max(1, px.Height));
@@ -180,7 +180,15 @@ internal static class ChatImages
         var stack = new StackPanel { Spacing = 6, Children = { new CheckerBackground { Child = view, HorizontalAlignment = HorizontalAlignment.Left } } };
         AttachImageMenu(view, image);
         var flyout = new Flyout { Placement = PlacementMode.Top, Content = stack };
-        var actions = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
+        var actions = new WrapPanel { Orientation = Orientation.Horizontal, ItemSpacing = 6, LineSpacing = 6 };
+        if (edit is not null)
+        {
+            actions.Children.Add(Ui.Button(VectorIcon.Pencil, UiStrings.Chat_ImageMarkup_Open, (_, _) =>
+            {
+                flyout.Hide();
+                Dispatcher.UIThread.Post(() => edit(image));
+            }));
+        }
         actions.Children.Add(Ui.Button(VectorIcon.Copy, UiStrings.Preview_Menu_CopyImage, (_, _) =>
         {
             if (ToPixelImage(image) is { } img) ImageActions.Copy(anchor, img);
@@ -226,12 +234,6 @@ internal static class ChatImages
         {
             ToolTip.SetTip(chip, ChipTip(thumb));
             AttachImageMenu(chip, thumb);
-            chip.PointerReleased += (_, e) =>
-            {
-                if (e.InitialPressMouseButton != MouseButton.Left) return;
-                e.Handled = true;
-                ShowChipFlyout(chip, thumb, null);
-            };
         }
         return chip;
     }
@@ -240,7 +242,7 @@ internal static class ChatImages
     /// 그림 칩이 든 사용자 메시지 글(<see cref="ChatImageTokens"/>): 글 사이 칩 자리에 칩(작은 미리보기 + 번호)을 넣은 고를 수 있는 글.
     /// <paramref name="images"/> = 첨부 순서(칩 번호 − 1)의 미리보기(없으면 null). 글은 끌어서 골라 Ctrl+C로 복사한다.
     /// </summary>
-    public static SelectableTextBlock BubbleText(string text, IReadOnlyList<Bitmap?> images)
+    public static SelectableTextBlock BubbleText(string text, IReadOnlyList<Bitmap?> images, Action<Bitmap>? editImage = null)
     {
         var chips = new List<(Control Chip, Bitmap Image)>();
         var block = new SelectableTextBlock
@@ -261,7 +263,7 @@ internal static class ChatImages
                 if (thumb is not null) chips.Add((chip, thumb));
             }
         }
-        RouteBubbleChipEvents(block, chips);
+        RouteBubbleChipEvents(block, chips, editImage);
         return block;
     }
 
@@ -269,7 +271,7 @@ internal static class ChatImages
     /// SelectableTextBlock가 안쪽 칩보다 먼저 우클릭을 처리해 글 복사 메뉴를 열거나 포인터를 잡을 수 있으므로
     /// 글 컨트롤의 터널 단계에서 칩 자리를 처리한다. 칩 밖의 글 선택·기본 메뉴는 그대로 둔다.
     /// </summary>
-    private static void RouteBubbleChipEvents(SelectableTextBlock text, IReadOnlyList<(Control Chip, Bitmap Image)> chips)
+    private static void RouteBubbleChipEvents(SelectableTextBlock text, IReadOnlyList<(Control Chip, Bitmap Image)> chips, Action<Bitmap>? editImage)
     {
         if (chips.Count == 0) return;
         text.AddHandler(Control.ContextRequestedEvent, (_, e) =>
@@ -288,7 +290,7 @@ internal static class ChatImages
             {
                 if (!new Rect(chip.Bounds.Size).Contains(e.GetPosition(chip))) continue;
                 e.Handled = true;
-                ShowChipFlyout(chip, image, null);
+                ShowChipFlyout(chip, image, editImage);
                 return;
             }
         }, RoutingStrategies.Tunnel, handledEventsToo: true);
@@ -299,7 +301,7 @@ internal static class ChatImages
 /// 그림 칩이 들어가는 AI 대화 입력란(AI 채팅 창의 탭·효과 만들기 AI 칸이 같이 씀): 붙여 넣기·끌어 놓기·"이미지…"·"캔버스 첨부" 등으로 넣은 그림은
 /// 커서 자리에 칩 글자(<see cref="ChatImageTokens"/> — 보이지 않는 표시 글자로 감싼 [이미지 #N])로 들어가고, 입력란 위 층이 그 글자 자리를
 /// 칩(체커 위 작은 정사각 미리보기 + 강조색 #N)으로 덮는다. 칩은 한 덩어리라 Backspace·Delete 한 번에 지워지고(그 첨부도 빠짐) 커서가 칩 안에 들어가지 않으며,
-/// 지우거나 옮기면 번호를 글 순서대로 다시 매긴다. 마우스를 올리면 미리보기, 누르면 크게 보기(빼기 단추).
+/// 지우거나 옮기면 번호를 글 순서대로 다시 매긴다. 마우스를 올리면 미리보기, 누르면 크게 보기(수정·빼기 단추).
 /// Enter(보내기)는 쓰는 쪽이 <see cref="Input"/>에 따로 건다(칩 자판을 먼저 처리하도록 이 컨트롤이 먼저 건다).
 /// </summary>
 internal sealed class ChatImageInput : Panel
@@ -311,6 +313,7 @@ internal sealed class ChatImageInput : Panel
     private readonly Canvas _chipLayer = new() { ClipToBounds = false };
     /// <summary>입력란의 그림(칩 번호 순서).</summary>
     private readonly List<ChatAttachment> _attachments = [];
+    private readonly Action<Bitmap>? _editImage;
     /// <summary>입력란 글을 그리는 부분(글자 자리 계산)과 그 스크롤.</summary>
     private TextPresenter? _presenter;
     private ScrollViewer? _inputScroll;
@@ -319,8 +322,9 @@ internal sealed class ChatImageInput : Panel
     /// <summary>층에 놓인 칩(글 안 칩 순서).</summary>
     private readonly List<Border> _chipViews = [];
 
-    public ChatImageInput(string watermark)
+    public ChatImageInput(string watermark, Action<Bitmap>? editImage = null)
     {
+        _editImage = editImage;
         Input = new TextBox
         {
             AcceptsReturn = true,
@@ -720,7 +724,7 @@ internal sealed class ChatImageInput : Panel
         if (double.IsNaN(old) || Math.Abs(old - value) > 0.01) c.SetValue(property, value);
     }
 
-    /// <summary>입력란 위 칩 하나(누르면 크게 보기 + 첨부 빼기).</summary>
+    /// <summary>입력란 위 칩 하나(누르면 크게 보기).</summary>
     private Border NewChipView()
     {
         var chip = new Border
@@ -737,7 +741,7 @@ internal sealed class ChatImageInput : Panel
         {
             if (e.InitialPressMouseButton != MouseButton.Left || chip.Tag is not (int number, ChatAttachment a, double _)) return;
             e.Handled = true;
-            ChatImages.ShowChipFlyout(chip, a.Thumb, () => RemoveChip(number));
+            ChatImages.ShowChipFlyout(chip, a.Thumb, _editImage, remove: () => RemoveChip(number));
         };
         return chip;
     }

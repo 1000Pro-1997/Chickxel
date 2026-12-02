@@ -1059,7 +1059,7 @@ public sealed partial class ChatWindow : Window
                 TextWrapping = TextWrapping.Wrap,
             };
 
-            _imageInput = new ChatImageInput(Ui.Shortcut(UiStrings.S_ChatWindow_ChatTab_95FEEA4ADC));
+            _imageInput = new ChatImageInput(Ui.Shortcut(UiStrings.S_ChatWindow_ChatTab_95FEEA4ADC), w.OpenImageMarkup);
             _input = _imageInput.Input;
             _input.AddHandler(InputElement.KeyDownEvent, OnInputKeyDown, RoutingStrategies.Tunnel);
             _pending = new PendingMessages(_imageInput);
@@ -2220,7 +2220,7 @@ public sealed partial class ChatWindow : Window
         private void AddUserBubble(ChatItem item, IReadOnlyList<Bitmap?> images, IReadOnlyList<ChatAttachment> attachments)
         {
             var stack = new StackPanel();
-            if (ChatImageTokens.Split(item.Text).Any(s => s.IsImage)) stack.Children.Add(ChatImages.BubbleText(item.Text, images));
+            if (ChatImageTokens.Split(item.Text).Any(s => s.IsImage)) stack.Children.Add(ChatImages.BubbleText(item.Text, images, _w.OpenImageMarkup));
             else
             {
                 var thumbs = images.OfType<Bitmap>().Select(b => _w.Thumb(b, pixelArt: true, 72)).ToList();
