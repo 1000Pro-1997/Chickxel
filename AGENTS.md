@@ -70,6 +70,10 @@
 - 줄 끝은 `.gitattributes`(`* text=auto`)가 맞추므로 손으로 바꾸지 않습니다. 셸 스크립트는 LF이고, 새 스크립트는 `git update-index --chmod=+x`로 실행 권한을 줍니다(Windows는 권한을 기록하지 않음).
 - GitHub Actions의 macOS 작업이 러너를 받지 못해 취소되면 `rerun unacquired jobs` 워크플로가 자동으로 다시 돌립니다(세 번째 시도까지). 코드 문제가 아니므로 고치지 않습니다.
 
+## 업데이트 내역은 10개 언어로
+
+- 새 버전 절은 영어 `CHANGELOG.md`(원본)·한국어 `CHANGELOG.ko.md`에 쓰고, 같은 절을 `CHANGELOG.zh-Hans.md`·`CHANGELOG.zh-Hant.md`·`CHANGELOG.ja.md`·`CHANGELOG.es.md`·`CHANGELOG.pt-BR.md`·`CHANGELOG.de.md`·`CHANGELOG.fr.md`·`CHANGELOG.ru.md` 맨 위(설명 문장 아래)에도 번역해 더합니다. 버전 머리 `## vX.Y.Z (날짜)`와 `###`·`-` 형식은 그대로, 메뉴·단추 이름은 그 언어의 앱 번역(`src/Chickxel.App/Localization/Languages/<코드>.csv`)과 같은 글자로 씁니다.
+
 ## 측정 결과 정리
 
 - 성능·호환성 등을 재면 결과를 `측정/YYYY-MM-DD-주제.md` 파일 하나로 남기고 `측정/README.md` 목록에 한 줄 더합니다(한국어).
