@@ -1,5 +1,6 @@
 using System.Runtime.CompilerServices;
 using Chickxel.App.Localization;
+using Chickxel.Core.Edit;
 using Chickxel.Core.Model;
 using Chickxel.Core.Scene3D;
 
@@ -13,11 +14,20 @@ public sealed partial class MainForm
     private PixelModel? _loosePixelModel;
 
     /// <summary>
-    /// 3D > 픽셀로 3D 만들기…: 처음이면 지금 프레임의 보이는 그림(빈 둘레는 잘라 냄)을 정면으로 연다. '3D로 그리기'로 닫으면 3D 모델 가져오기 창으로 넘겨
-    /// 그린 프레임을 새 탭으로 열고, 가져오기를 그만두면 다시 만들기 창으로 돌아간다.
+    /// 3D > 픽셀로 3D 만들기…(·'픽셀로 3D' 탭): 처음이면 지금 프레임의 보이는 그림(빈 둘레는 잘라 냄)을 정면으로 작업 화면 탭(또는 따로 뜬 창)에 연다.
+    /// 이미 열려 있으면 그것을 앞으로. '3D로 그리기'는 3D 모델 가져오기 창으로 넘겨 그린 프레임을 새 문서 탭으로 열고 그리기 화면으로 돌아간다(만들기는 탭에 그대로 —
+    /// 연습 예제만 닫음). 가져오기를 그만두면 만들기로 돌아간다. 닫을 때 그린 모델·색·팔레트를 메인 편집기로 돌려준다.
     /// </summary>
-    private void ShowPixelModel()
+    private void ShowPixelModel() => ShowPixelModel(null);
+
+    private void ShowPixelModel(bool? docked)
     {
+        if (WorkspaceTool(Workspace.PixelModel) is DialogBase open)
+        {
+            if (docked == true) open.DockIn();
+            else open.BringToFront();
+            return;
+        }
         bool practice = TutorialSpotlight.CurrentStepId == TutorialPixelModelOpenStep;
         if (!practice) _ctx.CommitFloating();
         var project = practice ? null : _ctx.Project;
@@ -25,55 +35,165 @@ public sealed partial class MainForm
             : project is null ? _loosePixelModel : _pixelModels.TryGetValue(project, out var kept) ? kept : null;
         if (model is null)
         {
-            var front = project is null ? null : PixelModelFront().Image;
+            var front = project is null ? null : PixelModelFront(project, _ctx.CurrentFrame).Image;
             front ??= new PixelImage(16, 16);
             model = new PixelModel(front, Math.Clamp(front.Width, 1, PixelModel.MaxSize));
         }
         string name = practice ? UiStrings.Tutorial_ExampleTitle
             : project is null ? "pixel-3d" : Path.GetFileNameWithoutExtension(project.DisplayName) + "-3d";
-        while (true)
+        var dlg = new PixelModelDialog(model, practice ? new Color32(255, 150, 64, 255) : _ctx.Primary, _ctx.RecentColors, _colors.Palettes, _colors.PickerMode, ToolKeyText,
+            practice ? null : PixelModelDocuments, RunCanvasShortcut);
+        if (!practice)
         {
-            var dlg = new PixelModelDialog(model, practice ? new Color32(255, 150, 64, 255) : _ctx.Primary, _ctx.RecentColors, _colors.Palettes, _colors.PickerMode, ToolKeyText,
-                project is null ? null : PixelModelFront);
-            var result = dlg.ShowDialog(this);
-            model = dlg.Model;
-            if (!practice)
+            // 색(기본·보조·최근 색)과 팔레트는 그리기 화면과 실시간으로 같이 쓴다. 닫으면 그린 모델을 문서에 남긴다.
+            var unlink = LinkColors(dlg.EditorContext, dlg.ColorPanel);
+            dlg.Closed += (_, _) =>
             {
-                // 창에서 고른 색·최근 색·고친 팔레트를 메인 편집기로
-                _ctx.Primary = dlg.Primary;
-                foreach (var c in dlg.RecentColors.Reverse()) _ctx.PushRecentColor(c);
-                if (dlg.PalettesEdited)
-                {
-                    _colors.SetPalettes(dlg.Palettes);
-                    _settings.Palettes = _colors.Palettes.Select(PaletteSetting.From).ToList();
-                }
-                if (project is null) _loosePixelModel = model;
-                else _pixelModels.AddOrUpdate(project, model);
-            }
-            if (result != DialogResult.OK) return;
-            var import = new ModelImportDialog(null, model.Build().Scene(name));
-            // 만들기 창에서 돌려 본 각도·빛과 다듬기·외곽선으로 시작
-            import.ApplyLook(dlg.Look);
-            if (import.ShowDialog(this) != DialogResult.OK)
-            {
-                if (practice) return;
-                continue;
-            }
-            var anim = RenderModel(this, import);
-            if (anim is null) return;
-            var doc = SpriteProject.FromFrames(anim.Images, anim.DurationsMs, name);
-            OpenInNewTab(new OpenDocument(doc, null));
-            doc.IsDirty = true;
-            ShowMessage(UiStrings.FormatPixelModel_Opened(frames: anim.FrameCount, width: anim.Width, height: anim.Height));
-            return;
+                unlink();
+                if (project is null) _loosePixelModel = dlg.Model;
+                else _pixelModels.AddOrUpdate(project, dlg.Model);
+            };
         }
+        dlg.Host(this, Workspace.PixelModel, r => r != DialogResult.OK || (RenderPixelModel(dlg, name) && practice), docked);
     }
 
-    /// <summary>지금 프레임의 보이는 그림에서 빈 둘레를 잘라 낸 것(없거나 너무 크면 null과 알림 글).</summary>
-    private (PixelImage? Image, string? Error) PixelModelFront()
+    /// <summary>
+    /// 그리기 화면의 캔버스 단축키(사용자가 바꾼 키 포함 — 도구 고르기, 선택 칸 돌리기, 선, 브러시 크게·작게, 기본색↔보조색, 도형 채움, 같은 색 전체 채우기,
+    /// 픽셀 퍼펙트, 대칭)를 다른 캔버스의 편집 상태(<paramref name="ctx"/> — 픽셀로 3D)에 적용한다. <paramref name="allowed"/>에 없는 도구는 넘긴다. 처리했으면 true.
+    /// </summary>
+    private bool RunCanvasShortcut(KeyEventArgs e, EditorContext ctx, Func<ToolKind, bool> allowed)
     {
-        if (_ctx.Project is not { } p) return (null, null);
-        var flat = p.Flatten(_ctx.CurrentFrame);
+        var chord = new KeyChord(e.Key, Shortcuts.ChordMods(e.KeyModifiers));
+        foreach (var c in _commands)
+            if (c.Keys.Contains(chord) && CanvasShortcut(c.Info.Id, ctx, allowed) is { } run)
+            {
+                run();
+                return true;
+            }
+        return false;
+    }
+
+    /// <summary>명령 id가 편집 상태만 바꾸는 캔버스 명령이면 그 일을 <paramref name="ctx"/>에 하는 동작(아니면 null).</summary>
+    private static Action? CanvasShortcut(string id, EditorContext ctx, Func<ToolKind, bool> allowed)
+    {
+        foreach (var d in ToolDefs)
+            if (id == $"도구/{d.Id}") return allowed(d.Tool) ? () => ctx.Tool = d.Tool : null;
+        return id switch
+        {
+            $"도구/{SelectCycleName}" => () =>
+            {
+                // 선택 칸: 선택 도구가 아니면 사각 선택, 이미 선택 도구면 다음 선택 도구
+                var group = ToolSlotTools(allowed).FirstOrDefault(s => s.Any(t => t.Tool == ToolKind.Select));
+                if (group is null) return;
+                int i = group.Select(t => t.Tool).ToList().IndexOf(ctx.Tool);
+                ctx.Tool = group[i < 0 ? 0 : (i + 1) % group.Count].Tool;
+            },
+            "도구/선" when allowed(ToolKind.Shape) => () =>
+            {
+                ctx.Tool = ToolKind.Shape;
+                ctx.ShapeKind = ShapeKind.Line;
+            },
+            "도구/브러시 크게" => () => ctx.BrushSize++,
+            "도구/브러시 작게" => () => ctx.BrushSize--,
+            "도구/기본색 ↔ 보조색" => ctx.SwapColors,
+            "도구/도형 채움" => () => ctx.ShapeFilled = !ctx.ShapeFilled,
+            "도구/채우기: 같은 색 전체" => () => ctx.FillContiguous = !ctx.FillContiguous,
+            "도구/픽셀 퍼펙트" => () => ctx.PixelPerfect = !ctx.PixelPerfect,
+            "도구/좌우 대칭 그리기" => () => ctx.MirrorX = !ctx.MirrorX,
+            "도구/상하 대칭 그리기" => () => ctx.MirrorY = !ctx.MirrorY,
+            _ => null,
+        };
+    }
+
+    /// <summary>
+    /// 다른 편집 상태(<paramref name="other"/> — 픽셀로 3D 만들기)와 메인 편집기의 기본·보조색, 최근 색, 팔레트를 실시간으로 맞춘다(어느 쪽에서 바꿔도 다른 쪽에 바로).
+    /// 처음에는 메인 쪽 값으로 맞춘다. 팔레트 고침의 실행 취소 기록은 고친 쪽에만 남는다. 돌려준 것을 부르면 끊는다.
+    /// </summary>
+    private Action LinkColors(EditorContext other, ColorPanel otherPanel)
+    {
+        bool syncing = false;
+        void Sync(Action copy)
+        {
+            if (syncing) return;
+            syncing = true;
+            try { copy(); }
+            finally { syncing = false; }
+        }
+        static void CopyColors(EditorContext from, EditorContext to)
+        {
+            to.Primary = from.Primary;
+            to.Secondary = from.Secondary;
+        }
+        static void CopyRecent(EditorContext from, EditorContext to)
+        {
+            var colors = from.RecentColors.ToList();
+            to.RecentColors.Clear();
+            for (int i = colors.Count - 1; i >= 0; i--) to.PushRecentColor(colors[i]);
+        }
+        EventHandler mainColors = (_, _) => Sync(() => CopyColors(_ctx, other));
+        EventHandler otherColors = (_, _) => Sync(() => CopyColors(other, _ctx));
+        EventHandler mainRecent = (_, _) => Sync(() => CopyRecent(_ctx, other));
+        EventHandler otherRecent = (_, _) => Sync(() => CopyRecent(other, _ctx));
+        // 팔레트: 펼침·활성 팔레트는 받는 쪽 것을 지킨다(RestorePalettes). 메인 쪽은 그 알림으로 설정에 저장된다.
+        EventHandler mainPalettes = (_, _) => Sync(() => otherPanel.RestorePalettes(_colors.Palettes));
+        EventHandler otherPalettes = (_, _) => Sync(() => _colors.RestorePalettes(otherPanel.Palettes));
+        Sync(() =>
+        {
+            CopyColors(_ctx, other);
+            CopyRecent(_ctx, other);
+        });
+        _ctx.ColorsChanged += mainColors;
+        other.ColorsChanged += otherColors;
+        _ctx.RecentColorsChanged += mainRecent;
+        other.RecentColorsChanged += otherRecent;
+        _colors.PalettesChanged += mainPalettes;
+        otherPanel.PalettesChanged += otherPalettes;
+        return () =>
+        {
+            _ctx.ColorsChanged -= mainColors;
+            other.ColorsChanged -= otherColors;
+            _ctx.RecentColorsChanged -= mainRecent;
+            other.RecentColorsChanged -= otherRecent;
+            _colors.PalettesChanged -= mainPalettes;
+            otherPanel.PalettesChanged -= otherPalettes;
+        };
+    }
+
+    /// <summary>'3D로 그리기': 3D 모델 가져오기 창을 거쳐 그린 프레임을 새 문서 탭으로 열고 그리기 화면으로 간다. 열었으면 true.</summary>
+    private bool RenderPixelModel(PixelModelDialog dlg, string name)
+    {
+        var import = new ModelImportDialog(null, dlg.Model.Build().Scene(name));
+        // 만들기에서 돌려 본 각도·빛과 다듬기·외곽선으로 시작
+        import.ApplyLook(dlg.Look);
+        if (import.ShowDialog(this) != DialogResult.OK) return false;
+        var anim = RenderModel(this, import);
+        if (anim is null) return false;
+        var doc = SpriteProject.FromFrames(anim.Images, anim.DurationsMs, name);
+        OpenInNewTab(new OpenDocument(doc, null));
+        doc.IsDirty = true;
+        ShowWorkspace(Workspace.Draw);
+        ShowMessage(UiStrings.FormatPixelModel_Opened(frames: anim.FrameCount, width: anim.Width, height: anim.Height));
+        return true;
+    }
+
+    /// <summary>'문서 그림을 정면으로'가 고를 열린 문서 탭들(지금 문서는 지금 프레임, 다른 탭은 그 탭에서 마지막으로 본 프레임).</summary>
+    private IReadOnlyList<DocumentFront> PixelModelDocuments()
+    {
+        var list = new List<DocumentFront>();
+        foreach (var tab in _tabs.All)
+        {
+            if (tab.Doc is not { } doc) continue;
+            var project = doc.Project;
+            int frame = ReferenceEquals(project, _ctx.Project) ? _ctx.CurrentFrame : tab.View?.Frame ?? 0;
+            list.Add(new DocumentFront(TabInfo(tab).Title, () => PixelModelFront(project, Math.Clamp(frame, 0, project.Frames.Count - 1))));
+        }
+        return list;
+    }
+
+    /// <summary>문서 한 프레임의 보이는 그림에서 빈 둘레를 잘라 낸 것(없거나 너무 크면 null과 알림 글).</summary>
+    private static (PixelImage? Image, string? Error) PixelModelFront(SpriteProject p, int frame)
+    {
+        var flat = p.Flatten(frame);
         var bounds = flat.GetOpaqueBounds();
         if (bounds.Width <= 0 || bounds.Height <= 0) return (null, UiStrings.PixelModel_DocumentEmpty);
         if (bounds.Width > PixelModel.MaxSize || bounds.Height > PixelModel.MaxSize)

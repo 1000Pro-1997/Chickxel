@@ -216,7 +216,8 @@ internal static class EffectMakerShots
         AppAssets.Store.SaveScript(SparkleScript, null, null);
         var main = OpenTall(k, 300);
         Build(k, main);
-        EffectMakerWindow.Open(main, Ctx(main));
+        // 가이드 그림은 따로 뜨는 창 모습으로 찍는다(본 창 탭 안 모습은 가이드를 고칠 때 따로)
+        EffectMakerWindow.Open(main, Ctx(main), docked: false);
         k.Settle(300);
         var maker = k.Windows.OfType<EffectMakerWindow>().Single();
         ShotKit.Call(maker, "TryOpen", glow.Id);

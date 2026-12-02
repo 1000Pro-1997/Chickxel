@@ -128,7 +128,7 @@ internal static class PixelModelShots
     private static void Open(ShotKit k, MainForm m, PixelModel model, Action<Window> withWindow, Color32? primary = null)
     {
         var palettes = ShotKit.Get<ColorPanel>(m, "_colors").Palettes;
-        k.Dialog(() => new PixelModelDialog(model, primary ?? Stone, [Stone, StoneDark, Moss, Side], palettes, ColorPickerMode.Square, _ => "", () => (null, null)).ShowDialog(m), w =>
+        k.Dialog(() => new PixelModelDialog(model, primary ?? Stone, [Stone, StoneDark, Moss, Side], palettes, ColorPickerMode.Square, _ => "", () => []).ShowDialog(m), w =>
         {
             Wait(2000);
             withWindow(w);

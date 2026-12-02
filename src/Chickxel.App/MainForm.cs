@@ -6,6 +6,7 @@ using Chickxel.App.Localization;
 using Chickxel.Core.IO;
 using Chickxel.Core.Tiles;
 using Chickxel.Core.Model;
+using static Chickxel.App.EditorLayout;
 
 namespace Chickxel.App;
 
@@ -91,10 +92,9 @@ public sealed partial class MainForm : Window, Ai.IAiHost
     private const KeyModifiers Alt = KeyModifiers.Alt;
     private const KeyModifiers NoMods = KeyModifiers.None;
 
-    private const int SplitterSize = 3;
-    private const int MinPanelSize = 25;
-
     private readonly AppSettings _settings;
+    /// <summary>공용 편집 화면 배치(나눔 막대 칸들 — 아래 _split·_col·_row 필드가 그 칸).</summary>
+    private readonly EditorLayout _layout;
     /// <summary>파일을 닫아도 남는 실행취소 기록.</summary>
     private readonly UndoHistoryKeeper _history;
     /// <summary>그림 편집과 팔레트 변경을 한 줄로 세운 실행취소 순서.</summary>
@@ -234,25 +234,17 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         AttachWindowDrop();
 
         var s0 = _settings;
-        (_splitRightDock, _rowPreview, _previewSplitter) = MakeRowSplit(_preview, _toolOptions, fixedFirst: true, s0.PreviewHeight);
-        // 미리보기·도구 설정 사이 막대는 잡기 쉽게 위아래로 3px씩 더 넓힌다(보이는 선은 가운데 3px — 바깥은 패널 색).
-        _previewSplitter.Height = _previewSplitter.MinHeight = SplitterSize + 6;
-        _previewSplitter.BorderThickness = new Thickness(0, 3);
-        _previewSplitter.BorderBrush = AppTheme.PanelBrush;
         _expandedPreviewHeight = s0.PreviewHeight;
         _preview.CollapsedChanged += (_, _) => SetPreviewCollapsed(_preview.Collapsed);
-        (_splitTimeline, _rowBottom, _) = MakeRowSplit(canvasHost, _timeline, fixedFirst: false, s0.BottomHeight);
-        (_splitRight, _colRight, _) = MakeColumnSplit(_splitTimeline, _splitRightDock, fixedFirst: false, s0.RightWidth);
         // 왼쪽 패널 자리: 색 패널, 타일맵 레이어를 고르면 타일셋 패널(UpdateTileMode)
         var palettePane = new Panel { Children = { _colors, _tilesetPanel } };
-        (_splitPalette, _colPalette, _) = MakeColumnSplit(palettePane, _splitRight, fixedFirst: true, s0.PaletteWidth);
-        var work = new DockPanel { Background = AppTheme.BackBrush };
+        // 공용 편집 화면 배치(픽셀로 3D와 같음): 맨 왼쪽 칸 = 파일 브라우저(F8)·효과 목록(도구 막대 효과 단추 — 둘 다 켜면 위아래로 나눔, MainForm.EffectList.cs)
         var toolBar = BuildToolBar();
-        DockPanel.SetDock(toolBar, Dock.Left);
-        work.Children.Add(toolBar);
-        work.Children.Add(_splitPalette);
-        // 맨 왼쪽 칸: 파일 브라우저(F8)·효과 목록(도구 막대 효과 단추) — 둘 다 켜면 위아래로 나눔(MainForm.EffectList.cs)
-        (_splitFiles, _colFiles, _filesSplitter) = MakeColumnSplit(BuildLeftDock(), work, fixedFirst: true, s0.LeftWidth);
+        _layout = new EditorLayout(BuildLeftDock(), toolBar, palettePane, canvasHost, _timeline, _preview, _toolOptions,
+            new EditorLayoutSizes(s0.LeftWidth, s0.PaletteWidth, s0.RightWidth, s0.BottomHeight, s0.PreviewHeight));
+        (_splitFiles, _colFiles, _filesSplitter) = (_layout.SplitLeft, _layout.LeftColumn, _layout.LeftSplitter);
+        (_splitPalette, _colPalette, _splitRight, _colRight) = (_layout.SplitPalette, _layout.PaletteColumn, _layout.SplitRight, _layout.RightColumn);
+        (_splitTimeline, _rowBottom, _splitRightDock, _rowPreview, _previewSplitter) = (_layout.SplitBottom, _layout.BottomRow, _layout.SplitRightDock, _layout.PreviewRow, _layout.PreviewSplitter);
 
         // ── 상태 표시줄
         var statusBar = new DockPanel { Height = 22, LastChildFill = true };
@@ -265,12 +257,33 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         var dirtyCell = (Border)_stDirty.Parent!;
         dirtyCell.Child = null;
         dirtyCell.Child = new StackPanel { Orientation = Orientation.Horizontal, Children = { _stDirtyDot, _stDirty } };
+        // 알림 글은 오른쪽(외부 AI 표시 왼쪽)에 글 길이만큼, 남는 가운데는 지금 도구 이름과 사용법
         _stMessage = new TextBlock
         {
             Foreground = AppTheme.DimTextBrush,
             VerticalAlignment = VerticalAlignment.Center,
             TextTrimming = TextTrimming.CharacterEllipsis,
+            MaxWidth = 420,
             Margin = new Thickness(6, 0, 6, 0),
+        };
+        _cbToolName = new TextBlock
+        {
+            Text = MainStrings.Ui_056,
+            FontWeight = FontWeight.Bold,
+            VerticalAlignment = VerticalAlignment.Center,
+            Margin = new Thickness(6, 0, 0, 0),
+        };
+        _cbHint = new TextBlock
+        {
+            Foreground = AppTheme.DimTextBrush,
+            VerticalAlignment = VerticalAlignment.Center,
+            TextTrimming = TextTrimming.CharacterEllipsis,
+            Margin = new Thickness(8, 0, 6, 0),
+        };
+        // 잘린 사용법은 마우스를 올리면 다 보인다
+        _cbHint.PropertyChanged += (_, e) =>
+        {
+            if (e.Property == TextBlock.TextProperty) ToolTip.SetTip(_cbHint, string.IsNullOrEmpty(_cbHint.Text) ? null : _cbHint.Text);
         };
         _stExternal = new Border
         {
@@ -284,7 +297,11 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         DockPanel.SetDock(_stExternal, Dock.Right);
         statusBar.Children.Add(_stExternal);
         _externalIdle.Tick += (_, _) => ShowExternalActivity(null);
+        DockPanel.SetDock(_stMessage, Dock.Right);
         statusBar.Children.Add(_stMessage);
+        DockPanel.SetDock(_cbToolName, Dock.Left);
+        statusBar.Children.Add(_cbToolName);
+        statusBar.Children.Add(_cbHint);
         var status = new Border
         {
             Background = AppTheme.PanelBrush,
@@ -317,7 +334,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         root.Children.Add(menuRow);
         root.Children.Add(contextBar);
         root.Children.Add(status);
-        root.Children.Add(_splitFiles);
+        root.Children.Add(BuildWorkspaceArea());
         Content = root;
 
         KeyState.Attach(this);
@@ -328,13 +345,14 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         AddHandler(PointerPressedEvent, OnShortcutPointerPressed, RoutingStrategies.Tunnel);
         Deactivated += (_, _) => (_spaceTapStart, _spaceHeld) = (null, false);
         // 숫자·글자 입력란(도구 설정의 크기 등) 밖을 누르면 입력 상태를 끝내고 캔버스로 포커스를 돌린다(공통 모듈).
-        TextFocusRelease.SetFallback(this, () => _canvas);
+        TextFocusRelease.SetFallback(this, WorkspaceFocusTarget);
         Opened += (_, _) => OnShown();
         Closing += OnWindowClosing;
         _uptimeXp = new UptimeXp(ShowMessage);
         Closed += (_, _) =>
         {
             _uptimeXp.Stop();
+            CloseWorkspaceTools();
             _discord.Dispose();
         };
         // Windows는 최대화할 때 WindowState가 바뀌기 전에 위치·크기 이벤트가 오므로 상태가 정해진 뒤에 기록한다.
@@ -348,69 +366,6 @@ public sealed partial class MainForm : Window, Ai.IAiHost
 
     // ───────────── 구성 ─────────────
 
-    private static GridSplitter Splitter(GridResizeDirection direction)
-    {
-        var sp = new GridSplitter
-        {
-            ResizeDirection = direction,
-            Background = AppTheme.BorderBrush,
-            Focusable = false,
-        };
-        if (direction == GridResizeDirection.Columns) { sp.Width = SplitterSize; sp.MinWidth = SplitterSize; }
-        else { sp.Height = SplitterSize; sp.MinHeight = SplitterSize; }
-        return sp;
-    }
-
-    /// <summary>좌우로 나눈 칸. <paramref name="fixedFirst"/>면 왼쪽, 아니면 오른쪽이 고정 너비(창 크기가 바뀌어도 그대로).</summary>
-    private static (Grid Grid, ColumnDefinition Fixed, GridSplitter Splitter) MakeColumnSplit(Control a, Control b, bool fixedFirst, int size)
-    {
-        var fixedCol = new ColumnDefinition(new GridLength(size)) { MinWidth = MinPanelSize };
-        var starCol = new ColumnDefinition(1, GridUnitType.Star) { MinWidth = MinPanelSize };
-        var grid = new Grid { Background = AppTheme.PanelBrush };
-        grid.ColumnDefinitions.Add(fixedFirst ? fixedCol : starCol);
-        grid.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
-        grid.ColumnDefinitions.Add(fixedFirst ? starCol : fixedCol);
-        var sp = Splitter(GridResizeDirection.Columns);
-        Grid.SetColumn(a, 0);
-        Grid.SetColumn(sp, 1);
-        Grid.SetColumn(b, 2);
-        grid.Children.Add(a);
-        grid.Children.Add(sp);
-        grid.Children.Add(b);
-        return (grid, fixedCol, sp);
-    }
-
-    /// <summary>위아래로 나눈 칸. <paramref name="fixedFirst"/>면 위, 아니면 아래가 고정 높이.</summary>
-    private static (Grid Grid, RowDefinition Fixed, GridSplitter Splitter) MakeRowSplit(Control a, Control b, bool fixedFirst, int size)
-    {
-        var fixedRow = new RowDefinition(new GridLength(size)) { MinHeight = MinPanelSize };
-        var starRow = new RowDefinition(1, GridUnitType.Star) { MinHeight = MinPanelSize };
-        var grid = new Grid { Background = AppTheme.PanelBrush };
-        grid.RowDefinitions.Add(fixedFirst ? fixedRow : starRow);
-        grid.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
-        grid.RowDefinitions.Add(fixedFirst ? starRow : fixedRow);
-        var sp = Splitter(GridResizeDirection.Rows);
-        Grid.SetRow(a, 0);
-        Grid.SetRow(sp, 1);
-        Grid.SetRow(b, 2);
-        grid.Children.Add(a);
-        grid.Children.Add(sp);
-        grid.Children.Add(b);
-        return (grid, fixedRow, sp);
-    }
-
-    /// <summary>고정 칸 크기를 나눔 전체 크기 안으로 맞춰 정한다(아직 배치 전이면 그대로).</summary>
-    private static double ClampSplit(double value, double total)
-    {
-        double max = total - MinPanelSize - SplitterSize;
-        return max <= MinPanelSize ? Math.Max(MinPanelSize, value) : Math.Clamp(value, MinPanelSize, max);
-    }
-
-    private static void SetSplit(ColumnDefinition col, Grid grid, int width)
-        => col.Width = new GridLength(ClampSplit(width, grid.Bounds.Width));
-
-    private static void SetSplit(RowDefinition row, Grid grid, int height)
-        => row.Height = new GridLength(ClampSplit(height, grid.Bounds.Height));
     /// <summary>접으면 제목 줄만 남기고 도구 설정에 자리를 돌려준다. 펼치면 접기 전 높이를 복원한다.</summary>
     private void SetPreviewCollapsed(bool collapsed)
     {
@@ -485,20 +440,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         var actions = new StackPanel { Orientation = Orientation.Vertical, Spacing = 1, Margin = new Thickness(0, 6, 0, 0) };
         actions.Children.Add(_tbSave);
         actions.Children.Add(_tbRevert);
-        var bar = new DockPanel { LastChildFill = true };
-        DockPanel.SetDock(actions, Dock.Bottom);
-        bar.Children.Add(actions);
-        // 32px 아이콘 칸 12개(도형·선택은 묶음) — 창이 낮으면 스크롤된다.
-        bar.Children.Add(new ScrollViewer { Content = stack, VerticalScrollBarVisibility = ScrollBarVisibility.Hidden, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled });
-        return new Border
-        {
-            Background = AppTheme.PanelBrush,
-            BorderBrush = AppTheme.BorderBrush,
-            BorderThickness = new Thickness(0, 0, 1, 0),
-            Padding = new Thickness(2, 4, 2, 4),
-            Width = Icons.Size + 14,
-            Child = bar,
-        };
+        return EditorLayout.ToolBar(stack, actions);
     }
 
     private static ToggleButton ToolBarButton(Bitmap icon, string tip) => new ToggleButton
@@ -538,7 +480,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         if (b.Content is Image icon) icon.Opacity = on ? 1 : 0.35;
     }
 
-    /// <summary>메뉴 아래 막대: 현재 도구 이름·도움말(세부 설정은 오른쪽 독 "도구 설정") + 보기 옵션·확대율.</summary>
+    /// <summary>메뉴 아래 막대: 왼쪽 작업 화면 탭, 오른쪽 보기 옵션·확대율(그리기 화면에서만). 도구 이름·사용법은 상태 표시줄에.</summary>
     private Control BuildContextBar()
     {
         var bar = new DockPanel { LastChildFill = true };
@@ -597,24 +539,8 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         claude.Padding = new Thickness(5, 3);
         bar.Children.Add(right);
 
-        _cbToolName = new TextBlock
-        {
-            Text = MainStrings.Ui_056,
-            FontWeight = FontWeight.Bold,
-            Width = 110,
-            VerticalAlignment = VerticalAlignment.Center,
-            TextTrimming = TextTrimming.CharacterEllipsis,
-        };
-        AddLeft(bar, _cbToolName);
-        AddLeft(bar, BarSeparator());
-        _cbHint = new TextBlock
-        {
-            Foreground = AppTheme.DimTextBrush,
-            VerticalAlignment = VerticalAlignment.Center,
-            TextTrimming = TextTrimming.CharacterEllipsis,
-            Margin = new Thickness(2, 0, 6, 0),
-        };
-        bar.Children.Add(_cbHint);
+        // 왼쪽: 작업 화면 탭(그리기 · 효과 만들기 — MainForm.Workspaces.cs)
+        bar.Children.Add(BuildWorkspaceTabs());
 
         return new Border
         {
@@ -1454,6 +1380,8 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         StartAccount();
         UpdateDiscord();
         ApplyExternalMcp();
+        // AI 도구용 편집기 MCP 서버는 첫 화면 뒤 백그라운드에서 미리 켠다(시작이 몇 초 걸릴 수 있어 — AI 채팅·효과 만들기 AI 칸을 기다림 없이 열게)
+        Dispatcher.UIThread.Post(() => StartMcp(), DispatcherPriority.ApplicationIdle);
         // 불러오는 것(Unity Hub 목록·파일 브라우저 폴더·지난번 탭·명령줄 파일)은 첫 화면을 그린 다음에 — 탭이 많아도 창이 바로 뜬다.
         RequestAnimationFrame(_ => Dispatcher.UIThread.Post(LoadStartupContent, DispatcherPriority.Background));
     }
@@ -1702,6 +1630,12 @@ public sealed partial class MainForm : Window, Ai.IAiHost
             }), TaskScheduler.Default);
             return;
         }
+        // 본 창 안에 넣은 효과 만들기: 고친 것을 버릴지 먼저 묻고 닫는다(아니라고 하면 앱도 닫지 않음).
+        if (!CloseDockedWorkspaces())
+        {
+            e.Cancel = true;
+            return;
+        }
         _ctx.CommitFloating();
         if (UnsavedCount == 0)
         {
@@ -1817,6 +1751,8 @@ public sealed partial class MainForm : Window, Ai.IAiHost
 
     private bool CanRun(KeyScope scope, KeyModifiers mods)
     {
+        // 그리기가 아닌 작업 화면(효과 만들기 등)에서는 편집기 단축키를 돌리지 않는다(그 화면이 키를 받음).
+        if (_workspace != Workspace.Draw) return false;
         var focus = FocusManager?.GetFocusedElement();
         // 캔버스에서 글씨를 치는 중이면 키는 캔버스가 받는다 — Ctrl(⌘)과 함께 누르는 전역 단축키(저장 등 — 고치던 글씨를 먼저 확정)만 돈다.
         if (_canvas.IsEditingText && ReferenceEquals(focus, _canvas))
@@ -3637,16 +3573,45 @@ public sealed partial class MainForm : Window, Ai.IAiHost
 
     // ───────────── AI 채팅(Claude·Codex, AI 도구 호스트) ─────────────
 
-    /// <summary>편집기 안 MCP 서버를 처음 만들고 시작한다. 실패하면 사용자에게 알리고 false.</summary>
-    private bool EnsureMcp(Visual owner)
+    /// <summary>
+    /// 편집기 안 MCP 서버를 처음 만들고 시작한다(백그라운드 — <see cref="StartMcp"/>, 기다리는 동안 화면은 그대로 그려짐). 실패하면 사용자에게 알리고 false.
+    /// </summary>
+    private bool EnsureMcp(Visual owner) => _mcp is not null || AdoptMcp(Ui.Wait(StartMcp()), owner);
+
+    /// <summary>시작 중인 MCP 서버(끝나면 서버 또는 실패 까닭 — 실패하면 비워 다음에 다시 시도).</summary>
+    private Task<(Ai.McpServer? Server, Exception? Error)>? _mcpStart;
+
+    /// <summary>
+    /// MCP 서버를 작업 스레드에서 시작한다(여러 번 불러도 한 번). HttpListener의 주소 등록(<c>http://127.0.0.1:포트/</c>)이 macOS에서 이 컴퓨터 이름을 찾느라
+    /// 몇 초(측정: 5초) 걸릴 수 있어 UI 스레드에서 하지 않는다.
+    /// </summary>
+    private Task<(Ai.McpServer? Server, Exception? Error)> StartMcp()
+    {
+        if (_mcpStart is { } running) return running;
+        var server = new Ai.McpServer(new Ai.PixelTools(this));
+        return _mcpStart = Task.Run<(Ai.McpServer?, Exception?)>(() =>
+        {
+            try
+            {
+                server.Start();
+                return (server, null);
+            }
+            catch (Exception ex) when (ex is System.Net.HttpListenerException or System.Net.Sockets.SocketException or InvalidOperationException)
+            {
+                server.Dispose();
+                return (null, ex);
+            }
+        });
+    }
+
+    /// <summary>시작을 마친 MCP 서버를 쓰기 시작한다(이미 있으면 그대로). 실패했으면 알리고 다음에 다시 시도하게 비운다.</summary>
+    private bool AdoptMcp((Ai.McpServer? Server, Exception? Error) started, Visual owner)
     {
         if (_mcp is not null) return true;
-        var server = new Ai.McpServer(new Ai.PixelTools(this));
-        try { server.Start(); }
-        catch (Exception ex) when (ex is System.Net.HttpListenerException or System.Net.Sockets.SocketException or InvalidOperationException)
+        if (started.Server is not { } server)
         {
-            server.Dispose();
-            Ui.Error(owner, MainStrings.FormatMessage_394(message: ex.Message));
+            _mcpStart = null;
+            Ui.Error(owner, MainStrings.FormatMessage_394(message: started.Error?.Message ?? ""));
             return false;
         }
         server.ExternalToolCalled += name => ShowExternalActivity(name);
@@ -3731,8 +3696,15 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         chat.Show(this);
     }
 
-    /// <summary>효과 만들기의 AI 칸이 쓰는 편집기 MCP 서버(처음이면 만들어 시작). 시작하지 못하면 <paramref name="owner"/>에 알리고 null.</summary>
-    internal Ai.McpServer? EnsureAiServer(Visual owner) => EnsureMcp(owner) ? _mcp : null;
+    /// <summary>
+    /// 효과 만들기의 AI 칸이 쓰는 편집기 MCP 서버(처음이면 백그라운드에서 만들어 시작 — 기다리는 동안 칸은 준비 중 표시). 시작하지 못하면 <paramref name="owner"/>에 알리고 null.
+    /// </summary>
+    internal async Task<Ai.McpServer?> EnsureAiServerAsync(Visual owner)
+    {
+        if (_mcp is not null) return _mcp;
+        var started = await StartMcp();
+        return AdoptMcp(started, owner) ? _mcp : null;
+    }
 
     /// <summary>AI 채팅 창을 연다(효과 만들기 AI 칸에서 CLI 설치·로그인을 하러 갈 때).</summary>
     internal void ShowAiChat() => ToggleChat();
@@ -3778,6 +3750,9 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         }
         _mcp?.Dispose();
         _mcp = null;
+        // 미리 켜 두었지만 쓰지 않은 서버(StartMcp)도 닫는다
+        if (_mcpStart is { IsCompletedSuccessfully: true } started) started.Result.Server?.Dispose();
+        _mcpStart = null;
     }
 
     EditorContext Ai.IAiHost.Context => _ctx;

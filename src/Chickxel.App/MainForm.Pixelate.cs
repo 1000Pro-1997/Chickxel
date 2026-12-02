@@ -71,15 +71,18 @@ public sealed partial class MainForm
     }
 
     /// <summary>
-    /// 창을 연다(<paramref name="input"/>이 null이면 빈 창 — 창에서 끌어 놓기·붙여 넣기·파일 찾기로 원본을 넣음). 창은 닫아도 숨기기만 하므로(앱을 끝낼 때까지)
-    /// 원본 없이 다시 열면 지난 창(원본·후보·고른 칸·돌던 최적화)을 그대로 다시 띄우고, 새 원본으로 열면 지난 창을 정말 닫고 새로 만든다.
+    /// 픽셀로 정리를 작업 화면 탭(또는 따로 뜬 창)에 연다(<paramref name="input"/>이 null이면 빈 것 — 끌어 놓기·붙여 넣기·파일 찾기로 원본을 넣음).
+    /// 닫기·넣기는 숨기기만 하므로(앱을 끝낼 때까지 — 탭의 닫기만 정말 닫음) 원본 없이 다시 열면 지난 것(원본·후보·고른 칸·돌던 최적화)을 그대로 다시 보이고,
+    /// 새 원본으로 열면 지난 것을 정말 닫고 새로 만든다. 다른 탭을 보는 동안에도 정리·최적화는 이어진다. <paramref name="docked"/>: <see cref="DialogBase.Host"/>.
     /// </summary>
-    private void ShowPixelate(PixelateInput? input)
+    private void ShowPixelate(PixelateInput? input, bool? docked = null)
     {
         bool canInsertLayer = _ctx.Project is not null && !_ctx.IsCanvasResizing;
         if (input is null && _pixelate is { } kept)
         {
-            kept.Reopen(this, canInsertLayer);
+            kept.Reopen(canInsertLayer);
+            if (docked == true) kept.DockIn();
+            else kept.BringToFront();
             return;
         }
         _pixelate?.CloseForGood();
@@ -88,7 +91,12 @@ public sealed partial class MainForm
             img => PutImageOnClipboard(img, null));
         dlg.Closed += (_, _) => { if (ReferenceEquals(_pixelate, dlg)) _pixelate = null; };
         _pixelate = dlg;
-        dlg.Show(this);
+        // 넣기·닫기: 탭 안이면 그리기 화면으로 돌아가고, 닫기는 숨기기(PixelateDialog.OnClosing)라 원본·후보가 남는다
+        dlg.Host(this, Workspace.Pixelate, _ =>
+        {
+            if (dlg.DockHost is not null) ShowWorkspace(Workspace.Draw);
+            return true;
+        }, docked, close: dlg.CloseForGood);
     }
 
     void Ai.IAiHost.ShowPixelate(PixelateInput input) => ShowPixelate(input);

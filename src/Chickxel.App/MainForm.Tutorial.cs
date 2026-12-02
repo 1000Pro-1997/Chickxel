@@ -93,8 +93,8 @@ public sealed partial class MainForm
             if (kind == TutorialKind.PixelModel)
             {
                 // 예제 창만 닫고 원래 작업으로 돌아간다. 이미 닫힌 창은 OwnedWindows에 없다.
-                VisibleTutorialWindow<PixelModelDialog>()?.Close();
-                VisibleTutorialWindow<ModelImportDialog>()?.Close();
+                CloseTutorialWindow(VisibleTutorialWindow<PixelModelDialog>());
+                CloseTutorialWindow(VisibleTutorialWindow<ModelImportDialog>());
             }
             TutorialWindow.Open(this, _settings);
         });
@@ -130,7 +130,7 @@ public sealed partial class MainForm
         int tileClicksBefore = 0, appliedBefore = 0;
         // 돌리기 단계: 첫 준비가 끝난 것을 봤는지(첫 준비 중의 처음 후보 만들기는 세지 않음), 프리셋 목록을 열어 봤는지.
         bool readySeen = false, presetListOpened = false;
-        PixelateDialog? D() => _pixelate is { IsVisible: true } d ? d : null;
+        PixelateDialog? D() => _pixelate is { IsOnScreen: true } d ? d : null;
         bool Excluded() => D() is { } d && d.TutorialExcludedText != excludedBefore;
         bool Pinned() => D() is { } d && d.TutorialPinnedText != pinnedBefore;
         return
@@ -318,7 +318,7 @@ public sealed partial class MainForm
         ModelImportDialog? opened = null;
         ModelImportDialog? D()
         {
-            var d = OwnedWindows.OfType<ModelImportDialog>().FirstOrDefault(w => w.IsVisible);
+            var d = VisibleTutorialWindow<ModelImportDialog>();
             if (d is not null) opened = d;
             return d;
         }

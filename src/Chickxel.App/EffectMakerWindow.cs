@@ -120,6 +120,17 @@ public sealed class EffectMakerWindow : Window
     private readonly Border _compactPreviewHost = new();
     /// <summary>작게 보기 중이면 크게 돌아갈 때의 창 크기·자리·상태·최소 크기(크게 보기면 null).</summary>
     private (double Width, double Height, PixelPoint Position, WindowState State, double MinWidth, double MinHeight)? _fullBounds;
+    /// <summary>본 창의 '효과 만들기' 탭 안에 넣었으면 그 본 창(창은 숨김), 따로 뜬 창이면 null.</summary>
+    private MainForm? _dock;
+    /// <summary>본 창 탭 안에서 장면을 고치러 그리기 화면으로 옮겨 갔음(<see cref="Expand"/>가 효과 만들기 화면으로 되돌림 — 창의 작게 보기 대신).</summary>
+    private bool _awayForScene;
+    /// <summary>창을 한 번이라도 띄웠음(닫을 때 창 닫기로 정리할지).</summary>
+    private bool _everShown;
+    /// <summary>고친 것을 버릴지 이미 물었음(창 닫힘에서 다시 묻지 않음)·정리를 마침.</summary>
+    private bool _discardConfirmed, _shutDown;
+    private readonly Button _popOut, _dockIn;
+    /// <summary>'효과 만들기' 탭이 있는 본 창(열 때 알린 곳 — 닫으면 그 탭에 알림).</summary>
+    private MainForm? _workspaceHost;
 
     /// <summary>스크립트를 열어 두었는지(목록에서 고르거나 새로 만듦).</summary>
     private bool _open;
@@ -178,30 +189,50 @@ public sealed class EffectMakerWindow : Window
             Open(main, ((Ai.IAiHost)main).Context, assetId);
     }
 
-    /// <summary>효과 만들기를 연다(이미 열려 있으면 앞으로). <paramref name="assetId"/>가 스크립트 효과면 그것을 연다.</summary>
-    public static void Open(Window owner, EditorContext ctx, string? assetId = null)
+    /// <summary>
+    /// 효과 만들기를 연다(이미 열려 있으면 앞으로). <paramref name="assetId"/>가 스크립트 효과면 그것을 연다.
+    /// <paramref name="docked"/>: true면 본 창의 '효과 만들기' 탭 안에(창으로 쓰고 있었으면 들여옴), null이면 마지막에 쓴 방식(<see cref="MainForm.InWindow"/>).
+    /// </summary>
+    public static void Open(Window owner, EditorContext ctx, string? assetId = null, bool? docked = null)
     {
+        var main = owner as MainForm ?? MainWindow();
         if (s_window is { } open)
         {
-            open.Expand();
-            open.Activate();
+            if (docked == true && open._dock is null && main is not null) open.DockInto(main);
+            else if (open._dock is { } host) host.ShowWorkspace(MainForm.Workspace.EffectMaker);
+            else
+            {
+                open.Expand();
+                open.Activate();
+            }
             if (assetId is not null && open.ConfirmDiscard()) open.TryOpen(assetId);
             return;
         }
         AppAssets.ShowProblems(owner);
         var window = new EffectMakerWindow(ctx);
         s_window = window;
-        // AI 칸은 처음부터 열어 두므로 그 너비까지 넣은 크기로 띄운다(띄운 뒤 넓히면 화면 밖으로 잘림). 주인 창 화면의 작업 영역에 맞춘다.
+        window._workspaceHost = main;
+        window.UpdateDockButtons();
+        main?.RegisterTool(MainForm.Workspace.EffectMaker, window, window.RequestClose);
         double step = AiPanelWidth + window._aiHost.Margin.Left;
-        window.Width += step;
-        window.MinWidth = BaseMinWidth + step;
-        window._aiPreSized = true;
-        if (owner.Screens.ScreenFromWindow(owner) is { } screen)
+        if ((docked ?? main?.InWindow(MainForm.Workspace.EffectMaker) != true) && main is not null)
         {
-            window.Width = Math.Min(window.Width, screen.WorkingArea.Width / screen.Scaling);
-            window.Height = Math.Min(window.Height, screen.WorkingArea.Height / screen.Scaling);
+            window.DockInto(main);
+            window._timer.Start();
         }
-        window.Show(owner);
+        else
+        {
+            // AI 칸은 처음부터 열어 두므로 그 너비까지 넣은 크기로 띄운다(띄운 뒤 넓히면 화면 밖으로 잘림). 주인 창 화면의 작업 영역에 맞춘다.
+            window.Width += step;
+            window.MinWidth = BaseMinWidth + step;
+            window._aiPreSized = true;
+            if (owner.Screens.ScreenFromWindow(owner) is { } screen)
+            {
+                window.Width = Math.Min(window.Width, screen.WorkingArea.Width / screen.Scaling);
+                window.Height = Math.Min(window.Height, screen.WorkingArea.Height / screen.Scaling);
+            }
+            window.Show(owner);
+        }
         // 따로 고른 효과가 없으면 새 스크립트로 시작한다(들어가자마자 만들 수 있게).
         if (assetId is not null) window.TryOpen(assetId);
         else window.NewScript(ScriptTemplates.Starter);
@@ -213,6 +244,87 @@ public sealed class EffectMakerWindow : Window
             window.MinWidth = BaseMinWidth;
             window.Width = Math.Max(BaseMinWidth, window.Width - step);
         }
+    }
+
+    private static MainForm? MainWindow()
+        => (Application.Current?.ApplicationLifetime as Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime)?.MainWindow as MainForm;
+
+    /// <summary>본 창의 '효과 만들기' 탭 안에 들어가 있는지(창은 숨김).</summary>
+    internal bool IsDocked => _dock is not null;
+
+    /// <summary>화면에 보이게 열려 있는지(따로 뜬 창이거나 본 창 탭 안).</summary>
+    internal bool IsShown => _dock is not null || IsVisible;
+
+    /// <summary>알림·묻는 상자·파일 고르기 창의 주인: 본 창 안에 넣었으면 본 창, 아니면 이 창.</summary>
+    private Window DialogOwner => (Window?)_dock ?? this;
+
+    /// <summary>
+    /// 창 내용을 본 창의 '효과 만들기' 탭으로 옮기고 창은 숨긴다(작게 보기였으면 먼저 원래대로). 다음에 열 때도 탭 안으로 연다.
+    /// </summary>
+    private void DockInto(MainForm main)
+    {
+        Expand();
+        _dock = main;
+        _awayForScene = false;
+        Content = null;
+        // 떼어 낸 내용의 배치 대기를 이 창에서 먼저 비운다(다른 창에 붙인 뒤 이 창의 배치가 돌면 "wrong LayoutManager"로 멈춤)
+        if (_everShown) UpdateLayout();
+        main.DockWorkspace(MainForm.Workspace.EffectMaker, _fullContent);
+        if (IsVisible) Hide();
+        main.SetWorkspaceInWindow(MainForm.Workspace.EffectMaker, false);
+        UpdateDockButtons();
+    }
+
+    /// <summary>본 창 탭 안의 내용을 따로 뜨는 창으로 옮긴다. 다음에 열 때도 창으로 연다.</summary>
+    private void PopOut()
+    {
+        if (_dock is not { } main) return;
+        main.UndockWorkspace(MainForm.Workspace.EffectMaker);
+        main.UpdateLayout();
+        _dock = null;
+        _awayForScene = false;
+        Content = _fullContent;
+        // 탭 안에서 연 AI 칸은 창 너비를 넓히지 않았으므로, 열려 있으면 그만큼 넣어 띄운다
+        double step = AiPanelWidth + _aiHost.Margin.Left;
+        _aiGrowth = 0;
+        MinWidth = BaseMinWidth + (_aiHost.IsVisible ? step : 0);
+        if (Width < MinWidth) Width = MinWidth;
+        if (main.Screens.ScreenFromWindow(main) is { } screen)
+        {
+            Width = Math.Min(Width, screen.WorkingArea.Width / screen.Scaling);
+            Height = Math.Min(Height, screen.WorkingArea.Height / screen.Scaling);
+        }
+        Show(main);
+        Activate();
+        main.SetWorkspaceInWindow(MainForm.Workspace.EffectMaker, true);
+        UpdateDockButtons();
+    }
+
+    private void UpdateDockButtons()
+    {
+        _popOut.IsVisible = _dock is not null;
+        _dockIn.IsVisible = _dock is null && _workspaceHost is not null;
+    }
+
+    /// <summary>닫기 단추: 고친 것을 버릴지 물은 뒤 닫는다(창이면 창 닫기와 같음).</summary>
+    private void RequestClose()
+    {
+        if (_dock is null) Close();
+        else CloseDocked();
+    }
+
+    /// <summary>본 창 탭 안의 효과 만들기를 닫는다(고친 것을 버릴지 물음). 물리면 false.</summary>
+    internal bool CloseDocked()
+    {
+        if (_dock is not { } main) return true;
+        if (!ConfirmDiscard()) return false;
+        _discardConfirmed = true;
+        main.UndockWorkspace(MainForm.Workspace.EffectMaker);
+        _dock = null;
+        // 한 번이라도 띄운 창이면 창 닫기로(닫힘 처리에서 정리), 아니면 바로 정리
+        if (_everShown) Close();
+        else Shutdown();
+        return true;
     }
 
     private EffectMakerWindow(EditorContext ctx)
@@ -400,7 +512,13 @@ public sealed class EffectMakerWindow : Window
         _upload = Ui.Button(VectorIcon.Upload, UiStrings.EffectMaker_Upload, (_, _) => Upload()).Tip(UiStrings.EffectMaker_UploadTip).HelpAt("screen-effect-maker-check", anchor: "Upload…: saves");
         _upload.Background = AppTheme.AccentBrush;
         _upload.Foreground = Brushes.White;
-        var close = Ui.Button(UiStrings.S_Ui_CloseOnly_11312F9A81, (_, _) => Close(), 90).HelpAt(HelpPage, anchor: "Check, Upload… and Close");
+        var close = Ui.Button(UiStrings.S_Ui_CloseOnly_11312F9A81, (_, _) => RequestClose(), 90).HelpAt(HelpPage, anchor: "Check, Upload… and Close");
+        // 본 창 탭 안 ↔ 따로 뜨는 창(지금 쓰는 방식의 반대쪽 단추만 보임 — UpdateDockButtons)
+        _popOut = Ui.Button(VectorIcon.ExternalLink, UiStrings.Workspace_PopOut, (_, _) => PopOut()).Tip(UiStrings.Workspace_PopOutTip);
+        _dockIn = Ui.Button(VectorIcon.AppWindow, UiStrings.Workspace_DockIn, (_, _) =>
+        {
+            if (_workspaceHost is { } main) DockInto(main);
+        }).Tip(UiStrings.Workspace_DockInTip);
         // 상태 단추: 누르면 자세한 상태(상태 글과 오류·실행 경로·안내 줄)를 띄운다
         _statusButton = new Button
         {
@@ -418,7 +536,7 @@ public sealed class EffectMakerWindow : Window
         };
         _statusButton.Click += (_, _) => PopupMenus.Show(_statusButton, _statusFlyout);
         var bottom = new DockPanel { Margin = new Thickness(0, 8, 0, 0) };
-        var rightButtons = Ui.Row(_validate, _upload, close);
+        var rightButtons = Ui.Row(_validate, _upload, _popOut, _dockIn, close);
         DockPanel.SetDock(rightButtons, Dock.Right);
         bottom.Children.Add(rightButtons);
         bottom.Children.Add(Ui.Row(_undo, _copy, _insert, _statusButton));
@@ -436,7 +554,9 @@ public sealed class EffectMakerWindow : Window
         DockPanel.SetDock(bottom, Dock.Bottom);
         root.Children.Add(bottom);
         root.Children.Add(columns);
-        Content = _fullContent = root;
+        // 본 창 탭 안에서도 대상 도움말(F1)이 이 화면 쪽을 찾게 창과 같은 쪽을 내용에도 붙인다. 탭으로 바꿀 때 포커스를 받아 키(Ctrl+S)가 여기로 온다.
+        root.Focusable = true;
+        Content = _fullContent = root.HelpAt(HelpPage);
 
         // ── 작게 보기(메인 편집기에서 장면을 고치는 동안): 미리보기와 크게 보기 단추만. 미리보기를 누르거나 단추를 누르면 원래 크기로
         var expand = Ui.IconButton(VectorIcon.Maximize2, UiStrings.EffectMaker_ExpandTip, (_, _) => Expand());
@@ -458,7 +578,8 @@ public sealed class EffectMakerWindow : Window
         compact.Children.Add(_compactPreviewHost);
         _compactContent = compact;
 
-        KeyDown += (_, e) =>
+        // 창에 붙이지 않고 내용에 붙인다(본 창 탭 안에 넣어도 받음)
+        root.KeyDown += (_, e) =>
         {
             if (e.Key == Key.S && e.KeyModifiers.HasFlag(KeyModifiers.Control))
             {
@@ -489,26 +610,33 @@ public sealed class EffectMakerWindow : Window
         AppCommunity.Client.AccountsChanged += _onAccountsChanged;
         Closing += (_, e) =>
         {
-            if (!ConfirmDiscard()) e.Cancel = true;
+            if (!_discardConfirmed && !ConfirmDiscard()) e.Cancel = true;
         };
-        Closed += (_, _) =>
-        {
-            AppAssets.Changed -= _onAssetsChanged;
-            AppCommunity.Client.AccountsChanged -= _onAccountsChanged;
-            _closing.Cancel();
-            _render?.Cancel();
-            _check?.Cancel();
-            _timer.Stop();
-            _debounce.Cancel();
-            _autosave.Cancel();
-            DetachScene(closeTab: true);
-            _aiPanel?.Shutdown();
-            _rules?.Close();
-            s_window = null;
-        };
+        Closed += (_, _) => Shutdown();
+        UpdateDockButtons();
         RebuildList();
         LoadRemote(fetch: true);
         UpdateButtons();
+    }
+
+    /// <summary>닫을 때 정리(창 닫힘, 또는 띄운 적 없이 본 창 탭 안에서만 쓰다 닫음). 한 번만 한다.</summary>
+    private void Shutdown()
+    {
+        if (_shutDown) return;
+        _shutDown = true;
+        AppAssets.Changed -= _onAssetsChanged;
+        AppCommunity.Client.AccountsChanged -= _onAccountsChanged;
+        _closing.Cancel();
+        _render?.Cancel();
+        _check?.Cancel();
+        _timer.Stop();
+        _debounce.Cancel();
+        _autosave.Cancel();
+        DetachScene(closeTab: true);
+        _aiPanel?.Shutdown();
+        _rules?.Close();
+        s_window = null;
+        _workspaceHost?.ToolClosed(MainForm.Workspace.EffectMaker, this);
     }
 
     // ───────────── 목록 ─────────────
@@ -632,7 +760,7 @@ public sealed class EffectMakerWindow : Window
         if (_downloadingId is not null) return;
         if (entry.IncompatibleReason(AppAssets.Options.AppVersion) is { } reason)
         {
-            Ui.Warn(this, reason, UiStrings.EffectMaker_Title);
+            Ui.Warn(DialogOwner, reason, UiStrings.EffectMaker_Title);
             return;
         }
         _downloadingId = entry.Id;
@@ -640,7 +768,7 @@ public sealed class EffectMakerWindow : Window
         IReadOnlyList<AssetEntry>? installed;
         try
         {
-            installed = await AppAssets.InstallRemoteAsync(this, entry, null, _closing.Token);
+            installed = await AppAssets.InstallRemoteAsync(DialogOwner, entry, null, _closing.Token);
         }
         finally
         {
@@ -688,7 +816,7 @@ public sealed class EffectMakerWindow : Window
         var manager = new MenuItem { Header = UiStrings.EffectPreset_ShowInManager, Icon = Ui.Icon(VectorIcon.Package, 14) };
         manager.Click += (_, _) =>
         {
-            if (_list.SelectedItem is ListBoxItem { Tag: string id }) AssetManagerWindow.Open(this, null, id);
+            if (_list.SelectedItem is ListBoxItem { Tag: string id }) AssetManagerWindow.Open(DialogOwner, null, id);
         };
         var revert = new MenuItem { Header = UiStrings.EffectMaker_RevertToOriginal, Icon = Ui.Icon(VectorIcon.Undo2, 14) };
         revert.Click += (_, _) => RevertSelected();
@@ -727,10 +855,10 @@ public sealed class EffectMakerWindow : Window
             || RevertTarget(entry) is not { } web) return;
         if (web.IncompatibleReason(AppAssets.Options.AppVersion) is { } reason)
         {
-            Ui.Warn(this, reason, UiStrings.EffectMaker_Title);
+            Ui.Warn(DialogOwner, reason, UiStrings.EffectMaker_Title);
             return;
         }
-        if (Ui.Ask(this, string.Format(CultureInfo.CurrentCulture, UiStrings.EffectMaker_RevertQuestion, entry.DisplayName, web.Version), UiStrings.EffectMaker_Title,
+        if (Ui.Ask(DialogOwner, string.Format(CultureInfo.CurrentCulture, UiStrings.EffectMaker_RevertQuestion, entry.DisplayName, web.Version), UiStrings.EffectMaker_Title,
                 MessageButtons.YesNo, MessageIcon.Question) != DialogResult.Yes) return;
         if (id == _shownId && !ConfirmDiscard()) return;
         _downloadingId = web.Id;
@@ -738,7 +866,7 @@ public sealed class EffectMakerWindow : Window
         AssetEntry? reverted;
         try
         {
-            reverted = await AppAssets.RevertScriptToRemoteAsync(this, entry, web, _closing.Token);
+            reverted = await AppAssets.RevertScriptToRemoteAsync(DialogOwner, entry, web, _closing.Token);
         }
         finally
         {
@@ -754,9 +882,9 @@ public sealed class EffectMakerWindow : Window
     private void DeleteSelected()
     {
         if (_list.SelectedItem is not ListBoxItem { Tag: string id } || AppAssets.Catalog.Find(id) is not { } entry || !AppAssets.IsMine(entry)) return;
-        if (Ui.Ask(this, string.Format(CultureInfo.CurrentCulture, UiStrings.EffectMaker_DeleteQuestion, entry.DisplayName), UiStrings.EffectMaker_Title,
+        if (Ui.Ask(DialogOwner, string.Format(CultureInfo.CurrentCulture, UiStrings.EffectMaker_DeleteQuestion, entry.DisplayName), UiStrings.EffectMaker_Title,
                 MessageButtons.YesNo, MessageIcon.Question) != DialogResult.Yes) return;
-        if (!AppAssets.Try(this, () => AppAssets.Store.Remove(id), UiStrings.EffectMaker_SaveError)) return;
+        if (!AppAssets.Try(DialogOwner, () => AppAssets.Store.Remove(id), UiStrings.EffectMaker_SaveError)) return;
         if (id == _shownId) CloseScript();
     }
 
@@ -778,7 +906,7 @@ public sealed class EffectMakerWindow : Window
     private void CopySelected()
     {
         if (!Foreign || AppAssets.Catalog.Find(_shownId!) is not { } entry) return;
-        if (AppAssets.CopyAsMine(this, entry) is { } copy) TryOpen(copy.Id);
+        if (AppAssets.CopyAsMine(DialogOwner, entry) is { } copy) TryOpen(copy.Id);
     }
 
 
@@ -796,7 +924,7 @@ public sealed class EffectMakerWindow : Window
 
     private void OpenScriptFile()
     {
-        var path = Ui.OpenFile(this, UiStrings.ScriptEffect_OpenFileTitle, null, new FileFilter(UiStrings.ScriptEffect_FileFilter, "*.js"));
+        var path = Ui.OpenFile(DialogOwner, UiStrings.ScriptEffect_OpenFileTitle, null, new FileFilter(UiStrings.ScriptEffect_FileFilter, "*.js"));
         if (path is null) return;
         try
         {
@@ -804,7 +932,7 @@ public sealed class EffectMakerWindow : Window
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            Ui.Error(this, UiStrings.FormatScriptEffect_ReadError(message: ex.Message));
+            Ui.Error(DialogOwner, UiStrings.FormatScriptEffect_ReadError(message: ex.Message));
         }
     }
 
@@ -1276,7 +1404,7 @@ public sealed class EffectMakerWindow : Window
         if (_program is not { } program) return;
         if (program.Settings.Count == 0) _scriptSettings.Children.Add(Hint(UiStrings.ScriptEffect_NoSettings));
         // 줄을 고를 때 원문 정보(피벗을 옮기는지 등)를 보므로 스크립트 목록에 올린 해시로
-        LayerEffectsDialog.AddScriptEffectRows(new EffectForm(_scriptSettings, this), program, PreviewEffect(program) with { ScriptHash = ScriptLibrary.Add(_source) },
+        LayerEffectsDialog.AddScriptEffectRows(new EffectForm(_scriptSettings, _scriptSettings), program, PreviewEffect(program) with { ScriptHash = ScriptLibrary.Add(_source) },
             ChangePreview, BuildScriptSettings, SceneLayerChoices());
     }
 
@@ -1364,11 +1492,11 @@ public sealed class EffectMakerWindow : Window
     private void EditPreviewMotion()
     {
         if (!_open || _program is not { } program) return;
-        if (PreviewMotionDialog.Ask(this, program.PreviewMotion, program.PreviewFrames) is not { } motion
+        if (PreviewMotionDialog.Ask(DialogOwner, program.PreviewMotion, program.PreviewFrames) is not { } motion
             || motion.SameAs(program.PreviewMotion, program.PreviewFrames)) return;
         if (ScriptDeclarationEdit.SetPreviewMotion(_source, motion) is not { } edited)
         {
-            Ui.Info(this, UiStrings.EffectMaker_FixSourceFirst, UiStrings.EffectMaker_Title);
+            Ui.Info(DialogOwner, UiStrings.EffectMaker_FixSourceFirst, UiStrings.EffectMaker_Title);
             return;
         }
         if (edited != _source) ApplyDeclarationEdit(edited);
@@ -1381,11 +1509,11 @@ public sealed class EffectMakerWindow : Window
     private void EditPreviewPlacement()
     {
         if (!_open || _program is not { } program) return;
-        if (PreviewPlacementDialog.Ask(this, program.PreviewPlacement, program.PreviewEndChick is not null) is not { } placement
+        if (PreviewPlacementDialog.Ask(DialogOwner, program.PreviewPlacement, program.PreviewEndChick is not null) is not { } placement
             || placement == program.PreviewPlacement) return;
         if (ScriptDeclarationEdit.SetPreviewPlacement(_source, placement) is not { } edited)
         {
-            Ui.Info(this, UiStrings.EffectMaker_FixSourceFirst, UiStrings.EffectMaker_Title);
+            Ui.Info(DialogOwner, UiStrings.EffectMaker_FixSourceFirst, UiStrings.EffectMaker_Title);
             return;
         }
         if (edited != _source) ApplyDeclarationEdit(edited);
@@ -1398,13 +1526,13 @@ public sealed class EffectMakerWindow : Window
     private void EditTranslations()
     {
         if (!_open || _program is not { } program) return;
-        if (ScriptTranslationsDialog.Ask(this, program) is not { } answer) return;
+        if (ScriptTranslationsDialog.Ask(DialogOwner, program) is not { } answer) return;
         string? edited = ScriptDeclarationEdit.SetTranslations(_source, answer.Translations);
         if (edited is not null && !string.Equals(program.Language, answer.Language, StringComparison.Ordinal))
             edited = ScriptDeclarationEdit.SetLanguage(edited, answer.Language);
         if (edited is null)
         {
-            Ui.Info(this, UiStrings.EffectMaker_FixSourceFirst, UiStrings.EffectMaker_Title);
+            Ui.Info(DialogOwner, UiStrings.EffectMaker_FixSourceFirst, UiStrings.EffectMaker_Title);
             return;
         }
         if (edited != _source) ApplyDeclarationEdit(edited);
@@ -1516,7 +1644,7 @@ public sealed class EffectMakerWindow : Window
         if (_program?.PreviewChick == id) return;
         if (ScriptDeclarationEdit.SetPreviewChick(_source, id) is not { } edited)
         {
-            Ui.Info(this, UiStrings.EffectMaker_FixSourceFirst, UiStrings.EffectMaker_Title);
+            Ui.Info(DialogOwner, UiStrings.EffectMaker_FixSourceFirst, UiStrings.EffectMaker_Title);
             _loading = true;
             _chick.SelectedIndex = ChickIndex(_program?.PreviewChick ?? PreviewChicks.Default);
             _loading = false;
@@ -1535,7 +1663,7 @@ public sealed class EffectMakerWindow : Window
         if (_program is not null && _program.PreviewEndChick == id) return;
         if (ScriptDeclarationEdit.SetPreviewEndChick(_source, id) is not { } edited)
         {
-            Ui.Info(this, UiStrings.EffectMaker_FixSourceFirst, UiStrings.EffectMaker_Title);
+            Ui.Info(DialogOwner, UiStrings.EffectMaker_FixSourceFirst, UiStrings.EffectMaker_Title);
             _loading = true;
             _endChick.SelectedIndex = EndChickIndex(_program?.PreviewEndChick);
             _loading = false;
@@ -1597,15 +1725,14 @@ public sealed class EffectMakerWindow : Window
     protected override void OnOpened(EventArgs e)
     {
         base.OnOpened(e);
+        _everShown = true;
         _timer.Start();
     }
 
     // ───────────── 미리보기 장면 ─────────────
 
-    /// <summary>메인 창: 효과 만들기를 연 주인(보통 메인 창), 아니면 앱의 메인 창.</summary>
-    private MainForm? MainEditor()
-        => Owner as MainForm
-           ?? (Application.Current?.ApplicationLifetime as Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime)?.MainWindow as MainForm;
+    /// <summary>메인 창: 효과 만들기를 넣어 둔 본 창이나 연 주인(보통 메인 창), 아니면 앱의 메인 창.</summary>
+    private MainForm? MainEditor() => _dock ?? Owner as MainForm ?? MainWindow();
 
     /// <summary>장면 줄을 맞춘다: 다른 레이어를 읽는 스크립트이거나 장면이 있을 때만 보이고, 장면 레이어 이름(아래에서 위로, 병아리 자리 포함)을 적는다.</summary>
     private void UpdateSceneRow()
@@ -1641,7 +1768,7 @@ public sealed class EffectMakerWindow : Window
         if (!_open || Foreign || MainEditor() is not { } main) return;
         if (_sceneDoc is { } open && main.ShowDetachedDocument(open.Project))
         {
-            Compact(main);
+            LeaveForScene(main);
             return;
         }
         var chick = PreviewChicks.Load(_program?.PreviewChick ?? PreviewChicks.Default);
@@ -1658,7 +1785,22 @@ public sealed class EffectMakerWindow : Window
             _debounce.Cancel();
             Rerender();
         }
-        Compact(main);
+        LeaveForScene(main);
+    }
+
+    /// <summary>
+    /// 장면을 고치러 메인 편집기로 간다: 따로 뜬 창이면 작게 보기(<see cref="Compact"/>), 본 창 탭 안이면 그리기 화면으로 바꾼다
+    /// (장면 탭을 닫거나 효과 만들기 탭을 누르면 돌아옴 — <see cref="Expand"/>).
+    /// </summary>
+    private void LeaveForScene(MainForm main)
+    {
+        if (_dock is null)
+        {
+            Compact(main);
+            return;
+        }
+        _awayForScene = true;
+        main.ShowWorkspace(MainForm.Workspace.Draw);
     }
 
     /// <summary>
@@ -1686,9 +1828,19 @@ public sealed class EffectMakerWindow : Window
         main.Activate();
     }
 
-    /// <summary>작게 보기에서 원래 창(크기·자리·최대화 상태)으로 돌아간다. 작게 보기가 아니면 아무것도 하지 않는다.</summary>
+    /// <summary>
+    /// 작게 보기에서 원래 창(크기·자리·최대화 상태)으로 돌아간다. 본 창 탭 안이면 장면을 고치러 그리기 화면으로 옮겨 갔을 때 효과 만들기 화면으로 돌아간다.
+    /// 둘 다 아니면 아무것도 하지 않는다.
+    /// </summary>
     private void Expand()
     {
+        if (_dock is { } host)
+        {
+            if (!_awayForScene) return;
+            _awayForScene = false;
+            host.ShowWorkspace(MainForm.Workspace.EffectMaker);
+            return;
+        }
         if (_fullBounds is not { } full) return;
         _fullBounds = null;
         Content = _fullContent;
@@ -1765,7 +1917,7 @@ public sealed class EffectMakerWindow : Window
     private void RemoveScene()
     {
         if (!_open || Foreign || _scene is null) return;
-        if (Ui.Ask(this, UiStrings.EffectMaker_SceneRemoveQuestion, UiStrings.EffectMaker_Title, MessageButtons.YesNo, MessageIcon.Question) != DialogResult.Yes) return;
+        if (Ui.Ask(DialogOwner, UiStrings.EffectMaker_SceneRemoveQuestion, UiStrings.EffectMaker_Title, MessageButtons.YesNo, MessageIcon.Question) != DialogResult.Yes) return;
         DetachScene(closeTab: true);
         _scene = null;
         UpdateSceneRow();
@@ -1952,14 +2104,14 @@ public sealed class EffectMakerWindow : Window
         if (!_open || Foreign) return false;
         if (!ScriptEffectProgram.Parse(_source).Success)
         {
-            Ui.Info(this, UiStrings.EffectMaker_FixSourceFirst, UiStrings.EffectMaker_Title);
+            Ui.Info(DialogOwner, UiStrings.EffectMaker_FixSourceFirst, UiStrings.EffectMaker_Title);
             return false;
         }
         if (_sceneStale && RebuildScene() is { } sceneError) AddNote(sceneError, warning: true);
         var scene = _scene;
         ScriptLibrary.Add(_source);
         AssetEntry? saved = null;
-        if (!AppAssets.Try(this, () => saved = AppAssets.Store.SaveScript(_source, _entryId, scene), UiStrings.EffectMaker_SaveError) || saved is null)
+        if (!AppAssets.Try(DialogOwner, () => saved = AppAssets.Store.SaveScript(_source, _entryId, scene), UiStrings.EffectMaker_SaveError) || saved is null)
             return false;
         _entryId = _shownId = saved.Id;
         _savedSource = _source;
@@ -1989,17 +2141,17 @@ public sealed class EffectMakerWindow : Window
         if (index < 0 || index >= project.Layers.Count) return;
         if (LayerEffectsDialog.OpenCount > 0)
         {
-            Ui.Info(this, UiStrings.EffectMaker_CloseEffectsFirst, UiStrings.EffectMaker_Title);
+            Ui.Info(DialogOwner, UiStrings.EffectMaker_CloseEffectsFirst, UiStrings.EffectMaker_Title);
             return;
         }
         if (project.IsLayerLocked(index))
         {
-            Ui.Info(this, UiStrings.EffectMaker_LayerLocked, UiStrings.EffectMaker_Title);
+            Ui.Info(DialogOwner, UiStrings.EffectMaker_LayerLocked, UiStrings.EffectMaker_Title);
             return;
         }
         if (_program is null)
         {
-            Ui.Info(this, UiStrings.EffectMaker_FixSourceFirst, UiStrings.EffectMaker_Title);
+            Ui.Info(DialogOwner, UiStrings.EffectMaker_FixSourceFirst, UiStrings.EffectMaker_Title);
             return;
         }
         var hash = project.AddScript(_source);
@@ -2016,10 +2168,10 @@ public sealed class EffectMakerWindow : Window
         if (!Save() || _entryId is not { } id) return;
         if (!await ValidateAsync())
         {
-            Ui.Info(this, UiStrings.EffectMaker_ValidateFirst, UiStrings.EffectMaker_Title);
+            Ui.Info(DialogOwner, UiStrings.EffectMaker_ValidateFirst, UiStrings.EffectMaker_Title);
             return;
         }
-        await AssetPublishDialog.RunAsync(this, id);
+        await AssetPublishDialog.RunAsync(DialogOwner, id);
     }
 
     /// <summary>
@@ -2030,7 +2182,7 @@ public sealed class EffectMakerWindow : Window
         _autosave.Cancel();
         if (Dirty && !Foreign && ScriptEffectProgram.Parse(_source).Success && Save()) return true;
         if (!Dirty) return true;
-        var answer = Ui.Ask(this, string.Format(CultureInfo.CurrentCulture, UiStrings.EffectMaker_UnsavedQuestion, CurrentName()), UiStrings.EffectMaker_Title,
+        var answer = Ui.Ask(DialogOwner, string.Format(CultureInfo.CurrentCulture, UiStrings.EffectMaker_UnsavedQuestion, CurrentName()), UiStrings.EffectMaker_Title,
             MessageButtons.YesNoCancel, MessageIcon.Question, okText: UiStrings.EffectMaker_Save, noText: UiStrings.EffectMaker_Discard);
         if (answer == DialogResult.Cancel || answer == DialogResult.None) return false;
         if (answer == DialogResult.Yes) return Save();
@@ -2057,29 +2209,31 @@ public sealed class EffectMakerWindow : Window
             if (ReferenceEquals(_rules, window)) _rules = null;
         };
         _rules = window;
-        window.Show(this);
+        window.Show(DialogOwner);
     }
 
     /// <summary>
     /// AI 칸을 열거나 닫는다. 보통 창이면 칸 너비만큼 창을 넓히고(화면 오른쪽을 넘으면 왼쪽으로 옮김) 닫으면 그만큼 줄인다.
-    /// 최대화·전체 화면이면 창 크기는 그대로 두고 가운데 원문 칸이 좁아진다. 칸은 처음 열 때 만든다(편집기 MCP 서버를 시작하지 못하면 단추를 끔).
+    /// 최대화·전체 화면이면 창 크기는 그대로 두고 가운데 원문 칸이 좁아진다. 칸은 처음 열 때 만든다 — 편집기 MCP 서버 시작(처음 한 번, 몇 초 걸릴 수 있음)은
+    /// 백그라운드에서 하고 그동안 칸에 준비 중 표시(<see cref="LoadAiPanelAsync"/>). 시작하지 못하면 칸을 닫는다.
     /// </summary>
     private void ShowAiPanel(bool open)
     {
         if (open == _aiHost.IsVisible) return;
-        if (open && _aiPanel is null)
+        if (open && _aiPanel is null && !_aiLoading)
         {
-            var main = MainEditor();
-            if (main is null || main.EnsureAiServer(this) is not { } mcp)
+            if (MainEditor() is not { } main)
             {
                 _aiToggle.IsChecked = false;
                 return;
             }
-            _aiPanel = new Ai.EffectMakerAiPanel(mcp, ((Ai.IAiHost)main).Settings, main.ShowAiChat, () => _aiToggle.IsChecked = false, CanvasImage, PreviewFrame);
-            _aiHost.Child = _aiPanel;
+            _aiHost.Child = new Border { Background = AppTheme.PanelBrush, BorderBrush = AppTheme.BorderBrush, BorderThickness = new Thickness(1), Child = BusySpinner.Busy(UiStrings.EffectMakerAi_Preparing) };
+            _ = LoadAiPanelAsync(main);
         }
         double step = AiPanelWidth + _aiHost.Margin.Left;
-        if (open)
+        // 본 창 탭 안에서는 창 크기를 건드리지 않는다(칸만 보이고 숨김 — 창으로 뗄 때 PopOut이 너비를 맞춤)
+        if (_dock is not null) _aiGrowth = 0;
+        else if (open)
         {
             _aiGrowth = WindowState == WindowState.Normal ? step : 0;
             MinWidth = BaseMinWidth + step;
@@ -2102,7 +2256,35 @@ public sealed class EffectMakerWindow : Window
             _aiGrowth = 0;
         }
         _aiHost.IsVisible = open;
-        if (open) _aiPanel!.Activate();
+        if (open) _aiPanel?.Activate();
+    }
+
+    /// <summary>AI 칸이 준비 중(편집기 MCP 서버를 시작하는 중).</summary>
+    private bool _aiLoading;
+
+    /// <summary>편집기 MCP 서버를 백그라운드에서 시작한 뒤 AI 칸을 만든다. 그 사이 창을 닫았으면 그만두고, 시작하지 못하면 칸을 닫는다.</summary>
+    private async Task LoadAiPanelAsync(MainForm main)
+    {
+        _aiLoading = true;
+        Ai.McpServer? mcp;
+        try
+        {
+            mcp = await main.EnsureAiServerAsync(DialogOwner);
+        }
+        finally
+        {
+            _aiLoading = false;
+        }
+        if (_shutDown || _aiPanel is not null) return;
+        if (mcp is null)
+        {
+            _aiHost.Child = null;
+            _aiToggle.IsChecked = false;
+            return;
+        }
+        _aiPanel = new Ai.EffectMakerAiPanel(mcp, ((Ai.IAiHost)main).Settings, main.ShowAiChat, () => _aiToggle.IsChecked = false, CanvasImage, PreviewFrame);
+        _aiHost.Child = _aiPanel;
+        if (_aiHost.IsVisible) _aiPanel.Activate();
     }
 
     // ───────────── AI 도구(PixelTools의 효과 만들기 도구가 부름) ─────────────

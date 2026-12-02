@@ -1,0 +1,161 @@
+using System.Numerics;
+using Chickxel.Core.IO;
+using Chickxel.Core.Model;
+using SpriteRef = Chickxel.Core.IO.SpriteLibraryAssetWriter.SpriteRef;
+
+namespace Chickxel.Core.Animation;
+
+// Unity: 아틀라스(Multiple 모드 스프라이트 칸 — 피벗이 칸에 들어감), 프리팹(맨 위 {name} 오브젝트에 Animator, 그 아래 장면 계층), 클립, Controller.
+public static partial class AnimEngineExport
+{
+    /// <summary>
+    /// 오일러 곡선의 회전 차례. 우리 회전은 X → Y → Z 차례로 돈다(<see cref="AnimObject.LocalMatrix"/>). Unity 내부 RotationOrder는
+    /// 도는 차례 이름(OrderXYZ 0, OrderXZY 1, OrderYZX 2, OrderYXZ 3, OrderZXY 4 = Quaternion.Euler 기본, OrderZYX 5)이라 0.
+    /// 축 바꾸기(y·z 뒤집기 = X축 180° 회전)는 차례를 바꾸지 않는다.
+    /// 한계: Unity 편집기에서 클립을 고치면 편집기 곡선(<c>localEulerAnglesRaw</c>)에서 런타임 곡선을 다시 만들며 Transform의 차례(기본 ZXY)를 쓸 수 있다 —
+    /// 한 축(보통 Z)만 돌면 차례와 관계없이 같다.
+    /// </summary>
+    private const int UnityRotationOrder = 0;
+
+    private static void ExportUnity(AnimScene scene, string folder, string name)
+    {
+        double fps = Fps(scene);
+        int length = Length(scene);
+        double end = length / fps;
+        double ppu = scene.PixelsPerUnit > 0 ? scene.PixelsPerUnit : SpriteSettings.DefaultPixelsPerUnit;
+        var items = BuildTree(scene, ProjectExport.CleanSpriteName);
+
+        // ── 아틀라스와 스프라이트 칸 ──
+        var atlas = AnimAtlas.Build(items.Select(i => i.Object), pivotInKey: true);
+        var png = Path.Combine(folder, name + PngExtension);
+        WritePngIfChanged(atlas.Image, png);
+        var doc = new Document(atlas.Image);
+        doc.Sprite.Mode = SpriteMode.Multiple;
+        doc.Sprite.PixelsPerUnit = (float)ppu;
+        doc.Sprite.FilterMode = TextureFilter.Point;
+        // 피벗: 잘라 낸 칸 기준 0~1, 아래 왼쪽 원점(칸 밖이어도 됨 — Unity Custom 피벗)
+        foreach (var s in atlas.Sprites)
+            doc.Slices.Add(new Slice(s.Name, s.Rect, new Pivot(s.PivotX / s.Rect.Width, 1 - s.PivotY / s.Rect.Height)));
+        var metaPath = UnityMeta.GetMetaPath(png);
+        UnityAssetWriter.WriteIfChanged(metaPath, UnityMeta.Generate(doc, UnityMeta.TryRead(metaPath)));
+        var refs = ProjectExport.SpriteRefs(png);
+        SpriteRef? SpriteAt(AnimObject o, int frame)
+            => atlas.At(o, FrameIndexAt(scene, o, frame)) is { } p && refs.TryGetValue(atlas.Sprites[p.Sprite].Name, out var r) ? r : null;
+
+        // ── 곡선 ──
+        var sprites = new List<UnityAssetWriter.SpriteCurve>();
+        var vectors = new List<UnityAssetWriter.VectorCurve>();
+        var floats = new List<UnityAssetWriter.FloatCurve>();
+        foreach (var item in items)
+        {
+            var o = item.Object;
+            // 축: Unity는 y 위, 카메라가 −z에서 봄 → y·z 뒤집기(위치는 유닛으로)
+            AddVector(vectors, o, item.Path, UnityAssetWriter.VectorKind.Position, fps, end, 4,
+                (AnimProperty.PositionX, 1 / ppu), (AnimProperty.PositionY, -1 / ppu), (AnimProperty.PositionZ, -1 / ppu));
+            AddVector(vectors, o, item.Path, UnityAssetWriter.VectorKind.Euler, fps, end, UnityRotationOrder,
+                (AnimProperty.RotationX, 1), (AnimProperty.RotationY, -1), (AnimProperty.RotationZ, -1));
+            AddVector(vectors, o, item.Path, UnityAssetWriter.VectorKind.Scale, fps, end, 4,
+                (AnimProperty.ScaleX, 1), (AnimProperty.ScaleY, 1), (null, 1));
+            if (o.Frames.Count == 0) continue;
+
+            if (UnityAlpha(item, fps, length, end) is { } alpha)
+                floats.Add(new UnityAssetWriter.FloatCurve(item.Path, "m_Color.a", 212, ToUnity(alpha)));
+
+            // 스프라이트 바꾸기: 장면 프레임마다 보이는 그림이 바뀔 때만 키, 끝 − 한 프레임에 마지막 키(PPtr 곡선 길이 = 마지막 키 + 한 샘플)
+            if (o.Frames.Count > 1)
+            {
+                var keys = new List<(float Time, SpriteRef? Sprite)>();
+                for (int f = 0; f < length; f++)
+                {
+                    var s = SpriteAt(o, f);
+                    if (f == 0 || !Equals(s, keys[^1].Sprite)) keys.Add(((float)(f / fps), s));
+                }
+                if (keys.Count > 1)
+                {
+                    float last = (float)((length - 1) / fps);
+                    if (keys[^1].Time < last - 1e-6f) keys.Add((last, keys[^1].Sprite));
+                    sprites.Add(new UnityAssetWriter.SpriteCurve(item.Path, keys));
+                }
+            }
+        }
+
+        // ── 프리팹 오브젝트 ──
+        UnityAssetWriter.Node NodeOf(Item item)
+        {
+            var o = item.Object;
+            float V(AnimProperty p) => o.Evaluate(p, 0);
+            float rx = V(AnimProperty.RotationX), ry = -V(AnimProperty.RotationY), rz = -V(AnimProperty.RotationZ);
+            const float Deg = MathF.PI / 180f;
+            var q = Quaternion.Normalize(Quaternion.CreateFromRotationMatrix(
+                Matrix4x4.CreateRotationX(rx * Deg) * Matrix4x4.CreateRotationY(ry * Deg) * Matrix4x4.CreateRotationZ(rz * Deg)));
+            if (q.W < 0) q = Quaternion.Negate(q);
+            float alpha = (float)item.SelfAndAncestors().Aggregate(1.0, (a, i) => a * Opacity(i.Object, 0));
+            return new UnityAssetWriter.Node(item.Name, o.Visible,
+                (float)(V(AnimProperty.PositionX) / ppu), (float)(-V(AnimProperty.PositionY) / ppu),
+                o.Frames.Count > 0, o.Frames.Count > 0 ? SpriteAt(o, 0) : null, item.Order,
+                item.Children.Select(NodeOf).ToList(),
+                Z: (float)(-V(AnimProperty.PositionZ) / ppu), Rotation: q, EulerHint: new Vector3(rx, ry, rz),
+                ScaleX: V(AnimProperty.ScaleX), ScaleY: V(AnimProperty.ScaleY), Alpha: alpha);
+        }
+        var root = new UnityAssetWriter.Node(ProjectExport.CleanSpriteName(name), true, 0, 0, false, null, 0,
+            items.Where(i => i.Parent is null).Select(NodeOf).ToList());
+
+        // ── 클립 → Controller → 프리팹(서로 가리킬 guid를 먼저 정함) ──
+        var clip = new UnityAssetWriter.Clip(name, true, (float)fps, sprites, [], (float)end, vectors, floats);
+        var clipPath = Path.Combine(folder, name + ProjectExport.ClipExtension);
+        var clipGuid = UnityAssetWriter.EnsureMeta(clipPath, g => UnityAssetWriter.NativeMeta(g, 7400000));
+        UnityAssetWriter.WriteIfChanged(clipPath, UnityAssetWriter.GenerateClip(clip));
+
+        var controllerPath = Path.Combine(folder, name + ProjectExport.ControllerExtension);
+        var controllerGuid = UnityAssetWriter.EnsureMeta(controllerPath, g => UnityAssetWriter.NativeMeta(g, 9100000));
+        UnityAssetWriter.WriteIfChanged(controllerPath, UnityAssetWriter.GenerateController(name, [new UnityAssetWriter.State(name, clipGuid)]));
+
+        var prefabPath = Path.Combine(folder, name + ProjectExport.PrefabExtension);
+        UnityAssetWriter.EnsureMeta(prefabPath, UnityAssetWriter.PrefabMeta);
+        UnityAssetWriter.WriteIfChanged(prefabPath, UnityAssetWriter.GeneratePrefab(root, ProjectExport.SpriteMaterial(prefabPath), controllerGuid));
+    }
+
+    /// <summary>
+    /// 성분 셋(속성과 곱할 수 — 속성이 null이면 그 값 고정)을 한 벡터 곡선으로. 바뀌는 성분이 없으면 넣지 않는다.
+    /// Unity 벡터 곡선은 성분이 키 시각을 함께 쓰므로 모든 성분의 키 시각을 합치고, 없던 시각에는 곡선을 나누는 키를 넣는다(모양은 그대로).
+    /// </summary>
+    private static void AddVector(List<UnityAssetWriter.VectorCurve> into, AnimObject o, string path, UnityAssetWriter.VectorKind kind,
+        double fps, double end, int rotationOrder, params (AnimProperty? Property, double Scale)[] parts)
+    {
+        var curves = parts.Select(c =>
+        {
+            if (c.Property is not { } p || Moving(o, p) is not { } track) return null;
+            var keys = AnimCurves.Map(AnimCurves.Clip(AnimCurves.FromTrack(track, fps), end), c.Scale);
+            return AnimCurves.IsFlat(keys) ? null : keys;
+        }).ToArray();
+        if (curves.All(c => c is null)) return;
+        var full = parts.Select((c, i) => curves[i] ?? AnimCurves.Constant(c.Property is { } p ? o.Evaluate(p, 0) * c.Scale : c.Scale)).ToArray();
+        var times = AnimCurves.UnionTimes(full);
+        var xyz = full.Select(c => ToUnity(AnimCurves.Resample(c, times))).ToArray();
+        into.Add(new UnityAssetWriter.VectorCurve(path, kind, xyz[0], xyz[1], xyz[2], rotationOrder));
+    }
+
+    /// <summary>
+    /// SpriteRenderer 알파 곡선(움직이지 않으면 null — 프리팹 색에 고정 값). Unity 알파는 부모를 따르지 않아 조상 불투명도를 곱한다:
+    /// 조상이 모두 고정이고 자기 키가 0~1 안이면 키 곡선 그대로 곱하고(정확), 아니면 프레임마다 값을 직선으로 이은 곡선(한 직선 위 키는 뺌).
+    /// </summary>
+    private static List<HermiteKey>? UnityAlpha(Item item, double fps, int length, double end)
+    {
+        var chain = item.SelfAndAncestors().ToList();
+        bool ancestorsMove = chain.Skip(1).Any(a => Moving(a.Object, AnimProperty.Opacity) is not null);
+        var own = Moving(item.Object, AnimProperty.Opacity);
+        if (!ancestorsMove && own is null) return null;
+        List<HermiteKey> keys;
+        if (!ancestorsMove && OpacityInRange(own!))
+        {
+            double k = chain.Skip(1).Aggregate(1.0, (a, i) => a * Opacity(i.Object, 0));
+            if (k == 0) return null;
+            keys = AnimCurves.Map(AnimCurves.Clip(AnimCurves.FromTrack(own!, fps), end), k);
+        }
+        else keys = AnimCurves.Sampled(f => chain.Aggregate(1.0, (a, i) => a * Opacity(i.Object, f)), length, fps);
+        return AnimCurves.IsFlat(keys) ? null : keys;
+    }
+
+    private static List<UnityAssetWriter.CurveKey> ToUnity(IReadOnlyList<HermiteKey> keys)
+        => keys.Select(k => new UnityAssetWriter.CurveKey((float)k.Time, (float)k.Value, (float)k.InSlope, (float)k.OutSlope)).ToList();
+}

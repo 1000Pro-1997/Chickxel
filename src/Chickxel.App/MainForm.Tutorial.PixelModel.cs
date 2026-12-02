@@ -9,7 +9,17 @@ public sealed partial class MainForm
     private const string TutorialPixelModelOpenStep = "pixelmodel.open";
     private const string PixelModelCommand = "3D/픽셀로 3D 만들기…";
 
-    private T? VisibleTutorialWindow<T>() where T : Window => OwnedWindows.OfType<T>().FirstOrDefault(w => w.IsVisible);
+    /// <summary>튜토리얼이 보는 도구: 떠 있는 창(모달·따로 뜬 창), 없으면 지금 보고 있는 작업 화면 탭의 도구.</summary>
+    private T? VisibleTutorialWindow<T>() where T : DialogBase
+        => OwnedWindows.OfType<T>().FirstOrDefault(w => w.IsVisible) ?? _slots.Values.Select(s => s.Tool).OfType<T>().FirstOrDefault(t => t.IsOnScreen);
+
+    /// <summary>튜토리얼 예제 도구를 닫는다(작업 화면 탭 안이면 탭도).</summary>
+    private static void CloseTutorialWindow(DialogBase? tool)
+    {
+        if (tool is null) return;
+        if (tool.IsHosted) tool.CloseHosted();
+        else tool.Close();
+    }
 
     private List<TutorialStep> PixelModelTutorial()
     {
@@ -125,7 +135,7 @@ public sealed partial class MainForm
                 Enter = () => editor = D(),
                 Text = () => UiStrings.FormatTutorial_Pm_Render(button: UiStrings.PixelModel_Render),
                 Target = () => Focus(d => d.TutorialRender),
-                Done = () => editor is { IsVisible: false, DialogResult: DialogResult.OK },
+                Done = () => editor is { DialogResult: DialogResult.OK },
                 Required = true,
                 AutoAdvance = true,
             },

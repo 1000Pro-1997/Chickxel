@@ -3009,6 +3009,8 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="Pixelate_GrowCanvasTip" xml:space="preserve"><value>When on, applying first grows the current canvas from the center to the result size if it is smaller (never shrinks; same undo step as the insert). When off, the canvas stays as is and pixels outside it are kept as off-canvas pixels that show when you enlarge the canvas. Add to new tab always makes a new document of the result size.</value></data>
   <data name="Pixelate_ResetCandidates" xml:space="preserve"><value>Reset presets</value></data>
   <data name="Pixelate_ResetCandidatesTip" xml:space="preserve"><value>Resets the candidate row to how it was when the window first opened: the source image stays, while the candidate tiles (including 'Name_1', 'Name_2'… tiles run with edited values), optimize history, removed colors and pinned colors are cleared and the checked preset tiles are made again (optimized again if 'Auto optimize on load' is on). The values on the left and saved presets do not change.</value></data>
+  <data name="Pixelate_Quit" xml:space="preserve"><value>Quit</value></data>
+  <data name="Pixelate_QuitTip" xml:space="preserve"><value>Closes Pixelate for good: drops the source, candidates and any running optimize (Cancel only hides it, so everything is still there next time). Same as 'Close this tool' when right-clicking its tab.</value></data>
   <data name="Ffmpeg_StartFailed" xml:space="preserve"><value>Can't start ffmpeg.</value></data>
   <data name="Ffmpeg_NoFrames" xml:space="preserve"><value>ffmpeg produced no frames (the range is outside the video, or the video can't be read).</value></data>
   <data name="Ffmpeg_MissingTitle" xml:space="preserve"><value>ffmpeg needed</value></data>
@@ -3778,6 +3780,21 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="EffectMaker_SceneEditTip" xml:space="preserve"><value>Opens the scene in a new main editor tab (creates one with an empty ground layer if there is none). While you edit, the Effect Maker shrinks to a small preview window in the corner so it doesn't cover the editor; the preview updates as you edit. Click it to make it large again. The tab itself isn't saved; the scene is saved when you save the effect.</value></data>
   <data name="EffectMaker_CompactTip" xml:space="preserve"><value>The Effect Maker is small while you edit the scene in the main editor. Click the preview to make it large again (closing the scene tab does too).</value></data>
   <data name="EffectMaker_ExpandTip" xml:space="preserve"><value>Make the Effect Maker large again</value></data>
+  <data name="Workspace_Draw" xml:space="preserve"><value>Draw</value></data>
+  <data name="Workspace_DrawTip" xml:space="preserve"><value>Back to the main drawing workspace</value></data>
+  <data name="Workspace_EffectMakerTip" xml:space="preserve"><value>Switch to the Effect Maker workspace (brings it in if it is open as a separate window)</value></data>
+  <data name="Workspace_PixelModel" xml:space="preserve"><value>Pixel to 3D</value></data>
+  <data name="Workspace_PixelModelTip" xml:space="preserve"><value>Switch to the Pixel to 3D workspace (opens it with the current document's picture if it is closed)</value></data>
+  <data name="Workspace_ModelImport" xml:space="preserve"><value>3D model</value></data>
+  <data name="Workspace_ModelImportTip" xml:space="preserve"><value>Switch to the 3D model import workspace (drop a model file or pick one with Open model…)</value></data>
+  <data name="Workspace_Pixelate" xml:space="preserve"><value>Pixelate</value></data>
+  <data name="Workspace_PixelateTip" xml:space="preserve"><value>Switch to the Pixelate AI image workspace (cleanup and optimizing keep running while you look at other workspaces)</value></data>
+  <data name="Workspace_CloseTool" xml:space="preserve"><value>Close this tool</value></data>
+  <data name="Workspace_PopOut" xml:space="preserve"><value>Pop out</value></data>
+  <data name="Workspace_PopOutTip" xml:space="preserve"><value>Move this tool to its own window (click its tab at the top to bring it back)</value></data>
+  <data name="Workspace_DockIn" xml:space="preserve"><value>Dock in main window</value></data>
+  <data name="Workspace_DockInTip" xml:space="preserve"><value>Move this tool into its tab in the main window</value></data>
+  <data name="PixelModel_NoDocuments" xml:space="preserve"><value>No documents are open.</value></data>
   <data name="EffectMaker_SceneRemove" xml:space="preserve"><value>Remove scene</value></data>
   <data name="EffectMaker_SceneRemoveTip" xml:space="preserve"><value>Removes the preview scene (saving removes it from the effect too).</value></data>
   <data name="EffectMaker_SceneRemoveQuestion" xml:space="preserve"><value>Remove the preview scene? Its editor tab closes too.</value></data>
@@ -3815,6 +3832,114 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="EffectMakerAi_Button" xml:space="preserve"><value>AI</value></data>
   <data name="EffectMakerAi_ButtonTip" xml:space="preserve"><value>Opens or closes the AI panel on the right. Describe the effect you want and the AI writes source that follows the rules into the editor (same Claude Code or Codex login as the AI chat).</value></data>
   <data name="EffectMakerAi_Title" xml:space="preserve"><value>Effect Maker AI</value></data>
+  <data name="EffectMakerAi_Preparing" xml:space="preserve"><value>Preparing the AI panel…</value></data>
+  <data name="Anim_Tab" xml:space="preserve"><value>Animation</value></data>
+  <data name="Anim_TabTip" xml:space="preserve"><value>Switch to the animation workspace: place image files and open documents as objects and move, rotate and scale them with keyframes (like Unity animation — smooth motion and rotation, not snapped to the pixel grid)</value></data>
+  <data name="Anim_Title" xml:space="preserve"><value>Animation</value></data>
+  <data name="Anim_Objects" xml:space="preserve"><value>Objects</value></data>
+  <data name="Anim_ObjectsInfo" xml:space="preserve"><value>The hierarchy of objects on the stage (like Unity's Hierarchy). Children are indented under their parent and move and turn with it. Rows higher up are drawn behind, lower rows in front (depth Z comes first when it differs). Drag a row onto another row to make it a child, between rows to move it there, or onto empty space to move it to the top level (it stays where it is on screen). Eye on the left = visibility, double-click = rename, right-click = create empty, duplicate, unparent, delete. Dropping image files adds them too.</value></data>
+  <data name="Anim_ObjectDefault" xml:space="preserve"><value>Object</value></data>
+  <data name="Anim_Add" xml:space="preserve"><value>Add image</value></data>
+  <data name="Anim_AddTip" xml:space="preserve"><value>Adds an image file (animated GIF, APNG, WebP and Chickxel documents included) or an open document as an object. Several frames loop at their own durations.</value></data>
+  <data name="Anim_AddFile" xml:space="preserve"><value>From file…</value></data>
+  <data name="Anim_AddDocument" xml:space="preserve"><value>From open document</value></data>
+  <data name="Anim_EmptyObject" xml:space="preserve"><value>Object without an image (a handle that moves and turns its children — only its pivot shows on the stage)</value></data>
+  <data name="Anim_ImportFiles" xml:space="preserve"><value>Files</value></data>
+  <data name="Anim_ImportDocuments" xml:space="preserve"><value>Open documents</value></data>
+  <data name="Anim_ImportInfo" xml:space="preserve"><value>Pick pictures here to add them as objects. Files: double-click, or drag onto the stage (placed where dropped). Open documents: double-click or 'Add' (all frames of that document).</value></data>
+  <data name="Anim_AddSelected" xml:space="preserve"><value>Add</value></data>
+  <data name="Anim_RefreshDocuments" xml:space="preserve"><value>Refresh the open documents</value></data>
+  <data name="Anim_ImageFilter" xml:space="preserve"><value>Images and Chickxel documents</value></data>
+  <data name="Anim_Duplicate" xml:space="preserve"><value>Duplicate (Ctrl+D)</value></data>
+  <data name="Anim_Remove" xml:space="preserve"><value>Delete (Delete — removes the selected key if there is one)</value></data>
+  <data name="Anim_MoveUp" xml:space="preserve"><value>Move up (drawn further back among siblings)</value></data>
+  <data name="Anim_MoveDown" xml:space="preserve"><value>Move down (drawn further forward among siblings)</value></data>
+  <data name="Anim_CreateEmpty" xml:space="preserve"><value>Create empty</value></data>
+  <data name="Anim_EmptyName" xml:space="preserve"><value>Empty</value></data>
+  <data name="Anim_Rename" xml:space="preserve"><value>Rename</value></data>
+  <data name="Anim_Unparent" xml:space="preserve"><value>Unparent</value></data>
+  <data name="Anim_Visible" xml:space="preserve"><value>Visible</value></data>
+  <data name="Anim_Play" xml:space="preserve"><value>Play / pause (Space)</value></data>
+  <data name="Anim_First" xml:space="preserve"><value>First frame</value></data>
+  <data name="Anim_Last" xml:space="preserve"><value>Last frame</value></data>
+  <data name="Anim_PrevKey" xml:space="preserve"><value>Previous key (,)</value></data>
+  <data name="Anim_NextKey" xml:space="preserve"><value>Next key (.)</value></data>
+  <data name="Anim_LoopTip" xml:space="preserve"><value>Loop playback (start over at the end)</value></data>
+  <data name="Anim_Frame" xml:space="preserve"><value>Frame</value></data>
+  <data name="Anim_Length" xml:space="preserve"><value>Length</value></data>
+  <data name="Anim_LengthValue" xml:space="preserve"><value>{0} frames · {1:0.##} s</value></data>
+  <data name="Anim_LengthInfo" xml:space="preserve"><value>Length isn't set by hand (like a Unity clip). The animation runs up to the frame after the last key, and playback, looping and export use that range. Move past the end and change a value to add a key and extend it; delete the last key or move it earlier to shorten it. Without keys it's one loop of the animated pictures.</value></data>
+  <data name="Anim_Fps" xml:space="preserve"><value>FPS</value></data>
+  <data name="Anim_FpsTip" xml:space="preserve"><value>Frames per second (playback and the frame duration of the rendered frames)</value></data>
+  <data name="Anim_ToolMove" xml:space="preserve"><value>Move (W) — drag to key the position at the current frame. Grab the red or green arrow for one axis</value></data>
+  <data name="Anim_ToolRotate" xml:space="preserve"><value>Rotate (E) — drag around the pivot to key the rotation at the current frame. Shift = 15° steps</value></data>
+  <data name="Anim_ToolScale" xml:space="preserve"><value>Scale (R) — drag right or up to grow and key the scale at the current frame. Red or green handle = one axis, Shift = both together</value></data>
+  <data name="Anim_ToolPivot" xml:space="preserve"><value>Pivot (P) — drag to move the pivot (the picture stays put, no key)</value></data>
+  <data name="Anim_GroupObject" xml:space="preserve"><value>Object</value></data>
+  <data name="Anim_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Anim_Parent" xml:space="preserve"><value>Parent</value></data>
+  <data name="Anim_ParentNone" xml:space="preserve"><value>None</value></data>
+  <data name="Anim_ParentInfo" xml:space="preserve"><value>With a parent, position, rotation and scale are relative to the parent (position 0,0 = the parent's pivot). Use it to move several pictures together, like an arm attached to a body.</value></data>
+  <data name="Anim_GroupPosition" xml:space="preserve"><value>Position</value></data>
+  <data name="Anim_GroupRotation" xml:space="preserve"><value>Rotation</value></data>
+  <data name="Anim_GroupScale" xml:space="preserve"><value>Scale and opacity</value></data>
+  <data name="Anim_ScaleX" xml:space="preserve"><value>Scale X</value></data>
+  <data name="Anim_ScaleY" xml:space="preserve"><value>Scale Y</value></data>
+  <data name="Anim_Opacity" xml:space="preserve"><value>Opacity</value></data>
+  <data name="Anim_KeyTip" xml:space="preserve"><value>Key: adds a key with the current value at this frame, or removes it if there is one (filled diamond = key at this frame, outline = keys at other frames)</value></data>
+  <data name="Anim_GroupPivot" xml:space="preserve"><value>Pivot and image</value></data>
+  <data name="Anim_PivotCenter" xml:space="preserve"><value>Center</value></data>
+  <data name="Anim_PivotFoot" xml:space="preserve"><value>Bottom center</value></data>
+  <data name="Anim_PivotInfo" xml:space="preserve"><value>The pivot is the center of rotation and scaling and the point the position refers to (image pixel coordinates, 0,0 is the top left).</value></data>
+  <data name="Anim_FrameInfo" xml:space="preserve"><value>Image {0}×{1}, {2} frames</value></data>
+  <data name="Anim_GroupScene" xml:space="preserve"><value>Scene</value></data>
+  <data name="Anim_Ppu" xml:space="preserve"><value>Pixels per unit</value></data>
+  <data name="Anim_PpuTip" xml:space="preserve"><value>How many image pixels make one unit when exporting to a game engine (Pixels Per Unit — set from the document you add)</value></data>
+  <data name="Anim_GroupEngine" xml:space="preserve"><value>Export to game engine</value></data>
+  <data name="Anim_ExportUnity" xml:space="preserve"><value>To Unity…</value></data>
+  <data name="Anim_ExportGodot" xml:space="preserve"><value>To Godot…</value></data>
+  <data name="Anim_EngineInfo" xml:space="preserve"><value>Exports the object tree as is into the folder you pick (such as an art folder inside the engine project). Every picture is trimmed of transparent margins, identical pictures are stored once, and all go into one sprite atlas PNG; keys keep their curve shapes (linear, ease in, ease out, step) instead of being baked per frame. Unity: atlas (.meta with sprites, pivots, pixels per unit), prefab (object tree, SpriteRenderer, Animator), animation clip (.anim), Animator Controller. Godot 4: atlas and scene (.tscn — Node2D/Sprite2D tree with an AnimationPlayer). Godot is 2D, so depth Z and X/Y rotation are dropped.</value></data>
+  <data name="Anim_EngineOverwrite" xml:space="preserve"><value>These files will be overwritten (Unity .meta guids are kept, so references in scenes stay intact):
+{0}</value></data>
+  <data name="Anim_EngineDone" xml:space="preserve"><value>Exported to {0}:
+{1}</value></data>
+  <data name="Anim_Background" xml:space="preserve"><value>Background</value></data>
+  <data name="Anim_BackgroundNone" xml:space="preserve"><value>None</value></data>
+  <data name="Anim_BackgroundTip" xml:space="preserve"><value>Pick the background color (set alpha to 0 in the color picker for transparent)</value></data>
+  <data name="Anim_Camera" xml:space="preserve"><value>Camera</value></data>
+  <data name="Anim_Perspective" xml:space="preserve"><value>Perspective</value></data>
+  <data name="Anim_PerspectiveTip" xml:space="preserve"><value>On: nearer objects (larger Z) look bigger and X/Y rotation gets perspective. Off: Z only decides the drawing order.</value></data>
+  <data name="Anim_CameraTip" xml:space="preserve"><value>Camera distance (image pixels): smaller means stronger perspective</value></data>
+  <data name="Anim_CameraInfo" xml:space="preserve"><value>The camera looks at the middle of the stage from the front. Objects with Z beyond the camera distance (behind the camera) are not drawn.</value></data>
+  <data name="Anim_GroupExport" xml:space="preserve"><value>Render to image</value></data>
+  <data name="Anim_ExportScale" xml:space="preserve"><value>Scale</value></data>
+  <data name="Anim_ExportScaleTip" xml:space="preserve"><value>How many pixels one image pixel becomes (bigger = smoother rotated pixels; at 1 rotated pixels snap back to the grid)</value></data>
+  <data name="Anim_ExportSmooth" xml:space="preserve"><value>Smooth edges</value></data>
+  <data name="Anim_ExportSmoothTip" xml:space="preserve"><value>Smooths the edges of rotated images by sampling each pixel several times (off = crisp, no semi-transparency)</value></data>
+  <data name="Anim_ExportInfo" xml:space="preserve"><value>{0} frames, {1} fps — size is the area the pictures reach while moving</value></data>
+  <data name="Anim_Export" xml:space="preserve"><value>Open as new tab</value></data>
+  <data name="Anim_ExportTip" xml:space="preserve"><value>Renders every frame and opens them as a new document tab. Export GIF, PNG or sprite sheets from that document.</value></data>
+  <data name="Anim_ExportProgress" xml:space="preserve"><value>Rendering frames…</value></data>
+  <data name="Anim_ExportEmpty" xml:space="preserve"><value>There are no objects to render. Add an image first.</value></data>
+  <data name="Anim_ExportTooLarge" xml:space="preserve"><value>The result is too large (up to {0} pixels wide and high). Reduce the stage size or scale.</value></data>
+  <data name="Anim_Exported" xml:space="preserve"><value>Opened the animation as a new tab: {0} frames, {1}×{2}</value></data>
+  <data name="Anim_New" xml:space="preserve"><value>New</value></data>
+  <data name="Anim_Open" xml:space="preserve"><value>Open…</value></data>
+  <data name="Anim_Save" xml:space="preserve"><value>Save…</value></data>
+  <data name="Anim_SaveAs" xml:space="preserve"><value>Save as…</value></data>
+  <data name="Anim_FileFilter" xml:space="preserve"><value>Chickxel animation</value></data>
+  <data name="Anim_OpenFailed" xml:space="preserve"><value>Couldn't open the animation: {0}</value></data>
+  <data name="Anim_SaveFailed" xml:space="preserve"><value>Couldn't save the animation: {0}</value></data>
+  <data name="Anim_UnsavedQuestion" xml:space="preserve"><value>The animation has unsaved changes. Save them?</value></data>
+  <data name="Anim_StageEmpty" xml:space="preserve"><value>Add objects with 'Add image' on the left or by dropping image files.</value></data>
+  <data name="Anim_StageHint" xml:space="preserve"><value>Select in the list on the left · Drag = current tool (W move · E rotate · R scale · P pivot) — keys the current frame · Wheel = zoom · Middle button or Space+drag = pan</value></data>
+  <data name="Anim_TimelineEmpty" xml:space="preserve"><value>Add objects and change values to see keys here.</value></data>
+  <data name="Anim_EaseLinear" xml:space="preserve"><value>Linear</value></data>
+  <data name="Anim_EaseIn" xml:space="preserve"><value>Ease in</value></data>
+  <data name="Anim_EaseOut" xml:space="preserve"><value>Ease out</value></data>
+  <data name="Anim_EaseInOut" xml:space="preserve"><value>Ease in and out</value></data>
+  <data name="Anim_EaseStep" xml:space="preserve"><value>Step (jump at the next key)</value></data>
+  <data name="Anim_DeleteKey" xml:space="preserve"><value>Delete key</value></data>
   <data name="EffectMakerAi_CloseTip" xml:space="preserve"><value>Close the AI panel (the conversation is saved and continues next time)</value></data>
   <data name="EffectMakerAi_NewChatTip" xml:space="preserve"><value>Start a new conversation. The current one is saved and can be reopened from the list of past conversations (the editor source stays).</value></data>
   <data name="EffectMakerAi_HistoryOpened" xml:space="preserve"><value>Opened a past conversation. Sending continues the same conversation.</value></data>
@@ -5354,7 +5479,7 @@ A canvas you leave empty (auto), or an empty row, follows another side face draw
   <data name="PixelModel_ResetQuestion" xml:space="preserve"><value>Clear the front and all side and top drawings? Undo (Ctrl+Z) brings them back.</value></data>
   <data name="PixelModel_FileFilter" xml:space="preserve"><value>Pixel to 3D</value></data>
   <data name="PixelModel_FromDocument" xml:space="preserve"><value>Use document as front</value></data>
-  <data name="PixelModel_FromDocumentTip" xml:space="preserve"><value>Replaces the front with the visible picture of the document's current frame, trimmed to its content. Side and top drawings move to the faces they overlap most.</value></data>
+  <data name="PixelModel_FromDocumentTip" xml:space="preserve"><value>Pick an open document tab to replace the front with its visible picture (the frame you were viewing, trimmed to its content). Side and top drawings move to the faces they overlap most.</value></data>
   <data name="PixelModel_Empty" xml:space="preserve"><value>There are no cells yet. Draw the front first.</value></data>
   <data name="PixelModel_DocumentEmpty" xml:space="preserve"><value>The current frame has no visible picture.</value></data>
   <data name="PixelModel_DocumentTooLarge" xml:space="preserve"><value>The picture is larger than {max}×{max} ({width}×{height}). Crop or shrink it and try again.</value></data>

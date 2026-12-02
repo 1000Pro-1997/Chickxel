@@ -51,7 +51,7 @@ public static partial class ProjectExport
     }
 
     /// <summary>스프라이트 <c>.meta</c>의 칸 이름 → 참조.</summary>
-    private static Dictionary<string, SpriteLibraryAssetWriter.SpriteRef> SpriteRefs(string imagePath)
+    internal static Dictionary<string, SpriteLibraryAssetWriter.SpriteRef> SpriteRefs(string imagePath)
     {
         if (UnityMeta.TryRead(UnityMeta.GetMetaPath(imagePath)) is not { Guid: { } guid } meta) return [];
         var refs = new Dictionary<string, SpriteLibraryAssetWriter.SpriteRef>(StringComparer.Ordinal);
@@ -80,7 +80,7 @@ public static partial class ProjectExport
     }
 
     /// <summary>Unity 프로젝트가 URP를 쓰면 Sprite-Lit-Default, 아니면(찾지 못해도) 내장 Sprites-Default 머티리얼.</summary>
-    private static string SpriteMaterial(string path)
+    internal static string SpriteMaterial(string path)
     {
         if (UnityProjectLocator.FindProjectRoot(path) is not { } root) return UnityAssetWriter.BuiltInSpriteMaterial;
         var manifest = Path.Combine(root, "Packages", "manifest.json");

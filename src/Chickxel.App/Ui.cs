@@ -461,6 +461,8 @@ public static class Ui
     /// <summary>컨트롤이 들어 있는 창(없으면 활성 창, 그다음 메인 창).</summary>
     public static Window? Owner(Visual? visual)
     {
+        // 본 창 작업 화면 탭 안에 넣은 대화상자(창은 숨어 있음)면 본 창
+        if (visual is DialogBase { DockHost: { } host }) return host;
         if (visual is Window w) return w;
         if (visual is not null && TopLevel.GetTopLevel(visual) is Window top) return top;
         var lifetime = Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime;
@@ -683,8 +685,8 @@ public class DialogBase : Window
         root.Children.Add(_footer);
         root.Children.Add(_bodyScroll);
         Content = root;
-        // 단추 자신의 Click 처리기가 모두 끝난 뒤(창까지 올라온 뒤) 결과를 정한다.
-        AddHandler(Button.ClickEvent, OnAnyButtonClick, RoutingStrategies.Bubble);
+        // 단추 자신의 Click 처리기가 모두 끝난 뒤(창까지 올라온 뒤) 결과를 정한다(탭 안에 넣으면 그 탭 틀에서 — AddRootHandler).
+        AddRootHandler(Button.ClickEvent, OnAnyButtonClick);
     }
 
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
@@ -711,8 +713,9 @@ public class DialogBase : Window
 
     protected override void OnOpened(EventArgs e)
     {
+        _everOpened = true;
         base.OnOpened(e);
-        KeepOnScreen();
+        if (!_docked) KeepOnScreen();
     }
 
     /// <summary>띄운 뒤: 실제 제목 줄·테두리 크기로 최대 크기를 다시 맞추고, 창이 작업 영역 밖으로 나가 있으면 안으로 옮긴다.</summary>
@@ -756,7 +759,7 @@ public class DialogBase : Window
                 return;
             }
             _result = value;
-            Close(value);
+            Finish(value);
         }
     }
 
@@ -767,7 +770,7 @@ public class DialogBase : Window
         _vetoed = false;
         if (vetoed) return;
         _result = r;
-        Close(r);
+        Finish(r);
     }
 
     /// <summary>모달로 떠 있는지(<see cref="ShowDialog"/> 중) — 튜토리얼은 말풍선이 없는 모달 창을 어둡게 막지 않는다(막으면 앱 전체가 멈춤).</summary>
@@ -815,6 +818,13 @@ public class DialogBase : Window
     /// <summary>단추 줄에 단추 아닌 것(체크 상자 등)을 <paramref name="before"/> 앞에 둔다(누르면 닫히지 않음).</summary>
     protected void AddFooter(Control control, Control before) => _buttons.Children.Insert(_buttons.Children.IndexOf(before), control);
 
+    /// <summary>둘레 여백 없이 내용을 창 끝까지 채운다(메인 창처럼 칸을 나눈 화면 — 단추 줄만 안쪽 여백). 생성자에서 <see cref="Window.Content"/>를 바꾸기 전에 부른다.</summary>
+    protected void UseEdgeToEdgeLayout()
+    {
+        if (Content is DockPanel root) root.Margin = new Thickness(0);
+        _footer.Margin = new Thickness(8, 6, 8, 8);
+    }
+
     /// <summary>단추 줄 왼쪽 끝에 둔다(누르면 닫히지 않음 — 웹 쪽 열기 같은 곁 동작).</summary>
     protected void AddFooterLeft(Control control)
     {
@@ -827,10 +837,186 @@ public class DialogBase : Window
     /// <summary>창이 닫히면 끝나는 작업 — Closed 처리기보다 먼저 끝나므로 처리기가 예외를 내도 끝난다(<see cref="Ui.ShowModal{T}"/>).</summary>
     internal Task ClosedTask => _closed.Task;
 
+    protected override void OnClosing(WindowClosingEventArgs e)
+    {
+        // 하위 클래스가 base 다음에 Cancel을 정해도 끝 값을 볼 수 있게 인자를 남긴다(CloseHosted)
+        _lastClosing = e;
+        base.OnClosing(e);
+    }
+
     protected override void OnClosed(EventArgs e)
     {
+        if (_closedRaised) return;
+        _closedRaised = true;
         _closed.TrySetResult();
         base.OnClosed(e);
+    }
+
+    // ───────────── 본 창 작업 화면 탭(MainForm.Workspaces) ─────────────
+    // 큰 도구 창은 모달 대신 '맡겨 열기'(Host)로 연다: 결과 단추는 창을 닫지 않고 onResult를 부르고(참이면 닫음), 내용은 본 창의 작업 화면 탭 안(DockIn)
+    // 이나 따로 뜨는 창(PopOut)에 둔다. 탭 안이면 창은 숨긴 채 내용만 본 창으로 옮기고, 창에 단 처리기(AddRootHandler)는 탭 틀로 옮겨 단다.
+
+    private MainForm? _hostMain;
+    private MainForm.Workspace _workspace;
+    private Func<DialogResult, bool>? _onHostedResult;
+    /// <summary>탭 안에 넣을 때 내용을 감싸는 틀(포커스를 받아 키가 내용으로 가게 — 창에 단 처리기를 여기에 단다).</summary>
+    private Border? _dockFrame;
+    private bool _docked, _everOpened, _closedRaised, _cancelIsEsc;
+    private WindowClosingEventArgs? _lastClosing;
+    private Button? _popOut, _dockIn;
+    private readonly List<(RoutedEvent Event, Delegate Handler, RoutingStrategies Routes, bool HandledToo)> _rootHandlers = new();
+
+    /// <summary>본 창 작업 화면 탭 안에 넣었으면 그 본 창(창은 숨어 있음).</summary>
+    internal MainForm? DockHost => _docked ? _hostMain : null;
+
+    /// <summary>맡겨 열었는지(<see cref="Host"/> — 탭 안이든 따로 뜬 창이든).</summary>
+    internal bool IsHosted => _onHostedResult is not null;
+
+    /// <summary>묻는 상자·하위 창의 주인: 탭 안이면 본 창, 아니면 이 창.</summary>
+    protected Window HostWindow => DockHost ?? (Window)this;
+
+    /// <summary>화면에 보이는지: 창이면 떠 있는지, 탭 안이면 그 탭을 보고 있는지.</summary>
+    internal bool IsOnScreen => _docked ? _dockFrame!.IsEffectivelyVisible : IsVisible;
+
+    /// <summary>창 전체에 다는 처리기: 탭 안에 넣으면 내용 틀에도 단다(창은 숨어 있어 이벤트가 오지 않음).</summary>
+    protected void AddRootHandler<TArgs>(RoutedEvent<TArgs> routedEvent, EventHandler<TArgs> handler,
+        RoutingStrategies routes = RoutingStrategies.Direct | RoutingStrategies.Bubble, bool handledEventsToo = false) where TArgs : RoutedEventArgs
+    {
+        AddHandler(routedEvent, handler, routes, handledEventsToo);
+        _rootHandlers.Add((routedEvent, handler, routes, handledEventsToo));
+        if (_docked) _dockFrame!.AddHandler(routedEvent, handler, routes, handledEventsToo);
+    }
+
+    /// <summary>
+    /// 모달 대신 맡겨 연다: 결과 단추(확인·취소 등)를 누르면 <paramref name="onResult"/>가 받고, 참을 돌려주면 닫는다(거짓이면 그대로 열려 있음).
+    /// <paramref name="docked"/>: 본 창 탭 안(true)·따로 뜨는 창(false)·지난번 방식(null). 창 닫기 단추로 닫으면 onResult 없이 닫힌다(정리는 Closed에서).
+    /// <paramref name="close"/>: 탭의 닫기 단추가 할 일(기본 <see cref="CloseHosted"/>).
+    /// </summary>
+    internal void Host(MainForm main, MainForm.Workspace workspace, Func<DialogResult, bool> onResult, bool? docked = null, Action? close = null)
+    {
+        _hostMain = main;
+        _workspace = workspace;
+        _onHostedResult = onResult;
+        _cancelIsEsc = CancelButtonControl.IsCancel;
+        _popOut = Ui.Button(VectorIcon.ExternalLink, UiStrings.Workspace_PopOut, (_, _) => PopOut()).Tip(UiStrings.Workspace_PopOutTip);
+        _dockIn = Ui.Button(VectorIcon.AppWindow, UiStrings.Workspace_DockIn, (_, _) => DockIn()).Tip(UiStrings.Workspace_DockInTip);
+        _buttons.Children.Insert(0, _dockIn);
+        _buttons.Children.Insert(0, _popOut);
+        main.RegisterTool(workspace, this, close ?? CloseHosted);
+        Closed += (_, _) =>
+        {
+            if (_docked) Undock();
+            main.ToolClosed(workspace, this);
+        };
+        if (docked ?? !main.InWindow(workspace)) DockIn();
+        else PopOut();
+    }
+
+    /// <summary>내용을 본 창의 작업 화면 탭 안으로 옮기고 그 탭을 보인다(창은 숨김). 다음에도 탭 안으로 연다.</summary>
+    internal void DockIn()
+    {
+        if (_hostMain is not { } main) return;
+        if (_docked)
+        {
+            main.ShowWorkspace(_workspace);
+            return;
+        }
+        var content = (Control?)Content;
+        Content = null;
+        // 떼어 낸 내용의 배치 대기를 이 창에서 먼저 비운다(본 창에 붙인 뒤 이 창의 배치가 돌면 "wrong LayoutManager"로 멈춤)
+        if (IsVisible)
+        {
+            UpdateLayout();
+            Hide();
+        }
+        _dockFrame ??= new Border { Focusable = true, Background = AppTheme.BackBrush };
+        _dockFrame.Child = content;
+        DragDrop.SetAllowDrop(_dockFrame, DragDrop.GetAllowDrop(this));
+        foreach (var h in _rootHandlers) _dockFrame.AddHandler(h.Event, h.Handler, h.Routes, h.HandledToo);
+        // 탭 안에서 Esc는 도구를 닫지 않는다(본 창의 Esc — 선택 풀기 등 — 와 겹침)
+        CancelButtonControl.IsCancel = false;
+        _docked = true;
+        main.SetWorkspaceInWindow(_workspace, false);
+        main.DockWorkspace(_workspace, _dockFrame);
+        UpdateHostButtons();
+        // 창을 띄운 적이 없으면 열림 처리(Opened 처리기 — 처음 계산 등)를 지금 한다
+        if (!_everOpened) OnOpened(EventArgs.Empty);
+    }
+
+    /// <summary>탭 안의 내용을 이 창으로 되돌린다(창은 아직 숨김).</summary>
+    private void Undock()
+    {
+        if (!_docked || _hostMain is not { } main) return;
+        foreach (var h in _rootHandlers) _dockFrame!.RemoveHandler(h.Event, h.Handler);
+        var content = _dockFrame!.Child;
+        _dockFrame.Child = null;
+        main.UndockWorkspace(_workspace);
+        main.UpdateLayout();
+        CancelButtonControl.IsCancel = _cancelIsEsc;
+        _docked = false;
+        Content = content;
+        UpdateHostButtons();
+    }
+
+    /// <summary>따로 뜨는 창으로 옮겨 띄운다(모달 아님). 다음에도 창으로 연다.</summary>
+    internal void PopOut()
+    {
+        if (_hostMain is not { } main) return;
+        Undock();
+        main.SetWorkspaceInWindow(_workspace, true);
+        if (!IsVisible)
+        {
+            LimitToScreen(main.Screens.ScreenFromWindow(main));
+            Show(main);
+        }
+        Activate();
+        UpdateHostButtons();
+    }
+
+    /// <summary>열려 있는 도구를 앞으로: 탭 안이면 그 탭으로 바꾸고, 창이면 띄워 앞으로.</summary>
+    internal void BringToFront()
+    {
+        if (_docked) _hostMain?.ShowWorkspace(_workspace);
+        else if (_hostMain is { } main)
+        {
+            if (!IsVisible) Show(main);
+            Activate();
+        }
+    }
+
+    private void UpdateHostButtons()
+    {
+        if (_popOut is null || _dockIn is null) return;
+        _popOut.IsVisible = _docked;
+        _dockIn.IsVisible = !_docked;
+    }
+
+    /// <summary>결과 단추·DialogResult: 맡겨 연 것이면 onResult가 닫을지 정하고, 아니면 그 결과로 창을 닫는다.</summary>
+    private void Finish(DialogResult r)
+    {
+        if (_onHostedResult is not { } onResult)
+        {
+            Close(r);
+            return;
+        }
+        _result = r;
+        if (onResult(r)) CloseHosted();
+    }
+
+    /// <summary>
+    /// 맡겨 연 도구를 닫는다(탭 안이든 창이든 — 닫기 처리기가 물릴 수 있음). 띄운 적 없는 창은 플랫폼에 따라 닫힘 알림이 오지 않을 수 있어,
+    /// 닫기가 물려지지 않았는데 닫힘이 오지 않으면 직접 닫힘 처리를 한다.
+    /// </summary>
+    internal void CloseHosted()
+    {
+        if (_closedRaised) return;
+        _lastClosing = null;
+        Close();
+        if (_closedRaised || _lastClosing is { Cancel: true }) return;
+        Dispatcher.UIThread.Post(() =>
+        {
+            if (!_closedRaised) OnClosed(EventArgs.Empty);
+        }, DispatcherPriority.Background);
     }
 }
 

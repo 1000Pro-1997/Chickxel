@@ -1,4 +1,5 @@
 using Chickxel.App.Localization;
+using static Chickxel.App.EditorLayout;
 
 namespace Chickxel.App;
 

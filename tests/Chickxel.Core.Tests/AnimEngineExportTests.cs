@@ -1,0 +1,198 @@
+using Chickxel.Core.Animation;
+using Chickxel.Core.IO;
+using Chickxel.Core.Model;
+
+namespace Chickxel.Core.Tests;
+
+/// <summary>
+/// 애니메이션 장면 → 게임 엔진(<see cref="AnimEngineExport"/>): 키 모양을 Hermite 곡선으로 정확히 옮김(키 사이에 키를 넣어도), 아틀라스 잘라 내기·묶기,
+/// Unity(프리팹·클립·Controller·메타)와 Godot(씬) 파일 구조.
+/// </summary>
+public class AnimEngineExportTests
+{
+    private static readonly Color32 Red = new(255, 0, 0), Blue = new(0, 0, 255);
+
+    private static AnimTrack Track(params AnimKey[] keys)
+    {
+        var t = new AnimTrack();
+        foreach (var k in keys) t.Set(k);
+        return t;
+    }
+
+    private static void AssertSame(AnimTrack track, IReadOnlyList<HermiteKey> keys, double fps, double lastFrame)
+    {
+        for (double f = 0; f <= lastFrame; f += 0.25)
+            Assert.Equal(track.Evaluate(f)!.Value, AnimCurves.Evaluate(keys, f / fps), 1e-4);
+    }
+
+    [Theory]
+    [InlineData(AnimEase.Linear)]
+    [InlineData(AnimEase.EaseIn)]
+    [InlineData(AnimEase.EaseOut)]
+    [InlineData(AnimEase.EaseInOut)]
+    [InlineData(AnimEase.Step)]
+    public void Hermite_ReproducesEveryEaseExactly_EvenWithSplitKeys(AnimEase ease)
+    {
+        const double fps = 24;
+        var track = Track(new AnimKey(2, 1, ease), new AnimKey(14, 9, ease), new AnimKey(26, -3, AnimEase.Linear), new AnimKey(30, 5, ease));
+        var keys = AnimCurves.FromTrack(track, fps);
+        Assert.Equal(4, keys.Count);
+        AssertSame(track, keys, fps, 40);
+
+        // 다른 곡선의 키 시각에 키를 넣어도(벡터 곡선 합치기) 모양 그대로
+        var other = AnimCurves.FromTrack(Track(new AnimKey(0, 0), new AnimKey(5, 1), new AnimKey(19, 2), new AnimKey(33, 0)), fps);
+        var merged = AnimCurves.Resample(keys, AnimCurves.UnionTimes(keys, other));
+        Assert.Equal(8, merged.Count);
+        AssertSame(track, merged, fps, 40);
+
+        // 끝 자르기(키가 끝 너머에 있어도 끝까지 같고, 끝에 키가 있음)
+        var clipped = AnimCurves.Clip(keys, 20 / fps);
+        Assert.Equal(20 / fps, clipped[^1].Time, 1e-12);
+        Assert.All(clipped, k => Assert.True(k.Time <= 20 / fps + 1e-12));
+        AssertSame(track, clipped, fps, 20);
+    }
+
+    [Fact]
+    public void Hermite_SlopesFollowEaseRules()
+    {
+        const double fps = 10;
+        // 1초에 10 → 기울기 단위 = dv/dt = 10
+        var keys = AnimCurves.FromTrack(Track(new AnimKey(0, 0, AnimEase.EaseIn), new AnimKey(10, 10, AnimEase.EaseOut), new AnimKey(20, 20, AnimEase.Step), new AnimKey(30, 0)), fps);
+        Assert.Equal(0, keys[0].InSlope);
+        Assert.Equal(0, keys[0].OutSlope);
+        Assert.Equal(20, keys[1].InSlope, 9);
+        Assert.Equal(20, keys[1].OutSlope, 9);
+        Assert.Equal(0, keys[2].InSlope);
+        Assert.True(double.IsPositiveInfinity(keys[2].OutSlope));
+        Assert.True(double.IsPositiveInfinity(keys[3].InSlope));
+        Assert.Equal(0, keys[3].OutSlope);
+    }
+
+    [Fact]
+    public void Atlas_TrimsMargins_DedupesByContent_UnityAlsoByPivot()
+    {
+        // A: 4×4 가운데 2×2 빨강(피벗 (1,1) → 잘라 낸 칸 (0,0)), B: 2×2 빨강 피벗 (0,0), C: 2×2 빨강 피벗 (1,1), 빈 프레임 하나
+        var padded = new PixelImage(4, 4);
+        padded.FillRect(new System.Drawing.Rectangle(1, 1, 2, 2), Red);
+        var tight = new PixelImage(2, 2);
+        tight.Clear(Red);
+        var a = new AnimObject { Name = "A", Frames = [padded, new PixelImage(3, 3)], FrameDurations = [100, 100], PivotX = 1, PivotY = 1 };
+        var b = new AnimObject { Name = "B", Frames = [tight], FrameDurations = [100] };
+        var c = new AnimObject { Name = "C", Frames = [tight], FrameDurations = [100], PivotX = 1, PivotY = 1 };
+
+        var godot = AnimAtlas.Build([a, b, c], pivotInKey: false);
+        Assert.Single(godot.Sprites);
+        Assert.Equal(new System.Drawing.Size(2, 2), godot.Sprites[0].Rect.Size);
+        Assert.Equal((1, 1), (godot.At(a, 0)!.Value.OffsetX, godot.At(a, 0)!.Value.OffsetY));
+        Assert.Equal((0, 0), (godot.At(b, 0)!.Value.OffsetX, godot.At(b, 0)!.Value.OffsetY));
+        Assert.Null(godot.At(a, 1));
+        Assert.Equal(Red, godot.Image[godot.Sprites[0].Rect.X, godot.Sprites[0].Rect.Y]);
+
+        var unity = AnimAtlas.Build([a, b, c], pivotInKey: true);
+        Assert.Equal(2, unity.Sprites.Count);
+        Assert.Equal(unity.At(a, 0)!.Value.Sprite, unity.At(b, 0)!.Value.Sprite);
+        Assert.NotEqual(unity.At(a, 0)!.Value.Sprite, unity.At(c, 0)!.Value.Sprite);
+        Assert.Equal((1f, 1f), (unity.Sprites[unity.At(c, 0)!.Value.Sprite].PivotX, unity.Sprites[unity.At(c, 0)!.Value.Sprite].PivotY));
+    }
+
+    /// <summary>
+    /// 24fps 48프레임(마지막 키 47): Body(그림 2프레임 100ms씩, 불투명도 키) 아래 Arm(위치·회전 키 — 회전은 EaseOut), 그림 없는 Handle, 이름이 겹치는 두 번째 Body.
+    /// </summary>
+    private static AnimScene Scene()
+    {
+        var red = new PixelImage(3, 2);
+        red.Clear(Red);
+        var blue = new PixelImage(3, 2);
+        blue.Clear(Blue);
+        var body = new AnimObject { Name = "Body", Frames = [red, blue], FrameDurations = [100, 100], PivotX = 1, PivotY = 1 };
+        body.Set(AnimProperty.Opacity, 1, 0);
+        body.Set(AnimProperty.Opacity, 0.5f, 24);
+        var arm = new AnimObject { Name = "Arm", ParentId = body.Id, Frames = [red], FrameDurations = [100] };
+        arm.Values[AnimProperty.PositionX] = 4;
+        arm.Set(AnimProperty.PositionY, 8, 12);
+        arm.Set(AnimProperty.RotationZ, 0, 0);
+        arm.Tracks[AnimProperty.RotationZ].Set(new AnimKey(0, 0, AnimEase.EaseOut));
+        arm.Set(AnimProperty.RotationZ, 90, 36);
+        var handle = new AnimObject { Name = "Handle", Visible = false };
+        handle.Set(AnimProperty.ScaleX, 2, 10);
+        // 길이는 마지막 키 다음 칸까지라 47에 키를 두어 48프레임(2초)
+        handle.Set(AnimProperty.ScaleX, 2, 47);
+        var twin = new AnimObject { Name = "Body", Frames = [red], FrameDurations = [100] };
+        return new AnimScene { Fps = 24, PixelsPerUnit = 16, Objects = [body, arm, handle, twin] };
+    }
+
+    [Fact]
+    public void Unity_WritesAtlasPrefabClipController()
+    {
+        using var dir = new TempDir();
+        var scene = Scene();
+        var written = AnimEngineExport.Export(scene, dir.Path, "hero", AnimEngine.Unity);
+        Assert.Equal(AnimEngineExport.OutputPaths(dir.Path, "hero", AnimEngine.Unity), written);
+        Assert.All(written, p => Assert.True(File.Exists(p), p));
+        Assert.Equal(
+            ["hero.png", "hero.png.meta", "hero.prefab", "hero.prefab.meta", "hero.anim", "hero.anim.meta", "hero.controller", "hero.controller.meta"],
+            written.Select(Path.GetFileName));
+
+        // 아틀라스: 빨강·파랑(Body, 피벗 (1,1)), 빨강 피벗 (0,0)(Arm) — 두 번째 Body(빨강, 피벗 (0,0))는 Arm과 같은 칸
+        var meta = UnityMeta.Read(UnityMeta.GetMetaPath(dir.File("hero.png")));
+        Assert.Equal(SpriteMode.Multiple, meta.SpriteMode);
+        Assert.Equal(3, meta.Sprites.Count);
+        var bodySprite = meta.Sprites.Single(s => s.Name == "Body_0");
+        Assert.Equal(new Pivot(1 / 3f, 0.5f), bodySprite.Pivot);
+
+        var prefab = File.ReadAllText(dir.File("hero.prefab"));
+        foreach (var n in new[] { "hero", "Body", "Arm", "Handle", "Body_1" }) Assert.Contains($"m_Name: {n}\n", prefab);
+        Assert.Contains("m_IsActive: 0", prefab);
+        Assert.Contains($"guid: {UnityMeta.Read(UnityMeta.GetMetaPath(dir.File("hero.controller"))).Guid}", prefab);
+
+        var clip = File.ReadAllText(dir.File("hero.anim"));
+        Assert.Contains("attribute: m_LocalPosition.x", clip);
+        Assert.Contains("attribute: localEulerAnglesRaw.z", clip);
+        Assert.Contains("attribute: m_LocalScale.x", clip);
+        Assert.Contains("attribute: m_Color.a", clip);
+        Assert.Contains("attribute: m_Sprite", clip);
+        Assert.Contains("path: Body/Arm", clip);
+        Assert.Contains("path: Handle", clip);
+        Assert.Contains("m_StopTime: 2\n", clip);
+        Assert.Contains("m_LoopTime: 1", clip);
+        Assert.Contains($"guid: {meta.Guid}", clip);
+
+        var controller = File.ReadAllText(dir.File("hero.controller"));
+        Assert.Contains($"guid: {UnityMeta.Read(UnityMeta.GetMetaPath(dir.File("hero.anim"))).Guid}", controller);
+
+        // 다시 내보내도 guid·내용 그대로
+        var before = written.ToDictionary(p => p, File.ReadAllText);
+        AnimEngineExport.Export(scene, dir.Path, "hero", AnimEngine.Unity);
+        Assert.All(written, p => Assert.Equal(before[p], File.ReadAllText(p)));
+    }
+
+    [Fact]
+    public void Godot_WritesSceneWithNodesAndAnimationPlayer()
+    {
+        using var dir = new TempDir();
+        var written = AnimEngineExport.Export(Scene(), dir.Path, "hero", AnimEngine.Godot);
+        Assert.Equal(["hero.png", "hero.tscn"], written.Select(Path.GetFileName));
+        Assert.All(written, p => Assert.True(File.Exists(p), p));
+
+        var tscn = File.ReadAllText(dir.File("hero.tscn"));
+        Assert.Contains("[ext_resource type=\"Texture2D\" path=\"hero.png\"", tscn);
+        // 빨강(모든 오브젝트가 나눠 씀)·파랑 두 칸
+        Assert.Equal(2, tscn.Split("type=\"AtlasTexture\"").Length - 1);
+        Assert.Contains("[node name=\"hero\" type=\"Node2D\"]", tscn);
+        Assert.Contains("[node name=\"Body\" type=\"Sprite2D\" parent=\".\"]", tscn);
+        Assert.Contains("[node name=\"Arm\" type=\"Sprite2D\" parent=\"Body\"]", tscn);
+        Assert.Contains("[node name=\"Handle\" type=\"Node2D\" parent=\".\"]", tscn);
+        Assert.Contains("[node name=\"Body_1\" type=\"Sprite2D\" parent=\".\"]", tscn);
+        Assert.Contains("[node name=\"AnimationPlayer\" type=\"AnimationPlayer\" parent=\".\"]", tscn);
+        Assert.Contains("NodePath(\"Body/Arm:rotation\")", tscn);
+        Assert.Contains("NodePath(\"Body/Arm:position:y\")", tscn);
+        Assert.Contains("NodePath(\"Body:modulate:a\")", tscn);
+        Assert.Contains("NodePath(\"Body:texture\")", tscn);
+        Assert.Contains("NodePath(\"Handle:scale:x\")", tscn);
+        Assert.DoesNotContain("NodePath(\"Body/Arm:position:x\")", tscn);
+        Assert.Contains("length = 2.0", tscn);
+        Assert.Contains("loop_mode = 1", tscn);
+        Assert.Contains("autoplay = \"hero\"", tscn);
+        Assert.Contains("offset = Vector2(-1.0, -1.0)", tscn);
+    }
+}

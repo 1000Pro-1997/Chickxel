@@ -133,7 +133,7 @@ public static partial class ProjectExport
     private static string F(double v) => v.ToString("0.###", CultureInfo.InvariantCulture);
 
     /// <summary>Godot 리소스가 다른 파일을 가리키는 경로: Godot 프로젝트(<c>project.godot</c>) 안이면 <c>res://</c>, 아니면 리소스 파일 기준 상대 경로.</summary>
-    private static string GodotPath(string from, string target)
+    internal static string GodotPath(string from, string target)
     {
         for (var dir = Path.GetDirectoryName(Path.GetFullPath(from)); dir is not null; dir = Path.GetDirectoryName(dir))
             if (File.Exists(Path.Combine(dir, "project.godot")))
@@ -141,7 +141,7 @@ public static partial class ProjectExport
         return Path.GetRelativePath(Path.GetDirectoryName(Path.GetFullPath(from))!, target).Replace('\\', '/');
     }
 
-    private static string GodotString(string s) => "\"" + s.Replace("\\", "\\\\").Replace("\"", "\\\"") + "\"";
+    internal static string GodotString(string s) => "\"" + s.Replace("\\", "\\\\").Replace("\"", "\\\"") + "\"";
 
     /// <summary>
     /// Godot 4 SpriteFrames(<c>.tres</c>): 시트 이미지마다 Texture2D, 칸마다 AtlasTexture(잘라냈으면 원래 크기로 margin), 애니메이션마다 프레임(가장 흔한 길이 = 1배,

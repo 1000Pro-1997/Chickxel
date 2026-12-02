@@ -57,6 +57,12 @@ public static class Icons
     /// <summary>도구 막대 아래 "저장한 내용으로 되돌리기" 단추 아이콘(시계 반대 방향 화살표).</summary>
     public static Bitmap Revert => Load("revert");
 
+    /// <summary>애니메이션 돌리기 도구 아이콘(시계 방향 화살표).</summary>
+    public static Bitmap AnimRotate => Load("anim_rotate");
+
+    /// <summary>애니메이션 크기 도구 아이콘(작은 네모와 바깥으로 뻗는 화살표).</summary>
+    public static Bitmap AnimScale => Load("anim_scale");
+
     private static Bitmap Load(string name)
     {
         if (Cache.TryGetValue(name, out var bmp)) return bmp;

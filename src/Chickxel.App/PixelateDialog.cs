@@ -1709,19 +1709,19 @@ public sealed partial class PixelateDialog : DialogBase
 
         if (input is not null) _sourceView.SetImage(input.Image, null);
 
-        // 원본 넣기: 창 어디에나 그림 파일 끌어 놓기, Ctrl+V(글 입력 칸 밖) 붙여 넣기.
+        // 원본 넣기: 창 어디에나(본 창 탭 안이면 그 탭 어디에나) 그림 파일 끌어 놓기, Ctrl+V(글 입력 칸 밖) 붙여 넣기.
         DragDrop.SetAllowDrop(this, true);
-        AddHandler(DragDrop.DragEnterEvent, OnSourceDragOver);
-        AddHandler(DragDrop.DragOverEvent, OnSourceDragOver);
-        AddHandler(DragDrop.DropEvent, OnSourceDrop);
-        KeyDown += (_, e) =>
+        AddRootHandler(DragDrop.DragEnterEvent, OnSourceDragOver);
+        AddRootHandler(DragDrop.DragOverEvent, OnSourceDragOver);
+        AddRootHandler(DragDrop.DropEvent, OnSourceDrop);
+        AddRootHandler(KeyDownEvent, (_, e) =>
         {
-            if (e.Handled || e.Key != Key.V || e.KeyModifiers != Platform.CommandModifier || FocusManager?.GetFocusedElement() is TextBox) return;
+            if (e.Handled || e.Key != Key.V || e.KeyModifiers != Platform.CommandModifier || HostWindow.FocusManager?.GetFocusedElement() is TextBox) return;
             e.Handled = true;
             PasteSource();
-        };
+        });
         // 스포이드 중 Esc는 스포이드만 끈다(크게 보기 닫기·대화상자 취소보다 먼저).
-        AddHandler(KeyDownEvent, (_, e) =>
+        AddRootHandler(KeyDownEvent, (_, e) =>
         {
             if (!_picking || e.Key != Key.Escape) return;
             e.Handled = true;
@@ -1769,6 +1769,10 @@ public sealed partial class PixelateDialog : DialogBase
         _resetCandidates.Width = double.NaN;
         _resetCandidates.Margin = new Thickness(0, 0, 8, 0);
         AddFooter(_resetCandidates, _growCanvas);
+        // 끝내기: 취소(숨기기)와 달리 원본·후보·돌던 최적화까지 버리고 정말 닫는다(작업 화면 탭 우클릭 '이 도구 끄기'와 같음)
+        var quit = Ui.Button(UiStrings.Pixelate_Quit, (_, _) => CloseForGood()).Tip(UiStrings.Pixelate_QuitTip);
+        quit.Width = double.NaN;
+        AddFooter(quit, CancelButtonControl);
         // 대상 도움말(F1): 창 아래 단추 — 넣기 쪽의 ⑤~⑦ 그림·목록, 취소는 창 닫기 문단.
         _growCanvas.HelpAt("pixelate-output", anchor: "Grow to image size");
         _newTab.HelpAt("pixelate-output", anchor: "Add to new tab");
@@ -1804,25 +1808,24 @@ public sealed partial class PixelateDialog : DialogBase
         Hide();
     }
 
-    /// <summary>숨겨 둔 창을 정말 닫는다(새 원본으로 창을 다시 만들 때): 돌던 일을 멈추고 화면 설정을 기억한다.</summary>
+    /// <summary>숨겨 둔 창을 정말 닫는다(새 원본으로 창을 다시 만들 때·작업 화면 탭의 닫기): 돌던 일을 멈추고 화면 설정을 기억한다.</summary>
     public void CloseForGood()
     {
         _closeForGood = true;
-        Close();
+        if (IsHosted) CloseHosted();
+        else Close();
     }
 
     /// <summary>
-    /// 숨겨 둔(또는 열려 있는) 창을 그대로 다시 띄운다: 원본·후보·고른 칸·돌던 최적화가 이어진다. 지금 문서에 새 레이어로 넣을 수 있는지
-    /// (<paramref name="canInsertLayer"/>)만 다시 맞춘다(넣을 수 없으면 새 문서로).
+    /// 숨겨 둔(또는 열려 있는) 창을 다시 쓰기 전에: 원본·후보·고른 칸·돌던 최적화는 그대로 두고, 지금 문서에 새 레이어로 넣을 수 있는지
+    /// (<paramref name="canInsertLayer"/>)만 다시 맞춘다(넣을 수 없으면 새 문서로). 띄우기는 부른 쪽(<see cref="DialogBase.BringToFront"/>).
     /// </summary>
-    public void Reopen(Window owner, bool canInsertLayer)
+    public void Reopen(bool canInsertLayer)
     {
         _canInsertLayer = canInsertLayer;
         _outLayer.IsEnabled = canInsertLayer;
         if (!canInsertLayer) _outDoc.IsChecked = true;
         else if (!_opt.NewDocument) _outLayer.IsChecked = true;
-        if (!IsVisible) Show(owner);
-        Activate();
     }
 
     private static string TitleFor(PixelateInput? input) => input is null ? UiStrings.Pixelate_Title : $"{UiStrings.Pixelate_Title} — {input.Name}";
@@ -1955,7 +1958,7 @@ public sealed partial class PixelateDialog : DialogBase
 
     private string? ClipboardImagePath()
     {
-        if (Clipboard is not { } cb) return null;
+        if (HostWindow.Clipboard is not { } cb) return null;
         try
         {
             if (Ui.Wait(cb.TryGetFilesAsync()) is { } files)
@@ -3524,7 +3527,7 @@ public sealed partial class PixelateDialog : DialogBase
     /// <summary>스포이드 중 원본 둘레 밝기: 0~1을 부드럽게(코사인) 오르내림. 대화상자가 숨으면 스포이드를 끈다.</summary>
     private void OnPickPulse(object? sender, EventArgs e)
     {
-        if (!IsVisible) { SetPicking(false); return; }
+        if (!IsOnScreen) { SetPicking(false); return; }
         double level = 0.5 - 0.5 * Math.Cos(2 * Math.PI * _pickClock.Elapsed.TotalSeconds / PickPulsePeriod);
         _sourceView.PickPulse = _preview.PickPulse = level;
         _zoom.View.PickPulse = _zoom.IsVisible ? level : null;
@@ -3966,7 +3969,7 @@ public sealed partial class PixelateDialog : DialogBase
         _optSettingsWindow = popup;
         UpdateOptimizeButtons();
         FillOptimizeHistory();
-        popup.Show(this);
+        popup.Show(HostWindow);
     }
 
     /// <summary>

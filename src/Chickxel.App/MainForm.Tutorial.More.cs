@@ -18,7 +18,7 @@ public sealed partial class MainForm
     /// </summary>
     private List<TutorialStep> EffectMakerTutorial()
     {
-        EffectMakerWindow? M() => EffectMakerWindow.Current is { IsVisible: true } m ? m : null;
+        EffectMakerWindow? M() => EffectMakerWindow.Current is { IsShown: true } m ? m : null;
         return
         [
             new()

@@ -61,14 +61,16 @@ public sealed partial class MainForm
     private void OnWindowDragOver(object? sender, DragEventArgs e)
     {
         e.Handled = true;
-        e.DragEffects = !WorkOverlay.IsActive && (OpenableFiles(e.DataTransfer).Count > 0 || ShapeSetFiles(e.DataTransfer).Count > 0)
+        // 다른 작업 화면(탭 안의 도구)에 끌어 온 파일은 문서로 열지 않는다(그 도구가 받지 않으면 놓을 수 없음)
+        e.DragEffects = !WorkOverlay.IsActive && _workspace == Workspace.Draw && (OpenableFiles(e.DataTransfer).Count > 0 || ShapeSetFiles(e.DataTransfer).Count > 0)
             ? DragDropEffects.Copy : DragDropEffects.None;
     }
 
     private void OnWindowDrop(object? sender, DragEventArgs e)
     {
-        List<string> files = WorkOverlay.IsActive ? [] : OpenableFiles(e.DataTransfer);
-        List<string> shapeSets = WorkOverlay.IsActive ? [] : ShapeSetFiles(e.DataTransfer);
+        bool blocked = WorkOverlay.IsActive || _workspace != Workspace.Draw;
+        List<string> files = blocked ? [] : OpenableFiles(e.DataTransfer);
+        List<string> shapeSets = blocked ? [] : ShapeSetFiles(e.DataTransfer);
         e.Handled = true;
         e.DragEffects = files.Count > 0 || shapeSets.Count > 0 ? DragDropEffects.Copy : DragDropEffects.None;
         // 끌어 놓기가 끝난 뒤에 연다(대화상자가 끌기 도중에 뜨지 않게).
@@ -137,18 +139,33 @@ public sealed partial class MainForm
     }
 
     /// <summary>
-    /// 파일 > 3D 모델 열기…: 모델 없이 3D 모델 가져오기 창(<see cref="ModelImportDialog"/>)을 열어 모델 파일을 끌어 놓거나 '모델 열기…'로 고르게 하고,
-    /// 가져오면 그린 프레임을 새 탭으로 연다(파일 > 열기로 모델을 연 것과 같은 결과). 그 모델이 이미 탭으로 열려 있으면 그 탭으로.
+    /// 3D > 3D 모델 열기…(·'3D 모델' 탭): 모델 없이 3D 모델 가져오기(<see cref="ModelImportDialog"/>)를 작업 화면 탭(또는 따로 뜬 창)으로 열어 모델 파일을 끌어 놓거나
+    /// '모델 열기…'로 고르게 하고, 가져오면 그린 프레임을 새 문서 탭으로 열고 닫는다(파일 > 열기로 모델을 연 것과 같은 결과). 그 모델이 이미 탭으로 열려 있으면 그 탭으로.
+    /// 이미 열려 있으면 그것을 앞으로. <paramref name="docked"/>: <see cref="DialogBase.Host"/>.
     /// </summary>
-    private void OpenModelWindow()
+    private void OpenModelWindow() => OpenModelWindow(null);
+
+    private void OpenModelWindow(bool? docked)
     {
+        if (WorkspaceTool(Workspace.ModelImport) is DialogBase open)
+        {
+            if (docked == true) open.DockIn();
+            else open.BringToFront();
+            return;
+        }
         var dlg = new ModelImportDialog(null, null, _browser.CurrentFolder ?? _settings.LastFolder);
-        if (dlg.ShowDialog(this) != DialogResult.OK || dlg.ModelPath is not { } path) return;
+        dlg.Host(this, Workspace.ModelImport, r => r != DialogResult.OK || ImportModel(dlg), docked);
+    }
+
+    /// <summary>가져오기 단추: 그린 프레임을 새 문서 탭으로 연다. 열었거나 이미 열린 탭으로 갔으면 true(도구를 닫음), 그리기를 그만두거나 실패하면 false(그대로 둠).</summary>
+    private bool ImportModel(ModelImportDialog dlg)
+    {
+        if (dlg.ModelPath is not { } path) return false;
         if (FindDoc(path) is { } open)
         {
             ShowDocument(open);
             ShowMessage(MainStrings.FormatMessage_355(value: Path.GetFileName(path)) + UnsavedSuffix);
-            return;
+            return true;
         }
         DecodedAnimation? anim;
         try
@@ -158,12 +175,13 @@ public sealed partial class MainForm
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or ArgumentException or InvalidOperationException)
         {
             Ui.Error(this, MainStrings.FormatMessage_358(full: path, message: ex.Message));
-            return;
+            return false;
         }
-        if (anim is null) return;
+        if (anim is null) return false;
         OpenDecoded(path, anim);
         ShowMessage(MainStrings.FormatOpen_Opened(name: Path.GetFileName(path), frames: anim.FrameCount, width: anim.Width, height: anim.Height,
             ms: anim.DurationsMs.Sum()));
+        return true;
     }
 
     /// <summary>

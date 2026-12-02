@@ -213,6 +213,14 @@ public enum VectorIcon
     PaintBucket,
     /// <summary>다시 실행(Lucide redo-2).</summary>
     Redo2,
+    /// <summary>위에 제목 줄이 있는 창(본 창에 넣기 — Lucide app-window).</summary>
+    AppWindow,
+    /// <summary>막대 앞 왼쪽 삼각형(처음 프레임으로 — Lucide skip-back).</summary>
+    SkipBack,
+    /// <summary>오른쪽 삼각형 뒤 막대(끝 프레임으로 — Lucide skip-forward).</summary>
+    SkipForward,
+    /// <summary>돌아가는 두 화살표(반복 재생 — Lucide repeat).</summary>
+    Repeat,
 }
 
 public static class VectorIcons
@@ -574,6 +582,10 @@ public static class VectorIcons
             "M22 20a2 2 0 1 1-4 0c0-1.6 1.7-2.4 2-4 .3 1.6 2 2.4 2 4Z",
         ],
         VectorIcon.Redo2 => ["m15 14 5-5-5-5", "M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"],
+        VectorIcon.AppWindow => ["M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z", "M10 4v4", "M2 8h20", "M6 4v4"],
+        VectorIcon.SkipBack => ["M19 20 9 12l10-8z", "M5 19V5"],
+        VectorIcon.SkipForward => ["M5 4l10 8-10 8z", "M19 5v14"],
+        VectorIcon.Repeat => ["m17 2 4 4-4 4", "M3 11v-1a4 4 0 0 1 4-4h14", "m7 22-4-4 4-4", "M21 13v1a4 4 0 0 1-4 4H3"],
         _ => [],
     };
 

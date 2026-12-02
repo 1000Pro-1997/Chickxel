@@ -22,7 +22,10 @@ public sealed partial class PixelModelDialog : DialogBase
     private PixelModel _model;
     /// <summary>지금 캔버스: −1 = 정면, 0 이상 = <see cref="PixelModel.Faces"/> 안 번호.</summary>
     private int _selected = -1;
-    private readonly Func<(PixelImage? Image, string? Error)>? _documentFront;
+    /// <summary>'문서 그림을 정면으로'가 고를 열린 문서들(문서 기능이 없으면 null — 단추를 숨김).</summary>
+    private readonly Func<IReadOnlyList<DocumentFront>>? _documents;
+    /// <summary>메인 창과 같은 캔버스 단축키(도구·브러시 크기 등 — 키, 이 편집 상태, 쓸 수 있는 도구 → 처리했는지). null이면 없음.</summary>
+    private readonly Func<KeyEventArgs, EditorContext, Func<ToolKind, bool>, bool>? _canvasKeys;
     private readonly ListBox _list;
     private readonly EditorContext _ctx = new();
     private readonly PixelCanvas _canvas;
@@ -106,17 +109,20 @@ public sealed partial class PixelModelDialog : DialogBase
     /// <param name="model">그릴 모델(창이 고쳐 쓴다 — 닫은 뒤 <see cref="Model"/>).</param>
     /// <param name="primary">처음 기본색.</param>
     /// <param name="recentColors">처음 최근 색.</param>
-    /// <param name="palettes">색 패널 팔레트(메인과 같은 것 — 고치면 <see cref="PalettesEdited"/>).</param>
+    /// <param name="palettes">처음 색 패널 팔레트(메인과 같은 것).</param>
     /// <param name="pickerMode">색 고르기 방식.</param>
     /// <param name="toolKeyText">도구 단축키 표기(도구 막대 풍선).</param>
-    /// <param name="documentFront">'문서 그림을 정면으로'가 쓸 그림(문서가 없으면 null — 단추를 숨김).</param>
+    /// <param name="documents">'문서 그림을 정면으로'가 고를 열린 문서 탭들(null이면 단추를 숨김).</param>
+    /// <param name="canvasKeys">메인 창과 같은 캔버스 단축키를 이 편집 상태에 적용(<c>MainForm.RunCanvasShortcut</c>).</param>
     public PixelModelDialog(PixelModel model, Color32 primary, IEnumerable<Color32> recentColors, IEnumerable<NamedPalette> palettes,
-        ColorPickerMode pickerMode, Func<ToolKind, string> toolKeyText, Func<(PixelImage? Image, string? Error)>? documentFront)
+        ColorPickerMode pickerMode, Func<ToolKind, string> toolKeyText, Func<IReadOnlyList<DocumentFront>>? documents,
+        Func<KeyEventArgs, EditorContext, Func<ToolKind, bool>, bool>? canvasKeys = null)
         : base(UiStrings.PixelModel_Title, UiStrings.PixelModel_Render)
     {
         _model = model;
         _committed = model.Clone();
-        _documentFront = documentFront;
+        _documents = documents;
+        _canvasKeys = canvasKeys;
         CancelButtonControl.Content = UiStrings.S_Ui_CloseOnly_11312F9A81;
         // 창 크기를 바꿀 수 있다(최대화 포함) — 캔버스 칸이 남는 자리를 채운다.
         CanResize = true;
@@ -203,7 +209,7 @@ public sealed partial class PixelModelDialog : DialogBase
         var left = new StackPanel
         {
             Spacing = 2,
-            Width = 262,
+            Margin = new Thickness(6, 4, 6, 4),
             Children =
             {
                 Ui.Group(UiStrings.PixelModel_Canvases, new StackPanel
@@ -231,10 +237,9 @@ public sealed partial class PixelModelDialog : DialogBase
         // ── 가운데: 색 패널 · 작은 도구 막대 · 메인과 같은 캔버스 ──
         _ctx.Primary = primary;
         _ctx.RecentColors.AddRange(recentColors.Take(EditorContext.MaxRecentColors));
-        _colors = new ColorPanel(_ctx) { Width = 240 };
+        _colors = new ColorPanel(_ctx);
         _colors.SetPalettes(palettes);
         _colors.PickerMode = pickerMode;
-        _colors.PalettesChanged += (_, _) => PalettesEdited = true;
         // 피벗 표시는 메인 창의 설정 — 면 캔버스에는 피벗이 없으므로 끔(레이어 이름 표시가 캔버스 가운데를 가림)
         _canvas = new PixelCanvas(_ctx) { ShowPivot = false };
         _canvas.VectorDrawn += OnVectorDrawn;
@@ -271,9 +276,9 @@ public sealed partial class PixelModelDialog : DialogBase
             SyncTools();
         };
         var toolStack = new StackPanel { Orientation = Orientation.Vertical, Spacing = 1 };
-        foreach (var slotTools in MainForm.ToolSlotTools(t => t is not (ToolKind.Text or ToolKind.Pivot or ToolKind.Slice)))
+        foreach (var slotTools in MainForm.ToolSlotTools(ToolAllowed))
         {
-            var slot = new ToolSlotButton(slotTools, toolKeyText, ToolIconSize);
+            var slot = new ToolSlotButton(slotTools, toolKeyText);
             slot.ToolPicked += t =>
             {
                 StopShapeTool();
@@ -287,15 +292,8 @@ public sealed partial class PixelModelDialog : DialogBase
         // 맨 아래: 3D 도형 도구(베타 — 도구 설정 자리에 도형 설정)
         (var shapeButton, _shapePanel) = BuildShapeTool();
         toolStack.Children.Add(shapeButton);
-        var toolBar = new Border
-        {
-            Background = AppTheme.PanelBrush,
-            BorderBrush = AppTheme.BorderBrush,
-            BorderThickness = new Thickness(1),
-            Padding = new Thickness(1, 3),
-            Width = ToolIconSize + 12,
-            Child = new ScrollViewer { Content = toolStack, VerticalScrollBarVisibility = ScrollBarVisibility.Hidden, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled },
-        };
+        // 메인 창과 같은 도구 막대 틀(32px 아이콘)
+        var toolBar = EditorLayout.ToolBar(toolStack);
         _undo = Ui.IconButton(VectorIcon.Undo2, UiStrings.PixelModel_Undo, (_, _) => Undo());
         _redo = Ui.IconButton(VectorIcon.Redo2, UiStrings.PixelModel_Redo, (_, _) => Redo());
         _autoFill = Ui.Button(VectorIcon.Sparkles, UiStrings.PixelModel_AutoFill, (_, _) => AutoFill()).Tip(UiStrings.PixelModel_AutoFillTip);
@@ -330,16 +328,19 @@ public sealed partial class PixelModelDialog : DialogBase
         Grid.SetColumn(_shapeFoot, 1);
         var foot = new Border
         {
-            Margin = new Thickness(0, 4, 0, 0),
             Child = new Grid { ColumnDefinitions = new ColumnDefinitions("*,*"), Children = { guidesBox, _shapeFoot } },
         };
         DockPanel.SetDock(head, Dock.Top);
-        DockPanel.SetDock(foot, Dock.Bottom);
+        // 캔버스 칸: 위 줄(면 이름·실행 취소·자동 모양 넣기 등) + 캔버스. 아래 칸(곧은 선 | 3D 도형)은 메인 창의 타임라인 자리.
         var middle = new DockPanel
         {
-            Children = { head, foot, new Border { BorderBrush = AppTheme.BorderBrush, BorderThickness = new Thickness(1), Child = _canvas } },
+            Background = AppTheme.BackBrush,
+            Children = { head, _canvas },
         };
-        var colorsBox = new Border { BorderBrush = AppTheme.BorderBrush, BorderThickness = new Thickness(1), Child = _colors };
+        head.Margin = new Thickness(6, 4, 6, 4);
+        foot.Margin = new Thickness(6, 4, 6, 4);
+        // 대화상자 둘레 여백 없이 메인 창처럼 칸을 끝까지(단추 줄만 안쪽 여백)
+        UseEdgeToEdgeLayout();
 
         // ── 오른쪽: 3D 미리보기(3D 모델 가져오기와 같은 돌리기·빛 손잡이) ──
         _preview = new ModelImportDialog.ModelPreview { SinglePane = true, Width = 330, Height = 330 };
@@ -392,6 +393,7 @@ public sealed partial class PixelModelDialog : DialogBase
                 Ui.Row(_faceOutline, _summary),
             },
         });
+        right.Margin = new Thickness(4);
 
         // 왼쪽 칸 아래: 3D 모델 가져오기와 같은 픽셀 다듬기·외곽선(접을 수 있음)
         var look = s_lastLook;
@@ -442,42 +444,29 @@ public sealed partial class PixelModelDialog : DialogBase
 
         // 미리보기 아래: 메인 창과 같은 도구 설정(지금 도구의 브러시 크기·도형·채우기 등)
         _toolOptions = new ToolOptionsPanel(_ctx);
-        var rightColumn = new DockPanel
+        var toolOptions = new Grid
         {
-            Width = 450,
+            // 창 오른쪽 끝에 붙지 않게(튜토리얼이 비추는 도형 설정 칸의 둘레가 잘리지 않게)
+            Margin = new Thickness(0, 0, 8, 0),
             Children =
             {
-                right,
-                new Grid
-                {
-                    Margin = new Thickness(2, 4, 2, 0),
-                    Children =
-                    {
-                        (_toolOptionsHost = new Border { BorderBrush = AppTheme.BorderBrush, BorderThickness = new Thickness(1), Child = _toolOptions }),
-                        _shapePanel,
-                    },
-                },
+                (_toolOptionsHost = new Border { Child = _toolOptions }),
+                _shapePanel,
             },
         };
-        DockPanel.SetDock(right, Dock.Top);
 
-        // 칸: 왼쪽 목록 | 색 패널 | 도구 막대 | 캔버스(남는 폭) | 미리보기·도구 설정. 대화상자 본문(StackPanel)은 높이를 주지 않으므로 바깥 DockPanel의 채우기 칸에 바로 둔다.
-        var columns = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,Auto,Auto,*,Auto") };
+        // 칸: 메인 창과 같은 공용 배치 — 왼쪽(캔버스 목록·크기·다듬기·외곽선) | 도구 막대 · 팔레트·색 | 캔버스 / 곧은 선·3D 도형 | 3D 미리보기 / 도구 설정.
+        // 왼쪽 칸이 높이를 넘으면(면을 골라 '정면에서 이 면'이 보일 때 등) 세로로 굴린다. 3D 미리보기는 칸이 낮으면 굴린다.
         left.VerticalAlignment = VerticalAlignment.Top;
-        // 왼쪽 칸이 창 높이를 넘으면(면을 골라 '정면에서 이 면'이 보일 때 등) 세로로 굴린다
         var leftScroll = new ScrollViewer { Content = left, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
-        colorsBox.Margin = new Thickness(10, 0, 0, 0);
-        toolBar.Margin = new Thickness(4, 0, 4, 0);
-        rightColumn.Margin = new Thickness(10, 0, 0, 0);
-        Control[] cells = [leftScroll, colorsBox, toolBar, middle, rightColumn];
-        for (int i = 0; i < cells.Length; i++)
-        {
-            Grid.SetColumn(cells[i], i);
-            columns.Children.Add(cells[i]);
-        }
+        var previewScroll = new ScrollViewer { Content = right, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Auto };
+        _layout = new EditorLayout(leftScroll, toolBar, _colors, middle, foot, previewScroll, toolOptions, LoadLayoutSizes());
+        // 왼쪽 칸은 내용(크기 칸·외곽선 줄)이 좁아지면 잘리므로 최소 폭을 둔다
+        _layout.LeftColumn.MinWidth = 220;
+        _layout.RightColumn.MinWidth = 360;
         var root = (DockPanel)Content!;
         root.Children.Remove((Control)Body.Parent!);
-        root.Children.Add(columns);
+        root.Children.Add(_layout.Root);
 
         var open = Ui.Button(VectorIcon.FolderOpen, UiStrings.PixelModel_Open, (_, _) => Dispatcher.UIThread.Post(OpenFile));
         var save = Ui.Button(VectorIcon.Save, UiStrings.PixelModel_Save, (_, _) => Dispatcher.UIThread.Post(SaveFile));
@@ -488,8 +477,12 @@ public sealed partial class PixelModelDialog : DialogBase
         if (reset.Content is StackPanel { Children: [IconView icon, ..] }) icon.Foreground = Brushes.White;
         Ui.KeepFillOnHover(reset);
         var footer = Ui.Row(open, save, reset);
-        if (documentFront is not null)
-            footer.Children.Add(Ui.Button(VectorIcon.Image, UiStrings.PixelModel_FromDocument, (_, _) => FromDocument()).Tip(UiStrings.PixelModel_FromDocumentTip));
+        if (documents is not null)
+        {
+            Button? fromDocument = null;
+            fromDocument = Ui.Button(VectorIcon.Image, UiStrings.PixelModel_FromDocument, (_, _) => PickDocument(fromDocument!)).Tip(UiStrings.PixelModel_FromDocumentTip);
+            footer.Children.Add(fromDocument);
+        }
         AddFooterLeft(footer);
 
         OkButton.Click += (_, _) =>
@@ -501,11 +494,13 @@ public sealed partial class PixelModelDialog : DialogBase
         // '3D로 그리기' 옆: 지금 모델을 3D 파일(GLB)로 저장(창은 그대로)
         var exportGlb = Ui.Button(UiStrings.PixelModel_ExportGlb, (_, _) => Dispatcher.UIThread.Post(ExportGlb)).Tip(UiStrings.PixelModel_ExportGlbTip);
         AddFooter(exportGlb, OkButton);
-        // 실행 취소·다시 실행·도구 키는 캔버스가 받기 전에(메인 창에서는 메인 창이 받는 키)
-        AddHandler(KeyDownEvent, OnPreviewKey, RoutingStrategies.Tunnel);
+        // 실행 취소·다시 실행·도구 키는 캔버스가 받기 전에(메인 창에서는 메인 창이 받는 키 — 본 창 탭 안이면 그 탭 안에서)
+        AddRootHandler(KeyDownEvent, OnPreviewKey, RoutingStrategies.Tunnel);
         Closed += (_, _) =>
         {
             _spinTimer.Stop();
+            var sizes = _layout.Sizes;
+            App.Settings.PixelModelLayout = [sizes.Left, sizes.Palette, sizes.Right, sizes.Bottom, sizes.Preview];
             _ctx.SetProject(null);
         };
 
@@ -517,12 +512,9 @@ public sealed partial class PixelModelDialog : DialogBase
 
     /// <summary>지금 모델(창을 닫은 뒤에도 — 실행 취소로 바뀐 사본일 수 있음).</summary>
     public PixelModel Model => _model;
-    /// <summary>닫을 때의 기본색·최근 색(메인 편집기로 돌려줌).</summary>
-    public Color32 Primary => _ctx.Primary;
-    public IReadOnlyList<Color32> RecentColors => _ctx.RecentColors;
-    /// <summary>색 패널의 팔레트를 고쳤는지와 지금 팔레트(메인 색 패널로 돌려줌).</summary>
-    public bool PalettesEdited { get; private set; }
-    public IReadOnlyList<NamedPalette> Palettes => _colors.Palettes;
+    /// <summary>만들기의 편집 상태와 색 패널(메인 편집기와 색·최근 색·팔레트를 실시간으로 맞출 때 — MainForm.LinkColors).</summary>
+    internal EditorContext EditorContext => _ctx;
+    internal ColorPanel ColorPanel => _colors;
 
     private PixelModelFace? SelectedFace => _selected >= 0 && _selected < _model.Faces.Count ? _model.Faces[_selected] : null;
 
@@ -530,8 +522,17 @@ public sealed partial class PixelModelDialog : DialogBase
 
     // ───────────── 도구 ─────────────
 
-    /// <summary>작은 도구 막대의 아이콘 크기(메인 도구 막대는 32).</summary>
-    private const int ToolIconSize = 22;
+    /// <summary>도구 막대 아이콘 크기(메인 도구 막대와 같음 — 3D 도형 단추).</summary>
+    private const int ToolIconSize = Icons.Size;
+
+    /// <summary>공용 편집 화면 배치(메인 창과 같은 칸 — 크기는 앱 설정에 따로 기억).</summary>
+    private readonly EditorLayout _layout;
+
+    /// <summary>지난번 칸 크기(없으면 기본: 왼쪽 280 · 팔레트 214 · 오른쪽 440 · 아래 칸 170 · 3D 미리보기 430).</summary>
+    private static EditorLayoutSizes LoadLayoutSizes()
+        => App.Settings.PixelModelLayout is [var left, var palette, var right, var bottom, var preview]
+            ? new EditorLayoutSizes(left, palette, right, bottom, preview)
+            : new EditorLayoutSizes(280, 214, 440, 170, 430);
 
     /// <summary>도구 막대 칸이 지금 도구를 보이게(묶음 칸은 그 도구로 바뀜).</summary>
     private void SyncTools()
@@ -670,10 +671,26 @@ public sealed partial class PixelModelDialog : DialogBase
         ModelEdited(listChanged: true);
     }
 
-    private void FromDocument()
+    /// <summary>'문서 그림을 정면으로': 열린 문서 탭 목록을 띄워 고른 문서의 그림으로 정면을 바꾼다.</summary>
+    private void PickDocument(Control anchor)
     {
-        if (_documentFront is null) return;
-        var (image, error) = _documentFront();
+        var docs = _documents?.Invoke() ?? [];
+        if (docs.Count == 0)
+        {
+            Ui.Info(this, UiStrings.PixelModel_NoDocuments);
+            return;
+        }
+        PopupMenus.Show(anchor, docs.Select(d =>
+        {
+            var item = new MenuItem { Header = d.Name };
+            item.Click += (_, _) => FromDocument(d);
+            return (object)item;
+        }).ToList(), PlacementMode.TopEdgeAlignedLeft);
+    }
+
+    private void FromDocument(DocumentFront document)
+    {
+        var (image, error) = document.Read();
         if (image is null)
         {
             Ui.Info(this, error ?? UiStrings.PixelModel_DocumentEmpty);
@@ -1770,7 +1787,6 @@ public sealed partial class PixelModelDialog : DialogBase
                 return;
             }
         }
-        ToolKind? tool = null;
         switch (e.Key)
         {
             case Key.C when cmd && alt:
@@ -1784,24 +1800,16 @@ public sealed partial class PixelModelDialog : DialogBase
             case Key.Y when cmd:
                 Redo();
                 break;
-            case Key.B when !cmd && !alt:
-                tool = ToolKind.Pencil;
-                break;
-            case Key.E when !cmd && !alt:
-                tool = ToolKind.Eraser;
-                break;
-            case Key.G when !cmd && !alt:
-                tool = ToolKind.Fill;
-                break;
-            case Key.I when !cmd && !alt:
-                tool = ToolKind.Picker;
-                break;
             default:
-                return;
+                // 도구·브러시 크기·대칭·색 바꾸기 등은 메인 창과 같은 단축키(사용자가 바꾼 키 포함 — MainForm.RunCanvasShortcut). 이 만들기에 없는 도구 키는 넘긴다.
+                if (_canvasKeys?.Invoke(e, _ctx, ToolAllowed) != true) return;
+                break;
         }
-        if (tool is { } t) _ctx.Tool = t;
         e.Handled = true;
     }
+
+    /// <summary>이 만들기의 도구 막대에 있는 도구(글씨·피벗·자르기는 면 캔버스에 쓰지 않음).</summary>
+    private static bool ToolAllowed(ToolKind tool) => tool is not (ToolKind.Text or ToolKind.Pivot or ToolKind.Slice);
 }
 
 /// <summary>'정면에서 이 면': 정면 그림을 흐리게 크게 보이고, 고른 면이 드러나는 칸을 파란 테두리로 표시한다.</summary>
@@ -1843,3 +1851,6 @@ internal sealed class FrontSpotView : Control
             CellRegion.Draw(g, group.Select(t => t.m), Cell, group.Key, 150, 2);
     }
 }
+
+/// <summary>'문서 그림을 정면으로'가 고를 열린 문서 하나: 탭 이름과 그 문서 그림(빈 둘레를 잘라 냄 — 없거나 너무 크면 null과 알림 글)을 읽는 함수.</summary>
+public sealed record DocumentFront(string Name, Func<(PixelImage? Image, string? Error)> Read);

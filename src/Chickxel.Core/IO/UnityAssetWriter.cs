@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Numerics;
 using System.Text;
 
 namespace Chickxel.Core.IO;
@@ -20,8 +21,13 @@ public static class UnityAssetWriter
     /// <summary>URP의 Sprite-Lit-Default 머티리얼(com.unity.render-pipelines.universal).</summary>
     public const string UrpSpriteMaterial = "{fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}";
 
-    /// <summary>프리팹 오브젝트 하나: 이름, 켜짐, 부모 기준 위치(유닛), SpriteRenderer(있으면 스프라이트·정렬 순서), 자식.</summary>
-    public sealed record Node(string Name, bool Active, float X, float Y, bool HasRenderer, SpriteLibraryAssetWriter.SpriteRef? Sprite, int SortingOrder, IReadOnlyList<Node> Children);
+    /// <summary>
+    /// 프리팹 오브젝트 하나: 이름, 켜짐, 부모 기준 위치(유닛), SpriteRenderer(있으면 스프라이트·정렬 순서), 자식.
+    /// 나머지는 고르지 않으면 기본값: 깊이 <paramref name="Z"/>(유닛), 회전(<paramref name="Rotation"/>, 없으면 회전 없음)과 인스펙터에 보일 오일러 각(도),
+    /// 크기, SpriteRenderer 색의 알파.
+    /// </summary>
+    public sealed record Node(string Name, bool Active, float X, float Y, bool HasRenderer, SpriteLibraryAssetWriter.SpriteRef? Sprite, int SortingOrder, IReadOnlyList<Node> Children,
+        float Z = 0, Quaternion? Rotation = null, Vector3? EulerHint = null, float ScaleX = 1, float ScaleY = 1, float Alpha = 1);
 
     /// <summary>스프라이트 곡선: 오브젝트 경로(맨 위 기준, <c>부모/자식/…</c>, 맨 위면 빈 문자열)와 시각(초)마다 스프라이트(null = 비움).</summary>
     public sealed record SpriteCurve(string Path, IReadOnlyList<(float Time, SpriteLibraryAssetWriter.SpriteRef? Sprite)> Keys);
@@ -29,8 +35,27 @@ public static class UnityAssetWriter
     /// <summary>위치 곡선(계단): 오브젝트 경로와 시각마다 부모 기준 위치(유닛).</summary>
     public sealed record PositionCurve(string Path, IReadOnlyList<(float Time, float X, float Y)> Keys);
 
-    /// <summary>클립 하나: 이름(파일 이름과 같게), 반복, 초당 샘플 수, 곡선.</summary>
-    public sealed record Clip(string Name, bool Loop, float SampleRate, IReadOnlyList<SpriteCurve> Sprites, IReadOnlyList<PositionCurve> Positions);
+    /// <summary>곡선 키 하나(Hermite): 시각(초), 값, 들어오는·나가는 기울기(초당 값 — +∞면 다음 키까지 그대로, Unity 상수 탄젠트).</summary>
+    public readonly record struct CurveKey(float Time, float Value, float InSlope, float OutSlope);
+
+    /// <summary>Transform 벡터 곡선의 종류: 위치(<c>m_PositionCurves</c>), 오일러 회전(<c>m_EulerCurves</c>, 도), 크기(<c>m_ScaleCurves</c>).</summary>
+    public enum VectorKind { Position, Euler, Scale }
+
+    /// <summary>
+    /// Transform 벡터 곡선(매끄러움): 오브젝트 경로와 x·y·z 성분 키(세 목록의 키 수·시각이 같아야 함 — Unity 벡터 곡선은 키를 함께 씀).
+    /// <paramref name="RotationOrder"/>는 오일러 곡선의 회전 차례(Unity 내부 RotationOrder: 0 XYZ … 4 ZXY(기본)).
+    /// </summary>
+    public sealed record VectorCurve(string Path, VectorKind Kind, IReadOnlyList<CurveKey> X, IReadOnlyList<CurveKey> Y, IReadOnlyList<CurveKey> Z, int RotationOrder = 4);
+
+    /// <summary>값 하나의 곡선(<c>m_FloatCurves</c>): 오브젝트 경로, 속성 이름(예: <c>m_Color.a</c>), 컴포넌트 classID(예: SpriteRenderer 212), 키.</summary>
+    public sealed record FloatCurve(string Path, string Attribute, int ClassId, IReadOnlyList<CurveKey> Keys);
+
+    /// <summary>
+    /// 클립 하나: 이름(파일 이름과 같게), 반복, 초당 샘플 수, 곡선. <paramref name="Duration"/>(초)이 있으면 클립 길이를 그 값으로(없으면 마지막 키 + 한 샘플),
+    /// <paramref name="Vectors"/>·<paramref name="Floats"/>는 매끄러운 Transform·값 곡선(편집기 곡선도 같이 씀).
+    /// </summary>
+    public sealed record Clip(string Name, bool Loop, float SampleRate, IReadOnlyList<SpriteCurve> Sprites, IReadOnlyList<PositionCurve> Positions,
+        float? Duration = null, IReadOnlyList<VectorCurve>? Vectors = null, IReadOnlyList<FloatCurve>? Floats = null);
 
     /// <summary>Controller 상태 하나: 이름과 클립 <c>.anim</c>의 guid.</summary>
     public sealed record State(string Name, string ClipGuid);
@@ -76,9 +101,10 @@ public static class UnityAssetWriter
         Header(L);
         L($"  m_GameObject: {{fileID: {N(go)}}}");
         L("  serializedVersion: 2");
-        L("  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}");
-        L($"  m_LocalPosition: {{x: {F(node.X)}, y: {F(node.Y)}, z: 0}}");
-        L("  m_LocalScale: {x: 1, y: 1, z: 1}");
+        var q = node.Rotation ?? Quaternion.Identity;
+        L($"  m_LocalRotation: {{x: {F(q.X)}, y: {F(q.Y)}, z: {F(q.Z)}, w: {F(q.W)}}}");
+        L($"  m_LocalPosition: {{x: {F(node.X)}, y: {F(node.Y)}, z: {F(node.Z)}}}");
+        L($"  m_LocalScale: {{x: {F(node.ScaleX)}, y: {F(node.ScaleY)}, z: 1}}");
         L("  m_ConstrainProportionsScale: 0");
         if (node.Children.Count == 0) L("  m_Children: []");
         else
@@ -87,7 +113,8 @@ public static class UnityAssetWriter
             foreach (var c in node.Children) L($"  - {{fileID: {N(Id("transform", ChildPath(c)))}}}");
         }
         L($"  m_Father: {{fileID: {N(father ?? 0)}}}");
-        L("  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}");
+        var hint = node.EulerHint ?? Vector3.Zero;
+        L($"  m_LocalEulerAnglesHint: {{x: {F(hint.X)}, y: {F(hint.Y)}, z: {F(hint.Z)}}}");
 
         if (node.HasRenderer)
         {
@@ -119,7 +146,7 @@ public static class UnityAssetWriter
             L($"  m_SortingOrder: {node.SortingOrder.ToString(CultureInfo.InvariantCulture)}");
             L("  m_MaskInteraction: 0");
             L($"  m_Sprite: {Reference(node.Sprite)}");
-            L("  m_Color: {r: 1, g: 1, b: 1, a: 1}");
+            L($"  m_Color: {{r: 1, g: 1, b: 1, a: {F(node.Alpha)}}}");
             L("  m_FlipX: 0");
             L("  m_FlipY: 0");
             L("  m_DrawMode: 0");
@@ -166,8 +193,9 @@ public static class UnityAssetWriter
     // ───────────── 클립 ─────────────
 
     /// <summary>
-    /// 애니메이션 클립 YAML: 스프라이트 곡선(<c>m_PPtrCurves</c>)과 위치 곡선(<c>m_PositionCurves</c> + 같은 값의 편집기 곡선, 계단).
-    /// 클립 길이는 마지막 키 + 한 샘플(Unity 규칙)이라, 끝 시각을 맞추려면 부르는 쪽이 마지막 키를 끝 − 한 샘플에 둔다.
+    /// 애니메이션 클립 YAML: 스프라이트 곡선(<c>m_PPtrCurves</c>)과 위치 곡선(<c>m_PositionCurves</c> + 같은 값의 편집기 곡선, 계단),
+    /// 매끄러운 Transform 곡선(<c>m_EulerCurves</c>·<c>m_PositionCurves</c>·<c>m_ScaleCurves</c>)과 값 곡선(<c>m_FloatCurves</c>) — 둘 다 성분마다 편집기 곡선도.
+    /// 클립 길이는 <see cref="Clip.Duration"/>이 있으면 그 값, 없으면 마지막 키 + 한 샘플(Unity 규칙)이라 끝 시각을 맞추려면 부르는 쪽이 마지막 키를 끝 − 한 샘플에 둔다.
     /// </summary>
     public static string GenerateClip(Clip clip)
     {
@@ -176,7 +204,10 @@ public static class UnityAssetWriter
         float end = 0;
         foreach (var c in clip.Sprites) if (c.Keys.Count > 0) end = Math.Max(end, c.Keys[^1].Time);
         foreach (var c in clip.Positions) if (c.Keys.Count > 0) end = Math.Max(end, c.Keys[^1].Time);
-        float stop = end + 1f / clip.SampleRate;
+        float stop = clip.Duration ?? end + 1f / clip.SampleRate;
+        var vectors = clip.Vectors ?? [];
+        var floats = clip.Floats ?? [];
+        IEnumerable<VectorCurve> Of(VectorKind kind) => vectors.Where(v => v.Kind == kind);
 
         L("%YAML 1.1");
         L("%TAG !u! tag:unity3d.com,2011:");
@@ -190,8 +221,9 @@ public static class UnityAssetWriter
         L("  m_UseHighQualityCurve: 1");
         L("  m_RotationCurves: []");
         L("  m_CompressedRotationCurves: []");
-        L("  m_EulerCurves: []");
-        if (clip.Positions.Count == 0) L("  m_PositionCurves: []");
+        WriteVectorCurves(L, "m_EulerCurves", Of(VectorKind.Euler).ToList(), opened: false);
+        var smoothPositions = Of(VectorKind.Position).ToList();
+        if (clip.Positions.Count == 0 && smoothPositions.Count == 0) L("  m_PositionCurves: []");
         else
         {
             L("  m_PositionCurves:");
@@ -217,9 +249,15 @@ public static class UnityAssetWriter
                 L("      m_RotationOrder: 4");
                 L($"    path: {MiniYaml.QuoteIfNeeded(c.Path)}");
             }
+            WriteVectorCurves(L, "m_PositionCurves", smoothPositions, opened: true);
         }
-        L("  m_ScaleCurves: []");
-        L("  m_FloatCurves: []");
+        WriteVectorCurves(L, "m_ScaleCurves", Of(VectorKind.Scale).ToList(), opened: false);
+        if (floats.Count == 0) L("  m_FloatCurves: []");
+        else
+        {
+            L("  m_FloatCurves:");
+            foreach (var c in floats) WriteFloatCurve(L, c.Path, c.Attribute, c.ClassId, c.Keys, 4);
+        }
         if (clip.Sprites.Count == 0) L("  m_PPtrCurves: []");
         else
         {
@@ -268,7 +306,7 @@ public static class UnityAssetWriter
         L("    m_KeepOriginalPositionXZ: 0");
         L("    m_HeightFromFeet: 0");
         L("    m_Mirror: 0");
-        if (clip.Positions.Count == 0) L("  m_EditorCurves: []");
+        if (clip.Positions.Count == 0 && vectors.Count == 0 && floats.Count == 0) L("  m_EditorCurves: []");
         else
         {
             L("  m_EditorCurves:");
@@ -300,12 +338,98 @@ public static class UnityAssetWriter
                     L("    script: {fileID: 0}");
                     L("    flags: 16");
                 }
+            foreach (var v in vectors)
+            {
+                string attribute = v.Kind switch
+                {
+                    VectorKind.Euler => "localEulerAnglesRaw",
+                    VectorKind.Scale => "m_LocalScale",
+                    _ => "m_LocalPosition",
+                };
+                WriteFloatCurve(L, v.Path, attribute + ".x", 4, v.X, v.RotationOrder);
+                WriteFloatCurve(L, v.Path, attribute + ".y", 4, v.Y, v.RotationOrder);
+                WriteFloatCurve(L, v.Path, attribute + ".z", 4, v.Z, v.RotationOrder);
+            }
+            foreach (var c in floats) WriteFloatCurve(L, c.Path, c.Attribute, c.ClassId, c.Keys, 4);
         }
         L("  m_EulerEditorCurves: []");
         L("  m_HasGenericRootTransform: 0");
         L("  m_HasMotionFloatCurves: 0");
         L("  m_Events: []");
         return sb.ToString();
+    }
+
+    /// <summary>
+    /// 벡터 곡선 목록(<paramref name="field"/>). <paramref name="opened"/>면 머리(<c>m_…Curves:</c>)는 이미 썼고 항목만 잇는다.
+    /// </summary>
+    private static void WriteVectorCurves(Action<string> L, string field, IReadOnlyList<VectorCurve> curves, bool opened)
+    {
+        if (!opened)
+        {
+            if (curves.Count == 0)
+            {
+                L($"  {field}: []");
+                return;
+            }
+            L($"  {field}:");
+        }
+        foreach (var c in curves)
+        {
+            System.Diagnostics.Debug.Assert(c.X.Count == c.Y.Count && c.X.Count == c.Z.Count, "벡터 곡선의 x·y·z 키 수가 같아야 함");
+            L("  - curve:");
+            L("      serializedVersion: 2");
+            L("      m_Curve:");
+            for (int i = 0; i < c.X.Count; i++)
+            {
+                CurveKey x = c.X[i], y = c.Y[i], z = c.Z[i];
+                L("      - serializedVersion: 3");
+                L($"        time: {F(x.Time)}");
+                L($"        value: {{x: {F(x.Value)}, y: {F(y.Value)}, z: {F(z.Value)}}}");
+                L($"        inSlope: {{x: {F(x.InSlope)}, y: {F(y.InSlope)}, z: {F(z.InSlope)}}}");
+                L($"        outSlope: {{x: {F(x.OutSlope)}, y: {F(y.OutSlope)}, z: {F(z.OutSlope)}}}");
+                L("        tangentMode: 0");
+                L("        weightedMode: 0");
+                L("        inWeight: {x: 0, y: 0, z: 0}");
+                L("        outWeight: {x: 0, y: 0, z: 0}");
+            }
+            L("      m_PreInfinity: 2");
+            L("      m_PostInfinity: 2");
+            L($"      m_RotationOrder: {c.RotationOrder.ToString(CultureInfo.InvariantCulture)}");
+            L($"    path: {MiniYaml.QuoteIfNeeded(c.Path)}");
+        }
+    }
+
+    /// <summary>
+    /// 값 곡선 항목 하나(<c>m_FloatCurves</c>·<c>m_EditorCurves</c> 공통 꼴). 탄젠트 모드는 끊긴(broken) 자유 탄젠트, 기울기가 +∞인 쪽은 상수
+    /// (Unity 인코딩: 1 | 왼쪽 모드 &lt;&lt; 1 | 오른쪽 모드 &lt;&lt; 5, 상수 = 3 — 양쪽 상수면 103).
+    /// </summary>
+    private static void WriteFloatCurve(Action<string> L, string path, string attribute, int classId, IReadOnlyList<CurveKey> keys, int rotationOrder)
+    {
+        L("  - serializedVersion: 2");
+        L("    curve:");
+        L("      serializedVersion: 2");
+        L("      m_Curve:");
+        foreach (var k in keys)
+        {
+            int mode = 1 | (float.IsInfinity(k.InSlope) ? 3 << 1 : 0) | (float.IsInfinity(k.OutSlope) ? 3 << 5 : 0);
+            L("      - serializedVersion: 3");
+            L($"        time: {F(k.Time)}");
+            L($"        value: {F(k.Value)}");
+            L($"        inSlope: {F(k.InSlope)}");
+            L($"        outSlope: {F(k.OutSlope)}");
+            L($"        tangentMode: {mode.ToString(CultureInfo.InvariantCulture)}");
+            L("        weightedMode: 0");
+            L("        inWeight: 0");
+            L("        outWeight: 0");
+        }
+        L("      m_PreInfinity: 2");
+        L("      m_PostInfinity: 2");
+        L($"      m_RotationOrder: {rotationOrder.ToString(CultureInfo.InvariantCulture)}");
+        L($"    attribute: {MiniYaml.QuoteIfNeeded(attribute)}");
+        L($"    path: {MiniYaml.QuoteIfNeeded(path)}");
+        L($"    classID: {classId.ToString(CultureInfo.InvariantCulture)}");
+        L("    script: {fileID: 0}");
+        L("    flags: 0");
     }
 
     // ───────────── Animator Controller ─────────────

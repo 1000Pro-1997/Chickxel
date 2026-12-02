@@ -136,8 +136,13 @@ public sealed partial class FileBrowserPanel : UserControl
             if (_suppressActivate) return;
             // 왼쪽 버튼을 누르고 있는 동안에는 끌어서 고르기일 수 있으므로 뗄 때 연다.
             if (_press is not null) { _press.SelectionChanged = true; return; }
-            if (_list.SelectedItems?.Count == 1 && e.AddedItems.Count > 0 && e.AddedItems[0] is ListBoxItem { Tag: FileItem added })
+            if (!ActivateOnDoubleClick && _list.SelectedItems?.Count == 1 && e.AddedItems.Count > 0 && e.AddedItems[0] is ListBoxItem { Tag: FileItem added })
                 FileActivated?.Invoke(this, added.Path);
+        };
+        // 두 번 눌러 쓰는 브라우저(애니메이션의 가져오기 칸): 고르기로는 열지 않고 두 번 누른 파일만
+        _list.DoubleTapped += (_, _) =>
+        {
+            if (ActivateOnDoubleClick && _list.SelectedItems?.Count == 1 && SelectedItem is { } item) FileActivated?.Invoke(this, item.Path);
         };
         _list.KeyDown += (_, e) =>
         {
@@ -345,6 +350,11 @@ public sealed partial class FileBrowserPanel : UserControl
                 _split.RowDefinitions[0].Height = new GridLength(value, GridUnitType.Pixel);
         }
     }
+
+    /// <summary>
+    /// 파일을 하나 고르면(누르면) 여는 대신 두 번 눌러야 <see cref="FileActivated"/>를 낸다(메인 창 밖에서 고르기만 하는 브라우저 — 애니메이션의 가져오기 칸).
+    /// </summary>
+    public bool ActivateOnDoubleClick { get; init; }
 
     public event EventHandler<string>? FileActivated;
     /// <summary>새 프로젝트를 만들 폴더.</summary>
@@ -958,7 +968,7 @@ public sealed partial class FileBrowserPanel : UserControl
         }
         _press = null;
         // 그냥 클릭(수정자 없음)으로 하나만 골랐으면 연다.
-        if (press.SelectionChanged && !press.Modifier && _list.SelectedItems?.Count == 1 && SelectedItem is { } item)
+        if (!ActivateOnDoubleClick && press.SelectionChanged && !press.Modifier && _list.SelectedItems?.Count == 1 && SelectedItem is { } item)
             FileActivated?.Invoke(this, item.Path);
     }
 
@@ -1335,7 +1345,7 @@ public sealed partial class FileBrowserPanel : UserControl
         if (dlg.DeleteOriginals && !trashFirst) TrashFiles(originals, companions, trashLabel);
         RefreshList();
         SelectFile(target);
-        FileActivated?.Invoke(this, target);
+        if (!ActivateOnDoubleClick) FileActivated?.Invoke(this, target);
     }
 
     private static bool IsProject(string path) => SpriteProject.IsProjectFile(path);

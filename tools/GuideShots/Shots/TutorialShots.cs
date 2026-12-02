@@ -444,7 +444,7 @@ internal static class TutorialShots
         // ── 효과 만들기: AI로 그리기 · 효과 쓰기를 마쳐 열렸다 ──
         Start(k, m, TutorialKind.EffectMaker);
         // 효과 목록의 단추는 앱 MainWindow로 열어(점검 앱에는 없음) 메뉴와 같은 길로 연다.
-        Expect(k, m, outDir, "maker.open", () => EffectMakerWindow.Open(m, ScreenDemo.Ctx(m)));
+        Expect(k, m, outDir, "maker.open", () => EffectMakerWindow.Open(m, ScreenDemo.Ctx(m), docked: false));
         Window Maker() => k.Windows.First(w => w.GetType().Name == "EffectMakerWindow");
         Expect(k, m, outDir, "maker.ai", () => ClickBubble(k, Maker(), UiStrings.Tutorial_Next), waitMs: 20000);
         Expect(k, m, outDir, "maker.code", () => ClickBubble(k, Maker(), UiStrings.Tutorial_Next));
@@ -525,7 +525,7 @@ internal static class TutorialShots
                 var centerX = ShotKit.Get<NumericUpDown>(w, "_shapeX");
                 if (HoleOf(w) is not { } hole || !hole.Contains(ShotKit.Center(centerX, w))
                     || Math.Abs(hole.Center.X - panel.Center.X) > 1 || Math.Abs(hole.Center.Y - panel.Center.Y) > 1)
-                    throw new InvalidOperationException("pixelmodel.position: position and size panel is not highlighted");
+                    throw new InvalidOperationException($"pixelmodel.position: position and size panel is not highlighted (hole {HoleOf(w)}, panel {panel})");
                 var xBefore = dlg.Model.Primitives.Single().X;
                 k.Click(ShotKit.All<TextBox>(centerX).Single());
                 k.Key(w, Key.Up);

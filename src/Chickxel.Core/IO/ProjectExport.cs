@@ -268,7 +268,7 @@ public static partial class ProjectExport
     }
 
     /// <summary>겹치지 않게 <c>_1</c>, <c>_2</c> …를 붙여 <paramref name="used"/>에 넣는다.</summary>
-    private static string Unique(HashSet<string> used, string name)
+    internal static string Unique(HashSet<string> used, string name)
     {
         var unique = name;
         for (int n = 1; !used.Add(unique); n++) unique = $"{name}_{n}";

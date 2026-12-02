@@ -317,12 +317,12 @@ public sealed partial class ModelImportDialog : DialogBase
         Body.Children.Add(new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12, Children = { previewBox, settings } });
         ShowModelState();
 
-        // 모델 파일 끌어 놓기(창 어디든): 놓으면 그 모델을 읽어 바꾼다(여러 개면 첫 것)
+        // 모델 파일 끌어 놓기(창 어디든 — 본 창 탭 안이면 그 탭 어디든): 놓으면 그 모델을 읽어 바꾼다(여러 개면 첫 것)
         DragDrop.SetAllowDrop(this, true);
-        AddHandler(DragDrop.DragEnterEvent, OnModelDragOver);
-        AddHandler(DragDrop.DragOverEvent, OnModelDragOver);
-        AddHandler(DragDrop.DragLeaveEvent, (_, _) => ShowDropTarget(false));
-        AddHandler(DragDrop.DropEvent, OnModelDrop);
+        AddRootHandler(DragDrop.DragEnterEvent, OnModelDragOver);
+        AddRootHandler(DragDrop.DragOverEvent, OnModelDragOver);
+        AddRootHandler(DragDrop.DragLeaveEvent, (_, _) => ShowDropTarget(false));
+        AddRootHandler(DragDrop.DropEvent, OnModelDrop);
 
         _player = new DispatcherTimer();
         _player.Tick += (_, _) => _frame.Value = _frame.Value >= _frame.Maximum ? 0 : _frame.Value + 1;

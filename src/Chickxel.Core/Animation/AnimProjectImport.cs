@@ -1,0 +1,61 @@
+using System.Drawing;
+using Chickxel.Core.Model;
+
+namespace Chickxel.Core.Animation;
+
+/// <summary>
+/// Chickxel 문서를 레이어 그대로 애니메이션 오브젝트로 바꾼다: 맨 위 단계 레이어마다 뿌리 오브젝트, 그 아래는 레이어 나무 그대로(그룹 레이어의 자식 레이어 = 자식 오브젝트).
+/// 문서 파일 자체는 오브젝트가 되지 않는다. 레이어 오브젝트는 그 레이어 자기 그림(효과 포함, 프레임마다)을 모든 프레임에 걸쳐 그림이 있는 범위로 잘라 쓰고,
+/// 피벗은 레이어 피벗(첫 프레임), 위치는 문서에서와 같은 자리에 보이도록 부모 피벗 기준(뿌리는 캔버스 피벗 기준 — 캔버스 피벗이 장면 원점에)으로 둔다.
+/// 자기 그림이 없는 레이어(그룹만 하는 레이어)는 그림 없는 오브젝트. 숨긴 레이어는 숨긴 오브젝트.
+/// </summary>
+public static class AnimProjectImport
+{
+    /// <summary>오브젝트 목록(계층 차례 — 맨 위 단계 레이어를 아래 → 위 차례로, 각 레이어 뒤에 그 자손).</summary>
+    public static List<AnimObject> FromProject(SpriteProject project)
+    {
+        var durations = project.Frames.Select(f => Math.Max(1, f.DurationMs)).ToList();
+        var canvasPivot = Pixel(project.GetFramePivot(0), new Rectangle(0, 0, project.Width, project.Height));
+        var list = new List<AnimObject>();
+        foreach (var layer in project.Layers.Where(l => l.Parent is null))
+            AddLayer(project, layer, null, canvasPivot, durations, list);
+        return list;
+    }
+
+    private static void AddLayer(SpriteProject project, Layer layer, AnimObject? parent, PointF parentPivot, List<int> durations, List<AnimObject> list)
+    {
+        // 자기 그림만(자식은 따로 오브젝트) 프레임마다 캔버스 크기로
+        var full = new List<PixelImage>();
+        for (int f = 0; f < project.Frames.Count; f++)
+        {
+            var image = new PixelImage(project.Width, project.Height);
+            project.FlattenInto(image, f, includeHidden: true, layerFilter: l => ReferenceEquals(l, layer));
+            full.Add(image);
+        }
+        var bounds = Rectangle.Empty;
+        foreach (var image in full)
+        {
+            var b = image.GetOpaqueBounds();
+            if (b.Width > 0 && b.Height > 0) bounds = bounds.IsEmpty ? b : Rectangle.Union(bounds, b);
+        }
+        var area = layer.IsPart ? project.GetPartRect(layer, 0) : new Rectangle(0, 0, project.Width, project.Height);
+        var pivot = Pixel(project.GetLayerPivot(layer, 0), area);
+        var o = new AnimObject { Name = layer.Name, ParentId = parent?.Id, Visible = layer.Visible };
+        if (!bounds.IsEmpty)
+        {
+            o.Frames.AddRange(full.Select(i => i.Crop(bounds)));
+            o.FrameDurations.AddRange(durations);
+        }
+        // 피벗은 잘라 낸 그림 기준, 위치는 부모 피벗에서 이 피벗까지(문서에서와 같은 자리에 보이게)
+        o.PivotX = pivot.X - bounds.X;
+        o.PivotY = pivot.Y - bounds.Y;
+        o.Values[AnimProperty.PositionX] = pivot.X - parentPivot.X;
+        o.Values[AnimProperty.PositionY] = pivot.Y - parentPivot.Y;
+        list.Add(o);
+        foreach (var child in project.ChildrenOf(layer))
+            AddLayer(project, child, o, pivot, durations, list);
+    }
+
+    /// <summary>0~1 피벗(아래 왼쪽 원점)을 <paramref name="area"/> 안의 픽셀 자리(왼쪽 위 원점)로.</summary>
+    private static PointF Pixel(Pivot p, Rectangle area) => new(area.X + p.X * area.Width, area.Y + (1 - p.Y) * area.Height);
+}

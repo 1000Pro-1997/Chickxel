@@ -1,0 +1,366 @@
+using System.Numerics;
+using Chickxel.Core.Model;
+
+namespace Chickxel.Core.Animation;
+
+/// <summary>키프레임으로 움직이는 값(위치·회전·크기·불투명도).</summary>
+public enum AnimProperty
+{
+    PositionX,
+    PositionY,
+    PositionZ,
+    RotationX,
+    RotationY,
+    RotationZ,
+    ScaleX,
+    ScaleY,
+    Opacity,
+}
+
+/// <summary>키에서 다음 키까지 값이 바뀌는 모양.</summary>
+public enum AnimEase
+{
+    /// <summary>고르게.</summary>
+    Linear,
+    /// <summary>천천히 시작해 빨라짐.</summary>
+    EaseIn,
+    /// <summary>빠르게 시작해 천천히 멈춤.</summary>
+    EaseOut,
+    /// <summary>천천히 시작해 천천히 멈춤.</summary>
+    EaseInOut,
+    /// <summary>다음 키까지 그대로 있다가 한 번에 바뀜.</summary>
+    Step,
+}
+
+/// <summary>키 하나: 프레임 번호, 값, 다음 키까지 바뀌는 모양.</summary>
+public readonly record struct AnimKey(int Frame, float Value, AnimEase Ease = AnimEase.Linear);
+
+/// <summary>한 값의 키 목록(프레임 차례, 같은 프레임에 키는 하나).</summary>
+public sealed class AnimTrack
+{
+    private readonly List<AnimKey> _keys = new();
+
+    public IReadOnlyList<AnimKey> Keys => _keys;
+
+    /// <summary>키를 넣는다(그 프레임에 키가 있으면 값·모양을 바꿈).</summary>
+    public void Set(AnimKey key)
+    {
+        int i = _keys.FindIndex(k => k.Frame >= key.Frame);
+        if (i < 0) _keys.Add(key);
+        else if (_keys[i].Frame == key.Frame) _keys[i] = key;
+        else _keys.Insert(i, key);
+    }
+
+    /// <summary>그 프레임의 키를 지운다. 지웠으면 true.</summary>
+    public bool Remove(int frame) => _keys.RemoveAll(k => k.Frame == frame) > 0;
+
+    /// <summary>그 프레임의 키(없으면 null).</summary>
+    public AnimKey? At(int frame) => _keys.FindIndex(k => k.Frame == frame) is var i and >= 0 ? _keys[i] : null;
+
+    /// <summary>
+    /// 그 시점(<paramref name="frame"/>, 소수 가능)의 값: 첫 키 앞은 첫 키 값, 마지막 키 뒤는 마지막 키 값, 그 사이는 앞 키의 모양(<see cref="AnimEase"/>)으로 잇는다.
+    /// 키가 없으면 null.
+    /// </summary>
+    public float? Evaluate(double frame)
+    {
+        if (_keys.Count == 0) return null;
+        if (frame <= _keys[0].Frame) return _keys[0].Value;
+        for (int i = 1; i < _keys.Count; i++)
+        {
+            var b = _keys[i];
+            if (frame > b.Frame) continue;
+            var a = _keys[i - 1];
+            double t = (frame - a.Frame) / (b.Frame - a.Frame);
+            return (float)(a.Value + (b.Value - a.Value) * Ease(a.Ease, t));
+        }
+        return _keys[^1].Value;
+    }
+
+    /// <summary>0~1 진행을 모양에 맞춰 바꾼다.</summary>
+    public static double Ease(AnimEase ease, double t) => ease switch
+    {
+        AnimEase.EaseIn => t * t,
+        AnimEase.EaseOut => 1 - (1 - t) * (1 - t),
+        AnimEase.EaseInOut => t * t * (3 - 2 * t),
+        AnimEase.Step => t >= 1 ? 1 : 0,
+        _ => t,
+    };
+
+    /// <summary>
+    /// <paramref name="from"/> 프레임의 키를 <paramref name="to"/>로 옮긴다(그 자리에 키가 있으면 덮음). 옮겼으면 true.
+    /// </summary>
+    public bool Move(int from, int to)
+    {
+        if (At(from) is not { } key || from == to) return false;
+        Remove(from);
+        Set(key with { Frame = Math.Max(0, to) });
+        return true;
+    }
+
+    /// <summary>사본.</summary>
+    public AnimTrack Clone()
+    {
+        var copy = new AnimTrack();
+        copy._keys.AddRange(_keys);
+        return copy;
+    }
+}
+
+/// <summary>
+/// 장면에 놓은 그림 하나(유니티의 게임 오브젝트처럼): 그림(여러 프레임이면 그 길이대로 되풀이), 피벗(그림 픽셀 좌표 — 회전·크기의 중심이자 위치가 가리키는 점),
+/// 부모(있으면 부모를 따라 움직임), 값마다 기본값과 키 목록.
+/// </summary>
+public sealed class AnimObject
+{
+    public string Id { get; init; } = Guid.NewGuid().ToString("N");
+    public string Name { get; set; } = "";
+    /// <summary>부모 오브젝트 id(없으면 장면 바로 아래).</summary>
+    public string? ParentId { get; set; }
+    public bool Visible { get; set; } = true;
+    /// <summary>그림 프레임(크기가 같지 않아도 됨 — 피벗은 첫 프레임 기준 픽셀 자리). 비었으면 그림 없는 오브젝트(자식을 묶어 옮기는 손잡이 — 그리지 않음).</summary>
+    public List<PixelImage> Frames { get; init; } = new();
+    /// <summary>프레임마다 길이(ms). 프레임 수와 같다.</summary>
+    public List<int> FrameDurations { get; init; } = new();
+    public float PivotX { get; set; }
+    public float PivotY { get; set; }
+    /// <summary>키가 없을 때의 값(키가 있으면 키가 이김).</summary>
+    public Dictionary<AnimProperty, float> Values { get; init; } = new();
+    public Dictionary<AnimProperty, AnimTrack> Tracks { get; init; } = new();
+
+    public static float DefaultValue(AnimProperty p) => p is AnimProperty.ScaleX or AnimProperty.ScaleY or AnimProperty.Opacity ? 1 : 0;
+
+    /// <summary>키가 없을 때의 값.</summary>
+    public float BaseValue(AnimProperty p) => Values.TryGetValue(p, out var v) ? v : DefaultValue(p);
+
+    /// <summary>그 시점의 값(키가 있으면 키에서, 없으면 기본값).</summary>
+    public float Evaluate(AnimProperty p, double frame)
+        => Tracks.TryGetValue(p, out var track) && track.Evaluate(frame) is { } v ? v : BaseValue(p);
+
+    /// <summary>키가 하나라도 있는 값의 트랙(없으면 null).</summary>
+    public AnimTrack? TrackOf(AnimProperty p) => Tracks.TryGetValue(p, out var t) && t.Keys.Count > 0 ? t : null;
+
+    /// <summary>
+    /// 그 값을 바꾸고 <paramref name="frame"/>에 키를 넣는다(그 프레임 키가 있으면 모양은 그대로). 아직 키가 없는 값을 0이 아닌 프레임에서 바꾸면
+    /// 0 프레임에 바꾸기 전 값으로 키를 먼저 넣는다(유니티 녹화처럼 — 처음부터 그 프레임까지 바뀌어 감).
+    /// </summary>
+    public void Set(AnimProperty p, float value, int frame)
+    {
+        if (TrackOf(p) is not { } track)
+        {
+            track = Tracks[p] = new AnimTrack();
+            if (frame != 0) track.Set(new AnimKey(0, BaseValue(p)));
+        }
+        track.Set(new AnimKey(frame, value, track.At(frame)?.Ease ?? AnimEase.Linear));
+    }
+
+    /// <summary>장면 시점(ms)의 그림 프레임(프레임 길이대로 되풀이).</summary>
+    public PixelImage FrameAt(double timeMs)
+    {
+        if (Frames.Count == 1) return Frames[0];
+        long total = 0;
+        foreach (var d in FrameDurations) total += Math.Max(1, d);
+        if (total <= 0) return Frames[0];
+        double t = timeMs % total;
+        if (t < 0) t += total;
+        for (int i = 0; i < Frames.Count; i++)
+        {
+            t -= Math.Max(1, FrameDurations[i]);
+            if (t < 0) return Frames[i];
+        }
+        return Frames[^1];
+    }
+
+    /// <summary>키·이름·부모를 복사(그림은 같은 것을 나눠 씀 — 그림은 고치지 않음). <paramref name="newId"/>면 새 id.</summary>
+    public AnimObject Clone(bool newId = false) => new()
+    {
+        Id = newId ? Guid.NewGuid().ToString("N") : Id,
+        Name = Name,
+        ParentId = ParentId,
+        Visible = Visible,
+        Frames = [.. Frames],
+        FrameDurations = [.. FrameDurations],
+        PivotX = PivotX,
+        PivotY = PivotY,
+        Values = new(Values),
+        Tracks = Tracks.ToDictionary(kv => kv.Key, kv => kv.Value.Clone()),
+    };
+
+    /// <summary>
+    /// 부모 기준 변형(그림 픽셀 → 부모 공간): 피벗을 원점으로 옮기고 → 크기 → 회전(X → Y → Z, 도) → 위치.
+    /// 좌표는 x 오른쪽, y 아래, z 보는 사람 쪽(클수록 앞).
+    /// </summary>
+    public Matrix4x4 LocalMatrix(double frame)
+    {
+        float V(AnimProperty p) => Evaluate(p, frame);
+        const float Deg = MathF.PI / 180f;
+        return Matrix4x4.CreateTranslation(-PivotX, -PivotY, 0)
+            * Matrix4x4.CreateScale(V(AnimProperty.ScaleX), V(AnimProperty.ScaleY), 1)
+            * Matrix4x4.CreateRotationX(V(AnimProperty.RotationX) * Deg)
+            * Matrix4x4.CreateRotationY(V(AnimProperty.RotationY) * Deg)
+            * Matrix4x4.CreateRotationZ(V(AnimProperty.RotationZ) * Deg)
+            * Matrix4x4.CreateTranslation(V(AnimProperty.PositionX), V(AnimProperty.PositionY), V(AnimProperty.PositionZ));
+    }
+}
+
+/// <summary>
+/// 애니메이션 장면(캔버스 없음 — 끝없는 공간, 원점은 장면 가운데): 초당 프레임, 길이(프레임), 배경색, 원근(카메라 거리), 게임 엔진 단위(유닛당 픽셀),
+/// 오브젝트(계층 차례로 그림 — 깊이(z)가 다르면 깊이가 먼저).
+/// </summary>
+public sealed class AnimScene
+{
+    public int Fps { get; set; } = 24;
+    /// <summary>
+    /// 애니메이션 길이(프레임 — 유니티 클립처럼 정해 두지 않고 키에서 나옴): 마지막 키 다음 칸까지. 키가 없으면 움직이는 그림 한 바퀴 길이, 그것도 없으면 1.
+    /// </summary>
+    public int Length
+    {
+        get
+        {
+            int last = -1;
+            foreach (var o in Objects)
+                foreach (var track in o.Tracks.Values)
+                    if (track.Keys.Count > 0) last = Math.Max(last, track.Keys[^1].Frame);
+            if (last >= 0) return last + 1;
+            int cycle = 1;
+            foreach (var o in Objects)
+                if (o.Frames.Count > 1)
+                    cycle = Math.Max(cycle, (int)Math.Ceiling(o.FrameDurations.Sum() * (double)Fps / 1000 - 1e-6));
+            return cycle;
+        }
+    }
+    /// <summary>게임 엔진으로 내보낼 때 1유닛이 몇 그림 픽셀인지(Unity Pixels Per Unit — 문서를 넣으면 그 문서 값으로).</summary>
+    public float PixelsPerUnit { get; set; } = SpriteSettings.DefaultPixelsPerUnit;
+    public Color32 Background { get; set; } = Color32.Transparent;
+    /// <summary>원근으로 보는지(아니면 정사영 — z는 그리는 차례에만 씀).</summary>
+    public bool Perspective { get; set; } = true;
+    /// <summary>원근일 때 카메라와 z = 0 평면 사이 거리(그림 픽셀).</summary>
+    public float CameraDistance { get; set; } = 400;
+    /// <summary>그림으로 만들 때 그림 픽셀 하나를 몇 픽셀로(1이면 무대 크기 그대로 — 돌린 픽셀이 다시 네모 칸에 맞춰짐).</summary>
+    public int ExportScale { get; set; } = 4;
+    /// <summary>그림으로 만들 때 가장자리를 부드럽게(한 픽셀을 나눠 찍어 평균).</summary>
+    public bool ExportSmooth { get; set; } = true;
+    public List<AnimObject> Objects { get; init; } = new();
+
+    public AnimObject? Find(string? id) => id is null ? null : Objects.Find(o => o.Id == id);
+
+    /// <summary>
+    /// 계층(유니티 계층 창 차례): 부모 다음에 그 자식들(형제는 목록 차례), 깊이 0부터. 위 → 아래가 그리는 차례(뒤 → 앞)이기도 하다.
+    /// 없는 부모를 가리키거나 고리를 이룬 오브젝트는 맨 위 단계로.
+    /// </summary>
+    public List<(AnimObject Object, int Depth)> Tree()
+    {
+        var result = new List<(AnimObject, int)>(Objects.Count);
+        var visited = new HashSet<string>();
+        void Walk(AnimObject o, int depth)
+        {
+            if (!visited.Add(o.Id)) return;
+            result.Add((o, depth));
+            foreach (var child in Objects)
+                if (child.ParentId == o.Id) Walk(child, depth + 1);
+        }
+        foreach (var o in Objects)
+            if (Find(o.ParentId) is null) Walk(o, 0);
+        foreach (var o in Objects) Walk(o, 0);
+        return result;
+    }
+
+    /// <summary>
+    /// 계층에서 옮긴다(유니티 계층 창 끌어 놓기): 부모를 <paramref name="parent"/>로 바꾸고 형제 중 <paramref name="before"/> 앞에 둔다(null이면 맨 뒤 — 맨 앞에 그려짐).
+    /// 부모가 바뀌면 <paramref name="frame"/>에서 화면 자리(피벗의 장면 자리)가 그대로이게 위치 값(기본값과 위치 키 모두)을 옮긴다. 자기 자손 아래로는 못 옮긴다(false).
+    /// </summary>
+    public bool Move(AnimObject o, AnimObject? parent, AnimObject? before, double frame)
+    {
+        if (!CanParent(o, parent) || before == o) return false;
+        if (parent?.Id != o.ParentId)
+        {
+            var world = Vector3.Transform(new Vector3(o.PivotX, o.PivotY, 0), WorldMatrix(o, frame));
+            var local = parent is null ? world
+                : Matrix4x4.Invert(Matrix4x4.CreateTranslation(parent.PivotX, parent.PivotY, 0) * WorldMatrix(parent, frame), out var inverse)
+                    ? Vector3.Transform(world, inverse) : world;
+            Offset(o, AnimProperty.PositionX, MathF.Round(local.X - o.Evaluate(AnimProperty.PositionX, frame), 2));
+            Offset(o, AnimProperty.PositionY, MathF.Round(local.Y - o.Evaluate(AnimProperty.PositionY, frame), 2));
+            Offset(o, AnimProperty.PositionZ, MathF.Round(local.Z - o.Evaluate(AnimProperty.PositionZ, frame), 2));
+            o.ParentId = parent?.Id;
+        }
+        Objects.Remove(o);
+        int at = before is null ? -1 : Objects.IndexOf(before);
+        if (at < 0) Objects.Add(o);
+        else Objects.Insert(at, o);
+        return true;
+    }
+
+    /// <summary>값을 모든 프레임에서 똑같이 옮긴다(기본값과 키 모두 — 움직임 모양은 그대로).</summary>
+    public static void Offset(AnimObject o, AnimProperty p, float delta)
+    {
+        if (delta == 0) return;
+        o.Values[p] = o.BaseValue(p) + delta;
+        if (o.TrackOf(p) is { } track)
+            foreach (var k in track.Keys.ToList()) track.Set(k with { Value = k.Value + delta });
+    }
+
+    /// <summary>프레임 → 장면 시간(ms).</summary>
+    public double TimeMs(double frame) => frame * 1000.0 / Math.Max(1, Fps);
+
+    /// <summary>
+    /// 그 오브젝트의 장면 기준 변형(부모 사슬을 따라 곱함 — 부모가 고리를 이루면 거기서 끊음).
+    /// </summary>
+    public Matrix4x4 WorldMatrix(AnimObject o, double frame)
+    {
+        var m = o.LocalMatrix(frame);
+        var seen = new HashSet<string> { o.Id };
+        for (var p = Find(o.ParentId); p is not null && seen.Add(p.Id); p = Find(p.ParentId))
+        {
+            // 부모의 피벗 옮김은 빼고(부모 그림 픽셀 공간이 아니라 부모 원점 기준으로 붙음)
+            m *= Matrix4x4.CreateTranslation(p.PivotX, p.PivotY, 0) * p.LocalMatrix(frame);
+        }
+        return m;
+    }
+
+    /// <summary>오브젝트가 화면에 보이는지(자기와 부모가 모두 보임).</summary>
+    public bool IsShown(AnimObject o)
+    {
+        var seen = new HashSet<string>();
+        for (var p = o; p is not null && seen.Add(p.Id); p = Find(p.ParentId))
+            if (!p.Visible) return false;
+        return true;
+    }
+
+    /// <summary>
+    /// <paramref name="child"/>의 부모를 <paramref name="parent"/>로 바꿀 수 있는지(자기 자신이나 자기 자손을 부모로 삼으면 고리가 됨).
+    /// </summary>
+    public bool CanParent(AnimObject child, AnimObject? parent)
+    {
+        var seen = new HashSet<string>();
+        for (var p = parent; p is not null && seen.Add(p.Id); p = Find(p.ParentId))
+            if (p.Id == child.Id) return false;
+        return true;
+    }
+
+    /// <summary>
+    /// 오브젝트의 불투명도(부모 것을 곱함, 0~1).
+    /// </summary>
+    public float OpacityOf(AnimObject o, double frame)
+    {
+        float a = 1;
+        var seen = new HashSet<string>();
+        for (var p = o; p is not null && seen.Add(p.Id); p = Find(p.ParentId))
+            a *= Math.Clamp(p.Evaluate(AnimProperty.Opacity, frame), 0, 1);
+        return a;
+    }
+
+    /// <summary>키가 있는 마지막 프레임(키가 없으면 0).</summary>
+    public int LastKeyFrame => Objects.SelectMany(o => o.Tracks.Values).SelectMany(t => t.Keys).Select(k => k.Frame).DefaultIfEmpty(0).Max();
+
+    /// <summary>실행 취소용 사본(그림은 나눠 씀).</summary>
+    public AnimScene Clone() => new()
+    {
+        Fps = Fps,
+        PixelsPerUnit = PixelsPerUnit,
+        Background = Background,
+        Perspective = Perspective,
+        CameraDistance = CameraDistance,
+        ExportScale = ExportScale,
+        ExportSmooth = ExportSmooth,
+        Objects = [.. Objects.Select(o => o.Clone())],
+    };
+}

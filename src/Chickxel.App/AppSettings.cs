@@ -41,6 +41,8 @@ public sealed class AppSettings
     public bool FilesVisible { get; set; } = true;
     /// <summary>왼쪽 칸의 효과 목록(도구 막대 효과 단추)을 보이는지 — 파일 브라우저와 함께 켜면 위아래로 나눔.</summary>
     public bool EffectListVisible { get; set; }
+    /// <summary>본 창의 작업 화면 탭 대신 따로 뜨는 창으로 쓰는 도구(<c>MainForm.Workspace</c> 이름 — 창으로 떼기·본 창에 넣기로 바꿈, 없으면 모두 탭).</summary>
+    public List<string>? WorkspacesInWindow { get; set; }
     /// <summary>타임라인 스킨 칩 메뉴에서 스킨 목록을 이름 대신 그림 카드로 보이는지("미리보기로 보기").</summary>
     public bool SkinMenuPreview { get; set; }
     /// <summary>효과 목록 패널에서 즐겨찾기한 효과·프리셋(상자 열쇠 <see cref="EffectTile.Key"/> — 에셋 ID, 앱에 든 효과는 <c>effect:</c> + 종류 ID). 목록 맨 위에 보인다.</summary>
@@ -51,6 +53,8 @@ public sealed class AppSettings
     public int BottomHeight { get; set; } = 280;
     public int BrowserTreeHeight { get; set; } = 180;
     public int PreviewHeight { get; set; } = 230;
+    /// <summary>픽셀로 3D 만들기의 칸 크기(공용 편집 화면 배치 — 왼쪽·팔레트·오른쪽 폭, 아래 칸·3D 미리보기 높이). 없으면 기본 크기.</summary>
+    public int[]? PixelModelLayout { get; set; }
     /// <summary>타임라인 프레임 미리보기(셀 썸네일). 끄면 프레임 칸이 좁아지고 그림이 있는 칸에 점만 보인다.</summary>
     public bool TimelineThumbnails { get; set; } = true;
     /// <summary>타임라인 레이어 이름 칸 폭(px). 이름 칸과 프레임 칸 사이 경계선을 끌어 바꾼다.</summary>
@@ -518,8 +522,8 @@ public sealed class AppSettings
     [
         nameof(RecentFolders), nameof(RecentFiles), nameof(FavoriteFolders), nameof(FavoriteFiles), nameof(PixelateApplyCount), nameof(UsageSeconds), nameof(StarPromptShown),
         nameof(LastFolder), nameof(OpenTabs),
-        nameof(WindowX), nameof(WindowY), nameof(WindowWidth), nameof(WindowHeight), nameof(Maximized), nameof(FilesVisible), nameof(EffectListVisible), nameof(EffectFavorites),
-        nameof(LeftWidth), nameof(PaletteWidth), nameof(RightWidth), nameof(BottomHeight), nameof(BrowserTreeHeight), nameof(PreviewHeight),
+        nameof(WindowX), nameof(WindowY), nameof(WindowWidth), nameof(WindowHeight), nameof(Maximized), nameof(FilesVisible), nameof(EffectListVisible), nameof(WorkspacesInWindow), nameof(EffectFavorites),
+        nameof(LeftWidth), nameof(PaletteWidth), nameof(RightWidth), nameof(BottomHeight), nameof(BrowserTreeHeight), nameof(PreviewHeight), nameof(PixelModelLayout),
         nameof(TimelineNameWidth), nameof(Zoom),
         nameof(ChatX), nameof(ChatY), nameof(ChatWidth), nameof(ChatHeight), nameof(ChatOpen),
         nameof(ExportX), nameof(ExportY), nameof(ExportWidth), nameof(ExportHeight), nameof(ExportSplit), nameof(ExportCollapsed),

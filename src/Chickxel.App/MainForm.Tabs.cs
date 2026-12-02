@@ -1,5 +1,6 @@
 using Avalonia.VisualTree;
 using Chickxel.App.Localization;
+using static Chickxel.App.EditorLayout;
 using Chickxel.Core.Edit;
 using Chickxel.Core.IO;
 using Chickxel.Core.Model;

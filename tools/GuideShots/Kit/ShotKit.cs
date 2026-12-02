@@ -72,6 +72,8 @@ public sealed class ShotKit
         App.Settings.ShowTutorialOnStart = false;
         // 저장 명령 뒤에 뜨는 GitHub 별 부탁 창도(별 부탁 샷은 직접 연다).
         App.Settings.StarPromptShown = true;
+        // 큰 도구(픽셀로 3D·3D 모델·픽셀로 정리·효과 만들기)는 가이드 그림처럼 따로 뜨는 창으로(본 창 작업 화면 탭 모습은 가이드를 고칠 때 따로).
+        App.Settings.WorkspacesInWindow = ["PixelModel", "ModelImport", "Pixelate", "EffectMaker"];
         Chickxel.App.Localization.UiLanguage.Apply(Language);
     }
 
@@ -175,7 +177,8 @@ public sealed class ShotKit
     /// <summary>
     /// <paramref name="open"/>이 띄우는 새 창(모달이면 그 안에서)이 뜨면 <paramref name="settleMs"/> 뒤 <paramref name="withWindow"/>를 부르고,
     /// 끝나면 창을 닫는다(<paramref name="keepOpen"/>이면 그대로). 모달 루프 안에서 돌므로 <paramref name="withWindow"/>에서
-    /// <see cref="Settle"/> 대신 <see cref="Later"/>을 쓰지 않아도 되게 이미 기다린 뒤 부른다.
+    /// <see cref="Settle"/> 대신 <see cref="Later"/>을 쓰지 않아도 되게 이미 기다린 뒤 부른다. 모달이 아닌 창(open이 곧바로 돌아옴)이면
+    /// 돌아온 뒤에 그 창을 찾아 바로 부른다(타이머 안에서 오래 돌리지 않게).
     /// </summary>
     public Window Dialog(Action open, Action<Window> withWindow, int settleMs = 500, bool keepOpen = false)
     {
@@ -183,10 +186,21 @@ public sealed class ShotKit
         Window? found = null;
         Exception? error = null;
         bool done = false, stopped = false;
+        Window? NewWindow() => Windows.LastOrDefault(x => !before.Contains(x));
+        void Run(Window w)
+        {
+            try { withWindow(w); }
+            catch (Exception ex) { error = ex; }
+            finally
+            {
+                done = true;
+                if (!keepOpen && w.IsVisible) w.Close();
+            }
+        }
         void Poll()
         {
             if (stopped) return;
-            var w = Windows.LastOrDefault(x => !before.Contains(x));
+            var w = NewWindow();
             if (w is null)
             {
                 DispatcherTimer.RunOnce(Poll, TimeSpan.FromMilliseconds(30));
@@ -195,21 +209,30 @@ public sealed class ShotKit
             found = w;
             DispatcherTimer.RunOnce(() =>
             {
-                try { withWindow(w); }
-                catch (Exception ex) { error = ex; }
-                finally
-                {
-                    done = true;
-                    if (!keepOpen && w.IsVisible) w.Close();
-                }
+                if (!stopped) Run(w);
             }, TimeSpan.FromMilliseconds(settleMs));
         }
         DispatcherTimer.RunOnce(Poll, TimeSpan.FromMilliseconds(30));
         try
         {
             open();
-            var sw = Stopwatch.StartNew();
-            while (!done && sw.ElapsedMilliseconds < 15000) Settle(30);
+            if (!done)
+            {
+                stopped = true;
+                var sw = Stopwatch.StartNew();
+                var w = found ?? NewWindow();
+                while (w is null && sw.ElapsedMilliseconds < 15000)
+                {
+                    Settle(30);
+                    w = NewWindow();
+                }
+                if (w is not null)
+                {
+                    found = w;
+                    Settle(settleMs);
+                    Run(w);
+                }
+            }
         }
         finally
         {
