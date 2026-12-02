@@ -399,7 +399,15 @@ internal sealed class AnimationEditor : DialogBase
         _timeline.Rebuild();
     }
 
+    /// <summary>사용자가 고른 프레임으로 옮긴다. 재생 중이면 멈춰, 재생이 고른 프레임을 다른 프레임으로 바꾸지 않게 한다.</summary>
     internal void SetFrame(int frame)
+    {
+        StopPlayback();
+        ShowFrame(frame);
+    }
+
+    /// <summary>재생 상태는 그대로 두고 프레임만 보인다(재생 진행·실행 취소).</summary>
+    private void ShowFrame(int frame)
     {
         // 끝(마지막 키 다음 칸) 뒤로도 옮길 수 있다 — 거기서 값을 바꾸면 새 키가 생겨 길이가 늘어남
         Frame = Math.Clamp(frame, 0, MaxFrame);
@@ -469,7 +477,7 @@ internal sealed class AnimationEditor : DialogBase
         SelectedKey = null;
         _dirty = true;
         UpdateTitle();
-        SetFrame(Frame);
+        ShowFrame(Frame);
         RefreshAll();
     }
 
@@ -877,21 +885,27 @@ internal sealed class AnimationEditor : DialogBase
     {
         if (_timer.IsEnabled)
         {
-            _timer.Stop();
-            _play.Content = new IconView(VectorIcon.Play) { Width = 14, Height = 14 };
+            StopPlayback();
             return;
         }
-        if (Frame >= _scene.Length - 1) SetFrame(0);
+        if (Frame >= _scene.Length - 1) ShowFrame(0);
         _timer.Interval = TimeSpan.FromSeconds(1.0 / Math.Max(1, _scene.Fps));
         _timer.Start();
         _play.Content = new IconView(VectorIcon.Pause) { Width = 14, Height = 14 };
     }
 
+    private void StopPlayback()
+    {
+        if (!_timer.IsEnabled) return;
+        _timer.Stop();
+        _play.Content = new IconView(VectorIcon.Play) { Width = 14, Height = 14 };
+    }
+
     private void Tick()
     {
-        if (Frame + 1 < _scene.Length) SetFrame(Frame + 1);
-        else if (_loop.On()) SetFrame(0);
-        else TogglePlay();
+        if (Frame + 1 < _scene.Length) ShowFrame(Frame + 1);
+        else if (_loop.On()) ShowFrame(0);
+        else StopPlayback();
     }
 
     // ───────────── 키보드 ─────────────
