@@ -25,6 +25,10 @@ jobs:
         with:
           version: 0.15.2
 
+      # 이 버전 절이 업데이트 내역 10개 언어에 다 있어야 올린다(AGENTS.md).
+      - name: Changelog in ten languages
+        run: python3 tools/check-changelogs.py
+
       - name: Test
         run: dotnet test tests/Chickxel.Core.Tests -c Release
 
@@ -45,7 +49,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # 릴리스 설명 = CHANGELOG.md(영어)의 이 버전 절, 이어서 구분선·"## 한국어" 아래 CHANGELOG.ko.md의 같은 절.
+          # 릴리스 설명 = CHANGELOG.md(영어)의 이 버전 절, 이어서 언어마다 구분선·"## <언어 이름>" 아래 CHANGELOG.<언어>.md의 같은 절
+          # (그 절이 있는 언어만, 차례는 아래 LANGS). discord-release.yml이 이 머리로 언어별 소제목을 나눠 읽는다.
           # CHANGELOG.*.md 언어별 파일도 자산으로 올려 앱 업데이트 창이 화면 언어의 절을 읽고, 없으면 영어 절로 채운다.
           section() {
             [ -f "$1" ] || return 0
@@ -55,14 +60,25 @@ jobs:
               inside { print }
             ' "$1"
           }
-          EN="$(section CHANGELOG.md)"
-          KO="$(section CHANGELOG.ko.md)"
           : > dist/RELEASE_NOTES.md
+          EN="$(section CHANGELOG.md)"
           if [ -n "$EN" ]; then printf '%s\n' "$EN" >> dist/RELEASE_NOTES.md; fi
-          if [ -n "$KO" ]; then
-            if [ -n "$EN" ]; then printf '\n---\n\n## 한국어\n\n' >> dist/RELEASE_NOTES.md; fi
-            printf '%s\n' "$KO" >> dist/RELEASE_NOTES.md
-          fi
+          while IFS='|' read -r code name; do
+            TEXT="$(section "CHANGELOG.$code.md")"
+            [ -n "$TEXT" ] || continue
+            if [ -s dist/RELEASE_NOTES.md ]; then printf '\n---\n\n## %s\n\n' "$name" >> dist/RELEASE_NOTES.md; fi
+            printf '%s\n' "$TEXT" >> dist/RELEASE_NOTES.md
+          done <<'LANGS'
+          ko|한국어
+          zh-Hans|简体中文
+          zh-Hant|繁體中文
+          ja|日本語
+          es|Español
+          pt-BR|Português (Brasil)
+          de|Deutsch
+          fr|Français
+          ru|Русский
+          LANGS
           if [ -s dist/RELEASE_NOTES.md ]; then NOTES=(--notes-file dist/RELEASE_NOTES.md); else NOTES=(--generate-notes); fi
           gh release create "$GITHUB_REF_NAME" dist/*.zip dist/SHA256SUMS.txt CHANGELOG.md CHANGELOG.*.md --title "Chickxel $GITHUB_REF_NAME" "${NOTES[@]}"
 
@@ -77,3 +93,11 @@ jobs:
     secrets:
       DISCORD_RELEASE_WEBHOOK: ${{ secrets.DISCORD_RELEASE_WEBHOOK }}
       DISCORD_RELEASE_WEBHOOK_KR: ${{ secrets.DISCORD_RELEASE_WEBHOOK_KR }}
+      DISCORD_RELEASE_WEBHOOK_ZH_HANS: ${{ secrets.DISCORD_RELEASE_WEBHOOK_ZH_HANS }}
+      DISCORD_RELEASE_WEBHOOK_ZH_HANT: ${{ secrets.DISCORD_RELEASE_WEBHOOK_ZH_HANT }}
+      DISCORD_RELEASE_WEBHOOK_JA: ${{ secrets.DISCORD_RELEASE_WEBHOOK_JA }}
+      DISCORD_RELEASE_WEBHOOK_ES: ${{ secrets.DISCORD_RELEASE_WEBHOOK_ES }}
+      DISCORD_RELEASE_WEBHOOK_PT_BR: ${{ secrets.DISCORD_RELEASE_WEBHOOK_PT_BR }}
+      DISCORD_RELEASE_WEBHOOK_DE: ${{ secrets.DISCORD_RELEASE_WEBHOOK_DE }}
+      DISCORD_RELEASE_WEBHOOK_FR: ${{ secrets.DISCORD_RELEASE_WEBHOOK_FR }}
+      DISCORD_RELEASE_WEBHOOK_RU: ${{ secrets.DISCORD_RELEASE_WEBHOOK_RU }}

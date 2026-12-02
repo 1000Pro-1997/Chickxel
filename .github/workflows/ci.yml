@@ -37,6 +37,11 @@ jobs:
           git diff --exit-code docs/i18n/shortcuts.json
           python3 tools/build-docs.py --check
 
+      # 맨 위 버전 절이 업데이트 내역 10개 언어(CHANGELOG.md·.ko.md·앱에 담은 8개 언어)에 다 있는지
+      - name: Changelog in ten languages
+        if: matrix.os == 'ubuntu-latest'
+        run: python3 tools/check-changelogs.py
+
       # 온라인 에셋 카탈로그(docs/catalog)가 catalog/의 제출 패키지를 검사해 만든 그대로인지
       - name: Asset catalog up to date
         if: matrix.os == 'ubuntu-latest'
