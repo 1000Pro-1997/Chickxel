@@ -11,15 +11,15 @@ on:
         required: true
       DISCORD_RELEASE_WEBHOOK_KR:
         required: false
-      DISCORD_RELEASE_WEBHOOK_ZH_HANS:
+      DISCORD_RELEASE_WEBHOOK_CN:
         required: false
-      DISCORD_RELEASE_WEBHOOK_ZH_HANT:
+      DISCORD_RELEASE_WEBHOOK_TW:
         required: false
-      DISCORD_RELEASE_WEBHOOK_JA:
+      DISCORD_RELEASE_WEBHOOK_JP:
         required: false
       DISCORD_RELEASE_WEBHOOK_ES:
         required: false
-      DISCORD_RELEASE_WEBHOOK_PT_BR:
+      DISCORD_RELEASE_WEBHOOK_BR:
         required: false
       DISCORD_RELEASE_WEBHOOK_DE:
         required: false
@@ -64,11 +64,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           DISCORD_RELEASE_WEBHOOK: ${{ secrets.DISCORD_RELEASE_WEBHOOK }}
           DISCORD_RELEASE_WEBHOOK_KR: ${{ secrets.DISCORD_RELEASE_WEBHOOK_KR }}
-          DISCORD_RELEASE_WEBHOOK_ZH_HANS: ${{ secrets.DISCORD_RELEASE_WEBHOOK_ZH_HANS }}
-          DISCORD_RELEASE_WEBHOOK_ZH_HANT: ${{ secrets.DISCORD_RELEASE_WEBHOOK_ZH_HANT }}
-          DISCORD_RELEASE_WEBHOOK_JA: ${{ secrets.DISCORD_RELEASE_WEBHOOK_JA }}
+          DISCORD_RELEASE_WEBHOOK_CN: ${{ secrets.DISCORD_RELEASE_WEBHOOK_CN }}
+          DISCORD_RELEASE_WEBHOOK_TW: ${{ secrets.DISCORD_RELEASE_WEBHOOK_TW }}
+          DISCORD_RELEASE_WEBHOOK_JP: ${{ secrets.DISCORD_RELEASE_WEBHOOK_JP }}
           DISCORD_RELEASE_WEBHOOK_ES: ${{ secrets.DISCORD_RELEASE_WEBHOOK_ES }}
-          DISCORD_RELEASE_WEBHOOK_PT_BR: ${{ secrets.DISCORD_RELEASE_WEBHOOK_PT_BR }}
+          DISCORD_RELEASE_WEBHOOK_BR: ${{ secrets.DISCORD_RELEASE_WEBHOOK_BR }}
           DISCORD_RELEASE_WEBHOOK_DE: ${{ secrets.DISCORD_RELEASE_WEBHOOK_DE }}
           DISCORD_RELEASE_WEBHOOK_FR: ${{ secrets.DISCORD_RELEASE_WEBHOOK_FR }}
           DISCORD_RELEASE_WEBHOOK_RU: ${{ secrets.DISCORD_RELEASE_WEBHOOK_RU }}
@@ -216,9 +216,9 @@ jobs:
 
           # (언어, 웹훅 시크릿, 꼭 있어야 하는지)
           hooks = [("en", "DISCORD_RELEASE_WEBHOOK", True), ("ko", "DISCORD_RELEASE_WEBHOOK_KR", False),
-                   ("zh-Hans", "DISCORD_RELEASE_WEBHOOK_ZH_HANS", False), ("zh-Hant", "DISCORD_RELEASE_WEBHOOK_ZH_HANT", False),
-                   ("ja", "DISCORD_RELEASE_WEBHOOK_JA", False), ("es", "DISCORD_RELEASE_WEBHOOK_ES", False),
-                   ("pt-BR", "DISCORD_RELEASE_WEBHOOK_PT_BR", False), ("de", "DISCORD_RELEASE_WEBHOOK_DE", False),
+                   ("zh-Hans", "DISCORD_RELEASE_WEBHOOK_CN", False), ("zh-Hant", "DISCORD_RELEASE_WEBHOOK_TW", False),
+                   ("ja", "DISCORD_RELEASE_WEBHOOK_JP", False), ("es", "DISCORD_RELEASE_WEBHOOK_ES", False),
+                   ("pt-BR", "DISCORD_RELEASE_WEBHOOK_BR", False), ("de", "DISCORD_RELEASE_WEBHOOK_DE", False),
                    ("fr", "DISCORD_RELEASE_WEBHOOK_FR", False), ("ru", "DISCORD_RELEASE_WEBHOOK_RU", False)]
 
           message_id = os.environ.get("MESSAGE_ID", "").strip()
