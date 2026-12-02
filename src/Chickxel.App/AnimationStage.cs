@@ -39,6 +39,10 @@ internal sealed class AnimationStage : Control
     /// <summary>무대 가운데가 화면 가운데에서 떨어진 정도(DIP).</summary>
     private Vector _pan;
     private List<AnimQuad> _quads = [];
+    /// <summary>끌어 놓기 미리보기를 그리는 버퍼(미리보기가 있는 동안만).</summary>
+    private PixelImage? _dropBuffer;
+    private WriteableBitmap? _dropBitmap;
+    private IReadOnlyList<AnimObject>? _dropPreview;
 
     /// <summary>잡은 축(None = 둘 다·크기면 가로세로 같이).</summary>
     private enum Axis { None, X, Y }
@@ -56,6 +60,25 @@ internal sealed class AnimationStage : Control
         _ed = editor;
         Focusable = true;
         ClipToBounds = true;
+    }
+
+    /// <summary>
+    /// 끌어 놓을 오브젝트(장면에는 아직 없음 — 놓으면 이 모습 그대로 들어감): 장면 위에 반투명으로 그리고 테두리를 두른다. null이면 지운다.
+    /// </summary>
+    public IReadOnlyList<AnimObject>? DropPreview
+    {
+        get => _dropPreview;
+        set
+        {
+            _dropPreview = value;
+            if (value is null)
+            {
+                _dropBuffer = null;
+                _dropBitmap?.Dispose();
+                _dropBitmap = null;
+            }
+            InvalidateVisual();
+        }
     }
 
     /// <summary>지금 프레임에 보이는 그림이 화면에 꽉 차게(둘레 여백). 그림이 없으면 원점을 가운데에 4배로.</summary>
@@ -106,6 +129,7 @@ internal sealed class AnimationStage : Control
         finally { scene.Background = background; }
         ImageUtil.CopyToBitmap(_buffer, _bitmap!);
         g.DrawImage(_bitmap!, new Rect(0, 0, pw, ph), new Rect(0, 0, pw / scaling, ph / scaling));
+        DrawDropPreview(g, scene, scaling, pw, ph);
 
         // 고른 오브젝트: 테두리(자손은 옅게 — 그룹을 고르면 묶인 그림이 보이게)와 지금 도구의 손잡이
         _quads = AnimRenderer.Layout(scene, _ed.Frame, View(1));
@@ -121,6 +145,24 @@ internal sealed class AnimationStage : Control
         if (scene.Objects.Count == 0)
             AppTheme.DrawText(g, UiStrings.Anim_StageEmpty, new Avalonia.Point(12, 10), AppTheme.DimTextBrush, 12);
         else AppTheme.DrawText(g, UiStrings.Anim_StageHint, new Avalonia.Point(8, Bounds.Height - 20), AppTheme.DimTextBrush, 11);
+    }
+
+    /// <summary>끌어 놓기 미리보기: 미리보기 오브젝트만 든 장면(지금 장면의 카메라 그대로)을 반투명으로 그리고 테두리를 두른다.</summary>
+    private void DrawDropPreview(DrawingContext g, AnimScene scene, double scaling, int pw, int ph)
+    {
+        if (_dropPreview is not { Count: > 0 } preview) return;
+        var ghost = new AnimScene { Fps = scene.Fps, Perspective = scene.Perspective, CameraDistance = scene.CameraDistance, Objects = [.. preview] };
+        if (_dropBuffer is null || _dropBuffer.Width != pw || _dropBuffer.Height != ph)
+        {
+            _dropBuffer = new PixelImage(pw, ph);
+            _dropBitmap?.Dispose();
+            _dropBitmap = ImageUtil.NewBitmap(pw, ph);
+        }
+        AnimRenderer.Render(ghost, _ed.Frame, _dropBuffer, View(scaling));
+        ImageUtil.CopyToBitmap(_dropBuffer, _dropBitmap!);
+        using (g.PushOpacity(0.6))
+            g.DrawImage(_dropBitmap!, new Rect(0, 0, pw, ph), new Rect(0, 0, pw / scaling, ph / scaling));
+        foreach (var quad in AnimRenderer.Layout(ghost, _ed.Frame, View(1))) DrawQuad(g, quad, SelectPen);
     }
 
     private static bool IsDescendant(AnimScene scene, AnimObject o, AnimObject ancestor)

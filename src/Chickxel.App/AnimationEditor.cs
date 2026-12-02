@@ -22,7 +22,7 @@ internal sealed record AnimationImport(string Name, SpriteProject? Project, IRea
 internal sealed class AnimationEditor : DialogBase
 {
     private AnimScene _scene = new();
-    private readonly Func<Visual, string, AnimationImport?> _loadFile;
+    private readonly Func<Visual, string, bool, AnimationImport?> _loadFile;
     private readonly Func<IReadOnlyList<AnimationSource>> _documents;
     private readonly Action<IReadOnlyList<PixelImage>, IReadOnlyList<int>, string> _openAsDocument;
     private readonly Func<string?> _folder;
@@ -61,12 +61,12 @@ internal sealed class AnimationEditor : DialogBase
     private long _mergeTime;
     private const int UndoLimit = 200;
 
-    /// <param name="loadFile">파일을 읽는다(Chickxel 문서는 문서로, 그림·움직이는 그림은 프레임으로 — 못 읽으면 알리고 null).</param>
+    /// <param name="loadFile">파일을 읽는다(경로, 묻는 창·알림을 띄울지 — Chickxel 문서는 문서로, 그림·움직이는 그림은 프레임으로, 못 읽으면 null).</param>
     /// <param name="documents">넣을 수 있는 열린 문서들.</param>
     /// <param name="openAsDocument">그린 프레임을 새 문서 탭으로 연다(프레임, 프레임 길이 ms, 이름).</param>
     /// <param name="folder">파일 고르기를 시작할 폴더.</param>
     /// <param name="browser">가져오기 칸의 파일 브라우저(두 번 누른 파일·끌어 온 파일을 넣음 — 메인 창이 만들어 이름 바꾸기·지우기 알림을 이어 줌).</param>
-    public AnimationEditor(Func<Visual, string, AnimationImport?> loadFile,
+    public AnimationEditor(Func<Visual, string, bool, AnimationImport?> loadFile,
         Func<IReadOnlyList<AnimationSource>> documents, Action<IReadOnlyList<PixelImage>, IReadOnlyList<int>, string> openAsDocument, Func<string?> folder,
         FileBrowserPanel browser)
         : base(UiStrings.Anim_Title)
@@ -300,19 +300,23 @@ internal sealed class AnimationEditor : DialogBase
             Ui.Button(VectorIcon.Save, UiStrings.Anim_Save, (_, _) => Dispatcher.UIThread.Post(() => SaveFile(false))),
             Ui.Button(UiStrings.Anim_SaveAs, (_, _) => Dispatcher.UIThread.Post(() => SaveFile(true)))));
 
-        // 그림 파일 끌어 놓기(창·탭 어디든) = 오브젝트로 넣기
+        // 그림 파일 끌어 놓기(창·탭 어디든) = 오브젝트로 넣기. 무대 위에서는 놓을 자리에 반투명 미리보기를 보이고 그 자리에 넣는다
         DragDrop.SetAllowDrop(this, true);
         AddRootHandler(DragDrop.DragOverEvent, (_, e) =>
         {
             e.Handled = true;
-            e.DragEffects = DroppedFiles(e).Count > 0 ? DragDropEffects.Copy : DragDropEffects.None;
+            var files = DroppedFiles(e);
+            e.DragEffects = files.Count > 0 ? DragDropEffects.Copy : DragDropEffects.None;
+            ShowDropPreview(files, StagePoint(e));
         });
+        AddRootHandler(DragDrop.DragLeaveEvent, (_, _) => ClearDropPreview());
         AddRootHandler(DragDrop.DropEvent, (_, e) =>
         {
             e.Handled = true;
+            ClearDropPreview();
             var files = DroppedFiles(e);
             // 무대에 놓으면 놓은 자리에, 다른 곳이면 무대 가운데
-            var at = e.GetPosition(_stage) is var p && new Rect(_stage.Bounds.Size).Contains(p) ? _stage.ScenePoint(p) : (Vector?)null;
+            var at = StagePoint(e) is { } p ? _stage.ScenePoint(p) : (Vector?)null;
             if (files.Count > 0) Dispatcher.UIThread.Post(() => AddFiles(files, at));
         });
         AddRootHandler(KeyDownEvent, OnKey);
@@ -553,67 +557,135 @@ internal sealed class AnimationEditor : DialogBase
         AddFiles(paths);
     }
 
-    /// <summary>파일들을 오브젝트로 넣는다. <paramref name="at"/>(장면 좌표)이 있으면 그 자리에(여럿이면 조금씩 비껴).</summary>
+    /// <summary>파일들을 오브젝트로 넣는다. <paramref name="at"/>(장면 좌표)이 있으면 그 자리에(여럿이면 조금씩 비껴 — <see cref="DropOffset"/>).</summary>
     private void AddFiles(IReadOnlyList<string> paths, Vector? at = null)
     {
         int n = 0;
         foreach (var path in paths)
         {
-            if (_loadFile(this, path) is not { } loaded) continue;
-            Vector? place = at is { } p ? p + new Vector(n * 4, n * 4) : null;
+            if (_loadFile(this, path, true) is not { } loaded || ImportObjects(loaded) is not { Count: > 0 } objects) continue;
+            if (at is { } p) Place(Roots(objects, DropOffset(n)), p);
             n++;
-            if (loaded.Project is { } project) AddProject(project, place);
-            else AddObject(loaded.Frames, loaded.Durations, loaded.Name, place);
+            AddImported(objects, loaded.Project);
         }
     }
+
+    /// <summary>여러 파일을 한 번에 놓을 때 <paramref name="index"/>번째 파일을 비끼는 거리(장면 좌표).</summary>
+    private static Vector DropOffset(int index) => new(index * 4, index * 4);
 
     private static List<string> DroppedFiles(DragEventArgs e)
         => e.DataTransfer.TryGetFiles()?.Select(f => f.TryGetLocalPath()).OfType<string>()
             .Where(p => Path.GetExtension(p).ToLowerInvariant() is ".png" or ".gif" or ".webp" or ".apng" or ".jpg" or ".jpeg" or ".bmp" or ".chickxel").ToList() ?? [];
 
-    /// <summary>그림을 오브젝트로 넣는다(피벗 = 그림 가운데, 위치 = <paramref name="at"/> 또는 무대 가운데, 맨 앞).</summary>
-    private void AddObject(IReadOnlyList<PixelImage> frames, IReadOnlyList<int> durations, string name, Vector? at = null)
+    /// <summary>
+    /// 읽은 파일을 넣을 오브젝트로 만든다(장면에는 아직 넣지 않음). Chickxel 문서는 레이어 그대로(<see cref="AnimProjectImport"/> — 맨 위 단계 레이어마다
+    /// 뿌리 오브젝트, 그 아래 레이어 나무 그대로, 캔버스 피벗이 장면 원점), 그림은 오브젝트 하나(피벗 = 그림 가운데, 위치 = 장면 원점).
+    /// </summary>
+    private static List<AnimObject> ImportObjects(AnimationImport loaded)
     {
-        if (frames.Count == 0) return;
-        var o = new AnimObject
+        if (loaded.Project is { } project) return AnimProjectImport.FromProject(project);
+        var frames = loaded.Frames;
+        if (frames.Count == 0) return [];
+        return
+        [
+            new AnimObject
+            {
+                Name = loaded.Name,
+                Frames = [.. frames],
+                FrameDurations = [.. Enumerable.Range(0, frames.Count).Select(i => i < loaded.Durations.Count ? Math.Max(1, loaded.Durations[i]) : 100)],
+                PivotX = frames[0].Width / 2f,
+                PivotY = frames[0].Height / 2f,
+            },
+        ];
+    }
+
+    /// <summary>뿌리 오브젝트와 놓기 전 위치(+ <paramref name="offset"/>) — <see cref="Place"/>로 놓을 자리만큼 옮긴다.</summary>
+    private static List<(AnimObject Root, Vector Base)> Roots(IEnumerable<AnimObject> objects, Vector offset)
+        => [.. objects.Where(o => o.ParentId is null)
+            .Select(o => (o, new Vector(o.BaseValue(AnimProperty.PositionX), o.BaseValue(AnimProperty.PositionY)) + offset))];
+
+    /// <summary>뿌리 오브젝트를 <paramref name="at"/>(장면 좌표)으로 옮긴다: 그림은 피벗이, 문서는 캔버스 피벗이 그 자리에 온다.</summary>
+    private static void Place(IEnumerable<(AnimObject Root, Vector Base)> roots, Vector at)
+    {
+        foreach (var (root, start) in roots)
         {
-            Name = UniqueName(name),
-            Frames = [.. frames],
-            FrameDurations = [.. Enumerable.Range(0, frames.Count).Select(i => i < durations.Count ? Math.Max(1, durations[i]) : 100)],
-            PivotX = frames[0].Width / 2f,
-            PivotY = frames[0].Height / 2f,
-        };
-        if (at is { } p)
-        {
-            o.Values[AnimProperty.PositionX] = (float)Math.Round(p.X, 1);
-            o.Values[AnimProperty.PositionY] = (float)Math.Round(p.Y, 1);
+            root.Values[AnimProperty.PositionX] = (float)Math.Round(start.X + at.X, 1);
+            root.Values[AnimProperty.PositionY] = (float)Math.Round(start.Y + at.Y, 1);
         }
-        Change(null, () => _scene.Objects.Add(o));
-        Select(o);
     }
 
     /// <summary>
-    /// Chickxel 문서를 레이어 그대로 넣는다(<see cref="AnimProjectImport"/>): 맨 위 단계 레이어마다 뿌리 오브젝트, 그 아래 레이어 나무 그대로.
-    /// 문서의 캔버스 피벗을 <paramref name="at"/>(없으면 장면 원점)에 둔다. 장면이 비어 있었으면 유닛당 픽셀을 그 문서 값으로. 첫 뿌리를 고른다.
+    /// 만든 오브젝트를 장면 맨 앞에 넣고 첫 뿌리를 고른다. 그림 오브젝트 이름은 겹치지 않게 바꾼다. 문서이고 장면이 비어 있었으면 유닛당 픽셀을 그 문서 값으로.
     /// </summary>
-    private void AddProject(SpriteProject project, Vector? at)
+    private void AddImported(List<AnimObject> objects, SpriteProject? project)
     {
-        var objects = AnimProjectImport.FromProject(project);
-        if (objects.Count == 0) return;
-        var roots = objects.Where(o => o.ParentId is null).ToList();
-        if (at is { } p)
-            foreach (var root in roots)
-            {
-                root.Values[AnimProperty.PositionX] = (float)Math.Round(root.BaseValue(AnimProperty.PositionX) + p.X, 1);
-                root.Values[AnimProperty.PositionY] = (float)Math.Round(root.BaseValue(AnimProperty.PositionY) + p.Y, 1);
-            }
+        if (project is null)
+            foreach (var o in objects) o.Name = UniqueName(o.Name);
         bool first = _scene.Objects.Count == 0;
         Change(null, () =>
         {
             _scene.Objects.AddRange(objects);
-            if (first) _scene.PixelsPerUnit = project.Sprite.PixelsPerUnit;
+            if (first && project is not null) _scene.PixelsPerUnit = project.Sprite.PixelsPerUnit;
         });
-        Select(roots[0]);
+        Select(objects.First(o => o.ParentId is null));
+    }
+
+    /// <summary>열린 문서를 레이어 그대로 넣는다(문서의 캔버스 피벗이 <paramref name="at"/>, 없으면 장면 원점에).</summary>
+    private void AddProject(SpriteProject project, Vector? at)
+    {
+        var objects = AnimProjectImport.FromProject(project);
+        if (objects.Count == 0) return;
+        if (at is { } p) Place(Roots(objects, default), p);
+        AddImported(objects, project);
+    }
+
+    // ───────────── 끌어 놓기 미리보기 ─────────────
+
+    /// <summary>미리보기를 만든 파일 목록(줄바꿈으로 이음 — 같으면 다시 읽지 않음)과 그 뿌리 오브젝트(놓기 전 위치).</summary>
+    private string? _dropKey;
+    private List<(AnimObject Root, Vector Base)> _dropRoots = [];
+
+    /// <summary>끄는 자리의 무대 좌표(무대 밖이면 null).</summary>
+    private Avalonia.Point? StagePoint(DragEventArgs e)
+        => e.GetPosition(_stage) is var p && new Rect(_stage.Bounds.Size).Contains(p) ? p : null;
+
+    /// <summary>
+    /// 끄는 파일이 무대 위에 있으면 놓을 때와 같은 오브젝트를 그 자리에 반투명으로 보인다(<see cref="AddFiles"/>와 같은 만들기·자리). 파일은 처음 한 번만
+    /// 묻지 않고 읽는다(<c>interactive: false</c>). 무대 밖이면 미리보기를 지운다.
+    /// </summary>
+    private void ShowDropPreview(IReadOnlyList<string> files, Avalonia.Point? onStage)
+    {
+        if (onStage is not { } screen || files.Count == 0)
+        {
+            ClearDropPreview();
+            return;
+        }
+        var key = string.Join('\n', files);
+        if (key != _dropKey)
+        {
+            _dropKey = key;
+            var objects = new List<AnimObject>();
+            _dropRoots = [];
+            int n = 0;
+            foreach (var path in files)
+            {
+                if (_loadFile(this, path, false) is not { } loaded || ImportObjects(loaded) is not { Count: > 0 } imported) continue;
+                _dropRoots.AddRange(Roots(imported, DropOffset(n)));
+                n++;
+                objects.AddRange(imported);
+            }
+            _stage.DropPreview = objects;
+        }
+        Place(_dropRoots, _stage.ScenePoint(screen));
+        _stage.InvalidateVisual();
+    }
+
+    private void ClearDropPreview()
+    {
+        if (_dropKey is null) return;
+        _dropKey = null;
+        _dropRoots = [];
+        _stage.DropPreview = null;
     }
 
     // ───────────── 가져오기 칸(파일 · 열린 문서) ─────────────

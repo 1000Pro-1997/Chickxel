@@ -55,23 +55,24 @@ public sealed partial class MainForm
 
     /// <summary>
     /// 애니메이션에 넣을 파일을 읽는다: Chickxel 문서(.chickxel 등)는 문서로(레이어 그대로 넣음 — 열려 있으면 그 탭의 지금 내용), 그림·움직이는 그림은
-    /// 프레임으로(캔버스 끌어 놓기와 같은 풀기). 못 읽으면 알리고 null.
+    /// 프레임으로(캔버스 끌어 놓기와 같은 풀기). 못 읽으면 null. <paramref name="interactive"/>면 묻는 창·알림을 띄우고 열린 문서의 떠 있는 선택을 내려놓는다.
+    /// false(끌어 놓기 미리보기)면 묻지 않고 기본 설정으로 읽으며 문서를 바꾸지 않는다.
     /// </summary>
-    private AnimationImport? LoadAnimationFile(Visual owner, string path)
+    private AnimationImport? LoadAnimationFile(Visual owner, string path, bool interactive)
     {
         var name = Path.GetFileNameWithoutExtension(path);
         if (SpriteProject.IsProjectFile(path))
         {
             if (TryGetOpenDocument(path, out var open))
             {
-                if (ReferenceEquals(open, _ctx.Project)) _ctx.CommitFloating();
+                if (interactive && ReferenceEquals(open, _ctx.Project)) _ctx.CommitFloating();
                 return new AnimationImport(name, open, [], []);
             }
-            return ReadProject(path, interactive: true, out _) is { } read ? new AnimationImport(name, read.Project, [], []) : null;
+            return ReadProject(path, interactive, out _) is { } read ? new AnimationImport(name, read.Project, [], []) : null;
         }
-        if (DecodeMedia(owner, path, interactive: true, out var message, out bool cancelled) is not { } anim)
+        if (DecodeMedia(owner, path, interactive, out var message, out bool cancelled) is not { } anim)
         {
-            if (!cancelled) Ui.Error(owner, message);
+            if (!cancelled && interactive) Ui.Error(owner, message);
             return null;
         }
         return new AnimationImport(name, null, anim.Images, anim.DurationsMs);
