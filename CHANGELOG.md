@@ -2,6 +2,13 @@
 
 When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This English file is the original; write the same section in Korean in `CHANGELOG.ko.md` with the same heading (`## vX.Y.Z (date)`). Optional `CHANGELOG.<language>.md` files use the same headings. Inside a section, give each change a one-line summary subheading (`### Subheading`) followed directly by two to five short bullet points (`- Sentence`). The release notes and the app's update window read these version sections, preferring the selected UI language and falling back to English.
 
+## v1.14.162 (2026-12-03)
+
+### Eight more UI languages
+- Simplified Chinese, Traditional Chinese, Japanese, Spanish, Brazilian Portuguese, German, French and Russian now ship with the app. Pick one in Preferences > General > Display language and restart.
+- On first launch Chickxel picks the language that matches your computer, including another region of the same language (for example Portuguese from Portugal opens in Brazilian Portuguese).
+- These languages can still be edited cell by cell with a translation CSV, and a cell whose English text changes in an update shows English until it is translated again.
+
 ## v1.14.161 (2026-12-03)
 
 ### Big tools open as workspace tabs

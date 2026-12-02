@@ -9,3 +9,5 @@ docs/catalog/** -text
 src/Chickxel.Core/Scripting/Official/** -text
 # 셸 스크립트는 Windows 체크아웃을 WSL·Linux에서 그대로 실행할 수 있게 LF로 둔다(CRLF면 sh가 읽지 못함).
 *.sh text eol=lf
+# 내장 번역 CSV는 칸 안의 줄바꿈(LF)이 문구 그대로라 줄 끝을 바꾸지 않는다(CRLF로 바뀌면 영어 원문과 달라져 번역이 영어로 돌아감).
+src/Chickxel.App/Localization/Languages/** -text

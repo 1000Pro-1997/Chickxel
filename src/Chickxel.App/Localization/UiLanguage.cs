@@ -5,18 +5,22 @@ using Chickxel.Core.Localization;
 
 namespace Chickxel.App.Localization;
 
-/// <summary>고를 수 있는 화면 언어. <see cref="Csv"/> = 언어 폴더에 그 언어의 CSV가 있음(내장 언어면 그 위에 덮어씀).</summary>
-public sealed record UiLanguageInfo(string Code, string Name, bool BuiltIn, bool Csv)
+/// <summary>
+/// 고를 수 있는 화면 언어. <see cref="Csv"/> = 언어 폴더에 그 언어의 CSV가 있음(내장·함께 담은 언어면 그 위에 덮어씀).
+/// <see cref="Bundled"/> = 앱에 번역 CSV를 담아 내보내는 언어(<see cref="UiLanguage.Bundled"/>).
+/// </summary>
+public sealed record UiLanguageInfo(string Code, string Name, bool BuiltIn, bool Csv, bool Bundled = false)
 {
     /// <summary>언어 목록에 보일 이름.</summary>
-    public string Label => BuiltIn
+    public string Label => BuiltIn || Bundled
         ? Csv ? UiStrings.FormatLanguage_WithCsv(Name) : Name
         : $"{Name} ({Code})";
 }
 
 /// <summary>
-/// 화면 언어. 내장 언어 = 한국어(기본 리소스)·영어(*.en.resx). 언어 폴더(<see cref="Folder"/>)의 <c>&lt;언어 코드&gt;.csv</c>는
-/// 같은 코드의 내장 언어 위에 덮어쓰고(지우면 내장 문구로 돌아감), 내장에 없는 코드면 새 언어가 된다(빈 칸은 영어).
+/// 화면 언어. 내장 언어 = 한국어(기본 리소스)·영어(*.en.resx). 함께 담은 언어(<see cref="Bundled"/>) = 앱에 넣은 번역 CSV(<c>Localization/Languages</c>).
+/// 언어 폴더(<see cref="Folder"/>)의 <c>&lt;언어 코드&gt;.csv</c>는 같은 코드의 내장·함께 담은 언어 위에 덮어쓰고(지우면 원래 문구로 돌아감),
+/// 그 밖의 코드면 새 언어가 된다(빈 칸은 영어).
 /// 앱이 뜨기 전에 한 번 정한다(정적 필드에 담긴 문구도 있으므로 바꾸면 다시 시작).
 /// </summary>
 public static class UiLanguage
@@ -25,6 +29,16 @@ public static class UiLanguage
     public const string English = "en";
 
     private static readonly (string Code, string Name)[] BuiltIns = [(Korean, "한국어"), (English, "English")];
+
+    /// <summary>
+    /// 앱에 번역 CSV를 담아 내보내는 언어(코드, 그 언어로 쓴 이름) — 목록에 이 순서로 보인다. 파일 = <c>Localization/Languages/&lt;코드&gt;.csv</c>.
+    /// 칸마다 번역한 영어 원문(#source)을 적어 두어, 앱에서 영어 문구가 바뀌면 그 문구는 다시 번역할 때까지 영어로 보인다.
+    /// </summary>
+    public static readonly (string Code, string Name)[] Bundled =
+    [
+        ("zh-Hans", "简体中文"), ("zh-Hant", "繁體中文"), ("ja", "日本語"), ("es", "Español"),
+        ("pt-BR", "Português (Brasil)"), ("de", "Deutsch"), ("fr", "Français"), ("ru", "Русский"),
+    ];
 
     /// <summary>번역할 문구 표(CSV 키의 앞부분)와 그 리소스.</summary>
     private static readonly (string Table, ResourceManager Resources)[] Tables =
@@ -53,7 +67,7 @@ public static class UiLanguage
 
     private static string CsvPath(string code) => Path.Combine(Folder, code + ".csv");
 
-    /// <summary>내장 언어와 언어 폴더의 CSV 언어(코드 순).</summary>
+    /// <summary>내장 언어, 함께 담은 언어, 언어 폴더의 CSV 언어(코드 순).</summary>
     public static IReadOnlyList<UiLanguageInfo> Available()
     {
         var custom = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
@@ -62,17 +76,25 @@ public static class UiLanguage
             foreach (var path in Directory.EnumerateFiles(Folder, "*.csv"))
             {
                 var code = Path.GetFileNameWithoutExtension(path);
-                if (!TranslationCsv.IsValidCode(code) || ReadFile(code) is not { Column: { } column }) continue;
+                if (!TranslationCsv.IsValidCode(code)) continue;
+                if (IsBuiltIn(code) || IsBundled(code))
+                {
+                    custom[code] = code; // 이름은 내장·함께 담은 것을 쓰므로 읽지 않는다.
+                    continue;
+                }
+                if (ReadUserFile(code) is not { Column: { } column }) continue;
                 custom[code] = column.Name;
             }
         }
         var list = BuiltIns.Select(b => new UiLanguageInfo(b.Code, b.Name, true, custom.Remove(b.Code))).ToList();
+        list.AddRange(Bundled.Select(b => new UiLanguageInfo(b.Code, b.Name, false, custom.Remove(b.Code), true)));
         list.AddRange(custom.OrderBy(c => c.Key, StringComparer.OrdinalIgnoreCase).Select(c => new UiLanguageInfo(c.Key, c.Value, false, true)));
         return list;
     }
 
     /// <summary>
-    /// 컴퓨터 언어(<paramref name="system"/>, 예: "pt-BR" → "pt-BR"·"pt" 순)에 맞는 언어 코드. 맞는 것이 없으면 영어.
+    /// 컴퓨터 언어(<paramref name="system"/>, 예: "zh-TW" → "zh-TW"·"zh-Hant"·"zh" 순)에 맞는 언어 코드.
+    /// 정확히 맞는 것이 없으면 같은 언어의 다른 지역(예: "pt-PT" → "pt-BR"), 그것도 없으면 영어.
     /// </summary>
     public static string Detect(CultureInfo system, IReadOnlyList<UiLanguageInfo> available)
     {
@@ -80,6 +102,9 @@ public static class UiLanguage
         {
             if (available.FirstOrDefault(l => Same(l.Code, c.Name)) is { } match) return match.Code;
         }
+        var language = system.TwoLetterISOLanguageName;
+        if (language.Length > 0 && available.FirstOrDefault(l => l.Code.StartsWith(language + "-", StringComparison.OrdinalIgnoreCase)) is { } region)
+            return region.Code;
         return English;
     }
 
@@ -92,7 +117,8 @@ public static class UiLanguage
         bool builtIn = IsBuiltIn(code);
         var overlay = TranslationCsv.IsValidCode(code) ? LoadOverlay(code) : null;
         if (!builtIn && overlay is null) code = English;
-        Current = builtIn ? BuiltIns.First(b => Same(b.Code, code)).Code : code;
+        Current = builtIn ? BuiltIns.First(b => Same(b.Code, code)).Code
+            : Bundled.FirstOrDefault(b => Same(b.Code, code)).Code ?? code;
         var english = CultureInfo.GetCultureInfo(English);
         CultureInfo culture;
         try
@@ -131,26 +157,60 @@ public static class UiLanguage
     }
 
     /// <summary>
-    /// 언어 폴더의 <c>&lt;코드&gt;.csv</c>: 그 코드의 열(없으면 첫 언어 열)과 번역할 때의 영어 원문(<see cref="TranslationCsv.SourceColumn"/> — 예전 파일에는 없어 null).
-    /// 없거나 읽지 못하면 null.
+    /// 이 언어의 번역: 함께 담은 CSV 위에 언어 폴더의 <c>&lt;코드&gt;.csv</c>를 칸마다 덮은 것(언어 열 — 없으면 첫 언어 열)과
+    /// 칸마다 번역할 때의 영어 원문(<see cref="TranslationCsv.SourceColumn"/> — 예전 파일에는 없어 빠짐). 둘 다 없거나 읽지 못하면 null.
     /// </summary>
     private static (TranslationColumn? Column, IReadOnlyDictionary<string, string>? Source)? ReadFile(string code)
+    {
+        var user = ReadUserFile(code);
+        var bundled = Bundled.FirstOrDefault(b => Same(b.Code, code));
+        if (bundled.Code is null || ReadBundled(bundled.Code) is not { Column: { } shipped } file) return user;
+        if (user is not { Column: { } mine } own) return file;
+        var values = new Dictionary<string, string>(shipped.Values, StringComparer.Ordinal);
+        var source = new Dictionary<string, string>(file.Source ?? new Dictionary<string, string>(), StringComparer.Ordinal);
+        foreach (var (key, value) in mine.Values)
+        {
+            values[key] = value;
+            if (own.Source is not null && own.Source.TryGetValue(key, out var was)) source[key] = was;
+            else source.Remove(key);
+        }
+        return (new TranslationColumn(bundled.Code, bundled.Name, values), source);
+    }
+
+    /// <summary>언어 폴더의 <c>&lt;코드&gt;.csv</c>(<see cref="ReadFile"/> 참고). 없거나 읽지 못하면 null.</summary>
+    private static (TranslationColumn? Column, IReadOnlyDictionary<string, string>? Source)? ReadUserFile(string code)
     {
         var path = CsvPath(code);
         if (!File.Exists(path)) return null;
         try
         {
             using var reader = new StreamReader(path, Encoding.UTF8);
-            var sheet = TranslationCsv.Read(reader);
-            var column = sheet.Columns.FirstOrDefault(c => Same(c.Code, code)) ?? sheet.Columns.FirstOrDefault();
-            var source = sheet.Notes.FirstOrDefault(n => Same(n.Code, TranslationCsv.SourceColumn))?.Values;
-            return (column, source);
+            return ReadSheet(reader, code);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
         {
             return null;
         }
     }
+
+    /// <summary>앱에 담은 <c>&lt;코드&gt;.csv</c>. 없으면 null.</summary>
+    private static (TranslationColumn? Column, IReadOnlyDictionary<string, string>? Source)? ReadBundled(string code)
+    {
+        using var stream = typeof(UiLanguage).Assembly.GetManifestResourceStream($"Chickxel.Languages.{code}.csv");
+        if (stream is null) return null;
+        using var reader = new StreamReader(stream, Encoding.UTF8);
+        return ReadSheet(reader, code);
+    }
+
+    private static (TranslationColumn? Column, IReadOnlyDictionary<string, string>? Source) ReadSheet(TextReader reader, string code)
+    {
+        var sheet = TranslationCsv.Read(reader);
+        var column = sheet.Columns.FirstOrDefault(c => Same(c.Code, code)) ?? sheet.Columns.FirstOrDefault();
+        var source = sheet.Notes.FirstOrDefault(n => Same(n.Code, TranslationCsv.SourceColumn))?.Values;
+        return (column, source);
+    }
+
+    private static bool IsBundled(string code) => Bundled.Any(b => Same(b.Code, code));
 
     /// <summary>
     /// 지금도 맞는 번역만: 원문을 적어 둔 칸은 그 원문이 지금 영어 문구와 같을 때만 남긴다(앱에서 문구를 고치면 그 번역은 영어로 돌아감).
@@ -239,7 +299,7 @@ public static class UiLanguage
         foreach (var lang in Available())
         {
             var values = lang.BuiltIn ? BuiltInValues(lang.Code) : new Dictionary<string, string>(StringComparer.Ordinal);
-            var file = lang.Csv ? ReadFile(lang.Code) : null;
+            var file = lang.Csv || lang.Bundled ? ReadFile(lang.Code) : null;
             if (file is { Column: { } column })
             {
                 if (lang.BuiltIn)
@@ -301,17 +361,22 @@ public static class UiLanguage
                 continue;
             }
             var builtIn = BuiltIns.FirstOrDefault(b => Same(b.Code, column.Code));
-            var code = builtIn.Code ?? column.Code;
-            var baseValues = builtIn.Code is null ? null : BuiltInValues(code);
+            var bundled = Bundled.FirstOrDefault(b => Same(b.Code, column.Code));
+            var code = builtIn.Code ?? bundled.Code ?? column.Code;
+            // 내장·함께 담은 언어는 그 문구와 다른 칸만 담는다(함께 담은 번역은 지금도 맞는 것만 — 바뀐 영어 문구의 새 번역은 담음).
+            Dictionary<string, string>? baseValues = null;
+            if (builtIn.Code is not null) baseValues = BuiltInValues(code);
+            else if (bundled.Code is not null && ReadBundled(code) is { Column: { } shipped } file)
+                baseValues = FreshValues(shipped.Values, file.Source, english ??= EnglishValues());
             var values = column.Values
                 .Where(v => knownSet.Contains(v.Key) && (baseValues is null || !baseValues.TryGetValue(v.Key, out var b) || b != v.Value))
                 .ToDictionary(v => v.Key, v => v.Value, StringComparer.Ordinal);
-            var name = builtIn.Code is null ? column.Name : builtIn.Name;
+            var name = builtIn.Name ?? bundled.Name ?? column.Name;
             var target = CsvPath(code);
             // 이름만 대소문자가 다른 같은 언어 파일도 덮어쓴다(macOS·Linux는 다른 파일로 봄).
             foreach (var old in Directory.EnumerateFiles(Folder, "*.csv").Where(p => Same(Path.GetFileNameWithoutExtension(p), code)))
                 File.Delete(old);
-            if (values.Count > 0 || builtIn.Code is null)
+            if (values.Count > 0 || baseValues is null && builtIn.Code is null)
             {
                 // 새 언어는 번역마다 그때의 영어 원문을 함께 적어 둔다 — 앱에서 그 영어 문구가 바뀌면 그 번역은 영어로 보이고, 다음에 받은 CSV에서 다시 번역할 칸이 된다.
                 var columns = new List<TranslationColumn> { new(code, name, values) };

@@ -44,6 +44,8 @@
     <EmbeddedResource Include="Assets\Help\shots\*.webp" LogicalName="Chickxel.Help.shots.%(Filename)%(Extension)" WithCulture="false" />
     <!-- 튜토리얼 예시 파일(MainForm.ExtractTutorialFile가 앱 폴더 Tutorial로 꺼냄): 효과 쓰기의 예시 픽셀 그림, 픽셀 아트로의 AI 그림 흉내 JPG(GuideShots tutorial-assets로 다시 만듦). -->
     <EmbeddedResource Include="Assets\Tutorial\*" LogicalName="Chickxel.Tutorial.%(Filename)%(Extension)" WithCulture="false" />
+    <!-- 앱에 담아 내보내는 번역(UiLanguage.Bundled): 언어마다 번역 CSV 하나(언어 열 + 번역한 영어 원문 #source 열). -->
+    <EmbeddedResource Include="Localization\Languages\*.csv" LogicalName="Chickxel.Languages.%(Filename)%(Extension)" WithCulture="false" />
   </ItemGroup>
 
   <!-- Windows 탐색기 썸네일 처리기(src/Chickxel.ThumbnailProvider, zig cc로 만든 네이티브 DLL): publish.sh·publish.bat이 만들어 경로를 넘긴다.
