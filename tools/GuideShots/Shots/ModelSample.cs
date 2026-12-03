@@ -212,6 +212,39 @@ internal static class ModelSample
     }
 
     /// <summary>
+    /// 노란 스포츠카(<c>car.glb</c> — 재질 색만): 노란 차체 위 검은 줄무늬 둘, 어두운 창문, 검은 바퀴, 흰 앞등·빨간 뒷등. 얇은 줄무늬·창문 테두리가
+    /// 가장자리 다듬기의 평균으로 섞이는지 보는 대표 색 비교용.
+    /// </summary>
+    public static string Car(string dir)
+    {
+        var g = new Glb();
+        const int Paint = 0, Stripe = 1, Glass = 2, Tire = 3, Head = 4, Tail = 5;
+        var wheels = new[] { (-0.62f, 0.38f), (-0.62f, -0.38f), (0.66f, 0.38f), (0.66f, -0.38f) }
+            .SelectMany(p => Box(new(p.Item1, 0.17f, p.Item2), new(0.34f, 0.34f, 0.14f)));
+        var meshes = new List<string>
+        {
+            g.Mesh("Car",
+            [
+                (Paint, Box(new(0, 0.3f, 0), new(1.9f, 0.3f, 0.8f)).Concat(Box(new(-0.12f, 0.58f, 0), new(0.9f, 0.26f, 0.7f)))),
+                (Stripe, Box(new(0.12f, 0.452f, 0.09f), new(1.66f, 0.01f, 0.07f)).Concat(Box(new(0.12f, 0.452f, -0.09f), new(1.66f, 0.01f, 0.07f)))
+                    .Concat(Box(new(-0.12f, 0.712f, 0.09f), new(0.9f, 0.01f, 0.07f))).Concat(Box(new(-0.12f, 0.712f, -0.09f), new(0.9f, 0.01f, 0.07f)))),
+                (Glass, Box(new(0.335f, 0.58f, 0), new(0.02f, 0.18f, 0.6f)).Concat(Box(new(-0.12f, 0.6f, 0.355f), new(0.76f, 0.16f, 0.01f)))
+                    .Concat(Box(new(-0.12f, 0.6f, -0.355f), new(0.76f, 0.16f, 0.01f)))),
+                (Tire, wheels),
+                (Head, Box(new(0.955f, 0.36f, 0.28f), new(0.01f, 0.08f, 0.16f)).Concat(Box(new(0.955f, 0.36f, -0.28f), new(0.01f, 0.08f, 0.16f)))),
+                (Tail, Box(new(-0.955f, 0.36f, 0.28f), new(0.01f, 0.08f, 0.16f)).Concat(Box(new(-0.955f, 0.36f, -0.28f), new(0.01f, 0.08f, 0.16f)))),
+            ]),
+        };
+        var mats = string.Join(",",
+            Material("Paint", 0.95f, 0.65f, 0.02f), Material("Stripe", 0.02f, 0.02f, 0.025f), Material("Glass", 0.05f, 0.09f, 0.16f),
+            Material("Tire", 0.03f, 0.03f, 0.03f), Material("Head", 1f, 1f, 0.9f), Material("Tail", 0.8f, 0.02f, 0.02f));
+        const string nodes = "\"nodes\":[{\"name\":\"Car\",\"mesh\":0}],\"scenes\":[{\"nodes\":[0]}],\"scene\":0";
+        var path = Path.Combine(dir, "car.glb");
+        File.WriteAllBytes(path, g.Build(nodes, $"\"meshes\":[{string.Join(",", meshes)}],\"materials\":[{mats}]"));
+        return path;
+    }
+
+    /// <summary>
     /// 유리 수조(<c>aquarium.glb</c>): 나무 받침 위 유리 상자(KHR_materials_transmission·KHR_materials_ior), 안에 반투명 물(BLEND)과 모래·물풀·물고기,
     /// 위에 검은 뚜껑. 유리·물 너머로 바탕이 비쳐 반투명 픽셀이 생긴다(반투명 없애기 비교용).
     /// </summary>

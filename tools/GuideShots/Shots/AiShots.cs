@@ -245,14 +245,14 @@ internal static class AiShots
     [Shot("ai-open")]
     public static void OpenChat(ShotKit k)
     {
-        var main = k.Main(Sample(k), width: 1280, height: 720);
+        var main = k.Main(Sample(k), width: 1600, height: 720);
         var button = ShotKit.All<Button>(main).First(b => ToolTip.GetTip(b)?.ToString()?.StartsWith(MainStrings.Menu_Ai_ToggleChat_226, StringComparison.Ordinal) == true);
         var aiMenu = ShotKit.All<MenuItem>(main).First(m => m.Header?.ToString()?.Replace("_", "").StartsWith("AI", StringComparison.Ordinal) == true);
         k.Click(aiMenu, settleMs: 500);
         var item = aiMenu.Items.OfType<MenuItem>().First(m => m.Header is Grid g
             && g.Children.OfType<TextBlock>().Any(t => t.Text?.StartsWith(MainStrings.Menu_Ai_ToggleChat_226, StringComparison.Ordinal) == true));
         var itemRect = PopupRect(item, main);
-        k.Save(main, crop: new Rect(0, 0, 1280, Math.Max(itemRect.Bottom + 80, 140)), marks: [button, aiMenu, itemRect]);
+        k.Save(main, crop: new Rect(0, 0, 1600, Math.Max(itemRect.Bottom + 80, 140)), marks: [button, aiMenu, itemRect]);
     }
 
     // ───────────── 설치와 로그인 ─────────────
@@ -429,17 +429,18 @@ internal static class AiShots
         ToolTip.SetIsOpen(chip, false);
         k.Settle(200);
 
-        // ⑫~⑭ 칩을 누르면: 큰 그림, "이미지 복사"·"이미지 저장…", "첨부 빼기".
+        // ⑫~⑭ 칩을 누르면: 큰 그림, "이미지 수정"·"이미지 복사"·"이미지 저장…", "첨부 빼기".
         k.Click(chip, settleMs: 500);
         var flyout = OpenPopups().Last();
         var content = (Control)flyout.Child!;
         var big = ShotKit.All<Image>(content).OrderByDescending(i => i.Bounds.Width * i.Bounds.Height).First();
+        var editImage = VisibleButton(content, UiStrings.Chat_ImageMarkup_Open);
         var copyImage = VisibleButton(content, UiStrings.Preview_Menu_CopyImage);
         var saveImage = VisibleButton(content, UiStrings.Image_SaveMenu);
         var remove = VisibleButton(content, UiStrings.S_ChatWindow_AddAttachment_1F581E4392);
         var flyRect = PopupRect(content, w);
         k.Save(w, "ai-chat-5", crop: inputArea.Union(flyRect.Inflate(10)).Intersect(new Rect(w.Bounds.Size)),
-            marks: [PopupRect(big, w), PopupRect(copyImage, w).Union(PopupRect(saveImage, w)), PopupRect(remove, w)], firstNumber: 12);
+            marks: [PopupRect(big, w), PopupRect(editImage, w).Union(PopupRect(copyImage, w)).Union(PopupRect(saveImage, w)), PopupRect(remove, w)], firstNumber: 12);
         flyout.IsOpen = false;
         k.Settle(200);
 

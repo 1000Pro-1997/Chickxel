@@ -324,8 +324,8 @@ internal static class ModelShots
     // ───────────── 픽셀 다듬기·외곽선 ─────────────
 
     /// <summary>
-    /// ① 색 수 ② 반투명 없애기 ③ 겉·바깥에 ④ 안쪽 겹침 ⑤ 오브젝트 경계 ⑥ 각진 곳·각도 ⑦ 색 바뀌는 곳·값 ⑧ 두께 ⑨ 선 색 방식 ⑩ 선 색(한 가지 색)
-    /// ⑪ 어둡게 할 정도 + 비교 그림(외곽선 종류·선 색·다듬기·색 바뀌는 곳·오브젝트 경계·유리).
+    /// ① 색 수 ② 반투명 없애기 ③ 외톨이 픽셀 없애기 ④ 겉·바깥에 ⑤ 안쪽 겹침 ⑥ 오브젝트 경계 ⑦ 각진 곳·각도 ⑧ 색 바뀌는 곳·값 ⑨ 두께 ⑩ 선 색 방식
+    /// ⑪ 선 색(한 가지 색) ⑫ 어둡게 할 정도 ⑬ L자 없애기 + 비교 그림(외곽선 종류·선 색·다듬기·색 바뀌는 곳·오브젝트 경계·유리·대표 색).
     /// </summary>
     [Shot("model-pixel")]
     public static void Pixel(ShotKit k)
@@ -340,10 +340,12 @@ internal static class ModelShots
             F<CheckBox>(w, "_colorEdgeOn").IsChecked = true;
             F<ComboBox>(w, "_outlineObjects").SelectedIndex = (int)ModelOutlineObjects.Nodes;
             F<ComboBox>(w, "_outlineColorMode").SelectedIndex = 0;
+            F<CheckBox>(w, "_strays").IsChecked = true;
+            F<CheckBox>(w, "_cleanCorners").IsChecked = true;
             WaitPreview();
             SaveRows(k, w, "model-pixel",
             [
-                (Row(w, "_colors"), [Up(w, ShotKit.FindText(w, UiStrings.Model_Colors), F<Control>(w, "_colors")), Up(w, F<Control>(w, "_hardAlpha"))]),
+                (Row(w, "_colors"), [Up(w, ShotKit.FindText(w, UiStrings.Model_Colors), F<Control>(w, "_colors")), Up(w, F<Control>(w, "_hardAlpha")), Up(w, F<Control>(w, "_strays"))]),
                 (Row(w, "_outer"), [Up(w, F<Control>(w, "_outer"), F<Control>(w, "_outside")), Up(w, F<Control>(w, "_inner"))]),
                 (Row(w, "_outlineObjects"), [Up(w, F<Control>(w, "_outlineObjects"))]),
                 (Row(w, "_creaseOn"), [Up(w, F<Control>(w, "_creaseOn"), F<Control>(w, "_crease")), Up(w, F<Control>(w, "_colorEdgeOn"), F<Control>(w, "_colorEdge"))]),
@@ -352,6 +354,7 @@ internal static class ModelShots
                     Up(w, ShotKit.FindText(w, UiStrings.Model_OutlineWidth), F<Control>(w, "_outlineWidth")), Up(w, F<Control>(w, "_outlineColorMode")),
                     Up(w, F<Control>(w, "_outlineColor")), Up(w, F<Control>(w, "_darken")),
                 ]),
+                (Row(w, "_cleanCorners"), [Up(w, F<Control>(w, "_cleanCorners"))]),
             ]);
         });
 
@@ -389,6 +392,16 @@ internal static class ModelShots
         var glass = new ModelRenderSettings { Width = 64, Height = 64, Yaw = 25, Pitch = 20, Supersample = 4, LightYaw = -40, LightPitch = 50, Ambient = 0.45f };
         Compare.Save(k, "model-pixel-compare-6", 4,
             Compare.Render(aquarium, glass, still), Compare.Render(aquarium, glass with { HardAlpha = true }, still));
+
+        // 대표 색: 노란 스포츠카(검은 줄무늬·어두운 창문)를 가장자리 다듬기 4×4로 — 평균(끔)과 대표 색(켬).
+        var car = ModelLoader.Load(ModelSample.Car(k.WorkDir));
+        var carLook = new ModelRenderSettings
+        {
+            Width = 64, Height = 64, Yaw = 35, Pitch = 25, Supersample = 4, HardAlpha = true, ShadeSteps = 3, Colors = 16,
+            OutlineOuter = true, OutlineInner = true, OutlineCrease = 60, OutlineColorMode = ModelOutlineColor.Darken, OutlineDarken = 0.55f,
+        };
+        Compare.Save(k, "model-pixel-compare-7", 4,
+            Compare.Render(car, carLook, still), Compare.Render(car, carLook with { DominantSamples = true }, still));
     }
 
     // ───────────── 프레임 ─────────────

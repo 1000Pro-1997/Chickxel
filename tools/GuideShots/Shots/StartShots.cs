@@ -169,7 +169,7 @@ internal static class StartShots
     }
 
     // 튜토리얼: ① 메뉴 줄의 학사모 단추, 튜토리얼 창 ② 대표 기능 카드 ③ 더 알아보기 ④ 잠긴 카드(효과 만들기) ⑤ 마친 카드 ⑥ 다시 보지 않기,
-    // 따라 하기 한 단계(레이어와 프레임의 첫 단계: 어둡게 덮은 화면과 말풍선).
+    // 따라 하기 한 단계(레이어와 프레임의 둘째 단계 — 첫 단계 "그리기 탭 누르기"를 넘긴 뒤: 어둡게 덮은 화면과 레이어 이름 칸의 말풍선).
     [Shot("start-tutorial")]
     public static void Tutorial(ShotKit k)
     {
@@ -207,6 +207,14 @@ internal static class StartShots
                 k.Settle(100);
             }
             if (!TutorialSpotlight.IsRunning) throw new InvalidOperationException("tutorial did not start");
+            // 첫 단계(그리기 작업 화면 탭 누르기)를 실제로 눌러 넘긴다.
+            var drawKind = Enum.Parse(typeof(MainForm).GetNestedType("Workspace", BindingFlags.NonPublic)!, "Draw");
+            k.Click((Control)ShotKit.Call(main, "WorkspaceTabOf", drawKind)!, settleMs: 300);
+            for (int i = 0; i < 30; i++)
+            {
+                TutorialSpotlight.Tick();
+                k.Settle(100);
+            }
             k.Save(main, "start-tutorial-3");
             TutorialSpotlight.Stop();
         }

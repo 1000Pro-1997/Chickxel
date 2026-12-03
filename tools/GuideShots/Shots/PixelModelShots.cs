@@ -128,7 +128,7 @@ internal static class PixelModelShots
     private static void Open(ShotKit k, MainForm m, PixelModel model, Action<Window> withWindow, Color32? primary = null)
     {
         var palettes = ShotKit.Get<ColorPanel>(m, "_colors").Palettes;
-        k.Dialog(() => new PixelModelDialog(model, primary ?? Stone, [Stone, StoneDark, Moss, Side], palettes, ColorPickerMode.Square, _ => "", () => []).ShowDialog(m), w =>
+        k.Dialog(() => new PixelModelDialog(model, primary ?? Stone, [Stone, StoneDark, Moss, Side], palettes, ColorPickerMode.Square, _ => "", () => [], exportPixels: _ => { }).ShowDialog(m), w =>
         {
             Wait(2000);
             withWindow(w);
@@ -275,9 +275,13 @@ internal static class PixelModelShots
 
     private static ListBoxItem ListItem(Window w, int index) => (ListBoxItem)F<ListBox>(w, "_list").Items[index]!;
 
-    /// <summary>캔버스 옆 작은 도구 막대(도구 칸을 담은 테두리).</summary>
+    /// <summary>캔버스 옆 도구 막대(맨 위 접기 단추부터 도구 칸까지 담은 가장 가까운 공통 조상).</summary>
     private static Control ToolBar(Window w)
-        => Avalonia.VisualTree.VisualExtensions.GetVisualAncestors(ShotKit.All<ToolSlotButton>(w).First()).OfType<Border>().First(b => b.Child is ScrollViewer);
+    {
+        var fold = F<Control>(w, "_foldLeft");
+        return Avalonia.VisualTree.VisualExtensions.GetVisualAncestors(ShotKit.All<ToolSlotButton>(w).First()).OfType<Control>()
+            .First(a => Avalonia.VisualTree.VisualExtensions.IsVisualAncestorOf(a, fold));
+    }
 
     /// <summary>제목이 <paramref name="title"/>인 묶음 상자(제목 = 상자 안 첫 글자).</summary>
     private static GroupBox Titled(Window w, string title)
@@ -333,6 +337,9 @@ internal static class PixelModelShots
                 Box(glb, w, 2),
                 Box(F<Control>(w, "_shapeTool"), w, 1),
                 Box(F<Control>(w, "_shapeFoot"), w),
+                ShotKit.Bounds(F<Control>(w, "_foldLeft"), w).Union(ShotKit.Bounds(F<Control>(w, "_foldPalette"), w)).Inflate(1),
+                Box(ShotKit.FindText(w, UiStrings.PixelModel_ExportPixels, ancestorControl: true), w, 2),
+                Box(ShotKit.All<Button>(w).First(b => b.IsVisible && ToolTip.GetTip(b) is string t && t.StartsWith(UiStrings.PixelModel_CanvasesPopOutTip[..8])), w, 2),
             ]);
         });
     }

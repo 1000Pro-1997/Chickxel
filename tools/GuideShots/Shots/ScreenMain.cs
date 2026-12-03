@@ -7,13 +7,14 @@ using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.VisualTree;
 using Chickxel.App;
+using Chickxel.App.Localization;
 using Chickxel.Core.Model;
 using static GuideShots.ScreenDemo;
 using static GuideShots.ScreenShot;
 
 namespace GuideShots;
 
-/// <summary>화면 구성: 전체 창, 위 막대, 숫자 칸, 도구 막대, 캔버스, 도구 설정, 상태 표시줄.</summary>
+/// <summary>화면 구성: 전체 창, 위 막대, 작업 화면 탭, 숫자 칸, 도구 막대, 캔버스, 도구 설정, 상태 표시줄.</summary>
 internal static class ScreenMainShots
 {
     /// <summary>화면 구성 장 첫 그림: 전체 창(애니메이션 프로젝트, 파일 브라우저 폴더 열림)과 영역마다 번호.</summary>
@@ -23,8 +24,7 @@ internal static class ScreenMainShots
         var main = OpenFolder(k);
         Build(k, main);
         k.Settle(300);
-        var tool = ShotKit.Get<Control>(main, "_cbToolName");
-        var bar = tool.GetVisualAncestors().OfType<Border>().First();
+        var bar = ShotKit.Get<Control>(main, "_helpContextBar");
         var menu = ShotKit.Find<Menu>(main);
         var toolbar = ToolbarColumn(main);
         var colors = ShotKit.Get<Control>(main, "_colors");
@@ -62,22 +62,21 @@ internal static class ScreenMainShots
         var focus = ShotKit.Get<ToggleButton>(main, "_cbFocus");
         var zoom = ShotKit.Get<Control>(main, "_cbZoom");
         var fit = ShotKit.Get<Control>(main, "_cbFit");
-        var tool = ShotKit.Get<TextBlock>(main, "_cbToolName");
-        var hint = ShotKit.Get<TextBlock>(main, "_cbHint");
-        var ai = ((Panel)fit.Parent!).Children.OfType<Button>().Last(b => b.IsVisible);
-        var bar = tool.GetVisualAncestors().OfType<Border>().First();
+        var ai = ShotKit.Get<Control>(main, "_tbChat");
+        var bar = ShotKit.Get<Control>(main, "_helpContextBar");
+        var tabs = (Control)WorkspaceTab(main, "Draw").Parent!;
         var views = U(main, grid, tiles, tiled, pivot, onion, (Control)focus.Parent!);
         var strip = ShotKit.Bounds(bar, main);
-        // 1: 위 막대 — ① 도구 이름 ② 사용법 ③ 보기 옵션 ④ 확대율 상자 ⑤ 맞추기 ⑥ AI 채팅(번호는 막대 위 여백에)
-        Shot(k, main, null, strip, [Above(TextRect(tool, main)), Above(TextRect(hint, main)), Above(views), Above(ShotKit.Bounds(zoom, main)), Above(ShotKit.Bounds(fit, main)), Above(ShotKit.Bounds(ai, main))],
+        // 1: 위 막대 — ① 작업 화면 탭 ② 보기 옵션 ③ 확대율 상자 ④ 맞추기 ⑤ AI(번호는 막대 위 여백에)
+        Shot(k, main, null, strip, [Above(ShotKit.Bounds(tabs, main)), Above(views), Above(ShotKit.Bounds(zoom, main)), Above(ShotKit.Bounds(fit, main)), Above(ShotKit.Bounds(ai, main))],
             only: [strip]);
 
-        // 2: 확대율 상자 우클릭 목록 ⑦(상자 왼쪽 아래를 눌러 목록이 상자를 가리지 않게) — 단추 줄과 목록만
+        // 2: 확대율 상자 우클릭 목록 ⑥(상자 왼쪽 아래를 눌러 목록이 상자를 가리지 않게) — 단추 줄과 목록만
         var row = U(main, grid, ai).Inflate(4);
         var z = ShotKit.Bounds(zoom, main);
         k.Click(main, new Point(z.X + 3, z.Bottom - 2), MouseButton.Right, settleMs: 500);
         var list = PopupArea(k, main) ?? throw new InvalidOperationException("no zoom list");
-        Shot(k, main, "screen-top-bar-2", row.Union(list).Inflate(6), [Pop(list)], 7, only: [row, list]);
+        Shot(k, main, "screen-top-bar-2", row.Union(list).Inflate(6), [Pop(list)], 6, only: [row, list]);
         PopupMenus.CloseAll();
         k.Settle(200);
 
@@ -138,8 +137,8 @@ internal static class ScreenMainShots
     }
 
     /// <summary>
-    /// 메뉴 줄 오른쪽 끝: ⑫ 갤러리 단추(손으로 저장한 뒤 반짝이는 모습 — 빛이 가장 밝고 별 둘이 뜬 3초째로 멈춰 둠),
-    /// ⑬ 계정 단추(가짜 서버로 로그인한 계정, 이름 뒤 레벨 칩).
+    /// 메뉴 줄 오른쪽 끝: ⑦ 갤러리 단추(손으로 저장한 뒤 반짝이는 모습 — 빛이 가장 밝고 별 둘이 뜬 3초째로 멈춰 둠),
+    /// ⑧ 계정 단추(가짜 서버로 로그인한 계정, 이름 뒤 레벨 칩).
     /// </summary>
     [Shot("screen-top-bar-menu")]
     public static void MenuButtons(ShotKit k)
@@ -157,8 +156,50 @@ internal static class ScreenMainShots
         var row = ShotKit.Bounds((Control)gallery.Parent!, main);
         var g = ShotKit.Bounds(gallery, main);
         var crop = new Rect(g.X - 160, row.Y, row.Right - (g.X - 160), row.Height);
-        Shot(k, main, null, crop, [g.Inflate(2), ShotKit.Bounds(account, main).Inflate(2)], 12, scale: 2);
+        Shot(k, main, null, crop, [g.Inflate(2), ShotKit.Bounds(account, main).Inflate(2)], 7, scale: 2);
     }
+
+    /// <summary>
+    /// 작업 화면 탭: 1 = ① 지금 보는 탭(그리기) ② 탭 안에 열린 도구(픽셀로 정리 — 밝은 글씨) ③ 따로 뜬 창으로 쓰는 도구(효과 만들기 — 이름 뒤 창 아이콘),
+    /// 2 = 열린 도구 탭의 우클릭 메뉴 ④ 창으로 떼기 ⑤ 도구 초기화.
+    /// </summary>
+    [Shot("screen-workspaces")]
+    public static void Workspaces(ShotKit k)
+    {
+        var main = Open(k);
+        Build(k, main);
+        ShotKit.Call(main, "OpenWorkspace", WorkspaceKind("Pixelate"));
+        k.Settle(800);
+        EffectMakerWindow.Open(main, Ctx(main), docked: false);
+        k.Settle(1000);
+        ShotKit.Call(main, "ShowWorkspace", WorkspaceKind("Draw"));
+        k.Hover(main, new Point(800, 500), 300);
+        k.Settle(300);
+        var draw = WorkspaceTab(main, "Draw");
+        var pixelate = WorkspaceTab(main, "Pixelate");
+        var maker = WorkspaceTab(main, "EffectMaker");
+        var b = ShotKit.Bounds(ShotKit.Get<Control>(main, "_helpContextBar"), main);
+        var strip = new Rect(b.X, b.Y, ShotKit.Bounds(maker, main).Right + 12 - b.X, b.Height);
+        Shot(k, main, null, strip, [Above(ShotKit.Bounds(draw, main)), Above(ShotKit.Bounds(pixelate, main)), Above(ShotKit.Bounds(maker, main))], only: [strip], scale: 2);
+
+        // 2: 열린 도구 탭(픽셀로 정리) 우클릭 메뉴
+        k.Click(pixelate, MouseButton.Right, settleMs: 500);
+        var menu = PopupArea(k, main) ?? throw new InvalidOperationException("no workspace tab menu");
+        var items = ShotKit.All<MenuItem>((Control)ShotKit.OpenPopups.Last().Child!).ToList();
+        MenuItem Item(string text) => items.First(i => i.Header as string == text);
+        Shot(k, main, "screen-workspaces-2", strip.Union(menu).Inflate(6),
+            [Pop(StartMenus.PopupRect(Item(UiStrings.Workspace_PopOut), main)), StartMenus.PopupRect(Item(UiStrings.Workspace_CloseTool), main)], 4, only: [strip, menu]);
+        PopupMenus.CloseAll();
+        k.Settle(200);
+    }
+
+    /// <summary>작업 화면 종류(MainForm.Workspace — 앱 안 형식이라 이름으로 찾음).</summary>
+    private static object WorkspaceKind(string name)
+        => Enum.Parse(typeof(MainForm).GetNestedType("Workspace", BindingFlags.NonPublic)!, name);
+
+    /// <summary>위 막대 왼쪽의 작업 화면 탭 하나.</summary>
+    private static Control WorkspaceTab(MainForm main, string name)
+        => (Control)ShotKit.Call(main, "WorkspaceTabOf", WorkspaceKind(name))!;
 
     /// <summary>숫자 칸(도구 설정의 브러시 크기) ①과 우클릭 자주 쓰는 값 목록 ②, 칸 오른쪽 끝 위/아래 단추 ③.</summary>
     [Shot("screen-common-controls")]
@@ -185,7 +226,7 @@ internal static class ScreenMainShots
             [Left(U(main, label, size)), listMark, ShotKit.Bounds(spin, main).Inflate(2)], only: [panel, list]);
     }
 
-    /// <summary>도구 막대: ① 폴더 단추 ② 묶음 칸 ③ 펼친 목록 ④ 저장 ⑤ 되돌리기 ⑥ 효과 목록 단추.</summary>
+    /// <summary>도구 막대: ① 폴더 단추 ② 묶음 칸 ③ 펼친 목록 ④ 저장 ⑤ 되돌리기 ⑥ 효과 목록 단추 ⑦ 팔레트 칸 접기 단추.</summary>
     [Shot("screen-toolbar")]
     public static void Toolbar(ShotKit k)
     {
@@ -197,6 +238,7 @@ internal static class ScreenMainShots
         var effects = ShotKit.Get<Control>(main, "_tbEffects");
         var save = ShotKit.Get<Control>(main, "_tbSave");
         var revert = ShotKit.Get<Control>(main, "_tbRevert");
+        var palette = ShotKit.Get<Control>(main, "_tbPalette");
         // 저장·되돌리기 단추가 켜지게 한 번 고친다(수정됨 상태).
         Ctx(main).Structural(() => Project(main).SetFrameDuration(0, 110));
         k.Settle(200);
@@ -204,9 +246,11 @@ internal static class ScreenMainShots
         var list = PopupArea(k, main) ?? throw new InvalidOperationException("no tool list");
         var column = ToolbarColumn(main);
         static Rect Corner(Rect r) => r.Inflate(new Thickness(8, 8, 1, 1));
+        // 위 칸과 붙은 단추는 번호를 왼쪽 여백에(위 단추 아이콘을 가리지 않게).
+        static Rect Side(Rect r) => r.Inflate(new Thickness(18, 1, 1, 1));
         Shot(k, main, null, column.Union(list).Inflate(8),
             [Corner(ShotKit.Bounds(files, main)), Corner(ShotKit.Bounds(group, main)), Pop(list), Corner(ShotKit.Bounds(save, main)), Corner(ShotKit.Bounds(revert, main)),
-             Corner(ShotKit.Bounds(effects, main))],
+             Side(ShotKit.Bounds(effects, main)), Side(ShotKit.Bounds(palette, main))],
             only: [column, list]);
     }
 
@@ -296,11 +340,11 @@ internal static class ScreenMainShots
             [TextRect(target, main).Inflate(new Thickness(14, 2, 2, 2)), U(main, presets), U(main, x, y), perFrame], 3, only: [crop2]);
     }
 
-    /// <summary>상태 표시줄: ① 좌표 ② 색 ③ 크기 ④ 프레임/레이어 ⑤ 확대율 ⑥ 저장 상태 ⑦ 안내.</summary>
+    /// <summary>상태 표시줄: ① 좌표 ② 색 ③ 크기 ④ 프레임/레이어 ⑤ 확대율 ⑥ 저장 상태 ⑦ 도구 이름 ⑧ 사용법 ⑨ 안내(오른쪽 끝).</summary>
     [Shot("screen-status-bar")]
     public static void StatusBar(ShotKit k)
     {
-        var main = Open(k);
+        var main = Open(k, width: 1360);
         Build(k, main);
         var canvas = ShotKit.Get<Control>(main, "_canvas");
         var c = ShotKit.Bounds(canvas, main);
@@ -308,16 +352,15 @@ internal static class ScreenMainShots
         var pos = ShotKit.Get<TextBlock>(main, "_stPos");
         var msg = ShotKit.Get<TextBlock>(main, "_stMessage");
         var bar = StatusBar(main);
-        var end = TextRect(msg, main);
         // 칸이 붙어 있어 번호를 칸 위(어두운 여백)에 둔다.
         static Rect Up(Rect r) => r.Inflate(new Thickness(3, 18, 1, 1));
-        var crop = new Rect(0, bar.Y, Math.Min(main.ClientSize.Width, end.Right + 30), bar.Height);
-        Shot(k, main, null, crop,
+        Shot(k, main, null, bar,
         [
             Up(ShotKit.Bounds(pos, main)), Up(U(main, ShotKit.Get<Control>(main, "_stColor"))), Up(U(main, ShotKit.Get<Control>(main, "_stSize"))),
             Up(U(main, ShotKit.Get<Control>(main, "_stFrame"))), Up(U(main, ShotKit.Get<Control>(main, "_stZoom"))),
-            Up(U(main, ShotKit.Get<Control>(main, "_stDirtyDot"), ShotKit.Get<Control>(main, "_stDirty"))), Up(end),
-        ], only: [crop]);
+            Up(U(main, ShotKit.Get<Control>(main, "_stDirtyDot"), ShotKit.Get<Control>(main, "_stDirty"))),
+            Up(TextRect(ShotKit.Get<TextBlock>(main, "_cbToolName"), main)), Up(TextRect(ShotKit.Get<TextBlock>(main, "_cbHint"), main)), Up(TextRect(msg, main)),
+        ], only: [bar]);
     }
 
     /// <summary>왼쪽 세로 도구 막대(폴더 단추부터 되돌리기 단추까지 감싼 세로 칸).</summary>

@@ -56,10 +56,10 @@ internal static class TilemapShots
         var canvas = Canvas(main);
         var c = ShotKit.Bounds(canvas, main);
         var options = ShotKit.Get<Control>(main, "_toolOptions");
-        // ① 타일 도구 ② 타일셋 패널 ③ 도구 쓰는 법 ④ 타일맵 보기 단추 ⑤ 도구 설정 타일 묶음 ⑥ 층 묶음 ⑦ 칸 정보
+        // ① 타일 도구 ② 타일셋 패널 ③ 도구 이름과 쓰는 법(상태 표시줄) ④ 타일맵 보기 단추 ⑤ 도구 설정 타일 묶음 ⑥ 층 묶음 ⑦ 칸 정보
         k.Save(main, marks:
         [
-            ShotKit.Get<Control>(main, "_tileToolBar"), Panel(main), ShotKit.Get<Control>(main, "_cbHint"),
+            ShotKit.Get<Control>(main, "_tileToolBar"), Panel(main), Union(main, ShotKit.Get<Control>(main, "_cbToolName"), ShotKit.Get<Control>(main, "_cbHint")),
             Union(main, ShotKit.Get<Control>(main, "_cbTileCells"), ShotKit.Get<Control>(main, "_cbTileAnim"), ShotKit.Get<Control>(main, "_cbTileView")),
             ShotKit.Get<Control>(options, "_tileBox"), ShotKit.Get<Control>(options, "_tileFloorBox"),
             HudRect(c),

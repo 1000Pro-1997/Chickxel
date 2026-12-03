@@ -65,11 +65,11 @@ internal static class LanguageShots
         {
             k.Save(w, crop: Area(w), marks: [Button(w, UiStrings.Language_Export), Button(w, UiStrings.Language_Import)]);
 
-            // "CSV로 언어 추가…"로 일본어 열을 더한 CSV를 넣은 뒤의 모습(파일 고르기 창 대신 같은 처리를 직접 부름).
+            // "CSV로 언어 추가…"로 이탈리아어 열을 더한 CSV를 넣은 뒤의 모습(파일 고르기 창 대신 같은 처리를 직접 부름 — 일본어 등은 앱에 담긴 언어라 새 언어 예로 이탈리아어).
             var csv = Path.Combine(k.WorkDir, "chickxel-translations.csv");
-            File.WriteAllText(csv, "key,ja\n#name,日本語\nUiStrings.Language_Title,言語\nUiStrings.Language_Export,翻訳CSVを書き出す…\nUiStrings.Language_Import,CSVから言語を追加…\n");
+            File.WriteAllText(csv, "key,it\n#name,Italiano\nUiStrings.Language_Title,Lingua\nUiStrings.Language_Export,Esporta CSV di traduzione…\nUiStrings.Language_Import,Aggiungi lingua da CSV…\n");
             var result = UiLanguage.ImportCsv(csv);
-            ShotKit.Call(w, "FillLanguages", "ja");
+            ShotKit.Call(w, "FillLanguages", "it");
             ShotKit.Get<TextBlock>(w, "_languageStatus").Text = string.Join("\n", result.Languages.Select(l => $"{l.Name} ({l.Code}): added {l.Count} strings."));
             ShotKit.Pump(300);
             var combo = Combo(w);

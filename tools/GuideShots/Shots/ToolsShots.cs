@@ -262,19 +262,18 @@ internal static class ToolsShots
     [Shot("tools-basics")]
     public static void Basics(ShotKit k)
     {
-        // 창을 좁혀 위 막대 안내·기본/보조색·도구 설정이 한 그림에 들어오게.
+        // 창을 좁혀 기본/보조색·도구 설정과 맨 아래 상태 표시줄의 도구 안내가 한 그림에 들어오게.
         App.Settings.RightWidth = 330;
-        var m = k.Main(ToolFileHelp.Sample(k), width: 1180, height: 720);
+        var m = k.Main(ToolFileHelp.Sample(k), width: 1440, height: 720);
         ToolFileHelp.HideFiles(k, m);
         ToolFileHelp.Tool(k, "연필");
         var colors = ShotKit.Get<ColorPanel>(m, "_colors");
         var primary = ShotKit.Get<Control>(colors, "_primarySlot");
         var secondary = ShotKit.Get<Control>(colors, "_secondarySlot");
         var erase = Opt<CheckBox>(m, "_rightErase");
+        var name = ShotKit.Get<TextBlock>(m, "_cbToolName");
         var hint = ShotKit.Get<TextBlock>(m, "_cbHint");
-        var options = ToolFileHelp.OptionsRect(m);
-        var crop = new Rect(0, 0, m.ClientSize.Width, Math.Max(options.Bottom, R(m, secondary).Bottom) + 8);
-        k.Save(m, crop: crop, marks: [primary, secondary, Lead(m, erase), Lead(TextRect(m, hint), 14, 0)]);
+        k.Save(m, crop: new Rect(0, 0, m.ClientSize.Width, m.ClientSize.Height), marks: [primary, secondary, Lead(m, erase), Lead(TextRect(m, name).Union(TextRect(m, hint)), 14, 0)]);
 
         // 2: 편집 메뉴의 외곽선·색 바꾸기·선 정리·뒤집기/회전·캔버스 크기.
         var edit = ShotKit.Find<Menu>(m).Items.OfType<MenuItem>().ElementAt(1);

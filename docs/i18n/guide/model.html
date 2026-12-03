@@ -8,6 +8,7 @@
 <tbody>
 <tr><td><a href="#model-open">{{model-open.1}}</a></td><td>{{model.p-open}}</td></tr>
 <tr><td><a href="#model-import">{{model-import.1}}</a></td><td>{{model.p-import}}</td></tr>
+<tr><td><a href="#model-import-ai">{{model-import-ai.1}}</a></td><td>{{model.p-import-ai}}</td></tr>
 <tr><td><a href="#model-view">{{model-view.1}}</a></td><td>{{model.p-view}}</td></tr>
 <tr><td><a href="#model-pixel">{{model-pixel.1}}</a></td><td>{{model.p-pixel}}</td></tr>
 <tr><td><a href="#model-frames">{{model-frames.1}}</a></td><td>{{model.p-frames}}</td></tr>
@@ -118,6 +119,34 @@
 <li>{{model-import.save-rules}}</li>
 </ul>
 
+<h3 id="model-import-ai">{{model-import-ai.1}}</h3>
+<p>{{model-import-ai.intro}}</p>
+<figure class="shot"><img src="{{root}}assets/guide/model-import-ai.png" alt="{{model-import-ai.alt}}" width="1600" height="932" loading="lazy"><figcaption>{{model-import-ai.caption}}</figcaption></figure>
+<ul class="marks">
+<li>{{model-import-ai.panel}}</li>
+<li>{{model-import-ai.button}}</li>
+<li>{{model-import-ai.result}}</li>
+</ul>
+<figure class="shot"><img src="{{root}}assets/guide/model-import-ai-2.png" alt="{{model-import-ai.alt2}}" width="522" height="56" loading="lazy"><figcaption>{{model-import-ai.caption2}}</figcaption></figure>
+<ul class="marks">
+<li>{{model-import-ai.window}}</li>
+</ul>
+<h4>{{model-import-ai.attach-title}}</h4>
+<p>{{model-import-ai.attach}}</p>
+<h4>{{model-import-ai.files-title}}</h4>
+<ul>
+<li>{{model-import-ai.save}}</li>
+<li>{{model-import-ai.same}}</li>
+<li>{{model-import-ai.continue}}</li>
+</ul>
+<h4>{{model-import-ai.rules-title}}</h4>
+<ul>
+<li>{{model-import-ai.axes}}</li>
+<li>{{model-import-ai.limits}}</li>
+<li>{{model-import-ai.view}}</li>
+<li>{{model-import-ai.tools}}</li>
+</ul>
+
 <h3 id="model-view">{{model-view.1}}</h3>
 <p>{{model-view.intro}}</p>
 <figure class="shot"><img src="{{root}}assets/guide/model-view.png" alt="{{model-view.alt}}" width="499" height="540" loading="lazy"><figcaption>{{model-view.caption}}</figcaption></figure>
@@ -164,6 +193,7 @@
 <tbody>
 <tr><td>{{model-pixel.colors}}</td><td>{{model-pixel.colors-does}}</td></tr>
 <tr><td>{{model-pixel.hard}}</td><td>{{model-pixel.hard-does}}</td></tr>
+<tr><td>{{model-pixel.strays}}</td><td>{{model-pixel.strays-does}}</td></tr>
 <tr><td>{{model-pixel.outer}}</td><td>{{model-pixel.outer-does}}</td></tr>
 <tr><td>{{model-pixel.inner}}</td><td>{{model-pixel.inner-does}}</td></tr>
 <tr><td>{{model-pixel.objects}}</td><td>{{model-pixel.objects-does}}</td></tr>
@@ -173,9 +203,11 @@
 <tr><td>{{model-pixel.mode}}</td><td>{{model-pixel.mode-does}}</td></tr>
 <tr><td>{{model-pixel.color}}</td><td>{{model-pixel.color-does}}</td></tr>
 <tr><td>{{model-pixel.darken}}</td><td>{{model-pixel.darken-does}}</td></tr>
+<tr><td>{{model-pixel.corners}}</td><td>{{model-pixel.corners-does}}</td></tr>
 </tbody>
 </table></div>
 <p>{{model-pixel.order}}</p>
+<p>{{model-pixel.presets-note}}</p>
 <h4>{{model-pixel.outline-title}}</h4>
 <figure class="shot"><img src="{{root}}assets/guide/model-pixel-compare.png" alt="{{model-pixel.compare-alt}}" width="848" height="288" loading="lazy"><figcaption>{{model-pixel.compare-caption}}</figcaption></figure>
 <p>{{model-pixel.compare}}</p>
@@ -194,6 +226,9 @@
 <h4>{{model-pixel.glass-title}}</h4>
 <figure class="shot"><img src="{{root}}assets/guide/model-pixel-compare-6.png" alt="{{model-pixel.compare6-alt}}" width="568" height="288" loading="lazy"><figcaption>{{model-pixel.compare6-caption}}</figcaption></figure>
 <p>{{model-pixel.compare6}}</p>
+<h4>{{model-pixel.dominant-title}}</h4>
+<figure class="shot"><img src="{{root}}assets/guide/model-pixel-compare-7.png" alt="{{model-pixel.compare7-alt}}" width="568" height="288" loading="lazy"><figcaption>{{model-pixel.compare7-caption}}</figcaption></figure>
+<p>{{model-pixel.compare7}}</p>
 
 <h3 id="model-frames">{{model-frames.1}}</h3>
 <p>{{model-frames.intro}}</p>
@@ -248,7 +283,7 @@
 <li>{{model-pixel3d.keep}}</li>
 </ul>
 <h4>{{model-pixel3d.parts-title}}</h4>
-<figure class="shot"><img src="{{root}}assets/guide/model-pixel3d.png" alt="{{model-pixel3d.alt}}" width="1500" height="912" loading="lazy"><figcaption>{{model-pixel3d.caption}}</figcaption></figure>
+<figure class="shot"><img src="{{root}}assets/guide/model-pixel3d.png" alt="{{model-pixel3d.alt}}" width="1500" height="912" loading="lazy"><figcaption>{{model-pixel3d.caption}} · {{model-pixel3d.caption-more}}</figcaption></figure>
 <ul class="marks">
 <li>{{model-pixel3d.m1}}</li>
 <li>{{model-pixel3d.m2}}</li>
@@ -266,6 +301,9 @@
 <li>{{model-pixel3d.m14}}</li>
 <li>{{model-pixel3d.m15}}</li>
 <li>{{model-pixel3d.m16}}</li>
+<li>⑰ {{model-pixel3d.fold}}</li>
+<li>{{model-pixel3d.m18}}</li>
+<li>⑲ {{model-pixel3d.popout}}</li>
 </ul>
 <h4>{{model-pixel3d.notes-title}}</h4>
 <ul>
@@ -447,6 +485,8 @@
 <li>{{model-pixel3d-preview.import}}</li>
 <li>{{model-pixel3d-preview.empty}}</li>
 </ul>
+<h4>{{model-pixel3d-preview.pixels-title}}</h4>
+<p>{{model-pixel3d-preview.pixels}}</p>
 <h4>{{model-pixel3d-preview.glb-title}}</h4>
 <ul>
 <li>{{model-pixel3d-preview.glb}}</li>

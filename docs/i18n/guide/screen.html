@@ -22,6 +22,7 @@
 <div class="table-wrap"><table>
 <thead><tr><th>{{screen.th-page}}</th><th>{{screen.th-role}}</th></tr></thead>
 <tbody>
+<tr><td>{{screen.page-workspaces}}</td><td>{{screen.page-workspaces.d}}</td></tr>
 <tr><td>{{screen.page-controls}}</td><td>{{screen.page-controls.d}}</td></tr>
 <tr><td>{{screen.page-view}}</td><td>{{screen.page-view.d}}</td></tr>
 <tr><td>{{screen.page-outside}}</td><td>{{screen.page-outside.d}}</td></tr>
@@ -38,15 +39,15 @@
 <p>{{screen.layout}}</p>
 
 <h3 id="screen-top-bar">{{screen-top-bar.1}}</h3>
-<figure class="shot"><img src="{{root}}assets/guide/screen-top-bar.png" alt="{{screen-top-bar.6.alt}}" width="1613" height="64" loading="lazy"><figcaption>{{screen-top-bar.7}}</figcaption></figure>
+<figure class="shot"><img src="{{root}}assets/guide/screen-top-bar.png" alt="{{screen-top-bar.6.alt}}" width="1613" height="66" loading="lazy"><figcaption>{{screen-top-bar.7}}</figcaption></figure>
 <p>{{screen-top-bar.2}}</p>
 <ul class="marks">
-<li>{{screen-top-bar.m-name}}</li>
-<li>{{screen-top-bar.m-hint}}</li>
+<li>{{screen-top-bar.m-tabs}}</li>
 <li>{{screen-top-bar.m-view}}</li>
 <li>{{screen-top-bar.m-zoom}}</li>
 <li>{{screen-top-bar.m-ai}}</li>
 </ul>
+<p>{{screen-top-bar.draw-only}}</p>
 <h4>{{screen-top-bar.menus}}</h4>
 <p>{{screen-top-bar.menus-intro}}</p>
 <div class="table-wrap"><table>
@@ -62,8 +63,9 @@
 <tr><td>{{screen-top-bar.menu-help}}</td><td>{{screen-top-bar.menu-help.d}}</td></tr>
 </tbody>
 </table></div>
+<p>{{screen-top-bar.menus-tabs}}</p>
 <h4>{{screen-top-bar.zoom}}</h4>
-<figure class="shot"><img src="{{root}}assets/guide/screen-top-bar-2.png" alt="{{screen-top-bar.8.alt}}" width="795" height="257" loading="lazy"><figcaption>{{screen-top-bar.9}}</figcaption></figure>
+<figure class="shot"><img src="{{root}}assets/guide/screen-top-bar-2.png" alt="{{screen-top-bar.8.alt}}" width="791" height="218" loading="lazy"><figcaption>{{screen-top-bar.9}}</figcaption></figure>
 <p>{{screen-top-bar.zoom-intro}}</p>
 <div class="table-wrap"><table>
 <thead><tr><th>{{screen-top-bar.th-control}}</th><th>{{screen-top-bar.th-result}}</th></tr></thead>
@@ -83,11 +85,69 @@
 <li>{{screen-top-bar.mb-update}}</li>
 </ul>
 
+<h3 id="screen-workspaces">{{screen-workspaces.1}}</h3>
+<figure class="shot"><img src="{{root}}assets/guide/screen-workspaces.png" alt="{{screen-workspaces.alt}}" width="1168" height="112" loading="lazy"><figcaption>{{screen-workspaces.cap}}</figcaption></figure>
+<p>{{screen-workspaces.lead}}</p>
+<ul class="marks">
+<li>{{screen-workspaces.m1}}</li>
+<li>{{screen-workspaces.m2}}</li>
+<li>{{screen-workspaces.m3}}</li>
+</ul>
+<p>{{screen-workspaces.narrow}}</p>
+<div class="table-wrap"><table>
+<thead><tr><th>{{screen-workspaces.th-tab}}</th><th>{{screen-workspaces.th-shows}}</th></tr></thead>
+<tbody>
+<tr><td>{{screen-workspaces.t-draw}}</td><td>{{screen-workspaces.t-draw.d}}</td></tr>
+<tr><td>{{screen-workspaces.t-anim}}</td><td>{{screen-workspaces.t-anim.d}}</td></tr>
+<tr><td>{{screen-workspaces.t-pixel3d}}</td><td>{{screen-workspaces.t-pixel3d.d}}</td></tr>
+<tr><td>{{screen-workspaces.t-model}}</td><td>{{screen-workspaces.t-model.d}}</td></tr>
+<tr><td>{{screen-workspaces.t-pixelate}}</td><td>{{screen-workspaces.t-pixelate.d}}</td></tr>
+<tr><td>{{screen-workspaces.t-maker}}</td><td>{{screen-workspaces.t-maker.d}}</td></tr>
+</tbody>
+</table></div>
+<h4>{{screen-workspaces.h-open}}</h4>
+<ul>
+<li>{{screen-workspaces.open-1}}</li>
+<li>{{screen-workspaces.open-2}}</li>
+<li>{{screen-workspaces.open-3}}</li>
+</ul>
+<h4>{{screen-workspaces.h-menu}}</h4>
+<figure class="shot"><img src="{{root}}assets/guide/screen-workspaces-2.png" alt="{{screen-workspaces.alt2}}" width="591" height="90" loading="lazy"><figcaption>{{screen-workspaces.cap2}}</figcaption></figure>
+<p>{{screen-workspaces.menu-intro}}</p>
+<ul class="marks">
+<li>{{screen-workspaces.m4}}</li>
+<li>{{screen-workspaces.m5}}</li>
+</ul>
+<p>{{screen-workspaces.no-close}}</p>
+<h4>{{screen-workspaces.h-other}}</h4>
+<ul>
+<li>{{screen-workspaces.o-alive}}</li>
+<li>{{screen-workspaces.o-bar}}</li>
+<li>{{screen-workspaces.o-keys}}</li>
+<li>{{screen-workspaces.o-drop}}</li>
+</ul>
+<h4>{{screen-workspaces.h-results}}</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>{{screen-workspaces.th-tab}}</th><th>{{screen-workspaces.th-flow}}</th></tr></thead>
+<tbody>
+<tr><td>{{UiStrings.Workspace_PixelModel}}</td><td>{{screen-workspaces.r-pixel3d}}</td></tr>
+<tr><td>{{UiStrings.Workspace_ModelImport}}</td><td>{{screen-workspaces.r-model}}</td></tr>
+<tr><td>{{UiStrings.Workspace_Pixelate}}</td><td>{{screen-workspaces.r-pixelate}}</td></tr>
+<tr><td>{{UiStrings.EffectMaker_Title}}</td><td>{{screen-workspaces.r-maker}}</td></tr>
+</tbody>
+</table></div>
+<h4>{{screen-workspaces.h-shared}}</h4>
+<ul>
+<li>{{screen-workspaces.sh-layout}}</li>
+<li>{{screen-workspaces.sh-colors}}</li>
+<li>{{screen-workspaces.sh-keys}}</li>
+</ul>
+
 <h3 id="screen-top-bar-view">{{screen-top-bar-view.1}}</h3>
-<figure class="shot"><img src="{{root}}assets/guide/screen-top-bar-3.png" alt="{{screen-top-bar.20.alt}}" width="1006" height="149" loading="lazy"><figcaption>{{screen-top-bar.21}}</figcaption></figure>
-<figure class="shot"><img src="{{root}}assets/guide/screen-top-bar-4.png" alt="{{screen-top-bar.22.alt}}" width="973" height="190" loading="lazy"><figcaption>{{screen-top-bar.23}}</figcaption></figure>
-<figure class="shot"><img src="{{root}}assets/guide/screen-top-bar-5.png" alt="{{screen-top-bar.24.alt}}" width="863" height="149" loading="lazy"><figcaption>{{screen-top-bar.25}}</figcaption></figure>
-<figure class="shot"><img src="{{root}}assets/guide/screen-top-bar-6.png" alt="{{screen-top-bar.26.alt}}" width="802" height="185" loading="lazy"><figcaption>{{screen-top-bar.27}}</figcaption></figure>
+<figure class="shot"><img src="{{root}}assets/guide/screen-top-bar-3.png" alt="{{screen-top-bar.20.alt}}" width="1002" height="140" loading="lazy"><figcaption>{{screen-top-bar.21}}</figcaption></figure>
+<figure class="shot"><img src="{{root}}assets/guide/screen-top-bar-4.png" alt="{{screen-top-bar.22.alt}}" width="971" height="178" loading="lazy"><figcaption>{{screen-top-bar.23}}</figcaption></figure>
+<figure class="shot"><img src="{{root}}assets/guide/screen-top-bar-5.png" alt="{{screen-top-bar.24.alt}}" width="870" height="142" loading="lazy"><figcaption>{{screen-top-bar.25}}</figcaption></figure>
+<figure class="shot"><img src="{{root}}assets/guide/screen-top-bar-6.png" alt="{{screen-top-bar.26.alt}}" width="813" height="176" loading="lazy"><figcaption>{{screen-top-bar.27}}</figcaption></figure>
 <p>{{screen-top-bar-view.lead}}</p>
 <h4>{{screen-top-bar-view.list}}</h4>
 <div class="table-wrap"><table>
@@ -129,7 +189,7 @@
 
 <h3 id="screen-outside-canvas">{{screen-outside-canvas.1}}</h3>
 <p>{{screen-outside-canvas.intro}}</p>
-<figure class="shot"><img src="{{root}}assets/guide/screen-top-bar-outside.png" alt="{{screen-top-bar.outside.alt}}" width="174" height="124" loading="lazy"><figcaption>{{screen-top-bar.outside.cap}}</figcaption></figure>
+<figure class="shot"><img src="{{root}}assets/guide/screen-top-bar-outside.png" alt="{{screen-top-bar.outside.alt}}" width="177" height="110" loading="lazy"><figcaption>{{screen-top-bar.outside.cap}}</figcaption></figure>
 <p>{{screen-top-bar.outside}}</p>
 <figure class="shot"><img src="{{root}}assets/guide/screen-top-bar-compare-outside.png" alt="{{screen-top-bar.outside-compare.alt}}" width="1306" height="644" loading="lazy"><figcaption>{{screen-top-bar.outside-compare.cap}}</figcaption></figure>
 <p>{{screen-top-bar.outside-compare}}</p>
@@ -176,7 +236,7 @@
 <p>{{screen-common-controls.tips-body}}</p>
 
 <h3 id="screen-toolbar">{{screen-toolbar.1}}</h3>
-<figure class="shot"><img src="{{root}}assets/guide/screen-toolbar.png" alt="{{screen-toolbar.6.alt}}" width="230" height="698" loading="lazy"><figcaption>{{screen-toolbar.7}}</figcaption></figure>
+<figure class="shot"><img src="{{root}}assets/guide/screen-toolbar.png" alt="{{screen-toolbar.6.alt}}" width="254" height="698" loading="lazy"><figcaption>{{screen-toolbar.7}}</figcaption></figure>
 <p>{{screen-toolbar.2}}</p>
 <h4>{{screen-toolbar.slots}}</h4>
 <p>{{screen-toolbar.slots-intro}}</p>
@@ -205,6 +265,7 @@
 <ul>
 <li>{{screen-toolbar.3}}</li>
 <li>{{screen-toolbar.effects}}</li>
+<li>{{screen-toolbar.palette}}</li>
 <li>{{screen-toolbar.5}}</li>
 <li>{{screen-toolbar.persist}}</li>
 </ul>
@@ -716,7 +777,7 @@
 <p>{{screen-tool-settings.modes-body}}</p>
 
 <h3 id="screen-status-bar">{{screen-status-bar.1}}</h3>
-<figure class="shot"><img src="{{root}}assets/guide/screen-status-bar.png" alt="{{screen-status-bar.3.alt}}" width="1038" height="57" loading="lazy"><figcaption>{{screen-status-bar.4}}</figcaption></figure>
+<figure class="shot"><img src="{{root}}assets/guide/screen-status-bar.png" alt="{{screen-status-bar.3.alt}}" width="1376" height="56" loading="lazy"><figcaption>{{screen-status-bar.4}}</figcaption></figure>
 <p>{{screen-status-bar.2}}</p>
 <div class="table-wrap"><table>
 <thead><tr><th>{{screen-status-bar.th-cell}}</th><th>{{screen-status-bar.th-shows}}</th></tr></thead>
@@ -727,6 +788,8 @@
 <tr><td>{{screen-status-bar.c-frame}}</td><td>{{screen-status-bar.c-frame.d}}</td></tr>
 <tr><td>{{screen-status-bar.c-zoom}}</td><td>{{screen-status-bar.c-zoom.d}}</td></tr>
 <tr><td>{{screen-status-bar.c-save}}</td><td>{{screen-status-bar.c-save.d}}</td></tr>
+<tr><td>{{screen-status-bar.c-tool}}</td><td>{{screen-status-bar.c-tool.d}}</td></tr>
+<tr><td>{{screen-status-bar.c-hint}}</td><td>{{screen-status-bar.c-hint.d}}</td></tr>
 <tr><td>{{screen-status-bar.c-msg}}</td><td>{{screen-status-bar.c-msg.d}}</td></tr>
 </tbody>
 </table></div>
