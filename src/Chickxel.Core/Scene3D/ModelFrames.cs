@@ -100,7 +100,7 @@ public static class ModelFrames
     /// <summary>
     /// 프레임을 모두 그린다(<paramref name="progress"/> = 끝낸 프레임 수). 돌려 보기는 프레임마다 <see cref="ModelRenderSettings.Yaw"/>에 그 프레임의 각도를 더한다.
     /// 카메라는 <paramref name="fit"/>(null이면 모든 자세를 담는 범위 — <see cref="Fit"/>)에 맞춘다.
-    /// 다듬기는 모두 그린 뒤: 반투명 없애기 → 색 줄이기(모든 프레임의 픽셀로 만든 팔레트 하나를 함께 씀 — 프레임마다 색이 흔들리지 않게) → 외곽선
+    /// 다듬기는 모두 그린 뒤: 반투명 없애기 → 색 줄이기(모든 프레임의 픽셀로 만든 팔레트 하나를 함께 씀 — 프레임마다 색이 흔들리지 않게) → 외톨이 픽셀 없애기 → 외곽선
     /// (자리는 프레임마다 그릴 때 찾아 두고 깊이·법선 층은 버려, 프레임이 많아도 메모리는 그림 수만큼).
     /// </summary>
     public static DecodedAnimation Render(ModelScene scene, ModelRenderSettings settings, ModelFrameOptions options, IProgress<int>? progress = null,
@@ -129,6 +129,12 @@ public static class ModelFrames
         {
             ct.ThrowIfCancellationRequested();
             ModelPixelPass.Remap(images, ModelPixelPass.Palette(images, settings.Colors), ct);
+            if (settings.RemoveStrayPixels)
+                foreach (var image in images)
+                {
+                    ct.ThrowIfCancellationRequested();
+                    ModelPixelPass.RemoveStrayPixels(image);
+                }
         }
         if (outlines != null)
             for (int i = 0; i < images.Length; i++)

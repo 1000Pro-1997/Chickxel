@@ -107,7 +107,8 @@ public static class ModelRenderer
     /// <para>
     /// 순서: <see cref="RenderLayers"/> → <see cref="ModelRenderSettings.HardAlpha"/>면 <see cref="ModelPixelPass.HardAlpha"/> →
     /// <see cref="ModelRenderSettings.Colors"/>가 있으면 이 그림 한 장만의 팔레트로 줄임(<see cref="ModelPixelPass.Palette"/> — 여러 프레임이 한 팔레트를
-    /// 나눠 쓰려면 <see cref="ModelFrames.Render"/>) → 외곽선(<see cref="ModelPixelPass.Outline"/>).
+    /// 나눠 쓰려면 <see cref="ModelFrames.Render"/>)과 그 뒤 <see cref="ModelRenderSettings.RemoveStrayPixels"/>면 <see cref="ModelPixelPass.RemoveStrayPixels"/> →
+    /// 외곽선(<see cref="ModelPixelPass.Outline"/>).
     /// </para>
     /// </summary>
     public static PixelImage Render(PosedMesh mesh, ModelRenderSettings settings, ModelBounds fit, CancellationToken ct = default)
@@ -115,7 +116,11 @@ public static class ModelRenderer
         var layers = RenderLayers(mesh, settings, fit, ct);
         var image = layers.Image;
         if (settings.HardAlpha) ModelPixelPass.HardAlpha(image);
-        if (settings.Colors > 0) ModelPixelPass.Remap(image, ModelPixelPass.Palette([image], settings.Colors));
+        if (settings.Colors > 0)
+        {
+            ModelPixelPass.Remap(image, ModelPixelPass.Palette([image], settings.Colors));
+            if (settings.RemoveStrayPixels) ModelPixelPass.RemoveStrayPixels(image);
+        }
         if (settings.HasOutline) ModelPixelPass.Outline(layers, settings);
         return image;
     }
@@ -153,6 +158,8 @@ public static class ModelRenderer
         public int Width { get; init; }
         public int Height { get; init; }
         public int Supersample { get; init; }
+        /// <summary>대표 색 고르기(<see cref="ModelRenderSettings.DominantSamples"/> — 표본이 하나뿐이면 뜻이 없어 끔).</summary>
+        public bool Dominant { get; init; }
         public float Yaw { get; init; }
         public float Pitch { get; init; }
         public float Roll { get; init; }
@@ -186,6 +193,7 @@ public static class ModelRenderer
                 Width = w,
                 Height = h,
                 Supersample = ss,
+                Dominant = s.DominantSamples && ss > 1,
                 Yaw = Finite(s.Yaw, 0),
                 Pitch = Math.Clamp(Finite(s.Pitch, 0), -90, 90),
                 Roll = Finite(s.Roll, 0),
@@ -1130,9 +1138,11 @@ public static class ModelRenderer
         /// 띠의 표본을 출력 픽셀로 모은다. 표본 색은 알파를 미리 곱한 값이고 불투명 표본의 알파는 1이다:
         /// 알파 = 표본 알파의 평균, 색 = 표본 색의 합 ÷ 알파의 합(가장자리가 어두워지지 않게 — 모두 불투명이면 덮인 표본만의 평균).
         /// 바탕이 불투명하면 비어 있는 몫(1 − 알파)만큼 바탕 색을 넣어 선형광에서 섞는다.
+        /// 대표 색 고르기(<see cref="Sanitized.Dominant"/>)면 덮음이 모델 픽셀 문턱(<see cref="ModelPixelPass.ModelCoverage"/>)에 못 미치는 픽셀은 바탕,
+        /// 넘는 픽셀은 가장 많은 표본 묶음(<see cref="DominantGroup"/>)만으로 그 묶음이 픽셀을 다 덮은 것처럼 섞는다.
         /// 덮인 픽셀(알파가 0이 아닌 표본이 있음)은 덮음(그런 표본의 비율 — 유리처럼 옅게 비친 곳도 모양으로 셈)·가장 가까운 표본의 깊이·대표 법선
         /// (덮인 표본 법선 중 그 평균에 가장 가까운 것 — 꺾인 곳에 걸친 픽셀도 두 면의 중간이 아니라 더 많이 덮은 면의 법선이라 각진 곳 선이 표본 수와
-        /// 상관없이 같은 문턱에서 나온다)도 채운다.
+        /// 상관없이 같은 문턱에서 나온다. 대표 색 고르기면 고른 묶음 안에서)도 채운다.
         /// </summary>
         private void Resolve(ModelRenderLayers layers, int oy0, int oy1, bool drawn, CancellationToken ct)
         {
@@ -1162,6 +1172,9 @@ public static class ModelRenderer
             var srgb = OkLab.SrgbFromLinear16;
             Span<Vector3> sampleNormals = stackalloc Vector3[64];
             Span<int> sampleIndex = stackalloc int[64];
+            Span<long> sampleKeys = stackalloc long[64], groupKeys = stackalloc long[64];
+            Span<int> groupCounts = stackalloc int[64];
+            bool dominant = _s.Dominant;
             for (int oy = oy0; oy < oy1; oy++)
             {
                 ct.ThrowIfCancellationRequested();
@@ -1194,12 +1207,29 @@ public static class ModelRenderer
                             sum += sn;
                         }
                     }
+                    int members = covered;
+                    bool filled = covered > 0 && (covered * 255 + n / 2) / n >= ModelPixelPass.ModelCoverage;
+                    if (dominant && filled)
+                    {
+                        members = DominantGroup(sampleIndex, sampleNormals, sampleKeys, covered, packedAlbedo, packedObjects, groupKeys, groupCounts);
+                        r = g = b = aSum = 0;
+                        sum = Vector3.Zero;
+                        for (int k = 0; k < members; k++)
+                        {
+                            ulong c = color[sampleIndex[k]];
+                            r += (uint)(c & 0xFFFF);
+                            g += (uint)((c >> 16) & 0xFFFF);
+                            b += (uint)((c >> 32) & 0xFFFF);
+                            aSum += (uint)(c >> AlphaShift);
+                            sum += sampleNormals[k];
+                        }
+                    }
                     if (covered > 0)
                     {
                         int at = outRow + ox;
                         int bestAt = 0;
                         float bestDot = Vector3.Dot(sampleNormals[0], sum);
-                        for (int k = 1; k < covered; k++)
+                        for (int k = 1; k < members; k++)
                         {
                             float d = Vector3.Dot(sampleNormals[k], sum);
                             if (d > bestDot)
@@ -1218,7 +1248,8 @@ public static class ModelRenderer
                         outNormal[at] = new Vector3(Vector3.Dot(best, _right), Vector3.Dot(best, _up), Vector3.Dot(best, _back));
                     }
                     Color32 result;
-                    if (covered == 0) result = bg;
+                    if (covered == 0 || dominant && !filled) result = bg;
+                    else if (dominant) result = Partial(r, g, b, aSum, members, bgOpaque, bgR, bgG, bgB, bg);
                     else if (aSum != (uint)covered * 0xFFFF) result = Partial(r, g, b, aSum, n, bgOpaque, bgR, bgG, bgB, bg);
                     else if (bgOpaque)
                     {
@@ -1240,7 +1271,46 @@ public static class ModelRenderer
             }
         }
 
-        /// <summary>반투명 표본이 섞인 픽셀: 미리 곱한 색 합 <paramref name="r"/>·<paramref name="g"/>·<paramref name="b"/>와 알파 합(16비트 단위) → 결과 색.</summary>
+        /// <summary>
+        /// 대표 색 고르기: 덮인 표본 <paramref name="covered"/>개를 바탕 색(채널마다 위 5비트 — 텍스처·꼭짓점 색의 작은 흔들림은 한 묶음)과 오브젝트가 같은 것끼리
+        /// 묶고, 가장 많은 묶음(같으면 먼저 나온 것)의 표본을 <paramref name="sampleIndex"/>·<paramref name="sampleNormals"/> 앞으로 모아 그 수를 돌려준다.
+        /// </summary>
+        private static int DominantGroup(Span<int> sampleIndex, Span<Vector3> sampleNormals, Span<long> keys, int covered, uint[] albedo, int[] objects,
+            Span<long> groupKeys, Span<int> groupCounts)
+        {
+            int groups = 0, best = 0;
+            for (int k = 0; k < covered; k++)
+            {
+                int s = sampleIndex[k];
+                uint a = albedo[s];
+                long key = ((long)(uint)objects[s] << 15) | ((a >> 9) & 0x7C00) | ((a >> 6) & 0x3E0) | ((a >> 3) & 0x1F);
+                keys[k] = key;
+                int at = 0;
+                while (at < groups && groupKeys[at] != key) at++;
+                if (at == groups)
+                {
+                    groupKeys[groups] = key;
+                    groupCounts[groups++] = 0;
+                }
+                if (++groupCounts[at] > groupCounts[best]) best = at;
+            }
+            long winner = groupKeys[best];
+            int m = 0;
+            for (int k = 0; k < covered; k++)
+            {
+                if (keys[k] != winner) continue;
+                (sampleIndex[m], sampleIndex[k]) = (sampleIndex[k], sampleIndex[m]);
+                (sampleNormals[m], sampleNormals[k]) = (sampleNormals[k], sampleNormals[m]);
+                (keys[m], keys[k]) = (keys[k], keys[m]);
+                m++;
+            }
+            return m;
+        }
+
+        /// <summary>
+        /// 반투명 표본이 섞인 픽셀(또는 대표 색 고르기에서 고른 묶음 — <paramref name="n"/> = 그 표본 수): 미리 곱한 색 합 <paramref name="r"/>·<paramref name="g"/>·<paramref name="b"/>와
+        /// 알파 합(16비트 단위) → 결과 색.
+        /// </summary>
         private static Color32 Partial(uint r, uint g, uint b, uint aSum, int n, bool bgOpaque, uint bgR, uint bgG, uint bgB, Color32 bg)
         {
             var srgb = OkLab.SrgbFromLinear16;

@@ -358,4 +358,54 @@ public class ModelPixelPassTests
             Assert.Equal(Line, lined[model.Right - 1 + k, midY]);
         }
     }
+
+    [Fact]
+    public void DominantSamples_PaintsOnlyFaceColorsWithCrispAlpha()
+    {
+        var blue = new Color32(0, 0, 255);
+        var mesh = Cube();
+        var fit = ModelRenderer.Bounds(mesh);
+        var s = Front(32, ss: 4) with { Yaw = 30 };
+        bool Pure(Color32 c) => c.A == 0 || c == Red || c == blue;
+        // 평균이면 면 사이·가장자리에 섞인 픽셀이 생긴다(이 시험이 뜻이 있는지 확인).
+        Assert.Contains(ModelRenderer.Render(mesh, s, fit).Pixels, c => !Pure(c));
+        var crisp = ModelRenderer.Render(mesh, s with { DominantSamples = true }, fit);
+        Assert.All(crisp.Pixels, c => Assert.True(Pure(c), c.ToHex()));
+        Assert.Contains(crisp.Pixels, c => c == Red);
+        Assert.Contains(crisp.Pixels, c => c == blue);
+    }
+
+    [Fact]
+    public void CleanCorners_TurnsStaircaseLineIntoDiagonal()
+    {
+        // 흰 바탕에 4방향으로 이어진 검은 계단(L자 꺾임 둘) — 색 바뀌는 곳 선은 더 어두운 쪽, 곧 계단 픽셀 모두에 생긴다.
+        const int w = 5, h = 5;
+        (int X, int Y)[] stair = [(0, 0), (1, 0), (1, 1), (2, 1), (2, 2)];
+        var layers = new ModelRenderLayers(new PixelImage(w, h), 0.01f, false);
+        for (int i = 0; i < w * h; i++)
+        {
+            layers.Coverage[i] = 255;
+            layers.Depth[i] = 0;
+            layers.Normal[i] = Vector3.UnitZ;
+            layers.Albedo[i] = new Color32(255, 255, 255);
+        }
+        foreach (var (x, y) in stair) layers.Albedo[y * w + x] = new Color32(0, 0, 0);
+        var s = new ModelRenderSettings { Width = w, Height = h, OutlineColorEdge = 10 };
+        static HashSet<int> Painted(int[] marks) => [.. marks.Where((_, k) => k % 2 == 0)];
+
+        Assert.Equal(stair.Select(p => p.Y * w + p.X).ToHashSet(), Painted(ModelPixelPass.FindOutline(layers, s)));
+        Assert.Equal(new HashSet<int> { 0, 1 * w + 1, 2 * w + 2 }, Painted(ModelPixelPass.FindOutline(layers, s with { OutlineCleanCorners = true })));
+    }
+
+    [Fact]
+    public void RemoveStrayPixels_ReplacesSpeckButKeepsDiagonalLine()
+    {
+        var img = new PixelImage(6, 6);
+        img.Clear(Green);
+        img[1, 4] = Red;
+        for (int k = 0; k < 3; k++) img[3 + k, k] = Red;
+        ModelPixelPass.RemoveStrayPixels(img);
+        Assert.Equal(Green, img[1, 4]);
+        for (int k = 0; k < 3; k++) Assert.Equal(Red, img[3 + k, k]);
+    }
 }

@@ -44,6 +44,12 @@ public sealed record ModelRenderSettings
     public int ShadeSteps { get; init; }
     /// <summary>픽셀마다 표본 수의 한 변(1 = 가장자리가 계단처럼 또렷, 2~8 = 그 제곱만큼 나눠 그려 평균 — 부드러운 가장자리).</summary>
     public int Supersample { get; init; } = 4;
+    /// <summary>
+    /// 대표 색 고르기(<see cref="Supersample"/>이 2 이상일 때): 픽셀의 표본을 모두 평균하지 않고, 바탕 색(재질·꼭짓점·텍스처 색 — 채널마다 위 5비트)과
+    /// 오브젝트가 같은 표본끼리 묶어 가장 많은 묶음의 표본만 평균한다. 덮인 표본이 절반 이상이면 그 묶음 색으로 칠하고, 아니면 빈 픽셀(바탕)로 둔다.
+    /// 모델 가장자리·색이 바뀌는 곳에 두 색을 섞은 중간 색이 생기지 않아 손으로 찍은 픽셀처럼 또렷하고(반투명 없애기도 저절로 됨), 같은 색 면의 명암은 부드럽게 남는다.
+    /// </summary>
+    public bool DominantSamples { get; init; }
     /// <summary>텍스처를 쓸지(끄면 재질 바탕 색만).</summary>
     public bool Textures { get; init; } = true;
     /// <summary>바탕(기본 투명).</summary>
@@ -55,6 +61,11 @@ public sealed record ModelRenderSettings
     public bool HardAlpha { get; init; }
     /// <summary>색 수(0 = 그대로, 2~64 = 그 수로 줄임 — 프레임이 여럿이면 모든 프레임이 한 팔레트). 외곽선 색은 따로(줄인 뒤 그림).</summary>
     public int Colors { get; init; }
+    /// <summary>
+    /// 외톨이 픽셀 없애기(<see cref="Colors"/>로 색을 줄일 때만): 위아래·양옆·대각선 이웃 여덟 중 같은 색이 하나도 없는 불투명 픽셀을 상하좌우 불투명 이웃에서
+    /// 가장 많은 색으로 바꾼다(이웃 색이 모두 다르면 그대로). 색 줄이기가 남기는 점 같은 잡티를 지운다 — 한 픽셀짜리 눈 반짝임 같은 것도 지워질 수 있다.
+    /// </summary>
+    public bool RemoveStrayPixels { get; init; }
     /// <summary>겉 외곽선: 모델과 빈 곳 사이.</summary>
     public bool OutlineOuter { get; init; }
     /// <summary>
@@ -83,6 +94,11 @@ public sealed record ModelRenderSettings
     public Color32 OutlineColor { get; init; } = new(24, 20, 28);
     /// <summary>어둡게 외곽선: 선 자리(바깥 선이면 붙은 모델 픽셀) 색의 밝기(OKLab L)를 이 비율만큼 줄인다(0~1, 0.5 = 절반).</summary>
     public float OutlineDarken { get; init; } = 0.5f;
+    /// <summary>
+    /// 외곽선 L자 모서리 없애기: 선이 꺾이는 곳에서 가로 이웃 하나·세로 이웃 하나와만 닿은 선 픽셀(L자 꺾임)을 칠하지 않아 선이 대각선으로 한 칸씩 이어지게 한다.
+    /// 모델 바깥 선 픽셀은 모델과 한 변 이하로 닿을 때만 뺀다(오목한 안쪽 모서리를 빼면 모델이 바탕에 두 변으로 드러남). 겉 외곽선 두께가 2 이상이면 쓰지 않는다.
+    /// </summary>
+    public bool OutlineCleanCorners { get; init; }
 
     /// <summary>외곽선을 하나라도 그리는지.</summary>
     [System.Text.Json.Serialization.JsonIgnore]

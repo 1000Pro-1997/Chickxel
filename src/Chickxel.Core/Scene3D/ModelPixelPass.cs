@@ -21,6 +21,9 @@ namespace Chickxel.Core.Scene3D;
 /// <item>오브젝트 경계 선: 이웃 모델 픽셀의 오브젝트(<see cref="ModelRenderLayers.Object"/> — <see cref="ModelRenderSettings.OutlineObjects"/>로 가름)가 다르면
 /// 겹침이든 맞닿음이든 먼 쪽 픽셀을 칠한다(안쪽 겹침선 다음, 각진 곳 선 앞).</item>
 /// <item>안쪽 겹침선·각진 곳 선·색 바뀌는 곳 선·오브젝트 경계 선은 늘 1px(두께는 겉 외곽선만).</item>
+/// <item>L자 모서리 없애기(<see cref="ModelRenderSettings.OutlineCleanCorners"/>, 겉 외곽선 두께 1일 때): 위 규칙으로 정한 선 픽셀 중 상하좌우 선 이웃이
+/// 가로 하나·세로 하나뿐인 픽셀(L자 꺾임)을 위→아래·왼→오른 차례로 뺀다(뺀 픽셀은 다음 픽셀의 이웃에서 빠짐 — 계단 선이 대각선 한 줄로 남는다).
+/// 모델 바깥 선 픽셀은 상하좌우 모델 이웃이 하나 이하일 때만 뺀다.</item>
 /// <item>색: 고정이면 <see cref="ModelRenderSettings.OutlineColor"/>(불투명), 어둡게면 선 자리 모델 픽셀(바깥 선이면 붙은 모델 픽셀) 색의 OKLab 밝기에
 /// 1 − <see cref="ModelRenderSettings.OutlineDarken"/>를 곱한 불투명 색.</item>
 /// <item>선 자리는 모두 칠하기 전 값(덮음·깊이·법선)으로 먼저 정하고, 색은 칠하기 전 그림에서 읽는다 — 그린 선이 다른 선을 만들지 않는다.</item>
@@ -29,8 +32,8 @@ namespace Chickxel.Core.Scene3D;
 /// </summary>
 public static class ModelPixelPass
 {
-    /// <summary>모델 픽셀로 볼 덮음.</summary>
-    private const byte ModelCoverage = 128;
+    /// <summary>모델 픽셀로 볼 덮음(대표 색 고르기가 칠할지 정하는 문턱도 같음).</summary>
+    internal const byte ModelCoverage = 128;
     /// <summary>안쪽 겹침선 문턱(맞춤 반지름 비율).</summary>
     private const float InnerThreshold = 0.05f;
     /// <summary>안쪽 겹침선 문턱에 더할 픽셀 크기 배수(작은 그림에서 오목한 곳·굽은 면의 픽셀 계단을 선으로 보지 않게).</summary>
@@ -114,6 +117,57 @@ public static class ModelPixelPass
         }
     }
 
+    /// <summary>
+    /// 외톨이 픽셀 없애기(<see cref="ModelRenderSettings.RemoveStrayPixels"/>): 여덟 이웃 중 같은 색이 없는 불투명 픽셀을 상하좌우 불투명 이웃에서 가장 많은 색
+    /// (같은 수면 왼·오·위·아래 순서로 먼저 센 색)으로 바꾼다. 둘 이상인 색이 없으면 그대로. 모든 픽셀을 바꾸기 전 그림으로 판단한다(바꾼 픽셀이 이웃 판단을 바꾸지 않음).
+    /// </summary>
+    public static void RemoveStrayPixels(PixelImage image)
+    {
+        ArgumentNullException.ThrowIfNull(image);
+        int w = image.Width, h = image.Height;
+        var src = image.Pixels;
+        var copy = (Color32[])src.Clone();
+        Span<Color32> near = stackalloc Color32[4];
+        for (int y = 0; y < h; y++)
+        {
+            for (int x = 0; x < w; x++)
+            {
+                int i = y * w + x;
+                var c = copy[i];
+                if (c.A != 255) continue;
+                bool alone = true;
+                for (int dy = -1; dy <= 1 && alone; dy++)
+                    for (int dx = -1; dx <= 1; dx++)
+                    {
+                        if (dx == 0 && dy == 0) continue;
+                        int nx = x + dx, ny = y + dy;
+                        if (nx < 0 || ny < 0 || nx >= w || ny >= h || copy[ny * w + nx] != c) continue;
+                        alone = false;
+                        break;
+                    }
+                if (!alone) continue;
+                int count = 0;
+                if (x > 0 && copy[i - 1].A == 255) near[count++] = copy[i - 1];
+                if (x < w - 1 && copy[i + 1].A == 255) near[count++] = copy[i + 1];
+                if (y > 0 && copy[i - w].A == 255) near[count++] = copy[i - w];
+                if (y < h - 1 && copy[i + w].A == 255) near[count++] = copy[i + w];
+                int best = -1, bestVotes = 1;
+                for (int a = 0; a < count; a++)
+                {
+                    int votes = 0;
+                    for (int b = 0; b < count; b++)
+                        if (near[b] == near[a]) votes++;
+                    if (votes > bestVotes)
+                    {
+                        bestVotes = votes;
+                        best = a;
+                    }
+                }
+                if (best >= 0) src[i] = near[best];
+            }
+        }
+    }
+
     /// <summary>설정대로 외곽선을 <see cref="ModelRenderLayers.Image"/>에 그린다(선 자리는 <paramref name="layers"/>의 덮음·깊이·법선, 색은 지금 그림에서).</summary>
     public static void Outline(ModelRenderLayers layers, ModelRenderSettings settings)
     {
@@ -145,6 +199,7 @@ public static class ModelPixelPass
         float colorEdge = float.IsFinite(settings.OutlineColorEdge) ? Math.Max(0, settings.OutlineColorEdge) : 0;
         bool objects = settings.OutlineObjects != ModelOutlineObjects.Off;
         if (settings.OutlineInner || crease > 0 || colorEdge > 0 || objects) FindEdges(layers, model, source, settings.OutlineInner, crease, colorEdge, objects);
+        if (settings.OutlineCleanCorners && !(settings.OutlineOuter && settings.OutlineWidth > 1)) CleanCorners(model, source, w, h);
         int count = 0;
         for (int i = 0; i < n; i++)
             if (source[i] >= 0) count++;
@@ -235,6 +290,33 @@ public static class ModelPixelPass
                     ring[i] = (byte)step;
                     source[i] = i;
                 }
+            }
+        }
+    }
+
+    /// <summary>
+    /// L자 모서리 없애기: 위→아래·왼→오른 차례로, 상하좌우 선 이웃이 가로 하나·세로 하나뿐인 선 픽셀을 뺀다(바로 반영 — 뺀 픽셀은 다음 픽셀의 이웃이 아님).
+    /// 두 이웃은 서로 대각선으로 닿아 있어 선이 끊기지 않는다. 모델 바깥 픽셀은 상하좌우 모델 이웃이 둘 이상이면(오목한 안쪽 모서리) 남긴다.
+    /// </summary>
+    private static void CleanCorners(bool[] model, int[] source, int w, int h)
+    {
+        for (int y = 0; y < h; y++)
+        {
+            int row = y * w;
+            for (int x = 0; x < w; x++)
+            {
+                int i = row + x;
+                if (source[i] < 0) continue;
+                int horizontal = (x > 0 && source[i - 1] >= 0 ? 1 : 0) + (x < w - 1 && source[i + 1] >= 0 ? 1 : 0);
+                int vertical = (y > 0 && source[i - w] >= 0 ? 1 : 0) + (y < h - 1 && source[i + w] >= 0 ? 1 : 0);
+                if (horizontal != 1 || vertical != 1) continue;
+                if (!model[i])
+                {
+                    int touching = (x > 0 && model[i - 1] ? 1 : 0) + (x < w - 1 && model[i + 1] ? 1 : 0)
+                                   + (y > 0 && model[i - w] ? 1 : 0) + (y < h - 1 && model[i + w] ? 1 : 0);
+                    if (touching > 1) continue;
+                }
+                source[i] = -1;
             }
         }
     }
