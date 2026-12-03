@@ -27,7 +27,7 @@ public sealed partial class SpriteProject
         if (undo.Count > maxSteps) undo.RemoveRange(0, undo.Count - maxSteps);
         if (redo.Count > maxSteps) redo.RemoveRange(0, redo.Count - maxSteps);
 
-        var images = new List<(PixelImage Image, Color32[]? Pixels)>();
+        var images = new List<(PixelImage Image, byte[]? Encoded)>();
         var seen = new HashSet<PixelImage>(ReferenceEqualityComparer.Instance);
         var snapshots = new HashSet<Snapshot>(ReferenceEqualityComparer.Instance);
         foreach (var img in _cels.Values)
@@ -35,9 +35,10 @@ public sealed partial class SpriteProject
         // 지금 캔버스 밖 그림: 프로젝트 파일에 들어 있으므로 셀처럼 내용 없이 번호만.
         foreach (var o in _overflow.Values)
             if (seen.Add(o.Image)) images.Add((o.Image, null));
+        // 기록에만 있는 그림은 지금 내용을 조각 형식으로 바로 떠 둔다(사본을 뜬 뒤 다시 옮겨 담지 않게)
         void AddImage(PixelImage img)
         {
-            if (seen.Add(img)) images.Add((img, (Color32[])img.Pixels.Clone()));
+            if (seen.Add(img)) images.Add((img, UndoHistoryIO.EncodeImage(img.Width, img.Height, img.Pixels)));
         }
         void AddSnapshot(Snapshot s)
         {
@@ -141,7 +142,7 @@ public sealed partial class SpriteProject
                     Id = ids.Of(i.Image),
                     W = i.Image.Width,
                     H = i.Image.Height,
-                    Blob = i.Pixels is { } px ? blobs.Put(UndoHistoryIO.EncodeImage(i.Image.Width, i.Image.Height, px)) : null,
+                    Blob = i.Encoded is { } data ? blobs.Put(data) : null,
                 }).ToList(),
             };
         }

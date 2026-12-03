@@ -33,6 +33,21 @@ public static class OkLab
     /// <summary>sRGB 채널 값(0~255) → 선형광(0~1). 화면에서 이웃 픽셀이 섞여 보이는 것은 이 값의 평균이다.</summary>
     public static float ToLinear(int channel) => Linear[channel];
 
+    /// <summary>선형광 16비트(0~65535) → sRGB 채널(0~255) 표(65536칸) — 선형에서 섞은 값을 8비트로 적을 때(3D 그리기·색 바꾸기용 그림).</summary>
+    internal static readonly byte[] SrgbFromLinear16 = BuildSrgbFromLinear16();
+
+    private static byte[] BuildSrgbFromLinear16()
+    {
+        var t = new byte[65536];
+        for (int i = 0; i < t.Length; i++)
+        {
+            double c = i / 65535.0;
+            double s = c <= 0.0031308 ? c * 12.92 : 1.055 * Math.Pow(c, 1 / 2.4) - 0.055;
+            t[i] = (byte)Math.Clamp((int)Math.Round(s * 255), 0, 255);
+        }
+        return t;
+    }
+
     public static Lab FromRgb(int r, int g, int b) => FromLinear(Linear[r], Linear[g], Linear[b]);
 
     /// <summary>선형광 RGB(0~1) → OKLab.</summary>

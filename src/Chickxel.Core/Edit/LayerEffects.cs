@@ -1,3 +1,4 @@
+using System.Buffers;
 using System.Drawing;
 using Chickxel.Core.Effects;
 using Chickxel.Core.Model;
@@ -513,11 +514,13 @@ public static class LayerEffects
         var moves = default(EffectMoves);
         int start = checkpoints?.Restore(image, out moves) ?? 0;
         // 미루는 효과(잔상·deferred 스크립트)는 효과마다 한 번 가린다(스크립트는 해석 결과를 찾는다)
-        var deferred = new bool[effects.Count];
+        Span<bool> deferred = effects.Count <= 256 ? stackalloc bool[effects.Count] : new bool[effects.Count];
         for (int i = 0; i < deferred.Length; i++) deferred[i] = IsDeferred(effects[i]);
         // 미루는 클리핑 효과는 끝에 그리므로 그 기준 층을 같이 둔다
         List<(LayerEffect Effect, ClipGroup Clip)>? clippedDeferred = null;
         ClipGroup? clip = null;
+        // 만든 클리핑 묶음(빌린 배열을 끝에서 돌려준다 — 중간에 취소·오류로 나가면 돌려주지 않고 버린다)
+        List<ClipGroup>? groups = null;
         for (int index = start; index < effects.Count; index++)
         {
             cancel.ThrowIfCancellationRequested();
@@ -548,11 +551,17 @@ public static class LayerEffects
                 continue;
             }
 
-            bool hasClippedFollower = index + 1 < effects.Count && effects[index + 1].ClipToPrevious;
-            Color32[]? anchorBefore = hasClippedFollower ? (Color32[])image.Pixels.Clone() : null;
+            // 이어진 클리핑 효과 중 켜진 것이 있을 때만 기준 효과 전 그림을 남긴다(모두 꺼져 있으면 묶음을 쓰지 않으므로 결과는 같다)
+            Color32[]? anchorBefore = null;
+            if (HasClippedFollower(effects, index))
+            {
+                anchorBefore = ArrayPool<Color32>.Shared.Rent(image.Pixels.Length);
+                image.Pixels.AsSpan().CopyTo(anchorBefore);
+            }
             var reported = RenderOne(definition, image, Shifted(effect, moves.Shift, source), source, hooks);
             moves = moves.Add(reported, effect.MovePivot);
             clip = anchorBefore is null ? null : new ClipGroup(anchorBefore, image);
+            if (clip is not null) (groups ??= []).Add(clip);
             checkpoints?.Store(index, image, moves);
             done?.Invoke(image);
         }
@@ -582,7 +591,17 @@ public static class LayerEffects
             // 기준 효과 영역이 없어 건너뛴 클리핑된 미루는 효과도 끝낸 것으로 센다
             for (int index = 0; index < effects.Count; index++)
                 if (deferred[index] && effects[index].Enabled && --ghosts < 0) done(image);
+        if (groups is not null)
+            foreach (var group in groups) group.Return();
         return moves;
+    }
+
+    // index 바로 뒤에 이어진 클리핑 효과(ClipToPrevious) 중 켜진 것이 있는지 — 있으면 그 효과들이 기준 효과의 묶음을 쓴다
+    private static bool HasClippedFollower(IReadOnlyList<LayerEffect> effects, int index)
+    {
+        for (int i = index + 1; i < effects.Count && effects[i].ClipToPrevious; i++)
+            if (effects[i].Enabled) return true;
+        return false;
     }
 
     /// <summary>
@@ -663,19 +682,25 @@ public static class LayerEffects
         // 크기를 모르므로 한 줄로 보고 같은 길이 토막으로 나눠 돈다
         private const int Chunk = 4096;
         private readonly int _width, _height;
+        // 빌린 배열(ArrayPool — 앞의 _width×_height칸만 씀). Apply가 끝나면 Return으로 돌려준다
         private readonly bool[] _changed;
         private readonly Color32[] _under, _anchored;
         private PixelImage? _layer;
 
-        /// <summary><paramref name="before"/> = 기준 효과 전 그림(묶음이 가져가 아래 그림으로 고침), <paramref name="anchored"/> = 기준 효과를 입힌 그림.</summary>
+        /// <summary>
+        /// <paramref name="before"/> = 기준 효과 전 그림(<see cref="ArrayPool{T}"/>에서 빌린 배열 — 묶음이 가져가 아래 그림으로 고치고 <see cref="Return"/>에서 돌려줌),
+        /// <paramref name="anchored"/> = 기준 효과를 입힌 그림.
+        /// </summary>
         public ClipGroup(Color32[] before, PixelImage anchored)
         {
             _width = anchored.Width;
             _height = anchored.Height;
-            _anchored = (Color32[])anchored.Pixels.Clone();
-            _changed = new bool[before.Length];
+            int n = anchored.Pixels.Length;
+            _anchored = ArrayPool<Color32>.Shared.Rent(n);
+            anchored.Pixels.AsSpan().CopyTo(_anchored);
+            _changed = ArrayPool<bool>.Shared.Rent(n);
             _under = before;
-            Chunks(before.Length, (start, length) =>
+            Chunks(n, (start, length) =>
             {
                 for (int i = start, end = start + length; i < end; i++)
                 {
@@ -683,6 +708,14 @@ public static class LayerEffects
                     if (_changed[i] && _anchored[i].A == 0) before[i] = Color32.Transparent;
                 }
             });
+        }
+
+        /// <summary>빌린 배열을 돌려준다(이 묶음을 더 쓰지 않을 때 한 번).</summary>
+        public void Return()
+        {
+            ArrayPool<Color32>.Shared.Return(_under);
+            ArrayPool<Color32>.Shared.Return(_anchored);
+            ArrayPool<bool>.Shared.Return(_changed);
         }
 
         /// <summary>이어진 클리핑 효과가 차례로 고치는 층(처음엔 기준 층).</summary>

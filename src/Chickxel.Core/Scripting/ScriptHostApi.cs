@@ -92,13 +92,21 @@ internal static class ScriptHostApi
         var px = image.Pixels;
         uint length = (uint)px.Length * 4;
         if (Length(data) != length) throw BadData(length, Length(data));
-        var result = new Color32[px.Length];
-        for (int i = 0; i < result.Length; i++)
+        // 모두 읽은 뒤에 쓴다(중간에 잘못된 값이면 그림을 건드리지 않게). 임시 칸은 빌려 쓴다 — 큰 그림마다 새 배열을 잡지 않게
+        var result = System.Buffers.ArrayPool<Color32>.Shared.Rent(px.Length);
+        try
         {
-            uint at = (uint)i * 4;
-            result[i] = new Color32(DataByte(data, at, length), DataByte(data, at + 1, length), DataByte(data, at + 2, length), DataByte(data, at + 3, length));
+            for (int i = 0; i < px.Length; i++)
+            {
+                uint at = (uint)i * 4;
+                result[i] = new Color32(DataByte(data, at, length), DataByte(data, at + 1, length), DataByte(data, at + 2, length), DataByte(data, at + 3, length));
+            }
+            result.AsSpan(0, px.Length).CopyTo(px);
         }
-        result.CopyTo(px, 0);
+        finally
+        {
+            System.Buffers.ArrayPool<Color32>.Shared.Return(result);
+        }
     }
 
     /// <summary>렌더 함수의 세 번째 인자 <c>s</c>: 설정 키 → 값(고정된 객체).</summary>

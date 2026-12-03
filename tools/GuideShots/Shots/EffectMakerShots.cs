@@ -359,7 +359,7 @@ internal static class EffectMakerShots
         OpenSource(k, maker, ShadowScript);
         ShotKit.Set(maker, "_scene", DemoScene());
         ShotKit.Call(maker, "UpdateSceneRow");
-        ShotKit.Call(maker, "Rerender");
+        ShotKit.Call(maker, "Rerender", false);
         WaitPreview(k, maker);
         MarkSaved(maker);
         k.Settle(200);

@@ -1200,27 +1200,37 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         _ctx.ToolChanged += (_, _) => { if (_ctx.IsTilemapSelected) UpdateToolUi(); };
 
         // 모든 색 고르기 창: 팔레트·최근 색·스포이드(현재 프레임 합성).
-        ColorPickerEditor.Sources = () => new ColorPickSources(
+        Func<ColorPickSources?> pickSources = () => new ColorPickSources(
             _colors.Palettes, _ctx.RecentColors.ToList(),
             () => _ctx.Project is { } p ? p.Flatten(_ctx.CurrentFrame) : null,
             _colors.PickerMode, mode => _colors.PickerMode = mode);
+        ColorPickerEditor.Sources = pickSources;
 
         // 앱이 끝나는 예외에서 비상 저장할 수정된 문서(열린 모든 탭의 문서 — 저장하지 않는 미리보기 장면은 빼고).
         CrashGuard.UnsavedProjects = () => OpenDocs.Where(d => d.Project.IsDirty && !d.IsDetached).Select(d => d.Project);
 
         // 숫자 상자를 끄는 동안의 값 변화(프로젝트 설정 등)는 실행취소 한 단계로 묶는다. Claude 차례처럼 이미 열린 묶음이 있으면 그 안에 둔다.
         SpriteProject? scrubProject = null;
-        NumberScrub.Started += (_, _) =>
+        EventHandler<NumericUpDown> scrubStarted = (_, _) =>
         {
             if (_ctx.Project is not { } p || p.History.InGroup) return;
             p.History.BeginGroup(null);
             scrubProject = p;
         };
-        NumberScrub.Ended += (_, _) =>
+        EventHandler<NumericUpDown> scrubEnded = (_, _) =>
         {
             if (scrubProject is not { } p) return;
             scrubProject = null;
             p.History.EndGroup();
+        };
+        NumberScrub.Started += scrubStarted;
+        NumberScrub.Ended += scrubEnded;
+        // 창이 닫히면 정적 알림·색 고르기 출처를 뗀다(다른 창이 이미 바꿔 넣었으면 그대로)
+        Closed += (_, _) =>
+        {
+            NumberScrub.Started -= scrubStarted;
+            NumberScrub.Ended -= scrubEnded;
+            if (ColorPickerEditor.Sources == pickSources) ColorPickerEditor.Sources = null;
         };
     }
 

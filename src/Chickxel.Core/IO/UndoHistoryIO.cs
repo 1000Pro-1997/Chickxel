@@ -1,3 +1,4 @@
+using System.Buffers.Binary;
 using System.IO.Compression;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
@@ -45,7 +46,7 @@ public static class UndoHistoryIO
         Directory.CreateDirectory(Path.Combine(directory, BlobFolder));
         var blobs = new HistoryBlobs(directory);
         var manifest = capture.Project.BuildHistoryManifest(capture, blobs);
-        AtomicFile.Write(Path.Combine(directory, ManifestName), Compress(JsonSerializer.SerializeToUtf8Bytes(manifest, Json)), flushToDisk: false);
+        AtomicFile.Write(Path.Combine(directory, ManifestName), CompressJson(manifest), flushToDisk: false);
         blobs.DeleteUnused();
         return new UndoHistoryWriteResult(capture.UndoCount, capture.RedoCount, DirectorySize(directory));
     }
@@ -60,7 +61,7 @@ public static class UndoHistoryIO
         HistoryManifestDto manifest;
         try
         {
-            manifest = JsonSerializer.Deserialize<HistoryManifestDto>(Decompress(File.ReadAllBytes(Path.Combine(directory, ManifestName))), Json)
+            manifest = JsonSerializer.Deserialize<HistoryManifestDto>(DecompressFile(Path.Combine(directory, ManifestName)), Json)
                        ?? throw new InvalidDataException(Chickxel.Core.Localization.DomainStrings.History_Empty);
         }
         catch (JsonException ex)
@@ -96,11 +97,28 @@ public static class UndoHistoryIO
         return ms.ToArray();
     }
 
-    internal static byte[] Decompress(byte[] data)
+    /// <summary>기록 파일 내용을 압축된 채로 만든다(압축 전 JSON 바이트를 따로 두지 않고 바로 압축).</summary>
+    private static byte[] CompressJson(HistoryManifestDto manifest)
+    {
+        using var ms = new MemoryStream();
+        using (var z = new ZLibStream(ms, CompressionLevel.Optimal, leaveOpen: true)) JsonSerializer.Serialize(z, manifest, Json);
+        return ms.ToArray();
+    }
+
+    internal static byte[] Decompress(byte[] data) => Decompress(new MemoryStream(data));
+
+    /// <summary>압축된 파일을 푼다(파일 전체를 바이트로 따로 읽어 두지 않음).</summary>
+    internal static byte[] DecompressFile(string path)
+    {
+        using var fs = File.OpenRead(path);
+        return Decompress(fs);
+    }
+
+    private static byte[] Decompress(Stream compressed)
     {
         try
         {
-            using var z = new ZLibStream(new MemoryStream(data), CompressionMode.Decompress);
+            using var z = new ZLibStream(compressed, CompressionMode.Decompress);
             using var ms = new MemoryStream();
             z.CopyTo(ms);
             return ms.ToArray();
@@ -114,18 +132,15 @@ public static class UndoHistoryIO
     private const int ImageMagic = 0x31495047; // "GPI1"
     private const int PatchMagic = 0x31505047; // "GPP1"
 
-    /// <summary>셀 그림: 머리(형식·가로·세로) + RGBA 픽셀 그대로.</summary>
-    internal static byte[] EncodeImage(int width, int height, Color32[] pixels)
+    /// <summary>셀 그림: 머리(형식·가로·세로) + RGBA 픽셀 그대로(바로 그 크기의 배열에 씀).</summary>
+    internal static byte[] EncodeImage(int width, int height, ReadOnlySpan<Color32> pixels)
     {
-        using var ms = new MemoryStream(12 + pixels.Length * 4);
-        using (var w = new BinaryWriter(ms))
-        {
-            w.Write(ImageMagic);
-            w.Write(width);
-            w.Write(height);
-            w.Write(MemoryMarshal.AsBytes(pixels.AsSpan()));
-        }
-        return ms.ToArray();
+        var data = new byte[12 + pixels.Length * 4];
+        BinaryPrimitives.WriteInt32LittleEndian(data, ImageMagic);
+        BinaryPrimitives.WriteInt32LittleEndian(data.AsSpan(4), width);
+        BinaryPrimitives.WriteInt32LittleEndian(data.AsSpan(8), height);
+        MemoryMarshal.AsBytes(pixels).CopyTo(data.AsSpan(12));
+        return data;
     }
 
     internal static PixelImage DecodeImage(byte[] data, int width, int height)
@@ -145,27 +160,37 @@ public static class UndoHistoryIO
         return new PixelImage(width, height, pixels);
     }
 
-    /// <summary>픽셀 패치: 머리 + 바뀐 픽셀 번호(앞 번호와의 차, 7비트 가변 길이) + 이전 값 + 이후 값.</summary>
+    /// <summary>픽셀 패치: 머리 + 바뀐 픽셀 번호(앞 번호와의 차, 7비트 가변 길이 — BinaryWriter.Write7BitEncodedInt와 같은 바이트) + 이전 값 + 이후 값.</summary>
     internal static byte[] EncodePatch(PixelPatch patch)
     {
         var (width, height, indices, before, after) = patch.Parts;
-        using var ms = new MemoryStream();
-        using (var w = new BinaryWriter(ms))
+        // 크기를 먼저 세어 바로 그 크기의 배열에 쓴다
+        int size = 16 + (before.Length + after.Length) * 4;
+        int prev = 0;
+        foreach (var i in indices)
         {
-            w.Write(PatchMagic);
-            w.Write(width);
-            w.Write(height);
-            w.Write(indices.Length);
-            int prev = 0;
-            foreach (var i in indices)
-            {
-                w.Write7BitEncodedInt(i - prev);
-                prev = i;
-            }
-            w.Write(MemoryMarshal.AsBytes(before.AsSpan()));
-            w.Write(MemoryMarshal.AsBytes(after.AsSpan()));
+            uint v = (uint)(i - prev);
+            do { size++; v >>= 7; } while (v != 0);
+            prev = i;
         }
-        return ms.ToArray();
+        var data = new byte[size];
+        BinaryPrimitives.WriteInt32LittleEndian(data, PatchMagic);
+        BinaryPrimitives.WriteInt32LittleEndian(data.AsSpan(4), width);
+        BinaryPrimitives.WriteInt32LittleEndian(data.AsSpan(8), height);
+        BinaryPrimitives.WriteInt32LittleEndian(data.AsSpan(12), indices.Length);
+        int at = 16;
+        prev = 0;
+        foreach (var i in indices)
+        {
+            uint v = (uint)(i - prev);
+            for (; v > 0x7Fu; v >>= 7) data[at++] = (byte)(v & 0x7Fu | 0x80u);
+            data[at++] = (byte)v;
+            prev = i;
+        }
+        var beforeBytes = MemoryMarshal.AsBytes(before.AsSpan());
+        beforeBytes.CopyTo(data.AsSpan(at));
+        MemoryMarshal.AsBytes(after.AsSpan()).CopyTo(data.AsSpan(at + beforeBytes.Length));
+        return data;
     }
 
     internal static PixelPatch DecodePatch(byte[] data)
@@ -203,7 +228,7 @@ public readonly record struct UndoHistoryWriteResult(int UndoSteps, int RedoStep
 public sealed class UndoHistoryCapture
 {
     internal UndoHistoryCapture(SpriteProject project, List<IUndoCommand> undo, List<IUndoCommand> redo, object anchor,
-        List<(PixelImage Image, Color32[]? Pixels)> images, IReadOnlyDictionary<string, string> scripts)
+        List<(PixelImage Image, byte[]? Encoded)> images, IReadOnlyDictionary<string, string> scripts)
     {
         Scripts = scripts;
         Project = project;
@@ -218,8 +243,10 @@ public sealed class UndoHistoryCapture
     internal List<IUndoCommand> Redo { get; }
     /// <summary>지금 상태(프로젝트 파일에 저장된 상태) 사본.</summary>
     internal object Anchor { get; }
-    /// <summary>기록이 가리키는 셀 그림: 지금 프로젝트에 있는 것(내용은 프로젝트 파일에 있음, null)과 없는 것(지금 내용 사본).</summary>
-    internal List<(PixelImage Image, Color32[]? Pixels)> Images { get; }
+    /// <summary>
+    /// 기록이 가리키는 셀 그림: 지금 프로젝트에 있는 것(내용은 프로젝트 파일에 있음, null)과 없는 것(지금 내용을 조각 형식으로 — <see cref="UndoHistoryIO.EncodeImage"/>).
+    /// </summary>
+    internal List<(PixelImage Image, byte[]? Encoded)> Images { get; }
     /// <summary>기록의 상태(기준 상태 포함)가 쓰는 스크립트 원문(해시 → 원문, 뜰 때 원문을 아는 것).</summary>
     internal IReadOnlyDictionary<string, string> Scripts { get; }
 
@@ -265,7 +292,7 @@ internal sealed class HistoryBlobs(string directory)
         byte[] payload;
         try
         {
-            payload = UndoHistoryIO.Decompress(File.ReadAllBytes(PathOf(hash!)));
+            payload = UndoHistoryIO.DecompressFile(PathOf(hash!));
         }
         catch (FileNotFoundException ex)
         {

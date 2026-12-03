@@ -128,12 +128,7 @@ public static class ModelFrames
         if (settings.Colors > 0)
         {
             ct.ThrowIfCancellationRequested();
-            var palette = ModelPixelPass.Palette(images, settings.Colors);
-            foreach (var image in images)
-            {
-                ct.ThrowIfCancellationRequested();
-                ModelPixelPass.Remap(image, palette);
-            }
+            ModelPixelPass.Remap(images, ModelPixelPass.Palette(images, settings.Colors), ct);
         }
         if (outlines != null)
             for (int i = 0; i < images.Length; i++)

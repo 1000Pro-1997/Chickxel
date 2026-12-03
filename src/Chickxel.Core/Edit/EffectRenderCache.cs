@@ -10,7 +10,7 @@ namespace Chickxel.Core.Edit;
 /// </list>
 /// 열쇠에는 셀 이미지 참조와 효과 값이 들어가므로 효과만 바뀌면 그대로 써도 된다. 다른 레이어·9-slice 테두리를 읽는 스크립트가 있는 단계는 그 내용
 /// (이웃 셀 참조·효과 목록·이름·테두리 — <see cref="ScriptLayerContext.Key"/>)도 단계 열쇠와 중간 결과 열쇠에 들어가 이웃이 바뀌면 열쇠가 달라진다.
-/// 셀 픽셀(이웃 셀 포함)·레이어 구조가 바뀌면 부르는 쪽이 <see cref="Clear"/>한다.
+/// 셀 픽셀(이웃 셀 포함)·레이어 구조가 바뀌면 부르는 쪽이 <see cref="Clear"/>한다 — 셀 하나만 그 자리에서 고쳤으면 그 셀·레이어가 든 것만 <see cref="Invalidate"/>한다.
 /// 꺼낸 그림은 읽기만 한다.
 /// </summary>
 public sealed class EffectRenderCache
@@ -20,8 +20,20 @@ public sealed class EffectRenderCache
     private readonly LinkedList<Item> _lru = new();
     private long _bytes;
     private long _maxBytes;
-    /// <summary><see cref="Clear"/>할 때마다 늘어난다. 비우기 전에 시작한 계산의 결과는 담지 않는다(바뀌기 전 셀 픽셀로 만든 그림).</summary>
+    /// <summary>
+    /// <see cref="Clear"/>·<see cref="Invalidate"/>할 때마다 늘어난다. 그 전에 시작한 계산의 결과는 담지 않는다(바뀌기 전 셀 픽셀로 만든 그림) —
+    /// 부분 무효(<see cref="Invalidate"/>)면 그때 버린 것과 관계있는 열쇠만.
+    /// </summary>
     private long _generation;
+    /// <summary>이 세대 전에 시작한 계산의 결과는 담지 않는다(<see cref="Clear"/>, 또는 오래된 부분 무효 기록을 잊음).</summary>
+    private long _floor;
+    /// <summary>
+    /// <see cref="Clear"/> 뒤의 부분 무효 기록: 그 무효로 올라간 세대와 고친 것(셀 이미지·레이어). 그 세대 전에 시작한 계산이 이것을 담은 열쇠로 담으려 하면 버린다.
+    /// 고친 것만 기억하고 그 그림으로 만든 그림(덩어리 원본)은 기억하지 않는다 — 그런 그림은 캐시에서 다시 꺼낼 수 없으므로 그것을 담은 열쇠는 다시 맞지 않는다.
+    /// </summary>
+    private readonly List<(long Generation, HashSet<object> Roots)> _scoped = new();
+    /// <summary>부분 무효 기록을 이만큼만 둔다(넘으면 가장 오래된 것을 잊고 그 전에 시작한 계산의 결과는 모두 담지 않음).</summary>
+    private const int MaxScoped = 32;
 
     private sealed record Item(object Key, object Value, long Bytes);
 
@@ -61,8 +73,52 @@ public sealed class EffectRenderCache
             _lru.Clear();
             _bytes = 0;
             _generation++;
+            _floor = _generation;
+            _scoped.Clear();
         }
     }
+
+    /// <summary>
+    /// 그 자리에서 고친 것(<paramref name="roots"/> — 셀 이미지와 그 레이어·조상, 효과 결과 열쇠는 이것들을 참조로 담는다)과 관계있는 결과만 버린다:
+    /// 열쇠에 그중 하나가 든 것, 그리고 그렇게 버린 그림(덩어리 원본)을 열쇠에 담은 것(그 원본으로 그린 잔상). 그 전에 시작한 계산은
+    /// 열쇠에 고친 것이 들면 담지 않는다(<see cref="Clear"/>와 같이). 다른 레이어를 읽는 효과처럼 열쇠에 들지 않는 것을 보는 결과가 있으면 부르는 쪽이 <see cref="Clear"/>한다.
+    /// </summary>
+    public void Invalidate(IEnumerable<object> roots)
+    {
+        lock (_lock)
+        {
+            var set = new HashSet<object>(roots, ReferenceEqualityComparer.Instance);
+            var dirty = new HashSet<object>(set, ReferenceEqualityComparer.Instance);
+            // 버린 그림이 다른 열쇠(잔상의 원본)에 들 수 있으므로 더 버릴 것이 없을 때까지 돈다
+            for (bool more = true; more;)
+            {
+                more = false;
+                for (var node = _lru.First; node is not null;)
+                {
+                    var next = node.Next;
+                    var item = node.Value;
+                    if (Mentions(item.Key, dirty))
+                    {
+                        _lru.Remove(node);
+                        _map.Remove(item.Key);
+                        _bytes -= item.Bytes;
+                        // 열쇠에 드는 그림은 덩어리 원본(GroupSource)뿐이다
+                        if (item.Value is PixelImage image && dirty.Add(image)) more = true;
+                    }
+                    node = next;
+                }
+            }
+            _generation++;
+            _scoped.Add((_generation, set));
+            if (_scoped.Count > MaxScoped)
+            {
+                _floor = _scoped[0].Generation;
+                _scoped.RemoveAt(0);
+            }
+        }
+    }
+
+    private static bool Mentions(object key, HashSet<object> dirty) => dirty.Contains(key) || key is CacheKey k && k.Mentions(dirty);
 
     private bool TryGet<T>(object key, out T value) where T : class
     {
@@ -80,12 +136,15 @@ public sealed class EffectRenderCache
         return false;
     }
 
-    /// <param name="generation">계산을 시작할 때의 <see cref="Generation"/>. 그 사이 비웠으면 담지 않는다.</param>
+    /// <param name="generation">계산을 시작할 때의 <see cref="Generation"/>. 그 사이 비웠거나 이 열쇠와 관계있는 것을 무효로 했으면 담지 않는다.</param>
     private void Put(object key, object value, long bytes, long generation)
     {
         lock (_lock)
         {
-            if (generation != _generation || bytes > _maxBytes) return;
+            if (generation < _floor || bytes > _maxBytes) return;
+            if (generation != _generation)
+                foreach (var (g, roots) in _scoped)
+                    if (g > generation && Mentions(key, roots)) return;
             if (_map.Remove(key, out var old))
             {
                 _lru.Remove(old);
@@ -187,6 +246,14 @@ internal sealed class CacheKey : IEquatable<CacheKey>
 
     public override bool Equals(object? obj) => obj is CacheKey k && Equals(k);
     public override int GetHashCode() => _hash;
+
+    /// <summary>항목(안에 든 열쇠까지) 중 <paramref name="objects"/>에 든 객체가 있는지(참조로 — <see cref="EffectRenderCache.Invalidate"/>).</summary>
+    public bool Mentions(HashSet<object> objects)
+    {
+        foreach (var item in _items)
+            if (item is not null && (objects.Contains(item) || item is CacheKey inner && inner.Mentions(objects))) return true;
+        return false;
+    }
 }
 
 /// <summary>

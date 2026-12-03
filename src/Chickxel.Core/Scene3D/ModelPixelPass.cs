@@ -68,34 +68,49 @@ public static class ModelPixelPass
     public static void Remap(PixelImage image, IReadOnlyList<Color32> palette)
     {
         ArgumentNullException.ThrowIfNull(image);
+        Remap([image], palette);
+    }
+
+    /// <summary>
+    /// 그림들을 같은 팔레트로 줄인다(<see cref="Remap(PixelImage, IReadOnlyList{Color32})"/>와 같은 결과). 팔레트의 OKLab 값과 색마다 찾은 팔레트 색을
+    /// 그림 사이에 함께 써서 프레임이 많아도 같은 색을 다시 찾지 않는다.
+    /// </summary>
+    public static void Remap(IReadOnlyList<PixelImage> images, IReadOnlyList<Color32> palette, CancellationToken ct = default)
+    {
+        ArgumentNullException.ThrowIfNull(images);
         ArgumentNullException.ThrowIfNull(palette);
         if (palette.Count == 0) return;
         var labs = new Lab[palette.Count];
         for (int i = 0; i < labs.Length; i++) labs[i] = OkLab.FromColor(palette[i]);
         var cache = new Dictionary<uint, Color32>();
-        var px = image.Pixels;
-        for (int i = 0; i < px.Length; i++)
+        foreach (var image in images)
         {
-            var c = px[i];
-            if (c.A == 0) continue;
-            uint key = c.Argb & 0x00FFFFFFu;
-            if (!cache.TryGetValue(key, out var mapped))
+            ct.ThrowIfCancellationRequested();
+            ArgumentNullException.ThrowIfNull(image);
+            var px = image.Pixels;
+            for (int i = 0; i < px.Length; i++)
             {
-                var lab = OkLab.FromColor(c);
-                int best = 0;
-                float bestD = float.MaxValue;
-                for (int k = 0; k < labs.Length; k++)
+                var c = px[i];
+                if (c.A == 0) continue;
+                uint key = c.Argb & 0x00FFFFFFu;
+                if (!cache.TryGetValue(key, out var mapped))
                 {
-                    float d = Lab.DistanceSquared(lab, labs[k]);
-                    if (d < bestD)
+                    var lab = OkLab.FromColor(c);
+                    int best = 0;
+                    float bestD = float.MaxValue;
+                    for (int k = 0; k < labs.Length; k++)
                     {
-                        bestD = d;
-                        best = k;
+                        float d = Lab.DistanceSquared(lab, labs[k]);
+                        if (d < bestD)
+                        {
+                            bestD = d;
+                            best = k;
+                        }
                     }
+                    cache[key] = mapped = palette[best];
                 }
-                cache[key] = mapped = palette[best];
+                px[i] = mapped.WithAlpha(c.A);
             }
-            px[i] = mapped.WithAlpha(c.A);
         }
     }
 

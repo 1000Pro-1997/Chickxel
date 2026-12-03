@@ -14,7 +14,10 @@ public interface IRenderObserver
     /// <summary>지금 중간 그림을 받을지(받는 쪽이 간격을 정한다). true면 곧 <see cref="Snapshot"/>이 불린다.</summary>
     bool WantsSnapshot { get; }
 
-    /// <summary>중간 그림: 끝난 레이어 + 지금 계산 중인 레이어(그 단계까지). 받는 쪽이 가진다(다시 쓰이지 않음).</summary>
+    /// <summary>
+    /// 중간 그림: 끝난 레이어 + 지금 계산 중인 레이어(그 단계까지). 렌더링이 다음 중간 그림에 같은 그림을 다시 쓰므로, 받는 쪽은 다시 원하기
+    /// (<see cref="WantsSnapshot"/>가 true) 전에 다 읽거나 복사한다.
+    /// </summary>
     void Snapshot(PixelImage image);
 }
 
@@ -98,10 +101,21 @@ public sealed class RenderPlan
     }
 
     /// <summary>새 그림에 그린다.</summary>
-    public PixelImage Render(RenderPlanOptions? options = null)
+    public PixelImage Render(RenderPlanOptions? options = null) => Render(options, null);
+
+    /// <summary>
+    /// <paramref name="reuse"/>가 결과 크기와 같으면 그것을 지우고 그리고(부르는 쪽이 다른 데서 쓰지 않는 그림 — 결과로 돌려줌), 아니면 새 그림에 그린다.
+    /// </summary>
+    public PixelImage Render(RenderPlanOptions? options, PixelImage? reuse)
     {
+        if (reuse is not null && reuse.Width == Width && reuse.Height == Height)
+        {
+            RenderInto(reuse, options);
+            return reuse;
+        }
+        // 새 그림은 이미 투명이므로 지우지 않는다
         var target = new PixelImage(Width, Height);
-        RenderInto(target, options);
+        RenderSteps(target, options);
         return target;
     }
 
@@ -111,6 +125,11 @@ public sealed class RenderPlan
         if (target.Width != Width || target.Height != Height)
             throw new ArgumentException(Chickxel.Core.Localization.DomainStrings.Project_TargetCanvasSizeMismatch, nameof(target));
         target.Clear();
+        RenderSteps(target, options);
+    }
+
+    private void RenderSteps(PixelImage target, RenderPlanOptions? options)
+    {
         var run = new RenderRun(target, options ?? RenderPlanOptions.Default, WorkUnits);
         foreach (var step in _steps)
         {
@@ -129,6 +148,12 @@ internal sealed class RenderRun
     private readonly int _total;
     private int _done;
     private (PixelImage Image, int X, int Y, byte Opacity)? _inProgress;
+    /// <summary>중간 그림을 만들 그림(관찰자에게 넘기고 다음 중간 그림에 다시 씀 — <see cref="IRenderObserver.Snapshot"/>).</summary>
+    private PixelImage? _snapshot;
+    /// <summary>덩어리 단계가 다 쓴 작업 그림(<see cref="Scratch"/>).</summary>
+    private List<PixelImage>? _scratch;
+    /// <summary>다 쓴 작업 그림을 이만큼만 남긴다.</summary>
+    private const int MaxScratch = 2;
 
     public RenderRun(PixelImage root, RenderPlanOptions options, int total)
     {
@@ -157,9 +182,35 @@ internal sealed class RenderRun
         if (_observer is null) return;
         _observer.Progress(_done, _total);
         if (!_observer.WantsSnapshot) return;
-        var copy = _root.Clone();
+        var copy = _snapshot ??= new PixelImage(_root.Width, _root.Height);
+        copy.CopyFrom(_root);
         if (_inProgress is { } p) copy.Composite(p.Image, p.X, p.Y, p.Opacity);
         _observer.Snapshot(copy);
+    }
+
+    /// <summary>
+    /// 투명한 <paramref name="width"/>×<paramref name="height"/> 작업 그림: 이 실행에서 <see cref="Release"/>로 돌려준 같은 크기 그림이 있으면 지워서 다시 쓴다.
+    /// </summary>
+    public PixelImage Scratch(int width, int height)
+    {
+        if (_scratch is not null)
+            for (int i = _scratch.Count - 1; i >= 0; i--)
+            {
+                var image = _scratch[i];
+                if (image.Width != width || image.Height != height) continue;
+                _scratch.RemoveAt(i);
+                image.Clear();
+                return image;
+            }
+        return new PixelImage(width, height);
+    }
+
+    /// <summary>다 쓴 작업 그림을 돌려준다(어디에도 남지 않은 것만 — 중간 그림 자리로도 걸려 있지 않아야 한다).</summary>
+    public void Release(PixelImage image)
+    {
+        var list = _scratch ??= [];
+        if (list.Count >= MaxScratch) list.RemoveAt(0);
+        list.Add(image);
     }
 
     public void Finish()
@@ -345,7 +396,8 @@ internal sealed class BlockStep(Layer group, IReadOnlyList<RenderStep> parts, IR
         var effects = LayerEffects.WithFrameTag(LayerEffects.WithScriptLayers(LayerEffects.At(groupEffects, frame, frameCount, pivot, sources?.SourceFor(run),
             sources is null ? null : f => sources.PivotAt(f), run.Cache), layers?.Bind(run)), frameTag);
         var pad = LayerEffects.Padding(LayerEffects.UsesOtherFrames(effects) ? groupEffects : effects, width, height);
-        var buffer = new PixelImage(width + pad.Left + pad.Right, height + pad.Top + pad.Bottom);
+        // 넓힌 캔버스는 이 실행 안에서 같은 크기의 다음 덩어리가 지우고 다시 쓴다(결과에 합성한 뒤 어디에도 남지 않음)
+        var buffer = run.Scratch(width + pad.Left + pad.Right, height + pad.Top + pad.Bottom);
         int bx = ox - pad.Left, by = oy - pad.Top;
         Action show = present ?? (() => run.SetInProgress(buffer, bx, by, opacity));
         foreach (var part in parts)
@@ -360,6 +412,7 @@ internal sealed class BlockStep(Layer group, IReadOnlyList<RenderStep> parts, IR
         target.Composite(buffer, bx, by, opacity);
         if (present is null) run.SetInProgress(null, 0, 0, 0);
         else present();
+        run.Release(buffer);
         run.Done(1);
     }
 }

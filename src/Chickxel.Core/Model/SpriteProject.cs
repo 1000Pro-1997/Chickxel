@@ -1774,23 +1774,28 @@ public sealed partial class SpriteProject
         private ExportSettings _export = new();
         private KeyValuePair<string, Tileset>[] _tilesets = [];
 
-        public static Snapshot Capture(SpriteProject p) => new()
+        public static Snapshot Capture(SpriteProject p)
         {
-            _w = p._width,
-            _h = p._height,
-            _layers = p._layers.Select(LayerState.Of).ToArray(),
-            // 지운 레이어의 프레임 피벗·위치는 빼고(쓰이지 않음 — 편집 기록 파일에 없는 레이어가 남지 않게)
-            _frames = p._frames.Select(f => (f, f.DurationMs, f.Pivot, f.Name, f.LayerPivots.Where(kv => p._layers.Contains(kv.Key)).ToArray(),
-                f.PartShifts.Where(kv => p._layers.Contains(kv.Key)).ToArray())).ToArray(),
-            _pivotLayer = p.PivotLayer,
-            _tags = p._tags.Select(t => (t, t.Clone())).ToArray(),
-            _presets = p._presets.Select(o => (o, o.Name, o.Entries)).ToArray(),
-            _cels = p._cels.ToArray(),
-            _overflow = p._overflow.ToArray(),
-            _sprite = p.Sprite.Clone(),
-            _export = p.Export.Clone(),
-            _tilesets = p._tilesets.ToArray(),
-        };
+            // 프레임마다 레이어 목록을 선형 탐색하지 않게 한 번만 집합으로 만든다
+            var live = new HashSet<Layer>(p._layers, ReferenceEqualityComparer.Instance);
+            return new()
+            {
+                _w = p._width,
+                _h = p._height,
+                _layers = p._layers.Select(LayerState.Of).ToArray(),
+                // 지운 레이어의 프레임 피벗·위치는 빼고(쓰이지 않음 — 편집 기록 파일에 없는 레이어가 남지 않게)
+                _frames = p._frames.Select(f => (f, f.DurationMs, f.Pivot, f.Name, f.LayerPivots.Where(kv => live.Contains(kv.Key)).ToArray(),
+                    f.PartShifts.Where(kv => live.Contains(kv.Key)).ToArray())).ToArray(),
+                _pivotLayer = p.PivotLayer,
+                _tags = p._tags.Select(t => (t, t.Clone())).ToArray(),
+                _presets = p._presets.Select(o => (o, o.Name, o.Entries)).ToArray(),
+                _cels = p._cels.ToArray(),
+                _overflow = p._overflow.ToArray(),
+                _sprite = p.Sprite.Clone(),
+                _export = p.Export.Clone(),
+                _tilesets = p._tilesets.ToArray(),
+            };
+        }
 
         public void Restore(SpriteProject p)
         {

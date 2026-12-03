@@ -11,7 +11,7 @@ using Jint.Runtime.Interop;
 namespace Chickxel.Core.Scripting;
 
 /// <summary>
-/// 작업 스레드 하나의 Jint 실행기(13.3, 13.4). 같은 <see cref="ScriptLimits"/>면 스레드마다 하나를 만들어 계속 쓴다.
+/// 작업 스레드 하나의 Jint 실행기(13.3, 13.4). 같은 <see cref="ScriptLimits"/>면 스레드마다 하나를 만들어 계속 쓴다(스레드마다 최근 <see cref="MaxCachedPerThread"/>개까지).
 /// <para>
 /// 격리: .NET 접근(<c>AllowClr</c>)은 켜지 않고, 문자열 코드 실행(<c>eval</c>, <c>Function</c>, <c>ShadowRealm</c>)을 막는다.
 /// <c>Math.random</c>, <c>Date</c>, <c>Intl</c>, <c>Temporal</c>, <c>WeakRef</c>, <c>FinalizationRegistry</c>와 <c>ArrayBuffer</c> 계열, 아래 셋을 뺀 typed array는 지운다
@@ -64,11 +64,18 @@ internal sealed class ScriptSandbox
     // Jint 호출 스택 첫 줄 "at name (effect.js:3:5)"의 줄과 칸(1부터)
     private static readonly Regex StackFrame = new(@":(\d+):(\d+)\)?\s*$", RegexOptions.Compiled | RegexOptions.Multiline);
 
-    [ThreadStatic] private static Dictionary<ScriptLimits, ScriptSandbox>? t_sandboxes;
+    /// <summary>스레드마다 잡아 두는 실행기 수(한도 값마다 하나). 앱은 한두 가지 한도만 쓰므로 넘으면 가장 오래 안 쓴 것을 버린다.</summary>
+    private const int MaxCachedPerThread = 4;
+
+    // 최근에 쓴 차례(앞이 최근)
+    [ThreadStatic] private static List<ScriptSandbox>? t_sandboxes;
 
     private readonly CallCancellation _cancel = new();
     private readonly Jint.GlobalSnapshot _baseline;
-    private readonly bool _cached;
+    // 한도 값이 0이거나 아주 크면 Jint가 그 제약을 넣지 않아 null(그때는 바꿀 한도도 없음)
+    private readonly MaxStatementsConstraint? _statements;
+    private readonly MemoryLimitConstraint? _memory;
+    private bool _cached;
     private bool _busy;
     private int _declarations;
     private JsValue _declaration = JsValue.Undefined;
@@ -97,6 +104,8 @@ internal sealed class ScriptSandbox
         InstallTypedArrays();
         Engine.Execute(Lockdown);
         _baseline = Engine.Advanced.CaptureGlobalSnapshot();
+        _statements = Engine.Constraints.Find<MaxStatementsConstraint>();
+        _memory = Engine.Constraints.Find<MemoryLimitConstraint>();
     }
 
     /// <summary>
@@ -146,21 +155,45 @@ internal sealed class ScriptSandbox
     public static T Run<T>(ScriptLimits limits, ScriptLimits call, CancellationToken cancel, Func<ScriptSandbox, T> body)
     {
         var sandboxes = t_sandboxes ??= [];
-        if (!sandboxes.TryGetValue(limits, out var sandbox)) sandboxes[limits] = sandbox = new ScriptSandbox(limits, cached: true);
+        int found = sandboxes.FindIndex(s => s.Limits == limits);
+        ScriptSandbox sandbox;
+        if (found >= 0)
+        {
+            sandbox = sandboxes[found];
+            sandboxes.RemoveAt(found);
+        }
+        else
+        {
+            sandbox = new ScriptSandbox(limits, cached: true);
+            if (sandboxes.Count >= MaxCachedPerThread)
+            {
+                var oldest = sandboxes[^1];
+                sandboxes.RemoveAt(sandboxes.Count - 1);
+                // 쓰는 중(바깥 호출)이면 그 호출이 끝날 때 버린다
+                oldest._cached = false;
+                if (!oldest._busy) oldest.Engine.Dispose();
+            }
+        }
+        sandboxes.Insert(0, sandbox);
         // 렌더 중 호스트 콜백(ctx.frameSource 등)이 같은 스레드에서 다시 스크립트를 부르면 쓰던 상태를 건드리지 않게 따로 만든다
         if (sandbox._busy) sandbox = new ScriptSandbox(limits, cached: false);
         return sandbox.Enter(call, cancel, body);
     }
 
-    private static readonly System.Reflection.FieldInfo? MemoryLimitField =
-        typeof(MemoryLimitConstraint).GetField("_memoryLimit", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+    // 실행기를 만든 뒤 메모리 한도를 바꾸는 공개 API가 Jint 4.17에 없어 내부 필드를 쓴다. 필드가 없거나 형이 다르면(Jint를 올림)
+    // 한도 없이 돌지 않게 처음 쓸 때 바로 멈춘다 — 시험이 잡는다
+    private static readonly System.Reflection.FieldInfo MemoryLimitField =
+        typeof(MemoryLimitConstraint).GetField("_memoryLimit", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic) is { } memoryLimit
+        && memoryLimit.FieldType == typeof(long)
+            ? memoryLimit
+            : throw new InvalidOperationException("Jint MemoryLimitConstraint._memoryLimit (long) was not found: the per-call memory limit cannot be applied. Check the Jint version.");
 
     // 이 호출의 문장·메모리·시간 한도를 넣는다(실행기를 만들 때의 값이 바탕 — 끝나면 되돌림)
     private void Apply(ScriptLimits call)
     {
         CallLimits = call;
-        if (Engine.Constraints.Find<MaxStatementsConstraint>() is { } statements) statements.MaxStatements = (int)Math.Min(int.MaxValue, call.MaxStatements);
-        if (Engine.Constraints.Find<MemoryLimitConstraint>() is { } memory) MemoryLimitField?.SetValue(memory, call.MemoryBytes);
+        if (_statements is not null) _statements.MaxStatements = (int)Math.Min(int.MaxValue, call.MaxStatements);
+        if (_memory is not null) MemoryLimitField.SetValue(_memory, call.MemoryBytes);
         _cancel.Timeout = call.Timeout;
     }
 

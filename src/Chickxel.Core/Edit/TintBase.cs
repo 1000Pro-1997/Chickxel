@@ -15,21 +15,6 @@ namespace Chickxel.Core.Edit;
 /// </summary>
 public static class TintBase
 {
-    /// <summary>선형 밝기 → sRGB 채널(0~255) 표(65536칸).</summary>
-    private static readonly byte[] ToSrgb = BuildToSrgb();
-
-    private static byte[] BuildToSrgb()
-    {
-        var t = new byte[65536];
-        for (int i = 0; i < t.Length; i++)
-        {
-            double c = i / 65535.0;
-            double s = c <= 0.0031308 ? c * 12.92 : 1.055 * Math.Pow(c, 1 / 2.4) - 0.055;
-            t[i] = (byte)Math.Clamp((int)Math.Round(s * 255), 0, 255);
-        }
-        return t;
-    }
-
     /// <summary>색의 선형광 휘도(0~1).</summary>
     public static float Luminance(Color32 c) => 0.2126f * OkLab.ToLinear(c.R) + 0.7152f * OkLab.ToLinear(c.G) + 0.0722f * OkLab.ToLinear(c.B);
 
@@ -60,7 +45,7 @@ public static class TintBase
                     if (mask[i]) continue;
                     mask[i] = true;
                     float v = max <= 0 ? 1 : Math.Min(1, Luminance(c) / max);
-                    byte g = ToSrgb[(int)(v * 65535 + 0.5f)];
+                    byte g = OkLab.SrgbFromLinear16[(int)(v * 65535 + 0.5f)];
                     image.Pixels[i] = new Color32(g, g, g, c.A);
                 }
     }

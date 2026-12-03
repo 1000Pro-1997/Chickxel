@@ -10,10 +10,12 @@ namespace Chickxel.Core.Scripting.Fast;
 /// </summary>
 internal sealed class FastRender
 {
-    // 스레드마다 다시 쓰는 data 배열의 최대 길이(512² 그림 = 8MB). 더 큰 그림은 호출마다 만든다(작업 스레드마다 큰 배열을 잡아 두지 않게)
+    // 스레드마다 다시 쓰는 data 배열의 최대 길이(512² 그림 = 8MB). 더 큰 그림은 작업 스레드마다 큰 배열을 잡아 두지 않게
+    // 프로세스에 하나만 약한 참조로 남겨(GC가 거두면 새로) 같은 크기의 다음 호출이 다시 쓴다 — 큰 그림 애니메이션이 프레임마다 큰 배열을 잡지 않게
     private const int MaxReusedLength = 1 << 20;
 
     [ThreadStatic] private static double[]? t_buffer;
+    private static WeakReference<double[]>? s_large;
 
     private readonly FastRenderFn _render;
     private readonly FastSite[] _sites;
@@ -47,10 +49,28 @@ internal sealed class FastRender
         var px = image.Pixels;
         long length = (long)px.Length * 4;
         // 스레드 버퍼는 한 번에 한 호출만: 렌더 중 호스트 콜백(ctx.renderedFrameSource가 다른 효과를 그림)이 같은 스레드에서 다시 들어오면 새 배열.
-        // 큰 그림(재사용 한도 밖)도 호출마다 새로 잡는다 — Jint 배열 한도와 관계없이 메모리가 허락하는 크기까지
+        // 큰 그림(재사용 한도 밖)은 남겨 둔 큰 배열을 가져가 쓰고 끝나면 돌려놓는다 — Jint 배열 한도와 관계없이 메모리가 허락하는 크기까지
         bool reuse = !t_busy && length <= MaxReusedLength;
-        var data = reuse && t_buffer is { } buffer && buffer.Length == length ? buffer : new double[length];
+        double[]? large = null;
+        if (length > MaxReusedLength && Interlocked.Exchange(ref s_large, null) is { } weak && weak.TryGetTarget(out var kept) && kept.Length == length)
+            large = kept;
+        var data = large ?? (reuse && t_buffer is { } buffer && buffer.Length == length ? buffer : new double[length]);
         if (reuse) t_buffer = data;
+        try
+        {
+            return Fill(px, data, image, source, context, values, cancel, out moved);
+        }
+        finally
+        {
+            if (length > MaxReusedLength) Volatile.Write(ref s_large, new WeakReference<double[]>(data));
+        }
+    }
+
+    // data에 그림을 넣고 render를 돌려 되쓴다(TryRender의 몸통)
+    private bool Fill(Color32[] px, double[] data, PixelImage image, Rectangle source, ScriptFrameContext context, IReadOnlyDictionary<string, object> values,
+        CancellationToken cancel, out PointF moved)
+    {
+        moved = PointF.Empty;
         for (int i = 0, j = 0; i < px.Length; i++, j += 4)
         {
             var c = px[i];

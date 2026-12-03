@@ -50,7 +50,12 @@ public sealed record ScriptInfo(string? Name, string? Author, bool ReadsOtherFra
 /// 이 앱 프로세스가 아는 스크립트 원문(해시 → 원문)과 해석 결과. 여러 스레드에서 같이 쓴다.
 /// <para>
 /// 원문 해시가 스크립트 정체이므로 열린 프로젝트끼리 같이 써도 된다. 프로젝트의 스크립트 표(<see cref="Model.SpriteProject.Scripts"/>)는
-/// 파일에 저장할 원문이고, 여기는 렌더러가 해시로 원문과 해석 결과를 찾는 곳이다. 해석은 해시마다 한 번만 한다(<see cref="Changed"/>).
+/// 파일에 저장할 원문이고, 여기는 렌더러가 해시로 원문과 해석 결과를 찾는 곳이다. 원문은 버리지 않는다(렌더러가 해시로 다시 찾음).
+/// </para>
+/// <para>
+/// 해석 결과(문법 트리·Jint 준비·빠른 경로 코드)는 크고 효과 만들기에서 고칠 때마다 새 해시가 생기므로, 최근에 쓴 <see cref="MaxRetainedPrograms"/>개만
+/// 붙잡고 나머지는 약한 참조로 둔다: 누가 아직 들고 있으면(쓰는 중) 같은 결과를 다시 쓰고, 버려졌으면 다음에 원문에서 다시 해석한다(같은 결과 — 결정론적).
+/// 해석 실패는 작고 상태 표시(<see cref="ScriptEffectRuntime.StatusOf"/>)가 읽으므로 늘 붙잡는다.
 /// </para>
 /// </summary>
 public static class ScriptLibrary
@@ -58,18 +63,82 @@ public static class ScriptLibrary
     /// <summary>스크립트 하나가 기억하는 여백 계산 결과 수(넘으면 비우고 다시 셈).</summary>
     private const int MaxPaddings = 256;
 
+    /// <summary>강하게 붙잡는 해석 성공 결과 수(공식 효과 23개 + 프로젝트 스크립트 여유).</summary>
+    private const int MaxRetainedPrograms = 64;
+
     private sealed class Entry(string source, ScriptInfo info)
     {
+        private readonly Lock _gate = new();
+        private ScriptParseResult? _strong;
+        private WeakReference<ScriptParseResult>? _weak;
+
         public string Source { get; } = source;
         public ScriptInfo Info { get; } = info;
-        public Lazy<ScriptParseResult> Parsed { get; } = new(() => ScriptEffectProgram.Parse(source), LazyThreadSafetyMode.ExecutionAndPublication);
+
+        /// <summary>마지막으로 해석 결과를 찾은 때(<see cref="Environment.TickCount64"/>) — 오래 안 쓴 것부터 약한 참조로 내린다.</summary>
+        public long LastUsed;
+
+        /// <summary>한 번이라도 해석에 성공했으면 선언의 이름·번역·언어(결과를 내려도 <see cref="NameOf"/>가 같은 이름을 내게).</summary>
+        public DeclaredName? Declared => Volatile.Read(ref _declared);
+        private DeclaredName? _declared;
+
+        /// <summary>해석 결과를 강하게 붙잡고 있는지(해석 성공만 — 실패는 내리지 않는다).</summary>
+        public bool RetainsProgram => Volatile.Read(ref _strong) is { Success: true };
+
+        /// <summary>해석 결과(없으면 이 스레드에서 해석 — 같은 원문은 한 번에 한 스레드만). 새로 붙잡았으면 <paramref name="retained"/>.</summary>
+        public ScriptParseResult Parsed(out bool retained)
+        {
+            Touch();
+            retained = false;
+            if (Volatile.Read(ref _strong) is { } strong) return strong;
+            lock (_gate)
+            {
+                if (_strong is { } again) return again;
+                if (_weak is null || !_weak.TryGetTarget(out var result))
+                {
+                    result = ScriptEffectProgram.Parse(Source);
+                    if (result.Program is { } program) Volatile.Write(ref _declared, new DeclaredName(program.Name, program.Translations, program.Language));
+                }
+                Volatile.Write(ref _strong, result);
+                _weak = null;
+                retained = result.Success;
+                return result;
+            }
+        }
+
+        /// <summary>이미 해석했고 아직 살아 있으면 그 결과(해석을 시작하지 않고 해석 중이어도 기다리지 않음 — 화면 스레드에서 부름).</summary>
+        public ScriptParseResult? TryGetParsed()
+            => Volatile.Read(ref _strong) ?? (Volatile.Read(ref _weak) is { } weak && weak.TryGetTarget(out var alive) ? alive : null);
+
+        /// <summary>해석 성공 결과를 약한 참조로 내린다(들고 있는 쪽이 있으면 살아 있음).</summary>
+        public void Release()
+        {
+            lock (_gate)
+            {
+                if (_strong is not { Success: true } strong) return;
+                // 약한 참조를 먼저 둔다(잠그지 않고 읽는 TryGetParsed가 그 사이에 둘 다 비어 보지 않게)
+                Volatile.Write(ref _weak, new WeakReference<ScriptParseResult>(strong));
+                Volatile.Write(ref _strong, null);
+            }
+        }
+
+        // 1ms 안에 여러 번 찾으면 한 번만 쓴다(여러 작업 스레드가 같은 칸을 계속 쓰지 않게)
+        private void Touch()
+        {
+            long now = Environment.TickCount64;
+            if (Volatile.Read(ref LastUsed) != now) Volatile.Write(ref LastUsed, now);
+        }
+
         /// <summary>여백 계산 결과(실패도 — 시간 한도에 걸리는 <c>padding</c>을 프레임마다 다시 부르지 않게).</summary>
         public ConcurrentDictionary<(ScriptSettingValues Settings, int Width, int Height), (EffectPadding Padding, ScriptError? Error)> Paddings { get; } = new();
         /// <summary>설정값마다 마지막 여백 실패(렌더러가 그 효과의 실패로 센다).</summary>
         public ConcurrentDictionary<ScriptSettingValues, ScriptError> PaddingErrors { get; } = new();
     }
 
+    private sealed record DeclaredName(string Name, IReadOnlyDictionary<string, ScriptTranslation> Translations, string? Language);
+
     private static readonly ConcurrentDictionary<string, Entry> s_entries = new(StringComparer.Ordinal);
+    private static readonly Lock s_trimGate = new();
 
     /// <summary>
     /// 실행 상태가 바뀌어 같은 효과 값의 결과가 달라질 수 있음(아무 스레드에서나 불림). 받는 쪽은 효과 결과 캐시를 버리고 다시 그린다.
@@ -103,7 +172,7 @@ public static class ScriptLibrary
     {
         if (!s_entries.TryGetValue(hash, out var e)) return null;
         var culture = CultureInfo.CurrentUICulture;
-        if (e.Parsed.IsValueCreated && e.Parsed.Value.Program is { } program) return program.NameFor(culture);
+        if (e.Declared is { } declared) return ScriptTranslations.NameFor(declared.Translations, declared.Name, culture, declared.Language);
         return e.Info.Name is { } name ? ScriptTranslations.NameFor(e.Info.Translations, name, culture, e.Info.Language) : null;
     }
 
@@ -112,14 +181,33 @@ public static class ScriptLibrary
     /// <see cref="TryGetParsed"/>를 쓴다.
     /// </summary>
     public static ScriptParseResult? Parse(string hash)
-        => s_entries.TryGetValue(hash, out var e) ? e.Parsed.Value : null;
+    {
+        if (!s_entries.TryGetValue(hash, out var e)) return null;
+        var result = e.Parsed(out bool retained);
+        if (retained) Trim();
+        return result;
+    }
 
-    /// <summary>이미 해석했으면 그 결과(해석을 시작하지 않음).</summary>
+    /// <summary>이미 해석했으면 그 결과(해석을 시작하지 않음 — 내린 결과가 버려졌으면 null).</summary>
     public static ScriptParseResult? TryGetParsed(string hash)
-        => s_entries.TryGetValue(hash, out var e) && e.Parsed.IsValueCreated ? e.Parsed.Value : null;
+        => s_entries.TryGetValue(hash, out var e) ? e.TryGetParsed() : null;
 
     /// <summary>실행할 수 있는 해석 결과(원문을 알고 오류 없이 해석됨). 아니면 null.</summary>
     public static ScriptEffectProgram? Runnable(string hash) => Parse(hash)?.Program;
+
+    // 붙잡은 해석 성공 결과가 MaxRetainedPrograms개를 넘으면 오래 안 쓴 것부터 약한 참조로 내린다(새로 붙잡을 때만 — 해석보다 훨씬 싸다)
+    private static void Trim()
+    {
+        lock (s_trimGate)
+        {
+            var retained = new List<(long LastUsed, Entry Entry)>();
+            foreach (var entry in s_entries.Values)
+                if (entry.RetainsProgram) retained.Add((Volatile.Read(ref entry.LastUsed), entry));
+            if (retained.Count <= MaxRetainedPrograms) return;
+            retained.Sort((a, b) => b.LastUsed.CompareTo(a.LastUsed));
+            for (int i = MaxRetainedPrograms; i < retained.Count; i++) retained[i].Entry.Release();
+        }
+    }
 
     /// <summary>
     /// 이 스레드에서 스크립트를 미리 해석하고 Jint 실행기를 띄운다(13.4: 첫 실행이 느리므로 프로젝트를 열 때 작업 스레드에서).

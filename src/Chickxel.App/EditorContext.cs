@@ -88,7 +88,7 @@ public enum ToolKind
 /// 피벗은 그 부위 기준(부위 안 좌표)이고, 그룹이면 프레임 합성을 보며 부위를 배치한다(그리기 없음).
 /// </para>
 /// </summary>
-public sealed partial class EditorContext
+public sealed partial class EditorContext : IDisposable
 {
     public const int MaxRecentColors = 16;
 
@@ -119,6 +119,10 @@ public sealed partial class EditorContext
     /// <summary>복사한 픽셀(앱 내부 클립보드).</summary>
     public PixelImage? Clipboard { get; set; }
 
+    // 정적 알림(스크립트 라이브러리·스크립트 효과 상태)에 붙인 처리기 — 창마다 만든 편집 상태를 닫을 때 뗀다(Dispose)
+    private readonly Action _onScriptsChanged;
+    private readonly Action _onScriptStatusChanged;
+
     public EditorContext()
     {
         // 선택 영역 떼기·내려놓기는 셀 픽셀을 직접 바꾼다.
@@ -130,9 +134,24 @@ public sealed partial class EditorContext
         };
         _renders.Updated += () => RenderUpdated?.Invoke(this, EventArgs.Empty);
         // 스크립트 효과: 멈춤 해제로 같은 효과 값의 결과가 달라지면 다시 그리고, 실패 표시만 바뀌면 화면만 다시 그린다(작업 스레드에서도 옴).
-        ScriptLibrary.Changed += () => Dispatcher.UIThread.Post(RerenderScripts);
-        ScriptEffectRuntime.StatusChanged += () => Dispatcher.UIThread.Post(() => ViewChanged?.Invoke(this, EventArgs.Empty));
+        _onScriptsChanged = () => Dispatcher.UIThread.Post(RerenderScripts);
+        _onScriptStatusChanged = () => Dispatcher.UIThread.Post(() => ViewChanged?.Invoke(this, EventArgs.Empty));
+        ScriptLibrary.Changed += _onScriptsChanged;
+        ScriptEffectRuntime.StatusChanged += _onScriptStatusChanged;
         InitTileClock();
+    }
+
+    /// <summary>
+    /// 창마다 만든 편집 상태를 닫을 때: 문서를 내려놓고 정적 알림·화면 시계 타이머·합성 결과를 정리한다(창이 닫힌 뒤 남아 다시 그리지 않게).
+    /// 앱 내내 쓰는 메인 창의 편집 상태는 부르지 않아도 된다.
+    /// </summary>
+    public void Dispose()
+    {
+        ScriptLibrary.Changed -= _onScriptsChanged;
+        ScriptEffectRuntime.StatusChanged -= _onScriptStatusChanged;
+        SetProject(null);
+        _tileClockTimer?.Stop();
+        _renders.Dispose();
     }
 
     /// <summary>다른 프로젝트가 열리거나 닫힘.</summary>
@@ -2141,7 +2160,7 @@ public sealed partial class EditorContext
 
     /// <summary>
     /// 현재 셀이 바뀜: 현재 프레임의 합성, 현재 레이어가 들어간 "부위 하나 뺀 합성", 현재 셀과 그 그룹의 셀·썸네일을 무효로 한다.
-    /// 셀 픽셀을 그 자리에서 고치므로 그 셀을 담은 효과 결과 캐시도 비운다. 잔상이 있으면 다른 프레임 합성도 이 셀을 보므로 무효로 한다 —
+    /// 셀 픽셀을 그 자리에서 고치므로 그 셀(과 레이어·조상)을 담은 효과 결과 캐시와 같은 레이어 나무의 피벗 이동도 버린다. 잔상이 있으면 다른 프레임 합성도 이 셀을 보므로 무효로 한다 —
     /// 다만 그리는 중(<paramref name="stroking"/>)에는 다른 프레임은 두고 지금 프레임만 다시 그린다(포인터가 움직일 때마다 모든 프레임을 다시 계산해
     /// 코어를 다 쓰지 않게). 그리기를 마치면(<see cref="SpriteProject.CommitCelStroke"/>) 모두 무효가 된다.
     /// </summary>
@@ -2155,8 +2174,20 @@ public sealed partial class EditorContext
         bool Mine(Layer? l) => l is not null && (ReferenceEquals(l, layer) || ancestors.Contains(l));
         // 다른 레이어를 읽는 스크립트가 있으면 이 프레임의 다른 레이어 결과(셀·썸네일·이 레이어를 뺀 합성)도 이 셀을 본다
         bool layered = p.UsesOtherLayers;
-        _renders.Effects.Clear();
-        _pivotShifts.Clear();
+        // 고친 그림이 지금 셀이면 그 셀·레이어·조상이 열쇠에 든 효과 결과만 버린다(다른 레이어의 잔상·중간 결과는 그대로).
+        // 다른 레이어를 읽는 스크립트가 있거나(열쇠에 들지 않는 이웃 셀을 봄) 고친 그림이 지금 셀인지 모르면(열린 스트로크가 이 편집 상태의 것이 아니거나 다른 셀) 모두 비운다.
+        var cel = p.GetCel(_layer, _frame);
+        bool current = _strokeImage is not null ? ReferenceEquals(_strokeImage, cel) : !p.IsStrokeActive;
+        if (layered || !current)
+        {
+            _renders.Effects.Clear();
+            _pivotShifts.Clear();
+        }
+        else
+        {
+            _renders.Effects.Invalidate(cel is null ? [layer, .. ancestors] : [layer, .. ancestors, cel]);
+            ForgetPivotShifts(p, ancestors.Count > 0 ? ancestors[^1] : layer);
+        }
         _renders.CheckpointLayer = null;
         _renders.Invalidate(k => k.Kind switch
         {
@@ -2164,6 +2195,19 @@ public sealed partial class EditorContext
             RenderKind.Context or RenderKind.ContextBelow or RenderKind.ContextAbove => ReferenceEquals(k.Frame, frame) && (layered || !ReferenceEquals(k.Layer, layer)),
             _ => ReferenceEquals(k.Frame, frame) && (layered || Mine(k.Layer)) || others && Mine(k.Layer),
         });
+    }
+
+    /// <summary>
+    /// 레이어 나무 하나(최상위 <paramref name="root"/>와 그 자손)의 피벗 이동(<see cref="EffectPivotShift"/>)만 잊는다 — 그 안의 셀이 바뀌면 조상의 자손까지 효과를 거쳐
+    /// 같은 나무 다른 레이어의 이동도, 이어 가는 끝 모습·다른 프레임을 보는 효과로 다른 프레임의 이동도 바뀔 수 있다. 다른 나무는 그 셀을 보지 않는다.
+    /// </summary>
+    private void ForgetPivotShifts(SpriteProject p, Layer root)
+    {
+        List<(Layer, Frame)>? stale = null;
+        foreach (var key in _pivotShifts.Keys)
+            if (ReferenceEquals(key.Layer, root) || p.IsAncestorOf(root, key.Layer)) (stale ??= []).Add(key);
+        if (stale is not null)
+            foreach (var key in stale) _pivotShifts.Remove(key);
     }
 
     /// <summary>

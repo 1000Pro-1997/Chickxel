@@ -140,6 +140,7 @@ public sealed class EffectMakerWindow : Window
     private string? _shownVersion, _shownPackageId;
     private string _source = "";
     private ScriptEffectProgram? _program;
+    private string? _parsedSource; // 오류 없이 해석된 원문(_program을 만든 것, 아니면 null) — 같은 원문을 화면 스레드에서 다시 해석하지 않게
     private readonly Dictionary<string, object> _previewValues = new(StringComparer.Ordinal);
     /// <summary>
     /// 미리보기 효과의 색 그라데이션 중 원문 선언의 <c>gradients</c>(<see cref="ScriptEffectProgram.DefaultGradients"/>)와 다르게 고른 슬롯(슬롯 = <see cref="ScriptColorSlots"/>,
@@ -926,7 +927,7 @@ public sealed class EffectMakerWindow : Window
     /// 원문을 연다. <paramref name="saved"/>면 그 원문(과 미리보기 장면 <paramref name="scene"/>)을 저장한 상태로 본다(목록에서 연 것), 아니면 새 효과(저장 전).
     /// 고치던 장면 탭은 닫는다.
     /// </summary>
-    private void Load(string source, bool saved, PreviewScene? scene = null)
+    private void Load(string source, bool saved, PreviewScene? scene = null, bool parseNow = false)
     {
         _loading = true;
         DropCheck();
@@ -938,6 +939,7 @@ public sealed class EffectMakerWindow : Window
         _previewGradients.Clear();
         _previewCommon = default;
         _program = null;
+        _parsedSource = null;
         _loading = false;
         _savedSource = saved || source == ScriptTemplates.Starter ? _source : null;
         _scene = scene;
@@ -946,7 +948,7 @@ public sealed class EffectMakerWindow : Window
         _open = true;
         _center.Content = _scriptPanel;
         UpdateButtons();
-        Rerender();
+        Rerender(parseNow);
     }
 
     /// <summary>열어 둔 스크립트를 닫고 빈 화면으로(지운 스크립트를 보고 있었을 때).</summary>
@@ -1195,15 +1197,53 @@ public sealed class EffectMakerWindow : Window
     /// <summary>선언 값과 같으면 null(선언을 따름), 다르면 그 값.</summary>
     private static T? Unless<T>(T value, T declared) where T : struct => EqualityComparer<T>.Default.Equals(value, declared) ? null : value;
 
-    /// <summary>원문을 해석하고 미리보기 칸들을 작업 스레드에서 다시 그린다(미리보기 장면이 있으면 장면 위에서). 앞 계산은 취소한다.</summary>
-    private void Rerender()
+    /// <summary>
+    /// 원문을 해석하고 미리보기 칸들을 작업 스레드에서 다시 그린다(미리보기 장면이 있으면 장면 위에서). 앞 계산은 취소한다.
+    /// 해석(Jint로 맨 위 실행)도 작업 스레드에서 하고 끝나면 화면 스레드에서 칸을 맞춘다. <paramref name="parseNow"/>면 화면 스레드에서 바로 해석한다
+    /// (AI 도구가 돌아오자마자 새 원문의 미리보기 효과를 읽음).
+    /// </summary>
+    private void Rerender(bool parseNow = false)
     {
         _render?.Cancel();
         // 검증 결과를 보이는 중이면(원문은 그대로 — 원문이 바뀌면 DropCheck) 상태 칸은 두고 그림만 다시 그린다
         bool report = _check is null;
         if (report) ClearStatusLines();
         if (!_open) return;
-        ParseScript(report);
+        var cancel = new CancellationTokenSource();
+        _render = cancel;
+        string source = _source;
+        if (parseNow)
+        {
+            RenderParsed(source, ScriptEffectProgram.Parse(source), report, cancel);
+            return;
+        }
+        Task.Run(() =>
+        {
+            var parsed = ScriptEffectProgram.Parse(source);
+            // 미리보기 효과가 해시로 찾을 원문(원문 읽기도 문법 트리를 만든다)
+            if (parsed.Success) ScriptLibrary.Add(source);
+            return parsed;
+        }, cancel.Token).ContinueWith(task =>
+        {
+            // 그 사이 원문이 바뀌었으면 고침이 다시 그리기를 다시 부른다
+            if (cancel.IsCancellationRequested || task.IsCanceled || !ReferenceEquals(_render, cancel) || !_open || _source != source) return;
+            if (task.IsFaulted)
+            {
+                if (_check is null)
+                    SetStatus(string.Format(CultureInfo.CurrentCulture, UiStrings.EffectMaker_RenderFailed, task.Exception!.GetBaseException().Message), problem: true);
+                return;
+            }
+            // 해석하는 동안 검증이 시작됐으면 상태 칸은 검증 것
+            RenderParsed(source, task.Result, report && _check is null, cancel);
+            // 해석이 자동 저장 대기보다 늦게 끝나면 자동 저장은 앞 해석(오류면 _program 없음)을 보고 그냥 지나갔으므로 다시 잡는다
+            if (task.Result.Success && Dirty) _autosave.Restart();
+        }, TaskScheduler.FromCurrentSynchronizationContext());
+    }
+
+    /// <summary>원문 <paramref name="source"/>의 해석 결과로 칸을 맞추고 미리보기 칸들을 작업 스레드에서 그린다(<paramref name="cancel"/>은 이 다시 그리기의 것).</summary>
+    private void RenderParsed(string source, ScriptParseResult parsed, bool report, CancellationTokenSource cancel)
+    {
+        ParseScript(source, parsed, report);
         var effects = PreviewEffects();
         if (effects.Count == 0)
         {
@@ -1222,8 +1262,6 @@ public sealed class EffectMakerWindow : Window
         var scene = _scene;
         int steps = program.PreviewFrames;
         var values = new Dictionary<string, object>(_previewValues, StringComparer.Ordinal);
-        var cancel = new CancellationTokenSource();
-        _render = cancel;
         if (report) SetStatus(UiStrings.EffectMaker_Rendering, busy: true);
         Task.Run(() =>
         {
@@ -1328,10 +1366,9 @@ public sealed class EffectMakerWindow : Window
         UpdateStatusButton();
     }
 
-    /// <summary>원문을 해석해(<paramref name="report"/>면 오류를 상태 칸에 보이고) 되면 제목·설명·병아리·프레임 수·설정 칸을 맞춘다.</summary>
-    private void ParseScript(bool report)
+    /// <summary>원문 <paramref name="source"/>의 해석 결과로(<paramref name="report"/>면 오류를 상태 칸에 보이고) 되면 제목·설명·병아리·프레임 수·설정 칸을 맞춘다.</summary>
+    private void ParseScript(string source, ScriptParseResult parsed, bool report)
     {
-        var parsed = ScriptEffectProgram.Parse(_source);
         if (report)
         {
             _code.SetErrors(parsed.Errors);
@@ -1341,6 +1378,7 @@ public sealed class EffectMakerWindow : Window
         {
             if (report) SetStatus(UiStrings.EffectMaker_ParseFailed, problem: true);
             _program = null;
+            _parsedSource = null;
             _preview.SetFrames([], null);
             UpdateButtons();
             return;
@@ -1355,6 +1393,7 @@ public sealed class EffectMakerWindow : Window
         schemaChanged |= rows != _commonRows;
         _commonRows = rows;
         _program = parsed.Program;
+        _parsedSource = source;
         // 선언에 없는 색 슬롯(지운 설정·줄어든 최대 항목 수)의 그라데이션과 새 선언과 같아진 고른 그라데이션은 버린다
         foreach (var (slot, gradient) in _previewGradients.ToList())
             if (!ScriptColorSlots.TryParse(_program.Settings, slot, out _, out _, out _)
@@ -2088,11 +2127,20 @@ public sealed class EffectMakerWindow : Window
     private bool Save()
     {
         if (!_open || Foreign) return false;
-        if (!ScriptEffectProgram.Parse(_source).Success)
+        if (!SourceParses())
         {
             Ui.Info(DialogOwner, UiStrings.EffectMaker_FixSourceFirst, UiStrings.EffectMaker_Title);
             return false;
         }
+        return SaveParsed();
+    }
+
+    /// <summary>지금 원문이 오류 없이 해석되는지(다시 그리기가 이미 해석한 원문이면 다시 해석하지 않는다).</summary>
+    private bool SourceParses() => _parsedSource == _source || ScriptEffectProgram.Parse(_source).Success;
+
+    // 오류 없이 해석되는 것을 확인한 지금 원문을 저장한다(Save의 나머지)
+    private bool SaveParsed()
+    {
         if (_sceneStale && RebuildScene() is { } sceneError) AddNote(sceneError, warning: true);
         var scene = _scene;
         ScriptLibrary.Add(_source);
@@ -2116,7 +2164,18 @@ public sealed class EffectMakerWindow : Window
     private void AutoSave()
     {
         if (!_open || Foreign || !Dirty || _debounce.IsPending || _program is null) return;
-        Save();
+        if (_parsedSource == _source)
+        {
+            SaveParsed();
+            return;
+        }
+        // 아직 해석하지 않은 원문: 해석(Jint)은 작업 스레드에서 한다. 에셋 저장소는 화면 스레드에서만 바꾸므로(저장소에 스레드 잠금이 없음) 저장은 돌아와서
+        string source = _source;
+        Task.Run(() => ScriptEffectProgram.Parse(source).Success).ContinueWith(task =>
+        {
+            // 그 사이 원문이 바뀌었으면 고침이 자동 저장을 다시 잡는다(창을 닫았으면 닫기가 이미 저장을 물었다)
+            if (task.IsCompletedSuccessfully && task.Result && !_shutDown && _source == source && _open && !Foreign && Dirty && !_debounce.IsPending) SaveParsed();
+        }, TaskScheduler.FromCurrentSynchronizationContext());
     }
 
     /// <summary>지금 메인 편집기의 레이어 끝에 미리보기 설정 값·그라데이션의 스크립트 효과를 넣는다(모든 프레임, 실행취소 한 단계).</summary>
@@ -2166,7 +2225,7 @@ public sealed class EffectMakerWindow : Window
     private bool ConfirmDiscard()
     {
         _autosave.Cancel();
-        if (Dirty && !Foreign && ScriptEffectProgram.Parse(_source).Success && Save()) return true;
+        if (Dirty && !Foreign && SourceParses() && Save()) return true;
         if (!Dirty) return true;
         var answer = Ui.Ask(DialogOwner, string.Format(CultureInfo.CurrentCulture, UiStrings.EffectMaker_UnsavedQuestion, CurrentName()), UiStrings.EffectMaker_Title,
             MessageButtons.YesNoCancel, MessageIcon.Question, okText: UiStrings.EffectMaker_Save, noText: UiStrings.EffectMaker_Discard);
@@ -2329,7 +2388,8 @@ public sealed class EffectMakerWindow : Window
 
     /// <summary>
     /// AI가 쓴 원문을 편집기에 넣는다: 열린 스크립트가 있으면 달라진 곳만 바꾸고(편집기 실행취소 한 단계, 커서·스크롤 유지 — 저장 전 상태가 됨),
-    /// 없으면 새 스크립트(저장 전)로 연다. 미리보기·상태 칸은 입력 기다림 없이 곧바로 다시 그린다. 문서(프로젝트)는 건드리지 않는다.
+    /// 없으면 새 스크립트(저장 전)로 연다. 미리보기·상태 칸은 입력 기다림 없이 곧바로 다시 그린다 — 해석은 바로(화면 스레드에서) 해서 돌아오면
+    /// <see cref="PreviewEffects"/>가 새 원문의 효과다. 문서(프로젝트)는 건드리지 않는다.
     /// </summary>
     internal void SetSourceFromAi(string source)
     {
@@ -2339,14 +2399,14 @@ public sealed class EffectMakerWindow : Window
         {
             _shownId = null;
             _entryId = null;
-            Load(source, saved: false);
+            Load(source, saved: false, parseNow: true);
             SelectInList(null);
             return;
         }
         _code.Replace(source);
         if (_source != _code.Text) Edited(); // 편집기의 TextChanged가 늦게 오는 경우
         _debounce.Cancel();
-        Rerender();
+        Rerender(parseNow: true);
     }
 
     // ───────────── 조각 ─────────────

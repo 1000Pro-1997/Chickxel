@@ -208,7 +208,8 @@ public sealed class PixelateOptimizeResult
 /// 돌림이 최고 점수를 <see cref="MinPassGain"/>점 이상 올리지 못하면(시작 설정이 이미 최적화 1위일 때의 첫 돌림 등) 바로 멈추지 않고 <see cref="StalePasses"/>번까지
 /// 잇달아 더 돈다 — 그런 돌림은 아직 씨앗이 아니었던 가장 높은 시도도 씨앗으로 더하고 흔드는 폭을 넓힌다. 같은 설정(<see cref="PixelateSettings.Key"/>)은
 /// 모든 돌림에 걸쳐 다시 돌리지 않고(새 시도가 없는 돌림이면 멈춤), 준비 결과(<see cref="PixelateSource"/>)는 모든 시도가 같이 쓴다.
-/// 예산(시도 수·시간)은 모든 돌림을 합친 것이며 먼저 닿는 쪽에서 멈추고, 취소하면 그때까지의 결과를 돌려준다(시작 설정을 돌리기 전에 취소하면 <see cref="OperationCanceledException"/>).
+/// 예산(시도 수·시간)은 모든 돌림을 합친 것이며 먼저 닿는 쪽에서 멈추고, 취소하면 그때까지의 결과를 돌려준다(시작 설정을 돌리기 전에 취소하거나, 뽑아서 찾은 1위를
+/// 모든 프레임에 적용하는 중에 취소하면 <see cref="OperationCanceledException"/>).
 /// 결정성: 묶음마다 만든 순서로 번호를 미리 매기고(시도 수 예산은 묶음을 그 순서로 자름), 결과는 묶음이 끝난 뒤 번호 순으로 반영하며, 같은 점수는 번호가 작은 쪽 —
 /// 같은 입력·설정이면 스레드 순서와 상관없이 같은 결과(진행 알림 순서는 고르기에 영향 없음). 시간 예산·취소로 끝난 실행은 어디서 끊길지가 정해지지 않으므로
 /// 결정성은 시도 수 예산이나 '더 나아지지 않음'으로 끝날 때만 보장된다.
@@ -257,7 +258,7 @@ public static class PixelateOptimizer
                 GridFirst = false,
             };
         if (Sample(src, start, options.SampleFrames) is { } sub)
-            return Finish(Run(sub.Source, sub.Start, options with { SampleFrames = 0 }, onProgress, ct), src, start, options, gridScore: false);
+            return Finish(Run(sub.Source, sub.Start, options with { SampleFrames = 0 }, onProgress, ct), src, start, options, gridScore: false, ct);
         if (!options.GridFirst) return new Session(src, start, options, onProgress, ct).Run();
 
         var clock = Stopwatch.StartNew();
@@ -316,7 +317,7 @@ public static class PixelateOptimizer
         ArgumentNullException.ThrowIfNull(start);
         ArgumentNullException.ThrowIfNull(options);
         if (Sample(src, start, options.SampleFrames) is { } sub)
-            return Finish(RunGrid(sub.Source, sub.Start, options with { SampleFrames = 0 }, onProgress, ct), src, start, options, gridScore: true);
+            return Finish(RunGrid(sub.Source, sub.Start, options with { SampleFrames = 0 }, onProgress, ct), src, start, options, gridScore: true, ct);
         bool shared = RestParams(start, options) != OptimizeParam.None;
         var stage = options with
         {
@@ -370,16 +371,20 @@ public static class PixelateOptimizer
     }
 
     /// <summary>
-    /// 뽑은 프레임으로 찾은 결과의 1위 설정을 모든 프레임(시작 설정의 나눈 자리)에 한 번 적용해 1위로 바꾼다 — 취소로 끝났어도 적용한다(그때까지의 1위가 결과이므로,
-    /// 프레임 수만큼 정리 한 번이 더 걸림). 점수는 시도와 같은 기준(<paramref name="gridScore"/>면 칸 나누기 점수). 시도·시작은 뽑은 프레임 것 그대로.
+    /// 뽑은 프레임으로 찾은 결과의 1위 설정을 모든 프레임(시작 설정의 나눈 자리)에 한 번 적용해 1위로 바꾼다 — 찾기가 취소로 끝났어도 적용한다(그때까지의 1위가 결과이므로,
+    /// 프레임 수만큼 정리 한 번이 더 걸림). 찾기가 취소 없이 끝난 뒤 적용하는 동안 <paramref name="ct"/>가 취소되면 멈추고 <see cref="OperationCanceledException"/>.
+    /// 점수는 시도와 같은 기준(<paramref name="gridScore"/>면 칸 나누기 점수). 시도·시작은 뽑은 프레임 것 그대로.
     /// </summary>
-    private static PixelateOptimizeResult Finish(PixelateOptimizeResult sampled, PixelateSource src, PixelateSettings start, PixelateOptimizeOptions options, bool gridScore)
+    private static PixelateOptimizeResult Finish(PixelateOptimizeResult sampled, PixelateSource src, PixelateSettings start, PixelateOptimizeOptions options, bool gridScore,
+        CancellationToken ct)
     {
         var best = sampled.Best.Settings;
         var full = best with { Frames = best.Frames with { ManualRegions = start.Frames.ManualRegions, SourceFrames = start.Frames.SourceFrames } };
         var fullSrc = src.Matches(full) ? src : src.Reprepare(full);
         var clock = Stopwatch.StartNew();
-        var r = Pixelator.Run(fullSrc, full, options.ScoreMetric ?? ColorMetric.For(start.Palette), options.Fidelity, CancellationToken.None);
+        // 취소로 끝난 찾기는 이미 취소된 토큰이라 그대로 넘기면 적용도 못 한다 — 그때는 끝까지 적용.
+        var token = sampled.StoppedReason == OptimizeStop.Cancelled ? CancellationToken.None : ct;
+        var r = Pixelator.Run(fullSrc, full, options.ScoreMetric ?? ColorMetric.For(start.Palette), options.Fidelity, token);
         var score = gridScore
             ? PixelateScoring.GridScore(GridQuality.Measure(fullSrc, r, PixelateRanges.FidelityGroupRadius.Clamp(options.Fidelity.GroupRadius)), r.Failed)
             : PixelateScoring.Score(r, options.Weights, options.TargetColors > 0 ? options.TargetColors : null, options.StrictTargetColors);

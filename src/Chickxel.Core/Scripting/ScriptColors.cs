@@ -32,6 +32,7 @@ internal sealed class ScriptColors
     private readonly IReadOnlyDictionary<string, object> _values;
     private readonly Slot[]?[] _slots;
     private readonly int[] _counts;
+    private Dictionary<string, int>? _indexes; // 설정 키 → schema 번호(같은 키는 앞의 것) — ctx.color 등이 픽셀마다 찾으므로 처음 찾을 때 한 번 만든다
     private readonly double _time;
     private readonly PixelImage? _image;
     private readonly int _sourceX, _sourceY;
@@ -121,12 +122,8 @@ internal sealed class ScriptColors
     /// Jint(<c>ctx.layer</c>·<c>ctx.layerEffects</c>)와 빠른 경로가 같은 것을 쓴다.
     /// </summary>
     public string? ChosenLayer(string key)
-    {
-        foreach (var setting in _schema)
-            if (setting.Key == key)
-                return setting.Type == ScriptSettingType.Layer && _values.TryGetValue(key, out var value) && value is string { Length: > 0 } name ? name : null;
-        return null;
-    }
+        => Indexes.TryGetValue(key, out int i)
+           && _schema[i].Type == ScriptSettingType.Layer && _values.TryGetValue(key, out var value) && value is string { Length: > 0 } name ? name : null;
 
     /// <summary>
     /// <c>ctx.layer(key)</c>·<c>ctx.layerWithEffects(key)</c>: 고른 레이어를 render 그림과 같은 크기·같은 자리로 그린 새 사본.
@@ -159,10 +156,18 @@ internal sealed class ScriptColors
 
     /// <summary>설정 <paramref name="key"/>의 schema 번호(그 종류가 아니면 -1).</summary>
     public int IndexOf(string key, ScriptSettingType type)
+        => Indexes.TryGetValue(key, out int i) && _schema[i].Type == type ? i : -1;
+
+    private Dictionary<string, int> Indexes
     {
-        for (int i = 0; i < _schema.Count; i++)
-            if (_schema[i].Key == key) return _schema[i].Type == type ? i : -1;
-        return -1;
+        get
+        {
+            if (Volatile.Read(ref _indexes) is { } indexes) return indexes;
+            indexes = new Dictionary<string, int>(_schema.Count, StringComparer.Ordinal);
+            for (int i = 0; i < _schema.Count; i++) indexes.TryAdd(_schema[i].Key, i);
+            // 빈 표(None)는 여러 스레드가 같이 쓴다
+            return Interlocked.CompareExchange(ref _indexes, indexes, null) ?? indexes;
+        }
     }
 
     /// <summary>목록 설정 <paramref name="setting"/>의 항목 수(색은 1).</summary>

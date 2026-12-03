@@ -67,8 +67,23 @@ public sealed partial class ChatWindow : Window
     private readonly Control _helpPanel, _drawPanel;
     /// <summary>한 단추를 켜며 다른 단추를 끄는 중(그 끔으로 칸을 닫지 않게).</summary>
     private bool _panelSyncing;
-    /// <summary>저장한 대화(<c>&lt;설정 폴더&gt;/Chickxel/Chats/&lt;AI id&gt;</c>).</summary>
+    /// <summary>저장한 대화(<c>&lt;설정 폴더&gt;/Chickxel/Chats/&lt;AI id&gt;</c>). 차례 끝 저장은 <see cref="_chatSaves"/>로 작업 스레드에서 쓰고, 다른 쓰임은 <see cref="Store"/>로.</summary>
     private readonly ChatHistoryStore _store = new(Path.Combine(Platform.AppFolder, "Chats"));
+    /// <summary>밀린 대화 저장: 작업 스레드에서 앞 저장에 이어 차례대로 쓴다(겹치거나 순서가 바뀌지 않게). UI 스레드에서만 잇는다.</summary>
+    private Task _chatSaves = Task.CompletedTask;
+
+    /// <summary>
+    /// 대화 보관소: 밀린 저장이 끝나기를 기다린 뒤 돌려준다(읽을 때 방금 저장이 빠지거나, 고친 것을 밀린 저장이 다시 덮지 않게 — 보통 이미 끝나 있음).
+    /// 뜻밖의 저장 오류는 관찰하지 않은 작업 오류로 남긴다(<see cref="CrashGuard"/>가 적음).
+    /// </summary>
+    private ChatHistoryStore Store
+    {
+        get
+        {
+            Task.WaitAny(_chatSaves);
+            return _store;
+        }
+    }
     private readonly Border _body;
 
     // ── 도움말 칸(창 오른쪽)
@@ -293,6 +308,7 @@ public sealed partial class ChatWindow : Window
         SaveBounds();
         AppNotifications.Clear(this);
         foreach (var t in _tabs) t.StopTurn();
+        Task.WaitAny(_chatSaves);
         _shutdown = true;
         _helpTimer.Stop();
         foreach (var t in _tabs) t.Close();
@@ -1518,7 +1534,7 @@ public sealed partial class ChatWindow : Window
                 AddSystemLine(UiStrings.FormatAiStatus_ActionFailed(reason: error), error: true, record: false);
                 return;
             }
-            AiUpdateCheck.Forget(path);
+            AiUpdateCheck.Forget(Provider, path);
             _updateHost.Children.Clear();
             AddSystemLine(UiStrings.FormatChat_Update_Opened(product: Provider.ProductName), error: false, record: false);
         }
@@ -1907,14 +1923,27 @@ public sealed partial class ChatWindow : Window
             if (chat.SessionId is not null) chat.NeedsRecap = false;
             chat.UpdatedUtc = DateTime.UtcNow;
             chat.Items = _items;
-            try
+            // 쓰는 동안 대화가 이어져도 지금 모습을 쓰게 떠 둔다(줄 목록만 복사 — 끝난 차례의 줄은 더 바뀌지 않음).
+            var snapshot = new SavedChat
             {
-                _w._store.Save(chat);
-            }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
+                Id = chat.Id, Provider = chat.Provider, Title = chat.Title, Model = chat.Model, CreatedUtc = chat.CreatedUtc, UpdatedUtc = chat.UpdatedUtc,
+                SessionId = chat.SessionId, SessionDirectory = chat.SessionDirectory, NeedsRecap = chat.NeedsRecap, Favorite = chat.Favorite, Items = [.. _items],
+            };
+            var store = _w._store;
+            _w._chatSaves = _w._chatSaves.ContinueWith(_ =>
             {
-                AddSystemLine(UiStrings.FormatChat_History_SaveFailed(message: ex.Message), error: true, record: false);
-            }
+                try
+                {
+                    store.Save(snapshot);
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
+                {
+                    Dispatcher.UIThread.Post(() =>
+                    {
+                        if (!_w._shutdown) AddSystemLine(UiStrings.FormatChat_History_SaveFailed(message: ex.Message), error: true, record: false);
+                    });
+                }
+            }, TaskScheduler.Default);
         }
 
         /// <summary>이 탭에서 마지막으로 보던 대화를 설정에 적는다(null = 목록).</summary>
@@ -1928,7 +1957,7 @@ public sealed partial class ChatWindow : Window
         /// <summary>창을 열 때: 마지막으로 보던 대화가 남아 있으면 열고, 아니면(목록이었거나 지워짐) 목록.</summary>
         private void RestoreLastView()
         {
-            if (_w._settings.ChatLastOpen?.GetValueOrDefault(Provider.Id) is { } id && _w._store.Load(Provider.Id, id) is { } chat) OpenChat(chat);
+            if (_w._settings.ChatLastOpen?.GetValueOrDefault(Provider.Id) is { } id && _w.Store.Load(Provider.Id, id) is { } chat) OpenChat(chat);
             else ShowView(TabView.List);
         }
 
@@ -1958,7 +1987,7 @@ public sealed partial class ChatWindow : Window
         /// <summary>목록에서 고른 대화를 연다(그 사이 지워졌으면 목록을 다시 그림).</summary>
         private void OpenSaved(string id)
         {
-            if (_w._store.Load(Provider.Id, id) is { } chat) OpenChat(chat);
+            if (_w.Store.Load(Provider.Id, id) is { } chat) OpenChat(chat);
             else RefreshList();
         }
 
@@ -2032,7 +2061,7 @@ public sealed partial class ChatWindow : Window
             List<ChatSummary> chats;
             try
             {
-                chats = _w._store.List(Provider.Id);
+                chats = _w.Store.List(Provider.Id);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
@@ -2057,7 +2086,7 @@ public sealed partial class ChatWindow : Window
         {
             try
             {
-                _w._store.SetFavorite(Provider.Id, c.Id, !c.Favorite);
+                _w.Store.SetFavorite(Provider.Id, c.Id, !c.Favorite);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
@@ -2071,7 +2100,7 @@ public sealed partial class ChatWindow : Window
             var title = c.Title.Length > 0 ? c.Title : UiStrings.Chat_History_ImageTitle;
             if (Ui.Ask(_w, UiStrings.FormatChat_History_DeleteAsk(title: title), UiStrings.Chat_History_DeleteTitle, MessageButtons.YesNo, MessageIcon.Question)
                 != DialogResult.Yes) return;
-            _w._store.Delete(Provider.Id, c.Id);
+            _w.Store.Delete(Provider.Id, c.Id);
             RefreshList();
         }
 
@@ -2351,7 +2380,7 @@ public sealed partial class ChatWindow : Window
                 else
                 {
                     chat.Items = _items;
-                    _w._store.Delete(Provider.Id, chat.Id);
+                    _w.Store.Delete(Provider.Id, chat.Id);
                 }
             }
             if (hasTurns) AddSystemLine(UiStrings.Chat_Turn_Removed, error: false, record: false);

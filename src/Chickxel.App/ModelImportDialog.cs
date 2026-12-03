@@ -576,10 +576,35 @@ public sealed partial class ModelImportDialog : DialogBase
             new FileFilter(MainStrings.Open_FilterModels, MediaFormats.Patterns(MediaFormats.ModelExtensions)));
         if (paths.Count == 0) return;
         if (_baseScene is not { } scene) return;
+        int first = scene.Animations.Count;
+        // 파일 읽기·붙이기는 진행 창을 띄워 다른 스레드에서(모델 열기와 같이 — 큰 파일에도 창이 멈추지 않음). 취소하거나 그새 모델이 바뀌었으면 그대로.
+        var import = ProgressDialog<AttachedAnimations>.Run(this, UiStrings.Model_LoadingTitle,
+            UiStrings.FormatModel_Loading(name: string.Join(", ", paths.Select(p => Path.GetFileName(p)))), 0, (_, ct) => AttachAnimations(scene, paths, ct));
+        if (import is null || !ReferenceEquals(_baseScene, scene)) return;
+        if (import.Added > 0)
+        {
+            SetScene(import.Scene, resetColors: false);
+            _posed = null;
+            FillClips(first);
+            _mode.SelectedIndex = (int)ModelFrameMode.Animation;
+            UpdateSummary();
+            Sync();
+        }
+        if (import.Notes.Count > 0 || import.Added == 0)
+            Ui.Warn(this, UiStrings.FormatModel_ImportAnimationResult(added: import.Added, files: paths.Count) + (import.Notes.Count > 0 ? "\n\n" + string.Join("\n", import.Notes) : ""));
+    }
+
+    /// <summary>'불러오기…' 결과: 애니메이션을 붙인 장면, 붙인 수, 파일별 알림.</summary>
+    private sealed record AttachedAnimations(ModelScene Scene, int Added, List<string> Notes);
+
+    /// <summary><paramref name="paths"/>의 애니메이션을 차례로 <paramref name="scene"/>에 붙인다(읽지 못한 파일은 알림에 남기고 넘어감).</summary>
+    private static AttachedAnimations AttachAnimations(ModelScene scene, IReadOnlyList<string> paths, CancellationToken ct)
+    {
         var notes = new List<string>();
-        int added = 0, first = scene.Animations.Count;
+        int added = 0;
         foreach (var path in paths)
         {
+            ct.ThrowIfCancellationRequested();
             var name = Path.GetFileName(path);
             try
             {
@@ -594,17 +619,7 @@ public sealed partial class ModelImportDialog : DialogBase
                 notes.Add(name + ": " + ex.Message);
             }
         }
-        if (added > 0)
-        {
-            SetScene(scene, resetColors: false);
-            _posed = null;
-            FillClips(first);
-            _mode.SelectedIndex = (int)ModelFrameMode.Animation;
-            UpdateSummary();
-            Sync();
-        }
-        if (notes.Count > 0 || added == 0)
-            Ui.Warn(this, UiStrings.FormatModel_ImportAnimationResult(added: added, files: paths.Count) + (notes.Count > 0 ? "\n\n" + string.Join("\n", notes) : ""));
+        return new AttachedAnimations(scene, added, notes);
     }
 
     /// <summary>
@@ -747,7 +762,7 @@ public sealed partial class ModelImportDialog : DialogBase
             CornerRadius = new CornerRadius(2),
             BorderBrush = AppTheme.BorderBrush,
             BorderThickness = new Thickness(1),
-            Background = new SolidColorBrush(Avalonia.Media.Color.FromArgb(c.A, c.R, c.G, c.B)),
+            Background = new SolidColorBrush(c.ToColor()),
         };
     }
 
@@ -890,6 +905,7 @@ public sealed partial class ModelImportDialog : DialogBase
         int index = (int)_frame.Value;
         bool free = FreeTurn;
         int originalSamples = _preview.Dragging ? 2 : 4;
+        var fitOverride = FitOverride;
         var posed = _posed is { } p && p.Options == options && ReferenceEquals(p.Scene, scene) ? p : ((ModelScene, ModelFrameOptions, IReadOnlyList<ModelFrame>, PosedMesh[], ModelBounds)?)null;
         _rendering = true;
         Task.Run(() =>
@@ -903,7 +919,7 @@ public sealed partial class ModelImportDialog : DialogBase
             int usedCount = 0;
             try
             {
-                var (s, o, frames, poses, fit) = posed ?? Pose(scene, options, FitOverride, cts.Token);
+                var (s, o, frames, poses, fit) = posed ?? Pose(scene, options, fitOverride, cts.Token);
                 // 자유 회전: 첫 자세를 막대 각도(°)만큼 돌려 본다(돌려 보기 자세는 모두 같음)
                 int i = free ? 0 : Math.Clamp(index, 0, frames.Count - 1);
                 view = settings with { Yaw = settings.Yaw + (free ? index : frames[i].YawOffset) };
@@ -941,7 +957,8 @@ public sealed partial class ModelImportDialog : DialogBase
                 if (error is not null) _estimate.Text = error;
                 if (done is { } d && original is not null && image is not null)
                 {
-                    _posed = d;
+                    // 그리는 동안 맞춤 범위가 바뀌었으면(ApplyLook) 옛 범위의 자세는 남기지 않는다(그림만 보이고 곧 다시 그림).
+                    if (fitOverride == FitOverride) _posed = d;
                     _preview.SetOrientation(view);
                     _lastOriginal = original;
                     _lastPixel = image;

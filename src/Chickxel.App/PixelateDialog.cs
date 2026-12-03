@@ -630,8 +630,13 @@ public sealed partial class PixelateDialog : DialogBase
     /// <summary>
     /// 지금 원본으로 준비한 결과들(배경 지우기·프레임 나누기 설정마다 하나, <see cref="SourceFor"/>): 후보 준비·최적화·색 판정이 같은 설정이면 다시 쓰고,
     /// 큰 미리보기의 원본 쪽은 고른 후보의 설정과 맞는 것을 보인다. 작업 스레드도 더하므로 잠가서 쓴다. 원본을 바꾸면 비운다.
+    /// 가장 오래 안 쓴 것이 앞(<see cref="MaxSources"/>개 넘으면 앞에서 버림 — 버린 설정은 다시 준비).
     /// </summary>
     private readonly List<PixelateSource> _sources = [];
+    /// <summary>준비 결과를 기억해 둘 수(원본 크기 배열 여러 벌씩이라 많이 두지 않음).</summary>
+    private const int MaxSources = 8;
+    /// <summary>준비 중인 일(<see cref="PixelateSource.KeyFor"/>마다 하나 — 같은 설정을 동시에 찾으면 먼저 시작한 준비를 기다림). <see cref="_sources"/>로 잠근다.</summary>
+    private readonly Dictionary<(PixelImage Image, BackgroundSettings Background, FrameSettings Frames), Lazy<PixelateSource>> _preparing = [];
     /// <summary>큰 미리보기의 원본 쪽을 위해 준비 중인 배경·나누기 설정(같은 설정을 겹쳐 준비하지 않게), 없으면 null.</summary>
     private (BackgroundSettings Background, FrameSettings Frames)? _previewSourcePending;
     /// <summary>현재 원본에 마지막으로 적용한 나누기(슬롯은 원본 px). 화면의 나누기 입력과 별개이며 원본 교체·'프레임 나누기 적용'에서만 새로 만든다.</summary>
@@ -1865,7 +1870,11 @@ public sealed partial class PixelateDialog : DialogBase
         _appliedFrames = null;
         _input = input;
         _prepared = null;
-        lock (_sources) _sources.Clear();
+        lock (_sources)
+        {
+            _sources.Clear();
+            _preparing.Clear();
+        }
         // 고친 외곽선은 그 원본의 것 — 원본을 바꾸면 비운다.
         _outlineEdits = null;
         _outlineReset.IsEnabled = false;
@@ -3032,9 +3041,9 @@ public sealed partial class PixelateDialog : DialogBase
         else Select(shown);
     }
 
-    /// <summary>뽑아서 찾는 중 큰 미리보기에 모든 프레임으로 보일 1위(그리는 중이면 다 그린 뒤 이것을 다시 그림), 그리는 중인지.</summary>
+    /// <summary>뽑아서 찾는 중 큰 미리보기에 모든 프레임으로 보일 1위(그리는 중이면 다 그린 뒤 이것을 다시 그림), 그리는 중인 일의 취소(그리는 중일 때만).</summary>
     private PixelateCandidate? _fullLiveWanted;
-    private bool _fullLiveBusy;
+    private CancellationTokenSource? _fullLiveCts;
     /// <summary>보고 있는 도는 칸의 큰 미리보기에 이미 모든 프레임 그림을 보였는지(그 뒤로는 뽑은 프레임 그림으로 되돌리지 않음).</summary>
     private bool _fullLiveShown;
     /// <summary>지금 도는 프리셋의 모든 프레임 준비 결과와 시작 설정(뽑아서 찾을 때 미리보기를 모든 프레임으로 — <see cref="RequestFullLivePreview"/>).</summary>
@@ -3042,13 +3051,14 @@ public sealed partial class PixelateDialog : DialogBase
 
     /// <summary>
     /// 뽑은 프레임으로 찾은 1위 <paramref name="best"/>의 설정을 모든 프레임에 적용해 다른 스레드에서 그리고, 아직 그 칸을 보고 있으면 큰 미리보기에 보인다.
-    /// 한 번에 하나만 그리고, 그리는 동안 1위가 바뀌면 끝난 뒤 마지막 1위를 다시 그린다.
+    /// 한 번에 하나만 그리고, 그리는 동안 1위가 바뀌면 끝난 뒤 마지막 1위를 다시 그린다(사이의 1위는 건너뜀). 최적화가 끝나거나 프리셋이 바뀌면 취소한다(<see cref="CancelFullLivePreview"/>).
     /// </summary>
     private void RequestFullLivePreview(PixelateCandidate best)
     {
         _fullLiveWanted = best;
-        if (_fullLiveBusy || _optRunningFull is not { } full) return;
-        _fullLiveBusy = true;
+        if (_fullLiveCts is not null || _optRunningFull is not { } full) return;
+        var cts = _fullLiveCts = new CancellationTokenSource();
+        var token = cts.Token;
         int gen = _optGeneration;
         var s = best.Settings;
         var settings = s with { Frames = s.Frames with { ManualRegions = full.Settings.Frames.ManualRegions, SourceFrames = full.Settings.Frames.SourceFrames } };
@@ -3058,14 +3068,20 @@ public sealed partial class PixelateDialog : DialogBase
             PixelateResult? r = null;
             try
             {
-                r = Pixelator.Run(src.Matches(settings) ? src : WithOutlineEdits(PixelateSource.Prepare(src.Original, settings)), settings);
+                r = Pixelator.Run(src.Matches(settings) ? src : WithOutlineEdits(PixelateSource.Prepare(src.Original, settings)), settings, token);
+            }
+            catch (OperationCanceledException)
+            {
             }
             catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or IndexOutOfRangeException)
             {
             }
             Dispatcher.UIThread.Post(() =>
             {
-                _fullLiveBusy = false;
+                cts.Dispose();
+                // 그동안 취소했으면(최적화 끝·프리셋 바뀜) 버린다.
+                if (!ReferenceEquals(_fullLiveCts, cts)) return;
+                _fullLiveCts = null;
                 if (gen != _optGeneration || _optCts is null || !_watchingLive || !ReferenceEquals(_optRunningFull?.Source, src)) return;
                 if (r is not null)
                 {
@@ -3075,6 +3091,14 @@ public sealed partial class PixelateDialog : DialogBase
                 if (_fullLiveWanted is { } next && !ReferenceEquals(next, best)) RequestFullLivePreview(next);
             });
         });
+    }
+
+    /// <summary>모든 프레임 미리보기를 그리는 중이면 멈추고 기다리던 1위도 버린다.</summary>
+    private void CancelFullLivePreview()
+    {
+        _fullLiveCts?.Cancel();
+        _fullLiveCts = null;
+        _fullLiveWanted = null;
     }
 
     /// <summary>
@@ -3640,24 +3664,76 @@ public sealed partial class PixelateDialog : DialogBase
     /// <summary><paramref name="image"/>(지금 원본)으로 <paramref name="s"/>의 배경 지우기·프레임 나누기 설정대로 준비한 결과(<see cref="_sources"/>), 없으면 null.</summary>
     private PixelateSource? FindSource(PixelImage image, PixelateSettings s)
     {
-        lock (_sources) return _sources.FirstOrDefault(x => ReferenceEquals(x.Original, image) && x.Matches(s));
+        lock (_sources) return FindSourceLocked(image, s);
+    }
+
+    /// <summary><see cref="FindSource"/>를 잠근 채로: 찾으면 가장 최근에 쓴 것으로(목록 끝으로) 옮긴다.</summary>
+    private PixelateSource? FindSourceLocked(PixelImage image, PixelateSettings s)
+    {
+        int i = _sources.FindIndex(x => ReferenceEquals(x.Original, image) && x.Matches(s));
+        if (i < 0) return null;
+        var hit = _sources[i];
+        if (i != _sources.Count - 1)
+        {
+            _sources.RemoveAt(i);
+            _sources.Add(hit);
+        }
+        return hit;
     }
 
     /// <summary>
-    /// <paramref name="s"/>에 쓸 준비 결과: 이미 준비한 것이 있으면 그것, 없으면 준비해 <see cref="_sources"/>에 더한다(작업 스레드에서 불러도 됨 — 준비는 잠그지 않고 하므로
-    /// 같은 설정을 동시에 준비했으면 먼저 더한 쪽을 돌려준다). 새로 더할 때 고친 외곽선(<see cref="_outlineEdits"/>)을 붙인다 — 이미 더한 것은 <see cref="ApplyOutlineEdits"/>가 맞춘다.
+    /// <paramref name="s"/>에 쓸 준비 결과: 이미 준비한 것이 있으면 그것, 없으면 준비해 <see cref="_sources"/>에 더한다(작업 스레드에서 불러도 됨 — 준비는 잠그지 않고 하고,
+    /// 같은 설정을 준비하는 중이면 그 준비를 기다려 같은 결과를 쓴다 — <see cref="_preparing"/>). 새로 더할 때 고친 외곽선(<see cref="_outlineEdits"/>)을 붙인다 —
+    /// 이미 더한 것은 <see cref="ApplyOutlineEdits"/>가 맞춘다. 준비하다 실패하면 그 예외를 기다리던 쪽에도 던지고, 다음에 부르면 다시 준비한다.
     /// </summary>
     private PixelateSource SourceFor(PixelImage image, PixelateSettings s)
     {
-        if (FindSource(image, s) is { } hit) return hit;
-        var made = PixelateSource.Prepare(image, s);
+        Lazy<PixelateSource> work;
         lock (_sources)
         {
-            if (_sources.FirstOrDefault(x => ReferenceEquals(x.Original, image) && x.Matches(s)) is { } raced) return raced;
-            WithOutlineEdits(made);
-            _sources.Add(made);
+            if (FindSourceLocked(image, s) is { } hit) return hit;
+            var key = PixelateSource.KeyFor(image, s);
+            if (!_preparing.TryGetValue(key, out var pending))
+            {
+                Lazy<PixelateSource>? mine = null;
+                mine = new Lazy<PixelateSource>(() => Make(key, mine!), LazyThreadSafetyMode.ExecutionAndPublication);
+                _preparing[key] = pending = mine;
+            }
+            work = pending;
         }
-        return made;
+        return work.Value;
+
+        PixelateSource Make((PixelImage Image, BackgroundSettings Background, FrameSettings Frames) key, Lazy<PixelateSource> mine)
+        {
+            // 준비 중 목록에서 뺀다(아직 이 준비가 들어 있을 때만 true — 그동안 원본을 바꿔 비웠으면 false).
+            bool Forget()
+            {
+                if (!_preparing.TryGetValue(key, out var current) || !ReferenceEquals(current, mine)) return false;
+                _preparing.Remove(key);
+                return true;
+            }
+            PixelateSource made;
+            try
+            {
+                made = PixelateSource.Prepare(image, s);
+            }
+            catch
+            {
+                lock (_sources) Forget();
+                throw;
+            }
+            // 준비 중 목록에서 빼는 것과 결과 목록에 더하는 것을 한 번에 잠가, 그 사이에 같은 설정을 다시 준비하지 않게.
+            lock (_sources)
+            {
+                WithOutlineEdits(made);
+                if (Forget())
+                {
+                    _sources.Add(made);
+                    if (_sources.Count > MaxSources) _sources.RemoveAt(0);
+                }
+            }
+            return made;
+        }
     }
 
     /// <summary>
@@ -4259,7 +4335,7 @@ public sealed partial class PixelateDialog : DialogBase
                     }
                     catch (OperationCanceledException) when (!cts.IsCancellationRequested)
                     {
-                        // 첫 시도 전에 이 프리셋만 멈춤: 결과 없이 건너뛰고 다음 프리셋으로.
+                        // 첫 시도 전(또는 뽑아서 찾은 1위를 모든 프레임에 적용하는 중)에 이 프리셋만 멈춤: 결과 없이 건너뛰고 다음 프리셋으로.
                         if (!single) Dispatcher.UIThread.Post(() => { if (gen == _optGeneration) OnOptimizePresetSkipped(); });
                         continue;
                     }
@@ -4300,7 +4376,7 @@ public sealed partial class PixelateDialog : DialogBase
         _optCts?.Dispose();
         _optCts = null;
         _optRunningFull = null;
-        _fullLiveWanted = null;
+        CancelFullLivePreview();
         _fullLiveShown = false;
         if (_optRunCts is { } runCts)
             foreach (var c in runCts) c.Dispose();
@@ -4402,7 +4478,7 @@ public sealed partial class PixelateDialog : DialogBase
         _livePreview = null;
         _livePreviewDirty = false;
         _fullLiveShown = false;
-        _fullLiveWanted = null;
+        CancelFullLivePreview();
         if (_runningName != running.Name)
         {
             _runningName = running.Name;

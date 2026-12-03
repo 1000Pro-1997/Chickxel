@@ -71,6 +71,8 @@ public sealed partial class PixelTools
             {
                 AskTool => await AskUserAsync(arguments, ct),
                 CheckMakerTool => await CheckEffectMakerAsync(),
+                ListFolderTool => await ListFolderImagesAsync(arguments),
+                GetFolderImageTool => await GetFolderImageAsync(arguments),
                 _ => await GeneratePixelArtAsync(arguments, progress, ct, external),
             };
         }

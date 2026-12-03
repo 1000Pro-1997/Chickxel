@@ -150,8 +150,10 @@ public static partial class ProjectIO
     /// <param name="progress">진행(단위: 셀 픽셀).</param>
     public static void SaveForSharing(SpriteProject project, Stream stream, WorkProgress? progress = null)
     {
-        using var stage = progress?.Begin(CelUnits(project));
-        Save(project, stream, null, stage, StripLocalPaths);
+        // 셀 목록은 한 번만 모아 진행 몫과 쓰기에 같이 쓴다
+        var cels = CelsToWrite(project);
+        using var stage = progress?.Begin(CelUnits(cels));
+        Save(project, stream, null, stage, StripLocalPaths, cels);
     }
 
     /// <summary>남에게 줄 파일에서 이 컴퓨터의 경로를 뺀다(<see cref="SaveForSharing"/>).</summary>
@@ -207,7 +209,9 @@ public static partial class ProjectIO
 
     /// <param name="projectPath">저장할 프로젝트 전체 경로(내보내기 기록을 이 파일 기준 상대 경로로 씀). null이면 기록을 쓰지 않는다.</param>
     /// <param name="adjust">쓰기 전에 <c>project.json</c> 내용을 고친다(남에게 줄 파일). null이면 그대로.</param>
-    private static void Save(SpriteProject project, Stream stream, string? projectPath, WorkStage? stage, Action<ProjectDto>? adjust = null)
+    /// <param name="celList">이미 모은 <see cref="CelsToWrite"/>. null이면 여기서 모은다.</param>
+    private static void Save(SpriteProject project, Stream stream, string? projectPath, WorkStage? stage, Action<ProjectDto>? adjust = null,
+        List<(string Name, PixelImage Cel)>? celList = null)
     {
         using var zip = new ZipArchive(stream, ZipArchiveMode.Create, leaveOpen: true);
         var dto = ToDto(project, projectPath);
@@ -219,7 +223,7 @@ public static partial class ProjectIO
 
         // 셀 PNG는 여러 코어에서 묶음씩 만들고 ZIP에는 정한 차례대로 쓴다(파일 내용은 차례대로 만든 것과 같다). 묶음만큼만 메모리에 둔다.
         // 링크된 셀(같은 그림)은 한 번만 만들고 같은 바이트를 셀마다 쓴다.
-        var cels = CelsToWrite(project);
+        var cels = celList ?? CelsToWrite(project);
         var firstOf = new int[cels.Count];
         var seen = new Dictionary<PixelImage, int>(ReferenceEqualityComparer.Instance);
         var reused = new HashSet<int>();
@@ -228,9 +232,9 @@ public static partial class ProjectIO
             firstOf[i] = seen.TryAdd(cels[i].Cel, i) ? i : seen[cels[i].Cel];
             if (firstOf[i] != i) reused.Add(firstOf[i]);
         }
-        var shared = new Dictionary<int, byte[]?>();
+        var shared = new Dictionary<int, ReadOnlyMemory<byte>?>();
         int batch = Math.Max(1, Environment.ProcessorCount * 2);
-        var encoded = new byte[]?[Math.Min(batch, cels.Count)];
+        var encoded = new ReadOnlyMemory<byte>?[Math.Min(batch, cels.Count)];
         for (int start = 0; start < cels.Count; start += batch)
         {
             int count = Math.Min(batch, cels.Count - start), first = start;
@@ -245,12 +249,12 @@ public static partial class ProjectIO
                 int index = first + i;
                 var png = firstOf[index] == index ? encoded[i] : shared[firstOf[index]];
                 if (reused.Contains(index)) shared[index] = png;
-                if (png is not null)
+                if (png is { } bytes)
                 {
                     // PNG는 이미 압축되어 있으므로 ZIP 압축은 하지 않는다.
                     var entry = zip.CreateEntry(cels[index].Name, CompressionLevel.NoCompression);
                     using var es = entry.Open();
-                    es.Write(png);
+                    es.Write(bytes.Span);
                 }
                 encoded[i] = null;
             }
@@ -277,6 +281,14 @@ public static partial class ProjectIO
     private static List<(string Name, PixelImage Cel)> CelsToWrite(SpriteProject project)
     {
         var list = new List<(string, PixelImage)>();
+        foreach (var (li, fi, si, cel, overflowAt) in StoredCels(project))
+            list.Add((overflowAt is { } at ? OverflowEntryName(li, fi, at.X, at.Y, si) : CelEntryName(li, fi, si), cel));
+        return list;
+    }
+
+    /// <summary><see cref="CelsToWrite"/>의 차례대로 셀 번호와 그림(캔버스 밖 그림이면 그 자리). 이름은 만들지 않는다.</summary>
+    private static IEnumerable<(int Layer, int Frame, int Skin, PixelImage Cel, Point? Overflow)> StoredCels(SpriteProject project)
+    {
         for (int li = 0; li < project.Layers.Count; li++)
         {
             var layer = project.Layers[li];
@@ -286,28 +298,34 @@ public static partial class ProjectIO
                 var frame = project.Frames[fi];
                 for (int si = 0; si < skins.Count; si++)
                 {
-                    if (project.GetCelRaw(layer, frame, skins[si]) is { } cel) list.Add((CelEntryName(li, fi, si), cel));
+                    if (project.GetCelRaw(layer, frame, skins[si]) is { } cel) yield return (li, fi, si, cel, null);
                     if (project.GetOverflowRaw(layer, frame, skins[si]) is { } overflow)
-                        list.Add((OverflowEntryName(li, fi, overflow.Origin.X, overflow.Origin.Y, si), overflow.Image));
+                        yield return (li, fi, si, overflow.Image, overflow.Origin);
                 }
             }
         }
-        return list;
     }
 
     /// <summary>저장 진행의 전체 단위: 저장할 셀의 픽셀 수.</summary>
-    internal static long CelUnits(SpriteProject project) => CelsToWrite(project).Sum(c => (long)c.Cel.Width * c.Cel.Height);
+    internal static long CelUnits(SpriteProject project)
+    {
+        long units = 0;
+        foreach (var c in StoredCels(project)) units += (long)c.Cel.Width * c.Cel.Height;
+        return units;
+    }
+
+    private static long CelUnits(List<(string Name, PixelImage Cel)> cels) => cels.Sum(c => (long)c.Cel.Width * c.Cel.Height);
 
     private static void WriteProjectJson(ZipArchive zip, ProjectDto dto)
     {
-        var json = JsonSerializer.Serialize(dto, Options);
+        // 항목에 바로 쓴다(BOM 없는 UTF-8 — 문자열로 만들어 쓰던 것과 같은 바이트)
         var entry = zip.CreateEntry(ProjectEntryName, CompressionLevel.Optimal);
-        using var w = new StreamWriter(entry.Open(), new System.Text.UTF8Encoding(false));
-        w.Write(json);
+        using var s = entry.Open();
+        JsonSerializer.Serialize(s, dto, Options);
     }
 
-    /// <summary>셀 PNG 바이트. 빈 셀은 null(저장하지 않음).</summary>
-    private static byte[]? EncodeCel(PixelImage cel, WorkStage? stage)
+    /// <summary>셀 PNG 바이트(복사하지 않고 쓴 버퍼의 앞부분). 빈 셀은 null(저장하지 않음).</summary>
+    private static ReadOnlyMemory<byte>? EncodeCel(PixelImage cel, WorkStage? stage)
     {
         if (cel.IsRegionEmpty(cel.Bounds))
         {
@@ -316,7 +334,7 @@ public static partial class ProjectIO
         }
         using var ms = new MemoryStream();
         PngIO.Save(cel, ms, stage);
-        return ms.ToArray();
+        return ms.GetBuffer().AsMemory(0, (int)ms.Length);
     }
 
     /// <summary>
@@ -788,19 +806,32 @@ public static partial class ProjectIO
                     slots.Add((e, files.Layers[li], fi, skin, null));
             }
             var cels = new (PixelImage? Image, string? Warning)[slots.Count];
-            var bytes = new byte[]?[slots.Count];
-            for (int i = 0; i < slots.Count; i++)
-                if (slots[i].Layer is not null)
-                    (bytes[i], cels[i].Warning) = ReadBytes(slots[i].Entry);
-            using (var stage = slots.Count == 0 ? null : progress?.Begin(bytes.Sum(b => (long)(b?.Length ?? 0))))
-                Parallel.For(0, slots.Count, i =>
+            // 바이트는 묶음씩 읽어 풀고 버린다(파일 전체를 한꺼번에 메모리에 두지 않음). 진행 몫은 ZIP에 적힌 크기로 미리 잡는다.
+            long units = 0;
+            foreach (var slot in slots)
+                if (slot.Layer is not null) units += slot.Entry.Length;
+            using (var stage = slots.Count == 0 ? null : progress?.Begin(units))
+            {
+                int batch = Math.Max(1, Environment.ProcessorCount * 2);
+                var bytes = new byte[]?[Math.Min(batch, slots.Count)];
+                for (int start = 0; start < slots.Count; start += batch)
                 {
-                    if (bytes[i] is not { } png) return;
-                    cels[i] = slots[i].Overflow is null
-                        ? DecodeCel(slots[i].Entry.FullName, png, project.CelSize(slots[i].Layer!))
-                        : DecodeCel(slots[i].Entry.FullName, png, null);
-                    stage?.Step(png.Length);
-                });
+                    int count = Math.Min(batch, slots.Count - start), first = start;
+                    for (int i = 0; i < count; i++)
+                        if (slots[first + i].Layer is not null)
+                            (bytes[i], cels[first + i].Warning) = ReadBytes(slots[first + i].Entry);
+                    Parallel.For(0, count, i =>
+                    {
+                        if (bytes[i] is not { } png) return;
+                        var slot = slots[first + i];
+                        cels[first + i] = slot.Overflow is null
+                            ? DecodeCel(slot.Entry.FullName, png, project.CelSize(slot.Layer!))
+                            : DecodeCel(slot.Entry.FullName, png, null);
+                        stage?.Step(png.Length);
+                    });
+                    Array.Clear(bytes);
+                }
+            }
             for (int i = 0; i < slots.Count; i++)
             {
                 var (e, layer, fi, skin, overflowAt) = slots[i];

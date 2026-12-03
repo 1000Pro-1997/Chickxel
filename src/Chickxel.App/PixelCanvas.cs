@@ -125,7 +125,12 @@ public sealed partial class PixelCanvas : Control
     private readonly EditorContext _ctx;
     private WriteableBitmap? _floatingBmp;
     /// <summary>양파 껍질 사본(프레임 거리 −5~+5마다 재사용).</summary>
-    private readonly Dictionary<int, WriteableBitmap> _ghosts = new();
+    private readonly Dictionary<int, OnionGhost> _ghosts = new();
+    /// <summary>
+    /// 보이는 그림(<see cref="EditorContext.ViewBitmap"/>)의 내용이 바뀌었을 수 있으면 늘어남. 렌더 결과는 무효화 뒤 다시 계산하거나 작업 결과가 와야만 바뀌고
+    /// 그때마다 생성자에서 받는 이벤트(프로젝트·보기·현재·선택 변경, 타일 시계, 결과 도착)가 오므로, 같은 값이면 양파 껍질을 다시 물들이지 않는다.
+    /// </summary>
+    private int _viewStamp;
     private int _zoom = 8;
     private Point _offset;
     private readonly DispatcherTimer _antsTimer = new() { Interval = TimeSpan.FromMilliseconds(120) };
@@ -135,6 +140,8 @@ public sealed partial class PixelCanvas : Control
     /// <summary>계산 중 덮개 위에 효과 없이 바로 보이는 그리는 중인 셀.</summary>
     private WriteableBitmap? _strokeBmp;
     private int _antsPhase;
+    /// <summary>개미 줄 펜(무늬 위치 <see cref="_antsPhase"/> 0~7마다 하나).</summary>
+    private static readonly IPen[] AntsPens = [.. Enumerable.Range(0, 8).Select(i => (IPen)AppTheme.Pen(Colors.Black, 1, new ImmutableDashStyle([4.0, 4.0], i)))];
     private bool _pendingCenter;
     /// <summary>가운데 놓기 예약 번호: <see cref="RestoreView"/>가 올리면 미뤄 둔 가운데 놓기는 건너뛴다.</summary>
     private int _centerVersion;
@@ -210,6 +217,10 @@ public sealed partial class PixelCanvas : Control
     private static readonly IBrush WandRemoveBrush = new SolidColorBrush(Color.FromArgb(110, 255, 80, 80));
     /// <summary>모양 선택의 테두리 선분(이미지 좌표, 픽셀 모서리). 선택이 바뀌면 다시 만든다.</summary>
     private List<(Point A, Point B)>? _selectionOutline;
+    /// <summary><see cref="_selectionOutline"/>을 화면 좌표로 그린 선(윤곽·확대·위치가 같으면 다시 쓴다 — 개미 줄 타이머는 펜 무늬만 바꾼다).</summary>
+    private (List<(Point A, Point B)> Outline, int Zoom, Point Offset, StreamGeometry Geometry)? _selectionGeometry;
+    /// <summary>원·마름모 브러시 커서 윤곽(중심 칸 왼쪽 위 모서리 기준 화면 좌표). 도장(모양·크기마다 하나)과 확대가 같으면 다시 쓴다.</summary>
+    private (BrushFootprint Brush, int Zoom, StreamGeometry Geometry)? _brushOutline;
     private PixelMask? _guideRegion;
     private List<(Point A, Point B)>? _guideOutline;
 
@@ -359,6 +370,14 @@ public sealed partial class PixelCanvas : Control
         };
         _busyTimer.Tick += (_, _) => InvalidateVisual();
         ctx.RenderUpdated += (_, _) => InvalidateVisual();
+        // 렌더 결과를 무효로 하거나 바꾸는 길마다 오는 이벤트: 양파 껍질을 다시 물들이게 한다(_viewStamp).
+        ctx.RenderUpdated += (_, _) => _viewStamp++;
+        ctx.ProjectReplaced += (_, _) => _viewStamp++;
+        ctx.ProjectChanged += (_, _) => _viewStamp++;
+        ctx.ViewChanged += (_, _) => _viewStamp++;
+        ctx.CurrentChanged += (_, _) => _viewStamp++;
+        ctx.Selection.Changed += (_, _) => _viewStamp++;
+        ctx.TileClockTick += () => _viewStamp++;
 
         ctx.ProjectReplaced += (_, _) =>
         {
@@ -1824,7 +1843,7 @@ public sealed partial class PixelCanvas : Control
         g.DrawRectangle(null, black, rect);
     }
 
-    private IPen AntsPen() => AppTheme.Pen(Colors.Black, 1, new ImmutableDashStyle([4.0, 4.0], _antsPhase));
+    private IPen AntsPen() => AntsPens[_antsPhase];
 
     /// <summary>선택 영역 개미 줄: 사각형이면 테두리, 모양이면 들어간 칸과 안 들어간 칸 사이 모서리.</summary>
     private void DrawSelection(DrawingContext g)
@@ -1835,17 +1854,21 @@ public sealed partial class PixelCanvas : Control
             DrawMarquee(g, ImageToScreen(sel.Bounds));
             return;
         }
-        _selectionOutline ??= MaskOutline(sel.Region);
-        var geo = new StreamGeometry();
-        using (var c = geo.Open())
-            foreach (var (a, b) in _selectionOutline)
-            {
-                c.BeginFigure(OutlinePoint(a), false);
-                c.LineTo(OutlinePoint(b));
-                c.EndFigure(false);
-            }
-        g.DrawGeometry(null, WhitePen, geo);
-        g.DrawGeometry(null, AntsPen(), geo);
+        var outline = _selectionOutline ??= MaskOutline(sel.Region);
+        if (_selectionGeometry is not { } cached || !ReferenceEquals(cached.Outline, outline) || cached.Zoom != _zoom || cached.Offset != _offset)
+        {
+            var geo = new StreamGeometry();
+            using (var c = geo.Open())
+                foreach (var (a, b) in outline)
+                {
+                    c.BeginFigure(OutlinePoint(a), false);
+                    c.LineTo(OutlinePoint(b));
+                    c.EndFigure(false);
+                }
+            _selectionGeometry = cached = (outline, _zoom, _offset, geo);
+        }
+        g.DrawGeometry(null, WhitePen, cached.Geometry);
+        g.DrawGeometry(null, AntsPen(), cached.Geometry);
 
         // 픽셀 모서리를 화면 픽셀 가운데로(1px 선이 번지지 않게).
         Avalonia.Point OutlinePoint(Point p) => new(_offset.X + p.X * _zoom + 0.5, _offset.Y + p.Y * _zoom + 0.5);
@@ -2039,7 +2062,7 @@ public sealed partial class PixelCanvas : Control
     private IBrush StrokePreviewBrush(MouseButton button)
     {
         var c = StrokePreviewColor(button);
-        return new SolidColorBrush(c.A == 0 ? Color.FromArgb(150, 255, 255, 255) : Color.FromArgb(c.A, c.R, c.G, c.B));
+        return new SolidColorBrush(c.A == 0 ? Color.FromArgb(150, 255, 255, 255) : c.ToColor());
     }
 
     /// <summary>휘는 중인 곡선을 칠할 색으로 미리 보인다(지우는 색이면 반투명 흰색). 브러시 두께·대칭·선택 영역 포함.</summary>
@@ -2069,8 +2092,7 @@ public sealed partial class PixelCanvas : Control
     {
         if (_cursorPx is not { } p || _drag == DragMode.Pan || DragTakenOver || !UsesBrush(_ctx.Tool) || _ctx.IsArrangeParentSelected || _ctx.IsTilemapSelected || _ctx.IsTransforming) return;
         var brush = _ctx.Brush;
-        var cells = new HashSet<Point>(brush.Offsets.Select(o => new Point(p.X + o.X, p.Y + o.Y)));
-        DrawMirrorGhosts(g, cells);
+        if (_ctx.MirrorX || _ctx.MirrorY) DrawMirrorGhosts(g, new HashSet<Point>(brush.Offsets.Select(o => new Point(p.X + o.X, p.Y + o.Y))));
         int size = brush.Size, start = brush.Start;
         if (brush.Shape == BrushShape.Square || size <= 2)
         {
@@ -2079,8 +2101,22 @@ public sealed partial class PixelCanvas : Control
             g.DrawRectangle(null, CursorWhitePen, new Rect(r.X + 0.5, r.Y + 0.5, r.Width - 1, r.Height - 1));
             return;
         }
-        // 원·마름모: 도장 바깥 경계선(칸 모서리를 따라)을 검은 테두리 위에 흰 선으로.
-        DrawCellOutline(g, cells, CursorOutlineBackPen, CursorOutlineFrontPen);
+        // 원·마름모: 도장 바깥 경계선(칸 모서리를 따라)을 검은 테두리 위에 흰 선으로. 윤곽은 도장·확대마다 한 번 만들어 커서 자리로 옮겨 그린다.
+        var outline = BrushOutline(brush);
+        using (g.PushTransform(Matrix.CreateTranslation(_offset.X + p.X * _zoom + 0.5, _offset.Y + p.Y * _zoom + 0.5)))
+        {
+            g.DrawGeometry(null, CursorOutlineBackPen, outline);
+            g.DrawGeometry(null, CursorOutlineFrontPen, outline);
+        }
+    }
+
+    /// <summary>원·마름모 도장의 바깥 경계선(중심 칸 왼쪽 위 모서리 기준 화면 좌표). <see cref="_brushOutline"/>에 담아 둔다.</summary>
+    private StreamGeometry BrushOutline(BrushFootprint brush)
+    {
+        if (_brushOutline is { } cached && ReferenceEquals(cached.Brush, brush) && cached.Zoom == _zoom) return cached.Geometry;
+        var geo = CellOutlineGeometry(brush.Offsets, o => brush.Contains(o.X, o.Y), 0, 0);
+        _brushOutline = (brush, _zoom, geo);
+        return geo;
     }
 
     /// <summary>
@@ -2090,7 +2126,6 @@ public sealed partial class PixelCanvas : Control
     private void DrawMirrorGhosts(DrawingContext g, HashSet<Point> cells)
     {
         bool mx = _ctx.MirrorX, my = _ctx.MirrorY;
-        if (!mx && !my) return;
         var axes = _ctx.MirrorAxes;
         var area = PaintArea;
         var shown = new List<HashSet<Point>> { cells };
@@ -2112,6 +2147,16 @@ public sealed partial class PixelCanvas : Control
     /// <summary>픽셀 칸 묶음의 바깥 경계선(칸 모서리를 따라)을 뒤 펜 위에 앞 펜으로 그린다.</summary>
     private void DrawCellOutline(DrawingContext g, HashSet<Point> cells, IPen back, IPen front)
     {
+        var geo = CellOutlineGeometry(cells, cells.Contains, _offset.X + 0.5, _offset.Y + 0.5);
+        g.DrawGeometry(null, back, geo);
+        g.DrawGeometry(null, front, geo);
+    }
+
+    /// <summary>
+    /// 픽셀 칸 묶음의 바깥 경계선(칸 모서리를 따라, 이웃은 <paramref name="contains"/>로 본다). 칸 (x, y)의 왼쪽 위 모서리는 화면 (<paramref name="ox"/> + x·확대, <paramref name="oy"/> + y·확대).
+    /// </summary>
+    private StreamGeometry CellOutlineGeometry(IEnumerable<Point> cells, Func<Point, bool> contains, double ox, double oy)
+    {
         var geo = new StreamGeometry();
         using (var c = geo.Open())
         {
@@ -2123,16 +2168,15 @@ public sealed partial class PixelCanvas : Control
             }
             foreach (var m in cells)
             {
-                double x0 = _offset.X + m.X * _zoom + 0.5, y0 = _offset.Y + m.Y * _zoom + 0.5;
+                double x0 = ox + m.X * _zoom, y0 = oy + m.Y * _zoom;
                 double x1 = x0 + _zoom, y1 = y0 + _zoom;
-                if (!cells.Contains(new Point(m.X, m.Y - 1))) Seg(x0, y0, x1, y0);
-                if (!cells.Contains(new Point(m.X, m.Y + 1))) Seg(x0, y1, x1, y1);
-                if (!cells.Contains(new Point(m.X - 1, m.Y))) Seg(x0, y0, x0, y1);
-                if (!cells.Contains(new Point(m.X + 1, m.Y))) Seg(x1, y0, x1, y1);
+                if (!contains(new Point(m.X, m.Y - 1))) Seg(x0, y0, x1, y0);
+                if (!contains(new Point(m.X, m.Y + 1))) Seg(x0, y1, x1, y1);
+                if (!contains(new Point(m.X - 1, m.Y))) Seg(x0, y0, x0, y1);
+                if (!contains(new Point(m.X + 1, m.Y))) Seg(x1, y0, x1, y1);
             }
         }
-        g.DrawGeometry(null, back, geo);
-        g.DrawGeometry(null, front, geo);
+        return geo;
     }
 
     private void DrawOnionSkin(DrawingContext g)
@@ -2160,21 +2204,38 @@ public sealed partial class PixelCanvas : Control
         for (int d = _onionAfter; d >= 1; d--) Ghost(d, _onionAfter);
     }
 
+    /// <summary>양파 껍질 사본 하나: 물들인 비트맵과 그것을 만든 바탕(원본 비트맵·<see cref="_viewStamp"/>·색·불투명도).</summary>
+    private sealed class OnionGhost(WriteableBitmap bitmap)
+    {
+        public WriteableBitmap Bitmap { get; } = bitmap;
+        public WriteableBitmap? Source;
+        public int Stamp;
+        public (float R, float G, float B, float Alpha) Tint;
+    }
+
     /// <summary>
     /// 색을 물들이고 <paramref name="alpha"/> 불투명도로 만든 사본을 이미지 좌표 <paramref name="at"/>(그림 왼쪽 위)에 그린다(사본 비트맵은 프레임 거리마다 재사용).
+    /// 원본 비트맵·<see cref="_viewStamp"/>·색·불투명도가 지난번과 같으면 다시 물들이지 않는다.
     /// </summary>
     private void DrawGhost(DrawingContext g, WriteableBitmap bmp, int key, float r, float gr, float b, float alpha, Point at)
     {
         var src = VisibleSourceRect(at.X, at.Y, bmp.PixelSize.Width, bmp.PixelSize.Height);
         if (src.IsEmpty) return;
-        if (!_ghosts.TryGetValue(key, out var ghost) || ghost.PixelSize != bmp.PixelSize)
+        if (!_ghosts.TryGetValue(key, out var ghost) || ghost.Bitmap.PixelSize != bmp.PixelSize)
         {
-            ghost?.Dispose();
-            ghost = ImageUtil.NewBitmap(bmp.PixelSize.Width, bmp.PixelSize.Height);
+            ghost?.Bitmap.Dispose();
+            ghost = new OnionGhost(ImageUtil.NewBitmap(bmp.PixelSize.Width, bmp.PixelSize.Height));
             _ghosts[key] = ghost;
         }
-        Tint(bmp, ghost, r, gr, b, alpha);
-        g.DrawImage(ghost, ToRect(src), ToRect(ImageToScreen(new Rectangle(src.X + at.X, src.Y + at.Y, src.Width, src.Height))));
+        var tint = (r, gr, b, alpha);
+        if (!ReferenceEquals(ghost.Source, bmp) || ghost.Stamp != _viewStamp || ghost.Tint != tint)
+        {
+            Tint(bmp, ghost.Bitmap, r, gr, b, alpha);
+            ghost.Source = bmp;
+            ghost.Stamp = _viewStamp;
+            ghost.Tint = tint;
+        }
+        g.DrawImage(ghost.Bitmap, ToRect(src), ToRect(ImageToScreen(new Rectangle(src.X + at.X, src.Y + at.Y, src.Width, src.Height))));
     }
 
     private static unsafe void Tint(WriteableBitmap source, WriteableBitmap dest, float r, float gr, float b, float alpha)

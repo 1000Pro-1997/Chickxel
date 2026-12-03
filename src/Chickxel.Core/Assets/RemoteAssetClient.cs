@@ -263,11 +263,18 @@ public sealed class RemoteAssetClient
     /// </summary>
     public static IReadOnlyList<RemoteUpdate> FindUpdates(AssetCatalog catalog, IReadOnlyList<RemoteCatalogEntry> remote)
     {
+        // 원격 목록은 ID로 한 번 찾아 두고(같은 ID면 앞의 것), 알린 패키지는 집합으로 거른다
+        var byId = new Dictionary<string, RemoteCatalogEntry>(StringComparer.Ordinal);
+        foreach (var r in remote) byId.TryAdd(r.Id, r);
+        var seen = new HashSet<string>(StringComparer.Ordinal);
         var updates = new List<RemoteUpdate>();
         foreach (var entry in catalog.All)
-            if (entry.Store is { } store && updates.All(update => update.Remote.Id != store.PackageId)
-                && remote.FirstOrDefault(r => r.Id == store.PackageId) is { } newer && newer.SemanticVersion > store.SemanticVersion)
+            if (entry.Store is { PackageId: { } id } store && !seen.Contains(id)
+                && byId.TryGetValue(id, out var newer) && newer.SemanticVersion > store.SemanticVersion)
+            {
                 updates.Add(new RemoteUpdate(entry, newer));
+                seen.Add(id);
+            }
         return updates;
     }
 

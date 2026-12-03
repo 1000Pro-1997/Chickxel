@@ -62,14 +62,32 @@ public sealed record ScriptLimits
     public long MemoryPerPixel { get; init; } = 6L << 10;
 
     /// <summary>
+    /// <see cref="ForPixels"/>가 늘린 시간 한도의 상한(바탕 <see cref="Timeout"/>이 더 크면 바탕). 픽셀 몫만으로는 16384²에서 7시간이 넘어
+    /// 호스트 함수(<c>ctx.frameSource</c> 등 문장으로 세지 않는 일)를 되풀이하는 스크립트가 그만큼 붙잡을 수 있다. 10분은 Jint가 받는 가장 큰 그림
+    /// (<see cref="MaxArrayLength"/> = 2048², 약 7분)보다 커서 Jint 한도는 그대로이고, 빠른 경로는 16384²에서도 픽셀당 약 2.2µs를 받아
+    /// 공식 효과(Jint의 40~100분의 1, 빛 지나가기 256²에서 픽셀당 약 10ns)보다 넉넉하다(<c>측정/2026-11-01-스크립트-빠른-경로.md</c>).
+    /// </summary>
+    public TimeSpan MaxTimeout { get; init; } = TimeSpan.FromMinutes(10);
+
+    /// <summary>
+    /// <see cref="ForPixels"/>가 늘린 할당 한도의 상한(바탕 <see cref="MemoryBytes"/>가 더 크면 바탕). 픽셀 몫만으로는 2048²에서 약 24GiB,
+    /// 16384²에서 1.5TiB까지 할당을 허락한다. 공식 효과가 가장 많이 할당하는 경우는 Jint가 받는 가장 큰 그림(2048²)에서 외곽선(설정 최대, 픽셀당 약 3KB)
+    /// 약 11.8GiB, 빠른 경로(스크립트가 만든 배열만 셈)의 16384²에서 잔상(픽셀당 약 65B) 약 16.3GiB라, 둘 다 약 2배 넉넉한 32GiB로 둔다
+    /// (<c>측정/2026-11-02-스크립트-할당-한도.md</c>).
+    /// </summary>
+    public long MaxMemoryBytes { get; init; } = 32L << 30;
+
+    /// <summary>
     /// 여백을 넣은 그림 <paramref name="pixels"/>개에 render를 돌릴 때의 한도: 문장·시간·메모리에 픽셀 비례 몫을 더한다(모두 long — 16384²에서도 넘치지 않음).
+    /// 시간·메모리는 <see cref="MaxTimeout"/>·<see cref="MaxMemoryBytes"/>에서 멈춘다(바탕보다 줄이지는 않음).
     /// 같은 크기면 늘 같은 값이라 결정론적이다. Jint는 문장 한도를 int로만 받으므로 int 최대에서 멈추지만 Jint가 받는 그림(<see cref="MaxArrayLength"/>)
     /// 안에서는 닿지 않는다. 빠른 경로는 long 그대로 센다.
     /// </summary>
     public ScriptLimits ForPixels(long pixels) => pixels <= 0 ? this : this with
     {
         MaxStatements = MaxStatements + Math.Min(long.MaxValue / 4, (long)StatementsPerPixel * pixels),
-        Timeout = Timeout + TimeSpan.FromTicks(Math.Min(TimeSpan.MaxValue.Ticks / 4, TimePerPixel.Ticks * pixels)),
-        MemoryBytes = MemoryBytes + Math.Min(long.MaxValue / 4, MemoryPerPixel * pixels),
+        Timeout = TimeSpan.FromTicks(Math.Min(Math.Max(MaxTimeout.Ticks, Timeout.Ticks),
+            Timeout.Ticks + Math.Min(TimeSpan.MaxValue.Ticks / 4, TimePerPixel.Ticks * pixels))),
+        MemoryBytes = Math.Min(Math.Max(MaxMemoryBytes, MemoryBytes), MemoryBytes + Math.Min(long.MaxValue / 4, MemoryPerPixel * pixels)),
     };
 }

@@ -80,6 +80,8 @@ public sealed partial class PixelModelDialog : DialogBase
     private int _drawLayer, _guideLayer = -1;
     /// <summary>미리보기를 만든 때의 모델 사본과 그 덩어리(흐린 자동 모양도 이것으로).</summary>
     private (PixelModel Model, PixelModelSolid Solid)? _built;
+    /// <summary>모델을 고친 판 번호(<see cref="ScheduleBuild"/>마다 늘어남)와 <see cref="_built"/>를 만든 판 번호 — 같으면 _built가 지금 모델 그대로.</summary>
+    private int _modelVersion, _builtVersion = -1;
     /// <summary>고른 면의 3D 테두리(<see cref="PixelModel.FaceOutline"/>)와 그것을 만든 덩어리·면 — 마우스가 움직일 때마다 다시 세지 않으려고.</summary>
     private (PixelModelSolid Solid, PixelModelFace Face, IReadOnlyList<(System.Numerics.Vector3 A, System.Numerics.Vector3 B, int Group)> Lines)? _outline;
     /// <summary>그리지 않은(자동) 면을 열었을 때 그리는 레이어에 칠해 둔 자동 모양 — 그대로면 면은 자동, 고치면 null(그 그림이 면의 그림). 정면·그린 면이면 null.</summary>
@@ -496,7 +498,7 @@ public sealed partial class PixelModelDialog : DialogBase
 
         OkButton.Click += (_, _) =>
         {
-            if (_model.Build().Count > 0) return;
+            if (CurrentSolid().Count > 0) return;
             DialogResult = DialogResult.None;
             Ui.Info(this, UiStrings.PixelModel_Empty);
         };
@@ -506,7 +508,7 @@ public sealed partial class PixelModelDialog : DialogBase
         if (exportPixels is not null)
             AddFooter(Ui.Button(VectorIcon.ImageDown, UiStrings.PixelModel_ExportPixels, (_, _) => Dispatcher.UIThread.Post(() =>
             {
-                if (_model.Build().Count == 0) Ui.Info(this, UiStrings.PixelModel_Empty);
+                if (CurrentSolid().Count == 0) Ui.Info(this, UiStrings.PixelModel_Empty);
                 else exportPixels(this);
             })).Tip(UiStrings.PixelModel_ExportPixelsTip), OkButton);
         // 실행 취소·다시 실행·도구 키는 캔버스가 받기 전에(메인 창에서는 메인 창이 받는 키 — 본 창 탭 안이면 그 탭 안에서)
@@ -519,7 +521,8 @@ public sealed partial class PixelModelDialog : DialogBase
             App.Settings.PixelModelLeftHidden = !_layout.LeftShown;
             App.Settings.PixelModelPaletteHidden = !_layout.PaletteShown;
             _canvasesWindow?.Close();
-            _ctx.SetProject(null);
+            // 창마다 만든 편집 상태: 문서를 내려놓고 정적 알림·타이머를 뗀다(닫힌 창이 남아 다시 그리지 않게)
+            _ctx.Dispose();
         };
 
         PlaceLight();
@@ -1504,6 +1507,8 @@ public sealed partial class PixelModelDialog : DialogBase
     /// <summary>덩어리와 삼각형 묶음을 뒤에서 다시 만든다(만드는 중이면 끝난 뒤 한 번 더).</summary>
     private void ScheduleBuild()
     {
+        // 모델을 고치면 늘 여기로 온다 — 판 번호가 같으면 뒤에서 만든 덩어리가 지금 모델 그대로(CurrentSolid)
+        _modelVersion++;
         if (_building)
         {
             _buildAgain = true;
@@ -1511,6 +1516,7 @@ public sealed partial class PixelModelDialog : DialogBase
         }
         _building = true;
         var snapshot = _model.Clone();
+        int version = _modelVersion;
         Task.Run(() =>
         {
             var solid = snapshot.Build();
@@ -1522,6 +1528,7 @@ public sealed partial class PixelModelDialog : DialogBase
             {
                 var (model, solid, mesh, inner) = t.Result;
                 _built = (model, solid);
+                _builtVersion = version;
                 _mesh = mesh;
                 // 맞춤 범위 = 칸 상자 전체(정면·깊이 그대로 — 그리는 동안 크기가 흔들리지 않게)
                 _fit = new ModelBounds(new System.Numerics.Vector3(-model.Width / 2f, -model.Height / 2f, -model.Depth / 2f),
@@ -1769,10 +1776,21 @@ public sealed partial class PixelModelDialog : DialogBase
         }
     }
 
+    /// <summary>
+    /// 지금 모델의 덩어리: 뒤에서 만든 것(<see cref="ScheduleBuild"/>)이 지금 모델 그대로면 그것을, 아니면 사본을 작업 스레드에서 만든다(오래 걸리면 덮개).
+    /// 덩어리는 모델 사본에서 만든 것이라 작업 스레드에서 읽어도 된다.
+    /// </summary>
+    private PixelModelSolid CurrentSolid()
+    {
+        if (_built is { } built && _builtVersion == _modelVersion) return built.Solid;
+        var snapshot = _model.Clone();
+        return WorkOverlay.Run(this, UiStrings.Busy_Exporting, _ => snapshot.Build());
+    }
+
     /// <summary>지금 모델을 GLB(glTF 2.0 바이너리)로 저장한다: 미리보기·'3D로 그리기'와 같은 메시(1칸 = 1단위, 칸 색은 꼭짓점 색, 칠한 3D 도형은 텍스처).</summary>
     private void ExportGlb()
     {
-        var solid = _model.Build();
+        var solid = CurrentSolid();
         if (solid.Count == 0)
         {
             Ui.Info(this, UiStrings.PixelModel_Empty);
@@ -1782,7 +1800,9 @@ public sealed partial class PixelModelDialog : DialogBase
                 new FileFilter(UiStrings.PixelModel_GlbFilter, "*" + GltfWriter.Extension)) is not { } path) return;
         try
         {
-            GltfWriter.Write(solid.Scene(Path.GetFileNameWithoutExtension(path)), path);
+            // 장면 만들기·쓰기는 작업 스레드에서(오래 걸리면 덮개 — 그동안 편집을 막는다)
+            string name = Path.GetFileNameWithoutExtension(path);
+            WorkOverlay.Run(this, UiStrings.Busy_Exporting, _ => GltfWriter.Write(solid.Scene(name), path));
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {

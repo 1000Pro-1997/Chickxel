@@ -59,7 +59,7 @@ public readonly record struct RenderView(WriteableBitmap? Bitmap, bool Pending, 
 /// 무효로 하고(진행 중 계산은 취소), 다시 부를 때 새로 계산한다. 결과는 바이트 예산 안에서 오래 안 쓴 것부터 버린다.
 /// 모든 공개 메서드는 UI 스레드에서만 부른다.
 /// </summary>
-internal sealed class RenderService
+internal sealed class RenderService : IDisposable
 {
     /// <summary>이보다 오래 계산 중이면 회색 덮개를 씌운다(짧은 계산은 깜빡이지 않게).</summary>
     public static readonly TimeSpan OverlayDelay = TimeSpan.FromMilliseconds(150);
@@ -90,6 +90,20 @@ internal sealed class RenderService
     private long _sequence;
     private double _turnSpentMs;
     private bool _turnResetPosted;
+    /// <summary>결과를 부를 때마다 늘어나는 차례(<see cref="Entry.LastUse"/> — 오래 안 쓴 것부터 버릴 때 비교).</summary>
+    private long _useClock;
+    /// <summary>
+    /// 그리기 차례(UI 스레드가 쉴 때까지 이어진 부르기): 지금(또는 마지막) 차례가 시작한 <see cref="_useClock"/>과 그 앞 차례가 시작한 값.
+    /// 앞 차례부터 쓴 것이 지금 화면에 보이는 것이라 예산을 넘어도 버리지 않는다(<see cref="Trim"/>).
+    /// </summary>
+    private long _passStart, _activeFrom;
+    private bool _passOpen;
+    /// <summary>
+    /// 비트맵에 올린 뒤 남은 계산 결과(그림을 보관하지 않는 종류)와 버려진 결과: 같은 크기의 다음 계산이 지우고 다시 쓴다(큰 그림을 만들고 지우는 비용을 던다).
+    /// 꺼낸 것은 그 계산만 쓴다. UI 스레드에서만.
+    /// </summary>
+    private readonly List<PixelImage> _spares = new();
+    private const int MaxSpares = 4;
 
     public RenderService()
     {
@@ -134,6 +148,7 @@ internal sealed class RenderService
         public WriteableBitmap? Snapshot;
         public Job? Job;
         public double CostMs = -1;
+        /// <summary>마지막으로 부른 차례(<see cref="_useClock"/>).</summary>
         public long LastUse;
         /// <summary>계산 중이 된 시각(Stopwatch 틱, 0 = 계산 중 아님). 편집이 이어지면(결과 전에 다시 무효) 그대로 둔다.</summary>
         public long PendingSince;
@@ -183,8 +198,8 @@ internal sealed class RenderService
         using var scope = PlanScope?.Invoke(key);
         var built = plan();
         var sw = Stopwatch.StartNew();
-        var image = built?.Render(new RenderPlanOptions { Cache = Effects });
-        Store(entry, image, image is null ? null : ImageUtil.ToBitmap(image), entry.Version, sw.Elapsed.TotalMilliseconds);
+        var image = built?.Render(new RenderPlanOptions { Cache = Effects }, TakeSpare(built));
+        Store(entry, image is null ? default : new Result(image, image, image.Width, image.Height, null), entry.Version, sw.Elapsed.TotalMilliseconds);
         return image;
     }
 
@@ -211,7 +226,15 @@ internal sealed class RenderService
     private Entry EntryOf(RenderKey key)
     {
         if (!_entries.TryGetValue(key, out var entry)) _entries[key] = entry = new Entry(key);
-        entry.LastUse = Environment.TickCount64;
+        if (!_passOpen)
+        {
+            // 새 그리기 차례: 앞 차례부터 쓴 것을 지금 화면이 쓰는 것으로 본다. UI 스레드가 쉬면(입력·그리기 뒤) 차례를 닫는다.
+            _passOpen = true;
+            _activeFrom = _passStart;
+            _passStart = _useClock + 1;
+            Dispatcher.UIThread.Post(() => _passOpen = false, DispatcherPriority.Background);
+        }
+        entry.LastUse = ++_useClock;
         return entry;
     }
 
@@ -232,7 +255,7 @@ internal sealed class RenderService
     {
         if (plan is null)
         {
-            Store(entry, null, null, entry.Version, 0);
+            Store(entry, default, entry.Version, 0);
             return;
         }
         // 어림값이 크면(잔상처럼 캐시가 맞을 때만 빠른 계산 포함) 재 본 시간이 짧았어도 늘 작업 스레드로 — 효과가 바뀌면 캐시가 안 맞아 오래 걸릴 수 있다.
@@ -241,11 +264,10 @@ internal sealed class RenderService
         if (cheap && _turnSpentMs < TurnBudgetMs)
         {
             var sw = Stopwatch.StartNew();
-            var image = plan.Render(new RenderPlanOptions { Cache = Effects });
-            var (keep, bitmap, w, h) = Convert(entry.Key.Kind, image);
+            var result = Convert(entry.Key.Kind, plan.Render(new RenderPlanOptions { Cache = Effects }, TakeSpare(plan)));
             double ms = sw.Elapsed.TotalMilliseconds;
             SpendTurn(ms);
-            Store(entry, keep, bitmap, entry.Version, ms, w, h);
+            Store(entry, result, entry.Version, ms);
             return;
         }
         if (entry.PendingSince == 0) entry.PendingSince = Stopwatch.GetTimestamp();
@@ -255,7 +277,7 @@ internal sealed class RenderService
             // 효과 1~k 중간 결과는 값을 바꾸며 보는 캔버스 프레임에만 담는다(재생·썸네일까지 담으면 복사 비용과 캐시 자리만 쓴다).
             CheckpointLayer = entry.Key.Kind == RenderKind.Composite && !entry.Key.Raw && live ? CheckpointLayer : null,
         };
-        var job = new Job(this, entry.Key, entry.Version, plan, options, live, priority, Interlocked.Increment(ref _sequence));
+        var job = new Job(this, entry.Key, entry.Version, plan, options, live, priority, Interlocked.Increment(ref _sequence), TakeSpare(plan));
         entry.Job = job;
         lock (_queueLock)
         {
@@ -296,18 +318,39 @@ internal sealed class RenderService
         }, DispatcherPriority.Background);
     }
 
-    /// <summary>결과 종류에 맞게 보관할 그림·비트맵(썸네일은 줄임). 작업 스레드에서도 부른다.</summary>
-    private static (PixelImage? Keep, WriteableBitmap Bitmap, int Width, int Height) Convert(RenderKind kind, PixelImage image)
+    /// <summary>
+    /// 계산 결과: 보관할 그림(프레임 합성만), 비트맵에 올릴 그림(썸네일은 줄인 것), 원래 그림 크기, 올린 뒤 다시 쓸 수 있는 그림(보관하지 않는 종류의 계산 결과 — <see cref="_spares"/>).
+    /// </summary>
+    private readonly record struct Result(PixelImage? Keep, PixelImage? Upload, int Width, int Height, PixelImage? Spare);
+
+    /// <summary>결과 종류에 맞게 보관할 그림·올릴 그림(썸네일은 줄임). 작업 스레드에서도 부른다.</summary>
+    private static Result Convert(RenderKind kind, PixelImage image) => kind switch
     {
-        switch (kind)
+        RenderKind.Composite => new Result(image, image, image.Width, image.Height, null),
+        RenderKind.Thumb => new Result(null, Shrink(image, ThumbMaxSize), image.Width, image.Height, image),
+        _ => new Result(null, image, image.Width, image.Height, image),
+    };
+
+    /// <summary>같은 크기의 남은 그림(<see cref="_spares"/>)을 꺼낸다(없으면 null — 새 그림에 그림).</summary>
+    private PixelImage? TakeSpare(RenderPlan? plan)
+    {
+        if (plan is null) return null;
+        for (int i = _spares.Count - 1; i >= 0; i--)
         {
-            case RenderKind.Composite:
-                return (image, ImageUtil.ToBitmap(image), image.Width, image.Height);
-            case RenderKind.Thumb:
-                return (null, ImageUtil.ToBitmap(Shrink(image, ThumbMaxSize)), image.Width, image.Height);
-            default:
-                return (null, ImageUtil.ToBitmap(image), image.Width, image.Height);
+            var spare = _spares[i];
+            if (spare.Width != plan.Width || spare.Height != plan.Height) continue;
+            _spares.RemoveAt(i);
+            return spare;
         }
+        return null;
+    }
+
+    /// <summary>어디에도 걸려 있지 않은 계산 결과를 남겨 둔다(몇 개만, 너무 큰 것은 버림).</summary>
+    private void GiveSpare(PixelImage image)
+    {
+        if ((long)image.Width * image.Height * 4 > BudgetBytes / 64) return;
+        if (_spares.Count >= MaxSpares) _spares.RemoveAt(0);
+        _spares.Add(image);
     }
 
     /// <summary>긴 변이 <paramref name="max"/>를 넘으면 최근접으로 줄인다(그대로면 같은 그림).</summary>
@@ -329,13 +372,13 @@ internal sealed class RenderService
         return small;
     }
 
-    private void Store(Entry entry, PixelImage? image, WriteableBitmap? bitmap, int version, double ms, int width = 0, int height = 0)
+    private void Store(Entry entry, Result result, int version, double ms)
     {
-        if (!ReferenceEquals(entry.Bitmap, bitmap)) entry.Bitmap?.Dispose();
-        entry.Image = image;
-        entry.Bitmap = bitmap;
-        entry.SourceWidth = width == 0 ? image?.Width ?? 0 : width;
-        entry.SourceHeight = height == 0 ? image?.Height ?? 0 : height;
+        entry.Image = result.Keep;
+        Upload(entry, result.Upload);
+        if (result.Spare is not null) GiveSpare(result.Spare);
+        entry.SourceWidth = result.Width;
+        entry.SourceHeight = result.Height;
         entry.ResultVersion = version;
         if (ms > 0) entry.CostMs = ms;
         entry.DropSnapshot();
@@ -345,6 +388,27 @@ internal sealed class RenderService
             entry.OverlayShown = false;
         }
         Trim();
+    }
+
+    /// <summary>
+    /// 비트맵에 올린다: 같은 크기 비트맵이 있으면 그 자리에서 고친다(그리는 쪽은 그릴 때마다 비트맵을 받아 가고 <see cref="Updated"/> 뒤 다시 그린다),
+    /// 크기가 다르면 새로 만든다. null이면 비트맵을 버린다.
+    /// </summary>
+    private static void Upload(Entry entry, PixelImage? image)
+    {
+        if (image is null)
+        {
+            entry.Bitmap?.Dispose();
+            entry.Bitmap = null;
+            return;
+        }
+        if (entry.Bitmap is { } bitmap && bitmap.PixelSize.Width == image.Width && bitmap.PixelSize.Height == image.Height)
+        {
+            ImageUtil.CopyToBitmap(image, bitmap);
+            return;
+        }
+        entry.Bitmap?.Dispose();
+        entry.Bitmap = ImageUtil.ToBitmap(image);
     }
 
     private void WorkerLoop()
@@ -413,33 +477,34 @@ internal sealed class RenderService
         Updated?.Invoke();
     }
 
-    /// <summary>작업 스레드가 끝낸 결과(UI 스레드).</summary>
-    private void Complete(Job job, PixelImage? image, WriteableBitmap? bitmap, int width, int height, double ms)
+    /// <summary>작업 스레드가 끝낸 결과(UI 스레드). 버리는 결과의 그림은 어디에도 걸려 있지 않으므로 다음 계산이 다시 쓴다.</summary>
+    private void Complete(Job job, Result result, double ms)
     {
         if (!_entries.TryGetValue(job.Key, out var entry) || !ReferenceEquals(entry.Job, job))
         {
-            bitmap?.Dispose();
+            if ((result.Keep ?? result.Spare) is { } unused) GiveSpare(unused);
             return;
         }
         entry.Job = null;
         if (job.Version == entry.Version || entry.Bitmap is null)
-            Store(entry, image, bitmap, job.Version, ms, width, height);
-        else
-            bitmap?.Dispose();
+            Store(entry, result, job.Version, ms);
+        else if ((result.Keep ?? result.Spare) is { } unused)
+            GiveSpare(unused);
         if (!Busy) _overlayTimer.Stop();
         Updated?.Invoke();
     }
 
-    /// <summary>작업 스레드가 보낸 중간 그림(UI 스레드).</summary>
-    private void Snapshot(Job job, WriteableBitmap bitmap)
+    /// <summary>작업 스레드가 보낸 중간 그림(UI 스레드) — 같은 크기 중간 그림 비트맵이 있으면 그 자리에서 고친다. <paramref name="image"/>는 돌아간 뒤 작업이 다시 쓴다.</summary>
+    private void Snapshot(Job job, PixelImage image)
     {
-        if (!_entries.TryGetValue(job.Key, out var entry) || !ReferenceEquals(entry.Job, job))
+        if (!_entries.TryGetValue(job.Key, out var entry) || !ReferenceEquals(entry.Job, job)) return;
+        if (entry.Snapshot is { } bitmap && bitmap.PixelSize.Width == image.Width && bitmap.PixelSize.Height == image.Height)
+            ImageUtil.CopyToBitmap(image, bitmap);
+        else
         {
-            bitmap.Dispose();
-            return;
+            entry.Snapshot?.Dispose();
+            entry.Snapshot = ImageUtil.ToBitmap(image);
         }
-        entry.Snapshot?.Dispose();
-        entry.Snapshot = bitmap;
         Updated?.Invoke();
     }
 
@@ -487,18 +552,28 @@ internal sealed class RenderService
             entry.Bitmap?.Dispose();
         }
         _entries.Clear();
+        _spares.Clear();
         Effects.Clear();
         _overlayTimer.Stop();
     }
 
-    /// <summary>예산을 넘으면 오래 안 쓴 결과부터 버린다: 먼저 다시 만들 수 있는 비트맵(그림이 있는 것), 그다음 결과 전체. 방금 쓴 것은 남긴다.</summary>
+    /// <summary>결과를 버리고 정적 알림(<see cref="WorkOverlay.Idle"/>)을 뗀다(창마다 만든 편집 상태를 닫을 때).</summary>
+    public void Dispose()
+    {
+        Reset();
+        WorkOverlay.Idle -= Kick;
+    }
+
+    /// <summary>
+    /// 예산을 넘으면 오래 안 쓴 결과부터 버린다: 먼저 다시 만들 수 있는 비트맵(그림이 있는 것), 그다음 결과 전체. 지금 화면이 쓰는 것(앞 그리기 차례부터 부른 것 —
+    /// <see cref="_activeFrom"/>)과 계산 중인 것만 남기고, 방금 썼어도 그 밖이면 버린다.
+    /// </summary>
     private void Trim()
     {
         long total = 0;
         foreach (var e in _entries.Values) total += e.Bytes;
         if (total <= BudgetBytes) return;
-        long now = Environment.TickCount64;
-        var order = _entries.Values.Where(e => now - e.LastUse > 1000).OrderBy(e => e.LastUse).ToList();
+        var order = _entries.Values.Where(e => e.LastUse < _activeFrom).OrderBy(e => e.LastUse).ToList();
         foreach (var e in order)
         {
             if (total <= BudgetBytes) return;
@@ -515,20 +590,24 @@ internal sealed class RenderService
             if (e.Job is not null) continue;
             total -= e.Bytes;
             e.Bitmap?.Dispose();
+            e.DropSnapshot();
             _entries.Remove(e.Key);
         }
     }
 
     // ───────────── 작업 ─────────────
 
+    /// <param name="target">결과를 그릴 남은 그림(<see cref="TakeSpare"/> — 이 작업만 씀, 크기가 다르거나 null이면 새 그림).</param>
     private sealed class Job(RenderService owner, RenderKey key, int version, RenderPlan plan, RenderPlanOptions options, bool live,
-        RenderPriority priority, long sequence) : IRenderObserver
+        RenderPriority priority, long sequence, PixelImage? target) : IRenderObserver
     {
         private readonly CancellationTokenSource _cts = new();
         private readonly Stopwatch _clock = new();
         private long _lastSnapshot;
         private volatile int _priority = (int)priority;
         private double _progress;
+        /// <summary>보낸 중간 그림을 UI 스레드가 아직 옮기지 않았다(1) — 그동안 새 중간 그림을 원하지 않는다(렌더링이 같은 그림에 다시 씀).</summary>
+        private int _snapshotPending;
 
         public RenderKey Key { get; } = key;
         public int Version { get; } = version;
@@ -554,10 +633,10 @@ internal sealed class RenderService
                     Cache = options.Cache,
                     CheckpointLayer = options.CheckpointLayer,
                     Observer = this,
-                });
-                var (keep, bitmap, w, h) = RenderService.Convert(Key.Kind, image);
+                }, target);
+                var result = RenderService.Convert(Key.Kind, image);
                 double ms = _clock.Elapsed.TotalMilliseconds;
-                Dispatcher.UIThread.Post(() => owner.Complete(this, keep, bitmap, w, h, ms));
+                Dispatcher.UIThread.Post(() => owner.Complete(this, result, ms));
             }
             catch (OperationCanceledException)
             {
@@ -578,13 +657,25 @@ internal sealed class RenderService
 
         void IRenderObserver.Progress(int done, int total) => Volatile.Write(ref _progress, total <= 0 ? 1 : Math.Clamp((double)done / total, 0, 1));
 
-        bool IRenderObserver.WantsSnapshot => live && !_cts.IsCancellationRequested && _clock.ElapsedMilliseconds - _lastSnapshot >= SnapshotIntervalMs;
+        bool IRenderObserver.WantsSnapshot => live && !_cts.IsCancellationRequested && Volatile.Read(ref _snapshotPending) == 0
+            && _clock.ElapsedMilliseconds - _lastSnapshot >= SnapshotIntervalMs;
 
         void IRenderObserver.Snapshot(PixelImage image)
         {
             _lastSnapshot = _clock.ElapsedMilliseconds;
-            var bitmap = ImageUtil.ToBitmap(image);
-            Dispatcher.UIThread.Post(() => owner.Snapshot(this, bitmap));
+            Volatile.Write(ref _snapshotPending, 1);
+            // 렌더링이 다음 중간 그림에 같은 그림을 다시 쓰므로 UI 스레드가 비트맵에 옮길 때까지 다음 것을 원하지 않는다
+            Dispatcher.UIThread.Post(() =>
+            {
+                try
+                {
+                    owner.Snapshot(this, image);
+                }
+                finally
+                {
+                    Volatile.Write(ref _snapshotPending, 0);
+                }
+            });
         }
     }
 }

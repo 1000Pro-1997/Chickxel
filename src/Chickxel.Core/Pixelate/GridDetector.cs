@@ -289,6 +289,12 @@ public static class GridDetector
             for (int a = 0; a < found.Count; a++)
                 for (int b = a + 1; b < found.Count && found[b] - found[a] <= MaxPair; b++)
                     pairs[found[b] - found[a]]++;
+            // 경계가 없는 줄은 빈 배열을 함께 쓴다(줄마다 새로 만들지 않음).
+            if (found.Count == 0)
+            {
+                weights = [];
+                return [];
+            }
             weights = foundStrengths.ToArray();
             var at = new int[found.Count];
             for (int k = 0; k < at.Length; k++) at[k] = origin + found[k];

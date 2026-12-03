@@ -80,8 +80,8 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
         Content = root;
 
         // 다른 파일을 열면 바로 새 배치로, 같은 프로젝트 안의 변경(실행취소 포함)은 행·열이 자라고 줄어드는 애니메이션으로.
-        ctx.ProjectReplaced += (_, _) => { _grid.EndRename(false); _grid.ResetRange(); _grid.SyncLayout(animate: false); RefreshUi(); };
-        ctx.ProjectChanged += (_, _) => { _grid.ClampRange(); _grid.SyncLayout(animate: true); RefreshUi(); };
+        ctx.ProjectReplaced += (_, _) => { _grid.ClearLinkMarks(); _grid.EndRename(false); _grid.ResetRange(); _grid.SyncLayout(animate: false); RefreshUi(); };
+        ctx.ProjectChanged += (_, _) => { _grid.ClearLinkMarks(); _grid.ClampRange(); _grid.SyncLayout(animate: true); RefreshUi(); };
         ctx.CurrentChanged += (_, _) =>
         {
             ExpandToCurrent();
@@ -2403,6 +2403,22 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
 
         private EditorContext Ctx => _owner._ctx;
 
+        // 링크 표시(레이어 번호마다): 그릴 때마다 세지 않게 두고 프로젝트가 바뀌면 버린다 — 행의 레이어·스킨·프레임 수가 다르면 다시 센다
+        private readonly Dictionary<int, (Layer Layer, Skin? Skin, CelLinkMark[] Marks)> _linkMarks = new();
+
+        public void ClearLinkMarks() => _linkMarks.Clear();
+
+        private CelLinkMark[] LinkMarksOf(SpriteProject p, int layer)
+        {
+            var row = p.Layers[layer];
+            var skin = row.ActiveSkin;
+            if (_linkMarks.TryGetValue(layer, out var kept) && ReferenceEquals(kept.Layer, row) && ReferenceEquals(kept.Skin, skin)
+                && kept.Marks.Length == p.Frames.Count) return kept.Marks;
+            var marks = p.LinkMarks(layer);
+            _linkMarks[layer] = (row, skin, marks);
+            return marks;
+        }
+
         private int HValue => (int)_h.Value;
         private int VValue => (int)_v.Value;
 
@@ -3210,9 +3226,6 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
                 _ when scattered => InCelSelection(layer, frame) ? RangeBrush : null,
                 _ => multiCel && selRowSet.Contains(layer) && (ra >= 0 ? frame >= ra && frame <= rb : frame == cur) ? RangeBrush : null,
             };
-            // 링크 표시(레이어 행마다 한 번 셈): 묶음마다 그 묶음 색으로 사슬·띠를 그린다
-            var linkMarks = new Dictionary<int, CelLinkMark[]>();
-            CelLinkMark[] LinkMarksOf(int layer) => linkMarks.TryGetValue(layer, out var marks) ? marks : linkMarks[layer] = p.LinkMarks(layer);
 
             // 셀 하나(접힌 부모 행은 자식까지 합친 썸네일, 지워져 줄어드는 행·열은 빈 칸)
             void DrawCell(int x, int y, int l, int f)
@@ -3246,7 +3259,8 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
                 if (l == curLayer && f == cur && (multiCel || scattered)) { g.DrawRectangle(null, BorderPen, r.Deflate(0.5)); mainCel = r; }
                 else if (l == curLayer && f == cur) g.DrawRectangle(null, _kind == SelKind.Cels ? AccentPen : CurrentCelPen, r.Deflate(_kind == SelKind.Cels ? 1 : 0.5));
                 else g.DrawRectangle(null, BorderPen, r.Deflate(0.5));
-                if (LinkMarksOf(l) is var marks && (uint)f < (uint)marks.Length && marks[f].IsLinked) DrawLinkMark(r, x, marks, f);
+                // 링크 표시(레이어 행마다 — 프로젝트가 바뀔 때까지 둔 것): 묶음마다 그 묶음 색으로 사슬·띠를 그린다
+                if (LinkMarksOf(p, l) is var marks && (uint)f < (uint)marks.Length && marks[f].IsLinked) DrawLinkMark(r, x, marks, f);
                 // 이 레이어가 이 프레임에 따로 둔 피벗(자리 있는 레이어는 위치도)이 있으면 왼쪽 위에 피벗 표시(자리 있는 레이어는 늘, 일반 레이어는 지금 레이어만)
                 if (CellPivotMark(p, l, f))
                 {

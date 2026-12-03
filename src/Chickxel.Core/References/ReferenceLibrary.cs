@@ -339,7 +339,7 @@ public sealed partial class ReferenceLibrary
         }
         foreach (var path in paths)
         {
-            var id = Path.GetRelativePath(Root, path).Replace(Path.DirectorySeparatorChar, '/').Replace('\\', '/');
+            var id = IdOf(path);
             if (!IsSafeId(id) || id.Split('/').Any(p => p.StartsWith('.'))) continue;
             if (id is IndexFileName or RulesFileName) continue;
             if (!IsSupported(path)) continue;
@@ -347,6 +347,9 @@ public sealed partial class ReferenceLibrary
         }
         return map;
     }
+
+    /// <summary>자료 파일 전체 경로의 id(<see cref="Root"/> 기준 상대 경로, 구분자는 '/').</summary>
+    private string IdOf(string path) => Path.GetRelativePath(Root, path).Replace('\\', '/');
 
     /// <summary>자료로 넣을 수 있는 파일인지(확장자).</summary>
     public bool IsSupported(string path)
@@ -538,7 +541,7 @@ public sealed partial class ReferenceLibrary
             ProjectIO.Save(p, path);
         }
         Rescan();
-        var id = Path.GetRelativePath(Root, path).Replace(Path.DirectorySeparatorChar, '/');
+        var id = IdOf(path);
         var item = _items.FirstOrDefault(i => i.Id == id) ?? throw new InvalidDataException(id);
         if (string.IsNullOrWhiteSpace(title) && name is not null) title = name;
         return Update(id, title, description, tags, kind ?? item.Kind, captionedBy);

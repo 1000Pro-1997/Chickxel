@@ -24,6 +24,10 @@ public sealed class PixelateSource
         _lab = new Lazy<Lab[]>(() => GridDetector.LabOf(cleaned), LazyThreadSafetyMode.ExecutionAndPublication);
         _outlineLightness = new Lazy<double>(() => SourceOutline.MeasureLightness(Cleaned, Lab, Split), LazyThreadSafetyMode.ExecutionAndPublication);
         _autoOutline = new Lazy<bool[]>(() => SourceOutline.Detect(Cleaned, Lab, Split, OutlineLightness), LazyThreadSafetyMode.ExecutionAndPublication);
+        // 칸 크기 어림은 작으니 넉넉히, 외곽선 따기는 프레임마다 외곽선 밝기 몇 가지만(최적화의 한 묶음이 쓰는 이웃 값들).
+        int frames = split.Frames.Count + 1;
+        _scales = new(Math.Max(1024, frames * 64));
+        _vectors = new(Math.Max(64, frames * 4));
     }
 
     public PixelImage Original { get; }
@@ -39,7 +43,7 @@ public sealed class PixelateSource
     public double[] ProfileY { get; }
     internal Lab[] Lab => _lab.Value;
 
-    private readonly System.Collections.Concurrent.ConcurrentDictionary<(int Frame, double Jitter, ScaleSource Source, double Darkness), Lazy<ScaleEstimate>> _scales = new();
+    private readonly Memo<(int Frame, double Jitter, ScaleSource Source, double Darkness), ScaleEstimate> _scales;
     private readonly System.Collections.Concurrent.ConcurrentDictionary<int, Lazy<(double[], double[])>> _profiles = new();
     private readonly System.Collections.Concurrent.ConcurrentDictionary<int, Lazy<GridDetector.BlockEdgeMap>> _blocks = new();
 
@@ -60,12 +64,46 @@ public sealed class PixelateSource
     public GridDetector.EdgeSums EdgeSums(int frame)
         => _sums.GetOrAdd(frame, f => new Lazy<GridDetector.EdgeSums>(() => GridDetector.Sums(Cleaned, Split.Frames[f].Bounds, Split.Labels, f))).Value;
 
-    private readonly System.Collections.Concurrent.ConcurrentDictionary<(int Frame, double Darkness), Lazy<VectorOutline.Tracing>> _vectors = new();
+    private readonly Memo<(int Frame, double Darkness), VectorOutline.Tracing> _vectors;
 
     /// <summary>프레임 하나의 어두운 덩어리와 뼈대 선(<see cref="VectorOutline.Trace"/>, 외곽선 밝기마다 기억해 둠).</summary>
     public VectorOutline.Tracing VectorTrace(int frame, double darkness)
-        => _vectors.GetOrAdd((frame, darkness), k => new Lazy<VectorOutline.Tracing>(
-            () => VectorOutline.Trace(Cleaned, Lab, Split.Frames[k.Frame].Bounds, Split.Labels, k.Frame, k.Darkness))).Value;
+        => _vectors.Get((frame, darkness), k => VectorOutline.Trace(Cleaned, Lab, Split.Frames[k.Frame].Bounds, Split.Labels, k.Frame, k.Darkness));
+
+    /// <summary>
+    /// 정해진 수까지만 기억하는 값(여러 스레드에서 함께 씀, 넘치면 가장 오래 안 쓴 것부터 버림 — 버려도 다시 구할 뿐 결과는 같다). 값은 열쇠마다 한 번만 구한다
+    /// (같은 열쇠를 동시에 찾으면 먼저 시작한 쪽을 기다림, 구하는 동안은 잠그지 않음).
+    /// </summary>
+    private sealed class Memo<TKey, TValue>(int capacity) where TKey : notnull
+    {
+        private readonly Dictionary<TKey, LinkedListNode<(TKey Key, Lazy<TValue> Value)>> _map = [];
+        private readonly LinkedList<(TKey Key, Lazy<TValue> Value)> _lru = new();
+
+        public TValue Get(TKey key, Func<TKey, TValue> make)
+        {
+            Lazy<TValue> value;
+            lock (_map)
+            {
+                if (_map.TryGetValue(key, out var node))
+                {
+                    _lru.Remove(node);
+                    _lru.AddFirst(node);
+                    value = node.Value.Value;
+                }
+                else
+                {
+                    value = new Lazy<TValue>(() => make(key), LazyThreadSafetyMode.ExecutionAndPublication);
+                    _map[key] = _lru.AddFirst((key, value));
+                    while (_map.Count > capacity && _lru.Last is { } last)
+                    {
+                        _lru.RemoveLast();
+                        _map.Remove(last.Value.Key);
+                    }
+                }
+            }
+            return value.Value;
+        }
+    }
 
     private readonly Lazy<double> _outlineLightness;
     private readonly Lazy<bool[]> _autoOutline;
@@ -129,12 +167,12 @@ public sealed class PixelateSource
     {
         jitter = PixelateRanges.Jitter.Clamp(jitter);
         darkness = PaletteSettings.MeasureDarkness(darkness);
-        return _scales.GetOrAdd((frame, jitter, source, darkness), key => new Lazy<ScaleEstimate>(() =>
+        return _scales.Get((frame, jitter, source, darkness), key =>
         {
             if (key.Frame < 0)
                 return ContentBounds.IsEmpty ? default : GridDetector.EstimateScale(Cleaned, null, -1, ContentBounds, key.Jitter, key.Source, key.Darkness, BlockEdges(-1), MaxCell(-1));
             return GridDetector.EstimateScale(Cleaned, Split.Labels, key.Frame, Split.Frames[key.Frame].Bounds, key.Jitter, key.Source, key.Darkness, BlockEdges(key.Frame), MaxCell(key.Frame));
-        })).Value;
+        });
     }
 
     /// <summary>
@@ -222,6 +260,12 @@ public sealed class PixelateSource
     /// <summary>이 준비 결과를 <paramref name="s"/>에도 쓸 수 있는지(배경·나누기 설정이 같음 — 맞추기·캔버스는 상관없음).</summary>
     public bool Matches(PixelateSettings s)
         => BackgroundSettings == s.Background && SplitKey(FrameSettings) == SplitKey(s.Frames);
+
+    /// <summary>
+    /// <paramref name="image"/>를 <paramref name="s"/>로 준비한 결과의 열쇠(원본은 참조로, 배경·나누기 설정은 <see cref="Matches"/>와 같은 기준 — 열쇠가 같으면 같은 준비 결과를 쓴다).
+    /// </summary>
+    public static (PixelImage Image, BackgroundSettings Background, FrameSettings Frames) KeyFor(PixelImage image, PixelateSettings s)
+        => (image, s.Background, SplitKey(s.Frames));
 
     private static FrameSettings SplitKey(FrameSettings f) => f with { Align = FrameAlign.BottomCenter, CommonCanvas = true };
 }
@@ -835,6 +879,9 @@ public static class Pixelator
         private readonly int _step = (int)PixelateRanges.SnapStep.Clamp(s.SnapStep);
         private readonly List<Color32> _members = new(256);
         private readonly List<WeightedCluster> _clusters = new(16);
+        // 중앙값·최빈값 작업 자리(칸마다 다시 씀).
+        private byte[] _channel = new byte[256];
+        private readonly Dictionary<int, (int N, int R, int G, int B)> _bins = [];
 
         private struct WeightedCluster
         {
@@ -936,6 +983,48 @@ public static class Pixelator
             var winner = _clusters[best];
             return new Color32((byte)(winner.R / winner.Weight), (byte)(winner.G / winner.Weight), (byte)(winner.B / winner.Weight));
         }
+
+        private Color32 Median(List<Color32> m)
+        {
+            if (_channel.Length < m.Count) _channel = new byte[m.Count];
+            return new Color32(MedianChannel(m, 0), MedianChannel(m, 1), MedianChannel(m, 2));
+        }
+
+        /// <summary>채널 하나(0 = R, 1 = G, 2 = B)를 작은 것부터 늘어놓은 m.Count / 2번째 값.</summary>
+        private byte MedianChannel(List<Color32> m, int channel)
+        {
+            var v = _channel.AsSpan(0, m.Count);
+            for (int i = 0; i < v.Length; i++)
+            {
+                var c = m[i];
+                v[i] = channel == 0 ? c.R : channel == 1 ? c.G : c.B;
+            }
+            v.Sort();
+            return v[m.Count / 2];
+        }
+
+        private Color32 CenterSample(PixelImage img, int[] labels, int label, int x, int y, List<Color32> fallback)
+        {
+            if (img.Contains(x, y) && labels[y * img.Width + x] == label && img[x, y].A != 0) return img[x, y].WithAlpha(255);
+            return Median(fallback);
+        }
+
+        /// <summary>채널마다 <paramref name="step"/> 간격으로 묶어 가장 큰 묶음(같으면 먼저 그 수에 닿은 것)의 평균.</summary>
+        private Color32 ModeColor(List<Color32> m, int step)
+        {
+            var bins = _bins;
+            bins.Clear();
+            int bestKey = 0, bestN = 0;
+            foreach (var c in m)
+            {
+                int key = (c.R / step) << 16 | (c.G / step) << 8 | c.B / step;
+                ref var v = ref System.Runtime.InteropServices.CollectionsMarshal.GetValueRefOrAddDefault(bins, key, out _);
+                v = (v.N + 1, v.R + c.R, v.G + c.G, v.B + c.B);
+                if (v.N > bestN) { bestN = v.N; bestKey = key; }
+            }
+            var best = bins[bestKey];
+            return new Color32((byte)(best.R / best.N), (byte)(best.G / best.N), (byte)(best.B / best.N));
+        }
     }
 
     private static Color32 Mean(List<Color32> m)
@@ -943,38 +1032,6 @@ public static class Pixelator
         long r = 0, g = 0, b = 0;
         foreach (var c in m) { r += c.R; g += c.G; b += c.B; }
         return new Color32((byte)(r / m.Count), (byte)(g / m.Count), (byte)(b / m.Count));
-    }
-
-    private static Color32 Median(List<Color32> m)
-    {
-        var r = m.Select(c => c.R).Order().ToArray();
-        var g = m.Select(c => c.G).Order().ToArray();
-        var b = m.Select(c => c.B).Order().ToArray();
-        int k = m.Count / 2;
-        return new Color32(r[k], g[k], b[k]);
-    }
-
-    private static Color32 CenterSample(PixelImage img, int[] labels, int frame, int x, int y, List<Color32> fallback)
-    {
-        if (img.Contains(x, y) && labels[y * img.Width + x] == frame && img[x, y].A != 0) return img[x, y].WithAlpha(255);
-        return Median(fallback);
-    }
-
-    /// <summary>채널마다 <paramref name="step"/> 간격으로 묶어 가장 큰 묶음(같으면 먼저 나온 것)의 평균.</summary>
-    private static Color32 ModeColor(List<Color32> m, int step)
-    {
-        var bins = new Dictionary<int, (int N, int R, int G, int B)>();
-        int bestKey = 0, bestN = 0;
-        foreach (var c in m)
-        {
-            int key = (c.R / step) << 16 | (c.G / step) << 8 | c.B / step;
-            var v = bins.GetValueOrDefault(key);
-            v = (v.N + 1, v.R + c.R, v.G + c.G, v.B + c.B);
-            bins[key] = v;
-            if (v.N > bestN) { bestN = v.N; bestKey = key; }
-        }
-        var best = bins[bestKey];
-        return new Color32((byte)(best.R / best.N), (byte)(best.G / best.N), (byte)(best.B / best.N));
     }
 
     /// <summary>
@@ -1230,11 +1287,14 @@ public static class Pixelator
         double errSum = 0;
         long errN = 0;
         var labCache = new Dictionary<uint, Lab>();
-        var buckets = new Dictionary<int, double[]>();
+        var buckets = new Dictionary<int, ColorBucket>();
         long matched = 0;
         double perceivedSum = 0;
-        var cells = new Dictionary<long, double[]>();
+        var cells = new Dictionary<long, CellStats>();
         var samples = cellMode ? new Dictionary<long, (Lab Out, List<(Lab Color, double Weight)> List)>() : null;
+        // 주변과 섞어 보기의 칸마다 선형광 합·결과 색·표본 수(프레임마다 앞자리만 비우고 다시 씀).
+        float[] srcLinear = [], outLinear = [];
+        int[] counts = [];
         for (int f = 0; f < frames.Count; f++)
         {
             ct.ThrowIfCancellationRequested();
@@ -1245,9 +1305,22 @@ public static class Pixelator
             var layout = m.Layout();
             var index = layout.Index(b);
             int cols = layout.Columns, rows = layout.Rows;
-            var srcLinear = new float[cols * rows * 3];
-            var outLinear = new float[cols * rows * 3];
-            var counts = new int[cols * rows];
+            int cellCount = cols * rows;
+            if (!cellMode)
+            {
+                if (counts.Length < cellCount)
+                {
+                    srcLinear = new float[cellCount * 3];
+                    outLinear = new float[cellCount * 3];
+                    counts = new int[cellCount];
+                }
+                else
+                {
+                    Array.Clear(srcLinear, 0, cellCount * 3);
+                    Array.Clear(outLinear, 0, cellCount * 3);
+                    Array.Clear(counts, 0, cellCount);
+                }
+            }
             for (int y = b.Top; y < b.Bottom; y += stride)
                 for (int x = b.Left; x < b.Right; x += stride)
                 {
@@ -1264,9 +1337,9 @@ public static class Pixelator
                     if (!labCache.TryGetValue(outC.Argb, out var ol)) labCache[outC.Argb] = ol = OkLab.FromColor(outC);
                     var sl = lab[i];
                     long ck = ((long)f << 40) | ((long)row << 20) | (uint)col;
-                    if (!cells.TryGetValue(ck, out var cell)) cells[ck] = cell = new double[7];
-                    cell[0] += sl.L; cell[1] += sl.A; cell[2] += sl.B; cell[3]++;
-                    cell[4] += sl.L * sl.L; cell[5] += sl.A * sl.A; cell[6] += sl.B * sl.B;
+                    ref var cell = ref System.Runtime.InteropServices.CollectionsMarshal.GetValueRefOrAddDefault(cells, ck, out _);
+                    cell.L += sl.L; cell.A += sl.A; cell.B += sl.B; cell.N++;
+                    cell.L2 += sl.L * sl.L; cell.A2 += sl.A * sl.A; cell.B2 += sl.B * sl.B;
                     if (samples is not null)
                     {
                         if (!samples.TryGetValue(ck, out var entry)) samples[ck] = entry = (ol, new List<(Lab, double)>());
@@ -1277,7 +1350,7 @@ public static class Pixelator
                     else
                     {
                         int ci = row * cols + col;
-                        if ((uint)ci < (uint)counts.Length)
+                        if ((uint)ci < (uint)cellCount)
                         {
                             var sc = cleaned.Pixels[i];
                             srcLinear[ci * 3] += OkLab.ToLinear(sc.R); srcLinear[ci * 3 + 1] += OkLab.ToLinear(sc.G); srcLinear[ci * 3 + 2] += OkLab.ToLinear(sc.B);
@@ -1286,10 +1359,10 @@ public static class Pixelator
                         }
                     }
                     int key = ((int)MathF.Floor(sl.L / 0.05f) * 64 + (int)MathF.Floor((sl.A + 0.5f) / 0.03f)) * 64 + (int)MathF.Floor((sl.B + 0.5f) / 0.03f);
-                    if (!buckets.TryGetValue(key, out var acc)) buckets[key] = acc = new double[7];
-                    acc[0] += sl.L; acc[1] += sl.A; acc[2] += sl.B;
-                    acc[3] += ol.L; acc[4] += ol.A; acc[5] += ol.B;
-                    acc[6]++;
+                    ref var acc = ref System.Runtime.InteropServices.CollectionsMarshal.GetValueRefOrAddDefault(buckets, key, out _);
+                    acc.L += sl.L; acc.A += sl.A; acc.B += sl.B;
+                    acc.OutL += ol.L; acc.OutA += ol.A; acc.OutB += ol.B;
+                    acc.N++;
                     matched++;
                 }
             if (!cellMode) perceivedSum += PerceivedError(srcLinear, outLinear, counts, cols, rows);
@@ -1299,8 +1372,8 @@ public static class Pixelator
         double structureSum = 0;
         foreach (var c in cells.Values)
         {
-            double n = c[3], mL = c[0] / n, mA = c[1] / n, mB = c[2] / n;
-            double variance = c[4] / n - mL * mL + c[5] / n - mA * mA + c[6] / n - mB * mB;
+            double n = c.N, mL = c.L / n, mA = c.A / n, mB = c.B / n;
+            double variance = c.L2 / n - mL * mL + c.A2 / n - mA * mA + c.B2 / n - mB * mB;
             structureSum += n * Math.Sqrt(Math.Max(0, variance));
         }
 
@@ -1335,10 +1408,10 @@ public static class Pixelator
         double shift = 0;
         foreach (var acc in buckets.Values)
         {
-            if (acc[6] < matched * MajorColorShare) continue;
-            double n = acc[6];
-            var s = new Lab((float)(acc[0] / n), (float)(acc[1] / n), (float)(acc[2] / n));
-            var o = new Lab((float)(acc[3] / n), (float)(acc[4] / n), (float)(acc[5] / n));
+            if (acc.N < matched * MajorColorShare) continue;
+            double n = acc.N;
+            var s = new Lab((float)(acc.L / n), (float)(acc.A / n), (float)(acc.B / n));
+            var o = new Lab((float)(acc.OutL / n), (float)(acc.OutA / n), (float)(acc.OutB / n));
             shift = Math.Max(shift, metric.Distance(metric.Point(s), metric.Point(o)));
         }
 
@@ -1511,6 +1584,18 @@ public static class Pixelator
     /// <summary>블록 반복도에서 두 칸의 원본 평균 색을 같은 색으로 볼 OKLab 거리(AI 그림 칸 안 결·잡음은 넘지 않고 칠 사이 경계는 넘는 크기).</summary>
     private const double RepeatTolerance = 0.06;
 
+    /// <summary>충실도에서 칸 하나의 원본 OKLab 합·표본 수·제곱 합(구조 손실·블록 반복도).</summary>
+    private struct CellStats
+    {
+        public double L, A, B, N, L2, A2, B2;
+    }
+
+    /// <summary>주요 색 변화의 OKLab 묶음 하나: 원본·결과 OKLab 합과 표본 수.</summary>
+    private struct ColorBucket
+    {
+        public double L, A, B, OutL, OutA, OutB, N;
+    }
+
     /// <summary>
     /// 결과 블록 반복도(0~1, <see cref="PixelateMetrics.BlockRepetition"/>): 칸마다 원본 안쪽 평균 색(<paramref name="cells"/> — 충실도에서 잰 것)으로 본
     /// 가장자리 칸(4-이웃 중 평균 색이 <see cref="RepeatTolerance"/> 넘게 다르거나 그림이 아닌 칸이 있음) 중, 네 칸의 평균 색이 서로 그 안인
@@ -1519,10 +1604,10 @@ public static class Pixelator
     /// 디더링·외톨이 남기기·칸 색 고르기 방식으로는 줄일 수 없다(격자 자체가 너무 잘게 나뉜 정도). 묶음 위치는 가리지 않는다(AI 그림은 칸마다 흔들림).
     /// 안쪽 칸은 넓은 칠이면 크기와 상관없이 늘 묶음 안이므로 세지 않는다.
     /// </summary>
-    private static double CellRepetition(Dictionary<long, double[]> cells)
+    private static double CellRepetition(Dictionary<long, CellStats> cells)
     {
         var mean = new Dictionary<long, Lab>(cells.Count);
-        foreach (var (k, c) in cells) mean[k] = new Lab((float)(c[0] / c[3]), (float)(c[1] / c[3]), (float)(c[2] / c[3]));
+        foreach (var (k, c) in cells) mean[k] = new Lab((float)(c.L / c.N), (float)(c.A / c.N), (float)(c.B / c.N));
         bool Same(Lab a, long key) => mean.TryGetValue(key, out var b) && Lab.Distance(a, b) <= RepeatTolerance;
         // 키 = 프레임 << 40 | 행 << 20 | 열 — 열·행 ±1은 그대로 더하고 뺀다(0 아래로 가는 이웃은 없음).
         const long Row = 1L << 20;

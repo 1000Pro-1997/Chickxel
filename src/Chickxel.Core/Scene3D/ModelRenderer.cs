@@ -1,3 +1,4 @@
+using System.Buffers;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using Chickxel.Core.Model;
@@ -42,23 +43,12 @@ public static class ModelRenderer
     /// <summary>표본 하나에 섞는 반투명 겹의 상한(가까운 것부터 남고 그 너머는 버림) — 유리 상자 몇 겹·병 안 액체까지 넉넉하다.</summary>
     private const int MaxBlendLayers = 16;
 
-    /// <summary>선형 16비트 → sRGB 8비트.</summary>
-    private static readonly byte[] ToSrgb = BuildToSrgb();
-
-    private static byte[] BuildToSrgb()
-    {
-        var t = new byte[65536];
-        for (int i = 0; i < t.Length; i++)
-        {
-            double c = i / 65535.0;
-            double s = c <= 0.0031308 ? c * 12.92 : 1.055 * Math.Pow(c, 1 / 2.4) - 0.055;
-            t[i] = (byte)Math.Clamp((int)Math.Round(s * 255), 0, 255);
-        }
-        return t;
-    }
-
     /// <summary>선형 RGB(0~1 밖은 자름) → 불투명 sRGB 8비트 — 바탕 색 층(<see cref="ModelRenderLayers.Albedo"/>)과 같은 반올림.</summary>
-    internal static Color32 Srgb8(Vector3 linear) => new(ToSrgb[Quantize(linear.X)], ToSrgb[Quantize(linear.Y)], ToSrgb[Quantize(linear.Z)]);
+    internal static Color32 Srgb8(Vector3 linear)
+    {
+        var srgb = OkLab.SrgbFromLinear16;
+        return new(srgb[Quantize(linear.X)], srgb[Quantize(linear.Y)], srgb[Quantize(linear.Z)]);
+    }
 
     private static int Quantize(float v) => v >= 1 ? 65535 : v > 0 ? (int)(v * 65535 + 0.5f) : 0;
 
@@ -376,51 +366,100 @@ public static class ModelRenderer
                 (prep.Blend ? blended : opaque).Add(prep);
             }
             AssignObjects(all);
-            var blendTris = BlendTriangles(blended);
+            var blendTris = ValidTriangles(blended);
             bool any = opaque.Count > 0 || blendTris.Length > 0;
             int rowsPerBand = Math.Clamp(BandSamples / (_bw * _ss), 1, _s.Height);
             int bandLength = rowsPerBand * _ss * _bw;
-            if (any)
+            int bands = (_s.Height + rowsPerBand - 1) / rowsPerBand;
+            // 띠가 여럿이면 불투명 삼각형을 걸칠 띠별로 미리 나눠 띠마다 걸친 것만 훑는다(띠가 하나면 묶음째 다 훑음).
+            // 섞을 삼각형은 띠마다 여러 번 훑으므로 늘 나눈다(그림 밖 삼각형도 한 번에 빠짐).
+            var opaqueTris = bands > 1 && opaque.Count > 0 ? ValidTriangles(opaque) : null;
+            var opaqueBands = opaqueTris is null ? null : SplitBands(opaqueTris, bands, rowsPerBand * _ss);
+            var blendBands = blendTris.Length > 0 ? SplitBands(blendTris, bands, rowsPerBand * _ss) : null;
+            try
             {
-                _depth = new float[bandLength];
-                _color = new ulong[bandLength];
-                _normal = new uint[bandLength];
-                _albedo = new uint[bandLength];
-                _object = new int[bandLength];
-            }
-            if (blendTris.Length > 0)
-            {
-                _blendDepth = new float[bandLength];
-                _peelZ = new float[bandLength];
-                _pickZ = new float[bandLength];
-                _peelId = new int[bandLength];
-                _pickId = new int[bandLength];
-            }
-            int counter = 0;
-            for (int oy0 = 0; oy0 < _s.Height; oy0 += rowsPerBand)
-            {
-                int oy1 = Math.Min(_s.Height, oy0 + rowsPerBand);
+                // 띠 버퍼는 빌려 쓰고 돌려준다(그림마다 큰 배열을 새로 만들지 않게). 빌린 배열은 더 길 수 있어 띠에 쓰는 앞쪽만 본다.
                 if (any)
                 {
-                    _bandY0 = oy0 * _ss;
-                    _bandY1 = oy1 * _ss;
-                    int used = (_bandY1 - _bandY0) * _bw;
-                    _depth.AsSpan(0, used).Fill(float.PositiveInfinity);
-                    _color.AsSpan(0, used).Clear();
-                    _pass = PeelPass.Opaque;
-                    foreach (var p in opaque) DrawPrimitive(p, ref counter, ct);
-                    if (blendTris.Length > 0) DrawBlended(blendTris, used, ref counter, ct);
+                    _depth = ArrayPool<float>.Shared.Rent(bandLength);
+                    _color = ArrayPool<ulong>.Shared.Rent(bandLength);
+                    _normal = ArrayPool<uint>.Shared.Rent(bandLength);
+                    _albedo = ArrayPool<uint>.Shared.Rent(bandLength);
+                    _object = ArrayPool<int>.Shared.Rent(bandLength);
                 }
-                Resolve(output, oy0, oy1, any, ct);
+                if (blendBands is not null)
+                {
+                    _blendDepth = ArrayPool<float>.Shared.Rent(bandLength);
+                    _peelZ = ArrayPool<float>.Shared.Rent(bandLength);
+                    _pickZ = ArrayPool<float>.Shared.Rent(bandLength);
+                    _peelId = ArrayPool<int>.Shared.Rent(bandLength);
+                    _pickId = ArrayPool<int>.Shared.Rent(bandLength);
+                }
+                int counter = 0;
+                for (int band = 0; band < bands; band++)
+                {
+                    int oy0 = band * rowsPerBand, oy1 = Math.Min(_s.Height, oy0 + rowsPerBand);
+                    if (any)
+                    {
+                        _bandY0 = oy0 * _ss;
+                        _bandY1 = oy1 * _ss;
+                        int used = (_bandY1 - _bandY0) * _bw;
+                        _depth.AsSpan(0, used).Fill(float.PositiveInfinity);
+                        _color.AsSpan(0, used).Clear();
+                        _pass = PeelPass.Opaque;
+                        if (opaqueBands is null)
+                        {
+                            foreach (var p in opaque) DrawPrimitive(p, ref counter, ct);
+                        }
+                        else
+                        {
+                            foreach (int k in opaqueBands.Band(band))
+                            {
+                                Tick(ref counter, ct);
+                                DrawTriangle(opaqueTris![k].P, opaqueTris[k].T);
+                            }
+                        }
+                        if (blendBands is not null) DrawBlended(blendTris, blendBands.Band(band), used, ref counter, ct);
+                    }
+                    Resolve(output, oy0, oy1, any, ct);
+                }
             }
+            finally
+            {
+                Return(ref _depth);
+                Return(ref _color);
+                Return(ref _normal);
+                Return(ref _albedo);
+                Return(ref _object);
+                Return(ref _blendDepth);
+                Return(ref _peelZ);
+                Return(ref _pickZ);
+                Return(ref _peelId);
+                Return(ref _pickId);
+            }
+        }
+
+        private static void Return<T>(ref T[] buffer)
+        {
+            if (buffer.Length > 0) ArrayPool<T>.Shared.Return(buffer);
+            buffer = [];
+        }
+
+        /// <summary>취소 확인(<see cref="CancelBatch"/> 삼각형마다 한 번).</summary>
+        private static void Tick(ref int counter, CancellationToken ct)
+        {
+            if (++counter < CancelBatch) return;
+            counter = 0;
+            ct.ThrowIfCancellationRequested();
         }
 
         /// <summary>
         /// 섞을 겹을 표본마다 먼 것부터 하나씩 벗겨 섞는다(깊이 벗기기): 한 차례에 삼각형을 두 번 훑어 — 먼저 표본마다 이미 섞은 겹보다 가까운 것 중
         /// 가장 먼 겹을 고르고, 다음에 고른 겹만 칠한다. 고를 겹이 없거나 <see cref="MaxBlendLayers"/>번이면 멈춘다(가장 가까운 겹부터 남음 — 그 너머는 버림).
         /// 삼각형 순서와 상관없이 표본마다 정확한 순서라 큰 삼각형·맞물린 유리에도 줄무늬가 생기지 않는다.
+        /// <paramref name="band"/> = 이 띠에 걸칠 수 있는 삼각형의 <paramref name="tris"/> 안 번호(오름차순 — 그 번호가 벗기기의 삼각형 번호).
         /// </summary>
-        private void DrawBlended((PreparedPrimitive P, int T)[] tris, int used, ref int counter, CancellationToken ct)
+        private void DrawBlended((PreparedPrimitive P, int T)[] tris, ReadOnlySpan<int> band, int used, ref int counter, CancellationToken ct)
         {
             _blendDepth.AsSpan(0, used).Fill(float.PositiveInfinity);
             _peelZ.AsSpan(0, used).Fill(float.PositiveInfinity);
@@ -433,13 +472,9 @@ public static class ModelRenderer
                 foreach (var pass in (ReadOnlySpan<PeelPass>)[PeelPass.Pick, PeelPass.Paint])
                 {
                     _pass = pass;
-                    for (int k = 0; k < tris.Length; k++)
+                    foreach (int k in band)
                     {
-                        if (++counter >= CancelBatch)
-                        {
-                            counter = 0;
-                            ct.ThrowIfCancellationRequested();
-                        }
+                        Tick(ref counter, ct);
                         _triId = k;
                         DrawTriangle(tris[k].P, tris[k].T);
                     }
@@ -454,8 +489,8 @@ public static class ModelRenderer
             }
         }
 
-        /// <summary>섞어 그릴 삼각형(잘못된 꼭짓점이 있는 것은 뺌) — 목록 안 번호가 깊이 벗기기의 삼각형 번호.</summary>
-        private static (PreparedPrimitive P, int T)[] BlendTriangles(List<PreparedPrimitive> prims)
+        /// <summary>그릴 수 있는 삼각형(잘못된 꼭짓점이 있는 것은 뺌, 묶음·번호 순서 그대로) — 섞을 삼각형은 목록 안 번호가 깊이 벗기기의 삼각형 번호.</summary>
+        private static (PreparedPrimitive P, int T)[] ValidTriangles(List<PreparedPrimitive> prims)
         {
             var items = new List<(PreparedPrimitive P, int T)>();
             foreach (var p in prims)
@@ -471,6 +506,59 @@ public static class ModelRenderer
                 }
             }
             return items.ToArray();
+        }
+
+        /// <summary>
+        /// 삼각형마다 걸칠 수 있는 띠를 정해 띠별 번호 목록으로 나눈다(띠 안은 <paramref name="tris"/> 순서 그대로 — 같은 깊이에서 이기는 쪽·벗기기 번호가 그대로).
+        /// 띠 b = 표본 줄 [b × <paramref name="bandRows"/>, min(전체, (b + 1) × <paramref name="bandRows"/>)).
+        /// </summary>
+        private BandTriangles SplitBands((PreparedPrimitive P, int T)[] tris, int bands, int bandRows)
+        {
+            var first = new int[tris.Length];
+            var last = new int[tris.Length];
+            var start = new int[bands + 1];
+            for (int k = 0; k < tris.Length; k++)
+            {
+                (first[k], last[k]) = BandRange(tris[k].P, tris[k].T, bands, bandRows);
+                for (int b = first[k]; b <= last[k]; b++) start[b + 1]++;
+            }
+            for (int b = 0; b < bands; b++) start[b + 1] += start[b];
+            var items = new int[start[bands]];
+            var fill = start[..bands];
+            for (int k = 0; k < tris.Length; k++)
+                for (int b = first[k]; b <= last[k]; b++) items[fill[b]++] = k;
+            return new BandTriangles(start, items);
+        }
+
+        /// <summary>
+        /// 삼각형이 걸칠 수 있는 띠 [First, Last](없으면 First > Last). 띠 밖 판단은 <see cref="DrawTriangle"/>과 같은 비교(어림한 띠에서 그 비교로 맞춤)라
+        /// 빠진 띠에서는 거기서도 아무것도 그리지 않는다. 가까운 면에 걸친 삼각형(원근)은 잘라 봐야 알므로 모든 띠.
+        /// </summary>
+        private (int First, int Last) BandRange(PreparedPrimitive p, int t, int bands, int bandRows)
+        {
+            var idx = p.Source.Indices;
+            var state = p.State;
+            int i0 = idx[t], i1 = idx[t + 1], i2 = idx[t + 2];
+            if ((state[i0] | state[i1] | state[i2]) != 0) return (0, bands - 1);
+            var ys = p.Y;
+            double lo = Math.Min(ys[i0], Math.Min(ys[i1], ys[i2])) - 0.5;
+            double hi = Math.Max(ys[i0], Math.Max(ys[i1], ys[i2])) - 0.5;
+            // 첫 띠: lo < 띠 끝인 가장 앞 띠, 끝 띠: hi ≥ 띠 시작인 가장 뒤 띠.
+            int first = (int)Math.Clamp(Math.Floor(lo / bandRows), 0, bands - 1);
+            while (first > 0 && lo < BandEnd(first - 1)) first--;
+            while (first < bands && lo >= BandEnd(first)) first++;
+            int last = (int)Math.Clamp(Math.Floor(hi / bandRows), 0, bands - 1);
+            while (last < bands - 1 && hi >= (last + 1) * bandRows) last++;
+            while (last >= 0 && hi < last * bandRows) last--;
+            return (first, last);
+
+            int BandEnd(int b) => Math.Min(_bh, (b + 1) * bandRows);
+        }
+
+        /// <summary>띠별 삼각형 번호(<see cref="SplitBands"/>): 띠 b = <paramref name="items"/>[<paramref name="start"/>[b], <paramref name="start"/>[b + 1]).</summary>
+        private sealed class BandTriangles(int[] start, int[] items)
+        {
+            public ReadOnlySpan<int> Band(int band) => items.AsSpan(start[band], start[band + 1] - start[band]);
         }
 
         /// <summary>
@@ -652,11 +740,7 @@ public static class ModelRenderer
             int n = p.Source.Indices.Length - p.Source.Indices.Length % 3;
             for (int t = 0; t < n; t += 3)
             {
-                if (++counter >= CancelBatch)
-                {
-                    counter = 0;
-                    ct.ThrowIfCancellationRequested();
-                }
+                Tick(ref counter, ct);
                 DrawTriangle(p, t);
             }
         }
@@ -1075,7 +1159,7 @@ public static class ModelRenderer
             var coverage = layers.Coverage;
             var outDepth = layers.Depth;
             var outNormal = layers.Normal;
-            var srgb = ToSrgb;
+            var srgb = OkLab.SrgbFromLinear16;
             Span<Vector3> sampleNormals = stackalloc Vector3[64];
             Span<int> sampleIndex = stackalloc int[64];
             for (int oy = oy0; oy < oy1; oy++)
@@ -1159,7 +1243,7 @@ public static class ModelRenderer
         /// <summary>반투명 표본이 섞인 픽셀: 미리 곱한 색 합 <paramref name="r"/>·<paramref name="g"/>·<paramref name="b"/>와 알파 합(16비트 단위) → 결과 색.</summary>
         private static Color32 Partial(uint r, uint g, uint b, uint aSum, int n, bool bgOpaque, uint bgR, uint bgG, uint bgB, Color32 bg)
         {
-            var srgb = ToSrgb;
+            var srgb = OkLab.SrgbFromLinear16;
             ulong full = (ulong)n * 0xFFFF;
             if (bgOpaque)
             {

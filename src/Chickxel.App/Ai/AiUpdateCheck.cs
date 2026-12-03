@@ -9,22 +9,34 @@ public sealed record AiCliUpdate(string Installed, string Latest);
 
 /// <summary>
 /// AI CLI 업데이트 확인: 설치된 CLI의 <c>--version</c>과 npm 레지스트리의 최신 버전(<see cref="AiProvider.NpmPackage"/>)을 견준다.
-/// 실행 파일마다 앱을 켜 둔 동안 한 번만 확인하고, 네트워크·실행 오류는 "업데이트 없음"으로 본다(채팅을 막지 않음).
+/// AI·실행 파일마다 앱을 켜 둔 동안 한 번만 확인하고, 네트워크·실행 오류는 "업데이트 없음"으로 본다(채팅을 막지 않음).
 /// </summary>
 public static partial class AiUpdateCheck
 {
     private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(8) };
+    private static readonly Lock Gate = new();
+    /// <summary>확인 작업(키 = <see cref="Key"/>). <see cref="Gate"/> 안에서만 만진다.</summary>
     private static readonly Dictionary<string, Task<AiCliUpdate?>> Checks = new(StringComparer.OrdinalIgnoreCase);
 
-    /// <summary>업데이트가 있으면 버전 둘, 없거나 알 수 없으면 null. 같은 실행 파일은 앱을 켜 둔 동안 같은 결과(UI 스레드에서 부름).</summary>
+    /// <summary>업데이트가 있으면 버전 둘, 없거나 알 수 없으면 null. 같은 AI·실행 파일은 앱을 켜 둔 동안 같은 결과.</summary>
     public static Task<AiCliUpdate?> CheckAsync(AiProvider provider, string path)
     {
-        if (!Checks.TryGetValue(path, out var task)) Checks[path] = task = RunAsync(provider, path);
-        return task;
+        var key = Key(provider, path);
+        lock (Gate)
+        {
+            if (!Checks.TryGetValue(key, out var task)) Checks[key] = task = RunAsync(provider, path);
+            return task;
+        }
     }
 
     /// <summary>업데이트한 뒤 다시 확인하게 기억을 지운다.</summary>
-    public static void Forget(string path) => Checks.Remove(path);
+    public static void Forget(AiProvider provider, string path)
+    {
+        lock (Gate) Checks.Remove(Key(provider, path));
+    }
+
+    /// <summary>AI id + 실행 파일 경로(같은 경로라도 AI마다 견줄 npm 꾸러미가 다름).</summary>
+    private static string Key(AiProvider provider, string path) => provider.Id + "\n" + path;
 
     private static async Task<AiCliUpdate?> RunAsync(AiProvider provider, string path)
     {
