@@ -68,6 +68,26 @@ public class AnimEngineExportTests
         Assert.Same(plain, plain.Baked(AnimCurves.HermiteExact));
     }
 
+    [Theory]
+    [InlineData(AnimEase.ElasticOut)]
+    [InlineData(AnimEase.BounceOut)]
+    public void Hermite_FollowsSpringAndBounceBetweenFramesToo(AnimEase ease)
+    {
+        const double fps = 24;
+        var track = Track(new AnimKey(0, 0, AnimEase.EaseIn), new AnimKey(6, 10, ease), new AnimKey(18, -4, AnimEase.Linear), new AnimKey(20, 2, ease), new AnimKey(44, 30));
+        var keys = AnimCurves.FromTrack(track, fps);
+        // 프레임 사이(1/20 프레임마다)도 같은 모양 — 구간 값 차(최대 34)의 1e-4쯤
+        for (int i = 0; i <= 46 * 20; i++)
+            Assert.Equal(track.Evaluate(i / 20.0)!.Value, AnimCurves.Evaluate(keys, i / 20.0 / fps), 0.005);
+        // 프레임마다 푸는 것보다 키가 많지 않음(구간 길이와 상관없이 모양만큼)
+        Assert.InRange(keys.Count, 6, 120);
+        // 벡터 곡선으로 합치고 끝을 잘라도 그대로
+        var other = AnimCurves.FromTrack(Track(new AnimKey(0, 0), new AnimKey(7, 1), new AnimKey(33, 0)), fps);
+        var merged = AnimCurves.Clip(AnimCurves.Resample(keys, AnimCurves.UnionTimes(keys, other)), 30 / fps);
+        for (int i = 0; i <= 30 * 20; i++)
+            Assert.Equal(track.Evaluate(i / 20.0)!.Value, AnimCurves.Evaluate(merged, i / 20.0 / fps), 0.005);
+    }
+
     [Fact]
     public void Hermite_SlopesFollowEaseRules()
     {

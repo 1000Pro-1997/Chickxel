@@ -7,10 +7,11 @@ namespace Chickxel.Core.Animation;
 internal readonly record struct HermiteKey(double Time, double Value, double InSlope, double OutSlope);
 
 /// <summary>
-/// 키 트랙(<see cref="AnimTrack"/>)을 키를 늘리지 않고 Hermite 곡선으로 옮긴다. 3차 이하 다항식인 모양(<see cref="HermiteExact"/>)은
+/// 키 트랙(<see cref="AnimTrack"/>)을 Hermite 곡선으로 옮긴다. 3차 이하 다항식인 모양(<see cref="HermiteExact"/>)은
 /// 키마다 기울기만 맞추면 정확히 같은 곡선이 된다: 구간 A→B(값 차 dv, dt초)에서
 /// Linear 나감(A) = 들어옴(B) = dv/dt, EaseIn 0 · 2dv/dt, EaseOut 2dv/dt · 0, EaseInOut 0 · 0, Step 무한,
-/// BackIn 0 · (3c₃ − 2c₁)dv/dt, BackOut (3c₃ − 2c₁)dv/dt · 0. 그 밖의 모양(출렁임·통통)은 먼저 프레임마다 키로 푼다(<see cref="AnimTrack.Baked"/>).
+/// BackIn 0 · (3c₃ − 2c₁)dv/dt, BackOut (3c₃ − 2c₁)dv/dt · 0. 그 밖의 모양(출렁임·통통)은 구간 안에 키를 더 넣는다(<see cref="InnerKeys"/> —
+/// 그 시각의 참값과 참 기울기를 둔 키를, 키 사이 곡선이 모양과 <see cref="InnerTolerance"/> 안에서 같아질 때까지 촘촘히 — 통통의 꺾이는 곳에는 꼭 키).
 /// 중간에 키를 넣어야 할 때(성분 곡선을 한 벡터 곡선으로 합칠 때·끝 자르기)는 그 시각의 값과 미분을 양쪽 기울기로 둬 3차 곡선을 나눈다 — 역시 정확하다.
 /// </summary>
 internal static class AnimCurves
@@ -48,8 +49,8 @@ internal static class AnimCurves
     }
 
     /// <summary>
-    /// 트랙 → 같은 수의 Hermite 키(시각 = 프레임 ÷ <paramref name="fps"/>). 첫 키의 들어오는 기울기와 마지막 키의 나가는 기울기는 0
-    /// (앞·뒤는 값 그대로 — 그 밖에 키를 넣어도 평평하게 이어짐).
+    /// 트랙 → Hermite 키(시각 = 프레임 ÷ <paramref name="fps"/>): 키마다 하나, 출렁임·통통 구간은 그 안에 키를 더(<see cref="InnerKeys"/>).
+    /// 첫 키의 들어오는 기울기와 마지막 키의 나가는 기울기는 0(앞·뒤는 값 그대로 — 그 밖에 키를 넣어도 평평하게 이어짐).
     /// </summary>
     public static List<HermiteKey> FromTrack(AnimTrack track, double fps)
     {
@@ -58,13 +59,88 @@ internal static class AnimCurves
         for (int i = 0; i < keys.Count; i++)
         {
             double inSlope = 0, outSlope = 0;
-            if (i > 0)
-                inSlope = SegmentSlopes(keys[i - 1].Ease, keys[i].Value - (double)keys[i - 1].Value, (keys[i].Frame - keys[i - 1].Frame) / fps).In;
-            if (i < keys.Count - 1)
-                outSlope = SegmentSlopes(keys[i].Ease, keys[i + 1].Value - (double)keys[i].Value, (keys[i + 1].Frame - keys[i].Frame) / fps).Out;
+            if (i > 0) inSlope = EndSlopes(keys[i - 1], keys[i], fps).In;
+            if (i < keys.Count - 1) outSlope = EndSlopes(keys[i], keys[i + 1], fps).Out;
             result.Add(new HermiteKey(keys[i].Frame / fps, keys[i].Value, inSlope, outSlope));
+            if (i < keys.Count - 1 && !HermiteExact(keys[i].Ease)) result.AddRange(InnerKeys(keys[i], keys[i + 1], fps));
         }
         return result;
+    }
+
+    /// <summary>구간 양 끝 기울기(초당): 3차로 옮길 수 있는 모양은 <see cref="SegmentSlopes"/>, 출렁임·통통은 모양의 참 기울기.</summary>
+    private static (double Out, double In) EndSlopes(AnimKey a, AnimKey b, double fps)
+    {
+        double dv = b.Value - (double)a.Value, dt = (b.Frame - a.Frame) / fps;
+        if (HermiteExact(a.Ease)) return SegmentSlopes(a.Ease, dv, dt);
+        if (dv == 0 || dt <= 0) return (0, 0);
+        return (dv * EaseSlope(a.Ease, 0, fromLeft: false) / dt, dv * EaseSlope(a.Ease, 1, fromLeft: true) / dt);
+    }
+
+    /// <summary>출렁임·통통 구간 안에 넣는 키의 허용 오차(구간 값 차에 대한 비 — 100 픽셀을 움직이면 0.01 픽셀).</summary>
+    internal const double InnerTolerance = 1e-4;
+
+    /// <summary>구간을 이보다 잘게는 나누지 않는다(진행 0~1에 대한 비).</summary>
+    private const double MinPiece = 1.0 / 1024;
+
+    /// <summary>
+    /// 출렁임·통통 구간 A→B 안의 키(A·B는 빼고, 시각 차례): 진행 0~1을 반씩 나누며, 양 끝의 참값·참 기울기로 만든 3차 곡선이
+    /// 그 사이 여러 점에서 모양과 <see cref="InnerTolerance"/> 넘게 다르면 더 나눈다. 통통은 튀는 곳(기울기가 꺾임)에서 먼저 나누고 그 키는 양쪽 기울기를 따로.
+    /// </summary>
+    private static List<HermiteKey> InnerKeys(AnimKey a, AnimKey b, double fps)
+    {
+        var points = new List<double>();
+        double dv = b.Value - (double)a.Value;
+        if (dv == 0 || b.Frame <= a.Frame) return [];
+        var ease = a.Ease;
+        double F(double t) => AnimTrack.Ease(ease, t);
+        void Divide(double t0, double t1)
+        {
+            double h = t1 - t0, f0 = F(t0), f1 = F(t1);
+            double m0 = EaseSlope(ease, t0, fromLeft: false) * h, m1 = EaseSlope(ease, t1, fromLeft: true) * h;
+            bool close = true;
+            for (int k = 1; k < 8 && close; k++)
+            {
+                double s = k / 8.0, s2 = s * s, s3 = s2 * s;
+                double hermite = (2 * s3 - 3 * s2 + 1) * f0 + (s3 - 2 * s2 + s) * m0 + (-2 * s3 + 3 * s2) * f1 + (s3 - s2) * m1;
+                close = Math.Abs(hermite - F(t0 + s * h)) <= InnerTolerance;
+            }
+            if (close || h <= MinPiece) return;
+            double mid = (t0 + t1) / 2;
+            Divide(t0, mid);
+            points.Add(mid);
+            Divide(mid, t1);
+        }
+        double[] kinks = ease == AnimEase.BounceOut ? [1 / BounceD, 2 / BounceD, 2.5 / BounceD] : [];
+        double from = 0;
+        foreach (double kink in kinks.Append(1))
+        {
+            Divide(from, kink);
+            if (kink < 1) points.Add(kink);
+            from = kink;
+        }
+        double dt = (b.Frame - a.Frame) / fps;
+        return points.Select(t => new HermiteKey((a.Frame + t * (b.Frame - a.Frame)) / fps, a.Value + dv * F(t),
+            dv * EaseSlope(ease, t, fromLeft: true) / dt, dv * EaseSlope(ease, t, fromLeft: false) / dt)).ToList();
+    }
+
+    private const double BounceN = 7.5625, BounceD = 2.75;
+
+    /// <summary>
+    /// 출렁임·통통 모양(<see cref="AnimTrack.Ease"/>)의 기울기(진행 0~1당). <paramref name="fromLeft"/> = 꺾이는 곳에서 왼쪽에서 다가갈 때의 기울기.
+    /// </summary>
+    internal static double EaseSlope(AnimEase ease, double t, bool fromLeft)
+    {
+        if (ease == AnimEase.BounceOut)
+        {
+            // 조각: n·t², n(t − 1.5/d)² + .75, n(t − 2.25/d)² + .9375, n(t − 2.625/d)² + .984375 (꺾이는 곳 1/d, 2/d, 2.5/d)
+            bool Before(double edge) => fromLeft ? t <= edge : t < edge;
+            double center = Before(1 / BounceD) ? 0 : Before(2 / BounceD) ? 1.5 / BounceD : Before(2.5 / BounceD) ? 2.25 / BounceD : 2.625 / BounceD;
+            return 2 * BounceN * (t - center);
+        }
+        // 출렁임: 2^(−10t)·sin((10t − 0.75)·2π/3) + 1
+        const double c = 2 * Math.PI / 3;
+        double x = (10 * t - 0.75) * c;
+        return Math.Pow(2, -10 * t) * (-10 * Math.Log(2) * Math.Sin(x) + 10 * c * Math.Cos(x));
     }
 
     /// <summary>값 하나뿐인 곡선(시각 0, 기울기 0).</summary>
