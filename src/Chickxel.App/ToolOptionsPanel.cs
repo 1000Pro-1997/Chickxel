@@ -1,7 +1,6 @@
 using Chickxel.Core.Edit;
 using Chickxel.Core.Model;
 using Chickxel.App.Localization;
-using Chickxel.Core.Scripting;
 using Chickxel.Core.Text;
 
 namespace Chickxel.App;
@@ -9,12 +8,12 @@ namespace Chickxel.App;
 /// <summary>
 /// 오른쪽 독 "도구 설정": 고른 도구의 세부 설정만 보인다. 브러시(모양·크기·미리보기), 채우기(허용 오차·이어진 영역·대각선·기준),
 /// 스포이드(기준), 밝게/어둡게(세기), 디더링(무늬), 글씨(글꼴), 그라데이션(색 정지점 바·보간·디더링), 그라데이션 연필(방식·반복 간격·프리셋·정지점 바), 모양 펜(세트·모양·순서·간격·물들이기 — <c>ToolOptionsPanel.ShapePen.cs</c>), 곡선 펜(곧게 펴기 허용치·모서리 각도 — <c>ToolOptionsPanel.CurvePen.cs</c>), 도형(모양·꼭짓점/뿔/감은 수·채움), 이동(순환), 대칭(피벗 기준 포함), 피벗 도구(K)의 피벗(픽셀 단위), 9-slice 도구(S)의 테두리(L·T·R·B).
-/// 변형 모드(Ctrl+T) 중에는 변형 값(각도·가로·세로 %·중심 X/Y)·리샘플링·적용/취소만 보인다(캔버스 손잡이와 함께 움직임).
-/// 캔버스 크기 모드(Ctrl+Alt+C) 중에는 캔버스 가로 × 세로와 중심 기준, 그림 가로 × 세로(%·사슬 = 원래 그림 비율 유지)·위치, 그림 기준점 9방향, 특수 비율(작은 창), 확인/취소를 보인다(캔버스 손잡이와 함께 움직임).
+/// 변형 모드(Ctrl+T) 중에는 변형 값(각도·가로·세로 %·중심 X/Y)·리샘플링·적용/취소만 보인다(캔버스 손잡이와 함께 움직임 — <c>ToolOptionsPanel.Transform.cs</c>).
+/// 캔버스 크기 모드(Ctrl+Alt+C) 중에는 캔버스 가로 × 세로와 중심 기준, 그림 가로 × 세로(%·사슬 = 원래 그림 비율 유지)·위치, 그림 기준점 9방향, 특수 비율(작은 창), 확인/취소를 보인다(캔버스 손잡이와 함께 움직임 — <c>ToolOptionsPanel.CanvasResize.cs</c>).
 /// 레이어 크기 모드(Alt+Shift+C)는 같은 묶음에서 캔버스 가로·세로·중심 기준·9-slice 줄·특수 비율 단추를 숨기고 제목·설명만 바꾼다.
 /// 도구 설정은 <see cref="EditorContext"/>에 있고(실행취소 없음) 바뀌면 <see cref="EditorContext.ToolOptionsChanged"/>로 다시 맞춘다.
 /// 피벗 값 바꾸기는 프로젝트 편집이라 실행취소된다.
-/// 타임라인에서 효과 하나를 고르면 맨 아래에 그 효과의 설정이 보인다(<see cref="ShowEffect"/> — 바로 문서에 들어가고, 잠깐 사이에 이어 바꾼 값은 실행취소 한 단계).
+/// 타임라인에서 효과 하나를 고르면 맨 아래에 그 효과의 설정이 보인다(<see cref="ShowEffect"/> — 바로 문서에 들어가고, 잠깐 사이에 이어 바꾼 값은 실행취소 한 단계, <c>ToolOptionsPanel.Effect.cs</c>).
 /// 묶음 상자는 제목 줄을 눌러 접고 편다(<see cref="Ui.Foldable"/>).
 /// </summary>
 public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
@@ -165,63 +164,17 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
     private readonly ComboBox _pivotLayer;
     private readonly StackPanel _pivotLayerRow;
 
-    // 변형 모드(Ctrl+T 지금 셀 · Alt+Shift+C 레이어 전체 — 제목·설명만 바뀜)
-    private readonly GroupBox _transformBox;
-    private readonly NumericUpDown _tfAngle, _tfScaleX, _tfScaleY, _tfX, _tfY;
-    /// <summary>상자 가로 × 세로(여백, 사슬 = 지금 상자 비율 유지).</summary>
-    private readonly SizeField _tfBox;
-    private readonly ComboBox _tfResample;
-    private readonly TextBlock _tfInfo;
-    /// <summary>9-slice로 늘리기(레이어 전체 변형에서 테두리가 있는 부위를 선택 없이 바꿀 때만 보임 — 캔버스 크기 모드와 같은 설정).</summary>
-    private readonly CheckBox _tfSlice;
-    private readonly ComboBox _tfSliceFill;
-    private readonly StackPanel _tfSliceRow;
-    private readonly TextBlock _tfTitle;
-    private readonly Control _tfHelp;
-
-    // 캔버스 크기 모드
-    private readonly GroupBox _canvasResizeBox;
-    /// <summary>캔버스 크기 묶음 제목(부위 화면에서 시작하면 "부위 크기").</summary>
-    private readonly TextBlock _crTitle;
-    private readonly NumericUpDown _crX, _crY;
-    /// <summary>새 캔버스 가로 × 세로(사슬 = 지금 캔버스 비율 유지, 기본 끔).</summary>
-    private readonly SizeField _crCanvas;
-    /// <summary>그림 가로 × 세로(사슬 = 원래 그림 비율 유지, 기본 켬 — 특수 비율로 다른 비율로 늘이면 꺼짐).</summary>
-    private readonly SizeField _crImage;
-    private readonly TextBlock _crWidthPercent, _crHeightPercent;
-    private readonly CheckBox _crFromCenter, _crSlice;
-    private readonly ComboBox _crSliceFill;
-    private readonly AnchorPicker _crAnchor = new();
-    private readonly StackPanel _crSliceRow;
-    /// <summary>특수 비율 단추.</summary>
-    private readonly Button _crRatio;
-    /// <summary>캔버스 크기 모드의 좌우·상하 뒤집기 단추(바로 적용 — 캔버스 전체).</summary>
-    private readonly Button _crFlipH, _crFlipV;
+    // 변형 모드(ToolOptionsPanel.Transform.cs)·캔버스 크기 모드(ToolOptionsPanel.CanvasResize.cs)
+    private readonly TransformOptions _transform;
+    private readonly CanvasResizeOptions _canvasResize;
 
     /// <summary>상태 표시줄에 보일 글(뒤집기 단추 결과 등).</summary>
     public event EventHandler<string>? StatusMessage;
-    private readonly Button _crApply;
 
-    // 타임라인에서 고른 효과(하나만 골랐을 때): 도구 설정 아래 "효과" 제목 줄(접고 폄)과 그 효과 이름의 묶음 상자
-    private readonly StackPanel _effectSection;
+    // 타임라인에서 고른 효과(ToolOptionsPanel.Effect.cs)
+    private readonly EffectEditOptions _effect;
     /// <summary>넣은 효과의 설정 칸(튜토리얼 '효과 쓰기'가 비춤).</summary>
-    internal Control EffectSection => _effectSection;
-    private readonly GroupBox _effectBox;
-    private readonly TextBlock _effectTitle;
-    private readonly Control _effectInfo;
-    /// <summary>스크립트 효과를 그리지 못할 때의 까닭(그 밖엔 비어 있음).</summary>
-    private readonly StackPanel _effectStatus = new() { Spacing = 2 };
-    private readonly StackPanel _effectSettings = new() { Spacing = 2 };
-    private readonly EffectForm _effectForm;
-    private Layer? _fxLayer;
-    private int _fxIndex = -1;
-    /// <summary>설정 칸을 만든(또는 독이 마지막으로 넣은) 효과 값 — 다른 곳(실행취소·효과 창·타임라인)에서 바뀌었는지 볼 때.</summary>
-    private LayerEffect? _fxShown;
-    /// <summary>독에서 이어 바꾼 값을 실행취소 한 단계로 묶는 중인 문서(<see cref="EffectEditPause"/> 동안 손대지 않거나 패널을 벗어나면 닫음).</summary>
-    private SpriteProject? _fxGroup;
-    private readonly UiDebouncer _fxGroupTimer;
-    /// <summary>독에서 효과 값을 이 시간 안에 이어 바꾸면 실행취소 한 단계로 묶는다(슬라이더·색 고르기 끌기 등).</summary>
-    private static readonly TimeSpan EffectEditPause = TimeSpan.FromMilliseconds(700);
+    internal Control EffectSection => _effect.Section;
 
     /// <summary>"효과 창에서 열기": 그 레이어의 효과 창을 그 효과(번호)를 고른 채 열어 달라는 요청.</summary>
     public event Action<Layer, int>? EffectDialogRequested;
@@ -229,7 +182,6 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
     public ToolOptionsPanel(EditorContext ctx)
     {
         _ctx = ctx;
-        _fxGroupTimer = new UiDebouncer(EffectEditPause, EndEffectEdit);
         Background = AppTheme.PanelBrush;
 
         // ── 브러시: 모양 단추 + 크기(슬라이더·숫자) + 미리보기
@@ -634,158 +586,18 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
 
         _hint = Ui.InfoBadge("");
 
-        // ── 변형 모드(Ctrl+T 지금 셀 · Alt+Shift+C 레이어 전체): 숫자는 캔버스 손잡이와 함께 움직인다.
-        _tfAngle = TransformNum(-180, 180, UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_DF32263ADE,
-            v => _ctx.SetTransformParams(_ctx.RotatedAboutPivot(_ctx.TransformParams, v)))
-            .Presets(-180, -135, -90, -45, -30, -15, 0, 15, 30, 45, 90, 180).Unit("°").RecentKey("transform.angle");
-        // 0%는 적용하지 않으므로 목록에 없음(−100% = 뒤집기).
-        decimal[] scales = [-200, -100, 25, 50, 75, 100, 150, 200, 300, 400, 800];
-        _tfScaleX = TransformNum(-3200, 3200, UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_F91C1F9AF4,
-            v => { if (v != 0) _ctx.SetTransformParams(_ctx.TransformParams with { ScaleX = v / 100 }); })
-            .Presets(scales).Unit("%").RecentKey("transform.scale");
-        _tfScaleY = TransformNum(-3200, 3200, UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_162B6458A5,
-            v => { if (v != 0) _ctx.SetTransformParams(_ctx.TransformParams with { ScaleY = v / 100 }); })
-            .Presets(scales).Unit("%").RecentKey("transform.scale");
-        // 중심 X·Y 예시 값은 캔버스 크기에 맞춰 RefreshTransform에서 정한다(0 · 1/4 · 1/2 · 3/4 · 끝).
-        _tfX = TransformNum(-PixelImage.MaxSize, PixelImage.MaxSize, UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_704C85E278,
-            v => _ctx.SetTransformParams(_ctx.TransformParams with { CenterX = v })).Unit("px").RecentKey("transform.center.x");
-        _tfY = TransformNum(-PixelImage.MaxSize, PixelImage.MaxSize, UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_48CEA6539D,
-            v => _ctx.SetTransformParams(_ctx.TransformParams with { CenterY = v })).Unit("px").RecentKey("transform.center.y");
-        _tfResample = Ui.Combo(150, "RotSprite", UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_592987DB9E);
-        _tfResample.Tip(UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_EA92356D34);
-        _tfResample.SelectionChanged += (_, _) =>
-        {
-            if (_updating || _tfResample.SelectedIndex < 0) return;
-            _ctx.TransformResample = (ResampleMode)_tfResample.SelectedIndex;
-        };
-        // 상자 가로 × 세로 = 여백(그림은 그대로 두고 상자 원본 사각형만 — 왼쪽 위 고정). 사슬은 지금 상자 비율을 지킨다.
-        _tfBox = CanvasResizeSize(60, UiStrings.Transform_BoxTip, UiStrings.Transform_BoxTip, SetTransformBoxSize).RecentKey("transform.box");
-        var tfFlipH = Ui.IconButton(VectorIcon.FlipLeftRight, UiStrings.Transform_FlipHorizontalTip, (_, _) => _ctx.FlipTransform(true), size: 16);
-        var tfFlipV = Ui.IconButton(VectorIcon.FlipUpDown, UiStrings.Transform_FlipVerticalTip, (_, _) => _ctx.FlipTransform(false), size: 16);
-        tfFlipH.Focusable = tfFlipV.Focusable = false;
-        // 9-slice는 캔버스 크기 모드와 같은 설정을 쓴다.
-        _tfSlice = Ui.Check(UiStrings.CanvasResize_NineSlice, true).Tip(UiStrings.Transform_NineSliceTip);
-        _tfSlice.Focusable = false;
-        _tfSlice.IsCheckedChanged += (_, _) => { if (!_updating) _ctx.CanvasResizeNineSlice = _tfSlice.On(); };
-        _tfSliceFill = Ui.Combo(90, UiStrings.CanvasResize_FillStretch, UiStrings.CanvasResize_FillTile);
-        _tfSliceFill.Tip(UiStrings.CanvasResize_FillTip);
-        _tfSliceFill.SelectionChanged += (_, _) =>
-        {
-            if (!_updating && _tfSliceFill.SelectedIndex >= 0) _ctx.CanvasResizeSliceFill = (NineSliceFill)_tfSliceFill.SelectedIndex;
-        };
-        _tfSliceRow = Ui.Row(_tfSlice, _tfSliceFill);
-        _tfInfo = Dim("");
-        var tfApply = Ui.Button(UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_8D7A9F13B5, (_, _) => _ctx.CommitTransform()).Tip(UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_2077BDA76D);
-        var tfCancel = Ui.Button(UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_BDB140E2ED, (_, _) => _ctx.CancelTransform()).Tip(UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_F1CB28FBF9);
-        _transformBox = InfoGroup(UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_E4C9B1697C, UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_BFD255FFEA, Ui.Stack(
-            Ui.Row(Ui.Label(UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_51B15B9385), _tfAngle, Ui.Label("°")),
-            Ui.Row(Ui.Label(UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_571538645F), _tfScaleX, Ui.Label("%"), Ui.Label(UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_A5A2849291), _tfScaleY, Ui.Label("%")),
-            Ui.Row(Ui.Label(UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_CADA521CE3), _tfX, Ui.Label("Y"), _tfY),
-            Ui.Row(Ui.Label(UiStrings.TextEffect_Box), _tfBox),
-            Ui.Row(Ui.Label(UiStrings.CanvasResize_Flip), tfFlipH, tfFlipV),
-            Ui.Row(Ui.Label(UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_652CB69BF4), _tfResample),
-            _tfSliceRow,
-            _tfInfo,
-            Ui.Row(tfApply, tfCancel)));
-        // InfoGroup 머리 줄 = (제목, 정보박스): 지금 셀 / 레이어 전체에 따라 바꾼다.
-        var tfHead = (StackPanel)((StackPanel)_transformBox.Child!).Children[0];
-        _tfTitle = (TextBlock)tfHead.Children[0];
-        _tfHelp = tfHead.Children[1];
-
-        // ── 캔버스 크기 모드(Ctrl+Alt+C): 숫자는 캔버스 손잡이와 함께 움직인다.
-        // 그림 사슬(기본 켬): 그림 가로·세로 한쪽을 고치면 다른 쪽을 원래 그림 비율로 맞춘다.
-        _crImage = CanvasResizeSize(56, UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_FE3628272B, UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_CD5D0492CE,
-                (w, h) => SetCanvasResizeImage(i => i with { Width = w ?? i.Width, Height = h ?? i.Height }))
-            .RecentKey("canvas.size").LinkTip(UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_2CD545CAF3);
-        _crImage.RatioSource = () => _ctx.CanvasResizeSource is { Width: > 0, Height: > 0 } s ? (double)s.Width / s.Height : null;
-        _crRatio = Ui.IconButton(VectorIcon.Ratio, UiStrings.CanvasRatio_ButtonTip, (_, _) => ApplyCanvasRatio(), size: 16);
-        _crRatio.Focusable = false;
-        _crFromCenter = Ui.Check(UiStrings.CanvasResize_FromCenter, false).Tip(UiStrings.CanvasResize_FromCenterTip);
-        _crFromCenter.Focusable = false;
-        _crFromCenter.IsCheckedChanged += (_, _) => { if (!_updating) _ctx.CanvasResizeFromCenter = _crFromCenter.On(); };
-        // 9-slice로 늘리기(기본 켬): 쓸 테두리가 없으면 끄고 풍선으로 까닭을 보인다.
-        _crSlice = Ui.Check(UiStrings.CanvasResize_NineSlice, true);
-        _crSlice.Focusable = false;
-        ToolTip.SetShowOnDisabled(_crSlice, true);
-        _crSlice.IsCheckedChanged += (_, _) => { if (!_updating) _ctx.CanvasResizeNineSlice = _crSlice.On(); };
-        _crSliceFill = Ui.Combo(90, UiStrings.CanvasResize_FillStretch, UiStrings.CanvasResize_FillTile);
-        _crSliceFill.Tip(UiStrings.CanvasResize_FillTip);
-        _crSliceFill.SelectionChanged += (_, _) =>
-        {
-            if (!_updating && _crSliceFill.SelectedIndex >= 0) _ctx.CanvasResizeSliceFill = (NineSliceFill)_crSliceFill.SelectedIndex;
-        };
-        _crCanvas = CanvasResizeSize(56, UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_74D4C14CA4, UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_F4AD01A341,
-            SetCanvasResizeSize).RecentKey("canvas.size");
-        _crX = CanvasResizeNum(-PixelImage.MaxSize, UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_63B49FC3F3,
-            v => SetCanvasResizeImage(i => i with { X = v }))
-            .Presets(Ui.Offsets).Unit("px").RecentKey("offset");
-        _crY = CanvasResizeNum(-PixelImage.MaxSize, UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_1C39223AA7,
-            v => SetCanvasResizeImage(i => i with { Y = v }))
-            .Presets(Ui.Offsets).Unit("px").RecentKey("offset");
-        _crWidthPercent = Dim("");
-        _crHeightPercent = Dim("");
-        _crAnchor.Tip(UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_A61B0CA3D3);
-        _crAnchor.Changed += (_, _) =>
-        {
-            if (_updating) return;
-            var c = _ctx.CanvasResizeCanvas;
-            var (x, y) = PixelImage.AnchorOffset(_ctx.CanvasResizeImage.Width, _ctx.CanvasResizeImage.Height, c.Width, c.Height, _crAnchor.Value);
-            SetCanvasResizeImage(i => i with { X = x, Y = y });
-        };
-        _crApply = Ui.Button(UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_666F59D00B, (_, _) => _ctx.CommitCanvasResize()).Tip(UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_E905102901);
-        var crCancel = Ui.Button(UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_BDB140E2ED, (_, _) => _ctx.CancelCanvasResize()).Tip(UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_495785D5E4);
-        _crFlipH = Ui.IconButton(VectorIcon.FlipLeftRight, UiStrings.CanvasResize_FlipHorizontalTip, (_, _) => FlipDuringResize(true), size: 16);
-        _crFlipV = Ui.IconButton(VectorIcon.FlipUpDown, UiStrings.CanvasResize_FlipVerticalTip, (_, _) => FlipDuringResize(false), size: 16);
-        _crFlipH.Focusable = _crFlipV.Focusable = false;
-        _crSliceRow = Ui.Row(_crSlice, _crSliceFill);
-        // 모든 그림에 맞추기: 모든 레이어·프레임 그림(캔버스 밖 그림 포함)을 다 담는 가장 작은 캔버스로(그림은 늘이지 않음, 적용은 확인).
-        var crFit = Ui.Button(VectorIcon.Maximize2, UiStrings.CanvasResize_Fit, (_, _) =>
-        {
-            if (_ctx.FitCanvasResizeToContent() is { } message) StatusMessage?.Invoke(this, message);
-        }).Tip(UiStrings.CanvasResize_FitTip);
-        crFit.Focusable = false;
-        _canvasResizeBox = InfoGroup(UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_EDE86CE801, UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_8CE505E7D6, Ui.Stack(
-            Ui.Row(Ui.Label(UiStrings.S_Dialogs_NewImageDialog_3231BB27CA), _crCanvas),
-            crFit,
-            _crFromCenter,
-            _crSliceRow,
-            Ui.Row(Ui.Label(UiStrings.CanvasResize_Image), _crImage, _crRatio),
-            Ui.Row(_crWidthPercent, Dim("×"), _crHeightPercent),
-            Ui.Row(Ui.Label(UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_CD2CB5A3E8), _crX, Ui.Label("Y"), _crY),
-            Ui.Row(Ui.Label(UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_2B00AF339B), _crAnchor),
-            Ui.Row(Ui.Label(UiStrings.CanvasResize_Flip), _crFlipH, _crFlipV),
-            Ui.Row(_crApply, crCancel)));
-        _crTitle = (TextBlock)((StackPanel)((StackPanel)_canvasResizeBox.Child!).Children[0]).Children[0];
+        // ── 변형 모드(Ctrl+T 지금 셀 · Alt+Shift+C 레이어 전체)·캔버스 크기 모드(Ctrl+Alt+C): 숫자는 캔버스 손잡이와 함께 움직인다.
+        _transform = new TransformOptions(_ctx);
+        _canvasResize = new CanvasResizeOptions(_ctx, this, ShowStatus);
 
         // ── 효과(타임라인에서 효과 하나를 고르면): 효과 창과 같은 효과 고유 설정 + 나머지 설정은 효과 창에서
-        _effectForm = new EffectForm(_effectSettings, this, stacked: true);
-        var openEffect = Ui.Button(VectorIcon.SlidersHorizontal, UiStrings.EffectDock_Open, (_, _) =>
-        {
-            if (_fxLayer is not { } layer) return;
-            EndEffectEdit();
-            EffectDialogRequested?.Invoke(layer, _fxIndex);
-        }).Tip(UiStrings.EffectDock_OpenTip);
-        openEffect.Focusable = false;
-        // 이 효과 결과에 맞춰 캔버스 늘리기(방식을 고르는 작은 창 — 확인하면 바로 늘림)
-        var growCanvas = Ui.Button(VectorIcon.Maximize2, UiStrings.EffectCanvas_Menu, (_, _) =>
-        {
-            if (_fxLayer is not { } layer || _ctx.Project is not { } p) return;
-            EndEffectEdit();
-            if (EffectCanvasDialog.Run(this, _ctx, p.IndexOf(layer), _fxIndex) is { } message) StatusMessage?.Invoke(this, message);
-        }).Tip(UiStrings.EffectCanvas_MenuTip);
-        growCanvas.Focusable = false;
-        _effectBox = InfoGroup("", "", Ui.Stack(_effectStatus, _effectSettings, Ui.Row(openEffect, growCanvas)));
-        var effectHead = (StackPanel)((StackPanel)_effectBox.Child!).Children[0];
-        _effectTitle = (TextBlock)effectHead.Children[0];
-        _effectInfo = effectHead.Children[1];
-        _effectSection = new StackPanel { IsVisible = false, Margin = new Thickness(0, 6, 0, 0) };
+        _effect = new EffectEditOptions(_ctx, this, ShowStatus, (layer, index) => EffectDialogRequested?.Invoke(layer, index));
         // 캔버스 등 다른 곳을 고치러 나가면 묶음을 닫는다(다른 편집이 효과 변경과 한 단계로 묶이지 않게).
-        PointerExited += (_, _) => EndEffectEdit();
+        PointerExited += (_, _) => _effect.EndEdit();
 
         BuildTileOptions();
-        Control[] boxes = [_canvasResizeBox, _transformBox, _tileBox, _tileFloorBox, _shapeBox, _brushBox, _pencilGradientBox, _shapePenBox, _curvePenBox, _fillBox, _gradientBox, _pickerBox, _dodgeBox, _eraserBox, _ditherBox, _textBox, _optionsBox, _mirrorBox, _frameRangeBox, _layerRangeBox, _pivotBox, _sliceBox];
+        Control[] boxes = [_canvasResize.Box, _transform.Box, _tileBox, _tileFloorBox, _shapeBox, _brushBox, _pencilGradientBox, _shapePenBox, _curvePenBox, _fillBox, _gradientBox, _pickerBox, _dodgeBox, _eraserBox, _ditherBox, _textBox, _optionsBox, _mirrorBox, _frameRangeBox, _layerRangeBox, _pivotBox, _sliceBox];
         foreach (var box in boxes) Ui.Foldable((GroupBox)box);
-        Ui.Foldable(_effectBox);
         var header = Ui.Header(UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_E39101186F);
         _title = (TextBlock)header.Child!;
         header.Child = null;
@@ -793,12 +605,9 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
         headerRow.VerticalAlignment = VerticalAlignment.Center;
         header.Child = headerRow;
         var toolBody = Ui.FoldableHeader(header, Ui.Stack(boxes));
-        var effectHeader = Ui.Header(UiStrings.EffectDock_Header);
-        _effectSection.Children.Add(effectHeader);
-        _effectSection.Children.Add(Ui.FoldableHeader(effectHeader, _effectBox));
         var root = new DockPanel();
         root.Children.Add(header);
-        root.Children.Add(Ui.ScrollHost(new StackPanel { Children = { toolBody, _effectSection } }));
+        root.Children.Add(Ui.ScrollHost(new StackPanel { Children = { toolBody, _effect.Section } }));
         Content = root;
 
         ctx.ToolChanged += (_, _) => Refresh();
@@ -806,22 +615,22 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
         ctx.TransformChanged += (_, _) =>
         {
             // 들어가고 나올 때는 보이는 묶음을 바꾸고, 그 밖(끄는 중 등)은 숫자만 맞춘다.
-            if (_transformBox.IsVisible != _ctx.IsTransforming) Refresh();
-            else RefreshTransform();
+            if (_transform.Box.IsVisible != _ctx.IsTransforming) Refresh();
+            else _transform.Refresh();
         };
         ctx.CanvasResizeChanged += (_, _) =>
         {
-            if (_canvasResizeBox.IsVisible != _ctx.IsCanvasResizing) Refresh();
-            else RefreshCanvasResize();
+            if (_canvasResize.Box.IsVisible != _ctx.IsCanvasResizing) Refresh();
+            else _canvasResize.Refresh();
         };
         ctx.ProjectReplaced += (_, _) => { RefreshPivot(); RefreshSlice(); ShowEffect(null, -1); RefreshFrameRange(); };
-        ctx.ProjectChanged += (_, _) => { RefreshPivot(); RefreshSlice(); SyncEffect(); RefreshFrameRange(); };
+        ctx.ProjectChanged += (_, _) => { RefreshPivot(); RefreshSlice(); _effect.Sync(); RefreshFrameRange(); };
         ctx.CurrentChanged += (_, _) => { RefreshPivot(); RefreshSlice(); RefreshFrameRange(); };
         // 피벗 도구로 끄는 동안(미리보기 값)에도 숫자가 따라가게. 스크립트 효과 실행 상태가 바뀌어도 여기로 온다.
         ctx.ViewChanged += (_, _) =>
         {
             if (_pivotBox.IsVisible) RefreshPivot();
-            if (_effectSection.IsVisible) RefreshEffectStatus();
+            if (_effect.Section.IsVisible) _effect.RefreshStatus();
         };
         Refresh();
     }
@@ -835,6 +644,9 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
         t.FontSize = AppTheme.SmallFontSize;
         return t;
     }
+
+    /// <summary>상태 표시줄에 글을 보인다(<see cref="StatusMessage"/>).</summary>
+    private void ShowStatus(string message) => StatusMessage?.Invoke(this, message);
 
     private static TextBlock GroupTitle(GroupBox group) => (TextBlock)((StackPanel)group.Child!).Children[0];
 
@@ -895,107 +707,6 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
         var num = Ui.Num(min, max, min, 48);
         num.ValueChanged += (_, _) => { if (_updating) return; apply((int)num.NumValue()); };
         return num;
-    }
-
-    /// <summary>변형 값 숫자 칸(소수 한 자리, 좌우로 끌어 바꾸기). 바꾸면 바로 변형에 반영한다.</summary>
-    private NumericUpDown TransformNum(int min, int max, string tip, Action<double> apply)
-    {
-        var num = Ui.Num(min, max, 0, 60, 1, 1m);
-        num.FormatString = "0.#";
-        num.Tip(tip);
-        num.ValueChanged += (_, _) => { if (!_updating && num.Value is { } v) apply((double)v); };
-        return num;
-    }
-
-    /// <summary>
-    /// 캔버스 크기 모드·변형 상자의 크기 칸(정수 가로 × 세로 + 사슬, 좌우로 끌어 바꾸기). 고치면 바로 <paramref name="apply"/>에 반영한다:
-    /// 사슬이 꺼졌으면 고친 쪽만(다른 쪽은 null), 켜졌으면 따라 바뀐 쪽까지 둘 다.
-    /// </summary>
-    private SizeField CanvasResizeSize(int boxWidth, string widthTip, string heightTip, Action<int?, int?> apply)
-    {
-        var field = new SizeField(1, PixelImage.MaxSize, 1, 1, boxWidth).Presets(Ui.SpriteSizes);
-        field.WidthBox.Tip(widthTip);
-        field.HeightBox.Tip(heightTip);
-        field.Changed += (f, width) =>
-        {
-            if (_updating || (width ? f.WidthBox : f.HeightBox).Value is null) return;
-            var size = f.Size;
-            apply(width || f.Linked ? size.Width : null, !width || f.Linked ? size.Height : null);
-        };
-        return field;
-    }
-
-    /// <summary>모드 값을 크기 칸에 보인다. 이미 같으면 건드리지 않는다(사슬 비율을 반올림된 값으로 다시 잡지 않게).</summary>
-    private static void ShowSize(SizeField field, int width, int height)
-    {
-        var size = new PixelSize(width, height);
-        if (field.Size != size) field.Size = size;
-    }
-
-    /// <summary>캔버스 크기 모드 숫자 칸(정수, 좌우로 끌어 바꾸기). 바꾸면 바로 캔버스 크기 모드에 반영한다.</summary>
-    private NumericUpDown CanvasResizeNum(int min, string tip, Action<int> apply)
-    {
-        var num = Ui.Num(min, PixelImage.MaxSize, 1, 60);
-        num.Tip(tip);
-        num.ValueChanged += (_, _) => { if (!_updating && num.Value is { } v) apply((int)v); };
-        return num;
-    }
-
-    /// <summary>캔버스는 그대로 두고 그림 사각형(새 캔버스 좌표)만 바꾼다.</summary>
-    private void SetCanvasResizeImage(Func<Rectangle, Rectangle> change)
-        => _ctx.SetCanvasResize(_ctx.CanvasResizeCanvas, change(_ctx.CanvasResizeImage));
-
-    /// <summary>뒤집기 단추(캔버스 크기 모드): 캔버스 전체를 바로 뒤집고 결과를 상태 표시줄로 알린다(모드는 이어짐).</summary>
-    private void FlipDuringResize(bool horizontal)
-    {
-        if (_ctx.FlipDuringResize(horizontal) is { } message) StatusMessage?.Invoke(this, message);
-    }
-
-    /// <summary>숫자 크기 변경: 중심 기준이면 캔버스 원점을 함께 옮기고 그림의 화면 위치는 유지한다.</summary>
-    private void SetCanvasResizeSize(int? width, int? height)
-    {
-        var image = _ctx.CanvasResizeImage;
-        var c = _ctx.CanvasResizeCanvas;
-        int x = _ctx.CanvasResizeFromCenter && width is not null ? (_ctx.CanvasResizeCenter2.X - width.Value) / 2 : c.X;
-        int y = _ctx.CanvasResizeFromCenter && height is not null ? (_ctx.CanvasResizeCenter2.Y - height.Value) / 2 : c.Y;
-        image.Offset(c.X - x, c.Y - y);
-        _ctx.SetCanvasResize(new Rectangle(x, y, width ?? c.Width, height ?? c.Height), image);
-    }
-
-    /// <summary>변형 상자 가로·세로(여백): 그림은 그대로 두고 상자 원본 사각형의 크기만 바꾼다(왼쪽 위 고정).</summary>
-    private void SetTransformBoxSize(int? width, int? height)
-    {
-        if (_ctx.TransformBox is not { } box) return;
-        var r = box.Bounds;
-        _ctx.SetTransformBox(r with { Width = width ?? r.Width, Height = height ?? r.Height });
-    }
-
-    /// <summary>원래 그림 비율로 그림 가로 <paramref name="width"/>에 맞는 세로(1 이상).</summary>
-    private int RatioHeight(int width)
-    {
-        var s = _ctx.CanvasResizeSource;
-        return Math.Max(1, (int)Math.Round((double)width * s.Height / s.Width));
-    }
-
-    /// <summary>원래 그림 비율로 그림 세로 <paramref name="height"/>에 맞는 가로(1 이상).</summary>
-    private int RatioWidth(int height)
-    {
-        var s = _ctx.CanvasResizeSource;
-        return Math.Max(1, (int)Math.Round((double)height * s.Width / s.Height));
-    }
-
-    /// <summary>
-    /// 특수 비율 창: 확인하면 계산한 캔버스·그림 값을 캔버스 크기 모드에 넣는다(적용·취소는 모드에서). 그림 늘리기로 원래 그림과 다른 비율이 되면
-    /// 그림 사슬(원래 그림 비율 유지)을 꺼 둔다(뒤에 그림 가로/세로를 고쳐도 원래 비율로 되돌아가지 않게).
-    /// </summary>
-    private void ApplyCanvasRatio()
-    {
-        // 기준점: 도구 설정에 눌려 보이는 것(그림이 9방향 중 하나에 맞을 때만, 여럿 맞으면 마지막으로 고른 것)
-        var anchor = CanvasRatio.MatchAnchor(_ctx.CanvasResizeCanvas.Size, _ctx.CanvasResizeImage, _crAnchor.Value);
-        if (CanvasRatioDialog.Run(this, _ctx, anchor) is not { } result) return;
-        _ctx.SetCanvasResize(result.Canvas, result.Image);
-        var i = _ctx.CanvasResizeImage;
-        if (result.Fit == CanvasRatioFit.Stretch && RatioHeight(i.Width) != i.Height && RatioWidth(i.Height) != i.Width) _crImage.Linked = false;
     }
 
     /// <summary>피벗 픽셀 칸(0.5 단위). 예시 값은 대상 크기에 맞춰 <see cref="RefreshPivot"/>에서 정한다.</summary>
@@ -1064,18 +775,17 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
         };
         _hint.Tip = hint;
         _hint.IsVisible = hint.Length > 0;
-        _transformBox.IsVisible = _ctx.IsTransforming;
-        _canvasResizeBox.IsVisible = _ctx.IsCanvasResizing;
+        _transform.Box.IsVisible = _ctx.IsTransforming;
+        _canvasResize.Box.IsVisible = _ctx.IsCanvasResizing;
         RefreshTileMode();
-        _effectSection.IsVisible = _fxLayer is not null && !_ctx.IsTransforming && !_ctx.IsCanvasResizing;
+        _effect.RefreshVisible();
         if (_ctx.IsTransforming || _ctx.IsCanvasResizing)
         {
             // 변형·캔버스 크기 모드 중에는 그 값만 보인다. 변형은 지금 셀(Ctrl+T)·레이어 전체(Alt+Shift+C)에 따라 제목·설명만 다르다.
             bool layer = _ctx.IsLayerTransform;
             _title.Text = !_ctx.IsTransforming ? UiStrings.S_ToolOptionsPanel_Refresh_6281D2CC20
                 : layer ? UiStrings.LayerTransform_PanelTitle : UiStrings.S_ToolOptionsPanel_Refresh_DD7EA3035B;
-            _tfTitle.Text = layer ? UiStrings.LayerTransform_GroupTitle : UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_E4C9B1697C;
-            ToolTip.SetTip(_tfHelp, layer ? UiStrings.LayerTransform_Info : UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_BFD255FFEA);
+            _transform.RefreshTitle();
             foreach (var box in new Control[] { _shapeBox, _brushBox, _pencilGradientBox, _shapePenBox, _curvePenBox, _fillBox, _gradientBox, _pickerBox, _dodgeBox, _eraserBox, _ditherBox, _textBox, _optionsBox, _mirrorBox, _frameRangeBox, _layerRangeBox, _pivotBox, _sliceBox, _hint })
                 box.IsVisible = false;
         }
@@ -1142,8 +852,8 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
         RefreshLayerRange();
         RefreshPivot();
         RefreshSlice();
-        RefreshTransform();
-        RefreshCanvasResize();
+        _transform.Refresh();
+        _canvasResize.Refresh();
     }
 
     /// <summary>적용 프레임: 범위에 맞는 프레임 수 칸만 보이고, 지금 프레임 기준으로 덮는 프레임을 적는다.</summary>
@@ -1233,82 +943,6 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
         _turnsNum.Value = _ctx.SpiralTurns;
     }
 
-    // ───────────── 변형 ─────────────
-
-    /// <summary>변형 값을 숫자 칸에 보인다(변형 중일 때만).</summary>
-    private void RefreshTransform()
-    {
-        if (!_transformBox.IsVisible || _ctx.TransformBox is not { } box) return;
-        var p = _ctx.TransformParams;
-        bool wasUpdating = _updating;
-        _updating = true;
-        try
-        {
-            static decimal Num(double v, NumericUpDown n) => Math.Clamp((decimal)Math.Round(v, 1), n.Minimum, n.Maximum);
-            _tfAngle.Value = Num(p.Angle, _tfAngle);
-            _tfScaleX.Value = Num(p.ScaleX * 100, _tfScaleX);
-            _tfScaleY.Value = Num(p.ScaleY * 100, _tfScaleY);
-            _tfX.Value = Num(p.CenterX, _tfX);
-            _tfY.Value = Num(p.CenterY, _tfY);
-            _tfX.Presets(Quarters(Math.Max(1, _ctx.CanvasWidth)));
-            _tfY.Presets(Quarters(Math.Max(1, _ctx.CanvasHeight)));
-            _tfResample.SelectedIndex = (int)_ctx.TransformResample;
-            var src = box.Bounds;
-            ShowSize(_tfBox, src.Width, src.Height);
-            _tfSliceRow.IsVisible = _ctx.TransformSliceAvailable;
-            _tfSlice.IsChecked = _ctx.CanvasResizeNineSlice;
-            _tfSliceFill.IsEnabled = _ctx.CanvasResizeNineSlice;
-            _tfSliceFill.SelectedIndex = (int)_ctx.CanvasResizeSliceFill;
-            var dst = box.MappedBounds(p);
-            bool fallback = _ctx.TransformResample == ResampleMode.RotSprite && (long)src.Width * src.Height > FreeTransform.MaxRotSpriteArea;
-            _tfInfo.Text = string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_ToolOptionsPanel_RefreshTransform_DB65681040,src.Width,src.Height,dst.Width,dst.Height)
-                           + (fallback ? UiStrings.S_ToolOptionsPanel_RefreshTransform_08535E328B : "");
-        }
-        finally
-        {
-            _updating = wasUpdating;
-        }
-    }
-
-    // ───────────── 캔버스 크기 ─────────────
-
-    /// <summary>캔버스 크기 모드 값을 숫자 칸·기준점에 보인다(모드일 때만). 그림 자리가 9방향 중 하나와 맞으면 그 단추가 눌린다.</summary>
-    private void RefreshCanvasResize()
-    {
-        if (!_canvasResizeBox.IsVisible || !_ctx.IsCanvasResizing) return;
-        var c = _ctx.CanvasResizeCanvas;
-        var i = _ctx.CanvasResizeImage;
-        var s = _ctx.CanvasResizeSource;
-        bool wasUpdating = _updating;
-        _updating = true;
-        try
-        {
-            var size = c.Size;
-            ShowSize(_crCanvas, size.Width, size.Height);
-            _crFromCenter.IsChecked = _ctx.CanvasResizeFromCenter;
-            bool available = _ctx.CanvasResizeSliceAvailable;
-            _crSlice.IsEnabled = available;
-            // 부위 화면에서 시작했으면 부위 크기(제목만 바꾸고, 캔버스 전체를 뒤집는 단추는 끔)
-            bool part = _ctx.CanvasResizeIsPart;
-            _crTitle.Text = part ? UiStrings.CanvasResize_PartTitle : UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_EDE86CE801;
-            _crFlipH.IsEnabled = _crFlipV.IsEnabled = !part;
-            _crSlice.IsChecked = available && _ctx.CanvasResizeNineSlice;
-            _crSlice.Tip(available ? UiStrings.CanvasResize_NineSliceTip : UiStrings.CanvasResize_NineSliceNone);
-            _crSliceFill.IsEnabled = _ctx.CanvasResizeUsesSlice;
-            _crSliceFill.SelectedIndex = (int)_ctx.CanvasResizeSliceFill;
-            ShowSize(_crImage, i.Width, i.Height);
-            _crX.Value = Math.Clamp(i.X, _crX.Minimum, _crX.Maximum);
-            _crY.Value = Math.Clamp(i.Y, _crY.Minimum, _crY.Maximum);
-            _crWidthPercent.Text = $"{i.Width * 100.0 / s.Width:0.#}%";
-            _crHeightPercent.Text = $"{i.Height * 100.0 / s.Height:0.#}%";
-            _crAnchor.Show(CanvasRatio.MatchAnchor(c.Size, i, _crAnchor.Value));
-        }
-        finally
-        {
-            _updating = wasUpdating;
-        }
-    }
-
     // ───────────── 9-slice ─────────────
 
     /// <summary>9-slice 대상(부위 = 그 부위, 그 밖 = 프레임 시트 모든 칸)의 테두리를 보인다. 9-slice 도구일 때만.</summary>
@@ -1349,101 +983,7 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
     /// <summary>
     /// 타임라인에서 고른 효과 하나(<paramref name="layer"/>의 <paramref name="index"/>번째)의 설정을 맨 아래 묶음에 보인다. <paramref name="layer"/>가 null이면 묶음을 숨긴다.
     /// </summary>
-    public void ShowEffect(Layer? layer, int index)
-    {
-        EndEffectEdit();
-        _fxLayer = layer;
-        _fxIndex = layer is null ? -1 : index;
-        BuildEffect();
-    }
-
-    /// <summary>문서가 바뀐 뒤: 고른 효과가 없어졌으면 숨기고, 다른 곳(실행취소·효과 창·타임라인 등)에서 값이 바뀌었으면 설정 칸을 다시 만든다.</summary>
-    private void SyncEffect()
-    {
-        if (_fxLayer is not null && !ReferenceEquals(CurrentEffect(), _fxShown)) BuildEffect();
-    }
-
-    /// <summary>고른 효과의 지금 값(레이어나 효과가 없어졌으면 null).</summary>
-    private LayerEffect? CurrentEffect()
-        => _fxLayer is { } layer && _ctx.Project is { } p && p.IndexOf(layer) >= 0 && _fxIndex >= 0 && _fxIndex < layer.Effects.Count
-            ? layer.Effects[_fxIndex]
-            : null;
-
-    /// <summary>고른 효과의 제목·설정 칸·설명(정보박스)·상태를 지금 값으로 다시 만든다. 효과가 없어졌으면 묶음을 숨긴다.</summary>
-    private void BuildEffect()
-    {
-        _effectSettings.Children.Clear();
-        var effect = CurrentEffect();
-        _fxShown = effect;
-        if (effect is null || _ctx.Project is not { } p)
-        {
-            _fxLayer = null;
-            _fxIndex = -1;
-            _fxStatusText = null;
-            _effectStatus.Children.Clear();
-            _effectSection.IsVisible = false;
-            return;
-        }
-        _effectTitle.Text = effect.DisplayName;
-        LayerEffectsDialog.AddDockSettings(_effectForm, p, _fxLayer!, effect, SetEffect, BuildEffect);
-        var hints = _effectForm.TakeHints();
-        ToolTip.SetTip(_effectInfo, string.Join("\n\n", hints));
-        _effectInfo.IsVisible = hints.Count > 0;
-        RefreshEffectStatus();
-        _effectSection.IsVisible = !_ctx.IsTransforming && !_ctx.IsCanvasResizing;
-    }
-
-    /// <summary>
-    /// 독에서 고른 효과 값을 바꾼다: 곧바로 문서에 넣고(캔버스에 바로 보임), <see cref="EffectEditPause"/> 안에 이어 바꾼 값은 실행취소 한 단계로 묶는다.
-    /// 숫자 상자 끌기처럼 이미 묶음이 열려 있으면 그 묶음에 넣는다.
-    /// </summary>
-    private void SetEffect(Func<LayerEffect, LayerEffect> change)
-    {
-        if (CurrentEffect() is not { } old || _ctx.Project is not { } p) return;
-        var next = change(old);
-        if (next == old) return;
-        var layer = _fxLayer!;
-        var list = layer.Effects.ToArray();
-        list[_fxIndex] = next;
-        _fxShown = next;
-        if (_fxGroup is null && !p.History.InGroup)
-        {
-            p.History.BeginGroup(null);
-            _fxGroup = p;
-        }
-        if (_fxGroup is not null) _fxGroupTimer.Restart();
-        _ctx.Structural(() => p.SetLayerEffects(p.IndexOf(layer), list));
-    }
-
-    /// <summary>독에서 이어 바꾸던 효과 값 묶음을 닫아 실행취소 한 단계로 기록한다(열린 묶음이 없으면 그대로).</summary>
-    private void EndEffectEdit()
-    {
-        _fxGroupTimer.Cancel();
-        if (_fxGroup is not { } p) return;
-        _fxGroup = null;
-        p.History.EndGroup();
-    }
-
-    /// <summary>보이고 있는 상태 글(같으면 다시 만들지 않음).</summary>
-    private string? _fxStatusText;
-
-    /// <summary>고른 스크립트 효과를 그리지 못하면(원문 없음·허용 안 함·오류·멈춤) 그 까닭을 경고로 보인다. 실행 상태가 바뀔 때마다 부른다.</summary>
-    private void RefreshEffectStatus()
-    {
-        var status = _fxLayer is { } layer && CurrentEffect() is ScriptEffect script ? ScriptEffectRuntime.StatusOf(layer, script) : null;
-        string? text = status is { IsProblem: true } ? ScriptStatusText.Of(status) : null;
-        if (text == _fxStatusText) return;
-        _fxStatusText = text;
-        _effectStatus.Children.Clear();
-        if (text is null) return;
-        var icon = Ui.Icon(VectorIcon.CircleAlert, 13);
-        icon.Foreground = AppTheme.WarningBrush;
-        icon.VerticalAlignment = VerticalAlignment.Top;
-        icon.Margin = new Thickness(3, 2, 4, 0);
-        DockPanel.SetDock(icon, Dock.Left);
-        var label = new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap, Foreground = AppTheme.WarningBrush };
-        _effectStatus.Children.Add(new DockPanel { Children = { icon, label } });
-    }
+    public void ShowEffect(Layer? layer, int index) => _effect.Show(layer, index);
 
     // ───────────── 대상 도움말(F1) ─────────────
 
@@ -1562,19 +1102,14 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
         if (Is(_sliceBox)) return At("tools-nine-slice", "Setting the borders");
 
         // 변형(지금 셀·레이어 전체)·캔버스 크기 모드
-        string transformPage = _ctx.IsLayerTransform ? "tools-layer-size" : "tools-transform";
-        if (InRow(_tfResample)) return At("tools-transform", UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_652CB69BF4);
-        if (Is(_tfSliceRow) || Is(_tfSlice) || Is(_tfSliceFill)) return At("tools-canvas-size", UiStrings.CanvasResize_NineSlice);
-        if (Is(_transformBox)) return _ctx.IsLayerTransform ? new(transformPage) : At("tools-transform", "Entering numbers");
-        if (InRow(_crApply)) return At("tools-canvas-size", "Controls");
-        if (Is(_crSliceRow) || Is(_crSlice) || Is(_crSliceFill)) return At("tools-canvas-size", UiStrings.CanvasResize_NineSlice);
-        if (Is(_canvasResizeBox)) return At("tools-canvas-size", UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_E39101186F);
+        if (_transform.HelpTargetFor(c) is { } transform) return transform;
+        if (_canvasResize.HelpTargetFor(c) is { } canvasResize) return canvasResize;
 
         // 고른 효과 설정
-        if (Is(_effectSection) || Is(_effectBox)) return At("screen-tool-settings", "Settings of the selected effect");
+        if (_effect.HelpTargetFor(c) is { } effect) return effect;
 
         if (Is(this))
-            return _ctx.IsTransforming ? new(transformPage)
+            return _ctx.IsTransforming ? new(_transform.HelpPage)
                 : _ctx.IsCanvasResizing ? new("tools-canvas-size")
                 : new(HelpTarget.ToolPage(tool));
         return null;

@@ -1,8 +1,5 @@
 using System.Diagnostics;
 using System.Globalization;
-using System.Text.Json;
-using System.Text.Json.Nodes;
-using System.Text.Json.Serialization;
 using Avalonia.Automation;
 using Avalonia.Input.Platform;
 using Avalonia.Platform.Storage;
@@ -14,570 +11,6 @@ using Chickxel.Core.Model;
 using Chickxel.Core.Pixelate;
 
 namespace Chickxel.App;
-
-/// <summary>AI 그림 픽셀로 정리 창의 화면 설정(설정 파일에 기억 — 단계 설정은 <see cref="AppSettings.PixelateSettings"/>).</summary>
-public sealed class PixelateOptions
-{
-    public bool NewDocument { get; set; }
-    /// <summary>적용·새 탭에 추가할 때 캔버스를 결과 그림 크기만큼 늘릴지(줄이지는 않음, 기본 끔 — 끄면 캔버스 밖 픽셀은 캔버스 밖 그림으로 남음).</summary>
-    public bool GrowCanvas { get; set; }
-    public int FrameDurationMs { get; set; } = 100;
-    public int Fps { get; set; } = 8;
-    public bool SavePalette { get; set; }
-    public bool AiTouchUp { get; set; }
-    /// <summary>AI 다듬기 부탁 글(null = 화면 언어의 기본 글).</summary>
-    public string? AiPrompt { get; set; }
-    public string AiProvider { get; set; } = "claude";
-    public bool AddReference { get; set; }
-    public int AiRankCount { get; set; } = 4;
-    /// <summary>
-    /// 픽셀로 정리 프리셋(목록 순서 = 왼쪽 프리셋 목록·자동 최적화가 도는 순서). 프리셋마다 단계 설정·칸별 최적화 켜기·예산·점수 기준을 갖고,
-    /// 자동 최적화는 체크한(<see cref="OptimizePreset.Enabled"/>) 프리셋을 모두 차례로 돌린다. <see cref="Migrate"/> 뒤에는 비어 있지 않다.
-    /// </summary>
-    public List<OptimizePreset> OptimizePresets { get; set; } = [];
-    /// <summary>왼쪽에서 마지막으로 고른 프리셋 이름(창을 다시 열면 그 프리셋을 고름 — 없으면 고르지 않은 상태).</summary>
-    public string? SelectedPreset { get; set; }
-    /// <summary>원본을 넣은 뒤 자동 최적화를 돌릴지(기본 끔, 사용자가 켜면 열기·끌어 놓기·붙여 넣기·바꾸기에 적용).</summary>
-    public bool AutoOptimizeOnLoad { get; set; }
-    /// <summary>왼쪽 설정 칸을 펼쳐 두었는지(기본 접힘 — 미리보기·후보가 넓게).</summary>
-    public bool SettingsExpanded { get; set; }
-    /// <summary>큰 미리보기 색 칸 묶음의 견본 최대 높이(미리보기 패널 높이 비율, 기본 ½ — 손잡이를 끌어 바꿈).</summary>
-    public double ColorsHeight { get; set; } = 0.5;
-    /// <summary>크게 보기 색 칸 묶음의 견본 최대 높이(크게 보기 판 높이 비율, 기본 ½).</summary>
-    public double ZoomColorsHeight { get; set; } = 0.5;
-    /// <summary>옵션 판(<see cref="Migrate"/>): 0 = 옛 설정 또는 새 옵션.</summary>
-    public int Version { get; set; }
-    public bool ShowGrid { get; set; } = true;
-    /// <summary>원본 외곽선 붓의 반지름(원본 px, 0~64 — 원본 아래 막대).</summary>
-    public int OutlineBrush { get; set; } = 4;
-    public int Width { get; set; } = 1320;
-    public int Height { get; set; } = 860;
-
-    /// <summary>
-    /// 판 4 전에 저장한 설정 파일에만 있는 낱개 자동 최적화 값(OptimizeParams·OptimizeTrials·OptimizeSeconds·Weight*·ScoreColorDistance·ScoreHueWeight)을
-    /// 읽어 두는 자리. <see cref="Migrate"/>가 첫 프리셋으로 옮긴 뒤 비우므로 다시 저장되지 않는다(그 밖의 모르는 값도 함께 버림).
-    /// </summary>
-    [JsonExtensionData]
-    public Dictionary<string, JsonElement>? Legacy { get; set; }
-
-    /// <summary>판 9 전의 기본 프리셋 OKLCH1000 id(판 9가 직접 만든 프리셋으로 바꿈 — 기본 프리셋에서 빠짐).</summary>
-    private const string RemovedOkLch1000 = "oklch1000";
-
-    /// <summary>지금 옵션 판.</summary>
-    public const int CurrentVersion = 14;
-
-    /// <summary>
-    /// 예전 판에서 저장한 값을 한 번만 옮기고 프리셋이 하나 이상 있게 한다. 판 1 = 자동 최적화 항목·예산을 새 기본값(외곽선 맞추기 방식만 빼고 모두, 2000번, 120초)으로.
-    /// 판 2 = 새 자동 최적화 항목(색 거리·다른 색상 지키기)을 켠다. 판 3 = 명암 계열 우선 항목을 켠다.
-    /// 판 4 = 낱개로 저장하던 항목·예산·점수 기준(<see cref="Legacy"/>)을 '기본' 프리셋 하나로 옮긴다.
-    /// 판 5 = 기본 프리셋(<see cref="OptimizePreset.BuiltIns"/>) 중 같은 이름이 없는 것을 뒤에 더한다(한 번만 — 그 뒤 지운 기본 프리셋은 되살리지 않음).
-    /// 판 6 = 프리셋 하나로 합침: 최적화 프리셋의 바꿔 볼 항목(Params)을 칸별 최적화(<see cref="OptimizePreset.Sections"/>)로 바꾸고 시작 설정은
-    /// <paramref name="lastSettings"/>(예전에는 지금 설정에서 시작했음), 앞에 기본 설정 프리셋(기본·작은 스프라이트·색 적게·원본 색 유지)을, 뒤에 예전
-    /// 수동 프리셋 파일(<paramref name="manualPresetsPath"/>)의 프리셋을 체크 없이 더한다.
-    /// 단계 설정 JSON(마지막 설정·프리셋)은 빠진 값이 기본값이라 예전에 저장한 설정도 새 기본값(OKLCh 색상 가중·다른 색상 지키기·명암 계열 우선 켬)으로 읽힌다.
-    /// 판 7 = 이미지 붙여넣기를 포함해 원본을 넣을 때의 자동 최적화를 기본으로 끈다(사용자가 다시 켜면 이후에는 그대로 기억한다).
-    /// 판 8 = 프리셋 단계 설정에서 그림마다 다른 격자 값('자동 칸 크기에 더하기'·수동 격자 시작 X·Y — 예전 최적화가 써 넣은 값)을 지운다(<see cref="OptimizePreset.Canonical"/>).
-    /// 판 9 = 기본 프리셋에서 빠진 OKLCH1000은 지우지 않고 직접 만든 프리셋으로 바꾼다(값 그대로 — 초기화하면 지워짐).
-    /// 판 10 = 기본 프리셋의 디더링을 새 처음 값 '없음'으로(예전 처음 값 Bayer 2×2이거나 최적화가 써 넣은 디더). 디더링 '최적화 제외'(<see cref="OptimizePreset.KeepDither"/>)는
-    /// 저장된 값이 없는 예전 프리셋이면 모두 켬으로 읽힌다.
-    /// 판 11 = 기본 프리셋 '같은 색상 계열'을 '기본' 바로 뒤로 옮긴다(둘 다 있을 때 — 후보 줄도 이 차례).
-    /// 판 12 = 배경 지우기의 처음 값이 '지우지 않음'이 되어, 프리셋의 배경 방식이 예전 처음 값 '자동'이면 '지우지 않음'으로(색 고르기로 정한 프리셋은 그대로).
-    /// 판 13 = 기본 프리셋의 예전 기본 제한 시간(120초)을 300초로(빠른 확인의 30초와 사용자 지정 시간은 유지).
-    /// 판 14 = 기본 프리셋의 기본 제한 시간을 무제한(0 — 시도 수로만 끝남)으로: 예전 처음 값 120초·300초인 것만(빠른 확인의 30초와 사용자 지정 시간은 유지).
-    /// </summary>
-    public void Migrate(string? lastSettings = null, string? manualPresetsPath = null)
-    {
-        if (Version < CurrentVersion)
-        {
-            bool fresh = OptimizePresets.Count == 0 && Legacy is null && Version == 0;
-            if (OptimizePresets.Count == 0 && !fresh) OptimizePresets.Add(LegacyPreset());
-            if (Version < 6)
-            {
-                var start = PixelatePresets.ParseSettings(lastSettings) is { } last ? OptimizePreset.Serialize(last) : null;
-                foreach (var p in OptimizePresets)
-                {
-                    p.Sections = (int)OptimizeSections.From((OptimizeParam)(p.Params ?? (int)OptimizePreset.DefaultParams));
-                    p.Params = null;
-                    p.Settings ??= start;
-                }
-            }
-            OptimizePreset.LocalizeBuiltIns(OptimizePresets);
-            var builtIns = OptimizePreset.BuiltIns();
-            int front = OptimizePreset.FrontCount(builtIns), insertAt = 0;
-            for (int i = 0; i < builtIns.Count; i++)
-            {
-                var builtIn = builtIns[i];
-                if (OptimizePresets.Any(p => p.BuiltIn == builtIn.BuiltIn || string.Equals(p.Name, builtIn.Name, StringComparison.OrdinalIgnoreCase))) continue;
-                // 기본 프리셋 앞 묶음(설정 프리셋과 그 사이의 같은 색상 계열)은 앞에, 나머지 최적화 프리셋은 뒤에.
-                if (i < front) OptimizePresets.Insert(insertAt++, builtIn);
-                else OptimizePresets.Add(builtIn);
-            }
-            if (Version < 6 && manualPresetsPath is not null)
-            {
-                List<PixelatePreset> manual;
-                try { manual = PixelatePresets.Load(manualPresetsPath); }
-                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { manual = []; }
-                foreach (var m in manual)
-                {
-                    string name = m.Name;
-                    for (int i = 2; OptimizePresets.Any(p => string.Equals(p.Name, name, StringComparison.OrdinalIgnoreCase)); i++) name = $"{m.Name} {i}";
-                    OptimizePresets.Add(new OptimizePreset { Name = name, Enabled = false, Sections = 0, Settings = OptimizePreset.Serialize(m.Settings) });
-                }
-            }
-            if (Version < 7) AutoOptimizeOnLoad = false;
-            if (Version < 8)
-                foreach (var p in OptimizePresets.Where(p => p.Settings is not null))
-                    p.Settings = OptimizePreset.Serialize(p.StartSettings());
-            if (Version < 9 && OptimizePresets.FirstOrDefault(p => p.BuiltIn == RemovedOkLch1000) is { } oklch)
-                oklch.BuiltIn = null;
-            if (Version < 10)
-                foreach (var p in OptimizePresets.Where(p => p.BuiltIn is not null && p.Settings is not null))
-                {
-                    var start = p.StartSettings();
-                    if (start.Palette.Dither != PaletteDither.None)
-                        p.Settings = OptimizePreset.Serialize(start with { Palette = start.Palette with { Dither = PaletteDither.None } });
-                }
-            if (Version < 11 && OptimizePresets.FirstOrDefault(p => p.BuiltIn == "shade") is { } moved && OptimizePresets.Any(p => p.BuiltIn == "plain"))
-            {
-                OptimizePresets.Remove(moved);
-                OptimizePresets.Insert(OptimizePresets.FindIndex(p => p.BuiltIn == "plain") + 1, moved);
-            }
-            if (Version < 12)
-                foreach (var p in OptimizePresets.Where(p => p.Settings is not null))
-                {
-                    var start = p.StartSettings();
-                    if (start.Background.Mode == BackgroundMode.Auto)
-                        p.Settings = OptimizePreset.Serialize(start with { Background = start.Background with { Mode = BackgroundMode.None } });
-                }
-            if (Version < 14)
-            {
-                // 판 13(120 → 300초)과 판 14(→ 무제한)를 한 번에: 지금 처음 값이 무제한인 기본 프리셋에서 예전 처음 값 그대로인 것만.
-                var unlimitedIds = OptimizePreset.BuiltIns().Where(p => p.Seconds == 0).Select(p => p.BuiltIn).ToHashSet();
-                foreach (var p in OptimizePresets.Where(p => p.Seconds is 120 or 300 && unlimitedIds.Contains(p.BuiltIn)))
-                    p.Seconds = 0;
-            }
-            Version = CurrentVersion;
-        }
-        Legacy = null;
-        OptimizePresets.RemoveAll(p => p is null);
-        if (OptimizePresets.Count == 0) OptimizePresets.AddRange(OptimizePreset.BuiltIns());
-        OptimizePreset.LocalizeBuiltIns(OptimizePresets);
-    }
-
-    /// <summary><see cref="Migrate(string?, string?)"/>에 이 앱의 마지막 단계 설정과 예전 수동 프리셋 파일을 넘긴다(모든 호출은 이것으로).</summary>
-    public void Migrate(AppSettings app) => Migrate(app.PixelateSettings, ManualPresetsPath);
-
-    /// <summary>판 6 전의 수동 프리셋 파일(판 6이 프리셋 목록으로 옮김 — 그 뒤로는 읽거나 쓰지 않음).</summary>
-    public static string ManualPresetsPath => Path.Combine(Platform.AppFolder, "Pixelate", PixelatePresets.FileName);
-
-    /// <summary>판 4 전의 낱개 값으로 만든 '기본' 프리셋(판 1 전이면 항목·예산은 기본값, 판 2·3에서 더한 항목은 켬).</summary>
-    private OptimizePreset LegacyPreset()
-    {
-        var preset = new OptimizePreset { Name = UiStrings.OptimizePreset_DefaultName };
-        if (Legacy is not { } old) return preset;
-        double Real(string key, double fallback)
-            => old.TryGetValue(key, out var e) && e.ValueKind == JsonValueKind.Number && e.TryGetDouble(out var v) ? v : fallback;
-        int Whole(string key, int fallback)
-            => old.TryGetValue(key, out var e) && e.ValueKind == JsonValueKind.Number && e.TryGetInt32(out var v) ? v : fallback;
-        var w = preset.Weights;
-        preset.Weights = new ScoreWeights
-        {
-            Fidelity = Real("WeightFidelity", w.Fidelity),
-            Orphans = Real("WeightOrphans", w.Orphans),
-            OutlineGaps = Real("WeightOutlineGaps", w.OutlineGaps),
-            Colors = Real("WeightColors", w.Colors),
-            Consistency = Real("WeightConsistency", w.Consistency),
-            Grid = Real("WeightGrid", w.Grid),
-            OutlineThin = Real("WeightOutlineThin", w.OutlineThin),
-            LineRegularity = Real("WeightLineRegularity", w.LineRegularity),
-            ColorShift = Real("WeightColorShift", w.ColorShift),
-            BlockRepetition = Real("WeightBlockRepetition", w.BlockRepetition),
-        };
-        int distance = Whole("ScoreColorDistance", (int)preset.ScoreColorDistance);
-        if (Enum.IsDefined((ColorDistanceMode)distance)) preset.ScoreColorDistance = (ColorDistanceMode)distance;
-        preset.ScoreHueWeight = PixelateRanges.HueWeight.Clamp(Real("ScoreHueWeight", preset.ScoreHueWeight));
-        if (Version >= 1)
-        {
-            preset.Params = Whole("OptimizeParams", preset.Params ?? (int)OptimizePreset.DefaultParams) & (int)OptimizeParam.All;
-            preset.Trials = Whole("OptimizeTrials", preset.Trials);
-            preset.Seconds = Whole("OptimizeSeconds", preset.Seconds);
-        }
-        preset.Params ??= (int)OptimizePreset.DefaultParams;
-        if (Version < 2) preset.Params |= (int)(OptimizeParam.ColorDistance | OptimizeParam.DistinctHues);
-        if (Version < 3) preset.Params |= (int)OptimizeParam.ShadeFamily;
-        return preset;
-    }
-}
-
-/// <summary>
-/// 왼쪽 설정 칸의 최적화 켜기(칸 머리의 '최적화' — <see cref="OptimizePreset.Sections"/>). 켠 칸의 값은 자동 최적화가 바꿔 보고, 끈 칸은 적은 값 그대로 쓴다.
-/// </summary>
-[Flags]
-public enum OptimizeSection
-{
-    None = 0,
-    Background = 1,
-    Grid = 2,
-    Downsample = 4,
-    Palette = 8,
-    Cleanup = 16,
-    All = Background | Grid | Downsample | Palette | Cleanup,
-}
-
-/// <summary>칸별 최적화 ↔ 자동 최적화 항목(<see cref="OptimizeParam"/>).</summary>
-public static class OptimizeSections
-{
-    /// <summary>
-    /// 칸마다 바꿔 보는 항목 — 그 칸에서 바꿔 볼 수 있는 것은 모두(팔레트 방식도 모든 방식 사이에서, 정리 칸은 외곽선 맞추기 방식까지).
-    /// 방식에 딸린 항목은 그 방식인 시도에서만 바뀐다(<see cref="PixelateOptimizer.Applicable"/>).
-    /// </summary>
-    public static readonly (OptimizeSection Section, OptimizeParam Params)[] Map =
-    [
-        (OptimizeSection.Background, OptimizeParam.StickerBorder),
-        (OptimizeSection.Grid, OptimizeParam.Grid),
-        (OptimizeSection.Downsample, OptimizeParam.DownsampleMode | OptimizeParam.BorderFraction | OptimizeParam.AlphaThreshold | OptimizeParam.SnapStep),
-        (OptimizeSection.Palette, OptimizeParam.Colors | OptimizeParam.PaletteColorSource | OptimizeParam.PaletteMethod | OptimizeParam.EdgeWeight | OptimizeParam.ColorDistance
-            | OptimizeParam.DistinctHues | OptimizeParam.ShadeFamily | OptimizeParam.Dither | OptimizeParam.SnapOutline | OptimizeParam.OutlineDarkness | OptimizeParam.GroupRange),
-        (OptimizeSection.Cleanup, OptimizeParam.Cleanup | OptimizeParam.OutlineFit | OptimizeParam.VectorTolerance | OptimizeParam.VectorBlob | OptimizeParam.VectorCornerAngle),
-    ];
-
-    public static OptimizeParam Params(OptimizeSection sections)
-        => Map.Where(m => sections.HasFlag(m.Section)).Aggregate(OptimizeParam.None, (a, m) => a | m.Params);
-
-    /// <summary>예전 항목 체크에서 칸별 최적화로: 칸의 항목이 하나라도 켜져 있었으면 그 칸을 켠다.</summary>
-    public static OptimizeSection From(OptimizeParam p)
-        => Map.Where(m => (p & m.Params) != 0).Aggregate(OptimizeSection.None, (a, m) => a | m.Section);
-}
-
-/// <summary>
-/// 픽셀로 정리 프리셋: 이름, 체크(자동 최적화를 누르면 함께 돌림), 시작 단계 설정(<see cref="Settings"/>), 칸별 최적화(<see cref="Sections"/>)·예산과 고정 점수 기준
-/// (점수용 주요 색 변화 거리·항목별 비중). 최적화하는 칸이 없으면 적은 설정 그대로인 수동 프리셋이다.
-/// </summary>
-public sealed class OptimizePreset
-{
-    /// <summary>예전(판 6 전) 기본 바꿔 볼 항목 — 판 6이 칸별 최적화로 옮길 때만 쓴다.</summary>
-    public const OptimizeParam DefaultParams = OptimizeParam.SelectAll;
-    public const int DefaultTrials = 2000;
-    /// <summary>새 프리셋의 제한 시간(초) — 0 = 무제한(시도 수로만 끝남).</summary>
-    public const int DefaultSeconds = 0;
-    /// <summary>시도 수·초 칸의 최소. 0은 해당 예산 제한 없음.</summary>
-    public const int MinBudget = 0;
-    public const int MaxTrials = 10000;
-    public const int MaxSeconds = 600;
-
-    public string Name { get; set; } = "";
-    /// <summary>
-    /// 기본 프리셋의 고정 id(<see cref="BuiltIns"/>) — 있으면 <see cref="Name"/>은 화면 언어의 이름으로 바뀐다(번역이 없는 언어는 영어).
-    /// 이름을 바꾸면 null(사용자 프리셋)이 된다.
-    /// </summary>
-    public string? BuiltIn { get; set; }
-    public bool Enabled { get; set; } = true;
-    public bool Favorite { get; set; }
-    /// <summary>시작 단계 설정 JSON(<see cref="PixelatePresets.SerializeSettings"/> — 고정 색·뺀 색은 넣지 않음). null = 기본 설정.</summary>
-    public string? Settings { get; set; }
-    /// <summary>최적화할 칸(<see cref="OptimizeSection"/> 비트).</summary>
-    public int Sections { get; set; } = (int)OptimizeSection.All;
-    /// <summary>판 6 전에 저장한 바꿔 볼 항목(<see cref="OptimizeParam"/> 비트) — 읽기만, <see cref="PixelateOptions.Migrate"/>가 <see cref="Sections"/>로 옮기고 비운다.</summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public int? Params { get; set; }
-    public int Trials { get; set; } = DefaultTrials;
-    public int Seconds { get; set; } = DefaultSeconds;
-    /// <summary>후보 설정과 별도로 고정하는 점수용 주요 색 변화 거리.</summary>
-    public ColorDistanceMode ScoreColorDistance { get; set; } = ColorDistanceMode.OkLchHue;
-    /// <summary>점수용 OKLCh 가중 거리의 색상(H)·밝기(L)·채도(C) 가중치(<see cref="ScoreColorDistance"/>가 OKLCh 색상 가중일 때만 씀).</summary>
-    public double ScoreHueWeight { get; set; } = 2;
-    public double ScoreLightWeight { get; set; } = 1;
-    public double ScoreChromaWeight { get; set; } = 1;
-    /// <summary>점수의 목표 색 수(결과 색이 목표보다 많으면 '색 수' 감점 — <see cref="ScoreTargetStrict"/>면 적어도). 0 = 자동(색 수를 점수에서 보지 않음).</summary>
-    public int ScoreTargetColors { get; set; }
-    /// <summary>목표 색 수 '강제': 결과 색이 목표보다 적어도 감점(기본 끔 — 적은 쪽은 감점 없음).</summary>
-    public bool ScoreTargetStrict { get; set; }
-    public ScoreWeights Weights { get; set; } = new();
-    /// <summary>'원본과 닮음' 색 차이 판정(기본 칸끼리·우세 색 묶음 — 저장된 값이 없는 예전 프리셋도 이 기본값).</summary>
-    public FidelityJudge Fidelity { get; set; } = new();
-    /// <summary>팔레트 칸을 최적화해도 팔레트 방식은 바꾸지 않는다(팔레트 '방식' 옆 '최적화 제외' — 그 방식의 다른 항목은 바꿔 봄).</summary>
-    public bool KeepPaletteMethod { get; set; }
-    /// <summary>
-    /// 팔레트 칸을 최적화해도 디더링은 바꾸지 않는다(팔레트 '디더링' 옆 '최적화 제외', 기본 켬 — 저장된 값이 없는 예전 프리셋도 켬). 디더 무늬는 평균 색이 원본에
-    /// 가까워 점수가 오르므로, 켜 두지 않으면 최적화가 확대하면 바둑판·엉뚱한 색 점이 보이는 디더를 고르곤 했다.
-    /// </summary>
-    public bool KeepDither { get; set; } = true;
-    /// <summary>
-    /// 칸 맞추기 따로 최적화(픽셀 격자 칸의 체크 — <see cref="PixelateOptimizeOptions.GridFirst"/>): 격자 칸 머리의 '최적화'와 상관없이 격자 항목을 먼저 따로 찾고,
-    /// 그 격자 그대로 켠 칸의 항목을 찾는다.
-    /// </summary>
-    public bool GridFirst { get; set; }
-    /// <summary>칸 경계를 줄·열마다 ±30% 안에서 맞추고, 그 격자만 최적화에서 고정(<see cref="PixelateOptimizeOptions.LockGrid"/>).</summary>
-    public bool LockGrid { get; set; }
-    /// <summary>
-    /// 뽑아서 찾을 프레임 수(0 = 모든 프레임 — <see cref="PixelateOptimizeOptions.SampleFrames"/>): 프레임이 많은 원본은 처음·끝을 넣어 고르게 이만큼만 뽑아 찾고,
-    /// 찾은 설정을 모든 프레임에 적용한다.
-    /// </summary>
-    public int SampleFrames { get; set; } = DefaultSampleFrames;
-    public const int DefaultSampleFrames = 5;
-    public const int MaxSampleFrames = 64;
-
-    /// <summary>최적화가 팔레트 색 거리를 바꿔도 모든 후보를 재는 '주요 색 변화'의 고정 기준.</summary>
-    [JsonIgnore]
-    public ColorMetric ScoreMetric => new(ScoreColorDistance, ScoreHueWeight, lightWeight: ScoreLightWeight, chromaWeight: ScoreChromaWeight);
-
-    /// <summary>켠 칸에서 바꿔 볼 항목(격자 고정·팔레트 방식·디더링 제외를 적용).</summary>
-    [JsonIgnore]
-    public OptimizeParam OptimizeParams => OptimizeSections.Params((OptimizeSection)Sections | (GridFirst && !LockGrid ? OptimizeSection.Grid : OptimizeSection.None))
-        & ~(LockGrid ? OptimizeParam.Grid | OptimizeParam.OutlineDarkness | OptimizeParam.OutlineFit | OptimizeParam.StickerBorder : OptimizeParam.None)
-        & ~(KeepPaletteMethod ? OptimizeParam.PaletteMethod : OptimizeParam.None)
-        & ~(KeepDither ? OptimizeParam.Dither : OptimizeParam.None);
-
-    /// <summary>시작 단계 설정(없거나 읽을 수 없으면 기본 설정 — <see cref="Canonical"/> 모양이라 예전에 저장한 그림별 격자 값은 빠짐).</summary>
-    public PixelateSettings StartSettings()
-    {
-        var s = Canonical(PixelatePresets.ParseSettings(Settings) ?? DefaultSettings);
-        return LockGrid ? s with { Grid = RowGrid(s.Grid) } : s;
-    }
-    /// <summary>균일한 전체 격자에서 시작해 한 줄·한 열씩 경계를 ±30% 안에서 보정한다.</summary>
-    public static PixelGridSettings RowGrid(PixelGridSettings grid) => grid with
-    {
-        Jitter = 0,
-        LocalCorrection = true,
-        LocalShift = 0.30,
-        LocalBand = 1,
-        LocalMinCell = 4,
-    };
-
-    /// <summary>픽셀로 정리 창의 처음 단계 설정: 엔진 기본값에서 배경 지우기만 '지우지 않음'(배경은 사용자가 켤 때만 지움 — 원본 아래 막대의 지우개 토글이나 1. 배경).</summary>
-    public static PixelateSettings DefaultSettings => new() { Background = new BackgroundSettings { Mode = BackgroundMode.None } };
-
-    /// <summary>
-    /// 프리셋에 담는 모양: 고정 색·뺀 색은 그 그림의 뒤처리라 빼고, 기존 팔레트 색·이름은 '기존 팔레트' 방식일 때만 남긴다(다른 방식에서는 쓰지 않음 —
-    /// 예전 설정은 방식과 관계없이 고른 팔레트를 담아, 같은 설정인데 저장하지 않은 변경으로 보였음).
-    /// 격자의 그림마다 다른 값도 뺀다(<see cref="WithoutImageGrid"/>). 정리하기에서는 왼쪽에 적힌 값을 그대로 쓰지만 프리셋에는 저장하지 않는다.
-    /// </summary>
-    public static PixelateSettings Canonical(PixelateSettings s) => WithoutImageGrid(s) with
-    {
-        Palette = s.Palette.Method == PaletteMethod.Existing
-            ? s.Palette with { PinnedColors = [], ExcludedColors = [] }
-            : s.Palette with { PinnedColors = [], ExcludedColors = [], ExistingColors = [], ExistingName = null },
-    };
-
-    /// <summary>
-    /// 격자의 '자동 칸 크기에 더하기'와 수동 격자 시작 X·Y를 0으로: 원본 px로 잰 그 그림만의 값이라 프리셋이나 다른 그림에 남기면 엉뚱한 칸 크기가 된다
-    /// (예전에는 최적화가 찾은 값을 프리셋에 써 넣어 +20~+45px가 쌓였고, 다음 그림이 5×10 덩어리로 나왔다).
-    /// </summary>
-    public static PixelateSettings WithoutImageGrid(PixelateSettings s) => s with { Grid = s.Grid with { ScaleAdjust = 0, OffsetX = 0, OffsetY = 0 } };
-
-    /// <summary>프리셋에 넣을 설정 JSON(<see cref="Canonical"/> 모양, 줄바꿈 없이).</summary>
-    public static string Serialize(PixelateSettings s) => PixelatePresets.SerializeSettings(Canonical(s), indented: false);
-
-    /// <summary>이 프리셋으로 돌릴 자동 최적화 설정(예산은 칸 범위 안으로).</summary>
-    public PixelateOptimizeOptions Options() => new()
-    {
-        Params = OptimizeParams,
-        MaxTrials = Math.Clamp(Trials, MinBudget, MaxTrials),
-        MaxTime = TimeSpan.FromSeconds(Math.Clamp(Seconds, MinBudget, MaxSeconds)),
-        Weights = Weights,
-        ScoreMetric = ScoreMetric,
-        Fidelity = Fidelity,
-        TargetColors = Math.Max(0, ScoreTargetColors),
-        StrictTargetColors = ScoreTargetStrict,
-        GridFirst = GridFirst && !LockGrid,
-        LockGrid = LockGrid,
-        SampleFrames = Math.Clamp(SampleFrames, 0, MaxSampleFrames),
-    };
-
-    /// <summary>이름만 <paramref name="name"/>인 사본(사용자 프리셋 — 기본 프리셋 id 없음, 체크 없음).</summary>
-    public OptimizePreset Clone(string name)
-    {
-        var copy = (OptimizePreset)MemberwiseClone();
-        copy.Name = name;
-        copy.BuiltIn = null;
-        copy.Favorite = false;
-        return copy;
-    }
-
-    /// <summary>저장하는 값(설정·칸별 최적화·예산·점수 기준)이 같은지 — 이름·체크·즐겨찾기는 보지 않는다.</summary>
-    public bool SameValues(OptimizePreset other)
-        => Canonical(StartSettings()).Key() == Canonical(other.StartSettings()).Key()
-           && Sections == other.Sections && KeepPaletteMethod == other.KeepPaletteMethod && KeepDither == other.KeepDither && GridFirst == other.GridFirst && LockGrid == other.LockGrid
-           && Trials == other.Trials && Seconds == other.Seconds && SampleFrames == other.SampleFrames
-           && ScoreColorDistance == other.ScoreColorDistance && ScoreHueWeight.Equals(other.ScoreHueWeight) && ScoreLightWeight.Equals(other.ScoreLightWeight)
-           && ScoreChromaWeight.Equals(other.ScoreChromaWeight) && ScoreTargetColors == other.ScoreTargetColors && ScoreTargetStrict == other.ScoreTargetStrict
-           && Weights == other.Weights && Fidelity == other.Fidelity;
-
-    /// <summary>값(설정·칸별 최적화·예산·점수 기준)을 <paramref name="from"/>에서 가져온다.</summary>
-    public void CopyValues(OptimizePreset from)
-    {
-        Settings = from.Settings;
-        Sections = from.Sections;
-        KeepPaletteMethod = from.KeepPaletteMethod;
-        KeepDither = from.KeepDither;
-        GridFirst = from.GridFirst;
-        LockGrid = from.LockGrid;
-        Trials = from.Trials;
-        Seconds = from.Seconds;
-        SampleFrames = from.SampleFrames;
-        ScoreColorDistance = from.ScoreColorDistance;
-        ScoreHueWeight = from.ScoreHueWeight;
-        ScoreLightWeight = from.ScoreLightWeight;
-        ScoreChromaWeight = from.ScoreChromaWeight;
-        ScoreTargetColors = from.ScoreTargetColors;
-        ScoreTargetStrict = from.ScoreTargetStrict;
-        Weights = from.Weights;
-        Fidelity = from.Fidelity;
-    }
-
-    /// <summary>
-    /// 기본 프리셋 id → 이름 문구 키(null = 언어와 무관한 이름 그대로), 이름으로 찾아 id를 붙일지(설정 프리셋 '기본'은 예전 최적화 프리셋 '기본'과 이름이 같아
-    /// 이름으로 찾지 않는다).
-    /// </summary>
-    private static readonly (string Id, string? Key, string Fixed, bool MatchName)[] BuiltInIds =
-    [
-        ("plain", nameof(UiStrings.Pixelate_Preset_Default), "", false),
-        ("small32", nameof(UiStrings.Pixelate_Preset_Small32), "", false),
-        ("colors16", nameof(UiStrings.Pixelate_Preset_Colors16), "", false),
-        ("keepcolors", nameof(UiStrings.Pixelate_Preset_KeepColors), "", false),
-        ("oklab", null, "OKLab", true),
-        ("quick", nameof(UiStrings.OptimizePreset_BuiltInQuick), "", true),
-        ("faithful", nameof(UiStrings.OptimizePreset_BuiltInFaithful), "", true),
-        ("clean", nameof(UiStrings.OptimizePreset_BuiltInClean), "", true),
-        ("shade", nameof(UiStrings.OptimizePreset_BuiltInShade), "", true),
-    ];
-
-    /// <summary>화면 언어의 기본 프리셋 이름(번역이 없으면 영어 — <see cref="UiStrings"/>의 대체 규칙).</summary>
-    private static string BuiltInName(string id)
-    {
-        var entry = BuiltInIds.First(e => e.Id == id);
-        return entry.Key is null ? entry.Fixed : UiStrings.GetResourceString(entry.Key) ?? entry.Fixed;
-    }
-
-    /// <summary>내장 언어(한국어·영어)와 지금 화면 언어에서 그 기본 프리셋이 가질 수 있는 이름들.</summary>
-    private static IEnumerable<string> KnownNames(string id)
-    {
-        var entry = BuiltInIds.First(e => e.Id == id);
-        if (entry.Key is null) return [entry.Fixed];
-        return new[] { CultureInfo.InvariantCulture, CultureInfo.GetCultureInfo("en") }
-            .Select(c => UiStrings.ResourceManager.GetString(entry.Key, c))
-            .Append(BuiltInName(id))
-            .OfType<string>();
-    }
-
-    /// <summary>
-    /// id가 없는 예전 기본 최적화 프리셋을 이름으로 찾아 id를 붙이고(같은 id는 하나에만), id가 있는 프리셋의 이름을 지금 화면 언어로 바꾼다.
-    /// </summary>
-    public static void LocalizeBuiltIns(List<OptimizePreset> presets)
-    {
-        foreach (var (id, _, _, matchName) in BuiltInIds)
-        {
-            if (!matchName || presets.Any(p => p.BuiltIn == id)) continue;
-            var names = KnownNames(id).ToList();
-            if (presets.FirstOrDefault(p => p.BuiltIn is null && names.Contains(p.Name, StringComparer.OrdinalIgnoreCase)) is { } match)
-                match.BuiltIn = id;
-        }
-        foreach (var preset in presets)
-            if (preset.BuiltIn is { } id && BuiltInIds.Any(e => e.Id == id)) preset.Name = BuiltInName(id);
-    }
-
-    /// <summary>
-    /// 기본 프리셋(처음 설치·'기본값으로 초기화' — 목록에서 지워도 되돌림): 앱에 들어 있는 <c>Assets/Pixelate/default-presets.json</c>(BuiltIn id·체크·칸별 최적화·예산·
-    /// 점수 기준·단계 설정 JSON 객체)을 그 차례로 읽는다. 이름은 화면 언어로(<see cref="BuiltInName"/>). 최적화하는 칸이 없는 것이 설정 프리셋이고,
-    /// 마지막 설정 프리셋까지가 목록 앞 묶음(<see cref="FrontCount"/> — '기본' 바로 뒤의 '같은 색상 계열'도 여기).
-    /// </summary>
-    public static List<OptimizePreset> BuiltIns()
-    {
-        using var stream = typeof(OptimizePreset).Assembly.GetManifestResourceStream("Chickxel.Pixelate.default-presets.json")
-            ?? throw new InvalidOperationException("default-presets.json resource is missing");
-        var entries = JsonNode.Parse(stream)!.AsArray();
-        var presets = new List<OptimizePreset>();
-        foreach (var entry in entries)
-        {
-            var obj = entry!.AsObject();
-            // 단계 설정은 읽기 쉽게 객체로 두고, 프리셋에는 한 줄 JSON 문자열로(Serialize와 같은 모양).
-            var settings = obj["Settings"] is JsonObject s ? PixelatePresets.ParseSettings(s.ToJsonString()) : null;
-            obj.Remove("Settings");
-            var preset = obj.Deserialize<OptimizePreset>()!;
-            preset.Settings = Serialize(settings ?? DefaultSettings);
-            preset.Name = BuiltInName(preset.BuiltIn!);
-            presets.Add(preset);
-        }
-        return presets;
-    }
-
-    /// <summary><paramref name="builtIns"/>(<see cref="BuiltIns"/> 차례)에서 목록 앞에 둘 것의 수: 마지막 설정 프리셋(최적화하는 칸 없음)까지.</summary>
-    public static int FrontCount(List<OptimizePreset> builtIns) => builtIns.FindLastIndex(p => p.Sections == 0) + 1;
-
-    /// <summary>
-    /// 기본 프리셋을 처음 값(체크 포함)으로 되돌리고 지운 것은 다시 넣는다(앞 묶음(<see cref="FrontCount"/>)은 앞, 나머지 최적화 프리셋은 뒤).
-    /// 직접 만든 프리셋과 즐겨찾기 표시는 그대로 둔다.
-    /// </summary>
-    public static void RestoreBuiltIns(List<OptimizePreset> presets)
-    {
-        LocalizeBuiltIns(presets);
-        var builtIns = BuiltIns();
-        int front = FrontCount(builtIns), insertAt = 0;
-        for (int i = 0; i < builtIns.Count; i++)
-        {
-            var builtIn = builtIns[i];
-            int index = presets.FindIndex(p => p.BuiltIn == builtIn.BuiltIn);
-            if (index < 0)
-            {
-                if (i < front) presets.Insert(insertAt++, builtIn);
-                else presets.Add(builtIn);
-            }
-            else
-            {
-                builtIn.Favorite = presets[index].Favorite;
-                presets[index] = builtIn;
-                if (i < front) insertAt = Math.Max(insertAt, index + 1);
-            }
-        }
-    }
-}
-
-/// <summary>
-/// 정리할 그림: 픽셀, 이름(레이어·팔레트 이름에 씀), 파일 경로(파일에서 왔으면), 프레임 수.
-/// <paramref name="Frames"/>가 2 이상이면 같은 크기 프레임을 가로 <paramref name="Columns"/> × 세로 <paramref name="Rows"/> 칸에 행 우선으로 한 칸씩 이어 붙인 그림이고
-/// (<see cref="FromFrames"/>), 창은 프레임 나누기를 그 격자로 맞춘다.
-/// </summary>
-public sealed record PixelateInput(PixelImage Image, string Name, string? Path, int Frames = 1, int Columns = 1, int Rows = 1)
-{
-    /// <summary>프레임 격자의 가로·세로 칸 수 최대(프레임 나누기 칸 수의 최대와 같음).</summary>
-    public const int MaxGridCells = 64;
-
-    /// <summary>
-    /// 같은 크기 프레임들(움직이는 그림·레이어의 프레임)을 가로세로 길이가 비슷한 격자로 이어 붙인다(행 우선, 프레임마다 한 칸). 한 장이면 그대로.
-    /// 격자(칸 수 <see cref="MaxGridCells"/>, 크기 <see cref="PixelImage.MaxSize"/>)에 다 들어가지 않으면 앞쪽 프레임만 넣는다(<see cref="Frames"/> = 넣은 수).
-    /// </summary>
-    public static PixelateInput FromFrames(IReadOnlyList<PixelImage> frames, string name, string? path)
-    {
-        if (frames.Count == 1) return new PixelateInput(frames[0], name, path);
-        int w = frames[0].Width, h = frames[0].Height;
-        int maxCols = Math.Min(MaxGridCells, PixelImage.MaxSize / w), maxRows = Math.Min(MaxGridCells, PixelImage.MaxSize / h);
-        int count = Math.Min(frames.Count, maxCols * maxRows);
-        int cols = Math.Clamp((int)Math.Round(Math.Sqrt(count * (double)h / w)), 1, Math.Min(count, maxCols));
-        int rows = (count + cols - 1) / cols;
-        if (rows > maxRows)
-        {
-            // 세로가 넘치면 열을 늘린다(count ≤ maxCols × maxRows라 열은 넘치지 않음).
-            cols = (count + maxRows - 1) / maxRows;
-            rows = (count + cols - 1) / cols;
-        }
-        var sheet = new PixelImage(cols * w, rows * h);
-        for (int i = 0; i < count; i++) sheet.Blit(frames[i], i % cols * w, i / cols * h);
-        return new PixelateInput(sheet, name, path, count, cols, rows);
-    }
-}
-
-/// <summary>적용: 고른 결과와 넣는 방법·AI 다듬기 설정.</summary>
-public sealed record PixelateOutcome(
-    PixelateInput Input,
-    PixelateResult Result,
-    bool NewDocument,
-    bool GrowCanvas,
-    int FrameDurationMs,
-    bool SavePalette,
-    bool AiTouchUp,
-    string AiPrompt,
-    string AiProvider,
-    bool AddReference);
 
 /// <summary>
 /// AI 그림 픽셀로 정리: 왼쪽은 프리셋 줄과 단계별 설정(배경 → 프레임 → 격자 → 크기 → 칸 색 → 팔레트 → 정리 → 프레임 맞추기 — '정리하기'를 눌러야 돌림,
@@ -626,23 +59,13 @@ public sealed partial class PixelateDialog : DialogBase
     private CancellationTokenSource? _cts;
     private int _generation;
     private bool _loading;
-    private PixelateSource? _prepared;
     /// <summary>
-    /// 지금 원본으로 준비한 결과들(배경 지우기·프레임 나누기 설정마다 하나, <see cref="SourceFor"/>): 후보 준비·최적화·색 판정이 같은 설정이면 다시 쓰고,
-    /// 큰 미리보기의 원본 쪽은 고른 후보의 설정과 맞는 것을 보인다. 작업 스레드도 더하므로 잠가서 쓴다. 원본을 바꾸면 비운다.
-    /// 가장 오래 안 쓴 것이 앞(<see cref="MaxSources"/>개 넘으면 앞에서 버림 — 버린 설정은 다시 준비).
+    /// 지금 원본에서 나온 준비 상태(준비한 결과들·보이는 준비 결과·적용한 나누기·고친 슬롯·고친 외곽선): 후보 준비·최적화·색 판정이 같은 설정이면 준비 결과를 다시 쓰고,
+    /// 큰 미리보기의 원본 쪽은 고른 후보의 설정과 맞는 것을 보인다. 원본을 바꾸면 비운다.
     /// </summary>
-    private readonly List<PixelateSource> _sources = [];
-    /// <summary>준비 결과를 기억해 둘 수(원본 크기 배열 여러 벌씩이라 많이 두지 않음).</summary>
-    private const int MaxSources = 8;
-    /// <summary>준비 중인 일(<see cref="PixelateSource.KeyFor"/>마다 하나 — 같은 설정을 동시에 찾으면 먼저 시작한 준비를 기다림). <see cref="_sources"/>로 잠근다.</summary>
-    private readonly Dictionary<(PixelImage Image, BackgroundSettings Background, FrameSettings Frames), Lazy<PixelateSource>> _preparing = [];
+    private readonly PixelateSourceSession _session = new();
     /// <summary>큰 미리보기의 원본 쪽을 위해 준비 중인 배경·나누기 설정(같은 설정을 겹쳐 준비하지 않게), 없으면 null.</summary>
     private (BackgroundSettings Background, FrameSettings Frames)? _previewSourcePending;
-    /// <summary>현재 원본에 마지막으로 적용한 나누기(슬롯은 원본 px). 화면의 나누기 입력과 별개이며 원본 교체·'프레임 나누기 적용'에서만 새로 만든다.</summary>
-    private FrameSettings? _appliedFrames;
-    /// <summary>화면 설정에 남길 직접 편집한 슬롯(null = 프레임 나누기 입력값만 저장).</summary>
-    private IReadOnlyList<FrameSlot>? _manualRegions;
     private readonly List<PixelateCandidate> _candidates = new();
     private PixelateCandidate? _selected;
     private bool _userPicked;
@@ -673,11 +96,6 @@ public sealed partial class PixelateDialog : DialogBase
     private readonly ToggleButton _outlineEdit;
     private readonly NumericUpDown _outlineBrush;
     private readonly Button _outlineReset;
-    /// <summary>
-    /// 지금 원본에서 붓으로 고친 외곽선(원본 px, null = 없음). 준비한 모든 <see cref="PixelateSource"/>에 붙이고(<see cref="SourceFor"/>·<see cref="ApplyOutlineEdits"/>),
-    /// 원본을 바꾸면 비운다. 작업 스레드는 참조만 읽는다.
-    /// </summary>
-    private volatile OutlineEdits? _outlineEdits;
     /// <summary>원본 보기의 외곽선을 뒤에서 구하는 차례(늦게 끝난 옛 계산은 버림).</summary>
     private int _outlineGen;
     /// <summary>
@@ -823,8 +241,10 @@ public sealed partial class PixelateDialog : DialogBase
     private readonly OptimizeGraph _optGraph;
     /// <summary>설정 창에서 고른 프리셋의 마지막 시도 기록 표.</summary>
     private readonly Grid _optTable;
-    private CancellationTokenSource? _optCts;
-    private int _optGeneration;
+    /// <summary>프리셋 최적화를 배경에서 차례로 돌리는 일(돌림마다 따로 멈춤·늦은 알림 버림).</summary>
+    private readonly PixelateRunCoordinator<PresetRun> _runner = new(a => Dispatcher.UIThread.Post(a));
+    /// <summary>지금 돌림이 하나만 돌리는 것인지(정리하기·다시 돌리기 — 프리셋마다 끝날 때 후보 줄에 넣지 않음).</summary>
+    private bool _optSingle;
     /// <summary>지금 도는 프리셋의 끝난 시도 수(진행 알림은 순서가 섞일 수 있어 가장 큰 값).</summary>
     private int _optDone;
     /// <summary>지금 도는 프리셋: 이름, 번호(1부터), 돌리는 프리셋 수.</summary>
@@ -859,9 +279,6 @@ public sealed partial class PixelateDialog : DialogBase
     private readonly Dictionary<PixelateCandidate, OptimizedTile> _optimized = new(ReferenceEqualityComparer.Instance);
     /// <summary>모든 프리셋을 돌리는 동안 아직 끝나지 않은 프리셋 이름(첫 번째 = 도는 중). 후보 줄에 순위 대신 프리셋 칸으로 보인다. 돌지 않으면 null.</summary>
     private List<string>? _optPending;
-    /// <summary>돌림마다 따로 멈추는 토큰(프리셋 순서, 모두 <see cref="_optCts"/>에 이어짐)과 지금 도는 돌림 번호(0부터). 돌지 않으면 null.</summary>
-    private List<CancellationTokenSource>? _optRunCts;
-    private int _optRunIndex;
     /// <summary>모든 프리셋을 돌리기 전의 후보 칸과 그 돌림(결과 없이 끝나면 되돌림).</summary>
     private List<(PixelateCandidate Candidate, OptimizedTile Tile)>? _optRankBackup;
     /// <summary>도는 프리셋 칸의 "최적화 중(점수)" 글(진행마다 바꿈).</summary>
@@ -1652,7 +1069,7 @@ public sealed partial class PixelateDialog : DialogBase
         ToolTip.SetShowOnDisabled(_optRun, true);
         Ui.KeepFillOnHover(_optRun, DangerClass);
         // 도는 동안 우클릭: 남은 프리셋까지 모두 취소.
-        PopupMenus.Attach(_optRun, () => _optCts is null ? null : [MenuCommand(UiStrings.Pixelate_Opt_CancelAll, VectorIcon.X, CancelAllOptimize)]);
+        PopupMenus.Attach(_optRun, () => !_runner.IsRunning ? null : [MenuCommand(UiStrings.Pixelate_Opt_CancelAll, VectorIcon.X, CancelAllOptimize)]);
         var optSettings = Ui.IconButton(VectorIcon.SlidersHorizontal, UiStrings.Pixelate_Opt_Settings, (_, _) => OpenOptimizeSettings());
         _optRevert = Ui.IconButton(VectorIcon.Undo2, UiStrings.Pixelate_Opt_RevertTip, (_, _) => RevertOptimize());
         _optText = new TextBlock { Foreground = AppTheme.TextBrush, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(6, 0), TextTrimming = TextTrimming.CharacterEllipsis };
@@ -1789,6 +1206,14 @@ public sealed partial class PixelateDialog : DialogBase
         // 원본을 넣기 전에도 체크한 프리셋 칸을 자리 잡아 둔다.
         RebuildTiles();
         _autoOptimizePending = input is not null && _optAuto.On();
+        _runner.JobStarted += (job, index, count) => OnOptimizePresetStarted((job.Spec.Name, index + 1, count, job.Spec.Target));
+        _runner.SourceReady += (job, src) => _optRunningFull = (src, job.Settings);
+        _runner.Progress += OnOptimizeProgress;
+        _runner.JobSkipped += _ => { if (!_optSingle) OnOptimizePresetSkipped(); };
+        _runner.JobDone += run => { if (!_optSingle) OnOptimizePresetDone(run); };
+        _runner.Finished += (runs, count, elapsed) => OnOptimizeFinished(runs, count, elapsed, _optSingle);
+        _runner.NoSprite += () => EndOptimize(UiStrings.Pixelate_Status_NoSprite);
+        _runner.Failed += message => EndOptimize(UiStrings.FormatPixelate_Status_Error(message: message));
         Opened += (_, _) =>
         {
             if (_openedOnce) return;
@@ -1866,17 +1291,9 @@ public sealed partial class PixelateDialog : DialogBase
             }
             LoadSettings(s);
         }
-        _manualRegions = null;
-        _appliedFrames = null;
+        // 원본에서 나온 준비 상태(준비 결과·적용한 나누기·고친 슬롯·고친 외곽선)는 그 원본의 것 — 원본을 바꾸면 비운다.
+        _session.Reset();
         _input = input;
-        _prepared = null;
-        lock (_sources)
-        {
-            _sources.Clear();
-            _preparing.Clear();
-        }
-        // 고친 외곽선은 그 원본의 것 — 원본을 바꾸면 비운다.
-        _outlineEdits = null;
         _outlineReset.IsEnabled = false;
         _previewSourcePending = null;
         _detected = null;
@@ -2140,7 +1557,7 @@ public sealed partial class PixelateDialog : DialogBase
             _bgSpecks.Value = Math.Clamp(bg.RemoveSpecks, 0, 10000);
 
             var fr = s.Frames;
-            _manualRegions = fr.ManualRegions;
+            _session.ManualRegions = fr.ManualRegions;
             _frMode.SelectedIndex = Index(fr.Mode);
             _frCols.Value = Math.Clamp(fr.Columns, 1, PixelateInput.MaxGridCells);
             _frRows.Value = Math.Clamp(fr.Rows, 1, PixelateInput.MaxGridCells);
@@ -2258,9 +1675,9 @@ public sealed partial class PixelateDialog : DialogBase
                 MergeDistance = I(_frMergeDist),
                 Align = At<FrameAlign>(_frAlign),
                 CommonCanvas = _frCommon.On(),
-                ManualRegions = _manualRegions,
+                ManualRegions = _session.ManualRegions,
                 // 원본 격자(움직이는 그림·영상의 프레임) 그대로 나누면 프레임마다 칸 그대로·같은 칸 크기
-                SourceFrames = _input is { Frames: > 1 } source && _manualRegions is null && At<FrameSplitMode>(_frMode) == FrameSplitMode.Grid
+                SourceFrames = _input is { Frames: > 1 } source && _session.ManualRegions is null && At<FrameSplitMode>(_frMode) == FrameSplitMode.Grid
                                && I(_frCols) == source.Columns && I(_frRows) == source.Rows ? source.Frames : 0,
             },
             Grid = new PixelGridSettings
@@ -2466,9 +1883,7 @@ public sealed partial class PixelateDialog : DialogBase
     private void ShowSampledFrames()
     {
         int samples = (int)_crSampleFrames.NumValue();
-        int count = 0;
-        if (_appliedFrames?.ManualRegions is { } regions)
-            count = _appliedFrames.SourceFrames > 0 ? Math.Min(_appliedFrames.SourceFrames, regions.Count) : regions.Count;
+        int count = _session.AppliedFrameCount;
         _sourceView.SetSampled(samples > 0 && count > samples ? PixelateOptimizer.SampleIndices(count, samples) : []);
     }
 
@@ -2573,18 +1988,10 @@ public sealed partial class PixelateDialog : DialogBase
         UpdateSaveState();
     }
 
-    /// <summary>준비·최적화에는 화면의 미적용 나누기 값 대신 마지막으로 적용한 슬롯을 사용한다.</summary>
-    private PixelateSettings WithAppliedFrames(PixelateSettings settings)
-        => _appliedFrames is { } applied
-            ? settings with { Frames = applied with { Align = settings.Frames.Align, CommonCanvas = settings.Frames.CommonCanvas } }
-            : settings;
-
     private void ApplyFrameSplit()
     {
         if (_input is null) return;
-        _manualRegions = null;
-        _appliedFrames = null;
-        _prepared = null;
+        _session.ResetFrames();
         RefreshOutline();
         UpdateSaveState();
         Rerun();
@@ -2592,37 +1999,22 @@ public sealed partial class PixelateDialog : DialogBase
 
     private void ResetManualFrames()
     {
-        if (_loading || _manualRegions is null) return;
-        _manualRegions = null;
+        if (_loading || _session.ManualRegions is null) return;
+        _session.ManualRegions = null;
         UpdateSaveState();
     }
 
     private void OnFrameEdited(int index, Rectangle rectangle)
     {
-        if (_prepared is null || _appliedFrames?.ManualRegions is not { } active || index < 0 || index >= active.Count) return;
-        // 편집 기준은 후보의 잘린 칸이 아닌 화면에 보이는 적용 슬롯이다.
-        var slots = active.ToArray();
-        slots[index] = new FrameSlot(rectangle.X, rectangle.Y, rectangle.Width, rectangle.Height);
-        _manualRegions = slots;
-        _appliedFrames = _appliedFrames with { ManualRegions = slots };
+        if (!_session.EditFrame(index, rectangle)) return;
         UpdateSaveState();
         Rerun();
     }
 
-    /// <summary>고친 외곽선을 <paramref name="src"/>에 붙인다(크기가 다른 준비 결과면 뗀다). 작업 스레드에서도 부른다.</summary>
-    private PixelateSource WithOutlineEdits(PixelateSource src)
-    {
-        var edits = _outlineEdits;
-        src.OutlineEdits = edits is not null && edits.Width == src.Cleaned.Width && edits.Height == src.Cleaned.Height ? edits : null;
-        return src;
-    }
-
-    /// <summary>고친 외곽선을 준비한 모든 원본에 붙이고 지우기 단추·원본 보기의 외곽선을 맞춘다.</summary>
+    /// <summary>고친 외곽선(<see cref="PixelateSourceSession.OutlineEdits"/>)이 바뀐 뒤: 지우기 단추·원본 보기의 외곽선을 맞춘다.</summary>
     private void ApplyOutlineEdits()
     {
-        lock (_sources)
-            foreach (var s in _sources) WithOutlineEdits(s);
-        _outlineReset.IsEnabled = _outlineEdits is not null;
+        _outlineReset.IsEnabled = _session.OutlineEdits is not null;
         RefreshOutline();
     }
 
@@ -2632,11 +2024,7 @@ public sealed partial class PixelateDialog : DialogBase
     /// </summary>
     private void OnOutlinePainted(IReadOnlyList<(int X, int Y)> centers, int radius, sbyte value)
     {
-        if (_prepared is not { } src) return;
-        int width = src.Cleaned.Width, height = src.Cleaned.Height;
-        var basis = _outlineEdits is { } old && old.Width == width && old.Height == height ? old : OutlineEdits.Empty(width, height);
-        var edits = basis.Paint(centers, radius, value);
-        _outlineEdits = edits.IsEmpty ? null : edits;
+        if (!_session.PaintOutline(centers, radius, value)) return;
         ApplyOutlineEdits();
         _status.Text = UiStrings.Pixelate_OutlineEdited;
     }
@@ -2644,8 +2032,8 @@ public sealed partial class PixelateDialog : DialogBase
     /// <summary>'외곽선 고친 것 모두 지우기': 자동으로 찾은 외곽선으로 되돌린다(정리하기를 눌러야 결과에 반영).</summary>
     private void ResetOutlineEdits()
     {
-        if (_outlineEdits is null) return;
-        _outlineEdits = null;
+        if (_session.OutlineEdits is null) return;
+        _session.OutlineEdits = null;
         ApplyOutlineEdits();
         _status.Text = UiStrings.Pixelate_OutlineEdited;
     }
@@ -2657,19 +2045,19 @@ public sealed partial class PixelateDialog : DialogBase
     private void RefreshOutline()
     {
         int gen = ++_outlineGen;
-        if (!_outlineEdit.On() || _prepared is not { } src)
+        if (!_outlineEdit.On() || _session.Prepared is not { } src)
         {
             _sourceView.SetOutline(null, null, 0, 0);
             return;
         }
-        WithOutlineEdits(src);
+        _session.Attach(src);
         Task.Run(() =>
         {
             var auto = src.AutoOutline();
             var mask = src.Outline();
             Dispatcher.UIThread.Post(() =>
             {
-                if (gen == _outlineGen && ReferenceEquals(_prepared, src))
+                if (gen == _outlineGen && ReferenceEquals(_session.Prepared, src))
                     _sourceView.SetOutline(auto, mask, src.Cleaned.Width, src.Cleaned.Height);
             });
         });
@@ -2689,7 +2077,7 @@ public sealed partial class PixelateDialog : DialogBase
         _cts?.Cancel();
         var cts = _cts = new CancellationTokenSource();
         int gen = ++_generation;
-        var settings = WithAppliedFrames(ReadSettings());
+        var settings = _session.WithAppliedFrames(ReadSettings());
         StopOptimize();
         _candidates.Clear();
         _optimized.Clear();
@@ -2704,7 +2092,7 @@ public sealed partial class PixelateDialog : DialogBase
         {
             try
             {
-                var src = SourceFor(image, settings);
+                var src = _session.Get(image, settings);
                 cts.Token.ThrowIfCancellationRequested();
                 var auto = settings.Grid with { Mode = GridMode.Auto, ScaleAdjust = 0, Source = Pixelator.ScaleSourceFor(settings) };
                 var detected = src.Split.Frames.Count == 0 ? null : Pixelator.DetectGrid(src, auto, settings.Palette.OutlineDarkness);
@@ -2752,28 +2140,23 @@ public sealed partial class PixelateDialog : DialogBase
         {
             var panel = PanelPreset();
             panel.Name = UiStrings.Pixelate_CurrentSettings;
-            runs.Add(new PresetRun(panel, panel.Name, _current, null, WithAppliedFrames(ReadSettings()), Modified: true, AsIs: true));
+            runs.Add(new PresetRun(panel, panel.Name, _current, null, _session.WithAppliedFrames(ReadSettings()), Modified: true, AsIs: true));
         }
         StartOptimize(runs, single: false);
     }
 
     private void OnPrepared(PixelateSource src, GridFit? detected, ScaleEstimate estimate, OutlineFit fit)
     {
-        _prepared = src;
-        _appliedFrames ??= src.FrameSettings with { ManualRegions = src.Split.Frames.Select(f =>
-        {
-            var r = f.Slot;
-            return new FrameSlot(r.X, r.Y, r.Width, r.Height);
-        }).ToArray() };
+        _session.SetPrepared(src);
         _detected = detected;
         _sourceView.SetImage(_input!.Image, src.Cleaned);
         RefreshOutline();
-        _sourceView.SetFrames(_appliedFrames.ManualRegions!.Select(r => new Rectangle(r.X, r.Y, r.Width, r.Height)).ToArray());
+        _sourceView.SetFrames(_session.AppliedRects());
         ShowSampledFrames();
         _bgInfo.Text = src.Background.UsedAlpha
             ? UiStrings.Pixelate_Bg_InfoAlpha
             : UiStrings.FormatPixelate_Bg_InfoColor(color: src.Background.Color?.ToHex() ?? "", tolerance: src.Background.Tolerance.ToString("0.#", CultureInfo.CurrentCulture));
-        _frInfo.Text = UiStrings.FormatPixelate_Frames_Info(count: _appliedFrames.ManualRegions!.Count);
+        _frInfo.Text = UiStrings.FormatPixelate_Frames_Info(count: _session.AppliedFrames!.ManualRegions!.Count);
         _grInfo.Text = detected is null ? "" : UiStrings.FormatPixelate_Grid_Info(
             scale: detected.DetectedScale.ToString("0.##", CultureInfo.CurrentCulture),
             x: detected.Offset.X.ToString("0.#", CultureInfo.CurrentCulture),
@@ -2946,12 +2329,12 @@ public sealed partial class PixelateDialog : DialogBase
     /// </summary>
     private PendingTile Idle(OptimizePreset preset)
     {
-        bool running = _optCts is not null && _singlePending is null && preset.Name == _runningName;
+        bool running = _runner.IsRunning && _singlePending is null && preset.Name == _runningName;
         var tile = Pending(preset.Name, running, idle: true);
         PopupMenus.Attach(tile, () => [MenuCommand(UiStrings.Pixelate_Opt_RunPreset, VectorIcon.Sparkles, () =>
         {
-            if (_optCts is null && _appliedFrames is not null && _opt.OptimizePresets.Contains(preset)) StartOptimize([SavedRun(preset)], single: true);
-        }, _optCts is null && _appliedFrames is not null)]);
+            if (!_runner.IsRunning && _session.AppliedFrames is not null && _opt.OptimizePresets.Contains(preset)) StartOptimize([SavedRun(preset)], single: true);
+        }, !_runner.IsRunning && _session.AppliedFrames is not null)]);
         tile.PointerPressed += (_, e) =>
         {
             if (tile.IsRunning || !e.GetCurrentPoint(tile).Properties.IsLeftButtonPressed) return;
@@ -3059,7 +2442,7 @@ public sealed partial class PixelateDialog : DialogBase
         if (_fullLiveCts is not null || _optRunningFull is not { } full) return;
         var cts = _fullLiveCts = new CancellationTokenSource();
         var token = cts.Token;
-        int gen = _optGeneration;
+        int gen = _runner.Generation;
         var s = best.Settings;
         var settings = s with { Frames = s.Frames with { ManualRegions = full.Settings.Frames.ManualRegions, SourceFrames = full.Settings.Frames.SourceFrames } };
         var src = full.Source;
@@ -3068,7 +2451,7 @@ public sealed partial class PixelateDialog : DialogBase
             PixelateResult? r = null;
             try
             {
-                r = Pixelator.Run(src.Matches(settings) ? src : WithOutlineEdits(PixelateSource.Prepare(src.Original, settings)), settings, token);
+                r = Pixelator.Run(src.Matches(settings) ? src : _session.Attach(PixelateSource.Prepare(src.Original, settings)), settings, token);
             }
             catch (OperationCanceledException)
             {
@@ -3082,7 +2465,7 @@ public sealed partial class PixelateDialog : DialogBase
                 // 그동안 취소했으면(최적화 끝·프리셋 바뀜) 버린다.
                 if (!ReferenceEquals(_fullLiveCts, cts)) return;
                 _fullLiveCts = null;
-                if (gen != _optGeneration || _optCts is null || !_watchingLive || !ReferenceEquals(_optRunningFull?.Source, src)) return;
+                if (gen != _runner.Generation || !_runner.IsRunning || !_watchingLive || !ReferenceEquals(_optRunningFull?.Source, src)) return;
                 if (r is not null)
                 {
                     Select(WithColorEdits(best with { Settings = settings, Result = r }));
@@ -3173,7 +2556,7 @@ public sealed partial class PixelateDialog : DialogBase
         {
             items.Add(new Separator());
             items.Add(MenuCommand(UiStrings.Pixelate_Opt_RerunPreset, VectorIcon.Sparkles, () => RerunTile(optimized),
-                _optCts is null && _input is not null && (optimized.Spec.Modified || _opt.OptimizePresets.Contains(optimized.Spec.Owner!))));
+                !_runner.IsRunning && _input is not null && (optimized.Spec.Modified || _opt.OptimizePresets.Contains(optimized.Spec.Owner!))));
         }
         return items;
     }
@@ -3185,8 +2568,8 @@ public sealed partial class PixelateDialog : DialogBase
     private IEnumerable<object>? SourceMenu()
     {
         if (_input is not { } input || _picking || _outlineEdit.On()) return null;
-        bool cleaned = _sourceView.ShowAlt && _prepared?.Cleaned is not null;
-        var image = cleaned ? _prepared!.Cleaned! : input.Image;
+        bool cleaned = _sourceView.ShowAlt && _session.Prepared?.Cleaned is not null;
+        var image = cleaned ? _session.Prepared!.Cleaned! : input.Image;
         var baseName = cleaned ? $"{SaveBaseName()}_{UiStrings.Pixelate_Save_CleanedSuffix}" : SaveBaseName();
         var items = new List<object>();
         // 메뉴 키로 열면 마지막 우클릭 자리를 쓰지 않도록 한 번 읽고 지운다.
@@ -3316,7 +2699,7 @@ public sealed partial class PixelateDialog : DialogBase
         _largeWarning.Text = note ?? (_largeWarning.IsVisible ? UiStrings.FormatPixelate_Result_Large(width: r.Size.Width, height: r.Size.Height) : "");
         _palInfo.Text = UiStrings.FormatPixelate_Pal_Info(count: r.Palette.Count);
         var frames = r.CommonFrames();
-        var source = _input is { } input ? FindSource(input.Image, r.Settings) : null;
+        var source = _input is { } input ? _session.Find(input.Image, r.Settings) : null;
         _preview.SetFrames(frames, r.CommonExcludedFrames(), source, r.Maps, r.Frames.All(f => f.Size == r.Size));
         if (source is null) LoadPreviewSource(r.Settings);
         // 썸네일은 한 번 만들어 두 띠가 함께 쓴다(옛 썸네일은 두 띠가 새것으로 바꾼 뒤 정리).
@@ -3619,7 +3002,7 @@ public sealed partial class PixelateDialog : DialogBase
 
     /// <summary>
     /// 색 판정 줄: 고른 후보 결과의 픽셀 (<paramref name="x"/>, <paramref name="y"/>)(프레임 좌표)을 같은 설정으로 다시 돌려 단계별 색을 모은다
-    /// (<see cref="Pixelator.TracePixel"/> — 백그라운드, 새로 누르면 앞 계산은 취소). 준비 결과는 그 설정과 맞는 준비 결과(<see cref="SourceFor"/>), 없으면 새로 준비해 둔다.
+    /// (<see cref="Pixelator.TracePixel"/> — 백그라운드, 새로 누르면 앞 계산은 취소). 준비 결과는 그 설정과 맞는 준비 결과(<see cref="PixelateSourceSession.Get"/>), 없으면 새로 준비해 둔다.
     /// 끝났을 때 고른 후보 결과가 바뀌었으면 보이지 않는다.
     /// </summary>
     private void ShowTrace(int frame, int x, int y)
@@ -3634,7 +3017,7 @@ public sealed partial class PixelateDialog : DialogBase
         {
             try
             {
-                var src = SourceFor(image, r.Settings);
+                var src = _session.Get(image, r.Settings);
                 cts.Token.ThrowIfCancellationRequested();
                 var trace = Pixelator.TracePixel(src, r, frame, x, y, cts.Token);
                 Dispatcher.UIThread.Post(() =>
@@ -3661,81 +3044,6 @@ public sealed partial class PixelateDialog : DialogBase
         _trace.Clear();
     }
 
-    /// <summary><paramref name="image"/>(지금 원본)으로 <paramref name="s"/>의 배경 지우기·프레임 나누기 설정대로 준비한 결과(<see cref="_sources"/>), 없으면 null.</summary>
-    private PixelateSource? FindSource(PixelImage image, PixelateSettings s)
-    {
-        lock (_sources) return FindSourceLocked(image, s);
-    }
-
-    /// <summary><see cref="FindSource"/>를 잠근 채로: 찾으면 가장 최근에 쓴 것으로(목록 끝으로) 옮긴다.</summary>
-    private PixelateSource? FindSourceLocked(PixelImage image, PixelateSettings s)
-    {
-        int i = _sources.FindIndex(x => ReferenceEquals(x.Original, image) && x.Matches(s));
-        if (i < 0) return null;
-        var hit = _sources[i];
-        if (i != _sources.Count - 1)
-        {
-            _sources.RemoveAt(i);
-            _sources.Add(hit);
-        }
-        return hit;
-    }
-
-    /// <summary>
-    /// <paramref name="s"/>에 쓸 준비 결과: 이미 준비한 것이 있으면 그것, 없으면 준비해 <see cref="_sources"/>에 더한다(작업 스레드에서 불러도 됨 — 준비는 잠그지 않고 하고,
-    /// 같은 설정을 준비하는 중이면 그 준비를 기다려 같은 결과를 쓴다 — <see cref="_preparing"/>). 새로 더할 때 고친 외곽선(<see cref="_outlineEdits"/>)을 붙인다 —
-    /// 이미 더한 것은 <see cref="ApplyOutlineEdits"/>가 맞춘다. 준비하다 실패하면 그 예외를 기다리던 쪽에도 던지고, 다음에 부르면 다시 준비한다.
-    /// </summary>
-    private PixelateSource SourceFor(PixelImage image, PixelateSettings s)
-    {
-        Lazy<PixelateSource> work;
-        lock (_sources)
-        {
-            if (FindSourceLocked(image, s) is { } hit) return hit;
-            var key = PixelateSource.KeyFor(image, s);
-            if (!_preparing.TryGetValue(key, out var pending))
-            {
-                Lazy<PixelateSource>? mine = null;
-                mine = new Lazy<PixelateSource>(() => Make(key, mine!), LazyThreadSafetyMode.ExecutionAndPublication);
-                _preparing[key] = pending = mine;
-            }
-            work = pending;
-        }
-        return work.Value;
-
-        PixelateSource Make((PixelImage Image, BackgroundSettings Background, FrameSettings Frames) key, Lazy<PixelateSource> mine)
-        {
-            // 준비 중 목록에서 뺀다(아직 이 준비가 들어 있을 때만 true — 그동안 원본을 바꿔 비웠으면 false).
-            bool Forget()
-            {
-                if (!_preparing.TryGetValue(key, out var current) || !ReferenceEquals(current, mine)) return false;
-                _preparing.Remove(key);
-                return true;
-            }
-            PixelateSource made;
-            try
-            {
-                made = PixelateSource.Prepare(image, s);
-            }
-            catch
-            {
-                lock (_sources) Forget();
-                throw;
-            }
-            // 준비 중 목록에서 빼는 것과 결과 목록에 더하는 것을 한 번에 잠가, 그 사이에 같은 설정을 다시 준비하지 않게.
-            lock (_sources)
-            {
-                WithOutlineEdits(made);
-                if (Forget())
-                {
-                    _sources.Add(made);
-                    if (_sources.Count > MaxSources) _sources.RemoveAt(0);
-                }
-            }
-            return made;
-        }
-    }
-
     /// <summary>
     /// 고른 후보의 배경 지우기·프레임 나누기 설정으로 준비한 결과가 아직 없을 때(최적화가 스티커 테두리 등을 바꿔 다시 준비한 시도): 뒤에서 준비해, 끝났을 때 고른 후보가
     /// 여전히 그 설정이면 큰 미리보기의 원본 쪽을 그 그림으로 바꾼다. 그동안 원본 쪽은 비워 둔다(다른 설정의 원본을 보이지 않게).
@@ -3749,7 +3057,7 @@ public sealed partial class PixelateDialog : DialogBase
         {
             try
             {
-                var src = SourceFor(image, s);
+                var src = _session.Get(image, s);
                 Dispatcher.UIThread.Post(() =>
                 {
                     if (_previewSourcePending == (s.Background, s.Frames)) _previewSourcePending = null;
@@ -3782,7 +3090,7 @@ public sealed partial class PixelateDialog : DialogBase
     /// </summary>
     private void PickCell(CellHover h, bool keep)
     {
-        if (LiveEditBlocked() || _selected is not { } sel || _prepared is not { } src || !src.Matches(sel.Result.Settings) || h.Frame >= sel.Result.Maps.Count) return;
+        if (LiveEditBlocked() || _selected is not { } sel || _session.Prepared is not { } src || !src.Matches(sel.Result.Settings) || h.Frame >= sel.Result.Maps.Count) return;
         var color = Pixelator.CellColor(src, h.Frame, sel.Result.Maps[h.Frame].Layout(), h.Column, h.Row, sel.Result.Settings.Downsample);
         if (color.A == 0)
         {
@@ -3828,9 +3136,6 @@ public sealed partial class PixelateDialog : DialogBase
         public OptimizedTile? Replace { get; init; }
     }
 
-    /// <summary>끝난(취소면 그때까지 돈) 프리셋 하나의 최적화: 돌린 것, 바꿔 본 항목, 준비한 원본, 결과.</summary>
-    private sealed record OptimizeRun(PresetRun Spec, OptimizeParam Params, PixelateSource Source, PixelateOptimizeResult Result);
-
     /// <summary>
     /// 프리셋 후보 칸: 돌린 것(이름·값·속한 프리셋), 멈춘 까닭, 바꿔 본 항목(없으면 설정 그대로 한 번),
     /// 최적화 결과 한 줄과 돌던 동안의 점수 그래프(설정 그대로면 둘 다 null).
@@ -3839,7 +3144,7 @@ public sealed partial class PixelateDialog : DialogBase
     {
         public string Name => Spec.Name;
 
-        public static OptimizedTile Of(OptimizeRun run, GraphData? graph)
+        public static OptimizedTile Of(PixelateRunDone<PresetRun> run, GraphData? graph)
         {
             var spec = run.Spec with { Replace = null };
             return spec.AsIs
@@ -3850,7 +3155,7 @@ public sealed partial class PixelateDialog : DialogBase
     }
 
     /// <summary>끝난 프리셋마다 돌던 동안의 점수 그래프(<see cref="OnOptimizePresetDone"/>가 남기고 <see cref="OnOptimizeFinished"/>가 칸에 붙인 뒤 비움).</summary>
-    private readonly Dictionary<OptimizeRun, GraphData> _runGraphs = new(ReferenceEqualityComparer.Instance);
+    private readonly Dictionary<PixelateRunDone<PresetRun>, GraphData> _runGraphs = new(ReferenceEqualityComparer.Instance);
 
     /// <summary>
     /// 크게 보기 위 줄 가운데의 최적화 정보: 도는 칸을 보는 중이면 진행 줄(돌림·시도·최고 점수)과 이 프리셋을 돈 시간, 점수 그래프(따라 그림),
@@ -3859,14 +3164,14 @@ public sealed partial class PixelateDialog : DialogBase
     /// <param name="reloadGraph">그래프도 다시 넣는지(아니면 글만 — 도는 동안 그래프는 <see cref="ZoomOverlay.AddGraphPoint"/>로 한 점씩).</param>
     private void UpdateZoomOptInfo(bool reloadGraph = true)
     {
-        bool live = _watchingLive && _optCts is not null;
+        bool live = _watchingLive && _runner.IsRunning;
         var tile = !live && _selected is { } c ? _optimized.GetValueOrDefault(c) : null;
         string text = live
             ? UiStrings.FormatPixelate_Zoom_OptRunning(progress: _optText.Text ?? "",
                 seconds: _optPresetClock.Elapsed.TotalSeconds.ToString("0.0", CultureInfo.CurrentCulture))
             : tile?.Summary ?? "";
         // 바깥 그래프도 고른 후보의 그래프를 보인다. 진행 중에는 실행 그래프를 건드리지 않는다.
-        if (_optCts is null)
+        if (!_runner.IsRunning)
         {
             var selectedGraph = _selected is { } chosen && _candidates.Contains(chosen)
                 ? _optimized.GetValueOrDefault(chosen)?.Graph : null;
@@ -3882,7 +3187,7 @@ public sealed partial class PixelateDialog : DialogBase
     /// <summary>현재 원본에 속한 고른 후보가 실제 최적화 예산을 다 쓴 경우만 이어 돌릴 수 있다.</summary>
     private (PixelateCandidate Candidate, OptimizedTile Tile)? ContinueCandidate()
     {
-        if (_input is null || _appliedFrames is null || _optCts is not null || _selected is not { } c
+        if (_input is null || _session.AppliedFrames is null || _runner.IsRunning || _selected is not { } c
             || !_candidates.Contains(c) || !_optimized.TryGetValue(c, out var tile)
             || tile.Reason is not (OptimizeStop.Trials or OptimizeStop.Time)
             || tile.Params == OptimizeParam.None || tile.Spec.AsIs) return null;
@@ -3970,7 +3275,7 @@ public sealed partial class PixelateDialog : DialogBase
         foreach (var b in new[] { rename, copy, delete }) ToolTip.SetShowOnDisabled(b, true);
         void UpdatePresetButtons()
         {
-            bool idle = _optCts is null && Selected() is not null;
+            bool idle = !_runner.IsRunning && Selected() is not null;
             rename.IsEnabled = copy.IsEnabled = idle;
             delete.IsEnabled = idle && _opt.OptimizePresets.Count > 1;
         }
@@ -4080,7 +3385,7 @@ public sealed partial class PixelateDialog : DialogBase
     /// </summary>
     private void UpdateOptimizeButtons()
     {
-        bool running = _optCts is not null;
+        bool running = _runner.IsRunning;
         bool any = _opt.OptimizePresets.Any(p => p.Enabled);
         _optRun.Content = Ui.IconLabel(running ? VectorIcon.X : VectorIcon.Sparkles, running ? UiStrings.Pixelate_Opt_Cancel : UiStrings.Pixelate_Opt_Toggle);
         _optRun.IsEnabled = _input is not null && (running || any);
@@ -4149,21 +3454,20 @@ public sealed partial class PixelateDialog : DialogBase
     /// </summary>
     private void OnOptimizeClicked()
     {
-        if (_optCts is null)
+        if (!_runner.IsRunning)
         {
             StartOptimize();
             return;
         }
-        if (_optRunCts is { } runs && _optRunIndex >= 0 && _optRunIndex < runs.Count) runs[_optRunIndex].Cancel();
-        else _optCts.Cancel();
+        _runner.CancelCurrent();
         _optRun.IsEnabled = false;
     }
 
     /// <summary>남은 프리셋까지 모두 멈춘다(그때까지 돈 프리셋의 결과는 보임 — 끝나면 단추가 다시 켜짐).</summary>
     private void CancelAllOptimize()
     {
-        if (_optCts is null) return;
-        _optCts.Cancel();
+        if (!_runner.IsRunning) return;
+        _runner.CancelAll();
         _optRun.IsEnabled = false;
     }
 
@@ -4181,9 +3485,9 @@ public sealed partial class PixelateDialog : DialogBase
     /// </summary>
     private void RunCurrent()
     {
-        if (_input is null || _optCts is not null || _appliedFrames is null) return;
+        if (_input is null || _runner.IsRunning || _session.AppliedFrames is null) return;
         var panel = PanelPreset();
-        var settings = WithAppliedFrames(ReadSettings());
+        var settings = _session.WithAppliedFrames(ReadSettings());
         _panelEdited = false;
         if (_current is { } saved && !ReferenceEquals(saved, _draft) && saved.SameValues(panel))
         {
@@ -4210,13 +3514,13 @@ public sealed partial class PixelateDialog : DialogBase
     /// </summary>
     private void PreviewGrid()
     {
-        if (_input is null || _optCts is not null || _appliedFrames is null) return;
+        if (_input is null || _runner.IsRunning || _session.AppliedFrames is null) return;
         var panel = PanelPreset();
         panel.Name = UiStrings.Pixelate_Grid_Preview;
         _panelEdited = false;
         _showGrid.IsChecked = true;
         bool gridFirst = panel.GridFirst && !panel.LockGrid;
-        StartOptimize([new PresetRun(panel, panel.Name, _current, null, WithAppliedFrames(ReadSettings()), Modified: true, AsIs: !gridFirst, GridOnly: gridFirst)],
+        StartOptimize([new PresetRun(panel, panel.Name, _current, null, _session.WithAppliedFrames(ReadSettings()), Modified: true, AsIs: !gridFirst, GridOnly: gridFirst)],
             single: true);
     }
 
@@ -4233,17 +3537,17 @@ public sealed partial class PixelateDialog : DialogBase
             return;
         }
         var s = spec.Settings;
-        StartOptimize([spec with { Target = null, Settings = WithAppliedFrames(s with { Palette = s.Palette with { PinnedColors = _pinned, ExcludedColors = _excluded } }) }], single: true);
+        StartOptimize([spec with { Target = null, Settings = _session.WithAppliedFrames(s with { Palette = s.Palette with { PinnedColors = _pinned, ExcludedColors = _excluded } }) }], single: true);
     }
 
     /// <summary>목록 프리셋을 저장한 시작 설정 그대로 돌리기(찾은 설정을 그 프리셋에 써 넣음).</summary>
-    private PresetRun SavedRun(OptimizePreset p) => new(p.Clone(p.Name), p.Name, p, p, WithAppliedFrames(p.StartSettings()), Modified: false);
+    private PresetRun SavedRun(OptimizePreset p) => new(p.Clone(p.Name), p.Name, p, p, _session.WithAppliedFrames(p.StartSettings()), Modified: false);
 
     /// <summary>자동 최적화 단추: 체크한 프리셋을 모두 저장한 시작 설정으로 돌려 후보 줄을 프리셋마다 1위 하나로 새로 채운다.</summary>
     private void StartOptimize() => StartOptimize([.. _opt.OptimizePresets.Where(p => p.Enabled).Select(SavedRun)], single: false);
 
     /// <summary>
-    /// 프리셋 최적화를 배경에서 하나씩 돌린다(<see cref="PresetRun"/>마다 자기 시작 설정·칸별 최적화·예산·점수 기준).
+    /// 프리셋 최적화를 배경에서 하나씩 돌린다(<see cref="_runner"/> — <see cref="PresetRun"/>마다 자기 시작 설정·칸별 최적화·예산·점수 기준, 배경 지우기·프레임 나누기가 같으면 준비한 원본을 함께 씀).
     /// <paramref name="single"/>(정리하기·다시 돌리기)이면 후보 줄은 그대로 두고 그 칸 테두리에 노란 선을 돌리며 돌린다 — 같은 이름 칸이 없으면 맨 앞에 빈 칸을 먼저 만들고
     /// 끝나면 그 자리에 결과, 있으면 끝나면 그 칸만 바꾼다.
     /// 아니면(자동 최적화) 돌던 후보 만들기를 멈추고(결과가 섞이지 않게), 후보 줄을 돌릴 프리셋 칸(대기·최적화 중)으로 바꿔 프리셋이 끝날 때마다 그 1위로 채운다.
@@ -4252,10 +3556,10 @@ public sealed partial class PixelateDialog : DialogBase
     /// </summary>
     private void StartOptimize(List<PresetRun> runs, bool single)
     {
-        if (_optCts is not null || _input is not { } input) return;
+        if (_runner.IsRunning || _input is not { } input) return;
         SetRunPending(false);
         // 첫 준비가 아직 끝나지 않았다면 그 결과의 슬롯을 기다린다. 프리셋마다 독립적으로 최초 분할하지 않는다.
-        if (_appliedFrames is null)
+        if (_session.AppliedFrames is null)
         {
             _autoOptimizePending = true;
             if (_cts is null || _cts.IsCancellationRequested) Rerun();
@@ -4263,19 +3567,16 @@ public sealed partial class PixelateDialog : DialogBase
         }
         if (runs.Count == 0) return;
         // 설정 그대로(AsIs — 처음 후보 줄·칸 나눠보기)면 바꿔 볼 항목 없이 시작 설정 한 번만.
-        var options = runs.Select(r => r.AsIs ? r.Values.Options() with { Params = OptimizeParam.None, GridFirst = false } : r.Values.Options()).ToList();
+        var jobs = runs.Select(r => new PixelateRunJob<PresetRun>(r, r.Settings,
+            r.AsIs ? r.Values.Options() with { Params = OptimizeParam.None, GridFirst = false } : r.Values.Options(), r.GridOnly)).ToList();
         _optPresetBackup.Clear();
         foreach (var r in runs)
             if (r.Target is { } t) _optPresetBackup.TryAdd(t, t.Settings);
         _cts?.Cancel();
         _generation++;
         var image = input.Image;
-        var cts = _optCts = new CancellationTokenSource();
-        // 프리셋마다 따로 멈출 수 있게(취소 단추 = 지금 도는 프리셋만, 모두 취소 = cts).
-        var runCts = runs.Select(_ => CancellationTokenSource.CreateLinkedTokenSource(cts.Token)).ToList();
-        _optRunCts = runCts;
-        _optRunIndex = 0;
-        int gen = ++_optGeneration;
+        _optSingle = single;
+        _runner.Start(jobs, s => _session.Get(image, s));
         _optRevertTo = ReadSettings();
         _optGraph.Clear();
         _optDone = 0;
@@ -4302,85 +3603,21 @@ public sealed partial class PixelateDialog : DialogBase
         RebuildTiles();
         // 고른 칸을 다시 돌리면 그 칸을 누른 것과 같게 지금까지의 1위를 큰 미리보기에 따라 보인다(고른 채로 중간 결과가 안 보이지 않게).
         if (single && _tiles.Children.OfType<CandidateTile>().Any(t => t.IsRunning && ReferenceEquals(t.Candidate, _selected))) WatchLive();
-        var clock = Stopwatch.StartNew();
-        Task.Run(() =>
-        {
-            var done = new List<OptimizeRun>();
-            // 프리셋마다 시작 설정이 다를 수 있다: 배경 지우기·프레임 나누기가 같으면 준비한 원본을 함께 쓴다(SourceFor).
-            try
-            {
-                for (int k = 0; k < runs.Count && !cts.IsCancellationRequested; k++)
-                {
-                    var run = runs[k];
-                    var token = runCts[k].Token;
-                    var running = (run.Name, k + 1, runs.Count, run.Target);
-                    Dispatcher.UIThread.Post(() => { if (gen == _optGeneration) OnOptimizePresetStarted(running); });
-                    PixelateSource src;
-                    PixelateOptimizeResult result;
-                    try
-                    {
-                        src = SourceFor(image, run.Settings);
-                        token.ThrowIfCancellationRequested();
-                        var full = (src, run.Settings);
-                        Dispatcher.UIThread.Post(() => { if (gen == _optGeneration) _optRunningFull = full; });
-                        if (src.Split.Frames.Count == 0)
-                        {
-                            Dispatcher.UIThread.Post(() => { if (gen == _optGeneration) EndOptimize(UiStrings.Pixelate_Status_NoSprite); });
-                            return;
-                        }
-                        // 도중에 이 프리셋만 멈추면 그때까지 찾은 1위를 돌려준다(멈춤 까닭 = 취소).
-                        result = run.GridOnly
-                            ? PixelateOptimizer.RunGrid(src, run.Settings, options[k], p => Dispatcher.UIThread.Post(() => { if (gen == _optGeneration) OnOptimizeProgress(p); }), token)
-                            : PixelateOptimizer.Run(src, run.Settings, options[k], p => Dispatcher.UIThread.Post(() => { if (gen == _optGeneration) OnOptimizeProgress(p); }), token);
-                    }
-                    catch (OperationCanceledException) when (!cts.IsCancellationRequested)
-                    {
-                        // 첫 시도 전(또는 뽑아서 찾은 1위를 모든 프레임에 적용하는 중)에 이 프리셋만 멈춤: 결과 없이 건너뛰고 다음 프리셋으로.
-                        if (!single) Dispatcher.UIThread.Post(() => { if (gen == _optGeneration) OnOptimizePresetSkipped(); });
-                        continue;
-                    }
-                    var completed = new OptimizeRun(run, run.GridOnly ? options[k].Params & OptimizeParam.Grid : options[k].Params, src, result);
-                    done.Add(completed);
-                    if (!single) Dispatcher.UIThread.Post(() => { if (gen == _optGeneration) OnOptimizePresetDone(completed); });
-                }
-                Dispatcher.UIThread.Post(() => { if (gen == _optGeneration) OnOptimizeFinished(done, runs.Count, clock.Elapsed, single); });
-            }
-            catch (OperationCanceledException)
-            {
-                Dispatcher.UIThread.Post(() =>
-                {
-                    if (gen != _optGeneration) return;
-                    if (done.Count > 0) OnOptimizeFinished(done, runs.Count, clock.Elapsed, single);
-                    else EndOptimize(UiStrings.Pixelate_Opt_Stop_Cancelled);
-                });
-            }
-            catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or IndexOutOfRangeException or AggregateException)
-            {
-                var message = ex is AggregateException agg ? agg.Flatten().InnerExceptions[0].Message : ex.Message;
-                Dispatcher.UIThread.Post(() => { if (gen == _optGeneration) EndOptimize(UiStrings.FormatPixelate_Status_Error(message: message)); });
-            }
-        });
     }
 
     /// <summary>돌던 최적화를 멈추고 결과는 버린다(설정을 바꿔 다시 돌릴 때·창을 닫을 때).</summary>
     private void StopOptimize()
     {
-        if (_optCts is null) return;
-        _optCts.Cancel();
-        _optGeneration++;
+        if (!_runner.Stop()) return;
         EndOptimize(UiStrings.Pixelate_Opt_Stop_Cancelled);
     }
 
     private void EndOptimize(string message, string? tip = null)
     {
-        _optCts?.Dispose();
-        _optCts = null;
+        _runner.End();
         _optRunningFull = null;
         CancelFullLivePreview();
         _fullLiveShown = false;
-        if (_optRunCts is { } runCts)
-            foreach (var c in runCts) c.Dispose();
-        _optRunCts = null;
         _runningName = null;
         _runningTile = null;
         UpdateZoomOptInfo();
@@ -4422,7 +3659,7 @@ public sealed partial class PixelateDialog : DialogBase
     }
 
     /// <summary>모든 프리셋을 돌리는 중 프리셋 하나가 끝남: 그 1위를 기다리던 칸 자리에 넣고(사용자가 고르지 않았으면 첫 결과를 고름) 그 설정을 프리셋에 써 넣는다.</summary>
-    private void OnOptimizePresetDone(OptimizeRun run)
+    private void OnOptimizePresetDone(PixelateRunDone<PresetRun> run)
     {
         _runGraphs[run] = _optGraph.Snapshot();
         WriteOptimized(run.Spec.Target, run.Result.Best.Settings);
@@ -4471,8 +3708,7 @@ public sealed partial class PixelateDialog : DialogBase
     {
         _optRunning = (running.Name, running.Index, running.Count);
         _optRunningTarget = running.Target;
-        // 이 프리셋부터 취소 단추가 이 돌림을 멈춘다(앞 프리셋을 멈춘 뒤 꺼 둔 단추를 다시 켬).
-        _optRunIndex = running.Index - 1;
+        // 이 프리셋부터 취소 단추가 이 돌림을 멈춘다(앞 프리셋을 멈춘 뒤 꺼 둔 단추를 다시 켬 — 돌림 번호는 _runner가 맞춤).
         UpdateOptimizeButtons();
         // 새 프리셋은 빈 칸에서 시작(앞 프리셋의 1위 그림이 남지 않게).
         _livePreview = null;
@@ -4541,7 +3777,7 @@ public sealed partial class PixelateDialog : DialogBase
     /// <paramref name="single"/>(정리하기·다시 돌리기)이면 다른 후보는 두고 같은 이름의 칸만 같은 자리에서 바꾼다(없으면 맨 앞에 — 돌기 시작할 때 만든 빈 칸 자리,
     /// '돌리지 않음' 칸을 돌렸으면 후보 칸 끝 — 그 칸 자리).
     /// </summary>
-    private void OnOptimizeFinished(IReadOnlyList<OptimizeRun> runs, int count, TimeSpan elapsed, bool single = false)
+    private void OnOptimizeFinished(IReadOnlyList<PixelateRunDone<PresetRun>> runs, int count, TimeSpan elapsed, bool single = false)
     {
         if (runs.Count == 0)
         {
@@ -4595,12 +3831,12 @@ public sealed partial class PixelateDialog : DialogBase
         // 하나만 돌린 칸(정리하기·다시 돌리기·이 프리셋만 돌리기)은 사용자가 직접 돌린 것이라 그 칸을 누른 것과 같게 고른 칸으로 친다.
         _userPicked = single;
         // 고른 후보의 준비한 원본(배경 지운 모습)을 불러온다.
-        if (sourceOf.GetValueOrDefault(best) is { } src && !ReferenceEquals(_prepared, src))
+        if (sourceOf.GetValueOrDefault(best) is { } src && !ReferenceEquals(_session.Prepared, src))
         {
-            _prepared = src;
+            _session.Prepared = src;
             _sourceView.SetImage(_input!.Image, src.Cleaned);
             RefreshOutline();
-            _sourceView.SetFrames(_appliedFrames!.ManualRegions!.Select(r => new Rectangle(r.X, r.Y, r.Width, r.Height)).ToArray());
+            _sourceView.SetFrames(_session.AppliedRects());
             ShowSampledFrames();
         }
         // 왼쪽 값: 돌리는 동안 손으로 고친 값이 없으면 고른 후보의 프리셋·칸별 최적화·기준·설정을 불러온다(고친 값은 덮지 않음).

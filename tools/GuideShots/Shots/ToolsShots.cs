@@ -191,8 +191,14 @@ internal static class ToolsShots
 
     private static Rect Union(params Rect[] rects) => rects.Aggregate((a, b) => a.Union(b));
 
-    /// <summary>도구 설정 칸의 비공개 컨트롤.</summary>
-    private static T Opt<T>(MainForm m, string field) where T : Control => ShotKit.Get<T>(ToolFileHelp.Options(m), field);
+    /// <summary>도구 설정 칸의 비공개 컨트롤(변형·캔버스 크기 칸 것은 그 모드 객체 안에서 찾음 — _tf…·_cr…).</summary>
+    private static T Opt<T>(MainForm m, string field) where T : Control
+    {
+        object owner = ToolFileHelp.Options(m);
+        if (field.StartsWith("_tf", StringComparison.Ordinal)) owner = ShotKit.Get<object>(owner, "_transform");
+        else if (field.StartsWith("_cr", StringComparison.Ordinal)) owner = ShotKit.Get<object>(owner, "_canvasResize");
+        return ShotKit.Get<T>(owner, field);
+    }
 
     /// <summary>컨트롤이 든 한 줄(이름표 + 칸)의 사각형.</summary>
     private static Rect Row(MainForm m, Control c) => R(m, (Control)c.Parent!);
@@ -893,7 +899,7 @@ internal static class ToolsShots
         var rotate = corner + outward * (16 / len);
         var (pvx, pvy) = ctx.TransformPivot;
         var pivot = ToolFileHelp.At(m, pvx, pvy);
-        var group = Opt<Control>(m, "_transformBox");
+        var group = ShotKit.Get<Control>(ShotKit.Get<object>(ToolFileHelp.Options(m), "_transform"), "Box");
         var apply = ShotKit.FindText(group, UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_8D7A9F13B5, ancestorControl: true);
         var cancel = ShotKit.FindText(group, UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_BDB140E2ED, ancestorControl: true);
         k.Save(m, crop: ToolFileHelp.CanvasAndOptions(m), marks:
@@ -952,7 +958,7 @@ internal static class ToolsShots
         k.Settle(400);
         // 보이는 좌표: 새 캔버스는 원래 프레임 좌표, 그림은 (0,0)~(49,98).
         var border = Px(m, canvas.X, canvas.Y, canvas.Width, canvas.Height);
-        var box = Opt<Control>(m, "_canvasResizeBox");
+        var box = ShotKit.Get<Control>(ShotKit.Get<object>(ToolFileHelp.Options(m), "_canvasResize"), "Box");
         var ok = ShotKit.FindText(box, UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_666F59D00B, ancestorControl: true);
         var cancel = ShotKit.FindText(box, UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_BDB140E2ED, ancestorControl: true);
         k.Save(m, crop: ToolFileHelp.CanvasAndOptions(m, 90), marks:
@@ -975,7 +981,7 @@ internal static class ToolsShots
         ]);
 
         // 2: 특수 비율 창(1:1, 가로 유지, 캔버스만 바꾸기) — ⑯ 비율 ⑰ 기준 ⑱ 방식 ⑲ 미리보기 ⑳ 새 크기.
-        k.Dialog(() => ShotKit.Call(ToolFileHelp.Options(m), "ApplyCanvasRatio"), d =>
+        k.Dialog(() => ShotKit.Call(ShotKit.Get<object>(ToolFileHelp.Options(m), "_canvasResize"), "ApplyCanvasRatio"), d =>
         {
             ShotKit.Get<TabStrip>(d, "_presets").SelectedIndex = 0;
             // 번호 동그라미가 줄 머리 글자를 가리지 않게 본문 왼쪽을 띄운다(창은 내용에 맞춰 넓어짐).

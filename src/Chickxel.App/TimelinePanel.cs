@@ -292,7 +292,7 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
     {
         if (P is not { } p) return;
         var chosen = (_grid.Kind == SelKind.Layers ? _grid.SelectedLayerList() : [_ctx.CurrentLayer]).Select(i => p.Layers[i]).ToList();
-        var targets = Topmost(p, chosen);
+        var targets = p.TopmostLayers(chosen);
         if (targets.Count == 0) return;
         var removed = new HashSet<Layer>(ReferenceEqualityComparer.Instance);
         foreach (var l in targets)
@@ -465,19 +465,11 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
         _ctx.SetCurrentLayer(p.IndexOf(added));
     }
 
-    /// <summary>앞쪽에서 가장 가까운, 그림이 있는 같은 레이어의 프레임(없으면 -1).</summary>
-    private static int PreviousCelFrame(SpriteProject p, int layer, int frame)
-    {
-        for (int f = frame - 1; f >= 0; f--)
-            if (!p.IsCelEmpty(layer, f)) return f;
-        return -1;
-    }
-
     /// <summary>빈 셀에 앞 프레임의 같은 레이어 그림을 복사한다(실행취소 1단계).</summary>
     private void CopyCelFromPrevious(int layer, int frame)
     {
         if (P is not { } p) return;
-        int from = PreviousCelFrame(p, layer, frame);
+        int from = p.PreviousCelFrame(layer, frame);
         if (from < 0 || p.GetCel(layer, from) is not { } cel) return;
         _ctx.Structural(() => p.PlaceCel(layer, frame, cel.Clone(), UiStrings.S_TimelinePanel_CopyCelFromPrevious_8B15F7626C));
         _ctx.SetCurrent(layer, frame);
@@ -486,108 +478,24 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
     // ───────────── 셀 묶음(행 × 프레임) 옮기기·복사·붙여넣기 ─────────────
 
     /// <summary>
-    /// 복사한 셀/프레임. <see cref="WholeFrames"/>면 프레임 전체(모든 레이어 셀 사본 + 길이, <see cref="Frames"/>),
-    /// 아니면 고른 행 × 프레임 묶음(<see cref="Rows"/> = 행마다(위→아래) 프레임별 셀 사본(<see cref="SpriteProject.CopyCels"/> — 링크째 복사했으면
-    /// 링크 묶음도 담겨 붙일 때 묶음을 지킨다), 붙일 때 클릭한 셀이 왼쪽 위).
-    /// 레이어 선택을 복사했으면 <see cref="SourceLayers"/> = 그 레이어들(붙이면 같은 프로젝트에 남아 있는 한 새 레이어로 복제).
-    /// </summary>
-    private sealed record CelClip(bool WholeFrames, int FrameCount, List<Dictionary<Layer, CelCopy>> Frames, List<int> Durations, List<CelCopy?[]> Rows, List<Layer>? SourceLayers = null);
-
-    private static CelClip? _clip;
-
-    /// <summary>복사한 효과(효과 줄로 골라 Ctrl/⌘+C). 셀·프레임 복사와 같은 클립보드라 마지막에 복사한 것 하나만 남는다.</summary>
-    private static List<LayerEffect>? _fxClip;
-
-    /// <summary>고른 레이어 중 고른 조상이 없는 것만(조상과 함께 움직이거나 지워지므로 자손을 따로 다루지 않게), 처음 순서대로.</summary>
-    private static List<Layer> Topmost(SpriteProject p, IEnumerable<Layer> chosen)
-    {
-        var list = chosen.Distinct().ToList();
-        var set = new HashSet<Layer>(list);
-        return [.. list.Where(l => !p.AncestorsOf(l).Any(set.Contains))];
-    }
-
-    /// <summary>행(레이어 번호, 위→아래) × 프레임의 셀 사본을 담는다. <paramref name="links"/>면 링크 묶음도(<see cref="SpriteProject.CopyCels"/>).</summary>
-    private static List<CelCopy?[]> CaptureCells(SpriteProject p, IReadOnlyList<int> rowLayers, IReadOnlyList<int> frames, bool links = true)
-        => [.. rowLayers.Select(l => p.CopyCels(p.Layers[l], frames, links))];
-
-    /// <summary>행 × 프레임의 칸(겹친 행은 한 번).</summary>
-    private static List<(int Layer, int Frame)> BlockCels(IReadOnlyList<int> rowLayers, IReadOnlyList<int> frames)
-        => [.. rowLayers.Distinct().SelectMany(l => frames.Select(f => (l, f)))];
-
-    /// <summary>칸들의 셀을 비운다. <see cref="SpriteProject.Edit"/> 안에서 부른다.</summary>
-    private static void ClearCells(SpriteProject p, IEnumerable<(int Layer, int Frame)> cels)
-    {
-        foreach (var (l, f) in cels)
-            if (!p.Layers[l].IsTilemap && !p.IsCelEmpty(l, f)) p.SetCel(l, f, null);
-    }
-
-    /// <summary>칸들에 지울 그림이 있는지.</summary>
-    private static bool HasCels(SpriteProject p, IEnumerable<(int Layer, int Frame)> cels)
-        => cels.Any(c => !p.IsCelEmpty(c.Layer, c.Frame));
-
-    /// <summary>
-    /// 담아 둔 셀 묶음을 보이는 행 <paramref name="topRow"/>·프레임 <paramref name="start"/>부터 쓴다(빈 셀은 비움, 모자라는 프레임은 붙임).
-    /// 놓는 칸은 그 셀만 갈아 끼우고, 링크째 담은 셀은 링크 묶음을 지킨다(<see cref="SpriteProject.PasteCels"/> — 같은 행에 묶음이 남아 있으면 그 묶음에 들어감,
-    /// 아니면 같은 묶음에서 온 칸끼리 새 묶음). 일반 레이어에는 크기가 다른 셀도 왼쪽 위를 맞춰 놓고(캔버스 밖으로 나간 픽셀은 캔버스 밖 그림),
-    /// 레이어 크기가 다른 칸은 건너뛴다. 쓴 칸 수를 돌려준다. <see cref="SpriteProject.Edit"/> 안에서 부른다.
-    /// </summary>
-    private static int WriteCells(SpriteProject p, IReadOnlyList<CelCopy?[]> rows, int frameCount, IReadOnlyList<int> visibleRows, int topRow, int start)
-    {
-        while (p.Frames.Count < start + frameCount) p.AddFrame(p.Frames.Count);
-        int written = 0;
-        var place = new List<(int Layer, int Frame, CelCopy? Cel)>();
-        for (int i = 0; i < rows.Count; i++)
-        {
-            int ti = topRow + i;
-            if (ti < 0 || ti >= visibleRows.Count) continue;
-            var target = p.Layers[visibleRows[ti]];
-            int index = visibleRows[ti];
-            var cels = rows[i];
-            for (int k = 0; k < cels.Length; k++)
-            {
-                var cel = cels[k];
-                if (cel is not null && !FitsCel(p, target, cel)) continue;
-                written++;
-                if (cel is not null || !p.IsCelEmpty(index, start + k)) place.Add((index, start + k, cel));
-            }
-        }
-        if (place.Count > 0) p.PasteCels(place);
-        return written;
-    }
-
-    /// <summary>셀 사본을 레이어에 놓을 수 있는지: 일반 레이어는 크기가 달라도(캔버스 밖 그림으로 남음), 그 밖은 셀 크기가 같아야 한다.</summary>
-    private static bool FitsCel(SpriteProject p, Layer target, CelCopy cel)
-        => target.Kind == LayerKind.Normal || cel.Image.Size == p.CelSize(target);
-
-    /// <summary>
-    /// 셀 묶음(행 × 연속 프레임)을 보이는 행 <paramref name="toRow"/>·프레임 <paramref name="toFrame"/>로 옮기거나 복사한다(실행취소 1단계). 둘 다 링크 묶음을 지킨다
-    /// (<see cref="WriteCells"/> — 같은 행이면 원래 묶음에 들어가고, 다른 행이면 옮긴 칸끼리 새 묶음). 놓은 자리가 새 선택이 된다.
+    /// 셀 묶음(행 × 연속 프레임)을 보이는 행 <paramref name="toRow"/>·프레임 <paramref name="toFrame"/>로 옮기거나 복사한다(실행취소 1단계, <see cref="SpriteProject.MoveCelBlock"/> —
+    /// 링크 묶음을 지킨다). 놓을 자리가 맞지 않으면 알리고 옮기지 않는다. 놓은 자리가 새 선택이 된다.
     /// </summary>
     private void MoveBlock(IReadOnlyList<int> rowLayers, int fromFrame, int frameCount, int toRow, int toFrame, bool copy)
     {
         if (P is not { } p) return;
         var visible = _grid.VisibleRows();
-        var frames = Enumerable.Range(fromFrame, frameCount).ToList();
         // 행마다 놓을 자리와 셀 크기가 맞아야 한다. 하나라도 안 맞으면 옮기지 않는다(그림이 사라지지 않게).
-        for (int i = 0; i < rowLayers.Count; i++)
+        if (!p.CanPlaceCelBlock(rowLayers, visible, toRow))
         {
-            int ti = toRow + i;
-            var src = p.Layers[rowLayers[i]];
-            if (ti >= visible.Count || p.CelSize(src) != p.CelSize(p.Layers[visible[ti]]))
-            {
-                Ui.Info(this, UiStrings.S_TimelinePanel_MoveBlock_1527D93EE0);
-                return;
-            }
+            Ui.Info(this, UiStrings.S_TimelinePanel_MoveBlock_1527D93EE0);
+            return;
         }
-        var data = CaptureCells(p, rowLayers, frames);
         // 놓을 자리의 레이어(편집 뒤에도 같은 객체)
         var topLayer = p.Layers[visible[toRow]];
         var endLayer = p.Layers[visible[Math.Min(visible.Count - 1, toRow + rowLayers.Count - 1)]];
-        _ctx.Structural(() => p.Edit(copy ? UiStrings.S_TimelinePanel_MoveBlock_5B9FB74E7C : UiStrings.S_TimelinePanel_MoveBlock_0DFDF5525C, ProjectChange.Pixels | ProjectChange.Frames, () =>
-        {
-            if (!copy) ClearCells(p, BlockCels(rowLayers, frames));
-            WriteCells(p, data, frameCount, visible, toRow, toFrame);
-        }));
+        _ctx.Structural(() => p.MoveCelBlock(copy ? UiStrings.S_TimelinePanel_MoveBlock_5B9FB74E7C : UiStrings.S_TimelinePanel_MoveBlock_0DFDF5525C,
+            rowLayers, fromFrame, frameCount, visible, toRow, toFrame, copy));
         _grid.SelectRect(p.IndexOf(topLayer), toFrame, endLayer, toFrame + frameCount - 1);
     }
 
@@ -599,7 +507,7 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
     {
         if (P is not { } p) return;
         var cels = SelectedCels();
-        if (!HasCels(p, cels))
+        if (!p.HasCelContent(cels))
         {
             Say(UiStrings.S_TimelinePanel_ClearSelectedCels_D1426A0A3D);
             return;
@@ -610,21 +518,11 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
     }
 
     /// <summary>
-    /// 고른 칸에 링크할 것이 있는지: 한 레이어에서 두 프레임 이상이고 그중 그림이 있는 칸이 있어야 한다(<see cref="SpriteProject.LinkCels"/>).
-    /// </summary>
-    private static bool CanLinkCels(SpriteProject p, IReadOnlyList<(int Layer, int Frame)> cels)
-        => cels.GroupBy(c => c.Layer).Any(row => row.Select(c => c.Frame).Distinct().Count() > 1 && row.Any(c => !p.IsCelEmpty(c.Layer, c.Frame)));
-
-    /// <summary>
     /// 칸에 그림이 보이는지(간단히 보기의 점): 자기 셀, 접힌 부모 행이면 보이는 자손 셀까지(썸네일처럼 자식까지 합친 칸).
     /// </summary>
     private static bool Shows(SpriteProject p, int layer, int frame)
         => !p.IsCelEmpty(layer, frame)
            || p.Layers[layer] is { Collapsed: true } parent && p.DescendantsOf(parent).Any(d => p.IsLayerVisible(d) && !p.IsCelEmpty(p.IndexOf(d), frame));
-
-    /// <summary>고른 칸 중 링크된 칸이 있는지.</summary>
-    private static bool HasLinkedCels(SpriteProject p, IReadOnlyList<(int Layer, int Frame)> cels)
-        => cels.Any(c => p.IsCelLinked(c.Layer, c.Frame));
 
     /// <summary>
     /// 고른 칸(떨어진 칸 포함)을 레이어마다 링크한다(실행취소 한 단계): 지금 누른 칸의 프레임(그림이 없으면 그림이 있는 첫 칸)의 그림을 나머지 칸(빈 칸 포함)이 같이 써서, 한 칸을 고치면 모두 바뀐다.
@@ -669,23 +567,14 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
         if (P is not { } p) return;
         if (_grid.Kind == SelKind.Effects)
         {
-            _fxClip = _grid.SelectedEffectList().Select(x => x.Layer.Effects[x.Index]).ToList();
-            _clip = null;
+            TimelineClipboard.CopyEffects(_grid.SelectedEffectList().Select(x => x.Layer.Effects[x.Index]).ToList());
             if (cut) DeleteSelectedEffects();
             return;
         }
-        _fxClip = null;
+        TimelineClipboard.ForgetEffects();
         if (_grid.Kind == SelKind.Frames)
         {
-            var selected = SelectedFrames();
-            var data = selected.Select(_ => new Dictionary<Layer, CelCopy>()).ToList();
-            for (int l = 0; l < p.Layers.Count; l++)
-            {
-                var copies = p.CopyCels(p.Layers[l], selected, links);
-                for (int i = 0; i < selected.Count; i++)
-                    if (copies[i] is { } copy && !p.IsCelEmpty(l, selected[i])) data[i][p.Layers[l]] = copy;
-            }
-            _clip = new CelClip(true, selected.Count, data, selected.Select(f => p.Frames[f].DurationMs).ToList(), []);
+            TimelineClipboard.CopyCels(p.CopyFrames(SelectedFrames(), links));
             if (cut) DeleteFrame();
             return;
         }
@@ -696,13 +585,9 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
             return;
         }
         var (rows, frames) = CelBlock();
-        List<Layer>? sources = null;
-        if (_grid.Kind == SelKind.Layers)
-        {
-            // 레이어 통째 복사: 조상을 함께 골랐으면 그 자손은 조상과 함께 복제되므로 뺀다.
-            sources = Topmost(p, _grid.SelectedLayerList().Select(i => p.Layers[i]));
-        }
-        _clip = new CelClip(false, frames.Count, [], frames.Select(f => p.Frames[f].DurationMs).ToList(), CaptureCells(p, rows, frames, links), sources);
+        // 레이어 통째 복사: 조상을 함께 골랐으면 그 자손은 조상과 함께 복제되므로 뺀다.
+        var sources = _grid.Kind == SelKind.Layers ? p.TopmostLayers(_grid.SelectedLayerList().Select(i => p.Layers[i])) : null;
+        TimelineClipboard.CopyCels(p.CopyCelBlock(rows, frames, links, sources));
         if (cut) ClearSelectedCels();
     }
 
@@ -749,11 +634,7 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
     }
 
     /// <summary>타임라인 셀·프레임·효과 복사를 비운다(다른 곳에서 그림을 복사했으면 다음 붙여넣기가 그 그림이 되게).</summary>
-    public void ForgetCopy()
-    {
-        _clip = null;
-        _fxClip = null;
-    }
+    public void ForgetCopy() => TimelineClipboard.Clear();
 
     /// <summary>
     /// 붙여넣기: 효과 복사였으면 현재 레이어 효과 목록 끝에 붙이고(실행취소 한 단계, 붙인 효과가 골라짐), 프레임 복사였으면 현재 프레임(범위 끝) 뒤에
@@ -764,26 +645,22 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
     /// <returns>타임라인에 복사해 둔 셀/프레임/효과가 있어 붙여 넣었으면(또는 붙일 수 없다고 알렸으면) true, 없으면 false(그림 붙여넣기로 넘김).</returns>
     public bool PasteSelection()
     {
-        if (P is { } fp && _fxClip is { Count: > 0 } effects)
+        if (P is { } fp && TimelineClipboard.Effects is { Count: > 0 } effects)
         {
             var layer = fp.Layers[_ctx.CurrentLayer];
             int first = layer.Effects.Count;
-            var pasted = effects.Select((effect, index) => index == 0 && effect.ClipToPrevious
-                ? effect with { ClipToPrevious = false } : effect).ToArray();
+            var pasted = SpriteProject.EffectsForPaste(effects);
             ChangeEffects(layer, list => list.AddRange(pasted));
             _grid.SelectEffects(Enumerable.Range(first, pasted.Length).Select(i => (layer, i)));
             Say(Ui.Shortcut(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_TimelinePanel_PasteSelection_C3B9B97345,effects.Count,layer.Name)));
             return true;
         }
-        if (P is not { } p || _clip is not { } clip || clip.FrameCount == 0) return false;
-        if (clip.SourceLayers is { Count: > 0 } sourceLayers && sourceLayers.All(l => p.IndexOf(l) >= 0))
+        if (P is not { } p || TimelineClipboard.Cels is not { } clip || clip.FrameCount == 0) return false;
+        if (p.ClipLayers(clip) is { } sourceLayers)
         {
             // 레이어 통째 붙여넣기: 새 레이어로(원래 레이어 바로 위, 자식째, 이름 끝 숫자 +1)
-            var copies = new List<Layer>();
-            _ctx.Structural(() => p.Edit(UiStrings.S_TimelinePanel_PasteSelection_9BF1D96331, ProjectChange.Layers | ProjectChange.Pixels, () =>
-            {
-                foreach (var l in sourceLayers) copies.Add(p.DuplicateLayer(p.IndexOf(l)));
-            }));
+            List<Layer> copies = [];
+            _ctx.Structural(() => copies = p.DuplicateLayers(UiStrings.S_TimelinePanel_PasteSelection_9BF1D96331, sourceLayers));
             _ctx.SetCurrentLayer(p.IndexOf(copies[0]));
             _grid.SelectLayerSet(copies);
             Say(Ui.Shortcut(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_TimelinePanel_PasteSelection_7024507CB1,copies.Count,string.Join(", ", copies.Select(c => c.Name)))));
@@ -792,22 +669,7 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
         if (clip.WholeFrames)
         {
             int at = SelectedFrames().Max() + 1;
-            _ctx.Structural(() => p.Edit(UiStrings.S_TimelinePanel_PasteSelection_BEEE4A4E80, ProjectChange.Frames | ProjectChange.Pixels | ProjectChange.Tags, () =>
-            {
-                var cels = new List<(int Layer, int Frame, CelCopy? Cel)>();
-                for (int i = 0; i < clip.Frames.Count; i++)
-                {
-                    p.AddFrame(at + i);
-                    p.SetFrameDuration(at + i, clip.Durations[i]);
-                    foreach (var (layer, cel) in clip.Frames[i])
-                    {
-                        int l = p.IndexOf(layer);
-                        if (l >= 0 && FitsCel(p, layer, cel)) cels.Add((l, at + i, cel));
-                    }
-                }
-                // 링크째 복사한 셀은 같은 묶음(색)에 들어간다(묶음이 사라졌으면 붙인 프레임끼리 새 묶음)
-                if (cels.Count > 0) p.PasteCels(cels);
-            }));
+            _ctx.Structural(() => p.PasteFrames(UiStrings.S_TimelinePanel_PasteSelection_BEEE4A4E80, clip, at));
             _grid.SelectFrameRange(at, at + clip.Frames.Count - 1);
             _ctx.SetCurrentFrame(at);
             return true;
@@ -818,8 +680,7 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
         var topLayer = p.Layers[visible[top]];
         var endLayer = p.Layers[visible[Math.Min(visible.Count - 1, top + clip.Rows.Count - 1)]];
         int written = 0;
-        _ctx.Structural(() => p.Edit(UiStrings.S_TimelinePanel_PasteSelection_BABB32C8AD, ProjectChange.Pixels | ProjectChange.Frames, () =>
-            written = WriteCells(p, clip.Rows, clip.FrameCount, visible, top, start)));
+        _ctx.Structural(() => written = p.PasteCelBlock(UiStrings.S_TimelinePanel_PasteSelection_BABB32C8AD, clip.Rows, clip.FrameCount, visible, top, start));
         if (written == 0)
         {
             Ui.Info(this, UiStrings.S_TimelinePanel_PasteSelection_1A8BE9258F);
@@ -1464,7 +1325,7 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
             Item(UiStrings.S_TimelinePanel_ShowFrameMenu_53613EAC0A, () => CopySelection(false)),
             Item(UiStrings.Timeline_CopyFramesImagesOnly, () => CopySelection(false, links: false)),
             Item(UiStrings.S_TimelinePanel_ShowFrameMenu_F0463E8E47, () => CopySelection(true), frames.Count < p.Frames.Count),
-            Item(_clip is { WholeFrames: true } ? UiStrings.S_TimelinePanel_ShowFrameMenu_CEA5C91779 : UiStrings.S_TimelinePanel_ShowFrameMenu_3588867D6D, () => PasteSelection(), _clip is not null),
+            Item(TimelineClipboard.Cels is { WholeFrames: true } ? UiStrings.S_TimelinePanel_ShowFrameMenu_CEA5C91779 : UiStrings.S_TimelinePanel_ShowFrameMenu_3588867D6D, () => PasteSelection(), TimelineClipboard.Cels is not null),
         };
         AddFrameTail(items, p, frame);
         ShowMenu([.. items]);
@@ -1483,10 +1344,10 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
         {
             SelectionHeader(),
             new Separator(),
-            Item(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_TimelinePanel_ShowCelMenu_470F8D50A4,DeleteKeyName), ClearSelectedCels, HasCels(p, cels)),
+            Item(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_TimelinePanel_ShowCelMenu_470F8D50A4,DeleteKeyName), ClearSelectedCels, p.HasCelContent(cels)),
         };
         if (single)
-            items.Add(Item(UiStrings.S_TimelinePanel_ShowCelMenu_F578B13F0B, () => CopyCelFromPrevious(layer, frame), p.IsCelEmpty(layer, frame) && PreviousCelFrame(p, layer, frame) >= 0));
+            items.Add(Item(UiStrings.S_TimelinePanel_ShowCelMenu_F578B13F0B, () => CopyCelFromPrevious(layer, frame), p.IsCelEmpty(layer, frame) && p.PreviousCelFrame(layer, frame) >= 0));
         items.AddRange(
         [
             new Separator(),
@@ -1497,10 +1358,10 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
             // 보이는 그대로(효과 포함) 그림으로: 고른 칸들만 / 그 프레임 화면 전체
             Item(UiStrings.Timeline_CopyRendered, () => CopyCelsRendered(frame, layer)),
             Item(string.Format(global::System.Globalization.CultureInfo.CurrentCulture, UiStrings.Timeline_CopyFrameImage, frame + 1), () => CopyFrameImage(frame)),
-            Item(_clip is { WholeFrames: true } ? UiStrings.S_TimelinePanel_ShowCelMenu_A934B99F70 : UiStrings.S_TimelinePanel_ShowCelMenu_8E28DA59DD, () => PasteSelection(), _clip is not null),
+            Item(TimelineClipboard.Cels is { WholeFrames: true } ? UiStrings.S_TimelinePanel_ShowCelMenu_A934B99F70 : UiStrings.S_TimelinePanel_ShowCelMenu_8E28DA59DD, () => PasteSelection(), TimelineClipboard.Cels is not null),
             new Separator(),
-            Item(UiStrings.Timeline_LinkCels, LinkSelectedCels, CanLinkCels(p, cels)),
-            Item(UiStrings.Timeline_UnlinkCels, UnlinkSelectedCels, HasLinkedCels(p, cels)),
+            Item(UiStrings.Timeline_LinkCels, LinkSelectedCels, p.CanLinkCels(cels)),
+            Item(UiStrings.Timeline_UnlinkCels, UnlinkSelectedCels, p.AnyCelLinked(cels)),
         ]);
         // 효과 창을 고른 칸들의 프레임 범위로 열어 거기서 종류·범위를 골라 추가한다.
         var effectRange = FrameRange.Of(frames.Min(), frames.Max(), p.Frames.Count);
@@ -1656,7 +1517,7 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
         }));
         items.Add(new Separator());
         items.Add(Item(UiStrings.S_TimelinePanel_ShowEffectMenu_B155BA0146, () => CopySelection(false)));
-        items.Add(Item(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_TimelinePanel_ShowEffectMenu_44E405DEFB), () => PasteSelection(), _fxClip is { Count: > 0 }));
+        items.Add(Item(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_TimelinePanel_ShowEffectMenu_44E405DEFB), () => PasteSelection(), TimelineClipboard.Effects is { Count: > 0 }));
         ShowMenu([.. items]);
     }
 
@@ -1681,38 +1542,33 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
     private MenuItem BakeItem(SpriteProject p, Layer layer, int effectIndex)
     {
         var targets = BakeTargets(layer, effectIndex);
-        int extra = targets.Sum(t => Chickxel.Core.Edit.LayerEffects.BakeSet(t.Layer.Effects, t.Indices).Count - t.Indices.Length);
+        int extra = SpriteProject.ExtraBakedEffects(targets);
         string? why = targets.Select(t => LayerEffectsDialog.CanBake(p, t.Layer).Why).FirstOrDefault(w => w is not null);
-        var item = Item(extra > 0 ? string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_TimelinePanel_BakeItem_E6E9674BDF,extra) : UiStrings.S_TimelinePanel_BakeItem_F52DF1DF1B, BakeSelectedEffects, why is null);
+        var item = Item(extra > 0 ? string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_TimelinePanel_BakeItem_E6E9674BDF,extra) : UiStrings.S_TimelinePanel_BakeItem_F52DF1DF1B, () => BakeEffects(p, targets), why is null);
         ToolTip.SetTip(item, why ?? UiStrings.S_TimelinePanel_BakeItem_1998F6F6DC
                                    + (extra > 0 ? UiStrings.S_TimelinePanel_BakeItem_1E2A5FF4B7 : ""));
         ToolTip.SetShowOnDisabled(item, true);
         return item;
+    }
 
-        void BakeSelectedEffects()
+    /// <summary>레이어별로 고른 효과를 영구 적용하고(실행취소 한 단계, <see cref="SpriteProject.BakeEffects"/>) 결과를 알린다. 구울 수 없으면 오류 창.</summary>
+    private void BakeEffects(SpriteProject p, IReadOnlyList<(Layer Layer, int[] Indices)> targets)
+    {
+        var messages = new List<string>();
+        try
         {
-            var messages = new List<string>();
-            try
-            {
-                _ctx.Structural(() => p.Edit(UiStrings.S_TimelinePanel_BakeItem_F52DF1DF1B, ProjectChange.Layers | ProjectChange.Pixels, () =>
-                {
-                    foreach (var (target, indices) in targets)
-                    {
-                        // 셀마다 효과를 입히는 계산은 덮개를 띄우고 작업 스레드에서(넣기만 여기서)
-                        int index = p.IndexOf(target);
-                        var bake = WorkOverlay.Run(this, UiStrings.Busy_Baking, _ => p.PrepareBake(index, indices));
-                        messages.Add(LayerEffectsDialog.BakeSummary(p.ApplyBake(bake), target));
-                    }
-                }));
-            }
-            catch (Exception ex) when (ex is InvalidOperationException or ArgumentException)
-            {
-                Ui.Error(this, ex.Message);
-                return;
-            }
-            _grid.ResetRange();
-            Say(messages.Count == 1 ? messages[0] : string.Join(" / ", messages));
+            // 셀마다 효과를 입히는 계산은 덮개를 띄우고 작업 스레드에서(넣기만 여기서)
+            _ctx.Structural(() => messages = [.. p.BakeEffects(UiStrings.S_TimelinePanel_BakeItem_F52DF1DF1B, targets,
+                    prepare => WorkOverlay.Run(this, UiStrings.Busy_Baking, _ => prepare()))
+                .Select(r => LayerEffectsDialog.BakeSummary(r.Result, r.Layer))]);
         }
+        catch (Exception ex) when (ex is InvalidOperationException or ArgumentException)
+        {
+            Ui.Error(this, ex.Message);
+            return;
+        }
+        _grid.ResetRange();
+        Say(messages.Count == 1 ? messages[0] : string.Join(" / ", messages));
     }
 
     /// <summary>고른 효과(여러 레이어에 걸쳐도 됨)를 지운다(실행취소 한 단계).</summary>
@@ -4576,7 +4432,7 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
         {
             var src = p.Layers[_layerDragFrom];
             var chosen = _kind == SelKind.Layers && _selLayers.Contains(src) ? _selLayers.ToList() : [src];
-            _layerBlock = [.. Topmost(p, chosen).OrderByDescending(p.IndexOf)];
+            _layerBlock = [.. p.TopmostLayers(chosen).OrderByDescending(p.IndexOf)];
             _liftRows = [.. _layerBlock.SelectMany(l => p.DescendantsOf(l).Append(l)).Select(l => RowItem(p.IndexOf(l))).Distinct().Order()];
             _liftSet = [.. _liftRows];
             int pressed = RowItem(_layerDragFrom);

@@ -241,7 +241,7 @@ internal static class TutorialShots
         if (added.Frames is not { From: 2, To: 4 }) throw new InvalidOperationException("effect not limited to frames 3-5: " + added.Frames);
         Expect(k, m, outDir, "effects.adjust", () =>
         {
-            var section = ShotKit.Get<Control>(ShotKit.Get<Control>(m, "_toolOptions"), "_effectSection");
+            var section = ShotKit.Get<Control>(ShotKit.Get<Control>(m, "_toolOptions"), "EffectSection");
             var num = ShotKit.All<NumericUpDown>(section).First(n => n.IsEffectivelyVisible);
             num.Value = num.Value + 1 <= num.Maximum ? num.Value + 1 : num.Value - 1;
         });

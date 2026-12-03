@@ -452,6 +452,79 @@ public class PixelModelTests
     }
 
     [Fact]
+    public void ApplyCanvas_copies_the_drawn_cel_drops_uncovered_cells_and_links_the_opposite_face()
+    {
+        var model = new PixelModel(Front("######"), 4);
+        var left = model.FacesOf(PixelModelSide.Left).Single();
+        var right = model.FacesOf(PixelModelSide.Right).Single();
+        FillFace(left, 0, 3, Blue);
+        FillFace(right, 0, 3, Green);
+        // 그대로인 그림이면 바뀐 것 없음
+        Assert.False(model.ApplyCanvas(left, left.Canvas.Clone()));
+
+        // 왼쪽 면에서 깊이 2를 지우면 맞은편 오른쪽 면도 같이 지움(나머지는 그대로)
+        var cel = left.Canvas.Clone();
+        var (lx, ly) = left.CanvasPoint(0, 2);
+        cel.Set(lx, ly, Color32.Transparent);
+        Assert.True(model.ApplyCanvas(left, cel));
+        Assert.Equal(0, left.At(0, 2).A);
+        Assert.Equal(0, right.At(0, 2).A);
+        Assert.Equal(Green, right.At(0, 1));
+
+        // 면이 지나지 않는 줄에 그린 것은 쓰지 않는다
+        var tall = new PixelModel(Front("##", ".."), 2);
+        var side = tall.FacesOf(PixelModelSide.Left).Single();
+        Assert.Contains(false, side.Covers);
+        var full = new PixelImage(side.Canvas.Width, side.Canvas.Height);
+        for (int y = 0; y < full.Height; y++)
+            for (int x = 0; x < full.Width; x++)
+                full.Set(x, y, Blue);
+        Assert.True(tall.ApplyCanvas(side, full));
+        for (int y = 0; y < full.Height; y++)
+            for (int x = 0; x < full.Width; x++)
+                Assert.Equal(side.Accepts(x, y), side.Canvas.Get(x, y).A > 0);
+    }
+
+    [Fact]
+    public void ApplyCanvas_compares_a_first_edited_auto_face_with_its_auto_shape()
+    {
+        // 오른쪽 면은 그리지 않음(자동) — 칠해 둔 자동 모양(꽉 참)에서 깊이 2만 지우면 그 칸만 맞은편에서도 지운다
+        var model = new PixelModel(Front("######"), 4);
+        var left = model.FacesOf(PixelModelSide.Left).Single();
+        var right = model.FacesOf(PixelModelSide.Right).Single();
+        FillFace(left, 0, 3, Blue);
+        var ghost = new PixelImage(right.Canvas.Width, right.Canvas.Height);
+        for (int z = 0; z < 4; z++)
+        {
+            var (gx, gy) = right.CanvasPoint(0, z);
+            ghost.Set(gx, gy, Green);
+        }
+        var cel = ghost.Clone();
+        var (rx, ry) = right.CanvasPoint(0, 2);
+        cel.Set(rx, ry, Color32.Transparent);
+        Assert.True(model.ApplyCanvas(right, cel, ghost));
+        Assert.Equal(Green, right.At(0, 1));
+        Assert.Equal(0, left.At(0, 2).A);
+        Assert.Equal(Blue, left.At(0, 1));
+    }
+
+    [Fact]
+    public void SameCanvas_compares_the_chosen_canvas_with_the_committed_copy()
+    {
+        var model = new PixelModel(Front("######"), 4);
+        var left = model.FacesOf(PixelModelSide.Left).Single();
+        var committed = model.Clone();
+        Assert.True(model.SameCanvas(committed, null));
+        Assert.True(model.SameCanvas(committed, left));
+
+        left.Canvas.Set(0, 0, Blue);
+        Assert.False(model.SameCanvas(committed, left));
+        Assert.True(model.SameCanvas(committed, null));
+        model.Front.Set(0, 0, Blue);
+        Assert.False(model.SameCanvas(committed, null));
+    }
+
+    [Fact]
     public void ShareDivider_marks_where_opposite_faces_split_a_run()
     {
         // 폭 6 상자, 왼쪽·오른쪽 다 그림: 기본 반씩 → x = 3 경계(메시 x = 3 − 6/2 = 0)의 세로 판 한 칸(앞·뒤 끝 변 + 위·아래 변)
@@ -698,6 +771,32 @@ public class PixelModelTests
         Assert.InRange(Assert.Single(pruned.Remaining(Painted)).To.X, 4.4f, 5.6f);
         Assert.Null(pruned.Pruned((_, _) => false));
         Assert.Same(line, line.Pruned((_, _) => true));
+    }
+
+    [Fact]
+    public void PruneGuides_drops_erased_lines_and_keeps_the_chosen_index_on_the_same_line()
+    {
+        var front = new PixelImage(8, 8);
+        var (aCells, a) = Diagonal(front, 0, 0, 4);
+        var (_, b) = Diagonal(front, 4, 0, 4);
+        var (cCells, c) = Diagonal(front, 0, 4, 4);
+        var model = Guide(new PixelModel(front, 2), a, b, c);
+
+        // a는 다 지우고 c는 끝 칸만 지움: a는 없어지고, 고른 b(1)는 0이 되고, c는 지운 칸을 뺀 선
+        foreach (var (x, y) in aCells) model.Front.Set(x, y, Color32.Transparent);
+        model.Front.Set(cCells[^1].X, cCells[^1].Y, Color32.Transparent);
+        Assert.Equal(0, model.PruneGuides(null, 1));
+        Assert.Equal(2, model.FrontGuides.Count);
+        Assert.Same(b, model.FrontGuides[0]);
+        Assert.NotSame(c, model.FrontGuides[1]);
+
+        // 고른 선을 지우면 고른 것 없음(−1)
+        model.Front.Set(4, 0, Color32.Transparent);
+        model.Front.Set(5, 1, Color32.Transparent);
+        model.Front.Set(6, 2, Color32.Transparent);
+        model.Front.Set(7, 3, Color32.Transparent);
+        Assert.Equal(-1, model.PruneGuides(null, 0));
+        Assert.Single(model.FrontGuides);
     }
 
     [Fact]

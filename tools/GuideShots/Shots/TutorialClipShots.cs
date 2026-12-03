@@ -443,7 +443,7 @@ internal static class TutorialClipShots
         var m = EffectsMain(k);
         k.DoubleClick(OutlineTile(m));
         k.Settle(600);
-        var section = ShotKit.Get<Control>(ShotKit.Get<Control>(m, "_toolOptions"), "_effectSection");
+        var section = ShotKit.Get<Control>(ShotKit.Get<Control>(m, "_toolOptions"), "EffectSection");
         section.BringIntoView();
         k.Settle(500);
         var box = ShotKit.Bounds(section, m);

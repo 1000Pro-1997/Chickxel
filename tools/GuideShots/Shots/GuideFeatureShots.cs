@@ -60,7 +60,7 @@ internal static class GuideFeatureShots
         var border = (Point)ShotKit.Call(Canvas(m), "ImageToScreen", (double)area.X, (double)area.Y)!;
         var handle = Canvas(m).TranslatePoint(border, m)!.Value;
         var crop = R(m, Canvas(m)).Union(R(m, opt)).Intersect(new Rect(m.ClientSize));
-        var group = ShotKit.Get<Control>(opt, "_transformBox");
+        var group = ShotKit.Get<Control>(ShotKit.Get<object>(opt, "_transform"), "Box");
         var flip = ShotKit.FindText(group, UiStrings.CanvasResize_Flip, ancestorControl: true);
         var flipRow = R(m, (Control)flip.Parent!);
         k.Save(m, crop: crop, marks: [new Rect(handle.X - 17, handle.Y - 17, 34, 34), R(m, group), new Rect(flipRow.X - 12, flipRow.Y + 2, flipRow.Width + 12, flipRow.Height - 4)]);
@@ -76,7 +76,7 @@ internal static class GuideFeatureShots
         var effect = GridRect(m, 95, (r.Y - GridPoint(m, 0, 0).Y) + 36 + 8, 120, 16);
         ShotKit.Call(Grid(m), "SelectEffects", new (Layer Layer, int Index)[] { (Project(m).Layers[body], 0) });
         k.Settle(400);
-        var section = ShotKit.Get<Control>(Options(m), "_effectSection");
+        var section = ShotKit.Get<Control>(Options(m), "EffectSection");
         if (!section.IsVisible) throw new InvalidOperationException("selected effect did not open the effect dock");
         k.Save(m, crop: R(m, Timeline(m)).Union(R(m, Options(m))), marks: [effect, R(m, section)], firstNumber: 3);
     }

@@ -30,13 +30,13 @@ public sealed partial class PixelateDialog
     }
 
     /// <summary>첫 준비(격자 찾기)가 끝났고 최적화가 돌지 않는다 — 후보 칸 우클릭·정리하기를 쓸 수 있다.</summary>
-    internal bool TutorialReady => _appliedFrames is not null && _optCts is null;
+    internal bool TutorialReady => _session.AppliedFrames is not null && !_runner.IsRunning;
 
     /// <summary>후보 줄 위 자동 최적화 단추(도는 중에는 '취소', 우클릭 '모두 취소').</summary>
     internal Control TutorialOptimizeButton => _optRun;
 
     /// <summary>최적화(자동 최적화·프리셋 하나·정리하기)가 도는 중인지.</summary>
-    internal bool TutorialRunning => _optCts is not null;
+    internal bool TutorialRunning => _runner.IsRunning;
 
     /// <summary>왼쪽 설정 칸을 펼쳤는지.</summary>
     internal bool TutorialSettingsOpen => _settingsExpanded;

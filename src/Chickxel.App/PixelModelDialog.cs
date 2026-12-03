@@ -14,7 +14,6 @@ namespace Chickxel.App;
 /// </summary>
 public sealed partial class PixelModelDialog : DialogBase
 {
-    private const int MaxUndo = 100;
     /// <summary>흐린 자동 모양 레이어·가린 줄 레이어의 불투명도.</summary>
     private const byte GuideOpacity = 90, BlockedOpacity = 170;
     private static readonly Color32 BlockedColor = new(16, 16, 20);
@@ -72,7 +71,7 @@ public sealed partial class PixelModelDialog : DialogBase
     private readonly Border _toolOptionsHost;
     /// <summary>캔버스 크기 모드(Ctrl+Alt+C)에서 원래 그림이 놓일 자리(새 캔버스 좌표) — 적용할 때 옆면·윗면을 같이 옮기려고.</summary>
     private Rectangle _resizeImage;
-    private readonly List<PixelModel> _undoStack = [], _redoStack = [];
+    private readonly PixelModelHistory _history = new();
     /// <summary>마지막으로 확정한 모델 사본(캔버스에서 그린 것이 확정되면 그 전 상태로 실행 취소 목록에 들어감).</summary>
     private PixelModel _committed;
     /// <summary>캔버스에 연 프로젝트와 그리는 레이어·자동 모양 레이어 번호(정면이면 자동 모양 레이어 없음 = −1).</summary>
@@ -637,28 +636,24 @@ public sealed partial class PixelModelDialog : DialogBase
 
     private void PushUndo(PixelModel before)
     {
-        _undoStack.Add(before);
-        if (_undoStack.Count > MaxUndo) _undoStack.RemoveAt(0);
-        _redoStack.Clear();
+        _history.Push(before);
         UpdateUndoButtons();
     }
 
-    private void Undo() => Step(_undoStack, _redoStack);
+    private void Undo() => Step(redo: false);
 
-    private void Redo() => Step(_redoStack, _undoStack);
+    private void Redo() => Step(redo: true);
 
-    private void Step(List<PixelModel> from, List<PixelModel> to)
+    private void Step(bool redo)
     {
-        if (from.Count == 0 || _project is { IsStrokeActive: true }) return;
+        if (_project is { IsStrokeActive: true } || (redo ? _history.Redo(_model) : _history.Undo(_model)) is not { } next) return;
         var face = SelectedFace;
-        if (from[^1].Primitives.Count != _model.Primitives.Count)
+        if (next.Primitives.Count != _model.Primitives.Count)
         {
             StopMoveShape();
             _selectedShape = -1;
         }
-        to.Add(_model.Clone());
-        _model = from[^1];
-        from.RemoveAt(from.Count - 1);
+        _model = next;
         if (face is not null)
         {
             _selected = -1;
@@ -674,8 +669,8 @@ public sealed partial class PixelModelDialog : DialogBase
 
     private void UpdateUndoButtons()
     {
-        _undo.IsEnabled = _undoStack.Count > 0;
-        _redo.IsEnabled = _redoStack.Count > 0;
+        _undo.IsEnabled = _history.CanUndo;
+        _redo.IsEnabled = _history.CanRedo;
     }
 
     // ───────────── 모델 바꾸기 ─────────────
@@ -769,55 +764,19 @@ public sealed partial class PixelModelDialog : DialogBase
         var face = SelectedFace;
         var target = face?.Canvas ?? _model.Front;
         if (target.Width != _project.Width || target.Height != _project.Height) return;
-        bool changed = false;
         // 채움 ↔ 빔이 바뀐 칸: 맞은편에서 같은 덩어리를 함께 그린 면도 같이 비우거나 채운다(마지막에 고친 쪽 모양이 남게)
-        var shapeEdits = new List<(int X, int Y, Color32 Color)>();
-        for (int y = 0; y < target.Height; y++)
-            for (int x = 0; x < target.Width; x++)
-            {
-                var c = face is null || face.Accepts(x, y) ? cel?.Get(x, y) ?? Color32.Transparent : Color32.Transparent;
-                var old = target.Get(x, y);
-                if ((before?.Get(x, y) ?? old).A > 0 != c.A > 0) shapeEdits.Add((x, y, c));
-                if (old == c) continue;
-                target.Set(x, y, c);
-                changed = true;
-            }
-        if (shapeEdits.Count > 0) _model.LinkOpposite(face, shapeEdits);
+        bool changed = _model.ApplyCanvas(face, cel, before);
         if (commit)
         {
             // 지운 칸은 벡터 모양에서도 영영 뺀다(다른 그림으로 그 칸을 다시 칠해도 선이 다시 이어지지 않게) — 칸이 다 지워진 모양은 없앰
-            PruneGuides(target);
+            _selectedGuide = _model.PruneGuides(face, _selectedGuide);
             // 확정 전에 옮겨 둔 변경도 이 한 단계로 묶는다(끄는 동안 미리 옮겼어도 확정 전 사본은 그대로)
-            if (changed || _guideAdded || !SameCanvas(_committed)) PushUndo(_committed);
+            if (changed || _guideAdded || !_model.SameCanvas(_committed, face)) PushUndo(_committed);
             _guideAdded = false;
             ModelEdited(listChanged: true, frontEdited: face is null || face.IsBack, refreshCanvas: false);
         }
         // 뒷면은 정면 밖에도 그려 덩어리 모양(면 나누기)을 바꾸므로 정면처럼 다시 나눈다
         else if (changed) ModelEdited(listChanged: false, frontEdited: face is null || face.IsBack, refreshCanvas: false, live: true);
-    }
-
-    /// <summary>확정한 사본과 지금 고른 캔버스가 같은지.</summary>
-    private bool SameCanvas(PixelModel committed)
-    {
-        if (SelectedFace is not { } face) return committed.Front.ContentEquals(_model.Front);
-        return _selected < committed.Faces.Count && committed.Faces[_selected].Canvas.ContentEquals(face.Canvas);
-    }
-
-    /// <summary>고른 캔버스의 벡터 모양에서 지금 그림에 칠해져 있지 않은 칸을 빼고(<see cref="PixelModelGuide.Pruned"/>), 칸이 하나도 안 남은 모양은 지운다.</summary>
-    private void PruneGuides(PixelImage image)
-    {
-        var guides = CurrentGuides;
-        bool Painted(int x, int y) => image.Contains(x, y) && image.Get(x, y).A > 0;
-        for (int i = guides.Count - 1; i >= 0; i--)
-        {
-            if (guides[i].Pruned(Painted) is { } kept) guides[i] = kept;
-            else
-            {
-                guides.RemoveAt(i);
-                if (_selectedGuide == i) _selectedGuide = -1;
-                else if (_selectedGuide > i) _selectedGuide--;
-            }
-        }
     }
 
     /// <summary>

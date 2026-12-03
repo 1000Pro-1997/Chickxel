@@ -1004,6 +1004,61 @@ public sealed partial class PixelModel
     }
 
     /// <summary>
+    /// 캔버스(<paramref name="face"/>, null = 정면)를 그린 그림 <paramref name="cel"/>(null = 빈 그림)로 바꾼다 — 면이 지나지 않는 칸은 비움.
+    /// 채움 ↔ 빔이 바뀐 칸은 맞은편에서 같은 덩어리를 함께 그린 면도 같이 비우거나 채운다(<see cref="LinkOpposite"/> — 마지막에 고친 쪽 모양이 남게).
+    /// <paramref name="before"/>가 있으면 채움 ↔ 빔을 캔버스 대신 그 그림과 견준다(처음 고친 자동 면 — 칠해 둔 자동 모양을 고치기 전 모양으로 봄).
+    /// 캔버스와 <paramref name="cel"/>은 크기가 같아야 한다. 캔버스 칸이 바뀌었으면 true.
+    /// </summary>
+    public bool ApplyCanvas(PixelModelFace? face, PixelImage? cel, PixelImage? before = null)
+    {
+        var target = face?.Canvas ?? Front;
+        bool changed = false;
+        var shapeEdits = new List<(int X, int Y, Color32 Color)>();
+        for (int y = 0; y < target.Height; y++)
+            for (int x = 0; x < target.Width; x++)
+            {
+                var c = face is null || face.Accepts(x, y) ? cel?.Get(x, y) ?? Color32.Transparent : Color32.Transparent;
+                var old = target.Get(x, y);
+                if ((before?.Get(x, y) ?? old).A > 0 != c.A > 0) shapeEdits.Add((x, y, c));
+                if (old == c) continue;
+                target.Set(x, y, c);
+                changed = true;
+            }
+        if (shapeEdits.Count > 0) LinkOpposite(face, shapeEdits);
+        return changed;
+    }
+
+    /// <summary>캔버스(<paramref name="face"/>, null = 정면)가 <paramref name="other"/>의 같은 캔버스(같은 번호의 면)와 같은지.</summary>
+    public bool SameCanvas(PixelModel other, PixelModelFace? face)
+    {
+        if (face is null) return other.Front.ContentEquals(Front);
+        int index = _faces.IndexOf(face);
+        return index >= 0 && index < other.Faces.Count && other.Faces[index].Canvas.ContentEquals(face.Canvas);
+    }
+
+    /// <summary>
+    /// 캔버스(<paramref name="face"/>, null = 정면)의 벡터 모양에서 지금 그림에 칠해져 있지 않은 칸을 빼고(<see cref="PixelModelGuide.Pruned"/>), 칸이 하나도 안 남은 모양은 지운다.
+    /// 지운 칸은 벡터 모양에서 영영 빠진다(다른 그림으로 그 칸을 다시 칠해도 선이 다시 이어지지 않게). 고른 모양 번호 <paramref name="selected"/>(없으면 −1)를 지운 뒤 번호로 맞춰 돌려준다(그 모양을 지웠으면 −1).
+    /// </summary>
+    public int PruneGuides(PixelModelFace? face, int selected)
+    {
+        var image = face?.Canvas ?? Front;
+        var guides = face?.Guides ?? FrontGuides;
+        bool Painted(int x, int y) => image.Contains(x, y) && image.Get(x, y).A > 0;
+        for (int i = guides.Count - 1; i >= 0; i--)
+        {
+            if (guides[i].Pruned(Painted) is { } kept) guides[i] = kept;
+            else
+            {
+                guides.RemoveAt(i);
+                if (selected == i) selected = -1;
+                else if (selected > i) selected--;
+            }
+        }
+        return selected;
+    }
+
+    /// <summary>
     /// 캔버스(<paramref name="face"/>, null = 정면) 칸의 모양을 고친 뒤(채움 ↔ 빔이 바뀐 칸 — <paramref name="changes"/>의 색 알파가 0이면 비움), 그 줄에서 같은 덩어리를
     /// 맞은편에서 함께 그린 면(왼쪽 ↔ 오른쪽, 위 ↔ 아래, 정면 ↔ 뒷면 — 둘 다 그 줄을 그렸을 때)의 같은 자리도 똑같이 비우거나 채운다. 나눠 맡는 몫과 상관없이
     /// 마지막에 고친 쪽 모양이 덩어리에 남게. 채울 때 맞은편 칸이 이미 칠해져 있으면 그 색은 그대로. 정면 그림을 고쳤으면 true(<see cref="FrontChanged"/>를 부를 것).

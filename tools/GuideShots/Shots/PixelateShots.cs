@@ -7,6 +7,7 @@ using Chickxel.App;
 using Chickxel.App.Localization;
 using Chickxel.Core.IO;
 using Chickxel.Core.Model;
+using Chickxel.Core.Pixelate;
 
 namespace GuideShots;
 
@@ -122,8 +123,8 @@ internal static class PixelateKit
         while (sw.ElapsedMilliseconds < timeoutMs)
         {
             k.Settle(200);
-            if (ShotKit.Get<object?>(dlg, "_selected") is not null && ShotKit.Get<object?>(dlg, "_optCts") is null) break;
-            if (!started && ShotKit.Get<object?>(dlg, "_prepared") is not null && ShotKit.Get<object?>(dlg, "_optCts") is null)
+            if (ShotKit.Get<object?>(dlg, "_selected") is not null && !Optimizing(dlg)) break;
+            if (!started && ShotKit.Get<PixelateSourceSession>(dlg, "_session").Prepared is not null && !Optimizing(dlg))
             {
                 started = true;
                 ShotKit.Call(dlg, "StartLineup");
@@ -136,9 +137,12 @@ internal static class PixelateKit
     {
         var sw = System.Diagnostics.Stopwatch.StartNew();
         k.Settle(300);
-        while (sw.ElapsedMilliseconds < timeoutMs && ShotKit.Get<object?>(dlg, "_optCts") is not null) k.Settle(250);
+        while (sw.ElapsedMilliseconds < timeoutMs && Optimizing(dlg)) k.Settle(250);
         k.Settle(800);
     }
+
+    /// <summary>창의 자동 최적화가 도는 중인지(비공개 돌림 상태).</summary>
+    public static bool Optimizing(PixelateDialog dlg) => ShotKit.Get<bool>(ShotKit.Get<object>(dlg, "_runner"), "IsRunning");
 
     /// <summary>설정 칸 단계 머리의 글자(최적화 켜기가 있는 머리는 그 옆 제목).</summary>
     public static string? HeaderText(Expander e) => e.Header switch
@@ -470,8 +474,8 @@ internal static class PixelateShots
         // 도는 중: 취소 단추, 진행 한 줄, 도는 프리셋 칸(노란 테두리)과 기다리는 프리셋 칸.
         ShotKit.Call(dlg, "StartOptimize");
         var sw = System.Diagnostics.Stopwatch.StartNew();
-        while (sw.ElapsedMilliseconds < 20000 && ShotKit.Get<int>(dlg, "_optDone") < 40 && ShotKit.Get<object?>(dlg, "_optCts") is not null) k.Settle(50);
-        if (ShotKit.Get<object?>(dlg, "_optCts") is null) throw new InvalidOperationException("optimize finished before the running shot");
+        while (sw.ElapsedMilliseconds < 20000 && ShotKit.Get<int>(dlg, "_optDone") < 40 && PixelateKit.Optimizing(dlg)) k.Settle(50);
+        if (!PixelateKit.Optimizing(dlg)) throw new InvalidOperationException("optimize finished before the running shot");
         var pending = tiles.Children.OfType<Decorator>().ToList();
         if (pending.Count < 2) throw new InvalidOperationException("expected a running and a waiting preset tile");
         var runningArea = ShotKit.Bounds(bar, dlg).Union(ShotKit.Bounds(scroll, dlg));
