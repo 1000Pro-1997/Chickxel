@@ -82,10 +82,11 @@ public static class PopupMenus
     /// <summary>
     /// 메뉴가 아닌 내용이 든 Flyout을 관리 아래 연다(다른 메뉴와 서로 닫힌다).
     /// 메뉴처럼 바깥 누르기가 닫으면서 그 자리 컨트롤에도 전해진다.
+    /// <paramref name="toggle"/>이 false면 방금 같은 기준 컨트롤 안을 눌러 닫힌 직후에도 연다(여닫기 전환은 부르는 쪽이 따로 정할 때 — 여러 단추가 한 기준 컨트롤을 같이 쓸 때).
     /// </summary>
-    public static void Show(Control anchor, Flyout flyout)
+    public static void Show(Control anchor, Flyout flyout, bool toggle = true)
     {
-        if (flyout.IsOpen || ToggledOff(anchor)) return;
+        if (flyout.IsOpen || toggle && ToggledOff(anchor)) return;
         flyout.OverlayDismissEventPassThrough = true;
         var entry = new Entry(flyout, anchor, () => flyout.Content is Control c ? c.FindAncestorOfType<FlyoutPresenter>() ?? c : null, flyout.Hide);
         Begin(entry);

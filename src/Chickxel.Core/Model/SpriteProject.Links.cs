@@ -297,7 +297,7 @@ public sealed partial class SpriteProject
             var frames = row.Select(c => c.Frame).Order().ToList();
             if (IsLayerLocked(li)) continue;
             var layer = _layers[li];
-            if (layer.IsTilemap) continue;
+            if (layer.IsTilemap || layer.IsModel) continue;
             var skin = ActiveKey(layer);
             var keys = frames.Select(f => new CelKey(layer, _frames[f], skin)).ToList();
             int main = MainIndex(keys);
@@ -360,7 +360,7 @@ public sealed partial class SpriteProject
         var keys = new List<CelKey>();
         foreach (var (li, fi) in cels.Distinct())
         {
-            if (li < 0 || li >= _layers.Count || fi < 0 || fi >= _frames.Count || IsLayerLocked(li)) continue;
+            if (li < 0 || li >= _layers.Count || fi < 0 || fi >= _frames.Count || IsLayerLocked(li) || _layers[li].IsModel) continue;
             var layer = _layers[li];
             var key = new CelKey(layer, _frames[fi], ActiveKey(layer));
             if (_cels.ContainsKey(key) && LinkedKeys(key).Count > 1 && !keys.Contains(key)) keys.Add(key);
@@ -443,7 +443,7 @@ public sealed partial class SpriteProject
         var keys = new List<(CelKey Key, bool Linked)>();
         foreach (var (li, fi) in cels.Distinct())
         {
-            if (li < 0 || li >= _layers.Count || fi < 0 || fi >= _frames.Count || _layers[li].IsTilemap || IsLayerLocked(li)) continue;
+            if (li < 0 || li >= _layers.Count || fi < 0 || fi >= _frames.Count || _layers[li] is { IsTilemap: true } or { IsModel: true } || IsLayerLocked(li)) continue;
             var layer = _layers[li];
             var key = new CelKey(layer, _frames[fi], ActiveKey(layer));
             if (!HasContent(_cels.GetValueOrDefault(key))) continue;

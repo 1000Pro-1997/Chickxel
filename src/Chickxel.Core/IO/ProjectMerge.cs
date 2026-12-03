@@ -754,6 +754,13 @@ public static class ProjectMerge
             }
             CopySkins(s, src, copy);
             CopyCels(s, src, copy, frameMap);
+            if (src.Model is { } model)
+            {
+                // 3D 오브젝트 레이어: 모델(바뀌지 않는 값이라 같이 씀)과 프레임마다 변형
+                copy.Model = model;
+                for (int i = 0; i < frameMap.Count && i < s.Project.Frames.Count; i++)
+                    if (s.Project.Frames[i].ModelPoses.TryGetValue(src, out var pose)) frameMap[i].ModelPoses[copy] = pose;
+            }
             return copy;
         }
 

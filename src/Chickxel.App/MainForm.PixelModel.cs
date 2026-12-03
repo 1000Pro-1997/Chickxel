@@ -38,7 +38,7 @@ public sealed partial class MainForm
         string name = practice ? UiStrings.Tutorial_ExampleTitle
             : project is null ? "pixel-3d" : Path.GetFileNameWithoutExtension(project.DisplayName) + "-3d";
         var dlg = new PixelModelDialog(model, practice ? new Color32(255, 150, 64, 255) : _ctx.Primary, _ctx.RecentColors, _colors.Palettes, _colors.PickerMode, ToolKeyText,
-            practice ? null : PixelModelDocuments, RunCanvasShortcut, practice ? null : d => ExportPixelModel(d, name));
+            practice ? null : PixelModelDocuments, RunCanvasShortcut, practice ? null : d => ExportPixelModel(d, name), practice ? null : d => AddPixelModelLayer(d, name));
         if (!practice)
         {
             // 색(기본·보조·최근 색)과 팔레트는 그리기 화면과 실시간으로 같이 쓴다. 닫으면 그린 모델을 문서에 남긴다.

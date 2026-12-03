@@ -45,7 +45,7 @@ internal static class ObjReader
         Span<float> nums = stackalloc float[6];
 
         int lineNo = 0;
-        foreach (var raw in File.ReadLines(path))
+        foreach (var raw in ModelFiles.ReadLines(path))
         {
             lineNo++;
             var line = raw.AsSpan().Trim();
@@ -216,7 +216,7 @@ internal static class ObjReader
         if (spec.Length == 0) return;
         // 이름에 빈칸이 있을 수 있으니 줄 전체를 먼저, 없으면 빈칸으로 나눈 파일 여럿으로 본다.
         var whole = Path.Combine(dir, spec);
-        if (File.Exists(whole))
+        if (ModelFiles.Exists(whole))
         {
             ReadMtl(whole, materials, index, textures, warnings);
             return;
@@ -230,7 +230,7 @@ internal static class ObjReader
         foreach (var name in names)
         {
             var p = Path.Combine(dir, name);
-            if (File.Exists(p)) ReadMtl(p, materials, index, textures, warnings);
+            if (ModelFiles.Exists(p)) ReadMtl(p, materials, index, textures, warnings);
             else ModelTexture.Warn(warnings, CoreStrings.FormatObj_Warning_MtlMissing(file: name));
         }
     }
@@ -275,7 +275,7 @@ internal static class ObjReader
             }
         }
 
-        foreach (var raw in File.ReadLines(path))
+        foreach (var raw in ModelFiles.ReadLines(path))
         {
             var line = raw.AsSpan().Trim();
             if (line.IsEmpty || line[0] == '#') continue;
@@ -330,15 +330,15 @@ internal static class ObjReader
     private static PixelImage? Texture(string dir, string file, Dictionary<string, PixelImage?> cache, List<string> warnings)
     {
         var candidate = Path.Combine(dir, file.Replace('\\', Path.DirectorySeparatorChar));
-        if (!File.Exists(candidate)) candidate = Path.Combine(dir, Path.GetFileName(file.Replace('\\', '/')));
-        if (!File.Exists(candidate))
+        if (!ModelFiles.Exists(candidate)) candidate = Path.Combine(dir, Path.GetFileName(file.Replace('\\', '/')));
+        if (!ModelFiles.Exists(candidate))
         {
             ModelTexture.Warn(warnings, CoreStrings.FormatModel_Warning_TextureMissing(file: file));
             return null;
         }
         var full = Path.GetFullPath(candidate);
         if (cache.TryGetValue(full, out var cached)) return cached;
-        var image = ModelTexture.Decode(File.ReadAllBytes(full), file, warnings);
+        var image = ModelTexture.Decode(ModelFiles.ReadAllBytes(full), file, warnings);
         cache[full] = image;
         return image;
     }

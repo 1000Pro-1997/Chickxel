@@ -423,6 +423,7 @@ public static partial class ProjectIO
             if (fullPath is not null) LegacyAutoEngine(project, dto, fullPath);
             project.ExportedFiles = ResolveRecord(dto.Exported, fullPath);
             ReadTiles(zip, dto, files.Layers, project, fullPath, warnings, cipher);
+            ReadModels(zip, files.Layers, project, warnings);
             // 예전 합치기로 첫 타일셋 층에 뭉친 다른 타일셋의 칸을 제 층으로(읽고 바로 — 실행취소 기록 없음)
             project.UpgradeCombinedTileFloors();
             // 링크된 셀은 같이 쓰는 앞 프레임 셀 그림을 쓰므로 그 셀의 PNG(예전 판이 읽도록 따로 든 것)는 풀지 않는다
@@ -627,6 +628,8 @@ public static partial class ProjectIO
                 .Select(kv => new FrameLayerPivotDto { Layer = p.IndexOf(kv.Key), Pivot = PivotDto.From(kv.Value) }).OrderBy(d => d.Layer).ToList()),
             PartShifts = NullIfEmptyList(f.PartShifts.Where(kv => kv.Key.IsPart && p.IndexOf(kv.Key) >= 0)
                 .Select(kv => new FramePartShiftDto { Layer = p.IndexOf(kv.Key), X = kv.Value.X, Y = kv.Value.Y }).OrderBy(d => d.Layer).ToList()),
+            ModelPoses = NullIfEmptyList(f.ModelPoses.Where(kv => kv.Key.IsModel && p.IndexOf(kv.Key) >= 0)
+                .Select(kv => ModelPoseDto.From(p.IndexOf(kv.Key), kv.Value)).OrderBy(d => d.Layer).ToList()),
         }).ToList(),
         Tags = p.Tags.Select(t => new TagDto
         {
@@ -855,6 +858,10 @@ public static partial class ProjectIO
             foreach (var ps in f.PartShifts ?? [])
                 if (files.LayerAt(ps.Layer) is { IsPart: true } part && files.KindAt(ps.Layer) != FileLayerKind.Group && (ps.X != 0 || ps.Y != 0))
                     frame.PartShifts[part] = new Point(ps.X, ps.Y);
+            // 3D 오브젝트 레이어마다 이 프레임의 변형(모델을 읽지 못한 레이어 것은 ReadModels가 버림)
+            foreach (var mp in f.ModelPoses ?? [])
+                if (files.LayerAt(mp.Layer) is { IsPart: true } owner && mp.ToTransform() is { } pose)
+                    frame.ModelPoses[owner] = pose;
             p.AddFrameRaw(frame);
         }
         if (p.Frames.Count == 0) p.AddFrameRaw(new Frame());

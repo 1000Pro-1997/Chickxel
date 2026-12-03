@@ -283,7 +283,7 @@ UiStrings.AiTree_MoveLayer_Result,"{tool}: capa ""{name}"" movida junto con sus 
 UiStrings.AiTree_NoLayerNamed,"parent: no hay ninguna capa llamada ""{name}""; revisa los nombres de capa con get_document","parent: no layer named ""{name}"" — check layer names with get_document"
 UiStrings.AiTree_TopLevel,el nivel superior (sin padre),the top level (no parent)
 UiStrings.Ai_Asset_Saved,"Guardado como efecto de script personal ""{name}"" ({id}) y abierto en el Creador de efectos. El usuario lo publica en línea con Subir en esa ventana.","Saved as personal script effect ""{name}"" ({id}) and opened it in the Effect Maker. The user publishes it online with Upload in that window."
-UiStrings.Ai_BetaName,{0} (beta),{0} (beta)
+UiStrings.BetaName,{0} (beta),{0} (beta)
 UiStrings.Ai_Effect_Added,"{tool}: se añadió {effects} a la capa {layer} ""{name}"" como efecto {indices}","{tool}: added {effects} to layer {layer} ""{name}"" as effect {indices}"
 UiStrings.Ai_Effect_Changed,"{tool}: se cambió el efecto {effect} ({type}) de la capa {layer} ""{name}""","{tool}: changed effect {effect} ({type}) of layer {layer} ""{name}"""
 UiStrings.Ai_Effect_Clamped," — ajustado al rango permitido: {values}"," — adjusted to the allowed range: {values}"
@@ -3779,7 +3779,7 @@ UiStrings.S_LayerEffectsDialog_LayerEffectsDialog_58CE85AE10,Frames a los que se
 UiStrings.S_LayerEffectsDialog_LayerEffectsDialog_769C41A711,Aplicar permanentemente,Apply permanently
 UiStrings.S_LayerEffectsDialog_LayerEffectsDialog_7E8F1A60E2,Efectos de capa — {0},Layer effects — {0}
 UiStrings.S_LayerEffectsDialog_LayerEffectsDialog_96BC2CE00E,Bucle del final al inicio,Loop end to start
-UiStrings.S_LayerEffectsDialog_LayerEffectsDialog_A48FBAD60B,Arrastra las filas para reordenar (se aplican de arriba abajo). Delete = eliminar el efecto seleccionado.,Drag rows to reorder (applied top to bottom). Delete = delete selected effect.
+UiStrings.S_LayerEffectsDialog_LayerEffectsDialog_A48FBAD60B,Arrastra las filas para reordenar (se aplican de arriba abajo). Mantén Mayús y suelta sobre otra fila para recortarla a ese efecto (hijo). Delete = eliminar el efecto seleccionado.,Drag rows to reorder (applied top to bottom). Hold Shift and drop on another row to clip it to that effect (child). Delete = delete selected effect.
 UiStrings.S_LayerEffectsDialog_LayerEffectsDialog_BEC5ADB6D1,Solo rango del efecto seleccionado,Selected effect range only
 UiStrings.S_LayerEffectsDialog_LayerEffectsDialog_CE6B076915,Rango al añadir,Add range
 UiStrings.S_LayerEffectsDialog_LayerEffectsDialog_DEC8D5CC64,Eliminar,Delete
@@ -5933,6 +5933,37 @@ UiStrings.Workspace_PixelModelTip,"Cambiar al espacio de trabajo Pixel to 3D (si
 UiStrings.Workspace_Pixelate,Pixelate,Pixelate
 UiStrings.Workspace_PixelateTip,Cambiar al espacio de trabajo Pixelate para imágenes IA (la limpieza y optimización continúan mientras ves otros espacios de trabajo),Switch to the Pixelate AI image workspace (cleanup and optimizing keep running while you look at other workspaces)
 UiStrings.Workspace_PopOut,Desacoplar,Pop out
+UiStrings.Model3D_MenuAddLayer,Nueva capa de objeto 3D…,New 3D object layer…
+UiStrings.Model3D_MenuReopen,Volver a abrir el modelo 3D…,Reopen 3D model…
+UiStrings.Model3D_MenuToPixels,Convertir en capa de píxeles,Convert to pixel layer
+UiStrings.Model3D_ToPixelsQuestion,"¿Convertir ""{0}"" en capa de píxeles? Las imágenes actuales se conservan y podrás pintar en ellas, pero el modelo 3D y las transformaciones por fotograma se descartan y no podrá volver a 3D (solo Deshacer lo revierte).","Convert ""{0}"" to a pixel layer? The current pictures stay and you can paint on them, but the 3D model and per-frame transforms are discarded and it can't go back to 3D (only Undo reverts it)."
+UiStrings.Model3D_ConvertedToPixels,Convertida en capa de píxeles. Ya puedes pintar en ella.,Converted to a pixel layer. You can paint on it now.
+UiStrings.Model3D_NotSelected,Primero selecciona una capa de objeto 3D.,Select a 3D object layer first.
+UiStrings.Model3D_PixelOnly,"Este comando es solo para capas de píxeles (no para capas de objeto 3D; conviértela antes en capa de píxeles).",This command is for pixel layers only (not 3D object layers — convert it to a pixel layer first).
+UiStrings.Model3D_Locked,No se puede cambiar una capa de objeto 3D bloqueada.,A locked 3D object layer can't be changed.
+UiStrings.Model3D_ToolUnavailable,"La herramienta {0} no está disponible en capas de objeto 3D (usa Mover, Rotar y Escalar).","The {0} tool isn't available on 3D object layers (use the Move, Rotate and Scale tools)."
+UiStrings.Model3D_ToolMove,Mover 3D,3D Move
+UiStrings.Model3D_ToolRotate,Rotar 3D,3D Rotate
+UiStrings.Model3D_ToolScale,Escalar 3D,3D Scale
+UiStrings.Model3D_ToolMoveHint,"Arrastra para mover el objeto por la pantalla. Con Mayús, arrastra arriba o abajo para acercarlo o alejarlo. Botón derecho cancela.",Drag to move the object across the screen. Hold Shift and drag up or down to move it nearer or farther. Right button cancels.
+UiStrings.Model3D_ToolRotateHint,"Arrastra a los lados para girar sobre el eje vertical y arriba o abajo para inclinar sobre el horizontal. Con Mayús, arrastra a los lados para girarlo en la pantalla. Botón derecho cancela.","Drag sideways to turn around the vertical axis, up or down to tip around the horizontal axis. Hold Shift and drag sideways to roll it on screen. Right button cancels."
+UiStrings.Model3D_ToolScaleHint,"Arrastra a la derecha o arriba para agrandar, a la izquierda o abajo para reducir. Botón derecho cancela.","Drag right or up to enlarge, left or down to shrink. Right button cancels."
+UiStrings.Model3D_OptionsTitle,Objeto 3D (este fotograma),3D object (this frame)
+UiStrings.Model3D_OptionsInfo,"Una capa de objeto 3D tiene su propia posición, rotación y escala en cada fotograma (no se rellenan los intermedios). Arrastrar con las herramientas 3D en el lienzo o cambiar estos números solo vuelve a dibujar el fotograma actual. El resultado se compone y exporta como píxeles 2D. Para pintar píxeles, haz clic derecho en la capa y conviértela en capa de píxeles; para pintar el modelo o cambiar el render, pulsa «Ajustes 3D…».","A 3D object layer has its own position, rotation and scale in every frame (frames in between aren't filled in). Dragging with the 3D tools on the canvas or editing the numbers here redraws only the current frame. The result is composited and exported as 2D pixels. To paint pixels, right-click the layer and convert it to a pixel layer; to paint the model or change the render settings, press '3D settings…'."
+UiStrings.Model3D_Position,Posición,Position
+UiStrings.Model3D_Rotation,Rotación,Rotation
+UiStrings.Model3D_Scale,Escala,Scale
+UiStrings.Model3D_ResetTransform,Restablecer,Reset
+UiStrings.Model3D_ResetTransformTip,"Restablece la posición, rotación y escala de este fotograma.","Resets this frame's position, rotation and scale."
+UiStrings.Model3D_CopyPrevious,Del fotograma anterior,From previous frame
+UiStrings.Model3D_CopyPreviousTip,"Copia la posición, rotación y escala del fotograma anterior a este (útil para mover paso a paso).","Copies the previous frame's position, rotation and scale into this frame (handy for moving step by step)."
+UiStrings.Model3D_Settings,Ajustes 3D…,3D settings…
+UiStrings.Model3D_SettingsTip,"Vuelve a abrir el modelo 3D de esta capa: cámara, luz, limpieza de píxeles, contorno y tamaño (y pintura y forma en modelos de píxel a 3D). Al aplicar se redibujan todos los fotogramas.","Reopens this layer's 3D model: camera, light, pixel tidy-up, outline and size (and painting and shape for Pixel-to-3D models). Applying redraws every frame."
+UiStrings.Model3D_AddLayerButton,Añadir como capa,Add as layer
+UiStrings.Model3D_AddLayerFromPixelModelTip,"Añade el modelo actual, tal como lo muestra la vista previa 3D, al documento actual como capa de objeto 3D que puedes mover y girar en cada fotograma.","Adds the current model, as the 3D preview shows it, to the current document as a 3D object layer you can move and turn per frame."
+UiStrings.Model3D_ApplyButton,Aplicar a la capa,Apply to layer
+UiStrings.Model3D_NoDocument,No hay ningún documento al que añadir la capa de objeto 3D. Abre primero un documento en la pantalla Dibujar.,There's no document to add the 3D object layer to. Open a document in the Draw screen first.
+UiStrings.Model3D_Added,Se añadió la capa de objeto 3D «{0}». Arrastra con las herramientas 3D para moverla y girarla en cada fotograma.,"Added 3D object layer ""{0}"". Drag with the 3D tools to move and turn it in each frame."
 MainStrings.Ai_NewProjectTitled,"Nuevo proyecto ""{title}"" {width}×{height} — aún sin ubicación de guardado","New project ""{title}"" {width}×{height} — no save location yet"
 MainStrings.Ai_TempTitle_Cleared,Se borró el título temporal.,Cleared the temporary title.
 MainStrings.Ai_TempTitle_Detached,La escena de vista previa de Effect Maker no puede tener un título temporal.,The Effect Maker preview scene can't have a temporary title.
@@ -7084,6 +7115,15 @@ DomainStrings.UnityHub_ListReadFailed,No se puede leer la lista de Unity Hub: {e
 DomainStrings.UnityHub_UnknownListFormat,Formato de lista de Unity Hub desconocido.,Unknown Unity Hub list format.
 DomainStrings.Update_InvalidObject,La información de la versión no es un objeto.,Release info is not an object.
 DomainStrings.Update_ReadFailed,No se pudo leer la información de la versión: {error},Couldn't read release info: {error}
+DomainStrings.Model3D_CannotDraw,No se pueden pintar píxeles en una capa de objeto 3D: haz clic derecho en la capa para convertirla en capa de píxeles o vuelve a abrir el modelo 3D.,"Can't paint pixels on a 3D object layer — right-click the layer to convert it to a pixel layer, or reopen the 3D model."
+DomainStrings.Model3D_NoSkins,Las capas de objeto 3D no pueden tener skins.,3D object layers can't have skins.
+DomainStrings.Model3D_NotModelLayer,Esta no es una capa de objeto 3D.,This isn't a 3D object layer.
+DomainStrings.Model3D_AddLayer,Añadir capa de objeto 3D,Add 3D object layer
+DomainStrings.Model3D_Transform,Transformar objeto 3D,Transform 3D object
+DomainStrings.Model3D_ChangeModel,Cambiar modelo 3D,Change 3D model
+DomainStrings.Model3D_ToPixels,Convertir en capa de píxeles,Convert to pixel layer
+DomainStrings.Model3D_Corrupt,El modelo 3D guardado está dañado: {error},The stored 3D model is damaged: {error}
+DomainStrings.Model3D_Unreadable,"No se pudo leer el modelo 3D de ""{layer}"", así que se abre como capa solo de imagen: {error}","Couldn't read the 3D model of ""{layer}"", so it opens as a picture-only layer: {error}"
 ScriptApiStrings.Api_Math_E,Número de Euler e.,Euler's number e.
 ScriptApiStrings.Api_Math_PI,Pi.,Pi.
 ScriptApiStrings.Api_Math_abs,Valor absoluto.,Absolute value.

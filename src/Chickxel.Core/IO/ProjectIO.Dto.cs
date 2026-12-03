@@ -267,6 +267,8 @@ public static partial class ProjectIO
         public List<FrameLayerPivotDto>? PartPivots { get; set; }
         /// <summary>부위마다 이 프레임에서 기준 위치에서 옮긴 거리(레이어 번호, 없으면 null).</summary>
         public List<FramePartShiftDto>? PartShifts { get; set; }
+        /// <summary>3D 오브젝트 레이어마다 이 프레임의 변형(레이어 번호, 없으면 null).</summary>
+        public List<ModelPoseDto>? ModelPoses { get; set; }
     }
 
     private sealed class FrameLayerPivotDto

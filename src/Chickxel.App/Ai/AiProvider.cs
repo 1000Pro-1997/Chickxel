@@ -98,7 +98,7 @@ public abstract class AiProvider
     /// <summary>창 제목·차례 이름("Claude" / "Codex" / "Gemini").</summary>
     public abstract string Name { get; }
     /// <summary>AI 목록에 보일 이름(베타면 꼬리표를 붙임).</summary>
-    public string DisplayName => IsBeta ? string.Format(global::System.Globalization.CultureInfo.CurrentCulture, UiStrings.Ai_BetaName, Name) : Name;
+    public string DisplayName => IsBeta ? string.Format(global::System.Globalization.CultureInfo.CurrentCulture, UiStrings.BetaName, Name) : Name;
     /// <summary>아직 시험 중인 연결(목록 이름에 베타를 붙임).</summary>
     public virtual bool IsBeta => false;
     /// <summary>설치할 프로그램 이름("Claude Code" / "Codex CLI" / "Gemini CLI").</summary>

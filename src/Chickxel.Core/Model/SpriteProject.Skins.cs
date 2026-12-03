@@ -41,6 +41,7 @@ public sealed partial class SpriteProject
     public Skin AddSkin(Layer layer, string? name = null, Skin? copyFrom = null)
     {
         RequireSkinLayer(layer);
+        if (layer.IsModel) throw new InvalidOperationException(DomainStrings.Model3D_NoSkins);
         if (copyFrom is not null) RequireSkin(layer, copyFrom);
         var skin = new Skin(UniqueSkinName(layer, string.IsNullOrWhiteSpace(name)
             ? copyFrom is null ? DomainStrings.Project_DefaultSkinName : DomainStrings.FormatProject_CopiedName(name: copyFrom.Name)
@@ -63,6 +64,7 @@ public sealed partial class SpriteProject
     {
         RequireSkinLayer(layer);
         var members = SubtreeOf(layer);
+        if (members.Any(m => m.IsModel)) throw new InvalidOperationException(DomainStrings.Model3D_NoSkins);
         members.Reverse(); // 위(부모)부터
         var baseName = string.IsNullOrWhiteSpace(name) ? DomainStrings.Project_DefaultSkinName : name.Trim();
         bool Taken(string n) => members.Any(m => m.SkinList.Any(s => s.Name == n));

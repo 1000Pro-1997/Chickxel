@@ -100,7 +100,7 @@ public static class ModelFrames
     /// <summary>
     /// 프레임을 모두 그린다(<paramref name="progress"/> = 끝낸 프레임 수). 돌려 보기는 프레임마다 <see cref="ModelRenderSettings.Yaw"/>에 그 프레임의 각도를 더한다.
     /// 카메라는 <paramref name="fit"/>(null이면 모든 자세를 담는 범위 — <see cref="Fit"/>)에 맞춘다.
-    /// 다듬기는 모두 그린 뒤: 반투명 없애기 → 색 줄이기(모든 프레임의 픽셀로 만든 팔레트 하나를 함께 씀 — 프레임마다 색이 흔들리지 않게) → 외톨이 픽셀 없애기 → 외곽선
+    /// 다듬기는 모두 그린 뒤: 반투명 없애기 → 색 줄이기(모든 프레임의 픽셀로 만든 팔레트 하나를 함께 씀 — 프레임마다 색이 흔들리지 않게) → 외톨이 픽셀 없애기 → 볼록한 모서리 밝은 선 → 외곽선(애니메이션이면 명암 흔들림 막기·한 프레임 선 지우기도)
     /// (자리는 프레임마다 그릴 때 찾아 두고 깊이·법선 층은 버려, 프레임이 많아도 메모리는 그림 수만큼).
     /// </summary>
     public static DecodedAnimation Render(ModelScene scene, ModelRenderSettings settings, ModelFrameOptions options, IProgress<int>? progress = null,
@@ -111,14 +111,23 @@ public static class ModelFrames
         var bounds = fit ?? Fit(poses);
         var images = new PixelImage[frames.Count];
         var outlines = settings.HasOutline ? new int[frames.Count][] : null;
+        // 명암 흔들림 막기·한 프레임 선 지우기는 이어진 자세(애니메이션)에서만 — 돌려 보기는 프레임마다 보는 방향이 달라 같은 픽셀끼리 이을 수 없다.
+        bool animation = options.Mode == ModelFrameMode.Animation;
+        var outerOutlines = outlines != null && animation && settings.StableLines ? new int[frames.Count][] : null;
+        var highlights = settings.EdgeHighlight > 0 ? new int[frames.Count][] : null;
+        byte[]? bands = null;
         for (int i = 0; i < frames.Count; i++)
         {
             ct.ThrowIfCancellationRequested();
-            var layers = ModelRenderer.RenderLayers(poses[i], settings with { Yaw = settings.Yaw + frames[i].YawOffset }, bounds, ct);
+            var layers = ModelRenderer.RenderLayers(poses[i], settings with { Yaw = settings.Yaw + frames[i].YawOffset }, bounds, animation ? bands : null, ct);
+            bands = layers.ShadeBands;
             images[i] = layers.Image;
             if (outlines != null) outlines[i] = ModelPixelPass.FindOutline(layers, settings);
+            if (outerOutlines != null) outerOutlines[i] = ModelPixelPass.FindOutline(layers, ModelPixelPass.OuterOnly(settings));
+            if (highlights != null) highlights[i] = ModelPixelPass.FindHighlights(layers);
             progress?.Report(i + 1);
         }
+        if (outerOutlines != null) outlines = ModelPixelPass.DropFlickerLines(outlines!, outerOutlines, images[0].Width, images[0].Height);
         if (settings.HardAlpha)
             foreach (var image in images)
             {
@@ -136,6 +145,8 @@ public static class ModelFrames
                     ModelPixelPass.RemoveStrayPixels(image);
                 }
         }
+        if (highlights != null)
+            for (int i = 0; i < images.Length; i++) ModelPixelPass.PaintHighlights(images[i], highlights[i], settings.EdgeHighlight);
         if (outlines != null)
             for (int i = 0; i < images.Length; i++)
             {

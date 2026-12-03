@@ -116,9 +116,11 @@ public sealed partial class PixelModelDialog : DialogBase
     /// <param name="documents">'문서 그림을 정면으로'가 고를 열린 문서 탭들(null이면 단추를 숨김).</param>
     /// <param name="canvasKeys">메인 창과 같은 캔버스 단축키를 이 편집 상태에 적용(<c>MainForm.RunCanvasShortcut</c>).</param>
     /// <param name="exportPixels">'픽셀로 내보내기': 지금 미리보기 그림을 새 문서로 연다(null이면 단추 없음 — 튜토리얼 연습 등).</param>
+    /// <param name="addLayer">'레이어로 넣기': 지금 모델을 문서의 3D 오브젝트 레이어로 넣는다(null이면 단추 없음).</param>
     public PixelModelDialog(PixelModel model, Color32 primary, IEnumerable<Color32> recentColors, IEnumerable<NamedPalette> palettes,
         ColorPickerMode pickerMode, Func<ToolKind, string> toolKeyText, Func<IReadOnlyList<DocumentFront>>? documents,
-        Func<KeyEventArgs, EditorContext, Func<ToolKind, bool>, bool>? canvasKeys = null, Action<PixelModelDialog>? exportPixels = null)
+        Func<KeyEventArgs, EditorContext, Func<ToolKind, bool>, bool>? canvasKeys = null, Action<PixelModelDialog>? exportPixels = null,
+        Action<PixelModelDialog>? addLayer = null)
         : base(UiStrings.PixelModel_Title, UiStrings.PixelModel_Render)
     {
         _model = model;
@@ -510,6 +512,12 @@ public sealed partial class PixelModelDialog : DialogBase
                 if (CurrentSolid().Count == 0) Ui.Info(this, UiStrings.PixelModel_Empty);
                 else exportPixels(this);
             })).Tip(UiStrings.PixelModel_ExportPixelsTip), OkButton);
+        if (addLayer is not null)
+            AddFooter(Ui.Button(VectorIcon.Cube, UiStrings.Model3D_AddLayerButton, (_, _) => Dispatcher.UIThread.Post(() =>
+            {
+                if (CurrentSolid().Count == 0) Ui.Info(this, UiStrings.PixelModel_Empty);
+                else addLayer(this);
+            })).Tip(UiStrings.Model3D_AddLayerFromPixelModelTip), OkButton);
         // 실행 취소·다시 실행·도구 키는 캔버스가 받기 전에(메인 창에서는 메인 창이 받는 키 — 본 창 탭 안이면 그 탭 안에서)
         AddRootHandler(KeyDownEvent, OnPreviewKey, RoutingStrategies.Tunnel);
         Closed += (_, _) =>
@@ -532,6 +540,15 @@ public sealed partial class PixelModelDialog : DialogBase
 
     /// <summary>지금 모델(창을 닫은 뒤에도 — 실행 취소로 바뀐 사본일 수 있음).</summary>
     public PixelModel Model => _model;
+
+    /// <summary>3D 오브젝트 레이어의 모델을 고치는 창으로 쓴다: '3D로 그리기' 단추 글을 <paramref name="okText"/>로(누르면 레이어에 반영).</summary>
+    public void ForLayer(string okText)
+    {
+        OkButton.Content = okText;
+        // 글이 길어도 잘리지 않게(기본 단추는 너비가 정해져 있음)
+        OkButton.Width = double.NaN;
+        OkButton.MinWidth = 90;
+    }
     /// <summary>만들기의 편집 상태와 색 패널(메인 편집기와 색·최근 색·팔레트를 실시간으로 맞출 때 — MainForm.LinkColors).</summary>
     internal EditorContext EditorContext => _ctx;
     internal ColorPanel ColorPanel => _colors;
@@ -764,7 +781,7 @@ public sealed partial class PixelModelDialog : DialogBase
         var face = SelectedFace;
         var target = face?.Canvas ?? _model.Front;
         if (target.Width != _project.Width || target.Height != _project.Height) return;
-        // 채움 ↔ 빔이 바뀐 칸: 맞은편에서 같은 덩어리를 함께 그린 면도 같이 비우거나 채운다(마지막에 고친 쪽 모양이 남게)
+        // 채움 ↔ 빔이 바뀐 칸: 맞은편 면과 둘 다 따르는 칸(정한 몫 사이)이 있으면 맞은편도 같이 비우거나 채운다 — 몫이 반반처럼 빈틈없이 나누면 각자 맡은 칸만
         bool changed = _model.ApplyCanvas(face, cel, before);
         if (commit)
         {
@@ -962,6 +979,8 @@ public sealed partial class PixelModelDialog : DialogBase
         chip.PointerPressed += (_, e) =>
         {
             e.Handled = true;
+            // 열린 그 태그의 창을 이 누르기가 방금 닫았으면 다시 열지 않는다(태그 = 여닫기 전환, 다른 태그면 그 태그 창을 엶)
+            if (_shareJustClosed == index) return;
             EditShare(chip, index);
         };
         return chip;
@@ -977,6 +996,9 @@ public sealed partial class PixelModelDialog : DialogBase
         text.Text = UiStrings.FormatPixelModel_ShareCells(cells: share);
         text.Foreground = set ? Brushes.White : AppTheme.TextBrush;
     }
+
+    /// <summary>방금(이번 누르기 동안) 닫힌 몫 창의 면 번호 — 같은 태그를 다시 누르면 닫기만 하게.</summary>
+    private int? _shareJustClosed;
 
     /// <summary>목록을 다시 만들지 않고 몫 태그만 지금 값으로(맞은편 몫도 같이 바뀌므로 모두).</summary>
     private void UpdateShareChips()
@@ -1047,7 +1069,13 @@ public sealed partial class PixelModelDialog : DialogBase
         lead.TextWrapping = TextWrapping.Wrap;
         lead.MaxWidth = 260;
         lead.Foreground = AppTheme.DimTextBrush;
-        var body = new StackPanel { Spacing = 6, Margin = new Thickness(4), Children = { Ui.Row(Ui.Label(UiStrings.PixelModel_ShareCellsLabel), cells, auto) } };
+        Flyout? flyout = null;
+        var close = Ui.IconButton(VectorIcon.X, UiStrings.S_Ui_CloseOnly_11312F9A81, (_, _) => flyout?.Hide());
+        var head = new DockPanel { LastChildFill = true };
+        DockPanel.SetDock(close, Dock.Right);
+        head.Children.Add(close);
+        head.Children.Add(Ui.Row(Ui.Label(UiStrings.PixelModel_ShareCellsLabel), cells, auto));
+        var body = new StackPanel { Spacing = 6, Margin = new Thickness(4), Children = { head } };
         // 옆면·위·아래: 나누는 기준(평평하게 = 함께 그린 범위 전체에서 한 자리, 면 끝 따라 = 덩어리마다 그 끝에서) — 맞은편 면도 같이 바꿈
         if (face is { IsBack: false })
         {
@@ -1075,16 +1103,20 @@ public sealed partial class PixelModelDialog : DialogBase
             body.Children.Add(Ui.Row(Ui.Label(UiStrings.PixelModel_ShareMode), mode));
         }
         body.Children.Add(lead);
-        var flyout = new Flyout
+        // 기준은 목록(태그는 덩어리를 다시 만들 때 목록과 함께 새로 생겨 떼어지면 창이 닫히므로) — 태그 높이에 맞춰 목록 오른쪽에 띄운다
+        flyout = new Flyout
         {
             Placement = PlacementMode.RightEdgeAlignedTop,
+            VerticalOffset = anchor.TranslatePoint(default, _list)?.Y ?? 0,
             Content = body,
         };
-        PopupMenus.Show(anchor, flyout);
+        PopupMenus.Show(_list, flyout, toggle: false);
         // 열려 있는 동안 3D 미리보기에 나누는 곳을 그린다
         _shareDivider = index;
         flyout.Closed += (_, _) =>
         {
+            _shareJustClosed = index;
+            Dispatcher.UIThread.Post(() => _shareJustClosed = null, DispatcherPriority.Background);
             if (_shareDivider != index) return;
             _shareDivider = null;
             UpdateHighlight();
@@ -1656,6 +1688,7 @@ public sealed partial class PixelModelDialog : DialogBase
     /// </summary>
     private void UpdateHighlight()
     {
+        _preview.SetLabels([]);
         if (_shown is not { } shown || _built is not { } built || _selected >= built.Model.Faces.Count)
         {
             _preview.SetHighlight([]);
@@ -1670,6 +1703,12 @@ public sealed partial class PixelModelDialog : DialogBase
             {
                 var color = ShareBrushes().GetValueOrDefault(share) is ISolidColorBrush b ? b.Color : AppTheme.FavoriteColor;
                 _preview.SetHighlight([.. built.Model.ShareDivider(share).Select(l => (Project(l.A), Project(l.B), (Color?)color))]);
+                // 나눠 맡는 두 면의 이름과 칸 수를 각자 맡은 칸 가운데에(예: "위 · 3칸", "아래 · 5칸")
+                _preview.SetLabels([.. built.Model.ShareLabels(share)
+                    .Select(l => (Face: l.Face, At: Project(l.At), Cells: l.Face < 0 ? built.Model.FrontShare() : built.Model.Share(built.Model.Faces[l.Face])))
+                    .Where(l => l.Cells is > 0)
+                    .Select(l => (l.At, (l.Face < 0 ? UiStrings.PixelModel_Front : FaceName(built.Model.Faces[l.Face])) + " · "
+                        + UiStrings.FormatPixelModel_ShareCells(cells: l.Cells!.Value), color))]);
                 return;
             }
             // 전개도에서 가리킨 면이 있으면 그 면(면 표시가 꺼져 있어도), 아니면 고른 면

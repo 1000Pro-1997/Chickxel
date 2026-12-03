@@ -130,7 +130,7 @@ public sealed partial class SpriteProject
             if (layer < 0 || layer >= project._layers.Count || frame < 0 || frame >= project._frames.Count) return null;
             var reference = project._layers[layer];
             var refFrame = project._frames[frame];
-            if (reference.IsTilemap || project.IsLayerLocked(layer)) return null;
+            if (reference.IsTilemap || reference.IsModel || project.IsLayerLocked(layer)) return null;
             if (selection is { IsEmpty: true }) selection = null;
             IEnumerable<int> frames = wholeLayer ? Enumerable.Range(0, project._frames.Count) : [frame];
             var targets = new List<Target>();

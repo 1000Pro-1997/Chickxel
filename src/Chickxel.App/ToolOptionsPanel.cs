@@ -596,7 +596,8 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
         PointerExited += (_, _) => _effect.EndEdit();
 
         BuildTileOptions();
-        Control[] boxes = [_canvasResize.Box, _transform.Box, _tileBox, _tileFloorBox, _shapeBox, _brushBox, _pencilGradientBox, _shapePenBox, _curvePenBox, _fillBox, _gradientBox, _pickerBox, _dodgeBox, _eraserBox, _ditherBox, _textBox, _optionsBox, _mirrorBox, _frameRangeBox, _layerRangeBox, _pivotBox, _sliceBox];
+        BuildModelOptions();
+        Control[] boxes = [_canvasResize.Box, _transform.Box, _tileBox, _tileFloorBox, _modelBox, _shapeBox, _brushBox, _pencilGradientBox, _shapePenBox, _curvePenBox, _fillBox, _gradientBox, _pickerBox, _dodgeBox, _eraserBox, _ditherBox, _textBox, _optionsBox, _mirrorBox, _frameRangeBox, _layerRangeBox, _pivotBox, _sliceBox];
         foreach (var box in boxes) Ui.Foldable((GroupBox)box);
         var header = Ui.Header(UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_E39101186F);
         _title = (TextBlock)header.Child!;
@@ -778,6 +779,7 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
         _transform.Box.IsVisible = _ctx.IsTransforming;
         _canvasResize.Box.IsVisible = _ctx.IsCanvasResizing;
         RefreshTileMode();
+        RefreshModelMode();
         _effect.RefreshVisible();
         if (_ctx.IsTransforming || _ctx.IsCanvasResizing)
         {

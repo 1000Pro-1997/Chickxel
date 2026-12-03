@@ -283,7 +283,7 @@ UiStrings.AiTree_MoveLayer_Result,"{tool}：已将图层“{name}”连同其 {d
 UiStrings.AiTree_NoLayerNamed,parent：没有名为“{name}”的图层——请用 get_document 检查图层名称,"parent: no layer named ""{name}"" — check layer names with get_document"
 UiStrings.AiTree_TopLevel,顶层（无父级）,the top level (no parent)
 UiStrings.Ai_Asset_Saved,已保存为个人脚本效果“{name}”（{id}），并在效果制作器中打开。用户可通过该窗口中的“上传”将其发布到网上。,"Saved as personal script effect ""{name}"" ({id}) and opened it in the Effect Maker. The user publishes it online with Upload in that window."
-UiStrings.Ai_BetaName,{0}（测试版）,{0} (beta)
+UiStrings.BetaName,{0}（测试版）,{0} (beta)
 UiStrings.Ai_Effect_Added,"{tool}：已将 {effects} 添加到图层 {layer} ""{name}""（效果编号 {indices}）","{tool}: added {effects} to layer {layer} ""{name}"" as effect {indices}"
 UiStrings.Ai_Effect_Changed,"{tool}：已更改图层 {layer} ""{name}"" 的效果 {effect}（{type}）","{tool}: changed effect {effect} ({type}) of layer {layer} ""{name}"""
 UiStrings.Ai_Effect_Clamped," — 已调整到允许范围：{values}"," — adjusted to the allowed range: {values}"
@@ -3733,7 +3733,7 @@ UiStrings.S_LayerEffectsDialog_LayerEffectsDialog_58CE85AE10,所添加效果作�
 UiStrings.S_LayerEffectsDialog_LayerEffectsDialog_769C41A711,永久应用,Apply permanently
 UiStrings.S_LayerEffectsDialog_LayerEffectsDialog_7E8F1A60E2,图层效果 — {0},Layer effects — {0}
 UiStrings.S_LayerEffectsDialog_LayerEffectsDialog_96BC2CE00E,末尾循环到开头,Loop end to start
-UiStrings.S_LayerEffectsDialog_LayerEffectsDialog_A48FBAD60B,拖动行以调整顺序（从上到下应用）。Delete = 删除所选效果。,Drag rows to reorder (applied top to bottom). Delete = delete selected effect.
+UiStrings.S_LayerEffectsDialog_LayerEffectsDialog_A48FBAD60B,拖动行以调整顺序（从上到下应用）。按住 Shift 拖到另一行上，即可剪贴到该效果（作为子项）。Delete = 删除所选效果。,Drag rows to reorder (applied top to bottom). Hold Shift and drop on another row to clip it to that effect (child). Delete = delete selected effect.
 UiStrings.S_LayerEffectsDialog_LayerEffectsDialog_BEC5ADB6D1,仅所选效果范围,Selected effect range only
 UiStrings.S_LayerEffectsDialog_LayerEffectsDialog_CE6B076915,添加范围,Add range
 UiStrings.S_LayerEffectsDialog_LayerEffectsDialog_DEC8D5CC64,删除,Delete
@@ -5933,6 +5933,37 @@ UiStrings.Ai_ModelMaker_SaveFailed,无法保存模型文件：{message},Couldn't
 UiStrings.Ai_ModelMaker_LoadFailed,无法读取已保存的模型：{message},Couldn't read the saved model: {message}
 UiStrings.Ai_ModelMaker_ViewSet,已更改 3D 模型标签页的视图。,Changed the 3D Model tab's view.
 UiStrings.Ai_ModelMaker_Preview,像素结果 {width}×{height}，{colors} 种颜色。,"Pixel result {width}×{height}, {colors} colors."
+UiStrings.Model3D_MenuAddLayer,新建 3D 对象图层…,New 3D object layer…
+UiStrings.Model3D_MenuReopen,重新打开 3D 模型…,Reopen 3D model…
+UiStrings.Model3D_MenuToPixels,转换为像素图层,Convert to pixel layer
+UiStrings.Model3D_ToPixelsQuestion,要将“{0}”转换为像素图层吗？当前图像会保留并可绘制，但 3D 模型和每帧变换会被丢弃，无法再变回 3D（只能撤销）。,"Convert ""{0}"" to a pixel layer? The current pictures stay and you can paint on them, but the 3D model and per-frame transforms are discarded and it can't go back to 3D (only Undo reverts it)."
+UiStrings.Model3D_ConvertedToPixels,已转换为像素图层，现在可以绘制像素。,Converted to a pixel layer. You can paint on it now.
+UiStrings.Model3D_NotSelected,请先选择 3D 对象图层。,Select a 3D object layer first.
+UiStrings.Model3D_PixelOnly,此命令仅用于像素图层（不能用于 3D 对象图层 — 转换为像素图层后可用）。,This command is for pixel layers only (not 3D object layers — convert it to a pixel layer first).
+UiStrings.Model3D_Locked,已锁定的 3D 对象图层无法更改。,A locked 3D object layer can't be changed.
+UiStrings.Model3D_ToolUnavailable,3D 对象图层上不能使用{0}工具（请使用移动、旋转和缩放工具）。,"The {0} tool isn't available on 3D object layers (use the Move, Rotate and Scale tools)."
+UiStrings.Model3D_ToolMove,3D 移动,3D Move
+UiStrings.Model3D_ToolRotate,3D 旋转,3D Rotate
+UiStrings.Model3D_ToolScale,3D 缩放,3D Scale
+UiStrings.Model3D_ToolMoveHint,拖动可在屏幕上移动对象。按住 Shift 上下拖动可前后移动。右键取消。,Drag to move the object across the screen. Hold Shift and drag up or down to move it nearer or farther. Right button cancels.
+UiStrings.Model3D_ToolRotateHint,左右拖动绕竖轴旋转，上下拖动绕横轴旋转。按住 Shift 左右拖动可在屏幕内倾斜。右键取消。,"Drag sideways to turn around the vertical axis, up or down to tip around the horizontal axis. Hold Shift and drag sideways to roll it on screen. Right button cancels."
+UiStrings.Model3D_ToolScaleHint,向右或向上拖动放大，向左或向下拖动缩小。右键取消。,"Drag right or up to enlarge, left or down to shrink. Right button cancels."
+UiStrings.Model3D_OptionsTitle,3D 对象（当前帧）,3D object (this frame)
+UiStrings.Model3D_OptionsInfo,3D 对象图层的每一帧都有自己的位置、旋转和缩放（帧之间不插值）。在画布上用 3D 工具拖动或修改这里的数值，只会重绘当前帧。结果以 2D 像素合成和导出。要绘制像素，请右键单击图层并转换为像素图层；要给模型上色或更改渲染设置，请按“3D 设置…”。,"A 3D object layer has its own position, rotation and scale in every frame (frames in between aren't filled in). Dragging with the 3D tools on the canvas or editing the numbers here redraws only the current frame. The result is composited and exported as 2D pixels. To paint pixels, right-click the layer and convert it to a pixel layer; to paint the model or change the render settings, press '3D settings…'."
+UiStrings.Model3D_Position,位置,Position
+UiStrings.Model3D_Rotation,旋转,Rotation
+UiStrings.Model3D_Scale,缩放,Scale
+UiStrings.Model3D_ResetTransform,重置,Reset
+UiStrings.Model3D_ResetTransformTip,将当前帧的位置、旋转和缩放恢复为初始值。,"Resets this frame's position, rotation and scale."
+UiStrings.Model3D_CopyPrevious,取上一帧,From previous frame
+UiStrings.Model3D_CopyPreviousTip,将上一帧的位置、旋转和缩放复制到当前帧（逐步移动时很方便）。,"Copies the previous frame's position, rotation and scale into this frame (handy for moving step by step)."
+UiStrings.Model3D_Settings,3D 设置…,3D settings…
+UiStrings.Model3D_SettingsTip,重新打开此图层的 3D 模型：相机、光照、像素整理、描边和尺寸（像素转 3D 模型还可上色和改形状）。应用后会重绘所有帧。,"Reopens this layer's 3D model: camera, light, pixel tidy-up, outline and size (and painting and shape for Pixel-to-3D models). Applying redraws every frame."
+UiStrings.Model3D_AddLayerButton,添加为图层,Add as layer
+UiStrings.Model3D_AddLayerFromPixelModelTip,将当前模型按右侧 3D 预览的样子添加为当前文档的 3D 对象图层，可逐帧移动和旋转。,"Adds the current model, as the 3D preview shows it, to the current document as a 3D object layer you can move and turn per frame."
+UiStrings.Model3D_ApplyButton,应用到图层,Apply to layer
+UiStrings.Model3D_NoDocument,没有可添加 3D 对象图层的文档。请先在绘图界面打开文档。,There's no document to add the 3D object layer to. Open a document in the Draw screen first.
+UiStrings.Model3D_Added,已添加 3D 对象图层“{0}”。用 3D 工具拖动，逐帧移动和旋转。,"Added 3D object layer ""{0}"". Drag with the 3D tools to move and turn it in each frame."
 MainStrings.Ai_NewProjectTitled,新项目“{title}” {width}×{height} — 尚无保存位置,"New project ""{title}"" {width}×{height} — no save location yet"
 MainStrings.Ai_TempTitle_Cleared,已清除临时标题。,Cleared the temporary title.
 MainStrings.Ai_TempTitle_Detached,效果制作器预览场景不能设置临时标题。,The Effect Maker preview scene can't have a temporary title.
@@ -7084,6 +7115,15 @@ DomainStrings.UnityHub_ListReadFailed,无法读取 Unity Hub 列表：{error},Ca
 DomainStrings.UnityHub_UnknownListFormat,未知的 Unity Hub 列表格式。,Unknown Unity Hub list format.
 DomainStrings.Update_InvalidObject,发布信息不是对象。,Release info is not an object.
 DomainStrings.Update_ReadFailed,无法读取发布信息：{error},Couldn't read release info: {error}
+DomainStrings.Model3D_CannotDraw,不能在 3D 对象图层上绘制像素 — 请右键单击图层将其转换为像素图层，或重新打开 3D 模型。,"Can't paint pixels on a 3D object layer — right-click the layer to convert it to a pixel layer, or reopen the 3D model."
+DomainStrings.Model3D_NoSkins,3D 对象图层不能添加皮肤。,3D object layers can't have skins.
+DomainStrings.Model3D_NotModelLayer,这不是 3D 对象图层。,This isn't a 3D object layer.
+DomainStrings.Model3D_AddLayer,添加 3D 对象图层,Add 3D object layer
+DomainStrings.Model3D_Transform,变换 3D 对象,Transform 3D object
+DomainStrings.Model3D_ChangeModel,更改 3D 模型,Change 3D model
+DomainStrings.Model3D_ToPixels,转换为像素图层,Convert to pixel layer
+DomainStrings.Model3D_Corrupt,存储的 3D 模型已损坏：{error},The stored 3D model is damaged: {error}
+DomainStrings.Model3D_Unreadable,无法读取“{layer}”的 3D 模型，因此以仅含图像的图层打开：{error},"Couldn't read the 3D model of ""{layer}"", so it opens as a picture-only layer: {error}"
 ScriptApiStrings.Api_Math_E,自然常数 e。,Euler's number e.
 ScriptApiStrings.Api_Math_PI,圆周率。,Pi.
 ScriptApiStrings.Api_Math_abs,绝对值。,Absolute value.

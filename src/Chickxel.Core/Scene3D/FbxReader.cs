@@ -19,7 +19,7 @@ internal static partial class FbxReader
 
     public static ModelScene Read(string path)
     {
-        var bytes = File.ReadAllBytes(path);
+        var bytes = ModelFiles.ReadAllBytes(path);
         var dir = Path.GetDirectoryName(Path.GetFullPath(path));
         return Read(bytes, dir, Path.GetFileNameWithoutExtension(path));
     }
@@ -635,10 +635,10 @@ internal static partial class FbxReader
                     var file = Path.GetFileName(path);
                     foreach (var candidate in (ReadOnlySpan<string>)[Path.Combine(_dir, path), Path.Combine(_dir, file), Path.Combine(_dir, _fileName + ".fbm", file)])
                     {
-                        if (file.Length == 0 || !File.Exists(candidate)) continue;
+                        if (file.Length == 0 || !ModelFiles.Exists(candidate)) continue;
                         var full = Path.GetFullPath(candidate);
                         if (!_textureFiles.TryGetValue(full, out var image))
-                            _textureFiles[full] = image = ModelTexture.Decode(File.ReadAllBytes(full), name, _warnings);
+                            _textureFiles[full] = image = ModelTexture.Decode(ModelFiles.ReadAllBytes(full), name, _warnings);
                         return image;
                     }
                 }

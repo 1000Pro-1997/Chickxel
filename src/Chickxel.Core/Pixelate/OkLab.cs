@@ -105,7 +105,7 @@ public static class OkLab
         return r is >= -eps and <= 1 + eps && g is >= -eps and <= 1 + eps && b is >= -eps and <= 1 + eps;
     }
 
-    private static (float R, float G, float B) LinearRgb(in Lab lab)
+    internal static (float R, float G, float B) LinearRgb(in Lab lab)
     {
         float l = lab.L + 0.3963377774f * lab.A + 0.2158037573f * lab.B;
         float m = lab.L - 0.1055613458f * lab.A - 0.0638541728f * lab.B;

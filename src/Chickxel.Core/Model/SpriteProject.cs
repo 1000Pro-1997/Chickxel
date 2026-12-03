@@ -1,6 +1,7 @@
 using System.Drawing;
 using Chickxel.Core.Edit;
 using Chickxel.Core.Localization;
+using Chickxel.Core.Scene3D;
 using Chickxel.Core.Tiles;
 
 namespace Chickxel.Core.Model;
@@ -249,12 +250,13 @@ public sealed partial class SpriteProject
     /// <summary>부위 <paramref name="part"/>의 프레임 <paramref name="frameIndex"/> 영역(캔버스 좌표, <see cref="GetPartOffset"/> + 부위 크기).</summary>
     public Rectangle GetPartRect(Layer part, int frameIndex) => new(GetPartOffset(part, frameIndex), part.PartSize);
 
-    /// <summary>프레임 사본(표시 시간·피벗·레이어별 프레임 피벗·부위 위치 — 이름은 빼고).</summary>
+    /// <summary>프레임 사본(표시 시간·피벗·레이어별 프레임 피벗·부위 위치·3D 변형 — 이름은 빼고).</summary>
     private static Frame CopyFrame(Frame src)
     {
         var copy = new Frame { DurationMs = src.DurationMs, Pivot = src.Pivot };
         foreach (var (layer, pivot) in src.LayerPivots) copy.LayerPivots[layer] = pivot;
         foreach (var (part, shift) in src.PartShifts) copy.PartShifts[part] = shift;
+        foreach (var (layer, pose) in src.ModelPoses) copy.ModelPoses[layer] = pose;
         return copy;
     }
 
@@ -318,7 +320,8 @@ public sealed partial class SpriteProject
     /// 그릴 셀: 보이는 셀(<see cref="GetCel(Layer, Frame)"/>), 없으면 <see cref="HasContentEffect(Layer, int)"/>인 프레임의 빈 그림(함께 쓰는 사본 — 고치지 않는다).
     /// </summary>
     private PixelImage? RenderCel(Layer layer, int frameIndex)
-        => layer.IsTilemap ? TilemapCel(layer, frameIndex) : GetCel(layer, _frames[frameIndex]) ?? (HasContentEffect(layer, frameIndex) ? BlankCel() : null);
+        => layer.IsTilemap ? TilemapCel(layer, frameIndex)
+            : ModelPreviewOf(layer, frameIndex) ?? GetCel(layer, _frames[frameIndex]) ?? (HasContentEffect(layer, frameIndex) ? BlankCel() : null);
 
     /// <summary>
     /// 레이어의 저장된 셀(<see cref="CelsOf(Layer)"/>)에, 일반 레이어면 셀이 없지만 <paramref name="effects"/> 중 원본 없이 그리는 효과가 켜진 프레임의 빈 그림을 더한 목록
@@ -366,6 +369,7 @@ public sealed partial class SpriteProject
     {
         var layer = _layers[layerIndex];
         if (layer.IsTilemap) throw new InvalidOperationException(DomainStrings.Tile_CannotDrawPixels);
+        if (layer.IsModel) throw new InvalidOperationException(DomainStrings.Model3D_CannotDraw);
         var size = CelSize(layer);
         if (image is not null && image.Size != size)
             throw new ArgumentException(layer.IsPart ? DomainStrings.Project_PartCelSizeMismatch : DomainStrings.Project_CanvasCelSizeMismatch, nameof(image));
@@ -520,6 +524,7 @@ public sealed partial class SpriteProject
         var layer = _layers[layerIndex];
         var frame = _frames[frameIndex];
         if (layer.IsTilemap) throw new InvalidOperationException(DomainStrings.Tile_CannotDrawPixels);
+        if (layer.IsModel) throw new InvalidOperationException(DomainStrings.Model3D_CannotDraw);
         CommitOpenStrokes();
         if (IsLayerLocked(layerIndex)) throw new InvalidOperationException(DomainStrings.Project_LockedLayerCannotDraw);
         var key = new CelKey(layer, frame, ActiveKey(layer));
@@ -607,6 +612,7 @@ public sealed partial class SpriteProject
             return;
         }
         CommitOpenStrokes();
+        _modelPreview = null;
         var before = Snapshot.Capture(this);
         _editDepth++;
         try
@@ -944,6 +950,7 @@ public sealed partial class SpriteProject
     {
         var layer = _layers[layerIndex];
         if (IsLayerLocked(layer)) throw new InvalidOperationException(DomainStrings.Project_CannotBakeLockedLayerEffects);
+        if (layer.IsModel) throw new InvalidOperationException(DomainStrings.Model3D_CannotDraw);
         var order = LayerEffects.BakeSet(layer.Effects, effectIndices);
         if (order.Count == 0) throw new ArgumentException(DomainStrings.Project_NoEffectsToBake, nameof(effectIndices));
         if (HasChildren(layer) && order.Any(i => layer.Effects[i].IncludeChildren)) throw new InvalidOperationException(DomainStrings.Project_CannotBakeGroupEffects);
@@ -1086,7 +1093,7 @@ public sealed partial class SpriteProject
         int at = Math.Clamp(index ?? _frames.Count, 0, _frames.Count);
         var frame = new Frame();
         if (_frames.Count > 0) frame.DurationMs = _frames[Math.Max(0, at - 1)].DurationMs;
-        Edit(DomainStrings.Project_AddFrame, ProjectChange.Frames | ProjectChange.Tags, () =>
+        Edit(DomainStrings.Project_AddFrame, ProjectChange.Frames | ProjectChange.Tags | ProjectChange.Pixels, () =>
         {
             _frames.Insert(at, frame);
             foreach (var t in _tags)
@@ -1095,6 +1102,7 @@ public sealed partial class SpriteProject
                 else if (t.To >= at) t.To++;
             }
             MapEffectRanges(r => r.From >= at ? new FrameRange(r.From + 1, r.To + 1) : r.To >= at ? new FrameRange(r.From, r.To + 1) : r);
+            if (_frames.Count > 1) FillModelFrame(frame, _frames[at > 0 ? at - 1 : 1]);
         });
         return frame;
     }
@@ -1719,11 +1727,11 @@ public sealed partial class SpriteProject
         Layer Layer, string Name, bool Visible, bool Locked, byte Opacity, LayerKind Kind, Layer? Parent,
         Size PartSize, Point PartOffset, Pivot Pivot, SpriteBorder PartBorder, Rectangle? PartSourceRect,
         (Skin Skin, string Name)[]? Skins, Skin? ActiveSkin, IReadOnlyList<LayerEffect> Effects, GroupLayout? AutoLayout,
-        TilemapData? Tiles)
+        TilemapData? Tiles, ModelObject? Model)
     {
         public static LayerState Of(Layer l) => new(l, l.Name, l.Visible, l.Locked, l.Opacity, l.Kind, l.Parent,
             l.PartSize, l.PartOffset, l.Pivot, l.PartBorder, l.PartSourceRect,
-            l.IsTilemap ? null : l.SkinList.Select(s => (s, s.Name)).ToArray(), l.ActiveSkin, l.Effects, l.AutoLayout, l.Tiles);
+            l.IsTilemap ? null : l.SkinList.Select(s => (s, s.Name)).ToArray(), l.ActiveSkin, l.Effects, l.AutoLayout, l.Tiles, l.Model);
 
         /// <summary>
         /// 상태를 되돌린다. 지금 스킨(착장)은 실행취소 대상이 아니므로 스킨 목록 구성이 같으면 지금 고른 스킨을 그대로 두고,
@@ -1745,6 +1753,7 @@ public sealed partial class SpriteProject
             Layer.AutoLayout = AutoLayout;
             Layer.Effects = Effects;
             Layer.Tiles = Tiles;
+            Layer.Model = Model;
             if (Skins is not null)
             {
                 var current = Layer.ActiveSkinRaw;
@@ -1763,7 +1772,8 @@ public sealed partial class SpriteProject
     {
         private int _w, _h;
         private LayerState[] _layers = [];
-        private (Frame Frame, int Ms, Pivot? Pivot, string? Name, KeyValuePair<Layer, Pivot>[] LayerPivots, KeyValuePair<Layer, Point>[] PartShifts)[] _frames = [];
+        private (Frame Frame, int Ms, Pivot? Pivot, string? Name, KeyValuePair<Layer, Pivot>[] LayerPivots, KeyValuePair<Layer, Point>[] PartShifts,
+            KeyValuePair<Layer, ModelTransform>[] ModelPoses)[] _frames = [];
         /// <summary>캔버스 피벗의 대표 레이어(<see cref="SpriteProject.PivotLayer"/>).</summary>
         private Layer? _pivotLayer;
         private (AnimationTag Tag, AnimationTag State)[] _tags = [];
@@ -1783,9 +1793,9 @@ public sealed partial class SpriteProject
                 _w = p._width,
                 _h = p._height,
                 _layers = p._layers.Select(LayerState.Of).ToArray(),
-                // 지운 레이어의 프레임 피벗·위치는 빼고(쓰이지 않음 — 편집 기록 파일에 없는 레이어가 남지 않게)
+                // 지운 레이어의 프레임 피벗·위치·3D 변형은 빼고(쓰이지 않음 — 편집 기록 파일에 없는 레이어가 남지 않게)
                 _frames = p._frames.Select(f => (f, f.DurationMs, f.Pivot, f.Name, f.LayerPivots.Where(kv => live.Contains(kv.Key)).ToArray(),
-                    f.PartShifts.Where(kv => live.Contains(kv.Key)).ToArray())).ToArray(),
+                    f.PartShifts.Where(kv => live.Contains(kv.Key)).ToArray(), f.ModelPoses.Where(kv => live.Contains(kv.Key)).ToArray())).ToArray(),
                 _pivotLayer = p.PivotLayer,
                 _tags = p._tags.Select(t => (t, t.Clone())).ToArray(),
                 _presets = p._presets.Select(o => (o, o.Name, o.Entries)).ToArray(),
@@ -1801,10 +1811,11 @@ public sealed partial class SpriteProject
         {
             p._width = _w;
             p._height = _h;
+            p._modelPreview = null;
             p._layers.Clear();
             foreach (var state in _layers) p._layers.Add(state.Apply());
             p._frames.Clear();
-            foreach (var (frame, ms, pivot, name, layerPivots, partShifts) in _frames)
+            foreach (var (frame, ms, pivot, name, layerPivots, partShifts, modelPoses) in _frames)
             {
                 frame.DurationMs = ms;
                 frame.Pivot = pivot;
@@ -1813,6 +1824,8 @@ public sealed partial class SpriteProject
                 foreach (var (layer, layerPivot) in layerPivots) frame.LayerPivots[layer] = layerPivot;
                 frame.PartShifts.Clear();
                 foreach (var (part, shift) in partShifts) frame.PartShifts[part] = shift;
+                frame.ModelPoses.Clear();
+                foreach (var (layer, pose) in modelPoses) frame.ModelPoses[layer] = pose;
                 p._frames.Add(frame);
             }
             p.PivotLayer = _pivotLayer;

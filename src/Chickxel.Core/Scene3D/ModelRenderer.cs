@@ -121,6 +121,7 @@ public static class ModelRenderer
             ModelPixelPass.Remap(image, ModelPixelPass.Palette([image], settings.Colors));
             if (settings.RemoveStrayPixels) ModelPixelPass.RemoveStrayPixels(image);
         }
+        if (settings.EdgeHighlight > 0) ModelPixelPass.PaintHighlights(image, ModelPixelPass.FindHighlights(layers), settings.EdgeHighlight);
         if (settings.HasOutline) ModelPixelPass.Outline(layers, settings);
         return image;
     }
@@ -131,6 +132,13 @@ public static class ModelRenderer
     /// <see cref="ModelRenderSettings.OutlineOutside"/>) 둘레 구를 짧은 변 − 2 × 선 두께에 맞춰, 확대 1에서도 선이 그림 밖으로 잘리지 않게 한다.
     /// </summary>
     public static ModelRenderLayers RenderLayers(PosedMesh mesh, ModelRenderSettings settings, ModelBounds fit, CancellationToken ct = default)
+        => RenderLayers(mesh, settings, fit, null, ct);
+
+    /// <summary>
+    /// <see cref="RenderLayers(PosedMesh, ModelRenderSettings, ModelBounds, CancellationToken)"/>에 앞 프레임의 명암 단계(<see cref="ModelRenderLayers.ShadeBands"/>)를 주어
+    /// <see cref="ModelRenderSettings.StableShading"/>을 쓴다(null이면 첫 프레임처럼). 명암 흔들림 막기가 켜져 있으면 결과에 이 프레임의 단계를 담는다.
+    /// </summary>
+    public static ModelRenderLayers RenderLayers(PosedMesh mesh, ModelRenderSettings settings, ModelBounds fit, byte[]? previousBands, CancellationToken ct = default)
     {
         ArgumentNullException.ThrowIfNull(mesh);
         ArgumentNullException.ThrowIfNull(settings);
@@ -142,11 +150,29 @@ public static class ModelRenderer
             empty.Image.Clear(s.Background);
             return empty;
         }
-        var rasterizer = new Rasterizer(s, fit);
-        var layers = new ModelRenderLayers(new PixelImage(s.Width, s.Height), rasterizer.PixelScale, s.Perspective);
+        byte[]? bands = null;
+        if (settings.StableShading && s.ShadeSteps >= 2)
+        {
+            bands = new byte[s.Width * s.Height];
+            Array.Fill(bands, NoBand);
+            if (previousBands is not null && previousBands.Length != bands.Length) previousBands = null;
+        }
+        else previousBands = null;
+        var rasterizer = new Rasterizer(s, fit, previousBands, bands);
+        var layers = new ModelRenderLayers(new PixelImage(s.Width, s.Height), rasterizer.PixelScale, s.Perspective) { ShadeBands = bands };
         rasterizer.Run(mesh, layers, ct);
         return layers;
     }
+
+    /// <summary>명암 흔들림 막기에서 앞 단계를 붙잡는 폭(단계 단위 — 경계를 이만큼 넘을 때까지는 앞 프레임 단계 그대로).</summary>
+    public const float ShadeHysteresis = 0.2f;
+    /// <summary>명암 단계가 없는 픽셀(<see cref="ModelRenderLayers.ShadeBands"/>).</summary>
+    internal const byte NoBand = 255;
+    /// <summary>색조 바꾸기가 그늘·빛 받는 곳에서 향하는 OKLab 색상각(보라 −60°, 노랑 100°)과 한 번에 돌리는 최대 각(라디안).</summary>
+    private const float ShadowHue = -60 * MathF.PI / 180, LightHue = 100 * MathF.PI / 180, MaxHueTurn = 40 * MathF.PI / 180;
+
+    /// <summary>4×4 바이어 문턱(0~15).</summary>
+    private static readonly byte[] Bayer4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 
     private static bool IsFinite(Vector3 v) => float.IsFinite(v.X) && float.IsFinite(v.Y) && float.IsFinite(v.Z);
 
@@ -174,6 +200,9 @@ public static class ModelRenderer
         public float Ambient { get; init; }
         public float LightStrength { get; init; }
         public int ShadeSteps { get; init; }
+        public bool ShadeDither { get; init; }
+        /// <summary>색조 바꾸기 세기(0~1).</summary>
+        public float HueShift { get; init; }
         public bool Textures { get; init; }
         public Color32 Background { get; init; }
         public ModelOutlineObjects Objects { get; init; }
@@ -208,6 +237,8 @@ public static class ModelRenderer
                 Ambient = Math.Clamp(Finite(s.Ambient, 0.4f), 0, 1),
                 LightStrength = Math.Clamp(Finite(s.LightStrength, 0.8f), 0, 2),
                 ShadeSteps = steps,
+                ShadeDither = s.ShadeDither,
+                HueShift = Math.Clamp(Finite(s.HueShift, 0), 0, 1),
                 Textures = s.Textures,
                 Background = s.Background,
                 Objects = s.OutlineObjects,
@@ -284,6 +315,10 @@ public static class ModelRenderer
         private readonly double _cx, _cy, _scale;
         private readonly float _ambient, _strength, _envScale;
         private readonly int _steps;
+        private readonly bool _dither;
+        private readonly float _hueShift;
+        /// <summary>명암 흔들림 막기: 앞 프레임의 결과 픽셀별 단계(없으면 null)와 이 프레임 단계를 적을 곳(끄면 null).</summary>
+        private readonly byte[]? _prevBands, _bands;
         private readonly float _invRadius;
 
         /// <summary>결과 픽셀 한 칸의 월드 크기 ÷ 맞춤 반지름(정사영) 또는 그 값 ÷ 깊이(원근 — <see cref="ModelRenderLayers.PixelSize"/>).</summary>
@@ -319,7 +354,7 @@ public static class ModelRenderer
         private readonly ClipVertex[] _clipIn = new ClipVertex[3];
         private readonly ClipVertex[] _clipOut = new ClipVertex[4];
 
-        public Rasterizer(in Sanitized s, ModelBounds fit)
+        public Rasterizer(in Sanitized s, ModelBounds fit, byte[]? previousBands = null, byte[]? bands = null)
         {
             _s = s;
             _ss = s.Supersample;
@@ -356,6 +391,10 @@ public static class ModelRenderer
             _ambient = s.Ambient;
             _strength = s.LightStrength;
             _steps = s.ShadeSteps;
+            _dither = s.ShadeDither;
+            _hueShift = s.HueShift;
+            _prevBands = previousBands;
+            _bands = bands;
             // 하늘 비침 밝기: 빛 설정을 따라가 어두운 장면에서 유리만 떠 보이지 않게.
             _envScale = _ambient + _strength * 0.5f;
             PixelScale = _persp ? (float)(_tan * _ss / _scale) : (float)(_half * _ss / _scale) * _invRadius;
@@ -1009,8 +1048,9 @@ public static class ModelRenderer
             if (!p.Unlit)
             {
                 float diffuse = MathF.Max(0, Vector3.Dot(n, _light));
-                if (_steps >= 2) diffuse = Math.Min(_steps - 1, (int)(diffuse * _steps)) / (float)(_steps - 1);
+                if (_steps >= 2) diffuse = Band(diffuse, sx, sy, p.Blend) / (float)(_steps - 1);
                 rgb *= _ambient + _strength * diffuse;
+                if (_hueShift > 0) rgb = HueShifted(rgb, diffuse);
             }
             rgb += p.Emissive;
             normal = PackNormal(n);
@@ -1022,6 +1062,44 @@ public static class ModelRenderer
                 return true;
             }
             return Blend(p, rgb, albedo, Math.Clamp(baseColor.W, 0, 1), n, toEye, under, out packed);
+        }
+
+        /// <summary>
+        /// 밝기(0~1)를 명암 단계 번호(0 ~ 단계 − 1)로: 디더링이면 결과 픽셀 자리의 4×4 바이어 값만큼 문턱을 흔들고, 앞 프레임 단계가 있으면
+        /// 경계를 <see cref="ShadeHysteresis"/> 넘게 넘지 않는 한 그 단계를 붙잡는다. 불투명 표본이면 이 픽셀 단계를 적는다.
+        /// </summary>
+        private int Band(float diffuse, float sx, float sy, bool blend)
+        {
+            int px = Math.Clamp((int)sx / _ss, 0, _s.Width - 1), py = Math.Clamp((int)sy / _ss, 0, _s.Height - 1);
+            float t = diffuse * _steps;
+            if (_dither) t += (Bayer4[(py & 3) * 4 + (px & 3)] + 0.5f) / 16f - 0.5f;
+            int band = Math.Clamp((int)MathF.Floor(t), 0, _steps - 1);
+            int pixel = py * _s.Width + px;
+            if (_prevBands is not null && _prevBands[pixel] is var prev && prev < _steps && MathF.Abs(t - (prev + 0.5f)) < 0.5f + ShadeHysteresis)
+                band = prev;
+            if (_bands is not null && !blend) _bands[pixel] = (byte)band;
+            return band;
+        }
+
+        /// <summary>
+        /// 색조 바꾸기: 빛 받은 색(선형광)의 OKLab 색상각을 밝기 <paramref name="diffuse"/>(0 = 그늘, 1 = 정면 빛)에 따라 그늘은 보라(<see cref="ShadowHue"/>),
+        /// 빛 받는 곳은 노랑(<see cref="LightHue"/>) 쪽으로 가까운 방향으로 최대 <see cref="MaxHueTurn"/> × 세기만큼 돌린다(밝기·채도는 그대로 — 무채색은 그대로).
+        /// 곱셈 색으로는 채도 높은 색(노랑 등)이 거의 바뀌지 않아 색상각을 돌린다.
+        /// </summary>
+        private Vector3 HueShifted(Vector3 rgb, float diffuse)
+        {
+            float t = Math.Clamp(diffuse * 2 - 1, -1, 1);
+            if (t == 0) return rgb;
+            var lab = OkLab.FromLinear(rgb.X, rgb.Y, rgb.Z);
+            float chroma = MathF.Sqrt(lab.A * lab.A + lab.B * lab.B);
+            if (chroma < 1e-3f) return rgb;
+            float hue = MathF.Atan2(lab.B, lab.A);
+            float target = t < 0 ? ShadowHue : LightHue;
+            float delta = MathF.IEEERemainder(target - hue, 2 * MathF.PI);
+            float turn = MathF.Abs(t) * _hueShift * MaxHueTurn;
+            hue += Math.Clamp(delta, -turn, turn);
+            var (r, g, b) = OkLab.LinearRgb(new Lab(lab.L, chroma * MathF.Cos(hue), chroma * MathF.Sin(hue)));
+            return new Vector3(MathF.Max(0, r), MathF.Max(0, g), MathF.Max(0, b));
         }
 
         /// <summary>
@@ -1384,6 +1462,11 @@ public sealed class ModelRenderLayers
     public Color32[] Albedo { get; }
     /// <summary>대표 법선과 같은 표본의 오브젝트 번호(<see cref="ModelRenderSettings.OutlineObjects"/>가 꺼져 있으면 모두 0) — 오브젝트 경계 외곽선이 본다.</summary>
     public int[] Object { get; }
+    /// <summary>
+    /// 결과 픽셀마다 명암 단계(<see cref="ModelRenderSettings.StableShading"/>를 켜고 단계가 있을 때만, 아니면 null — 단계 없는 픽셀은 255).
+    /// 다음 프레임의 <see cref="ModelRenderer.RenderLayers(PosedMesh, ModelRenderSettings, ModelBounds, byte[], CancellationToken)"/>에 넘긴다.
+    /// </summary>
+    public byte[]? ShadeBands { get; internal init; }
 
     /// <summary>픽셀 <paramref name="index"/> 한 칸의 월드 크기를 <see cref="Depth"/>와 같은 단위로(원근은 깊이에 비례).</summary>
     public float PixelSize(int index) => _perspective ? _pixelScale * Depth[index] : _pixelScale;

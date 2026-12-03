@@ -283,7 +283,7 @@ UiStrings.AiTree_MoveLayer_Result,"{tool}: レイヤー ""{name}"" を子孫 {de
 UiStrings.AiTree_NoLayerNamed,"parent: ""{name}"" という名前のレイヤーはありません — get_document でレイヤー名を確認してください","parent: no layer named ""{name}"" — check layer names with get_document"
 UiStrings.AiTree_TopLevel,最上位(親なし),the top level (no parent)
 UiStrings.Ai_Asset_Saved,"個人用スクリプトエフェクト ""{name}"" ({id}) として保存し、Effect Makerで開きました。オンラインへの公開は、ユーザーがそのウィンドウのアップロードで行います。","Saved as personal script effect ""{name}"" ({id}) and opened it in the Effect Maker. The user publishes it online with Upload in that window."
-UiStrings.Ai_BetaName,{0} (ベータ),{0} (beta)
+UiStrings.BetaName,{0} (ベータ),{0} (beta)
 UiStrings.Ai_Effect_Added,{tool}: レイヤー {layer}「{name}」に {effects} を追加しました(エフェクト番号 {indices}),"{tool}: added {effects} to layer {layer} ""{name}"" as effect {indices}"
 UiStrings.Ai_Effect_Changed,{tool}: レイヤー {layer}「{name}」のエフェクト {effect}({type})を変更しました,"{tool}: changed effect {effect} ({type}) of layer {layer} ""{name}"""
 UiStrings.Ai_Effect_Clamped," — 許容範囲に調整しました: {values}"," — adjusted to the allowed range: {values}"
@@ -3733,7 +3733,7 @@ UiStrings.S_LayerEffectsDialog_LayerEffectsDialog_58CE85AE10,追加するエフ�
 UiStrings.S_LayerEffectsDialog_LayerEffectsDialog_769C41A711,完全に適用,Apply permanently
 UiStrings.S_LayerEffectsDialog_LayerEffectsDialog_7E8F1A60E2,レイヤーエフェクト — {0},Layer effects — {0}
 UiStrings.S_LayerEffectsDialog_LayerEffectsDialog_96BC2CE00E,最後から最初へループ,Loop end to start
-UiStrings.S_LayerEffectsDialog_LayerEffectsDialog_A48FBAD60B,行をドラッグして並べ替えます（上から順に適用）。Delete = 選択エフェクトを削除。,Drag rows to reorder (applied top to bottom). Delete = delete selected effect.
+UiStrings.S_LayerEffectsDialog_LayerEffectsDialog_A48FBAD60B,行をドラッグして並べ替えます（上から順に適用）。Shift を押したまま別の行に落とすと、そのエフェクトでクリップされた子になります。Delete = 選択エフェクトを削除。,Drag rows to reorder (applied top to bottom). Hold Shift and drop on another row to clip it to that effect (child). Delete = delete selected effect.
 UiStrings.S_LayerEffectsDialog_LayerEffectsDialog_BEC5ADB6D1,選択エフェクトの範囲のみ,Selected effect range only
 UiStrings.S_LayerEffectsDialog_LayerEffectsDialog_CE6B076915,追加範囲,Add range
 UiStrings.S_LayerEffectsDialog_LayerEffectsDialog_DEC8D5CC64,削除,Delete
@@ -5933,6 +5933,37 @@ UiStrings.Ai_ModelMaker_SaveFailed,モデルファイルを保存できません
 UiStrings.Ai_ModelMaker_LoadFailed,保存したモデルを読み込めませんでした: {message},Couldn't read the saved model: {message}
 UiStrings.Ai_ModelMaker_ViewSet,3D モデルタブのビューを変更しました。,Changed the 3D Model tab's view.
 UiStrings.Ai_ModelMaker_Preview,ピクセル結果 {width}×{height}、{colors} 色。,"Pixel result {width}×{height}, {colors} colors."
+UiStrings.Model3D_MenuAddLayer,新規3Dオブジェクトレイヤー…,New 3D object layer…
+UiStrings.Model3D_MenuReopen,3Dモデルを開き直す…,Reopen 3D model…
+UiStrings.Model3D_MenuToPixels,ピクセルレイヤーに変換,Convert to pixel layer
+UiStrings.Model3D_ToPixelsQuestion,「{0}」をピクセルレイヤーに変換しますか？今の画像はそのまま残り描けるようになりますが、3Dモデルとフレームごとの変形は破棄され、3Dには戻せません（元に戻すでのみ戻ります）。,"Convert ""{0}"" to a pixel layer? The current pictures stay and you can paint on them, but the 3D model and per-frame transforms are discarded and it can't go back to 3D (only Undo reverts it)."
+UiStrings.Model3D_ConvertedToPixels,ピクセルレイヤーに変換しました。ピクセルで描けるようになりました。,Converted to a pixel layer. You can paint on it now.
+UiStrings.Model3D_NotSelected,先に3Dオブジェクトレイヤーを選んでください。,Select a 3D object layer first.
+UiStrings.Model3D_PixelOnly,ピクセル画専用のコマンドです（3Dオブジェクトレイヤーでは使えません — ピクセルレイヤーに変換すると使えます）。,This command is for pixel layers only (not 3D object layers — convert it to a pixel layer first).
+UiStrings.Model3D_Locked,ロックされた3Dオブジェクトレイヤーは変更できません。,A locked 3D object layer can't be changed.
+UiStrings.Model3D_ToolUnavailable,3Dオブジェクトレイヤーでは{0}ツールを使えません（移動・回転・拡大縮小ツールを使ってください）。,"The {0} tool isn't available on 3D object layers (use the Move, Rotate and Scale tools)."
+UiStrings.Model3D_ToolMove,3D移動,3D Move
+UiStrings.Model3D_ToolRotate,3D回転,3D Rotate
+UiStrings.Model3D_ToolScale,3D拡大縮小,3D Scale
+UiStrings.Model3D_ToolMoveHint,ドラッグでオブジェクトを画面上で移動します。Shiftを押しながら上下にドラッグすると前後に移動。右ボタンで取り消し。,Drag to move the object across the screen. Hold Shift and drag up or down to move it nearer or farther. Right button cancels.
+UiStrings.Model3D_ToolRotateHint,左右にドラッグで縦軸、上下にドラッグで横軸を中心に回します。Shiftを押しながら左右にドラッグすると画面内で傾けます。右ボタンで取り消し。,"Drag sideways to turn around the vertical axis, up or down to tip around the horizontal axis. Hold Shift and drag sideways to roll it on screen. Right button cancels."
+UiStrings.Model3D_ToolScaleHint,右・上にドラッグで拡大、左・下にドラッグで縮小。右ボタンで取り消し。,"Drag right or up to enlarge, left or down to shrink. Right button cancels."
+UiStrings.Model3D_OptionsTitle,3Dオブジェクト（このフレーム）,3D object (this frame)
+UiStrings.Model3D_OptionsInfo,3Dオブジェクトレイヤーはフレームごとに位置・回転・拡大率を持ちます（フレーム間は補間しません）。キャンバスで3Dツールをドラッグするか、ここの数値を変えると今のフレームだけ描き直します。結果は2Dピクセルとして合成・書き出しされます。ピクセルで描くにはレイヤーを右クリックしてピクセルレイヤーに変換し、モデルを塗ったり描画設定を変えたりするには「3D設定…」を押してください。,"A 3D object layer has its own position, rotation and scale in every frame (frames in between aren't filled in). Dragging with the 3D tools on the canvas or editing the numbers here redraws only the current frame. The result is composited and exported as 2D pixels. To paint pixels, right-click the layer and convert it to a pixel layer; to paint the model or change the render settings, press '3D settings…'."
+UiStrings.Model3D_Position,位置,Position
+UiStrings.Model3D_Rotation,回転,Rotation
+UiStrings.Model3D_Scale,拡大率,Scale
+UiStrings.Model3D_ResetTransform,リセット,Reset
+UiStrings.Model3D_ResetTransformTip,このフレームの位置・回転・拡大率を初期値に戻します。,"Resets this frame's position, rotation and scale."
+UiStrings.Model3D_CopyPrevious,前フレームの値,From previous frame
+UiStrings.Model3D_CopyPreviousTip,前のフレームの位置・回転・拡大率をこのフレームに入れます（少しずつ動かすときに）。,"Copies the previous frame's position, rotation and scale into this frame (handy for moving step by step)."
+UiStrings.Model3D_Settings,3D設定…,3D settings…
+UiStrings.Model3D_SettingsTip,このレイヤーの3Dモデルを開き直します：カメラ・光・ピクセル整え・輪郭線・サイズ（ピクセルで3Dのモデルなら塗りや形も）。反映するとすべてのフレームを描き直します。,"Reopens this layer's 3D model: camera, light, pixel tidy-up, outline and size (and painting and shape for Pixel-to-3D models). Applying redraws every frame."
+UiStrings.Model3D_AddLayerButton,レイヤーとして追加,Add as layer
+UiStrings.Model3D_AddLayerFromPixelModelTip,今のモデルを右の3Dプレビューの見た目のまま、今のドキュメントの3Dオブジェクトレイヤーとして追加します。フレームごとに移動・回転できます。,"Adds the current model, as the 3D preview shows it, to the current document as a 3D object layer you can move and turn per frame."
+UiStrings.Model3D_ApplyButton,レイヤーに反映,Apply to layer
+UiStrings.Model3D_NoDocument,3Dオブジェクトレイヤーを追加するドキュメントがありません。先に描画画面でドキュメントを開いてください。,There's no document to add the 3D object layer to. Open a document in the Draw screen first.
+UiStrings.Model3D_Added,3Dオブジェクトレイヤー「{0}」を追加しました。3Dツールでドラッグしてフレームごとに移動・回転してください。,"Added 3D object layer ""{0}"". Drag with the 3D tools to move and turn it in each frame."
 MainStrings.Ai_NewProjectTitled,新規プロジェクト「{title}」{width}×{height} — 保存先未設定,"New project ""{title}"" {width}×{height} — no save location yet"
 MainStrings.Ai_TempTitle_Cleared,仮タイトルを消去しました。,Cleared the temporary title.
 MainStrings.Ai_TempTitle_Detached,エフェクトメーカーのプレビューシーンには仮タイトルを付けられません。,The Effect Maker preview scene can't have a temporary title.
@@ -7084,6 +7115,15 @@ DomainStrings.UnityHub_ListReadFailed,Unity Hub のリストを読み込めま�
 DomainStrings.UnityHub_UnknownListFormat,Unity Hub のリスト形式が不明です。,Unknown Unity Hub list format.
 DomainStrings.Update_InvalidObject,リリース情報がオブジェクトではありません。,Release info is not an object.
 DomainStrings.Update_ReadFailed,リリース情報を読み込めませんでした: {error},Couldn't read release info: {error}
+DomainStrings.Model3D_CannotDraw,3Dオブジェクトレイヤーにはピクセルを描けません — レイヤーを右クリックしてピクセルレイヤーに変換するか、3Dモデルを開き直してください。,"Can't paint pixels on a 3D object layer — right-click the layer to convert it to a pixel layer, or reopen the 3D model."
+DomainStrings.Model3D_NoSkins,3Dオブジェクトレイヤーにはスキンを追加できません。,3D object layers can't have skins.
+DomainStrings.Model3D_NotModelLayer,3Dオブジェクトレイヤーではありません。,This isn't a 3D object layer.
+DomainStrings.Model3D_AddLayer,3Dオブジェクトレイヤーを追加,Add 3D object layer
+DomainStrings.Model3D_Transform,3Dオブジェクトの変形,Transform 3D object
+DomainStrings.Model3D_ChangeModel,3Dモデルを変更,Change 3D model
+DomainStrings.Model3D_ToPixels,ピクセルレイヤーに変換,Convert to pixel layer
+DomainStrings.Model3D_Corrupt,保存された3Dモデルが壊れています: {error},The stored 3D model is damaged: {error}
+DomainStrings.Model3D_Unreadable,「{layer}」の3Dモデルを読み込めなかったため、画像だけのレイヤーとして開きます: {error},"Couldn't read the 3D model of ""{layer}"", so it opens as a picture-only layer: {error}"
 ScriptApiStrings.Api_Math_E,ネイピア数 e。,Euler's number e.
 ScriptApiStrings.Api_Math_PI,円周率 π。,Pi.
 ScriptApiStrings.Api_Math_abs,絶対値。,Absolute value.

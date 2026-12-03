@@ -44,6 +44,7 @@ public sealed partial class MainForm
         var mi = DocCmd(id, text, () =>
         {
             if (_ctx.IsTilemapSelected) ShowMessage(UiStrings.Tile_PixelOnly);
+            else if (_ctx.IsModelSelected) ShowMessage(UiStrings.Model3D_PixelOnly);
             else action();
         }, keyText, scope, keys);
         _pixelItems.Add(mi);
@@ -53,6 +54,11 @@ public sealed partial class MainForm
     /// <summary>도구 명령(메뉴·단축키): 타일맵 레이어면 같은 키의 타일 도구로.</summary>
     private void PickTool(ToolKind tool)
     {
+        if (_ctx.IsModelSelected)
+        {
+            PickModelTool(tool);
+            return;
+        }
         if (_ctx.IsTilemapSelected)
         {
             if (TileToolFor(tool) is { } tile) _ctx.TileTool = tile;

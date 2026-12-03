@@ -512,4 +512,13 @@
   <data name="TileBuiltIn_WoodFloor" xml:space="preserve"><value>Wood floor</value></data>
   <data name="TileBuiltIn_WoodWall" xml:space="preserve"><value>Wood wall</value></data>
   <data name="TileBuiltIn_WoodDoor" xml:space="preserve"><value>Wood door</value></data>
+  <data name="Model3D_CannotDraw" xml:space="preserve"><value>Can't paint pixels on a 3D object layer — right-click the layer to convert it to a pixel layer, or reopen the 3D model.</value></data>
+  <data name="Model3D_NoSkins" xml:space="preserve"><value>3D object layers can't have skins.</value></data>
+  <data name="Model3D_NotModelLayer" xml:space="preserve"><value>This isn't a 3D object layer.</value></data>
+  <data name="Model3D_AddLayer" xml:space="preserve"><value>Add 3D object layer</value></data>
+  <data name="Model3D_Transform" xml:space="preserve"><value>Transform 3D object</value></data>
+  <data name="Model3D_ChangeModel" xml:space="preserve"><value>Change 3D model</value></data>
+  <data name="Model3D_ToPixels" xml:space="preserve"><value>Convert to pixel layer</value></data>
+  <data name="Model3D_Corrupt" xml:space="preserve"><value>The stored 3D model is damaged: {error}</value><comment>error = 오류 내용</comment></data>
+  <data name="Model3D_Unreadable" xml:space="preserve"><value>Couldn't read the 3D model of "{layer}", so it opens as a picture-only layer: {error}</value><comment>layer = 레이어 이름, error = 오류 내용</comment></data>
 </root>

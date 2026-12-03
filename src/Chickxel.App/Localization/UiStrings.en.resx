@@ -831,7 +831,7 @@ Layers with children: choose what each effect applies to — "This layer only" a
   <data name="S_LayerEffectsDialog_LayerEffectsDialog_769C41A711" xml:space="preserve"><value>Apply permanently</value></data>
   <data name="S_LayerEffectsDialog_LayerEffectsDialog_7E8F1A60E2" xml:space="preserve"><value>Layer effects — {0}</value></data>
   <data name="S_LayerEffectsDialog_LayerEffectsDialog_96BC2CE00E" xml:space="preserve"><value>Loop end to start</value></data>
-  <data name="S_LayerEffectsDialog_LayerEffectsDialog_A48FBAD60B" xml:space="preserve"><value>Drag rows to reorder (applied top to bottom). Delete = delete selected effect.</value></data>
+  <data name="S_LayerEffectsDialog_LayerEffectsDialog_A48FBAD60B" xml:space="preserve"><value>Drag rows to reorder (applied top to bottom). Hold Shift and drop on another row to clip it to that effect (child). Delete = delete selected effect.</value></data>
   <data name="S_LayerEffectsDialog_LayerEffectsDialog_BEC5ADB6D1" xml:space="preserve"><value>Selected effect range only</value></data>
   <data name="S_LayerEffectsDialog_LayerEffectsDialog_CE6B076915" xml:space="preserve"><value>Add range</value></data>
   <data name="S_LayerEffectsDialog_LayerEffectsDialog_DEC8D5CC64" xml:space="preserve"><value>Delete</value></data>
@@ -3539,7 +3539,7 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="ImageMarkup_SketchSendTip" xml:space="preserve"><value>Enter — sends the sketch and the comments (Shift+Enter for a new line)</value></data>
   <data name="ImageMarkup_SketchLine" xml:space="preserve"><value>{0} sketch drawn by the user</value></data>
   <data name="ImageMarkup_RatioTip" xml:space="preserve"><value>Width:height of the image. Changing it stretches lines and comments already drawn to the new ratio.</value></data>
-  <data name="Ai_BetaName" xml:space="preserve"><value>{0} (beta)</value></data>
+  <data name="BetaName" xml:space="preserve"><value>{0} (beta)</value></data>
   <data name="Gemini_AccountText" xml:space="preserve"><value>a paid Gemini API key, Vertex AI or business Gemini Code Assist (personal Google account sign-in has been blocked in Gemini CLI since June 2026)</value></data>
   <data name="Gemini_ChooserTip" xml:space="preserve"><value>Gemini (beta): chats through the Gemini CLI on this computer and its authentication (such as a paid Gemini API key). Chickxel never asks for the key. Gemini CLI no longer accepts personal Google account sign-in.</value></data>
   <data name="Gemini_PathExample" xml:space="preserve"><value>e.g. /opt/homebrew/bin/gemini</value></data>
@@ -5031,6 +5031,16 @@ Brightness is measured the way the eye sees it (linear luminance), so blue, red 
   <data name="Model_OutlineInnerTip" xml:space="preserve"><value>Draws a line where a nearer part meets what is behind it (an arm in front of the body, where depth changes a lot).</value></data>
   <data name="Model_OutlineCleanCorners" xml:space="preserve"><value>No L-corners</value></data>
   <data name="Model_OutlineCleanCornersTip" xml:space="preserve"><value>Removes line pixels that form an L with a side neighbor and a vertical neighbor where a line turns, so lines step diagonally as clean 1-pixel lines, like hand-placed pixels. Most visible on inner and crease lines. Not used when the outer outline is 2 px or thicker.</value></data>
+  <data name="Model_ShadeDither" xml:space="preserve"><value>Dither</value></data>
+  <data name="Model_ShadeDitherTip" xml:space="preserve"><value>Blends between shade bands with a 4×4 checker pattern, like hand-placed dithering. Only with 2 or more shade bands.</value></data>
+  <data name="Model_StableShading" xml:space="preserve"><value>Steady</value></data>
+  <data name="Model_StableShadingTip" xml:space="preserve"><value>When importing animation frames, keeps a pixel in the same shade band as the previous frame if its brightness barely changed, so shade borders don't flicker. Only with 2 or more shade bands in animations (not visible in the single-frame preview).</value></data>
+  <data name="Model_HueShift" xml:space="preserve"><value>Hue shift</value></data>
+  <data name="Model_HueShiftTip" xml:space="preserve"><value>Shifts shadows toward blue and lit areas toward yellow, like pixel-art color ramps. Brightness stays the same. 0 = off.</value></data>
+  <data name="Model_EdgeHighlight" xml:space="preserve"><value>Light convex edges</value></data>
+  <data name="Model_EdgeHighlightTip" xml:space="preserve"><value>Brightens pixels on outward edges, like box corners, by this amount to make shapes read clearly. Inward corners stay as they are. Painted before outlines.</value></data>
+  <data name="Model_StableLines" xml:space="preserve"><value>Drop one-frame lines</value></data>
+  <data name="Model_StableLinesTip" xml:space="preserve"><value>When importing animation frames, removes inner line pixels (not the outer outline) that have no line nearby in the previous or next frame, so lines don't flash for a single frame. Not visible in the single-frame preview.</value></data>
   <data name="Model_OutlineCrease" xml:space="preserve"><value>Creases</value></data>
   <data name="Model_OutlineCreaseTip" xml:space="preserve"><value>Draws a line where the surface bends more than this angle (a box corner is 90°). Smaller angles give more lines.</value></data>
   <data name="Model_OutlineColorEdge" xml:space="preserve"><value>Color changes</value></data>
@@ -5567,4 +5577,35 @@ A canvas you leave empty (auto), or an empty row, follows another side face draw
   <data name="Anim_ClipLoopPingPong" xml:space="preserve"><value>Ping-pong</value></data>
   <data name="Anim_ClipSpeed" xml:space="preserve"><value>Speed</value></data>
   <data name="Anim_ClipInfo" xml:space="preserve"><value>For an image with several frames, choose what plays from the current frame. Changing it adds an animation key (orange) at the current frame; the animation restarts from that key and runs until the next animation key. Without keys, all frames loop. Tags are only available for images added from a Chickxel document.</value></data>
+  <data name="Model3D_MenuAddLayer" xml:space="preserve"><value>New 3D object layer…</value></data>
+  <data name="Model3D_MenuReopen" xml:space="preserve"><value>Reopen 3D model…</value></data>
+  <data name="Model3D_MenuToPixels" xml:space="preserve"><value>Convert to pixel layer</value></data>
+  <data name="Model3D_ToPixelsQuestion" xml:space="preserve"><value>Convert "{0}" to a pixel layer? The current pictures stay and you can paint on them, but the 3D model and per-frame transforms are discarded and it can't go back to 3D (only Undo reverts it).</value></data>
+  <data name="Model3D_ConvertedToPixels" xml:space="preserve"><value>Converted to a pixel layer. You can paint on it now.</value></data>
+  <data name="Model3D_NotSelected" xml:space="preserve"><value>Select a 3D object layer first.</value></data>
+  <data name="Model3D_PixelOnly" xml:space="preserve"><value>This command is for pixel layers only (not 3D object layers — convert it to a pixel layer first).</value></data>
+  <data name="Model3D_Locked" xml:space="preserve"><value>A locked 3D object layer can't be changed.</value></data>
+  <data name="Model3D_ToolUnavailable" xml:space="preserve"><value>The {0} tool isn't available on 3D object layers (use the Move, Rotate and Scale tools).</value></data>
+  <data name="Model3D_ToolMove" xml:space="preserve"><value>3D Move</value></data>
+  <data name="Model3D_ToolRotate" xml:space="preserve"><value>3D Rotate</value></data>
+  <data name="Model3D_ToolScale" xml:space="preserve"><value>3D Scale</value></data>
+  <data name="Model3D_ToolMoveHint" xml:space="preserve"><value>Drag to move the object across the screen. Hold Shift and drag up or down to move it nearer or farther. Right button cancels.</value></data>
+  <data name="Model3D_ToolRotateHint" xml:space="preserve"><value>Drag sideways to turn around the vertical axis, up or down to tip around the horizontal axis. Hold Shift and drag sideways to roll it on screen. Right button cancels.</value></data>
+  <data name="Model3D_ToolScaleHint" xml:space="preserve"><value>Drag right or up to enlarge, left or down to shrink. Right button cancels.</value></data>
+  <data name="Model3D_OptionsTitle" xml:space="preserve"><value>3D object (this frame)</value></data>
+  <data name="Model3D_OptionsInfo" xml:space="preserve"><value>A 3D object layer has its own position, rotation and scale in every frame (frames in between aren't filled in). Dragging with the 3D tools on the canvas or editing the numbers here redraws only the current frame. The result is composited and exported as 2D pixels. To paint pixels, right-click the layer and convert it to a pixel layer; to paint the model or change the render settings, press '3D settings…'.</value></data>
+  <data name="Model3D_Position" xml:space="preserve"><value>Position</value></data>
+  <data name="Model3D_Rotation" xml:space="preserve"><value>Rotation</value></data>
+  <data name="Model3D_Scale" xml:space="preserve"><value>Scale</value></data>
+  <data name="Model3D_ResetTransform" xml:space="preserve"><value>Reset</value></data>
+  <data name="Model3D_ResetTransformTip" xml:space="preserve"><value>Resets this frame's position, rotation and scale.</value></data>
+  <data name="Model3D_CopyPrevious" xml:space="preserve"><value>From previous frame</value></data>
+  <data name="Model3D_CopyPreviousTip" xml:space="preserve"><value>Copies the previous frame's position, rotation and scale into this frame (handy for moving step by step).</value></data>
+  <data name="Model3D_Settings" xml:space="preserve"><value>3D settings…</value></data>
+  <data name="Model3D_SettingsTip" xml:space="preserve"><value>Reopens this layer's 3D model: camera, light, pixel tidy-up, outline and size (and painting and shape for Pixel-to-3D models). Applying redraws every frame.</value></data>
+  <data name="Model3D_AddLayerButton" xml:space="preserve"><value>Add as layer</value></data>
+  <data name="Model3D_AddLayerFromPixelModelTip" xml:space="preserve"><value>Adds the current model, as the 3D preview shows it, to the current document as a 3D object layer you can move and turn per frame.</value></data>
+  <data name="Model3D_ApplyButton" xml:space="preserve"><value>Apply to layer</value></data>
+  <data name="Model3D_NoDocument" xml:space="preserve"><value>There's no document to add the 3D object layer to. Open a document in the Draw screen first.</value></data>
+  <data name="Model3D_Added" xml:space="preserve"><value>Added 3D object layer "{0}". Drag with the 3D tools to move and turn it in each frame.</value></data>
 </root>

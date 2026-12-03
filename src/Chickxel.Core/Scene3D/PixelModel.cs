@@ -1004,8 +1004,63 @@ public sealed partial class PixelModel
     }
 
     /// <summary>
+    /// 몫 이름표 자리(<see cref="ShareDivider"/>와 같은 메시 좌표): 면 <paramref name="index"/>(−1 = 정면)와 나눠 맡는 맞은편 면마다, 그 면이 맡는 칸들의 가운데.
+    /// 옆면·위·아래는 두 면이 함께 그린 덩어리마다 그 면 몫의 가운데를 평균(깊이는 가운데), 정면·뒷면은 깊이 몫의 가운데(정면 덩어리 가운데). 맡는 칸이 없는 면은 빠진다.
+    /// </summary>
+    public IReadOnlyList<(int Face, Vector3 At)> ShareLabels(int index)
+    {
+        var labels = new List<(int, Vector3)>();
+        _pairExtents.Clear();
+        if (_back < 0 || index >= _faces.Count) return labels;
+        float ox = Width / 2f, oy = Height / 2f, oz = Depth / 2f;
+        Vector3 P(float x, float y, float z) => new(x - ox, oy - y, oz - z);
+        if (index < 0 || _faces[index].IsBack)
+        {
+            if (!_faces[_back].IsDrawn) return labels;
+            var (a, b) = Shares(FrontReach, _faces[_back].Reach, Depth);
+            float sx = 0, sy = 0;
+            int n = 0;
+            for (int y = 0; y < Height; y++)
+                for (int x = 0; x < Width; x++)
+                    if (Solid(x, y)) { sx += x + 0.5f; sy += y + 0.5f; n++; }
+            if (n == 0) return labels;
+            if (a > 0) labels.Add((-1, P(sx / n, sy / n, a / 2f)));
+            if (b > 0) labels.Add((_back, P(sx / n, sy / n, Depth - b / 2f)));
+            return labels;
+        }
+        var f = _faces[index];
+        if (f.IsInner) return labels;
+        bool vertical = f.IsVertical, first = f.Side is PixelModelSide.Left or PixelModelSide.Top;
+        var lines = vertical ? _cols : _rows;
+        // 면마다 맡은 칸 가운데의 합(덩어리 방향·줄 방향)과 수
+        var sums = new Dictionary<int, (float Along, float Line, int Count)>();
+        void Add(int face, int from, int to, int line)
+        {
+            if (to <= from) return;
+            var s = sums.GetValueOrDefault(face);
+            sums[face] = (s.Along + (from + to) / 2f, s.Line + line + 0.5f, s.Count + 1);
+        }
+        for (int line = 0; line < lines.Length; line++)
+            foreach (var run in lines[line])
+            {
+                if ((first ? run.Face : run.OtherFace) != index) continue;
+                int other = first ? run.OtherFace : run.Face;
+                if (other < 0 || !f.LineDrawn(line) || !_faces[other].LineDrawn(line)) continue;
+                var (c1, c2) = Cuts(vertical, run.Face, run.OtherFace, run.Start, run.End);
+                Add(run.Face, run.Start, Math.Clamp(c1, run.Start, run.End + 1), line);
+                Add(run.OtherFace, Math.Clamp(c2, run.Start, run.End + 1), run.End + 1, line);
+            }
+        foreach (var (face, s) in sums)
+        {
+            float along = s.Along / s.Count, across = s.Line / s.Count;
+            labels.Add((face, vertical ? P(across, along, oz) : P(along, across, oz)));
+        }
+        return labels;
+    }
+
+    /// <summary>
     /// 캔버스(<paramref name="face"/>, null = 정면)를 그린 그림 <paramref name="cel"/>(null = 빈 그림)로 바꾼다 — 면이 지나지 않는 칸은 비움.
-    /// 채움 ↔ 빔이 바뀐 칸은 맞은편에서 같은 덩어리를 함께 그린 면도 같이 비우거나 채운다(<see cref="LinkOpposite"/> — 마지막에 고친 쪽 모양이 남게).
+    /// 채움 ↔ 빔이 바뀐 칸은 맞은편과 둘 다 따르는 칸이 있을 때만 맞은편 면도 같이 비우거나 채운다(<see cref="LinkOpposite"/>).
     /// <paramref name="before"/>가 있으면 채움 ↔ 빔을 캔버스 대신 그 그림과 견준다(처음 고친 자동 면 — 칠해 둔 자동 모양을 고치기 전 모양으로 봄).
     /// 캔버스와 <paramref name="cel"/>은 크기가 같아야 한다. 캔버스 칸이 바뀌었으면 true.
     /// </summary>
@@ -1060,8 +1115,8 @@ public sealed partial class PixelModel
 
     /// <summary>
     /// 캔버스(<paramref name="face"/>, null = 정면) 칸의 모양을 고친 뒤(채움 ↔ 빔이 바뀐 칸 — <paramref name="changes"/>의 색 알파가 0이면 비움), 그 줄에서 같은 덩어리를
-    /// 맞은편에서 함께 그린 면(왼쪽 ↔ 오른쪽, 위 ↔ 아래, 정면 ↔ 뒷면 — 둘 다 그 줄을 그렸을 때)의 같은 자리도 똑같이 비우거나 채운다. 나눠 맡는 몫과 상관없이
-    /// 마지막에 고친 쪽 모양이 덩어리에 남게. 채울 때 맞은편 칸이 이미 칠해져 있으면 그 색은 그대로. 정면 그림을 고쳤으면 true(<see cref="FrontChanged"/>를 부를 것).
+    /// 맞은편에서 함께 그린 면(왼쪽 ↔ 오른쪽, 위 ↔ 아래, 정면 ↔ 뒷면 — 둘 다 그 줄을 그렸을 때)의 같은 자리도 똑같이 비우거나 채운다 — 두 면이 정한 몫 사이에
+    /// 둘 다 따르는 칸이 남을 때만(그 칸에 마지막에 고친 쪽 모양이 남게). 몫이 덩어리를 빈틈없이 나누면 각자 맡은 칸만 따르므로 옮기지 않는다. 채울 때 맞은편 칸이 이미 칠해져 있으면 그 색은 그대로. 정면 그림을 고쳤으면 true(<see cref="FrontChanged"/>를 부를 것).
     /// </summary>
     public bool LinkOpposite(PixelModelFace? face, IReadOnlyList<(int X, int Y, Color32 Color)> changes)
     {
@@ -1096,18 +1151,24 @@ public sealed partial class PixelModel
         return frontChanged;
     }
 
-    /// <summary>면 <paramref name="fi"/>(−1 = 정면)와 줄 <paramref name="line"/>의 덩어리를 맞은편에서 함께 그린 면들(−1 = 정면).</summary>
+    /// <summary>
+    /// 면 <paramref name="fi"/>(−1 = 정면)와 줄 <paramref name="line"/>의 덩어리를 맞은편에서 함께 그리고, 두 면이 둘 다 따르는 칸(맡는 몫 사이에 남는 칸)이 있는 면들(−1 = 정면).
+    /// 몫이 덩어리를 빈틈없이 나누면(기본 반씩·한쪽만 정함) 두 면은 서로 다른 칸을 맡으므로 고친 모양을 옮기지 않는다.
+    /// </summary>
     private IEnumerable<int> Partners(int fi, int line)
     {
+        _pairExtents.Clear();
+        var (frontShare, backShare) = Shares(FrontReach, _faces[_back].Reach, Depth);
+        bool depthOverlap = frontShare + backShare < Depth;
         if (fi < 0)
         {
-            if ((uint)line < (uint)Height && _faces[_back].LineDrawn(line)) yield return _back;
+            if ((uint)line < (uint)Height && _faces[_back].LineDrawn(line) && depthOverlap) yield return _back;
             yield break;
         }
         var f = _faces[fi];
         if (f.IsBack)
         {
-            yield return -1;
+            if (depthOverlap) yield return -1;
             yield break;
         }
         var lines = f.IsVertical ? _cols : _rows;
@@ -1115,7 +1176,8 @@ public sealed partial class PixelModel
         if ((uint)line >= (uint)lines.Length) yield break;
         bool first = f.Side is PixelModelSide.Left or PixelModelSide.Top;
         foreach (var run in lines[line])
-            if ((first ? run.Face : run.OtherFace) == fi && (first ? run.OtherFace : run.Face) is var gi and >= 0 && gi != fi && _faces[gi].LineDrawn(line))
+            if ((first ? run.Face : run.OtherFace) == fi && (first ? run.OtherFace : run.Face) is var gi and >= 0 && gi != fi && _faces[gi].LineDrawn(line)
+                && Cuts(f.IsVertical, run.Face, run.OtherFace, run.Start, run.End) is var (c1, c2) && c1 < c2)
                 yield return gi;
     }
 

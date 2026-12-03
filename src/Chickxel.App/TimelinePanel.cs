@@ -740,6 +740,30 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
         Say(UiStrings.Tile_LayerAdded);
     }
 
+    /// <summary>'새 3D 오브젝트 레이어…': 3D 모델 창을 열어 고른 모델을 지금 레이어(자식이면 맨 위 조상) 위에 넣어 달라는 요청(자리 = 레이어 번호).</summary>
+    public event Action<int>? ModelLayerAddRequested;
+
+    /// <summary>'3D 모델 다시 열기…': 그 3D 오브젝트 레이어의 모델·그리기 설정 창을 열어 달라는 요청.</summary>
+    public event Action<Layer>? ModelReopenRequested;
+
+    /// <summary>현재 레이어(자식이면 맨 위 조상) 위에 새 3D 오브젝트 레이어(모델은 3D 모델 창에서 고름).</summary>
+    public void AddModelLayer()
+    {
+        if (P is not { } p) return;
+        ModelLayerAddRequested?.Invoke(SlotAboveCurrent(p));
+    }
+
+    /// <summary>3D 오브젝트 레이어를 그림만 남은 픽셀 레이어로 바꾼다(묻고 — 바꾼 뒤에는 3D로 돌아가지 않음, 실행 취소로만).</summary>
+    public void ConvertModelToPixels(Layer layer)
+    {
+        if (P is not { } p || !layer.IsModel || p.IndexOf(layer) < 0) return;
+        if (p.IsLayerLocked(layer)) { Say(UiStrings.Model3D_Locked); return; }
+        if (Ui.Ask(this, string.Format(global::System.Globalization.CultureInfo.CurrentCulture, UiStrings.Model3D_ToPixelsQuestion, layer.Name),
+                UiStrings.Model3D_MenuToPixels, MessageButtons.OKCancel, MessageIcon.Warning) != DialogResult.OK) return;
+        _ctx.Structural(() => p.ConvertModelToPixels(layer));
+        Say(UiStrings.Model3D_ConvertedToPixels);
+    }
+
     /// <summary>타일맵 레이어를 레이어 나무(빈 부모 아래 층마다 레이어)로 바꾼다.</summary>
     public void ConvertTilemap(int index)
     {
@@ -1386,6 +1410,7 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
         Item(UiStrings.S_TimelinePanel_ShowEmptyMenu_BD6EAD0E34, AddLayer),
         Item(UiStrings.S_TimelinePanel_ShowEmptyMenu_3C96CCD165, AddEmptyLayer),
         Item(UiStrings.Tile_MenuAddLayer, AddTilemapLayer),
+        Item(UiStrings.Model3D_MenuAddLayer, AddModelLayer),
         Item(UiStrings.S_TimelinePanel_ShowEmptyMenu_3E26686E9F, AddChildLayer, P is { } p && !p.Layers[_ctx.CurrentLayer].IsTilemap),
         new Separator(),
         Item(UiStrings.S_TimelinePanel_ShowEmptyMenu_43E7688224, () => AppendFrames(false, 1, _ctx.CurrentLayer)),
@@ -1417,7 +1442,9 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
         if (layer.IsPart)
         {
             items.Add(new Separator());
-            items.Add(Item(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_TimelinePanel_ShowLayerMenu_66BE4C8AA7,layer.PartSize.Width,layer.PartSize.Height), () => ResizePartAt(index)));
+            // 3D 오브젝트 레이어의 크기는 3D 설정 창에서(그 크기로 다시 그림)
+            if (!layer.IsModel)
+                items.Add(Item(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_TimelinePanel_ShowLayerMenu_66BE4C8AA7,layer.PartSize.Width,layer.PartSize.Height), () => ResizePartAt(index)));
             var at = p.GetPartOffset(layer, _ctx.CurrentFrame);
             items.Add(Item(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_TimelinePanel_ShowLayerMenu_73BDC86998,at.X,at.Y) + (layer.IsAutoLaidOut ? UiStrings.S_TimelinePanel_ShowLayerMenu_8A6B808B32 : ""), () => SetPartPosition(index)));
         }
@@ -1436,6 +1463,11 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
         }
         items.Add(new Separator());
         if (layer.IsTilemap) items.Add(Item(UiStrings.Tile_MenuConvert, () => ConvertTilemap(index)));
+        else if (layer.IsModel)
+        {
+            items.Add(Item(UiStrings.Model3D_MenuReopen, () => ModelReopenRequested?.Invoke(layer)));
+            items.Add(Item(UiStrings.Model3D_MenuToPixels, () => ConvertModelToPixels(layer)));
+        }
         else
         {
             // 스킨이 둘 이상이면 지금 스킨 고르기·관리, 언제나 스킨 추가(빈 스킨·복제·자식까지)
@@ -1452,6 +1484,7 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
             Item(UiStrings.S_TimelinePanel_ShowLayerMenu_AA2FF06061, AddLayer),
             Item(UiStrings.S_TimelinePanel_ShowLayerMenu_13B10F0946, AddEmptyLayer),
             (_tutorialTilemapItem = Item(UiStrings.Tile_MenuAddLayer, AddTilemapLayer)),
+            Item(UiStrings.Model3D_MenuAddLayer, AddModelLayer),
             Item(UiStrings.S_TimelinePanel_ShowLayerMenu_804EB6B1D9, () => AddChildTo(index), !layer.IsTilemap),
         };
         items.Add(_tutorialNewMenu = new MenuItem { Header = Plain(UiStrings.Timeline_NewMenu), ItemsSource = create });
@@ -1676,6 +1709,8 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
         /// 들여쓰기는 깊이마다 <see cref="Indent"/>px, <see cref="MaxIndentDepth"/>단계까지(더 깊으면 이름 앞에 깊이 숫자).
         /// </summary>
         private const int ToggleX = 48, NameX = 64, Indent = 20, MaxIndentDepth = 5;
+        /// <summary>3D 오브젝트 레이어 이름 앞 상자 아이콘 칸 너비.</summary>
+        private const int ModelIconW = 18;
         /// <summary>스킨 칩 폭: 최대(긴 스킨 이름은 …), 최소(이름이 길어도 이만큼은 보임). 이름이 먼저 자리를 차지한다.</summary>
         private const int SkinChipMaxW = 96, SkinChipMinW = 34;
         private static readonly IPen ChipAccentPen = AppTheme.Pen(AppTheme.AccentColor);
@@ -2852,7 +2887,8 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
         {
             if (layer.IsTilemap) return ToggleX + 20;
             int depth = DepthOf(layer);
-            return NameX + IndentOf(depth) + DepthMarkW(depth);
+            // 3D 오브젝트 레이어는 이름 앞에 상자 아이콘
+            return NameX + IndentOf(depth) + DepthMarkW(depth) + (layer.IsModel ? ModelIconW : 0);
         }
 
         /// <summary>이름 칸에 보이는 레이어 이름(불투명도가 255가 아니면 % 붙임).</summary>
@@ -3532,6 +3568,9 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
                     Text(g, mark, new Rect(fold + (NameX - ToggleX), y, DepthMarkW(depth), CellH), AppTheme.DimTextBrush, small: true);
                 if (layer.IsTilemap)
                     VectorIcons.Draw(g, VectorIcon.GrassBlock, new Rect(ToggleX, y, 18, CellH), 15,
+                        shown ? AppTheme.TextBrush : AppTheme.DimTextBrush);
+                if (layer.IsModel)
+                    VectorIcons.Draw(g, VectorIcon.Cube, new Rect(NameLeft(layer) - ModelIconW, y, ModelIconW - 2, CellH), 13,
                         shown ? AppTheme.TextBrush : AppTheme.DimTextBrush);
                 int nameX = NameLeft(layer), right = NameW - 2;
                 // 스킨 칩(스킨이 둘 이상일 때)은 이름 칸 오른쪽 끝(같은 열), 레이어 크기 글자는 그 왼쪽.

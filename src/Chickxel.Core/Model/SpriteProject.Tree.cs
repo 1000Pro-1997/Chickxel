@@ -416,6 +416,7 @@ public sealed partial class SpriteProject
             PartBorder = src.PartBorder,
             Effects = src.Effects,
             Tiles = src.Tiles,
+            Model = src.Model,
         };
         var skinMap = new Dictionary<Skin, Skin>();
         if (!src.IsTilemap)
@@ -431,6 +432,7 @@ public sealed partial class SpriteProject
         {
             if (f.LayerPivots.TryGetValue(src, out var own)) f.LayerPivots[copy] = own;
             if (f.PartShifts.TryGetValue(src, out var shift)) f.PartShifts[copy] = shift;
+            if (f.ModelPoses.TryGetValue(src, out var pose)) f.ModelPoses[copy] = pose;
         }
         foreach (var (key, overflow) in _overflow.Where(kv => ReferenceEquals(kv.Key.Layer, src)).ToList())
             _overflow[new CelKey(copy, key.Frame, MapSkin(key.Skin))] = overflow;

@@ -423,32 +423,72 @@ public class PixelModelTests
     }
 
     [Fact]
-    public void Erasing_a_shared_face_cell_also_erases_the_opposite_face_so_the_last_edit_wins()
+    public void Shape_edits_reach_the_opposite_face_only_where_both_faces_cover_the_same_cells()
     {
-        // 왼쪽·오른쪽 면을 둘 다 꽉 채운 폭 6 상자에서 왼쪽 면의 깊이 2를 지우면 오른쪽 몫까지 줄 전체가 비어야 한다
         var model = new PixelModel(Front("######"), 4);
         var left = model.FacesOf(PixelModelSide.Left).Single();
         var right = model.FacesOf(PixelModelSide.Right).Single();
         FillFace(left, 0, 3, Blue);
         FillFace(right, 0, 3, Green);
+
+        // 기본(반씩): 왼쪽 면의 깊이 2를 지우면 왼쪽 몫만 비고 오른쪽 면·몫은 그대로
         var (lx, ly) = left.CanvasPoint(0, 2);
         left.Canvas.Set(lx, ly, Color32.Transparent);
         Assert.False(model.LinkOpposite(left, [(lx, ly, Color32.Transparent)]));
+        Assert.Equal(Green, right.At(0, 2));
         var solid = model.Build();
-        Assert.All(Enumerable.Range(0, 6), x => Assert.False(solid.Filled(x, 0, 2)));
-        // 다시 채우면 맞은편도 채우되 맞은편에 이미 있는 색은 건드리지 않음(비었던 칸이면 고친 색)
+        Assert.All([0, 1, 2], x => Assert.False(solid.Filled(x, 0, 2)));
+        Assert.All([3, 4, 5], x => Assert.True(solid.Filled(x, 0, 2)));
+
+        // 둘 다 한 칸씩만 맡아 사이 네 칸을 두 면이 같이 따르면: 지우기·채우기가 맞은편에도 옮겨져 마지막에 고친 모양이 남음
+        left.Reach = right.Reach = 1;
+        (lx, ly) = left.CanvasPoint(0, 1);
+        left.Canvas.Set(lx, ly, Color32.Transparent);
+        model.LinkOpposite(left, [(lx, ly, Color32.Transparent)]);
+        Assert.Equal(0, right.At(0, 1).A);
+        Assert.All(Enumerable.Range(0, 6), x => Assert.False(model.Build().Filled(x, 0, 1)));
         left.Canvas.Set(lx, ly, Blue);
         model.LinkOpposite(left, [(lx, ly, Blue)]);
-        Assert.Equal(Blue, right.At(0, 2));
-        Assert.All(Enumerable.Range(0, 6), x => Assert.True(model.Build().Filled(x, 0, 2)));
-        Assert.Equal(Green, right.At(0, 1));
+        Assert.Equal(Blue, right.At(0, 1));
+        Assert.Equal(Green, right.At(0, 0));
 
-        // 정면 칸을 지우면 뒷면을 그렸어도 그 칸 뒤쪽까지 비움
+        // 정면 ↔ 뒷면: 반씩이면 정면 칸을 지워도 뒷면은 그대로, 사이가 남게 정하면 뒷면도 같이 비움
         var back = model.FacesOf(PixelModelSide.Back).Single();
         FillFace(back, 0, 5, Red);
         model.Front.Set(0, 0, Color32.Transparent);
         Assert.False(model.LinkOpposite(null, [(0, 0, Color32.Transparent)]));
-        Assert.Equal(0, back.At(0, 0).A);
+        Assert.Equal(Red, back.At(0, 0));
+        model.FrontReach = 1;
+        back.Reach = 1;
+        model.Front.Set(1, 0, Color32.Transparent);
+        Assert.False(model.LinkOpposite(null, [(1, 0, Color32.Transparent)]));
+        Assert.Equal(0, back.At(0, 1).A);
+    }
+
+    [Fact]
+    public void Painting_the_bottom_face_keeps_the_hole_dug_from_the_top_in_the_top_share()
+    {
+        // 폭 3 · 높이 6 기둥: 윗면 가운데 세로줄 깊이 1~2를 파고, 아랫면을 꽉 칠해도 위쪽 반에는 구멍이 남아야 한다
+        var model = new PixelModel(Front("###", "###", "###", "###", "###", "###"), 4);
+        var top = model.FacesOf(PixelModelSide.Top).Single();
+        var bottom = model.FacesOf(PixelModelSide.Bottom).Single();
+        FillFace(top, 0, 3, Blue);
+        foreach (int z in new[] { 1, 2 })
+        {
+            var (tx, ty) = top.CanvasPoint(1, z);
+            top.Canvas.Set(tx, ty, Color32.Transparent);
+        }
+        var full = new PixelImage(bottom.Canvas.Width, bottom.Canvas.Height);
+        for (int y = 0; y < full.Height; y++)
+            for (int x = 0; x < full.Width; x++)
+                full.Set(x, y, Green);
+
+        Assert.True(model.ApplyCanvas(bottom, full));
+
+        Assert.Equal(0, top.At(1, 1).A);
+        var solid = model.Build();
+        Assert.All([0, 1, 2], y => Assert.False(solid.Filled(1, y, 1)));
+        Assert.All([3, 4, 5], y => Assert.True(solid.Filled(1, y, 1)));
     }
 
     [Fact]
@@ -462,7 +502,8 @@ public class PixelModelTests
         // 그대로인 그림이면 바뀐 것 없음
         Assert.False(model.ApplyCanvas(left, left.Canvas.Clone()));
 
-        // 왼쪽 면에서 깊이 2를 지우면 맞은편 오른쪽 면도 같이 지움(나머지는 그대로)
+        // 둘 다 한 칸씩만 맡아 사이를 같이 따를 때 왼쪽 면에서 깊이 2를 지우면 맞은편 오른쪽 면도 같이 지움(나머지는 그대로)
+        left.Reach = right.Reach = 1;
         var cel = left.Canvas.Clone();
         var (lx, ly) = left.CanvasPoint(0, 2);
         cel.Set(lx, ly, Color32.Transparent);
@@ -488,11 +529,12 @@ public class PixelModelTests
     [Fact]
     public void ApplyCanvas_compares_a_first_edited_auto_face_with_its_auto_shape()
     {
-        // 오른쪽 면은 그리지 않음(자동) — 칠해 둔 자동 모양(꽉 참)에서 깊이 2만 지우면 그 칸만 맞은편에서도 지운다
+        // 오른쪽 면은 그리지 않음(자동) — 칠해 둔 자동 모양(꽉 참)에서 깊이 2만 지우면 그 칸만 맞은편에서도 지운다(두 면이 사이를 같이 따를 때)
         var model = new PixelModel(Front("######"), 4);
         var left = model.FacesOf(PixelModelSide.Left).Single();
         var right = model.FacesOf(PixelModelSide.Right).Single();
         FillFace(left, 0, 3, Blue);
+        left.Reach = right.Reach = 1;
         var ghost = new PixelImage(right.Canvas.Width, right.Canvas.Height);
         for (int z = 0; z < 4; z++)
         {

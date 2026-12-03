@@ -118,7 +118,7 @@ public static partial class ProjectIO
         }
     }
 
-    /// <summary>ZIP 차례: <c>project.json</c> → 타일셋·맵 → 셀 PNG(<see cref="ProjectCelWriter"/>) → 썸네일.</summary>
+    /// <summary>ZIP 차례: <c>project.json</c> → 타일셋·맵 → 3D 모델 → 셀 PNG(<see cref="ProjectCelWriter"/>) → 썸네일.</summary>
     /// <param name="projectPath">저장할 프로젝트 전체 경로(내보내기 기록을 이 파일 기준 상대 경로로 씀). null이면 기록을 쓰지 않는다.</param>
     /// <param name="cipher">이 컴퓨터의 경로를 암호화할 암호. null이면 그대로.</param>
     /// <param name="adjust">쓰기 전에 <c>project.json</c> 내용을 고친다(남에게 줄 파일). null이면 그대로.</param>
@@ -129,6 +129,7 @@ public static partial class ProjectIO
         using var zip = new ZipArchive(stream, ZipArchiveMode.Create, leaveOpen: true);
         WriteProjectJson(zip, DtoToWrite(project, projectPath, cipher, adjust));
         WriteTiles(zip, project);
+        WriteModels(zip, project);
         ProjectCelWriter.Write(zip, celList ?? CelsToWrite(project), stage);
         WriteThumbnail(zip, project);
     }

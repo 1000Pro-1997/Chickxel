@@ -17,7 +17,10 @@ public static class PixelModelFile
     private const string Format = "chickxel-pixel-3d";
     private const int Version = 1;
 
-    public static void Save(PixelModel model, string path)
+    public static void Save(PixelModel model, string path) => AtomicFile.WriteText(path, ToJson(model));
+
+    /// <summary>파일 내용(JSON 글) — 프로젝트에 담는 3D 오브젝트 레이어(<see cref="ModelSource"/>)도 같은 글을 쓴다.</summary>
+    public static string ToJson(PixelModel model)
     {
         ArgumentNullException.ThrowIfNull(model);
         var faces = new JsonArray();
@@ -47,16 +50,20 @@ public static class PixelModelFile
             ["faces"] = faces,
             ["primitives"] = Primitives(model.Primitives),
         };
-        AtomicFile.WriteText(path, root.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
+        return root.ToJsonString(new JsonSerializerOptions { WriteIndented = true });
     }
 
     /// <exception cref="InvalidDataException">형식이 다르거나 더 새 판이거나 값이 맞지 않음.</exception>
-    public static PixelModel Load(string path)
+    public static PixelModel Load(string path) => Parse(File.ReadAllText(path));
+
+    /// <summary><see cref="ToJson"/>의 글을 읽는다.</summary>
+    /// <exception cref="InvalidDataException">형식이 다르거나 더 새 판이거나 값이 맞지 않음.</exception>
+    public static PixelModel Parse(string json)
     {
         JsonNode? root;
         try
         {
-            root = JsonNode.Parse(File.ReadAllText(path));
+            root = JsonNode.Parse(json);
         }
         catch (JsonException ex)
         {

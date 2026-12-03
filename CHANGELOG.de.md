@@ -2,6 +2,38 @@
 
 Dies ist eine Übersetzung von CHANGELOG.md (englisches Original) mit denselben Versionsüberschriften.
 
+## v1.14.163 (2026-12-04)
+
+### Mehr Möglichkeiten, 3D zu Pixeln aufzuräumen
+- 3D-Modell importieren hat neue Optionen, anfangs alle aus: „Dither“ und „Steady“ neben Schattierungsstufen, „Hue shift“, „Light convex edges“ und „Drop one-frame lines“.
+- Dither mischt benachbarte Schattierungsstufen im 4×4-Schachbrett; Hue shift dreht Schatten Richtung Violett und beleuchtete Stellen Richtung Gelb, wie Farbrampen in Pixel-Art.
+- Light convex edges hellt nach außen geknickte Kanten wie Kistenecken auf.
+- Bei Animationen verhindert Steady, dass Schattengrenzen zwischen Frames flackern, und Drop one-frame lines entfernt innere Linien, die nur in einem Frame auftauchen.
+
+### Animationsschlüssel für Bilder mit eigenen Frames
+- Ein Bild mit mehreren Frames bekommt im Inspektor eine Gruppe Animation: Wähle, was ab dem aktuellen Frame läuft (alle, ein Tag aus dem Chickxel-Dokument, ein Frame oder ein Bereich), was am Ende passiert (Schleife, einmal, Ping-Pong) und die Geschwindigkeit.
+- Eine Änderung setzt im aktuellen Frame einen orangen Animationsschlüssel; die Animation beginnt dort neu und läuft bis zum nächsten.
+- Klappt man ein Objekt in der Zeitleiste auf, zeigt die Zeile Animation orange Balken mit dem Abgespielten; Zellen mit Animationsschlüssel sind in der Objektzeile orange.
+- Spiele-Engine-Export und Bildexport folgen diesen Schlüsseln.
+
+### 3D-Objektebenen
+- Neue 3D-Objektebene (Menü Frame/Ebene oder Neu in der Zeitleiste): Wähle im 3D-Modell-Fenster eine 3D-Modelldatei oder drücke in Pixel zu 3D „Als Ebene hinzufügen“. Modell und Begleitdateien werden im Projekt gespeichert.
+- Mit der Ebene ausgewählt wechselt die Werkzeugleiste zu 3D-Verschieben, 3D-Drehen und 3D-Skalieren. Ziehen irgendwo auf der Leinwand ändert nur den aktuellen Frame; die Werkzeugeinstellungen zeigen Position, Drehung und Größe als Zahlen.
+- Jeder Frame hat seine eigene Transformation ohne Zwischenwerte, und das Ergebnis wird als 2D-Pixel in Ebenenreihenfolge zusammengesetzt und exportiert.
+- Rechtsklick auf die Ebene: „3D-Modell erneut öffnen…“ (Aussehen, Größe oder Modell ändern zeichnet alle Frames neu) oder „In Pixelebene umwandeln“, um darauf zu malen.
+
+### Pixel zu 3D: Gegenüberliegende Seiten behalten ihren Anteil
+- Sind beide gegenüberliegenden Seiten gezeichnet und teilen ihre Anteile den Block lückenlos (standardmäßig halb und halb), ändert das Bearbeiten einer Seite die andere nicht mehr – ein von oben gegrabenes Loch bleibt, wenn man die Unterseite bemalt.
+- Das Anteilsfenster bleibt beim Ändern der Zahl offen, hat eine Schließen-Schaltfläche und schließt bei erneutem Klick auf dasselbe Schild.
+- Solange es offen ist, beschriftet die 3D-Vorschau beide Seiten mit Namen und Zellenzahl.
+
+### Effektfenster: Vorschau beim Ziehen, mit Umschalt beschneiden
+- Während du eine Effektzeile oder ein Kästchen aus den Effekt- oder Voreinstellungs-Tabs in die Liste ziehst, zeigen Leinwand, Vorher/Nachher-Vorschau und Frameleiste schon das Ergebnis. Esc oder Loslassen außerhalb der Liste bricht ab.
+- Mit gedrückter Umschalttaste wird der Effekt als Kind der Zeile unter dem Zeiger abgelegt: direkt dahinter mit eingeschaltetem „Auf Effekt darüber beschneiden“.
+
+### Weitere Korrekturen und Verbesserungen
+- Der Animation-Tab trägt (Beta), solange er noch getestet wird.
+
 ## v1.14.162 (2026-12-03)
 
 ### Acht weitere Sprachen für die Benutzeroberfläche

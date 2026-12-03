@@ -77,16 +77,18 @@ public sealed partial class LayerEffectsDialog
     }
 
     /// <summary>
-    /// 효과 목록(범위를 늘린 뒤 번호로, 지울 뒤 프레임은 뺀 범위로) — 미리보기와 확정에 쓴다. 차례는 <see cref="_effects"/>와 같다:
+    /// 효과 목록(범위를 늘린 뒤 번호로, 지울 뒤 프레임은 뺀 범위로) — 미리보기와 확정에 쓴다. 차례는 <see cref="ShownEffects"/>와 같다:
     /// 범위가 모두 지워지는 효과는 꺼서 남기고(확정 때 <see cref="CommitEffects"/>가 뺀다), 걸치는 효과는 남는 끝까지로 줄인다 — 프로젝트의 프레임 삭제와 같은 규칙.
     /// </summary>
     private IReadOnlyList<LayerEffect> VirtualEffects()
     {
+        IReadOnlyList<LayerEffect> source = _dragPlan?.Order ?? _effects;
         IReadOnlyList<LayerEffect> list = _extension is not { } x
-            ? _effects
-            : _effects.Select(e => _virtualRangeOverrides.TryGetValue(e, out var direct)
+            ? source
+            : source.Select(e => _virtualRangeOverrides.TryGetValue(e, out var direct)
                 ? e with { Frames = direct }
                 : e.Frames is { } r ? e with { Frames = x.MapRange(r) } : e).ToArray();
+        if (_dragPlan is { Clip.Count: > 0 } plan) list = list.Select((e, i) => plan.Restyle(source[i], e)).ToArray();
         if (Trim == 0) return list;
         int last = VirtualCount - 1;
         return list.Select(e => e.Frames is not { } r || r.To <= last ? e

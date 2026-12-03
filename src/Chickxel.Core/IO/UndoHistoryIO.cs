@@ -410,6 +410,8 @@ internal sealed class HistoryLayerDto
     public int[]? TileLocked { get; set; }
     public bool? TileFreePlacement { get; set; }
     public int[]? TileFreeFloors { get; set; }
+    /// <summary>3D 오브젝트 레이어: 모델 조각 해시(<see cref="Scene3D.ModelObjectCodec"/>). 그 밖에는 null.</summary>
+    public string? Model { get; set; }
 }
 
 internal sealed class HistorySkinDto
@@ -428,6 +430,8 @@ internal sealed class HistoryFrameDto
     public List<HistoryLayerPivotDto>? LayerPivots { get; set; }
     /// <summary>자리 있는 레이어마다 이 프레임에서 기준 자리에서 옮긴 거리 [레이어, x, y](없으면 null).</summary>
     public List<int[]>? PartShifts { get; set; }
+    /// <summary>3D 오브젝트 레이어마다 이 프레임의 변형(레이어 = 기록 번호, 없으면 null).</summary>
+    public List<ModelPoseDto>? ModelPoses { get; set; }
 }
 
 /// <summary>프레임 하나에서 레이어 하나만의 피벗(편집 기록).</summary>

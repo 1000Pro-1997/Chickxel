@@ -42,6 +42,21 @@ public sealed record ModelRenderSettings
     public float LightStrength { get; init; } = 0.8f;
     /// <summary>명암 단계(0 = 부드럽게, 2~8 = 그 수의 밝기 단계로 끊어 셀 셰이딩처럼).</summary>
     public int ShadeSteps { get; init; }
+    /// <summary>
+    /// 명암 디더링(<see cref="ShadeSteps"/>가 2 이상일 때): 밝기 단계를 끊기 전에 결과 픽셀 자리마다 4×4 바이어 무늬만큼 문턱을 흔들어, 두 단계 사이를
+    /// 손으로 찍은 체크 무늬처럼 섞는다(단계 수는 그대로).
+    /// </summary>
+    public bool ShadeDither { get; init; }
+    /// <summary>
+    /// 명암 흔들림 막기(<see cref="ShadeSteps"/>가 2 이상, 애니메이션 프레임을 뽑을 때 — <see cref="ModelFrames.Render"/>): 앞 프레임 같은 픽셀의 밝기 단계에서
+    /// 단계 경계를 <see cref="ModelRenderer.ShadeHysteresis"/>단계 넘게 넘지 않으면 그 단계를 그대로 써, 조금씩 움직일 때 명암 경계가 프레임마다 깜빡이지 않게 한다.
+    /// </summary>
+    public bool StableShading { get; init; }
+    /// <summary>
+    /// 색조 바꾸기(0 = 끔, 0~1): 그늘은 푸른 쪽, 빛 받는 곳은 노란 쪽으로 색을 옮긴다(밝기는 그대로 — 픽셀 아트의 색 묶음(램프)처럼 명암 단계마다 색조가 달라짐).
+    /// 빛 없는(unlit) 재질은 그대로.
+    /// </summary>
+    public float HueShift { get; init; }
     /// <summary>픽셀마다 표본 수의 한 변(1 = 가장자리가 계단처럼 또렷, 2~8 = 그 제곱만큼 나눠 그려 평균 — 부드러운 가장자리).</summary>
     public int Supersample { get; init; } = 4;
     /// <summary>
@@ -99,6 +114,16 @@ public sealed record ModelRenderSettings
     /// 모델 바깥 선 픽셀은 모델과 한 변 이하로 닿을 때만 뺀다(오목한 안쪽 모서리를 빼면 모델이 바탕에 두 변으로 드러남). 겉 외곽선 두께가 2 이상이면 쓰지 않는다.
     /// </summary>
     public bool OutlineCleanCorners { get; init; }
+    /// <summary>
+    /// 볼록한 모서리 밝은 선(0 = 끔, 0~1 = 밝게 할 비율): 이웃한 두 모델 픽셀이 같은 오브젝트에서 겹치지 않고 면이 <see cref="ModelPixelPass.HighlightAngle"/>°
+    /// 넘게 바깥으로 꺾이면(상자 모서리처럼 볼록) 카메라를 더 보는 쪽 픽셀의 밝기(OKLab L)를 흰색 쪽으로 이만큼 옮긴다. 외곽선보다 먼저 칠한다.
+    /// </summary>
+    public float EdgeHighlight { get; init; }
+    /// <summary>
+    /// 한 프레임만 나타나는 선 지우기(애니메이션 프레임을 뽑을 때 — <see cref="ModelFrames.Render"/>): 안쪽 선(겉 외곽선이 아닌 겹침·각진 곳·색 바뀌는 곳·오브젝트 경계)
+    /// 픽셀 가운데, 앞뒤 프레임(되풀이 — 처음과 끝이 이웃) 어느 쪽에도 그 자리 둘레 3×3 안에 선이 없는 것을 지운다. 프레임이 셋 이상일 때만.
+    /// </summary>
+    public bool StableLines { get; init; }
 
     /// <summary>외곽선을 하나라도 그리는지.</summary>
     [System.Text.Json.Serialization.JsonIgnore]

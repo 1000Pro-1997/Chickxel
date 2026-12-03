@@ -4,6 +4,7 @@ using System.Text.Json;
 using Chickxel.Core.Edit;
 using Chickxel.Core.Effects;
 using Chickxel.Core.IO;
+using Chickxel.Core.Scene3D;
 using Chickxel.Core.Tiles;
 
 namespace Chickxel.Core.Model;
@@ -93,6 +94,7 @@ public sealed partial class SpriteProject
             }
             string MapBlob(TileMap map) => Blob(map, () => TileMapCodec.Encode(map));
             string TilesetBlob(Tileset tileset) => Blob(tileset, () => TilesetIO.ToBytes(tileset));
+            string ModelBlob(ModelObject model) => Blob(model, () => ModelObjectCodec.ToBytes(model));
             string Snap(Snapshot s)
             {
                 if (ids.HashOf(s) is { } known && blobs.TryUse(known))
@@ -100,9 +102,10 @@ public sealed partial class SpriteProject
                     // 상태 조각이 가리키는 맵·타일셋 조각도 이번 쓰기에 쓰인 것으로(지워지지 않게)
                     foreach (var map in s.TileMaps) MapBlob(map);
                     foreach (var tileset in s.TilesetValues) TilesetBlob(tileset);
+                    foreach (var model in s.Models) ModelBlob(model);
                     return known;
                 }
-                var hash = blobs.Put(JsonSerializer.SerializeToUtf8Bytes(s.ToDto(ids, MapBlob, TilesetBlob), UndoHistoryIO.Json));
+                var hash = blobs.Put(JsonSerializer.SerializeToUtf8Bytes(s.ToDto(ids, MapBlob, TilesetBlob, ModelBlob), UndoHistoryIO.Json));
                 ids.SetHash(s, hash);
                 return hash;
             }
@@ -247,13 +250,22 @@ public sealed partial class SpriteProject
             if (!tilesets.TryGetValue(hash, out var tileset)) tilesets[hash] = tileset = TilesetIO.FromBytes(blobs.Get(hash));
             return tileset;
         }
+        // 3D 모델 조각: 기준 상태의 것은 지금 프로젝트의 것
+        var models = new Dictionary<string, ModelObject>(StringComparer.Ordinal);
+        for (int i = 0; i < _layers.Count; i++)
+            if (anchor.Layers[i].Model is { } modelHash && _layers[i].Model is { } current) models.TryAdd(modelHash, current);
+        ModelObject LoadModel(string hash)
+        {
+            if (!models.TryGetValue(hash, out var model)) models[hash] = model = ModelObjectCodec.FromBytes(blobs.Get(hash));
+            return model;
+        }
 
         var snapshots = new Dictionary<string, Snapshot>(StringComparer.Ordinal);
         var patches = new Dictionary<string, PixelPatch>(StringComparer.Ordinal);
         Snapshot Snap(string? hash)
         {
             if (hash is not null && snapshots.TryGetValue(hash, out var known)) return known;
-            var s = Snapshot.FromDto(ReadSnap(hash), r, LoadMap, LoadTileset);
+            var s = Snapshot.FromDto(ReadSnap(hash), r, LoadMap, LoadTileset, LoadModel);
             snapshots[hash!] = s;
             return s;
         }
@@ -297,6 +309,7 @@ public sealed partial class SpriteProject
             foreach (var (hash, p) in patches) ids.SetHash(p, hash);
             foreach (var (hash, map) in tileMaps) ids.SetHash(map, hash);
             foreach (var (hash, tileset) in tilesets) ids.SetHash(tileset, hash);
+            foreach (var (hash, model) in models) ids.SetHash(model, hash);
             _historyIds = ids;
         }
         return undo.Count + redo.Count;
@@ -318,10 +331,12 @@ public sealed partial class SpriteProject
         /// <summary>이 상태의 타일맵 레이어 맵.</summary>
         public IEnumerable<TileMap> TileMaps => _layers.Where(s => s.Tiles is not null).Select(s => s.Tiles!.Map);
 
-        /// <summary>이 상태가 담은 타일셋.</summary>
         public IEnumerable<Tileset> TilesetValues => _tilesets.Select(kv => kv.Value);
 
-        public HistorySnapshotDto ToDto(HistoryIdTable ids, Func<TileMap, string> mapBlob, Func<Tileset, string> tilesetBlob) => new()
+        /// <summary>이 상태의 3D 오브젝트 레이어 모델.</summary>
+        public IEnumerable<ModelObject> Models => _layers.Where(s => s.Model is not null).Select(s => s.Model!);
+
+        public HistorySnapshotDto ToDto(HistoryIdTable ids, Func<TileMap, string> mapBlob, Func<Tileset, string> tilesetBlob, Func<ModelObject, string> modelBlob) => new()
         {
             W = _w,
             H = _h,
@@ -349,6 +364,7 @@ public sealed partial class SpriteProject
                 TileLocked = s.Tiles is { LockedFloors.Length: > 0 } tl ? [.. tl.LockedFloors] : null,
                 TileFreePlacement = s.Tiles is { FreePlacement: true } ? true : null,
                 TileFreeFloors = s.Tiles is { FreeFloors.Length: > 0 } tf ? [.. tf.FreeFloors] : null,
+                Model = s.Model is { } model ? modelBlob(model) : null,
             }).ToList(),
             Frames = _frames.Select(f => new HistoryFrameDto
             {
@@ -358,6 +374,8 @@ public sealed partial class SpriteProject
                         .OrderBy(d => d.Layer).ToList(),
                 PartShifts = f.PartShifts.Length == 0 ? null
                     : f.PartShifts.Select(kv => new[] { ids.Of(kv.Key), kv.Value.X, kv.Value.Y }).OrderBy(s => s[0]).ToList(),
+                ModelPoses = f.ModelPoses.Length == 0 ? null
+                    : f.ModelPoses.Select(kv => ModelPoseDto.From(ids.Of(kv.Key), kv.Value)).OrderBy(d => d.Layer).ToList(),
             }).ToList(),
             PivotLayer = _pivotLayer is { } pivotLayer ? ids.Of(pivotLayer) : 0,
             Tags = _tags.Select(t => new HistoryTagDto
@@ -400,7 +418,7 @@ public sealed partial class SpriteProject
             ExcludedLayers = o.ExcludedLayers.Count > 0 ? o.ExcludedLayers.Select(ids.Of).ToList() : null,
         };
 
-        public static Snapshot FromDto(HistorySnapshotDto d, HistoryResolver r, Func<string, TileMap> map, Func<string, Tileset> tileset)
+        public static Snapshot FromDto(HistorySnapshotDto d, HistoryResolver r, Func<string, TileMap> map, Func<string, Tileset> tileset, Func<string, ModelObject> model)
         {
             var sprite = new SpriteSettings();
             d.Sprite.ApplyTo(sprite);
@@ -450,9 +468,11 @@ public sealed partial class SpriteProject
                             FreePlacement = l.TileFreePlacement == true,
                             FreeFloors = [.. (l.TileFreeFloors ?? []).Distinct()],
                         }
-                        : null)).ToArray(),
+                        : null,
+                    l.Model is { } modelHash ? model(modelHash) : null)).ToArray(),
                 _frames = d.Frames.Select((f, i) => (r.Frame(f.Id), f.DurationMs, f.Pivot?.ToPivot(), f.Name, layerPivots[i].ToArray(),
-                    (f.PartShifts ?? []).Select(s => s is [var l, var x, var y] ? KeyValuePair.Create(r.Layer(l), new Point(x, y)) : throw Corrupt()).ToArray())).ToArray(),
+                    (f.PartShifts ?? []).Select(s => s is [var l, var x, var y] ? KeyValuePair.Create(r.Layer(l), new Point(x, y)) : throw Corrupt()).ToArray(),
+                    (f.ModelPoses ?? []).Select(p => KeyValuePair.Create(r.Layer(p.Layer), p.ToTransform() ?? throw Corrupt())).ToArray())).ToArray(),
                 _pivotLayer = d.PivotLayer == 0 ? null : r.Layer(d.PivotLayer),
                 _tags = d.Tags.Select(t => (r.Tag(t.Id), new AnimationTag(t.Name, t.From, t.To)
                 {

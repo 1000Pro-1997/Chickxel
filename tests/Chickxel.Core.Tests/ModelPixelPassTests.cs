@@ -408,4 +408,83 @@ public class ModelPixelPassTests
         Assert.Equal(Green, img[1, 4]);
         for (int k = 0; k < 3; k++) Assert.Equal(Red, img[3 + k, k]);
     }
+
+    private static ModelRenderSettings LitSphere(int steps) => Front(48) with { ShadeSteps = steps, LightYaw = -40, LightPitch = 30, Ambient = 0.3f, LightStrength = 1 };
+
+    [Fact]
+    public void ShadeDither_MixesNeighboringBandsWithoutNewShades()
+    {
+        var mesh = Sphere();
+        var fit = ModelRenderer.Bounds(mesh);
+        var plain = ModelRenderer.Render(mesh, LitSphere(3), fit);
+        var dithered = ModelRenderer.Render(mesh, LitSphere(3) with { ShadeDither = true }, fit);
+        var shades = plain.Pixels.Where(c => c.A > 0).ToHashSet();
+        Assert.All(dithered.Pixels.Where(c => c.A > 0), c => Assert.Contains(c, shades));
+        Assert.NotEqual(plain.Pixels, dithered.Pixels);
+    }
+
+    [Fact]
+    public void StableShading_KeepsPreviousBandsWhenLightBarelyMoves()
+    {
+        var mesh = Sphere();
+        var fit = ModelRenderer.Bounds(mesh);
+        var s = LitSphere(4) with { StableShading = true };
+        var first = ModelRenderer.RenderLayers(mesh, s, fit);
+        Assert.NotNull(first.ShadeBands);
+        var moved = s with { LightYaw = s.LightYaw + 4 };
+        var free = ModelRenderer.RenderLayers(mesh, moved, fit);
+        var held = ModelRenderer.RenderLayers(mesh, moved, fit, first.ShadeBands);
+        int Changed(ModelRenderLayers l) => l.Image.Pixels.Where((c, i) => c != first.Image.Pixels[i]).Count();
+        Assert.True(Changed(free) > 0);
+        Assert.True(Changed(held) < Changed(free), $"{Changed(held)} vs {Changed(free)}");
+    }
+
+    [Fact]
+    public void HueShift_TurnsShadowsTowardPurpleAndLightTowardYellow()
+    {
+        var mesh = Sphere();
+        var fit = ModelRenderer.Bounds(mesh);
+        var plain = ModelRenderer.Render(mesh, LitSphere(0), fit).Pixels;
+        var shifted = ModelRenderer.Render(mesh, LitSphere(0) with { HueShift = 1 }, fit).Pixels;
+        var lit = Enumerable.Range(0, plain.Length).Where(i => plain[i].A == 255).ToArray();
+        int dark = lit.MinBy(i => plain[i].R + plain[i].G + plain[i].B), bright = lit.MaxBy(i => plain[i].R + plain[i].G + plain[i].B);
+        // OKLab 색상각이 그늘에서는 보라(−60°), 빛 받는 곳에서는 노랑(100°) 쪽으로 다가가야 한다.
+        static float Off(Color32 c, float targetDeg)
+        {
+            var lab = OkLab.FromColor(c);
+            return MathF.Abs(MathF.IEEERemainder(MathF.Atan2(lab.B, lab.A) - targetDeg * MathF.PI / 180, 2 * MathF.PI));
+        }
+        Assert.True(Off(shifted[dark], -60) < Off(plain[dark], -60));
+        Assert.True(Off(shifted[bright], 100) < Off(plain[bright], 100));
+    }
+
+    [Fact]
+    public void EdgeHighlight_BrightensConvexCubeEdgesOnly()
+    {
+        var cube = Cube();
+        var s = Front(32) with { Yaw = 30, Pitch = 20 };
+        var layers = ModelRenderer.RenderLayers(cube, s, ModelRenderer.Bounds(cube));
+        var edges = ModelPixelPass.FindHighlights(layers);
+        Assert.NotEmpty(edges);
+        var plain = ModelRenderer.Render(cube, s, ModelRenderer.Bounds(cube));
+        var lit = ModelRenderer.Render(cube, s with { EdgeHighlight = 0.4f }, ModelRenderer.Bounds(cube));
+        Assert.All(edges, i => Assert.True(OkLab.FromColor(lit.Pixels[i]).L > OkLab.FromColor(plain.Pixels[i]).L));
+
+        // 정면을 보는 평평한 판에는 꺾인 곳이 없다.
+        var plate = new PosedMesh([Quad(Vector3.Zero, Vector3.UnitX, Vector3.UnitY, Unlit(1, 0, 0))]);
+        Assert.Empty(ModelPixelPass.FindHighlights(ModelRenderer.RenderLayers(plate, Front(16), ModelRenderer.Bounds(plate))));
+    }
+
+    [Fact]
+    public void DropFlickerLines_RemovesInnerLineSeenInOneFrameOnly()
+    {
+        const int w = 5, h = 5;
+        int[] Marks(params int[] pixels) => [.. pixels.SelectMany(p => new[] { p, p })];
+        // 픽셀 0 = 겉 외곽선(늘 남김), 6 = 모든 프레임의 안쪽 선, 18 = 가운데 프레임에만 나온 안쪽 선
+        var marks = new[] { Marks(6), Marks(0, 6, 18), Marks(6) };
+        var outer = new[] { Marks(), Marks(0), Marks() };
+        var result = ModelPixelPass.DropFlickerLines(marks, outer, w, h);
+        Assert.Equal(Marks(0, 6), result[1]);
+        Assert.Equal(Marks(6), result[0]);
+    }
 }

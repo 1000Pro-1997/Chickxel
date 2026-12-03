@@ -841,9 +841,9 @@ public sealed partial class EditorContext : IDisposable
 
     // ───────────── 그리기 대상 ─────────────
 
-    /// <summary>현재 레이어가 자식 배치 중인 빈 부모·타일맵이 아니고 잠기지 않았으면(조상 포함) true. 숨긴 레이어에도 그릴 수 있다.</summary>
+    /// <summary>현재 레이어가 자식 배치 중인 빈 부모·타일맵·3D 오브젝트 레이어가 아니고 잠기지 않았으면(조상 포함) true. 숨긴 레이어에도 그릴 수 있다.</summary>
     public bool CanEdit
-        => Project is { } p && !IsArrangeParentSelected && !p.Layers[_layer].IsTilemap && !p.IsLayerLocked(_layer);
+        => Project is { } p && !IsArrangeParentSelected && !p.Layers[_layer].IsTilemap && !p.Layers[_layer].IsModel && !p.IsLayerLocked(_layer);
 
     /// <summary>현재 셀 이미지(스트로크 중이면 그 이미지, 자리 있는 레이어면 그 크기, 빈 셀이면 null).</summary>
     public PixelImage? EditImage => _strokeImage ?? Project?.GetCel(_layer, _frame);

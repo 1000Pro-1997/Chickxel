@@ -453,6 +453,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
             stack.Children.Add(slot);
         }
         stack.Children.Add(BuildTileToolBar());
+        stack.Children.Add(BuildModelToolBar());
         _tbSave = ToolBarAction(Icons.Save, MainStrings.Ui_037, () => SaveByCommand(Save()));
         _tbRevert = ToolBarAction(Icons.Revert, MainStrings.Ui_038, RevertToSaved);
         var actions = new StackPanel { Orientation = Orientation.Vertical, Spacing = 1, Margin = new Thickness(0, 6, 0, 0) };
@@ -826,6 +827,17 @@ public sealed partial class MainForm : Window, Ai.IAiHost
             DocCmd("새 자식 레이어…", MainStrings.Menu_FrameLayer_AddChildLayer, _timeline.AddChildLayer, "Shift+P", KeyScope.NotInText, (Key.P, Shift)),
             WithIcon(DocCmd("새 타일맵 레이어…", UiStrings.Tile_MenuAddLayer, _timeline.AddTilemapLayer, "Alt+Shift+N", KeyScope.NotInText, (Key.N, Alt | Shift)), VectorIcon.Grid3x3),
             DocCmd("타일맵을 레이어로 변환", UiStrings.Tile_MenuConvert, () => _timeline.ConvertTilemap(_ctx.CurrentLayer)),
+            WithIcon(DocCmd("새 3D 오브젝트 레이어…", UiStrings.Model3D_MenuAddLayer, _timeline.AddModelLayer), VectorIcon.Cube),
+            DocCmd("3D 모델 다시 열기…", UiStrings.Model3D_MenuReopen, () =>
+            {
+                if (_ctx.CurrentModelLayer is { } layer) ReopenModelLayer(layer);
+                else ShowMessage(UiStrings.Model3D_NotSelected);
+            }),
+            DocCmd("3D 오브젝트를 픽셀 레이어로 바꾸기", UiStrings.Model3D_MenuToPixels, () =>
+            {
+                if (_ctx.CurrentModelLayer is { } layer) _timeline.ConvertModelToPixels(layer);
+                else ShowMessage(UiStrings.Model3D_NotSelected);
+            }),
             DocCmd("부위 크기…", MainStrings.Menu_FrameLayer_Command_186, _timeline.ResizePart),
             // 파일 탐색기에 포커스가 있으면 F2는 탐색기의 파일 이름 바꾸기가 받는다(창의 미리 받기가 먼저 돌아 레이어 이름 바꾸기가 가로채지 않게).
             DocKeyCmd("레이어 이름 바꾸기", MainStrings.Menu_FrameLayer_BeginRenameLayer_188, _timeline.BeginRenameLayer,
@@ -1178,6 +1190,12 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         // 프레임 화면 그림(캔버스 크기)은 프레임 (0,0)에 있던 그림으로 본다.
         _preview.CopyRequested += (_, img) => PutImageOnClipboard(img, FrameImageOrigin(img));
         _timeline.ImageCopyRequested += (_, img) => PutImageOnClipboard(img, FrameImageOrigin(img));
+        _timeline.ModelLayerAddRequested += AddModelLayerFromFile;
+        _timeline.ModelReopenRequested += ReopenModelLayer;
+        _toolOptions.ModelSettingsRequested += () =>
+        {
+            if (_ctx.CurrentModelLayer is { } layer) ReopenModelLayer(layer);
+        };
         _preview.GifExportRequested += (_, _) => OpenExportDialog(ExportFormat.Gif);
         _preview.FileSaved += (_, path) => _browser.RefreshFile(path);
         _preview.TabRequested += (_, _) => OpenPreviewTab();
@@ -1860,6 +1878,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         _canvas.IsVisible = has;
         foreach (var item in _docItems) item.IsEnabled = has;
         UpdateTileMode();
+        UpdateModelMode();
         _miPlayTest.IsEnabled = has;
         _galleryButton.IsEnabled = has;
         UpdateTitle();
@@ -1963,6 +1982,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
     private void UpdateToolUi()
     {
         UpdateTileMode();
+        UpdateModelMode();
         var tool = _ctx.Tool;
         // 단축키·메뉴로 고른 묶음 도구도 그 칸에 보이게 바꾼다.
         foreach (var slot in _toolSlots)
@@ -1998,7 +2018,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         _tbFiles.IsChecked = _miFiles.IsChecked = _filesShown;
         _tbPalette.IsChecked = _layout.PaletteShown;
         _tbEffects.IsChecked = _effectListShown;
-        UpdateTileToolUi();
+        if (!UpdateTileToolUi()) UpdateModelToolUi();
     }
 
     private void ShowMessage(string text) => _stMessage.Text = text;

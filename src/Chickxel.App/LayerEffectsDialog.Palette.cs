@@ -34,6 +34,19 @@ public sealed partial class LayerEffectsDialog
     private EffectTile? _pressedTile;
     private Avalonia.Point _pressPoint;
     private bool _tileDragging;
+    /// <summary>끄는 상자를 놓으면 넣을 효과(미리보기용 — 끌기를 시작할 때 한 번 만듦).</summary>
+    private IReadOnlyList<LayerEffect>? _tilePreview;
+    /// <summary>Shift(자식으로 넣기)를 누르고 끄는지, 마지막 포인터 자리(효과 목록 좌표), 지금 놓을 자리.</summary>
+    private bool _tileNest;
+    private Avalonia.Point _tilePoint;
+    private TileDrop? _tileDrop;
+    private readonly DropMark _tileMark = new();
+
+    /// <summary>
+    /// 상자를 놓을 자리: <see cref="At"/> = 효과 번호(줄 사이면 그 앞에 넣기, <see cref="Nest"/>면 그 효과의 자식으로 — -1 = 놓을 수 없음),
+    /// <see cref="Row"/> = 표시할 목록 줄(줄 사이면 그 줄 윗변, 줄 수와 같으면 마지막 줄 아랫변).
+    /// </summary>
+    private readonly record struct TileDrop(int At, int Row, bool Nest);
     private Button? _savePreset;
     private Action? _onAssetsChanged;
     /// <summary>움직이는 효과 상자 풍선에 덧붙이는 추가 범위 안내(효과 창이 정함).</summary>
@@ -175,19 +188,28 @@ public sealed partial class LayerEffectsDialog
         tile.PointerMoved += (_, e) =>
         {
             if (_pressedTile != tile) return;
-            if (!_tileDragging && ReorderCore.Exceeded(_pressPoint, e.GetPosition(this))) _tileDragging = true;
+            if (!_tileDragging && ReorderCore.Exceeded(_pressPoint, e.GetPosition(this)))
+            {
+                _tileDragging = true;
+                _tilePreview = NewEffects(tile.Effects, tile.Template, preview: true);
+            }
             if (!_tileDragging) return;
-            bool over = DropIndex(e) is not null;
-            tile.Cursor = new Cursor(over ? StandardCursorType.DragCopy : StandardCursorType.No);
-            ShowDropTarget(over);
+            _tilePoint = e.GetPosition(_list);
+            _tileNest = (e.KeyModifiers & KeyModifiers.Shift) != 0;
+            UpdateTileDrop();
         };
         tile.PointerReleased += (_, e) =>
         {
             if (_pressedTile != tile) return;
-            int? at = _tileDragging ? DropIndex(e) : null;
+            var drop = _tileDragging && _tilePreview is { } added ? TileDropAt(e.GetPosition(_list), (e.KeyModifiers & KeyModifiers.Shift) != 0, added) : null;
+            if (drop is { At: >= 0 } d)
+            {
+                _dragPlan = null; // 넣으면서 다시 그린다
+                if (d.Nest) AddNested(tile.Effects, d.At);
+                else Add(tile.Effects, d.At, tile.Template);
+            }
             EndTileDrag();
             e.Pointer.Capture(null);
-            if (at is { } i) Add(tile.Effects, i, tile.Template);
         };
         tile.PointerCaptureLost += (_, _) =>
         {
@@ -199,19 +221,81 @@ public sealed partial class LayerEffectsDialog
     {
         if (_pressedTile is { } tile) tile.Cursor = new Cursor(StandardCursorType.Hand);
         _pressedTile = null;
-        _tileDragging = false;
+        _tileDragging = _tileNest = false;
+        _tilePreview = null;
+        _tileDrop = null;
+        _tileMark.Hide();
         ShowDropTarget(false);
+        EndPlanPreview();
     }
 
-    /// <summary>포인터가 효과 목록 위면 넣을 효과 번호(그 위치보다 위에 있는 줄 다음 줄의 효과 — 접힌 묶음 앞뒤), 아니면 null.</summary>
-    private int? DropIndex(PointerEventArgs e)
+    /// <summary>끄는 중 Shift 누름·뗌: 포인터를 움직이지 않아도 줄 사이에 넣기와 자식으로 넣기를 오간다.</summary>
+    private void SetTileNest(bool on)
     {
-        var p = e.GetPosition(_list);
+        if (!_tileDragging || _tileNest == on) return;
+        _tileNest = on;
+        UpdateTileDrop();
+    }
+
+    /// <summary>놓을 자리를 다시 셈: 커서, 목록 테두리, 줄 표시(줄 사이 = 윗변·아랫변 선, 자식 = 줄 테두리), 놓았을 때 모습 미리보기.</summary>
+    private void UpdateTileDrop()
+    {
+        if (_pressedTile is not { } tile || _tilePreview is not { } added) return;
+        var drop = TileDropAt(_tilePoint, _tileNest, added);
+        tile.Cursor = new Cursor(drop is { At: >= 0 } ? StandardCursorType.DragCopy : StandardCursorType.No);
+        ShowDropTarget(drop is not null);
+        var items = _list.Items.OfType<ListBoxItem>().ToList();
+        if (drop is { At: >= 0 } d && items.Count > 0)
+            _tileMark.Show(items[Math.Min(d.Row, items.Count - 1)], d.Nest ? new Thickness(2) : d.Row < items.Count ? new Thickness(0, 2, 0, 0) : new Thickness(0, 0, 0, 2));
+        else _tileMark.Hide();
+        if (drop == _tileDrop) return;
+        _tileDrop = drop;
+        PreviewPlan(drop is { At: >= 0 } p ? TilePlan(added, p) : null);
+    }
+
+    /// <summary>상자를 <paramref name="drop"/>에 놓았을 때의 배치.</summary>
+    private EffectPlan? TilePlan(IReadOnlyList<LayerEffect> added, TileDrop drop)
+    {
+        if (drop.Nest) return PlanNest(added[0], -1, drop.At);
+        var plan = EffectPlan.Of(_effects);
+        plan.Order.InsertRange(Math.Clamp(drop.At, 0, _effects.Count), added);
+        return plan;
+    }
+
+    /// <summary>
+    /// 포인터(효과 목록 좌표)가 목록 위면 놓을 자리, 아니면 null. 줄 사이: 그 위치보다 위에 있는 줄 다음 줄의 효과 앞(접힌 묶음 앞뒤).
+    /// 자식(<paramref name="nest"/>): 포인터 아래 줄 — 효과 하나(묶음 밖)인 줄에 묶음이 아닌 효과 하나를 넣을 때만.
+    /// </summary>
+    private TileDrop? TileDropAt(Avalonia.Point p, bool nest, IReadOnlyList<LayerEffect> added)
+    {
         if (!new Rect(_list.Bounds.Size).Contains(p)) return null;
-        int row = 0;
-        foreach (var item in _list.Items.OfType<ListBoxItem>())
-            if (item.TranslatePoint(new Avalonia.Point(0, item.Bounds.Height / 2), _list) is { } mid && mid.Y < p.Y) row++;
-        return EffectIndexAtRow(row);
+        var items = _list.Items.OfType<ListBoxItem>().ToList();
+        if (!nest)
+        {
+            int row = 0;
+            foreach (var item in items)
+                if (item.TranslatePoint(new Avalonia.Point(0, item.Bounds.Height / 2), _list) is { } mid && mid.Y < p.Y) row++;
+            return new TileDrop(EffectIndexAtRow(row), row, false);
+        }
+        for (int r = 0; r < items.Count && r < _rows.Count; r++)
+        {
+            if (items[r].TranslatePoint(default, _list) is not { } top || p.Y < top.Y || p.Y >= top.Y + items[r].Bounds.Height) continue;
+            bool can = added is [{ Recipe: null } one] && _rows[r] is { Recipe: null } row && _effects[row.First].Recipe is null
+                       && PlanNest(one, -1, row.First) is not null;
+            return new TileDrop(can ? _rows[r].First : -1, r, true);
+        }
+        return new TileDrop(-1, -1, true);
+    }
+
+    /// <summary>상자의 효과 하나를 효과 <paramref name="target"/>번째의 자식(클리핑)으로 넣고 고른다.</summary>
+    private void AddNested(IReadOnlyList<LayerEffect> templates, int target)
+    {
+        if (templates.Count != 1) return;
+        var added = NewEffects(templates, null, preview: false)[0];
+        if (PlanNest(added, -1, target) is not { } plan) return;
+        int at = plan.IndexOf(added);
+        ApplyPlan(plan);
+        RebuildList(at);
     }
 
     private void ShowDropTarget(bool on)

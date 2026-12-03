@@ -1,4 +1,5 @@
 using System.Drawing;
+using Chickxel.Core.Scene3D;
 using Chickxel.Core.Tiles;
 
 namespace Chickxel.Core.Model;
@@ -67,6 +68,13 @@ public sealed class Layer
     public bool IsTilemap => Kind == LayerKind.Tilemap;
     /// <summary>타일맵 레이어: 쓰는 타일셋(이름표)·맵·격자 원점. 그 밖에는 null. 바꿀 때는 <see cref="SpriteProject"/>의 타일 메서드로(실행취소됨).</summary>
     public TilemapData? Tiles { get; internal set; }
+    /// <summary>
+    /// 3D 오브젝트 레이어의 모델(자리 있는 레이어만, 그 밖에는 null). 셀은 프레임마다 모델을 그 프레임의 변형(<see cref="Frame.ModelPoses"/>)으로 그린 그림이고
+    /// (2D 픽셀로 합성·내보냄), 직접 그릴 수 없다. 바꿀 때는 <see cref="SpriteProject"/>의 3D 메서드로(실행취소됨).
+    /// </summary>
+    public ModelObject? Model { get; internal set; }
+    /// <summary>3D 오브젝트 레이어인지(<see cref="Model"/>이 있음).</summary>
+    public bool IsModel => Model is not null;
     /// <summary>자식이 있는 레이어: 타임라인에서 자식 줄을 접었는지(파일에 저장, 실행취소·수정됨 표시 없음).</summary>
     public bool Collapsed { get; internal set; }
     /// <summary>타임라인에서 효과 줄(효과마다 한 줄)을 접어 두었는지(파일에 저장, 실행취소·수정됨 표시 없음).</summary>
@@ -245,6 +253,12 @@ public sealed class Frame
     /// 이 프레임도 같이 따라간다. 읽을 때는 <see cref="SpriteProject.GetPartOffset"/>, 바꿀 때는 <see cref="SpriteProject.MovePartFrom"/>로.
     /// </summary>
     internal Dictionary<Layer, Point> PartShifts { get; } = [];
+
+    /// <summary>
+    /// 3D 오브젝트 레이어마다 이 프레임의 변형(없으면 <see cref="ModelTransform.Identity"/>). 프레임마다 따로이고 사이를 채우지 않는다.
+    /// 읽을 때는 <see cref="SpriteProject.GetModelTransform"/>, 바꿀 때는 <see cref="SpriteProject.SetModelTransforms"/>로.
+    /// </summary>
+    internal Dictionary<Layer, ModelTransform> ModelPoses { get; } = [];
 
     /// <summary>내보낼 때 쓸 칸 이름. null이면 이름 규칙(<c>{태그}_{번호}</c> / <c>{파일}_{프레임}</c>).</summary>
     public string? Name { get; set; }

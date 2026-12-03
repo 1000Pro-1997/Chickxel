@@ -551,7 +551,7 @@ public sealed partial class PixelCanvas
             if (_curvePenHover is not null || _curvePenGrab is not null) return;
         }
         if (_ctx.Tool != ToolKind.CurvePen || _cursorPx is not { } p || _drag != DragMode.None
-            || _ctx.IsArrangeParentSelected || _ctx.IsTilemapSelected || _ctx.IsTransforming || _ctx.IsCanvasResizing) return;
+            || _ctx.IsArrangeParentSelected || _ctx.IsTilemapSelected || _ctx.IsModelSelected || _ctx.IsTransforming || _ctx.IsCanvasResizing) return;
         var cells = new HashSet<Point> { p };
         DrawMirrorGhosts(g, cells);
         DrawCellOutline(g, cells, CursorOutlineBackPen, CursorOutlineFrontPen);

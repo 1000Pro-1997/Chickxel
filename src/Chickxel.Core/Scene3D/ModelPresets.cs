@@ -26,7 +26,8 @@ public static class ModelPresets
     public const int FileVersion = 1;
     public const string FileName = "model-presets.json";
 
-    private static readonly JsonSerializerOptions Options = new()
+    /// <summary>설정 JSON(프리셋 파일·3D 오브젝트 레이어의 그리기 설정 <see cref="ModelObjectCodec"/>).</summary>
+    internal static readonly JsonSerializerOptions Options = new()
     {
         WriteIndented = true,
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,

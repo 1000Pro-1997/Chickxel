@@ -55,11 +55,13 @@ public sealed partial class ModelImportDialog : DialogBase
     private readonly Button _importAnim;
     private readonly NumericUpDown _yaw, _pitch, _roll, _zoom, _fov, _lightYaw, _lightPitch, _ambient, _light, _steps, _turnFrames, _fps, _maxFrames;
     private readonly SizeField _size;
-    private readonly NumericUpDown _colors, _crease, _colorEdge, _outlineWidth, _darken;
+    private readonly NumericUpDown _colors, _crease, _colorEdge, _outlineWidth, _darken, _hueShift, _edgeLight;
     private readonly ComboBox _projection, _smooth, _mode, _clip, _outlineColorMode, _outlineObjects, _preset;
     private readonly CheckBox _textures, _hardAlpha, _outer, _outside, _inner, _creaseOn, _colorEdgeOn;
     /// <summary>가장자리 다듬기 옆 '대표 색', 색 수 옆 '외톨이 픽셀 없애기', 외곽선 모양의 'L자 없애기'.</summary>
     private readonly CheckBox _dominant, _strays, _cleanCorners;
+    /// <summary>명암 단계 옆 '디더링'·'흔들림 막기', 외곽선의 '한 프레임 선 지우기', 픽셀 다듬기의 '볼록한 모서리 밝게'.</summary>
+    private readonly CheckBox _dither, _stableShade, _stableLines, _edgeLightOn;
     /// <summary>돌려 보기 옆 '자유 회전': 켜면 미리보기 막대가 프레임 대신 0~359° 회전(1°씩) — 가져오는 프레임은 그대로.</summary>
     private readonly CheckBox _freeTurn;
     /// <summary>자유 회전 중 막대 옆 각도.</summary>
@@ -140,6 +142,12 @@ public sealed partial class ModelImportDialog : DialogBase
         _ambient = Ui.Num(0, 100, 40, 60, increment: 5).Unit("%");
         _light = Ui.Num(0, 200, 80, 60, increment: 10).Unit("%");
         _steps = Ui.Num(0, 16, 0, 60).Tip(UiStrings.Model_StepsTip);
+        _dither = Ui.Check(UiStrings.Model_ShadeDither).Tip(UiStrings.Model_ShadeDitherTip);
+        _stableShade = Ui.Check(UiStrings.Model_StableShading).Tip(UiStrings.Model_StableShadingTip);
+        _hueShift = Ui.Num(0, 100, 0, 60, increment: 10).Presets(0, 20, 40, 60).Unit("%").Tip(UiStrings.Model_HueShiftTip);
+        _edgeLightOn = Ui.Check(UiStrings.Model_EdgeHighlight).Tip(UiStrings.Model_EdgeHighlightTip);
+        _edgeLight = Ui.Num(5, 100, 25, 60, increment: 5).Presets(10, 25, 40, 60).Unit("%").Tip(UiStrings.Model_EdgeHighlightTip);
+        _stableLines = Ui.Check(UiStrings.Model_StableLines).Tip(UiStrings.Model_StableLinesTip);
         _smooth = Ui.Combo(120, UiStrings.Model_SmoothOff, "2×2", "4×4", "8×8").Tip(UiStrings.Model_SmoothTip);
         _textures = Ui.Check(UiStrings.Model_Textures, true);
         _dominant = Ui.Check(UiStrings.Model_Dominant).Tip(UiStrings.Model_DominantTip);
@@ -296,16 +304,18 @@ public sealed partial class ModelImportDialog : DialogBase
                     (UiStrings.Model_Light, Ui.Row(Ui.Label(UiStrings.Model_Yaw), _lightYaw, Ui.Label(UiStrings.Model_Pitch), _lightPitch)),
                     (UiStrings.Model_LightDepth, Ui.Row(Ui.Label(UiStrings.Model_LightFront), _lightDepth, Ui.Label(UiStrings.Model_LightBehind), _lightDepthValue)),
                     (UiStrings.Model_Brightness, Ui.Row(Ui.Label(UiStrings.Model_Ambient), _ambient, Ui.Label(UiStrings.Model_LightStrength), _light)),
-                    (UiStrings.Model_Steps, _steps)),
+                    (UiStrings.Model_Steps, Ui.Row(_steps, _dither, _stableShade)),
+                    (UiStrings.Model_HueShift, _hueShift)),
                 Box(UiStrings.Model_PixelTidy,
                     (UiStrings.Model_Smooth, Ui.Row(_smooth, _dominant, _textures)),
-                    (UiStrings.Model_Colors, Ui.Row(_colors, _hardAlpha, _strays))),
+                    (UiStrings.Model_Colors, Ui.Row(_colors, _hardAlpha, _strays)),
+                    (string.Empty, Ui.Row(_edgeLightOn, _edgeLight))),
                 Box(UiStrings.Model_Outline,
                     (UiStrings.Model_OutlineShape, Ui.Row(_outer, _outside, _inner)),
                     (UiStrings.Model_OutlineObjects, _outlineObjects),
                     (UiStrings.Model_OutlineSurface, Ui.Row(_creaseOn, _crease, _colorEdgeOn, _colorEdge)),
                     (UiStrings.Model_OutlineLook, Ui.Row(Ui.Label(UiStrings.Model_OutlineWidth), _outlineWidth, _outlineColorMode, _outlineColor, _darken)),
-                    (string.Empty, _cleanCorners)),
+                    (string.Empty, Ui.Row(_cleanCorners, _stableLines))),
             },
         };
         Grid.SetIsSharedSizeScope(groups, true);
@@ -351,10 +361,11 @@ public sealed partial class ModelImportDialog : DialogBase
 
         _size.Changed += (_, _) => Sync();
         foreach (var n in new[] { _yaw, _pitch, _roll, _zoom, _fov, _lightYaw, _lightPitch, _ambient, _light, _steps, _turnFrames, _fps, _maxFrames,
-                     _colors, _crease, _colorEdge, _outlineWidth, _darken })
+                     _colors, _crease, _colorEdge, _outlineWidth, _darken, _hueShift, _edgeLight })
             n.ValueChanged += (_, _) => Sync();
         foreach (var c in new[] { _projection, _smooth, _mode, _clip, _outlineColorMode, _outlineObjects }) c.SelectionChanged += (_, _) => Sync();
-        foreach (var c in new[] { _textures, _hardAlpha, _outer, _outside, _inner, _creaseOn, _colorEdgeOn, _dominant, _strays, _cleanCorners })
+        foreach (var c in new[] { _textures, _hardAlpha, _outer, _outside, _inner, _creaseOn, _colorEdgeOn, _dominant, _strays, _cleanCorners,
+                     _dither, _stableShade, _stableLines, _edgeLightOn })
             c.IsCheckedChanged += (_, _) => Sync();
         _freeTurn.IsCheckedChanged += (_, _) =>
         {
@@ -402,6 +413,9 @@ public sealed partial class ModelImportDialog : DialogBase
         Ambient = (float)_ambient.NumValue() / 100f,
         LightStrength = (float)_light.NumValue() / 100f,
         ShadeSteps = (int)_steps.NumValue() == 1 ? 0 : (int)_steps.NumValue(),
+        ShadeDither = _dither.On(),
+        StableShading = _stableShade.On(),
+        HueShift = (float)_hueShift.NumValue() / 100f,
         Supersample = SmoothLevels[Math.Clamp(_smooth.SelectedIndex, 0, SmoothLevels.Length - 1)],
         DominantSamples = _dominant.On(),
         Textures = _textures.On(),
@@ -419,6 +433,8 @@ public sealed partial class ModelImportDialog : DialogBase
         OutlineColor = _outlineColorValue,
         OutlineDarken = (float)_darken.NumValue() / 100f,
         OutlineCleanCorners = _cleanCorners.On(),
+        EdgeHighlight = _edgeLightOn.On() ? (float)_edgeLight.NumValue() / 100f : 0,
+        StableLines = _stableLines.On(),
     };
 
     /// <summary>고른 프레임 설정.</summary>
@@ -643,6 +659,33 @@ public sealed partial class ModelImportDialog : DialogBase
         Load(look, FrameOptions);
     }
 
+    /// <summary>3D 오브젝트 레이어용으로 연 창(<see cref="ForLayer"/>) — 한 장(멈춘 모습)만 그린다.</summary>
+    private bool _forLayer;
+
+    /// <summary>
+    /// 3D 오브젝트 레이어용으로 쓴다: 가져오기 단추 글을 <paramref name="okText"/>로 바꾸고, 프레임 줄(방식·돌려 보기·애니메이션·초당 프레임)을 숨겨
+    /// 한 장(멈춘 모습)으로만 미리 본다 — 움직임은 레이어의 프레임마다 변형으로 준다.
+    /// </summary>
+    public void ForLayer(string okText)
+    {
+        _forLayer = true;
+        OkButton.Content = okText;
+        // 글이 길어도 잘리지 않게(기본 단추는 너비가 정해져 있음)
+        OkButton.Width = double.NaN;
+        OkButton.MinWidth = 90;
+        _mode.SelectedIndex = (int)ModelFrameMode.Still;
+        foreach (var c in new Control[] { _mode, _turnFrames, _clip, _fps })
+        {
+            // 줄의 내용 칸(Ui.Row로 묶였으면 그 묶음)과 같은 줄의 이름 칸을 숨긴다
+            Control cell = c;
+            while (cell.Parent is Control parent and not Grid) cell = parent;
+            if (cell.Parent is not Grid grid) continue;
+            int row = Grid.GetRow(cell);
+            foreach (var child in grid.Children)
+                if (Grid.GetRow(child) == row) child.IsVisible = false;
+        }
+    }
+
     /// <summary>카메라를 맞출 범위(null = 모델의 모든 자세를 담는 범위 — <see cref="ModelFrames.Fit"/>).</summary>
     public ModelBounds? FitOverride { get; private set; }
 
@@ -687,7 +730,13 @@ public sealed partial class ModelImportDialog : DialogBase
         SetOutlineColor(r.OutlineColor);
         _darken.Value = Clamp(_darken, Math.Round(r.OutlineDarken * 100));
         _cleanCorners.IsChecked = r.OutlineCleanCorners;
-        var mode = f.Mode == ModelFrameMode.Animation && (_scene?.Animations.Count ?? 0) == 0 ? ModelFrameMode.Still : f.Mode;
+        _dither.IsChecked = r.ShadeDither;
+        _stableShade.IsChecked = r.StableShading;
+        _hueShift.Value = Clamp(_hueShift, Math.Round(r.HueShift * 100));
+        _edgeLightOn.IsChecked = r.EdgeHighlight > 0;
+        if (r.EdgeHighlight > 0) _edgeLight.Value = Clamp(_edgeLight, Math.Round(r.EdgeHighlight * 100));
+        _stableLines.IsChecked = r.StableLines;
+        var mode = _forLayer || f.Mode == ModelFrameMode.Animation && (_scene?.Animations.Count ?? 0) == 0 ? ModelFrameMode.Still : f.Mode;
         _mode.SelectedIndex = (int)mode;
         _turnFrames.Value = Clamp(_turnFrames, f.TurntableFrames);
         _fps.Value = Clamp(_fps, f.Fps);
@@ -794,6 +843,11 @@ public sealed partial class ModelImportDialog : DialogBase
         _cleanCorners.IsEnabled = outline && !(_outer.On() && _outlineWidth.NumValue() > 1);
         _dominant.IsEnabled = _smooth.SelectedIndex > 0;
         _strays.IsEnabled = _colors.NumValue() > 0;
+        bool banded = _steps.NumValue() >= 2;
+        _dither.IsEnabled = banded;
+        _stableShade.IsEnabled = banded && mode == ModelFrameMode.Animation;
+        _stableLines.IsEnabled = outline && mode == ModelFrameMode.Animation;
+        _edgeLight.IsEnabled = _edgeLightOn.On();
         var o = FrameOptions;
         IReadOnlyList<ModelFrame> frames = _scene is null ? [] : ModelFrames.Plan(_scene, o);
         bool free = FreeTurn;
@@ -979,7 +1033,7 @@ public sealed partial class ModelImportDialog : DialogBase
         var original = ModelRenderer.RenderLayers(poses[i], view with
         {
             Width = Math.Max(1, (int)Math.Round(settings.Width * scale)), Height = Math.Max(1, (int)Math.Round(settings.Height * scale)),
-            Supersample = originalSamples, ShadeSteps = 0, DominantSamples = false,
+            Supersample = originalSamples, ShadeSteps = 0, DominantSamples = false, HueShift = 0, EdgeHighlight = 0,
             HardAlpha = false, Colors = 0, OutlineOuter = false, OutlineInner = false, OutlineCrease = 0, OutlineColorEdge = 0,
             OutlineObjects = ModelOutlineObjects.Off,
         }, fit, ct);
@@ -1396,6 +1450,7 @@ public sealed partial class ModelImportDialog : DialogBase
             g.FillRectangle(AppTheme.BackBrush, new Rect(Bounds.Size));
             DrawImage(g, _original, 0, SinglePane);
             DrawHighlight(g);
+            DrawLabels(g);
             if (!SinglePane)
             {
                 DrawImage(g, _pixel, Pane + 4, true);
@@ -1426,6 +1481,34 @@ public sealed partial class ModelImportDialog : DialogBase
             _highlight = [.. lines.Select(l => (l.A, l.B))];
             _highlightPens = [.. lines.Select(l => l.Color is { } c ? pens.TryGetValue(c, out var p) ? p : pens[c] = new Pen(new SolidColorBrush(c), 1.5) : HighlightPen)];
             InvalidateVisual();
+        }
+
+        /// <summary>그림 위에 겹칠 이름표(그림 픽셀 좌표 = 가운데, 글, 테두리 색) — 몫 창이 열린 동안 나눠 맡는 면 이름과 칸 수.</summary>
+        private IReadOnlyList<(System.Numerics.Vector2 At, string Text, Color Color)> _labels = [];
+
+        /// <summary>그림 위에 겹칠 이름표(그림 픽셀 좌표, 빈 목록 = 없음).</summary>
+        public void SetLabels(IReadOnlyList<(System.Numerics.Vector2 At, string Text, Color Color)> labels)
+        {
+            if (labels.Count == 0 && _labels.Count == 0) return;
+            _labels = labels;
+            InvalidateVisual();
+        }
+
+        private void DrawLabels(DrawingContext g)
+        {
+            if (_labels.Count == 0 || _original is null) return;
+            var size = _original.PixelSize;
+            var dest = ImageDest(size, 0);
+            double sx = dest.Width / size.Width, sy = dest.Height / size.Height;
+            using (g.PushClip(new Rect(0, 0, Pane, Pane)))
+                foreach (var (at, text, color) in _labels)
+                {
+                    var ft = AppTheme.Text(text, Brushes.White, 11, bold: true);
+                    double w = ft.WidthIncludingTrailingWhitespace + 8, h = ft.Height + 2;
+                    var box = new Rect(dest.X + at.X * sx - w / 2, dest.Y + at.Y * sy - h / 2, w, h);
+                    g.DrawRectangle(new SolidColorBrush(Color.FromArgb(200, 20, 20, 24)), new Pen(new SolidColorBrush(color), 1.5), box, 3, 3);
+                    g.DrawText(ft, new Avalonia.Point(box.X + 4, box.Y + 1));
+                }
         }
 
         private void DrawHighlight(DrawingContext g)

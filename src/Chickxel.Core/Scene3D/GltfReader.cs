@@ -63,7 +63,7 @@ internal sealed class GltfReader
 
     public static ModelScene Read(string path)
     {
-        var bytes = File.ReadAllBytes(path);
+        var bytes = ModelFiles.ReadAllBytes(path);
         var dir = Path.GetDirectoryName(Path.GetFullPath(path));
         return Read(bytes, dir, Path.GetFileNameWithoutExtension(path));
     }
@@ -551,7 +551,7 @@ internal sealed class GltfReader
             catch (FormatException ex) { throw new InvalidDataException(CoreStrings.FormatGltf_Malformed(where: where + ".uri"), ex); }
         }
         if (_dir == null) throw Malformed(where + ".uri");
-        return File.ReadAllBytes(Path.Combine(_dir, Uri.UnescapeDataString(uri)));
+        return ModelFiles.ReadAllBytes(Path.Combine(_dir, Uri.UnescapeDataString(uri)));
     }
 
     private readonly record struct BufferView(ReadOnlyMemory<byte> Data, int Offset, int Length, int Stride);

@@ -2,6 +2,38 @@
 
 When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This English file is the original; write the same section in Korean in `CHANGELOG.ko.md` with the same heading (`## vX.Y.Z (date)`). Optional `CHANGELOG.<language>.md` files use the same headings. Inside a section, give each change a one-line summary subheading (`### Subheading`) followed directly by two to five short bullet points (`- Sentence`). The release notes and the app's update window read these version sections, preferring the selected UI language and falling back to English.
 
+## v1.14.163 (2026-12-04)
+
+### More ways to tidy 3D to pixels
+- Import 3D model has new options, all off by default: Dither and Steady next to Shading steps, Hue shift, Light convex edges, and Drop one-frame lines.
+- Dither mixes neighboring shade bands in a 4×4 checker; Hue shift turns shadows toward purple and lit areas toward yellow, like pixel-art color ramps.
+- Light convex edges brightens outward edges such as box corners.
+- For animations, Steady keeps shade borders from flickering between frames and Drop one-frame lines removes inner line pixels that appear in a single frame only.
+
+### Animation keys for images with their own frames
+- An image with several frames gets an Animation group in the inspector: choose what plays from the current frame (All frames, a tag from the Chickxel document, One frame, or a Range), what happens at the end (Loop, Once, Ping-pong) and the speed.
+- Changing it adds an orange animation key at the current frame. The animation restarts at that key and lasts until the next one.
+- Expanding an object in the timeline shows an Animation row with orange bars naming what plays; frames with an animation key get an orange cell on the object row, so they stay visible next to other keys.
+- Engine export and image export follow these keys.
+
+### 3D object layers
+- New 3D object layer (Frame/Layer menu or the timeline's New menu): pick a 3D model file in the 3D model window, or press Add as layer in Pixel to 3D. The model and its side files are stored inside the project.
+- Selecting the layer switches the toolbar to 3D Move, 3D Rotate and 3D Scale. Drag anywhere on the canvas to change only the current frame; the tool settings show its position, rotation and scale as numbers.
+- Each frame keeps its own transform with nothing filled in between, and the result is composited and exported as plain 2D pixels in layer order.
+- Right-click the layer to Reopen 3D model (change the look, size or the model itself, which redraws every frame) or Convert to pixel layer to paint on it.
+
+### Pixel to 3D: opposite faces keep their own share
+- When both opposite faces are drawn and their shares split the block (half and half by default), editing one face no longer changes the other, so a hole dug from the top stays when you paint the bottom.
+- The share window stays open while you change the number, has a close button, and closes when you click the same tag again.
+- While it is open, the 3D preview labels each side with its name and cell count.
+
+### Effects window: preview while dragging, Shift-drag to clip
+- While you drag an effect row, or a box from the effect or preset tabs, into the list, the canvas, the before/after preview and the frame strip already show the result. Esc or dropping outside the list cancels.
+- Hold Shift while dragging to drop the effect as a child of the row under the pointer: it lands right after that effect with Clip to effect above turned on.
+
+### Other fixes and improvements
+- The Animation tab is marked (beta) while it is still being tested.
+
 ## v1.14.162 (2026-12-03)
 
 ### Eight more UI languages

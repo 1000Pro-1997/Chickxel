@@ -136,6 +136,8 @@ public sealed class ReorderAutoScroll
 /// 부모가 <see cref="WrapPanel"/>이면(줄 바꿈 카드 묶음) 칸이 가로·세로로 따라오고, 놓을 자리는 끄는 칸 가운데에서 가장 가까운 칸 자리,
 /// 다른 칸은 미리보기 순서대로 칸 자리들을 차례로 채운다(칸 크기가 같다고 봄). 이때는 묶음 밖으로 크게 벗어나 놓으면 취소하고 자동 스크롤은 없다.
 /// 누르기만 하고 떼면 아무것도 하지 않으므로 클릭(고르기)은 그대로 된다. 단추·체크 상자·글 상자를 누른 것은 끌기가 아니다.
+/// <see cref="CanNest"/>를 정한 세로·가로 목록은 Shift를 누른 채 끌면(끄는 중에 눌렀다 떼도 됨) 다른 줄은 제자리에 있고, 포인터 아래 줄에
+/// 강조 테두리(<see cref="DropMark"/>)가 생겨 놓으면 <see cref="Nested"/>(원래 번호, 대상 번호)를 부른다 — 그 줄의 자식으로 넣기.
 /// </summary>
 public sealed class DragReorder
 {
@@ -157,6 +159,12 @@ public sealed class DragReorder
     private bool _wrap;
     private Rect[] _rects = [];
     private int _to;
+    /// <summary>자식으로 넣기(Shift) 중인지, 그때 포인터 아래 줄 번호(-1 = 놓을 수 없음).</summary>
+    private bool _nest;
+    private int _nestTarget = -1;
+    /// <summary>마지막으로 <see cref="Hovered"/>에 알린 자리(같으면 다시 알리지 않음).</summary>
+    private (int To, bool Nest) _reported;
+    private readonly DropMark _mark = new();
     private Avalonia.Point _lastInScroll, _lastInPanel;
     private IPointer? _pointer;
     private TopLevel? _top;
@@ -201,6 +209,18 @@ public sealed class DragReorder
 
     /// <summary>놓음: (원래 번호, 옮긴 뒤 번호). 제자리면 부르지 않는다.</summary>
     public event Action<int, int>? Moved;
+
+    /// <summary>Shift 끌기로 줄 <c>target</c>에 놓아도 되는지(끄는 번호, 대상 번호). null이면 Shift를 눌러도 순서 바꾸기.</summary>
+    public Func<int, int, bool>? CanNest { get; set; }
+
+    /// <summary>Shift 끌기로 놓음: (원래 번호, 자식으로 넣을 대상 줄 번호).</summary>
+    public event Action<int, int>? Nested;
+
+    /// <summary>끄는 동안 놓을 자리가 바뀜: (원래 번호, 옮긴 뒤 번호 또는 자식 대상 번호(-1 = 놓을 수 없음), 자식으로 넣기인지). 끌기 시작에도 한 번.</summary>
+    public event Action<int, int, bool>? Hovered;
+
+    /// <summary>끌기가 끝남(놓기·취소 모두 — <see cref="Moved"/>·<see cref="Nested"/>를 부른 뒤).</summary>
+    public event Action? Finished;
 
     /// <summary>목록을 다시 만들 때: 등록한 줄을 모두 지운다(끄는 중이면 취소).</summary>
     public void Clear()
@@ -259,6 +279,7 @@ public sealed class DragReorder
             if (!_dragging) return;
         }
         e.Handled = true;
+        _nest = !_wrap && CanNest is not null && (e.KeyModifiers & KeyModifiers.Shift) != 0;
         _lastInPanel = p;
         if (_scroll is { } sv)
         {
@@ -278,7 +299,7 @@ public sealed class DragReorder
         bool outside = _wrap && _panel is { } box ? !new Rect(box.Bounds.Size).Inflate(32).Contains(e.GetPosition(box))
             : _scroll is { } sv ? Across(e.GetPosition(sv)) is var c && (c < -32 || c > Across(sv.Bounds.Size) + 32)
             : _panel is { } panel && Across(e.GetPosition(panel)) is var d && (d < -32 || d > Across(panel.Bounds.Size) + 32);
-        End(commit: !outside, animate: outside);
+        End(commit: !outside && !(_nest && _nestTarget < 0), animate: outside || _nest);
     }
 
     private double Along(Avalonia.Point p) => _axis == Orientation.Vertical ? p.Y : p.X;
@@ -303,6 +324,9 @@ public sealed class DragReorder
         _dragging = true;
         _pointer = pointer;
         _to = _from;
+        _nest = false;
+        _nestTarget = -1;
+        _reported = (-2, false);
         _scroll = _wrap ? null : panel.FindAncestorOfType<ScrollViewer>();
         foreach (var c in _siblings)
         {
@@ -318,13 +342,37 @@ public sealed class DragReorder
         pointer.Capture(_handle);
         _top = TopLevel.GetTopLevel(panel);
         _top?.AddHandler(InputElement.KeyDownEvent, OnKeyDown, RoutingStrategies.Tunnel);
+        _top?.AddHandler(InputElement.KeyUpEvent, OnKeyUp, RoutingStrategies.Tunnel);
     }
 
     private void OnKeyDown(object? sender, KeyEventArgs e)
     {
-        if (!_dragging || e.Key != Key.Escape) return;
+        if (!_dragging) return;
+        if (e.Key is Key.LeftShift or Key.RightShift) { SetNest(true); return; }
+        if (e.Key != Key.Escape) return;
         e.Handled = true;
         End(commit: false, animate: true);
+    }
+
+    private void OnKeyUp(object? sender, KeyEventArgs e)
+    {
+        if (_dragging && e.Key is Key.LeftShift or Key.RightShift) SetNest(false);
+    }
+
+    /// <summary>끄는 중 Shift 누름·뗌: 포인터를 움직이지 않아도 자식으로 넣기와 순서 바꾸기를 오간다.</summary>
+    private void SetNest(bool on)
+    {
+        on &= !_wrap && CanNest is not null;
+        if (_nest == on) return;
+        _nest = on;
+        Update();
+    }
+
+    private void Report(int to, bool nest)
+    {
+        if (_reported == (to, nest)) return;
+        _reported = (to, nest);
+        Hovered?.Invoke(_from, to, nest);
     }
 
     private bool ScrollBy(double delta)
@@ -346,6 +394,7 @@ public sealed class DragReorder
     {
         if (!_dragging) return;
         if (_wrap) { UpdateWrap(); return; }
+        if (_nest) { UpdateNest(); return; }
         long now = System.Diagnostics.Stopwatch.GetTimestamp();
         int fromSib = _itemSibling[_from];
         double offset = Along(_lastInPanel) - Along(_press);
@@ -357,6 +406,9 @@ public sealed class DragReorder
         offset = Math.Clamp(raw, first - _starts[fromSib], last - _starts[fromSib] - _sizes[fromSib]);
         double center = _starts[fromSib] + Math.Clamp(raw, first - _starts[fromSib] - _sizes[fromSib] / 2, last - _starts[fromSib] - _sizes[fromSib] / 2) + _sizes[fromSib] / 2;
         _to = ReorderCore.TargetIndex(itemStarts, itemSizes, _from, center);
+        _nestTarget = -1;
+        _mark.Hide();
+        _items[_from].Item.Opacity = 1;
         // 형제 줄 순서: 등록한 줄이 놓인 자리들에 미리보기 순서대로 채우고, 나머지는 제자리.
         var order = ReorderCore.Order(_items.Count, _from, _to);
         var sequence = Enumerable.Range(0, _siblings.Count).ToArray();
@@ -372,6 +424,37 @@ public sealed class DragReorder
             _tweens[c] = tween;
         }
         Animate();
+        Report(_to, false);
+    }
+
+    /// <summary>자식으로 넣기: 다른 줄은 제자리로 돌아가고, 끄는 줄은 흐리게 포인터를 따라오며, 포인터 아래 줄(놓을 수 있으면)에 테두리.</summary>
+    private void UpdateNest()
+    {
+        long now = System.Diagnostics.Stopwatch.GetTimestamp();
+        int fromSib = _itemSibling[_from];
+        var itemStarts = _itemSibling.Select(s => _starts[s]).ToArray();
+        var itemSizes = _itemSibling.Select(s => _sizes[s]).ToArray();
+        double first = itemStarts.Min(), last = itemStarts.Zip(itemSizes, (s, z) => s + z).Max();
+        double offset = Math.Clamp(Along(_lastInPanel) - Along(_press), first - _starts[fromSib], last - _starts[fromSib] - _sizes[fromSib]);
+        double probe = Along(_lastInPanel);
+        int target = -1;
+        for (int k = 0; k < _items.Count; k++)
+            if (k != _from && probe >= itemStarts[k] && probe < itemStarts[k] + itemSizes[k]) { target = k; break; }
+        if (target >= 0 && CanNest?.Invoke(_from, target) != true) target = -1;
+        _nestTarget = target;
+        _to = _from;
+        if (target >= 0) _mark.Show(_items[target].Item, new Thickness(2));
+        else _mark.Hide();
+        _items[_from].Item.Opacity = 0.6;
+        for (int s = 0; s < _siblings.Count; s++)
+        {
+            var c = _siblings[s];
+            var tween = _tweens[c];
+            tween.Go(s == fromSib ? offset : 0, now, animate: s != fromSib);
+            _tweens[c] = tween;
+        }
+        Animate();
+        Report(target, true);
     }
 
     /// <summary>줄 바꿈 묶음: 끄는 칸은 묶음 안에서 포인터를 따라오고, 놓을 자리는 그 가운데에서 가장 가까운 칸 자리.</summary>
@@ -445,11 +528,16 @@ public sealed class DragReorder
     private void End(bool commit, bool animate)
     {
         bool dragging = _dragging;
-        int from = _from, to = _to;
+        int from = _from, to = _to, nestTarget = _nestTarget;
+        bool nest = _nest;
         _from = -1;
         _dragging = false;
+        _nest = false;
+        _nestTarget = -1;
+        _mark.Hide();
         _autoScroll.Set(0);
         _top?.RemoveHandler(InputElement.KeyDownEvent, OnKeyDown);
+        _top?.RemoveHandler(InputElement.KeyUpEvent, OnKeyUp);
         _top = null;
         var handle = _handle;
         _handle = null;
@@ -466,18 +554,22 @@ public sealed class DragReorder
         if (commit)
         {
             Reset();
-            if (to != from) Moved?.Invoke(from, to);
-            return;
+            if (nest) { if (nestTarget >= 0) Nested?.Invoke(from, nestTarget); }
+            else if (to != from) Moved?.Invoke(from, to);
         }
-        if (!animate) { Reset(); return; }
-        // 취소: 모든 줄이 제자리로 미끄러져 돌아간다.
-        long now = System.Diagnostics.Stopwatch.GetTimestamp();
-        foreach (var c in _siblings)
+        else if (!animate) Reset();
+        else
         {
-            if (_tweens.TryGetValue(c, out var tween)) { tween.Go(0, now, animate: true); _tweens[c] = tween; }
-            if (_tweensY.TryGetValue(c, out var tweenY)) { tweenY.Go(0, now, animate: true); _tweensY[c] = tweenY; }
+            // 취소: 모든 줄이 제자리로 미끄러져 돌아간다.
+            long now = System.Diagnostics.Stopwatch.GetTimestamp();
+            foreach (var c in _siblings)
+            {
+                if (_tweens.TryGetValue(c, out var tween)) { tween.Go(0, now, animate: true); _tweens[c] = tween; }
+                if (_tweensY.TryGetValue(c, out var tweenY)) { tweenY.Go(0, now, animate: true); _tweensY[c] = tweenY; }
+            }
+            Animate();
         }
-        Animate();
+        Finished?.Invoke();
     }
 
     /// <summary>줄 위치 변환·겹침 순서를 원래대로.</summary>
@@ -493,5 +585,34 @@ public sealed class DragReorder
         _tweens.Clear();
         _tweensY.Clear();
         _wrap = false;
+    }
+}
+
+/// <summary>
+/// 끌어 놓을 자리 표시: 줄 위에 덮는 강조 테두리(덮개 층이라 배치를 바꾸지 않음). 자식으로 넣기는 네 변, 줄 앞·뒤에 넣기는 윗변·아랫변.
+/// </summary>
+public sealed class DropMark
+{
+    private Border? _mark;
+    private Control? _target;
+    private Thickness _edges;
+
+    public void Show(Control target, Thickness edges)
+    {
+        if (ReferenceEquals(target, _target) && edges == _edges) return;
+        Hide();
+        if (AdornerLayer.GetAdornerLayer(target) is not { } layer) return;
+        _mark = new Border { BorderBrush = AppTheme.AccentBrush, BorderThickness = edges, IsHitTestVisible = false };
+        AdornerLayer.SetAdornedElement(_mark, target);
+        layer.Children.Add(_mark);
+        _target = target;
+        _edges = edges;
+    }
+
+    public void Hide()
+    {
+        if (_mark?.Parent is AdornerLayer layer) layer.Children.Remove(_mark);
+        _mark = null;
+        _target = null;
     }
 }

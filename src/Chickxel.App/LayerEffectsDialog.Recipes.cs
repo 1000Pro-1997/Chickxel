@@ -207,19 +207,97 @@ public sealed partial class LayerEffectsDialog
     // ───────────── 옮기기 ─────────────
 
     /// <summary>
-    /// 효과 범위 [<paramref name="first"/>, <paramref name="last"/>]를 꺼내 남은 목록의 <paramref name="at"/>번째(꺼낸 뒤 번호)에 넣는다.
+    /// 효과 배치 계획: 새 차례(지금 효과 참조 그대로, 넣는 효과는 새 효과)와 클리핑을 바꿀 효과(참조 기준).
+    /// 끄는 동안 미리보기(<see cref="_dragPlan"/> — 놓았을 때 모습)와 놓을 때 반영(<see cref="ApplyPlan"/>)이 같은 계획을 쓴다.
+    /// </summary>
+    private sealed record EffectPlan(List<LayerEffect> Order, Dictionary<LayerEffect, bool> Clip)
+    {
+        public static EffectPlan Of(IEnumerable<LayerEffect> effects) => new([.. effects], new(ReferenceEqualityComparer.Instance));
+
+        public bool ClipOf(LayerEffect effect) => Clip.TryGetValue(effect, out var clip) ? clip : effect.ClipToPrevious;
+
+        public int IndexOf(LayerEffect effect) => Order.FindIndex(e => ReferenceEquals(e, effect));
+
+        /// <summary>차례의 효과 <paramref name="original"/>(<paramref name="shown"/> = 범위를 맞춘 모습)에 계획한 클리핑을 입힌다.</summary>
+        public LayerEffect Restyle(LayerEffect original, LayerEffect shown)
+            => Clip.TryGetValue(original, out var clip) && clip != shown.ClipToPrevious ? shown with { ClipToPrevious = clip } : shown;
+
+        public IReadOnlyList<LayerEffect> Effects() => Order.Select(e => Restyle(e, e)).ToArray();
+    }
+
+    /// <summary>끄는 동안 미리보기로 보이는 배치(놓았을 때 모습). null이면 지금 효과.</summary>
+    private EffectPlan? _dragPlan;
+
+    /// <summary>캔버스·미리보기에 보일 효과: 끄는 중이면 놓았을 때의 배치, 아니면 지금 효과.</summary>
+    private IReadOnlyList<LayerEffect> ShownEffects() => _dragPlan?.Effects() ?? _effects;
+
+    /// <summary>끄는 동안 놓을 자리가 바뀜: 그 배치로 캔버스·미리보기를 다시 그린다(null = 지금 효과 그대로).</summary>
+    private void PreviewPlan(EffectPlan? plan)
+    {
+        if (plan is null && _dragPlan is null) return;
+        _dragPlan = plan;
+        Rerender();
+    }
+
+    /// <summary>끌기가 끝남: 놓아서 반영했으면(반영하며 <see cref="_dragPlan"/>을 비움) 그대로, 취소면 지금 효과로 되돌려 그린다.</summary>
+    private void EndPlanPreview() => PreviewPlan(null);
+
+    /// <summary>계획대로 효과 목록을 바꾼다(클리핑을 바꾼 효과는 새 사본 — <see cref="ReplaceEffect"/>). 미리보기 배치는 버린다.</summary>
+    private void ApplyPlan(EffectPlan plan)
+    {
+        _dragPlan = null;
+        _effects.Clear();
+        _effects.AddRange(plan.Order);
+        for (int i = 0; i < _effects.Count; i++)
+            if (plan.Clip.TryGetValue(_effects[i], out var clip) && clip != _effects[i].ClipToPrevious)
+                ReplaceEffect(i, _effects[i] with { ClipToPrevious = clip });
+    }
+
+    /// <summary>
+    /// 효과 범위 [<paramref name="first"/>, <paramref name="last"/>]를 꺼내 남은 목록의 <paramref name="at"/>번째(꺼낸 뒤 번호)에 넣는 계획.
     /// 클리핑은 효과 하나 옮기기와 같다: 범위에 기준 효과(클리핑되지 않은 효과)가 있으면 바로 뒤에 붙어 있던 클리핑 효과를 풀고, 맨 앞으로 오면 첫 효과의 클리핑을 푼다.
     /// </summary>
-    private void MoveBlock(int first, int last, int at)
+    private EffectPlan PlanMove(int first, int last, int at)
     {
+        var plan = EffectPlan.Of(_effects);
         bool anchor = false;
         for (int i = first; i <= last; i++) anchor |= !_effects[i].ClipToPrevious;
-        if (anchor) DetachClippedFollowers(last);
-        if (at == 0 && _effects[first].ClipToPrevious) ReplaceEffect(first, _effects[first] with { ClipToPrevious = false });
-        var block = _effects.GetRange(first, last - first + 1);
-        _effects.RemoveRange(first, block.Count);
-        _effects.InsertRange(at, block);
+        if (anchor)
+            for (int i = last + 1; i < _effects.Count && _effects[i].ClipToPrevious; i++) plan.Clip[_effects[i]] = false;
+        if (at == 0 && _effects[first].ClipToPrevious) plan.Clip[_effects[first]] = false;
+        var block = plan.Order.GetRange(first, last - first + 1);
+        plan.Order.RemoveRange(first, block.Count);
+        plan.Order.InsertRange(at, block);
+        return plan;
     }
+
+    /// <summary>
+    /// 효과 <paramref name="moved"/>(목록의 <paramref name="from"/>번째, 새로 넣는 효과면 -1)를 효과 <paramref name="target"/>번째의 자식으로 넣는 계획:
+    /// 대상과 그 뒤에 붙은 클리핑 효과들 끝에 클리핑 효과로 넣는다. 옮기는 효과가 기준 효과였으면 그 뒤에 붙어 있던 클리핑 효과는 푼다.
+    /// 자식으로 넣을 수 없으면(같은 효과, 기준 효과가 잔상처럼 미루는 효과) null.
+    /// </summary>
+    private EffectPlan? PlanNest(LayerEffect moved, int from, int target)
+    {
+        if (from == target || target < 0 || target >= _effects.Count) return null;
+        var plan = EffectPlan.Of(_effects);
+        var anchorOf = _effects[target];
+        if (from >= 0)
+        {
+            if (!moved.ClipToPrevious)
+                for (int i = from + 1; i < _effects.Count && _effects[i].ClipToPrevious; i++) plan.Clip[_effects[i]] = false;
+            plan.Order.RemoveAt(from);
+        }
+        int end = plan.IndexOf(anchorOf);
+        while (end + 1 < plan.Order.Count && plan.ClipOf(plan.Order[end + 1])) end++;
+        plan.Order.Insert(end + 1, moved);
+        plan.Clip[moved] = true;
+        int anchor = end;
+        while (anchor >= 0 && plan.ClipOf(plan.Order[anchor])) anchor--;
+        return anchor >= 0 && !LayerEffects.IsDeferred(plan.Order[anchor]) ? plan : null;
+    }
+
+    /// <summary>효과 범위를 <paramref name="at"/>번째(꺼낸 뒤 번호)로 옮긴다(<see cref="PlanMove"/>).</summary>
+    private void MoveBlock(int first, int last, int at) => ApplyPlan(PlanMove(first, last, at));
 
     /// <summary>위·아래 단추: 고른 줄(묶음 머리면 묶음 전체)을 옆 칸(접힌 묶음은 한 칸) 너머로 옮긴다.</summary>
     private void Move(int delta)
@@ -233,16 +311,46 @@ public sealed partial class LayerEffectsDialog
         RebuildList(at, header: row.Recipe is not null);
     }
 
-    /// <summary>끌어 옮기기(<see cref="_units"/> 번호): 접힌 묶음은 통째로 옮긴다.</summary>
-    private void MoveUnit(int from, int to)
+    /// <summary>끌어 옮기기(<see cref="_units"/> 번호)의 계획과 옮긴 뒤 첫 효과 번호: 접힌 묶음은 통째로 옮긴다.</summary>
+    private (EffectPlan? Plan, int At) MoveUnitPlan(int from, int to)
     {
-        if (from < 0 || from >= _units.Count || to < 0 || to >= _units.Count) return;
+        if (from < 0 || from >= _units.Count || to < 0 || to >= _units.Count) return (null, -1);
         var (first, last) = _units[from];
-        bool header = _rows.Any(r => r.Recipe is not null && r.First == first && r.Last == last && !_expandedRecipes.Contains(r.Recipe.Id));
         var target = _units[to];
         int at = to < from ? target.First : target.Last - (last - first);
-        MoveBlock(first, last, at);
+        return (PlanMove(first, last, at), at);
+    }
+
+    private void MoveUnit(int from, int to)
+    {
+        if (MoveUnitPlan(from, to) is not ({ } plan, var at)) return;
+        var (first, last) = _units[from];
+        bool header = _rows.Any(r => r.Recipe is not null && r.First == first && r.Last == last && !_expandedRecipes.Contains(r.Recipe.Id));
+        ApplyPlan(plan);
         RebuildList(at, header);
+    }
+
+    /// <summary>
+    /// Shift 끌기(<see cref="_units"/> 번호): 효과 하나인 줄을 다른 효과 하나인 줄의 자식(클리핑)으로. 접힌 묶음은 옮기는 쪽·대상 모두 안 되고,
+    /// 묶음 안 효과를 대상으로 하면 묶음 사이에 끼므로 대상은 묶음 밖 효과만.
+    /// </summary>
+    private EffectPlan? NestUnitPlan(int from, int to)
+    {
+        if (from < 0 || from >= _units.Count || to < 0 || to >= _units.Count) return null;
+        var (first, last) = _units[from];
+        var (tFirst, tLast) = _units[to];
+        if (first != last || tFirst != tLast || _effects[tFirst].Recipe is not null) return null;
+        return PlanNest(_effects[first], first, tFirst);
+    }
+
+    private bool CanNestUnit(int from, int to) => NestUnitPlan(from, to) is not null;
+
+    private void NestUnit(int from, int to)
+    {
+        if (NestUnitPlan(from, to) is not { } plan) return;
+        int at = plan.IndexOf(_effects[_units[from].First]);
+        ApplyPlan(plan);
+        RebuildList(at);
     }
 
     // ───────────── 묶음 설정 ─────────────

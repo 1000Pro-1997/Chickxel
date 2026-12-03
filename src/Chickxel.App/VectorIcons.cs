@@ -231,6 +231,12 @@ public enum VectorIcon
     Palette,
     /// <summary>로봇 얼굴(AI 채팅 단추 — Lucide bot).</summary>
     Bot,
+    /// <summary>네 방향 화살표(3D 오브젝트 옮기기 도구 — Lucide move).</summary>
+    Move,
+    /// <summary>두 축을 도는 화살표(3D 오브젝트 돌리기 도구 — Lucide rotate-3d).</summary>
+    Rotate3d,
+    /// <summary>모서리 두 점을 잇는 축(3D 오브젝트 크기 도구 — Lucide scale-3d).</summary>
+    Scale3d,
 }
 
 public static class VectorIcons
@@ -609,6 +615,20 @@ public static class VectorIcons
             "M12 8V4H8",
             "M6 8h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z",
             "M2 14h2", "M20 14h2", "M15 13v2", "M9 13v2",
+        ],
+        VectorIcon.Move =>
+        [
+            "M12 2v20", "m15 19-3 3-3-3", "m19 9 3 3-3 3", "M2 12h20", "m5 9-3 3 3 3", "m9 5 3-3 3 3",
+        ],
+        VectorIcon.Rotate3d =>
+        [
+            "M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2",
+            "m15.194 13.707 3.814 1.86-1.86 3.814",
+            "M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4",
+        ],
+        VectorIcon.Scale3d =>
+        [
+            "M5 7v11a1 1 0 0 0 1 1h11", "M5.293 18.707 11 13", Circle(19, 19, 2), Circle(5, 5, 2),
         ],
         _ => [],
     };

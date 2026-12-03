@@ -32,7 +32,7 @@ public sealed partial class PixelCanvas : Control
 
     private enum DragMode { None, Pan, Stroke, Shape, Gradient, Fill, Picker, Marquee, Lasso, MoveSelection, MoveLayer, MoveText, Pivot, Arrange, Slice,
         TransformMove, TransformScale, TransformMargin, TransformImageMove, TransformRotate, TransformPivot, CanvasResizeEdge, CanvasResizeMove,
-        TextCreate, TextSelect, TextResize, TextMoveBox, Tile, CurvePen, CurvePenHandle, Box }
+        TextCreate, TextSelect, TextResize, TextMoveBox, Tile, CurvePen, CurvePenHandle, Box, Model3D }
 
     /// <summary>변형 모드에서 화면 위치가 가리키는 것.</summary>
     private enum TransformHit { None, Move, Scale, Rotate, Pivot }
@@ -555,7 +555,7 @@ public sealed partial class PixelCanvas : Control
     /// </summary>
     private void BeginTempMove()
     {
-        if (_tempMoveFrom is not null || !_ctx.HasProject || _drag != DragMode.None || _ctx.IsArrangeParentSelected || _ctx.IsTilemapSelected || _ctx.IsTransforming || _ctx.IsCanvasResizing
+        if (_tempMoveFrom is not null || !_ctx.HasProject || _drag != DragMode.None || _ctx.IsArrangeParentSelected || _ctx.IsTilemapSelected || _ctx.IsModelSelected || _ctx.IsTransforming || _ctx.IsCanvasResizing
             || _ctx.Tool == ToolKind.Move || _text is not null || TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() is TextBox)
             return;
         _tempMoveFrom = _ctx.Tool;
@@ -1195,6 +1195,7 @@ public sealed partial class PixelCanvas : Control
         if (_guideRegion is { } guideRegion && !_ctx.IsTransforming) DrawGuideRegion(g, guideRegion);
         if (_ctx.IsTransforming) { if (!_peekPrevious) DrawTransform(g); }
         else if (_ctx.Selection.HasSelection) DrawSelection(g);
+        if (_ctx.IsModelSelected && !_ctx.IsTransforming && !_peekPrevious) DrawModelGizmo(g);
         DrawWandPreview(g);
         if (_drag == DragMode.Lasso) DrawLasso(g);
         if (_drag == DragMode.Gradient) DrawGradientGuide(g);
@@ -1218,7 +1219,8 @@ public sealed partial class PixelCanvas : Control
             AppTheme.DrawText(g, _ctx.CurrentFrame > 0 ? string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_PixelCanvas_Render_28FC63DF57,_ctx.CurrentFrame) : UiStrings.S_PixelCanvas_Render_5D74D360AD,
                 new Avalonia.Point(8, 8), AppTheme.WarningBrush, bold: true);
         // 캔버스 아래 안내는 그릴 수 없을 때(잠금) 경고만 — 사용법 설명은 도움말·상태 표시줄에.
-        if (!_ctx.IsArrangeParentSelected && !_ctx.IsTransforming && !_ctx.CanEdit && !(_ctx.IsTilemapSelected && _ctx.TileEditBlocker() is null))
+        if (!_ctx.IsArrangeParentSelected && !_ctx.IsTransforming && !_ctx.CanEdit && !(_ctx.IsTilemapSelected && _ctx.TileEditBlocker() is null)
+            && !(_ctx.IsModelSelected && !_ctx.Project!.IsLayerLocked(_ctx.CurrentLayer)))
             AppTheme.DrawText(g, UiStrings.S_PixelCanvas_Render_77C8A3EDEF, new Avalonia.Point(8, Bounds.Height - 24), AppTheme.WarningBrush);
     }
 
@@ -1501,43 +1503,70 @@ public sealed partial class PixelCanvas : Control
     }
 
     /// <summary>자식 배치 화면에서 끄는 자식을 옮긴 자리에 그린다(조상·자식 불투명도 반영).</summary>
+    /// <summary>자식 배치 화면에서 끄는 레이어를 옮긴 자리에 그린다(조상·자식 불투명도 반영). 자식을 배치하는 부모면 자손까지 합친 그림째.</summary>
     private void DrawDraggedPart(DrawingContext g, Layer part, int frame)
     {
-        if (_ctx.Project is not { } p || _ctx.CelBitmap(p.IndexOf(part), frame) is not { } cel) return;
+        if (_ctx.Project is not { } p || !p.IsLayerVisible(part) || _ctx.CelBitmap(p.IndexOf(part), frame) is not { } cel) return;
+        if (_ctx.IsArrangeParent(part))
+        {
+            // 자손까지 합친 그림은 프레임 크기(자기 불투명도 포함)라 옮긴 거리만큼 밀어 그린다.
+            var shift = DragShiftOf(part);
+            using (g.PushOpacity(p.AncestorsOf(part).Aggregate(1.0, (o, a) => o * a.Opacity / 255.0)))
+                DrawBitmapAt(g, cel, shift.X, shift.Y, p.Width, p.Height, checker: false);
+            return;
+        }
         double opacity = p.AncestorsOf(part).Aggregate(part.Opacity / 255.0, (o, a) => o * a.Opacity / 255.0);
         using (g.PushOpacity(opacity))
             DrawBitmapAt(g, cel, _arrangeOffset.X, _arrangeOffset.Y, part.PartSize.Width, part.PartSize.Height, checker: false);
     }
 
-    /// <summary>그룹 화면: 보이는 부위마다 흐린 테두리, 올리거나 끄는 부위는 밝은 테두리 + 이름·크기(끄는 중이면 위치).</summary>
+    /// <summary>그룹 화면에서 끄는 중 <paramref name="layer"/>가 옮겨 보일 거리: 끄는 레이어 자신이나 그 자손이면 끈 거리, 아니면 0.</summary>
+    private Point DragShiftOf(Layer layer)
+    {
+        if (_arrangePart is not { } dragged || _ctx.Project is not { } p || !(ReferenceEquals(layer, dragged) || p.IsAncestorOf(dragged, layer))) return Point.Empty;
+        var from = FrameOffsetOf(dragged);
+        return new Point(_arrangeOffset.X - from.X, _arrangeOffset.Y - from.Y);
+    }
+
+    /// <summary>부위의 지금 프레임 영역, 끄는 중이면 옮겨 보일 자리(<see cref="DragShiftOf"/>).</summary>
+    private Rectangle ShownPartRect(Layer part)
+    {
+        var rect = FrameRectOf(part);
+        rect.Offset(DragShiftOf(part));
+        return rect;
+    }
+
+    /// <summary>
+    /// 그룹 화면: 보이는 부위마다 흐린 테두리, 올리거나 끄는 부위는 밝은 테두리 + 이름·크기(끄는 중이면 위치).
+    /// 이동 도구면 그룹 전체를 옮기므로 그룹 영역을 밝은 테두리로(끄는 중이면 자식째 옮긴 자리).
+    /// </summary>
     private void DrawPartOutlines(DrawingContext g)
     {
         if (_ctx.Project is not { } p || _ctx.CurrentArrangeParent is not { } group) return;
-        var selected = SelectedPartIn(p, group);
-        var hover = _arrangePart ?? _hoverPart;
+        bool whole = _ctx.Tool == ToolKind.Move;
+        var selected = whole ? null : SelectedPartIn(p, group);
+        var hover = whole ? null : _arrangePart ?? _hoverPart;
         foreach (var part in p.ChildrenOf(group))
         {
             if (ReferenceEquals(part, hover) || ReferenceEquals(part, selected) || !p.IsLayerVisible(p.IndexOf(part))) continue;
-            var r = ImageToScreen(FrameRectOf(part));
+            var r = ImageToScreen(ShownPartRect(part));
             g.DrawRectangle(null, PartFaintPen, new Rect(r.X + 0.5, r.Y + 0.5, Math.Max(0, r.Width - 1), Math.Max(0, r.Height - 1)));
         }
         Rect ScreenRectOf(Layer part)
         {
-            var rect = FrameRectOf(part);
-            if (ReferenceEquals(part, _arrangePart)) rect.Location = _arrangeOffset;
-            var sr = ImageToScreen(rect);
+            var sr = ImageToScreen(ShownPartRect(part));
             return new Rect(sr.X + 0.5, sr.Y + 0.5, Math.Max(0, sr.Width - 1), Math.Max(0, sr.Height - 1));
         }
-        // 고른 부위: 파란 실선(늘 보임). 마우스가 올라간 다른 부위: 파란 점선.
+        // 고른 부위(이동 도구면 그룹): 파란 실선(늘 보임). 마우스가 올라간 다른 부위: 파란 점선.
+        if (whole) g.DrawRectangle(null, PartSelectedPen, ScreenRectOf(group));
         if (selected is not null) g.DrawRectangle(null, PartSelectedPen, ScreenRectOf(selected));
         if (hover is not null && !ReferenceEquals(hover, selected) && ReferenceEquals(hover.Parent, group))
             g.DrawRectangle(null, PartHoverPen, ScreenRectOf(hover));
-        var active = hover is not null && ReferenceEquals(hover.Parent, group) ? hover : selected;
+        var active = whole ? group : hover is not null && ReferenceEquals(hover.Parent, group) ? hover : selected;
         if (active is null) return;
-        var rect = FrameRectOf(active);
-        if (ReferenceEquals(active, _arrangePart)) rect.Location = _arrangeOffset;
+        var rect = ShownPartRect(active);
         var s = ImageToScreen(rect);
-        var label = $"{active.Name}  {rect.Width}×{rect.Height}" + (ReferenceEquals(active, _arrangePart) || ReferenceEquals(active, selected) ? $"  ({rect.X}, {rect.Y})" : "");
+        var label = $"{active.Name}  {rect.Width}×{rect.Height}" + (whole || ReferenceEquals(active, _arrangePart) || ReferenceEquals(active, selected) ? $"  ({rect.X}, {rect.Y})" : "");
         var size = AppTheme.MeasureText(label, AppTheme.SmallFontSize);
         double ly = s.Y - size.Height - 3 >= 0 ? s.Y - size.Height - 3 : s.Bottom + 2;
         g.FillRectangle(LabelBrush, new Rect(s.X, ly, size.Width + 6, size.Height + 2));
@@ -1619,8 +1648,7 @@ public sealed partial class PixelCanvas : Control
         foreach (var part in p.ChildrenOf(group))
         {
             if (!p.IsLayerVisible(p.IndexOf(part))) continue;
-            var offset = ReferenceEquals(part, _arrangePart) ? _arrangeOffset : FrameOffsetOf(part);
-            yield return new SliceTarget(part, new Rectangle(offset, part.PartSize), part.PartBorder);
+            yield return new SliceTarget(part, ShownPartRect(part), part.PartBorder);
         }
     }
 
@@ -1719,7 +1747,7 @@ public sealed partial class PixelCanvas : Control
         foreach (var part in p.ChildrenOf(group))
         {
             if (!p.IsLayerVisible(p.IndexOf(part))) continue;
-            var offset = ReferenceEquals(part, _arrangePart) ? _arrangeOffset : FrameOffsetOf(part);
+            var offset = ShownPartRect(part).Location;
             var (lx, ly) = p.GetLayerPivot(part, _ctx.CurrentFrame).ToLocalPixel(part.PartSize.Width, part.PartSize.Height);
             var shift = _ctx.EffectPivotShift(part, _ctx.CurrentFrame);
             var c = ImageToScreen(offset.X + lx + shift.X, offset.Y + ly + shift.Y);
@@ -1755,11 +1783,8 @@ public sealed partial class PixelCanvas : Control
             var layer = p.Layers[i];
             if (ReferenceEquals(layer, target) || !p.IsLayerVisible(i)) continue;
             var at = p.LayerPivotPixel(layer, frame);
-            if (ReferenceEquals(layer, _arrangePart))
-            {
-                var o = FrameOffsetOf(layer);
-                at = new System.Drawing.PointF(at.X + _arrangeOffset.X - o.X, at.Y + _arrangeOffset.Y - o.Y);
-            }
+            var drag = DragShiftOf(layer);
+            at = new System.Drawing.PointF(at.X + drag.X, at.Y + drag.Y);
             var shift = _ctx.EffectPivotShift(layer, frame);
             Add(at.X + shift.X, at.Y + shift.Y, layer.IsPart, ReferenceEquals(layer, p.PivotLayer) ? $"{layer.Name} ({UiStrings.Canvas_PivotCanvas})" : layer.Name);
         }
@@ -2090,7 +2115,7 @@ public sealed partial class PixelCanvas : Control
 
     private void DrawBrushCursor(DrawingContext g)
     {
-        if (_cursorPx is not { } p || _drag == DragMode.Pan || DragTakenOver || !UsesBrush(_ctx.Tool) || _ctx.IsArrangeParentSelected || _ctx.IsTilemapSelected || _ctx.IsTransforming) return;
+        if (_cursorPx is not { } p || _drag == DragMode.Pan || DragTakenOver || !UsesBrush(_ctx.Tool) || _ctx.IsArrangeParentSelected || _ctx.IsTilemapSelected || _ctx.IsModelSelected || _ctx.IsTransforming) return;
         var brush = _ctx.Brush;
         if (_ctx.MirrorX || _ctx.MirrorY) DrawMirrorGhosts(g, new HashSet<Point>(brush.Offsets.Select(o => new Point(p.X + o.X, p.Y + o.Y))));
         int size = brush.Size, start = brush.Start;
@@ -2348,10 +2373,17 @@ public sealed partial class PixelCanvas : Control
             if (BeginTileDrag(button, px, e.KeyModifiers)) e.Pointer.Capture(this);
             return;
         }
+        if (_ctx.IsModelSelected)
+        {
+            // 3D 오브젝트 레이어 화면: 3D 도구(픽셀 도구는 쓰지 않음).
+            if (BeginModelDrag(button, loc)) e.Pointer.Capture(this);
+            return;
+        }
         if (_ctx.IsArrangeParentSelected)
         {
             // 그룹 화면: 9-slice 도구로 부위의 초록 선을 잡으면 그 선을, 아니면 어떤 도구든 부위 배치.
             if (button == MouseButton.Left && _ctx.Tool == ToolKind.Slice && BeginSliceDrag(loc)) { }
+            else if (button == MouseButton.Left && _ctx.Tool == ToolKind.Move) BeginMoveGroup();
             else if (button == MouseButton.Left) BeginArrange(px, e.ClickCount);
             if (_drag is DragMode.Arrange or DragMode.Slice) e.Pointer.Capture(this);
             return;
@@ -2530,6 +2562,9 @@ public sealed partial class PixelCanvas : Control
             case DragMode.Tile:
                 DragTile(px);
                 break;
+            case DragMode.Model3D:
+                DragModel(loc);
+                return;
             case DragMode.Pan:
                 _offset.Offset(loc.X - _lastScreen.X, loc.Y - _lastScreen.Y);
                 _lastScreen = loc;
@@ -2665,6 +2700,9 @@ public sealed partial class PixelCanvas : Control
                 break;
             case DragMode.Tile:
                 EndTileDrag();
+                break;
+            case DragMode.Model3D:
+                EndModelDrag();
                 break;
             case DragMode.Stroke:
                 _lastStrokeEnd = Wrap(_lastPx);
@@ -2884,6 +2922,13 @@ public sealed partial class PixelCanvas : Control
     /// <summary>도형(또는 브러시 획)을 그리는 중에 반대쪽 버튼을 누르면 그 획을 취소한다. 취소했으면 true.</summary>
     private bool TryCancelByOtherButton(PointerPoint pt, IPointer pointer)
     {
+        if (_drag == DragMode.Model3D && pt.Properties.PointerUpdateKind == PointerUpdateKind.RightButtonPressed)
+        {
+            // 3D 변형 중 오른쪽 버튼 = 취소
+            CancelModelDrag();
+            pointer.Capture(null);
+            return true;
+        }
         if (_drag == DragMode.Box && pt.Properties.PointerUpdateKind == PointerUpdateKind.RightButtonPressed)
         {
             // 사각형 고르기 중 오른쪽 버튼 = 취소
@@ -3374,7 +3419,7 @@ public sealed partial class PixelCanvas : Control
     private void DrawWandPreview(DrawingContext g)
     {
         if (_ctx.Tool != ToolKind.MagicWand || !_ctx.WandPreview || _drag != DragMode.None || _hoverPx is not { } p || !_ctx.HasProject
-            || _ctx.IsTransforming || _ctx.IsCanvasResizing || _ctx.IsArrangeParentSelected || _ctx.IsTilemapSelected || _ctx.Selection.IsFloating || _peekPrevious) return;
+            || _ctx.IsTransforming || _ctx.IsCanvasResizing || _ctx.IsArrangeParentSelected || _ctx.IsTilemapSelected || _ctx.IsModelSelected || _ctx.Selection.IsFloating || _peekPrevious) return;
         var combine = CombineOf(_mods);
         if (_wandPreview is not { } pv || pv.At != p || pv.Combine != combine) _wandPreview = pv = BuildWandPreview(p, combine);
         foreach (var r in pv.Removed) g.FillRectangle(WandRemoveBrush, ToRect(ImageToScreen(r)));
@@ -3585,9 +3630,10 @@ public sealed partial class PixelCanvas : Control
     }
 
     /// <summary>마우스 아래 부위를 강조한다. 고른 부위가 그 자리에 겹쳐 있으면 그것(누르면 끌거나 아래로 넘어갈 부위)을 보인다.</summary>
+    /// <summary>마우스 아래 부위를 강조한다. 고른 부위가 그 자리에 겹쳐 있으면 그것(누르면 끌거나 아래로 넘어갈 부위)을 보인다. 이동 도구면 그룹 전체가 대상이라 강조하지 않는다.</summary>
     private void UpdateHoverPart(Point px)
     {
-        var under = PartsAt(px);
+        var under = _ctx.Tool == ToolKind.Move ? [] : PartsAt(px);
         var part = _selectedPart is { } s && under.Contains(s) ? s : under.FirstOrDefault();
         if (ReferenceEquals(part, _hoverPart)) return;
         _hoverPart = part;
@@ -3648,23 +3694,52 @@ public sealed partial class PixelCanvas : Control
         }
         if (part.IsAutoLaidOut)
         {
-            // 끌기 시작에서 한 번만 묻는다. 대화상자가 마우스 놓기를 가져가므로 끌기는 잇지 않고, 확인하면 자동 배치를 끈다(다시 끌면 옮겨짐).
-            var group = part.Parent!;
-            Dispatcher.UIThread.Post(() =>
-            {
-                if (!GroupLayoutDialog.ConfirmManualMove(this, part))
-                {
-                    Message?.Invoke(this, string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_PixelCanvas_BeginArrange_B1F7BBC533,group.Name));
-                    return;
-                }
-                _ctx.SetChildLayout(group, null);
-                Message?.Invoke(this, string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_PixelCanvas_BeginArrange_32D63E2C46,group.Name));
-            });
+            AskManualMove(part);
             return;
         }
         _ctx.CommitFloating();
         _arrangePart = part;
         _arrangeStart = _arrangeOffset = FrameOffsetOf(part);
+        _drag = DragMode.Arrange;
+        Cursor = SizeAllCursor;
+    }
+
+    /// <summary>
+    /// 자동 배치 중인 부모의 자식을 끌기 시작함: 한 번만 묻는다. 대화상자가 마우스 놓기를 가져가므로 끌기는 잇지 않고, 확인하면 자동 배치를 끈다(다시 끌면 옮겨짐).
+    /// </summary>
+    private void AskManualMove(Layer part)
+    {
+        var group = part.Parent!;
+        Dispatcher.UIThread.Post(() =>
+        {
+            if (!GroupLayoutDialog.ConfirmManualMove(this, part))
+            {
+                Message?.Invoke(this, string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_PixelCanvas_BeginArrange_B1F7BBC533,group.Name));
+                return;
+            }
+            _ctx.SetChildLayout(group, null);
+            Message?.Invoke(this, string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_PixelCanvas_BeginArrange_32D63E2C46,group.Name));
+        });
+    }
+
+    /// <summary>그룹 화면에서 이동 도구로 누름: 부위 하나가 아니라 그룹 전체를 자손째 끈다(놓으면 <see cref="EndArrange"/>가 한 단계로 옮김).</summary>
+    private void BeginMoveGroup()
+    {
+        if (_ctx.Project is not { } p || _ctx.CurrentArrangeParent is not { } group) return;
+        _cycleTo = _cycledFrom = null;
+        if (p.IsLayerLocked(p.IndexOf(group)))
+        {
+            Message?.Invoke(this, string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_PixelCanvas_BeginArrange_9D0F6205A8,group.Name));
+            return;
+        }
+        if (group.IsAutoLaidOut)
+        {
+            AskManualMove(group);
+            return;
+        }
+        _ctx.CommitFloating();
+        _arrangePart = group;
+        _arrangeStart = _arrangeOffset = FrameOffsetOf(group);
         _drag = DragMode.Arrange;
         Cursor = SizeAllCursor;
     }
@@ -3693,11 +3768,11 @@ public sealed partial class PixelCanvas : Control
         Message?.Invoke(this, string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_PixelCanvas_EndArrange_A643730044,part.Name,offset.X,offset.Y));
     }
 
-    /// <summary>그룹 화면 방향키: 마지막으로 올리거나 끈 부위(없으면 그룹 맨 위 부위)를 옮긴다.</summary>
+    /// <summary>그룹 화면 방향키: 고른 부위(이동 도구면 그룹 전체)를 옮긴다.</summary>
     private bool NudgePart(int dx, int dy)
     {
         if (_ctx.Project is not { } p || _ctx.CurrentArrangeParent is not { } group || _drag != DragMode.None) return false;
-        if (SelectedPartIn(p, group) is not { } part)
+        if ((_ctx.Tool == ToolKind.Move ? group : SelectedPartIn(p, group)) is not { } part)
         {
             Message?.Invoke(this, UiStrings.S_PixelCanvas_NudgePart_386C0383DB);
             return true;
@@ -3712,7 +3787,7 @@ public sealed partial class PixelCanvas : Control
         var offset = new Point(at.X + dx, at.Y + dy);
         if (!GroupLayoutDialog.ConfirmManualMove(this, part))
         {
-            Message?.Invoke(this, string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_PixelCanvas_NudgePart_61255F9462,group.Name));
+            Message?.Invoke(this, string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_PixelCanvas_NudgePart_61255F9462,part.Parent!.Name));
             return true;
         }
         _ctx.MovePart(part, offset);
@@ -4550,6 +4625,11 @@ public sealed partial class PixelCanvas : Control
         if (_ctx.IsCanvasResizing) { Cursor = CanvasResizeCursor(_mouseScreen); return; }
         if (_ctx.IsTransforming) { Cursor = TransformCursor(_mouseScreen); return; }
         if (DragTakenOver) { Cursor = _cellDragged is not null ? SizeAllCursor : CrossCursor; return; }
+        if (_ctx.IsModelSelected)
+        {
+            Cursor = SizeAllCursor;
+            return;
+        }
         if (_ctx.IsTilemapSelected)
         {
             // 타일 스포이드(도구, 또는 Alt를 누르고 있는 동안)
@@ -4563,7 +4643,7 @@ public sealed partial class PixelCanvas : Control
         }
         if (_ctx.IsArrangeParentSelected)
         {
-            Cursor = PartAt(px) is null ? ArrowCursor : SizeAllCursor;
+            Cursor = _ctx.Tool == ToolKind.Move || PartAt(px) is not null ? SizeAllCursor : ArrowCursor;
             return;
         }
         if (_ctx.Tool == ToolKind.Slice)

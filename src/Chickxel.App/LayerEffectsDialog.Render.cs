@@ -150,7 +150,7 @@ public sealed partial class LayerEffectsDialog
         {
             _canvasHeld = false;
             int index = _project.IndexOf(_layer);
-            if (index >= 0) _project.PreviewLayerEffects(index, _effects);
+            if (index >= 0) _project.PreviewLayerEffects(index, ShownEffects());
         }
         if (!_rendersHeld) return;
         _rendersHeld = false;

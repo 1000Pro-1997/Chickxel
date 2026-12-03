@@ -126,6 +126,12 @@ public sealed partial class LayerEffectsDialog : DialogBase, IHelpTargetSource
             _list.Focus(); // 이어서 Delete를 누를 수 있게
         };
         _drag.Moved += MoveUnit;
+        _drag.Nested += NestUnit;
+        _drag.CanNest = CanNestUnit;
+        _drag.Hovered += (from, to, nest) => PreviewPlan(nest ? to >= 0 ? NestUnitPlan(from, to) : null : to != from ? MoveUnitPlan(from, to).Plan : null);
+        _drag.Finished += EndPlanPreview;
+        AddHandler(KeyDownEvent, (_, e) => { if (e.Key is Key.LeftShift or Key.RightShift) SetTileNest(true); }, RoutingStrategies.Tunnel);
+        AddHandler(KeyUpEvent, (_, e) => { if (e.Key is Key.LeftShift or Key.RightShift) SetTileNest(false); }, RoutingStrategies.Tunnel);
         _list.SelectionChanged += (_, _) =>
         {
             if (_syncing) return;
@@ -305,6 +311,17 @@ public sealed partial class LayerEffectsDialog : DialogBase, IHelpTargetSource
     private void Add(IReadOnlyList<LayerEffect> templates, int at, EffectRecipe? recipe = null)
     {
         if (templates.Count == 0) return;
+        at = Math.Clamp(at, 0, _effects.Count);
+        _effects.InsertRange(at, NewEffects(templates, recipe, preview: false));
+        RebuildList(at);
+    }
+
+    /// <summary>
+    /// 넣을 효과(추가 범위 — 움직이는 효과는 움직임 범위 먼저). 레시피는 값을 복사하고, <paramref name="preview"/>면 프로젝트를 건드리지 않는
+    /// 미리보기용(<see cref="EffectRecipe.PreviewEffects"/>)으로 만든다.
+    /// </summary>
+    private IReadOnlyList<LayerEffect> NewEffects(IReadOnlyList<LayerEffect> templates, EffectRecipe? recipe, bool preview)
+    {
         int n = _project.Frames.Count;
         // 움직이는 효과만 움직임 범위를 먼저 쓴다 — 스크립트는 선언의 animated(실행할 수 없는 원문은 모르므로 움직인다고 봄)
         bool animated = templates.Any(effect => effect is ScriptEffect script
@@ -312,14 +329,12 @@ public sealed partial class LayerEffectsDialog : DialogBase, IHelpTargetSource
             : effect is AnimatedEffect);
         var range = !_addRangeTouched && animated ? _motionRange
             : _addAll.On() ? null : FrameRange.Of((int)_addFrom.NumValue() - 1, (int)_addTo.NumValue() - 1, n);
-        var added = recipe?.Instantiate(_project, range) ?? templates.Select((effect, index) => effect with
+        if (recipe is not null) return preview ? recipe.PreviewEffects(range) : recipe.Instantiate(_project, range);
+        return templates.Select((effect, index) => effect with
         {
             Frames = range,
             ClipToPrevious = index > 0 && effect.ClipToPrevious,
         }).ToArray();
-        at = Math.Clamp(at, 0, _effects.Count);
-        _effects.InsertRange(at, added);
-        RebuildList(at);
     }
 
     /// <summary>고른 줄을 지운다(묶음 머리면 구성 효과 전부). 기준 효과가 사라지면 바로 뒤의 클리핑 효과는 클리핑을 푼다.</summary>
@@ -385,11 +400,17 @@ public sealed partial class LayerEffectsDialog : DialogBase, IHelpTargetSource
     {
         SyncExtendEditor();
         UpdateButtons();
+        Rerender();
+    }
+
+    /// <summary>캔버스 미리보기 효과와 전/후 미리보기를 지금 효과(끄는 중이면 놓았을 때의 배치 — <see cref="ShownEffects"/>)로 다시 그린다.</summary>
+    private void Rerender()
+    {
         int index = _project.IndexOf(_layer);
         if (index >= 0)
         {
             if (HoldRenders) _canvasHeld = true;
-            else _project.PreviewLayerEffects(index, _effects);
+            else _project.PreviewLayerEffects(index, ShownEffects());
         }
         // 자식까지 합친 그림 원본은 이 레이어만 효과를 입힌 그림이라 효과가 바뀌면 다시 만든다
         if (_subtreeScope) _sources.Clear();

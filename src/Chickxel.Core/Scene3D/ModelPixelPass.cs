@@ -41,6 +41,8 @@ public static class ModelPixelPass
     /// <summary>면 기울기를 셀 때 법선 Z의 하한(화면과 거의 나란한 면도 기울기를 유한하게).</summary>
     private const float MinFacing = 0.05f;
     private const int MaxOutlineWidth = 3;
+    /// <summary>볼록한 모서리 밝은 선이 생기는 면 꺾임 각도(도).</summary>
+    public const float HighlightAngle = 35;
 
     /// <summary>반투명 없애기: 알파 128 이상은 255, 나머지는 완전 투명(색도 0).</summary>
     public static void HardAlpha(PixelImage image)
@@ -167,6 +169,127 @@ public static class ModelPixelPass
             }
         }
     }
+
+    /// <summary>
+    /// 볼록한 모서리 밝은 선 자리(<see cref="ModelRenderSettings.EdgeHighlight"/>): 오른쪽·아래 이웃 모델 픽셀 쌍이 같은 오브젝트이고 겹치지 않으며(안쪽 겹침선 판정과 같음)
+    /// 법선 사이 각도가 <see cref="HighlightAngle"/>보다 크고 화면 걸음 방향으로 법선이 바깥으로 벌어지면(볼록) 카메라를 더 보는(법선 Z가 큰) 쪽 픽셀 번호.
+    /// 오목한 곳(방 안쪽 모서리)은 밝히지 않는다.
+    /// </summary>
+    public static int[] FindHighlights(ModelRenderLayers layers)
+    {
+        ArgumentNullException.ThrowIfNull(layers);
+        int w = layers.Width, h = layers.Height;
+        var coverage = layers.Coverage;
+        var normal = layers.Normal;
+        var objects = layers.Object;
+        var depth = layers.Depth;
+        float cosLimit = MathF.Cos(HighlightAngle * (MathF.PI / 180));
+        var marked = new bool[w * h];
+        int count = 0;
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
+            {
+                int i = y * w + x;
+                if (coverage[i] < ModelCoverage) continue;
+                for (int dir = 0; dir < 2; dir++)
+                {
+                    int sx = dir == 0 ? 1 : 0, sy = 1 - sx;
+                    if (x + sx >= w || y + sy >= h) continue;
+                    int j = i + sx + sy * w;
+                    if (coverage[j] < ModelCoverage || objects[i] != objects[j]) continue;
+                    var ni = normal[i];
+                    var nj = normal[j];
+                    if (Vector3.Dot(ni, nj) >= cosLimit) continue;
+                    // 화면 걸음(오른쪽 = 카메라 +X, 아래 = 카메라 −Y)으로 법선이 그 쪽으로 더 기울면 볼록.
+                    if ((nj.X - ni.X) * sx - (nj.Y - ni.Y) * sy <= 0) continue;
+                    bool iNear = depth[i] <= depth[j];
+                    if (DepthEdge(layers, iNear ? j : i, iNear ? i : j, iNear ? -sx : sx, iNear ? -sy : sy)) continue;
+                    int p = ni.Z >= nj.Z ? i : j;
+                    if (marked[p]) continue;
+                    marked[p] = true;
+                    count++;
+                }
+            }
+        var result = new int[count];
+        for (int i = 0, k = 0; i < marked.Length; i++)
+            if (marked[i]) result[k++] = i;
+        return result;
+    }
+
+    /// <summary>밝은 선 자리의 불투명 픽셀 밝기(OKLab L)를 흰색 쪽으로 <paramref name="amount"/>(0~1)만큼 옮긴다.</summary>
+    public static void PaintHighlights(PixelImage image, int[] pixels, float amount)
+    {
+        ArgumentNullException.ThrowIfNull(image);
+        ArgumentNullException.ThrowIfNull(pixels);
+        amount = float.IsFinite(amount) ? Math.Clamp(amount, 0, 1) : 0;
+        if (amount == 0) return;
+        var px = image.Pixels;
+        var cache = new Dictionary<uint, Color32>();
+        foreach (int i in pixels)
+        {
+            var c = px[i];
+            if (c.A == 0) continue;
+            if (!cache.TryGetValue(c.Argb, out var lit)) cache[c.Argb] = lit = OkLab.ShiftLightness(c, amount);
+            px[i] = lit;
+        }
+    }
+
+    /// <summary>
+    /// 한 프레임만 나타나는 선 지우기(<see cref="ModelRenderSettings.StableLines"/>): 프레임마다 외곽선 자리(<see cref="FindOutline"/>)에서, 겉 외곽선 자리
+    /// (<paramref name="keep"/>)가 아닌 픽셀 가운데 앞뒤 프레임(처음·끝은 서로 이웃 — 되풀이 애니메이션) 어느 쪽에도 둘레 3×3 안에 선이 없는 것을 뺀 새 자리 목록.
+    /// 프레임이 셋 미만이면 그대로.
+    /// </summary>
+    public static int[][] DropFlickerLines(int[][] marks, int[][] keep, int width, int height)
+    {
+        ArgumentNullException.ThrowIfNull(marks);
+        ArgumentNullException.ThrowIfNull(keep);
+        int frames = marks.Length, n = width * height;
+        if (frames < 3) return marks;
+        bool[] Present(int f)
+        {
+            var on = new bool[n];
+            for (int k = 0; k < marks[f].Length; k += 2) on[marks[f][k]] = true;
+            return on;
+        }
+        bool Near(bool[] on, int i)
+        {
+            int x = i % width, y = i / width;
+            for (int dy = -1; dy <= 1; dy++)
+                for (int dx = -1; dx <= 1; dx++)
+                {
+                    int nx = x + dx, ny = y + dy;
+                    if (nx >= 0 && ny >= 0 && nx < width && ny < height && on[ny * width + nx]) return true;
+                }
+            return false;
+        }
+        var result = new int[frames][];
+        var prev = Present(frames - 1);
+        var cur = Present(0);
+        for (int f = 0; f < frames; f++)
+        {
+            var next = Present((f + 1) % frames);
+            var outer = new bool[n];
+            for (int k = 0; k < keep[f].Length; k += 2) outer[keep[f][k]] = true;
+            var list = new List<int>(marks[f].Length);
+            for (int k = 0; k < marks[f].Length; k += 2)
+            {
+                int i = marks[f][k];
+                if (!outer[i] && !Near(prev, i) && !Near(next, i)) continue;
+                list.Add(i);
+                list.Add(marks[f][k + 1]);
+            }
+            result[f] = [.. list];
+            prev = cur;
+            cur = next;
+        }
+        return result;
+    }
+
+    /// <summary>겉 외곽선만 남긴 설정(<see cref="DropFlickerLines"/>가 지우지 않을 자리를 찾을 때).</summary>
+    internal static ModelRenderSettings OuterOnly(ModelRenderSettings s) => s with
+    {
+        OutlineInner = false, OutlineCrease = 0, OutlineColorEdge = 0, OutlineObjects = ModelOutlineObjects.Off,
+    };
 
     /// <summary>설정대로 외곽선을 <see cref="ModelRenderLayers.Image"/>에 그린다(선 자리는 <paramref name="layers"/>의 덮음·깊이·법선, 색은 지금 그림에서).</summary>
     public static void Outline(ModelRenderLayers layers, ModelRenderSettings settings)
