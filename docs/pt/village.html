@@ -17,6 +17,7 @@
 <link rel="alternate" hreflang="de" href="https://chickxel.com/de/village">
 <link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/village">
 <link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/village">
+<link rel="alternate" hreflang="tr" href="https://chickxel.com/tr/village">
 <link rel="alternate" hreflang="id" href="https://chickxel.com/id/village">
 <link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/village">
 <link rel="alternate" hreflang="th" href="https://chickxel.com/th/village">
@@ -26,7 +27,7 @@
 (function () {
   // 검색 엔진은 넘기지 않는다(로봇은 브라우저 언어가 대개 영어라 다른 언어 쪽이 늘 영어로 넘어가 색인되지 않음 — 언어별 쪽은 hreflang으로 알려 줌)
   if (/bot|crawl|spider|slurp|yeti|daum|mediapartners/i.test(navigator.userAgent || '')) return;
-  var langs = ["ko", "en", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de", "pt", "ru", "id", "vi", "th"];
+  var langs = ["ko", "en", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de", "pt", "ru", "tr", "id", "vi", "th"];
   function find(code) {
     code = String(code || '').toLowerCase();
     var want = /^zh-(tw|hk|mo|hant)/.test(code) ? 'zh-hant' : /^zh/.test(code) ? 'zh-hans' : code.split('-')[0];
@@ -44,7 +45,7 @@
 </script>
 <link rel="icon" href="../assets/icon-256.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../style.css?v=2b33363de1">
+<link rel="stylesheet" href="../style.css?v=eb1a2d8a41">
 <script src="/static/analytics.js" defer></script>
 </head>
 <body class="village-page">
@@ -78,6 +79,7 @@
 <a class="menu-item" href="../de/village.html" data-lang="de" hreflang="de" lang="de"><span>Deutsch</span></a>
 <a class="menu-item" href="../pt/village.html" data-lang="pt" hreflang="pt" lang="pt"><span>Português</span></a>
 <a class="menu-item" href="../ru/village.html" data-lang="ru" hreflang="ru" lang="ru"><span>Русский</span></a>
+<a class="menu-item" href="../tr/village.html" data-lang="tr" hreflang="tr" lang="tr"><span>Türkçe</span></a>
 <a class="menu-item" href="../id/village.html" data-lang="id" hreflang="id" lang="id"><span>Bahasa Indonesia</span></a>
 <a class="menu-item" href="../vi/village.html" data-lang="vi" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a>
 <a class="menu-item" href="../th/village.html" data-lang="th" hreflang="th" lang="th"><span>ไทย</span></a>

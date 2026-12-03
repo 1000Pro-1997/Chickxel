@@ -27,6 +27,8 @@ on:
         required: false
       DISCORD_RELEASE_WEBHOOK_RU:
         required: false
+      DISCORD_RELEASE_WEBHOOK_TR:
+        required: false
   workflow_dispatch:
     inputs:
       message_id:
@@ -34,7 +36,7 @@ on:
         required: false
         type: string
       language:
-        description: "Channel of the message to update: en, ko, zh-Hans, zh-Hant, ja, es, pt-BR, de, fr or ru (only used with message_id)"
+        description: "Channel of the message to update: en, ko, zh-Hans, zh-Hant, ja, es, pt-BR, de, fr, ru or tr (only used with message_id)"
         required: false
         type: string
       tag:
@@ -72,6 +74,7 @@ jobs:
           DISCORD_RELEASE_WEBHOOK_DE: ${{ secrets.DISCORD_RELEASE_WEBHOOK_DE }}
           DISCORD_RELEASE_WEBHOOK_FR: ${{ secrets.DISCORD_RELEASE_WEBHOOK_FR }}
           DISCORD_RELEASE_WEBHOOK_RU: ${{ secrets.DISCORD_RELEASE_WEBHOOK_RU }}
+          DISCORD_RELEASE_WEBHOOK_TR: ${{ secrets.DISCORD_RELEASE_WEBHOOK_TR }}
           TARGET_LANG: ${{ inputs.language }}
           RELEASE_TAG: ${{ inputs.tag || github.event.release.tag_name }}
         run: |
@@ -110,7 +113,7 @@ jobs:
           # 릴리스 설명의 언어 절 머리(release.yml의 LANGS와 같은 이름) → 언어 코드. 첫 절(머리 없음)은 영어.
           SECTION_LANGS = {"english": "en", "한국어": "ko", "korean": "ko", "简体中文": "zh-Hans", "繁體中文": "zh-Hant",
                            "日本語": "ja", "español": "es", "português (brasil)": "pt-BR", "deutsch": "de",
-                           "français": "fr", "русский": "ru"}
+                           "français": "fr", "русский": "ru", "türkçe": "tr"}
           # Generic fix sections ("### Fixes" / "### 고친 것") say nothing as a heading alone: list their items under it instead.
           FIX_TITLES = ("fixes", "fixed", "bug fixes", "고친 것", "고친 점", "버그 수정", "수정")
 
@@ -194,6 +197,10 @@ jobs:
                      "more": "Остальное — в полном описании выпуска.", "downloads": "Загрузки",
                      "release_page": "Страница выпуска", "notes": "Полное описание выпуска", "view": "Открыть на GitHub",
                      "footer": "Обновления Chickxel"},
+              "tr": {"title": "Chickxel {tag} Güncellemesi", "empty": "Ayrıntılar için sürüm notlarının tamamına bakın.",
+                     "more": "Devamı için sürüm notlarının tamamına bakın.", "downloads": "İndirmeler",
+                     "release_page": "Sürüm sayfası", "notes": "Sürüm notlarının tamamı", "view": "GitHub'da görüntüle",
+                     "footer": "Chickxel Güncellemeleri"},
           }
 
           all_headings = section_headings()
@@ -219,7 +226,8 @@ jobs:
                    ("zh-Hans", "DISCORD_RELEASE_WEBHOOK_ZH_HANS", False), ("zh-Hant", "DISCORD_RELEASE_WEBHOOK_ZH_HANT", False),
                    ("ja", "DISCORD_RELEASE_WEBHOOK_JA", False), ("es", "DISCORD_RELEASE_WEBHOOK_ES", False),
                    ("pt-BR", "DISCORD_RELEASE_WEBHOOK_PT_BR", False), ("de", "DISCORD_RELEASE_WEBHOOK_DE", False),
-                   ("fr", "DISCORD_RELEASE_WEBHOOK_FR", False), ("ru", "DISCORD_RELEASE_WEBHOOK_RU", False)]
+                   ("fr", "DISCORD_RELEASE_WEBHOOK_FR", False), ("ru", "DISCORD_RELEASE_WEBHOOK_RU", False),
+                   ("tr", "DISCORD_RELEASE_WEBHOOK_TR", False)]
 
           message_id = os.environ.get("MESSAGE_ID", "").strip()
           if message_id and not message_id.isdigit():

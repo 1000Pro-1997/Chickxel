@@ -23,8 +23,8 @@
   font-family: Inter, Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
 }
 /* 한자·가나는 그 언어 글꼴로(한국어 글꼴이 먼저면 같은 한자가 한국식 모양으로 보임), 타이 문자는 Inter·Pretendard에 없어 그 언어 글꼴로,
-   베트남어는 성조 글자가 있는 글꼴로(한국어 글꼴에는 없어 글자가 섞여 보임). 언어 목록의 이름도 그 언어 글꼴로. */
-.lang-list a, :root:lang(vi), .lang-list :lang(vi) { font-family: Inter, "Segoe UI", -apple-system, "Helvetica Neue", Roboto, Arial, system-ui, sans-serif; }
+   베트남어(성조 글자)·터키어(ş·ğ·ı)는 그 글자가 있는 글꼴로(한국어 글꼴에는 없어 글자가 섞여 보임). 언어 목록의 이름도 그 언어 글꼴로. */
+.lang-list a, :root:lang(vi), .lang-list :lang(vi), :root:lang(tr), .lang-list :lang(tr) { font-family: Inter, "Segoe UI", -apple-system, "Helvetica Neue", Roboto, Arial, system-ui, sans-serif; }
 .lang-list :lang(ko) { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; }
 :root:lang(ja), .lang-list :lang(ja) { font-family: Inter, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", system-ui, sans-serif; }
 :root:lang(zh-Hans), .lang-list :lang(zh-Hans) { font-family: Inter, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; }

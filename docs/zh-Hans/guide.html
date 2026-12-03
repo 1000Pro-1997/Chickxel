@@ -23,17 +23,18 @@
 <link rel="alternate" hreflang="de" href="https://chickxel.com/de/guide">
 <link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/guide">
 <link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/guide">
+<link rel="alternate" hreflang="tr" href="https://chickxel.com/tr/guide">
 <link rel="alternate" hreflang="x-default" href="https://chickxel.com/en/guide">
 <link rel="icon" href="../assets/icon-256.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../style.css?v=2b33363de1">
+<link rel="stylesheet" href="../style.css?v=eb1a2d8a41">
 <script src="/static/analytics.js" defer></script>
 <script>
 // 처음 온 사람은 브라우저 언어로(이 쪽에 없는 언어면 영어). 고른 언어는 기억한다.
 (function () {
   // 검색 엔진은 넘기지 않는다(로봇은 브라우저 언어가 대개 영어라 다른 언어 쪽이 늘 영어로 넘어가 색인되지 않음 — 언어별 쪽은 hreflang으로 알려 줌)
   if (/bot|crawl|spider|slurp|yeti|daum|mediapartners/i.test(navigator.userAgent || '')) return;
-  var langs = ["ko", "en", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de", "pt", "ru"];
+  var langs = ["ko", "en", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de", "pt", "ru", "tr"];
   function find(code) {
     code = String(code || '').toLowerCase();
     var want = /^zh-(tw|hk|mo|hant)/.test(code) ? 'zh-hant' : /^zh/.test(code) ? 'zh-hans' : code.split('-')[0];
@@ -81,6 +82,7 @@
 <a class="menu-item" href="../de/guide.html" data-lang="de" hreflang="de" lang="de"><span>Deutsch</span></a>
 <a class="menu-item" href="../pt/guide.html" data-lang="pt" hreflang="pt" lang="pt"><span>Português</span></a>
 <a class="menu-item" href="../ru/guide.html" data-lang="ru" hreflang="ru" lang="ru"><span>Русский</span></a>
+<a class="menu-item" href="../tr/guide.html" data-lang="tr" hreflang="tr" lang="tr"><span>Türkçe</span></a>
 </div>
 <div class="menu-sep"></div>
 <a class="menu-item discord" href="https://discord.gg/Avw7aUVxqr" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Discord</a>
@@ -866,7 +868,7 @@
 <div class="table-wrap"><table>
 <thead><tr><th>标签</th><th>流程</th></tr></thead>
 <tbody>
-<tr><td>像素转 3D</td><td>首次打开时从空白画布（16×16，深度 16）开始；如果当前文档中有正在制作的模型，则打开该模型。<strong>在 3D 中渲染…</strong>会转到 3D 模型标签，在那里导入后会在新的<a class="term" href="#screen-tabs">文档标签</a>中打开并回到绘制画面。正在制作的模型留在标签中，可继续修改。 下方的<strong>从绘图标签页导入图像</strong>会以卡片（图片和标签名）显示绘制标签中打开的图片，并用你选择的图片（该标签中正在显示的帧，空白边缘会被裁掉）替换正面。空白或过大的图片显示为灰色卡片，提示中会说明原因。</td></tr>
+<tr><td>像素转 3D</td><td>首次打开时从空白画布（16×16，深度 16）开始；如果当前文档中有正在制作的模型，则打开该模型。<strong>3D 详细设置…</strong>会转到 3D 模型标签，在那里导入后会在新的<a class="term" href="#screen-tabs">文档标签</a>中打开并回到绘制画面。正在制作的模型留在标签中，可继续修改。 下方的<strong>从绘图标签页导入图像</strong>会以卡片（图片和标签名）显示绘制标签中打开的图片，并用你选择的图片（该标签中正在显示的帧，空白边缘会被裁掉）替换正面。空白或过大的图片显示为灰色卡片，提示中会说明原因。</td></tr>
 <tr><td>3D 模型</td><td>点击<strong>导入</strong>后，结果会在新的文档标签中打开，并关闭该工具。</td></tr>
 <tr><td>像素化</td><td>点击<strong>应用</strong>或<strong>添加到新标签页</strong>后会回到绘制画面。工具只是被隐藏，再次点击其标签时原图、候选和优化都保持原样。只有标签右键菜单中的<strong>重置工具</strong>会丢弃它们。</td></tr>
 <tr><td>效果制作器</td><td>在标签页中点击<a class="term" href="#screen-effect-maker-scene">预览场景</a>的<strong>在主编辑器中编辑</strong>时，会切换到绘制画面，而不是打开小预览窗口。关闭场景标签或点击效果制作器标签即可返回。退出应用时若有未保存的修改，会先询问。</td></tr>
@@ -5397,7 +5399,7 @@
 <li>所绘内容会按文档记住，直到退出应用，因此重新打开可继续绘制。如需保留，请用窗口底部的 <strong>保存…</strong> 保存为 <code>.chickxel-3d</code> 文件，再用 <strong>打开…</strong> 重新打开。</li>
 </ul>
 <h4>窗口各部分</h4>
-<figure class="shot"><img src="../assets/guide/model-pixel3d.png" alt="打开了石门正面画布的 Pixel to 3D 窗口，标出 1 至 16：画布列表、大小、省略的面、颜色面板、工具栏、画布标题栏、画布、直线、3D 预览、左栏中的像素清理和轮廓线、预览下方的工具设置、底部按钮、在 3D 中渲染、保存为 3D 文件、3D 形状按钮和 3D 形状列表" width="1500" height="912" loading="lazy"><figcaption>石门示例的正面画布：① 画布列表 · ② 大小 · ③ 省略的面 · ④ 颜色面板 · ⑤ 工具栏 · ⑥ 画布名称与标题行 · ⑦ 画布 · ⑧ 直线 · ⑨ 3D 预览 · ⑩ 像素清理与轮廓线 · ⑪ 工具设置 · ⑫ 打开…、保存…、重置、从绘图标签页导入图像 · ⑬ 在 3D 中渲染… · ⑭ 保存为 3D 文件… · ⑮ 3D 形状按钮 · ⑯ 3D 形状列表 · ⑰ 折叠按钮 · ⑱ 导出为像素 · ⑲ 分离画布按钮</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/model-pixel3d.png" alt="打开了石门正面画布的 Pixel to 3D 窗口，标出 1 至 16：画布列表、大小、省略的面、颜色面板、工具栏、画布标题栏、画布、直线、3D 预览、左栏中的像素清理和轮廓线、预览下方的工具设置、底部按钮、在 3D 中渲染、保存为 3D 文件、3D 形状按钮和 3D 形状列表" width="1500" height="912" loading="lazy"><figcaption>石门示例的正面画布：① 画布列表 · ② 大小 · ③ 省略的面 · ④ 颜色面板 · ⑤ 工具栏 · ⑥ 画布名称与标题行 · ⑦ 画布 · ⑧ 直线 · ⑨ 3D 预览 · ⑩ 像素清理与轮廓线 · ⑪ 工具设置 · ⑫ 打开…、保存…、重置、从绘图标签页导入图像 · ⑬ 3D 详细设置… · ⑭ 保存为 3D 文件… · ⑮ 3D 形状按钮 · ⑯ 3D 形状列表 · ⑰ 折叠按钮 · ⑱ 添加为像素 · ⑲ 分离画布按钮</figcaption></figure>
 <ul class="marks">
 <li>① <strong><a class="term" href="#screen-canvas">画布</a></strong>：正面及各外露面画布（顺序为正面、背面、左、右、顶、底）。右侧文字中，已绘制的面显示 <strong>已绘制</strong>，未绘制的显示 <strong>自动</strong>；与对面共用空间的面会带有共用标记。将鼠标悬停在某行上可查看该面跨越哪些行或列。开启顶部的 <strong><a class="term" href="#model-pixel3d-faces">展开图</a></strong> 可改为显示展开图（参见<a href="#model-pixel3d-faces">正面与外露面</a>）。</li>
 <li>② 更改 <strong>正面</strong> 的宽 × 高（1–128）会以底部中心为基准放大或缩小正面，侧面和顶面的绘制也随之移动。开启末尾的链接按钮可保持比例。<strong>深度</strong>（1–128）是从正面向后堆叠的格数。</li>
@@ -5411,12 +5413,12 @@
 <li>⑩ 与导入 3D 模型中相同的 <strong>像素清理</strong> 和 <strong>轮廓线</strong> 分组，位于左栏“省略的面”下方。点击标题行可折叠或展开。左栏高于窗口时可滚动。</li>
 <li>⑪ 预览正下方是与主窗口相同的<a class="term" href="#screen-tool-settings">工具设置</a>（画笔、选项、对称等）。启用 <a class="term" href="#model-pixel3d-shapes">3D 形状</a>工具时，此处改为显示形状设置。</li>
 <li>⑫ <strong>打开…</strong> 和 <strong>保存…</strong> 用于打开和保存 <code>.chickxel-3d</code> 文件。红色的 <strong>重置</strong> 会先确认，然后清除正面及所有侧面和顶面的绘制，并将省略的面设置（形状和最大厚度）恢复为默认值。大小和深度保持不变，可用撤销恢复。<strong>从绘图<a class="term" href="#screen-tags">标签</a>页导入图像</strong>（仅在打开文档时可用）会用当前帧的图像替换正面，并将侧面和顶面的绘制移到与其重叠最多的面上。</li>
-<li>⑬ <strong>在 3D 中渲染…</strong> 会将方块交给“3D 模型”标签页，其左侧的 <strong>导出为像素</strong> 会把<a class="term" href="#screen-effect-maker-scene">预览画面</a>作为一张图在新标签页中打开（参见<a href="#model-pixel3d-preview">预览与在 3D 中渲染</a>）。</li>
+<li>⑬ <strong>3D 详细设置…</strong> 会将方块交给“3D 模型”标签页，其左侧的 <strong>添加为像素</strong> 会把<a class="term" href="#screen-effect-maker-scene">预览画面</a>作为一张图在新标签页中打开（参见<a href="#model-pixel3d-preview">预览与在 3D 中渲染</a>）。</li>
 <li>⑭ <strong>保存为 3D 文件…</strong> 将当前模型保存为 GLB 文件，窗口保持打开（参见<a href="#model-pixel3d-preview">预览与在 3D 中渲染</a>）。</li>
 <li>⑮ 工具栏底部的立方体按钮是 3D 形状工具（测试版）（参见<a href="#model-pixel3d-shapes">3D 形状</a>）。</li>
 <li>⑯ 在画布下方右侧的 <strong>3D 形状</strong> 列表中选择、编辑或删除形状。</li>
 <li>⑰ 工具栏最上方的两个按钮（侧栏图标、调色板图标）用于折叠或展开左栏（画布、尺寸、省略面、像素清理、轮廓线）和调色板栏（开启 = 展开）。折叠的栏下次打开时仍保持折叠。</li>
-<li>⑱ <strong>导出为像素</strong> 会把预览画面作为一张图在新<a class="term" href="#screen-tabs">文档标签页</a>中打开（参见<a href="#model-pixel3d-preview">预览与在 3D 中渲染</a>）。</li>
+<li>⑱ <strong>添加为像素</strong> 会把预览画面作为一张图在新<a class="term" href="#screen-tabs">文档标签页</a>中打开（参见<a href="#model-pixel3d-preview">预览与在 3D 中渲染</a>）。</li>
 <li>⑲ 画布框标题右侧的小按钮（向外箭头图标）会把该框（正面与露出面列表、展开图）分离为单独的小窗口“画布”。该窗口始终浮在主窗口（若工具已分离为窗口，则为该窗口）之上，切换到其他<a class="term" href="#screen-workspaces">工作区标签页</a>时隐藏，回到此标签页时重新显示。关闭窗口后，它会回到左栏最上方。</li>
 </ul>
 <h4>须知</h4>
@@ -5577,7 +5579,7 @@
 </ul>
 
 <h3 id="model-pixel3d-preview">预览与在 3D 中渲染</h3>
-<p>旋转方块进行检查，然后用 <strong>在 3D 中渲染…</strong> 将其交给“3D 模型”<a class="term" href="#screen-tags">标签</a>页生成<a class="term" href="#screen-timeline">帧</a>，或用 <strong>导出为像素</strong> 将所见画面作为一张图直接在新标签页中打开。</p>
+<p>旋转方块进行检查，然后用 <strong>3D 详细设置…</strong> 将其交给“3D 模型”<a class="term" href="#screen-tags">标签</a>页生成<a class="term" href="#screen-timeline">帧</a>，或用 <strong>添加为像素</strong> 将所见画面作为一张图直接在新标签页中打开。</p>
 <figure class="shot"><img src="../assets/guide/model-pixel3d-preview.png" alt="指向正面画布上右腿的一个格子，该格子、显示黄色方框的 3D 预览、视图按钮、旋转按钮、格子与面数以及“显示面”按钮标记为 1 到 6" width="933" height="729" loading="lazy"><figcaption>指向正面画布上的右腿：① 所指的格子 · ② 3D 预览（黄色方框 = 该格子）· ③ 正面、斜视、侧面、顶面 · ④ 旋转 · ⑤ 格子与面数 · ⑥ 显示面</figcaption></figure>
 <ul class="marks">
 <li>① 鼠标悬停在<a class="term" href="#screen-canvas">画布</a>上时，预览中会以黄色方框显示该画布格子对应的 3D 格子：正面为该位置最前方的格子；侧面或顶面为在该行和深度上从该侧最先到达的格子；空白处则为面所在的位置。旋转模型时方框会跟随。</li>
@@ -5595,15 +5597,15 @@
 <p>左栏中的像素清理和轮廓线，与“导入 3D 模型”中的边缘平滑、颜色、去除半透明、剪影、物体边缘、表面边缘和线条样式相同（参见<a href="#model-pixel">像素清理与轮廓线</a>）。在退出应用前，这些值会作为下次打开窗口时的初始值。</p>
 <h4>在 3D 中渲染</h4>
 <ul>
-<li>点击 <strong>在 3D 中渲染…</strong> 会切换到“3D 模型”标签页（若已分离为窗口，则为该窗口），<a class="term" href="#model-pixel3d">Pixel to 3D</a> 仍留在其标签页中。若 3D 模型标签页中打开了其他模型，会替换为此模型。切换后的画面与本预览相同：尺寸、视角、光照方向和亮度（环境光 50、光照强度 70、无明暗阶数）、正交投影、缩放适应、清理和轮廓线均相同；相机对准的是画布格子的整个包围盒而非模型范围，因此大小和位置也相同。</li>
+<li>点击 <strong>3D 详细设置…</strong> 会切换到“3D 模型”标签页（若已分离为窗口，则为该窗口），<a class="term" href="#model-pixel3d">Pixel to 3D</a> 仍留在其标签页中。若 3D 模型标签页中打开了其他模型，会替换为此模型。切换后的画面与本预览相同：尺寸、视角、光照方向和亮度（环境光 50、光照强度 70、无明暗阶数）、正交投影、缩放适应、清理和轮廓线均相同；相机对准的是画布格子的整个包围盒而非模型范围，因此大小和位置也相同。</li>
 <li>设置好角度、光照、轮廓线和<a class="term" href="#model-frames">转盘</a>后导入，绘制的帧会在以模型命名（例如：狼耳冒险者-3d）的新<a class="term" href="#screen-tabs">文档标签页</a>中打开（参见<a href="#model-frames">帧数</a>）。若在那里用 <strong>打开模型…</strong> 打开模型文件，相机会重新对准模型范围；在这样切换过来的画面中修改的值，不会成为其他 3D 模型导入的初始值。</li>
 <li>没有任何格子时，会显示提示 <strong>还没有格子。请先绘制正面。</strong></li>
 </ul>
 <h4>导出为像素</h4>
-<p>底部按钮行中位于 <strong>保存为 3D 文件…</strong> 和 <strong>在 3D 中渲染…</strong> 之间的 <strong>导出为像素</strong> 会把右侧 3D 预览中显示的画面原样（视角、光照、尺寸、边缘平滑、轮廓线）作为一张图在新文档标签页中打开，并切换到绘图界面。它不经过“导入 3D 模型”，Pixel to 3D 会留在其标签页中，可通过上方标签页返回继续修改。需要其他角度或转盘帧时，请使用 <strong>在 3D 中渲染…</strong>。</p>
+<p>底部按钮行中位于 <strong>保存为 3D 文件…</strong> 和 <strong>3D 详细设置…</strong> 之间的 <strong>添加为像素</strong> 会把右侧 3D 预览中显示的画面原样（视角、光照、尺寸、边缘平滑、轮廓线）作为一张图在新文档标签页中打开，并切换到绘图界面。它不经过“导入 3D 模型”，Pixel to 3D 会留在其标签页中，可通过上方标签页返回继续修改。需要其他角度或转盘帧时，请使用 <strong>3D 详细设置…</strong>。</p>
 <h4>保存为 3D 文件</h4>
 <ul>
-<li>窗口底部 <strong>在 3D 中渲染…</strong> 左侧的 <strong>保存为 3D 文件…</strong> 会将当前模型保存为 GLB（glTF 2.0 二进制）文件，并保持窗口打开。导出的网格与预览相同（一个格子 = 1 单位，原点在中心，+Y 朝上，正面朝 +Z）；格子颜色转为顶点颜色，绘制的 <a class="term" href="#model-pixel3d-shapes">3D 形状</a>转为 PNG 纹理（<a class="term" href="#tools-transform">最近邻</a>过滤），可在 Blender、Unity、Godot 等软件中打开。</li>
+<li>窗口底部 <strong>3D 详细设置…</strong> 左侧的 <strong>保存为 3D 文件…</strong> 会将当前模型保存为 GLB（glTF 2.0 二进制）文件，并保持窗口打开。导出的网格与预览相同（一个格子 = 1 单位，原点在中心，+Y 朝上，正面朝 +Z）；格子颜色转为顶点颜色，绘制的 <a class="term" href="#model-pixel3d-shapes">3D 形状</a>转为 PNG 纹理（<a class="term" href="#tools-transform">最近邻</a>过滤），可在 Blender、Unity、Godot 等软件中打开。</li>
 <li>没有任何格子时不会保存，仅显示提示。</li>
 </ul>
 </section>
@@ -8281,7 +8283,7 @@ tool_timeout_sec = 3600</code></pre>
 
 <section class="doc" id="language">
 <h2>语言</h2>
-<p>Chickxel 内置韩语和英语，以及简体中文、繁体中文、日语、西班牙语、巴西葡萄牙语、德语、法语和俄语。其他语言可以用<a class="term" href="#language-make">翻译 CSV</a> 添加，内置文字也可以用 CSV 修改。更改<a class="term" href="#language-change">界面语言</a>后需要重新启动才会生效。</p>
+<p>Chickxel 内置韩语和英语，以及简体中文、繁体中文、日语、西班牙语、巴西葡萄牙语、德语、法语、俄语和土耳其语。其他语言可以用<a class="term" href="#language-make">翻译 CSV</a> 添加，内置文字也可以用 CSV 修改。更改<a class="term" href="#language-change">界面语言</a>后需要重新启动才会生效。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>页面</th><th>适用场景</th></tr></thead>
 <tbody>

@@ -22,7 +22,7 @@ internal sealed record AnimationImport(string Name, SpriteProject? Project, IRea
 /// 칸: 왼쪽 오브젝트 목록 | 무대 / 재생 줄 · 타임라인 | 오른쪽 인스펙터(선택한 오브젝트 · 장면 · 그림으로 만들기).
 /// 값을 바꾸면: 그 값에 키가 있거나 녹화 중이면 지금 프레임에 키, 아니면 기본값(<see cref="AnimObject.Set"/>). 실행 취소는 장면 사본으로.
 /// </summary>
-internal sealed partial class AnimationEditor : DialogBase
+internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
 {
     private AnimScene _scene = new();
     private readonly Func<Visual, string, bool, AnimationImport?> _loadFile;
@@ -981,6 +981,20 @@ internal sealed partial class AnimationEditor : DialogBase
     private void Undo() => Swap(_undo, _redo);
 
     private void Redo() => Swap(_redo, _undo);
+
+    bool IWorkspaceUndo.UndoStep()
+    {
+        if (_undo.Count == 0) return false;
+        Undo();
+        return true;
+    }
+
+    bool IWorkspaceUndo.RedoStep()
+    {
+        if (_redo.Count == 0) return false;
+        Redo();
+        return true;
+    }
 
     private void Swap(List<AnimScene> from, List<AnimScene> to)
     {

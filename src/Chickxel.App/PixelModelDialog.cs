@@ -12,7 +12,7 @@ namespace Chickxel.App;
 /// (옆면·윗면이면 아래에 흐린 자동 모양, 위에 면이 지나지 않는 줄을 가린 잠긴 레이어) 그린 것을 모델로 옮긴다.
 /// '3D로 그리기'로 닫으면 부른 쪽이 3D 모델 가져오기 창으로 넘긴다. 창을 어떻게 닫든 그린 것은 <see cref="Model"/>에 남는다.
 /// </summary>
-public sealed partial class PixelModelDialog : DialogBase
+public sealed partial class PixelModelDialog : DialogBase, IWorkspaceUndo
 {
     /// <summary>흐린 자동 모양 레이어·가린 줄 레이어의 불투명도.</summary>
     private const byte GuideOpacity = 90, BlockedOpacity = 170;
@@ -64,6 +64,10 @@ public sealed partial class PixelModelDialog : DialogBase
     private readonly ToggleButton _colorOnly;
     /// <summary>'면 표시': 켜면(처음엔 켜짐) 목록에서 고른 면의 3D 테두리를 미리보기에 보인다.</summary>
     private readonly ToggleButton _faceOutline;
+    /// <summary>'3D 원본': 켜면 미리보기를 픽셀로 다듬기 전의 부드러운 3D 모습으로 본다(같은 각도·빛 — 만드는 그림은 그대로 픽셀).</summary>
+    private readonly ToggleButton _smoothView;
+    /// <summary>3D 미리보기 칸 한 변(DIP).</summary>
+    private const int PreviewSide = 330;
     /// <summary>캔버스 옆 작은 도구 막대(메인 도구 막대와 같은 칸 — 글씨·피벗·9-slice는 뺌).</summary>
     private readonly List<ToolSlotButton> _toolSlots = [];
     private readonly ToolOptionsPanel _toolOptions;
@@ -145,7 +149,7 @@ public sealed partial class PixelModelDialog : DialogBase
             ShowCanvas();
         };
         // 목록 ↔ 전개도: 전개도의 캔버스를 누르면 목록에서 고른 것과 같다
-        _net.Picked += index => _list.SelectedIndex = index + 1;
+        _net.Picked += SelectFace;
         // 전개도에서 가리킨 면은 3D 미리보기에도 테두리로
         _net.MarksFor = NetMarks;
         _net.Hovered += index =>
@@ -306,13 +310,20 @@ public sealed partial class PixelModelDialog : DialogBase
         _clear = Ui.Button(VectorIcon.Trash, UiStrings.PixelModel_Clear, (_, _) => ClearCanvas()).Tip(UiStrings.PixelModel_ClearTip);
         _colorOnly = new ToggleButton { Content = Ui.IconLabel(VectorIcon.Brush, UiStrings.PixelModel_ColorOnly) }.Tip(UiStrings.PixelModel_ColorOnlyTip);
         _colorOnly.IsCheckedChanged += (_, _) => ApplyColorOnly();
+        // 옆 아래 화살표: 같이 칠할 면(보이는 면만 · 옆면도 · 반대면도 · 지나는 모든 면)
+        var colorOnly = Ui.WithMenuArrow(_colorOnly, UiStrings.PixelModel_PaintLinkTip, anchor => PopupMenus.Show(anchor, PaintLinkFlyout()));
+        _colorOnly.ContextRequested += (_, e) =>
+        {
+            e.Handled = true;
+            PopupMenus.Show(colorOnly, PaintLinkFlyout());
+        };
         _canvasTitle = Ui.Label("", bold: true);
         _canvasInfo = Ui.InfoBadge("");
         var head = new StackPanel
         {
             Spacing = 4,
             Margin = new Thickness(0, 0, 0, 4),
-            Children = { Ui.Row(_canvasTitle, _canvasInfo), Ui.Row(_undo, _redo, _autoFill, _clear, _colorOnly) },
+            Children = { Ui.Row(_canvasTitle, _canvasInfo), Ui.Row(_undo, _redo, _autoFill, _clear, colorOnly) },
         };
         _guideList = new ListBox { Height = 104 };
         _guideList.SelectionChanged += (_, _) =>
@@ -349,17 +360,12 @@ public sealed partial class PixelModelDialog : DialogBase
         UseEdgeToEdgeLayout();
 
         // ── 오른쪽: 3D 미리보기(3D 모델 가져오기와 같은 돌리기·빛 손잡이) ──
-        _preview = new ModelImportDialog.ModelPreview { SinglePane = true, Width = 330, Height = 330 };
-        // 끄는 쪽으로 모델이 돈다(3D 모델 가져오기와 같음)
-        _preview.Rotated += (dx, dy) =>
+        _preview = new ModelImportDialog.ModelPreview { SinglePane = true, Width = PreviewSide, Height = PreviewSide };
+        // 끄는 쪽으로 모델이 돈다(3D 모델 가져오기와 같음, Shift = 15° 칸)
+        _preview.Angles = () => (_yaw, _pitch, _roll);
+        _preview.Turned += (yaw, pitch, roll) =>
         {
-            _yaw = Wrap(_yaw - dx * 0.5);
-            _pitch = Math.Clamp(_pitch + dy * 0.5, -90, 90);
-            RenderPreview();
-        };
-        _preview.Rolled += degrees =>
-        {
-            _roll = Wrap(_roll + degrees);
+            (_yaw, _pitch, _roll) = (Wrap(yaw), pitch, Wrap(roll));
             RenderPreview();
         };
         _preview.Faced += (yaw, pitch) =>
@@ -386,6 +392,12 @@ public sealed partial class PixelModelDialog : DialogBase
         };
         _faceOutline = new ToggleButton { Content = Ui.IconLabel(VectorIcon.Eye, UiStrings.PixelModel_FaceOutline), IsChecked = true }.Tip(UiStrings.PixelModel_FaceOutlineTip);
         _faceOutline.IsCheckedChanged += (_, _) => UpdateHighlight();
+        _smoothView = new ToggleButton { Content = Ui.IconLabel(VectorIcon.Cube, UiStrings.PixelModel_SmoothView) }.Tip(UiStrings.PixelModel_SmoothViewTip);
+        _smoothView.IsCheckedChanged += (_, _) =>
+        {
+            _preview.Smooth = _smoothView.IsChecked == true;
+            RenderPreview();
+        };
         _summary = Ui.Label("");
         var right = Ui.Group(UiStrings.PixelModel_Preview, new StackPanel
         {
@@ -396,7 +408,7 @@ public sealed partial class PixelModelDialog : DialogBase
                 Ui.Row(Ui.Button(UiStrings.PixelModel_ViewFront, (_, _) => Face(0, 0)), Ui.Button(UiStrings.PixelModel_ViewAngle, (_, _) => Face(30, 20)),
                     Ui.Button(UiStrings.PixelModel_ViewSide, (_, _) => Face(90, 0)), Ui.Button(UiStrings.PixelModel_ViewTop, (_, _) => Face(0, 90)), _spin,
                     Ui.InfoBadge(UiStrings.PixelModel_PreviewHint)),
-                Ui.Row(_faceOutline, _summary),
+                Ui.Row(_faceOutline, _smoothView, _summary),
             },
         });
         right.Margin = new Thickness(4);
@@ -661,6 +673,20 @@ public sealed partial class PixelModelDialog : DialogBase
 
     private void Redo() => Step(redo: true);
 
+    bool IWorkspaceUndo.UndoStep()
+    {
+        if (!_history.CanUndo) return false;
+        Undo();
+        return true;
+    }
+
+    bool IWorkspaceUndo.RedoStep()
+    {
+        if (!_history.CanRedo) return false;
+        Redo();
+        return true;
+    }
+
     private void Step(bool redo)
     {
         if (_project is { IsStrokeActive: true } || (redo ? _history.Redo(_model) : _history.Undo(_model)) is not { } next) return;
@@ -782,7 +808,10 @@ public sealed partial class PixelModelDialog : DialogBase
         var target = face?.Canvas ?? _model.Front;
         if (target.Width != _project.Width || target.Height != _project.Height) return;
         // 채움 ↔ 빔이 바뀐 칸: 맞은편 면과 둘 다 따르는 칸(정한 몫 사이)이 있으면 맞은편도 같이 비우거나 채운다 — 몫이 반반처럼 빈틈없이 나누면 각자 맡은 칸만
+        // 색만 칠하기로 바꾼 색은 고른 대로 다른 면에도(획을 확정할 때 — 그 전 그림과 비교)
+        var old = before ?? (face is null ? _committed.Front : _selected < _committed.Faces.Count ? _committed.Faces[_selected].Canvas : null);
         bool changed = _model.ApplyCanvas(face, cel, before);
+        if (commit && cel is not null && old is not null) changed |= PaintLinked(face, cel, old);
         if (commit)
         {
             // 지운 칸은 벡터 모양에서도 영영 뺀다(다른 그림으로 그 칸을 다시 칠해도 선이 다시 이어지지 않게) — 칸이 다 지워진 모양은 없앰
@@ -868,7 +897,10 @@ public sealed partial class PixelModelDialog : DialogBase
             _list.Items.Add(Item(UiStrings.PixelModel_Front, null, -1, null,
                 _model.FrontShare() is { } frontShare && brushes.TryGetValue(-1, out var frontBrush) ? ShareChip(-1, frontShare, frontBrush) : null));
             int select = 0;
-            for (int i = 0; i < _model.Faces.Count; i++)
+            // 대표 면(뒤·왼쪽·오른쪽·위·아래마다 그 쪽에서 바로 보이는 첫 면)을 정면 다음 위에 모으고, 나머지(같은 쪽의 다른 면·숨은 겹·안쪽 면·3D 도형)는 그 아래 모델 차례로
+            bool Main(PixelModelFace f) => f.Layer == 0 && !f.IsInner && f.First >= 0 && _model.Faces.First(o => o.Side == f.Side && o.Layer == 0 && !o.IsInner && o.First >= 0) == f;
+            var order = Enumerable.Range(0, _model.Faces.Count).OrderBy(i => Main(_model.Faces[i]) ? 0 : 1);
+            foreach (int i in order)
             {
                 var f = _model.Faces[i];
                 string? tip = f.First < 0 ? UiStrings.PixelModel_PaintShapesTip : f.IsVertical
@@ -878,7 +910,7 @@ public sealed partial class PixelModelDialog : DialogBase
                     _model.Share(f) is { } share && brushes.TryGetValue(i, out var brush) ? ShareChip(i, share, brush) : null));
                 if (keep is { } k && f.Side == k.Item1 && f.Number == k.Item2) select = i + 1;
             }
-            _list.SelectedIndex = select;
+            SelectFace(select - 1);
             _selected = select - 1;
         }
         finally
@@ -888,6 +920,10 @@ public sealed partial class PixelModelDialog : DialogBase
         if (_selected != was || keep is not null && SelectedFace is null) ShowCanvas();
         else UpdateNet();
     }
+
+    /// <summary>목록에서 면 <paramref name="index"/>(−1 = 정면)의 줄을 고른다(목록 차례는 면 번호와 다름 — 대표 면이 위).</summary>
+    private void SelectFace(int index)
+        => _list.SelectedItem = _list.Items.OfType<ListBoxItem>().FirstOrDefault(item => item.Tag is int i && i == index) ?? _list.Items.OfType<ListBoxItem>().FirstOrDefault();
 
     private static ListBoxItem Item(string name, string? state, int index, string? tip, Control? chip = null)
     {
@@ -1354,6 +1390,13 @@ public sealed partial class PixelModelDialog : DialogBase
             if (any) mask = new PixelMask(image.Bounds, bits);
         }
         _canvas.GuideRegion = mask;
+        // 3D 도형을 골랐으면 그 도형 테두리만(면 높이·깊이 층·다른 도형 테두리는 숨김)
+        if (HasShapeView && ChosenShape is not null && _project is { } chosenView)
+        {
+            _canvas.GuideSurfaces = ShapeOutlines(chosenView.Width, chosenView.Height, onlySelected: true);
+            ApplyColorOnly();
+            return;
+        }
         // 한 캔버스에 높이가 다른 면이 섞이면 같은 면 줄끼리 같은 색 테두리(덩어리가 맞으면 그 모양 안만)
         List<(PixelMask, Color)>? surfaces = null;
         if (SelectedFace is { } face && _project is { } p && p.Width == face.Canvas.Width && p.Height == face.Canvas.Height)
@@ -1473,6 +1516,90 @@ public sealed partial class PixelModelDialog : DialogBase
         bool Painted(int x, int y) => image.Contains(x, y) && image.Get(x, y).A > 0;
         _canvas.VectorGuides = [.. CurrentGuides.SelectMany((g, i) => g.Remaining(Painted)
             .Select(r => ((IReadOnlyList<System.Numerics.Vector2>)[r.From, r.To], false, i == _selectedGuide)))];
+    }
+
+    /// <summary>색만 칠하기에서 같이 칠할 면.</summary>
+    private static PixelModelPaintLink PaintLink
+    {
+        get => Enum.IsDefined((PixelModelPaintLink)App.Settings.PixelModelPaintLink) ? (PixelModelPaintLink)App.Settings.PixelModelPaintLink : PixelModelPaintLink.Visible;
+        set => App.Settings.PixelModelPaintLink = (int)value;
+    }
+
+    /// <summary>'색만 칠하기' 옆 화살표 팝업: 같이 칠할 면 하나 고르기(고르면 색만 칠하기를 켬).</summary>
+    private Flyout PaintLinkFlyout()
+    {
+        var panel = new StackPanel { Spacing = 2, Children = { Ui.Label(UiStrings.PixelModel_PaintLinkTitle, bold: true) } };
+        foreach (var (link, text, tip) in new[]
+                 {
+                     (PixelModelPaintLink.Visible, UiStrings.PixelModel_PaintLinkVisible, UiStrings.PixelModel_PaintLinkVisibleTip),
+                     (PixelModelPaintLink.Sides, UiStrings.PixelModel_PaintLinkSides, UiStrings.PixelModel_PaintLinkSidesTip),
+                     (PixelModelPaintLink.Opposite, UiStrings.PixelModel_PaintLinkOpposite, UiStrings.PixelModel_PaintLinkOppositeTip),
+                     (PixelModelPaintLink.All, UiStrings.PixelModel_PaintLinkAll, UiStrings.PixelModel_PaintLinkAllTip),
+                 })
+        {
+            var choice = new RadioButton { Content = text, GroupName = "pixelmodel-paintlink", Foreground = AppTheme.TextBrush, IsChecked = PaintLink == link }.Tip(tip);
+            var value = link;
+            choice.IsCheckedChanged += (_, _) =>
+            {
+                if (choice.IsChecked != true) return;
+                PaintLink = value;
+                _colorOnly.IsChecked = true;
+            };
+            panel.Children.Add(choice);
+        }
+        return new Flyout { Placement = PlacementMode.BottomEdgeAlignedLeft, Content = panel };
+    }
+
+    /// <summary>
+    /// 색만 칠하기로 바꾼 칸(<paramref name="old"/> → <paramref name="cel"/>, 둘 다 칠한 칸만)을 고른 다른 면(<see cref="PaintLink"/>)에도 칠한다 — 그 면에서도 칠한 칸만
+    /// (모양은 그대로). 아직 그리지 않은(자동) 면은 먼저 자동 모양을 넣고(<see cref="AutoFill"/>와 같음) 칠한다. 다른 면을 바꿨으면 true.
+    /// </summary>
+    private bool PaintLinked(PixelModelFace? face, PixelImage cel, PixelImage old)
+    {
+        var link = PaintLink;
+        if (_colorOnly.IsChecked != true || link == PixelModelPaintLink.Visible || _built is not { } built || built.Model.Faces.Count != _model.Faces.Count) return false;
+        var builtFace = face is null ? null : built.Model.Faces[_selected];
+        if (builtFace is not null && builtFace.Side != face!.Side) return false;
+        // 그린 면인지 이미 본(또는 자동 모양을 넣은) 면
+        var drawn = new HashSet<int>();
+        var views = new Dictionary<int, PixelImage>();
+        bool any = false;
+        for (int y = 0; y < cel.Height; y++)
+            for (int x = 0; x < cel.Width; x++)
+            {
+                var c = cel.Get(x, y);
+                if (c.A == 0 || !old.Contains(x, y) || old.Get(x, y) is var o && (o.A == 0 || o == c)) continue;
+                foreach (var (fi, tx, ty) in built.Model.LinkedCells(built.Solid, builtFace, x, y, link))
+                {
+                    PixelImage target;
+                    if (fi < 0) target = _model.Front;
+                    else
+                    {
+                        var mine = _model.Faces[fi];
+                        var theirs = built.Model.Faces[fi];
+                        if (mine.Side != theirs.Side || mine.Canvas.Width != theirs.Canvas.Width || mine.Canvas.Height != theirs.Canvas.Height) continue;
+                        target = mine.Canvas;
+                        // 자동 면은 그 칸이 자동 모양 안일 때 처음 한 번 자동 모양을 넣어 둔다(한 칸만 그린 면이 되어 모양이 바뀌지 않게)
+                        if (!drawn.Contains(fi))
+                        {
+                            if (!mine.IsDrawn)
+                            {
+                                var view = views.TryGetValue(fi, out var seen) ? seen : views[fi] = built.Model.View(built.Solid, theirs);
+                                if (!view.Contains(tx, ty) || view.Get(tx, ty).A == 0) continue;
+                                for (int vy = 0; vy < view.Height; vy++)
+                                    for (int vx = 0; vx < view.Width; vx++)
+                                        if (mine.Accepts(vx, vy) && view.Get(vx, vy).A > 0) target.Set(vx, vy, view.Get(vx, vy));
+                                any = true;
+                            }
+                            drawn.Add(fi);
+                        }
+                    }
+                    if (!target.Contains(tx, ty) || target.Get(tx, ty) is var t && (t.A == 0 || t == c)) continue;
+                    target.Set(tx, ty, c);
+                    any = true;
+                }
+            }
+        return any;
     }
 
     /// <summary>'색만 칠하기'를 캔버스 선택으로: 켜져 있으면 파란 테두리 안을 선택(그리기가 그 안으로만), 꺼지면 선택 해제. 그리는 중이면 다음에.</summary>
@@ -1652,8 +1779,11 @@ public sealed partial class PixelModelDialog : DialogBase
     private void RenderPreview()
     {
         var fit = _fit;
-        var settings = Look;
-        _preview.SetOrientation(settings);
+        var look = Look;
+        _preview.SetOrientation(look);
+        // '3D 원본'이면 같은 각도·빛으로 미리보기 칸 크기에 맞춰 부드럽게(겹쳐 그리는 테두리도 이 설정으로 비춤)
+        bool smooth = _smoothView.IsChecked == true;
+        var settings = smooth ? ModelImportDialog.OriginalSettings(look, PreviewSide, 4) : look;
         _preview.SetLightPlane(_lightPlane, _lightFraction, _lightTurn);
         if (_mesh is not { } mesh) return;
         if (_rendering)
@@ -1662,7 +1792,7 @@ public sealed partial class PixelModelDialog : DialogBase
             return;
         }
         _rendering = true;
-        Task.Run(() => ModelRenderer.Render(mesh, settings, fit)).ContinueWith(t => Dispatcher.UIThread.Post(() =>
+        Task.Run(() => smooth ? ModelRenderer.RenderLayers(mesh, settings, fit).Image : ModelRenderer.Render(mesh, settings, fit)).ContinueWith(t => Dispatcher.UIThread.Post(() =>
         {
             _rendering = false;
             if (t.IsCompletedSuccessfully)

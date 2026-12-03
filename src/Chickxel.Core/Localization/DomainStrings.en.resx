@@ -518,6 +518,7 @@
   <data name="Model3D_AddLayer" xml:space="preserve"><value>Add 3D object layer</value></data>
   <data name="Model3D_Transform" xml:space="preserve"><value>Transform 3D object</value></data>
   <data name="Model3D_ChangeModel" xml:space="preserve"><value>Change 3D model</value></data>
+  <data name="Model3D_Pivot" xml:space="preserve"><value>Move 3D pivot</value></data>
   <data name="Model3D_ToPixels" xml:space="preserve"><value>Convert to pixel layer</value></data>
   <data name="Model3D_Corrupt" xml:space="preserve"><value>The stored 3D model is damaged: {error}</value><comment>error = 오류 내용</comment></data>
   <data name="Model3D_Unreadable" xml:space="preserve"><value>Couldn't read the 3D model of "{layer}", so it opens as a picture-only layer: {error}</value><comment>layer = 레이어 이름, error = 오류 내용</comment></data>

@@ -58,15 +58,20 @@ public static partial class ProjectIO
 internal sealed class ModelPoseDto
 {
     public int Layer { get; set; }
-    /// <summary>[이동 X, Y, Z, 회전 X, Y, Z(도), 크기].</summary>
+    /// <summary>[이동 X, Y, Z, 회전 X, Y, Z(도), 크기 X, Y, Z](예전 파일은 크기 하나 — 세 축 같음).</summary>
     public float[] T { get; set; } = [];
 
     public static ModelPoseDto From(int layer, ModelTransform t)
-        => new() { Layer = layer, T = [t.Position.X, t.Position.Y, t.Position.Z, t.Rotation.X, t.Rotation.Y, t.Rotation.Z, t.Scale] };
+        => new() { Layer = layer, T = [t.Position.X, t.Position.Y, t.Position.Z, t.Rotation.X, t.Rotation.Y, t.Rotation.Z, t.Scale.X, t.Scale.Y, t.Scale.Z] };
 
     /// <summary>변형(값 개수가 틀리면 null).</summary>
     public ModelTransform? ToTransform()
-        => T is [var px, var py, var pz, var rx, var ry, var rz, var s]
-            ? new ModelTransform(new Vector3(px, py, pz), new Vector3(rx, ry, rz), s).Sanitized()
-            : null;
+        => T switch
+        {
+            [var px, var py, var pz, var rx, var ry, var rz, var sx, var sy, var sz]
+                => new ModelTransform(new Vector3(px, py, pz), new Vector3(rx, ry, rz), new Vector3(sx, sy, sz)).Sanitized(),
+            [var px, var py, var pz, var rx, var ry, var rz, var s]
+                => new ModelTransform(new Vector3(px, py, pz), new Vector3(rx, ry, rz), new Vector3(s)).Sanitized(),
+            _ => null,
+        };
 }

@@ -23,20 +23,21 @@
 <link rel="alternate" hreflang="de" href="https://chickxel.com/de/download">
 <link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/download">
 <link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/download">
+<link rel="alternate" hreflang="tr" href="https://chickxel.com/tr/download">
 <link rel="alternate" hreflang="id" href="https://chickxel.com/id/download">
 <link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/download">
 <link rel="alternate" hreflang="th" href="https://chickxel.com/th/download">
 <link rel="alternate" hreflang="x-default" href="https://chickxel.com/en/download">
 <link rel="icon" href="assets/icon-256.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=2b33363de1">
+<link rel="stylesheet" href="style.css?v=eb1a2d8a41">
 <script src="/static/analytics.js" defer></script>
 <script>
 // 처음 온 사람은 브라우저 언어로(이 쪽에 없는 언어면 영어). 고른 언어는 기억한다.
 (function () {
   // 검색 엔진은 넘기지 않는다(로봇은 브라우저 언어가 대개 영어라 다른 언어 쪽이 늘 영어로 넘어가 색인되지 않음 — 언어별 쪽은 hreflang으로 알려 줌)
   if (/bot|crawl|spider|slurp|yeti|daum|mediapartners/i.test(navigator.userAgent || '')) return;
-  var langs = ["ko", "en", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de", "pt", "ru", "id", "vi", "th"];
+  var langs = ["ko", "en", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de", "pt", "ru", "tr", "id", "vi", "th"];
   function find(code) {
     code = String(code || '').toLowerCase();
     var want = /^zh-(tw|hk|mo|hant)/.test(code) ? 'zh-hant' : /^zh/.test(code) ? 'zh-hans' : code.split('-')[0];
@@ -84,6 +85,7 @@
 <a class="menu-item" href="de/download.html" data-lang="de" hreflang="de" lang="de"><span>Deutsch</span></a>
 <a class="menu-item" href="pt/download.html" data-lang="pt" hreflang="pt" lang="pt"><span>Português</span></a>
 <a class="menu-item" href="ru/download.html" data-lang="ru" hreflang="ru" lang="ru"><span>Русский</span></a>
+<a class="menu-item" href="tr/download.html" data-lang="tr" hreflang="tr" lang="tr"><span>Türkçe</span></a>
 <a class="menu-item" href="id/download.html" data-lang="id" hreflang="id" lang="id"><span>Bahasa Indonesia</span></a>
 <a class="menu-item" href="vi/download.html" data-lang="vi" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a>
 <a class="menu-item" href="th/download.html" data-lang="th" hreflang="th" lang="th"><span>ไทย</span></a>
@@ -99,7 +101,7 @@
 <main>
 <section class="hero dl-hero">
 <div class="wrap">
-<span class="eyebrow">Download</span>
+<span class="eyebrow" lang="en">Download</span>
 <h1>Chickxel을 받아 주셔서 고맙습니다</h1>
 <p class="lead" id="dl-start" hidden><code id="dl-file"></code> 다운로드가 시작됩니다. 시작되지 않으면 <a id="dl-retry" href="#">다시 받기</a>를 누르세요.</p>
 <p class="lead" id="dl-pick">내 컴퓨터에 맞는 파일을 누르면 다운로드가 시작됩니다. Mac 칩은 Apple 메뉴 → 이 Mac에 관하여에서, Linux의 CPU는 터미널의 <code>uname -m</code>(<code>x86_64</code> = x64, <code>aarch64</code> = ARM64)으로 확인합니다.</p>
@@ -116,7 +118,7 @@
 
 <section class="section dl-os" id="windows">
 <div class="wrap dl-doc">
-<div class="section-title"><span class="eyebrow">Windows</span><h2>처음 실행할 때 파란 경고 창이 뜨면</h2><p>Chickxel은 개인 개발자가 만든 앱이라 아직 코드 서명(Microsoft가 인정하는 게시자 인증서)이 없습니다. 그래서 Windows가 처음 보는 앱을 한 번 막습니다. 파일에 문제가 있다는 뜻은 아닙니다.</p></div>
+<div class="section-title"><span class="eyebrow" lang="en">Windows</span><h2>처음 실행할 때 파란 경고 창이 뜨면</h2><p>Chickxel은 개인 개발자가 만든 앱이라 아직 코드 서명(Microsoft가 인정하는 게시자 인증서)이 없습니다. 그래서 Windows가 처음 보는 앱을 한 번 막습니다. 파일에 문제가 있다는 뜻은 아닙니다.</p></div>
 <p>받은 <code>Chickxel-windows-x64.zip</code>을 우클릭해 <strong>모두 압축 풀기</strong>를 누르고, 풀린 폴더의 <code>Chickxel.exe</code>를 더블클릭합니다.</p>
 <figure class="mock">
 <div class="ss" aria-hidden="true">
@@ -165,7 +167,7 @@
 
 <section class="section dl-os" id="linux">
 <div class="wrap dl-doc">
-<div class="section-title"><span class="eyebrow">Linux</span><h2>Linux에서 실행하기</h2><p>x64·ARM64 데스크톱 Linux(Ubuntu·Fedora·Debian 등)에서 실행됩니다. 따로 설치할 것은 없고, 처음 실행할 때 경고 창도 뜨지 않습니다.</p></div>
+<div class="section-title"><span class="eyebrow" lang="en">Linux</span><h2>Linux에서 실행하기</h2><p>x64·ARM64 데스크톱 Linux(Ubuntu·Fedora·Debian 등)에서 실행됩니다. 따로 설치할 것은 없고, 처음 실행할 때 경고 창도 뜨지 않습니다.</p></div>
 <ol>
 <li>받은 zip을 풀고, 풀린 폴더의 <code>Chickxel</code>을 더블클릭하거나 터미널에서 <code>./Chickxel</code>로 실행합니다.</li>
 <li>실행되지 않으면 파일 속성에서 <strong>프로그램으로 실행 허용</strong>을 켜거나 터미널에서 <code>chmod +x Chickxel</code>을 실행합니다.</li>

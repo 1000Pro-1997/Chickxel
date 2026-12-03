@@ -1,4 +1,5 @@
 using System.Drawing;
+using System.Numerics;
 using Chickxel.Core.Localization;
 using Chickxel.Core.Scene3D;
 
@@ -89,6 +90,40 @@ public sealed partial class SpriteProject
     }
 
     /// <summary>
+    /// 프레임 하나의 변형을 바꾼다(실행취소 한 단계). 그 모습이 레이어 밖으로 나가면 레이어를 그만큼 넓히고(오브젝트는 제자리·제 픽셀 크기 —
+    /// <see cref="ModelObject.Expand"/>) 모든 프레임을 새 크기로 다시 그린다 — 2D 그림처럼 밖으로 나가도 잘리지 않게. 레이어를 줄이지는 않는다.
+    /// </summary>
+    public void SetModelTransformFitted(Layer layer, int frameIndex, ModelTransform transform, string? label = null)
+    {
+        RequireModelLayer(layer);
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual((uint)frameIndex, (uint)_frames.Count, nameof(frameIndex));
+        var model = layer.Model!;
+        var size = layer.PartSize;
+        var t = transform.Sanitized();
+        var area = model.FitArea(t, size);
+        if (area == new Rectangle(Point.Empty, size))
+        {
+            SetModelTransforms(layer, [(frameIndex, t, model.RenderFrame(t, size))], label);
+            return;
+        }
+        var grown = model.Expand(size, area);
+        var transforms = GetModelTransforms(layer);
+        transforms[frameIndex] = t;
+        var images = grown.RenderFrames(transforms, area.Size);
+        _modelPreview = null;
+        Edit(label ?? DomainStrings.Model3D_Transform, ProjectChange.Layers | ProjectChange.Pixels, () =>
+        {
+            layer.Model = grown;
+            layer.PartOffset = new Point(layer.PartOffset.X + area.X, layer.PartOffset.Y + area.Y);
+            layer.PartSize = area.Size;
+            var frame = _frames[frameIndex];
+            if (t == ModelTransform.Identity) frame.ModelPoses.Remove(layer);
+            else frame.ModelPoses[layer] = t;
+            for (int f = 0; f < _frames.Count; f++) _cels[new CelKey(layer, _frames[f], ActiveKey(layer))] = images[f];
+        });
+    }
+
+    /// <summary>
     /// 모델·그리기 설정·크기를 바꾸고 모든 프레임을 다시 그린 그림 <paramref name="images"/>(프레임 차례, 크기 = <paramref name="size"/>, null이면 여기서 그림)로 바꾼다
     /// (실행취소 한 단계). 크기가 바뀌면 레이어 가운데가 제자리에 남는다. 프레임 변형은 그대로.
     /// </summary>
@@ -111,6 +146,29 @@ public sealed partial class SpriteProject
             }
             layer.Model = model;
             for (int f = 0; f < _frames.Count; f++) _cels[new CelKey(layer, _frames[f], ActiveKey(layer))] = images[f];
+        });
+    }
+
+    /// <summary>
+    /// 회전·크기 중심을 <paramref name="pivot"/>(맞춤 범위 가운데에서, 월드 단위)로 옮긴다(실행취소 한 단계). 그림은 그대로 — 프레임마다 변형의 이동을
+    /// 그만큼 고쳐 오브젝트가 제자리에 남는다(새 중심 기준으로 같은 모습).
+    /// </summary>
+    public void SetModelPivot(Layer layer, Vector3 pivot)
+    {
+        RequireModelLayer(layer);
+        var model = layer.Model!;
+        if (!float.IsFinite(pivot.X) || !float.IsFinite(pivot.Y) || !float.IsFinite(pivot.Z) || pivot == model.Pivot) return;
+        var shift = pivot - model.Pivot;
+        _modelPreview = null;
+        Edit(DomainStrings.Model3D_Pivot, ProjectChange.Layers | ProjectChange.Pixels, () =>
+        {
+            layer.Model = model with { Pivot = pivot };
+            // 중심 기준 변형 M(v − c) + c + T가 같게: T' = T + M·d − d (d = 옮긴 만큼)
+            foreach (var frame in _frames)
+            {
+                if (!frame.ModelPoses.TryGetValue(layer, out var t)) continue;
+                frame.ModelPoses[layer] = t with { Position = t.Position + Vector3.Transform(shift, t.Linear) - shift };
+            }
         });
     }
 

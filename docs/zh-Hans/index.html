@@ -24,20 +24,21 @@
 <link rel="alternate" hreflang="de" href="https://chickxel.com/de/">
 <link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/">
 <link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/">
+<link rel="alternate" hreflang="tr" href="https://chickxel.com/tr/">
 <link rel="alternate" hreflang="id" href="https://chickxel.com/id/">
 <link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/">
 <link rel="alternate" hreflang="th" href="https://chickxel.com/th/">
 <link rel="alternate" hreflang="x-default" href="https://chickxel.com/en/">
 <link rel="icon" href="../assets/icon-256.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../style.css?v=2b33363de1">
+<link rel="stylesheet" href="../style.css?v=eb1a2d8a41">
 <script src="/static/analytics.js" defer></script>
 <script>
 // 처음 온 사람은 브라우저 언어로(이 쪽에 없는 언어면 영어). 고른 언어는 기억한다.
 (function () {
   // 검색 엔진은 넘기지 않는다(로봇은 브라우저 언어가 대개 영어라 다른 언어 쪽이 늘 영어로 넘어가 색인되지 않음 — 언어별 쪽은 hreflang으로 알려 줌)
   if (/bot|crawl|spider|slurp|yeti|daum|mediapartners/i.test(navigator.userAgent || '')) return;
-  var langs = ["ko", "en", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de", "pt", "ru", "id", "vi", "th"];
+  var langs = ["ko", "en", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de", "pt", "ru", "tr", "id", "vi", "th"];
   function find(code) {
     code = String(code || '').toLowerCase();
     var want = /^zh-(tw|hk|mo|hant)/.test(code) ? 'zh-hant' : /^zh/.test(code) ? 'zh-hans' : code.split('-')[0];
@@ -85,6 +86,7 @@
 <a class="menu-item" href="../de/index.html" data-lang="de" hreflang="de" lang="de"><span>Deutsch</span></a>
 <a class="menu-item" href="../pt/index.html" data-lang="pt" hreflang="pt" lang="pt"><span>Português</span></a>
 <a class="menu-item" href="../ru/index.html" data-lang="ru" hreflang="ru" lang="ru"><span>Русский</span></a>
+<a class="menu-item" href="../tr/index.html" data-lang="tr" hreflang="tr" lang="tr"><span>Türkçe</span></a>
 <a class="menu-item" href="../id/index.html" data-lang="id" hreflang="id" lang="id"><span>Bahasa Indonesia</span></a>
 <a class="menu-item" href="../vi/index.html" data-lang="vi" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a>
 <a class="menu-item" href="../th/index.html" data-lang="th" hreflang="th" lang="th"><span>ไทย</span></a>
@@ -101,7 +103,7 @@
 <section class="hero">
 <div class="wrap hero-grid">
 <div class="hero-head">
-<span class="eyebrow">Pixel art editor for games</span>
+<span class="eyebrow" lang="en">Pixel art editor for games</span>
 <h1><span class="highlight">像素画编辑器。</span></h1>
 </div>
 <div class="hero-copy">
@@ -126,7 +128,7 @@
 
 <section class="section core" id="core">
 <div class="wrap">
-<div class="section-title"><span class="eyebrow">Key features</span><h2>主要功能</h2><p>最常用的功能，直接看演示。指南中的<a href="guide.html#featured-common">快速上手</a>也有介绍。</p></div>
+<div class="section-title"><span class="eyebrow" lang="en">Key features</span><h2>主要功能</h2><p>最常用的功能，直接看演示。指南中的<a href="guide.html#featured-common">快速上手</a>也有介绍。</p></div>
 <div class="core-grid">
 <a class="core-card" href="guide.html#featured-ai-draw">
 <div class="core-card-head"><h3>用 AI 绘画</h3></div>
@@ -170,7 +172,7 @@
 
 <section class="section alt" id="features">
 <div class="wrap">
-<div class="section-title"><span class="eyebrow">Features</span><h2>功能一览</h2><p>绘制可直接放进游戏的精灵，所需功能一应俱全。</p></div>
+<div class="section-title"><span class="eyebrow" lang="en">Features</span><h2>功能一览</h2><p>绘制可直接放进游戏的精灵，所需功能一应俱全。</p></div>
 <div class="features">
 <div class="card"><span class="num">01</span><h3>直接保存到 Unity</h3><p>每次保存都会写出 PNG 精灵图集和 Unity <code>.meta</code>（含切片和轴心）。可以直接在 Unity 项目文件夹里工作。</p></div>
 <div class="card"><span class="num">02</span><h3>帧 · 图层 · 标签</h3><p>在时间轴上管理帧和图层，用标签划分动画。通过洋葱皮和实时预览检查动作。</p></div>
@@ -187,7 +189,7 @@
 
 <section class="section" id="download">
 <div class="wrap">
-<div class="section-title"><span class="eyebrow">Download</span><h2>下载</h2><p>解压即可运行。有新版本时应用会提醒你并自动更新。</p></div>
+<div class="section-title"><span class="eyebrow" lang="en">Download</span><h2>下载</h2><p>解压即可运行。有新版本时应用会提醒你并自动更新。</p></div>
 <div class="downloads">
 <a class="download" href="download.html?os=windows"><strong>Windows</strong><span>Windows 10/11 · x64</span><span class="get"><svg class="icon" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>下载 zip</span></a>
 <a class="download" href="download.html?os=mac-arm64"><strong>macOS · Apple Silicon</strong><span>M1 或更新 · macOS 12+</span><span class="get"><svg class="icon" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>下载 zip</span></a>

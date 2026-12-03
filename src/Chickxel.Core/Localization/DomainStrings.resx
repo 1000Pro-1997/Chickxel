@@ -526,6 +526,7 @@
   <data name="Model3D_AddLayer" xml:space="preserve"><value>3D 오브젝트 레이어 넣기</value></data>
   <data name="Model3D_Transform" xml:space="preserve"><value>3D 오브젝트 변형</value></data>
   <data name="Model3D_ChangeModel" xml:space="preserve"><value>3D 모델 바꾸기</value></data>
+  <data name="Model3D_Pivot" xml:space="preserve"><value>3D 중심 옮기기</value></data>
   <data name="Model3D_ToPixels" xml:space="preserve"><value>픽셀 레이어로 바꾸기</value></data>
   <data name="Model3D_Corrupt" xml:space="preserve"><value>담은 3D 모델이 손상되었습니다: {error}</value><comment>error = 오류 내용</comment></data>
   <data name="Model3D_Unreadable" xml:space="preserve"><value>"{layer}"의 3D 모델을 읽지 못해 그림만 남은 레이어로 엽니다: {error}</value><comment>layer = 레이어 이름, error = 오류 내용</comment></data>

@@ -34,7 +34,7 @@ SHOTS_SRC = ROOT / "docs" / "assets" / "guide"
 SHOTS_OUT = OUT_DIR / "shots"
 SITE = "https://1000pro-1997.github.io/Chickxel/"
 # 가이드 언어(docs/i18n/guide.csv의 언어 열과 같음). 앱은 화면 언어의 것을 쓰고 없으면 영어(HelpWindow.BookLanguage).
-GUIDE_LANGS = ["en", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de", "pt", "ru"]
+GUIDE_LANGS = ["en", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de", "pt", "ru", "tr"]
 SOURCES = {
     "ko": (ROOT / "docs" / "guide.html", SITE),
     **{lang: (ROOT / "docs" / lang / "guide.html", SITE + lang + "/") for lang in GUIDE_LANGS},

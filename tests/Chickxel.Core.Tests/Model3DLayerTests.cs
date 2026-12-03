@@ -9,7 +9,7 @@ namespace Chickxel.Core.Tests;
 public class Model3DLayerTests
 {
     private static readonly Size CelSize = new(32, 32);
-    private static readonly ModelTransform Turned = new(Vector3.Zero, new Vector3(0, 45, 0), 1);
+    private static readonly ModelTransform Turned = new(Vector3.Zero, new Vector3(0, 45, 0), Vector3.One);
 
     /// <summary>바깥 .bin을 쓰는 glTF 상자(한 변 2, 가운데 원점)를 <paramref name="folder"/>에 쓰고 .gltf 경로를 돌려준다.</summary>
     private static string WriteBox(string folder)
@@ -84,7 +84,7 @@ public class Model3DLayerTests
     [InlineData(10, 90, 0)]
     public void Rotation_survives_a_round_trip_through_the_orientation(float x, float y, float z)
     {
-        var t = new ModelTransform(Vector3.Zero, new Vector3(x, y, z), 1);
+        var t = new ModelTransform(Vector3.Zero, new Vector3(x, y, z), Vector3.One);
         var back = t.WithOrientation(t.Orientation);
         Assert.Equal(x, back.Rotation.X, 0.01f);
         Assert.Equal(y, back.Rotation.Y, 0.01f);
@@ -170,7 +170,8 @@ public class Model3DLayerTests
     {
         using var tmp = new TempDir();
         var (p, layer) = ProjectWithBox(BoxModel(tmp));
-        p.SetModelTransform(layer, 1, Turned with { Position = new Vector3(0.5f, 0, 0), Scale = 0.75f });
+        p.SetModelTransform(layer, 1, Turned with { Position = new Vector3(0.5f, 0, 0), Scale = new Vector3(0.75f, 1.25f, 1) });
+        p.SetModelPivot(layer, new Vector3(0.25f, -0.5f, 0));
         var expected = p.GetModelTransform(layer, 1);
         using var stream = new MemoryStream();
         ProjectIO.Save(p, stream, null);
@@ -183,9 +184,125 @@ public class Model3DLayerTests
         Assert.Equal(p.Layers[p.IndexOf(layer)].Model!.Source.Hash, loaded.Model!.Source.Hash);
         Assert.Equal(ModelTransform.Identity, q.GetModelTransform(loaded, 0));
         Assert.Equal(expected, q.GetModelTransform(loaded, 1));
+        Assert.Equal(new Vector3(0.25f, -0.5f, 0), loaded.Model.Pivot);
         Assert.Equal(Pixels(p, layer, 1), Pixels(q, loaded, 1));
         // 담은 모델로 다시 그려도 같은 그림
         Assert.Equal(Pixels(p, layer, 1), loaded.Model.RenderFrame(expected, CelSize).Pixels);
+    }
+
+    [Fact]
+    public void Moving_the_pivot_keeps_the_object_in_place_and_turns_around_the_new_pivot()
+    {
+        using var tmp = new TempDir();
+        var (p, layer) = ProjectWithBox(BoxModel(tmp));
+        var stretched = new ModelTransform(new Vector3(0.2f, 0, 0), new Vector3(10, 45, -20), new Vector3(1.5f, 0.75f, 1));
+        p.SetModelTransform(layer, 1, stretched);
+        var corner = new Vector3(1, 1, 1);
+        var before = Vector3.Transform(corner, stretched.Matrix(layer.Model!.PivotPoint));
+        var picture = Pixels(p, layer, 1);
+
+        p.SetModelPivot(layer, new Vector3(1, 0, 0));
+
+        var moved = p.GetModelTransform(layer, 1);
+        var after = Vector3.Transform(corner, moved.Matrix(layer.Model!.PivotPoint));
+        Assert.True(Vector3.Distance(before, after) < 1e-4f);
+        Assert.Equal(picture, Pixels(p, layer, 1));
+        // 변형 없는 프레임은 그대로(중심만 바뀜)
+        Assert.Equal(ModelTransform.Identity, p.GetModelTransform(layer, 0));
+        // 새 중심은 돌려도 제자리(그릴 때 픽셀에 맞추는 반 픽셀 안)
+        var pivotAt = layer.Model.ProjectPivot(moved, CelSize);
+        Assert.True(Vector2.Distance(pivotAt, layer.Model.ProjectPivot(moved.WithOrientation(Quaternion.CreateFromYawPitchRoll(1, 0.3f, 0)), CelSize)) < 1);
+        Assert.Equal(new Vector3(1, 0, 0), layer.Model.Pivot);
+
+        p.Undo();
+        Assert.Equal(Vector3.Zero, layer.Model!.Pivot);
+        Assert.Equal(stretched, p.GetModelTransform(layer, 1));
+    }
+
+    [Fact]
+    public void Expanding_the_render_area_keeps_the_object_at_the_same_pixels()
+    {
+        using var tmp = new TempDir();
+        var model = BoxModel(tmp) with { Render = new ModelRenderSettings { Zoom = 0.8f, PanX = 0.1f, OutlineOuter = true } };
+        var picture = model.RenderFrame(Turned, CelSize);
+        var area = new Rectangle(-7, -20, CelSize.Width + 30, CelSize.Height + 25);
+
+        var wide = model.Expand(CelSize, area).RenderFrame(Turned, area.Size);
+
+        Assert.Equal(picture.Pixels.ToArray(), wide.Crop(new Rectangle(7, 20, CelSize.Width, CelSize.Height)).Pixels.ToArray());
+    }
+
+    [Fact]
+    public void Moving_the_object_out_of_the_layer_grows_the_layer_instead_of_cutting_it()
+    {
+        using var tmp = new TempDir();
+        var (p, layer) = ProjectWithBox(BoxModel(tmp));
+        var model = layer.Model!;
+        var offset = layer.PartOffset;
+        var still = Pixels(p, layer, 0);
+        var aside = ModelTransform.Identity with { Position = new Vector3(1.5f, 0, 0) };
+        var whole = model.RenderOverflow(aside, CelSize).Image;
+        int opaque = whole.Pixels.ToArray().Count(c => c.A > 0);
+
+        p.SetModelTransformFitted(layer, 1, aside);
+
+        Assert.True(layer.PartSize.Width > CelSize.Width);
+        Assert.Equal(offset, layer.PartOffset);
+        Assert.Equal(opaque, Pixels(p, layer, 1).Count(c => c.A > 0));
+        // 다른 프레임은 같은 자리·같은 모습(넓힌 만큼 빈자리만 생김)
+        Assert.Equal(still, p.GetCel(layer, p.Frames[0])!.Crop(new Rectangle(Point.Empty, CelSize)).Pixels.ToArray());
+
+        p.Undo();
+        Assert.Equal(CelSize, layer.PartSize);
+        Assert.Equal(still, Pixels(p, layer, 0));
+    }
+
+    [Fact]
+    public void A_scene_made_in_the_app_is_stored_as_glb_and_draws_the_same_shape()
+    {
+        var front = new PixelImage(6, 6);
+        for (int y = 1; y < 5; y++)
+            for (int x = 1; x < 5; x++) front.Set(x, y, new Color32(200, 60, 60));
+        var scene = new PixelModel(front, 4).Build().Scene("box");
+        var direct = ModelObject.Create(ModelSource.FromPixelModel(new PixelModel(front, 4), "box"), new ModelRenderSettings());
+
+        var source = ModelSource.FromScene(scene, "box");
+        var model = ModelObject.Create(source, new ModelRenderSettings());
+
+        Assert.Equal(ModelSourceKind.File, source.Kind);
+        Assert.True(source.Files.ContainsKey(source.MainFile));
+        // 담은 GLB를 다시 읽어 그려도 같은 자리에 같은 수의 칸이 칠해짐
+        var a = model.RenderFrame(ModelTransform.Identity, CelSize).Pixels.ToArray().Select(c => c.A > 0).ToArray();
+        var b = direct.RenderFrame(ModelTransform.Identity, CelSize).Pixels.ToArray().Select(c => c.A > 0).ToArray();
+        Assert.Contains(true, a);
+        Assert.Equal(b, a);
+        // 프로젝트에 담았다 읽어도 같은 원본
+        var back = ModelObjectCodec.FromBytes(ModelObjectCodec.ToBytes(model));
+        Assert.Equal(source.Hash, back.Source.Hash);
+    }
+
+    [Theory]
+    [InlineData(3.4f, -2.2f)]
+    [InlineData(2.6f, 1.5f)]
+    [InlineData(-1.45f, 0.3f)]
+    public void Moving_by_a_fraction_of_a_pixel_only_shifts_the_picture_by_whole_pixels(float px, float py)
+    {
+        using var tmp = new TempDir();
+        var model = BoxModel(tmp) with { Render = new ModelRenderSettings { Yaw = 30, Pitch = 20, Zoom = 0.6f } };
+        var size = new Size(40, 40);
+        var (right, up, back, ppu) = model.ScreenAxes(size);
+        var still = model.RenderFrame(ModelTransform.Identity, size);
+        // 화면으로 (px, py)픽셀 + 앞뒤로 조금 옮김 — 그림은 반올림한 온 픽셀만큼만 밀리고 모양은 같음
+        var moved = model.RenderFrame(ModelTransform.Identity with { Position = (right * px + up * -py) / ppu + back * 0.3f }, size);
+        int sx = (int)MathF.Round(px), sy = (int)MathF.Round(py);
+        Assert.Contains(still.Pixels.ToArray(), c => c.A > 0);
+        for (int y = 0; y < size.Height; y++)
+            for (int x = 0; x < size.Width; x++)
+            {
+                int tx = x + sx, ty = y + sy;
+                if ((uint)tx >= (uint)size.Width || (uint)ty >= (uint)size.Height) continue;
+                Assert.Equal(still.Get(x, y), moved.Get(tx, ty));
+            }
     }
 
     [Fact]

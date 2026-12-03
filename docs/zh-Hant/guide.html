@@ -23,17 +23,18 @@
 <link rel="alternate" hreflang="de" href="https://chickxel.com/de/guide">
 <link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/guide">
 <link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/guide">
+<link rel="alternate" hreflang="tr" href="https://chickxel.com/tr/guide">
 <link rel="alternate" hreflang="x-default" href="https://chickxel.com/en/guide">
 <link rel="icon" href="../assets/icon-256.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../style.css?v=2b33363de1">
+<link rel="stylesheet" href="../style.css?v=eb1a2d8a41">
 <script src="/static/analytics.js" defer></script>
 <script>
 // 처음 온 사람은 브라우저 언어로(이 쪽에 없는 언어면 영어). 고른 언어는 기억한다.
 (function () {
   // 검색 엔진은 넘기지 않는다(로봇은 브라우저 언어가 대개 영어라 다른 언어 쪽이 늘 영어로 넘어가 색인되지 않음 — 언어별 쪽은 hreflang으로 알려 줌)
   if (/bot|crawl|spider|slurp|yeti|daum|mediapartners/i.test(navigator.userAgent || '')) return;
-  var langs = ["ko", "en", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de", "pt", "ru"];
+  var langs = ["ko", "en", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de", "pt", "ru", "tr"];
   function find(code) {
     code = String(code || '').toLowerCase();
     var want = /^zh-(tw|hk|mo|hant)/.test(code) ? 'zh-hant' : /^zh/.test(code) ? 'zh-hans' : code.split('-')[0];
@@ -81,6 +82,7 @@
 <a class="menu-item" href="../de/guide.html" data-lang="de" hreflang="de" lang="de"><span>Deutsch</span></a>
 <a class="menu-item" href="../pt/guide.html" data-lang="pt" hreflang="pt" lang="pt"><span>Português</span></a>
 <a class="menu-item" href="../ru/guide.html" data-lang="ru" hreflang="ru" lang="ru"><span>Русский</span></a>
+<a class="menu-item" href="../tr/guide.html" data-lang="tr" hreflang="tr" lang="tr"><span>Türkçe</span></a>
 </div>
 <div class="menu-sep"></div>
 <a class="menu-item discord" href="https://discord.gg/Avw7aUVxqr" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Discord</a>
@@ -866,7 +868,7 @@
 <div class="table-wrap"><table>
 <thead><tr><th>分頁</th><th>流程</th></tr></thead>
 <tbody>
-<tr><td>像素轉 3D</td><td>第一次開啟時從空白畫布（16×16，深度 16）開始；若目前文件中有正在製作的模型，則開啟該模型。<strong>以 3D 繪製…</strong>會轉到 3D 模型分頁，在那裡匯入後會以新的<a class="term" href="#screen-tabs">文件分頁</a>開啟並回到繪圖畫面。正在製作的模型留在分頁中，可繼續修改。 下方的<strong>從繪圖分頁匯入圖像</strong>會以卡片（圖片與分頁名稱）顯示繪圖分頁中開啟的圖片，並用你選擇的圖片（該分頁中正在顯示的影格，空白邊緣會被裁掉）取代正面。空白或過大的圖片會是灰色卡片，提示中會說明原因。</td></tr>
+<tr><td>像素轉 3D</td><td>第一次開啟時從空白畫布（16×16，深度 16）開始；若目前文件中有正在製作的模型，則開啟該模型。<strong>3D 詳細設定…</strong>會轉到 3D 模型分頁，在那裡匯入後會以新的<a class="term" href="#screen-tabs">文件分頁</a>開啟並回到繪圖畫面。正在製作的模型留在分頁中，可繼續修改。 下方的<strong>從繪圖分頁匯入圖像</strong>會以卡片（圖片與分頁名稱）顯示繪圖分頁中開啟的圖片，並用你選擇的圖片（該分頁中正在顯示的影格，空白邊緣會被裁掉）取代正面。空白或過大的圖片會是灰色卡片，提示中會說明原因。</td></tr>
 <tr><td>3D 模型</td><td>點按<strong>匯入</strong>後，結果會以新的文件分頁開啟，並關閉該工具。</td></tr>
 <tr><td>像素化</td><td>點按<strong>套用</strong>或<strong>加入新分頁</strong>後會回到繪圖畫面。工具只是被隱藏，再次點按其分頁時原圖、候選與最佳化都維持原樣。只有分頁右鍵選單中的<strong>重設工具</strong>會捨棄它們。</td></tr>
 <tr><td>效果製作器</td><td>在分頁中點按<a class="term" href="#screen-effect-maker-scene">預覽場景</a>的<strong>在主編輯器中編輯</strong>時，會切換到繪圖畫面，而不是開啟小預覽視窗。關閉場景分頁或點按 Effect Maker 分頁即可返回。結束 App 時若有未儲存的修改，會先詢問。</td></tr>
@@ -5397,7 +5399,7 @@
 <li>所繪內容會依文件保留到關閉 App 為止，重新開啟即可接續。若要保存，請用視窗底部的 <strong>儲存…</strong> 儲存為 <code>.chickxel-3d</code> 檔，再以 <strong>開啟…</strong> 重新開啟。</li>
 </ul>
 <h4>視窗各部分</h4>
-<figure class="shot"><img src="../assets/guide/model-pixel3d.png" alt="「像素轉 3D」視窗開啟石門正面畫布的畫面，標示 1 到 16：畫布清單、大小、省略的面、色彩面板、工具列、畫布標題列、畫布、直線、3D 預覽、左欄的像素修整與外框線、預覽下方的工具設定、底部按鈕、以 3D 繪製、另存為 3D 檔案、3D 形狀按鈕及 3D 形狀清單" width="1500" height="912" loading="lazy"><figcaption>石門範例的正面畫布：① 畫布清單 · ② 大小 · ③ 省略的面 · ④ 色彩面板 · ⑤ 工具列 · ⑥ 畫布名稱與標題列 · ⑦ 畫布 · ⑧ 直線 · ⑨ 3D 預覽 · ⑩ 像素修整與外框線 · ⑪ 工具設定 · ⑫ 開啟…、儲存…、重設、從繪圖分頁匯入圖像 · ⑬ 以 3D 繪製… · ⑭ 另存為 3D 檔案… · ⑮ 3D 形狀按鈕 · ⑯ 3D 形狀清單 · ⑰ 摺疊按鈕 · ⑱ 匯出為像素 · ⑲ 分離畫布按鈕</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/model-pixel3d.png" alt="「像素轉 3D」視窗開啟石門正面畫布的畫面，標示 1 到 16：畫布清單、大小、省略的面、色彩面板、工具列、畫布標題列、畫布、直線、3D 預覽、左欄的像素修整與外框線、預覽下方的工具設定、底部按鈕、以 3D 繪製、另存為 3D 檔案、3D 形狀按鈕及 3D 形狀清單" width="1500" height="912" loading="lazy"><figcaption>石門範例的正面畫布：① 畫布清單 · ② 大小 · ③ 省略的面 · ④ 色彩面板 · ⑤ 工具列 · ⑥ 畫布名稱與標題列 · ⑦ 畫布 · ⑧ 直線 · ⑨ 3D 預覽 · ⑩ 像素修整與外框線 · ⑪ 工具設定 · ⑫ 開啟…、儲存…、重設、從繪圖分頁匯入圖像 · ⑬ 3D 詳細設定… · ⑭ 另存為 3D 檔案… · ⑮ 3D 形狀按鈕 · ⑯ 3D 形狀清單 · ⑰ 摺疊按鈕 · ⑱ 新增為像素 · ⑲ 分離畫布按鈕</figcaption></figure>
 <ul class="marks">
 <li>① <strong><a class="term" href="#screen-canvas">畫布</a></strong>：正面與各外露面的畫布（依序為正面、背面、左、右、頂面、底面）。右側文字在已繪製的面顯示 <strong>已繪製</strong>，未繪製的面顯示 <strong>自動</strong>；與對面共用空間的面會加上共用<a class="term" href="#screen-tags">標籤</a>。將游標停在某列上，可看到該面涵蓋哪些列或欄。開啟頂列的 <strong><a class="term" href="#model-pixel3d-faces">展開圖</a></strong> 可改以展開圖取代清單（請參閱<a href="#model-pixel3d-faces">正面與外露面</a>）。</li>
 <li>② 變更 <strong>正面</strong> 寬 × 高（1–128）時，正面會以底部中央為基準放大或縮小，側面與頂面的圖也會隨之移動。開啟最後的連結鈕可保持比例。<strong>深度</strong>（1–128）是從正面往後堆疊的格數。</li>
@@ -5411,12 +5413,12 @@
 <li>⑩ 與「匯入 3D 模型」相同的 <strong>像素修整</strong> 和 <strong>外框線</strong> 區塊，位於左欄「省略的面」下方。點選標題列即可收合或展開。左欄高度超過視窗時可捲動。</li>
 <li>⑪ 預覽正下方是與主視窗相同的<a class="term" href="#screen-tool-settings">工具設定</a>（<a class="term" href="#tools-brush">筆刷</a>、選項、對稱等）。開啟 <a class="term" href="#model-pixel3d-shapes">3D 形狀</a>工具時，這裡會改為顯示形狀設定。</li>
 <li>⑫ <strong>開啟…</strong> 和 <strong>儲存…</strong> 用來開啟與儲存 <code>.chickxel-3d</code> 檔案。紅色的 <strong>重設</strong> 會先詢問確認，接著清除正面以及所有側面與上面的繪圖，並將省略的面設定（形狀與最大厚度）恢復為預設值。大小與深度不變，可用「復原」還原。<strong>從繪圖分頁匯入圖像</strong>（僅在開啟文件時可用）會以目前影格的圖片取代正面，並將側面與上面的繪圖移到重疊最多的面上。</li>
-<li>⑬ <strong>以 3D 繪製…</strong> 會將方塊交給「3D 模型」分頁，其左側的 <strong><a class="term" href="#screen-export">匯出</a>為像素</strong> 會把<a class="term" href="#screen-effect-maker-scene">預覽畫面</a>作為一張圖在新分頁中開啟（請參閱<a href="#model-pixel3d-preview">預覽與以 3D 繪製</a>）。</li>
+<li>⑬ <strong>3D 詳細設定…</strong> 會將方塊交給「3D 模型」分頁，其左側的 <strong>新增為像素</strong> 會把<a class="term" href="#screen-effect-maker-scene">預覽畫面</a>作為一張圖在新分頁中開啟（請參閱<a href="#model-pixel3d-preview">預覽與以 3D 繪製</a>）。</li>
 <li>⑭ <strong>另存為 3D 檔案…</strong> 會將目前的模型儲存為 GLB 檔案，視窗維持開啟（請參閱<a href="#model-pixel3d-preview">預覽與以 3D 繪製</a>）。</li>
 <li>⑮ 工具列最下方的立方體按鈕是 3D 形狀工具（測試版）（請參閱<a href="#model-pixel3d-shapes">3D 形狀</a>）。</li>
 <li>⑯ 在右側畫布下方的 <strong>3D 圖形</strong> 清單中選取、編輯或刪除形狀。</li>
 <li>⑰ 工具列最上方的兩個按鈕（側欄圖示、調色盤圖示）用來摺疊或展開左欄（畫布、尺寸、省略面、像素修整、外框線）與調色盤欄（開啟 = 展開）。摺疊的欄位下次開啟時仍會保持摺疊。</li>
-<li>⑱ <strong>匯出為像素</strong> 會把預覽畫面作為一張圖在新<a class="term" href="#screen-tabs">文件分頁</a>中開啟（請參閱<a href="#model-pixel3d-preview">預覽與以 3D 繪製</a>）。</li>
+<li>⑱ <strong>新增為像素</strong> 會把預覽畫面作為一張圖在新<a class="term" href="#screen-tabs">文件分頁</a>中開啟（請參閱<a href="#model-pixel3d-preview">預覽與以 3D 繪製</a>）。</li>
 <li>⑲ 畫布方塊標題右側的小按鈕（向外箭頭圖示）會把該方塊（正面與露出面清單、展開圖）分離為獨立的小視窗「畫布」。該視窗一律浮在主視窗（若工具已分離為視窗，則為該視窗）之上，切換到其他<a class="term" href="#screen-workspaces">工作區分頁</a>時會隱藏，回到此分頁時重新出現。關閉視窗後，它會回到左欄最上方。</li>
 </ul>
 <h4>須知</h4>
@@ -5577,7 +5579,7 @@
 </ul>
 
 <h3 id="model-pixel3d-preview">預覽與以 3D 繪製</h3>
-<p>轉動方塊來檢查，接著使用 <strong>以 3D 繪製…</strong> 將它交給「3D 模型」分頁產生<a class="term" href="#screen-timeline">影格</a>，或使用 <strong><a class="term" href="#screen-export">匯出</a>為像素</strong> 將看到的<a class="term" href="#screen-canvas">畫面</a>作為一張圖直接在新分頁中開啟。</p>
+<p>轉動方塊來檢查，接著使用 <strong>3D 詳細設定…</strong> 將它交給「3D 模型」分頁產生<a class="term" href="#screen-timeline">影格</a>，或使用 <strong>新增為像素</strong> 將看到的<a class="term" href="#screen-canvas">畫面</a>作為一張圖直接在新分頁中開啟。</p>
 <figure class="shot"><img src="../assets/guide/model-pixel3d-preview.png" alt="指向正面畫布右腿的一格，該格、顯示黃色方框的 3D 預覽、檢視按鈕、旋轉按鈕、格數與面數，以及顯示面按鈕標示為 1 至 6" width="933" height="729" loading="lazy"><figcaption>指向正面畫布的右腿：① 指向的格 · ② 3D 預覽（黃色方框 = 該格）· ③ 正面、斜視、側面、上方 · ④ 旋轉 · ⑤ 格數與面數 · ⑥ 顯示面</figcaption></figure>
 <ul class="marks">
 <li>① 將滑鼠移到畫布上時，預覽會以黃色方框顯示該畫布<a class="term" href="#screen-timeline">格</a>所指的 3D 格：正面為該位置最前方的格；側面或上面為從該側沿該列與深度最先碰到的格；空白處則為面應在的位置。轉動模型時也會跟著移動。</li>
@@ -5595,15 +5597,15 @@
 <p>左欄的像素修整與外框線，與「匯入 3D 模型」中的邊緣平滑、顏色、移除半透明、輪廓、物件邊緣、表面邊緣及線條樣式相同（請參閱<a href="#model-pixel">像素修整與外框線</a>）。在關閉應用程式前，這些值會成為下次開啟視窗時的初始值。</p>
 <h4>以 3D 繪製</h4>
 <ul>
-<li>按下 <strong>以 3D 繪製…</strong> 會切換到「3D 模型」分頁（若已分離為視窗，則為該視窗），「<a class="term" href="#model-pixel3d">像素轉 3D</a>」仍留在其分頁中。若 3D 模型分頁中開啟了其他模型，會替換為此模型。切換後的畫面與此預覽相同：尺寸、視角、光線方向與亮度（環境光 50、光線強度 70、無明暗階數）、正交投影、縮放<a class="term" href="#screen-top-bar">符合視窗</a>、修整與外框線皆相同；相機對準的是畫布格子的整個外框而非模型範圍，因此大小與位置也相同。</li>
+<li>按下 <strong>3D 詳細設定…</strong> 會切換到「3D 模型」分頁（若已分離為視窗，則為該視窗），「<a class="term" href="#model-pixel3d">像素轉 3D</a>」仍留在其分頁中。若 3D 模型分頁中開啟了其他模型，會替換為此模型。切換後的畫面與此預覽相同：尺寸、視角、光線方向與亮度（環境光 50、光線強度 70、無明暗階數）、正交投影、縮放<a class="term" href="#screen-top-bar">符合視窗</a>、修整與外框線皆相同；相機對準的是畫布格子的整個外框而非模型範圍，因此大小與位置也相同。</li>
 <li>設定角度、光線、外框線與<a class="term" href="#model-frames">轉盤</a>後匯入，繪製的影格會在以模型命名（例如：狼耳冒險者-3d）的新<a class="term" href="#screen-tabs">文件分頁</a>中開啟（請參閱<a href="#model-frames">影格</a>）。若在該處以 <strong>開啟模型…</strong> 開啟模型檔案，相機會重新對準模型範圍；在這樣切換過來的畫面中修改的值，不會成為其他 3D 模型匯入的初始值。</li>
 <li>沒有任何格子時，會顯示 <strong>尚無任何格子。請先繪製正面。</strong> 訊息</li>
 </ul>
 <h4>匯出為像素</h4>
-<p>下方按鈕列中位於 <strong>另存為 3D 檔案…</strong> 與 <strong>以 3D 繪製…</strong> 之間的 <strong>匯出為像素</strong> 會把右側 3D 預覽中顯示的畫面原樣（視角、光線、尺寸、邊緣平滑、外框線）作為一張圖在新文件分頁中開啟，並切換到繪圖畫面。它不經過「匯入 3D 模型」，「像素轉 3D」會留在其分頁中，可透過上方分頁返回繼續修改。需要其他角度或轉盤影格時，請使用 <strong>以 3D 繪製…</strong>。</p>
+<p>下方按鈕列中位於 <strong>另存為 3D 檔案…</strong> 與 <strong>3D 詳細設定…</strong> 之間的 <strong>新增為像素</strong> 會把右側 3D 預覽中顯示的畫面原樣（視角、光線、尺寸、邊緣平滑、外框線）作為一張圖在新文件分頁中開啟，並切換到繪圖畫面。它不經過「匯入 3D 模型」，「像素轉 3D」會留在其分頁中，可透過上方分頁返回繼續修改。需要其他角度或轉盤影格時，請使用 <strong>3D 詳細設定…</strong>。</p>
 <h4>儲存為 3D 檔案</h4>
 <ul>
-<li>視窗底部 <strong>以 3D 繪製…</strong> 左側的 <strong>另存為 3D 檔案…</strong> 會將目前的模型儲存為 GLB（glTF 2.0 二進位）檔案，且視窗保持開啟。網格與預覽相同（一格 = 1 單位，原點在中心，+Y 朝上，正面為 +Z）；格子顏色會轉為頂點色，繪製過的 <a class="term" href="#model-pixel3d-shapes">3D 形狀</a>則轉為 PNG 貼圖（<a class="term" href="#tools-transform">最近鄰</a>濾鏡），因此可用 Blender、Unity、Godot 等開啟。</li>
+<li>視窗底部 <strong>3D 詳細設定…</strong> 左側的 <strong>另存為 3D 檔案…</strong> 會將目前的模型儲存為 GLB（glTF 2.0 二進位）檔案，且視窗保持開啟。網格與預覽相同（一格 = 1 單位，原點在中心，+Y 朝上，正面為 +Z）；格子顏色會轉為頂點色，繪製過的 <a class="term" href="#model-pixel3d-shapes">3D 形狀</a>則轉為 PNG 貼圖（<a class="term" href="#tools-transform">最近鄰</a>濾鏡），因此可用 Blender、Unity、Godot 等開啟。</li>
 <li>沒有任何格子時，不會儲存，只會顯示訊息。</li>
 </ul>
 </section>
@@ -8281,7 +8283,7 @@ tool_timeout_sec = 3600</code></pre>
 
 <section class="doc" id="language">
 <h2>語言</h2>
-<p>Chickxel 內建韓文和英文，以及簡體中文、繁體中文、日文、西班牙文、巴西葡萄牙文、德文、法文和俄文。其他語言可以用<a class="term" href="#language-make">翻譯 CSV</a> 加入，內建文字也能用 CSV 修改。變更<a class="term" href="#language-change">介面語言</a>後需重新啟動才會套用。</p>
+<p>Chickxel 內建韓文和英文，以及簡體中文、繁體中文、日文、西班牙文、巴西葡萄牙文、德文、法文、俄文和土耳其文。其他語言可以用<a class="term" href="#language-make">翻譯 CSV</a> 加入，內建文字也能用 CSV 修改。變更<a class="term" href="#language-change">介面語言</a>後需重新啟動才會套用。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>頁面</th><th>適用情況</th></tr></thead>
 <tbody>

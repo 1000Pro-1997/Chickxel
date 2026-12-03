@@ -149,6 +149,87 @@ public class PixelModelTests
     }
 
     [Fact]
+    public void Linked_cells_follow_the_same_row_and_depth_onto_the_chosen_faces()
+    {
+        var model = new PixelModel(Arch(), 4);
+        var solid = model.Build();
+        int Index(PixelModelFace f) => model.Faces.ToList().IndexOf(f);
+        var left = model.FacesOf(PixelModelSide.Left).First();
+        var right = model.FacesOf(PixelModelSide.Right).First();
+        var top = model.FacesOf(PixelModelSide.Top).First();
+        var back = model.FacesOf(PixelModelSide.Back).First();
+        // 옆면: 정면 모서리 칸 (0, 0) → 3D 칸 (0, 0, 0)은 왼쪽·위에서도 보임(모서리를 돌아 이어짐), 오른쪽·뒤에서는 안 보임
+        var sides = model.LinkedCells(solid, null, 0, 0, PixelModelPaintLink.Sides).ToList();
+        Assert.Contains((Index(left), left.CanvasPoint(0, 0).X, left.CanvasPoint(0, 0).Y), sides);
+        Assert.Contains((Index(top), top.CanvasPoint(0, 0).X, top.CanvasPoint(0, 0).Y), sides);
+        Assert.DoesNotContain(sides, c => c.Face == Index(right) || c.Face == Index(back));
+        // 둘레가 다 막힌 칸 (1, 1)은 정면에서만 보이므로 옆면은 없음
+        Assert.Empty(model.LinkedCells(solid, null, 1, 1, PixelModelPaintLink.Sides));
+        // 반대면: 같은 줄을 뒤로 — 뒷면 (가로줄 0, 정면 x 0)
+        var opposite = Assert.Single(model.LinkedCells(solid, null, 0, 0, PixelModelPaintLink.Opposite));
+        Assert.Equal((Index(back), back.CanvasPoint(0, 0).X, back.CanvasPoint(0, 0).Y), opposite);
+        Assert.Empty(model.LinkedCells(solid, null, 0, 0, PixelModelPaintLink.Visible));
+        // 모든 면: 막힌 칸이어도 그 칸을 지나는 줄이 닿는 면 — 가로줄 1의 왼쪽·오른쪽, 세로줄 1의 위, 뒤
+        var through = model.LinkedCells(solid, null, 1, 1, PixelModelPaintLink.All).ToList();
+        Assert.Contains((Index(left), left.CanvasPoint(1, 0).X, left.CanvasPoint(1, 0).Y), through);
+        Assert.Contains((Index(right), right.CanvasPoint(1, 0).X, right.CanvasPoint(1, 0).Y), through);
+        Assert.Contains((Index(top), top.CanvasPoint(1, 0).X, top.CanvasPoint(1, 0).Y), through);
+        Assert.Contains(through, c => c.Face == Index(back));
+        // 왼쪽 면에서 칠하면 반대면은 오른쪽(같은 줄·깊이), 옆면에는 정면의 그 칸
+        var (lx, ly) = left.CanvasPoint(0, 0);
+        Assert.Equal((Index(right), right.CanvasPoint(0, 0).X, right.CanvasPoint(0, 0).Y), Assert.Single(model.LinkedCells(solid, left, lx, ly, PixelModelPaintLink.Opposite)));
+        Assert.Contains((-1, 0, 0), model.LinkedCells(solid, left, lx, ly, PixelModelPaintLink.Sides));
+        // 모든 면: 아치 다리 사이의 숨은 왼쪽 면(줄 3)까지 — 오른쪽 다리 바닥 칸 (4, 3)에서
+        var hidden = model.FacesOf(PixelModelSide.Left).ElementAt(1);
+        var all = model.LinkedCells(solid, null, 4, 3, PixelModelPaintLink.All).ToList();
+        Assert.Contains(all, c => c.Face == Index(hidden));
+        Assert.Contains(all, c => c.Face == Index(model.FacesOf(PixelModelSide.Left).First()));
+    }
+
+    [Fact]
+    public void Block_mesh_merges_flat_same_colored_faces_without_cracks()
+    {
+        // 칸마다 색이 조금씩 다른 정면(가운데 구멍) — 같은 색이 이어진 평면만 합쳐짐
+        var front = new PixelImage(10, 8);
+        for (int y = 0; y < 8; y++)
+            for (int x = 0; x < 10; x++)
+                if (!(x is >= 4 and <= 5 && y is >= 3 and <= 5)) front.Set(x, y, x < 5 ? Red : y < 4 ? Blue : Green);
+        var model = new PixelModel(front, 5);
+        var solid = model.Build();
+        var mesh = solid.Mesh();
+        var body = mesh.Primitives[0];
+
+        // 칸 면마다 네모 하나였던 때보다 꼭짓점이 훨씬 적음
+        int faces = 0;
+        for (int z = 0; z < solid.Depth; z++)
+            for (int y = 0; y < solid.Height; y++)
+                for (int x = 0; x < solid.Width; x++)
+                    if (solid.Filled(x, y, z))
+                        foreach (var (dx, dy, dz) in new[] { (-1, 0, 0), (1, 0, 0), (0, -1, 0), (0, 1, 0), (0, 0, -1), (0, 0, 1) })
+                            if (!solid.Filled(x + dx, y + dy, z + dz)) faces++;
+        Assert.True(body.Positions.Length * 4 < faces * 4 / 2, $"{body.Positions.Length} vs {faces * 4}");
+
+        // 틈 없음: 모든 변(자리 둘)이 정확히 두 삼각형에 — 한 번은 이쪽, 한 번은 저쪽 방향으로
+        var edges = new Dictionary<(System.Numerics.Vector3, System.Numerics.Vector3), int>();
+        var idx = body.Indices;
+        for (int t = 0; t < idx.Length; t += 3)
+            for (int e = 0; e < 3; e++)
+            {
+                var a = body.Positions[idx[t + e]];
+                var b = body.Positions[idx[t + (e + 1) % 3]];
+                edges[(a, b)] = edges.GetValueOrDefault((a, b)) + 1;
+            }
+        Assert.All(edges, kv => Assert.Equal(1, edges.GetValueOrDefault((kv.Key.Item2, kv.Key.Item1))));
+
+        // 바깥을 보게 감김: 삼각형 넓이 방향 = 꼭짓점 법선
+        for (int t = 0; t < idx.Length; t += 3)
+        {
+            var n = System.Numerics.Vector3.Cross(body.Positions[idx[t + 1]] - body.Positions[idx[t]], body.Positions[idx[t + 2]] - body.Positions[idx[t]]);
+            Assert.True(System.Numerics.Vector3.Dot(n, body.Normals[idx[t]]) > 0);
+        }
+    }
+
+    [Fact]
     public void A_stepped_ring_outline_has_one_canvas_per_layer_on_each_side()
     {
         // 1px 원 테두리: 줄마다 바깥 칸이 계단처럼 옮겨 가 위아래 줄 덩어리가 겹치지 않아도 왼쪽에서 한꺼번에 보인다
@@ -242,10 +323,11 @@ public class PixelModelTests
     {
         var model = new PixelModel(Front("##"), 1);
         var mesh = model.Build().Mesh();
-        // 칸 두 개가 맞붙은 상자: 겉면 10개 × 삼각형 2개
-        Assert.Equal(20, mesh.TriangleCount);
+        // 칸 두 개가 맞붙은 같은 색 상자: 같은 평면의 칸 면은 하나로 합쳐 겉면 6개 × 삼각형 2개, 꼭짓점은 면마다 넷
+        Assert.Equal(12, mesh.TriangleCount);
+        Assert.Equal(24, mesh.Primitives[0].Positions.Length);
         var scene = model.Build().Scene("test");
-        Assert.Equal(60, scene.Meshes[0].Primitives[0].Indices.Length);
+        Assert.Equal(36, scene.Meshes[0].Primitives[0].Indices.Length);
     }
 
     [Fact]
@@ -712,9 +794,9 @@ public class PixelModelTests
     /// <summary>매끈한 표면의 옆 둘레 꼭짓점(앞·뒤 판 위가 아닌 것)의 정면 좌표 (x, y) — 메시 좌표는 가운데 원점·위가 +Y.</summary>
     private static List<System.Numerics.Vector2> Rim(PixelModel model)
     {
+        // 옆 둘레 = 법선이 옆을 보는 꼭짓점(모서리는 각지므로 앞뒤 면과 꼭짓점을 따로 씀)
         var prim = model.Build().Mesh().Primitives[0];
-        float zf = model.Depth / 2f;
-        return [.. prim.Positions.Where(p => Math.Abs(p.Z) < zf - 0.3f).Select(p => new System.Numerics.Vector2(p.X, p.Y))];
+        return [.. prim.Positions.Where((p, i) => Math.Abs(prim.Normals![i].Z) < 0.3f).Select(p => new System.Numerics.Vector2(p.X, p.Y))];
     }
 
     /// <summary>정면에 곧은 선을 더한다.</summary>
@@ -763,9 +845,12 @@ public class PixelModelTests
         var rim = Rim(model).Select(p => new System.Numerics.Vector2(p.X + 4, 4 - p.Y)).ToList();
         Assert.NotEmpty(rim);
         Assert.All(rim, p => Assert.True(ToOutline(hexagon, p) < 0.2f, $"{p}"));
-        // 비스듬한 두 변 가운데쯤(그림 x − y = ±1)에도 꼭짓점이 있음 — 곧은 비탈
-        Assert.Contains(rim, p => p.X > 3 && p.X < 5 && MathF.Abs(p.X - p.Y - 1) < 0.2f);
-        Assert.Contains(rim, p => p.X > 3 && p.X < 5 && MathF.Abs(p.Y - p.X - 1) < 0.2f);
+        // 비스듬한 두 변(그림 x − y = ±1)은 곧은 비탈 한 면씩: 꼭짓점은 비탈 양 끝에, 법선은 45° 두 쪽
+        Assert.Contains(rim, p => MathF.Abs(p.X - p.Y - 1) < 0.2f);
+        Assert.Contains(rim, p => MathF.Abs(p.Y - p.X - 1) < 0.2f);
+        var sides = model.Build().Mesh().Primitives[0].Normals!;
+        Assert.Contains(sides, n => MathF.Abs(n.X - 0.7071f) < 0.02f && MathF.Abs(n.Y - 0.7071f) < 0.02f);
+        Assert.Contains(sides, n => MathF.Abs(n.X + 0.7071f) < 0.02f && MathF.Abs(n.Y + 0.7071f) < 0.02f);
 
         // 곧은 선이 없으면 칸 그대로의 덩어리(꼭짓점이 모두 반 칸 격자 위)
         var blocky = new PixelModel(front, 3).Build().Mesh().Primitives[0].Positions;
@@ -781,6 +866,109 @@ public class PixelModelTests
     }
 
     [Fact]
+    public void Lined_model_keeps_square_corners_and_few_vertices()
+    {
+        // 곧은 선이 있어도 칸 덩어리의 모서리·꼭짓점은 각지게(둥글게 깎이지 않음), 평평한 면은 꼭짓점을 합쳐 적게
+        var box = Guide(new PixelModel(Front("######", "######", "######", "######"), 3), new PixelModelGuide(new(1.5f, 2.5f), new(4.5f, 2.5f)));
+        var body = box.Build().Mesh().Primitives[0];
+        foreach (var corner in new[] { new System.Numerics.Vector3(3, 2, 1.5f), new System.Numerics.Vector3(-3, -2, -1.5f), new System.Numerics.Vector3(-3, 2, 1.5f) })
+            Assert.Contains(body.Positions, p => System.Numerics.Vector3.Distance(p, corner) < 1e-3f);
+        Assert.All(body.Positions, p => Assert.True(MathF.Abs(MathF.Abs(p.X) - 3) < 1e-3f || MathF.Abs(MathF.Abs(p.Y) - 2) < 1e-3f || MathF.Abs(MathF.Abs(p.Z) - 1.5f) < 1e-3f, $"{p}"));
+        Assert.True(body.Positions.Length <= 6 * 8, $"{body.Positions.Length}");
+        // 면 법선은 축 방향 그대로(모서리에서 섞이지 않음)
+        Assert.All(body.Normals!, n => Assert.True(MathF.Max(MathF.Abs(n.X), MathF.Max(MathF.Abs(n.Y), MathF.Abs(n.Z))) > 0.999f, $"{n}"));
+    }
+
+    /// <summary>점이 닫힌 메시 안인지(살짝 비스듬한 반직선이 삼각형을 홀수 번 지나는지).</summary>
+    private static bool InsideMesh(PosedPrimitive prim, System.Numerics.Vector3 p)
+    {
+        var dir = System.Numerics.Vector3.Normalize(new(1, 0.0123f, 0.0071f));
+        int hits = 0;
+        var idx = prim.Indices;
+        for (int t = 0; t < idx.Length; t += 3)
+        {
+            var a = prim.Positions[idx[t]];
+            var e1 = prim.Positions[idx[t + 1]] - a;
+            var e2 = prim.Positions[idx[t + 2]] - a;
+            var q = System.Numerics.Vector3.Cross(dir, e2);
+            float det = System.Numerics.Vector3.Dot(e1, q);
+            if (MathF.Abs(det) < 1e-9f) continue;
+            var s = p - a;
+            float u = System.Numerics.Vector3.Dot(s, q) / det;
+            if (u < 0 || u > 1) continue;
+            var r = System.Numerics.Vector3.Cross(s, e1);
+            float v = System.Numerics.Vector3.Dot(dir, r) / det;
+            if (v < 0 || u + v > 1) continue;
+            if (System.Numerics.Vector3.Dot(e2, r) / det > 0) hits++;
+        }
+        return hits % 2 == 1;
+    }
+
+    [Fact]
+    public void Lined_model_follows_its_pixels_without_holes()
+    {
+        // 픽셀이 곧 3D: 선이 칠한 칸이 아닌 칠한 칸은 모두 3D 안, 선에서 먼 빈 칸은 모두 밖 — 선이 바꾸는 곳은 선 칸뿐
+        var shapes = new List<(PixelImage Front, List<(int X, int Y)> Cells, PixelModelGuide Line)>();
+        // 오른쪽 위를 계단으로 깎은 덩어리, 계단 칸을 따라 45° 선
+        var stair = new PixelImage(12, 10);
+        var stairCells = new List<(int X, int Y)>();
+        for (int y = 0; y < 10; y++)
+            for (int x = 0; x < 12; x++)
+                if (x <= y + 2) stair.Set(x, y, Red);
+        for (int k = 0; k < 8; k++) stairCells.Add((k + 2, k));
+        shapes.Add((stair, stairCells, new PixelModelGuide(new(2.5f, 0.5f), new(9.5f, 7.5f), 1, stairCells)));
+        // 윗변이 완만한 계단(두 칸씩)인 덩어리, 그 계단을 따라 완만한 선
+        var shallow = new PixelImage(14, 9);
+        var shallowCells = new List<(int X, int Y)>();
+        for (int x = 0; x < 14; x++)
+        {
+            int top = 7 - x / 2;
+            shallowCells.Add((x, top));
+            for (int y = top; y < 9; y++) shallow.Set(x, y, x % 3 == 0 ? Blue : Red);
+        }
+        shapes.Add((shallow, shallowCells, new PixelModelGuide(new(0.5f, 7.5f), new(13.5f, 1.5f), 1, shallowCells)));
+        // 떨어진 두 덩어리 + 따로 그은 한 칸 두께 대각선
+        var apart = new PixelImage(16, 12);
+        for (int y = 2; y < 10; y++)
+            for (int x = 10; x < 15; x++) apart.Set(x, y, Green);
+        var (diagCells, diag) = Diagonal(apart, 0, 2, 8);
+        shapes.Add((apart, diagCells, diag));
+
+        foreach (var (front, cells, line) in shapes)
+        {
+            var model = Guide(new PixelModel(front, 4), line);
+            var solid = model.Build();
+            var body = solid.Mesh().Primitives[0];
+            var lineCells = cells.ToHashSet();
+            for (int z = 0; z < solid.Depth; z++)
+                for (int y = 0; y < solid.Height; y++)
+                    for (int x = 0; x < solid.Width; x++)
+                    {
+                        var center = new System.Numerics.Vector3(x + 0.5f - solid.Width / 2f, solid.Height / 2f - y - 0.5f, solid.Depth / 2f - z - 0.5f);
+                        bool nearLine = lineCells.Any(c => Math.Max(Math.Abs(c.X - x), Math.Abs(c.Y - y)) <= 1);
+                        if (solid.Filled(x, y, z) && !lineCells.Contains((x, y)))
+                            Assert.True(InsideMesh(body, center), $"구멍: 칸 ({x}, {y}, {z})");
+                        else if (front.Get(x, y).A == 0 && !nearLine)
+                            Assert.False(InsideMesh(body, center), $"빈 칸이 참: ({x}, {y}, {z})");
+                    }
+        }
+    }
+
+    [Fact]
+    public void Lined_model_mesh_is_closed()
+    {
+        // 비탈이 있는 모양도 틈 없이 닫힘(모든 변이 반대 방향으로 한 번씩)
+        var front = new PixelImage(8, 8);
+        var (_, line) = Diagonal(front, 0, 0, 8);
+        var slope = Guide(new PixelModel(front, 3), line).Build().Mesh().Primitives[0];
+        var edges = new HashSet<(System.Numerics.Vector3, System.Numerics.Vector3)>();
+        for (int t = 0; t < slope.Indices.Length; t += 3)
+            for (int e = 0; e < 3; e++)
+                Assert.True(edges.Add((slope.Positions[slope.Indices[t + e]], slope.Positions[slope.Indices[t + (e + 1) % 3]])));
+        Assert.All(edges, e => Assert.Contains((e.Item2, e.Item1), edges));
+    }
+
+    [Fact]
     public void Line_along_a_staircase_edge_makes_that_edge_a_straight_slope()
     {
         // 한 칸씩 계단진 아래 왼쪽 반 삼각형의 빗변 칸(x = y)에 곧은 선: 빗변 바깥이 육각형의 비스듬한 변(그림 x − y = 1)
@@ -788,9 +976,47 @@ public class PixelModelTests
         var cells = Enumerable.Range(0, 10).Select(k => (k, k)).ToList();
         var model = Guide(new PixelModel(Front(rows), 3), new PixelModelGuide(new(0.5f, 0.5f), new(9.5f, 9.5f), 1, cells));
         // 메시 x = 그림 x − 5, y = 5 − 그림 y
-        var slope = Rim(model).Select(p => new System.Numerics.Vector2(p.X + 5, 5 - p.Y)).Where(p => p.X > 2 && p.X < 8 && p.X - p.Y > 0).ToList();
+        var slope = Rim(model).Select(p => new System.Numerics.Vector2(p.X + 5, 5 - p.Y)).Where(p => p.X > 0.5f && p.X < 9.5f && p.X - p.Y > 0.5f).ToList();
         Assert.NotEmpty(slope);
         Assert.All(slope, p => Assert.InRange(p.X - p.Y, 1 - 0.2, 1 + 0.2));
+        // 계단이 아닌 곧은 비탈 한 면(45°)
+        Assert.Contains(model.Build().Mesh().Primitives[0].Normals!, n => MathF.Abs(n.X - 0.7071f) < 0.02f && MathF.Abs(n.Y - 0.7071f) < 0.02f);
+    }
+
+    [Fact]
+    public void Painted_cells_on_the_filled_side_of_a_shallow_line_stay_solid()
+    {
+        // 완만한 곧은 선(ㄱ자로 이은 칸)을 아래 가장자리로 둔 덩어리: 선 안쪽(위)의 칠한 칸은 빈틈 없이 안이어야(선 띠 밖이어도)
+        var front = new PixelImage(12, 14);
+        var (a, b) = ((X: 1, Y: 6), (X: 9, Y: 9));
+        var cells = new List<(int X, int Y)> { a };
+        for (var at = a; at != b;)
+        {
+            // ㄱ자 잇기: 선에 더 가까워지는 쪽으로 가로나 세로 한 칸
+            (int X, int Y) right = (at.X + 1, at.Y), down = (at.X, at.Y + 1);
+            at = at.X == b.X ? down : at.Y == b.Y ? right : Off(right) <= Off(down) ? right : down;
+            cells.Add(at);
+        }
+        foreach (var (x, y) in cells)
+            for (int yy = 1; yy <= y; yy++) front.Set(x, yy, Red);
+        var guide = new PixelModelGuide(new(a.X + 0.5f, a.Y + 0.5f), new(b.X + 0.5f, b.Y + 0.5f), 1, cells);
+
+        var field = ProfileField.From(front, null, [guide], 4);
+
+        var ab = guide.B - guide.A;
+        var n = System.Numerics.Vector2.Normalize(new System.Numerics.Vector2(ab.Y, -ab.X)); // 선에서 위(칠한 쪽)
+        for (int y = 0; y < front.Height; y++)
+            for (int x = 0; x < front.Width; x++)
+                for (float sy = 0.15f; sy < 1; sy += 0.35f)
+                    for (float sx = 0.15f; sx < 1; sx += 0.35f)
+                    {
+                        var p = new System.Numerics.Vector2(x + sx, y + sy);
+                        // 칠한 칸 안이고 선 띠 바깥 가장자리보다 안쪽이면 안
+                        if (front.Get(x, y).A == 0 || System.Numerics.Vector2.Dot(p - guide.A, n) < -0.45f) continue;
+                        Assert.True(field.Sample(p.X, p.Y) < 0, $"({p.X}, {p.Y})");
+                    }
+
+        float Off((int X, int Y) c) => Math.Abs((c.X - a.X) * (b.Y - a.Y) - (c.Y - a.Y) * (b.X - a.X));
     }
 
     [Fact]

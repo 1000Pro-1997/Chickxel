@@ -609,11 +609,12 @@ public sealed partial class PixelModelDialog
         return any ? new PixelMask(bounds, bits) : null;
     }
 
-    private List<(PixelMask, Color)> ShapeOutlines(int width, int height)
+    /// <summary>도형마다 지금 보는 쪽 테두리(고른 도형은 노랑). <paramref name="onlySelected"/>면 고른 도형 것만.</summary>
+    private List<(PixelMask, Color)> ShapeOutlines(int width, int height, bool onlySelected = false)
     {
         var list = new List<(PixelMask, Color)>();
         for (int i = 0; i < _model.Primitives.Count; i++)
-            if (Silhouette(_model.Primitives[i], width, height, ShapeView) is { } mask)
+            if ((!onlySelected || i == _selectedShape) && Silhouette(_model.Primitives[i], width, height, ShapeView) is { } mask)
                 list.Add((mask, i == _selectedShape ? AppTheme.FavoriteColor : Color.FromRgb(235, 235, 240)));
         return list;
     }

@@ -1153,7 +1153,11 @@ public sealed partial class PixelCanvas : Control
                 }
             }
             if (partComposite) DrawPartComposite(g, bmp, partFrameIndex);
-            else if (partView && partFrame) DrawPartFrame(g, bmp);
+            else if (partView && partFrame)
+            {
+                DrawPartFrame(g, bmp);
+                if (!peek && _outsideView != OutsideImageView.Hidden) DrawPartOutside(g, partFrameIndex);
+            }
             else if (partView) DrawBitmapAt(g, bmp, 0, 0, W, H, checker: false);
             else if (_focusLayer && !peek && dragged is null && _ctx.Project is { Layers.Count: > 1 }) DrawFocused(g, bmp, frame);
             else DrawImageAt(g, bmp, 0, 0);
@@ -1196,6 +1200,7 @@ public sealed partial class PixelCanvas : Control
         if (_ctx.IsTransforming) { if (!_peekPrevious) DrawTransform(g); }
         else if (_ctx.Selection.HasSelection) DrawSelection(g);
         if (_ctx.IsModelSelected && !_ctx.IsTransforming && !_peekPrevious) DrawModelGizmo(g);
+        if (!_peekPrevious) DrawMoveGizmo(g);
         DrawWandPreview(g);
         if (_drag == DragMode.Lasso) DrawLasso(g);
         if (_drag == DragMode.Gradient) DrawGradientGuide(g);
@@ -1274,7 +1279,7 @@ public sealed partial class PixelCanvas : Control
         for (int i = 0; i < p.Layers.Count; i++)
         {
             var layer = p.Layers[i];
-            if (layer.Kind is not (LayerKind.Normal or LayerKind.Tilemap)) continue;
+            if (layer.Kind is not (LayerKind.Normal or LayerKind.Tilemap or LayerKind.Part)) continue;
             bool current = i == _ctx.CurrentLayer, visible = p.IsLayerVisible(i);
             if (!visible && !current) continue;
             if (OutsideOf(p, i, layer, current) is not { } o) continue;
@@ -1328,6 +1333,13 @@ public sealed partial class PixelCanvas : Control
             return _ctx.WithTileClock(() => p.GetCelOverflow(index, frame), current ? layer : null) is { } tiles ? (tiles.Image, tiles.Origin) : null;
         if (current && _drag == DragMode.MoveLayer && _moveFull is { } full)
             return (full.Image, new Point(full.Origin.X + _lastPx.X - _startPx.X, full.Origin.Y + _lastPx.Y - _startPx.Y));
+        if (layer.IsPart)
+        {
+            // 자리 있는 레이어(3D 레이어 포함): 캔버스 밖으로 나간 셀을 일반 레이어처럼(셀 전체를 넘기고 캔버스 안은 잘라 그림)
+            var rect = FrameRectOf(layer);
+            if (new Rectangle(0, 0, p.Width, p.Height).Contains(rect)) return null;
+            return p.GetCel(layer, p.Frames[frame]) is { } partCel ? (partCel, rect.Location) : null;
+        }
         var cel = current && EditsOutside ? p.GetCelOverflowLive(index, frame) : p.GetCelOverflow(index, frame);
         return cel is { } c ? (c.Image, c.Origin) : null;
     }
@@ -1489,6 +1501,23 @@ public sealed partial class PixelCanvas : Control
     }
 
     /// <summary>
+    /// 부위 화면의 캔버스 밖: 효과 그림은 프레임 크기라 캔버스 밖으로 나간 부위 셀이 잘리므로, 그 부분은 셀 그대로 캔버스 밖 그림 보기대로(일반 레이어의 캔버스 밖과 같음) 그린다.
+    /// </summary>
+    private void DrawPartOutside(DrawingContext g, int frame)
+    {
+        if (_ctx.Project is not { } p || _ctx.CurrentPart is not { } part || frame >= p.Frames.Count) return;
+        var at = p.GetPartOffset(part, frame);
+        var canvas = new Rectangle(-at.X, -at.Y, p.Width, p.Height);
+        if (canvas.Contains(new Rectangle(Point.Empty, part.PartSize)) || _ctx.CelBitmap(_ctx.CurrentLayer, frame) is not { } cel) return;
+        var outside = new GeometryGroup { FillRule = FillRule.EvenOdd };
+        outside.Children.Add(new RectangleGeometry(new Rect(Bounds.Size)));
+        outside.Children.Add(new RectangleGeometry(ToRect(ImageToScreen(canvas))));
+        using (g.PushGeometryClip(outside))
+        using (g.PushOpacity(OutsideOpacity))
+            DrawBitmapAt(g, cel, 0, 0, part.PartSize.Width, part.PartSize.Height, checker: false);
+    }
+
+    /// <summary>
     /// 그룹에 효과가 있는 부위 화면: 프레임 합성(<paramref name="composite"/> — 그룹 효과가 부위를 모두 합친 그림에 든 모습)을 부위 위치만큼 옮겨
     /// 프레임 칸 체커 위에 그리고 프레임 경계를 점선으로.
     /// </summary>
@@ -1502,7 +1531,6 @@ public sealed partial class PixelCanvas : Control
         g.DrawRectangle(null, FrameBoundsPen, new Rect(r.X - 0.5, r.Y - 0.5, r.Width + 1, r.Height + 1));
     }
 
-    /// <summary>자식 배치 화면에서 끄는 자식을 옮긴 자리에 그린다(조상·자식 불투명도 반영).</summary>
     /// <summary>자식 배치 화면에서 끄는 레이어를 옮긴 자리에 그린다(조상·자식 불투명도 반영). 자식을 배치하는 부모면 자손까지 합친 그림째.</summary>
     private void DrawDraggedPart(DrawingContext g, Layer part, int frame)
     {
@@ -2345,6 +2373,7 @@ public sealed partial class PixelCanvas : Control
         _dragMoved = false;
         var px = ScreenToPixel(loc);
         _startPx = _lastPx = px;
+        _moveGizmoDrag = false;
         e.Handled = true;
 
         if (button == MouseButton.Middle || (button == MouseButton.Left && KeyState.IsDown(Key.Space)))
@@ -2381,9 +2410,13 @@ public sealed partial class PixelCanvas : Control
         }
         if (_ctx.IsArrangeParentSelected)
         {
-            // 그룹 화면: 9-slice 도구로 부위의 초록 선을 잡으면 그 선을, 아니면 어떤 도구든 부위 배치.
+            // 그룹 화면: 9-slice 도구로 부위의 초록 선을 잡으면 그 선을, 이동 도구면 그룹 전체(자손째), 아니면 어떤 도구든 부위 배치.
             if (button == MouseButton.Left && _ctx.Tool == ToolKind.Slice && BeginSliceDrag(loc)) { }
-            else if (button == MouseButton.Left && _ctx.Tool == ToolKind.Move) BeginMoveGroup();
+            else if (button == MouseButton.Left && _ctx.Tool == ToolKind.Move)
+            {
+                BeginMoveGizmo(loc);
+                BeginMoveGroup();
+            }
             else if (button == MouseButton.Left) BeginArrange(px, e.ClickCount);
             if (_drag is DragMode.Arrange or DragMode.Slice) e.Pointer.Capture(this);
             return;
@@ -2494,6 +2527,7 @@ public sealed partial class PixelCanvas : Control
             case ToolKind.Move:
                 // 우클릭 끌기 = 그림만 옮기기(레이어 피벗은 제자리), 왼쪽은 피벗도 함께.
                 _moveKeepPivot = button == MouseButton.Right;
+                BeginMoveGizmo(loc);
                 if (_ctx.Selection.HasSelection) BeginMoveSelection();
                 else if (!BeginMoveText()) BeginMoveLayer();
                 break;
@@ -2544,14 +2578,18 @@ public sealed partial class PixelCanvas : Control
             InvalidateVisual();
         }
         if (Math.Abs(loc.X - _dragStartScreen.X) + Math.Abs(loc.Y - _dragStartScreen.Y) > 3) _dragMoved = true;
+        // 이동 도구: 잡은 축 손잡이(또는 Shift)대로 한 축에 묶음
+        px = ConstrainMovePx(px);
 
         switch (_drag)
         {
             case DragMode.None:
                 if (_ctx.IsArrangeParentSelected) UpdateHoverPart(px);
                 if (_ctx.IsTilemapSelected) UpdateTileHover(px);
+                if (_ctx.IsModelSelected) UpdateModelHover(loc);
                 UpdateCurvePenHover(loc);
                 UpdateCursor(px);
+                UpdateMoveHover(loc);
                 return;
             case DragMode.CurvePen:
                 ContinueCurvePen(loc);
@@ -3629,7 +3667,6 @@ public sealed partial class PixelCanvas : Control
         return true;
     }
 
-    /// <summary>마우스 아래 부위를 강조한다. 고른 부위가 그 자리에 겹쳐 있으면 그것(누르면 끌거나 아래로 넘어갈 부위)을 보인다.</summary>
     /// <summary>마우스 아래 부위를 강조한다. 고른 부위가 그 자리에 겹쳐 있으면 그것(누르면 끌거나 아래로 넘어갈 부위)을 보인다. 이동 도구면 그룹 전체가 대상이라 강조하지 않는다.</summary>
     private void UpdateHoverPart(Point px)
     {

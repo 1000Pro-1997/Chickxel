@@ -1625,7 +1625,7 @@ Remove it from that command and assign it here?</value></data>
   <data name="S_TimelinePanel_TagDialog_DF0CF7BD36" xml:space="preserve"><value>Tag "{0}" already exists.</value></data>
   <data name="S_TimelinePanel_TimelinePanel_7AE6DC18E2" xml:space="preserve"><value>Timeline</value></data>
   <data name="S_TimelinePanel_TurnOffGroupLayout_B5D4ABA3A0" xml:space="preserve"><value>Child auto layout off for "{0}" — children stay where they are</value></data>
-  <data name="S_ToolOptionsPanel_Refresh_00F0C73AC7" xml:space="preserve"><value>Moves the selection if any, otherwise the entire current cel.</value></data>
+  <data name="S_ToolOptionsPanel_Refresh_00F0C73AC7" xml:space="preserve"><value>Moves the selection if any, otherwise the entire current cel. Drag the X (red) or Y (green) arrow to move along that axis only; Shift = only the axis you moved most.</value></data>
   <data name="S_ToolOptionsPanel_Refresh_147A90B5B7" xml:space="preserve"><value>Drag to select a rectangle (Shift while dragging: square). Hold Shift as you press to add to the selection, Alt to subtract, Shift+Alt to keep only the overlap. Drag inside to move, Enter to drop. M: next selection tool.</value></data>
   <data name="S_ToolOptionsPanel_Refresh_2AA5BFEE57" xml:space="preserve"><value>Tool settings · {0}</value></data>
   <data name="S_ToolOptionsPanel_Refresh_5A8AEEEBD3" xml:space="preserve"><value>Brush</value></data>
@@ -4959,6 +4959,11 @@ Brightness is measured the way the eye sees it (linear luminance), so blue, red 
   <data name="Pixelate_Quick_RemoveBg" xml:space="preserve"><value>Remove background</value></data>
   <data name="Model_Title" xml:space="preserve"><value>Import 3D model</value></data>
   <data name="Model_Import" xml:space="preserve"><value>Import</value></data>
+  <data name="Model_ConvertPixels" xml:space="preserve"><value>Convert to 2D pixels</value></data>
+  <data name="Model_ConvertPixelsTip" xml:space="preserve"><value>Draws every frame as pixel art with the current settings (angle, light, pixel cleanup, outline, frames) and opens it in a new document tab. This feature is in beta.</value></data>
+  <data name="Model_SaveGlbTip" xml:space="preserve"><value>Saves the current model as a GLB file. A GLB you opened is copied as is; other formats and Pixel to 3D models are converted to GLB with meshes, materials and textures (rigs and animations are left out).</value></data>
+  <data name="Model_AddLayerTip" xml:space="preserve"><value>Adds the current model to the current document as a 3D object layer with these settings (size, angle, light, cleanup, outline). The model file and its side files are stored inside the project.</value></data>
+  <data name="Model_AddPixelsTip" xml:space="preserve"><value>Draws one still image as pixel art with the current settings (size, angle, light, cleanup, outline) and opens it in a new document tab. This window stays open.</value></data>
   <data name="Model_Size" xml:space="preserve"><value>Size</value></data>
   <data name="Model_Angle" xml:space="preserve"><value>View angle</value></data>
   <data name="Model_Yaw" xml:space="preserve"><value>Horizontal</value></data>
@@ -4998,7 +5003,7 @@ Brightness is measured the way the eye sees it (linear luminance), so blue, red 
   <data name="Model_Fps" xml:space="preserve"><value>Frames per second</value></data>
   <data name="Model_MaxFrames" xml:space="preserve"><value>Max</value></data>
   <data name="Model_PlayTip" xml:space="preserve"><value>Play/pause the preview</value></data>
-  <data name="Model_PreviewHint" xml:space="preserve"><value>Drag model: orbit · Drag rings: angle/roll · Click an axis: face it · Drag sun: light direction (front/back: light slider) · Wheel: zoom the view (right-drag to move while zoomed)</value></data>
+  <data name="Model_PreviewHint" xml:space="preserve"><value>Drag model: orbit · Drag rings: angle/roll (Shift: 15° steps) · Click an axis: face it · Drag sun: light direction (front/back: light slider, Shift: snap to 45° steps) · Wheel: zoom the view (right-drag to move while zoomed)</value></data>
   <data name="Model_Original" xml:space="preserve"><value>Original model</value></data>
   <data name="Model_PixelResult" xml:space="preserve"><value>Pixel result</value></data>
   <data name="Model_Summary" xml:space="preserve"><value>{name}: triangles {triangles} · materials {materials} · animations {animations}</value></data>
@@ -5407,11 +5412,11 @@ How to earn XP
   <data name="StoreDownload_Done" xml:space="preserve"><value>Downloaded from the store: {0} {1}. Select the effect in the effects window's effect list and press Update to switch to the latest source.</value></data>
   <data name="StoreDownload_NotFound" xml:space="preserve"><value>Couldn't find this effect in the store (it may have been taken down).</value></data>
   <data name="PixelModel_Title" xml:space="preserve"><value>Pixel to 3D</value></data>
-  <data name="PixelModel_Render" xml:space="preserve"><value>Render in 3D…</value></data>
+  <data name="PixelModel_Render" xml:space="preserve"><value>Detailed 3D settings…</value></data>
   <data name="PixelModel_ExportGlb" xml:space="preserve"><value>Save as 3D file…</value></data>
   <data name="PixelModel_ExportGlbTip" xml:space="preserve"><value>Saves the current model as a 3D file (GLB, glTF 2.0) that opens in 3D apps such as Blender, Unity and Godot. One cell is one unit and cell colors are stored as vertex colors.</value></data>
-  <data name="PixelModel_ExportPixels" xml:space="preserve"><value>Export as pixels</value></data>
-  <data name="PixelModel_ExportPixelsTip" xml:space="preserve"><value>Opens a single pixel image of exactly what the 3D preview shows (view angle, light, size, edge smoothing and outline) in a new document tab. To pick other angles or frames (turntable and so on), use 'Render in 3D'. This window stays open.</value></data>
+  <data name="PixelModel_ExportPixels" xml:space="preserve"><value>Add as pixels</value></data>
+  <data name="PixelModel_ExportPixelsTip" xml:space="preserve"><value>Opens a single pixel image of exactly what the 3D preview shows (view angle, light, size, edge smoothing and outline) in a new document tab. To pick other angles or frames (turntable and so on), use 'Detailed 3D settings'. This window stays open.</value></data>
   <data name="PixelModel_GlbFilter" xml:space="preserve"><value>3D model (GLB)</value></data>
   <data name="PixelModel_Canvases" xml:space="preserve"><value>Canvases</value></data>
   <data name="PixelModel_CanvasesLead" xml:space="preserve"><value>Front and exposed faces</value></data>
@@ -5455,7 +5460,17 @@ A canvas you leave empty (auto), or an empty row, follows another side face draw
   <data name="PixelModel_Clear" xml:space="preserve"><value>Clear</value></data>
   <data name="PixelModel_ClearTip" xml:space="preserve"><value>Empties this canvas (a side or top face goes back to auto).</value></data>
   <data name="PixelModel_ColorOnly" xml:space="preserve"><value>Color only</value></data>
-  <data name="PixelModel_ColorOnlyTip" xml:space="preserve"><value>When on, painting stays inside the blue outline (where painting doesn't change the shape), so only colors change and the thickness stays. The eraser still carves.</value></data>
+  <data name="PixelModel_ColorOnlyTip" xml:space="preserve"><value>When on, painting stays inside the blue outline (where painting doesn't change the shape), so only colors change and the thickness stays. The eraser still carves. Use the arrow next to it to paint other faces along.</value></data>
+  <data name="PixelModel_PaintLinkTip" xml:space="preserve"><value>Choose which faces to paint along</value></data>
+  <data name="PixelModel_PaintLinkTitle" xml:space="preserve"><value>Also paint</value></data>
+  <data name="PixelModel_PaintLinkVisible" xml:space="preserve"><value>This face only</value></data>
+  <data name="PixelModel_PaintLinkVisibleTip" xml:space="preserve"><value>Only the canvas you paint on changes.</value></data>
+  <data name="PixelModel_PaintLinkSides" xml:space="preserve"><value>Adjacent faces too</value></data>
+  <data name="PixelModel_PaintLinkSidesTip" xml:space="preserve"><value>When a painted cell sits on an edge and shows on a neighboring face too, that face's cell gets the same color (the paint wraps around the edge).</value></data>
+  <data name="PixelModel_PaintLinkOpposite" xml:space="preserve"><value>Opposite face too</value></data>
+  <data name="PixelModel_PaintLinkOppositeTip" xml:space="preserve"><value>Also paints the same cell on the opposite face (front ↔ back, left ↔ right, top ↔ bottom).</value></data>
+  <data name="PixelModel_PaintLinkAll" xml:space="preserve"><value>Every face through here</value></data>
+  <data name="PixelModel_PaintLinkAllTip" xml:space="preserve"><value>Paints the cells on every face that the row, column and depth lines through the painted cell reach — adjacent and opposite faces, even faces hidden behind other parts.</value></data>
   <data name="PixelModel_ShareCells" xml:space="preserve"><value>{cells} cells</value></data>
   <data name="PixelModel_ShareTip" xml:space="preserve"><value>Where two opposite faces (front and back, left and right, top and bottom) are both drawn, how many cells this face handles (counted from its own edge — those cells follow only this face's shape). Click to change. A filled tag is a set value; an outlined one is auto.</value></data>
   <data name="PixelModel_ShareCellsLabel" xml:space="preserve"><value>Cells</value></data>
@@ -5475,7 +5490,7 @@ A canvas you leave empty (auto), or an empty row, follows another side face draw
   <data name="PixelModel_HintInner" xml:space="preserve"><value>An inner face that looks forward (or back) from behind another part — it appears when the side, top or bottom canvases carve out the middle of the depth. It changes no shape, only color: paint inside the exposed cells to color that face; unpainted cells use the front color. When the carved shape changes the exposed cells follow it, and painted colors stay where they are.</value></data>
   <data name="PixelModel_HintBack" xml:space="preserve"><value>Draw the view from behind (the front's size, mirrored left to right). It splits the depth with the front (half each by default, the cell tag in the list), and the back part follows this picture: emptied cells carve the back, cells painted where the front is empty add a block only at the back, and painted colors color the back. A face you haven't touched comes painted with the auto shape: erase to carve it and draw to add; once you change a cell, the picture becomes this face's drawing.</value></data>
   <data name="PixelModel_Preview" xml:space="preserve"><value>3D preview</value></data>
-  <data name="PixelModel_PreviewHint" xml:space="preserve"><value>Drag to turn · drag a ring for one axis · click an axis tip to face it · sun handle and the front/back bar on the left move the light · wheel zooms</value></data>
+  <data name="PixelModel_PreviewHint" xml:space="preserve"><value>Drag to turn · drag a ring for one axis (Shift: 15° steps) · click an axis tip to face it · sun handle and the front/back bar on the left move the light · wheel zooms</value></data>
   <data name="PixelModel_GuideTitle" xml:space="preserve"><value>Where on the front</value></data>
   <data name="PixelModel_LayerGuide" xml:space="preserve"><value>Auto shape</value></data>
   <data name="PixelModel_LayerDraw" xml:space="preserve"><value>Drawing</value></data>
@@ -5489,6 +5504,8 @@ A canvas you leave empty (auto), or an empty row, follows another side face draw
   <data name="PixelModel_Spin" xml:space="preserve"><value>Spin / stop</value></data>
   <data name="PixelModel_FaceOutline" xml:space="preserve"><value>Show face</value></data>
   <data name="PixelModel_FaceOutlineTip" xml:space="preserve"><value>When on, the face picked in the list is outlined where it sits in 3D (blue for a single group; when faces at different heights share the canvas, each group uses the same color as on the canvas and in Where on the front). The yellow box for the hovered canvas cell shows either way.</value></data>
+  <data name="PixelModel_SmoothView" xml:space="preserve"><value>3D original</value></data>
+  <data name="PixelModel_SmoothViewTip" xml:space="preserve"><value>When on, the 3D preview shows the smooth 3D shape before it is turned into pixels (same angle and light). The picture you make stays pixel art.</value></data>
   <data name="PixelModel_Net" xml:space="preserve"><value>Unfold</value></data>
   <data name="PixelModel_NetTip" xml:space="preserve"><value>When on, the canvas list becomes an unfolded net: the front sits in the middle with the left, right, top and bottom faces attached along their shared edges, the back next to the right face, and inner faces in a row below. Faces show how they look in 3D right now (auto faces show the auto shape); click one to open that canvas.</value></data>
   <data name="PixelModel_Shape3D" xml:space="preserve"><value>3D shapes</value></data>
@@ -5589,21 +5606,25 @@ A canvas you leave empty (auto), or an empty row, follows another side face draw
   <data name="Model3D_ToolMove" xml:space="preserve"><value>3D Move</value></data>
   <data name="Model3D_ToolRotate" xml:space="preserve"><value>3D Rotate</value></data>
   <data name="Model3D_ToolScale" xml:space="preserve"><value>3D Scale</value></data>
-  <data name="Model3D_ToolMoveHint" xml:space="preserve"><value>Drag to move the object across the screen. Hold Shift and drag up or down to move it nearer or farther. Right button cancels.</value></data>
-  <data name="Model3D_ToolRotateHint" xml:space="preserve"><value>Drag sideways to turn around the vertical axis, up or down to tip around the horizontal axis. Hold Shift and drag sideways to roll it on screen. Right button cancels.</value></data>
-  <data name="Model3D_ToolScaleHint" xml:space="preserve"><value>Drag right or up to enlarge, left or down to shrink. Right button cancels.</value></data>
+  <data name="Model3D_ToolMoveHint" xml:space="preserve"><value>Drag the X (red), Y (green) or Z (blue) arrow to move along that axis only, or the center square or empty space to move in the screen plane. Shift = the axis closest to the drag. Right button cancels.</value></data>
+  <data name="Model3D_ToolRotateHint" xml:space="preserve"><value>Drag the Y ring sideways to turn around the vertical axis, the X ring up or down to tip around the horizontal axis, and the outer Z ring around to roll on screen. Drag outside the rings to rotate freely. Shift = 15° steps. Right button cancels.</value></data>
+  <data name="Model3D_ToolScaleHint" xml:space="preserve"><value>Drag the X (red), Y (green) or Z (blue) square handle to stretch along that model axis only, or the center square or empty space to scale evenly (outward, right or up = bigger). Right button cancels.</value></data>
+  <data name="Model3D_ToolPivot" xml:space="preserve"><value>3D Pivot</value></data>
+  <data name="Model3D_ToolPivotHint" xml:space="preserve"><value>Drag to move the pivot for rotating and scaling (the object stays put; the same in every frame). X, Y or Z arrow = that axis only, center square or empty space = screen plane. Right button cancels.</value></data>
   <data name="Model3D_OptionsTitle" xml:space="preserve"><value>3D object (this frame)</value></data>
   <data name="Model3D_OptionsInfo" xml:space="preserve"><value>A 3D object layer has its own position, rotation and scale in every frame (frames in between aren't filled in). Dragging with the 3D tools on the canvas or editing the numbers here redraws only the current frame. The result is composited and exported as 2D pixels. To paint pixels, right-click the layer and convert it to a pixel layer; to paint the model or change the render settings, press '3D settings…'.</value></data>
   <data name="Model3D_Position" xml:space="preserve"><value>Position</value></data>
   <data name="Model3D_Rotation" xml:space="preserve"><value>Rotation</value></data>
   <data name="Model3D_Scale" xml:space="preserve"><value>Scale</value></data>
+  <data name="Model3D_Pivot" xml:space="preserve"><value>Pivot</value></data>
+  <data name="Model3D_PivotTip" xml:space="preserve"><value>Pivot for rotating and scaling (offset from the model's center, in world units). The same in every frame; changing it leaves the object in place. On the canvas, drag it with the 3D Pivot tool.</value></data>
   <data name="Model3D_ResetTransform" xml:space="preserve"><value>Reset</value></data>
   <data name="Model3D_ResetTransformTip" xml:space="preserve"><value>Resets this frame's position, rotation and scale.</value></data>
   <data name="Model3D_CopyPrevious" xml:space="preserve"><value>From previous frame</value></data>
   <data name="Model3D_CopyPreviousTip" xml:space="preserve"><value>Copies the previous frame's position, rotation and scale into this frame (handy for moving step by step).</value></data>
   <data name="Model3D_Settings" xml:space="preserve"><value>3D settings…</value></data>
   <data name="Model3D_SettingsTip" xml:space="preserve"><value>Reopens this layer's 3D model: camera, light, pixel tidy-up, outline and size (and painting and shape for Pixel-to-3D models). Applying redraws every frame.</value></data>
-  <data name="Model3D_AddLayerButton" xml:space="preserve"><value>Add as layer</value></data>
+  <data name="Model3D_AddLayerButton" xml:space="preserve"><value>Add as 3D layer</value></data>
   <data name="Model3D_AddLayerFromPixelModelTip" xml:space="preserve"><value>Adds the current model, as the 3D preview shows it, to the current document as a 3D object layer you can move and turn per frame.</value></data>
   <data name="Model3D_ApplyButton" xml:space="preserve"><value>Apply to layer</value></data>
   <data name="Model3D_NoDocument" xml:space="preserve"><value>There's no document to add the 3D object layer to. Open a document in the Draw screen first.</value></data>

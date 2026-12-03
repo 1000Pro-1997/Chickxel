@@ -23,20 +23,21 @@
 <link rel="alternate" hreflang="de" href="https://chickxel.com/de/download">
 <link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/download">
 <link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/download">
+<link rel="alternate" hreflang="tr" href="https://chickxel.com/tr/download">
 <link rel="alternate" hreflang="id" href="https://chickxel.com/id/download">
 <link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/download">
 <link rel="alternate" hreflang="th" href="https://chickxel.com/th/download">
 <link rel="alternate" hreflang="x-default" href="https://chickxel.com/en/download">
 <link rel="icon" href="../assets/icon-256.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../style.css?v=2b33363de1">
+<link rel="stylesheet" href="../style.css?v=eb1a2d8a41">
 <script src="/static/analytics.js" defer></script>
 <script>
 // 처음 온 사람은 브라우저 언어로(이 쪽에 없는 언어면 영어). 고른 언어는 기억한다.
 (function () {
   // 검색 엔진은 넘기지 않는다(로봇은 브라우저 언어가 대개 영어라 다른 언어 쪽이 늘 영어로 넘어가 색인되지 않음 — 언어별 쪽은 hreflang으로 알려 줌)
   if (/bot|crawl|spider|slurp|yeti|daum|mediapartners/i.test(navigator.userAgent || '')) return;
-  var langs = ["ko", "en", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de", "pt", "ru", "id", "vi", "th"];
+  var langs = ["ko", "en", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de", "pt", "ru", "tr", "id", "vi", "th"];
   function find(code) {
     code = String(code || '').toLowerCase();
     var want = /^zh-(tw|hk|mo|hant)/.test(code) ? 'zh-hant' : /^zh/.test(code) ? 'zh-hans' : code.split('-')[0];
@@ -84,6 +85,7 @@
 <a class="menu-item" href="../de/download.html" data-lang="de" hreflang="de" lang="de"><span>Deutsch</span></a>
 <a class="menu-item" href="../pt/download.html" data-lang="pt" hreflang="pt" lang="pt"><span>Português</span></a>
 <a class="menu-item" href="../ru/download.html" data-lang="ru" hreflang="ru" lang="ru"><span>Русский</span></a>
+<a class="menu-item" href="../tr/download.html" data-lang="tr" hreflang="tr" lang="tr"><span>Türkçe</span></a>
 <a class="menu-item" href="../id/download.html" data-lang="id" hreflang="id" lang="id"><span>Bahasa Indonesia</span></a>
 <a class="menu-item" href="../vi/download.html" data-lang="vi" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a>
 <a class="menu-item" href="../th/download.html" data-lang="th" hreflang="th" lang="th"><span>ไทย</span></a>
@@ -99,7 +101,7 @@
 <main>
 <section class="hero dl-hero">
 <div class="wrap">
-<span class="eyebrow">Download</span>
+<span class="eyebrow" lang="en">Download</span>
 <h1>Merci d'avoir téléchargé Chickxel</h1>
 <p class="lead" id="dl-start" hidden>Le téléchargement de <code id="dl-file"></code> commence. Sinon, cliquez sur <a id="dl-retry" href="#">Télécharger à nouveau</a>.</p>
 <p class="lead" id="dl-pick">Cliquez sur le fichier correspondant à votre ordinateur pour lancer le téléchargement. Pour connaître la puce de votre Mac, ouvrez le menu Apple → À propos de ce Mac ; sous Linux, exécutez <code>uname -m</code> dans un terminal (<code>x86_64</code> = x64, <code>aarch64</code> = ARM64).</p>
@@ -116,7 +118,7 @@
 
 <section class="section dl-os" id="windows">
 <div class="wrap dl-doc">
-<div class="section-title"><span class="eyebrow">Windows</span><h2>Si un avertissement bleu s'affiche au premier lancement</h2><p>Chickxel est développé par un développeur indépendant et n'est pas encore signé (aucun certificat d'éditeur reconnu par Microsoft) : Windows le bloque donc une fois, comme toute application qu'il ne connaît pas. Cela ne signifie pas que le fichier pose problème.</p></div>
+<div class="section-title"><span class="eyebrow" lang="en">Windows</span><h2>Si un avertissement bleu s'affiche au premier lancement</h2><p>Chickxel est développé par un développeur indépendant et n'est pas encore signé (aucun certificat d'éditeur reconnu par Microsoft) : Windows le bloque donc une fois, comme toute application qu'il ne connaît pas. Cela ne signifie pas que le fichier pose problème.</p></div>
 <p>Faites un clic droit sur <code>Chickxel-windows-x64.zip</code> téléchargé, choisissez <strong>Extraire tout</strong>, puis double-cliquez sur <code>Chickxel.exe</code> dans le dossier extrait.</p>
 <figure class="mock">
 <div class="ss" aria-hidden="true">
@@ -165,7 +167,7 @@
 
 <section class="section dl-os" id="linux">
 <div class="wrap dl-doc">
-<div class="section-title"><span class="eyebrow">Linux</span><h2>Lancer sous Linux</h2><p>Chickxel fonctionne sur Linux de bureau x64 et ARM64 (Ubuntu, Fedora, Debian et autres). Rien d'autre à installer, et aucun avertissement au premier lancement.</p></div>
+<div class="section-title"><span class="eyebrow" lang="en">Linux</span><h2>Lancer sous Linux</h2><p>Chickxel fonctionne sur Linux de bureau x64 et ARM64 (Ubuntu, Fedora, Debian et autres). Rien d'autre à installer, et aucun avertissement au premier lancement.</p></div>
 <ol>
 <li>Extrayez le zip téléchargé, puis double-cliquez sur <code>Chickxel</code> dans le dossier extrait ou exécutez <code>./Chickxel</code> dans un terminal.</li>
 <li>S'il ne démarre pas, activez <strong>Autoriser l'exécution du fichier comme un programme</strong> dans les propriétés du fichier, ou exécutez <code>chmod +x Chickxel</code> dans un terminal.</li>

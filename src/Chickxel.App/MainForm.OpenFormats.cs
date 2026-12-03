@@ -154,6 +154,7 @@ public sealed partial class MainForm
             return;
         }
         var dlg = new ModelImportDialog(null, null, _browser.CurrentFolder ?? _settings.LastFolder);
+        dlg.ShowWorkspaceActions(AddModelImportLayer, AddModelImportPixels);
         dlg.Host(this, Workspace.ModelImport, r => r != DialogResult.OK || ImportModel(dlg), docked);
     }
 

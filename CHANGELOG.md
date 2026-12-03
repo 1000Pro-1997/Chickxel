@@ -2,6 +2,42 @@
 
 When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This English file is the original; write the same section in Korean in `CHANGELOG.ko.md` with the same heading (`## vX.Y.Z (date)`). Optional `CHANGELOG.<language>.md` files use the same headings. Inside a section, give each change a one-line summary subheading (`### Subheading`) followed directly by two to five short bullet points (`- Sentence`). The release notes and the app's update window read these version sections, preferring the selected UI language and falling back to English.
 
+## 미배포
+
+### 3D object handles like the 3D preview and the animation stage
+- 3D Rotate shows the same rings as the 3D model preview: drag the Y ring sideways, the X ring up or down, the outer Z ring around, or outside the rings to rotate freely.
+- 3D Move shows axis arrows like the animation stage: drag the X (red), Y (green) or Z (blue) arrow to move along that axis only, or the center square to move in the screen plane.
+- Handles turn yellow under the pointer and keep the same size at any zoom.
+
+### 3D object scale per axis and a movable pivot
+- 3D Scale has X, Y and Z handles that stretch along the model's own axes; the center square still scales evenly. Tool options show Scale X, Y and Z.
+- New 3D Pivot tool and Pivot X, Y, Z numbers move the point the object turns and scales around; the object stays where it is.
+- The Position, Rotation, Scale and Pivot rows now fit the tool options panel.
+
+### One set of transform handles everywhere
+- The Move tool on the canvas shows the same X and Y arrows and center square as 3D Move and the animation stage; drag an arrow to move along that axis only, or hold Shift to keep to the axis you moved most.
+- The animation stage uses the same handles too, and its Pivot tool now has axis arrows.
+- 3D rotation works the same in the 3D preview (Import 3D model, Pixel to 3D) and on 3D layers: same colored X, Y, Z rings, dragging outside the rings turns like a turntable, and Shift turns in 15° steps.
+- Moving a 3D object (orthographic view) now shifts it by whole pixels, so its pixel shape stays the same wherever you place it instead of changing with fractional positions.
+- A 3D object moved past its layer is no longer cut off: the layer grows to fit, and the part outside the canvas shows like other layers' pictures outside the canvas.
+
+### Turkish UI language and guide
+- Turkish now ships with the app. Pick Türkçe in Preferences > General > Display language and restart; a computer set to Turkish starts in Turkish.
+- The in-app guide (F1) and the website (home, download and guide pages) are in Turkish too.
+
+### Pixel to 3D fix
+- Pixel to 3D models have crisp square edges and corners, also with straight lines: only real slopes and round shapes are angled or smooth, and flat faces are no longer beveled at their edges.
+- Pixel to 3D models use far fewer vertices: flat areas of one color become one large face (also in saved 3D files).
+- A shallow straight line along the edge of a filled shape no longer leaves small holes in the face next to the slope.
+- The face list shows the six main faces (Front, Back, Left, Right, Top, Bottom) first; hidden layers and inner faces follow below.
+- Settings in the 3D model tab can be undone and redone (Ctrl+Z, Ctrl+Shift+Z or Ctrl+Y, and Edit > Undo while the tab is shown).
+- Edit > Undo and Redo only act on the tab you are looking at: in Pixel to 3D, 3D model and Animation they undo that tab, and never the hidden drawing.
+- The 3D model tab has the same buttons as Pixel to 3D: Save as 3D file…, Add as 3D layer and Add as pixels. Import is now Convert to 2D pixels (beta).
+- The Effect Maker AI now translates an effect's name, description and setting names into every app language when it can.
+- Buttons renamed: Export as pixels is now Add as pixels, Add as layer is now Add as 3D layer (also in the 3D model window), and Render in 3D is now Detailed 3D settings.
+- Color only has an arrow with Also paint: This face only, Adjacent faces too (paint wraps around edges), Opposite face too, or Every face through here.
+- New 3D original toggle next to Show face: the 3D preview shows the smooth 3D shape before it is turned into pixels.
+
 ## v1.14.163 (2026-12-04)
 
 ### More ways to tidy 3D to pixels

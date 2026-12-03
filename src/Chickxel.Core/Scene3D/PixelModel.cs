@@ -1722,7 +1722,8 @@ public sealed class PixelModelSolid
     private static readonly (int Dx, int Dy, int Dz)[] Steps = [(-1, 0, 0), (1, 0, 0), (0, -1, 0), (0, 1, 0), (0, 0, -1), (0, 0, 1)];
 
     /// <summary>
-    /// 삼각형 묶음 — 한 칸 = 1, 가운데가 원점, +Y 위, 정면이 +Z. 꼭짓점 색은 선형광. 곧은 선이 없으면 드러난 칸 면마다 네모(삼각형 둘),
+    /// 삼각형 묶음 — 한 칸 = 1, 가운데가 원점, +Y 위, 정면이 +Z. 꼭짓점 색은 선형광. 곧은 선이 없으면 드러난 칸 면을 같은 평면·같은 색끼리 합친 각진 네모들
+    /// (<see cref="PixelMeshBuilder"/>),
     /// 있으면(<see cref="PixelModel.HasGuides"/>) 그 선이 칠한 칸 계단을 양 끝 칸을 잇는 육각형으로 바꿔 깎은 표면. 3D 도형은 칸 계단이 아닌 매끈한 곡면으로 더한다
     /// (<see cref="PixelModelPrimitive.AppendMesh"/> — 캔버스 덩어리와 겹치면 바깥쪽 면이 보임).
     /// </summary>
@@ -1737,12 +1738,13 @@ public sealed class PixelModelSolid
         }
         else
         {
-            var pos = new List<Vector3>();
-            var normals = new List<Vector3>();
-            var colors = new List<Vector4>();
-            var indices = new List<int>();
-            AddCellFaces(pos, normals, colors, indices);
-            body = new PosedPrimitive([.. pos], [.. normals], null, [.. colors], [.. indices], Material) { Node = 0 };
+            // 드러난 칸 면(이웃 칸이 비었으면 그 쪽 면 색) — 같은 평면·같은 색끼리 큰 네모로 합쳐 각지게
+            body = PixelMeshBuilder.Build(Width, Height, Depth, (x, y, z, dir) =>
+            {
+                if (!_filled[(z * Height + y) * Width + x]) return null;
+                var (dx, dy, dz) = Steps[dir];
+                return Filled(x + dx, y + dy, z + dz) ? null : FaceColor(x, y, z, dir);
+            }, Material);
         }
         // 3D 도형: 도형마다 묶음 하나(칠한 도형은 정면에서 비춘 그림을 입힘 — 꼭짓점 색 대신 텍스처)
         var prims = new List<PosedPrimitive> { body };
@@ -1765,43 +1767,6 @@ public sealed class PixelModelSolid
                 tex is null ? Material : new ModelMaterial { Name = "pixel-shape", BaseColor = Vector4.One, Texture = tex, Repeat = false }) { Node = 0 });
         }
         return new PosedMesh(prims);
-    }
-
-    /// <summary>캔버스로 쌓은 칸의 드러난 면마다 네모를 더한다.</summary>
-    private void AddCellFaces(List<Vector3> pos, List<Vector3> normals, List<Vector4> colors, List<int> indices)
-    {
-        float ox = Width / 2f, oy = Height / 2f, oz = Depth / 2f;
-        for (int z = 0; z < Depth; z++)
-            for (int y = 0; y < Height; y++)
-                for (int x = 0; x < Width; x++)
-                {
-                    if (!_filled[(z * Height + y) * Width + x]) continue;
-                    float x0 = x - ox, x1 = x0 + 1, y1 = oy - y, y0 = y1 - 1, z1 = oz - z, z0 = z1 - 1;
-                    for (int dir = 0; dir < 6; dir++)
-                    {
-                        var (dx, dy, dz) = Steps[dir];
-                        if (Filled(x + dx, y + dy, z + dz)) continue;
-                        var (normal, a, b, c, d) = dir switch
-                        {
-                            LeftDir => (-Vector3.UnitX, new Vector3(x0, y0, z0), new Vector3(x0, y0, z1), new Vector3(x0, y1, z1), new Vector3(x0, y1, z0)),
-                            RightDir => (Vector3.UnitX, new Vector3(x1, y0, z1), new Vector3(x1, y0, z0), new Vector3(x1, y1, z0), new Vector3(x1, y1, z1)),
-                            Up => (Vector3.UnitY, new Vector3(x0, y1, z1), new Vector3(x1, y1, z1), new Vector3(x1, y1, z0), new Vector3(x0, y1, z0)),
-                            Down => (-Vector3.UnitY, new Vector3(x0, y0, z0), new Vector3(x1, y0, z0), new Vector3(x1, y0, z1), new Vector3(x0, y0, z1)),
-                            FrontDir => (Vector3.UnitZ, new Vector3(x0, y0, z1), new Vector3(x1, y0, z1), new Vector3(x1, y1, z1), new Vector3(x0, y1, z1)),
-                            _ => (-Vector3.UnitZ, new Vector3(x1, y0, z0), new Vector3(x0, y0, z0), new Vector3(x0, y1, z0), new Vector3(x1, y1, z0)),
-                        };
-                        var col = FaceColor(x, y, z, dir);
-                        var linear = new Vector4(OkLab.ToLinear(col.R), OkLab.ToLinear(col.G), OkLab.ToLinear(col.B), 1);
-                        int i0 = pos.Count;
-                        pos.AddRange([a, b, c, d]);
-                        for (int k = 0; k < 4; k++)
-                        {
-                            normals.Add(normal);
-                            colors.Add(linear);
-                        }
-                        indices.AddRange([i0, i0 + 1, i0 + 2, i0, i0 + 2, i0 + 3]);
-                    }
-                }
     }
 
     internal static readonly ModelMaterial Material = new() { Name = "pixel", BaseColor = Vector4.One };

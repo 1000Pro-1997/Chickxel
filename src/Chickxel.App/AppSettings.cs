@@ -81,6 +81,8 @@ public sealed class AppSettings
     public int[]? PixelModelLayout { get; set; }
     /// <summary>픽셀로 3D 만들기에서 왼쪽 칸(캔버스·크기·다듬기·외곽선)·팔레트 칸을 접었는지(도구 막대 맨 위 단추).</summary>
     public bool PixelModelLeftHidden { get; set; }
+    /// <summary>픽셀로 3D 만들기 '색만 칠하기'에서 같이 칠할 면(<see cref="Chickxel.Core.Scene3D.PixelModelPaintLink"/> — 0 = 보이는 면만).</summary>
+    public int PixelModelPaintLink { get; set; }
     public bool PixelModelPaletteHidden { get; set; }
     /// <summary>타임라인 프레임 미리보기(셀 썸네일). 끄면 프레임 칸이 좁아지고 그림이 있는 칸에 점만 보인다.</summary>
     public bool TimelineThumbnails { get; set; } = true;

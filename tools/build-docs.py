@@ -71,7 +71,7 @@ SITE = "https://chickxel.com/"
 # 언어 메뉴에 보일 이름(그 언어 자신의 표기) — 앱의 LanguagePicker.CommonLanguages와 같은 차례.
 LANGUAGE_NAMES = {
     "ko": "한국어", "en": "English", "ja": "日本語", "zh-Hans": "简体中文", "zh-Hant": "繁體中文", "es": "Español",
-    "fr": "Français", "de": "Deutsch", "pt": "Português", "ru": "Русский", "id": "Bahasa Indonesia", "vi": "Tiếng Việt", "th": "ไทย",
+    "fr": "Français", "de": "Deutsch", "pt": "Português", "ru": "Русский", "tr": "Türkçe", "id": "Bahasa Indonesia", "vi": "Tiếng Việt", "th": "ไทย",
 }
 GLOBE = ('<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/>'
          '<path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>')
@@ -405,7 +405,8 @@ def link_terms(text: str, terms: dict[str, dict[str, dict[str, str]]], lang: str
                                      f"term.{alias_to[variant]} and term.{tid}")
     if not alias_to:
         return text
-    word = r"0-9A-Za-z" + ("가-힣" if lang == "ko" else "")
+    # 낱말 경계: 한국어는 한글, 터키어는 터키 글자(ç ğ ı ö ş ü …)도 낱말 글자로 본다 — "katmanı" 안의 "katman"을 잇지 않게.
+    word = r"0-9A-Za-z" + ("가-힣" if lang == "ko" else "") + ("ÇçĞğİıÖöŞşÜüÂâÎîÛû" if lang == "tr" else "")
     alternatives = "|".join(re.escape(a) for a in sorted(alias_to, key=len, reverse=True))
     pattern = re.compile(rf"(?<![{word}])(?:{alternatives})" + ("" if lang == "ko" else rf"(?![{word}])"))
 

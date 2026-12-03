@@ -208,13 +208,14 @@ public sealed partial class ModelImportDialog : DialogBase
                 },
             },
         };
-        // 끄는 쪽으로 모델이 돈다: 오른쪽으로 끌면 모델 앞이 오른쪽으로(카메라 가로 각도는 줄어듦), 아래로 끌면 앞이 아래로(위에서 보게)
-        _preview.Rotated += (dx, dy) =>
+        // 끄는 쪽으로 모델이 돈다(Shift = 15° 칸)
+        _preview.Angles = () => ((double)_yaw.NumValue(), (double)_pitch.NumValue(), (double)_roll.NumValue());
+        _preview.Turned += (yaw, pitch, roll) =>
         {
-            _yaw.Value = Wrap((double)_yaw.NumValue() - dx * 0.5);
-            _pitch.Value = (decimal)Math.Clamp((double)_pitch.NumValue() + dy * 0.5, -90, 90);
+            _yaw.Value = Wrap(yaw);
+            _pitch.Value = (decimal)pitch;
+            _roll.Value = Wrap(roll);
         };
-        _preview.Rolled += degrees => _roll.Value = Wrap((double)_roll.NumValue() + degrees);
         _preview.Faced += (yaw, pitch) =>
         {
             _yaw.Value = (decimal)yaw;
@@ -391,6 +392,7 @@ public sealed partial class ModelImportDialog : DialogBase
             _renderCts?.Cancel();
         };
         Sync();
+        InitSettingsUndo();
     }
 
     /// <summary>자유 회전 중인지(돌려 보기이고 '자유 회전'을 켬).</summary>
@@ -524,9 +526,10 @@ public sealed partial class ModelImportDialog : DialogBase
     /// 앱에서 만든 장면(픽셀로 3D 만들기 → 3D로 그리기)으로 바꾸고 그 창의 그리기 설정·맞춤 범위로 시작한다(<see cref="ApplyLook"/>).
     /// 파일이 없으므로 <see cref="ModelPath"/>는 null, 장면 이름으로 부른다. 이미 열린 창이면 보던 모델 대신 이 장면.
     /// </summary>
-    public void ShowScene(ModelScene scene, ModelRenderSettings look, ModelBounds fit)
+    public void ShowScene(ModelScene scene, ModelRenderSettings look, ModelBounds fit, PixelModel? source = null)
     {
         UseScene(scene, null);
+        PixelSource = source;
         ApplyLook(look, fit);
     }
 
@@ -536,6 +539,7 @@ public sealed partial class ModelImportDialog : DialogBase
         StopPlay();
         SetScene(scene, resetColors: true);
         ModelPath = path;
+        PixelSource = null;
         _fileName = path is null ? scene.Name : Path.GetFileName(path);
         if (path is not null)
         {
@@ -557,6 +561,7 @@ public sealed partial class ModelImportDialog : DialogBase
         _warnings.IsVisible = warnings.Count > 0;
         ShowDropTarget(false);
         OkButton.IsEnabled = _importAnim.IsEnabled = _scene is not null;
+        foreach (var b in _workspaceButtons) b.IsEnabled = _scene is not null;
     }
 
     private void UpdateSummary() => _summary.Text = _scene is not { } scene ? UiStrings.Model_NoModel
@@ -657,6 +662,8 @@ public sealed partial class ModelImportDialog : DialogBase
         FitOverride = fit;
         _posed = null;
         Load(look, FrameOptions);
+        // 다른 창의 모습으로 새로 시작 — 그 전 설정으로 되돌리지 않음
+        ResetSettingsUndo();
     }
 
     /// <summary>3D 오브젝트 레이어용으로 연 창(<see cref="ForLayer"/>) — 한 장(멈춘 모습)만 그린다.</summary>
@@ -868,6 +875,7 @@ public sealed partial class ModelImportDialog : DialogBase
         _estimate.Text = _scene is null ? "" : UiStrings.FormatModel_Estimate(frames: frames.Count, width: r.Width, height: r.Height, ms: ModelFrames.DurationMs(o));
         _syncing = false;
         Schedule();
+        SettingsChanged();
     }
 
     /// <summary>빛이 정면(카메라 쪽)에서 몇 도 돌아가 있는지: 0° = 정면, 90° = 옆, 180° = 정뒤(빛 가로·세로·뒤쪽 여부로 잼).</summary>
@@ -1029,15 +1037,24 @@ public sealed partial class ModelImportDialog : DialogBase
         int i = free ? 0 : Math.Clamp(index, 0, frames.Count - 1);
         var view = settings with { Yaw = settings.Yaw + (free ? index : frames[i].YawOffset) };
         var pixel = ModelRenderer.Render(poses[i], view, fit, ct);
-        double scale = (double)smoothSide / Math.Max(settings.Width, settings.Height);
-        var original = ModelRenderer.RenderLayers(poses[i], view with
+        var original = ModelRenderer.RenderLayers(poses[i], OriginalSettings(view, smoothSide, originalSamples), fit, ct);
+        return (pixel, original, view);
+    }
+
+    /// <summary>
+    /// 3D 원본 보기 설정: 같은 카메라·빛으로 긴 변 <paramref name="side"/>에 맞춰 부드럽게(표본 <paramref name="samples"/>, 명암 단계·색 줄이기·외곽선 같은 픽셀 다듬기 없이)
+    /// — 3D 모델 가져오기의 원본 칸과 픽셀로 3D 만들기의 '3D 원본'이 같은 모습.
+    /// </summary>
+    public static ModelRenderSettings OriginalSettings(ModelRenderSettings settings, int side, int samples)
+    {
+        double scale = (double)side / Math.Max(1, Math.Max(settings.Width, settings.Height));
+        return settings with
         {
             Width = Math.Max(1, (int)Math.Round(settings.Width * scale)), Height = Math.Max(1, (int)Math.Round(settings.Height * scale)),
-            Supersample = originalSamples, ShadeSteps = 0, DominantSamples = false, HueShift = 0, EdgeHighlight = 0,
+            Supersample = samples, ShadeSteps = 0, DominantSamples = false, HueShift = 0, EdgeHighlight = 0,
             HardAlpha = false, Colors = 0, OutlineOuter = false, OutlineInner = false, OutlineCrease = 0, OutlineColorEdge = 0,
             OutlineObjects = ModelOutlineObjects.Off,
-        }, fit, ct);
-        return (pixel, original, view);
+        };
     }
 
     private static (ModelScene, ModelFrameOptions, IReadOnlyList<ModelFrame>, PosedMesh[], ModelBounds) Pose(ModelScene scene, ModelFrameOptions options,
@@ -1269,12 +1286,8 @@ public sealed partial class ModelImportDialog : DialogBase
         private static readonly Pen ConstraintPen = new(new SolidColorBrush(Color.FromArgb(230, 255, 211, 91)), 2);
         private static readonly Pen ConstraintBackPen = new(new SolidColorBrush(Color.FromArgb(200, 255, 211, 91)), 2) { DashStyle = new DashStyle([5, 4], 0) };
         private static readonly Pen DepthTrackPen = new(new SolidColorBrush(Color.FromArgb(150, 220, 230, 240)), 3) { LineCap = PenLineCap.Round };
-        private static readonly Pen RingPen = new(new SolidColorBrush(Color.FromArgb(105, 210, 220, 230)), 1.5);
-        private static readonly Pen RearRingPen = new(new SolidColorBrush(Color.FromArgb(40, 210, 220, 230)), 1.5);
-        private static readonly Pen RearHoverPen = new(new SolidColorBrush(Color.FromArgb(110, 112, 189, 255)), 2);
-        /// <summary>X·Y 고리 반지름과 그릴 때 나누는 토막 수.</summary>
-        private const double RingRadius = 112;
-        private const int RingSegments = 72;
+        /// <summary>X·Y 고리와 바깥 Z 고리 반지름.</summary>
+        private const double RingRadius = 112, OuterRingRadius = 137;
         private static readonly Pen HoverPen = new(new SolidColorBrush(Color.FromArgb(240, 112, 189, 255)), 3);
         private static readonly Pen AxisPen = new(new SolidColorBrush(Color.FromArgb(210, 220, 230, 240)), 1.5);
         private static readonly Pen SunPen = new(new SolidColorBrush(Color.FromRgb(255, 211, 91)), 2);
@@ -1304,7 +1317,9 @@ public sealed partial class ModelImportDialog : DialogBase
         private WriteableBitmap? _original, _pixel;
         private Avalonia.Point? _drag;
         private string _active = "", _hover = "";
-        private double _lastRollAngle;
+        /// <summary>돌리기 끌기(공용 3D 돌리기 — 3D 레이어와 같게 돎)와 시작한 때 각도.</summary>
+        private GizmoTurn? _turn;
+        private (double Yaw, double Pitch, double Roll) _turnStart;
         /// <summary>보기 확대(1 = 칸에 맞춤)와 옮김(칸 좌표) — 두 칸이 같이 쓴다. 휠로 바꾸고, 확대 중 오른쪽·가운데 끌기로 옮긴다.</summary>
         private double _viewScale = 1;
         private Vector _viewOffset;
@@ -1314,8 +1329,13 @@ public sealed partial class ModelImportDialog : DialogBase
         private double _lightPlane = 45, _lightFraction = 1, _lightTurn = Math.PI / 2;
         private System.Numerics.Vector3 _right, _up, _back;
 
-        public event Action<double, double>? Rotated;
-        public event Action<double>? Rolled;
+        /// <summary>
+        /// 끌어 돌림(<see cref="GizmoTurn"/> — 3D 레이어와 같음): 바뀐 카메라 가로·세로 각도와 화면 회전(도, 가로·회전은 감싸기 전 값). Shift = 15° 칸.
+        /// </summary>
+        public event Action<double, double, double>? Turned;
+
+        /// <summary>창의 지금 각도(가로·세로·화면 회전 — 돌리기 끌기의 시작점). 없으면 보이는 그림의 각도.</summary>
+        public Func<(double Yaw, double Pitch, double Roll)>? Angles { get; set; }
         public event Action<double, double>? Faced;
         /// <summary>해 손잡이를 끎: 노란 원 반지름으로 나눈 화면 자리(x 오른쪽 · y 위 +, 노란 원 안을 평면으로).</summary>
         public event Action<double, double>? LightMoved;
@@ -1329,6 +1349,19 @@ public sealed partial class ModelImportDialog : DialogBase
 
         /// <summary>칸 하나만(픽셀 그림 — 픽셀로 3D 만들기). 고리·축·빛 손잡이는 그 칸에 그대로.</summary>
         public bool SinglePane { get; init; }
+
+        /// <summary>한 칸 그림이 부드러운 3D 원본인지(그러면 계단 없이 늘여 그림 — 아니면 픽셀 결과라 계단 그대로).</summary>
+        public bool Smooth
+        {
+            get => _smooth;
+            set
+            {
+                if (_smooth == value) return;
+                _smooth = value;
+                InvalidateVisual();
+            }
+        }
+        private bool _smooth;
 
         public ModelPreview()
         {
@@ -1448,7 +1481,7 @@ public sealed partial class ModelImportDialog : DialogBase
         public override void Render(DrawingContext g)
         {
             g.FillRectangle(AppTheme.BackBrush, new Rect(Bounds.Size));
-            DrawImage(g, _original, 0, SinglePane);
+            DrawImage(g, _original, 0, SinglePane && !_smooth);
             DrawHighlight(g);
             DrawLabels(g);
             if (!SinglePane)
@@ -1456,14 +1489,9 @@ public sealed partial class ModelImportDialog : DialogBase
                 DrawImage(g, _pixel, Pane + 4, true);
                 g.DrawLine(AxisPen, new Avalonia.Point(Pane + 2, 0), new Avalonia.Point(Pane + 2, Pane));
             }
+            // 공용 3D 돌리기 고리(3D 레이어와 같음): X·Y 고리는 모델과 함께 돌고, 바깥 Z 고리는 화면에 붙어 있다. 가리키거나 끄는 동안만 보인다.
             if (_hover.Length != 0 || _active.Length != 0)
-            {
-                // X = pitch, Y = yaw, Z = roll. X·Y 고리는 모델과 함께 돌고, 바깥 Z 고리는 화면에 붙어 있다.
-                g.DrawEllipse(null, _hover == "roll" || _active == "roll" ? HoverPen : RingPen, Center, 137, 137);
-                DrawRing(g, 1, "yaw", "Y");
-                DrawRing(g, 0, "pitch", "X");
-                AppTheme.DrawText(g, "Z", new Avalonia.Point(Center.X - 4, Center.Y - 148), Brushes.White, 11, bold: true);
-            }
+                Gizmo.DrawRings(g, Center, _right, _up, _back, RingHandle(_active.Length != 0 ? _active : _hover), RingRadius, OuterRingRadius);
             DrawAxes(g);
             DrawSun(g);
             DrawDepth(g);
@@ -1523,58 +1551,6 @@ public sealed partial class ModelImportDialog : DialogBase
                     var (a, b) = _highlight[i];
                     g.DrawLine(_highlightPens[i], new Avalonia.Point(dest.X + a.X * sx, dest.Y + a.Y * sy), new Avalonia.Point(dest.X + b.X * sx, dest.Y + b.Y * sy));
                 }
-        }
-
-        /// <summary>
-        /// 축 <paramref name="axis"/>(0 = X, 1 = Y) 둘레 고리의 <paramref name="t"/>(라디안) 자리: 모델 공간 원 위 점을 지금 보는 방향으로 비춘 화면 자리와,
-        /// 그 점이 카메라 쪽 반에 있는지.
-        /// </summary>
-        private (Avalonia.Point Point, bool Front) RingPoint(int axis, double t)
-        {
-            var (u, w) = axis == 0
-                ? (System.Numerics.Vector3.UnitY, System.Numerics.Vector3.UnitZ)
-                : (System.Numerics.Vector3.UnitZ, System.Numerics.Vector3.UnitX);
-            var v = u * (float)Math.Cos(t) + w * (float)Math.Sin(t);
-            return (new Avalonia.Point(Center.X + RingRadius * System.Numerics.Vector3.Dot(v, _right), Center.Y - RingRadius * System.Numerics.Vector3.Dot(v, _up)),
-                System.Numerics.Vector3.Dot(v, _back) >= 0);
-        }
-
-        /// <summary>X·Y 고리 하나: 토막마다 카메라 쪽이면 진하게, 뒤쪽이면 흐리게(가리키거나 끄는 중이면 파랗게). 이름은 Y 고리 오른쪽 끝·X 고리 위쪽 끝에.</summary>
-        private void DrawRing(DrawingContext g, int axis, string id, string label)
-        {
-            bool lit = _hover == id || _active == id;
-            var prev = RingPoint(axis, 0);
-            var labelAt = prev.Point;
-            for (int i = 1; i <= RingSegments; i++)
-            {
-                var next = RingPoint(axis, i * 2 * Math.PI / RingSegments);
-                bool front = prev.Front || next.Front;
-                g.DrawLine(front ? lit ? HoverPen : RingPen : lit ? RearHoverPen : RearRingPen, prev.Point, next.Point);
-                if (axis == 1 ? next.Point.X > labelAt.X : next.Point.Y < labelAt.Y) labelAt = next.Point;
-                prev = next;
-            }
-            var at = axis == 1 ? new Avalonia.Point(labelAt.X + 4, labelAt.Y - 8) : new Avalonia.Point(labelAt.X - 4, labelAt.Y - 18);
-            AppTheme.DrawText(g, label, at, Brushes.White, 11, bold: true);
-        }
-
-        /// <summary>점이 X·Y 고리(비춘 모양) 가까이인지.</summary>
-        private bool NearRing(int axis, Avalonia.Point p)
-        {
-            var prev = RingPoint(axis, 0).Point;
-            for (int i = 1; i <= RingSegments; i++)
-            {
-                var next = RingPoint(axis, i * 2 * Math.PI / RingSegments).Point;
-                if (SegmentDistance(p, prev, next) < 7) return true;
-                prev = next;
-            }
-            return false;
-        }
-
-        private static double SegmentDistance(Avalonia.Point p, Avalonia.Point a, Avalonia.Point b)
-        {
-            double dx = b.X - a.X, dy = b.Y - a.Y, len = dx * dx + dy * dy;
-            double t = len <= 0 ? 0 : Math.Clamp(((p.X - a.X) * dx + (p.Y - a.Y) * dy) / len, 0, 1);
-            return Distance(p, new Avalonia.Point(a.X + t * dx, a.Y + t * dy));
         }
 
         private Avalonia.Point AxisPoint(System.Numerics.Vector3 axis, double length)
@@ -1644,7 +1620,26 @@ public sealed partial class ModelImportDialog : DialogBase
             g.DrawEllipse(depth > 90 ? AppTheme.BackBrush : SunBrush, lit ? HoverPen : SunPen, knob, 6, 6);
         }
 
-        private double DepthAt(double y) => Math.Clamp((y - DepthTop) / (DepthBottom - DepthTop), 0, 1) * 180;
+        /// <summary>앞뒤 막대 자리(0~180). <paramref name="snap"/>(Shift)이면 45° 칸(앞 · 앞 옆 · 옆 · 뒤 옆 · 뒤)에 붙는다.</summary>
+        private double DepthAt(double y, bool snap)
+        {
+            double depth = Math.Clamp((y - DepthTop) / (DepthBottom - DepthTop), 0, 1) * 180;
+            return snap ? Math.Round(depth / SnapDepth) * SnapDepth : depth;
+        }
+
+        /// <summary>Shift 끌기의 빛 앞뒤 칸(°)과 해 방향 칸(라디안 — 8방향).</summary>
+        private const double SnapDepth = 45, SnapTurn = Math.PI / 4;
+
+        private static bool Snaps(PointerEventArgs e) => (e.KeyModifiers & KeyModifiers.Shift) != 0;
+
+        /// <summary>고리 이름 → 공용 손잡이(고리 밖 = None).</summary>
+        private static GizmoHandle RingHandle(string id) => id switch
+        {
+            "roll" => GizmoHandle.RingZ,
+            "yaw" => GizmoHandle.RingY,
+            "pitch" => GizmoHandle.RingX,
+            _ => GizmoHandle.None,
+        };
 
         private static double Distance(Avalonia.Point a, Avalonia.Point b) => Math.Sqrt((a.X - b.X) * (a.X - b.X) + (a.Y - b.Y) * (a.Y - b.Y));
 
@@ -1662,15 +1657,30 @@ public sealed partial class ModelImportDialog : DialogBase
                         if ((System.Numerics.Vector3.Dot(axes[i] * side, back) >= 0 ? 1 : -1) == facing
                             && Distance(p, AxisPoint(axes[i] * side, side > 0 ? 27 : 18)) < 11)
                             return AxisHits[side > 0 ? 1 : 0, i];
-            double dx = p.X - Center.X, dy = p.Y - Center.Y;
-            if (Math.Abs(Math.Sqrt(dx * dx + dy * dy) - 137) <= 8) return "roll";
-            if (NearRing(1, p)) return "yaw";
-            if (NearRing(0, p)) return "pitch";
-            return "orbit";
+            return Gizmo.HitRings(p, Center, _right, _up, _back, RingRadius, OuterRingRadius) switch
+            {
+                GizmoHandle.RingZ => "roll",
+                GizmoHandle.RingY => "yaw",
+                GizmoHandle.RingX => "pitch",
+                _ => "orbit",
+            };
         }
 
-        /// <summary>해 끌기: 커서 자리를 노란 원 반지름으로 나눠 알린다(창이 원 안으로 맞춤 — 원 크기는 늘 같음).</summary>
-        private void MoveSun(Avalonia.Point p) => LightMoved?.Invoke((p.X - Center.X) / LightRadius, (Center.Y - p.Y) / LightRadius);
+        /// <summary>
+        /// 해 끌기: 커서 자리를 노란 원 반지름으로 나눠 알린다(창이 원 안으로 맞춤 — 원 크기는 늘 같음).
+        /// <paramref name="snap"/>(Shift)이면 방향은 8방향(45°), 가운데에서 떨어진 비율은 가운데 · 반 · 테두리 중 가까운 곳에 붙는다.
+        /// </summary>
+        private void MoveSun(Avalonia.Point p, bool snap)
+        {
+            double x = (p.X - Center.X) / LightRadius, y = (Center.Y - p.Y) / LightRadius;
+            if (snap)
+            {
+                double fraction = Math.Round(Math.Min(1, Math.Sqrt(x * x + y * y)) * 2) / 2;
+                double turn = Math.Round(Math.Atan2(y, x) / SnapTurn) * SnapTurn;
+                (x, y) = (fraction * Math.Cos(turn), fraction * Math.Sin(turn));
+            }
+            LightMoved?.Invoke(x, y);
+        }
 
         protected override void OnPointerPressed(PointerPressedEventArgs e)
         {
@@ -1698,9 +1708,15 @@ public sealed partial class ModelImportDialog : DialogBase
             {
                 _active = hit;
                 _drag = p;
-                _lastRollAngle = Math.Atan2(p.Y - Center.Y, p.X - Center.X);
-                if (hit == "sun") MoveSun(p);
-                else if (hit == "depth") LightDepthMoved?.Invoke(DepthAt(p.Y));
+                _turn = null;
+                if (hit is "roll" or "yaw" or "pitch" or "orbit")
+                {
+                    _turnStart = Angles?.Invoke() ?? (_orientation.Yaw, _orientation.Pitch, _orientation.Roll);
+                    var (right, _, back) = GizmoTurn.CameraAxes(_turnStart.Yaw, _turnStart.Pitch, _turnStart.Roll);
+                    _turn = new GizmoTurn(RingHandle(hit), Center, p, right, back);
+                }
+                if (hit == "sun") MoveSun(p, Snaps(e));
+                else if (hit == "depth") LightDepthMoved?.Invoke(DepthAt(p.Y, Snaps(e)));
                 e.Pointer.Capture(this);
             }
             e.Handled = true;
@@ -1720,20 +1736,14 @@ public sealed partial class ModelImportDialog : DialogBase
             }
             if (_drag is { } last)
             {
-                if (_active == "sun") MoveSun(p);
-                else if (_active == "depth") LightDepthMoved?.Invoke(DepthAt(p.Y));
-                else if (_active == "roll")
+                if (_active == "sun") MoveSun(p, Snaps(e));
+                else if (_active == "depth") LightDepthMoved?.Invoke(DepthAt(p.Y, Snaps(e)));
+                else if (_turn is { } turn)
                 {
-                    double angle = Math.Atan2(p.Y - Center.Y, p.X - Center.X);
-                    double delta = (angle - _lastRollAngle) * 180 / Math.PI;
-                    if (delta > 180) delta -= 360;
-                    if (delta < -180) delta += 360;
-                    Rolled?.Invoke(delta);
-                    _lastRollAngle = angle;
+                    // 모델을 돌린 만큼 카메라를 거꾸로(3D 레이어와 같은 돌리기, Shift = 15° 칸)
+                    var (yaw, pitch, roll) = GizmoTurn.CameraAngles(turn.Update(p, Snaps(e)), _turnStart.Yaw, _turnStart.Pitch, _turnStart.Roll);
+                    Turned?.Invoke(yaw, pitch, roll);
                 }
-                else if (_active == "yaw") Rotated?.Invoke(p.X - last.X, 0);
-                else if (_active == "pitch") Rotated?.Invoke(0, p.Y - last.Y);
-                else Rotated?.Invoke(p.X - last.X, p.Y - last.Y);
                 _drag = p;
             }
             else
@@ -1756,6 +1766,7 @@ public sealed partial class ModelImportDialog : DialogBase
             _drag = null;
             _pan = null;
             _active = "";
+            _turn = null;
             e.Pointer.Capture(null);
             InvalidateVisual();
             if (dragged) DragEnded?.Invoke();

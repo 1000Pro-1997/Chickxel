@@ -7,7 +7,7 @@ namespace Chickxel.Core.Scene3D;
 /// <summary>
 /// 곧은 선이 있는 표면(<see cref="PixelModel.HasGuides"/>): 정면·뒷면·옆면·윗면·아랫면 그림마다 칸 경계까지의 거리장(<see cref="ProfileField"/>)을 만들되
 /// 선 도형으로 그은 선(<see cref="PixelModelGuide"/>)이 칠한 칸은 양 끝 칸을 잇는 육각형으로 바꾸고, 칸 덩어리와 같은 규칙(<see cref="CellRule"/>)으로 겹친
-/// 3D 거리장에서 표면을 뽑는다(naive surface nets — 평면은 평면 그대로).
+/// 3D 거리장에서 표면을 뽑는다(<see cref="DualContour"/> — 평면은 평면 그대로, 모서리는 각지게).
 /// </summary>
 public sealed partial class PixelModel
 {
@@ -33,17 +33,17 @@ public sealed partial class PixelModel
             if (drawn[i].Any(x => x)) fields[i] = ProfileField.From(_faces[i].Canvas, _faces[i], _faces[i].Guides, f);
         int backFrom = BackFrom;
 
-        float FaceField(int i, double line, double depth)
+        float FaceField(int i, double line, double depth, bool exact)
         {
             var face = _faces[i];
             var field = fields[i]!;
             double cw = face.Canvas.Width, ch = face.Canvas.Height;
             return face.Side switch
             {
-                PixelModelSide.Left or PixelModelSide.Back => field.Sample(cw - depth, line),
-                PixelModelSide.Right => field.Sample(depth, line),
-                PixelModelSide.Top => field.Sample(line, ch - depth),
-                _ => field.Sample(line, depth),
+                PixelModelSide.Left or PixelModelSide.Back => field.Sample(cw - depth, line, exact),
+                PixelModelSide.Right => field.Sample(depth, line, exact),
+                PixelModelSide.Top => field.Sample(line, ch - depth, exact),
+                _ => field.Sample(line, depth, exact),
             };
         }
 
@@ -70,37 +70,38 @@ public sealed partial class PixelModel
             return best;
         }
 
-        float Field(double x, double y, double z)
+        // exact: 표본 사이를 이어 붙이지 않고 그 자리에서 바로 잰 거리(모서리가 둥글어지지 않음 — 표면 뽑기의 점·법선에)
+        float Field(double x, double y, double z, bool exact)
         {
             int p = Owner(x, y);
             if (p < 0) return 1;
             var r = rules[p];
             int px = p % w, py = p / w;
             float v = (float)Math.Max(-z, z - d);
-            v = Math.Max(v, z < backFrom || !r.BackRow ? front.Sample(x, y) : FaceField(_back, y, x));
+            v = Math.Max(v, z < backFrom || !r.BackRow ? front.Sample(x, y, exact) : FaceField(_back, y, x, exact));
             if (!r.Side && !r.Vert) return Math.Max(v, AutoField(p, x, z));
             if (r.OwnSide)
             {
-                if (r.UseL) v = Math.Max(v, FaceField(r.Lf, y, z));
-                if (r.UseR) v = Math.Max(v, FaceField(r.Rf, y, z));
+                if (r.UseL) v = Math.Max(v, FaceField(r.Lf, y, z, exact));
+                if (r.UseR) v = Math.Max(v, FaceField(r.Rf, y, z, exact));
             }
             else if (r.Side)
             {
                 float any = float.MaxValue;
-                foreach (int i in sideRows[py]) any = Math.Min(any, FaceField(i, y, z));
+                foreach (int i in sideRows[py]) any = Math.Min(any, FaceField(i, y, z, exact));
                 v = Math.Max(v, any);
             }
             if (r.Vert)
             {
                 if (r.OwnVert)
                 {
-                    if (r.UseT) v = Math.Max(v, FaceField(r.Tf, x, z));
-                    if (r.UseB) v = Math.Max(v, FaceField(r.Bf, x, z));
+                    if (r.UseT) v = Math.Max(v, FaceField(r.Tf, x, z, exact));
+                    if (r.UseB) v = Math.Max(v, FaceField(r.Bf, x, z, exact));
                 }
                 else
                 {
                     float any = float.MaxValue;
-                    foreach (int i in vertCols[px]) any = Math.Min(any, FaceField(i, x, z));
+                    foreach (int i in vertCols[px]) any = Math.Min(any, FaceField(i, x, z, exact));
                     v = Math.Max(v, any);
                 }
             }
@@ -116,10 +117,10 @@ public sealed partial class PixelModel
                 for (int i = 0; i < gx; i++)
                 {
                     bool pad = i == 0 || j == 0 || k == 0 || i == gx - 1 || j == gy - 1 || k == gz - 1;
-                    grid[(k * gy + j) * gx + i] = pad ? 1 : Field((i - 0.5) / f, (j - 0.5) / f, (k - 0.5) / f);
+                    grid[(k * gy + j) * gx + i] = pad ? 1 : Field((i - 0.5) / f, (j - 0.5) / f, (k - 0.5) / f, false);
                 }
         });
-        return SurfaceNets(grid, gx, gy, gz, f, solid);
+        return DualContour(grid, gx, gy, gz, f, (x, y, z) => Field(x, y, z, true), solid);
     }
 
     /// <summary>자동 모양(<see cref="Auto"/>)의 거리장 — 곧게는 깊이 가운데 두께만큼, 둥글게는 가로줄 폭을 지름으로 돌린 모양.</summary>
@@ -137,100 +138,6 @@ public sealed partial class PixelModel
         double scale = thick / 2.0 / _maxRadius[_component[p]];
         double half = Math.Max(0.5, Math.Sqrt(Math.Max(0, r * r - dx * dx)) * scale);
         return (float)(Math.Abs(z - Depth / 2.0) - half);
-    }
-
-    /// <summary>
-    /// 거리장 표본(음수 = 안)에서 표면 뽑기: 부호가 갈리는 표본 칸마다 꼭짓점 하나(갈리는 모서리 지점들의 평균), 부호가 갈리는 표본 모서리마다 둘레 네 칸의 꼭짓점으로 네모.
-    /// 법선은 거리장 기울기, 색은 그 자리 안쪽의 가장 가까운 칸의 그 쪽 면 색(<see cref="PixelModelSolid.FaceColor"/>).
-    /// </summary>
-    private PosedMesh SurfaceNets(float[] g, int gx, int gy, int gz, int f, PixelModelSolid solid)
-    {
-        int cx = gx - 1, cy = gy - 1, cz = gz - 1;
-        var vertexOf = new int[cx * cy * cz];
-        Array.Fill(vertexOf, -1);
-        var pos = new List<Vector3>();
-        var normals = new List<Vector3>();
-        var colors = new List<Vector4>();
-        var outward = new List<Vector3>();
-        float ox = Width / 2f, oy = Height / 2f, oz = Depth / 2f;
-        Span<float> c = stackalloc float[8];
-        float G(int i, int j, int k) => g[(k * gy + j) * gx + i];
-        for (int k = 0; k < cz; k++)
-            for (int j = 0; j < cy; j++)
-                for (int i = 0; i < cx; i++)
-                {
-                    int inside = 0;
-                    for (int n = 0; n < 8; n++)
-                    {
-                        c[n] = G(i + (n & 1), j + (n >> 1 & 1), k + (n >> 2 & 1));
-                        if (c[n] < 0) inside |= 1 << n;
-                    }
-                    if (inside == 0 || inside == 255) continue;
-                    var sum = Vector3.Zero;
-                    int count = 0;
-                    for (int a = 0; a < 8; a++)
-                        for (int bit = 1; bit < 8; bit <<= 1)
-                        {
-                            int b = a | bit;
-                            if (b == a || ((inside >> a) & 1) == ((inside >> b) & 1)) continue;
-                            float t = c[a] / (c[a] - c[b]);
-                            var pa = new Vector3(a & 1, a >> 1 & 1, a >> 2 & 1);
-                            var pb = new Vector3(b & 1, b >> 1 & 1, b >> 2 & 1);
-                            sum += pa + (pb - pa) * t;
-                            count++;
-                        }
-                    var local = sum / count;
-                    var at = new Vector3((i + local.X - 0.5f) / f, (j + local.Y - 0.5f) / f, (k + local.Z - 0.5f) / f);
-                    var grad = new Vector3(
-                        c[1] - c[0] + c[3] - c[2] + c[5] - c[4] + c[7] - c[6],
-                        c[2] - c[0] + c[3] - c[1] + c[6] - c[4] + c[7] - c[5],
-                        c[4] - c[0] + c[5] - c[1] + c[6] - c[2] + c[7] - c[3]);
-                    if (grad.LengthSquared() < 1e-12f) grad = Vector3.UnitZ;
-                    grad = Vector3.Normalize(grad);
-                    vertexOf[(k * cy + j) * cx + i] = pos.Count;
-                    pos.Add(new Vector3(at.X - ox, oy - at.Y, oz - at.Z));
-                    normals.Add(Vector3.Normalize(new Vector3(grad.X, -grad.Y, -grad.Z)));
-                    outward.Add(grad);
-                    var col = VertexColor(solid, at, grad);
-                    colors.Add(new Vector4(OkLab.ToLinear(col.R), OkLab.ToLinear(col.G), OkLab.ToLinear(col.B), 1));
-                }
-
-        var indices = new List<int>();
-        int V(int i, int j, int k) => vertexOf[(k * cy + j) * cx + i];
-        void Quad(int a, int b, int cc, int dd, Vector3 dir)
-        {
-            if (a < 0 || b < 0 || cc < 0 || dd < 0) return;
-            var n = Vector3.Cross(pos[b] - pos[a], pos[cc] - pos[a]);
-            // 메시 좌표는 y·z를 뒤집었으므로(회전과 같음) 바깥 방향도 같이 뒤집어 비교
-            if (Vector3.Dot(n, new Vector3(dir.X, -dir.Y, -dir.Z)) < 0)
-            {
-                indices.AddRange([a, dd, cc, a, cc, b]);
-                return;
-            }
-            indices.AddRange([a, b, cc, a, cc, dd]);
-        }
-        for (int k = 1; k < gz - 1; k++)
-            for (int j = 1; j < gy - 1; j++)
-                for (int i = 0; i < gx - 1; i++)
-                {
-                    bool s0 = G(i, j, k) < 0, s1 = G(i + 1, j, k) < 0;
-                    if (s0 != s1) Quad(V(i, j - 1, k - 1), V(i, j, k - 1), V(i, j, k), V(i, j - 1, k), s0 ? Vector3.UnitX : -Vector3.UnitX);
-                }
-        for (int k = 1; k < gz - 1; k++)
-            for (int j = 0; j < gy - 1; j++)
-                for (int i = 1; i < gx - 1; i++)
-                {
-                    bool s0 = G(i, j, k) < 0, s1 = G(i, j + 1, k) < 0;
-                    if (s0 != s1) Quad(V(i - 1, j, k - 1), V(i, j, k - 1), V(i, j, k), V(i - 1, j, k), s0 ? Vector3.UnitY : -Vector3.UnitY);
-                }
-        for (int k = 0; k < gz - 1; k++)
-            for (int j = 1; j < gy - 1; j++)
-                for (int i = 1; i < gx - 1; i++)
-                {
-                    bool s0 = G(i, j, k) < 0, s1 = G(i, j, k + 1) < 0;
-                    if (s0 != s1) Quad(V(i - 1, j - 1, k), V(i, j - 1, k), V(i, j, k), V(i - 1, j, k), s0 ? Vector3.UnitZ : -Vector3.UnitZ);
-                }
-        return new PosedMesh([new PosedPrimitive([.. pos], [.. normals], null, [.. colors], [.. indices], PixelModelSolid.Material) { Node = 0 }]);
     }
 
     /// <summary>표면 점의 색: 바깥 법선이 가장 크게 향하는 쪽의 면 색을, 그 점 바로 안쪽(없으면 가장 가까운) 채운 칸에서.</summary>
@@ -275,6 +182,11 @@ internal sealed class ProfileField
     private const float Limit = 2f;
     private readonly int _f, _nx, _ny;
     private readonly float[] _v;
+    // 바로 재기(<see cref="Sample"/> exact)에 쓰는 원래 모양: 칸(선이 바꾼 칸은 뺌), 선 육각형, 남긴 칸 조각
+    private bool[] _rest = [];
+    private int _w, _h;
+    private readonly List<(PixelModelGuide Guide, IReadOnlyList<Vector2> Poly, HashSet<(int, int)> Cells, Vector4 Box)> _lines = [];
+    private readonly List<(List<Vector2> Poly, Vector4 Box)> _parts = [];
 
     private ProfileField(int width, int height, int f)
     {
@@ -299,29 +211,68 @@ internal sealed class ProfileField
         for (int y = 0; y < h; y++)
             for (int x = 0; x < w; x++)
                 mask[y * w + x] = image.Get(x, y).A > 0 && (face is null || face.Accepts(x, y));
-        // 선이 칠한 칸은 칸 대신 그 선의 육각형으로(칸은 빼고 육각형을 더함) — 그림 안을 지나는 곳(선 양쪽이 다 칠해짐)의 칸은 그대로
+        // 선이 칠한 칸은 칸 대신 그 선의 육각형으로(칸은 빼고 육각형을 더함) — 그림 안을 지나는 곳(선 양쪽이 다 칠해짐)의 칸은 그대로.
+        // 뺀 칸 중 칠한 쪽(선의 안쪽)은 육각형 바깥 변까지 잘라 남긴다 — 완만한 선이면 칸 가운데가 선에서 떨어져 육각형이 칸을 다 덮지 못해, 칠한 칸 안쪽에 틈이 나지 않게.
         var lines = new List<(PixelModelGuide Guide, HashSet<(int, int)> Cells)>();
+        var kept = new List<List<Vector2>>();
         var rest = (bool[])mask.Clone();
         foreach (var g in guides)
         {
             var ab = g.B - g.A;
             var n = ab.LengthSquared() < 1e-12f ? Vector2.UnitY : Vector2.Normalize(new Vector2(-ab.Y, ab.X));
             float probe = g.Width / 2 + GuideProbe;
+            // 육각형(양 끝 네모의 껍질) 긴 변이 선에서 떨어진 거리
+            float band = g.Width / 2 * (Math.Abs(n.X) + Math.Abs(n.Y));
             var cells = new HashSet<(int, int)>();
             foreach (var (x, y) in g.Cells.Count > 0 ? g.Cells : CellsNear(g, w, h))
             {
                 if ((uint)x >= (uint)w || (uint)y >= (uint)h || !mask[y * w + x]) continue;
                 var c = g.Nearest(new Vector2(x + 0.5f, y + 0.5f));
-                if (Filled(mask, w, h, c + n * probe) && Filled(mask, w, h, c - n * probe)) continue;
+                bool plus = Filled(mask, w, h, c + n * probe), minus = Filled(mask, w, h, c - n * probe);
+                if (plus && minus) continue;
                 cells.Add((x, y));
                 rest[y * w + x] = false;
+                if (plus != minus && ClipCell(x, y, g.A, plus ? n : -n, band) is { Count: >= 3 } part) kept.Add(part);
             }
             if (cells.Count > 0) lines.Add((g, cells));
         }
-        var field = new ProfileField(w, h, f);
+        var field = new ProfileField(w, h, f) { _rest = rest, _w = w, _h = h };
         field.Fill(PixelOutline.Polygons(rest, w, h));
         foreach (var (g, cells) in lines) field.ApplyLine(g, cells);
+        foreach (var part in kept) field.ApplyConvex(part);
         return field;
+    }
+
+    /// <summary>칸 (<paramref name="x"/>, <paramref name="y"/>) 네모에서 선(<paramref name="on"/>을 지남)의 안쪽 <paramref name="inward"/>으로 <paramref name="band"/> 바깥까지 남긴 볼록 다각형.</summary>
+    private static List<Vector2> ClipCell(int x, int y, Vector2 on, Vector2 inward, float band)
+    {
+        Vector2[] square = [new(x, y), new(x + 1, y), new(x + 1, y + 1), new(x, y + 1)];
+        float Keep(Vector2 p) => Vector2.Dot(p - on, inward) + band;
+        var result = new List<Vector2>(5);
+        for (int i = 0; i < square.Length; i++)
+        {
+            var p = square[i];
+            var q = square[(i + 1) % square.Length];
+            float kp = Keep(p), kq = Keep(q);
+            if (kp >= 0) result.Add(p);
+            if ((kp >= 0) != (kq >= 0)) result.Add(p + (q - p) * (kp / (kp - kq)));
+        }
+        return result;
+    }
+
+    /// <summary>볼록 다각형 하나를 더한다(합집합 — 둘레 <see cref="Limit"/>칸 안의 표본만).</summary>
+    private void ApplyConvex(List<Vector2> poly)
+    {
+        float minX = poly.Min(p => p.X) - Limit, maxX = poly.Max(p => p.X) + Limit, minY = poly.Min(p => p.Y) - Limit, maxY = poly.Max(p => p.Y) + Limit;
+        int i0 = Math.Max(0, (int)Math.Floor((minX + 1) * _f)), i1 = Math.Min(_nx - 1, (int)Math.Ceiling((maxX + 1) * _f));
+        int j0 = Math.Max(0, (int)Math.Floor((minY + 1) * _f)), j1 = Math.Min(_ny - 1, (int)Math.Ceiling((maxY + 1) * _f));
+        for (int j = j0; j <= j1; j++)
+            for (int i = i0; i <= i1; i++)
+            {
+                ref float v = ref _v[j * _nx + i];
+                v = Math.Clamp(Math.Min(v, ConvexDistance(poly, new Vector2((float)X(i), (float)X(j)))), -Limit, Limit);
+            }
+        _parts.Add((poly, new Vector4(minX, minY, maxX, maxY)));
     }
 
     /// <summary>칸 기록이 없는 선(테스트): 칸 가운데가 선에서 반 두께 + ¼칸 안인 칸.</summary>
@@ -351,6 +302,7 @@ internal sealed class ProfileField
         var poly = guide.Outline();
         if (poly.Count < 3) return;
         float minX = poly.Min(p => p.X) - Limit, maxX = poly.Max(p => p.X) + Limit, minY = poly.Min(p => p.Y) - Limit, maxY = poly.Max(p => p.Y) + Limit;
+        _lines.Add((guide, poly, cells, new Vector4(minX, minY, maxX, maxY)));
         int i0 = Math.Max(0, (int)Math.Floor((minX + 1) * _f)), i1 = Math.Min(_nx - 1, (int)Math.Ceiling((maxX + 1) * _f));
         int j0 = Math.Max(0, (int)Math.Floor((minY + 1) * _f)), j1 = Math.Min(_ny - 1, (int)Math.Ceiling((maxY + 1) * _f));
         for (int j = j0; j <= j1; j++)
@@ -437,15 +389,48 @@ internal sealed class ProfileField
             }
     }
 
-    /// <summary>그림 좌표 (<paramref name="x"/>, <paramref name="y"/>)의 거리(표본 사이는 이어 붙임, 둘레 밖은 바깥).</summary>
-    public float Sample(double x, double y)
+    /// <summary>
+    /// 그림 좌표 (<paramref name="x"/>, <paramref name="y"/>)의 거리(둘레 밖은 바깥). 보통은 표본 사이를 이어 붙이고,
+    /// <paramref name="exact"/>면 칸·선 모양에서 바로 잰다(이어 붙이면 표본 한 칸 안에서 모서리가 둥글어짐).
+    /// </summary>
+    public float Sample(double x, double y, bool exact = false)
     {
+        if (exact) return Exact(x, y);
         double fx = (x + 1) * _f - 0.5, fy = (y + 1) * _f - 0.5;
         if (fx < 0 || fy < 0 || fx > _nx - 1 || fy > _ny - 1) return Limit;
         int i = Math.Min((int)fx, _nx - 2), j = Math.Min((int)fy, _ny - 2);
         float tx = (float)(fx - i), ty = (float)(fy - j);
         float a = _v[j * _nx + i], b = _v[j * _nx + i + 1], c = _v[(j + 1) * _nx + i], d = _v[(j + 1) * _nx + i + 1];
         return (a + (b - a) * tx) * (1 - ty) + (c + (d - c) * tx) * ty;
+    }
+
+    /// <summary>표본에 담은 것과 같은 모양(칸 합집합 ∪ 선 육각형 ∪ 남긴 조각)까지의 거리를 그 자리에서 잰다.</summary>
+    private float Exact(double x, double y)
+    {
+        if (x < -1 || y < -1 || x > _w + 1 || y > _h + 1) return Limit;
+        var s = new Vector2((float)x, (float)y);
+        bool Rest(int cx, int cy) => (uint)cx < (uint)_w && (uint)cy < (uint)_h && _rest[cy * _w + cx];
+        int px = (int)Math.Floor(x), py = (int)Math.Floor(y);
+        bool inside = Rest(px, py);
+        // 칸 합집합 경계까지: 안이면 가장 가까운 빈 칸, 밖이면 가장 가까운 칸까지(네모 거리)
+        float best = Limit;
+        int reach = (int)Math.Ceiling(Limit);
+        for (int cy = py - reach; cy <= py + reach; cy++)
+            for (int cx = px - reach; cx <= px + reach; cx++)
+            {
+                if (Rest(cx, cy) == inside) continue;
+                float dx = Math.Max(0, Math.Max(cx - s.X, s.X - cx - 1)), dy = Math.Max(0, Math.Max(cy - s.Y, s.Y - cy - 1));
+                best = Math.Min(best, MathF.Sqrt(dx * dx + dy * dy));
+            }
+        float v = inside ? -best : best;
+        foreach (var (guide, poly, cells, box) in _lines)
+        {
+            if (s.X < box.X || s.Y < box.Y || s.X > box.Z || s.Y > box.W) continue;
+            if (guide.Near(guide.Nearest(s), (cx, cy) => cells.Contains((cx, cy)))) v = Math.Min(v, ConvexDistance(poly, s));
+        }
+        foreach (var (poly, box) in _parts)
+            if (s.X >= box.X && s.Y >= box.Y && s.X <= box.Z && s.Y <= box.W) v = Math.Min(v, ConvexDistance(poly, s));
+        return Math.Clamp(v, -Limit, Limit);
     }
 }
 

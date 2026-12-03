@@ -720,7 +720,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         // 편집
         var edit = TopMenu("편집(_E)", MainStrings.Menu_Edit);
         _miUndo = Cmd("실행취소", MainStrings.Menu_Edit_Undo_089, Undo, "Ctrl+Z", KeyScope.NotInText, (Key.Z, Ctrl));
-        _miRedo = Cmd("다시 실행", MainStrings.Menu_Edit_Redo_091, Redo, "Ctrl+Y", KeyScope.NotInText, (Key.Y, Ctrl), (Key.Z, Ctrl | Shift));
+        _miRedo = Cmd("다시 실행", MainStrings.Menu_Edit_Redo_091, RedoCommand, "Ctrl+Y", KeyScope.NotInText, (Key.Y, Ctrl), (Key.Z, Ctrl | Shift));
         (Key, KeyModifiers)[] deleteKeys = Platform.IsMac ? [(Key.Delete, NoMods), (Key.Back, NoMods)] : [(Key.Delete, NoMods)];
         AddItems(edit,
             _miUndo,
@@ -3207,6 +3207,12 @@ public sealed partial class MainForm : Window, Ai.IAiHost
 
     private void Undo()
     {
+        // 그리기가 아닌 작업 화면이 보이면 그 화면 것만(보이지 않는 그리기 문서는 되돌리지 않음)
+        if (_workspace != Workspace.Draw)
+        {
+            if (WorkspaceTool(_workspace) is IWorkspaceUndo tool) tool.UndoStep();
+            return;
+        }
         // 파일 브라우저에 포커스가 있으면 마지막 파일 삭제를 되살린다(앱 휴지통).
         if (_browser.IsKeyboardFocusWithin)
         {
@@ -3261,6 +3267,17 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         _ctx.CancelCanvasResize();
         ShowMessage(MainStrings.Message_311);
         return true;
+    }
+
+    /// <summary>편집 > 다시 실행: 그리기가 아닌 작업 화면이 보이면 그 화면 것만(보이지 않는 그리기 문서는 다시 하지 않음).</summary>
+    private void RedoCommand()
+    {
+        if (_workspace != Workspace.Draw)
+        {
+            if (WorkspaceTool(_workspace) is IWorkspaceUndo tool) tool.RedoStep();
+            return;
+        }
+        Redo();
     }
 
     private void Redo()

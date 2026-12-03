@@ -23,20 +23,21 @@
 <link rel="alternate" hreflang="de" href="https://chickxel.com/de/download">
 <link rel="alternate" hreflang="pt" href="https://chickxel.com/pt/download">
 <link rel="alternate" hreflang="ru" href="https://chickxel.com/ru/download">
+<link rel="alternate" hreflang="tr" href="https://chickxel.com/tr/download">
 <link rel="alternate" hreflang="id" href="https://chickxel.com/id/download">
 <link rel="alternate" hreflang="vi" href="https://chickxel.com/vi/download">
 <link rel="alternate" hreflang="th" href="https://chickxel.com/th/download">
 <link rel="alternate" hreflang="x-default" href="https://chickxel.com/en/download">
 <link rel="icon" href="../assets/icon-256.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../style.css?v=2b33363de1">
+<link rel="stylesheet" href="../style.css?v=eb1a2d8a41">
 <script src="/static/analytics.js" defer></script>
 <script>
 // 처음 온 사람은 브라우저 언어로(이 쪽에 없는 언어면 영어). 고른 언어는 기억한다.
 (function () {
   // 검색 엔진은 넘기지 않는다(로봇은 브라우저 언어가 대개 영어라 다른 언어 쪽이 늘 영어로 넘어가 색인되지 않음 — 언어별 쪽은 hreflang으로 알려 줌)
   if (/bot|crawl|spider|slurp|yeti|daum|mediapartners/i.test(navigator.userAgent || '')) return;
-  var langs = ["ko", "en", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de", "pt", "ru", "id", "vi", "th"];
+  var langs = ["ko", "en", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de", "pt", "ru", "tr", "id", "vi", "th"];
   function find(code) {
     code = String(code || '').toLowerCase();
     var want = /^zh-(tw|hk|mo|hant)/.test(code) ? 'zh-hant' : /^zh/.test(code) ? 'zh-hans' : code.split('-')[0];
@@ -84,6 +85,7 @@
 <a class="menu-item" href="../de/download.html" data-lang="de" hreflang="de" lang="de"><span>Deutsch</span></a>
 <a class="menu-item" href="../pt/download.html" data-lang="pt" hreflang="pt" lang="pt"><span>Português</span></a>
 <a class="menu-item" href="../ru/download.html" data-lang="ru" hreflang="ru" lang="ru"><span>Русский</span></a>
+<a class="menu-item" href="../tr/download.html" data-lang="tr" hreflang="tr" lang="tr"><span>Türkçe</span></a>
 <a class="menu-item" href="../id/download.html" data-lang="id" hreflang="id" lang="id"><span>Bahasa Indonesia</span></a>
 <a class="menu-item" href="../vi/download.html" data-lang="vi" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a>
 <a class="menu-item" href="../th/download.html" data-lang="th" hreflang="th" lang="th"><span>ไทย</span></a>
@@ -99,7 +101,7 @@
 <main>
 <section class="hero dl-hero">
 <div class="wrap">
-<span class="eyebrow">Download</span>
+<span class="eyebrow" lang="en">Download</span>
 <h1>感謝你下載 Chickxel</h1>
 <p class="lead" id="dl-start" hidden><code id="dl-file"></code> 即將開始下載。如果沒有開始，請點擊<a id="dl-retry" href="#">重新下載</a>。</p>
 <p class="lead" id="dl-pick">點擊適合你電腦的檔案開始下載。要確認 Mac 的晶片，請開啟 Apple 選單 → 關於這台 Mac；在 Linux 上，請在終端機執行 <code>uname -m</code>（<code>x86_64</code> = x64，<code>aarch64</code> = ARM64）。</p>
@@ -116,7 +118,7 @@
 
 <section class="section dl-os" id="windows">
 <div class="wrap dl-doc">
-<div class="section-title"><span class="eyebrow">Windows</span><h2>首次啟動時出現藍色警告</h2><p>Chickxel 由獨立開發者製作，目前尚未進行程式碼簽署（沒有 Microsoft 認可的發行者憑證），所以 Windows 會把它當成沒見過的 App 擋下一次。這並不代表檔案有問題。</p></div>
+<div class="section-title"><span class="eyebrow" lang="en">Windows</span><h2>首次啟動時出現藍色警告</h2><p>Chickxel 由獨立開發者製作，目前尚未進行程式碼簽署（沒有 Microsoft 認可的發行者憑證），所以 Windows 會把它當成沒見過的 App 擋下一次。這並不代表檔案有問題。</p></div>
 <p>在下載的 <code>Chickxel-windows-x64.zip</code> 上按右鍵，選擇<strong>全部解壓縮</strong>，然後在解壓縮後的資料夾中按兩下 <code>Chickxel.exe</code>。</p>
 <figure class="mock">
 <div class="ss" aria-hidden="true">
@@ -165,7 +167,7 @@
 
 <section class="section dl-os" id="linux">
 <div class="wrap dl-doc">
-<div class="section-title"><span class="eyebrow">Linux</span><h2>在 Linux 上執行</h2><p>Chickxel 可在 x64 與 ARM64 桌面 Linux（Ubuntu、Fedora、Debian 等）上執行。不需要另外安裝任何東西，首次啟動也不會出現警告。</p></div>
+<div class="section-title"><span class="eyebrow" lang="en">Linux</span><h2>在 Linux 上執行</h2><p>Chickxel 可在 x64 與 ARM64 桌面 Linux（Ubuntu、Fedora、Debian 等）上執行。不需要另外安裝任何東西，首次啟動也不會出現警告。</p></div>
 <ol>
 <li>解壓縮下載的 zip，然後在解壓縮後的資料夾中按兩下 <code>Chickxel</code>，或在終端機執行 <code>./Chickxel</code>。</li>
 <li>如果無法啟動，請在檔案內容中開啟<strong>允許以程式執行檔案</strong>，或在終端機執行 <code>chmod +x Chickxel</code>。</li>

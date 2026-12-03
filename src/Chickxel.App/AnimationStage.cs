@@ -25,20 +25,6 @@ internal sealed class AnimationStage : Control
     private static readonly IPen ChildPen = new Pen(new SolidColorBrush(Color.FromArgb(120, 86, 156, 214)), 1);
     private static readonly IPen SelectPen = new Pen(AppTheme.AccentBrush, 1.5);
     private static readonly IPen PivotPen = new Pen(Brushes.White, 1.5);
-    private static readonly IBrush XBrush = new SolidColorBrush(Color.FromRgb(232, 80, 80));
-    private static readonly IBrush YBrush = new SolidColorBrush(Color.FromRgb(110, 200, 90));
-    private static readonly IPen XPen = new Pen(XBrush, 2.5), YPen = new Pen(YBrush, 2.5);
-    private static readonly IPen RingPen = new Pen(new SolidColorBrush(Color.FromRgb(90, 150, 235)), 2);
-    // 마우스를 올리거나 잡은 손잡이(유니티처럼 노랑)
-    private static readonly IBrush HotBrush = new SolidColorBrush(Color.FromRgb(255, 214, 64));
-    private static readonly IPen HotPen = new Pen(HotBrush, 3.5), HotRingPen = new Pen(HotBrush, 3), HotOutlinePen = new Pen(HotBrush, 1.5);
-    private static readonly IBrush CenterBrush = new SolidColorBrush(Color.FromArgb(120, 255, 255, 255));
-    private static readonly IBrush HotCenterBrush = new SolidColorBrush(Color.FromArgb(150, 255, 214, 64));
-    private static readonly IPen TickPen = new Pen(new SolidColorBrush(Color.FromRgb(90, 150, 235)), 1.5);
-    /// <summary>돌리기 기준선(오브젝트 X축 방향)과 끄기 시작한 때의 기준선(옅게).</summary>
-    private static readonly IPen AnglePen = new Pen(Brushes.White, 2), StartAnglePen = new Pen(new SolidColorBrush(Color.FromArgb(110, 255, 255, 255)), 1.5);
-    /// <summary>손잡이 길이(DIP)·돌리기 원 반지름·손잡이를 잡는 거리.</summary>
-    private const double Arm = 56, Ring = 48, Grab = 7;
 
     private readonly AnimationEditor _ed;
     /// <summary>오브젝트 그림의 비트맵(그림이 바뀌지 않으니 그림마다 한 번 만듦 — 장면에서 빠진 그림은 <see cref="PruneBitmaps"/>가 버림).</summary>
@@ -54,11 +40,10 @@ internal sealed class AnimationStage : Control
     /// <summary>잡은 축(None = 둘 다·크기면 가로세로 같이).</summary>
     private enum Axis { None, X, Y }
     /// <summary>손잡이 부분(마우스를 올리거나 잡으면 노랗게 — 어느 손잡이를 쥐는지 보이게).</summary>
-    private enum Handle { None, X, Y, Center, Ring }
     private bool _panning, _editing, _moved;
     private Axis _axis;
     /// <summary>마우스가 올라간 손잡이(끄는 동안은 잡은 손잡이).</summary>
-    private Handle _hover;
+    private GizmoHandle _hover;
     private Avalonia.Point _press;
     private Vector _panStart;
     private float _startX, _startY, _startRot, _startScaleX, _startScaleY;
@@ -292,113 +277,51 @@ internal sealed class AnimationStage : Control
 
     private static double Dot(Vector a, Vector b) => a.X * b.X + a.Y * b.Y;
 
-    /// <summary>지금 도구의 손잡이를 피벗 자리에 그린다(<paramref name="ux"/>·<paramref name="uy"/> = 손잡이 X·Y축 화면 방향 — <see cref="HandleAxes"/>).</summary>
+    /// <summary>
+    /// 지금 도구의 손잡이를 피벗 자리에 그린다(<paramref name="ux"/>·<paramref name="uy"/> = 손잡이 X·Y축 화면 방향 — <see cref="HandleAxes"/>).
+    /// 모양은 공용 <see cref="Gizmo"/>(캔버스 이미지 옮기기·3D 도구와 같음): 옮기기·피벗 = 화살표, 크기 = 네모 손잡이, 돌리기 = 눈금 고리.
+    /// </summary>
     private void DrawGizmo(DrawingContext g, Avalonia.Point p, Vector ux, Vector uy)
     {
-        IPen Pen(Handle h, IPen normal) => _hover == h ? HotPen : normal;
-        IBrush Fill(Handle h, IBrush normal) => _hover == h ? HotBrush : normal;
         switch (_ed.Tool)
         {
-            case AnimTool.Move:
-                g.DrawLine(Pen(Handle.X, XPen), p, p + ux * Arm);
-                g.DrawGeometry(Fill(Handle.X, XBrush), null, Triangle(p + ux * (Arm + 8), ux));
-                g.DrawLine(Pen(Handle.Y, YPen), p, p + uy * Arm);
-                g.DrawGeometry(Fill(Handle.Y, YBrush), null, Triangle(p + uy * (Arm + 8), uy));
-                g.DrawGeometry(_hover == Handle.Center ? HotCenterBrush : CenterBrush, _hover == Handle.Center ? HotOutlinePen : null,
-                    Polygon(p, p + ux * 16, p + (ux + uy) * 16, p + uy * 16));
-                break;
-            case AnimTool.Rotate:
-                DrawRotateGizmo(g, p, ObjectAxes(_ed.Selected!).X);
+            case AnimTool.Move or AnimTool.Pivot:
+                Gizmo.DrawAxes(g, p, [ux, uy], _hover, GizmoTip.Arrow);
                 break;
             case AnimTool.Scale:
-                g.DrawLine(Pen(Handle.X, XPen), p, p + ux * Arm);
-                g.DrawGeometry(Fill(Handle.X, XBrush), null, Square(p + ux * Arm, ux, uy, 5));
-                g.DrawLine(Pen(Handle.Y, YPen), p, p + uy * Arm);
-                g.DrawGeometry(Fill(Handle.Y, YBrush), null, Square(p + uy * Arm, ux, uy, 5));
-                g.DrawGeometry(Fill(Handle.Center, Brushes.White), null, Square(p, ux, uy, _hover == Handle.Center ? 6 : 5));
+                Gizmo.DrawAxes(g, p, [ux, uy], _hover, GizmoTip.Square);
                 return;
+            case AnimTool.Rotate:
+                Gizmo.DrawFlatRing(g, p, _hover, ObjectAxes(_ed.Selected!).X, _editing && _moved ? _rotateStart : null);
+                break;
         }
         g.DrawEllipse(null, PivotPen, p, 4, 4);
         g.DrawLine(PivotPen, p - new Vector(7, 0), p + new Vector(7, 0));
         g.DrawLine(PivotPen, p - new Vector(0, 7), p + new Vector(0, 7));
     }
 
-    /// <summary>
-    /// 돌리기 손잡이: 원과 시계 눈금(15°마다, 45°마다 길게 — 화면 가로가 0°), 피벗에서 원까지 기준선(오브젝트 X축 방향). 끄는 동안은 처음 기준선을 옅게 함께.
-    /// </summary>
-    private void DrawRotateGizmo(DrawingContext g, Avalonia.Point p, Vector axis)
+    /// <summary>점에 있는 손잡이(축 = <paramref name="ux"/>·<paramref name="uy"/>): 옮기기·크기·피벗 = X·Y 손잡이·가운데 네모, 돌리기 = 고리.</summary>
+    private GizmoHandle HandleAt(Avalonia.Point pivot, Avalonia.Point at, Vector ux, Vector uy) => _ed.Tool switch
     {
-        g.DrawEllipse(null, _hover == Handle.Ring ? HotRingPen : RingPen, p, Ring, Ring);
-        for (int i = 0; i < 24; i++)
-        {
-            double a = i * Math.PI / 12;
-            var dir = new Vector(Math.Cos(a), Math.Sin(a));
-            g.DrawLine(TickPen, p + dir * (Ring - (i % 3 == 0 ? 10 : 5)), p + dir * Ring);
-        }
-        if (_editing && _moved) g.DrawLine(StartAnglePen, p, p + _rotateStart * Ring);
-        g.DrawLine(AnglePen, p, p + axis * Ring);
-    }
+        AnimTool.Rotate => Gizmo.HitFlatRing(at, pivot),
+        _ => Gizmo.HitAxes(at, pivot, [ux, uy]),
+    };
 
-    private static StreamGeometry Triangle(Avalonia.Point tip, Vector dir)
-    {
-        var side = new Vector(-dir.Y, dir.X) * 6;
-        var back = tip - dir * 12;
-        return Polygon(tip, back + side, back - side);
-    }
-
-    /// <summary><paramref name="center"/> 둘레로 손잡이 축(<paramref name="ux"/>·<paramref name="uy"/>)을 따라 돈 네모(반 변 <paramref name="half"/>).</summary>
-    private static StreamGeometry Square(Avalonia.Point center, Vector ux, Vector uy, double half)
-        => Polygon(center + (-ux - uy) * half, center + (ux - uy) * half, center + (ux + uy) * half, center + (uy - ux) * half);
-
-    private static StreamGeometry Polygon(params Avalonia.Point[] points)
-    {
-        var geo = new StreamGeometry();
-        using var ctx = geo.Open();
-        ctx.BeginFigure(points[0], true);
-        for (int i = 1; i < points.Length; i++) ctx.LineTo(points[i]);
-        ctx.EndFigure(true);
-        return geo;
-    }
-
-    /// <summary>
-    /// 점에 있는 손잡이(축 = <paramref name="ux"/>·<paramref name="uy"/>): 옮기기 = X·Y 화살표·가운데 네모(피벗과 두 축 사이 — 화살표 줄기와 겹쳐도 먼저),
-    /// 크기 = X·Y 손잡이·가운데 네모, 돌리기 = 원 둘레.
-    /// </summary>
-    private Handle HandleAt(Avalonia.Point pivot, Avalonia.Point at, Vector ux, Vector uy)
-    {
-        var d = at - pivot;
-        double a = Dot(d, ux), b = Dot(d, uy);
-        switch (_ed.Tool)
-        {
-            case AnimTool.Move when a >= -2 && a <= 18 && b >= -2 && b <= 18:
-            case AnimTool.Scale when Math.Abs(a) <= Grab && Math.Abs(b) <= Grab:
-                return Handle.Center;
-            case AnimTool.Move or AnimTool.Scale:
-                if (a > Grab && a < Arm + 16 && Math.Abs(b) <= Grab) return Handle.X;
-                if (b > Grab && b < Arm + 16 && Math.Abs(a) <= Grab) return Handle.Y;
-                return Handle.None;
-            case AnimTool.Rotate:
-                return Math.Abs(Math.Sqrt(Dot(d, d)) - Ring) <= Grab ? Handle.Ring : Handle.None;
-            default:
-                return Handle.None;
-        }
-    }
-
-    /// <summary>누른 점이 잡은 손잡이 축(옮기기·크기 도구의 X·Y 화살표, 아니면 None — 축은 <see cref="_ux"/>·<see cref="_uy"/>).</summary>
+    /// <summary>누른 점이 잡은 손잡이 축(X·Y 손잡이, 아니면 None — 축은 <see cref="_ux"/>·<see cref="_uy"/>).</summary>
     private Axis AxisAt(Avalonia.Point pivot, Avalonia.Point at) => HandleAt(pivot, at, _ux, _uy) switch
     {
-        Handle.X => Axis.X,
-        Handle.Y => Axis.Y,
+        GizmoHandle.AxisX => Axis.X,
+        GizmoHandle.AxisY => Axis.Y,
         _ => Axis.None,
     };
 
-    /// <summary>마우스가 올라간 손잡이를 바꾸고(노랗게) 손잡이 위면 손 모양 커서(가운데 네모는 네 방향 화살표).</summary>
+    /// <summary>마우스가 올라간 손잡이를 바꾸고(노랗게) 손잡이 모양 커서(<see cref="Gizmo.CursorFor"/>).</summary>
     private void UpdateHover(Avalonia.Point? at)
     {
-        var hover = at is { } p && _ed.Selected is { } o && PivotScreen(o) is { } pivot && HandleAxes(o) is var (ux, uy) ? HandleAt(pivot, p, ux, uy) : Handle.None;
+        var hover = at is { } p && _ed.Selected is { } o && PivotScreen(o) is { } pivot && HandleAxes(o) is var (ux, uy) ? HandleAt(pivot, p, ux, uy) : GizmoHandle.None;
         if (hover == _hover) return;
         _hover = hover;
-        Cursor = hover == Handle.None ? Cursor.Default : new Cursor(hover == Handle.Center ? StandardCursorType.SizeAll : StandardCursorType.Hand);
+        Cursor = Gizmo.CursorFor(hover) ?? Cursor.Default;
         InvalidateVisual();
     }
 

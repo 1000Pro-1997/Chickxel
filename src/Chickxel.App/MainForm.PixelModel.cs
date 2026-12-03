@@ -171,12 +171,14 @@ public sealed partial class MainForm
         var scene = dlg.Model.Build().Scene(name);
         if (WorkspaceTool(Workspace.ModelImport) is ModelImportDialog open)
         {
-            open.ShowScene(scene, dlg.Look, dlg.Fit);
+            open.ShowScene(scene, dlg.Look, dlg.Fit, dlg.Model.Clone());
             open.BringToFront();
             return;
         }
         var import = new ModelImportDialog(null, scene, _browser.CurrentFolder ?? _settings.LastFolder);
         import.ApplyLook(dlg.Look, dlg.Fit);
+        import.PixelSource = dlg.Model.Clone();
+        import.ShowWorkspaceActions(AddModelImportLayer, AddModelImportPixels);
         import.Host(this, Workspace.ModelImport, r => r != DialogResult.OK || ImportModel(import));
     }
 

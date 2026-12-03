@@ -37,7 +37,7 @@ public static class UiLanguage
     public static readonly (string Code, string Name)[] Bundled =
     [
         ("zh-Hans", "简体中文"), ("zh-Hant", "繁體中文"), ("ja", "日本語"), ("es", "Español"),
-        ("pt-BR", "Português (Brasil)"), ("de", "Deutsch"), ("fr", "Français"), ("ru", "Русский"),
+        ("pt-BR", "Português (Brasil)"), ("de", "Deutsch"), ("fr", "Français"), ("ru", "Русский"), ("tr", "Türkçe"),
     ];
 
     /// <summary>번역할 문구 표(CSV 키의 앞부분)와 그 리소스.</summary>
