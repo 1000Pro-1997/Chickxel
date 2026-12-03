@@ -13,6 +13,7 @@ namespace Chickxel.App;
 /// 고친 설정은 앱을 끌 때까지 다음 모델의 처음 값이 된다.
 /// 모델 없이 열 수도 있다(파일 > 3D 모델 열기…): 모델 파일을 창에 끌어 놓거나 '모델 열기…'로 고르면 읽어 들이고, 그 전에는 가져오기 단추가 꺼져 있다.
 /// 이미 모델이 있어도 다른 모델을 끌어 놓거나 골라 바꿀 수 있다(설정은 그대로).
+/// '3D 모델' 탭으로 맡겨 열면 오른쪽 끝에 AI 칸을 열 수 있다 — AI가 부탁받은 모델을 직접 만들어 여기에 불러온다(<c>ModelImportDialog.Ai.cs</c>).
 /// </summary>
 public sealed partial class ModelImportDialog : DialogBase
 {
@@ -57,6 +58,8 @@ public sealed partial class ModelImportDialog : DialogBase
     private readonly NumericUpDown _colors, _crease, _colorEdge, _outlineWidth, _darken;
     private readonly ComboBox _projection, _smooth, _mode, _clip, _outlineColorMode, _outlineObjects, _preset;
     private readonly CheckBox _textures, _hardAlpha, _outer, _outside, _inner, _creaseOn, _colorEdgeOn;
+    /// <summary>가장자리 다듬기 옆 '대표 색', 색 수 옆 '외톨이 픽셀 없애기', 외곽선 모양의 'L자 없애기'.</summary>
+    private readonly CheckBox _dominant, _strays, _cleanCorners;
     /// <summary>돌려 보기 옆 '자유 회전': 켜면 미리보기 막대가 프레임 대신 0~359° 회전(1°씩) — 가져오는 프레임은 그대로.</summary>
     private readonly CheckBox _freeTurn;
     /// <summary>자유 회전 중 막대 옆 각도.</summary>
@@ -139,12 +142,15 @@ public sealed partial class ModelImportDialog : DialogBase
         _steps = Ui.Num(0, 16, 0, 60).Tip(UiStrings.Model_StepsTip);
         _smooth = Ui.Combo(120, UiStrings.Model_SmoothOff, "2×2", "4×4", "8×8").Tip(UiStrings.Model_SmoothTip);
         _textures = Ui.Check(UiStrings.Model_Textures, true);
+        _dominant = Ui.Check(UiStrings.Model_Dominant).Tip(UiStrings.Model_DominantTip);
 
         _hardAlpha = Ui.Check(UiStrings.Model_HardAlpha).Tip(UiStrings.Model_HardAlphaTip);
         _colors = Ui.Num(0, 64, 0, 60).Presets(0, 4, 8, 12, 16, 24, 32).Tip(UiStrings.Model_ColorsTip);
+        _strays = Ui.Check(UiStrings.Model_StrayPixels).Tip(UiStrings.Model_StrayPixelsTip);
         _outer = Ui.Check(UiStrings.Model_OutlineOuter).Tip(UiStrings.Model_OutlineOuterTip);
         _outside = Ui.Check(UiStrings.Model_OutlineOutside, true).Tip(UiStrings.Model_OutlineOutsideTip);
         _inner = Ui.Check(UiStrings.Model_OutlineInner).Tip(UiStrings.Model_OutlineInnerTip);
+        _cleanCorners = Ui.Check(UiStrings.Model_OutlineCleanCorners).Tip(UiStrings.Model_OutlineCleanCornersTip);
         _creaseOn = Ui.Check(UiStrings.Model_OutlineCrease).Tip(UiStrings.Model_OutlineCreaseTip);
         _crease = Ui.Num(1, 179, 60, 60, increment: 5).Unit("°").Tip(UiStrings.Model_OutlineCreaseTip);
         _colorEdgeOn = Ui.Check(UiStrings.Model_OutlineColorEdge).Tip(UiStrings.Model_OutlineColorEdgeTip);
@@ -292,13 +298,14 @@ public sealed partial class ModelImportDialog : DialogBase
                     (UiStrings.Model_Brightness, Ui.Row(Ui.Label(UiStrings.Model_Ambient), _ambient, Ui.Label(UiStrings.Model_LightStrength), _light)),
                     (UiStrings.Model_Steps, _steps)),
                 Box(UiStrings.Model_PixelTidy,
-                    (UiStrings.Model_Smooth, Ui.Row(_smooth, _textures)),
-                    (UiStrings.Model_Colors, Ui.Row(_colors, _hardAlpha))),
+                    (UiStrings.Model_Smooth, Ui.Row(_smooth, _dominant, _textures)),
+                    (UiStrings.Model_Colors, Ui.Row(_colors, _hardAlpha, _strays))),
                 Box(UiStrings.Model_Outline,
                     (UiStrings.Model_OutlineShape, Ui.Row(_outer, _outside, _inner)),
                     (UiStrings.Model_OutlineObjects, _outlineObjects),
                     (UiStrings.Model_OutlineSurface, Ui.Row(_creaseOn, _crease, _colorEdgeOn, _colorEdge)),
-                    (UiStrings.Model_OutlineLook, Ui.Row(Ui.Label(UiStrings.Model_OutlineWidth), _outlineWidth, _outlineColorMode, _outlineColor, _darken))),
+                    (UiStrings.Model_OutlineLook, Ui.Row(Ui.Label(UiStrings.Model_OutlineWidth), _outlineWidth, _outlineColorMode, _outlineColor, _darken)),
+                    (string.Empty, _cleanCorners)),
             },
         };
         Grid.SetIsSharedSizeScope(groups, true);
@@ -313,8 +320,13 @@ public sealed partial class ModelImportDialog : DialogBase
         _warnings.Foreground = AppTheme.WarningBrush;
         _warnings.TextWrapping = TextWrapping.Wrap;
         _warnings.MaxWidth = 480;
-        var settings = new StackPanel { Spacing = 6, Width = 490, Children = { Ui.Row(openModel), _summary, groups, _estimate, _warnings } };
-        Body.Children.Add(new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12, Children = { previewBox, settings } });
+        // '모델 열기…' 줄 오른쪽 = AI 단추(오른쪽 끝에 AI 칸을 엶 — ModelImportDialog.Ai.cs)
+        var settings = new StackPanel { Spacing = 6, Width = 490, Children = { BuildAi(Ui.Row(openModel)), _summary, groups, _estimate, _warnings } };
+        // 받은 너비가 모자라면(본 창 탭 안에서 AI 칸을 열었을 때 등) 설정 칸은 그대로 두고 왼쪽 미리보기 칸을 그 비율로 줄여 그린다 — 오른쪽이 잘려 가려지지 않게
+        Body.Children.Add(new PreviewRow
+        {
+            Children = { new Viewbox { StretchDirection = StretchDirection.DownOnly, VerticalAlignment = VerticalAlignment.Top, Child = previewBox }, settings },
+        });
         ShowModelState();
 
         // 모델 파일 끌어 놓기(창 어디든 — 본 창 탭 안이면 그 탭 어디든): 놓으면 그 모델을 읽어 바꾼다(여러 개면 첫 것)
@@ -349,7 +361,8 @@ public sealed partial class ModelImportDialog : DialogBase
                      _colors, _crease, _colorEdge, _outlineWidth, _darken })
             n.ValueChanged += (_, _) => Sync();
         foreach (var c in new[] { _projection, _smooth, _mode, _clip, _outlineColorMode, _outlineObjects }) c.SelectionChanged += (_, _) => Sync();
-        foreach (var c in new[] { _textures, _hardAlpha, _outer, _outside, _inner, _creaseOn, _colorEdgeOn }) c.IsCheckedChanged += (_, _) => Sync();
+        foreach (var c in new[] { _textures, _hardAlpha, _outer, _outside, _inner, _creaseOn, _colorEdgeOn, _dominant, _strays, _cleanCorners })
+            c.IsCheckedChanged += (_, _) => Sync();
         _freeTurn.IsCheckedChanged += (_, _) =>
         {
             // 막대 자리를 같은 각도로 옮긴다(프레임 k ↔ k × 360 / N°)
@@ -397,9 +410,11 @@ public sealed partial class ModelImportDialog : DialogBase
         LightStrength = (float)_light.NumValue() / 100f,
         ShadeSteps = (int)_steps.NumValue() == 1 ? 0 : (int)_steps.NumValue(),
         Supersample = SmoothLevels[Math.Clamp(_smooth.SelectedIndex, 0, SmoothLevels.Length - 1)],
+        DominantSamples = _dominant.On(),
         Textures = _textures.On(),
         HardAlpha = _hardAlpha.On(),
         Colors = (int)_colors.NumValue() == 1 ? 2 : (int)_colors.NumValue(),
+        RemoveStrayPixels = _strays.On(),
         OutlineOuter = _outer.On(),
         OutlineOutside = _outside.On(),
         OutlineInner = _inner.On(),
@@ -410,6 +425,7 @@ public sealed partial class ModelImportDialog : DialogBase
         OutlineColorMode = _outlineColorMode.SelectedIndex == 1 ? ModelOutlineColor.Darken : ModelOutlineColor.Fixed,
         OutlineColor = _outlineColorValue,
         OutlineDarken = (float)_darken.NumValue() / 100f,
+        OutlineCleanCorners = _cleanCorners.On(),
     };
 
     /// <summary>고른 프레임 설정.</summary>
@@ -661,7 +677,9 @@ public sealed partial class ModelImportDialog : DialogBase
         _steps.Value = Clamp(_steps, r.ShadeSteps);
         _smooth.SelectedIndex = Math.Max(0, Array.IndexOf(SmoothLevels, r.Supersample));
         _textures.IsChecked = r.Textures;
+        _dominant.IsChecked = r.DominantSamples;
         _hardAlpha.IsChecked = r.HardAlpha;
+        _strays.IsChecked = r.RemoveStrayPixels;
         _colors.Value = Clamp(_colors, r.Colors);
         _outer.IsChecked = r.OutlineOuter;
         _outside.IsChecked = r.OutlineOutside;
@@ -675,6 +693,7 @@ public sealed partial class ModelImportDialog : DialogBase
         _outlineColorMode.SelectedIndex = r.OutlineColorMode == ModelOutlineColor.Darken ? 1 : 0;
         SetOutlineColor(r.OutlineColor);
         _darken.Value = Clamp(_darken, Math.Round(r.OutlineDarken * 100));
+        _cleanCorners.IsChecked = r.OutlineCleanCorners;
         var mode = f.Mode == ModelFrameMode.Animation && (_scene?.Animations.Count ?? 0) == 0 ? ModelFrameMode.Still : f.Mode;
         _mode.SelectedIndex = (int)mode;
         _turnFrames.Value = Clamp(_turnFrames, f.TurntableFrames);
@@ -798,6 +817,9 @@ public sealed partial class ModelImportDialog : DialogBase
         _outlineWidth.IsEnabled = _outlineColorMode.IsEnabled = outline;
         _outlineColor.IsEnabled = outline && _outlineColorMode.SelectedIndex == 0;
         _darken.IsEnabled = outline && _outlineColorMode.SelectedIndex == 1;
+        _cleanCorners.IsEnabled = outline && !(_outer.On() && _outlineWidth.NumValue() > 1);
+        _dominant.IsEnabled = _smooth.SelectedIndex > 0;
+        _strays.IsEnabled = _colors.NumValue() > 0;
         var o = FrameOptions;
         IReadOnlyList<ModelFrame> frames = _scene is null ? [] : ModelFrames.Plan(_scene, o);
         bool free = FreeTurn;
@@ -920,22 +942,10 @@ public sealed partial class ModelImportDialog : DialogBase
             try
             {
                 var (s, o, frames, poses, fit) = posed ?? Pose(scene, options, fitOverride, cts.Token);
-                // 자유 회전: 첫 자세를 막대 각도(°)만큼 돌려 본다(돌려 보기 자세는 모두 같음)
-                int i = free ? 0 : Math.Clamp(index, 0, frames.Count - 1);
-                view = settings with { Yaw = settings.Yaw + (free ? index : frames[i].YawOffset) };
-                image = ModelRenderer.Render(poses[i], view, fit, cts.Token);
+                var (pixel, originalLayers, shown) = RenderFrame(poses, frames, fit, settings, index, free, PreviewSide, originalSamples, cts.Token);
+                view = shown;
+                image = pixel;
                 (used, usedCount) = UsedColors(image);
-                // 원본은 같은 자세·카메라·빛으로 출력 픽셀 다듬기 전에 독립적으로 부드럽게 그린다.
-                // 긴 변을 제한해 큰 내보내기 크기에서도 미리보기 비용은 일정하다.
-                double scale = 330d / Math.Max(settings.Width, settings.Height);
-                int smoothWidth = Math.Max(1, (int)Math.Round(settings.Width * scale));
-                int smoothHeight = Math.Max(1, (int)Math.Round(settings.Height * scale));
-                var originalLayers = ModelRenderer.RenderLayers(poses[i], view with
-                {
-                    Width = smoothWidth, Height = smoothHeight, Supersample = originalSamples, ShadeSteps = 0,
-                    HardAlpha = false, Colors = 0, OutlineOuter = false, OutlineInner = false, OutlineCrease = 0, OutlineColorEdge = 0,
-                    OutlineObjects = ModelOutlineObjects.Off,
-                }, fit, cts.Token);
                 original = originalLayers.Image;
                 // 쓰인 곳 표시용: 덮인 픽셀만 바탕 색, 나머지는 투명
                 albedo = originalLayers.Albedo;
@@ -975,6 +985,31 @@ public sealed partial class ModelImportDialog : DialogBase
                 }
             });
         });
+    }
+
+    /// <summary>미리보기 원본 칸의 긴 변(DIP = 그리는 픽셀).</summary>
+    private const int PreviewSide = 330;
+
+    /// <summary>
+    /// 프레임 막대 자리 <paramref name="index"/>의 자세를 그린다: 픽셀 결과(출력 크기·픽셀 다듬기·외곽선 그대로)와, 같은 자세·카메라·빛으로 출력 다듬기 전에
+    /// 긴 변 <paramref name="smoothSide"/>로 따로 부드럽게 그린 원본 층(긴 변을 제한해 큰 출력 크기에서도 비용이 일정). 자유 회전이면 첫 자세를 막대 각도(°)만큼 돌려 본다
+    /// (돌려 보기 자세는 모두 같음). 돌려준 보기 설정은 그 프레임의 가로 각도를 더한 것.
+    /// </summary>
+    private static (PixelImage Pixel, ModelRenderLayers Original, ModelRenderSettings View) RenderFrame(PosedMesh[] poses, IReadOnlyList<ModelFrame> frames, ModelBounds fit,
+        ModelRenderSettings settings, int index, bool free, int smoothSide, int originalSamples, CancellationToken ct)
+    {
+        int i = free ? 0 : Math.Clamp(index, 0, frames.Count - 1);
+        var view = settings with { Yaw = settings.Yaw + (free ? index : frames[i].YawOffset) };
+        var pixel = ModelRenderer.Render(poses[i], view, fit, ct);
+        double scale = (double)smoothSide / Math.Max(settings.Width, settings.Height);
+        var original = ModelRenderer.RenderLayers(poses[i], view with
+        {
+            Width = Math.Max(1, (int)Math.Round(settings.Width * scale)), Height = Math.Max(1, (int)Math.Round(settings.Height * scale)),
+            Supersample = originalSamples, ShadeSteps = 0, DominantSamples = false,
+            HardAlpha = false, Colors = 0, OutlineOuter = false, OutlineInner = false, OutlineCrease = 0, OutlineColorEdge = 0,
+            OutlineObjects = ModelOutlineObjects.Off,
+        }, fit, ct);
+        return (pixel, original, view);
     }
 
     private static (ModelScene, ModelFrameOptions, IReadOnlyList<ModelFrame>, PosedMesh[], ModelBounds) Pose(ModelScene scene, ModelFrameOptions options,
@@ -1156,6 +1191,34 @@ public sealed partial class ModelImportDialog : DialogBase
     {
         label.Foreground = AppTheme.DimTextBrush;
         return label;
+    }
+
+    /// <summary>
+    /// 미리보기 칸(첫 자식)과 설정 칸(둘째 자식)을 <see cref="Gap"/> 사이를 두고 나란히 놓는다. 설정 칸은 늘 제 너비이고, 미리보기 칸은 받은 너비에서 남는 만큼만
+    /// 받는다(<see cref="Viewbox"/>면 그만큼 줄어 그려짐). 너비 제한이 없으면 둘 다 제 너비.
+    /// </summary>
+    private sealed class PreviewRow : Panel
+    {
+        private const double Gap = 12;
+
+        protected override Avalonia.Size MeasureOverride(Avalonia.Size availableSize)
+        {
+            if (Children.Count < 2) return default;
+            Control left = Children[0], right = Children[1];
+            right.Measure(availableSize);
+            double room = double.IsFinite(availableSize.Width) ? Math.Max(0, availableSize.Width - Gap - right.DesiredSize.Width) : double.PositiveInfinity;
+            left.Measure(new Avalonia.Size(room, availableSize.Height));
+            return new Avalonia.Size(left.DesiredSize.Width + Gap + right.DesiredSize.Width, Math.Max(left.DesiredSize.Height, right.DesiredSize.Height));
+        }
+
+        protected override Avalonia.Size ArrangeOverride(Avalonia.Size finalSize)
+        {
+            if (Children.Count < 2) return finalSize;
+            Control left = Children[0], right = Children[1];
+            left.Arrange(new Rect(0, 0, left.DesiredSize.Width, finalSize.Height));
+            right.Arrange(new Rect(left.DesiredSize.Width + Gap, 0, right.DesiredSize.Width, finalSize.Height));
+            return finalSize;
+        }
     }
 
     /// <summary>

@@ -449,13 +449,14 @@ internal static class EffectMakerShots
     /// <summary>9: AI 칸을 대본 세션(CLI 없음)으로 열고 짧은 대화 한 차례를 돌려 찍는다. 12: 새 대화를 눌러 지난 대화 목록이 보이는 새 대화 화면.</summary>
     private static void AiPanel(ShotKit k, MainForm main, EffectMakerWindow maker)
     {
-        var mcp = (Chickxel.App.Ai.McpServer)ShotKit.Call(main, "EnsureAiServer", maker)!;
+        ShotKit.Call(main, "EnsureMcp", maker);
+        var mcp = ShotKit.Get<Chickxel.App.Ai.McpServer>(main, "_mcp");
         ShotKit.Set(main, "_closeConfirmed", true);
-        var panelType = typeof(EffectMakerWindow).Assembly.GetType("Chickxel.App.Ai.EffectMakerAiPanel")!;
+        var panelType = typeof(EffectMakerWindow).Assembly.GetType("Chickxel.App.Ai.ToolAiPanel")!;
         Func<PixelImage?> Source(string method) => typeof(EffectMakerWindow).GetMethod(method, Any)!.CreateDelegate<Func<PixelImage?>>(maker);
         var aiToggle = ShotKit.Get<ToggleButton>(maker, "_aiToggle");
-        var panel = (Control)Activator.CreateInstance(panelType, Any, null,
-            [mcp, App.Settings, (Action)(() => { }), (Action)(() => aiToggle.IsChecked = false), Source("CanvasImage"), Source("PreviewFrame")], null)!;
+        var panel = (Control)panelType.GetMethod("ForEffectMaker", Any)!.Invoke(null,
+            [mcp, App.Settings, (Action)(() => { }), (Action)(() => aiToggle.IsChecked = false), Source("CanvasImage"), Source("PreviewFrame")])!;
         // 12에 보일 지난 대화: 이 AI(지금 고른 쪽)의 효과 만들기 대화 보관소에 미리 저장해 둔다(마지막으로 보던 대화 기억은 비움 — 새 대화 화면)
         App.Settings.EffectMakerChatLastOpen = null;
         var provider = ShotKit.Get<AiProvider>(panel, "_provider");
@@ -514,7 +515,8 @@ internal static class EffectMakerShots
         var box = (TextBox)input.GetType().GetProperty("Input")!.GetValue(input)!;
         box.Text = "Make random pixels sparkle in the glow color, brighter than this frame: ";
         box.CaretIndex = box.Text.Length;
-        ShotKit.Call(panel, "AttachPreview");
+        // 첨부 단추 차례: 파일 다음에 캔버스(0)·미리보기(1)
+        ShotKit.Call(panel, "Attach", 1);
         k.Settle(200);
         ShotKit.Call(panel, "Send");
         var sw = Stopwatch.StartNew();

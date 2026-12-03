@@ -51,26 +51,28 @@ public sealed partial class PixelTools
     /// <summary>채팅 차례의 그림 생성이 끝나 원본을 기록에 남김(채팅이 원본과 "변환하기"를 보임). UI 스레드.</summary>
     public event Action<AiDrawOutcome>? AiDrawCompleted;
 
-    /// <summary>오래 걸리는 도구(MCP 서버가 SSE로 답하며 기다림). 효과 만들기 검증은 느린 원문이면 병아리·칸마다 몇 초씩 걸릴 수 있다.</summary>
-    public static bool IsLongRunning(string name) => name is GenerateTool or AskTool or CheckMakerTool;
+    /// <summary>오래 걸리는 도구(MCP 서버가 SSE로 답하며 기다림). 효과 만들기 검증은 느린 원문이면 병아리·칸마다 몇 초씩, 3D 모델 그려 보기는 큰 모델이면 몇 초 걸릴 수 있다.</summary>
+    public static bool IsLongRunning(string name) => name is GenerateTool or AskTool or CheckMakerTool or RenderModelTool;
 
     /// <summary>도는 그림 생성을 멈춘다(채팅의 멈춤).</summary>
     public void CancelAiDraw() => _aiDrawCts?.Cancel();
 
     /// <summary>
     /// 도구 하나를 실행한다(UI 스레드). 그림 생성은 기다리며 <paramref name="progress"/>로 진행을 알리고 <paramref name="ct"/>(클라이언트가 끊음)로 멈춘다.
-    /// 효과 만들기 검증은 작업 스레드에서 도는 검증을 기다린다. 다른 도구는 <see cref="Call"/>과 같다. 예외는 밖으로 내보내지 않는다.
+    /// 효과 만들기 검증·3D 모델 그려 보기는 작업 스레드에서 도는 일을 기다리고, 열린 폴더 그림 도구는 디스크 읽기를 작업 스레드에서 한다(<see cref="Call"/>로는 부를 수 없음).
+    /// 다른 도구는 <see cref="Call"/>과 같다. 예외는 밖으로 내보내지 않는다.
     /// <paramref name="external"/>: 외부 AI 연결(<see cref="McpScope.External"/>)에서 온 호출 — 채팅 차례의 편집 범위·첨부 그림·보낸 글을 쓰지 않는다.
     /// </summary>
     public async Task<JsonObject> CallAsync(string name, JsonObject? arguments, Action<string>? progress, CancellationToken ct, bool external = false)
     {
-        if (name is not (GenerateTool or AskTool or CheckMakerTool)) return Call(name, arguments, external);
+        if (name is not (GenerateTool or AskTool or CheckMakerTool or RenderModelTool or ListFolderTool or GetFolderImageTool)) return Call(name, arguments, external);
         try
         {
             return name switch
             {
                 AskTool => await AskUserAsync(arguments, ct),
                 CheckMakerTool => await CheckEffectMakerAsync(),
+                RenderModelTool => await RenderModelMakerPreviewAsync(arguments),
                 ListFolderTool => await ListFolderImagesAsync(arguments),
                 GetFolderImageTool => await GetFolderImageAsync(arguments),
                 _ => await GeneratePixelArtAsync(arguments, progress, ct, external),

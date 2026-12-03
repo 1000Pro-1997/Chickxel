@@ -7,8 +7,11 @@ using static Chickxel.App.EditorLayout;
 
 namespace Chickxel.App;
 
-/// <summary>애니메이션에 넣을 수 있는 열린 문서 하나: 탭 이름, 목록 썸네일(첫 프레임), 그 문서(레이어 그대로 넣음 — <see cref="AnimProjectImport"/>).</summary>
-internal sealed record AnimationSource(string Name, Func<PixelImage> Cover, Func<SpriteProject> Project);
+/// <summary>
+/// 애니메이션에 넣을 수 있는 열린 문서 하나: 탭 이름, 목록 썸네일(첫 프레임), 그 문서(레이어 그대로 넣음 — <see cref="AnimProjectImport"/>),
+/// 디스크 파일(저장한 적 없으면 null — 배경 그림을 다음에 다시 읽을 경로).
+/// </summary>
+internal sealed record AnimationSource(string Name, Func<PixelImage> Cover, Func<SpriteProject> Project, string? Path);
 
 /// <summary>파일에서 읽은 것: Chickxel 문서면 문서(레이어 그대로 넣음), 그 밖에는 프레임(합친 그림)과 프레임 길이.</summary>
 internal sealed record AnimationImport(string Name, SpriteProject? Project, IReadOnlyList<PixelImage> Frames, IReadOnlyList<int> Durations);
@@ -31,13 +34,20 @@ internal sealed class AnimationEditor : DialogBase
     private readonly AnimationTimeline _timeline;
     private readonly AnimationHierarchy _hierarchy;
     private readonly ToggleButton _loop, _graph;
+    /// <summary>타임라인을 창 폭 전체로 넓히기(켜면 양옆 칸 아래까지 — <see cref="AppSettings.AnimWideTimeline"/>).</summary>
+    private readonly ToggleButton _wide;
     /// <summary>프레임 사이도 이어 그리며 재생(<see cref="AppSettings.AnimSmoothPlayback"/>).</summary>
     private readonly CheckBox _smooth = Ui.Check(UiStrings.Anim_Smooth, App.Settings.AnimSmoothPlayback);
     private readonly Dictionary<AnimTool, ToggleButton> _toolButtons = new();
     private readonly Button _play;
     private readonly NumericUpDown _frameBox, _fps;
-    /// <summary>길이(마지막 키 다음 칸까지 — 정하지 않고 키에서 나옴): "16프레임 · 0.67초".</summary>
+    /// <summary>프레임 하나 길이(초 — 1 ÷ 초당 프레임). 넣으면 가장 가까운 정수 초당 프레임으로 바뀌고 이 칸도 그 값에 맞춰짐.</summary>
+    private readonly NumericUpDown _frameSeconds;
+    /// <summary>길이(마지막 키 다음 칸까지 — 정하지 않고 키에서 나옴): "16프레임 · 0.67초". 시계 단추 풍선 안에 보인다.</summary>
     private readonly TextBlock _lengthText = new() { VerticalAlignment = VerticalAlignment.Center, Foreground = AppTheme.DimTextBrush };
+    /// <summary>재생 줄의 시계 단추: 누르면 길이·초당 프레임 풍선(<see cref="_timingFlyout"/>), 마우스를 올리면 둘 다 보임.</summary>
+    private readonly Button _timing;
+    private readonly Flyout _timingFlyout;
     private readonly DispatcherTimer _timer = new();
     /// <summary>재생 시계: 시작(또는 초당 프레임·이어 그리기를 바꾼) 때부터 흐른 시간 × 초당 프레임 = 나아간 프레임.</summary>
     private readonly System.Diagnostics.Stopwatch _clock = new();
@@ -133,6 +143,9 @@ internal sealed class AnimationEditor : DialogBase
         {
             if (_timeline.GraphMode != _graph.On()) _timeline.ShowGraph(_graph.On());
         };
+        _wide = new ToggleButton { Content = new IconView(VectorIcon.MoveHorizontal) { Width = 14, Height = 14 }, Padding = new Thickness(5, 4), Focusable = false }
+            .Tip(UiStrings.Anim_WideTimelineTip);
+        _wide.Click += (_, _) => SetWide(_wide.On());
         _frameBox = Ui.Num(0, 100000, 0, 64);
         _frameBox.ValueChanged += (_, _) =>
         {
@@ -145,6 +158,17 @@ internal sealed class AnimationEditor : DialogBase
             Change("fps", () => _scene.Fps = (int)_fps.NumValue());
             if (_timer.IsEnabled) StartClock(ViewFrame);
         };
+        _frameSeconds = Ui.Num(0.0083m, 1, FrameSeconds(_scene.Fps), 76, decimals: 4, increment: 0.01m)
+            .Presets(0.125m, 0.0833m, 0.0667m, 0.0417m, 0.0333m, 0.0167m).Unit(UiStrings.FrameLength_SecondsUnit).Tip(UiStrings.Anim_FrameSecondsTip);
+        _frameSeconds.ValueChanged += (_, _) =>
+        {
+            if (_syncing || _frameSeconds.NumValue() <= 0) return;
+            int fps = (int)Math.Clamp(Math.Round(1 / _frameSeconds.NumValue()), 1, 120);
+            if (fps != _scene.Fps) _fps.Value = fps;
+            else _frameSeconds.Value = FrameSeconds(fps);
+        };
+        _timingFlyout = TimingFlyout();
+        _timing = Ui.IconButton(VectorIcon.Clock, null, (s, _) => _timingFlyout.ShowAt((Control)s!));
         var transport = new WrapPanel
         {
             Orientation = Orientation.Horizontal,
@@ -159,23 +183,26 @@ internal sealed class AnimationEditor : DialogBase
                 _loop, _smooth,
                 Gap(),
                 Ui.Label(UiStrings.Anim_Frame), _frameBox,
+                _timing,
                 Gap(),
-                Ui.Label(UiStrings.Anim_Length), _lengthText, Ui.InfoBadge(UiStrings.Anim_LengthInfo),
-                Gap(),
-                Ui.Label(UiStrings.Anim_Fps), _fps,
-                Gap(),
-                _graph,
+                _graph, _wide,
             },
         };
         foreach (var c in transport.Children) c.VerticalAlignment = VerticalAlignment.Center;
         DockPanel.SetDock(transport, Dock.Top);
         var bottom = new DockPanel { Background = AppTheme.PanelBrush, Children = { transport, _timeline } };
+        _bottom = bottom;
         var stageHost = new DockPanel { Background = AppTheme.BackBrush, ClipToBounds = true };
         var toolBar = BuildToolBar();
         DockPanel.SetDock(toolBar, Dock.Left);
         stageHost.Children.Add(toolBar);
+        // 도구 막대 오른쪽 위: 스냅 옵션 막대(장면 폭만큼)
+        var snapBar = BuildSnapBar();
+        DockPanel.SetDock(snapBar, Dock.Top);
+        stageHost.Children.Add(snapBar);
         stageHost.Children.Add(_stage);
-        var (center, _, _) = MakeRowSplit(stageHost, bottom, fixedFirst: false, 230);
+        (_center, _centerRow, _centerSplitter) = MakeRowSplit(stageHost, bottom, fixedFirst: false, 230);
+        var center = _center;
 
         // ── 오른쪽: 인스펙터
         _name.LostFocus += (_, _) => RenameSelected();
@@ -320,7 +347,18 @@ internal sealed class AnimationEditor : DialogBase
         var (columns, _, _) = MakeColumnSplit(BuildImportPane(), objectsAndStage, fixedFirst: true, 250);
         var root = (DockPanel)Content!;
         root.Children.Remove((Control)Body.Parent!);
-        root.Children.Add(columns);
+        // 칸들 아래: 넓힌 타임라인 자리(켜면 재생 줄·타임라인이 가운데 칸에서 여기로 옮겨 와 양옆으로 펼쳐짐)
+        _shell.RowDefinitions.Add(new RowDefinition(1, GridUnitType.Star));
+        _shell.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+        _shell.RowDefinitions.Add(new RowDefinition(0, GridUnitType.Pixel));
+        Grid.SetRow(_shellSplitter, 1);
+        Grid.SetRow(_wideHost, 2);
+        _shellSplitter.IsVisible = false;
+        _shell.Children.Add(columns);
+        _shell.Children.Add(_shellSplitter);
+        _shell.Children.Add(_wideHost);
+        root.Children.Add(_shell);
+        if (App.Settings.AnimWideTimeline) SetWide(true, animate: false);
 
         // 단추 줄 왼쪽: 새로 만들기 · 열기 · 저장
         AddFooterLeft(Ui.Row(
@@ -360,6 +398,29 @@ internal sealed class AnimationEditor : DialogBase
     }
 
     private static Control Gap() => new Border { Width = 1, Height = 18, Background = AppTheme.BorderBrush, Margin = new Thickness(6, 0) };
+
+    /// <summary>시계 단추 풍선: 길이(프레임 · 초, 정하지 않고 키에서 나옴 — 정보박스), 초당 프레임 칸과 같은 값을 초로 넣는 프레임 길이 칸.</summary>
+    private Flyout TimingFlyout()
+    {
+        var length = Ui.Row(_lengthText, Ui.InfoBadge(UiStrings.Anim_LengthInfo));
+        var grid = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,Auto"), RowDefinitions = new RowDefinitions("Auto,Auto,Auto"), ColumnSpacing = 8, RowSpacing = 6 };
+        void Add(Control label, Control content, int row)
+        {
+            label.VerticalAlignment = content.VerticalAlignment = VerticalAlignment.Center;
+            Grid.SetRow(label, row);
+            Grid.SetRow(content, row);
+            Grid.SetColumn(content, 1);
+            grid.Children.Add(label);
+            grid.Children.Add(content);
+        }
+        Add(Ui.Label(UiStrings.Anim_Length), length, 0);
+        Add(Ui.Label(UiStrings.Anim_Fps), _fps, 1);
+        Add(Ui.Label(UiStrings.Anim_FrameSeconds), _frameSeconds, 2);
+        return new Flyout { Placement = PlacementMode.TopEdgeAlignedLeft, Content = grid };
+    }
+
+    /// <summary>초당 프레임 <paramref name="fps"/>의 프레임 하나 길이(초, 넷째 자리까지).</summary>
+    private static decimal FrameSeconds(int fps) => Math.Round(1m / Math.Max(1, fps), 4);
 
     // ───────────── 상태 ─────────────
 
@@ -436,6 +497,363 @@ internal sealed class AnimationEditor : DialogBase
         UpdateSpaceButton();
         stack.Children.Add(_spaceButton);
         return EditorLayout.ToolBar(stack);
+    }
+
+    /// <summary>
+    /// 무대 위 옵션 막대(메인 그리기 화면의 위 막대처럼): 옮기기·회전·크기 스냅 켜고 끄기 단추와 그 오른쪽 아래 화살표(우클릭도) = 간격 설정 팝업.
+    /// 간격을 바꾸면 그 스냅이 켜진다. 설정은 앱 설정에 남는다.
+    /// </summary>
+    private Control BuildSnapBar()
+    {
+        var row = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Spacing = 2 };
+        void Add(string text, string tip, string title, string unit, decimal min, decimal max, int decimals, decimal[] presets,
+            Func<bool> get, Action<bool> set, Func<float> getStep, Action<float> setStep)
+        {
+            var toggle = new ToggleButton
+            {
+                Content = text,
+                Padding = new Thickness(6, 2, 4, 2),
+                MinHeight = 0,
+                Focusable = false,
+                VerticalAlignment = VerticalAlignment.Center,
+                IsChecked = get(),
+            }.Tip(tip);
+            toggle.Click += (_, _) =>
+            {
+                set(toggle.On());
+                App.Settings.Save();
+            };
+            Flyout Settings()
+            {
+                var step = Ui.Num(min, max, (decimal)getStep(), 70, decimals, decimals == 0 ? 1 : 0.25m).Presets(presets).Unit(unit);
+                step.ValueChanged += (_, _) =>
+                {
+                    setStep((float)step.NumValue());
+                    set(true);
+                    toggle.IsChecked = true;
+                    App.Settings.Save();
+                };
+                var panel = new StackPanel { Spacing = 4, Children = { Ui.Label(title, bold: true), Ui.Row(Ui.Label(UiStrings.Anim_SnapStep), step) } };
+                return new Flyout { Placement = PlacementMode.BottomEdgeAlignedRight, Content = panel };
+            }
+            var group = Ui.WithMenuArrow(toggle, UiStrings.ViewOption_SettingsTip, anchor => PopupMenus.Show(anchor, Settings()));
+            toggle.ContextRequested += (_, e) =>
+            {
+                e.Handled = true;
+                PopupMenus.Show(group, Settings());
+            };
+            row.Children.Add(group);
+        }
+        var s = App.Settings;
+        row.Children.Add(BuildBackdropToggle());
+        row.Children.Add(new Border { Width = 1, Height = 16, Margin = new Thickness(4, 0), Background = AppTheme.BorderBrush, VerticalAlignment = VerticalAlignment.Center });
+        Add(UiStrings.Anim_SnapMove, UiStrings.Anim_SnapMoveTip, UiStrings.Anim_SnapMoveTitle, "px", 0.01m, 1000, 2, [0.5m, 1, 2, 4, 8, 16],
+            () => s.AnimSnapMove, v => s.AnimSnapMove = v, () => s.AnimSnapMoveStep, v => s.AnimSnapMoveStep = v);
+        Add(UiStrings.Anim_SnapRotate, UiStrings.Anim_SnapRotateTip, UiStrings.Anim_SnapRotateTitle, "°", 0.1m, 180, 1, [1, 5, 10, 15, 30, 45, 90],
+            () => s.AnimSnapRotate, v => s.AnimSnapRotate = v, () => s.AnimSnapRotateStep, v => s.AnimSnapRotateStep = v);
+        Add(UiStrings.Anim_SnapScale, UiStrings.Anim_SnapScaleTip, UiStrings.Anim_SnapScaleTitle, "×", 0.01m, 10, 2, [0.05m, 0.1m, 0.25m, 0.5m, 1],
+            () => s.AnimSnapScale, v => s.AnimSnapScale = v, () => s.AnimSnapScaleStep, v => s.AnimSnapScaleStep = v);
+        return new Border
+        {
+            Background = AppTheme.PanelBrush,
+            BorderBrush = AppTheme.BorderBrush,
+            BorderThickness = new Thickness(0, 0, 0, 1),
+            Padding = new Thickness(6, 2),
+            Child = row,
+        };
+    }
+
+    // ───────────── 타임라인 넓히기(재생 줄 오른쪽 끝 단추) ─────────────
+
+    private const int WideAnimationMs = 220;
+    private readonly DockPanel _bottom;
+    private readonly Grid _center;
+    private readonly RowDefinition _centerRow;
+    private readonly GridSplitter _centerSplitter;
+    /// <summary>칸들(위) · 나눔 막대 · 넓힌 타임라인 자리(아래)로 나눈 창 내용.</summary>
+    private readonly Grid _shell = new() { Background = AppTheme.PanelBrush };
+    private readonly GridSplitter _shellSplitter = Splitter(GridResizeDirection.Rows);
+    private readonly Border _wideHost = new() { Background = AppTheme.PanelBrush, ClipToBounds = true };
+    /// <summary>화면 그리기에 맞춰 한 걸음씩 움직이는 중인지(<see cref="TopLevel.RequestAnimationFrame"/>).</summary>
+    private bool _wideAnimating;
+    private readonly System.Diagnostics.Stopwatch _wideClock = new();
+    private Thickness _wideFrom, _wideTo;
+    private double _wideMs;
+    /// <summary>움직임이 끝나면 할 일(좁히기 = 타임라인을 가운데 칸으로 되돌림). 없으면 null.</summary>
+    private Action? _wideDone;
+
+    /// <summary>
+    /// 타임라인 넓히기를 켜고 끈다. 켜면 재생 줄·타임라인을 지금 높이 그대로 창 아래 칸으로 옮기고, 가운데 칸 자리에서 양옆 칸 아래까지
+    /// <see cref="WideAnimationMs"/>에 걸쳐 펼친다(빠르게 시작해 천천히 멈춤 — 무대 높이는 그대로, 양옆 칸만 그만큼 짧아짐).
+    /// 끄면 거꾸로 가운데 칸 폭으로 접은 뒤 가운데 칸 아래로 되돌린다. 움직이는 중에 다시 누르면 지금 자리에서 되돌아간다.
+    /// </summary>
+    private void SetWide(bool wide, bool animate = true)
+    {
+        _wide.IsChecked = wide;
+        if (App.Settings.AnimWideTimeline != wide)
+        {
+            App.Settings.AnimWideTimeline = wide;
+            App.Settings.Save();
+        }
+        bool moved = ReferenceEquals(_bottom.Parent, _wideHost);
+        if (wide)
+        {
+            _wideDone = null;
+            if (!moved)
+            {
+                // 가운데 칸 안 자리(창 아래 칸 기준 좌우 여백)에서 시작한다
+                double height = _bottom.Bounds.Height > 0 ? _bottom.Bounds.Height : _centerRow.Height.Value;
+                var from = CenterInset();
+                _center.Children.Remove(_bottom);
+                _centerSplitter.IsVisible = false;
+                _centerRow.MinHeight = 0;
+                _centerRow.Height = new GridLength(0);
+                _shell.RowDefinitions[2].Height = new GridLength(height);
+                _shellSplitter.IsVisible = true;
+                _bottom.Margin = animate ? from : default;
+                _wideHost.Child = _bottom;
+            }
+            AnimateWide(_bottom.Margin, default, animate);
+        }
+        else if (moved)
+        {
+            _wideDone = ReturnTimeline;
+            AnimateWide(_bottom.Margin, CenterInset(), animate);
+        }
+    }
+
+    /// <summary>창 아래 칸에서 가운데 칸 바깥(양옆 칸·나눔 막대)의 좌우 폭 — 타임라인을 가운데 칸 폭으로 보일 여백.</summary>
+    private Thickness CenterInset()
+    {
+        if (_center.TranslatePoint(default, _shell) is not { } at || _shell.Bounds.Width <= 0) return default;
+        return new Thickness(Math.Max(0, at.X), 0, Math.Max(0, _shell.Bounds.Width - at.X - _center.Bounds.Width), 0);
+    }
+
+    private void AnimateWide(Thickness from, Thickness to, bool animate)
+    {
+        _wideFrom = from;
+        _wideTo = to;
+        double span = Math.Max(Math.Abs(to.Left - from.Left), Math.Abs(to.Right - from.Right));
+        double full = Math.Max(1, _shell.Bounds.Width - _center.Bounds.Width);
+        // 움직일 거리에 비례(중간에 되돌리면 남은 만큼만)
+        _wideMs = animate ? WideAnimationMs * Math.Min(1, span / full) : 0;
+        _wideClock.Restart();
+        // 작업 화면 탭에 넣었으면 내용이 메인 창에 있으므로 이 창이 아니라 내용의 창에서 그리기 차례를 받는다
+        var top = _wideMs > 0 ? TopLevel.GetTopLevel(_shell) : null;
+        if (top is null)
+        {
+            _wideAnimating = false;
+            _wideMs = 0;
+            StepWide();
+            return;
+        }
+        if (_wideAnimating) return;
+        _wideAnimating = true;
+        top.RequestAnimationFrame(_ => StepWide());
+    }
+
+    /// <summary>움직임 한 걸음(화면을 그릴 때마다): 걸린 시간으로 여백을 정하고(ease-out), 끝나면 멈추고 남은 일을 한다.</summary>
+    private void StepWide()
+    {
+        double t = _wideMs <= 0 ? 1 : Math.Min(1, _wideClock.Elapsed.TotalMilliseconds / _wideMs);
+        double e = 1 - Math.Pow(1 - t, 3);
+        _bottom.Margin = new Thickness(_wideFrom.Left + (_wideTo.Left - _wideFrom.Left) * e, 0, _wideFrom.Right + (_wideTo.Right - _wideFrom.Right) * e, 0);
+        if (t < 1 && TopLevel.GetTopLevel(_shell) is { } top)
+        {
+            top.RequestAnimationFrame(_ => StepWide());
+            return;
+        }
+        if (t < 1) _bottom.Margin = _wideTo;
+        _wideAnimating = false;
+        var done = _wideDone;
+        _wideDone = null;
+        done?.Invoke();
+    }
+
+    /// <summary>좁히기가 끝남: 재생 줄·타임라인을 창 아래 칸의 높이 그대로 가운데 칸 아래로 되돌린다.</summary>
+    private void ReturnTimeline()
+    {
+        double height = _wideHost.Bounds.Height > 0 ? _wideHost.Bounds.Height : _shell.RowDefinitions[2].Height.Value;
+        _wideHost.Child = null;
+        _bottom.Margin = default;
+        _shell.RowDefinitions[2].Height = new GridLength(0);
+        _shellSplitter.IsVisible = false;
+        _centerRow.MinHeight = MinPanelSize;
+        _centerRow.Height = new GridLength(Math.Max(MinPanelSize, height));
+        _centerSplitter.IsVisible = true;
+        Grid.SetRow(_bottom, 2);
+        _center.Children.Add(_bottom);
+    }
+
+    // ───────────── 배경 그림(장면에서만 보는 참고용 — 그림으로 만들기·엔진 내보내기에는 들어가지 않음) ─────────────
+
+    /// <summary>장면 뒤에 깔아 보는 참고 그림(설정의 경로에서 읽음 — 못 읽거나 없으면 null).</summary>
+    internal PixelImage? Backdrop { get; private set; }
+
+    /// <summary>배경 그림의 이름(파일 이름이나 고른 탭 이름 — 설정 팝업에 보임). 없으면 null.</summary>
+    private string? _backdropName;
+
+    /// <summary>배경 그림 파일을 읽는다(앱을 켤 때·다시 고를 때 — Chickxel 문서면 첫 프레임을 합친 그림). 못 읽으면 false.</summary>
+    private bool LoadBackdrop(string? path, bool interactive)
+    {
+        Backdrop = null;
+        _backdropName = null;
+        if (string.IsNullOrEmpty(path) || !File.Exists(path)) return false;
+        if (_loadFile(this, path, interactive) is not { } loaded) return false;
+        Backdrop = loaded.Project is { } project ? project.Flatten(0) : loaded.Frames.FirstOrDefault();
+        if (Backdrop is not null) _backdropName = Path.GetFileName(path);
+        return Backdrop is not null;
+    }
+
+    /// <summary>배경 그림 파일을 고른다(고르면 보이게 켬). 골랐으면 true.</summary>
+    private bool PickBackdrop()
+    {
+        var path = Ui.OpenFile(this, UiStrings.Anim_BackdropPick, App.Settings.AnimBackdropPath is { } old ? Path.GetDirectoryName(old) : _folder(),
+            new FileFilter(UiStrings.Anim_ImageFilter, "*.png", "*.gif", "*.webp", "*.apng", "*.jpg", "*.jpeg", "*.bmp", "*.chickxel"));
+        if (path is null || !LoadBackdrop(path, true)) return false;
+        App.Settings.AnimBackdropPath = path;
+        App.Settings.AnimBackdropShown = true;
+        App.Settings.Save();
+        return true;
+    }
+
+    /// <summary>
+    /// 열린 문서(탭)의 첫 프레임 합성을 배경 그림으로 쓴다(고르면 보이게 켬). 그 탭에 디스크 파일이 있으면 경로를 남겨 다음에 켤 때 다시 읽고,
+    /// 저장한 적 없는 문서면 이번 작업 동안만 보인다(경로를 남기지 않음).
+    /// </summary>
+    private void PickBackdropFrom(AnimationSource source)
+    {
+        Backdrop = source.Cover();
+        _backdropName = source.Name;
+        App.Settings.AnimBackdropPath = source.Path;
+        App.Settings.AnimBackdropShown = true;
+        App.Settings.Save();
+    }
+
+    /// <summary>
+    /// 배경 그림을 어디서 가져올지 고르는 메뉴(<paramref name="anchor"/> 아래): 파일에서…, 열린 문서에서(탭 목록). 열린 문서가 없으면 바로 파일 고르기.
+    /// 골랐으면 <paramref name="picked"/>를 부른다.
+    /// </summary>
+    private void ShowBackdropSources(Control anchor, Action picked)
+    {
+        var docs = _documents();
+        if (docs.Count == 0)
+        {
+            Dispatcher.UIThread.Post(() => { if (PickBackdrop()) picked(); });
+            return;
+        }
+        var fromFile = new MenuItem { Header = UiStrings.Anim_AddFile, Icon = Ui.Icon(VectorIcon.FolderOpen, 14) };
+        fromFile.Click += (_, _) => Dispatcher.UIThread.Post(() => { if (PickBackdrop()) picked(); });
+        var fromDoc = new MenuItem { Header = UiStrings.Anim_AddDocument, Icon = Ui.Icon(VectorIcon.Image, 14) };
+        foreach (var d in docs)
+        {
+            var item = new MenuItem { Header = d.Name };
+            item.Click += (_, _) =>
+            {
+                PickBackdropFrom(d);
+                picked();
+            };
+            fromDoc.Items.Add(item);
+        }
+        PopupMenus.Show(anchor, new List<object> { fromFile, fromDoc }, PlacementMode.BottomEdgeAlignedLeft);
+    }
+
+    /// <summary>
+    /// 옵션 막대 "배경 그림" 단추: 켜고 끄기(그림이 아직 없으면 고르기부터), 화살표·우클릭 = 그림 바꾸기·불투명도·크기·위치·빼기 팝업.
+    /// 그림은 장면 원점 기준 그림 픽셀 단위로 깔려 확대·화면 옮기기를 함께 따른다.
+    /// </summary>
+    private Control BuildBackdropToggle()
+    {
+        var s = App.Settings;
+        if (s.AnimBackdropShown && !LoadBackdrop(s.AnimBackdropPath, false)) s.AnimBackdropShown = false;
+        var toggle = new ToggleButton
+        {
+            Content = UiStrings.Anim_Backdrop,
+            Padding = new Thickness(6, 2, 4, 2),
+            MinHeight = 0,
+            Focusable = false,
+            VerticalAlignment = VerticalAlignment.Center,
+            IsChecked = s.AnimBackdropShown,
+        }.Tip(UiStrings.Anim_BackdropTip);
+        toggle.Click += (_, _) =>
+        {
+            bool on = toggle.On();
+            if (on && Backdrop is null && !LoadBackdrop(s.AnimBackdropPath, true))
+            {
+                // 그림이 없으면 어디서 가져올지부터 고른다(고르면 켜짐)
+                toggle.IsChecked = false;
+                ShowBackdropSources(toggle, () =>
+                {
+                    toggle.IsChecked = true;
+                    _stage.InvalidateVisual();
+                });
+                return;
+            }
+            toggle.IsChecked = s.AnimBackdropShown = on;
+            s.Save();
+            _stage.InvalidateVisual();
+        };
+        Flyout Settings()
+        {
+            var name = new TextBlock
+            {
+                Text = Backdrop is not null ? _backdropName : UiStrings.Anim_BackdropNone,
+                Foreground = AppTheme.DimTextBrush, VerticalAlignment = VerticalAlignment.Center, MaxWidth = 200, TextTrimming = TextTrimming.CharacterEllipsis,
+            };
+            Button? pick = null;
+            pick = Ui.Button(UiStrings.Anim_BackdropPick, (_, _) => ShowBackdropSources(pick!, () =>
+            {
+                name.Text = _backdropName;
+                toggle.IsChecked = true;
+                _stage.InvalidateVisual();
+            }));
+            var opacity = Ui.Num(5, 100, s.AnimBackdropOpacity, 64).Presets(25, 50, 75, 100).Unit("%");
+            var scale = Ui.Num(0.05m, 64, (decimal)s.AnimBackdropScale, 64, 2, 0.25m).Presets(0.5m, 1, 2, 4).Unit("×");
+            var x = Ui.Num(-100000, 100000, (decimal)s.AnimBackdropX, 64, 1);
+            var y = Ui.Num(-100000, 100000, (decimal)s.AnimBackdropY, 64, 1);
+            void Apply()
+            {
+                s.AnimBackdropOpacity = (int)opacity.NumValue();
+                s.AnimBackdropScale = (float)scale.NumValue();
+                s.AnimBackdropX = (float)x.NumValue();
+                s.AnimBackdropY = (float)y.NumValue();
+                s.Save();
+                _stage.InvalidateVisual();
+            }
+            foreach (var n in new[] { opacity, scale, x, y }) n.ValueChanged += (_, _) => Apply();
+            var remove = Ui.Button(VectorIcon.Trash, UiStrings.Anim_BackdropRemove, (_, _) =>
+            {
+                Backdrop = null;
+                _backdropName = null;
+                s.AnimBackdropPath = null;
+                s.AnimBackdropShown = false;
+                s.Save();
+                toggle.IsChecked = false;
+                name.Text = UiStrings.Anim_BackdropNone;
+                _stage.InvalidateVisual();
+            });
+            var grid = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), RowDefinitions = new RowDefinitions("Auto,Auto,Auto"), ColumnSpacing = 8, RowSpacing = 4 };
+            void Cell(Control c, int r, int col) { Grid.SetRow(c, r); Grid.SetColumn(c, col); grid.Children.Add(c); }
+            Cell(Ui.Label(UiStrings.Anim_BackdropOpacity), 0, 0);
+            Cell(opacity, 0, 1);
+            Cell(Ui.Label(UiStrings.Anim_BackdropScale), 1, 0);
+            Cell(scale, 1, 1);
+            Cell(Ui.Label(UiStrings.Anim_BackdropCenter), 2, 0);
+            Cell(Ui.Row(Ui.Label("X"), x, Ui.Label("Y"), y), 2, 1);
+            var panel = new StackPanel
+            {
+                Spacing = 6,
+                Children = { Ui.Row(Ui.Label(UiStrings.Anim_Backdrop, bold: true), Ui.InfoBadge(UiStrings.Anim_BackdropInfo)), Ui.Row(pick, name), grid, remove },
+            };
+            return new Flyout { Placement = PlacementMode.BottomEdgeAlignedRight, Content = panel };
+        }
+        var group = Ui.WithMenuArrow(toggle, UiStrings.ViewOption_SettingsTip, anchor => PopupMenus.Show(anchor, Settings()));
+        toggle.ContextRequested += (_, e) =>
+        {
+            e.Handled = true;
+            PopupMenus.Show(group, Settings());
+        };
+        return group;
     }
 
     /// <summary>타임라인에서 고른 키들(고른 오브젝트 것만 — 다른 오브젝트를 고르면 그 오브젝트 키만 남김).</summary>
@@ -943,7 +1361,10 @@ internal sealed class AnimationEditor : DialogBase
             _background.Background = _scene.Background.A == 0 ? AppTheme.InputBrush : new SolidColorBrush(_scene.Background.ToColor());
             _background.Content = _scene.Background.A == 0 ? UiStrings.Anim_BackgroundNone : "";
             _fps.Value = _scene.Fps;
-            _lengthText.Text = string.Format(CultureInfo.CurrentCulture, UiStrings.Anim_LengthValue, _scene.Length, _scene.Length / (double)_scene.Fps);
+            _frameSeconds.Value = FrameSeconds(_scene.Fps);
+            var lengthText = string.Format(CultureInfo.CurrentCulture, UiStrings.Anim_LengthValue, _scene.Length, _scene.Length / (double)_scene.Fps);
+            _lengthText.Text = lengthText;
+            ToolTip.SetTip(_timing, string.Format(CultureInfo.CurrentCulture, UiStrings.Anim_TimingTip, lengthText, _scene.Fps));
             _exportScale.Value = _scene.ExportScale;
             _exportSmooth.IsChecked = _scene.ExportSmooth;
             UpdateExportInfo();

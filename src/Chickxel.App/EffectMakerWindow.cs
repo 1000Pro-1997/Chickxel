@@ -21,9 +21,9 @@ namespace Chickxel.App;
 /// 미리보기 장면(<see cref="PreviewScene"/>): 병아리 둘레의 레이어(부딪힐 바닥, 따라갈 길 등). 다른 레이어를 읽는 스크립트(또는 장면이 있는 효과)면 보이는 장면 줄에서
 /// 메인 편집기의 저장하지 않는 탭으로 열어 고치고(고치면 곧바로 다시 읽어 그림), 효과를 저장할 때 함께 저장한다. 미리보기·검증·AI 미리보기는 장면이 있으면 장면 위에서 그린다.
 /// "정보" 옆 규칙 단추는 효과 규칙·API 창(<see cref="Ai.ScriptGuideWindow"/> — 복사해 다른 AI에 붙여 넣음)을, "미리보기" 옆 AI 단추는 창 오른쪽에
-/// AI 칸(<see cref="Ai.EffectMakerAiPanel"/>)을 연다. AI는 효과 만들기 도구(<c>get_effect_maker_source</c> 등)로 이 창의 원문만 고친다.
+/// AI 칸(<see cref="Ai.ToolAiPanel.ForEffectMaker"/>)을 연다. AI는 효과 만들기 도구(<c>get_effect_maker_source</c> 등)로 이 창의 원문만 고친다.
 /// </summary>
-public sealed class EffectMakerWindow : Window
+public sealed class EffectMakerWindow : Window, IWorkspaceAi
 {
     private const int PreviewBox = 300;
     /// <summary>대상 도움말(F1) 가이드 쪽.</summary>
@@ -105,10 +105,10 @@ public sealed class EffectMakerWindow : Window
     private IReadOnlyDictionary<string, RemoteCatalogEntry> _remoteById = new Dictionary<string, RemoteCatalogEntry>();
     /// <summary>지금 내려받는 올린 효과의 패키지 ID(그 줄의 단추를 끔).</summary>
     private string? _downloadingId;
-    /// <summary>"AI" 단추(켜짐 = AI 칸 열림)와 AI 칸 자리. 칸은 처음 열 때 만들고 창을 닫을 때까지 둔다(대화·세션 유지).</summary>
+    /// <summary>"AI" 단추(켜짐 = AI 칸 열림)와 AI 칸 자리(미끄러져 열림). 칸은 처음 열 때 만들고 창을 닫을 때까지 둔다(대화·세션 유지).</summary>
     private readonly ToggleButton _aiToggle;
-    private readonly Border _aiHost;
-    private Ai.EffectMakerAiPanel? _aiPanel;
+    private readonly SlidePanel _aiHost;
+    private Ai.ToolAiPanel? _aiPanel;
     /// <summary>AI 칸을 열며 창을 넓힌 너비(닫을 때 그만큼 줄임, 최대화 중이면 0).</summary>
     private double _aiGrowth;
     /// <summary>창을 처음 띄울 때 AI 칸 너비를 미리 넣어 두었음(<see cref="ShowAiPanel"/>가 다시 넓히지 않음).</summary>
@@ -177,7 +177,7 @@ public sealed class EffectMakerWindow : Window
     private bool Foreign => _shownId is { } id && AppAssets.Catalog.Find(id) is { } entry && !AppAssets.IsMine(entry);
 
     /// <summary>튜토리얼 '효과 만들기'가 비추는 곳: 오른쪽 AI 칸(닫혀 있으면 여는 AI 단추), 가운데 코드 칸, 미리보기, 왼쪽 내 효과 목록.</summary>
-    internal Control TutorialAi => _aiHost.IsVisible ? _aiHost : _aiToggle;
+    internal Control TutorialAi => _aiHost.IsOpen ? _aiHost : _dock is { } main ? main.AiButton : _aiToggle;
     internal Control TutorialCode => _code;
     internal Control TutorialPreview => _preview;
     internal Control TutorialList => _list;
@@ -216,7 +216,7 @@ public sealed class EffectMakerWindow : Window
         {
             if (window._workspaceHost is { } host) window.DockInto(host);
         });
-        double step = AiPanelWidth + window._aiHost.Margin.Left;
+        double step = window._aiHost.FullWidth;
         if ((docked ?? main?.InWindow(MainForm.Workspace.EffectMaker) != true) && main is not null)
         {
             window.DockInto(main);
@@ -267,12 +267,15 @@ public sealed class EffectMakerWindow : Window
     {
         Expand();
         _dock = main;
+        // 탭 안에서는 위 막대의 AI 단추가 이 AI 칸을 연다(제목 줄의 AI 단추는 숨김)
+        _aiToggle.IsVisible = false;
         _awayForScene = false;
         Content = null;
         // 떼어 낸 내용의 배치 대기를 이 창에서 먼저 비운다(다른 창에 붙인 뒤 이 창의 배치가 돌면 "wrong LayoutManager"로 멈춤).
         // 띄운 적 없는 창도 — 만들 때 쌓인 배치 대기가 창을 띄우지 않아도 다음 그리기 때 돈다
         UpdateLayout();
         main.DockWorkspace(MainForm.Workspace.EffectMaker, _fullContent);
+        main.UpdateAiButton();
         if (IsVisible) Hide();
         main.SetWorkspaceInWindow(MainForm.Workspace.EffectMaker, false);
     }
@@ -284,12 +287,14 @@ public sealed class EffectMakerWindow : Window
         main.UndockWorkspace(MainForm.Workspace.EffectMaker);
         main.UpdateLayout();
         _dock = null;
+        _aiToggle.IsVisible = true;
+        main.UpdateAiButton();
         _awayForScene = false;
         Content = _fullContent;
         // 탭 안에서 연 AI 칸은 창 너비를 넓히지 않았으므로, 열려 있으면 그만큼 넣어 띄운다
-        double step = AiPanelWidth + _aiHost.Margin.Left;
+        double step = _aiHost.FullWidth;
         _aiGrowth = 0;
-        MinWidth = BaseMinWidth + (_aiHost.IsVisible ? step : 0);
+        MinWidth = BaseMinWidth + (_aiHost.IsOpen ? step : 0);
         if (Width < MinWidth) Width = MinWidth;
         if (main.Screens.ScreenFromWindow(main) is { } screen)
         {
@@ -300,6 +305,17 @@ public sealed class EffectMakerWindow : Window
         Activate();
         main.SetWorkspaceInWindow(MainForm.Workspace.EffectMaker, true);
     }
+
+    /// <summary>AI 칸을 열 수 있는지(고칠 수 있는 효과가 열려 있음 — 위 막대 AI 단추가 이 칸을 열지 정함).</summary>
+    bool IWorkspaceAi.AiAvailable => _aiToggle.IsEnabled;
+
+    /// <summary>AI 칸이 열려 있는지.</summary>
+    bool IWorkspaceAi.AiOpen => _aiToggle.On();
+
+    /// <summary>AI 칸을 열고 닫는다(탭 안에 넣었을 때 위 막대 AI 단추).</summary>
+    void IWorkspaceAi.ToggleAi() => _aiToggle.IsChecked = !_aiToggle.On();
+
+    string IWorkspaceAi.AiButtonTip => UiStrings.EffectMakerAi_ButtonTip;
 
     /// <summary>끄기(작업 화면 탭 우클릭 '도구 초기화'): 고친 것을 버릴지 물은 뒤 닫는다(창이면 창 닫기와 같음).</summary>
     private void RequestClose()
@@ -453,11 +469,15 @@ public sealed class EffectMakerWindow : Window
         // "미리보기" 제목 줄 오른쪽에 AI 단추: 누르면 창 오른쪽에 AI 칸이 열린다
         _aiToggle = new ToggleButton
         {
-            Content = Ui.IconLabel(VectorIcon.Sparkles, UiStrings.EffectMakerAi_Button),
+            Content = Ui.IconLabel(VectorIcon.Bot, UiStrings.EffectMakerAi_Button),
             Padding = new Thickness(8, 1),
             VerticalAlignment = VerticalAlignment.Center,
         }.Tip(UiStrings.EffectMakerAi_ButtonTip);
-        _aiToggle.IsCheckedChanged += (_, _) => ShowAiPanel(_aiToggle.On());
+        _aiToggle.IsCheckedChanged += (_, _) =>
+        {
+            ShowAiPanel(_aiToggle.On());
+            _dock?.UpdateAiButton();
+        };
         _aiToggle.HelpAt(HelpPage, anchor: "AI (right of the Preview header");
         var previewHeader = new DockPanel { LastChildFill = true };
         DockPanel.SetDock(_aiToggle, Dock.Right);
@@ -529,7 +549,7 @@ public sealed class EffectMakerWindow : Window
         bottom.Children.Add(rightButtons);
         bottom.Children.Add(Ui.Row(_undo, _copy, _insert, _statusButton));
 
-        _aiHost = new Border { Width = AiPanelWidth, Margin = new Thickness(8, 0, 0, 0), IsVisible = false };
+        _aiHost = new SlidePanel { PanelWidth = AiPanelWidth, Padding = new Thickness(8, 0, 0, 0) };
         var columns = new DockPanel { LastChildFill = true };
         DockPanel.SetDock(left, Dock.Left);
         DockPanel.SetDock(_aiHost, Dock.Right);
@@ -1013,6 +1033,7 @@ public sealed class EffectMakerWindow : Window
         _sceneEdit.IsEnabled = editable;
         _sceneRemove.IsEnabled = editable && _scene is not null;
         _aiToggle.IsEnabled = editable;
+        _dock?.UpdateAiButton();
         UpdateStatusButton();
         Title = _open ? string.Format(CultureInfo.CurrentCulture, UiStrings.EffectMaker_TitleWith, CurrentName() + (Dirty ? " *" : "")) : UiStrings.EffectMaker_Title;
     }
@@ -2258,13 +2279,13 @@ public sealed class EffectMakerWindow : Window
     }
 
     /// <summary>
-    /// AI 칸을 열거나 닫는다. 보통 창이면 칸 너비만큼 창을 넓히고(화면 오른쪽을 넘으면 왼쪽으로 옮김) 닫으면 그만큼 줄인다.
-    /// 최대화·전체 화면이면 창 크기는 그대로 두고 가운데 원문 칸이 좁아진다. 칸은 처음 열 때 만든다 — 편집기 MCP 서버 시작(처음 한 번, 몇 초 걸릴 수 있음)은
-    /// 백그라운드에서 하고 그동안 칸에 준비 중 표시(<see cref="LoadAiPanelAsync"/>). 시작하지 못하면 칸을 닫는다.
+    /// AI 칸을 열거나 닫는다. 보통 창이면 칸 너비만큼 창을 넓히고(화면 오른쪽을 넘으면 왼쪽으로 옮김) 닫으면 그만큼 줄인다 — 창 크기가 바뀌므로 칸은 바로 열고 닫는다.
+    /// 본 창 탭 안·최대화·전체 화면이면 창 크기는 그대로 두고, 칸이 미끄러지듯 열리고 닫히며 가운데 원문 칸이 그만큼 좁아지고 넓어진다. 칸은 처음 열 때 만든다 —
+    /// 편집기 MCP 서버 시작(처음 한 번, 몇 초 걸릴 수 있음)은 백그라운드에서 하고 그동안 칸에 준비 중 표시(<see cref="LoadAiPanelAsync"/>). 시작하지 못하면 칸을 닫는다.
     /// </summary>
     private void ShowAiPanel(bool open)
     {
-        if (open == _aiHost.IsVisible) return;
+        if (open == _aiHost.IsOpen) return;
         if (open && _aiPanel is null && !_aiLoading)
         {
             if (MainEditor() is not { } main)
@@ -2275,7 +2296,9 @@ public sealed class EffectMakerWindow : Window
             _aiHost.Child = new Border { Background = AppTheme.PanelBrush, BorderBrush = AppTheme.BorderBrush, BorderThickness = new Thickness(1), Child = BusySpinner.Busy(UiStrings.EffectMakerAi_Preparing) };
             _ = LoadAiPanelAsync(main);
         }
-        double step = AiPanelWidth + _aiHost.Margin.Left;
+        double step = _aiHost.FullWidth;
+        // 창 너비를 바꾸면(보통 창) 칸도 바로 — 미끄러지게 하면 넓어진 창 안에서 원문 칸이 넓어졌다가 다시 좁아진다
+        bool animate = _dock is not null || WindowState != WindowState.Normal;
         // 본 창 탭 안에서는 창 크기를 건드리지 않는다(칸만 보이고 숨김 — 창으로 뗄 때 PopOut이 너비를 맞춤)
         if (_dock is not null) _aiGrowth = 0;
         else if (open)
@@ -2300,7 +2323,7 @@ public sealed class EffectMakerWindow : Window
             if (_aiGrowth > 0 && WindowState == WindowState.Normal) Width = Math.Max(BaseMinWidth, Width - _aiGrowth);
             _aiGrowth = 0;
         }
-        _aiHost.IsVisible = open;
+        _aiHost.SetOpen(open, animate);
         if (open) _aiPanel?.Activate();
     }
 
@@ -2327,9 +2350,9 @@ public sealed class EffectMakerWindow : Window
             _aiToggle.IsChecked = false;
             return;
         }
-        _aiPanel = new Ai.EffectMakerAiPanel(mcp, ((Ai.IAiHost)main).Settings, main.ShowAiChat, () => _aiToggle.IsChecked = false, CanvasImage, PreviewFrame);
+        _aiPanel = Ai.ToolAiPanel.ForEffectMaker(mcp, ((Ai.IAiHost)main).Settings, main.ShowAiChat, () => _aiToggle.IsChecked = false, CanvasImage, PreviewFrame);
         _aiHost.Child = _aiPanel;
-        if (_aiHost.IsVisible) _aiPanel.Activate();
+        if (_aiHost.IsOpen) _aiPanel.Activate();
     }
 
     // ───────────── AI 도구(PixelTools의 효과 만들기 도구가 부름) ─────────────

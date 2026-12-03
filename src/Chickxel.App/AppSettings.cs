@@ -47,12 +47,32 @@ public sealed class AppSettings
     public bool SkinMenuPreview { get; set; }
     /// <summary>애니메이션 작업 화면에서 재생할 때 프레임 사이도 이어 그리는지(끄면 초당 프레임대로 한 칸씩 — 그림으로 만든 결과와 같음).</summary>
     public bool AnimSmoothPlayback { get; set; } = true;
+    /// <summary>애니메이션 작업 화면의 재생 줄·타임라인을 창 폭 전체로 넓혀 양옆 칸 아래까지 펼쳤는지.</summary>
+    public bool AnimWideTimeline { get; set; }
     /// <summary>애니메이션 무대 손잡이를 고른 오브젝트의 로컬 축으로 그리고 쓰는지(끄면 글로벌 — 장면 가로·세로).</summary>
     public bool AnimLocalSpace { get; set; }
+    /// <summary>애니메이션 무대 옮기기 스냅(위치를 <see cref="AnimSnapMoveStep"/> 그림 픽셀 단위로 맞춤 — Ctrl(⌘)을 누르는 동안 반대로).</summary>
+    public bool AnimSnapMove { get; set; }
+    public float AnimSnapMoveStep { get; set; } = 1;
+    /// <summary>애니메이션 무대 돌리기 스냅(회전을 <see cref="AnimSnapRotateStep"/>도 단위로).</summary>
+    public bool AnimSnapRotate { get; set; }
+    public float AnimSnapRotateStep { get; set; } = 15;
+    /// <summary>애니메이션 무대 크기 스냅(배율을 <see cref="AnimSnapScaleStep"/> 단위로).</summary>
+    public bool AnimSnapScale { get; set; }
+    public float AnimSnapScaleStep { get; set; } = 0.25f;
+    /// <summary>애니메이션 장면 뒤에 깔아 보는 참고 그림(경로·보이기·불투명도 %·배율·가운데 자리 — 장면 그림 픽셀). 그림으로 만들기·엔진 내보내기에는 들어가지 않는다.</summary>
+    public string? AnimBackdropPath { get; set; }
+    public bool AnimBackdropShown { get; set; }
+    public int AnimBackdropOpacity { get; set; } = 60;
+    public float AnimBackdropScale { get; set; } = 1;
+    public float AnimBackdropX { get; set; }
+    public float AnimBackdropY { get; set; }
     /// <summary>효과 목록 패널에서 즐겨찾기한 효과·프리셋(상자 열쇠 <see cref="EffectTile.Key"/> — 에셋 ID, 앱에 든 효과는 <c>effect:</c> + 종류 ID). 목록 맨 위에 보인다.</summary>
     public List<string> EffectFavorites { get; set; } = new();
     public int LeftWidth { get; set; } = 230;
     public int PaletteWidth { get; set; } = 214;
+    /// <summary>그리기 화면 팔레트 칸을 접었는지(도구 막대 팔레트 단추).</summary>
+    public bool PaletteHidden { get; set; }
     public int RightWidth { get; set; } = 300;
     public int BottomHeight { get; set; } = 280;
     public int BrowserTreeHeight { get; set; } = 180;
@@ -236,6 +256,8 @@ public sealed class AppSettings
     public Dictionary<string, string>? ChatLastOpen { get; set; }
     /// <summary>효과 만들기 AI 칸에서 마지막으로 보던 저장된 대화: AI id → 대화 id(AI 채팅과 따로 — <c>EffectMakerChats</c> 보관소). 없으면 새 대화.</summary>
     public Dictionary<string, string>? EffectMakerChatLastOpen { get; set; }
+    /// <summary>3D 모델 탭 AI 칸에서 마지막으로 보던 저장된 대화: AI id → 대화 id(<c>ModelMakerChats</c> 보관소). 없으면 새 대화.</summary>
+    public Dictionary<string, string>? ModelMakerChatLastOpen { get; set; }
     /// <summary>Claude 모델 별칭(null = Claude Code 기본값, "opus"/"sonnet"/"haiku").</summary>
     public string? AiModel { get; set; }
     /// <summary>claude 실행 파일 경로를 직접 정함(null = 자동으로 찾음).</summary>
@@ -531,12 +553,12 @@ public sealed class AppSettings
         nameof(LastFolder), nameof(OpenTabs),
         nameof(WindowX), nameof(WindowY), nameof(WindowWidth), nameof(WindowHeight), nameof(Maximized), nameof(FilesVisible), nameof(EffectListVisible), nameof(WorkspacesInWindow), nameof(EffectFavorites),
         nameof(LeftWidth), nameof(PaletteWidth), nameof(RightWidth), nameof(BottomHeight), nameof(BrowserTreeHeight), nameof(PreviewHeight), nameof(PixelModelLayout),
-        nameof(PixelModelLeftHidden), nameof(PixelModelPaletteHidden),
+        nameof(PixelModelLeftHidden), nameof(PixelModelPaletteHidden), nameof(PaletteHidden),
         nameof(TimelineNameWidth), nameof(Zoom),
         nameof(ChatX), nameof(ChatY), nameof(ChatWidth), nameof(ChatHeight), nameof(ChatOpen),
         nameof(ExportX), nameof(ExportY), nameof(ExportWidth), nameof(ExportHeight), nameof(ExportSplit), nameof(ExportCollapsed),
         nameof(Palettes), nameof(RecentColors), nameof(Pixelate), nameof(PixelateSettings), nameof(AssetPublish),
-        nameof(ChatLastOpen), nameof(EffectMakerChatLastOpen), nameof(ClaudeResolvedModels), nameof(RewardsSeenLevel),
+        nameof(ChatLastOpen), nameof(EffectMakerChatLastOpen), nameof(ModelMakerChatLastOpen), nameof(ClaudeResolvedModels), nameof(RewardsSeenLevel),
     ];
 
     /// <summary>

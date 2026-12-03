@@ -125,6 +125,8 @@ public sealed partial class MainForm : Window, Ai.IAiHost
     private int _expandedPreviewHeight;
     private readonly List<ToolSlotButton> _toolSlots = new();
     private ToggleButton _tbFiles = null!;
+    /// <summary>도구 막대 위 팔레트 칸 접기·펴기 단추(켜짐 = 펴져 있음).</summary>
+    private ToggleButton _tbPalette = null!;
     /// <summary>도구 막대 아래 끝 저장·되돌리기 단추(<see cref="UpdateSaveButtons"/>가 켜고 끈다).</summary>
     private Button _tbSave = null!, _tbRevert = null!;
     private TextBlock _cbToolName = null!, _cbHint = null!;
@@ -138,6 +140,8 @@ public sealed partial class MainForm : Window, Ai.IAiHost
     private ToggleButton _cbTileCells = null!, _cbTileAnim = null!;
     /// <summary>위 막대 오른쪽 보기 단추 줄(타일맵 모드에서 단추를 바꿔 보일 때 그 칸을 찾음).</summary>
     private StackPanel _cbRight = null!;
+    /// <summary>보기 단추들과 AI 단추 사이 구분선(보기 단추가 숨는 그리기 밖 화면에서는 같이 숨김).</summary>
+    private Border _cbAiSeparator = null!;
     /// <summary>새 버전이 있을 때만 보이는 위 막대 단추(누르면 업데이트 창).</summary>
     private Button _cbUpdate = null!;
 
@@ -425,8 +429,22 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         _tbFiles.Click += (_, _) => SetFilesVisible(!_filesShown, animate: true);
         stack.Children.Add(_tbFiles);
         var effects = BuildEffectListButton();
-        effects.Margin = new Thickness(1, 1, 1, 6);
+        effects.Margin = new Thickness(1);
         stack.Children.Add(effects);
+        // 팔레트 칸 접기·펴기(픽셀로 3D 만들기 도구 막대와 같은 단추 — 캔버스를 넓게 쓸 때)
+        _tbPalette = new ToggleButton
+        {
+            Content = new IconView(VectorIcon.Palette) { Width = Icons.Size, Height = Icons.Size },
+            Padding = new Thickness(2),
+            Margin = new Thickness(1, 1, 1, 6),
+            MinWidth = 0,
+            MinHeight = 0,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            Focusable = false,
+            IsChecked = true,
+        }.Tip(UiStrings.PixelModel_FoldPaletteTip);
+        _tbPalette.Click += (_, _) => SetPaletteVisible(!_layout.PaletteShown, animate: true);
+        stack.Children.Add(_tbPalette);
         foreach (var slotTools in ToolSlots)
         {
             var slot = new ToolSlotButton(slotTools.Select(t => ToolDefs.First(d => d.Tool == t)).Select(d => (d.Tool, d.Name)).ToList(), ToolKeyText);
@@ -533,11 +551,16 @@ public sealed partial class MainForm : Window, Ai.IAiHost
             _canvas.AutoFit = !_canvas.AutoFit;
             if (_canvas.AutoFit) _canvas.FitToWindow();
         });
-        right.Children.Add(BarSeparator());
-        var claude = _tbChat = BarButton(right, "", MainStrings.Ui_055, ToggleChat);
-        claude.Content = IconImage(Icons.Claude, 16);
-        claude.Padding = new Thickness(5, 3);
         bar.Children.Add(right);
+
+        // AI 채팅 단추: 작업 화면 탭(그리기·애니메이션·…) 어디서나 보이게 맨 오른쪽에 따로(채팅은 따로 뜨는 창)
+        var ai = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 0 };
+        DockPanel.SetDock(ai, Dock.Right);
+        _cbAiSeparator = BarSeparator();
+        ai.Children.Add(_cbAiSeparator);
+        var claude = _tbChat = BarButton(ai, Ui.IconLabel(VectorIcon.Bot, "AI", 14), MainStrings.Ui_055, AiButtonClick);
+        claude.Padding = new Thickness(6, 2, 7, 2);
+        bar.Children.Insert(0, ai);
 
         // 왼쪽: 작업 화면 탭(그리기 · 효과 만들기 — MainForm.Workspaces.cs)
         bar.Children.Add(BuildWorkspaceTabs());
@@ -1376,6 +1399,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         var s = _settings;
         SetSplit(_colFiles, _splitFiles, s.LeftWidth);
         SetSplit(_colPalette, _splitPalette, s.PaletteWidth);
+        if (s.PaletteHidden) _layout.SetPaletteShown(false);
         SetSplit(_colRight, _splitRight, s.RightWidth);
         SetSplit(_rowBottom, _splitTimeline, s.BottomHeight);
         SetSplit(_rowPreview, _splitRightDock, s.PreviewHeight);
@@ -1509,7 +1533,8 @@ public sealed partial class MainForm : Window, Ai.IAiHost
             s.FilesVisible = _filesShown;
             s.EffectListVisible = _effectListShown;
             if (LeftShown && _filesAnim is null) s.LeftWidth = (int)Math.Round(_colFiles.ActualWidth);
-            s.PaletteWidth = (int)Math.Round(_colPalette.ActualWidth);
+            s.PaletteWidth = _layout.Sizes.Palette;
+            s.PaletteHidden = !_layout.PaletteShown;
             s.RightWidth = (int)Math.Round(_colRight.ActualWidth);
             s.BottomHeight = (int)Math.Round(_rowBottom.ActualHeight);
             s.PreviewHeight = _preview.Collapsed ? _expandedPreviewHeight : (int)Math.Round(_rowPreview.ActualHeight);
@@ -1969,6 +1994,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         _cbTileView.Refresh();
         _cbFit.IsChecked = _canvas.AutoFit;
         _tbFiles.IsChecked = _miFiles.IsChecked = _filesShown;
+        _tbPalette.IsChecked = _layout.PaletteShown;
         _tbEffects.IsChecked = _effectListShown;
         UpdateTileToolUi();
     }
@@ -2002,6 +2028,13 @@ public sealed partial class MainForm : Window, Ai.IAiHost
 
     /// <summary>파일 브라우저 보이기/숨기기(효과 목록은 그대로) — <see cref="SetLeftPanes"/>.</summary>
     private void SetFilesVisible(bool visible, bool animate = false) => SetLeftPanes(visible, _effectListShown, animate);
+
+    /// <summary>팔레트 칸(색·팔레트)을 접거나 편다 — 접으면 캔버스가 그만큼 넓어짐(폭은 기억했다가 펼 때 씀).</summary>
+    private void SetPaletteVisible(bool visible, bool animate = false)
+    {
+        _layout.SetPaletteShown(visible, animate);
+        UpdateToolUi();
+    }
 
     /// <summary>
     /// 맨 왼쪽 칸의 파일 브라우저·효과 목록 보이기/숨기기. 둘 다 켜면 위아래로 나누고(사이 막대로 높이 조절), 하나만 켜면 그것이 칸을 채운다.

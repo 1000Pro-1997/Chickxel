@@ -26,8 +26,10 @@ internal sealed class AnimationTimeline : Control
     private static readonly IPen GridPen = new Pen(new SolidColorBrush(Color.FromArgb(28, 255, 255, 255)), 1);
     private static readonly IPen ZeroPen = new Pen(new SolidColorBrush(Color.FromArgb(70, 255, 255, 255)), 1);
     private static readonly IPen PlayheadPen = new Pen(AppTheme.UnsavedBrush, 1.5);
-    private static readonly IBrush BoxFill = new SolidColorBrush(Color.FromArgb(40, 86, 156, 214));
-    private static readonly IPen BoxPen = new Pen(AppTheme.AccentBrush, 1);
+    private static readonly IBrush BoxFill = new SolidColorBrush(Color.FromArgb(55, 86, 156, 214));
+    private static readonly IPen BoxPen = new Pen(AppTheme.AccentBrush, 1.5) { DashStyle = new DashStyle([4, 3], 0) };
+    /// <summary>고른 키: 노랑 채움 + 흰 테두리로 크게(고르지 않은 키와 확실히 다르게).</summary>
+    private static readonly IBrush SelectedKeyBrush = new SolidColorBrush(Color.FromRgb(255, 214, 64));
 
     /// <summary>값마다 그래프 곡선 색(위치 X·Y·Z = 빨강·초록·파랑, 회전은 그 옅은 색).</summary>
     private static readonly Dictionary<AnimProperty, IBrush> CurveBrushes = new()
@@ -285,8 +287,7 @@ internal sealed class AnimationTimeline : Control
                             bool selected = p is { } only
                                 ? _ed.SelectedKeys.Contains(new KeyRef(o.Id, only, f))
                                 : AnimationEditor.KeysOf(o, null, f).All(_ed.SelectedKeys.Contains);
-                            var area = new Rect(cx - size / 2, y + (RowHeight - size) / 2, size, size);
-                            VectorIcons.Draw(g, VectorIcon.Diamond, area, size, selected ? Brushes.White : p is null ? AppTheme.DimTextBrush : AppTheme.AccentBrush, 2, filled: true);
+                            DrawKey(g, cx, y + RowHeight / 2, size, p is null ? AppTheme.DimTextBrush : AppTheme.AccentBrush, selected);
                         }
                 }
                 // 이름 칸
@@ -386,10 +387,18 @@ internal sealed class AnimationTimeline : Control
                 double cx = KeyX(k.Frame), cy = ValueY(k.Value);
                 if (cx < area.Left - 10 || cx > area.Right + 10) continue;
                 bool selected = _ed.SelectedKeys.Contains(new KeyRef(o.Id, p, k.Frame));
-                const double size = 10;
-                VectorIcons.Draw(g, VectorIcon.Diamond, new Rect(cx - size / 2, cy - size / 2, size, size), size, selected ? Brushes.White : brush, 2, filled: true);
+                DrawKey(g, cx, cy, 10, brush, selected);
             }
         }
+    }
+
+    /// <summary>키 마름모 하나: 고른 키는 3px 크게 노랑으로 채우고 흰 테두리.</summary>
+    private static void DrawKey(DrawingContext g, double cx, double cy, double size, IBrush brush, bool selected)
+    {
+        if (selected) size += 3;
+        var area = new Rect(cx - size / 2, cy - size / 2, size, size);
+        VectorIcons.Draw(g, VectorIcon.Diamond, area, size, selected ? SelectedKeyBrush : brush, 2, filled: true);
+        if (selected) VectorIcons.Draw(g, VectorIcon.Diamond, area.Inflate(1.5), size + 3, Brushes.White, 1.5);
     }
 
     /// <summary><paramref name="raw"/>보다 크거나 같은 1·2·5 × 10ⁿ.</summary>
@@ -456,6 +465,14 @@ internal sealed class AnimationTimeline : Control
             return;
         }
         int r = RowAt(p.Y);
+        // 줄 아래 빈 곳(키 칸): 끌면 네모로 키 고르기
+        if (r >= _rows.Count && p.X >= NameWidth && left)
+        {
+            e.Handled = true;
+            if (!add) _ed.SelectedKeys.Clear();
+            BeginBox(e, p, add);
+            return;
+        }
         if (r < 0 || r >= _rows.Count) return;
         var (o, prop) = _rows[r];
         if (p.X < NameWidth)

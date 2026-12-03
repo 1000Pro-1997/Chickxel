@@ -72,8 +72,12 @@ public sealed partial class PixelTools
         "get_script_api", "preview_effects", "get_effect_maker_source", "check_effect_maker", "list_script_effects", "get_script_effect_source",
         "search_references", "get_reference", "get_style_rules", "get_tilemap", "get_tile_image", "get_tile_pixels",
     ];
-    /// <summary>문서 밖(참고 자료 보관소·개인 에셋·효과 만들기 편집기)에만 쓰는 도구(문서를 고치지 않으므로 "지금 그림만"이어도 됨).</summary>
-    private static readonly HashSet<string> LibraryTools = ["add_reference", "set_reference_info", "save_script_effect", "set_effect_maker_source", "set_effect_maker_preview"];
+    /// <summary>문서 밖(참고 자료 보관소·개인 에셋·효과 만들기 편집기·3D 모델 탭)에만 쓰는 도구(문서를 고치지 않으므로 "지금 그림만"이어도 됨).</summary>
+    private static readonly HashSet<string> LibraryTools =
+    [
+        "add_reference", "set_reference_info", "save_script_effect", "set_effect_maker_source", "set_effect_maker_preview",
+        GetModelStateTool, SetModelTool, RenderModelTool, SetModelViewTool,
+    ];
     /// <summary>다른 문서를 열거나 만드는 도구(범위가 있으면 거부).</summary>
     private static readonly HashSet<string> FileSwitchTools = ["open_file", "new_project"];
     /// <summary>
@@ -451,6 +455,7 @@ public sealed partial class PixelTools
         .. LinkToolDefinitions(),
         .. EffectToolDefinitions(),
         .. EffectMakerToolDefinitions(),
+        .. ModelMakerToolDefinitions(),
         .. ReferenceToolDefinitions(),
         .. GenerateToolDefinitions(),
         .. FolderToolDefinitions(),
@@ -597,6 +602,9 @@ public sealed partial class PixelTools
                 "set_effect_maker_preview" => SetEffectMakerPreview(a),
                 "list_script_effects" => ListScriptEffects(),
                 "get_script_effect_source" => GetScriptEffectSource(a),
+                GetModelStateTool => GetModelMakerState(),
+                SetModelTool => SetModelMakerModel(a),
+                SetModelViewTool => SetModelMakerView(a),
                 "resize_canvas" => ResizeCanvas(name, a),
                 "set_canvas_pivot" => SetCanvasPivot(name, a),
                 "set_palette" => SetPalette(name, a),

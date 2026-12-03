@@ -125,6 +125,8 @@ public enum VectorIcon
     Columns2,
     /// <summary>원 안의 "i"(설명 — Lucide info).</summary>
     Info,
+    /// <summary>시계(애니메이션 길이·초당 프레임 — Lucide clock).</summary>
+    Clock,
     /// <summary>가로로 긴 타원(도형 도구 — 직접 그린 경로).</summary>
     Oval,
     /// <summary>위가 뾰족한 이등변 삼각형(도형 도구 — 직접 그린 경로).</summary>
@@ -227,6 +229,8 @@ public enum VectorIcon
     PanelLeft,
     /// <summary>물감 팔레트(팔레트 칸 접기·펴기 — Lucide palette).</summary>
     Palette,
+    /// <summary>로봇 얼굴(AI 채팅 단추 — Lucide bot).</summary>
+    Bot,
 }
 
 public static class VectorIcons
@@ -518,6 +522,7 @@ public static class VectorIcons
         ],
         VectorIcon.Columns2 => ["M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z", "M12 3v18"],
         VectorIcon.Info => [Circle(12, 12, 10), "M12 16v-4", "M12 8h.01"],
+        VectorIcon.Clock => [Circle(12, 12, 10), "M12 6v6l4 2"],
         VectorIcon.Oval => ["M2 12a10 7 0 1 0 20 0a10 7 0 1 0-20 0z"],
         VectorIcon.TriangleTall => ["M12 2 19 22H5Z"],
         VectorIcon.Pentagon => ["M12 2.5 21.51 9.41 17.88 20.59H6.12L2.49 9.41Z"],
@@ -598,6 +603,12 @@ public static class VectorIcons
         [
             "M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z",
             Circle(13.5, 6.5, 0.5), Circle(17.5, 10.5, 0.5), Circle(6.5, 12.5, 0.5), Circle(8.5, 7.5, 0.5),
+        ],
+        VectorIcon.Bot =>
+        [
+            "M12 8V4H8",
+            "M6 8h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z",
+            "M2 14h2", "M20 14h2", "M15 13v2", "M9 13v2",
         ],
         _ => [],
     };

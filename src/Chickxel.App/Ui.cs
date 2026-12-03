@@ -832,6 +832,17 @@ public class DialogBase : Window
         _footer.Children.Insert(0, control);
     }
 
+    /// <summary>
+    /// 창 오른쪽 끝에 위에서 아래까지(단추 줄 옆까지) 칸을 둔다(AI 칸 등 — 본문 스크롤 밖이라 칸이 스스로 스크롤). 탭 안에 넣어도 같은 자리.
+    /// 생성자에서 부른다.
+    /// </summary>
+    protected void AddSidePanel(Control panel)
+    {
+        if (Content is not DockPanel root) return;
+        DockPanel.SetDock(panel, Dock.Right);
+        root.Children.Insert(0, panel);
+    }
+
     private readonly TaskCompletionSource _closed = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
     /// <summary>창이 닫히면 끝나는 작업 — Closed 처리기보다 먼저 끝나므로 처리기가 예외를 내도 끝난다(<see cref="Ui.ShowModal{T}"/>).</summary>
@@ -867,6 +878,9 @@ public class DialogBase : Window
 
     /// <summary>본 창 작업 화면 탭 안에 넣었으면 그 본 창(창은 숨어 있음).</summary>
     internal MainForm? DockHost => _docked ? _hostMain : null;
+
+    /// <summary>맡겨 연 본 창(<see cref="Host"/> — 탭 안이든 따로 뜬 창이든, 맡겨 열지 않았으면 null).</summary>
+    internal MainForm? HostMain => _hostMain;
 
     /// <summary>맡겨 열었는지(<see cref="Host"/> — 탭 안이든 따로 뜬 창이든).</summary>
     internal bool IsHosted => _onHostedResult is not null;

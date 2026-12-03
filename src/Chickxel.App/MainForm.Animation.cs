@@ -87,7 +87,7 @@ public sealed partial class MainForm
         {
             if (tab.Doc is not { } doc) continue;
             var project = doc.Project;
-            list.Add(new AnimationSource(TabInfo(tab).Title, () => project.Flatten(0), () => project));
+            list.Add(new AnimationSource(TabInfo(tab).Title, () => project.Flatten(0), () => project, doc.DiskPath));
         }
         return list;
     }

@@ -26,8 +26,6 @@ public sealed partial class MainForm
 
     private Workspace _workspace = Workspace.Draw;
     private readonly Dictionary<Workspace, WorkspaceSlot> _slots = new();
-    /// <summary>애니메이션 탭을 보일지(만드는 동안 배포판에서는 숨김 — 켜면 탭이 다시 보인다).</summary>
-    private const bool AnimationTabEnabled = false;
     /// <summary>그리기가 아닌 화면의 내용이 들어가는 자리(그리기 화면 위에 겹쳐 놓고 보이기만 바꿈 — 그리기 화면의 배치·상태는 그대로).</summary>
     private readonly Panel _workspaceHost = new() { Background = AppTheme.BackBrush, IsVisible = false };
 
@@ -56,8 +54,8 @@ public sealed partial class MainForm
         Add(Workspace.ModelImport, VectorIcon.Sphere, UiStrings.Workspace_ModelImport, UiStrings.Workspace_ModelImportTip, () => OpenWorkspace(Workspace.ModelImport));
         Add(Workspace.Pixelate, VectorIcon.Grid3x3, UiStrings.Workspace_Pixelate, UiStrings.Workspace_PixelateTip, () => OpenWorkspace(Workspace.Pixelate));
         Add(Workspace.EffectMaker, VectorIcon.Sparkles, UiStrings.EffectMaker_Title, UiStrings.Workspace_EffectMakerTip, () => OpenWorkspace(Workspace.EffectMaker));
-        // 애니메이션은 그리기 바로 옆(그린 그림을 움직이는 곳). 아직 만드는 중이라 탭을 숨긴다(AnimationTabEnabled)
-        var animation = new WorkspaceTab(VectorIcon.Film, UiStrings.Anim_Tab, UiStrings.Anim_TabTip) { IsVisible = AnimationTabEnabled };
+        // 애니메이션은 그리기 바로 옆(그린 그림을 움직이는 곳)
+        var animation = new WorkspaceTab(VectorIcon.Film, UiStrings.Anim_Tab, UiStrings.Anim_TabTip);
         animation.Click += () => OpenWorkspace(Workspace.Animation);
         PopupMenus.Attach(animation, () => ToolMenu(Workspace.Animation));
         _slots[Workspace.Animation] = new WorkspaceSlot(animation);
@@ -114,10 +112,45 @@ public sealed partial class MainForm
         _splitFiles.IsVisible = draw;
         // 보기 단추·확대율과 상태 표시줄의 도구 사용법은 캔버스에만 쓰인다. 위 막대는 보기 단추가 숨어도 높이를 그대로 둔다(탭이 위아래로 움직이지 않게).
         if (!draw && _cbRight.Parent is Control bar && _cbRight.Bounds.Height > bar.MinHeight) bar.MinHeight = _cbRight.Bounds.Height;
-        _cbRight.IsVisible = _cbToolName.IsVisible = _cbHint.IsVisible = draw;
+        _cbRight.IsVisible = _cbAiSeparator.IsVisible = _cbToolName.IsVisible = _cbHint.IsVisible = draw;
         UpdateWorkspaceTabs();
+        UpdateAiButton();
         if (draw) _canvas.Focus();
         else if (!IsInWorkspace(FocusManager?.GetFocusedElement())) _slots[workspace].Content?.Focus();
+    }
+
+    /// <summary>
+    /// 위 막대 AI 단추: AI 칸을 둔 도구(<see cref="IWorkspaceAi"/> — 효과 만들기·3D 모델)를 탭 안에 넣어 보고 있으면 그 AI 칸을 열고 닫고, 그 밖에는 AI 채팅 창을 연다.
+    /// </summary>
+    private void AiButtonClick()
+    {
+        if (DockedAi is { AiAvailable: true } ai) ai.ToggleAi();
+        else ToggleChat();
+    }
+
+    /// <summary>지금 보는 탭에 넣은 도구가 AI 칸을 두었으면 그 도구(따로 뜬 창이면 null — 창 안의 AI 단추가 연다).</summary>
+    private IWorkspaceAi? DockedAi => _workspace != Workspace.Draw && _slots[_workspace] is { Content: not null, Tool: IWorkspaceAi ai } ? ai : null;
+
+    /// <summary>위 막대 AI 단추(튜토리얼이 가리킴 — 탭 안의 효과 만들기·3D 모델 AI 칸도 이 단추로 엶).</summary>
+    internal Control AiButton => _tbChat;
+
+    /// <summary>
+    /// AI 단추 모양을 지금 화면에 맞춘다: AI 칸을 둔 도구의 탭이면 풍선이 그 AI 칸 설명, 그 칸이 열려 있으면 켜진 단추처럼 파랑(도구가 알림).
+    /// </summary>
+    internal void UpdateAiButton()
+    {
+        var ai = DockedAi;
+        _tbChat.Tip(ai?.AiButtonTip ?? MainStrings.Ui_055);
+        if (ai is { AiOpen: true })
+        {
+            _tbChat.Background = AppTheme.AccentBrush;
+            _tbChat.Foreground = Brushes.White;
+        }
+        else
+        {
+            _tbChat.ClearValue(BackgroundProperty);
+            _tbChat.ClearValue(ForegroundProperty);
+        }
     }
 
     /// <summary>포커스가 지금 작업 화면 내용 안에 있는지.</summary>
@@ -290,4 +323,20 @@ public sealed partial class MainForm
             _text.FontWeight = _active ? FontWeight.SemiBold : FontWeight.Normal;
         }
     }
+}
+
+/// <summary>
+/// 오른쪽에 AI 칸을 둔 작업 화면 도구(효과 만들기 · 3D 모델). 도구를 본 창 탭 안에 넣으면 도구 안의 AI 단추는 숨고 위 막대 AI 단추가 이 칸을 열고 닫는다
+/// (<see cref="MainForm.UpdateAiButton"/> — 도구는 칸을 열고 닫거나 쓸 수 있게 되면 그것을 불러 단추 모양을 맞춘다).
+/// </summary>
+internal interface IWorkspaceAi
+{
+    /// <summary>지금 AI 칸을 열 수 있는지(아니면 위 막대 AI 단추는 AI 채팅 창을 연다).</summary>
+    bool AiAvailable { get; }
+    /// <summary>AI 칸이 열려 있는지(위 막대 AI 단추가 파랑).</summary>
+    bool AiOpen { get; }
+    /// <summary>AI 칸을 열고 닫는다.</summary>
+    void ToggleAi();
+    /// <summary>그 탭을 보는 동안 위 막대 AI 단추의 풍선 글.</summary>
+    string AiButtonTip { get; }
 }

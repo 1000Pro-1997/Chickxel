@@ -15,6 +15,8 @@ public enum McpScope
     Full,
     /// <summary>효과 만들기 AI 칸: 읽기 도구와 효과 만들기 편집기 도구만(<see cref="PixelTools.EffectMakerScopeTools"/>).</summary>
     EffectMaker,
+    /// <summary>3D 모델 탭의 AI 칸: 열린 그림 보기와 3D 모델 탭 도구만(<see cref="PixelTools.ModelMakerScopeTools"/>).</summary>
+    ModelMaker,
     /// <summary>
     /// 외부 AI 연결(<c>Chickxel --mcp</c> 다리로 들어온 다른 AI 앱): 사용자에게 묻기를 뺀 도구 중 사용자가 외부 연결에 켠 묶음만
     /// (<see cref="McpToolAccess"/> — 파일 열기·그림 생성은 처음엔 꺼짐). 채팅 차례의 편집 범위·첨부 그림은 쓰지 않는다.
@@ -25,8 +27,9 @@ public enum McpScope
 /// <summary>
 /// 앱 안에서 도는 최소 MCP 서버(Streamable HTTP, <see cref="HttpListener"/>). 127.0.0.1의 빈 포트에서
 /// <c>POST /mcp</c>로 JSON-RPC 2.0 메시지(하나 또는 묶음)를 받고, Bearer 토큰이 맞아야 응답한다.
-/// 토큰은 범위(<see cref="McpScope"/>)마다 하나씩이다: 효과 만들기 토큰으로 들어오면 <c>tools/list</c>는 허락한 도구만 보이고
+/// 토큰은 범위(<see cref="McpScope"/>)마다 하나씩이다: AI 칸(효과 만들기·3D 모델) 토큰으로 들어오면 <c>tools/list</c>는 허락한 도구만 보이고
 /// 다른 도구의 <c>tools/call</c>은 실행하지 않고 도구 오류로 답한다(AI에게 알리는 것만으로는 막을 수 없으므로 서버에서 막음).
+/// 3D 모델 탭 도구(<see cref="PixelTools.ModelMakerTools"/>)는 그 AI 칸에서만 보인다.
 /// <para>
 /// 요청마다 백그라운드 작업에서 처리하고, <c>tools/call</c>만 UI 스레드로 넘겨 <see cref="PixelTools.CallAsync"/>를 부른다. 오래 걸리는 도구(그림 생성)는
 /// 클라이언트가 받으면 SSE로 답해 기다리는 동안 신호·진행을 보낸다. 어떤 예외도 받기 루프 밖으로 나가지 않는다. 응답이 필요 없는 메시지(알림·응답)는 202, GET은 405, DELETE는 200.
@@ -69,6 +72,7 @@ public sealed class McpServer : IDisposable
         _tools = tools;
         Token = NewToken();
         EffectMakerToken = NewToken();
+        ModelMakerToken = NewToken();
     }
 
     /// <summary>외부 AI 연결이 도구를 부름(도구 이름). UI 스레드.</summary>
@@ -154,8 +158,16 @@ public sealed class McpServer : IDisposable
     /// <summary>효과 만들기 범위(<see cref="McpScope.EffectMaker"/>)의 무작위 토큰.</summary>
     public string EffectMakerToken { get; }
 
+    /// <summary>3D 모델 범위(<see cref="McpScope.ModelMaker"/>)의 무작위 토큰.</summary>
+    public string ModelMakerToken { get; }
+
     /// <summary><paramref name="scope"/>의 토큰.</summary>
-    public string TokenFor(McpScope scope) => scope == McpScope.EffectMaker ? EffectMakerToken : Token;
+    public string TokenFor(McpScope scope) => scope switch
+    {
+        McpScope.EffectMaker => EffectMakerToken,
+        McpScope.ModelMaker => ModelMakerToken,
+        _ => Token,
+    };
 
     /// <summary>지금까지 받은 /mcp 요청 수(진단용). 세션이 시작할 때 찍어 두고 나중에 비교한다.</summary>
     public McpCounters Counters => new(Interlocked.Read(ref _requests), Interlocked.Read(ref _unauthorized), Interlocked.Read(ref _toolLists));
@@ -401,18 +413,21 @@ public sealed class McpServer : IDisposable
         const string scheme = "Bearer ";
         if (header is null || !header.StartsWith(scheme, StringComparison.OrdinalIgnoreCase)) return null;
         var given = Encoding.UTF8.GetBytes(header[scheme.Length..].Trim());
-        // 두 토큰을 모두 견준다(어느 쪽이 맞았는지로 걸리는 시간이 달라지지 않게)
+        // 토큰을 모두 견준다(어느 쪽이 맞았는지로 걸리는 시간이 달라지지 않게)
         bool full = CryptographicOperations.FixedTimeEquals(given, Encoding.UTF8.GetBytes(Token));
         bool maker = CryptographicOperations.FixedTimeEquals(given, Encoding.UTF8.GetBytes(EffectMakerToken));
+        bool model = CryptographicOperations.FixedTimeEquals(given, Encoding.UTF8.GetBytes(ModelMakerToken));
         bool external = _externalToken is { } token && CryptographicOperations.FixedTimeEquals(given, Encoding.UTF8.GetBytes(token));
-        return full ? McpScope.Full : maker ? McpScope.EffectMaker : external ? McpScope.External : null;
+        return full ? McpScope.Full : maker ? McpScope.EffectMaker : model ? McpScope.ModelMaker : external ? McpScope.External : null;
     }
 
-    /// <summary><paramref name="scope"/>에서 <paramref name="name"/> 도구를 쓸 수 있는지.</summary>
+    /// <summary><paramref name="scope"/>에서 <paramref name="name"/> 도구를 쓸 수 있는지(3D 모델 탭 도구는 그 AI 칸에서만).</summary>
     private bool Allows(McpScope scope, string name) => scope switch
     {
-        McpScope.Full => _chatAccess.Allows(name, scope),
         McpScope.EffectMaker => PixelTools.EffectMakerScopeTools.Contains(name),
+        McpScope.ModelMaker => PixelTools.ModelMakerScopeTools.Contains(name),
+        _ when PixelTools.ModelMakerTools.Contains(name) => false,
+        McpScope.Full => _chatAccess.Allows(name, scope),
         _ => _externalAccess.Allows(name, scope),
     };
 
@@ -643,9 +658,11 @@ public sealed class McpServer : IDisposable
                     ["type"] = "text",
                     ["text"] = scope switch
                     {
+                        McpScope.EffectMaker => UiStrings.FormatAi_Scope_EffectMakerOnly(tool: name),
+                        McpScope.ModelMaker => UiStrings.FormatAi_Scope_ModelMakerOnly(tool: name),
+                        _ when PixelTools.ModelMakerTools.Contains(name) => UiStrings.FormatAi_Scope_ModelMakerTool(tool: name),
                         McpScope.External => UiStrings.FormatAi_Scope_ExternalOff(tool: name),
-                        McpScope.Full => UiStrings.FormatAi_Scope_ChatOff(tool: name),
-                        _ => UiStrings.FormatAi_Scope_EffectMakerOnly(tool: name),
+                        _ => UiStrings.FormatAi_Scope_ChatOff(tool: name),
                     },
                 }),
                 ["isError"] = true,

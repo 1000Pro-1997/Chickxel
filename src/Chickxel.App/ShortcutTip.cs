@@ -24,6 +24,9 @@ public static partial class ShortcutTip
     [GeneratedRegex(@"\s*(?:,|또는|or)\s*")]
     private static partial Regex ListSeparator();
 
+    [GeneratedRegex(@"^" + Combo + @"$")]
+    private static partial Regex SingleCombo();
+
     [GeneratedRegex(@"[.。!?](?:\s|$)|\r?\n")]
     private static partial Regex SentenceEnd();
 
@@ -35,7 +38,10 @@ public static partial class ShortcutTip
         // 첫 문장 안의 괄호만(뒤 문장의 "… 도구 (T)." 같은 안내는 그대로)
         var end = SentenceEnd().Match(text);
         if (end.Success && end.Index < m.Index) return null;
-        var keys = ListSeparator().Split(m.Groups["keys"].Value);
+        // 쉼표 키 자체("(,)", "(Ctrl+,)")는 나누지 않는다 — 괄호 안이 단축키 하나면 그대로, 여럿일 때만 쉼표·또는·or로 나눔
+        var raw = m.Groups["keys"].Value;
+        string[] keys = SingleCombo().IsMatch(raw) ? [raw] : ListSeparator().Split(raw).Where(k => k.Length > 0).ToArray();
+        if (keys.Length == 0) return null;
         if (keys.Length > 1 && keys.All(k => k.Length == 1 && char.IsLetter(k[0]))) return null;
         string rest = (text[..m.Index] + text[(m.Index + m.Length)..]).Trim();
         return (keys, rest);

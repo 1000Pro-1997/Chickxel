@@ -9173,9 +9173,31 @@ Esc·바깥 누르기: 닫기</value></data>
   <data name="Anim_LengthInfo" xml:space="preserve"><value>길이는 따로 정하지 않습니다(유니티 클립처럼). 마지막에 놓은 키의 다음 칸까지가 애니메이션이고, 재생·되풀이·내보내기가 그 범위를 씁니다. 끝 뒤 칸으로 옮겨 값을 바꾸면 새 키가 생겨 길이가 늘어나고, 마지막 키를 지우거나 앞으로 옮기면 줄어듭니다. 키가 없으면 움직이는 그림 한 바퀴 길이입니다.</value></data>
   <data name="Anim_Fps" xml:space="preserve"><value>초당 프레임</value></data>
   <data name="Anim_FpsTip" xml:space="preserve"><value>1초에 보이는 프레임 수(재생과 그림으로 만들 때의 프레임 길이)</value></data>
+  <data name="Anim_FrameSeconds" xml:space="preserve"><value>프레임 길이</value></data>
+  <data name="Anim_FrameSecondsTip" xml:space="preserve"><value>프레임 하나가 보이는 시간(초). 넣으면 가장 가까운 초당 프레임으로 바뀝니다(예: 0.04초 = 초당 25프레임, 0.1초 = 초당 10프레임)</value></data>
+  <data name="Anim_TimingTip" xml:space="preserve"><value>길이 {0} · 초당 {1}프레임. 누르면 초당 프레임을 바꿉니다</value><comment>0 = 길이(Anim_LengthValue), 1 = 초당 프레임</comment></data>
   <data name="Anim_ToolMove" xml:space="preserve"><value>옮기기(W) — 끌면 지금 프레임에 위치 키. 빨간·초록 화살표를 잡으면 그 축만</value></data>
-  <data name="Anim_ToolRotate" xml:space="preserve"><value>돌리기(E) — 피벗 둘레로 끌면 지금 프레임에 회전 키. Shift = 15° 단위</value></data>
-  <data name="Anim_ToolScale" xml:space="preserve"><value>크기(R) — 손잡이 쪽으로 끌면 커지고 지금 프레임에 크기 키. 빨간·초록 손잡이 = 그 축만, 가운데 = 가로세로 같이, Shift = 0.25배 단위로</value></data>
+  <data name="Anim_ToolRotate" xml:space="preserve"><value>돌리기(E) — 피벗 둘레로 끌면 지금 프레임에 회전 키. 위 막대 "회전 스냅"이 켜져 있으면 그 간격으로(Ctrl·⌘ = 잠깐 반대로)</value></data>
+  <data name="Anim_ToolScale" xml:space="preserve"><value>크기(R) — 손잡이 쪽으로 끌면 커지고 지금 프레임에 크기 키. 빨간·초록 손잡이 = 그 축만, 가운데 = 가로세로 같이. 위 막대 "크기 스냅"이 켜져 있으면 그 간격으로(Ctrl·⌘ = 잠깐 반대로)</value></data>
+  <data name="Anim_SnapStep" xml:space="preserve"><value>간격</value></data>
+  <data name="Anim_SnapMove" xml:space="preserve"><value>이동 스냅</value></data>
+  <data name="Anim_SnapMoveTip" xml:space="preserve"><value>옮길 때 위치를 정한 간격(그림 픽셀)에 맞춥니다. 끄는 동안 Ctrl(⌘)을 누르면 잠깐 반대로. 오른쪽 화살표·우클릭 = 간격 설정</value></data>
+  <data name="Anim_SnapMoveTitle" xml:space="preserve"><value>이동 스냅</value></data>
+  <data name="Anim_SnapRotate" xml:space="preserve"><value>회전 스냅</value></data>
+  <data name="Anim_SnapRotateTip" xml:space="preserve"><value>돌릴 때 회전 값을 정한 간격(도)에 맞춥니다. 끄는 동안 Ctrl(⌘)을 누르면 잠깐 반대로. 오른쪽 화살표·우클릭 = 간격 설정</value></data>
+  <data name="Anim_SnapRotateTitle" xml:space="preserve"><value>회전 스냅</value></data>
+  <data name="Anim_SnapScale" xml:space="preserve"><value>크기 스냅</value></data>
+  <data name="Anim_SnapScaleTip" xml:space="preserve"><value>크기를 바꿀 때 배율을 정한 간격에 맞춥니다. 끄는 동안 Ctrl(⌘)을 누르면 잠깐 반대로. 오른쪽 화살표·우클릭 = 간격 설정</value></data>
+  <data name="Anim_SnapScaleTitle" xml:space="preserve"><value>크기 스냅</value></data>
+  <data name="Anim_Backdrop" xml:space="preserve"><value>배경 그림</value></data>
+  <data name="Anim_BackdropTip" xml:space="preserve"><value>장면 뒤에 참고용 그림을 깔아 봅니다(그림으로 만들기·엔진 내보내기에는 들어가지 않음). 처음 켜면 그림을 고릅니다. 오른쪽 화살표·우클릭 = 그림 바꾸기·불투명도·크기·위치</value></data>
+  <data name="Anim_BackdropInfo" xml:space="preserve"><value>배경·바닥처럼 움직임을 맞춰 볼 그림을 장면 뒤에 깝니다. 보기에만 쓰여 저장하는 애니메이션 파일·그림으로 만들기·엔진 내보내기에는 들어가지 않고, 앱을 다시 켜도 같은 그림이 남습니다. 위치는 그림 가운데가 놓일 장면 자리(원점 = 0, 0), 크기는 그림 픽셀 하나가 장면 픽셀 몇 개인지입니다. PNG·GIF(첫 프레임)·Chickxel 문서(첫 프레임 합친 그림) 등을 쓸 수 있습니다.</value></data>
+  <data name="Anim_BackdropPick" xml:space="preserve"><value>그림 고르기…</value></data>
+  <data name="Anim_BackdropNone" xml:space="preserve"><value>(그림 없음)</value></data>
+  <data name="Anim_BackdropOpacity" xml:space="preserve"><value>불투명도</value></data>
+  <data name="Anim_BackdropScale" xml:space="preserve"><value>크기</value></data>
+  <data name="Anim_BackdropCenter" xml:space="preserve"><value>가운데 위치</value></data>
+  <data name="Anim_BackdropRemove" xml:space="preserve"><value>배경 그림 빼기</value></data>
   <data name="Anim_ToolPivot" xml:space="preserve"><value>피벗(P) — 끌어 피벗을 옮김(그림은 제자리, 키 없음)</value></data>
   <data name="Anim_SpaceGlobal" xml:space="preserve"><value>손잡이 좌표계: 글로벌(X) — 손잡이가 장면 가로·세로를 따름. 누르면 로컬로</value></data>
   <data name="Anim_SpaceLocal" xml:space="preserve"><value>손잡이 좌표계: 로컬(X) — 손잡이가 고른 오브젝트의 회전을 따름. 누르면 글로벌로</value></data>
@@ -9255,6 +9277,7 @@ Esc·바깥 누르기: 닫기</value></data>
   <data name="Anim_DeleteKeyAt" xml:space="preserve"><value>{0} 프레임 키 지우기</value></data>
   <data name="Anim_DeleteAllKeys" xml:space="preserve"><value>키 모두 지우기</value></data>
   <data name="Anim_GraphTip" xml:space="preserve"><value>그래프 보기: 값이 시간에 따라 바뀌는 곡선. 왼쪽 이름을 누르면 그 값, Ctrl(⌘)+누르기로 더하기 — 키를 끌면 프레임과 값이 바뀌고(Shift = 한 방향만), 곡선을 우클릭하면 그 구간 모양, 두 번 누르면 키를 넣습니다.</value></data>
+  <data name="Anim_WideTimelineTip" xml:space="preserve"><value>타임라인 넓히기: 켜면 재생 줄과 타임라인이 창 폭 전체로 펼쳐져 양옆 칸 아래까지 길어집니다(양옆 칸은 그만큼 짧아짐). 다시 누르면 가운데 칸으로 돌아갑니다.</value></data>
   <data name="Anim_GraphEmpty" xml:space="preserve"><value>왼쪽에서 값 이름을 누르면 그 값의 그래프가 보입니다.</value></data>
   <data name="Anim_Smooth" xml:space="preserve"><value>부드럽게</value></data>
   <data name="Anim_SmoothTip" xml:space="preserve"><value>재생할 때 프레임 사이도 이어 그려 초당 프레임과 상관없이 매끄럽게 움직입니다(미리보기만 — 그림·영상으로 만들 때는 초당 프레임대로 한 칸씩). 끄면 내보낸 결과와 똑같이 보입니다.</value></data>
@@ -10297,6 +10320,10 @@ CIEDE2000: 눈에 보이는 색차 ΔE00으로 잽니다(100% ≈ ΔE 120). 더 
   <data name="Model_PixelTidy" xml:space="preserve"><value>픽셀 다듬기</value></data>
   <data name="Model_HardAlpha" xml:space="preserve"><value>반투명 없애기</value></data>
   <data name="Model_HardAlphaTip" xml:space="preserve"><value>반쯤 덮인 가장자리 픽셀을 불투명이나 투명 둘 중 하나로 정합니다. 가장자리 다듬기와 함께 쓰면 색은 부드럽게 고르고 알파는 또렷한 픽셀 그림이 됩니다.</value></data>
+  <data name="Model_Dominant" xml:space="preserve"><value>대표 색</value></data>
+  <data name="Model_DominantTip" xml:space="preserve"><value>나눠 그린 점들을 모두 평균하지 않고, 같은 재질 색끼리 묶어 가장 많이 덮은 색 하나로 칠합니다. 모델 가장자리와 색이 바뀌는 곳에 섞인 중간 색이 생기지 않아 줄무늬·창문 같은 작은 무늬가 또렷하고, 같은 색 면의 명암은 부드럽게 남습니다(반투명 없애기도 저절로 됨). 잔무늬가 많은 텍스처는 점이 흩어져 보일 수 있습니다.</value></data>
+  <data name="Model_StrayPixels" xml:space="preserve"><value>외톨이 픽셀 없애기</value></data>
+  <data name="Model_StrayPixelsTip" xml:space="preserve"><value>색 수를 줄인 뒤, 둘레 여덟 칸에 같은 색이 하나도 없는 점을 옆 칸에서 가장 많은 색으로 바꿉니다. 색 줄이기가 남기는 잡티가 사라집니다. 한 픽셀짜리 눈 반짝임 같은 것도 지워질 수 있습니다.</value></data>
   <data name="Model_Colors" xml:space="preserve"><value>색 수</value></data>
   <data name="Model_ColorsTip" xml:space="preserve"><value>0 = 그대로. 2~64 = 그 수로 줄입니다(모든 프레임이 한 팔레트, 외곽선 색은 따로). 미리보기는 보이는 프레임만으로 팔레트를 만들어 가져온 결과와 조금 다를 수 있습니다.</value></data>
   <data name="Model_Outline" xml:space="preserve"><value>외곽선</value></data>
@@ -10306,6 +10333,8 @@ CIEDE2000: 눈에 보이는 색차 ΔE00으로 잽니다(100% ≈ ΔE 120). 더 
   <data name="Model_OutlineOutsideTip" xml:space="preserve"><value>켜면 겉 외곽선을 모델 바깥 빈 픽셀에 그려 모델이 선 두께만큼 커 보입니다. 끄면 모델 가장자리 픽셀을 선으로 바꿉니다.</value></data>
   <data name="Model_OutlineInner" xml:space="preserve"><value>안쪽 겹침</value></data>
   <data name="Model_OutlineInnerTip" xml:space="preserve"><value>앞에 있는 부분과 그 뒤 부분 사이(몸 앞의 팔처럼 깊이가 크게 다른 곳)에 선을 그립니다.</value></data>
+  <data name="Model_OutlineCleanCorners" xml:space="preserve"><value>L자 없애기</value></data>
+  <data name="Model_OutlineCleanCornersTip" xml:space="preserve"><value>선이 꺾이는 곳에서 가로·세로 이웃과 함께 L자를 이루는 선 픽셀을 빼, 선이 대각선으로 한 칸씩 이어지는 1px 선으로 만듭니다(손으로 찍은 픽셀 선처럼). 안쪽 선·각진 곳 선에서 잘 보입니다. 겉 외곽선 두께가 2px 이상이면 쓰지 않습니다.</value></data>
   <data name="Model_OutlineCrease" xml:space="preserve"><value>각진 곳</value></data>
   <data name="Model_OutlineCreaseTip" xml:space="preserve"><value>면이 이 각도보다 크게 꺾인 곳(상자 모서리 = 90°)에 선을 그립니다. 각도가 작을수록 선이 많아집니다.</value></data>
   <data name="Model_OutlineColorEdge" xml:space="preserve"><value>색 바뀌는 곳</value></data>
@@ -10810,4 +10839,21 @@ Enter나 다른 도구·레이어·프레임으로 바꾸면 기본색(오른쪽
   <data name="PixelModel_FoldLeftTip" xml:space="preserve"><value>왼쪽 칸(캔버스·크기·다듬기·외곽선) 접기·펴기</value></data>
   <data name="PixelModel_FoldPaletteTip" xml:space="preserve"><value>팔레트 칸 접기·펴기</value></data>
   <data name="PixelModel_CanvasesPopOutTip" xml:space="preserve"><value>캔버스 상자를 따로 뜨는 창으로 떼기(이 탭을 보는 동안만 뜨고, 창을 닫으면 제자리로 돌아옴)</value></data>
+  <data name="ModelAi_Title" xml:space="preserve"><value>3D 모델 AI</value></data>
+  <data name="ModelAi_ButtonTip" xml:space="preserve"><value>오른쪽에 AI 칸을 열고 닫습니다. 만들고 싶은 3D 모델을 말로 부탁하면 AI가 모델을 직접 만들어 이 탭에 불러오고, 픽셀 결과를 보며 다듬습니다(AI 채팅과 같은 Claude Code·Codex 로그인).</value></data>
+  <data name="ModelAi_Intro" xml:space="preserve"><value>만들고 싶은 3D 모델을 적어 보내세요(예: 빨간 지붕의 작은 집, 칼을 든 기사). AI가 단순한 도형으로 모델을 직접 만들어 이 탭에 불러오고, 픽셀 결과를 보며 고칩니다. 그림(파일·붙여넣기·열린 그림·지금 픽셀 결과)을 붙여 보여 줄 수도 있습니다. 만든 모델은 앱 폴더의 'AI Models'에 OBJ 파일로 저장됩니다. 크기·카메라·빛·외곽선 설정은 그대로 쓰이고, 가져오기 단추로 프레임을 만듭니다.</value></data>
+  <data name="ModelAi_Watermark" xml:space="preserve"><value>예: 빨간 지붕과 굴뚝이 있는 작은 집 (Enter 보내기, Shift+Enter 줄바꿈)</value></data>
+  <data name="ModelAi_NewChatTip" xml:space="preserve"><value>새 대화를 시작합니다. 지금 대화는 저장되어 지난 대화 목록에서 다시 열 수 있습니다(불러온 모델은 그대로).</value></data>
+  <data name="ModelAi_AttachResultTip" xml:space="preserve"><value>픽셀 결과 칸에 지금 보이는 그림을 첨부합니다.</value></data>
+  <data name="ModelAi_NoResult" xml:space="preserve"><value>첨부할 픽셀 결과가 없습니다. 모델을 먼저 불러오세요.</value></data>
+  <data name="Ai_Scope_ModelMakerOnly" xml:space="preserve"><value>{tool}: 3D 모델 AI에서는 쓸 수 없는 도구입니다. 3D 모델 AI는 열린 그림을 보기만 하고 3D 모델 탭의 모델과 보기만 바꿀 수 있습니다.</value><comment>tool = 도구 이름.</comment></data>
+  <data name="Ai_Scope_ModelMakerTool" xml:space="preserve"><value>{tool}: 3D 모델 탭의 AI 칸에서만 쓸 수 있는 도구입니다.</value><comment>tool = 도구 이름.</comment></data>
+  <data name="Ai_ModelMaker_Closed" xml:space="preserve"><value>3D 모델 탭이 열려 있지 않습니다. 사용자에게 3D 모델 탭을 열어 달라고 하세요.</value></data>
+  <data name="Ai_ModelMaker_NoModel" xml:space="preserve"><value>3D 모델 탭에 모델이 없습니다. set_model_maker_model로 모델을 넣으세요.</value></data>
+  <data name="Ai_ModelMaker_Invalid" xml:space="preserve"><value>OBJ에 오류가 있어 아무것도 바꾸지 않았습니다. 고쳐서 다시 부르세요:</value></data>
+  <data name="Ai_ModelMaker_Loaded" xml:space="preserve"><value>{name} 모델(삼각형 {triangles}개)을 3D 모델 탭에 불러왔습니다. render_model_maker_preview로 확인하세요.</value></data>
+  <data name="Ai_ModelMaker_SaveFailed" xml:space="preserve"><value>모델 파일을 저장하지 못했습니다: {message}</value></data>
+  <data name="Ai_ModelMaker_LoadFailed" xml:space="preserve"><value>저장한 모델을 읽지 못했습니다: {message}</value></data>
+  <data name="Ai_ModelMaker_ViewSet" xml:space="preserve"><value>3D 모델 탭의 보기를 바꿨습니다.</value></data>
+  <data name="Ai_ModelMaker_Preview" xml:space="preserve"><value>픽셀 결과 {width}×{height}, 색 {colors}개.</value></data>
 </root>

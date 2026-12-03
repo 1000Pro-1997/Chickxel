@@ -29,6 +29,11 @@ internal sealed class AnimationStage : Control
     private static readonly IBrush YBrush = new SolidColorBrush(Color.FromRgb(110, 200, 90));
     private static readonly IPen XPen = new Pen(XBrush, 2.5), YPen = new Pen(YBrush, 2.5);
     private static readonly IPen RingPen = new Pen(new SolidColorBrush(Color.FromRgb(90, 150, 235)), 2);
+    // 마우스를 올리거나 잡은 손잡이(유니티처럼 노랑)
+    private static readonly IBrush HotBrush = new SolidColorBrush(Color.FromRgb(255, 214, 64));
+    private static readonly IPen HotPen = new Pen(HotBrush, 3.5), HotRingPen = new Pen(HotBrush, 3), HotOutlinePen = new Pen(HotBrush, 1.5);
+    private static readonly IBrush CenterBrush = new SolidColorBrush(Color.FromArgb(120, 255, 255, 255));
+    private static readonly IBrush HotCenterBrush = new SolidColorBrush(Color.FromArgb(150, 255, 214, 64));
     private static readonly IPen TickPen = new Pen(new SolidColorBrush(Color.FromRgb(90, 150, 235)), 1.5);
     /// <summary>돌리기 기준선(오브젝트 X축 방향)과 끄기 시작한 때의 기준선(옅게).</summary>
     private static readonly IPen AnglePen = new Pen(Brushes.White, 2), StartAnglePen = new Pen(new SolidColorBrush(Color.FromArgb(110, 255, 255, 255)), 1.5);
@@ -48,8 +53,12 @@ internal sealed class AnimationStage : Control
 
     /// <summary>잡은 축(None = 둘 다·크기면 가로세로 같이).</summary>
     private enum Axis { None, X, Y }
+    /// <summary>손잡이 부분(마우스를 올리거나 잡으면 노랗게 — 어느 손잡이를 쥐는지 보이게).</summary>
+    private enum Handle { None, X, Y, Center, Ring }
     private bool _panning, _editing, _moved;
     private Axis _axis;
+    /// <summary>마우스가 올라간 손잡이(끄는 동안은 잡은 손잡이).</summary>
+    private Handle _hover;
     private Avalonia.Point _press;
     private Vector _panStart;
     private float _startX, _startY, _startRot, _startScaleX, _startScaleY;
@@ -113,6 +122,7 @@ internal sealed class AnimationStage : Control
         // 캔버스 없음: 끝없는 바닥(배경색이 있으면 그 색) + 격자 + 원점 축
         g.FillRectangle(scene.Background.A > 0 ? new SolidColorBrush(scene.Background.ToColor()) : AppTheme.BackBrush, new Rect(Bounds.Size));
         DrawGrid(g);
+        DrawBackdrop(g);
 
         // 장면: 그림마다 원근 변환(그림 픽셀 → 화면)을 걸어 비트맵을 가까운 픽셀로 그린다
         _quads = AnimRenderer.Layout(scene, _ed.ViewFrame, View(1));
@@ -180,12 +190,28 @@ internal sealed class AnimationStage : Control
     {
         if (_bitmaps.Count <= _bitmapLimit) return;
         var live = scene.Objects.Concat(_dropPreview ?? []).SelectMany(o => o.Frames).ToHashSet(ReferenceEqualityComparer.Instance);
+        if (_ed.Backdrop is { } backdrop) live.Add(backdrop);
         foreach (var image in _bitmaps.Keys.Where(i => !live.Contains(i)).ToList())
         {
             _bitmaps[image].Dispose();
             _bitmaps.Remove(image);
         }
         _bitmapLimit = Math.Max(64, _bitmaps.Count * 2);
+    }
+
+    /// <summary>
+    /// 배경 그림(옵션 막대 "배경 그림" — 참고용, 그림으로 만들기·엔진 내보내기에는 없음): 가운데가 장면 점(설정 X·Y)에, 그림 픽셀 하나가 배율만큼 장면 픽셀로,
+    /// 정한 불투명도로 가까운 픽셀로 그린다(확대·화면 옮기기를 따름).
+    /// </summary>
+    private void DrawBackdrop(DrawingContext g)
+    {
+        var s = App.Settings;
+        if (!s.AnimBackdropShown || _ed.Backdrop is not { } image) return;
+        double w = image.Width * s.AnimBackdropScale * _zoom, h = image.Height * s.AnimBackdropScale * _zoom;
+        double cx = Bounds.Width / 2 + _pan.X + s.AnimBackdropX * _zoom, cy = Bounds.Height / 2 + _pan.Y + s.AnimBackdropY * _zoom;
+        using (g.PushOpacity(Math.Clamp(s.AnimBackdropOpacity, 0, 100) / 100.0))
+        using (ImageUtil.Pixelated(g))
+            g.DrawImage(BitmapOf(image), new Rect(0, 0, image.Width, image.Height), new Rect(cx - w / 2, cy - h / 2, w, h));
     }
 
     private static bool IsDescendant(AnimScene scene, AnimObject o, AnimObject ancestor)
@@ -269,24 +295,27 @@ internal sealed class AnimationStage : Control
     /// <summary>지금 도구의 손잡이를 피벗 자리에 그린다(<paramref name="ux"/>·<paramref name="uy"/> = 손잡이 X·Y축 화면 방향 — <see cref="HandleAxes"/>).</summary>
     private void DrawGizmo(DrawingContext g, Avalonia.Point p, Vector ux, Vector uy)
     {
+        IPen Pen(Handle h, IPen normal) => _hover == h ? HotPen : normal;
+        IBrush Fill(Handle h, IBrush normal) => _hover == h ? HotBrush : normal;
         switch (_ed.Tool)
         {
             case AnimTool.Move:
-                g.DrawLine(XPen, p, p + ux * Arm);
-                g.DrawGeometry(XBrush, null, Triangle(p + ux * (Arm + 8), ux));
-                g.DrawLine(YPen, p, p + uy * Arm);
-                g.DrawGeometry(YBrush, null, Triangle(p + uy * (Arm + 8), uy));
-                g.DrawGeometry(new SolidColorBrush(Color.FromArgb(120, 255, 255, 255)), null, Polygon(p, p + ux * 16, p + (ux + uy) * 16, p + uy * 16));
+                g.DrawLine(Pen(Handle.X, XPen), p, p + ux * Arm);
+                g.DrawGeometry(Fill(Handle.X, XBrush), null, Triangle(p + ux * (Arm + 8), ux));
+                g.DrawLine(Pen(Handle.Y, YPen), p, p + uy * Arm);
+                g.DrawGeometry(Fill(Handle.Y, YBrush), null, Triangle(p + uy * (Arm + 8), uy));
+                g.DrawGeometry(_hover == Handle.Center ? HotCenterBrush : CenterBrush, _hover == Handle.Center ? HotOutlinePen : null,
+                    Polygon(p, p + ux * 16, p + (ux + uy) * 16, p + uy * 16));
                 break;
             case AnimTool.Rotate:
                 DrawRotateGizmo(g, p, ObjectAxes(_ed.Selected!).X);
                 break;
             case AnimTool.Scale:
-                g.DrawLine(XPen, p, p + ux * Arm);
-                g.DrawGeometry(XBrush, null, Square(p + ux * Arm, ux, uy, 5));
-                g.DrawLine(YPen, p, p + uy * Arm);
-                g.DrawGeometry(YBrush, null, Square(p + uy * Arm, ux, uy, 5));
-                g.DrawGeometry(Brushes.White, null, Square(p, ux, uy, 5));
+                g.DrawLine(Pen(Handle.X, XPen), p, p + ux * Arm);
+                g.DrawGeometry(Fill(Handle.X, XBrush), null, Square(p + ux * Arm, ux, uy, 5));
+                g.DrawLine(Pen(Handle.Y, YPen), p, p + uy * Arm);
+                g.DrawGeometry(Fill(Handle.Y, YBrush), null, Square(p + uy * Arm, ux, uy, 5));
+                g.DrawGeometry(Fill(Handle.Center, Brushes.White), null, Square(p, ux, uy, _hover == Handle.Center ? 6 : 5));
                 return;
         }
         g.DrawEllipse(null, PivotPen, p, 4, 4);
@@ -299,7 +328,7 @@ internal sealed class AnimationStage : Control
     /// </summary>
     private void DrawRotateGizmo(DrawingContext g, Avalonia.Point p, Vector axis)
     {
-        g.DrawEllipse(null, RingPen, p, Ring, Ring);
+        g.DrawEllipse(null, _hover == Handle.Ring ? HotRingPen : RingPen, p, Ring, Ring);
         for (int i = 0; i < 24; i++)
         {
             double a = i * Math.PI / 12;
@@ -332,18 +361,45 @@ internal sealed class AnimationStage : Control
     }
 
     /// <summary>
-    /// 누른 점이 잡은 손잡이 축(옮기기·크기 도구의 X·Y 화살표, 아니면 None — 축은 <see cref="_ux"/>·<see cref="_uy"/>). 옮기기의 가운데 네모(피벗과 두 축 사이)는
-    /// 화살표 줄기와 겹쳐도 먼저 — 두 축 같이.
+    /// 점에 있는 손잡이(축 = <paramref name="ux"/>·<paramref name="uy"/>): 옮기기 = X·Y 화살표·가운데 네모(피벗과 두 축 사이 — 화살표 줄기와 겹쳐도 먼저),
+    /// 크기 = X·Y 손잡이·가운데 네모, 돌리기 = 원 둘레.
     /// </summary>
-    private Axis AxisAt(Avalonia.Point pivot, Avalonia.Point at)
+    private Handle HandleAt(Avalonia.Point pivot, Avalonia.Point at, Vector ux, Vector uy)
     {
-        if (_ed.Tool is not (AnimTool.Move or AnimTool.Scale)) return Axis.None;
         var d = at - pivot;
-        double a = Dot(d, _ux), b = Dot(d, _uy);
-        if (_ed.Tool == AnimTool.Move && a >= -2 && a <= 18 && b >= -2 && b <= 18) return Axis.None;
-        if (a > Grab && a < Arm + 16 && Math.Abs(b) <= Grab) return Axis.X;
-        if (b > Grab && b < Arm + 16 && Math.Abs(a) <= Grab) return Axis.Y;
-        return Axis.None;
+        double a = Dot(d, ux), b = Dot(d, uy);
+        switch (_ed.Tool)
+        {
+            case AnimTool.Move when a >= -2 && a <= 18 && b >= -2 && b <= 18:
+            case AnimTool.Scale when Math.Abs(a) <= Grab && Math.Abs(b) <= Grab:
+                return Handle.Center;
+            case AnimTool.Move or AnimTool.Scale:
+                if (a > Grab && a < Arm + 16 && Math.Abs(b) <= Grab) return Handle.X;
+                if (b > Grab && b < Arm + 16 && Math.Abs(a) <= Grab) return Handle.Y;
+                return Handle.None;
+            case AnimTool.Rotate:
+                return Math.Abs(Math.Sqrt(Dot(d, d)) - Ring) <= Grab ? Handle.Ring : Handle.None;
+            default:
+                return Handle.None;
+        }
+    }
+
+    /// <summary>누른 점이 잡은 손잡이 축(옮기기·크기 도구의 X·Y 화살표, 아니면 None — 축은 <see cref="_ux"/>·<see cref="_uy"/>).</summary>
+    private Axis AxisAt(Avalonia.Point pivot, Avalonia.Point at) => HandleAt(pivot, at, _ux, _uy) switch
+    {
+        Handle.X => Axis.X,
+        Handle.Y => Axis.Y,
+        _ => Axis.None,
+    };
+
+    /// <summary>마우스가 올라간 손잡이를 바꾸고(노랗게) 손잡이 위면 손 모양 커서(가운데 네모는 네 방향 화살표).</summary>
+    private void UpdateHover(Avalonia.Point? at)
+    {
+        var hover = at is { } p && _ed.Selected is { } o && PivotScreen(o) is { } pivot && HandleAxes(o) is var (ux, uy) ? HandleAt(pivot, p, ux, uy) : Handle.None;
+        if (hover == _hover) return;
+        _hover = hover;
+        Cursor = hover == Handle.None ? Cursor.Default : new Cursor(hover == Handle.Center ? StandardCursorType.SizeAll : StandardCursorType.Hand);
+        InvalidateVisual();
     }
 
     /// <summary>화면에서 끈 만큼(<paramref name="d"/>)을 잡은 축 방향만 남긴다(None이면 그대로).</summary>
@@ -406,7 +462,12 @@ internal sealed class AnimationStage : Control
             InvalidateVisual();
             return;
         }
-        if (!_editing || _ed.Selected is not { } o) return;
+        if (!_editing)
+        {
+            UpdateHover(p);
+            return;
+        }
+        if (_ed.Selected is not { } o) return;
         if (!_moved)
         {
             if (Math.Abs(d.X) < 2 && Math.Abs(d.Y) < 2) return;
@@ -415,6 +476,10 @@ internal sealed class AnimationStage : Control
         }
         int frame = _ed.Frame;
         bool shift = e.KeyModifiers.HasFlag(KeyModifiers.Shift);
+        // 스냅(위 막대 — 옮기기·회전·크기마다 켜고 끔). Ctrl(⌘)을 누르는 동안은 반대로
+        bool invert = Ui.HasCommand(e.KeyModifiers);
+        var s = App.Settings;
+        bool snapMove = s.AnimSnapMove != invert, snapRotate = s.AnimSnapRotate != invert, snapScale = s.AnimSnapScale != invert;
         // 손잡이 축 또는 Shift(많이 움직인 한 축)
         var axis = _axis != Axis.None ? _axis : shift ? Math.Abs(Dot(d, _ux)) >= Math.Abs(Dot(d, _uy)) ? Axis.X : Axis.Y : Axis.None;
         switch (_ed.Tool)
@@ -423,8 +488,8 @@ internal sealed class AnimationStage : Control
             {
                 var along = Along(d, axis);
                 var delta = ParentDelta(along.X, along.Y);
-                o.Set(AnimProperty.PositionX, MathF.Round(_startX + delta.X, 2), frame);
-                o.Set(AnimProperty.PositionY, MathF.Round(_startY + delta.Y, 2), frame);
+                o.Set(AnimProperty.PositionX, Snap(_startX + delta.X, snapMove, s.AnimSnapMoveStep, 2), frame);
+                o.Set(AnimProperty.PositionY, Snap(_startY + delta.Y, snapMove, s.AnimSnapMoveStep, 2), frame);
                 break;
             }
             case AnimTool.Rotate when PivotScreen(o) is { } pivot:
@@ -433,20 +498,18 @@ internal sealed class AnimationStage : Control
                 double deg = (a1 - a0) * 180 / Math.PI;
                 if (deg > 180) deg -= 360;
                 else if (deg < -180) deg += 360;
-                // Shift = 15° 눈금에 맞춤(돌린 각도가 아니라 회전 값을 맞춰 눈금과 겹치게)
-                double rotation = _startRot + deg;
-                if (shift) rotation = Math.Round(rotation / 15) * 15;
-                o.Set(AnimProperty.RotationZ, (float)Math.Round(rotation, 1), frame);
+                // 스냅이면 간격 눈금에 맞춤(돌린 각도가 아니라 회전 값을 맞춰 눈금과 겹치게)
+                o.Set(AnimProperty.RotationZ, Snap(_startRot + deg, snapRotate, s.AnimSnapRotateStep, 1), frame);
                 break;
             }
             case AnimTool.Scale:
             {
-                // 손잡이 쪽으로 끌면 커짐(100 DIP = 배율 1만큼 — 글로벌이면 오른쪽·위). 손잡이 없이(가운데 네모) 끌면 가로세로 같이, Shift = 0.25 단위로 끊김
+                // 손잡이 쪽으로 끌면 커짐(100 DIP = 배율 1만큼 — 글로벌이면 오른쪽·위). 손잡이 없이(가운데 네모) 끌면 가로세로 같이
                 double ax = Dot(d, _ux), ay = Dot(d, _uy);
                 double fx = 1 + ax / 100, fy = 1 + ay / 100, both = 1 + (ax + ay) / 100;
                 if (_axis == Axis.None) fx = fy = both;
-                if (_axis != Axis.Y) o.Set(AnimProperty.ScaleX, ScaleValue(_startScaleX * fx, shift), frame);
-                if (_axis != Axis.X) o.Set(AnimProperty.ScaleY, ScaleValue(_startScaleY * fy, shift), frame);
+                if (_axis != Axis.Y) o.Set(AnimProperty.ScaleX, ScaleValue(_startScaleX * fx, snapScale ? s.AnimSnapScaleStep : 0), frame);
+                if (_axis != Axis.X) o.Set(AnimProperty.ScaleY, ScaleValue(_startScaleY * fy, snapScale ? s.AnimSnapScaleStep : 0), frame);
                 break;
             }
             case AnimTool.Pivot:
@@ -459,13 +522,17 @@ internal sealed class AnimationStage : Control
         _ed.EditedLive();
     }
 
-    /// <summary>끌어 만든 배율 값: 소수 셋째 자리까지, <paramref name="snap"/>이면 0.25 단위(0이 되면 그 쪽 부호의 0.25 — 그림이 사라지지 않게).</summary>
-    private static float ScaleValue(double value, bool snap)
+    /// <summary>끌어 만든 배율 값: 소수 셋째 자리까지, <paramref name="step"/>이 있으면 그 단위(0이 되면 그 쪽 부호의 한 단위 — 그림이 사라지지 않게).</summary>
+    private static float ScaleValue(double value, float step)
     {
-        if (!snap) return (float)Math.Round(value, 3);
-        double snapped = Math.Round(value * 4) / 4;
-        return (float)(snapped != 0 ? snapped : value < 0 ? -0.25 : 0.25);
+        if (step <= 0) return (float)Math.Round(value, 3);
+        double snapped = Math.Round(value / step) * step;
+        return (float)Math.Round(snapped != 0 ? snapped : value < 0 ? -step : step, 4);
     }
+
+    /// <summary>값을 <paramref name="snap"/>이면 <paramref name="step"/> 단위로, 아니면 소수 <paramref name="digits"/>자리로.</summary>
+    private static float Snap(double value, bool snap, float step, int digits)
+        => (float)Math.Round(snap && step > 0 ? Math.Round(value / step) * step : value, snap ? 4 : digits);
 
     /// <summary>화면에서 옮긴 만큼(DIP)을 고른 오브젝트 부모 공간의 옮김으로.</summary>
     private Vector3 ParentDelta(double dx, double dy)
@@ -496,6 +563,13 @@ internal sealed class AnimationStage : Control
         base.OnPointerReleased(e);
         _panning = _editing = false;
         e.Pointer.Capture(null);
+        UpdateHover(e.GetPosition(this));
+    }
+
+    protected override void OnPointerExited(PointerEventArgs e)
+    {
+        base.OnPointerExited(e);
+        if (!_editing) UpdateHover(null);
     }
 
     protected override void OnPointerWheelChanged(PointerWheelEventArgs e)

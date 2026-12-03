@@ -3869,9 +3869,31 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="Anim_LengthInfo" xml:space="preserve"><value>Length isn't set by hand (like a Unity clip). The animation runs up to the frame after the last key, and playback, looping and export use that range. Move past the end and change a value to add a key and extend it; delete the last key or move it earlier to shorten it. Without keys it's one loop of the animated pictures.</value></data>
   <data name="Anim_Fps" xml:space="preserve"><value>FPS</value></data>
   <data name="Anim_FpsTip" xml:space="preserve"><value>Frames per second (playback and the frame duration of the rendered frames)</value></data>
+  <data name="Anim_FrameSeconds" xml:space="preserve"><value>Frame length</value></data>
+  <data name="Anim_FrameSecondsTip" xml:space="preserve"><value>How long one frame shows, in seconds. Entering it sets the nearest FPS (for example 0.04 s = 25 FPS, 0.1 s = 10 FPS)</value></data>
+  <data name="Anim_TimingTip" xml:space="preserve"><value>Length {0} · {1} FPS. Click to change the FPS</value></data>
   <data name="Anim_ToolMove" xml:space="preserve"><value>Move (W) — drag to key the position at the current frame. Grab the red or green arrow for one axis</value></data>
-  <data name="Anim_ToolRotate" xml:space="preserve"><value>Rotate (E) — drag around the pivot to key the rotation at the current frame. Shift = 15° steps</value></data>
-  <data name="Anim_ToolScale" xml:space="preserve"><value>Scale (R) — drag toward a handle to grow and key the scale at the current frame. Red or green handle = one axis, center = both together, Shift = steps of 0.25</value></data>
+  <data name="Anim_ToolRotate" xml:space="preserve"><value>Rotate (E) — drag around the pivot to key the rotation at the current frame. With "Rotation snap" on in the top bar, it snaps to that step (Ctrl/⌘ = invert while dragging)</value></data>
+  <data name="Anim_ToolScale" xml:space="preserve"><value>Scale (R) — drag toward a handle to grow and key the scale at the current frame. Red or green handle = one axis, center = both together. With "Scale snap" on in the top bar, it snaps to that step (Ctrl/⌘ = invert while dragging)</value></data>
+  <data name="Anim_SnapStep" xml:space="preserve"><value>Step</value></data>
+  <data name="Anim_SnapMove" xml:space="preserve"><value>Move snap</value></data>
+  <data name="Anim_SnapMoveTip" xml:space="preserve"><value>Snaps the position to a step (image pixels) while moving. Hold Ctrl (⌘) while dragging to invert. Arrow on the right or right-click = step settings</value></data>
+  <data name="Anim_SnapMoveTitle" xml:space="preserve"><value>Move snap</value></data>
+  <data name="Anim_SnapRotate" xml:space="preserve"><value>Rotation snap</value></data>
+  <data name="Anim_SnapRotateTip" xml:space="preserve"><value>Snaps the rotation to a step (degrees) while rotating. Hold Ctrl (⌘) while dragging to invert. Arrow on the right or right-click = step settings</value></data>
+  <data name="Anim_SnapRotateTitle" xml:space="preserve"><value>Rotation snap</value></data>
+  <data name="Anim_SnapScale" xml:space="preserve"><value>Scale snap</value></data>
+  <data name="Anim_SnapScaleTip" xml:space="preserve"><value>Snaps the scale to a step while scaling. Hold Ctrl (⌘) while dragging to invert. Arrow on the right or right-click = step settings</value></data>
+  <data name="Anim_SnapScaleTitle" xml:space="preserve"><value>Scale snap</value></data>
+  <data name="Anim_Backdrop" xml:space="preserve"><value>Backdrop</value></data>
+  <data name="Anim_BackdropTip" xml:space="preserve"><value>Shows a reference picture behind the scene (not included when rendering or exporting to an engine). The first time you turn it on, pick a picture. Arrow on the right or right-click = change picture, opacity, size, position</value></data>
+  <data name="Anim_BackdropInfo" xml:space="preserve"><value>Lays a picture, such as a background or floor, behind the scene so you can line up the motion. It's for viewing only: it isn't saved in the animation file, rendered or exported to an engine, and the same picture stays after restarting the app. Position is the scene point where the picture's center goes (origin = 0, 0); size is how many scene pixels one picture pixel covers. PNG, GIF (first frame), Chickxel documents (first frame flattened) and more work.</value></data>
+  <data name="Anim_BackdropPick" xml:space="preserve"><value>Choose picture…</value></data>
+  <data name="Anim_BackdropNone" xml:space="preserve"><value>(no picture)</value></data>
+  <data name="Anim_BackdropOpacity" xml:space="preserve"><value>Opacity</value></data>
+  <data name="Anim_BackdropScale" xml:space="preserve"><value>Size</value></data>
+  <data name="Anim_BackdropCenter" xml:space="preserve"><value>Center position</value></data>
+  <data name="Anim_BackdropRemove" xml:space="preserve"><value>Remove backdrop</value></data>
   <data name="Anim_ToolPivot" xml:space="preserve"><value>Pivot (P) — drag to move the pivot (the picture stays put, no key)</value></data>
   <data name="Anim_SpaceGlobal" xml:space="preserve"><value>Handle space: Global (X) — handles follow the scene's horizontal and vertical axes. Click for Local</value></data>
   <data name="Anim_SpaceLocal" xml:space="preserve"><value>Handle space: Local (X) — handles follow the selected object's rotation. Click for Global</value></data>
@@ -3951,6 +3973,7 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="Anim_DeleteKeyAt" xml:space="preserve"><value>Delete key at frame {0}</value></data>
   <data name="Anim_DeleteAllKeys" xml:space="preserve"><value>Delete all keys</value></data>
   <data name="Anim_GraphTip" xml:space="preserve"><value>Graph view: curves of how values change over time. Click a name on the left to show that value, Ctrl(⌘)+click to add it. Drag a key to change its frame and value (Shift = one direction only), right-click a curve to set that segment's shape, double-click it to add a key.</value></data>
+  <data name="Anim_WideTimelineTip" xml:space="preserve"><value>Widen timeline: spreads the playback bar and timeline across the whole window, under the side panels (which get shorter). Click again to put it back under the stage.</value></data>
   <data name="Anim_GraphEmpty" xml:space="preserve"><value>Click a value name on the left to see its graph.</value></data>
   <data name="Anim_Smooth" xml:space="preserve"><value>Smooth</value></data>
   <data name="Anim_SmoothTip" xml:space="preserve"><value>Draw in-between frames during playback so motion is smooth regardless of the frame rate (preview only — exported images and videos still step at the frame rate). Turn off to see exactly what gets exported.</value></data>
@@ -4993,6 +5016,10 @@ Brightness is measured the way the eye sees it (linear luminance), so blue, red 
   <data name="Model_PixelTidy" xml:space="preserve"><value>Pixel cleanup</value></data>
   <data name="Model_HardAlpha" xml:space="preserve"><value>No semi-transparency</value></data>
   <data name="Model_HardAlphaTip" xml:space="preserve"><value>Makes half-covered edge pixels either opaque or transparent. With edge smoothing on, colors are chosen smoothly while alpha stays crisp like pixel art.</value></data>
+  <data name="Model_Dominant" xml:space="preserve"><value>Dominant color</value></data>
+  <data name="Model_DominantTip" xml:space="preserve"><value>Instead of averaging all subsamples, groups them by material color and paints the pixel with the group that covers most of it. Model edges and color borders get no blended in-between colors, so small patterns like stripes and windows stay crisp while shading within one color stays smooth (semi-transparency is removed too). Busy textures may look speckled.</value></data>
+  <data name="Model_StrayPixels" xml:space="preserve"><value>Remove stray pixels</value></data>
+  <data name="Model_StrayPixelsTip" xml:space="preserve"><value>After reducing colors, a pixel with no same-colored pixel among its eight neighbors takes the most common color of its side neighbors. Removes the specks color reduction leaves. A one-pixel eye highlight can be removed too.</value></data>
   <data name="Model_Colors" xml:space="preserve"><value>Colors</value></data>
   <data name="Model_ColorsTip" xml:space="preserve"><value>0 = keep. 2 to 64 = reduce to that many (one palette for all frames; outline colors are extra). The preview builds its palette from the visible frame only, so it can differ slightly from the import.</value></data>
   <data name="Model_Outline" xml:space="preserve"><value>Outline</value></data>
@@ -5002,6 +5029,8 @@ Brightness is measured the way the eye sees it (linear luminance), so blue, red 
   <data name="Model_OutlineOutsideTip" xml:space="preserve"><value>On: the outer line goes on the empty pixels around the model, so the model looks larger by the line width. Off: the model's edge pixels become the line.</value></data>
   <data name="Model_OutlineInner" xml:space="preserve"><value>Overlaps</value></data>
   <data name="Model_OutlineInnerTip" xml:space="preserve"><value>Draws a line where a nearer part meets what is behind it (an arm in front of the body, where depth changes a lot).</value></data>
+  <data name="Model_OutlineCleanCorners" xml:space="preserve"><value>No L-corners</value></data>
+  <data name="Model_OutlineCleanCornersTip" xml:space="preserve"><value>Removes line pixels that form an L with a side neighbor and a vertical neighbor where a line turns, so lines step diagonally as clean 1-pixel lines, like hand-placed pixels. Most visible on inner and crease lines. Not used when the outer outline is 2 px or thicker.</value></data>
   <data name="Model_OutlineCrease" xml:space="preserve"><value>Creases</value></data>
   <data name="Model_OutlineCreaseTip" xml:space="preserve"><value>Draws a line where the surface bends more than this angle (a box corner is 90°). Smaller angles give more lines.</value></data>
   <data name="Model_OutlineColorEdge" xml:space="preserve"><value>Color changes</value></data>
@@ -5506,4 +5535,21 @@ A canvas you leave empty (auto), or an empty row, follows another side face draw
   <data name="PixelModel_FoldLeftTip" xml:space="preserve"><value>Collapse or expand the left panel (canvases, size, pixel tidy, outline)</value></data>
   <data name="PixelModel_FoldPaletteTip" xml:space="preserve"><value>Collapse or expand the palette panel</value></data>
   <data name="PixelModel_CanvasesPopOutTip" xml:space="preserve"><value>Open the canvas box in its own window (shown only while this tab is open; closing the window puts it back)</value></data>
+  <data name="ModelAi_Title" xml:space="preserve"><value>3D Model AI</value></data>
+  <data name="ModelAi_ButtonTip" xml:space="preserve"><value>Opens or closes the AI panel on the right. Describe the 3D model you want and the AI builds it itself, loads it into this tab and refines it while looking at the pixel result (same Claude Code or Codex login as the AI chat).</value></data>
+  <data name="ModelAi_Intro" xml:space="preserve"><value>Describe the 3D model you want (for example: a small house with a red roof, a knight holding a sword). The AI builds the model itself from simple shapes, loads it into this tab and refines it while looking at the pixel result. You can attach images (file, paste, the open drawing, the current pixel result). Models are saved as OBJ files in 'AI Models' in the app folder. Your size, camera, light and outline settings stay, and Import makes the frames.</value></data>
+  <data name="ModelAi_Watermark" xml:space="preserve"><value>For example: a small house with a red roof and a chimney (Enter to send, Shift+Enter for a new line)</value></data>
+  <data name="ModelAi_NewChatTip" xml:space="preserve"><value>Start a new conversation. The current one is saved and can be reopened from the list of past conversations (the loaded model stays).</value></data>
+  <data name="ModelAi_AttachResultTip" xml:space="preserve"><value>Attach the image shown in the pixel result pane.</value></data>
+  <data name="ModelAi_NoResult" xml:space="preserve"><value>There is no pixel result to attach. Load a model first.</value></data>
+  <data name="Ai_Scope_ModelMakerOnly" xml:space="preserve"><value>{tool}: not available in the 3D Model AI. The 3D Model AI can only look at the open drawing and change the 3D Model tab's model and view.</value></data>
+  <data name="Ai_Scope_ModelMakerTool" xml:space="preserve"><value>{tool}: only available in the AI panel of the 3D Model tab.</value></data>
+  <data name="Ai_ModelMaker_Closed" xml:space="preserve"><value>The 3D Model tab isn't open. Ask the user to open the 3D Model tab.</value></data>
+  <data name="Ai_ModelMaker_NoModel" xml:space="preserve"><value>There is no model in the 3D Model tab. Load one with set_model_maker_model.</value></data>
+  <data name="Ai_ModelMaker_Invalid" xml:space="preserve"><value>The OBJ has errors, so nothing changed. Fix them and call again:</value></data>
+  <data name="Ai_ModelMaker_Loaded" xml:space="preserve"><value>Loaded the {name} model ({triangles} triangles) into the 3D Model tab. Check it with render_model_maker_preview.</value></data>
+  <data name="Ai_ModelMaker_SaveFailed" xml:space="preserve"><value>Couldn't save the model files: {message}</value></data>
+  <data name="Ai_ModelMaker_LoadFailed" xml:space="preserve"><value>Couldn't read the saved model: {message}</value></data>
+  <data name="Ai_ModelMaker_ViewSet" xml:space="preserve"><value>Changed the 3D Model tab's view.</value></data>
+  <data name="Ai_ModelMaker_Preview" xml:space="preserve"><value>Pixel result {width}×{height}, {colors} colors.</value></data>
 </root>
