@@ -35,7 +35,7 @@ public sealed partial class MainForm
     /// <summary>메뉴 아래 막대 왼쪽의 작업 화면 탭 줄.</summary>
     private Control BuildWorkspaceTabs()
     {
-        var tabs = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 2, VerticalAlignment = VerticalAlignment.Stretch };
+        var tabs = new WorkspaceTabStrip { Orientation = Orientation.Horizontal, Spacing = 2, VerticalAlignment = VerticalAlignment.Stretch };
         void Add(Workspace kind, VectorIcon icon, string text, string tip, Action open)
         {
             var tab = new WorkspaceTab(icon, text, tip);
@@ -264,9 +264,39 @@ public sealed partial class MainForm
     }
 
     /// <summary>
+    /// 작업 화면 탭 줄: 창이 좁아 이름까지 다 들어가지 않으면 모든 탭을 아이콘만으로 줄인다(오른쪽 보기 단추와 겹치지 않게 — 이름은 풍선에).
+    /// 넓어져 이름까지 들어가면 다시 이름을 보인다. 이름을 보일 때의 폭을 기억해 두고 그보다 넓어질 때만 되돌려 줄였다 폈다를 되풀이하지 않는다.
+    /// </summary>
+    private sealed class WorkspaceTabStrip : StackPanel
+    {
+        private bool _compact;
+        private double _fullWidth;
+
+        protected override Avalonia.Size MeasureOverride(Avalonia.Size availableSize)
+        {
+            var size = base.MeasureOverride(availableSize);
+            if (!_compact)
+            {
+                _fullWidth = size.Width;
+                if (size.Width <= availableSize.Width) return size;
+                SetCompact(true);
+            }
+            else if (availableSize.Width >= _fullWidth) SetCompact(false);
+            else return size;
+            return base.MeasureOverride(availableSize);
+        }
+
+        private void SetCompact(bool compact)
+        {
+            _compact = compact;
+            foreach (var tab in Children.OfType<WorkspaceTab>()) tab.Compact = compact;
+        }
+    }
+
+    /// <summary>
     /// 작업 화면 탭 단추: 아이콘과 이름, 지금 화면이면 밝은 바탕과 아래 강조선, 도구가 열려 있으면 글씨가 밝다.
     /// 도구를 따로 뜬 창으로 쓰는 동안은 이름 뒤에 작은 창 아이콘(누르면 그 창을 앞으로 — 풍선에 그 안내).
-    /// 끄기·창으로 떼기는 탭 우클릭 메뉴로(탭에는 X를 두지 않음).
+    /// 끄기·창으로 떼기는 탭 우클릭 메뉴로(탭에는 X를 두지 않음). 줄이 좁으면 아이콘만(<see cref="Compact"/> — 이름은 풍선 맨 앞에).
     /// </summary>
     private sealed class WorkspaceTab : Border
     {
@@ -275,7 +305,20 @@ public sealed partial class MainForm
         private readonly IconView _window = new(VectorIcon.AppWindow) { Width = 11, Height = 11, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(6, 0, 0, 0), IsVisible = false };
         private readonly Border _underline = new() { Height = 2, VerticalAlignment = VerticalAlignment.Bottom, Background = Brushes.Transparent };
         private readonly string _tip;
-        private bool _active, _open, _inWindow, _hover;
+        private bool _active, _open, _inWindow, _hover, _compact;
+
+        /// <summary>이름을 숨기고 아이콘만 보인다(탭 줄이 좁을 때 — <see cref="WorkspaceTabStrip"/>).</summary>
+        public bool Compact
+        {
+            get => _compact;
+            set
+            {
+                if (_compact == value) return;
+                _compact = value;
+                _text.IsVisible = !value;
+                UpdateTip();
+            }
+        }
 
         public event Action? Click;
 
@@ -288,7 +331,7 @@ public sealed partial class MainForm
             Child = new Panel { Children = { new Border { Padding = new Thickness(10, 3, 12, 3), Child = row }, _underline } };
             CornerRadius = new CornerRadius(4, 4, 0, 0);
             Cursor = new Cursor(StandardCursorType.Hand);
-            this.Tip(tip);
+            UpdateTip();
             PointerEntered += (_, _) => { _hover = true; Refresh(); };
             PointerExited += (_, _) => { _hover = false; Refresh(); };
             PointerPressed += (_, e) =>
@@ -308,10 +351,14 @@ public sealed partial class MainForm
             {
                 _inWindow = inWindow;
                 _window.IsVisible = inWindow;
-                this.Tip(inWindow ? _tip + "\n" + UiStrings.Workspace_InWindowTip : _tip);
+                UpdateTip();
             }
             Refresh();
         }
+
+        // 풍선: (아이콘만일 때 이름) + 설명 + (창으로 쓰는 중이면 그 안내)
+        private void UpdateTip()
+            => this.Tip((_compact ? _text.Text + "\n" : "") + _tip + (_inWindow ? "\n" + UiStrings.Workspace_InWindowTip : ""));
 
         private void Refresh()
         {
