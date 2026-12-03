@@ -428,10 +428,14 @@ UiStrings.Anim_FileFilter,Chickxel-Animation,Chickxel animation
 UiStrings.Anim_First,Erster Frame,First frame
 UiStrings.Anim_Fps,FPS,FPS
 UiStrings.Anim_FpsTip,Frames pro Sekunde (Wiedergabe und Frame-Dauer der gerenderten Frames),Frames per second (playback and the frame duration of the rendered frames)
+UiStrings.Anim_FrameSeconds,Frame-Länge,Frame length
+UiStrings.Anim_FrameSecondsTip,"Wie lange ein Frame angezeigt wird, in Sekunden. Die Eingabe setzt die nächstgelegenen FPS (zum Beispiel 0,04 s = 25 FPS, 0,1 s = 10 FPS)","How long one frame shows, in seconds. Entering it sets the nearest FPS (for example 0.04 s = 25 FPS, 0.1 s = 10 FPS)"
+UiStrings.Anim_TimingTip,"Länge {0} · {1} FPS. Klicken, um die FPS zu ändern",Length {0} · {1} FPS. Click to change the FPS
 UiStrings.Anim_Frame,Frame,Frame
 UiStrings.Anim_FrameInfo,"Bild {0}×{1}, Frames: {2}","Image {0}×{1}, {2} frames"
 UiStrings.Anim_GraphEmpty,"Klicke links auf einen Wertnamen, um seinen Graphen zu sehen.",Click a value name on the left to see its graph.
 UiStrings.Anim_GraphTip,"Graphansicht: Kurven, wie sich Werte über die Zeit ändern. Klicke links auf einen Namen, um den Wert anzuzeigen, Strg(⌘)+Klick fügt ihn hinzu. Ziehe einen Key, um Frame und Wert zu ändern (Shift = nur eine Richtung), Rechtsklick auf eine Kurve legt die Form des Abschnitts fest, Doppelklick fügt einen Key hinzu.","Graph view: curves of how values change over time. Click a name on the left to show that value, Ctrl(⌘)+click to add it. Drag a key to change its frame and value (Shift = one direction only), right-click a curve to set that segment's shape, double-click it to add a key."
+UiStrings.Anim_WideTimelineTip,"Timeline verbreitern: zieht die Wiedergabeleiste und die Timeline über das ganze Fenster, unter die Seitenleisten (die kürzer werden). Erneut klicken, um sie wieder unter die Bühne zu setzen.","Widen timeline: spreads the playback bar and timeline across the whole window, under the side panels (which get shorter). Click again to put it back under the stage."
 UiStrings.Anim_GroupEngine,In Game-Engine exportieren,Export to game engine
 UiStrings.Anim_GroupExport,Als Bild rendern,Render to image
 UiStrings.Anim_GroupObject,Objekt,Object
@@ -495,8 +499,27 @@ UiStrings.Anim_TimelineEmpty,"Füge Objekte hinzu und ändere Werte, um hier Key
 UiStrings.Anim_Title,Animation,Animation
 UiStrings.Anim_ToolMove,Verschieben (W) – ziehen setzt einen Positions-Key im aktuellen Frame. Roten oder grünen Pfeil greifen für nur eine Achse,Move (W) — drag to key the position at the current frame. Grab the red or green arrow for one axis
 UiStrings.Anim_ToolPivot,"Pivot (P) – ziehen verschiebt den Pivot (Bild bleibt an seiner Stelle, kein Key)","Pivot (P) — drag to move the pivot (the picture stays put, no key)"
-UiStrings.Anim_ToolRotate,Drehen (E) – um den Pivot ziehen setzt einen Rotations-Key im aktuellen Frame. Shift = 15°-Schritte,Rotate (E) — drag around the pivot to key the rotation at the current frame. Shift = 15° steps
-UiStrings.Anim_ToolScale,"Skalieren (R) – zu einem Griff hin ziehen vergrößert und setzt einen Skalierungs-Key im aktuellen Frame. Roter oder grüner Griff = eine Achse, Mitte = beide, Shift = 0,25er-Schritte","Scale (R) — drag toward a handle to grow and key the scale at the current frame. Red or green handle = one axis, center = both together, Shift = steps of 0.25"
+UiStrings.Anim_ToolRotate,"Drehen (E) – um den Pivot ziehen setzt einen Rotations-Key im aktuellen Frame. Ist „Rotationsraster“ in der oberen Leiste aktiv, rastet sie in diesem Schritt ein (Strg(⌘) = beim Ziehen umkehren)","Rotate (E) — drag around the pivot to key the rotation at the current frame. With ""Rotation snap"" on in the top bar, it snaps to that step (Ctrl/⌘ = invert while dragging)"
+UiStrings.Anim_ToolScale,"Skalieren (R) – zu einem Griff hin ziehen vergrößert und setzt einen Skalierungs-Key im aktuellen Frame. Roter oder grüner Griff = eine Achse, Mitte = beide. Ist „Skalierungsraster“ in der oberen Leiste aktiv, rastet sie in diesem Schritt ein (Strg(⌘) = beim Ziehen umkehren)","Scale (R) — drag toward a handle to grow and key the scale at the current frame. Red or green handle = one axis, center = both together. With ""Scale snap"" on in the top bar, it snaps to that step (Ctrl/⌘ = invert while dragging)"
+UiStrings.Anim_SnapStep,Schritt,Step
+UiStrings.Anim_SnapMove,Bewegungsraster,Move snap
+UiStrings.Anim_SnapMoveTip,Rastet die Position beim Verschieben in einem Schritt (Bildpixel) ein. Strg (⌘) beim Ziehen halten kehrt es um. Pfeil rechts oder Rechtsklick = Schritteinstellungen,Snaps the position to a step (image pixels) while moving. Hold Ctrl (⌘) while dragging to invert. Arrow on the right or right-click = step settings
+UiStrings.Anim_SnapMoveTitle,Bewegungsraster,Move snap
+UiStrings.Anim_SnapRotate,Rotationsraster,Rotation snap
+UiStrings.Anim_SnapRotateTip,Rastet die Drehung beim Drehen in einem Schritt (Grad) ein. Strg (⌘) beim Ziehen halten kehrt es um. Pfeil rechts oder Rechtsklick = Schritteinstellungen,Snaps the rotation to a step (degrees) while rotating. Hold Ctrl (⌘) while dragging to invert. Arrow on the right or right-click = step settings
+UiStrings.Anim_SnapRotateTitle,Rotationsraster,Rotation snap
+UiStrings.Anim_SnapScale,Skalierungsraster,Scale snap
+UiStrings.Anim_SnapScaleTip,Rastet die Skalierung beim Skalieren in einem Schritt ein. Strg (⌘) beim Ziehen halten kehrt es um. Pfeil rechts oder Rechtsklick = Schritteinstellungen,Snaps the scale to a step while scaling. Hold Ctrl (⌘) while dragging to invert. Arrow on the right or right-click = step settings
+UiStrings.Anim_SnapScaleTitle,Skalierungsraster,Scale snap
+UiStrings.Anim_Backdrop,Hintergrundbild,Backdrop
+UiStrings.Anim_BackdropTip,"Zeigt ein Referenzbild hinter der Szene (wird beim Rendern und beim Export in eine Engine nicht einbezogen). Beim ersten Einschalten ein Bild wählen. Pfeil rechts oder Rechtsklick = Bild, Deckkraft, Größe, Position ändern","Shows a reference picture behind the scene (not included when rendering or exporting to an engine). The first time you turn it on, pick a picture. Arrow on the right or right-click = change picture, opacity, size, position"
+UiStrings.Anim_BackdropInfo,"Legt ein Bild, etwa einen Hintergrund oder Boden, hinter die Szene, damit du die Bewegung ausrichten kannst. Es dient nur der Ansicht: Es wird nicht in der Animationsdatei gespeichert, nicht gerendert und nicht in eine Engine exportiert, und dasselbe Bild bleibt nach einem Neustart der App erhalten. Die Position ist der Szenenpunkt, an dem die Bildmitte liegt (Ursprung = 0, 0); die Größe gibt an, wie viele Szenenpixel ein Bildpixel abdeckt. PNG, GIF (erster Frame), Chickxel-Dokumente (erster Frame zusammengefügt) und mehr funktionieren.","Lays a picture, such as a background or floor, behind the scene so you can line up the motion. It's for viewing only: it isn't saved in the animation file, rendered or exported to an engine, and the same picture stays after restarting the app. Position is the scene point where the picture's center goes (origin = 0, 0); size is how many scene pixels one picture pixel covers. PNG, GIF (first frame), Chickxel documents (first frame flattened) and more work."
+UiStrings.Anim_BackdropPick,Bild wählen…,Choose picture…
+UiStrings.Anim_BackdropNone,(kein Bild),(no picture)
+UiStrings.Anim_BackdropOpacity,Deckkraft,Opacity
+UiStrings.Anim_BackdropScale,Größe,Size
+UiStrings.Anim_BackdropCenter,Mittelpunkt,Center position
+UiStrings.Anim_BackdropRemove,Hintergrundbild entfernen,Remove backdrop
 UiStrings.Anim_Unparent,Vom Elternobjekt lösen,Unparent
 UiStrings.Anim_UnsavedQuestion,Die Animation hat ungespeicherte Änderungen. Speichern?,The animation has unsaved changes. Save them?
 UiStrings.Anim_Visible,Sichtbar,Visible
@@ -1856,6 +1879,10 @@ UiStrings.Model_GroupLight,Beleuchtung,Lighting
 UiStrings.Model_GroupOutput,Ausgabe,Output
 UiStrings.Model_HardAlpha,Keine Halbtransparenz,No semi-transparency
 UiStrings.Model_HardAlphaTip,"Macht halb bedeckte Randpixel entweder deckend oder transparent. Mit Kantenglättung werden Farben weich gewählt, während Alpha scharf wie Pixel-Art bleibt.","Makes half-covered edge pixels either opaque or transparent. With edge smoothing on, colors are chosen smoothly while alpha stays crisp like pixel art."
+UiStrings.Model_Dominant,Dominante Farbe,Dominant color
+UiStrings.Model_DominantTip,"Statt alle Teilproben zu mitteln, werden sie nach Materialfarbe gruppiert und das Pixel mit der Gruppe gefüllt, die es am meisten abdeckt. Modellkanten und Farbgrenzen bekommen keine gemischten Zwischenfarben, sodass kleine Muster wie Streifen und Fenster scharf bleiben, während die Schattierung innerhalb einer Farbe weich bleibt (Halbtransparenz wird ebenfalls entfernt). Unruhige Texturen können gesprenkelt wirken.","Instead of averaging all subsamples, groups them by material color and paints the pixel with the group that covers most of it. Model edges and color borders get no blended in-between colors, so small patterns like stripes and windows stay crisp while shading within one color stays smooth (semi-transparency is removed too). Busy textures may look speckled."
+UiStrings.Model_StrayPixels,Einzelpixel entfernen,Remove stray pixels
+UiStrings.Model_StrayPixelsTip,"Nach der Farbreduktion übernimmt ein Pixel ohne gleichfarbiges Pixel unter seinen acht Nachbarn die häufigste Farbe seiner seitlichen Nachbarn. Entfernt die Sprenkel, die die Farbreduktion hinterlässt. Ein Ein-Pixel-Glanzlicht im Auge kann dabei ebenfalls verschwinden.","After reducing colors, a pixel with no same-colored pixel among its eight neighbors takes the most common color of its side neighbors. Removes the specks color reduction leaves. A one-pixel eye highlight can be removed too."
 UiStrings.Model_Import,Importieren,Import
 UiStrings.Model_ImportAnimation,Importieren…,Import…
 UiStrings.Model_ImportAnimationResult,Animationen angehängt: {added} aus Dateien: {files}.,Attached {added} animation(s) from {files} file(s).
@@ -1889,6 +1916,8 @@ UiStrings.Model_OutlineDarkenTip,Stärke der Abdunklung (50% = halbe Helligkeit)
 UiStrings.Model_OutlineFixed,Einfarbig,Single color
 UiStrings.Model_OutlineInner,Überlappungen,Overlaps
 UiStrings.Model_OutlineInnerTip,"Zeichnet eine Linie, wo ein näherer Teil auf das dahinter Liegende trifft (ein Arm vor dem Körper, wo sich die Tiefe stark ändert).","Draws a line where a nearer part meets what is behind it (an arm in front of the body, where depth changes a lot)."
+UiStrings.Model_OutlineCleanCorners,Keine L-Ecken,No L-corners
+UiStrings.Model_OutlineCleanCornersTip,"Entfernt Linienpixel, die an Knickstellen mit einem seitlichen und einem senkrechten Nachbarn ein L bilden, sodass Linien diagonal als saubere 1-Pixel-Linien verlaufen, wie von Hand gesetzte Pixel. Am deutlichsten bei Innen- und Faltenlinien. Wird nicht verwendet, wenn die äußere Kontur 2 px oder dicker ist.","Removes line pixels that form an L with a side neighbor and a vertical neighbor where a line turns, so lines step diagonally as clean 1-pixel lines, like hand-placed pixels. Most visible on inner and crease lines. Not used when the outer outline is 2 px or thicker."
 UiStrings.Model_OutlineLook,Linienstil,Line style
 UiStrings.Model_OutlineObjects,Objektkanten,Object edges
 UiStrings.Model_OutlineObjectsConnected,Jedes zusammenhängende Teil,Each connected piece
@@ -2038,6 +2067,23 @@ Ein leer gelassener Canvas (Auto) oder eine leere Zeile folgt einer anderen Seit
 A canvas you leave empty (auto), or an empty row, follows another side face drawn on the same row (a top or bottom face follows another one on the same column). If none is drawn, the Omitted faces setting decides the shape, so drawing a single outer side is enough for the other faces to follow it. Thickness carved by a side shows right away in the auto shape of the top canvas. When two opposite faces (front and back, left and right, top and bottom) are both drawn they split the space between them, and a tag in the list shows how many cells each handles."
 UiStrings.PixelModel_CanvasesLead,Vorderseite und sichtbare Flächen,Front and exposed faces
 UiStrings.PixelModel_CanvasesPopOutTip,"Canvas-Box in eigenem Fenster öffnen (nur sichtbar, solange dieser Tab geöffnet ist; beim Schließen des Fensters kehrt sie an ihren Platz zurück)","Open the canvas box in its own window (shown only while this tab is open; closing the window puts it back)"
+UiStrings.ModelAi_Title,3D-Modell-AI,3D Model AI
+UiStrings.ModelAi_ButtonTip,"Öffnet oder schließt das AI-Panel rechts. Beschreibe das gewünschte 3D-Modell, und die AI baut es selbst, lädt es in diesen Tab und verfeinert es anhand des Pixel-Ergebnisses (dieselbe Claude-Code- oder Codex-Anmeldung wie im AI-Chat).","Opens or closes the AI panel on the right. Describe the 3D model you want and the AI builds it itself, loads it into this tab and refines it while looking at the pixel result (same Claude Code or Codex login as the AI chat)."
+UiStrings.ModelAi_Intro,"Beschreibe das gewünschte 3D-Modell (zum Beispiel: ein kleines Haus mit rotem Dach, ein Ritter mit einem Schwert). Die AI baut das Modell selbst aus einfachen Formen, lädt es in diesen Tab und verfeinert es anhand des Pixel-Ergebnisses. Du kannst Bilder anhängen (Datei, Einfügen, die offene Zeichnung, das aktuelle Pixel-Ergebnis). Modelle werden als OBJ-Dateien unter 'AI Models' im App-Ordner gespeichert. Deine Einstellungen für Größe, Kamera, Licht und Kontur bleiben, und Importieren erzeugt die Frames.","Describe the 3D model you want (for example: a small house with a red roof, a knight holding a sword). The AI builds the model itself from simple shapes, loads it into this tab and refines it while looking at the pixel result. You can attach images (file, paste, the open drawing, the current pixel result). Models are saved as OBJ files in 'AI Models' in the app folder. Your size, camera, light and outline settings stay, and Import makes the frames."
+UiStrings.ModelAi_Watermark,"Zum Beispiel: ein kleines Haus mit rotem Dach und Schornstein (Enter zum Senden, Shift+Enter für eine neue Zeile)","For example: a small house with a red roof and a chimney (Enter to send, Shift+Enter for a new line)"
+UiStrings.ModelAi_NewChatTip,Startet eine neue Unterhaltung. Die aktuelle wird gespeichert und kann aus der Liste früherer Unterhaltungen wieder geöffnet werden (das geladene Modell bleibt).,Start a new conversation. The current one is saved and can be reopened from the list of past conversations (the loaded model stays).
+UiStrings.ModelAi_AttachResultTip,"Hängt das Bild an, das im Pixel-Ergebnis-Bereich angezeigt wird.",Attach the image shown in the pixel result pane.
+UiStrings.ModelAi_NoResult,Es gibt kein Pixel-Ergebnis zum Anhängen. Lade zuerst ein Modell.,There is no pixel result to attach. Load a model first.
+UiStrings.Ai_Scope_ModelMakerOnly,{tool}: In der 3D-Modell-AI nicht verfügbar. Die 3D-Modell-AI kann nur die offene Zeichnung ansehen und Modell und Ansicht des 3D-Modell-Tabs ändern.,{tool}: not available in the 3D Model AI. The 3D Model AI can only look at the open drawing and change the 3D Model tab's model and view.
+UiStrings.Ai_Scope_ModelMakerTool,{tool}: nur im AI-Panel des 3D-Modell-Tabs verfügbar.,{tool}: only available in the AI panel of the 3D Model tab.
+UiStrings.Ai_ModelMaker_Closed,"Der 3D-Modell-Tab ist nicht geöffnet. Bitte den Benutzer, den 3D-Modell-Tab zu öffnen.",The 3D Model tab isn't open. Ask the user to open the 3D Model tab.
+UiStrings.Ai_ModelMaker_NoModel,Im 3D-Modell-Tab ist kein Modell. Lade eines mit set_model_maker_model.,There is no model in the 3D Model tab. Load one with set_model_maker_model.
+UiStrings.Ai_ModelMaker_Invalid,"Die OBJ-Datei enthält Fehler, daher wurde nichts geändert. Behebe sie und rufe erneut auf:","The OBJ has errors, so nothing changed. Fix them and call again:"
+UiStrings.Ai_ModelMaker_Loaded,Modell {name} ({triangles} Dreiecke) in den 3D-Modell-Tab geladen. Prüfe es mit render_model_maker_preview.,Loaded the {name} model ({triangles} triangles) into the 3D Model tab. Check it with render_model_maker_preview.
+UiStrings.Ai_ModelMaker_SaveFailed,Die Modelldateien konnten nicht gespeichert werden: {message},Couldn't save the model files: {message}
+UiStrings.Ai_ModelMaker_LoadFailed,Das gespeicherte Modell konnte nicht gelesen werden: {message},Couldn't read the saved model: {message}
+UiStrings.Ai_ModelMaker_ViewSet,Ansicht des 3D-Modell-Tabs geändert.,Changed the 3D Model tab's view.
+UiStrings.Ai_ModelMaker_Preview,"Pixel-Ergebnis {width}×{height}, {colors} Farben.","Pixel result {width}×{height}, {colors} colors."
 UiStrings.PixelModel_Clear,Leeren,Clear
 UiStrings.PixelModel_ClearTip,Leert diesen Canvas (eine Seiten- oder Oberseite wird wieder automatisch).,Empties this canvas (a side or top face goes back to auto).
 UiStrings.PixelModel_ColorOnly,Nur Farbe,Color only

@@ -495,8 +495,8 @@ UiStrings.Anim_TimelineEmpty,オブジェクトを追加して値を変更する
 UiStrings.Anim_Title,アニメーション,Animation
 UiStrings.Anim_ToolMove,移動（W）— ドラッグで現在のフレームに位置をキー。赤または緑の矢印をつかむと 1 軸のみ,Move (W) — drag to key the position at the current frame. Grab the red or green arrow for one axis
 UiStrings.Anim_ToolPivot,ピボット（P）— ドラッグでピボットを移動（画像はそのまま、キーなし）,"Pivot (P) — drag to move the pivot (the picture stays put, no key)"
-UiStrings.Anim_ToolRotate,回転（E）— ピボットの周りをドラッグして現在のフレームに回転をキー。Shift = 15° 刻み,Rotate (E) — drag around the pivot to key the rotation at the current frame. Shift = 15° steps
-UiStrings.Anim_ToolScale,拡大縮小（R）— ハンドル方向へドラッグして拡大し、現在のフレームにスケールをキー。赤または緑のハンドル = 1 軸、中央 = 両方同時、Shift = 0.25 刻み,"Scale (R) — drag toward a handle to grow and key the scale at the current frame. Red or green handle = one axis, center = both together, Shift = steps of 0.25"
+UiStrings.Anim_ToolRotate,回転（E）— ピボットの周りをドラッグして現在のフレームに回転をキー。上部バーで「回転スナップ」がオンのときはその刻みに合わせます（ドラッグ中 Ctrl/⌘ = 反転）,"Rotate (E) — drag around the pivot to key the rotation at the current frame. With ""Rotation snap"" on in the top bar, it snaps to that step (Ctrl/⌘ = invert while dragging)"
+UiStrings.Anim_ToolScale,拡大縮小（R）— ハンドル方向へドラッグして拡大し、現在のフレームにスケールをキー。赤または緑のハンドル = 1 軸、中央 = 両方同時。上部バーで「拡大縮小スナップ」がオンのときはその刻みに合わせます（ドラッグ中 Ctrl/⌘ = 反転）,"Scale (R) — drag toward a handle to grow and key the scale at the current frame. Red or green handle = one axis, center = both together. With ""Scale snap"" on in the top bar, it snaps to that step (Ctrl/⌘ = invert while dragging)"
 UiStrings.Anim_Unparent,親子関係を解除,Unparent
 UiStrings.Anim_UnsavedQuestion,アニメーションに未保存の変更があります。保存しますか？,The animation has unsaved changes. Save them?
 UiStrings.Anim_Visible,表示,Visible
@@ -5872,6 +5872,52 @@ UiStrings.Workspace_PixelModelTip,ピクセルから3Dのワークスペース�
 UiStrings.Workspace_Pixelate,ピクセル化,Pixelate
 UiStrings.Workspace_PixelateTip,AI画像のピクセル化ワークスペースに切り替えます（他のワークスペースを見ている間もクリーンアップと最適化は続きます）,Switch to the Pixelate AI image workspace (cleanup and optimizing keep running while you look at other workspaces)
 UiStrings.Workspace_PopOut,別ウィンドウで開く,Pop out
+UiStrings.Anim_FrameSeconds,フレームの長さ,Frame length
+UiStrings.Anim_FrameSecondsTip,1フレームを表示する秒数です。入力すると最も近い FPS に設定されます（例: 0.04 秒 = 25 FPS、0.1 秒 = 10 FPS）,"How long one frame shows, in seconds. Entering it sets the nearest FPS (for example 0.04 s = 25 FPS, 0.1 s = 10 FPS)"
+UiStrings.Anim_TimingTip,長さ {0} · {1} FPS。クリックして FPS を変更,Length {0} · {1} FPS. Click to change the FPS
+UiStrings.Anim_SnapStep,刻み,Step
+UiStrings.Anim_SnapMove,移動スナップ,Move snap
+UiStrings.Anim_SnapMoveTip,移動中、位置を一定の刻み（画像のピクセル）に合わせます。ドラッグ中に Ctrl（⌘）を押すと反転します。右側の矢印または右クリック = 刻みの設定,Snaps the position to a step (image pixels) while moving. Hold Ctrl (⌘) while dragging to invert. Arrow on the right or right-click = step settings
+UiStrings.Anim_SnapMoveTitle,移動スナップ,Move snap
+UiStrings.Anim_SnapRotate,回転スナップ,Rotation snap
+UiStrings.Anim_SnapRotateTip,回転中、角度を一定の刻み（度）に合わせます。ドラッグ中に Ctrl（⌘）を押すと反転します。右側の矢印または右クリック = 刻みの設定,Snaps the rotation to a step (degrees) while rotating. Hold Ctrl (⌘) while dragging to invert. Arrow on the right or right-click = step settings
+UiStrings.Anim_SnapRotateTitle,回転スナップ,Rotation snap
+UiStrings.Anim_SnapScale,拡大縮小スナップ,Scale snap
+UiStrings.Anim_SnapScaleTip,拡大縮小中、スケールを一定の刻みに合わせます。ドラッグ中に Ctrl（⌘）を押すと反転します。右側の矢印または右クリック = 刻みの設定,Snaps the scale to a step while scaling. Hold Ctrl (⌘) while dragging to invert. Arrow on the right or right-click = step settings
+UiStrings.Anim_SnapScaleTitle,拡大縮小スナップ,Scale snap
+UiStrings.Anim_Backdrop,背景画像,Backdrop
+UiStrings.Anim_BackdropTip,シーンの後ろに参考用の画像を表示します（レンダリングやエンジンへの書き出しには含まれません）。初めてオンにするときに画像を選びます。右側の矢印または右クリック = 画像・不透明度・サイズ・位置の変更,"Shows a reference picture behind the scene (not included when rendering or exporting to an engine). The first time you turn it on, pick a picture. Arrow on the right or right-click = change picture, opacity, size, position"
+UiStrings.Anim_BackdropInfo,"背景や床などの画像をシーンの後ろに敷いて、動きを合わせられるようにします。表示専用です。アニメーションファイルには保存されず、レンダリングやエンジンへの書き出しにも含まれません。アプリを再起動しても同じ画像が残ります。位置は画像の中心が来るシーン上の点（原点 = 0, 0）、サイズは画像の1ピクセルがシーンの何ピクセル分になるかです。PNG、GIF（最初のフレーム）、Chickxel ドキュメント（最初のフレームを統合）などに対応しています。","Lays a picture, such as a background or floor, behind the scene so you can line up the motion. It's for viewing only: it isn't saved in the animation file, rendered or exported to an engine, and the same picture stays after restarting the app. Position is the scene point where the picture's center goes (origin = 0, 0); size is how many scene pixels one picture pixel covers. PNG, GIF (first frame), Chickxel documents (first frame flattened) and more work."
+UiStrings.Anim_BackdropPick,画像を選択…,Choose picture…
+UiStrings.Anim_BackdropNone,（画像なし）,(no picture)
+UiStrings.Anim_BackdropOpacity,不透明度,Opacity
+UiStrings.Anim_BackdropScale,サイズ,Size
+UiStrings.Anim_BackdropCenter,中心の位置,Center position
+UiStrings.Anim_BackdropRemove,背景画像を削除,Remove backdrop
+UiStrings.Anim_WideTimelineTip,タイムラインを広げる: 再生バーとタイムラインをサイドパネルの下までウィンドウ全体に広げます（サイドパネルは短くなります）。もう一度クリックするとステージの下に戻ります。,"Widen timeline: spreads the playback bar and timeline across the whole window, under the side panels (which get shorter). Click again to put it back under the stage."
+UiStrings.Model_Dominant,主要色,Dominant color
+UiStrings.Model_DominantTip,すべてのサブサンプルを平均する代わりに、素材の色ごとにグループ分けし、最も多くを占めるグループの色でピクセルを塗ります。モデルの端や色の境界に混ざった中間色ができないため、縞模様や窓のような小さな模様はくっきりしたまま、同じ色の中の陰影は滑らかに保たれます（半透明も除去されます）。細かいテクスチャはまだらに見えることがあります。,"Instead of averaging all subsamples, groups them by material color and paints the pixel with the group that covers most of it. Model edges and color borders get no blended in-between colors, so small patterns like stripes and windows stay crisp while shading within one color stays smooth (semi-transparency is removed too). Busy textures may look speckled."
+UiStrings.Model_StrayPixels,孤立ピクセルを除去,Remove stray pixels
+UiStrings.Model_StrayPixelsTip,減色後、周囲8ピクセルに同じ色がないピクセルを、上下左右の隣接ピクセルで最も多い色にします。減色で残る点を取り除きます。1ピクセルの目のハイライトも消える場合があります。,"After reducing colors, a pixel with no same-colored pixel among its eight neighbors takes the most common color of its side neighbors. Removes the specks color reduction leaves. A one-pixel eye highlight can be removed too."
+UiStrings.Model_OutlineCleanCorners,L字の角なし,No L-corners
+UiStrings.Model_OutlineCleanCornersTip,線が曲がる箇所で、左右の隣接ピクセルと上下の隣接ピクセルとでL字を作る線のピクセルを取り除き、手で打ったドットのようにきれいな1ピクセルの斜め線にします。内側の線や折り目の線で特に効果があります。外側のアウトラインが2px以上のときは使われません。,"Removes line pixels that form an L with a side neighbor and a vertical neighbor where a line turns, so lines step diagonally as clean 1-pixel lines, like hand-placed pixels. Most visible on inner and crease lines. Not used when the outer outline is 2 px or thicker."
+UiStrings.ModelAi_Title,3D モデル AI,3D Model AI
+UiStrings.ModelAi_ButtonTip,右側の AI パネルを開閉します。作りたい 3D モデルを説明すると、AI が自分でモデルを作り、このタブに読み込み、ピクセル結果を見ながら仕上げます（AI チャットと同じ Claude Code または Codex のログインを使用）。,"Opens or closes the AI panel on the right. Describe the 3D model you want and the AI builds it itself, loads it into this tab and refines it while looking at the pixel result (same Claude Code or Codex login as the AI chat)."
+UiStrings.ModelAi_Intro,作りたい 3D モデルを説明してください（例: 赤い屋根の小さな家、剣を持った騎士）。AI が単純な形からモデルを自分で作り、このタブに読み込み、ピクセル結果を見ながら仕上げます。画像を添付できます（ファイル、貼り付け、開いている絵、現在のピクセル結果）。モデルはアプリフォルダーの「AI Models」に OBJ ファイルとして保存されます。サイズ、カメラ、ライト、アウトラインの設定はそのまま残り、「読み込み」でフレームを作成します。,"Describe the 3D model you want (for example: a small house with a red roof, a knight holding a sword). The AI builds the model itself from simple shapes, loads it into this tab and refines it while looking at the pixel result. You can attach images (file, paste, the open drawing, the current pixel result). Models are saved as OBJ files in 'AI Models' in the app folder. Your size, camera, light and outline settings stay, and Import makes the frames."
+UiStrings.ModelAi_Watermark,例: 赤い屋根と煙突のある小さな家（Enter で送信、Shift+Enter で改行）,"For example: a small house with a red roof and a chimney (Enter to send, Shift+Enter for a new line)"
+UiStrings.ModelAi_NewChatTip,新しい会話を始めます。現在の会話は保存され、過去の会話の一覧から再び開けます（読み込んだモデルはそのまま残ります）。,Start a new conversation. The current one is saved and can be reopened from the list of past conversations (the loaded model stays).
+UiStrings.ModelAi_AttachResultTip,ピクセル結果ペインに表示されている画像を添付します。,Attach the image shown in the pixel result pane.
+UiStrings.ModelAi_NoResult,添付するピクセル結果がありません。先にモデルを読み込んでください。,There is no pixel result to attach. Load a model first.
+UiStrings.Ai_Scope_ModelMakerOnly,{tool}: 3D モデル AI では使用できません。3D モデル AI は開いている絵の閲覧と、3D モデルタブのモデルとビューの変更のみ可能です。,{tool}: not available in the 3D Model AI. The 3D Model AI can only look at the open drawing and change the 3D Model tab's model and view.
+UiStrings.Ai_Scope_ModelMakerTool,{tool}: 3D モデルタブの AI パネルでのみ使用できます。,{tool}: only available in the AI panel of the 3D Model tab.
+UiStrings.Ai_ModelMaker_Closed,3D モデルタブが開いていません。ユーザーに 3D モデルタブを開くよう依頼してください。,The 3D Model tab isn't open. Ask the user to open the 3D Model tab.
+UiStrings.Ai_ModelMaker_NoModel,3D モデルタブにモデルがありません。set_model_maker_model で読み込んでください。,There is no model in the 3D Model tab. Load one with set_model_maker_model.
+UiStrings.Ai_ModelMaker_Invalid,OBJ にエラーがあるため、何も変更されていません。修正してもう一度呼び出してください:,"The OBJ has errors, so nothing changed. Fix them and call again:"
+UiStrings.Ai_ModelMaker_Loaded,{name} モデル（三角形 {triangles} 個）を 3D モデルタブに読み込みました。render_model_maker_preview で確認してください。,Loaded the {name} model ({triangles} triangles) into the 3D Model tab. Check it with render_model_maker_preview.
+UiStrings.Ai_ModelMaker_SaveFailed,モデルファイルを保存できませんでした: {message},Couldn't save the model files: {message}
+UiStrings.Ai_ModelMaker_LoadFailed,保存したモデルを読み込めませんでした: {message},Couldn't read the saved model: {message}
+UiStrings.Ai_ModelMaker_ViewSet,3D モデルタブのビューを変更しました。,Changed the 3D Model tab's view.
+UiStrings.Ai_ModelMaker_Preview,ピクセル結果 {width}×{height}、{colors} 色。,"Pixel result {width}×{height}, {colors} colors."
 MainStrings.Ai_NewProjectTitled,新規プロジェクト「{title}」{width}×{height} — 保存先未設定,"New project ""{title}"" {width}×{height} — no save location yet"
 MainStrings.Ai_TempTitle_Cleared,仮タイトルを消去しました。,Cleared the temporary title.
 MainStrings.Ai_TempTitle_Detached,エフェクトメーカーのプレビューシーンには仮タイトルを付けられません。,The Effect Maker preview scene can't have a temporary title.

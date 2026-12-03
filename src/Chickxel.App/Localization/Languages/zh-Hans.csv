@@ -495,8 +495,8 @@ UiStrings.Anim_TimelineEmpty,添加对象并修改数值后，关键帧会显示
 UiStrings.Anim_Title,动画,Animation
 UiStrings.Anim_ToolMove,移动 (W) — 拖动以在当前帧设置位置关键帧。抓住红色或绿色箭头可沿单轴移动,Move (W) — drag to key the position at the current frame. Grab the red or green arrow for one axis
 UiStrings.Anim_ToolPivot,轴心 (P) — 拖动以移动轴心（图像不动，不设关键帧）,"Pivot (P) — drag to move the pivot (the picture stays put, no key)"
-UiStrings.Anim_ToolRotate,旋转 (E) — 绕轴心拖动以在当前帧设置旋转关键帧。Shift = 以 15° 为步长,Rotate (E) — drag around the pivot to key the rotation at the current frame. Shift = 15° steps
-UiStrings.Anim_ToolScale,缩放 (R) — 向手柄方向拖动以放大，并在当前帧设置缩放关键帧。红色或绿色手柄 = 单轴，中心 = 两轴同时，Shift = 以 0.25 为步长,"Scale (R) — drag toward a handle to grow and key the scale at the current frame. Red or green handle = one axis, center = both together, Shift = steps of 0.25"
+UiStrings.Anim_ToolRotate,旋转 (E) — 绕轴心拖动以在当前帧设置旋转关键帧。顶栏中开启“旋转吸附”时，会按该步长吸附（拖动时 Ctrl/⌘ = 反转）,"Rotate (E) — drag around the pivot to key the rotation at the current frame. With ""Rotation snap"" on in the top bar, it snaps to that step (Ctrl/⌘ = invert while dragging)"
+UiStrings.Anim_ToolScale,缩放 (R) — 向手柄方向拖动以放大，并在当前帧设置缩放关键帧。红色或绿色手柄 = 单轴，中心 = 两轴同时。顶栏中开启“缩放吸附”时，会按该步长吸附（拖动时 Ctrl/⌘ = 反转）,"Scale (R) — drag toward a handle to grow and key the scale at the current frame. Red or green handle = one axis, center = both together. With ""Scale snap"" on in the top bar, it snaps to that step (Ctrl/⌘ = invert while dragging)"
 UiStrings.Anim_Unparent,取消父级,Unparent
 UiStrings.Anim_UnsavedQuestion,动画有未保存的更改。要保存吗？,The animation has unsaved changes. Save them?
 UiStrings.Anim_Visible,可见,Visible
@@ -5872,6 +5872,52 @@ UiStrings.Workspace_PixelModelTip,切换到像素转 3D 工作区（如果已关
 UiStrings.Workspace_Pixelate,像素化,Pixelate
 UiStrings.Workspace_PixelateTip,切换到 AI 图像像素化工作区（查看其他工作区时，清理和优化仍会继续运行）,Switch to the Pixelate AI image workspace (cleanup and optimizing keep running while you look at other workspaces)
 UiStrings.Workspace_PopOut,弹出为窗口,Pop out
+UiStrings.Anim_FrameSeconds,帧时长,Frame length
+UiStrings.Anim_FrameSecondsTip,每一帧显示的秒数。输入后会设为最接近的 FPS（例如 0.04 秒 = 25 FPS，0.1 秒 = 10 FPS）,"How long one frame shows, in seconds. Entering it sets the nearest FPS (for example 0.04 s = 25 FPS, 0.1 s = 10 FPS)"
+UiStrings.Anim_TimingTip,时长 {0} · {1} FPS。点击可更改 FPS,Length {0} · {1} FPS. Click to change the FPS
+UiStrings.Anim_SnapStep,步长,Step
+UiStrings.Anim_SnapMove,移动吸附,Move snap
+UiStrings.Anim_SnapMoveTip,移动时将位置吸附到步长（图像像素）。拖动时按住 Ctrl (⌘) 可反转。右侧箭头或右键 = 步长设置,Snaps the position to a step (image pixels) while moving. Hold Ctrl (⌘) while dragging to invert. Arrow on the right or right-click = step settings
+UiStrings.Anim_SnapMoveTitle,移动吸附,Move snap
+UiStrings.Anim_SnapRotate,旋转吸附,Rotation snap
+UiStrings.Anim_SnapRotateTip,旋转时将角度吸附到步长（度）。拖动时按住 Ctrl (⌘) 可反转。右侧箭头或右键 = 步长设置,Snaps the rotation to a step (degrees) while rotating. Hold Ctrl (⌘) while dragging to invert. Arrow on the right or right-click = step settings
+UiStrings.Anim_SnapRotateTitle,旋转吸附,Rotation snap
+UiStrings.Anim_SnapScale,缩放吸附,Scale snap
+UiStrings.Anim_SnapScaleTip,缩放时将比例吸附到步长。拖动时按住 Ctrl (⌘) 可反转。右侧箭头或右键 = 步长设置,Snaps the scale to a step while scaling. Hold Ctrl (⌘) while dragging to invert. Arrow on the right or right-click = step settings
+UiStrings.Anim_SnapScaleTitle,缩放吸附,Scale snap
+UiStrings.Anim_Backdrop,背景图,Backdrop
+UiStrings.Anim_BackdropTip,在场景后方显示参考图片（渲染或导出到引擎时不包含）。首次开启时需选择图片。右侧箭头或右键 = 更改图片、不透明度、大小、位置,"Shows a reference picture behind the scene (not included when rendering or exporting to an engine). The first time you turn it on, pick a picture. Arrow on the right or right-click = change picture, opacity, size, position"
+UiStrings.Anim_BackdropInfo,"在场景后方铺一张背景或地面等图片，便于对齐动作。仅用于查看：不会保存在动画文件中，也不会被渲染或导出到引擎，重启应用后仍保留同一张图片。位置是图片中心所在的场景点（原点 = 0, 0）；大小是图片的一个像素覆盖多少场景像素。支持 PNG、GIF（第一帧）、Chickxel 文档（合并第一帧）等。","Lays a picture, such as a background or floor, behind the scene so you can line up the motion. It's for viewing only: it isn't saved in the animation file, rendered or exported to an engine, and the same picture stays after restarting the app. Position is the scene point where the picture's center goes (origin = 0, 0); size is how many scene pixels one picture pixel covers. PNG, GIF (first frame), Chickxel documents (first frame flattened) and more work."
+UiStrings.Anim_BackdropPick,选择图片…,Choose picture…
+UiStrings.Anim_BackdropNone,（无图片）,(no picture)
+UiStrings.Anim_BackdropOpacity,不透明度,Opacity
+UiStrings.Anim_BackdropScale,大小,Size
+UiStrings.Anim_BackdropCenter,中心位置,Center position
+UiStrings.Anim_BackdropRemove,移除背景图,Remove backdrop
+UiStrings.Anim_WideTimelineTip,加宽时间轴：将播放栏和时间轴铺满整个窗口宽度，延伸到侧面板下方（侧面板会变短）。再次点击可放回舞台下方。,"Widen timeline: spreads the playback bar and timeline across the whole window, under the side panels (which get shorter). Click again to put it back under the stage."
+UiStrings.Model_Dominant,主色,Dominant color
+UiStrings.Model_DominantTip,不对所有子采样取平均，而是按材质颜色分组，用覆盖最多的组的颜色绘制该像素。模型边缘和颜色边界不会产生混合的中间色，因此条纹、窗户等小图案保持清晰，同一颜色内的明暗仍然平滑（半透明也会被去除）。纹理繁杂时可能显得斑驳。,"Instead of averaging all subsamples, groups them by material color and paints the pixel with the group that covers most of it. Model edges and color borders get no blended in-between colors, so small patterns like stripes and windows stay crisp while shading within one color stays smooth (semi-transparency is removed too). Busy textures may look speckled."
+UiStrings.Model_StrayPixels,去除孤立像素,Remove stray pixels
+UiStrings.Model_StrayPixelsTip,减色后，若某像素的八个相邻像素中没有同色像素，则改为其上下左右相邻像素中最常见的颜色。可去除减色留下的杂点。一个像素的眼睛高光也可能被去除。,"After reducing colors, a pixel with no same-colored pixel among its eight neighbors takes the most common color of its side neighbors. Removes the specks color reduction leaves. A one-pixel eye highlight can be removed too."
+UiStrings.Model_OutlineCleanCorners,无 L 形拐角,No L-corners
+UiStrings.Model_OutlineCleanCornersTip,在线条转弯处，去除与左右相邻像素和上下相邻像素构成 L 形的线条像素，使线条像手工点出的像素一样，以干净的 1 像素线斜向延伸。对内部线和折痕线最明显。外轮廓线为 2 px 或更粗时不使用。,"Removes line pixels that form an L with a side neighbor and a vertical neighbor where a line turns, so lines step diagonally as clean 1-pixel lines, like hand-placed pixels. Most visible on inner and crease lines. Not used when the outer outline is 2 px or thicker."
+UiStrings.ModelAi_Title,3D 模型 AI,3D Model AI
+UiStrings.ModelAi_ButtonTip,打开或关闭右侧的 AI 面板。描述你想要的 3D 模型，AI 会自行构建、载入到此标签页，并参照像素结果进行完善（与 AI 对话使用相同的 Claude Code 或 Codex 登录）。,"Opens or closes the AI panel on the right. Describe the 3D model you want and the AI builds it itself, loads it into this tab and refines it while looking at the pixel result (same Claude Code or Codex login as the AI chat)."
+UiStrings.ModelAi_Intro,描述你想要的 3D 模型（例如：红屋顶的小房子、持剑的骑士）。AI 会用简单形状自行构建模型，载入到此标签页，并参照像素结果进行完善。可以附加图像（文件、粘贴、当前打开的画、当前像素结果）。模型以 OBJ 文件保存在应用文件夹的“AI Models”中。你的大小、相机、光照和轮廓线设置保持不变，按“导入”即可生成帧。,"Describe the 3D model you want (for example: a small house with a red roof, a knight holding a sword). The AI builds the model itself from simple shapes, loads it into this tab and refines it while looking at the pixel result. You can attach images (file, paste, the open drawing, the current pixel result). Models are saved as OBJ files in 'AI Models' in the app folder. Your size, camera, light and outline settings stay, and Import makes the frames."
+UiStrings.ModelAi_Watermark,例如：一座有红屋顶和烟囱的小房子（Enter 发送，Shift+Enter 换行）,"For example: a small house with a red roof and a chimney (Enter to send, Shift+Enter for a new line)"
+UiStrings.ModelAi_NewChatTip,开始新的对话。当前对话会被保存，可从历史对话列表中重新打开（已载入的模型保持不变）。,Start a new conversation. The current one is saved and can be reopened from the list of past conversations (the loaded model stays).
+UiStrings.ModelAi_AttachResultTip,附加像素结果窗格中显示的图像。,Attach the image shown in the pixel result pane.
+UiStrings.ModelAi_NoResult,没有可附加的像素结果。请先载入模型。,There is no pixel result to attach. Load a model first.
+UiStrings.Ai_Scope_ModelMakerOnly,{tool}：3D 模型 AI 中不可用。3D 模型 AI 只能查看打开的画，并修改 3D 模型标签页的模型和视图。,{tool}: not available in the 3D Model AI. The 3D Model AI can only look at the open drawing and change the 3D Model tab's model and view.
+UiStrings.Ai_Scope_ModelMakerTool,{tool}：仅在 3D 模型标签页的 AI 面板中可用。,{tool}: only available in the AI panel of the 3D Model tab.
+UiStrings.Ai_ModelMaker_Closed,3D 模型标签页未打开。请让用户打开 3D 模型标签页。,The 3D Model tab isn't open. Ask the user to open the 3D Model tab.
+UiStrings.Ai_ModelMaker_NoModel,3D 模型标签页中没有模型。请用 set_model_maker_model 载入。,There is no model in the 3D Model tab. Load one with set_model_maker_model.
+UiStrings.Ai_ModelMaker_Invalid,OBJ 有错误，因此未做任何更改。请修正后再次调用：,"The OBJ has errors, so nothing changed. Fix them and call again:"
+UiStrings.Ai_ModelMaker_Loaded,已将 {name} 模型（{triangles} 个三角形）载入 3D 模型标签页。请用 render_model_maker_preview 检查。,Loaded the {name} model ({triangles} triangles) into the 3D Model tab. Check it with render_model_maker_preview.
+UiStrings.Ai_ModelMaker_SaveFailed,无法保存模型文件：{message},Couldn't save the model files: {message}
+UiStrings.Ai_ModelMaker_LoadFailed,无法读取已保存的模型：{message},Couldn't read the saved model: {message}
+UiStrings.Ai_ModelMaker_ViewSet,已更改 3D 模型标签页的视图。,Changed the 3D Model tab's view.
+UiStrings.Ai_ModelMaker_Preview,像素结果 {width}×{height}，{colors} 种颜色。,"Pixel result {width}×{height}, {colors} colors."
 MainStrings.Ai_NewProjectTitled,新项目“{title}” {width}×{height} — 尚无保存位置,"New project ""{title}"" {width}×{height} — no save location yet"
 MainStrings.Ai_TempTitle_Cleared,已清除临时标题。,Cleared the temporary title.
 MainStrings.Ai_TempTitle_Detached,效果制作器预览场景不能设置临时标题。,The Effect Maker preview scene can't have a temporary title.
