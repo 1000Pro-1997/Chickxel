@@ -102,7 +102,8 @@ public static partial class ProjectIO
     /// 켜져 있으면 Sprite Library 파일들) + 마지막으로 내보낸 기록의 이미지·<c>.spriteLib</c>. project.json만 읽어 셀은 풀지 않는다
     /// (부위·스킨은 내용과 무관하게 셈). 읽을 수 없으면 빈 목록.
     /// </summary>
-    public static IReadOnlyList<string> GetRegisteredExportPaths(string projectPath)
+    /// <param name="cipher">프로젝트 파일에 암호화해 적은 경로를 풀 이 설치의 암호(<see cref="LocalPathCipher"/>). null이면 풀지 않는다.</param>
+    public static IReadOnlyList<string> GetRegisteredExportPaths(string projectPath, LocalPathCipher? cipher)
     {
         ProjectDto dto;
         try
@@ -114,15 +115,15 @@ public static partial class ProjectIO
         {
             return [];
         }
-        return RegisteredPaths(dto, Path.GetFullPath(projectPath));
+        return RegisteredPaths(dto, Path.GetFullPath(projectPath), cipher);
     }
 
-    private static List<string> RegisteredPaths(ProjectDto dto, string fullProjectPath)
+    private static List<string> RegisteredPaths(ProjectDto dto, string fullProjectPath, LocalPathCipher? cipher)
     {
         var paths = new List<string>();
         if (dto.Width >= 1 && dto.Height >= 1 && dto.Width <= PixelImage.MaxSize && dto.Height <= PixelImage.MaxSize)
         {
-            var (project, _) = FromDto(dto, null);
+            var (project, _) = FromDto(dto, null, cipher);
             var (frames, parts) = ProjectExport.GetOutputPaths(project, fullProjectPath, assumePartContent: true);
             paths.AddRange(frames);
             paths.AddRange(parts);
@@ -190,10 +191,11 @@ public static partial class ProjectIO
     /// A custom folder or filename is never treated as owned by the project browser.
     /// Read only project.json so browsing a large project does not decode its cels.
     /// </summary>
-    public static string[] GetOwnedDefaultExportPaths(string projectPath)
+    /// <param name="cipher">Decrypts export paths stored with <see cref="LocalPathCipher"/>; null leaves them encrypted (treated as unreadable).</param>
+    public static string[] GetOwnedDefaultExportPaths(string projectPath, LocalPathCipher? cipher)
     {
         var owned = new List<string>();
-        foreach (var png in GetOwnedDefaultPngs(projectPath))
+        foreach (var png in GetOwnedDefaultPngs(projectPath, cipher))
         {
             owned.Add(png);
             owned.AddRange(DocumentIO.GetCompanionPaths(png).Where(File.Exists));
@@ -205,20 +207,20 @@ public static partial class ProjectIO
     /// Existing default-named export images owned by the project (frame sheets first, then parts atlases, then other recorded files):
     /// in the project folder, named <c>{project}.*</c> or <c>{project}_*</c>, never a custom parts atlas name.
     /// </summary>
-    private static List<string> GetOwnedDefaultPngs(string projectPath)
+    private static List<string> GetOwnedDefaultPngs(string projectPath, LocalPathCipher? cipher)
     {
         ProjectDto dto;
         using (var zip = ZipFile.OpenRead(projectPath))
             dto = ReadDto(zip);
         var export = dto.Export;
-        if (export is not { OnSave: true } || !string.IsNullOrWhiteSpace(LocalPathCipher.UnprotectCurrent(export.Folder))
-            || !string.IsNullOrWhiteSpace(LocalPathCipher.UnprotectCurrent(export.FileName))) return [];
+        if (export is not { OnSave: true } || !string.IsNullOrWhiteSpace(LocalPathCipher.UnprotectWith(cipher, export.Folder))
+            || !string.IsNullOrWhiteSpace(LocalPathCipher.UnprotectWith(cipher, export.FileName))) return [];
 
         var full = Path.GetFullPath(projectPath);
         var dir = Path.GetDirectoryName(full) ?? "";
         var stem = Path.GetFileNameWithoutExtension(full);
-        var customParts = LocalPathCipher.UnprotectCurrent(export.PartsFileName) is { } parts && !string.IsNullOrWhiteSpace(parts) ? parts.Trim() : null;
-        return RegisteredPaths(dto, full)
+        var customParts = LocalPathCipher.UnprotectWith(cipher, export.PartsFileName) is { } parts && !string.IsNullOrWhiteSpace(parts) ? parts.Trim() : null;
+        return RegisteredPaths(dto, full, cipher)
             .Where(p => IsDefaultNamed(p, dir, stem) && !(customParts is not null && HasStem(Path.GetFileName(p), customParts)) && File.Exists(p))
             .ToList();
     }
@@ -262,7 +264,8 @@ public static partial class ProjectIO
     /// Renames a project and its owned default exports together, without replacing any destination.
     /// The export record inside the renamed project is updated to the new names.
     /// </summary>
-    public static void RenameWithOwnedDefaultExport(string oldProjectPath, string newProjectPath)
+    /// <param name="cipher">Decrypts export paths stored with <see cref="LocalPathCipher"/>; null leaves them encrypted (treated as unreadable).</param>
+    public static void RenameWithOwnedDefaultExport(string oldProjectPath, string newProjectPath, LocalPathCipher? cipher)
     {
         var oldFull = Path.GetFullPath(oldProjectPath);
         var newFull = Path.GetFullPath(newProjectPath);
@@ -271,7 +274,7 @@ public static partial class ProjectIO
         var newStem = Path.GetFileNameWithoutExtension(newFull);
         var paths = new List<(string Source, string Destination)>();
         var newPngs = new List<string>();
-        foreach (var oldPng in GetOwnedDefaultPngs(oldProjectPath))
+        foreach (var oldPng in GetOwnedDefaultPngs(oldProjectPath, cipher))
         {
             var newPng = RenamedDefault(oldPng, oldStem, newDir, newStem);
             newPngs.Add(newPng);
@@ -379,23 +382,24 @@ public static partial class ProjectIO
     /// 프로젝트 파일을 연다(경로 설정, 수정됨 아님). 손상·지원하지 않는 버전이면 <see cref="InvalidDataException"/>.
     /// 읽지 못한 셀은 빈 셀이 되고 <paramref name="warnings"/>에 적힌다. 버전 1 아틀라스 파일은 부위 레이어로 바꿔 읽는다.
     /// </summary>
+    /// <param name="cipher">프로젝트 파일에 암호화해 적은 경로를 풀 이 설치의 암호(<see cref="LocalPathCipher"/>). null이면 풀지 않는다.</param>
     /// <param name="progress">진행(셀 PNG 풀기). 셀이 없으면 단계를 잡지 않는다.</param>
-    public static SpriteProject Load(string path, ICollection<string>? warnings = null, WorkProgress? progress = null)
+    public static SpriteProject Load(string path, LocalPathCipher? cipher, ICollection<string>? warnings = null, WorkProgress? progress = null)
     {
         var full = Path.GetFullPath(path);
         SpriteProject project;
         using (var fs = File.OpenRead(full))
-            project = Load(fs, warnings, full, progress);
+            project = Load(fs, warnings, full, progress, cipher);
         project.Path = full;
         project.IsDirty = false;
         return project;
     }
 
-    /// <inheritdoc cref="Load(string, ICollection{string}?, WorkProgress?)"/>
-    public static SpriteProject Load(Stream stream, ICollection<string>? warnings = null) => Load(stream, warnings, null, null);
+    /// <inheritdoc cref="Load(string, LocalPathCipher?, ICollection{string}?, WorkProgress?)"/>
+    public static SpriteProject Load(Stream stream, LocalPathCipher? cipher, ICollection<string>? warnings = null) => Load(stream, warnings, null, null, cipher);
 
     /// <param name="fullPath">프로젝트 파일 경로. 버전 1 아틀라스의 예전 내보내기 이름(파일 이름, null이면 "sprite")과 내보내기 기록에 쓴다.</param>
-    private static SpriteProject Load(Stream stream, ICollection<string>? warnings, string? fullPath, WorkProgress? progress)
+    private static SpriteProject Load(Stream stream, ICollection<string>? warnings, string? fullPath, WorkProgress? progress, LocalPathCipher? cipher)
     {
         var baseName = fullPath is null ? null : Path.GetFileNameWithoutExtension(fullPath);
         ZipArchive zip;
@@ -413,12 +417,12 @@ public static partial class ProjectIO
             var dto = ReadDto(zip);
             if (dto.Width < 1 || dto.Height < 1 || dto.Width > PixelImage.MaxSize || dto.Height > PixelImage.MaxSize)
                 throw new InvalidDataException(Chickxel.Core.Localization.DomainStrings.FormatProject_InvalidCanvas(width: dto.Width, height: dto.Height));
-            if (dto.Kind == V1Kind.Atlas) return ConvertV1Atlas(zip, dto, warnings, baseName ?? "sprite");
+            if (dto.Kind == V1Kind.Atlas) return ConvertV1Atlas(zip, dto, warnings, baseName ?? "sprite", cipher);
 
-            var (project, files) = FromDto(dto, warnings);
+            var (project, files) = FromDto(dto, warnings, cipher);
             if (fullPath is not null) LegacyAutoEngine(project, dto, fullPath);
             project.ExportedFiles = ResolveRecord(dto.Exported, fullPath);
-            ReadTiles(zip, dto, files.Layers, project, fullPath, warnings);
+            ReadTiles(zip, dto, files.Layers, project, fullPath, warnings, cipher);
             // 예전 합치기로 첫 타일셋 층에 뭉친 다른 타일셋의 칸을 제 층으로(읽고 바로 — 실행취소 기록 없음)
             project.UpgradeCombinedTileFloors();
             // 링크된 셀은 같이 쓰는 앞 프레임 셀 그림을 쓰므로 그 셀의 PNG(예전 판이 읽도록 따로 든 것)는 풀지 않는다
@@ -576,7 +580,8 @@ public static partial class ProjectIO
         => int.TryParse(m.Groups[group].Value, NumberStyles.None, CultureInfo.InvariantCulture, out index) && index < count;
 
     /// <summary>파일 목록 썸네일: 첫 프레임 합성.</summary>
-    public static PixelImage LoadThumbnail(string path) => Load(path).Flatten(0);
+    /// <param name="cipher">암호화해 적은 타일셋 경로를 풀 이 설치의 암호. null이면 프로젝트 안 사본을 쓴다.</param>
+    public static PixelImage LoadThumbnail(string path, LocalPathCipher? cipher) => Load(path, cipher).Flatten(0);
 
     // ───────────── 변환 ─────────────
 
@@ -745,7 +750,7 @@ public static partial class ProjectIO
         => p.Layers.FirstOrDefault(l => IndexOf(l.Skins, skin) >= 0) is { } layer ? SkinRef(p, layer, skin) : null;
 
     /// <summary>JSON → 프로젝트(셀 제외). 파일 안 번호 → 객체 표(<see cref="FileIndex"/>)도 돌려준다(셀 파일·링크용 — 나무를 고치면 목록 순서가 바뀔 수 있음).</summary>
-    private static (SpriteProject Project, FileIndex Files) FromDto(ProjectDto dto, ICollection<string>? warnings)
+    private static (SpriteProject Project, FileIndex Files) FromDto(ProjectDto dto, ICollection<string>? warnings, LocalPathCipher? cipher)
     {
         var p = SpriteProject.CreateBlank(dto.Width, dto.Height);
         // 스크립트 표는 효과보다 먼저 넣는다(효과 설정을 그 schema에 맞춰 읽음). 원문과 해시가 다르면 쓰지 않는다(효과는 남고 그리지 않음).
@@ -872,7 +877,7 @@ public static partial class ProjectIO
             });
         }
 
-        ApplySettings(p, dto);
+        ApplySettings(p, dto, cipher);
         if (fallback is not null) fallback.Pivot = p.Sprite.DefaultPivot;
         if (legacyPivots) MigrateCanvasPivots(p, files);
         else if (dto.PivotLayer is int pli && files.LayerAt(pli) is { } pivotLayer && p.IndexOf(pivotLayer) >= 0) p.SetPivotLayerRaw(pivotLayer);
@@ -984,21 +989,21 @@ public static partial class ProjectIO
     }
 
     /// <summary>Unity·내보내기 설정(시트 설정 제외 — <see cref="ApplySheets"/>)을 적용한다.</summary>
-    private static void ApplySettings(SpriteProject p, ProjectDto dto)
+    private static void ApplySettings(SpriteProject p, ProjectDto dto, LocalPathCipher? cipher)
     {
         dto.Unity?.ApplyTo(p.Sprite);
-        if (dto.Export is { } e) ApplyExport(p.Export, e);
+        if (dto.Export is { } e) ApplyExport(p.Export, e, cipher);
     }
 
-    internal static void ApplyExport(ExportSettings x, ExportDto e)
+    internal static void ApplyExport(ExportSettings x, ExportDto e, LocalPathCipher? cipher)
     {
         x.ExportOnSave = e.OnSave;
         // 이 설치의 열쇠로 암호화한 경로는 풀어 쓰고, 풀지 못하면(다른 컴퓨터에서 저장한 파일) 기본값(프로젝트 파일 옆·프로젝트 이름).
-        x.Folder = LocalPathCipher.UnprotectCurrent(string.IsNullOrWhiteSpace(e.Folder) ? null : e.Folder);
-        x.FileName = LocalPathCipher.UnprotectCurrent(string.IsNullOrWhiteSpace(e.FileName) ? null : e.FileName);
+        x.Folder = LocalPathCipher.UnprotectWith(cipher, string.IsNullOrWhiteSpace(e.Folder) ? null : e.Folder);
+        x.FileName = LocalPathCipher.UnprotectWith(cipher, string.IsNullOrWhiteSpace(e.FileName) ? null : e.FileName);
         x.ExportFrames = e.ExportFrames;
         x.ExportParts = e.ExportParts;
-        x.PartsFileName = LocalPathCipher.UnprotectCurrent(string.IsNullOrWhiteSpace(e.PartsFileName) ? null : e.PartsFileName);
+        x.PartsFileName = LocalPathCipher.UnprotectWith(cipher, string.IsNullOrWhiteSpace(e.PartsFileName) ? null : e.PartsFileName);
         x.ImageFormat = Enum.IsDefined(e.ImageFormat) ? e.ImageFormat : ExportImageFormat.Png;
         x.JpegQuality = e.JpegQuality;
         x.TintBase = e.TintBase == true;
@@ -1016,13 +1021,13 @@ public static partial class ProjectIO
             if (entry.Sheet is { } sheetDto)
             {
                 var sheet = new ExportSettings();
-                ApplyExport(sheet, sheetDto);
+                ApplyExport(sheet, sheetDto, cipher);
                 sheet.Entries.Clear();
                 x.Entries.Add(ExportEntry.ForSheet(sheet));
                 continue;
             }
             if (entry.Animation is not { } a) continue;
-            var path = LocalPathCipher.UnprotectCurrent(a.Path);
+            var path = LocalPathCipher.UnprotectWith(cipher, a.Path);
             // 다른 컴퓨터에서 저장해 풀지 못한 경로는 이름만(프로젝트 폴더에 둠)
             if (string.IsNullOrWhiteSpace(path) || LocalPathCipher.IsProtected(path)) path = a.Name;
             if (string.IsNullOrWhiteSpace(path) || !Enum.IsDefined(a.Format)) continue;

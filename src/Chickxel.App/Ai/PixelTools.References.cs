@@ -127,7 +127,7 @@ public sealed partial class PixelTools
         }
         else if (OptBool(a, "similar_to_canvas") == true)
         {
-            var p = RequireProject();
+            var p = _editor.RequireProject();
             similar = ReferenceSignature.Of([p.Flatten(Math.Clamp(Ctx.CurrentFrame, 0, p.Frames.Count - 1))]);
         }
         var filter = new ReferenceQuery
@@ -257,7 +257,7 @@ public sealed partial class PixelTools
 
     private JsonObject AddReference(JsonObject? a)
     {
-        var p = RequireProject();
+        var p = _editor.RequireProject();
         Ctx.CommitFloating();
         var from = OptEnum(a, "from", "canvas", "layer") ?? "canvas";
         int? layer = from == "layer" ? OptLayer(a) ?? Ctx.CurrentLayer : null;
@@ -266,7 +266,7 @@ public sealed partial class PixelTools
         var durations = new List<int>();
         for (int f = first; f <= last; f++)
         {
-            images.Add(Source(p, f, layer).Clone());
+            images.Add(AiEditorCommands.Source(p, f, layer).Clone());
             durations.Add(p.Frames[f].DurationMs);
         }
         var title = OptString(a, "title")?.Trim();

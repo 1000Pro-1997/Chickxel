@@ -210,9 +210,9 @@ public class TextEffectTests
         p.SetLayerEffects(1, [text]);
 
         using var stream = new MemoryStream();
-        ProjectIO.Save(p, stream);
+        ProjectIO.Save(p, stream, null);
         stream.Position = 0;
-        var loaded = ProjectIO.Load(stream);
+        var loaded = ProjectIO.Load(stream, null);
         Assert.Equal([text], loaded.Layers[1].Effects);
         Assert.Null(loaded.GetCel(1, 2));
         Assert.Equal(expected, Ink(loaded.Flatten(2)));
@@ -257,9 +257,9 @@ public class TextEffectTests
         };
         p.SetLayerEffects(0, [fx]);
         using var stream = new MemoryStream();
-        ProjectIO.Save(p, stream);
+        ProjectIO.Save(p, stream, null);
         stream.Position = 0;
-        Assert.Equal([fx], ProjectIO.Load(stream).Layers[0].Effects);
+        Assert.Equal([fx], ProjectIO.Load(stream, null).Layers[0].Effects);
     }
 
     [Fact]

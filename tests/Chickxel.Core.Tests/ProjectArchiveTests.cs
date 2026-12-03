@@ -71,7 +71,7 @@ public class ProjectArchiveTests
         p.SetCel(0, 0, cel.Clone());
 
         using var ms = new MemoryStream();
-        ProjectIO.Save(p, ms);
+        ProjectIO.Save(p, ms, null);
         ms.Position = 0;
         using var zip = new ZipArchive(ms, ZipArchiveMode.Read);
         Assert.Equal([ProjectIO.ProjectEntryName, "cels/L0_F0.png", "cels/L0_F1.png", "cels/L1_F0.png", ProjectIO.ThumbnailEntryName],
@@ -89,7 +89,7 @@ public class ProjectArchiveTests
                 { "name": "c", "kind": "Part", "parent": 1, "partWidth": 2, "partHeight": 2 },
                 { "name": "p", "kind": "Part", "partWidth": 4, "partHeight": 4 },
                 { "name": "x", "kind": "Part", "parent": 9, "partWidth": 2, "partHeight": 2 } ] }
-            """), warnings);
+            """), null, warnings);
         Layer Named(string name) => p.Layers.Single(l => l.Name == name);
         Assert.Same(Named("p"), Named("c").Parent);
         Assert.Null(Named("x").Parent);
@@ -102,7 +102,7 @@ public class ProjectArchiveTests
               "layers": [
                 { "name": "c", "kind": "Part", "parent": 1, "partWidth": 2, "partHeight": 2 },
                 { "name": "p", "kind": "Part", "partWidth": 4, "partHeight": 4 } ] }
-            """), clean);
+            """), null, clean);
         Assert.DoesNotContain(DomainStrings.Project_RepairedHierarchy, clean);
     }
 
@@ -117,7 +117,7 @@ public class ProjectArchiveTests
                 { "name": "g", "kind": "Group" },
                 { "name": "b", "kind": "Part", "parent": 3, "partWidth": 2, "partHeight": 2 },
                 { "name": "n" } ] }
-            """), warnings);
+            """), null, warnings);
         Layer Named(string name) => p.Layers.Single(l => l.Name == name);
         Assert.Equal(6, p.ConvertedFromVersion);
         // 그룹 → 캔버스 크기 빈 부모, 그 부위 → 자식

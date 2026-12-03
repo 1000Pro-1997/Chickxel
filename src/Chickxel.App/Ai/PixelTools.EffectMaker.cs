@@ -345,10 +345,10 @@ public sealed partial class PixelTools
             return TextResult(UiStrings.FormatAi_Script_Errors(tool: tool) + "\n" + string.Join("\n", parsed.Errors.Select(ErrorLine)), isError: true);
         var program = parsed.Program;
 
-        var p = BeginMutation();
+        var p = _editor.BeginMutation();
         int index = LayerIndex(a);
         var layer = p.Layers[index];
-        RequireUnlocked(p, index);
+        AiEditorCommands.RequireUnlocked(p, index);
         var given = SettingsArg(a) is { } json ? ScriptSettingArgs(program, json) : null;
         int? target = Arg(a, "effect") is null ? null : EffectIndex(a, p, index);
         if (target is { } t && layer.Effects[t] is not ScriptEffect)
@@ -370,7 +370,7 @@ public sealed partial class PixelTools
             list.Add(program.CreateEffect(given) with { ScriptHash = hash, Frames = NewRange(a, p) });
             position = list.Count - 1;
         }
-        p.Edit(Label(tool), ProjectChange.Layers, () => p.SetLayerEffects(index, list));
+        p.Edit(AiEditorCommands.Label(tool), ProjectChange.Layers, () => p.SetLayerEffects(index, list));
         Ctx.SetCurrentLayer(index);
 
         var effect = (ScriptEffect)p.Layers[index].Effects[position];
@@ -437,7 +437,7 @@ public sealed partial class PixelTools
         }
         else
         {
-            var p = RequireProject();
+            var p = _editor.RequireProject();
             int index = LayerIndex(a);
             var layer = p.Layers[index];
             if (layer.Effects.Count == 0) throw new ToolError(UiStrings.FormatAi_Effect_NoEffects(layer: index, name: layer.Name));
@@ -451,7 +451,7 @@ public sealed partial class PixelTools
 
     private JsonObject SaveScriptEffect(JsonObject? a)
     {
-        var p = RequireProject();
+        var p = _editor.RequireProject();
         int index = LayerIndex(a);
         var layer = p.Layers[index];
         int position = Arg(a, "effect") is null

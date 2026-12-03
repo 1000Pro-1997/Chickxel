@@ -29,7 +29,7 @@ public class EngineExportTests
     private static SpriteProject LoadLegacy(TempDir dir, SpriteProject p, Action<JsonObject> export)
     {
         var path = dir.File("hero.chickxel");
-        ProjectIO.Save(p, path);
+        ProjectIO.Save(p, path, null);
         using (var zip = ZipFile.Open(path, ZipArchiveMode.Update))
         {
             var entry = zip.GetEntry(ProjectIO.ProjectEntryName)!;
@@ -43,7 +43,7 @@ public class EngineExportTests
             using var w = new StreamWriter(zip.CreateEntry(ProjectIO.ProjectEntryName).Open());
             w.Write(json.ToJsonString());
         }
-        return ProjectIO.Load(path);
+        return ProjectIO.Load(path, null);
     }
 
     [Fact]
@@ -63,7 +63,7 @@ public class EngineExportTests
     public void NewProject_WritesNoMeta()
     {
         using var dir = new TempDir();
-        ProjectIO.SaveWithExport(new SpriteProject(2, 2), dir.File("hero.chickxel"));
+        ProjectIO.SaveWithExport(new SpriteProject(2, 2), null, dir.File("hero.chickxel"));
         Assert.True(File.Exists(dir.File("hero.png")));
         Assert.False(File.Exists(dir.File("hero.png.meta")));
     }
@@ -74,7 +74,7 @@ public class EngineExportTests
         using var dir = new TempDir();
         var p = Walker(ExportEngine.Godot);
         p.Edit("씬", ProjectChange.Settings, () => p.Export.GodotScene = true);
-        var result = ProjectIO.SaveWithExport(p, dir.File("hero.chickxel"));
+        var result = ProjectIO.SaveWithExport(p, null, dir.File("hero.chickxel"));
 
         Assert.Equal(["hero.tres", "hero.tscn"], result.Export!.Engine.Select(r => Path.GetFileName(r.ImagePath)));
         Assert.False(File.Exists(dir.File("hero.png.meta")));
@@ -94,7 +94,7 @@ public class EngineExportTests
         using var dir = new TempDir();
         File.WriteAllText(dir.File("project.godot"), "");
         Directory.CreateDirectory(dir.File("art"));
-        ProjectIO.SaveWithExport(Walker(ExportEngine.Godot), dir.File("art/hero.chickxel"));
+        ProjectIO.SaveWithExport(Walker(ExportEngine.Godot), null, dir.File("art/hero.chickxel"));
         Assert.Contains("path=\"res://art/hero.png\"", File.ReadAllText(dir.File("art/hero.tres")));
     }
 
@@ -102,7 +102,7 @@ public class EngineExportTests
     public void Json_WritesAsepriteHash()
     {
         using var dir = new TempDir();
-        ProjectIO.SaveWithExport(Walker(ExportEngine.Json), dir.File("hero.chickxel"));
+        ProjectIO.SaveWithExport(Walker(ExportEngine.Json), null, dir.File("hero.chickxel"));
 
         using var doc = JsonDocument.Parse(File.ReadAllText(dir.File("hero.json")));
         var root = doc.RootElement;

@@ -1,7 +1,4 @@
-using System.ComponentModel;
-using System.Diagnostics;
 using System.Globalization;
-using System.Text;
 using Chickxel.App.Localization;
 using Chickxel.Core.IO;
 using Chickxel.Core.Model;
@@ -17,6 +14,7 @@ namespace Chickxel.App.Ai;
 /// 입력란은 AI 채팅 창과 같은 그림 칩 입력란(<see cref="ChatImageInput"/>): 그림 파일·붙여넣기·끌어 놓기와 칸마다 정한 첨부(캔버스·미리보기 등)를 붙인다.
 /// 대화는 차례가 끝날 때마다 AI별로 저장되고(<see cref="ChatHistoryStore"/> — AI 채팅과 따로, 칸마다 다른 폴더), 칸을 열면 마지막으로 보던 대화를 이어 가며,
 /// "새 대화" 화면은 안내 아래에 지난 대화 목록(누르면 이어 감)을 보인다. CLI 설치·로그인은 AI 채팅 창에 맡긴다(이 칸은 안내와 "AI 채팅 열기"·"다시 확인"만).
+/// 세션·차례·대화 저장은 <see cref="AiChatSession"/>이 맡고, 칸은 그 이벤트를 받아 그린다.
 /// </summary>
 internal sealed class ToolAiPanel : Border
 {
@@ -25,8 +23,8 @@ internal sealed class ToolAiPanel : Border
     private static readonly FontFamily MonoFont = new("Menlo, Consolas, DejaVu Sans Mono, monospace");
 
     private readonly ToolAiPanelSpec _spec;
-    /// <summary>이 칸의 대화 보관소(AI 채팅의 <c>Chats</c>와 따로 — <see cref="ToolAiPanelSpec.ChatFolder"/>).</summary>
-    private readonly ChatHistoryStore _store;
+    /// <summary>세션·차례·지금 대화와 저장(이 칸의 보관소 — AI 채팅의 <c>Chats</c>와 따로, <see cref="ToolAiPanelSpec.ChatFolder"/>).</summary>
+    private readonly AiChatSession _ai;
     private readonly McpServer _mcp;
     private readonly AppSettings _settings;
     private readonly Action _openChat;
@@ -51,20 +49,13 @@ internal sealed class ToolAiPanel : Border
     private readonly DispatcherTimer _clock = new() { Interval = TimeSpan.FromMilliseconds(500) };
 
     private AiProvider _provider;
-    private string? _cliPath;
-    private IChatSession? _session;
     /// <summary>이 대화에 규칙·API를 이미 보냈는지(새 대화·AI 바꾸기면 다시 붙임).</summary>
     private bool _primed;
-    private bool _started, _checking, _shutdown, _running, _renderPending;
-    private readonly Stopwatch _turnClock = new();
-    /// <summary>스트리밍 중인 답 글 보기와 그 글(Claude만 조각으로 옴).</summary>
+    private bool _started, _checking, _shutdown, _renderPending;
+    /// <summary>스트리밍 중인 답 글 보기(Claude만 조각으로 옴 — 글은 <see cref="AiChatSession.StreamText"/>).</summary>
     private MarkdownView? _stream;
-    private readonly StringBuilder _streamText = new();
-    /// <summary>도는 도구 호출 id → 도구 줄·저장할 줄·시작 시각.</summary>
-    private readonly Dictionary<string, (TextBlock Line, ChatItem Item, long Started)> _tools = new();
-    /// <summary>지금 대화(저장 전 새 대화면 null — 첫 메시지를 보낼 때 만든다)와 저장할 줄.</summary>
-    private SavedChat? _chat;
-    private List<ChatItem> _items = new();
+    /// <summary>도는 도구 호출 → 도구 줄.</summary>
+    private readonly Dictionary<AiChatSession.ToolCall, TextBlock> _toolLines = new();
 
     /// <param name="spec">이 칸이 다른 칸과 다른 것(제목·안내 글·MCP 범위·프롬프트·첨부 단추·대화 보관 폴더).</param>
     /// <param name="openChat">AI 채팅 창을 연다(CLI 설치·로그인 안내).</param>
@@ -72,7 +63,8 @@ internal sealed class ToolAiPanel : Border
     public ToolAiPanel(ToolAiPanelSpec spec, McpServer mcp, AppSettings settings, Action openChat, Action close)
     {
         _spec = spec;
-        _store = new ChatHistoryStore(Path.Combine(Platform.AppFolder, spec.ChatFolder));
+        _ai = new AiChatSession(() => _provider, settings, new ChatSaveQueue(new ChatHistoryStore(Path.Combine(Platform.AppFolder, spec.ChatFolder))),
+            () => spec.LastOpen(settings), saveLastOpen: true, info => info.Name);
         _mcp = mcp;
         _settings = settings;
         _openChat = openChat;
@@ -122,7 +114,7 @@ internal sealed class ToolAiPanel : Border
         // 지금 보내기: 도는 차례를 멈추면 차례 끝에서 맨 앞 메시지가 나간다. 도는 차례가 없으면 바로.
         _pending.SendNowRequested += () =>
         {
-            if (_running) StopTurn();
+            if (_ai.IsRunning) StopTurn();
             else SendQueued();
         };
         var attachFile = Ui.IconButton(VectorIcon.FolderOpen, UiStrings.S_ChatWindow_ChatTab_046C36A571, (_, _) => _imageInput.AttachFile());
@@ -169,6 +161,7 @@ internal sealed class ToolAiPanel : Border
 
         Child = new DockPanel { Children = { header, _body } };
         _clock.Tick += (_, _) => UpdateThinking();
+        HookChat();
         UpdateInputState();
     }
 
@@ -251,8 +244,7 @@ internal sealed class ToolAiPanel : Border
         StopTurn();
         _shutdown = true;
         _clock.Stop();
-        _session?.Dispose();
-        _session = null;
+        _ai.Close();
     }
 
     /// <summary>시험용(화면 점검 하네스): CLI 확인·로그인 없이 주어진 세션으로 채팅 화면을 연다.</summary>
@@ -290,16 +282,16 @@ internal sealed class ToolAiPanel : Border
                 ShowSetup(UiStrings.FormatEffectMakerAi_NeedLogin(product: provider.ProductName));
                 return;
             }
-            if (_cliPath != path) DropSession();
-            _cliPath = path;
+            if (_ai.CliPath != path) DropSession();
+            _ai.CliPath = path;
             var who = status.Describe();
             _status.Text = who.Length > 0 ? $"{provider.Name} · {who}" : provider.Name;
-            if (_session is null)
+            if (_ai.Session is null)
             {
                 AttachSession(provider.CreateSession(path, _mcp, _spec.SystemPrompt, _spec.Scope));
                 // 열어 둔 대화가 있으면 그 CLI 세션을 이어 가고, 없으면 이 AI에서 마지막으로 보던 대화를 연다
-                if (_chat is not null) ResumeChat(_chat);
-                else if (_spec.LastOpen(_settings).GetValueOrDefault(provider.Id) is { } last && _store.Load(provider.Id, last) is { } saved) OpenChat(saved);
+                if (_ai.Chat is not null) ResumeChat();
+                else if (_ai.LoadLastOpen() is { } saved) OpenChat(saved);
             }
             _body.Child = _chatPanel;
             UpdateInputState();
@@ -351,8 +343,7 @@ internal sealed class ToolAiPanel : Border
         _settings.ChatProvider = provider.Id;
         _settings.Save();
         _models.Fill();
-        _chat = null;
-        _items = new List<ChatItem>();
+        _ai.NewChat();
         ClearTranscript();
         _started = true;
         _ = CheckAsync();
@@ -361,19 +352,12 @@ internal sealed class ToolAiPanel : Border
     /// <summary>모델을 바꿈(설정에는 이미 남음): 세션이 있으면 같은 대화를 이어 다음 메시지부터 새 모델로 띄운다.</summary>
     private void OnModelChanged(string? model, string notice)
     {
-        if (_session is null) return;
-        StopTurn();
-        _session.Model = model;
-        _session.Restart();
-        AddLine(notice, error: false, record: false);
+        if (_ai.ChangeModel(model)) AddLine(notice, error: false, record: false);
     }
 
     private void DropSession()
     {
-        StopTurn();
-        _session?.Dispose();
-        _session = null;
-        _cliPath = null;
+        _ai.DropSession();
         _primed = false;
         UpdateInputState();
     }
@@ -382,79 +366,67 @@ internal sealed class ToolAiPanel : Border
 
     private void AttachSession(IChatSession s)
     {
-        _session?.Dispose();
-        _session = s;
+        _ai.Attach(s, _models.Current);
         _primed = false;
-        s.TextStarted += () => { if (_running && ReferenceEquals(s, _session)) BeginStream(); };
-        s.TextDelta += delta =>
+    }
+
+    /// <summary>세션·차례 이벤트를 받아 대화에 그린다(이벤트는 지금 세션 것만 옴).</summary>
+    private void HookChat()
+    {
+        _ai.StreamOpened += BeginStream;
+        _ai.StreamChanged += ScheduleStreamRender;
+        _ai.StreamClosed += text =>
         {
-            if (!_running || !ReferenceEquals(s, _session)) return;
-            if (_stream is null) BeginStream();
-            _streamText.Append(delta);
-            ScheduleStreamRender();
+            if (_stream is { } view && text.Length > 0) view.SetText(text);
+            _stream = null;
         };
-        s.AssistantText += text =>
+        _ai.Answer += text =>
         {
-            if (!ReferenceEquals(s, _session) || text.Length == 0) return;
             if (_stream is { } view)
             {
                 view.SetText(text);
                 _stream = null;
-                _streamText.Clear();
             }
             else AddItem(Answer(text));
-            Record(new ChatItem { Kind = ChatItemKind.Assistant, Text = text });
         };
-        s.ToolUse += info =>
+        _ai.ToolStarted += (_, call) =>
         {
-            if (!_running || !ReferenceEquals(s, _session)) return;
-            FinishStream();
-            var line = new TextBlock { Text = $"{info.Name}", Foreground = AppTheme.DimTextBrush, FontSize = AppTheme.SmallFontSize, TextWrapping = TextWrapping.Wrap };
-            var item = new ChatItem { Kind = ChatItemKind.Tool, Text = info.Name };
-            Record(item);
-            if (info.Id.Length > 0) _tools[info.Id] = (line, item, Stopwatch.GetTimestamp());
+            var line = new TextBlock { Text = call.Item.Text, Foreground = AppTheme.DimTextBrush, FontSize = AppTheme.SmallFontSize, TextWrapping = TextWrapping.Wrap };
+            _toolLines[call] = line;
             AddItem(ToolRow(line));
         };
-        s.ToolResult += info =>
+        _ai.ToolFinished += (info, call) =>
         {
-            if (!ReferenceEquals(s, _session) || !_tools.Remove(info.ToolUseId, out var tool)) return;
+            if (call is null || !_toolLines.Remove(call, out var line)) return;
             if (info.IsError)
             {
-                tool.Line.Foreground = ErrorBrush;
-                if (info.Text.Length > 0) tool.Line.Text += $" - {info.Text}";
+                line.Foreground = ErrorBrush;
+                if (info.Text.Length > 0) line.Text += $" - {info.Text}";
             }
-            tool.Line.Text += $" ({ChatTurnFooter.Seconds(Stopwatch.GetElapsedTime(tool.Started).TotalSeconds)})";
-            tool.Item.Text = tool.Line.Text;
-            tool.Item.Error = info.IsError;
+            line.Text += $" ({ChatTurnFooter.Seconds(call.Elapsed.TotalSeconds)})";
+            call.Item.Text = line.Text;
+            call.Item.Error = info.IsError;
         };
-        s.TurnCompleted += r =>
+        _ai.TurnEnding += error =>
         {
-            if (!ReferenceEquals(s, _session)) return;
-            string? error = r.IsError
-                ? string.Format(CultureInfo.CurrentCulture, UiStrings.S_ChatWindow_HookSession_E1F3DD4697, string.IsNullOrWhiteSpace(r.Text) ? r.Subtype ?? UiStrings.S_ChatWindow_HookSession_365CF8E859 : r.Text)
-                : null;
-            if (_running) EndTurn(error, r, cancelled: false);
-            else if (error is not null) AddLine(error, error: true);
-            if (r.NeedsLogin) _ = CheckAsync();
+            _clock.Stop();
+            _messages.Children.Remove(_thinking);
+            if (error is not null) AddLine(error, error: true);
         };
-        s.Exited += info =>
+        _ai.TurnEnded += (_, _, footer) =>
         {
-            if (!ReferenceEquals(s, _session)) return;
-            var message = string.Format(CultureInfo.CurrentCulture, UiStrings.S_ChatWindow_HookSession_5674519D81, _provider.Name, info.ExitCode);
-            if (info.StderrTail.Length > 0) message += "\n" + info.StderrTail;
-            if (_running) EndTurn(message, null, cancelled: false);
-            else AddLine(message, error: true);
+            _toolLines.Clear();
+            AddItem(FooterLine(footer));
+            UpdateInputState();
+            // 기다리던 메시지는 이 차례를 다 그린 뒤에 보낸다(멈춤으로 끝났어도 — 방향을 바꾸려고 멈춘 경우가 많음).
+            if (_pending.Count > 0) Dispatcher.UIThread.Post(SendQueued);
         };
-        s.Notice += text => { if (ReferenceEquals(s, _session)) AddLine(text, error: false); };
-        s.McpProblem += text =>
-        {
-            if (ReferenceEquals(s, _session))
-                AddLine(text + "\n" + UiStrings.FormatChat_McpCliPath(path: _cliPath ?? UiStrings.AiStatus_Unknown), error: true);
-        };
-        s.ModelResolved += model =>
-        {
-            if (ReferenceEquals(s, _session) && _provider.RememberResolved(_settings, s.Model, model)) _models.Fill();
-        };
+        _ai.Problem += text => AddLine(text, error: true);
+        _ai.Notice += text => AddLine(text, error: false);
+        _ai.McpProblem += text => AddLine(text, error: true);
+        _ai.LoginLost += () => _ = CheckAsync();
+        _ai.ModelRemembered += () => _models.Fill();
+        _ai.SaveFailed += message => AddLine(message, error: true, record: false);
     }
 
     // ───────────── 보내기·차례 ─────────────
@@ -483,8 +455,8 @@ internal sealed class ToolAiPanel : Border
     /// <summary>입력란의 메시지를 보낸다. 차례가 도는 중이면 대기 줄에 넣고 차례가 끝나면 보낸다.</summary>
     private void Send()
     {
-        if (_session is null || _shutdown) return;
-        if (_running)
+        if (_ai.Session is null || _shutdown) return;
+        if (_ai.IsRunning)
         {
             _pending.AddFromInput();
             return;
@@ -498,7 +470,7 @@ internal sealed class ToolAiPanel : Border
     /// <summary>차례가 끝났으면 대기 줄의 다음 메시지를 보낸다(보내지 못하면 입력란이 비어 있을 때 그리로 되돌림).</summary>
     private void SendQueued()
     {
-        if (_running || _session is null || _shutdown || _pending.TakeNext() is not { } next) return;
+        if (_ai.IsRunning || _ai.Session is null || _shutdown || _pending.TakeNext() is not { } next) return;
         if (!SendMessage(next.Text, next.Attachments) && _imageInput.StoredText().Length == 0 && _imageInput.Attachments.Count == 0)
             _imageInput.Restore(next.Text, next.Attachments);
     }
@@ -506,9 +478,9 @@ internal sealed class ToolAiPanel : Border
     /// <summary>메시지 하나로 새 차례를 연다. 보냈으면 true.</summary>
     private bool SendMessage(string text, IReadOnlyList<ChatAttachment> attachments)
     {
-        if (_session is not { } session) return false;
+        if (_ai.Session is not { } session) return false;
         // 설정에서 CLI 경로를 바꿨으면 다시 확인한다(보내지 않음 — AI 채팅처럼 알리고, 확인 뒤 다시 보냄).
-        if (_cliPath is not null && _cliPath != _provider.Locate(_settings))
+        if (_ai.CliPath is not null && _ai.CliPathChanged)
         {
             AddLine(UiStrings.Chat_CliPathChanged, error: false);
             _ = CheckAsync();
@@ -517,42 +489,16 @@ internal sealed class ToolAiPanel : Border
         session.Model = _models.Current;
         var modelText = ChatImageTokens.ToModel(text);
         var message = _primed || _spec.GuidePrefix is not { } prefix ? modelText : prefix() + modelText;
-        try
+        if (_ai.StartTurn(message, attachments) is { } error)
         {
-            session.Send(message, attachments.Select(a => a.Png).ToList());
-        }
-        catch (Exception ex) when (ex is Win32Exception or IOException or InvalidOperationException or UnauthorizedAccessException)
-        {
-            AddLine(string.Format(CultureInfo.CurrentCulture, UiStrings.S_ChatWindow_Send_E1ACACFBF7, _provider.Command, ex.Message), error: true);
+            AddLine(error, error: true);
             return false;
         }
         _primed = true;
-        if (_chat is null)
-        {
-            var now = DateTime.UtcNow;
-            _chat = new SavedChat
-            {
-                Id = ChatHistoryStore.NewId(),
-                Provider = _provider.Id,
-                Title = ChatImageTokens.WithoutTokens(text).Length > 0 ? ChatHistoryStore.MakeTitle(ChatImageTokens.WithoutTokens(text)) : UiStrings.Chat_History_ImageTitle,
-                CreatedUtc = now,
-                UpdatedUtc = now,
-            };
-            RememberOpen(_chat.Id);
-        }
         _messages.Children.Remove(_history);
+        _ai.RecordUser(text, attachments);
         AddItem(UserBubble(text, [.. attachments.Select(a => (Bitmap?)a.Thumb)]));
-        Record(new ChatItem
-        {
-            Kind = ChatItemKind.User,
-            Text = text,
-            ImageCount = attachments.Count,
-            // 칩 번호와 맞도록 미리보기를 만들지 못한 그림은 빈 글로 자리를 지킨다
-            Images = attachments.Count == 0 ? null : [.. attachments.Select(a => ChatHistoryViews.SavedThumb(a) ?? "")],
-        });
-        _running = true;
-        _tools.Clear();
-        _turnClock.Restart();
+        _toolLines.Clear();
         _messages.Children.Add(_thinking);
         UpdateThinking();
         _clock.Start();
@@ -560,30 +506,7 @@ internal sealed class ToolAiPanel : Border
         return true;
     }
 
-    private void StopTurn()
-    {
-        if (!_running) return;
-        _session?.Cancel();
-        EndTurn(null, null, cancelled: true);
-    }
-
-    /// <summary>차례를 마무리한다: 스트리밍 글을 닫고, 오류가 있으면 보이고, 끝에 멈춤·비용·시간 줄.</summary>
-    private void EndTurn(string? error, TurnResult? result, bool cancelled)
-    {
-        if (!_running) return;
-        _running = false;
-        _clock.Stop();
-        FinishStream();
-        _messages.Children.Remove(_thinking);
-        if (error is not null) AddLine(error, error: true);
-        var footer = ChatTurnFooter.Text(cancelled, result?.CostUsd ?? 0, _turnClock.Elapsed.TotalSeconds);
-        AddItem(FooterLine(footer));
-        Record(new ChatItem { Kind = ChatItemKind.Footer, Text = footer });
-        SaveChat();
-        UpdateInputState();
-        // 기다리던 메시지는 이 차례를 다 그린 뒤에 보낸다(멈춤으로 끝났어도 — 방향을 바꾸려고 멈춘 경우가 많음).
-        if (_pending.Count > 0) Dispatcher.UIThread.Post(SendQueued);
-    }
+    private void StopTurn() => _ai.StopTurn();
 
     /// <summary>
     /// 새 대화: 도는 차례를 멈추고 세션의 대화를 잊는다(다음 메시지에 규칙·API를 다시 붙임). 지금 대화는 저장된 채로 두고 지난 대화 목록을 보인다. 편집기 원문은 그대로.
@@ -592,49 +515,14 @@ internal sealed class ToolAiPanel : Border
     {
         _pending.ClearAll();
         StopTurn();
-        _session?.Reset();
+        _ai.NewChat();
         _primed = false;
-        _chat = null;
-        _items = new List<ChatItem>();
-        RememberOpen(null);
+        _ai.RememberOpen(null);
         ClearTranscript();
         FocusInput();
     }
 
     // ───────────── 저장한 대화 ─────────────
-
-    private void Record(ChatItem item) => _items.Add(item);
-
-    /// <summary>지금 대화를 저장한다(세션 ID·작업 폴더·모델·고친 시각 포함). 넘친 옛 대화는 보관소가 지운다.</summary>
-    private void SaveChat()
-    {
-        if (_chat is not { } chat) return;
-        if (_session is { } s)
-        {
-            chat.Model = s.Model;
-            chat.SessionId = s.SessionId;
-            chat.SessionDirectory = s.SessionDirectory;
-        }
-        chat.UpdatedUtc = DateTime.UtcNow;
-        chat.Items = _items;
-        try
-        {
-            _store.Save(chat);
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
-        {
-            AddLine(UiStrings.FormatChat_History_SaveFailed(message: ex.Message), error: true, record: false);
-        }
-    }
-
-    /// <summary>이 AI에서 마지막으로 보던 대화를 설정에 적는다(null = 새 대화).</summary>
-    private void RememberOpen(string? id)
-    {
-        var map = _spec.LastOpen(_settings);
-        if (id is null) map.Remove(_provider.Id);
-        else map[_provider.Id] = id;
-        _settings.Save();
-    }
 
     /// <summary>
     /// 저장한 대화를 연다: 줄을 다시 그리고, 모델을 그 대화 것으로 고르고, 세션이 있으면 그 CLI 세션을 같은 작업 폴더에서 이어 가게 한다
@@ -644,29 +532,25 @@ internal sealed class ToolAiPanel : Border
     {
         _pending.ClearAll();
         StopTurn();
-        _chat = chat;
-        _items = chat.Items;
+        _ai.OpenChat(chat);
         _stream = null;
-        _streamText.Clear();
-        _tools.Clear();
+        _toolLines.Clear();
         _messages.Children.Clear();
         AddIntro(history: false);
         foreach (var item in chat.Items) RenderSaved(item);
         _models.Select(chat.Model);
-        ResumeChat(chat);
+        ResumeChat();
         AddLine(chat.SessionId is null ? UiStrings.Chat_History_NoSession : UiStrings.EffectMakerAi_HistoryOpened, error: false, record: false);
-        RememberOpen(chat.Id);
+        _ai.RememberOpen(chat.Id);
         FocusInput();
     }
 
-    /// <summary>세션이 <paramref name="chat"/>의 CLI 세션을 이어 가게 한다(세션 ID가 없으면 새 대화 — 다음 메시지에 규칙·API를 붙임).</summary>
-    private void ResumeChat(SavedChat chat)
+    /// <summary>세션이 지금 대화의 CLI 세션을 이어 가게 한다(세션 ID가 없으면 새 대화 — 다음 메시지에 규칙·API를 붙임).</summary>
+    private void ResumeChat()
     {
-        if (_session is not { } s) return;
-        s.Model = _models.Current;
-        if (chat.SessionId is { } id) s.Resume(id, chat.SessionDirectory);
-        else s.Reset();
-        _primed = chat.SessionId is not null;
+        if (_ai.Session is null) return;
+        _ai.ResumeChat(_models.Current);
+        _primed = _ai.Chat?.SessionId is not null;
     }
 
     /// <summary>저장한 줄 하나를 그린다(이 칸이 남기는 종류만).</summary>
@@ -700,15 +584,7 @@ internal sealed class ToolAiPanel : Border
     private void RefreshHistory()
     {
         _history.Children.Clear();
-        List<ChatSummary> chats;
-        try
-        {
-            chats = _store.List(_provider.Id);
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-        {
-            chats = [];
-        }
+        var chats = _ai.ListChats();
         if (chats.Count == 0) return;
         _history.Children.Add(new TextBlock { Text = UiStrings.Chat_History_Title, FontWeight = FontWeight.Bold, Foreground = AppTheme.TextBrush, Margin = new Thickness(2, 0, 0, 2) });
         foreach (var c in chats)
@@ -717,20 +593,13 @@ internal sealed class ToolAiPanel : Border
 
     private void OpenSaved(string id)
     {
-        if (_store.Load(_provider.Id, id) is { } chat) OpenChat(chat);
+        if (_ai.Load(id) is { } chat) OpenChat(chat);
         else RefreshHistory();
     }
 
     private void ToggleFavorite(ChatSummary c)
     {
-        try
-        {
-            _store.SetFavorite(_provider.Id, c.Id, !c.Favorite);
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-        {
-            Ui.Error(this, UiStrings.FormatChat_History_SaveFailed(message: ex.Message));
-        }
+        if (_ai.ToggleFavorite(c) is { } error) Ui.Error(this, error);
         RefreshHistory();
     }
 
@@ -739,7 +608,7 @@ internal sealed class ToolAiPanel : Border
         var title = c.Title.Length > 0 ? c.Title : UiStrings.Chat_History_ImageTitle;
         if (Ui.Ask(this, UiStrings.FormatChat_History_DeleteAsk(title: title), UiStrings.Chat_History_DeleteTitle, MessageButtons.YesNo, MessageIcon.Question)
             != DialogResult.Yes) return;
-        _store.Delete(_provider.Id, c.Id);
+        _ai.Delete(c.Id);
         RefreshHistory();
     }
 
@@ -749,17 +618,17 @@ internal sealed class ToolAiPanel : Border
 
     private void UpdateInputState()
     {
-        bool ready = _session is not null && !_shutdown;
+        bool ready = _ai.Session is not null && !_shutdown;
         // 도는 동안에도 보내기를 둔다(대기 줄에 넣음 — 좁은 칸이라 아이콘만).
-        _stop.IsVisible = _running;
-        _send.Content = _running ? Ui.Icon(VectorIcon.ArrowUp) : Ui.IconLabel(VectorIcon.ArrowUp, UiStrings.S_ChatWindow_ChatTab_CF5843D1B0);
-        _send.Tip(_running ? UiStrings.Chat_SendQueuesTip : "Enter");
+        _stop.IsVisible = _ai.IsRunning;
+        _send.Content = _ai.IsRunning ? Ui.Icon(VectorIcon.ArrowUp) : Ui.IconLabel(VectorIcon.ArrowUp, UiStrings.S_ChatWindow_ChatTab_CF5843D1B0);
+        _send.Tip(_ai.IsRunning ? UiStrings.Chat_SendQueuesTip : "Enter");
         _send.IsEnabled = ready;
         _newChat.IsEnabled = ready;
     }
 
     private void UpdateThinking()
-        => _thinking.Text = UiStrings.FormatEffectMakerAi_Working(seconds: ((int)_turnClock.Elapsed.TotalSeconds).ToString(CultureInfo.CurrentCulture));
+        => _thinking.Text = UiStrings.FormatEffectMakerAi_Working(seconds: ((int)_ai.TurnElapsed.TotalSeconds).ToString(CultureInfo.CurrentCulture));
 
     private void FocusInput() => _imageInput.FocusInput();
 
@@ -784,8 +653,7 @@ internal sealed class ToolAiPanel : Border
     private void ClearTranscript()
     {
         _stream = null;
-        _streamText.Clear();
-        _tools.Clear();
+        _toolLines.Clear();
         _messages.Children.Clear();
         AddIntro();
     }
@@ -808,7 +676,7 @@ internal sealed class ToolAiPanel : Border
             Foreground = error ? ErrorBrush : AppTheme.DimTextBrush,
             FontSize = AppTheme.SmallFontSize,
         });
-        if (record) Record(new ChatItem { Kind = error ? ChatItemKind.Error : ChatItemKind.Notice, Text = text });
+        if (record) _ai.Record(new ChatItem { Kind = error ? ChatItemKind.Error : ChatItemKind.Notice, Text = text });
     }
 
     private static Control ToolRow(TextBlock line) => Ui.Row(Ui.Icon(VectorIcon.Code, 11), line);
@@ -833,11 +701,10 @@ internal sealed class ToolAiPanel : Border
         return view;
     }
 
+    /// <summary>답 글 블록을 새로 연다(앞 블록은 <see cref="AiChatSession.StreamClosed"/>로 이미 닫힘).</summary>
     private void BeginStream()
     {
-        FinishStream();
         _stream = new MarkdownView(MonoFont, OpenLink);
-        _streamText.Clear();
         AddItem(_stream);
     }
 
@@ -849,15 +716,8 @@ internal sealed class ToolAiPanel : Border
         Dispatcher.UIThread.Post(() =>
         {
             _renderPending = false;
-            _stream?.SetText(_streamText.ToString());
+            _stream?.SetText(_ai.StreamText);
         }, DispatcherPriority.Background);
-    }
-
-    private void FinishStream()
-    {
-        if (_stream is { } view && _streamText.Length > 0) view.SetText(_streamText.ToString());
-        _stream = null;
-        _streamText.Clear();
     }
 
     private static void OpenLink(string url) => AiCli.OpenUrl(url);

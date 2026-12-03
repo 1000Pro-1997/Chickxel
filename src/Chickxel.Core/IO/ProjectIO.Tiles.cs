@@ -26,9 +26,9 @@ public static partial class ProjectIO
     }
 
     /// <summary>프로젝트 파일에 적힌 타일셋 경로 → 전체 경로(풀 수 없거나 상대 경로인데 프로젝트 경로를 모르면 null).</summary>
-    private static string? ResolveTilesetPath(string? stored, string? projectPath)
+    private static string? ResolveTilesetPath(string? stored, string? projectPath, LocalPathCipher? cipher)
     {
-        var path = LocalPathCipher.UnprotectCurrent(stored);
+        var path = LocalPathCipher.UnprotectWith(cipher, stored);
         if (string.IsNullOrWhiteSpace(path) || LocalPathCipher.IsProtected(path)) return null;
         if (Path.IsPathRooted(path)) return Path.GetFullPath(path);
         if (projectPath is null || Path.GetDirectoryName(projectPath) is not { Length: > 0 } dir) return null;
@@ -36,10 +36,10 @@ public static partial class ProjectIO
     }
 
     /// <summary>전체 경로인 타일셋 경로만 암호화한다(상대 경로는 그대로).</summary>
-    private static void ProtectTilesetPaths(ProjectDto dto)
+    private static void ProtectTilesetPaths(ProjectDto dto, LocalPathCipher? cipher)
     {
         foreach (var t in dto.Tilesets ?? [])
-            if (t.Path is { } path && Path.IsPathRooted(path)) t.Path = LocalPathCipher.ProtectCurrent(path);
+            if (t.Path is { } path && Path.IsPathRooted(path)) t.Path = LocalPathCipher.ProtectWith(cipher, path);
     }
 
     /// <summary>타일셋 내용과 맵을 ZIP에 쓴다.</summary>
@@ -64,12 +64,13 @@ public static partial class ProjectIO
     /// <summary>
     /// 타일셋과 맵을 읽는다(<see cref="FromDto"/> 뒤). 타일셋 파일이 있으면 파일 내용을, 없거나 읽지 못하면 프로젝트 안 사본을 쓴다.
     /// </summary>
-    private static void ReadTiles(ZipArchive zip, ProjectDto dto, IReadOnlyList<Layer> fileLayers, SpriteProject project, string? projectPath, ICollection<string>? warnings)
+    private static void ReadTiles(ZipArchive zip, ProjectDto dto, IReadOnlyList<Layer> fileLayers, SpriteProject project, string? projectPath, ICollection<string>? warnings,
+        LocalPathCipher? cipher)
     {
         foreach (var r in dto.Tilesets ?? [])
         {
             if (string.IsNullOrWhiteSpace(r.Key)) continue;
-            var source = ResolveTilesetPath(r.Path, projectPath);
+            var source = ResolveTilesetPath(r.Path, projectPath, cipher);
             Tileset? tileset = null;
             if (zip.GetEntry(TilesetEntryName(r.Key)) is { } entry)
             {

@@ -528,18 +528,93 @@ public sealed class AppSettings
         return null;
     }
 
-    /// <summary>설정 파일을 쓴다. 실패하면 false(설정 저장 실패는 작업을 막지 않는다).</summary>
-    public bool Save()
+    /// <summary>
+    /// 설정을 저장한다: 지금 값을 이 스레드에서 JSON으로 떠 두고, 파일 쓰기는 백그라운드에서 한다(임시 파일에 쓴 뒤 바꿔치기).
+    /// 잇달아 부르면 아직 쓰지 못한 것은 마지막 것으로 바뀌고, 쓰기는 한 번에 하나씩만 한다. 실패해도 넘어간다(설정 저장 실패는 작업을 막지 않는다).
+    /// 파일에 다 쓰였기를 기다리려면 <see cref="Flush"/>.
+    /// </summary>
+    public void Save()
     {
+        var snapshot = (FilePath, JsonSerializer.Serialize(this, Options));
+        lock (WriteGate)
+        {
+            _pending = snapshot;
+            if (_writing) return;
+            _writing = true;
+        }
+        Task.Run(WritePending);
+    }
+
+    /// <summary>지금까지 <see cref="Save"/>한 마지막 설정이 파일에 쓰일 때까지 기다린다(앱을 끝낼 때, 파일을 다시 읽기 전에).</summary>
+    public static void Flush() => Flush(Timeout.InfiniteTimeSpan);
+
+    /// <summary>
+    /// <see cref="Flush()"/>와 같되 <paramref name="timeout"/>까지만 기다린다(오류로 끝날 때·OS가 끌 때 — 쓰기 작업이 멈췄어도 묶이지 않게).
+    /// 다 쓰였으면 true.
+    /// </summary>
+    public static bool Flush(TimeSpan timeout)
+    {
+        long deadline = Environment.TickCount64 + (long)timeout.TotalMilliseconds;
+        lock (WriteGate)
+            while (_writing)
+            {
+                if (timeout == Timeout.InfiniteTimeSpan)
+                {
+                    Monitor.Wait(WriteGate);
+                    continue;
+                }
+                long left = deadline - Environment.TickCount64;
+                if (left <= 0) return false;
+                Monitor.Wait(WriteGate, TimeSpan.FromMilliseconds(left));
+            }
+        return true;
+    }
+
+    private static readonly object WriteGate = new();
+    /// <summary>아직 쓰지 못한 마지막 설정(경로, JSON). null = 없음.</summary>
+    private static (string Path, string Json)? _pending;
+    /// <summary>쓰기 작업이 돌고 있는지(<see cref="_pending"/>을 비울 때까지 하나만 돈다).</summary>
+    private static bool _writing;
+
+    /// <summary>쓰기 작업: 남은 설정이 없을 때까지 마지막 것을 꺼내 쓴다. 끝나면(예상하지 못한 예외로 멈춰도) <see cref="Flush"/>를 깨운다.</summary>
+    private static void WritePending()
+    {
+        bool drained = false;
         try
         {
-            Directory.CreateDirectory(Path.GetDirectoryName(FilePath)!);
-            AtomicFile.WriteText(FilePath, JsonSerializer.Serialize(this, Options));
-            return true;
+            while (true)
+            {
+                (string Path, string Json) next;
+                lock (WriteGate)
+                {
+                    if (_pending is not { } pending)
+                    {
+                        _writing = false;
+                        drained = true;
+                        Monitor.PulseAll(WriteGate);
+                        return;
+                    }
+                    next = pending;
+                    _pending = null;
+                }
+                try
+                {
+                    Directory.CreateDirectory(Path.GetDirectoryName(next.Path)!);
+                    AtomicFile.WriteText(next.Path, next.Json);
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                }
+            }
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        finally
         {
-            return false;
+            if (!drained)
+                lock (WriteGate)
+                {
+                    _writing = false;
+                    Monitor.PulseAll(WriteGate);
+                }
         }
     }
 

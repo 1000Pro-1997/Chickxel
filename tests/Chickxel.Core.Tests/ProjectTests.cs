@@ -414,7 +414,7 @@ public class ProjectTests
         using var dir = new TempDir();
         var path = dir.File("hero.chickxel");
         var p = MakeSample();
-        ProjectIO.Save(p, path);
+        ProjectIO.Save(p, path, null);
         Assert.Equal(path, p.Path);
         Assert.False(p.IsDirty);
 
@@ -432,7 +432,7 @@ public class ProjectTests
             Assert.True(PngIO.Load(ms).ContentEquals(p.Flatten(0)));
         }
 
-        var back = ProjectIO.Load(path);
+        var back = ProjectIO.Load(path, null);
         Assert.Equal(path, back.Path);
         Assert.False(back.IsDirty);
         Assert.Equal((8, 8), (back.Width, back.Height));
@@ -455,7 +455,7 @@ public class ProjectTests
                 Assert.Equal(p.GetCel(l, f) is null, back.GetCel(l, f) is null);
         Assert.True(p.GetCel(0, 0)!.ContentEquals(back.GetCel(0, 0)!));
         Assert.Equal(Blue, back.GetCel(1, 2)!.Get(7, 7));
-        Assert.True(ProjectIO.LoadThumbnail(path).ContentEquals(back.Flatten(0)));
+        Assert.True(ProjectIO.LoadThumbnail(path, null).ContentEquals(back.Flatten(0)));
     }
 
     [Fact]
@@ -482,7 +482,7 @@ public class ProjectTests
             p.Export.FileName = Path.Combine(dir.Path, "sheets", "hero_sheet");
             p.Export.PartsFileName = @"C:\work\hero_parts";
         });
-        ProjectIO.Save(p, path);
+        ProjectIO.Save(p, path, null);
         p.ExportedFiles = exported;
         p.IsDirty = true;
 
@@ -510,7 +510,7 @@ public class ProjectTests
         }
 
         shared.Position = 0;
-        var back = ProjectIO.Load(shared);
+        var back = ProjectIO.Load(shared, null);
         Assert.Null(back.Path);
         Assert.Null(back.ExportedFiles);
         Assert.Equal(((string?)null, (string?)"hero_sheet", (string?)"hero_parts"), (back.Export.Folder, back.Export.FileName, back.Export.PartsFileName));
@@ -551,8 +551,7 @@ public class ProjectTests
               "frames": [ {}, { "durationMs": 50 } ],
               "tags": [ { "name": "t", "from": 0, "to": 9 } ] }
             """,
-            ("cels/L0_F1.png", celPng.ToArray()), ("cels/L5_F0.png", celPng.ToArray()), ("cels/L0_F0.png", [1, 2, 3])),
-            warnings);
+            ("cels/L0_F1.png", celPng.ToArray()), ("cels/L5_F0.png", celPng.ToArray()), ("cels/L0_F0.png", [1, 2, 3])), null, warnings);
         Assert.Equal((4, 3), (p.Width, p.Height));
         Assert.Equal(2, p.Frames.Count);
         Assert.Null(p.GetCel(0, 0)); // 손상된 셀 → 빈 셀
@@ -560,14 +559,14 @@ public class ProjectTests
         Assert.Equal((0, 1), (p.Tags[0].From, p.Tags[0].To)); // 범위 밖은 잘림
         Assert.Equal(3, warnings.Count);
 
-        var minimal = ProjectIO.Load(Zip("""{ "version": 1, "width": 2, "height": 2 }"""));
+        var minimal = ProjectIO.Load(Zip("""{ "version": 1, "width": 2, "height": 2 }"""), null);
         Assert.Single(minimal.Layers);
         Assert.Single(minimal.Frames);
 
-        var newer = Assert.Throws<InvalidDataException>(() => ProjectIO.Load(Zip("""{ "version": 99, "width": 2, "height": 2 }""")));
+        var newer = Assert.Throws<InvalidDataException>(() => ProjectIO.Load(Zip("""{ "version": 99, "width": 2, "height": 2 }"""), null));
         Assert.Contains("99", newer.Message);
-        Assert.Throws<InvalidDataException>(() => ProjectIO.Load(new MemoryStream([1, 2, 3, 4])));
-        Assert.Throws<InvalidDataException>(() => ProjectIO.Load(Zip("{ broken")));
+        Assert.Throws<InvalidDataException>(() => ProjectIO.Load(new MemoryStream([1, 2, 3, 4]), null));
+        Assert.Throws<InvalidDataException>(() => ProjectIO.Load(Zip("{ broken"), null));
     }
 
     // ───────────── 내보내기 ─────────────
@@ -665,7 +664,7 @@ public class ProjectTests
         var p = MakeWalkProject();
         p.Export.Engine = ExportEngine.Unity;
 
-        var saved = ProjectIO.SaveWithExport(p, projectPath);
+        var saved = ProjectIO.SaveWithExport(p, null, projectPath);
         var export = Assert.Single(saved.Export!.Frames);
         Assert.Equal(Path.Combine(dir.Path, "Assets", "Art", "hero.png"), export.ImagePath);
         Assert.True(export.MetaWritten);
@@ -680,13 +679,13 @@ public class ProjectTests
 
         // 예전 버전이 남긴 사이드카는 다시 내보낼 때 지운다(열 때 메타보다 먼저 읽혀 낡은 칸을 보여 주므로).
         File.WriteAllText(SidecarIO.GetPath(export.ImagePath), """{"version":1,"slices":[]}""");
-        ProjectIO.SaveWithExport(p);
+        ProjectIO.SaveWithExport(p, null);
         Assert.False(File.Exists(SidecarIO.GetPath(export.ImagePath)));
         Assert.Equal(DocumentInfoSource.UnityMeta, DocumentIO.Load(export.ImagePath).Source);
 
         // 프레임 추가·태그 늘리고 다시 저장 → 같은 이름은 같은 guid·ID
         p.DuplicateFrame(2);
-        ProjectIO.SaveWithExport(p);
+        ProjectIO.SaveWithExport(p, null);
         var meta2 = UnityMeta.Read(export.ImagePath + ".meta");
         Assert.Equal(meta1.Guid, meta2.Guid);
         Assert.Equal(6, meta2.Sprites.Count);
@@ -700,12 +699,12 @@ public class ProjectTests
 
         // 내보내기 끄기
         p.Edit("끄기", ProjectChange.Settings, () => p.Export.ExportOnSave = false);
-        Assert.Null(ProjectIO.SaveWithExport(p).Export);
+        Assert.Null(ProjectIO.SaveWithExport(p, null).Export);
 
         // Unity 밖 + 메타 없음 → 자동이면 메타를 쓰지 않음
         var plain = new SpriteProject(4, 4);
         var plainPath = dir.File("plain.chickxel");
-        var r = Assert.Single(ProjectIO.SaveWithExport(plain, plainPath).Export!.Frames);
+        var r = Assert.Single(ProjectIO.SaveWithExport(plain, null, plainPath).Export!.Frames);
         Assert.False(r.MetaWritten);
         Assert.False(File.Exists(r.ImagePath + ".meta"));
     }
@@ -719,7 +718,7 @@ public class ProjectTests
         p.IsDirty = true;
 
         // 작업 스레드가 쓰는 동안 UI 스레드에서 바뀐 것: 파일에 없는 변경이 있으니 수정됨이 남아야 한다
-        var job = ProjectIO.BeginSave(p, path);
+        var job = ProjectIO.BeginSave(p, null, path);
         p.AddFrame();
         job.Run();
         job.Finish();
@@ -727,7 +726,7 @@ public class ProjectTests
         Assert.Equal(Path.GetFullPath(path), p.Path);
 
         // 바뀐 것이 없으면 꺼진다
-        var again = ProjectIO.BeginSave(p);
+        var again = ProjectIO.BeginSave(p, null);
         again.Run();
         again.Finish();
         Assert.False(p.IsDirty);
@@ -744,25 +743,25 @@ public class ProjectTests
         p.Export.Engine = ExportEngine.Unity;
         p.Edit("형식", ProjectChange.Settings, () => { p.Export.ImageFormat = ExportImageFormat.Jpg; p.Export.JpegQuality = 75; });
 
-        var jpg = Assert.Single(ProjectIO.SaveWithExport(p, projectPath).Export!.Frames);
+        var jpg = Assert.Single(ProjectIO.SaveWithExport(p, null, projectPath).Export!.Frames);
         Assert.Equal(Path.Combine(dir.Path, "Assets", "hero.jpg"), jpg.ImagePath);
         Assert.Equal([0xFF, 0xD8], File.ReadAllBytes(jpg.ImagePath)[..2]);
         Assert.True(jpg.MetaWritten);
         Assert.Equal(5, UnityMeta.Read(jpg.ImagePath + ".meta").Sprites.Count);
         Assert.False(File.Exists(Path.Combine(dir.Path, "Assets", "hero.png")));
 
-        var loaded = ProjectIO.Load(projectPath);
+        var loaded = ProjectIO.Load(projectPath, null);
         Assert.Equal((ExportImageFormat.Jpg, 75), (loaded.Export.ImageFormat, loaded.Export.JpegQuality));
 
         // 소유한 기본 이름 내보내기는 형식이 달라도 프로젝트와 함께 이름이 바뀐다.
         var renamed = Path.Combine(dir.Path, "Assets", "knight.chickxel");
-        ProjectIO.RenameWithOwnedDefaultExport(projectPath, renamed);
+        ProjectIO.RenameWithOwnedDefaultExport(projectPath, renamed, null);
         Assert.True(File.Exists(Path.Combine(dir.Path, "Assets", "knight.jpg")));
         Assert.True(File.Exists(Path.Combine(dir.Path, "Assets", "knight.jpg.meta")));
 
         // TGA는 무손실(알파 포함): 헤더 뒤 첫 픽셀 = 왼쪽 위 BGRA
         p.Edit("형식", ProjectChange.Settings, () => p.Export.ImageFormat = ExportImageFormat.Tga);
-        var tga = Assert.Single(ProjectIO.SaveWithExport(p, renamed).Export!.Frames);
+        var tga = Assert.Single(ProjectIO.SaveWithExport(p, null, renamed).Export!.Frames);
         var bytes = File.ReadAllBytes(tga.ImagePath);
         var expected = ProjectExport.BuildSheet(p, "knight").Image.Get(0, 0);
         Assert.Equal([expected.B, expected.G, expected.R, expected.A], bytes[18..22]);
@@ -783,17 +782,17 @@ public class ProjectTests
             p.Export.PartsFileName = "hero_atlas";
             p.Export.ImageFormat = ExportImageFormat.Tga;
         });
-        ProjectIO.Save(p, projectPath);
+        ProjectIO.Save(p, projectPath, null);
 
-        Assert.Equal([dir.File("hero_sheet.tga"), dir.File("hero_atlas.tga")], ProjectIO.GetRegisteredExportPaths(projectPath));
-        Assert.Equal(projectPath, ProjectImport.FindProjectForImage(dir.File("hero_atlas.tga")));
-        Assert.Equal(projectPath, ProjectImport.FindProjectForImage(dir.File("hero.png"))); // 같은 이름
-        Assert.Null(ProjectImport.FindProjectForImage(dir.File("other.png")));
+        Assert.Equal([dir.File("hero_sheet.tga"), dir.File("hero_atlas.tga")], ProjectIO.GetRegisteredExportPaths(projectPath, null));
+        Assert.Equal(projectPath, ProjectImport.FindProjectForImage(dir.File("hero_atlas.tga"), null));
+        Assert.Equal(projectPath, ProjectImport.FindProjectForImage(dir.File("hero.png"), null)); // 같은 이름
+        Assert.Null(ProjectImport.FindProjectForImage(dir.File("other.png"), null));
 
         p.Edit("끄기", ProjectChange.Settings, () => p.Export.ExportFrames = false);
-        ProjectIO.Save(p, projectPath);
-        Assert.Equal([dir.File("hero_atlas.tga")], ProjectIO.GetRegisteredExportPaths(projectPath));
-        Assert.Null(ProjectImport.FindProjectForImage(dir.File("hero_sheet.tga")));
+        ProjectIO.Save(p, projectPath, null);
+        Assert.Equal([dir.File("hero_atlas.tga")], ProjectIO.GetRegisteredExportPaths(projectPath, null));
+        Assert.Null(ProjectImport.FindProjectForImage(dir.File("hero_sheet.tga"), null));
     }
 
     [Fact]
@@ -803,17 +802,17 @@ public class ProjectTests
         var projectPath = dir.File("hero.gpixel");
         var p = new SpriteProject(4, 4);
         p.Edit("이름", ProjectChange.Settings, () => p.Export.FileName = "hero_sheet");
-        ProjectIO.Save(p, projectPath);
+        ProjectIO.Save(p, projectPath, null);
 
         Assert.Equal(MediaKind.Project, MediaFormats.KindOf(projectPath));
-        Assert.Equal(projectPath, ProjectImport.FindProjectForImage(dir.File("hero.png")));
-        Assert.Equal(projectPath, ProjectImport.FindProjectForImage(dir.File("hero_sheet.png")));
-        Assert.Equal(projectPath, ProjectImport.Analyze(projectPath).ExistingProjectPath);
+        Assert.Equal(projectPath, ProjectImport.FindProjectForImage(dir.File("hero.png"), null));
+        Assert.Equal(projectPath, ProjectImport.FindProjectForImage(dir.File("hero_sheet.png"), null));
+        Assert.Equal(projectPath, ProjectImport.Analyze(projectPath, null).ExistingProjectPath);
 
         // 같은 이름의 새 형식 파일이 있으면 그쪽을 연다.
         var current = dir.File("hero.chickxel");
-        ProjectIO.Save(p, current);
-        Assert.Equal(current, ProjectImport.FindProjectForImage(dir.File("hero.png")));
+        ProjectIO.Save(p, current, null);
+        Assert.Equal(current, ProjectImport.FindProjectForImage(dir.File("hero.png"), null));
     }
 
     [Fact]
@@ -826,15 +825,15 @@ public class ProjectTests
         var newPath = Path.Combine(dir.Path, "Assets", "renamed.chickxel");
         var project = MakeWalkProject();
         project.Export.Engine = ExportEngine.Unity;
-        ProjectIO.SaveWithExport(project, oldPath);
+        ProjectIO.SaveWithExport(project, null, oldPath);
         var oldPng = Path.ChangeExtension(oldPath, ".png");
         var newPng = Path.ChangeExtension(newPath, ".png");
         var guid = UnityMeta.Read(oldPng + ".meta").Guid;
         File.WriteAllText(SidecarIO.GetPath(oldPng), "{}"); // 예전 버전이 남긴 사이드카도 함께 옮긴다
         Assert.Equal([oldPng, oldPng + ".meta", SidecarIO.GetPath(oldPng)],
-            ProjectIO.GetOwnedDefaultExportPaths(oldPath));
+            ProjectIO.GetOwnedDefaultExportPaths(oldPath, null));
 
-        ProjectIO.RenameWithOwnedDefaultExport(oldPath, newPath);
+        ProjectIO.RenameWithOwnedDefaultExport(oldPath, newPath, null);
 
         Assert.False(File.Exists(oldPath));
         Assert.False(File.Exists(oldPng));
@@ -845,7 +844,7 @@ public class ProjectTests
         Assert.True(File.Exists(SidecarIO.GetPath(newPng)));
         Assert.Equal(guid, UnityMeta.Read(newPng + ".meta").Guid);
         Assert.Equal([newPng, newPng + ".meta", SidecarIO.GetPath(newPng)],
-            ProjectIO.GetOwnedDefaultExportPaths(newPath));
+            ProjectIO.GetOwnedDefaultExportPaths(newPath, null));
     }
 
     [Fact]
@@ -854,12 +853,12 @@ public class ProjectTests
         using var dir = new TempDir();
         var oldPath = dir.File("hero.chickxel");
         var newPath = dir.File("renamed.chickxel");
-        ProjectIO.SaveWithExport(new SpriteProject(2, 2), oldPath);
+        ProjectIO.SaveWithExport(new SpriteProject(2, 2), null, oldPath);
         var oldPng = dir.File("hero.png");
         var newPng = dir.File("renamed.png");
         File.WriteAllText(newPng, "other image");
 
-        Assert.Throws<IOException>(() => ProjectIO.RenameWithOwnedDefaultExport(oldPath, newPath));
+        Assert.Throws<IOException>(() => ProjectIO.RenameWithOwnedDefaultExport(oldPath, newPath, null));
 
         Assert.True(File.Exists(oldPath));
         Assert.True(File.Exists(oldPng));
@@ -874,7 +873,7 @@ public class ProjectTests
         using var dir = new TempDir();
         var project = new SpriteProject(2, 2);
         project.Edit("경로", ProjectChange.Settings, () => project.Export.Folder = Path.Combine("없는 폴더", "a", "b"));
-        ProjectIO.SaveWithExport(project, dir.File("hero.chickxel"));
+        ProjectIO.SaveWithExport(project, null, dir.File("hero.chickxel"));
         Assert.True(File.Exists(Path.Combine(dir.Path, "없는 폴더", "a", "b", "hero.png")));
     }
 
@@ -893,7 +892,7 @@ public class ProjectTests
         {
             var project = new SpriteProject(2, 2);
             project.Edit("경로", ProjectChange.Settings, () => project.Export.Folder = folder);
-            var ex = Record.Exception(() => ProjectIO.SaveWithExport(project, dir.File("hero.chickxel")));
+            var ex = Record.Exception(() => ProjectIO.SaveWithExport(project, null, dir.File("hero.chickxel")));
             Assert.True(ex is IOException or UnauthorizedAccessException or ArgumentException, $"{folder}: {ex?.GetType().Name}");
         }
     }
@@ -910,16 +909,16 @@ public class ProjectTests
         var project = new SpriteProject(2, 2);
         project.Edit("경로", ProjectChange.Settings,
             () => { project.Export.Folder = folder; project.Export.FileName = fileName; project.Export.Engine = ExportEngine.Unity; });
-        ProjectIO.SaveWithExport(project, oldPath);
+        ProjectIO.SaveWithExport(project, null, oldPath);
         var custom = ProjectExport.GetExportImagePath(project);
         var meta = File.ReadAllBytes(custom + ".meta");
-        Assert.Empty(ProjectIO.GetOwnedDefaultExportPaths(oldPath));
+        Assert.Empty(ProjectIO.GetOwnedDefaultExportPaths(oldPath, null));
 
-        ProjectIO.RenameWithOwnedDefaultExport(oldPath, newPath);
+        ProjectIO.RenameWithOwnedDefaultExport(oldPath, newPath, null);
 
         Assert.False(File.Exists(oldPath));
         Assert.True(File.Exists(newPath));
-        Assert.Empty(ProjectIO.GetOwnedDefaultExportPaths(newPath));
+        Assert.Empty(ProjectIO.GetOwnedDefaultExportPaths(newPath, null));
         Assert.True(File.Exists(custom));
         Assert.Equal(meta, File.ReadAllBytes(custom + ".meta"));
     }
@@ -930,10 +929,10 @@ public class ProjectTests
         using var dir = new TempDir();
         var oldPath = dir.File("hero.chickxel");
         var newPath = dir.File("renamed.chickxel");
-        ProjectIO.SaveWithExport(new SpriteProject(2, 2), oldPath);
+        ProjectIO.SaveWithExport(new SpriteProject(2, 2), null, oldPath);
         File.WriteAllText(dir.File("renamed.png.meta"), "unrelated");
 
-        Assert.Throws<IOException>(() => ProjectIO.RenameWithOwnedDefaultExport(oldPath, newPath));
+        Assert.Throws<IOException>(() => ProjectIO.RenameWithOwnedDefaultExport(oldPath, newPath, null));
 
         Assert.True(File.Exists(oldPath));
         Assert.True(File.Exists(dir.File("hero.png")));
@@ -949,15 +948,15 @@ public class ProjectTests
         var newPath = dir.File("hero.chickxel");
         var project = new SpriteProject(2, 2);
         project.Edit("메타", ProjectChange.Settings, () => project.Export.Engine = ExportEngine.Unity);
-        ProjectIO.SaveWithExport(project, oldPath);
+        ProjectIO.SaveWithExport(project, null, oldPath);
         var guid = UnityMeta.Read(dir.File("Hero.png.meta")).Guid;
 
-        ProjectIO.RenameWithOwnedDefaultExport(oldPath, newPath);
+        ProjectIO.RenameWithOwnedDefaultExport(oldPath, newPath, null);
 
         Assert.True(File.Exists(newPath));
         Assert.True(File.Exists(dir.File("hero.png")));
         Assert.Equal(guid, UnityMeta.Read(dir.File("hero.png.meta")).Guid);
-        Assert.Equal("hero.png", Path.GetFileName(ProjectIO.GetOwnedDefaultExportPaths(newPath)[0]));
+        Assert.Equal("hero.png", Path.GetFileName(ProjectIO.GetOwnedDefaultExportPaths(newPath, null)[0]));
     }
 
     [Fact]
@@ -968,16 +967,16 @@ public class ProjectTests
         var newPath = dir.File("renamed.chickxel");
         var project = new SpriteProject(2, 2);
         project.Edit("끄기", ProjectChange.Settings, () => project.Export.ExportOnSave = false);
-        ProjectIO.SaveWithExport(project, oldPath);
+        ProjectIO.SaveWithExport(project, null, oldPath);
         var unrelated = dir.File("hero.png");
         File.WriteAllText(unrelated, "user image");
 
-        Assert.Empty(ProjectIO.GetOwnedDefaultExportPaths(oldPath));
-        ProjectIO.RenameWithOwnedDefaultExport(oldPath, newPath);
+        Assert.Empty(ProjectIO.GetOwnedDefaultExportPaths(oldPath, null));
+        ProjectIO.RenameWithOwnedDefaultExport(oldPath, newPath, null);
 
         Assert.True(File.Exists(newPath));
         Assert.Equal("user image", File.ReadAllText(unrelated));
-        Assert.Empty(ProjectIO.GetOwnedDefaultExportPaths(newPath));
+        Assert.Empty(ProjectIO.GetOwnedDefaultExportPaths(newPath, null));
     }
 
     [Fact]
@@ -1015,7 +1014,7 @@ public class ProjectTests
         TestUtil.WriteLegacySidecar(doc, png); // 태그는 예전 사이드카의 애니메이션에서
         var originalMeta = UnityMeta.Read(png + ".meta");
 
-        var opened = ProjectImport.Open(png);
+        var opened = ProjectImport.Open(png, null);
         Assert.True(opened.Imported);
         var p = opened.Project;
         Assert.Equal(dir.File("hero.chickxel"), p.Path);
@@ -1035,7 +1034,7 @@ public class ProjectTests
         Assert.True(p.Flatten(5).ContentEquals(doc.Image.Crop(new Rectangle(16, 32, 16, 32))));
 
         // 저장(.chickxel + 내보내기) → 시트·칸·guid·ID가 원본과 같다
-        ProjectIO.SaveWithExport(p);
+        ProjectIO.SaveWithExport(p, null);
         Assert.True(File.Exists(dir.File("hero.chickxel")));
         var exported = PngIO.Load(png);
         Assert.True(exported.ContentEquals(doc.Image));
@@ -1045,7 +1044,7 @@ public class ProjectTests
             meta.Sprites.Select(s => (s.Name, s.UnityRect, s.Pivot, s.SpriteId, s.InternalId)));
 
         // 이제 PNG를 열면 .chickxel이 열린다
-        var reopened = ProjectImport.Open(png);
+        var reopened = ProjectImport.Open(png, null);
         Assert.False(reopened.Imported);
         Assert.Equal(png, reopened.SourcePngPath);
         Assert.Equal(dir.File("hero.chickxel"), reopened.Project.Path);
@@ -1121,7 +1120,7 @@ public class ProjectTests
         using var dir = new TempDir();
         var png = dir.File("tile.png");
         PngIO.Save(TestUtil.RandomImage(8, 4, opaque: true), png);
-        var r = ProjectImport.Open(png, new SpriteSettings { PixelsPerUnit = 8 });
+        var r = ProjectImport.Open(png, null, new SpriteSettings { PixelsPerUnit = 8 });
         Assert.True(r.Imported);
         Assert.Single(r.Project.Frames);
         Assert.Equal((8, 4), (r.Project.Width, r.Project.Height));

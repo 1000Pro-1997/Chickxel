@@ -34,7 +34,7 @@ foreach (string name in uncovered)
     }
     var project = SpriteProject.FromFrames(frames, Array.Empty<int>(), name);
     string path = Path.Combine(folder, "objects", name + ".chickxel");
-    ProjectIO.Save(project, path);
+    ProjectIO.Save(project, path, null);
     Console.WriteLine($"{name}: {tiles.Length} variants, {width}×{height}");
 }
 

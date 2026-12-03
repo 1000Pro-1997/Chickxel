@@ -293,9 +293,9 @@ public class EffectMovePivotTests
         var p = new SpriteProject(4, 4);
         p.SetLayerEffects(0, [new OutlineEffect(), new ShadowEffect { MovePivot = false }]);
         using var stream = new MemoryStream();
-        ProjectIO.Save(p, stream);
+        ProjectIO.Save(p, stream, null);
         stream.Position = 0;
-        Assert.Equal([true, false], ProjectIO.Load(stream).Layers[0].Effects.Select(e => e.MovePivot));
+        Assert.Equal([true, false], ProjectIO.Load(stream, null).Layers[0].Effects.Select(e => e.MovePivot));
 
         // 모르는 효과도 값을 지킨다
         var unknown = EffectCodec.Read((JsonObject)JsonNode.Parse("""{ "type": "example.unknown", "movePivot": false }""")!);

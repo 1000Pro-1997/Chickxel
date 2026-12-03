@@ -174,9 +174,9 @@ public class EffectColorGradientTests
             ColorGradients = new Dictionary<string, EffectColorGradient> { [nameof(ColorOverlayEffect.Color)] = gradient },
         }]);
         using var stream = new MemoryStream();
-        ProjectIO.Save(project, stream);
+        ProjectIO.Save(project, stream, null);
         stream.Position = 0;
-        var loaded = ProjectIO.Load(stream);
+        var loaded = ProjectIO.Load(stream, null);
         // 열면 색 덮기의 공식 스크립트 — 그라데이션 슬롯은 스크립트 이름(Color → color)
         var stored = Assert.IsType<ScriptEffect>(loaded.Layers[0].Effects[0]).ColorGradients[LegacyEffects.ScriptSlot(nameof(ColorOverlayEffect.Color))];
         Assert.Equal(GradientColorSpace.Hsl, stored.ColorSpace);
@@ -201,9 +201,9 @@ public class EffectColorGradientTests
             ColorGradients = new Dictionary<string, EffectColorGradient> { [slot] = gradient },
         }).ToArray());
         using var stream = new MemoryStream();
-        ProjectIO.Save(project, stream);
+        ProjectIO.Save(project, stream, null);
         stream.Position = 0;
-        Assert.Equal(gradients, ProjectIO.Load(stream).Layers[0].Effects
+        Assert.Equal(gradients, ProjectIO.Load(stream, null).Layers[0].Effects
             .Select(effect => effect.ColorGradients[scriptSlot]));
 
         using (var zip = new System.IO.Compression.ZipArchive(stream, System.IO.Compression.ZipArchiveMode.Update, leaveOpen: true))
@@ -222,7 +222,7 @@ public class EffectColorGradientTests
             root.WriteTo(writer);
         }
         stream.Position = 0;
-        var legacyProject = ProjectIO.Load(stream);
+        var legacyProject = ProjectIO.Load(stream, null);
         var legacy = legacyProject.Layers[0].Effects[0].ColorGradients[scriptSlot];
         Assert.Equal(gradients[0] with { Shape = EffectGradientShape.Linear, Animated = false, Reverse = false, Cycles = 1,
             ColorSpace = GradientColorSpace.Rgb }, legacy);
@@ -231,10 +231,10 @@ public class EffectColorGradientTests
         Assert.Equal((byte)0, legacyMiddle.G);
         Assert.InRange(legacyMiddle.B, 127, 128);
         using var savedAgain = new MemoryStream();
-        ProjectIO.Save(legacyProject, savedAgain);
+        ProjectIO.Save(legacyProject, savedAgain, null);
         savedAgain.Position = 0;
         Assert.Equal(GradientColorSpace.Rgb,
-            ProjectIO.Load(savedAgain).Layers[0].Effects[0].ColorGradients[scriptSlot].ColorSpace);
+            ProjectIO.Load(savedAgain, null).Layers[0].Effects[0].ColorGradients[scriptSlot].ColorSpace);
     }
 
     private static PixelImage Sample(EffectColorGradient gradient, int width = 5, int height = 5,

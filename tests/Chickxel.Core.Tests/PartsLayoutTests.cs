@@ -68,8 +68,8 @@ public class PartsLayoutTests
 
         using var dir = new TempDir();
         var path = dir.File("rig.chickxel");
-        ProjectIO.Save(p, path);
-        var back = ProjectIO.Load(path).Export.Common;
+        ProjectIO.Save(p, path, null);
+        var back = ProjectIO.Load(path, null).Export.Common;
         Assert.Equal((SheetLayout.Grid, GridOrder.ByPart, true), (back.Layout, back.Order, back.PowerOfTwo));
     }
 }

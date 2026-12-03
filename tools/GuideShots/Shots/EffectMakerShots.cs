@@ -449,7 +449,7 @@ internal static class EffectMakerShots
     /// <summary>9: AI 칸을 대본 세션(CLI 없음)으로 열고 짧은 대화 한 차례를 돌려 찍는다. 12: 새 대화를 눌러 지난 대화 목록이 보이는 새 대화 화면.</summary>
     private static void AiPanel(ShotKit k, MainForm main, EffectMakerWindow maker)
     {
-        ShotKit.Call(main, "EnsureMcp", maker);
+        Ui.Wait((Task<Chickxel.App.Ai.McpServer?>)ShotKit.Call(main, "EnsureAiServerAsync", maker)!);
         var mcp = ShotKit.Get<Chickxel.App.Ai.McpServer>(main, "_mcp");
         ShotKit.Set(main, "_closeConfirmed", true);
         var panelType = typeof(EffectMakerWindow).Assembly.GetType("Chickxel.App.Ai.ToolAiPanel")!;
@@ -482,19 +482,17 @@ internal static class EffectMakerShots
         ShotKit.Call(panel, "RefreshHistory");
         var session = new ScriptSession(mcp.Tools)
         {
-            // 도구 줄 끝의 걸린 시간을 그럴듯하게(칸이 도구 시작 시각을 적어 둠)
+            // 도구 줄 끝의 걸린 시간을 그럴듯하게(칸의 대화 진행이 도구 시작 시각을 적어 둠)
             ToolTiming = (id, elapsed) =>
             {
-                var tools = ShotKit.Get<System.Collections.IDictionary>(panel, "_tools");
+                var tools = ShotKit.Get<System.Collections.IDictionary>(ShotKit.Get<object>(panel, "_ai"), "_tools");
                 if (!tools.Contains(id)) return;
-                object entry = tools[id]!;
-                entry.GetType().GetField("Item3")!.SetValue(entry, Stopwatch.GetTimestamp() - (long)(elapsed.TotalSeconds * Stopwatch.Frequency));
-                tools[id] = entry;
+                ShotKit.Set(tools[id]!, "Started", Stopwatch.GetTimestamp() - (long)(elapsed.TotalSeconds * Stopwatch.Frequency));
             },
         };
         ShotKit.Call(panel, "ShowChatWithoutCli", session);
         ShotKit.Set(maker, "_aiPanel", panel);
-        ShotKit.Get<Border>(maker, "_aiHost").Child = panel;
+        ShotKit.Get<Decorator>(maker, "_aiHost").Child = panel;
         aiToggle.IsChecked = true;
         k.Settle(600);
 

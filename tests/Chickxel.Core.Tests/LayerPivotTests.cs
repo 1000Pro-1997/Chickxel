@@ -252,11 +252,11 @@ public class LayerPivotTests
         p.SetPivotLayer(group);
 
         using var ms = new MemoryStream();
-        ProjectIO.Save(p, ms);
+        ProjectIO.Save(p, ms, null);
         ms.Position = 0;
         Assert.Equal(ProjectIO.CurrentVersion, ReadJson(ms)["version"]!.GetValue<int>());
         ms.Position = 0;
-        var back = ProjectIO.Load(ms);
+        var back = ProjectIO.Load(ms, null);
         Assert.Null(back.ConvertedFromVersion);
         Assert.Equal(p.Layers.Select(l => l.Pivot), back.Layers.Select(l => l.Pivot));
         for (int i = 0; i < p.Layers.Count; i++)
@@ -290,7 +290,7 @@ public class LayerPivotTests
         var expected = Enumerable.Range(0, 2).Select(f => p.Flatten(f)).ToList();
 
         var file = Downgrade(p, groups: [p.IndexOf(group)]);
-        var old = ProjectIO.Load(file);
+        var old = ProjectIO.Load(file, null);
         Assert.Equal(4, old.ConvertedFromVersion);
         Assert.Null(old.PivotLayer);
         Assert.Equal(canvas, old.Sprite.DefaultPivot);
@@ -306,7 +306,7 @@ public class LayerPivotTests
 
         // 다시 저장하면 새 형식
         using var ms = new MemoryStream();
-        ProjectIO.Save(old, ms);
+        ProjectIO.Save(old, ms, null);
         ms.Position = 0;
         Assert.Equal(ProjectIO.CurrentVersion, ReadJson(ms)["version"]!.GetValue<int>());
     }
@@ -335,7 +335,7 @@ public class LayerPivotTests
     {
         var p = new SpriteProject(4, 4);
         var file = Rewrite(p, json => json["version"] = ProjectIO.FreeFloorVersion + 1);
-        Assert.Throws<InvalidDataException>(() => ProjectIO.Load(file));
+        Assert.Throws<InvalidDataException>(() => ProjectIO.Load(file, null));
     }
 
     [Fact]
@@ -375,7 +375,7 @@ public class LayerPivotTests
     private static MemoryStream Rewrite(SpriteProject p, Action<JsonNode> change)
     {
         var ms = new MemoryStream();
-        ProjectIO.Save(p, ms);
+        ProjectIO.Save(p, ms, null);
         using (var zip = new ZipArchive(ms, ZipArchiveMode.Update, leaveOpen: true))
         {
             var entry = zip.GetEntry(ProjectIO.ProjectEntryName)!;

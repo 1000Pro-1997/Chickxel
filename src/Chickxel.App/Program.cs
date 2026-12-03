@@ -46,10 +46,16 @@ public sealed record StartupArgs(string? OpenFolder, string? OpenFile, Activatio
 public sealed class App : Application
 {
     public static StartupArgs Args { get; set; } = new(null, null);
-    /// <summary>시작할 때 읽은 설정(화면 언어를 정하려고 창보다 먼저 읽음). 메인 창이 그대로 쓴다.</summary>
-    public static AppSettings Settings { get; set; } = new();
+    /// <summary>시작할 때 읽은 설정(화면 언어를 정하려고 창보다 먼저 읽음 — <see cref="LoadSettings"/>). 메인 창이 그대로 쓴다.</summary>
+    public static AppSettings Settings { get; private set; } = new();
+
+    /// <summary>설정 파일을 읽어 <see cref="Settings"/>로 둔다. 창을 만들기 전 시작할 때만 부른다(앱·가이드 샷).</summary>
+    public static void LoadSettings() => Settings = AppSettings.Load();
+
     /// <summary>창이 닫힌 뒤 앱을 새로 띄울지(화면 언어를 바꾸고 "지금 다시 시작"). 닫기를 취소하면 다시 false.</summary>
     public static bool RestartOnExit { get; set; }
+    /// <summary>프로젝트 파일의 내보내기 경로를 암호화할 이 설치의 열쇠(처음 쓸 때 만듦 — 설정 초기화와 관계없이 남음). 프로젝트 읽기·쓰기에 넘긴다.</summary>
+    public static Chickxel.Core.IO.LocalPathCipher PathCipher { get; } = new(Path.Combine(Platform.AppFolder, "local-path-key.bin"));
 
     public override void Initialize()
     {
@@ -94,10 +100,20 @@ public sealed class App : Application
                     Dispatcher.UIThread.Post(main.Close);
                 });
             desktop.MainWindow = main;
+            // 끝날 때(OS가 끌 때 포함) 백그라운드에서 쓰던 설정·대화를 마저 쓴다 — 끄기를 오래 붙잡지 않게 잠깐만 기다린다.
+            desktop.ShutdownRequested += (_, _) => FlushPending();
+            desktop.Exit += (_, _) => FlushPending();
             AppActivation.Start(this);
             if (Args.Activation is { } activation) AppActivation.Deliver(activation);
         }
         base.OnFrameworkInitializationCompleted();
+    }
+
+    /// <summary>백그라운드에서 쓰던 설정과 밀린 AI 대화 저장을 마저 쓴다(각각 잠깐만 기다림).</summary>
+    private static void FlushPending()
+    {
+        AppSettings.Flush(TimeSpan.FromSeconds(3));
+        Chickxel.Core.IO.ChatSaveQueue.FlushAll(TimeSpan.FromSeconds(3));
     }
 }
 
@@ -117,10 +133,10 @@ static class Program
         // OS가 연결한 주소·파일로 띄워졌는데 이미 켜진 Chickxel이 있으면 그 창에 넘기고 끝낸다(Windows).
         if (App.Args.Activation is { } activation && AppActivation.TryForward(activation)) return 0;
         Platform.MigrateLegacyFolders();
-        // 프로젝트 파일의 내보내기 경로를 암호화할 이 설치의 열쇠(처음 쓸 때 만듦 — 설정 초기화와 관계없이 남음).
-        Chickxel.Core.IO.LocalPathCipher.Current = new Chickxel.Core.IO.LocalPathCipher(Path.Combine(Platform.AppFolder, "local-path-key.bin"));
         ApplyLanguage();
         int exitCode = CrashGuard.Run(BuildAvaloniaApp(), args);
+        // 백그라운드에서 쓰던 설정이 끝나기를 기다린다(다시 띄울 새 앱이 마지막 설정을 읽게).
+        AppSettings.Flush();
         if (App.RestartOnExit) Relaunch();
         return exitCode;
     }
@@ -134,7 +150,7 @@ static class Program
         var languages = Localization.UiLanguage.Available();
         var detected = Localization.UiLanguage.Detect(Localization.UiLanguage.SystemCulture, languages);
         Localization.UiLanguage.Apply(detected);
-        App.Settings = AppSettings.Load();
+        App.LoadSettings();
         if (App.Settings.Language is not { } language || !languages.Any(l => string.Equals(l.Code, language, StringComparison.OrdinalIgnoreCase)))
             App.Settings.Language = detected;
         if (!string.Equals(App.Settings.Language, Localization.UiLanguage.Current, StringComparison.OrdinalIgnoreCase))

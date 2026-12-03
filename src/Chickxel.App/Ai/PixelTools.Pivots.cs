@@ -115,7 +115,7 @@ public sealed partial class PixelTools
 
     private JsonObject SetCanvasPivot(string tool, JsonObject? a)
     {
-        var p = BeginMutation();
+        var p = _editor.BeginMutation();
         var args = ReadPivotArgs(a, p.Frames.Count);
         int? rep = OptInt(a, "representative_layer", -1, p.Layers.Count - 1);
         if (args is null && rep is null) throw new ToolError(UiStrings.Ai_Pivot_CanvasNothing);
@@ -125,7 +125,7 @@ public sealed partial class PixelTools
         int frame = args?.From ?? Ctx.CurrentFrame;
         if (pivotEdit is null && !repChanged)
             return TextResult($"{tool}: {UiStrings.Ai_Pivot_Unchanged} — {CanvasPivotText(p, frame)}");
-        p.Edit(Label(tool), ProjectChange.Frames | ProjectChange.Layers | ProjectChange.Settings, () =>
+        p.Edit(AiEditorCommands.Label(tool), ProjectChange.Frames | ProjectChange.Layers | ProjectChange.Settings, () =>
         {
             pivotEdit?.Invoke();
             if (repChanged) p.SetPivotLayer(representative);

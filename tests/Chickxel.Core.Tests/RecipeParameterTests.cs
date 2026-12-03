@@ -277,8 +277,8 @@ public class RecipeParameterTests
         using var dir = new TempDir();
         string file = dir.File("title.chickxel");
         project.SetLayerEffects(0, changed);
-        ProjectIO.Save(project, file);
-        var reloaded = ProjectIO.Load(file).Layers[0].Effects;
+        ProjectIO.Save(project, file, null);
+        var reloaded = ProjectIO.Load(file, null).Layers[0].Effects;
         Assert.Equal(parameter, reloaded[0].Recipe!.Instance.Parameters[0]);
         Assert.Equal("Bye\nnow", Assert.IsType<TextEffect>(reloaded[0]).Text);
     }
@@ -364,13 +364,13 @@ public class RecipeParameterTests
         project.SetCel(0, 0, Square());
         project.SetLayerEffects(0, store.Catalog.Recipes.Single().Recipe!.Instantiate(project, null));
         string file = dir.File("hero.chickxel");
-        ProjectIO.Save(project, file);
+        ProjectIO.Save(project, file, null);
         var instance = project.Layers[0].Effects[0].Recipe!.Instance;
         var expected = project.Flatten(0).Pixels.ToArray();
 
         foreach (var entry in store.Catalog.All) store.Remove(entry.Id);
         Assert.Empty(store.Catalog.Recipes);
-        var reloaded = ProjectIO.Load(file);
+        var reloaded = ProjectIO.Load(file, null);
         var effects = reloaded.Layers[0].Effects;
         Assert.All(effects, e => Assert.Equal(instance, e.Recipe!.Instance));
         Assert.Equal([0, 1, 2], effects.Select(e => e.Recipe!.Slot).ToArray());
@@ -388,8 +388,8 @@ public class RecipeParameterTests
         Assert.Equal(manual.Flatten(0).Pixels, reloaded.Flatten(0).Pixels);
 
         // 바꾼 값도 저장·다시 열기에 남는다
-        ProjectIO.Save(reloaded, file);
-        var again = ProjectIO.Load(file);
+        ProjectIO.Save(reloaded, file, null);
+        var again = ProjectIO.Load(file, null);
         Assert.Equal(RecipeValue.Of(Red), RecipeInstances.ValueOf(again.Layers[0].Effects, instance, instance.Parameters[0]));
     }
 

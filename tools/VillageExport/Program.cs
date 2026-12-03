@@ -13,7 +13,7 @@ string folder = Path.GetFullPath(args.Length == 0 ? "../CHICKXEL_Village" : args
 string output = Path.GetFullPath("docs/assets/village");
 Directory.CreateDirectory(output);
 var warnings = new List<string>();
-var map = ProjectIO.Load(Path.Combine(folder, "village-unified.chickxel"), warnings);
+var map = ProjectIO.Load(Path.Combine(folder, "village-unified.chickxel"), null, warnings);
 if (warnings.Count > 0) throw new InvalidDataException(string.Join(Environment.NewLine, warnings));
 var layer = map.Layers.Single(l => l.IsTilemap);
 var data = layer.Tiles!;
@@ -407,7 +407,7 @@ Console.WriteLine($"{map.Width}×{map.Height}: {groundDraws.Count} ground, {sort
 Console.WriteLine($"zones: meadow {string.Join(" ", zones.meadow.Select(r => $"[{string.Join(",", r)}]"))}; " +
     $"cave {cave.x},{cave.y} door {caveDoor[0]},{caveDoor[1]}; mine {mine.x},{mine.y} door {mineDoor[0]},{mineDoor[1]}.");
 
-SpriteProject LoadObject(string name) => ProjectIO.Load(Path.Combine(folder, "objects", name + ".chickxel"));
+SpriteProject LoadObject(string name) => ProjectIO.Load(Path.Combine(folder, "objects", name + ".chickxel"), null);
 
 static long Gcd(long a, long b) => b == 0 ? a : Gcd(b, a % b);
 static long Lcm(long a, long b) => a / Gcd(a, b) * b;

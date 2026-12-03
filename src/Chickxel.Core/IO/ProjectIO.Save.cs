@@ -15,10 +15,11 @@ public static partial class ProjectIO
     /// 프로젝트를 저장한다(임시 파일에 쓴 뒤 바꿔치기). 성공하면 <see cref="SpriteProject.Path"/>를 갱신하고
     /// 수정됨 표시를 끈다. 실패하면 예외를 던지고 상태는 그대로다.
     /// </summary>
-    public static void Save(SpriteProject project, string path)
+    /// <param name="cipher">이 컴퓨터의 경로를 암호화할 이 설치의 암호(<see cref="LocalPathCipher"/>). null이면 그대로 쓴다.</param>
+    public static void Save(SpriteProject project, string path, LocalPathCipher? cipher)
     {
         var full = Path.GetFullPath(path);
-        WriteFile(project, full, null);
+        WriteFile(project, full, null, cipher);
         project.Path = full;
         project.IsDirty = false;
         WriteTilesetFiles(project);
@@ -29,7 +30,8 @@ public static partial class ProjectIO
     /// 프로젝트를 아무도 고치지 않는 동안이면 작업 스레드에서 불러도 된다.
     /// </summary>
     /// <param name="stage">진행(단위: 셀 픽셀, 모두 <see cref="CelUnits"/>).</param>
-    internal static void WriteFile(SpriteProject project, string full, WorkStage? stage)
+    /// <param name="cipher">이 컴퓨터의 경로를 암호화할 암호. null이면 그대로.</param>
+    internal static void WriteFile(SpriteProject project, string full, WorkStage? stage, LocalPathCipher? cipher)
     {
         var dir = Path.GetDirectoryName(full);
         if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
@@ -37,7 +39,7 @@ public static partial class ProjectIO
         try
         {
             using (var fs = new FileStream(temp, FileMode.Create, FileAccess.Write, FileShare.None))
-                Save(project, fs, full, stage);
+                Save(project, fs, full, stage, cipher);
             FileReplace.Commit(temp, full);
         }
         finally
@@ -47,7 +49,7 @@ public static partial class ProjectIO
     }
 
     /// <summary>ZIP 내용을 스트림에 쓴다(경로·수정 여부는 바꾸지 않음). 경로를 모르므로 내보내기 기록(<see cref="SpriteProject.ExportedFiles"/>)은 쓰지 않는다.</summary>
-    public static void Save(SpriteProject project, Stream stream) => Save(project, stream, null, null);
+    public static void Save(SpriteProject project, Stream stream, LocalPathCipher? cipher) => Save(project, stream, null, null, cipher);
 
     /// <summary>
     /// 남에게 줄(갤러리에 같이 올릴) <c>.chickxel</c> 내용을 스트림에 쓴다. 프로젝트는 바꾸지 않는다(경로·수정됨·내보내기 기록 그대로).
@@ -62,7 +64,7 @@ public static partial class ProjectIO
         // 셀 목록은 한 번만 모아 진행 몫과 쓰기에 같이 쓴다
         var cels = CelsToWrite(project);
         using var stage = progress?.Begin(CelUnits(cels));
-        Save(project, stream, null, stage, StripLocalPaths, cels);
+        Save(project, stream, null, stage, null, StripLocalPaths, cels);
     }
 
     /// <summary>남에게 줄 파일에서 이 컴퓨터의 경로를 뺀다(<see cref="SaveForSharing"/>).</summary>
@@ -97,34 +99,35 @@ public static partial class ProjectIO
     /// <summary>
     /// 내보내기 폴더·이름(폴더가 붙었을 수 있는 값)을 이 설치의 열쇠로 암호화한다(<see cref="LocalPathCipher"/>). 다른 컴퓨터에서 열면 풀지 못해 기본값이 된다.
     /// </summary>
-    private static void ProtectLocalPaths(ProjectDto dto)
+    private static void ProtectLocalPaths(ProjectDto dto, LocalPathCipher? cipher)
     {
-        ProtectTilesetPaths(dto);
+        ProtectTilesetPaths(dto, cipher);
         if (dto.Export is not { } export) return;
-        export.Folder = LocalPathCipher.ProtectCurrent(export.Folder);
-        export.FileName = LocalPathCipher.ProtectCurrent(export.FileName);
-        export.PartsFileName = LocalPathCipher.ProtectCurrent(export.PartsFileName);
+        export.Folder = LocalPathCipher.ProtectWith(cipher, export.Folder);
+        export.FileName = LocalPathCipher.ProtectWith(cipher, export.FileName);
+        export.PartsFileName = LocalPathCipher.ProtectWith(cipher, export.PartsFileName);
         foreach (var entry in export.Entries ?? [])
         {
             if (entry.Sheet is { } sheet)
             {
-                sheet.Folder = LocalPathCipher.ProtectCurrent(sheet.Folder);
-                sheet.FileName = LocalPathCipher.ProtectCurrent(sheet.FileName);
-                sheet.PartsFileName = LocalPathCipher.ProtectCurrent(sheet.PartsFileName);
+                sheet.Folder = LocalPathCipher.ProtectWith(cipher, sheet.Folder);
+                sheet.FileName = LocalPathCipher.ProtectWith(cipher, sheet.FileName);
+                sheet.PartsFileName = LocalPathCipher.ProtectWith(cipher, sheet.PartsFileName);
             }
-            if (entry.Animation is { } a) a.Path = LocalPathCipher.ProtectCurrent(a.Path);
+            if (entry.Animation is { } a) a.Path = LocalPathCipher.ProtectWith(cipher, a.Path);
         }
     }
 
     /// <summary>ZIP 차례: <c>project.json</c> → 타일셋·맵 → 셀 PNG(<see cref="ProjectCelWriter"/>) → 썸네일.</summary>
     /// <param name="projectPath">저장할 프로젝트 전체 경로(내보내기 기록을 이 파일 기준 상대 경로로 씀). null이면 기록을 쓰지 않는다.</param>
+    /// <param name="cipher">이 컴퓨터의 경로를 암호화할 암호. null이면 그대로.</param>
     /// <param name="adjust">쓰기 전에 <c>project.json</c> 내용을 고친다(남에게 줄 파일). null이면 그대로.</param>
     /// <param name="celList">이미 모은 <see cref="CelsToWrite"/>. null이면 여기서 모은다.</param>
-    private static void Save(SpriteProject project, Stream stream, string? projectPath, WorkStage? stage, Action<ProjectDto>? adjust = null,
-        List<(string Name, PixelImage Cel)>? celList = null)
+    private static void Save(SpriteProject project, Stream stream, string? projectPath, WorkStage? stage, LocalPathCipher? cipher,
+        Action<ProjectDto>? adjust = null, List<(string Name, PixelImage Cel)>? celList = null)
     {
         using var zip = new ZipArchive(stream, ZipArchiveMode.Create, leaveOpen: true);
-        WriteProjectJson(zip, DtoToWrite(project, projectPath, adjust));
+        WriteProjectJson(zip, DtoToWrite(project, projectPath, cipher, adjust));
         WriteTiles(zip, project);
         ProjectCelWriter.Write(zip, celList ?? CelsToWrite(project), stage);
         WriteThumbnail(zip, project);
@@ -133,10 +136,10 @@ public static partial class ProjectIO
     /// <summary>
     /// 쓸 <c>project.json</c> 내용. 이 컴퓨터의 경로는 이 설치의 열쇠로 암호화해 쓴다(남에게 줄 파일은 <paramref name="adjust"/>가 경로를 빼고 이름만 남기므로 그대로).
     /// </summary>
-    private static ProjectDto DtoToWrite(SpriteProject project, string? projectPath, Action<ProjectDto>? adjust)
+    private static ProjectDto DtoToWrite(SpriteProject project, string? projectPath, LocalPathCipher? cipher, Action<ProjectDto>? adjust)
     {
         var dto = ToDto(project, projectPath);
-        if (adjust is null) ProtectLocalPaths(dto);
+        if (adjust is null) ProtectLocalPaths(dto, cipher);
         else adjust(dto);
         return dto;
     }
@@ -215,10 +218,11 @@ public static partial class ProjectIO
     /// 프로젝트 저장 뒤 내보내기가 실패하면 예외가 그대로 올라온다(프로젝트 파일은 이미 저장됨).
     /// 오래 걸리는 쓰기만 작업 스레드에서 하려면 <see cref="BeginSave"/> → <see cref="ProjectSaveJob.Run"/> → <see cref="ProjectSaveJob.Finish"/>로 나눠 부른다.
     /// </summary>
+    /// <param name="cipher">이 컴퓨터의 경로를 암호화할 이 설치의 암호(<see cref="LocalPathCipher"/>). null이면 그대로 쓴다.</param>
     /// <param name="path">저장 경로. null이면 <see cref="SpriteProject.Path"/>.</param>
-    public static ProjectSaveResult SaveWithExport(SpriteProject project, string? path = null)
+    public static ProjectSaveResult SaveWithExport(SpriteProject project, LocalPathCipher? cipher, string? path = null)
     {
-        var job = BeginSave(project, path);
+        var job = BeginSave(project, cipher, path);
         job.Run();
         return job.Finish();
     }
@@ -228,12 +232,13 @@ public static partial class ProjectIO
     /// 프로젝트를 읽기만 하므로 아무도 프로젝트를 고치지 않는 동안 작업 스레드에서 돌려도 되고, 상태 변경(경로·수정됨)과 실패 알림은
     /// <see cref="ProjectSaveJob.Finish"/>가 부르는 스레드에서 한다.
     /// </summary>
+    /// <param name="cipher">이 컴퓨터의 경로를 암호화할 이 설치의 암호(<see cref="LocalPathCipher"/>). null이면 그대로 쓴다.</param>
     /// <param name="path">저장 경로. null이면 <see cref="SpriteProject.Path"/>.</param>
     /// <param name="snapshot">
     /// true면 지금 상태의 사본(<see cref="SnapshotForSave"/>, 셀 픽셀 복사)을 만들어 그것을 쓴다 — <see cref="ProjectSaveJob.Run"/>이 도는 동안
     /// 원래 프로젝트를 계속 고쳐도 된다(자동 저장). 사본만큼 메모리를 잠시 더 쓴다(<see cref="CelBytes"/>).
     /// </param>
-    public static ProjectSaveJob BeginSave(SpriteProject project, string? path = null, bool snapshot = false)
+    public static ProjectSaveJob BeginSave(SpriteProject project, LocalPathCipher? cipher, string? path = null, bool snapshot = false)
     {
         path ??= project.Path ?? throw new InvalidOperationException(Chickxel.Core.Localization.DomainStrings.Document_NoSavePath);
         var full = Path.GetFullPath(path);
@@ -254,8 +259,8 @@ public static partial class ProjectIO
                 planError = ex; // 프로젝트는 저장하고 내보내기 실패로 알린다
             }
         }
-        var source = snapshot ? SnapshotForSave(project, full) : project;
-        return new ProjectSaveJob(project, source, full, previous, plan, planError);
+        var source = snapshot ? SnapshotForSave(project, full, cipher) : project;
+        return new ProjectSaveJob(project, source, full, previous, plan, planError, cipher);
     }
 
     /// <summary>저장할 셀 픽셀의 바이트 수(<see cref="BeginSave"/>의 사본이 더 쓰는 메모리).</summary>
@@ -266,9 +271,9 @@ public static partial class ProjectIO
     /// 원래 프로젝트를 고쳐도 된다. 파일을 쓰고 다시 읽는 것과 같은 길(<see cref="ToDto"/> → <see cref="FromDto"/>)이라 사본을 저장한 결과가
     /// 원래 프로젝트를 저장한 결과와 같다.
     /// </summary>
-    internal static SpriteProject SnapshotForSave(SpriteProject project, string fullPath)
+    internal static SpriteProject SnapshotForSave(SpriteProject project, string fullPath, LocalPathCipher? cipher)
     {
-        var (copy, files) = FromDto(ToDto(project, fullPath), null);
+        var (copy, files) = FromDto(ToDto(project, fullPath), null, cipher);
         var fileLayers = files.Layers;
         var cels = new List<(Layer Layer, Frame Frame, Skin Skin, PixelImage Source)>();
         for (int li = 0; li < project.Layers.Count; li++)

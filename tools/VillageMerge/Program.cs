@@ -14,7 +14,7 @@ string tilesetFile = Path.Combine(folder, "village-unified.chickxel-tileset");
 if (File.Exists(output) || File.Exists(tilesetFile))
     throw new IOException("Unified village already exists; refusing to overwrite edited artwork.");
 var warnings = new List<string>();
-var project = ProjectIO.Load(Path.Combine(folder, "village-local.chickxel"), warnings);
+var project = ProjectIO.Load(Path.Combine(folder, "village-local.chickxel"), null, warnings);
 if (warnings.Count != 0) throw new InvalidDataException(string.Join(Environment.NewLine, warnings));
 if (project.Frames.Count != 1) throw new InvalidDataException("Expected one village frame; refusing to drop animation frames.");
 var terrain = project.Layers.Single(l => l.Tiles?.PrimaryTilesetKey is { } key && project.Tilesets.TryGetValue(key, out var t) && t.CellWidth == 16);
@@ -199,7 +199,7 @@ if (project.AllTilesets.Count != 1)
 try
 {
     TilesetIO.Save(merged, tilesetFile);
-    ProjectIO.Save(project, output);
+    ProjectIO.Save(project, output, null);
 }
 catch
 {

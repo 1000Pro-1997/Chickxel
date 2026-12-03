@@ -269,7 +269,7 @@ public class ReferenceLibraryTests : IDisposable
         var p = SpriteProject.FromImage(Blob(16, Red, Dark));
         p.AddFrame();
         p.SetCel(0, 1, Blob(16, Blue, Dark));
-        ProjectIO.Save(p, _dir.File("anim.chickxel"));
+        ProjectIO.Save(p, _dir.File("anim.chickxel"), null);
         var lib = Open();
         lib.Update("t16.png", null, null, null, "tile", CaptionSources.User);
 

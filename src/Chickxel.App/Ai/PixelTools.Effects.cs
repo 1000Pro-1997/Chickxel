@@ -281,7 +281,7 @@ public sealed partial class PixelTools
 
     private JsonObject GetEffects(JsonObject? a)
     {
-        var p = RequireProject();
+        var p = _editor.RequireProject();
         return TextResult(EffectsJson(p, LayerIndex(a)).ToJsonString(JsonOptions));
     }
 
@@ -318,10 +318,10 @@ public sealed partial class PixelTools
 
     private JsonObject AddEffect(string tool, JsonObject? a)
     {
-        var p = BeginMutation();
+        var p = _editor.BeginMutation();
         int index = LayerIndex(a);
         var layer = p.Layers[index];
-        RequireUnlocked(p, index);
+        AiEditorCommands.RequireUnlocked(p, index);
         var type = OptString(a, "type")?.Trim();
         var presetName = OptString(a, "preset")?.Trim();
         if (string.IsNullOrEmpty(type) == string.IsNullOrEmpty(presetName)) throw new ToolError(UiStrings.Ai_Effect_TypeOrPreset);
@@ -370,7 +370,7 @@ public sealed partial class PixelTools
 
         var list = layer.Effects.ToList();
         list.InsertRange(at, added);
-        p.Edit(Label(tool), ProjectChange.Layers, () => p.SetLayerEffects(index, list));
+        p.Edit(AiEditorCommands.Label(tool), ProjectChange.Layers, () => p.SetLayerEffects(index, list));
         Ctx.SetCurrentLayer(index);
         var indices = added.Count == 1 ? $"{at}" : $"{at}-{at + added.Count - 1}";
         var what = string.Join(", ", added.Select(EffectIdOf));
@@ -379,7 +379,7 @@ public sealed partial class PixelTools
 
     private JsonObject SetEffect(string tool, JsonObject? a)
     {
-        var p = BeginMutation();
+        var p = _editor.BeginMutation();
         int index = LayerIndex(a);
         var layer = p.Layers[index];
         int e = EffectIndex(a, p, index);
@@ -395,7 +395,7 @@ public sealed partial class PixelTools
         if (settings is null && !rangeGiven && enabled is null && clip is null && holdEnd is null && movePivot is null && includeChildren is null && moveTo is null)
             throw new ToolError(UiStrings.Ai_Effect_NothingToChange);
         if (holdEnd is not null && effect is not AnimatedEffect) throw new ToolError(UiStrings.Ai_Effect_HoldEndNotAnimated);
-        RequireUnlocked(p, index);
+        AiEditorCommands.RequireUnlocked(p, index);
 
         var (changed, clamped) = MergeSettings(effect, settings);
         if (rangeGiven) changed = changed with { Frames = range };
@@ -421,7 +421,7 @@ public sealed partial class PixelTools
             Ctx.SetCurrentLayer(index);
             return EffectResult(UiStrings.FormatAi_Effect_Unchanged(tool: tool, effect: e, layer: index) + ClampedNote(clamped), p, index);
         }
-        p.Edit(Label(tool), ProjectChange.Layers, () => p.SetLayerEffects(index, list));
+        p.Edit(AiEditorCommands.Label(tool), ProjectChange.Layers, () => p.SetLayerEffects(index, list));
         Ctx.SetCurrentLayer(index);
         return EffectResult(UiStrings.FormatAi_Effect_Changed(tool: tool, effect: position, type: EffectIdOf(changed), layer: index, name: layer.Name)
                             + ClampedNote(clamped), p, index);
@@ -429,24 +429,24 @@ public sealed partial class PixelTools
 
     private JsonObject RemoveEffect(string tool, JsonObject? a)
     {
-        var p = BeginMutation();
+        var p = _editor.BeginMutation();
         int index = LayerIndex(a);
         var layer = p.Layers[index];
         int e = EffectIndex(a, p, index);
-        RequireUnlocked(p, index);
+        AiEditorCommands.RequireUnlocked(p, index);
         var removed = layer.Effects[e];
         var list = EffectStack.Remove(layer.Effects, new HashSet<int> { e });
-        p.Edit(Label(tool), ProjectChange.Layers, () => p.SetLayerEffects(index, list));
+        p.Edit(AiEditorCommands.Label(tool), ProjectChange.Layers, () => p.SetLayerEffects(index, list));
         Ctx.SetCurrentLayer(index);
         return EffectResult(UiStrings.FormatAi_Effect_Removed(tool: tool, effect: e, type: EffectIdOf(removed), layer: index, name: layer.Name), p, index);
     }
 
     private JsonObject ApplyEffects(string tool, JsonObject? a)
     {
-        var p = BeginMutation();
+        var p = _editor.BeginMutation();
         int index = LayerIndex(a);
         var layer = p.Layers[index];
-        RequireUnlocked(p, index);
+        AiEditorCommands.RequireUnlocked(p, index);
         if (LayerEffectsDialog.CanBake(p, layer) is { Ok: false, Why: { } why }) throw new ToolError(why);
         if (layer.Effects.Count == 0) throw new ToolError(UiStrings.FormatAi_Effect_NoEffects(layer: index, name: layer.Name));
         List<int> chosen;
@@ -465,15 +465,15 @@ public sealed partial class PixelTools
         else chosen = Enumerable.Range(0, layer.Effects.Count).Where(i => layer.Effects[i].Enabled).ToList();
         if (chosen.Count == 0) throw new ToolError(UiStrings.FormatAi_Effect_NoneToBake(layer: index, name: layer.Name));
         // 크기가 넓어지면 자동 배치 부모는 자식을 다시 배치한다
-        if (layer.IsAutoLaidOut) RequireLayoutKeepsLocked(p, layer.Parent!);
-        var result = p.Edit(Label(tool), ProjectChange.Layers | ProjectChange.Pixels, () => p.BakeLayerEffects(index, chosen));
+        if (layer.IsAutoLaidOut) AiEditorCommands.RequireLayoutKeepsLocked(p, layer.Parent!);
+        var result = p.Edit(AiEditorCommands.Label(tool), ProjectChange.Layers | ProjectChange.Pixels, () => p.BakeLayerEffects(index, chosen));
         Ctx.SetCurrentLayer(p.IndexOf(layer));
         return EffectResult($"{tool}: " + LayerEffectsDialog.BakeSummary(result, layer), p, p.IndexOf(layer));
     }
 
     private JsonObject ExpandCanvasForEffects(string tool, JsonObject? a)
     {
-        var p = BeginMutation();
+        var p = _editor.BeginMutation();
         int? only = OptLayer(a);
         var mode = OptEnum(a, "mode", "minimum", "keep_ratio", "keep_center") switch
         {
@@ -495,8 +495,8 @@ public sealed partial class PixelTools
         var plan = p.PlanEffectCanvas(bounds, mode);
         if (plan.IsNone(width, height)) return TextResult(UiStrings.FormatAi_Effect_ExpandNone(tool: tool, width: width, height: height));
         var locked = p.Layers.Where((_, i) => p.IsLayerLocked(i)).ToList();
-        if (locked.Count > 0) throw new ToolError(UiStrings.FormatAi_Locked_ResizeCanvas(layers: LayerList(p, locked)));
-        p.ApplyEffectCanvas(plan, Label(tool));
+        if (locked.Count > 0) throw new ToolError(UiStrings.FormatAi_Locked_ResizeCanvas(layers: AiEditorCommands.LayerList(p, locked)));
+        p.ApplyEffectCanvas(plan, AiEditorCommands.Label(tool));
         return TextResult(UiStrings.FormatAi_Effect_Expanded(tool: tool, oldWidth: width, oldHeight: height, width: plan.Width, height: plan.Height,
             x: plan.OffsetX, y: plan.OffsetY));
     }

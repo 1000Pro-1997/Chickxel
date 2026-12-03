@@ -157,7 +157,7 @@ public class AnimatedEffectTests
         for (int i = 0; i < 4; i++) p.DuplicateFrame(0);
         p.SetLayerEffects(0, [new ShadowEffect()]);
         using var stream = new MemoryStream();
-        ProjectIO.Save(p, stream);
+        ProjectIO.Save(p, stream, null);
         const string stops = """[{ "position": 0, "color": "#FF0000" }, { "position": 0.3, "color": "#00FF00" }, { "position": 1, "color": "#0000FF80" }]""";
         string[] oldJson =
         [
@@ -185,7 +185,7 @@ public class AnimatedEffectTests
             root.WriteTo(writer);
         }
         stream.Position = 0;
-        var loaded = ProjectIO.Load(stream).Layers[0].Effects;
+        var loaded = ProjectIO.Load(stream, null).Layers[0].Effects;
         // 예전 그라데이션 맵을 C# 모델로 읽으면 색 덮기가 되고, 프로젝트로 열면 그 색 덮기의 공식 스크립트가 된다
         var stored = oldJson.Select(json => EffectCodec.ReadStored((System.Text.Json.Nodes.JsonObject)System.Text.Json.Nodes.JsonNode.Parse(json)!)).ToArray();
         Assert.Equal(TestUtil.ConvertedJson(stored), TestUtil.EffectJson(loaded));
@@ -235,9 +235,9 @@ public class AnimatedEffectTests
         var gradient = new EffectColorGradient { Stops = [new(0, Red), new(1, Blue)], Shape = EffectGradientShape.Uniform };
         p.SetLayerEffects(0, [TimeOverlay(gradient), TimeOverlay(gradient with { Easing = EffectEasing.EaseInOut, PingPong = true })]);
         using var stream = new MemoryStream();
-        ProjectIO.Save(p, stream);
+        ProjectIO.Save(p, stream, null);
         stream.Position = 0;
-        var loaded = ProjectIO.Load(stream).Layers[0].Effects;
+        var loaded = ProjectIO.Load(stream, null).Layers[0].Effects;
         // 열면 공식 스크립트 효과 — 그라데이션 슬롯은 스크립트 이름(Color → color)
         Assert.All(loaded, e => Assert.IsType<ScriptEffect>(e));
         Assert.Equal(gradient, loaded[0].ColorGradients[LegacyEffects.ScriptSlot(nameof(ColorOverlayEffect.Color))]);
@@ -512,10 +512,10 @@ public class AnimatedEffectTests
         ];
         p.SetLayerEffects(0, fx);
         using var stream = new MemoryStream();
-        ProjectIO.Save(p, stream);
+        ProjectIO.Save(p, stream, null);
         stream.Position = 0;
         // 열면 같은 설정의 공식 스크립트 효과(그라데이션 사전은 참조로 비교되므로 저장 JSON으로)
-        Assert.Equal(TestUtil.ConvertedJson(fx), TestUtil.EffectJson(ProjectIO.Load(stream).Layers[0].Effects));
+        Assert.Equal(TestUtil.ConvertedJson(fx), TestUtil.EffectJson(ProjectIO.Load(stream, null).Layers[0].Effects));
 
         // 설정이 빠진 효과 = 그 종류의 기본값
         using (var zip = new System.IO.Compression.ZipArchive(stream, System.IO.Compression.ZipArchiveMode.Update, leaveOpen: true))
@@ -533,7 +533,7 @@ public class AnimatedEffectTests
             root.WriteTo(writer);
         }
         stream.Position = 0;
-        Assert.Equal(TestUtil.ConvertedJson([new ExplodeEffect(), new ShineEffect(), new SquashEffect()]), TestUtil.EffectJson(ProjectIO.Load(stream).Layers[0].Effects));
+        Assert.Equal(TestUtil.ConvertedJson([new ExplodeEffect(), new ShineEffect(), new SquashEffect()]), TestUtil.EffectJson(ProjectIO.Load(stream, null).Layers[0].Effects));
 
         // 이전 프로젝트의 공통 세기는 두 축에 동일하게 적용한다.
         var oldSquash = new System.Text.Json.Nodes.JsonObject { ["type"] = "squash", ["amount"] = 35 };
@@ -551,7 +551,7 @@ public class AnimatedEffectTests
         stream.Position = 0;
         var legacy = Assert.IsType<SquashEffect>(EffectCodec.ReadStored(oldSquash));
         Assert.Equal((35, 35), (legacy.WidthAmount, legacy.HeightAmount));
-        Assert.Equal(TestUtil.ConvertedJson([legacy]), TestUtil.EffectJson([ProjectIO.Load(stream).Layers[0].Effects[2]]));
+        Assert.Equal(TestUtil.ConvertedJson([legacy]), TestUtil.EffectJson([ProjectIO.Load(stream, null).Layers[0].Effects[2]]));
     }
 
     [Fact]
@@ -561,7 +561,7 @@ public class AnimatedEffectTests
         var expected = new ExplodeEffect { DistanceX = 27, DistanceY = 27, SpreadX = 73, SpreadY = 73, Fade = false, Seed = 9 };
         p.SetLayerEffects(0, [expected]);
         using var stream = new MemoryStream();
-        ProjectIO.Save(p, stream);
+        ProjectIO.Save(p, stream, null);
         System.Text.Json.Nodes.JsonObject oldExplode;
         using (var zip = new System.IO.Compression.ZipArchive(stream, System.IO.Compression.ZipArchiveMode.Update, leaveOpen: true))
         {
@@ -586,7 +586,7 @@ public class AnimatedEffectTests
         // 예전 공통 거리·퍼짐은 C# 모델로 읽을 때 두 축에 같게 들어가고, 프로젝트로 열면 그 효과의 공식 스크립트(같은 그림)
         var stored = Assert.IsType<ExplodeEffect>(EffectCodec.ReadStored(oldExplode));
         Assert.Equal(expected, stored);
-        var loaded = Assert.IsType<ScriptEffect>(ProjectIO.Load(stream).Layers[0].Effects[0]);
+        var loaded = Assert.IsType<ScriptEffect>(ProjectIO.Load(stream, null).Layers[0].Effects[0]);
         Assert.Equal(TestUtil.ConvertedJson([expected]), TestUtil.EffectJson([loaded]));
         var src = Filled(6, 6, Red);
         var want = At(src, expected, 2, 4).Image;

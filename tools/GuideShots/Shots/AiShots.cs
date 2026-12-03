@@ -1099,7 +1099,7 @@ internal static class AiShots
 
         // ⑤ 켜져 있을 때 상태 표시줄 오른쪽 끝: 외부 AI가 draw_pixels를 막 부른 모습(4초 뒤 흐린 "External AI"로 돌아가는 타이머는 멈춰 둠).
         App.Settings.AiExternalMcp = true;
-        ShotKit.Call(main, "ApplyExternalMcp");
+        Ui.Wait((Task)ShotKit.Call(main, "ApplyExternalMcpAsync")!);
         ShotKit.Call(main, "ShowExternalActivity", "draw_pixels");
         ShotKit.Get<Avalonia.Threading.DispatcherTimer>(main, "_externalIdle").Stop();
         k.Settle(300);

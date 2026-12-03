@@ -259,7 +259,7 @@ public class ExportUnifiedTests
     private static SpriteProject LoadWithLegacyExport(SpriteProject p, string legacyExport, List<string>? warnings = null)
     {
         var ms = new MemoryStream();
-        ProjectIO.Save(p, ms);
+        ProjectIO.Save(p, ms, null);
         ms.Position = 0;
         using (var zip = new ZipArchive(ms, ZipArchiveMode.Update, leaveOpen: true))
         {
@@ -272,7 +272,7 @@ public class ExportUnifiedTests
             w.Write(root.ToJsonString());
         }
         ms.Position = 0;
-        return ProjectIO.Load(ms, warnings);
+        return ProjectIO.Load(ms, null, warnings);
     }
 
     [Fact]

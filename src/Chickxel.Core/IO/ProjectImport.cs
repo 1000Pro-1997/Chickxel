@@ -67,7 +67,8 @@ public static class ProjectImport
     /// <summary>
     /// 이미지를 만든 프로젝트: 같은 이름의 <c>.chickxel</c>(없으면 예전 <c>.gpixel</c>), 없으면 같은 폴더에서 이 이미지를 내보내기로 등록한 프로젝트. 없으면 null.
     /// </summary>
-    public static string? FindProjectForImage(string imagePath)
+    /// <param name="cipher">프로젝트 파일에 암호화해 적은 내보내기 경로를 풀 이 설치의 암호(<see cref="LocalPathCipher"/>). null이면 풀지 않는다.</param>
+    public static string? FindProjectForImage(string imagePath, LocalPathCipher? cipher)
     {
         var full = Path.GetFullPath(imagePath);
         foreach (var extension in SpriteProject.FileExtensions)
@@ -81,7 +82,7 @@ public static class ProjectImport
         {
             foreach (var extension in SpriteProject.FileExtensions)
                 foreach (var project in Directory.EnumerateFiles(dir, "*" + extension))
-                    if (ProjectIO.GetRegisteredExportPaths(project).Contains(full, StringComparer.OrdinalIgnoreCase)) return project;
+                    if (ProjectIO.GetRegisteredExportPaths(project, cipher).Contains(full, StringComparer.OrdinalIgnoreCase)) return project;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
@@ -93,13 +94,14 @@ public static class ProjectImport
     /// 파일을 분석한다: <c>.chickxel</c>이거나 이 이미지를 만든 <c>.chickxel</c>(<see cref="FindProjectForImage"/>)이 있으면 그것을 열 것이라고 알려 주고,
     /// 아니면 PNG(+메타/사이드카)를 읽어 칸 정보를 알려 준다. 읽을 수 없으면 예외.
     /// </summary>
+    /// <param name="cipher">프로젝트 파일에 암호화해 적은 내보내기 경로를 풀 이 설치의 암호. null이면 풀지 않는다.</param>
     /// <param name="defaults">사이드카·메타가 없는 PNG를 가져올 때 쓸 Unity 설정(마지막 PPU 등).</param>
-    public static ImportAnalysis Analyze(string path, SpriteSettings? defaults = null)
+    public static ImportAnalysis Analyze(string path, LocalPathCipher? cipher, SpriteSettings? defaults = null)
     {
         var full = Path.GetFullPath(path);
         if (SpriteProject.IsProjectFile(full))
             return new ImportAnalysis(full, full, null, 0, false, ImportMode.Frames, null);
-        if (FindProjectForImage(full) is { } projectPath)
+        if (FindProjectForImage(full, cipher) is { } projectPath)
             return new ImportAnalysis(full, projectPath, null, 0, false, ImportMode.Frames, null);
 
         var load = DocumentIO.Load(full, defaults);
@@ -112,15 +114,16 @@ public static class ProjectImport
     /// 분석 결과로 프로젝트를 연다(기존 <c>.chickxel</c>이면 그것을, 아니면 <paramref name="mode"/>(null = 추천)로 가져옴).
     /// 가져온 프로젝트의 <see cref="SpriteProject.Path"/>는 PNG 옆 <c>.chickxel</c> 제안 경로이고 수정됨이 아니다.
     /// </summary>
+    /// <param name="cipher">프로젝트 파일에 암호화해 적은 경로를 풀 이 설치의 암호. null이면 풀지 않는다.</param>
     /// <param name="progress">진행(<c>.chickxel</c>을 열 때 셀 풀기).</param>
-    public static ProjectOpenResult Import(ImportAnalysis analysis, ImportMode? mode = null, WorkProgress? progress = null)
+    public static ProjectOpenResult Import(ImportAnalysis analysis, LocalPathCipher? cipher, ImportMode? mode = null, WorkProgress? progress = null)
     {
         var warnings = new List<string>();
         if (analysis.Warning is not null) warnings.Add(analysis.Warning);
         bool pickedPng = !SpriteProject.IsProjectFile(analysis.SourcePath);
         if (analysis.ExistingProjectPath is { } existing)
         {
-            var project = ProjectIO.Load(existing, warnings, progress);
+            var project = ProjectIO.Load(existing, cipher, warnings, progress);
             return new ProjectOpenResult(project, false, pickedPng ? analysis.SourcePath : null, Join(warnings));
         }
         var doc = analysis.Document ?? throw new ArgumentException(Chickxel.Core.Localization.DomainStrings.Import_NoDocument, nameof(analysis));
@@ -135,8 +138,8 @@ public static class ProjectImport
     /// 있으면 그것을 연다. 읽을 수 없으면 예외(<see cref="InvalidDataException"/>, <see cref="IOException"/> 등).
     /// </summary>
     /// <param name="mode">가져올 방식. null이면 추천 방식(칸 크기가 다르면 부위).</param>
-    public static ProjectOpenResult Open(string path, SpriteSettings? defaults = null, ImportMode? mode = null)
-        => Import(Analyze(path, defaults), mode);
+    public static ProjectOpenResult Open(string path, LocalPathCipher? cipher, SpriteSettings? defaults = null, ImportMode? mode = null)
+        => Import(Analyze(path, cipher, defaults), cipher, mode);
 
     /// <summary>칸 크기가 서로 다르면 부위, 아니면 애니메이션 프레임.</summary>
     public static ImportMode SuggestMode(Document doc)

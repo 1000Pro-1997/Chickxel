@@ -905,7 +905,7 @@ internal static class ClipShots
         // 스킨이 하나뿐인 레이어는 프리셋에 담기지 않으므로 스킨을 다 만든 뒤에 저장.
         p.SaveSkinPreset(TileSkins[0]);
         var path = Path.Combine(k.WorkDir, "block" + SpriteProject.FileExtension);
-        ProjectIO.Save(p, path);
+        ProjectIO.Save(p, path, null);
         return path;
     }
 

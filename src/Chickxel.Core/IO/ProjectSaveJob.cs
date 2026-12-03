@@ -15,13 +15,16 @@ public sealed class ProjectSaveJob
     private readonly IReadOnlyList<string>? _previousRecord;
     private readonly ExportPlan? _plan;
     private readonly Exception? _planError;
+    /// <summary>이 컴퓨터의 경로를 암호화할 암호(null이면 그대로).</summary>
+    private readonly LocalPathCipher? _cipher;
     private bool _ran;
     private ExceptionDispatchInfo? _saveError, _exportError;
     private ProjectExportResult? _export;
     /// <summary>준비할 때의 <see cref="SpriteProject.ChangeStamp"/> — 쓰는 동안 바뀌었으면 끝나도 수정됨을 끄지 않는다.</summary>
     private readonly long _stamp;
 
-    internal ProjectSaveJob(SpriteProject project, SpriteProject source, string fullPath, IReadOnlyList<string>? previousRecord, ExportPlan? plan, Exception? planError)
+    internal ProjectSaveJob(SpriteProject project, SpriteProject source, string fullPath, IReadOnlyList<string>? previousRecord, ExportPlan? plan, Exception? planError,
+        LocalPathCipher? cipher)
     {
         _project = project;
         _source = source;
@@ -29,6 +32,7 @@ public sealed class ProjectSaveJob
         _previousRecord = previousRecord;
         _plan = plan;
         _planError = planError;
+        _cipher = cipher;
         _stamp = project.ChangeStamp;
     }
 
@@ -48,7 +52,7 @@ public sealed class ProjectSaveJob
         var export = _plan is null ? null : progress?.Begin(ProjectExport.EstimateWork(_source, _plan));
         try
         {
-            ProjectIO.WriteFile(_source, ProjectPath, save);
+            ProjectIO.WriteFile(_source, ProjectPath, save, _cipher);
         }
         catch (Exception ex)
         {

@@ -214,11 +214,11 @@ public sealed partial class PixelTools
     /// <summary>타일맵 도구의 대상 레이어(<c>layer</c>, 없으면 지금 레이어). 바꾸는 도구면 그리는 중·잠김을 검사한다.</summary>
     private TileTarget TilemapTarget(JsonObject? a, bool mutate)
     {
-        var p = mutate ? BeginMutation() : RequireProject();
+        var p = mutate ? _editor.BeginMutation() : _editor.RequireProject();
         int index = LayerIndex(a);
         var layer = p.Layers[index];
         if (!layer.IsTilemap || layer.Tiles is not { } data) throw new ToolError(UiStrings.FormatAi_Tile_NotTilemap(index: index, name: layer.Name));
-        if (mutate) RequireUnlocked(p, index);
+        if (mutate) AiEditorCommands.RequireUnlocked(p, index);
         var ts = p.TilesetOf(layer) ?? throw new ToolError(UiStrings.Tile_NoTileset);
         return new TileTarget(p, index, layer, data, ts);
     }
@@ -362,7 +362,7 @@ public sealed partial class PixelTools
         }
         if (touched.Count > 0) map = AutoTiler.RefreshAround(ts, map, touched, onlyFilled: false, gridFloor: GridFloor(data));
         if (ReferenceEquals(map, data.Map)) return TextResult($"{tool}: nothing changed on layer {t.Index}");
-        t.Project.SetTileMap(t.Layer, map, Label(tool));
+        t.Project.SetTileMap(t.Layer, map, AiEditorCommands.Label(tool));
         Ctx.SetCurrentLayer(t.Index);
         return TextResult($"{tool}: placed {placed}, erased {erased} on layer {t.Index} \"{t.Layer.Name}\"");
     }
@@ -391,7 +391,7 @@ public sealed partial class PixelTools
             ? AutoTiler.Erase(ts, data.Map, set, cells, gridFloor: grid)
             : AutoTiler.Paint(ts, data.Map, set, cells, f => !data.IsFloorLocked(f), gridFloor: grid);
         if (ReferenceEquals(map, data.Map)) return TextResult($"{tool}: nothing changed on layer {t.Index}");
-        t.Project.SetTileMap(t.Layer, map, Label(tool));
+        t.Project.SetTileMap(t.Layer, map, AiEditorCommands.Label(tool));
         Ctx.SetCurrentLayer(t.Index);
         return TextResult($"{tool}: {(OptBool(a, "erase") == true ? "erased" : "painted")} \"{set.Name}\" on {cells.Distinct().Count()} cells of layer {t.Index}");
     }
@@ -419,7 +419,7 @@ public sealed partial class PixelTools
         }
         if (removed == 0) return TextResult($"{tool}: nothing to remove on layer {t.Index}");
         if (touched.Count > 0) map = AutoTiler.RefreshAround(ts, map, touched, onlyFilled: false, gridFloor: GridFloor(data));
-        t.Project.SetTileMap(t.Layer, map, Label(tool));
+        t.Project.SetTileMap(t.Layer, map, AiEditorCommands.Label(tool));
         return TextResult($"{tool}: removed {removed} tiles from layer {t.Index}");
     }
 
@@ -433,7 +433,7 @@ public sealed partial class PixelTools
         // 잠긴 층은 풀기만 할 수 있다(자유/격자 바꾸기는 잠금을 푼 뒤)
         if (free is not null && t.Data.IsFloorLocked(floor) && locked != false) throw new ToolError(UiStrings.Tile_FloorLocked);
         var p = t.Project;
-        p.Edit(Label(tool), ProjectChange.Layers | ProjectChange.Pixels, () =>
+        p.Edit(AiEditorCommands.Label(tool), ProjectChange.Layers | ProjectChange.Pixels, () =>
         {
             if (locked == false || hidden is not null) p.SetTileFloorState(t.Layer, floor, hidden, locked == false ? false : null);
             if (free is { } f) p.SetTileFloorFreePlacement(t.Layer, floor, f);
@@ -445,14 +445,14 @@ public sealed partial class PixelTools
 
     private JsonObject AddTilemapLayer(string tool, JsonObject? a)
     {
-        var p = BeginMutation();
+        var p = _editor.BeginMutation();
         var name = ReqString(a, "tileset").Trim();
         var tileset = BuiltInTilesets.All.FirstOrDefault(e => string.Equals(e.Id, name, StringComparison.OrdinalIgnoreCase))?.Create()
             ?? (p.Tilesets.TryGetValue(name, out var byKey) ? byKey : p.AllTilesets.FirstOrDefault(s => string.Equals(s.Name, name, StringComparison.Ordinal)))
             ?? throw new ToolError(UiStrings.FormatAi_Tile_UnknownTileset(tileset: name));
         var layerName = OptString(a, "name");
         int? position = OptInt(a, "position", 0, p.Layers.Count);
-        var layer = p.Edit<Layer>(Label(tool), ProjectChange.Layers | ProjectChange.Pixels,
+        var layer = p.Edit<Layer>(AiEditorCommands.Label(tool), ProjectChange.Layers | ProjectChange.Pixels,
             () => p.AddTilemapLayer(tileset, position, string.IsNullOrWhiteSpace(layerName) ? null : layerName.Trim()));
         int index = p.IndexOf(layer);
         Ctx.SetCurrentLayer(index);
@@ -461,14 +461,14 @@ public sealed partial class PixelTools
 
     private JsonObject DeleteLayer(string tool, JsonObject? a)
     {
-        var p = BeginMutation();
+        var p = _editor.BeginMutation();
         int index = ReqIndex(a, "layer", p.Layers.Count, UiStrings.S_PixelTools_OptLayer_44CE7E7287);
-        RequireUnlocked(p, index);
+        AiEditorCommands.RequireUnlocked(p, index);
         var layer = p.Layers[index];
         foreach (var child in p.DescendantsOf(layer))
-            RequireUnlocked(p, p.IndexOf(child));
+            AiEditorCommands.RequireUnlocked(p, p.IndexOf(child));
         if (p.Layers.Count - p.DescendantsOf(layer).Count <= 1) throw new ToolError(UiStrings.Ai_Layer_CannotDeleteLast);
-        p.Edit(Label(tool), ProjectChange.Layers | ProjectChange.Pixels, () => p.DeleteLayer(index));
+        p.Edit(AiEditorCommands.Label(tool), ProjectChange.Layers | ProjectChange.Pixels, () => p.DeleteLayer(index));
         Ctx.SetCurrentLayer(Math.Clamp(index - 1, 0, p.Layers.Count - 1));
         return TextResult($"{tool}: deleted layer {index} \"{layer.Name}\"; {p.Layers.Count} layers left");
     }
@@ -479,7 +479,7 @@ public sealed partial class PixelTools
         if (Arg(a, "x") is null && Arg(a, "y") is null && Arg(a, "width") is null && Arg(a, "height") is null) return null;
         int frame = Frame(a);
         int? source = OptIndex(a, "source_layer", p.Layers.Count, UiStrings.S_PixelTools_OptLayer_44CE7E7287);
-        var image = Source(p, frame, source);
+        var image = AiEditorCommands.Source(p, frame, source);
         var region = Region(a, image.Width, image.Height);
         return image.Crop(region);
     }
@@ -505,7 +505,7 @@ public sealed partial class PixelTools
             DrawOffset = OffsetArg(a, new Point((cw * ts.CellWidth - image.Width) / 2, TileDef.BottomAligned(image.Height, ch, ts.CellHeight).Y)),
             DrawClass = DrawClassOf(OptEnum(a, "draw_class", "ground", "sorted", "overhead") ?? "ground"), PaletteX = px, PaletteY = py,
         };
-        t.Project.EditTileset(Label(tool), ts with { Tiles = [.. ts.Tiles, def] });
+        t.Project.EditTileset(AiEditorCommands.Label(tool), ts with { Tiles = [.. ts.Tiles, def] });
         return TextResult($"{tool}: added tile {id} \"{def.Name}\" ({image.Width}×{image.Height}px drawn at offset ({def.DrawOffset.X},{def.DrawOffset.Y}), {cw}×{ch} cell footprint, floor {floor}) to tileset \"{ts.Name}\"");
     }
 
@@ -544,7 +544,7 @@ public sealed partial class PixelTools
             DrawOffset = OffsetArg(a, image is null ? def.DrawOffset
                 : new Point(def.DrawOffset.X + (def.Image.Width - image.Width) / 2, def.DrawOffset.Y + def.Image.Height - image.Height)),
         };
-        t.Project.EditTileset(Label(tool), ts with { Tiles = [.. ts.Tiles.Select(d => d.Id == id ? next : d)] });
+        t.Project.EditTileset(AiEditorCommands.Label(tool), ts with { Tiles = [.. ts.Tiles.Select(d => d.Id == id ? next : d)] });
         return TextResult($"{tool}: tile {id} \"{next.Name}\" — floor {next.Floor}, {DrawClassName(next.DrawClass)}, {next.Image.Width}×{next.Image.Height}px drawn at offset ({next.DrawOffset.X},{next.DrawOffset.Y}), {next.Width}×{next.Height} cell footprint");
     }
 
@@ -570,7 +570,7 @@ public sealed partial class PixelTools
             })],
         };
         int removed = 0;
-        t.Project.EditTileset(Label(tool), next, (map, offset) =>
+        t.Project.EditTileset(AiEditorCommands.Label(tool), next, (map, offset) =>
         {
             var keep = map.All.Where(c => c.Cell.Tile != offset + id).ToList();
             removed += map.Count - keep.Count;
@@ -660,7 +660,7 @@ public sealed partial class PixelTools
             if (image.GetOpaqueBounds() is { IsEmpty: false } opaque) box = box.IsEmpty ? opaque : Rectangle.Union(box, opaque);
         if (box.IsEmpty) throw new ToolError(UiStrings.TileImage_Empty);
         var next = def.WithFrames([.. frames.Select(f => f.Crop(box))], def.FrameMs) with { DrawOffset = new Point(area.X + box.X, area.Y + box.Y) };
-        t.Project.EditTileset(Label(tool), TilesetEdit.ReplaceTile(ts, next));
+        t.Project.EditTileset(AiEditorCommands.Label(tool), TilesetEdit.ReplaceTile(ts, next));
         return TextResult($"{tool}: changed {changed} pixels; {TileSpaceText(next, ts)}");
     }
 }

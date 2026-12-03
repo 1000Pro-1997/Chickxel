@@ -631,7 +631,7 @@ public class AssetStoreTests
         var expected = Enumerable.Range(0, 2).Select(f => project.Flatten(f).Pixels.ToArray()).ToArray();
         Assert.NotEqual(plain, expected[0]);
         string file = Path.Combine(dir.Path, "hero.chickxel");
-        ProjectIO.Save(project, file);
+        ProjectIO.Save(project, file, null);
 
         void AssertSameRender(SpriteProject p)
         {
@@ -643,12 +643,12 @@ public class AssetStoreTests
         store.Remove(recipe.Id);
         Assert.Empty(store.Catalog.Recipes);
         AssertSameRender(project);
-        var reloaded = ProjectIO.Load(file);
+        var reloaded = ProjectIO.Load(file, null);
         AssertSameRender(reloaded);
         Assert.Equal(AssetSamples.EffectJson(project.Layers[0].Effects), AssetSamples.EffectJson(reloaded.Layers[0].Effects));
         // 같은 상점 ID로 다른 내용의 새 버전을 가져와도 프로젝트는 그대로
         store.Install(Package(dir, "2.0.0", 3), AssetSources.File, _ => ImportChoice.Replace);
-        AssertSameRender(ProjectIO.Load(file));
+        AssertSameRender(ProjectIO.Load(file, null));
     }
 
     // ───────────── 여러 앱 ─────────────

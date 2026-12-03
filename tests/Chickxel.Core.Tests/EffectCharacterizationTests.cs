@@ -187,7 +187,7 @@ public class EffectCharacterizationTests
     {
         var p = Project(SavedKinds());
         using var stream = new MemoryStream();
-        ProjectIO.Save(p, stream);
+        ProjectIO.Save(p, stream, null);
         stream.Position = 0;
         using var zip = new ZipArchive(stream, ZipArchiveMode.Read);
         using var entry = zip.GetEntry(ProjectIO.ProjectEntryName)!.Open();

@@ -156,8 +156,8 @@ public class ProjectMergeTests
         var p = ProjectMerge.Merge([Solid("head", 2, 1, Red), Solid("body", 3, 3, Blue)],
             new MergeOptions(MergeMode.Parent, 5, 5, Anchor.Center, "player"));
         var path = dir.File("player.chickxel");
-        ProjectIO.Save(p, path);
-        var loaded = ProjectIO.Load(path);
+        ProjectIO.Save(p, path, null);
+        var loaded = ProjectIO.Load(path, null);
         Assert.Equal(p.Layers.Select(l => (l.Name, l.Kind, l.PartSize, l.PartOffset, l.Parent?.Name)),
             loaded.Layers.Select(l => (l.Name, l.Kind, l.PartSize, l.PartOffset, l.Parent?.Name)));
         Assert.Equal(p.Flatten(0).Pixels, loaded.Flatten(0).Pixels);

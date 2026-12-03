@@ -69,7 +69,7 @@ public class UnityAssetExportTests
     {
         using var dir = new TempDir();
         var (p, _) = Hero();
-        var result = ProjectIO.SaveWithExport(p, dir.File("hero.chickxel")).Export!;
+        var result = ProjectIO.SaveWithExport(p, null, dir.File("hero.chickxel")).Export!;
         Assert.Equal(["hero.prefab", "hero_idle.anim", "hero_walk.anim", "hero.controller"], result.Engine.Select(r => Path.GetFileName(r.ImagePath)));
         foreach (var r in result.Engine)
         {
@@ -109,7 +109,7 @@ public class UnityAssetExportTests
         Assert.Equal($"{{fileID: 7400000, guid: {Guid(dir.File("hero_walk.anim"))}, type: 2}}", After(controller, "m_Name: walk", "m_Motion:"));
 
         // 설정은 파일에 남는다
-        var loaded = ProjectIO.Load(dir.File("hero.chickxel"));
+        var loaded = ProjectIO.Load(dir.File("hero.chickxel"), null);
         Assert.Equal((true, true), (loaded.Export.WritePrefab, loaded.Export.WriteAnimations));
     }
 
@@ -119,16 +119,16 @@ public class UnityAssetExportTests
         using var dir = new TempDir();
         var (p, _) = Hero();
         var path = dir.File("hero.chickxel");
-        ProjectIO.SaveWithExport(p, path);
+        ProjectIO.SaveWithExport(p, null, path);
         var guid = Guid(dir.File("hero.prefab"));
         var text = File.ReadAllText(dir.File("hero.prefab"));
 
-        ProjectIO.SaveWithExport(p, path);
+        ProjectIO.SaveWithExport(p, null, path);
         Assert.Equal(guid, Guid(dir.File("hero.prefab")));
         Assert.Equal(text, File.ReadAllText(dir.File("hero.prefab")));
 
         p.Export.WriteAnimations = false;
-        var again = ProjectIO.SaveWithExport(p, path).Export!;
+        var again = ProjectIO.SaveWithExport(p, null, path).Export!;
         Assert.Contains(dir.File("hero_walk.anim"), again.Stale);
         Assert.Contains(dir.File("hero.controller"), again.Stale);
         Assert.DoesNotContain("Animator:", File.ReadAllText(dir.File("hero.prefab")));
@@ -149,7 +149,7 @@ public class UnityAssetExportTests
         p.Export.WritePrefab = true;
         p.Export.Engine = ExportEngine.Unity;
         p.Export.WriteAnimations = true;
-        var result = ProjectIO.SaveWithExport(p, dir.File("solo.chickxel")).Export!;
+        var result = ProjectIO.SaveWithExport(p, null, dir.File("solo.chickxel")).Export!;
         Assert.Equal(["solo.prefab", "solo.anim", "solo.controller"], result.Engine.Select(r => Path.GetFileName(r.ImagePath)));
         var sheet = dir.File("solo.png");
         var clip = File.ReadAllText(dir.File("solo.anim"));

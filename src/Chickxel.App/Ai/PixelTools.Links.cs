@@ -58,7 +58,7 @@ public sealed partial class PixelTools
     private int LinkLayer(SpriteProject p, JsonObject? a)
     {
         int layer = LayerIndex(a);
-        RequireUnlocked(p, layer);
+        AiEditorCommands.RequireUnlocked(p, layer);
         return layer;
     }
 
@@ -100,7 +100,7 @@ public sealed partial class PixelTools
 
     private JsonObject LinkCels(string tool, JsonObject? a)
     {
-        var p = BeginMutation();
+        var p = _editor.BeginMutation();
         int layer = LinkLayer(p, a);
         var frames = ReqFrames(a, "frames", p.Frames.Count);
         if (frames.Count < 2) throw new ToolError(UiStrings.Ai_Link_TwoFrames);
@@ -108,7 +108,7 @@ public sealed partial class PixelTools
         int linked = 0;
         bool recolored = false;
         // 바뀐 것이 없으면 편집 안에서 오류를 던져 빈 실행취소 단계를 남기지 않는다
-        p.Edit(Label(tool), ProjectChange.Pixels, () =>
+        p.Edit(AiEditorCommands.Label(tool), ProjectChange.Pixels, () =>
         {
             linked = p.LinkCels(frames.Select(f => (layer, f)));
             if (color is { } c) recolored = p.SetLinkColor(layer, frames[0], c);
@@ -120,11 +120,11 @@ public sealed partial class PixelTools
 
     private JsonObject UnlinkCels(string tool, JsonObject? a)
     {
-        var p = BeginMutation();
+        var p = _editor.BeginMutation();
         int layer = LinkLayer(p, a);
         var frames = ReqFrames(a, "frames", p.Frames.Count);
         UnlinkResult result = default;
-        p.Edit(Label(tool), ProjectChange.Pixels, () =>
+        p.Edit(AiEditorCommands.Label(tool), ProjectChange.Pixels, () =>
         {
             result = p.UnlinkCels(frames.Select(f => (layer, f)));
             if (result.Unlinked == 0) throw new ToolError(UiStrings.Ai_Link_NoneLinked);
@@ -136,12 +136,12 @@ public sealed partial class PixelTools
 
     private JsonObject SetLinkColor(string tool, JsonObject? a)
     {
-        var p = BeginMutation();
+        var p = _editor.BeginMutation();
         int layer = LinkLayer(p, a);
         int frame = ReqIndex(a, "frame", p.Frames.Count, UiStrings.S_PixelTools_SetFrameDuration_D6FFD433A4);
         int color = OptLinkColor(a) ?? throw new ToolError(string.Format(global::System.Globalization.CultureInfo.CurrentCulture, UiStrings.S_PixelTools_ReqInt_27A61716E9, "color"));
         if (!p.IsCelLinked(layer, frame)) throw new ToolError(UiStrings.FormatAi_Link_NotLinked(layer: layer, frame: frame));
-        if (p.LinkMarks(layer)[frame].Color != color) p.Edit(Label(tool), ProjectChange.Pixels, () => p.SetLinkColor(layer, frame, color));
+        if (p.LinkMarks(layer)[frame].Color != color) p.Edit(AiEditorCommands.Label(tool), ProjectChange.Pixels, () => p.SetLinkColor(layer, frame, color));
         Ctx.SetCurrent(layer, frame);
         return TextResult($"{tool}: layer {layer} frame {frame} link = {SpriteProject.LinkColorNames[color]}. {LinksText(p, layer)}");
     }

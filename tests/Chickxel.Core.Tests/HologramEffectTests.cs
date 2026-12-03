@@ -149,10 +149,10 @@ public class HologramEffectTests
         ];
         p.SetLayerEffects(0, fx);
         using var stream = new MemoryStream();
-        ProjectIO.Save(p, stream);
+        ProjectIO.Save(p, stream, null);
         stream.Position = 0;
         // 열면 같은 설정의 공식 스크립트 효과
-        var loaded = ProjectIO.Load(stream).Layers[0].Effects;
+        var loaded = ProjectIO.Load(stream, null).Layers[0].Effects;
         Assert.All(loaded, e => Assert.IsType<ScriptEffect>(e));
         Assert.Equal(TestUtil.ConvertedJson(fx), TestUtil.EffectJson(loaded));
     }

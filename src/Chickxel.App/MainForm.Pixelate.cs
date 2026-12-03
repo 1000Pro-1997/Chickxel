@@ -8,7 +8,7 @@ namespace Chickxel.App;
 
 // AI 그림 픽셀로 정리: AI 메뉴(빈 창 — 창에서 끌어 놓기·붙여 넣기·파일 찾기), 파일 브라우저 우클릭(그 파일) 또는 현재 레이어(AI 메뉴)를 원본으로 창을 열고,
 // 고른 후보를 현재 문서의 새 레이어(ImageDrop — 실행취소 한 단계) 또는 새 문서로 넣는다. 고르면 팔레트 저장·AI 참고 자료·AI 다듬기(채팅에 미리 채움)까지.
-public sealed partial class MainForm
+public sealed partial class MainForm : IPixelateHost
 {
     private PixelateDialog? _pixelate;
 
@@ -86,9 +86,7 @@ public sealed partial class MainForm
             return;
         }
         _pixelate?.CloseForGood();
-        var dlg = new PixelateDialog(_settings, input, _colors.Palettes, canInsertLayer,
-            ApplyPixelate, AskAiAboutCandidates, () => _browser.CurrentFolder ?? _settings.LastFolder, LoadPixelateSource, ReadClipboard,
-            img => PutImageOnClipboard(img, null));
+        var dlg = new PixelateDialog(_settings, input, _colors.Palettes, canInsertLayer, this);
         dlg.Closed += (_, _) => { if (ReferenceEquals(_pixelate, dlg)) _pixelate = null; };
         _pixelate = dlg;
         // 넣기·닫기: 탭 안이면 그리기 화면으로 돌아가고, 닫기는 숨기기(PixelateDialog.OnClosing)라 원본·후보가 남는다
@@ -115,7 +113,15 @@ public sealed partial class MainForm
     Task<string?> Ai.IAiHost.AskUserAsync(string question, IReadOnlyList<string> options, CancellationToken ct)
         => _chat?.AskUserAsync(question, options, ct) ?? Task.FromResult<string?>(null);
 
-    private void ApplyPixelate(PixelateOutcome o)
+    string? IPixelateHost.BrowseFolder => _browser.CurrentFolder ?? _settings.LastFolder;
+
+    PixelateInput? IPixelateHost.LoadPixelateSource(Visual owner, string path) => LoadPixelateSource(owner, path);
+
+    Task<PixelImage?> IPixelateHost.ReadClipboardImageAsync() => ReadClipboardAsync();
+
+    void IPixelateHost.CopyImage(PixelImage image) => PutImageOnClipboard(image, null);
+
+    void IPixelateHost.ApplyPixelate(PixelateOutcome o)
     {
         var frames = o.Result.CommonFrames();
         if (frames.Count == 0) return;
@@ -139,13 +145,16 @@ public sealed partial class MainForm
             }
         }
         ShowMessage(message);
-        if (o.AiTouchUp && !string.IsNullOrWhiteSpace(o.AiPrompt))
-        {
-            ToggleChat();
-            _chat?.SelectProvider(o.AiProvider);
-            _chat?.AttachImage(o.Input.Image, pixelArt: false);
-            _chat?.PrefillInput(o.AiPrompt);
-        }
+        if (o.AiTouchUp && !string.IsNullOrWhiteSpace(o.AiPrompt)) TouchUpWithAi(o);
+    }
+
+    /// <summary>AI 다듬기: 채팅을 열어(MCP 시작을 기다림) 원본을 첨부하고 부탁 글을 채운다(보내지 않음).</summary>
+    private async void TouchUpWithAi(PixelateOutcome o)
+    {
+        if (await OpenChatAsync() is not { } chat) return;
+        chat.SelectProvider(o.AiProvider);
+        chat.AttachImage(o.Input.Image, pixelArt: false);
+        chat.PrefillInput(o.AiPrompt);
     }
 
     /// <summary>
@@ -199,10 +208,9 @@ public sealed partial class MainForm
     }
 
     /// <summary>"AI에게 후보 평가 부탁": 채팅을 열어 원본과 후보 그림을 첨부하고 부탁 글을 채운다(보내지 않음).</summary>
-    private void AskAiAboutCandidates(string provider, string prompt, IReadOnlyList<PixelImage> images)
+    async void IPixelateHost.AskAiAboutCandidates(string provider, string prompt, IReadOnlyList<PixelImage> images)
     {
-        ToggleChat();
-        if (_chat is not { } chat) return;
+        if (await OpenChatAsync() is not { } chat) return;
         chat.SelectProvider(provider);
         for (int i = 0; i < images.Count; i++) chat.AttachImage(images[i], pixelArt: i > 0);
         chat.PrefillInput(prompt);

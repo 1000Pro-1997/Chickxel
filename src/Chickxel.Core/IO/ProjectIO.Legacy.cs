@@ -49,7 +49,7 @@ public static partial class ProjectIO
     /// 자식 셀 = 그 스프라이트의 보이는 레이어 합성. 모든 스프라이트에 원래 칸이 있으면 캔버스 = 원래 시트 크기, 위치 = 원래 칸,
     /// 아니면 왼쪽부터 1px 간격으로 늘어놓는다. 내보내기: 레이어 아틀라스 = 예전 이름, 프레임 시트 = <c>{예전 이름}_frames</c>.
     /// </summary>
-    private static SpriteProject ConvertV1Atlas(ZipArchive zip, ProjectDto dto, ICollection<string>? warnings, string baseName)
+    private static SpriteProject ConvertV1Atlas(ZipArchive zip, ProjectDto dto, ICollection<string>? warnings, string baseName, LocalPathCipher? cipher)
     {
         // 파일의 스프라이트 번호 → 유효한 스프라이트
         var sprites = new List<(SpriteDto Dto, int FileIndex)>();
@@ -111,7 +111,7 @@ public static partial class ProjectIO
         var project = SpriteProject.CreateBlank(canvasW, canvasH);
         var frame = new Frame();
         project.AddFrameRaw(frame);
-        ApplySettings(project, dto);
+        ApplySettings(project, dto, cipher);
         var visible = Enumerable.Range(0, layerCount)
             .Select(i => i < layerDtos.Count ? (layerDtos[i].Visible, (byte)Math.Clamp(layerDtos[i].Opacity, 0, 255)) : (true, (byte)255))
             .ToList();

@@ -118,7 +118,7 @@ public sealed class TrashDialog : DialogBase
             if (!File.Exists(path)) continue;
             try
             {
-                var img = ext == ".png" ? Chickxel.Core.IO.PngIO.Load(path) : Chickxel.Core.IO.ProjectIO.LoadThumbnail(path);
+                var img = ext == ".png" ? Chickxel.Core.IO.PngIO.Load(path) : Chickxel.Core.IO.ProjectIO.LoadThumbnail(path, App.PathCipher);
                 return (img, f);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or ArgumentException

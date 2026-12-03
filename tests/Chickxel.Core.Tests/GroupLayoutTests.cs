@@ -229,9 +229,9 @@ public class GroupLayoutTests
         p.SetChildLayout(g, layout);
         var laidOut = Offsets(a, b, c);
         var path = dir.File("layout.chickxel");
-        ProjectIO.Save(p, path);
+        ProjectIO.Save(p, path, null);
 
-        var back = ProjectIO.Load(path);
+        var back = ProjectIO.Load(path, null);
         var bg = back.Layers.Single(l => l.Name == "rig");
         Assert.Equal(laidOut, new[] { "A", "B", "C" }.Select(n => back.Layers.Single(l => l.Name == n).PartOffset).ToArray());
         Assert.Equal(layout, bg.AutoLayout);

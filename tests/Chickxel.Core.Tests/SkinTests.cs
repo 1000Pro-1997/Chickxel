@@ -252,8 +252,8 @@ public class SkinTests
         // 저장 왕복: 레이어마다 지금 스킨
         p.SetActiveSkin(arm, arm.BaseSkin!);
         var path = dir.File("o.chickxel");
-        ProjectIO.Save(p, path);
-        var back = ProjectIO.Load(path);
+        ProjectIO.Save(p, path, null);
+        var back = ProjectIO.Load(path, null);
         Assert.Equal("knight", back.Layers.Single(l => l.Name == "Head").ActiveSkin!.Name);
         Assert.Equal("기본", back.Layers.Single(l => l.Name == "Arm").ActiveSkin!.Name);
         Assert.True(p.Flatten(0).ContentEquals(back.Flatten(0)));
@@ -291,7 +291,7 @@ public class SkinTests
         static Dictionary<string, string> Entries(SpriteProject project)
         {
             using var ms = new MemoryStream();
-            ProjectIO.Save(project, ms);
+            ProjectIO.Save(project, ms, null);
             ms.Position = 0;
             using var zip = new ZipArchive(ms, ZipArchiveMode.Read);
             return zip.Entries.ToDictionary(e => e.FullName, e =>
@@ -304,7 +304,7 @@ public class SkinTests
         }
 
         var expected = Entries(p);
-        var snapshot = ProjectIO.SnapshotForSave(p, Path.GetFullPath(path));
+        var snapshot = ProjectIO.SnapshotForSave(p, Path.GetFullPath(path), null);
         Assert.Equal(expected, Entries(snapshot));
 
         Paint(p, head, 0, 1, 0, Green);
@@ -322,12 +322,12 @@ public class SkinTests
         p.AddSkin(head, "없음");
         p.SetActiveSkin(head, k);
         var path = dir.File("hero.chickxel");
-        ProjectIO.Save(p, path);
+        ProjectIO.Save(p, path, null);
         using (var zip = ZipFile.OpenRead(path))
             Assert.Contains($"cels/L{p.IndexOf(head)}_F0_S1.png", zip.Entries.Select(e => e.FullName));
 
         var warnings = new List<string>();
-        var back = ProjectIO.Load(path, warnings);
+        var back = ProjectIO.Load(path, null, warnings);
         Assert.Empty(warnings);
         var bHead = back.Layers.Single(l => l.Name == "Head");
         Assert.Equal(["기본", "knight", "없음"], bHead.Skins.Select(s => s.Name));
@@ -357,7 +357,7 @@ public class SkinTests
         }
         old.Position = 0;
         warnings.Clear();
-        var migrated = ProjectIO.Load(old, warnings);
+        var migrated = ProjectIO.Load(old, null, warnings);
         var mg = migrated.Layers[1];
         Assert.True(mg.IsPart && migrated.HasChildren(mg));
         Assert.Equal([Layer.DefaultSkinName], migrated.Layers[0].Skins.Select(s => s.Name));
@@ -436,7 +436,7 @@ public class SkinTests
         p.Export.ExportFrames = false;
         p.Export.WriteSpriteLibrary = true;
         p.Export.Engine = ExportEngine.Unity;
-        var result = ProjectIO.SaveWithExport(p, path).Export!;
+        var result = ProjectIO.SaveWithExport(p, null, path).Export!;
 
         var atlas = Assert.Single(result.Parts);
         Assert.True(atlas.MetaWritten); // Unity Assets 밖이어도 Sprite Library를 쓰면 메타를 쓴다
@@ -485,23 +485,23 @@ public class SkinTests
         // 기록·등록 경로에 .spriteLib(+ .meta)
         Assert.Contains(result.Libraries[0].ImagePath, p.ExportedFiles!);
         Assert.Contains(result.Libraries[0].ImagePath + ".meta", p.ExportedFiles!);
-        Assert.Contains(result.Libraries[1].ImagePath, ProjectIO.GetRegisteredExportPaths(path));
+        Assert.Contains(result.Libraries[1].ImagePath, ProjectIO.GetRegisteredExportPaths(path, null));
 
         // 다시 내보내도 guid 유지, 같은 내용이면 같은 파일
         var text = File.ReadAllText(result.Libraries[1].ImagePath);
-        var again = ProjectIO.SaveWithExport(p, path).Export!;
+        var again = ProjectIO.SaveWithExport(p, null, path).Export!;
         Assert.Equal(guid, UnityMeta.Read(again.Libraries[0].ImagePath + ".meta").Guid);
         Assert.Equal(text, File.ReadAllText(again.Libraries[1].ImagePath));
 
         // 프리셋을 지우면 그 라이브러리는 정리 대상
         p.DeleteSkinPreset(p.SkinPresets.Single());
-        var fewer = ProjectIO.SaveWithExport(p, path).Export!;
+        var fewer = ProjectIO.SaveWithExport(p, null, path).Export!;
         Assert.Equal([dir.File("hero_parts.spriteLib")], fewer.Libraries.Select(r => r.ImagePath));
         Assert.Contains(result.Libraries[1].ImagePath, fewer.Stale);
 
         // 끄면 옛 .spriteLib·.meta는 정리 대상
         p.Export.WriteSpriteLibrary = false;
-        var off = ProjectIO.SaveWithExport(p, path).Export!;
+        var off = ProjectIO.SaveWithExport(p, null, path).Export!;
         Assert.Empty(off.Libraries);
         Assert.Contains(result.Libraries[0].ImagePath, off.Stale);
         Assert.Contains(result.Libraries[0].ImagePath + ".meta", off.Stale);
@@ -524,7 +524,7 @@ public class SkinTests
         p.Export.Engine = ExportEngine.Unity;
         p.Export.Common.Naming = SpriteNaming.ByTag;
         p.Export.Common.Skins = SkinSource.Selected;
-        var libs = ProjectIO.SaveWithExport(p, dir.File("a.chickxel")).Export!.Libraries;
+        var libs = ProjectIO.SaveWithExport(p, null, dir.File("a.chickxel")).Export!.Libraries;
         Assert.Equal(["a_parts.spriteLib", "a_parts@iron.spriteLib"], libs.Select(l => Path.GetFileName(l.ImagePath)));
         var none = MiniYaml.Parse(File.ReadAllText(libs[0].ImagePath))["MonoBehaviour"]!["m_Library"]!.Items.Single()["m_OverrideEntries"]!.Items.Single();
         Assert.Equal("walk_1", none["m_Name"]!.Text);

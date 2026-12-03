@@ -340,14 +340,7 @@ public sealed partial class ModelImportDialog : DialogBase
         _player.Tick += (_, _) => _frame.Value = _frame.Value >= _frame.Maximum ? 0 : _frame.Value + 1;
 
         Load(_lastRender, _lastFrames);
-        try
-        {
-            _userPresets = ModelPresets.Load(PresetPath);
-        }
-        catch (Exception ex) when (ex is InvalidDataException or IOException or UnauthorizedAccessException)
-        {
-            Opened += (_, _) => Ui.Warn(this, ex.Message);
-        }
+        _userPresets = PresetWorkflow.Load(this, () => ModelPresets.Load(PresetPath));
         FillPresets(null);
         _preset.SelectionChanged += (_, _) =>
         {
@@ -718,48 +711,29 @@ public sealed partial class ModelImportDialog : DialogBase
         _syncing = false;
     }
 
-    /// <summary>지금 값을 이름 붙여 저장한다(같은 이름의 저장한 프리셋은 덮어씀, 기본 제공 이름은 쓸 수 없음).</summary>
+    /// <summary>지금 값을 이름 붙여 저장한다(같은 이름의 저장한 프리셋은 덮어씀, 기본 제공 이름은 알리고 다시 물음).</summary>
     private void SavePreset()
     {
         string suggestion = _preset.SelectedItem is ComboBoxItem { Tag: ModelPreset { BuiltIn: false } current } ? current.Name : "";
-        if (InputDialog.Ask(this, UiStrings.Model_PresetSave, UiStrings.Model_PresetName, suggestion, _userPresets.Select(p => p.Name)) is not { } name) return;
-        if (ModelPresets.BuiltIns.Any(b => b.Name == name))
-        {
-            Ui.Warn(this, UiStrings.Model_PresetBuiltInName);
-            return;
-        }
+        if (PresetWorkflow.AskName(this, UiStrings.Model_PresetSave, UiStrings.Model_PresetName, suggestion,
+                n => ModelPresets.BuiltIns.Any(b => b.Name == n) ? UiStrings.Model_PresetBuiltInName : null, _userPresets.Select(p => p.Name)) is not { } name) return;
         var preset = new ModelPreset { Name = name, Render = RenderSettings, Frames = FrameOptions with { Animation = 0 } };
-        var list = _userPresets.Where(p => p.Name != name).Append(preset).ToList();
-        try
-        {
-            ModelPresets.Save(PresetPath, list);
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-        {
-            Ui.Error(this, ex.Message);
-            return;
-        }
-        _userPresets = list;
-        FillPresets(name);
+        StorePresets(_userPresets.Where(p => p.Name != name).Append(preset).ToList(), name);
     }
 
     private void DeletePreset()
     {
         if (_preset.SelectedItem is not ComboBoxItem { Tag: ModelPreset { BuiltIn: false } current }) return;
-        if (Ui.Ask(this, UiStrings.FormatModel_PresetDeleteAsk(name: current.Name), UiStrings.Model_PresetDelete, MessageButtons.YesNo, MessageIcon.Question)
-            != DialogResult.Yes) return;
-        var list = _userPresets.Where(p => p.Name != current.Name).ToList();
-        try
-        {
-            ModelPresets.Save(PresetPath, list);
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-        {
-            Ui.Error(this, ex.Message);
-            return;
-        }
+        if (!PresetWorkflow.ConfirmDelete(this, UiStrings.FormatModel_PresetDeleteAsk(name: current.Name), UiStrings.Model_PresetDelete)) return;
+        StorePresets(_userPresets.Where(p => p.Name != current.Name).ToList(), null);
+    }
+
+    /// <summary>저장한 프리셋 목록을 파일에 쓰고(못 쓰면 알리고 그대로 둠) 목록 칸을 다시 채운다(<paramref name="select"/>를 고른 채로).</summary>
+    private void StorePresets(List<ModelPreset> list, string? select)
+    {
+        if (!PresetWorkflow.TrySave(this, () => ModelPresets.Save(PresetPath, list))) return;
         _userPresets = list;
-        FillPresets(null);
+        FillPresets(select);
     }
 
     private void PickOutlineColor()

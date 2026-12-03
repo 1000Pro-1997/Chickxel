@@ -467,7 +467,7 @@ internal static class PartsShots
                 p.Export.Common.Naming = SpriteNaming.FrameNumber;
             });
         });
-        ProjectIO.SaveWithExport(ProjectIO.Load(src), src);
+        ProjectIO.SaveWithExport(ProjectIO.Load(src, null), null, src);
         var png = Directory.GetFiles(outDir, "*.png").First();
         App.Settings.BottomHeight = 330;
         App.Settings.FilesVisible = false;

@@ -191,7 +191,7 @@ internal static class ChatImages
         }
         actions.Children.Add(Ui.Button(VectorIcon.Copy, UiStrings.Preview_Menu_CopyImage, (_, _) =>
         {
-            if (ToPixelImage(image) is { } img) ImageActions.Copy(anchor, img);
+            if (ToPixelImage(image) is { } img) _ = ImageActions.CopyAsync(anchor, img);
             flyout.Hide();
         }));
         actions.Children.Add(Ui.Button(VectorIcon.Download, UiStrings.Image_SaveMenu, (_, _) =>

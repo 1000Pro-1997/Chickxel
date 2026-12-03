@@ -66,7 +66,7 @@ public sealed class LegacyEffectMigrationTests
     private static MemoryStream Save(SpriteProject p)
     {
         var stream = new MemoryStream();
-        ProjectIO.Save(p, stream);
+        ProjectIO.Save(p, stream, null);
         stream.Position = 0;
         return stream;
     }
@@ -90,7 +90,7 @@ public sealed class LegacyEffectMigrationTests
         stream.Position = 0;
 
         var warnings = new List<string>();
-        var loaded = ProjectIO.Load(stream, warnings);
+        var loaded = ProjectIO.Load(stream, null, warnings);
         Assert.Empty(warnings);
         var input = new EffectParity.Input("player", [Sprite()]);
         for (int i = 0; i < expected.Count; i++)
@@ -121,7 +121,7 @@ public sealed class LegacyEffectMigrationTests
         var table = json["scripts"]!.AsObject();
         Assert.Equal(OfficialEffects.Ids.Select(OfficialEffects.HashOf).Order(StringComparer.Ordinal), table.Select(p => p.Key).Order(StringComparer.Ordinal));
         saved.Position = 0;
-        var again = ProjectIO.Load(saved);
+        var again = ProjectIO.Load(saved, null);
         // 그라데이션 사전은 읽을 때마다 새 값이라 저장 JSON으로 비교
         for (int i = 0; i < expected.Count; i++)
             Assert.Equal(loaded.Layers[i].Effects.Select(e => EffectCodec.Write(e).ToJsonString()), again.Layers[i].Effects.Select(e => EffectCodec.Write(e).ToJsonString()));

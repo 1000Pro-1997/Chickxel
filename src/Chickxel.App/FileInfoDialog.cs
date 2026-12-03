@@ -132,7 +132,7 @@ public sealed class FileInfoDialog : DialogBase
         project = null;
         try
         {
-            var p = ProjectIO.Load(path);
+            var p = ProjectIO.Load(path, App.PathCipher);
             project = p;
             var rows = new List<(string, string)>
             {

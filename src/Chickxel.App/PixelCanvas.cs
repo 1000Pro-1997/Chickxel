@@ -2820,10 +2820,8 @@ public sealed partial class PixelCanvas : Control
 
     private void BeginPixelStroke(ToolKind tool, MouseButton button, Point start)
     {
-        _ctx.CommitFloating();
+        var img = _ctx.BeginCelEdit()!;
         _shapeVector = null;
-        _ctx.BeginStroke();
-        var img = _ctx.EditImage!;
         _strokeBase = img.Clone();
         _strokeTool = tool;
         _strokeShape = _ctx.ShapeStyle;
@@ -3448,9 +3446,7 @@ public sealed partial class PixelCanvas : Control
             Message?.Invoke(this, UiStrings.S_PixelCanvas_BeginMoveLayer_95920E31EA);
             return;
         }
-        _ctx.CommitFloating();
-        _ctx.BeginStroke();
-        _strokeBase = _ctx.EditImage!.Clone();
+        _strokeBase = _ctx.BeginCelEdit()!.Clone();
         // 일반 레이어(순환 끔): 캔버스 밖 그림까지 통째로 옮겨 보인다(놓으면 밖으로 나간 픽셀도 남음). 캔버스 밖 그림이 없으면 셀 사본 그대로.
         _moveFull = null;
         if (!_ctx.MoveWrap && _ctx.Project is { } p && p.Layers[_ctx.CurrentLayer].Kind == LayerKind.Normal)

@@ -26,7 +26,7 @@ internal static class GuidePartsCompareShots
     [Shot("parts-frame-position-compare")]
     public static void FramePosition(ShotKit k)
     {
-        SpriteProject Load() => ProjectIO.Load(PartsSample.Build(k));
+        SpriteProject Load() => ProjectIO.Load(PartsSample.Build(k), null);
         var all = Load();
         var weapon = all.Layers.First(l => l.Name == "Weapon");
         all.SetPartOffset(all.IndexOf(weapon), new DPoint(weapon.PartOffset.X, weapon.PartOffset.Y + Lift));

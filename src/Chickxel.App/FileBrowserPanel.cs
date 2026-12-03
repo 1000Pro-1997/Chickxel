@@ -501,7 +501,7 @@ public sealed partial class FileBrowserPanel : UserControl
             media = [];
         }
         // 프로젝트가 내보낸 그림(등록된 결과물 + 같은 폴더의 이름이 프로젝트 이름으로 시작하는 그림·영상)은 따로 칸을 만들지 않고 프로젝트 묶음으로 펼친다.
-        var family = ProjectFamily.Group(projects, media, ProjectIO.GetRegisteredExportPaths);
+        var family = ProjectFamily.Group(projects, media, project => ProjectIO.GetRegisteredExportPaths(project, App.PathCipher));
         var grouped = family.Values.SelectMany(c => c).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var files = SetGroups(projects.Concat(media.Where(m => !grouped.Contains(m))).Order(StringComparer.OrdinalIgnoreCase), family, (_search.Text ?? "").Trim());
 
@@ -677,7 +677,7 @@ public sealed partial class FileBrowserPanel : UserControl
                 WriteableBitmap thumb;
                 try
                 {
-                    var img = IsProject(path) ? ProjectIO.LoadThumbnail(path) : LoadPreview(path, ffmpeg, token);
+                    var img = IsProject(path) ? ProjectIO.LoadThumbnail(path, App.PathCipher) : LoadPreview(path, ffmpeg, token);
                     if (img is null) continue;
                     thumb = ImageUtil.MakeThumbnail(img, ThumbSize);
                 }
@@ -1098,7 +1098,7 @@ public sealed partial class FileBrowserPanel : UserControl
         try
         {
             if (IsProject(oldPath))
-                ProjectIO.RenameWithOwnedDefaultExport(oldPath, newPath);
+                ProjectIO.RenameWithOwnedDefaultExport(oldPath, newPath, App.PathCipher);
             else if (string.Equals(oldPath, newPath, StringComparison.OrdinalIgnoreCase))
             {
                 // 대소문자만 바꿀 때는 임시 이름을 거친다.
@@ -1157,7 +1157,7 @@ public sealed partial class FileBrowserPanel : UserControl
     /// </summary>
     internal static List<string> CompanionsOf(string path)
         => IsProject(path)
-            ? ProjectIO.GetOwnedDefaultExportPaths(path).ToList()
+            ? ProjectIO.GetOwnedDefaultExportPaths(path, App.PathCipher).ToList()
             : DocumentIO.GetCompanionPaths(path).Where(File.Exists).ToList();
 
     private void DeleteSelected()
@@ -1296,7 +1296,7 @@ public sealed partial class FileBrowserPanel : UserControl
         {
             try
             {
-                items.Add((path, MergeSource.Load(path, FindOpenDocument?.Invoke(path))));
+                items.Add((path, MergeSource.Load(path, App.PathCipher, FindOpenDocument?.Invoke(path))));
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or ArgumentException)
             {
@@ -1332,7 +1332,7 @@ public sealed partial class FileBrowserPanel : UserControl
         }
         try
         {
-            var job = ProjectIO.BeginSave(project, target);
+            var job = ProjectIO.BeginSave(project, App.PathCipher, target);
             WorkOverlay.Run(this, UiStrings.Busy_Saving, progress => job.Run(progress));
             job.Finish();
         }

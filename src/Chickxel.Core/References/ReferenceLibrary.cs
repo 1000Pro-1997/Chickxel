@@ -12,6 +12,9 @@ public sealed class ReferenceLibraryOptions
     /// <summary>PNG·.chickxel 말고 다른 그림(.gif)을 프레임으로 푼다. 못 풀면 null. 없으면 그런 파일은 건너뛴다.</summary>
     public Func<string, ReferenceFrames?>? DecodeOther { get; init; }
 
+    /// <summary>.chickxel에 암호화해 적은 타일셋 경로를 풀 이 설치의 암호(<see cref="Chickxel.Core.IO.LocalPathCipher"/>). null이면 풀지 않고 프로젝트 안 사본을 쓴다.</summary>
+    public Chickxel.Core.IO.LocalPathCipher? PathCipher { get; init; }
+
     /// <summary>DecodeOther가 푸는 확장자(소문자, 점 포함).</summary>
     public IReadOnlyList<string> OtherImageExtensions { get; init; } = [];
 
@@ -393,7 +396,7 @@ public sealed partial class ReferenceLibrary
         if (ext == ".png") return ReferenceFrames.Single(PngIO.Load(path));
         if (SpriteProject.IsProjectFile(path))
         {
-            var p = ProjectIO.Load(path);
+            var p = ProjectIO.Load(path, _options.PathCipher);
             if (p.Frames.Count == 0) return null;
             return new ReferenceFrames([.. Enumerable.Range(0, p.Frames.Count).Select(i => p.Flatten(i))], [.. p.Frames.Select(f => f.DurationMs)]);
         }
@@ -538,7 +541,7 @@ public sealed partial class ReferenceLibrary
                 p.SetCel(0, i, frames.Images[i].Clone());
             }
             for (int i = 0; i < p.Frames.Count && i < frames.DurationsMs.Count; i++) p.Frames[i].DurationMs = Math.Max(1, frames.DurationsMs[i]);
-            ProjectIO.Save(p, path);
+            ProjectIO.Save(p, path, cipher: null);
         }
         Rescan();
         var id = IdOf(path);

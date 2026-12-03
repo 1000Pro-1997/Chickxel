@@ -196,9 +196,9 @@ public class ScriptAssetTests
         Assert.True(SameFrames(p, fresh));
         // 프로젝트 파일에도 원문이 들어간다(설치 에셋에 기대지 않음)
         using var file = new MemoryStream();
-        ProjectIO.Save(fresh, file);
+        ProjectIO.Save(fresh, file, null);
         file.Position = 0;
-        Assert.Equal(program.Source, ProjectIO.Load(file).Scripts[hash]);
+        Assert.Equal(program.Source, ProjectIO.Load(file, null).Scripts[hash]);
     }
 
     [Fact]
@@ -325,7 +325,7 @@ public class ScriptAssetTests
         var settings = ScriptSettingValues.Normalized(ScriptLibrary.Runnable(h1)!, new Dictionary<string, object> { ["angle"] = 200, ["width"] = 6 });
         p.SetLayerEffects(0, [new ScriptEffect { ScriptHash = h1, Settings = settings }]);
         p.SetLayerEffects(0, [new ScriptEffect { ScriptHash = h2, Settings = settings }]);
-        ProjectIO.Save(p, file);
+        ProjectIO.Save(p, file, null);
         UndoHistoryIO.Write(UndoHistoryIO.Capture(p, 1000)!, dir);
 
         var manifest = JsonNode.Parse(UndoHistoryIO.Decompress(File.ReadAllBytes(Path.Combine(dir, UndoHistoryIO.ManifestName))))!;
@@ -334,7 +334,7 @@ public class ScriptAssetTests
         Assert.Equal(new[] { h1, h2 }.Order(StringComparer.Ordinal), manifest["scripts"]!.AsObject().Select(pair => pair.Key).Order(StringComparer.Ordinal));
 
         // 새 실행: 프로젝트 파일에는 지금 원문만 있고, 기록을 읽으면 예전 원문이 표에 돌아온다
-        var q = ProjectIO.Load(file);
+        var q = ProjectIO.Load(file, null);
         Assert.False(q.Scripts.ContainsKey(h1));
         int steps = UndoHistoryIO.Read(q, dir);
         Assert.Equal(ScriptEffectProgram.NormalizeSource(v1), q.Scripts[h1]);
@@ -348,7 +348,7 @@ public class ScriptAssetTests
         manifest["version"] = 2;
         manifest.AsObject().Remove("scripts");
         File.WriteAllBytes(Path.Combine(dir, UndoHistoryIO.ManifestName), UndoHistoryIO.Compress(Encoding.UTF8.GetBytes(manifest.ToJsonString())));
-        var r = ProjectIO.Load(file);
+        var r = ProjectIO.Load(file, null);
         Assert.Equal(0, UndoHistoryIO.Read(r, dir));
         Assert.True(steps > 0);
         Assert.False(r.Scripts.ContainsKey(h1));
@@ -372,9 +372,9 @@ public class ScriptAssetTests
         p.SetLayerEffects(0, [new OutlineEffect { Recipe = link with { Slot = 0 } }, missing]);
 
         using var stream = new MemoryStream();
-        ProjectIO.Save(p, stream);
+        ProjectIO.Save(p, stream, null);
         stream.Position = 0;
-        var loaded = ProjectIO.Load(stream);
+        var loaded = ProjectIO.Load(stream, null);
         Assert.Equal(ScriptEffectProgram.NormalizeSource(source), loaded.Scripts[hash]);
         var read = Assert.IsType<MissingEffect>(loaded.Layers[0].Effects[1]);
         Assert.Equal("group1", read.Recipe?.Instance.Id);

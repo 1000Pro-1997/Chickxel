@@ -13,7 +13,7 @@ public class UndoHistoryTests
     private static string Fingerprint(SpriteProject p)
     {
         using var ms = new MemoryStream();
-        ProjectIO.Save(p, ms);
+        ProjectIO.Save(p, ms, null);
         ms.Position = 0;
         using var zip = new ZipArchive(ms, ZipArchiveMode.Read);
         using var sha = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
@@ -82,13 +82,13 @@ public class UndoHistoryTests
         var file = tmp.File("a.chickxel");
         var dir = tmp.File("history");
         var p = BuildMixed();
-        ProjectIO.Save(p, file);
+        ProjectIO.Save(p, file, null);
         var written = UndoHistoryIO.Write(UndoHistoryIO.Capture(p, 1000)!, dir);
         Assert.Equal(p.History.UndoCount, written.UndoSteps);
         Assert.Equal(2, written.RedoSteps);
         var expected = Walk(p);
 
-        var q = ProjectIO.Load(file);
+        var q = ProjectIO.Load(file, null);
         Assert.Equal(p.History.UndoCount + 2, UndoHistoryIO.Read(q, dir));
         Assert.Equal(p.History.UndoLabel, q.History.UndoLabel);
         Assert.Equal("프레임 길이", q.History.RedoLabel);
@@ -110,18 +110,18 @@ public class UndoHistoryTests
         var file = tmp.File("a.chickxel");
         var dir = tmp.File("history");
         var p = BuildMixed();
-        ProjectIO.Save(p, file);
+        ProjectIO.Save(p, file, null);
         UndoHistoryIO.Write(UndoHistoryIO.Capture(p, 1000)!, dir);
         var expected = Walk(p);
 
         // 다시 열고 그대로 다시 쓰기(조각은 이미 있음) → 또 열어도 같은 기록.
-        var q = ProjectIO.Load(file);
+        var q = ProjectIO.Load(file, null);
         UndoHistoryIO.Read(q, dir);
         var blobsBefore = Directory.GetFiles(Path.Combine(dir, UndoHistoryIO.BlobFolder)).Select(Path.GetFileName).Order().ToList();
         UndoHistoryIO.Write(UndoHistoryIO.Capture(q, 1000)!, dir);
         var blobsAfter = Directory.GetFiles(Path.Combine(dir, UndoHistoryIO.BlobFolder)).Select(Path.GetFileName).Order().ToList();
         Assert.Equal(blobsBefore, blobsAfter);
-        var r = ProjectIO.Load(file);
+        var r = ProjectIO.Load(file, null);
         UndoHistoryIO.Read(r, dir);
         Assert.Equal(expected, Walk(r));
     }
@@ -137,7 +137,7 @@ public class UndoHistoryTests
         // 마지막에 레이어를 지워 그 그림이 지금 프로젝트(파일)에 없게 한다 → 기록에 그림 내용이 들어가야 한다.
         p.DeleteLayer(p.IndexOf(noise));
         var file = tmp.File("a.chickxel");
-        ProjectIO.Save(p, file);
+        ProjectIO.Save(p, file, null);
         var dir = tmp.File("history");
         var result = UndoHistoryIO.Write(UndoHistoryIO.Capture(p, 1000)!, dir);
 
@@ -145,7 +145,7 @@ public class UndoHistoryTests
         Assert.True(result.Bytes < imageBytes * 2, $"기록 크기 {result.Bytes}B — 그림({imageBytes}B)이 단계마다 복사된 것 같다");
         Assert.True(Directory.GetFiles(Path.Combine(dir, UndoHistoryIO.BlobFolder)).Length < 10);
 
-        var q = ProjectIO.Load(file);
+        var q = ProjectIO.Load(file, null);
         Assert.Equal(p.History.UndoCount, UndoHistoryIO.Read(q, dir));
         q.Undo();
         Assert.Equal(TestUtil.RandomImage(64, 64, seed: 7).Pixels, q.GetCel(q.Layers.Count - 1, 0)!.Pixels);
@@ -158,12 +158,12 @@ public class UndoHistoryTests
         var p = new SpriteProject(8, 8);
         for (int i = 0; i < 8; i++) Draw(p, 0, 0, i, 0, Color32.Black);
         var file = tmp.File("a.chickxel");
-        ProjectIO.Save(p, file);
+        ProjectIO.Save(p, file, null);
         var dir = tmp.File("history");
         UndoHistoryIO.Write(UndoHistoryIO.Capture(p, 1000)!, dir);
         var expected = Walk(p).Take(4).ToList(); // 지금 + 3번 실행취소
 
-        var q = ProjectIO.Load(file);
+        var q = ProjectIO.Load(file, null);
         q.History.Capacity = 3;
         Assert.Equal(3, UndoHistoryIO.Read(q, dir));
         Assert.Equal(3, q.History.UndoCount);
@@ -206,7 +206,7 @@ public class UndoHistoryTests
         var file = tmp.File("a.chickxel");
         var p = new SpriteProject(8, 8);
         Draw(p, 0, 0, 1, 1, Color32.Black);
-        ProjectIO.Save(p, file);
+        ProjectIO.Save(p, file, null);
         var now = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
         Assert.NotNull(store.Write(UndoHistoryIO.Capture(p, 1000)!, file, FileStamp.Of(file)!.Value, now));
 
@@ -214,13 +214,13 @@ public class UndoHistoryTests
         File.Move(file, renamed);
         Assert.True(store.Move(file, renamed));
         Assert.Null(store.Find(file));
-        var q = ProjectIO.Load(renamed);
+        var q = ProjectIO.Load(renamed, null);
         Assert.Equal(new UndoHistoryLoadResult(UndoHistoryLoadStatus.Loaded, 1), store.Load(q, now));
         Assert.Equal("연필", q.History.UndoLabel);
 
         // 밖에서 바뀐 파일: 기록을 버린다.
         File.SetLastWriteTimeUtc(renamed, File.GetLastWriteTimeUtc(renamed).AddMinutes(1));
-        var r = ProjectIO.Load(renamed);
+        var r = ProjectIO.Load(renamed, null);
         Assert.Equal(UndoHistoryLoadStatus.Stale, store.Load(r, now).Status);
         Assert.Equal(0, r.History.UndoCount);
         Assert.Null(store.Find(renamed));
@@ -264,7 +264,7 @@ public class UndoHistoryTests
         {
             var p = new SpriteProject(4, 4);
             Draw(p, 0, 0, 0, 0, Color32.Black);
-            ProjectIO.Save(p, f);
+            ProjectIO.Save(p, f, null);
             store.Write(UndoHistoryIO.Capture(p, 1000)!, f, FileStamp.Of(f)!.Value, now);
         }
         Directory.CreateDirectory(Path.Combine(store.Root, "broken"));
@@ -290,11 +290,11 @@ public class UndoHistoryTests
         p.SetPivotLayer(group);
         p.SetPivotLayer(p.Layers[0]);
         p.Undo();
-        ProjectIO.Save(p, file);
+        ProjectIO.Save(p, file, null);
         UndoHistoryIO.Write(UndoHistoryIO.Capture(p, 1000)!, dir);
         var expected = Walk(p);
 
-        var q = ProjectIO.Load(file);
+        var q = ProjectIO.Load(file, null);
         UndoHistoryIO.Read(q, dir);
         Assert.Equal(expected, Walk(q));
         Assert.Same(q.Layers[p.IndexOf(group)], q.PivotLayer);
@@ -315,19 +315,19 @@ public class UndoHistoryTests
         var p = new SpriteProject(8, 8);
         p.AddFrame();
         p.AddEmptyParent("g");
-        ProjectIO.Save(p, file);
+        ProjectIO.Save(p, file, null);
         UndoHistoryIO.Write(UndoHistoryIO.Capture(p, 1000)!, dir);
         SetHistoryVersion(dir, UndoHistoryIO.FormatVersion - 1);
 
-        var q = ProjectIO.Load(file);
+        var q = ProjectIO.Load(file, null);
         Assert.Equal(0, UndoHistoryIO.Read(q, dir));
         Assert.False(q.History.CanUndo);
         UndoHistoryIO.Write(UndoHistoryIO.Capture(q, 1000)!, dir);
-        Assert.Equal(0, UndoHistoryIO.Read(ProjectIO.Load(file), dir));
+        Assert.Equal(0, UndoHistoryIO.Read(ProjectIO.Load(file, null), dir));
 
         // 더 새 판은 여전히 읽을 수 없다고 알린다
         SetHistoryVersion(dir, UndoHistoryIO.FormatVersion + 1);
-        Assert.Throws<InvalidDataException>(() => UndoHistoryIO.Read(ProjectIO.Load(file), dir));
+        Assert.Throws<InvalidDataException>(() => UndoHistoryIO.Read(ProjectIO.Load(file, null), dir));
     }
 
     /// <summary>기록 목록(<c>history.json.gz</c>)의 형식 버전만 바꾼다.</summary>

@@ -47,7 +47,7 @@ public sealed partial class PixelateDialog
     /// <summary>예시 그림 파일을 원본으로 넣는다(끌어 놓기·파일 찾기와 같은 길 — 튜토리얼이 창을 연 뒤 예시를 넣음).</summary>
     internal void TutorialLoad(string path)
     {
-        if (_loadSource(this, path) is { } input) SetSource(input);
+        if (_host.LoadPixelateSource(this, path) is { } input) SetSource(input);
     }
 
     /// <summary>후보 칸 줄.</summary>

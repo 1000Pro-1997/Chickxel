@@ -33,7 +33,7 @@ public class ExportListTests
             p.Export.Entries.Add(Anim(AnimationExportFormat.Apng, "skip.png", false));
         });
 
-        var result = ProjectIO.SaveWithExport(p, path);
+        var result = ProjectIO.SaveWithExport(p, null, path);
 
         Assert.True(File.Exists(dir.File("out/hero.gif")));
         Assert.True(File.Exists(dir.File("hero_frames/hero_001.png")));
@@ -43,7 +43,7 @@ public class ExportListTests
         Assert.Equal(2, result.Export!.Animations.Count);
         Assert.Contains(Path.GetFullPath(dir.File("out/hero.gif")), p.ExportedFiles!, StringComparer.OrdinalIgnoreCase);
 
-        var loaded = ProjectIO.Load(path).Export.Animations.ToList();
+        var loaded = ProjectIO.Load(path, null).Export.Animations.ToList();
         Assert.Equal(3, loaded.Count);
         Assert.Equal((AnimationExportFormat.Gif, "out/hero.gif", 3, 2, true), (loaded[0].Format, loaded[0].Path, loaded[0].Scale, loaded[0].PlayCount, loaded[0].OnSave));
         Assert.Equal((GifTimingMode.Fps, 8), (loaded[0].Timing.Mode, loaded[0].Timing.Fps));
@@ -66,7 +66,7 @@ public class ExportListTests
             p.Export.Entries.Add(ExportEntry.ForSheet(big));
         });
 
-        var result = ProjectIO.SaveWithExport(p, path);
+        var result = ProjectIO.SaveWithExport(p, null, path);
 
         Assert.True(File.Exists(dir.File("hero.png")));
         Assert.True(File.Exists(dir.File("big/hero_big.png")));
@@ -74,7 +74,7 @@ public class ExportListTests
         var small = DocumentIO.Load(dir.File("hero.png")).Document.Image;
         var large = DocumentIO.Load(dir.File("big/hero_big.png")).Document.Image;
         Assert.True(large.Width > small.Width); // 그 줄의 배율 2
-        var loaded = ProjectIO.Load(path).Export.Entries.Single().Sheet!;
+        var loaded = ProjectIO.Load(path, null).Export.Entries.Single().Sheet!;
         Assert.Equal(("hero_big", "big", 2, true), (loaded.FileName, loaded.Folder, loaded.Common.Scale, loaded.ExportOnSave));
         Assert.Empty(loaded.Entries);
     }
@@ -99,17 +99,17 @@ public class ExportListTests
         var path = dir.File("hero.chickxel");
         var p = TwoFrames();
         p.Edit("목록", ProjectChange.Settings, () => p.Export.Entries.Add(Anim(AnimationExportFormat.Gif, "hero.gif", true)));
-        ProjectIO.SaveWithExport(p, path);
+        ProjectIO.SaveWithExport(p, null, path);
         var gif = Path.GetFullPath(dir.File("hero.gif"));
 
         p.Edit("끄기", ProjectChange.Settings, () => p.Export.Entries[0].OnSave = false);
         p.Edit("시트", ProjectChange.Settings, () => p.Export.ExportOnSave = true);
-        var kept = ProjectIO.SaveWithExport(p, path);
+        var kept = ProjectIO.SaveWithExport(p, null, path);
         Assert.DoesNotContain(gif, kept.Export!.Stale, StringComparer.OrdinalIgnoreCase);
         Assert.Contains(gif, p.ExportedFiles!, StringComparer.OrdinalIgnoreCase);
 
         p.Edit("빼기", ProjectChange.Settings, () => p.Export.Entries.Clear());
-        var removed = ProjectIO.SaveWithExport(p, path);
+        var removed = ProjectIO.SaveWithExport(p, null, path);
         Assert.Contains(gif, removed.Export!.Stale, StringComparer.OrdinalIgnoreCase);
     }
 
@@ -126,7 +126,7 @@ public class ExportListTests
             other.FileName = "hero_other";
             p.Export.Entries.Add(ExportEntry.ForSheet(other));
         });
-        ProjectIO.SaveWithExport(p, path);
+        ProjectIO.SaveWithExport(p, null, path);
 
         var plan = ProjectExport.BeginExport(p, entry: 0);
         Assert.Empty(plan.Stale);
@@ -143,7 +143,7 @@ public class ExportListTests
             p.Export.Entries.Add(Anim(AnimationExportFormat.Gif, "hero.gif", true));
             p.Export.Entries.Add(Anim(AnimationExportFormat.FramePngs, "hero_frames", true));
         });
-        ProjectIO.SaveWithExport(p, dir.File("hero.chickxel"));
+        ProjectIO.SaveWithExport(p, null, dir.File("hero.chickxel"));
         return p;
     }
 
@@ -183,10 +183,10 @@ public class ExportListTests
         ProjectExport.ForgetOutputs(p, dropped); // 취소: 파일은 남기고 기록에서만 지움
         Assert.DoesNotContain(gif, p.ExportedFiles!, StringComparer.OrdinalIgnoreCase);
 
-        var saved = ProjectIO.SaveWithExport(p);
+        var saved = ProjectIO.SaveWithExport(p, null);
         Assert.DoesNotContain(gif, saved.Export!.Stale, StringComparer.OrdinalIgnoreCase);
         Assert.True(File.Exists(gif));
-        Assert.DoesNotContain(gif, ProjectIO.Load(dir.File("hero.chickxel")).ExportedFiles!, StringComparer.OrdinalIgnoreCase);
+        Assert.DoesNotContain(gif, ProjectIO.Load(dir.File("hero.chickxel"), null).ExportedFiles!, StringComparer.OrdinalIgnoreCase);
     }
 
     [Fact]
@@ -202,7 +202,7 @@ public class ExportListTests
 
         Assert.DoesNotContain(gif, p.ExportedFiles!, StringComparer.OrdinalIgnoreCase);
         Assert.Contains(p.ExportedFiles!, f => Path.GetFileName(f) == "hero_001.png"); // 남은 줄의 기록은 그대로
-        Assert.Empty(ProjectIO.SaveWithExport(p).Export!.Stale);
+        Assert.Empty(ProjectIO.SaveWithExport(p, null).Export!.Stale);
     }
 
     [Fact]
@@ -211,7 +211,7 @@ public class ExportListTests
         using var dir = new TempDir();
         var p = SavedWithTwoRows(dir);
         var dropped = ProjectExport.OutputsDroppedBy(p, () => p.Edit("빼기", ProjectChange.Settings, () => p.Export.Entries.RemoveAt(0)));
-        Assert.Equal(dropped, ProjectIO.SaveWithExport(p).Export!.Stale);
+        Assert.Equal(dropped, ProjectIO.SaveWithExport(p, null).Export!.Stale);
     }
 
     [Fact]
@@ -277,7 +277,7 @@ public class ExportListTests
         using var shared = new MemoryStream();
         ProjectIO.SaveForSharing(p, shared);
         shared.Position = 0;
-        var copy = ProjectIO.Load(shared).Export.Entries;
+        var copy = ProjectIO.Load(shared, null).Export.Entries;
         Assert.Equal("hero.gif", copy[0].Animation!.Path);
         Assert.Equal((null, "hero_alt"), (copy[1].Sheet!.Folder, copy[1].Sheet!.FileName));
     }

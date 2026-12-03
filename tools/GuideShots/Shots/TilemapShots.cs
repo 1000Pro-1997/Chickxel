@@ -597,7 +597,7 @@ internal static class TilemapShots
         p.SetTileMap(layer, map, "map");
         p.History.Clear();
         var path = Path.Combine(k.WorkDir, "Meadow" + SpriteProject.FileExtension);
-        ProjectIO.Save(p, path);
+        ProjectIO.Save(p, path, null);
         return path;
     }
 

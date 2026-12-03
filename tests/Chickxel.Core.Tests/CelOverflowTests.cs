@@ -298,11 +298,11 @@ public class CelOverflowTests
         var p = new SpriteProject(4, 4);
         Draw(p, 1, 1, Red);
         p.ShiftCels("옮기기", [(0, 0)], 10, -2);
-        ProjectIO.Save(p, file);
+        ProjectIO.Save(p, file, null);
         var dir = tmp.File("history");
         UndoHistoryIO.Write(UndoHistoryIO.Capture(p, 1000)!, dir);
 
-        var q = ProjectIO.Load(file);
+        var q = ProjectIO.Load(file, null);
         Assert.Equal(Red, FullAt(q, 11, -1));
         Assert.Equal(p.GetCelOverflow(0, 0)!.Value.Origin, q.GetCelOverflow(0, 0)!.Value.Origin);
         Assert.Equal(2, UndoHistoryIO.Read(q, dir));

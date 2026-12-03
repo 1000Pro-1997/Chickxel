@@ -177,11 +177,14 @@ public static class CrashGuard
         Platform.OpenFolder(LogDirectory);
     }
 
-    /// <summary>다른 스레드(또는 메인 루프 밖)의 처리하지 못한 예외: 로그, 앱이 끝나면 수정된 문서 비상 저장.</summary>
+    /// <summary>다른 스레드(또는 메인 루프 밖)의 처리하지 못한 예외: 로그, 앱이 끝나면 수정된 문서 비상 저장과 쓰던 설정 마저 쓰기(잠깐만 기다림).</summary>
     private static void OnFatal(Exception? e, bool terminating)
     {
         if (e is not null) Log(e, terminating ? UiStrings.S_CrashGuard_OnFatal_B962FB416E : UiStrings.S_CrashGuard_OnFatal_55B42030F8);
-        if (terminating) EmergencySave();
+        if (!terminating) return;
+        EmergencySave();
+        AppSettings.Flush(TimeSpan.FromSeconds(3));
+        Chickxel.Core.IO.ChatSaveQueue.FlushAll(TimeSpan.FromSeconds(3));
     }
 
     /// <summary>
@@ -202,7 +205,7 @@ public static class CrashGuard
                     Directory.CreateDirectory(RecoveryDirectory);
                     var name = string.Concat(Path.GetFileNameWithoutExtension(p.DisplayName).Split(Path.GetInvalidFileNameChars()));
                     var path = Path.Combine(RecoveryDirectory, $"{name}-{stamp}-{++n}{SpriteProject.FileExtension}");
-                    using (var stream = File.Create(path)) ProjectIO.Save(p, stream);
+                    using (var stream = File.Create(path)) ProjectIO.Save(p, stream, App.PathCipher);
                     Log(null, string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_CrashGuard_EmergencySave_3206D81AC2,path));
                 }
                 catch (Exception ex)

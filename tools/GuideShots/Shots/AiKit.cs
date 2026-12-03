@@ -34,10 +34,10 @@ internal sealed class AiChat
         Mcp = mcp;
     }
 
-    /// <summary>편집기 MCP 서버를 만들어(메인 창의 EnsureMcp) 채팅 창을 대본 세션으로 띄운다. <paramref name="before"/>는 창을 만들기 전 설정·보관소 준비.</summary>
+    /// <summary>편집기 MCP 서버를 만들어(메인 창의 EnsureAiServerAsync) 채팅 창을 대본 세션으로 띄운다. <paramref name="before"/>는 창을 만들기 전 설정·보관소 준비.</summary>
     public static AiChat Open(ShotKit k, MainForm main, string provider = Claude, int width = 470, int height = 720, Action<AppSettings>? before = null)
     {
-        if (ShotKit.Call(main, "EnsureMcp", main) is not true) throw new InvalidOperationException("MCP server did not start");
+        if (Ui.Wait((Task<McpServer?>)ShotKit.Call(main, "EnsureAiServerAsync", main)!) is null) throw new InvalidOperationException("MCP server did not start");
         // 샷이 그림을 고치므로 닫을 때 "저장할까요?"(모달)를 묻지 않게 한다(묻으면 샷 정리가 멈춤).
         ShotKit.Set(main, "_closeConfirmed", true);
         var mcp = ShotKit.Get<McpServer>(main, "_mcp");
@@ -59,7 +59,7 @@ internal sealed class AiChat
         // 보낼 때·탭을 켤 때 CLI 경로가 바뀌었으면 다시 확인해 진짜 CLI 세션으로 바꾸므로(이 컴퓨터에 CLI가 깔려 있으면 대본 대신 실제 모델에 보냄),
         // 탭이 아는 경로를 지금 찾아지는 경로로 맞춘다.
         foreach (var id in new[] { Claude, Codex })
-            ShotKit.Set(chat.Tab(id), "_cliPath", ShotKit.Get<AiProvider>(chat.Tab(id), "Provider").Locate(settings));
+            ShotKit.Set(ShotKit.Get<object>(chat.Tab(id), "_ai"), "CliPath", ShotKit.Get<AiProvider>(chat.Tab(id), "Provider").Locate(settings));
         ShotKit.Set(main, "_chat", window);
         window.Show(main);
         k.Settle(500);
@@ -121,12 +121,9 @@ internal sealed class AiChat
     /// <summary>도는 도구 호출 <paramref name="id"/>가 <paramref name="elapsed"/>만큼 걸린 것처럼 시작 시각을 당긴다(결과 줄 끝의 걸린 시간).</summary>
     public void FakeToolTime(string provider, string id, TimeSpan elapsed)
     {
-        if (ShotKit.Get<object?>(Tab(provider), "_turn") is not { } turn) return;
-        var tools = ShotKit.Get<IDictionary>(turn, "Tools");
+        var tools = ShotKit.Get<IDictionary>(ShotKit.Get<object>(Tab(provider), "_ai"), "_tools");
         if (!tools.Contains(id)) return;
-        object entry = tools[id]!;
-        entry.GetType().GetField("Item4")!.SetValue(entry, System.Diagnostics.Stopwatch.GetTimestamp() - (long)(elapsed.TotalSeconds * System.Diagnostics.Stopwatch.Frequency));
-        tools[id] = entry;
+        ShotKit.Set(tools[id]!, "Started", System.Diagnostics.Stopwatch.GetTimestamp() - (long)(elapsed.TotalSeconds * System.Diagnostics.Stopwatch.Frequency));
     }
 
     /// <summary>열린 문서.</summary>

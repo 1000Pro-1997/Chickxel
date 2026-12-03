@@ -9,7 +9,7 @@ string path = Path.Combine(folder, "village-unified.chickxel");
 // Each run keeps its own dated original next to the map; the sync itself only copies pictures that differ.
 string backup = Path.Combine(folder, $"village-unified.before-shore-{DateTime.Now:yyyyMMdd-HHmmss}.chickxel");
 var warnings = new List<string>();
-var project = ProjectIO.Load(path, warnings);
+var project = ProjectIO.Load(path, null, warnings);
 if (warnings.Count != 0) throw new InvalidDataException(string.Join(Environment.NewLine, warnings));
 var layer = project.Layers.Single(l => l.IsTilemap);
 var ts = project.Tilesets[layer.Tiles!.PrimaryTilesetKey];
@@ -31,5 +31,5 @@ if (changed == 0) { Console.WriteLine("Nothing to sync."); return; }
 File.Copy(path, backup);
 File.Copy(ts.SourcePath!, Path.ChangeExtension(backup, Tileset.FileExtension));
 project.EditTileset("Sync shore tiles", ts with { Tiles = [.. tiles] });
-ProjectIO.Save(project, path);
+ProjectIO.Save(project, path, null);
 Console.WriteLine($"Synced {changed} ground tiles. Original: {backup}");

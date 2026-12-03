@@ -25,7 +25,7 @@ public class LayerTreeFileTests
     public void Version6GroupSkinsOutfitAndGroupEffect_ConvertToTree_RenderIdentically_AndKeepAtlasNames()
     {
         var warnings = new List<string>();
-        var p = ProjectIO.Load(Tree("group-skins-v6.chickxel"), warnings);
+        var p = ProjectIO.Load(Tree("group-skins-v6.chickxel"), null, warnings);
         Assert.Equal(6, p.ConvertedFromVersion);
         Assert.Equal(["바닥", "Arm", "Head", "body", "Tail", "rig2"], p.Layers.Select(l => l.Name));
         PartsTests.AssertHierarchy(p);
@@ -71,9 +71,9 @@ public class LayerTreeFileTests
 
         // 형식 7로 다시 저장 → 그대로
         using var stream = new MemoryStream();
-        ProjectIO.Save(p, stream);
+        ProjectIO.Save(p, stream, null);
         stream.Position = 0;
-        var back = ProjectIO.Load(stream);
+        var back = ProjectIO.Load(stream, null);
         Assert.Null(back.ConvertedFromVersion);
         Assert.Equal(p.Layers.Select(l => (l.Name, l.Kind, l.Parent?.Name, l.PartRect, l.ActiveSkin?.Name)),
             back.Layers.Select(l => (l.Name, l.Kind, l.Parent?.Name, l.PartRect, l.ActiveSkin?.Name)));
@@ -121,7 +121,7 @@ public class LayerTreeFileTests
         p.Export.ExportParts = true;
         p.Export.WritePrefab = true;
         p.Export.Engine = ExportEngine.Unity;
-        var result = ProjectIO.SaveWithExport(p, dir.File("hero.chickxel")).Export!;
+        var result = ProjectIO.SaveWithExport(p, null, dir.File("hero.chickxel")).Export!;
         Assert.Contains(result.Engine, r => Path.GetFileName(r.ImagePath) == "hero.prefab");
         var prefab = File.ReadAllText(dir.File("hero.prefab"));
         var yaml = Documents(prefab);
@@ -164,7 +164,7 @@ public class LayerTreeFileTests
         p.Export.ExportParts = true;
         p.Export.WriteSpriteLibrary = true;
         p.Export.Engine = ExportEngine.Unity;
-        var result = ProjectIO.SaveWithExport(p, dir.File("dup.chickxel")).Export!;
+        var result = ProjectIO.SaveWithExport(p, null, dir.File("dup.chickxel")).Export!;
         var lib = Assert.Single(result.Libraries);
         Assert.Equal("dup_parts.spriteLib", Path.GetFileName(lib.ImagePath));
         var categories = MiniYaml.Parse(File.ReadAllText(lib.ImagePath))["MonoBehaviour"]!["m_Library"]!.Items.Select(c => c["m_Name"]!.Text).ToList();

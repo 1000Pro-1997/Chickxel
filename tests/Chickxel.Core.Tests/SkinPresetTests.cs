@@ -204,9 +204,9 @@ public class SkinPresetTests
         p.SaveSkinPreset("밤만", [new SkinPresetEntry(normal, normalAlt)]);
 
         using var stream = new MemoryStream();
-        ProjectIO.Save(p, stream);
+        ProjectIO.Save(p, stream, null);
         stream.Position = 0;
-        var back = ProjectIO.Load(stream);
+        var back = ProjectIO.Load(stream, null);
         Assert.Null(back.ConvertedFromVersion);
         for (int i = 0; i < p.Layers.Count; i++)
         {

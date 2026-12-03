@@ -128,7 +128,7 @@ public class ExportGridSplitTests
         var p = ProjectIO.Load(Zip($$"""
             { "version": 2, "width": 4, "height": 4, "frames": [ {}, {}, {} ],
               "export": { "columns": {{columns}}, "partsLayout": "RowPerPart" } }
-            """));
+            """), null);
         Assert.Equal((grid, count), (p.Export.Common.Grid, p.Export.Common.GridCount));
         Assert.Null(p.Export.PartsOverride); // 부위가 없으면 부위 설정은 뜻이 없어 공통 한 벌
         Assert.Equal(new Size(sheetW, sheetH), ProjectExport.BuildSheet(p, "x").Image.Size);
@@ -231,8 +231,8 @@ public class ExportGridSplitTests
         c.SplitTags = true;
         c.SplitParts = true;
         PartsOnly(p, o => { o.Grid = SheetGrid.Columns; o.GridCount = 5; o.Order = GridOrder.ByPartTag; });
-        ProjectIO.Save(p, path);
-        var back = ProjectIO.Load(path).Export;
+        ProjectIO.Save(p, path, null);
+        var back = ProjectIO.Load(path, null).Export;
         Assert.Equal((SheetGrid.Rows, 3, true, true, SpriteNaming.FrameNumber),
             (back.Common.Grid, back.Common.GridCount, back.Common.SplitTags, back.Common.SplitParts, back.Common.Naming));
         Assert.NotNull(back.PartsOverride);
@@ -262,7 +262,7 @@ public class ExportGridSplitTests
         PartsOnly(p, o => o.SplitTags = false); // 부위 아틀라스는 부위마다만
         var whole = ProjectExport.BuildPartsSheet(p, "hero_parts").Entries.Select(e => e.Name).ToList();
 
-        var result = ProjectIO.SaveWithExport(p, path).Export!;
+        var result = ProjectIO.SaveWithExport(p, null, path).Export!;
         Assert.Equal([dir.File("hero_idle.png"), dir.File("hero_walk.png"), dir.File("hero_untagged.png")], result.Frames.Select(r => r.ImagePath));
         Assert.Equal([dir.File("hero_parts_Head.png"), dir.File("hero_parts_Arm.png")], result.Parts.Select(r => r.ImagePath));
         Assert.All(result.All, r => Assert.True(r.MetaWritten && File.Exists(r.ImagePath + ".meta")));
@@ -278,20 +278,20 @@ public class ExportGridSplitTests
         Assert.Equal(whole, partSheets.SelectMany(s => s.Sheet.Entries).Select(e => e.Name)); // 나눠도 한 장일 때와 같은 이름
 
         // 파일 목록에 숨길 등록 경로·이름 바꾸기/삭제에 딸린 파일
-        var registered = ProjectIO.GetRegisteredExportPaths(path);
+        var registered = ProjectIO.GetRegisteredExportPaths(path, null);
         Assert.All(result.All, r => Assert.Contains(r.ImagePath, registered));
-        var owned = ProjectIO.GetOwnedDefaultExportPaths(path);
+        var owned = ProjectIO.GetOwnedDefaultExportPaths(path, null);
         Assert.All(result.All, r => Assert.Contains(r.ImagePath + ".meta", owned));
 
         // 이름 바꾸기: 나눈 파일도 함께, 기록도 새 이름
         var renamed = dir.File("knight.chickxel");
-        ProjectIO.RenameWithOwnedDefaultExport(path, renamed);
+        ProjectIO.RenameWithOwnedDefaultExport(path, renamed, null);
         Assert.True(File.Exists(dir.File("knight_walk.png")) && File.Exists(dir.File("knight_parts_Arm.png.meta")));
         Assert.False(File.Exists(dir.File("hero_walk.png")));
-        var loaded = ProjectIO.Load(renamed);
+        var loaded = ProjectIO.Load(renamed, null);
         Assert.Contains(dir.File("knight_walk.png"), loaded.ExportedFiles!);
         Assert.DoesNotContain(loaded.ExportedFiles!, f => Path.GetFileName(f).StartsWith("hero", StringComparison.Ordinal));
-        Assert.Empty(ProjectIO.SaveWithExport(loaded).Export!.Stale);
+        Assert.Empty(ProjectIO.SaveWithExport(loaded, null).Export!.Stale);
     }
 
     // ───────────── 배율 ─────────────
@@ -337,7 +337,7 @@ public class ExportGridSplitTests
         // 미리보기·움직임 테스트용 한 장짜리 시트는 키우지 않는다
         Assert.Equal(frames1.Image.Size, ProjectExport.BuildSheet(p, "hero").Image.Size);
 
-        var result = ProjectIO.SaveWithExport(p, path).Export!;
+        var result = ProjectIO.SaveWithExport(p, null, path).Export!;
         foreach (var file in result.Frames.Concat(result.Parts))
         {
             var meta = UnityMeta.Read(file.ImagePath + ".meta");
@@ -345,7 +345,7 @@ public class ExportGridSplitTests
             Assert.Equal(PngIO.Load(file.ImagePath).Size, file == result.Frames[0] ? frames3.Image.Size : parts3.Image.Size);
         }
         Assert.Equal(headEntry.Border, UnityMeta.Read(result.Parts[0].ImagePath + ".meta").Sprites.First(s => s.Name == headEntry.Name).Border);
-        Assert.Equal(3, ProjectIO.Load(path).Export.Common.Scale);
+        Assert.Equal(3, ProjectIO.Load(path, null).Export.Common.Scale);
     }
 
     [Fact]
@@ -357,7 +357,7 @@ public class ExportGridSplitTests
         p.Sprite.Border = new SpriteBorder(1, 1, 1, 1);
         p.Export.Engine = ExportEngine.Unity;
         p.Export.Common.Scale = 2;
-        var file = Assert.Single(ProjectIO.SaveWithExport(p, dir.File("one.chickxel")).Export!.Frames);
+        var file = Assert.Single(ProjectIO.SaveWithExport(p, null, dir.File("one.chickxel")).Export!.Frames);
         Assert.Equal(new Size(8, 6), PngIO.Load(file.ImagePath).Size);
         var meta = UnityMeta.Read(file.ImagePath + ".meta");
         Assert.Equal((32f, new SpriteBorder(2, 2, 2, 2)), (meta.PixelsPerUnit, meta.Border));
@@ -384,16 +384,16 @@ public class ExportGridSplitTests
         p.Export.Engine = ExportEngine.Unity;
         p.Export.Common.SplitTags = true;
         PartsOnly(p, o => o.SplitTags = false);
-        ProjectIO.SaveWithExport(p, path);
+        ProjectIO.SaveWithExport(p, null, path);
         Assert.Equal([dir.File("hero_idle.png"), dir.File("hero_idle.png.meta"), dir.File("hero_walk.png"), dir.File("hero_walk.png.meta"),
                 dir.File("hero_untagged.png"), dir.File("hero_untagged.png.meta"), dir.File("hero_parts.png"), dir.File("hero_parts.png.meta")],
             p.ExportedFiles);
 
         // 기록 왕복(프로젝트 기준 상대 경로)
-        Assert.Equal(p.ExportedFiles, ProjectIO.Load(path).ExportedFiles);
+        Assert.Equal(p.ExportedFiles, ProjectIO.Load(path, null).ExportedFiles);
 
         p.Edit("한 장", ProjectChange.Settings, () => p.Export.Common.SplitTags = false);
-        var e = ProjectIO.SaveWithExport(p).Export!;
+        var e = ProjectIO.SaveWithExport(p, null).Export!;
         Assert.Equal([dir.File("hero_idle.png"), dir.File("hero_idle.png.meta"), dir.File("hero_walk.png"), dir.File("hero_walk.png.meta"),
             dir.File("hero_untagged.png"), dir.File("hero_untagged.png.meta")], e.Stale);
         Assert.DoesNotContain(dir.File("hero_parts.png"), e.Stale); // 계속 쓰는 파일은 정리하지 않음
@@ -401,7 +401,7 @@ public class ExportGridSplitTests
 
         // 앱이 휴지통으로 옮긴 뒤 다시 내보내면 정리할 것이 없다
         foreach (var f in e.Stale) File.Delete(f);
-        Assert.Empty(ProjectIO.SaveWithExport(p).Export!.Stale);
+        Assert.Empty(ProjectIO.SaveWithExport(p, null).Export!.Stale);
     }
 
     [Fact]
@@ -410,20 +410,20 @@ public class ExportGridSplitTests
         using var dir = new TempDir();
         var path = dir.File("hero.chickxel");
         var p = Rig();
-        ProjectIO.Save(p, path); // 내보내기 없이 저장 = 기록 없음(예전 파일과 같음)
+        ProjectIO.Save(p, path, null); // 내보내기 없이 저장 = 기록 없음(예전 파일과 같음)
         File.WriteAllText(dir.File("hero_walk.png"), "user file");
-        var old = ProjectIO.Load(path);
+        var old = ProjectIO.Load(path, null);
         Assert.Null(old.ExportedFiles);
-        Assert.Empty(ProjectIO.SaveWithExport(old).Export!.Stale); // 처음엔 아무것도 지우지 않고
-        Assert.NotNull(ProjectIO.Load(path).ExportedFiles); // 이번 내보내기부터 기록
+        Assert.Empty(ProjectIO.SaveWithExport(old, null).Export!.Stale); // 처음엔 아무것도 지우지 않고
+        Assert.NotNull(ProjectIO.Load(path, null).ExportedFiles); // 이번 내보내기부터 기록
 
         // 밖에서 복사한 프로젝트: 기록은 원래 이름의 것이라 쓰지 않는다
         File.Copy(path, dir.File("copy.chickxel"));
-        Assert.Null(ProjectIO.Load(dir.File("copy.chickxel")).ExportedFiles);
+        Assert.Null(ProjectIO.Load(dir.File("copy.chickxel"), null).ExportedFiles);
 
         // 다른 이름으로 저장: 원래 프로젝트의 결과물을 정리하지 않는다
         old.Edit("나누기", ProjectChange.Settings, () => old.Export.Common.SplitTags = true);
-        Assert.Empty(ProjectIO.SaveWithExport(old, dir.File("other.chickxel")).Export!.Stale);
+        Assert.Empty(ProjectIO.SaveWithExport(old, null, dir.File("other.chickxel")).Export!.Stale);
         Assert.True(File.Exists(dir.File("hero.png")));
         Assert.True(File.Exists(dir.File("hero_walk.png")));
     }

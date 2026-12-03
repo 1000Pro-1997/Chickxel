@@ -894,7 +894,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         refs.Icon = Ui.Icon(VectorIcon.BookImage, 14);
         AddItems(ai,
             Cmd("AI 채팅", MainStrings.Menu_Ai_ToggleChat_226, ToggleChat, "Ctrl+L", KeyScope.Global, (Key.L, Ctrl)),
-            WithIcon(Cmd("AI 상태 열기…", UiStrings.AiStatus_OpenMenu, () => ShowAiStatus(this)), VectorIcon.Info),
+            WithIcon(Cmd("AI 상태 열기…", UiStrings.AiStatus_OpenMenu, () => OpenAiStatus(this)), VectorIcon.Info),
             WithIcon(Cmd("외부 AI 연결…", UiStrings.ExternalMcp_OpenMenu, ShowExternalAi), VectorIcon.Plug),
             refs,
             new Separator(),
@@ -1413,7 +1413,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         _updater.OnStartup();
         StartAccount();
         UpdateDiscord();
-        ApplyExternalMcp();
+        ApplyExternalMcpInBackground();
         // AI 도구용 편집기 MCP 서버는 첫 화면 뒤 백그라운드에서 미리 켠다(시작이 몇 초 걸릴 수 있어 — AI 채팅·효과 만들기 AI 칸을 기다림 없이 열게)
         Dispatcher.UIThread.Post(() => StartMcp(), DispatcherPriority.ApplicationIdle);
         // 불러오는 것(Unity Hub 목록·파일 브라우저 폴더·지난번 탭·명령줄 파일)은 첫 화면을 그린 다음에 — 탭이 많아도 창이 바로 뜬다.
@@ -1736,6 +1736,8 @@ public sealed partial class MainForm : Window, Ai.IAiHost
     {
         var dir = Path.GetDirectoryName(AppSettings.FilePath)!;
         SaveSettings();
+        // 저장은 배경에서 하므로 폴더를 열기 전에 파일까지 써 둔다(바로 settings.json을 열어 볼 수 있게)
+        AppSettings.Flush();
         try { Platform.OpenFolder(dir); }
         catch (IOException ex)
         {
@@ -2222,17 +2224,17 @@ public sealed partial class MainForm : Window, Ai.IAiHost
     }
 
     /// <summary>환경 설정(화면 언어·실행취소 횟수·실행취소 기록 남기기·자동 저장·앱 휴지통 보관 기간·업데이트 자동 확인·단축키·AI 참고 자료, 설정 초기화).</summary>
-    private void ShowPreferences()
+    private async void ShowPreferences()
     {
         var dlg = new PreferencesDialog(_settings.Language ?? UiLanguage.Current, _settings.UndoSteps, _settings.UndoHistoryEnabled, _settings.UndoHistoryPolicy, _history,
             _settings.AutoSave, _settings.AutoSaveIdleSeconds, _settings.TrashPolicy, _settings.UpdateCheck, _settings.DiscordPresence,
             _commands.Select(c => c.Info).ToList(), _commands.ToDictionary(c => c.Info.Id, c => c.Keys.ToList()),
-            _settings.ReferencesFolder, _settings.ReferencesShowExamples, _settings.FfmpegPath, owner => ShowAiStatus(owner),
+            _settings.ReferencesFolder, _settings.ReferencesShowExamples, _settings.FfmpegPath, OpenAiStatus,
             _settings.NotifyEnabled, _settings.NotifySound, _settings.NotifyWhenActive);
         var result = dlg.ShowDialog(this);
         if (dlg.ResetRequested)
         {
-            ResetSettings();
+            await ResetSettings();
             return;
         }
         if (result != DialogResult.OK) return;
@@ -2293,7 +2295,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
     /// 환경 설정의 "설정 초기화": 설정을 처음 값으로 되돌리고(<see cref="AppSettings.ResetToDefaults"/> — 최근 목록·창 배치·팔레트 등은 그대로)
     /// 바로 적용한다. 열린 문서는 건드리지 않는다. 화면 언어는 컴퓨터 언어로 돌아가며, 지금 언어와 다르면 다시 시작해야 바뀐다.
     /// </summary>
-    private void ResetSettings()
+    private async Task ResetSettings()
     {
         var oldRefsFolder = _settings.ReferencesFolder;
         _settings.ResetToDefaults();
@@ -2312,7 +2314,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
             _refsWindow?.Reload();
         }
         ApplyEditorSettings();
-        ApplyExternalMcp();
+        await ApplyExternalMcpAsync();
         _mcp?.SetChatTools(Ai.McpToolAccess.From(_settings.AiChatAssist));
         ApplyShortcuts();
         _settings.Save();
@@ -2594,7 +2596,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
             if (interactive) Ui.Error(this, message);
             return false;
         }
-        var target = !SpriteProject.IsProjectFile(full) && ProjectImport.FindProjectForImage(full) is { } owner
+        var target = !SpriteProject.IsProjectFile(full) && ProjectImport.FindProjectForImage(full, App.PathCipher) is { } owner
             ? owner
             : full;
         // 그림(PNG 아닌 것·움직이는 PNG)·영상은 프레임으로 풀어 새 문서로(MainForm.OpenFormats.cs). 프로젝트가 내보낸 파일이면 위에서 그 프로젝트를 고름.
@@ -2645,7 +2647,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         try
         {
             var defaults = new SpriteSettings { PixelsPerUnit = _settings.LastPpu, Mode = SpriteMode.Multiple };
-            var analysis = WorkOverlay.Run(this, UiStrings.Busy_Opening, _ => ProjectImport.Analyze(full, defaults));
+            var analysis = WorkOverlay.Run(this, UiStrings.Busy_Opening, _ => ProjectImport.Analyze(full, App.PathCipher, defaults));
             ImportMode? mode = null;
             if (analysis.NeedsModeChoice)
             {
@@ -2658,7 +2660,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
                 }
                 else mode = ImportMode.Frames;
             }
-            var result = WorkOverlay.Run(this, UiStrings.Busy_Opening, progress => ProjectImport.Import(analysis, mode, progress));
+            var result = WorkOverlay.Run(this, UiStrings.Busy_Opening, progress => ProjectImport.Import(analysis, App.PathCipher, mode, progress));
             // 스크립트 효과는 첫 실행이 느려서 작업 스레드에서 미리 해석하고 실행기를 띄운다
             if (result.Project.ScriptHashes() is { Count: > 0 } scripts) Task.Run(() => Chickxel.Core.Scripting.ScriptLibrary.Prewarm(scripts));
             return result;
@@ -2687,12 +2689,20 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         return doc;
     }
 
+    /// <summary>새 이미지 창을 여는 중(클립보드를 읽는 동안 겹쳐 열지 않게).</summary>
+    private bool _newProjectOpening;
+
     /// <summary>새 프로젝트(새 이미지 창)를 새 탭으로 만든다. <paramref name="folder"/>가 있으면 그 폴더에 바로 저장한다(파일 브라우저).</summary>
-    private void NewProject(string? folder)
+    private async void NewProject(string? folder)
     {
         var defaults = _ctx.HasProject ? (_ctx.CanvasWidth, _ctx.CanvasHeight) : (32, 32);
         // 클립보드 그림이 있으면 그것으로 시작할 수 있게(캔버스 한도를 넘는 그림은 빼고)
-        var clip = ReadClipboard() is { Width: <= PixelImage.MaxSize, Height: <= PixelImage.MaxSize } c ? c : null;
+        if (_newProjectOpening) return;
+        PixelImage? read;
+        _newProjectOpening = true;
+        try { read = await ReadClipboardAsync(); }
+        finally { _newProjectOpening = false; }
+        var clip = read is { Width: <= PixelImage.MaxSize, Height: <= PixelImage.MaxSize } c ? c : null;
         var dlg = new NewImageDialog(defaults.Item1, defaults.Item2, folder is null ? null : "new_sprite", clip);
         if (dlg.ShowDialog(this) != DialogResult.OK) return;
         string? path = null;
@@ -2845,7 +2855,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         ProjectSaveJob job;
         try
         {
-            job = ProjectIO.BeginSave(p, path, snapshot: true);
+            job = ProjectIO.BeginSave(p, App.PathCipher, path, snapshot: true);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException
                                        or InvalidOperationException or System.Security.SecurityException)
@@ -2910,7 +2920,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         ProjectSaveJob job;
         try
         {
-            job = ProjectIO.BeginSave(p, path);
+            job = ProjectIO.BeginSave(p, App.PathCipher, path);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException
                                        or InvalidOperationException or System.Security.SecurityException)
@@ -3303,7 +3313,10 @@ public sealed partial class MainForm : Window, Ai.IAiHost
     }
 
     /// <summary>시스템 클립보드에 PNG로 올린다(다른 그림 프로그램에 붙여넣기용). 실패하면 앱 내부 클립보드만 쓴다.</summary>
-    private void PutOnSystemClipboard(PixelImage clip) => ImageActions.Copy(this, clip);
+    private void PutOnSystemClipboard(PixelImage clip) => _systemCopy = ImageActions.CopyAsync(this, clip);
+
+    /// <summary>마지막 시스템 클립보드 올리기(곧바로 붙여넣으면 끝나기를 기다려 새 그림을 읽게).</summary>
+    private Task? _systemCopy;
 
     /// <summary>마지막으로 앱에서 복사한 그림과 그 그림이 프레임에서 있던 자리(붙일 때 같은 자리에 두려고). 자리를 모르면 null.</summary>
     private (PixelImage Image, Point Origin)? _copiedAt;
@@ -3334,24 +3347,30 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         return true;
     }
 
-    private PixelImage? ReadClipboard()
+    /// <summary>시스템 클립보드 그림을 읽는다(PNG 풀기는 작업 스레드). 읽을 수 없으면 앱 내부 클립보드.</summary>
+    private async Task<PixelImage?> ReadClipboardAsync()
     {
+        if (_systemCopy is { } copying) await copying;
         if (Clipboard is { } cb)
         {
             try
             {
-                if (Ui.Wait(cb.TryGetValueAsync(ImageActions.PngClipboardFormat)) is { Length: > 0 } bytes)
-                {
-                    using var png = new MemoryStream(bytes, writable: false);
-                    return PngIO.Load(png);
-                }
-                using var bmp = Ui.Wait(cb.TryGetBitmapAsync());
+                if (await cb.TryGetValueAsync(ImageActions.PngClipboardFormat) is { Length: > 0 } bytes)
+                    return await Task.Run(() =>
+                    {
+                        using var png = new MemoryStream(bytes, writable: false);
+                        return PngIO.Load(png);
+                    });
+                using var bmp = await cb.TryGetBitmapAsync();
                 if (bmp is not null)
                 {
-                    using var ms = new MemoryStream();
+                    var ms = new MemoryStream();
                     bmp.Save(ms);
                     ms.Position = 0;
-                    return PngIO.Load(ms);
+                    return await Task.Run(() =>
+                    {
+                        using (ms) return PngIO.Load(ms);
+                    });
                 }
             }
             catch (Exception ex) when (ex is not OutOfMemoryException)
@@ -3362,8 +3381,12 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         return _ctx.Clipboard;
     }
 
-    private void Paste()
+    /// <summary>붙여넣기가 클립보드를 읽는 중(겹쳐 붙이지 않게).</summary>
+    private bool _pasting;
+
+    private async void Paste()
     {
+        if (_pasting) return;
         // 타임라인에 포커스가 있으면 셀/프레임 대상
         if (_timeline.IsGridFocused && _timeline.PasteSelection()) { ShowMessage(MainStrings.Message_316); return; }
         if (_ctx.IsTilemapSelected)
@@ -3375,7 +3398,10 @@ public sealed partial class MainForm : Window, Ai.IAiHost
             ShowMessage(UiStrings.Tile_PasteMessage);
             return;
         }
-        var clip = ReadClipboard();
+        PixelImage? clip;
+        _pasting = true;
+        try { clip = await ReadClipboardAsync(); }
+        finally { _pasting = false; }
         if (clip is null)
         {
             ShowMessage(MainStrings.Message_317);
@@ -3616,11 +3642,6 @@ public sealed partial class MainForm : Window, Ai.IAiHost
 
     // ───────────── AI 채팅(Claude·Codex, AI 도구 호스트) ─────────────
 
-    /// <summary>
-    /// 편집기 안 MCP 서버를 처음 만들고 시작한다(백그라운드 — <see cref="StartMcp"/>, 기다리는 동안 화면은 그대로 그려짐). 실패하면 사용자에게 알리고 false.
-    /// </summary>
-    private bool EnsureMcp(Visual owner) => _mcp is not null || AdoptMcp(Ui.Wait(StartMcp()), owner);
-
     /// <summary>시작 중인 MCP 서버(끝나면 서버 또는 실패 까닭 — 실패하면 비워 다음에 다시 시도).</summary>
     private Task<(Ai.McpServer? Server, Exception? Error)>? _mcpStart;
 
@@ -3667,11 +3688,15 @@ public sealed partial class MainForm : Window, Ai.IAiHost
     /// 외부 AI 연결(<see cref="AppSettings.AiExternalMcp"/>)을 설정에 맞춘다: 켜져 있으면 MCP 서버를 시작해 잠금 파일을 쓰고(허락한 도구도 맞춤),
     /// 꺼져 있으면 외부 토큰을 버리고 파일을 지운다. 켜지 못하면 알리고 설정을 끈다. 상태 표시줄 표시도 따라간다.
     /// </summary>
-    private void ApplyExternalMcp()
+    private async Task ApplyExternalMcpAsync()
     {
+        // 서버 시작을 기다리는 동안 다시 부르면(설정 변경) 뒤의 적용만 결과를 쓴다.
+        int version = ++_externalApplyVersion;
+        var server = _settings.AiExternalMcp ? await EnsureAiServerAsync(this) : null;
+        if (version != _externalApplyVersion) return;
         if (!_settings.AiExternalMcp)
             _mcp?.SetExternal(null);
-        else if (EnsureMcp(this))
+        else if (server is not null)
         {
             try
             {
@@ -3689,15 +3714,21 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         ShowExternalActivity(null);
     }
 
+    /// <summary>마지막 <see cref="ApplyExternalMcpAsync"/> 차례(먼저 시작한 적용이 늦게 끝나 설정을 되돌리지 않게).</summary>
+    private int _externalApplyVersion;
+
+    /// <summary>기다리지 않고 외부 AI 연결을 적용한다(시작할 때 — 예외는 CrashGuard로).</summary>
+    private async void ApplyExternalMcpInBackground() => await ApplyExternalMcpAsync();
+
     /// <summary>외부 AI 연결 창(AI 메뉴): 확인하면 허락·도구·그리기 프롬프트 설정을 넣고 바로 적용해 저장한다.</summary>
-    private void ShowExternalAi()
+    private async void ShowExternalAi()
     {
         var dlg = new Ai.ExternalAiDialog(_settings);
         if (dlg.ShowDialog(this) != DialogResult.OK) return;
         _settings.AiExternalMcp = dlg.ExternalMcp;
         _settings.AiExternalAssist = dlg.Assist;
         _settings.AiGuideTexts = dlg.GuideTexts;
-        ApplyExternalMcp();
+        await ApplyExternalMcpAsync();
         SaveSettings();
     }
 
@@ -3712,31 +3743,58 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         if (tool is not null) _externalIdle.Start();
     }
 
+    /// <summary>AI 상태 창을 여는 중(MCP 시작을 기다리는 동안 겹쳐 열지 않게).</summary>
+    private bool _aiStatusOpening;
+
+    /// <summary>AI 상태 창을 기다리지 않고 연다(메뉴·환경 설정 단추).</summary>
+    private async void OpenAiStatus(Window owner) => await ShowAiStatusAsync(owner);
+
     /// <summary>AI 설치·버전·로그인·MCP 연결 상태 창을 연다. 채팅 진입이면 확인 단추가 채팅을 이어 열겠다고 표시한다.</summary>
-    private DialogResult ShowAiStatus(Window owner, bool continueToAi = false)
+    private async Task<DialogResult> ShowAiStatusAsync(Window owner, bool continueToAi = false)
     {
-        if (!EnsureMcp(owner)) return DialogResult.Cancel;
-        var result = new Ai.AiStatusDialog(_mcp!, _settings, continueToAi).ShowDialog(owner);
-        SaveSettings();
-        return result;
+        if (_aiStatusOpening) return DialogResult.Cancel;
+        _aiStatusOpening = true;
+        try
+        {
+            if (await EnsureAiServerAsync(owner) is null || !owner.IsVisible) return DialogResult.Cancel;
+            var result = new Ai.AiStatusDialog(_mcp!, _settings, continueToAi).ShowDialog(owner);
+            SaveSettings();
+            return result;
+        }
+        finally { _aiStatusOpening = false; }
     }
 
     /// <summary>AI 채팅 창을 연다(이미 열려 있으면 앞으로). 첫 사용·앱/CLI 변경 뒤에는 상태 점검 창을 먼저 보인다.</summary>
-    private void ToggleChat()
+    private async void ToggleChat() => await OpenChatAsync();
+
+    /// <summary>여는 중인 채팅 창(MCP 시작·상태 점검을 기다리는 동안 다시 부르면 같은 작업을 기다림).</summary>
+    private Task<Ai.ChatWindow?>? _chatOpening;
+
+    /// <summary>AI 채팅 창을 열어(이미 열려 있으면 앞으로) 돌려준다. 열지 못하면(MCP 실패·상태 점검 취소) null.</summary>
+    private Task<Ai.ChatWindow?> OpenChatAsync()
     {
-        if (_chat is not null)
+        if (_chat is { } open)
         {
-            if (_chat.WindowState == WindowState.Minimized) _chat.WindowState = WindowState.Normal;
-            if (_settings.ChatCenterOnOpen) _chat.CenterOn(this);
-            _chat.Activate();
-            return;
+            if (open.WindowState == WindowState.Minimized) open.WindowState = WindowState.Normal;
+            if (_settings.ChatCenterOnOpen) open.CenterOn(this);
+            open.Activate();
+            return Task.FromResult<Ai.ChatWindow?>(open);
         }
-        if (!EnsureMcp(this)) return;
-        if (Ai.AiStatusProbe.ShouldShow(_settings) && ShowAiStatus(this, continueToAi: true) != DialogResult.OK) return;
-        var chat = new Ai.ChatWindow(_ctx, _mcp!, _settings);
+        if (_chatOpening is { IsCompleted: false } pending) return pending;
+        return _chatOpening = CreateChatAsync();
+    }
+
+    private async Task<Ai.ChatWindow?> CreateChatAsync()
+    {
+        if (await EnsureAiServerAsync(this) is null) return null;
+        if (Ai.AiStatusProbe.ShouldShow(_settings) && await ShowAiStatusAsync(this, continueToAi: true) != DialogResult.OK) return null;
+        if (_chat is { } open) return open;
+        if (_mcp is null) return null;
+        var chat = new Ai.ChatWindow(_ctx, _mcp, _settings);
         chat.Closed += (_, _) => { if (ReferenceEquals(_chat, chat)) _chat = null; };
         _chat = chat;
         chat.Show(this);
+        return chat;
     }
 
     /// <summary>
@@ -3775,10 +3833,9 @@ public sealed partial class MainForm : Window, Ai.IAiHost
     }
 
     /// <summary>"AI로 설명 붙이기": 채팅 창을 열고 보이는 탭의 입력란에 부탁을 넣는다(보내지는 않음).</summary>
-    private void CaptionWithAi(string request)
+    private async void CaptionWithAi(string request)
     {
-        ToggleChat();
-        _chat?.PrefillInput(request);
+        if (await OpenChatAsync() is { } chat) chat.PrefillInput(request);
     }
 
     /// <summary>앱을 닫을 때: 채팅이 열려 있었는지 기억하고 AI 프로세스·MCP 서버를 끝낸다.</summary>

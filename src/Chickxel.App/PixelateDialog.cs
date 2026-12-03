@@ -36,22 +36,14 @@ public sealed partial class PixelateDialog : DialogBase
     private bool _closeForGood;
     /// <summary>처음 띄웠는지(다시 띄울 때 처음 후보 줄을 다시 돌리지 않게).</summary>
     private bool _openedOnce;
-    private readonly Action<PixelateOutcome> _apply;
+    /// <summary>주 창에 부탁하는 일(넣기·AI 부탁·파일 찾기 폴더·원본 풀기·클립보드 읽기와 복사).</summary>
+    private readonly IPixelateHost _host;
     /// <summary>"새 탭에 추가": 고른 결과 크기의 새 문서를 새 탭에(넣기 설정과 관계없이) 만들고 닫는다.</summary>
     private readonly Button _newTab;
     /// <summary>"이미지 크기만큼 늘리기": 적용할 때 지금 캔버스를 결과 그림 크기까지 늘린다(새 탭은 늘 결과 크기).</summary>
     private readonly CheckBox _growCanvas;
     /// <summary>"프리셋 정리": 넣은 원본은 두고 후보 줄을 처음 열었을 때처럼 되돌린다(<see cref="ResetCandidates"/>).</summary>
     private readonly Button _resetCandidates;
-    private readonly Action<string, string, IReadOnlyList<PixelImage>> _askAi;
-    /// <summary>파일 찾기의 처음 폴더(주 창 파일 브라우저의 폴더, 없으면 마지막 폴더).</summary>
-    private readonly Func<string?> _browseFolder;
-    /// <summary>그림 파일을 원본으로 풀기(주 창의 캔버스 끌어 놓기와 같은 길 — 움직이는 그림은 프레임마다 한 칸, 못 읽으면 알리고 null). 인자 = 알림 창 주인, 경로.</summary>
-    private readonly Func<Visual, string, PixelateInput?> _loadSource;
-    /// <summary>클립보드 그림 읽기(주 창의 붙여넣기와 같은 길 — PNG·비트맵, 없으면 앱 안 클립보드).</summary>
-    private readonly Func<PixelImage?> _readClipboardImage;
-    /// <summary>그림 복사(주 창의 복사와 같은 길 — 앱 안 클립보드와 시스템 클립보드에 PNG로).</summary>
-    private readonly Action<PixelImage> _copyImage;
     /// <summary>여러 프레임을 이은 원본이면 기억한 프레임 나누기 설정(닫거나 원본을 바꿀 때 되돌림).</summary>
     private FrameSettings? _restoreFrames;
     private readonly List<(string Name, IReadOnlyList<Color32> Colors)> _palettes;
@@ -323,12 +315,8 @@ public sealed partial class PixelateDialog : DialogBase
     private const double SettingsWidth = 380, SettingsBarWidth = 24, SettingsAnimMs = 200;
 
     /// <param name="input">원본(null = 빈 창 — 끌어 놓기·붙여 넣기·파일 찾기로 넣음).</param>
-    /// <param name="browseFolder">파일 찾기의 처음 폴더.</param>
-    /// <param name="loadSource">그림 파일을 원본으로 풀기(못 읽으면 알리고 null).</param>
-    /// <param name="readClipboardImage">클립보드 그림(없으면 null).</param>
-    public PixelateDialog(AppSettings settings, PixelateInput? input, IEnumerable<NamedPalette> palettes, bool canInsertLayer,
-        Action<PixelateOutcome> apply, Action<string, string, IReadOnlyList<PixelImage>> askAi,
-        Func<string?> browseFolder, Func<Visual, string, PixelateInput?> loadSource, Func<PixelImage?> readClipboardImage, Action<PixelImage> copyImage)
+    /// <param name="host">주 창(넣기·AI 부탁·파일 찾기 폴더·원본 풀기·클립보드).</param>
+    public PixelateDialog(AppSettings settings, PixelateInput? input, IEnumerable<NamedPalette> palettes, bool canInsertLayer, IPixelateHost host)
         : base(TitleFor(input), UiStrings.Pixelate_Apply)
     {
         _settings = settings;
@@ -336,12 +324,7 @@ public sealed partial class PixelateDialog : DialogBase
         _opt.Migrate(settings);
         _input = input;
         _canInsertLayer = canInsertLayer;
-        _apply = apply;
-        _askAi = askAi;
-        _browseFolder = browseFolder;
-        _loadSource = loadSource;
-        _readClipboardImage = readClipboardImage;
-        _copyImage = copyImage;
+        _host = host;
         _palettes = BuildPalettes(palettes);
 
         CanResize = true;
@@ -1136,11 +1119,11 @@ public sealed partial class PixelateDialog : DialogBase
         AddRootHandler(DragDrop.DragEnterEvent, OnSourceDragOver);
         AddRootHandler(DragDrop.DragOverEvent, OnSourceDragOver);
         AddRootHandler(DragDrop.DropEvent, OnSourceDrop);
-        AddRootHandler(KeyDownEvent, (_, e) =>
+        AddRootHandler(KeyDownEvent, async (_, e) =>
         {
             if (e.Handled || e.Key != Key.V || e.KeyModifiers != Platform.CommandModifier || HostWindow.FocusManager?.GetFocusedElement() is TextBox) return;
             e.Handled = true;
-            PasteSource();
+            await PasteSourceAsync();
         });
         // 스포이드 중 Esc는 스포이드만 끈다(크게 보기 닫기·대화상자 취소보다 먼저).
         AddRootHandler(KeyDownEvent, (_, e) =>
@@ -1355,7 +1338,7 @@ public sealed partial class PixelateDialog : DialogBase
     /// <summary>그림 파일을 원본으로(움직이는 그림은 프레임마다 한 칸 — 못 읽으면 알림).</summary>
     private void LoadSourceFile(string path)
     {
-        if (_loadSource(this, path) is { } input) SetSource(input);
+        if (_host.LoadPixelateSource(this, path) is { } input) SetSource(input);
     }
 
     /// <summary>여러 프레임을 이은 원본(<see cref="PixelateInput.FromFrames"/>)의 프레임 나누기: 그 격자의 칸마다 한 프레임.</summary>
@@ -1365,28 +1348,40 @@ public sealed partial class PixelateDialog : DialogBase
     /// <summary>파일 찾기(처음 폴더 = 주 창 파일 브라우저의 폴더).</summary>
     private void BrowseSource()
     {
-        if (Ui.OpenFile(this, UiStrings.Pixelate_OpenTitle, _browseFolder(),
+        if (Ui.OpenFile(this, UiStrings.Pixelate_OpenTitle, _host.BrowseFolder,
                 new FileFilter(UiStrings.Pixelate_ImageFilter, MediaFormats.Patterns(SourceExtensions))) is { } path)
             LoadSourceFile(path);
     }
 
+    /// <summary>붙여 넣는 중(클립보드를 읽는 동안 다시 누른 Ctrl+V는 무시).</summary>
+    private bool _pasting;
+
     /// <summary>Ctrl+V: 클립보드의 그림 파일(복사한 파일·글로 된 경로)이 먼저, 없으면 그림(PNG·비트맵 — 주 창 붙여넣기와 같은 길).</summary>
-    private void PasteSource()
+    private async Task PasteSourceAsync()
     {
-        if (ClipboardImagePath() is { } path) LoadSourceFile(path);
-        else if (_readClipboardImage() is { } image) SetSource(new PixelateInput(image, UiStrings.Pixelate_PastedName, null));
-        else _status.Text = UiStrings.Pixelate_Paste_Nothing;
+        if (_pasting) return;
+        _pasting = true;
+        try
+        {
+            if (await ClipboardImagePathAsync() is { } path) LoadSourceFile(path);
+            else if (await _host.ReadClipboardImageAsync() is { } image) SetSource(new PixelateInput(image, UiStrings.Pixelate_PastedName, null));
+            else _status.Text = UiStrings.Pixelate_Paste_Nothing;
+        }
+        finally
+        {
+            _pasting = false;
+        }
     }
 
-    private string? ClipboardImagePath()
+    private async Task<string?> ClipboardImagePathAsync()
     {
         if (HostWindow.Clipboard is not { } cb) return null;
         try
         {
-            if (Ui.Wait(cb.TryGetFilesAsync()) is { } files)
+            if (await cb.TryGetFilesAsync() is { } files)
                 foreach (var f in files)
                     if (f.TryGetLocalPath() is { } p && IsSourceFile(p)) return p;
-            if (Ui.Wait(cb.TryGetTextAsync())?.Trim().Trim('"') is { Length: > 0 } text && IsSourceFile(text) && File.Exists(text)) return text;
+            if ((await cb.TryGetTextAsync())?.Trim().Trim('"') is { Length: > 0 } text && IsSourceFile(text) && File.Exists(text)) return text;
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
@@ -2618,14 +2613,14 @@ public sealed partial class PixelateDialog : DialogBase
 
     private void CopyImage(PixelImage image)
     {
-        _copyImage(image.Clone());
+        _host.CopyImage(image.Clone());
         _status.Text = UiStrings.FormatPixelate_Copied(width: image.Width, height: image.Height);
     }
 
     /// <summary>그림을 PNG로 저장(처음 폴더 = 원본 파일 폴더, 없으면 파일 브라우저 폴더). 실패하면 알린다.</summary>
     private void SaveImage(PixelImage image, string name)
     {
-        var folder = _input?.Path is { } p ? Path.GetDirectoryName(p) : _browseFolder();
+        var folder = _input?.Path is { } p ? Path.GetDirectoryName(p) : _host.BrowseFolder;
         var path = Ui.SaveFile(this, UiStrings.Pixelate_Save_Title, folder, name + ".png", ".png", new FileFilter(UiStrings.Preview_PngFilter, "*.png"));
         if (path is null) return;
         try
@@ -4040,7 +4035,7 @@ public sealed partial class PixelateDialog : DialogBase
     {
         if (_input is not { } input) return;
         SaveOptions();
-        _apply(new PixelateOutcome(input, c.Result, newDocument || _outDoc.On() || !_canInsertLayer, _growCanvas.On(), (int)_outDuration.NumValue(), _outPalette.On(),
+        _host.ApplyPixelate(new PixelateOutcome(input, c.Result, newDocument || _outDoc.On() || !_canInsertLayer, _growCanvas.On(), (int)_outDuration.NumValue(), _outPalette.On(),
             _aiTouch.On(), _aiPrompt.Text ?? "", ProviderId, _aiReference.On()));
     }
 
@@ -4058,7 +4053,7 @@ public sealed partial class PixelateDialog : DialogBase
             height: c.Result.Size.Height)));
         var images = new List<PixelImage> { input.Image };
         images.AddRange(top.Select(c => Strip(c.Result.CommonFrames())));
-        _askAi(ProviderId, UiStrings.FormatPixelate_Ai_RankPrompt(count: top.Count, list: list), images);
+        _host.AskAiAboutCandidates(ProviderId, UiStrings.FormatPixelate_Ai_RankPrompt(count: top.Count, list: list), images);
     }
 
     /// <summary>프레임을 1px 띄워 가로로 이은 그림(AI에 후보 하나를 한 장으로 보냄).</summary>
@@ -4295,16 +4290,8 @@ public sealed partial class PixelateDialog : DialogBase
 
     /// <summary>이름을 묻는다(빈 이름·취소 = null). 다른 프리셋과 같은 이름(대소문자 무시)이면 알리고 다시 묻는다. 묻는 창은 <paramref name="owner"/> 위에.</summary>
     private string? AskPresetName(Window owner, string title, string initial, OptimizePreset? renaming)
-    {
-        while (true)
-        {
-            string? name = InputDialog.Ask(owner, title, UiStrings.OptimizePreset_NamePrompt, initial)?.Trim();
-            if (string.IsNullOrEmpty(name)) return null;
-            if (UniquePresetName(name, renaming) == name) return name;
-            Ui.Warn(owner, UiStrings.FormatOptimizePreset_DuplicateName(name: name), title);
-            initial = name;
-        }
-    }
+        => PresetWorkflow.AskName(owner, title, UiStrings.OptimizePreset_NamePrompt, initial,
+            name => UniquePresetName(name, renaming) == name ? null : UiStrings.FormatOptimizePreset_DuplicateName(name: name));
 
     /// <summary>
     /// 저장: 고른 프리셋에 지금 왼쪽 값(설정·칸별 최적화·최적화 기준)을 쓴다. 새 프리셋이면 목록 끝에 넣고, 고른 프리셋이 없으면 이름을 물어 새로 만든다.
@@ -4383,8 +4370,7 @@ public sealed partial class PixelateDialog : DialogBase
     private bool DeletePreset(Window owner, OptimizePreset preset)
     {
         if (_opt.OptimizePresets.Count <= 1) return false;
-        if (Ui.Ask(owner, UiStrings.FormatOptimizePreset_DeleteQuestion(name: preset.Name), UiStrings.OptimizePreset_Delete,
-                MessageButtons.YesNo, MessageIcon.Question) != DialogResult.Yes) return false;
+        if (!PresetWorkflow.ConfirmDelete(owner, UiStrings.FormatOptimizePreset_DeleteQuestion(name: preset.Name), UiStrings.OptimizePreset_Delete)) return false;
         _opt.OptimizePresets.Remove(preset);
         if (ReferenceEquals(_current, preset)) _current = null;
         _settings.Save();

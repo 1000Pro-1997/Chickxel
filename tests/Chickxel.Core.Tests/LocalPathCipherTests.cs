@@ -1,4 +1,6 @@
+using System.IO.Compression;
 using Chickxel.Core.IO;
+using Chickxel.Core.Model;
 
 namespace Chickxel.Core.Tests;
 
@@ -57,5 +59,65 @@ public class LocalPathCipherTests
         Assert.Equal(empty, cipher.Protect(empty));
         Assert.Equal("sheets", cipher.Unprotect("sheets"));
         Assert.Null(cipher.Unprotect(LocalPathCipher.Prefix + "not base64!"));
+    }
+
+    private static string ProjectJson(string path)
+    {
+        using var zip = ZipFile.OpenRead(path);
+        using var reader = new StreamReader(zip.GetEntry(ProjectIO.ProjectEntryName)!.Open());
+        return reader.ReadToEnd();
+    }
+
+    private static SpriteProject WithExportPaths(string folder)
+    {
+        var p = new SpriteProject(4, 4);
+        p.Export.Folder = folder;
+        p.Export.FileName = Path.Combine(folder, "hero_sheet");
+        return p;
+    }
+
+    [Fact]
+    public void Project_saved_with_a_cipher_hides_export_paths_and_loads_back_with_the_same_cipher()
+    {
+        using var dir = new TempDir();
+        var cipher = new LocalPathCipher(dir.File("key.bin"));
+        var folder = Path.Combine(dir.Path, "someone", "Sprites");
+        var path = dir.File("hero.chickxel");
+
+        ProjectIO.Save(WithExportPaths(folder), path, cipher);
+
+        var json = ProjectJson(path);
+        Assert.Contains(LocalPathCipher.Prefix, json);
+        Assert.DoesNotContain("someone", json);
+        var loaded = ProjectIO.Load(path, cipher);
+        Assert.Equal(folder, loaded.Export.Folder);
+        Assert.Equal(Path.Combine(folder, "hero_sheet"), loaded.Export.FileName);
+        // 같은 열쇠 파일을 쓰는 새 인스턴스(다시 켠 앱)도 푼다
+        Assert.Equal(folder, ProjectIO.Load(path, new LocalPathCipher(dir.File("key.bin"))).Export.Folder);
+    }
+
+    [Fact]
+    public void Project_loaded_without_or_with_another_cipher_falls_back_to_default_export_paths()
+    {
+        using var dir = new TempDir();
+        var path = dir.File("hero.chickxel");
+        ProjectIO.Save(WithExportPaths(Path.Combine(dir.Path, "out")), path, new LocalPathCipher(dir.File("mine.bin")));
+
+        Assert.Null(ProjectIO.Load(path, null).Export.Folder);
+        Assert.Null(ProjectIO.Load(path, new LocalPathCipher(dir.File("theirs.bin"))).Export.Folder);
+    }
+
+    [Fact]
+    public void Project_saved_without_a_cipher_keeps_plain_paths_that_any_reader_gets_back()
+    {
+        using var dir = new TempDir();
+        var folder = Path.Combine(dir.Path, "out");
+        var path = dir.File("hero.chickxel");
+
+        ProjectIO.Save(WithExportPaths(folder), path, null);
+
+        Assert.DoesNotContain(LocalPathCipher.Prefix, ProjectJson(path));
+        Assert.Equal(folder, ProjectIO.Load(path, null).Export.Folder);
+        Assert.Equal(folder, ProjectIO.Load(path, new LocalPathCipher(dir.File("key.bin"))).Export.Folder);
     }
 }

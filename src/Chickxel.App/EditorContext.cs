@@ -864,8 +864,46 @@ public sealed partial class EditorContext : IDisposable
     public void BeginStroke()
     {
         if (Project is not { } p || IsArrangeParentSelected) return;
-        _strokeImage = p.BeginCelStroke(_layer, _frame);
+        OpenStroke(p, _layer, _frame);
     }
+
+    /// <summary>캔버스 획 시작: 떠 있는 선택을 내려놓고 현재 셀에 스트로크를 연다(<see cref="BeginStroke"/>). 그릴 그림(<see cref="EditImage"/>)을 돌려준다.</summary>
+    public PixelImage? BeginCelEdit()
+    {
+        CommitFloating();
+        BeginStroke();
+        return EditImage;
+    }
+
+    /// <summary>
+    /// 한 번에 끝나는 셀 편집(AI 도구): 그 셀을 현재로 만들고 스트로크 하나로 <paramref name="edit"/>을 실행해 기록한다(바뀐 것이 없으면 기록 없음).
+    /// 예외가 나면 셀을 되돌리고 다시 던진다. 스트로크 열기·확정은 캔버스 획(<see cref="BeginCelEdit"/>·<see cref="CommitStroke"/>)과 같다.
+    /// 다른 점: 고른 셀을 바로 고치므로 자식 배치 중인 빈 부모도 막지 않고, 떠 있는 선택은 호출자가 인자 검사 전에 먼저 내려놓으며
+    /// (그리는 중이면 호출자가 거부), 되돌릴 때 다시 그리지 않는다(바뀐 그림이 보인 적 없음).
+    /// </summary>
+    public T RunCelEdit<T>(int layer, int frame, string label, Func<PixelImage, T> edit)
+    {
+        var p = Project ?? throw new InvalidOperationException(nameof(Project));
+        SetCurrent(layer, frame);
+        var image = OpenStroke(p, layer, frame);
+        T result;
+        try
+        {
+            result = edit(image);
+        }
+        catch
+        {
+            _strokeImage = null;
+            p.CancelCelStroke();
+            throw;
+        }
+        CommitStroke(label);
+        return result;
+    }
+
+    /// <summary>셀 스트로크를 연다(빈 셀이면 새로 만듦): 확정·취소까지 <see cref="EditImage"/>가 그 그림이다.</summary>
+    private PixelImage OpenStroke(SpriteProject p, int layer, int frame) => _strokeImage = p.BeginCelStroke(layer, frame);
+
     /// <summary>스트로크 확정(바뀐 것이 없으면 기록 안 함).</summary>
     public void CommitStroke(string label)
     {

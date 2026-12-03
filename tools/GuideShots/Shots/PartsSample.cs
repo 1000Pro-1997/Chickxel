@@ -90,7 +90,7 @@ internal static class PartsSample
         });
         tweak?.Invoke(p);
         var path = Path.Combine(k.WorkDir, "wolf adventurer" + SpriteProject.FileExtension);
-        ProjectIO.Save(p, path);
+        ProjectIO.Save(p, path, null);
         return path;
     }
 

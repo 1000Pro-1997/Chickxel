@@ -345,9 +345,9 @@ public class UnityMetaTests
         var p = new SpriteProject(4, 4);
         p.Edit("설정", ProjectChange.Settings, () => p.Sprite.CopyFrom(t));
         using var ms = new MemoryStream();
-        ProjectIO.Save(p, ms);
+        ProjectIO.Save(p, ms, null);
         ms.Position = 0;
-        var loaded = ProjectIO.Load(ms).Sprite;
+        var loaded = ProjectIO.Load(ms, null).Sprite;
         Assert.Equal((TextureFilter.Bilinear, TextureCompressionChoice.HighQuality, 512, 80, 3), (loaded.FilterMode, loaded.Compression, loaded.MaxTextureSize, loaded.CompressionQuality, loaded.ExtrudeEdges));
     }
 }

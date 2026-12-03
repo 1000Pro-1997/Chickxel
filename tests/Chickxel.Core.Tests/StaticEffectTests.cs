@@ -291,9 +291,9 @@ public class StaticEffectTests
         ];
         p.SetLayerEffects(0, fx);
         using var stream = new MemoryStream();
-        ProjectIO.Save(p, stream);
+        ProjectIO.Save(p, stream, null);
         stream.Position = 0;
-        var roundTrip = ProjectIO.Load(stream).Layers[0].Effects;
+        var roundTrip = ProjectIO.Load(stream, null).Layers[0].Effects;
         // 열면 같은 설정의 공식 스크립트 효과(그라데이션 사전은 참조로 비교되므로 저장 JSON으로)
         Assert.Equal(TestUtil.ConvertedJson(fx), TestUtil.EffectJson(roundTrip));
         Assert.All(roundTrip, e => Assert.IsType<ScriptEffect>(e));
@@ -349,7 +349,7 @@ public class StaticEffectTests
         stream.Position = 0;
         // 예전 효과 읽기(C# 모델) — 프로젝트로 열면 그 효과들의 공식 스크립트
         var loaded = oldEffects.Select(EffectCodec.ReadStored).ToArray();
-        Assert.Equal(TestUtil.ConvertedJson(loaded), TestUtil.EffectJson(ProjectIO.Load(stream).Layers[0].Effects));
+        Assert.Equal(TestUtil.ConvertedJson(loaded), TestUtil.EffectJson(ProjectIO.Load(stream, null).Layers[0].Effects));
         Assert.Equal(new ShadowEffect { Color = Black.WithAlpha(128), OffsetX = 2, OffsetY = 1 }, loaded[0]);
         var migrated = Assert.IsType<ColorOverlayEffect>(loaded[1]);
         Assert.Equal((new Color32(1, 2, 3), 60, EffectBlend.Multiply), (migrated.Color, migrated.Amount, migrated.Blend));

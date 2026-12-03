@@ -617,10 +617,10 @@ public class LayerEffectTests
         p.SetLayerEffects(p.IndexOf(g), groupFx);
         p.SetLayerEffects(p.IndexOf(left), [new OutlineEffect()]);
         var path = dir.File("fx.chickxel");
-        ProjectIO.Save(p, path);
+        ProjectIO.Save(p, path, null);
 
         var warnings = new List<string>();
-        var back = ProjectIO.Load(path, warnings);
+        var back = ProjectIO.Load(path, null, warnings);
         Assert.Empty(warnings);
         // 열면 같은 설정의 공식 스크립트 효과(같은 그림 — 아래 합성 비교)
         Assert.Equal(TestUtil.ConvertedJson(groupFx), TestUtil.EffectJson(back.Layers.Single(back.HasChildren).Effects));
@@ -865,11 +865,11 @@ public class LayerEffectTests
         LayerEffect[] fx = [new OutlineEffect { Frames = new FrameRange(1, 2) }, new ShadowEffect(), new ColorOverlayEffect { Frames = new FrameRange(3, 3) }];
         p.SetLayerEffects(p.IndexOf(g), fx);
         using var stream = new MemoryStream();
-        ProjectIO.Save(p, stream);
+        ProjectIO.Save(p, stream, null);
 
         stream.Position = 0;
         // 열면 같은 설정·범위의 공식 스크립트 효과
-        Assert.Equal(TestUtil.ConvertedJson(fx), TestUtil.EffectJson(ParentOf(ProjectIO.Load(stream)).Effects));
+        Assert.Equal(TestUtil.ConvertedJson(fx), TestUtil.EffectJson(ParentOf(ProjectIO.Load(stream, null)).Effects));
 
         // 예전 파일(범위 없음) = 모든 프레임, 프레임 수 밖 범위는 안으로(모든 프레임을 덮으면 모든 프레임)
         using (var zip = new System.IO.Compression.ZipArchive(stream, System.IO.Compression.ZipArchiveMode.Update, leaveOpen: true))
@@ -887,7 +887,7 @@ public class LayerEffectTests
             root.WriteTo(writer);
         }
         stream.Position = 0;
-        var back = ParentOf(ProjectIO.Load(stream)).Effects;
+        var back = ParentOf(ProjectIO.Load(stream, null)).Effects;
         Assert.Equal([null, new FrameRange(2, 3), null], back.Select(e => e.Frames));
     }
 }

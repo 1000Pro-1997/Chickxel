@@ -11,7 +11,7 @@ string folder = Path.GetFullPath(args.Length == 0 ? "../CHICKXEL_Village" : args
 string path = Path.Combine(folder, "village-unified.chickxel");
 string backup = Path.Combine(folder, "village-unified.before-terrain-floor.chickxel");
 var warnings = new List<string>();
-var project = ProjectIO.Load(path, warnings);
+var project = ProjectIO.Load(path, null, warnings);
 if (warnings.Count != 0) throw new InvalidDataException(string.Join(Environment.NewLine, warnings));
 var layer = project.Layers.Single(l => l.IsTilemap);
 var data = layer.Tiles!;
@@ -84,7 +84,7 @@ if (unexpected != 0) throw new InvalidDataException($"{unexpected} pixels change
 
 File.Copy(path, backup);
 File.Copy(tilesetPath, tilesetBackup);
-ProjectIO.Save(project, path);
-if (!ProjectIO.Load(path).Flatten(0).ContentEquals(after)) throw new InvalidDataException($"Saved map does not reload identically; originals are at {backup}.");
+ProjectIO.Save(project, path, null);
+if (!ProjectIO.Load(path, null).Flatten(0).ContentEquals(after)) throw new InvalidDataException($"Saved map does not reload identically; originals are at {backup}.");
 Console.WriteLine($"Merged {groundCells.Count} ground cells into floor {target} (지형); relinked {relinked.Count} auto tiles; {changed} pixels changed.");
 Console.WriteLine($"Originals: {backup}, {tilesetBackup}");

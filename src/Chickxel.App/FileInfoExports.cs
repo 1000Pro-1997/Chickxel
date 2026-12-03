@@ -194,7 +194,7 @@ public sealed class FileInfoExports
         {
             // 디스크의 최신 내용에 바꾼다(창을 띄운 뒤 다른 곳에서 고쳤어도 그 내용을 지우지 않게). 읽으며 바꾼 것(경고)이 있으면 쓰지 않는다.
             var warnings = new List<string>();
-            var fresh = ProjectIO.Load(_path, warnings);
+            var fresh = ProjectIO.Load(_path, App.PathCipher, warnings);
             if (warnings.Count > 0)
             {
                 Say(UiStrings.FileInfo_ExportNeedsOpen);
@@ -202,7 +202,7 @@ public sealed class FileInfoExports
                 return;
             }
             change(fresh.Export);
-            ProjectIO.Save(fresh, _path);
+            ProjectIO.Save(fresh, _path, App.PathCipher);
             _project = fresh;
             Rebuild();
             Say(UiStrings.FileInfo_ExportChangedSaved);

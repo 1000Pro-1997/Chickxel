@@ -89,14 +89,15 @@ public sealed class MergeSource
     /// PNG 또는 <c>.chickxel</c>을 읽는다. <paramref name="openDocument"/>(그 파일로 열려 있는 문서 — 저장하지 않은 편집 포함)가 있으면
     /// 파일 대신 그것을 쓴다(바꾸지 않음).
     /// </summary>
-    public static MergeSource Load(string path, SpriteProject? openDocument = null)
+    /// <param name="cipher">.chickxel에 암호화해 적은 경로를 풀 이 설치의 암호(<see cref="LocalPathCipher"/>). null이면 풀지 않는다.</param>
+    public static MergeSource Load(string path, LocalPathCipher? cipher, SpriteProject? openDocument = null)
     {
         var name = Path.GetFileNameWithoutExtension(path);
         var fileName = Path.GetFileName(path);
         if (openDocument is not null) return new MergeSource(name, openDocument) { FileName = fileName };
         if (!SpriteProject.IsProjectFile(path))
             return new MergeSource(name, [PngIO.Load(path)], [Frame.DefaultDurationMs]) { FileName = fileName };
-        return new MergeSource(name, ProjectIO.Load(path)) { FileName = fileName };
+        return new MergeSource(name, ProjectIO.Load(path, cipher)) { FileName = fileName };
     }
 }
 

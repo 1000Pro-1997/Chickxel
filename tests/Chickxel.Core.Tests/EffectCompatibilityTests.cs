@@ -44,7 +44,7 @@ public class EffectCompatibilityTests
     public void OldProjectFixture_OpensAsOfficialScriptsWithTheSamePixels_AndResavesAsScripts()
     {
         var warnings = new List<string>();
-        var old = ProjectIO.Load(Fixture("effects-v3.gpixel"), warnings);
+        var old = ProjectIO.Load(Fixture("effects-v3.gpixel"), null, warnings);
         Assert.Empty(warnings);
         var expected = EffectCharacterizationTests.LegacySavedKinds();
         // 예전 기본 효과는 같은 설정의 공식 스크립트로 열리고, 그림은 예전 기본 효과 그대로
@@ -55,7 +55,7 @@ public class EffectCompatibilityTests
 
         // 다시 저장하면 스크립트 효과와 그 공식 원문 표
         using var stream = new MemoryStream();
-        ProjectIO.Save(old, stream);
+        ProjectIO.Save(old, stream, null);
         var json = ProjectJson(stream);
         Assert.Equal(ProjectIO.CurrentVersion, json["version"]!.GetValue<int>());
         Assert.All(json["layers"]![0]!["effects"]!.AsArray(), e => Assert.Equal(ScriptDefinition.Id, e!["type"]!.GetValue<string>()));
@@ -64,7 +64,7 @@ public class EffectCompatibilityTests
         Assert.Equal(hashes, table.Select(p => p.Key).Order(StringComparer.Ordinal));
         Assert.All(table, p => Assert.Equal(OfficialEffects.Source(OfficialEffects.IdOfHash(p.Key)!), p.Value!.GetValue<string>()));
         stream.Position = 0;
-        AssertSameEffects(converted, ProjectIO.Load(stream).Layers[0].Effects);
+        AssertSameEffects(converted, ProjectIO.Load(stream, null).Layers[0].Effects);
     }
 
     [Fact]
@@ -72,7 +72,7 @@ public class EffectCompatibilityTests
     {
         var expected = EffectCharacterizationTests.SavedKinds();
         using var stream = new MemoryStream();
-        ProjectIO.Save(EffectCharacterizationTests.Project(expected), stream);
+        ProjectIO.Save(EffectCharacterizationTests.Project(expected), stream, null);
         RewriteProjectJson(stream, root =>
         {
             foreach (var e in root["layers"]![0]!["effects"]!.AsArray())
@@ -81,14 +81,14 @@ public class EffectCompatibilityTests
 
         stream.Position = 0;
         var warnings = new List<string>();
-        var loaded = ProjectIO.Load(stream, warnings);
+        var loaded = ProjectIO.Load(stream, null, warnings);
         Assert.Empty(warnings);
         Assert.DoesNotContain(loaded.Layers[0].Effects, e => e is MissingEffect);
         // 예전 기본 효과는 같은 설정의 공식 스크립트로
         AssertSameEffects(expected.Select(e => LegacyEffects.Convert(e)), loaded.Layers[0].Effects);
 
         using var resaved = new MemoryStream();
-        ProjectIO.Save(loaded, resaved);
+        ProjectIO.Save(loaded, resaved, null);
         Assert.All(ProjectJson(resaved)["layers"]![0]!["effects"]!.AsArray(),
             e => Assert.StartsWith("chickxel.effect.", e!["type"]!.GetValue<string>()));
     }
@@ -126,7 +126,7 @@ public class EffectCompatibilityTests
             """)!.AsObject();
 
         using var stream = new MemoryStream();
-        ProjectIO.Save(p, stream);
+        ProjectIO.Save(p, stream, null);
         RewriteProjectJson(stream, root =>
         {
             var effects = root["layers"]![0]!["effects"]!.AsArray();
@@ -136,7 +136,7 @@ public class EffectCompatibilityTests
         });
         stream.Position = 0;
         var warnings = new List<string>();
-        var opened = ProjectIO.Load(stream, warnings);
+        var opened = ProjectIO.Load(stream, null, warnings);
         var effects = opened.Layers[0].Effects;
         Assert.Equal(["chickxel.effect.future", "sparkle", OutlineDefinition.Id],
             effects.OfType<MissingEffect>().Select(m => m.TypeId));
@@ -151,7 +151,7 @@ public class EffectCompatibilityTests
 
         // 다시 저장하면 원본 JSON 그대로
         using var again = new MemoryStream();
-        ProjectIO.Save(opened, again);
+        ProjectIO.Save(opened, again, null);
         var saved = ProjectJson(again)["layers"]![0]!["effects"]!.AsArray();
         Assert.True(JsonNode.DeepEquals(unknown, saved[0]), saved[0]!.ToJsonString());
         Assert.True(JsonNode.DeepEquals(legacy, saved[2]), saved[2]!.ToJsonString());
@@ -160,7 +160,7 @@ public class EffectCompatibilityTests
         // 목록 편집(켜짐·범위·클리핑)은 그 키만 바꾼다
         opened.SetLayerEffects(0, [effects[0] with { Enabled = false, Frames = null }, .. effects.Skip(1)]);
         using var edited = new MemoryStream();
-        ProjectIO.Save(opened, edited);
+        ProjectIO.Save(opened, edited, null);
         var changed = ProjectJson(edited)["layers"]![0]!["effects"]![0]!.AsObject();
         var expected = unknown.DeepClone().AsObject();
         expected["enabled"] = false;

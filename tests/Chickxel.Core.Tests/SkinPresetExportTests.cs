@@ -157,18 +157,18 @@ public class SkinPresetExportTests
         o.Presets = [knight];
 
         // 프레임 시트: 지금 착장(원래 이름) → 체크한 레이어 스킨(위 레이어부터) → 프리셋
-        var result = ProjectIO.SaveWithExport(p, path).Export!;
+        var result = ProjectIO.SaveWithExport(p, null, path).Export!;
         Assert.Equal(["hero.png", "hero@iron.png", "hero@knight.png"], result.Frames.Select(r => Path.GetFileName(r.ImagePath)));
         Assert.Equal(["hero_parts.spriteLib", "hero_parts@knight.spriteLib"], result.Libraries.Select(r => Path.GetFileName(r.ImagePath)));
         Assert.Contains(dir.File("hero@knight.png"), p.ExportedFiles!);
-        Assert.Contains(dir.File("hero@knight.png"), ProjectIO.GetRegisteredExportPaths(path));
+        Assert.Contains(dir.File("hero@knight.png"), ProjectIO.GetRegisteredExportPaths(path, null));
 
         // 프리셋 파일도 프로젝트 소유 결과물(파일 목록 숨김·이름 바꾸기·삭제에 딸림)
-        Assert.Contains(dir.File("hero@knight.png"), ProjectIO.GetOwnedDefaultExportPaths(path));
+        Assert.Contains(dir.File("hero@knight.png"), ProjectIO.GetOwnedDefaultExportPaths(path, null));
 
         // 프리셋을 내보내기에서 빼면 옛 프리셋 파일은 정리 대상
         o.Presets = [];
-        var again = ProjectIO.SaveWithExport(p, path).Export!;
+        var again = ProjectIO.SaveWithExport(p, null, path).Export!;
         Assert.Contains(dir.File("hero@knight.png"), again.Stale);
     }
 
@@ -187,11 +187,11 @@ public class SkinPresetExportTests
         o.Order = new GridOrder([GridKey.Skin, GridKey.Part, GridKey.Frame], 1);
         p.Export.PartsOverride = new SheetOptions { Layout = SheetLayout.Packed, Skins = SkinSource.Selected, ExcludedSkins = [zombie], ExcludedLayers = [armor] };
         var path = dir.File("o.chickxel");
-        ProjectIO.Save(p, path);
+        ProjectIO.Save(p, path, null);
         AddLegacyBakeKey(path); // 예전 파일의 없어진 "물려받은 칸 굽기" 값은 무시하고 읽는다
 
         var warnings = new List<string>();
-        var back = ProjectIO.Load(path, warnings);
+        var back = ProjectIO.Load(path, null, warnings);
         Assert.Empty(warnings);
         var bBody = back.Layers.Single(l => l.Name == "body");
         var bArmor = back.Layers.Single(l => l.Name == "armor");
@@ -215,8 +215,8 @@ public class SkinPresetExportTests
 
         // 예전 파일(설정 없음) = 기본값
         var fresh = new SpriteProject(2, 2);
-        ProjectIO.Save(fresh, dir.File("f.chickxel"));
-        var fe = ProjectIO.Load(dir.File("f.chickxel"));
+        ProjectIO.Save(fresh, dir.File("f.chickxel"), null);
+        var fe = ProjectIO.Load(dir.File("f.chickxel"), null);
         Assert.Empty(fe.SkinPresets);
         Assert.Null(fe.Export.PartsOverride);
         var c = fe.Export.Common;

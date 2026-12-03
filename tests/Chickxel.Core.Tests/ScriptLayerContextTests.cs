@@ -630,7 +630,7 @@ public class ScriptLayerContextTests
         Assert.Equal(Red, p.Flatten(0)[1, 1]);
 
         var stream = new MemoryStream();
-        ProjectIO.Save(p, stream);
+        ProjectIO.Save(p, stream, null);
         stream.Position = 0;
         JsonObject json;
         using (var zip = new ZipArchive(stream, ZipArchiveMode.Read, leaveOpen: true))
@@ -641,7 +641,7 @@ public class ScriptLayerContextTests
 
         stream.Position = 0;
         var warnings = new List<string>();
-        var loaded = ProjectIO.Load(stream, warnings);
+        var loaded = ProjectIO.Load(stream, null, warnings);
         Assert.Empty(warnings);
         var read = Assert.IsType<ScriptEffect>(loaded.Layers[1].Effects[0]);
         Assert.Equal(effect, read);

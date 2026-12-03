@@ -11,7 +11,7 @@ string tilesetPath = Path.Combine(folder, "village-auto.chickxel-tileset");
 if (File.Exists(projectPath) || File.Exists(tilesetPath))
     throw new IOException("Auto-tile draft already exists; refusing to overwrite edited artwork.");
 var warnings = new List<string>();
-var project = ProjectIO.Load(Path.Combine(folder, "village.chickxel"), warnings);
+var project = ProjectIO.Load(Path.Combine(folder, "village.chickxel"), null, warnings);
 if (warnings.Count > 0) throw new InvalidDataException(string.Join(Environment.NewLine, warnings));
 var terrain = project.Layers.Single(l => l.Tiles?.PrimaryTilesetKey == "village-terrain");
 var oldSet = project.TilesetOf(terrain)!;
@@ -60,5 +60,5 @@ map = AutoTiler.Paint(builtIn, map, wall, walls);
 project.SetTileMap(terrain, map, "Paint 16px connected terrain");
 
 TilesetIO.Save(builtIn, tilesetPath);
-ProjectIO.Save(project, projectPath);
+ProjectIO.Save(project, projectPath, null);
 Console.WriteLine($"Created {projectPath}: {map.Count} connected terrain cells; {builtIn.AutoTiles.Length} auto-tile sets.");

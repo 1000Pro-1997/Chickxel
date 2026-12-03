@@ -13,7 +13,7 @@ public static class ImageActions
         OperatingSystem.IsWindows() ? "PNG" : Platform.IsMac ? "public.png" : "image/png");
 
     /// <summary>시스템 클립보드에 PNG로 올린다(Windows는 비트맵도 함께). 실패하면 false.</summary>
-    public static bool Copy(Visual owner, PixelImage image)
+    public static async Task<bool> CopyAsync(Visual owner, PixelImage image)
     {
         if (TopLevel.GetTopLevel(owner)?.Clipboard is not { } cb) return false;
         try
@@ -26,7 +26,7 @@ public static class ImageActions
             if (OperatingSystem.IsWindows()) item.SetBitmap(ImageUtil.ToBitmap(image));
             var data = new DataTransfer();
             data.Add(item);
-            Ui.Wait(cb.SetDataAsync(data));
+            await cb.SetDataAsync(data);
             return true;
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
@@ -71,12 +71,12 @@ public static class ImageActions
                 Path.GetFileName(path), img.Width, img.Height));
         });
         var copy = new MenuItem { Header = Ui.IconLabel(VectorIcon.Copy, UiStrings.Preview_Menu_CopyImage), IsEnabled = current is not null };
-        // 복사는 대화상자가 없으므로 메뉴 Click 안에서 끝낸다. 다음 UI 작업으로 미루면
+        // 복사는 대화상자가 없으므로 메뉴 Click 안에서 시작한다(클립보드는 기다리기 전에 잡음). 다음 UI 작업으로 미루면
         // 채팅 결과 칸이 갱신되어 owner가 트리에서 빠진 뒤 Clipboard를 찾지 못할 수 있다.
-        copy.Click += (_, _) =>
+        copy.Click += async (_, _) =>
         {
             if (image() is not { } img) return;
-            var copied = Copy(owner, img);
+            var copied = await CopyAsync(owner, img);
             done?.Invoke(copied
                 ? string.Format(global::System.Globalization.CultureInfo.CurrentCulture, UiStrings.Image_Copied, img.Width, img.Height)
                 : UiStrings.Image_CopyFailed);

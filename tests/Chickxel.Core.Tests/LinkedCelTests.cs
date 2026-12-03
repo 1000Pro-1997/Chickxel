@@ -225,14 +225,14 @@ public class LinkedCelTests
         Link(p, 4, 5);
         Assert.True(p.SetLinkColor(0, 5, 5)); // 보라
         using var stream = new MemoryStream();
-        ProjectIO.Save(p, stream);
+        ProjectIO.Save(p, stream, null);
 
         stream.Position = 0;
         using (var zip = new ZipArchive(stream, ZipArchiveMode.Read, leaveOpen: true))
             Assert.All([0, 1, 3], f => Assert.NotNull(zip.GetEntry(ProjectIO.CelEntryName(0, f))));
 
         stream.Position = 0;
-        var loaded = ProjectIO.Load(stream);
+        var loaded = ProjectIO.Load(stream, null);
         Assert.True(loaded.AreCelsLinked(0, 0, 3));
         Assert.True(loaded.AreCelsLinked(0, 1, 3));
         Assert.True(loaded.IsCelEmpty(0, 2));
@@ -367,9 +367,9 @@ public class LinkedCelTests
 
         // 저장해도 남고, 끄면 원래 그림
         using var stream = new MemoryStream();
-        ProjectIO.Save(p, stream);
+        ProjectIO.Save(p, stream, null);
         stream.Position = 0;
-        var loaded = ProjectIO.Load(stream);
+        var loaded = ProjectIO.Load(stream, null);
         Assert.True(((AnimatedEffect)loaded.Layers[1].Effects[0]).HoldEnd);
         Assert.True(loaded.Flatten(1).ContentEquals(loaded.Flatten(2)));
         p.SetLayerEffects(1, [Probe(new FrameRange(0, 1), holdEnd: false)]);

@@ -13,7 +13,7 @@ string? preview = args.SkipWhile(a => a != "--preview").Skip(1).FirstOrDefault()
 string path = Path.Combine(folder, "village-unified.chickxel");
 string backup = Path.Combine(folder, "village-unified.before-fence.chickxel");
 var warnings = new List<string>();
-var project = ProjectIO.Load(path, warnings);
+var project = ProjectIO.Load(path, null, warnings);
 if (warnings.Count != 0) throw new InvalidDataException(string.Join(Environment.NewLine, warnings));
 var layer = project.Layers.Single(l => l.IsTilemap);
 var ts = project.Tilesets[layer.Tiles!.PrimaryTilesetKey];
@@ -84,7 +84,7 @@ if (File.Exists(backup)) throw new IOException("Fence tiles were already redrawn
 File.Copy(path, backup);
 File.Copy(ts.SourcePath!, Path.ChangeExtension(backup, Tileset.FileExtension));
 project.EditTileset("Redraw fence tiles", redrawn);
-ProjectIO.Save(project, path);
-var check = ProjectIO.Load(path).Tilesets[ts.Key];
+ProjectIO.Save(project, path, null);
+var check = ProjectIO.Load(path, null).Tilesets[ts.Key];
 if (images.Any(kv => !check.Find(kv.Key)!.Image.ContentEquals(kv.Value))) throw new InvalidDataException($"Fence tiles did not save; original at {backup}.");
 Console.WriteLine($"Redrew {images.Count} fence tiles. Original: {backup}");

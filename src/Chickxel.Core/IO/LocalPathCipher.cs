@@ -9,7 +9,7 @@ namespace Chickxel.Core.IO;
 /// DPAPI, 그 밖은 0600). 값은 <c>chickxel-enc:v1:</c> + base64(12바이트 nonce + AES-GCM 암호문 + 16바이트 태그)이고, 다른 컴퓨터·다른 설치(열쇠가 다름)에서
 /// 풀지 못하면 값이 없던 것으로 본다(기본값 — 프로젝트 파일 옆에 내보냄). 이 값들은 잃어도 되는 설정이라 그렇게 해도 된다.
 /// nonce는 값의 HMAC(열쇠)라 같은 값은 늘 같은 글이 된다(다시 저장해도 파일 바이트가 그대로 — 버전 관리에서 바뀐 줄로 보이지 않게).
-/// 프로젝트 파일은 앱이 정한 <see cref="Current"/>를 쓴다(없으면 — 시험·도구 — 암호화하지 않고 그대로).
+/// 프로젝트 파일 읽기·쓰기는 부르는 쪽이 넘긴 암호를 쓴다(앱이 시작 때 하나 만듦. null이면 — 시험·도구 — 암호화하지 않고 그대로).
 /// </summary>
 public sealed class LocalPathCipher(string keyPath)
 {
@@ -19,17 +19,14 @@ public sealed class LocalPathCipher(string keyPath)
     private readonly object _gate = new();
     private byte[]? _key;
 
-    /// <summary>프로젝트 파일 읽기·쓰기가 쓰는 이 설치의 암호(앱 시작 때 정함). null이면 경로를 그대로 쓴다.</summary>
-    public static LocalPathCipher? Current { get; set; }
-
     /// <summary>암호화한 값인지(<see cref="Prefix"/>로 시작).</summary>
     public static bool IsProtected(string? value) => value?.StartsWith(Prefix, StringComparison.Ordinal) == true;
 
-    /// <summary><see cref="Current"/>로 암호화(없으면 그대로).</summary>
-    internal static string? ProtectCurrent(string? value) => Current is { } c ? c.Protect(value) : value;
+    /// <summary><paramref name="cipher"/>로 암호화(null이면 그대로).</summary>
+    internal static string? ProtectWith(LocalPathCipher? cipher, string? value) => cipher is null ? value : cipher.Protect(value);
 
-    /// <summary><see cref="Current"/>로 풀기. 암호화하지 않은 값은 그대로, 풀지 못하면(<see cref="Current"/>가 없을 때 포함) null.</summary>
-    internal static string? UnprotectCurrent(string? value) => !IsProtected(value) ? value : Current?.Unprotect(value);
+    /// <summary><paramref name="cipher"/>로 풀기. 암호화하지 않은 값은 그대로, 풀지 못하면(<paramref name="cipher"/>가 null일 때 포함) null.</summary>
+    internal static string? UnprotectWith(LocalPathCipher? cipher, string? value) => !IsProtected(value) ? value : cipher?.Unprotect(value);
 
     /// <summary>값을 암호화한다. 비었으면 그대로, 이미 암호화했으면 그대로, 열쇠를 쓸 수 없으면(만들어 저장하지 못함) 그대로.</summary>
     public string? Protect(string? value)

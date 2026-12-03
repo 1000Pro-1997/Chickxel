@@ -67,11 +67,11 @@ public class ScriptEffectTests
     private static (SpriteProject Project, List<string> Warnings) Reopen(SpriteProject p, out JsonObject json)
     {
         var stream = new MemoryStream();
-        ProjectIO.Save(p, stream);
+        ProjectIO.Save(p, stream, null);
         json = ProjectJson(stream);
         stream.Position = 0;
         var warnings = new List<string>();
-        return (ProjectIO.Load(stream, warnings), warnings);
+        return (ProjectIO.Load(stream, null, warnings), warnings);
     }
 
     [Fact]

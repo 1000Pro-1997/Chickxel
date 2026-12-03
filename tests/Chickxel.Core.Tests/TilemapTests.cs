@@ -303,10 +303,10 @@ public class TilemapTests
         Paint(p, layer, m => m.Place(ts, 1, new Point(0, 0), new TileCell(4, TileTransform.FlipX)).Place(ts, 2, new Point(-3, 7), new TileCell(3)));
         p.SetLayerProperties(p.IndexOf(layer), opacity: 128);
         var file = tmp.File("a.chickxel");
-        ProjectIO.Save(p, file);
+        ProjectIO.Save(p, file, null);
         Assert.True(File.Exists(tilesetPath));
 
-        var q = ProjectIO.Load(file);
+        var q = ProjectIO.Load(file, null);
         var loaded = q.Layers.Single(l => l.IsTilemap);
         Assert.False(loaded.Tiles!.FreePlacement);
         Assert.Equal(layer.Tiles!.Map.All.OrderBy(t => t.At.X).ToList(), loaded.Tiles!.Map.All.OrderBy(t => t.At.X).ToList());
@@ -315,7 +315,7 @@ public class TilemapTests
 
         // 타일셋 파일을 다른 곳에서 고쳤으면 열 때 파일 내용을 쓴다
         TilesetIO.Save(ts with { Tiles = ts.Tiles.SetItem(3, ts.Tiles[3] with { Image = Solid(8, 4, Green) }) }, tilesetPath);
-        var r = ProjectIO.Load(file);
+        var r = ProjectIO.Load(file, null);
         Assert.Equal(Green.WithAlpha(128), r.Flatten(0)[1, 1]);
         // 바뀐 것이 없으면 저장해도 타일셋 파일을 다시 쓰지 않는다
         Assert.Empty(r.TilesetsToWrite);
@@ -428,7 +428,7 @@ public class TilemapTests
             .With(2, new Point(5, 5), new TileCell(3));
         p.SetTileMap(layer, map, "mixed");
         using var file = new MemoryStream();
-        ProjectIO.Save(p, file);
+        ProjectIO.Save(p, file, null);
         // 자유 층을 모르는 옛 판이 열지 못하게 자유 층 파일만 새 형식 판으로 쓴다.
         using (var zip = new ZipArchive(file, ZipArchiveMode.Read, leaveOpen: true))
         using (var json = zip.GetEntry(ProjectIO.ProjectEntryName)!.Open())
@@ -436,7 +436,7 @@ public class TilemapTests
         var dir = tmp.File("history");
         UndoHistoryIO.Write(UndoHistoryIO.Capture(p, 100)!, dir);
         file.Position = 0;
-        var q = ProjectIO.Load(file);
+        var q = ProjectIO.Load(file, null);
         var loaded = q.Layers.Single(l => l.IsTilemap);
         Assert.Equal([2], loaded.Tiles!.FreeFloors.ToArray());
         Assert.Equal(map.All.OrderBy(t => t.Floor).ToArray(), loaded.Tiles.Map.All.OrderBy(t => t.Floor).ToArray());
@@ -739,11 +739,11 @@ public class TilemapTests
         p.SetTileMap(layer, TileMap.Empty.With(1, anchor, new TileCell(1)), "place");
         p.SetTilemapFreePlacement(layer, true);
         var file = tmp.File("free.chickxel");
-        ProjectIO.Save(p, file);
+        ProjectIO.Save(p, file, null);
         var dir = tmp.File("history");
         UndoHistoryIO.Write(UndoHistoryIO.Capture(p, 100)!, dir);
 
-        var q = ProjectIO.Load(file);
+        var q = ProjectIO.Load(file, null);
         var loaded = q.Layers.Single(l => l.IsTilemap);
         Assert.True(loaded.Tiles!.FreePlacement);
         Assert.Equal(new TileCell(1), loaded.Tiles.Map.Get(1, anchor));
@@ -860,11 +860,11 @@ public class TilemapTests
         p.EditTileset("타일셋", ts with { Tiles = ts.Tiles.SetItem(0, ts.Tiles[0] with { Image = Solid(4, 4, Green) }) });
         Paint(p, layer, m => m.Place(ts, 1, new Point(1, 1), new TileCell(2)));
         var file = tmp.File("a.chickxel");
-        ProjectIO.Save(p, file);
+        ProjectIO.Save(p, file, null);
         var dir = tmp.File("history");
         UndoHistoryIO.Write(UndoHistoryIO.Capture(p, 100)!, dir);
 
-        var q = ProjectIO.Load(file);
+        var q = ProjectIO.Load(file, null);
         Assert.Equal(p.History.UndoCount, UndoHistoryIO.Read(q, dir));
         var images = new List<PixelImage>();
         while (q.History.CanUndo)
@@ -917,9 +917,9 @@ public class TilemapTests
         p.SetTileFloorState(layer, 2, hidden: true);
         Assert.Equal(Red, p.Flatten(0)[1, 1]);
         using var ms = new MemoryStream();
-        ProjectIO.Save(p, ms);
+        ProjectIO.Save(p, ms, null);
         ms.Position = 0;
-        var q = ProjectIO.Load(ms);
+        var q = ProjectIO.Load(ms, null);
         Assert.True(q.Layers.Single(l => l.IsTilemap).Tiles!.IsFloorHidden(2));
         Assert.Equal(Red, q.Flatten(0)[1, 1]);
         p.Undo();
@@ -1098,9 +1098,9 @@ public class TilemapTests
         int oldFloor = TileSources.MapFloor(village, sandbox, localFlowerFloor);
         p.SetTileMap(layer, TileMap.Empty.With(oldFloor, new Point(2, 2), new TileCell(flower.Id)), "예전");
         using var ms = new MemoryStream();
-        ProjectIO.Save(p, ms);
+        ProjectIO.Save(p, ms, null);
         ms.Position = 0;
-        var loaded = ProjectIO.Load(ms).Layers.Single(l => l.IsTilemap).Tiles!.Map;
+        var loaded = ProjectIO.Load(ms, null).Layers.Single(l => l.IsTilemap).Tiles!.Map;
         Assert.Equal([new PlacedTile(flower.Floor, new Point(2, 2), new TileCell(flower.Id))], loaded.All.ToArray());
     }
 
@@ -1114,9 +1114,9 @@ public class TilemapTests
         var ts = p.TilesetOf(layer)!;
         Paint(p, layer, m => m.Place(ts, 1, new Point(0, 0), new TileCell(1)).Place(ts, 2, new Point(1, 0), new TileCell(TileSources.Global(1, 1))));
         using var ms = new MemoryStream();
-        ProjectIO.Save(p, ms);
+        ProjectIO.Save(p, ms, null);
         ms.Position = 0;
-        var q = ProjectIO.Load(ms);
+        var q = ProjectIO.Load(ms, null);
         var loaded = q.Layers.Single(l => l.IsTilemap);
         Assert.Equal([primary.Key, second.Key], loaded.Tiles!.TilesetKeys.ToArray());
         Assert.Equal(2, q.UsedTilesets.Count);
@@ -1135,9 +1135,9 @@ public class TilemapTests
         p.RemoveLayerTileset(layer, 1);
         Assert.False(p.RemoveTileset(primary.Key));
         using var ms = new MemoryStream();
-        ProjectIO.Save(p, ms);
+        ProjectIO.Save(p, ms, null);
         ms.Position = 0;
-        var q = ProjectIO.Load(ms);
+        var q = ProjectIO.Load(ms, null);
         Assert.True(q.Tilesets.ContainsKey(second.Key));
         Assert.True(q.RemoveTileset(second.Key));
         Assert.False(q.Tilesets.ContainsKey(second.Key));

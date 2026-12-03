@@ -231,7 +231,7 @@ public sealed partial class PixelTools
             int width, height;
             if (kind == "project")
             {
-                var p = ProjectIO.Load(path);
+                var p = ProjectIO.Load(path, App.PathCipher);
                 int count = Math.Min(p.Frames.Count, MaxFolderFrames);
                 // 프레임은 보일 때 합성한다(frame을 고르거나 as=pixels면 그 한 프레임만).
                 images = new LazyFrames(count, i => p.Flatten(i));

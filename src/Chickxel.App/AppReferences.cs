@@ -26,6 +26,7 @@ public static class AppReferences
         {
             DecodeOther = path => ImageUtil.DecodeFrames(path) is { } f ? new ReferenceFrames(f.Images, f.DurationsMs) : null,
             OtherImageExtensions = [".gif"],
+            PathCipher = App.PathCipher,
             BuiltIns = _builtIns ??= BuiltInReferences.Examples(),
             Korean = UiLanguage.Current == UiLanguage.Korean,
         });

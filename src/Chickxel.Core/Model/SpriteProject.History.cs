@@ -405,7 +405,8 @@ public sealed partial class SpriteProject
             var sprite = new SpriteSettings();
             d.Sprite.ApplyTo(sprite);
             var export = new ExportSettings();
-            ProjectIO.ApplyExport(export, d.Export);
+            // 기록 안 내보내기 설정은 암호화하지 않고 쓰므로 풀 것이 없다
+            ProjectIO.ApplyExport(export, d.Export, null);
             ApplySheet(export.Common, d.Export.Sheet, d.CommonRefs, r);
             if (d.Export.PartsSheet is { } partsSheet)
             {

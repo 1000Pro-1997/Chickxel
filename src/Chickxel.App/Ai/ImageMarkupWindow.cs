@@ -97,7 +97,7 @@ internal sealed class ImageMarkupWindow : Window
         // 도구 막대 오른쪽 빈자리: 원본 그림 복사·저장(아이콘 단추 — 표시는 넣지 않음, 대화 속 그림 우클릭과 같은 그림).
         var copy = Ui.IconButton(VectorIcon.Copy, UiStrings.Preview_Menu_CopyImage, (_, _) =>
         {
-            if (ChatImages.ToPixelImage(_image) is { } img) ImageActions.Copy(this, img);
+            if (ChatImages.ToPixelImage(_image) is { } img) _ = ImageActions.CopyAsync(this, img);
         });
         var save = Ui.IconButton(VectorIcon.Download, UiStrings.Image_SaveMenu, (_, _) =>
         {

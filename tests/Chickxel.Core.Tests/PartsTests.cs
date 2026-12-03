@@ -343,9 +343,9 @@ public class PartsTests
 
         // 저장·읽기
         using var stream = new MemoryStream();
-        ProjectIO.Save(p, stream);
+        ProjectIO.Save(p, stream, null);
         stream.Position = 0;
-        var loaded = ProjectIO.Load(stream);
+        var loaded = ProjectIO.Load(stream, null);
         var lp = loaded.Layers[pi];
         Assert.Equal([Pivot.BottomCenter, topLeft, topLeft, Pivot.BottomCenter], Enumerable.Range(0, 4).Select(f => loaded.GetLayerPivot(lp, f)));
 
@@ -389,9 +389,9 @@ public class PartsTests
 
         using (var stream = new MemoryStream())
         {
-            ProjectIO.Save(p, stream);
+            ProjectIO.Save(p, stream, null);
             stream.Position = 0;
-            var loaded = ProjectIO.Load(stream);
+            var loaded = ProjectIO.Load(stream, null);
             Assert.Equal(Offsets(p, part), Offsets(loaded, loaded.Layers[pi]));
         }
 
@@ -742,7 +742,7 @@ public class PartsTests
             p.Export.PartsFileName = "hero_parts";
         });
         var path = dir.File("hero.chickxel");
-        ProjectIO.Save(p, path);
+        ProjectIO.Save(p, path, null);
 
         using (var zip = ZipFile.OpenRead(path))
         {
@@ -758,7 +758,7 @@ public class PartsTests
         }
 
         var warnings = new List<string>();
-        var back = ProjectIO.Load(path, warnings);
+        var back = ProjectIO.Load(path, null, warnings);
         Assert.Empty(warnings);
         Assert.Equal(Names(p), Names(back));
         Assert.Equal(p.Layers.Select(l => (l.Kind, l.Parent?.Name, l.Visible, l.Locked, l.Opacity, l.PartSize, l.PartOffset, l.Pivot, l.PartBorder, l.PartSourceRect)),
@@ -795,7 +795,7 @@ public class PartsTests
             }
             """, new() { ["cels/L1_F1.png"] = cel });
 
-        var p = ProjectIO.Load(path);
+        var p = ProjectIO.Load(path, null);
         Assert.Equal(["바닥", "위"], Names(p));
         Assert.All(p.Layers, l => Assert.Equal(LayerKind.Normal, l.Kind));
         Assert.Equal((80, 120, "hit"), (p.Frames[0].DurationMs, p.Frames[1].DurationMs, p.Frames[1].Name));
@@ -859,7 +859,7 @@ public class PartsTests
         WritePlayerV1Atlas(path, sheet);
 
         var warnings = new List<string>();
-        var p = ProjectIO.Load(path, warnings);
+        var p = ProjectIO.Load(path, null, warnings);
         Assert.Empty(warnings);
         Assert.Equal(new Size(32, 32), p.Size);
         Assert.Equal(["lag", "Arm", "Body", "Head", Chickxel.Core.Localization.DomainStrings.Project_LegacyPartsLayerName], Names(p)); // 첫 스프라이트 = 맨 위 부위
@@ -880,7 +880,7 @@ public class PartsTests
             (p.Export.ExportParts, p.Export.PartsFileName, p.Export.ExportFrames, p.Export.FileName));
 
         // 저장(v2로 바뀜) + 내보내기: 부위 아틀라스가 예전 아틀라스 자리 → guid·spriteID·칸 그대로
-        var saved = ProjectIO.SaveWithExport(p);
+        var saved = ProjectIO.SaveWithExport(p, null);
         Assert.Equal(png, Assert.Single(saved.Export!.Parts).ImagePath);
         Assert.Equal(dir.File("player@2x_frames.png"), Assert.Single(saved.Export.Frames).ImagePath);
         var meta = UnityMeta.Read(png + ".meta");
@@ -888,7 +888,7 @@ public class PartsTests
         Assert.Equal(original.Sprites.Select(s => (s.Name, s.UnityRect, s.Alignment, s.Pivot, s.Border, s.SpriteId, s.InternalId)),
             meta.Sprites.Select(s => (s.Name, s.UnityRect, s.Alignment, s.Pivot, s.Border, s.SpriteId, s.InternalId)));
         Assert.True(PngIO.Load(png).ContentEquals(sheet));
-        var reloaded = ProjectIO.Load(path);
+        var reloaded = ProjectIO.Load(path, null);
         Assert.True(reloaded.HasChildren(reloaded.Layers[4]));
     }
 
@@ -917,7 +917,7 @@ public class PartsTests
             """, new() { ["atlas/S0_L0.png"] = a0, ["atlas/S0_L1.png"] = a1, ["atlas/S2_L2.png"] = hidden });
 
         var warnings = new List<string>();
-        var p = ProjectIO.Load(path, warnings);
+        var p = ProjectIO.Load(path, null, warnings);
         Assert.Contains(warnings, w => w.Contains("합쳤습니다"));
         Assert.Equal(new Size(3 + 1 + 5, 4), p.Size);
         Assert.Equal(["b", "a", Chickxel.Core.Localization.DomainStrings.Project_LegacyPartsLayerName], Names(p));
@@ -957,7 +957,7 @@ public class PartsTests
         p.SetLayerPivot(2, Pivot.BottomCenter);
         p.SetPartBorder(1, new SpriteBorder(1, 1, 1, 1));
 
-        var saved = ProjectIO.SaveWithExport(p, path);
+        var saved = ProjectIO.SaveWithExport(p, null, path);
         var frames = Assert.Single(saved.Export!.Frames);
         var parts = Assert.Single(saved.Export.Parts);
         Assert.Equal(Path.Combine(dir.Path, "Assets", "hero.png"), frames.ImagePath);
@@ -986,7 +986,7 @@ public class PartsTests
 
         // 프레임을 늘리고 다시 내보내면 같은 이름은 같은 guid·ID
         p.DuplicateFrame(1);
-        ProjectIO.SaveWithExport(p);
+        ProjectIO.SaveWithExport(p, null);
         var meta2 = UnityMeta.Read(parts.ImagePath + ".meta");
         Assert.Equal(meta1.Guid, meta2.Guid);
         Assert.Equal(["Head", "Head_1", "Head_2", "Body"], meta2.Sprites.Select(s => s.Name));
@@ -1012,7 +1012,7 @@ public class PartsTests
 
         // 부위가 없으면 부위 아틀라스 없음
         var plain = new SpriteProject(4, 4);
-        var plainResult = ProjectIO.SaveWithExport(plain, dir.File("plain.chickxel")).Export!;
+        var plainResult = ProjectIO.SaveWithExport(plain, null, dir.File("plain.chickxel")).Export!;
         Assert.Single(plainResult.Frames);
         Assert.Empty(plainResult.Parts);
         Assert.Empty(ProjectExport.BuildPartsSheet(plain, "plain_parts").Entries);
@@ -1028,12 +1028,12 @@ public class PartsTests
         p.BeginCelStroke(1, 0).Clear(Red);
         p.CommitCelStroke("머리");
         p.Edit("메타", ProjectChange.Settings, () => { p.Export.Engine = ExportEngine.Unity; p.Export.ExportParts = true; });
-        var parts = Assert.Single(ProjectIO.SaveWithExport(p, dir.File("hero.chickxel")).Export!.Parts);
+        var parts = Assert.Single(ProjectIO.SaveWithExport(p, null, dir.File("hero.chickxel")).Export!.Parts);
         var before = UnityMeta.Read(parts.ImagePath + ".meta").Sprites.Single();
         Assert.Equal("Head", before.Name);
 
         p.DuplicateFrame(0);
-        ProjectIO.SaveWithExport(p);
+        ProjectIO.SaveWithExport(p, null);
         var after = UnityMeta.Read(parts.ImagePath + ".meta").Sprites;
         Assert.Equal(["Head", "Head_1"], after.Select(s => s.Name));
         Assert.Equal(before.SpriteId, after[0].SpriteId);
@@ -1046,9 +1046,9 @@ public class PartsTests
         var png = CopyPlayerFixture(dir);
         var original = UnityMeta.Read(png + ".meta");
         var originalImage = PngIO.Load(png);
-        var p = ProjectImport.Open(png).Project;
+        var p = ProjectImport.Open(png, null).Project;
 
-        var saved = ProjectIO.SaveWithExport(p);
+        var saved = ProjectIO.SaveWithExport(p, null);
         var atlas = Assert.Single(saved.Export!.Parts);
         Assert.Equal(png, atlas.ImagePath);
         Assert.True(atlas.MetaWritten);
@@ -1063,7 +1063,7 @@ public class PartsTests
 
         // 머리가 커져서 원래 칸에 안 들어가면 빈 곳으로 옮겨지고, 이름 기준 ID는 그대로
         p.ResizePart(3, 18, 10, Anchor.MiddleLeft);
-        ProjectIO.SaveWithExport(p);
+        ProjectIO.SaveWithExport(p, null);
         var moved = UnityMeta.Read(png + ".meta");
         Assert.Equal(original.Guid, moved.Guid);
         var head = moved.Sprites.Single(s => s.Name == "Head");
@@ -1109,12 +1109,12 @@ public class PartsTests
         using var dir = new TempDir();
         var png = CopyPlayerFixture(dir);
 
-        var analysis = ProjectImport.Analyze(png);
+        var analysis = ProjectImport.Analyze(png, null);
         Assert.Equal(ImportMode.Parts, analysis.SuggestedMode);
         Assert.Equal(4, analysis.SliceCount);
         Assert.False(analysis.NeedsModeChoice);
 
-        var result = ProjectImport.Import(analysis);
+        var result = ProjectImport.Import(analysis, null);
         var p = result.Project;
         Assert.True(result.Imported);
         Assert.Equal(dir.File("player@2x.chickxel"), p.Path);
@@ -1137,7 +1137,7 @@ public class PartsTests
             (p.Export.ExportParts, p.Export.PartsFileName, p.Export.ExportFrames, p.Export.FileName, p.Export.KeepImportedRects));
 
         // 프레임으로 강제하면 칸마다 프레임
-        Assert.Equal(4, ProjectImport.Open(png, mode: ImportMode.Frames).Project.Frames.Count);
+        Assert.Equal(4, ProjectImport.Open(png, null, mode: ImportMode.Frames).Project.Frames.Count);
     }
 
     [Fact]
@@ -1151,10 +1151,10 @@ public class PartsTests
         doc.Slices.Add(new Slice("b", new Rectangle(16, 0, 16, 16), Pivot.BottomCenter));
         DocumentIO.Save(doc, png, writeMeta: true);
 
-        var analysis = ProjectImport.Analyze(png);
+        var analysis = ProjectImport.Analyze(png, null);
         Assert.True(analysis.NeedsModeChoice);
         Assert.Equal(ImportMode.Frames, analysis.SuggestedMode);
-        var parts = ProjectImport.Import(analysis, ImportMode.Parts).Project;
+        var parts = ProjectImport.Import(analysis, null, ImportMode.Parts).Project;
         Assert.Equal(["b", "a", "tiles"], Names(parts));
         Assert.Equal(new SpriteBorder(1, 2, 3, 4), parts.Layers[1].PartBorder);
         Assert.Equal(Pivot.BottomCenter, parts.Layers[0].Pivot);
@@ -1162,15 +1162,15 @@ public class PartsTests
         // 칸 없는 PNG를 부위로 → 이미지 전체 1개(이름이 겹치면 그룹 이름이 바뀜)
         var plain = dir.File("plain.png");
         PngIO.Save(TestUtil.RandomImage(5, 7), plain);
-        var single = ProjectImport.Open(plain, mode: ImportMode.Parts).Project;
+        var single = ProjectImport.Open(plain, null, mode: ImportMode.Parts).Project;
         Assert.Equal(["plain", "plain 2"], Names(single));
         Assert.Equal(new Size(5, 7), single.Layers[0].PartSize);
 
         // 이미 .chickxel이 있으면 묻지 않는다
-        ProjectIO.Save(parts, ProjectImport.GetProjectPathForPng(png));
-        var again = ProjectImport.Analyze(png);
+        ProjectIO.Save(parts, ProjectImport.GetProjectPathForPng(png), null);
+        var again = ProjectImport.Analyze(png, null);
         Assert.False(again.NeedsModeChoice);
-        var reopened = ProjectImport.Import(again).Project;
+        var reopened = ProjectImport.Import(again, null).Project;
         Assert.True(reopened.HasChildren(reopened.Layers[2]));
     }
 
@@ -1187,25 +1187,25 @@ public class PartsTests
         p.AddPart(g, "Head", 2, 2);
         Paint(p, 1, 0, 0, 0, Red);
         p.Edit("메타", ProjectChange.Settings, () => { p.Export.Engine = ExportEngine.Unity; p.Export.ExportParts = true; });
-        ProjectIO.SaveWithExport(p, oldPath);
+        ProjectIO.SaveWithExport(p, null, oldPath);
         var oldPng = dir.File("hero.png");
         var oldParts = dir.File("hero_parts.png");
         var guid = UnityMeta.Read(oldParts + ".meta").Guid;
         Assert.Equal([oldPng, oldPng + ".meta", oldParts, oldParts + ".meta"],
-            ProjectIO.GetOwnedDefaultExportPaths(oldPath));
+            ProjectIO.GetOwnedDefaultExportPaths(oldPath, null));
 
-        ProjectIO.RenameWithOwnedDefaultExport(oldPath, newPath);
+        ProjectIO.RenameWithOwnedDefaultExport(oldPath, newPath, null);
         var newParts = dir.File("renamed_parts.png");
         Assert.False(File.Exists(oldParts));
         Assert.True(File.Exists(newParts));
         Assert.Equal(guid, UnityMeta.Read(newParts + ".meta").Guid);
 
         // 이름을 지정한 부위 아틀라스는 프로젝트 것이 아니다
-        var loaded = ProjectIO.Load(newPath);
+        var loaded = ProjectIO.Load(newPath, null);
         loaded.Edit("이름", ProjectChange.Settings, () => loaded.Export.PartsFileName = "atlas");
-        ProjectIO.SaveWithExport(loaded);
-        Assert.DoesNotContain(ProjectIO.GetOwnedDefaultExportPaths(newPath), x => x.Contains("atlas"));
-        Assert.DoesNotContain(ProjectIO.GetOwnedDefaultExportPaths(newPath), x => x.EndsWith("renamed_parts.png"));
+        ProjectIO.SaveWithExport(loaded, null);
+        Assert.DoesNotContain(ProjectIO.GetOwnedDefaultExportPaths(newPath, null), x => x.Contains("atlas"));
+        Assert.DoesNotContain(ProjectIO.GetOwnedDefaultExportPaths(newPath, null), x => x.EndsWith("renamed_parts.png"));
     }
 
     // ───────────── 배치기 ─────────────

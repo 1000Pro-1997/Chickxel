@@ -109,7 +109,7 @@ internal static class PlayTestShots
         p.AddTag("climb", 6, 7);
         p.History.Clear();
         var path = Path.Combine(k.WorkDir, "Wolf" + SpriteProject.FileExtension);
-        ProjectIO.Save(p, path);
+        ProjectIO.Save(p, path, null);
         return path;
     }
 
@@ -160,7 +160,7 @@ internal static class PlayTestShots
         p.SetTileMap(layer, map, "map");
         p.History.Clear();
         var path = Path.Combine(k.WorkDir, "Cliffs" + SpriteProject.FileExtension);
-        ProjectIO.Save(p, path);
+        ProjectIO.Save(p, path, null);
         return path;
     }
 
