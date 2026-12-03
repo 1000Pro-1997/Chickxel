@@ -10856,4 +10856,19 @@ Enter나 다른 도구·레이어·프레임으로 바꾸면 기본색(오른쪽
   <data name="Ai_ModelMaker_LoadFailed" xml:space="preserve"><value>저장한 모델을 읽지 못했습니다: {message}</value></data>
   <data name="Ai_ModelMaker_ViewSet" xml:space="preserve"><value>3D 모델 탭의 보기를 바꿨습니다.</value></data>
   <data name="Ai_ModelMaker_Preview" xml:space="preserve"><value>픽셀 결과 {width}×{height}, 색 {colors}개.</value></data>
+  <data name="Anim_Clip" xml:space="preserve"><value>애니메이션</value></data>
+  <data name="Anim_ClipPlay" xml:space="preserve"><value>재생</value><comment>인스펙터 애니메이션 묶음: 틀 것을 고르는 줄 이름</comment></data>
+  <data name="Anim_ClipAll" xml:space="preserve"><value>전체</value><comment>그림의 모든 프레임을 틂</comment></data>
+  <data name="Anim_ClipTag" xml:space="preserve"><value>태그</value></data>
+  <data name="Anim_ClipFrame" xml:space="preserve"><value>한 프레임</value><comment>한 프레임에 멈춤</comment></data>
+  <data name="Anim_ClipRange" xml:space="preserve"><value>구간</value><comment>직접 정한 프레임 구간</comment></data>
+  <data name="Anim_ClipFrameLabel" xml:space="preserve"><value>프레임 {0}</value><comment>0 = 프레임 번호</comment></data>
+  <data name="Anim_ClipFromLabel" xml:space="preserve"><value>프레임</value></data>
+  <data name="Anim_ClipToLabel" xml:space="preserve"><value>까지</value><comment>구간의 끝 프레임 줄 이름</comment></data>
+  <data name="Anim_ClipLoop" xml:space="preserve"><value>끝나면</value><comment>끝까지 튼 뒤 어떻게 할지 고르는 줄 이름</comment></data>
+  <data name="Anim_ClipLoopLoop" xml:space="preserve"><value>반복</value></data>
+  <data name="Anim_ClipLoopOnce" xml:space="preserve"><value>한 번</value><comment>끝 프레임에서 멈춤</comment></data>
+  <data name="Anim_ClipLoopPingPong" xml:space="preserve"><value>왕복</value></data>
+  <data name="Anim_ClipSpeed" xml:space="preserve"><value>속도</value></data>
+  <data name="Anim_ClipInfo" xml:space="preserve"><value>그림에 프레임이 여러 장 있을 때, 지금 프레임부터 무엇을 틀지 정합니다. 값을 바꾸면 지금 프레임에 애니메이션 키(주황)가 생기고, 그 키에서 처음부터 다시 틉니다. 다음 애니메이션 키까지 이어집니다. 키가 없으면 전체를 반복합니다. 태그는 Chickxel 문서에서 넣은 그림에만 있습니다.</value></data>
 </root>

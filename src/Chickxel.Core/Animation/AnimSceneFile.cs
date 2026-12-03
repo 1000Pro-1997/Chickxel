@@ -40,6 +40,7 @@ public static class AnimSceneFile
                     ["f"] = k.Frame,
                     ["v"] = k.Value,
                     ["e"] = k.Ease == AnimEase.Linear ? null : k.Ease.ToString(),
+                    ["c"] = k.Clip is { } c ? ClipJson(c) : null,
                 })]);
             }
             objects.Add(new JsonObject
@@ -53,6 +54,7 @@ public static class AnimSceneFile
                 ["pivotY"] = o.PivotY,
                 ["frames"] = new JsonArray([.. o.Frames.Select(f => (JsonNode)Png(f))]),
                 ["durations"] = new JsonArray([.. o.FrameDurations.Select(d => (JsonNode)d)]),
+                ["tags"] = o.Tags.Count == 0 ? null : new JsonArray([.. o.Tags.Select(t => (JsonNode)new JsonObject { ["name"] = t.Name, ["from"] = t.From, ["to"] = t.To })]),
                 ["values"] = values,
                 ["tracks"] = tracks,
             });
@@ -102,6 +104,9 @@ public static class AnimSceneFile
                 if ((string?)f is { } data) o.Frames.Add(PngIO.Load(new MemoryStream(Convert.FromBase64String(data))));
             var durations = node["durations"]?.AsArray().Select(d => (int?)d ?? 100).ToList() ?? [];
             for (int i = 0; i < o.Frames.Count; i++) o.FrameDurations.Add(i < durations.Count ? Math.Max(1, durations[i]) : 100);
+            foreach (var t in node["tags"]?.AsArray() ?? [])
+                if (t is not null && (string?)t["name"] is { } tagName)
+                    o.Tags.Add(new AnimFrameTag(tagName, Math.Max(0, (int?)t["from"] ?? 0), Math.Max(0, (int?)t["to"] ?? 0)));
             if (node["values"] is JsonObject values)
                 foreach (var (name, v) in values)
                     if (Parse(name) is { } p && (float?)v is { } value) o.Values[p] = value;
@@ -112,7 +117,8 @@ public static class AnimSceneFile
                     var track = new AnimTrack();
                     foreach (var k in list)
                         if (k is not null && (int?)k["f"] is { } frame && (float?)k["v"] is { } value)
-                            track.Set(new AnimKey(Math.Max(0, frame), value, Enum.TryParse<AnimEase>((string?)k["e"], out var ease) ? ease : AnimEase.Linear));
+                            track.Set(new AnimKey(Math.Max(0, frame), value, Enum.TryParse<AnimEase>((string?)k["e"], out var ease) ? ease : AnimEase.Linear,
+                                p == AnimProperty.Clip ? ParseClip(k["c"]) : null));
                     if (track.Keys.Count > 0) o.Tracks[p] = track;
                 }
             scene.Objects.Add(o);
@@ -122,6 +128,25 @@ public static class AnimSceneFile
             if (o.ParentId is not null && (scene.Find(o.ParentId) is not { } parent || !scene.CanParent(o, parent))) o.ParentId = null;
         return scene;
     }
+
+    /// <summary>그림 애니메이션 키가 틀 것(기본값인 칸은 적지 않음).</summary>
+    private static JsonObject ClipJson(AnimClip c) => new()
+    {
+        ["kind"] = c.Kind.ToString(),
+        ["tag"] = c.Tag,
+        ["from"] = c.From == 0 ? null : c.From,
+        ["to"] = c.To == 0 ? null : c.To,
+        ["loop"] = c.Loop == AnimClipLoop.Loop ? null : c.Loop.ToString(),
+        ["speed"] = c.Speed == 1 ? null : c.Speed,
+    };
+
+    private static AnimClip ParseClip(JsonNode? n) => n is null ? AnimClip.Default : new AnimClip(
+        Enum.TryParse<AnimClipKind>((string?)n["kind"], out var kind) ? kind : AnimClipKind.All,
+        (string?)n["tag"],
+        Math.Max(0, (int?)n["from"] ?? 0),
+        Math.Max(0, (int?)n["to"] ?? 0),
+        Enum.TryParse<AnimClipLoop>((string?)n["loop"], out var loop) ? loop : AnimClipLoop.Loop,
+        Math.Clamp((float?)n["speed"] ?? 1, 0.05f, 100f));
 
     private static string Name(AnimProperty p) => p.ToString();
 

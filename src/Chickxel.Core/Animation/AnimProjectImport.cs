@@ -45,6 +45,8 @@ public static class AnimProjectImport
         {
             o.Frames.AddRange(full.Select(i => i.Crop(bounds)));
             o.FrameDurations.AddRange(durations);
+            // 문서 태그는 그림 애니메이션 키가 태그로 고를 수 있게
+            if (full.Count > 1) o.Tags.AddRange(project.Tags.Select(t => new AnimFrameTag(t.Name, t.From, t.To)));
         }
         // 피벗은 잘라 낸 그림 기준, 위치는 부모 피벗에서 이 피벗까지(문서에서와 같은 자리에 보이게)
         o.PivotX = pivot.X - bounds.X;

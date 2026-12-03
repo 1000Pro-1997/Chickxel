@@ -30,6 +30,10 @@ internal sealed class AnimationTimeline : Control
     private static readonly IPen BoxPen = new Pen(AppTheme.AccentBrush, 1.5) { DashStyle = new DashStyle([4, 3], 0) };
     /// <summary>고른 키: 노랑 채움 + 흰 테두리로 크게(고르지 않은 키와 확실히 다르게).</summary>
     private static readonly IBrush SelectedKeyBrush = new SolidColorBrush(Color.FromRgb(255, 214, 64));
+    /// <summary>그림 애니메이션 키(주황 — 값 키와 겹쳐도 보이게 칸 바탕도 주황)와 키에서 다음 키까지의 띠.</summary>
+    private static readonly IBrush ClipKeyBrush = AppTheme.WarningBrush;
+    private static readonly IBrush ClipCellBrush = new SolidColorBrush(Color.FromArgb(110, 230, 160, 70));
+    private static readonly IBrush ClipBarBrush = new SolidColorBrush(Color.FromArgb(70, 230, 160, 70));
 
     /// <summary>값마다 그래프 곡선 색(위치 X·Y·Z = 빨강·초록·파랑, 회전은 그 옅은 색).</summary>
     private static readonly Dictionary<AnimProperty, IBrush> CurveBrushes = new()
@@ -108,9 +112,9 @@ internal sealed class AnimationTimeline : Control
         InvalidateVisual();
     }
 
-    /// <summary>키가 있는 값(<paramref name="property"/>가 있으면 그것만).</summary>
+    /// <summary>키가 있는 값(<paramref name="property"/>가 있으면 그것만). 그림 애니메이션은 수가 아니라 그래프에 없다.</summary>
     private static IEnumerable<(string, AnimProperty)> Animated(AnimObject o, AnimProperty? property)
-        => Enum.GetValues<AnimProperty>().Where(p => (property is null || p == property) && o.TrackOf(p) is not null).Select(p => (o.Id, p));
+        => Enum.GetValues<AnimProperty>().Where(p => p != AnimProperty.Clip && (property is null || p == property) && o.TrackOf(p) is not null).Select(p => (o.Id, p));
 
     /// <summary>
     /// 줄 목록을 다시 만든다(오브젝트·키·고른 것이 바뀜): 키가 있는 오브젝트와 고른 오브젝트만, 그 조상은 나무 모양을 위해 함께(키 없는 오브젝트는 빠짐).
@@ -161,8 +165,25 @@ internal sealed class AnimationTimeline : Control
         AnimProperty.RotationZ => UiStrings.Anim_GroupRotation + " Z",
         AnimProperty.ScaleX => UiStrings.Anim_ScaleX,
         AnimProperty.ScaleY => UiStrings.Anim_ScaleY,
-        _ => UiStrings.Anim_Opacity,
+        AnimProperty.Opacity => UiStrings.Anim_Opacity,
+        _ => UiStrings.Anim_Clip,
     };
+
+    /// <summary>그림 애니메이션 키가 트는 것의 짧은 이름(타임라인 띠 — 예: "전체", "idle", "프레임 3", "2–5"; 한 번·왕복·빠르기는 뒤에 붙임).</summary>
+    public static string ClipLabel(AnimClip c)
+    {
+        var text = c.Kind switch
+        {
+            AnimClipKind.Tag => c.Tag ?? UiStrings.Anim_ClipAll,
+            AnimClipKind.Frame => string.Format(CultureInfo.CurrentCulture, UiStrings.Anim_ClipFrameLabel, c.From + 1),
+            AnimClipKind.Range => string.Format(CultureInfo.CurrentCulture, "{0}–{1}", c.From + 1, c.To + 1),
+            _ => UiStrings.Anim_ClipAll,
+        };
+        if (c.Kind != AnimClipKind.Frame && c.Loop != AnimClipLoop.Loop)
+            text += " · " + (c.Loop == AnimClipLoop.Once ? UiStrings.Anim_ClipLoopOnce : UiStrings.Anim_ClipLoopPingPong);
+        if (c.Kind != AnimClipKind.Frame && c.Speed != 1) text += string.Format(CultureInfo.CurrentCulture, " · {0:0.##}×", c.Speed);
+        return text;
+    }
 
     private static string EaseName(AnimEase ease) => ease switch
     {
@@ -280,6 +301,21 @@ internal sealed class AnimationTimeline : Control
                     if (end < w) g.FillRectangle(PastEnd, new Rect(Math.Max(NameWidth, end), y, w - Math.Max(NameWidth, end), RowHeight));
                     // 키
                     using (g.PushClip(new Rect(NameWidth, y, Math.Max(0, w - NameWidth), RowHeight)))
+                    {
+                        var clipTrack = o.TrackOf(AnimProperty.Clip);
+                        // 그림 애니메이션 줄: 키에서 다음 키(마지막은 한 번 다 틀 때)까지 주황 띠와 트는 것 이름
+                        if (p == AnimProperty.Clip && clipTrack is not null)
+                            for (int i = 0; i < clipTrack.Keys.Count; i++)
+                            {
+                                var k = clipTrack.Keys[i];
+                                var clip = k.Clip ?? AnimClip.Default;
+                                int stop = i + 1 < clipTrack.Keys.Count ? clipTrack.Keys[i + 1].Frame : k.Frame + o.ClipFrames(clip, scene.Fps);
+                                double x0 = KeyX(k.Frame), x1 = KeyX(stop) - _frameWidth / 2;
+                                if (x1 < NameWidth || x0 > w) continue;
+                                var bar = new Rect(x0, y + 3, Math.Max(0, x1 - x0), RowHeight - 6);
+                                g.FillRectangle(ClipBarBrush, bar, 3);
+                                AppTheme.DrawTextIn(g, ClipLabel(clip), new Rect(x0 + 8, y, Math.Max(1, bar.Width - 10), RowHeight), AppTheme.TextBrush, 10);
+                            }
                         foreach (int f in KeyFrames(o, p))
                         {
                             if (f < first - 1 || f > last) continue;
@@ -287,8 +323,14 @@ internal sealed class AnimationTimeline : Control
                             bool selected = p is { } only
                                 ? _ed.SelectedKeys.Contains(new KeyRef(o.Id, only, f))
                                 : AnimationEditor.KeysOf(o, null, f).All(_ed.SelectedKeys.Contains);
-                            DrawKey(g, cx, y + RowHeight / 2, size, p is null ? AppTheme.DimTextBrush : AppTheme.AccentBrush, selected);
+                            // 오브젝트 줄: 그 프레임에 그림 애니메이션 키가 있으면 칸 바탕이 주황(값 키와 겹쳐도 보이게)
+                            bool clipKey = clipTrack?.At(f) is not null;
+                            if (p is null && clipKey) g.FillRectangle(ClipCellBrush, new Rect(FrameX(f) + 1, y + 2, Math.Max(1, _frameWidth - 2), RowHeight - 4), 2);
+                            var brush = p == AnimProperty.Clip || p is null && clipKey && AnimationEditor.KeysOf(o, null, f).All(k => k.Property == AnimProperty.Clip) ? ClipKeyBrush
+                                : p is null ? AppTheme.DimTextBrush : AppTheme.AccentBrush;
+                            DrawKey(g, cx, y + RowHeight / 2, size, brush, selected);
                         }
+                    }
                 }
                 // 이름 칸
                 g.FillRectangle(AppTheme.PanelBrush, new Rect(0, y, NameWidth, RowHeight));
@@ -770,17 +812,19 @@ internal sealed class AnimationTimeline : Control
         var keys = _ed.SelectedKeys.ToList();
         if (keys.Count == 0) return;
         var scene = _ed.Scene;
-        var eases = keys.Select(k => scene.Find(k.ObjectId)?.TrackOf(k.Property)?.At(k.Frame)?.Ease).Distinct().ToList();
+        // 그림 애니메이션 키는 모양이 없다(다음 키에서 딱 바뀜) — 값 키가 있을 때만 모양 고르기
+        var valueKeys = keys.Where(k => k.Property != AnimProperty.Clip).ToList();
+        var eases = valueKeys.Select(k => scene.Find(k.ObjectId)?.TrackOf(k.Property)?.At(k.Frame)?.Ease).Distinct().ToList();
         var current = eases.Count == 1 ? eases[0] : null;
         var items = new List<object>();
-        foreach (var ease in EaseChoices)
+        foreach (var ease in valueKeys.Count > 0 ? EaseChoices : [])
         {
             var header = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { new EaseGlyph(ease), new TextBlock { Text = EaseName(ease), VerticalAlignment = VerticalAlignment.Center } } };
             var item = new MenuItem { Header = header, ToggleType = MenuItemToggleType.Radio, IsChecked = current == ease };
-            item.Click += (_, _) => _ed.SetEase(keys, ease);
+            item.Click += (_, _) => _ed.SetEase(valueKeys, ease);
             items.Add(item);
         }
-        items.Add(new Separator());
+        if (items.Count > 0) items.Add(new Separator());
         var delete = new MenuItem { Header = UiStrings.Anim_DeleteKey, Icon = Ui.Icon(VectorIcon.Trash, 14) };
         delete.Click += (_, _) =>
         {
@@ -803,6 +847,7 @@ internal sealed class AnimationTimeline : Control
             return item;
         }
         bool any = AnimationEditor.KeysOf(o, property).Any();
+        bool graphable = Animated(o, property).Any();
         int frame = _ed.Frame;
         PopupMenus.Show(this, new object[]
         {
@@ -810,7 +855,7 @@ internal sealed class AnimationTimeline : Control
             {
                 _ed.Select(o);
                 ShowGraph(true, o, property);
-            }, any),
+            }, graphable),
             new Separator(),
             Item(UiStrings.Anim_SelectAllKeys, null, () => _ed.SelectRowKeys(o, property), any),
             Item(string.Format(CultureInfo.CurrentCulture, UiStrings.Anim_DeleteKeyAt, frame), VectorIcon.Trash,

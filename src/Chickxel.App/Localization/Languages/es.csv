@@ -388,6 +388,21 @@ UiStrings.Anim_BackgroundTip,Elige el color de fondo (pon el alfa a 0 en el sele
 UiStrings.Anim_Camera,Cámara,Camera
 UiStrings.Anim_CameraInfo,La cámara mira al centro del escenario desde el frente. Los objetos con Z mayor que la distancia de la cámara (detrás de ella) no se dibujan.,The camera looks at the middle of the stage from the front. Objects with Z beyond the camera distance (behind the camera) are not drawn.
 UiStrings.Anim_CameraTip,"Distancia de la cámara (píxeles de imagen): cuanto menor, más perspectiva",Camera distance (image pixels): smaller means stronger perspective
+UiStrings.Anim_Clip,Animación,Animation
+UiStrings.Anim_ClipAll,Todos los frames,All frames
+UiStrings.Anim_ClipFrame,Un frame,One frame
+UiStrings.Anim_ClipFrameLabel,Frame {0},Frame {0}
+UiStrings.Anim_ClipFromLabel,Frame,Frame
+UiStrings.Anim_ClipInfo,"Si la imagen tiene varios frames, elige qué se reproduce desde el frame actual. Al cambiarlo se añade una clave de animación (naranja) en el frame actual; la animación se reinicia desde esa clave y continúa hasta la siguiente clave de animación. Sin claves, se repiten todos los frames. Las etiquetas solo están disponibles en imágenes añadidas desde un documento de Chickxel.","For an image with several frames, choose what plays from the current frame. Changing it adds an animation key (orange) at the current frame; the animation restarts from that key and runs until the next animation key. Without keys, all frames loop. Tags are only available for images added from a Chickxel document."
+UiStrings.Anim_ClipLoop,Al terminar,At the end
+UiStrings.Anim_ClipLoopLoop,Repetir,Loop
+UiStrings.Anim_ClipLoopOnce,Una vez,Once
+UiStrings.Anim_ClipLoopPingPong,Ida y vuelta,Ping-pong
+UiStrings.Anim_ClipPlay,Reproducir,Play
+UiStrings.Anim_ClipRange,Rango,Range
+UiStrings.Anim_ClipSpeed,Velocidad,Speed
+UiStrings.Anim_ClipTag,Etiqueta,Tag
+UiStrings.Anim_ClipToLabel,Hasta,To
 UiStrings.Anim_CreateEmpty,Crear vacío,Create empty
 UiStrings.Anim_DeleteAllKeys,Eliminar todas las claves,Delete all keys
 UiStrings.Anim_DeleteKey,Eliminar clave,Delete key

@@ -22,7 +22,7 @@ internal sealed record AnimationImport(string Name, SpriteProject? Project, IRea
 /// 칸: 왼쪽 오브젝트 목록 | 무대 / 재생 줄 · 타임라인 | 오른쪽 인스펙터(선택한 오브젝트 · 장면 · 그림으로 만들기).
 /// 값을 바꾸면: 그 값에 키가 있거나 녹화 중이면 지금 프레임에 키, 아니면 기본값(<see cref="AnimObject.Set"/>). 실행 취소는 장면 사본으로.
 /// </summary>
-internal sealed class AnimationEditor : DialogBase
+internal sealed partial class AnimationEditor : DialogBase
 {
     private AnimScene _scene = new();
     private readonly Func<Visual, string, bool, AnimationImport?> _loadFile;
@@ -290,7 +290,8 @@ internal sealed class AnimationEditor : DialogBase
             ("Y", _pivotY),
             ("", Ui.Row(pivotCenter, pivotFoot, Ui.InfoBadge(UiStrings.Anim_PivotInfo))),
             ("", _frameInfo)));
-        _objectPanel.Children.AddRange([objectBox, positionBox, rotationBox, scaleBox, pivotBox]);
+        var clipBox = BuildClipBox(Rows);
+        _objectPanel.Children.AddRange([objectBox, positionBox, rotationBox, scaleBox, clipBox, pivotBox]);
 
         _ppu = Ui.Num(0.01m, 10000, (decimal)_scene.PixelsPerUnit, 76, decimals: 2).Presets(1, 8, 16, 32, 64, 100).Tip(UiStrings.Anim_PpuTip);
         _ppu.ValueChanged += (_, _) =>
@@ -1348,6 +1349,7 @@ internal sealed class AnimationEditor : DialogBase
                     box.Value = (decimal)Math.Round(p == AnimProperty.Opacity ? v * 100 : v, 3);
                     mark.State = o.TrackOf(p) is not { } t ? KeyMark.None : t.At(Frame) is not null ? KeyMark.Keyed : KeyMark.Animated;
                 }
+                RefreshClip(o);
                 _pivotX.Value = (decimal)o.PivotX;
                 _pivotY.Value = (decimal)o.PivotY;
                 _frameInfo.Text = o.Frames.FirstOrDefault() is { } f
@@ -1443,6 +1445,8 @@ internal sealed class AnimationEditor : DialogBase
         {
             foreach (var p in Enum.GetValues<AnimProperty>())
             {
+                // 그림 애니메이션 키는 수가 아님 — 그 칸(애니메이션 묶음)에서 따로
+                if (p == AnimProperty.Clip) continue;
                 float v = o.Evaluate(p, Frame);
                 var track = o.Tracks.TryGetValue(p, out var t) ? t : o.Tracks[p] = new AnimTrack();
                 track.Set(new AnimKey(Frame, v, track.At(Frame)?.Ease ?? AnimEase.Linear));
@@ -1479,7 +1483,7 @@ internal sealed class AnimationEditor : DialogBase
             foreach (var k in group) track.Remove(k.Frame);
             if (track.Keys.Count > 0) continue;
             o.Tracks.Remove(p);
-            o.Values[p] = now;
+            if (p != AnimProperty.Clip) o.Values[p] = now;
         }
     }
 
@@ -1497,7 +1501,7 @@ internal sealed class AnimationEditor : DialogBase
         => Change(null, () =>
         {
             foreach (var k in keys)
-                if (_scene.Find(k.ObjectId)?.TrackOf(k.Property) is { } t && t.At(k.Frame) is { } key) t.Set(key with { Ease = ease });
+                if (k.Property != AnimProperty.Clip && _scene.Find(k.ObjectId)?.TrackOf(k.Property) is { } t && t.At(k.Frame) is { } key) t.Set(key with { Ease = ease });
         });
 
     /// <summary>

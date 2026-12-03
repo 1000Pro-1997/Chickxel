@@ -59,7 +59,6 @@ public static class AnimRenderer
     public static List<AnimQuad> Layout(AnimScene scene, double frame, AnimView view)
     {
         var list = new List<(AnimQuad Quad, int Order)>();
-        double timeMs = scene.TimeMs(frame);
         var tree = scene.Tree();
         for (int i = 0; i < tree.Count; i++)
         {
@@ -67,7 +66,7 @@ public static class AnimRenderer
             if (o.Frames.Count == 0 || !scene.IsShown(o)) continue;
             float opacity = scene.OpacityOf(o, frame);
             if (opacity <= 0) continue;
-            var image = o.FrameAt(timeMs);
+            var image = o.FrameAt(frame, scene.Fps);
             var world = scene.WorldMatrix(o, frame);
             Vector3[] local = [new(0, 0, 0), new(image.Width, 0, 0), new(image.Width, image.Height, 0), new(0, image.Height, 0)];
             var corners = new Vector2[4];

@@ -3,7 +3,7 @@ using Chickxel.Core.Model;
 
 namespace Chickxel.Core.Animation;
 
-/// <summary>키프레임으로 움직이는 값(위치·회전·크기·불투명도).</summary>
+/// <summary>키프레임으로 움직이는 값(위치·회전·크기·불투명도)과 그림 애니메이션(<see cref="Clip"/>).</summary>
 public enum AnimProperty
 {
     PositionX,
@@ -15,7 +15,30 @@ public enum AnimProperty
     ScaleX,
     ScaleY,
     Opacity,
+    /// <summary>
+    /// 그림 애니메이션(프레임 여러 장인 그림): 키마다 그 프레임부터 틀 것(<see cref="AnimKey.Clip"/>) — 수가 아니라 다음 키에서 딱 바뀌고, 키에서 처음부터 다시 튼다.
+    /// 키가 없으면 전체를 장면 시간에 맞춰 되풀이.
+    /// </summary>
+    Clip,
 }
+
+/// <summary>그림 애니메이션 키가 틀 프레임: 전체, 넣어 온 문서의 태그 하나, 한 프레임(멈춤), 직접 정한 구간.</summary>
+public enum AnimClipKind { All, Tag, Frame, Range }
+
+/// <summary>그림 애니메이션을 끝까지 튼 뒤: 처음부터 되풀이, 끝 프레임에서 멈춤, 거꾸로 돌아갔다 다시.</summary>
+public enum AnimClipLoop { Loop, Once, PingPong }
+
+/// <summary>
+/// 그림 애니메이션 키가 틀 것. <see cref="From"/>·<see cref="To"/> = 프레임 번호(0부터, 포함 — <see cref="AnimClipKind.Frame"/>은 From만), <see cref="Tag"/> = 태그 이름
+/// (오브젝트에 그 태그가 없으면 전체), <see cref="Speed"/> = 빠르기 배수.
+/// </summary>
+public sealed record AnimClip(AnimClipKind Kind = AnimClipKind.All, string? Tag = null, int From = 0, int To = 0, AnimClipLoop Loop = AnimClipLoop.Loop, float Speed = 1)
+{
+    public static readonly AnimClip Default = new();
+}
+
+/// <summary>넣어 온 문서의 프레임 태그(이름, 처음·끝 프레임 번호 — 0부터, 포함).</summary>
+public sealed record AnimFrameTag(string Name, int From, int To);
 
 /// <summary>키에서 다음 키까지 값이 바뀌는 모양.</summary>
 public enum AnimEase
@@ -40,8 +63,8 @@ public enum AnimEase
     BounceOut,
 }
 
-/// <summary>키 하나: 프레임 번호, 값, 다음 키까지 바뀌는 모양.</summary>
-public readonly record struct AnimKey(int Frame, float Value, AnimEase Ease = AnimEase.Linear);
+/// <summary>키 하나: 프레임 번호, 값, 다음 키까지 바뀌는 모양. 그림 애니메이션(<see cref="AnimProperty.Clip"/>) 키는 값 대신 <see cref="Clip"/>.</summary>
+public readonly record struct AnimKey(int Frame, float Value, AnimEase Ease = AnimEase.Linear, AnimClip? Clip = null);
 
 /// <summary>한 값의 키 목록(프레임 차례, 같은 프레임에 키는 하나).</summary>
 public sealed class AnimTrack
@@ -174,6 +197,8 @@ public sealed class AnimObject
     public List<PixelImage> Frames { get; init; } = new();
     /// <summary>프레임마다 길이(ms). 프레임 수와 같다.</summary>
     public List<int> FrameDurations { get; init; } = new();
+    /// <summary>넣어 온 문서의 프레임 태그(그림 애니메이션 키가 태그로 고를 수 있음).</summary>
+    public List<AnimFrameTag> Tags { get; init; } = new();
     public float PivotX { get; set; }
     public float PivotY { get; set; }
     /// <summary>키가 없을 때의 값(키가 있으면 키가 이김).</summary>
@@ -206,21 +231,76 @@ public sealed class AnimObject
         track.Set(new AnimKey(frame, value, track.At(frame)?.Ease ?? AnimEase.Linear));
     }
 
-    /// <summary>장면 시점(ms)의 그림 프레임(프레임 길이대로 되풀이).</summary>
-    public PixelImage FrameAt(double timeMs)
+    /// <summary>장면 시점(<paramref name="frame"/>, 소수 가능)에 보이는 그림 프레임.</summary>
+    public PixelImage FrameAt(double frame, int fps) => Frames[FrameIndex(frame, fps)];
+
+    /// <summary>
+    /// 장면 시점(<paramref name="frame"/>, 소수 가능)에 보이는 그림 프레임 번호: 그 시점 앞의 마지막 그림 애니메이션 키(<see cref="AnimProperty.Clip"/>)가 고른 프레임들을
+    /// 그 키에서 처음부터 그 빠르기·되풀이 방식대로 튼다. 키가 없거나 첫 키 앞이면 전체를 장면 시간에 맞춰 되풀이.
+    /// </summary>
+    public int FrameIndex(double frame, int fps)
     {
-        if (Frames.Count == 1) return Frames[0];
-        long total = 0;
-        foreach (var d in FrameDurations) total += Math.Max(1, d);
-        if (total <= 0) return Frames[0];
-        double t = timeMs % total;
-        if (t < 0) t += total;
-        for (int i = 0; i < Frames.Count; i++)
+        if (Frames.Count <= 1) return 0;
+        double msPerFrame = 1000.0 / Math.Max(1, fps);
+        AnimKey? active = null;
+        if (TrackOf(AnimProperty.Clip) is { } track)
+            foreach (var k in track.Keys)
+            {
+                if (k.Frame > frame) break;
+                active = k;
+            }
+        if (active is not { } key) return Play(Sequence(AnimClip.Default), AnimClipLoop.Loop, frame * msPerFrame);
+        var clip = key.Clip ?? AnimClip.Default;
+        return Play(Sequence(clip), clip.Loop, (frame - key.Frame) * msPerFrame * SpeedOf(clip));
+    }
+
+    /// <summary>그 그림 애니메이션을 한 번 다 트는 데 걸리는 장면 프레임 수(되풀이하면 한 바퀴, 왕복이면 갔다 온 길이 — 1 이상).</summary>
+    public int ClipFrames(AnimClip clip, int fps)
+    {
+        if (Frames.Count <= 1) return 1;
+        var seq = Sequence(clip);
+        double ms = 0;
+        foreach (int i in clip.Loop == AnimClipLoop.PingPong ? PingPong(seq) : seq) ms += Math.Max(1, FrameDurations[i]);
+        return Math.Max(1, (int)Math.Ceiling(ms / SpeedOf(clip) * Math.Max(1, fps) / 1000 - 1e-6));
+    }
+
+    /// <summary>그 그림 애니메이션이 트는 프레임 번호 차례(없는 태그 = 전체, 번호는 그림 안으로 맞춤).</summary>
+    public List<int> Sequence(AnimClip clip)
+    {
+        int last = Math.Max(0, Frames.Count - 1);
+        (int from, int to) = clip.Kind switch
+        {
+            AnimClipKind.Frame => (clip.From, clip.From),
+            AnimClipKind.Range => (clip.From, clip.To),
+            AnimClipKind.Tag when Tags.Find(t => t.Name == clip.Tag) is { } tag => (tag.From, tag.To),
+            _ => (0, last),
+        };
+        from = Math.Clamp(from, 0, last);
+        to = Math.Clamp(to, 0, last);
+        if (to < from) (from, to) = (to, from);
+        return [.. Enumerable.Range(from, to - from + 1)];
+    }
+
+    private static double SpeedOf(AnimClip clip) => Math.Clamp(clip.Speed, 0.05, 100);
+
+    /// <summary>왕복 한 바퀴의 차례(끝 두 프레임은 한 번씩: 0 1 2 3 2 1).</summary>
+    private static IEnumerable<int> PingPong(List<int> seq) => seq.Concat(Enumerable.Reverse(seq).Skip(1).SkipLast(1));
+
+    /// <summary>차례를 <paramref name="ms"/>만큼 튼 자리의 프레임 번호(프레임 길이대로).</summary>
+    private int Play(List<int> seq, AnimClipLoop loop, double ms)
+    {
+        var order = loop == AnimClipLoop.PingPong ? PingPong(seq).ToList() : seq;
+        double total = 0;
+        foreach (int i in order) total += Math.Max(1, FrameDurations[i]);
+        if (ms < 0) ms = 0;
+        if (loop == AnimClipLoop.Once && ms >= total) return order[^1];
+        double t = ms % total;
+        foreach (int i in order)
         {
             t -= Math.Max(1, FrameDurations[i]);
-            if (t < 0) return Frames[i];
+            if (t < 0) return i;
         }
-        return Frames[^1];
+        return order[^1];
     }
 
     /// <summary>키·이름·부모를 복사(그림은 같은 것을 나눠 씀 — 그림은 고치지 않음). <paramref name="newId"/>면 새 id.</summary>
@@ -233,6 +313,7 @@ public sealed class AnimObject
         Visible = Visible,
         Frames = [.. Frames],
         FrameDurations = [.. FrameDurations],
+        Tags = [.. Tags],
         PivotX = PivotX,
         PivotY = PivotY,
         Values = new(Values),
@@ -272,13 +353,18 @@ public sealed class AnimScene
         {
             int last = -1;
             foreach (var o in Objects)
-                foreach (var track in o.Tracks.Values)
-                    if (track.Keys.Count > 0) last = Math.Max(last, track.Keys[^1].Frame);
+                foreach (var (p, track) in o.Tracks)
+                {
+                    if (track.Keys.Count == 0) continue;
+                    var end = track.Keys[^1];
+                    // 그림 애니메이션은 마지막 키가 고른 것을 한 번 다 틀 때까지
+                    last = Math.Max(last, p == AnimProperty.Clip ? end.Frame + o.ClipFrames(end.Clip ?? AnimClip.Default, Fps) - 1 : end.Frame);
+                }
             if (last >= 0) return last + 1;
             int cycle = 1;
             foreach (var o in Objects)
                 if (o.Frames.Count > 1)
-                    cycle = Math.Max(cycle, (int)Math.Ceiling(o.FrameDurations.Sum() * (double)Fps / 1000 - 1e-6));
+                    cycle = Math.Max(cycle, o.ClipFrames(AnimClip.Default, Fps));
             return cycle;
         }
     }

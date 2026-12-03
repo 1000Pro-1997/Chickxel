@@ -388,6 +388,21 @@ UiStrings.Anim_BackgroundTip,选择背景色（在取色器中将 Alpha 设为 0
 UiStrings.Anim_Camera,摄像机,Camera
 UiStrings.Anim_CameraInfo,摄像机从正面看向舞台中央。Z 超过摄像机距离（位于摄像机后方）的对象不会绘制。,The camera looks at the middle of the stage from the front. Objects with Z beyond the camera distance (behind the camera) are not drawn.
 UiStrings.Anim_CameraTip,摄像机距离（图像像素）：越小透视越强,Camera distance (image pixels): smaller means stronger perspective
+UiStrings.Anim_Clip,动画,Animation
+UiStrings.Anim_ClipAll,全部帧,All frames
+UiStrings.Anim_ClipFrame,单帧,One frame
+UiStrings.Anim_ClipFrameLabel,第 {0} 帧,Frame {0}
+UiStrings.Anim_ClipFromLabel,帧,Frame
+UiStrings.Anim_ClipInfo,图像包含多帧时，选择从当前帧开始播放的内容。更改后会在当前帧添加动画关键帧（橙色）；动画从该关键帧重新开始播放，直到下一个动画关键帧。没有关键帧时，循环播放全部帧。标签仅适用于从 Chickxel 文档添加的图像。,"For an image with several frames, choose what plays from the current frame. Changing it adds an animation key (orange) at the current frame; the animation restarts from that key and runs until the next animation key. Without keys, all frames loop. Tags are only available for images added from a Chickxel document."
+UiStrings.Anim_ClipLoop,结束时,At the end
+UiStrings.Anim_ClipLoopLoop,循环,Loop
+UiStrings.Anim_ClipLoopOnce,一次,Once
+UiStrings.Anim_ClipLoopPingPong,往返,Ping-pong
+UiStrings.Anim_ClipPlay,播放,Play
+UiStrings.Anim_ClipRange,区间,Range
+UiStrings.Anim_ClipSpeed,速度,Speed
+UiStrings.Anim_ClipTag,标签,Tag
+UiStrings.Anim_ClipToLabel,至,To
 UiStrings.Anim_CreateEmpty,创建空对象,Create empty
 UiStrings.Anim_DeleteAllKeys,删除所有关键帧,Delete all keys
 UiStrings.Anim_DeleteKey,删除关键帧,Delete key

@@ -388,6 +388,21 @@ UiStrings.Anim_BackgroundTip,Escolha a cor de fundo (defina o alfa como 0 no sel
 UiStrings.Anim_Camera,Câmera,Camera
 UiStrings.Anim_CameraInfo,A câmera olha para o centro do palco pela frente. Objetos com Z além da distância da câmera (atrás dela) não são desenhados.,The camera looks at the middle of the stage from the front. Objects with Z beyond the camera distance (behind the camera) are not drawn.
 UiStrings.Anim_CameraTip,Distância da câmera (pixels da imagem): menor significa perspectiva mais forte,Camera distance (image pixels): smaller means stronger perspective
+UiStrings.Anim_Clip,Animação,Animation
+UiStrings.Anim_ClipAll,Todos os frames,All frames
+UiStrings.Anim_ClipFrame,Um frame,One frame
+UiStrings.Anim_ClipFrameLabel,Frame {0},Frame {0}
+UiStrings.Anim_ClipFromLabel,Frame,Frame
+UiStrings.Anim_ClipInfo,"Em uma imagem com vários frames, escolha o que será reproduzido a partir do frame atual. Alterar o valor adiciona uma key de animação (laranja) no frame atual; a animação recomeça a partir dessa key e continua até a próxima key de animação. Sem keys, todos os frames se repetem. As tags só estão disponíveis para imagens adicionadas a partir de um documento do Chickxel.","For an image with several frames, choose what plays from the current frame. Changing it adds an animation key (orange) at the current frame; the animation restarts from that key and runs until the next animation key. Without keys, all frames loop. Tags are only available for images added from a Chickxel document."
+UiStrings.Anim_ClipLoop,No final,At the end
+UiStrings.Anim_ClipLoopLoop,Repetir,Loop
+UiStrings.Anim_ClipLoopOnce,Uma vez,Once
+UiStrings.Anim_ClipLoopPingPong,Vai e volta,Ping-pong
+UiStrings.Anim_ClipPlay,Reproduzir,Play
+UiStrings.Anim_ClipRange,Intervalo,Range
+UiStrings.Anim_ClipSpeed,Velocidade,Speed
+UiStrings.Anim_ClipTag,Tag,Tag
+UiStrings.Anim_ClipToLabel,Até,To
 UiStrings.Anim_CreateEmpty,Criar vazio,Create empty
 UiStrings.Anim_DeleteAllKeys,Excluir todas as chaves,Delete all keys
 UiStrings.Anim_DeleteKey,Excluir chave,Delete key

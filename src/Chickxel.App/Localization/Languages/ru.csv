@@ -388,6 +388,21 @@ UiStrings.Anim_BackgroundTip,Выбор цвета фона (для прозра
 UiStrings.Anim_Camera,Камера,Camera
 UiStrings.Anim_CameraInfo,Камера смотрит на центр сцены спереди. Объекты с Z больше расстояния камеры (за камерой) не отображаются.,The camera looks at the middle of the stage from the front. Objects with Z beyond the camera distance (behind the camera) are not drawn.
 UiStrings.Anim_CameraTip,"Расстояние камеры (пиксели изображения): чем меньше, тем сильнее перспектива",Camera distance (image pixels): smaller means stronger perspective
+UiStrings.Anim_Clip,Анимация,Animation
+UiStrings.Anim_ClipAll,Все кадры,All frames
+UiStrings.Anim_ClipFrame,Один кадр,One frame
+UiStrings.Anim_ClipFrameLabel,Кадр {0},Frame {0}
+UiStrings.Anim_ClipFromLabel,Кадр,Frame
+UiStrings.Anim_ClipInfo,"Если в изображении несколько кадров, выберите, что воспроизводить начиная с текущего кадра. При изменении в текущем кадре добавляется ключ анимации (оранжевый); анимация начинается заново с этого ключа и идёт до следующего ключа анимации. Без ключей все кадры повторяются по кругу. Теги доступны только для изображений, добавленных из документа Chickxel.","For an image with several frames, choose what plays from the current frame. Changing it adds an animation key (orange) at the current frame; the animation restarts from that key and runs until the next animation key. Without keys, all frames loop. Tags are only available for images added from a Chickxel document."
+UiStrings.Anim_ClipLoop,В конце,At the end
+UiStrings.Anim_ClipLoopLoop,Повтор,Loop
+UiStrings.Anim_ClipLoopOnce,Один раз,Once
+UiStrings.Anim_ClipLoopPingPong,Туда-обратно,Ping-pong
+UiStrings.Anim_ClipPlay,Воспроизвести,Play
+UiStrings.Anim_ClipRange,Диапазон,Range
+UiStrings.Anim_ClipSpeed,Скорость,Speed
+UiStrings.Anim_ClipTag,Тег,Tag
+UiStrings.Anim_ClipToLabel,До,To
 UiStrings.Anim_CreateEmpty,Создать пустой,Create empty
 UiStrings.Anim_DeleteAllKeys,Удалить все ключи,Delete all keys
 UiStrings.Anim_DeleteKey,Удалить ключ,Delete key

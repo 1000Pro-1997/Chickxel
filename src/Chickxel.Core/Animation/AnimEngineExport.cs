@@ -105,9 +105,9 @@ public static partial class AnimEngineExport
     private static AnimTrack? Moving(AnimObject o, AnimProperty p, Func<AnimEase, bool> exact)
         => o.TrackOf(p) is { } t && !AnimCurves.IsConstant(t) ? t.Baked(exact) : null;
 
-    /// <summary>장면 프레임에 보이는 그림 프레임 번호(프레임 길이대로 되풀이 — 같은 그림이 여러 번 있으면 처음 것, 내용이 같아 결과도 같음).</summary>
+    /// <summary>장면 프레임에 보이는 그림 프레임 번호(그림 애니메이션 키대로 — 같은 그림이 여러 번 있으면 처음 것, 내용이 같아 결과도 같음).</summary>
     private static int FrameIndexAt(AnimScene scene, AnimObject o, int frame)
-        => o.Frames.Count <= 1 ? 0 : Math.Max(0, o.Frames.IndexOf(o.FrameAt(scene.TimeMs(frame))));
+        => o.Frames.Count <= 1 ? 0 : Math.Max(0, o.Frames.IndexOf(o.FrameAt(frame, scene.Fps)));
 
     private static double Fps(AnimScene scene) => Math.Max(1, scene.Fps);
 

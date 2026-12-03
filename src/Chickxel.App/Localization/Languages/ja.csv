@@ -388,6 +388,21 @@ UiStrings.Anim_BackgroundTip,背景色を選択します (透明にするには�
 UiStrings.Anim_Camera,カメラ,Camera
 UiStrings.Anim_CameraInfo,カメラはステージ中央を正面から映します。Z がカメラ距離を超える (カメラの後ろにある) オブジェクトは描画されません。,The camera looks at the middle of the stage from the front. Objects with Z beyond the camera distance (behind the camera) are not drawn.
 UiStrings.Anim_CameraTip,カメラ距離 (画像ピクセル): 小さいほど遠近感が強くなります,Camera distance (image pixels): smaller means stronger perspective
+UiStrings.Anim_Clip,アニメーション,Animation
+UiStrings.Anim_ClipAll,全フレーム,All frames
+UiStrings.Anim_ClipFrame,1フレーム,One frame
+UiStrings.Anim_ClipFrameLabel,フレーム {0},Frame {0}
+UiStrings.Anim_ClipFromLabel,フレーム,Frame
+UiStrings.Anim_ClipInfo,複数フレームのある画像で、現在のフレームから何を再生するかを選びます。変更すると現在のフレームにアニメーションキー（オレンジ）が追加され、そのキーから最初から再生し直し、次のアニメーションキーまで続きます。キーがない場合は全フレームをループします。タグは Chickxel ドキュメントから追加した画像でのみ使用できます。,"For an image with several frames, choose what plays from the current frame. Changing it adds an animation key (orange) at the current frame; the animation restarts from that key and runs until the next animation key. Without keys, all frames loop. Tags are only available for images added from a Chickxel document."
+UiStrings.Anim_ClipLoop,終了後,At the end
+UiStrings.Anim_ClipLoopLoop,ループ,Loop
+UiStrings.Anim_ClipLoopOnce,1回,Once
+UiStrings.Anim_ClipLoopPingPong,往復,Ping-pong
+UiStrings.Anim_ClipPlay,再生,Play
+UiStrings.Anim_ClipRange,範囲,Range
+UiStrings.Anim_ClipSpeed,速度,Speed
+UiStrings.Anim_ClipTag,タグ,Tag
+UiStrings.Anim_ClipToLabel,終了,To
 UiStrings.Anim_CreateEmpty,空オブジェクトを作成,Create empty
 UiStrings.Anim_DeleteAllKeys,すべてのキーを削除,Delete all keys
 UiStrings.Anim_DeleteKey,キーを削除,Delete key
