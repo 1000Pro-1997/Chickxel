@@ -204,8 +204,6 @@ jobs:
           }
 
           all_headings = section_headings()
-          # 모든 언어 공지 봇이 같은 마스코트 그림을 쓴다(웹후크마다 따로 올린 그림보다 앞섬).
-          AVATAR_URL = "https://raw.githubusercontent.com/" + repo + "/main/docs/assets/mascot/chick-heart-canvas@8x.png"
 
           def build_payload(lang):
               t = TEXT[lang]
@@ -218,7 +216,8 @@ jobs:
                        "fields": [{"name": t["downloads"], "value": " · ".join(downloads) or "[" + t["release_page"] + "](" + url + ")"},
                                   {"name": t["notes"], "value": "[" + t["view"] + "](" + url + ")"}],
                        "footer": {"text": t["footer"]}}
-              return {"username": "Chickxel Updates", "avatar_url": AVATAR_URL,
+              # avatar_url은 보내지 않는다: 그림은 Discord 웹후크 설정에서 언어마다 정한 것(국기 든 병아리)을 쓴다.
+              return {"username": "Chickxel Updates",
                       "allowed_mentions": {"parse": []}, "embeds": [embed]}
 
           # (언어, 웹훅 시크릿, 꼭 있어야 하는지)
