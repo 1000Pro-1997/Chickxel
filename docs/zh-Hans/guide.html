@@ -4983,13 +4983,13 @@
 </ul>
 <h4>绘制方式</h4>
 <ul>
-<li>旋转全为 0 时，直接使用文档中绘制的图像（含<a class="term" href="#screen-layer-effects">图层效果</a>）。旋转期间只绘制模型，不含图层效果。</li>
+<li>旋转全为 0 时，直接使用文档中绘制的图像（含<a class="term" href="#screen-layer-effects">图层效果</a>）。旋转期间，会把该图层在这一<a class="term" href="#screen-timeline">帧</a>的效果重新应用到旋转后重绘的模型图像上。使用其他帧图像的效果（如残影）和读取其他图层的<a class="term" href="#screen-script-effects">脚本效果</a>在旋转后的图像中可能缺失。</li>
 <li><a class="term" href="#screen-top-bar">缩放</a>、位置、不透明度和父级与其他图像对象相同。</li>
 </ul>
 <h4>保存与导出</h4>
 <ul>
 <li>模型也会一并保存在 <code>.chickxel-anim</code> 文件中。</li>
-<li>导出到 Unity、Godot 时，旋转的 3D 对象会烘焙成按场景每<a class="term" href="#screen-timeline">帧</a>绘制的图像。该对象的子对象在引擎中不会继承父对象的旋转（见<a href="#animation-export">导出到游戏引擎</a>）。</li>
+<li>导出到 Unity、Godot 时，旋转的 3D 对象会烘焙成按场景每帧绘制的图像。如果该对象有子对象，会拆分为位置节点、图像节点和旋转节点，子对象在引擎中仍会随父对象旋转（见<a href="#animation-export">导出到游戏引擎</a>）。</li>
 </ul>
 <figure class="clip"><img src="../assets/guide/animation-3d.webp" alt="舞台：狼耳冒险者旁边，方块小鸡按旋转 Y 关键帧在原地转一整圈" width="280" height="260" loading="lazy"></figure>
 
@@ -5168,7 +5168,7 @@
 <li>对象树原样保留（父级、子级和绘制顺序）。</li>
 <li>每张图像都会裁掉透明边距，相同的图像只存一次，全部放进一张<a class="term" href="#parts-export">图集</a> PNG。</li>
 <li>关键帧连同<span class="nolink">缓动</span>一起导出，而不是逐帧烘焙。只有引擎无法还原其形状的区间才会展开为逐帧关键帧。</li>
-<li>旋转的 3D 对象会烘焙成按场景每帧绘制的图像导出。其子对象在引擎中不会继承父对象的旋转（见<a href="#animation-3d">3D 对象</a>）。</li>
+<li>旋转的 3D 对象会烘焙成按场景每帧绘制的图像导出。如果该对象有子对象，会拆分为位置节点、图像节点和旋转节点，子对象在引擎中仍会随父对象旋转（见<a href="#animation-3d">3D 对象</a>）。</li>
 </ul>
 <div class="table-wrap"><table>
 <thead><tr><th>引擎</th><th>生成的文件</th><th>原样保留的<span class="nolink">缓动</span></th></tr></thead>

@@ -47,13 +47,14 @@ public static class AnimProjectImport
             o.FrameDurations.AddRange(durations);
             // 문서 태그는 그림 애니메이션 키가 태그로 고를 수 있게
             if (full.Count > 1) o.Tags.AddRange(project.Tags.Select(t => new AnimFrameTag(t.Name, t.From, t.To)));
-            // 3D 레이어: 프레임마다 변형과 레이어 그림 자리(잘라 낸 그림 기준), 셀을 지운 프레임은 안 보임 — 돌리면 모델을 돌려 다시 그린다
+            // 3D 레이어: 프레임마다 변형과 레이어 그림 자리(잘라 낸 그림 기준), 셀을 지운 프레임은 안 보임, 효과 피벗 — 돌리면 모델을 돌려 다시 그리고 레이어 효과를 입힌다
             if (layer.Model is { } model)
                 o.Model = new AnimModel(model, layer.PartSize, [.. Enumerable.Range(0, full.Count).Select(f =>
                 {
                     var at = project.GetPartOffset(layer, f);
-                    return new AnimModelPose(project.GetModelTransform(layer, f), at.X - bounds.X, at.Y - bounds.Y, project.GetCel(layer, project.Frames[f]) is null);
-                })]);
+                    return new AnimModelPose(project.GetModelTransform(layer, f), at.X - bounds.X, at.Y - bounds.Y, project.GetCel(layer, project.Frames[f]) is null,
+                        project.EffectPivot(layer, f));
+                })], project.OwnEffectsOf(layer));
         }
         // 피벗은 잘라 낸 그림 기준, 위치는 부모 피벗에서 이 피벗까지(문서에서와 같은 자리에 보이게)
         o.PivotX = pivot.X - bounds.X;

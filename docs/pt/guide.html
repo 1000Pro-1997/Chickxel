@@ -4983,13 +4983,13 @@
 </ul>
 <h4>Como é desenhado</h4>
 <ul>
-<li>Com todas as rotações em 0, a imagem do documento (com os <a class="term" href="#screen-layer-effects">efeitos de layer</a>) é usada como está. Enquanto está girado, só o modelo é desenhado, sem efeitos de layer.</li>
+<li>Com todas as rotações em 0, a imagem do documento (com os <a class="term" href="#screen-layer-effects">efeitos de layer</a>) é usada como está. Enquanto está girado, os efeitos do layer naquele <a class="term" href="#screen-timeline">frame</a> são aplicados de novo ao modelo redesenhado. Efeitos que usam outros frames (como rastro) e <a class="term" href="#screen-script-effects">efeitos de script</a> que leem outros layers podem faltar na imagem girada.</li>
 <li>Escala, posição, opacidade e pai funcionam como nos outros objetos de imagem.</li>
 </ul>
 <h4>Salvar e exportar</h4>
 <ul>
 <li>O modelo também é guardado dentro do arquivo <code>.chickxel-anim</code>.</li>
-<li>A exportação para Unity e Godot transforma um objeto 3D que gira em imagens desenhadas para cada <a class="term" href="#screen-timeline">frame</a> da cena. Os filhos dele não recebem a rotação do pai na engine (veja <a href="#animation-export">exportar para uma engine de jogo</a>).</li>
+<li>A exportação para Unity e Godot transforma um objeto 3D que gira em imagens desenhadas para cada frame da cena. Se o objeto tiver filhos, ele é dividido em um nó de posição, um de imagem e um de giro, para que os filhos continuem girando com ele na engine (veja <a href="#animation-export">exportar para uma engine de jogo</a>).</li>
 </ul>
 <figure class="clip"><img src="../assets/guide/animation-3d.webp" alt="O palco: ao lado da aventureira de orelhas de lobo, o pintinho de blocos dá uma volta completa no lugar seguindo as chaves de rotação Y" width="280" height="260" loading="lazy"></figure>
 
@@ -5168,7 +5168,7 @@
 <li>A árvore de objetos é mantida como está (pais, filhos e ordem de desenho).</li>
 <li>Cada imagem tem as margens transparentes cortadas, imagens idênticas são guardadas uma só vez, e todas vão para um único <a class="term" href="#parts-export">atlas</a> PNG.</li>
 <li>As chaves são exportadas com suas suavizações, em vez de serem convertidas frame a frame. Só os trechos com uma forma que a engine não consegue reproduzir são expandidos em uma chave por frame.</li>
-<li>Um objeto 3D que gira é exportado como imagens desenhadas para cada frame da cena. Os filhos dele não recebem a rotação do pai na engine (veja <a href="#animation-3d">Objetos 3D</a>).</li>
+<li>Um objeto 3D que gira é exportado como imagens desenhadas para cada frame da cena. Se o objeto tiver filhos, ele é dividido em um nó de posição, um de imagem e um de giro, para que os filhos continuem girando com ele na engine (veja <a href="#animation-3d">Objetos 3D</a>).</li>
 </ul>
 <div class="table-wrap"><table>
 <thead><tr><th>Engine</th><th>Arquivos criados</th><th>Suavizações mantidas</th></tr></thead>

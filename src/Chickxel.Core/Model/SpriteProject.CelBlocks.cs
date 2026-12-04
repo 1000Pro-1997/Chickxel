@@ -42,15 +42,22 @@ public sealed partial class SpriteProject
     public bool AnyCelLinked(IReadOnlyList<(int Layer, int Frame)> cels)
         => cels.Any(c => IsCelLinked(c.Layer, c.Frame));
 
-    /// <summary>프레임 <paramref name="frames"/> 전체(모든 레이어의 그림 있는 셀 사본 + 길이)를 복사한다. <paramref name="links"/>면 링크 묶음도(<see cref="CopyCels"/>).</summary>
+    /// <summary>
+    /// 프레임 <paramref name="frames"/> 전체(모든 레이어의 그림 있는 셀 사본 + 길이)를 복사한다. <paramref name="links"/>면 링크 묶음도(<see cref="CopyCels"/>).
+    /// 3D 레이어는 셀이 있으면 늘 담고, 셀을 지운(안 보이는) 칸은 그 변형만 담은 사본(<see cref="CelCopy.Hidden"/>)으로 담는다.
+    /// </summary>
     public CelClip CopyFrames(IReadOnlyList<int> frames, bool links = true)
     {
         var data = frames.Select(_ => new Dictionary<Layer, CelCopy>()).ToList();
         for (int l = 0; l < _layers.Count; l++)
         {
-            var copies = CopyCels(_layers[l], frames, links);
+            var layer = _layers[l];
+            var copies = CopyCels(layer, frames, links);
             for (int i = 0; i < frames.Count; i++)
-                if (copies[i] is { } copy && !IsCelEmpty(l, frames[i])) data[i][_layers[l]] = copy;
+            {
+                if (copies[i] is { } copy && (layer.IsModel || !IsCelEmpty(l, frames[i]))) data[i][layer] = copy;
+                else if (layer.Model is { } model) data[i][layer] = CelCopy.HiddenModel(model, GetModelTransform(layer, frames[i]));
+            }
         }
         return new CelClip(true, frames.Count, data, [.. frames.Select(f => _frames[f].DurationMs)], []);
     }
@@ -80,6 +87,7 @@ public sealed partial class SpriteProject
     /// <summary>
     /// 복사한 프레임 전체(<see cref="CopyFrames"/>)를 프레임 <paramref name="at"/>부터 끼워 넣는다(실행취소 한 단계, 길이도 복사한 그대로).
     /// 사라진 레이어의 셀과 놓을 수 없는 셀(<see cref="FitsCel"/>)은 뺀다. 링크째 복사한 셀은 같은 묶음(색)에 들어간다(묶음이 사라졌으면 붙인 프레임끼리 새 묶음).
+    /// 3D 레이어는 복사한 프레임의 변형을 받고, 그 프레임에서 셀을 지웠으면(안 보임) 붙인 프레임에서도 안 보인다(<see cref="CelCopy.Hidden"/>).
     /// </summary>
     public void PasteFrames(string label, CelClip clip, int at)
     {
@@ -93,7 +101,9 @@ public sealed partial class SpriteProject
                 foreach (var (layer, cel) in clip.Frames[i])
                 {
                     int l = IndexOf(layer);
-                    if (l >= 0 && FitsCel(layer, cel)) cels.Add((l, at + i, cel));
+                    if (l < 0) continue;
+                    if (cel.Hidden) PutHiddenModel(layer, _frames[at + i], cel.ModelPose!.Value.Pose);
+                    else if (FitsCel(layer, cel)) cels.Add((l, at + i, cel));
                 }
             }
             if (cels.Count > 0) PasteCels(cels);

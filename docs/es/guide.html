@@ -4983,13 +4983,13 @@
 </ul>
 <h4>Cómo se dibuja</h4>
 <ul>
-<li>Con todas las rotaciones en 0 se usa tal cual la imagen del documento (con los <a class="term" href="#screen-layer-effects">efectos de capa</a>). Mientras está girado, solo se dibuja el modelo, sin efectos de capa.</li>
+<li>Con todas las rotaciones en 0 se usa tal cual la imagen del documento (con los <a class="term" href="#screen-layer-effects">efectos de capa</a>). Mientras está girado, los efectos de la capa para ese <a class="term" href="#screen-timeline">frame</a> se vuelven a aplicar al modelo redibujado. Los efectos que usan otros frames (como la estela) y los <a class="term" href="#screen-script-effects">efectos de script</a> que leen otras capas pueden faltar en la imagen girada.</li>
 <li>La escala, la posición, la opacidad y el padre funcionan igual que en los demás objetos de imagen.</li>
 </ul>
 <h4>Guardado y exportación</h4>
 <ul>
 <li>El modelo también se guarda dentro del archivo <code>.chickxel-anim</code>.</li>
-<li>La exportación a Unity y Godot convierte un objeto 3D que gira en imágenes dibujadas para cada <a class="term" href="#screen-timeline">frame</a> de la escena. Sus hijos no reciben la rotación del padre en el motor (ver <a href="#animation-export">exportar a un motor de juego</a>).</li>
+<li>La exportación a Unity y Godot convierte un objeto 3D que gira en imágenes dibujadas para cada frame de la escena. Si el objeto tiene hijos, se divide en un nodo de posición, uno de imagen y uno de giro, así que los hijos siguen girando con él en el motor (ver <a href="#animation-export">exportar a un motor de juego</a>).</li>
 </ul>
 <figure class="clip"><img src="../assets/guide/animation-3d.webp" alt="El escenario: junto a la aventurera de orejas de lobo, el pollito de bloques da una vuelta completa en su sitio siguiendo sus claves de rotación Y" width="280" height="260" loading="lazy"></figure>
 
@@ -5168,7 +5168,7 @@
 <li>El árbol de objetos se conserva tal cual (padres, hijos y orden de dibujo).</li>
 <li>A cada imagen se le recortan los márgenes transparentes, las imágenes idénticas se guardan una sola vez y todas van a un único atlas PNG.</li>
 <li>Las claves se exportan con sus suavizados en lugar de convertirse frame a frame. Solo los tramos con una forma que el motor no puede reproducir se expanden a una clave por frame.</li>
-<li>Un objeto 3D que gira se exporta convertido en imágenes dibujadas para cada frame de la escena. Sus hijos no reciben la rotación del padre en el motor (ver <a href="#animation-3d">Objetos 3D</a>).</li>
+<li>Un objeto 3D que gira se exporta convertido en imágenes dibujadas para cada frame de la escena. Si el objeto tiene hijos, se divide en un nodo de posición, uno de imagen y uno de giro, así que los hijos siguen girando con él en el motor (ver <a href="#animation-3d">Objetos 3D</a>).</li>
 </ul>
 <div class="table-wrap"><table>
 <thead><tr><th>Motor</th><th>Archivos creados</th><th>Suavizados que se conservan</th></tr></thead>

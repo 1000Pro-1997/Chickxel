@@ -229,6 +229,8 @@ public static class ProjectMerge
                     foreach (var t in s.Project.Tags) AddTag(t.Clone());
             }
             FinishLayers();
+            // 문서 공통 빛을 쓰는 3D 레이어(여러 파일에서 옴)는 첫 레이어의 빛 하나를 같이 쓴다
+            _p.AdoptSharedLight(_p.Layers, null);
             CopySkinPresets();
             return _p;
         }

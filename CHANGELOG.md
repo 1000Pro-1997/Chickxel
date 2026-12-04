@@ -20,6 +20,13 @@ When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This 
 - The hue shift tip now says shadows move toward purple, as they actually do.
 - Dither, Steady, Hue shift, Light convex edges, Drop one-frame lines and the revert-built-in-effect question are translated into every language.
 
+### 3D layer and animation 3D fixes
+- In Animation, a turned 3D object keeps its layer's effects for that frame. Before, turning it dropped the effects.
+- In Unity and Godot exports, children of a turning 3D object turn with it in the engine too.
+- Copying whole frames where a 3D cel was erased and pasting them keeps the object hidden there, and brings that frame's position, rotation and scale along.
+- Merging documents makes "Shared document light" 3D layers share one light.
+- "No light" no longer adds sky reflection to glossy translucent materials.
+
 ### 3D object handles like the 3D preview and the animation stage
 - 3D Rotate uses the same handles as the 3D model preview: the X and Y rings turn with the model, drag the Y ring sideways, the X ring up or down, the outer Z ring around, or outside the rings to rotate freely. Click an axis end at the bottom left to view from that side, and drag the sun or the Front–Back bar to move the layer's light.
 - 3D Move shows axis arrows like the animation stage: drag the X (red), Y (green) or Z (blue) arrow to move along that axis only, or the center square to move in the screen plane.

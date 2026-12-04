@@ -4983,13 +4983,13 @@
 </ul>
 <h4>How it's drawn</h4>
 <ul>
-<li>With every rotation at 0, the picture from the document (<a class="term" href="#screen-layer-effects">layer effects</a> included) is used as is. While turned, only the model is drawn, without layer effects.</li>
+<li>With every rotation at 0, the picture from the document (<a class="term" href="#screen-layer-effects">layer effects</a> included) is used as is. While turned, the layer's effects for that <a class="term" href="#screen-timeline">frame</a> are applied again to the redrawn model. Effects that use other frames (such as afterimage) and <a class="term" href="#screen-script-effects">script effects</a> that read other layers may be missing from the turned picture.</li>
 <li>Scale, position, opacity and parent work the same as for other picture objects.</li>
 </ul>
 <h4>Saving and export</h4>
 <ul>
 <li>The model is stored inside the <code>.chickxel-anim</code> file too.</li>
-<li>Unity and Godot export bake a turning 3D object into pictures drawn for every scene <a class="term" href="#screen-timeline">frame</a>. Its children don't get the parent's rotation in the engine (see <a href="#animation-export">exporting to a game engine</a>).</li>
+<li>Unity and Godot export bake a turning 3D object into pictures drawn for every scene frame. If the object has children, it is split into a placement node, a picture node and a turning node so the children still turn with it in the engine (see <a href="#animation-export">exporting to a game engine</a>).</li>
 </ul>
 <figure class="clip"><img src="../assets/guide/animation-3d.webp" alt="The stage: next to the wolf-eared adventurer, the boxy chick turns a full circle in place following its Rotation Y keys" width="280" height="260" loading="lazy"></figure>
 
@@ -5168,7 +5168,7 @@
 <li>The object tree is kept as is (parents, children and drawing order).</li>
 <li>Every picture is trimmed of transparent margins, identical pictures are stored once, and all go into one atlas PNG.</li>
 <li>Keys are exported with their eases instead of being baked per frame. Only stretches with a shape the engine can't reproduce are expanded into a key per frame.</li>
-<li>A turning 3D object is exported baked into pictures drawn for every scene frame. Its children don't get the parent's rotation in the engine (see <a href="#animation-3d">3D objects</a>).</li>
+<li>A turning 3D object is exported baked into pictures drawn for every scene frame. If the object has children, it is split into a placement node, a picture node and a turning node so the children still turn with it in the engine (see <a href="#animation-3d">3D objects</a>).</li>
 </ul>
 <div class="table-wrap"><table>
 <thead><tr><th>Engine</th><th>Files created</th><th>Eases kept as is</th></tr></thead>

@@ -4983,13 +4983,13 @@
 </ul>
 <h4>Nasıl çizilir</h4>
 <ul>
-<li>Tüm dönüşler 0 iken belgedeki resim (<a class="term" href="#screen-layer-effects">katman efektleri</a> dahil) olduğu gibi kullanılır. Döndürülmüşken yalnızca model, katman efektleri olmadan çizilir.</li>
+<li>Tüm dönüşler 0 iken belgedeki resim (<a class="term" href="#screen-layer-effects">katman efektleri</a> dahil) olduğu gibi kullanılır. Döndürülmüşken katmanın o kareye ait efektleri yeniden çizilen modele tekrar uygulanır. Başka <a class="term" href="#screen-timeline">kareleri</a> kullanan efektler (ör. iz) ve başka katmanları okuyan <a class="term" href="#screen-script-effects">betik efektleri</a> döndürülmüş resimde eksik olabilir.</li>
 <li>Ölçek, konum, opaklık ve üst öğe diğer resim nesneleriyle aynı şekilde çalışır.</li>
 </ul>
 <h4>Kaydetme ve dışa aktarma</h4>
 <ul>
 <li>Model de <code>.chickxel-anim</code> dosyasının içinde saklanır.</li>
-<li>Unity ve Godot dışa aktarımı, dönen bir 3D nesneyi sahnenin her karesi için çizilen resimlere dönüştürür. Alt öğeleri motorda üst öğenin dönüşünü almaz (bkz. <a href="#animation-export">oyun motoruna dışa aktarma</a>).</li>
+<li>Unity ve Godot dışa aktarımı, dönen bir 3D nesneyi sahnenin her karesi için çizilen resimlere dönüştürür. Nesnenin alt öğeleri varsa konum, resim ve dönüş düğümlerine ayrılır; böylece alt öğeler motorda da onunla birlikte döner (bkz. <a href="#animation-export">oyun motoruna dışa aktarma</a>).</li>
 </ul>
 <figure class="clip"><img src="../assets/guide/animation-3d.webp" alt="Sahne: kurt kulaklı maceracının yanında bloklu civciv, Y dönüşü anahtarlarına göre yerinde tam bir tur döner" width="280" height="260" loading="lazy"></figure>
 
@@ -5168,7 +5168,7 @@
 <li>Nesne ağacı olduğu gibi korunur (üst öğeler, alt öğeler ve çizim sırası).</li>
 <li>Her resmin saydam kenar boşlukları kırpılır, aynı resimler bir kez saklanır ve hepsi tek bir atlas PNG'sine konur.</li>
 <li>Anahtarlar <a class="term" href="#screen-timeline">kare</a> kare işlenmek yerine geçiş eğrileriyle dışa aktarılır. Yalnızca motorun yeniden üretemeyeceği bir şekle sahip aralıklar kare başına bir anahtara açılır.</li>
-<li>Dönen bir 3D nesne, sahnenin her karesi için çizilen resimler olarak dışa aktarılır. Alt öğeleri motorda üst öğenin dönüşünü almaz (bkz. <a href="#animation-3d">3D nesneler</a>).</li>
+<li>Dönen bir 3D nesne, sahnenin her karesi için çizilen resimler olarak dışa aktarılır. Nesnenin alt öğeleri varsa konum, resim ve dönüş düğümlerine ayrılır; böylece alt öğeler motorda da onunla birlikte döner (bkz. <a href="#animation-3d">3D nesneler</a>).</li>
 </ul>
 <div class="table-wrap"><table>
 <thead><tr><th>Motor</th><th>Oluşturulan dosyalar</th><th>Olduğu gibi korunan <a class="term" href="#animation-timeline">geçiş eğrileri</a></th></tr></thead>

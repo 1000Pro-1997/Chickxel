@@ -1114,7 +1114,8 @@ public static class ModelRenderer
         {
             float t = p.Transmission, fresnel = 0;
             var reflect = Vector3.Zero;
-            if (p.Gloss > 0)
+            // 조명 없음은 원래 색 그대로: 하늘 반사·프레넬 없이 알파 섞기만 한다.
+            if (p.Gloss > 0 && !_s.NoLight)
             {
                 var v = Vector3.Normalize(toEye);
                 float nv = Math.Clamp(Vector3.Dot(n, v), 0, 1);

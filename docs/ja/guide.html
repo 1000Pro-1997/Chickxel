@@ -4983,13 +4983,13 @@
 </ul>
 <h4>描き方</h4>
 <ul>
-<li>回転がすべて 0 なら、ドキュメントで描いた画像（<a class="term" href="#screen-layer-effects">レイヤーエフェクト</a>込み）をそのまま使います。回している間はレイヤーエフェクトなしでモデルだけを描きます。</li>
+<li>回転がすべて 0 なら、ドキュメントで描いた画像（<a class="term" href="#screen-layer-effects">レイヤーエフェクト</a>込み）をそのまま使います。回している間は、モデルを回して描いた画像にそのレイヤーのエフェクトをその<a class="term" href="#screen-timeline">フレーム</a>のものとしてかけ直します。ほかのフレームの画像を使うエフェクト（残像など）やほかのレイヤーを見る<a class="term" href="#screen-script-effects">スクリプトエフェクト</a>は、回した画像では抜けることがあります。</li>
 <li>スケール・位置・不透明度・親は、ほかの画像オブジェクトと同じです。</li>
 </ul>
 <h4>保存とエクスポート</h4>
 <ul>
 <li>モデルも <code>.chickxel-anim</code> ファイルに一緒に保存されます。</li>
-<li>Unity・Godot へのエクスポートでは、回転する3Dオブジェクトをシーンの<a class="term" href="#screen-timeline">フレーム</a>ごとに描いた画像に固定します。そのオブジェクトの子は、エンジン上で親の回転を受けません（<a href="#animation-export">ゲームエンジンへのエクスポート</a>）。</li>
+<li>Unity・Godot へのエクスポートでは、回転する3Dオブジェクトをシーンのフレームごとに描いた画像に固定します。そのオブジェクトに子がある場合は、位置用・画像・回転用のノードに分けるので、子はエンジン上でも親と一緒に回ります（<a href="#animation-export">ゲームエンジンへのエクスポート</a>）。</li>
 </ul>
 <figure class="clip"><img src="../assets/guide/animation-3d.webp" alt="ステージ：オオカミ耳の冒険者の隣で、箱のひよこが回転 Y のキーどおりにその場で一回転する" width="280" height="260" loading="lazy"></figure>
 
@@ -5168,7 +5168,7 @@
 <li>オブジェクトのツリー（親・子・描画順）はそのまま保たれます。</li>
 <li>すべての画像は透明な余白が切り取られ、同じ画像は 1 回だけ保存されて、1 枚の<a class="term" href="#parts-export">アトラス</a> PNG にまとめられます。</li>
 <li>キーはフレームごとに<span class="nolink">ベイク</span>されず、<span class="nolink">イージング</span>ごとエクスポートされます。エンジンで再現できない形の区間だけが、フレームごとのキーに展開されます。</li>
-<li>回転する3Dオブジェクトは、シーンのフレームごとに描いた画像に固定してエクスポートします。その子はエンジン上で親の回転を受けません（<a href="#animation-3d">3Dオブジェクト</a>）。</li>
+<li>回転する3Dオブジェクトは、シーンのフレームごとに描いた画像に固定してエクスポートします。そのオブジェクトに子がある場合は、位置用・画像・回転用のノードに分けるので、子はエンジン上でも親と一緒に回ります（<a href="#animation-3d">3Dオブジェクト</a>）。</li>
 </ul>
 <div class="table-wrap"><table>
 <thead><tr><th>エンジン</th><th>作られるファイル</th><th>そのまま保たれる<span class="nolink">イージング</span></th></tr></thead>

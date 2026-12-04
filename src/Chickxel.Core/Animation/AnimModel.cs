@@ -1,5 +1,6 @@
 using System.Drawing;
 using System.Numerics;
+using Chickxel.Core.Edit;
 using Chickxel.Core.Model;
 using Chickxel.Core.Scene3D;
 
@@ -7,15 +8,16 @@ namespace Chickxel.Core.Animation;
 
 /// <summary>
 /// 3D 오브젝트의 그림 프레임 하나: 문서 프레임의 3D 변형과, 레이어 그림 왼쪽 위가 오브젝트 그림(<see cref="AnimObject.Frames"/>)에서 놓인 자리,
-/// 그 문서 프레임에서 3D 셀을 지워 안 보이는지(<paramref name="Hidden"/> — 돌려도 그리지 않음).
+/// 그 문서 프레임에서 3D 셀을 지워 안 보이는지(<paramref name="Hidden"/> — 돌려도 그리지 않음), 레이어 효과의 피벗(<paramref name="EffectPivot"/> — 레이어 그림 왼쪽 위 기준 px).
 /// </summary>
-public readonly record struct AnimModelPose(ModelTransform Transform, int X, int Y, bool Hidden = false);
+public readonly record struct AnimModelPose(ModelTransform Transform, int X, int Y, bool Hidden = false, PointF EffectPivot = default);
 
 /// <summary>
 /// 3D 레이어에서 넣어 온 오브젝트의 모델: 오브젝트 자기 회전(X·Y·Z)은 그림 평면을 기울이지 않고 모델을 그만큼 돌려 다시 그린다(픽셀이 비틀리지 않음).
+/// 돌려 그린 그림에도 그 레이어의 효과(<see cref="Effects"/>)를 문서에서처럼 그 프레임 것으로 입힌다(다른 프레임 그림·다른 레이어를 보는 효과는 돌리지 않은 원본 없이 그림).
 /// 회전이 모두 0이면 넣어 온 그림(<see cref="AnimObject.Frames"/> — 레이어 효과 포함)을 그대로 쓴다. 위치·크기·불투명도·부모는 2D 그림과 같다.
 /// </summary>
-public sealed class AnimModel(ModelObject model, Size size, IReadOnlyList<AnimModelPose> poses)
+public sealed class AnimModel(ModelObject model, Size size, IReadOnlyList<AnimModelPose> poses, IReadOnlyList<LayerEffect>? effects = null)
 {
     private const int CacheLimit = 512;
     private readonly Dictionary<(int Pose, Vector3 Rotation, float PivotX, float PivotY), (PixelImage Image, int X, int Y)> _cache = new();
@@ -23,8 +25,10 @@ public sealed class AnimModel(ModelObject model, Size size, IReadOnlyList<AnimMo
     public ModelObject Model { get; } = model;
     /// <summary>레이어 그림 크기(모델을 그리는 크기).</summary>
     public Size Size { get; } = size;
-    /// <summary>오브젝트 그림 프레임마다(같은 차례·같은 수).</summary>
+    /// <summary>오브젝트 그림 프레임마다(같은 차례·같은 수 — 문서 프레임 차례).</summary>
     public IReadOnlyList<AnimModelPose> Poses { get; } = poses;
+    /// <summary>그 레이어 자기 셀에 입히는 효과(문서의 효과 목록 그대로 — 프레임 범위·움직임은 그릴 때 그 프레임으로 맞춤).</summary>
+    public IReadOnlyList<LayerEffect> Effects { get; } = effects ?? [];
 
     /// <summary>회전이 모두 0인지(넣어 온 그림을 그대로 씀).</summary>
     public static bool IsUnrotated(Vector3 rotation) => rotation == Vector3.Zero;
@@ -44,10 +48,17 @@ public sealed class AnimModel(ModelObject model, Size size, IReadOnlyList<AnimMo
         var p = Poses[pose];
         if (p.Hidden) return (new PixelImage(1, 1), p.X, p.Y);
         var (image, m) = Model.RenderOverflow(Rotated(p, rotation, pivotX - p.X, pivotY - p.Y), Size);
+        int ex = 0, ey = 0;
+        if (LayerEffects.AnyEnabled(Effects))
+        {
+            // 그린 그림 왼쪽 위 = 레이어 그림 (−m, −m) — 효과 피벗도 그만큼 옮긴다
+            var at = LayerEffects.At(Effects, pose, Poses.Count, new PointF(p.EffectPivot.X + m, p.EffectPivot.Y + m));
+            (image, ex, ey) = LayerEffects.Render(image, at);
+        }
         var shown = image.GetOpaqueBounds();
         var result = shown.IsEmpty
             ? (new PixelImage(1, 1), p.X, p.Y)
-            : (image.Crop(shown), p.X - m + shown.X, p.Y - m + shown.Y);
+            : (image.Crop(shown), p.X - m + ex + shown.X, p.Y - m + ey + shown.Y);
         lock (_cache)
         {
             if (_cache.Count >= CacheLimit) _cache.Clear();
@@ -92,26 +103,44 @@ public sealed class AnimModel(ModelObject model, Size size, IReadOnlyList<AnimMo
 
 /// <summary>
 /// 게임 엔진 내보내기용: 돌리는 3D 오브젝트마다 장면 프레임마다 모델을 돌려 그린 그림을 그림 프레임으로 굳히고(그림 애니메이션 키가 프레임마다 고름)
-/// 자기 회전을 뺀 사본 — 엔진에서도 무대와 같은 모습. 돌리는 3D 오브젝트가 없으면 장면 그대로.
+/// 자기 회전을 뺀 사본 — 엔진에서도 무대와 같은 모습. 자식이 있으면 자식은 그대로 부모 회전을 따라 돌게 계층을 나눈다(<see cref="Bake"/>).
+/// 돌리는 3D 오브젝트가 없으면 장면 그대로.
 /// </summary>
 internal static class AnimModelBake
 {
     private static readonly AnimProperty[] Rotations = [AnimProperty.RotationX, AnimProperty.RotationY, AnimProperty.RotationZ];
+    private static readonly AnimProperty[] Scales = [AnimProperty.ScaleX, AnimProperty.ScaleY];
+    private static readonly AnimProperty[] Placement = [AnimProperty.PositionX, AnimProperty.PositionY, AnimProperty.PositionZ, AnimProperty.Opacity];
 
     public static AnimScene Baked(AnimScene scene)
     {
         if (!scene.Objects.Any(Turns)) return scene;
         var copy = scene.Clone();
         int length = Math.Max(1, scene.Length);
-        foreach (var o in copy.Objects)
-            if (Turns(o)) Bake(o, copy.Fps, length);
+        foreach (var o in copy.Objects.Where(Turns).ToList()) Bake(copy, o, copy.Fps, length);
         return copy;
     }
 
     private static bool Turns(AnimObject o) => o.Model is not null && o.Frames.Count > 0 && Rotations.Any(p => o.BaseValue(p) != 0 || o.TrackOf(p) is not null);
 
-    private static void Bake(AnimObject o, int fps, int length)
+    /// <summary>
+    /// 자식이 없으면 <paramref name="o"/>가 굳힌 그림을 갖고 회전을 뺀다. 자식이 있으면(자식은 부모의 크기 → 회전 → 위치를 받음) 셋으로 나눈다:
+    /// <paramref name="o"/>(같은 id — 위치·불투명도만, 그림 없음) 아래에 굳힌 그림과 크기를 가진 그림 오브젝트, 크기·회전을 가진 그림 없는 오브젝트(자식은 여기로)를 둔다.
+    /// 그림이 자식보다 먼저 그려지는 차례도 그대로다.
+    /// </summary>
+    private static void Bake(AnimScene scene, AnimObject o, int fps, int length)
     {
+        var children = scene.Objects.Where(c => c.ParentId == o.Id).ToList();
+        AnimObject? turn = null;
+        if (children.Count > 0)
+        {
+            turn = new AnimObject { Name = o.Name + "_Turn", ParentId = o.Id };
+            foreach (var p in Rotations.Concat(Scales))
+            {
+                if (o.Values.TryGetValue(p, out var v)) turn.Values[p] = v;
+                if (o.Tracks.TryGetValue(p, out var t)) turn.Tracks[p] = t.Clone();
+            }
+        }
         var drawn = Enumerable.Range(0, length).Select(f => o.DrawnAt(f, fps)).ToList();
         var area = drawn.Select(d => new Rectangle(d.X, d.Y, d.Image.Width, d.Image.Height)).Aggregate(Rectangle.Union);
         o.Frames.Clear();
@@ -127,13 +156,34 @@ internal static class AnimModelBake
         var clip = new AnimTrack();
         for (int f = 0; f < length; f++) clip.Set(new AnimKey(f, 0, AnimEase.Linear, new AnimClip(AnimClipKind.Frame, From: f)));
         o.Tracks[AnimProperty.Clip] = clip;
-        foreach (var p in Rotations)
+        Remove(o, Rotations);
+        o.PivotX -= area.X;
+        o.PivotY -= area.Y;
+        o.Model = null;
+        if (turn is null) return;
+
+        // 그림: 부모(o)의 피벗 자리에 크기만 갖고(위치·불투명도는 부모에서 받음)
+        var picture = o.Clone(newId: true);
+        picture.Name = o.Name + "_Picture";
+        picture.ParentId = o.Id;
+        picture.Visible = true;
+        Remove(picture, Placement);
+        // o: 위치·불투명도·보이기만 남기고 그림·크기를 뺀다
+        o.Frames.Clear();
+        o.FrameDurations.Clear();
+        o.Tracks.Remove(AnimProperty.Clip);
+        Remove(o, Scales);
+        foreach (var c in children) c.ParentId = turn.Id;
+        int at = scene.Objects.IndexOf(o);
+        scene.Objects.InsertRange(at + 1, [picture, turn]);
+    }
+
+    private static void Remove(AnimObject o, IEnumerable<AnimProperty> properties)
+    {
+        foreach (var p in properties)
         {
             o.Tracks.Remove(p);
             o.Values.Remove(p);
         }
-        o.PivotX -= area.X;
-        o.PivotY -= area.Y;
-        o.Model = null;
     }
 }

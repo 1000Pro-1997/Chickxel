@@ -1,6 +1,7 @@
 using System.Numerics;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using Chickxel.Core.Effects;
 using Chickxel.Core.IO;
 using Chickxel.Core.Model;
 using Chickxel.Core.Scene3D;
@@ -133,7 +134,7 @@ public static class AnimSceneFile
         return scene;
     }
 
-    /// <summary>3D 오브젝트의 모델: 모델 조각(<see cref="ModelObjectCodec"/>, base64), 레이어 그림 크기, 그림 프레임마다 변형·자리.</summary>
+    /// <summary>3D 오브젝트의 모델: 모델 조각(<see cref="ModelObjectCodec"/>, base64), 레이어 그림 크기, 그림 프레임마다 변형·자리·효과 피벗, 레이어 효과(<see cref="EffectCodec"/>).</summary>
     private static JsonObject ModelJson(AnimModel m) => new()
     {
         ["data"] = Convert.ToBase64String(ModelObjectCodec.ToBytes(m.Model)),
@@ -147,7 +148,9 @@ public static class AnimSceneFile
             ["rotation"] = Floats(p.Transform.Rotation),
             ["scale"] = Floats(p.Transform.Scale),
             ["hidden"] = p.Hidden ? true : null,
+            ["effectPivot"] = m.Effects.Count > 0 ? new JsonArray(p.EffectPivot.X, p.EffectPivot.Y) : null,
         })]),
+        ["effects"] = m.Effects.Count > 0 ? new JsonArray([.. m.Effects.Select(e => (JsonNode)EffectCodec.Write(e))]) : null,
     };
 
     private static JsonArray Floats(Vector3 v) => [v.X, v.Y, v.Z];
@@ -163,9 +166,11 @@ public static class AnimSceneFile
             static Vector3 V(JsonNode? a, float fallback) => a is JsonArray { Count: 3 } v
                 ? new Vector3((float?)v[0] ?? fallback, (float?)v[1] ?? fallback, (float?)v[2] ?? fallback)
                 : new Vector3(fallback);
+            static System.Drawing.PointF P(JsonNode? a) => a is JsonArray { Count: 2 } v ? new((float?)v[0] ?? 0, (float?)v[1] ?? 0) : default;
+            List<LayerEffect> effects = n["effects"] is JsonArray list ? [.. list.OfType<JsonObject>().Select(EffectCodec.Read)] : [];
             return new AnimModel(model, size, [.. poses.Select(p => new AnimModelPose(
                 new ModelTransform(V(p?["position"], 0), V(p?["rotation"], 0), V(p?["scale"], 1)).Sanitized(),
-                (int?)p?["x"] ?? 0, (int?)p?["y"] ?? 0, (bool?)p?["hidden"] ?? false))]);
+                (int?)p?["x"] ?? 0, (int?)p?["y"] ?? 0, (bool?)p?["hidden"] ?? false, P(p?["effectPivot"])))], effects);
         }
         catch (Exception ex) when (ex is InvalidDataException or FormatException or IOException)
         {

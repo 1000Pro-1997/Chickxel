@@ -300,6 +300,51 @@ public class Model3DLayerTests
     }
 
     [Fact]
+    public void Pasting_copied_frames_keeps_the_3d_object_hidden_and_its_transform()
+    {
+        using var tmp = new TempDir();
+        var (p, layer) = ProjectWithBox(BoxModel(tmp), frames: 3);
+        p.SetModelTransform(layer, 1, Turned);
+        p.EraseCels([(p.IndexOf(layer), 1)]);
+        var clip = p.CopyFrames([1]);
+
+        // 붙일 자리의 이웃 프레임(2)은 보이고 변형이 없다 — 복사한 프레임처럼 안 보이고 돌린 그대로여야 한다
+        p.PasteFrames("프레임 붙이기", clip, 3);
+
+        Assert.Equal(4, p.Frames.Count);
+        Assert.Null(p.GetCel(layer, p.Frames[3]));
+        Assert.Equal(Turned, p.GetModelTransform(layer, 3));
+        p.Undo();
+        Assert.Equal(3, p.Frames.Count);
+        Assert.Null(p.GetCel(layer, p.Frames[1]));
+    }
+
+    /// <summary>공통 빛을 쓰고 빛이 기본과 다른 3D 레이어 하나짜리 문서.</summary>
+    private static (SpriteProject Project, Layer Layer) ProjectWithOtherGlobalLight(TempDir tmp)
+    {
+        var (q, layer) = ProjectWithBox(BoxModel(tmp));
+        q.SetModelLightMode(layer, ModelLightMode.Global);
+        q.SetModelObject(layer, layer.Model! with { Render = layer.Model.Render with { LightYaw = 70, Ambient = 0.1f } }, CelSize);
+        return (q, layer);
+    }
+
+    [Fact]
+    public void Merging_documents_makes_global_light_layers_share_one_light()
+    {
+        using var tmp = new TempDir();
+        var (p, mine) = ProjectWithBox(BoxModel(tmp));
+        p.SetModelLightMode(mine, ModelLightMode.Global);
+        var (q, _) = ProjectWithOtherGlobalLight(tmp);
+
+        var merged = ProjectMerge.Merge([new MergeSource("a", p), new MergeSource("b", q)], new MergeOptions(MergeMode.Layers, 48, 48, Anchor.TopLeft, "x"));
+
+        var models = merged.Layers.Where(l => l.IsModel).ToList();
+        Assert.Equal(2, models.Count);
+        Assert.Equal(models[0].Model!.Render.LightYaw, models[1].Model!.Render.LightYaw);
+        Assert.Equal(Pixels(merged, models[0], 0), Pixels(merged, models[1], 0));
+    }
+
+    [Fact]
     public void Moving_the_pivot_keeps_the_object_in_place_and_turns_around_the_new_pivot()
     {
         using var tmp = new TempDir();

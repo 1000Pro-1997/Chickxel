@@ -126,4 +126,52 @@ public class AnimModelTests
         Assert.Equal((full.Width, full.Height), (turned.Width, turned.Height));
         Assert.Equal(full.Pixels.ToArray().Select(c => c.A > 0), turned.Pixels.ToArray().Select(c => c.A > 0));
     }
+
+    [Fact]
+    public void Rotated_model_keeps_layer_effects_and_saves_them()
+    {
+        using var tmp = new TempDir();
+        var p = new SpriteProject(48, 48);
+        var layer = p.AddModelLayer(Model3DLayerTests.BoxModel(tmp), new Size(32, 32));
+        var red = new Color32(255, 0, 0, 255);
+        p.SetLayerEffects(p.IndexOf(layer), [new ColorOverlayEffect { Color = red }]);
+        var scene = new AnimScene { Perspective = false, Objects = AnimProjectImport.FromProject(p) };
+        Box(scene).Values[AnimProperty.RotationY] = 45;
+        var turned = Render(scene);
+        Assert.True(turned.GetOpaqueBounds().Width > 4);
+        Assert.All(turned.Pixels.ToArray().Where(c => c.A > 0), c => Assert.Equal((255, 0, 0), (c.R, c.G, c.B)));
+
+        var path = tmp.File("e" + AnimSceneFile.Extension);
+        AnimSceneFile.Save(scene, path);
+        Assert.Equal(turned.Pixels.ToArray(), Render(AnimSceneFile.Load(path)).Pixels.ToArray());
+    }
+
+    [Fact]
+    public void Engine_export_keeps_children_turning_with_a_baked_model_parent()
+    {
+        using var tmp = new TempDir();
+        var scene = SceneWithBox(tmp);
+        var box = Box(scene);
+        box.Values[AnimProperty.ScaleX] = 1.5f;
+        box.Set(AnimProperty.RotationZ, 0, 0);
+        box.Set(AnimProperty.RotationZ, 90, 3);
+        var dot = new PixelImage(4, 4);
+        dot.FillRect(new Rectangle(0, 0, 4, 4), new Color32(0, 0, 255, 255));
+        var child = new AnimObject { Name = "Child", ParentId = box.Id, Frames = [dot], FrameDurations = [100], PivotX = 2, PivotY = 2 };
+        child.Values[AnimProperty.PositionX] = 14;
+        scene.Objects.Add(child);
+
+        var baked = AnimModelBake.Baked(scene);
+        Assert.DoesNotContain(baked.Objects, o => o.IsModel);
+        var bakedChild = baked.Objects.Single(o => o.Name == "Child");
+        Assert.NotNull(baked.Find(bakedChild.ParentId)!.TrackOf(AnimProperty.RotationZ));
+        for (int f = 0; f < 4; f++)
+        {
+            var want = new PixelImage(96, 96);
+            var got = new PixelImage(96, 96);
+            AnimRenderer.Render(scene, f, want, new AnimView(1, 48, 48));
+            AnimRenderer.Render(baked, f, got, new AnimView(1, 48, 48));
+            Assert.Equal(want.Pixels.ToArray(), got.Pixels.ToArray());
+        }
+    }
 }

@@ -304,4 +304,33 @@ public sealed partial class SpriteProject
             if (_cels.TryGetValue(key, out var cel)) _cels[key with { Frame = frame }] = cel.Clone();
         }
     }
+
+    /// <summary>
+    /// 프레임 <paramref name="frame"/>에서 3D 레이어 <paramref name="layer"/>를 안 보이게(셀을 지움) 하고 변형 <paramref name="pose"/>를 넣는다
+    /// (셀을 지운 칸을 복사한 프레임 붙이기 — <see cref="CelCopy.Hidden"/>, 3D가 아니게 된 레이어는 건너뜀). Edit 안에서.
+    /// </summary>
+    private void PutHiddenModel(Layer layer, Frame frame, ModelTransform pose)
+    {
+        if (!layer.IsModel) return;
+        if (pose == ModelTransform.Identity) frame.ModelPoses.Remove(layer);
+        else frame.ModelPoses[layer] = pose;
+        _cels.Remove(new CelKey(layer, frame, ActiveKey(layer)));
+    }
+
+    /// <summary>
+    /// 들어온(다른 문서에서 붙인·합친) 레이어 <paramref name="arrived"/> 중 문서 공통 빛을 쓰는 3D 레이어를 공통 빛 <paramref name="shared"/>(들어오기 전 이 문서의 것 —
+    /// null이면 들어온 첫 레이어의 빛이 공통 빛이 됨)로 바꾸고 다시 그린다(지운 — 안 보이는 — 프레임은 그대로 비워 둠).
+    /// <see cref="Edit(string, ProjectChange, Action)"/> 안에서(또는 기록 없는 새 프로젝트에) 부른다.
+    /// </summary>
+    internal void AdoptSharedLight(IEnumerable<Layer> arrived, ModelRenderSettings? shared)
+    {
+        foreach (var layer in arrived)
+        {
+            if (layer.Model is not { Render.LightMode: ModelLightMode.Global } m) continue;
+            shared ??= m.Render;
+            if (SameLight(m.Render, shared)) continue;
+            var lit = m with { Render = WithLight(m.Render, shared) };
+            PutModel(layer, lit, lit.RenderFrames(GetModelTransforms(layer), layer.PartSize));
+        }
+    }
 }

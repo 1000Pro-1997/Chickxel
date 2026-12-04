@@ -211,6 +211,17 @@ public class ModelRendererTests(ITestOutputHelper output)
         Assert.Equal(Green, img[10, 16]);
     }
 
+    [Fact]
+    public void NoLight_GlossyTranslucent_KeepsBaseColorBlendWithoutSkyReflection()
+    {
+        // 조명 없음: 매끈한 반투명 재질도 하늘 반사·프레넬 없이 원래 색으로만 섞인다.
+        var glossy = new ModelMaterial { BaseColor = new Vector4(1, 0, 0, 0.4f), AlphaMode = ModelAlphaMode.Blend, Roughness = 0 };
+        var front = Quad(Vector3.Zero, Vector3.UnitX * 0.5f, Vector3.UnitY * 0.5f, glossy);
+        var back = Quad(new Vector3(0, 0, -1), Vector3.UnitX, Vector3.UnitY, Unlit(0, 1, 0));
+        var img = Draw(new PosedMesh([front, back]), Front() with { LightMode = ModelLightMode.None });
+        Close(new Color32(170, 203, 0), img[16, 16]);
+    }
+
     [Theory]
     [InlineData(false)]
     [InlineData(true)]

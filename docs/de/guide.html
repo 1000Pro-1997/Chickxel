@@ -4983,13 +4983,13 @@
 </ul>
 <h4>Darstellung</h4>
 <ul>
-<li>Stehen alle Drehungen auf 0, wird das Bild aus dem Dokument (mit Ebeneneffekten) unverändert verwendet. Während es gedreht ist, wird nur das Modell gezeichnet, ohne <a class="term" href="#screen-layer-effects">Ebeneneffekte</a>.</li>
+<li>Stehen alle Drehungen auf 0, wird das Bild aus dem Dokument (mit Ebeneneffekten) unverändert verwendet. Während es gedreht ist, werden die <a class="term" href="#screen-layer-effects">Ebeneneffekte</a> dieses <a class="term" href="#screen-timeline">Frames</a> erneut auf das neu gezeichnete Modell angewendet. Effekte, die andere Frames nutzen (etwa Nachbild), und <a class="term" href="#screen-script-effects">Skripteffekte</a>, die andere Ebenen lesen, können im gedrehten Bild fehlen.</li>
 <li>Skalierung, Position, Deckkraft und Elternobjekt funktionieren wie bei anderen Bildobjekten.</li>
 </ul>
 <h4>Speichern und Export</h4>
 <ul>
 <li>Auch das Modell wird in der <code>.chickxel-anim</code>-Datei gespeichert.</li>
-<li>Beim Export nach Unity und Godot wird ein sich drehendes 3D-Objekt zu Bildern gebacken, die für jeden Szenen-<a class="term" href="#screen-timeline">Frame</a> gezeichnet werden. Seine Kinder übernehmen in der Engine nicht die Drehung des Elternobjekts (siehe <a href="#animation-export">Export in eine Game-Engine</a>).</li>
+<li>Beim Export nach Unity und Godot wird ein sich drehendes 3D-Objekt zu Bildern gebacken, die für jeden Szenen-Frame gezeichnet werden. Hat das Objekt Kinder, wird es in einen Positions-, einen Bild- und einen Dreh-Knoten aufgeteilt, sodass sich die Kinder auch in der Engine mitdrehen (siehe <a href="#animation-export">Export in eine Game-Engine</a>).</li>
 </ul>
 <figure class="clip"><img src="../assets/guide/animation-3d.webp" alt="Die Bühne: neben der Abenteurerin mit Wolfsohren dreht sich das Klötzchen-Küken gemäß seinen Keys für die Y-Drehung einmal ganz um sich selbst" width="280" height="260" loading="lazy"></figure>
 
@@ -5168,7 +5168,7 @@
 <li>Der Objektbaum bleibt unverändert erhalten (Eltern, Kinder und Zeichenreihenfolge).</li>
 <li>Jedes Bild wird um transparente Ränder beschnitten, identische Bilder werden nur einmal gespeichert, und alle kommen in einen einzigen Atlas-PNG.</li>
 <li>Keys werden mit ihren Easings exportiert, statt pro Frame gebacken zu werden. Nur Abschnitte mit einer Form, die die Engine nicht nachbilden kann, werden in einen Key pro Frame aufgelöst.</li>
-<li>Ein sich drehendes 3D-Objekt wird als Bilder exportiert, die für jeden Szenen-Frame gezeichnet werden. Seine Kinder übernehmen in der Engine nicht die Drehung des Elternobjekts (siehe <a href="#animation-3d">3D-Objekte</a>).</li>
+<li>Ein sich drehendes 3D-Objekt wird als Bilder exportiert, die für jeden Szenen-Frame gezeichnet werden. Hat das Objekt Kinder, wird es in einen Positions-, einen Bild- und einen Dreh-Knoten aufgeteilt, sodass sich die Kinder auch in der Engine mitdrehen (siehe <a href="#animation-3d">3D-Objekte</a>).</li>
 </ul>
 <div class="table-wrap"><table>
 <thead><tr><th>Engine</th><th>Erstellte Dateien</th><th>Unverändert übernommene Easings</th></tr></thead>

@@ -44,6 +44,13 @@ public sealed class CelCopy
 
     /// <summary>3D 오브젝트 레이어 셀이면 그 모델과 그 프레임의 변형(붙이면 받는 3D 레이어의 그 프레임이 이 변형이 됨), 아니면 null.</summary>
     internal (Scene3D.ModelObject Model, Scene3D.ModelTransform Pose)? ModelPose { get; init; }
+
+    /// <summary>3D 레이어의 셀을 지운(안 보이는) 칸의 사본인지(프레임 복사 — 그림 없이 변형만, 붙인 프레임에서도 안 보임).</summary>
+    internal bool Hidden { get; private init; }
+
+    /// <summary>셀을 지운 3D 칸의 사본(<see cref="Hidden"/>): 모델 <paramref name="model"/>과 그 프레임 변형 <paramref name="pose"/>.</summary>
+    internal static CelCopy HiddenModel(Scene3D.ModelObject model, Scene3D.ModelTransform pose)
+        => new(new PixelImage(1, 1), null, -1, null) { ModelPose = (model, pose), Hidden = true };
 }
 
 // 링크된 셀: 같은 레이어(같은 스킨)의 여러 프레임 셀이 그림 하나(같은 PixelImage)를 같이 쓴다.

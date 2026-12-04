@@ -4983,13 +4983,13 @@
 </ul>
 <h4>Rendu</h4>
 <ul>
-<li>Quand toutes les rotations sont à 0, l'<span class="nolink">image</span> du document (<a class="term" href="#screen-layer-effects">effets de calque</a> compris) est utilisée telle quelle. Pendant la rotation, seul le modèle est dessiné, sans effets de calque.</li>
+<li>Quand toutes les rotations sont à 0, l'<span class="nolink">image</span> du document (<a class="term" href="#screen-layer-effects">effets de calque</a> compris) est utilisée telle quelle. Pendant la rotation, les effets du calque pour cette <a class="term" href="#screen-timeline">frame</a> sont réappliqués au modèle redessiné. Les effets qui utilisent d'autres frames (comme la traînée) et les <a class="term" href="#screen-script-effects">effets de script</a> qui lisent d'autres calques peuvent manquer sur l'<span class="nolink">image</span> tournée.</li>
 <li>L'échelle, la position, l'opacité et le parent fonctionnent comme pour les autres objets <span class="nolink">image</span>.</li>
 </ul>
 <h4>Enregistrement et export</h4>
 <ul>
 <li>Le modèle est lui aussi stocké dans le fichier <code>.chickxel-anim</code>.</li>
-<li>L'export vers Unity et Godot fige un objet 3D qui tourne en <span class="nolink">images</span> dessinées pour chaque <a class="term" href="#screen-timeline">frame</a> de la scène. Ses enfants ne reçoivent pas la rotation du parent dans le moteur (voir <a href="#animation-export">export vers un moteur de jeu</a>).</li>
+<li>L'export vers Unity et Godot fige un objet 3D qui tourne en <span class="nolink">images</span> dessinées pour chaque frame de la scène. Si l'objet a des enfants, il est divisé en un nœud de placement, un nœud d'<span class="nolink">image</span> et un nœud de rotation, pour que les enfants tournent toujours avec lui dans le moteur (voir <a href="#animation-export">export vers un moteur de jeu</a>).</li>
 </ul>
 <figure class="clip"><img src="../assets/guide/animation-3d.webp" alt="La scène : à côté de l'aventurière aux oreilles de loup, le poussin en cubes fait un tour complet sur place selon ses clés de rotation Y" width="280" height="260" loading="lazy"></figure>
 
@@ -5168,7 +5168,7 @@
 <li>L'arborescence d'objets est conservée telle quelle (parents, enfants et ordre de dessin).</li>
 <li>Chaque <span class="nolink">image</span> est débarrassée de ses marges transparentes, les <span class="nolink">images</span> identiques ne sont stockées qu'une fois, et toutes vont dans un seul atlas PNG.</li>
 <li>Les clés sont exportées avec leurs interpolations au lieu d'être converties frame par frame. Seuls les segments dont la forme ne peut pas être reproduite par le moteur sont développés en une clé par frame.</li>
-<li>Un objet 3D qui tourne est exporté figé en <span class="nolink">images</span> dessinées pour chaque frame de la scène. Ses enfants ne reçoivent pas la rotation du parent dans le moteur (voir <a href="#animation-3d">Objets 3D</a>).</li>
+<li>Un objet 3D qui tourne est exporté figé en <span class="nolink">images</span> dessinées pour chaque frame de la scène. Si l'objet a des enfants, il est divisé en un nœud de placement, un nœud d'<span class="nolink">image</span> et un nœud de rotation, pour que les enfants tournent toujours avec lui dans le moteur (voir <a href="#animation-3d">Objets 3D</a>).</li>
 </ul>
 <div class="table-wrap"><table>
 <thead><tr><th>Moteur</th><th>Fichiers créés</th><th>Interpolations conservées telles quelles</th></tr></thead>

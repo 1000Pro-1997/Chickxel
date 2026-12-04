@@ -4983,13 +4983,13 @@
 </ul>
 <h4>繪製方式</h4>
 <ul>
-<li>旋轉全為 0 時，直接使用文件中繪製的圖片（含<a class="term" href="#screen-layer-effects">圖層效果</a>）。旋轉期間只繪製模型，不含圖層效果。</li>
+<li>旋轉全為 0 時，直接使用文件中繪製的圖片（含<a class="term" href="#screen-layer-effects">圖層效果</a>）。旋轉期間，會把該圖層在這一<a class="term" href="#screen-timeline">格</a>的效果重新套用到旋轉後重繪的模型圖片上。使用其他<a class="term" href="#screen-timeline">影格</a>圖片的效果（如殘影）和讀取其他圖層的<a class="term" href="#screen-script-effects">腳本效果</a>，在旋轉後的圖片中可能缺少。</li>
 <li><a class="term" href="#screen-top-bar">縮放</a>、位置、不透明度與父物件，都與其他圖片物件相同。</li>
 </ul>
 <h4>儲存與匯出</h4>
 <ul>
 <li>模型也會一併儲存在 <code>.chickxel-anim</code> 檔案中。</li>
-<li><a class="term" href="#screen-export">匯出</a>到 Unity、Godot 時，旋轉的 3D 物件會固定成依場景每個<a class="term" href="#screen-timeline">影格</a>繪製的圖片。該物件的子物件在引擎中不會繼承父物件的旋轉（請參閱<a href="#animation-export">匯出到遊戲引擎</a>）。</li>
+<li><a class="term" href="#screen-export">匯出</a>到 Unity、Godot 時，旋轉的 3D 物件會固定成依場景每個影格繪製的圖片。若該物件有子物件，會拆成位置節點、圖片節點和旋轉節點，子物件在引擎中仍會跟著父物件旋轉（請參閱<a href="#animation-export">匯出到遊戲引擎</a>）。</li>
 </ul>
 <figure class="clip"><img src="../assets/guide/animation-3d.webp" alt="舞台：狼耳冒險者旁邊，方塊小雞依旋轉 Y 關鍵影格在原地轉一整圈" width="280" height="260" loading="lazy"></figure>
 
@@ -5168,7 +5168,7 @@
 <li>物件樹會原樣保留（父物件、子物件與繪製順序）。</li>
 <li>每張圖片都會裁掉透明邊距，相同的圖片只儲存一次，全部放進一張圖集 PNG。</li>
 <li>關鍵影格會連同<span class="nolink">緩動</span>一起<span class="nolink">匯出</span>，而不是逐<span class="nolink">格</span>烘焙。只有引擎無法重現其形狀的區段，才會展開為逐<span class="nolink">格</span>關鍵影格。</li>
-<li>旋轉的 3D 物件會固定成依場景每個影格繪製的圖片<span class="nolink">匯出</span>。其子物件在引擎中不會繼承父物件的旋轉（請參閱<a href="#animation-3d">3D 物件</a>）。</li>
+<li>旋轉的 3D 物件會固定成依場景每個影格繪製的圖片<span class="nolink">匯出</span>。若該物件有子物件，會拆成位置節點、圖片節點和旋轉節點，子物件在引擎中仍會跟著父物件旋轉（請參閱<a href="#animation-3d">3D 物件</a>）。</li>
 </ul>
 <div class="table-wrap"><table>
 <thead><tr><th>引擎</th><th>建立的檔案</th><th>原樣保留的<span class="nolink">緩動</span></th></tr></thead>

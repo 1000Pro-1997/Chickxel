@@ -4983,13 +4983,13 @@
 </ul>
 <h4>그리는 방식</h4>
 <ul>
-<li>회전이 모두 0이면 문서에서 그린 그림(<a class="term" href="#screen-layer-effects">레이어 효과</a> 포함)을 그대로 씁니다. 돌린 동안은 레이어 효과 없이 모델만 그립니다.</li>
+<li>회전이 모두 0이면 문서에서 그린 그림(<a class="term" href="#screen-layer-effects">레이어 효과</a> 포함)을 그대로 씁니다. 돌린 동안은 모델을 돌려 그린 그림에 그 레이어의 효과를 그 <a class="term" href="#screen-timeline">프레임</a> 것으로 다시 입힙니다. 다른 프레임 그림을 쓰는 효과(잔상 등)와 다른 레이어를 보는 <a class="term" href="#screen-script-effects">스크립트 효과</a>는 돌린 그림에서 빠질 수 있습니다.</li>
 <li>크기·위치·불투명도·부모는 다른 그림 오브젝트와 같습니다.</li>
 </ul>
 <h4>저장과 내보내기</h4>
 <ul>
 <li><code>.chickxel-anim</code> 파일에 모델도 함께 담깁니다.</li>
-<li>Unity·Godot 내보내기는 도는 3D 오브젝트를 장면 <a class="term" href="#screen-timeline">프레임</a>마다 그린 그림으로 굳힙니다. 그 오브젝트의 자식은 엔진에서 부모의 회전을 받지 않습니다(<a href="#animation-export">게임 엔진으로 내보내기</a>).</li>
+<li>Unity·Godot 내보내기는 도는 3D 오브젝트를 장면 프레임마다 그린 그림으로 굳힙니다. 그 오브젝트에 자식이 있으면 위치용·그림·회전용 노드로 나눠, 자식은 엔진에서도 부모를 따라 돕니다(<a href="#animation-export">게임 엔진으로 내보내기</a>).</li>
 </ul>
 <figure class="clip"><img src="assets/guide/animation-3d.webp" alt="늑대귀 모험가 옆에서 상자 병아리가 회전 Y 키대로 제자리에서 한 바퀴 도는 무대" width="280" height="260" loading="lazy"></figure>
 
@@ -5168,7 +5168,7 @@
 <li>오브젝트 나무를 그대로 옮깁니다(부모·자식, 그리는 차례).</li>
 <li>모든 그림은 투명한 둘레를 잘라 내고, 같은 그림은 한 번만 담아 아틀라스 PNG 한 장으로 묶습니다.</li>
 <li>키는 프레임마다 굽지 않고 <a class="term" href="#animation-timeline">바뀌는 모양</a>까지 그대로 옮깁니다. 엔진이 그대로 따라 할 수 없는 모양의 구간만 프레임마다 키로 풀어 넣습니다.</li>
-<li>도는 3D 오브젝트는 장면 프레임마다 그린 그림으로 굳혀 내보냅니다. 그 자식은 엔진에서 부모의 회전을 받지 않습니다(<a href="#animation-3d">3D 오브젝트</a>).</li>
+<li>도는 3D 오브젝트는 장면 프레임마다 그린 그림으로 굳혀 내보냅니다. 그 오브젝트에 자식이 있으면 위치용·그림·회전용 노드로 나눠, 자식은 엔진에서도 부모를 따라 돕니다(<a href="#animation-3d">3D 오브젝트</a>).</li>
 </ul>
 <div class="table-wrap"><table>
 <thead><tr><th>엔진</th><th>만드는 파일</th><th>그대로 옮기는 모양</th></tr></thead>
