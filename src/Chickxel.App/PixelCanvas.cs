@@ -31,7 +31,7 @@ public sealed partial class PixelCanvas : Control
     public static readonly int[] ZoomLevels = [1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 64];
 
     private enum DragMode { None, Pan, Stroke, Shape, Gradient, Fill, Picker, Marquee, Lasso, MoveSelection, MoveLayer, MoveText, Pivot, Arrange, Slice,
-        TransformMove, TransformScale, TransformMargin, TransformImageMove, TransformRotate, TransformPivot, CanvasResizeEdge, CanvasResizeMove,
+        TransformMove, TransformScale, TransformMargin, TransformImageMove, TransformRotate, TransformPivot, TransformGizmo, CanvasResizeEdge, CanvasResizeMove,
         TextCreate, TextSelect, TextResize, TextMoveBox, Tile, CurvePen, CurvePenHandle, Box, Model3D }
 
     /// <summary>변형 모드에서 화면 위치가 가리키는 것.</summary>
@@ -78,8 +78,6 @@ public sealed partial class PixelCanvas : Control
     private static readonly IBrush TransformCelBrush = AppTheme.Brush(TransformCelColor);
     private static readonly IBrush TransformLayerBrush = AppTheme.Brush(TransformLayerColor);
     private static readonly IPen TransformHandlePen = AppTheme.Pen(Color.FromArgb(230, 20, 12, 0), 1);
-    private static readonly IPen TransformCelPivotPen = AppTheme.Pen(TransformCelColor, 1.5);
-    private static readonly IPen TransformLayerPivotPen = AppTheme.Pen(TransformLayerColor, 1.5);
     /// <summary>캔버스 크기 모드: 새 캔버스 테두리(하늘색 점선)와 흰 손잡이 — 변형 모드(색으로 채운 작은 손잡이)와 구별된다.</summary>
     private static readonly IPen CanvasResizePen = AppTheme.Pen(Color.FromRgb(60, 210, 255), 1.5, new ImmutableDashStyle([5.0, 3.0], 0));
     private static readonly IBrush CanvasResizeHandleBrush = AppTheme.Brush(Colors.White);
@@ -2698,6 +2696,9 @@ public sealed partial class PixelCanvas : Control
             case DragMode.TransformPivot:
                 DragTransform(loc);
                 break;
+            case DragMode.TransformGizmo:
+                DragTransformGizmo(loc);
+                break;
             case DragMode.CanvasResizeEdge:
             case DragMode.CanvasResizeMove:
                 DragCanvasResize(loc);
@@ -2853,6 +2854,7 @@ public sealed partial class PixelCanvas : Control
             case DragMode.TransformImageMove:
             case DragMode.TransformRotate:
             case DragMode.TransformPivot:
+            case DragMode.TransformGizmo:
             case DragMode.CanvasResizeEdge:
             case DragMode.CanvasResizeMove:
                 UpdateCursor(ScreenToPixel(location));
@@ -3967,14 +3969,8 @@ public sealed partial class PixelCanvas : Control
             if (margin) g.DrawGeometry(brush, TransformHandlePen, OutwardArrow(at, h.X - center.X, h.Y - center.Y));
             else g.DrawRectangle(brush, TransformHandlePen, new Rect(at.X - 3.5, at.Y - 3.5, 7, 7));
         }
-        var (px, py) = _ctx.TransformPivot;
-        var pv = ImageToScreen(px, py);
-        var pivotPen = layer ? TransformLayerPivotPen : TransformCelPivotPen;
-        const double r = 4.5;
-        g.DrawEllipse(null, PivotBackPen, pv, r, r);
-        g.DrawEllipse(null, pivotPen, pv, r, r);
-        g.DrawLine(pivotPen, new Avalonia.Point(pv.X - r - 3, pv.Y), new Avalonia.Point(pv.X + r + 3, pv.Y));
-        g.DrawLine(pivotPen, new Avalonia.Point(pv.X, pv.Y - r - 3), new Avalonia.Point(pv.X, pv.Y + r + 3));
+        // 회전 중심: 크기 손잡이(애니메이션 무대와 같은 공용 손잡이 — 가운데 네모가 회전 중심 자리)
+        DrawTransformGizmo(g, p);
     }
 
     /// <summary>화면 위치가 가리키는 변형 동작: 손잡이(크기·자유 변형·여백) → 회전 중심 → 안쪽(옮기기) → 바깥 띠(회전) 순.</summary>
@@ -4018,6 +4014,7 @@ public sealed partial class PixelCanvas : Control
     /// <summary>변형 모드 커서: 손잡이는 화면에서의 방향에 맞는 크기 조절 화살표(Ctrl(⌘)을 누르는 동안은 자유 변형 = 화살표), 안쪽은 옮기기, 바깥 띠는 회전.</summary>
     private Cursor TransformCursor(Point screen)
     {
+        if (TransformGizmoCursor(screen) is { } gizmo) return gizmo;
         var (kind, hx, hy) = TransformHitAt(screen);
         switch (kind)
         {
@@ -4056,6 +4053,8 @@ public sealed partial class PixelCanvas : Control
         var box = _ctx.TransformBox!.Value;
         _tfStart = _ctx.TransformParams;
         _tfStartImg = ScreenToImageF(screen);
+        // 회전 중심의 크기 손잡이(X·Y 막대 끝 네모, 가운데 네모)가 상자 손잡이보다 먼저
+        if (button == MouseButton.Left && BeginTransformGizmo(screen, clickCount)) return true;
         if (button == MouseButton.Right)
         {
             switch (kind)
