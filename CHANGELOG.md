@@ -4,6 +4,10 @@ When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This 
 
 ## 미배포
 
+### macOS file windows follow the app language
+- Open and save windows on macOS (buttons, sidebar) now appear in the language chosen in Settings instead of always in Korean.
+- Changing the language in Settings changes these windows too after the app restarts. Dates and numbers inside them still follow the system region.
+
 ### 3D layers turn in 3D in Animation
 - In Animation, an object brought in from a 3D layer turns its model when you rotate it on X, Y or Z, instead of tilting a flat picture. At zero rotation it shows the picture from the document as before.
 - Saved animations keep the model, and Unity and Godot exports bake the turning model into one picture per frame.

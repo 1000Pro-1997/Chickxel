@@ -134,6 +134,7 @@ static class Program
         if (App.Args.Activation is { } activation && AppActivation.TryForward(activation)) return 0;
         Platform.MigrateLegacyFolders();
         ApplyLanguage();
+        Platform.SetMacSystemLanguage(Localization.UiLanguage.Current);
         int exitCode = CrashGuard.Run(BuildAvaloniaApp(), args);
         // 백그라운드에서 쓰던 설정이 끝나기를 기다린다(다시 띄울 새 앱이 마지막 설정을 읽게).
         AppSettings.Flush();

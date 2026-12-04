@@ -19,7 +19,22 @@
   <key>CFBundleShortVersionString</key>
   <string>@VERSION@</string>
   <key>CFBundleDevelopmentRegion</key>
-  <string>ko</string>
+  <string>en</string>
+  <!-- 앱이 옮긴 언어. macOS 기본 창(열기·저장 창의 단추·사이드바 등)은 이 가운데서 언어를 고른다(publish.sh가 빈 .lproj 폴더도 만듦). -->
+  <key>CFBundleLocalizations</key>
+  <array>
+    <string>en</string>
+    <string>ko</string>
+    <string>zh-Hans</string>
+    <string>zh-Hant</string>
+    <string>ja</string>
+    <string>es</string>
+    <string>pt-BR</string>
+    <string>de</string>
+    <string>fr</string>
+    <string>ru</string>
+    <string>tr</string>
+  </array>
   <key>LSMinimumSystemVersion</key>
   <string>12.0</string>
   <key>LSApplicationCategoryType</key>

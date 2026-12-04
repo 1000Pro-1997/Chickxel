@@ -119,6 +119,44 @@ public static class Platform
         }
     }
 
+    // ───────────── macOS 기본 창 언어 ─────────────
+
+    private const string CoreFoundation = "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation";
+    private const uint Utf8 = 0x08000100; // kCFStringEncodingUTF8
+
+    [DllImport(CoreFoundation)]
+    private static extern IntPtr CFStringCreateWithCString(IntPtr allocator, string text, uint encoding);
+
+    [DllImport(CoreFoundation)]
+    private static extern IntPtr CFArrayCreate(IntPtr allocator, IntPtr[] values, nint count, IntPtr callbacks);
+
+    [DllImport(CoreFoundation)]
+    private static extern void CFPreferencesSetAppValue(IntPtr key, IntPtr value, IntPtr application);
+
+    [DllImport(CoreFoundation)]
+    private static extern void CFRelease(IntPtr value);
+
+    /// <summary>
+    /// macOS가 그리는 창(열기·저장 창의 단추·사이드바, 메뉴의 기본 항목)을 앱 화면 언어 <paramref name="code"/>로 띄운다.
+    /// 이 앱의 AppleLanguages를 [그 언어, 영어]로 정하므로 AppKit이 뜨기 전(Avalonia 시작 전)에 부른다. 날짜·숫자 형식(지역)은 그대로.
+    /// Info.plist의 CFBundleLocalizations에 없는 언어는 영어로 뜬다.
+    /// </summary>
+    public static void SetMacSystemLanguage(string code)
+    {
+        if (!IsMac) return;
+        string[] languages = string.Equals(code, UiLanguage.English, StringComparison.OrdinalIgnoreCase) ? [code] : [code, UiLanguage.English];
+        var cf = NativeLibrary.Load(CoreFoundation);
+        var callbacks = NativeLibrary.GetExport(cf, "kCFTypeArrayCallBacks");
+        var application = Marshal.ReadIntPtr(NativeLibrary.GetExport(cf, "kCFPreferencesCurrentApplication"));
+        var items = languages.Select(l => CFStringCreateWithCString(IntPtr.Zero, l, Utf8)).ToArray();
+        var array = CFArrayCreate(IntPtr.Zero, items, items.Length, callbacks);
+        var key = CFStringCreateWithCString(IntPtr.Zero, "AppleLanguages", Utf8);
+        CFPreferencesSetAppValue(key, array, application);
+        CFRelease(key);
+        CFRelease(array);
+        foreach (var item in items) CFRelease(item);
+    }
+
     // ───────────── 커서 옮기기(숫자 상자 끌기에서 화면 끝 넘기기) ─────────────
 
     private const string CoreGraphics = "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics";
