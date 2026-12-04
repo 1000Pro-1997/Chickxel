@@ -132,4 +132,27 @@ public class ScriptTranslationTests
         Assert.Null(ScriptDeclarationEdit.SetTranslation("effect({ name: 'x', translations: T, render() {} });", "en", new ScriptTranslation("X", null, labels)));
         Assert.Null(ScriptDeclarationEdit.SetTranslation("effect({ name: 'x', render( {} });", "en", new ScriptTranslation("X", null, labels)));
     }
+
+    [Fact]
+    public void TranslationCheck_ListsEveryAppLanguageMissingNameDescriptionOrLabels()
+    {
+        static string Entry(string name, bool labels = true) =>
+            $"{{ name: \"{name}\", description: \"d\"" + (labels ? ", labels: { mode: \"m\", \"mode.a\": \"a\", \"group:Look\": \"g\" }" : "") + " }";
+        string Source(string translations) => $$"""
+            effect({
+              name: "Glow", description: "Glows.", language: "en",
+              translations: { {{translations}} },
+              settings: [{ key: "mode", label: "Mode", type: "choice", group: "Look", choices: [{ value: "a", label: "A" }], default: "a" }],
+              render(img, ctx, s) {},
+            });
+            """;
+        string all = string.Join(", ", new[] { "ko", "ja", "\"zh-Hans\"", "\"zh-Hant\"", "es", "fr", "de", "\"pt-BR\"", "ru", "tr" }.Select(c => c + ": " + Entry("n")));
+        var complete = ScriptEffectProgram.Parse(Source(all)).Program!;
+        Assert.Empty(ScriptTranslationCheck.Missing(complete));
+
+        // pt는 pt-BR을 채우고, zh-Hant는 zh-Hans를 채우지 않으며, 설정 이름이 빠진 언어는 그 키를 알린다
+        string partial = all.Replace("\"pt-BR\"", "pt").Replace("\"zh-Hans\": " + Entry("n") + ", ", "").Replace("fr: " + Entry("n"), "fr: " + Entry("n", labels: false));
+        var missing = ScriptTranslationCheck.Missing(ScriptEffectProgram.Parse(Source(partial)).Program!);
+        Assert.Equal(["zh-Hans: no translation", "fr: missing labels mode, mode.a, group:Look"], missing);
+    }
 }

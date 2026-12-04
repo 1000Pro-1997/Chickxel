@@ -99,7 +99,7 @@ public sealed partial class PixelTools
             $"preview frame (the declared previewFrames, default {AssetPreview.PackageFrames}; with previewEndChick the last frame shows that chick; with previewMotion the chick moves by that offset each frame; " +
             "previewEndOffset, previewPivot and previewEndPivot move the end chick and each frame's pivot) with the declared default settings. Returns each problem (where, line and column) or the number of runs and the slowest frame, " +
             "plus the execution path and gradient hints: color settings that stay one flat color when the user picks a gradient (it renders each color setting with a sample gradient and compares). " +
-            "Gradient hints are recommendations, not problems; follow them unless the effect really needs one flat color. Fails if the Effect Maker is closed or has no script open.",
+            "Gradient hints are recommendations, not problems; follow them unless the effect really needs one flat color. Missing translations (any app language without name, description or a labels entry) make the check fail: add them. Fails if the Effect Maker is closed or has no script open.",
             new JsonObject());
         yield return Tool("list_script_effects",
             "List the user's script effects: the ones the user made and the ones received from the online store or files (id, name, description, origin mine/received, " +
@@ -274,7 +274,7 @@ public sealed partial class PixelTools
         var scene = maker.Scene;
         string text = UiStrings.FormatAi_Maker_Set(name: program.Name) + "\n" + PathText(program.ExecutionPath);
         if (RunError(program, effect, program.PreviewChick, scene) is { } error) text += "\n" + UiStrings.FormatAi_Script_RunError(error: ErrorLine(error));
-        text += GradientHintText(ScriptGradientCheck.Static(program).Select(h => h.Message));
+        text += TranslationText(program) + GradientHintText(ScriptGradientCheck.Static(program).Select(h => h.Message));
         return ImageResult(PreviewStrip([effect], PreviewChicks.Load(program.PreviewChick), program.PreviewFrames, scene, AssetPreview.EndChick(program.PreviewEndChick),
             program.PreviewMotion, program.PreviewPlacement), text);
     }
@@ -306,6 +306,14 @@ public sealed partial class PixelTools
         return list.Count == 0 ? "" : "\n" + UiStrings.Ai_Script_GradientHints + "\n" + string.Join("\n", list.Select(h => "- " + h));
     }
 
+    /// <summary>빠진 번역 줄들(머리 줄 + 언어마다 한 줄, 앞에 줄바꿈 — 모델이 읽음, 영어). 다 번역했으면 빈 글.</summary>
+    private static string TranslationText(ScriptEffectProgram program) => TranslationText(ScriptTranslationCheck.Missing(program));
+
+    private static string TranslationText(IReadOnlyList<string> missing)
+        => missing.Count == 0 ? ""
+            : "\nMissing translations (required, fix them now): every app language other than the declared language needs name, description and every labels entry in translations ("
+              + string.Join(", ", ScriptTranslationCheck.AppLanguages) + ").\n" + string.Join("\n", missing.Select(line => "- " + line));
+
     /// <summary>효과 만들기의 검증(검증 단추와 같음)을 돌려 결과를 글로. 검증은 작업 스레드에서 돌고 결과는 창의 상태 칸에도 보인다.</summary>
     private static async Task<JsonObject> CheckEffectMakerAsync()
     {
@@ -320,7 +328,9 @@ public sealed partial class PixelTools
             lines.AddRange(result.Problems.Select(p => p.Where is { } where ? $"{where} {ErrorLine(p.Error)}" : ErrorLine(p.Error)));
         }
         if (result.Path is { } path) lines.Add(PathText(path));
-        return TextResult(string.Join("\n", lines) + GradientHintText(result.Hints), isError: result.Problems.Count > 0);
+        // 앱의 모든 언어 번역은 꼭 해야 한다(빠지면 검증 실패로 알림)
+        var missing = ScriptEffectProgram.Parse(maker.Source).Program is { } program ? ScriptTranslationCheck.Missing(program) : [];
+        return TextResult(string.Join("\n", lines) + TranslationText(missing) + GradientHintText(result.Hints), isError: result.Problems.Count > 0 || missing.Count > 0);
     }
 
     /// <summary>실행 경로(모델이 읽음 — 영어): 빠른 경로, 또는 Jint로 도는 까닭과 줄.</summary>
@@ -378,7 +388,7 @@ public sealed partial class PixelTools
         var effect = (ScriptEffect)p.Layers[index].Effects[position];
         string text = UiStrings.FormatAi_Script_Written(tool: tool, name: program.Name, effect: position, layer: index);
         if (RunError(program, effect, program.PreviewChick) is { } error) text += "\n" + UiStrings.FormatAi_Script_RunError(error: ErrorLine(error));
-        text += GradientHintText(ScriptGradientCheck.Static(program).Select(h => h.Message));
+        text += TranslationText(program) + GradientHintText(ScriptGradientCheck.Static(program).Select(h => h.Message));
         text += "\n" + EffectsJson(p, index).ToJsonString(JsonOptions);
         return ImageResult(PreviewStrip([effect], PreviewChicks.Load(program.PreviewChick), program.PreviewFrames, null, AssetPreview.EndChick(program.PreviewEndChick),
             program.PreviewMotion, program.PreviewPlacement), text);
