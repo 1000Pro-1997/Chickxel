@@ -739,7 +739,7 @@ public sealed partial class EditorContext : IDisposable
             project.History.Changed += OnUndoChanged;
         }
         ProjectReplaced?.Invoke(this, EventArgs.Empty);
-        CurrentChanged?.Invoke(this, EventArgs.Empty);
+        RaiseCurrentChanged();
         UndoChanged?.Invoke(this, EventArgs.Empty);
         ViewChanged?.Invoke(this, EventArgs.Empty);
     }
@@ -774,8 +774,23 @@ public sealed partial class EditorContext : IDisposable
             _selectionStrokeOpen = false;
         }
         ProjectChanged?.Invoke(this, e);
-        if (currentChanged) CurrentChanged?.Invoke(this, EventArgs.Empty);
+        // 같은 레이어의 종류가 바뀌면(3D 레이어 → 픽셀 레이어, 실행취소로 되돌림 등) 도구 막대·도구 설정이 그 종류의 도구로 바뀌게
+        if (currentChanged) RaiseCurrentChanged();
+        else if ((IsModelSelected, IsTilemapSelected) != _layerMode)
+        {
+            _layerMode = (IsModelSelected, IsTilemapSelected);
+            ToolChanged?.Invoke(this, EventArgs.Empty);
+        }
         ViewChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    /// <summary>현재 레이어를 바꿀 때 본 그 레이어의 종류(3D·타일맵) — 프로젝트가 바뀌어 같은 레이어의 종류가 바뀌었는지 알려고.</summary>
+    private (bool Model, bool Tilemap) _layerMode;
+
+    private void RaiseCurrentChanged()
+    {
+        _layerMode = (IsModelSelected, IsTilemapSelected);
+        CurrentChanged?.Invoke(this, EventArgs.Empty);
     }
 
     /// <summary>
@@ -807,7 +822,7 @@ public sealed partial class EditorContext : IDisposable
         _frame = frame;
         _canvasSize = CurrentCanvasSize;
         if (keepLayerTransform) RebaseLayerTransform(p);
-        CurrentChanged?.Invoke(this, EventArgs.Empty);
+        RaiseCurrentChanged();
         ViewChanged?.Invoke(this, EventArgs.Empty);
     }
 
@@ -823,7 +838,7 @@ public sealed partial class EditorContext : IDisposable
         {
             if (ReferenceEquals(_selectedTag, value)) return;
             _selectedTag = value;
-            CurrentChanged?.Invoke(this, EventArgs.Empty);
+            RaiseCurrentChanged();
             ViewChanged?.Invoke(this, EventArgs.Empty);
         }
     }

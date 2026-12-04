@@ -144,11 +144,15 @@ public sealed partial class SpriteProject
     private static List<(int Layer, int Frame)> BlockCels(IReadOnlyList<int> rowLayers, IReadOnlyList<int> frames)
         => [.. rowLayers.Distinct().SelectMany(l => frames.Select(f => (l, f)))];
 
-    /// <summary>칸들의 셀을 비운다(타일맵은 건너뜀). <see cref="Edit(string, ProjectChange, Action)"/> 안에서 부른다.</summary>
+    /// <summary>칸들의 셀을 비운다(타일맵은 건너뜀, 3D 레이어는 그 프레임에서 안 보이게 — 변형은 그대로). <see cref="Edit(string, ProjectChange, Action)"/> 안에서 부른다.</summary>
     private void ClearCels(IEnumerable<(int Layer, int Frame)> cels)
     {
         foreach (var (l, f) in cels)
-            if (!_layers[l].IsTilemap && !IsCelEmpty(l, f)) SetCel(l, f, null);
+        {
+            if (_layers[l].IsTilemap || IsCelEmpty(l, f)) continue;
+            if (_layers[l].IsModel) _cels.Remove(new CelKey(_layers[l], _frames[f], ActiveKey(_layers[l])));
+            else SetCel(l, f, null);
+        }
     }
 
     /// <summary>
@@ -181,9 +185,12 @@ public sealed partial class SpriteProject
         return written;
     }
 
-    /// <summary>셀 사본을 레이어에 놓을 수 있는지: 일반 레이어는 크기가 달라도(캔버스 밖 그림으로 남음), 그 밖은 셀 크기가 같아야 한다.</summary>
+    /// <summary>
+    /// 셀 사본을 레이어에 놓을 수 있는지: 일반 레이어는 크기가 달라도(캔버스 밖 그림으로 남음), 3D 레이어는 3D 셀 사본이면(크기가 달라도 다시 그림),
+    /// 그 밖은 셀 크기가 같아야 한다.
+    /// </summary>
     private bool FitsCel(Layer target, CelCopy cel)
-        => target.Kind == LayerKind.Normal || cel.Image.Size == CelSize(target);
+        => target.IsModel ? cel.ModelPose is not null : target.Kind == LayerKind.Normal || cel.Image.Size == CelSize(target);
 
     /// <summary>복사한 효과를 효과 목록 끝에 붙일 모양으로: 맨 앞 효과는 앞 효과에 맞춰 자르기(<see cref="LayerEffect.ClipToPrevious"/>)를 끈다(붙일 자리의 앞 효과가 다르므로).</summary>
     public static LayerEffect[] EffectsForPaste(IReadOnlyList<LayerEffect> effects)

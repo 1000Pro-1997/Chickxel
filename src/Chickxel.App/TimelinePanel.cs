@@ -471,7 +471,10 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
         if (P is not { } p) return;
         int from = p.PreviousCelFrame(layer, frame);
         if (from < 0 || p.GetCel(layer, from) is not { } cel) return;
-        _ctx.Structural(() => p.PlaceCel(layer, frame, cel.Clone(), UiStrings.S_TimelinePanel_CopyCelFromPrevious_8B15F7626C));
+        // 3D 레이어는 그림이 아니라 그 프레임의 변형째(붙여넣기와 같음)
+        if (p.Layers[layer].IsModel)
+            _ctx.Structural(() => p.PasteCels([(layer, frame, p.CopyCels(p.Layers[layer], [from], links: false)[0])], UiStrings.S_TimelinePanel_CopyCelFromPrevious_8B15F7626C));
+        else _ctx.Structural(() => p.PlaceCel(layer, frame, cel.Clone(), UiStrings.S_TimelinePanel_CopyCelFromPrevious_8B15F7626C));
         _ctx.SetCurrent(layer, frame);
     }
 
@@ -3130,6 +3133,7 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
                     return;
                 }
                 g.FillRectangle(f == cur ? AppTheme.HoverBrush : AppTheme.PanelBrush, r);
+                if (p.Layers[l].IsModel) g.FillRectangle(AppTheme.ModelRowBrush, r);
                 if (CellTint(l, f) is { } tint) g.FillRectangle(tint, r);
                 if (!_thumbnails)
                 {
@@ -3553,6 +3557,7 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
                 bool shown = l >= 0 && p.IsLayerVisible(l);
                 var r = new Rect(0, y, NameW, CellH);
                 g.FillRectangle(l == curLayer ? AppTheme.HoverBrush : AppTheme.PanelBrush, r);
+                if (layer.IsModel) g.FillRectangle(AppTheme.ModelRowBrush, r);
                 if (_kind == SelKind.Layers && _selLayers.Contains(layer)) g.FillRectangle(RangeBrush, r);
                 g.DrawLine(BorderPen, new Avalonia.Point(0, y + CellH - 0.5), new Avalonia.Point(NameW, y + CellH - 0.5));
                 VectorIcons.Draw(g, layer.Visible ? VectorIcon.Eye : VectorIcon.EyeOff, new Rect(2, y, 22, CellH), 15,
@@ -3571,7 +3576,7 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
                         shown ? AppTheme.TextBrush : AppTheme.DimTextBrush);
                 if (layer.IsModel)
                     VectorIcons.Draw(g, VectorIcon.Cube, new Rect(NameLeft(layer) - ModelIconW, y, ModelIconW - 2, CellH), 13,
-                        shown ? AppTheme.TextBrush : AppTheme.DimTextBrush);
+                        shown ? AppTheme.ModelIconBrush : AppTheme.DimTextBrush);
                 int nameX = NameLeft(layer), right = NameW - 2;
                 // 스킨 칩(스킨이 둘 이상일 때)은 이름 칸 오른쪽 끝(같은 열), 레이어 크기 글자는 그 왼쪽.
                 if (SkinChip(layer, right - 2) is { W: > 0 } chip)

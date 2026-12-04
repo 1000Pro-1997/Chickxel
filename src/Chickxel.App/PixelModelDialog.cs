@@ -101,7 +101,7 @@ public sealed partial class PixelModelDialog : DialogBase, IWorkspaceUndo
     private bool _lightBack;
     private readonly DispatcherTimer _spinTimer;
     /// <summary>미리보기의 픽셀 다듬기·외곽선(3D 모델 가져오기와 같은 설정 — '3D로 그리기'로 넘기면 가져오기 창도 이 값으로 시작).</summary>
-    private readonly ComboBox _smooth, _outlineObjects, _outlineColorMode;
+    private readonly ComboBox _smooth, _outlineObjects, _outlineColorMode, _lightMode;
     private readonly NumericUpDown _colorCount, _crease, _colorEdge, _outlineWidth, _darken;
     private readonly CheckBox _hardAlpha, _outer, _outside, _inner, _creaseOn, _colorEdgeOn;
     private readonly Button _outlineColor;
@@ -375,7 +375,7 @@ public sealed partial class PixelModelDialog : DialogBase, IWorkspaceUndo
         };
         _preview.LightMoved += (x, y) =>
         {
-            ModelImportDialog.ModelPreview.MoveSun(x, y, ref _lightFraction, ref _lightTurn);
+            ModelOrbitGizmo.MoveSun(x, y, ref _lightFraction, ref _lightTurn);
             PlaceLight();
         };
         _preview.LightDepthMoved += degrees =>
@@ -416,6 +416,12 @@ public sealed partial class PixelModelDialog : DialogBase, IWorkspaceUndo
         // 왼쪽 칸 아래: 3D 모델 가져오기와 같은 픽셀 다듬기·외곽선(접을 수 있음)
         var look = s_lastLook;
         _smooth = Ui.Combo(120, UiStrings.Model_SmoothOff, "2×2", "4×4", "8×8").Tip(UiStrings.Model_SmoothTip);
+        // 빛 쓰는 방식(순서 = ModelLightMode 값 순서) — 3D 레이어로 넣거나 반영하면 그 레이어의 빛 방식이 된다
+        _lightMode = Ui.Combo(0, UiStrings.Model3D_LightOwn, UiStrings.Model3D_LightGlobal, UiStrings.Model3D_LightNone).Tip(UiStrings.Model3D_LightModeTip);
+        // 좁은 왼쪽 칸에서 글이 잘리지 않게 칸 폭만큼
+        _lightMode.Width = double.NaN;
+        _lightMode.HorizontalAlignment = HorizontalAlignment.Stretch;
+        _lightMode.SelectedIndex = (int)look.LightMode;
         _smooth.SelectedIndex = Math.Max(0, Array.IndexOf(SmoothLevels, look.Supersample));
         _colorCount = Ui.Num(0, 64, look.Colors, 60).Presets(0, 4, 8, 12, 16, 24, 32).Tip(UiStrings.Model_ColorsTip);
         _hardAlpha = Ui.Check(UiStrings.Model_HardAlpha, look.HardAlpha).Tip(UiStrings.Model_HardAlphaTip);
@@ -436,7 +442,7 @@ public sealed partial class PixelModelDialog : DialogBase, IWorkspaceUndo
         _outlineColor = Ui.Button("", (_, _) => Dispatcher.UIThread.Post(PickOutlineColor)).Tip(UiStrings.Model_OutlineColorPick);
         SetOutlineColor(look.OutlineColor);
         _darken = Ui.Num(0, 100, (decimal)Math.Round(look.OutlineDarken * 100), 60, increment: 5).Unit("%").Tip(UiStrings.Model_OutlineDarkenTip);
-        foreach (var c in new[] { _smooth, _outlineObjects, _outlineColorMode }) c.SelectionChanged += (_, _) => LookChanged();
+        foreach (var c in new[] { _smooth, _outlineObjects, _outlineColorMode, _lightMode }) c.SelectionChanged += (_, _) => LookChanged();
         foreach (var n in new[] { _colorCount, _crease, _colorEdge, _outlineWidth, _darken }) n.ValueChanged += (_, _) => LookChanged();
         foreach (var c in new[] { _hardAlpha, _outer, _outside, _inner, _creaseOn, _colorEdgeOn }) c.IsCheckedChanged += (_, _) => LookChanged();
         // 왼쪽 칸(좁음)에 넣으므로 한 줄에 다 안 들어가는 것은 줄을 바꿔 늘어놓는다
@@ -454,8 +460,9 @@ public sealed partial class PixelModelDialog : DialogBase, IWorkspaceUndo
             (UiStrings.Model_OutlineObjects, _outlineObjects),
             (UiStrings.Model_OutlineSurface, Flow(Ui.Row(_creaseOn, _crease), Ui.Row(_colorEdgeOn, _colorEdge))),
             (UiStrings.Model_OutlineLook, Flow(Ui.Row(Ui.Label(UiStrings.Model_OutlineWidth), _outlineWidth), Ui.Row(_outlineColorMode, _outlineColor), _darken)))));
-        // 픽셀 다듬기·외곽선은 왼쪽 칸의 생략한 면 아래(이름 칸 폭은 이 두 상자끼리만 맞춤 — 크기 상자 이름 칸이 넓어지지 않게)
-        var lookBoxes = new StackPanel { Spacing = 2, Children = { tidyBox, outlineBox } };
+        var lightBox = Ui.Foldable(Ui.Group(UiStrings.Model_GroupLight, Rows((UiStrings.Model3D_LightMode, _lightMode))));
+        // 빛·픽셀 다듬기·외곽선은 왼쪽 칸의 생략한 면 아래(이름 칸 폭은 이 상자들끼리만 맞춤 — 크기 상자 이름 칸이 넓어지지 않게)
+        var lookBoxes = new StackPanel { Spacing = 2, Children = { lightBox, tidyBox, outlineBox } };
         Grid.SetIsSharedSizeScope(lookBoxes, true);
         left.Children.Add(lookBoxes);
         SyncLook();
@@ -482,9 +489,8 @@ public sealed partial class PixelModelDialog : DialogBase, IWorkspaceUndo
         // 왼쪽 칸은 내용(크기 칸·외곽선 줄)이 좁아지면 잘리므로 최소 폭을 둔다
         _layout.LeftColumn.MinWidth = 220;
         _layout.RightColumn.MinWidth = 360;
-        // 지난번에 접어 둔 칸은 접힌 채로(최소 폭을 정한 뒤 — 펼 때 되돌림)
+        // 지난번에 접어 둔 왼쪽 칸은 접힌 채로(최소 폭을 정한 뒤 — 펼 때 되돌림). 팔레트 칸은 늘 펼친 채로 연다.
         if (App.Settings.PixelModelLeftHidden) _layout.SetLeftShown(false);
-        if (App.Settings.PixelModelPaletteHidden) _layout.SetPaletteShown(false);
         SyncFoldButtons();
         var root = (DockPanel)Content!;
         root.Children.Remove((Control)Body.Parent!);
@@ -538,7 +544,6 @@ public sealed partial class PixelModelDialog : DialogBase, IWorkspaceUndo
             var sizes = _layout.Sizes;
             App.Settings.PixelModelLayout = [sizes.Left, sizes.Palette, sizes.Right, sizes.Bottom, sizes.Preview];
             App.Settings.PixelModelLeftHidden = !_layout.LeftShown;
-            App.Settings.PixelModelPaletteHidden = !_layout.PaletteShown;
             _canvasesWindow?.Close();
             // 창마다 만든 편집 상태: 문서를 내려놓고 정적 알림·타이머를 뗀다(닫힌 창이 남아 다시 그리지 않게)
             _ctx.Dispose();
@@ -561,6 +566,14 @@ public sealed partial class PixelModelDialog : DialogBase, IWorkspaceUndo
         OkButton.Width = double.NaN;
         OkButton.MinWidth = 90;
     }
+
+    /// <summary>빛 쓰는 방식(3D 레이어를 다시 열 때 그 레이어 것으로 시작).</summary>
+    public ModelLightMode LightMode
+    {
+        get => (ModelLightMode)Math.Max(0, _lightMode.SelectedIndex);
+        set => _lightMode.SelectedIndex = (int)value;
+    }
+
     /// <summary>만들기의 편집 상태와 색 패널(메인 편집기와 색·최근 색·팔레트를 실시간으로 맞출 때 — MainForm.LinkColors).</summary>
     internal EditorContext EditorContext => _ctx;
     internal ColorPanel ColorPanel => _colors;
@@ -1682,7 +1695,7 @@ public sealed partial class PixelModelDialog : DialogBase, IWorkspaceUndo
     /// <summary>빛을 단면 자리 쪽으로 둔다(3D 모델 가져오기와 같은 계산 — 방향이 없으면 그대로).</summary>
     private void PlaceLight()
     {
-        if (ModelImportDialog.ModelPreview.LightAngles(_lightPlane, _lightFraction, _lightTurn) is { } light)
+        if (ModelOrbitGizmo.LightAngles(_lightPlane, _lightFraction, _lightTurn) is { } light)
             (_lightYaw, _lightPitch, _lightBack) = light;
         RenderPreview();
     }
@@ -1711,6 +1724,7 @@ public sealed partial class PixelModelDialog : DialogBase, IWorkspaceUndo
         LightYaw = (float)_lightYaw,
         LightPitch = (float)_lightPitch,
         LightBack = _lightBack,
+        LightMode = LightMode,
         Ambient = 0.5f,
         LightStrength = 0.7f,
         ShadeSteps = 0,
@@ -1781,6 +1795,7 @@ public sealed partial class PixelModelDialog : DialogBase, IWorkspaceUndo
         var fit = _fit;
         var look = Look;
         _preview.SetOrientation(look);
+        _preview.ShowLight = look.LightMode != ModelLightMode.None;
         // '3D 원본'이면 같은 각도·빛으로 미리보기 칸 크기에 맞춰 부드럽게(겹쳐 그리는 테두리도 이 설정으로 비춤)
         bool smooth = _smoothView.IsChecked == true;
         var settings = smooth ? ModelImportDialog.OriginalSettings(look, PreviewSide, 4) : look;

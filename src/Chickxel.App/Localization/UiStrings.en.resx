@@ -5607,21 +5607,32 @@ A canvas you leave empty (auto), or an empty row, follows another side face draw
   <data name="Model3D_ToolRotate" xml:space="preserve"><value>3D Rotate</value></data>
   <data name="Model3D_ToolScale" xml:space="preserve"><value>3D Scale</value></data>
   <data name="Model3D_ToolMoveHint" xml:space="preserve"><value>Drag the X (red), Y (green) or Z (blue) arrow to move along that axis only, or the center square or empty space to move in the screen plane. Shift = the axis closest to the drag. Right button cancels.</value></data>
-  <data name="Model3D_ToolRotateHint" xml:space="preserve"><value>Drag the Y ring sideways to turn around the vertical axis, the X ring up or down to tip around the horizontal axis, and the outer Z ring around to roll on screen. Drag outside the rings to rotate freely. Shift = 15° steps. Right button cancels.</value></data>
+  <data name="Model3D_ToolRotateHint" xml:space="preserve"><value>Drag the Y ring sideways to turn around the vertical axis, the X ring up or down to tip around the horizontal axis, and the outer Z ring around to roll on screen. Drag outside the rings to rotate freely. Click an axis end at the bottom left to view from that side, or drag the sun or the Front–Back bar to move the light. Shift = 15° steps. Right button cancels.</value></data>
   <data name="Model3D_ToolScaleHint" xml:space="preserve"><value>Drag the X (red), Y (green) or Z (blue) square handle to stretch along that model axis only, or the center square or empty space to scale evenly (outward, right or up = bigger). Right button cancels.</value></data>
   <data name="Model3D_ToolPivot" xml:space="preserve"><value>3D Pivot</value></data>
-  <data name="Model3D_ToolPivotHint" xml:space="preserve"><value>Drag to move the pivot for rotating and scaling (the object stays put; the same in every frame). X, Y or Z arrow = that axis only, center square or empty space = screen plane. Right button cancels.</value></data>
+  <data name="Model3D_ToolPivotHint" xml:space="preserve"><value>Drag to move the pivot for rotating and scaling (the object stays put; the same in every frame). X, Y or Z arrow = that axis only, center square or empty space = screen plane. Shift = the axis closest to the drag direction. Right button cancels.</value></data>
   <data name="Model3D_OptionsTitle" xml:space="preserve"><value>3D object (this frame)</value></data>
-  <data name="Model3D_OptionsInfo" xml:space="preserve"><value>A 3D object layer has its own position, rotation and scale in every frame (frames in between aren't filled in). Dragging with the 3D tools on the canvas or editing the numbers here redraws only the current frame. The result is composited and exported as 2D pixels. To paint pixels, right-click the layer and convert it to a pixel layer; to paint the model or change the render settings, press '3D settings…'.</value></data>
+  <data name="Model3D_OptionsInfo" xml:space="preserve"><value>A 3D object layer has its own position, rotation and scale in every frame (frames in between aren't filled in). Dragging with the 3D tools on the canvas or editing the numbers here redraws the frames chosen in Apply to. The result is composited and exported as 2D pixels. To paint pixels, right-click the layer and convert it to a pixel layer; to paint the model or change the render settings, press '3D settings…'.</value></data>
   <data name="Model3D_Position" xml:space="preserve"><value>Position</value></data>
   <data name="Model3D_Rotation" xml:space="preserve"><value>Rotation</value></data>
   <data name="Model3D_Scale" xml:space="preserve"><value>Scale</value></data>
   <data name="Model3D_Pivot" xml:space="preserve"><value>Pivot</value></data>
   <data name="Model3D_PivotTip" xml:space="preserve"><value>Pivot for rotating and scaling (offset from the model's center, in world units). The same in every frame; changing it leaves the object in place. On the canvas, drag it with the 3D Pivot tool.</value></data>
   <data name="Model3D_ResetTransform" xml:space="preserve"><value>Reset</value></data>
-  <data name="Model3D_ResetTransformTip" xml:space="preserve"><value>Resets this frame's position, rotation and scale.</value></data>
+  <data name="Model3D_ResetTransformTip" xml:space="preserve"><value>Resets position, rotation and scale in the frames chosen in Apply to.</value></data>
   <data name="Model3D_CopyPrevious" xml:space="preserve"><value>From previous frame</value></data>
-  <data name="Model3D_CopyPreviousTip" xml:space="preserve"><value>Copies the previous frame's position, rotation and scale into this frame (handy for moving step by step).</value></data>
+  <data name="Model3D_CopyPreviousTip" xml:space="preserve"><value>Copies the previous frame's position, rotation and scale into the frames chosen in Apply to (handy for moving step by step).</value></data>
+  <data name="Model3D_Scope" xml:space="preserve"><value>Apply to</value></data>
+  <data name="Model3D_ScopeCurrent" xml:space="preserve"><value>This frame only</value></data>
+  <data name="Model3D_ScopeAll" xml:space="preserve"><value>All frames</value></data>
+  <data name="Model3D_ScopeFromHere" xml:space="preserve"><value>This frame to the end</value></data>
+  <data name="Model3D_ScopeUpToHere" xml:space="preserve"><value>Start to this frame</value></data>
+  <data name="Model3D_ScopeTip" xml:space="preserve"><value>Which frames change when you edit the numbers, drag with a 3D tool on the canvas, or press Reset or From previous frame. Typing a number puts that value into those frames; dragging adds the same amount to each frame so the motion is kept. The pivot is always the same in every frame.</value></data>
+  <data name="Model3D_LightMode" xml:space="preserve"><value>Light mode</value></data>
+  <data name="Model3D_LightOwn" xml:space="preserve"><value>This layer's light</value></data>
+  <data name="Model3D_LightGlobal" xml:space="preserve"><value>Shared document light</value></data>
+  <data name="Model3D_LightNone" xml:space="preserve"><value>No light (original colors)</value></data>
+  <data name="Model3D_LightModeTip" xml:space="preserve"><value>This layer's light: each layer has its own light. Shared document light: 3D layers set to this share one light direction and brightness (change it on one layer and they all change; choosing it takes the existing shared light). No light: draws the original material and texture colors without shading. Changing this redraws every frame.</value></data>
   <data name="Model3D_Settings" xml:space="preserve"><value>3D settings…</value></data>
   <data name="Model3D_SettingsTip" xml:space="preserve"><value>Reopens this layer's 3D model: camera, light, pixel tidy-up, outline and size (and painting and shape for Pixel-to-3D models). Applying redraws every frame.</value></data>
   <data name="Model3D_AddLayerButton" xml:space="preserve"><value>Add as 3D layer</value></data>

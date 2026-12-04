@@ -1,7 +1,9 @@
+using System.Numerics;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Chickxel.Core.IO;
 using Chickxel.Core.Model;
+using Chickxel.Core.Scene3D;
 
 namespace Chickxel.Core.Animation;
 
@@ -49,6 +51,7 @@ public static class AnimSceneFile
                 ["name"] = o.Name,
                 ["parent"] = o.ParentId,
                 ["source"] = o.Source,
+                ["model"] = o.Model is { } model ? ModelJson(model) : null,
                 ["visible"] = o.Visible ? null : false,
                 ["pivotX"] = o.PivotX,
                 ["pivotY"] = o.PivotY,
@@ -121,12 +124,53 @@ public static class AnimSceneFile
                                 p == AnimProperty.Clip ? ParseClip(k["c"]) : null));
                     if (track.Keys.Count > 0) o.Tracks[p] = track;
                 }
+            if (node["model"] is JsonObject modelNode) o.Model = ParseModel(modelNode, o.Frames.Count);
             scene.Objects.Add(o);
         }
         // 없는 부모·고리를 이루는 부모는 끊는다
         foreach (var o in scene.Objects)
             if (o.ParentId is not null && (scene.Find(o.ParentId) is not { } parent || !scene.CanParent(o, parent))) o.ParentId = null;
         return scene;
+    }
+
+    /// <summary>3D 오브젝트의 모델: 모델 조각(<see cref="ModelObjectCodec"/>, base64), 레이어 그림 크기, 그림 프레임마다 변형·자리.</summary>
+    private static JsonObject ModelJson(AnimModel m) => new()
+    {
+        ["data"] = Convert.ToBase64String(ModelObjectCodec.ToBytes(m.Model)),
+        ["width"] = m.Size.Width,
+        ["height"] = m.Size.Height,
+        ["poses"] = new JsonArray([.. m.Poses.Select(p => (JsonNode)new JsonObject
+        {
+            ["x"] = p.X,
+            ["y"] = p.Y,
+            ["position"] = Floats(p.Transform.Position),
+            ["rotation"] = Floats(p.Transform.Rotation),
+            ["scale"] = Floats(p.Transform.Scale),
+            ["hidden"] = p.Hidden ? true : null,
+        })]),
+    };
+
+    private static JsonArray Floats(Vector3 v) => [v.X, v.Y, v.Z];
+
+    /// <summary>읽지 못하거나 자세 수가 그림 프레임 수와 다르면 null(넣어 온 그림만 쓰는 오브젝트로).</summary>
+    private static AnimModel? ParseModel(JsonObject n, int frames)
+    {
+        try
+        {
+            if ((string?)n["data"] is not { } data || n["poses"] is not JsonArray poses || poses.Count != frames || frames == 0) return null;
+            var model = ModelObjectCodec.FromBytes(Convert.FromBase64String(data));
+            var size = new System.Drawing.Size(Math.Max(1, (int?)n["width"] ?? 1), Math.Max(1, (int?)n["height"] ?? 1));
+            static Vector3 V(JsonNode? a, float fallback) => a is JsonArray { Count: 3 } v
+                ? new Vector3((float?)v[0] ?? fallback, (float?)v[1] ?? fallback, (float?)v[2] ?? fallback)
+                : new Vector3(fallback);
+            return new AnimModel(model, size, [.. poses.Select(p => new AnimModelPose(
+                new ModelTransform(V(p?["position"], 0), V(p?["rotation"], 0), V(p?["scale"], 1)).Sanitized(),
+                (int?)p?["x"] ?? 0, (int?)p?["y"] ?? 0, (bool?)p?["hidden"] ?? false))]);
+        }
+        catch (Exception ex) when (ex is InvalidDataException or FormatException or IOException)
+        {
+            return null;
+        }
     }
 
     /// <summary>그림 애니메이션 키가 틀 것(기본값인 칸은 적지 않음).</summary>

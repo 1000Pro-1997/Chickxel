@@ -294,10 +294,13 @@ public static partial class ProjectIO
                 }
             }
         }
-        // 타일셋·맵은 바뀌지 않는 값이라 같이 쓴다.
+        // 타일셋·맵·3D 모델은 바뀌지 않는 값이라 같이 쓴다(프레임 변형은 ToDto → FromDto로 옮겨짐).
         foreach (var tileset in project.AllTilesets) copy.PutTilesetRaw(tileset);
         for (int li = 0; li < project.Layers.Count; li++)
+        {
             if (project.Layers[li].Tiles is { } tiles) fileLayers[li].Tiles = tiles;
+            if (project.Layers[li].Model is { } model) fileLayers[li].Model = model;
+        }
         // 셀 복사는 새 메모리를 처음 건드리는 비용이 커서 여러 코어로 나눈다(부르는 쪽은 UI 스레드). 링크된 셀(같은 그림)은 사본도 하나를 같이 쓴다.
         var firstOf = new int[cels.Count];
         var seen = new Dictionary<PixelImage, int>(ReferenceEqualityComparer.Instance);

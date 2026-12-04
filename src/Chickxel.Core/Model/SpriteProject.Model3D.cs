@@ -33,6 +33,7 @@ public sealed partial class SpriteProject
     /// <summary>
     /// 3D 오브젝트 레이어를 최상위 맨 위(또는 <paramref name="index"/> 자리)에 넣는다: 크기 <paramref name="size"/>, 자리는 안 주면 캔버스 가운데,
     /// 모든 프레임이 변형 없이(<see cref="ModelTransform.Identity"/>) 같은 그림 <paramref name="image"/>(null이면 여기서 그림)로 시작한다.
+    /// 문서 공통 빛을 쓰면 같은 방식의 다른 3D 레이어도 이 빛으로 다시 그린다(같은 단계).
     /// </summary>
     public Layer AddModelLayer(ModelObject model, Size size, PixelImage? image = null, string? name = null, Point? offset = null, int? index = null)
     {
@@ -48,12 +49,42 @@ public sealed partial class SpriteProject
             PartOffset = offset ?? new Point((_width - size.Width) / 2, (_height - size.Height) / 2),
             Model = model,
         };
+        var others = SharedLightUpdates(layer, model.Render);
         Edit(DomainStrings.Model3D_AddLayer, ProjectChange.Layers | ProjectChange.Pixels, () =>
         {
             _layers.Insert(at, layer);
             for (int f = 0; f < _frames.Count; f++) _cels[new CelKey(layer, _frames[f], null)] = f == 0 ? image : image.Clone();
+            foreach (var (other, m, otherImages) in others) PutModel(other, m, otherImages);
         });
         return layer;
+    }
+
+    /// <summary>
+    /// <paramref name="render"/>가 문서 공통 빛을 쓰면, 같은 방식의 다른 3D 레이어(<paramref name="self"/> 빼고) 중 빛이 다른 것을 그 빛으로 바꾼 모델과
+    /// 다시 그린 그림(프레임 차례). Edit 밖에서 부르고 결과는 Edit 안에서 <see cref="PutModel"/>로 넣는다.
+    /// </summary>
+    private List<(Layer Layer, ModelObject Model, PixelImage[] Images)> SharedLightUpdates(Layer self, ModelRenderSettings render)
+    {
+        var others = new List<(Layer, ModelObject, PixelImage[])>();
+        if (render.LightMode != ModelLightMode.Global) return others;
+        foreach (var other in _layers)
+        {
+            if (ReferenceEquals(other, self) || other.Model is not { Render.LightMode: ModelLightMode.Global } m || SameLight(m.Render, render)) continue;
+            var lit = m with { Render = WithLight(m.Render, render) };
+            others.Add((other, lit, lit.RenderFrames(GetModelTransforms(other), other.PartSize)));
+        }
+        return others;
+    }
+
+    /// <summary>모델과 다시 그린 그림을 넣는다(지운 — 안 보이는 — 프레임은 그대로 비워 둠). Edit 안에서.</summary>
+    private void PutModel(Layer target, ModelObject model, IReadOnlyList<PixelImage> frames)
+    {
+        target.Model = model;
+        for (int f = 0; f < _frames.Count; f++)
+        {
+            var key = new CelKey(target, _frames[f], ActiveKey(target));
+            if (_cels.ContainsKey(key)) _cels[key] = frames[f];
+        }
     }
 
     /// <summary>
@@ -90,42 +121,60 @@ public sealed partial class SpriteProject
     }
 
     /// <summary>
-    /// 프레임 하나의 변형을 바꾼다(실행취소 한 단계). 그 모습이 레이어 밖으로 나가면 레이어를 그만큼 넓히고(오브젝트는 제자리·제 픽셀 크기 —
-    /// <see cref="ModelObject.Expand"/>) 모든 프레임을 새 크기로 다시 그린다 — 2D 그림처럼 밖으로 나가도 잘리지 않게. 레이어를 줄이지는 않는다.
+    /// 프레임 여러 개의 변형을 바꾼다(실행취소 한 단계 — 도구 설정의 '적용할 프레임'). 바뀐 모습이 레이어 밖으로 나가면 레이어를 그만큼 넓히고
+    /// (오브젝트는 제자리·제 픽셀 크기 — <see cref="ModelObject.Expand"/>) 모든 프레임을 새 크기로 다시 그린다 — 2D 그림처럼 밖으로 나가도 잘리지 않게.
+    /// 레이어를 줄이지는 않는다. 셀을 지운(안 보이는) 프레임은 변형만 바꾸고 비워 두되, <paramref name="shown"/> 프레임(지금 고치는 프레임)은 보이게 그린다.
     /// </summary>
-    public void SetModelTransformFitted(Layer layer, int frameIndex, ModelTransform transform, string? label = null)
+    public void SetModelTransformsFitted(Layer layer, IReadOnlyList<(int Frame, ModelTransform Transform)> changes, int shown, string? label = null)
     {
         RequireModelLayer(layer);
-        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual((uint)frameIndex, (uint)_frames.Count, nameof(frameIndex));
+        foreach (var (f, _) in changes) ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual((uint)f, (uint)_frames.Count, nameof(changes));
+        if (changes.Count == 0) return;
         var model = layer.Model!;
         var size = layer.PartSize;
-        var t = transform.Sanitized();
-        var area = model.FitArea(t, size);
-        if (area == new Rectangle(Point.Empty, size))
+        var list = changes.Select(c => (c.Frame, Transform: c.Transform.Sanitized())).ToList();
+        var whole = new Rectangle(Point.Empty, size);
+        var area = whole;
+        foreach (var (_, t) in list) area = Rectangle.Union(area, model.FitArea(t, size));
+        // 붙이기 전 모습으로: 그림이 있는(보이는) 프레임과 지금 고치는 프레임만 그린다
+        var visible = Enumerable.Range(0, _frames.Count).Where(f => f == shown || _cels.ContainsKey(new CelKey(layer, _frames[f], ActiveKey(layer)))).ToHashSet();
+        _modelPreview = null;
+        if (area == whole)
         {
-            SetModelTransforms(layer, [(frameIndex, t, model.RenderFrame(t, size))], label);
+            var drawn = list.Where(c => visible.Contains(c.Frame)).ToList();
+            var images = model.RenderFrames([.. drawn.Select(c => c.Transform)], size);
+            Edit(label ?? DomainStrings.Model3D_Transform, ProjectChange.Layers | ProjectChange.Pixels, () =>
+            {
+                foreach (var (f, t) in list) SetPose(_frames[f], t);
+                for (int i = 0; i < drawn.Count; i++) _cels[new CelKey(layer, _frames[drawn[i].Frame], ActiveKey(layer))] = images[i];
+            });
             return;
         }
         var grown = model.Expand(size, area);
         var transforms = GetModelTransforms(layer);
-        transforms[frameIndex] = t;
-        var images = grown.RenderFrames(transforms, area.Size);
-        _modelPreview = null;
+        foreach (var (f, t) in list) transforms[f] = t;
+        var all = grown.RenderFrames(transforms, area.Size);
         Edit(label ?? DomainStrings.Model3D_Transform, ProjectChange.Layers | ProjectChange.Pixels, () =>
         {
             layer.Model = grown;
             layer.PartOffset = new Point(layer.PartOffset.X + area.X, layer.PartOffset.Y + area.Y);
             layer.PartSize = area.Size;
-            var frame = _frames[frameIndex];
+            foreach (var (f, t) in list) SetPose(_frames[f], t);
+            // 지운(안 보이는) 프레임은 그대로 비워 둔다
+            foreach (int f in visible) _cels[new CelKey(layer, _frames[f], ActiveKey(layer))] = all[f];
+        });
+
+        void SetPose(Frame frame, ModelTransform t)
+        {
             if (t == ModelTransform.Identity) frame.ModelPoses.Remove(layer);
             else frame.ModelPoses[layer] = t;
-            for (int f = 0; f < _frames.Count; f++) _cels[new CelKey(layer, _frames[f], ActiveKey(layer))] = images[f];
-        });
+        }
     }
 
     /// <summary>
     /// 모델·그리기 설정·크기를 바꾸고 모든 프레임을 다시 그린 그림 <paramref name="images"/>(프레임 차례, 크기 = <paramref name="size"/>, null이면 여기서 그림)로 바꾼다
-    /// (실행취소 한 단계). 크기가 바뀌면 레이어 가운데가 제자리에 남는다. 프레임 변형은 그대로.
+    /// (실행취소 한 단계, 지운 — 안 보이는 — 프레임은 그대로 비워 둠). 크기가 바뀌면 레이어 가운데가 제자리에 남는다. 프레임 변형은 그대로.
+    /// 문서 공통 빛(<see cref="ModelLightMode.Global"/>)을 쓰면 같은 방식의 다른 3D 레이어도 이 빛으로 다시 그린다(같은 단계).
     /// </summary>
     public void SetModelObject(Layer layer, ModelObject model, Size size, IReadOnlyList<PixelImage>? images = null, string? label = null)
     {
@@ -135,6 +184,7 @@ public sealed partial class SpriteProject
         images ??= model.RenderFrames(GetModelTransforms(layer), size);
         if (images.Count != _frames.Count) throw new ArgumentException(null, nameof(images));
         foreach (var image in images) RequireSize(image, size);
+        var others = SharedLightUpdates(layer, model.Render);
         _modelPreview = null;
         Edit(label ?? DomainStrings.Model3D_ChangeModel, ProjectChange.Layers | ProjectChange.Pixels, () =>
         {
@@ -144,10 +194,41 @@ public sealed partial class SpriteProject
                 layer.PartOffset = new Point(layer.PartOffset.X + (old.Width - size.Width) / 2, layer.PartOffset.Y + (old.Height - size.Height) / 2);
                 layer.PartSize = size;
             }
-            layer.Model = model;
-            for (int f = 0; f < _frames.Count; f++) _cels[new CelKey(layer, _frames[f], ActiveKey(layer))] = images[f];
+            PutModel(layer, model, images);
+            foreach (var (other, m, otherImages) in others) PutModel(other, m, otherImages);
         });
     }
+
+    /// <summary>문서 공통 빛(<see cref="ModelLightMode.Global"/>을 쓰는 첫 3D 레이어의 그리기 설정 — <paramref name="except"/>는 빼고), 없으면 null.</summary>
+    public ModelRenderSettings? GlobalModelLight(Layer? except = null)
+        => _layers.FirstOrDefault(l => !ReferenceEquals(l, except) && l.Model is { Render.LightMode: ModelLightMode.Global })?.Model!.Render;
+
+    /// <summary>
+    /// 3D 레이어의 빛 쓰는 방식을 바꾸고 다시 그린다(실행취소 한 단계). 문서 공통 빛으로 바꾸면 이미 있는 공통 빛(다른 레이어의 것)을 받고,
+    /// 없으면 이 레이어의 빛이 공통 빛이 된다.
+    /// </summary>
+    public void SetModelLightMode(Layer layer, ModelLightMode mode)
+    {
+        RequireModelLayer(layer);
+        var model = layer.Model!;
+        if (model.Render.LightMode == mode) return;
+        var render = model.Render with { LightMode = mode };
+        if (mode == ModelLightMode.Global && GlobalModelLight(layer) is { } shared) render = WithLight(render, shared);
+        SetModelObject(layer, model with { Render = render }, layer.PartSize, label: DomainStrings.Model3D_ChangeModel);
+    }
+
+    /// <summary><paramref name="target"/>에 <paramref name="light"/>의 빛(방향·뒤쪽·주변광·세기)을 넣은 설정.</summary>
+    public static ModelRenderSettings WithLight(ModelRenderSettings target, ModelRenderSettings light) => target with
+    {
+        LightYaw = light.LightYaw,
+        LightPitch = light.LightPitch,
+        LightBack = light.LightBack,
+        Ambient = light.Ambient,
+        LightStrength = light.LightStrength,
+    };
+
+    private static bool SameLight(ModelRenderSettings a, ModelRenderSettings b)
+        => a.LightYaw == b.LightYaw && a.LightPitch == b.LightPitch && a.LightBack == b.LightBack && a.Ambient == b.Ambient && a.LightStrength == b.LightStrength;
 
     /// <summary>
     /// 회전·크기 중심을 <paramref name="pivot"/>(맞춤 범위 가운데에서, 월드 단위)로 옮긴다(실행취소 한 단계). 그림은 그대로 — 프레임마다 변형의 이동을

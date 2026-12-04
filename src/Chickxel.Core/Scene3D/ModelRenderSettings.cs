@@ -10,6 +10,17 @@ public enum ModelProjection
     Perspective,
 }
 
+/// <summary>3D 모델 빛 쓰는 방식(<see cref="ModelRenderSettings.LightMode"/>).</summary>
+public enum ModelLightMode
+{
+    /// <summary>이 설정의 빛.</summary>
+    Own,
+    /// <summary>문서 공통 빛(같은 방식의 3D 레이어끼리 같이 씀).</summary>
+    Global,
+    /// <summary>빛 없음 — 원래 색 그대로.</summary>
+    None,
+}
+
 /// <summary>
 /// 3D 모델을 그림 한 장으로 그리는 설정(<see cref="ModelRenderer.Render"/>). 각도는 도 단위.
 /// 카메라는 맞춤 범위(<see cref="ModelBounds"/>)의 가운데를 보고, <see cref="Yaw"/>만큼 +Y축 둘레로(양수 = 모델 오른쪽 면이 보이게), <see cref="Pitch"/>만큼
@@ -40,6 +51,11 @@ public sealed record ModelRenderSettings
     public float Ambient { get; init; } = 0.4f;
     /// <summary>빛 세기(0~2).</summary>
     public float LightStrength { get; init; } = 0.8f;
+    /// <summary>
+    /// 빛 쓰는 방식(3D 레이어): 이 설정의 빛, 문서 공통 빛(같은 방식의 3D 레이어끼리 빛 방향·밝기를 같이 씀 — <see cref="Model.SpriteProject.SetModelObject"/>가 맞춤),
+    /// 빛 없음(재질·텍스처 원래 색 그대로 — 명암·색조 바꾸기 없음).
+    /// </summary>
+    public ModelLightMode LightMode { get; init; }
     /// <summary>명암 단계(0 = 부드럽게, 2~8 = 그 수의 밝기 단계로 끊어 셀 셰이딩처럼).</summary>
     public int ShadeSteps { get; init; }
     /// <summary>

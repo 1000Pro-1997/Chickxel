@@ -12,7 +12,7 @@ public class Model3DLayerTests
     private static readonly ModelTransform Turned = new(Vector3.Zero, new Vector3(0, 45, 0), Vector3.One);
 
     /// <summary>바깥 .bin을 쓰는 glTF 상자(한 변 2, 가운데 원점)를 <paramref name="folder"/>에 쓰고 .gltf 경로를 돌려준다.</summary>
-    private static string WriteBox(string folder)
+    internal static string WriteBox(string folder)
     {
         Directory.CreateDirectory(folder);
         float[] positions = [-1, -1, -1, 1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, 1, 1, -1, 1, 1, 1, 1, -1, 1, 1];
@@ -47,7 +47,7 @@ public class Model3DLayerTests
         return path;
     }
 
-    private static ModelObject BoxModel(TempDir tmp) => ModelObject.Create(ModelSource.FromFile(WriteBox(tmp.File("box"))), new ModelRenderSettings());
+    internal static ModelObject BoxModel(TempDir tmp) => ModelObject.Create(ModelSource.FromFile(WriteBox(tmp.File("box"))), new ModelRenderSettings());
 
     private static (SpriteProject Project, Layer Layer) ProjectWithBox(ModelObject model, int frames = 2)
     {
@@ -58,6 +58,60 @@ public class Model3DLayerTests
     }
 
     private static Color32[] Pixels(SpriteProject p, Layer layer, int frame) => p.GetCel(layer, p.Frames[frame])!.Pixels.ToArray();
+
+    [Fact]
+    public void Pasting_a_3d_cel_into_another_frame_copies_its_pose()
+    {
+        using var tmp = new TempDir();
+        var (p, layer) = ProjectWithBox(BoxModel(tmp));
+        p.SetModelTransform(layer, 0, Turned);
+        int row = p.IndexOf(layer);
+        var clip = p.CopyCelBlock([row], [0]);
+
+        p.PasteCelBlock("paste", clip.Rows, clip.FrameCount, [row], 0, 1);
+
+        Assert.Equal(Turned, p.GetModelTransform(layer, 1));
+        Assert.Equal(Pixels(p, layer, 0), Pixels(p, layer, 1));
+        p.Undo();
+        Assert.Equal(ModelTransform.Identity, p.GetModelTransform(layer, 1));
+    }
+
+    [Fact]
+    public void Erasing_a_3d_cel_hides_only_that_frame_and_redraws_keep_it_hidden()
+    {
+        using var tmp = new TempDir();
+        var (p, layer) = ProjectWithBox(BoxModel(tmp), frames: 3);
+        int row = p.IndexOf(layer);
+
+        Assert.Equal(1, p.EraseCels([(row, 1)]));
+
+        Assert.Null(p.GetCel(layer, p.Frames[1]));
+        Assert.NotNull(p.GetCel(layer, p.Frames[0]));
+        // 다른 프레임을 돌리거나 그리기 설정을 바꿔도(모든 프레임 다시 그림) 지운 프레임은 그대로 비어 있다
+        p.SetModelTransformsFitted(layer, [(0, Turned)], 0);
+        p.SetModelObject(layer, layer.Model! with { Render = layer.Model.Render with { Ambient = 0.9f } }, layer.PartSize);
+        Assert.Null(p.GetCel(layer, p.Frames[1]));
+        Assert.NotNull(p.GetCel(layer, p.Frames[2]));
+        // 그 프레임을 돌리면 다시 보인다
+        p.SetModelTransform(layer, 1, Turned);
+        Assert.NotNull(p.GetCel(layer, p.Frames[1]));
+    }
+
+    [Fact]
+    public void Transforms_for_several_frames_go_in_as_one_step_and_keep_hidden_frames_hidden()
+    {
+        using var tmp = new TempDir();
+        var (p, layer) = ProjectWithBox(BoxModel(tmp), frames: 3);
+        p.EraseCels([(p.IndexOf(layer), 2)]);
+
+        p.SetModelTransformsFitted(layer, [(0, Turned), (1, Turned), (2, Turned)], 0);
+
+        Assert.All(new[] { 0, 1, 2 }, f => Assert.Equal(Turned, p.GetModelTransform(layer, f)));
+        Assert.Equal(Pixels(p, layer, 0), Pixels(p, layer, 1));
+        Assert.Null(p.GetCel(layer, p.Frames[2]));
+        p.Undo();
+        Assert.All(new[] { 0, 1, 2 }, f => Assert.Equal(ModelTransform.Identity, p.GetModelTransform(layer, f)));
+    }
 
     [Fact]
     public void Embedded_file_model_reads_its_side_files_without_the_originals()
@@ -191,6 +245,61 @@ public class Model3DLayerTests
     }
 
     [Fact]
+    public void Background_save_snapshot_keeps_the_model_and_transforms()
+    {
+        using var tmp = new TempDir();
+        var (p, layer) = ProjectWithBox(BoxModel(tmp));
+        p.SetModelTransform(layer, 1, Turned);
+        var file = tmp.File("a.chickxel");
+
+        var job = ProjectIO.BeginSave(p, null, file, snapshot: true);
+        job.Run();
+        job.Finish();
+        var q = ProjectIO.Load(file, null);
+
+        var loaded = Assert.Single(q.Layers, l => l.IsModel);
+        Assert.Equal(Turned, q.GetModelTransform(loaded, 1));
+    }
+
+    [Fact]
+    public void No_light_draws_flat_material_color_and_survives_save()
+    {
+        using var tmp = new TempDir();
+        var (p, layer) = ProjectWithBox(BoxModel(tmp));
+        p.SetModelLightMode(layer, ModelLightMode.None);
+
+        // 빛이 없으면 보이는 면이 모두 같은 색(명암 없음)
+        var colors = Pixels(p, layer, 0).Where(c => c.A == 255).Distinct().ToList();
+        Assert.Single(colors);
+        var back = ModelObjectCodec.FromBytes(ModelObjectCodec.ToBytes(layer.Model!));
+        Assert.Equal(ModelLightMode.None, back.Render.LightMode);
+    }
+
+    [Fact]
+    public void Global_light_is_shared_by_every_layer_that_uses_it()
+    {
+        using var tmp = new TempDir();
+        var (p, first) = ProjectWithBox(BoxModel(tmp));
+        var second = p.AddModelLayer(BoxModel(tmp), CelSize);
+        p.SetModelLightMode(first, ModelLightMode.Global);
+        var firstLight = first.Model!.Render;
+        p.SetModelObject(second, second.Model! with { Render = second.Model.Render with { LightYaw = 70, Ambient = 0.1f } }, CelSize);
+
+        // 공통 빛으로 바꾸면 이미 있는 공통 빛을 받는다
+        p.SetModelLightMode(second, ModelLightMode.Global);
+        Assert.Equal(firstLight.LightYaw, second.Model!.Render.LightYaw);
+        Assert.Equal(firstLight.Ambient, second.Model.Render.Ambient);
+
+        // 한 레이어의 빛을 바꾸면 공통 빛을 쓰는 다른 레이어도 같이 바뀌고, 실행취소 한 번에 둘 다 돌아온다
+        p.SetModelObject(first, first.Model with { Render = first.Model.Render with { LightYaw = 10 } }, CelSize);
+        Assert.Equal(10, second.Model!.Render.LightYaw);
+        Assert.Equal(Pixels(p, first, 0), Pixels(p, second, 0));
+        p.Undo();
+        Assert.Equal(firstLight.LightYaw, first.Model!.Render.LightYaw);
+        Assert.Equal(firstLight.LightYaw, second.Model!.Render.LightYaw);
+    }
+
+    [Fact]
     public void Moving_the_pivot_keeps_the_object_in_place_and_turns_around_the_new_pivot()
     {
         using var tmp = new TempDir();
@@ -244,7 +353,7 @@ public class Model3DLayerTests
         var whole = model.RenderOverflow(aside, CelSize).Image;
         int opaque = whole.Pixels.ToArray().Count(c => c.A > 0);
 
-        p.SetModelTransformFitted(layer, 1, aside);
+        p.SetModelTransformsFitted(layer, [(1, aside)], 1);
 
         Assert.True(layer.PartSize.Width > CelSize.Width);
         Assert.Equal(offset, layer.PartOffset);

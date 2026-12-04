@@ -125,13 +125,13 @@ internal static class Gizmo
     }
 
     /// <summary>
-    /// 화면에서 끈 만큼 <paramref name="d"/>를 축 손잡이 방향으로만 남긴다: 축 손잡이 = 그 축, 손잡이 없이 + <paramref name="shift"/> = 끈 방향과 가장 나란한 축,
-    /// 그 밖(가운데 네모 포함) = 그대로. 돌려주는 축 번호는 고른 축(없으면 −1).
+    /// 화면에서 끈 만큼 <paramref name="d"/>를 축 손잡이 방향으로만 남긴다: 축 손잡이 = 그 축, 가운데 네모·손잡이 없이 + <paramref name="shift"/> = 끈 방향과 가장 나란한 축,
+    /// 그 밖 = 그대로. 돌려주는 축 번호는 고른 축(없으면 −1).
     /// </summary>
     public static (Vector Delta, int Axis) Constrain(Vector d, GizmoHandle handle, bool shift, IReadOnlyList<Vector> dirs)
     {
         int axis = AxisIndex(handle);
-        if (axis < 0 && handle == GizmoHandle.None && shift)
+        if (axis < 0 && handle is GizmoHandle.None or GizmoHandle.Center && shift)
         {
             double best = -1;
             for (int i = 0; i < dirs.Count; i++)

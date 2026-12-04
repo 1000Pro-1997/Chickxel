@@ -4,10 +4,46 @@ When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This 
 
 ## 미배포
 
+### 3D layers turn in 3D in Animation
+- In Animation, an object brought in from a 3D layer turns its model when you rotate it on X, Y or Z, instead of tilting a flat picture. At zero rotation it shows the picture from the document as before.
+- Saved animations keep the model, and Unity and Godot exports bake the turning model into one picture per frame.
+- 3D layer rows are tinted purple in the timeline and the Animation hierarchy, and the cube icon is purple.
+
 ### 3D object handles like the 3D preview and the animation stage
-- 3D Rotate shows the same rings as the 3D model preview: drag the Y ring sideways, the X ring up or down, the outer Z ring around, or outside the rings to rotate freely.
+- 3D Rotate uses the same handles as the 3D model preview: the X and Y rings turn with the model, drag the Y ring sideways, the X ring up or down, the outer Z ring around, or outside the rings to rotate freely. Click an axis end at the bottom left to view from that side, and drag the sun or the Front–Back bar to move the layer's light.
 - 3D Move shows axis arrows like the animation stage: drag the X (red), Y (green) or Z (blue) arrow to move along that axis only, or the center square to move in the screen plane.
+- Holding Shift while dragging the center square of 3D Move, 3D Pivot or the canvas Move tool keeps the move on the axis closest to the drag.
 - Handles turn yellow under the pointer and keep the same size at any zoom.
+
+### Outside-canvas pixels look the same for every layer
+- With a part or 3D layer selected, the parts of every visible layer (children included) that hang outside the canvas now show with the outside-canvas view setting, the same as when a normal layer or group is selected. Before, other layers were cut off at the canvas edge.
+- The selected part's own pixels outside the canvas follow the same setting instead of showing at full strength.
+
+### Copying and clearing 3D layer frames
+- Copying a 3D layer's frame and pasting it into another frame copies its position, rotation and scale instead of showing an error. Pasting into a different 3D layer redraws it with that layer's model.
+- Deleting a 3D layer's cel hides the object in that frame only. Turning the object in that frame, or pasting a 3D cel there, shows it again; changing the model or other frames keeps it hidden.
+
+### 3D layers stay 3D after auto-save
+- Auto-save no longer drops 3D layers' models. Before, reopening an auto-saved file showed 3D layers as plain pixel layers and lost each frame's position, rotation and scale.
+
+### Palette open in Pixel to 3D
+- Pixel to 3D always opens with the palette column shown, even if it was folded last time. The left column still remembers being folded.
+
+### Tools switch right away when a 3D layer becomes a pixel layer
+- Converting a 3D layer to a pixel layer (or undoing it) now switches the toolbar and tool options to that layer's tools at once, instead of keeping the 3D tool options until you pick another layer.
+
+### Shared light and no-light mode for 3D layers
+- Light mode (This layer's light, Shared document light, or No light (original colors)) is in the 3D object tool options, in the Lighting group of 3D Model, and in Pixel to 3D. The mode you pick there goes into the layer when you add or apply it.
+- Layers on the shared light use one light direction and brightness; changing it on one layer redraws them all in one undo step.
+- No light draws the original material and texture colors without shading, and the sun handles of 3D Rotate are hidden.
+
+### Choose which frames a 3D edit changes
+- The 3D object tool options start with Apply to: This frame only, All frames, This frame to the end, or Start to this frame.
+- Typing a position, rotation or scale number puts just that value into those frames; Reset and From previous frame also apply to them.
+- Dragging with the 3D Move, Rotate and Scale tools adds the same amount to each of those frames, so the motion between frames is kept.
+
+### Shape preview for Pixel-to-3D shapes
+- Next to Direction in the 3D shape settings, a small picture shows the chosen shape at an angle with a yellow arrow for its direction (dashed when it points away). It follows the shape, direction, top size and tube thickness.
 
 ### 3D object scale per axis and a movable pivot
 - 3D Scale has X, Y and Z handles that stretch along the model's own axes; the center square still scales evenly. Tool options show Scale X, Y and Z.

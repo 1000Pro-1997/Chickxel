@@ -921,6 +921,20 @@ public sealed partial class PixelCanvas : Control
     private Rectangle FrameRectOf(Layer part) => new(FrameOffsetOf(part), part.PartSize);
 
     /// <summary>
+    /// 문서 캔버스(프레임)의 화면 사각형 — 프레임 화면이면 <see cref="ImageScreenRect"/>와 같고, 부위 화면(3D 레이어 포함)이면 부위 위치만큼 옮긴 프레임 자리.
+    /// 캔버스 밖 그림(<see cref="DrawCelOutside"/>)은 어느 화면에서나 이 사각형 밖만 보기 설정대로 그린다.
+    /// </summary>
+    private Rect DocCanvasScreen
+    {
+        get
+        {
+            if (_ctx.Project is not { } p) return ToRect(ImageScreenRect);
+            var o = ShownOrigin;
+            return ToRect(ImageToScreen(new Rectangle(-o.X, -o.Y, p.Width, p.Height)));
+        }
+    }
+
+    /// <summary>
     /// 보이는 대상이 바뀜: 프레임 크기가 바뀌면 가운데 다시 놓고, 부위 ↔ 프레임(또는 부위 위치)이 바뀌면
     /// 프레임 그림이 화면에서 그 자리에 머물도록 옮긴다.
     /// </summary>
@@ -1153,17 +1167,17 @@ public sealed partial class PixelCanvas : Control
                 }
             }
             if (partComposite) DrawPartComposite(g, bmp, partFrameIndex);
-            else if (partView && partFrame)
+            else if (partView && partFrame) DrawPartFrame(g, bmp);
+            else if (partView)
             {
-                DrawPartFrame(g, bmp);
-                if (!peek && _outsideView != OutsideImageView.Hidden) DrawPartOutside(g, partFrameIndex);
+                // 부위 셀 중 캔버스 밖으로 나간 부분은 다른 레이어처럼 캔버스 밖 그림(아래)으로 — 여기서는 캔버스 안만
+                using (g.PushClip(DocCanvasScreen)) DrawBitmapAt(g, bmp, 0, 0, W, H, checker: false);
             }
-            else if (partView) DrawBitmapAt(g, bmp, 0, 0, W, H, checker: false);
             else if (_focusLayer && !peek && dragged is null && _ctx.Project is { Layers.Count: > 1 }) DrawFocused(g, bmp, frame);
             else DrawImageAt(g, bmp, 0, 0);
             if (partView && !partComposite && !_focusLayer) DrawPartContext(g, _ctx.CurrentPart!, partFrameIndex, above: true);
-            // 캔버스 밖 그림은 보기 설정에 따라 보이는 모든 레이어의 것을 따로 표시한다.
-            if (!peek && !partView && !_tiledMode && _outsideView != OutsideImageView.Hidden) DrawCelOutside(g);
+            // 캔버스 밖 그림은 보기 설정에 따라 보이는 모든 레이어의 것을 따로 표시한다(프레임 화면·부위 화면·3D 레이어 모두 같은 그리기).
+            if (!peek && !_tiledMode && _outsideView != OutsideImageView.Hidden) DrawCelOutside(g);
             // 계산 중(작업 스레드)이면 회색 덮개 아래 중간 결과를 보이고, 그리는 중인 셀은 효과 없이 덮개 위에 바로 보인다.
             if (view.Overlay && dragged is null) DrawPendingFrame(g);
             if (dragged is not null) DrawDraggedPart(g, dragged, frame);
@@ -1262,8 +1276,9 @@ public sealed partial class PixelCanvas : Control
            && _ctx.Project is { } p && p.Layers[_ctx.CurrentLayer].Kind == LayerKind.Normal;
 
     /// <summary>
-    /// 보이는 모든 일반·타일맵 레이어의 캔버스 밖 그림을 레이어 순서대로 그린다(어느 레이어를 골라도 같음). 보기 설정(진하게·반투명)은 합친 그림 전체에,
-    /// 레이어·그룹 불투명도는 레이어마다 적용한다. 숨긴 지금 레이어는 캔버스 안처럼 옅게 보인다. 지금 레이어는 옮기는 중·칠하는 중인 그림을 쓴다.
+    /// 보이는 모든 일반·타일맵·자리 있는(3D 포함) 레이어의 캔버스 밖 그림을 레이어 순서대로 그린다 — 어느 레이어를 골라도(부위 화면이어도) 같은 그리기로,
+    /// 문서 캔버스(<see cref="DocCanvasScreen"/>) 밖만. 보기 설정(진하게·반투명)은 합친 그림 전체에, 레이어·그룹 불투명도는 레이어마다 적용한다.
+    /// 숨긴 지금 레이어는 캔버스 안처럼 옅게 보인다. 지금 레이어는 옮기는 중·칠하는 중인 그림을 쓴다.
     /// 자식 배치 중인 빈 부모면 그 자식들이 캔버스 밖으로 나간 부분(<see cref="DrawGroupOutside"/>).
     /// </summary>
     private void DrawCelOutside(DrawingContext g)
@@ -1306,15 +1321,17 @@ public sealed partial class PixelCanvas : Control
             _outsideBmps.Remove(gone);
         }
         if (shown.Count == 0) return;
+        // 부위 화면이면 화면의 그림 좌표 (0,0)이 프레임의 부위 위치라 그만큼 당겨 그린다
+        var origin = ShownOrigin;
         var view = new Rect(Bounds.Size);
         var outside = new GeometryGroup { FillRule = FillRule.EvenOdd };
         outside.Children.Add(new RectangleGeometry(view));
-        outside.Children.Add(new RectangleGeometry(ToRect(ImageScreenRect)));
+        outside.Children.Add(new RectangleGeometry(DocCanvasScreen));
         using (g.PushGeometryClip(outside))
         using (g.PushOpacity(OutsideOpacity))
             foreach (var (bmp, at, opacity) in shown)
             {
-                var dest = ToRect(ImageToScreen(at));
+                var dest = ToRect(ImageToScreen(new Rectangle(at.X - origin.X, at.Y - origin.Y, at.Width, at.Height)));
                 if (opacity <= 0 || dest.Intersect(view) is { Width: <= 0 } or { Height: <= 0 }) continue;
                 using (g.PushOpacity(opacity))
                     g.DrawImage(bmp, new Rect(0, 0, bmp.PixelSize.Width, bmp.PixelSize.Height), dest);
@@ -1329,6 +1346,8 @@ public sealed partial class PixelCanvas : Control
     {
         int frame = _ctx.CurrentFrame;
         if (current && (_ctx.IsTransforming || _ctx.IsCanvasResizing)) return null;
+        // 3D 레이어를 끄는 중이면(미리 보기가 그려졌으면) 그 미리 보기(DrawModelGizmo)가 캔버스 밖까지 그린다
+        if (current && _modelDrag is { Overflow: not null }) return null;
         if (layer.IsTilemap)
             return _ctx.WithTileClock(() => p.GetCelOverflow(index, frame), current ? layer : null) is { } tiles ? (tiles.Image, tiles.Origin) : null;
         if (current && _drag == DragMode.MoveLayer && _moveFull is { } full)
@@ -1498,23 +1517,6 @@ public sealed partial class PixelCanvas : Control
         if (_ctx.Project is not { } p || _ctx.CurrentPart is not { } part) return;
         var at = FrameOffsetOf(part);
         DrawBitmapAt(g, bmp, -at.X, -at.Y, p.Width, p.Height, checker: false);
-    }
-
-    /// <summary>
-    /// 부위 화면의 캔버스 밖: 효과 그림은 프레임 크기라 캔버스 밖으로 나간 부위 셀이 잘리므로, 그 부분은 셀 그대로 캔버스 밖 그림 보기대로(일반 레이어의 캔버스 밖과 같음) 그린다.
-    /// </summary>
-    private void DrawPartOutside(DrawingContext g, int frame)
-    {
-        if (_ctx.Project is not { } p || _ctx.CurrentPart is not { } part || frame >= p.Frames.Count) return;
-        var at = p.GetPartOffset(part, frame);
-        var canvas = new Rectangle(-at.X, -at.Y, p.Width, p.Height);
-        if (canvas.Contains(new Rectangle(Point.Empty, part.PartSize)) || _ctx.CelBitmap(_ctx.CurrentLayer, frame) is not { } cel) return;
-        var outside = new GeometryGroup { FillRule = FillRule.EvenOdd };
-        outside.Children.Add(new RectangleGeometry(new Rect(Bounds.Size)));
-        outside.Children.Add(new RectangleGeometry(ToRect(ImageToScreen(canvas))));
-        using (g.PushGeometryClip(outside))
-        using (g.PushOpacity(OutsideOpacity))
-            DrawBitmapAt(g, cel, 0, 0, part.PartSize.Width, part.PartSize.Height, checker: false);
     }
 
     /// <summary>

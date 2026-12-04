@@ -41,6 +41,9 @@ public sealed class CelCopy
     public int LinkColor { get; }
 
     public bool IsLinked => Link is not null;
+
+    /// <summary>3D 오브젝트 레이어 셀이면 그 모델과 그 프레임의 변형(붙이면 받는 3D 레이어의 그 프레임이 이 변형이 됨), 아니면 null.</summary>
+    internal (Scene3D.ModelObject Model, Scene3D.ModelTransform Pose)? ModelPose { get; init; }
 }
 
 // 링크된 셀: 같은 레이어(같은 스킨)의 여러 프레임 셀이 그림 하나(같은 PixelImage)를 같이 쓴다.
@@ -436,14 +439,15 @@ public sealed partial class SpriteProject
 
     /// <summary>
     /// 고른 셀(지금 스킨 자신의 셀)의 그림을 지운다(실행취소 한 단계). 링크된 셀은 링크를 남긴 채 묶음의 그림을 빈 그림으로 바꾸고(링크된 칸이 모두 비고 색도 그대로),
-    /// 링크되지 않은 셀은 비운다(<see cref="SetCel"/>에 null). 타일맵·잠긴 레이어·빈 칸은 건너뛴다. 지운 셀 수를 돌려준다(0이면 기록 없음).
+    /// 링크되지 않은 셀은 비운다(<see cref="SetCel"/>에 null). 3D 레이어 셀은 비워 그 프레임에서만 안 보이게 한다(변형은 그대로 — 다시 돌리거나 붙이면 보임).
+    /// 타일맵·잠긴 레이어·빈 칸은 건너뛴다. 지운 셀 수를 돌려준다(0이면 기록 없음).
     /// </summary>
     public int EraseCels(IEnumerable<(int Layer, int Frame)> cels, string? label = null)
     {
         var keys = new List<(CelKey Key, bool Linked)>();
         foreach (var (li, fi) in cels.Distinct())
         {
-            if (li < 0 || li >= _layers.Count || fi < 0 || fi >= _frames.Count || _layers[li] is { IsTilemap: true } or { IsModel: true } || IsLayerLocked(li)) continue;
+            if (li < 0 || li >= _layers.Count || fi < 0 || fi >= _frames.Count || _layers[li].IsTilemap || IsLayerLocked(li)) continue;
             var layer = _layers[li];
             var key = new CelKey(layer, _frames[fi], ActiveKey(layer));
             if (!HasContent(_cels.GetValueOrDefault(key))) continue;
@@ -501,7 +505,10 @@ public sealed partial class SpriteProject
             if (!clones.TryGetValue(image, out var clone)) clones[image] = clone = image.Clone();
             var mark = marks?[f] ?? CelLinkMark.None;
             CelOverflow? outside = normal && _overflow.TryGetValue(key, out var o) ? o : null;
-            result[i] = new CelCopy(clone, mark.IsLinked ? image : null, mark.Color, outside);
+            result[i] = new CelCopy(clone, mark.IsLinked ? image : null, mark.Color, outside)
+            {
+                ModelPose = layer.Model is { } model ? (model, GetModelTransform(layer, f)) : null,
+            };
         }
         return result;
     }
@@ -518,6 +525,8 @@ public sealed partial class SpriteProject
     /// 캔버스 밖 그림도 묶음과 같게), 없으면(다른 레이어·다른 문서, 묶음이 사라짐) 같은 묶음에서 온 사본이 한 행에 둘 이상일 때 그 칸들이 새 묶음 하나를
     /// 같이 쓴다(복사할 때 그림·캔버스 밖 그림, 색 = 원래 색 — 그 행의 다른 묶음이 쓰는 색이면 쓰지 않은 첫 색). 하나뿐이면 따로 둔다.
     /// </para>
+    /// 3D 오브젝트 레이어에는 3D 셀 사본만 놓는다: 그 프레임의 변형이 사본의 변형이 되고, 그림은 같은 모델·크기면 사본 그대로, 아니면 이 레이어의 모델로 다시 그린다
+    /// (빈 칸·픽셀 셀 사본은 건너뜀 — 3D 레이어 셀은 비울 수 없다).
     /// 타일맵이면 <see cref="InvalidOperationException"/>, 자리 있는 레이어에 놓을 그림 크기가 셀 크기와 다르면 <see cref="ArgumentException"/>.
     /// </summary>
     public void PasteCels(IReadOnlyList<(int Layer, int Frame, CelCopy? Cel)> cels, string? label = null)
@@ -538,10 +547,26 @@ public sealed partial class SpriteProject
         }
         var plan = new List<(CelKey Key, CelCopy? Cel, bool Join, CelOverflow? Overflow)>();
         var regroup = new Dictionary<(Layer, Skin?, PixelImage), List<CelKey>>();
+        var poses = new List<(CelKey Key, Scene3D.ModelTransform Pose, PixelImage? Image)>();
         foreach (var (li, fi, cel) in cels)
         {
             // 타일맵 레이어에는 셀이 없다(붙이지 않음)
             if (_layers[li].IsTilemap) continue;
+            if (_layers[li] is { Model: { } model } target)
+            {
+                // 빈 칸을 붙이면 그 프레임에서 안 보이게(변형은 그대로), 픽셀 셀 사본은 건너뜀
+                var at = new CelKey(target, _frames[fi], ActiveKey(target));
+                if (cel is null)
+                {
+                    if (_cels.ContainsKey(at)) poses.Add((at, GetModelTransform(target, fi), null));
+                    continue;
+                }
+                if (cel.ModelPose is not { } source) continue;
+                var (from, pose) = source;
+                var image = ReferenceEquals(from, model) && cel.Image.Size == target.PartSize ? cel.Image.Clone() : model.RenderFrame(pose, target.PartSize);
+                poses.Add((at, pose.Sanitized(), image));
+                continue;
+            }
             // 일반 레이어는 크기가 달라도 놓는다(Place가 캔버스 안·밖으로 나눔)
             var key = CelKeyFor(li, fi, _layers[li].Kind == LayerKind.Normal ? null : cel?.Image);
             if (cel?.Link is { } link)
@@ -559,8 +584,16 @@ public sealed partial class SpriteProject
         }
         foreach (var (row, keys) in regroup.Where(r => r.Value.Count < 2).ToList()) regroup.Remove(row);
         var grouped = regroup.Values.SelectMany(k => k).ToHashSet();
-        Edit(label ?? DomainStrings.Project_ChangeCel, ProjectChange.Pixels, () =>
+        if (poses.Count > 0) _modelPreview = null;
+        Edit(label ?? DomainStrings.Project_ChangeCel, poses.Count > 0 ? ProjectChange.Pixels | ProjectChange.Layers : ProjectChange.Pixels, () =>
         {
+            foreach (var (key, pose, image) in poses)
+            {
+                if (pose == Scene3D.ModelTransform.Identity) key.Frame.ModelPoses.Remove(key.Layer);
+                else key.Frame.ModelPoses[key.Layer] = pose;
+                if (image is null) _cels.Remove(key);
+                else _cels[key] = image;
+            }
             foreach (var (key, cel, join, overflow) in plan)
             {
                 bool normal = key.Layer.Kind == LayerKind.Normal;

@@ -25,6 +25,8 @@ public sealed partial class PixelModelDialog
     private ToggleButton _shapeTool = null!;
     private Control _shapePanel = null!;
     private ComboBox _shapeDirection = null!;
+    /// <summary>모양·방향 미리보기(방향 칸 옆).</summary>
+    private readonly ShapeDirectionPreview _shapePreview = new();
     /// <summary>모양 칸에서 고른 모양(단추 하나가 켜짐).</summary>
     private PixelModelPrimitiveKind _shapeKind = PixelModelPrimitiveKind.Sphere;
     private Button[] _shapeKindButtons = [];
@@ -111,7 +113,7 @@ public sealed partial class PixelModelDialog
 
         _shapeLook = Ui.Group(UiStrings.PixelModel_ShapeLook, ShapeRows(
             (UiStrings.PixelModel_ShapeKind, kindRow),
-            (UiStrings.PixelModel_ShapeDirection, _shapeDirection),
+            (UiStrings.PixelModel_ShapeDirection, Ui.Row(_shapeDirection, _shapePreview)),
             (UiStrings.PixelModel_ShapeTop, _shapeTop),
             (UiStrings.PixelModel_ShapeTube, _shapeTube)));
         var listBox = Ui.Group(UiStrings.PixelModel_ShapeList, Ui.Stack(_shapeList, _shapeEmpty, Ui.Row(_shapeRecolor, _shapeDelete)));
@@ -258,6 +260,7 @@ public sealed partial class PixelModelDialog
         _shapeDirection.IsEnabled = kind is not (PixelModelPrimitiveKind.Box or PixelModelPrimitiveKind.Sphere);
         _shapeTop.IsEnabled = kind is PixelModelPrimitiveKind.Cone or PixelModelPrimitiveKind.Pyramid;
         _shapeTube.IsEnabled = kind == PixelModelPrimitiveKind.Torus;
+        _shapePreview.Shape = ReadLook(new PixelModelPrimitive());
     }
 
     /// <summary>모양 단추를 눌렀음: 그 모양을 켜고 고른 도형에 적용.</summary>

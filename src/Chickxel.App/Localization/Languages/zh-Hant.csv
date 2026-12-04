@@ -5963,21 +5963,32 @@ UiStrings.Model3D_ToolMove,3D 移動,3D Move
 UiStrings.Model3D_ToolRotate,3D 旋轉,3D Rotate
 UiStrings.Model3D_ToolScale,3D 縮放,3D Scale
 UiStrings.Model3D_ToolMoveHint,拖曳 X（紅）、Y（綠）、Z（藍）箭頭只沿該軸移動，拖曳中間方塊或空白處在畫面平面內移動。Shift = 最接近拖曳方向的軸。右鍵取消。,"Drag the X (red), Y (green) or Z (blue) arrow to move along that axis only, or the center square or empty space to move in the screen plane. Shift = the axis closest to the drag. Right button cancels."
-UiStrings.Model3D_ToolRotateHint,左右拖曳 Y 環繞直軸旋轉，上下拖曳 X 環繞橫軸旋轉，沿外圈 Z 環拖曳在畫面內旋轉。在環外拖曳可自由旋轉。Shift = 按 15° 吸附。右鍵取消。,"Drag the Y ring sideways to turn around the vertical axis, the X ring up or down to tip around the horizontal axis, and the outer Z ring around to roll on screen. Drag outside the rings to rotate freely. Shift = 15° steps. Right button cancels."
+UiStrings.Model3D_ToolRotateHint,左右拖曳 Y 環繞直軸旋轉，上下拖曳 X 環繞橫軸旋轉，沿外圈 Z 環拖曳在畫面內旋轉。在環外拖曳可自由旋轉。點擊左下角的軸端可從該軸一側觀看，拖曳太陽或前後條可移動光源。Shift = 按 15° 吸附。右鍵取消。,"Drag the Y ring sideways to turn around the vertical axis, the X ring up or down to tip around the horizontal axis, and the outer Z ring around to roll on screen. Drag outside the rings to rotate freely. Click an axis end at the bottom left to view from that side, or drag the sun or the Front–Back bar to move the light. Shift = 15° steps. Right button cancels."
 UiStrings.Model3D_ToolScaleHint,拖曳 X（紅）、Y（綠）、Z（藍）方形把手只沿模型的該軸縮放，拖曳中間方塊或空白處等比縮放（向外、向右、向上 = 放大）。右鍵取消。,"Drag the X (red), Y (green) or Z (blue) square handle to stretch along that model axis only, or the center square or empty space to scale evenly (outward, right or up = bigger). Right button cancels."
 UiStrings.Model3D_ToolPivot,3D 中心點,3D Pivot
-UiStrings.Model3D_ToolPivotHint,拖曳以移動旋轉和縮放的中心點（物件保持不動，所有影格相同）。X、Y、Z 箭頭 = 只沿該軸，中間方塊或空白處 = 畫面平面。右鍵取消。,"Drag to move the pivot for rotating and scaling (the object stays put; the same in every frame). X, Y or Z arrow = that axis only, center square or empty space = screen plane. Right button cancels."
+UiStrings.Model3D_ToolPivotHint,拖曳以移動旋轉和縮放的中心點（物件保持不動，所有影格相同）。X、Y、Z 箭頭 = 只沿該軸，中間方塊或空白處 = 畫面平面。Shift = 只沿最接近拖曳方向的軸。右鍵取消。,"Drag to move the pivot for rotating and scaling (the object stays put; the same in every frame). X, Y or Z arrow = that axis only, center square or empty space = screen plane. Shift = the axis closest to the drag direction. Right button cancels."
 UiStrings.Model3D_OptionsTitle,3D 物件（目前格）,3D object (this frame)
-UiStrings.Model3D_OptionsInfo,3D 物件圖層的每一格都有自己的位置、旋轉和縮放（格與格之間不補間）。在畫布上用 3D 工具拖曳或修改這裡的數值，只會重繪目前格。結果以 2D 像素合成與匯出。要繪製像素，請在圖層上按右鍵轉換為像素圖層；要為模型上色或變更算繪設定，請按「3D 設定…」。,"A 3D object layer has its own position, rotation and scale in every frame (frames in between aren't filled in). Dragging with the 3D tools on the canvas or editing the numbers here redraws only the current frame. The result is composited and exported as 2D pixels. To paint pixels, right-click the layer and convert it to a pixel layer; to paint the model or change the render settings, press '3D settings…'."
+UiStrings.Model3D_OptionsInfo,3D 物件圖層的每一格都有自己的位置、旋轉和縮放（格與格之間不補間）。在畫布上用 3D 工具拖曳或修改這裡的數值，會重繪在「套用到」中選擇的格。結果以 2D 像素合成與匯出。要繪製像素，請在圖層上按右鍵轉換為像素圖層；要為模型上色或變更算繪設定，請按「3D 設定…」。,"A 3D object layer has its own position, rotation and scale in every frame (frames in between aren't filled in). Dragging with the 3D tools on the canvas or editing the numbers here redraws the frames chosen in Apply to. The result is composited and exported as 2D pixels. To paint pixels, right-click the layer and convert it to a pixel layer; to paint the model or change the render settings, press '3D settings…'."
 UiStrings.Model3D_Position,位置,Position
 UiStrings.Model3D_Rotation,旋轉,Rotation
 UiStrings.Model3D_Scale,縮放,Scale
 UiStrings.Model3D_Pivot,中心,Pivot
 UiStrings.Model3D_PivotTip,旋轉和縮放的中心點（相對模型中心的偏移，世界單位）。所有影格相同，修改後物件仍留在原處。在畫布上用 3D 中心點 工具拖曳移動。,"Pivot for rotating and scaling (offset from the model's center, in world units). The same in every frame; changing it leaves the object in place. On the canvas, drag it with the 3D Pivot tool."
 UiStrings.Model3D_ResetTransform,重設,Reset
-UiStrings.Model3D_ResetTransformTip,將目前格的位置、旋轉和縮放恢復為初始值。,"Resets this frame's position, rotation and scale."
+UiStrings.Model3D_ResetTransformTip,將在「套用到」中選擇的格的位置、旋轉和縮放恢復為初始值。,"Resets position, rotation and scale in the frames chosen in Apply to."
 UiStrings.Model3D_CopyPrevious,取上一格,From previous frame
-UiStrings.Model3D_CopyPreviousTip,將上一格的位置、旋轉和縮放複製到目前格（逐步移動時很方便）。,"Copies the previous frame's position, rotation and scale into this frame (handy for moving step by step)."
+UiStrings.Model3D_CopyPreviousTip,將上一格的位置、旋轉和縮放複製到在「套用到」中選擇的格（逐步移動時很方便）。,"Copies the previous frame's position, rotation and scale into the frames chosen in Apply to (handy for moving step by step)."
+UiStrings.Model3D_Scope,套用到,Apply to
+UiStrings.Model3D_ScopeCurrent,僅目前格,This frame only
+UiStrings.Model3D_ScopeAll,所有格,All frames
+UiStrings.Model3D_ScopeFromHere,目前格到結尾,This frame to the end
+UiStrings.Model3D_ScopeUpToHere,開頭到目前格,Start to this frame
+UiStrings.Model3D_ScopeTip,修改數值、在畫布上用 3D 工具拖曳，或按「重設」「取上一格」時要變更的格。輸入數值會把該值填入這些格；拖曳會為每一格加上相同的量，保留原有動作。中心始終在所有格中相同。,"Which frames change when you edit the numbers, drag with a 3D tool on the canvas, or press Reset or From previous frame. Typing a number puts that value into those frames; dragging adds the same amount to each frame so the motion is kept. The pivot is always the same in every frame."
+UiStrings.Model3D_LightMode,光線方式,Light mode
+UiStrings.Model3D_LightOwn,此圖層光線,This layer's light
+UiStrings.Model3D_LightGlobal,文件共用光線,Shared document light
+UiStrings.Model3D_LightNone,無光線（原始顏色）,No light (original colors)
+UiStrings.Model3D_LightModeTip,此圖層光線：每個圖層使用各自的光線。文件共用光線：選擇此項的 3D 圖層共用同一光線方向和亮度（在一個圖層中修改會全部改變，首次選擇時沿用既有的共用光線）。無光線：不加明暗，依材質和紋理的原始顏色繪製。變更後會重繪所有格。,This layer's light: each layer has its own light. Shared document light: 3D layers set to this share one light direction and brightness (change it on one layer and they all change; choosing it takes the existing shared light). No light: draws the original material and texture colors without shading. Changing this redraws every frame.
 UiStrings.Model3D_Settings,3D 設定…,3D settings…
 UiStrings.Model3D_SettingsTip,重新開啟此圖層的 3D 模型：相機、光線、像素整理、外框和尺寸（像素轉 3D 模型還可上色和改形狀）。套用後會重繪所有格。,"Reopens this layer's 3D model: camera, light, pixel tidy-up, outline and size (and painting and shape for Pixel-to-3D models). Applying redraws every frame."
 UiStrings.Model3D_AddLayerButton,新增為 3D 圖層,Add as 3D layer

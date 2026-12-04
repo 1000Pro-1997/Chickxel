@@ -107,8 +107,8 @@ public sealed partial record PixelModelPrimitive
         return Inside((x + 0.5 - X) / Width * 2 - 1, 1 - (y + 0.5 - Y) / Height * 2, 1 - (z + 0.5 - Z) / Thickness * 2);
     }
 
-    /// <summary>상자 안 정규 좌표(−1~1, u 오른쪽·v 위·w 앞)의 점이 도형 안인지.</summary>
-    private bool Inside(double u, double v, double w)
+    /// <summary>상자 안 정규 좌표(−1~1, u 오른쪽·v 위·w 앞)의 점이 도형 안인지(뚫은 칸은 보지 않음 — 도형 설정의 모양 미리보기도 씀).</summary>
+    public bool Inside(double u, double v, double w)
     {
         // a = 방향 축(그 쪽이 +), p·q = 축에 수직인 두 좌표
         var (a, p, q) = Direction switch

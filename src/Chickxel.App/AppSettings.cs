@@ -79,11 +79,10 @@ public sealed class AppSettings
     public int PreviewHeight { get; set; } = 230;
     /// <summary>픽셀로 3D 만들기의 칸 크기(공용 편집 화면 배치 — 왼쪽·팔레트·오른쪽 폭, 아래 칸·3D 미리보기 높이). 없으면 기본 크기.</summary>
     public int[]? PixelModelLayout { get; set; }
-    /// <summary>픽셀로 3D 만들기에서 왼쪽 칸(캔버스·크기·다듬기·외곽선)·팔레트 칸을 접었는지(도구 막대 맨 위 단추).</summary>
+    /// <summary>픽셀로 3D 만들기에서 왼쪽 칸(캔버스·크기·다듬기·외곽선)을 접었는지(도구 막대 맨 위 단추). 팔레트 칸은 창을 열 때마다 펼쳐진다.</summary>
     public bool PixelModelLeftHidden { get; set; }
     /// <summary>픽셀로 3D 만들기 '색만 칠하기'에서 같이 칠할 면(<see cref="Chickxel.Core.Scene3D.PixelModelPaintLink"/> — 0 = 보이는 면만).</summary>
     public int PixelModelPaintLink { get; set; }
-    public bool PixelModelPaletteHidden { get; set; }
     /// <summary>타임라인 프레임 미리보기(셀 썸네일). 끄면 프레임 칸이 좁아지고 그림이 있는 칸에 점만 보인다.</summary>
     public bool TimelineThumbnails { get; set; } = true;
     /// <summary>타임라인 레이어 이름 칸 폭(px). 이름 칸과 프레임 칸 사이 경계선을 끌어 바꾼다.</summary>
@@ -630,7 +629,7 @@ public sealed class AppSettings
         nameof(LastFolder), nameof(OpenTabs),
         nameof(WindowX), nameof(WindowY), nameof(WindowWidth), nameof(WindowHeight), nameof(Maximized), nameof(FilesVisible), nameof(EffectListVisible), nameof(WorkspacesInWindow), nameof(EffectFavorites),
         nameof(LeftWidth), nameof(PaletteWidth), nameof(RightWidth), nameof(BottomHeight), nameof(BrowserTreeHeight), nameof(PreviewHeight), nameof(PixelModelLayout),
-        nameof(PixelModelLeftHidden), nameof(PixelModelPaletteHidden), nameof(PaletteHidden),
+        nameof(PixelModelLeftHidden), nameof(PaletteHidden),
         nameof(TimelineNameWidth), nameof(Zoom),
         nameof(ChatX), nameof(ChatY), nameof(ChatWidth), nameof(ChatHeight), nameof(ChatOpen),
         nameof(ExportX), nameof(ExportY), nameof(ExportWidth), nameof(ExportHeight), nameof(ExportSplit), nameof(ExportCollapsed),

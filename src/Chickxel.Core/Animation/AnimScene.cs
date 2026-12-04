@@ -193,6 +193,10 @@ public sealed class AnimObject
     /// <summary>넣어 온 곳(파일 경로나 열린 문서 이름 — 한 번에 넣은 오브젝트가 같음, 직접 만든 오브젝트는 null). 계층 목록이 같은 곳끼리 같은 색 띠로 묶어 보인다.</summary>
     public string? Source { get; set; }
     public bool Visible { get; set; } = true;
+    /// <summary>3D 레이어에서 넣어 온 오브젝트의 모델(자기 회전은 모델을 돌려 다시 그림, 그 밖에는 null).</summary>
+    public AnimModel? Model { get; set; }
+    /// <summary>3D 레이어에서 넣어 온 오브젝트인지.</summary>
+    public bool IsModel => Model is not null;
     /// <summary>그림 프레임(크기가 같지 않아도 됨 — 피벗은 첫 프레임 기준 픽셀 자리). 비었으면 그림 없는 오브젝트(자식을 묶어 옮기는 손잡이 — 그리지 않음).</summary>
     public List<PixelImage> Frames { get; init; } = new();
     /// <summary>프레임마다 길이(ms). 프레임 수와 같다.</summary>
@@ -310,6 +314,7 @@ public sealed class AnimObject
         Name = Name,
         ParentId = ParentId,
         Source = Source,
+        Model = Model,
         Visible = Visible,
         Frames = [.. Frames],
         FrameDurations = [.. FrameDurations],
@@ -322,18 +327,36 @@ public sealed class AnimObject
 
     /// <summary>
     /// 부모 기준 변형(그림 픽셀 → 부모 공간): 피벗을 원점으로 옮기고 → 크기 → 회전(X → Y → Z, 도) → 위치.
-    /// 좌표는 x 오른쪽, y 아래, z 보는 사람 쪽(클수록 앞).
+    /// 좌표는 x 오른쪽, y 아래, z 보는 사람 쪽(클수록 앞). <paramref name="rotate"/>가 false면 회전을 빼고(3D 오브젝트의 그림 평면 — 회전은 모델이 돎).
     /// </summary>
-    public Matrix4x4 LocalMatrix(double frame)
+    public Matrix4x4 LocalMatrix(double frame, bool rotate = true)
     {
         float V(AnimProperty p) => Evaluate(p, frame);
         const float Deg = MathF.PI / 180f;
-        return Matrix4x4.CreateTranslation(-PivotX, -PivotY, 0)
-            * Matrix4x4.CreateScale(V(AnimProperty.ScaleX), V(AnimProperty.ScaleY), 1)
-            * Matrix4x4.CreateRotationX(V(AnimProperty.RotationX) * Deg)
-            * Matrix4x4.CreateRotationY(V(AnimProperty.RotationY) * Deg)
-            * Matrix4x4.CreateRotationZ(V(AnimProperty.RotationZ) * Deg)
-            * Matrix4x4.CreateTranslation(V(AnimProperty.PositionX), V(AnimProperty.PositionY), V(AnimProperty.PositionZ));
+        var m = Matrix4x4.CreateTranslation(-PivotX, -PivotY, 0) * Matrix4x4.CreateScale(V(AnimProperty.ScaleX), V(AnimProperty.ScaleY), 1);
+        if (rotate)
+            m = m * Matrix4x4.CreateRotationX(V(AnimProperty.RotationX) * Deg)
+                * Matrix4x4.CreateRotationY(V(AnimProperty.RotationY) * Deg)
+                * Matrix4x4.CreateRotationZ(V(AnimProperty.RotationZ) * Deg);
+        return m * Matrix4x4.CreateTranslation(V(AnimProperty.PositionX), V(AnimProperty.PositionY), V(AnimProperty.PositionZ));
+    }
+
+    /// <summary>자기 회전(도, X·Y·Z).</summary>
+    public Vector3 RotationAt(double frame) => new(Evaluate(AnimProperty.RotationX, frame), Evaluate(AnimProperty.RotationY, frame), Evaluate(AnimProperty.RotationZ, frame));
+
+    /// <summary>
+    /// 장면 시점에 그릴 그림과 그 왼쪽 위의 그림 픽셀 좌표(오브젝트 그림 기준). 3D 오브젝트가 돌아 있으면 모델을 돌려 다시 그린 그림이고
+    /// <c>Turned</c>가 true(그림 평면은 돌리지 않음 — <see cref="AnimScene.DrawMatrix"/>), 아니면 그 시점의 그림 프레임과 (0, 0).
+    /// </summary>
+    public (PixelImage Image, int X, int Y, bool Turned) DrawnAt(double frame, int fps)
+    {
+        int index = FrameIndex(frame, fps);
+        if (Model is { } model && RotationAt(frame) is var rotation && !AnimModel.IsUnrotated(rotation))
+        {
+            var (image, x, y) = model.Render(index, rotation, PivotX, PivotY);
+            return (image, x, y, true);
+        }
+        return (Frames[index], 0, 0, false);
     }
 }
 
@@ -444,9 +467,15 @@ public sealed class AnimScene
     /// <summary>
     /// 그 오브젝트의 장면 기준 변형(부모 사슬을 따라 곱함 — 부모가 고리를 이루면 거기서 끊음).
     /// </summary>
-    public Matrix4x4 WorldMatrix(AnimObject o, double frame)
+    public Matrix4x4 WorldMatrix(AnimObject o, double frame) => Chain(o, o.LocalMatrix(frame), frame);
+
+    /// <summary>
+    /// 그림을 놓는 변형: 보통은 <see cref="WorldMatrix"/>, 돌린 3D 오브젝트(<paramref name="turned"/>)는 자기 회전을 뺀 것(모델이 대신 돎 — <see cref="AnimObject.DrawnAt"/>).
+    /// </summary>
+    public Matrix4x4 DrawMatrix(AnimObject o, double frame, bool turned) => turned ? Chain(o, o.LocalMatrix(frame, rotate: false), frame) : WorldMatrix(o, frame);
+
+    private Matrix4x4 Chain(AnimObject o, Matrix4x4 m, double frame)
     {
-        var m = o.LocalMatrix(frame);
         var seen = new HashSet<string> { o.Id };
         for (var p = Find(o.ParentId); p is not null && seen.Add(p.Id); p = Find(p.ParentId))
         {

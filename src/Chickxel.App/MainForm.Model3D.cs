@@ -260,6 +260,7 @@ public sealed partial class MainForm
         }
         var dlg = new PixelModelDialog(pixelModel, _ctx.Primary, _ctx.RecentColors, _colors.Palettes, _colors.PickerMode, ToolKeyText, null, RunCanvasShortcut);
         dlg.ForLayer(UiStrings.Model3D_ApplyButton);
+        dlg.LightMode = model.Render.LightMode;
         var unlink = LinkColors(dlg.EditorContext, dlg.ColorPanel);
         DialogResult result;
         try

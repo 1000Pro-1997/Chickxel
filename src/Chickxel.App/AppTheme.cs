@@ -27,6 +27,9 @@ public static class AppTheme
     public static readonly Color LockedColor = Color.FromRgb(240, 200, 60);
     /// <summary>Discord 브랜드색(blurple) — Discord 로고·링크.</summary>
     public static readonly Color DiscordColor = Color.FromRgb(0x58, 0x65, 0xF2);
+    /// <summary>3D 레이어·오브젝트 표시: 목록 줄에 덧칠하는 옅은 보라 바탕과 정육면체 아이콘 색.</summary>
+    public static readonly Color ModelRowColor = Color.FromArgb(30, 170, 120, 255);
+    public static readonly Color ModelIconColor = Color.FromRgb(190, 160, 255);
     public static readonly Color CheckerA = Color.FromRgb(68, 68, 72);
     public static readonly Color CheckerB = Color.FromRgb(92, 92, 98);
 
@@ -44,6 +47,8 @@ public static class AppTheme
     public static readonly IImmutableSolidColorBrush FavoriteBrush = new ImmutableSolidColorBrush(FavoriteColor);
     public static readonly IImmutableSolidColorBrush LockedBrush = new ImmutableSolidColorBrush(LockedColor);
     public static readonly IImmutableSolidColorBrush DiscordBrush = new ImmutableSolidColorBrush(DiscordColor);
+    public static readonly IImmutableSolidColorBrush ModelRowBrush = new ImmutableSolidColorBrush(ModelRowColor);
+    public static readonly IImmutableSolidColorBrush ModelIconBrush = new ImmutableSolidColorBrush(ModelIconColor);
 
     /// <summary>한글이 고르게 보이는 OS 기본 글꼴(Windows: 맑은 고딕, macOS: Apple SD 산돌고딕 Neo).</summary>
     public static readonly FontFamily FontFamily = new(

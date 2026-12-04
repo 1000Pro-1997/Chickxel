@@ -203,6 +203,8 @@ public static class ModelRenderer
         public bool ShadeDither { get; init; }
         /// <summary>색조 바꾸기 세기(0~1).</summary>
         public float HueShift { get; init; }
+        /// <summary>빛 없음(<see cref="ModelLightMode.None"/>) — 모든 재질을 빛 없는 재질처럼(원래 색 그대로).</summary>
+        public bool NoLight { get; init; }
         public bool Textures { get; init; }
         public Color32 Background { get; init; }
         public ModelOutlineObjects Objects { get; init; }
@@ -239,6 +241,7 @@ public static class ModelRenderer
                 ShadeSteps = steps,
                 ShadeDither = s.ShadeDither,
                 HueShift = Math.Clamp(Finite(s.HueShift, 0), 0, 1),
+                NoLight = s.LightMode == ModelLightMode.None,
                 Textures = s.Textures,
                 Background = s.Background,
                 Objects = s.OutlineObjects,
@@ -718,7 +721,7 @@ public static class ModelRenderer
                 AlphaTest = m.AlphaMode == ModelAlphaMode.Mask,
                 Cutoff = m.AlphaCutoff,
                 Emissive = m.Emissive,
-                Unlit = m.Unlit,
+                Unlit = m.Unlit || _s.NoLight,
                 Blend = m.AlphaMode == ModelAlphaMode.Blend || m.Transmission > 0,
                 Transmission = Math.Clamp(Finite(m.Transmission, 0), 0, 1),
             };

@@ -66,15 +66,17 @@ public static class AnimRenderer
             if (o.Frames.Count == 0 || !scene.IsShown(o)) continue;
             float opacity = scene.OpacityOf(o, frame);
             if (opacity <= 0) continue;
-            var image = o.FrameAt(frame, scene.Fps);
-            var world = scene.WorldMatrix(o, frame);
-            Vector3[] local = [new(0, 0, 0), new(image.Width, 0, 0), new(image.Width, image.Height, 0), new(0, image.Height, 0)];
+            // 돌린 3D 오브젝트는 모델을 돌려 다시 그린 그림을 돌리지 않은 평면에 (x, y)부터 놓는다
+            var (image, x, y, turned) = o.DrawnAt(frame, scene.Fps);
+            var world = scene.DrawMatrix(o, frame, turned);
+            float x0 = x, y0 = y, x1 = x + image.Width, y1 = y + image.Height;
+            Vector3[] local = [new(x0, y0, 0), new(x1, y0, 0), new(x1, y1, 0), new(x0, y1, 0)];
             var corners = new Vector2[4];
             bool ok = true;
             for (int c = 0; c < 4 && ok; c++)
                 ok = Project(scene, view, Vector3.Transform(local[c], world), out corners[c]);
             if (!ok || Homography(corners, image.Width, image.Height) is not { } forward || Invert(forward) is not { } inverse) continue;
-            double depth = Vector3.Transform(new Vector3(image.Width / 2f, image.Height / 2f, 0), world).Z;
+            double depth = Vector3.Transform(new Vector3((x0 + x1) / 2, (y0 + y1) / 2, 0), world).Z;
             list.Add((new AnimQuad { Object = o, Image = image, Corners = corners, Depth = depth, Opacity = opacity, Inverse = inverse }, i));
         }
         // 깊이가 같으면 계층 차례(위 → 아래 = 뒤 → 앞, 부모가 자식보다 뒤 — 유니티 계층 창과 같음)

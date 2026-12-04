@@ -29,6 +29,8 @@ public static partial class AnimEngineExport
         try
         {
             Directory.CreateDirectory(folder);
+            // 돌리는 3D 오브젝트는 엔진이 다시 그릴 수 없으니 장면 프레임마다 그린 그림으로 굳힌다
+            scene = AnimModelBake.Baked(scene);
             if (engine == AnimEngine.Unity) ExportUnity(scene, folder, name);
             else ExportGodot(scene, folder, name);
             return OutputPaths(folder, name, engine);

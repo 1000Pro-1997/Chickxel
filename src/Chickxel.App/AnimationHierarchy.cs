@@ -141,7 +141,11 @@ internal sealed class AnimationHierarchy : Control
             var (o, depth, hasChildren) = _rows[r];
             var rowRect = new Rect(0, y, w, RowHeight);
             if (o == _ed.Selected) g.FillRectangle(SelectedBrush, rowRect);
-            else if (r == _hover && !_dragging) g.FillRectangle(AppTheme.HoverBrush, rowRect);
+            else
+            {
+                if (r == _hover && !_dragging) g.FillRectangle(AppTheme.HoverBrush, rowRect);
+                if (o.IsModel) g.FillRectangle(AppTheme.ModelRowBrush, rowRect);
+            }
             if (_sourceGroup.TryGetValue(o, out int group)) g.FillRectangle(SourceBrushes[group % SourceBrushes.Length], new Rect(0, y, 3, RowHeight));
             if (_drop is { IntoRow: var into } && into == r) g.DrawRectangle(null, DropPen, rowRect.Deflate(1));
 
