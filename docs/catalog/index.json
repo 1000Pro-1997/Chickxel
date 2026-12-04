@@ -7,7 +7,7 @@
   "packages": [
     {
       "id": "chickxel.effects.afterimage",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "name": "Afterimage",
       "summary": "Leaves fading copies of previous frames behind for a sense of fast motion.",
       "translations": {
@@ -50,6 +50,18 @@
         "tr": {
           "name": "Ard\u0131l g\u00F6r\u00FCnt\u00FC",
           "summary": "H\u0131zl\u0131 hareket hissi i\u00E7in \u00F6nceki karelerin solan kopyalar\u0131n\u0131 arkada b\u0131rak\u0131r."
+        },
+        "id": {
+          "name": "Bayangan sisa",
+          "summary": "Meninggalkan salinan frame sebelumnya yang memudar untuk kesan gerak cepat."
+        },
+        "vi": {
+          "name": "B\u00F3ng m\u1EDD",
+          "summary": "\u0110\u1EC3 l\u1EA1i c\u00E1c b\u1EA3n sao m\u1EDD d\u1EA7n c\u1EE7a khung tr\u01B0\u1EDBc ph\u00EDa sau, t\u1EA1o c\u1EA3m gi\u00E1c chuy\u1EC3n \u0111\u1ED9ng nhanh."
+        },
+        "th": {
+          "name": "\u0E20\u0E32\u0E1E\u0E15\u0E34\u0E14\u0E15\u0E32",
+          "summary": "\u0E17\u0E34\u0E49\u0E07\u0E2A\u0E33\u0E40\u0E19\u0E32\u0E02\u0E2D\u0E07\u0E40\u0E1F\u0E23\u0E21\u0E01\u0E48\u0E2D\u0E19\u0E2B\u0E19\u0E49\u0E32\u0E17\u0E35\u0E48\u0E04\u0E48\u0E2D\u0E22\u0E46 \u0E08\u0E32\u0E07\u0E44\u0E27\u0E49\u0E14\u0E49\u0E32\u0E19\u0E2B\u0E25\u0E31\u0E07 \u0E43\u0E2B\u0E49\u0E04\u0E27\u0E32\u0E21\u0E23\u0E39\u0E49\u0E2A\u0E36\u0E01\u0E40\u0E04\u0E25\u0E37\u0E48\u0E2D\u0E19\u0E17\u0E35\u0E48\u0E40\u0E23\u0E47\u0E27"
         }
       },
       "tags": [
@@ -69,12 +81,12 @@
       },
       "minAppVersion": "1.14.63",
       "package": {
-        "url": "packages/chickxel.effects.afterimage-1.0.3.chickxel-asset",
-        "size": 9403,
-        "sha256": "dbfed9c5e93219f9e52e9dff21cd472c7ad5d27ec20a4f76caa5eff6e34dbee3"
+        "url": "packages/chickxel.effects.afterimage-1.0.4.chickxel-asset",
+        "size": 9748,
+        "sha256": "3f51d82936768526651bd0476d956dfff4c848d767c2e3887f73d60a169e8440"
       },
       "preview": {
-        "url": "previews/chickxel.effects.afterimage-1.0.3.png",
+        "url": "previews/chickxel.effects.afterimage-1.0.4.png",
         "size": 4056,
         "sha256": "cf7b90cd9cd8936f21e4081118b7111de5eaacbe4e045ca2ebf9778fe359914b"
       },
@@ -84,7 +96,7 @@
     },
     {
       "id": "chickxel.effects.appear",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "name": "Appear / disappear",
       "summary": "The image appears or disappears via dither, scatter, wipe or opacity.",
       "translations": {
@@ -127,6 +139,18 @@
         "tr": {
           "name": "Belirme / kaybolma",
           "summary": "Resim dither, sa\u00E7\u0131lma, silme veya opakl\u0131kla belirir ya da kaybolur."
+        },
+        "id": {
+          "name": "Muncul / menghilang",
+          "summary": "Gambar muncul atau menghilang lewat dither, hamburan, sapuan, atau opasitas."
+        },
+        "vi": {
+          "name": "Hi\u1EC7n ra / bi\u1EBFn m\u1EA5t",
+          "summary": "H\u00ECnh hi\u1EC7n ra ho\u1EB7c bi\u1EBFn m\u1EA5t b\u1EB1ng dither, ph\u00E2n t\u00E1n, qu\u00E9t ho\u1EB7c \u0111\u1ED9 m\u1EDD \u0111\u1EE5c."
+        },
+        "th": {
+          "name": "\u0E1B\u0E23\u0E32\u0E01\u0E0F / \u0E2B\u0E32\u0E22\u0E44\u0E1B",
+          "summary": "\u0E20\u0E32\u0E1E\u0E1B\u0E23\u0E32\u0E01\u0E0F\u0E2B\u0E23\u0E37\u0E2D\u0E2B\u0E32\u0E22\u0E44\u0E1B\u0E14\u0E49\u0E27\u0E22\u0E14\u0E34\u0E40\u0E18\u0E2D\u0E23\u0E4C \u0E01\u0E32\u0E23\u0E01\u0E23\u0E30\u0E08\u0E32\u0E22 \u0E01\u0E32\u0E23\u0E01\u0E27\u0E32\u0E14 \u0E2B\u0E23\u0E37\u0E2D\u0E04\u0E27\u0E32\u0E21\u0E17\u0E36\u0E1A"
         }
       },
       "tags": [
@@ -146,12 +170,12 @@
       },
       "minAppVersion": "1.14.63",
       "package": {
-        "url": "packages/chickxel.effects.appear-1.0.2.chickxel-asset",
-        "size": 9532,
-        "sha256": "b9458ce00b8948920ea2bcae5ecb07b7dc6fab1041bc7908f93d89db80c683e5"
+        "url": "packages/chickxel.effects.appear-1.0.3.chickxel-asset",
+        "size": 9796,
+        "sha256": "96bb46f02066737a4a7cd435e57c0c521a954ad571d516f534577cf7a958aade"
       },
       "preview": {
-        "url": "previews/chickxel.effects.appear-1.0.2.png",
+        "url": "previews/chickxel.effects.appear-1.0.3.png",
         "size": 3928,
         "sha256": "37c7841beb9723c75ad5b811bcae51da48fb24aa23d52816a6174b343a5dd514"
       },
@@ -161,7 +185,7 @@
     },
     {
       "id": "chickxel.effects.blink",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "name": "Blink",
       "summary": "Repeatedly shows and hides (e.g. to indicate invincibility frames).",
       "translations": {
@@ -204,6 +228,18 @@
         "tr": {
           "name": "Yan\u0131p s\u00F6nme",
           "summary": "Tekrar tekrar g\u00F6sterir ve gizler (\u00F6rn. dokunulmazl\u0131k karelerini belirtmek i\u00E7in)."
+        },
+        "id": {
+          "name": "Berkedip",
+          "summary": "Muncul dan hilang berulang kali (misalnya untuk menandai waktu kebal)."
+        },
+        "vi": {
+          "name": "Nh\u1EA5p nh\u00E1y",
+          "summary": "Li\u00EAn t\u1EE5c hi\u1EC7n v\u00E0 \u1EA9n (v\u00ED d\u1EE5 \u0111\u1EC3 b\u00E1o th\u1EDDi gian b\u1EA5t t\u1EED)."
+        },
+        "th": {
+          "name": "\u0E01\u0E30\u0E1E\u0E23\u0E34\u0E1A",
+          "summary": "\u0E41\u0E2A\u0E14\u0E07\u0E41\u0E25\u0E30\u0E0B\u0E48\u0E2D\u0E19\u0E0B\u0E49\u0E33\u0E44\u0E1B\u0E21\u0E32 (\u0E40\u0E0A\u0E48\u0E19 \u0E1A\u0E2D\u0E01\u0E0A\u0E48\u0E27\u0E07\u0E40\u0E27\u0E25\u0E32\u0E2D\u0E21\u0E15\u0E30)"
         }
       },
       "tags": [
@@ -223,12 +259,12 @@
       },
       "minAppVersion": "1.14.63",
       "package": {
-        "url": "packages/chickxel.effects.blink-1.0.2.chickxel-asset",
-        "size": 6980,
-        "sha256": "124e8c9cf6206421a1e8c73c281bce4b2517007b276f636f6653cc87b2b1f963"
+        "url": "packages/chickxel.effects.blink-1.0.3.chickxel-asset",
+        "size": 7234,
+        "sha256": "eadd7da3150297b7e377af5d809dd3a8b9da8f4c6f8793648bdf924abe445a27"
       },
       "preview": {
-        "url": "previews/chickxel.effects.blink-1.0.2.png",
+        "url": "previews/chickxel.effects.blink-1.0.3.png",
         "size": 2936,
         "sha256": "3d4d35da00852effa3b85934d21ce121d0f5d687c8263cdb6b099715bf9affe3"
       },
@@ -273,7 +309,7 @@
     },
     {
       "id": "chickxel.effects.coloradjust",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "name": "Color adjustment",
       "summary": "Changes colors with grayscale, sepia, hue shift, brightness, contrast, and saturation (image unchanged).",
       "translations": {
@@ -316,6 +352,18 @@
         "tr": {
           "name": "Renk ayar\u0131",
           "summary": "Gri tonlama, sepya, ton kayd\u0131rma, parlakl\u0131k, kontrast ve doygunlukla renkleri de\u011Fi\u015Ftirir (resim de\u011Fi\u015Fmez)."
+        },
+        "id": {
+          "name": "Penyesuaian warna",
+          "summary": "Mengubah warna dengan skala abu-abu, sepia, geser rona, kecerahan, kontras, dan saturasi (gambar tidak berubah)."
+        },
+        "vi": {
+          "name": "Ch\u1EC9nh m\u00E0u",
+          "summary": "\u0110\u1ED5i m\u00E0u b\u1EB1ng thang x\u00E1m, sepia, d\u1ECBch s\u1EAFc \u0111\u1ED9, \u0111\u1ED9 s\u00E1ng, \u0111\u1ED9 t\u01B0\u01A1ng ph\u1EA3n v\u00E0 \u0111\u1ED9 b\u00E3o h\u00F2a (h\u00ECnh gi\u1EEF nguy\u00EAn)."
+        },
+        "th": {
+          "name": "\u0E1B\u0E23\u0E31\u0E1A\u0E2A\u0E35",
+          "summary": "\u0E40\u0E1B\u0E25\u0E35\u0E48\u0E22\u0E19\u0E2A\u0E35\u0E14\u0E49\u0E27\u0E22\u0E02\u0E32\u0E27\u0E14\u0E33 \u0E0B\u0E35\u0E40\u0E1B\u0E35\u0E22 \u0E40\u0E25\u0E37\u0E48\u0E2D\u0E19\u0E40\u0E09\u0E14\u0E2A\u0E35 \u0E04\u0E27\u0E32\u0E21\u0E2A\u0E27\u0E48\u0E32\u0E07 \u0E04\u0E2D\u0E19\u0E17\u0E23\u0E32\u0E2A\u0E15\u0E4C \u0E41\u0E25\u0E30\u0E04\u0E27\u0E32\u0E21\u0E2D\u0E34\u0E48\u0E21\u0E15\u0E31\u0E27 (\u0E20\u0E32\u0E1E\u0E44\u0E21\u0E48\u0E40\u0E1B\u0E25\u0E35\u0E48\u0E22\u0E19)"
         }
       },
       "tags": [
@@ -334,12 +382,12 @@
       },
       "minAppVersion": "1.14.63",
       "package": {
-        "url": "packages/chickxel.effects.coloradjust-1.0.2.chickxel-asset",
-        "size": 7255,
-        "sha256": "a588e2720d7c325acebd69d0b363a3bce0c517cf3131e25a6e36eb00ef8f85a0"
+        "url": "packages/chickxel.effects.coloradjust-1.0.3.chickxel-asset",
+        "size": 7630,
+        "sha256": "0f4fdfe7110a4096398e494fdeb6dcc1b0f93689b862a1f712c7bfb1934b49e1"
       },
       "preview": {
-        "url": "previews/chickxel.effects.coloradjust-1.0.2.png",
+        "url": "previews/chickxel.effects.coloradjust-1.0.3.png",
         "size": 493,
         "sha256": "04ee59a9a885c4c6c3238b0680ca806c3bc321c12877e3be021fac72f9521666"
       },
@@ -349,7 +397,7 @@
     },
     {
       "id": "chickxel.effects.colorcycle",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "name": "Color cycle",
       "summary": "Cycles through chosen colors in turn (flowing colors like water, fire, neon).",
       "translations": {
@@ -392,6 +440,18 @@
         "tr": {
           "name": "Renk d\u00F6ng\u00FCs\u00FC",
           "summary": "Se\u00E7ilen renkler aras\u0131nda s\u0131rayla ge\u00E7i\u015F yapar (su, ate\u015F, neon gibi akan renkler)."
+        },
+        "id": {
+          "name": "Siklus warna",
+          "summary": "Berganti antarwarna pilihan secara bergiliran (warna mengalir seperti air, api, neon)."
+        },
+        "vi": {
+          "name": "Chu k\u1EF3 m\u00E0u",
+          "summary": "L\u1EA7n l\u01B0\u1EE3t lu\u00E2n chuy\u1EC3n c\u00E1c m\u00E0u \u0111\u00E3 ch\u1ECDn (m\u00E0u ch\u1EA3y nh\u01B0 n\u01B0\u1EDBc, l\u1EEDa, neon)."
+        },
+        "th": {
+          "name": "\u0E27\u0E19\u0E2A\u0E35",
+          "summary": "\u0E27\u0E19\u0E40\u0E1B\u0E25\u0E35\u0E48\u0E22\u0E19\u0E2A\u0E35\u0E17\u0E35\u0E48\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E15\u0E32\u0E21\u0E25\u0E33\u0E14\u0E31\u0E1A (\u0E2A\u0E35\u0E44\u0E2B\u0E25\u0E40\u0E2B\u0E21\u0E37\u0E2D\u0E19\u0E19\u0E49\u0E33 \u0E44\u0E1F \u0E19\u0E35\u0E2D\u0E2D\u0E19)"
         }
       },
       "tags": [
@@ -411,12 +471,12 @@
       },
       "minAppVersion": "1.14.63",
       "package": {
-        "url": "packages/chickxel.effects.colorcycle-1.0.2.chickxel-asset",
-        "size": 5884,
-        "sha256": "df540fcef76790bf034565671c30c01c110ab0664a3378e26ccdb8cc82c868fd"
+        "url": "packages/chickxel.effects.colorcycle-1.0.3.chickxel-asset",
+        "size": 6165,
+        "sha256": "6cb8dee51ddb4431f128535a2ea7146603715b4c5bdc0c83442b01d1b066c7b1"
       },
       "preview": {
-        "url": "previews/chickxel.effects.colorcycle-1.0.2.png",
+        "url": "previews/chickxel.effects.colorcycle-1.0.3.png",
         "size": 445,
         "sha256": "90e7c43725ae1a4a783770302a1fe352ba15f1d707a214c78765db49e2a8ba3d"
       },
@@ -460,7 +520,7 @@
     },
     {
       "id": "chickxel.effects.explode",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "name": "Explode",
       "summary": "Pixels shatter and fly outward as they disappear.",
       "translations": {
@@ -503,6 +563,18 @@
         "tr": {
           "name": "Patla",
           "summary": "Pikseller kaybolurken par\u00E7alan\u0131p d\u0131\u015Fa do\u011Fru u\u00E7ar."
+        },
+        "id": {
+          "name": "Meledak",
+          "summary": "Piksel pecah dan terlempar ke luar sambil menghilang."
+        },
+        "vi": {
+          "name": "N\u1ED5 tung",
+          "summary": "Pixel v\u1EE1 v\u1EE5n v\u00E0 bay ra ngo\u00E0i khi bi\u1EBFn m\u1EA5t."
+        },
+        "th": {
+          "name": "\u0E23\u0E30\u0E40\u0E1A\u0E34\u0E14",
+          "summary": "\u0E1E\u0E34\u0E01\u0E40\u0E0B\u0E25\u0E41\u0E15\u0E01\u0E01\u0E23\u0E30\u0E08\u0E32\u0E22\u0E41\u0E25\u0E30\u0E1E\u0E38\u0E48\u0E07\u0E2D\u0E2D\u0E01\u0E44\u0E1B\u0E14\u0E49\u0E32\u0E19\u0E19\u0E2D\u0E01\u0E02\u0E13\u0E30\u0E2B\u0E32\u0E22\u0E44\u0E1B"
         }
       },
       "tags": [
@@ -522,12 +594,12 @@
       },
       "minAppVersion": "1.14.63",
       "package": {
-        "url": "packages/chickxel.effects.explode-1.0.2.chickxel-asset",
-        "size": 13920,
-        "sha256": "9a366ae1561ebac3c066f0e92f102dc2399ce4457c151e9bd1529f8a6f12a770"
+        "url": "packages/chickxel.effects.explode-1.0.3.chickxel-asset",
+        "size": 14127,
+        "sha256": "dc3ece391a23d282a23da404944a94618134bb1c31e2f56b0b0fcdcec27cc8f2"
       },
       "preview": {
-        "url": "previews/chickxel.effects.explode-1.0.2.png",
+        "url": "previews/chickxel.effects.explode-1.0.3.png",
         "size": 5224,
         "sha256": "a9c91802c84b087dd2b42e445646e411a64fc429ca6dfcc43fa74066bfdf81a4"
       },
@@ -537,7 +609,7 @@
     },
     {
       "id": "chickxel.effects.fade",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "name": "Fade in \u00B7 out",
       "summary": "Gradually raises or lowers the opacity of the whole image over the frame range.",
       "translations": {
@@ -580,6 +652,18 @@
         "tr": {
           "name": "Belirme \u00B7 solma",
           "summary": "Kare aral\u0131\u011F\u0131 boyunca t\u00FCm resmin opakl\u0131\u011F\u0131n\u0131 kademeli olarak art\u0131r\u0131r veya azalt\u0131r."
+        },
+        "id": {
+          "name": "Fade in \u00B7 out",
+          "summary": "Menaikkan atau menurunkan opasitas seluruh gambar secara bertahap sepanjang rentang frame."
+        },
+        "vi": {
+          "name": "Hi\u1EC7n d\u1EA7n \u00B7 m\u1EDD d\u1EA7n",
+          "summary": "T\u0103ng ho\u1EB7c gi\u1EA3m d\u1EA7n \u0111\u1ED9 m\u1EDD \u0111\u1EE5c c\u1EE7a to\u00E0n b\u1ED9 h\u00ECnh trong ph\u1EA1m vi khung."
+        },
+        "th": {
+          "name": "\u0E40\u0E1F\u0E14\u0E40\u0E02\u0E49\u0E32 \u00B7 \u0E2D\u0E2D\u0E01",
+          "summary": "\u0E04\u0E48\u0E2D\u0E22\u0E46 \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E2B\u0E23\u0E37\u0E2D\u0E25\u0E14\u0E04\u0E27\u0E32\u0E21\u0E17\u0E36\u0E1A\u0E02\u0E2D\u0E07\u0E20\u0E32\u0E1E\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14\u0E15\u0E25\u0E2D\u0E14\u0E0A\u0E48\u0E27\u0E07\u0E40\u0E1F\u0E23\u0E21"
         }
       },
       "tags": [
@@ -599,12 +683,12 @@
       },
       "minAppVersion": "1.14.63",
       "package": {
-        "url": "packages/chickxel.effects.fade-1.0.2.chickxel-asset",
-        "size": 7279,
-        "sha256": "5d83f1e6a230ccd1c645c2fed6ab312798db4d184dcfaa31cac0af3c5b456f2b"
+        "url": "packages/chickxel.effects.fade-1.0.3.chickxel-asset",
+        "size": 7567,
+        "sha256": "a0d9efdde8525214ac65d33882a1aa1f15730483eb43f1842a8a02bb848ba54a"
       },
       "preview": {
-        "url": "previews/chickxel.effects.fade-1.0.2.png",
+        "url": "previews/chickxel.effects.fade-1.0.3.png",
         "size": 4187,
         "sha256": "29e629eb2067f7e23e29ab4cbd5713c1bacaf145f46fdc90335a5f1fffd61d6e"
       },
@@ -648,7 +732,7 @@
     },
     {
       "id": "chickxel.effects.hitflash",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "name": "Hit flash",
       "summary": "The image flashes a single color, as if hit.",
       "translations": {
@@ -691,6 +775,18 @@
         "tr": {
           "name": "Darbe parlamas\u0131",
           "summary": "Resim, darbe alm\u0131\u015F gibi tek bir renkte parlar."
+        },
+        "id": {
+          "name": "Kilatan terkena",
+          "summary": "Gambar berkilat satu warna, seolah terkena serangan."
+        },
+        "vi": {
+          "name": "Ch\u1EDBp khi tr\u00FAng \u0111\u00F2n",
+          "summary": "H\u00ECnh l\u00F3e l\u00EAn m\u1ED9t m\u00E0u nh\u01B0 khi b\u1ECB tr\u00FAng \u0111\u00F2n."
+        },
+        "th": {
+          "name": "\u0E41\u0E1F\u0E25\u0E0A\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E42\u0E14\u0E19\u0E42\u0E08\u0E21\u0E15\u0E35",
+          "summary": "\u0E20\u0E32\u0E1E\u0E27\u0E32\u0E1A\u0E40\u0E1B\u0E47\u0E19\u0E2A\u0E35\u0E40\u0E14\u0E35\u0E22\u0E27\u0E40\u0E2B\u0E21\u0E37\u0E2D\u0E19\u0E42\u0E14\u0E19\u0E42\u0E08\u0E21\u0E15\u0E35"
         }
       },
       "tags": [
@@ -710,12 +806,12 @@
       },
       "minAppVersion": "1.14.63",
       "package": {
-        "url": "packages/chickxel.effects.hitflash-1.0.2.chickxel-asset",
-        "size": 6728,
-        "sha256": "504a00f4a31471be8d056474a57812da37f91e3231b0c36ea333fd5b24bad42b"
+        "url": "packages/chickxel.effects.hitflash-1.0.3.chickxel-asset",
+        "size": 6952,
+        "sha256": "9d0ac57d2463ec523e38d62939633be719ff8cb19edf20665037b5d20fb11ade"
       },
       "preview": {
-        "url": "previews/chickxel.effects.hitflash-1.0.2.png",
+        "url": "previews/chickxel.effects.hitflash-1.0.3.png",
         "size": 1953,
         "sha256": "ba766973cec377af92a9e59c59f5e87414181a224727c46353588927dc7b5951"
       },
@@ -725,7 +821,7 @@
     },
     {
       "id": "chickxel.effects.hologram",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "name": "Hologram",
       "summary": "Tints like a single-color projection and adds scanlines, bright bands, blink and glitch (sci-fi hologram).",
       "translations": {
@@ -768,6 +864,18 @@
         "tr": {
           "name": "Hologram",
           "summary": "Tek renkli bir projeksiyon gibi tonlar; tarama \u00E7izgileri, parlak bantlar, yan\u0131p s\u00F6nme ve bozulma ekler (bilimkurgu hologram\u0131)."
+        },
+        "id": {
+          "name": "Hologram",
+          "summary": "Mewarnai seperti proyeksi satu warna dan menambahkan garis pindai, pita terang, kedip, dan glitch (hologram fiksi ilmiah)."
+        },
+        "vi": {
+          "name": "\u1EA2nh ba chi\u1EC1u",
+          "summary": "Nhu\u1ED9m nh\u01B0 h\u00ECnh chi\u1EBFu m\u1ED9t m\u00E0u, th\u00EAm \u0111\u01B0\u1EDDng qu\u00E9t, d\u1EA3i s\u00E1ng, nh\u1EA5p nh\u00E1y v\u00E0 nhi\u1EC5u glitch (hologram khoa h\u1ECDc vi\u1EC5n t\u01B0\u1EDFng)."
+        },
+        "th": {
+          "name": "\u0E42\u0E2E\u0E42\u0E25\u0E41\u0E01\u0E23\u0E21",
+          "summary": "\u0E22\u0E49\u0E2D\u0E21\u0E2A\u0E35\u0E40\u0E2B\u0E21\u0E37\u0E2D\u0E19\u0E20\u0E32\u0E1E\u0E09\u0E32\u0E22\u0E2A\u0E35\u0E40\u0E14\u0E35\u0E22\u0E27 \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E40\u0E2A\u0E49\u0E19\u0E2A\u0E41\u0E01\u0E19 \u0E41\u0E16\u0E1A\u0E2A\u0E27\u0E48\u0E32\u0E07 \u0E01\u0E32\u0E23\u0E01\u0E30\u0E1E\u0E23\u0E34\u0E1A \u0E41\u0E25\u0E30\u0E01\u0E25\u0E34\u0E15\u0E0A\u0E4C (\u0E42\u0E2E\u0E42\u0E25\u0E41\u0E01\u0E23\u0E21\u0E44\u0E0B\u0E44\u0E1F)"
         }
       },
       "tags": [
@@ -787,12 +895,12 @@
       },
       "minAppVersion": "1.14.63",
       "package": {
-        "url": "packages/chickxel.effects.hologram-1.0.2.chickxel-asset",
-        "size": 16163,
-        "sha256": "b02f64a98b766d8bbe7dcc4a59e135f6a53adfd298a0963a63e4904aa3cd5c13"
+        "url": "packages/chickxel.effects.hologram-1.0.3.chickxel-asset",
+        "size": 16542,
+        "sha256": "826fd9a99daa9c4b5143daf8ec08a5050216a73a2e2dd6be64f47d675a03afe7"
       },
       "preview": {
-        "url": "previews/chickxel.effects.hologram-1.0.2.png",
+        "url": "previews/chickxel.effects.hologram-1.0.3.png",
         "size": 6126,
         "sha256": "fefd9cf95aadaff140877e049226b199ecfdfafcc7c1f7ddd3b6b4d1873f0d3f"
       },
@@ -836,7 +944,7 @@
     },
     {
       "id": "chickxel.effects.melt",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "name": "Melt",
       "summary": "Pixels drip down with each column at a different speed.",
       "translations": {
@@ -879,6 +987,18 @@
         "tr": {
           "name": "Erime",
           "summary": "Pikseller her s\u00FCtun farkl\u0131 h\u0131zda olacak \u015Fekilde a\u015Fa\u011F\u0131 damlar."
+        },
+        "id": {
+          "name": "Meleleh",
+          "summary": "Piksel menetes ke bawah dengan kecepatan berbeda di tiap kolom."
+        },
+        "vi": {
+          "name": "Tan ch\u1EA3y",
+          "summary": "Pixel ch\u1EA3y xu\u1ED1ng, m\u1ED7i c\u1ED9t v\u1EDBi t\u1ED1c \u0111\u1ED9 kh\u00E1c nhau."
+        },
+        "th": {
+          "name": "\u0E25\u0E30\u0E25\u0E32\u0E22",
+          "summary": "\u0E1E\u0E34\u0E01\u0E40\u0E0B\u0E25\u0E44\u0E2B\u0E25\u0E22\u0E49\u0E2D\u0E22\u0E25\u0E07\u0E42\u0E14\u0E22\u0E41\u0E15\u0E48\u0E25\u0E30\u0E04\u0E2D\u0E25\u0E31\u0E21\u0E19\u0E4C\u0E21\u0E35\u0E04\u0E27\u0E32\u0E21\u0E40\u0E23\u0E47\u0E27\u0E15\u0E48\u0E32\u0E07\u0E01\u0E31\u0E19"
         }
       },
       "tags": [
@@ -898,12 +1018,12 @@
       },
       "minAppVersion": "1.14.63",
       "package": {
-        "url": "packages/chickxel.effects.melt-1.0.2.chickxel-asset",
-        "size": 9016,
-        "sha256": "9b82654b0c0e480284168e548c334fd04a54d1b085578b7c4858c75cf8e40488"
+        "url": "packages/chickxel.effects.melt-1.0.3.chickxel-asset",
+        "size": 9241,
+        "sha256": "9b6bfbd85ee6564ce7ffe67cc50acd7551bd3bce64023901fddcd63374e00ba6"
       },
       "preview": {
-        "url": "previews/chickxel.effects.melt-1.0.2.png",
+        "url": "previews/chickxel.effects.melt-1.0.3.png",
         "size": 3768,
         "sha256": "32ea6d9850ba5887491740499cd85c9cd0e6b3770b47fa7745c173e4a73cf4c3"
       },
@@ -913,7 +1033,7 @@
     },
     {
       "id": "chickxel.effects.outline",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "name": "Outline",
       "summary": "Draws an outline around the image (outside = beyond the image, inside = on edge pixels). The line is a fixed color or the touching pixels\u0027 color made darker or lighter (shade from neighbors).",
       "translations": {
@@ -956,6 +1076,18 @@
         "tr": {
           "name": "D\u0131\u015F \u00E7izgi",
           "summary": "Resmin \u00E7evresine d\u0131\u015F \u00E7izgi \u00E7izer (d\u0131\u015F = resmin \u00F6tesi, i\u00E7 = kenar pikselleri). \u00C7izgi sabit bir renk ya da kom\u015Fu piksellerin koyula\u015Ft\u0131r\u0131lm\u0131\u015F veya a\u00E7\u0131lm\u0131\u015F rengidir."
+        },
+        "id": {
+          "name": "Garis tepi",
+          "summary": "Menggambar garis tepi di sekitar gambar (luar = di luar gambar, dalam = di piksel tepi). Warnanya tetap atau warna piksel tetangga yang digelapkan/diterangkan."
+        },
+        "vi": {
+          "name": "Vi\u1EC1n ngo\u00E0i",
+          "summary": "V\u1EBD vi\u1EC1n quanh h\u00ECnh (ngo\u00E0i = b\u00EAn ngo\u00E0i h\u00ECnh, trong = tr\u00EAn pixel m\u00E9p). M\u00E0u c\u1ED1 \u0111\u1ECBnh ho\u1EB7c m\u00E0u pixel k\u1EC1 \u0111\u01B0\u1EE3c l\u00E0m \u0111\u1EADm hay nh\u1EA1t h\u01A1n."
+        },
+        "th": {
+          "name": "\u0E40\u0E2A\u0E49\u0E19\u0E02\u0E2D\u0E1A",
+          "summary": "\u0E27\u0E32\u0E14\u0E40\u0E2A\u0E49\u0E19\u0E02\u0E2D\u0E1A\u0E23\u0E2D\u0E1A\u0E20\u0E32\u0E1E (\u0E14\u0E49\u0E32\u0E19\u0E19\u0E2D\u0E01 = \u0E19\u0E2D\u0E01\u0E20\u0E32\u0E1E, \u0E14\u0E49\u0E32\u0E19\u0E43\u0E19 = \u0E1A\u0E19\u0E1E\u0E34\u0E01\u0E40\u0E0B\u0E25\u0E02\u0E2D\u0E1A) \u0E43\u0E0A\u0E49\u0E2A\u0E35\u0E17\u0E35\u0E48\u0E01\u0E33\u0E2B\u0E19\u0E14\u0E2B\u0E23\u0E37\u0E2D\u0E2A\u0E35\u0E1E\u0E34\u0E01\u0E40\u0E0B\u0E25\u0E02\u0E49\u0E32\u0E07\u0E40\u0E04\u0E35\u0E22\u0E07\u0E17\u0E35\u0E48\u0E40\u0E02\u0E49\u0E21\u0E2B\u0E23\u0E37\u0E2D\u0E2D\u0E48\u0E2D\u0E19\u0E25\u0E07"
         }
       },
       "tags": [
@@ -974,12 +1106,12 @@
       },
       "minAppVersion": "1.14.63",
       "package": {
-        "url": "packages/chickxel.effects.outline-1.0.2.chickxel-asset",
-        "size": 9662,
-        "sha256": "7946df7ec5176f30c4c316bc04e6105a69fd375ac95b7b93917af7d43da2c39c"
+        "url": "packages/chickxel.effects.outline-1.0.3.chickxel-asset",
+        "size": 10058,
+        "sha256": "a5731a56aebc88c40b907790851713363e4ab72a93c3a5e131a03f313d7e0bc8"
       },
       "preview": {
-        "url": "previews/chickxel.effects.outline-1.0.2.png",
+        "url": "previews/chickxel.effects.outline-1.0.3.png",
         "size": 490,
         "sha256": "c81bba8656f4d577cfd9cb75bf243321607d4e296a0d3711144b83fe7ecedb92"
       },
@@ -1023,7 +1155,7 @@
     },
     {
       "id": "chickxel.effects.paletteswap",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "name": "Palette swap",
       "summary": "Swaps chosen colors for other colors (palette swap \u2014 the same image in different colors).",
       "translations": {
@@ -1066,6 +1198,18 @@
         "tr": {
           "name": "Palet de\u011Fi\u015Ftirme",
           "summary": "Se\u00E7ilen renkleri ba\u015Fka renklerle de\u011Fi\u015Ftirir (palet de\u011Fi\u015Ftirme \u2014 ayn\u0131 resim farkl\u0131 renklerde)."
+        },
+        "id": {
+          "name": "Tukar palet",
+          "summary": "Mengganti warna pilihan dengan warna lain (tukar palet \u2014 gambar sama dengan warna berbeda)."
+        },
+        "vi": {
+          "name": "\u0110\u1ED5i b\u1EA3ng m\u00E0u",
+          "summary": "\u0110\u1ED5i c\u00E1c m\u00E0u \u0111\u00E3 ch\u1ECDn sang m\u00E0u kh\u00E1c (palette swap \u2014 c\u00F9ng m\u1ED9t h\u00ECnh v\u1EDBi m\u00E0u kh\u00E1c)."
+        },
+        "th": {
+          "name": "\u0E2A\u0E25\u0E31\u0E1A\u0E1E\u0E32\u0E40\u0E25\u0E15",
+          "summary": "\u0E40\u0E1B\u0E25\u0E35\u0E48\u0E22\u0E19\u0E2A\u0E35\u0E17\u0E35\u0E48\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E40\u0E1B\u0E47\u0E19\u0E2A\u0E35\u0E2D\u0E37\u0E48\u0E19 (\u0E2A\u0E25\u0E31\u0E1A\u0E1E\u0E32\u0E40\u0E25\u0E15 \u2014 \u0E20\u0E32\u0E1E\u0E40\u0E14\u0E34\u0E21\u0E43\u0E19\u0E2A\u0E35\u0E17\u0E35\u0E48\u0E15\u0E48\u0E32\u0E07\u0E2D\u0E2D\u0E01\u0E44\u0E1B)"
         }
       },
       "tags": [
@@ -1084,12 +1228,12 @@
       },
       "minAppVersion": "1.14.63",
       "package": {
-        "url": "packages/chickxel.effects.paletteswap-1.0.2.chickxel-asset",
-        "size": 5733,
-        "sha256": "03349ab680acbb65607dad0b461efd09343442f71f5d38e84369416d06821330"
+        "url": "packages/chickxel.effects.paletteswap-1.0.3.chickxel-asset",
+        "size": 5996,
+        "sha256": "b6e658ce3f75bd02caa541abb945251f842149f7e2b7e11fd9974a4d8b0a8e21"
       },
       "preview": {
-        "url": "previews/chickxel.effects.paletteswap-1.0.2.png",
+        "url": "previews/chickxel.effects.paletteswap-1.0.3.png",
         "size": 445,
         "sha256": "90e7c43725ae1a4a783770302a1fe352ba15f1d707a214c78765db49e2a8ba3d"
       },
@@ -1099,7 +1243,7 @@
     },
     {
       "id": "chickxel.effects.reflection",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "name": "Reflection",
       "summary": "Flips the image and reflects it below, above or to a side, fading gradually (water/floor/wall reflection).",
       "translations": {
@@ -1142,6 +1286,18 @@
         "tr": {
           "name": "Yans\u0131ma",
           "summary": "Resmi \u00E7evirip alt\u0131na, \u00FCst\u00FCne veya bir yan\u0131na yans\u0131t\u0131r, giderek solar (su/zemin/duvar yans\u0131mas\u0131)."
+        },
+        "id": {
+          "name": "Pantulan",
+          "summary": "Membalik gambar dan memantulkannya di bawah, atas, atau samping dengan memudar bertahap (pantulan air/lantai/dinding)."
+        },
+        "vi": {
+          "name": "Ph\u1EA3n chi\u1EBFu",
+          "summary": "L\u1EADt h\u00ECnh v\u00E0 ph\u1EA3n chi\u1EBFu b\u00EAn d\u01B0\u1EDBi, b\u00EAn tr\u00EAn ho\u1EB7c sang b\u00EAn, m\u1EDD d\u1EA7n (ph\u1EA3n chi\u1EBFu m\u1EB7t n\u01B0\u1EDBc/s\u00E0n/t\u01B0\u1EDDng)."
+        },
+        "th": {
+          "name": "\u0E40\u0E07\u0E32\u0E2A\u0E30\u0E17\u0E49\u0E2D\u0E19",
+          "summary": "\u0E1E\u0E25\u0E34\u0E01\u0E20\u0E32\u0E1E\u0E41\u0E25\u0E30\u0E2A\u0E30\u0E17\u0E49\u0E2D\u0E19\u0E14\u0E49\u0E32\u0E19\u0E25\u0E48\u0E32\u0E07 \u0E14\u0E49\u0E32\u0E19\u0E1A\u0E19 \u0E2B\u0E23\u0E37\u0E2D\u0E14\u0E49\u0E32\u0E19\u0E02\u0E49\u0E32\u0E07 \u0E42\u0E14\u0E22\u0E04\u0E48\u0E2D\u0E22\u0E46 \u0E08\u0E32\u0E07\u0E25\u0E07 (\u0E40\u0E07\u0E32\u0E2A\u0E30\u0E17\u0E49\u0E2D\u0E19\u0E19\u0E49\u0E33/\u0E1E\u0E37\u0E49\u0E19/\u0E1C\u0E19\u0E31\u0E07)"
         }
       },
       "tags": [
@@ -1160,12 +1316,12 @@
       },
       "minAppVersion": "1.14.63",
       "package": {
-        "url": "packages/chickxel.effects.reflection-1.0.2.chickxel-asset",
-        "size": 8978,
-        "sha256": "f54094239ce681bf348a9b2bb42ab42666319eb90b9552f3ac5eec7dc71e26f5"
+        "url": "packages/chickxel.effects.reflection-1.0.3.chickxel-asset",
+        "size": 9331,
+        "sha256": "c7c7783838a72ab6822dc13d104cb08269dd5f66f5daa0ba812e17b39839c0ad"
       },
       "preview": {
-        "url": "previews/chickxel.effects.reflection-1.0.2.png",
+        "url": "previews/chickxel.effects.reflection-1.0.3.png",
         "size": 466,
         "sha256": "4fb7b16b179e9470bcfac696a247ebb767561566b1a8ac16359bed5e896dae90"
       },
@@ -1209,7 +1365,7 @@
     },
     {
       "id": "chickxel.effects.rotate",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "name": "Rotate",
       "summary": "Rotates the image (RotSprite \u2014 no new colors or translucency).",
       "translations": {
@@ -1252,6 +1408,18 @@
         "tr": {
           "name": "D\u00F6nd\u00FCr",
           "summary": "Resmi d\u00F6nd\u00FCr\u00FCr (RotSprite \u2014 yeni renk veya yar\u0131 saydaml\u0131k yok)."
+        },
+        "id": {
+          "name": "Putar",
+          "summary": "Memutar gambar (RotSprite \u2014 tanpa warna baru atau semi-transparansi)."
+        },
+        "vi": {
+          "name": "Xoay",
+          "summary": "Xoay h\u00ECnh (RotSprite \u2014 kh\u00F4ng th\u00EAm m\u00E0u m\u1EDBi hay b\u00E1n trong su\u1ED1t)."
+        },
+        "th": {
+          "name": "\u0E2B\u0E21\u0E38\u0E19",
+          "summary": "\u0E2B\u0E21\u0E38\u0E19\u0E20\u0E32\u0E1E (RotSprite \u2014 \u0E44\u0E21\u0E48\u0E21\u0E35\u0E2A\u0E35\u0E43\u0E2B\u0E21\u0E48\u0E2B\u0E23\u0E37\u0E2D\u0E04\u0E27\u0E32\u0E21\u0E42\u0E1B\u0E23\u0E48\u0E07\u0E41\u0E2A\u0E07\u0E40\u0E1E\u0E34\u0E48\u0E21)"
         }
       },
       "tags": [
@@ -1271,12 +1439,12 @@
       },
       "minAppVersion": "1.14.63",
       "package": {
-        "url": "packages/chickxel.effects.rotate-1.0.2.chickxel-asset",
-        "size": 9846,
-        "sha256": "5e88f8f07809f9c354226e9ab895b3e40c0299bd4390766c1f44f400949c8dd0"
+        "url": "packages/chickxel.effects.rotate-1.0.3.chickxel-asset",
+        "size": 10048,
+        "sha256": "125267ea6652f1f85d7f4b7563a58cb3a03bb7cdbd70eca795ce576a09aa14ff"
       },
       "preview": {
-        "url": "previews/chickxel.effects.rotate-1.0.2.png",
+        "url": "previews/chickxel.effects.rotate-1.0.3.png",
         "size": 3433,
         "sha256": "33d1058f2aa21b997cc0e3c474540e182c1de366106f5548a25f5457c7090cd9"
       },
@@ -1286,7 +1454,7 @@
     },
     {
       "id": "chickxel.effects.shadow",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "name": "Shadow",
       "summary": "Casts a copy of the image shape diagonally behind it as a shadow.",
       "translations": {
@@ -1329,6 +1497,18 @@
         "tr": {
           "name": "G\u00F6lge",
           "summary": "Resim \u015Feklinin bir kopyas\u0131n\u0131 g\u00F6lge olarak \u00E7apraz bi\u00E7imde arkas\u0131na d\u00FC\u015F\u00FCr\u00FCr."
+        },
+        "id": {
+          "name": "Bayangan",
+          "summary": "Menaruh salinan bentuk gambar secara diagonal di belakangnya sebagai bayangan."
+        },
+        "vi": {
+          "name": "\u0110\u1ED5 b\u00F3ng",
+          "summary": "\u0110\u1EB7t b\u1EA3n sao h\u00ECnh d\u1EA1ng c\u1EE7a h\u00ECnh ch\u00E9o ph\u00EDa sau l\u00E0m b\u00F3ng."
+        },
+        "th": {
+          "name": "\u0E40\u0E07\u0E32",
+          "summary": "\u0E17\u0E2D\u0E14\u0E40\u0E07\u0E32\u0E23\u0E39\u0E1B\u0E17\u0E23\u0E07\u0E40\u0E14\u0E35\u0E22\u0E27\u0E01\u0E31\u0E1A\u0E20\u0E32\u0E1E\u0E40\u0E09\u0E35\u0E22\u0E07\u0E44\u0E27\u0E49\u0E14\u0E49\u0E32\u0E19\u0E2B\u0E25\u0E31\u0E07"
         }
       },
       "tags": [
@@ -1347,12 +1527,12 @@
       },
       "minAppVersion": "1.14.63",
       "package": {
-        "url": "packages/chickxel.effects.shadow-1.0.2.chickxel-asset",
-        "size": 6509,
-        "sha256": "f688b4fce88db460e80c4b03da481be691befe7a130cb0f34483fcba229c1431"
+        "url": "packages/chickxel.effects.shadow-1.0.3.chickxel-asset",
+        "size": 6734,
+        "sha256": "f2a6a7f4ba5bbd9d7684087195ac41531d07047c067795c020bb4b697875242a"
       },
       "preview": {
-        "url": "previews/chickxel.effects.shadow-1.0.2.png",
+        "url": "previews/chickxel.effects.shadow-1.0.3.png",
         "size": 463,
         "sha256": "fe4758a69edc2db2831f2ad4ebaa89acec104eb4e1b90390b33caeae59b5b507"
       },
@@ -1397,7 +1577,7 @@
     },
     {
       "id": "chickxel.effects.shine",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "name": "Light sweep",
       "summary": "A band of light sweeps across the image from one side to the other (shine).",
       "translations": {
@@ -1440,6 +1620,18 @@
         "tr": {
           "name": "I\u015F\u0131k s\u00FCp\u00FCrmesi",
           "summary": "Bir \u0131\u015F\u0131k band\u0131 resmin bir taraf\u0131ndan di\u011Ferine s\u00FCp\u00FCr\u00FCr (parlama)."
+        },
+        "id": {
+          "name": "Sapuan cahaya",
+          "summary": "Pita cahaya menyapu gambar dari satu sisi ke sisi lain (kilau)."
+        },
+        "vi": {
+          "name": "Qu\u00E9t s\u00E1ng",
+          "summary": "M\u1ED9t d\u1EA3i s\u00E1ng qu\u00E9t qua h\u00ECnh t\u1EEB b\u00EAn n\u00E0y sang b\u00EAn kia (\u00E1nh b\u00F3ng)."
+        },
+        "th": {
+          "name": "\u0E41\u0E2A\u0E07\u0E01\u0E27\u0E32\u0E14",
+          "summary": "\u0E41\u0E16\u0E1A\u0E41\u0E2A\u0E07\u0E01\u0E27\u0E32\u0E14\u0E1C\u0E48\u0E32\u0E19\u0E20\u0E32\u0E1E\u0E08\u0E32\u0E01\u0E14\u0E49\u0E32\u0E19\u0E2B\u0E19\u0E36\u0E48\u0E07\u0E44\u0E1B\u0E2D\u0E35\u0E01\u0E14\u0E49\u0E32\u0E19 (\u0E1B\u0E23\u0E30\u0E01\u0E32\u0E22\u0E40\u0E07\u0E32)"
         }
       },
       "tags": [
@@ -1459,12 +1651,12 @@
       },
       "minAppVersion": "1.14.63",
       "package": {
-        "url": "packages/chickxel.effects.shine-1.0.2.chickxel-asset",
-        "size": 8596,
-        "sha256": "8cf6cf2969585d40eab1fed1070354f935249fa3ccecfd8b4bc247d8cb8df42e"
+        "url": "packages/chickxel.effects.shine-1.0.3.chickxel-asset",
+        "size": 8838,
+        "sha256": "ed3ef6aa5966a515298131b9241cf357426d3026cf54eec00e5011c415e8b369"
       },
       "preview": {
-        "url": "previews/chickxel.effects.shine-1.0.2.png",
+        "url": "previews/chickxel.effects.shine-1.0.3.png",
         "size": 4060,
         "sha256": "ae1dfe335ac50bf0c556e484246e3fd9a1650f26a4f6a57f93256057b4311b31"
       },
@@ -1508,7 +1700,7 @@
     },
     {
       "id": "chickxel.effects.shockwave",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "name": "Shockwave ring",
       "summary": "A pixel circle ring spreads out from the center.",
       "translations": {
@@ -1551,6 +1743,18 @@
         "tr": {
           "name": "\u015Eok dalgas\u0131 halkas\u0131",
           "summary": "Merkezden piksel bir daire halkas\u0131 yay\u0131l\u0131r."
+        },
+        "id": {
+          "name": "Cincin gelombang kejut",
+          "summary": "Cincin lingkaran piksel menyebar dari tengah."
+        },
+        "vi": {
+          "name": "V\u00F2ng s\u00F3ng xung k\u00EDch",
+          "summary": "M\u1ED9t v\u00F2ng tr\u00F2n pixel lan ra t\u1EEB t\u00E2m."
+        },
+        "th": {
+          "name": "\u0E27\u0E07\u0E41\u0E2B\u0E27\u0E19\u0E04\u0E25\u0E37\u0E48\u0E19\u0E01\u0E23\u0E30\u0E41\u0E17\u0E01",
+          "summary": "\u0E27\u0E07\u0E41\u0E2B\u0E27\u0E19\u0E1E\u0E34\u0E01\u0E40\u0E0B\u0E25\u0E41\u0E1C\u0E48\u0E2D\u0E2D\u0E01\u0E08\u0E32\u0E01\u0E08\u0E38\u0E14\u0E28\u0E39\u0E19\u0E22\u0E4C\u0E01\u0E25\u0E32\u0E07"
         }
       },
       "tags": [
@@ -1570,12 +1774,12 @@
       },
       "minAppVersion": "1.14.63",
       "package": {
-        "url": "packages/chickxel.effects.shockwave-1.0.2.chickxel-asset",
-        "size": 10869,
-        "sha256": "1e50d2e52d7c1bd22dec1366a40b8a94d23e60a885803d1a883ce99677f4acc5"
+        "url": "packages/chickxel.effects.shockwave-1.0.3.chickxel-asset",
+        "size": 11072,
+        "sha256": "0c116f5250b125a99190e234bfb6ff218f9a1064a349347f951097395f83d5f8"
       },
       "preview": {
-        "url": "previews/chickxel.effects.shockwave-1.0.2.png",
+        "url": "previews/chickxel.effects.shockwave-1.0.3.png",
         "size": 4015,
         "sha256": "6b4a2af0038d3b0e5733b6fa1b239220a166008ec663b60cdf2ce0f199300a84"
       },
@@ -1585,7 +1789,7 @@
     },
     {
       "id": "chickxel.effects.squash",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "name": "Squash \u0026 stretch",
       "summary": "Wobbles horizontally and vertically like jelly, then returns to its original shape.",
       "translations": {
@@ -1628,6 +1832,18 @@
         "tr": {
           "name": "Ezme ve uzatma",
           "summary": "J\u00F6le gibi yatay ve dikey sallan\u0131r, sonra orijinal \u015Fekline d\u00F6ner."
+        },
+        "id": {
+          "name": "Pipih \u0026 regang",
+          "summary": "Bergoyang mendatar dan tegak seperti jeli, lalu kembali ke bentuk semula."
+        },
+        "vi": {
+          "name": "Co \u0026 gi\u00E3n",
+          "summary": "Rung rinh theo chi\u1EC1u ngang v\u00E0 d\u1ECDc nh\u01B0 th\u1EA1ch, r\u1ED3i tr\u1EDF v\u1EC1 h\u00ECnh d\u1EA1ng ban \u0111\u1EA7u."
+        },
+        "th": {
+          "name": "\u0E1A\u0E35\u0E1A\u0E41\u0E25\u0E30\u0E22\u0E37\u0E14",
+          "summary": "\u0E14\u0E38\u0E4A\u0E01\u0E14\u0E34\u0E4A\u0E01\u0E41\u0E19\u0E27\u0E19\u0E2D\u0E19\u0E41\u0E25\u0E30\u0E41\u0E19\u0E27\u0E15\u0E31\u0E49\u0E07\u0E40\u0E2B\u0E21\u0E37\u0E2D\u0E19\u0E40\u0E22\u0E25\u0E25\u0E35\u0E48 \u0E41\u0E25\u0E49\u0E27\u0E01\u0E25\u0E31\u0E1A\u0E2A\u0E39\u0E48\u0E23\u0E39\u0E1B\u0E17\u0E23\u0E07\u0E40\u0E14\u0E34\u0E21"
         }
       },
       "tags": [
@@ -1647,12 +1863,12 @@
       },
       "minAppVersion": "1.14.63",
       "package": {
-        "url": "packages/chickxel.effects.squash-1.0.2.chickxel-asset",
-        "size": 8775,
-        "sha256": "0e70db7bc9c6061c1fb458c1cabb1b2f7c4a7c6e327004d14300bcf3328970fc"
+        "url": "packages/chickxel.effects.squash-1.0.3.chickxel-asset",
+        "size": 9074,
+        "sha256": "00cf6cadea4aa2018f50834ed6332b08e9974106b60ffdb3f6f4c3719613bd8b"
       },
       "preview": {
-        "url": "previews/chickxel.effects.squash-1.0.2.png",
+        "url": "previews/chickxel.effects.squash-1.0.3.png",
         "size": 2673,
         "sha256": "9f4891fe7c22a2fef3ab82351b89f2d4176b20ecf616cc72631549d5a31d4919"
       },
@@ -1662,7 +1878,7 @@
     },
     {
       "id": "chickxel.gradients.fire",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": "Fire",
       "summary": "The Fire gradient from Chickxel\u0027s built-in set.",
       "translations": {
@@ -1705,6 +1921,18 @@
         "tr": {
           "name": "Ate\u015F",
           "summary": "Chickxel\u0027in yerle\u015Fik setindeki Ate\u015F gradyan\u0131."
+        },
+        "id": {
+          "name": "Api",
+          "summary": "Gradien Api dari set bawaan Chickxel."
+        },
+        "vi": {
+          "name": "L\u1EEDa",
+          "summary": "D\u1EA3i chuy\u1EC3n m\u00E0u L\u1EEDa t\u1EEB b\u1ED9 c\u00F3 s\u1EB5n c\u1EE7a Chickxel."
+        },
+        "th": {
+          "name": "\u0E44\u0E1F",
+          "summary": "\u0E44\u0E25\u0E48\u0E23\u0E30\u0E14\u0E31\u0E1A\u0E2A\u0E35\u0E44\u0E1F\u0E08\u0E32\u0E01\u0E0A\u0E38\u0E14\u0E43\u0E19\u0E15\u0E31\u0E27\u0E02\u0E2D\u0E07 Chickxel"
         }
       },
       "tags": [
@@ -1723,12 +1951,12 @@
       },
       "minAppVersion": "1.14.55",
       "package": {
-        "url": "packages/chickxel.gradients.fire-1.0.1.chickxel-asset",
-        "size": 2809,
-        "sha256": "ea63b817244c3ce58bb98da09550131f5fc5cfce54a39f2342e69de9b1723dc1"
+        "url": "packages/chickxel.gradients.fire-1.0.2.chickxel-asset",
+        "size": 2974,
+        "sha256": "186c6a5f4ffcecd78ff9a65f842ebed1942776d4bebac2b2d92e3034a243d1fc"
       },
       "preview": {
-        "url": "previews/chickxel.gradients.fire-1.0.1.png",
+        "url": "previews/chickxel.gradients.fire-1.0.2.png",
         "size": 236,
         "sha256": "7ccbfb23e9ab34bceb5aa4564f69cb47aa81d2683cc0306dc45a83ab0c7f07aa"
       },
@@ -1738,7 +1966,7 @@
     },
     {
       "id": "chickxel.gradients.forest",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": "Forest",
       "summary": "The Forest gradient from Chickxel\u0027s built-in set.",
       "translations": {
@@ -1781,6 +2009,18 @@
         "tr": {
           "name": "Orman",
           "summary": "Chickxel\u0027in yerle\u015Fik setindeki Orman gradyan\u0131."
+        },
+        "id": {
+          "name": "Hutan",
+          "summary": "Gradien Hutan dari set bawaan Chickxel."
+        },
+        "vi": {
+          "name": "R\u1EEBng xanh",
+          "summary": "D\u1EA3i chuy\u1EC3n m\u00E0u R\u1EEBng xanh t\u1EEB b\u1ED9 c\u00F3 s\u1EB5n c\u1EE7a Chickxel."
+        },
+        "th": {
+          "name": "\u0E1B\u0E48\u0E32",
+          "summary": "\u0E44\u0E25\u0E48\u0E23\u0E30\u0E14\u0E31\u0E1A\u0E2A\u0E35\u0E1B\u0E48\u0E32\u0E08\u0E32\u0E01\u0E0A\u0E38\u0E14\u0E43\u0E19\u0E15\u0E31\u0E27\u0E02\u0E2D\u0E07 Chickxel"
         }
       },
       "tags": [
@@ -1799,12 +2039,12 @@
       },
       "minAppVersion": "1.14.55",
       "package": {
-        "url": "packages/chickxel.gradients.forest-1.0.1.chickxel-asset",
-        "size": 2803,
-        "sha256": "02dd45e657da485531e5a4e4463632c5b86a0bad51c6979d157c68704f0928fa"
+        "url": "packages/chickxel.gradients.forest-1.0.2.chickxel-asset",
+        "size": 2969,
+        "sha256": "35578de6669f2bdc8465d1517570541c246c0b215d80de936c30eebbb36cfa57"
       },
       "preview": {
-        "url": "previews/chickxel.gradients.forest-1.0.1.png",
+        "url": "previews/chickxel.gradients.forest-1.0.2.png",
         "size": 212,
         "sha256": "eb3c8437cfc9128a13a468dd1eab8435bbc67aa86c58c38586306987a89767cf"
       },
@@ -1814,7 +2054,7 @@
     },
     {
       "id": "chickxel.gradients.grayscale",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": "Grayscale",
       "summary": "The Grayscale gradient from Chickxel\u0027s built-in set.",
       "translations": {
@@ -1857,6 +2097,18 @@
         "tr": {
           "name": "Gri tonlama",
           "summary": "Chickxel\u0027in yerle\u015Fik setindeki Gri Tonlama gradyan\u0131."
+        },
+        "id": {
+          "name": "Skala Abu-abu",
+          "summary": "Gradien Skala Abu-abu dari set bawaan Chickxel."
+        },
+        "vi": {
+          "name": "Thang x\u00E1m",
+          "summary": "D\u1EA3i chuy\u1EC3n m\u00E0u Thang x\u00E1m t\u1EEB b\u1ED9 c\u00F3 s\u1EB5n c\u1EE7a Chickxel."
+        },
+        "th": {
+          "name": "\u0E42\u0E17\u0E19\u0E40\u0E17\u0E32",
+          "summary": "\u0E44\u0E25\u0E48\u0E23\u0E30\u0E14\u0E31\u0E1A\u0E2A\u0E35\u0E42\u0E17\u0E19\u0E40\u0E17\u0E32\u0E08\u0E32\u0E01\u0E0A\u0E38\u0E14\u0E43\u0E19\u0E15\u0E31\u0E27\u0E02\u0E2D\u0E07 Chickxel"
         }
       },
       "tags": [
@@ -1875,12 +2127,12 @@
       },
       "minAppVersion": "1.14.55",
       "package": {
-        "url": "packages/chickxel.gradients.grayscale-1.0.1.chickxel-asset",
-        "size": 2758,
-        "sha256": "7da6c260a977a6d95848acbe5756544a5afaba634575c9247a46e43fee5a87a8"
+        "url": "packages/chickxel.gradients.grayscale-1.0.2.chickxel-asset",
+        "size": 2941,
+        "sha256": "1eea571dfefa62fac64c2608808c59a8d091947ef2ac56ef781b3a1d2d9e2eff"
       },
       "preview": {
-        "url": "previews/chickxel.gradients.grayscale-1.0.1.png",
+        "url": "previews/chickxel.gradients.grayscale-1.0.2.png",
         "size": 119,
         "sha256": "1256107deafa816955fe2b9a62a3127be7033412d808b3e360ccff68bb0c20fc"
       },
@@ -1890,7 +2142,7 @@
     },
     {
       "id": "chickxel.gradients.ocean",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": "Ocean",
       "summary": "The Ocean gradient from Chickxel\u0027s built-in set.",
       "translations": {
@@ -1933,6 +2185,18 @@
         "tr": {
           "name": "Okyanus",
           "summary": "Chickxel\u0027in yerle\u015Fik setindeki Okyanus gradyan\u0131."
+        },
+        "id": {
+          "name": "Samudra",
+          "summary": "Gradien Samudra dari set bawaan Chickxel."
+        },
+        "vi": {
+          "name": "\u0110\u1EA1i d\u01B0\u01A1ng",
+          "summary": "D\u1EA3i chuy\u1EC3n m\u00E0u \u0110\u1EA1i d\u01B0\u01A1ng t\u1EEB b\u1ED9 c\u00F3 s\u1EB5n c\u1EE7a Chickxel."
+        },
+        "th": {
+          "name": "\u0E21\u0E2B\u0E32\u0E2A\u0E21\u0E38\u0E17\u0E23",
+          "summary": "\u0E44\u0E25\u0E48\u0E23\u0E30\u0E14\u0E31\u0E1A\u0E2A\u0E35\u0E21\u0E2B\u0E32\u0E2A\u0E21\u0E38\u0E17\u0E23\u0E08\u0E32\u0E01\u0E0A\u0E38\u0E14\u0E43\u0E19\u0E15\u0E31\u0E27\u0E02\u0E2D\u0E07 Chickxel"
         }
       },
       "tags": [
@@ -1951,12 +2215,12 @@
       },
       "minAppVersion": "1.14.55",
       "package": {
-        "url": "packages/chickxel.gradients.ocean-1.0.1.chickxel-asset",
-        "size": 2796,
-        "sha256": "2ff3ab441dea2b814e7a490bd94021fe25d3777ffc74141bb44f69288024e47a"
+        "url": "packages/chickxel.gradients.ocean-1.0.2.chickxel-asset",
+        "size": 2988,
+        "sha256": "70b8133d7300907c5fbb6c7ea81060f5dd3b21f6e8d8ccacb00ed55bdd3101fa"
       },
       "preview": {
-        "url": "previews/chickxel.gradients.ocean-1.0.1.png",
+        "url": "previews/chickxel.gradients.ocean-1.0.2.png",
         "size": 224,
         "sha256": "28c946bdbd8b5aab45c1d9db50fe7ee5cd69b38709045e0e1b59324b11d2a033"
       },
@@ -1966,7 +2230,7 @@
     },
     {
       "id": "chickxel.gradients.rainbow",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": "Rainbow",
       "summary": "The Rainbow gradient from Chickxel\u0027s built-in set.",
       "translations": {
@@ -2009,6 +2273,18 @@
         "tr": {
           "name": "G\u00F6kku\u015Fa\u011F\u0131",
           "summary": "Chickxel\u0027in yerle\u015Fik setindeki G\u00F6kku\u015Fa\u011F\u0131 gradyan\u0131."
+        },
+        "id": {
+          "name": "Pelangi",
+          "summary": "Gradien Pelangi dari set bawaan Chickxel."
+        },
+        "vi": {
+          "name": "C\u1EA7u v\u1ED3ng",
+          "summary": "D\u1EA3i chuy\u1EC3n m\u00E0u C\u1EA7u v\u1ED3ng t\u1EEB b\u1ED9 c\u00F3 s\u1EB5n c\u1EE7a Chickxel."
+        },
+        "th": {
+          "name": "\u0E23\u0E38\u0E49\u0E07",
+          "summary": "\u0E44\u0E25\u0E48\u0E23\u0E30\u0E14\u0E31\u0E1A\u0E2A\u0E35\u0E23\u0E38\u0E49\u0E07\u0E08\u0E32\u0E01\u0E0A\u0E38\u0E14\u0E43\u0E19\u0E15\u0E31\u0E27\u0E02\u0E2D\u0E07 Chickxel"
         }
       },
       "tags": [
@@ -2027,12 +2303,12 @@
       },
       "minAppVersion": "1.14.55",
       "package": {
-        "url": "packages/chickxel.gradients.rainbow-1.0.1.chickxel-asset",
-        "size": 2971,
-        "sha256": "761ee122c12760418144aa65960e192d1b48416d0980b671a6c4447dfeb396e4"
+        "url": "packages/chickxel.gradients.rainbow-1.0.2.chickxel-asset",
+        "size": 3145,
+        "sha256": "45518c78fcc31bfb3c2c76b8508daebc90a02495db4697fe994962afc4c8c47e"
       },
       "preview": {
-        "url": "previews/chickxel.gradients.rainbow-1.0.1.png",
+        "url": "previews/chickxel.gradients.rainbow-1.0.2.png",
         "size": 326,
         "sha256": "00f0b5659021916059b510436ad630d3cecdf34782e419898a9df699d83ffe2a"
       },
@@ -2042,7 +2318,7 @@
     },
     {
       "id": "chickxel.gradients.repeating-rainbow",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": "Repeating Rainbow",
       "summary": "The Repeating Rainbow gradient from Chickxel\u0027s built-in set.",
       "translations": {
@@ -2085,6 +2361,18 @@
         "tr": {
           "name": "Tekrarlayan G\u00F6kku\u015Fa\u011F\u0131",
           "summary": "Chickxel\u0027in yerle\u015Fik setindeki Tekrarlayan G\u00F6kku\u015Fa\u011F\u0131 gradyan\u0131."
+        },
+        "id": {
+          "name": "Pelangi Berulang",
+          "summary": "Gradien Pelangi Berulang dari set bawaan Chickxel."
+        },
+        "vi": {
+          "name": "C\u1EA7u v\u1ED3ng l\u1EB7p l\u1EA1i",
+          "summary": "D\u1EA3i chuy\u1EC3n m\u00E0u C\u1EA7u v\u1ED3ng l\u1EB7p l\u1EA1i t\u1EEB b\u1ED9 c\u00F3 s\u1EB5n c\u1EE7a Chickxel."
+        },
+        "th": {
+          "name": "\u0E23\u0E38\u0E49\u0E07\u0E0B\u0E49\u0E33",
+          "summary": "\u0E44\u0E25\u0E48\u0E23\u0E30\u0E14\u0E31\u0E1A\u0E2A\u0E35\u0E23\u0E38\u0E49\u0E07\u0E0B\u0E49\u0E33\u0E08\u0E32\u0E01\u0E0A\u0E38\u0E14\u0E43\u0E19\u0E15\u0E31\u0E27\u0E02\u0E2D\u0E07 Chickxel"
         }
       },
       "tags": [
@@ -2103,12 +2391,12 @@
       },
       "minAppVersion": "1.14.55",
       "package": {
-        "url": "packages/chickxel.gradients.repeating-rainbow-1.0.1.chickxel-asset",
-        "size": 3158,
-        "sha256": "7362c0089e9aba4a6abd7ab4b210af941bdd142c9633e5a18b8e1b1bd5accee0"
+        "url": "packages/chickxel.gradients.repeating-rainbow-1.0.2.chickxel-asset",
+        "size": 3355,
+        "sha256": "8105e2abf8f970e944cbfa29fe494a440feaed21093d67a7b3dc2a0c599cbf0d"
       },
       "preview": {
-        "url": "previews/chickxel.gradients.repeating-rainbow-1.0.1.png",
+        "url": "previews/chickxel.gradients.repeating-rainbow-1.0.2.png",
         "size": 346,
         "sha256": "ed5843ef27f8ba23e1bcdd225d2e143b917ed92899473aea3e17b6d119b7ee45"
       },
@@ -2118,7 +2406,7 @@
     },
     {
       "id": "chickxel.gradients.sunset",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": "Sunset",
       "summary": "The Sunset gradient from Chickxel\u0027s built-in set.",
       "translations": {
@@ -2161,6 +2449,18 @@
         "tr": {
           "name": "G\u00FCn Bat\u0131m\u0131",
           "summary": "Chickxel\u0027in yerle\u015Fik setindeki G\u00FCn Bat\u0131m\u0131 gradyan\u0131."
+        },
+        "id": {
+          "name": "Senja",
+          "summary": "Gradien Senja dari set bawaan Chickxel."
+        },
+        "vi": {
+          "name": "Ho\u00E0ng h\u00F4n",
+          "summary": "D\u1EA3i chuy\u1EC3n m\u00E0u Ho\u00E0ng h\u00F4n t\u1EEB b\u1ED9 c\u00F3 s\u1EB5n c\u1EE7a Chickxel."
+        },
+        "th": {
+          "name": "\u0E1E\u0E23\u0E30\u0E2D\u0E32\u0E17\u0E34\u0E15\u0E22\u0E4C\u0E15\u0E01",
+          "summary": "\u0E44\u0E25\u0E48\u0E23\u0E30\u0E14\u0E31\u0E1A\u0E2A\u0E35\u0E1E\u0E23\u0E30\u0E2D\u0E32\u0E17\u0E34\u0E15\u0E22\u0E4C\u0E15\u0E01\u0E08\u0E32\u0E01\u0E0A\u0E38\u0E14\u0E43\u0E19\u0E15\u0E31\u0E27\u0E02\u0E2D\u0E07 Chickxel"
         }
       },
       "tags": [
@@ -2179,12 +2479,12 @@
       },
       "minAppVersion": "1.14.55",
       "package": {
-        "url": "packages/chickxel.gradients.sunset-1.0.1.chickxel-asset",
-        "size": 2877,
-        "sha256": "faedec10c728fce8356f21c3987494da34508383745dd429fdcdef99c0169cde"
+        "url": "packages/chickxel.gradients.sunset-1.0.2.chickxel-asset",
+        "size": 3064,
+        "sha256": "f7583dd5a179b0b3411d0e0c5e16ce0f5e8623b0aacb6677ace3f4c6c8aa76e6"
       },
       "preview": {
-        "url": "previews/chickxel.gradients.sunset-1.0.1.png",
+        "url": "previews/chickxel.gradients.sunset-1.0.2.png",
         "size": 238,
         "sha256": "f5bc8c10926df975d97493495acbbc0cf6135ee6da61d28d4df39b312b8f7066"
       },
@@ -2194,7 +2494,7 @@
     },
     {
       "id": "chickxel.gradients.transparent-fade",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": "Transparent Fade",
       "summary": "The Transparent Fade gradient from Chickxel\u0027s built-in set.",
       "translations": {
@@ -2237,6 +2537,18 @@
         "tr": {
           "name": "Saydam Solma",
           "summary": "Chickxel\u0027in yerle\u015Fik setindeki Saydam Solma gradyan\u0131."
+        },
+        "id": {
+          "name": "Pudar Transparan",
+          "summary": "Gradien Pudar Transparan dari set bawaan Chickxel."
+        },
+        "vi": {
+          "name": "M\u1EDD d\u1EA7n trong su\u1ED1t",
+          "summary": "D\u1EA3i chuy\u1EC3n m\u00E0u M\u1EDD d\u1EA7n trong su\u1ED1t t\u1EEB b\u1ED9 c\u00F3 s\u1EB5n c\u1EE7a Chickxel."
+        },
+        "th": {
+          "name": "\u0E40\u0E1F\u0E14\u0E42\u0E1B\u0E23\u0E48\u0E07\u0E43\u0E2A",
+          "summary": "\u0E44\u0E25\u0E48\u0E23\u0E30\u0E14\u0E31\u0E1A\u0E2A\u0E35\u0E40\u0E1F\u0E14\u0E42\u0E1B\u0E23\u0E48\u0E07\u0E43\u0E2A\u0E08\u0E32\u0E01\u0E0A\u0E38\u0E14\u0E43\u0E19\u0E15\u0E31\u0E27\u0E02\u0E2D\u0E07 Chickxel"
         }
       },
       "tags": [
@@ -2255,12 +2567,12 @@
       },
       "minAppVersion": "1.14.55",
       "package": {
-        "url": "packages/chickxel.gradients.transparent-fade-1.0.1.chickxel-asset",
-        "size": 2834,
-        "sha256": "0f23196100b1558376162282cd676819c0d9b7b4503a92a6af1db9d7f1cfdefd"
+        "url": "packages/chickxel.gradients.transparent-fade-1.0.2.chickxel-asset",
+        "size": 3040,
+        "sha256": "473e5efdf1d6a56db6e318de8be7adb7ddc44be3d07b0d22330b8597c2c58c2f"
       },
       "preview": {
-        "url": "previews/chickxel.gradients.transparent-fade-1.0.1.png",
+        "url": "previews/chickxel.gradients.transparent-fade-1.0.2.png",
         "size": 120,
         "sha256": "723009964914de4d7da700a42b51a5a2604e47af0134f43b219ea1a8de2575ea"
       },

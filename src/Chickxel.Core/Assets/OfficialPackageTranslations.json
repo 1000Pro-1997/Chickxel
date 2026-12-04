@@ -1,4 +1,256 @@
 {
+  "chickxel.effects.afterimage": {
+    "id": {
+      "name": "Bayangan sisa",
+      "summary": "Meninggalkan salinan frame sebelumnya yang memudar untuk kesan gerak cepat."
+    },
+    "vi": {
+      "name": "Bóng mờ",
+      "summary": "Để lại các bản sao mờ dần của khung trước phía sau, tạo cảm giác chuyển động nhanh."
+    },
+    "th": {
+      "name": "ภาพติดตา",
+      "summary": "ทิ้งสำเนาของเฟรมก่อนหน้าที่ค่อยๆ จางไว้ด้านหลัง ให้ความรู้สึกเคลื่อนที่เร็ว"
+    }
+  },
+  "chickxel.effects.appear": {
+    "id": {
+      "name": "Muncul / menghilang",
+      "summary": "Gambar muncul atau menghilang lewat dither, hamburan, sapuan, atau opasitas."
+    },
+    "vi": {
+      "name": "Hiện ra / biến mất",
+      "summary": "Hình hiện ra hoặc biến mất bằng dither, phân tán, quét hoặc độ mờ đục."
+    },
+    "th": {
+      "name": "ปรากฏ / หายไป",
+      "summary": "ภาพปรากฏหรือหายไปด้วยดิเธอร์ การกระจาย การกวาด หรือความทึบ"
+    }
+  },
+  "chickxel.effects.blink": {
+    "id": {
+      "name": "Berkedip",
+      "summary": "Muncul dan hilang berulang kali (misalnya untuk menandai waktu kebal)."
+    },
+    "vi": {
+      "name": "Nhấp nháy",
+      "summary": "Liên tục hiện và ẩn (ví dụ để báo thời gian bất tử)."
+    },
+    "th": {
+      "name": "กะพริบ",
+      "summary": "แสดงและซ่อนซ้ำไปมา (เช่น บอกช่วงเวลาอมตะ)"
+    }
+  },
+  "chickxel.effects.coloradjust": {
+    "id": {
+      "name": "Penyesuaian warna",
+      "summary": "Mengubah warna dengan skala abu-abu, sepia, geser rona, kecerahan, kontras, dan saturasi (gambar tidak berubah)."
+    },
+    "vi": {
+      "name": "Chỉnh màu",
+      "summary": "Đổi màu bằng thang xám, sepia, dịch sắc độ, độ sáng, độ tương phản và độ bão hòa (hình giữ nguyên)."
+    },
+    "th": {
+      "name": "ปรับสี",
+      "summary": "เปลี่ยนสีด้วยขาวดำ ซีเปีย เลื่อนเฉดสี ความสว่าง คอนทราสต์ และความอิ่มตัว (ภาพไม่เปลี่ยน)"
+    }
+  },
+  "chickxel.effects.colorcycle": {
+    "id": {
+      "name": "Siklus warna",
+      "summary": "Berganti antarwarna pilihan secara bergiliran (warna mengalir seperti air, api, neon)."
+    },
+    "vi": {
+      "name": "Chu kỳ màu",
+      "summary": "Lần lượt luân chuyển các màu đã chọn (màu chảy như nước, lửa, neon)."
+    },
+    "th": {
+      "name": "วนสี",
+      "summary": "วนเปลี่ยนสีที่เลือกตามลำดับ (สีไหลเหมือนน้ำ ไฟ นีออน)"
+    }
+  },
+  "chickxel.effects.explode": {
+    "id": {
+      "name": "Meledak",
+      "summary": "Piksel pecah dan terlempar ke luar sambil menghilang."
+    },
+    "vi": {
+      "name": "Nổ tung",
+      "summary": "Pixel vỡ vụn và bay ra ngoài khi biến mất."
+    },
+    "th": {
+      "name": "ระเบิด",
+      "summary": "พิกเซลแตกกระจายและพุ่งออกไปด้านนอกขณะหายไป"
+    }
+  },
+  "chickxel.effects.fade": {
+    "id": {
+      "name": "Fade in · out",
+      "summary": "Menaikkan atau menurunkan opasitas seluruh gambar secara bertahap sepanjang rentang frame."
+    },
+    "vi": {
+      "name": "Hiện dần · mờ dần",
+      "summary": "Tăng hoặc giảm dần độ mờ đục của toàn bộ hình trong phạm vi khung."
+    },
+    "th": {
+      "name": "เฟดเข้า · ออก",
+      "summary": "ค่อยๆ เพิ่มหรือลดความทึบของภาพทั้งหมดตลอดช่วงเฟรม"
+    }
+  },
+  "chickxel.effects.hitflash": {
+    "id": {
+      "name": "Kilatan terkena",
+      "summary": "Gambar berkilat satu warna, seolah terkena serangan."
+    },
+    "vi": {
+      "name": "Chớp khi trúng đòn",
+      "summary": "Hình lóe lên một màu như khi bị trúng đòn."
+    },
+    "th": {
+      "name": "แฟลชเมื่อโดนโจมตี",
+      "summary": "ภาพวาบเป็นสีเดียวเหมือนโดนโจมตี"
+    }
+  },
+  "chickxel.effects.hologram": {
+    "id": {
+      "name": "Hologram",
+      "summary": "Mewarnai seperti proyeksi satu warna dan menambahkan garis pindai, pita terang, kedip, dan glitch (hologram fiksi ilmiah)."
+    },
+    "vi": {
+      "name": "Ảnh ba chiều",
+      "summary": "Nhuộm như hình chiếu một màu, thêm đường quét, dải sáng, nhấp nháy và nhiễu glitch (hologram khoa học viễn tưởng)."
+    },
+    "th": {
+      "name": "โฮโลแกรม",
+      "summary": "ย้อมสีเหมือนภาพฉายสีเดียว เพิ่มเส้นสแกน แถบสว่าง การกะพริบ และกลิตช์ (โฮโลแกรมไซไฟ)"
+    }
+  },
+  "chickxel.effects.melt": {
+    "id": {
+      "name": "Meleleh",
+      "summary": "Piksel menetes ke bawah dengan kecepatan berbeda di tiap kolom."
+    },
+    "vi": {
+      "name": "Tan chảy",
+      "summary": "Pixel chảy xuống, mỗi cột với tốc độ khác nhau."
+    },
+    "th": {
+      "name": "ละลาย",
+      "summary": "พิกเซลไหลย้อยลงโดยแต่ละคอลัมน์มีความเร็วต่างกัน"
+    }
+  },
+  "chickxel.effects.outline": {
+    "id": {
+      "name": "Garis tepi",
+      "summary": "Menggambar garis tepi di sekitar gambar (luar = di luar gambar, dalam = di piksel tepi). Warnanya tetap atau warna piksel tetangga yang digelapkan/diterangkan."
+    },
+    "vi": {
+      "name": "Viền ngoài",
+      "summary": "Vẽ viền quanh hình (ngoài = bên ngoài hình, trong = trên pixel mép). Màu cố định hoặc màu pixel kề được làm đậm hay nhạt hơn."
+    },
+    "th": {
+      "name": "เส้นขอบ",
+      "summary": "วาดเส้นขอบรอบภาพ (ด้านนอก = นอกภาพ, ด้านใน = บนพิกเซลขอบ) ใช้สีที่กำหนดหรือสีพิกเซลข้างเคียงที่เข้มหรืออ่อนลง"
+    }
+  },
+  "chickxel.effects.paletteswap": {
+    "id": {
+      "name": "Tukar palet",
+      "summary": "Mengganti warna pilihan dengan warna lain (tukar palet — gambar sama dengan warna berbeda)."
+    },
+    "vi": {
+      "name": "Đổi bảng màu",
+      "summary": "Đổi các màu đã chọn sang màu khác (palette swap — cùng một hình với màu khác)."
+    },
+    "th": {
+      "name": "สลับพาเลต",
+      "summary": "เปลี่ยนสีที่เลือกเป็นสีอื่น (สลับพาเลต — ภาพเดิมในสีที่ต่างออกไป)"
+    }
+  },
+  "chickxel.effects.reflection": {
+    "id": {
+      "name": "Pantulan",
+      "summary": "Membalik gambar dan memantulkannya di bawah, atas, atau samping dengan memudar bertahap (pantulan air/lantai/dinding)."
+    },
+    "vi": {
+      "name": "Phản chiếu",
+      "summary": "Lật hình và phản chiếu bên dưới, bên trên hoặc sang bên, mờ dần (phản chiếu mặt nước/sàn/tường)."
+    },
+    "th": {
+      "name": "เงาสะท้อน",
+      "summary": "พลิกภาพและสะท้อนด้านล่าง ด้านบน หรือด้านข้าง โดยค่อยๆ จางลง (เงาสะท้อนน้ำ/พื้น/ผนัง)"
+    }
+  },
+  "chickxel.effects.rotate": {
+    "id": {
+      "name": "Putar",
+      "summary": "Memutar gambar (RotSprite — tanpa warna baru atau semi-transparansi)."
+    },
+    "vi": {
+      "name": "Xoay",
+      "summary": "Xoay hình (RotSprite — không thêm màu mới hay bán trong suốt)."
+    },
+    "th": {
+      "name": "หมุน",
+      "summary": "หมุนภาพ (RotSprite — ไม่มีสีใหม่หรือความโปร่งแสงเพิ่ม)"
+    }
+  },
+  "chickxel.effects.shadow": {
+    "id": {
+      "name": "Bayangan",
+      "summary": "Menaruh salinan bentuk gambar secara diagonal di belakangnya sebagai bayangan."
+    },
+    "vi": {
+      "name": "Đổ bóng",
+      "summary": "Đặt bản sao hình dạng của hình chéo phía sau làm bóng."
+    },
+    "th": {
+      "name": "เงา",
+      "summary": "ทอดเงารูปทรงเดียวกับภาพเฉียงไว้ด้านหลัง"
+    }
+  },
+  "chickxel.effects.shine": {
+    "id": {
+      "name": "Sapuan cahaya",
+      "summary": "Pita cahaya menyapu gambar dari satu sisi ke sisi lain (kilau)."
+    },
+    "vi": {
+      "name": "Quét sáng",
+      "summary": "Một dải sáng quét qua hình từ bên này sang bên kia (ánh bóng)."
+    },
+    "th": {
+      "name": "แสงกวาด",
+      "summary": "แถบแสงกวาดผ่านภาพจากด้านหนึ่งไปอีกด้าน (ประกายเงา)"
+    }
+  },
+  "chickxel.effects.shockwave": {
+    "id": {
+      "name": "Cincin gelombang kejut",
+      "summary": "Cincin lingkaran piksel menyebar dari tengah."
+    },
+    "vi": {
+      "name": "Vòng sóng xung kích",
+      "summary": "Một vòng tròn pixel lan ra từ tâm."
+    },
+    "th": {
+      "name": "วงแหวนคลื่นกระแทก",
+      "summary": "วงแหวนพิกเซลแผ่ออกจากจุดศูนย์กลาง"
+    }
+  },
+  "chickxel.effects.squash": {
+    "id": {
+      "name": "Pipih & regang",
+      "summary": "Bergoyang mendatar dan tegak seperti jeli, lalu kembali ke bentuk semula."
+    },
+    "vi": {
+      "name": "Co & giãn",
+      "summary": "Rung rinh theo chiều ngang và dọc như thạch, rồi trở về hình dạng ban đầu."
+    },
+    "th": {
+      "name": "บีบและยืด",
+      "summary": "ดุ๊กดิ๊กแนวนอนและแนวตั้งเหมือนเยลลี่ แล้วกลับสู่รูปทรงเดิม"
+    }
+  },
   "chickxel.shapes.autumn-leaves": {
     "ja": {
       "name": "紅葉",
@@ -35,6 +287,18 @@
     "tr": {
       "name": "Sonbahar Yaprakları",
       "summary": "Yaprak dökülmüş zemin ve ağaçlar için turuncu, kırmızı ve sarı sonbahar yaprakları."
+    },
+    "id": {
+      "name": "Daun Musim Gugur",
+      "summary": "Daun musim gugur oranye, merah, dan kuning untuk tanah berdaun gugur dan pepohonan."
+    },
+    "vi": {
+      "name": "Lá mùa thu",
+      "summary": "Lá thu cam, đỏ và vàng cho mặt đất phủ lá rụng và cây mùa thu."
+    },
+    "th": {
+      "name": "ใบไม้ฤดูใบไม้ร่วง",
+      "summary": "ใบไม้สีส้ม แดง และเหลือง สำหรับพื้นใบไม้ร่วงและต้นไม้ฤดูใบไม้ร่วง"
     }
   },
   "chickxel.shapes.barrels-and-sacks": {
@@ -73,6 +337,18 @@
     "tr": {
       "name": "Fıçılar ve Çuvallar",
       "summary": "Dik, yatık ve küçük ahşap fıçılar, yağmur fıçısı, dolu, açık veya çökmüş tahıl ve un çuvalları, kil çömlekler ve kavanozlar ve su kovası; köy ve RYO sahneleri için."
+    },
+    "id": {
+      "name": "Tong & Karung",
+      "summary": "Tong kayu berdiri dan rebah, tong kecil, tong air hujan, karung gandum dan tepung, pot dan guci tanah liat, serta ember air untuk adegan desa dan RPG."
+    },
+    "vi": {
+      "name": "Thùng phuy & bao tải",
+      "summary": "Thùng gỗ đứng, nằm và thùng rượu nhỏ, thùng hứng mưa, bao lúa và bột đầy, mở hoặc xẹp, chum vại đất nung và xô nước cho cảnh làng và RPG."
+    },
+    "th": {
+      "name": "ถังไม้และกระสอบ",
+      "summary": "ถังไม้ตั้ง นอน และถังเล็ก ถังรองน้ำฝน กระสอบข้าวและแป้งแบบเต็ม เปิด หรือยุบ โอ่งไห และถังน้ำ สำหรับฉากหมู่บ้านและ RPG"
     }
   },
   "chickxel.shapes.bones-and-skulls": {
@@ -111,6 +387,18 @@
     "tr": {
       "name": "Kemikler ve Kafatasları",
       "summary": "Önden ve dörtte üç açıdan kafatasları, tek ve çapraz kemikler, kafataslı kemik yığını, göğüs kafesi, boynuzlu hayvan kafatası ve kırık kemikler; zindan zeminleri için."
+    },
+    "id": {
+      "name": "Tulang & Tengkorak",
+      "summary": "Tengkorak tampak depan dan miring, tulang tunggal dan bersilang, tumpukan tulang, tulang rusuk, tengkorak hewan bertanduk, dan tulang patah untuk lantai dungeon."
+    },
+    "vi": {
+      "name": "Xương & đầu lâu",
+      "summary": "Đầu lâu nhìn thẳng và nghiêng, xương đơn và bắt chéo, đống xương có đầu lâu, khung xương sườn, sọ thú có sừng và xương gãy cho sàn hầm ngục."
+    },
+    "th": {
+      "name": "กระดูกและหัวกะโหลก",
+      "summary": "หัวกะโหลกมุมหน้าและสามส่วนสี่ กระดูกเดี่ยวและไขว้ กองกระดูกกับหัวกะโหลก ซี่โครง กะโหลกสัตว์มีเขา และกระดูกหัก สำหรับพื้นดันเจียน"
     }
   },
   "chickxel.shapes.book-stacks": {
@@ -149,6 +437,18 @@
     "tr": {
       "name": "Kitap Yığınları",
       "summary": "Yandan görülen yatay kitaplar, tek veya ikiden altıya üst üste; farklı renk, kalınlık ve kaymalarla sayfa kenarı ya da sırt yüzleri; masalar ve kütüphaneler için."
+    },
+    "id": {
+      "name": "Tumpukan Buku",
+      "summary": "Buku rebah tampak samping, tunggal atau ditumpuk dua sampai enam, sisi halaman atau punggung dengan warna dan tebal beragam untuk meja dan perpustakaan."
+    },
+    "vi": {
+      "name": "Chồng sách",
+      "summary": "Sách nằm nhìn ngang, một cuốn hoặc chồng 2-6 cuốn, mặt mép trang hoặc gáy với nhiều màu, độ dày và độ lệch, cho bàn học và thư viện."
+    },
+    "th": {
+      "name": "กองหนังสือ",
+      "summary": "หนังสือวางนอนมุมข้าง เล่มเดียวหรือซ้อน 2–6 เล่ม ด้านขอบกระดาษหรือสัน หลากสี ความหนา และเหลื่อมกัน สำหรับโต๊ะและห้องสมุด"
     }
   },
   "chickxel.shapes.bubbles": {
@@ -187,6 +487,18 @@
     "tr": {
       "name": "Baloncuklar",
       "summary": "Altı boyutta sabun köpüğü: açık mavi kenar, saydam iç ve beyaz parıltı."
+    },
+    "id": {
+      "name": "Gelembung",
+      "summary": "Gelembung sabun dalam enam ukuran: tepi biru muda, bagian dalam bening, dan kilau putih."
+    },
+    "vi": {
+      "name": "Bong bóng",
+      "summary": "Bong bóng xà phòng sáu cỡ: viền xanh nhạt, lòng trong suốt và điểm sáng trắng."
+    },
+    "th": {
+      "name": "ฟองสบู่",
+      "summary": "ฟองสบู่หกขนาด: ขอบฟ้าอ่อน ภายในใส และประกายสีขาว"
     }
   },
   "chickxel.shapes.bunting-flags": {
@@ -225,6 +537,18 @@
     "tr": {
       "name": "Flama Bayraklar",
       "summary": "Hafifçe sarkan ip üzerinde birçok renkte, bazıları çizgili veya puantiyeli üçgen flamalar; şenlik süsü asmak için yana sürükleyin."
+    },
+    "id": {
+      "name": "Bendera Bunting",
+      "summary": "Bunting pesta pada tali yang sedikit melengkung dengan bendera segitiga warna-warni, sebagian bergaris atau berbintik; seret ke samping untuk memasangnya."
+    },
+    "vi": {
+      "name": "Dây cờ đuôi nheo",
+      "summary": "Dây cờ tiệc võng nhẹ với cờ tam giác nhiều màu, có cờ sọc, viền hoặc chấm bi; kéo ngang để treo dây trang trí lễ hội."
+    },
+    "th": {
+      "name": "ธงราว",
+      "summary": "ธงราวปาร์ตี้บนเชือกหย่อนเล็กน้อย ธงสามเหลี่ยมหลายสี บางผืนลายทาง แถบ หรือจุด ลากไปด้านข้างเพื่อแขวนเป็นแนว"
     }
   },
   "chickxel.shapes.butterflies": {
@@ -263,6 +587,18 @@
     "tr": {
       "name": "Kelebekler",
       "summary": "Bahçeler ve çayırlar için hükümdar turuncusu, morfo mavisi, sarı, beyaz ve pembe, kanatları açık büyük kelebekler."
+    },
+    "id": {
+      "name": "Kupu-kupu",
+      "summary": "Kupu-kupu besar bersayap terbuka berwarna oranye raja, biru morpho, kuning, putih, dan merah muda untuk taman dan padang."
+    },
+    "vi": {
+      "name": "Bướm",
+      "summary": "Bướm lớn cánh mở màu cam bướm vua, xanh morpho, vàng, trắng và hồng cho vườn và đồng cỏ."
+    },
+    "th": {
+      "name": "ผีเสื้อ",
+      "summary": "ผีเสื้อตัวใหญ่กางปีกสีส้มโมนาร์ค ฟ้ามอร์โฟ เหลือง ขาว และชมพู สำหรับสวนและทุ่งหญ้า"
     }
   },
   "chickxel.shapes.cacti-desert-plants": {
@@ -301,6 +637,18 @@
     "tr": {
       "name": "Kaktüsler ve Çöl Bitkileri",
       "summary": "Çöl manzarası: sıfırdan üç kola saguarolar, fıçı ve çiçekli kaktüsler, frenk incirleri, agav ve aloe, yuvarlanan otlar ve çöl kayaları."
+    },
+    "id": {
+      "name": "Kaktus & Tanaman Gurun",
+      "summary": "Pemandangan gurun: saguaro bercabang nol hingga tiga, kaktus tong dan berbunga, kaktus pir, agave dan lidah buaya, tumbleweed, dan batu gurun."
+    },
+    "vi": {
+      "name": "Xương rồng & cây sa mạc",
+      "summary": "Cảnh sa mạc: xương rồng saguaro 0-3 nhánh, xương rồng thùng và nở hoa, xương rồng tai thỏ, thùa và lô hội, cỏ lăn và đá sa mạc."
+    },
+    "th": {
+      "name": "กระบองเพชรและพืชทะเลทราย",
+      "summary": "ฉากทะเลทราย: ซากัวโร 0 ถึง 3 แขน กระบองเพชรถังและออกดอก โอพันเทีย อะกาเว่และว่านหางจระเข้ ทัมเบิลวีด และหินทะเลทราย"
     }
   },
   "chickxel.shapes.candies-and-sweets": {
@@ -339,6 +687,18 @@
     "tr": {
       "name": "Şekerler ve Tatlılar",
       "summary": "Bükme ambalajlı şekerler, sarmal lolipoplar, şekerli jelibonlar, makaronlar, fasulye şekerler, serpme süslü donutlar ve yarısı açılmış çikolata; partiler ve şekerciler için."
+    },
+    "id": {
+      "name": "Permen & Manisan",
+      "summary": "Permen bungkus pilin, lolipop spiral, permen jeli, makaron, jelly bean, donat bertabur, dan cokelat batangan untuk pesta dan toko permen."
+    },
+    "vi": {
+      "name": "Kẹo & đồ ngọt",
+      "summary": "Kẹo gói xoắn, kẹo mút xoáy, kẹo dẻo phủ đường, macaron, kẹo đậu, bánh donut rắc cốm và thanh sô-cô-la bóc dở cho tiệc và tiệm kẹo."
+    },
+    "th": {
+      "name": "ลูกอมและขนมหวาน",
+      "summary": "ลูกอมห่อบิด อมยิ้มลายวน กัมดรอปโรยน้ำตาล มาการง เจลลี่บีน โดนัทโรยสี และช็อกโกแลตแท่งแกะครึ่ง สำหรับปาร์ตี้และร้านขนม"
     }
   },
   "chickxel.shapes.cardboard-boxes": {
@@ -377,6 +737,18 @@
     "tr": {
       "name": "Karton Kutular (Yan)",
       "summary": "Doğrudan yandan çizilmiş bantlı karton kutular: küçükten büyüğe ve uzun kutular, tutma delikli yan panel, kırılacak eşya kutusu, açık kutu ve yığınlar."
+    },
+    "id": {
+      "name": "Kardus (Samping)",
+      "summary": "Kardus berselotip tampak samping: kecil hingga besar dan tinggi, sisi berlubang pegangan, kardus mudah pecah, kardus terbuka, dan tumpukan."
+    },
+    "vi": {
+      "name": "Thùng các-tông (nhìn ngang)",
+      "summary": "Thùng các-tông dán băng keo nhìn thẳng từ bên: nhỏ, lớn và cao, mặt có lỗ tay cầm, thùng hàng dễ vỡ, thùng mở và thùng xếp chồng."
+    },
+    "th": {
+      "name": "กล่องกระดาษ (ด้านข้าง)",
+      "summary": "กล่องกระดาษติดเทปมองตรงจากด้านข้าง: เล็กถึงใหญ่และทรงสูง ด้านมีรูจับ กล่องระวังแตก กล่องเปิด และกล่องซ้อน"
     }
   },
   "chickxel.shapes.cardboard-boxes-isometric": {
@@ -415,6 +787,18 @@
     "tr": {
       "name": "Karton Kutular (İzometrik)",
       "summary": "Üstü ve iki yanı görünen, 45 derece izometrik açıda bantlı karton kutular: çeşitli boyutlar, kırılacak eşya kutusu, açık kutu ve yığınlar."
+    },
+    "id": {
+      "name": "Kardus (Isometrik)",
+      "summary": "Kardus berselotip bersudut isometrik 45 derajat yang menampakkan atas dan dua sisi: berbagai ukuran, kardus mudah pecah, kardus terbuka, dan tumpukan."
+    },
+    "vi": {
+      "name": "Thùng các-tông (isometric)",
+      "summary": "Thùng các-tông dán băng keo góc isometric 45 độ thấy nắp và hai mặt: nhiều cỡ, thùng hàng dễ vỡ, thùng mở và thùng xếp chồng."
+    },
+    "th": {
+      "name": "กล่องกระดาษ (ไอโซเมตริก)",
+      "summary": "กล่องกระดาษติดเทปมุมไอโซเมตริก 45 องศา เห็นด้านบนและสองด้านข้าง: หลายขนาด กล่องระวังแตก กล่องเปิด และกล่องซ้อน"
     }
   },
   "chickxel.shapes.chickxel-chicks": {
@@ -453,6 +837,18 @@
     "tr": {
       "name": "Rastgele Chickxel",
       "summary": "Chickxel civciv karakterleri (orijinal civciv, ressam, büyücü, şövalye, korsan, astronot ve dahası); her damga rastgele birini seçer."
+    },
+    "id": {
+      "name": "Chickxel Acak",
+      "summary": "Karakter anak ayam Chickxel (ayam asli, pelukis, penyihir, ksatria, bajak laut, astronaut, dan lainnya); tiap cap memilih satu secara acak."
+    },
+    "vi": {
+      "name": "Chickxel ngẫu nhiên",
+      "summary": "Các nhân vật gà con Chickxel (gà con gốc, họa sĩ, phù thủy, hiệp sĩ, hải tặc, phi hành gia...); mỗi lần đóng dấu chọn ngẫu nhiên một con."
+    },
+    "th": {
+      "name": "Chickxel สุ่ม",
+      "summary": "ตัวละครลูกเจี๊ยบ Chickxel (ตัวดั้งเดิม จิตรกร พ่อมด อัศวิน โจรสลัด นักบินอวกาศ และอื่นๆ) สุ่มประทับทีละตัว"
     }
   },
   "chickxel.shapes.christmas-bells": {
@@ -491,6 +887,18 @@
     "tr": {
       "name": "Noel Çanları ve Fiyonkları",
       "summary": "Noel ağacı için altın ve gümüş çanlar, fiyonklu çift çanlar ve kırmızı ve altın kurdele fiyonklar."
+    },
+    "id": {
+      "name": "Lonceng & Pita Natal",
+      "summary": "Lonceng emas dan perak, lonceng ganda berpita, serta pita merah dan emas untuk pohon Natal."
+    },
+    "vi": {
+      "name": "Chuông & nơ Giáng sinh",
+      "summary": "Chuông vàng và bạc, chuông đôi có nơ, nơ ruy băng đỏ và vàng cho cây thông Noel."
+    },
+    "th": {
+      "name": "ระฆังและโบว์คริสต์มาส",
+      "summary": "ระฆังทองและเงิน ระฆังคู่ผูกโบว์ และโบว์ริบบิ้นแดงและทอง สำหรับต้นคริสต์มาส"
     }
   },
   "chickxel.shapes.christmas-cookies-candy": {
@@ -529,6 +937,18 @@
     "tr": {
       "name": "Noel Kurabiyeleri ve Şekerleri",
       "summary": "Zencefilli adamlar, kremalı yıldız, ağaç, çan ve kar tanesi kurabiyeler, iki yöne bakan baston şekerler, nane çubukları ve sarmalları, folyolu şekerler; şenlik sofraları için."
+    },
+    "id": {
+      "name": "Kue & Permen Natal",
+      "summary": "Kue jahe manusia, kue berlapis gula bentuk bintang, pohon, lonceng, dan kepingan salju, tongkat permen, permen mint, dan permen berbungkus foil."
+    },
+    "vi": {
+      "name": "Bánh quy & kẹo Giáng sinh",
+      "summary": "Bánh gừng hình người, bánh quy phủ đường hình sao, cây thông, chuông và bông tuyết, kẹo gậy hai hướng, kẹo bạc hà và kẹo gói giấy bạc."
+    },
+    "th": {
+      "name": "คุกกี้และลูกอมคริสต์มาส",
+      "summary": "คุกกี้ขนมปังขิงรูปคน คุกกี้แต่งไอซิ่งรูปดาว ต้นไม้ ระฆัง เกล็ดหิมะ ลูกอมไม้เท้าทั้งสองทิศ ลูกอมเปปเปอร์มินต์ และลูกอมห่อฟอยล์"
     }
   },
   "chickxel.shapes.christmas-lights": {
@@ -567,6 +987,18 @@
     "tr": {
       "name": "Noel Işıkları",
       "summary": "Noel ağacını süslemek için beş renkte ampuller, parlayan ampuller ve kısa ışık dizileri."
+    },
+    "id": {
+      "name": "Lampu Natal",
+      "summary": "Bohlam lampu hias lima warna, bohlam menyala, dan untaian lampu pendek untuk menghias pohon Natal."
+    },
+    "vi": {
+      "name": "Đèn Giáng sinh",
+      "summary": "Bóng đèn dây năm màu, bóng đèn phát sáng và đoạn dây đèn ngắn để trang trí cây thông Noel."
+    },
+    "th": {
+      "name": "ไฟคริสต์มาส",
+      "summary": "หลอดไฟประดับห้าสี หลอดไฟเรืองแสง และสายไฟสั้น สำหรับตกแต่งต้นคริสต์มาส"
     }
   },
   "chickxel.shapes.christmas-ornaments": {
@@ -605,6 +1037,18 @@
     "tr": {
       "name": "Noel Süsleri",
       "summary": "Noel ağacı için parlak toplar, tepe yıldızı, baston şeker, hediye kutuları, çam kozalağı ve kar tanesi."
+    },
+    "id": {
+      "name": "Hiasan Natal",
+      "summary": "Bola hias mengilap, bintang puncak pohon, tongkat permen, kotak kado, buah pinus, dan kepingan salju untuk pohon Natal."
+    },
+    "vi": {
+      "name": "Đồ trang trí Giáng sinh",
+      "summary": "Quả châu lấp lánh, ngôi sao đỉnh cây, kẹo gậy, hộp quà, quả thông và bông tuyết cho cây thông Noel."
+    },
+    "th": {
+      "name": "ของประดับคริสต์มาส",
+      "summary": "ลูกบอลเงาวาว ดาวยอดต้น ลูกอมไม้เท้า กล่องของขวัญ ลูกสน และเกล็ดหิมะ สำหรับต้นคริสต์มาส"
     }
   },
   "chickxel.shapes.christmas-presents": {
@@ -643,6 +1087,18 @@
     "tr": {
       "name": "Noel Hediyeleri",
       "summary": "Sekiz farklı kâğıda (çizgili, puantiyeli, şeritli, ekose) sarılı kurdeleli ve fiyonklu hediye kutuları; uzun, basık, küp, küçük ve yığınlar; ağacın altı için."
+    },
+    "id": {
+      "name": "Kado Natal",
+      "summary": "Kotak kado dengan delapan kertas bungkus (garis, titik, pita, kotak-kotak) berpita dan simpul dalam berbagai ukuran plus tumpukan, untuk di bawah pohon."
+    },
+    "vi": {
+      "name": "Quà Giáng sinh",
+      "summary": "Hộp quà gói tám loại giấy (sọc, chấm bi, dải, ca rô) với ruy băng và nơ, dáng cao, dẹt, lập phương, nhỏ và chồng quà để đặt dưới cây thông."
+    },
+    "th": {
+      "name": "ของขวัญคริสต์มาส",
+      "summary": "กล่องของขวัญห่อกระดาษ 8 ลาย (ทาง จุด แถบ ตาราง) ผูกริบบิ้นและโบว์ ทรงสูง แบน ลูกบาศก์ เล็ก และกองซ้อน สำหรับวางใต้ต้นคริสต์มาส"
     }
   },
   "chickxel.shapes.clouds": {
@@ -681,6 +1137,18 @@
     "tr": {
       "name": "Bulutlar",
       "summary": "Mavi-gri dış çizgili ve altı gölgeli kabarık beyaz bulutlar."
+    },
+    "id": {
+      "name": "Awan",
+      "summary": "Awan putih lembut dengan garis tepi biru keabuan dan bagian bawah berbayang."
+    },
+    "vi": {
+      "name": "Mây",
+      "summary": "Mây trắng bồng bềnh với viền xám xanh và đáy đổ bóng."
+    },
+    "th": {
+      "name": "เมฆ",
+      "summary": "เมฆขาวฟูขอบเทาอมฟ้า ด้านล่างมีเงา"
     }
   },
   "chickxel.shapes.coin-sacks": {
@@ -719,6 +1187,18 @@
     "tr": {
       "name": "Para Kesesi",
       "summary": "Çuval bezi, deri ve kırmızı kadifeden şişkin bağlı para keseleri, altınla dolu açık bir kese, yanında para yığını olan kese ve devrilip para saçan bir kese."
+    },
+    "id": {
+      "name": "Karung Koin",
+      "summary": "Karung uang terikat dari goni, kulit, dan beludru merah, karung terbuka penuh koin emas, karung dengan tumpukan koin, dan karung terguling menumpahkan koin."
+    },
+    "vi": {
+      "name": "Túi tiền",
+      "summary": "Túi tiền buộc dây bằng vải bố, da và nhung đỏ, túi mở đầy tiền vàng, túi cạnh chồng xu và túi đổ nghiêng làm tràn tiền."
+    },
+    "th": {
+      "name": "ถุงเหรียญ",
+      "summary": "ถุงเงินผูกเชือกพองๆ จากกระสอบ หนัง และกำมะหยี่แดง ถุงเปิดที่มีเหรียญทองพูน ถุงข้างกองเหรียญ และถุงล้มที่เหรียญหกออกมา"
     }
   },
   "chickxel.shapes.coins-and-gems": {
@@ -757,6 +1237,18 @@
     "tr": {
       "name": "Paralar ve mücevherler",
       "summary": "Üç boyutta altın paralar ve kırmızı, yeşil ve mavi mücevherler."
+    },
+    "id": {
+      "name": "Koin & permata",
+      "summary": "Koin emas dalam tiga ukuran serta permata merah, hijau, dan biru."
+    },
+    "vi": {
+      "name": "Tiền xu & đá quý",
+      "summary": "Tiền vàng ba cỡ và đá quý đỏ, xanh lục, xanh lam."
+    },
+    "th": {
+      "name": "เหรียญและอัญมณี",
+      "summary": "เหรียญทองสามขนาด และอัญมณีสีแดง เขียว น้ำเงิน"
     }
   },
   "chickxel.shapes.confetti-and-streamers": {
@@ -795,6 +1287,18 @@
     "tr": {
       "name": "Konfeti ve Serpantinler",
       "summary": "Birçok açıda parlak renkli minik konfeti kareleri, şeritler, noktalar ve yıldızlar, kıvrık serpantin parçaları ve şenlikli saçma için yoğun avuçlar."
+    },
+    "id": {
+      "name": "Konfeti & Pita",
+      "summary": "Konfeti kotak, potongan, titik, dan bintang mungil berwarna cerah di banyak sudut, potongan pita keriting, dan segenggam konfeti untuk suasana pesta."
+    },
+    "vi": {
+      "name": "Hoa giấy & dây ruy băng",
+      "summary": "Hoa giấy vuông, dải, chấm và sao nhỏ màu tươi ở nhiều góc, mẩu dây xoăn và nắm hoa giấy dày để rải không khí lễ hội."
+    },
+    "th": {
+      "name": "คอนเฟตตีและสายรุ้ง",
+      "summary": "คอนเฟตตีจิ๋วรูปสี่เหลี่ยม แถบ จุด และดาว สีสดหลายมุม เศษสายรุ้งขด และกำมือเต็มๆ สำหรับโปรยฉลอง"
     }
   },
   "chickxel.shapes.coral-and-seaweed": {
@@ -833,6 +1337,18 @@
     "tr": {
       "name": "Mercan ve Deniz Yosunu",
       "summary": "Taban çizgisi üzerinde duran deniz tabanı objeleri: dallı, beyin ve yelpaze mercanlar, tüp süngerler, uzun ve kısa kelp, yosun öbekleri ve deniz şakayıkları."
+    },
+    "id": {
+      "name": "Karang & Rumput Laut",
+      "summary": "Properti dasar laut: karang bercabang, otak, dan kipas, spons tabung, kelp tinggi dan pendek, rumpun rumput laut, dan anemon laut."
+    },
+    "vi": {
+      "name": "San hô & rong biển",
+      "summary": "Đạo cụ đáy biển đứng trên đường nền: san hô nhánh, san hô não, san hô quạt, bọt biển ống, tảo bẹ cao thấp, cụm rong và hải quỳ."
+    },
+    "th": {
+      "name": "ปะการังและสาหร่าย",
+      "summary": "ของประกอบพื้นทะเลบนแนวฐาน: ปะการังกิ่ง ปะการังสมอง ปะการังพัด ฟองน้ำท่อ สาหร่ายเคลป์สูงและเตี้ย กอสาหร่าย และดอกไม้ทะเล"
     }
   },
   "chickxel.shapes.cracks": {
@@ -871,6 +1387,18 @@
     "tr": {
       "name": "Çatlaklar",
       "summary": "Duvar ve taş için açık kenarlı dallanan koyu çatlaklar."
+    },
+    "id": {
+      "name": "Retakan",
+      "summary": "Retakan gelap bercabang dengan tepi terang untuk dinding dan batu."
+    },
+    "vi": {
+      "name": "Vết nứt",
+      "summary": "Vết nứt tối phân nhánh với mép sáng cho tường và đá."
+    },
+    "th": {
+      "name": "รอยร้าว",
+      "summary": "รอยร้าวสีเข้มแตกกิ่งพร้อมขอบสว่าง สำหรับผนังและหิน"
     }
   },
   "chickxel.shapes.crystals": {
@@ -909,6 +1437,18 @@
     "tr": {
       "name": "Kristaller",
       "summary": "Koyu mağara kayasından yayılan ametist, safir, zümrüt, pembe, kuvars ve sitrin yüzeyli kristal kümeleri; küçük, orta ve büyük boyutlarda, bazıları hafif parlar."
+    },
+    "id": {
+      "name": "Kristal",
+      "summary": "Gugusan kristal ametis, safir, zamrud, mawar, kuarsa bening, dan sitrin yang mencuat dari batu gua gelap dalam tiga ukuran, sebagian berpendar lembut."
+    },
+    "vi": {
+      "name": "Pha lê",
+      "summary": "Cụm pha lê nhiều mặt thạch anh tím, lam ngọc, lục bảo, hồng, thạch anh trong và vàng mọc từ đá hang tối, ba cỡ, một số phát sáng nhẹ."
+    },
+    "th": {
+      "name": "คริสตัล",
+      "summary": "กลุ่มคริสตัลเจียระไนสีอเมทิสต์ ไพลิน มรกต โรส ควอตซ์ใส และซิทริน แผ่จากหินถ้ำสีเข้ม สามขนาด บางชิ้นเรืองแสงอ่อนๆ"
     }
   },
   "chickxel.shapes.dots": {
@@ -947,6 +1487,18 @@
     "tr": {
       "name": "Noktalar",
       "summary": "Küçükten büyüğe sırayla damgalanan 1-6 piksellik koyu noktalar."
+    },
+    "id": {
+      "name": "Titik",
+      "summary": "Titik gelap 1 hingga 6 piksel, dicap berurutan dari kecil ke besar."
+    },
+    "vi": {
+      "name": "Chấm",
+      "summary": "Chấm tối từ 1 đến 6 pixel, đóng dấu lần lượt từ nhỏ đến lớn."
+    },
+    "th": {
+      "name": "จุด",
+      "summary": "จุดสีเข้มขนาด 1 ถึง 6 พิกเซล ประทับเรียงจากเล็กไปใหญ่"
     }
   },
   "chickxel.shapes.fish": {
@@ -985,6 +1537,18 @@
     "tr": {
       "name": "Balıklar",
       "summary": "Su altı sahneleri için yandan görünümlü tekil balıklar: palyaço, cerrah, japon, balon, melek, kelebek balığı, koi, tetra, uskumru, orfoz ve küçük bir köpekbalığı."
+    },
+    "id": {
+      "name": "Ikan",
+      "summary": "Ikan tampak samping untuk adegan bawah air: badut, tang, mas, buntal, angelfish, kepe-kepe, koi, tetra, kembung, kerapu, dan hiu kecil."
+    },
+    "vi": {
+      "name": "Cá",
+      "summary": "Cá nhìn ngang cho cảnh dưới nước: cá hề, cá đuôi gai, cá vàng, cá nóc, cá thần tiên, cá bướm, cá koi, cá tetra, cá thu, cá mú và cá mập nhỏ."
+    },
+    "th": {
+      "name": "ปลา",
+      "summary": "ปลามุมข้างทีละตัวสำหรับฉากใต้น้ำ: ปลาการ์ตูน ปลาแทง ปลาทอง ปลาปักเป้า ปลาเทวดา ปลาผีเสื้อ ปลาคาร์ป เตตร้า ปลาทู ปลาเก๋า และฉลามตัวเล็ก"
     }
   },
   "chickxel.shapes.fish-schools": {
@@ -1023,6 +1587,18 @@
     "tr": {
       "name": "Balık Sürüleri",
       "summary": "2-7'lik gruplar halinde aynı yöne yüzen küçük sürü balıkları: gümüş sardalyalar, hamsiler, mavi ringa ve sarı çizgili balıklar."
+    },
+    "id": {
+      "name": "Kawanan Ikan",
+      "summary": "Ikan kecil berenang bersama dalam kelompok 2 hingga 7 ke satu arah: sarden perak, teri, haring biru, dan ikan bergaris kuning."
+    },
+    "vi": {
+      "name": "Đàn cá",
+      "summary": "Cá nhỏ bơi theo đàn 2-7 con cùng một hướng: cá mòi bạc, cá cơm, cá trích xanh và cá sọc vàng."
+    },
+    "th": {
+      "name": "ฝูงปลา",
+      "summary": "ปลาเล็กว่ายเป็นฝูง 2 ถึง 7 ตัว หันทางเดียวกัน: ปลาซาร์ดีนสีเงิน ปลากะตัก ปลาเฮร์ริงสีฟ้า และปลาลายเหลือง"
     }
   },
   "chickxel.shapes.flowers": {
@@ -1061,6 +1637,18 @@
     "tr": {
       "name": "Çiçekler 1",
       "summary": "Sap üzerinde, sarı göbekli, iki yöne bakan pembe, mavi ve beyaz küçük çiçekler."
+    },
+    "id": {
+      "name": "Bunga 1",
+      "summary": "Bunga kecil bertangkai berwarna merah muda, biru, dan putih dengan tengah kuning, menghadap ke dua arah."
+    },
+    "vi": {
+      "name": "Hoa 1",
+      "summary": "Hoa nhỏ có cuống màu hồng, lam và trắng với nhụy vàng, quay cả hai hướng."
+    },
+    "th": {
+      "name": "ดอกไม้ 1",
+      "summary": "ดอกไม้เล็กมีก้านสีชมพู ฟ้า และขาว เกสรเหลือง หันได้ทั้งสองทาง"
     }
   },
   "chickxel.shapes.flowers-2": {
@@ -1099,6 +1687,18 @@
     "tr": {
       "name": "Çiçekler 2",
       "summary": "Yukarıdan görülen, sarı göbekli pembe, mavi ve beyaz yuvarlak çiçekler."
+    },
+    "id": {
+      "name": "Bunga 2",
+      "summary": "Bunga bundar tampak atas berwarna merah muda, biru, dan putih dengan tengah kuning."
+    },
+    "vi": {
+      "name": "Hoa 2",
+      "summary": "Hoa tròn nhìn từ trên màu hồng, lam và trắng với nhụy vàng."
+    },
+    "th": {
+      "name": "ดอกไม้ 2",
+      "summary": "ดอกไม้กลมมุมบนสีชมพู ฟ้า และขาว เกสรเหลือง"
     }
   },
   "chickxel.shapes.flowers-3": {
@@ -1137,6 +1737,18 @@
     "tr": {
       "name": "Çiçekler 3",
       "summary": "Çayırlar ve desenler için pembe, mavi veya beyaz göbekli sarı ve turuncu minik dört yapraklı çiçekler."
+    },
+    "id": {
+      "name": "Bunga 3",
+      "summary": "Bunga mungil berkelopak empat kuning dan oranye dengan tengah merah muda, biru, atau putih, untuk padang dan pola."
+    },
+    "vi": {
+      "name": "Hoa 3",
+      "summary": "Hoa bốn cánh tí hon màu vàng và cam với nhụy hồng, lam hoặc trắng, cho đồng cỏ và hoa văn."
+    },
+    "th": {
+      "name": "ดอกไม้ 3",
+      "summary": "ดอกไม้สี่กลีบจิ๋วสีเหลืองและส้ม เกสรชมพู ฟ้า หรือขาว สำหรับทุ่งหญ้าและลวดลาย"
     }
   },
   "chickxel.shapes.flying-birds": {
@@ -1175,6 +1787,18 @@
     "tr": {
       "name": "Uçan Kuşlar",
       "summary": "Gökyüzü için uçan kuşlar: çeşitli boyut ve kanat pozlarında uzak koyu siluetler, kanatları yukarıda, düz veya aşağıda martılar ve küçük serçeler."
+    },
+    "id": {
+      "name": "Burung Terbang",
+      "summary": "Burung terbang untuk langit: siluet gelap di kejauhan dalam berbagai ukuran dan pose sayap, camar dengan sayap naik, datar, atau turun, dan burung pipit."
+    },
+    "vi": {
+      "name": "Chim bay",
+      "summary": "Chim bay cho bầu trời: bóng chim tối ở xa nhiều cỡ và tư thế cánh, hải âu cánh giơ lên, duỗi ngang hoặc hạ xuống, và chim sẻ nhỏ."
+    },
+    "th": {
+      "name": "นกบิน",
+      "summary": "นกบินบนท้องฟ้า: เงาดำไกลๆ หลายขนาดและท่ากระพือปีก นกนางนวลปีกขึ้น ราบ หรือลง และนกกระจอกตัวเล็ก"
     }
   },
   "chickxel.shapes.footprints-tracks": {
@@ -1213,6 +1837,18 @@
     "tr": {
       "name": "Ayak İzleri",
       "summary": "Her renkte kar, kum veya çamura basan yarı saydam ayakkabı, bot ve çıplak ayak izleri; ayrıca köpek, kedi, kuş, tavşan ve geyik izleri."
+    },
+    "id": {
+      "name": "Jejak Kaki",
+      "summary": "Jejak sepatu, bot, dan kaki telanjang semi-transparan plus jejak anjing, kucing, burung, kelinci, dan rusa di salju, pasir, atau lumpur warna apa pun."
+    },
+    "vi": {
+      "name": "Dấu chân",
+      "summary": "Dấu giày, ủng, chân trần và dấu chân chó, mèo, chim, thỏ, hươu bán trong suốt, in lên tuyết, cát hay bùn ở bất kỳ màu nào."
+    },
+    "th": {
+      "name": "รอยเท้า",
+      "summary": "รอยรองเท้า บูท และเท้าเปล่ากึ่งโปร่งใส พร้อมรอยเท้าสุนัข แมว นก กระต่าย และกวาง ที่กดลงบนหิมะ ทราย หรือโคลนได้ทุกสี"
     }
   },
   "chickxel.shapes.forest-floor": {
@@ -1251,6 +1887,18 @@
     "tr": {
       "name": "Orman Zemini",
       "summary": "Orman zemini için meşe palamudu, kestane, dik ve yatık çam kozalakları, çubuklar, düşmüş meşe, kayın, akçaağaç ve ginkgo yaprakları ve küçük bir eğrelti."
+    },
+    "id": {
+      "name": "Lantai Hutan",
+      "summary": "Biji ek, kastanye, buah pinus berdiri dan rebah, ranting, daun ek, beech, maple, dan ginkgo yang gugur, serta pakis kecil untuk tanah hutan."
+    },
+    "vi": {
+      "name": "Nền rừng",
+      "summary": "Quả sồi, hạt dẻ, quả thông đứng và nằm, cành nhỏ, lá sồi, dẻ gai, phong và bạch quả rụng cùng cây dương xỉ nhỏ cho mặt đất rừng."
+    },
+    "th": {
+      "name": "พื้นป่า",
+      "summary": "ลูกโอ๊ก เกาลัด ลูกสนตั้งและนอน กิ่งไม้เล็ก ใบโอ๊ก บีช เมเปิล และแปะก๊วยร่วง และเฟิร์นเล็ก สำหรับพื้นป่า"
     }
   },
   "chickxel.shapes.fruit": {
@@ -1289,6 +1937,18 @@
     "tr": {
       "name": "Meyveler",
       "summary": "Elle çizilmiş meyveler: kırmızı, yeşil ve sarı elmalar, armutlar, muzlar, kiraz çiftleri, portakal, limon, erik ve çilek; meyve tezgâhları, piknikler ve mutfaklar için."
+    },
+    "id": {
+      "name": "Buah",
+      "summary": "Buah gambar tangan: apel merah, hijau, dan kuning, pir, pisang, ceri, jeruk, lemon, plum, dan stroberi untuk lapak buah, piknik, dan dapur."
+    },
+    "vi": {
+      "name": "Trái cây",
+      "summary": "Trái cây vẽ tay: táo đỏ, xanh và vàng, lê, chuối, cặp anh đào, cam, chanh, mận và dâu tây cho sạp trái cây, dã ngoại và nhà bếp."
+    },
+    "th": {
+      "name": "ผลไม้",
+      "summary": "ผลไม้วาดมือ: แอปเปิลแดง เขียว เหลือง ลูกแพร์ กล้วย เชอร์รีคู่ ส้ม เลมอน พลัม และสตรอว์เบอร์รี สำหรับแผงผลไม้ ปิกนิก และห้องครัว"
     }
   },
   "chickxel.shapes.gold-coin-stacks": {
@@ -1327,6 +1987,18 @@
     "tr": {
       "name": "Altın Para Yığınları",
       "summary": "Hafif yukarıdan görülen altın paralar: tek ve dağınık paralar, kısa ve uzun yığınlar, dibinde paralar olan ikili-dörtlü yığın grupları, para tepeleri ve dik duran bir para."
+    },
+    "id": {
+      "name": "Tumpukan Koin Emas",
+      "summary": "Koin emas dilihat sedikit dari atas: koin tunggal dan berserakan, tumpukan pendek dan tinggi, kelompok tumpukan, gundukan koin, dan koin berdiri."
+    },
+    "vi": {
+      "name": "Chồng tiền vàng",
+      "summary": "Tiền vàng nhìn hơi từ trên: đồng lẻ và rải rác, chồng thấp và cao, cụm 2-4 chồng, đống tiền và một đồng xu dựng đứng."
+    },
+    "th": {
+      "name": "กองเหรียญทอง",
+      "summary": "เหรียญทองมุมมองจากด้านบนเล็กน้อย: เหรียญเดี่ยวและกระจาย ตั้งเตี้ยและสูง กลุ่มหลายตั้ง กองเหรียญ และเหรียญตั้งบนขอบ"
     }
   },
   "chickxel.shapes.grass": {
@@ -1365,6 +2037,18 @@
     "tr": {
       "name": "Çimen",
       "summary": "Çayırlar ve zemin kenarları için açık uçlu, iki yöne bakan çimen öbekleri."
+    },
+    "id": {
+      "name": "Rumput",
+      "summary": "Rumpun rumput berujung terang, menghadap ke dua arah, untuk padang dan tepi tanah."
+    },
+    "vi": {
+      "name": "Cỏ",
+      "summary": "Bụi cỏ với ngọn lá sáng, quay cả hai hướng, cho đồng cỏ và mép đất."
+    },
+    "th": {
+      "name": "หญ้า",
+      "summary": "กอหญ้าปลายใบสว่าง หันได้ทั้งสองทาง สำหรับทุ่งหญ้าและขอบพื้นดิน"
     }
   },
   "chickxel.shapes.gray-brick-wall": {
@@ -1403,6 +2087,18 @@
     "tr": {
       "name": "Gri Tuğla Duvar",
       "summary": "Düz taş başlıklı kesintisiz gri tuğla duvar parçaları; daha koyu, çatlak, kırık, yosunlu, su lekeli ve tuğlası eksik çeşitler dahil; duvar örmek için yana sürükleyin."
+    },
+    "id": {
+      "name": "Tembok Bata Abu-abu",
+      "summary": "Segmen tembok bata abu-abu mulus dengan tutup batu, termasuk varian gelap, retak, gompal, berlumut, bernoda air, dan bata hilang; seret ke samping."
+    },
+    "vi": {
+      "name": "Tường gạch xám",
+      "summary": "Đoạn tường gạch xám liền mạch có mũ đá phẳng, gồm biến thể tối hơn, nứt, mẻ, rêu phủ, ố nước và thiếu gạch; kéo ngang để xây tường."
+    },
+    "th": {
+      "name": "กำแพงอิฐเทา",
+      "summary": "กำแพงอิฐเทาต่อเนื่องไร้รอยต่อ ทับหลังหินแบน มีแบบสีเข้ม ร้าว บิ่น มีมอส คราบน้ำ และอิฐหาย ลากไปด้านข้างเพื่อสร้างกำแพง"
     }
   },
   "chickxel.shapes.hearts": {
@@ -1441,6 +2137,18 @@
     "tr": {
       "name": "Kalpler",
       "summary": "Dört boyutta kırmızı ve pembe kalpler."
+    },
+    "id": {
+      "name": "Hati",
+      "summary": "Hati merah dan merah muda dalam empat ukuran."
+    },
+    "vi": {
+      "name": "Trái tim",
+      "summary": "Trái tim đỏ và hồng bốn kích cỡ."
+    },
+    "th": {
+      "name": "หัวใจ",
+      "summary": "หัวใจสีแดงและชมพูสี่ขนาด"
     }
   },
   "chickxel.shapes.holly-wreaths": {
@@ -1479,6 +2187,18 @@
     "tr": {
       "name": "Çobanpüskülü ve Çelenkler",
       "summary": "İki boyutta kırmızı veya altın fiyonklu ve meyveli çam çelenkleri, iki yöne bakan çobanpüskülü dalları, ökseotu, kırmızı ve beyaz Atatürk çiçekleri ve kısa çam süsleri."
+    },
+    "id": {
+      "name": "Holly & Karangan Bunga",
+      "summary": "Karangan daun pinus dengan pita dan buah merah atau emas dalam dua ukuran, ranting holly, mistletoe, poinsettia merah dan putih, serta untaian pinus pendek."
+    },
+    "vi": {
+      "name": "Nhựa ruồi & vòng hoa",
+      "summary": "Vòng hoa lá thông với nơ đỏ hoặc vàng và quả mọng hai cỡ, cành nhựa ruồi hai hướng, tầm gửi, trạng nguyên đỏ, trắng và đoạn dây lá thông ngắn."
+    },
+    "th": {
+      "name": "ฮอลลี่และพวงหรีด",
+      "summary": "พวงหรีดสนผูกโบว์แดงหรือทองพร้อมผลเบอร์รีสองขนาด กิ่งฮอลลี่ทั้งสองทิศ มิสเซิลโท ดอกคริสต์มาสแดงและขาว และพวงมาลัยสนสั้น"
     }
   },
   "chickxel.shapes.insects": {
@@ -1517,6 +2237,18 @@
     "tr": {
       "name": "Böcekler",
       "summary": "Küçük bahçe böcekleri: kanatları açık veya kapalı küçük kelebekler, bal arıları ve uğur böcekleri, iki yöne bakan."
+    },
+    "id": {
+      "name": "Serangga",
+      "summary": "Serangga taman kecil: kupu-kupu bersayap terbuka atau terlipat, lebah madu, dan kepik, menghadap ke dua arah."
+    },
+    "vi": {
+      "name": "Côn trùng",
+      "summary": "Côn trùng vườn nhỏ: bướm nhỏ cánh mở hoặc gập, ong mật và bọ rùa, quay cả hai hướng."
+    },
+    "th": {
+      "name": "แมลง",
+      "summary": "แมลงเล็กในสวน: ผีเสื้อตัวน้อยกางหรือหุบปีก ผึ้ง และเต่าทอง หันได้ทั้งสองทาง"
     }
   },
   "chickxel.shapes.leaves": {
@@ -1555,6 +2287,18 @@
     "tr": {
       "name": "Yapraklar",
       "summary": "Ağaçlar, çalılar ve zemin için iki yöne bakan dört şekilde yeşil yapraklar."
+    },
+    "id": {
+      "name": "Daun",
+      "summary": "Daun hijau dalam empat bentuk, menghadap ke dua arah, untuk pohon, semak, dan tanah."
+    },
+    "vi": {
+      "name": "Lá cây",
+      "summary": "Lá xanh bốn hình dạng, quay cả hai hướng, cho cây, bụi cây và mặt đất."
+    },
+    "th": {
+      "name": "ใบไม้",
+      "summary": "ใบไม้สีเขียวสี่รูปทรง หันได้ทั้งสองทาง สำหรับต้นไม้ พุ่มไม้ และพื้นดิน"
     }
   },
   "chickxel.shapes.lily-pads": {
@@ -1593,6 +2337,18 @@
     "tr": {
       "name": "Nilüfer Yaprakları",
       "summary": "Farklı yönlere bakan oyuklu, yukarıdan görünümlü nilüfer yaprakları, pembe ve beyaz nilüferler, bir tomurcuk, su mercimeği ve yumuşak dalga halkaları; göletler ve göller için."
+    },
+    "id": {
+      "name": "Daun Teratai",
+      "summary": "Daun teratai tampak atas dengan celah ke berbagai arah, bunga teratai merah muda dan putih, kuncup, mata lele, dan riak air untuk kolam dan danau."
+    },
+    "vi": {
+      "name": "Lá súng",
+      "summary": "Lá súng nhìn từ trên với khía hướng khác nhau, hoa súng hồng và trắng, nụ, bèo tấm và vòng gợn nước nhẹ cho ao hồ."
+    },
+    "th": {
+      "name": "ใบบัว",
+      "summary": "ใบบัวมุมบนรอยแหว่งหันต่างทิศ ดอกบัวสีชมพูและขาว ดอกตูม แหนแดง และวงระลอกน้ำ สำหรับสระและทะเลสาบ"
     }
   },
   "chickxel.shapes.litter-and-trash": {
@@ -1631,6 +2387,18 @@
     "tr": {
       "name": "Çöpler",
       "summary": "Ezik kutular, plastik ve cam şişeler, kâğıt topları, muz kabuğu, elma koçanı, cips paketleri, poşet, gazete, sigara izmaritleri, şişe kapakları ve kahve bardakları."
+    },
+    "id": {
+      "name": "Sampah Jalanan",
+      "summary": "Kaleng penyok, botol plastik dan kaca, gumpalan kertas, kulit pisang, bonggol apel, bungkus keripik, kantong plastik, koran, puntung rokok, tutup botol, dan gelas kopi."
+    },
+    "vi": {
+      "name": "Rác đường phố",
+      "summary": "Lon nước bẹp, chai nhựa và thủy tinh, giấy vo, vỏ chuối, lõi táo, gói snack, túi nilon, báo, đầu lọc thuốc, nắp chai và cốc cà phê cho phố xả rác."
+    },
+    "th": {
+      "name": "ขยะ",
+      "summary": "กระป๋องบุบ ขวดพลาสติกและแก้ว ก้อนกระดาษ เปลือกกล้วย แกนแอปเปิล ถุงขนม ถุงพลาสติก หนังสือพิมพ์ ก้นบุหรี่ ฝาขวด และแก้วกาแฟ สำหรับถนนรก"
     }
   },
   "chickxel.shapes.logs-and-stumps": {
@@ -1669,6 +2437,18 @@
     "tr": {
       "name": "Kütükler",
       "summary": "Yıllık halkalı kesik meşe ve huş kütükleri, istif odun yığını, ağaç kütükleri, baltalı kütük, yarılmış odunlar ve yosunlu düşmüş dal."
+    },
+    "id": {
+      "name": "Kayu Gelondong & Tunggul",
+      "summary": "Gelondong ek dan birch dengan lingkar tahun, tumpukan kayu, tunggul pohon, tunggul berkapak, kayu bakar terbelah, dan dahan tumbang berlumut."
+    },
+    "vi": {
+      "name": "Khúc gỗ & gốc cây",
+      "summary": "Khúc gỗ sồi và bạch dương lộ vân vòng, đống gỗ xếp, gốc cây, gốc cây cắm rìu, củi chẻ và cành cây đổ phủ rêu."
+    },
+    "th": {
+      "name": "ท่อนไม้และตอไม้",
+      "summary": "ท่อนไม้โอ๊กและเบิร์ชเห็นวงปี กองท่อนไม้ ตอไม้ ตอไม้ปักขวาน ฟืนผ่า และกิ่งไม้ล้มมีมอส"
     }
   },
   "chickxel.shapes.mushrooms": {
@@ -1707,6 +2487,18 @@
     "tr": {
       "name": "Mantarlar",
       "summary": "Kırmızı ve turuncu benekli mantarlar, kahverengi çörek mantarları, açık kahve mantar kümeleri, uzun ince bir mantar ve minik beyaz mantarlar; orman ve masal sahneleri için."
+    },
+    "id": {
+      "name": "Jamur",
+      "summary": "Jamur payung merah dan oranye berbintik, jamur bolete cokelat, rumpun jamur cokelat muda, jamur tinggi ramping, dan jamur kancing putih untuk hutan dan dongeng."
+    },
+    "vi": {
+      "name": "Nấm",
+      "summary": "Nấm đốm đỏ và cam, nấm bolete nâu, cụm nấm nâu nhạt, nấm cao mảnh và nấm trắng tí hon cho nền rừng và cảnh cổ tích."
+    },
+    "th": {
+      "name": "เห็ด",
+      "summary": "เห็ดพิษจุดขาวสีแดงและส้ม เห็ดตับเต่าสีน้ำตาล กลุ่มเห็ดสีแทน เห็ดสูงเรียว และเห็ดกระดุมขาวจิ๋ว สำหรับพื้นป่าและฉากเทพนิยาย"
     }
   },
   "chickxel.shapes.mystery-boxes": {
@@ -1745,6 +2537,18 @@
     "tr": {
       "name": "Gizemli Kutular",
       "summary": "Altın, mor, mavi, kırmızı, yeşil ve gümüş soru işaretli ganimet blokları, iki boyut, parlayan nadir bloklar ve kullanılmış boş blok; oyun tarzı bölümler için."
+    },
+    "id": {
+      "name": "Kotak Misteri",
+      "summary": "Blok tanda tanya emas, ungu, biru, merah, hijau, dan perak dalam dua ukuran, blok langka bercahaya, dan blok kosong terpakai untuk level ala gim."
+    },
+    "vi": {
+      "name": "Hộp bí ẩn",
+      "summary": "Khối dấu hỏi vàng, tím, lam, đỏ, lục và bạc, hai cỡ, khối hiếm phát sáng và khối rỗng đã dùng, cho màn chơi kiểu game."
+    },
+    "th": {
+      "name": "กล่องปริศนา",
+      "summary": "บล็อกไอเทมเครื่องหมายคำถามสีทอง ม่วง น้ำเงิน แดง เขียว เงิน สองขนาด บล็อกหายากเรืองแสง และบล็อกว่างที่ใช้แล้ว สำหรับด่านสไตล์เกม"
     }
   },
   "chickxel.shapes.mystery-gifts": {
@@ -1783,6 +2587,18 @@
     "tr": {
       "name": "Gizemli Hediyeler",
       "summary": "Soru işaretli kâğıda sarılı; mor, camgöbeği, kırmızı, altın, mavi, pembe ve yeşil kurdeleli ve fiyonklu hediye kutuları, çeşitli boyutlarda; sürpriz ve ödül sahneleri için."
+    },
+    "id": {
+      "name": "Hadiah Misteri",
+      "summary": "Kotak hadiah berbungkus kertas tanda tanya dengan pita dan simpul dalam tujuh warna dan beberapa ukuran, untuk adegan kejutan dan hadiah."
+    },
+    "vi": {
+      "name": "Hộp quà bí ẩn",
+      "summary": "Hộp quà gói giấy hình dấu hỏi với ruy băng và nơ bảy màu, nhiều kích cỡ, cho cảnh bất ngờ và phần thưởng."
+    },
+    "th": {
+      "name": "ของขวัญปริศนา",
+      "summary": "กล่องของขวัญห่อกระดาษลายเครื่องหมายคำถาม ผูกริบบิ้นและโบว์ 7 สี หลายขนาด สำหรับฉากเซอร์ไพรส์และรางวัล"
     }
   },
   "chickxel.shapes.open-books": {
@@ -1821,6 +2637,18 @@
     "tr": {
       "name": "Açık Kitaplar",
       "summary": "Çeşitli kapak renk ve boyutlarında; yazılı, resimli, kırmızı süslü baş harfli sayfalar ve çevrilen bir sayfayla açık kitaplar; masalar ve okuma sahneleri için."
+    },
+    "id": {
+      "name": "Buku Terbuka",
+      "summary": "Buku terbuka dalam berbagai warna sampul dan ukuran dengan halaman teks, gambar, huruf awal merah berhias, dan halaman yang dibalik."
+    },
+    "vi": {
+      "name": "Sách mở",
+      "summary": "Sách mở nhiều màu bìa và cỡ, có trang chữ, trang tranh, chữ đầu đỏ trang trí và trang đang lật, cho bàn học và cảnh đọc sách."
+    },
+    "th": {
+      "name": "หนังสือเปิด",
+      "summary": "หนังสือเปิดหลายสีปกและขนาด มีหน้าข้อความ หน้าภาพ อักษรตัวแรกสีแดง และหน้าที่กำลังพลิก สำหรับโต๊ะและฉากอ่านหนังสือ"
     }
   },
   "chickxel.shapes.paint-splatters": {
@@ -1859,6 +2687,18 @@
     "tr": {
       "name": "Boya Sıçramaları",
       "summary": "Kırmızı, mavi, sarı, yeşil, mor, beyaz, siyah ve daha fazla renkte damlacıklı parlak boya lekeleri; ayrıca damlayan boya ve fırça izleri."
+    },
+    "id": {
+      "name": "Cipratan Cat",
+      "summary": "Cipratan cat mengilap dengan tetesan kecil dalam merah, biru, kuning, hijau, ungu, putih, hitam, dan lainnya, plus cat menetes dan sapuan kuas."
+    },
+    "vi": {
+      "name": "Vết sơn văng",
+      "summary": "Vết sơn bóng văng kèm giọt nhỏ màu đỏ, lam, vàng, lục, tím, trắng, đen và hơn nữa, cùng sơn chảy và vệt cọ quệt."
+    },
+    "th": {
+      "name": "รอยสีกระเซ็น",
+      "summary": "รอยสีเงาวาวกระเซ็นพร้อมหยดรอบๆ สีแดง น้ำเงิน เหลือง เขียว ม่วง ขาว ดำ และอื่นๆ รวมถึงสีไหลย้อยและรอยปาดแปรง"
     }
   },
   "chickxel.shapes.papers-and-letters": {
@@ -1897,6 +2737,18 @@
     "tr": {
       "name": "Kâğıtlar ve Mektuplar",
       "summary": "Hafif döndürülmüş kâğıtlar (yazı, başlık, parşömen, çizgili defter), buruşuk kâğıt topları, katlanmış not ve mühürlü veya pullu zarflar."
+    },
+    "id": {
+      "name": "Kertas & Surat",
+      "summary": "Lembaran kertas agak miring (teks, judul, perkamen, buku bergaris), gumpalan kertas, catatan terlipat, dan amplop bersegel lilin atau berperangko."
+    },
+    "vi": {
+      "name": "Giấy và thư",
+      "summary": "Tờ giấy rời hơi xoay (chữ, tiêu đề, giấy da, vở kẻ dòng), giấy vo tròn, mẩu ghi chú gấp và phong bì niêm sáp hoặc dán tem."
+    },
+    "th": {
+      "name": "กระดาษและจดหมาย",
+      "summary": "แผ่นกระดาษเอียงเล็กน้อย (ข้อความ หัวเรื่อง กระดาษหนัง สมุดมีเส้น) ก้อนกระดาษขยำ โน้ตพับ และซองจดหมายผนึกครั่งหรือติดแสตมป์"
     }
   },
   "chickxel.shapes.party-balloons": {
@@ -1935,6 +2787,18 @@
     "tr": {
       "name": "Balonlar",
       "summary": "Kıvrık kurdeleli, birçok renk, boyut ve eğimde parlak parti balonları; ayrıca kalp balonlar, üçlü demetler ve yıldız folyo balonlar."
+    },
+    "id": {
+      "name": "Balon",
+      "summary": "Balon pesta mengilap dalam banyak warna, ukuran, dan kemiringan dengan pita keriting, plus balon hati, rangkaian tiga, dan balon foil bintang."
+    },
+    "vi": {
+      "name": "Bóng bay",
+      "summary": "Bóng bay tiệc bóng loáng nhiều màu, cỡ và độ nghiêng với ruy băng xoăn, cùng bóng trái tim, chùm ba quả và bóng giấy bạc hình sao."
+    },
+    "th": {
+      "name": "ลูกโป่ง",
+      "summary": "ลูกโป่งปาร์ตี้เงาวาวหลายสี ขนาด และมุมเอียง พร้อมริบบิ้นขด ลูกโป่งหัวใจ พวงสามลูก และลูกโป่งฟอยล์รูปดาว"
     }
   },
   "chickxel.shapes.pebbles": {
@@ -1973,6 +2837,18 @@
     "tr": {
       "name": "Çakıllar",
       "summary": "Sol üstten aydınlatılmış sekiz boyutta gri çakıllar."
+    },
+    "id": {
+      "name": "Kerikil",
+      "summary": "Kerikil abu-abu dalam delapan ukuran, disinari dari kiri atas."
+    },
+    "vi": {
+      "name": "Sỏi",
+      "summary": "Sỏi xám tám kích cỡ, chiếu sáng từ góc trên bên trái."
+    },
+    "th": {
+      "name": "ก้อนกรวด",
+      "summary": "ก้อนกรวดสีเทาแปดขนาด รับแสงจากมุมซ้ายบน"
     }
   },
   "chickxel.shapes.petals": {
@@ -2011,6 +2887,18 @@
     "tr": {
       "name": "Taç Yapraklar",
       "summary": "Düşen çiçekler için yarı saydam kenarlı minik pembe taç yapraklar."
+    },
+    "id": {
+      "name": "Kelopak",
+      "summary": "Kelopak merah muda mungil bertepi semi-transparan untuk bunga yang berguguran."
+    },
+    "vi": {
+      "name": "Cánh hoa",
+      "summary": "Cánh hoa hồng tí hon với mép bán trong suốt cho cảnh hoa rơi."
+    },
+    "th": {
+      "name": "กลีบดอกไม้",
+      "summary": "กลีบดอกไม้สีชมพูจิ๋วขอบกึ่งโปร่งใส สำหรับดอกไม้ร่วงโปรย"
     }
   },
   "chickxel.shapes.picket-fence": {
@@ -2049,6 +2937,18 @@
     "tr": {
       "name": "Çit",
       "summary": "Sivri uçlu, iki kirişli ve direkli beyaz boyalı çit; ayrıca yıpranmış, eksik, kırık ve sarmaşıklı çıtalar; bahçe çiti için yana sürükleyin."
+    },
+    "id": {
+      "name": "Pagar Kayu Putih",
+      "summary": "Pagar kayu bercat putih dengan bilah runcing, dua palang, dan tiang, plus bilah lapuk, hilang, patah, dan bersulur bunga; seret ke samping untuk pagar taman."
+    },
+    "vi": {
+      "name": "Hàng rào cọc",
+      "summary": "Hàng rào cọc sơn trắng đầu nhọn với hai thanh ngang và trụ, cùng cọc cũ bạc màu, thiếu, gãy và quấn dây hoa; kéo ngang để vẽ hàng rào vườn."
+    },
+    "th": {
+      "name": "รั้วไม้ระแนง",
+      "summary": "รั้วไม้ทาสีขาวปลายแหลม มีราวสองเส้นและเสา พร้อมระแนงซีด หาย หัก และมีไม้เลื้อยออกดอก ลากไปด้านข้างเพื่อสร้างรั้วสวน"
     }
   },
   "chickxel.shapes.pine-needles": {
@@ -2087,6 +2987,18 @@
     "tr": {
       "name": "Çam iğneleri",
       "summary": "Koyu ve açık yeşil, iki yöne bakan çam iğnesi dalları ve çubuklar."
+    },
+    "id": {
+      "name": "Daun pinus",
+      "summary": "Ranting daun pinus hijau tua dan hijau muda, menghadap ke dua arah."
+    },
+    "vi": {
+      "name": "Lá thông",
+      "summary": "Nhánh lá thông và cành nhỏ màu xanh đậm và xanh nhạt, quay cả hai hướng."
+    },
+    "th": {
+      "name": "ใบสน",
+      "summary": "กิ่งใบสนและกิ่งเล็กสีเขียวเข้มและอ่อน หันได้ทั้งสองทาง"
     }
   },
   "chickxel.shapes.pine-trees": {
@@ -2125,6 +3037,18 @@
     "tr": {
       "name": "Çam Ağaçları",
       "summary": "Koyu, mavi ve sarı yeşil tonlarda, katmanlı ve gövdesi görünen 12-40 px boyunda yandan iğne yapraklılar, bazıları karlı; orman arka planları için."
+    },
+    "id": {
+      "name": "Pohon Pinus",
+      "summary": "Pohon konifer tampak samping setinggi 12 hingga 40 px dalam tiga warna hijau bertingkat dengan batang terlihat, sebagian bersalju, untuk latar hutan."
+    },
+    "vi": {
+      "name": "Cây thông",
+      "summary": "Cây lá kim nhìn ngang cao 12 đến 40 px, xanh đậm, xanh lam và xanh vàng, tán nhiều tầng lộ thân, một số phủ tuyết, cho nền rừng."
+    },
+    "th": {
+      "name": "ต้นสน",
+      "summary": "ต้นสนมุมข้างสูง 12 ถึง 40 px สีเขียวเข้ม เขียวอมฟ้า และเขียวอมเหลือง เป็นชั้นๆ เห็นลำต้น บางต้นมีหิมะ สำหรับฉากหลังป่า"
     }
   },
   "chickxel.shapes.potions-and-bottles": {
@@ -2163,6 +3087,18 @@
     "tr": {
       "name": "İksirler ve Şişeler",
       "summary": "Mantarlı cam iksirler (yuvarlak şişe, tüp, kare şişe, konik şişe) kırmızı, mavi, yeşil, mor ve altın renkte, parlayan sihirli iksirler ve su birikintili kırık şişeler."
+    },
+    "id": {
+      "name": "Ramuan & Botol",
+      "summary": "Ramuan kaca bergabus (labu bundar, vial, botol kotak, labu kerucut) dalam lima warna, ramuan ajaib bercahaya, dan labu pecah dengan genangan."
+    },
+    "vi": {
+      "name": "Thuốc & chai lọ",
+      "summary": "Lọ thuốc thủy tinh nút bần (bình cầu, ống nghiệm, chai vuông, bình nón) màu đỏ, lam, lục, tím và vàng, thuốc phép phát sáng và bình vỡ đổ tràn."
+    },
+    "th": {
+      "name": "ยาวิเศษและขวด",
+      "summary": "ขวดยาแก้วปิดจุกก๊อก (ทรงกลม หลอด เหลี่ยม กรวย) สีแดง น้ำเงิน เขียว ม่วง ทอง ยาวิเศษเรืองแสง และขวดแตกมีน้ำนอง"
     }
   },
   "chickxel.shapes.puddles": {
@@ -2201,6 +3137,18 @@
     "tr": {
       "name": "Su Birikintileri",
       "summary": "Gökyüzü yansımalı, birçok boyut ve şekilde yarı saydam mavi-gri yağmur birikintileri; bazıları dalgalı ya da yüzen yapraklı; ayrıca küçük sıçrama damlaları."
+    },
+    "id": {
+      "name": "Genangan Air",
+      "summary": "Genangan hujan biru keabuan semi-transparan dalam berbagai ukuran dan bentuk dengan kilau langit, sebagian beriak atau berdaun, plus percikan kecil."
+    },
+    "vi": {
+      "name": "Vũng nước",
+      "summary": "Vũng nước mưa xám xanh bán trong suốt nhiều cỡ và dáng, phản chiếu bầu trời, có gợn sóng hoặc lá nổi, cùng giọt nước bắn nhỏ."
+    },
+    "th": {
+      "name": "แอ่งน้ำ",
+      "summary": "แอ่งน้ำฝนสีฟ้าเทากึ่งโปร่งใสหลายขนาดและรูปทรง สะท้อนท้องฟ้า บางแอ่งมีระลอกหรือใบไม้ลอย พร้อมหยดน้ำกระเซ็นเล็กๆ"
     }
   },
   "chickxel.shapes.pumpkins": {
@@ -2239,6 +3187,18 @@
     "tr": {
       "name": "Balkabakları",
       "summary": "Yuvarlak, uzun, basık ve küçük dilimli turuncu balkabakları, yeşil ve beyaz balkabakları, parlayan oyma fenerler, su kabakları ve balkabağı yığını; hasat veya Cadılar Bayramı için."
+    },
+    "id": {
+      "name": "Labu",
+      "summary": "Labu oranye bundar, tinggi, pipih, dan kecil, labu hijau dan putih, jack-o'-lantern menyala, labu hias, dan tumpukan labu untuk panen atau Halloween."
+    },
+    "vi": {
+      "name": "Bí ngô",
+      "summary": "Bí ngô cam có múi dáng tròn, cao, dẹt và nhỏ, bí xanh và trắng, đèn bí ngô khắc phát sáng, quả bầu và chồng bí cho mùa gặt hay Halloween."
+    },
+    "th": {
+      "name": "ฟักทอง",
+      "summary": "ฟักทองส้มมีร่องทรงกลม สูง แบน และเล็ก ฟักทองเขียวและขาว แจ็กโอแลนเทิร์นเรืองแสง น้ำเต้า และกองฟักทอง สำหรับเก็บเกี่ยวหรือฮาโลวีน"
     }
   },
   "chickxel.shapes.quill-pens": {
@@ -2277,6 +3237,18 @@
     "tr": {
       "name": "Tüy Kalemler",
       "summary": "İki açıda ve iki yönde beyaz, şahin kahvesi, kuzgun siyahı, kırmızı, mavi ve yeşil tüy kalemler; ayrıca hokkada duran bir tüy kalem."
+    },
+    "id": {
+      "name": "Pena Bulu",
+      "summary": "Pena bulu putih, cokelat elang, hitam gagak, merah, biru, dan hijau dalam dua sudut dan dua arah, plus pena bulu di dalam botol tinta."
+    },
+    "vi": {
+      "name": "Bút lông ngỗng",
+      "summary": "Bút lông trắng, nâu lông diều hâu, đen lông quạ, đỏ, lam và lục ở hai góc nghiêng và hai hướng, cùng bút cắm trong lọ mực."
+    },
+    "th": {
+      "name": "ปากกาขนนก",
+      "summary": "ปากกาขนนกสีขาว น้ำตาลเหยี่ยว ดำอีกา แดง น้ำเงิน และเขียว สองมุมเอียงทั้งสองทิศ และปากกาขนนกในขวดหมึก"
     }
   },
   "chickxel.shapes.raindrops": {
@@ -2315,6 +3287,18 @@
     "tr": {
       "name": "Yağmur damlaları",
       "summary": "Yarı saydam açık mavi yağmur damlaları ve eğik yağmur çizgileri."
+    },
+    "id": {
+      "name": "Tetesan hujan",
+      "summary": "Tetesan hujan biru muda semi-transparan dan garis hujan miring."
+    },
+    "vi": {
+      "name": "Giọt mưa",
+      "summary": "Giọt mưa xanh nhạt bán trong suốt và vệt mưa xiên."
+    },
+    "th": {
+      "name": "หยดฝน",
+      "summary": "หยดฝนสีฟ้าอ่อนกึ่งโปร่งใส และสายฝนเฉียง"
     }
   },
   "chickxel.shapes.red-brick-fence": {
@@ -2353,6 +3337,18 @@
     "tr": {
       "name": "Kırmızı Tuğla Duvar",
       "summary": "Beton başlıklı ve taş tabanlı alçak kırmızı tuğla bahçe duvarı; ayrıca sütunlar, demir korkuluklu pencereler, delikli tuğla, yanık tuğlalar ve sarmaşık; inşa için yana sürükleyin."
+    },
+    "id": {
+      "name": "Pagar Bata Merah",
+      "summary": "Tembok taman bata merah rendah dengan tutup beton dan alas batu, plus pilar, jendela besi, bata berlubang, bata hangus, dan tanaman rambat; seret ke samping."
+    },
+    "vi": {
+      "name": "Tường rào gạch đỏ",
+      "summary": "Tường vườn gạch đỏ thấp có mũ bê tông và chân đá, cùng trụ, ô lan can sắt, gạch rỗng hoa văn, gạch cháy và dây thường xuân; kéo ngang để xây."
+    },
+    "th": {
+      "name": "รั้วอิฐแดง",
+      "summary": "กำแพงสวนอิฐแดงเตี้ย ทับหลังคอนกรีตและฐานหิน พร้อมเสา ช่องราวเหล็ก อิฐเจาะลาย อิฐไหม้ และไม้เลื้อย ลากไปด้านข้างเพื่อสร้าง"
     }
   },
   "chickxel.shapes.round-trees-bushes": {
@@ -2391,6 +3387,18 @@
     "tr": {
       "name": "Yuvarlak Ağaçlar ve Çalılar",
       "summary": "Yandan görünümlü, çeşitli boyut ve yeşil tonlarda yuvarlak yapraklı ağaçlar, bir sonbahar ve bir çiçekli ağaç; ayrıca yuvarlak çalılar."
+    },
+    "id": {
+      "name": "Pohon Bundar & Semak",
+      "summary": "Pohon berdaun lebat tampak samping dengan tajuk bundar dalam berbagai ukuran dan hijau, pohon musim gugur, pohon berbunga, serta semak bundar."
+    },
+    "vi": {
+      "name": "Cây tán tròn & bụi cây",
+      "summary": "Cây rụng lá nhìn ngang với tán tròn nhiều cỡ và sắc xanh, cây mùa thu và cây nở hoa, cùng bụi cây tròn."
+    },
+    "th": {
+      "name": "ต้นไม้ทรงกลมและพุ่มไม้",
+      "summary": "ต้นไม้ผลัดใบมุมข้างพุ่มใบกลม หลายขนาดและเฉดเขียว ต้นไม้ใบไม้ร่วง ต้นไม้ออกดอก พร้อมพุ่มไม้กลม"
     }
   },
   "chickxel.shapes.scrolls": {
@@ -2429,6 +3437,18 @@
     "tr": {
       "name": "Parşömen Rulolar",
       "summary": "Kırmızı, mavi veya yeşil kurdele ya da mühürle bağlı rulo parşömenler, yarı açık ve tamamen açık dikey ve yatay parşömenler; açık ve eskimiş tonlarda."
+    },
+    "id": {
+      "name": "Gulungan",
+      "summary": "Gulungan perkamen terikat pita atau segel lilin, setengah terbuka, dan terbuka penuh vertikal maupun horizontal dalam nuansa terang dan usang."
+    },
+    "vi": {
+      "name": "Cuộn giấy",
+      "summary": "Cuộn giấy da buộc ruy băng đỏ, lam, lục hoặc niêm sáp, cuộn mở một nửa và mở hết theo chiều dọc, ngang với tông sáng và cũ."
+    },
+    "th": {
+      "name": "ม้วนคัมภีร์",
+      "summary": "ม้วนกระดาษหนังผูกริบบิ้นแดง น้ำเงิน เขียว หรือผนึกครั่ง ม้วนเปิดครึ่ง และม้วนเปิดเต็มแนวตั้งและแนวนอน โทนสว่างและเก่า"
     }
   },
   "chickxel.shapes.seashells-starfish": {
@@ -2467,6 +3487,18 @@
     "tr": {
       "name": "Deniz Kabukları ve Deniz Yıldızları",
       "summary": "Plajlara ve kumsallara serpiştirmek için tarak, istiridye, deniz salyangozu, kauri, midyeler, turuncu, mor ve kırmızı deniz yıldızları, kum doları ve çakıllar."
+    },
+    "id": {
+      "name": "Kerang & Bintang Laut",
+      "summary": "Kerang kipas, kerang, keong, cowrie, kerang hijau, bintang laut oranye, ungu, dan merah, dolar pasir, dan kerikil untuk pantai berpasir."
+    },
+    "vi": {
+      "name": "Vỏ sò & sao biển",
+      "summary": "Sò điệp, nghêu, ốc xà cừ, ốc tiền, vẹm, sao biển cam, tím và đỏ, đô la cát và sỏi để rải dọc bãi biển và bờ cát."
+    },
+    "th": {
+      "name": "เปลือกหอยและปลาดาว",
+      "summary": "หอยเชลล์ หอยกาบ หอยสังข์ หอยเบี้ย หอยแมลงภู่ ปลาดาวสีส้ม ม่วง แดง เหรียญทะเล และก้อนกรวด สำหรับโปรยตามชายหาด"
     }
   },
   "chickxel.shapes.smoke-puffs": {
@@ -2505,6 +3537,18 @@
     "tr": {
       "name": "Duman bulutları",
       "summary": "Yumuşak yarı saydam gri duman ve toz bulutları."
+    },
+    "id": {
+      "name": "Kepulan asap",
+      "summary": "Kepulan asap dan debu abu-abu yang lembut dan semi-transparan."
+    },
+    "vi": {
+      "name": "Làn khói",
+      "summary": "Cụm khói và bụi xám mềm, bán trong suốt."
+    },
+    "th": {
+      "name": "กลุ่มควัน",
+      "summary": "กลุ่มควันและฝุ่นสีเทากึ่งโปร่งใสนุ่มนวล"
     }
   },
   "chickxel.shapes.snowflakes": {
@@ -2543,6 +3587,18 @@
     "tr": {
       "name": "Kar taneleri",
       "summary": "Beyaz ve açık mavi kar taneleri ve yumuşak kar zerreleri."
+    },
+    "id": {
+      "name": "Kepingan salju",
+      "summary": "Kepingan salju putih dan biru pucat serta butiran salju halus."
+    },
+    "vi": {
+      "name": "Bông tuyết",
+      "summary": "Bông tuyết trắng và xanh nhạt cùng hạt tuyết nhỏ mềm."
+    },
+    "th": {
+      "name": "เกล็ดหิมะ",
+      "summary": "เกล็ดหิมะสีขาวและฟ้าอ่อน และเม็ดหิมะเล็กๆ"
     }
   },
   "chickxel.shapes.snowmen": {
@@ -2581,6 +3637,18 @@
     "tr": {
       "name": "Kardanadamlar",
       "summary": "Silindir şapkalı veya örgü bereli, renkli atkılı, havuç burunlu, çubuk kollu, iki yöne bakan eğik çeşitleriyle dört boyutta kardanadamlar; ayrıca küçük kar yığınları."
+    },
+    "id": {
+      "name": "Manusia Salju",
+      "summary": "Manusia salju empat ukuran dengan topi tinggi atau kupluk rajut, syal berwarna, hidung wortel, lengan ranting, dan varian miring, plus tumpukan salju kecil."
+    },
+    "vi": {
+      "name": "Người tuyết",
+      "summary": "Người tuyết bốn cỡ đội mũ chóp hoặc mũ len, khăn màu, mũi cà rốt, tay cành cây và biến thể nghiêng hai hướng, cùng đống tuyết nhỏ."
+    },
+    "th": {
+      "name": "ตุ๊กตาหิมะ",
+      "summary": "ตุ๊กตาหิมะสี่ขนาด สวมหมวกทรงสูงหรือหมวกไหมพรม ผ้าพันคอสี จมูกแครอท แขนกิ่งไม้ แบบเอียงทั้งสองทิศ และกองหิมะเล็ก"
     }
   },
   "chickxel.shapes.sparkles": {
@@ -2619,6 +3687,18 @@
     "tr": {
       "name": "Pırıltılar",
       "summary": "Yarı saydam ışıltılı beyaz ve açık sarı pırıltılar ve dört köşeli parlamalar."
+    },
+    "id": {
+      "name": "Kilauan",
+      "summary": "Kerlip putih dan kuning lembut serta kilau empat sudut dengan pendar semi-transparan."
+    },
+    "vi": {
+      "name": "Lấp lánh",
+      "summary": "Đốm lấp lánh trắng và vàng nhạt cùng tia sáng bốn cánh với quầng sáng bán trong suốt."
+    },
+    "th": {
+      "name": "ประกายระยิบ",
+      "summary": "ประกายสีขาวและเหลืองอ่อน และแสงสี่แฉกที่เรืองแสงกึ่งโปร่งใส"
     }
   },
   "chickxel.shapes.standing-books": {
@@ -2657,6 +3737,18 @@
     "tr": {
       "name": "Dik Kitaplar",
       "summary": "Sırtından görülen dik kitaplar; tek ciltten altılı sıralara, farklı boy ve renklerde, bazı sıraların sonunda yaslanan kitap; raflar için."
+    },
+    "id": {
+      "name": "Buku Berdiri",
+      "summary": "Buku berdiri tampak punggung, dari satu jilid hingga deretan enam dengan tinggi dan warna beragam, sebagian dengan buku bersandar, untuk rak."
+    },
+    "vi": {
+      "name": "Sách dựng đứng",
+      "summary": "Sách dựng nhìn từ gáy, từ một cuốn đến hàng sáu cuốn với chiều cao và màu khác nhau, có hàng kèm cuốn dựa nghiêng cuối, cho kệ sách."
+    },
+    "th": {
+      "name": "หนังสือตั้ง",
+      "summary": "หนังสือตั้งมองจากสัน ตั้งแต่เล่มเดียวถึงแถวหกเล่ม สูงและสีต่างกัน บางแถวมีเล่มเอนพิงท้าย สำหรับชั้นหนังสือ"
     }
   },
   "chickxel.shapes.stars": {
@@ -2695,6 +3787,18 @@
     "tr": {
       "name": "Yıldızlar",
       "summary": "Üç boyutta altın ve açık mavi beş köşeli yıldızlar ve küçük pırıltılar."
+    },
+    "id": {
+      "name": "Bintang",
+      "summary": "Bintang lima sudut emas dan biru pucat serta kerlip kecil dalam tiga ukuran."
+    },
+    "vi": {
+      "name": "Ngôi sao",
+      "summary": "Ngôi sao năm cánh vàng và xanh nhạt cùng đốm lấp lánh nhỏ ba kích cỡ."
+    },
+    "th": {
+      "name": "ดวงดาว",
+      "summary": "ดาวห้าแฉกสีทองและฟ้าอ่อน และประกายเล็กๆ สามขนาด"
     }
   },
   "chickxel.shapes.stockings-santa-hats": {
@@ -2733,6 +3837,18 @@
     "tr": {
       "name": "Çoraplar ve Noel Baba Şapkaları",
       "summary": "Kürk kenarlı, bazılarından oyuncak görünen kırmızı, yeşil ve çizgili Noel çorapları, sarkık ve sivri Noel Baba şapkaları, iple bağlı eldiven çiftleri ve örgü atkılar."
+    },
+    "id": {
+      "name": "Kaus Kaki & Topi Santa",
+      "summary": "Kaus kaki Natal merah, hijau, dan bergaris berbulu, sebagian dengan mainan menyembul, topi Santa, sarung tangan bertali, dan syal rajut."
+    },
+    "vi": {
+      "name": "Tất & mũ ông già Noel",
+      "summary": "Tất Giáng sinh đỏ, xanh và sọc viền lông, có cái ló ra đồ chơi, mũ ông già Noel rủ và nhọn, đôi găng tay nối dây và khăn len đan."
+    },
+    "th": {
+      "name": "ถุงเท้าคริสต์มาสและหมวกซานตา",
+      "summary": "ถุงเท้าคริสต์มาสแดง เขียว ลายทาง ขอบขนฟู บางใบมีของเล่นโผล่ หมวกซานตาแบบห้อยและแหลม ถุงมือคู่ผูกเชือก และผ้าพันคอถัก"
     }
   },
   "chickxel.shapes.tombstones": {
@@ -2771,6 +3887,18 @@
     "tr": {
       "name": "Mezar Taşları",
       "summary": "Toprak şeritler üzerinde düz önden görünümlü mezar taşları: yuvarlak, sivri ve kare taşlar, taş ve Kelt haçları, çatlak, yosunlu ve eğik taşlar, üç gri tonda küçük işaretler."
+    },
+    "id": {
+      "name": "Batu Nisan",
+      "summary": "Batu nisan tampak depan di atas tanah: bundar, runcing, persegi, salib batu dan Kelt, retak, berlumut, miring, serta penanda kecil dalam tiga warna abu-abu."
+    },
+    "vi": {
+      "name": "Bia mộ",
+      "summary": "Bia mộ nhìn chính diện trên dải đất: bia tròn, nhọn, vuông, thánh giá đá và Celtic, bia nứt, rêu phủ, nghiêng và mộ nhỏ với ba tông xám."
+    },
+    "th": {
+      "name": "ป้ายหลุมศพ",
+      "summary": "ชุดหลุมศพมุมหน้าบนแนวดิน: ป้ายมน แหลม เหลี่ยม ไม้กางเขนหินและเคลติก ป้ายร้าว มีมอส เอียง และหลักเล็ก ในหินเทาสามเฉด"
     }
   },
   "chickxel.shapes.traffic-cones-and-barriers": {
@@ -2809,6 +3937,18 @@
     "tr": {
       "name": "Trafik Konileri ve Bariyerler",
       "summary": "Üç boyutta ve devrik turuncu trafik konileri, çizgili barikatlar, su dolgulu bariyerler, uyarı ve sapma tabelaları, yol varili ve delinatör direği; yol çalışmaları için."
+    },
+    "id": {
+      "name": "Kerucut Lalu Lintas & Pembatas",
+      "summary": "Kerucut lalu lintas oranye tiga ukuran dan yang terguling, barikade bergaris, pembatas air, rambu peringatan dan pengalihan, drum, dan tiang delineator."
+    },
+    "vi": {
+      "name": "Cọc tiêu & rào chắn",
+      "summary": "Cọc tiêu cam ba cỡ và cọc đổ, rào sọc, rào chắn bơm nước, biển cảnh báo và đường vòng, thùng phuy đường và cọc phân làn cho công trường."
+    },
+    "th": {
+      "name": "กรวยจราจรและแผงกั้น",
+      "summary": "กรวยจราจรสีส้มสามขนาดและแบบล้ม แผงกั้นลายทาง แบริเออร์น้ำ ป้ายเตือนและทางเบี่ยง ถังกั้นถนน และเสาล้มลุก สำหรับงานก่อสร้างถนน"
     }
   },
   "chickxel.shapes.treasure-chests": {
@@ -2847,6 +3987,18 @@
     "tr": {
       "name": "Hazine Sandıkları",
       "summary": "Altın veya demir kuşaklı ahşap hazine sandıkları: büyük, küçük, koyu ahşap, asma kilitli, altın veya mücevher ve pırıltılarla açık, taşıp para saçan."
+    },
+    "id": {
+      "name": "Peti Harta",
+      "summary": "Peti harta kayu berpita emas atau besi: besar, kecil, kayu gelap, bergembok, terbuka berisi emas atau permata berkilau, dan meluap dengan koin."
+    },
+    "vi": {
+      "name": "Rương báu",
+      "summary": "Rương gỗ đai vàng hoặc sắt: lớn, nhỏ, gỗ tối, khóa móc, mở ra với vàng hoặc đá quý lấp lánh, và rương đầy tràn tiền xu."
+    },
+    "th": {
+      "name": "หีบสมบัติ",
+      "summary": "หีบสมบัติไม้คาดทองหรือเหล็ก: ใหญ่ เล็ก ไม้สีเข้ม ติดแม่กุญแจ เปิดเห็นทองหรืออัญมณีระยิบ และหีบที่เหรียญล้นทะลัก"
     }
   },
   "chickxel.shapes.wood-grain": {
@@ -2885,6 +4037,18 @@
     "tr": {
       "name": "Ahşap damarı",
       "summary": "Tahtalar için dalgalı koyu ve açık ahşap damar çizgileri ve budaklar."
+    },
+    "id": {
+      "name": "Serat kayu",
+      "summary": "Garis serat kayu bergelombang gelap dan terang serta mata kayu untuk papan."
+    },
+    "vi": {
+      "name": "Vân gỗ",
+      "summary": "Đường vân gỗ gợn sóng tối và sáng cùng mắt gỗ cho tấm ván."
+    },
+    "th": {
+      "name": "ลายไม้",
+      "summary": "เส้นลายไม้คลื่นสีเข้มและอ่อนพร้อมตาไม้ สำหรับแผ่นไม้กระดาน"
     }
   },
   "chickxel.shapes.wooden-crates": {
@@ -2923,6 +4087,18 @@
     "tr": {
       "name": "Ahşap Kasalar (Yan)",
       "summary": "Çerçeve tahtaları ve çapraz destekle doğrudan yandan çizilmiş açık ve koyu ahşap kasalar, üst üste; ayrıca bir palet ve palet üzerinde kasa."
+    },
+    "id": {
+      "name": "Peti Kayu (Samping)",
+      "summary": "Peti kayu tampak samping dengan papan bingkai dan penyangga diagonal, kayu terang dan gelap, ditumpuk, plus palet dan peti di atas palet."
+    },
+    "vi": {
+      "name": "Thùng gỗ (nhìn ngang)",
+      "summary": "Thùng gỗ nhìn thẳng từ bên hông với khung ván và thanh giằng chéo, gỗ sáng và tối, xếp chồng, cùng pallet và thùng trên pallet."
+    },
+    "th": {
+      "name": "ลังไม้ (ด้านข้าง)",
+      "summary": "ลังไม้มองตรงจากด้านข้าง มีโครงและคานค้ำแนวทแยง ไม้สีอ่อนและเข้ม ลังซ้อน พาเลท และลังบนพาเลท"
     }
   },
   "chickxel.shapes.wooden-crates-isometric": {
@@ -2961,6 +4137,18 @@
     "tr": {
       "name": "Ahşap Kasalar (İzometrik)",
       "summary": "45 derece izometrik açıda, tahta üstlü, çerçeve tahtalı ve destekli açık ve koyu ahşap kasalar, üst üste; ayrıca bir palet ve palet üzerinde kasa."
+    },
+    "id": {
+      "name": "Peti Kayu (Isometrik)",
+      "summary": "Peti kayu bersudut isometrik 45 derajat dari kayu terang dan gelap, ditumpuk, plus palet dan peti di atas palet."
+    },
+    "vi": {
+      "name": "Thùng gỗ (isometric)",
+      "summary": "Thùng gỗ góc isometric 45 độ với nắp ván, khung và thanh giằng, gỗ sáng và tối, xếp chồng, cùng pallet và thùng trên pallet."
+    },
+    "th": {
+      "name": "ลังไม้ (ไอโซเมตริก)",
+      "summary": "ลังไม้มุมไอโซเมตริก 45 องศา ฝาไม้กระดาน โครงและคานค้ำ ไม้สีอ่อนและเข้ม ลังซ้อน พาเลท และลังบนพาเลท"
     }
   }
 }

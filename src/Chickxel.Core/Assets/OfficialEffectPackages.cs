@@ -47,10 +47,11 @@ public static class OfficialEffectPackages
         // bob·shake 1.0.2: 옮긴 거리를 ctx.movePivot으로 알림(뒤 효과의 피벗이 따라감, 그림은 그대로)
         // bob·shake·coloroverlay·rimlight·innerglow 말고 모두 한 단계 더(1.0.2·1.0.3): 이름·설명·설정 이름을 앱의 모든 언어로 번역, 패키지 이름·요약도 그 언어들로(Header의 Translations)
         // (그 다섯은 상점에 앱에서 고쳐 올린 더 새 판이 있어 상점 판에 번역을 더해 올림 — 여기 원문은 그대로)
-        ["afterimage"] = "1.0.3", ["appear"] = "1.0.2", ["blink"] = "1.0.2", ["bob"] = "1.0.2", ["coloradjust"] = "1.0.2", ["colorcycle"] = "1.0.2",
-        ["coloroverlay"] = "1.0.1", ["explode"] = "1.0.2", ["fade"] = "1.0.2", ["hitflash"] = "1.0.2", ["hologram"] = "1.0.2", ["innerglow"] = "1.0.1",
-        ["melt"] = "1.0.2", ["outline"] = "1.0.2", ["paletteswap"] = "1.0.2", ["reflection"] = "1.0.2", ["rimlight"] = "1.0.1", ["rotate"] = "1.0.2",
-        ["shadow"] = "1.0.2", ["shake"] = "1.0.2", ["shine"] = "1.0.2", ["shockwave"] = "1.0.2", ["squash"] = "1.0.2",
+        // 그 다섯 말고 또 한 단계: 패키지 이름·요약에 홈페이지 언어(id·vi·th)를 더함(OfficialPackageTranslations)
+        ["afterimage"] = "1.0.4", ["appear"] = "1.0.3", ["blink"] = "1.0.3", ["bob"] = "1.0.2", ["coloradjust"] = "1.0.3", ["colorcycle"] = "1.0.3",
+        ["coloroverlay"] = "1.0.1", ["explode"] = "1.0.3", ["fade"] = "1.0.3", ["hitflash"] = "1.0.3", ["hologram"] = "1.0.3", ["innerglow"] = "1.0.1",
+        ["melt"] = "1.0.3", ["outline"] = "1.0.3", ["paletteswap"] = "1.0.3", ["reflection"] = "1.0.3", ["rimlight"] = "1.0.1", ["rotate"] = "1.0.3",
+        ["shadow"] = "1.0.3", ["shake"] = "1.0.2", ["shine"] = "1.0.3", ["shockwave"] = "1.0.3", ["squash"] = "1.0.3",
     };
 
     /// <summary>공식 효과 <paramref name="id"/>의 패키지 버전.</summary>
@@ -117,7 +118,7 @@ public static class OfficialEffectPackages
     /// <summary>패키지 정보(에셋·파일 목록 없음).</summary>
     public static AssetManifest Header(string id, ScriptEffectProgram program) => new()
     {
-        Id = PackageId(id), Version = VersionOf(id), Name = NameOf(program), Description = DescriptionOf(program), Translations = TranslationsOf(program),
+        Id = PackageId(id), Version = VersionOf(id), Name = NameOf(program), Description = DescriptionOf(program), Translations = OfficialPackageTranslations.With(PackageId(id), TranslationsOf(program)),
         Author = Author, License = License, MinAppVersion = MinAppVersionOf(id),
     };
 

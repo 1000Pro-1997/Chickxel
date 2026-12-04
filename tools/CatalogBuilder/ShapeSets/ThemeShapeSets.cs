@@ -9,9 +9,9 @@ namespace CatalogBuilder;
 /// </summary>
 internal static class ThemeShapeSets
 {
-    // 1.0.1(따로 올린 것은 한 단계 더): 이름·요약을 앱의 모든 언어로(OfficialPackageTranslations)
+    // 1.0.1·1.0.2(따로 올린 것은 그만큼 더): 이름·요약을 앱의 모든 언어로, 다음에 홈페이지 언어(id·vi·th)도(OfficialPackageTranslations)
     private static OfficialShapeSetPackage P(string id, string description, string nameKo, string summaryKo, Func<StampSet> create, params string[] tags)
-        => new(id, "1.0.1", description, nameKo, summaryKo, create, [.. tags.Take(7), "official"]);
+        => new(id, "1.0.2", description, nameKo, summaryKo, create, [.. tags.Take(7), "official"]);
 
     public static IReadOnlyList<OfficialShapeSetPackage> Packages { get; } =
     [
@@ -36,7 +36,7 @@ internal static class ThemeShapeSets
         // 1.0.1: 물음표 블록만(선물 상자·보물 상자는 따로 — 무작위로 흩뿌려도 비슷한 것끼리)
         P("mystery-boxes", "Question-mark loot blocks in gold, purple, blue, red, green and silver, two sizes, glowing rare blocks and a used empty block, for game-style levels.",
             "랜덤 박스 (물음표 블록)", "금·보라·파랑·빨강·초록·은색 물음표 블록을 두 가지 크기로 담았고, 빛나는 희귀 블록과 다 쓴 빈 블록도 들어 있습니다.",
-            BoxesAndStreetShapeSets.MysteryBoxes, "mystery-box", "loot", "game", "question-block", "retro") with { Version = "1.0.2" },
+            BoxesAndStreetShapeSets.MysteryBoxes, "mystery-box", "loot", "game", "question-block", "retro") with { Version = "1.0.3" },
         P("mystery-gifts", "Gift boxes wrapped in question-mark paper with ribbons and bows in purple, teal, red, gold, blue, pink and green, in several sizes, for surprise and reward scenes.",
             "랜덤 박스 (선물 상자)", "물음표 무늬 포장지에 리본과 나비 매듭을 두른 선물 상자를 일곱 가지 색과 여러 크기로 담았습니다.",
             BoxesAndStreetShapeSets.MysteryGifts, "gift", "mystery-box", "present", "reward", "game"),
@@ -46,15 +46,15 @@ internal static class ThemeShapeSets
         // 1.0.1: 살짝 위에서 본 금화로 다시 그림(옆모습 금화는 벽돌처럼 보였음)
         P("gold-coin-stacks", "Gold coins seen slightly from above: single and loose coins, short and tall stacks, clusters of two to four stacks with coins at the base, coin heaps, and a coin standing on edge.",
             "금화 더미", "살짝 위에서 본 금화로, 낱개 금화와 흩어진 금화, 낮고 높은 금화 탑, 높이가 다른 탑 묶음, 금화 무더기와 세워 둔 금화를 담았습니다.",
-            BoxesAndStreetShapeSets.CoinStacks, "gold", "coins", "money", "treasure", "stack", "rpg") with { Version = "1.0.2" },
+            BoxesAndStreetShapeSets.CoinStacks, "gold", "coins", "money", "treasure", "stack", "rpg") with { Version = "1.0.3" },
         // 1.0.1: 불룩한 자루와 위에서 본 금화로 다시 그림
         P("coin-sacks", "Bulging tied money sacks in burlap, leather and red velvet, an open sack heaped with gold coins, a sack with a coin stack beside it, and a tipped sack spilling coins.",
             "돈 자루", "끈으로 묶은 삼베·가죽·빨간 벨벳 돈 자루와 금화가 소복한 열린 자루, 옆에 금화 탑을 둔 자루, 쓰러져 금화를 쏟는 자루를 담았습니다.",
-            BoxesAndStreetShapeSets.CoinSacks, "money", "coins", "sack", "gold", "rpg", "treasure") with { Version = "1.0.2" },
+            BoxesAndStreetShapeSets.CoinSacks, "money", "coins", "sack", "gold", "rpg", "treasure") with { Version = "1.0.3" },
         // 1.0.1: 옆모습 종이 상자만(45도 상자와 나무 상자는 따로 — 한 세트 안에서 시점·재질이 섞이지 않게)
         P("cardboard-boxes", "Taped cardboard boxes drawn straight from the side: small to large and tall boxes, a handle-hole side panel, a fragile box, an open box and stacks.",
             "종이 상자 (옆모습)", "옆에서 똑바로 본 테이프 상자: 작은·큰·세로 상자, 손잡이 구멍 난 옆판, 깨짐 주의 상자, 열린 상자, 쌓은 상자입니다.",
-            BoxesAndStreetShapeSets.CardboardBoxesSide, "boxes", "cardboard", "side-view", "warehouse", "moving") with { Version = "1.0.2" },
+            BoxesAndStreetShapeSets.CardboardBoxesSide, "boxes", "cardboard", "side-view", "warehouse", "moving") with { Version = "1.0.3" },
         P("cardboard-boxes-isometric", "Taped cardboard boxes at a 45-degree isometric angle showing the top and two sides: several sizes, a fragile box, an open box and stacks.",
             "종이 상자 (45도)", "윗면과 두 옆면이 보이게 45도로 돌린 테이프 상자: 여러 크기, 깨짐 주의 상자, 열린 상자, 쌓은 상자입니다.",
             BoxesAndStreetShapeSets.CardboardBoxesIsometric, "boxes", "cardboard", "isometric", "warehouse", "moving"),
@@ -112,7 +112,7 @@ internal static class ThemeShapeSets
         // 1.0.1: 큰 나비만(작은 나비·옆모습·벌·무당벌레는 곤충 세트로 — 무작위로 흩뿌려도 비슷한 것끼리)
         P("butterflies", "Big butterflies with open wings in monarch orange, morpho blue, yellow, white and pink for gardens and meadows.",
             "나비", "날개를 편 큰 나비(주황·파랑·노랑·흰색·분홍)로 꽃밭과 풀밭을 꾸밉니다.",
-            NatureLifeShapeSets.Butterflies, "butterfly", "insect", "garden", "spring", "nature") with { Version = "1.0.2" },
+            NatureLifeShapeSets.Butterflies, "butterfly", "insect", "garden", "spring", "nature") with { Version = "1.0.3" },
         P("insects", "Small garden bugs: little butterflies with open or folded wings, honeybees and ladybugs, facing both ways.",
             "곤충", "작은 나비(편 날개·접은 옆모습), 꿀벌, 무당벌레를 좌우로 뒤집은 것까지 담은 꽃밭 곤충입니다.",
             NatureLifeShapeSets.Insects, "insect", "bee", "ladybug", "garden", "nature"),
@@ -122,7 +122,7 @@ internal static class ThemeShapeSets
         // 1.0.1: 한 마리씩만(떼는 물고기 떼 세트로 — 무작위로 흩뿌려도 비슷한 것끼리), 종류를 늘림
         P("fish", "Single side-view fish for underwater scenes: clownfish, tangs, goldfish, pufferfish, angelfish, butterflyfish, koi, tetra, mackerel, grouper and a small shark.",
             "물고기", "흰동가리, 탱, 금붕어, 복어, 엔젤피시, 나비고기, 비단잉어, 네온테트라, 고등어, 능성어, 작은 상어를 한 마리씩 담았습니다.",
-            NatureLifeShapeSets.Fish, "fish", "underwater", "ocean", "aquarium", "sea") with { Version = "1.0.2" },
+            NatureLifeShapeSets.Fish, "fish", "underwater", "ocean", "aquarium", "sea") with { Version = "1.0.3" },
         P("fish-schools", "Small schooling fish swimming together in groups of 2 to 7, all facing one way: silver sardines, anchovies, blue herring and yellow-striped fish.",
             "물고기 떼", "정어리, 멸치, 청어, 노란 줄무늬 물고기가 2~7마리씩 한 방향으로 함께 헤엄치는 물고기 떼입니다.",
             NatureLifeShapeSets.FishSchools, "fish", "school", "underwater", "ocean", "sea"),
@@ -149,11 +149,11 @@ internal static class ThemeShapeSets
         // 1.0.1: 깎인 면이 보이는 수정 무리로 다시 그림(낱개·떨어진 조각은 뺌)
         P("crystals", "Faceted crystal clusters in amethyst, sapphire, emerald, rose, clear quartz and citrine, fanning out from dark cave rock in small, medium and large sizes, some softly glowing.",
             "수정", "어두운 동굴 바위에서 부채꼴로 솟은 자수정·청수정·녹수정·장미 수정·맑은 수정·황수정 무리를 작은·중간·큰 크기로 담았고, 몇은 은은하게 빛납니다.",
-            FantasyPropsShapeSets.Crystals, "crystal", "gem", "cave", "magic", "fantasy") with { Version = "1.0.2" },
+            FantasyPropsShapeSets.Crystals, "crystal", "gem", "cave", "magic", "fantasy") with { Version = "1.0.3" },
         // 1.0.1: 두께 없는 정면 비석만(마른 풀 포기는 뺌)
         P("tombstones", "Flat front-view gravestones on dirt strips: rounded, pointed and square stones, stone and Celtic crosses, cracked, mossy and tilted stones, and small markers in three grays.",
             "비석", "흙 위에 선 둥근·뾰족한·네모 비석과 돌 십자가, 켈트 십자가, 금 가고 이끼 낀 비석, 기운 비석, 작은 표석을 세 가지 회색 돌로 담은 정면 묘지 세트입니다.",
-            FantasyPropsShapeSets.Tombstones, "tombstone", "graveyard", "halloween", "cemetery", "spooky") with { Version = "1.0.2" },
+            FantasyPropsShapeSets.Tombstones, "tombstone", "graveyard", "halloween", "cemetery", "spooky") with { Version = "1.0.3" },
         P("pumpkins", "Ribbed orange pumpkins in round, tall, flat and small shapes, green and white pumpkins, glowing carved jack-o'-lanterns, gourds and a pumpkin stack for harvest or Halloween.",
             "호박", "둥글고 길쭉하고 납작한 주황 호박, 초록·흰 호박, 빛나는 잭오랜턴, 박, 쌓은 호박으로 추수철과 핼러윈을 꾸밉니다.",
             FantasyPropsShapeSets.Pumpkins, "pumpkin", "halloween", "harvest", "autumn", "jack-o-lantern"),
