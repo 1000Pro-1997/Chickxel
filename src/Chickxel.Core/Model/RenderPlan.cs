@@ -360,6 +360,10 @@ internal sealed class CelStep(Layer layer, PixelImage cel, IReadOnlyList<LayerEf
         var padding = LayerEffects.UsesOtherFrames(effects)
             ? LayerEffects.Padding(layerEffects, cel.Width, cel.Height)
             : LayerEffects.Padding(effects, cel.Width, cel.Height);
+        // 자리 있는 레이어(부위·3D 오브젝트)에서 다른 레이어를 읽는 효과는 일반 레이어처럼 그리는 그림 전체를 보고 거기까지 그린다
+        // (자기 칸 + 여백만 보면 칸 밖의 경로·기준 레이어가 잘려 보임)
+        if (layers is not null && LayerEffects.ReadsOtherLayers(effects))
+            padding = LayerEffects.Covering(padding, new Rectangle(px, py, cel.Width, cel.Height), new Size(target.Width, target.Height));
         Action<PixelImage>? show = present is not null
             ? _ => present()
             : image => run.SetInProgress(image, px - padding.Left, py - padding.Top, opacity);

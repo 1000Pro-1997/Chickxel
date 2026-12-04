@@ -173,6 +173,14 @@ public static class LayerEffects
         return false;
     }
 
+    /// <summary>켜진 효과 중 다른 레이어를 읽는 스크립트 효과(<c>ctx.layer</c>·<c>ctx.layerWithEffects</c>·<c>ctx.layerEffects</c>)가 있는지.</summary>
+    public static bool ReadsOtherLayers(IReadOnlyList<LayerEffect> effects)
+    {
+        for (int i = 0; i < effects.Count; i++)
+            if (effects[i] is ScriptEffect { Enabled: true } script && ScriptDefinition.ReadsOtherLayers(script)) return true;
+        return false;
+    }
+
     /// <summary>
     /// 그릴 효과 목록(<see cref="At"/>의 결과)의 켜진 스크립트 효과 중 다른 레이어나 <c>ctx.slice</c>를 읽는 것에 <paramref name="layers"/>를 채운 사본
     /// (<see cref="ScriptEffect.Layers"/>). <paramref name="layers"/>가 null이거나 바꿀 것이 없으면 <paramref name="effects"/> 그대로.
@@ -382,6 +390,14 @@ public static class LayerEffects
         if (height + p.Top + p.Bottom > PixelImage.MaxSize) p = p with { Top = 0, Bottom = 0 };
         return p;
     }
+
+    /// <summary>
+    /// <paramref name="padding"/>을 넓혀 셀 자리 <paramref name="cel"/>(그리는 그림 좌표)에서 그림 전체(0, 0, <paramref name="area"/>)까지 덮게 한다(줄이지는 않음).
+    /// 자리 있는 레이어(부위·3D 오브젝트)에 다른 레이어를 읽는 효과가 있을 때 — 일반 레이어처럼 캔버스 전체를 보고 거기까지 그리게.
+    /// </summary>
+    public static EffectPadding Covering(EffectPadding padding, Rectangle cel, Size area)
+        => new(Math.Max(padding.Left, cel.Left), Math.Max(padding.Top, cel.Top),
+            Math.Max(padding.Right, area.Width - cel.Right), Math.Max(padding.Bottom, area.Height - cel.Bottom));
 
     /// <summary>
     /// 효과를 입힌 그림. 켜진 효과가 없으면 <paramref name="source"/> 그대로(복사 없음, 위치 0,0).

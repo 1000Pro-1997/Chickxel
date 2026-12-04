@@ -295,6 +295,26 @@ public class ScriptLayerContextTests
     }
 
     [Fact]
+    public void Part_reading_another_layer_sees_and_draws_the_whole_canvas_like_a_plain_layer()
+    {
+        // 16×12 캔버스, 2×2 부위는 (12, 8) — 고른 레이어의 점 (1, 1)은 부위 칸과 여백 밖
+        var p = new SpriteProject(16, 12);
+        var group = p.AddEmptyParent("g");
+        var part = p.AddPart(group, "part", 2, 2, new Point(12, 8));
+        p.SetCel(p.IndexOf(part), 0, Dot(2, 2, 0, 0, Blue));
+        var path = p.AddLayer(name: "path");
+        var dot = new PixelImage(16, 12);
+        dot[1, 1] = Red;
+        p.SetCel(p.IndexOf(path), 0, dot);
+        p.SetLayerProperties(p.IndexOf(path), visible: false);
+
+        p.SetLayerEffects(p.IndexOf(part), [Marker("layer", "path")]);
+        var flat = p.Flatten(0);
+        Assert.Equal(Mark, flat[1, 1]);
+        Assert.Equal(1, flat.Pixels.Count(c => c == Mark));
+    }
+
+    [Fact]
     public void Group_chosen_inside_another_layer_render_gives_null_image()
     {
         var p = new SpriteProject(W, H);
