@@ -42,6 +42,8 @@
     <EmbeddedResource Include="..\..\docs\assets\mascot\chick-*.png" Exclude="..\..\docs\assets\mascot\*@8x.png" LogicalName="Chickxel.Mascot.%(Filename)%(Extension)" WithCulture="false" />
     <!-- 글씨 효과의 기본 글꼴: 도트 BDF와 도트 모양 TTF(gzip, 원본 그대로 — 라이선스는 Text/Fonts/*-LICENSE.txt). 처음 쓸 때 한 번 읽는다(FontLibrary). -->
     <EmbeddedResource Include="Text\Fonts\*.bdf.gz;Text\Fonts\*.ttf.gz" LogicalName="Chickxel.Fonts.%(Filename)%(Extension)" WithCulture="false" />
+    <!-- 공식 패키지 목록 이름·요약의 번역 표(OfficialPackageTranslations — 모양 펜 세트 등). -->
+    <EmbeddedResource Include="Assets\OfficialPackageTranslations.json" LogicalName="Chickxel.Assets.OfficialPackageTranslations.json" WithCulture="false" />
     <!-- 게시 패키지의 고정 라이선스 원문(CC0 1.0 법률 문구 — AssetPublishCheck.LicenseText가 LICENSE.txt로 넣음). -->
     <EmbeddedResource Include="Assets\Licenses\*.txt" LogicalName="Chickxel.Licenses.%(Filename)%(Extension)" WithCulture="false" />
   </ItemGroup>

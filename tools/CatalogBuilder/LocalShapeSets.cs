@@ -14,8 +14,9 @@ namespace CatalogBuilder;
 /// </summary>
 internal static class LocalShapeSets
 {
+    // 1.0.1(따로 올린 것은 한 단계 더): 이름·요약을 앱의 모든 언어로(OfficialPackageTranslations)
     private static OfficialShapeSetPackage P(string id, string description, string nameKo, string summaryKo, Func<StampSet> create, params string[] tags)
-        => new(id, "1.0.0", description, nameKo, summaryKo, create, [.. tags, "official"]);
+        => new(id, "1.0.1", description, nameKo, summaryKo, create, [.. tags, "official"]);
 
     /// <summary>올리는 세트 모두(기본 세트 다섯 가지가 먼저).</summary>
     public static IReadOnlyList<OfficialShapeSetPackage> Packages { get; } =

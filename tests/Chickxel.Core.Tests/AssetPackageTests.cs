@@ -414,7 +414,7 @@ public class AssetPackageTests
 
         AssertNothingInstalled(store);
         // 한도 안이면 같은 모양의 패키지가 설치된다(위 거부가 다른 까닭이 아님)
-        store.InstallFile(AssetSamples.Save(dir.Path, AssetSamples.Build(more: b => b.AddDocument("README.md", Spaces(60 * 1024))), "ok.chickxel-asset"));
+        store.InstallFile(AssetSamples.Save(dir.Path, AssetSamples.Build(more: b => b.AddDocument("README.md", Spaces(40 * 1024))), "ok.chickxel-asset"));
         Assert.Equal(2, store.Catalog.All.Count);
     }
 

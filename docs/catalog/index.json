@@ -7,9 +7,51 @@
   "packages": [
     {
       "id": "chickxel.effects.afterimage",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "name": "Afterimage",
       "summary": "Leaves fading copies of previous frames behind for a sense of fast motion.",
+      "translations": {
+        "ko": {
+          "name": "\uC794\uC0C1",
+          "summary": "\uC55E \uD504\uB808\uC784 \uADF8\uB9BC\uC744 \uB4A4\uC5D0 \uC810\uC810 \uC605\uAC8C \uB0A8\uACA8 \uBE60\uB974\uAC8C \uC6C0\uC9C1\uC774\uB294 \uB290\uB08C\uC744 \uC90D\uB2C8\uB2E4."
+        },
+        "ja": {
+          "name": "\u6B8B\u50CF",
+          "summary": "\u524D\u306E\u30D5\u30EC\u30FC\u30E0\u306E\u8584\u308C\u3066\u3044\u304F\u30B3\u30D4\u30FC\u3092\u6B8B\u3057\u3066\u3001\u7D20\u65E9\u3044\u52D5\u304D\u3092\u8868\u73FE\u3057\u307E\u3059\u3002"
+        },
+        "zh-Hans": {
+          "name": "\u6B8B\u5F71",
+          "summary": "\u5728\u8EAB\u540E\u7559\u4E0B\u524D\u51E0\u5E27\u7684\u6E10\u9690\u526F\u672C\uFF0C\u8868\u73B0\u5FEB\u901F\u79FB\u52A8\u3002"
+        },
+        "zh-Hant": {
+          "name": "\u6B98\u5F71",
+          "summary": "\u5728\u8EAB\u5F8C\u7559\u4E0B\u5148\u524D\u5F71\u683C\u7684\u6F38\u96B1\u8907\u672C\uFF0C\u71DF\u9020\u5FEB\u901F\u79FB\u52D5\u611F\u3002"
+        },
+        "es": {
+          "name": "Imagen residual",
+          "summary": "Deja copias que se desvanecen de frames anteriores para dar sensaci\u00F3n de movimiento r\u00E1pido."
+        },
+        "fr": {
+          "name": "Image r\u00E9manente",
+          "summary": "Laisse derri\u00E8re des copies estomp\u00E9es des frames pr\u00E9c\u00E9dentes pour une impression de vitesse."
+        },
+        "de": {
+          "name": "Nachbild",
+          "summary": "Hinterl\u00E4sst verblassende Kopien vorheriger Frames f\u00FCr schnelle Bewegung."
+        },
+        "pt-BR": {
+          "name": "P\u00F3s-imagem",
+          "summary": "Deixa c\u00F3pias esmaecidas dos quadros anteriores para dar sensa\u00E7\u00E3o de movimento r\u00E1pido."
+        },
+        "ru": {
+          "name": "\u041E\u0441\u0442\u0430\u0442\u043E\u0447\u043D\u043E\u0435 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435",
+          "summary": "\u041E\u0441\u0442\u0430\u0432\u043B\u044F\u0435\u0442 \u0442\u0430\u044E\u0449\u0438\u0435 \u043A\u043E\u043F\u0438\u0438 \u043F\u0440\u0435\u0434\u044B\u0434\u0443\u0449\u0438\u0445 \u043A\u0430\u0434\u0440\u043E\u0432 \u0434\u043B\u044F \u043E\u0449\u0443\u0449\u0435\u043D\u0438\u044F \u0431\u044B\u0441\u0442\u0440\u043E\u0433\u043E \u0434\u0432\u0438\u0436\u0435\u043D\u0438\u044F."
+        },
+        "tr": {
+          "name": "Ard\u0131l g\u00F6r\u00FCnt\u00FC",
+          "summary": "H\u0131zl\u0131 hareket hissi i\u00E7in \u00F6nceki karelerin solan kopyalar\u0131n\u0131 arkada b\u0131rak\u0131r."
+        }
+      },
       "tags": [
         "effect",
         "official",
@@ -27,24 +69,66 @@
       },
       "minAppVersion": "1.14.63",
       "package": {
-        "url": "packages/chickxel.effects.afterimage-1.0.2.chickxel-asset",
-        "size": 7261,
-        "sha256": "b4ee8c850f262c2cda788b5b338b117c135530de9c39f539d57797c2bef9ecf8"
+        "url": "packages/chickxel.effects.afterimage-1.0.3.chickxel-asset",
+        "size": 9403,
+        "sha256": "dbfed9c5e93219f9e52e9dff21cd472c7ad5d27ec20a4f76caa5eff6e34dbee3"
       },
       "preview": {
-        "url": "previews/chickxel.effects.afterimage-1.0.2.png",
+        "url": "previews/chickxel.effects.afterimage-1.0.3.png",
         "size": 4056,
         "sha256": "cf7b90cd9cd8936f21e4081118b7111de5eaacbe4e045ca2ebf9778fe359914b"
       },
       "published": "2026-11-01",
-      "updated": "2026-11-03",
+      "updated": "2026-12-04",
       "review": "official"
     },
     {
       "id": "chickxel.effects.appear",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": "Appear / disappear",
       "summary": "The image appears or disappears via dither, scatter, wipe or opacity.",
+      "translations": {
+        "ko": {
+          "name": "\uB098\uD0C0\uB098\uAE30 / \uC0AC\uB77C\uC9C0\uAE30",
+          "summary": "\uB514\uB354\u00B7\uD769\uC5B4\uC9D0\u00B7\uC4F8\uAE30\u00B7\uD22C\uBA85\uB3C4\uB85C \uADF8\uB9BC\uC774 \uB098\uD0C0\uB098\uAC70\uB098 \uC0AC\uB77C\uC9D1\uB2C8\uB2E4."
+        },
+        "ja": {
+          "name": "\u51FA\u73FE / \u6D88\u6EC5",
+          "summary": "\u30C7\u30A3\u30B6\u30FC\u3001\u6563\u3089\u3070\u308A\u3001\u30EF\u30A4\u30D7\u3001\u4E0D\u900F\u660E\u5EA6\u3067\u753B\u50CF\u304C\u73FE\u308C\u305F\u308A\u6D88\u3048\u305F\u308A\u3057\u307E\u3059\u3002"
+        },
+        "zh-Hans": {
+          "name": "\u51FA\u73B0 / \u6D88\u5931",
+          "summary": "\u56FE\u50CF\u901A\u8FC7\u6296\u52A8\u3001\u6563\u5F00\u3001\u64E6\u9664\u6216\u4E0D\u900F\u660E\u5EA6\u51FA\u73B0\u6216\u6D88\u5931\u3002"
+        },
+        "zh-Hant": {
+          "name": "\u51FA\u73FE\uFF0F\u6D88\u5931",
+          "summary": "\u5716\u7247\u4EE5\u905E\u8272\u3001\u6563\u958B\u3001\u64E6\u9664\u6216\u4E0D\u900F\u660E\u5EA6\u51FA\u73FE\u6216\u6D88\u5931\u3002"
+        },
+        "es": {
+          "name": "Aparecer / desaparecer",
+          "summary": "La imagen aparece o desaparece mediante tramado, dispersi\u00F3n, barrido u opacidad."
+        },
+        "fr": {
+          "name": "Apparition / disparition",
+          "summary": "L\u0027image appara\u00EEt ou dispara\u00EEt par tramage, dispersion, balayage ou opacit\u00E9."
+        },
+        "de": {
+          "name": "Erscheinen / Verschwinden",
+          "summary": "Das Bild erscheint oder verschwindet per Dither, Streuung, Wischen oder Deckkraft."
+        },
+        "pt-BR": {
+          "name": "Aparecer / Desaparecer",
+          "summary": "A imagem aparece ou desaparece via pontilhado, dispers\u00E3o, cortina ou opacidade."
+        },
+        "ru": {
+          "name": "\u041F\u043E\u044F\u0432\u043B\u0435\u043D\u0438\u0435 / \u0438\u0441\u0447\u0435\u0437\u043D\u043E\u0432\u0435\u043D\u0438\u0435",
+          "summary": "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 \u043F\u043E\u044F\u0432\u043B\u044F\u0435\u0442\u0441\u044F \u0438\u043B\u0438 \u0438\u0441\u0447\u0435\u0437\u0430\u0435\u0442 \u0447\u0435\u0440\u0435\u0437 \u0434\u0438\u0437\u0435\u0440\u0438\u043D\u0433, \u0440\u0430\u0437\u0431\u0440\u043E\u0441, \u0432\u044B\u0442\u0435\u0441\u043D\u0435\u043D\u0438\u0435 \u0438\u043B\u0438 \u043D\u0435\u043F\u0440\u043E\u0437\u0440\u0430\u0447\u043D\u043E\u0441\u0442\u044C."
+        },
+        "tr": {
+          "name": "Belirme / kaybolma",
+          "summary": "Resim dither, sa\u00E7\u0131lma, silme veya opakl\u0131kla belirir ya da kaybolur."
+        }
+      },
       "tags": [
         "effect",
         "official",
@@ -62,24 +146,66 @@
       },
       "minAppVersion": "1.14.63",
       "package": {
-        "url": "packages/chickxel.effects.appear-1.0.1.chickxel-asset",
-        "size": 7232,
-        "sha256": "8163663e4a7e0debbd59f3d080ec0795370a1bd7f11ebd455b4b6864a53bd1f4"
+        "url": "packages/chickxel.effects.appear-1.0.2.chickxel-asset",
+        "size": 9532,
+        "sha256": "b9458ce00b8948920ea2bcae5ecb07b7dc6fab1041bc7908f93d89db80c683e5"
       },
       "preview": {
-        "url": "previews/chickxel.effects.appear-1.0.1.png",
+        "url": "previews/chickxel.effects.appear-1.0.2.png",
         "size": 3928,
         "sha256": "37c7841beb9723c75ad5b811bcae51da48fb24aa23d52816a6174b343a5dd514"
       },
       "published": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-04",
       "review": "official"
     },
     {
       "id": "chickxel.effects.blink",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": "Blink",
       "summary": "Repeatedly shows and hides (e.g. to indicate invincibility frames).",
+      "translations": {
+        "ko": {
+          "name": "\uAE5C\uBE61\uC774\uAE30",
+          "summary": "\uBCF4\uC600\uB2E4 \uC228\uC5C8\uB2E4\uB97C \uB418\uD480\uC774\uD569\uB2C8\uB2E4(\uBB34\uC801 \uC2DC\uAC04 \uD45C\uC2DC \uB4F1)."
+        },
+        "ja": {
+          "name": "\u70B9\u6EC5",
+          "summary": "\u8868\u793A\u3068\u975E\u8868\u793A\u3092\u7E70\u308A\u8FD4\u3057\u307E\u3059\uFF08\u7121\u6575\u6642\u9593\u306E\u8868\u73FE\u306A\u3069\uFF09\u3002"
+        },
+        "zh-Hans": {
+          "name": "\u95EA\u70C1",
+          "summary": "\u53CD\u590D\u663E\u793A\u548C\u9690\u85CF\uFF08\u4F8B\u5982\u8868\u793A\u65E0\u654C\u5E27\uFF09\u3002"
+        },
+        "zh-Hant": {
+          "name": "\u9583\u720D",
+          "summary": "\u53CD\u8986\u986F\u793A\u8207\u96B1\u85CF\uFF08\u4F8B\u5982\u8868\u793A\u7121\u6575\u5F71\u683C\uFF09\u3002"
+        },
+        "es": {
+          "name": "Parpadeo",
+          "summary": "Se muestra y oculta repetidamente (p. ej., para indicar frames de invencibilidad)."
+        },
+        "fr": {
+          "name": "Clignotement",
+          "summary": "Affiche et masque en alternance (par ex. pour les frames d\u0027invincibilit\u00E9)."
+        },
+        "de": {
+          "name": "Blinken",
+          "summary": "Wird wiederholt ein- und ausgeblendet (z. B. f\u00FCr Unverwundbarkeits-Frames)."
+        },
+        "pt-BR": {
+          "name": "Piscar",
+          "summary": "Mostra e oculta repetidamente (ex.: para indicar quadros de invencibilidade)."
+        },
+        "ru": {
+          "name": "\u041C\u0438\u0433\u0430\u043D\u0438\u0435",
+          "summary": "\u041C\u043D\u043E\u0433\u043E\u043A\u0440\u0430\u0442\u043D\u043E \u043F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442 \u0438 \u0441\u043A\u0440\u044B\u0432\u0430\u0435\u0442 (\u043D\u0430\u043F\u0440\u0438\u043C\u0435\u0440, \u0434\u043B\u044F \u043A\u0430\u0434\u0440\u043E\u0432 \u043D\u0435\u0443\u044F\u0437\u0432\u0438\u043C\u043E\u0441\u0442\u0438)."
+        },
+        "tr": {
+          "name": "Yan\u0131p s\u00F6nme",
+          "summary": "Tekrar tekrar g\u00F6sterir ve gizler (\u00F6rn. dokunulmazl\u0131k karelerini belirtmek i\u00E7in)."
+        }
+      },
       "tags": [
         "effect",
         "official",
@@ -97,17 +223,17 @@
       },
       "minAppVersion": "1.14.63",
       "package": {
-        "url": "packages/chickxel.effects.blink-1.0.1.chickxel-asset",
-        "size": 4691,
-        "sha256": "450f62e7d6ba4cbbec570ac9580a0ee5eab5b71497442aa47f148fff3ac1168c"
+        "url": "packages/chickxel.effects.blink-1.0.2.chickxel-asset",
+        "size": 6980,
+        "sha256": "124e8c9cf6206421a1e8c73c281bce4b2517007b276f636f6653cc87b2b1f963"
       },
       "preview": {
-        "url": "previews/chickxel.effects.blink-1.0.1.png",
+        "url": "previews/chickxel.effects.blink-1.0.2.png",
         "size": 2936,
         "sha256": "3d4d35da00852effa3b85934d21ce121d0f5d687c8263cdb6b099715bf9affe3"
       },
       "published": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-04",
       "review": "official"
     },
     {
@@ -147,9 +273,51 @@
     },
     {
       "id": "chickxel.effects.coloradjust",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": "Color adjustment",
       "summary": "Changes colors with grayscale, sepia, hue shift, brightness, contrast, and saturation (image unchanged).",
+      "translations": {
+        "ko": {
+          "name": "\uC0C9\uC870 \uBCF4\uC815",
+          "summary": "\uD751\uBC31\u00B7\uC138\uD53C\uC544\u00B7\uC0C9\uC870 \uC774\uB3D9\u00B7\uBC1D\uAE30\u00B7\uB300\uBE44\u00B7\uCC44\uB3C4\uB85C \uC0C9\uC744 \uBC14\uAFC9\uB2C8\uB2E4(\uADF8\uB9BC\uC740 \uADF8\uB300\uB85C)."
+        },
+        "ja": {
+          "name": "\u8272\u8ABF\u88DC\u6B63",
+          "summary": "\u30B0\u30EC\u30FC\u30B9\u30B1\u30FC\u30EB\u3001\u30BB\u30D4\u30A2\u3001\u8272\u76F8\u30B7\u30D5\u30C8\u3001\u660E\u308B\u3055\u3001\u30B3\u30F3\u30C8\u30E9\u30B9\u30C8\u3001\u5F69\u5EA6\u3067\u8272\u3092\u5909\u3048\u307E\u3059\uFF08\u753B\u50CF\u306E\u5F62\u306F\u5909\u308F\u308A\u307E\u305B\u3093\uFF09\u3002"
+        },
+        "zh-Hans": {
+          "name": "\u989C\u8272\u8C03\u6574",
+          "summary": "\u901A\u8FC7\u7070\u5EA6\u3001\u8910\u8272\u8C03\u3001\u8272\u76F8\u504F\u79FB\u3001\u4EAE\u5EA6\u3001\u5BF9\u6BD4\u5EA6\u548C\u9971\u548C\u5EA6\u6539\u53D8\u989C\u8272\uFF08\u56FE\u50CF\u4E0D\u53D8\uFF09\u3002"
+        },
+        "zh-Hant": {
+          "name": "\u8272\u5F69\u8ABF\u6574",
+          "summary": "\u4EE5\u7070\u968E\u3001\u61F7\u820A\u3001\u8272\u76F8\u504F\u79FB\u3001\u4EAE\u5EA6\u3001\u5C0D\u6BD4\u8207\u98FD\u548C\u5EA6\u6539\u8B8A\u984F\u8272\uFF08\u5716\u7247\u672C\u8EAB\u4E0D\u8B8A\uFF09\u3002"
+        },
+        "es": {
+          "name": "Ajuste de color",
+          "summary": "Cambia los colores con escala de grises, sepia, cambio de tono, brillo, contraste y saturaci\u00F3n (la imagen no cambia)."
+        },
+        "fr": {
+          "name": "R\u00E9glage des couleurs",
+          "summary": "Modifie les couleurs : niveaux de gris, s\u00E9pia, d\u00E9calage de teinte, luminosit\u00E9, contraste et saturation (image inchang\u00E9e)."
+        },
+        "de": {
+          "name": "Farbanpassung",
+          "summary": "\u00C4ndert Farben per Graustufen, Sepia, Farbtonverschiebung, Helligkeit, Kontrast und S\u00E4ttigung (Bild unver\u00E4ndert)."
+        },
+        "pt-BR": {
+          "name": "Ajuste de Cor",
+          "summary": "Altera as cores com escala de cinza, s\u00E9pia, matiz, brilho, contraste e satura\u00E7\u00E3o (imagem inalterada)."
+        },
+        "ru": {
+          "name": "\u041A\u043E\u0440\u0440\u0435\u043A\u0446\u0438\u044F \u0446\u0432\u0435\u0442\u0430",
+          "summary": "\u041C\u0435\u043D\u044F\u0435\u0442 \u0446\u0432\u0435\u0442\u0430: \u043E\u0442\u0442\u0435\u043D\u043A\u0438 \u0441\u0435\u0440\u043E\u0433\u043E, \u0441\u0435\u043F\u0438\u044F, \u0441\u0434\u0432\u0438\u0433 \u0442\u043E\u043D\u0430, \u044F\u0440\u043A\u043E\u0441\u0442\u044C, \u043A\u043E\u043D\u0442\u0440\u0430\u0441\u0442 \u0438 \u043D\u0430\u0441\u044B\u0449\u0435\u043D\u043D\u043E\u0441\u0442\u044C (\u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 \u043D\u0435 \u043C\u0435\u043D\u044F\u0435\u0442\u0441\u044F)."
+        },
+        "tr": {
+          "name": "Renk ayar\u0131",
+          "summary": "Gri tonlama, sepya, ton kayd\u0131rma, parlakl\u0131k, kontrast ve doygunlukla renkleri de\u011Fi\u015Ftirir (resim de\u011Fi\u015Fmez)."
+        }
+      },
       "tags": [
         "effect",
         "official",
@@ -166,24 +334,66 @@
       },
       "minAppVersion": "1.14.63",
       "package": {
-        "url": "packages/chickxel.effects.coloradjust-1.0.1.chickxel-asset",
-        "size": 4762,
-        "sha256": "0abf2198682f9fe5c891af316c42b88501375a13051af814a4b70e4b5a78786a"
+        "url": "packages/chickxel.effects.coloradjust-1.0.2.chickxel-asset",
+        "size": 7255,
+        "sha256": "a588e2720d7c325acebd69d0b363a3bce0c517cf3131e25a6e36eb00ef8f85a0"
       },
       "preview": {
-        "url": "previews/chickxel.effects.coloradjust-1.0.1.png",
+        "url": "previews/chickxel.effects.coloradjust-1.0.2.png",
         "size": 493,
         "sha256": "04ee59a9a885c4c6c3238b0680ca806c3bc321c12877e3be021fac72f9521666"
       },
       "published": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-04",
       "review": "official"
     },
     {
       "id": "chickxel.effects.colorcycle",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": "Color cycle",
       "summary": "Cycles through chosen colors in turn (flowing colors like water, fire, neon).",
+      "translations": {
+        "ko": {
+          "name": "\uC0C9 \uC21C\uD658",
+          "summary": "\uC815\uD55C \uC0C9\uB4E4\uC744 \uCC28\uB840\uB85C \uB3CC\uB824 \uBC14\uAFC9\uB2C8\uB2E4(\uBB3C\u00B7\uBD88\u00B7\uB124\uC628\uCC98\uB7FC \uD750\uB974\uB294 \uC0C9)."
+        },
+        "ja": {
+          "name": "\u30AB\u30E9\u30FC\u30B5\u30A4\u30AF\u30EB",
+          "summary": "\u9078\u3093\u3060\u8272\u3092\u9806\u756A\u306B\u5FAA\u74B0\u3055\u305B\u307E\u3059\uFF08\u6C34\u3001\u708E\u3001\u30CD\u30AA\u30F3\u306E\u3088\u3046\u306A\u6D41\u308C\u308B\u8272\uFF09\u3002"
+        },
+        "zh-Hans": {
+          "name": "\u989C\u8272\u5FAA\u73AF",
+          "summary": "\u4F9D\u6B21\u5FAA\u73AF\u6240\u9009\u989C\u8272\uFF08\u5982\u6C34\u3001\u706B\u3001\u9713\u8679\u822C\u6D41\u52A8\u7684\u989C\u8272\uFF09\u3002"
+        },
+        "zh-Hant": {
+          "name": "\u984F\u8272\u5FAA\u74B0",
+          "summary": "\u4F9D\u5E8F\u5FAA\u74B0\u6240\u9078\u984F\u8272\uFF08\u50CF\u6C34\u3001\u706B\u3001\u9713\u8679\u822C\u6D41\u52D5\u7684\u984F\u8272\uFF09\u3002"
+        },
+        "es": {
+          "name": "Ciclo de color",
+          "summary": "Recorre los colores elegidos por turnos (colores que fluyen como agua, fuego o ne\u00F3n)."
+        },
+        "fr": {
+          "name": "Cycle de couleurs",
+          "summary": "Parcourt tour \u00E0 tour les couleurs choisies (couleurs mouvantes comme l\u0027eau, le feu, le n\u00E9on)."
+        },
+        "de": {
+          "name": "Farbzyklus",
+          "summary": "Wechselt reihum durch gew\u00E4hlte Farben (flie\u00DFende Farben wie Wasser, Feuer, Neon)."
+        },
+        "pt-BR": {
+          "name": "Ciclo de Cores",
+          "summary": "Alterna as cores escolhidas em sequ\u00EAncia (cores fluindo como \u00E1gua, fogo, neon)."
+        },
+        "ru": {
+          "name": "\u0426\u0438\u043A\u043B \u0446\u0432\u0435\u0442\u043E\u0432",
+          "summary": "\u041F\u043E\u043E\u0447\u0435\u0440\u0451\u0434\u043D\u043E \u043F\u0435\u0440\u0435\u0431\u0438\u0440\u0430\u0435\u0442 \u0432\u044B\u0431\u0440\u0430\u043D\u043D\u044B\u0435 \u0446\u0432\u0435\u0442\u0430 (\u0442\u0435\u043A\u0443\u0449\u0438\u0435 \u0446\u0432\u0435\u0442\u0430, \u043A\u0430\u043A \u0432\u043E\u0434\u0430, \u043E\u0433\u043E\u043D\u044C, \u043D\u0435\u043E\u043D)."
+        },
+        "tr": {
+          "name": "Renk d\u00F6ng\u00FCs\u00FC",
+          "summary": "Se\u00E7ilen renkler aras\u0131nda s\u0131rayla ge\u00E7i\u015F yapar (su, ate\u015F, neon gibi akan renkler)."
+        }
+      },
       "tags": [
         "effect",
         "official",
@@ -201,17 +411,17 @@
       },
       "minAppVersion": "1.14.63",
       "package": {
-        "url": "packages/chickxel.effects.colorcycle-1.0.1.chickxel-asset",
-        "size": 4112,
-        "sha256": "96d3df41f52f403310fdba9b7f341c8a1f558a03d533e7045b7a3b0526446745"
+        "url": "packages/chickxel.effects.colorcycle-1.0.2.chickxel-asset",
+        "size": 5884,
+        "sha256": "df540fcef76790bf034565671c30c01c110ab0664a3378e26ccdb8cc82c868fd"
       },
       "preview": {
-        "url": "previews/chickxel.effects.colorcycle-1.0.1.png",
+        "url": "previews/chickxel.effects.colorcycle-1.0.2.png",
         "size": 445,
         "sha256": "90e7c43725ae1a4a783770302a1fe352ba15f1d707a214c78765db49e2a8ba3d"
       },
       "published": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-04",
       "review": "official"
     },
     {
@@ -250,9 +460,51 @@
     },
     {
       "id": "chickxel.effects.explode",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": "Explode",
       "summary": "Pixels shatter and fly outward as they disappear.",
+      "translations": {
+        "ko": {
+          "name": "\uD130\uC9C0\uAE30",
+          "summary": "\uD53D\uC140\uC774 \uC870\uAC01\uB098 \uBC14\uAE65\uC73C\uB85C \uD280\uC5B4 \uB0A0\uC544\uAC00\uBA70 \uC0AC\uB77C\uC9D1\uB2C8\uB2E4."
+        },
+        "ja": {
+          "name": "\u7206\u767A",
+          "summary": "\u30D4\u30AF\u30BB\u30EB\u304C\u7815\u3051\u3066\u5916\u5074\u3078\u98DB\u3073\u6563\u308A\u306A\u304C\u3089\u6D88\u3048\u307E\u3059\u3002"
+        },
+        "zh-Hans": {
+          "name": "\u7206\u70B8",
+          "summary": "\u50CF\u7D20\u788E\u88C2\u5E76\u5411\u5916\u98DE\u6563\u6D88\u5931\u3002"
+        },
+        "zh-Hant": {
+          "name": "\u7206\u958B",
+          "summary": "\u50CF\u7D20\u5728\u6D88\u5931\u6642\u788E\u88C2\u4E26\u5411\u5916\u98DB\u6563\u3002"
+        },
+        "es": {
+          "name": "Explotar",
+          "summary": "Los p\u00EDxeles se rompen y salen volando al desaparecer."
+        },
+        "fr": {
+          "name": "Explosion",
+          "summary": "Les pixels volent en \u00E9clats et s\u0027envolent en disparaissant."
+        },
+        "de": {
+          "name": "Explodieren",
+          "summary": "Pixel zersplittern und fliegen beim Verschwinden nach au\u00DFen."
+        },
+        "pt-BR": {
+          "name": "Explodir",
+          "summary": "Os pixels se estilha\u00E7am e voam para fora enquanto desaparecem."
+        },
+        "ru": {
+          "name": "\u0412\u0437\u0440\u044B\u0432",
+          "summary": "\u041F\u0438\u043A\u0441\u0435\u043B\u0438 \u0440\u0430\u0437\u0431\u0438\u0432\u0430\u044E\u0442\u0441\u044F \u0438 \u0440\u0430\u0437\u043B\u0435\u0442\u0430\u044E\u0442\u0441\u044F, \u0438\u0441\u0447\u0435\u0437\u0430\u044F."
+        },
+        "tr": {
+          "name": "Patla",
+          "summary": "Pikseller kaybolurken par\u00E7alan\u0131p d\u0131\u015Fa do\u011Fru u\u00E7ar."
+        }
+      },
       "tags": [
         "effect",
         "official",
@@ -270,24 +522,66 @@
       },
       "minAppVersion": "1.14.63",
       "package": {
-        "url": "packages/chickxel.effects.explode-1.0.1.chickxel-asset",
-        "size": 10780,
-        "sha256": "8e71f9c40f78eee9152378b23b2ec89739898cac4948eabb1a25ac0a2a7ffae7"
+        "url": "packages/chickxel.effects.explode-1.0.2.chickxel-asset",
+        "size": 13920,
+        "sha256": "9a366ae1561ebac3c066f0e92f102dc2399ce4457c151e9bd1529f8a6f12a770"
       },
       "preview": {
-        "url": "previews/chickxel.effects.explode-1.0.1.png",
+        "url": "previews/chickxel.effects.explode-1.0.2.png",
         "size": 5224,
         "sha256": "a9c91802c84b087dd2b42e445646e411a64fc429ca6dfcc43fa74066bfdf81a4"
       },
       "published": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-04",
       "review": "official"
     },
     {
       "id": "chickxel.effects.fade",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": "Fade in \u00B7 out",
       "summary": "Gradually raises or lowers the opacity of the whole image over the frame range.",
+      "translations": {
+        "ko": {
+          "name": "\uD398\uC774\uB4DC \uC778\u00B7\uC544\uC6C3",
+          "summary": "\uD504\uB808\uC784 \uBC94\uC704 \uB3D9\uC548 \uADF8\uB9BC \uC804\uCCB4\uC758 \uD22C\uBA85\uB3C4\uB97C \uC810\uCC28 \uB192\uC774\uAC70\uB098 \uB0AE\uCDA5\uB2C8\uB2E4."
+        },
+        "ja": {
+          "name": "\u30D5\u30A7\u30FC\u30C9\u30A4\u30F3\u30FB\u30A2\u30A6\u30C8",
+          "summary": "\u30D5\u30EC\u30FC\u30E0\u7BC4\u56F2\u306B\u308F\u305F\u3063\u3066\u753B\u50CF\u5168\u4F53\u306E\u4E0D\u900F\u660E\u5EA6\u3092\u5F90\u3005\u306B\u4E0A\u3052\u4E0B\u3052\u3057\u307E\u3059\u3002"
+        },
+        "zh-Hans": {
+          "name": "\u6DE1\u5165 \u00B7 \u6DE1\u51FA",
+          "summary": "\u5728\u5E27\u8303\u56F4\u5185\u9010\u6E10\u63D0\u9AD8\u6216\u964D\u4F4E\u6574\u4E2A\u56FE\u50CF\u7684\u4E0D\u900F\u660E\u5EA6\u3002"
+        },
+        "zh-Hant": {
+          "name": "\u6DE1\u5165\u00B7\u6DE1\u51FA",
+          "summary": "\u5728\u5F71\u683C\u7BC4\u570D\u5167\u9010\u6F38\u63D0\u9AD8\u6216\u964D\u4F4E\u6574\u5F35\u5716\u7247\u7684\u4E0D\u900F\u660E\u5EA6\u3002"
+        },
+        "es": {
+          "name": "Aparecer \u00B7 desvanecer",
+          "summary": "Sube o baja gradualmente la opacidad de toda la imagen a lo largo del rango de frames."
+        },
+        "fr": {
+          "name": "Fondu entrant \u00B7 sortant",
+          "summary": "Augmente ou r\u00E9duit progressivement l\u0027opacit\u00E9 de toute l\u0027image sur la plage de frames."
+        },
+        "de": {
+          "name": "Ein- \u00B7 Ausblenden",
+          "summary": "Erh\u00F6ht oder senkt die Deckkraft des ganzen Bildes allm\u00E4hlich \u00FCber den Frame-Bereich."
+        },
+        "pt-BR": {
+          "name": "Aparecer \u00B7 Sumir",
+          "summary": "Aumenta ou diminui gradualmente a opacidade da imagem inteira ao longo do intervalo de quadros."
+        },
+        "ru": {
+          "name": "\u041F\u043E\u044F\u0432\u043B\u0435\u043D\u0438\u0435 \u00B7 \u0438\u0441\u0447\u0435\u0437\u043D\u043E\u0432\u0435\u043D\u0438\u0435",
+          "summary": "\u041F\u043B\u0430\u0432\u043D\u043E \u043F\u043E\u0432\u044B\u0448\u0430\u0435\u0442 \u0438\u043B\u0438 \u043F\u043E\u043D\u0438\u0436\u0430\u0435\u0442 \u043D\u0435\u043F\u0440\u043E\u0437\u0440\u0430\u0447\u043D\u043E\u0441\u0442\u044C \u0432\u0441\u0435\u0433\u043E \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F \u0432 \u0434\u0438\u0430\u043F\u0430\u0437\u043E\u043D\u0435 \u043A\u0430\u0434\u0440\u043E\u0432."
+        },
+        "tr": {
+          "name": "Belirme \u00B7 solma",
+          "summary": "Kare aral\u0131\u011F\u0131 boyunca t\u00FCm resmin opakl\u0131\u011F\u0131n\u0131 kademeli olarak art\u0131r\u0131r veya azalt\u0131r."
+        }
+      },
       "tags": [
         "effect",
         "official",
@@ -305,17 +599,17 @@
       },
       "minAppVersion": "1.14.63",
       "package": {
-        "url": "packages/chickxel.effects.fade-1.0.1.chickxel-asset",
-        "size": 5504,
-        "sha256": "a15244f5a1c69b60a99b4f1ca56bf7f0256b4fb1c8f101676a360148f6b5ced9"
+        "url": "packages/chickxel.effects.fade-1.0.2.chickxel-asset",
+        "size": 7279,
+        "sha256": "5d83f1e6a230ccd1c645c2fed6ab312798db4d184dcfaa31cac0af3c5b456f2b"
       },
       "preview": {
-        "url": "previews/chickxel.effects.fade-1.0.1.png",
+        "url": "previews/chickxel.effects.fade-1.0.2.png",
         "size": 4187,
         "sha256": "29e629eb2067f7e23e29ab4cbd5713c1bacaf145f46fdc90335a5f1fffd61d6e"
       },
       "published": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-04",
       "review": "official"
     },
     {
@@ -354,9 +648,51 @@
     },
     {
       "id": "chickxel.effects.hitflash",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": "Hit flash",
       "summary": "The image flashes a single color, as if hit.",
+      "translations": {
+        "ko": {
+          "name": "\uD53C\uACA9 \uBC88\uCA4D\uC784",
+          "summary": "\uB9DE\uC558\uC744 \uB54C\uCC98\uB7FC \uADF8\uB9BC\uC774 \uD55C \uC0C9\uC73C\uB85C \uBC88\uCA4D\uC785\uB2C8\uB2E4."
+        },
+        "ja": {
+          "name": "\u30D2\u30C3\u30C8\u30D5\u30E9\u30C3\u30B7\u30E5",
+          "summary": "\u653B\u6483\u3092\u53D7\u3051\u305F\u3088\u3046\u306B\u753B\u50CF\u304C\u5358\u8272\u3067\u5149\u308A\u307E\u3059\u3002"
+        },
+        "zh-Hans": {
+          "name": "\u53D7\u51FB\u95EA\u5149",
+          "summary": "\u56FE\u50CF\u50CF\u88AB\u51FB\u4E2D\u4E00\u6837\u95EA\u4E00\u4E0B\u5355\u8272\u3002"
+        },
+        "zh-Hant": {
+          "name": "\u53D7\u64CA\u9583\u5149",
+          "summary": "\u5716\u7247\u50CF\u88AB\u64CA\u4E2D\u4E00\u6A23\u9583\u4E00\u4E0B\u55AE\u8272\u3002"
+        },
+        "es": {
+          "name": "Destello de golpe",
+          "summary": "La imagen destella en un solo color, como si recibiera un golpe."
+        },
+        "fr": {
+          "name": "Flash d\u0027impact",
+          "summary": "L\u0027image clignote d\u0027une couleur unie, comme sous un coup."
+        },
+        "de": {
+          "name": "Trefferblitz",
+          "summary": "Das Bild blitzt in einer Farbe auf, als w\u00E4re es getroffen."
+        },
+        "pt-BR": {
+          "name": "Clar\u00E3o de Impacto",
+          "summary": "A imagem pisca numa \u00FAnica cor, como se fosse atingida."
+        },
+        "ru": {
+          "name": "\u0412\u0441\u043F\u044B\u0448\u043A\u0430 \u0443\u0434\u0430\u0440\u0430",
+          "summary": "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 \u0432\u0441\u043F\u044B\u0445\u0438\u0432\u0430\u0435\u0442 \u043E\u0434\u043D\u0438\u043C \u0446\u0432\u0435\u0442\u043E\u043C, \u043A\u0430\u043A \u043E\u0442 \u0443\u0434\u0430\u0440\u0430."
+        },
+        "tr": {
+          "name": "Darbe parlamas\u0131",
+          "summary": "Resim, darbe alm\u0131\u015F gibi tek bir renkte parlar."
+        }
+      },
       "tags": [
         "effect",
         "official",
@@ -374,24 +710,66 @@
       },
       "minAppVersion": "1.14.63",
       "package": {
-        "url": "packages/chickxel.effects.hitflash-1.0.1.chickxel-asset",
-        "size": 4873,
-        "sha256": "82634d9a3b3b52257442a756c3eb8139a49e64fd21a653e8424d045797142db5"
+        "url": "packages/chickxel.effects.hitflash-1.0.2.chickxel-asset",
+        "size": 6728,
+        "sha256": "504a00f4a31471be8d056474a57812da37f91e3231b0c36ea333fd5b24bad42b"
       },
       "preview": {
-        "url": "previews/chickxel.effects.hitflash-1.0.1.png",
+        "url": "previews/chickxel.effects.hitflash-1.0.2.png",
         "size": 1953,
         "sha256": "ba766973cec377af92a9e59c59f5e87414181a224727c46353588927dc7b5951"
       },
       "published": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-04",
       "review": "official"
     },
     {
       "id": "chickxel.effects.hologram",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": "Hologram",
       "summary": "Tints like a single-color projection and adds scanlines, bright bands, blink and glitch (sci-fi hologram).",
+      "translations": {
+        "ko": {
+          "name": "\uD640\uB85C\uADF8\uB7A8",
+          "summary": "\uD55C \uC0C9\uC758 \uD22C\uC0AC \uC601\uC0C1\uCC98\uB7FC \uBB3C\uB4E4\uC774\uACE0 \uC8FC\uC0AC\uC120\u00B7\uBC1D\uC740 \uB760\u00B7\uAE5C\uBE61\uC784\u00B7\uAE00\uB9AC\uCE58\uB97C \uB354\uD569\uB2C8\uB2E4(SF \uD640\uB85C\uADF8\uB7A8)."
+        },
+        "ja": {
+          "name": "\u30DB\u30ED\u30B0\u30E9\u30E0",
+          "summary": "\u5358\u8272\u306E\u6295\u5F71\u306E\u3088\u3046\u306B\u8272\u4ED8\u3051\u3057\u3001\u8D70\u67FB\u7DDA\u3001\u660E\u308B\u3044\u5E2F\u3001\u70B9\u6EC5\u3001\u30B0\u30EA\u30C3\u30C1\u3092\u52A0\u3048\u307E\u3059\uFF08SF \u30DB\u30ED\u30B0\u30E9\u30E0\uFF09\u3002"
+        },
+        "zh-Hans": {
+          "name": "\u5168\u606F\u6295\u5F71",
+          "summary": "\u50CF\u5355\u8272\u6295\u5F71\u4E00\u6837\u7740\u8272\uFF0C\u5E76\u6DFB\u52A0\u626B\u63CF\u7EBF\u3001\u4EAE\u5E26\u3001\u95EA\u70C1\u548C\u6545\u969C\uFF08\u79D1\u5E7B\u5168\u606F\u6295\u5F71\uFF09\u3002"
+        },
+        "zh-Hant": {
+          "name": "\u5168\u50CF\u6295\u5F71",
+          "summary": "\u50CF\u55AE\u8272\u6295\u5F71\u822C\u8457\u8272\uFF0C\u4E26\u52A0\u4E0A\u6383\u63CF\u7DDA\u3001\u4EAE\u5E36\u3001\u9583\u720D\u8207\u6545\u969C\uFF08\u79D1\u5E7B\u5168\u50CF\u6295\u5F71\uFF09\u3002"
+        },
+        "es": {
+          "name": "Holograma",
+          "summary": "Ti\u00F1e como una proyecci\u00F3n de un solo color y a\u00F1ade l\u00EDneas de escaneo, bandas brillantes, parpadeo y glitch (holograma de ciencia ficci\u00F3n)."
+        },
+        "fr": {
+          "name": "Hologramme",
+          "summary": "Teinte comme une projection monochrome et ajoute lignes de balayage, bandes lumineuses, clignotement et glitch (hologramme de science-fiction)."
+        },
+        "de": {
+          "name": "Hologramm",
+          "summary": "T\u00F6nt wie eine einfarbige Projektion und f\u00FCgt Scanlines, helle B\u00E4nder, Blinken und Glitches hinzu (Sci-Fi-Hologramm)."
+        },
+        "pt-BR": {
+          "name": "Holograma",
+          "summary": "Tinge como uma proje\u00E7\u00E3o monocrom\u00E1tica e adiciona linhas de varredura, faixas brilhantes, piscadas e falhas (holograma sci-fi)."
+        },
+        "ru": {
+          "name": "\u0413\u043E\u043B\u043E\u0433\u0440\u0430\u043C\u043C\u0430",
+          "summary": "\u041E\u043A\u0440\u0430\u0448\u0438\u0432\u0430\u0435\u0442 \u043A\u0430\u043A \u043E\u0434\u043D\u043E\u0446\u0432\u0435\u0442\u043D\u0430\u044F \u043F\u0440\u043E\u0435\u043A\u0446\u0438\u044F \u0438 \u0434\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u0441\u0442\u0440\u043E\u043A\u0438 \u0440\u0430\u0437\u0432\u0451\u0440\u0442\u043A\u0438, \u044F\u0440\u043A\u0438\u0435 \u043F\u043E\u043B\u043E\u0441\u044B, \u043C\u0438\u0433\u0430\u043D\u0438\u0435 \u0438 \u0441\u0431\u043E\u0438 (\u043D\u0430\u0443\u0447\u043D\u043E-\u0444\u0430\u043D\u0442\u0430\u0441\u0442\u0438\u0447\u0435\u0441\u043A\u0430\u044F \u0433\u043E\u043B\u043E\u0433\u0440\u0430\u043C\u043C\u0430)."
+        },
+        "tr": {
+          "name": "Hologram",
+          "summary": "Tek renkli bir projeksiyon gibi tonlar; tarama \u00E7izgileri, parlak bantlar, yan\u0131p s\u00F6nme ve bozulma ekler (bilimkurgu hologram\u0131)."
+        }
+      },
       "tags": [
         "effect",
         "official",
@@ -409,17 +787,17 @@
       },
       "minAppVersion": "1.14.63",
       "package": {
-        "url": "packages/chickxel.effects.hologram-1.0.1.chickxel-asset",
-        "size": 12087,
-        "sha256": "b5c4910d12720e1a028f8dea3846a6e74312a545e8658b8e445397f4ef10ebd9"
+        "url": "packages/chickxel.effects.hologram-1.0.2.chickxel-asset",
+        "size": 16163,
+        "sha256": "b02f64a98b766d8bbe7dcc4a59e135f6a53adfd298a0963a63e4904aa3cd5c13"
       },
       "preview": {
-        "url": "previews/chickxel.effects.hologram-1.0.1.png",
+        "url": "previews/chickxel.effects.hologram-1.0.2.png",
         "size": 6126,
         "sha256": "fefd9cf95aadaff140877e049226b199ecfdfafcc7c1f7ddd3b6b4d1873f0d3f"
       },
       "published": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-04",
       "review": "official"
     },
     {
@@ -458,9 +836,51 @@
     },
     {
       "id": "chickxel.effects.melt",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": "Melt",
       "summary": "Pixels drip down with each column at a different speed.",
+      "translations": {
+        "ko": {
+          "name": "\uB179\uC544\uB0B4\uB9AC\uAE30",
+          "summary": "\uD53D\uC140\uC774 \uC5F4\uB9C8\uB2E4 \uB2E4\uB978 \uBE60\uB974\uAE30\uB85C \uC544\uB798\uB85C \uD758\uB7EC\uB0B4\uB9BD\uB2C8\uB2E4."
+        },
+        "ja": {
+          "name": "\u30E1\u30EB\u30C8",
+          "summary": "\u5217\u3054\u3068\u306B\u7570\u306A\u308B\u901F\u3055\u3067\u30D4\u30AF\u30BB\u30EB\u304C\u5782\u308C\u843D\u3061\u307E\u3059\u3002"
+        },
+        "zh-Hans": {
+          "name": "\u878D\u5316",
+          "summary": "\u50CF\u7D20\u5411\u4E0B\u6EF4\u843D\uFF0C\u6BCF\u5217\u901F\u5EA6\u4E0D\u540C\u3002"
+        },
+        "zh-Hant": {
+          "name": "\u878D\u5316",
+          "summary": "\u50CF\u7D20\u5411\u4E0B\u6EF4\u843D\uFF0C\u6BCF\u4E00\u6B04\u901F\u5EA6\u4E0D\u540C\u3002"
+        },
+        "es": {
+          "name": "Derretir",
+          "summary": "Los p\u00EDxeles gotean hacia abajo, cada columna a una velocidad distinta."
+        },
+        "fr": {
+          "name": "Fonte",
+          "summary": "Les pixels coulent vers le bas, chaque colonne \u00E0 une vitesse diff\u00E9rente."
+        },
+        "de": {
+          "name": "Schmelzen",
+          "summary": "Pixel tropfen nach unten, jede Spalte mit anderem Tempo."
+        },
+        "pt-BR": {
+          "name": "Derreter",
+          "summary": "Os pixels escorrem para baixo, cada coluna numa velocidade diferente."
+        },
+        "ru": {
+          "name": "\u0422\u0430\u044F\u043D\u0438\u0435",
+          "summary": "\u041F\u0438\u043A\u0441\u0435\u043B\u0438 \u0441\u0442\u0435\u043A\u0430\u044E\u0442 \u0432\u043D\u0438\u0437, \u043A\u0430\u0436\u0434\u044B\u0439 \u0441\u0442\u043E\u043B\u0431\u0435\u0446 \u0441\u043E \u0441\u0432\u043E\u0435\u0439 \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C\u044E."
+        },
+        "tr": {
+          "name": "Erime",
+          "summary": "Pikseller her s\u00FCtun farkl\u0131 h\u0131zda olacak \u015Fekilde a\u015Fa\u011F\u0131 damlar."
+        }
+      },
       "tags": [
         "effect",
         "official",
@@ -478,24 +898,66 @@
       },
       "minAppVersion": "1.14.63",
       "package": {
-        "url": "packages/chickxel.effects.melt-1.0.1.chickxel-asset",
-        "size": 7337,
-        "sha256": "c5c72219fe4bb6e3265baa4d8f92b53c730b848857acaf610ea3233053f8e2fd"
+        "url": "packages/chickxel.effects.melt-1.0.2.chickxel-asset",
+        "size": 9016,
+        "sha256": "9b82654b0c0e480284168e548c334fd04a54d1b085578b7c4858c75cf8e40488"
       },
       "preview": {
-        "url": "previews/chickxel.effects.melt-1.0.1.png",
+        "url": "previews/chickxel.effects.melt-1.0.2.png",
         "size": 3768,
         "sha256": "32ea6d9850ba5887491740499cd85c9cd0e6b3770b47fa7745c173e4a73cf4c3"
       },
       "published": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-04",
       "review": "official"
     },
     {
       "id": "chickxel.effects.outline",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": "Outline",
       "summary": "Draws an outline around the image (outside = beyond the image, inside = on edge pixels). The line is a fixed color or the touching pixels\u0027 color made darker or lighter (shade from neighbors).",
+      "translations": {
+        "ko": {
+          "name": "\uC678\uACFD\uC120",
+          "summary": "\uADF8\uB9BC \uB458\uB808\uC5D0 \uD14C\uB450\uB9AC \uC120\uC744 \uB450\uB985\uB2C8\uB2E4(\uBC14\uAE65 = \uADF8\uB9BC \uBC16\uC5D0, \uC548\uCABD = \uAC00\uC7A5\uC790\uB9AC \uD53D\uC140\uC5D0). \uC0C9\uC740 \uC9C0\uC815 \uC0C9 \uB610\uB294 \uB9DE\uB2FF\uC740 \uD53D\uC140\uBCF4\uB2E4 \uC9C4\uD558\uAC8C\u00B7\uC5F0\uD558\uAC8C(\uC778\uC811 \uD53D\uC140 \uAE30\uC900 \uBA85\uC554)."
+        },
+        "ja": {
+          "name": "\u30A2\u30A6\u30C8\u30E9\u30A4\u30F3",
+          "summary": "\u753B\u50CF\u306E\u5468\u308A\u306B\u30A2\u30A6\u30C8\u30E9\u30A4\u30F3\u3092\u63CF\u304D\u307E\u3059\uFF08\u5916\u5074 = \u753B\u50CF\u306E\u5916\u3001\u5185\u5074 = \u7E01\u306E\u30D4\u30AF\u30BB\u30EB\u4E0A\uFF09\u3002\u7DDA\u306F\u56FA\u5B9A\u8272\u304B\u3001\u63A5\u3059\u308B\u30D4\u30AF\u30BB\u30EB\u306E\u8272\u3092\u6697\u304F\u30FB\u660E\u308B\u304F\u3057\u305F\u8272\uFF08\u5468\u56F2\u304B\u3089\u9670\u5F71\uFF09\u3067\u3059\u3002"
+        },
+        "zh-Hans": {
+          "name": "\u8F6E\u5ED3\u7EBF",
+          "summary": "\u5728\u56FE\u50CF\u5468\u56F4\u7ED8\u5236\u8F6E\u5ED3\u7EBF\uFF08\u5916\u4FA7 = \u56FE\u50CF\u4E4B\u5916\uFF0C\u5185\u4FA7 = \u8FB9\u7F18\u50CF\u7D20\uFF09\u3002\u7EBF\u6761\u4E3A\u56FA\u5B9A\u989C\u8272\uFF0C\u6216\u53D6\u76F8\u90BB\u50CF\u7D20\u989C\u8272\u52A0\u6DF1\u6216\u63D0\u4EAE\uFF08\u90BB\u8272\u660E\u6697\uFF09\u3002"
+        },
+        "zh-Hant": {
+          "name": "\u5916\u6846\u7DDA",
+          "summary": "\u5728\u5716\u7247\u5468\u570D\u7E6A\u88FD\u5916\u6846\u7DDA\uFF08\u5916\u5074 = \u5716\u7247\u4E4B\u5916\uFF0C\u5167\u5074 = \u908A\u7DE3\u50CF\u7D20\u4E0A\uFF09\u3002\u7DDA\u689D\u70BA\u56FA\u5B9A\u984F\u8272\uFF0C\u6216\u5C07\u76F8\u9130\u50CF\u7D20\u7684\u984F\u8272\u52A0\u6DF1\u6216\u63D0\u4EAE\uFF08\u4F9D\u9130\u8FD1\u50CF\u7D20\u660E\u6697\uFF09\u3002"
+        },
+        "es": {
+          "name": "Contorno",
+          "summary": "Dibuja un contorno alrededor de la imagen (fuera = m\u00E1s all\u00E1 de la imagen, dentro = en los p\u00EDxeles del borde). La l\u00EDnea es un color fijo o el color vecino oscurecido o aclarado."
+        },
+        "fr": {
+          "name": "Contour",
+          "summary": "Trace un contour autour de l\u0027image (ext\u00E9rieur ou sur les pixels du bord), en couleur fixe ou dans la couleur des pixels voisins assombrie ou \u00E9claircie."
+        },
+        "de": {
+          "name": "Kontur",
+          "summary": "Zeichnet eine Kontur um das Bild (au\u00DFen = au\u00DFerhalb, innen = auf Randpixeln). Die Linie hat eine feste Farbe oder die abgedunkelte/aufgehellte Farbe der Nachbarpixel."
+        },
+        "pt-BR": {
+          "name": "Contorno",
+          "summary": "Desenha um contorno ao redor da imagem (fora = al\u00E9m da imagem, dentro = nos pixels da borda). A linha tem cor fixa ou a cor dos pixels vizinhos, mais escura ou clara."
+        },
+        "ru": {
+          "name": "\u041A\u043E\u043D\u0442\u0443\u0440",
+          "summary": "\u0420\u0438\u0441\u0443\u0435\u0442 \u043A\u043E\u043D\u0442\u0443\u0440 \u0432\u043E\u043A\u0440\u0443\u0433 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F (\u0441\u043D\u0430\u0440\u0443\u0436\u0438 \u2014 \u0437\u0430 \u043A\u0440\u0430\u0435\u043C, \u0432\u043D\u0443\u0442\u0440\u0438 \u2014 \u043F\u043E \u043A\u0440\u0430\u0435\u0432\u044B\u043C \u043F\u0438\u043A\u0441\u0435\u043B\u044F\u043C). \u0426\u0432\u0435\u0442 \u043B\u0438\u043D\u0438\u0438 \u0444\u0438\u043A\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439 \u0438\u043B\u0438 \u0446\u0432\u0435\u0442 \u0441\u043E\u0441\u0435\u0434\u043D\u0438\u0445 \u043F\u0438\u043A\u0441\u0435\u043B\u0435\u0439 \u0442\u0435\u043C\u043D\u0435\u0435/\u0441\u0432\u0435\u0442\u043B\u0435\u0435."
+        },
+        "tr": {
+          "name": "D\u0131\u015F \u00E7izgi",
+          "summary": "Resmin \u00E7evresine d\u0131\u015F \u00E7izgi \u00E7izer (d\u0131\u015F = resmin \u00F6tesi, i\u00E7 = kenar pikselleri). \u00C7izgi sabit bir renk ya da kom\u015Fu piksellerin koyula\u015Ft\u0131r\u0131lm\u0131\u015F veya a\u00E7\u0131lm\u0131\u015F rengidir."
+        }
+      },
       "tags": [
         "effect",
         "official",
@@ -512,17 +974,17 @@
       },
       "minAppVersion": "1.14.63",
       "package": {
-        "url": "packages/chickxel.effects.outline-1.0.1.chickxel-asset",
-        "size": 6144,
-        "sha256": "757372fdcd7f99f1998a689317851f048ba9717ee56cea8a4b020959f01623b8"
+        "url": "packages/chickxel.effects.outline-1.0.2.chickxel-asset",
+        "size": 9662,
+        "sha256": "7946df7ec5176f30c4c316bc04e6105a69fd375ac95b7b93917af7d43da2c39c"
       },
       "preview": {
-        "url": "previews/chickxel.effects.outline-1.0.1.png",
+        "url": "previews/chickxel.effects.outline-1.0.2.png",
         "size": 490,
         "sha256": "c81bba8656f4d577cfd9cb75bf243321607d4e296a0d3711144b83fe7ecedb92"
       },
       "published": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-04",
       "review": "official"
     },
     {
@@ -561,9 +1023,51 @@
     },
     {
       "id": "chickxel.effects.paletteswap",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": "Palette swap",
       "summary": "Swaps chosen colors for other colors (palette swap \u2014 the same image in different colors).",
+      "translations": {
+        "ko": {
+          "name": "\uC0C9 \uBC14\uAFB8\uAE30",
+          "summary": "\uACE0\uB978 \uC0C9\uC744 \uB2E4\uB978 \uC0C9\uC73C\uB85C \uBC14\uAFC9\uB2C8\uB2E4(\uD314\uB808\uD2B8 \uC2A4\uC651 \u2014 \uAC19\uC740 \uADF8\uB9BC\uC758 \uC0C9\uB9CC \uB2E4\uB978 \uBC84\uC804)."
+        },
+        "ja": {
+          "name": "\u30D1\u30EC\u30C3\u30C8\u30B9\u30EF\u30C3\u30D7",
+          "summary": "\u9078\u3093\u3060\u8272\u3092\u5225\u306E\u8272\u306B\u5165\u308C\u66FF\u3048\u307E\u3059\uFF08\u30D1\u30EC\u30C3\u30C8\u30B9\u30EF\u30C3\u30D7 \u2014 \u540C\u3058\u753B\u50CF\u3092\u5225\u306E\u8272\u3067\uFF09\u3002"
+        },
+        "zh-Hans": {
+          "name": "\u8C03\u8272\u677F\u66FF\u6362",
+          "summary": "\u5C06\u6240\u9009\u989C\u8272\u6362\u6210\u5176\u4ED6\u989C\u8272\uFF08\u8C03\u8272\u677F\u66FF\u6362\uFF0C\u540C\u4E00\u56FE\u50CF\u6362\u8272\uFF09\u3002"
+        },
+        "zh-Hant": {
+          "name": "\u8ABF\u8272\u76E4\u66FF\u63DB",
+          "summary": "\u5C07\u6240\u9078\u984F\u8272\u63DB\u6210\u5176\u4ED6\u984F\u8272\uFF08\u8ABF\u8272\u76E4\u66FF\u63DB\uFF0C\u540C\u4E00\u5F35\u5716\u63DB\u4E0D\u540C\u914D\u8272\uFF09\u3002"
+        },
+        "es": {
+          "name": "Cambio de paleta",
+          "summary": "Cambia los colores elegidos por otros (cambio de paleta: la misma imagen en otros colores)."
+        },
+        "fr": {
+          "name": "\u00C9change de palette",
+          "summary": "Remplace les couleurs choisies par d\u0027autres (\u00E9change de palette : la m\u00EAme image en d\u0027autres couleurs)."
+        },
+        "de": {
+          "name": "Farbtausch",
+          "summary": "Tauscht gew\u00E4hlte Farben gegen andere (Palette-Swap \u2013 dasselbe Bild in anderen Farben)."
+        },
+        "pt-BR": {
+          "name": "Troca de Paleta",
+          "summary": "Troca as cores escolhidas por outras (troca de paleta \u2014 a mesma imagem em cores diferentes)."
+        },
+        "ru": {
+          "name": "\u0417\u0430\u043C\u0435\u043D\u0430 \u043F\u0430\u043B\u0438\u0442\u0440\u044B",
+          "summary": "\u0417\u0430\u043C\u0435\u043D\u044F\u0435\u0442 \u0432\u044B\u0431\u0440\u0430\u043D\u043D\u044B\u0435 \u0446\u0432\u0435\u0442\u0430 \u0434\u0440\u0443\u0433\u0438\u043C\u0438 (\u0437\u0430\u043C\u0435\u043D\u0430 \u043F\u0430\u043B\u0438\u0442\u0440\u044B \u2014 \u0442\u043E \u0436\u0435 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 \u0432 \u0434\u0440\u0443\u0433\u0438\u0445 \u0446\u0432\u0435\u0442\u0430\u0445)."
+        },
+        "tr": {
+          "name": "Palet de\u011Fi\u015Ftirme",
+          "summary": "Se\u00E7ilen renkleri ba\u015Fka renklerle de\u011Fi\u015Ftirir (palet de\u011Fi\u015Ftirme \u2014 ayn\u0131 resim farkl\u0131 renklerde)."
+        }
+      },
       "tags": [
         "effect",
         "official",
@@ -580,24 +1084,66 @@
       },
       "minAppVersion": "1.14.63",
       "package": {
-        "url": "packages/chickxel.effects.paletteswap-1.0.1.chickxel-asset",
-        "size": 4015,
-        "sha256": "5e67fb9084e12e7db95d9d22c994b186cdd57d1297677c19cb679a220fb6d8c3"
+        "url": "packages/chickxel.effects.paletteswap-1.0.2.chickxel-asset",
+        "size": 5733,
+        "sha256": "03349ab680acbb65607dad0b461efd09343442f71f5d38e84369416d06821330"
       },
       "preview": {
-        "url": "previews/chickxel.effects.paletteswap-1.0.1.png",
+        "url": "previews/chickxel.effects.paletteswap-1.0.2.png",
         "size": 445,
         "sha256": "90e7c43725ae1a4a783770302a1fe352ba15f1d707a214c78765db49e2a8ba3d"
       },
       "published": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-04",
       "review": "official"
     },
     {
       "id": "chickxel.effects.reflection",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": "Reflection",
       "summary": "Flips the image and reflects it below, above or to a side, fading gradually (water/floor/wall reflection).",
+      "translations": {
+        "ko": {
+          "name": "\uBC18\uC0AC",
+          "summary": "\uADF8\uB9BC\uC744 \uB4A4\uC9D1\uC5B4 \uC544\uB798\u00B7\uC704\u00B7\uC606\uC5D0 \uC810\uC810 \uC605\uAC8C \uBE44\uCDA5\uB2C8\uB2E4(\uBB3C\u00B7\uBC14\uB2E5\u00B7\uBCBD \uBC18\uC0AC)."
+        },
+        "ja": {
+          "name": "\u53CD\u5C04",
+          "summary": "\u753B\u50CF\u3092\u53CD\u8EE2\u3057\u3066\u4E0B\u30FB\u4E0A\u30FB\u6A2A\u306B\u6620\u3057\u3001\u5F90\u3005\u306B\u30D5\u30A7\u30FC\u30C9\u3055\u305B\u307E\u3059\uFF08\u6C34\u9762\u30FB\u5E8A\u30FB\u58C1\u306E\u6620\u308A\u8FBC\u307F\uFF09\u3002"
+        },
+        "zh-Hans": {
+          "name": "\u5012\u5F71",
+          "summary": "\u7FFB\u8F6C\u56FE\u50CF\u5E76\u5728\u4E0B\u65B9\u3001\u4E0A\u65B9\u6216\u4FA7\u9762\u6295\u51FA\u9010\u6E10\u6DE1\u51FA\u7684\u5012\u5F71\uFF08\u6C34\u9762/\u5730\u9762/\u5899\u9762\u5012\u5F71\uFF09\u3002"
+        },
+        "zh-Hant": {
+          "name": "\u53CD\u5C04",
+          "summary": "\u7FFB\u8F49\u5716\u7247\u4E26\u5012\u6620\u5728\u4E0B\u65B9\u3001\u4E0A\u65B9\u6216\u5074\u908A\uFF0C\u9010\u6F38\u6DE1\u51FA\uFF08\u6C34\u9762\uFF0F\u5730\u677F\uFF0F\u7246\u9762\u5012\u5F71\uFF09\u3002"
+        },
+        "es": {
+          "name": "Reflejo",
+          "summary": "Voltea la imagen y la refleja abajo, arriba o a un lado, desvaneci\u00E9ndose poco a poco (reflejo en agua, suelo o pared)."
+        },
+        "fr": {
+          "name": "Reflet",
+          "summary": "Retourne l\u0027image et la refl\u00E8te en dessous, au-dessus ou sur un c\u00F4t\u00E9 avec un fondu progressif (reflet sur eau, sol ou mur)."
+        },
+        "de": {
+          "name": "Reflexion",
+          "summary": "Spiegelt das Bild und reflektiert es unten, oben oder seitlich mit allm\u00E4hlichem Ausblenden (Wasser-/Boden-/Wandspiegelung)."
+        },
+        "pt-BR": {
+          "name": "Reflexo",
+          "summary": "Espelha a imagem e a reflete abaixo, acima ou ao lado, esmaecendo gradualmente (reflexo na \u00E1gua/ch\u00E3o/parede)."
+        },
+        "ru": {
+          "name": "\u041E\u0442\u0440\u0430\u0436\u0435\u043D\u0438\u0435",
+          "summary": "\u041F\u0435\u0440\u0435\u0432\u043E\u0440\u0430\u0447\u0438\u0432\u0430\u0435\u0442 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 \u0438 \u043E\u0442\u0440\u0430\u0436\u0430\u0435\u0442 \u0435\u0433\u043E \u0441\u043D\u0438\u0437\u0443, \u0441\u0432\u0435\u0440\u0445\u0443 \u0438\u043B\u0438 \u0441\u0431\u043E\u043A\u0443 \u0441 \u043F\u043E\u0441\u0442\u0435\u043F\u0435\u043D\u043D\u044B\u043C \u0437\u0430\u0442\u0443\u0445\u0430\u043D\u0438\u0435\u043C (\u043E\u0442\u0440\u0430\u0436\u0435\u043D\u0438\u0435 \u0432 \u0432\u043E\u0434\u0435, \u043D\u0430 \u043F\u043E\u043B\u0443, \u0441\u0442\u0435\u043D\u0435)."
+        },
+        "tr": {
+          "name": "Yans\u0131ma",
+          "summary": "Resmi \u00E7evirip alt\u0131na, \u00FCst\u00FCne veya bir yan\u0131na yans\u0131t\u0131r, giderek solar (su/zemin/duvar yans\u0131mas\u0131)."
+        }
+      },
       "tags": [
         "effect",
         "official",
@@ -614,17 +1160,17 @@
       },
       "minAppVersion": "1.14.63",
       "package": {
-        "url": "packages/chickxel.effects.reflection-1.0.1.chickxel-asset",
-        "size": 5709,
-        "sha256": "13d19466edeb86c3dcb713b85943bcc6bbf407c7184c9142f4c6e16cd2fe387f"
+        "url": "packages/chickxel.effects.reflection-1.0.2.chickxel-asset",
+        "size": 8978,
+        "sha256": "f54094239ce681bf348a9b2bb42ab42666319eb90b9552f3ac5eec7dc71e26f5"
       },
       "preview": {
-        "url": "previews/chickxel.effects.reflection-1.0.1.png",
+        "url": "previews/chickxel.effects.reflection-1.0.2.png",
         "size": 466,
         "sha256": "4fb7b16b179e9470bcfac696a247ebb767561566b1a8ac16359bed5e896dae90"
       },
       "published": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-04",
       "review": "official"
     },
     {
@@ -663,9 +1209,51 @@
     },
     {
       "id": "chickxel.effects.rotate",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": "Rotate",
       "summary": "Rotates the image (RotSprite \u2014 no new colors or translucency).",
+      "translations": {
+        "ko": {
+          "name": "\uD68C\uC804",
+          "summary": "\uADF8\uB9BC\uC744 \uB3CC\uB9BD\uB2C8\uB2E4(RotSprite \u2014 \uC0C8 \uC0C9\u00B7\uBC18\uD22C\uBA85 \uC5C6\uC774)."
+        },
+        "ja": {
+          "name": "\u56DE\u8EE2",
+          "summary": "\u753B\u50CF\u3092\u56DE\u8EE2\u3055\u305B\u307E\u3059\uFF08RotSprite \u2014 \u65B0\u3057\u3044\u8272\u3084\u534A\u900F\u660E\u3092\u4F5C\u308A\u307E\u305B\u3093\uFF09\u3002"
+        },
+        "zh-Hans": {
+          "name": "\u65CB\u8F6C",
+          "summary": "\u65CB\u8F6C\u56FE\u50CF\uFF08RotSprite\uFF0C\u4E0D\u4EA7\u751F\u65B0\u989C\u8272\u6216\u534A\u900F\u660E\uFF09\u3002"
+        },
+        "zh-Hant": {
+          "name": "\u65CB\u8F49",
+          "summary": "\u65CB\u8F49\u5716\u7247\uFF08RotSprite\uFF0C\u4E0D\u7522\u751F\u65B0\u984F\u8272\u6216\u534A\u900F\u660E\uFF09\u3002"
+        },
+        "es": {
+          "name": "Rotar",
+          "summary": "Rota la imagen (RotSprite: sin colores nuevos ni translucidez)."
+        },
+        "fr": {
+          "name": "Rotation",
+          "summary": "Fait pivoter l\u0027image (RotSprite, sans nouvelles couleurs ni transparence)."
+        },
+        "de": {
+          "name": "Drehen",
+          "summary": "Dreht das Bild (RotSprite \u2013 keine neuen Farben oder Transparenz)."
+        },
+        "pt-BR": {
+          "name": "Girar",
+          "summary": "Gira a imagem (RotSprite \u2014 sem novas cores nem translucidez)."
+        },
+        "ru": {
+          "name": "\u041F\u043E\u0432\u043E\u0440\u043E\u0442",
+          "summary": "\u041F\u043E\u0432\u043E\u0440\u0430\u0447\u0438\u0432\u0430\u0435\u0442 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 (RotSprite \u2014 \u0431\u0435\u0437 \u043D\u043E\u0432\u044B\u0445 \u0446\u0432\u0435\u0442\u043E\u0432 \u0438 \u043F\u0440\u043E\u0437\u0440\u0430\u0447\u043D\u043E\u0441\u0442\u0438)."
+        },
+        "tr": {
+          "name": "D\u00F6nd\u00FCr",
+          "summary": "Resmi d\u00F6nd\u00FCr\u00FCr (RotSprite \u2014 yeni renk veya yar\u0131 saydaml\u0131k yok)."
+        }
+      },
       "tags": [
         "effect",
         "official",
@@ -683,24 +1271,66 @@
       },
       "minAppVersion": "1.14.63",
       "package": {
-        "url": "packages/chickxel.effects.rotate-1.0.1.chickxel-asset",
-        "size": 8069,
-        "sha256": "7d81ae53092e69c70ab0c6ac8e7a1d79d9901649c24c56bac0517dec7c7076d9"
+        "url": "packages/chickxel.effects.rotate-1.0.2.chickxel-asset",
+        "size": 9846,
+        "sha256": "5e88f8f07809f9c354226e9ab895b3e40c0299bd4390766c1f44f400949c8dd0"
       },
       "preview": {
-        "url": "previews/chickxel.effects.rotate-1.0.1.png",
+        "url": "previews/chickxel.effects.rotate-1.0.2.png",
         "size": 3433,
         "sha256": "33d1058f2aa21b997cc0e3c474540e182c1de366106f5548a25f5457c7090cd9"
       },
       "published": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-04",
       "review": "official"
     },
     {
       "id": "chickxel.effects.shadow",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": "Shadow",
       "summary": "Casts a copy of the image shape diagonally behind it as a shadow.",
+      "translations": {
+        "ko": {
+          "name": "\uADF8\uB9BC\uC790",
+          "summary": "\uADF8\uB9BC \uBAA8\uC591 \uADF8\uB300\uB85C\uC758 \uADF8\uB9BC\uC790\uB97C \uBE44\uC2A4\uB4EC\uD788 \uC62E\uACA8 \uB4A4\uC5D0 \uAE5D\uB2C8\uB2E4."
+        },
+        "ja": {
+          "name": "\u5F71",
+          "summary": "\u753B\u50CF\u306E\u5F62\u3092\u30B3\u30D4\u30FC\u3057\u3066\u659C\u3081\u5F8C\u308D\u306B\u5F71\u3068\u3057\u3066\u843D\u3068\u3057\u307E\u3059\u3002"
+        },
+        "zh-Hans": {
+          "name": "\u9634\u5F71",
+          "summary": "\u5728\u56FE\u50CF\u659C\u540E\u65B9\u6295\u4E0B\u5176\u5F62\u72B6\u7684\u526F\u672C\u4F5C\u4E3A\u9634\u5F71\u3002"
+        },
+        "zh-Hant": {
+          "name": "\u9670\u5F71",
+          "summary": "\u5C07\u5716\u7247\u5F62\u72C0\u7684\u8907\u672C\u659C\u653E\u5728\u5F8C\u65B9\u4F5C\u70BA\u9670\u5F71\u3002"
+        },
+        "es": {
+          "name": "Sombra",
+          "summary": "Proyecta una copia de la forma de la imagen en diagonal detr\u00E1s de ella como sombra."
+        },
+        "fr": {
+          "name": "Ombre",
+          "summary": "Projette une copie de la forme de l\u0027image en diagonale derri\u00E8re elle comme ombre."
+        },
+        "de": {
+          "name": "Schatten",
+          "summary": "Wirft eine Kopie der Bildform schr\u00E4g dahinter als Schatten."
+        },
+        "pt-BR": {
+          "name": "Sombra",
+          "summary": "Projeta uma c\u00F3pia da forma da imagem na diagonal atr\u00E1s dela como sombra."
+        },
+        "ru": {
+          "name": "\u0422\u0435\u043D\u044C",
+          "summary": "\u041E\u0442\u0431\u0440\u0430\u0441\u044B\u0432\u0430\u0435\u0442 \u043A\u043E\u043F\u0438\u044E \u0444\u043E\u0440\u043C\u044B \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F \u043F\u043E \u0434\u0438\u0430\u0433\u043E\u043D\u0430\u043B\u0438 \u043F\u043E\u0437\u0430\u0434\u0438 \u043A\u0430\u043A \u0442\u0435\u043D\u044C."
+        },
+        "tr": {
+          "name": "G\u00F6lge",
+          "summary": "Resim \u015Feklinin bir kopyas\u0131n\u0131 g\u00F6lge olarak \u00E7apraz bi\u00E7imde arkas\u0131na d\u00FC\u015F\u00FCr\u00FCr."
+        }
+      },
       "tags": [
         "effect",
         "official",
@@ -717,17 +1347,17 @@
       },
       "minAppVersion": "1.14.63",
       "package": {
-        "url": "packages/chickxel.effects.shadow-1.0.1.chickxel-asset",
-        "size": 4839,
-        "sha256": "b6001afb4eeb01ae66a715e91856fd60453d9092443eb75216394b5687840908"
+        "url": "packages/chickxel.effects.shadow-1.0.2.chickxel-asset",
+        "size": 6509,
+        "sha256": "f688b4fce88db460e80c4b03da481be691befe7a130cb0f34483fcba229c1431"
       },
       "preview": {
-        "url": "previews/chickxel.effects.shadow-1.0.1.png",
+        "url": "previews/chickxel.effects.shadow-1.0.2.png",
         "size": 463,
         "sha256": "fe4758a69edc2db2831f2ad4ebaa89acec104eb4e1b90390b33caeae59b5b507"
       },
       "published": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-04",
       "review": "official"
     },
     {
@@ -767,9 +1397,51 @@
     },
     {
       "id": "chickxel.effects.shine",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": "Light sweep",
       "summary": "A band of light sweeps across the image from one side to the other (shine).",
+      "translations": {
+        "ko": {
+          "name": "\uBE5B \uC9C0\uB098\uAC00\uAE30",
+          "summary": "\uBE5B \uB760\uAC00 \uADF8\uB9BC\uC744 \uD55C\uCABD\uC5D0\uC11C \uBC18\uB300\uCABD\uC73C\uB85C \uD6D1\uACE0 \uC9C0\uB098\uAC11\uB2C8\uB2E4(\uBC18\uC9DD\uC784)."
+        },
+        "ja": {
+          "name": "\u30E9\u30A4\u30C8\u30B9\u30A4\u30FC\u30D7",
+          "summary": "\u5149\u306E\u5E2F\u304C\u753B\u50CF\u306E\u7AEF\u304B\u3089\u7AEF\u3078\u8D70\u308A\u307E\u3059\uFF08\u5149\u6CA2\uFF09\u3002"
+        },
+        "zh-Hans": {
+          "name": "\u5149\u6CFD\u626B\u8FC7",
+          "summary": "\u4E00\u9053\u5149\u5E26\u4ECE\u56FE\u50CF\u4E00\u4FA7\u626B\u5230\u53E6\u4E00\u4FA7\uFF08\u95EA\u5149\uFF09\u3002"
+        },
+        "zh-Hant": {
+          "name": "\u5149\u7DDA\u6383\u904E",
+          "summary": "\u4E00\u9053\u5149\u5E36\u5F9E\u5716\u7247\u4E00\u5074\u6383\u5230\u53E6\u4E00\u5074\uFF08\u53CD\u5149\uFF09\u3002"
+        },
+        "es": {
+          "name": "Barrido de luz",
+          "summary": "Una banda de luz cruza la imagen de un lado a otro (brillo)."
+        },
+        "fr": {
+          "name": "Balayage lumineux",
+          "summary": "Une bande de lumi\u00E8re traverse l\u0027image d\u0027un c\u00F4t\u00E9 \u00E0 l\u0027autre (brillance)."
+        },
+        "de": {
+          "name": "Lichtschweif",
+          "summary": "Ein Lichtband gleitet von einer Seite zur anderen \u00FCber das Bild (Glanz)."
+        },
+        "pt-BR": {
+          "name": "Varredura de Luz",
+          "summary": "Uma faixa de luz atravessa a imagem de um lado ao outro (brilho)."
+        },
+        "ru": {
+          "name": "\u041F\u0440\u043E\u0431\u043B\u0435\u0441\u043A \u0441\u0432\u0435\u0442\u0430",
+          "summary": "\u041F\u043E\u043B\u043E\u0441\u0430 \u0441\u0432\u0435\u0442\u0430 \u043F\u0440\u043E\u0445\u043E\u0434\u0438\u0442 \u043F\u043E \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044E \u043E\u0442 \u043A\u0440\u0430\u044F \u0434\u043E \u043A\u0440\u0430\u044F (\u0431\u043B\u0435\u0441\u043A)."
+        },
+        "tr": {
+          "name": "I\u015F\u0131k s\u00FCp\u00FCrmesi",
+          "summary": "Bir \u0131\u015F\u0131k band\u0131 resmin bir taraf\u0131ndan di\u011Ferine s\u00FCp\u00FCr\u00FCr (parlama)."
+        }
+      },
       "tags": [
         "effect",
         "official",
@@ -787,17 +1459,17 @@
       },
       "minAppVersion": "1.14.63",
       "package": {
-        "url": "packages/chickxel.effects.shine-1.0.1.chickxel-asset",
-        "size": 6893,
-        "sha256": "d28a54cdaf75adcf8c30104e082bf3554b9e5e2c7ca208e074c98f2a3a0f0b29"
+        "url": "packages/chickxel.effects.shine-1.0.2.chickxel-asset",
+        "size": 8596,
+        "sha256": "8cf6cf2969585d40eab1fed1070354f935249fa3ccecfd8b4bc247d8cb8df42e"
       },
       "preview": {
-        "url": "previews/chickxel.effects.shine-1.0.1.png",
+        "url": "previews/chickxel.effects.shine-1.0.2.png",
         "size": 4060,
         "sha256": "ae1dfe335ac50bf0c556e484246e3fd9a1650f26a4f6a57f93256057b4311b31"
       },
       "published": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-04",
       "review": "official"
     },
     {
@@ -836,9 +1508,51 @@
     },
     {
       "id": "chickxel.effects.shockwave",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": "Shockwave ring",
       "summary": "A pixel circle ring spreads out from the center.",
+      "translations": {
+        "ko": {
+          "name": "\uCDA9\uACA9\uD30C \uACE0\uB9AC",
+          "summary": "\uC911\uC2EC\uC5D0\uC11C \uD53D\uC140 \uC6D0 \uACE0\uB9AC\uAC00 \uD37C\uC838 \uB098\uAC11\uB2C8\uB2E4."
+        },
+        "ja": {
+          "name": "\u885D\u6483\u6CE2\u30EA\u30F3\u30B0",
+          "summary": "\u4E2D\u5FC3\u304B\u3089\u30D4\u30AF\u30BB\u30EB\u306E\u5186\u5F62\u30EA\u30F3\u30B0\u304C\u5E83\u304C\u308A\u307E\u3059\u3002"
+        },
+        "zh-Hans": {
+          "name": "\u51B2\u51FB\u6CE2\u73AF",
+          "summary": "\u50CF\u7D20\u5706\u73AF\u4ECE\u4E2D\u5FC3\u5411\u5916\u6269\u6563\u3002"
+        },
+        "zh-Hant": {
+          "name": "\u885D\u64CA\u6CE2\u74B0",
+          "summary": "\u50CF\u7D20\u5713\u74B0\u5F9E\u4E2D\u5FC3\u5411\u5916\u64F4\u6563\u3002"
+        },
+        "es": {
+          "name": "Anillo de onda expansiva",
+          "summary": "Un anillo circular de p\u00EDxeles se expande desde el centro."
+        },
+        "fr": {
+          "name": "Onde de choc",
+          "summary": "Un anneau de pixels circulaire s\u0027\u00E9tend depuis le centre."
+        },
+        "de": {
+          "name": "Schockwellenring",
+          "summary": "Ein Pixelkreisring breitet sich von der Mitte aus."
+        },
+        "pt-BR": {
+          "name": "Anel de Onda de Choque",
+          "summary": "Um anel de pixels em c\u00EDrculo se espalha a partir do centro."
+        },
+        "ru": {
+          "name": "\u0423\u0434\u0430\u0440\u043D\u043E\u0435 \u043A\u043E\u043B\u044C\u0446\u043E",
+          "summary": "\u041F\u0438\u043A\u0441\u0435\u043B\u044C\u043D\u043E\u0435 \u043A\u043E\u043B\u044C\u0446\u043E \u0440\u0430\u0441\u0445\u043E\u0434\u0438\u0442\u0441\u044F \u0438\u0437 \u0446\u0435\u043D\u0442\u0440\u0430."
+        },
+        "tr": {
+          "name": "\u015Eok dalgas\u0131 halkas\u0131",
+          "summary": "Merkezden piksel bir daire halkas\u0131 yay\u0131l\u0131r."
+        }
+      },
       "tags": [
         "effect",
         "official",
@@ -856,24 +1570,66 @@
       },
       "minAppVersion": "1.14.63",
       "package": {
-        "url": "packages/chickxel.effects.shockwave-1.0.1.chickxel-asset",
-        "size": 8446,
-        "sha256": "aa20a6ad79cfe6c107a4a54c8f08798ac3232ad40bbb33f3a830b07bf79ab3ba"
+        "url": "packages/chickxel.effects.shockwave-1.0.2.chickxel-asset",
+        "size": 10869,
+        "sha256": "1e50d2e52d7c1bd22dec1366a40b8a94d23e60a885803d1a883ce99677f4acc5"
       },
       "preview": {
-        "url": "previews/chickxel.effects.shockwave-1.0.1.png",
+        "url": "previews/chickxel.effects.shockwave-1.0.2.png",
         "size": 4015,
         "sha256": "6b4a2af0038d3b0e5733b6fa1b239220a166008ec663b60cdf2ce0f199300a84"
       },
       "published": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-04",
       "review": "official"
     },
     {
       "id": "chickxel.effects.squash",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": "Squash \u0026 stretch",
       "summary": "Wobbles horizontally and vertically like jelly, then returns to its original shape.",
+      "translations": {
+        "ko": {
+          "name": "\uB298\uC5C8\uB2E4 \uC904\uAE30",
+          "summary": "\uC824\uB9AC\uCC98\uB7FC \uAC00\uB85C\u00B7\uC138\uB85C\uB85C \uCD9C\uB801\uC774\uB2E4 \uC6D0\uB798 \uBAA8\uC591\uC73C\uB85C \uB3CC\uC544\uC635\uB2C8\uB2E4."
+        },
+        "ja": {
+          "name": "\u30B9\u30AB\u30C3\u30B7\u30E5\uFF06\u30B9\u30C8\u30EC\u30C3\u30C1",
+          "summary": "\u30BC\u30EA\u30FC\u306E\u3088\u3046\u306B\u6A2A\u3068\u7E26\u306B\u3077\u308B\u3077\u308B\u63FA\u308C\u3066\u304B\u3089\u5143\u306E\u5F62\u306B\u623B\u308A\u307E\u3059\u3002"
+        },
+        "zh-Hans": {
+          "name": "\u6324\u538B\u4E0E\u62C9\u4F38",
+          "summary": "\u50CF\u679C\u51BB\u4E00\u6837\u6A2A\u5411\u548C\u7EB5\u5411\u6643\u52A8\uFF0C\u7136\u540E\u6062\u590D\u539F\u5F62\u3002"
+        },
+        "zh-Hant": {
+          "name": "\u64E0\u58D3\u8207\u62C9\u4F38",
+          "summary": "\u50CF\u679C\u51CD\u4E00\u6A23\u5DE6\u53F3\u4E0A\u4E0B\u6643\u52D5\uFF0C\u7136\u5F8C\u6062\u5FA9\u539F\u672C\u5F62\u72C0\u3002"
+        },
+        "es": {
+          "name": "Aplastar y estirar",
+          "summary": "Se bambolea en horizontal y vertical como gelatina y vuelve a su forma original."
+        },
+        "fr": {
+          "name": "\u00C9crasement et \u00E9tirement",
+          "summary": "Ondule horizontalement et verticalement comme de la gel\u00E9e, puis reprend sa forme d\u0027origine."
+        },
+        "de": {
+          "name": "Stauchen \u0026 Dehnen",
+          "summary": "Wabbelt horizontal und vertikal wie Wackelpudding und kehrt dann zur urspr\u00FCnglichen Form zur\u00FCck."
+        },
+        "pt-BR": {
+          "name": "Achatar e Esticar",
+          "summary": "Balan\u00E7a na horizontal e vertical como gelatina e volta \u00E0 forma original."
+        },
+        "ru": {
+          "name": "\u0421\u0436\u0430\u0442\u0438\u0435 \u0438 \u0440\u0430\u0441\u0442\u044F\u0436\u0435\u043D\u0438\u0435",
+          "summary": "\u041A\u043E\u043B\u044B\u0448\u0435\u0442\u0441\u044F \u043F\u043E \u0433\u043E\u0440\u0438\u0437\u043E\u043D\u0442\u0430\u043B\u0438 \u0438 \u0432\u0435\u0440\u0442\u0438\u043A\u0430\u043B\u0438, \u043A\u0430\u043A \u0436\u0435\u043B\u0435, \u0437\u0430\u0442\u0435\u043C \u0432\u043E\u0437\u0432\u0440\u0430\u0449\u0430\u0435\u0442\u0441\u044F \u043A \u0438\u0441\u0445\u043E\u0434\u043D\u043E\u0439 \u0444\u043E\u0440\u043C\u0435."
+        },
+        "tr": {
+          "name": "Ezme ve uzatma",
+          "summary": "J\u00F6le gibi yatay ve dikey sallan\u0131r, sonra orijinal \u015Fekline d\u00F6ner."
+        }
+      },
       "tags": [
         "effect",
         "official",
@@ -891,24 +1647,66 @@
       },
       "minAppVersion": "1.14.63",
       "package": {
-        "url": "packages/chickxel.effects.squash-1.0.1.chickxel-asset",
-        "size": 6307,
-        "sha256": "5ecc53ac83b07e2ec008b0df2a2430b6bd482ef2692b907021e31868f0c67a99"
+        "url": "packages/chickxel.effects.squash-1.0.2.chickxel-asset",
+        "size": 8775,
+        "sha256": "0e70db7bc9c6061c1fb458c1cabb1b2f7c4a7c6e327004d14300bcf3328970fc"
       },
       "preview": {
-        "url": "previews/chickxel.effects.squash-1.0.1.png",
+        "url": "previews/chickxel.effects.squash-1.0.2.png",
         "size": 2673,
         "sha256": "9f4891fe7c22a2fef3ab82351b89f2d4176b20ecf616cc72631549d5a31d4919"
       },
       "published": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-04",
       "review": "official"
     },
     {
       "id": "chickxel.gradients.fire",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "name": "Fire",
       "summary": "The Fire gradient from Chickxel\u0027s built-in set.",
+      "translations": {
+        "ko": {
+          "name": "\uBD88\uAF43",
+          "summary": "Chickxel \uAE30\uBCF8 \uC138\uD2B8\uC758 \uBD88\uAF43 \uADF8\uB77C\uB370\uC774\uC158\uC785\uB2C8\uB2E4."
+        },
+        "ja": {
+          "name": "\u708E",
+          "summary": "Chickxel \u5185\u8535\u30BB\u30C3\u30C8\u306E\u300C\u708E\u300D\u30B0\u30E9\u30C7\u30FC\u30B7\u30E7\u30F3\u3067\u3059\u3002"
+        },
+        "zh-Hans": {
+          "name": "\u706B\u7130",
+          "summary": "Chickxel \u5185\u7F6E\u7684\u201C\u706B\u7130\u201D\u6E10\u53D8\u3002"
+        },
+        "zh-Hant": {
+          "name": "\u706B\u7130",
+          "summary": "Chickxel \u5167\u5EFA\u7D44\u5408\u4E2D\u7684\u300C\u706B\u7130\u300D\u6F38\u5C64\u3002"
+        },
+        "es": {
+          "name": "Fuego",
+          "summary": "El degradado Fuego del conjunto integrado de Chickxel."
+        },
+        "fr": {
+          "name": "Feu",
+          "summary": "Le d\u00E9grad\u00E9 Feu du jeu int\u00E9gr\u00E9 de Chickxel."
+        },
+        "de": {
+          "name": "Feuer",
+          "summary": "Der Verlauf \u201EFeuer\u201C aus dem integrierten Chickxel-Set."
+        },
+        "pt-BR": {
+          "name": "Fogo",
+          "summary": "O gradiente Fogo do conjunto embutido do Chickxel."
+        },
+        "ru": {
+          "name": "\u041E\u0433\u043E\u043D\u044C",
+          "summary": "\u0413\u0440\u0430\u0434\u0438\u0435\u043D\u0442 \u00AB\u041E\u0433\u043E\u043D\u044C\u00BB \u0438\u0437 \u0432\u0441\u0442\u0440\u043E\u0435\u043D\u043D\u043E\u0433\u043E \u043D\u0430\u0431\u043E\u0440\u0430 Chickxel."
+        },
+        "tr": {
+          "name": "Ate\u015F",
+          "summary": "Chickxel\u0027in yerle\u015Fik setindeki Ate\u015F gradyan\u0131."
+        }
+      },
       "tags": [
         "gradient",
         "starter",
@@ -925,24 +1723,66 @@
       },
       "minAppVersion": "1.14.55",
       "package": {
-        "url": "packages/chickxel.gradients.fire-1.0.0.chickxel-asset",
-        "size": 2270,
-        "sha256": "258e5cb6882d97bcadf7545922483ba30c2c48b8efd50af2c89b40e56523c1ba"
+        "url": "packages/chickxel.gradients.fire-1.0.1.chickxel-asset",
+        "size": 2809,
+        "sha256": "ea63b817244c3ce58bb98da09550131f5fc5cfce54a39f2342e69de9b1723dc1"
       },
       "preview": {
-        "url": "previews/chickxel.gradients.fire-1.0.0.png",
+        "url": "previews/chickxel.gradients.fire-1.0.1.png",
         "size": 236,
         "sha256": "7ccbfb23e9ab34bceb5aa4564f69cb47aa81d2683cc0306dc45a83ab0c7f07aa"
       },
       "published": "2026-10-28",
-      "updated": "2026-10-28",
+      "updated": "2026-12-04",
       "review": "official"
     },
     {
       "id": "chickxel.gradients.forest",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "name": "Forest",
       "summary": "The Forest gradient from Chickxel\u0027s built-in set.",
+      "translations": {
+        "ko": {
+          "name": "\uC232",
+          "summary": "Chickxel \uAE30\uBCF8 \uC138\uD2B8\uC758 \uC232 \uADF8\uB77C\uB370\uC774\uC158\uC785\uB2C8\uB2E4."
+        },
+        "ja": {
+          "name": "\u68EE",
+          "summary": "Chickxel \u5185\u8535\u30BB\u30C3\u30C8\u306E\u300C\u68EE\u300D\u30B0\u30E9\u30C7\u30FC\u30B7\u30E7\u30F3\u3067\u3059\u3002"
+        },
+        "zh-Hans": {
+          "name": "\u68EE\u6797",
+          "summary": "Chickxel \u5185\u7F6E\u7684\u201C\u68EE\u6797\u201D\u6E10\u53D8\u3002"
+        },
+        "zh-Hant": {
+          "name": "\u68EE\u6797",
+          "summary": "Chickxel \u5167\u5EFA\u7D44\u5408\u4E2D\u7684\u300C\u68EE\u6797\u300D\u6F38\u5C64\u3002"
+        },
+        "es": {
+          "name": "Bosque",
+          "summary": "El degradado Bosque del conjunto integrado de Chickxel."
+        },
+        "fr": {
+          "name": "For\u00EAt",
+          "summary": "Le d\u00E9grad\u00E9 For\u00EAt du jeu int\u00E9gr\u00E9 de Chickxel."
+        },
+        "de": {
+          "name": "Wald",
+          "summary": "Der Verlauf \u201EWald\u201C aus dem integrierten Chickxel-Set."
+        },
+        "pt-BR": {
+          "name": "Floresta",
+          "summary": "O gradiente Floresta do conjunto embutido do Chickxel."
+        },
+        "ru": {
+          "name": "\u041B\u0435\u0441",
+          "summary": "\u0413\u0440\u0430\u0434\u0438\u0435\u043D\u0442 \u00AB\u041B\u0435\u0441\u00BB \u0438\u0437 \u0432\u0441\u0442\u0440\u043E\u0435\u043D\u043D\u043E\u0433\u043E \u043D\u0430\u0431\u043E\u0440\u0430 Chickxel."
+        },
+        "tr": {
+          "name": "Orman",
+          "summary": "Chickxel\u0027in yerle\u015Fik setindeki Orman gradyan\u0131."
+        }
+      },
       "tags": [
         "gradient",
         "starter",
@@ -959,24 +1799,66 @@
       },
       "minAppVersion": "1.14.55",
       "package": {
-        "url": "packages/chickxel.gradients.forest-1.0.0.chickxel-asset",
-        "size": 2253,
-        "sha256": "1f1e421e10fede3764b34352a82592b9842bed710d5fd2cd54fbfc25f7a1f48c"
+        "url": "packages/chickxel.gradients.forest-1.0.1.chickxel-asset",
+        "size": 2803,
+        "sha256": "02dd45e657da485531e5a4e4463632c5b86a0bad51c6979d157c68704f0928fa"
       },
       "preview": {
-        "url": "previews/chickxel.gradients.forest-1.0.0.png",
+        "url": "previews/chickxel.gradients.forest-1.0.1.png",
         "size": 212,
         "sha256": "eb3c8437cfc9128a13a468dd1eab8435bbc67aa86c58c38586306987a89767cf"
       },
       "published": "2026-10-28",
-      "updated": "2026-10-28",
+      "updated": "2026-12-04",
       "review": "official"
     },
     {
       "id": "chickxel.gradients.grayscale",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "name": "Grayscale",
       "summary": "The Grayscale gradient from Chickxel\u0027s built-in set.",
+      "translations": {
+        "ko": {
+          "name": "\uD68C\uC0C9\uC870",
+          "summary": "Chickxel \uAE30\uBCF8 \uC138\uD2B8\uC758 \uD68C\uC0C9\uC870 \uADF8\uB77C\uB370\uC774\uC158\uC785\uB2C8\uB2E4."
+        },
+        "ja": {
+          "name": "\u30B0\u30EC\u30FC\u30B9\u30B1\u30FC\u30EB",
+          "summary": "Chickxel \u5185\u8535\u30BB\u30C3\u30C8\u306E\u300C\u30B0\u30EC\u30FC\u30B9\u30B1\u30FC\u30EB\u300D\u30B0\u30E9\u30C7\u30FC\u30B7\u30E7\u30F3\u3067\u3059\u3002"
+        },
+        "zh-Hans": {
+          "name": "\u7070\u5EA6",
+          "summary": "Chickxel \u5185\u7F6E\u7684\u201C\u7070\u5EA6\u201D\u6E10\u53D8\u3002"
+        },
+        "zh-Hant": {
+          "name": "\u7070\u968E",
+          "summary": "Chickxel \u5167\u5EFA\u7D44\u5408\u4E2D\u7684\u300C\u7070\u968E\u300D\u6F38\u5C64\u3002"
+        },
+        "es": {
+          "name": "Escala de grises",
+          "summary": "El degradado Escala de grises del conjunto integrado de Chickxel."
+        },
+        "fr": {
+          "name": "Niveaux de gris",
+          "summary": "Le d\u00E9grad\u00E9 Niveaux de gris du jeu int\u00E9gr\u00E9 de Chickxel."
+        },
+        "de": {
+          "name": "Graustufen",
+          "summary": "Der Verlauf \u201EGraustufen\u201C aus dem integrierten Chickxel-Set."
+        },
+        "pt-BR": {
+          "name": "Escala de cinza",
+          "summary": "O gradiente Escala de Cinza do conjunto embutido do Chickxel."
+        },
+        "ru": {
+          "name": "\u041E\u0442\u0442\u0435\u043D\u043A\u0438 \u0441\u0435\u0440\u043E\u0433\u043E",
+          "summary": "\u0413\u0440\u0430\u0434\u0438\u0435\u043D\u0442 \u00AB\u041E\u0442\u0442\u0435\u043D\u043A\u0438 \u0441\u0435\u0440\u043E\u0433\u043E\u00BB \u0438\u0437 \u0432\u0441\u0442\u0440\u043E\u0435\u043D\u043D\u043E\u0433\u043E \u043D\u0430\u0431\u043E\u0440\u0430 Chickxel."
+        },
+        "tr": {
+          "name": "Gri tonlama",
+          "summary": "Chickxel\u0027in yerle\u015Fik setindeki Gri Tonlama gradyan\u0131."
+        }
+      },
       "tags": [
         "gradient",
         "starter",
@@ -993,24 +1875,66 @@
       },
       "minAppVersion": "1.14.55",
       "package": {
-        "url": "packages/chickxel.gradients.grayscale-1.0.0.chickxel-asset",
-        "size": 2151,
-        "sha256": "b546d123123faa6516ff46366dc58b9f15391f5ba04f5a71e12e8b8aeeab40f8"
+        "url": "packages/chickxel.gradients.grayscale-1.0.1.chickxel-asset",
+        "size": 2758,
+        "sha256": "7da6c260a977a6d95848acbe5756544a5afaba634575c9247a46e43fee5a87a8"
       },
       "preview": {
-        "url": "previews/chickxel.gradients.grayscale-1.0.0.png",
+        "url": "previews/chickxel.gradients.grayscale-1.0.1.png",
         "size": 119,
         "sha256": "1256107deafa816955fe2b9a62a3127be7033412d808b3e360ccff68bb0c20fc"
       },
       "published": "2026-10-28",
-      "updated": "2026-10-28",
+      "updated": "2026-12-04",
       "review": "official"
     },
     {
       "id": "chickxel.gradients.ocean",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "name": "Ocean",
       "summary": "The Ocean gradient from Chickxel\u0027s built-in set.",
+      "translations": {
+        "ko": {
+          "name": "\uBC14\uB2E4",
+          "summary": "Chickxel \uAE30\uBCF8 \uC138\uD2B8\uC758 \uBC14\uB2E4 \uADF8\uB77C\uB370\uC774\uC158\uC785\uB2C8\uB2E4."
+        },
+        "ja": {
+          "name": "\u6D77",
+          "summary": "Chickxel \u5185\u8535\u30BB\u30C3\u30C8\u306E\u300C\u6D77\u300D\u30B0\u30E9\u30C7\u30FC\u30B7\u30E7\u30F3\u3067\u3059\u3002"
+        },
+        "zh-Hans": {
+          "name": "\u6D77\u6D0B",
+          "summary": "Chickxel \u5185\u7F6E\u7684\u201C\u6D77\u6D0B\u201D\u6E10\u53D8\u3002"
+        },
+        "zh-Hant": {
+          "name": "\u6D77\u6D0B",
+          "summary": "Chickxel \u5167\u5EFA\u7D44\u5408\u4E2D\u7684\u300C\u6D77\u6D0B\u300D\u6F38\u5C64\u3002"
+        },
+        "es": {
+          "name": "Oc\u00E9ano",
+          "summary": "El degradado Oc\u00E9ano del conjunto integrado de Chickxel."
+        },
+        "fr": {
+          "name": "Oc\u00E9an",
+          "summary": "Le d\u00E9grad\u00E9 Oc\u00E9an du jeu int\u00E9gr\u00E9 de Chickxel."
+        },
+        "de": {
+          "name": "Ozean",
+          "summary": "Der Verlauf \u201EOzean\u201C aus dem integrierten Chickxel-Set."
+        },
+        "pt-BR": {
+          "name": "Oceano",
+          "summary": "O gradiente Oceano do conjunto embutido do Chickxel."
+        },
+        "ru": {
+          "name": "\u041E\u043A\u0435\u0430\u043D",
+          "summary": "\u0413\u0440\u0430\u0434\u0438\u0435\u043D\u0442 \u00AB\u041E\u043A\u0435\u0430\u043D\u00BB \u0438\u0437 \u0432\u0441\u0442\u0440\u043E\u0435\u043D\u043D\u043E\u0433\u043E \u043D\u0430\u0431\u043E\u0440\u0430 Chickxel."
+        },
+        "tr": {
+          "name": "Okyanus",
+          "summary": "Chickxel\u0027in yerle\u015Fik setindeki Okyanus gradyan\u0131."
+        }
+      },
       "tags": [
         "gradient",
         "starter",
@@ -1027,24 +1951,66 @@
       },
       "minAppVersion": "1.14.55",
       "package": {
-        "url": "packages/chickxel.gradients.ocean-1.0.0.chickxel-asset",
-        "size": 2254,
-        "sha256": "0ec4df938fa455965a66924343faabdba1ab0a5c8c83ddf08bb025e32e568f03"
+        "url": "packages/chickxel.gradients.ocean-1.0.1.chickxel-asset",
+        "size": 2796,
+        "sha256": "2ff3ab441dea2b814e7a490bd94021fe25d3777ffc74141bb44f69288024e47a"
       },
       "preview": {
-        "url": "previews/chickxel.gradients.ocean-1.0.0.png",
+        "url": "previews/chickxel.gradients.ocean-1.0.1.png",
         "size": 224,
         "sha256": "28c946bdbd8b5aab45c1d9db50fe7ee5cd69b38709045e0e1b59324b11d2a033"
       },
       "published": "2026-10-28",
-      "updated": "2026-10-28",
+      "updated": "2026-12-04",
       "review": "official"
     },
     {
       "id": "chickxel.gradients.rainbow",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "name": "Rainbow",
       "summary": "The Rainbow gradient from Chickxel\u0027s built-in set.",
+      "translations": {
+        "ko": {
+          "name": "\uBB34\uC9C0\uAC1C",
+          "summary": "Chickxel \uAE30\uBCF8 \uC138\uD2B8\uC758 \uBB34\uC9C0\uAC1C \uADF8\uB77C\uB370\uC774\uC158\uC785\uB2C8\uB2E4."
+        },
+        "ja": {
+          "name": "\u8679",
+          "summary": "Chickxel \u5185\u8535\u30BB\u30C3\u30C8\u306E\u300C\u8679\u300D\u30B0\u30E9\u30C7\u30FC\u30B7\u30E7\u30F3\u3067\u3059\u3002"
+        },
+        "zh-Hans": {
+          "name": "\u5F69\u8679",
+          "summary": "Chickxel \u5185\u7F6E\u7684\u201C\u5F69\u8679\u201D\u6E10\u53D8\u3002"
+        },
+        "zh-Hant": {
+          "name": "\u5F69\u8679",
+          "summary": "Chickxel \u5167\u5EFA\u7D44\u5408\u4E2D\u7684\u300C\u5F69\u8679\u300D\u6F38\u5C64\u3002"
+        },
+        "es": {
+          "name": "Arco\u00EDris",
+          "summary": "El degradado Arco\u00EDris del conjunto integrado de Chickxel."
+        },
+        "fr": {
+          "name": "Arc-en-ciel",
+          "summary": "Le d\u00E9grad\u00E9 Arc-en-ciel du jeu int\u00E9gr\u00E9 de Chickxel."
+        },
+        "de": {
+          "name": "Regenbogen",
+          "summary": "Der Verlauf \u201ERegenbogen\u201C aus dem integrierten Chickxel-Set."
+        },
+        "pt-BR": {
+          "name": "Arco-\u00EDris",
+          "summary": "O gradiente Arco-\u00EDris do conjunto embutido do Chickxel."
+        },
+        "ru": {
+          "name": "\u0420\u0430\u0434\u0443\u0433\u0430",
+          "summary": "\u0413\u0440\u0430\u0434\u0438\u0435\u043D\u0442 \u00AB\u0420\u0430\u0434\u0443\u0433\u0430\u00BB \u0438\u0437 \u0432\u0441\u0442\u0440\u043E\u0435\u043D\u043D\u043E\u0433\u043E \u043D\u0430\u0431\u043E\u0440\u0430 Chickxel."
+        },
+        "tr": {
+          "name": "G\u00F6kku\u015Fa\u011F\u0131",
+          "summary": "Chickxel\u0027in yerle\u015Fik setindeki G\u00F6kku\u015Fa\u011F\u0131 gradyan\u0131."
+        }
+      },
       "tags": [
         "gradient",
         "starter",
@@ -1061,24 +2027,66 @@
       },
       "minAppVersion": "1.14.55",
       "package": {
-        "url": "packages/chickxel.gradients.rainbow-1.0.0.chickxel-asset",
-        "size": 2388,
-        "sha256": "122b1aa2bc9b991aa681dc5b5022e6ec585fb9477bbdaecdce76d1b80a4b097d"
+        "url": "packages/chickxel.gradients.rainbow-1.0.1.chickxel-asset",
+        "size": 2971,
+        "sha256": "761ee122c12760418144aa65960e192d1b48416d0980b671a6c4447dfeb396e4"
       },
       "preview": {
-        "url": "previews/chickxel.gradients.rainbow-1.0.0.png",
+        "url": "previews/chickxel.gradients.rainbow-1.0.1.png",
         "size": 326,
         "sha256": "00f0b5659021916059b510436ad630d3cecdf34782e419898a9df699d83ffe2a"
       },
       "published": "2026-10-28",
-      "updated": "2026-10-28",
+      "updated": "2026-12-04",
       "review": "official"
     },
     {
       "id": "chickxel.gradients.repeating-rainbow",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "name": "Repeating Rainbow",
       "summary": "The Repeating Rainbow gradient from Chickxel\u0027s built-in set.",
+      "translations": {
+        "ko": {
+          "name": "\uBC18\uBCF5 \uBB34\uC9C0\uAC1C",
+          "summary": "Chickxel \uAE30\uBCF8 \uC138\uD2B8\uC758 \uBC18\uBCF5 \uBB34\uC9C0\uAC1C \uADF8\uB77C\uB370\uC774\uC158\uC785\uB2C8\uB2E4."
+        },
+        "ja": {
+          "name": "\u7E70\u308A\u8FD4\u3057\u8679",
+          "summary": "Chickxel \u5185\u8535\u30BB\u30C3\u30C8\u306E\u300C\u7E70\u308A\u8FD4\u3057\u8679\u300D\u30B0\u30E9\u30C7\u30FC\u30B7\u30E7\u30F3\u3067\u3059\u3002"
+        },
+        "zh-Hans": {
+          "name": "\u91CD\u590D\u5F69\u8679",
+          "summary": "Chickxel \u5185\u7F6E\u7684\u201C\u91CD\u590D\u5F69\u8679\u201D\u6E10\u53D8\u3002"
+        },
+        "zh-Hant": {
+          "name": "\u91CD\u8907\u5F69\u8679",
+          "summary": "Chickxel \u5167\u5EFA\u7D44\u5408\u4E2D\u7684\u300C\u91CD\u8907\u5F69\u8679\u300D\u6F38\u5C64\u3002"
+        },
+        "es": {
+          "name": "Arco\u00EDris repetido",
+          "summary": "El degradado Arco\u00EDris repetido del conjunto integrado de Chickxel."
+        },
+        "fr": {
+          "name": "Arc-en-ciel r\u00E9p\u00E9t\u00E9",
+          "summary": "Le d\u00E9grad\u00E9 Arc-en-ciel r\u00E9p\u00E9t\u00E9 du jeu int\u00E9gr\u00E9 de Chickxel."
+        },
+        "de": {
+          "name": "Wiederholter Regenbogen",
+          "summary": "Der Verlauf \u201EWiederholter Regenbogen\u201C aus dem integrierten Chickxel-Set."
+        },
+        "pt-BR": {
+          "name": "Arco-\u00EDris Repetido",
+          "summary": "O gradiente Arco-\u00EDris Repetido do conjunto embutido do Chickxel."
+        },
+        "ru": {
+          "name": "\u041F\u043E\u0432\u0442\u043E\u0440\u044F\u044E\u0449\u0430\u044F\u0441\u044F \u0440\u0430\u0434\u0443\u0433\u0430",
+          "summary": "\u0413\u0440\u0430\u0434\u0438\u0435\u043D\u0442 \u00AB\u041F\u043E\u0432\u0442\u043E\u0440\u044F\u044E\u0449\u0430\u044F\u0441\u044F \u0440\u0430\u0434\u0443\u0433\u0430\u00BB \u0438\u0437 \u0432\u0441\u0442\u0440\u043E\u0435\u043D\u043D\u043E\u0433\u043E \u043D\u0430\u0431\u043E\u0440\u0430 Chickxel."
+        },
+        "tr": {
+          "name": "Tekrarlayan G\u00F6kku\u015Fa\u011F\u0131",
+          "summary": "Chickxel\u0027in yerle\u015Fik setindeki Tekrarlayan G\u00F6kku\u015Fa\u011F\u0131 gradyan\u0131."
+        }
+      },
       "tags": [
         "gradient",
         "starter",
@@ -1095,24 +2103,66 @@
       },
       "minAppVersion": "1.14.55",
       "package": {
-        "url": "packages/chickxel.gradients.repeating-rainbow-1.0.0.chickxel-asset",
-        "size": 2492,
-        "sha256": "9c86fcfc8da1ea149e099db278c80ced5a19c62565e3a56672c4c50b93db7f98"
+        "url": "packages/chickxel.gradients.repeating-rainbow-1.0.1.chickxel-asset",
+        "size": 3158,
+        "sha256": "7362c0089e9aba4a6abd7ab4b210af941bdd142c9633e5a18b8e1b1bd5accee0"
       },
       "preview": {
-        "url": "previews/chickxel.gradients.repeating-rainbow-1.0.0.png",
+        "url": "previews/chickxel.gradients.repeating-rainbow-1.0.1.png",
         "size": 346,
         "sha256": "ed5843ef27f8ba23e1bcdd225d2e143b917ed92899473aea3e17b6d119b7ee45"
       },
       "published": "2026-10-28",
-      "updated": "2026-10-28",
+      "updated": "2026-12-04",
       "review": "official"
     },
     {
       "id": "chickxel.gradients.sunset",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "name": "Sunset",
       "summary": "The Sunset gradient from Chickxel\u0027s built-in set.",
+      "translations": {
+        "ko": {
+          "name": "\uB178\uC744",
+          "summary": "Chickxel \uAE30\uBCF8 \uC138\uD2B8\uC758 \uB178\uC744 \uADF8\uB77C\uB370\uC774\uC158\uC785\uB2C8\uB2E4."
+        },
+        "ja": {
+          "name": "\u5915\u713C\u3051",
+          "summary": "Chickxel \u5185\u8535\u30BB\u30C3\u30C8\u306E\u300C\u5915\u713C\u3051\u300D\u30B0\u30E9\u30C7\u30FC\u30B7\u30E7\u30F3\u3067\u3059\u3002"
+        },
+        "zh-Hans": {
+          "name": "\u65E5\u843D",
+          "summary": "Chickxel \u5185\u7F6E\u7684\u201C\u65E5\u843D\u201D\u6E10\u53D8\u3002"
+        },
+        "zh-Hant": {
+          "name": "\u5915\u967D",
+          "summary": "Chickxel \u5167\u5EFA\u7D44\u5408\u4E2D\u7684\u300C\u5915\u967D\u300D\u6F38\u5C64\u3002"
+        },
+        "es": {
+          "name": "Atardecer",
+          "summary": "El degradado Atardecer del conjunto integrado de Chickxel."
+        },
+        "fr": {
+          "name": "Coucher de soleil",
+          "summary": "Le d\u00E9grad\u00E9 Coucher de soleil du jeu int\u00E9gr\u00E9 de Chickxel."
+        },
+        "de": {
+          "name": "Sonnenuntergang",
+          "summary": "Der Verlauf \u201ESonnenuntergang\u201C aus dem integrierten Chickxel-Set."
+        },
+        "pt-BR": {
+          "name": "P\u00F4r do Sol",
+          "summary": "O gradiente P\u00F4r do Sol do conjunto embutido do Chickxel."
+        },
+        "ru": {
+          "name": "\u0417\u0430\u043A\u0430\u0442",
+          "summary": "\u0413\u0440\u0430\u0434\u0438\u0435\u043D\u0442 \u00AB\u0417\u0430\u043A\u0430\u0442\u00BB \u0438\u0437 \u0432\u0441\u0442\u0440\u043E\u0435\u043D\u043D\u043E\u0433\u043E \u043D\u0430\u0431\u043E\u0440\u0430 Chickxel."
+        },
+        "tr": {
+          "name": "G\u00FCn Bat\u0131m\u0131",
+          "summary": "Chickxel\u0027in yerle\u015Fik setindeki G\u00FCn Bat\u0131m\u0131 gradyan\u0131."
+        }
+      },
       "tags": [
         "gradient",
         "starter",
@@ -1129,24 +2179,66 @@
       },
       "minAppVersion": "1.14.55",
       "package": {
-        "url": "packages/chickxel.gradients.sunset-1.0.0.chickxel-asset",
-        "size": 2276,
-        "sha256": "6d61fee3cc41a1edbd8e6114aadcb2642322b5e23c2241b79c558164843cc9dd"
+        "url": "packages/chickxel.gradients.sunset-1.0.1.chickxel-asset",
+        "size": 2877,
+        "sha256": "faedec10c728fce8356f21c3987494da34508383745dd429fdcdef99c0169cde"
       },
       "preview": {
-        "url": "previews/chickxel.gradients.sunset-1.0.0.png",
+        "url": "previews/chickxel.gradients.sunset-1.0.1.png",
         "size": 238,
         "sha256": "f5bc8c10926df975d97493495acbbc0cf6135ee6da61d28d4df39b312b8f7066"
       },
       "published": "2026-10-28",
-      "updated": "2026-10-28",
+      "updated": "2026-12-04",
       "review": "official"
     },
     {
       "id": "chickxel.gradients.transparent-fade",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "name": "Transparent Fade",
       "summary": "The Transparent Fade gradient from Chickxel\u0027s built-in set.",
+      "translations": {
+        "ko": {
+          "name": "\uD22C\uBA85 \uD398\uC774\uB4DC",
+          "summary": "Chickxel \uAE30\uBCF8 \uC138\uD2B8\uC758 \uD22C\uBA85 \uD398\uC774\uB4DC \uADF8\uB77C\uB370\uC774\uC158\uC785\uB2C8\uB2E4."
+        },
+        "ja": {
+          "name": "\u900F\u660E\u30D5\u30A7\u30FC\u30C9",
+          "summary": "Chickxel \u5185\u8535\u30BB\u30C3\u30C8\u306E\u300C\u900F\u660E\u30D5\u30A7\u30FC\u30C9\u300D\u30B0\u30E9\u30C7\u30FC\u30B7\u30E7\u30F3\u3067\u3059\u3002"
+        },
+        "zh-Hans": {
+          "name": "\u900F\u660E\u6E10\u9690",
+          "summary": "Chickxel \u5185\u7F6E\u7684\u201C\u900F\u660E\u6E10\u9690\u201D\u6E10\u53D8\u3002"
+        },
+        "zh-Hant": {
+          "name": "\u900F\u660E\u6DE1\u51FA",
+          "summary": "Chickxel \u5167\u5EFA\u7D44\u5408\u4E2D\u7684\u300C\u900F\u660E\u6DE1\u51FA\u300D\u6F38\u5C64\u3002"
+        },
+        "es": {
+          "name": "Desvanecido transparente",
+          "summary": "El degradado Desvanecido transparente del conjunto integrado de Chickxel."
+        },
+        "fr": {
+          "name": "Fondu transparent",
+          "summary": "Le d\u00E9grad\u00E9 Fondu transparent du jeu int\u00E9gr\u00E9 de Chickxel."
+        },
+        "de": {
+          "name": "Transparentes Ausblenden",
+          "summary": "Der Verlauf \u201ETransparentes Ausblenden\u201C aus dem integrierten Chickxel-Set."
+        },
+        "pt-BR": {
+          "name": "Esmaecer para Transparente",
+          "summary": "O gradiente Esmaecer para Transparente do conjunto embutido do Chickxel."
+        },
+        "ru": {
+          "name": "\u041F\u0440\u043E\u0437\u0440\u0430\u0447\u043D\u043E\u0435 \u0437\u0430\u0442\u0443\u0445\u0430\u043D\u0438\u0435",
+          "summary": "\u0413\u0440\u0430\u0434\u0438\u0435\u043D\u0442 \u00AB\u041F\u0440\u043E\u0437\u0440\u0430\u0447\u043D\u043E\u0435 \u0437\u0430\u0442\u0443\u0445\u0430\u043D\u0438\u0435\u00BB \u0438\u0437 \u0432\u0441\u0442\u0440\u043E\u0435\u043D\u043D\u043E\u0433\u043E \u043D\u0430\u0431\u043E\u0440\u0430 Chickxel."
+        },
+        "tr": {
+          "name": "Saydam Solma",
+          "summary": "Chickxel\u0027in yerle\u015Fik setindeki Saydam Solma gradyan\u0131."
+        }
+      },
       "tags": [
         "gradient",
         "starter",
@@ -1163,17 +2255,17 @@
       },
       "minAppVersion": "1.14.55",
       "package": {
-        "url": "packages/chickxel.gradients.transparent-fade-1.0.0.chickxel-asset",
-        "size": 2199,
-        "sha256": "1ebb2a811e484dac8594068b8667a7d84e7bc81a9cbc455f8d46be46568e30c3"
+        "url": "packages/chickxel.gradients.transparent-fade-1.0.1.chickxel-asset",
+        "size": 2834,
+        "sha256": "0f23196100b1558376162282cd676819c0d9b7b4503a92a6af1db9d7f1cfdefd"
       },
       "preview": {
-        "url": "previews/chickxel.gradients.transparent-fade-1.0.0.png",
+        "url": "previews/chickxel.gradients.transparent-fade-1.0.1.png",
         "size": 120,
         "sha256": "723009964914de4d7da700a42b51a5a2604e47af0134f43b219ea1a8de2575ea"
       },
       "published": "2026-10-28",
-      "updated": "2026-10-28",
+      "updated": "2026-12-04",
       "review": "official"
     }
   ]

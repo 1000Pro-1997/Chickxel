@@ -1,0 +1,2966 @@
+{
+  "chickxel.shapes.autumn-leaves": {
+    "ja": {
+      "name": "紅葉",
+      "summary": "落ち葉の地面や木用のオレンジ・赤・黄の紅葉。"
+    },
+    "zh-Hans": {
+      "name": "秋叶",
+      "summary": "橙、红、黄色的秋叶，适合落叶地面和树木。"
+    },
+    "zh-Hant": {
+      "name": "秋葉",
+      "summary": "橙、紅與黃色的秋葉，適合落葉地面與樹木。"
+    },
+    "es": {
+      "name": "Hojas de otoño",
+      "summary": "Hojas de otoño naranjas, rojas y amarillas para suelos con hojarasca y árboles."
+    },
+    "fr": {
+      "name": "Feuilles d'automne",
+      "summary": "Feuilles d'automne orange, rouges et jaunes pour sols jonchés de feuilles et arbres."
+    },
+    "de": {
+      "name": "Herbstlaub",
+      "summary": "Orange, rote und gelbe Herbstblätter für laubbedeckten Boden und Bäume."
+    },
+    "pt-BR": {
+      "name": "Folhas de Outono",
+      "summary": "Folhas de outono laranja, vermelhas e amarelas para chão de folhas caídas e árvores."
+    },
+    "ru": {
+      "name": "Осенние листья",
+      "summary": "Оранжевые, красные и жёлтые осенние листья для опавшей листвы и деревьев."
+    },
+    "tr": {
+      "name": "Sonbahar Yaprakları",
+      "summary": "Yaprak dökülmüş zemin ve ağaçlar için turuncu, kırmızı ve sarı sonbahar yaprakları."
+    }
+  },
+  "chickxel.shapes.barrels-and-sacks": {
+    "ja": {
+      "name": "樽と袋",
+      "summary": "立てた樽・寝かせた樽・小樽、雨水樽、満杯・開いた・へたった穀物袋と小麦粉袋、陶器の壺と瓶、水桶。村や RPG の場面に。"
+    },
+    "zh-Hans": {
+      "name": "木桶与麻袋",
+      "summary": "立着、躺着的木桶和小酒桶、雨水桶，装满、敞开或瘫软的谷物和面粉袋，陶罐和陶坛，以及水桶，适合村庄和 RPG 场景。"
+    },
+    "zh-Hant": {
+      "name": "木桶與麻袋",
+      "summary": "站立、橫躺的木桶與小酒桶、雨水桶、裝滿、打開或塌下的穀物與麵粉袋、陶罐與陶甕，以及水桶，適合村莊與 RPG 場景。"
+    },
+    "es": {
+      "name": "Barriles y sacos",
+      "summary": "Barriles de madera de pie, tumbados y un barrilito, un barril de lluvia, sacos de grano y harina llenos, abiertos o caídos, vasijas y jarras de barro y un cubo para escenas de RPG."
+    },
+    "fr": {
+      "name": "Tonneaux et sacs",
+      "summary": "Tonneaux debout, couchés, petit fût, récupérateur d'eau, sacs de grain et farine pleins, ouverts ou affaissés, pots, jarres et seau d'eau pour villages et RPG."
+    },
+    "de": {
+      "name": "Fässer & Säcke",
+      "summary": "Stehende und liegende Holzfässer, ein Fässchen, eine Regentonne, volle, offene oder eingesunkene Getreide- und Mehlsäcke, Tonkrüge und ein Wassereimer für Dorf- und RPG-Szenen."
+    },
+    "pt-BR": {
+      "name": "Barris e Sacos",
+      "summary": "Barris de madeira em pé, deitados e como barrilete, um barril de chuva, sacos de grãos e farinha cheios, abertos ou caídos, potes de barro e um balde d'água para cenas de vila e RPG."
+    },
+    "ru": {
+      "name": "Бочки и мешки",
+      "summary": "Деревянные бочки стоя и лёжа, бочонок, бочка для дождевой воды, мешки с зерном и мукой (полные, открытые, осевшие), глиняные горшки и кувшины и ведро для деревень и RPG."
+    },
+    "tr": {
+      "name": "Fıçılar ve Çuvallar",
+      "summary": "Dik, yatık ve küçük ahşap fıçılar, yağmur fıçısı, dolu, açık veya çökmüş tahıl ve un çuvalları, kil çömlekler ve kavanozlar ve su kovası; köy ve RYO sahneleri için."
+    }
+  },
+  "chickxel.shapes.bones-and-skulls": {
+    "ja": {
+      "name": "骨とドクロ",
+      "summary": "正面と斜めから見たドクロ、1 本の骨と交差した骨、ドクロのある骨の山、肋骨、角のある動物の頭骨、折れた骨。ダンジョンの床に。"
+    },
+    "zh-Hans": {
+      "name": "骨头与头骨",
+      "summary": "正面和四分之三视角的头骨，单根和交叉的骨头，带头骨的骨堆、肋骨架、带角的动物头骨和碎骨，适合地牢地面。"
+    },
+    "zh-Hant": {
+      "name": "骨頭與骷髏",
+      "summary": "正面與四分之三側面的骷髏頭、單根與交叉骨頭、有骷髏頭的骨堆、肋骨架、有角動物頭骨與碎骨，適合地城地面。"
+    },
+    "es": {
+      "name": "Huesos y calaveras",
+      "summary": "Calaveras de frente y de tres cuartos, huesos sueltos y cruzados, un montón de huesos con calavera, una caja torácica, un cráneo con cuernos y huesos rotos para mazmorras."
+    },
+    "fr": {
+      "name": "Os et crânes",
+      "summary": "Crânes de face et de trois quarts, os seuls et croisés, un tas d'os avec crâne, une cage thoracique, un crâne d'animal cornu et des os brisés pour sols de donjon."
+    },
+    "de": {
+      "name": "Knochen & Schädel",
+      "summary": "Schädel von vorn und schräg, einzelne und gekreuzte Knochen, ein Knochenhaufen mit Schädel, ein Brustkorb, ein gehörnter Tierschädel und Knochenbruch für Dungeonböden."
+    },
+    "pt-BR": {
+      "name": "Ossos e Caveiras",
+      "summary": "Caveiras de frente e de três quartos, ossos avulsos e cruzados, uma pilha de ossos com caveira, uma caixa torácica, um crânio de animal com chifres e ossos quebrados para masmorras."
+    },
+    "ru": {
+      "name": "Кости и черепа",
+      "summary": "Черепа анфас и в три четверти, одиночные и скрещённые кости, куча костей с черепом, грудная клетка, рогатый череп животного и обломки костей для полов подземелий."
+    },
+    "tr": {
+      "name": "Kemikler ve Kafatasları",
+      "summary": "Önden ve dörtte üç açıdan kafatasları, tek ve çapraz kemikler, kafataslı kemik yığını, göğüs kafesi, boynuzlu hayvan kafatası ve kırık kemikler; zindan zeminleri için."
+    }
+  },
+  "chickxel.shapes.book-stacks": {
+    "ja": {
+      "name": "本の山",
+      "summary": "横から見た平置きの本。1 冊または 2〜6 冊の積み重ねで、小口や背の面、色・厚さ・ずれがさまざま。机や図書館に。"
+    },
+    "zh-Hans": {
+      "name": "书堆",
+      "summary": "从侧面看的平放书本，单本或两到六本堆叠，书口或书脊朝外，颜色、厚度和错位各异，适合书桌和图书馆。"
+    },
+    "zh-Hant": {
+      "name": "書堆",
+      "summary": "從側面看平放的書，單本或疊二到六本，書口或書背朝外，顏色、厚度與錯位各異，適合書桌與圖書館。"
+    },
+    "es": {
+      "name": "Pilas de libros",
+      "summary": "Libros tumbados vistos de lado, solos o en pilas de dos a seis, con cantos o lomos de colores, grosores y desplazamientos variados para escritorios y bibliotecas."
+    },
+    "fr": {
+      "name": "Piles de livres",
+      "summary": "Livres à plat vus de côté, seuls ou empilés de deux à six, tranche ou dos visibles, couleurs, épaisseurs et décalages variés, pour bureaux et bibliothèques."
+    },
+    "de": {
+      "name": "Bücherstapel",
+      "summary": "Liegende Bücher von der Seite, einzeln oder 2 bis 6 hoch gestapelt, mit Schnitt- oder Rückenseite in vielen Farben, Stärken und Versätzen für Tische und Bibliotheken."
+    },
+    "pt-BR": {
+      "name": "Pilhas de Livros",
+      "summary": "Livros deitados vistos de lado, avulsos ou empilhados de dois a seis, com bordas de página ou lombadas em cores, espessuras e deslocamentos variados para mesas e bibliotecas."
+    },
+    "ru": {
+      "name": "Стопки книг",
+      "summary": "Лежащие книги сбоку, по одной или стопками от двух до шести, с обрезом или корешком разных цветов, толщины и сдвига для столов и библиотек."
+    },
+    "tr": {
+      "name": "Kitap Yığınları",
+      "summary": "Yandan görülen yatay kitaplar, tek veya ikiden altıya üst üste; farklı renk, kalınlık ve kaymalarla sayfa kenarı ya da sırt yüzleri; masalar ve kütüphaneler için."
+    }
+  },
+  "chickxel.shapes.bubbles": {
+    "ja": {
+      "name": "シャボン玉",
+      "summary": "6 サイズのシャボン玉：水色の縁、透明な内側、白い光沢。"
+    },
+    "zh-Hans": {
+      "name": "泡泡",
+      "summary": "六种尺寸的肥皂泡：浅蓝色边缘、透明内部和白色高光。"
+    },
+    "zh-Hant": {
+      "name": "泡泡",
+      "summary": "六種尺寸的肥皂泡：淡藍色邊緣、透明內部與白色反光。"
+    },
+    "es": {
+      "name": "Burbujas",
+      "summary": "Pompas de jabón en seis tamaños: borde azul claro, interior transparente y un brillo blanco."
+    },
+    "fr": {
+      "name": "Bulles",
+      "summary": "Bulles de savon en six tailles : bord bleu clair, intérieur transparent et reflet blanc."
+    },
+    "de": {
+      "name": "Seifenblasen",
+      "summary": "Seifenblasen in sechs Größen: hellblauer Rand, klares Inneres und weißer Glanzpunkt."
+    },
+    "pt-BR": {
+      "name": "Bolhas",
+      "summary": "Bolhas de sabão em seis tamanhos: borda azul-clara, interior transparente e reflexo branco."
+    },
+    "ru": {
+      "name": "Пузыри",
+      "summary": "Мыльные пузыри шести размеров: голубой ободок, прозрачная середина и белый блик."
+    },
+    "tr": {
+      "name": "Baloncuklar",
+      "summary": "Altı boyutta sabun köpüğü: açık mavi kenar, saydam iç ve beyaz parıltı."
+    }
+  },
+  "chickxel.shapes.bunting-flags": {
+    "ja": {
+      "name": "ガーランド旗",
+      "summary": "ゆるくたわんだ紐に色とりどりの三角旗を付けたパーティー用ガーランド。縞・帯・水玉柄も。横にドラッグして飾り付けできます。"
+    },
+    "zh-Hans": {
+      "name": "彩旗",
+      "summary": "挂在微微下垂的绳子上的派对彩旗，多色三角旗，部分带条纹、色带或圆点；横向拖动即可挂起节日彩旗串。"
+    },
+    "zh-Hant": {
+      "name": "三角旗串",
+      "summary": "在微微下垂的繩上、多種顏色的三角派對旗，部分有條紋、色帶或圓點；橫向拖曳即可掛上喜慶旗串。"
+    },
+    "es": {
+      "name": "Banderines",
+      "summary": "Banderines de fiesta en un cordel algo caído con triángulos de muchos colores, algunos a rayas, con bandas o puntos; arrastra en horizontal para colgar una guirnalda."
+    },
+    "fr": {
+      "name": "Fanions",
+      "summary": "Guirlande de fanions triangulaires multicolores sur une ficelle légèrement tombante, certains rayés, à bandes ou à pois ; glissez latéralement pour la suspendre."
+    },
+    "de": {
+      "name": "Wimpelketten",
+      "summary": "Partywimpel an leicht durchhängender Schnur mit Dreieckswimpeln in vielen Farben, teils gestreift oder gepunktet; seitlich ziehen für eine festliche Girlande."
+    },
+    "pt-BR": {
+      "name": "Bandeirinhas",
+      "summary": "Bandeirinhas de festa num cordão levemente caído com flâmulas triangulares de várias cores, algumas listradas, com faixas ou bolinhas; arraste de lado para pendurar um varal festivo."
+    },
+    "ru": {
+      "name": "Праздничные флажки",
+      "summary": "Праздничная гирлянда флажков на слегка провисающей нити с треугольными флажками разных цветов, в полоску и в горошек; тяните вбок, чтобы повесить гирлянду."
+    },
+    "tr": {
+      "name": "Flama Bayraklar",
+      "summary": "Hafifçe sarkan ip üzerinde birçok renkte, bazıları çizgili veya puantiyeli üçgen flamalar; şenlik süsü asmak için yana sürükleyin."
+    }
+  },
+  "chickxel.shapes.butterflies": {
+    "ja": {
+      "name": "蝶",
+      "summary": "羽を広げた大きな蝶。オオカバマダラのオレンジ、モルフォの青、黄、白、ピンクで、庭や草原に。"
+    },
+    "zh-Hans": {
+      "name": "蝴蝶",
+      "summary": "帝王蝶橙、大闪蝶蓝、黄、白、粉色的展翅大蝴蝶，适合花园和草地。"
+    },
+    "zh-Hant": {
+      "name": "蝴蝶",
+      "summary": "展翅的大蝴蝶，有帝王斑蝶橙、閃蝶藍、黃、白與粉紅色，適合花園與草地。"
+    },
+    "es": {
+      "name": "Mariposas",
+      "summary": "Mariposas grandes con alas abiertas en naranja monarca, azul morpho, amarillo, blanco y rosa para jardines y prados."
+    },
+    "fr": {
+      "name": "Papillons",
+      "summary": "Grands papillons aux ailes ouvertes : monarque orange, morpho bleu, jaunes, blancs et roses, pour jardins et prairies."
+    },
+    "de": {
+      "name": "Schmetterlinge",
+      "summary": "Große Schmetterlinge mit offenen Flügeln in Monarch-Orange, Morpho-Blau, Gelb, Weiß und Rosa für Gärten und Wiesen."
+    },
+    "pt-BR": {
+      "name": "Borboletas",
+      "summary": "Borboletas grandes de asas abertas em laranja-monarca, azul-morfo, amarelo, branco e rosa para jardins e campos."
+    },
+    "ru": {
+      "name": "Бабочки",
+      "summary": "Крупные бабочки с раскрытыми крыльями: оранжевые монархи, синие морфо, жёлтые, белые и розовые для садов и лугов."
+    },
+    "tr": {
+      "name": "Kelebekler",
+      "summary": "Bahçeler ve çayırlar için hükümdar turuncusu, morfo mavisi, sarı, beyaz ve pembe, kanatları açık büyük kelebekler."
+    }
+  },
+  "chickxel.shapes.cacti-desert-plants": {
+    "ja": {
+      "name": "サボテンと砂漠の植物",
+      "summary": "砂漠の風景：腕が 0〜3 本のサワロ、タルサボテンと花の咲くサボテン、ウチワサボテン、アガベとアロエ、回転草、砂漠の岩。"
+    },
+    "zh-Hans": {
+      "name": "仙人掌与沙漠植物",
+      "summary": "沙漠景物：零到三个分枝的巨柱仙人掌、桶形和开花仙人掌、仙人掌果、龙舌兰和芦荟、风滚草和沙漠岩石。"
+    },
+    "zh-Hant": {
+      "name": "仙人掌與沙漠植物",
+      "summary": "沙漠景物：零到三隻手臂的巨人柱、桶形與開花仙人掌、仙人掌果、龍舌蘭與蘆薈、風滾草與沙漠岩石。"
+    },
+    "es": {
+      "name": "Cactus y plantas del desierto",
+      "summary": "Paisaje desértico: saguaros de cero a tres brazos, cactus de barril y en flor, nopales, agave y aloe, plantas rodadoras y rocas del desierto."
+    },
+    "fr": {
+      "name": "Cactus et plantes du désert",
+      "summary": "Décor de désert : saguaros de zéro à trois bras, cactus tonneau et en fleurs, figuiers de Barbarie, agave et aloès, virevoltants et rochers."
+    },
+    "de": {
+      "name": "Kakteen & Wüstenpflanzen",
+      "summary": "Wüstenszenerie: Saguaros mit null bis drei Armen, Fass- und Blütenkakteen, Feigenkakteen, Agave und Aloe, Steppenläufer und Wüstenfelsen."
+    },
+    "pt-BR": {
+      "name": "Cactos e Plantas do Deserto",
+      "summary": "Cenário de deserto: saguaros com zero a três braços, cactos-barril e floridos, palmas, agave e babosa, plantas rolantes e rochas do deserto."
+    },
+    "ru": {
+      "name": "Кактусы и растения пустыни",
+      "summary": "Пустынный пейзаж: сагуаро с нулём–тремя ветвями, бочковидные и цветущие кактусы, опунции, агава и алоэ, перекати-поле и камни пустыни."
+    },
+    "tr": {
+      "name": "Kaktüsler ve Çöl Bitkileri",
+      "summary": "Çöl manzarası: sıfırdan üç kola saguarolar, fıçı ve çiçekli kaktüsler, frenk incirleri, agav ve aloe, yuvarlanan otlar ve çöl kayaları."
+    }
+  },
+  "chickxel.shapes.candies-and-sweets": {
+    "ja": {
+      "name": "キャンディとお菓子",
+      "summary": "両端ひねりのキャンディ、渦巻きキャンディ、砂糖がけのグミ、マカロン、ジェリービーンズ、スプリンクルドーナツ、半分むいた板チョコ。パーティーやお菓子屋に。"
+    },
+    "zh-Hans": {
+      "name": "糖果与甜点",
+      "summary": "扭结包装糖、漩涡棒棒糖、裹糖软糖、马卡龙、彩色糖豆、撒糖甜甜圈和半拆包装的巧克力，适合派对和糖果店。"
+    },
+    "zh-Hant": {
+      "name": "糖果與甜點",
+      "summary": "扭結包裝糖果、漩渦棒棒糖、裹糖軟糖、馬卡龍、雷根糖、彩糖甜甜圈與拆開一半的巧克力棒，適合派對與甜點店。"
+    },
+    "es": {
+      "name": "Caramelos y dulces",
+      "summary": "Caramelos envueltos, piruletas en espiral, gominolas azucaradas, macarons, gominolas de judía, donuts con virutas y una tableta de chocolate medio abierta para fiestas y tiendas."
+    },
+    "fr": {
+      "name": "Bonbons et friandises",
+      "summary": "Bonbons en papillote, sucettes tourbillon, boules de gomme, macarons, dragées, donuts à paillettes et une tablette de chocolat entamée pour fêtes et confiseries."
+    },
+    "de": {
+      "name": "Bonbons & Süßes",
+      "summary": "Bonbons, Spirallutscher, Gummidrops, Macarons, Jelly Beans, Streusel-Donuts und eine halb ausgepackte Schokoladentafel für Partys und Süßwarenläden."
+    },
+    "pt-BR": {
+      "name": "Doces e Guloseimas",
+      "summary": "Balas embrulhadas, pirulitos espirais, jujubas açucaradas, macarons, jelly beans, rosquinhas com granulado e uma barra de chocolate meio aberta para festas e docerias."
+    },
+    "ru": {
+      "name": "Конфеты и сладости",
+      "summary": "Конфеты в фантиках, леденцы-спирали, сахарные мармеладки, макаруны, драже, пончики с посыпкой и полуразвёрнутая шоколадка для праздников и кондитерских."
+    },
+    "tr": {
+      "name": "Şekerler ve Tatlılar",
+      "summary": "Bükme ambalajlı şekerler, sarmal lolipoplar, şekerli jelibonlar, makaronlar, fasulye şekerler, serpme süslü donutlar ve yarısı açılmış çikolata; partiler ve şekerciler için."
+    }
+  },
+  "chickxel.shapes.cardboard-boxes": {
+    "ja": {
+      "name": "段ボール箱（側面）",
+      "summary": "真横から描いたテープ留め段ボール箱：小〜大と縦長の箱、取っ手穴付きの側面、ワレモノ箱、開いた箱、積み重ね。"
+    },
+    "zh-Hans": {
+      "name": "纸箱（侧面）",
+      "summary": "从正侧面绘制的贴胶带纸箱：从小到大及高箱、带提手孔的侧板、易碎品箱、打开的箱子和堆叠款。"
+    },
+    "zh-Hant": {
+      "name": "紙箱（側面）",
+      "summary": "正側面繪製的封膠紙箱：小到大與高紙箱、有提把孔的側板、易碎品紙箱、打開的紙箱與堆疊。"
+    },
+    "es": {
+      "name": "Cajas de cartón (lateral)",
+      "summary": "Cajas de cartón con cinta vistas de lado: de pequeñas a grandes y altas, un lateral con asa, una caja frágil, una caja abierta y pilas."
+    },
+    "fr": {
+      "name": "Cartons (de côté)",
+      "summary": "Cartons scotchés vus de côté : du petit au grand et hauts, un côté avec poignée, un carton fragile, un carton ouvert et des piles."
+    },
+    "de": {
+      "name": "Kartons (Seite)",
+      "summary": "Zugeklebte Kartons direkt von der Seite: kleine bis große und hohe Kartons, eine Seite mit Griffloch, ein Zerbrechlich-Karton, ein offener Karton und Stapel."
+    },
+    "pt-BR": {
+      "name": "Caixas de Papelão (Lateral)",
+      "summary": "Caixas de papelão com fita vistas de lado: de pequenas a grandes e altas, um painel com alça vazada, uma caixa frágil, uma caixa aberta e pilhas."
+    },
+    "ru": {
+      "name": "Картонные коробки (сбоку)",
+      "summary": "Заклеенные картонные коробки строго сбоку: от маленьких до больших и высоких, бок с ручкой, хрупкий груз, открытая коробка и стопки."
+    },
+    "tr": {
+      "name": "Karton Kutular (Yan)",
+      "summary": "Doğrudan yandan çizilmiş bantlı karton kutular: küçükten büyüğe ve uzun kutular, tutma delikli yan panel, kırılacak eşya kutusu, açık kutu ve yığınlar."
+    }
+  },
+  "chickxel.shapes.cardboard-boxes-isometric": {
+    "ja": {
+      "name": "段ボール箱（アイソメトリック）",
+      "summary": "天面と 2 つの側面が見える 45 度アイソメトリックのテープ留め段ボール箱：複数サイズ、ワレモノ箱、開いた箱、積み重ね。"
+    },
+    "zh-Hans": {
+      "name": "纸箱（等距）",
+      "summary": "45 度等距视角、显示顶面和两个侧面的贴胶带纸箱：多种尺寸、易碎品箱、打开的箱子和堆叠款。"
+    },
+    "zh-Hant": {
+      "name": "紙箱（等角）",
+      "summary": "45 度等角視角、可見頂面與兩側的封膠紙箱：多種尺寸、易碎品紙箱、打開的紙箱與堆疊。"
+    },
+    "es": {
+      "name": "Cajas de cartón (isométricas)",
+      "summary": "Cajas de cartón con cinta en ángulo isométrico de 45 grados mostrando la tapa y dos lados: varios tamaños, una caja frágil, una caja abierta y pilas."
+    },
+    "fr": {
+      "name": "Cartons (isométrique)",
+      "summary": "Cartons scotchés à 45° isométrique montrant le dessus et deux côtés : plusieurs tailles, un carton fragile, un carton ouvert et des piles."
+    },
+    "de": {
+      "name": "Kartons (isometrisch)",
+      "summary": "Zugeklebte Kartons im 45°-Isometriewinkel mit Deckel und zwei Seiten: mehrere Größen, ein Zerbrechlich-Karton, ein offener Karton und Stapel."
+    },
+    "pt-BR": {
+      "name": "Caixas de Papelão (Isométrico)",
+      "summary": "Caixas de papelão com fita em ângulo isométrico de 45 graus mostrando o topo e dois lados: vários tamanhos, uma caixa frágil, uma caixa aberta e pilhas."
+    },
+    "ru": {
+      "name": "Картонные коробки (изометрия)",
+      "summary": "Заклеенные картонные коробки в изометрии 45° с верхом и двумя боками: разные размеры, хрупкий груз, открытая коробка и стопки."
+    },
+    "tr": {
+      "name": "Karton Kutular (İzometrik)",
+      "summary": "Üstü ve iki yanı görünen, 45 derece izometrik açıda bantlı karton kutular: çeşitli boyutlar, kırılacak eşya kutusu, açık kutu ve yığınlar."
+    }
+  },
+  "chickxel.shapes.chickxel-chicks": {
+    "ja": {
+      "name": "ランダム Chickxel",
+      "summary": "Chickxel のひよこキャラクター（オリジナル、画家、魔法使い、騎士、海賊、宇宙飛行士など）。スタンプごとにランダムに 1 体を選びます。"
+    },
+    "zh-Hans": {
+      "name": "随机 Chickxel",
+      "summary": "Chickxel 小鸡角色（原版小鸡、画家、巫师、骑士、海盗、宇航员等），每次盖章随机选一个。"
+    },
+    "zh-Hant": {
+      "name": "隨機 Chickxel",
+      "summary": "Chickxel 小雞角色（原版小雞、畫家、巫師、騎士、海盜、太空人等）；每次蓋印隨機選一隻。"
+    },
+    "es": {
+      "name": "Chickxel aleatorio",
+      "summary": "Los pollitos de Chickxel (el pollito original, pintor, mago, caballero, pirata, astronauta y más); cada sello elige uno al azar."
+    },
+    "fr": {
+      "name": "Chickxel aléatoire",
+      "summary": "Les poussins Chickxel (le poussin original, peintre, sorcier, chevalier, pirate, astronaute et plus) ; chaque tampon en choisit un au hasard."
+    },
+    "de": {
+      "name": "Zufälliges Chickxel",
+      "summary": "Die Chickxel-Küken (das Original, Maler, Zauberer, Ritter, Pirat, Astronaut und mehr); jeder Stempel wählt eines zufällig."
+    },
+    "pt-BR": {
+      "name": "Chickxel Aleatório",
+      "summary": "Os pintinhos do Chickxel (o pintinho original, pintor, mago, cavaleiro, pirata, astronauta e outros); cada carimbo escolhe um aleatoriamente."
+    },
+    "ru": {
+      "name": "Случайный Chickxel",
+      "summary": "Цыплята Chickxel (оригинальный цыплёнок, художник, волшебник, рыцарь, пират, космонавт и другие); каждый штамп выбирает одного случайно."
+    },
+    "tr": {
+      "name": "Rastgele Chickxel",
+      "summary": "Chickxel civciv karakterleri (orijinal civciv, ressam, büyücü, şövalye, korsan, astronot ve dahası); her damga rastgele birini seçer."
+    }
+  },
+  "chickxel.shapes.christmas-bells": {
+    "ja": {
+      "name": "クリスマスのベルとリボン",
+      "summary": "クリスマスツリー用の金と銀のベル、リボン付きのダブルベル、赤と金のリボン。"
+    },
+    "zh-Hans": {
+      "name": "圣诞铃铛与蝴蝶结",
+      "summary": "金色和银色铃铛、带蝴蝶结的双铃，以及红色和金色丝带蝴蝶结，用于圣诞树。"
+    },
+    "zh-Hant": {
+      "name": "聖誕鈴鐺與蝴蝶結",
+      "summary": "金色與銀色鈴鐺、繫蝴蝶結的雙鈴，以及紅色與金色緞帶蝴蝶結，用來裝飾聖誕樹。"
+    },
+    "es": {
+      "name": "Campanas y lazos navideños",
+      "summary": "Campanas doradas y plateadas, campanas dobles con lazo y lazos rojos y dorados para un árbol de Navidad."
+    },
+    "fr": {
+      "name": "Cloches et nœuds de Noël",
+      "summary": "Cloches dorées et argentées, doubles cloches avec nœud, et nœuds de ruban rouges et dorés pour un sapin de Noël."
+    },
+    "de": {
+      "name": "Weihnachtsglocken & Schleifen",
+      "summary": "Gold- und Silberglocken, Doppelglocken mit Schleife und rote und goldene Schleifen für den Weihnachtsbaum."
+    },
+    "pt-BR": {
+      "name": "Sinos e Laços de Natal",
+      "summary": "Sinos dourados e prateados, sinos duplos com laço e laços de fita vermelhos e dourados para a árvore de Natal."
+    },
+    "ru": {
+      "name": "Рождественские колокольчики и банты",
+      "summary": "Золотые и серебряные колокольчики, двойные колокольчики с бантом и красные и золотые банты для ёлки."
+    },
+    "tr": {
+      "name": "Noel Çanları ve Fiyonkları",
+      "summary": "Noel ağacı için altın ve gümüş çanlar, fiyonklu çift çanlar ve kırmızı ve altın kurdele fiyonklar."
+    }
+  },
+  "chickxel.shapes.christmas-cookies-candy": {
+    "ja": {
+      "name": "クリスマスのクッキーとキャンディ",
+      "summary": "ジンジャーブレッドマン、アイシングした星・ツリー・ベル・雪の結晶のクッキー、左右両向きのキャンディケーン、ペパーミントスティックと渦巻き、ホイル包みのキャンディ。"
+    },
+    "zh-Hans": {
+      "name": "圣诞饼干与糖果",
+      "summary": "姜饼人，糖霜星星、圣诞树、铃铛和雪花饼干，左右朝向的拐杖糖、薄荷棒和漩涡糖，以及锡纸包装糖果，适合节日餐桌。"
+    },
+    "zh-Hant": {
+      "name": "聖誕餅乾與糖果",
+      "summary": "薑餅人、糖霜星星、聖誕樹、鈴鐺與雪花餅乾、兩個方向的拐杖糖、薄荷棒與漩渦糖，以及鋁箔包裝糖果，適合節慶餐桌。"
+    },
+    "es": {
+      "name": "Galletas y dulces navideños",
+      "summary": "Hombrecitos de jengibre, galletas glaseadas de estrella, árbol, campana y copo, bastones de caramelo a ambos lados, palitos y espirales de menta y caramelos envueltos."
+    },
+    "fr": {
+      "name": "Biscuits et bonbons de Noël",
+      "summary": "Bonshommes en pain d'épice, biscuits glacés étoile, sapin, cloche et flocon, sucres d'orge dans les deux sens, bâtons et pastilles de menthe et papillotes."
+    },
+    "de": {
+      "name": "Weihnachtsplätzchen & Süßes",
+      "summary": "Lebkuchenmänner, glasierte Stern-, Baum-, Glocken- und Schneeflockenkekse, Zuckerstangen in beide Richtungen, Pfefferminzstangen und -bonbons und Folienbonbons."
+    },
+    "pt-BR": {
+      "name": "Biscoitos e Doces de Natal",
+      "summary": "Bonecos de gengibre, biscoitos glaceados de estrela, árvore, sino e floco de neve, bengalas doces para os dois lados, palitos e balas de menta e bombons embrulhados para mesas festivas."
+    },
+    "ru": {
+      "name": "Рождественское печенье и конфеты",
+      "summary": "Пряничные человечки, глазированное печенье-звёзды, ёлки, колокольчики и снежинки, леденцовые трости в обе стороны, мятные палочки и завитки и конфеты в фольге для праздничного стола."
+    },
+    "tr": {
+      "name": "Noel Kurabiyeleri ve Şekerleri",
+      "summary": "Zencefilli adamlar, kremalı yıldız, ağaç, çan ve kar tanesi kurabiyeler, iki yöne bakan baston şekerler, nane çubukları ve sarmalları, folyolu şekerler; şenlik sofraları için."
+    }
+  },
+  "chickxel.shapes.christmas-lights": {
+    "ja": {
+      "name": "クリスマスライト",
+      "summary": "クリスマスツリーを飾る 5 色の電球、光る電球、短いライトの連なり。"
+    },
+    "zh-Hans": {
+      "name": "圣诞彩灯",
+      "summary": "五种颜色的串灯灯泡、发光灯泡和短灯串，用于装饰圣诞树。"
+    },
+    "zh-Hant": {
+      "name": "聖誕燈飾",
+      "summary": "五種顏色的燈串燈泡、發光燈泡與短燈串，用來裝飾聖誕樹。"
+    },
+    "es": {
+      "name": "Luces de Navidad",
+      "summary": "Bombillas de guirnalda en cinco colores, bombillas brillantes y tiras cortas de luces para decorar un árbol de Navidad."
+    },
+    "fr": {
+      "name": "Guirlandes lumineuses",
+      "summary": "Ampoules de guirlande en cinq couleurs, ampoules lumineuses et courtes guirlandes pour décorer un sapin de Noël."
+    },
+    "de": {
+      "name": "Lichterketten",
+      "summary": "Lichterkettenbirnen in fünf Farben, leuchtende Birnen und kurze Lichterketten zum Schmücken des Weihnachtsbaums."
+    },
+    "pt-BR": {
+      "name": "Luzes de Natal",
+      "summary": "Lâmpadas de pisca-pisca em cinco cores, lâmpadas acesas e pequenos fios de luz para decorar a árvore de Natal."
+    },
+    "ru": {
+      "name": "Рождественские гирлянды",
+      "summary": "Лампочки гирлянды пяти цветов, светящиеся лампочки и короткие нити огней для украшения ёлки."
+    },
+    "tr": {
+      "name": "Noel Işıkları",
+      "summary": "Noel ağacını süslemek için beş renkte ampuller, parlayan ampuller ve kısa ışık dizileri."
+    }
+  },
+  "chickxel.shapes.christmas-ornaments": {
+    "ja": {
+      "name": "クリスマスオーナメント",
+      "summary": "クリスマスツリー用のつややかなボール、ツリートップの星、キャンディケーン、ギフトボックス、松ぼっくり、雪の結晶。"
+    },
+    "zh-Hans": {
+      "name": "圣诞装饰",
+      "summary": "闪亮彩球、树顶星、拐杖糖、礼盒、松果和雪花，用于圣诞树。"
+    },
+    "zh-Hant": {
+      "name": "聖誕吊飾",
+      "summary": "閃亮的彩球、樹頂星、拐杖糖、禮物盒、松果與雪花，用來裝飾聖誕樹。"
+    },
+    "es": {
+      "name": "Adornos de Navidad",
+      "summary": "Bolas brillantes, una estrella de punta, un bastón de caramelo, cajas de regalo, una piña y un copo de nieve para un árbol de Navidad."
+    },
+    "fr": {
+      "name": "Décorations de Noël",
+      "summary": "Boules brillantes, étoile de cime, sucre d'orge, paquets cadeaux, pomme de pin et flocon pour un sapin de Noël."
+    },
+    "de": {
+      "name": "Christbaumschmuck",
+      "summary": "Glänzende Kugeln, ein Baumspitzenstern, eine Zuckerstange, Geschenkboxen, ein Zapfen und eine Schneeflocke für den Weihnachtsbaum."
+    },
+    "pt-BR": {
+      "name": "Enfeites de Natal",
+      "summary": "Bolas brilhantes, estrela de topo, bengala doce, caixas de presente, pinha e floco de neve para a árvore de Natal."
+    },
+    "ru": {
+      "name": "Ёлочные игрушки",
+      "summary": "Блестящие шары, звезда на верхушку, леденцовая трость, подарки, шишка и снежинка для ёлки."
+    },
+    "tr": {
+      "name": "Noel Süsleri",
+      "summary": "Noel ağacı için parlak toplar, tepe yıldızı, baston şeker, hediye kutuları, çam kozalağı ve kar tanesi."
+    }
+  },
+  "chickxel.shapes.christmas-presents": {
+    "ja": {
+      "name": "クリスマスプレゼント",
+      "summary": "8 種の包装紙（縞・水玉・帯・チェック）にリボンをかけたギフトボックス。縦長・平型・立方体・小型と積み重ね。ツリーの下に。"
+    },
+    "zh-Hans": {
+      "name": "圣诞礼物",
+      "summary": "八种包装纸（条纹、圆点、色带、格子）的礼盒，带丝带和蝴蝶结，有高、扁、立方和小尺寸以及堆叠款，适合放在树下。"
+    },
+    "zh-Hant": {
+      "name": "聖誕禮物",
+      "summary": "八種包裝紙（條紋、圓點、色帶、格紋）並繫上緞帶與蝴蝶結的禮物盒，有高、扁、方與小尺寸及堆疊，適合放在樹下。"
+    },
+    "es": {
+      "name": "Regalos de Navidad",
+      "summary": "Cajas de regalo en ocho papeles (rayas, puntos, bandas, cuadros) con cintas y lazos, altas, planas, cúbicas y pequeñas, además de pilas, para poner bajo el árbol."
+    },
+    "fr": {
+      "name": "Cadeaux de Noël",
+      "summary": "Paquets cadeaux en huit papiers (rayures, pois, bandes, tartan) avec rubans et nœuds, formats haut, plat, cube et petit, plus des piles, pour sous le sapin."
+    },
+    "de": {
+      "name": "Weihnachtsgeschenke",
+      "summary": "Geschenkboxen in acht Papieren (Streifen, Punkte, Bänder, Karo) mit Schleifen, hoch, flach, würfelförmig und klein, dazu gestapelte Haufen für unter den Baum."
+    },
+    "pt-BR": {
+      "name": "Presentes de Natal",
+      "summary": "Caixas de presente em oito papéis (listras, bolinhas, faixas, xadrez) com fitas e laços, nos tamanhos alto, achatado, cubo e pequeno, mais pilhas, para debaixo da árvore."
+    },
+    "ru": {
+      "name": "Рождественские подарки",
+      "summary": "Подарочные коробки в восьми видах бумаги (полоски, горошек, ленты, клетка) с лентами и бантами: высокие, плоские, кубические и маленькие, а также стопки, для ёлки."
+    },
+    "tr": {
+      "name": "Noel Hediyeleri",
+      "summary": "Sekiz farklı kâğıda (çizgili, puantiyeli, şeritli, ekose) sarılı kurdeleli ve fiyonklu hediye kutuları; uzun, basık, küp, küçük ve yığınlar; ağacın altı için."
+    }
+  },
+  "chickxel.shapes.clouds": {
+    "ja": {
+      "name": "雲",
+      "summary": "青灰色のアウトラインと影のある底のふわふわの白い雲。"
+    },
+    "zh-Hans": {
+      "name": "云朵",
+      "summary": "带蓝灰色轮廓和阴影底部的蓬松白云。"
+    },
+    "zh-Hant": {
+      "name": "雲",
+      "summary": "帶藍灰色外框線與底部陰影的蓬鬆白雲。"
+    },
+    "es": {
+      "name": "Nubes",
+      "summary": "Nubes blancas esponjosas con contorno gris azulado y parte inferior sombreada."
+    },
+    "fr": {
+      "name": "Nuages",
+      "summary": "Nuages blancs moelleux avec contour gris-bleu et dessous ombré."
+    },
+    "de": {
+      "name": "Wolken",
+      "summary": "Flauschige weiße Wolken mit blaugrauer Kontur und schattiger Unterseite."
+    },
+    "pt-BR": {
+      "name": "Nuvens",
+      "summary": "Nuvens brancas fofas com contorno azul-acinzentado e base sombreada."
+    },
+    "ru": {
+      "name": "Облака",
+      "summary": "Пушистые белые облака с сине-серым контуром и затенённым низом."
+    },
+    "tr": {
+      "name": "Bulutlar",
+      "summary": "Mavi-gri dış çizgili ve altı gölgeli kabarık beyaz bulutlar."
+    }
+  },
+  "chickxel.shapes.coin-sacks": {
+    "ja": {
+      "name": "コイン袋",
+      "summary": "麻・革・赤いベルベットの膨らんだ口を縛ったお金の袋、金貨が山盛りの開いた袋、コインの山を添えた袋、倒れてコインがこぼれる袋。"
+    },
+    "zh-Hans": {
+      "name": "钱袋",
+      "summary": "麻布、皮革和红丝绒的鼓胀系口钱袋，堆满金币的敞口袋、旁边有一摞硬币的钱袋，以及倒下撒出硬币的钱袋。"
+    },
+    "zh-Hant": {
+      "name": "錢袋",
+      "summary": "鼓脹綁口的麻布、皮革與紅絲絨錢袋，堆滿金幣的開口袋、旁邊有一疊硬幣的袋子，以及倒下灑出硬幣的袋子。"
+    },
+    "es": {
+      "name": "Sacos de monedas",
+      "summary": "Sacos de dinero atados de arpillera, cuero y terciopelo rojo, un saco abierto lleno de monedas de oro, un saco con una pila de monedas y un saco volcado derramando monedas."
+    },
+    "fr": {
+      "name": "Sacs de pièces",
+      "summary": "Sacs d'argent ficelés en toile, cuir et velours rouge, un sac ouvert rempli de pièces d'or, un sac avec une pile de pièces et un sac renversé qui déborde."
+    },
+    "de": {
+      "name": "Geldsäcke",
+      "summary": "Pralle, zugebundene Geldsäcke aus Jute, Leder und rotem Samt, ein offener Sack voller Goldmünzen, ein Sack mit Münzstapel daneben und ein umgekippter Sack mit Münzen."
+    },
+    "pt-BR": {
+      "name": "Sacos de Moedas",
+      "summary": "Sacos de dinheiro amarrados e estufados em juta, couro e veludo vermelho, um saco aberto cheio de moedas de ouro, um saco com uma pilha de moedas ao lado e um saco tombado derramando moedas."
+    },
+    "ru": {
+      "name": "Мешки с монетами",
+      "summary": "Пухлые завязанные мешки с деньгами из мешковины, кожи и красного бархата, открытый мешок с горой золотых монет, мешок со стопкой монет и опрокинутый мешок с монетами."
+    },
+    "tr": {
+      "name": "Para Kesesi",
+      "summary": "Çuval bezi, deri ve kırmızı kadifeden şişkin bağlı para keseleri, altınla dolu açık bir kese, yanında para yığını olan kese ve devrilip para saçan bir kese."
+    }
+  },
+  "chickxel.shapes.coins-and-gems": {
+    "ja": {
+      "name": "コインと宝石",
+      "summary": "3 サイズの金貨と赤・緑・青の宝石。"
+    },
+    "zh-Hans": {
+      "name": "金币与宝石",
+      "summary": "三种尺寸的金币和红、绿、蓝宝石。"
+    },
+    "zh-Hant": {
+      "name": "硬幣與寶石",
+      "summary": "三種尺寸的金幣，以及紅、綠、藍寶石。"
+    },
+    "es": {
+      "name": "Monedas y gemas",
+      "summary": "Monedas de oro en tres tamaños y gemas rojas, verdes y azules."
+    },
+    "fr": {
+      "name": "Pièces et gemmes",
+      "summary": "Pièces d'or en trois tailles et gemmes rouges, vertes et bleues."
+    },
+    "de": {
+      "name": "Münzen & Edelsteine",
+      "summary": "Goldmünzen in drei Größen und rote, grüne und blaue Edelsteine."
+    },
+    "pt-BR": {
+      "name": "Moedas e Gemas",
+      "summary": "Moedas de ouro em três tamanhos e gemas vermelhas, verdes e azuis."
+    },
+    "ru": {
+      "name": "Монеты и самоцветы",
+      "summary": "Золотые монеты трёх размеров и красные, зелёные и синие самоцветы."
+    },
+    "tr": {
+      "name": "Paralar ve mücevherler",
+      "summary": "Üç boyutta altın paralar ve kırmızı, yeşil ve mavi mücevherler."
+    }
+  },
+  "chickxel.shapes.confetti-and-streamers": {
+    "ja": {
+      "name": "紙吹雪と紙テープ",
+      "summary": "鮮やかな色の小さな四角・帯・点・星の紙吹雪をさまざまな角度で。カールした紙テープ片、お祝いに散らす密な一握り分も。"
+    },
+    "zh-Hans": {
+      "name": "彩纸与彩带",
+      "summary": "各种角度的鲜艳小方块、纸条、圆点和星形彩纸，卷曲的彩带碎片，以及用于喜庆撒落的密集彩纸团。"
+    },
+    "zh-Hant": {
+      "name": "彩紙與彩帶",
+      "summary": "各種角度的鮮豔小方形、紙條、圓點與星形彩紙、捲曲彩帶碎片，以及適合喜慶撒落的密集一把彩紙。"
+    },
+    "es": {
+      "name": "Confeti y serpentinas",
+      "summary": "Confeti diminuto en cuadrados, tiras, puntos y estrellas de colores vivos en muchos ángulos, trozos de serpentina rizada y puñados densos para esparcir en fiestas."
+    },
+    "fr": {
+      "name": "Confettis et serpentins",
+      "summary": "Minuscules confettis carrés, bandes, points et étoiles aux couleurs vives sous divers angles, bouts de serpentins et poignées denses pour un éparpillement festif."
+    },
+    "de": {
+      "name": "Konfetti & Luftschlangen",
+      "summary": "Winzige Konfetti-Quadrate, -Streifen, -Punkte und -Sterne in bunten Farben und vielen Winkeln, Luftschlangenstücke und dichte Handvoll zum festlichen Verstreuen."
+    },
+    "pt-BR": {
+      "name": "Confete e Serpentinas",
+      "summary": "Confetes minúsculos em quadrados, tiras, pontos e estrelas em cores vivas e vários ângulos, pedaços de serpentina e punhados densos para espalhar em festas."
+    },
+    "ru": {
+      "name": "Конфетти и серпантин",
+      "summary": "Крошечное конфетти: квадратики, полоски, точки и звёздочки ярких цветов под разными углами, кусочки серпантина и густые горсти для праздничной россыпи."
+    },
+    "tr": {
+      "name": "Konfeti ve Serpantinler",
+      "summary": "Birçok açıda parlak renkli minik konfeti kareleri, şeritler, noktalar ve yıldızlar, kıvrık serpantin parçaları ve şenlikli saçma için yoğun avuçlar."
+    }
+  },
+  "chickxel.shapes.coral-and-seaweed": {
+    "ja": {
+      "name": "サンゴと海藻",
+      "summary": "基準線の上に立つ海底の小物：枝サンゴ、ノウサンゴ、ウミウチワ、管状の海綿、長短のケルプ、海藻の塊、イソギンチャク。"
+    },
+    "zh-Hans": {
+      "name": "珊瑚与海藻",
+      "summary": "立在基线上的海底道具：分枝、脑状和扇形珊瑚、管状海绵、高矮海带、海藻丛和海葵。"
+    },
+    "zh-Hant": {
+      "name": "珊瑚與海草",
+      "summary": "立在底線上的海底道具：分枝、腦紋與扇形珊瑚、管狀海綿、高與矮的海帶、海草叢與海葵。"
+    },
+    "es": {
+      "name": "Coral y algas",
+      "summary": "Elementos del fondo marino sobre una línea base: coral ramificado, cerebro y abanico, esponjas tubulares, kelp alto y bajo, matas de algas y anémonas."
+    },
+    "fr": {
+      "name": "Coraux et algues",
+      "summary": "Décor de fond marin posé sur une ligne de base : coraux branchus, cerveau et éventail, éponges tubulaires, varechs hauts et bas, touffes d'algues et anémones."
+    },
+    "de": {
+      "name": "Korallen & Seetang",
+      "summary": "Meeresboden-Requisiten auf einer Grundlinie: Ast-, Hirn- und Fächerkorallen, Röhrenschwämme, hoher und kurzer Kelp, Seetangbüschel und Seeanemonen."
+    },
+    "pt-BR": {
+      "name": "Corais e Algas",
+      "summary": "Itens de fundo do mar sobre uma linha de base: corais ramificados, cérebro e leque, esponjas-tubo, algas altas e baixas, tufos de algas e anêmonas."
+    },
+    "ru": {
+      "name": "Кораллы и водоросли",
+      "summary": "Объекты морского дна на базовой линии: ветвистые, мозговые и веерные кораллы, трубчатые губки, высокая и низкая ламинария, пучки водорослей и актинии."
+    },
+    "tr": {
+      "name": "Mercan ve Deniz Yosunu",
+      "summary": "Taban çizgisi üzerinde duran deniz tabanı objeleri: dallı, beyin ve yelpaze mercanlar, tüp süngerler, uzun ve kısa kelp, yosun öbekleri ve deniz şakayıkları."
+    }
+  },
+  "chickxel.shapes.cracks": {
+    "ja": {
+      "name": "ひび",
+      "summary": "壁や石用の、明るい縁のある枝分かれした暗いひび。"
+    },
+    "zh-Hans": {
+      "name": "裂纹",
+      "summary": "带浅色边沿的分叉深色裂纹，适合墙壁和石头。"
+    },
+    "zh-Hant": {
+      "name": "裂痕",
+      "summary": "帶淺色邊緣的分枝深色裂痕，適合牆面與石頭。"
+    },
+    "es": {
+      "name": "Grietas",
+      "summary": "Grietas oscuras ramificadas con un borde claro para muros y piedra."
+    },
+    "fr": {
+      "name": "Fissures",
+      "summary": "Fissures sombres ramifiées avec un bord clair pour murs et pierre."
+    },
+    "de": {
+      "name": "Risse",
+      "summary": "Verzweigte dunkle Risse mit heller Kante für Wände und Stein."
+    },
+    "pt-BR": {
+      "name": "Rachaduras",
+      "summary": "Rachaduras escuras ramificadas com borda clara para paredes e pedras."
+    },
+    "ru": {
+      "name": "Трещины",
+      "summary": "Ветвистые тёмные трещины со светлой кромкой для стен и камня."
+    },
+    "tr": {
+      "name": "Çatlaklar",
+      "summary": "Duvar ve taş için açık kenarlı dallanan koyu çatlaklar."
+    }
+  },
+  "chickxel.shapes.crystals": {
+    "ja": {
+      "name": "クリスタル",
+      "summary": "アメジスト、サファイア、エメラルド、ローズ、水晶、シトリンの多面体クリスタル群が暗い洞窟の岩から扇状に伸びます。小・中・大サイズ、一部は柔らかく発光。"
+    },
+    "zh-Hans": {
+      "name": "水晶",
+      "summary": "紫水晶、蓝宝石、祖母绿、玫瑰、白水晶和黄水晶的多面晶簇，从深色洞穴岩石中呈扇形伸出，分大中小三种尺寸，部分带柔和光芒。"
+    },
+    "zh-Hant": {
+      "name": "水晶",
+      "summary": "紫水晶、藍寶石、祖母綠、粉晶、白水晶與黃水晶的多面水晶簇，從深色洞窟岩石中呈扇形長出，分小、中、大尺寸，部分帶柔和光芒。"
+    },
+    "es": {
+      "name": "Cristales",
+      "summary": "Racimos de cristales facetados en amatista, zafiro, esmeralda, rosa, cuarzo y citrino, que brotan de roca de cueva oscura en tamaños pequeño, mediano y grande, algunos con brillo suave."
+    },
+    "fr": {
+      "name": "Cristaux",
+      "summary": "Amas de cristaux à facettes en améthyste, saphir, émeraude, rose, quartz clair et citrine, jaillissant de roche sombre, en trois tailles, certains lumineux."
+    },
+    "de": {
+      "name": "Kristalle",
+      "summary": "Facettierte Kristallgruppen in Amethyst, Saphir, Smaragd, Rosa, Bergkristall und Citrin, aus dunklem Höhlenfels in klein, mittel und groß, teils sanft leuchtend."
+    },
+    "pt-BR": {
+      "name": "Cristais",
+      "summary": "Aglomerados de cristais facetados em ametista, safira, esmeralda, rosa, quartzo transparente e citrino, saindo de rocha escura de caverna em tamanhos pequeno, médio e grande, alguns com brilho suave."
+    },
+    "ru": {
+      "name": "Кристаллы",
+      "summary": "Гранёные друзы кристаллов: аметист, сапфир, изумруд, розовый, горный хрусталь и цитрин, растущие веером из тёмной породы, малые, средние и большие, некоторые светятся."
+    },
+    "tr": {
+      "name": "Kristaller",
+      "summary": "Koyu mağara kayasından yayılan ametist, safir, zümrüt, pembe, kuvars ve sitrin yüzeyli kristal kümeleri; küçük, orta ve büyük boyutlarda, bazıları hafif parlar."
+    }
+  },
+  "chickxel.shapes.dots": {
+    "ja": {
+      "name": "ドット",
+      "summary": "1〜6 ピクセルの暗いドット。小さい順にスタンプされます。"
+    },
+    "zh-Hans": {
+      "name": "圆点",
+      "summary": "1 到 6 像素的深色圆点，按从小到大的顺序盖章。"
+    },
+    "zh-Hant": {
+      "name": "圓點",
+      "summary": "1 到 6 像素的深色圓點，依小到大順序蓋印。"
+    },
+    "es": {
+      "name": "Puntos",
+      "summary": "Puntos oscuros de 1 a 6 píxeles, estampados en orden de pequeño a grande."
+    },
+    "fr": {
+      "name": "Points",
+      "summary": "Points sombres de 1 à 6 pixels, tamponnés du plus petit au plus grand."
+    },
+    "de": {
+      "name": "Punkte",
+      "summary": "Dunkle Punkte von 1 bis 6 Pixeln, der Reihe nach von klein nach groß gestempelt."
+    },
+    "pt-BR": {
+      "name": "Pontos",
+      "summary": "Pontos escuros de 1 a 6 pixels, carimbados em ordem do menor ao maior."
+    },
+    "ru": {
+      "name": "Точки",
+      "summary": "Тёмные точки от 1 до 6 пикселей, ставятся по порядку от малых к большим."
+    },
+    "tr": {
+      "name": "Noktalar",
+      "summary": "Küçükten büyüğe sırayla damgalanan 1-6 piksellik koyu noktalar."
+    }
+  },
+  "chickxel.shapes.fish": {
+    "ja": {
+      "name": "魚",
+      "summary": "水中シーン用の横向きの魚：クマノミ、ハギ、金魚、フグ、エンゼルフィッシュ、チョウチョウウオ、鯉、テトラ、サバ、ハタ、小さなサメ。"
+    },
+    "zh-Hans": {
+      "name": "鱼",
+      "summary": "用于水下场景的侧视单条鱼：小丑鱼、刺尾鱼、金鱼、河豚、神仙鱼、蝴蝶鱼、锦鲤、灯鱼、鲭鱼、石斑鱼和小鲨鱼。"
+    },
+    "zh-Hant": {
+      "name": "魚",
+      "summary": "適合水中場景的單隻側面魚：小丑魚、刺尾鯛、金魚、河豚、神仙魚、蝴蝶魚、錦鯉、燈魚、鯖魚、石斑魚與小鯊魚。"
+    },
+    "es": {
+      "name": "Peces",
+      "summary": "Peces vistos de lado para escenas submarinas: payaso, cirujano, dorado, globo, ángel, mariposa, koi, tetra, caballa, mero y un pequeño tiburón."
+    },
+    "fr": {
+      "name": "Poissons",
+      "summary": "Poissons de profil pour scènes sous-marines : poisson-clown, chirurgiens, poisson rouge, poisson-globe, scalaire, papillon, koï, tétra, maquereau, mérou et petit requin."
+    },
+    "de": {
+      "name": "Fische",
+      "summary": "Einzelne Fische in Seitenansicht für Unterwasserszenen: Clownfisch, Doktorfische, Goldfisch, Kugelfisch, Skalar, Falterfisch, Koi, Tetra, Makrele, Zackenbarsch, kleiner Hai."
+    },
+    "pt-BR": {
+      "name": "Peixes",
+      "summary": "Peixes avulsos vistos de lado para cenas subaquáticas: palhaço, cirurgião, dourado, baiacu, acará-bandeira, borboleta, carpa koi, tetra, cavala, garoupa e um pequeno tubarão."
+    },
+    "ru": {
+      "name": "Рыбы",
+      "summary": "Одиночные рыбы сбоку для подводных сцен: клоун, хирурги, золотая рыбка, иглобрюх, скалярия, рыба-бабочка, кои, тетра, скумбрия, групер и маленькая акула."
+    },
+    "tr": {
+      "name": "Balıklar",
+      "summary": "Su altı sahneleri için yandan görünümlü tekil balıklar: palyaço, cerrah, japon, balon, melek, kelebek balığı, koi, tetra, uskumru, orfoz ve küçük bir köpekbalığı."
+    }
+  },
+  "chickxel.shapes.fish-schools": {
+    "ja": {
+      "name": "魚の群れ",
+      "summary": "同じ向きで 2〜7 匹の群れで泳ぐ小魚：銀色のイワシ、カタクチイワシ、青いニシン、黄色い縞の魚。"
+    },
+    "zh-Hans": {
+      "name": "鱼群",
+      "summary": "2 到 7 条一起游动、朝同一方向的小型群游鱼：银色沙丁鱼、凤尾鱼、蓝色鲱鱼和黄条纹鱼。"
+    },
+    "zh-Hant": {
+      "name": "魚群",
+      "summary": "二到七隻一群、朝同一方向游動的小型群游魚：銀色沙丁魚、鯷魚、藍鯡魚與黃條紋魚。"
+    },
+    "es": {
+      "name": "Bancos de peces",
+      "summary": "Peces pequeños nadando juntos en grupos de 2 a 7, todos en la misma dirección: sardinas plateadas, anchoas, arenques azules y peces de rayas amarillas."
+    },
+    "fr": {
+      "name": "Bancs de poissons",
+      "summary": "Petits poissons nageant en groupes de 2 à 7 dans la même direction : sardines argentées, anchois, harengs bleus et poissons à rayures jaunes."
+    },
+    "de": {
+      "name": "Fischschwärme",
+      "summary": "Kleine Schwarmfische in Gruppen von 2 bis 7, alle in eine Richtung: silberne Sardinen, Sardellen, blaue Heringe und gelb gestreifte Fische."
+    },
+    "pt-BR": {
+      "name": "Cardumes",
+      "summary": "Peixinhos nadando juntos em grupos de 2 a 7, todos na mesma direção: sardinhas prateadas, anchovas, arenques azuis e peixes com listras amarelas."
+    },
+    "ru": {
+      "name": "Косяки рыб",
+      "summary": "Мелкие стайные рыбы группами от 2 до 7, все в одну сторону: серебристые сардины, анчоусы, синяя сельдь и рыбы с жёлтой полосой."
+    },
+    "tr": {
+      "name": "Balık Sürüleri",
+      "summary": "2-7'lik gruplar halinde aynı yöne yüzen küçük sürü balıkları: gümüş sardalyalar, hamsiler, mavi ringa ve sarı çizgili balıklar."
+    }
+  },
+  "chickxel.shapes.flowers": {
+    "ja": {
+      "name": "花 1",
+      "summary": "茎の付いた小さな花。ピンク・青・白で中心は黄色、左右両向き。"
+    },
+    "zh-Hans": {
+      "name": "花朵 1",
+      "summary": "带茎的小花，粉、蓝、白色，花心为黄色，左右两个朝向。"
+    },
+    "zh-Hant": {
+      "name": "花朵 1",
+      "summary": "帶莖的粉紅、藍與白色小花，花心為黃色，兩個方向。"
+    },
+    "es": {
+      "name": "Flores 1",
+      "summary": "Flores pequeñas con tallo en rosa, azul y blanco con centros amarillos, mirando a ambos lados."
+    },
+    "fr": {
+      "name": "Fleurs 1",
+      "summary": "Petites fleurs sur tige, roses, bleues et blanches au cœur jaune, dans les deux sens."
+    },
+    "de": {
+      "name": "Blumen 1",
+      "summary": "Kleine Blumen am Stiel in Rosa, Blau und Weiß mit gelber Mitte, in beide Richtungen."
+    },
+    "pt-BR": {
+      "name": "Flores 1",
+      "summary": "Florzinhas com caule em rosa, azul e branco com miolo amarelo, viradas para os dois lados."
+    },
+    "ru": {
+      "name": "Цветы 1",
+      "summary": "Маленькие цветы на стебле: розовые, синие и белые с жёлтой серединой, в обе стороны."
+    },
+    "tr": {
+      "name": "Çiçekler 1",
+      "summary": "Sap üzerinde, sarı göbekli, iki yöne bakan pembe, mavi ve beyaz küçük çiçekler."
+    }
+  },
+  "chickxel.shapes.flowers-2": {
+    "ja": {
+      "name": "花 2",
+      "summary": "上から見た丸い花。ピンク・青・白で中心は黄色。"
+    },
+    "zh-Hans": {
+      "name": "花朵 2",
+      "summary": "俯视的圆形花朵，粉、蓝、白色，花心为黄色。"
+    },
+    "zh-Hant": {
+      "name": "花朵 2",
+      "summary": "從上方看的粉紅、藍與白色圓形花朵，花心為黃色。"
+    },
+    "es": {
+      "name": "Flores 2",
+      "summary": "Flores redondas vistas desde arriba en rosa, azul y blanco con centros amarillos."
+    },
+    "fr": {
+      "name": "Fleurs 2",
+      "summary": "Fleurs rondes vues de dessus, roses, bleues et blanches au cœur jaune."
+    },
+    "de": {
+      "name": "Blumen 2",
+      "summary": "Runde Blumen von oben in Rosa, Blau und Weiß mit gelber Mitte."
+    },
+    "pt-BR": {
+      "name": "Flores 2",
+      "summary": "Flores redondas vistas de cima em rosa, azul e branco com miolo amarelo."
+    },
+    "ru": {
+      "name": "Цветы 2",
+      "summary": "Круглые цветы сверху: розовые, синие и белые с жёлтой серединой."
+    },
+    "tr": {
+      "name": "Çiçekler 2",
+      "summary": "Yukarıdan görülen, sarı göbekli pembe, mavi ve beyaz yuvarlak çiçekler."
+    }
+  },
+  "chickxel.shapes.flowers-3": {
+    "ja": {
+      "name": "花 3",
+      "summary": "黄とオレンジの小さな 4 弁の花。中心はピンク・青・白で、草原や模様に。"
+    },
+    "zh-Hans": {
+      "name": "花朵 3",
+      "summary": "黄色和橙色的小四瓣花，花心为粉、蓝或白色，适合草地和图案。"
+    },
+    "zh-Hant": {
+      "name": "花朵 3",
+      "summary": "黃色與橙色、花心為粉紅、藍或白色的四瓣小花，適合草地與圖樣。"
+    },
+    "es": {
+      "name": "Flores 3",
+      "summary": "Florecillas de cuatro pétalos en amarillo y naranja con centros rosas, azules o blancos, para prados y patrones."
+    },
+    "fr": {
+      "name": "Fleurs 3",
+      "summary": "Minuscules fleurs à quatre pétales jaunes et orange au cœur rose, bleu ou blanc, pour prairies et motifs."
+    },
+    "de": {
+      "name": "Blumen 3",
+      "summary": "Winzige vierblättrige Blüten in Gelb und Orange mit rosa, blauer oder weißer Mitte, für Wiesen und Muster."
+    },
+    "pt-BR": {
+      "name": "Flores 3",
+      "summary": "Florzinhas de quatro pétalas em amarelo e laranja com miolo rosa, azul ou branco, para campos e padrões."
+    },
+    "ru": {
+      "name": "Цветы 3",
+      "summary": "Крошечные четырёхлепестковые цветочки жёлтые и оранжевые с розовой, синей или белой серединой для лугов и узоров."
+    },
+    "tr": {
+      "name": "Çiçekler 3",
+      "summary": "Çayırlar ve desenler için pembe, mavi veya beyaz göbekli sarı ve turuncu minik dört yapraklı çiçekler."
+    }
+  },
+  "chickxel.shapes.flying-birds": {
+    "ja": {
+      "name": "飛ぶ鳥",
+      "summary": "空を飛ぶ鳥：さまざまなサイズと羽の形の遠くの暗いシルエット、羽が上・水平・下のカモメ、小さなスズメ。"
+    },
+    "zh-Hans": {
+      "name": "飞鸟",
+      "summary": "用于天空的飞行中的鸟：多种尺寸和翅膀姿势的远处深色剪影，翅膀上扬、平展或下压的海鸥，以及小麻雀。"
+    },
+    "zh-Hant": {
+      "name": "飛鳥",
+      "summary": "天空中飛翔的鳥：多種尺寸與翅膀姿勢的遠方深色剪影、翅膀向上、平展或向下的海鷗，以及小麻雀。"
+    },
+    "es": {
+      "name": "Pájaros volando",
+      "summary": "Pájaros en vuelo para cielos: siluetas oscuras lejanas en varios tamaños y poses de alas, gaviotas con alas arriba, planas o abajo, y gorriones."
+    },
+    "fr": {
+      "name": "Oiseaux en vol",
+      "summary": "Oiseaux en vol pour le ciel : silhouettes sombres lointaines de plusieurs tailles et poses d'ailes, mouettes ailes hautes, à plat ou basses, et petits moineaux."
+    },
+    "de": {
+      "name": "Fliegende Vögel",
+      "summary": "Fliegende Vögel für den Himmel: ferne dunkle Silhouetten in mehreren Größen und Flügelhaltungen, Möwen mit Flügeln oben, flach oder unten, und kleine Spatzen."
+    },
+    "pt-BR": {
+      "name": "Pássaros Voando",
+      "summary": "Pássaros em voo para céus: silhuetas escuras distantes em vários tamanhos e poses de asa, gaivotas com asas para cima, retas ou para baixo, e pardais pequenos."
+    },
+    "ru": {
+      "name": "Летящие птицы",
+      "summary": "Птицы в полёте для неба: далёкие тёмные силуэты разных размеров и поз крыльев, чайки с крыльями вверх, прямо или вниз и маленькие воробьи."
+    },
+    "tr": {
+      "name": "Uçan Kuşlar",
+      "summary": "Gökyüzü için uçan kuşlar: çeşitli boyut ve kanat pozlarında uzak koyu siluetler, kanatları yukarıda, düz veya aşağıda martılar ve küçük serçeler."
+    }
+  },
+  "chickxel.shapes.footprints-tracks": {
+    "ja": {
+      "name": "足跡",
+      "summary": "半透明の靴・ブーツ・素足の足跡と、犬・猫・鳥・ウサギ・シカの足跡。どんな色の雪・砂・泥にもなじみます。"
+    },
+    "zh-Hans": {
+      "name": "脚印与足迹",
+      "summary": "半透明的鞋印、靴印和赤脚步伐，以及狗、猫、鸟、兔子和鹿的足迹，可印在任意颜色的雪、沙或泥上。"
+    },
+    "zh-Hant": {
+      "name": "腳印與足跡",
+      "summary": "半透明的鞋、靴與赤腳步伐，以及狗、貓、鳥、兔子與鹿的足跡，可印在任何顏色的雪、沙或泥上。"
+    },
+    "es": {
+      "name": "Huellas y rastros",
+      "summary": "Pisadas semitransparentes de zapato, bota y pie descalzo más huellas de perro, gato, pájaro, conejo y ciervo que se marcan en nieve, arena o barro de cualquier color."
+    },
+    "fr": {
+      "name": "Empreintes et traces",
+      "summary": "Pas de chaussures, bottes et pieds nus semi-transparents, plus traces de chien, chat, oiseau, lapin et cerf qui s'impriment dans la neige, le sable ou la boue."
+    },
+    "de": {
+      "name": "Fußspuren & Fährten",
+      "summary": "Halbtransparente Schuh-, Stiefel- und Barfußspuren sowie Hunde-, Katzen-, Vogel-, Hasen- und Hirschfährten, die in Schnee, Sand oder Schlamm jeder Farbe passen."
+    },
+    "pt-BR": {
+      "name": "Pegadas e Rastros",
+      "summary": "Passos semitransparentes de sapato, bota e pé descalço, mais rastros de cachorro, gato, pássaro, coelho e cervo que marcam neve, areia ou lama de qualquer cor."
+    },
+    "ru": {
+      "name": "Следы и отпечатки",
+      "summary": "Полупрозрачные следы обуви, сапог и босых ног, а также следы собаки, кошки, птицы, кролика и оленя на снегу, песке или грязи любого цвета."
+    },
+    "tr": {
+      "name": "Ayak İzleri",
+      "summary": "Her renkte kar, kum veya çamura basan yarı saydam ayakkabı, bot ve çıplak ayak izleri; ayrıca köpek, kedi, kuş, tavşan ve geyik izleri."
+    }
+  },
+  "chickxel.shapes.forest-floor": {
+    "ja": {
+      "name": "森の地面",
+      "summary": "ドングリ、栗、立った松ぼっくりと寝た松ぼっくり、小枝、オーク・ブナ・カエデ・イチョウの落ち葉、小さなシダ。森の地面に。"
+    },
+    "zh-Hans": {
+      "name": "森林地面",
+      "summary": "橡子、栗子、立着和躺着的松果、细枝，落下的橡树、山毛榉、枫树和银杏叶，以及一株小蕨类，适合林地地面。"
+    },
+    "zh-Hant": {
+      "name": "森林地面",
+      "summary": "橡實、栗子、立著與躺著的松果、細枝、落下的橡樹、山毛櫸、楓樹與銀杏葉，以及小蕨類，適合林地地面。"
+    },
+    "es": {
+      "name": "Suelo del bosque",
+      "summary": "Bellotas, una castaña, piñas de pie y tumbadas, ramitas, hojas caídas de roble, haya, arce y ginkgo y un pequeño helecho para el suelo del bosque."
+    },
+    "fr": {
+      "name": "Sous-bois",
+      "summary": "Glands, châtaigne, pommes de pin debout et couchées, brindilles, feuilles mortes de chêne, hêtre, érable et ginkgo et une petite fougère pour sols forestiers."
+    },
+    "de": {
+      "name": "Waldboden",
+      "summary": "Eicheln, eine Kastanie, stehende und liegende Zapfen, Zweige, Eichen-, Buchen-, Ahorn- und Ginkgolaub und ein kleiner Farn für den Waldboden."
+    },
+    "pt-BR": {
+      "name": "Chão de Floresta",
+      "summary": "Bolotas, uma castanha, pinhas em pé e deitadas, gravetos, folhas caídas de carvalho, faia, bordo e ginkgo e uma pequena samambaia para o chão da mata."
+    },
+    "ru": {
+      "name": "Лесная подстилка",
+      "summary": "Жёлуди, каштан, стоящие и лежащие шишки, веточки, опавшие листья дуба, бука, клёна и гинкго и маленький папоротник для лесной земли."
+    },
+    "tr": {
+      "name": "Orman Zemini",
+      "summary": "Orman zemini için meşe palamudu, kestane, dik ve yatık çam kozalakları, çubuklar, düşmüş meşe, kayın, akçaağaç ve ginkgo yaprakları ve küçük bir eğrelti."
+    }
+  },
+  "chickxel.shapes.fruit": {
+    "ja": {
+      "name": "フルーツ",
+      "summary": "手描きのフルーツ：赤・緑・黄のリンゴ、洋ナシ、バナナ、2 個のサクランボ、オレンジ、レモン、プラム、イチゴ。果物屋やピクニック、キッチンに。"
+    },
+    "zh-Hans": {
+      "name": "水果",
+      "summary": "手绘水果：红、绿、黄苹果、梨、香蕉、成对樱桃、橙子、柠檬、李子和草莓，适合水果摊、野餐和厨房。"
+    },
+    "zh-Hant": {
+      "name": "水果",
+      "summary": "手繪水果：紅、綠、黃蘋果、西洋梨、香蕉、成對櫻桃、柳橙、檸檬、李子與草莓，適合水果攤、野餐與廚房。"
+    },
+    "es": {
+      "name": "Fruta",
+      "summary": "Fruta dibujada a mano: manzanas rojas, verdes y amarillas, peras, plátanos, pares de cerezas, una naranja, un limón, una ciruela y una fresa, para fruterías, picnics y cocinas."
+    },
+    "fr": {
+      "name": "Fruits",
+      "summary": "Fruits dessinés à la main : pommes rouges, vertes et jaunes, poires, bananes, cerises, orange, citron, prune et fraise, pour étals, pique-niques et cuisines."
+    },
+    "de": {
+      "name": "Obst",
+      "summary": "Handgezeichnetes Obst: rote, grüne und gelbe Äpfel, Birnen, Bananen, Kirschpaare, Orange, Zitrone, Pflaume und Erdbeere für Obststände, Picknicks und Küchen."
+    },
+    "pt-BR": {
+      "name": "Frutas",
+      "summary": "Frutas desenhadas à mão: maçãs vermelhas, verdes e amarelas, peras, bananas, pares de cerejas, uma laranja, um limão, uma ameixa e um morango, para bancas, piqueniques e cozinhas."
+    },
+    "ru": {
+      "name": "Фрукты",
+      "summary": "Рисованные фрукты: красные, зелёные и жёлтые яблоки, груши, бананы, пары вишен, апельсин, лимон, слива и клубника для прилавков, пикников и кухонь."
+    },
+    "tr": {
+      "name": "Meyveler",
+      "summary": "Elle çizilmiş meyveler: kırmızı, yeşil ve sarı elmalar, armutlar, muzlar, kiraz çiftleri, portakal, limon, erik ve çilek; meyve tezgâhları, piknikler ve mutfaklar için."
+    }
+  },
+  "chickxel.shapes.gold-coin-stacks": {
+    "ja": {
+      "name": "金貨の山",
+      "summary": "やや上から見た金貨：1 枚やばらのコイン、低い山と高い山、根元にコインがある 2〜4 山のまとまり、コインの小山、立てたコイン。"
+    },
+    "zh-Hans": {
+      "name": "金币堆",
+      "summary": "略带俯视的金币：单枚与散落硬币、矮堆和高堆、底部散有硬币的两到四堆组合、硬币堆以及竖立的硬币。"
+    },
+    "zh-Hant": {
+      "name": "金幣堆",
+      "summary": "略從上方看的金幣：單枚與散落硬幣、矮與高的硬幣疊、底部散著硬幣的二到四疊組合、硬幣堆，以及一枚立起的硬幣。"
+    },
+    "es": {
+      "name": "Pilas de monedas de oro",
+      "summary": "Monedas de oro vistas un poco desde arriba: sueltas, pilas bajas y altas, grupos de dos a cuatro pilas con monedas en la base, montones y una moneda de canto."
+    },
+    "fr": {
+      "name": "Piles de pièces d'or",
+      "summary": "Pièces d'or vues légèrement de dessus : pièces isolées, piles basses et hautes, groupes de deux à quatre piles, tas de pièces et une pièce sur la tranche."
+    },
+    "de": {
+      "name": "Goldmünzstapel",
+      "summary": "Goldmünzen leicht von oben: einzelne und lose Münzen, niedrige und hohe Stapel, Gruppen aus zwei bis vier Stapeln, Münzhaufen und eine hochkant stehende Münze."
+    },
+    "pt-BR": {
+      "name": "Pilhas de Moedas de Ouro",
+      "summary": "Moedas de ouro vistas levemente de cima: moedas avulsas e soltas, pilhas baixas e altas, grupos de duas a quatro pilhas com moedas na base, montes de moedas e uma moeda em pé."
+    },
+    "ru": {
+      "name": "Стопки золотых монет",
+      "summary": "Золотые монеты чуть сверху: одиночные и россыпью, низкие и высокие стопки, группы из двух–четырёх стопок с монетами у основания, кучи монет и монета на ребре."
+    },
+    "tr": {
+      "name": "Altın Para Yığınları",
+      "summary": "Hafif yukarıdan görülen altın paralar: tek ve dağınık paralar, kısa ve uzun yığınlar, dibinde paralar olan ikili-dörtlü yığın grupları, para tepeleri ve dik duran bir para."
+    }
+  },
+  "chickxel.shapes.grass": {
+    "ja": {
+      "name": "草",
+      "summary": "明るい葉先の草むら。左右両向きで、草原や地面の縁に。"
+    },
+    "zh-Hans": {
+      "name": "草",
+      "summary": "叶尖颜色较浅的草丛，左右两个朝向，适合草地和地面边缘。"
+    },
+    "zh-Hant": {
+      "name": "草",
+      "summary": "葉尖較亮的草叢，兩個方向，適合草地與地面邊緣。"
+    },
+    "es": {
+      "name": "Hierba",
+      "summary": "Matas de hierba con puntas claras, mirando a ambos lados, para prados y bordes de suelo."
+    },
+    "fr": {
+      "name": "Herbe",
+      "summary": "Touffes d'herbe aux pointes claires, dans les deux sens, pour prairies et bords de sol."
+    },
+    "de": {
+      "name": "Gras",
+      "summary": "Grasbüschel mit hellen Halmspitzen in beide Richtungen, für Wiesen und Bodenkanten."
+    },
+    "pt-BR": {
+      "name": "Grama",
+      "summary": "Tufos de grama com pontas claras, virados para os dois lados, para campos e bordas de terreno."
+    },
+    "ru": {
+      "name": "Трава",
+      "summary": "Пучки травы со светлыми кончиками, в обе стороны, для лугов и края земли."
+    },
+    "tr": {
+      "name": "Çimen",
+      "summary": "Çayırlar ve zemin kenarları için açık uçlu, iki yöne bakan çimen öbekleri."
+    }
+  },
+  "chickxel.shapes.gray-brick-wall": {
+    "ja": {
+      "name": "灰色のレンガ壁",
+      "summary": "平らな石の笠木が付いたシームレスな灰色のレンガ壁。暗い、ひび割れ、欠け、苔むし、水染み、レンガ抜けのバリエーション付き。横にドラッグして壁を作れます。"
+    },
+    "zh-Hans": {
+      "name": "灰砖墙",
+      "summary": "带平石压顶的无缝灰砖墙段，包括深色、开裂、缺角、长苔、水渍和缺砖变体；横向拖动即可建墙。"
+    },
+    "zh-Hant": {
+      "name": "灰磚牆",
+      "summary": "有平石壓頂的無縫灰磚牆段，包含較暗、破裂、缺角、長苔、水漬與缺磚的變化；橫向拖曳即可建牆。"
+    },
+    "es": {
+      "name": "Muro de ladrillo gris",
+      "summary": "Tramos continuos de muro de ladrillo gris con remate de piedra, con variantes más oscuras, agrietadas, desconchadas, con musgo, manchadas y sin ladrillos; arrastra en horizontal."
+    },
+    "fr": {
+      "name": "Mur en briques grises",
+      "summary": "Segments de mur en briques grises raccordables avec chaperon en pierre, variantes plus sombres, fissurées, ébréchées, moussues, tachées et lacunaires ; glissez latéralement."
+    },
+    "de": {
+      "name": "Graue Ziegelwand",
+      "summary": "Nahtlose graue Ziegelwandstücke mit flacher Steinabdeckung, auch dunkler, rissig, abgeplatzt, bemoost, wasserfleckig oder mit fehlenden Ziegeln; seitlich ziehen zum Bauen."
+    },
+    "pt-BR": {
+      "name": "Muro de Tijolo Cinza",
+      "summary": "Segmentos contínuos de muro de tijolo cinza com capa de pedra plana, incluindo variações mais escuras, rachadas, lascadas, com musgo, manchadas e sem tijolos; arraste de lado para construir."
+    },
+    "ru": {
+      "name": "Серая кирпичная стена",
+      "summary": "Бесшовные сегменты серой кирпичной стены с плоским каменным верхом: тёмные, треснувшие, сколотые, замшелые, с потёками и без кирпичей; тяните вбок, чтобы строить стены."
+    },
+    "tr": {
+      "name": "Gri Tuğla Duvar",
+      "summary": "Düz taş başlıklı kesintisiz gri tuğla duvar parçaları; daha koyu, çatlak, kırık, yosunlu, su lekeli ve tuğlası eksik çeşitler dahil; duvar örmek için yana sürükleyin."
+    }
+  },
+  "chickxel.shapes.hearts": {
+    "ja": {
+      "name": "ハート",
+      "summary": "4 サイズの赤とピンクのハート。"
+    },
+    "zh-Hans": {
+      "name": "爱心",
+      "summary": "四种尺寸的红色和粉色爱心。"
+    },
+    "zh-Hant": {
+      "name": "愛心",
+      "summary": "四種尺寸的紅色與粉紅色愛心。"
+    },
+    "es": {
+      "name": "Corazones",
+      "summary": "Corazones rojos y rosas en cuatro tamaños."
+    },
+    "fr": {
+      "name": "Cœurs",
+      "summary": "Cœurs rouges et roses en quatre tailles."
+    },
+    "de": {
+      "name": "Herzen",
+      "summary": "Rote und rosa Herzen in vier Größen."
+    },
+    "pt-BR": {
+      "name": "Corações",
+      "summary": "Corações vermelhos e rosa em quatro tamanhos."
+    },
+    "ru": {
+      "name": "Сердца",
+      "summary": "Красные и розовые сердца четырёх размеров."
+    },
+    "tr": {
+      "name": "Kalpler",
+      "summary": "Dört boyutta kırmızı ve pembe kalpler."
+    }
+  },
+  "chickxel.shapes.holly-wreaths": {
+    "ja": {
+      "name": "ヒイラギとリース",
+      "summary": "赤や金のリボンと実が付いた 2 サイズの松のリース、左右両向きのヒイラギの小枝、ヤドリギ、赤と白のポインセチア、短い松のガーランド。"
+    },
+    "zh-Hans": {
+      "name": "冬青与花环",
+      "summary": "两种尺寸、带红色或金色蝴蝶结和浆果的松枝花环，左右朝向的冬青枝、槲寄生、红白一品红和短松枝花串。"
+    },
+    "zh-Hant": {
+      "name": "冬青與花圈",
+      "summary": "帶紅色或金色蝴蝶結與漿果的松枝花圈（兩種尺寸）、兩個方向的冬青枝、槲寄生、紅白聖誕紅，以及短松枝花環。"
+    },
+    "es": {
+      "name": "Acebo y coronas",
+      "summary": "Coronas de pino con lazos rojos o dorados y bayas en dos tamaños, ramitas de acebo a ambos lados, muérdago, flores de Pascua rojas y blancas y trozos de guirnalda de pino."
+    },
+    "fr": {
+      "name": "Houx et couronnes",
+      "summary": "Couronnes de sapin à nœuds rouges ou dorés et baies en deux tailles, brins de houx dans les deux sens, gui, poinsettias rouges et blancs et bouts de guirlande."
+    },
+    "de": {
+      "name": "Stechpalme & Kränze",
+      "summary": "Tannenkränze mit roten oder goldenen Schleifen und Beeren in zwei Größen, Stechpalmenzweige in beide Richtungen, Mistel, rote und weiße Weihnachtssterne und kurze Tannengirlanden."
+    },
+    "pt-BR": {
+      "name": "Azevinho e Guirlandas",
+      "summary": "Guirlandas de pinheiro com laços vermelhos ou dourados e frutinhas em dois tamanhos, ramos de azevinho para os dois lados, visco, bicos-de-papagaio vermelhos e brancos e pedaços curtos de festão."
+    },
+    "ru": {
+      "name": "Остролист и венки",
+      "summary": "Хвойные венки с красными или золотыми бантами и ягодами двух размеров, веточки остролиста в обе стороны, омела, красные и белые пуансеттии и короткие куски хвойной гирлянды."
+    },
+    "tr": {
+      "name": "Çobanpüskülü ve Çelenkler",
+      "summary": "İki boyutta kırmızı veya altın fiyonklu ve meyveli çam çelenkleri, iki yöne bakan çobanpüskülü dalları, ökseotu, kırmızı ve beyaz Atatürk çiçekleri ve kısa çam süsleri."
+    }
+  },
+  "chickxel.shapes.insects": {
+    "ja": {
+      "name": "虫",
+      "summary": "庭の小さな虫：羽を広げたり閉じたりした小さな蝶、ミツバチ、テントウムシ。左右両向き。"
+    },
+    "zh-Hans": {
+      "name": "昆虫",
+      "summary": "小型花园昆虫：展翅或合翅的小蝴蝶、蜜蜂和瓢虫，左右两个朝向。"
+    },
+    "zh-Hant": {
+      "name": "昆蟲",
+      "summary": "花園小蟲：翅膀張開或收起的小蝴蝶、蜜蜂與瓢蟲，兩個方向。"
+    },
+    "es": {
+      "name": "Insectos",
+      "summary": "Bichos pequeños de jardín: mariposas con alas abiertas o plegadas, abejas y mariquitas, mirando a ambos lados."
+    },
+    "fr": {
+      "name": "Insectes",
+      "summary": "Petites bestioles de jardin : papillons aux ailes ouvertes ou fermées, abeilles et coccinelles, dans les deux sens."
+    },
+    "de": {
+      "name": "Insekten",
+      "summary": "Kleine Gartentiere: kleine Schmetterlinge mit offenen oder gefalteten Flügeln, Honigbienen und Marienkäfer, in beide Richtungen."
+    },
+    "pt-BR": {
+      "name": "Insetos",
+      "summary": "Pequenos insetos de jardim: borboletinhas com asas abertas ou fechadas, abelhas e joaninhas, virados para os dois lados."
+    },
+    "ru": {
+      "name": "Насекомые",
+      "summary": "Мелкие садовые насекомые: бабочки с раскрытыми или сложенными крыльями, пчёлы и божьи коровки, в обе стороны."
+    },
+    "tr": {
+      "name": "Böcekler",
+      "summary": "Küçük bahçe böcekleri: kanatları açık veya kapalı küçük kelebekler, bal arıları ve uğur böcekleri, iki yöne bakan."
+    }
+  },
+  "chickxel.shapes.leaves": {
+    "ja": {
+      "name": "葉",
+      "summary": "4 つの形の緑の葉。左右両向きで、木や茂み、地面に。"
+    },
+    "zh-Hans": {
+      "name": "树叶",
+      "summary": "四种形状的绿色树叶，左右两个朝向，适合树木、灌木和地面。"
+    },
+    "zh-Hant": {
+      "name": "葉子",
+      "summary": "四種形狀的綠葉，兩個方向，適合樹木、灌木與地面。"
+    },
+    "es": {
+      "name": "Hojas",
+      "summary": "Hojas verdes en cuatro formas, mirando a ambos lados, para árboles, arbustos y suelo."
+    },
+    "fr": {
+      "name": "Feuilles",
+      "summary": "Feuilles vertes de quatre formes, dans les deux sens, pour arbres, buissons et sol."
+    },
+    "de": {
+      "name": "Blätter",
+      "summary": "Grüne Blätter in vier Formen, in beide Richtungen, für Bäume, Büsche und Boden."
+    },
+    "pt-BR": {
+      "name": "Folhas",
+      "summary": "Folhas verdes em quatro formatos, viradas para os dois lados, para árvores, arbustos e chão."
+    },
+    "ru": {
+      "name": "Листья",
+      "summary": "Зелёные листья четырёх форм, в обе стороны, для деревьев, кустов и земли."
+    },
+    "tr": {
+      "name": "Yapraklar",
+      "summary": "Ağaçlar, çalılar ve zemin için iki yöne bakan dört şekilde yeşil yapraklar."
+    }
+  },
+  "chickxel.shapes.lily-pads": {
+    "ja": {
+      "name": "スイレンの葉",
+      "summary": "上から見たスイレンの葉（切れ込みの向きはさまざま）、ピンクと白のスイレン、つぼみ、ウキクサ、柔らかな波紋。池や湖に。"
+    },
+    "zh-Hans": {
+      "name": "睡莲叶",
+      "summary": "俯视的睡莲叶，缺口朝向各异，另有粉色和白色睡莲、花苞、浮萍和柔和的涟漪圈，适合池塘和湖泊。"
+    },
+    "zh-Hant": {
+      "name": "睡蓮葉",
+      "summary": "俯視的睡蓮葉，缺口朝向各異，另有粉紅與白色睡蓮、花苞、浮萍與柔和漣漪，適合池塘與湖泊。"
+    },
+    "es": {
+      "name": "Nenúfares",
+      "summary": "Hojas de nenúfar vistas desde arriba con muescas en distintas direcciones, nenúfares rosas y blancos, un capullo, lenteja de agua y ondas suaves para estanques y lagos."
+    },
+    "fr": {
+      "name": "Nénuphars",
+      "summary": "Feuilles de nénuphar vues de dessus, encoches orientées diversement, fleurs roses et blanches, un bouton, des lentilles d'eau et des ronds dans l'eau pour mares et lacs."
+    },
+    "de": {
+      "name": "Seerosenblätter",
+      "summary": "Seerosenblätter von oben mit Kerben in verschiedene Richtungen, rosa und weiße Seerosen, eine Knospe, Entengrütze und Wellenringe für Teiche und Seen."
+    },
+    "pt-BR": {
+      "name": "Vitórias-régias",
+      "summary": "Folhas de vitória-régia vistas de cima com recortes em várias direções, ninfeias rosa e brancas, um botão, lentilhas-d'água e anéis suaves de ondulação para lagos."
+    },
+    "ru": {
+      "name": "Кувшинки",
+      "summary": "Кувшинки сверху с вырезами в разные стороны, розовые и белые водяные лилии, бутон, ряска и мягкие круги ряби для прудов и озёр."
+    },
+    "tr": {
+      "name": "Nilüfer Yaprakları",
+      "summary": "Farklı yönlere bakan oyuklu, yukarıdan görünümlü nilüfer yaprakları, pembe ve beyaz nilüferler, bir tomurcuk, su mercimeği ve yumuşak dalga halkaları; göletler ve göller için."
+    }
+  },
+  "chickxel.shapes.litter-and-trash": {
+    "ja": {
+      "name": "ゴミ",
+      "summary": "つぶれた空き缶、ペットボトルとガラス瓶、紙くず、バナナの皮、リンゴの芯、お菓子の袋、レジ袋、新聞、吸い殻、王冠、コーヒーカップ。散らかった通りに。"
+    },
+    "zh-Hans": {
+      "name": "垃圾与废弃物",
+      "summary": "压扁的汽水罐、塑料瓶和玻璃瓶、纸团、香蕉皮、苹果核、薯片袋、塑料袋、报纸、烟头、瓶盖和咖啡杯，适合脏乱街道。"
+    },
+    "zh-Hant": {
+      "name": "垃圾",
+      "summary": "壓扁的汽水罐、塑膠瓶與玻璃瓶、紙團、香蕉皮、蘋果核、洋芋片袋、塑膠袋、報紙、菸蒂、瓶蓋與咖啡杯，適合髒亂街道。"
+    },
+    "es": {
+      "name": "Basura y desperdicios",
+      "summary": "Latas aplastadas, botellas de plástico y vidrio, bolas de papel, una cáscara de plátano, un corazón de manzana, bolsas de patatas, periódico, colillas, tapones y vasos de café."
+    },
+    "fr": {
+      "name": "Déchets",
+      "summary": "Canettes écrasées, bouteilles en plastique et verre, boules de papier, peau de banane, trognon, sachets de chips, sac plastique, journal, mégots, capsules et gobelets."
+    },
+    "de": {
+      "name": "Müll & Abfall",
+      "summary": "Zerdrückte Dosen, Plastik- und Glasflaschen, Papierkugeln, Bananenschale, Apfelbutzen, Chipstüten, Plastiktüte, Zeitung, Kippen, Kronkorken und Kaffeebecher für vermüllte Straßen."
+    },
+    "pt-BR": {
+      "name": "Lixo e Sujeira",
+      "summary": "Latas amassadas, garrafas de plástico e vidro, bolas de papel, casca de banana, miolo de maçã, pacotes de salgadinho, sacola plástica, jornal, bitucas, tampinhas e copos de café para ruas sujas."
+    },
+    "ru": {
+      "name": "Мусор и отходы",
+      "summary": "Смятые банки, пластиковые и стеклянные бутылки, бумажные комки, банановая кожура, огрызок, пакеты от чипсов, пакет, газета, окурки, крышки и стаканы для замусоренных улиц."
+    },
+    "tr": {
+      "name": "Çöpler",
+      "summary": "Ezik kutular, plastik ve cam şişeler, kâğıt topları, muz kabuğu, elma koçanı, cips paketleri, poşet, gazete, sigara izmaritleri, şişe kapakları ve kahve bardakları."
+    }
+  },
+  "chickxel.shapes.logs-and-stumps": {
+    "ja": {
+      "name": "丸太と切り株",
+      "summary": "年輪の見えるオークと白樺の丸太、積んだ丸太、切り株、斧が刺さった切り株、割った薪、苔むした倒れ枝。"
+    },
+    "zh-Hans": {
+      "name": "原木与树桩",
+      "summary": "带年轮切面的橡木和桦木原木、堆叠的木柴堆、树桩、插着斧头的树桩、劈好的柴火和长苔的落枝。"
+    },
+    "zh-Hant": {
+      "name": "原木與樹樁",
+      "summary": "帶年輪截面的橡木與樺木原木、堆疊的木柴堆、樹樁、插著斧頭的樹樁、劈好的柴與長苔的斷枝。"
+    },
+    "es": {
+      "name": "Troncos y tocones",
+      "summary": "Troncos cortados de roble y abedul con anillos, una pila de troncos, tocones, un tocón con hacha, leña partida y una rama caída con musgo."
+    },
+    "fr": {
+      "name": "Bûches et souches",
+      "summary": "Bûches de chêne et de bouleau avec cernes, un tas de bûches, des souches, une souche avec une hache, du bois fendu et une branche moussue tombée."
+    },
+    "de": {
+      "name": "Stämme & Stümpfe",
+      "summary": "Eichen- und Birkenstämme mit Jahresringen, ein Holzstapel, Baumstümpfe, ein Stumpf mit Axt, Brennholz und ein bemooster Ast."
+    },
+    "pt-BR": {
+      "name": "Toras e Tocos",
+      "summary": "Toras cortadas de carvalho e bétula com anéis, uma pilha de toras, tocos de árvore, um toco com machado, lenha rachada e um galho caído com musgo."
+    },
+    "ru": {
+      "name": "Брёвна и пни",
+      "summary": "Спиленные дубовые и берёзовые брёвна с годичными кольцами, поленница, пни, пень с топором, колотые дрова и замшелая упавшая ветка."
+    },
+    "tr": {
+      "name": "Kütükler",
+      "summary": "Yıllık halkalı kesik meşe ve huş kütükleri, istif odun yığını, ağaç kütükleri, baltalı kütük, yarılmış odunlar ve yosunlu düşmüş dal."
+    }
+  },
+  "chickxel.shapes.mushrooms": {
+    "ja": {
+      "name": "キノコ",
+      "summary": "赤やオレンジの斑点のあるキノコ、茶色のヤマドリタケ、薄茶色のキノコの群れ、背の高い細いキノコ、小さな白いキノコ。森の地面やおとぎ話の場面に。"
+    },
+    "zh-Hans": {
+      "name": "蘑菇",
+      "summary": "红色和橙色斑点毒蘑菇、褐色牛肝菌、浅褐色蘑菇丛、细高蘑菇和白色小蘑菇，适合森林地面和童话场景。"
+    },
+    "zh-Hant": {
+      "name": "蘑菇",
+      "summary": "紅色與橙色斑點毒菇、褐色牛肝菌、棕褐色蘑菇叢、高瘦蘑菇與小白蘑菇，適合森林地面與童話場景。"
+    },
+    "es": {
+      "name": "Setas",
+      "summary": "Setas rojas y naranjas con motas, boletus marrones, grupos de setas beige, una seta alta y delgada y botoncitos blancos para bosques y escenas de cuento."
+    },
+    "fr": {
+      "name": "Champignons",
+      "summary": "Amanites rouges et orange à pois, cèpes bruns, grappes de champignons beiges, un champignon haut et fin et de petits champignons blancs pour forêts et contes."
+    },
+    "de": {
+      "name": "Pilze",
+      "summary": "Rote und orange gepunktete Fliegenpilze, braune Röhrlinge, hellbraune Pilzgruppen, ein hoher schlanker Pilz und winzige weiße Champignons für Waldböden und Märchenszenen."
+    },
+    "pt-BR": {
+      "name": "Cogumelos",
+      "summary": "Cogumelos vermelhos e laranja com pintas, boletos marrons, cachos de cogumelos bege, um cogumelo alto e fino e botõezinhos brancos para florestas e cenas de conto de fadas."
+    },
+    "ru": {
+      "name": "Грибы",
+      "summary": "Красные и оранжевые мухоморы, коричневые боровики, группы светлых грибов, высокий тонкий гриб и крошечные белые грибочки для лесной земли и сказочных сцен."
+    },
+    "tr": {
+      "name": "Mantarlar",
+      "summary": "Kırmızı ve turuncu benekli mantarlar, kahverengi çörek mantarları, açık kahve mantar kümeleri, uzun ince bir mantar ve minik beyaz mantarlar; orman ve masal sahneleri için."
+    }
+  },
+  "chickxel.shapes.mystery-boxes": {
+    "ja": {
+      "name": "ミステリーボックス",
+      "summary": "金・紫・青・赤・緑・銀のはてなブロック。2 サイズ、光るレアブロックと使用済みの空ブロック付きで、ゲーム風ステージに。"
+    },
+    "zh-Hans": {
+      "name": "神秘箱",
+      "summary": "金、紫、蓝、红、绿、银色的问号奖励方块，两种尺寸，发光的稀有方块和用过的空方块，适合游戏风格关卡。"
+    },
+    "zh-Hant": {
+      "name": "神秘方塊",
+      "summary": "金、紫、藍、紅、綠與銀色的問號寶物方塊，兩種尺寸，含發光的稀有方塊與用過的空方塊，適合遊戲風關卡。"
+    },
+    "es": {
+      "name": "Cajas misteriosas",
+      "summary": "Bloques de botín con interrogación en dorado, morado, azul, rojo, verde y plateado, dos tamaños, bloques raros brillantes y un bloque vacío usado, para niveles de juego."
+    },
+    "fr": {
+      "name": "Boîtes mystère",
+      "summary": "Blocs à butin à point d'interrogation or, violet, bleu, rouge, vert et argent, deux tailles, blocs rares lumineux et un bloc vide utilisé, pour niveaux de jeu."
+    },
+    "de": {
+      "name": "Mystery-Boxen",
+      "summary": "Fragezeichen-Beuteblöcke in Gold, Lila, Blau, Rot, Grün und Silber, zwei Größen, leuchtende seltene Blöcke und ein leerer Block, für Levels im Spielstil."
+    },
+    "pt-BR": {
+      "name": "Caixas Misteriosas",
+      "summary": "Blocos de recompensa com ponto de interrogação em dourado, roxo, azul, vermelho, verde e prata, dois tamanhos, blocos raros brilhantes e um bloco vazio usado, para fases estilo jogo."
+    },
+    "ru": {
+      "name": "Загадочные блоки",
+      "summary": "Блоки добычи со знаком вопроса: золотые, фиолетовые, синие, красные, зелёные и серебряные, двух размеров, светящиеся редкие блоки и пустой использованный блок для игровых уровней."
+    },
+    "tr": {
+      "name": "Gizemli Kutular",
+      "summary": "Altın, mor, mavi, kırmızı, yeşil ve gümüş soru işaretli ganimet blokları, iki boyut, parlayan nadir bloklar ve kullanılmış boş blok; oyun tarzı bölümler için."
+    }
+  },
+  "chickxel.shapes.mystery-gifts": {
+    "ja": {
+      "name": "ミステリーギフト",
+      "summary": "はてな柄の包装紙にリボンをかけた紫・青緑・赤・金・青・ピンク・緑のギフトボックス。複数サイズで、サプライズやご褒美の場面に。"
+    },
+    "zh-Hans": {
+      "name": "神秘礼物",
+      "summary": "用问号包装纸包裹、系着丝带和蝴蝶结的礼盒，有紫、青、红、金、蓝、粉、绿等颜色和多种尺寸，适合惊喜和奖励场景。"
+    },
+    "zh-Hant": {
+      "name": "神秘禮物",
+      "summary": "以問號包裝紙包裹、繫上緞帶與蝴蝶結的禮物盒，有紫、青綠、紅、金、藍、粉紅與綠色，多種尺寸，適合驚喜與獎勵場景。"
+    },
+    "es": {
+      "name": "Regalos misteriosos",
+      "summary": "Cajas de regalo con papel de interrogaciones y lazos en morado, turquesa, rojo, dorado, azul, rosa y verde, en varios tamaños, para escenas de sorpresa y recompensa."
+    },
+    "fr": {
+      "name": "Cadeaux mystère",
+      "summary": "Boîtes cadeaux en papier à points d'interrogation avec rubans et nœuds violets, turquoise, rouges, or, bleus, roses et verts, en plusieurs tailles, pour surprises et récompenses."
+    },
+    "de": {
+      "name": "Überraschungsgeschenke",
+      "summary": "Geschenkboxen in Fragezeichenpapier mit Bändern und Schleifen in Lila, Türkis, Rot, Gold, Blau, Rosa und Grün, in mehreren Größen, für Überraschungs- und Belohnungsszenen."
+    },
+    "pt-BR": {
+      "name": "Presentes Misteriosos",
+      "summary": "Caixas de presente com papel de ponto de interrogação, fitas e laços em roxo, verde-azulado, vermelho, dourado, azul, rosa e verde, em vários tamanhos, para cenas de surpresa e recompensa."
+    },
+    "ru": {
+      "name": "Загадочные подарки",
+      "summary": "Подарочные коробки в бумаге со знаками вопроса, с лентами и бантами: фиолетовые, бирюзовые, красные, золотые, синие, розовые и зелёные, разных размеров, для сюрпризов и наград."
+    },
+    "tr": {
+      "name": "Gizemli Hediyeler",
+      "summary": "Soru işaretli kâğıda sarılı; mor, camgöbeği, kırmızı, altın, mavi, pembe ve yeşil kurdeleli ve fiyonklu hediye kutuları, çeşitli boyutlarda; sürpriz ve ödül sahneleri için."
+    }
+  },
+  "chickxel.shapes.open-books": {
+    "ja": {
+      "name": "開いた本",
+      "summary": "さまざまな表紙色とサイズの開いた本。文字ページ、挿絵ページ、赤い装飾頭文字、めくりかけのページ付きで、机や読書の場面に。"
+    },
+    "zh-Hans": {
+      "name": "打开的书",
+      "summary": "多种封面颜色和尺寸的打开的书，带文字页、插图页、红色装饰首字母和正在翻动的书页，适合书桌和阅读场景。"
+    },
+    "zh-Hant": {
+      "name": "打開的書",
+      "summary": "多種封面顏色與尺寸的打開書本，有文字頁、插圖頁、紅色裝飾首字母與翻頁中的書，適合書桌與閱讀場景。"
+    },
+    "es": {
+      "name": "Libros abiertos",
+      "summary": "Libros abiertos en varios colores y tamaños con páginas de texto, ilustraciones, iniciales rojas iluminadas y una página pasando, para escritorios y escenas de lectura."
+    },
+    "fr": {
+      "name": "Livres ouverts",
+      "summary": "Livres ouverts de plusieurs couleurs et tailles avec pages de texte, d'images, lettrines rouges enluminées et une page qui tourne, pour bureaux et scènes de lecture."
+    },
+    "de": {
+      "name": "Offene Bücher",
+      "summary": "Offene Bücher in mehreren Farben und Größen mit Text- und Bildseiten, roten Initialen und umblätternder Seite, für Schreibtische und Leseszenen."
+    },
+    "pt-BR": {
+      "name": "Livros Abertos",
+      "summary": "Livros abertos em várias cores de capa e tamanhos com páginas de texto, ilustrações, iniciais vermelhas iluminadas e uma página virando, para mesas e cenas de leitura."
+    },
+    "ru": {
+      "name": "Открытые книги",
+      "summary": "Открытые книги разных цветов обложки и размеров со страницами текста, иллюстрациями, красными буквицами и переворачиваемой страницей для столов и сцен чтения."
+    },
+    "tr": {
+      "name": "Açık Kitaplar",
+      "summary": "Çeşitli kapak renk ve boyutlarında; yazılı, resimli, kırmızı süslü baş harfli sayfalar ve çevrilen bir sayfayla açık kitaplar; masalar ve okuma sahneleri için."
+    }
+  },
+  "chickxel.shapes.paint-splatters": {
+    "ja": {
+      "name": "絵の具の飛び散り",
+      "summary": "小さな飛沫を伴うつややかな絵の具の跳ね。赤・青・黄・緑・紫・白・黒など、垂れる絵の具や筆のこすれ跡付き。"
+    },
+    "zh-Hans": {
+      "name": "颜料飞溅",
+      "summary": "带周围小飞沫的光泽颜料斑点，有红、蓝、黄、绿、紫、白、黑等颜色，另有滴落的颜料和笔刷涂抹痕。"
+    },
+    "zh-Hant": {
+      "name": "油漆潑濺",
+      "summary": "帶周圍小水滴的光亮油漆潑點，有紅、藍、黃、綠、紫、白、黑等色，另有滴落的油漆與筆刷塗痕。"
+    },
+    "es": {
+      "name": "Salpicaduras de pintura",
+      "summary": "Manchas de pintura brillantes con gotitas en rojo, azul, amarillo, verde, morado, blanco, negro y más, además de pintura goteando y pinceladas."
+    },
+    "fr": {
+      "name": "Éclaboussures de peinture",
+      "summary": "Éclaboussures de peinture brillantes avec gouttelettes en rouge, bleu, jaune, vert, violet, blanc, noir et plus, plus des coulures et traces de pinceau."
+    },
+    "de": {
+      "name": "Farbspritzer",
+      "summary": "Glänzende Farbkleckse mit Tröpfchen in Rot, Blau, Gelb, Grün, Lila, Weiß, Schwarz und mehr, dazu tropfende Farbe und Pinselstriche."
+    },
+    "pt-BR": {
+      "name": "Respingos de Tinta",
+      "summary": "Respingos de tinta brilhantes com gotículas em vermelho, azul, amarelo, verde, roxo, branco, preto e mais, além de tinta escorrendo e pinceladas."
+    },
+    "ru": {
+      "name": "Брызги краски",
+      "summary": "Глянцевые кляксы краски с брызгами: красные, синие, жёлтые, зелёные, фиолетовые, белые, чёрные и другие, а также подтёки краски и мазки кистью."
+    },
+    "tr": {
+      "name": "Boya Sıçramaları",
+      "summary": "Kırmızı, mavi, sarı, yeşil, mor, beyaz, siyah ve daha fazla renkte damlacıklı parlak boya lekeleri; ayrıca damlayan boya ve fırça izleri."
+    }
+  },
+  "chickxel.shapes.papers-and-letters": {
+    "ja": {
+      "name": "紙と手紙",
+      "summary": "少し傾いた紙（文章、見出し、羊皮紙、罫線ノート）、丸めた紙くず、折りたたんだメモ、封蝋や切手付きの封筒。"
+    },
+    "zh-Hans": {
+      "name": "纸张与信件",
+      "summary": "略微旋转的散页纸（文字、标题、羊皮纸、横线笔记本），揉皱的纸团、折叠的便条，以及带蜡封或邮票的信封。"
+    },
+    "zh-Hant": {
+      "name": "紙張與信件",
+      "summary": "略微旋轉的散紙（文字、標題、羊皮紙、橫線筆記紙）、揉皺的紙團、摺起的便條，以及有蠟封或郵票的信封。"
+    },
+    "es": {
+      "name": "Papeles y cartas",
+      "summary": "Hojas sueltas algo giradas (texto, título, pergamino, cuaderno pautado), bolas de papel arrugado, una nota doblada y sobres con sello de cera o sello postal."
+    },
+    "fr": {
+      "name": "Papiers et lettres",
+      "summary": "Feuilles légèrement tournées (texte, titre, parchemin, cahier ligné), boules de papier froissé, un mot plié et des enveloppes cachetées à la cire ou timbrées."
+    },
+    "de": {
+      "name": "Papiere & Briefe",
+      "summary": "Leicht gedrehte Blätter (Text, Überschrift, Pergament, liniert), zerknüllte Papierkugeln, ein gefalteter Zettel und Umschläge mit Wachssiegel oder Briefmarke."
+    },
+    "pt-BR": {
+      "name": "Papéis e Cartas",
+      "summary": "Folhas soltas levemente giradas (texto, título, pergaminho, caderno pautado), bolas de papel amassado, um bilhete dobrado e envelopes com selo de cera ou selo postal."
+    },
+    "ru": {
+      "name": "Бумаги и письма",
+      "summary": "Слегка повёрнутые листы бумаги (текст, заголовок, пергамент, тетрадь в линейку), бумажные комки, сложенная записка и конверты с сургучной печатью или маркой."
+    },
+    "tr": {
+      "name": "Kâğıtlar ve Mektuplar",
+      "summary": "Hafif döndürülmüş kâğıtlar (yazı, başlık, parşömen, çizgili defter), buruşuk kâğıt topları, katlanmış not ve mühürlü veya pullu zarflar."
+    }
+  },
+  "chickxel.shapes.party-balloons": {
+    "ja": {
+      "name": "風船",
+      "summary": "さまざまな色・サイズ・傾きのつややかなパーティー風船とカールしたリボン。ハート風船、3 個の束、星形のホイル風船も。"
+    },
+    "zh-Hans": {
+      "name": "气球",
+      "summary": "多种颜色、尺寸和倾斜角度的闪亮派对气球，带卷曲丝带，另有心形气球、三个一束和星形铝膜气球。"
+    },
+    "zh-Hant": {
+      "name": "氣球",
+      "summary": "多種顏色、尺寸與傾斜角度、帶捲曲緞帶的亮面派對氣球，另有愛心氣球、三顆一束與星形鋁箔氣球。"
+    },
+    "es": {
+      "name": "Globos",
+      "summary": "Globos de fiesta brillantes en muchos colores, tamaños e inclinaciones con cintas rizadas, además de globos de corazón, ramilletes de tres y globos metalizados de estrella."
+    },
+    "fr": {
+      "name": "Ballons",
+      "summary": "Ballons de fête brillants de toutes couleurs, tailles et inclinaisons avec rubans bouclés, plus ballons cœur, grappes de trois et ballons étoile en aluminium."
+    },
+    "de": {
+      "name": "Luftballons",
+      "summary": "Glänzende Partyballons in vielen Farben, Größen und Neigungen mit Ringelbändern, dazu Herzballons, Dreierbündel und Sternfolienballons."
+    },
+    "pt-BR": {
+      "name": "Balões",
+      "summary": "Balões de festa brilhantes em muitas cores, tamanhos e inclinações com fitas enroladas, mais balões de coração, cachos de três e balões metalizados de estrela."
+    },
+    "ru": {
+      "name": "Воздушные шары",
+      "summary": "Блестящие воздушные шары разных цветов, размеров и наклонов с кудрявыми лентами, шары-сердца, связки по три и фольгированные шары-звёзды."
+    },
+    "tr": {
+      "name": "Balonlar",
+      "summary": "Kıvrık kurdeleli, birçok renk, boyut ve eğimde parlak parti balonları; ayrıca kalp balonlar, üçlü demetler ve yıldız folyo balonlar."
+    }
+  },
+  "chickxel.shapes.pebbles": {
+    "ja": {
+      "name": "小石",
+      "summary": "左上から光が当たった 8 サイズの灰色の小石。"
+    },
+    "zh-Hans": {
+      "name": "鹅卵石",
+      "summary": "八种尺寸的灰色鹅卵石，光源来自左上方。"
+    },
+    "zh-Hant": {
+      "name": "鵝卵石",
+      "summary": "八種尺寸的灰色鵝卵石，光線來自左上。"
+    },
+    "es": {
+      "name": "Guijarros",
+      "summary": "Guijarros grises en ocho tamaños, iluminados desde arriba a la izquierda."
+    },
+    "fr": {
+      "name": "Cailloux",
+      "summary": "Cailloux gris en huit tailles, éclairés du haut à gauche."
+    },
+    "de": {
+      "name": "Kiesel",
+      "summary": "Graue Kiesel in acht Größen, von oben links beleuchtet."
+    },
+    "pt-BR": {
+      "name": "Seixos",
+      "summary": "Seixos cinza em oito tamanhos, iluminados do canto superior esquerdo."
+    },
+    "ru": {
+      "name": "Галька",
+      "summary": "Серая галька восьми размеров с освещением слева сверху."
+    },
+    "tr": {
+      "name": "Çakıllar",
+      "summary": "Sol üstten aydınlatılmış sekiz boyutta gri çakıllar."
+    }
+  },
+  "chickxel.shapes.petals": {
+    "ja": {
+      "name": "花びら",
+      "summary": "舞い散る花用の、縁が半透明の小さなピンクの花びら。"
+    },
+    "zh-Hans": {
+      "name": "花瓣",
+      "summary": "边缘半透明的粉色小花瓣，用于飘落的花。"
+    },
+    "zh-Hant": {
+      "name": "花瓣",
+      "summary": "邊緣半透明的粉紅色小花瓣，適合飄落的花。"
+    },
+    "es": {
+      "name": "Pétalos",
+      "summary": "Pétalos rosas diminutos con bordes semitransparentes para flores que caen."
+    },
+    "fr": {
+      "name": "Pétales",
+      "summary": "Minuscules pétales roses aux bords semi-transparents pour des fleurs qui tombent."
+    },
+    "de": {
+      "name": "Blütenblätter",
+      "summary": "Winzige rosa Blütenblätter mit halbtransparenten Rändern für fallende Blüten."
+    },
+    "pt-BR": {
+      "name": "Pétalas",
+      "summary": "Pétalas rosa minúsculas com bordas semitransparentes para flores caindo."
+    },
+    "ru": {
+      "name": "Лепестки",
+      "summary": "Крошечные розовые лепестки с полупрозрачными краями для опадающего цвета."
+    },
+    "tr": {
+      "name": "Taç Yapraklar",
+      "summary": "Düşen çiçekler için yarı saydam kenarlı minik pembe taç yapraklar."
+    }
+  },
+  "chickxel.shapes.picket-fence": {
+    "ja": {
+      "name": "ピケットフェンス",
+      "summary": "尖った杭、2 本の横木、支柱の白いピケットフェンス。古びた杭、欠けた杭、折れた杭、花のつるが絡んだ杭も。横にドラッグして庭の柵に。"
+    },
+    "zh-Hans": {
+      "name": "尖桩篱笆",
+      "summary": "白色尖头尖桩篱笆，带两根横杆和立柱，另有风化、缺失、断裂和缠花藤的尖桩；横向拖动绘制花园篱笆。"
+    },
+    "zh-Hant": {
+      "name": "尖樁籬笆",
+      "summary": "白漆尖頭木樁籬笆，有兩條橫桿與柱子，另有風化、缺少、斷裂與爬滿花藤的木樁；橫向拖曳即成花園籬笆。"
+    },
+    "es": {
+      "name": "Valla de estacas",
+      "summary": "Valla blanca de estacas puntiagudas con dos travesaños y postes, más estacas gastadas, ausentes, rotas y con enredaderas; arrastra en horizontal para una valla de jardín."
+    },
+    "fr": {
+      "name": "Palissade",
+      "summary": "Palissade blanche à piquets pointus, deux traverses et poteaux, plus piquets usés, manquants, cassés et fleuris ; glissez latéralement pour une clôture de jardin."
+    },
+    "de": {
+      "name": "Lattenzaun",
+      "summary": "Weiß gestrichener Lattenzaun mit spitzen Latten, zwei Querlatten und Pfosten, dazu verwitterte, fehlende, kaputte und berankte Latten; seitlich ziehen für einen Gartenzaun."
+    },
+    "pt-BR": {
+      "name": "Cerca de Estacas",
+      "summary": "Cerca branca de estacas pontudas com duas travessas e postes, mais estacas gastas, faltando, quebradas e com trepadeira florida; arraste de lado para uma cerca de jardim."
+    },
+    "ru": {
+      "name": "Штакетник",
+      "summary": "Белый крашеный штакетник с острыми планками, двумя прожилинами и столбами, а также выцветшие, недостающие, сломанные и увитые цветами планки; тяните вбок для садового забора."
+    },
+    "tr": {
+      "name": "Çit",
+      "summary": "Sivri uçlu, iki kirişli ve direkli beyaz boyalı çit; ayrıca yıpranmış, eksik, kırık ve sarmaşıklı çıtalar; bahçe çiti için yana sürükleyin."
+    }
+  },
+  "chickxel.shapes.pine-needles": {
+    "ja": {
+      "name": "松葉",
+      "summary": "濃い緑と明るい緑の松葉の小枝。左右両向き。"
+    },
+    "zh-Hans": {
+      "name": "松针",
+      "summary": "深绿和浅绿色的松针枝和细枝，左右两个朝向。"
+    },
+    "zh-Hant": {
+      "name": "松針",
+      "summary": "深綠與淺綠色的松針枝與細枝，兩個方向。"
+    },
+    "es": {
+      "name": "Agujas de pino",
+      "summary": "Ramitas de agujas de pino en verde oscuro y claro, mirando a ambos lados."
+    },
+    "fr": {
+      "name": "Aiguilles de pin",
+      "summary": "Brins d'aiguilles de pin et brindilles vert foncé et clair, dans les deux sens."
+    },
+    "de": {
+      "name": "Kiefernnadeln",
+      "summary": "Kiefernnadelzweige und Zweiglein in Dunkel- und Hellgrün, in beide Richtungen."
+    },
+    "pt-BR": {
+      "name": "Agulhas de Pinheiro",
+      "summary": "Raminhos e galhos de pinheiro em verde escuro e claro, virados para os dois lados."
+    },
+    "ru": {
+      "name": "Хвоя",
+      "summary": "Веточки хвои тёмно- и светло-зелёные, в обе стороны."
+    },
+    "tr": {
+      "name": "Çam iğneleri",
+      "summary": "Koyu ve açık yeşil, iki yöne bakan çam iğnesi dalları ve çubuklar."
+    }
+  },
+  "chickxel.shapes.pine-trees": {
+    "ja": {
+      "name": "針葉樹",
+      "summary": "高さ 12〜40 px の横から見た針葉樹。濃い緑・青緑・黄緑で段状の枝と幹が見え、一部は雪化粧。森の背景に。"
+    },
+    "zh-Hans": {
+      "name": "松树",
+      "summary": "侧视的针叶树，高 12 到 40 px，深绿、蓝绿和黄绿色，层叠树冠、可见树干，部分覆雪，适合森林背景。"
+    },
+    "zh-Hant": {
+      "name": "松樹",
+      "summary": "高 12 到 40 px 的側面針葉樹，深綠、藍綠與黃綠色，層層分明且可見樹幹，部分覆雪，適合森林背景。"
+    },
+    "es": {
+      "name": "Pinos",
+      "summary": "Coníferas vistas de lado de 12 a 40 px de alto en verdes oscuros, azulados y amarillentos con pisos de ramas y troncos visibles, algunas nevadas, para fondos de bosque."
+    },
+    "fr": {
+      "name": "Sapins",
+      "summary": "Conifères de profil de 12 à 40 px de haut en vert foncé, bleuté et jaunâtre, étages superposés et troncs visibles, certains enneigés, pour fonds de forêt."
+    },
+    "de": {
+      "name": "Nadelbäume",
+      "summary": "Nadelbäume in Seitenansicht, 12 bis 40 px hoch, in dunklem, blauem und gelbem Grün mit Etagen und sichtbarem Stamm, teils verschneit, für Waldhintergründe."
+    },
+    "pt-BR": {
+      "name": "Pinheiros",
+      "summary": "Coníferas vistas de lado com 12 a 40 px de altura em verdes escuros, azulados e amarelados, com camadas e troncos visíveis, algumas com neve, para fundos de floresta."
+    },
+    "ru": {
+      "name": "Ели",
+      "summary": "Хвойные деревья сбоку высотой 12–40 px в тёмных, сизых и жёлто-зелёных тонах с ярусами и видимыми стволами, некоторые в снегу, для лесного фона."
+    },
+    "tr": {
+      "name": "Çam Ağaçları",
+      "summary": "Koyu, mavi ve sarı yeşil tonlarda, katmanlı ve gövdesi görünen 12-40 px boyunda yandan iğne yapraklılar, bazıları karlı; orman arka planları için."
+    }
+  },
+  "chickxel.shapes.potions-and-bottles": {
+    "ja": {
+      "name": "ポーションとボトル",
+      "summary": "コルク栓のガラスのポーション（丸フラスコ、小瓶、角瓶、円錐フラスコ）を赤・青・緑・紫・金で。光る魔法のポーション、水たまりのある割れたフラスコも。"
+    },
+    "zh-Hans": {
+      "name": "药水与瓶子",
+      "summary": "红、蓝、绿、紫、金色的软木塞玻璃药水（圆底烧瓶、小瓶、方瓶、锥形瓶），发光魔法药水以及带水洼的破瓶。"
+    },
+    "zh-Hant": {
+      "name": "藥水與瓶子",
+      "summary": "紅、藍、綠、紫與金色的軟木塞玻璃藥水（圓瓶、小瓶、方瓶、錐形瓶）、發光魔法藥水，以及帶水灘的破瓶。"
+    },
+    "es": {
+      "name": "Pociones y botellas",
+      "summary": "Pociones con corcho (matraces redondos, viales, botellas cuadradas, matraces cónicos) en rojo, azul, verde, morado y dorado, pociones mágicas brillantes y matraces rotos."
+    },
+    "fr": {
+      "name": "Potions et fioles",
+      "summary": "Potions bouchées (flacons ronds, fioles, bouteilles carrées, coniques) rouges, bleues, vertes, violettes et or, potions magiques lumineuses et flacons brisés avec flaques."
+    },
+    "de": {
+      "name": "Tränke & Flaschen",
+      "summary": "Verkorkte Glastränke (Rundkolben, Phiolen, eckige Flaschen, Kegelkolben) in Rot, Blau, Grün, Lila und Gold, leuchtende Zaubertränke und zerbrochene Kolben mit Pfützen."
+    },
+    "pt-BR": {
+      "name": "Poções e Frascos",
+      "summary": "Poções em vidro com rolha (frascos redondos, ampolas, garrafas quadradas, frascos cônicos) em vermelho, azul, verde, roxo e dourado, poções mágicas brilhantes e frascos quebrados com poças."
+    },
+    "ru": {
+      "name": "Зелья и бутылки",
+      "summary": "Стеклянные зелья с пробками (круглые колбы, пузырьки, квадратные бутылки, конические колбы) красные, синие, зелёные, фиолетовые и золотые, светящиеся зелья и разбитые колбы с лужами."
+    },
+    "tr": {
+      "name": "İksirler ve Şişeler",
+      "summary": "Mantarlı cam iksirler (yuvarlak şişe, tüp, kare şişe, konik şişe) kırmızı, mavi, yeşil, mor ve altın renkte, parlayan sihirli iksirler ve su birikintili kırık şişeler."
+    }
+  },
+  "chickxel.shapes.puddles": {
+    "ja": {
+      "name": "水たまり",
+      "summary": "空の映り込みがある半透明の青灰色の雨の水たまり。さまざまなサイズと形で、波紋や浮かぶ葉がついたものも。小さな水しぶきも。"
+    },
+    "zh-Hans": {
+      "name": "水洼",
+      "summary": "半透明蓝灰色雨后水洼，多种大小和形状，带天空反光，部分有涟漪或漂浮的树叶，另有小水花。"
+    },
+    "zh-Hant": {
+      "name": "水窪",
+      "summary": "多種大小與形狀的半透明藍灰色雨水窪，帶天空反光，部分有漣漪或漂浮的葉子，另有小水花。"
+    },
+    "es": {
+      "name": "Charcos",
+      "summary": "Charcos de lluvia gris azulados semitransparentes en muchos tamaños y formas con reflejos del cielo, algunos con ondas o una hoja flotando, más gotas de salpicadura."
+    },
+    "fr": {
+      "name": "Flaques",
+      "summary": "Flaques de pluie gris-bleu semi-transparentes de toutes tailles et formes avec reflets du ciel, certaines avec ondulations ou feuille flottante, plus des gouttes."
+    },
+    "de": {
+      "name": "Pfützen",
+      "summary": "Halbtransparente blaugraue Regenpfützen in vielen Größen und Formen mit Himmelsreflexen, teils mit Wellen oder schwimmendem Blatt, dazu kleine Spritzer."
+    },
+    "pt-BR": {
+      "name": "Poças",
+      "summary": "Poças de chuva azul-acinzentadas semitransparentes em vários tamanhos e formatos com reflexos do céu, algumas com ondulações ou uma folha boiando, mais pequenas gotas de respingo."
+    },
+    "ru": {
+      "name": "Лужи",
+      "summary": "Полупрозрачные сине-серые лужи разных размеров и форм с бликами неба, некоторые с рябью или листиком, а также мелкие брызги."
+    },
+    "tr": {
+      "name": "Su Birikintileri",
+      "summary": "Gökyüzü yansımalı, birçok boyut ve şekilde yarı saydam mavi-gri yağmur birikintileri; bazıları dalgalı ya da yüzen yapraklı; ayrıca küçük sıçrama damlaları."
+    }
+  },
+  "chickxel.shapes.pumpkins": {
+    "ja": {
+      "name": "カボチャ",
+      "summary": "筋のあるオレンジのカボチャ（丸型・縦長・平型・小型）、緑と白のカボチャ、光るジャック・オー・ランタン、ヒョウタン、積んだカボチャ。収穫祭やハロウィンに。"
+    },
+    "zh-Hans": {
+      "name": "南瓜",
+      "summary": "圆形、高、扁和小的橙色棱纹南瓜，绿色和白色南瓜，发光的南瓜灯、葫芦和南瓜堆，适合丰收或万圣节。"
+    },
+    "zh-Hant": {
+      "name": "南瓜",
+      "summary": "圓、高、扁與小型的橙色稜紋南瓜、綠色與白色南瓜、發光的雕刻南瓜燈、葫蘆與南瓜堆，適合豐收或萬聖節。"
+    },
+    "es": {
+      "name": "Calabazas",
+      "summary": "Calabazas naranjas acanaladas redondas, altas, planas y pequeñas, calabazas verdes y blancas, calabazas talladas brillantes, calabacines y una pila para cosecha o Halloween."
+    },
+    "fr": {
+      "name": "Citrouilles",
+      "summary": "Citrouilles orange côtelées rondes, hautes, plates et petites, citrouilles vertes et blanches, lanternes sculptées lumineuses, coloquintes et une pile pour récolte ou Halloween."
+    },
+    "de": {
+      "name": "Kürbisse",
+      "summary": "Gerippte orange Kürbisse in rund, hoch, flach und klein, grüne und weiße Kürbisse, leuchtende Jack-o'-Lanterns, Zierkürbisse und ein Kürbisstapel für Ernte oder Halloween."
+    },
+    "pt-BR": {
+      "name": "Abóboras",
+      "summary": "Abóboras laranja gomadas redondas, altas, achatadas e pequenas, abóboras verdes e brancas, lanternas de abóbora acesas, cabaças e uma pilha de abóboras para colheita ou Halloween."
+    },
+    "ru": {
+      "name": "Тыквы",
+      "summary": "Ребристые оранжевые тыквы круглые, высокие, плоские и маленькие, зелёные и белые тыквы, светящиеся резные фонари Джека, декоративные тыквы и стопка тыкв для урожая или Хэллоуина."
+    },
+    "tr": {
+      "name": "Balkabakları",
+      "summary": "Yuvarlak, uzun, basık ve küçük dilimli turuncu balkabakları, yeşil ve beyaz balkabakları, parlayan oyma fenerler, su kabakları ve balkabağı yığını; hasat veya Cadılar Bayramı için."
+    }
+  },
+  "chickxel.shapes.quill-pens": {
+    "ja": {
+      "name": "羽根ペン",
+      "summary": "白・タカの茶・カラスの黒・赤・青・緑の羽根ペン。2 つの角度と左右両向き、インク壺に立てた羽根ペン付き。"
+    },
+    "zh-Hans": {
+      "name": "羽毛笔",
+      "summary": "白色、鹰褐色、渡鸦黑、红、蓝、绿的羽毛笔，两种角度和左右两个朝向，另有插在墨水瓶里的羽毛笔。"
+    },
+    "zh-Hant": {
+      "name": "羽毛筆",
+      "summary": "白色、鷹褐、烏鴉黑、紅、藍與綠色的羽毛筆，兩種角度與兩個方向，另有插在墨水瓶裡的羽毛筆。"
+    },
+    "es": {
+      "name": "Plumas de escribir",
+      "summary": "Plumas de ave en blanco, marrón halcón, negro cuervo, rojo, azul y verde en dos ángulos y ambas direcciones, más una pluma en un tintero."
+    },
+    "fr": {
+      "name": "Plumes d'écriture",
+      "summary": "Plumes d'oie blanches, brun faucon, noir corbeau, rouges, bleues et vertes, sous deux angles et dans les deux sens, plus une plume dans un encrier."
+    },
+    "de": {
+      "name": "Federkiele",
+      "summary": "Federkiele in Weiß, Falkenbraun, Rabenschwarz, Rot, Blau und Grün in zwei Winkeln und beiden Richtungen, dazu ein Kiel im Tintenfass."
+    },
+    "pt-BR": {
+      "name": "Penas de Escrever",
+      "summary": "Penas de escrever em branco, marrom-falcão, preto-corvo, vermelho, azul e verde em dois ângulos e ambas as direções, mais uma pena num tinteiro."
+    },
+    "ru": {
+      "name": "Гусиные перья",
+      "summary": "Гусиные перья белые, коричневые ястребиные, чёрные вороньи, красные, синие и зелёные под двумя углами в обе стороны, а также перо в чернильнице."
+    },
+    "tr": {
+      "name": "Tüy Kalemler",
+      "summary": "İki açıda ve iki yönde beyaz, şahin kahvesi, kuzgun siyahı, kırmızı, mavi ve yeşil tüy kalemler; ayrıca hokkada duran bir tüy kalem."
+    }
+  },
+  "chickxel.shapes.raindrops": {
+    "ja": {
+      "name": "雨粒",
+      "summary": "半透明の水色の雨粒と斜めの雨筋。"
+    },
+    "zh-Hans": {
+      "name": "雨滴",
+      "summary": "半透明浅蓝色雨滴和倾斜雨丝。"
+    },
+    "zh-Hant": {
+      "name": "雨滴",
+      "summary": "半透明的淡藍色雨滴與斜向雨絲。"
+    },
+    "es": {
+      "name": "Gotas de lluvia",
+      "summary": "Gotas de lluvia azul claro semitransparentes y trazos de lluvia inclinados."
+    },
+    "fr": {
+      "name": "Gouttes de pluie",
+      "summary": "Gouttes bleu clair semi-transparentes et traits de pluie obliques."
+    },
+    "de": {
+      "name": "Regentropfen",
+      "summary": "Halbtransparente hellblaue Regentropfen und schräge Regenstriche."
+    },
+    "pt-BR": {
+      "name": "Gotas de Chuva",
+      "summary": "Gotas de chuva azul-claras semitransparentes e riscos de chuva inclinados."
+    },
+    "ru": {
+      "name": "Капли дождя",
+      "summary": "Полупрозрачные светло-голубые капли и косые струи дождя."
+    },
+    "tr": {
+      "name": "Yağmur damlaları",
+      "summary": "Yarı saydam açık mavi yağmur damlaları ve eğik yağmur çizgileri."
+    }
+  },
+  "chickxel.shapes.red-brick-fence": {
+    "ja": {
+      "name": "赤レンガの塀",
+      "summary": "コンクリートの笠木と石の土台が付いた低い赤レンガの庭塀。柱、鉄柵の窓、透かし積み、焼けたレンガ、ツタも。横にドラッグして作れます。"
+    },
+    "zh-Hans": {
+      "name": "红砖围墙",
+      "summary": "带混凝土压顶和石基的低矮红砖花园墙，另有砖柱、铁栏窗、镂空砖砌、烧砖和常春藤；横向拖动即可建造。"
+    },
+    "zh-Hant": {
+      "name": "紅磚圍牆",
+      "summary": "有水泥壓頂與石基的低矮紅磚花園牆，另有柱子、鐵欄窗、鏤空磚牆、燒過的磚與常春藤；橫向拖曳即可建造。"
+    },
+    "es": {
+      "name": "Valla de ladrillo rojo",
+      "summary": "Muro bajo de ladrillo rojo con remate de hormigón y base de piedra, más pilares, ventanas con reja, ladrillo calado, ladrillos quemados y hiedra; arrastra en horizontal."
+    },
+    "fr": {
+      "name": "Muret en briques rouges",
+      "summary": "Muret de jardin en briques rouges avec chaperon en béton et base en pierre, plus piliers, grilles en fer, briques ajourées, brûlées et lierre ; glissez latéralement."
+    },
+    "de": {
+      "name": "Rote Ziegelmauer",
+      "summary": "Niedrige rote Gartenmauer mit Betonabdeckung und Steinsockel, dazu Pfeiler, Eisengitterfenster, Lochmauerwerk, dunkle Ziegel und Efeu; seitlich ziehen zum Bauen."
+    },
+    "pt-BR": {
+      "name": "Cerca de Tijolo Vermelho",
+      "summary": "Muro baixo de tijolo vermelho com capa de concreto e base de pedra, mais pilares, janelas com grade de ferro, tijolos vazados, tijolos queimados e hera; arraste de lado para construir."
+    },
+    "ru": {
+      "name": "Ограда из красного кирпича",
+      "summary": "Низкая садовая ограда из красного кирпича с бетонным верхом и каменным основанием, столбы, кованые решётки, ажурная кладка, обожжённый кирпич и плющ; тяните вбок для постройки."
+    },
+    "tr": {
+      "name": "Kırmızı Tuğla Duvar",
+      "summary": "Beton başlıklı ve taş tabanlı alçak kırmızı tuğla bahçe duvarı; ayrıca sütunlar, demir korkuluklu pencereler, delikli tuğla, yanık tuğlalar ve sarmaşık; inşa için yana sürükleyin."
+    }
+  },
+  "chickxel.shapes.round-trees-bushes": {
+    "ja": {
+      "name": "丸い木と茂み",
+      "summary": "横から見た丸い樹冠の落葉樹。複数のサイズと緑色、紅葉の木と花の咲いた木、丸い茂みや低木も。"
+    },
+    "zh-Hans": {
+      "name": "圆冠树与灌木",
+      "summary": "侧视的阔叶树，圆形树冠，多种尺寸和绿色，一棵秋树和一棵开花树，另有圆形灌木丛。"
+    },
+    "zh-Hant": {
+      "name": "圓形樹木與灌木",
+      "summary": "側面的落葉樹，圓形樹冠有多種尺寸與綠色，另有秋天的樹與開花的樹，以及圓形灌木叢。"
+    },
+    "es": {
+      "name": "Árboles y arbustos redondos",
+      "summary": "Árboles de hoja caduca vistos de lado con copas redondas en varios tamaños y verdes, un árbol otoñal y uno en flor, además de arbustos redondos."
+    },
+    "fr": {
+      "name": "Arbres ronds et buissons",
+      "summary": "Arbres feuillus de profil à couronne ronde, plusieurs tailles et verts, un arbre d'automne et un arbre en fleurs, plus des buissons et arbustes ronds."
+    },
+    "de": {
+      "name": "Runde Bäume & Büsche",
+      "summary": "Laubbäume in Seitenansicht mit runden Kronen in mehreren Größen und Grüntönen, ein Herbstbaum und ein Blütenbaum, dazu runde Büsche und Sträucher."
+    },
+    "pt-BR": {
+      "name": "Árvores Redondas e Arbustos",
+      "summary": "Árvores frondosas vistas de lado com copas redondas em vários tamanhos e verdes, uma árvore de outono e uma florida, além de arbustos redondos."
+    },
+    "ru": {
+      "name": "Круглые деревья и кусты",
+      "summary": "Лиственные деревья сбоку с круглыми кронами разных размеров и оттенков зелени, осеннее и цветущее дерево, а также круглые кусты и кустарники."
+    },
+    "tr": {
+      "name": "Yuvarlak Ağaçlar ve Çalılar",
+      "summary": "Yandan görünümlü, çeşitli boyut ve yeşil tonlarda yuvarlak yapraklı ağaçlar, bir sonbahar ve bir çiçekli ağaç; ayrıca yuvarlak çalılar."
+    }
+  },
+  "chickxel.shapes.scrolls": {
+    "ja": {
+      "name": "巻物",
+      "summary": "赤・青・緑のリボンや封蝋で留めた羊皮紙の巻物、半開きの巻物、縦横に全開の巻物を明るい色調と古びた色調で。"
+    },
+    "zh-Hans": {
+      "name": "卷轴",
+      "summary": "用红、蓝、绿丝带或蜡封系起的羊皮纸卷轴，半开的卷轴以及完全展开的竖向和横向卷轴，有浅色和陈旧色调。"
+    },
+    "zh-Hant": {
+      "name": "卷軸",
+      "summary": "以紅、藍、綠緞帶或蠟封綁起的羊皮紙卷軸、半開卷軸，以及完全展開的直式與橫式卷軸，有淺色與陳舊色調。"
+    },
+    "es": {
+      "name": "Pergaminos",
+      "summary": "Pergaminos enrollados con cinta roja, azul o verde o un sello de cera, medio abiertos y totalmente abiertos en vertical y horizontal, en tonos claros y envejecidos."
+    },
+    "fr": {
+      "name": "Parchemins",
+      "summary": "Parchemins roulés noués d'un ruban rouge, bleu ou vert ou scellés à la cire, à demi ouverts ou entièrement ouverts, verticaux et horizontaux, tons clairs et vieillis."
+    },
+    "de": {
+      "name": "Schriftrollen",
+      "summary": "Pergamentrollen, gebunden mit rotem, blauem oder grünem Band oder Wachssiegel, halb offene und ganz offene Rollen hoch und quer in hellen und alten Tönen."
+    },
+    "pt-BR": {
+      "name": "Pergaminhos",
+      "summary": "Pergaminhos enrolados e amarrados com fita vermelha, azul ou verde ou com selo de cera, pergaminhos meio abertos e totalmente abertos na vertical e horizontal em tons claros e envelhecidos."
+    },
+    "ru": {
+      "name": "Свитки",
+      "summary": "Пергаментные свитки, свёрнутые и перевязанные красной, синей или зелёной лентой или с сургучной печатью, полуоткрытые и развёрнутые вертикальные и горизонтальные свитки в светлых и старых тонах."
+    },
+    "tr": {
+      "name": "Parşömen Rulolar",
+      "summary": "Kırmızı, mavi veya yeşil kurdele ya da mühürle bağlı rulo parşömenler, yarı açık ve tamamen açık dikey ve yatay parşömenler; açık ve eskimiş tonlarda."
+    }
+  },
+  "chickxel.shapes.seashells-starfish": {
+    "ja": {
+      "name": "貝殻とヒトデ",
+      "summary": "ホタテ、アサリ、ホラ貝、タカラガイ、ムール貝、オレンジ・紫・赤のヒトデ、カシパン、小石。浜辺や砂浜に散らして。"
+    },
+    "zh-Hans": {
+      "name": "贝壳与海星",
+      "summary": "扇贝、蛤蜊、海螺、宝螺、贻贝，橙、紫、红色海星，沙钱和鹅卵石，可撒在海滩和沙岸上。"
+    },
+    "zh-Hant": {
+      "name": "貝殼與海星",
+      "summary": "扇貝、蛤蜊、海螺、寶螺、淡菜、橙、紫、紅色海星、海膽殼與鵝卵石，可散布在海灘與沙岸上。"
+    },
+    "es": {
+      "name": "Conchas y estrellas de mar",
+      "summary": "Vieiras, almejas, una caracola, un cauri, mejillones, estrellas de mar naranjas, moradas y rojas, galletas de mar y guijarros para playas y orillas de arena."
+    },
+    "fr": {
+      "name": "Coquillages et étoiles de mer",
+      "summary": "Coquilles Saint-Jacques, palourdes, conque, porcelaine, moules, étoiles de mer orange, violettes et rouges, oursins plats et galets à éparpiller sur les plages."
+    },
+    "de": {
+      "name": "Muscheln & Seesterne",
+      "summary": "Jakobsmuscheln, Venusmuscheln, Schneckenhaus, Kaurischnecke, Miesmuscheln, orange, lila und rote Seesterne, Sanddollars und Kiesel für Strände und Sandufer."
+    },
+    "pt-BR": {
+      "name": "Conchas e Estrelas-do-mar",
+      "summary": "Vieiras, mariscos, uma concha-rainha, um búzio, mexilhões, estrelas-do-mar laranja, roxas e vermelhas, bolachas-da-praia e seixos para espalhar em praias."
+    },
+    "ru": {
+      "name": "Ракушки и морские звёзды",
+      "summary": "Гребешки, моллюски, рапан, каури, мидии, оранжевые, фиолетовые и красные морские звёзды, плоские ежи и камешки для пляжей и песчаных берегов."
+    },
+    "tr": {
+      "name": "Deniz Kabukları ve Deniz Yıldızları",
+      "summary": "Plajlara ve kumsallara serpiştirmek için tarak, istiridye, deniz salyangozu, kauri, midyeler, turuncu, mor ve kırmızı deniz yıldızları, kum doları ve çakıllar."
+    }
+  },
+  "chickxel.shapes.smoke-puffs": {
+    "ja": {
+      "name": "煙",
+      "summary": "柔らかく半透明な灰色の煙とほこり。"
+    },
+    "zh-Hans": {
+      "name": "烟团",
+      "summary": "柔和半透明的灰色烟团和尘雾。"
+    },
+    "zh-Hant": {
+      "name": "煙霧團",
+      "summary": "柔和半透明的灰色煙霧與塵土團。"
+    },
+    "es": {
+      "name": "Bocanadas de humo",
+      "summary": "Bocanadas suaves y semitransparentes de humo y polvo grises."
+    },
+    "fr": {
+      "name": "Bouffées de fumée",
+      "summary": "Douces bouffées grises semi-transparentes de fumée et de poussière."
+    },
+    "de": {
+      "name": "Rauchwolken",
+      "summary": "Weiche, halbtransparente graue Rauch- und Staubwolken."
+    },
+    "pt-BR": {
+      "name": "Baforadas de Fumaça",
+      "summary": "Nuvenzinhas cinza suaves e semitransparentes de fumaça e poeira."
+    },
+    "ru": {
+      "name": "Клубы дыма",
+      "summary": "Мягкие полупрозрачные серые клубы дыма и пыли."
+    },
+    "tr": {
+      "name": "Duman bulutları",
+      "summary": "Yumuşak yarı saydam gri duman ve toz bulutları."
+    }
+  },
+  "chickxel.shapes.snowflakes": {
+    "ja": {
+      "name": "雪の結晶",
+      "summary": "白と淡い青の雪の結晶と柔らかな雪粒。"
+    },
+    "zh-Hans": {
+      "name": "雪花",
+      "summary": "白色和淡蓝色雪花与柔和雪点。"
+    },
+    "zh-Hant": {
+      "name": "雪花",
+      "summary": "白色與淡藍色雪花，以及柔和的雪點。"
+    },
+    "es": {
+      "name": "Copos de nieve",
+      "summary": "Copos de nieve blancos y azul pálido y motas de nieve suaves."
+    },
+    "fr": {
+      "name": "Flocons de neige",
+      "summary": "Flocons blancs et bleu pâle et petites particules de neige."
+    },
+    "de": {
+      "name": "Schneeflocken",
+      "summary": "Weiße und hellblaue Schneeflocken und weiche Schneekörnchen."
+    },
+    "pt-BR": {
+      "name": "Flocos de Neve",
+      "summary": "Flocos de neve brancos e azul-claros e pontinhos suaves de neve."
+    },
+    "ru": {
+      "name": "Снежинки",
+      "summary": "Белые и бледно-голубые снежинки и мягкие крупинки снега."
+    },
+    "tr": {
+      "name": "Kar taneleri",
+      "summary": "Beyaz ve açık mavi kar taneleri ve yumuşak kar zerreleri."
+    }
+  },
+  "chickxel.shapes.snowmen": {
+    "ja": {
+      "name": "雪だるま",
+      "summary": "シルクハットやニット帽、色付きマフラー、ニンジンの鼻、枝の腕の 4 サイズの雪だるま。左右両向きの傾いたものと小さな雪山も。"
+    },
+    "zh-Hans": {
+      "name": "雪人",
+      "summary": "四种尺寸的雪人，戴礼帽或针织帽、彩色围巾、胡萝卜鼻子、树枝手臂，另有左右朝向的倾斜款和小雪堆。"
+    },
+    "zh-Hant": {
+      "name": "雪人",
+      "summary": "四種尺寸的雪人，戴高帽或毛線帽、彩色圍巾、紅蘿蔔鼻子、樹枝手臂，有傾斜版本與兩個方向，另有小雪堆。"
+    },
+    "es": {
+      "name": "Muñecos de nieve",
+      "summary": "Muñecos de nieve en cuatro tamaños con sombrero de copa o gorro de punto, bufandas de colores, nariz de zanahoria, brazos de palo y variantes inclinadas, más montoncitos de nieve."
+    },
+    "fr": {
+      "name": "Bonshommes de neige",
+      "summary": "Bonshommes de neige en quatre tailles avec haut-de-forme ou bonnet, écharpe colorée, nez carotte, bras en bois, variantes penchées dans les deux sens et petits tas de neige."
+    },
+    "de": {
+      "name": "Schneemänner",
+      "summary": "Schneemänner in vier Größen mit Zylinder oder Strickmütze, bunten Schals, Karottennasen, Zweigarmen und schiefen Varianten in beide Richtungen, dazu kleine Schneehaufen."
+    },
+    "pt-BR": {
+      "name": "Bonecos de Neve",
+      "summary": "Bonecos de neve em quatro tamanhos com cartola ou gorro de tricô, cachecóis coloridos, nariz de cenoura, braços de galho e versões inclinadas para os dois lados, mais montinhos de neve."
+    },
+    "ru": {
+      "name": "Снеговики",
+      "summary": "Снеговики четырёх размеров в цилиндрах или вязаных шапках, с цветными шарфами, носами-морковками, руками-ветками и худые варианты в обе стороны, а также сугробики."
+    },
+    "tr": {
+      "name": "Kardanadamlar",
+      "summary": "Silindir şapkalı veya örgü bereli, renkli atkılı, havuç burunlu, çubuk kollu, iki yöne bakan eğik çeşitleriyle dört boyutta kardanadamlar; ayrıca küçük kar yığınları."
+    }
+  },
+  "chickxel.shapes.sparkles": {
+    "ja": {
+      "name": "きらめき",
+      "summary": "半透明の光をまとった白と淡い黄のきらめきと 4 方向の輝き。"
+    },
+    "zh-Hans": {
+      "name": "闪光",
+      "summary": "白色和柔黄色闪烁及带半透明光晕的四角星光。"
+    },
+    "zh-Hant": {
+      "name": "閃光",
+      "summary": "白色與柔黃色的閃爍與四角星芒，帶半透明光暈。"
+    },
+    "es": {
+      "name": "Destellos",
+      "summary": "Centelleos blancos y amarillo suave y destellos de cuatro puntas con un resplandor semitransparente."
+    },
+    "fr": {
+      "name": "Scintillements",
+      "summary": "Scintillements blancs et jaune doux et éclats à quatre branches avec lueur semi-transparente."
+    },
+    "de": {
+      "name": "Funkeln",
+      "summary": "Weißes und zartgelbes Funkeln und vierzackige Lichtpunkte mit halbtransparentem Schein."
+    },
+    "pt-BR": {
+      "name": "Cintilações",
+      "summary": "Cintilações brancas e amarelo-claras e brilhos de quatro pontas com halo semitransparente."
+    },
+    "ru": {
+      "name": "Искорки",
+      "summary": "Белые и мягко-жёлтые искорки и четырёхлучевые блики с полупрозрачным свечением."
+    },
+    "tr": {
+      "name": "Pırıltılar",
+      "summary": "Yarı saydam ışıltılı beyaz ve açık sarı pırıltılar ve dört köşeli parlamalar."
+    }
+  },
+  "chickxel.shapes.standing-books": {
+    "ja": {
+      "name": "立てた本",
+      "summary": "背表紙側から見た立てた本。1 冊から高さや色の異なる 6 冊の列まで、端に本が寄りかかった列もあり、本棚に。"
+    },
+    "zh-Hans": {
+      "name": "竖立的书",
+      "summary": "从书脊看的竖立书本，从单本到六本一排，高度和颜色各异，部分排末有斜靠的书，适合书架。"
+    },
+    "zh-Hant": {
+      "name": "直立的書",
+      "summary": "從書背看的直立書本，從單本到六本一排，高度與顏色各異，部分末端有斜靠的書，適合書架。"
+    },
+    "es": {
+      "name": "Libros de pie",
+      "summary": "Libros de pie vistos por el lomo, desde uno solo hasta filas de seis de alturas y colores variados, algunas con un libro inclinado al final, para estanterías."
+    },
+    "fr": {
+      "name": "Livres debout",
+      "summary": "Livres debout vus du dos, du volume seul aux rangées de six, hauteurs et couleurs variées, certains penchés en bout de rangée, pour étagères."
+    },
+    "de": {
+      "name": "Stehende Bücher",
+      "summary": "Aufrechte Bücher mit Buchrücken, einzeln bis Sechserreihen in verschiedenen Höhen und Farben, teils mit angelehntem Buch am Ende, für Regale."
+    },
+    "pt-BR": {
+      "name": "Livros em Pé",
+      "summary": "Livros em pé vistos pela lombada, de volumes avulsos a fileiras de seis com alturas e cores variadas, algumas com um livro inclinado no fim, para estantes."
+    },
+    "ru": {
+      "name": "Стоящие книги",
+      "summary": "Стоящие книги корешком к зрителю, от одного тома до рядов по шесть разной высоты и цвета, в некоторых рядах книга наклонена в конце, для полок."
+    },
+    "tr": {
+      "name": "Dik Kitaplar",
+      "summary": "Sırtından görülen dik kitaplar; tek ciltten altılı sıralara, farklı boy ve renklerde, bazı sıraların sonunda yaslanan kitap; raflar için."
+    }
+  },
+  "chickxel.shapes.stars": {
+    "ja": {
+      "name": "星",
+      "summary": "金と淡い青の五芒星と 3 サイズの小さなきらめき。"
+    },
+    "zh-Hans": {
+      "name": "星星",
+      "summary": "金色和淡蓝色五角星以及三种尺寸的小闪光。"
+    },
+    "zh-Hant": {
+      "name": "星星",
+      "summary": "金色與淡藍色五角星，以及三種尺寸的小閃光。"
+    },
+    "es": {
+      "name": "Estrellas",
+      "summary": "Estrellas doradas y azul pálido de cinco puntas y pequeños destellos en tres tamaños."
+    },
+    "fr": {
+      "name": "Étoiles",
+      "summary": "Étoiles à cinq branches dorées et bleu pâle et petits scintillements en trois tailles."
+    },
+    "de": {
+      "name": "Sterne",
+      "summary": "Goldene und hellblaue fünfzackige Sterne und kleines Funkeln in drei Größen."
+    },
+    "pt-BR": {
+      "name": "Estrelas",
+      "summary": "Estrelas de cinco pontas douradas e azul-claras e pequenas cintilações em três tamanhos."
+    },
+    "ru": {
+      "name": "Звёзды",
+      "summary": "Золотые и бледно-голубые пятиконечные звёзды и мелкие искорки трёх размеров."
+    },
+    "tr": {
+      "name": "Yıldızlar",
+      "summary": "Üç boyutta altın ve açık mavi beş köşeli yıldızlar ve küçük pırıltılar."
+    }
+  },
+  "chickxel.shapes.stockings-santa-hats": {
+    "ja": {
+      "name": "靴下とサンタ帽",
+      "summary": "ファー付きの赤・緑・縞のクリスマス靴下（おもちゃがのぞくものも）、垂れたサンタ帽と尖ったサンタ帽、紐付きのミトン、ニットのマフラー。"
+    },
+    "zh-Hans": {
+      "name": "圣诞袜与圣诞帽",
+      "summary": "红、绿和条纹的毛边圣诞袜，部分露出玩具，下垂和尖顶的圣诞帽，系绳的成对手套和针织围巾。"
+    },
+    "zh-Hant": {
+      "name": "聖誕襪與聖誕帽",
+      "summary": "帶毛邊的紅、綠與條紋聖誕襪，部分露出玩具，下垂與尖頂的聖誕帽、用繩串起的連指手套與針織圍巾。"
+    },
+    "es": {
+      "name": "Calcetines y gorros de Papá Noel",
+      "summary": "Calcetines navideños rojos, verdes y a rayas con puños de pelo, algunos con un juguete asomando, gorros de Papá Noel caídos y puntiagudos, manoplas con cordón y bufandas de punto."
+    },
+    "fr": {
+      "name": "Chaussettes et bonnets de Noël",
+      "summary": "Chaussettes de Noël rouges, vertes et rayées à revers de fourrure, certaines avec un jouet, bonnets de Père Noël tombants et pointus, moufles et écharpes tricotées."
+    },
+    "de": {
+      "name": "Strümpfe & Weihnachtsmützen",
+      "summary": "Rote, grüne und gestreifte Weihnachtsstrümpfe mit Fellrand, teils mit Spielzeug, hängende und spitze Weihnachtsmützen, Fäustlinge an Schnur und Strickschals."
+    },
+    "pt-BR": {
+      "name": "Meias e Gorros de Natal",
+      "summary": "Meias de Natal vermelhas, verdes e listradas com punho de pelúcia, algumas com um brinquedo aparecendo, gorros de Papai Noel caídos e pontudos, pares de luvas num cordão e cachecóis de tricô."
+    },
+    "ru": {
+      "name": "Носки и колпаки Санты",
+      "summary": "Красные, зелёные и полосатые рождественские носки с меховой опушкой, некоторые с игрушкой, обвисшие и острые колпаки Санты, варежки на шнурке и вязаные шарфы."
+    },
+    "tr": {
+      "name": "Çoraplar ve Noel Baba Şapkaları",
+      "summary": "Kürk kenarlı, bazılarından oyuncak görünen kırmızı, yeşil ve çizgili Noel çorapları, sarkık ve sivri Noel Baba şapkaları, iple bağlı eldiven çiftleri ve örgü atkılar."
+    }
+  },
+  "chickxel.shapes.tombstones": {
+    "ja": {
+      "name": "墓石",
+      "summary": "土の帯の上に並ぶ正面向きの平らな墓石：丸型・尖頭型・角型の石、石の十字架とケルト十字、ひび割れ・苔むし・傾いた石、小さな標石を 3 種のグレーで。"
+    },
+    "zh-Hans": {
+      "name": "墓碑",
+      "summary": "正面视角的墓碑立在土条上：圆顶、尖顶和方形墓碑，石质与凯尔特十字架，开裂、长苔和倾斜的墓碑，以及三种灰色的小墓标。"
+    },
+    "zh-Hant": {
+      "name": "墓碑",
+      "summary": "立在土條上的正面墓碑：圓頂、尖頂與方形石碑、石十字與凱爾特十字、破裂、長苔與傾斜的石碑，以及三種灰色的小標記。"
+    },
+    "es": {
+      "name": "Lápidas",
+      "summary": "Lápidas planas vistas de frente sobre franjas de tierra: redondeadas, puntiagudas y cuadradas, cruces de piedra y celtas, agrietadas, con musgo, inclinadas y marcas pequeñas en tres grises."
+    },
+    "fr": {
+      "name": "Pierres tombales",
+      "summary": "Pierres tombales vues de face sur des bandes de terre : arrondies, pointues, carrées, croix de pierre et celtiques, fissurées, moussues, penchées, et petites stèles en trois gris."
+    },
+    "de": {
+      "name": "Grabsteine",
+      "summary": "Flache Grabsteine in Frontansicht auf Erdstreifen: runde, spitze und eckige Steine, Stein- und Keltenkreuze, rissige, bemooste und schiefe Steine und kleine Marker in drei Grautönen."
+    },
+    "pt-BR": {
+      "name": "Lápides",
+      "summary": "Lápides planas vistas de frente sobre faixas de terra: pedras arredondadas, pontudas e quadradas, cruzes de pedra e celtas, pedras rachadas, com musgo e inclinadas, e marcos pequenos em três cinzas."
+    },
+    "ru": {
+      "name": "Надгробия",
+      "summary": "Плоские надгробия анфас на полосках земли: закруглённые, острые и квадратные камни, каменные и кельтские кресты, треснувшие, замшелые и накренившиеся камни, малые знаки в трёх оттенках серого."
+    },
+    "tr": {
+      "name": "Mezar Taşları",
+      "summary": "Toprak şeritler üzerinde düz önden görünümlü mezar taşları: yuvarlak, sivri ve kare taşlar, taş ve Kelt haçları, çatlak, yosunlu ve eğik taşlar, üç gri tonda küçük işaretler."
+    }
+  },
+  "chickxel.shapes.traffic-cones-and-barriers": {
+    "ja": {
+      "name": "コーンとバリケード",
+      "summary": "3 サイズのオレンジのカラーコーンと倒れたコーン、縞のバリケード、水入りバリア、警告標識と迂回標識、ドラム缶、視線誘導標。道路工事に。"
+    },
+    "zh-Hans": {
+      "name": "交通锥与路障",
+      "summary": "三种尺寸的橙色交通锥和倒下的锥，条纹路障、注水隔离墩、警告和绕行标志、道路桶和分道柱，适合道路施工。"
+    },
+    "zh-Hant": {
+      "name": "交通錐與路障",
+      "summary": "三種尺寸的橙色交通錐與倒下的錐，條紋路障、注水圍欄、警告與改道標誌、道路桶與導標柱，適合道路施工。"
+    },
+    "es": {
+      "name": "Conos y barreras de tráfico",
+      "summary": "Conos naranjas en tres tamaños y volcados, vallas a rayas, barreras de agua, señales de aviso y desvío, un bidón y un poste delineador para obras en la vía."
+    },
+    "fr": {
+      "name": "Cônes et barrières",
+      "summary": "Cônes orange en trois tailles et renversés, barrières rayées, barrières lestées, panneaux d'alerte et de déviation, fût de chantier et balise pour travaux routiers."
+    },
+    "de": {
+      "name": "Verkehrskegel & Absperrungen",
+      "summary": "Orange Leitkegel in drei Größen, auch umgekippt, gestreifte Absperrungen, Wasserbarrieren, Warn- und Umleitungsschilder, eine Leittonne und ein Leitpfosten für Baustellen."
+    },
+    "pt-BR": {
+      "name": "Cones e Barreiras",
+      "summary": "Cones de trânsito laranja em três tamanhos e tombados, cavaletes listrados, barreiras com água, placas de aviso e desvio, um tambor e um delineador para obras na via."
+    },
+    "ru": {
+      "name": "Дорожные конусы и барьеры",
+      "summary": "Оранжевые дорожные конусы трёх размеров и опрокинутые, полосатые барьеры, водоналивные ограждения, знаки предупреждения и объезда, дорожная бочка и столбик для дорожных работ."
+    },
+    "tr": {
+      "name": "Trafik Konileri ve Bariyerler",
+      "summary": "Üç boyutta ve devrik turuncu trafik konileri, çizgili barikatlar, su dolgulu bariyerler, uyarı ve sapma tabelaları, yol varili ve delinatör direği; yol çalışmaları için."
+    }
+  },
+  "chickxel.shapes.treasure-chests": {
+    "ja": {
+      "name": "宝箱",
+      "summary": "金や鉄の帯が付いた木の宝箱：大・小、濃い木目、南京錠付き、金や宝石ときらめきが入った開いた箱、コインがあふれ出る箱。"
+    },
+    "zh-Hans": {
+      "name": "宝箱",
+      "summary": "带金色或铁质箍条的木制宝箱：大、小、深色木材、上锁、装着金币或宝石闪闪发光地敞开，以及满溢撒出硬币的宝箱。"
+    },
+    "zh-Hant": {
+      "name": "寶箱",
+      "summary": "金色或鐵箍木製寶箱：大、小、深色木、上鎖、打開露出金幣或寶石與閃光，以及滿到溢出硬幣的寶箱。"
+    },
+    "es": {
+      "name": "Cofres del tesoro",
+      "summary": "Cofres de madera con bandas de oro o hierro: grandes, pequeños, de madera oscura, con candado, abiertos con oro o gemas y destellos, y rebosantes de monedas."
+    },
+    "fr": {
+      "name": "Coffres au trésor",
+      "summary": "Coffres en bois cerclés d'or ou de fer : grands, petits, bois sombre, cadenassés, ouverts avec or ou gemmes scintillants, et débordant de pièces."
+    },
+    "de": {
+      "name": "Schatztruhen",
+      "summary": "Holztruhen mit Gold- oder Eisenbändern: groß, klein, dunkles Holz, mit Vorhängeschloss, offen mit Gold oder Edelsteinen und überquellend mit Münzen."
+    },
+    "pt-BR": {
+      "name": "Baús de Tesouro",
+      "summary": "Baús de tesouro de madeira com faixas de ouro ou ferro: grandes, pequenos, de madeira escura, com cadeado, abertos com ouro ou joias e brilhos, e transbordando moedas."
+    },
+    "ru": {
+      "name": "Сундуки с сокровищами",
+      "summary": "Деревянные сундуки с золотыми или железными оковками: большие, малые, из тёмного дерева, с замком, открытые с золотом или самоцветами и блеском, переполненные монетами."
+    },
+    "tr": {
+      "name": "Hazine Sandıkları",
+      "summary": "Altın veya demir kuşaklı ahşap hazine sandıkları: büyük, küçük, koyu ahşap, asma kilitli, altın veya mücevher ve pırıltılarla açık, taşıp para saçan."
+    }
+  },
+  "chickxel.shapes.wood-grain": {
+    "ja": {
+      "name": "木目",
+      "summary": "板用の波打つ濃淡の木目線と節。"
+    },
+    "zh-Hans": {
+      "name": "木纹",
+      "summary": "用于木板的波浪状深浅木纹线和木节。"
+    },
+    "zh-Hant": {
+      "name": "木紋",
+      "summary": "波浪狀的深淺木紋線與木節，適合木板。"
+    },
+    "es": {
+      "name": "Vetas de madera",
+      "summary": "Líneas de veta oscuras y claras onduladas y nudos para tablones."
+    },
+    "fr": {
+      "name": "Veinage du bois",
+      "summary": "Lignes ondulées de veinage sombre et clair et nœuds pour planches."
+    },
+    "de": {
+      "name": "Holzmaserung",
+      "summary": "Wellige dunkle und helle Maserungslinien und Astlöcher für Bretter."
+    },
+    "pt-BR": {
+      "name": "Veios de Madeira",
+      "summary": "Linhas onduladas de veios escuros e claros e nós para tábuas."
+    },
+    "ru": {
+      "name": "Текстура дерева",
+      "summary": "Волнистые тёмные и светлые волокна древесины и сучки для досок."
+    },
+    "tr": {
+      "name": "Ahşap damarı",
+      "summary": "Tahtalar için dalgalı koyu ve açık ahşap damar çizgileri ve budaklar."
+    }
+  },
+  "chickxel.shapes.wooden-crates": {
+    "ja": {
+      "name": "木箱（側面）",
+      "summary": "真横から描いた木箱。枠板と斜めの筋交い、明るい木と濃い木、積み重ね、パレットとパレットに載った木箱。"
+    },
+    "zh-Hans": {
+      "name": "木箱（侧面）",
+      "summary": "从正侧面绘制的木箱，带框架板和斜撑，有浅色和深色木材及堆叠款，另有托盘和放在托盘上的木箱。"
+    },
+    "zh-Hant": {
+      "name": "木箱（側面）",
+      "summary": "正側面繪製的木箱，帶框板與斜撐，淺色與深色木，可堆疊，另有棧板與放在棧板上的木箱。"
+    },
+    "es": {
+      "name": "Cajas de madera (lateral)",
+      "summary": "Cajas de madera vistas de lado con marco y refuerzo diagonal, en madera clara y oscura, apiladas, más un palé y una caja sobre palé."
+    },
+    "fr": {
+      "name": "Caisses en bois (de côté)",
+      "summary": "Caisses en bois vues de côté avec cadre et renfort diagonal, en bois clair et foncé, empilées, plus une palette et une caisse sur palette."
+    },
+    "de": {
+      "name": "Holzkisten (Seite)",
+      "summary": "Holzkisten direkt von der Seite mit Rahmenbrettern und Diagonalstrebe, in hellem und dunklem Holz, gestapelt, dazu eine Palette und eine Kiste auf Palette."
+    },
+    "pt-BR": {
+      "name": "Caixotes de Madeira (Lateral)",
+      "summary": "Caixotes de madeira vistos de lado com molduras e reforço diagonal, em madeira clara e escura, empilhados, mais um palete e um caixote sobre palete."
+    },
+    "ru": {
+      "name": "Деревянные ящики (сбоку)",
+      "summary": "Деревянные ящики строго сбоку с рамой и диагональным раскосом, из светлого и тёмного дерева, в стопках, а также поддон и ящик на поддоне."
+    },
+    "tr": {
+      "name": "Ahşap Kasalar (Yan)",
+      "summary": "Çerçeve tahtaları ve çapraz destekle doğrudan yandan çizilmiş açık ve koyu ahşap kasalar, üst üste; ayrıca bir palet ve palet üzerinde kasa."
+    }
+  },
+  "chickxel.shapes.wooden-crates-isometric": {
+    "ja": {
+      "name": "木箱（アイソメトリック）",
+      "summary": "45 度アイソメトリックの木箱。板の天面、枠板と筋交い、明るい木と濃い木、積み重ね、パレットとパレットに載った木箱。"
+    },
+    "zh-Hans": {
+      "name": "木箱（等距）",
+      "summary": "45 度等距视角的木箱，带木板顶面、框架板和支撑条，有浅色和深色木材及堆叠款，另有托盘和放在托盘上的木箱。"
+    },
+    "zh-Hant": {
+      "name": "木箱（等角）",
+      "summary": "45 度等角視角的木箱，帶木板頂面、框板與斜撐，淺色與深色木，可堆疊，另有棧板與放在棧板上的木箱。"
+    },
+    "es": {
+      "name": "Cajas de madera (isométricas)",
+      "summary": "Cajas de madera en ángulo isométrico de 45 grados con tapas de tablones, marcos y refuerzos, en madera clara y oscura, apiladas, más un palé y una caja sobre palé."
+    },
+    "fr": {
+      "name": "Caisses en bois (isométrique)",
+      "summary": "Caisses en bois à 45° isométrique avec planches, cadres et renforts, en bois clair et foncé, empilées, plus une palette et une caisse sur palette."
+    },
+    "de": {
+      "name": "Holzkisten (isometrisch)",
+      "summary": "Holzkisten im 45°-Isometriewinkel mit Brettdeckeln, Rahmen und Streben, in hellem und dunklem Holz, gestapelt, dazu eine Palette und eine Kiste auf Palette."
+    },
+    "pt-BR": {
+      "name": "Caixotes de Madeira (Isométrico)",
+      "summary": "Caixotes de madeira em ângulo isométrico de 45 graus com tampa de tábuas, molduras e reforços, em madeira clara e escura, empilhados, mais um palete e um caixote sobre palete."
+    },
+    "ru": {
+      "name": "Деревянные ящики (изометрия)",
+      "summary": "Деревянные ящики в изометрии 45° с дощатым верхом, рамой и раскосами, из светлого и тёмного дерева, в стопках, а также поддон и ящик на поддоне."
+    },
+    "tr": {
+      "name": "Ahşap Kasalar (İzometrik)",
+      "summary": "45 derece izometrik açıda, tahta üstlü, çerçeve tahtalı ve destekli açık ve koyu ahşap kasalar, üst üste; ayrıca bir palet ve palet üzerinde kasa."
+    }
+  }
+}

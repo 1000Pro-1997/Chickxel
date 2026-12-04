@@ -45,10 +45,12 @@ public static class OfficialEffectPackages
         // 1.0.1: 선언에 language: "ko"를 더함(원문의 이름·설명·설정 이름이 한국어임을 밝힘)
         // afterimage 1.0.2: 선언에 previewMotion: "right"를 더함(미리보기 병아리가 움직여야 잔상이 보임)
         // bob·shake 1.0.2: 옮긴 거리를 ctx.movePivot으로 알림(뒤 효과의 피벗이 따라감, 그림은 그대로)
-        ["afterimage"] = "1.0.2", ["appear"] = "1.0.1", ["blink"] = "1.0.1", ["bob"] = "1.0.2", ["coloradjust"] = "1.0.1", ["colorcycle"] = "1.0.1",
-        ["coloroverlay"] = "1.0.1", ["explode"] = "1.0.1", ["fade"] = "1.0.1", ["hitflash"] = "1.0.1", ["hologram"] = "1.0.1", ["innerglow"] = "1.0.1",
-        ["melt"] = "1.0.1", ["outline"] = "1.0.1", ["paletteswap"] = "1.0.1", ["reflection"] = "1.0.1", ["rimlight"] = "1.0.1", ["rotate"] = "1.0.1",
-        ["shadow"] = "1.0.1", ["shake"] = "1.0.2", ["shine"] = "1.0.1", ["shockwave"] = "1.0.1", ["squash"] = "1.0.1",
+        // bob·shake·coloroverlay·rimlight·innerglow 말고 모두 한 단계 더(1.0.2·1.0.3): 이름·설명·설정 이름을 앱의 모든 언어로 번역, 패키지 이름·요약도 그 언어들로(Header의 Translations)
+        // (그 다섯은 상점에 앱에서 고쳐 올린 더 새 판이 있어 상점 판에 번역을 더해 올림 — 여기 원문은 그대로)
+        ["afterimage"] = "1.0.3", ["appear"] = "1.0.2", ["blink"] = "1.0.2", ["bob"] = "1.0.2", ["coloradjust"] = "1.0.2", ["colorcycle"] = "1.0.2",
+        ["coloroverlay"] = "1.0.1", ["explode"] = "1.0.2", ["fade"] = "1.0.2", ["hitflash"] = "1.0.2", ["hologram"] = "1.0.2", ["innerglow"] = "1.0.1",
+        ["melt"] = "1.0.2", ["outline"] = "1.0.2", ["paletteswap"] = "1.0.2", ["reflection"] = "1.0.2", ["rimlight"] = "1.0.1", ["rotate"] = "1.0.2",
+        ["shadow"] = "1.0.2", ["shake"] = "1.0.2", ["shine"] = "1.0.2", ["shockwave"] = "1.0.2", ["squash"] = "1.0.2",
     };
 
     /// <summary>공식 효과 <paramref name="id"/>의 패키지 버전.</summary>
@@ -85,18 +87,37 @@ public static class OfficialEffectPackages
     public static string DescriptionOf(ScriptEffectProgram program) => (program.DescriptionFor(English) ?? NameOf(program)).Trim();
 
     /// <summary>카탈로그 목록의 짧은 설명(200자 이하 — 넘으면 마지막 낱말 앞에서 자르고 줄임표).</summary>
-    public static string SummaryOf(ScriptEffectProgram program)
+    public static string SummaryOf(ScriptEffectProgram program) => Shorten(DescriptionOf(program));
+
+    private static string Shorten(string text)
     {
-        var text = DescriptionOf(program);
         if (text.Length <= 200) return text;
         int cut = text.LastIndexOf(' ', 198);
         return text[..(cut > 0 ? cut : 198)].TrimEnd(',', ';', ' ') + "…";
     }
 
+    /// <summary>
+    /// 패키지 목록 이름·요약의 번역: 선언 언어(영어가 아니면 선언의 이름·설명)와 선언 <c>translations</c>의 언어마다(영어는 패키지 이름·설명 그대로라 뺌).
+    /// 요약은 설명을 <see cref="SummaryOf"/>처럼 줄인 것.
+    /// </summary>
+    public static IReadOnlyDictionary<string, AssetTranslation> TranslationsOf(ScriptEffectProgram program)
+    {
+        var result = new Dictionary<string, AssetTranslation>(StringComparer.OrdinalIgnoreCase);
+        void Add(string language, string? name, string? description)
+        {
+            if (language.Equals("en", StringComparison.OrdinalIgnoreCase) || result.ContainsKey(language)) return;
+            var translation = new AssetTranslation(name?.Trim(), description is null ? null : Shorten(description.Trim()));
+            if (AssetTranslations.IsValid(translation)) result[language] = translation;
+        }
+        if (program.Language is { } declared) Add(declared, program.Name, program.Description);
+        foreach (var (language, translation) in program.Translations) Add(language, translation.Name, translation.Description);
+        return result;
+    }
+
     /// <summary>패키지 정보(에셋·파일 목록 없음).</summary>
     public static AssetManifest Header(string id, ScriptEffectProgram program) => new()
     {
-        Id = PackageId(id), Version = VersionOf(id), Name = NameOf(program), Description = DescriptionOf(program),
+        Id = PackageId(id), Version = VersionOf(id), Name = NameOf(program), Description = DescriptionOf(program), Translations = TranslationsOf(program),
         Author = Author, License = License, MinAppVersion = MinAppVersionOf(id),
     };
 

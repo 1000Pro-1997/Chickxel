@@ -21,7 +21,7 @@ public sealed record OfficialShapeSetPackage(string Id, string Version, string D
     public AssetManifest Header(StampSet set) => new()
     {
         Id = PackageId, Version = Version, Name = set.DisplayName, Description = Description,
-        Translations = new Dictionary<string, AssetTranslation>(StringComparer.OrdinalIgnoreCase) { ["ko"] = new(NameKo, SummaryKo) },
+        Translations = OfficialPackageTranslations.With(PackageId, "ko", new(NameKo, SummaryKo)),
         Author = OfficialEffectPackages.Author, License = OfficialEffectPackages.License,
     };
 
@@ -52,28 +52,29 @@ public sealed record OfficialShapeSetPackage(string Id, string Version, string D
 public static class OfficialShapeSets
 {
     /// <summary>기본 세트(넣는 차례 = 받은 세트 목록 차례). 버전을 올리면 고치지 않은 설치본이 업데이트된다.</summary>
+    // 모두 한 단계 더: 이름·요약을 앱의 모든 언어로(OfficialPackageTranslations)
     public static IReadOnlyList<OfficialShapeSetPackage> Packages { get; } =
     [
-        new("chickxel-chicks", "1.0.0", "The Chickxel chick characters (the original chick, painter, wizard, knight, pirate, astronaut and more); each stamp picks one at random.",
+        new("chickxel-chicks", "1.0.1", "The Chickxel chick characters (the original chick, painter, wizard, knight, pirate, astronaut and more); each stamp picks one at random.",
             "랜덤 칙셀", "칙셀 병아리 캐릭터들(기본 병아리, 화가, 마법사, 기사, 해적, 우주인 등) 중 하나가 무작위로 찍힙니다.", ChickxelChicks,
             ["chickxel", "chick", "character", "mascot", "official"]),
         // 1.0.1: 1.0.0은 꽃 세 모양을 한 세트에 섞었다 — 이제 줄기 달린 꽃만(나머지는 꽃 2·꽃 3). 고치지 않은 1.0.0 설치본은 이 버전으로 업데이트된다
-        new("flowers", "1.0.1", "Small flowers on a stem in pink, blue and white with yellow centers, facing both ways.",
+        new("flowers", "1.0.2", "Small flowers on a stem in pink, blue and white with yellow centers, facing both ways.",
             "꽃 1", "줄기 달린 작은 꽃(분홍·파랑·흰색, 노란 가운데)을 좌우로 뒤집은 것까지 담았습니다.", () => FlowerSet("Flowers 1", 0, mirrored: true),
             ["flowers", "nature", "spring", "official"]),
-        new("flowers-2", "1.0.0", "Round flowers seen from above in pink, blue and white with yellow centers.",
+        new("flowers-2", "1.0.1", "Round flowers seen from above in pink, blue and white with yellow centers.",
             "꽃 2", "위에서 본 둥근 꽃(분홍·파랑·흰색, 노란 가운데)입니다.", () => FlowerSet("Flowers 2", 1, mirrored: false),
             ["flowers", "nature", "spring", "official"]),
-        new("flowers-3", "1.0.0", "Tiny four-petal blossoms in yellow and orange with pink, blue or white centers, for meadows and patterns.",
+        new("flowers-3", "1.0.1", "Tiny four-petal blossoms in yellow and orange with pink, blue or white centers, for meadows and patterns.",
             "꽃 3", "풀밭과 무늬에 흩뿌리는 아주 작은 네 잎 꽃(노랑·주황, 분홍·파랑·흰 가운데)입니다.", () => FlowerSet("Flowers 3", 2, mirrored: false),
             ["flowers", "nature", "spring", "official"]),
-        new("sparkles", "1.0.0", "White and soft yellow twinkles and four-pointed glints with a semi-transparent glow.",
+        new("sparkles", "1.0.1", "White and soft yellow twinkles and four-pointed glints with a semi-transparent glow.",
             "반짝이", "흰색·옅은 노랑의 반짝임과 네 갈래 빛(반투명하게 번짐).", Sparkles, ["sparkles", "light", "magic", "official"]),
-        new("bubbles", "1.0.0", "Soap bubbles in six sizes: a light blue rim, a clear inside and a white glint.",
+        new("bubbles", "1.0.1", "Soap bubbles in six sizes: a light blue rim, a clear inside and a white glint.",
             "비눗방울", "여섯 가지 크기의 비눗방울: 옅은 파랑 테두리, 맑은 속, 흰 반짝임.", Bubbles, ["bubbles", "water", "official"]),
-        new("autumn-leaves", "1.0.0", "Orange, red and yellow autumn leaves for fallen-leaf ground and trees.",
+        new("autumn-leaves", "1.0.1", "Orange, red and yellow autumn leaves for fallen-leaf ground and trees.",
             "단풍잎", "주황·빨강·노랑 단풍잎(낙엽 깔린 땅, 가을 나무).", AutumnLeaves, ["leaves", "autumn", "nature", "official"]),
-        new("leaves", "1.0.0", "Green leaves in four shapes, facing both ways, for trees, bushes and ground.",
+        new("leaves", "1.0.1", "Green leaves in four shapes, facing both ways, for trees, bushes and ground.",
             "나뭇잎", "좌우로 뒤집은 것까지 네 가지 모양의 초록 나뭇잎(나무, 덤불, 땅).", Leaves, ["leaves", "nature", "official"]),
     ];
 
