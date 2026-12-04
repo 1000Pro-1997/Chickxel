@@ -8,6 +8,7 @@ using Acornima.Ast;
 using Chickxel.Core.Edit;
 using Chickxel.Core.Localization;
 using Chickxel.Core.Model;
+using Chickxel.Core.Scene3D;
 using Chickxel.Core.Scripting.Fast;
 using Jint;
 
@@ -110,6 +111,16 @@ public sealed class ScriptEffectProgram
 
     /// <summary>render가 도는 길: 빠른 경로인지, 아니면 Jint로 도는 까닭과 위치. 처음 읽을 때 한 번 바꿔 보고 그 결과를 계속 쓴다.</summary>
     public ScriptExecutionPath ExecutionPath => _fast.Value.Path;
+
+    /// <summary>선언에 <c>render(img, ctx, s)</c>가 있는지(<see cref="HasTransform"/>가 있으면 없어도 된다 — 그러면 그림은 변형만 바뀐다).</summary>
+    public bool HasRender { get; init; } = true;
+
+    /// <summary>
+    /// 선언에 <c>transform(t, ctx, s)</c>가 있는지: 3D 오브젝트 레이어면 그 프레임의 모델 변형(회전·크기·이동)을 고쳐 다시 그리고(다른 효과보다 먼저 —
+    /// <see cref="LayerEffects"/>), 다른 레이어면 그림을 평평한 판으로 보고 화면에 보이는 만큼(크기 X·Y, 회전 — 이동과 깊이 크기는 무시)을 피벗 둘레로 입힌다
+    /// (<see cref="FlatTransform"/>, render 앞).
+    /// </summary>
+    public bool HasTransform { get; init; }
 
     /// <summary>해석한 원문(시험에서 Jint 길을 직접 부를 때).</summary>
     internal Prepared<Script> PreparedScript => _script;
@@ -333,9 +344,36 @@ public sealed class ScriptEffectProgram
         CancellationToken cancel = default)
     {
         var values = NormalizeSettings(settings);
+        // 3D 오브젝트 레이어의 변형은 모델을 다시 그려 효과 앞에서 입혔다(LayerEffects) — 그 밖의 그림은 평평한 판으로 보고 여기서
+        if (HasTransform && context.Layers?.Model is null)
+            FlatTransform.Apply(image, Transform(ModelTransform.Identity, context, values, is3d: false, cancel), LayerEffects.PivotIn(context.Pivot, source));
+        if (!HasRender) return PointF.Empty;
         // 빠른 경로는 그림 크기에 제한이 없다(메모리가 허락하는 만큼 — 기본 효과와 같음). Jint는 JS 배열 한도(MaxArrayLength) 안의 그림만
         if (!t_jintOnly && Fast is { } fast && fast.WithLimits(CallLimits(image)).TryRender(image, source, context, values, cancel, out var moved)) return moved;
         return RenderOnJint(image, source, context, values, cancel);
+    }
+
+    /// <summary>
+    /// 선언의 <c>transform(t, ctx, s)</c>로 <paramref name="transform"/>을 고친 값(없으면 그대로). <c>t</c>는 고칠 수 있는 객체이고, 함수가 객체를 돌려주면 그것을 읽는다.
+    /// <paramref name="is3d"/>는 <c>ctx.is3d</c>. 돌려준 값이 틀린 모양이면 <see cref="ScriptEffectException"/>.
+    /// </summary>
+    public ModelTransform Transform(ModelTransform transform, ScriptFrameContext context, IReadOnlyDictionary<string, object>? settings, bool is3d,
+        CancellationToken cancel = default)
+    {
+        if (!HasTransform) return transform;
+        var values = NormalizeSettings(settings);
+        return ScriptSandbox.Run(Limits, cancel, sandbox =>
+        {
+            var engine = sandbox.Engine;
+            var declaration = sandbox.Declare(_script);
+            var s = ScriptHostApi.CreateSettings(engine, Settings, values);
+            var t = ScriptHostApi.CreateTransform(engine, transform);
+            var ctx = ScriptHostApi.CreateTransformContext(engine, Animated ? context : context with { Time = 0, Phase = 0, Progress = 0 }, is3d);
+            var result = engine.Invoke(declaration.Get("transform"), declaration, [t, ctx, s]);
+            if (ScriptHostApi.ReadTransform(result is Jint.Native.Object.ObjectInstance ? result : t, transform) is { } read) return read.Sanitized();
+            var (line, column) = ScriptSourceLocator.Declaration(_script.Program!, "transform");
+            throw new ScriptEffectException(new(ScriptErrorKind.Runtime, DomainStrings.Script_InvalidTransformResult, line, column));
+        });
     }
 
     [ThreadStatic] private static TimeSpan? t_timeout;
@@ -400,6 +438,7 @@ public sealed class ScriptEffectProgram
 
     private FastState CompileFast()
     {
+        if (!HasRender) return new(null, ScriptExecutionPath.Fast);
         try
         {
             return new(FastCompiler.Compile(_script.Program!, Settings, Limits, Deferred), ScriptExecutionPath.Fast);

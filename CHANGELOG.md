@@ -2,6 +2,50 @@
 
 When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This English file is the original; write the same section in Korean in `CHANGELOG.ko.md` with the same heading (`## vX.Y.Z (date)`). Optional `CHANGELOG.<language>.md` files use the same headings. Inside a section, give each change a one-line summary subheading (`### Subheading`) followed directly by two to five short bullet points (`- Sentence`). The release notes and the app's update window read these version sections, preferring the selected UI language and falling back to English.
 
+## v1.14.165 (2026-12-05)
+
+### Script effects can turn and scale 3D object layers
+- A script effect can declare `transform(t, ctx, s)` to change the rotation, scale and position of a 3D object layer for each frame; the model is redrawn with that pose before the other effects, so a turning or pulsing 3D object needs no keys.
+- On other layers the same effect treats the picture as a flat card: scale X/Y and rotation are applied around the pivot (turning around Y squeezes and mirrors it), and position and scale Z are ignored.
+- An effect with `transform` doesn't need `render`, and it always gets the `3d` tag when published. The AI effect guide and code completion know the new function.
+- Previews of an effect with `transform` (effect editor, effect box, packages) turn a 3D chick: the preview chick without its brown outline, made round and as deep as it is wide, so you see its sides when it turns.
+
+### Scale handles in transform mode
+- Cell transform and Transform whole layer now show the same handles as the scale tool on the animation stage instead of the rotation-center marker: squares at the ends of the red X bar and green Y bar, and a white square in the middle.
+- Drag the X or Y square to scale only that axis (hold Shift to scale both), or drag the middle square to scale evenly.
+- Move the rotation center by Alt-dragging the middle square; double-click the middle square to reset it.
+
+### Resizing a 3D layer's canvas keeps the object's size
+- With a 3D object layer selected, changing its box with Canvas size (Ctrl+Alt+C) now works like on other layers.
+- Growing or shrinking only the margin keeps the object's pixel size and position; stretching or shrinking the picture too makes the object bigger or smaller by the same amount.
+- Before, enlarging the box made the model grow with it.
+
+### AI effects always come translated into every app language
+- When the AI writes or edits an effect, it now always adds the name, description and setting labels in every app language, not only English.
+- The built-in effects, shape pen sets and gradients, and the official packages in the online asset store, now show their names, descriptions and setting names in every app language.
+- When the AI writes or checks an effect, it is told which languages are still missing, and the check fails until every app language is filled in.
+
+### Follow-path effects work on 3D and part layers
+- On a part or 3D object layer, an effect that reads another layer (such as Follow Path) now sees and draws on the whole canvas like on a plain layer, instead of only the layer's own box plus its margin.
+
+### Animation inspector shows local or global values
+- The Position, Rotation and Scale/Opacity groups in the Animation inspector each have a Local/Global button at the top. Global shows and edits values in scene space, including the parent's position, rotation, scale and opacity; Local shows the values relative to the parent as before.
+- Keys still store values relative to the parent. With a rotated parent, editing one global axis can change the other local axes too.
+- The add-amount box and add button next to each position and rotation value are removed.
+
+### New animations start without perspective
+- A new animation scene starts with the camera's Perspective turned off, so Z only sets the drawing order. Turn it on in the Scene group.
+- Saved animations keep the setting they were saved with.
+
+### Game engine export buttons in the bottom bar
+- Unity… and Godot… now sit at the right end of the Animation bottom bar instead of in their own inspector group.
+- Hover over either button for what the export includes.
+
+### Render to image keeps pixels 1:1
+- New animations render at scale 1, so a picture at scale 1 comes out at its original pixel size. Scale 4 was the old default.
+- Pictures that are not rotated land on whole pixels when rendered, so a picture placed between pixels no longer blurs or grows the image by a pixel.
+- 'Smooth edges' is now off for new animations, so rendered pictures keep crisp pixels without semi-transparent edges.
+
 ## v1.14.164 (2026-12-04)
 
 ### macOS file windows follow the app language

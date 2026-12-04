@@ -207,6 +207,32 @@ public class AssetPublishTests
     }
 
     [Fact]
+    public void ScriptUsing3DOnlyTransform_GetsThe3dTag_AndMustKeepIt()
+    {
+        using var dir = new TempDir();
+        var store = AssetStore.Open(Path.Combine(dir.Path, "Assets"));
+        // 선언의 tags에 없어도 transform(3D 레이어 전용)을 선언하면 저절로 붙는다
+        var saved = store.SaveScript(
+            "effect({ name: \"Spin\", tags: [\"spin\"], animated: true, transform(t, ctx) { t.rotation.y += 360 * ctx.progress; } });", null, null);
+        Assert.True(saved.Script!.TransformsModel);
+        Assert.Equal(["spin", ScriptAsset.Model3DTag], saved.Script!.Tags);
+        var request = Request(store) with { Id = "pixel-cat.spin", Name = "Spin", Translations = AssetTranslations.Empty, Asset = Asset(saved) };
+        PublishIssueCode? Code(IReadOnlyList<string> tags)
+            => Check(request with { Tags = tags }).Issues.FirstOrDefault(i => i.Code is PublishIssueCode.Model3DTag or PublishIssueCode.Model3DTagFull)?.Code;
+
+        Assert.Equal(PublishIssueCode.Model3DTag, Code(["spin"]));
+        Assert.Equal(PublishIssueCode.Model3DTagFull, Code([.. Enumerable.Range(1, 8).Select(i => "t" + i)]));
+        Assert.Null(Code(["spin", ScriptAsset.Model3DTag]));
+        var ok = Check(request with { Tags = saved.Script!.Tags });
+        Assert.True(ok.Ok, string.Join("\n", ok.Issues));
+
+        // transform이 없는 스크립트에는 붙지 않는다
+        using var other = new TempDir();
+        Assert.DoesNotContain(Check(Request(PersonalStore(other)) with { Tags = ["neon"] }).Issues,
+            i => i.Code is PublishIssueCode.Model3DTag or PublishIssueCode.Model3DTagFull);
+    }
+
+    [Fact]
     public void SubmissionsWithoutLicenseOrAuthor_AreRejectedByTheCatalogBuilder_WhileAppPackagesAlwaysCarryTheFixedLicense()
     {
         // 게시 창은 라이선스를 고정(CC0-1.0 + 원문 LICENSE.txt)하므로 라이선스 문제가 생기지 않는다. 직접 만든 패키지는 카탈로그 만들기가 거부한다.

@@ -2336,6 +2336,7 @@
 <tr><td><code>settings</code></td><td>設定の一覧（<a href="#screen-script-api-settings">設定の種類</a>を参照）</td></tr>
 <tr><td><code>gradients</code></td><td>カラー設定の初期<a class="term" href="#tools-gradient">グラデーション</a>（省略可）。下記「gradients の書き方」を参照</td></tr>
 <tr><td><code>render(img, ctx, s)</code></td><td>フレームごとに呼ばれ、<code>img.data</code> を直接書き換えます</td></tr>
+<tr><td><code>transform(t, ctx, s)</code></td><td><a class="term" href="#model-layer">3Dオブジェクトレイヤー</a>のフレームの<a class="term" href="#tools-transform">変形</a>（移動・回転・サイズ）を変える。これがあれば render は省略可（下記「3Dで回転・拡大縮小」）</td></tr>
 <tr><td><code>animated</code> · <code>motion</code> · <code>easing</code></td><td><code>animated: true</code> = 時間とともに変化（速度と繰り返しの設定が追加されます） · <code>motion: false</code> = 速度と繰り返しを非表示 · <code>easing</code> = 初期<a class="term" href="#screen-effect-settings">イージング</a>（<code>"Linear"</code>、<code>"EaseIn"</code>、<code>"EaseOut"</code>、<code>"EaseInOut"</code>）</td></tr>
 <tr><td><code>repeat</code> · <code>repeatCount</code> · <code>movePivot</code></td><td>アニメーションするエフェクトの初期値：繰り返し方式 Once・Loop・PingPong（既定は Once） · 繰り返し回数 1～8（既定は 1） · 後続エフェクトの中心も一緒に動かすか（既定は true）</td></tr>
 <tr><td><code>padding</code></td><td>画像の外側に描画するための余白：<code>[left, top, right, bottom]</code> または <code>padding(s, width, height) { … }</code>（下記「画像の外側への描画」を参照）</td></tr>
@@ -2373,6 +2374,36 @@
 <li>届く範囲が設定によって変わる場合は<code>padding(s, width, height) { return [left, top, right, bottom]; }</code>で計算します。そうでなければ、実際に届く距離だけの固定値を指定します。</li>
 <li>余白がある場合、元画像は<code>img</code>内の（<code>ctx.source.x</code>, <code>ctx.source.y</code>）から始まります。元画像基準の位置は<code>ctx.source</code>、<code>ctx.center</code>、<code>ctx.pivot</code>から測ってください。</li>
 </ul>
+<h4>3Dで回転・拡大縮小</h4>
+<p>エフェクトで<a href="#model-layer">3Dオブジェクトレイヤー</a>を回したり大きくしたりするときに使います。宣言に <code>transform(t, ctx, s)</code> を書いて <code>t</code> の値を変えると、そのフレームの変形を変えてモデルを描き直します。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>名前</th><th>意味</th></tr></thead>
+<tbody>
+<tr><td><code>t.position</code> · <code>t.rotation</code> · <code>t.scale</code></td><td>それぞれ <code>{ x, y, z }</code>。移動はワールド単位、回転は度、サイズは倍率で、そのフレームの値から始まる。<code>t</code> をそのまま書き換えるか、同じ形のオブジェクトを返す</td></tr>
+<tr><td><code>ctx</code></td><td>render の ctx とは別の小さなオブジェクト：<code>t</code>·<code>phase</code>·<code>progress</code>·<code>frame</code>·<code>step</code>·<code>span</code>·<code>rangeStart</code>·<code>rangeEnd</code>·<code>frameTag</code>（意味は render と同じ）</td></tr>
+<tr><td><code>ctx.is3d</code></td><td>3Dオブジェクトレイヤーなら true</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>3Dオブジェクトレイヤーでは、エフェクト一覧での位置に関係なく、すべてのエフェクトより先にモデルをその変形で描き直します。transform を持つエフェクトが複数あれば、一覧の順に続けて変えます。そのエフェクトの位置での render はそのまま動きます。</li>
+<li>3Dでない<a class="term" href="#screen-timeline">レイヤー</a>では、絵を平らな板とみなし、正面から見た見え方だけを適用します：サイズ X・Y、回転 Z（画面上で反時計回り）、回転 X・Y（その軸方向に狭まり、90°を超えると裏返る）。移動とサイズ Z は無視し、エフェクトのピボットが中心です。エフェクトの位置で render の前に適用します。</li>
+<li>render は省略できます。回したり大きくしたりすると元の範囲の外に出るので、<code>padding</code> を多めに宣言します。</li>
+<li><a href="#screen-effect-maker">エフェクトメーカー</a>のプレビューでは、プレビューのひよこを幅と同じ厚みに丸めた3Dモデル（茶色の輪郭線は除く）で描くので、変形すると側面が見えます。</li>
+<li><code>transform</code> を使うエフェクトには、アップロード時に <code>3d</code> タグが自動で付き、外せません（8個に数えます）。</li>
+</ul>
+<h4>回る3Dオブジェクト</h4>
+<p><a class="term" href="#screen-effect-settings">エフェクト範囲</a>のあいだ、設定した回転数だけ Y 軸で回します。render がないので、変わるのは変形だけです。3Dでないレイヤーに入れると、カードのように細くなって裏返ります。</p>
+<pre><code>effect({
+  name: "くるくる回転",
+  animated: true,
+  padding: [8, 8, 8, 8],
+  settings: [
+    { key: "turns", label: "回転数", type: "int", min: 1, max: 8, default: 1 },
+  ],
+  transform(t, ctx, s) {
+    t.rotation.y += ctx.progress * 360 * s.turns;
+  },
+});</code></pre>
 
 <h3 id="screen-script-api-settings">スクリプトAPI：設定の種類</h3>
 <p><a class="term" href="#screen-effects-dialog">エフェクトダイアログ</a>に表示する項目（数値・色・<a class="term" href="#screen-timeline">レイヤー</a>など）を決めるためのリファレンスです。<code>settings</code>の各要素が1つの項目に対応し、render内では<code>s.key</code>で値を読み取ります。</p>
@@ -2506,6 +2537,7 @@
 <ul>
 <li><code>layer</code> 設定を追加してユーザーにレイヤーを選ばせ、render 内で <code>ctx.layer("key")</code>（エフェクトなし）、<code>ctx.layerWithEffects("key")</code>（エフェクト込み）、<code>ctx.layerEffects("key")</code>（有効なエフェクト名）で読み込みます。位置やコードに書いた名前でレイヤーを読むことはできません。</li>
 <li>選んだ名前を持つ最も近いレイヤー（このレイヤーと<a class="term" href="#parts-concept">親レイヤー</a>は除く。非表示レイヤーは含む）が、img と同じサイズ・位置に揃えて返されます。レイヤーの不透明度は適用されません。</li>
+<li>部位や3Dオブジェクトのように独自サイズを持つレイヤーに入れても、通常のレイヤーと同じく<a class="term" href="#screen-canvas">キャンバス</a>全体を見て、そこまで描きます。そのため、選んだレイヤーがこのレイヤーのサイズの外にあっても切れません。</li>
 <li>レイヤーが存在しない場合は null になるため、必ず確認してください。</li>
 <li><code>ctx.layerWithEffects</code> は、そのレイヤーのエフェクトのうち他のレイヤーをエフェクト込みで読むものをスキップするため、レイヤー同士が互いに読み合ってもループしません。</li>
 <li>読み込み先レイヤーのピクセル、エフェクト、名前、順序、または <a class="term" href="#tools-nine-slice">9-slice</a> 境界を変更すると、すぐに再描画されます。エフェクトメーカーでは<a href="#screen-effect-maker-scene">プレビューシーン</a>で確認でき、公開時に <code>layer-reference</code> <a class="term" href="#screen-tags">タグ</a>が付きます。</li>
@@ -2723,7 +2755,7 @@
 <li><strong>アップロード…</strong>：保存し、検証に合格すると<a href="#screen-asset-publish">オンラインに公開</a>ウィンドウを開きます。短い説明と<a class="term" href="#screen-tags">タグ</a>にはエフェクトの値が初期入力され、プレビューは自動で作成されます。</li>
 <li>検証に失敗した場合は、状態ボタンを開いて問題を確認するよう案内されます。</li>
 <li>公開用プレビューがサイズ上限を超える場合、フレームを 2 枚ずつ結合します。</li>
-<li>他の<a class="term" href="#screen-timeline">レイヤー</a>を読み取るエフェクトには必ず <code>layer-reference</code> タグが、他のフレームを読み取るエフェクトには <code>frame-reference</code> タグが付きます。</li>
+<li>他の<a class="term" href="#screen-timeline">レイヤー</a>を読み取るエフェクトには必ず <code>layer-reference</code> タグが、他のフレームを読み取るエフェクトには <code>frame-reference</code> タグが付きます。 <code>transform</code> を使うエフェクトには <code>3d</code> タグが付きます。</li>
 <li><code>ctx.movePivot</code> を使うと <code>pivot-move</code> タグが付きます。このタグは削除できず、8 個のタグ数に含まれます。</li>
 </ul>
 <h4>ルールウィンドウ</h4>
@@ -2961,7 +2993,7 @@
 <h4>チェックとタグ</h4>
 <ul>
 <li>主なエラー：パッケージID・バージョン・名前・説明・言語設定・タグの形式が正しくない、一覧用プレビューがない、名前が他のパッケージと重複している、バージョンが公開済みのもの以下。警告：タグがない。</li>
-<li>他の<a class="term" href="#screen-timeline">レイヤー</a>を読み込むエフェクトには <code>layer-reference</code>、他の<a class="term" href="#screen-timeline">フレーム</a>を読み込むエフェクトには <code>frame-reference</code>、<code>ctx.movePivot</code> を使うエフェクトには <code>pivot-move</code> タグが自動的に付きます。これらのタグは外せず、8個の上限に含まれます。空きがない場合は、他のタグを外すよう求めるエラーが表示されます。</li>
+<li>他の<a class="term" href="#screen-timeline">レイヤー</a>を読み込むエフェクトには <code>layer-reference</code>、他の<a class="term" href="#screen-timeline">フレーム</a>を読み込むエフェクトには <code>frame-reference</code>、<code>ctx.movePivot</code> を使うエフェクトには <code>pivot-move</code>、<code>transform</code> を宣言したエフェクトには <code>3d</code> タグが自動的に付きます。これらのタグは外せず、8個の上限に含まれます。空きがない場合は、他のタグを外すよう求めるエラーが表示されます。</li>
 <li>サーバーがパッケージを拒否した場合、その理由がチェック一覧の最後に「サーバーにより拒否：…」と表示されます。</li>
 </ul>
 <h4>知っておくと便利なこと</h4>
@@ -3896,19 +3928,22 @@
 <p>現在の<a class="term" href="#screen-timeline">セル</a>の<a class="term" href="#tools-select">選択範囲</a>（なければ全ピクセル）を、ハンドルで回転・拡大縮小・移動・変形します。<span class="key" data-cmd="편집/변형(회전·크기)…"><kbd>Ctrl</kbd>+<kbd>T</kbd></span>、または編集メニューの<strong>変形(回転/サイズ)…</strong>で開きます。</p>
 <p>適用するまでは、何度ドラッグしても元画像から描き直すため、ピクセルが崩れません。</p>
 <h4>操作</h4>
-<figure class="shot"><img src="../assets/guide/tools-transform.png" alt="頭を選択して18度回転した変形モード（青いボックス）のキャンバスとツール設定" width="936" height="671" loading="lazy"><figcaption>① 内側（移動） · ② 四角いハンドル（サイズ） · ③ 枠のすぐ外（回転） · ④ 回転の中心 · ⑤ 適用 · ⑥ キャンセル · ⑦ 角度、幅/高さ %、中心 X/Y · ⑧ ボックスの幅 × 高さ + チェーン · ⑨ 反転 · ⑩ リサンプリング</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/tools-transform.png" alt="頭を選択して18度回転した変形モード（青いボックス）のキャンバスとツール設定" width="936" height="671" loading="lazy"><figcaption>① 内側（移動） · ② 四角いハンドル（サイズ） · ③ 枠のすぐ外（回転） · ④ 回転の中心のサイズハンドル（X・Y・中央の四角） · ⑤ 適用 · ⑥ キャンセル · ⑦ 角度、幅/高さ %、中心 X/Y · ⑧ ボックスの幅 × 高さ + チェーン · ⑨ 反転 · ⑩ リサンプリング</figcaption></figure>
 <div class="table-wrap"><table>
 <thead><tr><th>動作</th><th>結果</th></tr></thead>
 <tbody>
 <tr><td>① 内側をドラッグ、矢印キー</td><td>移動します（<kbd>Shift</kbd>+矢印キー = 8px）。</td></tr>
 <tr><td>② 四角いハンドルをドラッグ</td><td>サイズを変更します（<kbd>Shift</kbd> = 比率を保持、<kbd>Alt</kbd> = 中心基準）。反対側を越えてドラッグすると反転します。</td></tr>
 <tr><td>③ 枠のすぐ外側をドラッグ</td><td>回転の中心を軸に回転します（<kbd>Shift</kbd> = 15°刻み）。</td></tr>
-<tr><td>④ 回転の中心をドラッグ / ダブルクリック</td><td>回転の中心を半ピクセル単位で移動します / ボックスの中央に戻します。</td></tr>
+<tr><td>④ 赤い X・緑の Y バーの先の四角をドラッグ</td><td>その軸のサイズだけを変えます。バーの長さ分だけ外へドラッグすると 2 倍になります（<kbd>Shift</kbd> = 縦横いっしょに）。回転の中心はそのままです。</td></tr>
+<tr><td>④ 中央の白い四角をドラッグ</td><td>縦横を均等に変えます（右・上へドラッグすると大きく）。回転の中心はそのままです。</td></tr>
+<tr><td>④ <kbd>Alt</kbd>+中央の四角をドラッグ / 中央の四角をダブルクリック</td><td>回転の中心を半ピクセル単位で移動します / ボックスの中央に戻します。</td></tr>
 <tr><td><span class="key" data-cmd="편집/선택 내려놓기"><kbd>Enter</kbd></span> または ⑤ <strong>適用</strong></td><td>適用（取り消し1回分）</td></tr>
 <tr><td><span class="key" data-cmd="편집/선택 해제(캔버스)"><kbd>Esc</kbd></span>、<span class="key" data-cmd="편집/실행취소"><kbd>Ctrl</kbd>+<kbd>Z</kbd></span> または ⑥ <strong>キャンセル</strong></td><td>変形前に戻ります</td></tr>
 </tbody>
 </table></div>
 <ul>
+<li>④ サイズハンドルは<a href="#animation-stage">アニメーションのステージ</a>のスケールツールと同じ形です。回転の中心に置かれ、バーはボックスに合わせて回ります。マウスを乗せたハンドルは黄色になります。</li>
 <li>ドラッグ中に <kbd>Ctrl</kbd>・<kbd>Alt</kbd>・<kbd>Shift</kbd> を押したり離したりすると、すぐに反映されます。</li>
 <li>回転の中心は、最初は現在の<a class="term" href="#screen-timeline">レイヤー</a>のこの<a class="term" href="#screen-timeline">フレーム</a>での<a href="#tools-pivot">ピボット</a>に置かれます。動かしても<a class="term" href="#tools-pivot">ピボット</a>は変わりません。</li>
 <li>ツールの切り替えや保存など別の操作をすると、先に適用されます。プレビューは<a class="term" href="#screen-layer-effects">レイヤーエフェクト</a>なしで表示されます。</li>
@@ -4057,7 +4092,8 @@
 <tr><td>内側をドラッグ、矢印キー</td><td>すべてのフレームの絵をまとめて移動します（<kbd>Shift</kbd>+矢印キー = 8px）。</td></tr>
 <tr><td>① 四角いハンドルをドラッグ</td><td>サイズを変更します（<kbd>Shift</kbd> = 比率を維持、<kbd>Alt</kbd> = 中心から、<kbd>Ctrl</kbd> = 自由変形）。</td></tr>
 <tr><td>枠のすぐ外側をドラッグ</td><td>回転します（<kbd>Shift</kbd> = 15°刻み）。各フレームはそれぞれの<a class="term" href="#tools-pivot">ピボット</a>を中心に回転します。</td></tr>
-<tr><td>回転の中心をドラッグ</td><td>すべてのフレームの<a class="term" href="#tools-transform">回転中心</a>が同じだけ移動します。</td></tr>
+<tr><td>回転の中心の X・Y・中央の四角をドラッグ</td><td><a href="#tools-transform">変形モード</a>と同じく、X・Y の四角はその軸だけ、中央の四角は均等にサイズを変えます。すべてのフレームが同じ倍率で変わります。</td></tr>
+<tr><td><kbd>Alt</kbd>+中央の四角をドラッグ</td><td>すべてのフレームの<a class="term" href="#tools-transform">回転中心</a>が同じだけ移動します。</td></tr>
 <tr><td>右クリック、右ドラッグ</td><td><a href="#tools-transform">変形モード</a>と同じです（メニュー、絵だけの移動、ボックス中央での回転、① ハンドルの余白）。</td></tr>
 <tr><td><a class="term" href="#screen-timeline">タイムライン</a>で別のフレームをクリック</td><td>同じレイヤーならモードが続き、そのフレームを表示します。別のレイヤーを選ぶと適用せずにキャン<a class="term" href="#screen-timeline">セル</a>されます。</td></tr>
 <tr><td><span class="key" data-cmd="편집/선택 내려놓기"><kbd>Enter</kbd></span> / <span class="key" data-cmd="편집/선택 해제(캔버스)"><kbd>Esc</kbd></span></td><td>適用 / キャンセル</td></tr>
@@ -4839,7 +4875,7 @@
 
 <h3 id="animation-screen">画面構成</h3>
 <p>描いた画像を動かしたいときは、<a class="term" href="#screen-top-bar">トップバー</a>の <strong><span class="nolink">アニメーション</span></strong> タブをクリックします。ウィンドウ全体がアニメーション画面に切り替わり、<strong><span class="nolink">描画</span></strong> をクリックすると描画に戻ります。他のタブを見ている間もアニメーションはそのまま残ります。</p>
-<figure class="shot"><img src="../assets/guide/animation-screen.png" alt="アニメーションタブ：左にファイル／開いているドキュメントの読み込み欄と、Character の下に Legs・Body・Head、Gear の下に Weapon があるオブジェクトリスト。中央に縦のツールバー、オプションバー、剣を持つオオカミ耳の冒険者のシーン、その下に再生バーとキーの並ぶタイムライン。右に Weapon の名前・親・位置・回転・スケール・ピボットとシーン設定のインスペクター。下部に新規・開く・保存ボタン" width="1600" height="932" loading="lazy"><figcaption>① アニメーションタブ · ② 読み込み欄 · ③ オブジェクト階層 · ④ ステージのツールバー · ⑤ オプションバー · ⑥ シーン · ⑦ 再生バー · ⑧ タイムライン · ⑨ インスペクター · ⑩ ファイルボタン</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/animation-screen.png" alt="アニメーションタブ：左にファイル／開いているドキュメントの読み込み欄と、Character の下に Legs・Body・Head、Gear の下に Weapon があるオブジェクトリスト。中央に縦のツールバー、オプションバー、剣を持つオオカミ耳の冒険者のシーン、その下に再生バーとキーの並ぶタイムライン。右に Weapon の名前・親・位置・回転・スケール・ピボットとシーン設定のインスペクター。下部に新規・開く・保存ボタン。右下に Unity へ…・Godot へ… ボタン" width="1600" height="932" loading="lazy"><figcaption>① アニメーションタブ · ② 読み込み欄 · ③ オブジェクト階層 · ④ ステージのツールバー · ⑤ オプションバー · ⑥ シーン · ⑦ 再生バー · ⑧ タイムライン · ⑨ インスペクター · ⑩ ファイルボタン</figcaption></figure>
 <ul class="marks">
 <li>① <strong><span class="nolink">アニメーション</span></strong> タブ：表示中のタブは背景が明るく、下に青い線が付きます。名前の後ろの「(ベータ)」は、まだ改良中の機能であることを示します。</li>
 <li>② 読み込み欄：オブジェクトとして追加するファイルや開いているドキュメントを選びます（<a href="#animation-add">画像の追加</a>を参照）。</li>
@@ -4849,8 +4885,8 @@
 <li>⑥ シーン：オブジェクトが現在の<a class="term" href="#screen-timeline">フレーム</a>の状態で表示されます。<span class="nolink">選択</span>したオブジェクトをドラッグすると移動します。</li>
 <li>⑦ 再生バー：再生とフレーム送り、FPS、<a class="term" href="#animation-graph">グラフビュー</a>、<span class="nolink">タイムライン</span>の拡張（<a href="#animation-playback">再生バーと長さ</a>を参照）。</li>
 <li>⑧ <span class="nolink">タイムライン</span>：オブジェクトと値ごとに、キーがそのフレームの位置に表示されます（<a href="#animation-timeline">アニメーションのタイムライン</a>を参照）。</li>
-<li>⑨ インスペクター：<span class="nolink">選択</span>したオブジェクトの値とキーボタン、その下にシーン設定・エンジンへのエクスポート・レンダリング（<a href="#animation-keys">キーとインスペクター</a>、<a href="#animation-export">エクスポート</a>を参照）。</li>
-<li>⑩ <strong><span class="nolink">新規</span></strong> · <strong><span class="nolink">開く…</span></strong> · <strong><span class="nolink">保存…</span></strong> · <strong><span class="nolink">名前を付けて保存…</span></strong>：アニメーションファイルを扱います（下の「ファイル」を参照）。</li>
+<li>⑨ インスペクター：<span class="nolink">選択</span>したオブジェクトの値とキーボタン、その下にシーン設定・レンダリング（<a href="#animation-keys">キーとインスペクター</a>、<a href="#animation-export">エクスポート</a>を参照）。</li>
+<li>⑩ <strong><span class="nolink">新規</span></strong> · <strong><span class="nolink">開く…</span></strong> · <strong><span class="nolink">保存…</span></strong> · <strong><span class="nolink">名前を付けて保存…</span></strong>：アニメーションファイルを扱います（下の「ファイル」を参照）。ボタン列の右端の <strong><span class="nolink">Unity へ…</span></strong> · <strong><span class="nolink">Godot へ…</span></strong> はゲームエンジンへエクスポートします（<a href="#animation-export">エクスポート</a>を参照）。</li>
 </ul>
 <h4>シーン</h4>
 <p>シーンには<a class="term" href="#screen-canvas">キャンバス</a>がなく、グリッドと、原点を通る赤い X 軸・緑の Y 軸がある果てしない床が広がっています。<span class="nolink">選択</span>したオブジェクトには青い輪郭が、その子孫には薄い輪郭が付くので、どの画像が一緒に動くかがわかります。シーン下部の 1 行には現在のツールの使い方が表示されます。</p>
@@ -4924,7 +4960,7 @@
 
 <h3 id="animation-keys">キーとインスペクター</h3>
 <p>右のインスペクターでは、<span class="nolink">選択</span>したオブジェクトの値を確認・編集します。値を変えると現在の<a class="term" href="#screen-timeline">フレーム</a>にキーフレーム（キー）ができ、キーとキーの間の動きは自動で補われます。</p>
-<figure class="shot"><img src="../assets/guide/animation-keys.png" alt="Weapon のインスペクター：オブジェクト欄（名前、親 Gear、表示）、位置 X/Y/Z と回転 X/Y/Z の各行に値・ひし形のキーボタン・加算量・加算ボタン、回転 Z のひし形は塗りつぶし。スケールと不透明度の欄、アニメーション欄（再生・終了後・速度）、X/Y と中央・下中央ボタンのあるピボットと画像の欄" width="324" height="755" loading="lazy"><figcaption>① キーのひし形 · ② 加算量と加算ボタン · ③ 親 · ④ ピボットボタン</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/animation-keys.png" alt="Weapon のインスペクター：オブジェクト欄（名前、親 Gear、表示）、位置・回転・スケールと不透明度の各欄の上にローカルボタン、各行に値とひし形のキーボタン、回転 Z のひし形は塗りつぶし。アニメーション欄（再生・終了後・速度）、X/Y と中央・下中央ボタンのあるピボットと画像の欄" width="324" height="840" loading="lazy"><figcaption>① キーのひし形 · ② ローカル・グローバル · ③ 親 · ④ ピボットボタン</figcaption></figure>
 <h4>アニメーションする値</h4>
 <div class="table-wrap"><table>
 <thead><tr><th>値</th><th>意味</th></tr></thead>
@@ -4935,15 +4971,20 @@
 <tr><td class="nolink">不透明度</td><td>0–100%。親の不透明度と掛け合わされます。</td></tr>
 </tbody>
 </table></div>
-<p>シーン設定で遠近カメラを使うと、Z が大きいほど大きく見え、X/Y 回転に遠近感が付きます。遠近法がオフのときは、Z は描画順だけを決めます（<a href="#animation-export">シーン設定</a>を参照）。</p>
+<p>シーン設定で遠近カメラを使うと、Z が大きいほど大きく見え、X/Y 回転に遠近感が付きます。遠近法がオフのときは、Z は描画順だけを決めます（<a href="#animation-export">シーン設定</a>を参照）。新しいシーンは遠近法がオフの状態で始まります。</p>
 <h4>キーが作られるタイミング</h4>
 <p>録画ボタンはありません（Unity の録画モードが常にオンのような状態です）。ステージのツールでドラッグしても、インスペクターで数値を編集しても、値を変えるたびに現在のフレームにキーが作られます。そのため、別のフレームに移ってオブジェクトをまた動かしたり回したりすると、そこにキーが追加されます。</p>
 <p>キーのなかった値をフレーム 0 以外で変えると、元の値のキーもフレーム 0 に作られ、最初からそのフレームまで値が徐々に変わります。</p>
 <ul class="marks">
 <li>① 値の横のひし形がキーボタンです。青く塗りつぶし = 現在のフレームにキーあり、青い輪郭 = 他のフレームにだけキーあり、薄い輪郭 = キーなし。クリックすると、このフレームに現在の値でキーを追加するか、そこにあるキーを削除します。</li>
-<li>② 位置と回転の行にある加算量の欄（初期値は位置 1、回転 15°。負の値で減算）と加算ボタン：現在の値にその量を足し、現在のフレームでキーにします。</li>
 </ul>
 <p><kbd>K</kbd> を押すと、<span class="nolink">選択</span>したオブジェクトのすべての値を現在のフレームでキーにします。</p>
+<h4>ローカル値とグローバル値</h4>
+<ul class="marks">
+<li>② <strong><span class="nolink">ローカル</span></strong> · <strong><span class="nolink">グローバル</span></strong>：<strong><span class="nolink">位置</span></strong>・<strong><span class="nolink">回転</span></strong>・<strong><span class="nolink">スケールと不透明度</span></strong>の各欄の一番上にあるボタンで、その欄の<a class="term" href="#screen-common-controls">数値欄</a>がどちらを基準にした値を表示・編集するかを切り替えます。アイコンはステージの<a href="#animation-stage">ハンドルの座標系</a>ボタンと同じです（箱 = ローカル、地球儀 = グローバル）。欄ごとに別々に設定でき、アプリを再起動しても保持されます。</li>
+</ul>
+<p>ローカルはキーに入る値そのもの、つまり親を基準にした値です。グローバルは親の位置・回転・スケール・不透明度を加えた、シーンを基準にした値です。スケールは親のスケールを掛けた値（回転した親によって生じる傾きは除く）、不透明度は親の不透明度を掛けた値なので、親より濃くすることはできません。親がなければ両者は同じです。</p>
+<p>グローバルで編集しても、キーには親を基準にした値が入ります。そのため親が回転していると、グローバル値の 1 軸だけを変えてもほかのローカル軸の値も一緒に変わり、変わった値ごとに現在のフレームにキーができます。</p>
 <h4>親とピボット</h4>
 <ul class="marks">
 <li>③ <strong><span class="nolink">親</span></strong>：腕を胴体に付けるように、オブジェクトを別のオブジェクトに付けて、位置・回転・スケールをその親からの相対値にします（位置 0, 0 = 親のピボット）。自分の子孫は親にできず、親を変えても画面上の位置は保たれます。</li>
@@ -5146,8 +5187,8 @@
 <p>長くするには、終わりより後に移動して値を変え、キーを追加します。短くするには、最後のキーを削除するか前に移動します。</p>
 
 <h3 id="animation-export">エクスポートとシーン設定</h3>
-<p>完成したアニメーションをゲームエンジン用のファイルとしてエクスポートしたり、<a class="term" href="#screen-timeline">フレーム</a>にレンダリングしたりするときに使います。シーン設定と一緒にインスペクターの下部（オブジェクトを<span class="nolink">選択</span>していないときは上部）にあります。</p>
-<figure class="shot"><img src="../assets/guide/animation-export.png" alt="オブジェクトを選択していないインスペクター：シーン欄（ユニットあたりのピクセル 16、背景 なし、カメラ 遠近法 400）、ゲームエンジンへエクスポート欄（Unity へ…・Godot へ… ボタン）、画像にレンダリング欄（倍率 4、エッジを滑らかに、25 フレーム・12 fps の説明、新しいタブで開く）" width="320" height="340" loading="lazy"><figcaption>① シーン · ② ゲームエンジンへエクスポート · ③ 画像にレンダリング</figcaption></figure>
+<p>完成したアニメーションをゲームエンジン用のファイルとしてエクスポートしたり、<a class="term" href="#screen-timeline">フレーム</a>にレンダリングしたりするときに使います。ゲームエンジンへのエクスポートボタンは下のボタン列の右側にあり、レンダリングはシーン設定と一緒にインスペクターの下部（オブジェクトを<span class="nolink">選択</span>していないときは上部）にあります。</p>
+<figure class="shot"><img src="../assets/guide/animation-export.png" alt="オブジェクトを選択していないインスペクターと下のボタン列の右端：シーン欄（ユニットあたりのピクセル 16、背景 なし、カメラ 遠近法オフ・薄く表示された距離 400）、画像にレンダリング欄（倍率 1、エッジを滑らかにはオフ、25 フレーム・12 fps の説明、新しいタブで開く）、ボタン列の Unity へ…・Godot へ… ボタン" width="322" height="516" loading="lazy"><figcaption>① シーン · ② ゲームエンジンへエクスポート（ボタン列の右側） · ③ 画像にレンダリング</figcaption></figure>
 <h4>シーン設定</h4>
 <ul class="marks">
 <li>① <strong><span class="nolink">シーン</span></strong>：シーン全体の設定です。</li>
@@ -5157,12 +5198,12 @@
 <tbody>
 <tr><td class="nolink">ユニットあたりのピクセル</td><td>ゲームエンジンへエクスポートするとき、何画像<span class="nolink">ピクセル</span>を 1 ユニットにするか（Pixels Per Unit）。最初に追加した Chickxel ドキュメントから設定されます。</td></tr>
 <tr><td class="nolink">背景</td><td>シーンの床の色。クリックして色を選びます。アルファを 0 にすると透明に戻ります。</td></tr>
-<tr><td class="nolink">カメラ</td><td><strong><span class="nolink">遠近法</span></strong> をオンにすると、近いオブジェクト（Z が大きい）ほど大きく見え、X/Y 回転に遠近感が付きます。横の欄はカメラの距離（画像<span class="nolink">ピクセル</span>）で、小さいほど遠近感が強くなり、Z がそれを超える（カメラの後ろにある）オブジェクトは描かれません。オフにすると、Z は描画順だけを決めます。</td></tr>
+<tr><td class="nolink">カメラ</td><td><strong><span class="nolink">遠近法</span></strong> をオンにすると、近いオブジェクト（Z が大きい）ほど大きく見え、X/Y 回転に遠近感が付きます。横の欄はカメラの距離（画像<span class="nolink">ピクセル</span>）で、小さいほど遠近感が強くなり、Z がそれを超える（カメラの後ろにある）オブジェクトは描かれません。オフにすると、Z は描画順だけを決めます。新しいシーンはオフの状態で始まります。</td></tr>
 </tbody>
 </table></div>
 <h4>ゲームエンジンへのエクスポート</h4>
 <ul class="marks">
-<li>② <strong><span class="nolink">Unity へ…</span></strong> · <strong><span class="nolink">Godot へ…</span></strong>：このタブの主な用途です。フォルダー（エンジンのプロジェクト内のアートフォルダーなど）を選ぶと、そこにファイルが作られます。ファイルがすでにある場合は上書きするか尋ねられ、Unity の <code>.meta</code> の guid は保持されるので、エンジン内のリンクは切れません。</li>
+<li>② <strong><span class="nolink">Unity へ…</span></strong> · <strong><span class="nolink">Godot へ…</span></strong>：下のボタン列の右側にあり、このタブの主な用途です。ボタンにマウスを乗せると、何が作られるかがツールチップに表示されます。フォルダー（エンジンのプロジェクト内のアートフォルダーなど）を選ぶと、そこにファイルが作られます。ファイルがすでにある場合は上書きするか尋ねられ、Unity の <code>.meta</code> の guid は保持されるので、エンジン内のリンクは切れません。</li>
 </ul>
 <ul>
 <li>オブジェクトのツリー（親・子・描画順）はそのまま保たれます。</li>
@@ -5185,11 +5226,12 @@
 <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>動作</th></tr></thead>
 <tbody>
-<tr><td class="nolink">倍率</td><td>画像の 1 <span class="nolink">ピクセル</span>を何<span class="nolink">ピクセル</span>にするか（初期値 4）。大きいほど回転した<span class="nolink">ピクセル</span>が滑らかに保たれ、1 では回転した<span class="nolink">ピクセル</span>が<span class="nolink">ピクセル</span>グリッドに戻ります。</td></tr>
-<tr><td class="nolink">エッジを滑らかに</td><td>各<span class="nolink">ピクセル</span>を 3×3 でサンプリングして平均し、回転した画像の縁を滑らかにします。オフ = 半透明のないくっきりした表示。</td></tr>
+<tr><td class="nolink">倍率</td><td>画像の 1 <span class="nolink">ピクセル</span>を何<span class="nolink">ピクセル</span>にするか（新しいシーンでは 1）。大きいほど回転した<span class="nolink">ピクセル</span>が滑らかに保たれ、1 では回転した<span class="nolink">ピクセル</span>が<span class="nolink">ピクセル</span>グリッドに戻ります。</td></tr>
+<tr><td class="nolink">エッジを滑らかに</td><td>各<span class="nolink">ピクセル</span>を 3×3 でサンプリングして平均し、回転した画像の縁を滑らかにします。オフ = 半透明のないくっきりした表示。新しいシーンではオフです。</td></tr>
 <tr><td class="nolink">新しいタブで開く</td><td>全フレームを（進行状況ウィンドウを出しながら）レンダリングし、新しい<a class="term" href="#screen-tabs">ドキュメントタブ</a>で開いて描画画面に切り替えます。GIF、PNG、<a class="term" href="#screen-export">スプライトシート</a>は<a href="#export">そのドキュメントから</a>書き出してください。</td></tr>
 </tbody>
 </table></div>
+<p>回転していない画像は画像の<span class="nolink">ピクセル</span>のマス目に合わせて置かれるので、半<span class="nolink">ピクセル</span>の位置にあってもにじんだり 1 マス大きくなったりしません。ステージのプレビューは置いた位置のまま表示されます。</p>
 <p><a class="term" href="#screen-canvas">キャンバス</a>がないので、結果のサイズは全フレームで画像が届く範囲になります。レンダリングするものがない場合や、結果が大きすぎる場合はお知らせが出ます。</p>
 </section>
 
@@ -5767,6 +5809,7 @@
 <li>位置を持つレイヤーと同じくサイズと位置があり、親子の<a class="term" href="#parts-concept">レイヤーツリー</a>に入れられます。<a class="term" href="#parts-skins">スキン</a>は追加できません。タイムラインでは名前の前に紫の立方体アイコンが付き、行の背景が薄い紫になります（アニメーションの階層リストも同じ）。</li>
 <li>位置・回転・サイズはフレームごとに別々に持ち、フレームの間は補間しません。新しい空のフレームは前のフレームの見た目と<a class="term" href="#tools-transform">変形</a>を引き継ぎます。</li>
 <li>3Dオブジェクトレイヤーにはピクセルを描けません。ピクセル専用のメニューは灰色になり、描画ツールの<a class="term" href="#shortcuts-customize">ショートカット</a>はお知らせを出すだけです。描くにはピクセルレイヤーに変換します（下記）。</li>
+<li>レイヤーを選んで<a href="#tools-canvas-size">キャンバスサイズモード</a>（<span class="key" data-cmd="편집/캔버스 크기…"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd></span>）でレイヤーのサイズを変えると、ほかのレイヤーと同じように反映されます。ハンドルを右ドラッグして余白だけを広げたり狭めたりすると、オブジェクトはピクセルサイズも画面上の位置もそのままです。普通にドラッグして絵ごと伸ばしたり縮めたりすると、オブジェクトもその分だけ大きく・小さくなります。3Dなので、横と縦の倍率の平均で均等に変わります。ドキュメントの<a class="term" href="#tools-canvas-size">キャンバスサイズ</a>で絵を伸縮するときも同じです。</li>
 </ul>
 <h4>3Dツール</h4>
 <figure class="shot"><img src="../assets/guide/model-layer.png" alt="3D移動ツールを選んだキャンバス。左のツールバーの3Dツール4つ、レイヤーの点線の範囲、ひよこモデル中央のX・Y・Z軸の矢印に1～3の番号" width="551" height="332" loading="lazy"><figcaption>① 3Dツール · ② レイヤーの範囲（点線） · ③ 軸の矢印と中央の四角</figcaption></figure>

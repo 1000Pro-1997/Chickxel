@@ -165,4 +165,21 @@
   <data name="Completion_Setting" xml:space="preserve"><value>설정({type})</value><comment>type = 설정 종류(int, number, bool, color, choice).</comment></data>
   <data name="Completion_Chick" xml:space="preserve"><value>병아리 {number}번</value><comment>number = 병아리 번호(효과 저장 창과 같은 번호).</comment></data>
   <data name="Completion_ChickNone" xml:space="preserve"><value>병아리 없음(빈 캔버스)</value></data>
+  <data name="Api_effect_transform" xml:space="preserve"><value>선택. 3D 오브젝트 레이어면 프레임마다 모델 변형 t(그 프레임 값에서 시작 — 이동은 월드 단위, 회전은 도, 크기는 배율)를 바꿔 다른 효과보다 먼저 모델을 다시 그립니다. 다른 레이어에서는 그림을 평평한 판으로 보고 크기 X·Y와 회전만 피벗 둘레로 입힙니다(이동·크기 Z는 무시). t를 고치거나 새 값을 돌려줍니다. 있으면 render는 빼도 됩니다.</value></data>
+  <data name="Api_t_position" xml:space="preserve"><value>이동(월드 단위, 그 프레임 자리에서 시작). 3D 레이어에서만 쓰입니다.</value></data>
+  <data name="Api_t_rotation" xml:space="preserve"><value>회전(도): x = 앞뒤로 숙임, y = 좌우로 돎, z = 화면 안에서 기울임. 그 프레임 값에서 시작합니다.</value></data>
+  <data name="Api_t_scale" xml:space="preserve"><value>크기 배율(모델 자체 축, 회전 전). 평평한 그림에는 x·y만 보입니다.</value></data>
+  <data name="Api_vec3_x" xml:space="preserve"><value>X 축 값.</value></data>
+  <data name="Api_vec3_y" xml:space="preserve"><value>Y 축 값.</value></data>
+  <data name="Api_vec3_z" xml:space="preserve"><value>Z 축 값.</value></data>
+  <data name="Api_transform_ctx_is3d" xml:space="preserve"><value>3D 오브젝트 레이어면 true(아니면 평평한 그림에 입힘).</value></data>
+  <data name="Api_transform_ctx_t" xml:space="preserve"><value>효과 범위 안 진행(0~1, 반복·빠르기 곡선 전).</value></data>
+  <data name="Api_transform_ctx_phase" xml:space="preserve"><value>반복을 넣고 빠르기 곡선은 넣기 전 진행(0~1).</value></data>
+  <data name="Api_transform_ctx_progress" xml:space="preserve"><value>반복·빠르기 곡선을 넣은 진행(0~1). 움직이는 효과는 보통 이것을 씁니다.</value></data>
+  <data name="Api_transform_ctx_frame" xml:space="preserve"><value>그리는 프레임 번호(0부터).</value></data>
+  <data name="Api_transform_ctx_step" xml:space="preserve"><value>효과 범위 첫 프레임부터 몇 프레임째인지(0부터).</value></data>
+  <data name="Api_transform_ctx_span" xml:space="preserve"><value>효과 범위 길이 − 1.</value></data>
+  <data name="Api_transform_ctx_rangeStart" xml:space="preserve"><value>효과 범위 첫 프레임 번호(0부터). 효과 만들기 미리보기에서는 0.</value></data>
+  <data name="Api_transform_ctx_rangeEnd" xml:space="preserve"><value>효과 범위 마지막 프레임 번호(rangeStart + span). 효과 만들기 미리보기에서는 마지막 칸 번호.</value></data>
+  <data name="Api_transform_ctx_frameTag" xml:space="preserve"><value>그리는 프레임이 든 애니메이션 태그 이름(태그가 겹치면 첫 태그). 태그 밖이거나 프로젝트 밖(미리보기)이면 "".</value></data>
 </root>

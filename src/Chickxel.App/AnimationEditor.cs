@@ -1,4 +1,5 @@
 using System.Globalization;
+using Vector3 = System.Numerics.Vector3;
 using Avalonia.Platform.Storage;
 using Chickxel.App.Localization;
 using Chickxel.Core.Animation;
@@ -244,8 +245,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
             }
             return grid;
         }
-        // add = 더할 수 칸의 처음 값(null이면 더하기 칸 없음): 수 칸 + 단추 — 누르면 지금 값에 그 수를 더해 지금 프레임에 키
-        Control Field(AnimProperty p, decimal min, decimal max, int decimals, decimal increment, string? unit = null, decimal? add = null)
+        Control Field(AnimProperty p, decimal min, decimal max, int decimals, decimal increment, string? unit = null)
         {
             var box = Ui.Num(min, max, (decimal)AnimObject.DefaultValue(p) * (p == AnimProperty.Opacity ? 100 : 1), 76, decimals, increment);
             if (unit is not null) box.Unit(unit);
@@ -257,31 +257,27 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
                 if (_syncing || Selected is not { } o) return;
                 float v = (float)box.NumValue();
                 if (p == AnimProperty.Opacity) v /= 100f;
-                SetValue(o, p, v, "field:" + p);
+                SetField(o, p, v);
             };
             _fields[p] = (box, mark);
-            if (add is not { } start) return Ui.Row(box, key);
-            var amount = Ui.Num(min, max, start, 64, decimals, increment).Tip(UiStrings.Anim_AddValueAmountTip);
-            if (unit is not null) amount.Unit(unit);
-            var plus = Ui.IconButton(VectorIcon.Plus, UiStrings.Anim_AddValueTip, (_, _) =>
-            {
-                if (Selected is { } o) SetValue(o, p, o.Evaluate(p, Frame) + (float)amount.NumValue(), null);
-            });
-            return Ui.Row(box, key, amount, plus);
+            return Ui.Row(box, key);
         }
         var objectBox = Ui.Group(UiStrings.Anim_GroupObject, Rows(
             (UiStrings.Anim_Name, _name),
             (UiStrings.Anim_Parent, Ui.Row(_parent, Ui.InfoBadge(UiStrings.Anim_ParentInfo))),
             ("", _visible)));
         var positionBox = Ui.Group(UiStrings.Anim_GroupPosition, Rows(
-            ("X", Field(AnimProperty.PositionX, -100000, 100000, 2, 1, add: 1)),
-            ("Y", Field(AnimProperty.PositionY, -100000, 100000, 2, 1, add: 1)),
-            ("Z", Field(AnimProperty.PositionZ, -100000, 100000, 2, 1, add: 1))));
+            ("", SpaceToggle(FieldGroup.Position)),
+            ("X", Field(AnimProperty.PositionX, -100000, 100000, 2, 1)),
+            ("Y", Field(AnimProperty.PositionY, -100000, 100000, 2, 1)),
+            ("Z", Field(AnimProperty.PositionZ, -100000, 100000, 2, 1))));
         var rotationBox = Ui.Group(UiStrings.Anim_GroupRotation, Rows(
-            ("X", Field(AnimProperty.RotationX, -36000, 36000, 1, 5, "°", add: 15)),
-            ("Y", Field(AnimProperty.RotationY, -36000, 36000, 1, 5, "°", add: 15)),
-            ("Z", Field(AnimProperty.RotationZ, -36000, 36000, 1, 5, "°", add: 15))));
+            ("", SpaceToggle(FieldGroup.Rotation)),
+            ("X", Field(AnimProperty.RotationX, -36000, 36000, 1, 5, "°")),
+            ("Y", Field(AnimProperty.RotationY, -36000, 36000, 1, 5, "°")),
+            ("Z", Field(AnimProperty.RotationZ, -36000, 36000, 1, 5, "°"))));
         var scaleBox = Ui.Group(UiStrings.Anim_GroupScale, Rows(
+            ("", SpaceToggle(FieldGroup.Scale)),
             (UiStrings.Anim_ScaleX, Field(AnimProperty.ScaleX, -100, 100, 2, 0.1m)),
             (UiStrings.Anim_ScaleY, Field(AnimProperty.ScaleY, -100, 100, 2, 0.1m)),
             (UiStrings.Anim_Opacity, Field(AnimProperty.Opacity, 0, 100, 0, 5, "%"))));
@@ -301,7 +297,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
         _background = Ui.Button("", (_, _) => Dispatcher.UIThread.Post(PickBackground)).Tip(UiStrings.Anim_BackgroundTip);
         _background.Width = 64;
         _background.Height = 22;
-        _perspective = Ui.Check(UiStrings.Anim_Perspective, true).Tip(UiStrings.Anim_PerspectiveTip);
+        _perspective = Ui.Check(UiStrings.Anim_Perspective, false).Tip(UiStrings.Anim_PerspectiveTip);
         _perspective.IsCheckedChanged += (_, _) =>
         {
             if (!_syncing) Change(null, () => _scene.Perspective = _perspective.On());
@@ -322,7 +318,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
             Change("exportScale", () => _scene.ExportScale = (int)_exportScale.NumValue());
             UpdateExportInfo();
         };
-        _exportSmooth = Ui.Check(UiStrings.Anim_ExportSmooth, true).Tip(UiStrings.Anim_ExportSmoothTip);
+        _exportSmooth = Ui.Check(UiStrings.Anim_ExportSmooth, false).Tip(UiStrings.Anim_ExportSmoothTip);
         _exportSmooth.IsCheckedChanged += (_, _) =>
         {
             if (!_syncing) Change(null, () => _scene.ExportSmooth = _exportSmooth.On());
@@ -333,13 +329,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
             ("", _exportSmooth),
             ("", _exportInfo),
             ("", export)));
-        // 게임 엔진으로: 오브젝트 나무·스프라이트 아틀라스·키 곡선 그대로(유니티 프리팹·클립, 고도 씬)
-        var engineBox = Ui.Group(UiStrings.Anim_GroupEngine, Rows(
-            ("", Ui.Row(
-                Ui.Button(UiStrings.Anim_ExportUnity, (_, _) => Dispatcher.UIThread.Post(() => ExportEngine(AnimEngine.Unity))),
-                Ui.Button(UiStrings.Anim_ExportGodot, (_, _) => Dispatcher.UIThread.Post(() => ExportEngine(AnimEngine.Godot))),
-                Ui.InfoBadge(UiStrings.Anim_EngineInfo)))));
-        var inspector = new StackPanel { Spacing = 2, Margin = new Thickness(6, 4, 8, 4), Children = { _objectPanel, sceneBox, engineBox, exportBox } };
+        var inspector = new StackPanel { Spacing = 2, Margin = new Thickness(6, 4, 8, 4), Children = { _objectPanel, sceneBox, exportBox } };
         Grid.SetIsSharedSizeScope(inspector, true);
         var right = new ScrollViewer { Content = inspector, Background = AppTheme.PanelBrush, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
 
@@ -367,6 +357,11 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
             Ui.Button(VectorIcon.FolderOpen, UiStrings.Anim_Open, (_, _) => Dispatcher.UIThread.Post(OpenFile)),
             Ui.Button(VectorIcon.Save, UiStrings.Anim_Save, (_, _) => Dispatcher.UIThread.Post(() => SaveFile(false))),
             Ui.Button(UiStrings.Anim_SaveAs, (_, _) => Dispatcher.UIThread.Post(() => SaveFile(true)))));
+        // 단추 줄 오른쪽: 게임 엔진으로 내보내기(오브젝트 나무·스프라이트 아틀라스·키 곡선 그대로 — 유니티 프리팹·클립, 고도 씬)
+        AddFooter(Ui.Row(
+            Ui.Button(UiStrings.Anim_ExportUnity, (_, _) => Dispatcher.UIThread.Post(() => ExportEngine(AnimEngine.Unity))).Tip(UiStrings.Anim_EngineInfo),
+            Ui.Button(UiStrings.Anim_ExportGodot, (_, _) => Dispatcher.UIThread.Post(() => ExportEngine(AnimEngine.Godot))).Tip(UiStrings.Anim_EngineInfo)),
+            CancelButtonControl);
 
         // 그림 파일 끌어 놓기(창·탭 어디든) = 오브젝트로 넣기. 무대 위에서는 놓을 자리에 반투명 미리보기를 보이고 그 자리에 넣는다
         DragDrop.SetAllowDrop(this, true);
@@ -978,6 +973,126 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
         Edited();
     }
 
+    // ───────────── 인스펙터 값 기준(로컬·글로벌) ─────────────
+
+    private enum FieldGroup { None = -1, Position, Rotation, Scale }
+
+    private static FieldGroup GroupOf(AnimProperty p) => p switch
+    {
+        AnimProperty.PositionX or AnimProperty.PositionY or AnimProperty.PositionZ => FieldGroup.Position,
+        AnimProperty.RotationX or AnimProperty.RotationY or AnimProperty.RotationZ => FieldGroup.Rotation,
+        AnimProperty.ScaleX or AnimProperty.ScaleY or AnimProperty.Opacity => FieldGroup.Scale,
+        _ => FieldGroup.None,
+    };
+
+    /// <summary>그 묶음의 값을 글로벌(장면 기준)로 보이고 고치는지 — 묶음마다 설정에 남김.</summary>
+    private static bool IsGlobal(FieldGroup g) => g switch
+    {
+        FieldGroup.Position => App.Settings.AnimGlobalPosition,
+        FieldGroup.Rotation => App.Settings.AnimGlobalRotation,
+        FieldGroup.Scale => App.Settings.AnimGlobalScale,
+        _ => false,
+    };
+
+    private static void SetGlobal(FieldGroup g, bool on)
+    {
+        switch (g)
+        {
+            case FieldGroup.Position: App.Settings.AnimGlobalPosition = on; break;
+            case FieldGroup.Rotation: App.Settings.AnimGlobalRotation = on; break;
+            case FieldGroup.Scale: App.Settings.AnimGlobalScale = on; break;
+        }
+    }
+
+    /// <summary>묶음 맨 위의 로컬·글로벌 단추(무대 손잡이 좌표계 단추와 같은 그림): 누르면 바꾸고 숫자 칸을 그 기준 값으로 다시 채운다.</summary>
+    private Control SpaceToggle(FieldGroup g)
+    {
+        var button = new Button { Padding = new Thickness(4, 1), MinWidth = 0, MinHeight = 0, Focusable = false };
+        void Update()
+        {
+            bool global = IsGlobal(g);
+            var icon = MainForm.IconImage(global ? Icons.AnimGlobal : Icons.AnimLocal, Icons.Size);
+            icon.Width = icon.Height = 16;
+            var label = Ui.Label(global ? UiStrings.Anim_FieldsGlobal : UiStrings.Anim_FieldsLocal);
+            label.VerticalAlignment = VerticalAlignment.Center;
+            button.Content = Ui.Row(icon, label);
+            ToolTip.SetTip(button, global ? UiStrings.Anim_FieldsGlobalTip : UiStrings.Anim_FieldsLocalTip);
+        }
+        button.Click += (_, _) =>
+        {
+            SetGlobal(g, !IsGlobal(g));
+            Update();
+            RefreshInspector();
+        };
+        Update();
+        return button;
+    }
+
+    private static readonly AnimProperty[] PositionAxes = [AnimProperty.PositionX, AnimProperty.PositionY, AnimProperty.PositionZ];
+    private static readonly AnimProperty[] RotationAxes = [AnimProperty.RotationX, AnimProperty.RotationY, AnimProperty.RotationZ];
+
+    /// <summary>위치·회전 속성의 축 번호(X = 0, Y = 1, Z = 2).</summary>
+    private static int AxisOf(AnimProperty p) => Array.IndexOf(PositionAxes, p) is >= 0 and var i ? i : Array.IndexOf(RotationAxes, p);
+
+    private static float Axis(Vector3 v, AnimProperty p) => AxisOf(p) switch { 0 => v.X, 1 => v.Y, _ => v.Z };
+
+    private static Vector3 WithAxis(Vector3 v, AnimProperty p, float value)
+        => AxisOf(p) switch { 0 => v with { X = value }, 1 => v with { Y = value }, _ => v with { Z = value } };
+
+    /// <summary>숫자 칸에 보일 값: 그 묶음이 글로벌이면 장면 기준 값(불투명도는 0~1).</summary>
+    private float ShownValue(AnimObject o, AnimProperty p)
+    {
+        var g = GroupOf(p);
+        if (!IsGlobal(g)) return o.Evaluate(p, Frame);
+        return p switch
+        {
+            AnimProperty.Opacity => _scene.OpacityOf(o, Frame),
+            AnimProperty.ScaleX => _scene.GlobalScale(o, Frame).X,
+            AnimProperty.ScaleY => _scene.GlobalScale(o, Frame).Y,
+            _ => Axis(g == FieldGroup.Position ? _scene.GlobalPosition(o, Frame) : _scene.GlobalRotation(o, Frame), p),
+        };
+    }
+
+    /// <summary>
+    /// 숫자 칸에서 고친 값을 넣는다. 로컬이면 그 값 그대로, 글로벌이면 장면 기준 값을 부모 기준으로 바꿔 넣는다
+    /// (부모가 돌아 있으면 한 축을 고쳐도 다른 축 값이 같이 바뀜 — 실제로 바뀐 값만 넣음). 한 번에 되돌림.
+    /// </summary>
+    private void SetField(AnimObject o, AnimProperty p, float value)
+    {
+        var g = GroupOf(p);
+        if (!IsGlobal(g))
+        {
+            SetValue(o, p, value, "field:" + p);
+            return;
+        }
+        (AnimProperty Property, float Value)[] values;
+        if (p == AnimProperty.Opacity) values = [(p, _scene.LocalOpacity(o, value, Frame))];
+        else if (g == FieldGroup.Scale)
+        {
+            var s = _scene.GlobalScale(o, Frame);
+            var local = _scene.LocalScale(o, p == AnimProperty.ScaleX ? s with { X = value } : s with { Y = value }, Frame);
+            values = [(AnimProperty.ScaleX, local.X), (AnimProperty.ScaleY, local.Y)];
+        }
+        else
+        {
+            var axes = g == FieldGroup.Position ? PositionAxes : RotationAxes;
+            var local = g == FieldGroup.Position
+                ? _scene.LocalPosition(o, WithAxis(_scene.GlobalPosition(o, Frame), p, value), Frame)
+                : _scene.LocalRotation(o, WithAxis(_scene.GlobalRotation(o, Frame), p, value), Frame);
+            values = [(axes[0], local.X), (axes[1], local.Y), (axes[2], local.Z)];
+        }
+        var changed = values.Select(v => (v.Property, Value: MathF.Round(v.Value, 4)))
+            .Where(v => MathF.Abs(v.Value - o.Evaluate(v.Property, Frame)) >= 1e-4f).ToList();
+        if (changed.Count == 0)
+        {
+            RefreshInspector();
+            return;
+        }
+        PushUndo("field:" + p + o.Id);
+        foreach (var (property, v) in changed) o.Set(property, v, Frame);
+        Edited();
+    }
+
     private void Undo() => Swap(_undo, _redo);
 
     private void Redo() => Swap(_redo, _undo);
@@ -1359,7 +1474,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
                     _parent.SelectedItem = _parent.Items.OfType<ComboBoxItem>().FirstOrDefault(i => (string?)i.Tag == o.ParentId);
                 foreach (var (p, (box, mark)) in _fields)
                 {
-                    float v = o.Evaluate(p, Frame);
+                    float v = ShownValue(o, p);
                     box.Value = (decimal)Math.Round(p == AnimProperty.Opacity ? v * 100 : v, 3);
                     mark.State = o.TrackOf(p) is not { } t ? KeyMark.None : t.At(Frame) is not null ? KeyMark.Keyed : KeyMark.Animated;
                 }
@@ -1741,8 +1856,8 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
             return;
         }
         var scene = _scene.Clone();
-        // 캔버스가 없으니 모든 프레임에서 그림이 닿는 범위 크기로
-        if (AnimRenderer.ContentBounds(scene) is not { } area)
+        // 캔버스가 없으니 모든 프레임에서 그림이 닿는 범위 크기로. 돌지 않은 그림은 그림 픽셀 칸에 맞춰 놓는다(반 픽셀 자리에서 번지거나 한 칸 밀리지 않게)
+        if (AnimRenderer.ContentBounds(scene, snap: true) is not { } area)
         {
             Ui.Info(this, UiStrings.Anim_ExportEmpty, UiStrings.Anim_Title);
             return;
@@ -1761,7 +1876,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
             {
                 token.ThrowIfCancellationRequested();
                 var image = new PixelImage(w, h);
-                AnimRenderer.Render(scene, f, image, view, scene.ExportSmooth ? 3 : 1);
+                AnimRenderer.Render(scene, f, image, view, scene.ExportSmooth ? 3 : 1, snap: true);
                 list.Add(image);
                 progress.Report(f + 1);
             }

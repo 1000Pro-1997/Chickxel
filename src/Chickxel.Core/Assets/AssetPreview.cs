@@ -56,6 +56,8 @@ public static class AssetPreview
         var stage = Source(template, source, end, motion, placement, step, steps);
         var src = stage.Image;
         var animated = LayerEffects.Animate(template, step, steps, stage.Pivot?.Invoke(step), stage.Frames, stage.Pivot);
+        // 3D 변형 효과는 병아리를 3D로 만든 모델에 입힌다(3D 오브젝트 레이어처럼 — PreviewChickModel)
+        if (PreviewChickModel.Wanted(template)) animated = LayerEffects.WithScriptLayers(animated, PreviewChickModel.Context(src));
         var pad = LayerEffects.Padding(template, src.Width, src.Height);
         var (image, x, y) = LayerEffects.Render(src, animated, pad);
         // 미리보기 칸은 모두 같은 크기: 옮겨 간 만큼 넓혀 그렸으면 정한 여백 자리로 자른다

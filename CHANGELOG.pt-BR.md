@@ -2,6 +2,50 @@
 
 Esta é uma tradução do CHANGELOG.md (original em inglês) com os mesmos títulos de versão.
 
+## v1.14.165 (2026-12-05)
+
+### Efeitos de script podem girar e escalar camadas de objeto 3D
+- Um efeito de script pode declarar `transform(t, ctx, s)` para mudar a rotação, a escala e a posição de uma camada de objeto 3D a cada quadro; o modelo é redesenhado nessa pose antes dos outros efeitos, então um objeto 3D que gira ou pulsa não precisa de chaves.
+- Em outras camadas o mesmo efeito trata a imagem como um cartão plano: escala X/Y e rotação são aplicadas em torno do pivô (girar em Y estreita e espelha a imagem), e posição e escala Z são ignoradas.
+- Um efeito com `transform` não precisa de `render` e sempre recebe a tag `3d` ao ser publicado. O guia de efeitos da IA e o preenchimento automático de código conhecem a nova função.
+- As prévias de um efeito com `transform` (Criador de Efeitos, caixa de efeitos, pacotes) giram um pintinho 3D: o pintinho da prévia sem o contorno marrom, arredondado e tão profundo quanto largo, para que os lados apareçam ao girar.
+
+### Alças de escala no modo de transformação
+- A transformação de célula e Transformar layer inteira agora mostram as mesmas alças da ferramenta de escala do palco de animação no lugar do marcador do centro de rotação: quadrados nas pontas da barra X vermelha e da barra Y verde, e um quadrado branco no meio.
+- Arraste o quadrado X ou Y para escalar só esse eixo (com Shift, os dois), ou o quadrado do meio para escalar por igual.
+- Mova o centro de rotação arrastando o quadrado do meio com Alt; clique duas vezes no quadrado do meio para restaurá-lo.
+
+### Mudar o tamanho do canvas de uma camada 3D mantém o tamanho do objeto
+- Com uma camada de objeto 3D selecionada, mudar sua área com Tamanho do canvas (Ctrl+Alt+C) agora funciona como nas outras camadas.
+- Aumentar ou diminuir só a margem mantém o tamanho em pixels e a posição do objeto; esticar ou encolher também a imagem aumenta ou diminui o objeto na mesma medida.
+- Antes, aumentar a área fazia o modelo crescer junto.
+
+### Efeitos da IA sempre vêm em todos os idiomas do app
+- Quando a IA cria ou edita um efeito, agora sempre adiciona o nome, a descrição e os nomes das configurações em todos os idiomas do app, não só em inglês.
+- Os efeitos, conjuntos de canetas de forma e gradientes embutidos, e os pacotes oficiais da loja online, agora mostram nomes, descrições e nomes de configurações em todos os idiomas do app.
+- Quando a IA escreve ou verifica um efeito, ela é informada dos idiomas que ainda faltam, e a verificação falha até que todos os idiomas do app estejam preenchidos.
+
+### Efeitos de seguir caminho funcionam em camadas 3D e de partes
+- Em uma camada de partes ou de objeto 3D, um efeito que lê outra camada (como seguir um caminho) agora vê e desenha na tela inteira como em uma camada comum, em vez de só na área da camada mais a margem.
+
+### O inspetor de animação mostra valores locais ou globais
+- Os grupos Posição, Rotação e Escala e opacidade do inspetor de animação têm no topo um botão Local/Global. Global mostra e edita os valores no espaço da cena, incluindo posição, rotação, escala e opacidade do pai; Local mostra os valores relativos ao pai como antes.
+- As chaves continuam guardando valores relativos ao pai. Com um pai girado, editar um eixo global pode mudar também os outros eixos locais.
+- A caixa de valor a somar e o botão de somar ao lado de cada valor de posição e rotação foram removidos.
+
+### Novas animações começam sem perspectiva
+- Uma nova cena de animação começa com a Perspectiva da câmera desligada, então Z só define a ordem de desenho. Ligue-a no grupo Cena.
+- Animações salvas mantêm a configuração com que foram salvas.
+
+### Botões de exportação para Unity e Godot na barra inferior
+- Para Unity… e Para Godot… agora ficam na ponta direita da barra inferior da animação, em vez de num grupo próprio do inspetor.
+- Passe o mouse sobre qualquer um dos botões para ver o que a exportação inclui.
+
+### Renderizar em imagem mantém os pixels 1:1
+- Novas animações renderizam na escala 1, então uma imagem na escala 1 sai no seu tamanho de pixel original. A escala 4 era o padrão antigo.
+- Imagens não giradas caem em pixels inteiros ao renderizar, então uma imagem colocada entre pixels não fica mais borrada nem aumenta o resultado em um pixel.
+- Suavizar bordas agora fica desligado em novas animações, então as imagens renderizadas mantêm pixels nítidos sem bordas semitransparentes.
+
 ## v1.14.164 (2026-12-04)
 
 ### Janelas de arquivo do macOS seguem o idioma do app

@@ -380,8 +380,10 @@ UiStrings.Anim_AddDocument,Açık belgeden,From open document
 UiStrings.Anim_AddFile,Dosyadan…,From file…
 UiStrings.Anim_AddSelected,Ekle,Add
 UiStrings.Anim_AddTip,"Bir resim dosyasını (animasyonlu GIF, APNG, WebP ve Chickxel belgeleri dahil) veya açık bir belgeyi nesne olarak ekler. Birden çok kare kendi süreleriyle döngüye girer.","Adds an image file (animated GIF, APNG, WebP and Chickxel documents included) or an open document as an object. Several frames loop at their own durations."
-UiStrings.Anim_AddValueAmountTip,Eklenecek miktar (çıkarmak için negatif) — sağdaki ekle düğmesi bunu geçerli değere ekler,Amount to add (negative to subtract) — the add button on the right adds it to the current value
-UiStrings.Anim_AddValueTip,Ekle: soldaki sayıyı geçerli değere ekler ve bu karede anahtarlar,Add: adds the number on the left to the current value and keys it at this frame
+UiStrings.Anim_FieldsLocal,Yerel,Local
+UiStrings.Anim_FieldsGlobal,Genel,Global
+UiStrings.Anim_FieldsLocalTip,Değerler: Yerel — üst nesneye göre değerleri gösterir ve düzenler. Genel için tıklayın,Values: Local — shows and edits values relative to the parent. Click for Global
+UiStrings.Anim_FieldsGlobalTip,Değerler: Genel — üst nesnenin dönüşümünü içeren sahne değerlerini gösterir ve düzenler (anahtarlar yine üst nesneye göre değer saklar). Yerel için tıklayın,Values: Global — shows and edits scene values that include the parent's transform (keys still store values relative to the parent). Click for Local
 UiStrings.Anim_Background,Arka plan,Background
 UiStrings.Anim_BackgroundNone,Yok,None
 UiStrings.Anim_BackgroundTip,Arka plan rengini seçin (saydam için renk seçicide alfayı 0 yapın),Pick the background color (set alpha to 0 in the color picker for transparent)
@@ -447,7 +449,6 @@ UiStrings.Anim_Frame,Kare,Frame
 UiStrings.Anim_FrameInfo,"Görüntü {0}×{1}, {2} kare","Image {0}×{1}, {2} frames"
 UiStrings.Anim_GraphEmpty,Grafiğini görmek için soldaki bir değer adına tıklayın.,Click a value name on the left to see its graph.
 UiStrings.Anim_GraphTip,"Grafik görünümü: değerlerin zamanla nasıl değiştiğini gösteren eğriler. Bir değeri göstermek için soldaki adına tıklayın, eklemek için Ctrl(⌘)+tıklayın. Karesini ve değerini değiştirmek için bir anahtarı sürükleyin (Shift = yalnızca tek yön); bir eğriye sağ tıklayarak o bölümün şeklini ayarlayın, çift tıklayarak anahtar ekleyin.","Graph view: curves of how values change over time. Click a name on the left to show that value, Ctrl(⌘)+click to add it. Drag a key to change its frame and value (Shift = one direction only), right-click a curve to set that segment's shape, double-click it to add a key."
-UiStrings.Anim_GroupEngine,Oyun motoruna aktar,Export to game engine
 UiStrings.Anim_GroupExport,Görüntüye işle,Render to image
 UiStrings.Anim_GroupObject,Nesne,Object
 UiStrings.Anim_GroupPivot,Pivot ve görüntü,Pivot and image
@@ -2773,6 +2774,7 @@ UiStrings.Publish_NotMine,Alınan varlıklar yayımlanamaz. Önce varlıkların�
 UiStrings.Publish_OpenPage,Web sitesini aç,Open website
 UiStrings.Publish_Package,Paket,Package
 UiStrings.Publish_PivotMoveTag,"Bu efekt çizimi ne kadar taşıdığını bildirir (ctx.movePivot), bu yüzden her zaman pivot taşıma etiketini taşır (kaldırılamaz ve 8 etikete dahil sayılır).","This effect reports how far it moves the drawing (ctx.movePivot), so it always carries the pivot-move tag (it can't be removed and counts toward the 8 tags)."
+UiStrings.Publish_Model3DTag,Bu efekt bir 3D nesne katmanı özelliği (transform) kullandığından her zaman 3d etiketini taşır (kaldırılamaz ve 8 etikete dahildir).,"This effect uses a 3D object layer feature (transform), so it always carries the 3d tag (it can't be removed and counts toward the 8 tags)."
 UiStrings.Publish_Preview,Liste önizlemesi,List preview
 UiStrings.Publish_PreviewAuto,Varlık Önizlemesini Kullan,Use Asset Preview
 UiStrings.Publish_PreviewCustom,Seçilen görüntü: {0},Chosen image: {0}
@@ -5978,7 +5980,7 @@ UiStrings.Model3D_LightMode,Işık modu,Light mode
 UiStrings.Model3D_LightOwn,Bu katmanın ışığı,This layer's light
 UiStrings.Model3D_LightGlobal,Ortak belge ışığı,Shared document light
 UiStrings.Model3D_LightNone,Işık yok (orijinal renkler),No light (original colors)
-UiStrings.Model3D_LightModeTip,"Bu katmanın ışığı: her katmanın kendi ışığı vardır. Ortak belge ışığı: bu ayardaki 3D katmanlar aynı ışık yönünü ve parlaklığını paylaşır (bir katmanda değiştirirseniz hepsi değişir; seçildiğinde mevcut ortak ışığı alır). Işık yok: malzeme ve doku renklerini gölgelendirme olmadan orijinal hâliyle çizer. Değiştirmek tüm kareleri yeniden çizer.",This layer's light: each layer has its own light. Shared document light: 3D layers set to this share one light direction and brightness (change it on one layer and they all change; choosing it takes the existing shared light). No light: draws the original material and texture colors without shading. Changing this redraws every frame.
+UiStrings.Model3D_LightModeTip,"Bu katmanın ışığı: her katmanın kendi ışığı vardır. Ortak belge ışığı: bu ayardaki 3D katmanlar aynı ışık yönünü ve parlaklığını paylaşır (bir katmanda değiştirirseniz hepsi değişir; seçildiğinde mevcut ortak ışığı alır). Işık yok: malzeme ve doku renklerini gölgelendirme olmadan orijinal hâliyle çizer. Değiştirmek tüm kareleri yeniden çizer.","This layer's light: each layer has its own light. Shared document light: 3D layers set to this share one light direction and brightness (change it on one layer and they all change; choosing it takes the existing shared light). No light: draws the original material and texture colors without shading. Changing this redraws every frame."
 UiStrings.Model3D_Settings,3D ayarları…,3D settings…
 UiStrings.Model3D_SettingsTip,"Bu katmanın 3D modelini yeniden açar: kamera, ışık, piksel düzenleme, dış çizgi ve boyut (Pikselden 3D'ye modeller için boyama ve şekil de). Uygulamak tüm kareleri yeniden çizer.","Reopens this layer's 3D model: camera, light, pixel tidy-up, outline and size (and painting and shape for Pixel-to-3D models). Applying redraws every frame."
 UiStrings.Model3D_AddLayerButton,3D katman olarak ekle,Add as 3D layer
@@ -6935,6 +6937,8 @@ DomainStrings.Publish_NoTags,Etiket olmadan paket Mağaza'da zor bulunur.,Withou
 DomainStrings.Publish_PackageId,"Paket kimliği ""author-id.name"" biçiminde olmalıdır (küçük harf, rakam ve tirelerden oluşan, noktayla ayrılmış iki veya daha fazla bölüm, en fazla 100 karakter).","The package ID must look like ""author-id.name"" (two or more dot-separated parts of lowercase letters, digits and hyphens, up to 100 characters)."
 DomainStrings.Publish_PivotMoveTag,Çizimi ne kadar taşıdığını bildiren (pivotu taşıyan) efektlerde pivot-move etiketi olmalıdır.,Effects that report how far they move the drawing (move the pivot) must have the pivot-move tag.
 DomainStrings.Publish_PivotMoveTagFull,"Pivotu taşıyan efektler pivot-move etiketine ihtiyaç duyar, ancak bu 8'den fazla etiket demek olur. Bir etiketi kaldırın.","Effects that move the pivot need the pivot-move tag, but that would make more than 8 tags. Remove a tag."
+DomainStrings.Publish_Model3DTagFull,"Yalnızca 3D özellikleri kullanan efektlere 3d etiketi gerekir, ancak bu durumda 8 etiketi aşar. Bir etiketi kaldırın.","Effects that use 3D-only features need the 3d tag, but that would make more than 8 tags. Remove a tag."
+DomainStrings.Publish_Model3DTag,Yalnızca 3D özellikleri (transform) kullanan efektlerde 3d etiketi olmalıdır.,Effects that use 3D-only features (transform) must have the 3d tag.
 DomainStrings.Publish_RecipeNotPublishable,Efekt hazır ayarları (değerleriyle kaydedilmiş birden çok efekt) yayımlanamaz. Yalnızca betik efektleri efekt olarak yayımlanır.,Effect presets (several effects saved with their values) can't be published. Only script effects are published as effects.
 DomainStrings.Publish_Summary,1–200 karakterlik kısa bir açıklama girin (satır sonu olmadan).,Enter a short description of 1–200 characters (no line breaks).
 DomainStrings.Publish_Tags,"En fazla 8 etiket; her biri en fazla 32 küçük harf, rakam ve tire.","Up to 8 tags, each up to 32 lowercase letters, digits and hyphens."
@@ -7027,7 +7031,7 @@ DomainStrings.Script_InvalidTranslationName,translations.{code}.name 1-{max} kar
 DomainStrings.Script_InvalidTranslations,"translations, dil koduna göre anahtarlanmış (ör. ""en"", ""ja"", ""zh-Hans"") ve değerleri o dilin name, description ve labels bilgilerini tutan bir nesne olmalıdır (en fazla {max} dil).","translations must be an object keyed by language code (e.g. ""en"", ""ja"", ""zh-Hans"") whose values hold that language's name, description and labels (up to {max} languages)."
 DomainStrings.Script_InvalidTypedArrayLength,new {name} için uzunluk (bir sayı veya bir dizi argümanının uzunluğu) bellek sınırı içinde 0 ile {max} arasında bir tam sayı olmalıdır.,"The length for new {name} (a number, or the length of an array argument) must be a whole number from 0 to {max} within the memory limit."
 DomainStrings.Script_MemoryLimit,Durduruldu: çok fazla bellek kullanıldı (çağrı başına en fazla {megabytes} MB ve {length} dizi öğesi).,Stopped: used too much memory (up to {megabytes} MB per call and {length} array elements).
-DomainStrings.Script_MissingRender,"Bir render(img, ctx, s) işlevi gereklidir.","A render(img, ctx, s) function is required."
+DomainStrings.Script_MissingRender,"render(img, ctx, s) işlevi gereklidir (transform bildirildiyse gerekmez).","A render(img, ctx, s) function is required (unless transform is declared)."
 DomainStrings.Script_NoEffect,effect(...) bildirimi bulunamadı.,No effect(...) declaration found.
 DomainStrings.Script_RecursionLimit,Durduruldu: işlev çağrıları {depth} düzeyden daha derin iç içe geçti.,Stopped: function calls nested deeper than {depth} levels.
 DomainStrings.Script_ReservedSettingKey,{key} bir ayar anahtarı olamaz ({keys} efekt hareket ayarları tarafından kullanılıyor).,{key} cannot be a setting key ({keys} are used by the effect motion settings).
@@ -7147,6 +7151,8 @@ DomainStrings.Model3D_Pivot,3D pivotu taşı,Move 3D pivot
 DomainStrings.Model3D_ToPixels,Piksel katmanına dönüştür,Convert to pixel layer
 DomainStrings.Model3D_Corrupt,Saklanan 3D model hasarlı: {error},The stored 3D model is damaged: {error}
 DomainStrings.Model3D_Unreadable,"""{layer}"" katmanının 3D modeli okunamadı, bu yüzden yalnızca resim içeren bir katman olarak açılıyor: {error}","Couldn't read the 3D model of ""{layer}"", so it opens as a picture-only layer: {error}"
+DomainStrings.Script_InvalidTransform,"transform, transform(t, ctx, s) işlevi olmalıdır.","transform must be a transform(t, ctx, s) function."
+DomainStrings.Script_InvalidTransformResult,"transform, t değerini değiştirmeli ya da her biri sayısal x, y ve z içeren bir nesne olan { position, rotation, scale } döndürmelidir.","transform must change t or return { position, rotation, scale }, each an object with numeric x, y and z."
 ScriptApiStrings.Api_Math_E,Euler sayısı e.,Euler's number e.
 ScriptApiStrings.Api_Math_PI,Pi.,Pi.
 ScriptApiStrings.Api_Math_abs,Mutlak değer.,Absolute value.
@@ -7307,6 +7313,23 @@ ScriptApiStrings.Completion_ChickNone,Civciv yok (boş tuval),No chick (empty ca
 ScriptApiStrings.Completion_Keyword,JavaScript anahtar sözcüğü,JavaScript keyword
 ScriptApiStrings.Completion_Local,Bu kaynaktaki ad,Name in this source
 ScriptApiStrings.Completion_Setting,Ayar ({type}),Setting ({type})
+ScriptApiStrings.Api_effect_transform,"İsteğe bağlı. 3D nesne katmanında her karede model dönüşümü t değerini değiştirir (o karenin değerleriyle başlar: konum dünya biriminde, dönüş derece cinsinden, ölçek çarpan olarak) ve modeli diğer tüm efektlerden önce yeniden çizer. Diğer katmanlarda resim düz bir kart gibi ele alınır: pivot etrafında yalnızca ölçek X/Y ve dönüş uygulanır (konum ve ölçek Z yok sayılır). t değerini değiştirin ya da yeni bir değer döndürün. transform varsa render isteğe bağlıdır.","Optional. On a 3D object layer, changes the model transform t for each frame (it starts at that frame's values: position in world units, rotation in degrees, scale as a factor) and redraws the model before any other effect. On other layers the picture is treated as a flat card: only scale X/Y and rotation are applied around the pivot (position and scale Z are ignored). Change t or return a new one. With transform, render is optional."
+ScriptApiStrings.Api_t_position,Dünya biriminde konum (karenin konumuyla başlar). Yalnızca 3D katmanlarda kullanılır.,Position in world units (starts at the frame's position). Used on 3D layers only.
+ScriptApiStrings.Api_t_rotation,"Derece cinsinden dönüş: x öne ya da arkaya eğer, y sola ya da sağa çevirir, z ekran içinde yatırır. Karenin değerleriyle başlar.","Rotation in degrees: x tilts forward or back, y turns left or right, z rolls within the screen. Starts at the frame's values."
+ScriptApiStrings.Api_t_scale,Model eksenine göre ölçek çarpanı (dönüşten önce). Düz bir resimde yalnızca x ve y görünür.,Scale factor per model axis (before rotation). Only x and y show on a flat picture.
+ScriptApiStrings.Api_vec3_x,X bileşeni.,X component.
+ScriptApiStrings.Api_vec3_y,Y bileşeni.,Y component.
+ScriptApiStrings.Api_vec3_z,Z bileşeni.,Z component.
+ScriptApiStrings.Api_transform_ctx_is3d,3D nesne katmanında true (değilse resme düz bir kart olarak uygulanır).,true on a 3D object layer (otherwise applied to the picture as a flat card).
+ScriptApiStrings.Api_transform_ctx_t,"Efekt aralığı içindeki ilerleme (0-1, tekrar ve yumuşatma öncesi).","Progress within the effect range (0-1, before repeat and easing)."
+ScriptApiStrings.Api_transform_ctx_phase,Tekrar uygulanmış ama yumuşatma öncesi ilerleme (0-1).,Progress with repeat but before easing (0-1).
+ScriptApiStrings.Api_transform_ctx_progress,Tekrar ve yumuşatma uygulanmış ilerleme (0-1). Animasyonlu efektler genellikle bunu kullanır.,Progress with repeat and easing (0-1). Animated effects usually use this.
+ScriptApiStrings.Api_transform_ctx_frame,Çizilen karenin dizini (0'dan başlar).,Index of the frame being drawn (from 0).
+ScriptApiStrings.Api_transform_ctx_step,Efekt aralığının ilk karesinden bu yana geçen kare sayısı (0'dan başlar).,Frames since the first frame of the effect range (from 0).
+ScriptApiStrings.Api_transform_ctx_span,Efekt aralığının uzunluğu eksi 1.,Length of the effect range minus 1.
+ScriptApiStrings.Api_transform_ctx_rangeStart,Efekt aralığının ilk karesinin numarası (0'dan başlar). Efekt oluşturucu önizlemesinde 0.,Frame number of the first frame of the effect range (from 0). 0 in the effect maker preview.
+ScriptApiStrings.Api_transform_ctx_rangeEnd,Efekt aralığının son karesinin numarası (rangeStart + span). Efekt oluşturucu önizlemesinde son hücre.,Frame number of the last frame of the effect range (rangeStart + span). The last cell in the effect maker preview.
+ScriptApiStrings.Api_transform_ctx_frameTag,"Çizilen kareyi içeren animasyon etiketinin adı (etiketler çakışırsa ilk etiket). Hiçbir etiketin içinde değilse veya proje dışında (önizlemeler) """".","Name of the animation tag containing the drawn frame (the first tag when tags overlap). """" outside any tag or outside a project (previews)."
 ScriptGuideStrings.Guide_Answer,"Tek bir kod bloğu içinde (üç ters tırnak ve js ile açılan) eksiksiz tek bir JavaScript dosyasıyla yanıt verin (yalnızca değişen kısım veya parçalar değil, baştan sona), ardından en fazla birkaç cümle yazın. Kullanıcı bloğun tamamını Efekt Oluşturucu düzenleyicisine yapıştırır.","Answer with one complete JavaScript file in a single code block (opened with three backticks and js) (from start to end, not only the changed part or fragments), followed by at most a few sentences. The user pastes the whole block into the Effect Maker editor."
 ScriptGuideStrings.Guide_AnswerHeading,Yanıt biçimi,Answer format
 ScriptGuideStrings.Guide_Intro,"Chickxel bir piksel sanatı düzenleyicisidir. Betik efekti, bir katmanın görüntüsünü her kare için değiştiren küçük, tek bir JavaScript kaynağıdır. Aşağıdaki kurallara uyun; bunları ihlal eden bir efekt okunamaz veya o kare için atlanır. Yalnızca aşağıdaki API listesindeki adlar kullanılabilir.","Chickxel is a pixel-art editor. A script effect is one small JavaScript source that changes a layer's image for each frame. Follow the rules below; an effect that breaks them can't be read or is skipped for that frame. Only the names in the API list below are available."
@@ -7331,6 +7354,7 @@ ScriptGuideStrings.Guide_RulesHeading,Kurallar,Rules
 ScriptGuideStrings.Guide_SourceHeading,Geçerli kaynak,Current source
 ScriptGuideStrings.Guide_SourceNote,Kullanıcının Efekt Oluşturucu'da düzenlediği kaynak. Bir değişiklik istenirse bu kaynaktan başlayın.,"The source the user is editing in the Effect Maker. If asked for a change, start from this source."
 ScriptGuideStrings.Guide_Title,Chickxel betik efekti yazma kuralları,Rules for writing a Chickxel script effect
+ScriptGuideStrings.Guide_RuleTransform,"3D nesne katmanının dönüşünü, ölçeğini ya da konumunu değiştirmek için `transform(t, ctx, s)` bildirin ve `t.rotation`, `t.scale`, `t.position` içindeki `x`, `y`, `z` değerlerini (dönüş derece, konum dünya birimi) karenin değerlerine ekleyerek ya da çarparak değiştirin (ör. `t.rotation.y += 360 * ctx.progress`). 3D katmanda model, diğer tüm efektlerden önce bu dönüşümle yeniden çizilir; diğer katmanlarda resim düz bir kart sayılır ve pivot etrafında yalnızca ölçek X/Y ve dönüş uygulanır (konum ve ölçek Z yok sayılır — `ctx.is3d` ile ayırt edin). Efekt resmi başka şekilde değiştirmiyorsa `render` yazmayın. Döndürmek ya da büyütmek pikselleri kaynağın dışına taşır, bu yüzden yeterli `padding` verin. Bu tür efektlere yayımlanırken `3d` etiketi otomatik eklenir.","To change a 3D object layer's rotation, scale or position, declare `transform(t, ctx, s)` and change `x`, `y`, `z` of `t.rotation`, `t.scale` and `t.position` (rotation in degrees, position in world units) by adding to or multiplying the frame's values (e.g. `t.rotation.y += 360 * ctx.progress`). On a 3D layer the model is redrawn with that transform before any other effect; on other layers the picture is treated as a flat card and only scale X/Y and rotation are applied around the pivot (position and scale Z are ignored — tell them apart with `ctx.is3d`). Leave out `render` if the effect doesn't change the picture otherwise. Rotating or growing moves pixels outside the source, so give it enough `padding`. Such effects get the `3d` tag automatically when published."
 UiStrings.Model_EdgeHighlight,Dış kenarları aydınlat,Light convex edges
 UiStrings.Model_EdgeHighlightTip,Şekillerin net okunması için kutu köşeleri gibi dışa dönük kenarlardaki pikselleri bu miktarda aydınlatır. İçe dönük köşeler olduğu gibi kalır. Dış çizgilerden önce boyanır.,"Brightens pixels on outward edges, like box corners, by this amount to make shapes read clearly. Inward corners stay as they are. Painted before outlines."
 UiStrings.Model_HueShift,Ton kaydırma,Hue shift

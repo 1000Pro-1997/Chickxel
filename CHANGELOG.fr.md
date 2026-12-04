@@ -2,6 +2,50 @@
 
 Ceci est une traduction de CHANGELOG.md (original en anglais) avec les mêmes titres de version.
 
+## v1.14.165 (2026-12-05)
+
+### Les effets de script peuvent faire tourner et redimensionner les calques d'objet 3D
+- Un effet de script peut déclarer `transform(t, ctx, s)` pour changer la rotation, l'échelle et la position d'un calque d'objet 3D à chaque image ; le modèle est redessiné dans cette pose avant les autres effets, donc un objet 3D qui tourne ou pulse n'a besoin d'aucune clé.
+- Sur les autres calques, le même effet traite l'image comme une carte plate : l'échelle X/Y et la rotation sont appliquées autour du pivot (tourner autour de Y l'amincit et la retourne), la position et l'échelle Z sont ignorées.
+- Un effet avec `transform` n'a pas besoin de `render` et reçoit toujours l'étiquette `3d` à la publication. Le guide des effets de l'IA et l'autocomplétion du code connaissent la nouvelle fonction.
+- Les aperçus d'un effet avec `transform` (Effect Maker, boîte d'effets, paquets) font tourner un poussin 3D : le poussin d'aperçu sans son contour marron, arrondi et aussi profond que large, pour qu'on voie ses côtés quand il tourne.
+
+### Poignées d'échelle en mode transformation
+- La transformation de cellule et Transformer le calque entier affichent désormais les mêmes poignées que l'outil d'échelle de la scène d'animation au lieu du repère du centre de rotation : des carrés au bout de la barre X rouge et de la barre Y verte, et un carré blanc au milieu.
+- Faites glisser le carré X ou Y pour ne redimensionner que cet axe (avec Maj, les deux), ou le carré du milieu pour un redimensionnement uniforme.
+- Déplacez le centre de rotation en faisant glisser le carré du milieu avec Alt ; double-cliquez sur le carré du milieu pour le réinitialiser.
+
+### Changer la taille du canevas d'un calque 3D garde la taille de l'objet
+- Avec un calque d'objet 3D sélectionné, changer sa zone avec Taille du canevas (Ctrl+Alt+C) fonctionne désormais comme pour les autres calques.
+- Agrandir ou réduire seulement la marge garde la taille en pixels et la position de l'objet ; étirer ou rétrécir aussi l'image agrandit ou réduit l'objet d'autant.
+- Avant, agrandir la zone faisait grandir le modèle avec elle.
+
+### Les effets de l'IA sont toujours traduits dans toutes les langues de l'app
+- Quand l'IA crée ou modifie un effet, elle ajoute désormais toujours le nom, la description et les noms des réglages dans toutes les langues de l'app, pas seulement en anglais.
+- Les effets, jeux de formes de stylo et dégradés intégrés, ainsi que les paquets officiels de la boutique en ligne, affichent désormais leurs noms, descriptions et noms de réglages dans toutes les langues de l'app.
+- Quand l'IA écrit ou vérifie un effet, elle apprend quelles langues manquent encore, et la vérification échoue tant que toutes les langues de l'app ne sont pas remplies.
+
+### Les effets de suivi de tracé fonctionnent sur les calques 3D et de parties
+- Sur un calque de parties ou d'objet 3D, un effet qui lit un autre calque (comme suivre un tracé) voit et dessine désormais sur toute la toile comme sur un calque normal, au lieu de la seule zone du calque plus sa marge.
+
+### L'inspecteur d'animation affiche des valeurs locales ou globales
+- Les groupes Position, Rotation et Échelle et opacité de l'inspecteur d'animation ont chacun un bouton Local/Global en haut. Global affiche et modifie les valeurs dans l'espace de la scène, en incluant la position, la rotation, l'échelle et l'opacité du parent ; Local affiche les valeurs relatives au parent comme avant.
+- Les clés stockent toujours des valeurs relatives au parent. Avec un parent tourné, modifier un axe global peut aussi changer les autres axes locaux.
+- La case de valeur à ajouter et le bouton d'ajout à côté de chaque valeur de position et de rotation ont été supprimés.
+
+### Les nouvelles animations démarrent sans perspective
+- Une nouvelle scène d'animation démarre avec la Perspective de la caméra désactivée, donc Z ne fixe que l'ordre de dessin. Activez-la dans le groupe Scène.
+- Les animations enregistrées gardent le réglage avec lequel elles ont été enregistrées.
+
+### Boutons d'export vers Unity et Godot dans la barre du bas
+- Vers Unity… et Vers Godot… se trouvent désormais à l'extrémité droite de la barre du bas de l'animation, au lieu d'un groupe à part dans l'inspecteur.
+- Survolez l'un des boutons pour voir ce que comprend l'export.
+
+### Rendre en image garde les pixels en 1:1
+- Les nouvelles animations sont rendues à l'échelle 1, donc une image à l'échelle 1 sort à sa taille de pixel d'origine. L'échelle 4 était l'ancienne valeur par défaut.
+- Les images non tournées tombent sur des pixels entiers au rendu, donc une image placée entre deux pixels n'est plus floue et n'agrandit plus le résultat d'un pixel.
+- Lisser les bords est désormais désactivé pour les nouvelles animations, donc les images rendues gardent des pixels nets sans bords semi-transparents.
+
 ## v1.14.164 (2026-12-04)
 
 ### Les fenêtres de fichiers macOS suivent la langue de l'application

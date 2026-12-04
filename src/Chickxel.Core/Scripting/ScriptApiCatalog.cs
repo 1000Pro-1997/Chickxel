@@ -80,6 +80,12 @@ public static class ScriptApiCatalog
     public const string MathScope = "Math";
     /// <summary><c>s</c>: 선언한 설정 키(원문에서 읽음 — 표에는 없음).</summary>
     public const string Settings = "s";
+    /// <summary><c>transform(t, ctx, s)</c>의 <c>t</c>(변형).</summary>
+    public const string Transform = "t";
+    /// <summary><c>t.position</c>·<c>t.rotation</c>·<c>t.scale</c>의 <c>{ x, y, z }</c>.</summary>
+    public const string Vector = "vec3";
+    /// <summary><c>transform(t, ctx, s)</c>의 <c>ctx</c>(render의 ctx와 다른, 진행·프레임 값만 있는 객체).</summary>
+    public const string TransformContext = "transform.ctx";
 
     private static ScriptApiMember M(string scope, string name, ScriptApiKind kind, string signature, string? members = null)
         => new(scope, name, kind, signature, members);
@@ -120,6 +126,25 @@ public static class ScriptApiCatalog
         M(Declaration, "gradients", ScriptApiKind.Key, "gradients: { key: { stops: [{ position: 0, color: \"#ffffff\" }, ...], alphaStops?, interpolation?, colorSpace?, shape?, angle?, ... }, \"list[0]\": { ... } }"),
         M(Declaration, "padding", ScriptApiKind.Key, "padding: [left, top, right, bottom] | padding(s, width, height) { ... }"),
         M(Declaration, "render", ScriptApiKind.Function, "render(img, ctx, s) { ... }"),
+        M(Declaration, "transform", ScriptApiKind.Function, "transform(t, ctx, s) { t.rotation.y += 360 * ctx.progress; }", Transform),
+
+        M(Transform, "position", ScriptApiKind.Object, "t.position = { x, y, z }", Vector),
+        M(Transform, "rotation", ScriptApiKind.Object, "t.rotation = { x, y, z }", Vector),
+        M(Transform, "scale", ScriptApiKind.Object, "t.scale = { x, y, z }", Vector),
+        M(Vector, "x", ScriptApiKind.Value, "x"),
+        M(Vector, "y", ScriptApiKind.Value, "y"),
+        M(Vector, "z", ScriptApiKind.Value, "z"),
+
+        M(TransformContext, "t", ScriptApiKind.Value, "ctx.t"),
+        M(TransformContext, "phase", ScriptApiKind.Value, "ctx.phase"),
+        M(TransformContext, "progress", ScriptApiKind.Value, "ctx.progress"),
+        M(TransformContext, "frame", ScriptApiKind.Value, "ctx.frame"),
+        M(TransformContext, "step", ScriptApiKind.Value, "ctx.step"),
+        M(TransformContext, "span", ScriptApiKind.Value, "ctx.span"),
+        M(TransformContext, "rangeStart", ScriptApiKind.Value, "ctx.rangeStart"),
+        M(TransformContext, "rangeEnd", ScriptApiKind.Value, "ctx.rangeEnd"),
+        M(TransformContext, "frameTag", ScriptApiKind.Value, "ctx.frameTag"),
+        M(TransformContext, "is3d", ScriptApiKind.Value, "ctx.is3d"),
 
         M(Translation, "name", ScriptApiKind.Key, "name: \"…\""),
         M(Translation, "description", ScriptApiKind.Key, "description: \"…\""),

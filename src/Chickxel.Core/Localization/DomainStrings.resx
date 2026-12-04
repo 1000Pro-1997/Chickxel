@@ -272,7 +272,7 @@
   <data name="Script_InvalidTranslationLabel" xml:space="preserve"><value>translations.{code}.labels의 '{key}'는 선언한 설정 키나 "설정키.항목값"이어야 하고 값은 1~{max}자 문자열이어야 합니다.</value><comment>code = 언어 코드, key = 적은 키, max = 최대 글자 수.</comment></data>
   <data name="Script_InvalidArea" xml:space="preserve"><value>area는 "global"이나 "local"이어야 합니다.</value></data>
   <data name="Script_InvalidRadius" xml:space="preserve"><value>area가 "local"이면 radius에 0~{max} 정수가 필요합니다.</value><comment>max = 반경 최대 px.</comment></data>
-  <data name="Script_MissingRender" xml:space="preserve"><value>render(img, ctx, s) 함수가 필요합니다.</value></data>
+  <data name="Script_MissingRender" xml:space="preserve"><value>render(img, ctx, s) 함수가 필요합니다(transform을 선언했으면 빼도 됩니다).</value></data>
   <data name="Script_InvalidPadding" xml:space="preserve"><value>padding은 [왼, 위, 오른, 아래] 배열이나 그 배열을 돌려주는 함수여야 하고, 값은 0~{max} 정수입니다.</value><comment>max = 여백 한 쪽의 최대 px.</comment></data>
   <data name="Script_InvalidSettings" xml:space="preserve"><value>settings는 배열이어야 합니다.</value></data>
   <data name="Script_InvalidSetting" xml:space="preserve"><value>settings[{index}]는 객체여야 합니다.</value><comment>index = 설정 목록 안 번호(0부터).</comment></data>
@@ -436,6 +436,8 @@
   <data name="Font_Unreadable" xml:space="preserve"><value>글꼴 파일 "{0}"을(를) 읽을 수 없습니다. 깨졌거나 지원하지 않는 형식입니다.</value><comment>글꼴 더하기 오류: {0} = 파일 이름</comment></data>
   <data name="Publish_PivotMoveTag" xml:space="preserve"><value>그림을 옮긴 거리를 알리는(피벗을 옮기는) 효과에는 pivot-move 태그가 있어야 합니다.</value><comment>pivot-move는 태그 이름 그대로(번역하지 않음).</comment></data>
   <data name="Publish_PivotMoveTagFull" xml:space="preserve"><value>피벗을 옮기는 효과에는 pivot-move 태그가 붙어야 하는데 태그가 8개를 넘습니다. 태그를 빼세요.</value><comment>pivot-move는 태그 이름 그대로(번역하지 않음).</comment></data>
+  <data name="Publish_Model3DTagFull" xml:space="preserve"><value>3D 전용 기능을 쓰는 효과에는 3d 태그가 붙어야 하는데 태그가 8개를 넘습니다. 태그를 빼세요.</value></data>
+  <data name="Publish_Model3DTag" xml:space="preserve"><value>3D 전용 기능(transform)을 쓰는 효과에는 3d 태그가 있어야 합니다.</value></data>
   <data name="StampSet_Leaves" xml:space="preserve"><value>나뭇잎</value><comment>모양 펜 기본 세트 이름</comment></data>
   <data name="StampSet_Grass" xml:space="preserve"><value>풀</value><comment>모양 펜 기본 세트 이름</comment></data>
   <data name="StampSet_Flowers" xml:space="preserve"><value>꽃</value><comment>예전(1.14.117~1.14.120) 모양 펜 기본 세트 이름 — 예전 세트 파일에 이름 없이 남은 그 세트에 붙인다</comment></data>
@@ -530,4 +532,6 @@
   <data name="Model3D_ToPixels" xml:space="preserve"><value>픽셀 레이어로 바꾸기</value></data>
   <data name="Model3D_Corrupt" xml:space="preserve"><value>담은 3D 모델이 손상되었습니다: {error}</value><comment>error = 오류 내용</comment></data>
   <data name="Model3D_Unreadable" xml:space="preserve"><value>"{layer}"의 3D 모델을 읽지 못해 그림만 남은 레이어로 엽니다: {error}</value><comment>layer = 레이어 이름, error = 오류 내용</comment></data>
+  <data name="Script_InvalidTransform" xml:space="preserve"><value>transform은 transform(t, ctx, s) 함수여야 합니다.</value></data>
+  <data name="Script_InvalidTransformResult" xml:space="preserve"><value>transform은 t를 고치거나 { position, rotation, scale }(각각 x·y·z가 숫자인 객체)를 돌려줘야 합니다.</value></data>
 </root>

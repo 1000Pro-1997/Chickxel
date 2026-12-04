@@ -23,7 +23,7 @@ public sealed record ScriptAsset : IAssetData
     /// <summary>
     /// 올릴 때 목록 태그의 처음 값: 선언의 <c>tags</c>(<see cref="ScriptEffectProgram.Tags"/>)에 원문에서 정하는 태그를 끝에 더한 것(이미 있으면 그대로) —
     /// 다른 레이어를 읽으면(<see cref="ReadsOtherLayers"/>) <see cref="LayerReferenceTag"/>, 다른 프레임을 읽으면(<see cref="ReadsOtherFrames"/>) <see cref="FrameReferenceTag"/>,
-    /// 옮긴 거리를 알리면(<see cref="MovesPivot"/>) <see cref="PivotMoveTag"/>.
+    /// 옮긴 거리를 알리면(<see cref="MovesPivot"/>) <see cref="PivotMoveTag"/>, 3D 전용 함수(<c>transform</c>)를 쓰면(<see cref="TransformsModel"/>) <see cref="Model3DTag"/>.
     /// </summary>
     public IReadOnlyList<string> Tags { get; init; } = [];
     /// <summary>다른 레이어를 읽는 스크립트에 늘 붙는 목록 태그(<see cref="AssetPublishCheck"/>가 빠졌으면 막는다).</summary>
@@ -38,6 +38,10 @@ public sealed record ScriptAsset : IAssetData
     public const string PivotMoveTag = "pivot-move";
     /// <summary>원문이 <c>ctx.movePivot</c>을 쓰는지(<see cref="ScriptInfo.MovesPivot"/>).</summary>
     public bool MovesPivot { get; init; }
+    /// <summary>3D 오브젝트 레이어 전용 기능(<c>transform</c> — 3D 레이어의 회전·크기·이동)을 쓰는 스크립트에 늘 붙는 목록 태그(<see cref="AssetPublishCheck"/>가 빠졌으면 막는다).</summary>
+    public const string Model3DTag = "3d";
+    /// <summary>선언에 <c>transform(t, ctx, s)</c>가 있는지(<see cref="ScriptEffectProgram.HasTransform"/>).</summary>
+    public bool TransformsModel { get; init; }
     /// <summary>효과 만들기의 미리보기 장면(병아리 둘레 레이어). 없으면 null — 병아리만 놓고 그린다.</summary>
     public PreviewScene? Scene { get; init; }
     /// <summary>정리한 원문(<see cref="ScriptEffectProgram.NormalizeSource"/>).</summary>
@@ -85,10 +89,11 @@ public sealed record ScriptAsset : IAssetData
         if (layers && !tags.Contains(LayerReferenceTag)) tags = [.. tags, LayerReferenceTag];
         if (frames && !tags.Contains(FrameReferenceTag)) tags = [.. tags, FrameReferenceTag];
         if (pivot && !tags.Contains(PivotMoveTag)) tags = [.. tags, PivotMoveTag];
+        if (program.HasTransform && !tags.Contains(Model3DTag)) tags = [.. tags, Model3DTag];
         return new()
         {
             Id = id, Name = program.Name.Trim(), Author = program.Author, Description = program.Description,
-            Tags = tags, ReadsOtherLayers = layers, ReadsOtherFrames = frames, MovesPivot = pivot,
+            Tags = tags, ReadsOtherLayers = layers, ReadsOtherFrames = frames, MovesPivot = pivot, TransformsModel = program.HasTransform,
             Source = program.Source, Hash = program.ContentHash, Animated = program.Animated, Easing = program.Easing,
             PreviewChick = program.PreviewChick,
             PreviewEndChick = program.PreviewEndChick, PreviewFrames = program.PreviewFrames, PreviewMotion = program.PreviewMotion,

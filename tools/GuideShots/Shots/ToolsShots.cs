@@ -992,8 +992,13 @@ internal static class ToolsShots
         var outward = corner - center;
         double len = Math.Sqrt(outward.X * outward.X + outward.Y * outward.Y);
         var rotate = corner + outward * (16 / len);
+        // ④ 회전 중심의 크기 손잡이: 빨간 X·초록 Y 막대(상자를 따라 돎) 끝 네모와 가운데 네모를 함께 감싼다.
         var (pvx, pvy) = ctx.TransformPivot;
         var pivot = ToolFileHelp.At(m, pvx, pvy);
+        double rad = p.Angle * Math.PI / 180;
+        var tipX = pivot + new Vector(Math.Cos(rad), Math.Sin(rad)) * 56;
+        var tipY = pivot + new Vector(Math.Sin(rad), -Math.Cos(rad)) * 56;
+        var gizmo = Around(pivot, 10).Union(Around(tipX, 10)).Union(Around(tipY, 10));
         var group = ShotKit.Get<Control>(ShotKit.Get<object>(ToolFileHelp.Options(m), "_transform"), "Box");
         var apply = ShotKit.FindText(group, UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_8D7A9F13B5, ancestorControl: true);
         var cancel = ShotKit.FindText(group, UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_BDB140E2ED, ancestorControl: true);
@@ -1002,7 +1007,7 @@ internal static class ToolsShots
             Around(inside, 18),
             Around(handle, 14),
             Around(rotate, 12),
-            Around(pivot, 14),
+            gizmo,
             apply,
             cancel,
             Lead(Union(Row(m, Opt<Control>(m, "_tfAngle")), Row(m, Opt<Control>(m, "_tfScaleX")), Row(m, Opt<Control>(m, "_tfX")))),

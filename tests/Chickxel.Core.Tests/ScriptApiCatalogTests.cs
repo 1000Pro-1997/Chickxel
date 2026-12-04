@@ -48,6 +48,15 @@ public class ScriptApiCatalogTests
         Assert.Empty(globals);
         Assert.All(Names(ScriptApiCatalog.MathScope), name => Assert.Contains(name, math));
         Assert.DoesNotContain("random", math);
+
+        var (transform, vector, transformCtx) = ScriptSandbox.Run(ScriptLimits.Default, CancellationToken.None, sandbox =>
+        {
+            var t = ScriptHostApi.CreateTransform(sandbox.Engine, Scene3D.ModelTransform.Identity);
+            return (Keys(t), Keys((ObjectInstance)t.Get("rotation")), Keys(ScriptHostApi.CreateTransformContext(sandbox.Engine, ScriptFrameContext.Still, true)));
+        });
+        Assert.Equal(Names(ScriptApiCatalog.Transform), transform);
+        Assert.Equal(Names(ScriptApiCatalog.Vector), vector);
+        Assert.Equal(Names(ScriptApiCatalog.TransformContext), transformCtx);
     }
 
     [Fact]
@@ -62,7 +71,7 @@ public class ScriptApiCatalogTests
                          { key: "l", type: "colorList", min: 1, max: 3, alpha: false, default: ["#ff8800"] },
                          { key: "x", type: "int", widget: "point", pair: "y" }, { key: "y", type: "int" },
                          { key: "text", type: "text", max: 80, default: "two\nlines" }],
-              padding: [1, 1, 1, 1], render(img, ctx, s) {} });
+              padding: [1, 1, 1, 1], render(img, ctx, s) {}, transform(t, ctx, s) {} });
             """);
         Assert.True(parsed.Success, string.Join("\n", parsed.Errors));
         var program = parsed.Program;

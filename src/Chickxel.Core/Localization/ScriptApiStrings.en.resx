@@ -164,4 +164,21 @@
   <data name="Completion_Setting" xml:space="preserve"><value>Setting ({type})</value></data>
   <data name="Completion_Chick" xml:space="preserve"><value>Chick {number}</value></data>
   <data name="Completion_ChickNone" xml:space="preserve"><value>No chick (empty canvas)</value></data>
+  <data name="Api_effect_transform" xml:space="preserve"><value>Optional. On a 3D object layer, changes the model transform t for each frame (it starts at that frame's values: position in world units, rotation in degrees, scale as a factor) and redraws the model before any other effect. On other layers the picture is treated as a flat card: only scale X/Y and rotation are applied around the pivot (position and scale Z are ignored). Change t or return a new one. With transform, render is optional.</value></data>
+  <data name="Api_t_position" xml:space="preserve"><value>Position in world units (starts at the frame's position). Used on 3D layers only.</value></data>
+  <data name="Api_t_rotation" xml:space="preserve"><value>Rotation in degrees: x tilts forward or back, y turns left or right, z rolls within the screen. Starts at the frame's values.</value></data>
+  <data name="Api_t_scale" xml:space="preserve"><value>Scale factor per model axis (before rotation). Only x and y show on a flat picture.</value></data>
+  <data name="Api_vec3_x" xml:space="preserve"><value>X component.</value></data>
+  <data name="Api_vec3_y" xml:space="preserve"><value>Y component.</value></data>
+  <data name="Api_vec3_z" xml:space="preserve"><value>Z component.</value></data>
+  <data name="Api_transform_ctx_is3d" xml:space="preserve"><value>true on a 3D object layer (otherwise applied to the picture as a flat card).</value></data>
+  <data name="Api_transform_ctx_t" xml:space="preserve"><value>Progress within the effect range (0-1, before repeat and easing).</value></data>
+  <data name="Api_transform_ctx_phase" xml:space="preserve"><value>Progress with repeat but before easing (0-1).</value></data>
+  <data name="Api_transform_ctx_progress" xml:space="preserve"><value>Progress with repeat and easing (0-1). Animated effects usually use this.</value></data>
+  <data name="Api_transform_ctx_frame" xml:space="preserve"><value>Index of the frame being drawn (from 0).</value></data>
+  <data name="Api_transform_ctx_step" xml:space="preserve"><value>Frames since the first frame of the effect range (from 0).</value></data>
+  <data name="Api_transform_ctx_span" xml:space="preserve"><value>Length of the effect range minus 1.</value></data>
+  <data name="Api_transform_ctx_rangeStart" xml:space="preserve"><value>Frame number of the first frame of the effect range (from 0). 0 in the effect maker preview.</value></data>
+  <data name="Api_transform_ctx_rangeEnd" xml:space="preserve"><value>Frame number of the last frame of the effect range (rangeStart + span). The last cell in the effect maker preview.</value></data>
+  <data name="Api_transform_ctx_frameTag" xml:space="preserve"><value>Name of the animation tag containing the drawn frame (the first tag when tags overlap). "" outside any tag or outside a project (previews).</value></data>
 </root>

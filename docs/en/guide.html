@@ -2336,6 +2336,7 @@
 <tr><td><code>settings</code></td><td>List of settings (see <a href="#screen-script-api-settings">setting types</a>)</td></tr>
 <tr><td><code>gradients</code></td><td>Initial gradients of color settings (optional). See Writing gradients below</td></tr>
 <tr><td><code>render(img, ctx, s)</code></td><td>Called for every frame; changes <code>img.data</code> in place</td></tr>
+<tr><td><code>transform(t, ctx, s)</code></td><td>Changes the frame transform (position, rotation, scale) of a <a class="term" href="#model-layer">3D object layer</a>. With it, render may be left out (see Rotating and scaling in 3D below)</td></tr>
 <tr><td><code>animated</code> · <code>motion</code> · <code>easing</code></td><td><code>animated: true</code> = changes over time (adds speed and repeat settings) · <code>motion: false</code> = hides speed and repeat · <code>easing</code> = initial <a class="term" href="#screen-effect-settings">easing</a> (<code>"Linear"</code>, <code>"EaseIn"</code>, <code>"EaseOut"</code>, <code>"EaseInOut"</code>)</td></tr>
 <tr><td><code>repeat</code> · <code>repeatCount</code> · <code>movePivot</code></td><td>Initial values for <a class="term" href="#screen-effect-motion">animated effects</a>: repeat mode Once, Loop or PingPong (default Once) · repeat count 1–8 (default 1) · whether later effects' centers move along (default true)</td></tr>
 <tr><td><code>padding</code></td><td>Margin for drawing outside the image: <code>[left, top, right, bottom]</code> or <code>padding(s, width, height) { … }</code> (see Drawing outside the image below)</td></tr>
@@ -2373,6 +2374,36 @@
 <li>When the reach depends on the settings, compute it with <code>padding(s, width, height) { return [left, top, right, bottom]; }</code>. Otherwise give a fixed value of just the distance it reaches.</li>
 <li>With padding the source starts at (<code>ctx.source.x</code>, <code>ctx.source.y</code>) inside <code>img</code>. Measure source-relative positions from <code>ctx.source</code>, <code>ctx.center</code> or <code>ctx.pivot</code>.</li>
 </ul>
+<h4>Rotating and scaling in 3D</h4>
+<p>Use this when an effect should turn or scale a <a href="#model-layer">3D object layer</a>. Put <code>transform(t, ctx, s)</code> in the declaration and change the values in <code>t</code>; the model is redrawn with that frame transform.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Name</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>t.position</code> · <code>t.rotation</code> · <code>t.scale</code></td><td>Each is <code>{ x, y, z }</code>: position in world units, rotation in degrees, scale as a factor, starting from that frame's values. Change <code>t</code> in place or return an object of the same shape</td></tr>
+<tr><td><code>ctx</code></td><td>A smaller object than render's ctx: <code>t</code>, <code>phase</code>, <code>progress</code>, <code>frame</code>, <code>step</code>, <code>span</code>, <code>rangeStart</code>, <code>rangeEnd</code>, <code>frameTag</code> (same meaning as in render)</td></tr>
+<tr><td><code>ctx.is3d</code></td><td>true on a 3D object layer</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>On a 3D object layer the model is redrawn with that transform before all effects, whatever the effect's place in the list. With several transform effects, they adjust it one after another in list order. The effect's render still runs at its own place.</li>
+<li>On other <a class="term" href="#screen-timeline">layers</a> the image is treated as a flat board and only what is seen from the front is applied: scale X and Y, rotation Z (counterclockwise on screen), rotation X and Y (narrowing along that axis and flipping past 90°). Position and scale Z are ignored, and the effect pivot is the center. It is applied at the effect's place, before render.</li>
+<li>render may be left out. Turning or scaling goes outside the source, so declare a generous <code>padding</code>.</li>
+<li>In the <a href="#screen-effect-maker">Effect Maker</a> preview, the preview chick is drawn as a rounded 3D model as thick as it is wide (without the brown outline), so its sides show when transformed.</li>
+<li>Effects using <code>transform</code> automatically get the <code>3d</code> tag when published; it can't be removed and counts toward the 8.</li>
+</ul>
+<h4>A spinning 3D object</h4>
+<p>This turns the object around the Y axis by the set number of turns over the <a class="term" href="#screen-effect-settings">effect range</a>. There is no render, so only the transform changes. On a non-3D layer it narrows and flips like a card.</p>
+<pre><code>effect({
+  name: "Spin",
+  animated: true,
+  padding: [8, 8, 8, 8],
+  settings: [
+    { key: "turns", label: "Turns", type: "int", min: 1, max: 8, default: 1 },
+  ],
+  transform(t, ctx, s) {
+    t.rotation.y += ctx.progress * 360 * s.turns;
+  },
+});</code></pre>
 
 <h3 id="screen-script-api-settings">Script API: setting types</h3>
 <p>Reference for choosing the fields (numbers, colors, <a class="term" href="#screen-timeline">layers</a>…) shown in the <a class="term" href="#screen-effects-dialog">effects dialog</a>. Each item in <code>settings</code> is one field; read its value in render as <code>s.key</code>.</p>
@@ -2506,6 +2537,7 @@
 <ul>
 <li>Add a <code>layer</code> setting so the user picks the layer, then read it in render with <code>ctx.layer("key")</code> (without effects), <code>ctx.layerWithEffects("key")</code> (with effects) or <code>ctx.layerEffects("key")</code> (enabled effect names). A layer can't be read by position or by a name in the code.</li>
 <li>You get the nearest layer with the chosen name (excluding this layer and its parents; hidden layers count), aligned to img. Layer opacity isn't applied.</li>
+<li>Placed on a layer with its own size, such as a part or a 3D object, it still looks at the whole <a class="term" href="#screen-canvas">canvas</a> and draws up to it, like on a regular layer. So the chosen layer isn't cut off even where it lies outside this layer's size.</li>
 <li>It is null when the layer is missing, so always check.</li>
 <li><code>ctx.layerWithEffects</code> skips that layer's effects that read other layers with effects, so layers reading each other never loop.</li>
 <li>Changing the pixels, effects, name or order of the layer being read, or the <a class="term" href="#tools-nine-slice">9-slice</a> border, redraws right away. In the Effect Maker you preview it on a <a href="#screen-effect-maker-scene">preview scene</a>; publishing adds the <code>layer-reference</code> <a class="term" href="#screen-tags">tag</a>.</li>
@@ -2723,7 +2755,7 @@
 <li><strong>Upload…</strong>: saves, and if the check passes opens the <a href="#screen-asset-publish">Publish online</a> window. The short description and <a class="term" href="#screen-tags">tags</a> start from the effect's values; the preview is made automatically.</li>
 <li>If the check fails, you are told to open the status button to see the problems.</li>
 <li>A published preview over the size limit merges pairs of frames.</li>
-<li>Effects reading other <a class="term" href="#screen-timeline">layers</a> always get the <code>layer-reference</code> tag, and effects reading other frames <code>frame-reference</code>.</li>
+<li>Effects reading other <a class="term" href="#screen-timeline">layers</a> always get the <code>layer-reference</code> tag, and effects reading other frames <code>frame-reference</code>. Effects using <code>transform</code> get <code>3d</code>.</li>
 <li>Using <code>ctx.movePivot</code> adds the <code>pivot-move</code> tag. It can't be removed and counts toward the 8 tags.</li>
 </ul>
 <h4>Rules window</h4>
@@ -2961,7 +2993,7 @@
 <h4>Checks and tags</h4>
 <ul>
 <li>Main errors: wrong package ID, version, name, description, language settings or tag format; no list preview; a name that clashes with another package; a version not higher than one already published. Warning: no tags.</li>
-<li>Effects that read other <a class="term" href="#screen-timeline">layers</a> get the <code>layer-reference</code> tag, effects that read other <a class="term" href="#screen-timeline">frames</a> <code>frame-reference</code>, and effects using <code>ctx.movePivot</code> <code>pivot-move</code>, automatically. These tags can't be removed and count toward the 8; if there's no room, an error asks you to remove another tag.</li>
+<li>Effects that read other <a class="term" href="#screen-timeline">layers</a> get the <code>layer-reference</code> tag, effects that read other <a class="term" href="#screen-timeline">frames</a> <code>frame-reference</code>, effects using <code>ctx.movePivot</code> <code>pivot-move</code>, and effects declaring <code>transform</code> <code>3d</code>, automatically. These tags can't be removed and count toward the 8; if there's no room, an error asks you to remove another tag.</li>
 <li>If the server rejects the package, the reason appears at the end of the checks as 'Rejected by the server: …'.</li>
 </ul>
 <h4>Good to know</h4>
@@ -3896,19 +3928,22 @@
 <p>Rotate, scale, move and distort the current <a class="term" href="#screen-timeline">cel</a>'s <a class="term" href="#tools-select">selection</a> (or all its pixels) with handles. Open it with <span class="key" data-cmd="편집/변형(회전·크기)…"><kbd>Ctrl</kbd>+<kbd>T</kbd></span> or <strong>Transform (rotate/size)…</strong> in the Edit menu.</p>
 <p>Until you apply, every drag redraws from the original, so pixels don't get mushy.</p>
 <h4>Controls</h4>
-<figure class="shot"><img src="../assets/guide/tools-transform.png" alt="Transform mode (blue box) with the head selected and rotated 18 degrees, and its tool options" width="936" height="671" loading="lazy"><figcaption>① Inside (move) · ② Square handle (size) · ③ Just outside the border (rotate) · ④ Rotation center · ⑤ Apply · ⑥ Cancel · ⑦ Angle, width/height %, center X/Y · ⑧ Box width × height + chain · ⑨ Flip · ⑩ Resampling</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/tools-transform.png" alt="Transform mode (blue box) with the head selected and rotated 18 degrees, and its tool options" width="936" height="671" loading="lazy"><figcaption>① Inside (move) · ② Square handle (size) · ③ Just outside the border (rotate) · ④ Scale handle at the rotation center (X, Y and center squares) · ⑤ Apply · ⑥ Cancel · ⑦ Angle, width/height %, center X/Y · ⑧ Box width × height + chain · ⑨ Flip · ⑩ Resampling</figcaption></figure>
 <div class="table-wrap"><table>
 <thead><tr><th>Action</th><th>Result</th></tr></thead>
 <tbody>
 <tr><td>① Drag inside, arrow keys</td><td>Move (<kbd>Shift</kbd>+arrow keys = 8px).</td></tr>
 <tr><td>② Drag a square handle</td><td>Resize (<kbd>Shift</kbd> = keep ratio, <kbd>Alt</kbd> = from center). Dragging past the opposite side flips.</td></tr>
 <tr><td>③ Drag just outside the border</td><td>Rotate around the rotation center (<kbd>Shift</kbd> = 15° steps).</td></tr>
-<tr><td>④ Drag / double-click the rotation center</td><td>Move the rotation center in half-<a class="term" href="#tools-shape">pixel steps</a> / reset it to the middle of the box.</td></tr>
+<tr><td>④ Drag the square at the end of the red X or green Y bar</td><td>Scales along that axis only; dragging out by one bar length doubles it (<kbd>Shift</kbd> = both directions together). The rotation center stays put.</td></tr>
+<tr><td>④ Drag the white center square</td><td>Scales evenly in both directions (drag right or up to enlarge). The rotation center stays put.</td></tr>
+<tr><td>④ <kbd>Alt</kbd>+drag / double-click the center square</td><td>Move the rotation center in half-<a class="term" href="#tools-shape">pixel steps</a> / reset it to the middle of the box.</td></tr>
 <tr><td><span class="key" data-cmd="편집/선택 내려놓기"><kbd>Enter</kbd></span> or ⑤ <strong>Apply</strong></td><td>Apply (one undo step)</td></tr>
 <tr><td><span class="key" data-cmd="편집/선택 해제(캔버스)"><kbd>Esc</kbd></span>, <span class="key" data-cmd="편집/실행취소"><kbd>Ctrl</kbd>+<kbd>Z</kbd></span> or ⑥ <strong>Cancel</strong></td><td>Back to before the transform</td></tr>
 </tbody>
 </table></div>
 <ul>
+<li>④ The scale handle looks like the Scale tool on the <a href="#animation-stage">animation stage</a>. It sits on the rotation center, and its bars turn with the box. The handle under the mouse turns yellow.</li>
 <li>Pressing or releasing <kbd>Ctrl</kbd>, <kbd>Alt</kbd> or <kbd>Shift</kbd> mid-drag takes effect at once.</li>
 <li>The rotation center starts at the current <a class="term" href="#screen-timeline">layer</a>'s <a href="#tools-pivot">pivot</a> in this <a class="term" href="#screen-timeline">frame</a>. Moving it doesn't change the <a class="term" href="#tools-pivot">pivot</a>.</li>
 <li>Switching tools, saving or other work applies it first. The preview is shown without <a class="term" href="#screen-layer-effects">layer effects</a>.</li>
@@ -4057,7 +4092,8 @@
 <tr><td>Drag inside, arrow keys</td><td>Moves the drawing of every frame together (<kbd>Shift</kbd>+arrow keys = 8px).</td></tr>
 <tr><td>① Drag a square handle</td><td>Resize (<kbd>Shift</kbd> = keep ratio, <kbd>Alt</kbd> = from center, <kbd>Ctrl</kbd> = free distort).</td></tr>
 <tr><td>Drag just outside the border</td><td>Rotate (<kbd>Shift</kbd> = 15° steps). Each frame turns around its own <a class="term" href="#tools-pivot">pivot</a>.</td></tr>
-<tr><td>Drag the <a class="term" href="#tools-transform">rotation center</a></td><td>Moves the rotation center of every frame by the same amount.</td></tr>
+<tr><td>Drag the X, Y or center square at the <a class="term" href="#tools-transform">rotation center</a></td><td>As in <a href="#tools-transform">transform mode</a>, the X or Y square scales that axis only and the center square scales evenly. Every frame changes by the same factor.</td></tr>
+<tr><td><kbd>Alt</kbd>+drag the center square</td><td>Moves the rotation center of every frame by the same amount.</td></tr>
 <tr><td>Right-click, right-drag</td><td>Same as in <a href="#tools-transform">transform mode</a> (menu, moving only the drawing, rotating around the box middle, ① handle margins).</td></tr>
 <tr><td>Click another frame in the <a class="term" href="#screen-timeline">timeline</a></td><td>On the same layer the mode continues and shows that frame. Selecting another layer cancels without applying.</td></tr>
 <tr><td><span class="key" data-cmd="편집/선택 내려놓기"><kbd>Enter</kbd></span> / <span class="key" data-cmd="편집/선택 해제(캔버스)"><kbd>Esc</kbd></span></td><td>Apply / cancel</td></tr>
@@ -4839,7 +4875,7 @@
 
 <h3 id="animation-screen">Screen layout</h3>
 <p>Click the <strong><span class="nolink">Animation</span></strong> tab in the <a class="term" href="#screen-top-bar">top bar</a> when you want to move the pictures you drew. The whole window switches to the animation screen; click <strong><span class="nolink">Draw</span></strong> to go back to drawing. The animation stays as it is while you look at other tabs.</p>
-<figure class="shot"><img src="../assets/guide/animation-screen.png" alt="Animation tab: on the left the Files/Open documents import pane and an object list with Legs, Body, Head under Character and Weapon under Gear; in the middle a vertical toolbar, option bar and a scene of the wolf-eared adventurer holding a sword, with the playback bar and a timeline of keys below; on the right the inspector with Weapon's name, parent, position, rotation, scale, pivot and scene settings; New, Open and Save buttons at the bottom" width="1600" height="932" loading="lazy"><figcaption>① Animation tab · ② Import pane · ③ Object hierarchy · ④ Stage toolbar · ⑤ Option bar · ⑥ Scene · ⑦ Playback bar · ⑧ Timeline · ⑨ Inspector · ⑩ File buttons</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/animation-screen.png" alt="Animation tab: on the left the Files/Open documents import pane and an object list with Legs, Body, Head under Character and Weapon under Gear; in the middle a vertical toolbar, option bar and a scene of the wolf-eared adventurer holding a sword, with the playback bar and a timeline of keys below; on the right the inspector with Weapon's name, parent, position, rotation, scale, pivot and scene settings; New, Open and Save buttons at the bottom; To Unity… and To Godot… buttons at the bottom right" width="1600" height="932" loading="lazy"><figcaption>① Animation tab · ② Import pane · ③ Object hierarchy · ④ Stage toolbar · ⑤ Option bar · ⑥ Scene · ⑦ Playback bar · ⑧ Timeline · ⑨ Inspector · ⑩ File buttons</figcaption></figure>
 <ul class="marks">
 <li>① <strong><span class="nolink">Animation</span></strong> tab: the tab you're on has a light background and a blue line underneath. The “(beta)” after its name means the feature is still being refined.</li>
 <li>② Import pane: pick files or open documents to add as objects (see <a href="#animation-add">Adding pictures</a>).</li>
@@ -4849,8 +4885,8 @@
 <li>⑥ Scene: objects appear as they are at the current <a class="term" href="#screen-timeline">frame</a>; drag the selected object to move it.</li>
 <li>⑦ Playback bar: play and step through frames, FPS, <a class="term" href="#animation-graph">graph view</a> and widening the <span class="nolink">timeline</span> (see <a href="#animation-playback">Playback bar and length</a>).</li>
 <li>⑧ <span class="nolink">Timeline</span>: keys appear at their frames for each object and value (see <a href="#animation-timeline">Animation timeline</a>).</li>
-<li>⑨ Inspector: the selected object's values and key buttons, with scene settings, engine export and rendering below (see <a href="#animation-keys">Keys and the inspector</a> and <a href="#animation-export">Exporting</a>).</li>
-<li>⑩ <strong><span class="nolink">New</span></strong> · <strong><span class="nolink">Open…</span></strong> · <strong><span class="nolink">Save…</span></strong> · <strong><span class="nolink">Save as…</span></strong>: work with animation files (see “Files” below).</li>
+<li>⑨ Inspector: the selected object's values and key buttons, with scene settings and rendering below (see <a href="#animation-keys">Keys and the inspector</a> and <a href="#animation-export">Exporting</a>).</li>
+<li>⑩ <strong><span class="nolink">New</span></strong> · <strong><span class="nolink">Open…</span></strong> · <strong><span class="nolink">Save…</span></strong> · <strong><span class="nolink">Save as…</span></strong>: work with animation files (see “Files” below). <strong><span class="nolink">To Unity…</span></strong> · <strong><span class="nolink">To Godot…</span></strong> at the right end of the button row export to a game engine (see <a href="#animation-export">Exporting</a>).</li>
 </ul>
 <h4>Scene</h4>
 <p>The scene has no <a class="term" href="#screen-canvas">canvas</a>: an endless floor with a grid and a red X axis and green Y axis through the origin. The selected object gets a blue outline and its descendants a faint one, so you can see which pictures move together. A line at the bottom of the scene shows how to use the current tool.</p>
@@ -4924,7 +4960,7 @@
 
 <h3 id="animation-keys">Keys and the inspector</h3>
 <p>The inspector on the right shows and edits the selected object's values. Changing a value makes a keyframe (key) at the current <a class="term" href="#screen-timeline">frame</a>, and the motion between keys is filled in automatically.</p>
-<figure class="shot"><img src="../assets/guide/animation-keys.png" alt="Weapon's inspector: the Object box (name, parent Gear, visible), position X/Y/Z and rotation X/Y/Z rows each with a value, diamond key button, add amount and add button, a filled diamond on rotation Z, the scale and opacity box, the Animation box (Play, At the end, Speed), and the pivot and image box with X/Y and Center and Bottom center buttons" width="324" height="755" loading="lazy"><figcaption>① Key diamond · ② Add amount and add button · ③ Parent · ④ Pivot buttons</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/animation-keys.png" alt="Weapon's inspector: the Object box (name, parent Gear, visible); the position, rotation, and scale and opacity boxes, each with a Local button at the top and rows with a value and a diamond key button; a filled diamond on rotation Z; the Animation box (Play, At the end, Speed); and the pivot and image box with X/Y and Center and Bottom center buttons" width="324" height="840" loading="lazy"><figcaption>① Key diamond · ② Local/Global · ③ Parent · ④ Pivot buttons</figcaption></figure>
 <h4>Animated values</h4>
 <div class="table-wrap"><table>
 <thead><tr><th>Value</th><th>Meaning</th></tr></thead>
@@ -4935,15 +4971,20 @@
 <tr><td class="nolink">Opacity</td><td>0–100%; multiplied by the parent's opacity.</td></tr>
 </tbody>
 </table></div>
-<p>With a perspective camera in the scene settings, larger Z looks bigger and X/Y rotation gets perspective. With perspective off, Z only decides the drawing order (see <a href="#animation-export">Scene settings</a>).</p>
+<p>With a perspective camera in the scene settings, larger Z looks bigger and X/Y rotation gets perspective. With perspective off, Z only decides the drawing order (see <a href="#animation-export">Scene settings</a>). New scenes start with perspective off.</p>
 <h4>When keys are made</h4>
 <p>There's no record button (as if Unity's record mode were always on). Whenever you change a value, by dragging with a stage tool or editing a number in the inspector, a key is made at the current frame. So moving to another frame and moving or turning the object again adds a key there.</p>
 <p>When you change a value that had no keys at a frame other than 0, a key with the old value is also made at frame 0, so the value changes gradually from the start up to that frame.</p>
 <ul class="marks">
 <li>① The diamond next to a value is its key button: filled blue = there's a key at the current frame, blue outline = keys only at other frames, dim outline = no keys. Click it to add a key with the current value at this frame, or to remove the key that's there.</li>
-<li>② The add amount box on position and rotation rows (starts at 1 for position and 15° for rotation; negative subtracts) and its add button: adds that amount to the current value and keys it at the current frame.</li>
 </ul>
 <p>Press <kbd>K</kbd> to key every value of the selected object at the current frame.</p>
+<h4>Local and global values</h4>
+<ul class="marks">
+<li>② <strong><span class="nolink">Local</span></strong> · <strong><span class="nolink">Global</span></strong>: the button at the top of the <strong><span class="nolink">Position</span></strong>, <strong><span class="nolink">Rotation</span></strong> and <strong><span class="nolink">Scale and opacity</span></strong> groups switches which values that group's number boxes show and edit. Its icon matches the stage's <a href="#animation-stage">handle space</a> button (box = local, globe = global). Each group keeps its own choice, even after the app restarts.</li>
+</ul>
+<p>Local is the value stored in keys, relative to the parent. Global is the value in scene terms, with the parents' position, rotation, scale and opacity added in. Scale is multiplied by the parents' scale (leaving out the skew a rotated parent causes), and opacity is multiplied by the parents' opacity, so it can't be made more opaque than the parent. Without a parent the two are the same.</p>
+<p>Even when you edit in Global, keys store the parent-relative value. So if a parent is rotated, changing one global axis can also change other local axes, and each changed value gets a key at the current frame.</p>
 <h4>Parent and pivot</h4>
 <ul class="marks">
 <li>③ <strong><span class="nolink">Parent</span></strong>: attach the object to another one to make position, rotation and scale relative to that parent (position 0, 0 = the parent's pivot), like attaching an arm to a body. An object's own descendants can't be its parent, and changing the parent keeps it where it is on screen.</li>
@@ -5146,8 +5187,8 @@
 <p>Move past the end and change a value to add a key and make it longer; delete the last key or move it earlier to make it shorter.</p>
 
 <h3 id="animation-export">Exporting and scene settings</h3>
-<p>Use these to export the finished animation as game engine files or render it to <a class="term" href="#screen-timeline">frames</a>. They sit at the bottom of the inspector (at the top when no object is selected), together with the scene settings.</p>
-<figure class="shot"><img src="../assets/guide/animation-export.png" alt="The inspector with no object selected: the Scene box (pixels per unit 16, background none, camera perspective 400), the Export to game engine box (To Unity… and To Godot… buttons) and the Render to image box (scale 4, Smooth edges, a note about 25 frames at 12 fps, and Open as new tab)" width="320" height="340" loading="lazy"><figcaption>① Scene · ② Export to game engine · ③ Render to image</figcaption></figure>
+<p>Use these to export the finished animation as game engine files or render it to <a class="term" href="#screen-timeline">frames</a>. The game engine export buttons sit at the right of the bottom button row; rendering sits at the bottom of the inspector (at the top when no object is selected), together with the scene settings.</p>
+<figure class="shot"><img src="../assets/guide/animation-export.png" alt="The inspector with no object selected and the right end of the bottom button row: the Scene box (pixels per unit 16, background none, camera Perspective off with a dimmed distance of 400), the Render to image box (scale 1, Smooth edges off, a note about 25 frames at 12 fps, and Open as new tab) and the To Unity… and To Godot… buttons in the button row" width="322" height="516" loading="lazy"><figcaption>① Scene · ② Export to game engine (right of the button row) · ③ Render to image</figcaption></figure>
 <h4>Scene settings</h4>
 <ul class="marks">
 <li>① <strong><span class="nolink">Scene</span></strong>: settings for the whole scene.</li>
@@ -5157,12 +5198,12 @@
 <tbody>
 <tr><td class="nolink">Pixels per unit</td><td>How many image pixels make one unit when exporting to a game engine (Pixels Per Unit). Set from the Chickxel document you add first.</td></tr>
 <tr><td class="nolink">Background</td><td>The scene's floor color. Click to pick a color; set alpha to 0 to go back to transparent.</td></tr>
-<tr><td class="nolink">Camera</td><td>With <strong><span class="nolink">Perspective</span></strong> on, nearer objects (larger Z) look bigger and X/Y rotation gets perspective. The box next to it is the camera distance (image pixels): smaller means stronger perspective, and objects with Z beyond it (behind the camera) aren't drawn. Turned off, Z only decides the drawing order.</td></tr>
+<tr><td class="nolink">Camera</td><td>With <strong><span class="nolink">Perspective</span></strong> on, nearer objects (larger Z) look bigger and X/Y rotation gets perspective. The box next to it is the camera distance (image pixels): smaller means stronger perspective, and objects with Z beyond it (behind the camera) aren't drawn. Turned off, Z only decides the drawing order. New scenes start with it off.</td></tr>
 </tbody>
 </table></div>
 <h4>Exporting to a game engine</h4>
 <ul class="marks">
-<li>② <strong><span class="nolink">To Unity…</span></strong> · <strong><span class="nolink">To Godot…</span></strong>: the main use of this tab. Pick a folder (such as an art folder inside the engine project) and the files are made there. If files already exist you're asked whether to overwrite them, and Unity <code>.meta</code> guids are kept so links inside the engine don't break.</li>
+<li>② <strong><span class="nolink">To Unity…</span></strong> · <strong><span class="nolink">To Godot…</span></strong>: at the right of the bottom button row, and the main use of this tab. Hover over a button for a tooltip on what it creates. Pick a folder (such as an art folder inside the engine project) and the files are made there. If files already exist you're asked whether to overwrite them, and Unity <code>.meta</code> guids are kept so links inside the engine don't break.</li>
 </ul>
 <ul>
 <li>The object tree is kept as is (parents, children and drawing order).</li>
@@ -5185,11 +5226,12 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Item</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td class="nolink">Scale</td><td>How many pixels one image pixel becomes (default 4). Bigger keeps rotated pixels smoother; at 1, rotated pixels snap back to the <a class="term" href="#screen-top-bar-view">pixel grid</a>.</td></tr>
-<tr><td class="nolink">Smooth edges</td><td>Samples each pixel 3×3 and averages it to smooth the edges of rotated pictures. Off = crisp, with no semi-transparency.</td></tr>
+<tr><td class="nolink">Scale</td><td>How many pixels one image pixel becomes (1 in new scenes). Bigger keeps rotated pixels smoother; at 1, rotated pixels snap back to the <a class="term" href="#screen-top-bar-view">pixel grid</a>.</td></tr>
+<tr><td class="nolink">Smooth edges</td><td>Samples each pixel 3×3 and averages it to smooth the edges of rotated pictures. Off = crisp, with no semi-transparency. Off in new scenes.</td></tr>
 <tr><td class="nolink">Open as new tab</td><td>Renders every frame (with a progress window), opens them as a new <a class="term" href="#screen-tabs">document tab</a> and switches to the drawing screen. Export GIFs, PNGs or sprite sheets <a href="#export">from that document</a>.</td></tr>
 </tbody>
 </table></div>
+<p>Pictures that aren't rotated are aligned to the image pixel grid, so they don't blur or grow by one pixel when they sit at a half-pixel position. The stage preview still shows them exactly where they are.</p>
 <p>Since there's no <a class="term" href="#screen-canvas">canvas</a>, the result's size is the area the pictures reach across all frames. You're told if there's nothing to render or the result would be too large.</p>
 </section>
 
@@ -5767,6 +5809,7 @@
 <li>Like a positioned layer, it has its own size and position and can sit in the parent–<a class="term" href="#parts-concept">child layer</a> tree. You can't add <a class="term" href="#parts-skins">skins</a> to it. In the timeline its name has a purple cube icon in front and the row has a light purple background (the same in the animation hierarchy list).</li>
 <li>Position, rotation and scale are kept per frame, and frames in between aren't filled in. A new empty frame takes over the previous frame's look and transform.</li>
 <li>You can't paint pixels on a 3D object layer. Pixel-only menu items are grayed out, and drawing tool shortcuts only show a message. To paint, convert it to a pixel layer (below).</li>
+<li>Select the layer and change its size in <a href="#tools-canvas-size">canvas size mode</a> (<span class="key" data-cmd="편집/캔버스 크기…"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd></span>), and it responds like any other layer. Right-drag a handle to add or remove margin only, and the object keeps its pixel size and its place on screen; drag normally to stretch or shrink the image too, and the object grows or shrinks by that much. Being 3D, it scales evenly by the average of the horizontal and vertical ratios. The same happens when the document canvas size stretches or shrinks the image.</li>
 </ul>
 <h4>3D tools</h4>
 <figure class="shot"><img src="../assets/guide/model-layer.png" alt="Canvas with the 3D Move tool: the four 3D tools in the tool bar on the left, the dotted layer area and the X, Y and Z axis arrows at the center of the chick model, marked 1 to 3" width="551" height="332" loading="lazy"><figcaption>① 3D tools · ② Layer area (dotted) · ③ Axis arrows and center square</figcaption></figure>

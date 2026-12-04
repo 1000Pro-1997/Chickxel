@@ -89,7 +89,7 @@ public static class AnimSceneFile
             Perspective = (bool?)root["perspective"] ?? true,
             CameraDistance = Math.Max(10, (float?)root["camera"] ?? 400),
             ExportScale = Math.Clamp((int?)root["exportScale"] ?? 4, 1, 32),
-            ExportSmooth = (bool?)root["exportSmooth"] ?? true,
+            ExportSmooth = (bool?)root["exportSmooth"] ?? false,
         };
         foreach (var node in root["objects"]?.AsArray() ?? [])
         {

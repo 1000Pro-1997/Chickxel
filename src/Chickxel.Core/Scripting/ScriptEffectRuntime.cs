@@ -102,6 +102,8 @@ public static class ScriptEffectRuntime
     {
         moved = PointF.Empty;
         if (ScriptLibrary.Runnable(effect.ScriptHash) is not { } program) return true;
+        // 3D 모델에 입힌 transform만 있는 효과는 그 자리에서 할 일이 없다(모델은 효과 앞에서 다시 그렸다 — 실패 기록은 Transform이 맡는다)
+        if (!program.HasRender && effect.Layers?.Model is not null) return true;
         var record = owner is null ? null : RecordOf(owner, effect);
         if (record is not null)
             lock (record)
@@ -140,6 +142,36 @@ public static class ScriptEffectRuntime
         }
         if (changed) StatusChanged?.Invoke();
         return failure is null;
+    }
+
+    /// <summary>
+    /// 3D 오브젝트 레이어(<see cref="ScriptLayerContext.Model"/>)에서 효과의 <c>transform</c>으로 변형 <paramref name="pose"/>를 고친 값. 실행할 수 없거나 멈췄거나
+    /// 실패하면 null(실패는 <see cref="Render"/>와 같은 기록에 센다 — 그 프레임은 변형을 건너뛴다). 취소는 <see cref="OperationCanceledException"/>으로 나간다.
+    /// </summary>
+    internal static Scene3D.ModelTransform? Transform(ScriptEffect effect, Scene3D.ModelTransform pose, Layer? owner, CancellationToken cancel)
+    {
+        if (ScriptLibrary.Runnable(effect.ScriptHash) is not { HasTransform: true } program) return null;
+        var record = owner is null ? null : RecordOf(owner, effect);
+        if (record is not null)
+            lock (record)
+                if (record.Failures >= MaxConsecutiveFailures) return null;
+        try
+        {
+            return program.Transform(pose, ScriptFrameContext.From(effect), effect.Settings, is3d: true, cancel);
+        }
+        catch (ScriptEffectException ex)
+        {
+            if (record is null) return null;
+            bool changed;
+            lock (record)
+            {
+                changed = record.Failures < MaxConsecutiveFailures;
+                record.Failures++;
+                record.Error = ex.Error;
+            }
+            if (changed) StatusChanged?.Invoke();
+            return null;
+        }
     }
 
     private static Record RecordOf(Layer owner, ScriptEffect effect)

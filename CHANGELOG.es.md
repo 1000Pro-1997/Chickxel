@@ -2,6 +2,50 @@
 
 Esta es una traducción de CHANGELOG.md (original en inglés) con los mismos encabezados de versión.
 
+## v1.14.165 (2026-12-05)
+
+### Los efectos de script pueden girar y escalar capas de objeto 3D
+- Un efecto de script puede declarar `transform(t, ctx, s)` para cambiar la rotación, la escala y la posición de una capa de objeto 3D en cada fotograma; el modelo se vuelve a dibujar con esa pose antes que los demás efectos, así que un objeto 3D que gira o late no necesita claves.
+- En otras capas el mismo efecto trata la imagen como una tarjeta plana: la escala X/Y y la rotación se aplican alrededor del pivote (al girar en Y se estrecha y se refleja), y la posición y la escala Z se ignoran.
+- Un efecto con `transform` no necesita `render` y siempre recibe la etiqueta `3d` al publicarse. La guía de efectos de la IA y el autocompletado de código conocen la nueva función.
+- Las vistas previas de un efecto con `transform` (Creador de efectos, caja de efectos, paquetes) giran un pollito 3D: el pollito de la vista previa sin su contorno marrón, redondeado y tan profundo como ancho, para que se vean sus lados al girar.
+
+### Asas de escala en el modo de transformación
+- La transformación de celda y Transformar capa completa muestran ahora las mismas asas que la herramienta de escala del escenario de animación en lugar del marcador del centro de rotación: cuadrados en los extremos de la barra X roja y la barra Y verde, y un cuadrado blanco en el centro.
+- Arrastra el cuadrado X o Y para escalar solo ese eje (con Shift, ambos), o el cuadrado central para escalar de forma uniforme.
+- Mueve el centro de rotación arrastrando el cuadrado central con Alt; haz doble clic en el cuadrado central para restablecerlo.
+
+### Cambiar el tamaño del canvas de una capa 3D conserva el tamaño del objeto
+- Con una capa de objeto 3D seleccionada, cambiar su recuadro con Tamaño del canvas (Ctrl+Alt+C) funciona ahora como en las demás capas.
+- Ampliar o reducir solo el margen conserva el tamaño en píxeles y la posición del objeto; estirar o encoger también la imagen agranda o achica el objeto en la misma medida.
+- Antes, al agrandar el recuadro el modelo crecía con él.
+
+### Los efectos de la IA siempre llegan en todos los idiomas de la app
+- Cuando la IA crea o edita un efecto, ahora siempre añade el nombre, la descripción y los nombres de los ajustes en todos los idiomas de la app, no solo en inglés.
+- Los efectos, conjuntos de pinceles de forma y degradados integrados, y los paquetes oficiales de la tienda en línea, muestran ahora sus nombres, descripciones y nombres de ajustes en todos los idiomas de la app.
+- Cuando la IA escribe o comprueba un efecto, se le indica qué idiomas faltan, y la comprobación falla hasta que estén todos los idiomas de la app.
+
+### Los efectos de seguir trayectoria funcionan en capas 3D y de partes
+- En una capa de partes o de objeto 3D, un efecto que lee otra capa (como seguir una trayectoria) ahora ve y dibuja sobre todo el lienzo como en una capa normal, en lugar de solo el recuadro de la capa más su margen.
+
+### El inspector de animación muestra valores locales o globales
+- Los grupos Posición, Rotación y Escala y opacidad del inspector de animación tienen arriba un botón Local/Global. Global muestra y edita los valores en el espacio de la escena, incluidas la posición, la rotación, la escala y la opacidad del padre; Local muestra los valores relativos al padre como antes.
+- Las claves siguen guardando valores relativos al padre. Con un padre girado, editar un eje global puede cambiar también los otros ejes locales.
+- Se quitaron la casilla de cantidad a sumar y el botón de sumar junto a cada valor de posición y rotación.
+
+### Las animaciones nuevas empiezan sin perspectiva
+- Una escena de animación nueva empieza con la Perspectiva de la cámara desactivada, así que Z solo fija el orden de dibujo. Actívala en el grupo Escena.
+- Las animaciones guardadas conservan el ajuste con el que se guardaron.
+
+### Botones de exportación a Unity y Godot en la barra inferior
+- A Unity… y A Godot… están ahora en el extremo derecho de la barra inferior de animación, en lugar de en su propio grupo del inspector.
+- Pasa el ratón sobre cualquiera de los dos botones para ver qué incluye la exportación.
+
+### Renderizar a imagen mantiene los píxeles 1:1
+- Las animaciones nuevas se renderizan a escala 1, así que una imagen a escala 1 sale con su tamaño de píxel original. La escala 4 era el valor predeterminado anterior.
+- Las imágenes no giradas caen en píxeles enteros al renderizar, así que una imagen colocada entre píxeles ya no se difumina ni agranda el resultado en un píxel.
+- Suavizar bordes está ahora desactivado en las animaciones nuevas, así que las imágenes renderizadas conservan píxeles nítidos sin bordes semitransparentes.
+
 ## v1.14.164 (2026-12-04)
 
 ### Las ventanas de archivos de macOS siguen el idioma de la aplicación

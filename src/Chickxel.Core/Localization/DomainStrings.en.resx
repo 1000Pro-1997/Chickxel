@@ -264,7 +264,7 @@
   <data name="Script_InvalidTranslationLabel" xml:space="preserve"><value>'{key}' in translations.{code}.labels must be a declared setting key or "settingKey.choiceValue", with a string of 1-{max} characters.</value></data>
   <data name="Script_InvalidArea" xml:space="preserve"><value>area must be "global" or "local".</value></data>
   <data name="Script_InvalidRadius" xml:space="preserve"><value>When area is "local", radius must be a whole number from 0 to {max}.</value></data>
-  <data name="Script_MissingRender" xml:space="preserve"><value>A render(img, ctx, s) function is required.</value></data>
+  <data name="Script_MissingRender" xml:space="preserve"><value>A render(img, ctx, s) function is required (unless transform is declared).</value></data>
   <data name="Script_InvalidPadding" xml:space="preserve"><value>padding must be a [left, top, right, bottom] array of whole numbers from 0 to {max}, or a function returning one.</value></data>
   <data name="Script_InvalidSettings" xml:space="preserve"><value>settings must be an array.</value></data>
   <data name="Script_InvalidSetting" xml:space="preserve"><value>settings[{index}] must be an object.</value></data>
@@ -428,6 +428,8 @@
   <data name="Font_Unreadable" xml:space="preserve"><value>Couldn't read the font file "{0}". It is damaged or in an unsupported format.</value></data>
   <data name="Publish_PivotMoveTag" xml:space="preserve"><value>Effects that report how far they move the drawing (move the pivot) must have the pivot-move tag.</value></data>
   <data name="Publish_PivotMoveTagFull" xml:space="preserve"><value>Effects that move the pivot need the pivot-move tag, but that would make more than 8 tags. Remove a tag.</value></data>
+  <data name="Publish_Model3DTagFull" xml:space="preserve"><value>Effects that use 3D-only features need the 3d tag, but that would make more than 8 tags. Remove a tag.</value></data>
+  <data name="Publish_Model3DTag" xml:space="preserve"><value>Effects that use 3D-only features (transform) must have the 3d tag.</value></data>
   <data name="StampSet_Leaves" xml:space="preserve"><value>Leaves</value></data>
   <data name="StampSet_Grass" xml:space="preserve"><value>Grass</value></data>
   <data name="StampSet_Flowers" xml:space="preserve"><value>Flowers</value></data>
@@ -522,4 +524,6 @@
   <data name="Model3D_ToPixels" xml:space="preserve"><value>Convert to pixel layer</value></data>
   <data name="Model3D_Corrupt" xml:space="preserve"><value>The stored 3D model is damaged: {error}</value><comment>error = 오류 내용</comment></data>
   <data name="Model3D_Unreadable" xml:space="preserve"><value>Couldn't read the 3D model of "{layer}", so it opens as a picture-only layer: {error}</value><comment>layer = 레이어 이름, error = 오류 내용</comment></data>
+  <data name="Script_InvalidTransform" xml:space="preserve"><value>transform must be a transform(t, ctx, s) function.</value></data>
+  <data name="Script_InvalidTransformResult" xml:space="preserve"><value>transform must change t or return { position, rotation, scale }, each an object with numeric x, y and z.</value></data>
 </root>

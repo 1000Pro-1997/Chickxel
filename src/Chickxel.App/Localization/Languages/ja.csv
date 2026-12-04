@@ -380,8 +380,10 @@ UiStrings.Anim_AddDocument,開いているドキュメントから,From open doc
 UiStrings.Anim_AddFile,ファイルから…,From file…
 UiStrings.Anim_AddSelected,追加,Add
 UiStrings.Anim_AddTip,画像ファイル (アニメーション GIF・APNG・WebP・Chickxel ドキュメントを含む) または開いているドキュメントをオブジェクトとして追加します。複数フレームの場合は各フレームの長さでループ再生します。,"Adds an image file (animated GIF, APNG, WebP and Chickxel documents included) or an open document as an object. Several frames loop at their own durations."
-UiStrings.Anim_AddValueAmountTip,加算する量 (減算は負の値) — 右の加算ボタンで現在の値に加えます,Amount to add (negative to subtract) — the add button on the right adds it to the current value
-UiStrings.Anim_AddValueTip,加算: 現在の値に左の数値を加え、このフレームにキーを設定します,Add: adds the number on the left to the current value and keys it at this frame
+UiStrings.Anim_FieldsLocal,ローカル,Local
+UiStrings.Anim_FieldsGlobal,グローバル,Global
+UiStrings.Anim_FieldsLocalTip,値の基準: ローカル — 親を基準にした値を表示・編集します。クリックでグローバルに,Values: Local — shows and edits values relative to the parent. Click for Global
+UiStrings.Anim_FieldsGlobalTip,値の基準: グローバル — 親の変形を含めたシーン基準の値を表示・編集します (キーは親基準の値で入ります)。クリックでローカルに,Values: Global — shows and edits scene values that include the parent's transform (keys still store values relative to the parent). Click for Local
 UiStrings.Anim_Background,背景,Background
 UiStrings.Anim_BackgroundNone,なし,None
 UiStrings.Anim_BackgroundTip,背景色を選択します (透明にするにはカラーピッカーでアルファを0に),Pick the background color (set alpha to 0 in the color picker for transparent)
@@ -447,7 +449,6 @@ UiStrings.Anim_Frame,フレーム,Frame
 UiStrings.Anim_FrameInfo,画像 {0}×{1}、フレーム数: {2},"Image {0}×{1}, {2} frames"
 UiStrings.Anim_GraphEmpty,左の値の名前をクリックするとグラフが表示されます。,Click a value name on the left to see its graph.
 UiStrings.Anim_GraphTip,グラフビュー: 値の時間変化を表すカーブ。左の名前をクリックでその値を表示、Ctrl(⌘)+クリックで追加します。キーをドラッグするとフレームと値を変更（Shift = 一方向のみ）、カーブを右クリックでその区間の形を設定、ダブルクリックでキーを追加します。,"Graph view: curves of how values change over time. Click a name on the left to show that value, Ctrl(⌘)+click to add it. Drag a key to change its frame and value (Shift = one direction only), right-click a curve to set that segment's shape, double-click it to add a key."
-UiStrings.Anim_GroupEngine,ゲームエンジンへエクスポート,Export to game engine
 UiStrings.Anim_GroupExport,画像にレンダリング,Render to image
 UiStrings.Anim_GroupObject,オブジェクト,Object
 UiStrings.Anim_GroupPivot,ピボットと画像,Pivot and image
@@ -2795,6 +2796,7 @@ UiStrings.Publish_NotMine,受け取ったアセットは公開できません。
 UiStrings.Publish_OpenPage,Web サイトを開く,Open website
 UiStrings.Publish_Package,パッケージ,Package
 UiStrings.Publish_PivotMoveTag,このエフェクトは絵の移動距離を報告する（ctx.movePivot）ため、pivot-move タグが必ず付きます（削除できず、8個のタグに数えられます）。,"This effect reports how far it moves the drawing (ctx.movePivot), so it always carries the pivot-move tag (it can't be removed and counts toward the 8 tags)."
+UiStrings.Publish_Model3DTag,このエフェクトは 3D オブジェクトレイヤー専用の機能（transform）を使うため、3d タグが必ず付きます（削除できず、8個のタグに数えられます）。,"This effect uses a 3D object layer feature (transform), so it always carries the 3d tag (it can't be removed and counts toward the 8 tags)."
 UiStrings.Publish_Preview,一覧プレビュー,List preview
 UiStrings.Publish_PreviewAuto,アセットのプレビューを使用,Use Asset Preview
 UiStrings.Publish_PreviewCustom,選択した画像: {0},Chosen image: {0}
@@ -6000,7 +6002,7 @@ UiStrings.Model3D_LightMode,光の方式,Light mode
 UiStrings.Model3D_LightOwn,このレイヤーの光,This layer's light
 UiStrings.Model3D_LightGlobal,ドキュメント共通の光,Shared document light
 UiStrings.Model3D_LightNone,光なし（元の色）,No light (original colors)
-UiStrings.Model3D_LightModeTip,このレイヤーの光：レイヤーごとに別々の光を使います。ドキュメント共通の光：これを選んだ3Dレイヤー同士で光の方向と明るさを共有します（1つのレイヤーで変えるとすべて変わり、最初に選ぶと既存の共通の光を受け取ります）。光なし：陰影なしで素材・テクスチャの元の色のまま描きます。変更するとすべてのフレームを描き直します。,This layer's light: each layer has its own light. Shared document light: 3D layers set to this share one light direction and brightness (change it on one layer and they all change; choosing it takes the existing shared light). No light: draws the original material and texture colors without shading. Changing this redraws every frame.
+UiStrings.Model3D_LightModeTip,このレイヤーの光：レイヤーごとに別々の光を使います。ドキュメント共通の光：これを選んだ3Dレイヤー同士で光の方向と明るさを共有します（1つのレイヤーで変えるとすべて変わり、最初に選ぶと既存の共通の光を受け取ります）。光なし：陰影なしで素材・テクスチャの元の色のまま描きます。変更するとすべてのフレームを描き直します。,"This layer's light: each layer has its own light. Shared document light: 3D layers set to this share one light direction and brightness (change it on one layer and they all change; choosing it takes the existing shared light). No light: draws the original material and texture colors without shading. Changing this redraws every frame."
 UiStrings.Model3D_Settings,3D設定…,3D settings…
 UiStrings.Model3D_SettingsTip,このレイヤーの3Dモデルを開き直します：カメラ・光・ピクセル整え・輪郭線・サイズ（ピクセルで3Dのモデルなら塗りや形も）。反映するとすべてのフレームを描き直します。,"Reopens this layer's 3D model: camera, light, pixel tidy-up, outline and size (and painting and shape for Pixel-to-3D models). Applying redraws every frame."
 UiStrings.Model3D_AddLayerButton,3D レイヤーとして追加,Add as 3D layer
@@ -6957,6 +6959,8 @@ DomainStrings.Publish_NoTags,タグがないとストアで見つけにくくな
 DomainStrings.Publish_PackageId,パッケージIDは「author-id.name」の形式にしてください（小文字・数字・ハイフンからなる部分をドットで2つ以上区切り、100文字以内）。,"The package ID must look like ""author-id.name"" (two or more dot-separated parts of lowercase letters, digits and hyphens, up to 100 characters)."
 DomainStrings.Publish_PivotMoveTag,描画の移動量を報告する（ピボットを動かす）エフェクトには pivot-move タグが必要です。,Effects that report how far they move the drawing (move the pivot) must have the pivot-move tag.
 DomainStrings.Publish_PivotMoveTagFull,ピボットを動かすエフェクトには pivot-move タグが必要ですが、タグが8個を超えてしまいます。タグを削除してください。,"Effects that move the pivot need the pivot-move tag, but that would make more than 8 tags. Remove a tag."
+DomainStrings.Publish_Model3DTagFull,3D 専用の機能を使うエフェクトには 3d タグが必要ですが、タグが8個を超えてしまいます。タグを削除してください。,"Effects that use 3D-only features need the 3d tag, but that would make more than 8 tags. Remove a tag."
+DomainStrings.Publish_Model3DTag,3D 専用の機能（transform）を使うエフェクトには 3d タグが必要です。,Effects that use 3D-only features (transform) must have the 3d tag.
 DomainStrings.Publish_RecipeNotPublishable,エフェクトプリセット（複数のエフェクトと値をまとめたもの）は公開できません。エフェクトとして公開できるのはスクリプトエフェクトのみです。,Effect presets (several effects saved with their values) can't be published. Only script effects are published as effects.
 DomainStrings.Publish_Summary,短い説明を1～200文字で入力してください（改行なし）。,Enter a short description of 1–200 characters (no line breaks).
 DomainStrings.Publish_Tags,タグは8個まで、各タグは小文字・数字・ハイフンで32文字以内です。,"Up to 8 tags, each up to 32 lowercase letters, digits and hyphens."
@@ -7049,7 +7053,7 @@ DomainStrings.Script_InvalidTranslationName,translations.{code}.name は 1～{ma
 DomainStrings.Script_InvalidTranslations,"translations は言語コード（例: ""en""、""ja""、""zh-Hans""）をキーとし、その言語の name、description、labels を値とするオブジェクトでなければなりません（{max} 言語まで）。","translations must be an object keyed by language code (e.g. ""en"", ""ja"", ""zh-Hans"") whose values hold that language's name, description and labels (up to {max} languages)."
 DomainStrings.Script_InvalidTypedArrayLength,new {name} の長さ（数値、または配列引数の length）は 0～{max} の整数で、メモリ上限内でなければなりません。,"The length for new {name} (a number, or the length of an array argument) must be a whole number from 0 to {max} within the memory limit."
 DomainStrings.Script_MemoryLimit,メモリ使用量が多すぎるため停止しました（1 回の呼び出しで {megabytes} MB、配列は {length} 要素まで）。,Stopped: used too much memory (up to {megabytes} MB per call and {length} array elements).
-DomainStrings.Script_MissingRender,"render(img, ctx, s) 関数が必要です。","A render(img, ctx, s) function is required."
+DomainStrings.Script_MissingRender,"render(img, ctx, s) 関数が必要です（transform を宣言していれば省略できます）。","A render(img, ctx, s) function is required (unless transform is declared)."
 DomainStrings.Script_NoEffect,effect(...) 宣言が見つかりません。,No effect(...) declaration found.
 DomainStrings.Script_RecursionLimit,関数呼び出しのネストが {depth} 段階を超えたため停止しました。,Stopped: function calls nested deeper than {depth} levels.
 DomainStrings.Script_ReservedSettingKey,{key} は設定キーに使用できません（{keys} はエフェクトのモーション設定で使用されます）。,{key} cannot be a setting key ({keys} are used by the effect motion settings).
@@ -7169,6 +7173,8 @@ DomainStrings.Model3D_Pivot,3D 中心を移動,Move 3D pivot
 DomainStrings.Model3D_ToPixels,ピクセルレイヤーに変換,Convert to pixel layer
 DomainStrings.Model3D_Corrupt,保存された3Dモデルが壊れています: {error},The stored 3D model is damaged: {error}
 DomainStrings.Model3D_Unreadable,「{layer}」の3Dモデルを読み込めなかったため、画像だけのレイヤーとして開きます: {error},"Couldn't read the 3D model of ""{layer}"", so it opens as a picture-only layer: {error}"
+DomainStrings.Script_InvalidTransform,"transform は transform(t, ctx, s) 関数である必要があります。","transform must be a transform(t, ctx, s) function."
+DomainStrings.Script_InvalidTransformResult,"transform は t を変更するか、{ position, rotation, scale }（それぞれ数値の x・y・z を持つオブジェクト）を返す必要があります。","transform must change t or return { position, rotation, scale }, each an object with numeric x, y and z."
 ScriptApiStrings.Api_Math_E,ネイピア数 e。,Euler's number e.
 ScriptApiStrings.Api_Math_PI,円周率 π。,Pi.
 ScriptApiStrings.Api_Math_abs,絶対値。,Absolute value.
@@ -7329,6 +7335,23 @@ ScriptApiStrings.Completion_ChickNone,ひよこなし（空のキャンバス）
 ScriptApiStrings.Completion_Keyword,JavaScript キーワード,JavaScript keyword
 ScriptApiStrings.Completion_Local,このソース内の名前,Name in this source
 ScriptApiStrings.Completion_Setting,設定（{type}）,Setting ({type})
+ScriptApiStrings.Api_effect_transform,任意。3D オブジェクトレイヤーでは、フレームごとにモデルの変形 t（そのフレームの値から始まる — 位置はワールド単位、回転は度、拡大率は倍率）を変え、ほかのどのエフェクトよりも先にモデルを描き直します。ほかのレイヤーでは画像を平らな板とみなし、拡大率 X・Y と回転だけをピボットを中心に適用します（位置と拡大率 Z は無視）。t を変更するか新しい値を返します。transform があれば render は省略できます。,"Optional. On a 3D object layer, changes the model transform t for each frame (it starts at that frame's values: position in world units, rotation in degrees, scale as a factor) and redraws the model before any other effect. On other layers the picture is treated as a flat card: only scale X/Y and rotation are applied around the pivot (position and scale Z are ignored). Change t or return a new one. With transform, render is optional."
+ScriptApiStrings.Api_t_position,位置（ワールド単位、そのフレームの位置から始まる）。3D レイヤーでのみ使われます。,Position in world units (starts at the frame's position). Used on 3D layers only.
+ScriptApiStrings.Api_t_rotation,回転（度）：x = 前後に傾ける、y = 左右に回す、z = 画面内で傾ける。そのフレームの値から始まります。,"Rotation in degrees: x tilts forward or back, y turns left or right, z rolls within the screen. Starts at the frame's values."
+ScriptApiStrings.Api_t_scale,モデル自身の軸ごとの拡大率（回転前）。平らな画像では x・y だけが見えます。,Scale factor per model axis (before rotation). Only x and y show on a flat picture.
+ScriptApiStrings.Api_vec3_x,X 成分。,X component.
+ScriptApiStrings.Api_vec3_y,Y 成分。,Y component.
+ScriptApiStrings.Api_vec3_z,Z 成分。,Z component.
+ScriptApiStrings.Api_transform_ctx_is3d,3D オブジェクトレイヤーなら true（そうでなければ平らな画像に適用）。,true on a 3D object layer (otherwise applied to the picture as a flat card).
+ScriptApiStrings.Api_transform_ctx_t,エフェクト範囲内の進行度（0〜1、繰り返し・イージング適用前）。,"Progress within the effect range (0-1, before repeat and easing)."
+ScriptApiStrings.Api_transform_ctx_phase,繰り返し適用後・イージング適用前の進行度（0〜1）。,Progress with repeat but before easing (0-1).
+ScriptApiStrings.Api_transform_ctx_progress,繰り返しとイージング適用後の進行度（0〜1）。アニメーションするエフェクトは通常これを使います。,Progress with repeat and easing (0-1). Animated effects usually use this.
+ScriptApiStrings.Api_transform_ctx_frame,描画中のフレーム番号（0 から）。,Index of the frame being drawn (from 0).
+ScriptApiStrings.Api_transform_ctx_step,エフェクト範囲の最初のフレームから何フレーム目か（0から）。,Frames since the first frame of the effect range (from 0).
+ScriptApiStrings.Api_transform_ctx_span,エフェクト範囲の長さ − 1。,Length of the effect range minus 1.
+ScriptApiStrings.Api_transform_ctx_rangeStart,エフェクト範囲の最初のフレーム番号（0 から）。エフェクトメーカーのプレビューでは 0。,Frame number of the first frame of the effect range (from 0). 0 in the effect maker preview.
+ScriptApiStrings.Api_transform_ctx_rangeEnd,エフェクト範囲の最終フレーム番号（rangeStart + span）。エフェクトメーカーのプレビューでは最後のセル。,Frame number of the last frame of the effect range (rangeStart + span). The last cell in the effect maker preview.
+ScriptApiStrings.Api_transform_ctx_frameTag,"描画中のフレームを含むアニメーションタグ名（タグが重なる場合は最初のタグ）。タグ外やプロジェクト外（プレビュー）では """"。","Name of the animation tag containing the drawn frame (the first tag when tags overlap). """" outside any tag or outside a project (previews)."
 ScriptGuideStrings.Guide_Answer,完全な JavaScript ファイル 1 つを 1 つのコードブロック（バッククォート 3 つと js で開始）に入れて回答し（変更部分や断片ではなく最初から最後まで）、その後に説明を数文だけ書きます。ユーザーはそのブロック全体をエフェクトメーカーのエディターに貼り付けます。,"Answer with one complete JavaScript file in a single code block (opened with three backticks and js) (from start to end, not only the changed part or fragments), followed by at most a few sentences. The user pastes the whole block into the Effect Maker editor."
 ScriptGuideStrings.Guide_AnswerHeading,回答形式,Answer format
 ScriptGuideStrings.Guide_Intro,Chickxel はピクセルアートエディターです。スクリプトエフェクトは、フレームごとにレイヤーの画像を変える小さな JavaScript ソース 1 つです。以下のルールに従ってください。ルールに反するエフェクトは読み込めないか、そのフレームでスキップされます。使える名前は後述の API 一覧にあるものだけです。,"Chickxel is a pixel-art editor. A script effect is one small JavaScript source that changes a layer's image for each frame. Follow the rules below; an effect that breaks them can't be read or is skipped for that frame. Only the names in the API list below are available."
@@ -7353,3 +7376,4 @@ ScriptGuideStrings.Guide_RulesHeading,ルール,Rules
 ScriptGuideStrings.Guide_SourceHeading,現在のソース,Current source
 ScriptGuideStrings.Guide_SourceNote,ユーザーがエフェクトメーカーで編集中のソースです。変更を頼まれた場合は、このソースから始めてください。,"The source the user is editing in the Effect Maker. If asked for a change, start from this source."
 ScriptGuideStrings.Guide_Title,Chickxel スクリプトエフェクトの作成ルール,Rules for writing a Chickxel script effect
+ScriptGuideStrings.Guide_RuleTransform,"3D オブジェクトレイヤーの回転・拡大率・位置を変えるには `transform(t, ctx, s)` を宣言し、`t.rotation`・`t.scale`・`t.position` の `x`・`y`・`z`（回転は度、位置はワールド単位）をそのフレームの値に足すか掛けて変更します（例：`t.rotation.y += 360 * ctx.progress`）。3D レイヤーではほかのどのエフェクトより先にその変形でモデルを描き直し、ほかのレイヤーでは画像を平らな板とみなして拡大率 X・Y と回転だけをピボットを中心に適用します（位置と拡大率 Z は無視 — `ctx.is3d` で区別）。画像をほかに変えないなら `render` は省略できます。回転や拡大でピクセルが元の範囲外に出るので、`padding` を十分に取ります。こうしたエフェクトには公開時に `3d` タグが自動で付きます。","To change a 3D object layer's rotation, scale or position, declare `transform(t, ctx, s)` and change `x`, `y`, `z` of `t.rotation`, `t.scale` and `t.position` (rotation in degrees, position in world units) by adding to or multiplying the frame's values (e.g. `t.rotation.y += 360 * ctx.progress`). On a 3D layer the model is redrawn with that transform before any other effect; on other layers the picture is treated as a flat card and only scale X/Y and rotation are applied around the pivot (position and scale Z are ignored — tell them apart with `ctx.is3d`). Leave out `render` if the effect doesn't change the picture otherwise. Rotating or growing moves pixels outside the source, so give it enough `padding`. Such effects get the `3d` tag automatically when published."

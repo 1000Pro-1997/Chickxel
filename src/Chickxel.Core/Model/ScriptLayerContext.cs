@@ -1,5 +1,6 @@
 using System.Drawing;
 using Chickxel.Core.Edit;
+using Chickxel.Core.Scene3D;
 
 namespace Chickxel.Core.Model;
 
@@ -38,14 +39,16 @@ public sealed class ScriptLayerContext
     private readonly RenderPlanOptions _options;
     private readonly Dictionary<(string Name, bool Effects, int Width, int Height, Rectangle Source), PixelImage?> _images = [];
 
-    internal ScriptLayerContext(SpriteBorder? slice, Point origin, IReadOnlyDictionary<string, LayerNeighbor> named, IReadOnlyDictionary<string, string[]> effects)
+    internal ScriptLayerContext(SpriteBorder? slice, Point origin, IReadOnlyDictionary<string, LayerNeighbor> named, IReadOnlyDictionary<string, string[]> effects,
+        ScriptModelLayer? model = null)
     {
         Slice = slice;
+        Model = model;
         _origin = origin;
         _named = named;
         _effects = effects;
         _options = RenderPlanOptions.Default;
-        var items = new List<object?> { "layers", slice, origin };
+        var items = new List<object?> { "layers", slice, origin, model?.Object, model?.Pose, model?.Size };
         foreach (var (name, names) in effects.OrderBy(p => p.Key, StringComparer.Ordinal))
         {
             items.Add(name);
@@ -63,6 +66,7 @@ public sealed class ScriptLayerContext
     private ScriptLayerContext(ScriptLayerContext from, RenderPlanOptions options)
     {
         Slice = from.Slice;
+        Model = from.Model;
         _origin = from._origin;
         _named = from._named;
         _effects = from._effects;
@@ -72,6 +76,12 @@ public sealed class ScriptLayerContext
 
     /// <summary>효과 원본의 9-slice 테두리(<c>ctx.slice</c>, px). 없거나 원본 크기에 맞지 않으면 null.</summary>
     public SpriteBorder? Slice { get; }
+
+    /// <summary>
+    /// 효과가 붙은 레이어가 3D 오브젝트 레이어면 그 모델·이 프레임의 변형·그림 크기(<c>transform</c>을 선언한 스크립트가 모델을 다시 그릴 때 —
+    /// <see cref="LayerEffects.Apply(PixelImage, IReadOnlyList{LayerEffect}, Rectangle)"/>). 아니면(자손까지 합친 그림 포함) null.
+    /// </summary>
+    public ScriptModelLayer? Model { get; }
 
     /// <summary>담은 내용(테두리·고른 레이어의 셀과 효과·효과 이름) 열쇠 — 이 내용이 바뀌면 이 레이어 효과 결과의 캐시 열쇠도 바뀐다.</summary>
     internal CacheKey Key { get; }
@@ -97,6 +107,12 @@ public sealed class ScriptLayerContext
     /// <summary>고른 이름 <paramref name="name"/>의 레이어에서 이 프레임에 켜진 효과 이름. 없으면 빈 목록.</summary>
     internal IReadOnlyList<string> EffectsByName(string name) => _effects.TryGetValue(name, out var names) ? names : [];
 }
+
+/// <summary>
+/// 3D 오브젝트 레이어의 모델 <see cref="Object"/>, 그리는 프레임의 변형 <see cref="Pose"/>, 셀 크기 <see cref="Size"/>.
+/// <see cref="CelIsRender"/>: 셀이 이 모델을 <see cref="Pose"/>로 그린 그림인지 — 아니면(효과 미리보기의 3D 병아리) 변형이 그대로여도 모델을 다시 그린다.
+/// </summary>
+public sealed record ScriptModelLayer(ModelObject Object, ModelTransform Pose, Size Size, bool CelIsRender = true);
 
 /// <summary>
 /// 스크립트가 보는 고른 레이어 하나(순서표를 만들 때 담음): 효과 없는 원본(일반·부위 셀과 그 캔버스 자리, 그룹이면 부위 합성 순서표)과

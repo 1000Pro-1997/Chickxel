@@ -59,6 +59,12 @@ public sealed class PreviewSceneRender
         _placement = (placement ?? PreviewPlacement.None).For(end is not null);
         (_project, _chickLayer) = Build();
         _project.SetLayerEffects(_scene.ChickIndex, [.. effects.Select(effect => effect with { Frames = null })]);
+        // 3D 변형 효과는 병아리를 3D로 만든 모델에 입힌다(3D 오브젝트 레이어처럼 — PreviewChickModel)
+        if (PreviewChickModel.Wanted(effects))
+        {
+            var chickLayer = _chickLayer;
+            _project.ModelStandIn = (layer, cel) => ReferenceEquals(layer, chickLayer) ? PreviewChickModel.For(cel) : null;
+        }
         _project.History.Clear();
     }
 
@@ -115,6 +121,8 @@ public sealed class PreviewSceneRender
         var watch = Stopwatch.StartNew();
         try
         {
+            // 3D 병아리에 입히는 변형은 렌더 앞에서 모델을 다시 그리며 오류를 삼키므로 여기서 한 번 돌려 본다
+            if (program.HasTransform && drawn.Layers?.Model is { } model) program.Transform(model.Pose, context, values, is3d: true, cancel);
             program.Render(image, new Rectangle(padding.Left, padding.Top, width, height), context, values, cancel);
             return new ScriptProbeResult(null, watch.Elapsed);
         }

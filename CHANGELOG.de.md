@@ -2,6 +2,50 @@
 
 Dies ist eine Übersetzung von CHANGELOG.md (englisches Original) mit denselben Versionsüberschriften.
 
+## v1.14.165 (2026-12-05)
+
+### Skripteffekte können 3D-Objektebenen drehen und skalieren
+- Ein Skripteffekt kann `transform(t, ctx, s)` deklarieren, um Rotation, Skalierung und Position einer 3D-Objektebene für jedes Frame zu ändern; das Modell wird vor den anderen Effekten in dieser Pose neu gezeichnet, sodass ein sich drehendes oder pulsierendes 3D-Objekt keine Keys braucht.
+- Auf anderen Ebenen behandelt derselbe Effekt das Bild als flache Karte: Skalierung X/Y und Rotation werden um den Pivot angewendet (Drehen um Y staucht und spiegelt es), Position und Skalierung Z werden ignoriert.
+- Ein Effekt mit `transform` braucht kein `render` und bekommt beim Veröffentlichen immer das Tag `3d`. Die KI-Effektanleitung und die Codevervollständigung kennen die neue Funktion.
+- Vorschauen eines Effekts mit `transform` (Effect Maker, Effektbox, Pakete) drehen ein 3D-Küken: das Vorschauküken ohne braunen Umriss, abgerundet und so tief wie breit, sodass beim Drehen seine Seiten zu sehen sind.
+
+### Skalierungsgriffe im Transformationsmodus
+- Zellentransformation und Ganze Ebene transformieren zeigen statt der Markierung für den Drehpunkt jetzt dieselben Griffe wie das Skalierwerkzeug der Animationsbühne: Quadrate an den Enden des roten X- und des grünen Y-Balkens und ein weißes Quadrat in der Mitte.
+- Ziehe am X- oder Y-Quadrat, um nur diese Achse zu skalieren (mit Umschalt beide), oder am mittleren Quadrat, um gleichmäßig zu skalieren.
+- Den Drehpunkt verschiebst du mit Alt und Ziehen am mittleren Quadrat; ein Doppelklick auf das mittlere Quadrat setzt ihn zurück.
+
+### Canvas-Größe einer 3D-Ebene ändern behält die Objektgröße
+- Ist eine 3D-Objektebene ausgewählt, verhält sich das Ändern ihres Bereichs mit Canvas-Größe (Strg+Alt+C) jetzt wie bei anderen Ebenen.
+- Wird nur der Rand vergrößert oder verkleinert, bleiben Pixelgröße und Position des Objekts gleich; wird das Bild mitgestreckt oder -gestaucht, wird das Objekt entsprechend größer oder kleiner.
+- Früher wuchs das Modell mit, wenn der Bereich vergrößert wurde.
+
+### KI-Effekte kommen immer in allen App-Sprachen
+- Wenn die KI einen Effekt schreibt oder bearbeitet, fügt sie Name, Beschreibung und Einstellungsnamen jetzt immer in allen App-Sprachen hinzu, nicht nur auf Englisch.
+- Die eingebauten Effekte, Formstift-Sets und Verläufe sowie die offiziellen Pakete im Online-Store zeigen ihre Namen, Beschreibungen und Einstellungsnamen jetzt in allen App-Sprachen.
+- Wenn die KI einen Effekt schreibt oder prüft, erfährt sie, welche Sprachen noch fehlen, und die Prüfung schlägt fehl, bis alle App-Sprachen ausgefüllt sind.
+
+### Pfad-folgen-Effekte funktionieren auf 3D- und Teilebenen
+- Auf einer Teil- oder 3D-Objektebene sieht und zeichnet ein Effekt, der eine andere Ebene liest (etwa einem Pfad folgen), jetzt wie auf einer normalen Ebene die ganze Leinwand statt nur den Bereich der Ebene samt Rand.
+
+### Animations-Inspektor zeigt lokale oder globale Werte
+- Die Gruppen Position, Rotation sowie Skalierung und Deckkraft im Animations-Inspektor haben oben je eine Schaltfläche Lokal/Global. Global zeigt und bearbeitet Werte im Szenenraum, einschließlich Position, Rotation, Skalierung und Deckkraft des Elternteils; Lokal zeigt wie bisher die Werte relativ zum Elternteil.
+- Keys speichern weiterhin Werte relativ zum Elternteil. Bei einem gedrehten Elternteil kann das Ändern einer globalen Achse auch die anderen lokalen Achsen ändern.
+- Das Feld für den Additionsbetrag und die Plus-Schaltfläche neben jedem Positions- und Rotationswert wurden entfernt.
+
+### Neue Animationen starten ohne Perspektive
+- Eine neue Animationsszene startet mit ausgeschalteter Perspektive der Kamera, sodass Z nur die Zeichenreihenfolge bestimmt. In der Gruppe Szene lässt sie sich einschalten.
+- Gespeicherte Animationen behalten die Einstellung, mit der sie gespeichert wurden.
+
+### Export-Schaltflächen für Unity und Godot in der unteren Leiste
+- Nach Unity… und Nach Godot… sitzen jetzt am rechten Ende der unteren Animationsleiste statt in einer eigenen Inspektor-Gruppe.
+- Fahre mit der Maus über eine der Schaltflächen, um zu sehen, was der Export enthält.
+
+### Als Bild rendern behält die Pixel 1:1
+- Neue Animationen rendern mit Skalierung 1, sodass ein Bild mit Skalierung 1 in seiner ursprünglichen Pixelgröße herauskommt. Skalierung 4 war der alte Standard.
+- Nicht gedrehte Bilder landen beim Rendern auf ganzen Pixeln, sodass ein zwischen Pixeln platziertes Bild nicht mehr verschwimmt und das Ergebnis nicht mehr um ein Pixel größer wird.
+- Kanten glätten ist bei neuen Animationen jetzt aus, sodass gerenderte Bilder scharfe Pixel ohne halbtransparente Ränder behalten.
+
 ## v1.14.164 (2026-12-04)
 
 ### Dateifenster unter macOS folgen der App-Sprache

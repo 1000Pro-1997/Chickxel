@@ -2336,6 +2336,7 @@
 <tr><td><code>settings</code></td><td>Ayar listesi (bkz. <a href="#screen-script-api-settings">ayar türleri</a>)</td></tr>
 <tr><td><code>gradients</code></td><td>Renk ayarlarının ilk gradyanları (isteğe bağlı). Aşağıdaki Gradyan yazma bölümüne bakın</td></tr>
 <tr><td><code>render(img, ctx, s)</code></td><td>Her kare için çağrılır; <code>img.data</code> verisini yerinde değiştirir</td></tr>
+<tr><td><code>transform(t, ctx, s)</code></td><td><a class="term" href="#model-layer">3D nesne katmanının</a> kare dönüşümünü (konum, döndürme, boyut) değiştirir. Varsa render yazılmayabilir (aşağıda 3D’de döndürme ve boyutlandırma)</td></tr>
 <tr><td><code>animated</code> · <code>motion</code> · <code>easing</code></td><td><code>animated: true</code> = zamanla değişir (hız ve tekrar ayarlarını ekler) · <code>motion: false</code> = hız ve tekrarı gizler · <code>easing</code> = ilk yumuşatma (<code>"Linear"</code>, <code>"EaseIn"</code>, <code>"EaseOut"</code>, <code>"EaseInOut"</code>)</td></tr>
 <tr><td><code>repeat</code> · <code>repeatCount</code> · <code>movePivot</code></td><td>Animasyonlu efektler için ilk değerler: tekrar modu Once, Loop veya PingPong (varsayılan Once) · tekrar sayısı 1–8 (varsayılan 1) · sonraki efektlerin merkezlerinin birlikte hareket edip etmeyeceği (varsayılan true)</td></tr>
 <tr><td><code>padding</code></td><td>Görüntünün dışına çizim için kenar boşluğu: <code>[left, top, right, bottom]</code> veya <code>padding(s, width, height) { … }</code> (aşağıdaki Görüntünün dışına çizme bölümüne bakın)</td></tr>
@@ -2373,6 +2374,36 @@
 <li>Erişim mesafesi ayarlara bağlıysa bunu <code>padding(s, width, height) { return [left, top, right, bottom]; }</code> ile hesaplayın. Aksi hâlde yalnızca ulaştığı mesafe kadar sabit bir değer verin.</li>
 <li>Padding kullanıldığında kaynak, <code>img</code> içinde (<code>ctx.source.x</code>, <code>ctx.source.y</code>) konumundan başlar. Kaynağa göreli konumları <code>ctx.source</code>, <code>ctx.center</code> veya <code>ctx.pivot</code> üzerinden ölçün.</li>
 </ul>
+<h4>3D’de döndürme ve boyutlandırma</h4>
+<p>Bir efektin <a href="#model-layer">3D nesne katmanını</a> döndürmesi ya da büyütmesi gerektiğinde kullanılır. Bildirime <code>transform(t, ctx, s)</code> yazıp <code>t</code> değerlerini değiştirince model o karenin yeni dönüşümüyle yeniden çizilir.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Ad</th><th>Anlamı</th></tr></thead>
+<tbody>
+<tr><td><code>t.position</code> · <code>t.rotation</code> · <code>t.scale</code></td><td>Her biri <code>{ x, y, z }</code>: konum dünya biriminde, döndürme derece, boyut çarpan olarak; o karenin değerleriyle başlar. <code>t</code> yerinde değiştirilir ya da aynı biçimde bir nesne döndürülür</td></tr>
+<tr><td><code>ctx</code></td><td>render’ın ctx’inden daha küçük bir nesne: <code>t</code>, <code>phase</code>, <code>progress</code>, <code>frame</code>, <code>step</code>, <code>span</code>, <code>rangeStart</code>, <code>rangeEnd</code>, <code>frameTag</code> (anlamları render’dakiyle aynı)</td></tr>
+<tr><td><code>ctx.is3d</code></td><td>3D nesne katmanında true</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>3D nesne katmanında model, efektin listedeki yeri ne olursa olsun tüm efektlerden önce bu dönüşümle yeniden çizilir. transform içeren birden çok efekt varsa liste sırasıyla art arda değiştirir. Efektin render’ı kendi yerinde çalışmaya devam eder.</li>
+<li>Diğer katmanlarda resim düz bir levha sayılır ve yalnızca önden görünen uygulanır: boyut X ve Y, döndürme Z (ekranda saat yönünün tersine), döndürme X ve Y (o eksende daralır, 90°’yi geçince ters döner). Konum ve boyut Z yok sayılır; merkez efektin pivotudur. Efektin yerinde, render’dan önce uygulanır.</li>
+<li>render yazılmayabilir. Döndürmek ya da büyütmek kaynağın dışına taşar; bu yüzden <code>padding</code> değerini geniş tutun.</li>
+<li><a href="#screen-effect-maker">Efekt Oluşturucu</a> önizlemesinde civciv, genişliği kadar kalın, yuvarlatılmış bir 3D model olarak çizilir (kahverengi dış çizgi olmadan); dönüştürünce yanları görünür.</li>
+<li><code>transform</code> kullanan efektlere yüklenirken <code>3d</code> etiketi kendiliğinden eklenir; kaldırılamaz ve 8 etikete dahildir.</li>
+</ul>
+<h4>Dönen 3D nesne</h4>
+<p><a class="term" href="#screen-effect-settings">Efekt aralığı</a> boyunca nesneyi Y ekseni etrafında ayarlanan tur sayısı kadar döndürür. render olmadığı için yalnızca dönüşüm değişir. 3D olmayan bir katmanda kart gibi daralıp ters döner.</p>
+<pre><code>effect({
+  name: "Dönme",
+  animated: true,
+  padding: [8, 8, 8, 8],
+  settings: [
+    { key: "turns", label: "Tur sayısı", type: "int", min: 1, max: 8, default: 1 },
+  ],
+  transform(t, ctx, s) {
+    t.rotation.y += ctx.progress * 360 * s.turns;
+  },
+});</code></pre>
 
 <h3 id="screen-script-api-settings">Betik API'si: ayar türleri</h3>
 <p><a class="term" href="#screen-effects-dialog">Efektler iletişim kutusunda</a> gösterilen alanları (sayılar, renkler, <a class="term" href="#screen-timeline">katmanlar</a>…) seçmek için başvuru. <code>settings</code> içindeki her öğe bir alandır; değerini render içinde <code>s.key</code> olarak okuyun.</p>
@@ -2506,6 +2537,7 @@
 <ul>
 <li>Kullanıcının katmanı seçmesi için bir <code>layer</code> ayarı ekleyin, ardından render içinde <code>ctx.layer("key")</code> (efektler olmadan), <code>ctx.layerWithEffects("key")</code> (efektlerle) veya <code>ctx.layerEffects("key")</code> (etkin efekt adları) ile okuyun. Bir katman, konumuna göre veya koda yazılmış bir adla okunamaz.</li>
 <li>Seçilen ada sahip en yakın katmanı (bu katman ve üst öğeleri hariç; gizli katmanlar dahil) img ile hizalanmış olarak alırsınız. Katman opaklığı uygulanmaz.</li>
+<li>Parça ya da 3D nesne gibi kendi boyutu olan bir katmanda da normal katmandaki gibi tüm tuvale bakar ve oraya kadar çizer. Bu yüzden seçilen katman bu katmanın boyutunun dışında kalsa bile kesilmez.</li>
 <li>Katman yoksa değer null olur; bu yüzden her zaman kontrol edin.</li>
 <li><code>ctx.layerWithEffects</code>, o katmanın diğer katmanları efektleriyle okuyan efektlerini atlar; böylece birbirini okuyan katmanlar asla döngüye girmez.</li>
 <li>Okunan katmanın piksellerini, efektlerini, adını veya sırasını ya da <a class="term" href="#tools-nine-slice">9-slice</a> kenarlığını değiştirmek hemen yeniden çizim yapar. Efekt Oluşturucu'da bunu bir <a href="#screen-effect-maker-scene">önizleme sahnesinde</a> önizlersiniz; yayımlamak <code>layer-reference</code> etiketini ekler.</li>
@@ -2723,7 +2755,7 @@
 <li><strong>Yükle…</strong>: kaydeder ve denetim geçerse <a href="#screen-asset-publish">Çevrimiçi yayımla</a> penceresini açar. Kısa açıklama ve <a class="term" href="#screen-tags">etiketler</a> efektin değerleriyle başlar; önizleme otomatik oluşturulur.</li>
 <li>Denetim başarısız olursa sorunları görmek için durum düğmesini açmanız söylenir.</li>
 <li>Boyut sınırını aşan yayımlanmış bir önizlemede kareler ikişer birleştirilir.</li>
-<li>Diğer <a class="term" href="#screen-timeline">katmanları</a> okuyan efektler her zaman <code>layer-reference</code> etiketini, diğer kareleri okuyan efektler ise <code>frame-reference</code> etiketini alır.</li>
+<li>Diğer <a class="term" href="#screen-timeline">katmanları</a> okuyan efektler her zaman <code>layer-reference</code> etiketini, diğer kareleri okuyan efektler ise <code>frame-reference</code> etiketini alır. <code>transform</code> kullananlara <code>3d</code> eklenir.</li>
 <li><code>ctx.movePivot</code> kullanmak <code>pivot-move</code> etiketini ekler. Bu etiket kaldırılamaz ve 8 etiket sınırına dahildir.</li>
 </ul>
 <h4>Kurallar penceresi</h4>
@@ -2961,7 +2993,7 @@
 <h4>Denetimler ve etiketler</h4>
 <ul>
 <li>Başlıca hatalar: hatalı paket kimliği, sürüm, ad, açıklama, dil ayarları veya etiket biçimi; liste önizlemesinin olmaması; başka bir paketle çakışan ad; daha önce yayımlanmış bir sürümden yüksek olmayan sürüm. Uyarı: etiket yok.</li>
-<li>Başka <a class="term" href="#screen-timeline">katmanları</a> okuyan efektler otomatik olarak <code>layer-reference</code> etiketini, başka <a class="term" href="#screen-timeline">kareleri</a> okuyan efektler <code>frame-reference</code> etiketini, <code>ctx.movePivot</code> kullanan efektler ise <code>pivot-move</code> etiketini alır. Bu etiketler kaldırılamaz ve 8 etiket sınırına dahildir; yer yoksa bir hata başka bir etiketi kaldırmanızı ister.</li>
+<li>Başka <a class="term" href="#screen-timeline">katmanları</a> okuyan efektler otomatik olarak <code>layer-reference</code> etiketini, başka <a class="term" href="#screen-timeline">kareleri</a> okuyan efektler <code>frame-reference</code> etiketini, <code>ctx.movePivot</code> kullanan efektler <code>pivot-move</code> etiketini, <code>transform</code> bildiren efektler ise <code>3d</code> etiketini alır. Bu etiketler kaldırılamaz ve 8 etiket sınırına dahildir; yer yoksa bir hata başka bir etiketi kaldırmanızı ister.</li>
 <li>Sunucu paketi reddederse neden, denetimlerin sonunda 'Sunucu tarafından reddedildi: …' olarak görünür.</li>
 </ul>
 <h4>Bilmekte fayda var</h4>
@@ -3896,19 +3928,22 @@
 <p>Geçerli hücrenin seçimini (veya tüm piksellerini) tutamaklarla döndürün, ölçekleyin, taşıyın ve bozun. <span class="key" data-cmd="편집/변형(회전·크기)…"><kbd>Ctrl</kbd>+<kbd>T</kbd></span> kısayoluyla veya Düzen menüsündeki <strong>Dönüştür (döndür/boyut)…</strong> komutuyla açın.</p>
 <p>Uygulayana kadar her sürükleme orijinalden yeniden çizilir, böylece pikseller bulanıklaşmaz.</p>
 <h4>Kontroller</h4>
-<figure class="shot"><img src="../assets/guide/tools-transform.png" alt="Kafası seçilip 18 derece döndürülmüş dönüştürme modu (mavi kutu) ve araç seçenekleri" width="936" height="671" loading="lazy"><figcaption>① İç kısım (taşıma) · ② Kare tutamak (boyut) · ③ Kenarın hemen dışı (döndürme) · ④ Döndürme merkezi · ⑤ Uygula · ⑥ İptal · ⑦ Açı, genişlik/yükseklik %, merkez X/Y · ⑧ Kutu genişliği × yüksekliği + zincir · ⑨ Çevir · ⑩ Yeniden örnekleme</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/tools-transform.png" alt="Kafası seçilip 18 derece döndürülmüş dönüştürme modu (mavi kutu) ve araç seçenekleri" width="936" height="671" loading="lazy"><figcaption>① İç kısım (taşıma) · ② Kare tutamak (boyut) · ③ Kenarın hemen dışı (döndürme) · ④ Döndürme merkezindeki ölçek tutamağı (X, Y ve orta kare) · ⑤ Uygula · ⑥ İptal · ⑦ Açı, genişlik/yükseklik %, merkez X/Y · ⑧ Kutu genişliği × yüksekliği + zincir · ⑨ Çevir · ⑩ Yeniden örnekleme</figcaption></figure>
 <div class="table-wrap"><table>
 <thead><tr><th>İşlem</th><th>Sonuç</th></tr></thead>
 <tbody>
 <tr><td>① İçeride sürükleme, ok tuşları</td><td>Taşır (<kbd>Shift</kbd>+ok tuşları = 8px).</td></tr>
 <tr><td>② <a class="term" href="#screen-timeline">Kare</a> tutamağı sürükleme</td><td>Yeniden boyutlandırır (<kbd>Shift</kbd> = oranı koru, <kbd>Alt</kbd> = merkezden). Karşı kenarı geçecek şekilde sürüklemek çevirir.</td></tr>
 <tr><td>③ Kenarın hemen dışından sürükleme</td><td>Döndürme merkezi etrafında döndürür (<kbd>Shift</kbd> = 15° adımlar).</td></tr>
-<tr><td>④ Döndürme merkezini sürükleme / çift tıklama</td><td>Döndürme merkezini yarım piksel adımlarla taşır / kutunun ortasına sıfırlar.</td></tr>
+<tr><td>④ Kırmızı X veya yeşil Y çubuğunun ucundaki kareyi sürükleme</td><td>Yalnızca o eksende ölçekler; bir çubuk boyu dışarı sürüklemek boyutu iki katına çıkarır (<kbd>Shift</kbd> = iki yön birlikte). Döndürme merkezi yerinde kalır.</td></tr>
+<tr><td>④ Beyaz orta kareyi sürükleme</td><td>İki yönde eşit ölçekler (sağa veya yukarı sürüklemek büyütür). Döndürme merkezi yerinde kalır.</td></tr>
+<tr><td>④ <kbd>Alt</kbd>+orta kareyi sürükleme / orta kareye çift tıklama</td><td>Döndürme merkezini yarım piksel adımlarla taşır / kutunun ortasına sıfırlar.</td></tr>
 <tr><td><span class="key" data-cmd="편집/선택 내려놓기"><kbd>Enter</kbd></span> veya ⑤ <strong>Uygula</strong></td><td>Uygular (tek geri alma adımı)</td></tr>
 <tr><td><span class="key" data-cmd="편집/선택 해제(캔버스)"><kbd>Esc</kbd></span>, <span class="key" data-cmd="편집/실행취소"><kbd>Ctrl</kbd>+<kbd>Z</kbd></span> veya ⑥ <strong>İptal</strong></td><td>Dönüştürmeden önceki hâle döner</td></tr>
 </tbody>
 </table></div>
 <ul>
+<li>④ Ölçek tutamağı, <a href="#animation-stage">animasyon sahnesindeki</a> Ölçekle aracıyla aynı görünür. Döndürme merkezinde durur ve çubukları kutuyla birlikte döner. Farenin üzerindeki tutamaç sarıya döner.</li>
 <li>Sürükleme sırasında <kbd>Ctrl</kbd>, <kbd>Alt</kbd> veya <kbd>Shift</kbd> tuşuna basmak ya da bırakmak hemen etkili olur.</li>
 <li>Döndürme merkezi, geçerli katmanın bu karedeki <a href="#tools-pivot">pivotunda</a> başlar. Onu taşımak <a class="term" href="#tools-pivot">pivotu</a> değiştirmez.</li>
 <li>Araç değiştirmek, kaydetmek veya başka bir işlem yapmak önce dönüştürmeyi uygular. Önizleme <a class="term" href="#screen-layer-effects">katman efektleri</a> olmadan gösterilir.</li>
@@ -4057,7 +4092,8 @@
 <tr><td>İçeride sürükleme, ok tuşları</td><td>Tüm karelerin çizimini birlikte taşır (<kbd>Shift</kbd>+ok tuşları = 8px).</td></tr>
 <tr><td>① <a class="term" href="#screen-timeline">Kare</a> tutamağı sürükleme</td><td>Yeniden boyutlandırır (<kbd>Shift</kbd> = oranı koru, <kbd>Alt</kbd> = merkezden, <kbd>Ctrl</kbd> = serbest bozma).</td></tr>
 <tr><td>Kenarın hemen dışından sürükleme</td><td>Döndürür (<kbd>Shift</kbd> = 15° adımlar). Her kare kendi <a class="term" href="#tools-pivot">pivotu</a> etrafında döner.</td></tr>
-<tr><td><a class="term" href="#tools-transform">Döndürme merkezini</a> sürükleme</td><td>Tüm karelerin döndürme merkezini aynı miktarda taşır.</td></tr>
+<tr><td>Döndürme merkezindeki X, Y veya orta kareyi sürükleme</td><td><a href="#tools-transform">Dönüştürme modundaki</a> gibi X veya Y karesi yalnızca o ekseni, orta kare ise eşit ölçekler. Tüm kareler aynı oranda değişir.</td></tr>
+<tr><td><kbd>Alt</kbd>+orta kareyi sürükleme</td><td>Tüm karelerin <a class="term" href="#tools-transform">döndürme merkezini</a> aynı miktarda taşır.</td></tr>
 <tr><td>Sağ tıklama, sağ sürükleme</td><td><a href="#tools-transform">Dönüştürme modundakiyle</a> aynı (menü, yalnızca çizimi taşıma, kutunun ortası etrafında döndürme, ① tutamak kenar payları).</td></tr>
 <tr><td><a class="term" href="#screen-timeline">Zaman çizelgesinde</a> başka bir kareye tıklama</td><td>Aynı katmandaysa mod devam eder ve o kareyi gösterir. Başka bir <a class="term" href="#screen-timeline">katman</a> seçmek uygulamadan iptal eder.</td></tr>
 <tr><td><span class="key" data-cmd="편집/선택 내려놓기"><kbd>Enter</kbd></span> / <span class="key" data-cmd="편집/선택 해제(캔버스)"><kbd>Esc</kbd></span></td><td>Uygula / iptal</td></tr>
@@ -4839,7 +4875,7 @@
 
 <h3 id="animation-screen">Ekran düzeni</h3>
 <p>Çizdiğiniz resimleri hareket ettirmek istediğinizde <a class="term" href="#screen-top-bar">üst çubuktaki</a> <strong><span class="nolink">Animasyon</span></strong> sekmesine tıklayın. Tüm pencere animasyon ekranına geçer; çizime dönmek için <strong><span class="nolink">Çiz</span></strong> sekmesine tıklayın. Diğer sekmelere bakarken animasyon olduğu gibi kalır.</p>
-<figure class="shot"><img src="../assets/guide/animation-screen.png" alt="Animasyon sekmesi: solda Dosyalar/Açık belgeler içe aktarma bölmesi ve Character altında Legs, Body, Head, Gear altında Weapon bulunan nesne listesi; ortada dikey araç çubuğu, seçenek çubuğu ve kılıç tutan kurt kulaklı maceracının sahnesi, altında oynatma çubuğu ve anahtarlı zaman çizelgesi; sağda Weapon nesnesinin adı, üst öğesi, konumu, döndürmesi, ölçeği, pivotu ve sahne ayarlarını gösteren denetçi; altta Yeni, Aç ve Kaydet düğmeleri" width="1600" height="932" loading="lazy"><figcaption>① Animasyon sekmesi · ② İçe aktarma bölmesi · ③ Nesne hiyerarşisi · ④ Sahne araç çubuğu · ⑤ Seçenek çubuğu · ⑥ Sahne · ⑦ Oynatma çubuğu · ⑧ Zaman çizelgesi · ⑨ Denetçi · ⑩ Dosya düğmeleri</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/animation-screen.png" alt="Animasyon sekmesi: solda Dosyalar/Açık belgeler içe aktarma bölmesi ve Character altında Legs, Body, Head, Gear altında Weapon bulunan nesne listesi; ortada dikey araç çubuğu, seçenek çubuğu ve kılıç tutan kurt kulaklı maceracının sahnesi, altında oynatma çubuğu ve anahtarlı zaman çizelgesi; sağda Weapon nesnesinin adı, üst öğesi, konumu, döndürmesi, ölçeği, pivotu ve sahne ayarlarını gösteren denetçi; altta Yeni, Aç ve Kaydet düğmeleri; sağ altta Unity'ye… ve Godot'ya… düğmeleri" width="1600" height="932" loading="lazy"><figcaption>① Animasyon sekmesi · ② İçe aktarma bölmesi · ③ Nesne hiyerarşisi · ④ Sahne araç çubuğu · ⑤ Seçenek çubuğu · ⑥ Sahne · ⑦ Oynatma çubuğu · ⑧ Zaman çizelgesi · ⑨ Denetçi · ⑩ Dosya düğmeleri</figcaption></figure>
 <ul class="marks">
 <li>① <strong><span class="nolink">Animasyon</span></strong> sekmesi: bulunduğunuz sekmenin arka planı açık renklidir ve altında mavi bir çizgi vardır. Adın ardındaki “(beta)”, özelliğin hâlâ geliştirilmekte olduğunu gösterir.</li>
 <li>② İçe aktarma bölmesi: nesne olarak eklenecek dosyaları veya açık belgeleri seçin (bkz. <a href="#animation-add">Resim ekleme</a>).</li>
@@ -4849,8 +4885,8 @@
 <li>⑥ Sahne: nesneler geçerli karedeki hâlleriyle görünür; seçili nesneyi taşımak için sürükleyin.</li>
 <li>⑦ Oynatma çubuğu: <a class="term" href="#screen-timeline">kareleri</a> oynatma ve kare kare ilerleme, FPS, <a class="term" href="#animation-graph">grafik görünümü</a> ve <span class="nolink">zaman çizelgesini</span> genişletme (bkz. <a href="#animation-playback">Oynatma çubuğu ve uzunluk</a>).</li>
 <li>⑧ <span class="nolink">Zaman çizelgesi</span>: anahtarlar her nesne ve değer için kendi karelerinde görünür (bkz. <a href="#animation-timeline">Animasyon zaman çizelgesi</a>).</li>
-<li>⑨ Denetçi: seçili nesnenin değerleri ve anahtar düğmeleri; altında sahne ayarları, motora dışa aktarma ve işleme bulunur (bkz. <a href="#animation-keys">Anahtarlar ve denetçi</a> ile <a href="#animation-export">Dışa aktarma</a>).</li>
-<li>⑩ <strong><span class="nolink">Yeni</span></strong> · <strong><span class="nolink">Aç…</span></strong> · <strong><span class="nolink">Kaydet…</span></strong> · <strong><span class="nolink">Farklı kaydet…</span></strong>: animasyon dosyalarıyla çalışın (aşağıdaki “Dosyalar” bölümüne bakın).</li>
+<li>⑨ Denetçi: seçili nesnenin değerleri ve anahtar düğmeleri; altında sahne ayarları ve işleme bulunur (bkz. <a href="#animation-keys">Anahtarlar ve denetçi</a> ile <a href="#animation-export">Dışa aktarma</a>).</li>
+<li>⑩ <strong><span class="nolink">Yeni</span></strong> · <strong><span class="nolink">Aç…</span></strong> · <strong><span class="nolink">Kaydet…</span></strong> · <strong><span class="nolink">Farklı kaydet…</span></strong>: animasyon dosyalarıyla çalışın (aşağıdaki “Dosyalar” bölümüne bakın). Düğme satırının sağ ucundaki <strong><span class="nolink">Unity&#x27;ye…</span></strong> · <strong><span class="nolink">Godot&#x27;ya…</span></strong> bir oyun motoruna dışa aktarır (bkz. <a href="#animation-export">Dışa aktarma</a>).</li>
 </ul>
 <h4>Sahne</h4>
 <p>Sahnede <a class="term" href="#screen-canvas">tuval</a> yoktur: ızgaralı, başlangıç noktasından geçen kırmızı X ekseni ve yeşil Y ekseni olan sonsuz bir zemin vardır. Seçili nesne mavi bir dış çizgi, alt öğeleri ise soluk bir dış çizgi alır; böylece hangi resimlerin birlikte hareket ettiğini görebilirsiniz. Sahnenin altındaki bir satır, geçerli aracın nasıl kullanılacağını gösterir.</p>
@@ -4924,7 +4960,7 @@
 
 <h3 id="animation-keys">Anahtarlar ve denetçi</h3>
 <p>Sağdaki denetçi, seçili nesnenin değerlerini gösterir ve düzenler. Bir değeri değiştirmek geçerli karede bir anahtar <a class="term" href="#screen-timeline">kare</a> (anahtar) oluşturur; anahtarlar arasındaki hareket otomatik olarak doldurulur.</p>
-<figure class="shot"><img src="../assets/guide/animation-keys.png" alt="Weapon'ın denetçisi: Nesne kutusu (ad, üst öğe Gear, görünür), her birinde değer, elmas anahtar düğmesi, ekleme miktarı ve ekle düğmesi bulunan konum X/Y/Z ve dönüş X/Y/Z satırları, dönüş Z'de dolu bir elmas, ölçek ve opaklık kutusu, Animasyon kutusu (Oynat, Sonunda, Hız) ve X/Y ile Merkez ve Alt orta düğmelerinin bulunduğu pivot ve resim kutusu" width="324" height="755" loading="lazy"><figcaption>① Anahtar elması · ② Ekleme miktarı ve ekle düğmesi · ③ Üst öğe · ④ Pivot düğmeleri</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/animation-keys.png" alt="Weapon'ın denetçisi: Nesne kutusu (ad, üst öğe Gear, görünür); her birinin üstünde Yerel düğmesi, satırlarında değer ve elmas anahtar düğmesi bulunan konum, dönüş ve ölçek-opaklık kutuları; dönüş Z'de dolu bir elmas; Animasyon kutusu (Oynat, Sonunda, Hız) ve X/Y ile Merkez ve Alt orta düğmelerinin bulunduğu pivot ve resim kutusu" width="324" height="840" loading="lazy"><figcaption>① Anahtar elması · ② Yerel/Genel · ③ Üst öğe · ④ Pivot düğmeleri</figcaption></figure>
 <h4>Canlandırılan değerler</h4>
 <div class="table-wrap"><table>
 <thead><tr><th>Değer</th><th>Anlamı</th></tr></thead>
@@ -4935,15 +4971,20 @@
 <tr><td class="nolink">Opaklık</td><td>%0–100; üst öğenin opaklığıyla çarpılır.</td></tr>
 </tbody>
 </table></div>
-<p>Sahne ayarlarında perspektif kamera açıksa büyük Z daha büyük görünür ve X/Y dönüşü perspektif kazanır. Perspektif kapalıyken Z yalnızca çizim sırasını belirler (bkz. <a href="#animation-export">Sahne ayarları</a>).</p>
+<p>Sahne ayarlarında perspektif kamera açıksa büyük Z daha büyük görünür ve X/Y dönüşü perspektif kazanır. Perspektif kapalıyken Z yalnızca çizim sırasını belirler (bkz. <a href="#animation-export">Sahne ayarları</a>). Yeni sahneler perspektif kapalı olarak başlar.</p>
 <h4>Anahtarlar ne zaman oluşturulur</h4>
 <p>Kayıt düğmesi yoktur (sanki Unity'nin kayıt modu hep açıkmış gibi). Bir değeri sahne aracıyla sürükleyerek ya da denetçide bir sayıyı düzenleyerek değiştirdiğinizde geçerli karede bir anahtar oluşturulur. Yani başka bir kareye geçip nesneyi yeniden taşımak veya döndürmek oraya bir anahtar ekler.</p>
 <p>Hiç anahtarı olmayan bir değeri 0 dışındaki bir karede değiştirdiğinizde, eski değerle 0. kareye de bir anahtar eklenir; böylece değer baştan o kareye kadar kademeli olarak değişir.</p>
 <ul class="marks">
 <li>① Bir değerin yanındaki elmas onun anahtar düğmesidir: dolu mavi = geçerli karede anahtar var, mavi dış çizgi = yalnızca diğer karelerde anahtar var, soluk dış çizgi = anahtar yok. Geçerli değerle bu kareye anahtar eklemek ya da oradaki anahtarı kaldırmak için tıklayın.</li>
-<li>② Konum ve dönüş satırlarındaki ekleme miktarı kutusu (konum için 1, dönüş için 15° ile başlar; negatif değer çıkarır) ve ekle düğmesi: bu miktarı geçerli değere ekler ve geçerli karede anahtarlar.</li>
 </ul>
 <p>Seçili nesnenin tüm değerlerine geçerli karede anahtar eklemek için <kbd>K</kbd> tuşuna basın.</p>
+<h4>Yerel ve genel değerler</h4>
+<ul class="marks">
+<li>② <strong><span class="nolink">Yerel</span></strong> · <strong><span class="nolink">Genel</span></strong>: <strong><span class="nolink">Konum</span></strong>, <strong><span class="nolink">Dönüş</span></strong> ve <strong><span class="nolink">Ölçek ve opaklık</span></strong> gruplarının en üstündeki düğme, o grubun sayı kutularının hangi değerleri gösterip düzenleyeceğini değiştirir. Simgesi sahnedeki <a href="#animation-stage">tutamaç uzayı</a> düğmesiyle aynıdır (kutu = yerel, dünya = genel). Her grup kendi seçimini ayrı tutar; uygulama yeniden açıldığında da korunur.</li>
+</ul>
+<p>Yerel, anahtarlara yazılan değerin kendisidir; yani üst öğeye göredir. Genel ise üst öğelerin konum, dönüş, ölçek ve opaklığı eklenmiş, sahneye göre değerdir. Ölçek üst öğelerin ölçeğiyle çarpılır (dönmüş bir üst öğenin yol açtığı eğiklik hariç); opaklık da üst öğelerin opaklığıyla çarpıldığından üst öğeden daha opak yapılamaz. Üst öğe yoksa iki değer aynıdır.</p>
+<p>Genel modda düzenleseniz de anahtarlara üst öğeye göre değer yazılır. Bu yüzden üst öğe dönmüşse genel değerin tek bir eksenini değiştirmek diğer yerel eksenleri de değiştirebilir ve değişen her değer için geçerli karede bir anahtar oluşur.</p>
 <h4>Üst öğe ve pivot</h4>
 <ul class="marks">
 <li>③ <strong>Üst öğe</strong>: konumu, dönüşü ve ölçeği o üst öğeye göre yapmak için nesneyi başka bir nesneye bağlayın (konum 0, 0 = üst öğenin pivotu); tıpkı bir kolu gövdeye bağlamak gibi. Bir nesnenin kendi alt soyları onun üst öğesi olamaz; üst öğeyi değiştirmek nesneyi ekranda yerinde tutar.</li>
@@ -5146,8 +5187,8 @@
 <p>Uzatmak için sonun ötesine geçip bir değeri değiştirerek anahtar ekleyin; kısaltmak için son anahtarı silin veya daha öne taşıyın.</p>
 
 <h3 id="animation-export">Dışa aktarma ve sahne ayarları</h3>
-<p>Bitmiş animasyonu oyun motoru dosyaları olarak dışa aktarmak veya karelere işlemek için bunları kullanın. Sahne ayarlarıyla birlikte denetçinin altında (hiçbir nesne seçili değilse üstünde) yer alırlar.</p>
-<figure class="shot"><img src="../assets/guide/animation-export.png" alt="Hiçbir nesne seçili değilken denetçi: Sahne kutusu (birim başına piksel 16, arka plan yok, kamera perspektifi 400), Oyun motoruna dışa aktar kutusu (Unity'ye… ve Godot'ya… düğmeleri) ve Görüntüye işle kutusu (ölçek 4, Kenarları yumuşat, 12 fps'de 25 kare hakkında bir not ve Yeni sekme olarak aç)" width="320" height="340" loading="lazy"><figcaption>① Sahne · ② Oyun motoruna dışa aktar · ③ Görüntüye işle</figcaption></figure>
+<p>Bitmiş animasyonu oyun motoru dosyaları olarak dışa aktarmak veya karelere işlemek için bunları kullanın. Oyun motoruna dışa aktarma düğmeleri alttaki düğme satırının sağındadır; işleme ise sahne ayarlarıyla birlikte denetçinin altında (hiçbir nesne seçili değilse üstünde) yer alır.</p>
+<figure class="shot"><img src="../assets/guide/animation-export.png" alt="Hiçbir nesne seçili değilken denetçi ve alttaki düğme satırının sağ ucu: Sahne kutusu (birim başına piksel 16, arka plan yok, kamera perspektifi kapalı ve soluk 400 uzaklığı), Görüntüye işle kutusu (ölçek 1, Kenarları yumuşat kapalı, 12 fps'de 25 kare hakkında bir not ve Yeni sekme olarak aç) ve düğme satırındaki Unity'ye… ve Godot'ya… düğmeleri" width="322" height="516" loading="lazy"><figcaption>① Sahne · ② Oyun motoruna dışa aktar (düğme satırının sağında) · ③ Görüntüye işle</figcaption></figure>
 <h4>Sahne ayarları</h4>
 <ul class="marks">
 <li>① <strong>Sahne</strong>: tüm sahnenin ayarları.</li>
@@ -5157,12 +5198,12 @@
 <tbody>
 <tr><td class="nolink">Birim başına piksel</td><td>Oyun motoruna dışa aktarırken kaç görüntü pikselinin bir birim oluşturacağı (Pixels Per Unit). İlk eklediğiniz Chickxel belgesinden ayarlanır.</td></tr>
 <tr><td class="nolink">Arka plan</td><td>Sahnenin zemin rengi. Bir renk seçmek için tıklayın; saydama dönmek için alfayı 0 yapın.</td></tr>
-<tr><td class="nolink">Kamera</td><td><strong>Perspektif</strong> açıkken yakındaki nesneler (daha büyük Z) daha büyük görünür ve X/Y döndürmesi perspektif kazanır. Yanındaki kutu kamera uzaklığıdır (görüntü pikseli): küçük değer daha güçlü perspektif demektir ve Z değeri bunun ötesinde olan (kameranın arkasındaki) nesneler çizilmez. Kapalıyken Z yalnızca çizim sırasını belirler.</td></tr>
+<tr><td class="nolink">Kamera</td><td><strong>Perspektif</strong> açıkken yakındaki nesneler (daha büyük Z) daha büyük görünür ve X/Y döndürmesi perspektif kazanır. Yanındaki kutu kamera uzaklığıdır (görüntü pikseli): küçük değer daha güçlü perspektif demektir ve Z değeri bunun ötesinde olan (kameranın arkasındaki) nesneler çizilmez. Kapalıyken Z yalnızca çizim sırasını belirler. Yeni sahneler bu ayar kapalı olarak başlar.</td></tr>
 </tbody>
 </table></div>
 <h4>Oyun motoruna dışa aktarma</h4>
 <ul class="marks">
-<li>② <strong>Unity&#x27;ye…</strong> · <strong>Godot&#x27;ya…</strong>: bu sekmenin asıl kullanımı. Bir klasör seçin (ör. motor projesindeki bir çizim klasörü), dosyalar oraya oluşturulur. Dosyalar zaten varsa üzerine yazılıp yazılmayacağı sorulur ve motor içindeki bağlantılar bozulmasın diye Unity <code>.meta</code> guid'leri korunur.</li>
+<li>② <strong>Unity&#x27;ye…</strong> · <strong>Godot&#x27;ya…</strong>: alttaki düğme satırının sağındadır; bu sekmenin asıl kullanımı. Bir düğmenin üzerine gelince ne oluşturduğu araç ipucunda görünür. Bir klasör seçin (ör. motor projesindeki bir çizim klasörü), dosyalar oraya oluşturulur. Dosyalar zaten varsa üzerine yazılıp yazılmayacağı sorulur ve motor içindeki bağlantılar bozulmasın diye Unity <code>.meta</code> guid'leri korunur.</li>
 </ul>
 <ul>
 <li>Nesne ağacı olduğu gibi korunur (üst öğeler, alt öğeler ve çizim sırası).</li>
@@ -5185,11 +5226,12 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Öğe</th><th>Ne yapar</th></tr></thead>
 <tbody>
-<tr><td class="nolink">Ölçek</td><td>Bir görüntü pikselinin kaç piksele dönüşeceği (varsayılan 4). Daha büyük değer döndürülmüş pikselleri daha yumuşak tutar; 1'de döndürülmüş pikseller piksel ızgarasına geri oturur.</td></tr>
-<tr><td class="nolink">Kenarları yumuşat</td><td>Döndürülmüş resimlerin kenarlarını yumuşatmak için her pikseli 3×3 örnekler ve ortalamasını alır. Kapalı = keskin, yarı saydamlık olmadan.</td></tr>
+<tr><td class="nolink">Ölçek</td><td>Bir görüntü pikselinin kaç piksele dönüşeceği (yeni sahnelerde 1). Daha büyük değer döndürülmüş pikselleri daha yumuşak tutar; 1'de döndürülmüş pikseller piksel ızgarasına geri oturur.</td></tr>
+<tr><td class="nolink">Kenarları yumuşat</td><td>Döndürülmüş resimlerin kenarlarını yumuşatmak için her pikseli 3×3 örnekler ve ortalamasını alır. Kapalı = keskin, yarı saydamlık olmadan. Yeni sahnelerde kapalıdır.</td></tr>
 <tr><td class="nolink">Yeni sekmede aç</td><td>Her kareyi (bir ilerleme penceresiyle) işler, yeni bir <a class="term" href="#screen-tabs">belge sekmesi</a> olarak açar ve çizim ekranına geçer. GIF, PNG veya sprite sayfalarını <a href="#export">o belgeden</a> dışa aktarın.</td></tr>
 </tbody>
 </table></div>
+<p>Döndürülmemiş resimler resim piksel ızgarasına hizalanır; böylece yarım piksellik bir konumda olsalar bile bulanıklaşmaz veya bir piksel büyümezler. Sahne önizlemesi onları yine tam bulundukları yerde gösterir.</p>
 <p><a class="term" href="#screen-canvas">Tuval</a> olmadığından sonucun boyutu, resimlerin tüm karelerde ulaştığı alandır. İşlenecek bir şey yoksa veya sonuç çok büyük olacaksa size bildirilir.</p>
 </section>
 
@@ -5767,6 +5809,7 @@
 <li>Konumlu bir katman gibi kendi boyutu ve konumu vardır ve üst-<a class="term" href="#parts-concept">alt katman</a> ağacında yer alabilir. <a class="term" href="#parts-skins">Kaplama</a> eklenemez. Zaman çizelgesinde adının önünde mor bir küp simgesi olur ve satır arka planı açık mordur (animasyon hiyerarşi listesinde de aynı).</li>
 <li>Konum, dönüş ve ölçek her kare için ayrı tutulur; aradaki kareler doldurulmaz. Yeni boş kare, önceki karenin görünüşünü ve dönüşümünü devralır.</li>
 <li>3D nesne katmanına piksel çizilemez. Yalnızca piksel için olan menü öğeleri soluk görünür, çizim aracı kısayolları yalnızca bir uyarı gösterir. Çizmek için katmanı piksel katmanına dönüştürün (aşağıda).</li>
+<li>Katmanı seçip <a href="#tools-canvas-size">tuval boyutu modunda</a> (<span class="key" data-cmd="편집/캔버스 크기…"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd></span>) boyutunu değiştirince diğer katmanlar gibi davranır. Tutamağı sağ sürükleyip yalnızca kenar boşluğunu artırır ya da azaltırsanız nesne piksel boyutunu ve ekrandaki yerini korur; normal sürükleyip resimle birlikte uzatır ya da küçültürseniz nesne de o kadar büyür ya da küçülür. 3D olduğu için yatay ve dikey oranların ortalamasıyla eşit ölçeklenir. Belge <a class="term" href="#screen-canvas">tuval</a> boyutu resmi uzatıp küçülttüğünde de aynısı olur.</li>
 </ul>
 <h4>3D araçları</h4>
 <figure class="shot"><img src="../assets/guide/model-layer.png" alt="3D Taşı aracı seçili tuval: soldaki araç çubuğunda dört 3D araç, katmanın noktalı alanı ve civciv modelinin ortasındaki X, Y ve Z eksen okları 1-3 ile işaretli" width="551" height="332" loading="lazy"><figcaption>① 3D araçları · ② Katman alanı (noktalı) · ③ Eksen okları ve orta kare</figcaption></figure>
@@ -5803,7 +5846,7 @@
 <h4>Araç seçenekleri</h4>
 <figure class="shot"><img src="../assets/guide/model-layer-3.png" alt="Araç seçeneklerindeki 3D nesne (bu kare) grubu: Uygulanacak kareler, konum, dönüş, ölçek ve merkez sayıları, Işık modu, Sıfırla ve Önceki kareden, 3D ayarları düğmesi 10-14 ile işaretli" width="302" height="293" loading="lazy"><figcaption>⑩ Uygulanacak kareler · ⑪ Konum, Dönüş, Ölçek, Pivot · ⑫ Işık modu · ⑬ Sıfırla, Önceki kareden · ⑭ 3D ayarları…</figcaption></figure>
 <ul class="marks">
-<li>⑩ Sayıları düzenlediğinizde, <a class="term" href="#screen-canvas">tuvalde</a> bir 3D araçla sürüklediğinizde veya Sıfırla ya da Önceki kareden düğmesine bastığınızda değişen kareler (aşağıdaki tablo).</li>
+<li>⑩ Sayıları düzenlediğinizde, tuvalde bir 3D araçla sürüklediğinizde veya Sıfırla ya da Önceki kareden düğmesine bastığınızda değişen kareler (aşağıdaki tablo).</li>
 <li>⑪ Geçerli karenin konumu, dönüşü (derece) ve ölçeği (%) ile tüm karelerde ortak merkez (modelin ortasından uzaklığı). Düzenleyince hemen yeniden çizilir.</li>
 <li>⑫ Işığın nasıl kullanılacağı (aşağıdaki tablo). Değiştirmek tüm kareleri yeniden çizer.</li>
 <li>⑬ <strong>Sıfırla</strong> konumu, dönüşü ve ölçeği başlangıç değerlerine döndürür, <strong>Önceki kareden</strong> ise önceki karenin değerlerini alır (adım adım hareket ettirmek için kullanışlıdır).</li>

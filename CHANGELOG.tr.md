@@ -2,6 +2,50 @@
 
 Bu dosya, CHANGELOG.md dosyasının (İngilizce asıl metin) aynı sürüm başlıklarını kullanan çevirisidir.
 
+## v1.14.165 (2026-12-05)
+
+### Betik efektleri 3D nesne katmanlarını döndürüp ölçekleyebilir
+- Bir betik efekti `transform(t, ctx, s)` bildirerek bir 3D nesne katmanının dönüşünü, ölçeğini ve konumunu her karede değiştirebilir; model diğer efektlerden önce bu pozla yeniden çizilir, böylece dönen ya da nabız gibi atan bir 3D nesne anahtar gerektirmez.
+- Diğer katmanlarda aynı efekt resmi düz bir kart gibi ele alır: ölçek X/Y ve dönüş pivot etrafında uygulanır (Y etrafında döndürmek resmi daraltıp aynalar), konum ve ölçek Z yok sayılır.
+- `transform` içeren bir efektin `render`'a ihtiyacı yoktur ve yayımlanırken her zaman `3d` etiketini alır. Yapay zeka efekt rehberi ve kod tamamlama yeni işlevi tanır.
+- `transform` içeren bir efektin önizlemeleri (Efekt Oluşturucu, efekt kutusu, paketler) 3D bir civciv döndürür: önizleme civcivinin kahverengi dış çizgisi olmadan, yuvarlatılmış ve genişliği kadar derin hali; döndükçe yanları görünür.
+
+### Dönüştürme modunda ölçek tutamaçları
+- Hücre dönüştürme ve Tüm katmanı dönüştür artık dönüş merkezi işareti yerine animasyon sahnesindeki ölçek aracıyla aynı tutamaçları gösteriyor: kırmızı X çubuğu ile yeşil Y çubuğunun uçlarındaki kareler ve ortadaki beyaz kare.
+- Yalnızca o ekseni ölçeklemek için X veya Y karesini sürükleyin (Shift ile ikisi birden), eşit ölçeklemek için ortadaki kareyi sürükleyin.
+- Dönüş merkezini Alt ile ortadaki kareyi sürükleyerek taşıyın; sıfırlamak için ortadaki kareye çift tıklayın.
+
+### 3D katmanın tuval boyutunu değiştirmek nesnenin boyutunu korur
+- Bir 3D nesne katmanı seçiliyken alanını Tuval boyutu (Ctrl+Alt+C) ile değiştirmek artık diğer katmanlardaki gibi çalışır.
+- Yalnızca kenar boşluğunu büyütüp küçültmek nesnenin piksel boyutunu ve konumunu korur; resmi de germek ya da daraltmak nesneyi aynı oranda büyütür ya da küçültür.
+- Önceden alan büyütülünce model de onunla birlikte büyürdü.
+
+### Yapay zeka efektleri her zaman tüm uygulama dilleriyle gelir
+- Yapay zeka bir efekt yazdığında veya düzenlediğinde artık adı, açıklamayı ve ayar adlarını yalnızca İngilizce değil, her zaman tüm uygulama dillerinde ekler.
+- Yerleşik efektler, şekil kalemi setleri ve gradyanlar ile çevrimiçi mağazadaki resmi paketler artık adlarını, açıklamalarını ve ayar adlarını tüm uygulama dillerinde gösterir.
+- Yapay zeka bir efekt yazdığında veya denetlediğinde hangi dillerin eksik olduğu bildirilir ve tüm uygulama dilleri doldurulana kadar denetim başarısız olur.
+
+### Yol izleme efektleri 3D ve parça katmanlarında çalışır
+- Bir parça ya da 3D nesne katmanında başka bir katmanı okuyan efekt (örneğin yol izleme) artık yalnızca katmanın kendi alanı ve kenar boşluğunu değil, normal bir katmandaki gibi tüm tuvali görür ve üzerine çizer.
+
+### Animasyon denetçisi yerel veya genel değerleri gösterir
+- Animasyon denetçisindeki Konum, Dönüş ve Ölçek ve opaklık gruplarının her birinin üstünde Yerel/Genel düğmesi var. Genel, üst öğenin konumu, dönüşü, ölçeği ve opaklığı dahil sahne uzayındaki değerleri gösterir ve düzenler; Yerel, eskisi gibi üst öğeye göre değerleri gösterir.
+- Anahtarlar hâlâ üst öğeye göre değerleri saklar. Üst öğe döndürülmüşse bir genel ekseni düzenlemek diğer yerel eksenleri de değiştirebilir.
+- Her konum ve dönüş değerinin yanındaki eklenecek miktar kutusu ve ekle düğmesi kaldırıldı.
+
+### Yeni animasyonlar perspektifsiz başlar
+- Yeni bir animasyon sahnesi kameranın Perspektif ayarı kapalı başlar, böylece Z yalnızca çizim sırasını belirler. Sahne grubundan açabilirsiniz.
+- Kaydedilmiş animasyonlar kaydedildikleri ayarı korur.
+
+### Unity ve Godot dışa aktarma düğmeleri alt çubukta
+- Unity'ye… ve Godot'ya… artık kendi denetçi grupları yerine Animasyon alt çubuğunun sağ ucunda duruyor.
+- Dışa aktarmanın neleri içerdiğini görmek için fareyi düğmelerden birinin üzerine getirin.
+
+### Görüntüye işle pikselleri 1:1 korur
+- Yeni animasyonlar 1 ölçeğinde işlenir, böylece 1 ölçeğindeki bir resim özgün piksel boyutunda çıkar. Eski varsayılan 4 ölçeğiydi.
+- Döndürülmemiş resimler işlenirken tam piksellere oturur, böylece pikseller arasına yerleştirilmiş bir resim artık bulanıklaşmaz ve sonucu bir piksel büyütmez.
+- Kenarları yumuşat artık yeni animasyonlarda kapalı, böylece işlenen resimler yarı saydam kenarlar olmadan keskin pikselleri korur.
+
 ## v1.14.164 (2026-12-04)
 
 ### macOS dosya pencereleri uygulama dilini izler

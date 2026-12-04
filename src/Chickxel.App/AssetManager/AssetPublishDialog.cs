@@ -182,16 +182,18 @@ public sealed class AssetPublishDialog : DialogBase
         _version = Field("1.0.0");
         _version.Width = 110;
         _tags = new TagChipEditor(FieldWidth);
-        var forced = new List<string>(3);
+        var forced = new List<string>(4);
         if (asset.Script is { ReadsOtherLayers: true }) forced.Add(ScriptAsset.LayerReferenceTag);
         if (asset.Script is { ReadsOtherFrames: true }) forced.Add(ScriptAsset.FrameReferenceTag);
         if (asset.Script is { MovesPivot: true }) forced.Add(ScriptAsset.PivotMoveTag);
+        if (asset.Script is { TransformsModel: true }) forced.Add(ScriptAsset.Model3DTag);
         _forcedTags = [.. forced];
         _tags.SetTags(WithForcedTag(tags));
         var forcedTagNote = Note(string.Join("\n", _forcedTags.Select(tag => tag switch
         {
             ScriptAsset.LayerReferenceTag => UiStrings.Publish_LayerReferenceTag,
             ScriptAsset.FrameReferenceTag => UiStrings.Publish_FrameReferenceTag,
+            ScriptAsset.Model3DTag => UiStrings.Publish_Model3DTag,
             _ => UiStrings.Publish_PivotMoveTag,
         })));
         forcedTagNote.IsVisible = _forcedTags.Length > 0;

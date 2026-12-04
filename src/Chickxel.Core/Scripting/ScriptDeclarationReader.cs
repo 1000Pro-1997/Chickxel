@@ -99,7 +99,13 @@ internal static partial class ScriptDeclarationReader
             else Fail(DomainStrings.FormatScript_InvalidRadius(max: ScriptEffectProgram.MaxPadding), "radius");
         }
 
-        if (!declaration.Get("render").IsCallable()) Fail(DomainStrings.Script_MissingRender, "render");
+        // transform(t, ctx, s): 3D 오브젝트 레이어의 프레임 변형(회전·크기·이동)을 바꾼다 — 있으면 render는 없어도 된다
+        var transformValue = declaration.Get("transform");
+        bool hasTransform = transformValue.IsCallable();
+        if (!transformValue.IsUndefined() && !hasTransform) Fail(DomainStrings.Script_InvalidTransform, "transform");
+        var renderValue = declaration.Get("render");
+        bool hasRender = renderValue.IsCallable();
+        if (!hasRender && (!renderValue.IsUndefined() || !hasTransform)) Fail(DomainStrings.Script_MissingRender, "render");
 
         var paddingValue = declaration.Get("padding");
         EffectPadding? fixedPadding = paddingValue.IsUndefined() ? default(EffectPadding) : null;
@@ -209,7 +215,7 @@ internal static partial class ScriptDeclarationReader
             {
                 Motion = motion, Tags = tags, Language = language, PreviewEndChick = previewEndChick, PreviewMotion = previewMotion,
                 PreviewPlacement = previewPlacement.IsNone ? PreviewPlacement.None : previewPlacement,
-                Repeat = repeat, RepeatCount = repeatCount, MovePivot = movePivot, DefaultGradients = gradients,
+                Repeat = repeat, RepeatCount = repeatCount, MovePivot = movePivot, DefaultGradients = gradients, HasRender = hasRender, HasTransform = hasTransform,
             }, []);
     }
 

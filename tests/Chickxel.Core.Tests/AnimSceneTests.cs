@@ -83,7 +83,7 @@ public class AnimSceneTests
     [Fact]
     public void Perspective_NearerIsBiggerAndBehindCameraIsHidden()
     {
-        var scene = new AnimScene { CameraDistance = 100 };
+        var scene = new AnimScene { Perspective = true, CameraDistance = 100 };
         var view = new AnimView(1, 50, 50);
         var o = Sprite(Red);
         scene.Objects.Add(o);
@@ -179,5 +179,102 @@ public class AnimSceneTests
         {
             File.Delete(path);
         }
+    }
+
+    /// <summary>부모 아래 오브젝트(부모: 자리·Z 회전·크기·불투명도, 피벗 있음).</summary>
+    private static (AnimScene Scene, AnimObject Child, AnimObject Parent) Family(float parentX, float parentY)
+    {
+        var parent = Sprite(Red, Red);
+        parent.PivotX = 1;
+        parent.Values[AnimProperty.PositionX] = 10;
+        parent.Values[AnimProperty.PositionY] = 5;
+        parent.Values[AnimProperty.RotationX] = parentX;
+        parent.Values[AnimProperty.RotationY] = parentY;
+        parent.Values[AnimProperty.RotationZ] = 90;
+        parent.Values[AnimProperty.ScaleX] = 2;
+        parent.Values[AnimProperty.ScaleY] = 3;
+        parent.Values[AnimProperty.Opacity] = 0.5f;
+        var child = Sprite(Blue);
+        child.ParentId = parent.Id;
+        child.Values[AnimProperty.PositionX] = 4;
+        child.Values[AnimProperty.RotationZ] = 30;
+        return (new AnimScene { Objects = [parent, child] }, child, parent);
+    }
+
+    [Fact]
+    public void GlobalPosition_IsPivotInSceneAndRoundTrips()
+    {
+        var (scene, child, _) = Family(20, 35);
+        var pivot = System.Numerics.Vector3.Transform(new(child.PivotX, child.PivotY, 0), scene.WorldMatrix(child, 0));
+        var global = scene.GlobalPosition(child, 0);
+        Assert.Equal(pivot.X, global.X, 3);
+        Assert.Equal(pivot.Y, global.Y, 3);
+        Assert.Equal(pivot.Z, global.Z, 3);
+        // 장면 자리를 정하면 그 자리에 피벗이 오는 위치 값
+        var target = new System.Numerics.Vector3(-7, 12, 3);
+        var local = scene.LocalPosition(child, target, 0);
+        child.Values[AnimProperty.PositionX] = local.X;
+        child.Values[AnimProperty.PositionY] = local.Y;
+        child.Values[AnimProperty.PositionZ] = local.Z;
+        var moved = System.Numerics.Vector3.Transform(new(child.PivotX, child.PivotY, 0), scene.WorldMatrix(child, 0));
+        Assert.Equal(-7, moved.X, 3);
+        Assert.Equal(12, moved.Y, 3);
+        Assert.Equal(3, moved.Z, 3);
+    }
+
+    [Fact]
+    public void GlobalRotation_AddsParentZTurnAndRoundTripsThroughTiltedParent()
+    {
+        // 부모가 Z로만 돌면 Z를 더한 값 그대로(접지 않음)
+        var (flat, flatChild, _) = Family(0, 0);
+        flatChild.Values[AnimProperty.RotationZ] = 300;
+        Assert.Equal(390, flat.GlobalRotation(flatChild, 0).Z, 3);
+        Assert.Equal(-90, flat.LocalRotation(flatChild, new(0, 0, 0), 0).Z, 3);
+
+        // 기운 부모: 글로벌로 정한 방향이 다시 읽혀야 한다
+        var (scene, child, _) = Family(20, 35);
+        var target = new System.Numerics.Vector3(10, -25, 60);
+        var local = scene.LocalRotation(child, target, 0);
+        child.Values[AnimProperty.RotationX] = local.X;
+        child.Values[AnimProperty.RotationY] = local.Y;
+        child.Values[AnimProperty.RotationZ] = local.Z;
+        var back = scene.GlobalRotation(child, 0);
+        Assert.Equal(10, back.X, 2);
+        Assert.Equal(-25, back.Y, 2);
+        Assert.Equal(60, back.Z, 2);
+    }
+
+    [Fact]
+    public void GlobalScaleAndOpacity_MultiplyParentsAndRoundTrip()
+    {
+        var (scene, child, _) = Family(0, 0);
+        child.Values[AnimProperty.ScaleX] = 1.5f;
+        Assert.Equal(3, scene.GlobalScale(child, 0).X, 3);
+        Assert.Equal(3, scene.GlobalScale(child, 0).Y, 3);
+        var local = scene.LocalScale(child, new(1, 6), 0);
+        Assert.Equal(0.5f, local.X, 3);
+        Assert.Equal(2, local.Y, 3);
+        Assert.Equal(0.8f, scene.LocalOpacity(child, 0.4f, 0), 3);
+        // 부모보다 진하게는 못 함(1에서 멈춤)
+        Assert.Equal(1, scene.LocalOpacity(child, 0.9f, 0), 3);
+    }
+
+    [Theory]
+    [InlineData(1)]
+    [InlineData(4)]
+    public void Export_SnapsUnrotatedPicturesToWholePixels(int scale)
+    {
+        // 반 픽셀 가까이 비킨 그림도 그림으로 만들면 칸에 맞아 크기 그대로·번짐 없이
+        var o = Sprite(Red, Blue);
+        o.Values[AnimProperty.PositionX] = 3.4f;
+        o.Values[AnimProperty.PositionY] = -0.6f;
+        var scene = new AnimScene { Objects = [o] };
+        var area = AnimRenderer.ContentBounds(scene, snap: true)!.Value;
+        Assert.Equal((3, -1, 2, 1), (area.X, area.Y, area.Width, area.Height));
+        var image = new PixelImage(area.Width * scale, area.Height * scale);
+        AnimRenderer.Render(scene, 0, image, AnimView.Of(area, scale), supersample: 3, snap: true);
+        for (int y = 0; y < scale; y++)
+            for (int x = 0; x < 2 * scale; x++)
+                Assert.Equal(x < scale ? Red : Blue, image[x, y]);
     }
 }

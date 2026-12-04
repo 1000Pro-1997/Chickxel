@@ -380,8 +380,10 @@ UiStrings.Anim_AddDocument,Из открытого документа,From open 
 UiStrings.Anim_AddFile,Из файла…,From file…
 UiStrings.Anim_AddSelected,Добавить,Add
 UiStrings.Anim_AddTip,"Добавляет файл изображения (включая анимированные GIF, APNG, WebP и документы Chickxel) или открытый документ как объект. Несколько кадров проигрываются по кругу со своей длительностью.","Adds an image file (animated GIF, APNG, WebP and Chickxel documents included) or an open document as an object. Several frames loop at their own durations."
-UiStrings.Anim_AddValueAmountTip,Прибавляемое значение (отрицательное — вычесть) — кнопка справа прибавляет его к текущему значению,Amount to add (negative to subtract) — the add button on the right adds it to the current value
-UiStrings.Anim_AddValueTip,Прибавить: добавляет число слева к текущему значению и ставит ключ в этом кадре,Add: adds the number on the left to the current value and keys it at this frame
+UiStrings.Anim_FieldsLocal,Локальные,Local
+UiStrings.Anim_FieldsGlobal,Глобальные,Global
+UiStrings.Anim_FieldsLocalTip,Значения: локальные — показываются и меняются относительно родителя. Нажмите для глобальных,Values: Local — shows and edits values relative to the parent. Click for Global
+UiStrings.Anim_FieldsGlobalTip,Значения: глобальные — показываются и меняются в координатах сцены с учётом трансформации родителя (ключи по-прежнему хранят значения относительно родителя). Нажмите для локальных,Values: Global — shows and edits scene values that include the parent's transform (keys still store values relative to the parent). Click for Local
 UiStrings.Anim_Background,Фон,Background
 UiStrings.Anim_BackgroundNone,Нет,None
 UiStrings.Anim_BackgroundTip,Выбор цвета фона (для прозрачности задайте альфу 0 в палитре выбора цвета),Pick the background color (set alpha to 0 in the color picker for transparent)
@@ -447,7 +449,6 @@ UiStrings.Anim_Frame,Кадр,Frame
 UiStrings.Anim_FrameInfo,"Изображение {0}×{1}, кадров: {2}","Image {0}×{1}, {2} frames"
 UiStrings.Anim_GraphEmpty,"Нажмите имя значения слева, чтобы увидеть его график.",Click a value name on the left to see its graph.
 UiStrings.Anim_GraphTip,"Режим графиков: кривые изменения значений во времени. Нажмите имя слева, чтобы показать это значение, Ctrl(⌘)+щелчок — добавить. Перетащите ключ, чтобы изменить его кадр и значение (Shift — только в одном направлении); щелчок правой кнопкой по кривой задаёт форму участка, двойной щелчок добавляет ключ.","Graph view: curves of how values change over time. Click a name on the left to show that value, Ctrl(⌘)+click to add it. Drag a key to change its frame and value (Shift = one direction only), right-click a curve to set that segment's shape, double-click it to add a key."
-UiStrings.Anim_GroupEngine,Экспорт в игровой движок,Export to game engine
 UiStrings.Anim_GroupExport,Рендер в изображение,Render to image
 UiStrings.Anim_GroupObject,Объект,Object
 UiStrings.Anim_GroupPivot,Пивот и изображение,Pivot and image
@@ -2795,6 +2796,7 @@ UiStrings.Publish_NotMine,Полученные ассеты нельзя пуб�
 UiStrings.Publish_OpenPage,Открыть сайт,Open website
 UiStrings.Publish_Package,Пакет,Package
 UiStrings.Publish_PivotMoveTag,"Этот эффект сообщает, насколько он сдвигает рисунок (ctx.movePivot), поэтому у него всегда есть тег pivot-move (его нельзя убрать, и он входит в лимит 8 тегов).","This effect reports how far it moves the drawing (ctx.movePivot), so it always carries the pivot-move tag (it can't be removed and counts toward the 8 tags)."
+UiStrings.Publish_Model3DTag,"Этот эффект использует функцию слоёв 3D-объектов (transform), поэтому у него всегда есть тег 3d (его нельзя удалить, и он входит в 8 тегов).","This effect uses a 3D object layer feature (transform), so it always carries the 3d tag (it can't be removed and counts toward the 8 tags)."
 UiStrings.Publish_Preview,Превью в списке,List preview
 UiStrings.Publish_PreviewAuto,Превью ассета,Use Asset Preview
 UiStrings.Publish_PreviewCustom,Выбранное изображение: {0},Chosen image: {0}
@@ -5985,7 +5987,7 @@ UiStrings.Model3D_Position,Положение,Position
 UiStrings.Model3D_Rotation,Поворот,Rotation
 UiStrings.Model3D_Scale,Масштаб,Scale
 UiStrings.Model3D_Pivot,Центр,Pivot
-UiStrings.Model3D_PivotTip,Центр поворота и масштаба (смещение от центра модели в мировых единицах). Одинаков во всех кадрах; при изменении объект остаётся на месте. На холсте перетаскивайте его инструментом 3D-центр.,"Pivot for rotating and scaling (offset from the model's center, in world units). The same in every frame; changing it leaves the object in place. On the canvas, drag it with the 3D Pivot tool."
+UiStrings.Model3D_PivotTip,"Центр поворота и масштаба (смещение от центра модели в мировых единицах). Одинаков во всех кадрах; при изменении объект остаётся на месте. На холсте перетаскивайте его инструментом 3D-центр.","Pivot for rotating and scaling (offset from the model's center, in world units). The same in every frame; changing it leaves the object in place. On the canvas, drag it with the 3D Pivot tool."
 UiStrings.Model3D_ResetTransform,Сбросить,Reset
 UiStrings.Model3D_ResetTransformTip,"Сбрасывает положение, поворот и масштаб в кадрах, выбранных в «Применить к».","Resets position, rotation and scale in the frames chosen in Apply to."
 UiStrings.Model3D_CopyPrevious,Из предыдущего кадра,From previous frame
@@ -6000,7 +6002,7 @@ UiStrings.Model3D_LightMode,Режим света,Light mode
 UiStrings.Model3D_LightOwn,Свет этого слоя,This layer's light
 UiStrings.Model3D_LightGlobal,Общий свет документа,Shared document light
 UiStrings.Model3D_LightNone,Без света (исходные цвета),No light (original colors)
-UiStrings.Model3D_LightModeTip,"Свет этого слоя: у каждого слоя свой свет. Общий свет документа: 3D-слои с этим режимом используют одно направление и яркость света (измените на одном слое — изменятся все; при выборе берётся уже существующий общий свет). Без света: рисует исходные цвета материала и текстуры без затенения. Изменение перерисовывает все кадры.",This layer's light: each layer has its own light. Shared document light: 3D layers set to this share one light direction and brightness (change it on one layer and they all change; choosing it takes the existing shared light). No light: draws the original material and texture colors without shading. Changing this redraws every frame.
+UiStrings.Model3D_LightModeTip,"Свет этого слоя: у каждого слоя свой свет. Общий свет документа: 3D-слои с этим режимом используют одно направление и яркость света (измените на одном слое — изменятся все; при выборе берётся уже существующий общий свет). Без света: рисует исходные цвета материала и текстуры без затенения. Изменение перерисовывает все кадры.","This layer's light: each layer has its own light. Shared document light: 3D layers set to this share one light direction and brightness (change it on one layer and they all change; choosing it takes the existing shared light). No light: draws the original material and texture colors without shading. Changing this redraws every frame."
 UiStrings.Model3D_Settings,Настройки 3D…,3D settings…
 UiStrings.Model3D_SettingsTip,"Снова открывает 3D-модель этого слоя: камера, свет, чистка пикселей, контур и размер (для моделей «пиксели в 3D» — ещё раскраска и форма). Применение перерисует все кадры.","Reopens this layer's 3D model: camera, light, pixel tidy-up, outline and size (and painting and shape for Pixel-to-3D models). Applying redraws every frame."
 UiStrings.Model3D_AddLayerButton,Добавить как 3D-слой,Add as 3D layer
@@ -6957,6 +6959,8 @@ DomainStrings.Publish_NoTags,Без тегов пакет трудно найт�
 DomainStrings.Publish_PackageId,"ID пакета должен иметь вид ""id-автора.имя"" (две или более частей через точку из строчных букв, цифр и дефисов, до 100 символов).","The package ID must look like ""author-id.name"" (two or more dot-separated parts of lowercase letters, digits and hyphens, up to 100 characters)."
 DomainStrings.Publish_PivotMoveTag,"Эффекты, сообщающие, насколько они сдвигают рисунок (сдвигают пивот), должны иметь тег pivot-move.",Effects that report how far they move the drawing (move the pivot) must have the pivot-move tag.
 DomainStrings.Publish_PivotMoveTagFull,"Эффектам, сдвигающим пивот, нужен тег pivot-move, но тогда тегов станет больше 8. Удалите тег.","Effects that move the pivot need the pivot-move tag, but that would make more than 8 tags. Remove a tag."
+DomainStrings.Publish_Model3DTagFull,"Эффектам с функциями только для 3D нужен тег 3d, но тогда тегов станет больше 8. Удалите один тег.","Effects that use 3D-only features need the 3d tag, but that would make more than 8 tags. Remove a tag."
+DomainStrings.Publish_Model3DTag,"Эффекты, использующие функции только для 3D (transform), должны иметь тег 3d.",Effects that use 3D-only features (transform) must have the 3d tag.
 DomainStrings.Publish_RecipeNotPublishable,Пресеты эффектов (несколько эффектов с их значениями) публиковать нельзя. Как эффекты публикуются только скриптовые эффекты.,Effect presets (several effects saved with their values) can't be published. Only script effects are published as effects.
 DomainStrings.Publish_Summary,"Введите краткое описание (1–200 символов, без переносов строк).",Enter a short description of 1–200 characters (no line breaks).
 DomainStrings.Publish_Tags,"До 8 тегов, каждый до 32 символов: строчные буквы, цифры и дефисы.","Up to 8 tags, each up to 32 lowercase letters, digits and hyphens."
@@ -7049,7 +7053,7 @@ DomainStrings.Script_InvalidTranslationName,translations.{code}.name долже�
 DomainStrings.Script_InvalidTranslations,"translations должен быть объектом с ключами — кодами языков (напр. ""en"", ""ja"", ""zh-Hans"") и значениями с name, description и labels для этого языка (не более {max} языков).","translations must be an object keyed by language code (e.g. ""en"", ""ja"", ""zh-Hans"") whose values hold that language's name, description and labels (up to {max} languages)."
 DomainStrings.Script_InvalidTypedArrayLength,Длина для new {name} (число или length переданного массива) должна быть целым числом от 0 до {max} в пределах лимита памяти.,"The length for new {name} (a number, or the length of an array argument) must be a whole number from 0 to {max} within the memory limit."
 DomainStrings.Script_MemoryLimit,Остановлено: использовано слишком много памяти (до {megabytes} МБ за вызов и {length} элементов массива).,Stopped: used too much memory (up to {megabytes} MB per call and {length} array elements).
-DomainStrings.Script_MissingRender,"Требуется функция render(img, ctx, s).","A render(img, ctx, s) function is required."
+DomainStrings.Script_MissingRender,"Нужна функция render(img, ctx, s) (если не объявлен transform).","A render(img, ctx, s) function is required (unless transform is declared)."
 DomainStrings.Script_NoEffect,Объявление effect(...) не найдено.,No effect(...) declaration found.
 DomainStrings.Script_RecursionLimit,Остановлено: вложенность вызовов функций превысила {depth} уровней.,Stopped: function calls nested deeper than {depth} levels.
 DomainStrings.Script_ReservedSettingKey,{key} нельзя использовать как ключ настройки ({keys} заняты настройками движения эффекта).,{key} cannot be a setting key ({keys} are used by the effect motion settings).
@@ -7169,6 +7173,8 @@ DomainStrings.Model3D_Pivot,Переместить 3D-центр,Move 3D pivot
 DomainStrings.Model3D_ToPixels,Превратить в пиксельный слой,Convert to pixel layer
 DomainStrings.Model3D_Corrupt,Сохранённая 3D-модель повреждена: {error},The stored 3D model is damaged: {error}
 DomainStrings.Model3D_Unreadable,"Не удалось прочитать 3D-модель «{layer}», поэтому слой открыт только с изображением: {error}","Couldn't read the 3D model of ""{layer}"", so it opens as a picture-only layer: {error}"
+DomainStrings.Script_InvalidTransform,"transform должен быть функцией transform(t, ctx, s).","transform must be a transform(t, ctx, s) function."
+DomainStrings.Script_InvalidTransformResult,"transform должен изменить t или вернуть { position, rotation, scale }, каждый — объект с числовыми x, y и z.","transform must change t or return { position, rotation, scale }, each an object with numeric x, y and z."
 ScriptApiStrings.Api_Math_E,Число Эйлера e.,Euler's number e.
 ScriptApiStrings.Api_Math_PI,Число π.,Pi.
 ScriptApiStrings.Api_Math_abs,Модуль числа.,Absolute value.
@@ -7329,6 +7335,23 @@ ScriptApiStrings.Completion_ChickNone,Без цыплёнка (пустой хо
 ScriptApiStrings.Completion_Keyword,Ключевое слово JavaScript,JavaScript keyword
 ScriptApiStrings.Completion_Local,Имя в этом исходнике,Name in this source
 ScriptApiStrings.Completion_Setting,Настройка ({type}),Setting ({type})
+ScriptApiStrings.Api_effect_transform,"Необязательно. На слое 3D-объекта в каждом кадре меняет трансформацию модели t (начинается со значений этого кадра: позиция в мировых единицах, поворот в градусах, масштаб — множитель) и перерисовывает модель раньше всех остальных эффектов. На других слоях изображение считается плоской карточкой: применяются только масштаб X/Y и поворот вокруг пивота (позиция и масштаб Z игнорируются). Измените t или верните новое значение. С transform функция render необязательна.","Optional. On a 3D object layer, changes the model transform t for each frame (it starts at that frame's values: position in world units, rotation in degrees, scale as a factor) and redraws the model before any other effect. On other layers the picture is treated as a flat card: only scale X/Y and rotation are applied around the pivot (position and scale Z are ignored). Change t or return a new one. With transform, render is optional."
+ScriptApiStrings.Api_t_position,Позиция в мировых единицах (начинается с позиции кадра). Используется только на 3D-слоях.,Position in world units (starts at the frame's position). Used on 3D layers only.
+ScriptApiStrings.Api_t_rotation,"Поворот в градусах: x — наклон вперёд-назад, y — поворот влево-вправо, z — вращение в плоскости экрана. Начинается со значений кадра.","Rotation in degrees: x tilts forward or back, y turns left or right, z rolls within the screen. Starts at the frame's values."
+ScriptApiStrings.Api_t_scale,Множитель масштаба по осям модели (до поворота). На плоском изображении видны только x и y.,Scale factor per model axis (before rotation). Only x and y show on a flat picture.
+ScriptApiStrings.Api_vec3_x,Компонента X.,X component.
+ScriptApiStrings.Api_vec3_y,Компонента Y.,Y component.
+ScriptApiStrings.Api_vec3_z,Компонента Z.,Z component.
+ScriptApiStrings.Api_transform_ctx_is3d,true на слое 3D-объекта (иначе применяется к изображению как к плоской карточке).,true on a 3D object layer (otherwise applied to the picture as a flat card).
+ScriptApiStrings.Api_transform_ctx_t,"Прогресс в диапазоне эффекта (0–1, до повтора и сглаживания).","Progress within the effect range (0-1, before repeat and easing)."
+ScriptApiStrings.Api_transform_ctx_phase,"Прогресс с повтором, но до сглаживания (0-1).",Progress with repeat but before easing (0-1).
+ScriptApiStrings.Api_transform_ctx_progress,Прогресс с повтором и сглаживанием (0-1). Анимированные эффекты обычно используют его.,Progress with repeat and easing (0-1). Animated effects usually use this.
+ScriptApiStrings.Api_transform_ctx_frame,Номер рисуемого кадра (с 0).,Index of the frame being drawn (from 0).
+ScriptApiStrings.Api_transform_ctx_step,Число кадров от первого кадра диапазона эффекта (с 0).,Frames since the first frame of the effect range (from 0).
+ScriptApiStrings.Api_transform_ctx_span,Длина диапазона эффекта минус 1.,Length of the effect range minus 1.
+ScriptApiStrings.Api_transform_ctx_rangeStart,Номер первого кадра диапазона эффекта (с 0). В превью Effect Maker — 0.,Frame number of the first frame of the effect range (from 0). 0 in the effect maker preview.
+ScriptApiStrings.Api_transform_ctx_rangeEnd,Номер последнего кадра диапазона эффекта (rangeStart + span). В превью Effect Maker — последняя ячейка.,Frame number of the last frame of the effect range (rangeStart + span). The last cell in the effect maker preview.
+ScriptApiStrings.Api_transform_ctx_frameTag,"Имя тега анимации, содержащего рисуемый кадр (первый тег при перекрытии). """" вне тегов или вне проекта (превью).","Name of the animation tag containing the drawn frame (the first tag when tags overlap). """" outside any tag or outside a project (previews)."
 ScriptGuideStrings.Guide_Answer,"Отвечайте одним полным файлом JavaScript в одном блоке кода (открытом тремя обратными кавычками и js) — от начала до конца, а не только изменённой частью или фрагментами, — а после него максимум несколько предложений. Пользователь вставляет весь блок в редактор Effect Maker.","Answer with one complete JavaScript file in a single code block (opened with three backticks and js) (from start to end, not only the changed part or fragments), followed by at most a few sentences. The user pastes the whole block into the Effect Maker editor."
 ScriptGuideStrings.Guide_AnswerHeading,Формат ответа,Answer format
 ScriptGuideStrings.Guide_Intro,"Chickxel — редактор пиксель-арта. Скриптовый эффект — это небольшой исходник на JavaScript, который меняет изображение слоя в каждом кадре. Соблюдайте правила ниже: эффект, нарушающий их, не удастся прочитать, или он будет пропущен в этом кадре. Доступны только имена из списка API ниже.","Chickxel is a pixel-art editor. A script effect is one small JavaScript source that changes a layer's image for each frame. Follow the rules below; an effect that breaks them can't be read or is skipped for that frame. Only the names in the API list below are available."
@@ -7353,3 +7376,4 @@ ScriptGuideStrings.Guide_RulesHeading,Правила,Rules
 ScriptGuideStrings.Guide_SourceHeading,Текущий исходный код,Current source
 ScriptGuideStrings.Guide_SourceNote,"Исходный код, который пользователь редактирует в Effect Maker. Если просят внести изменения, начинайте с этого кода.","The source the user is editing in the Effect Maker. If asked for a change, start from this source."
 ScriptGuideStrings.Guide_Title,Правила написания скриптового эффекта Chickxel,Rules for writing a Chickxel script effect
+ScriptGuideStrings.Guide_RuleTransform,"Чтобы менять поворот, масштаб или позицию слоя 3D-объекта, объявите `transform(t, ctx, s)` и меняйте `x`, `y`, `z` у `t.rotation`, `t.scale` и `t.position` (поворот в градусах, позиция в мировых единицах), прибавляя к значениям кадра или умножая их (например, `t.rotation.y += 360 * ctx.progress`). На 3D-слое модель перерисовывается с этой трансформацией раньше всех остальных эффектов; на других слоях изображение считается плоской карточкой и применяются только масштаб X/Y и поворот вокруг пивота (позиция и масштаб Z игнорируются — различайте через `ctx.is3d`). Не пишите `render`, если эффект больше ничего не меняет в изображении. Поворот и увеличение выводят пиксели за пределы исходника, поэтому задайте достаточный `padding`. Такие эффекты при публикации автоматически получают тег `3d`.","To change a 3D object layer's rotation, scale or position, declare `transform(t, ctx, s)` and change `x`, `y`, `z` of `t.rotation`, `t.scale` and `t.position` (rotation in degrees, position in world units) by adding to or multiplying the frame's values (e.g. `t.rotation.y += 360 * ctx.progress`). On a 3D layer the model is redrawn with that transform before any other effect; on other layers the picture is treated as a flat card and only scale X/Y and rotation are applied around the pivot (position and scale Z are ignored — tell them apart with `ctx.is3d`). Leave out `render` if the effect doesn't change the picture otherwise. Rotating or growing moves pixels outside the source, so give it enough `padding`. Such effects get the `3d` tag automatically when published."

@@ -61,6 +61,12 @@ public static class ScriptDefinition
     public static bool UsesOtherLayers(ScriptEffect effect)
         => ScriptLibrary.InfoOf(effect.ScriptHash) is { } info && (info.ReadsOtherLayers || info.ReadsSlice);
 
+    /// <summary>실행할 수 있는 스크립트가 <c>transform(t, ctx, s)</c>를 선언했는지 — 3D 오브젝트 레이어의 프레임 변형을 바꾼다(<see cref="ScriptLayerContext.Model"/>).</summary>
+    public static bool TransformsModel(ScriptEffect effect) => ScriptLibrary.Runnable(effect.ScriptHash) is { HasTransform: true };
+
+    /// <summary>그릴 때 <see cref="ScriptLayerContext"/>(다른 레이어·테두리·3D 모델)를 넘겨야 하는지.</summary>
+    public static bool NeedsLayerContext(ScriptEffect effect) => UsesOtherLayers(effect) || TransformsModel(effect);
+
     /// <summary>실행하는 스크립트가 다른 레이어 함수(<c>ctx.layer</c>·<c>ctx.layerWithEffects</c>·<c>ctx.layerEffects</c>)를 쓰는지.</summary>
     internal static bool ReadsOtherLayers(ScriptEffect effect)
         => ScriptLibrary.InfoOf(effect.ScriptHash) is { ReadsOtherLayers: true };

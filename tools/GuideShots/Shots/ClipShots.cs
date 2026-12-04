@@ -278,12 +278,12 @@ internal static class ClipShots
             var outside = At(c[1]) + new Vector(12, -12);
             rec.Drag(outside, outside + new Vector(26, 56), 1000);
             rec.Hold(500);
-            // 2) 오른쪽 변 손잡이를 바깥으로 끌어 늘린다.
+            // 2) 왼쪽 변 손잡이를 바깥으로 끌어 늘린다(오른쪽 변 손잡이는 회전 중심 크기 손잡이의 X 네모와 겹친다).
             c = Corners();
-            var right = Mid(c[1], c[2]);
-            var outward = right - Mid(c[0], c[3]);
+            var left = Mid(c[3], c[0]);
+            var outward = left - Mid(c[1], c[2]);
             outward /= Math.Sqrt(outward.X * outward.X + outward.Y * outward.Y);
-            rec.Drag(right, right + outward * 40, 900);
+            rec.Drag(left, left + outward * 40, 900);
             rec.Hold(500);
             // 3) Ctrl+모서리 끌기 = 자유 변형(그 꼭짓점만).
             c = Corners();
@@ -298,9 +298,9 @@ internal static class ClipShots
             rec.Modifiers = RawInputModifiers.None;
             rec.KeyUp(Key.LeftCtrl);
             rec.Hold(500);
-            // 4) 안쪽 우클릭 끌기 = 그림만 옮기기(회전 중심은 제자리).
+            // 4) 안쪽 우클릭 끌기 = 그림만 옮기기(회전 중심은 제자리). 회전 중심 손잡이 막대(오른쪽으로 뻗음)를 피해 가운데 왼쪽에서 끈다.
             c = Corners();
-            var inside = ToolFileHelp.At(m, c.Average(p => p.X), c.Average(p => p.Y)) + new Vector(18, 14);
+            var inside = ToolFileHelp.At(m, c.Average(p => p.X), c.Average(p => p.Y)) + new Vector(-24, 6);
             rec.Drag(inside, inside + new Vector(-36, -12), 900, MouseButton.Right);
             rec.Hold(500);
             // 5) 안쪽 우클릭 = 메뉴 → 가로로 뒤집기.

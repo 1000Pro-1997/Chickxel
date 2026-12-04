@@ -394,14 +394,14 @@ public sealed class AnimScene
     /// <summary>게임 엔진으로 내보낼 때 1유닛이 몇 그림 픽셀인지(Unity Pixels Per Unit — 문서를 넣으면 그 문서 값으로).</summary>
     public float PixelsPerUnit { get; set; } = SpriteSettings.DefaultPixelsPerUnit;
     public Color32 Background { get; set; } = Color32.Transparent;
-    /// <summary>원근으로 보는지(아니면 정사영 — z는 그리는 차례에만 씀).</summary>
-    public bool Perspective { get; set; } = true;
+    /// <summary>원근으로 보는지(아니면 정사영 — z는 그리는 차례에만 씀). 새 장면은 끔(원근 값이 없는 예전 파일은 켬 — <see cref="AnimSceneFile"/>).</summary>
+    public bool Perspective { get; set; }
     /// <summary>원근일 때 카메라와 z = 0 평면 사이 거리(그림 픽셀).</summary>
     public float CameraDistance { get; set; } = 400;
-    /// <summary>그림으로 만들 때 그림 픽셀 하나를 몇 픽셀로(1이면 무대 크기 그대로 — 돌린 픽셀이 다시 네모 칸에 맞춰짐).</summary>
-    public int ExportScale { get; set; } = 4;
-    /// <summary>그림으로 만들 때 가장자리를 부드럽게(한 픽셀을 나눠 찍어 평균).</summary>
-    public bool ExportSmooth { get; set; } = true;
+    /// <summary>그림으로 만들 때 그림 픽셀 하나를 몇 픽셀로(1이면 무대 크기 그대로 — 돌린 픽셀이 다시 네모 칸에 맞춰짐). 새 장면은 1(배율 값이 없는 예전 파일은 4 — <see cref="AnimSceneFile"/>).</summary>
+    public int ExportScale { get; set; } = 1;
+    /// <summary>그림으로 만들 때 가장자리를 부드럽게(한 픽셀을 나눠 찍어 평균). 새 장면은 끔(픽셀 그대로).</summary>
+    public bool ExportSmooth { get; set; }
     public List<AnimObject> Objects { get; init; } = new();
 
     public AnimObject? Find(string? id) => id is null ? null : Objects.Find(o => o.Id == id);
@@ -483,6 +483,111 @@ public sealed class AnimScene
             m *= Matrix4x4.CreateTranslation(p.PivotX, p.PivotY, 0) * p.LocalMatrix(frame);
         }
         return m;
+    }
+
+    /// <summary>부모 사슬(가까운 부모부터 — 고리를 이루면 거기서 끊음).</summary>
+    private IEnumerable<AnimObject> Parents(AnimObject o)
+    {
+        var seen = new HashSet<string> { o.Id };
+        for (var p = Find(o.ParentId); p is not null && seen.Add(p.Id); p = Find(p.ParentId)) yield return p;
+    }
+
+    /// <summary>부모 사슬 변형(자기 변형은 빼고): 자기 위치 값(부모 기준)을 장면 좌표로.</summary>
+    private Matrix4x4 ParentMatrix(AnimObject o, double frame) => Chain(o, Matrix4x4.Identity, frame);
+
+    private static Vector3 PositionAt(AnimObject o, double frame)
+        => new(o.Evaluate(AnimProperty.PositionX, frame), o.Evaluate(AnimProperty.PositionY, frame), o.Evaluate(AnimProperty.PositionZ, frame));
+
+    /// <summary>글로벌 위치: 피벗의 장면 자리(부모가 없으면 위치 값 그대로).</summary>
+    public Vector3 GlobalPosition(AnimObject o, double frame) => Vector3.Transform(PositionAt(o, frame), ParentMatrix(o, frame));
+
+    /// <summary>피벗이 장면 자리 <paramref name="global"/>에 오는 위치 값(부모 기준). 부모가 납작하게 눌려 되돌릴 수 없으면 지금 값.</summary>
+    public Vector3 LocalPosition(AnimObject o, Vector3 global, double frame)
+        => Matrix4x4.Invert(ParentMatrix(o, frame), out var inverse) ? Vector3.Transform(global, inverse) : PositionAt(o, frame);
+
+    private const float Deg = MathF.PI / 180f;
+
+    /// <summary>회전(도, X → Y → Z — <see cref="AnimObject.LocalMatrix"/>와 같은 차례)의 행렬.</summary>
+    private static Matrix4x4 Rotation(Vector3 degrees)
+        => Matrix4x4.CreateRotationX(degrees.X * Deg) * Matrix4x4.CreateRotationY(degrees.Y * Deg) * Matrix4x4.CreateRotationZ(degrees.Z * Deg);
+
+    /// <summary><see cref="Rotation"/>을 거꾸로: 회전 행렬 → 도(X → Y → Z). Y가 ±90°에 걸리면 X를 0으로.</summary>
+    private static Vector3 Euler(Matrix4x4 m)
+    {
+        float y = MathF.Asin(Math.Clamp(-m.M13, -1f, 1f));
+        float x, z;
+        if (MathF.Abs(MathF.Cos(y)) > 1e-5f)
+        {
+            x = MathF.Atan2(m.M23, m.M33);
+            z = MathF.Atan2(m.M12, m.M11);
+        }
+        else
+        {
+            x = 0;
+            z = MathF.Atan2(-m.M21, m.M22);
+        }
+        return new Vector3(x, y, z) / Deg;
+    }
+
+    /// <summary>부모들의 회전(가까운 부모부터 곱함), 그 Z 합, 모두 Z만 돌았는지.</summary>
+    private (Matrix4x4 Matrix, float TurnZ, bool OnlyZ) ParentRotation(AnimObject o, double frame)
+    {
+        var m = Matrix4x4.Identity;
+        float z = 0;
+        bool onlyZ = true;
+        foreach (var p in Parents(o))
+        {
+            var r = p.RotationAt(frame);
+            onlyZ &= r.X == 0 && r.Y == 0;
+            z += r.Z;
+            m *= Rotation(r);
+        }
+        return (m, z, onlyZ);
+    }
+
+    /// <summary>
+    /// 글로벌 회전(도): 부모들의 회전을 더한 장면 기준 방향(부모 크기는 빼고). 부모가 모두 Z로만 돌았으면 Z에 그 합을 더한 값 그대로(360°를 넘어도 접지 않음).
+    /// </summary>
+    public Vector3 GlobalRotation(AnimObject o, double frame)
+    {
+        var local = o.RotationAt(frame);
+        var (parents, turnZ, onlyZ) = ParentRotation(o, frame);
+        return onlyZ ? local + new Vector3(0, 0, turnZ) : Euler(Rotation(local) * parents);
+    }
+
+    /// <summary>글로벌 회전이 <paramref name="global"/>이 되는 자기 회전 값(부모 기준) — <see cref="GlobalRotation"/>을 거꾸로.</summary>
+    public Vector3 LocalRotation(AnimObject o, Vector3 global, double frame)
+    {
+        var (parents, turnZ, onlyZ) = ParentRotation(o, frame);
+        return onlyZ ? global - new Vector3(0, 0, turnZ) : Euler(Rotation(global) * Matrix4x4.Transpose(parents));
+    }
+
+    /// <summary>부모들의 크기 X·Y를 곱한 것.</summary>
+    private Vector2 ParentScale(AnimObject o, double frame)
+    {
+        var s = Vector2.One;
+        foreach (var p in Parents(o)) s *= new Vector2(p.Evaluate(AnimProperty.ScaleX, frame), p.Evaluate(AnimProperty.ScaleY, frame));
+        return s;
+    }
+
+    /// <summary>글로벌 크기 X·Y: 자기 크기에 부모들의 크기를 곱한 것(유니티 lossyScale처럼 — 돈 부모의 기울임은 빼고).</summary>
+    public Vector2 GlobalScale(AnimObject o, double frame)
+        => new Vector2(o.Evaluate(AnimProperty.ScaleX, frame), o.Evaluate(AnimProperty.ScaleY, frame)) * ParentScale(o, frame);
+
+    /// <summary>글로벌 크기가 <paramref name="global"/>이 되는 자기 크기(부모 기준). 부모 크기가 0인 축은 지금 값.</summary>
+    public Vector2 LocalScale(AnimObject o, Vector2 global, double frame)
+    {
+        var parents = ParentScale(o, frame);
+        return new Vector2(parents.X == 0 ? o.Evaluate(AnimProperty.ScaleX, frame) : global.X / parents.X,
+            parents.Y == 0 ? o.Evaluate(AnimProperty.ScaleY, frame) : global.Y / parents.Y);
+    }
+
+    /// <summary>글로벌 불투명도(<see cref="OpacityOf"/>)가 <paramref name="global"/>이 되는 자기 불투명도(0~1). 부모가 다 투명하면 지금 값.</summary>
+    public float LocalOpacity(AnimObject o, float global, double frame)
+    {
+        float parents = 1;
+        foreach (var p in Parents(o)) parents *= Math.Clamp(p.Evaluate(AnimProperty.Opacity, frame), 0, 1);
+        return parents == 0 ? o.Evaluate(AnimProperty.Opacity, frame) : Math.Clamp(global / parents, 0, 1);
     }
 
     /// <summary>오브젝트가 화면에 보이는지(자기와 부모가 모두 보임).</summary>

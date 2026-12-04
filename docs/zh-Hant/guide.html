@@ -2336,6 +2336,7 @@
 <tr><td><code>settings</code></td><td>設定清單（請參閱<a href="#screen-script-api-settings">設定類型</a>）</td></tr>
 <tr><td><code>gradients</code></td><td>顏色設定的初始<a class="term" href="#tools-gradient">漸層</a>（選填）。請參閱下方的「撰寫 gradients」</td></tr>
 <tr><td><code>render(img, ctx, s)</code></td><td>每個影格都會呼叫；直接修改 <code>img.data</code></td></tr>
+<tr><td><code>transform(t, ctx, s)</code></td><td>修改 <a class="term" href="#model-layer">3D 物件圖層</a>該影格的<a class="term" href="#tools-transform">變形</a>（位置、旋轉、大小）。有它時可以省略 render（見下方「3D 旋轉與<a class="term" href="#screen-top-bar">縮放</a>」）</td></tr>
 <tr><td><code>animated</code> · <code>motion</code> · <code>easing</code></td><td><code>animated: true</code> = 隨時間變化（會加入速度與重複設定）· <code>motion: false</code> = 隱藏速度與重複設定 · <code>easing</code> = 初始<a class="term" href="#screen-effect-settings">緩動</a>（<code>"Linear"</code>、<code>"EaseIn"</code>、<code>"EaseOut"</code>、<code>"EaseInOut"</code>）</td></tr>
 <tr><td><code>repeat</code> · <code>repeatCount</code> · <code>movePivot</code></td><td><a class="term" href="#screen-effect-motion">動畫效果</a>的初始值：重複模式 Once、Loop 或 PingPong（預設 Once）· 重複次數 1–8（預設 1）· 後續效果的中心是否一併移動（預設 true）</td></tr>
 <tr><td><code>padding</code></td><td>在圖片外繪圖的邊距：<code>[left, top, right, bottom]</code> 或 <code>padding(s, width, height) { … }</code>（請參閱下方的「在圖片外繪圖」）</td></tr>
@@ -2373,6 +2374,36 @@
 <li>若延伸距離取決於設定，請用 <code>padding(s, width, height) { return [left, top, right, bottom]; }</code> 計算；否則請填入剛好等於延伸距離的固定值。</li>
 <li>有邊距時，來源會從 <code>img</code> 內的 (<code>ctx.source.x</code>, <code>ctx.source.y</code>) 開始。相對於來源的位置請從 <code>ctx.source</code>、<code>ctx.center</code> 或 <code>ctx.pivot</code> 起算。</li>
 </ul>
+<h4>3D 旋轉與縮放</h4>
+<p>想用效果旋轉或縮放<a href="#model-layer">3D 物件圖層</a>時使用。在宣告中寫入 <code>transform(t, ctx, s)</code> 並修改 <code>t</code> 的值，就會依該影格的新變形重新繪製模型。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>名稱</th><th>意義</th></tr></thead>
+<tbody>
+<tr><td><code>t.position</code> · <code>t.rotation</code> · <code>t.scale</code></td><td>各為 <code>{ x, y, z }</code>：位置以世界單位、旋轉以度、大小以倍率表示，初始為該影格的值。可直接修改 <code>t</code>，或回傳同樣結構的物件</td></tr>
+<tr><td><code>ctx</code></td><td>與 render 的 ctx 不同的小物件：<code>t</code>·<code>phase</code>·<code>progress</code>·<code>frame</code>·<code>step</code>·<code>span</code>·<code>rangeStart</code>·<code>rangeEnd</code>·<code>frameTag</code>（含義與 render 相同）</td></tr>
+<tr><td><code>ctx.is3d</code></td><td>在 3D 物件圖層上為 true</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>在 3D 物件圖層上，無論效果在清單中的位置為何，都會先於所有效果依該變形重新繪製模型。若有多個帶 transform 的效果，則依清單順序依次修改。該效果所在位置的 render 照常執行。</li>
+<li>在非 3D <a class="term" href="#screen-timeline">圖層</a>上，會把圖像視為一塊平板，只套用從正面看到的效果：大小 X、Y，旋轉 Z（畫面上逆時針），旋轉 X、Y（沿該軸變窄，超過 90° 後翻面）。位置和大小 Z 會被忽略，以效果樞紐點為中心。在該效果所在位置、render 之前套用。</li>
+<li>可以省略 render。旋轉或放大會超出來源範圍，所以要宣告足夠的 <code>padding</code>。</li>
+<li>在<a href="#screen-effect-maker">Effect Maker</a>的預覽中，預覽小雞會繪製成厚度等於寬度的圓潤 3D 模型（不含棕色外框），變形時能看到側面。</li>
+<li>使用 <code>transform</code> 的效果在上傳時會自動加上 <code>3d</code> 標籤，無法移除（計入 8 個之內）。</li>
+</ul>
+<h4>旋轉的 3D 物件</h4>
+<p>在<a class="term" href="#screen-effect-settings">效果範圍</a>內繞 Y 軸旋轉設定的圈數。沒有 render，所以只改變變形。放到非 3D 圖層上時，會像卡片一樣變窄後翻面。</p>
+<pre><code>effect({
+  name: "旋轉",
+  animated: true,
+  padding: [8, 8, 8, 8],
+  settings: [
+    { key: "turns", label: "圈數", type: "int", min: 1, max: 8, default: 1 },
+  ],
+  transform(t, ctx, s) {
+    t.rotation.y += ctx.progress * 360 * s.turns;
+  },
+});</code></pre>
 
 <h3 id="screen-script-api-settings">腳本 API：設定類型</h3>
 <p>選擇<a class="term" href="#screen-effects-dialog">效果對話框</a>中顯示的欄位（數字、顏色、<a class="term" href="#screen-timeline">圖層</a>…）時的參考。<code>settings</code> 中的每個項目就是一個欄位；在 render 中以 <code>s.key</code> 讀取其值。</p>
@@ -2506,6 +2537,7 @@
 <ul>
 <li>加入 <code>layer</code> 設定讓使用者選擇圖層，再在 render 中用 <code>ctx.layer("key")</code>（不含效果）、<code>ctx.layerWithEffects("key")</code>（含效果）或 <code>ctx.layerEffects("key")</code>（已啟用的效果名稱）讀取。無法依位置或寫在程式碼中的名稱讀取圖層。</li>
 <li>會取得所選名稱中最近的圖層（不含此圖層及其<a class="term" href="#parts-concept">父圖層</a>；隱藏的圖層也算在內），並與 img 對齊。不<a class="term" href="#tools-eraser-layers">套用圖層</a>不透明度。</li>
+<li>即使放在部位、3D 物件這類有獨立大小的圖層上，也會像一般圖層一樣查看整個<a class="term" href="#screen-canvas">畫布</a>並繪製到畫布範圍。因此所選圖層即使位於本圖層大小之外，也不會被截斷。</li>
 <li>圖層不存在時會是 null，請務必檢查。</li>
 <li><code>ctx.layerWithEffects</code> 會略過該圖層中「含效果讀取其他圖層」的效果，因此圖層互相讀取也不會無限循環。</li>
 <li>變更被讀取圖層的像素、效果、名稱、順序或 <a class="term" href="#tools-nine-slice">9-slice</a> 邊框時，會立即重新繪製。在 Effect Maker 中可於<a href="#screen-effect-maker-scene">預覽場景</a>預覽；發布時會加上 <code>layer-reference</code> <a class="term" href="#screen-tags">標籤</a>。</li>
@@ -2723,7 +2755,7 @@
 <li><strong>上傳…</strong>：儲存後，若檢查通過即開啟<a href="#screen-asset-publish">線上發布</a>視窗。簡短說明和<a class="term" href="#screen-tags">標籤</a>會以效果的值為預設；預覽會自動產生。</li>
 <li>檢查未通過時，會提示你開啟狀態按鈕查看問題。</li>
 <li>發布的預覽超過大小限制時，會將影格兩兩合併。</li>
-<li>讀取其他<a class="term" href="#screen-timeline">圖層</a>的效果一定會加上 <code>layer-reference</code> 標籤，讀取其他影格的效果則會加上 <code>frame-reference</code>。</li>
+<li>讀取其他<a class="term" href="#screen-timeline">圖層</a>的效果一定會加上 <code>layer-reference</code> 標籤，讀取其他影格的效果則會加上 <code>frame-reference</code>。 使用 <code>transform</code> 的效果會加上 <code>3d</code> 標籤。</li>
 <li>使用 <code>ctx.movePivot</code> 會加上 <code>pivot-move</code> 標籤。此標籤無法移除，且計入 8 個標籤的上限。</li>
 </ul>
 <h4>規則視窗</h4>
@@ -2961,7 +2993,7 @@
 <h4>檢查與標籤</h4>
 <ul>
 <li><a class="term" href="#screen-palette">主要</a>錯誤：套件 ID、版本、名稱、說明、<a class="term" href="#language-change">語言設定</a>或標籤格式有誤；沒有列表預覽圖；名稱與其他套件重複；版本未高於已發佈的版本。警告：沒有標籤。</li>
-<li>讀取其他<a class="term" href="#screen-timeline">圖層</a>的效果會自動加上 <code>layer-reference</code> 標籤，讀取其他<a class="term" href="#screen-timeline">影格</a>的效果加上 <code>frame-reference</code>，使用 <code>ctx.movePivot</code> 的效果則加上 <code>pivot-move</code>。這些標籤無法移除，且計入 8 個上限；若已無空位，會出現錯誤要求你移除其他標籤。</li>
+<li>讀取其他<a class="term" href="#screen-timeline">圖層</a>的效果會自動加上 <code>layer-reference</code> 標籤，讀取其他<a class="term" href="#screen-timeline">影格</a>的效果加上 <code>frame-reference</code>，使用 <code>ctx.movePivot</code> 的效果則加上 <code>pivot-move</code>，宣告了 <code>transform</code> 的效果加上 <code>3d</code>。這些標籤無法移除，且計入 8 個上限；若已無空位，會出現錯誤要求你移除其他標籤。</li>
 <li>若伺服器拒絕套件，原因會以「伺服器拒絕：…」顯示在檢查清單的最後。</li>
 </ul>
 <h4>須知</h4>
@@ -3896,19 +3928,22 @@
 <p>用控點旋轉、<a class="term" href="#screen-top-bar">縮放</a>、移動和扭曲目前 <a class="term" href="#screen-timeline">cel</a> 的<a class="term" href="#tools-select">選取範圍</a>（或全部像素）。可用 <span class="key" data-cmd="편집/변형(회전·크기)…"><kbd>Ctrl</kbd>+<kbd>T</kbd></span> 或編輯選單的 <strong>變形（旋轉/大小）…</strong> 開啟。</p>
 <p>套用前，每次拖曳都會從原圖重新繪製，因此像素不會糊掉。</p>
 <h4>操作</h4>
-<figure class="shot"><img src="../assets/guide/tools-transform.png" alt="選取頭部並旋轉 18 度的變形模式（藍色方框）及其工具選項" width="936" height="671" loading="lazy"><figcaption>① 內側（移動） · ② 方形控點（尺寸） · ③ 邊框外側附近（旋轉） · ④ 旋轉中心 · ⑤ 套用 · ⑥ 取消 · ⑦ 角度、寬/高 %、中心 X/Y · ⑧ 方塊寬 × 高 + 鎖鏈 · ⑨ 翻轉 · ⑩ 重新取樣</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/tools-transform.png" alt="選取頭部並旋轉 18 度的變形模式（藍色方框）及其工具選項" width="936" height="671" loading="lazy"><figcaption>① 內側（移動） · ② 方形控點（尺寸） · ③ 邊框外側附近（旋轉） · ④ 旋轉中心的縮放控點（X、Y 與中央方塊） · ⑤ 套用 · ⑥ 取消 · ⑦ 角度、寬/高 %、中心 X/Y · ⑧ 方塊寬 × 高 + 鎖鏈 · ⑨ 翻轉 · ⑩ 重新取樣</figcaption></figure>
 <div class="table-wrap"><table>
 <thead><tr><th>動作</th><th>結果</th></tr></thead>
 <tbody>
 <tr><td>① 拖曳內側、方向鍵</td><td>移動（<kbd>Shift</kbd>+方向鍵 = 8px）。</td></tr>
 <tr><td>② 拖曳方形控點</td><td>調整大小（<kbd>Shift</kbd> = 保持比例，<kbd>Alt</kbd> = 以中心為基準）。拖過對側時會翻轉。</td></tr>
 <tr><td>③ 拖曳邊框外側附近</td><td>以旋轉中心為軸旋轉（<kbd>Shift</kbd> = 以 15° 為單位）。</td></tr>
-<tr><td>④ 拖曳 / 雙擊旋轉中心</td><td>以半像素為單位移動旋轉中心 / 將其重設到方塊中央。</td></tr>
+<tr><td>④ 拖曳紅色 X 或綠色 Y 軸桿末端的方塊</td><td>只縮放該軸；向外拖曳一個軸桿的長度即為 2 倍（<kbd>Shift</kbd> = 寬高一起）。旋轉中心保持不動。</td></tr>
+<tr><td>④ 拖曳中央的白色方塊</td><td>寬高等比縮放（向右或向上拖曳 = 放大）。旋轉中心保持不動。</td></tr>
+<tr><td>④ <kbd>Alt</kbd>+拖曳中央方塊 / 雙擊中央方塊</td><td>以半像素為單位移動旋轉中心 / 將其重設到方塊中央。</td></tr>
 <tr><td><span class="key" data-cmd="편집/선택 내려놓기"><kbd>Enter</kbd></span> 或 ⑤ <strong>套用</strong></td><td>套用（算作一個復原步驟）</td></tr>
 <tr><td><span class="key" data-cmd="편집/선택 해제(캔버스)"><kbd>Esc</kbd></span>、<span class="key" data-cmd="편집/실행취소"><kbd>Ctrl</kbd>+<kbd>Z</kbd></span> 或 ⑥ <strong>取消</strong></td><td>回到變形之前</td></tr>
 </tbody>
 </table></div>
 <ul>
+<li>④ 縮放控點與<a href="#animation-stage">動畫舞台</a>的縮放工具<a class="term" href="#parts-skins">外觀</a>相同。它位於旋轉中心，軸桿會隨方塊一起旋轉。滑鼠移到上方的控點會變成黃色。</li>
 <li>拖曳途中按下或放開 <kbd>Ctrl</kbd>、<kbd>Alt</kbd> 或 <kbd>Shift</kbd> 會立即生效。</li>
 <li>旋轉中心一開始位於目前<a class="term" href="#screen-timeline">圖層</a>在此<a class="term" href="#screen-timeline">影格</a>的<a href="#tools-pivot">樞紐點</a>。移動旋轉中心不會改變<a class="term" href="#tools-pivot">樞紐點</a>。</li>
 <li>切換工具、儲存或進行其他操作時，會先套用變形。預覽不會顯示<a class="term" href="#screen-layer-effects">圖層效果</a>。</li>
@@ -4057,7 +4092,8 @@
 <tr><td>在框內拖曳、方向鍵</td><td>同時移動所有影格的圖像（<kbd>Shift</kbd>+方向鍵 = 8px）。</td></tr>
 <tr><td>① 拖曳方形控點</td><td>調整大小（<kbd>Shift</kbd> = 維持比例，<kbd>Alt</kbd> = 以中心為準，<kbd>Ctrl</kbd> = 自由扭曲）。</td></tr>
 <tr><td>在邊框外側附近拖曳</td><td>旋轉（<kbd>Shift</kbd> = 以 15° 為單位）。每個影格各自繞自己的<a class="term" href="#tools-pivot">樞紐點</a>旋轉。</td></tr>
-<tr><td>拖曳<a class="term" href="#tools-transform">旋轉中心</a></td><td>所有影格的旋轉中心都會移動相同的距離。</td></tr>
+<tr><td>拖曳<a class="term" href="#tools-transform">旋轉中心</a>的 X、Y 或中央方塊</td><td>與<a href="#tools-transform">變形模式</a>相同：X 或 Y 方塊只縮放該軸，中央方塊等比縮放。所有影格都以相同比例變化。</td></tr>
+<tr><td><kbd>Alt</kbd>+拖曳中央方塊</td><td>所有影格的旋轉中心都會移動相同的距離。</td></tr>
 <tr><td>按右鍵、右鍵拖曳</td><td>與<a href="#tools-transform">變形模式</a>相同（選單、只移動圖案、繞方框中心旋轉、① 控點邊距）。</td></tr>
 <tr><td>在<a class="term" href="#screen-timeline">時間軸</a>點選其他影格</td><td>若是同一圖層，模式會繼續並顯示該影格。選取其他圖層則會取消，不套用。</td></tr>
 <tr><td><span class="key" data-cmd="편집/선택 내려놓기"><kbd>Enter</kbd></span> / <span class="key" data-cmd="편집/선택 해제(캔버스)"><kbd>Esc</kbd></span></td><td>套用 / 取消</td></tr>
@@ -4839,7 +4875,7 @@
 
 <h3 id="animation-screen"><span class="nolink">畫面</span>配置</h3>
 <p>想讓畫好的圖片動起來時，請按一下<a class="term" href="#screen-top-bar">頂端列</a>的 <strong><span class="nolink">動畫</span></strong> 分頁。整個視窗會切換到動畫<span class="nolink">畫面</span>；按一下 <strong><span class="nolink">繪圖</span></strong> 即可回到繪圖。檢視其他分頁時，動畫會保持原樣。</p>
-<figure class="shot"><img src="../assets/guide/animation-screen.png" alt="動畫分頁：左側是檔案／已開啟的文件匯入窗格，以及物件清單（Character 下有 Legs、Body、Head，Gear 下有 Weapon）；中間是直式工具列、選項列與手持長劍的狼耳冒險者場景，下方是播放列和排列著關鍵影格的時間軸；右側是檢查器，顯示 Weapon 的名稱、父物件、位置、旋轉、縮放、樞紐點與場景設定；底部是新增、開啟和儲存按鈕" width="1600" height="932" loading="lazy"><figcaption>① 動畫分頁 · ② 匯入窗<span class="nolink">格</span> · ③ 物件階層 · ④ 舞台工具列 · ⑤ 選項列 · ⑥ 場景 · ⑦ 播放列 · ⑧ 時間軸 · ⑨ 檢查器 · ⑩ 檔案按鈕</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/animation-screen.png" alt="動畫分頁：左側是檔案／已開啟的文件匯入窗格，以及物件清單（Character 下有 Legs、Body、Head，Gear 下有 Weapon）；中間是直式工具列、選項列與手持長劍的狼耳冒險者場景，下方是播放列和排列著關鍵影格的時間軸；右側是檢查器，顯示 Weapon 的名稱、父物件、位置、旋轉、縮放、樞紐點與場景設定；底部是新增、開啟和儲存按鈕；右下角是匯出至 Unity… 和匯出至 Godot… 按鈕" width="1600" height="932" loading="lazy"><figcaption>① 動畫分頁 · ② 匯入窗<span class="nolink">格</span> · ③ 物件階層 · ④ 舞台工具列 · ⑤ 選項列 · ⑥ 場景 · ⑦ 播放列 · ⑧ 時間軸 · ⑨ 檢查器 · ⑩ 檔案按鈕</figcaption></figure>
 <ul class="marks">
 <li>① <strong><span class="nolink">動畫</span></strong> 分頁：目前所在的分頁背景較亮，下方有一條藍線。名稱後的「（測試版）」表示此功能仍在改進中。</li>
 <li>② 匯入窗<span class="nolink">格</span>：選擇要加入為物件的檔案或已開啟的文件（請參閱<a href="#animation-add">加入圖片</a>）。</li>
@@ -4849,8 +4885,8 @@
 <li>⑥ 場景：物件以目前<a class="term" href="#screen-timeline">影格</a>的狀態顯示；拖曳選取的物件即可移動。</li>
 <li>⑦ 播放列：播放與逐<span class="nolink">格</span>移動、FPS、<a class="term" href="#animation-graph">曲線圖檢視</a>，以及加寬<span class="nolink">時間軸</span>（請參閱<a href="#animation-playback">播放列與長度</a>）。</li>
 <li>⑧ <span class="nolink">時間軸</span>：依物件與數值，在關鍵影格所在的影格上顯示關鍵影格（請參閱<a href="#animation-timeline">動畫時間軸</a>）。</li>
-<li>⑨ 檢查器：選取物件的數值與關鍵影格按鈕，下方是場景設定、引擎<span class="nolink">匯出</span>與算繪（請參閱<a href="#animation-keys">關鍵影格與檢查器</a>和<a href="#animation-export">匯出</a>）。</li>
-<li>⑩ <strong><span class="nolink">新增</span></strong> · <strong><span class="nolink">開啟…</span></strong> · <strong><span class="nolink">儲存…</span></strong> · <strong><span class="nolink">另存新檔…</span></strong>：處理動畫檔案（請參閱下方的「檔案」）。</li>
+<li>⑨ 檢查器：選取物件的數值與關鍵影格按鈕，下方是場景設定與算繪（請參閱<a href="#animation-keys">關鍵影格與檢查器</a>和<a href="#animation-export">匯出</a>）。</li>
+<li>⑩ <strong><span class="nolink">新增</span></strong> · <strong><span class="nolink">開啟…</span></strong> · <strong><span class="nolink">儲存…</span></strong> · <strong><span class="nolink">另存新檔…</span></strong>：處理動畫檔案（請參閱下方的「檔案」）。按鈕列右端的 <strong><span class="nolink">匯出至 Unity…</span></strong> · <strong><span class="nolink">匯出至 Godot…</span></strong> 用於<span class="nolink">匯出</span>至遊戲引擎（請參閱<a href="#animation-export">匯出</a>）。</li>
 </ul>
 <h4>場景</h4>
 <p>場景沒有<a class="term" href="#screen-canvas">畫布</a>：是一片無邊的地面，帶有<span class="nolink">格</span>線，以及穿過原點的紅色 X 軸和綠色 Y 軸。選取的物件會有藍色外框，其子孫物件則有淡淡的外框，方便看出哪些圖片會一起移動。場景底部的一行文字會說明目前工具的用法。</p>
@@ -4924,7 +4960,7 @@
 
 <h3 id="animation-keys">關鍵影格與檢查器</h3>
 <p>右側的檢查器會顯示並編輯選取物件的數值。變更數值會在目前<a class="term" href="#screen-timeline">影格</a>建立關鍵影格，關鍵影格之間的動作會自動補上。</p>
-<figure class="shot"><img src="../assets/guide/animation-keys.png" alt="Weapon 的檢查器：物件方塊（名稱、父物件 Gear、顯示），位置 X/Y/Z 與旋轉 X/Y/Z 每一列都有數值、菱形關鍵影格按鈕、增量與增加按鈕，旋轉 Z 的菱形為實心；縮放與不透明度方塊；動畫方塊（播放、結束時、速度）；樞紐點與圖片方塊，有 X/Y 以及中央和底部中央按鈕" width="324" height="755" loading="lazy"><figcaption>① 關鍵影格菱形 · ② 增量與增加按鈕 · ③ 父物件 · ④ 樞紐點按鈕</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/animation-keys.png" alt="Weapon 的檢查器：物件方塊（名稱、父物件 Gear、顯示）；位置、旋轉、縮放與不透明度方塊頂端各有一個本機按鈕，每一列有數值和菱形關鍵影格按鈕，旋轉 Z 的菱形為實心；動畫方塊（播放、結束時、速度）；樞紐點與圖片方塊，有 X/Y 以及中央和底部中央按鈕" width="324" height="840" loading="lazy"><figcaption>① 關鍵影格菱形 · ② 本機/全域 · ③ 父物件 · ④ 樞紐點按鈕</figcaption></figure>
 <h4>可製作動畫的數值</h4>
 <div class="table-wrap"><table>
 <thead><tr><th>數值</th><th>意義</th></tr></thead>
@@ -4935,15 +4971,20 @@
 <tr><td class="nolink">不透明度</td><td>0–100%；會與父物件的不透明度相乘。</td></tr>
 </tbody>
 </table></div>
-<p>在場景設定中使用透視攝影機時，Z 越大看起來越大，X/Y 旋轉也會有透視效果。關閉透視時，Z 只決定繪製順序（請參閱<a href="#animation-export">場景設定</a>）。</p>
+<p>在場景設定中使用透視攝影機時，Z 越大看起來越大，X/Y 旋轉也會有透視效果。關閉透視時，Z 只決定繪製順序（請參閱<a href="#animation-export">場景設定</a>）。新場景開始時透視為關閉狀態。</p>
 <h4>何時建立關鍵影格</h4>
 <p>沒有錄製按鈕（就像 Unity 的錄製模式一直開著）。無論是用舞台工具拖曳，還是在檢查器中編輯數字，只要變更數值，就會在目前影格建立關鍵影格。因此，移到另一個影格再次移動或旋轉物件，就會在那裡加入關鍵影格。</p>
 <p>在影格 0 以外的影格變更一個原本沒有關鍵影格的數值時，也會在影格 0 建立一個保存原值的關鍵影格，讓數值從開頭逐漸變化到該影格。</p>
 <ul class="marks">
 <li>① 數值旁的菱形就是它的關鍵影格按鈕：藍色實心 = 目前影格有關鍵影格，藍色外框 = 只有其他影格有關鍵影格，暗淡外框 = 沒有關鍵影格。按一下可在此影格以目前數值加入關鍵影格，或移除此處的關鍵影格。</li>
-<li>② 位置與旋轉列上的增量方塊（位置初始為 1，旋轉初始為 15°；負值為減少）及其增加按鈕：將該量加到目前數值上，並在目前影格設定關鍵影格。</li>
 </ul>
 <p>按 <kbd>K</kbd> 可在目前影格為選取物件的所有數值設定關鍵影格。</p>
+<h4>本機值與全域值</h4>
+<ul class="marks">
+<li>② <strong><span class="nolink">本機</span></strong> · <strong><span class="nolink">全域</span></strong>：位於 <strong><span class="nolink">位置</span></strong>、<strong><span class="nolink">旋轉</span></strong>、<strong><span class="nolink">縮放與不透明度</span></strong> 各組頂端的按鈕，用來切換該組數值方塊顯示與編輯的是哪種基準的值。圖示與舞台上的<a href="#animation-stage">控點座標系</a>按鈕相同（方塊 = 本機，地球 = 全域）。每組分別設定，重新啟動應用程式後仍會保留。</li>
+</ul>
+<p>本機是寫入關鍵影格的值本身，也就是相對於父物件的值。全域是加上各父物件的位置、旋轉、縮放與不透明度後、以場景為基準的值。縮放是乘上父物件縮放後的值（不含旋轉的父物件造成的傾斜），不透明度是乘上父物件不透明度後的值，因此無法比父物件更不透明。沒有父物件時兩者相同。</p>
+<p>即使在全域下編輯，寫入關鍵影格的仍是相對於父物件的值。因此父物件有旋轉時，只改全域值的一個軸，其他本機軸的值也可能一起改變，每個改變的值都會在目前影格建立關鍵影格。</p>
 <h4>父物件與樞紐點</h4>
 <ul class="marks">
 <li>③ <strong><span class="nolink">父物件</span></strong>：把物件附加到另一個物件上，讓位置、旋轉與縮放相對於該父物件（位置 0, 0 = 父物件的樞紐點），就像把手臂裝到身體上。物件自己的子孫不能成為它的父物件，變更父物件時，物件在<span class="nolink">畫面</span>上的位置保持不變。</li>
@@ -5146,8 +5187,8 @@
 <p>移到結尾之後並變更數值即可加入關鍵影格，讓動畫變長；刪除最後一個關鍵影格或將它往前移，即可讓動畫變短。</p>
 
 <h3 id="animation-export"><span class="nolink">匯出</span>與場景設定</h3>
-<p>用於將完成的動畫<span class="nolink">匯出</span>為遊戲引擎檔案，或算繪成<a class="term" href="#screen-timeline">影格</a>。它們和場景設定一起位於檢查器底部（未選取物件時位於頂部）。</p>
-<figure class="shot"><img src="../assets/guide/animation-export.png" alt="未選取物件時的檢查器：場景方塊（每單位像素 16、背景 無、攝影機 透視 400）、匯出至遊戲引擎方塊（匯出至 Unity… 和匯出至 Godot… 按鈕）以及算繪為圖片方塊（縮放 4、平滑邊緣、關於 25 個影格 12 fps 的說明，以及以新分頁開啟）" width="320" height="340" loading="lazy"><figcaption>① 場景 · ② <span class="nolink">匯出</span>至遊戲引擎 · ③ 算繪為圖片</figcaption></figure>
+<p>用於將完成的動畫<span class="nolink">匯出</span>為遊戲引擎檔案，或算繪成<a class="term" href="#screen-timeline">影格</a>。<span class="nolink">匯出</span>至遊戲引擎的按鈕位於底部按鈕列的右側；算繪和場景設定一起位於檢查器底部（未選取物件時位於頂部）。</p>
+<figure class="shot"><img src="../assets/guide/animation-export.png" alt="未選取物件時的檢查器和底部按鈕列的右端：場景方塊（每單位像素 16、背景 無、攝影機 透視關閉，距離 400 顯示為灰色）、算繪為圖片方塊（縮放 1、平滑邊緣關閉、關於 25 個影格 12 fps 的說明，以及以新分頁開啟），以及按鈕列中的匯出至 Unity… 和匯出至 Godot… 按鈕" width="322" height="516" loading="lazy"><figcaption>① 場景 · ② <span class="nolink">匯出</span>至遊戲引擎（按鈕列右側） · ③ 算繪為圖片</figcaption></figure>
 <h4>場景設定</h4>
 <ul class="marks">
 <li>① <strong><span class="nolink">場景</span></strong>：整個場景的設定。</li>
@@ -5157,12 +5198,12 @@
 <tbody>
 <tr><td class="nolink">每單位像素</td><td><span class="nolink">匯出</span>至遊戲引擎時，多少圖片像素構成一個單位（Pixels Per Unit）。依最先加入的 Chickxel 文件設定。</td></tr>
 <tr><td class="nolink">背景</td><td>場景地面的顏色。按一下選擇顏色；將 Alpha 設為 0 即可回到透明。</td></tr>
-<tr><td class="nolink">攝影機</td><td>開啟 <strong><span class="nolink">透視</span></strong> 後，越近的物件（Z 越大）看起來越大，X/Y 旋轉也會有透視效果。旁邊的方塊是攝影機距離（圖片像素）：越小透視越強，Z 超過此距離（位於攝影機後方）的物件不會繪製。關閉時，Z 只決定繪製順序。</td></tr>
+<tr><td class="nolink">攝影機</td><td>開啟 <strong><span class="nolink">透視</span></strong> 後，越近的物件（Z 越大）看起來越大，X/Y 旋轉也會有透視效果。旁邊的方塊是攝影機距離（圖片像素）：越小透視越強，Z 超過此距離（位於攝影機後方）的物件不會繪製。關閉時，Z 只決定繪製順序。新場景開始時為關閉狀態。</td></tr>
 </tbody>
 </table></div>
 <h4><span class="nolink">匯出</span>至遊戲引擎</h4>
 <ul class="marks">
-<li>② <strong><span class="nolink">匯出至 Unity…</span></strong> · <strong><span class="nolink">匯出至 Godot…</span></strong>：這個分頁的<span class="nolink">主要</span>用途。選擇資料夾（例如引擎專案中的美術資料夾），檔案就會建立在那裡。若檔案已存在，會詢問是否覆寫，並保留 Unity <code>.meta</code> 的 guid，讓引擎中的連結不會中斷。</li>
+<li>② <strong><span class="nolink">匯出至 Unity…</span></strong> · <strong><span class="nolink">匯出至 Godot…</span></strong>：位於底部按鈕列右側，是這個分頁的<span class="nolink">主要</span>用途。將滑鼠停在按鈕上，工具提示會說明會建立什麼。選擇資料夾（例如引擎專案中的美術資料夾），檔案就會建立在那裡。若檔案已存在，會詢問是否覆寫，並保留 Unity <code>.meta</code> 的 guid，讓引擎中的連結不會中斷。</li>
 </ul>
 <ul>
 <li>物件樹會原樣保留（父物件、子物件與繪製順序）。</li>
@@ -5185,11 +5226,12 @@
 <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>作用</th></tr></thead>
 <tbody>
-<tr><td class="nolink">縮放</td><td>一個圖片像素會變成多少像素（預設 4）。越大，旋轉後的像素越平滑；為 1 時，旋轉後的像素會重新對齊<a class="term" href="#screen-top-bar-view">像素格線</a>。</td></tr>
-<tr><td class="nolink">平滑邊緣</td><td>對每個像素進行 3×3 取樣並取平均，讓旋轉圖片的邊緣更平滑。關閉 = 清晰銳利，沒有半透明。</td></tr>
+<tr><td class="nolink">縮放</td><td>一個圖片像素會變成多少像素（新場景為 1）。越大，旋轉後的像素越平滑；為 1 時，旋轉後的像素會重新對齊<a class="term" href="#screen-top-bar-view">像素格線</a>。</td></tr>
+<tr><td class="nolink">平滑邊緣</td><td>對每個像素進行 3×3 取樣並取平均，讓旋轉圖片的邊緣更平滑。關閉 = 清晰銳利，沒有半透明。新場景中為關閉。</td></tr>
 <tr><td class="nolink">以新分頁開啟</td><td>算繪每個影格（顯示進度視窗），以新的<a class="term" href="#screen-tabs">文件分頁</a>開啟並切換到繪圖<span class="nolink">畫面</span>。請<a href="#export">從該文件</a><span class="nolink">匯出</span> GIF、PNG 或<a class="term" href="#screen-export">精靈表</a>。</td></tr>
 </tbody>
 </table></div>
+<p>未旋轉的圖片會對齊圖片像素<a class="term" href="#screen-timeline">格</a>，因此即使位於半像素位置，也不會模糊或多出一格。舞台預覽仍按原位置顯示。</p>
 <p>由於沒有<a class="term" href="#screen-canvas">畫布</a>，結果的大小是所有影格中圖片所及的範圍。沒有可算繪的內容或結果過大時，會顯示提示。</p>
 </section>
 
@@ -5767,6 +5809,7 @@
 <li>它像有位置的圖層一樣擁有自己的大小和位置，可以放進父<a class="term" href="#parts-concept">子圖層</a>樹。不能加入<a class="term" href="#parts-skins">外觀</a>。在時間軸中，名稱前有紫色立方體圖示，整列背景為淺紫色（動畫階層清單中也一樣）。</li>
 <li>位置、旋轉和大小按影格分別保存，影格之間不會自動補間。新的空白影格會沿用上一格的樣子和<a class="term" href="#tools-transform">變形</a>。</li>
 <li>3D 物件圖層上不能繪製像素。像素專用選單項目會變灰，繪圖工具快速鍵只會顯示提示。要繪製，請把它轉換為像素圖層（見下文）。</li>
+<li>選取該圖層，在<a href="#tools-canvas-size">畫布大小模式</a>（<span class="key" data-cmd="편집/캔버스 크기…"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd></span>）中變更圖層大小時，會像其他圖層一樣處理。以右鍵拖曳控點只增減邊距時，物件保持原本的像素大小，在畫面上的位置也不變；直接拖曳連同圖像一起拉伸或縮小時，物件也會相應變大或變小。由於是 3D，會依橫向與縱向倍率的平均值等比縮放。用文件<a class="term" href="#tools-canvas-size">畫布大小</a>拉伸或縮小圖像時也是如此。</li>
 </ul>
 <h4>3D 工具</h4>
 <figure class="shot"><img src="../assets/guide/model-layer.png" alt="選取 3D 移動工具的畫布：左側工具列中的 4 個 3D 工具、圖層的虛線區域、小雞模型中央的 X、Y、Z 軸箭頭，標有 1～3" width="551" height="332" loading="lazy"><figcaption>① 3D 工具 · ② 圖層區域（虛線） · ③ 軸箭頭和中央方塊</figcaption></figure>

@@ -380,8 +380,10 @@ UiStrings.Anim_AddDocument,从打开的文档,From open document
 UiStrings.Anim_AddFile,从文件…,From file…
 UiStrings.Anim_AddSelected,添加,Add
 UiStrings.Anim_AddTip,将图像文件（包括动态 GIF、APNG、WebP 和 Chickxel 文档）或打开的文档添加为对象。多帧图像会按各自的时长循环播放。,"Adds an image file (animated GIF, APNG, WebP and Chickxel documents included) or an open document as an object. Several frames loop at their own durations."
-UiStrings.Anim_AddValueAmountTip,要增加的量（负数为减少）— 右侧的加号按钮会将其加到当前值,Amount to add (negative to subtract) — the add button on the right adds it to the current value
-UiStrings.Anim_AddValueTip,加：将左侧数值加到当前值，并在此帧设置关键帧,Add: adds the number on the left to the current value and keys it at this frame
+UiStrings.Anim_FieldsLocal,局部,Local
+UiStrings.Anim_FieldsGlobal,全局,Global
+UiStrings.Anim_FieldsLocalTip,数值基准：局部——显示和编辑相对于父对象的值。点击切换为全局,Values: Local — shows and edits values relative to the parent. Click for Global
+UiStrings.Anim_FieldsGlobalTip,数值基准：全局——显示和编辑包含父对象变换的场景值（关键帧仍保存相对于父对象的值）。点击切换为局部,Values: Global — shows and edits scene values that include the parent's transform (keys still store values relative to the parent). Click for Local
 UiStrings.Anim_Background,背景色,Background
 UiStrings.Anim_BackgroundNone,无,None
 UiStrings.Anim_BackgroundTip,选择背景色（在取色器中将 Alpha 设为 0 即为透明）,Pick the background color (set alpha to 0 in the color picker for transparent)
@@ -447,7 +449,6 @@ UiStrings.Anim_Frame,帧,Frame
 UiStrings.Anim_FrameInfo,图像 {0}×{1}，帧数：{2},"Image {0}×{1}, {2} frames"
 UiStrings.Anim_GraphEmpty,点击左侧的数值名称以查看其曲线图。,Click a value name on the left to see its graph.
 UiStrings.Anim_GraphTip,曲线图视图：显示数值随时间变化的曲线。点击左侧名称显示该数值，Ctrl(⌘)+点击可追加。拖动关键帧可更改其帧和数值（Shift = 仅限单一方向），右键点击曲线可设置该段形状，双击可添加关键帧。,"Graph view: curves of how values change over time. Click a name on the left to show that value, Ctrl(⌘)+click to add it. Drag a key to change its frame and value (Shift = one direction only), right-click a curve to set that segment's shape, double-click it to add a key."
-UiStrings.Anim_GroupEngine,导出到游戏引擎,Export to game engine
 UiStrings.Anim_GroupExport,渲染为图像,Render to image
 UiStrings.Anim_GroupObject,对象,Object
 UiStrings.Anim_GroupPivot,轴心点与图像,Pivot and image
@@ -2795,6 +2796,7 @@ UiStrings.Publish_NotMine,无法发布获取的资源。请先将其复制到你
 UiStrings.Publish_OpenPage,打开网站,Open website
 UiStrings.Publish_Package,包,Package
 UiStrings.Publish_PivotMoveTag,此效果会报告绘图移动的距离（ctx.movePivot），因此始终带有 pivot-move 标签（无法移除，且计入 8 个标签之内）。,"This effect reports how far it moves the drawing (ctx.movePivot), so it always carries the pivot-move tag (it can't be removed and counts toward the 8 tags)."
+UiStrings.Publish_Model3DTag,此效果使用 3D 对象图层专用功能（transform），因此总会带有 3d 标签（不能删除，计入 8 个标签）。,"This effect uses a 3D object layer feature (transform), so it always carries the 3d tag (it can't be removed and counts toward the 8 tags)."
 UiStrings.Publish_Preview,列表预览,List preview
 UiStrings.Publish_PreviewAuto,使用资源预览,Use Asset Preview
 UiStrings.Publish_PreviewCustom,已选图片：{0},Chosen image: {0}
@@ -6000,7 +6002,7 @@ UiStrings.Model3D_LightMode,光照方式,Light mode
 UiStrings.Model3D_LightOwn,此图层光照,This layer's light
 UiStrings.Model3D_LightGlobal,文档共享光照,Shared document light
 UiStrings.Model3D_LightNone,无光照（原始颜色）,No light (original colors)
-UiStrings.Model3D_LightModeTip,此图层光照：每个图层使用各自的光照。文档共享光照：选择此项的 3D 图层共用同一光照方向和亮度（在一个图层中修改会全部改变，首次选择时沿用已有的共享光照）。无光照：不加明暗，按材质和纹理的原始颜色绘制。更改后会重绘所有帧。,This layer's light: each layer has its own light. Shared document light: 3D layers set to this share one light direction and brightness (change it on one layer and they all change; choosing it takes the existing shared light). No light: draws the original material and texture colors without shading. Changing this redraws every frame.
+UiStrings.Model3D_LightModeTip,此图层光照：每个图层使用各自的光照。文档共享光照：选择此项的 3D 图层共用同一光照方向和亮度（在一个图层中修改会全部改变，首次选择时沿用已有的共享光照）。无光照：不加明暗，按材质和纹理的原始颜色绘制。更改后会重绘所有帧。,"This layer's light: each layer has its own light. Shared document light: 3D layers set to this share one light direction and brightness (change it on one layer and they all change; choosing it takes the existing shared light). No light: draws the original material and texture colors without shading. Changing this redraws every frame."
 UiStrings.Model3D_Settings,3D 设置…,3D settings…
 UiStrings.Model3D_SettingsTip,重新打开此图层的 3D 模型：相机、光照、像素整理、描边和尺寸（像素转 3D 模型还可上色和改形状）。应用后会重绘所有帧。,"Reopens this layer's 3D model: camera, light, pixel tidy-up, outline and size (and painting and shape for Pixel-to-3D models). Applying redraws every frame."
 UiStrings.Model3D_AddLayerButton,添加为 3D 图层,Add as 3D layer
@@ -6957,6 +6959,8 @@ DomainStrings.Publish_NoTags,没有标签的包在商店中很难被找到。,Wi
 DomainStrings.Publish_PackageId,包 ID 必须形如“author-id.name”（由点分隔的两段或以上，每段为小写字母、数字和连字符，最多 100 个字符）。,"The package ID must look like ""author-id.name"" (two or more dot-separated parts of lowercase letters, digits and hyphens, up to 100 characters)."
 DomainStrings.Publish_PivotMoveTag,报告绘图移动距离（移动枢轴）的效果必须带有 pivot-move 标签。,Effects that report how far they move the drawing (move the pivot) must have the pivot-move tag.
 DomainStrings.Publish_PivotMoveTagFull,移动枢轴的效果需要 pivot-move 标签，但这样标签会超过 8 个。请删除一个标签。,"Effects that move the pivot need the pivot-move tag, but that would make more than 8 tags. Remove a tag."
+DomainStrings.Publish_Model3DTagFull,使用 3D 专用功能的效果需要 3d 标签，但这样标签会超过 8 个。请删除一个标签。,"Effects that use 3D-only features need the 3d tag, but that would make more than 8 tags. Remove a tag."
+DomainStrings.Publish_Model3DTag,使用 3D 专用功能（transform）的效果必须带有 3d 标签。,Effects that use 3D-only features (transform) must have the 3d tag.
 DomainStrings.Publish_RecipeNotPublishable,效果预设（保存了多个效果及其数值）无法发布。只有脚本效果可以作为效果发布。,Effect presets (several effects saved with their values) can't be published. Only script effects are published as effects.
 DomainStrings.Publish_Summary,请输入 1–200 个字符的简短描述（不含换行）。,Enter a short description of 1–200 characters (no line breaks).
 DomainStrings.Publish_Tags,最多 8 个标签，每个最多 32 个小写字母、数字和连字符。,"Up to 8 tags, each up to 32 lowercase letters, digits and hyphens."
@@ -7049,7 +7053,7 @@ DomainStrings.Script_InvalidTranslationName,translations.{code}.name 必须是 1
 DomainStrings.Script_InvalidTranslations,"translations 必须是以语言代码（例如 ""en""、""ja""、""zh-Hans""）为键的对象，值包含该语言的 name、description 和 labels（最多 {max} 种语言）。","translations must be an object keyed by language code (e.g. ""en"", ""ja"", ""zh-Hans"") whose values hold that language's name, description and labels (up to {max} languages)."
 DomainStrings.Script_InvalidTypedArrayLength,new {name} 的长度（一个数字或数组参数的长度）必须是 0 到 {max} 之间的整数，且不超出内存限制。,"The length for new {name} (a number, or the length of an array argument) must be a whole number from 0 to {max} within the memory limit."
 DomainStrings.Script_MemoryLimit,已停止：内存使用过多（每次调用最多 {megabytes} MB，数组最多 {length} 个元素）。,Stopped: used too much memory (up to {megabytes} MB per call and {length} array elements).
-DomainStrings.Script_MissingRender,"需要 render(img, ctx, s) 函数。","A render(img, ctx, s) function is required."
+DomainStrings.Script_MissingRender,"需要 render(img, ctx, s) 函数（声明了 transform 时可以省略）。","A render(img, ctx, s) function is required (unless transform is declared)."
 DomainStrings.Script_NoEffect,未找到 effect(...) 声明。,No effect(...) declaration found.
 DomainStrings.Script_RecursionLimit,已停止：函数调用嵌套超过 {depth} 层。,Stopped: function calls nested deeper than {depth} levels.
 DomainStrings.Script_ReservedSettingKey,{key} 不能用作设置键（{keys} 已被效果的运动设置使用）。,{key} cannot be a setting key ({keys} are used by the effect motion settings).
@@ -7169,6 +7173,8 @@ DomainStrings.Model3D_Pivot,移动 3D 中心点,Move 3D pivot
 DomainStrings.Model3D_ToPixels,转换为像素图层,Convert to pixel layer
 DomainStrings.Model3D_Corrupt,存储的 3D 模型已损坏：{error},The stored 3D model is damaged: {error}
 DomainStrings.Model3D_Unreadable,无法读取“{layer}”的 3D 模型，因此以仅含图像的图层打开：{error},"Couldn't read the 3D model of ""{layer}"", so it opens as a picture-only layer: {error}"
+DomainStrings.Script_InvalidTransform,"transform 必须是 transform(t, ctx, s) 函数。","transform must be a transform(t, ctx, s) function."
+DomainStrings.Script_InvalidTransformResult,"transform 必须修改 t，或返回 { position, rotation, scale }（每项都是含数值 x、y、z 的对象）。","transform must change t or return { position, rotation, scale }, each an object with numeric x, y and z."
 ScriptApiStrings.Api_Math_E,自然常数 e。,Euler's number e.
 ScriptApiStrings.Api_Math_PI,圆周率。,Pi.
 ScriptApiStrings.Api_Math_abs,绝对值。,Absolute value.
@@ -7329,6 +7335,23 @@ ScriptApiStrings.Completion_ChickNone,无小鸡（空画布）,No chick (empty c
 ScriptApiStrings.Completion_Keyword,JavaScript 关键字,JavaScript keyword
 ScriptApiStrings.Completion_Local,此源码中的名称,Name in this source
 ScriptApiStrings.Completion_Setting,设置（{type}）,Setting ({type})
+ScriptApiStrings.Api_effect_transform,可选。在 3D 对象图层上，每帧修改模型变换 t（从该帧的值开始：位置为世界单位，旋转为度，缩放为倍数），并在所有其他效果之前重新绘制模型。在其他图层上，图像被视为一张平板：只围绕轴心应用缩放 X/Y 和旋转（忽略位置和缩放 Z）。修改 t 或返回新的值。有 transform 时可以省略 render。,"Optional. On a 3D object layer, changes the model transform t for each frame (it starts at that frame's values: position in world units, rotation in degrees, scale as a factor) and redraws the model before any other effect. On other layers the picture is treated as a flat card: only scale X/Y and rotation are applied around the pivot (position and scale Z are ignored). Change t or return a new one. With transform, render is optional."
+ScriptApiStrings.Api_t_position,位置（世界单位，从该帧的位置开始）。仅用于 3D 图层。,Position in world units (starts at the frame's position). Used on 3D layers only.
+ScriptApiStrings.Api_t_rotation,旋转（度）：x = 前后俯仰，y = 左右转动，z = 在屏幕内倾斜。从该帧的值开始。,"Rotation in degrees: x tilts forward or back, y turns left or right, z rolls within the screen. Starts at the frame's values."
+ScriptApiStrings.Api_t_scale,按模型自身轴的缩放倍数（旋转前）。平面图像上只体现 x 和 y。,Scale factor per model axis (before rotation). Only x and y show on a flat picture.
+ScriptApiStrings.Api_vec3_x,X 分量。,X component.
+ScriptApiStrings.Api_vec3_y,Y 分量。,Y component.
+ScriptApiStrings.Api_vec3_z,Z 分量。,Z component.
+ScriptApiStrings.Api_transform_ctx_is3d,在 3D 对象图层上为 true（否则作为平板应用到图像）。,true on a 3D object layer (otherwise applied to the picture as a flat card).
+ScriptApiStrings.Api_transform_ctx_t,效果范围内的进度（0-1，应用重复和缓动之前）。,"Progress within the effect range (0-1, before repeat and easing)."
+ScriptApiStrings.Api_transform_ctx_phase,已应用重复但未应用缓动的进度（0-1）。,Progress with repeat but before easing (0-1).
+ScriptApiStrings.Api_transform_ctx_progress,已应用重复和缓动的进度（0-1）。动画效果通常使用此值。,Progress with repeat and easing (0-1). Animated effects usually use this.
+ScriptApiStrings.Api_transform_ctx_frame,正在绘制的帧序号（从 0 开始）。,Index of the frame being drawn (from 0).
+ScriptApiStrings.Api_transform_ctx_step,自效果范围第一帧起经过的帧数（从 0 开始）。,Frames since the first frame of the effect range (from 0).
+ScriptApiStrings.Api_transform_ctx_span,效果范围长度减 1。,Length of the effect range minus 1.
+ScriptApiStrings.Api_transform_ctx_rangeStart,效果范围第一帧的帧序号（从 0 开始）。在效果制作器预览中为 0。,Frame number of the first frame of the effect range (from 0). 0 in the effect maker preview.
+ScriptApiStrings.Api_transform_ctx_rangeEnd,效果范围最后一帧的帧序号（rangeStart + span）。在效果制作器预览中为最后一格。,Frame number of the last frame of the effect range (rangeStart + span). The last cell in the effect maker preview.
+ScriptApiStrings.Api_transform_ctx_frameTag,"包含所绘帧的动画标签名称（标签重叠时取第一个）。不在任何标签内或不在项目中（预览）时为 """"。","Name of the animation tag containing the drawn frame (the first tag when tags overlap). """" outside any tag or outside a project (previews)."
 ScriptGuideStrings.Guide_Answer,请用一个代码块（以三个反引号和 js 开头）给出一个完整的 JavaScript 文件（从头到尾，而不只是改动部分或片段），之后最多写几句说明。用户会把整个代码块粘贴到效果制作器编辑器中。,"Answer with one complete JavaScript file in a single code block (opened with three backticks and js) (from start to end, not only the changed part or fragments), followed by at most a few sentences. The user pastes the whole block into the Effect Maker editor."
 ScriptGuideStrings.Guide_AnswerHeading,回答格式,Answer format
 ScriptGuideStrings.Guide_Intro,Chickxel 是一款像素画编辑器。脚本效果是一段小型 JavaScript 源码，按帧改变图层的图像。请遵守以下规则；违反规则的效果将无法读取，或在该帧被跳过。只能使用下方 API 列表中的名称。,"Chickxel is a pixel-art editor. A script effect is one small JavaScript source that changes a layer's image for each frame. Follow the rules below; an effect that breaks them can't be read or is skipped for that frame. Only the names in the API list below are available."
@@ -7353,3 +7376,4 @@ ScriptGuideStrings.Guide_RulesHeading,规则,Rules
 ScriptGuideStrings.Guide_SourceHeading,当前源代码,Current source
 ScriptGuideStrings.Guide_SourceNote,用户正在效果制作器中编辑的源代码。如果用户要求修改，请以此源代码为基础。,"The source the user is editing in the Effect Maker. If asked for a change, start from this source."
 ScriptGuideStrings.Guide_Title,编写 Chickxel 脚本效果的规则,Rules for writing a Chickxel script effect
+ScriptGuideStrings.Guide_RuleTransform,"要修改 3D 对象图层的旋转、缩放或位置，请声明 `transform(t, ctx, s)`，并在该帧的值上加减或相乘来修改 `t.rotation`、`t.scale`、`t.position` 的 `x`、`y`、`z`（旋转为度，位置为世界单位），例如 `t.rotation.y += 360 * ctx.progress`。在 3D 图层上，会在所有其他效果之前用该变换重新绘制模型；在其他图层上，图像被视为平板，只围绕轴心应用缩放 X/Y 和旋转（忽略位置和缩放 Z——用 `ctx.is3d` 区分）。如果效果不再改动图像，可以省略 `render`。旋转或放大会让像素超出原图，请留足 `padding`。此类效果发布时会自动加上 `3d` 标签。","To change a 3D object layer's rotation, scale or position, declare `transform(t, ctx, s)` and change `x`, `y`, `z` of `t.rotation`, `t.scale` and `t.position` (rotation in degrees, position in world units) by adding to or multiplying the frame's values (e.g. `t.rotation.y += 360 * ctx.progress`). On a 3D layer the model is redrawn with that transform before any other effect; on other layers the picture is treated as a flat card and only scale X/Y and rotation are applied around the pivot (position and scale Z are ignored — tell them apart with `ctx.is3d`). Leave out `render` if the effect doesn't change the picture otherwise. Rotating or growing moves pixels outside the source, so give it enough `padding`. Such effects get the `3d` tag automatically when published."

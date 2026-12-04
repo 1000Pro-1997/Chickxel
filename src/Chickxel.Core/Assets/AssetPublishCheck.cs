@@ -43,6 +43,10 @@ public enum PublishIssueCode
     PivotMoveTag,
     /// <summary>그림을 옮긴 거리를 알리는 스크립트인데 꼭 달 태그를 모두 더하면 태그가 <see cref="RemoteCatalogFormat.MaxTags"/>개를 넘음.</summary>
     PivotMoveTagFull,
+    /// <summary>3D 전용 기능(<c>transform</c>)을 쓰는 스크립트(<see cref="ScriptAsset.TransformsModel"/>)인데 태그에 <see cref="ScriptAsset.Model3DTag"/>가 없음.</summary>
+    Model3DTag,
+    /// <summary>3D 전용 기능을 쓰는 스크립트인데 꼭 달 태그를 모두 더하면 태그가 <see cref="RemoteCatalogFormat.MaxTags"/>개를 넘음.</summary>
+    Model3DTagFull,
 }
 
 /// <summary>
@@ -302,17 +306,19 @@ public static class AssetPublishCheck
         if (!AssetTranslations.IsValid(request.Translations)) Error(PublishIssueCode.Translations);
         if (!IsValidTags(request.Tags)) Error(PublishIssueCode.Tags);
         if (request.Tags.Count == 0) Warn(PublishIssueCode.NoTags);
-        // 다른 레이어·프레임을 읽거나 피벗을 옮기는 효과는 layer-reference·frame-reference·pivot-move 태그가 꼭 있어야 한다(상점에서 이런 효과를 따로 찾게)
+        // 다른 레이어·프레임을 읽거나 피벗을 옮기거나 3D 전용 기능을 쓰는 효과는 layer-reference·frame-reference·pivot-move·3d 태그가 꼭 있어야 한다(상점에서 이런 효과를 따로 찾게)
         if (request.Asset.Data is ScriptAsset script)
         {
             bool missLayer = script.ReadsOtherLayers && !request.Tags.Contains(ScriptAsset.LayerReferenceTag);
             bool missFrame = script.ReadsOtherFrames && !request.Tags.Contains(ScriptAsset.FrameReferenceTag);
             bool missPivot = script.MovesPivot && !request.Tags.Contains(ScriptAsset.PivotMoveTag);
-            // 빠진 강제 태그를 모두 더해도 한도 안이어야 한다(layer-reference, frame-reference, pivot-move 차례로 센다)
+            bool miss3D = script.TransformsModel && !request.Tags.Contains(ScriptAsset.Model3DTag);
+            // 빠진 강제 태그를 모두 더해도 한도 안이어야 한다(layer-reference, frame-reference, pivot-move, 3d 차례로 센다)
             int count = request.Tags.Count + (missLayer ? 1 : 0);
             if (missLayer) Error(count > RemoteCatalogFormat.MaxTags ? PublishIssueCode.LayerReferenceTagFull : PublishIssueCode.LayerReferenceTag);
             if (missFrame) Error(++count > RemoteCatalogFormat.MaxTags ? PublishIssueCode.FrameReferenceTagFull : PublishIssueCode.FrameReferenceTag);
             if (missPivot) Error(++count > RemoteCatalogFormat.MaxTags ? PublishIssueCode.PivotMoveTagFull : PublishIssueCode.PivotMoveTag);
+            if (miss3D) Error(++count > RemoteCatalogFormat.MaxTags ? PublishIssueCode.Model3DTagFull : PublishIssueCode.Model3DTag);
         }
         if (issues.Any(issue => issue.IsError)) return new PublishResult(issues, null, null);
 

@@ -182,7 +182,7 @@ public static class LayerEffects
     }
 
     /// <summary>
-    /// 그릴 효과 목록(<see cref="At"/>의 결과)의 켜진 스크립트 효과 중 다른 레이어나 <c>ctx.slice</c>를 읽는 것에 <paramref name="layers"/>를 채운 사본
+    /// 그릴 효과 목록(<see cref="At"/>의 결과)의 켜진 스크립트 효과 중 다른 레이어나 <c>ctx.slice</c>를 읽거나 <c>transform</c>을 선언한 것에 <paramref name="layers"/>를 채운 사본
     /// (<see cref="ScriptEffect.Layers"/>). <paramref name="layers"/>가 null이거나 바꿀 것이 없으면 <paramref name="effects"/> 그대로.
     /// <paramref name="layers"/>는 <see cref="SpriteProject.ScriptLayersAt"/>로 그 레이어·프레임에 맞춰 얻는다.
     /// </summary>
@@ -192,7 +192,7 @@ public static class LayerEffects
         LayerEffect[]? copy = null;
         for (int i = 0; i < effects.Count; i++)
         {
-            if (effects[i] is not ScriptEffect { Enabled: true, Pinned: false } script || !ScriptDefinition.UsesOtherLayers(script)) continue;
+            if (effects[i] is not ScriptEffect { Enabled: true, Pinned: false } script || !ScriptDefinition.NeedsLayerContext(script)) continue;
             copy ??= [.. effects];
             copy[i] = script with { Layers = layers };
         }
@@ -526,6 +526,9 @@ public static class LayerEffects
         var cancel = hooks?.Cancellation ?? CancellationToken.None;
         var done = hooks is { Repeating: false } ? hooks.EffectDone : null;
         var checkpoints = EffectCheckpoints.For(image, effects, source, hooks);
+        // 3D 오브젝트 레이어: transform 스크립트의 변형을 목록 차례로 모아 모델을 다시 그린 그림에서 시작한다(다른 효과보다 먼저 — 그 효과 자리의 render는 그대로).
+        // 그 그림은 효과 1~k의 중간 결과 열쇠에 담기지 않으므로 중간 결과 캐시는 쓰지 않는다
+        if (RedrawModel(image, effects, source, hooks)) checkpoints = null;
         // 앞 효과가 알린 이동(피벗 같이 옮기기는 뒤 효과의 피벗에 더하고, 그림이 옮겨 간 범위는 여백 넓히기에 쓴다). 중간 결과를 꺼내면 그 자리까지의 것도 같이 꺼낸다
         var moves = default(EffectMoves);
         int start = checkpoints?.Restore(image, out moves) ?? 0;
@@ -618,6 +621,28 @@ public static class LayerEffects
         for (int i = index + 1; i < effects.Count && effects[i].ClipToPrevious; i++)
             if (effects[i].Enabled) return true;
         return false;
+    }
+
+    /// <summary>
+    /// 켜진 스크립트 효과 중 <c>transform</c>을 선언하고 3D 모델을 받은 것(<see cref="ScriptLayerContext.Model"/>)이 있으면, 그 프레임의 변형에서 시작해 효과 차례대로
+    /// <c>transform</c>을 거친 변형으로 모델을 <paramref name="image"/> 전체(여백 포함, 원본 셀은 <paramref name="source"/> 자리)에 다시 그린다. 변형이 그대로면 그리지 않고 false.
+    /// 실패한 <c>transform</c>은 그 효과만 건너뛴다(<see cref="Scripting.ScriptEffectRuntime.Transform"/>).
+    /// </summary>
+    private static bool RedrawModel(PixelImage image, IReadOnlyList<LayerEffect> effects, Rectangle source, EffectRunHooks? hooks)
+    {
+        ScriptModelLayer? model = null;
+        var pose = Scene3D.ModelTransform.Identity;
+        var cancel = hooks?.Cancellation ?? CancellationToken.None;
+        for (int i = 0; i < effects.Count; i++)
+        {
+            if (effects[i] is not ScriptEffect { Enabled: true, Layers.Model: { } m } script || !ScriptDefinition.TransformsModel(script)) continue;
+            if (model is null) (model, pose) = (m, m.Pose);
+            pose = Scripting.ScriptEffectRuntime.Transform(script, pose, hooks?.Owner, cancel) ?? pose;
+        }
+        if (model is null || pose == model.Pose && model.CelIsRender || source.Size != model.Size) return false;
+        var area = new Rectangle(-source.X, -source.Y, image.Width, image.Height);
+        image.CopyFrom(model.Object.Expand(model.Size, area).RenderFrame(pose, area.Size, cancel));
+        return true;
     }
 
     /// <summary>

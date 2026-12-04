@@ -197,11 +197,12 @@ internal static class AnimationShots
 
     // ───────────── 키와 인스펙터 ─────────────
 
-    /// <summary>인스펙터(Weapon, 8프레임): ① 키 마름모 ② 더할 수·더하기 ③ 부모 ④ 피벗 단추.</summary>
+    /// <summary>인스펙터(Weapon, 8프레임): ① 키 마름모 ② 위치 묶음의 로컬·글로벌 단추 ③ 부모 ④ 피벗 단추.</summary>
     [Shot("animation-keys")]
     public static void KeysShot(ShotKit k)
     {
-        var (main, ed, _) = Open(k, frame: 8);
+        // 인스펙터가 길어 피벗 단추까지 보이게 창을 높인다
+        var (main, ed, _) = Open(k, frame: 8, height: 1120);
         var panel = ShotKit.Get<Control>(ed, "_objectPanel");
         var parent = ShotKit.Get<Control>(ed, "_parent");
         var fields = ShotKit.Get<System.Collections.IDictionary>(ed, "_fields");
@@ -213,15 +214,15 @@ internal static class AnimationShots
         var rotZRow = (StackPanel)Box(AnimProperty.RotationZ).Parent!;
         var key = rotZRow.Children[1];
         var posXRow = (StackPanel)Box(AnimProperty.PositionX).Parent!;
-        var amount = posXRow.Children[2];
-        var plus = posXRow.Children[3];
+        // 위치 묶음 첫 줄(이름 칸 다음) = 로컬·글로벌 단추
+        var space = ((Grid)posXRow.Parent!).Children[1];
         var center = ButtonWithText(panel, UiStrings.Anim_PivotCenter);
         var foot = ButtonWithText(panel, UiStrings.Anim_PivotFoot);
         var b = ShotKit.Bounds(panel, main).Inflate(4);
         k.Save(main, "animation-keys", crop: b, marks:
         [
             key,
-            Union(main, amount, plus).Inflate(2),
+            space,
             parent,
             Union(main, center, foot).Inflate(2),
         ]);
@@ -545,15 +546,17 @@ internal static class AnimationShots
 
     // ───────────── 내보내기 ─────────────
 
-    /// <summary>오브젝트를 고르지 않은 인스펙터: ① 장면 ② 게임 엔진으로 내보내기 ③ 그림으로 만들기.</summary>
+    /// <summary>오브젝트를 고르지 않은 인스펙터와 단추 줄 오른쪽: ① 장면 ② 게임 엔진으로 내보내기 단추(단추 줄) ③ 그림으로 만들기.</summary>
     [Shot("animation-export")]
     public static void Export(ShotKit k)
     {
-        var (main, ed, _) = Open(k, select: null);
+        // 창을 낮춰 인스펙터 아래 빈 곳을 줄인다(인스펙터와 단추 줄을 한 장에 담음)
+        var (main, ed, _) = Open(k, select: null, height: 560);
         var panel = (StackPanel)ShotKit.Get<Control>(ed, "_objectPanel").Parent!;
         var boxes = panel.Children.Where(c => c.IsVisible).ToList();
-        var u = Union(main, boxes.ToArray());
+        var engine = (Control)ButtonWithText(Root(ed), UiStrings.Anim_ExportUnity).Parent!;
+        var u = Union(main, [.. boxes, engine]);
         var b = new Rect(u.X - 4, u.Y - 14, u.Width + 8, u.Height + 18);
-        k.Save(main, "animation-export", crop: b, marks: [boxes[0], boxes[1], boxes[2]]);
+        k.Save(main, "animation-export", crop: b, marks: [boxes[0], engine, boxes[1]]);
     }
 }

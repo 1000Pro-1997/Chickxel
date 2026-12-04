@@ -49,6 +49,7 @@ public static class ScriptEffectGuide
         Rule(md, ScriptGuideStrings.Guide_RuleAnimated);
         Rule(md, ScriptGuideStrings.Guide_RulePadding);
         Rule(md, ScriptGuideStrings.Guide_RuleMovePivot);
+        Rule(md, ScriptGuideStrings.Guide_RuleTransform);
         Rule(md, ScriptGuideStrings.Guide_RuleFast);
         Rule(md, ScriptGuideStrings.Guide_RuleClipping);
         Rule(md, ScriptGuideStrings.FormatGuide_RuleLayers(tag: IO.ScriptAsset.LayerReferenceTag));

@@ -2336,6 +2336,7 @@
 <tr><td><code>settings</code></td><td>Lista de configurações (veja <a href="#screen-script-api-settings">tipos de configuração</a>)</td></tr>
 <tr><td><code>gradients</code></td><td>Gradientes iniciais das configurações de cor (opcional). Veja Como escrever gradients abaixo</td></tr>
 <tr><td><code>render(img, ctx, s)</code></td><td>Chamada a cada frame; altera <code>img.data</code> no próprio lugar</td></tr>
+<tr><td><code>transform(t, ctx, s)</code></td><td>Altera a <a class="term" href="#tools-transform">transformação</a> do frame (posição, rotação, escala) de uma <a class="term" href="#model-layer">camada de objeto 3D</a>. Com ela, render pode ser omitido (veja Girar e escalar em 3D, abaixo)</td></tr>
 <tr><td><code>animated</code> · <code>motion</code> · <code>easing</code></td><td><code>animated: true</code> = muda ao longo do tempo (adiciona as configurações de velocidade e repetição) · <code>motion: false</code> = oculta velocidade e repetição · <code>easing</code> = <a class="term" href="#screen-effect-settings">easing</a> inicial (<code>"Linear"</code>, <code>"EaseIn"</code>, <code>"EaseOut"</code>, <code>"EaseInOut"</code>)</td></tr>
 <tr><td><code>repeat</code> · <code>repeatCount</code> · <code>movePivot</code></td><td>Valores iniciais para effects animados: modo de repetição Once, Loop ou PingPong (padrão Once) · número de repetições 1–8 (padrão 1) · se os centros dos effects seguintes também se movem (padrão true)</td></tr>
 <tr><td><code>padding</code></td><td>Margem para desenhar fora da imagem: <code>[left, top, right, bottom]</code> ou <code>padding(s, width, height) { … }</code> (veja Desenhar fora da imagem abaixo)</td></tr>
@@ -2373,6 +2374,36 @@
 <li>Quando o alcance depende das configurações, calcule-o com <code>padding(s, width, height) { return [left, top, right, bottom]; }</code>. Caso contrário, informe um valor fixo apenas da distância alcançada.</li>
 <li>Com padding, a origem começa em (<code>ctx.source.x</code>, <code>ctx.source.y</code>) dentro de <code>img</code>. Meça posições relativas à origem a partir de <code>ctx.source</code>, <code>ctx.center</code> ou <code>ctx.pivot</code>.</li>
 </ul>
+<h4>Girar e escalar em 3D</h4>
+<p>Use quando um efeito deve girar ou escalar uma <a href="#model-layer">camada de objeto 3D</a>. Escreva <code>transform(t, ctx, s)</code> na declaração e altere os valores de <code>t</code>: o modelo é redesenhado com essa transformação do frame.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Nome</th><th>Significado</th></tr></thead>
+<tbody>
+<tr><td><code>t.position</code> · <code>t.rotation</code> · <code>t.scale</code></td><td>Cada um é <code>{ x, y, z }</code>: posição em unidades do mundo, rotação em graus, escala como fator, começando pelos valores daquele frame. Altere <code>t</code> no próprio lugar ou retorne um objeto com a mesma forma</td></tr>
+<tr><td><code>ctx</code></td><td>Um objeto menor que o ctx do render: <code>t</code>, <code>phase</code>, <code>progress</code>, <code>frame</code>, <code>step</code>, <code>span</code>, <code>rangeStart</code>, <code>rangeEnd</code>, <code>frameTag</code> (mesmo significado que no render)</td></tr>
+<tr><td><code>ctx.is3d</code></td><td>true numa camada de objeto 3D</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>Numa camada de objeto 3D, o modelo é redesenhado com essa transformação antes de todos os efeitos, seja qual for o lugar do efeito na lista. Com vários efeitos com transform, eles a alteram um após o outro na ordem da lista. O render do efeito continua rodando no lugar dele.</li>
+<li>Nas outras <a class="term" href="#screen-timeline">camadas</a>, a imagem é tratada como uma placa plana e só o que se vê de frente é aplicado: escala X e Y, rotação Z (anti-horária na tela), rotação X e Y (estreita nesse eixo e vira passando de 90°). Posição e escala Z são ignoradas, e o pivô do efeito é o centro. É aplicado no lugar do efeito, antes do render.</li>
+<li>render pode ser omitido. Girar ou aumentar sai da origem, então declare um <code>padding</code> generoso.</li>
+<li>Na prévia do <a href="#screen-effect-maker">Effect Maker</a>, o pintinho é desenhado como um modelo 3D arredondado tão grosso quanto largo (sem o contorno marrom), então os lados aparecem ao transformá-lo.</li>
+<li>Efeitos que usam <code>transform</code> recebem a tag <code>3d</code> automaticamente ao publicar; ela não pode ser removida e <a class="term" href="#start-account">conta</a> entre as 8.</li>
+</ul>
+<h4>Um objeto 3D girando</h4>
+<p>Gira o objeto em torno do eixo Y pelo número de voltas definido ao longo do <a class="term" href="#screen-effect-settings">intervalo do efeito</a>. Não há render, então só a transformação muda. Numa camada que não é 3D, ele estreita e vira como uma carta.</p>
+<pre><code>effect({
+  name: "Girar",
+  animated: true,
+  padding: [8, 8, 8, 8],
+  settings: [
+    { key: "turns", label: "Voltas", type: "int", min: 1, max: 8, default: 1 },
+  ],
+  transform(t, ctx, s) {
+    t.rotation.y += ctx.progress * 360 * s.turns;
+  },
+});</code></pre>
 
 <h3 id="screen-script-api-settings">API de script: tipos de configuração</h3>
 <p>Referência para escolher os campos (números, cores, <a class="term" href="#screen-timeline">layers</a>…) exibidos na <a class="term" href="#screen-effects-dialog">janela de efeitos</a>. Cada item em <code>settings</code> é um campo; leia o valor dele no render como <code>s.key</code>.</p>
@@ -2506,6 +2537,7 @@
 <ul>
 <li>Adicione uma configuração <code>layer</code> para que o usuário escolha a camada e leia-a no render com <code>ctx.layer("key")</code> (sem efeitos), <code>ctx.layerWithEffects("key")</code> (com efeitos) ou <code>ctx.layerEffects("key")</code> (nomes dos efeitos ativados). Não é possível ler uma camada pela posição nem por um nome escrito no código.</li>
 <li>Você recebe a camada mais próxima com o nome escolhido (excluindo esta camada e suas camadas pai; camadas ocultas contam), alinhada a img. A Opacidade da camada não é aplicada.</li>
+<li>Mesmo numa camada com tamanho próprio, como uma parte ou um objeto 3D, o efeito vê o <a class="term" href="#screen-canvas">canvas</a> inteiro e desenha até ele, como numa camada comum. Assim, a camada escolhida não é cortada mesmo fora do tamanho desta camada.</li>
 <li>O valor é null quando a camada não existe, então sempre verifique.</li>
 <li><code>ctx.layerWithEffects</code> ignora os efeitos dessa camada que leem outras camadas com efeitos, então camadas que leem umas às outras nunca entram em loop.</li>
 <li>Alterar os pixels, os efeitos, o nome ou a ordem da camada lida, ou a Borda <a class="term" href="#tools-nine-slice">9-slice</a>, redesenha na hora. No Effect Maker, você visualiza isso em uma <a href="#screen-effect-maker-scene">cena de visualização</a>; ao publicar, a <a class="term" href="#screen-tags">tag</a> <code>layer-reference</code> é adicionada.</li>
@@ -2723,7 +2755,7 @@
 <li><strong>Enviar…</strong>: salva e, se a verificação for aprovada, abre a janela <a href="#screen-asset-publish">Publicar online</a>. A descrição curta e as <a class="term" href="#screen-tags">tags</a> começam com os valores do efeito; a prévia é gerada automaticamente.</li>
 <li>Se a verificação falhar, você será orientado a abrir o botão de status para ver os problemas.</li>
 <li>Uma prévia publicada que passe do limite de tamanho junta os frames de dois em dois.</li>
-<li><a class="term" href="#screen-layer-effects">Efeitos</a> que leem outras <a class="term" href="#screen-timeline">layers</a> sempre recebem a tag <code>layer-reference</code>, e efeitos que leem outros frames, a tag <code>frame-reference</code>.</li>
+<li><a class="term" href="#screen-layer-effects">Efeitos</a> que leem outras <a class="term" href="#screen-timeline">layers</a> sempre recebem a tag <code>layer-reference</code>, e efeitos que leem outros frames, a tag <code>frame-reference</code>. Os que usam <code>transform</code> recebem <code>3d</code>.</li>
 <li>Usar <code>ctx.movePivot</code> adiciona a tag <code>pivot-move</code>. Ela não pode ser removida e <a class="term" href="#start-account">conta</a> no limite de 8 tags.</li>
 </ul>
 <h4>Janela Regras</h4>
@@ -2961,7 +2993,7 @@
 <h4>Verificações e tags</h4>
 <ul>
 <li>Principais erros: ID do pacote, versão, nome, descrição, configurações de idioma ou formato de tag incorretos; falta de prévia para a lista; nome igual ao de outro pacote; versão que não é maior que uma já publicada. Aviso: nenhuma tag.</li>
-<li>Effects que leem outras <a class="term" href="#screen-timeline">layers</a> recebem automaticamente a tag <code>layer-reference</code>; os que leem outros <a class="term" href="#screen-timeline">frames</a>, <code>frame-reference</code>; e os que usam <code>ctx.movePivot</code>, <code>pivot-move</code>. Essas tags não podem ser removidas e contam no limite de 8; se não houver espaço, um erro pede que você remova outra tag.</li>
+<li>Effects que leem outras <a class="term" href="#screen-timeline">layers</a> recebem automaticamente a tag <code>layer-reference</code>; os que leem outros <a class="term" href="#screen-timeline">frames</a>, <code>frame-reference</code>; os que usam <code>ctx.movePivot</code>, <code>pivot-move</code>; e os que declaram <code>transform</code>, <code>3d</code>. Essas tags não podem ser removidas e contam no limite de 8; se não houver espaço, um erro pede que você remova outra tag.</li>
 <li>Se o servidor recusar o pacote, o motivo aparece no fim das verificações como 'Recusado pelo servidor: …'.</li>
 </ul>
 <h4>Bom saber</h4>
@@ -3896,19 +3928,22 @@
 <p>Gire, redimensione, mova e distorça com alças a <a class="term" href="#tools-select">seleção</a> do <a class="term" href="#screen-timeline">cel</a> atual (ou todos os seus pixels). Abra com <span class="key" data-cmd="편집/변형(회전·크기)…"><kbd>Ctrl</kbd>+<kbd>T</kbd></span> ou <strong>Transformar (girar/tamanho)…</strong> no menu Editar.</p>
 <p>Até você aplicar, cada arraste redesenha a partir do original, para que os pixels não fiquem borrados.</p>
 <h4>Controles</h4>
-<figure class="shot"><img src="../assets/guide/tools-transform.png" alt="Modo Transformar (caixa azul) com a cabeça selecionada e girada 18 graus, e suas opções da ferramenta" width="936" height="671" loading="lazy"><figcaption>① Interior (mover) · ② Alça quadrada (tamanho) · ③ Logo fora da borda (girar) · ④ Centro de rotação · ⑤ Aplicar · ⑥ Cancelar · ⑦ Ângulo, largura/altura %, centro X/Y · ⑧ Caixa largura × altura + corrente · ⑨ Espelhar · ⑩ Reamostragem</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/tools-transform.png" alt="Modo Transformar (caixa azul) com a cabeça selecionada e girada 18 graus, e suas opções da ferramenta" width="936" height="671" loading="lazy"><figcaption>① Interior (mover) · ② Alça quadrada (tamanho) · ③ Logo fora da borda (girar) · ④ Alça de escala no centro de rotação (quadrados X, Y e central) · ⑤ Aplicar · ⑥ Cancelar · ⑦ Ângulo, largura/altura %, centro X/Y · ⑧ Caixa largura × altura + corrente · ⑨ Espelhar · ⑩ Reamostragem</figcaption></figure>
 <div class="table-wrap"><table>
 <thead><tr><th>Ação</th><th>Resultado</th></tr></thead>
 <tbody>
 <tr><td>① Arrastar por dentro, setas</td><td><a class="term" href="#tools-move">Mover</a> (<kbd>Shift</kbd>+setas = 8px).</td></tr>
 <tr><td>② Arrastar uma alça quadrada</td><td>Redimensiona (<kbd>Shift</kbd> = manter proporção, <kbd>Alt</kbd> = a partir do centro). Arrastar além do lado oposto espelha.</td></tr>
 <tr><td>③ Arraste logo fora da borda</td><td>Gira em torno do centro de rotação (<kbd>Shift</kbd> = passos de 15°).</td></tr>
-<tr><td>④ Arraste / clique duas vezes no centro de rotação</td><td>Move o centro de rotação em passos de meio pixel / volta-o para o meio da caixa.</td></tr>
+<tr><td>④ Arrastar o quadrado na ponta da barra vermelha X ou verde Y</td><td>Muda a escala só nesse eixo; arrastar para fora o comprimento de uma barra dobra o tamanho (<kbd>Shift</kbd> = as duas direções juntas). O centro de rotação fica no lugar.</td></tr>
+<tr><td>④ Arrastar o quadrado branco central</td><td>Muda a escala por igual nas duas direções (arrastar para a direita ou para cima aumenta). O centro de rotação fica no lugar.</td></tr>
+<tr><td>④ <kbd>Alt</kbd>+arraste / clique duas vezes no quadrado central</td><td>Move o centro de rotação em passos de meio pixel / volta-o para o meio da caixa.</td></tr>
 <tr><td><span class="key" data-cmd="편집/선택 내려놓기"><kbd>Enter</kbd></span> ou ⑤ <strong>Aplicar</strong></td><td>Aplica (um passo de desfazer)</td></tr>
 <tr><td><span class="key" data-cmd="편집/선택 해제(캔버스)"><kbd>Esc</kbd></span>, <span class="key" data-cmd="편집/실행취소"><kbd>Ctrl</kbd>+<kbd>Z</kbd></span> ou ⑥ <strong>Cancelar</strong></td><td>Volta ao estado anterior à transformação</td></tr>
 </tbody>
 </table></div>
 <ul>
+<li>④ A alça de escala tem a mesma forma da ferramenta Escala do <a href="#animation-stage">palco de animação</a>. Ela fica no centro de rotação e as barras giram com a caixa. A alça sob o mouse fica amarela.</li>
 <li>Pressionar ou soltar <kbd>Ctrl</kbd>, <kbd>Alt</kbd> ou <kbd>Shift</kbd> durante o arraste tem efeito na hora.</li>
 <li>O centro de rotação começa no <a href="#tools-pivot">pivot</a> da <a class="term" href="#screen-timeline">layer</a> atual neste <a class="term" href="#screen-timeline">frame</a>. Movê-lo não altera o <a class="term" href="#tools-pivot">pivot</a>.</li>
 <li>Trocar de ferramenta, salvar ou fazer outra ação aplica a transformação antes. A prévia é exibida sem os <a class="term" href="#screen-layer-effects">efeitos de layer</a>.</li>
@@ -4057,7 +4092,8 @@
 <tr><td>Arrastar por dentro, teclas de seta</td><td>Move o desenho de todos os frames juntos (<kbd>Shift</kbd>+setas = 8px).</td></tr>
 <tr><td>① Arrastar um identificador quadrado</td><td>Redimensiona (<kbd>Shift</kbd> = manter proporção, <kbd>Alt</kbd> = a partir do centro, <kbd>Ctrl</kbd> = distorção livre).</td></tr>
 <tr><td>Arrastar logo fora da borda</td><td>Gira (<kbd>Shift</kbd> = passos de 15°). Cada frame gira em torno do próprio <a class="term" href="#tools-pivot">pivot</a>.</td></tr>
-<tr><td>Arrastar o <a class="term" href="#tools-transform">centro de rotação</a></td><td>Move o centro de rotação de todos os frames na mesma medida.</td></tr>
+<tr><td>Arrastar o quadrado X, Y ou central no <a class="term" href="#tools-transform">centro de rotação</a></td><td>Como no <a href="#tools-transform">modo de transformação</a>, o quadrado X ou Y muda a escala só desse eixo e o quadrado central por igual. Todos os frames mudam na mesma proporção.</td></tr>
+<tr><td><kbd>Alt</kbd>+arrastar o quadrado central</td><td>Move o centro de rotação de todos os frames na mesma medida.</td></tr>
 <tr><td>Clique com o botão direito, arrastar com o botão direito</td><td>Igual ao <a href="#tools-transform">modo de transformação</a> (menu, <a class="term" href="#tools-move">mover</a> só o desenho, girar em torno do meio da caixa, ① margens das alças).</td></tr>
 <tr><td>Clicar em outro frame na <a class="term" href="#screen-timeline">timeline</a></td><td>Na mesma camada, o modo continua e mostra esse frame. Selecionar outra camada cancela sem aplicar.</td></tr>
 <tr><td><span class="key" data-cmd="편집/선택 내려놓기"><kbd>Enter</kbd></span> / <span class="key" data-cmd="편집/선택 해제(캔버스)"><kbd>Esc</kbd></span></td><td>Aplicar / cancelar</td></tr>
@@ -4839,7 +4875,7 @@
 
 <h3 id="animation-screen">Layout da tela</h3>
 <p>Clique na aba <strong><span class="nolink">Animação</span></strong> da <a class="term" href="#screen-top-bar">barra superior</a> quando quiser movimentar as imagens que você desenhou. A janela inteira muda para a <a class="term" href="#screen-canvas">tela</a> de animação; clique em <strong><span class="nolink">Desenhar</span></strong> para voltar a desenhar. A animação continua como está enquanto você olha outras abas.</p>
-<figure class="shot"><img src="../assets/guide/animation-screen.png" alt="Aba Animação: à esquerda, o painel de importação Arquivos/Documentos abertos e uma lista de objetos com Pernas, Corpo e Cabeça sob Personagem e Arma sob Equipamento; no meio, uma barra de ferramentas vertical, a barra de opções e uma cena com a aventureira de orelhas de lobo segurando uma espada, com a barra de reprodução e uma timeline de chaves abaixo; à direita, o inspetor com nome, pai, posição, rotação, escala e pivot de Arma e as configurações da cena; embaixo, os botões Novo, Abrir e Salvar" width="1600" height="932" loading="lazy"><figcaption>① Aba Animação · ② Painel de importação · ③ Hierarquia de objetos · ④ Barra de ferramentas do palco · ⑤ Barra de opções · ⑥ Cena · ⑦ Barra de reprodução · ⑧ Timeline · ⑨ Inspetor · ⑩ Botões de arquivo</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/animation-screen.png" alt="Aba Animação: à esquerda, o painel de importação Arquivos/Documentos abertos e uma lista de objetos com Pernas, Corpo e Cabeça sob Personagem e Arma sob Equipamento; no meio, uma barra de ferramentas vertical, a barra de opções e uma cena com a aventureira de orelhas de lobo segurando uma espada, com a barra de reprodução e uma timeline de chaves abaixo; à direita, o inspetor com nome, pai, posição, rotação, escala e pivot de Arma e as configurações da cena; embaixo, os botões Novo, Abrir e Salvar; no canto inferior direito, os botões Para Unity… e Para Godot…" width="1600" height="932" loading="lazy"><figcaption>① Aba Animação · ② Painel de importação · ③ Hierarquia de objetos · ④ Barra de ferramentas do palco · ⑤ Barra de opções · ⑥ Cena · ⑦ Barra de reprodução · ⑧ Timeline · ⑨ Inspetor · ⑩ Botões de arquivo</figcaption></figure>
 <ul class="marks">
 <li>① Aba <strong><span class="nolink">Animação</span></strong>: a aba ativa tem fundo claro e uma linha azul embaixo. O “(beta)” depois do nome indica que o recurso ainda está sendo aprimorado.</li>
 <li>② Painel de importação: escolha arquivos ou documentos abertos para adicionar como objetos (veja <a href="#animation-add">Adicionando imagens</a>).</li>
@@ -4849,8 +4885,8 @@
 <li>⑥ Cena: os objetos aparecem como estão no <a class="term" href="#screen-timeline">frame</a> atual; arraste o objeto selecionado para movê-lo.</li>
 <li>⑦ Barra de reprodução: reproduzir e avançar frame a frame, FPS, <a class="term" href="#animation-graph">visualização de gráfico</a> e alargar a <span class="nolink">timeline</span> (veja <a href="#animation-playback">Barra de reprodução e duração</a>).</li>
 <li>⑧ <span class="nolink">Timeline</span>: as chaves aparecem nos seus frames para cada objeto e valor (veja <a href="#animation-timeline">Timeline da animação</a>).</li>
-<li>⑨ Inspetor: os valores e botões de chave do objeto selecionado, com as configurações da cena, a exportação para engines e a renderização abaixo (veja <a href="#animation-keys">Chaves e o inspetor</a> e <a href="#animation-export">Exportação</a>).</li>
-<li>⑩ <strong><span class="nolink">Novo</span></strong> · <strong><span class="nolink">Abrir…</span></strong> · <strong><span class="nolink">Salvar…</span></strong> · <strong><span class="nolink">Salvar como…</span></strong>: trabalhar com arquivos de animação (veja “Arquivos” abaixo).</li>
+<li>⑨ Inspetor: os valores e botões de chave do objeto selecionado, com as configurações da cena e a renderização abaixo (veja <a href="#animation-keys">Chaves e o inspetor</a> e <a href="#animation-export">Exportação</a>).</li>
+<li>⑩ <strong><span class="nolink">Novo</span></strong> · <strong><span class="nolink">Abrir…</span></strong> · <strong><span class="nolink">Salvar…</span></strong> · <strong><span class="nolink">Salvar como…</span></strong>: trabalhar com arquivos de animação (veja “Arquivos” abaixo). <strong><span class="nolink">Para Unity…</span></strong> · <strong><span class="nolink">Para Godot…</span></strong>, na ponta direita da fileira de botões, exportam para uma engine de jogo (veja <a href="#animation-export">Exportação</a>).</li>
 </ul>
 <h4>Cena</h4>
 <p>A cena não tem canvas: é um chão infinito com uma <a class="term" href="#screen-top-bar-view">grade</a> e um eixo X vermelho e um eixo Y verde passando pela origem. O objeto selecionado ganha um contorno azul e seus descendentes um contorno fraco, para você ver quais imagens se movem juntas. Uma linha na parte de baixo da cena explica como usar a ferramenta atual.</p>
@@ -4924,7 +4960,7 @@
 
 <h3 id="animation-keys">Chaves e o inspetor</h3>
 <p>O inspetor à direita mostra e edita os valores do objeto selecionado. Mudar um valor cria um keyframe (chave) no <a class="term" href="#screen-timeline">frame</a> atual, e o movimento entre as chaves é preenchido automaticamente.</p>
-<figure class="shot"><img src="../assets/guide/animation-keys.png" alt="Inspetor de Arma: o grupo Objeto (nome, pai Equipamento, visível), linhas de posição X/Y/Z e rotação X/Y/Z, cada uma com valor, botão de chave em losango, valor a somar e botão de somar, um losango preenchido em rotação Z, o grupo de escala e opacidade, o bloco Animação (Reproduzir, No final, Velocidade) e o grupo de pivot e imagem com X/Y e os botões Centro e Centro inferior" width="324" height="755" loading="lazy"><figcaption>① Losango de chave · ② Valor e botão de somar · ③ Pai · ④ Botões de pivot</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/animation-keys.png" alt="Inspetor de Arma: o grupo Objeto (nome, pai Equipamento, visível); os grupos de posição, rotação e escala e opacidade, cada um com um botão Local no topo e linhas com valor e botão de chave em losango; um losango preenchido em rotação Z; o bloco Animação (Reproduzir, No final, Velocidade) e o grupo de pivot e imagem com X/Y e os botões Centro e Centro inferior" width="324" height="840" loading="lazy"><figcaption>① Losango de chave · ② Local/Global · ③ Pai · ④ Botões de pivot</figcaption></figure>
 <h4>Valores animáveis</h4>
 <div class="table-wrap"><table>
 <thead><tr><th>Valor</th><th>Significado</th></tr></thead>
@@ -4935,15 +4971,20 @@
 <tr><td class="nolink">Opacidade</td><td>0–100%; multiplicada pela opacidade do pai.</td></tr>
 </tbody>
 </table></div>
-<p>Com uma câmera em perspectiva nas configurações da cena, Z maior parece maior e a rotação X/Y ganha perspectiva. Com a perspectiva desligada, Z só decide a ordem de desenho (veja <a href="#animation-export">Configurações da cena</a>).</p>
+<p>Com uma câmera em perspectiva nas configurações da cena, Z maior parece maior e a rotação X/Y ganha perspectiva. Com a perspectiva desligada, Z só decide a ordem de desenho (veja <a href="#animation-export">Configurações da cena</a>). Cenas novas começam com a perspectiva desligada.</p>
 <h4>Quando as chaves são criadas</h4>
 <p>Não há botão de gravar (como se o modo de gravação do Unity estivesse sempre ligado). Sempre que você muda um valor, arrastando com uma ferramenta do palco ou editando um número no inspetor, uma chave é criada no frame atual. Então, ir para outro frame e <span class="nolink">mover</span> ou girar o objeto de novo adiciona uma chave ali.</p>
 <p>Quando você muda um valor sem chaves num frame diferente de 0, uma chave com o valor antigo também é criada no frame 0, para que o valor mude aos poucos do início até aquele frame.</p>
 <ul class="marks">
 <li>① O losango ao lado de um valor é o botão de chave dele: azul preenchido = há uma chave no frame atual, contorno azul = chaves só em outros frames, contorno fraco = sem chaves. Clique nele para adicionar uma chave com o valor atual neste frame ou para remover a chave que está ali.</li>
-<li>② O campo de valor a somar nas linhas de posição e rotação (começa em 1 para posição e 15° para rotação; negativo subtrai) e o botão de somar: soma esse valor ao valor atual e cria uma chave no frame atual.</li>
 </ul>
 <p>Pressione <kbd>K</kbd> para criar chaves de todos os valores do objeto selecionado no frame atual.</p>
+<h4>Valores locais e globais</h4>
+<ul class="marks">
+<li>② <strong><span class="nolink">Local</span></strong> · <strong><span class="nolink">Global</span></strong>: o botão no topo dos grupos <strong><span class="nolink">Posição</span></strong>, <strong><span class="nolink">Rotação</span></strong> e <strong><span class="nolink">Escala e opacidade</span></strong> troca quais valores os <a class="term" href="#screen-common-controls">campos numéricos</a> desse <a class="term" href="#parts-concept">grupo</a> mostram e editam. O ícone é o mesmo do botão de <a href="#animation-stage">espaço das alças</a> do palco (caixa = local, globo = global). Cada grupo guarda a própria escolha, mesmo depois de reiniciar o app.</li>
+</ul>
+<p>Local é o valor guardado nas chaves, relativo ao pai. Global é o valor em relação à cena, somando posição, rotação, escala e opacidade dos pais. A escala é multiplicada pela dos pais (sem a inclinação causada por um pai girado), e a opacidade é multiplicada pela dos pais, então não pode ficar mais opaca que o pai. Sem pai, os dois valores são iguais.</p>
+<p>Mesmo editando em Global, as chaves guardam o valor relativo ao pai. Por isso, se um pai estiver girado, mudar um só eixo global pode mudar também outros eixos locais, e cada valor alterado ganha uma chave no frame atual.</p>
 <h4>Pai e pivot</h4>
 <ul class="marks">
 <li>③ <strong><span class="nolink">Pai</span></strong>: prenda o objeto a outro para que posição, rotação e escala fiquem relativas a esse pai (posição 0, 0 = pivot do pai), como prender um braço a um corpo. Os descendentes de um objeto não podem ser o pai dele, e mudar o pai mantém o objeto onde está na tela.</li>
@@ -5146,8 +5187,8 @@
 <p>Vá além do fim e mude um valor para adicionar uma chave e deixá-la mais longa; exclua a última chave ou mova-a para antes para deixá-la mais curta.</p>
 
 <h3 id="animation-export">Exportação e configurações da cena</h3>
-<p>Use isto para exportar a animação pronta como arquivos para engines de jogo ou renderizá-la em <a class="term" href="#screen-timeline">frames</a>. Fica na parte de baixo do inspetor (no topo quando nenhum objeto está selecionado), junto com as configurações da cena.</p>
-<figure class="shot"><img src="../assets/guide/animation-export.png" alt="O inspetor sem objeto selecionado: o grupo Cena (pixels por unidade 16, fundo nenhum, câmera em perspectiva 400), o grupo Exportar para engine de jogo (botões Para Unity… e Para Godot…) e o grupo Renderizar em imagem (escala 4, Suavizar bordas, uma nota sobre 25 frames a 12 fps e Abrir em nova aba)" width="320" height="340" loading="lazy"><figcaption>① Cena · ② Exportar para engine de jogo · ③ Renderizar em imagem</figcaption></figure>
+<p>Use isto para exportar a animação pronta como arquivos para engines de jogo ou renderizá-la em <a class="term" href="#screen-timeline">frames</a>. Os botões de exportação para engines ficam à direita da fileira de botões de baixo; a renderização fica na parte de baixo do inspetor (no topo quando nenhum objeto está selecionado), junto com as configurações da cena.</p>
+<figure class="shot"><img src="../assets/guide/animation-export.png" alt="O inspetor sem objeto selecionado e a ponta direita da fileira de botões de baixo: o grupo Cena (pixels por unidade 16, fundo nenhum, câmera com Perspectiva desligada e a distância 400 esmaecida), o grupo Renderizar em imagem (escala 1, Suavizar bordas desligado, uma nota sobre 25 frames a 12 fps e Abrir em nova aba) e os botões Para Unity… e Para Godot… da fileira de botões" width="322" height="516" loading="lazy"><figcaption>① Cena · ② Exportar para engine de jogo (à direita da fileira de botões) · ③ Renderizar em imagem</figcaption></figure>
 <h4>Configurações da cena</h4>
 <ul class="marks">
 <li>① <strong><span class="nolink">Cena</span></strong>: configurações da cena inteira.</li>
@@ -5157,12 +5198,12 @@
 <tbody>
 <tr><td class="nolink">Pixels por unidade</td><td>Quantos pixels da imagem formam uma unidade ao exportar para uma engine de jogo (Pixels Per Unit). Definido a partir do primeiro documento do Chickxel que você adicionar.</td></tr>
 <tr><td class="nolink">Fundo</td><td>A cor do chão da cena. Clique para escolher uma cor; defina o alfa como 0 para voltar ao transparente.</td></tr>
-<tr><td class="nolink">Câmera</td><td>Com <strong><span class="nolink">Perspectiva</span></strong> ligada, objetos mais próximos (Z maior) parecem maiores e a rotação X/Y ganha perspectiva. O campo ao lado é a distância da câmera (pixels da imagem): quanto menor, mais forte a perspectiva, e objetos com Z além dela (atrás da câmera) não são desenhados. Desligada, Z só decide a ordem de desenho.</td></tr>
+<tr><td class="nolink">Câmera</td><td>Com <strong><span class="nolink">Perspectiva</span></strong> ligada, objetos mais próximos (Z maior) parecem maiores e a rotação X/Y ganha perspectiva. O campo ao lado é a distância da câmera (pixels da imagem): quanto menor, mais forte a perspectiva, e objetos com Z além dela (atrás da câmera) não são desenhados. Desligada, Z só decide a ordem de desenho. Cenas novas começam com ela desligada.</td></tr>
 </tbody>
 </table></div>
 <h4>Exportando para uma engine de jogo</h4>
 <ul class="marks">
-<li>② <strong><span class="nolink">Para Unity…</span></strong> · <strong><span class="nolink">Para Godot…</span></strong>: o uso principal desta aba. Escolha uma pasta (por exemplo, uma pasta de arte dentro do projeto da engine) e os arquivos são criados ali. Se já existirem arquivos, você será perguntado se quer substituí-los, e os guids dos <code>.meta</code> do Unity são mantidos para que as <span class="nolink">referências</span> dentro da engine não quebrem.</li>
+<li>② <strong><span class="nolink">Para Unity…</span></strong> · <strong><span class="nolink">Para Godot…</span></strong>: à direita da fileira de botões de baixo; o uso principal desta aba. Passe o mouse sobre um botão para ver na dica o que ele cria. Escolha uma pasta (por exemplo, uma pasta de arte dentro do projeto da engine) e os arquivos são criados ali. Se já existirem arquivos, você será perguntado se quer substituí-los, e os guids dos <code>.meta</code> do Unity são mantidos para que as <span class="nolink">referências</span> dentro da engine não quebrem.</li>
 </ul>
 <ul>
 <li>A árvore de objetos é mantida como está (pais, filhos e ordem de desenho).</li>
@@ -5185,11 +5226,12 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Item</th><th>O que faz</th></tr></thead>
 <tbody>
-<tr><td class="nolink">Escala</td><td>Em quantos pixels um pixel da imagem se transforma (padrão 4). Valores maiores deixam os pixels girados mais suaves; com 1, os pixels girados voltam a se prender à <a class="term" href="#screen-top-bar-view">grade de pixels</a>.</td></tr>
-<tr><td class="nolink">Suavizar bordas</td><td>Amostra cada pixel em 3×3 e tira a média para suavizar as bordas das imagens giradas. Desligado = nítido, sem semitransparência.</td></tr>
+<tr><td class="nolink">Escala</td><td>Em quantos pixels um pixel da imagem se transforma (1 em cenas novas). Valores maiores deixam os pixels girados mais suaves; com 1, os pixels girados voltam a se prender à <a class="term" href="#screen-top-bar-view">grade de pixels</a>.</td></tr>
+<tr><td class="nolink">Suavizar bordas</td><td>Amostra cada pixel em 3×3 e tira a média para suavizar as bordas das imagens giradas. Desligado = nítido, sem semitransparência. Desligado em cenas novas.</td></tr>
 <tr><td class="nolink">Abrir em nova aba</td><td>Renderiza todos os frames (com uma janela de progresso), abre-os numa nova <a class="term" href="#screen-tabs">aba de documento</a> e muda para a <a class="term" href="#screen-canvas">tela</a> de desenho. Exporte GIFs, PNGs ou spritesheets <a href="#export">a partir desse documento</a>.</td></tr>
 </tbody>
 </table></div>
+<p>Imagens que não estão giradas são alinhadas à grade de pixels da imagem, então não borram nem crescem um pixel quando estão numa posição de meio pixel. A prévia do palco continua mostrando-as exatamente onde estão.</p>
 <p>Como não há canvas, o tamanho do resultado é a área que as imagens alcançam em todos os frames. Você é avisado se não houver nada para renderizar ou se o resultado ficar grande demais.</p>
 </section>
 
@@ -5767,6 +5809,7 @@
 <li>Como uma layer com posição, ela tem tamanho e posição próprios e pode ficar na <a class="term" href="#parts-concept">árvore de layers</a> pai e filhas. Não é possível adicionar skins. Na timeline, o nome tem um ícone de cubo roxo na frente e a linha tem fundo roxo claro (o mesmo na lista de hierarquia da animação).</li>
 <li>Posição, rotação e escala ficam guardadas por frame, e os frames intermediários não são preenchidos. Um novo frame vazio herda a aparência e a <a class="term" href="#tools-transform">transformação</a> do frame anterior.</li>
 <li>Não é possível pintar pixels em uma layer de objeto 3D. Os itens de menu só para pixels ficam desativados, e os atalhos das ferramentas de desenho só mostram um aviso. Para pintar, converta-a em layer de pixels (abaixo).</li>
+<li>Selecione a camada e mude o tamanho dela no <a href="#tools-canvas-size">Modo Tamanho do canvas</a> (<span class="key" data-cmd="편집/캔버스 크기…"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd></span>): ela responde como qualquer outra camada. Ao arrastar uma alça com o botão direito para só aumentar ou reduzir a margem, o objeto mantém o tamanho em pixels e o lugar na tela; ao arrastar normalmente para esticar ou encolher a imagem junto, o objeto cresce ou encolhe na mesma medida. Por ser 3D, ele é escalado por igual pela média das proporções horizontal e vertical. O mesmo vale quando o <a class="term" href="#tools-canvas-size">tamanho do canvas</a> do documento estica ou encolhe a imagem.</li>
 </ul>
 <h4>Ferramentas 3D</h4>
 <figure class="shot"><img src="../assets/guide/model-layer.png" alt="Tela com a ferramenta Mover 3D: as quatro ferramentas 3D na barra de ferramentas à esquerda, a área pontilhada da layer e as setas dos eixos X, Y e Z no centro do modelo do pintinho, marcadas de 1 a 3" width="551" height="332" loading="lazy"><figcaption>① Ferramentas 3D · ② Área da layer (pontilhada) · ③ Setas dos eixos e quadrado central</figcaption></figure>

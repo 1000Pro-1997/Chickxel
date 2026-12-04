@@ -28,4 +28,5 @@
   <data name="Guide_SourceHeading" xml:space="preserve"><value>지금 원문</value></data>
   <data name="Guide_SourceNote" xml:space="preserve"><value>사용자가 효과 만들기에서 고치고 있는 원문입니다. 고쳐 달라는 부탁이면 이 원문에서 시작합니다.</value></data>
   <data name="Guide_RuleClipping" xml:space="preserve"><value>사용자가 효과 창에서 효과를 "바로 위 효과에 클리핑"하면 `img`에는 바로 위의 클리핑하지 않은 효과가 그린 픽셀만 들어오고(나머지는 투명) 결과는 그 픽셀 밖으로 번져도 그대로 그림 위에 얹힙니다(비 효과에 클리핑한 불꽃은 빗방울에서 피어오름). 그러니 다른 효과의 결과에서 자라나는 효과는 `img`의 보이는 픽셀을 기준으로 그리면 되고, 클리핑을 위해 따로 선언할 것은 없습니다(예전 `clipsBySource`·`erasesSource`는 무시됨).</value></data>
+  <data name="Guide_RuleTransform" xml:space="preserve"><value>3D 오브젝트 레이어의 회전·크기·이동을 바꾸려면 `transform(t, ctx, s)`를 선언하고 `t.rotation`·`t.scale`·`t.position`의 `x`·`y`·`z`(회전은 도, 이동은 월드 단위)를 그 프레임 값에 더하거나 곱해 고칩니다(예: `t.rotation.y += 360 * ctx.progress`). 3D 레이어면 다른 효과보다 먼저 모델을 그 변형으로 다시 그리고, 다른 레이어면 그림을 평평한 판으로 보고 크기 X·Y와 회전만 피벗 둘레로 입힙니다(이동·크기 Z는 무시 — `ctx.is3d`로 구분). 그림을 따로 바꿀 일이 없으면 `render`는 빼도 됩니다. 돌리거나 키우면 그림이 원본 밖으로 나가므로 `padding`을 넉넉히 둡니다. 이런 효과에는 올릴 때 `3d` 태그가 저절로 붙습니다.</value></data>
 </root>

@@ -55,8 +55,11 @@ public sealed class AnimQuad
 /// </summary>
 public static class AnimRenderer
 {
-    /// <summary>그릴 차례(뒤 → 앞)로 놓은 보이는 그림들. 카메라 뒤로 넘어가거나 옆으로 선(두께 없는) 그림은 뺀다.</summary>
-    public static List<AnimQuad> Layout(AnimScene scene, double frame, AnimView view)
+    /// <summary>
+    /// 그릴 차례(뒤 → 앞)로 놓은 보이는 그림들. 카메라 뒤로 넘어가거나 옆으로 선(두께 없는) 그림은 뺀다.
+    /// <paramref name="snap"/>이면 돌지 않은(축에 나란한) 그림의 왼쪽 위를 가장 가까운 그림 픽셀 칸에 맞춰 옮긴다(그림으로 만들 때 — 반 픽셀 자리에서 번지지 않게).
+    /// </summary>
+    public static List<AnimQuad> Layout(AnimScene scene, double frame, AnimView view, bool snap = false)
     {
         var list = new List<(AnimQuad Quad, int Order)>();
         var tree = scene.Tree();
@@ -75,6 +78,7 @@ public static class AnimRenderer
             bool ok = true;
             for (int c = 0; c < 4 && ok; c++)
                 ok = Project(scene, view, Vector3.Transform(local[c], world), out corners[c]);
+            if (ok && snap) SnapToPixels(corners, view);
             if (!ok || Homography(corners, image.Width, image.Height) is not { } forward || Invert(forward) is not { } inverse) continue;
             double depth = Vector3.Transform(new Vector3((x0 + x1) / 2, (y0 + y1) / 2, 0), world).Z;
             list.Add((new AnimQuad { Object = o, Image = image, Corners = corners, Depth = depth, Opacity = opacity, Inverse = inverse }, i));
@@ -84,14 +88,29 @@ public static class AnimRenderer
     }
 
     /// <summary>
-    /// 모든 프레임에서 보이는 그림이 닿는 장면 사각형(그림 픽셀, 정수로 넓힘 — 캔버스가 없으니 그림으로 만들 때 이 크기로). 보이는 그림이 없으면 null.
+    /// 모서리 넷이 축에 나란한 네모면(돌지 않음 — 뒤집힘·90° 돌림은 괜찮음) 왼쪽 위가 그림 픽셀 칸(출력 <see cref="AnimView.Scale"/>픽셀 간격)에 오게 함께 옮긴다.
     /// </summary>
-    public static System.Drawing.Rectangle? ContentBounds(AnimScene scene)
+    private static void SnapToPixels(Vector2[] corners, AnimView view)
+    {
+        const float Eps = 1e-3f;
+        float left = corners.Min(c => c.X), top = corners.Min(c => c.Y), right = corners.Max(c => c.X), bottom = corners.Max(c => c.Y);
+        foreach (var c in corners)
+            if ((MathF.Abs(c.X - left) > Eps && MathF.Abs(c.X - right) > Eps) || (MathF.Abs(c.Y - top) > Eps && MathF.Abs(c.Y - bottom) > Eps)) return;
+        double Snapped(double v, double origin) => origin + Math.Round((v - origin) / view.Scale) * view.Scale;
+        var delta = new Vector2((float)(Snapped(left, view.OriginX) - left), (float)(Snapped(top, view.OriginY) - top));
+        for (int i = 0; i < corners.Length; i++) corners[i] += delta;
+    }
+
+    /// <summary>
+    /// 모든 프레임에서 보이는 그림이 닿는 장면 사각형(그림 픽셀, 정수로 넓힘 — 캔버스가 없으니 그림으로 만들 때 이 크기로). 보이는 그림이 없으면 null.
+    /// <paramref name="snap"/>은 <see cref="Layout"/>과 같음(그림으로 만들 때와 같은 자리로 잼).
+    /// </summary>
+    public static System.Drawing.Rectangle? ContentBounds(AnimScene scene, bool snap = false)
     {
         double left = double.MaxValue, top = double.MaxValue, right = double.MinValue, bottom = double.MinValue;
         var view = new AnimView(1, 0, 0);
         for (int f = 0; f < Math.Max(1, scene.Length); f++)
-            foreach (var quad in Layout(scene, f, view))
+            foreach (var quad in Layout(scene, f, view, snap))
                 foreach (var c in quad.Corners)
                 {
                     left = Math.Min(left, c.X);
@@ -124,12 +143,13 @@ public static class AnimRenderer
 
     /// <summary>
     /// 장면을 <paramref name="target"/>에 그린다(배경색을 먼저 채움). <paramref name="supersample"/>이 2 이상이면 한 픽셀을 그만큼 나눠 찍어 평균(가장자리가 부드러움).
+    /// <paramref name="snap"/>은 <see cref="Layout"/>과 같음.
     /// </summary>
-    public static void Render(AnimScene scene, double frame, PixelImage target, AnimView view, int supersample = 1)
+    public static void Render(AnimScene scene, double frame, PixelImage target, AnimView view, int supersample = 1, bool snap = false)
     {
         supersample = Math.Clamp(supersample, 1, 4);
         target.Clear(scene.Background);
-        var quads = Layout(scene, frame, view);
+        var quads = Layout(scene, frame, view, snap);
         if (quads.Count == 0) return;
         // 감싸는 상자는 여러 스레드가 읽기 전에 한 번 계산해 둔다
         foreach (var q in quads) _ = q.Bounds;

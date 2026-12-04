@@ -383,7 +383,7 @@ public sealed partial class SpriteProject
         HashSet<string>? chosen = null;
         foreach (var e in effects)
         {
-            if (e is not ScriptEffect { Enabled: true } script || !ScriptDefinition.UsesOtherLayers(script)) continue;
+            if (e is not ScriptEffect { Enabled: true } script || !ScriptDefinition.NeedsLayerContext(script)) continue;
             any = true;
             if (!ScriptDefinition.ReadsOtherLayers(script)) continue;
             rendered |= !nested && ScriptDefinition.ReadsRenderedLayers(script);
@@ -404,8 +404,19 @@ public sealed partial class SpriteProject
                 if (!(nested && HasChildren(found))) named[name] = NeighborOf(found, frameIndex, cels, rendered);
             }
         }
-        return new ScriptLayerContext(slice, origin, named, effectNames);
+        // 3D 오브젝트 레이어 자기 셀에 입히는 효과면 transform 스크립트가 모델을 다시 그릴 수 있게 모델·이 프레임 변형·셀 크기를 담는다.
+        // 3D가 아닌 레이어는 대신 쓸 모델(ModelStandIn — 효과 미리보기의 3D 병아리)이 있으면 그것을
+        var model = subtree ? null
+            : layer.Model is { } m ? new ScriptModelLayer(m, GetModelTransform(layer, frameIndex), layer.PartSize)
+            : ModelStandIn is { } standIn && cels(layer, frameIndex) is { } cel ? standIn(layer, cel) : null;
+        return new ScriptLayerContext(slice, origin, named, effectNames, model);
     }
+
+    /// <summary>
+    /// 3D가 아닌 레이어의 셀에 <c>transform</c> 스크립트를 입힐 때 평평한 판 대신 쓸 3D 모델(레이어, 그 프레임 셀 → 셀 크기로 그리는 모델, 없으면 null).
+    /// 효과 미리보기 프로젝트(<see cref="Assets.PreviewSceneRender"/>)가 병아리 레이어를 3D 병아리로 보이게 할 때만 정한다.
+    /// </summary>
+    internal Func<Layer, PixelImage, ScriptModelLayer?>? ModelStandIn { get; set; }
 
     /// <summary>스크립트 효과의 레이어 고르기 설정(<c>type: "layer"</c>)에 적은 이름(비지 않은 것만, schema에 맞춘 값). 실행할 수 없는 스크립트면 없음.</summary>
     private static IEnumerable<string> ChosenLayerNames(ScriptEffect script)

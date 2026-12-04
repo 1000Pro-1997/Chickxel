@@ -9213,8 +9213,10 @@ Esc·바깥 누르기: 닫기</value></data>
   <data name="Anim_ScaleY" xml:space="preserve"><value>세로 배율</value></data>
   <data name="Anim_Opacity" xml:space="preserve"><value>불투명도</value></data>
   <data name="Anim_KeyTip" xml:space="preserve"><value>키: 지금 프레임에 키가 없으면 지금 값으로 넣고, 있으면 지웁니다(채운 마름모 = 지금 프레임에 키, 테두리 = 다른 프레임에 키)</value></data>
-  <data name="Anim_AddValueAmountTip" xml:space="preserve"><value>더할 수(빼려면 음수) — 오른쪽 더하기 단추로 지금 값에 더함</value></data>
-  <data name="Anim_AddValueTip" xml:space="preserve"><value>더하기: 지금 값에 왼쪽 칸의 수를 더하고 지금 프레임에 키</value></data>
+  <data name="Anim_FieldsLocal" xml:space="preserve"><value>로컬</value></data>
+  <data name="Anim_FieldsGlobal" xml:space="preserve"><value>글로벌</value></data>
+  <data name="Anim_FieldsLocalTip" xml:space="preserve"><value>값 기준: 로컬 — 부모 기준 값을 보이고 고침. 누르면 글로벌로</value></data>
+  <data name="Anim_FieldsGlobalTip" xml:space="preserve"><value>값 기준: 글로벌 — 부모의 변형을 더한 장면 기준 값을 보이고 고침(키는 부모 기준 값으로 들어감). 누르면 로컬로</value></data>
   <data name="Anim_GroupPivot" xml:space="preserve"><value>피벗·그림</value></data>
   <data name="Anim_PivotCenter" xml:space="preserve"><value>가운데</value></data>
   <data name="Anim_PivotFoot" xml:space="preserve"><value>아래 가운데</value></data>
@@ -9223,7 +9225,6 @@ Esc·바깥 누르기: 닫기</value></data>
   <data name="Anim_GroupScene" xml:space="preserve"><value>장면</value></data>
   <data name="Anim_Ppu" xml:space="preserve"><value>유닛당 픽셀</value></data>
   <data name="Anim_PpuTip" xml:space="preserve"><value>게임 엔진으로 내보낼 때 1유닛(Unity 단위)이 몇 그림 픽셀인지(Pixels Per Unit — 문서를 넣으면 그 문서 값으로 맞춰짐)</value></data>
-  <data name="Anim_GroupEngine" xml:space="preserve"><value>게임 엔진으로 내보내기</value></data>
   <data name="Anim_ExportUnity" xml:space="preserve"><value>Unity로…</value></data>
   <data name="Anim_ExportGodot" xml:space="preserve"><value>Godot으로…</value></data>
   <data name="Anim_EngineInfo" xml:space="preserve"><value>고른 폴더(엔진 프로젝트 안 그림 폴더 등)에 오브젝트 나무 그대로 내보냅니다. 모든 그림은 투명한 둘레를 잘라내고 같은 그림은 한 번만 담아 스프라이트 아틀라스 PNG 한 장으로 묶고, 키는 곡선 모양(고르게·천천히 시작·천천히 멈춤·계단)까지 그대로 옮겨 프레임마다 굽지 않습니다. Unity: 아틀라스(.meta에 스프라이트·피벗·유닛당 픽셀) · 프리팹(오브젝트 나무, SpriteRenderer, Animator) · 애니메이션 클립(.anim) · Animator Controller. Godot 4: 아틀라스 · 씬(.tscn — Node2D·Sprite2D 나무와 AnimationPlayer). Godot은 2D라 깊이 Z와 X·Y 회전은 빠집니다.</value></data>
@@ -9512,6 +9513,7 @@ TOML(Codex CLI·ChatGPT 데스크톱 앱):
   <data name="Timeline_AddSkinToSubtree_Prompt" xml:space="preserve"><value>'{0}'와(과) 모든 자손 레이어에 더할 스킨 이름(같은 이름의 스킨 프리셋도 만듭니다):</value><comment>{0}=레이어 이름</comment></data>
   <data name="Timeline_AddSkinToSubtree_Done" xml:space="preserve"><value>'{0}'와(과) 자손 레이어 {1}개에 스킨 '{2}'를 더하고 스킨 프리셋 '{3}'(으)로 등록했습니다.</value><comment>{0}=레이어 이름, {1}=자손 수, {2}=새 스킨 이름, {3}=프리셋 이름</comment></data>
   <data name="Publish_PivotMoveTag" xml:space="preserve"><value>그림을 옮긴 거리를 알리는(ctx.movePivot) 효과라 pivot-move 태그가 꼭 붙습니다(뺄 수 없고 8개에 셉니다).</value></data>
+  <data name="Publish_Model3DTag" xml:space="preserve"><value>3D 오브젝트 레이어 전용 기능(transform)을 쓰는 효과라 3d 태그가 꼭 붙습니다(뺄 수 없고 8개에 셉니다).</value></data>
   <data name="Help_SelectTarget" xml:space="preserve"><value>화면에서 도움말 선택</value></data>
   <data name="Help_SelectHint" xml:space="preserve"><value>도움말을 볼 곳을 클릭하세요. Esc·F1·오른쪽 클릭으로 취소합니다.</value></data>
   <data name="Help_NoTarget" xml:space="preserve"><value>이곳에 연결된 도움말은 없습니다. 도움말 메뉴의 사용 가이드에서 검색할 수 있습니다.</value></data>

@@ -51,6 +51,10 @@ public sealed class AppSettings
     public bool AnimWideTimeline { get; set; }
     /// <summary>애니메이션 무대 손잡이를 고른 오브젝트의 로컬 축으로 그리고 쓰는지(끄면 글로벌 — 장면 가로·세로).</summary>
     public bool AnimLocalSpace { get; set; }
+    /// <summary>애니메이션 인스펙터의 위치·회전·크기 값을 글로벌(장면 기준 — 부모 변형을 더함)로 보이고 고치는지(끄면 로컬 — 부모 기준 값).</summary>
+    public bool AnimGlobalPosition { get; set; }
+    public bool AnimGlobalRotation { get; set; }
+    public bool AnimGlobalScale { get; set; }
     /// <summary>애니메이션 무대 옮기기 스냅(위치를 <see cref="AnimSnapMoveStep"/> 그림 픽셀 단위로 맞춤 — Ctrl(⌘)을 누르는 동안 반대로).</summary>
     public bool AnimSnapMove { get; set; }
     public float AnimSnapMoveStep { get; set; } = 1;

@@ -1,6 +1,7 @@
 using System.Drawing;
 using Chickxel.Core.Edit;
 using Chickxel.Core.Localization;
+using Chickxel.Core.Scene3D;
 using Chickxel.Core.Model;
 using Jint;
 using Jint.Native;
@@ -159,6 +160,72 @@ internal static class ScriptHostApi
         Define(value, "y", position.Y);
         value.PreventExtensions();
         return value;
+    }
+
+    /// <summary>
+    /// <c>transform(t, ctx, s)</c>의 <c>t</c>: <c>{ position: { x, y, z }, rotation: { x, y, z }, scale: { x, y, z } }</c> — 고칠 수 있는 보통 객체
+    /// (값은 <see cref="ModelTransform"/>와 같은 단위: 이동은 월드 단위, 회전은 도, 크기는 배율).
+    /// </summary>
+    public static JsObject CreateTransform(Engine engine, ModelTransform transform)
+    {
+        var t = new JsObject(engine);
+        t.CreateDataProperty("position", Vector(engine, transform.Position));
+        t.CreateDataProperty("rotation", Vector(engine, transform.Rotation));
+        t.CreateDataProperty("scale", Vector(engine, transform.Scale));
+        return t;
+    }
+
+    private static JsObject Vector(Engine engine, System.Numerics.Vector3 v)
+    {
+        var o = new JsObject(engine);
+        o.CreateDataProperty("x", (double)v.X);
+        o.CreateDataProperty("y", (double)v.Y);
+        o.CreateDataProperty("z", (double)v.Z);
+        return o;
+    }
+
+    /// <summary><see cref="CreateTransform"/> 모양의 값을 읽는다. 객체가 아니거나 축 값이 유한한 숫자가 아니면 null(빠진 묶음·축은 <paramref name="fallback"/> 값).</summary>
+    public static ModelTransform? ReadTransform(JsValue value, ModelTransform fallback)
+    {
+        if (value is not ObjectInstance o || value.IsCallable() || value is ArrayInstance) return null;
+        if (ReadVector(o.Get("position"), fallback.Position) is not { } position
+            || ReadVector(o.Get("rotation"), fallback.Rotation) is not { } rotation
+            || ReadVector(o.Get("scale"), fallback.Scale) is not { } scale) return null;
+        return new ModelTransform(position, rotation, scale);
+    }
+
+    private static System.Numerics.Vector3? ReadVector(JsValue value, System.Numerics.Vector3 fallback)
+    {
+        if (value.IsUndefined()) return fallback;
+        if (value is not ObjectInstance o || value.IsCallable() || value is ArrayInstance) return null;
+        float? Axis(string name, float old)
+        {
+            var v = o.Get(name);
+            if (v.IsUndefined()) return old;
+            return v is JsNumber n && double.IsFinite(n.AsNumber()) ? (float)n.AsNumber() : null;
+        }
+        return Axis("x", fallback.X) is { } x && Axis("y", fallback.Y) is { } y && Axis("z", fallback.Z) is { } z ? new(x, y, z) : null;
+    }
+
+    /// <summary>
+    /// <c>transform(t, ctx, s)</c>의 <c>ctx</c>: 진행·프레임 값(<see cref="CreateContext"/>와 같은 이름)과 <c>is3d</c>(3D 오브젝트 레이어면 true —
+    /// 아니면 그림을 평평한 판으로 보고 화면에 보이는 만큼만 입힌다).
+    /// </summary>
+    public static ObjectInstance CreateTransformContext(Engine engine, ScriptFrameContext frame, bool is3d)
+    {
+        var ctx = new JsObject(engine);
+        Define(ctx, "t", frame.Time);
+        Define(ctx, "phase", frame.Phase);
+        Define(ctx, "progress", frame.Progress);
+        Define(ctx, "frame", frame.FrameIndex);
+        Define(ctx, "step", frame.FrameStep);
+        Define(ctx, "span", frame.FrameSpan);
+        Define(ctx, "rangeStart", frame.RangeStart);
+        Define(ctx, "rangeEnd", frame.RangeEnd);
+        ctx.DefineOwnProperty("frameTag", new PropertyDescriptor(new JsString(frame.FrameTag), Fixed));
+        ctx.DefineOwnProperty("is3d", new PropertyDescriptor(is3d ? JsBoolean.True : JsBoolean.False, Fixed));
+        ctx.PreventExtensions();
+        return ctx;
     }
 
     /// <summary>
