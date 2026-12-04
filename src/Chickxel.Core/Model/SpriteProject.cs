@@ -691,10 +691,17 @@ public sealed partial class SpriteProject
             return new Pivot(at.X / canvas.Width, 1f - at.Y / canvas.Height);
         }
         var offset = new Point(part.PartOffset.X + canvas.X, part.PartOffset.Y + canvas.Y);
+        // 3D 오브젝트 레이어: 셀을 늘이지 않고 같은 대응으로 다시 그린다(여백만 바꾸면 오브젝트는 제 픽셀 크기·제자리)
+        var reframed = part.Model is { } model ? model.Reframe(old, canvas.Size, image) : null;
+        var rendered = reframed?.RenderFrames(GetModelTransforms(part), canvas.Size);
         Edit(DomainStrings.Project_ResizePart, ProjectChange.Layers | ProjectChange.Pixels, () =>
         {
-            var resize = OncePerImage(cel => ImageTransform.ResizeCanvasScaled(cel, canvas.Width, canvas.Height, image, border, fill));
-            foreach (var (key, cel) in CelsOf(part)) _cels[key] = resize(cel);
+            if (reframed is not null) PutModel(part, reframed, rendered!);
+            else
+            {
+                var resize = OncePerImage(cel => ImageTransform.ResizeCanvasScaled(cel, canvas.Width, canvas.Height, image, border, fill));
+                foreach (var (key, cel) in CelsOf(part)) _cels[key] = resize(cel);
+            }
             part.PartSize = canvas.Size;
             part.PartOffset = offset;
             MapLayerPivots(part, Moved);
@@ -1397,7 +1404,10 @@ public sealed partial class SpriteProject
             var r = part.PartRect;
             int left = MapX(r.Left), top = MapY(r.Top);
             int w = Math.Clamp(MapX(r.Right) - left, 1, PixelImage.MaxSize), h = Math.Clamp(MapY(r.Bottom) - top, 1, PixelImage.MaxSize);
-            return (Part: part, Rect: new Rectangle(left, top, w, h));
+            var rect = new Rectangle(left, top, w, h);
+            // 3D 오브젝트 레이어는 셀을 늘이지 않고 같은 배율로 다시 그린다
+            var model = part.Model is { } m && rect.Size != part.PartSize ? m.Reframe(part.PartSize, rect.Size, new Rectangle(Point.Empty, rect.Size)) : null;
+            return (Part: part, Rect: rect, Model: model, Rendered: model?.RenderFrames(GetModelTransforms(part), rect.Size));
         }).ToList();
         Edit(DomainStrings.Project_CanvasSize, ProjectChange.Canvas | ProjectChange.Pixels | ProjectChange.Frames | ProjectChange.Settings | ProjectChange.Layers, () =>
         {
@@ -1427,7 +1437,7 @@ public sealed partial class SpriteProject
                 _cels[key] = result.Cel;
                 if (result.Split) SetOverflow(key, result.Overflow);
             }
-            foreach (var (part, rect) in parts)
+            foreach (var (part, rect, model, rendered) in parts)
             {
                 var old = part.PartSize;
                 var from = part.PartOffset;
@@ -1435,6 +1445,12 @@ public sealed partial class SpriteProject
                 MapPartShifts(part, s => new Point(MapX(from.X + s.X) - rect.X, MapY(from.Y + s.Y) - rect.Y));
                 part.PartOffset = rect.Location;
                 if (rect.Size == old) continue;
+                if (model is not null)
+                {
+                    PutModel(part, model, rendered!);
+                    part.PartSize = rect.Size;
+                    continue;
+                }
                 bool partSliced = slice is not null && NineSlice.Applies(part.PartBorder, old.Width, old.Height);
                 var scale = OncePerImage(cel => partSliced ? NineSlice.Scale(cel, rect.Width, rect.Height, part.PartBorder, fill) : ImageTransform.ScaleNearest(cel, rect.Width, rect.Height));
                 foreach (var (key, cel) in CelsOf(part)) _cels[key] = scale(cel);

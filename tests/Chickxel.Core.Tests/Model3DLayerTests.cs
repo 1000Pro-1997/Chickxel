@@ -481,4 +481,41 @@ public class Model3DLayerTests
         q.Redo();
         Assert.True(Assert.Single(q.Layers, l => l.IsModel).Model!.Source.Files.ContainsKey("box.bin"));
     }
+
+    [Fact]
+    public void ResizingTheLayerCanvas_KeepsTheObjectSize_LikeAPixelLayer()
+    {
+        using var tmp = new TempDir();
+        var (p, layer) = ProjectWithBox(BoxModel(tmp), frames: 1);
+        p.SetModelTransform(layer, 0, Turned);
+        var before = p.GetCel(layer, p.Frames[0])!;
+        var bounds = before.GetOpaqueBounds();
+        var at = layer.PartOffset;
+
+        // 여백만 넓힘(Ctrl+Alt+C 우클릭 끌기): 오브젝트는 제 픽셀 크기·화면 제자리, 다시 그려도 그대로
+        p.ResizePartScaled(p.IndexOf(layer), new Rectangle(-10, -6, 60, 50), new Rectangle(10, 6, 32, 32));
+        Assert.Equal(new Size(60, 50), layer.PartSize);
+        Assert.Equal(new Point(at.X - 10, at.Y - 6), layer.PartOffset);
+        void SameAsBefore()
+        {
+            var cel = p.GetCel(layer, p.Frames[0])!;
+            for (int y = 0; y < before.Height; y++)
+                for (int x = 0; x < before.Width; x++)
+                    Assert.Equal(before[x, y], cel[x + 10, y + 6]);
+        }
+        SameAsBefore();
+        p.SetModelTransform(layer, 0, Turned with { Position = new Vector3(0, 0, 0.001f) });
+        Assert.Equal(new Size(bounds.Width, bounds.Height), p.GetCel(layer, p.Frames[0])!.GetOpaqueBounds().Size);
+
+        // 문서 캔버스만 넓힘: 그대로
+        p.ResizeCanvas(96, 96, Anchor.Center);
+        Assert.Equal(new Size(60, 50), layer.PartSize);
+        Assert.Equal(new Size(bounds.Width, bounds.Height), p.GetCel(layer, p.Frames[0])!.GetOpaqueBounds().Size);
+
+        // 그림까지 2배로 늘림: 오브젝트도 2배(픽셀 몇 개 차이까지)
+        p.ResizeCanvasAndScale(192, 192, new Rectangle(0, 0, 192, 192));
+        var grown = p.GetCel(layer, p.Frames[0])!.GetOpaqueBounds();
+        Assert.InRange(grown.Width, bounds.Width * 2 - 3, bounds.Width * 2 + 3);
+        Assert.InRange(grown.Height, bounds.Height * 2 - 3, bounds.Height * 2 + 3);
+    }
 }

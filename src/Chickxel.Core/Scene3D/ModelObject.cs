@@ -291,22 +291,36 @@ public sealed record ModelObject(ModelSource Source, ModelRenderSettings Render,
     /// 확대·옮기기를 고친다(같은 모습이 같은 픽셀 크기로 <c>area</c> 왼쪽 위만큼 옮겨져 그려짐 — 3D 레이어를 넓혀도 오브젝트가 제자리·제 크기).
     /// </summary>
     public ModelObject Expand(Size size, Rectangle area)
+        => area == new Rectangle(Point.Empty, size) ? this : Expand(size, area.X, area.Y, area.Width, area.Height);
+
+    /// <summary>
+    /// 레이어 캔버스 크기를 바꾼 모델(2D 레이어 셀과 같은 대응): 예전 <paramref name="old"/> 그림 전체가 새 <paramref name="canvas"/> 그림의 <paramref name="image"/> 자리에 놓인다 —
+    /// 그림 크기가 그대로면 오브젝트는 제 픽셀 크기·제자리(여백만 늘고 줆), 그림을 늘이거나 줄였으면 그만큼(3D라 가로·세로 배율의 평균으로 고르게).
+    /// </summary>
+    public ModelObject Reframe(Size old, Size canvas, Rectangle image)
     {
-        if (area == new Rectangle(Point.Empty, size)) return this;
+        if (canvas == old && image == new Rectangle(Point.Empty, old)) return this;
+        double k = (image.Width / (double)old.Width + image.Height / (double)old.Height) / 2;
+        return Expand(old, -image.X / k, -image.Y / k, canvas.Width / k, canvas.Height / k);
+    }
+
+    /// <summary><see cref="Expand(Size, Rectangle)"/>의 소수 범위판(그림은 <paramref name="aw"/>×<paramref name="ah"/>에 비례하는 크기로 그리면 같은 모습).</summary>
+    private ModelObject Expand(Size size, double ax, double ay, double aw, double ah)
+    {
         // ModelRenderer.ProjectOrthographic·Rasterizer와 같은 셈: 가운데 = 가로/2 + 옮기기 × 짧은 변, 배율 = (짧은 변 − 2 × 바깥 외곽선) / 2 × 확대 / 반지름
         int outline = Render.OutlineOuter && Render.OutlineOutside ? Math.Clamp(Render.OutlineWidth, 1, 3) : 0;
-        int short0 = Math.Min(size.Width, size.Height), short1 = Math.Min(area.Width, area.Height);
+        double short0 = Math.Min(size.Width, size.Height), short1 = Math.Min(aw, ah);
         double scale0 = Math.Max(1, short0 - 2 * outline) * 0.5, scale1 = Math.Max(1, short1 - 2 * outline) * 0.5;
         float zoom = float.IsFinite(Render.Zoom) && Render.Zoom > 0 ? Math.Clamp(Render.Zoom, 1e-3f, 1e4f) : 1;
         float panX = float.IsFinite(Render.PanX) ? Render.PanX : 0, panY = float.IsFinite(Render.PanY) ? Render.PanY : 0;
-        double cx = size.Width * 0.5 + panX * short0 - area.X, cy = size.Height * 0.5 + panY * short0 - area.Y;
+        double cx = size.Width * 0.5 + panX * short0 - ax, cy = size.Height * 0.5 + panY * short0 - ay;
         return this with
         {
             Render = Render with
             {
                 Zoom = (float)(zoom * scale0 / scale1),
-                PanX = (float)((cx - area.Width * 0.5) / short1),
-                PanY = (float)((cy - area.Height * 0.5) / short1),
+                PanX = (float)((cx - aw * 0.5) / short1),
+                PanY = (float)((cy - ah * 0.5) / short1),
             },
         };
     }
