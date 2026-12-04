@@ -2,6 +2,100 @@
 
 Ceci est une traduction de CHANGELOG.md (original en anglais) avec les mêmes titres de version.
 
+## v1.14.164 (2026-12-04)
+
+### Les fenêtres de fichiers macOS suivent la langue de l'application
+- Les fenêtres d'ouverture et d'enregistrement sur macOS (boutons, barre latérale) s'affichent désormais dans la langue choisie dans les Réglages au lieu de toujours apparaître en coréen.
+- Changer la langue dans les Réglages change aussi ces fenêtres après le redémarrage de l'application. Les dates et nombres qu'elles contiennent suivent toujours la région du système.
+
+### Les calques 3D tournent en 3D dans Animation
+- Dans Animation, un objet issu d'un calque 3D fait tourner son modèle quand vous le pivotez sur X, Y ou Z, au lieu d'incliner une image plate. Sans rotation, il affiche l'image du document comme avant.
+- Les animations enregistrées gardent le modèle, et les exports Unity et Godot figent le modèle qui tourne en une image par frame.
+- Les lignes des calques 3D sont teintées de violet dans la timeline et dans la hiérarchie d'Animation, et l'icône de cube est violette.
+- Rotation Y fait tourner le modèle sur place autour de l'axe vertical du monde : un modèle vu du dessus tourne comme sur un plateau au lieu de s'incliner. X tourne autour de l'axe horizontal de l'écran et Z dans le plan de l'écran.
+
+### Les tutoriels 3D correspondent aux écrans actuels
+- Les tutoriels « Convertir la 3D en pixel art » et « Créer de la 3D à partir de pixels » nomment le bouton de conversion exactement comme à l'écran (par exemple « Convertir en pixels 2D (bêta) »).
+- Dans « Créer de la 3D à partir de pixels », l'étape « Réglages 3D détaillés… » explique désormais qu'elle envoie le modèle vers l'onglet Modèle 3D pour choisir l'angle, la lumière et les frames, et une nouvelle étape présente « 3D d'origine » et le mode de lumière.
+- L'étape d'apparence du modèle 3D présente aussi le mode de lumière, le tramage, le décalage de teinte et l'éclaircissement des arêtes saillantes.
+
+### Corrections de textes 3D
+- Le bouton « Réglages 3D détaillés… » de Créer de la 3D à partir de pixels n'est plus coupé dans les traductions.
+- L'astuce du décalage de teinte indique maintenant que les ombres tirent vers le violet, comme c'est réellement le cas.
+- Tramage, Stable, Décalage de teinte, Éclaircir les arêtes saillantes, Retirer lignes d'une frame et la question de retour à l'effet intégré sont traduits dans toutes les langues.
+
+### Corrections des calques 3D et de la 3D en animation
+- Dans Animation, un objet 3D pivoté garde les effets de son calque pour cette frame. Avant, le faire tourner supprimait les effets.
+- Dans les exports Unity et Godot, les enfants d'un objet 3D qui tourne tournent aussi avec lui dans le moteur.
+- Copier des frames entières où une cellule 3D a été effacée puis les coller garde l'objet masqué à cet endroit, et reprend la position, la rotation et l'échelle de cette frame.
+- La fusion de documents fait partager une seule lumière aux calques 3D en « Lumière partagée du document ».
+- « Sans lumière » n'ajoute plus de reflet du ciel aux matériaux translucides brillants.
+
+### Poignées d'objet 3D comme dans l'aperçu 3D et la scène d'animation
+- Pivoter 3D utilise les mêmes poignées que l'aperçu du modèle 3D : les anneaux X et Y tournent avec le modèle ; faites glisser l'anneau Y latéralement, l'anneau X vers le haut ou le bas, l'anneau Z extérieur en cercle, ou hors des anneaux pour pivoter librement. Cliquez sur une extrémité d'axe en bas à gauche pour voir depuis ce côté, et faites glisser le soleil ou la barre Avant–Arrière pour déplacer la lumière du calque.
+- Déplacer 3D affiche des flèches d'axe comme la scène d'animation : faites glisser la flèche X (rouge), Y (verte) ou Z (bleue) pour ne déplacer que sur cet axe, ou le carré central pour déplacer dans le plan de l'écran.
+- Maintenir Maj en faisant glisser le carré central de Déplacer 3D, Pivot 3D ou de l'outil Déplacer du canevas garde le déplacement sur l'axe le plus proche du glisser.
+- Les poignées deviennent jaunes sous le pointeur et gardent la même taille à tout niveau de zoom.
+
+### Les pixels hors du canevas ont le même aspect pour tous les calques
+- Avec une part ou un calque 3D sélectionné, les parties de chaque calque visible (enfants compris) qui dépassent du canevas s'affichent désormais selon le réglage d'affichage hors canevas, comme lorsqu'un calque normal ou un groupe est sélectionné. Avant, les autres calques étaient coupés au bord du canevas.
+- Les propres pixels de la part sélectionnée hors du canevas suivent le même réglage au lieu de s'afficher à pleine intensité.
+
+### Copier et effacer les frames d'un calque 3D
+- Copier la frame d'un calque 3D et la coller dans une autre frame copie sa position, sa rotation et son échelle au lieu d'afficher une erreur. La coller dans un autre calque 3D la redessine avec le modèle de ce calque.
+- Supprimer la cellule d'un calque 3D masque l'objet dans cette frame seulement. Faire tourner l'objet dans cette frame, ou y coller une cellule 3D, le réaffiche ; changer le modèle ou d'autres frames le laisse masqué.
+
+### Les calques 3D restent en 3D après l'enregistrement automatique
+- L'enregistrement automatique ne perd plus les modèles des calques 3D. Avant, rouvrir un fichier enregistré automatiquement affichait les calques 3D comme de simples calques de pixels et perdait la position, la rotation et l'échelle de chaque frame.
+
+### Palette ouverte dans Pixel to 3D
+- Pixel to 3D s'ouvre toujours avec la colonne de palette affichée, même si elle était repliée la dernière fois. La colonne de gauche se souvient toujours de son repli.
+
+### Les outils changent immédiatement quand un calque 3D devient un calque de pixels
+- Convertir un calque 3D en calque de pixels (ou l'annuler) fait désormais passer immédiatement la barre d'outils et les réglages d'outil aux outils de ce calque, au lieu de garder les réglages d'outil 3D jusqu'à ce que vous choisissiez un autre calque.
+
+### Lumière partagée et mode sans lumière pour les calques 3D
+- Le mode de lumière (Lumière de ce calque, Lumière partagée du document ou Sans lumière (couleurs d'origine)) se trouve dans les réglages de l'outil d'objet 3D, dans le groupe Éclairage de Modèle 3D et dans Pixel to 3D. Le mode choisi y est appliqué au calque quand vous l'ajoutez ou l'appliquez.
+- Les calques sur la lumière partagée utilisent une seule direction et luminosité de lumière ; la modifier sur un calque les redessine tous en une seule étape d'annulation.
+- Sans lumière dessine les couleurs d'origine des matériaux et textures sans ombrage, et les poignées de soleil de Pivoter 3D sont masquées.
+
+### Choisir les frames modifiées par une édition 3D
+- Les réglages de l'outil d'objet 3D commencent par Appliquer à : Cette image uniquement, Toutes les frames, De cette image à la fin ou Du début à cette image.
+- Saisir un nombre de position, de rotation ou d'échelle place uniquement cette valeur dans ces frames ; Réinitialiser et De l'image précédente s'y appliquent aussi.
+- Faire glisser avec les outils Déplacer 3D, Pivoter 3D et Mettre à l'échelle 3D ajoute la même quantité à chacune de ces frames, ce qui conserve le mouvement entre les frames.
+
+### Aperçu de forme pour les formes de Pixel to 3D
+- À côté de Direction dans les réglages de forme 3D, une petite image montre la forme choisie en biais avec une flèche jaune pour sa direction (en pointillés quand elle s'éloigne). Elle suit la forme, la direction, la taille du sommet et l'épaisseur du tube.
+
+### Échelle par axe et pivot déplaçable pour les objets 3D
+- Mettre à l'échelle 3D a des poignées X, Y et Z qui étirent le long des axes propres du modèle ; le carré central met toujours à l'échelle uniformément. Les réglages d'outil affichent Échelle X, Y et Z.
+- Le nouvel outil Pivot 3D et les nombres Pivot X, Y, Z déplacent le point autour duquel l'objet tourne et change d'échelle ; l'objet reste où il est.
+- Les lignes Position, Rotation, Échelle et Pivot tiennent désormais dans le panneau des réglages d'outil.
+
+### Un seul jeu de poignées de transformation partout
+- L'outil Déplacer sur le canevas affiche les mêmes flèches X et Y et le même carré central que Déplacer 3D et la scène d'animation ; faites glisser une flèche pour ne déplacer que sur cet axe, ou maintenez Maj pour rester sur l'axe le plus parcouru.
+- La scène d'animation utilise aussi les mêmes poignées, et son outil Pivot a désormais des flèches d'axe.
+- La rotation 3D fonctionne de la même façon dans l'aperçu 3D (Importer un modèle 3D, Pixel to 3D) et sur les calques 3D : mêmes anneaux X, Y, Z colorés, glisser hors des anneaux fait tourner comme un plateau, et Maj tourne par pas de 15°.
+- Déplacer un objet 3D (vue orthographique) le décale désormais de pixels entiers, si bien que sa forme en pixels reste identique où que vous le placiez au lieu de changer avec les positions fractionnaires.
+- Un objet 3D déplacé au-delà de son calque n'est plus coupé : le calque s'agrandit pour le contenir, et la partie hors du canevas s'affiche comme les images des autres calques hors du canevas.
+
+### Langue d'interface et guide en turc
+- Le turc est désormais fourni avec l'application. Choisissez Türkçe dans Préférences > Général > Langue d'affichage et redémarrez ; un ordinateur réglé en turc démarre en turc.
+- Le guide intégré (F1) et le site web (pages d'accueil, de téléchargement et du guide) sont aussi en turc.
+
+### Corrections de Pixel to 3D
+- Les modèles de Pixel to 3D ont des arêtes et des coins carrés et nets, y compris avec des lignes droites : seules les vraies pentes et les formes rondes sont inclinées ou lissées, et les faces planes ne sont plus biseautées sur leurs bords.
+- Les modèles de Pixel to 3D utilisent beaucoup moins de sommets : les zones planes d'une seule couleur deviennent une grande face (y compris dans les fichiers 3D enregistrés).
+- Une ligne droite peu inclinée le long du bord d'une forme pleine ne laisse plus de petits trous dans la face voisine de la pente.
+- La liste des faces affiche d'abord les six faces principales (Face avant, Arrière, Gauche, Droite, Dessus, Dessous) ; les calques masqués et les faces intérieures suivent en dessous.
+- Les réglages de l'onglet Modèle 3D peuvent être annulés et rétablis (Ctrl+Z, Ctrl+Maj+Z ou Ctrl+Y, et Édition > Annuler quand l'onglet est affiché).
+- Édition > Annuler et Rétablir n'agissent que sur l'onglet affiché : dans Pixel to 3D, Modèle 3D et Animation, ils annulent dans cet onglet, et jamais dans le dessin masqué.
+- L'onglet Modèle 3D a les mêmes boutons que Pixel to 3D : Enregistrer en fichier 3D…, Ajouter comme calque 3D et Ajouter en pixels. Importer devient Convertir en pixels 2D (bêta).
+- L'IA de l'Effect Maker traduit, quand elle le peut, le nom, la description et les noms des réglages d'un effet dans toutes les langues de l'application.
+- Boutons renommés : Exporter en pixels devient Ajouter en pixels, Ajouter comme calque devient Ajouter comme calque 3D (aussi dans la fenêtre du modèle 3D), et Rendu en 3D devient Réglages 3D détaillés.
+- Couleur seule a une flèche avec Peindre aussi : Cette face seulement, Faces voisines aussi (la peinture passe les arêtes), Face opposée aussi ou Toutes les faces passant ici.
+- Nouvelle bascule 3D d'origine à côté d'Afficher la face : l'aperçu 3D montre la forme 3D lisse avant sa conversion en pixels.
+
 ## v1.14.163 (2026-12-04)
 
 ### Plus de façons de nettoyer la 3D en pixels

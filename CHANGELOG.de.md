@@ -2,6 +2,100 @@
 
 Dies ist eine Übersetzung von CHANGELOG.md (englisches Original) mit denselben Versionsüberschriften.
 
+## v1.14.164 (2026-12-04)
+
+### Dateifenster unter macOS folgen der App-Sprache
+- Öffnen- und Speichern-Fenster unter macOS (Schaltflächen, Seitenleiste) erscheinen jetzt in der in den Einstellungen gewählten Sprache statt immer auf Koreanisch.
+- Ändert man die Sprache in den Einstellungen, ändern sich nach einem Neustart der App auch diese Fenster. Datums- und Zahlenformate darin folgen weiterhin der Systemregion.
+
+### 3D-Ebenen drehen sich in Animation in 3D
+- In Animation dreht ein aus einer 3D-Ebene übernommenes Objekt sein Modell, wenn du es um X, Y oder Z drehst, statt ein flaches Bild zu kippen. Bei Drehung null zeigt es wie bisher das Bild aus dem Dokument.
+- Gespeicherte Animationen behalten das Modell, und Unity- und Godot-Exporte backen das sich drehende Modell in ein Bild pro Frame.
+- Zeilen von 3D-Ebenen sind in der Zeitleiste und in der Hierarchie von Animation violett getönt, und das Würfelsymbol ist violett.
+- Drehung Y dreht das Modell an Ort und Stelle um die Hochachse der Welt, sodass sich ein von oben gesehenes Modell wie auf einem Drehteller dreht statt zu kippen. X dreht um die waagrechte Bildschirmachse und Z in der Bildschirmebene.
+
+### 3D-Tutorials passen zu den aktuellen Bildschirmen
+- Die Tutorials „3D in Pixel-Art umwandeln“ und „3D aus Pixeln erstellen“ nennen die Umwandeln-Schaltfläche genau wie auf dem Bildschirm (etwa „In 2D-Pixel umwandeln (Beta)“).
+- In „3D aus Pixeln erstellen“ erklärt der Schritt „Detaillierte 3D-Einstellungen…“ jetzt, dass er das Modell an den Tab 3D-Modell schickt, um Winkel, Licht und Frames zu wählen, und ein neuer Schritt zeigt „3D-Original“ und den Lichtmodus.
+- Der Schritt zum Aussehen des 3D-Modells stellt auch Lichtmodus, Dither, Farbtonversatz und Konvexe Kanten aufhellen vor.
+
+### Korrekturen an 3D-Texten
+- Die Schaltfläche „Detaillierte 3D-Einstellungen…“ in 3D aus Pixeln erstellen wird in Übersetzungen nicht mehr abgeschnitten.
+- Der Tipp zu Farbtonversatz sagt jetzt, dass Schatten Richtung Violett wandern, wie sie es tatsächlich tun.
+- Dither, Stabil, Farbtonversatz, Konvexe Kanten aufhellen, Einzelframe-Linien entfernen und die Frage zum Zurücksetzen eines eingebauten Effekts sind in alle Sprachen übersetzt.
+
+### Korrekturen an 3D-Ebenen und 3D in Animation
+- In Animation behält ein gedrehtes 3D-Objekt die Effekte seiner Ebene für diesen Frame. Bisher gingen die Effekte beim Drehen verloren.
+- In Unity- und Godot-Exporten drehen sich Kinder eines sich drehenden 3D-Objekts auch in der Engine mit.
+- Kopiert man ganze Frames, in denen eine 3D-Cel gelöscht war, und fügt sie ein, bleibt das Objekt dort ausgeblendet, und Position, Drehung und Größe dieses Frames werden mitgenommen.
+- Beim Zusammenführen von Dokumenten teilen sich 3D-Ebenen mit „Gemeinsames Dokumentlicht“ ein Licht.
+- „Kein Licht“ fügt glänzenden durchscheinenden Materialien keine Himmelsspiegelung mehr hinzu.
+
+### 3D-Objektgriffe wie in der 3D-Vorschau und auf der Animationsbühne
+- 3D-Drehen nutzt dieselben Griffe wie die 3D-Modellvorschau: Die X- und Y-Ringe drehen sich mit dem Modell; ziehe den Y-Ring seitlich, den X-Ring nach oben oder unten, den äußeren Z-Ring im Kreis oder außerhalb der Ringe, um frei zu drehen. Klicke unten links auf ein Achsenende, um von dieser Seite zu sehen, und ziehe die Sonne oder den Vorn–Hinten-Balken, um das Licht der Ebene zu bewegen.
+- 3D-Verschieben zeigt Achsenpfeile wie die Animationsbühne: Ziehe den X- (rot), Y- (grün) oder Z-Pfeil (blau), um nur entlang dieser Achse zu verschieben, oder das mittlere Quadrat, um in der Bildschirmebene zu verschieben.
+- Hältst du beim Ziehen des mittleren Quadrats von 3D-Verschieben, 3D-Drehpunkt oder dem Werkzeug Verschieben auf der Leinwand die Umschalttaste, bleibt die Bewegung auf der Achse, die der Ziehrichtung am nächsten liegt.
+- Griffe werden unter dem Zeiger gelb und behalten bei jedem Zoom dieselbe Größe.
+
+### Pixel außerhalb der Leinwand sehen für jede Ebene gleich aus
+- Ist ein Teil oder eine 3D-Ebene ausgewählt, werden die über die Leinwand hinausragenden Teile aller sichtbaren Ebenen (auch Kinder) jetzt mit der Ansichtseinstellung „Grafik außerhalb der Leinwand“ gezeigt, genau wie bei Auswahl einer normalen Ebene oder Gruppe. Bisher wurden andere Ebenen am Leinwandrand abgeschnitten.
+- Die eigenen Pixel des ausgewählten Teils außerhalb der Leinwand folgen derselben Einstellung, statt in voller Stärke angezeigt zu werden.
+
+### Frames von 3D-Ebenen kopieren und leeren
+- Kopiert man den Frame einer 3D-Ebene und fügt ihn in einen anderen Frame ein, werden Position, Drehung und Größe übernommen, statt einen Fehler anzuzeigen. Beim Einfügen in eine andere 3D-Ebene wird sie mit dem Modell dieser Ebene neu gezeichnet.
+- Das Löschen der Cel einer 3D-Ebene blendet das Objekt nur in diesem Frame aus. Dreht man das Objekt in diesem Frame oder fügt dort eine 3D-Cel ein, erscheint es wieder; Änderungen am Modell oder an anderen Frames lassen es ausgeblendet.
+
+### 3D-Ebenen bleiben nach dem automatischen Speichern 3D
+- Automatisches Speichern verliert die Modelle von 3D-Ebenen nicht mehr. Bisher zeigte eine wieder geöffnete automatisch gespeicherte Datei 3D-Ebenen als einfache Pixelebenen, und Position, Drehung und Größe jedes Frames gingen verloren.
+
+### Palette in Pixel zu 3D geöffnet
+- Pixel zu 3D öffnet sich immer mit sichtbarer Palettenspalte, auch wenn sie zuletzt eingeklappt war. Die linke Spalte merkt sich weiterhin, ob sie eingeklappt ist.
+
+### Werkzeuge wechseln sofort, wenn eine 3D-Ebene zur Pixelebene wird
+- Das Umwandeln einer 3D-Ebene in eine Pixelebene (oder das Rückgängigmachen) schaltet Werkzeugleiste und Werkzeugeinstellungen jetzt sofort auf die Werkzeuge dieser Ebene um, statt die 3D-Werkzeugeinstellungen zu behalten, bis du eine andere Ebene wählst.
+
+### Gemeinsames Licht und Modus ohne Licht für 3D-Ebenen
+- Der Lichtmodus (Licht dieser Ebene, Gemeinsames Dokumentlicht oder Kein Licht (Originalfarben)) befindet sich in den Werkzeugeinstellungen des 3D-Objekts, in der Gruppe Beleuchtung von 3D-Modell und in Pixel zu 3D. Der dort gewählte Modus wird beim Hinzufügen oder Anwenden in die Ebene übernommen.
+- Ebenen mit dem gemeinsamen Licht nutzen eine Lichtrichtung und Helligkeit; eine Änderung an einer Ebene zeichnet alle in einem Rückgängig-Schritt neu.
+- Kein Licht zeichnet die ursprünglichen Material- und Texturfarben ohne Schattierung, und die Sonnengriffe von 3D-Drehen werden ausgeblendet.
+
+### Wählen, welche Frames eine 3D-Bearbeitung ändert
+- Die Werkzeugeinstellungen des 3D-Objekts beginnen mit Anwenden auf: Nur dieser Frame, Alle Frames, Dieser Frame bis Ende oder Anfang bis dieser Frame.
+- Das Eintippen einer Zahl für Position, Drehung oder Größe setzt nur diesen Wert in diese Frames; Zurücksetzen und Vom vorigen Frame gelten ebenfalls für sie.
+- Ziehen mit 3D-Verschieben, 3D-Drehen und 3D-Skalieren addiert zu jedem dieser Frames denselben Betrag, sodass die Bewegung zwischen den Frames erhalten bleibt.
+
+### Formvorschau für Pixel-zu-3D-Formen
+- Neben Richtung in den 3D-Formeinstellungen zeigt ein kleines Bild die gewählte Form schräg mit einem gelben Pfeil für ihre Richtung (gestrichelt, wenn er nach hinten zeigt). Es folgt Form, Richtung, Größe oben und Röhrendicke.
+
+### 3D-Objektgröße pro Achse und verschiebbarer Drehpunkt
+- 3D-Skalieren hat X-, Y- und Z-Griffe, die entlang der eigenen Achsen des Modells strecken; das mittlere Quadrat skaliert weiterhin gleichmäßig. Die Werkzeugeinstellungen zeigen Größe X, Y und Z.
+- Das neue Werkzeug 3D-Drehpunkt und die Zahlen Drehpunkt X, Y, Z verschieben den Punkt, um den sich das Objekt dreht und skaliert; das Objekt bleibt, wo es ist.
+- Die Zeilen Position, Drehung, Größe und Drehpunkt passen jetzt in den Bereich der Werkzeugeinstellungen.
+
+### Ein einheitlicher Satz Transformationsgriffe überall
+- Das Werkzeug Verschieben zeigt auf der Leinwand dieselben X- und Y-Pfeile und dasselbe mittlere Quadrat wie 3D-Verschieben und die Animationsbühne; ziehe einen Pfeil, um nur entlang dieser Achse zu verschieben, oder halte die Umschalttaste, um auf der Achse zu bleiben, entlang der du am meisten bewegt hast.
+- Die Animationsbühne nutzt ebenfalls dieselben Griffe, und ihr Werkzeug Pivot hat jetzt Achsenpfeile.
+- 3D-Drehung funktioniert in der 3D-Vorschau (3D-Modell importieren, Pixel zu 3D) und auf 3D-Ebenen gleich: gleich gefärbte X-, Y-, Z-Ringe, Ziehen außerhalb der Ringe dreht wie ein Drehteller, und die Umschalttaste dreht in 15°-Schritten.
+- Das Verschieben eines 3D-Objekts (orthografische Ansicht) versetzt es jetzt um ganze Pixel, sodass seine Pixelform überall gleich bleibt, statt sich mit Bruchteilpositionen zu ändern.
+- Ein über seine Ebene hinaus verschobenes 3D-Objekt wird nicht mehr abgeschnitten: Die Ebene wächst mit, und der Teil außerhalb der Leinwand wird wie die Bilder anderer Ebenen außerhalb der Leinwand angezeigt.
+
+### Türkische Benutzeroberfläche und Anleitung
+- Türkisch wird jetzt mit der App ausgeliefert. Wähle Türkçe unter Einstellungen > Allgemein > Anzeigesprache und starte neu; ein auf Türkisch eingestellter Computer startet auf Türkisch.
+- Die Anleitung in der App (F1) und die Website (Start-, Download- und Anleitungsseiten) gibt es auch auf Türkisch.
+
+### Korrekturen an Pixel zu 3D
+- Pixel-zu-3D-Modelle haben scharfe, rechtwinklige Kanten und Ecken, auch bei geraden Linien: Nur echte Schrägen und runde Formen sind abgeschrägt oder glatt, und flache Flächen werden an ihren Kanten nicht mehr abgefast.
+- Pixel-zu-3D-Modelle nutzen weit weniger Eckpunkte: Flache Bereiche einer Farbe werden zu einer großen Fläche (auch in gespeicherten 3D-Dateien).
+- Eine flache gerade Linie am Rand einer gefüllten Form hinterlässt keine kleinen Löcher mehr in der Fläche neben der Schräge.
+- Die Flächenliste zeigt zuerst die sechs Hauptflächen (Vorderseite, Hinten, Links, Rechts, Oben, Unten); ausgeblendete Ebenen und innere Flächen folgen darunter.
+- Einstellungen im Tab 3D-Modell lassen sich rückgängig machen und wiederholen (Strg+Z, Strg+Umschalt+Z oder Strg+Y sowie Bearbeiten > Rückgängig, solange der Tab angezeigt wird).
+- Bearbeiten > Rückgängig und Wiederholen wirken nur auf den Tab, den du gerade ansiehst: In Pixel zu 3D, 3D-Modell und Animation machen sie in diesem Tab rückgängig, nie in der verborgenen Zeichnung.
+- Der Tab 3D-Modell hat dieselben Schaltflächen wie Pixel zu 3D: Als 3D-Datei speichern…, Als 3D-Ebene hinzufügen und Als Pixel hinzufügen. Importieren heißt jetzt In 2D-Pixel umwandeln (Beta).
+- Die Effect-Maker-KI übersetzt Name, Beschreibung und Einstellungsnamen eines Effekts jetzt nach Möglichkeit in alle App-Sprachen.
+- Umbenannte Schaltflächen: Als Pixel exportieren heißt jetzt Als Pixel hinzufügen, Als Ebene hinzufügen heißt jetzt Als 3D-Ebene hinzufügen (auch im Fenster 3D-Modell), und In 3D rendern heißt jetzt Detaillierte 3D-Einstellungen.
+- Nur Farbe hat einen Pfeil mit Auch malen: Nur diese Fläche, Angrenzende Flächen auch (Farbe läuft um Kanten herum), Gegenüberliegende Fläche auch oder Alle Flächen durch diese Stelle.
+- Neuer Schalter 3D-Original neben Fläche zeigen: Die 3D-Vorschau zeigt die glatte 3D-Form, bevor sie in Pixel umgewandelt wird.
+
 ## v1.14.163 (2026-12-04)
 
 ### Mehr Möglichkeiten, 3D zu Pixeln aufzuräumen
