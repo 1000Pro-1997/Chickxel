@@ -113,4 +113,17 @@ public class AnimModelTests
         // 원래 장면은 그대로
         Assert.True(o.IsModel);
     }
+
+    [Fact]
+    public void Rotation_y_turns_in_place_around_world_up_under_a_pitched_camera()
+    {
+        using var tmp = new TempDir();
+        var o = Box(SceneWithBox(tmp));
+        Assert.NotEqual(0, o.Model!.Model.Render.Pitch);
+        // 정육면체는 세상 위축 둘레로 90° 돌면 윤곽이 그대로(화면 세로축으로 돌면 내려다보는 카메라에서 기울어 윤곽이 바뀜)
+        var turned = o.Model.Render(0, new System.Numerics.Vector3(0, 90, 0), o.PivotX, o.PivotY).Image;
+        var full = o.Model.Render(0, new System.Numerics.Vector3(0, 360, 0), o.PivotX, o.PivotY).Image;
+        Assert.Equal((full.Width, full.Height), (turned.Width, turned.Height));
+        Assert.Equal(full.Pixels.ToArray().Select(c => c.A > 0), turned.Pixels.ToArray().Select(c => c.A > 0));
+    }
 }

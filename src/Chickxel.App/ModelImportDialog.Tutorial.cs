@@ -1,3 +1,5 @@
+using Chickxel.App.Localization;
+
 namespace Chickxel.App;
 
 /// <summary>
@@ -28,8 +30,11 @@ public sealed partial class ModelImportDialog
 
     internal Control TutorialSettings => _settingsGroups;
 
-    /// <summary>가져오기 단추.</summary>
+    /// <summary>가져오기(작업 화면 탭이면 '2D 픽셀로 변환 (베타)') 단추.</summary>
     internal Control TutorialImport => OkButton;
+
+    /// <summary>그 단추에 보이는 글(튜토리얼 안내에 그대로 씀).</summary>
+    internal string TutorialImportText => OkButton.Content as string ?? UiStrings.Model_Import;
 
     /// <summary>모델을 넣었는지.</summary>
     internal bool TutorialLoaded => ModelPath is not null;

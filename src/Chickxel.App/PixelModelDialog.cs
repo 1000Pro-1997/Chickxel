@@ -524,6 +524,9 @@ public sealed partial class PixelModelDialog : DialogBase, IWorkspaceUndo
         // '3D로 그리기' 옆: 지금 모델을 3D 파일(GLB)로 저장(창은 그대로), 지금 미리보기 그림 그대로 새 문서로(가져오기 창을 거치지 않음)
         var exportGlb = Ui.Button(UiStrings.PixelModel_ExportGlb, (_, _) => Dispatcher.UIThread.Post(ExportGlb)).Tip(UiStrings.PixelModel_ExportGlbTip);
         AddFooter(exportGlb, OkButton);
+        // '3D 세부 설정…'·레이어에 반영 글이 길어도(번역 포함) 잘리지 않게(기본 단추는 너비가 정해져 있음)
+        OkButton.Width = double.NaN;
+        OkButton.MinWidth = 90;
         if (exportPixels is not null)
             AddFooter(Ui.Button(VectorIcon.ImageDown, UiStrings.PixelModel_ExportPixels, (_, _) => Dispatcher.UIThread.Post(() =>
             {
@@ -559,13 +562,7 @@ public sealed partial class PixelModelDialog : DialogBase, IWorkspaceUndo
     public PixelModel Model => _model;
 
     /// <summary>3D 오브젝트 레이어의 모델을 고치는 창으로 쓴다: '3D로 그리기' 단추 글을 <paramref name="okText"/>로(누르면 레이어에 반영).</summary>
-    public void ForLayer(string okText)
-    {
-        OkButton.Content = okText;
-        // 글이 길어도 잘리지 않게(기본 단추는 너비가 정해져 있음)
-        OkButton.Width = double.NaN;
-        OkButton.MinWidth = 90;
-    }
+    public void ForLayer(string okText) => OkButton.Content = okText;
 
     /// <summary>빛 쓰는 방식(3D 레이어를 다시 열 때 그 레이어 것으로 시작).</summary>
     public ModelLightMode LightMode

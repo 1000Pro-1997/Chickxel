@@ -14,6 +14,8 @@ public sealed partial class PixelModelDialog
     internal Control TutorialShapePosition => _shapePlace;
     internal Control? TutorialShapeOptions => _ctx.Tool == ToolKind.Shape ? _toolOptionsHost : null;
     internal Control TutorialRender => OkButton;
+    internal string TutorialRenderText => OkButton.Content as string ?? Localization.UiStrings.PixelModel_Render;
+    internal Control TutorialSmoothView => _smoothView;
 
     internal PixelImage TutorialFront => _committed.Front;
     internal bool TutorialOnFront => SelectedFace is null;

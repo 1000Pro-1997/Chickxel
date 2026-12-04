@@ -1096,6 +1096,7 @@ UiStrings.EffectMaker_Rendering,描画中…,Rendering…
 UiStrings.EffectMaker_ResetValues,リセット,Reset
 UiStrings.EffectMaker_ResetValuesTip,プレビュー設定値をソースに記載された既定値に戻します（ソースは変更されません）。,Sets the preview values back to the defaults written in the source (the source is unchanged).
 UiStrings.EffectMaker_RevertQuestion,「{0}」をアセットストアの最新オリジナル（バージョン {1}）に戻しますか？編集内容は失われます。,Revert '{0}' to the latest original in the asset store (version {1})? Your edits will be lost.
+UiStrings.EffectMaker_RevertBundledQuestion,「{0}」をアプリ付属のオリジナルに戻しますか？編集内容は失われます。,Revert '{0}' to the original that ships with the app? Your edits will be lost.
 UiStrings.EffectMaker_RevertToOriginal,オリジナルに戻す,Revert to original
 UiStrings.EffectMaker_Rules,ルール,Rules
 UiStrings.EffectMaker_RulesTip,エフェクト作成のルールと使用可能な API を表示します。コピーして他の AI（例: Web 版 ChatGPT）に貼り付け、エフェクトの作成を依頼できます。,Shows the rules for writing an effect and the available API. Copy them into another AI (for example ChatGPT on the web) to ask it for an effect.
@@ -1903,6 +1904,16 @@ UiStrings.Model_OutlineColorEdgeTip,隣接するピクセルの材質色(光と�
 UiStrings.Model_OutlineColorPick,アウトラインの色,Outline color
 UiStrings.Model_OutlineColorTip,単色: 選んだ色で描きます。暗く: 線の下のモデル色を暗くするため、明るい部分は薄い線、暗い部分は濃い線になります。,"Single color: draws with the chosen color. Darkened: darkens the model color under the line, so light areas get lighter lines and dark areas darker ones."
 UiStrings.Model_OutlineCrease,折れ目,Creases
+UiStrings.Model_EdgeHighlight,凸の角を明るく,Light convex edges
+UiStrings.Model_EdgeHighlightTip,箱の角のように外側へ折れた部分のピクセルを数値の分だけ明るく塗り、形をはっきりさせます。内側へ折れた部分はそのままです。アウトラインより先に塗ります。,"Brightens pixels on outward edges, like box corners, by this amount to make shapes read clearly. Inward corners stay as they are. Painted before outlines."
+UiStrings.Model_HueShift,色相シフト,Hue shift
+UiStrings.Model_HueShiftTip,影は紫寄り、光の当たる部分は黄色寄りに色をずらし、ピクセルアートのカラーランプのようにします。明るさは変わりません。0 = オフ。,"Shifts shadows toward purple and lit areas toward yellow, like pixel-art color ramps. Brightness stays the same. 0 = off."
+UiStrings.Model_ShadeDither,ディザ,Dither
+UiStrings.Model_ShadeDitherTip,陰影の段階の間を4×4の市松模様で混ぜます（手打ちのディザのように）。陰影の段階が2以上のときのみ使います。,"Blends between shade bands with a 4×4 checker pattern, like hand-placed dithering. Only with 2 or more shade bands."
+UiStrings.Model_StableLines,1フレームの線を消す,Drop one-frame lines
+UiStrings.Model_StableLinesTip,アニメーションのフレームを読み込むとき、前後どちらのフレームにも近くに線がない内側の線のピクセル（外側のアウトラインは除く）を消し、線が1フレームだけ光らないようにします。1枚のプレビューには表示されません。,"When importing animation frames, removes inner line pixels (not the outer outline) that have no line nearby in the previous or next frame, so lines don't flash for a single frame. Not visible in the single-frame preview."
+UiStrings.Model_StableShading,ちらつき防止,Steady
+UiStrings.Model_StableShadingTip,アニメーションのフレームを読み込むとき、前のフレームとほぼ同じ明るさのピクセルは同じ陰影の段階を使い、陰影の境目がフレームごとにちらつかないようにします。陰影の段階が2以上のアニメーションのみ（1枚のプレビューには表示されません）。,"When importing animation frames, keeps a pixel in the same shade band as the previous frame if its brightness barely changed, so shade borders don't flicker. Only with 2 or more shade bands in animations (not visible in the single-frame preview)."
 UiStrings.Model_OutlineCreaseTip,面がこの角度より大きく折れている箇所(箱の角 = 90°)に線を描きます。角度が小さいほど線が増えます。,Draws a line where the surface bends more than this angle (a box corner is 90°). Smaller angles give more lines.
 UiStrings.Model_OutlineDarken,暗く(セルアウト),Darkened (sel-out)
 UiStrings.Model_OutlineDarkenTip,暗くする度合い(50% = 明るさ半分)。,How much to darken (50% = half the brightness).
@@ -5762,10 +5773,10 @@ UiStrings.Tutorial_Lv_Upload,最速でレベルを上げるには、ギャラリ
 UiStrings.Tutorial_Maker_Desc,AI に言葉で頼んで、オリジナルのエフェクトを作ります。,Ask the AI in words to make your own effect.
 UiStrings.Tutorial_Maker_Title,エフェクトメーカー,Effect Maker
 UiStrings.Tutorial_Md_Colors,モデルの色も変更できます。元モデル側の下にある「モデルの色」は、モデルが使う基本色です。色見本をクリックするとその色の使用箇所がハイライトされ、[[右クリック]]して[[{menu}]]を選ぶと別の色に置き換えられます。選択中は両方のペインが更新され、モデルファイルは変更されません。,"You can change the model's colors too. 'Model colors' under the original pane are the base colors the model uses. Click a swatch to highlight where that color is used, or [[Right-click]] it and choose [[{menu}]] to swap it for another color. Both panes update while you pick, and the model file stays unchanged."
-UiStrings.Tutorial_Md_Done,読み込んだヒヨコのフレームが新しいタブのキャンバスに追加されました。鉛筆や消しゴムなどのツールで自由に手直ししてみましょう。,The imported chick frames are now on the canvas in a new tab. Go ahead and touch them up freely with tools like the pencil and eraser.
-UiStrings.Tutorial_Md_Import,[[{button}]]を押すと、この設定でフレームをレンダリングして新しいタブで開きます。試してみましょう。,Press [[{button}]] to render the frames with these settings and open them in a new tab. Try it.
+UiStrings.Tutorial_Md_Done,ピクセルで描いたヒヨコのフレームが新しいタブのキャンバスに入りました。鉛筆や消しゴムなどのツールで自由に手直ししてみましょう。,The chick frames drawn in pixels are now on the canvas in a new tab. Go ahead and touch them up freely with tools like the pencil and eraser.
+UiStrings.Tutorial_Md_Import,[[{button}]]ボタンを押すと、今の設定ですべてのフレームをピクセル画として描き、新しいタブで開きます。押してみましょう。,Press the [[{button}]] button to draw every frame as pixel art with these settings and open it in a new tab. Try it.
 UiStrings.Tutorial_Md_Load,モデルはこのウィンドウにドラッグするか、[[{button}]]で読み込みます。サンプルのヒヨコモデルを読み込んであります。左が元のモデル、右がそこからレンダリングしたピクセル結果です。,"Drag a model onto this window or use [[{button}]] to load one. An example chick model has been put in. The left is the original model, the right is the pixel result rendered from it."
-UiStrings.Tutorial_Md_Look,右側のグループで結果を調整します：カメラ（角度、ズーム）、ライト（方向、陰影の段階）、ピクセル調整（色数、エッジ）、アウトライン。上部のプリセットでまとめて変更することもできます。自由に試してみてください。,"The groups on the right shape the result: camera (angle, zoom), light (direction, shading steps), pixel cleanup (colors, edges), and outline. The preset at the top changes them all at once. Try them as much as you like."
+UiStrings.Tutorial_Md_Look,右側のグループで結果を調整します：カメラ（角度、ズーム）、ライト（光の方式、方向、陰影の段階、ディザ、色相シフト）、ピクセル調整（色数、エッジ、凸の角を明るく）、アウトライン。上部のプリセットでまとめて変更することもできます。自由に試してみてください。,"The groups on the right shape the result: camera (angle, zoom), light (light mode, direction, shading steps, dither, hue shift), pixel cleanup (colors, edges, light convex edges), and outline. The preset at the top changes them all at once. Try them as much as you like."
 UiStrings.Tutorial_Md_Open,3Dモデル（glb、gltf、obj、fbx）をピクセルアートに変換する画面を開きましょう。上部バーの[[{tab}]]タブをクリックしてください。今後は、ファイルパネルからモデルファイルを開いてもこの画面が表示されます。,"Let's open the screen that turns a 3D model (glb, gltf, obj, fbx) into pixel art. Click the [[{tab}]] tab in the bar at the top. Later, opening a model file from the Files panel brings up this screen too."
 UiStrings.Tutorial_Md_Output,出力では結果のサイズとフレームを設定します：単一フレーム、回転するターンテーブル、モデル内のアニメーションから選べます。サイズを変えてみましょう。,"Output sets the result size and frames: a single frame, a turntable that spins around, or an animation in the model. Try changing the size."
 UiStrings.Tutorial_Md_Rotate,左の元モデルを[[ドラッグ]]して回転させてみましょう。視点の角度が変わると、右のピクセル結果もすぐに変わります。マウスの[[ホイール]]で両方のペインを同時にズームできます。,[[Drag]] the original model on the left to rotate it. The pixel result on the right changes as soon as the view angle does. Use the mouse [[Wheel]] to zoom both panes together.
@@ -5796,7 +5807,8 @@ UiStrings.Tutorial_Pm_Face,左で[[左・右・上・下]]のいずれかの面�
 UiStrings.Tutorial_Pm_Move,キャンバスに球の中心が表示されました。球を少しドラッグして移動してみましょう。,The sphere's center is now marked on the canvas. Drag the sphere a little to move it.
 UiStrings.Tutorial_Pm_Open,上部バーの[[{tab}]]タブをクリックしてください。今回は作業中の絵の代わりに、空の練習用キャンバスを開きます。,"Click the [[{tab}]] tab in the bar at the top. For this lesson, you'll open a blank practice canvas instead of your current drawing."
 UiStrings.Tutorial_Pm_Position,右の[[{group}]]で[[中心X・Y・Z]]の値を変えると、球を正確に配置できます。サイズと厚みもここで変更できます。,"In [[{group}]] on the right, change the [[center X, Y, and Z]] values to place the sphere precisely. You can also change its size and thickness here."
-UiStrings.Tutorial_Pm_Render,[[{button}]]をクリックして、この3Dモデルをピクセルアートにしましょう。次のウィンドウで角度とフレームを選べます。,Click [[{button}]] to turn this 3D model into pixel art. In the next window you can choose the angle and frames.
+UiStrings.Tutorial_Pm_Look,プレビュー下の[[{smooth}]]をオンにすると、ピクセルにする前のなめらかな3Dの形を見られます。左下の[[{light}]]グループでは光の方式（このレイヤーの光・ドキュメント共通の光・光なし）を選びます。ひととおり見たら次へ進みましょう。,"Turn on [[{smooth}]] below the preview to see the smooth 3D shape before it is turned into pixels. In the [[{light}]] group at the bottom left you choose the light mode (this layer's light, shared document light, or no light). Have a look, then move on."
+UiStrings.Tutorial_Pm_Render,[[{button}]]ボタンを押すと、作った3Dを3Dモデルタブに渡します。そこで角度・光・フレームを選んでからピクセル画に変換します。押してみましょう。,"Press the [[{button}]] button to send this 3D model to the 3D model tab. There you choose the angle, light and frames, then convert it to pixel art. Try it."
 UiStrings.Tutorial_Pm_RenderCanceled,新しいタブでピクセル画は開かれませんでした。元の絵は変更されていません。,No pixel drawing was opened in a new tab. Your original drawing hasn't changed.
 UiStrings.Tutorial_Pm_Sphere,左ツールバー最下部の立方体([[{tool}]])をクリックし、[[Shift]]を押しながら正面キャンバスの空いている所をドラッグして[[{sphere}]]を追加します。球は正面の絵とは別に置かれます。離すとツールは鉛筆に戻ります。,Click the cube at the bottom of the left toolbar ([[{tool}]]). Hold [[Shift]] and drag in an empty part of the front canvas to add a [[{sphere}]]. The sphere is separate from the front drawing. The tool switches back to the pencil when you release.
 UiStrings.Tutorial_Prev,戻る,Back

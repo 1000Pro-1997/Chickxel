@@ -8,6 +8,17 @@ When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This 
 - In Animation, an object brought in from a 3D layer turns its model when you rotate it on X, Y or Z, instead of tilting a flat picture. At zero rotation it shows the picture from the document as before.
 - Saved animations keep the model, and Unity and Godot exports bake the turning model into one picture per frame.
 - 3D layer rows are tinted purple in the timeline and the Animation hierarchy, and the cube icon is purple.
+- Rotation Y spins the model in place around the world's up axis, so a model seen from above turns like a turntable instead of tilting. X turns around the screen's horizontal axis and Z within the screen.
+
+### 3D tutorials match the current screens
+- The "Turn 3D into pixel art" and "Make 3D from pixels" tutorials name the convert button exactly as shown on screen (such as "Convert to 2D pixels (beta)").
+- In "Make 3D from pixels", the "Detailed 3D settings…" step now explains that it sends the model to the 3D model tab to pick the angle, light and frames, and a new step shows "3D original" and the light mode.
+- The 3D model look step also introduces the light mode, dither, hue shift and light convex edges.
+
+### 3D text fixes
+- The "Detailed 3D settings…" button in Make 3D from pixels is no longer cut off in translations.
+- The hue shift tip now says shadows move toward purple, as they actually do.
+- Dither, Steady, Hue shift, Light convex edges, Drop one-frame lines and the revert-built-in-effect question are translated into every language.
 
 ### 3D object handles like the 3D preview and the animation stage
 - 3D Rotate uses the same handles as the 3D model preview: the X and Y rings turn with the model, drag the Y ring sideways, the X ring up or down, the outer Z ring around, or outside the rings to rotate freely. Click an axis end at the bottom left to view from that side, and drag the sun or the Front–Back bar to move the layer's light.

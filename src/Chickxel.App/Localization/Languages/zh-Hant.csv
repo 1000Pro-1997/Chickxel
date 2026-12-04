@@ -1096,6 +1096,7 @@ UiStrings.EffectMaker_Rendering,繪製中…,Rendering…
 UiStrings.EffectMaker_ResetValues,重設,Reset
 UiStrings.EffectMaker_ResetValuesTip,將預覽值恢復為原始碼中的預設值（原始碼不變）。,Sets the preview values back to the defaults written in the source (the source is unchanged).
 UiStrings.EffectMaker_RevertQuestion,要將「{0}」還原為資產商店中的最新原始版本（版本 {1}）嗎？您的編輯將會遺失。,Revert '{0}' to the latest original in the asset store (version {1})? Your edits will be lost.
+UiStrings.EffectMaker_RevertBundledQuestion,要將「{0}」還原為應用程式內建的原始版本嗎？您的編輯將會遺失。,Revert '{0}' to the original that ships with the app? Your edits will be lost.
 UiStrings.EffectMaker_RevertToOriginal,還原為原始版本,Revert to original
 UiStrings.EffectMaker_Rules,規則,Rules
 UiStrings.EffectMaker_RulesTip,顯示撰寫效果的規則與可用的 API。可複製到其他 AI（例如網頁版 ChatGPT）請它製作效果。,Shows the rules for writing an effect and the available API. Copy them into another AI (for example ChatGPT on the web) to ask it for an effect.
@@ -1903,6 +1904,16 @@ UiStrings.Model_OutlineColorEdgeTip,在相鄰像素的材質顏色（不含光�
 UiStrings.Model_OutlineColorPick,外框線顏色,Outline color
 UiStrings.Model_OutlineColorTip,單一顏色：以選定的顏色繪製。加深：將線條下的模型顏色加深，因此亮面線條較淡，暗面線條較深。,"Single color: draws with the chosen color. Darkened: darkens the model color under the line, so light areas get lighter lines and dark areas darker ones."
 UiStrings.Model_OutlineCrease,摺角處,Creases
+UiStrings.Model_EdgeHighlight,提亮凸邊,Light convex edges
+UiStrings.Model_EdgeHighlightTip,將像箱子稜角那樣向外折的像素依此數值提亮，讓形狀更清楚。向內折的地方維持不變。在外框之前繪製。,"Brightens pixels on outward edges, like box corners, by this amount to make shapes read clearly. Inward corners stay as they are. Painted before outlines."
+UiStrings.Model_HueShift,色相偏移,Hue shift
+UiStrings.Model_HueShiftTip,將陰影往紫色、受光處往黃色偏移，做出像素藝術的色階效果。亮度不變。0 = 關閉。,"Shifts shadows toward purple and lit areas toward yellow, like pixel-art color ramps. Brightness stays the same. 0 = off."
+UiStrings.Model_ShadeDither,抖色,Dither
+UiStrings.Model_ShadeDitherTip,用 4×4 棋盤格圖樣混合明暗階數之間的過渡（像手工點的抖色）。僅在明暗階數為 2 以上時使用。,"Blends between shade bands with a 4×4 checker pattern, like hand-placed dithering. Only with 2 or more shade bands."
+UiStrings.Model_StableLines,去除單格線條,Drop one-frame lines
+UiStrings.Model_StableLinesTip,匯入動畫影格時，刪除前後影格附近都沒有線條的內部線條像素（不含外輪廓），避免線條只閃現一格。單張預覽中看不到效果。,"When importing animation frames, removes inner line pixels (not the outer outline) that have no line nearby in the previous or next frame, so lines don't flash for a single frame. Not visible in the single-frame preview."
+UiStrings.Model_StableShading,防閃爍,Steady
+UiStrings.Model_StableShadingTip,匯入動畫影格時，若像素亮度與前一格幾乎相同，就沿用相同的明暗階數，避免明暗邊界逐格閃爍。僅在明暗階數為 2 以上的動畫中使用（單張預覽中看不到效果）。,"When importing animation frames, keeps a pixel in the same shade band as the previous frame if its brightness barely changed, so shade borders don't flicker. Only with 2 or more shade bands in animations (not visible in the single-frame preview)."
 UiStrings.Model_OutlineCreaseTip,在表面彎折超過此角度處畫線（方塊的邊角為 90°）。角度越小，線條越多。,Draws a line where the surface bends more than this angle (a box corner is 90°). Smaller angles give more lines.
 UiStrings.Model_OutlineDarken,加深（sel-out）,Darkened (sel-out)
 UiStrings.Model_OutlineDarkenTip,加深程度（50% = 亮度減半）。,How much to darken (50% = half the brightness).
@@ -5762,10 +5773,10 @@ UiStrings.Tutorial_Lv_Upload,最快的升級方法是上傳作品到藝廊：每
 UiStrings.Tutorial_Maker_Desc,用文字請 AI 製作專屬效果。,Ask the AI in words to make your own effect.
 UiStrings.Tutorial_Maker_Title,效果製作器,Effect Maker
 UiStrings.Tutorial_Md_Colors,你也可以更改模型的顏色。原始窗格下方的「模型顏色」是模型使用的基本色。點擊色塊會標示使用該顏色的位置，或[[按右鍵]]選擇 [[{menu}]] 換成其他顏色。選色時兩個窗格會同步更新，模型檔案本身不會改變。,"You can change the model's colors too. 'Model colors' under the original pane are the base colors the model uses. Click a swatch to highlight where that color is used, or [[Right-click]] it and choose [[{menu}]] to swap it for another color. Both panes update while you pick, and the model file stays unchanged."
-UiStrings.Tutorial_Md_Done,匯入的小雞影格已放入新分頁的畫布中。現在就用鉛筆、橡皮擦等工具自由修飾吧。,The imported chick frames are now on the canvas in a new tab. Go ahead and touch them up freely with tools like the pencil and eraser.
-UiStrings.Tutorial_Md_Import,按下 [[{button}]] 會以目前設定算繪影格，並在新分頁中開啟。試試看。,Press [[{button}]] to render the frames with these settings and open them in a new tab. Try it.
+UiStrings.Tutorial_Md_Done,以像素繪製的小雞影格已放入新分頁的畫布中。現在就用鉛筆、橡皮擦等工具自由修飾吧。,The chick frames drawn in pixels are now on the canvas in a new tab. Go ahead and touch them up freely with tools like the pencil and eraser.
+UiStrings.Tutorial_Md_Import,按下 [[{button}]] 按鈕，會以目前設定把所有影格繪製成像素圖，並在新分頁中開啟。試試看。,Press the [[{button}]] button to draw every frame as pixel art with these settings and open it in a new tab. Try it.
 UiStrings.Tutorial_Md_Load,將模型拖曳到此視窗，或使用 [[{button}]] 載入。目前已放入範例小雞模型。左側是原始模型，右側是由它算繪出的像素結果。,"Drag a model onto this window or use [[{button}]] to load one. An example chick model has been put in. The left is the original model, the right is the pixel result rendered from it."
-UiStrings.Tutorial_Md_Look,右側的群組可調整結果：攝影機（角度、縮放）、光線（方向、明暗階數）、像素整理（顏色、邊緣）和外框。上方的預設集可一次全部變更。盡情嘗試吧。,"The groups on the right shape the result: camera (angle, zoom), light (direction, shading steps), pixel cleanup (colors, edges), and outline. The preset at the top changes them all at once. Try them as much as you like."
+UiStrings.Tutorial_Md_Look,右側的群組可調整結果：攝影機（角度、縮放）、光線（光線方式、方向、明暗階數、抖色、色相偏移）、像素整理（顏色、邊緣、提亮凸邊）和外框。上方的預設集可一次全部變更。盡情嘗試吧。,"The groups on the right shape the result: camera (angle, zoom), light (light mode, direction, shading steps, dither, hue shift), pixel cleanup (colors, edges, light convex edges), and outline. The preset at the top changes them all at once. Try them as much as you like."
 UiStrings.Tutorial_Md_Open,我們來開啟將 3D 模型（glb、gltf、obj、fbx）轉成像素畫的畫面。點擊上方列中的 [[{tab}]] 分頁。之後從檔案面板開啟模型檔案時，也會顯示此畫面。,"Let's open the screen that turns a 3D model (glb, gltf, obj, fbx) into pixel art. Click the [[{tab}]] tab in the bar at the top. Later, opening a model file from the Files panel brings up this screen too."
 UiStrings.Tutorial_Md_Output,輸出可設定結果的尺寸與影格：單一影格、旋轉一圈的轉盤，或模型內的動畫。試著更改尺寸。,"Output sets the result size and frames: a single frame, a turntable that spins around, or an animation in the model. Try changing the size."
 UiStrings.Tutorial_Md_Rotate,[[拖曳]]左側的原始模型來旋轉。視角一改變，右側的像素結果也會立即改變。使用滑鼠[[滾輪]]可同時縮放兩個窗格。,[[Drag]] the original model on the left to rotate it. The pixel result on the right changes as soon as the view angle does. Use the mouse [[Wheel]] to zoom both panes together.
@@ -5796,7 +5807,8 @@ UiStrings.Tutorial_Pm_Face,在左側開啟 [[左、右、上或下]] 其中一�
 UiStrings.Tutorial_Pm_Move,畫布上已標示球體的中心。稍微拖曳球體來移動它。,The sphere's center is now marked on the canvas. Drag the sphere a little to move it.
 UiStrings.Tutorial_Pm_Open,點擊上方列中的 [[{tab}]] 分頁。這次將開啟空白的練習畫布，而非你目前的圖。,"Click the [[{tab}]] tab in the bar at the top. For this lesson, you'll open a blank practice canvas instead of your current drawing."
 UiStrings.Tutorial_Pm_Position,在右側 [[{group}]] 中變更 [[中心 X、Y、Z]] 數值，即可精確放置球體。也可在此變更大小和厚度。,"In [[{group}]] on the right, change the [[center X, Y, and Z]] values to place the sphere precisely. You can also change its size and thickness here."
-UiStrings.Tutorial_Pm_Render,點擊 [[{button}]]，將這個 3D 模型轉成像素藝術。在下一個視窗中可選擇角度和影格。,Click [[{button}]] to turn this 3D model into pixel art. In the next window you can choose the angle and frames.
+UiStrings.Tutorial_Pm_Look,開啟預覽下方的 [[{smooth}]]，可查看轉成像素前的平滑 3D 形狀。在左下角的 [[{light}]] 群組中可選擇光線方式（此圖層光線、文件共用光線或無光線）。看過之後再繼續下一步。,"Turn on [[{smooth}]] below the preview to see the smooth 3D shape before it is turned into pixels. In the [[{light}]] group at the bottom left you choose the light mode (this layer's light, shared document light, or no light). Have a look, then move on."
+UiStrings.Tutorial_Pm_Render,按下 [[{button}]] 按鈕，會把目前的 3D 模型送到 3D 模型分頁。在那裡選擇角度、光線和影格，再轉換成像素圖。試試看。,"Press the [[{button}]] button to send this 3D model to the 3D model tab. There you choose the angle, light and frames, then convert it to pixel art. Try it."
 UiStrings.Tutorial_Pm_RenderCanceled,沒有在新分頁中開啟像素圖。你原本的圖不會改變。,No pixel drawing was opened in a new tab. Your original drawing hasn't changed.
 UiStrings.Tutorial_Pm_Sphere,點擊左側工具列底部的立方體（[[{tool}]]）。按住 [[Shift]] 在正面畫布的空白處拖曳，新增一個 [[{sphere}]]。球體與正面圖是分開的。放開後工具會切回鉛筆。,Click the cube at the bottom of the left toolbar ([[{tool}]]). Hold [[Shift]] and drag in an empty part of the front canvas to add a [[{sphere}]]. The sphere is separate from the front drawing. The tool switches back to the pencil when you release.
 UiStrings.Tutorial_Prev,上一步,Back

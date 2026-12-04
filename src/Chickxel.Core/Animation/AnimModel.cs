@@ -57,8 +57,9 @@ public sealed class AnimModel(ModelObject model, Size size, IReadOnlyList<AnimMo
     }
 
     /// <summary>
-    /// 문서 변형 뒤에 장면 회전을 화면 축 기준으로 더한 변형: 회전 중심은 레이어 그림의 (<paramref name="cx"/>, <paramref name="cy"/>) 픽셀이 비친 자리
-    /// (깊이는 모델 회전 중심과 같음 — 애니메이션 피벗을 축으로 돔).
+    /// 문서 변형 뒤에 장면 회전을 더한 변형: Y는 세상 위쪽 축(+Y) 둘레로 제자리 돌기(카메라가 내려다봐도 기울지 않음),
+    /// X는 화면 가로축, Z는 보는 방향 축(그림처럼 화면 안에서 돎) — Y, X, Z 차례로 돈다.
+    /// 회전 중심은 레이어 그림의 (<paramref name="cx"/>, <paramref name="cy"/>) 픽셀이 비친 자리(깊이는 모델 회전 중심과 같음 — 애니메이션 피벗을 축으로 돔).
     /// </summary>
     private ModelTransform Rotated(AnimModelPose pose, Vector3 rotation, float cx, float cy)
     {
@@ -66,10 +67,15 @@ public sealed class AnimModel(ModelObject model, Size size, IReadOnlyList<AnimMo
         var t = Model.PixelAligned(pose.Transform, Size);
         var (right, up, back, ppu) = Model.ScreenAxes(Size);
         // 장면 축(행 벡터): x → 오른쪽, y(아래) → −위, z(보는 사람 쪽) → 카메라 쪽. 모델 공간 회전 = Bᵀ·R·B
-        var basis = new Matrix4x4(right.X, right.Y, right.Z, 0, -up.X, -up.Y, -up.Z, 0, back.X, back.Y, back.Z, 0, 0, 0, 0, 1);
-        var turn = Matrix4x4.CreateRotationX(rotation.X * Deg) * Matrix4x4.CreateRotationY(rotation.Y * Deg) * Matrix4x4.CreateRotationZ(rotation.Z * Deg);
-        var r = Matrix4x4.Transpose(basis) * turn * basis;
-        var q = Quaternion.CreateFromRotationMatrix(r);
+        var basis = Basis(right, up, back);
+        var screenTurn = Matrix4x4.CreateRotationX(rotation.X * Deg) * Matrix4x4.CreateRotationZ(rotation.Z * Deg);
+        // Y: 같은 축 짜임에서 위를 세상 +Y로 세운 틀(카메라를 수평으로 둔 것)로 돌려 방향은 그대로(내려다보지 않을 때는 예전과 같음)
+        var level = Vector3.Normalize(right - Vector3.Dot(right, Vector3.UnitY) * Vector3.UnitY) is { } r0 && float.IsFinite(r0.X)
+            ? Basis(r0, Vector3.UnitY, Vector3.Cross(r0, Vector3.UnitY))
+            : basis;
+        var r = Matrix4x4.Transpose(level) * Matrix4x4.CreateRotationY(rotation.Y * Deg) * level
+            * Matrix4x4.Transpose(basis) * screenTurn * basis;
+        var q = Quaternion.Normalize(Quaternion.CreateFromRotationMatrix(r));
         // 회전 중심: 모델 회전 중심이 비친 픽셀에서 피벗 픽셀까지 화면 축으로 옮긴 자리
         var p = Model.PivotPoint;
         var shown = Model.ProjectPivot(pose.Transform, Size);
@@ -78,6 +84,10 @@ public sealed class AnimModel(ModelObject model, Size size, IReadOnlyList<AnimMo
         var position = Vector3.Transform(p + t.Position - center, q) + center - p;
         return (t with { Position = position }).WithOrientation(Quaternion.Concatenate(t.Orientation, q));
     }
+
+    /// <summary>모델 공간 → 장면 축(x 오른쪽, y 아래, z 보는 사람 쪽) 바꾸는 행렬(행 = 각 장면 축의 모델 공간 방향).</summary>
+    private static Matrix4x4 Basis(Vector3 right, Vector3 up, Vector3 back)
+        => new(right.X, right.Y, right.Z, 0, -up.X, -up.Y, -up.Z, 0, back.X, back.Y, back.Z, 0, 0, 0, 0, 1);
 }
 
 /// <summary>

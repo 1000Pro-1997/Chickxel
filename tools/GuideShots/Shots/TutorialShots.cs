@@ -549,6 +549,15 @@ internal static class TutorialShots
                 if (dlg.Model.Primitives.Single() != cut)
                     throw new InvalidOperationException("pixelmodel.drawing: regular drawing modified the sphere");
             });
+            Expect(k, m, outDir, "pixelmodel.look", () =>
+            {
+                var smooth = ShotKit.Get<ToggleButton>(w, "_smoothView");
+                if (HoleOf(w) is not { } hole || !hole.Contains(ShotKit.Center(smooth, w)))
+                    throw new InvalidOperationException($"pixelmodel.look: 3D original toggle is not highlighted (hole {HoleOf(w)})");
+                k.Click(smooth);
+                if (smooth.IsChecked != true) throw new InvalidOperationException("pixelmodel.look: 3D original did not turn on");
+                k.Click(smooth);
+            });
             if (TutorialSpotlight.CurrentStepId != "pixelmodel.render") throw new InvalidOperationException("pixelmodel.render: step not reached");
             Snap(k, w, outDir, "pixelmodel.render");
             // 첫 모달의 콜백이 반환된 뒤에 명령이 가져오기 창을 연다.

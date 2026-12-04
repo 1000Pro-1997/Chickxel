@@ -400,7 +400,7 @@ public sealed partial class MainForm
             {
                 // 가져오기로 창이 닫히면(취소로 닫으면 그만둔 것) 다음(캔버스 보기)으로 — 그린 프레임은 창이 닫힌 뒤 진행 창을 거쳐 새 탭으로 열린다.
                 Id = "model.import",
-                Text = () => UiStrings.FormatTutorial_Md_Import(button: UiStrings.Model_Import),
+                Text = () => UiStrings.FormatTutorial_Md_Import(button: D()?.TutorialImportText ?? UiStrings.Model_Import),
                 Target = () => D()?.TutorialImport,
                 Done = () => D() is null && opened is { DialogResult: DialogResult.OK },
                 Required = true,

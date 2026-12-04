@@ -316,7 +316,11 @@ def render(template: str, strings: dict[str, dict[str, str]], lang: str, page: s
             values = resx(table, lang)
             if name not in values:
                 raise SystemExit(f"{page}: unknown app string {key}")
-            return html.escape(values[name])
+            text = values[name]
+            if table == "MainStrings" and name.startswith("Menu_"):
+                # 메뉴 이름의 접근 키 밑줄(F_rame, 프레임·레이어(_R))은 앱 메뉴처럼 글자만 보인다("__"는 밑줄 한 개).
+                text = re.sub(r"_(.)", r"\1", text)
+            return html.escape(text)
         if key not in strings:
             raise SystemExit(f"{page}: unknown key {{{{{key}}}}}")
         used.add(key)

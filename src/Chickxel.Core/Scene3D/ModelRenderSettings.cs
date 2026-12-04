@@ -69,7 +69,7 @@ public sealed record ModelRenderSettings
     /// </summary>
     public bool StableShading { get; init; }
     /// <summary>
-    /// 색조 바꾸기(0 = 끔, 0~1): 그늘은 푸른 쪽, 빛 받는 곳은 노란 쪽으로 색을 옮긴다(밝기는 그대로 — 픽셀 아트의 색 묶음(램프)처럼 명암 단계마다 색조가 달라짐).
+    /// 색조 바꾸기(0 = 끔, 0~1): 그늘은 보라 쪽, 빛 받는 곳은 노란 쪽으로 색을 옮긴다(밝기는 그대로 — 픽셀 아트의 색 묶음(램프)처럼 명암 단계마다 색조가 달라짐).
     /// 빛 없는(unlit) 재질은 그대로.
     /// </summary>
     public float HueShift { get; init; }

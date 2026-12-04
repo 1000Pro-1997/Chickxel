@@ -131,9 +131,17 @@ public sealed partial class MainForm
             },
             new()
             {
+                // 둘러보기: 미리보기 아래 '3D 원본'과 왼쪽 아래 빛 묶음(빛 방식)
+                Id = "pixelmodel.look",
+                Text = () => UiStrings.FormatTutorial_Pm_Look(smooth: UiStrings.PixelModel_SmoothView, light: UiStrings.Model_GroupLight),
+                Target = () => Focus(d => d.TutorialSmoothView),
+                PassThrough = true,
+            },
+            new()
+            {
                 Id = "pixelmodel.render",
                 Enter = () => editor = D(),
-                Text = () => UiStrings.FormatTutorial_Pm_Render(button: UiStrings.PixelModel_Render),
+                Text = () => UiStrings.FormatTutorial_Pm_Render(button: D()?.TutorialRenderText ?? UiStrings.PixelModel_Render),
                 Target = () => Focus(d => d.TutorialRender),
                 Done = () => editor is { DialogResult: DialogResult.OK },
                 Required = true,
@@ -142,7 +150,7 @@ public sealed partial class MainForm
             new()
             {
                 Id = "pixelmodel.import",
-                Text = () => UiStrings.FormatTutorial_Md_Import(button: UiStrings.Model_Import),
+                Text = () => UiStrings.FormatTutorial_Md_Import(button: I()?.TutorialImportText ?? UiStrings.Model_Import),
                 Target = () => I()?.TutorialImport ?? _canvas,
                 Done = () => import is { IsVisible: false, DialogResult: DialogResult.OK },
                 Required = true,
