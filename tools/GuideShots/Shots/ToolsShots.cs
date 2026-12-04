@@ -740,6 +740,102 @@ internal static class ToolsShots
         k.Save(m, crop: new Rect(area.X - 20, area.Y - 20, area.Width + 40 + (ToolFileHelp.At(m, w + 20, 0).X - area.Right), area.Height + 40));
     }
 
+    /// <summary>이동 도구 손잡이 자리(창 좌표): 선택이 없으면 지금 셀의 피벗.</summary>
+    private static Point MoveGizmo(MainForm m)
+    {
+        var canvas = ToolFileHelp.Canvas(m);
+        var c = (Point?)ShotKit.Call(canvas, "MoveGizmoCenter") ?? throw new InvalidOperationException("no move gizmo");
+        return canvas.TranslatePoint(c, m)!.Value;
+    }
+
+    /// <summary>이동 도구: 피벗 자리의 손잡이. ① X 화살표(빨강) ② Y 화살표(초록) ③ 가운데 네모.</summary>
+    [Shot("tools-move")]
+    public static void MoveTool(ShotKit k)
+    {
+        App.Settings.ShowPivot = false;
+        var m = Open(k, ToolFileHelp.Sample(k));
+        ShotKit.Call(m, "SetPixelGrid", false);
+        ToolFileHelp.Tool(k, "이동");
+        k.Hover(m, new Point(5, 400), 300);
+        var c = MoveGizmo(m);
+        var crop = new Rect(c.X - 120, c.Y - 130, 240, 220).Intersect(ToolFileHelp.CanvasRect(m));
+        k.Save(m, crop: crop, marks:
+        [
+            new Rect(c.X + 40, c.Y - 14, 52, 28),
+            new Rect(c.X - 30, c.Y - 92, 44, 50),
+            new Rect(c.X - 12, c.Y - 12, 24, 24),
+        ]);
+    }
+
+    /// <summary>
+    /// 이동 손잡이 움짤: X 화살표를 위아래로 흔들며 끌어도 가로로만, Y 화살표는 세로로만, 가운데 네모는 마음대로,
+    /// 가운데 네모를 Shift를 누른 채 비스듬히 끌면 많이 움직인 축으로만 옮겨진다.
+    /// </summary>
+    [Shot("clip-tools-move")]
+    public static void MoveClip(ShotKit k)
+    {
+        App.Settings.ShowPivot = false;
+        // 예시 그림을 넓은 캔버스(110×120) 가운데쯤에 두어 옮겨도 캔버스 안에 머물게 한다.
+        var wolf = PngIO.Load(ShotKit.SamplePng);
+        var art = new PixelImage(110, 120);
+        for (int py = 0; py < wolf.Height; py++)
+            for (int px = 0; px < wolf.Width; px++)
+                art.Pixels[(py + 11) * art.Width + px + 30] = wolf.Pixels[py * wolf.Width + px];
+        var path = Path.Combine(k.WorkDir, "wolf adventurer.png");
+        PngIO.Save(art, path);
+        var m = Open(k, path);
+        ShotKit.Call(m, "SetPixelGrid", false);
+        ToolFileHelp.Canvas(m).SetZoom(3);
+        ToolFileHelp.Tool(k, "이동");
+        k.Hover(m, new Point(5, 400), 300);
+        var s = ToolFileHelp.SpriteRect(m);
+        var crop = new Rect(Math.Round(s.Center.X - 200), Math.Round(s.Center.Y - 200), 400, 400);
+        using var rec = new ClipRecorder(k, m, crop, frameMs: 40) { Cursor = ClipCursor.Arrow };
+        var c = MoveGizmo(m);
+        rec.Place(c + new Vector(90, 60));
+        rec.Hold(500);
+        // X 화살표: 위아래로 흔들어도 가로로만
+        var x = c + new Vector(40, 0);
+        rec.Move(x, 500);
+        rec.Hold(400);
+        rec.Down();
+        rec.Trace([x + new Vector(20, -30), x + new Vector(40, 25), x + new Vector(60, -10)], 1200);
+        rec.Up();
+        rec.Hold(500);
+        // Y 화살표: 옆으로 흔들어도 세로로만
+        c = MoveGizmo(m);
+        var y = c + new Vector(0, -40);
+        rec.Move(y, 500);
+        rec.Hold(400);
+        rec.Down();
+        rec.Trace([y + new Vector(-25, -10), y + new Vector(20, -20), y + new Vector(0, -30)], 1000);
+        rec.Up();
+        rec.Hold(500);
+        // 가운데 네모: 마음대로
+        c = MoveGizmo(m);
+        rec.Move(c, 500);
+        rec.Hold(400);
+        rec.Down();
+        rec.Trace([c + new Vector(-30, 20), c + new Vector(-50, 45)], 900);
+        rec.Up();
+        rec.Hold(500);
+        // 가운데 네모 + Shift: 많이 움직인 축(가로)으로만
+        c = MoveGizmo(m);
+        rec.Move(c, 500);
+        rec.Hold(300);
+        rec.KeyDown(Key.LeftShift);
+        rec.Modifiers = RawInputModifiers.Shift;
+        rec.Down();
+        rec.Trace([c + new Vector(25, -8), c + new Vector(45, 6), c + new Vector(60, -12)], 1000);
+        rec.Up();
+        rec.Modifiers = RawInputModifiers.None;
+        rec.KeyUp(Key.LeftShift);
+        rec.Hold(300);
+        rec.Move(MoveGizmo(m) + new Vector(70, 70), 400);
+        rec.Hold(1500);
+        rec.Save("docs/assets/guide/tools-move", ClipFormat.WebP);
+    }
+
     [Shot("tools-select")]
     public static void Select(ShotKit k)
     {

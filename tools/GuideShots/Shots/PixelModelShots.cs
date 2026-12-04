@@ -128,7 +128,8 @@ internal static class PixelModelShots
     private static void Open(ShotKit k, MainForm m, PixelModel model, Action<Window> withWindow, Color32? primary = null)
     {
         var palettes = ShotKit.Get<ColorPanel>(m, "_colors").Palettes;
-        k.Dialog(() => new PixelModelDialog(model, primary ?? Stone, [Stone, StoneDark, Moss, Side], palettes, ColorPickerMode.Square, _ => "", () => [], exportPixels: _ => { }).ShowDialog(m), w =>
+        k.Dialog(() => new PixelModelDialog(model, primary ?? Stone, [Stone, StoneDark, Moss, Side], palettes, ColorPickerMode.Square, _ => "", () => [],
+            exportPixels: _ => { }, addLayer: _ => { }).ShowDialog(m), w =>
         {
             Wait(2000);
             withWindow(w);
@@ -269,11 +270,15 @@ internal static class PixelModelShots
         var model = F<PixelModel>(w, "_model");
         int index = face is null ? 0 : model.Faces.ToList().FindIndex(f => face(f)) + 1;
         if (index < 0) throw new InvalidOperationException("no such face");
-        F<ListBox>(w, "_list").SelectedIndex = index;
+        F<ListBox>(w, "_list").SelectedItem = ListItem(w, index);
         Wait(1200);
     }
 
-    private static ListBoxItem ListItem(Window w, int index) => (ListBoxItem)F<ListBox>(w, "_list").Items[index]!;
+    /// <summary>
+    /// 목록 줄: <paramref name="index"/> = 0이면 정면, 아니면 면 번호 + 1. 목록은 대표 면 여섯이 먼저라 면 차례와 다르므로 줄의 Tag(면 번호, 정면 −1)로 찾는다.
+    /// </summary>
+    private static ListBoxItem ListItem(Window w, int index)
+        => F<ListBox>(w, "_list").Items.OfType<ListBoxItem>().First(item => item.Tag is int tag && tag == index - 1);
 
     /// <summary>캔버스 옆 도구 막대(맨 위 접기 단추부터 도구 칸까지 담은 가장 가까운 공통 조상).</summary>
     private static Control ToolBar(Window w)
@@ -340,6 +345,8 @@ internal static class PixelModelShots
                 ShotKit.Bounds(F<Control>(w, "_foldLeft"), w).Union(ShotKit.Bounds(F<Control>(w, "_foldPalette"), w)).Inflate(1),
                 Box(ShotKit.FindText(w, UiStrings.PixelModel_ExportPixels, ancestorControl: true), w, 2),
                 Box(ShotKit.All<Button>(w).First(b => b.IsVisible && ToolTip.GetTip(b) is string t && t.StartsWith(UiStrings.PixelModel_CanvasesPopOutTip[..8])), w, 2),
+                Box(ShotKit.FindText(w, UiStrings.Model3D_AddLayerButton, ancestorControl: true), w, 2),
+                Box(Group(UiStrings.Model_GroupLight), w),
             ]);
         });
     }
@@ -433,6 +440,23 @@ internal static class PixelModelShots
                 Cells(w, 0, 0, bottom.Canvas.Width, bottom.Canvas.Height).Inflate(4),
                 Box(guide, w),
             ], firstNumber: 7);
+
+            // 색만 칠하기 옆 아래 화살표: ⑬ 화살표 ⑭ 같이 칠할 면 메뉴(왼쪽 바깥 면을 고른 채).
+            Select(w, f => f.Side == PixelModelSide.Left && f.Layer == 0);
+            Away(w);
+            var arrow = ShotKit.All<Button>(w).First(b => b.IsVisible && ToolTip.GetTip(b) as string == UiStrings.PixelModel_PaintLinkTip);
+            arrow.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+            Wait(800);
+            var menu = (Control)ShotKit.OpenPopups.Last().Child!;
+            var head = ((Control)F<Control>(w, "_canvasTitle").Parent!).Parent as Control ?? throw new InvalidOperationException("head");
+            var menuBox = InWindow(menu, w);
+            k.Save(w, "model-pixel3d-faces-4", crop: ShotKit.Bounds(head, w).Union(menuBox).Inflate(16), marks:
+            [
+                Box(arrow, w, 2),
+                menuBox.Inflate(2),
+            ], firstNumber: 13);
+            ShotKit.OpenPopups.Last().IsOpen = false;
+            Wait(200);
         });
     }
 
@@ -575,6 +599,18 @@ internal static class PixelModelShots
             [
                 Box(F<Control>(w, "_preview"), w, 2),
             ], firstNumber: 7);
+
+            // 3D 원본: ⑧ 켜고 끄기 ⑨ 픽셀로 다듬기 전의 부드러운 3D 모습(같은 각도·빛)
+            var smooth = F<ToggleButton>(w, "_smoothView");
+            smooth.IsChecked = true;
+            Wait(1200);
+            k.Save(w, "model-pixel3d-preview-3", crop: Box(preview, w, 6), marks:
+            [
+                Box(smooth, w, 2),
+                Box(F<Control>(w, "_preview"), w, 2),
+            ], firstNumber: 8);
+            smooth.IsChecked = false;
+            Wait(300);
         });
     }
 
@@ -602,6 +638,9 @@ internal static class PixelModelShots
             Select(w, null);
             F<ToggleButton>(w, "_shapeTool").IsChecked = true;
             Wait(800);
+            // 방향 칸 옆 모양 미리보기에 화살표가 보이게 원뿔을 고른다(새로 그릴 모양 — 둔 도형은 그대로).
+            ShotKit.Call(w, "SetShapeKind", PixelModelPrimitiveKind.Cone);
+            Wait(300);
             Away(w);
             var look = F<Control>(w, "_shapeLook");
             var kinds = ShotKit.All<WrapPanel>(look).First();
@@ -616,7 +655,7 @@ internal static class PixelModelShots
             [
                 Box(F<Control>(w, "_shapeTool"), w, 1),
                 Box(kinds, w, 2),
-                ShotKit.Bounds(direction, w).Union(ShotKit.Bounds(tube, w)).Inflate(3),
+                ShotKit.Bounds(direction, w).Union(ShotKit.Bounds(tube, w)).Union(ShotKit.Bounds(F<Control>(w, "_shapePreview"), w)).Inflate(3),
                 Cells(w, 2, 3, 20, 19).Inflate(3),
                 Box(foot, w),
             ]);

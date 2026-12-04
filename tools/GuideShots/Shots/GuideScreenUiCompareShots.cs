@@ -107,6 +107,39 @@ internal static class GuideScreenUiCompareShots
         ScreenShot.Shot(k, main, null, area, [ScreenShot.Left(ShotKit.Bounds(layer, main))], 11, only: [area]);
     }
 
+    /// <summary>
+    /// 부위 화면의 캔버스 밖 그림: 부위 예시에서 Head를 위로, Weapon을 오른쪽으로 문서 캔버스 밖까지 내보낸 뒤 Head를 고른 화면(부위 화면)을
+    /// 진하게 보기 / 반투명으로 보기 / 안 보기로. 고른 Head 셀과 다른 레이어(Weapon) 모두 문서 캔버스 밖 부분이 보기대로 바뀐다.
+    /// </summary>
+    [Shot("screen-outside-canvas-compare")]
+    public static void OutsidePart(ShotKit k)
+    {
+        var main = PartsSample.Open(k, p =>
+        {
+            var head = p.Layers.First(l => l.Name == "Head");
+            var weapon = p.Layers.First(l => l.Name == "Weapon");
+            p.SetPartOffset(p.IndexOf(head), new System.Drawing.Point(head.PartOffset.X, -12));
+            p.SetPartOffset(p.IndexOf(weapon), new System.Drawing.Point(PartsSample.CanvasW - 4, weapon.PartOffset.Y - 30));
+        }, height: 1300);
+        ShotKit.Call(main, "SetPixelGrid", false);
+        PartsSample.Select(k, main, "Head");
+        var canvas = ShotKit.Get<PixelCanvas>(main, "_canvas");
+        canvas.SetZoom(4);
+        k.Settle(400);
+        var head = PartsSample.Layer(main, "Head");
+        var o = head.PartOffset;
+        var area = CanvasPixels(main, canvas, -o.X, -o.Y, PartsSample.CanvasW, PartsSample.CanvasH * 0.62).Inflate(new Thickness(16, 16 + 12 * canvas.Zoom, 16 + 8 * canvas.Zoom, 0));
+        var shots = new List<(Bitmap, Rect)>();
+        foreach (var mode in new[] { OutsideImageView.Opaque, OutsideImageView.Translucent, OutsideImageView.Hidden })
+        {
+            canvas.OutsideView = mode;
+            k.Hover(main, new Point(5, 600), 100);
+            k.Settle(350);
+            shots.Add((k.Capture(main), area));
+        }
+        Compose(k, k.Id, shots);
+    }
+
     /// <summary>캔버스 픽셀 사각형(지금 보이는 대상 기준) → 창 좌표.</summary>
     private static Rect CanvasPixels(MainForm main, PixelCanvas canvas, double x, double y, double w, double h)
     {

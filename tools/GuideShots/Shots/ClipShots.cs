@@ -1143,4 +1143,26 @@ internal static class ClipShots
         var entry = entries.First(c => ShotKit.Get<ShortcutCommand>(c, "Info").Id.EndsWith("/" + tail, StringComparison.Ordinal));
         return ShotKit.Get<MenuItem?>(entry, "Item") ?? throw new InvalidOperationException("command has no menu item: " + tail);
     }
+
+    /// <summary>
+    /// 애니메이션 장 3D 오브젝트(<c>animation-3d</c>): 3D 레이어에서 넣어 온 상자 병아리가 회전 Y 키(0 → 360°)대로 무대에서 제자리 한 바퀴 도는 것을
+    /// 장면 프레임마다 찍는다(병아리 둘레만, 두 바퀴, 초당 12 프레임).
+    /// </summary>
+    [Shot("clip-animation-3d")]
+    public static void Animation3D(ShotKit k)
+    {
+        var (main, ed, _, chick) = AnimationShots.Open3D(k, frame: 0);
+        var stage = ShotKit.Get<Control>(ed, "_stage");
+        var pivot = (Point)ShotKit.Call(stage, "PivotScreen", chick)!;
+        var at = stage.TranslatePoint(pivot, main)!.Value;
+        var crop = new Rect(Math.Round(at.X - 140), Math.Round(at.Y - 130), 280, 260).Intersect(ShotKit.Bounds(stage, main));
+        using var rec = new ClipRecorder(k, main, crop, frameMs: 83) { Cursor = ClipCursor.None };
+        for (int loop = 0; loop < 2; loop++)
+            for (int f = 0; f < 24; f++)
+            {
+                ShotKit.Call(ed, "SetFrame", f);
+                rec.Hold(83);
+            }
+        rec.Save("docs/assets/guide/animation-3d", ClipFormat.WebP);
+    }
 }

@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Headless;
 using Avalonia.VisualTree;
 using Chickxel.App;
 using Chickxel.App.Localization;
@@ -161,6 +162,69 @@ internal static class ScreenDialogShots
             var range = ShotKit.Bounds(groups[0], w);
             Shot(k, w, "screen-gif-2", range.Union(list).Inflate(6), [Pop(list)], 10, only: [range, list]);
             combo.IsDropDownOpen = false;
+        }, settleMs: 900);
+    }
+
+    /// <summary>
+    /// 효과 창(몸 레이어): 외곽선(2px) 아래 무지개 그라데이션 색 덮기(클리핑 끔 — 그림 전체를 덮음). 색 덮기 줄을 Shift를 누른 채 외곽선 줄로 끄는 중 —
+    /// 외곽선 줄에 테두리가 생기고, 캔버스·전/후 미리보기가 놓았을 때 모습(색 덮기가 외곽선에만)으로 바뀐 상태. 찍은 뒤 Esc로 끌기를 취소한다.
+    /// </summary>
+    [Shot("screen-effects-dialog-nest")]
+    public static void EffectNest(ShotKit k)
+    {
+        var main = Open(k);
+        Build(k, main);
+        var p = Project(main);
+        int body = p.IndexOf(p.Layers.First(l => l.Name == "Body"));
+        var outline = Chickxel.Core.Scripting.OfficialEffects.Program("outline").CreateEffect(new Dictionary<string, object> { ["thickness"] = 2, ["diagonal"] = true });
+        var gradient = new Chickxel.Core.Model.EffectColorGradient
+        {
+            Shape = Chickxel.Core.Model.EffectGradientShape.Linear,
+            Stops =
+            [
+                new Chickxel.Core.Edit.GradientStop(0, new Chickxel.Core.Model.Color32(255, 70, 70)),
+                new Chickxel.Core.Edit.GradientStop(0.5, new Chickxel.Core.Model.Color32(255, 220, 60)),
+                new Chickxel.Core.Edit.GradientStop(1, new Chickxel.Core.Model.Color32(70, 140, 255)),
+            ],
+        };
+        var overlay = Chickxel.Core.Scripting.OfficialEffects.Program("coloroverlay").CreateEffect(new Dictionary<string, object>()) with
+        {
+            ColorGradients = new Dictionary<string, Chickxel.Core.Model.EffectColorGradient> { ["color"] = gradient },
+        };
+        Ctx(main).Structural(() =>
+        {
+            foreach (var fx in new[] { outline, overlay }) p.AddScript(Chickxel.Core.Scripting.ScriptLibrary.SourceOf(fx.ScriptHash)!);
+            p.SetLayerEffects(body, [outline, overlay]);
+        });
+        k.Settle(300);
+        k.Dialog(() => ShotKit.Call(ShotKit.Get<Control>(main, "_timeline"), "EditLayerEffects", body, -1, null, null), w =>
+        {
+            ShotKit.Pump(600);
+            var list = ShotKit.Get<ListBox>(w, "_list");
+            var rows = ShotKit.All<ListBoxItem>(list).Where(i => i.IsEffectivelyVisible).ToList();
+            // 색 덮기 줄 위쪽을 잡고 외곽선 줄 아래쪽으로 조금만 끈다(끄는 줄이 대상 줄을 가리지 않게).
+            var source = ShotKit.Bounds(rows[1], w);
+            var target = ShotKit.Bounds(rows[0], w);
+            var from = new Point(source.Center.X, source.Y + 3);
+            var to = new Point(target.Center.X + 6, target.Bottom - 8);
+            w.MouseMove(from);
+            w.MouseDown(from, Avalonia.Input.MouseButton.Left);
+            ShotKit.Pump(60);
+            var held = Avalonia.Input.RawInputModifiers.LeftMouseButton | Avalonia.Input.RawInputModifiers.Shift;
+            for (int s = 1; s <= 10; s++)
+            {
+                double t = s / 10.0;
+                w.MouseMove(new Point(from.X + (to.X - from.X) * t, from.Y + (to.Y - from.Y) * t), held);
+                ShotKit.Pump(30);
+            }
+            ShotKit.Pump(600);
+            var buttons = (Control)ShotKit.Get<Control>(w, "_remove").Parent!;
+            var area = ShotKit.Bounds(list, w).Union(ShotKit.Bounds(buttons, w)).Union(ShotKit.Bounds(ShotKit.Get<Control>(w, "_preview"), w));
+            k.Save(w, "screen-effects-dialog-nest", crop: area.Inflate(8).Intersect(new Rect(w.ClientSize)));
+            w.KeyPress(Avalonia.Input.Key.Escape, Avalonia.Input.RawInputModifiers.None, Avalonia.Input.PhysicalKey.Escape, null);
+            w.KeyRelease(Avalonia.Input.Key.Escape, Avalonia.Input.RawInputModifiers.None, Avalonia.Input.PhysicalKey.Escape, null);
+            w.MouseUp(from, Avalonia.Input.MouseButton.Left);
+            ShotKit.Pump(300);
         }, settleMs: 900);
     }
 

@@ -9,6 +9,8 @@
 <tr><td><a href="#animation-add">{{animation-add.1}}</a></td><td>{{animation.p-add}}</td></tr>
 <tr><td><a href="#animation-hierarchy">{{animation-hierarchy.1}}</a></td><td>{{animation.p-hierarchy}}</td></tr>
 <tr><td><a href="#animation-keys">{{animation-keys.1}}</a></td><td>{{animation.p-keys}}</td></tr>
+<tr><td><a href="#animation-clip">{{animation-clip.1}}</a></td><td>{{animation.p-clip}}</td></tr>
+<tr><td><a href="#animation-3d">{{animation-3d.1}}</a></td><td>{{animation.p-3d}}</td></tr>
 <tr><td><a href="#animation-stage">{{animation-stage.1}}</a></td><td>{{animation.p-stage}}</td></tr>
 <tr><td><a href="#animation-snap">{{animation-snap.1}}</a></td><td>{{animation.p-snap}}</td></tr>
 <tr><td><a href="#animation-backdrop">{{animation-backdrop.1}}</a></td><td>{{animation.p-backdrop}}</td></tr>
@@ -81,6 +83,7 @@
 <li>{{animation-add.doc-place}}</li>
 <li>{{animation-add.doc-image}}</li>
 <li>{{animation-add.doc-hidden}}</li>
+<li>{{animation-add.doc-model}}</li>
 <li>{{animation-add.doc-open}}</li>
 </ul>
 
@@ -97,6 +100,7 @@
 </ul>
 <h4>{{animation-hierarchy.h-order}}</h4>
 <p>{{animation-hierarchy.order}}</p>
+<p>{{animation-hierarchy.model}}</p>
 <h4>{{animation-hierarchy.h-drag}}</h4>
 <p>{{animation-hierarchy.drag}}</p>
 <h4>{{animation-hierarchy.h-menu}}</h4>
@@ -104,7 +108,7 @@
 
 <h3 id="animation-keys">{{animation-keys.1}}</h3>
 <p>{{animation-keys.intro}}</p>
-<figure class="shot"><img src="{{root}}assets/guide/animation-keys.png" alt="{{animation-keys.alt}}" width="324" height="632" loading="lazy"><figcaption>{{animation-keys.caption}}</figcaption></figure>
+<figure class="shot"><img src="{{root}}assets/guide/animation-keys.png" alt="{{animation-keys.alt}}" width="324" height="755" loading="lazy"><figcaption>{{animation-keys.caption}}</figcaption></figure>
 <h4>{{animation-keys.h-values}}</h4>
 <div class="table-wrap"><table>
 <thead><tr><th>{{animation-keys.th-value}}</th><th>{{animation-keys.th-means}}</th></tr></thead>
@@ -130,6 +134,48 @@
 <li>{{animation-keys.m-pivot}}</li>
 </ul>
 <p>{{animation-keys.name}}</p>
+
+<h3 id="animation-clip">{{animation-clip.1}}</h3>
+<p>{{animation-clip.intro}}</p>
+<figure class="shot"><img src="{{root}}assets/guide/animation-clip.png" alt="{{animation-clip.alt}}" width="320" height="153" loading="lazy"><figcaption>{{animation-clip.caption}}</figcaption></figure>
+<ul class="marks">
+<li>{{animation-clip.m-play}}</li>
+<li>{{animation-clip.m-key}}</li>
+<li>{{animation-clip.m-tag}}</li>
+<li>{{animation-clip.m-loop}}</li>
+<li>{{animation-clip.m-speed}}</li>
+</ul>
+<p>{{animation-clip.frames}}</p>
+<h4>{{animation-clip.h-key}}</h4>
+<p>{{animation-clip.key}}</p>
+<p>{{animation-clip.play}}</p>
+<h4>{{animation-clip.h-row}}</h4>
+<figure class="shot"><img src="{{root}}assets/guide/animation-clip-2.png" alt="{{animation-clip.alt2}}" width="741" height="230" loading="lazy"><figcaption>{{animation-clip.caption2}}</figcaption></figure>
+<ul class="marks">
+<li>{{animation-clip.m-row}}</li>
+<li>{{animation-clip.m-cells}}</li>
+</ul>
+<p>{{animation-clip.edit}}</p>
+<p>{{animation-clip.length}}</p>
+
+<h3 id="animation-3d">{{animation-3d.1}}</h3>
+<p>{{animation-3d.intro}}</p>
+<figure class="shot"><img src="{{root}}assets/guide/animation-3d.png" alt="{{animation-3d.alt}}" width="1014" height="539" loading="lazy"><figcaption>{{animation-3d.caption}}</figcaption></figure>
+<ul class="marks">
+<li>{{animation-3d.m-row}}</li>
+<li>{{animation-3d.m-model}}</li>
+</ul>
+<h4>{{animation-3d.h-draw}}</h4>
+<ul>
+<li>{{animation-3d.unrotated}}</li>
+<li>{{animation-3d.same}}</li>
+</ul>
+<h4>{{animation-3d.h-save}}</h4>
+<ul>
+<li>{{animation-3d.file}}</li>
+<li>{{animation-3d.engine}}</li>
+</ul>
+<figure class="clip"><img src="{{root}}assets/guide/animation-3d.webp" alt="{{animation-3d.clip-alt}}" width="280" height="260" loading="lazy"></figure>
 
 <h3 id="animation-stage">{{animation-stage.1}}</h3>
 <p>{{animation-stage.intro}}</p>
@@ -306,6 +352,7 @@
 <li>{{animation-export.engine-tree}}</li>
 <li>{{animation-export.engine-atlas}}</li>
 <li>{{animation-export.engine-keys}}</li>
+<li>{{animation-export.engine-model}}</li>
 </ul>
 <div class="table-wrap"><table>
 <thead><tr><th>{{animation-export.th-engine}}</th><th>{{animation-export.th-files}}</th><th>{{animation-export.th-shapes}}</th></tr></thead>

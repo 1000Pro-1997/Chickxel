@@ -227,6 +227,132 @@ internal static class AnimationShots
         ]);
     }
 
+    // ───────────── 그림 애니메이션 ─────────────
+
+    /// <summary>
+    /// Head(프레임 4장, 태그 idle)의 그림 애니메이션 키: 0 = 전체, 4 = 한 프레임(3), 9 = idle · 왕복 · 2×, 19 = 구간 2–4.
+    /// 띠마다 이름이 다 보이게 간격을 둔다.
+    /// </summary>
+    private static void ClipKeys(AnimScene scene)
+    {
+        var head = Obj(scene, "Head");
+        var track = head.Tracks[AnimProperty.Clip] = new AnimTrack();
+        track.Set(new AnimKey(0, 0, Clip: AnimClip.Default));
+        track.Set(new AnimKey(4, 0, Clip: new AnimClip(AnimClipKind.Frame, From: 2)));
+        track.Set(new AnimKey(9, 0, Clip: new AnimClip(AnimClipKind.Tag, Tag: head.Tags[0].Name, Loop: AnimClipLoop.PingPong, Speed: 2)));
+        track.Set(new AnimKey(19, 0, Clip: new AnimClip(AnimClipKind.Range, From: 1, To: 3)));
+    }
+
+    /// <summary>
+    /// 인스펙터의 애니메이션 묶음(Head, 9 프레임 — 태그 idle · 왕복 · 2×): ① 재생 ② 키 단추 ③ 태그 ④ 끝나면 ⑤ 속도.
+    /// 둘째 그림 = 타임라인: ⑥ 애니메이션 줄 ⑦ 오브젝트 줄의 주황 칸.
+    /// </summary>
+    [Shot("animation-clip")]
+    public static void ClipShot(ShotKit k)
+    {
+        var (main, ed, scene) = Open(k, select: "Head", frame: 9);
+        ClipKeys(scene);
+        ShotKit.Call(ed, "RefreshAll");
+        ShotKit.Call(ed, "Select", Obj(scene, "Head"));
+        ShotKit.Call(ed, "SetFrame", 9);
+        k.Settle(300);
+        var box = ShotKit.Get<Control>(ed, "_clipBox");
+        box.BringIntoView();
+        k.Settle(300);
+        var kind = ShotKit.Get<Control>(ed, "_clipKind");
+        var key = (Control)ShotKit.Get<Control>(ed, "_clipMark").Parent!;
+        k.Save(main, "animation-clip", crop: ShotKit.Bounds(box, main).Inflate(4), marks:
+        [
+            kind, key,
+            ShotKit.Get<Control>(ed, "_clipTag"),
+            ShotKit.Get<Control>(ed, "_clipLoop"),
+            ShotKit.Get<Control>(ed, "_clipSpeed"),
+        ]);
+
+        var timeline = Timeline(ed);
+        var head = Obj(scene, "Head");
+        var t = ShotKit.Bounds(timeline, main);
+        double frameWidth = ShotKit.Get<double>(timeline, "_frameWidth");
+        double KeyX(int frame) => t.X + 170 + (frame + 0.5) * frameWidth;
+        int clipRow = RowOf(timeline, head, AnimProperty.Clip);
+        int objectRow = RowOf(timeline, head, null);
+        double RowTop(int r) => t.Y + 22 + r * 20;
+        k.Save(main, "animation-clip-2", crop: ShotKit.Bounds(ShotKit.Get<Control>(ed, "_bottom"), main), marks:
+        [
+            new Rect(t.X + 1, RowTop(clipRow), t.Width - 2, 20).Deflate(1),
+            new Rect(KeyX(4) - 8, RowTop(objectRow), KeyX(19) - KeyX(4) + 16, 20),
+        ], firstNumber: 6);
+    }
+
+    /// <summary>타임라인 <paramref name="timeline"/>에서 오브젝트 <paramref name="o"/>의 줄 번호(<paramref name="p"/> = null이면 오브젝트 줄, 없으면 -1).</summary>
+    private static int RowOf(Control timeline, AnimObject o, AnimProperty? p)
+    {
+        var rows = ShotKit.Get<System.Collections.IList>(timeline, "_rows");
+        for (int i = 0; i < rows.Count; i++)
+        {
+            var r = rows[i]!;
+            var obj = (AnimObject)r.GetType().GetField("Item1")!.GetValue(r)!;
+            var prop = (AnimProperty?)r.GetType().GetField("Item2")!.GetValue(r);
+            if (obj == o && prop == p) return i;
+        }
+        return -1;
+    }
+
+    // ───────────── 3D 오브젝트 ─────────────
+
+    /// <summary>
+    /// 예시 문서에 상자 병아리 3D 레이어(48×48)를 더해 애니메이션 탭에 넣은 장면: 병아리는 늑대 오른쪽으로 옮기고 회전 Y를 0 → 360°(24 프레임, 고르게) 키로 둔다.
+    /// 아무것도 고르지 않은 상태(계층 목록의 3D 줄이 옅은 보라로 보이게).
+    /// </summary>
+    internal static (MainForm Main, Window Ed, AnimScene Scene, AnimObject Chick) Open3D(ShotKit k, int frame)
+    {
+        var chickPath = ModelSample.Chick(k.WorkDir);
+        var path = PartsSample.Build(k, p =>
+            p.AddModelLayer(Chickxel.Core.Scene3D.ModelObject.Create(Chickxel.Core.Scene3D.ModelSource.FromFile(chickPath), new Chickxel.Core.Scene3D.ModelRenderSettings()),
+                new System.Drawing.Size(48, 48), name: "Chick"));
+        App.Settings.FilesVisible = true;
+        var main = k.Main(path, k.WorkDir, 1600, 900);
+        ShotKit.Call(main, "OpenWorkspace", Workspace);
+        k.Settle(500);
+        var ed = (Window)ShotKit.Call(main, "WorkspaceTool", Workspace)!;
+        ShotKit.Call(ed, "AddFiles", (IReadOnlyList<string>)new List<string> { path }, null);
+        k.Settle(300);
+        var scene = ShotKit.Get<AnimScene>(ed, "Scene");
+        Keys(scene);
+        var chick = scene.Objects.First(o => o.IsModel);
+        chick.Values[AnimProperty.PositionX] = chick.BaseValue(AnimProperty.PositionX) + 52;
+        chick.Values[AnimProperty.PositionY] = chick.BaseValue(AnimProperty.PositionY) + 22;
+        chick.Set(AnimProperty.RotationY, 0, 0);
+        chick.Set(AnimProperty.RotationY, 360, 24);
+        ShotKit.Call(ed, "RefreshAll");
+        ShotKit.Call(ed, "Select", (AnimObject?)null);
+        ShotKit.Call(ed, "SetFrame", frame);
+        ShotKit.Call(Stage(ed), "Fit");
+        k.Settle(600);
+        return (main, ed, scene, chick);
+    }
+
+    /// <summary>3D 오브젝트: 계층 목록과 무대(병아리 회전 Y 45°) — ① 3D 오브젝트 줄(옅은 보라) ② 모델을 돌려 그린 병아리.</summary>
+    [Shot("animation-3d")]
+    public static void Model3D(ShotKit k)
+    {
+        var (main, ed, scene, chick) = Open3D(k, frame: 3);
+        var stage = Stage(ed);
+        var stageHost = (DockPanel)stage.Parent!;
+        var hierarchyPane = Hierarchy(ed).GetVisualAncestors().OfType<DockPanel>().First();
+        var row = HierarchyRow(ed, main, scene, chick);
+        var pivot = (Point)ShotKit.Call(stage, "PivotScreen", chick)!;
+        var at = stage.TranslatePoint(pivot, main)!.Value;
+        var h = ShotKit.Bounds(hierarchyPane, main);
+        var s = ShotKit.Bounds(stageHost, main);
+        var crop = new Rect(h.X, s.Y, s.Right - h.X, Math.Max(row.Bottom + 40, s.Bottom) - s.Y);
+        k.Save(main, "animation-3d", crop: crop, marks:
+        [
+            row.Deflate(1),
+            new Rect(at.X - 60, at.Y - 60, 120, 120),
+        ]);
+    }
+
     // ───────────── 무대 ─────────────
 
     /// <summary>무대 왼쪽 도구 막대와 옮기기 손잡이(Weapon): ① 옮기기 ② 돌리기 ③ 크기 ④ 피벗 ⑤ 손잡이 좌표계.</summary>
@@ -337,29 +463,17 @@ internal static class AnimationShots
         timeline.InvalidateVisual();
         k.Settle(200);
         var t = ShotKit.Bounds(timeline, main);
-        var rows = ShotKit.Get<System.Collections.IList>(timeline, "_rows");
-        int RowOf(AnimObject o, AnimProperty? p)
-        {
-            for (int i = 0; i < rows.Count; i++)
-            {
-                var r = rows[i]!;
-                var obj = (AnimObject)r.GetType().GetField("Item1")!.GetValue(r)!;
-                var prop = (AnimProperty?)r.GetType().GetField("Item2")!.GetValue(r);
-                if (obj == o && prop == p) return i;
-            }
-            return -1;
-        }
         double frameWidth = ShotKit.Get<double>(timeline, "_frameWidth");
         Rect Row(int r) => new(t.X, t.Y + 22 + r * 20, 170, 20);
         double KeyX(int frame) => t.X + 170 + (frame + 0.5) * frameWidth;
-        int rot = RowOf(weapon, AnimProperty.RotationZ);
+        int rot = RowOf(timeline, weapon, AnimProperty.RotationZ);
         var keysRect = new Rect(KeyX(8) - 8, t.Y + 22 + rot * 20, KeyX(16) - KeyX(8) + 16, 20);
         var endX = t.X + 170 + scene.Length * frameWidth;
         var bottom = ShotKit.Bounds(ShotKit.Get<Control>(ed, "_bottom"), main);
         k.Save(main, "animation-timeline", crop: bottom, marks:
         [
-            Row(RowOf(character, null)).Deflate(1),
-            Row(RowOf(character, AnimProperty.PositionY)).Deflate(1),
+            Row(RowOf(timeline, character, null)).Deflate(1),
+            Row(RowOf(timeline, character, AnimProperty.PositionY)).Deflate(1),
             keysRect,
             new Rect(endX + 2, t.Y + 24, Math.Min(90, t.Right - endX - 4), t.Height - 28),
         ]);

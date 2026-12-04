@@ -34,7 +34,8 @@ internal static class ModelShots
     private static Rect SunMark(Window w, Rect pane)
     {
         var preview = ShotKit.All<Control>(w).First(c => c.GetType().Name == "ModelPreview");
-        var sun = (Avalonia.Point)ShotKit.Call(preview, "SunPoint")!;
+        var gizmo = ShotKit.Get<object>(preview, "_gizmo");
+        var sun = (Avalonia.Point)ShotKit.Call(gizmo, "SunPoint", new Avalonia.Point(165, 165))!;
         return new Rect(pane.X + sun.X - 32, pane.Y + sun.Y - 32, 64, 64);
     }
 
@@ -98,10 +99,16 @@ internal static class ModelShots
     /// <summary>미리보기가 다른 스레드에서 다시 그려질 때까지 기다린다(모달 창 안).</summary>
     private static void WaitPreview() => ShotKit.Pump(1500);
 
-    private static void OpenImport(ShotKit k, MainForm m, string path, Action<Window> withWindow)
+    private static void OpenImport(ShotKit k, MainForm m, string path, Action<Window> withWindow, bool workspace = false)
     {
         var scene = ModelLoader.Load(path);
-        k.Dialog(() => new ModelImportDialog(path, scene).ShowDialog(m), w =>
+        k.Dialog(() =>
+        {
+            var dlg = new ModelImportDialog(path, scene);
+            // '3D 모델' 작업 화면 탭처럼 아래 단추를 더한다(3D 파일로 저장… · 3D 레이어로 넣기 · 픽셀로 넣기 · 2D 픽셀로 변환 (베타)).
+            if (workspace) dlg.ShowWorkspaceActions(_ => { }, _ => { });
+            dlg.ShowDialog(m);
+        }, w =>
         {
             WaitPreview();
             withWindow(w);
@@ -189,7 +196,7 @@ internal static class ModelShots
     /// <summary>
     /// 창 전체(① 원본 ② 픽셀 결과 ③ 재생 ④ 요약 ⑤ 프리셋 ⑥ 오른쪽 설정 상자 ⑦ 예상 ⑧ 가져오기 ⑨ 출력 상자 ⑩ 모델 열기…),
     /// 원본 손잡이(⑪ 축 표시 ⑫ 회전 고리 ⑬ 바깥 기울이기 고리 ⑭ 해와 노란 원 ⑮ 빛 앞뒤 막대 — 해를 가리켜 노란 원이 보이게),
-    /// 프리셋 목록(⑯ 목록 ⑰ 저장 ⑱ 지우기).
+    /// 프리셋 목록(⑯ 목록 ⑰ 저장 ⑱ 지우기), '3D 모델' 탭의 아래 단추(⑲ 3D 파일로 저장 ⑳ 3D 레이어로 넣기 ㉑ 픽셀로 넣기 ㉒ 2D 픽셀로 변환).
     /// </summary>
     [Shot("model-import")]
     public static void Import(ShotKit k)
@@ -261,13 +268,100 @@ internal static class ModelShots
             preset.IsDropDownOpen = false;
             ShotKit.Pump(200);
         });
+
+        // '3D 모델' 작업 화면 탭의 아래 단추: ⑲ 3D 파일로 저장… ⑳ 3D 레이어로 넣기 ㉑ 픽셀로 넣기 ㉒ 2D 픽셀로 변환 (베타)(가져오기 단추).
+        OpenImport(k, m, chick, w =>
+        {
+            var buttons = ShotKit.Get<Button[]>(w, "_workspaceButtons");
+            var ok = F<Button>(w, "OkButton");
+            var footer = ShotKit.Bounds((Control)ok.Parent!, w);
+            k.Save(w, "model-import-3", crop: footer.Inflate(new Thickness(12, 10, 12, 10)), marks:
+            [
+                .. buttons.Select(b => Box(b, w, 2)),
+                Box(ok, w, 2),
+            ], firstNumber: 19);
+        }, workspace: true);
+    }
+
+    /// <summary>
+    /// 원본 칸의 돌리기 고리 움짤: Y 고리를 좌우로(세로축) · X 고리를 위아래로(모델 X축) · 바깥 Z 고리를 둘레를 따라(화면 안) · 고리 밖을 끌어 자유 회전.
+    /// 고리는 가리키거나 끄는 동안만 보이고, 가리킨 고리는 노랗게 된다. 오른쪽 픽셀 결과도 따라 돈다.
+    /// </summary>
+    [Shot("clip-model-import-rotate")]
+    public static void RotateClip(ShotKit k)
+    {
+        var chick = ModelSample.Chick(k.WorkDir);
+        var m = ScreenDemo.Open(k, width: 1500, height: 950);
+        OpenImport(k, m, chick, w =>
+        {
+            F<NumericUpDown>(w, "_yaw").Value = 30;
+            F<NumericUpDown>(w, "_pitch").Value = 25;
+            WaitPreview();
+            var preview = F<Control>(w, "_preview");
+            var gizmo = ShotKit.Get<object>(preview, "_gizmo");
+            var center = new Point(165, 165);
+            // 원본 칸 안에서 그 고리가 잡히는 점(가운데에서 바깥쪽으로 훑음) — 고리 모양은 모델 각도를 따라 바뀐다.
+            Point Find(string id, double fromAngle)
+            {
+                for (int r = 100; r <= 145; r += 3)
+                    for (int a = 0; a < 360; a += 4)
+                    {
+                        double t = (fromAngle + a) * Math.PI / 180;
+                        var p = new Point(center.X + r * Math.Cos(t), center.Y + r * Math.Sin(t));
+                        if ((string)ShotKit.Call(gizmo, "Hit", p, center)! == id) return p;
+                    }
+                throw new InvalidOperationException("no ring " + id);
+            }
+            // 대화상자는 메인 창 가운데(제목 줄 아래)에 겹쳐 찍힌다 — 그 자리만큼 옮긴 미리보기 두 칸.
+            var offset = new Vector(Math.Round((m.ClientSize.Width - w.ClientSize.Width) / 2),
+                Math.Round(Math.Max(0, (m.ClientSize.Height - w.ClientSize.Height - ShotKit.TitleHeight) / 2)) + ShotKit.TitleHeight);
+            var panes = ShotKit.Bounds(preview, w).Translate(offset);
+            using var rec = new ClipRecorder(k, m, panes.Inflate(6), frameMs: 60);
+            Point At(Point inPane) => panes.TopLeft + (Vector)inPane;
+
+            var yaw = At(Find("yaw", 90));
+            rec.Place(yaw + new Vector(60, 60));
+            rec.Hold(500);
+            rec.Move(yaw, 450);
+            rec.Hold(400);
+            rec.Drag(yaw, yaw + new Vector(120, 0), 1100);
+            rec.Hold(500);
+            WaitPreview();
+
+            var pitch = At(Find("pitch", 270));
+            rec.Move(pitch, 500);
+            rec.Hold(400);
+            rec.Drag(pitch, pitch + new Vector(0, 90), 1000);
+            rec.Hold(500);
+            WaitPreview();
+
+            var roll = At(Find("roll", 0));
+            rec.Move(roll, 500);
+            rec.Hold(400);
+            var c = At(center);
+            double r = ((Vector)(roll - c)).Length, start = Math.Atan2(roll.Y - c.Y, roll.X - c.X);
+            rec.Down();
+            rec.Trace([.. Enumerable.Range(0, 13).Select(i => c + new Vector(r * Math.Cos(start + i * Math.PI / 24), r * Math.Sin(start + i * Math.PI / 24)))], 1000);
+            rec.Up();
+            rec.Hold(500);
+            WaitPreview();
+
+            var free = At(new Point(165 + 45, 165 - 20));
+            rec.Move(free, 500);
+            rec.Hold(300);
+            rec.Drag(free, free + new Vector(-90, 40), 1000);
+            rec.Move(free + new Vector(-90, 200), 500);
+            rec.Hold(1400);
+            rec.Save("docs/assets/guide/model-import-rotate", ClipFormat.WebP);
+        });
     }
 
     // ───────────── 보는 각도·빛·명암 ─────────────
 
     /// <summary>
     /// ① 크기 ② 보는 각도 ③ 보기 방식·시야각 ④ 확대·맞춤 ⑤ 빛 방향 ⑥ 빛 앞뒤 ⑦ 밝기 ⑧ 명암 단계 ⑨ 가장자리 다듬기·텍스처,
-    /// 미리보기 아래 색 줄(⑩ 원본 모델 색 — 부리·다리 색을 눌러 ⑪ 원본 칸에 쓰인 곳 표시, ⑫ 이 프레임에 쓴 색) + 비교 그림(명암 단계·가장자리 다듬기·정사영/원근·색 바꾸기).
+    /// 미리보기 아래 색 줄(⑩ 원본 모델 색 — 부리·다리 색을 눌러 ⑪ 원본 칸에 쓰인 곳 표시, ⑫ 이 프레임에 쓴 색), 빛 상자의 새 줄(⑬ 빛 방식 ⑭ 디더링 ⑮ 흔들림 막기 ⑯ 색조 바꾸기)
+    /// + 비교 그림(명암 단계·가장자리 다듬기·정사영/원근·색 바꾸기·명암 꾸미기).
     /// </summary>
     [Shot("model-view")]
     public static void View(ShotKit k)
@@ -298,6 +392,21 @@ internal static class ModelShots
                 new Rect(panes.X, panes.Y, 330, 330).Inflate(2),
                 used.Inflate(2),
             ], firstNumber: 10);
+
+            // 빛 상자의 새 줄: ⑬ 빛 방식 ⑭ 디더링 ⑮ 흔들림 막기(애니메이션일 때만 켜짐) ⑯ 색조 바꾸기.
+            ShotKit.Call(w, "ToggleHighlight", beak);
+            F<ComboBox>(w, "_mode").SelectedIndex = (int)ModelFrameMode.Animation;
+            F<NumericUpDown>(w, "_steps").Value = 3;
+            F<CheckBox>(w, "_dither").IsChecked = true;
+            F<CheckBox>(w, "_stableShade").IsChecked = true;
+            F<NumericUpDown>(w, "_hueShift").Value = 40;
+            WaitPreview();
+            SaveRows(k, w, "model-view-3",
+            [
+                (Row(w, "_lightMode"), [GridRow(w, "_lightMode")]),
+                (Row(w, "_steps"), [Up(w, F<Control>(w, "_dither")), Up(w, F<Control>(w, "_stableShade"))]),
+                (Row(w, "_hueShift"), [GridRow(w, "_hueShift")]),
+            ], firstNumber: 13);
         });
 
         var still = new ModelFrameOptions();
@@ -319,13 +428,26 @@ internal static class ModelShots
         Compare.Save(k, "model-view-compare-4", 4,
             Compare.Render(scene, standard, still),
             Compare.Render(ModelColors.Recolor(scene, new Dictionary<Color32, Color32> { [feather] = new(190, 80, 50) }), standard, still));
+        // 명암 꾸미기: 노란 스포츠카 기준 · 디더링 · 색조 바꾸기(60%) · 볼록한 모서리 밝게(60%) — 하나씩만 켬.
+        var car = ModelLoader.Load(ModelSample.Car(k.WorkDir));
+        var carLook = new ModelRenderSettings
+        {
+            Width = 64, Height = 64, Yaw = 35, Pitch = 25, Supersample = 4, DominantSamples = true, HardAlpha = true, ShadeSteps = 3, Colors = 24,
+            OutlineOuter = true, OutlineInner = true, OutlineColorMode = ModelOutlineColor.Darken, OutlineDarken = 0.55f,
+        };
+        Compare.Save(k, "model-view-compare-5", 3,
+            Compare.Render(car, carLook, still),
+            Compare.Render(car, carLook with { ShadeDither = true }, still),
+            Compare.Render(car, carLook with { HueShift = 0.6f }, still),
+            Compare.Render(car, carLook with { EdgeHighlight = 0.6f }, still));
     }
 
     // ───────────── 픽셀 다듬기·외곽선 ─────────────
 
     /// <summary>
     /// ① 색 수 ② 반투명 없애기 ③ 외톨이 픽셀 없애기 ④ 겉·바깥에 ⑤ 안쪽 겹침 ⑥ 오브젝트 경계 ⑦ 각진 곳·각도 ⑧ 색 바뀌는 곳·값 ⑨ 두께 ⑩ 선 색 방식
-    /// ⑪ 선 색(한 가지 색) ⑫ 어둡게 할 정도 ⑬ L자 없애기 + 비교 그림(외곽선 종류·선 색·다듬기·색 바뀌는 곳·오브젝트 경계·유리·대표 색).
+    /// ⑪ 선 색(한 가지 색) ⑫ 어둡게 할 정도 ⑬ L자 없애기, 새 칸(⑭ 볼록한 모서리 밝게 ⑮ 한 프레임 선 지우기)
+    /// + 비교 그림(외곽선 종류·선 색·다듬기·색 바뀌는 곳·오브젝트 경계·유리·대표 색).
     /// </summary>
     [Shot("model-pixel")]
     public static void Pixel(ShotKit k)
@@ -356,6 +478,17 @@ internal static class ModelShots
                 ]),
                 (Row(w, "_cleanCorners"), [Up(w, F<Control>(w, "_cleanCorners"))]),
             ]);
+
+            // 새 칸: ⑭ 볼록한 모서리 밝게(픽셀 다듬기 상자) ⑮ 한 프레임 선 지우기(외곽선 상자 — 애니메이션일 때만 켜짐).
+            F<ComboBox>(w, "_mode").SelectedIndex = (int)ModelFrameMode.Animation;
+            F<CheckBox>(w, "_edgeLightOn").IsChecked = true;
+            F<CheckBox>(w, "_stableLines").IsChecked = true;
+            WaitPreview();
+            SaveRows(k, w, "model-pixel-2",
+            [
+                (Row(w, "_edgeLightOn"), [Up(w, F<Control>(w, "_edgeLightOn"), F<Control>(w, "_edgeLight"))]),
+                (Row(w, "_stableLines"), [Up(w, F<Control>(w, "_stableLines"))]),
+            ], firstNumber: 14);
         });
 
         var scene = ModelLoader.Load(chick);

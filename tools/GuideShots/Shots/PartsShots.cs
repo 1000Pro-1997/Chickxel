@@ -95,7 +95,9 @@ internal static class PartsShots
         var head = Layer(main, "Head");
         var body = Layer(main, "Body");
         var legs = Layer(main, "Legs");
-        // Head 클릭 = 고른 부위(파란 실선), Legs 위에 마우스 = 점선 + 이름
+        // 칠하는 도구(기본 연필)는 부모에 그리므로 부위를 고르는 선택 도구로. Head 클릭 = 고른 부위(파란 실선), Legs 위에 마우스 = 점선 + 이름
+        k.Command("도구/사각 선택");
+        k.Settle(250);
         k.Click(main, CanvasPoint(main, head.PartRect.X + head.PartRect.Width / 2.0, head.PartRect.Y + 8));
         k.Hover(main, CanvasPoint(main, legs.PartRect.X + legs.PartRect.Width / 2.0, legs.PartRect.Bottom - 4), 400);
         var tl = CanvasPoint(main, 0, 0);
@@ -111,6 +113,29 @@ internal static class PartsShots
             hover, PartOnCanvas(main, head), Around(CanvasPoint(main, body.PartOffset.X + bx, body.PartOffset.Y + by), 10),
             Around(CanvasPoint(main, pivot.X, pivot.Y), 12),
         ]);
+    }
+
+    /// <summary>
+    /// 그룹 화면 + 이동 도구: 부위 하나가 아니라 그룹 전체를 옮긴다. ⑤ 그룹 영역(파란 실선 + 이름·크기·위치) ⑥ 그룹 피벗 자리의 이동 손잡이.
+    /// </summary>
+    [Shot("parts-arrange-move")]
+    public static void ArrangeMove(ShotKit k)
+    {
+        var main = Open(k, height: 1300);
+        k.Command("도구/이동");
+        k.Settle(250);
+        k.Hover(main, new Point(5, 600), 300);
+        var group = Layer(main, GroupName);
+        var canvas = Canvas(main);
+        var c = canvas.TranslatePoint((Point?)ShotKit.Call(canvas, "MoveGizmoCenter") ?? throw new InvalidOperationException("no move gizmo"), main)!.Value;
+        var tl = CanvasPoint(main, 0, 0);
+        var br = CanvasPoint(main, CanvasW, CanvasH);
+        var area = PartOnCanvas(main, group);
+        area = area.Union(new Rect(area.X, area.Y - 22, 200, 22));
+        k.Save(main, crop: new Rect(tl, br).Inflate(new Thickness(160, 40)), marks:
+        [
+            area.Inflate(6), new Rect(c.X - 14, c.Y - 96, 104, 110),
+        ], firstNumber: 5);
     }
 
     [Shot("parts-draw")]
