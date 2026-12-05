@@ -129,11 +129,56 @@
     head.querySelector('.account-icon').replaceWith(headIcon);
     avatarInto(headIcon, me.avatarUrl);
     head.querySelector(':scope > div > span').textContent = '@' + me.handle;
-    avatarInto(btn.querySelector('.account-icon'), me.avatarUrl);
+    var icon = btn.querySelector('.account-icon');
+    avatarInto(icon, me.avatarUrl);
+    withRewards(function (LV, RW) { decorate(icon, me, LV, RW); });
     menu.querySelector('[data-logout]').addEventListener('click', function () {
       try { sessionStorage.removeItem(ME_KEY); } catch (e) { /* 저장 막힘 */ }
       fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin', headers: { 'X-Requested-With': 'chickxel' } })
         .then(function () { location.reload(); });
     });
+  }
+
+  // 에셋 사이트와 같은 레벨 배지·프로필 테두리·효과(사이트의 /static/levels.js·rewards.js — 보상 목록은 탭에 담겨 다음 쪽부터 바로 그림).
+  var rewardsWaiting = null;
+  function withRewards(fn) {
+    if (rewardsWaiting === null) {
+      rewardsWaiting = [];
+      var left = 2;
+      ['/static/levels.js', '/static/rewards.js'].forEach(function (src) {
+        var s = document.createElement('script');
+        s.src = src;
+        s.async = false; // levels.js 다음 rewards.js 차례로
+        s.onload = s.onerror = function () {
+          if (--left) return;
+          var LV = window.ChickxelLevels || null, RW = window.ChickxelRewards || null;
+          rewardsWaiting.splice(0).forEach(function (f) { f(LV, RW); });
+          rewardsWaiting = false;
+        };
+        document.head.appendChild(s);
+      });
+    }
+    if (rewardsWaiting) rewardsWaiting.push(fn);
+    else fn(window.ChickxelLevels || null, window.ChickxelRewards || null);
+  }
+
+  // 단추의 프로필 그림에 장착한 테두리·효과를, 그 옆에 레벨 배지를 붙인다(site.js accountMenu와 같은 모양).
+  function decorate(icon, me, LV, RW) {
+    var parent = icon.parentNode, next = icon.nextSibling;
+    if (RW && me.rewards) {
+      var wrap = RW.decorateAvatar(icon, me.rewards, 28);
+      if (wrap !== icon) parent.insertBefore(wrap, next);
+      next = wrap.nextSibling;
+    }
+    var b = LV && LV.badge(me.level);
+    if (!b) return;
+    var chip = document.createElement('span');
+    chip.className = b.className;
+    chip.textContent = b.text;
+    chip.title = b.text;
+    var level = document.createElement('span');
+    level.className = 'account-level';
+    level.appendChild(RW ? RW.badge(chip, b.level, me.rewards && me.rewards.badge, b.text) : chip);
+    parent.insertBefore(level, next);
   }
 })();

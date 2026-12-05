@@ -70,6 +70,20 @@ pre code { background: none; border: 0; padding: 0; }
 .account-icon { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; overflow: hidden; background: #2a2c34; color: var(--muted); }
 .account-icon .icon { width: 16px; height: 16px; }
 .account-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* 레벨 배지·프로필 테두리·효과(에셋 사이트 site.css와 같은 규칙 — nav.js가 사이트의 levels.js·rewards.js로 그림) */
+.account-level { display: inline-flex; align-items: center; }
+.level-badge { display: inline-flex; align-items: center; flex: none; font-size: 11px; font-weight: 750; line-height: 1; letter-spacing: .02em; font-variant-numeric: tabular-nums; padding: 3px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); background: var(--hover); white-space: nowrap; }
+.level-badge.tier-bronze { color: #e7a979; background: rgba(205, 127, 50, .14); border-color: rgba(205, 127, 50, .45); }
+.level-badge.tier-silver { color: #e4e9f1; background: linear-gradient(135deg, rgba(214, 222, 235, .2), rgba(140, 150, 170, .1)); border-color: rgba(214, 222, 235, .5); }
+.level-badge.tier-gold { color: #ffd967; background: linear-gradient(135deg, rgba(255, 208, 47, .26), rgba(232, 185, 58, .1)); border-color: rgba(255, 208, 47, .6); box-shadow: 0 0 6px rgba(255, 208, 47, .18); }
+.level-badge.tier-crystal { color: #fff; background: linear-gradient(135deg, #22d3ee, #8b5cf6); border-color: rgba(196, 181, 253, .7); box-shadow: 0 0 8px rgba(139, 92, 246, .5), 0 0 3px rgba(34, 211, 238, .6); text-shadow: 0 1px 1px rgba(0, 0, 0, .35); }
+.level-badge.tier-legend { color: #fff; background: linear-gradient(90deg, #ff4d6d, #ffb703, #3ddc84, #22d3ee, #8b5cf6, #ff4d6d) 0 0 / 300% 100%; border-color: rgba(255, 255, 255, .55); box-shadow: 0 0 10px rgba(255, 183, 3, .45), 0 0 4px rgba(139, 92, 246, .6); text-shadow: 0 1px 1px rgba(0, 0, 0, .45); animation: level-rainbow 6s linear infinite; }
+@keyframes level-rainbow { to { background-position: 300% 0; } }
+@media (prefers-reduced-motion: reduce) { .level-badge.tier-legend { animation: none; } }
+.pixel-badge { position: relative; display: inline-block; flex: none; vertical-align: middle; }
+.avatar-deco { position: relative; display: inline-flex; flex: none; margin: 0 3px; }
+.pixel-badge > canvas, .avatar-deco > canvas { position: absolute; pointer-events: none; image-rendering: pixelated; }
+.avatar-deco > .account-icon { position: relative; }
 .menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 40; width: 256px; padding: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 16px 40px var(--shadow); }
 .menu-head { display: flex; align-items: center; gap: 10px; padding: 8px 10px 10px; }
 .menu-head .account-icon { width: 36px; height: 36px; }
@@ -629,7 +643,7 @@ td { color: var(--body); }
   .nav { gap: 2px; font-size: 13px; }
   .nav a { padding: 8px 10px; }
   .account-btn { padding: 3px; gap: 4px; }
-  .account-btn .label, .account-btn .chev { display: none; }
+  .account-btn .label, .account-btn .chev, .account-btn .account-level { display: none; }
   .hero { padding: 48px 0 48px; }
   .btn.expand { padding: 10px; }
   .features, .downloads, .core-grid { grid-template-columns: 1fr; }
