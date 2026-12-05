@@ -87,6 +87,8 @@
   // 로그인한 계정은 탭에 담아 두고 사이트 안에서 옮겨 다니는 동안 다시 쓴다(에셋 사이트 site.js의 getMe와 같은 열쇠).
   // 새로고침하거나 다른 사이트에서 들어오면 버리고 다시 묻는다. 로그인 안 된 상태는 담지 않는다(로그인하고 돌아오면 바로 보이게).
   var ME_KEY = 'cx-me';
+  // withRewards의 대기 목록: null = 아직 안 불러옴, 배열 = 불러오는 중, false = 다 불러옴(showUser가 아래에서 바로 불리므로 여기서 정함)
+  var rewardsWaiting = null;
   var cached = cachedMe();
   if (cached) showUser(cached);
   else fetch('/api/me', { credentials: 'same-origin', headers: { Accept: 'application/json' } })
@@ -140,7 +142,6 @@
   }
 
   // 에셋 사이트와 같은 레벨 배지·프로필 테두리·효과(사이트의 /static/levels.js·rewards.js — 보상 목록은 탭에 담겨 다음 쪽부터 바로 그림).
-  var rewardsWaiting = null;
   function withRewards(fn) {
     if (rewardsWaiting === null) {
       rewardsWaiting = [];
