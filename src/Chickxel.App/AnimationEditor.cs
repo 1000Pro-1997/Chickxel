@@ -1249,9 +1249,11 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
     private static Vector DropOffset(int index) => new(index * 4, index * 4);
 
     /// <summary>놓을 자리에 문서는 캔버스 가운데가 오게(뿌리 위치가 캔버스 피벗 기준이므로 피벗에서 가운데까지 거꾸로 옮김). 그림은 피벗이 이미 가운데.</summary>
-    private static Vector CenterOffset(AnimationImport loaded)
+    private static Vector CenterOffset(AnimationImport loaded) => loaded.Project is { } project ? CenterOffset(project) : default;
+
+    /// <summary>문서의 캔버스 피벗에서 캔버스 가운데까지(놓을 자리에 문서 가운데가 오게 — 파일로 끌어 넣을 때와 같음).</summary>
+    private static Vector CenterOffset(SpriteProject project)
     {
-        if (loaded.Project is not { } project) return default;
         var pivot = project.GetFramePivot(0);
         return new Vector(project.Width * (pivot.X - 0.5), project.Height * (0.5 - pivot.Y));
     }
@@ -1315,12 +1317,14 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
         Select(objects.First(o => o.ParentId is null));
     }
 
-    /// <summary>열린 문서(이름 <paramref name="source"/>)를 레이어 그대로 넣는다(문서의 캔버스 피벗이 <paramref name="at"/>, 없으면 장면 원점에).</summary>
+    /// <summary>
+    /// 열린 문서(이름 <paramref name="source"/>)를 레이어 그대로 넣는다: <paramref name="at"/>(끌어 놓은 자리)이 있으면 파일처럼 문서 가운데가 그 자리에, 없으면 캔버스 피벗이 장면 원점에.
+    /// </summary>
     private void AddProject(SpriteProject project, string source, Vector? at)
     {
         var objects = AnimProjectImport.FromProject(project);
         if (objects.Count == 0) return;
-        if (at is { } p) Place(Roots(objects, default), p);
+        if (at is { } p) Place(Roots(objects, CenterOffset(project)), p);
         AddImported(objects, project, source);
     }
 
@@ -1378,7 +1382,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
         {
             _dropKey = key;
             var objects = AnimProjectImport.FromProject(doc.Project());
-            _dropRoots = Roots(objects, default);
+            _dropRoots = Roots(objects, CenterOffset(doc.Project()));
             _stage.DropPreview = objects;
         }
         Place(_dropRoots, _stage.ScenePoint(screen));
