@@ -7,7 +7,7 @@ namespace Chickxel.App;
 
 /// <summary>
 /// 애니메이션 오브젝트 계층(유니티 계층 창처럼): 부모 아래에 자식을 들여 쓰고(펼침 화살표로 접기), 위 → 아래가 그리는 차례(뒤 → 앞).
-/// 누르기 = 고르기, 두 번 누르기 = 이름 고치기, 끌어 놓기 = 줄 사이면 그 자리로·줄 위면 그 오브젝트의 자식으로·빈 곳이면 맨 위 단계 맨 뒤로(화면 자리는 그대로),
+/// 누르기 = 고르기(Ctrl = 하나씩 더하고 빼기, Shift = 범위), 두 번 누르기 = 이름 고치기, 끌어 놓기는 고른 것 모두를 옮김 — 끌어 놓기 = 줄 사이면 그 자리로·줄 위면 그 오브젝트의 자식으로·빈 곳이면 맨 위 단계 맨 뒤로(화면 자리는 그대로),
 /// 왼쪽 눈 = 보이기(숨긴 것은 늘, 그 밖에는 마우스를 올린 줄만 보임), 우클릭 = 메뉴, 휠 = 위아래.
 /// </summary>
 internal sealed class AnimationHierarchy : Control
@@ -37,6 +37,11 @@ internal sealed class AnimationHierarchy : Control
     private AnimObject? _pressed;
     private Avalonia.Point _pressAt;
     private bool _dragging;
+    /// <summary>여럿 고른 채 누른 줄 — 끌지 않고 놓으면 그것 하나만 고른다.</summary>
+    private bool _collapseOnRelease;
+    private bool _renameOnRelease;
+    /// <summary>Shift 범위 고르기의 시작 줄 오브젝트.</summary>
+    private AnimObject? _anchor;
     private (AnimObject? Parent, AnimObject? Before, int LineRow, int IntoRow)? _drop;
 
     public AnimationHierarchy(AnimationEditor editor)
@@ -140,7 +145,7 @@ internal sealed class AnimationHierarchy : Control
             if (y + RowHeight < 0 || y > Bounds.Height) continue;
             var (o, depth, hasChildren) = _rows[r];
             var rowRect = new Rect(0, y, w, RowHeight);
-            if (o == _ed.Selected) g.FillRectangle(SelectedBrush, rowRect);
+            if (_ed.IsSelected(o)) g.FillRectangle(SelectedBrush, rowRect);
             else
             {
                 if (r == _hover && !_dragging) g.FillRectangle(AppTheme.HoverBrush, rowRect);
@@ -246,12 +251,34 @@ internal sealed class AnimationHierarchy : Control
             _ed.ToggleCollapsed(o);
             return;
         }
-        if (e.ClickCount == 2)
+        // 두 번 누르기는 끌지 않고 놓을 때 이름 고치기로(고른 뒤 곧바로 다시 눌러 끄는 것도 끌기가 되게)
+        _renameOnRelease = e.ClickCount == 2;
+        var mods = e.KeyModifiers;
+        bool toggle = (mods & (KeyModifiers.Control | KeyModifiers.Meta)) != 0, range = (mods & KeyModifiers.Shift) != 0;
+        _collapseOnRelease = false;
+        if (range && (_anchor ?? _ed.Selected) is { } anchor && _rows.FindIndex(x => x.Object == anchor) is var a and >= 0)
         {
-            _ed.FocusName();
+            // 시작 줄부터 누른 줄까지(Ctrl도 누르면 지금 고른 것에 더함)
+            var span = _rows.Skip(Math.Min(a, r)).Take(Math.Abs(a - r) + 1).Select(x => x.Object);
+            _ed.SetSelection(toggle ? _ed.SelectedObjects.Concat(span) : span, o);
             return;
         }
-        _ed.Select(o);
+        if (toggle)
+        {
+            var now = _ed.SelectedObjects.ToList();
+            if (!now.Remove(o)) now.Add(o);
+            _ed.SetSelection(now, now.Contains(o) ? o : now.LastOrDefault());
+            _anchor = o;
+            return;
+        }
+        if (_ed.IsSelected(o) && _ed.SelectedObjects.Count > 1)
+        {
+            // 여럿 고른 채로 끌 수 있게 고른 것은 그대로 두고 이 줄을 앞세움
+            _ed.SetSelection(_ed.SelectedObjects, o);
+            _collapseOnRelease = true;
+        }
+        else _ed.Select(o);
+        _anchor = o;
         _pressed = o;
         _pressAt = pos;
         _dragging = false;
@@ -294,8 +321,13 @@ internal sealed class AnimationHierarchy : Control
     {
         base.OnPointerReleased(e);
         // 놓을 자리를 먼저 쓴다(잡기를 풀면 OnPointerCaptureLost가 끌기 상태를 지움)
-        if (_pressed is { } o && _dragging && _drop is { } drop)
-            _ed.Change(null, () => _ed.Scene.Move(o, drop.Parent, drop.Before, _ed.Frame));
+        if (_pressed is { } o && _dragging && _drop is { } drop) _ed.MoveSelection(o, drop.Parent, drop.Before);
+        else if (_pressed is { } clicked && !_dragging)
+        {
+            if (_collapseOnRelease) _ed.Select(clicked);
+            if (_renameOnRelease) _ed.FocusName();
+        }
+        _collapseOnRelease = _renameOnRelease = false;
         e.Pointer.Capture(null);
         _pressed = null;
         _dragging = false;
@@ -330,17 +362,12 @@ internal sealed class AnimationHierarchy : Control
         else if (_rows[r].HasChildren && !_ed.Collapsed.Contains(target.Id)) result = (target, _rows[r + 1].Object, r + 1, -1);
         else result = (scene.Find(target.ParentId), NextSibling(target), r + 1, -1);
         if (result.Before == dragged) result.Before = NextSibling(dragged);
-        return scene.CanParent(dragged, result.Parent) ? result : null;
+        // 고른 것을 모두 옮기므로, 고른 것 아래로는 놓지 않는다(자기·자손 아래 금지)
+        var moving = _ed.IsSelected(dragged) ? _ed.SelectedObjects : [dragged];
+        return moving.All(m => scene.CanParent(m, result.Parent)) ? result : null;
     }
 
-    /// <summary>목록에서 같은 부모를 둔 다음 오브젝트(없으면 null).</summary>
-    private AnimObject? NextSibling(AnimObject o)
-    {
-        var list = _ed.Scene.Objects;
-        for (int i = list.IndexOf(o) + 1; i < list.Count; i++)
-            if (list[i].ParentId == o.ParentId) return list[i];
-        return null;
-    }
+    private AnimObject? NextSibling(AnimObject o) => _ed.NextSiblingOf(o);
 
     protected override void OnPointerWheelChanged(PointerWheelEventArgs e)
     {

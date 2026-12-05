@@ -866,9 +866,26 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
     /// <summary>고친 것이 있는지(저장하지 않음).</summary>
     internal bool Dirty => _dirty;
 
-    internal void Select(AnimObject? o)
+    /// <summary>계층 목록에서 함께 고른 오브젝트(Ctrl·Shift+누르기 — <see cref="Selected"/>도 들어 있음). 지우기·끌어 옮기기가 모두에 닿는다.</summary>
+    private readonly HashSet<string> _selection = new();
+
+    /// <summary>계층 목록에서 골랐는지(여럿 고르기 포함).</summary>
+    internal bool IsSelected(AnimObject o) => o.Id == _selectedId || _selection.Contains(o.Id);
+
+    /// <summary>고른 오브젝트 모두(목록 차례 — 지운 것은 빠짐).</summary>
+    internal IReadOnlyList<AnimObject> SelectedObjects => [.. _scene.Objects.Where(IsSelected)];
+
+    internal void Select(AnimObject? o) => SetSelection(o is null ? [] : [o], o);
+
+    /// <summary>
+    /// 여럿을 고른다: <paramref name="primary"/>가 인스펙터·무대·타임라인이 보이는 오브젝트(<see cref="Selected"/>), <paramref name="objects"/>는 계층 목록에서 함께 고른 것.
+    /// </summary>
+    internal void SetSelection(IEnumerable<AnimObject> objects, AnimObject? primary)
     {
-        _selectedId = o?.Id;
+        _selection.Clear();
+        foreach (var o in objects) _selection.Add(o.Id);
+        if (primary is not null) _selection.Add(primary.Id);
+        _selectedId = primary?.Id;
         SelectedKeys.RemoveWhere(k => k.ObjectId != _selectedId);
         RefreshList();
         RefreshInspector();
@@ -1420,16 +1437,55 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
         Select(copy);
     }
 
+    /// <summary>고른 오브젝트(여럿 고르기 포함)를 자손까지 지운다(한 번에 되돌림).</summary>
     internal void RemoveSelected()
     {
-        if (Selected is not { } o) return;
+        var chosen = SelectedObjects;
+        if (chosen.Count == 0) return;
+        var gone = chosen.Select(o => o.Id).ToHashSet();
+        // 자손도 함께(부모가 지워지는 오브젝트는 모두)
+        for (bool grew = true; grew;)
+        {
+            grew = false;
+            foreach (var o in _scene.Objects)
+                if (o.ParentId is { } parent && gone.Contains(parent) && gone.Add(o.Id)) grew = true;
+        }
+        Change(null, () => _scene.Objects.RemoveAll(o => gone.Contains(o.Id)));
+        Select(null);
+    }
+
+    /// <summary>
+    /// 고른 오브젝트(여럿이면 고른 조상이 없는 것만, 목록 차례)를 <paramref name="parent"/> 아래 <paramref name="before"/> 앞으로 옮긴다(화면 자리는 그대로, 한 번에 되돌림).
+    /// 하나라도 그 부모 아래로 갈 수 없으면(자기나 자손 아래) 아무것도 옮기지 않는다.
+    /// </summary>
+    internal void MoveSelection(AnimObject dragged, AnimObject? parent, AnimObject? before)
+    {
+        var chosen = IsSelected(dragged) ? SelectedObjects : [dragged];
+        var ids = chosen.Select(o => o.Id).ToHashSet();
+        var moving = chosen.Where(o => !HasSelectedAncestor(o)).ToList();
+        if (moving.Count == 0 || moving.Any(o => !_scene.CanParent(o, parent))) return;
+        // 놓을 자리가 옮기는 오브젝트면 그 뒤의 옮기지 않는 형제 앞으로
+        while (before is not null && ids.Contains(before.Id)) before = NextSiblingOf(before);
         Change(null, () =>
         {
-            // 자식은 지운 오브젝트의 부모 아래로 옮긴다(화면 자리는 바뀔 수 있음)
-            foreach (var c in _scene.Objects.Where(c => c.ParentId == o.Id)) c.ParentId = o.ParentId;
-            _scene.Objects.Remove(o);
+            foreach (var o in moving) _scene.Move(o, parent, before, Frame);
         });
-        Select(null);
+
+        bool HasSelectedAncestor(AnimObject o)
+        {
+            for (var p = _scene.Find(o.ParentId); p is not null; p = _scene.Find(p.ParentId))
+                if (ids.Contains(p.Id)) return true;
+            return false;
+        }
+    }
+
+    /// <summary>목록에서 같은 부모를 둔 다음 오브젝트(없으면 null).</summary>
+    internal AnimObject? NextSiblingOf(AnimObject o)
+    {
+        var list = _scene.Objects;
+        for (int i = list.IndexOf(o) + 1; i < list.Count; i++)
+            if (list[i].ParentId == o.ParentId) return list[i];
+        return null;
     }
 
     /// <summary>형제 사이에서 차례를 옮긴다(-1 = 위로 — 뒤에 그림, +1 = 아래로 — 앞에 그림).</summary>
@@ -1814,6 +1870,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
         _undo.Clear();
         _redo.Clear();
         _selectedId = null;
+        _selection.Clear();
         SelectedKeys.Clear();
         UpdateTitle();
         SetFrame(0);

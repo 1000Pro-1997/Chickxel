@@ -9139,7 +9139,7 @@ Esc·바깥 누르기: 닫기</value></data>
   <data name="Anim_TabTip" xml:space="preserve"><value>그림 파일·열린 문서를 오브젝트로 놓고 위치·회전·크기를 키프레임으로 움직이는 화면으로 바꿉니다(유니티 애니메이션처럼 — 픽셀 격자에 맞추지 않고 매끄럽게 움직이고 돌림)</value></data>
   <data name="Anim_Title" xml:space="preserve"><value>애니메이션</value></data>
   <data name="Anim_Objects" xml:space="preserve"><value>오브젝트</value></data>
-  <data name="Anim_ObjectsInfo" xml:space="preserve"><value>무대에 놓은 오브젝트의 계층(유니티 계층 창처럼)입니다. 자식은 부모 아래 들여 쓰고 부모를 따라 움직이고 돕니다. 위에 있는 것이 뒤에, 아래 있는 것이 앞에 그려집니다(깊이 Z가 다르면 깊이가 먼저). 줄을 끌어 다른 줄 위에 놓으면 그 자식으로, 줄 사이에 놓으면 그 자리로, 빈 곳에 놓으면 맨 위 단계로 옮깁니다(화면 자리는 그대로). 왼쪽 눈 = 보이기, 두 번 누르기 = 이름 고치기, 우클릭 = 빈 오브젝트 만들기·복제·부모에서 빼기·지우기. 그림 파일을 끌어 놓아도 넣어집니다.</value></data>
+  <data name="Anim_ObjectsInfo" xml:space="preserve"><value>무대에 놓은 오브젝트의 계층(유니티 계층 창처럼)입니다. 자식은 부모 아래 들여 쓰고 부모를 따라 움직이고 돕니다. 위에 있는 것이 뒤에, 아래 있는 것이 앞에 그려집니다(깊이 Z가 다르면 깊이가 먼저). 줄을 끌어 다른 줄 위에 놓으면 그 자식으로, 줄 사이에 놓으면 그 자리로, 빈 곳에 놓으면 맨 위 단계로 옮깁니다(화면 자리는 그대로). 왼쪽 눈 = 보이기, 두 번 누르기 = 이름 고치기, 우클릭 = 빈 오브젝트 만들기·복제·부모에서 빼기·지우기. 그림 파일을 끌어 놓아도 넣어집니다. Ctrl+누르기로 하나씩, Shift+누르기로 범위를 함께 골라 같이 끌어 옮기거나 지울 수 있습니다. 부모를 지우면 자식도 함께 지워집니다.</value></data>
   <data name="Anim_ObjectDefault" xml:space="preserve"><value>오브젝트</value></data>
   <data name="Anim_Add" xml:space="preserve"><value>그림 넣기</value></data>
   <data name="Anim_AddTip" xml:space="preserve"><value>그림 파일(움직이는 GIF·APNG·WebP·Chickxel 문서 포함)이나 열린 문서를 오브젝트로 넣습니다. 여러 프레임이면 그 길이대로 되풀이해 움직입니다.</value></data>
