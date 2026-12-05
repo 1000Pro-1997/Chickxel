@@ -84,10 +84,29 @@
 
   if (location.hostname !== 'chickxel.com') return;
   menu.querySelector('[data-when="out"]').href = '/login?return=' + encodeURIComponent(location.pathname);
-  fetch('/api/me', { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+  // 로그인한 계정은 탭에 담아 두고 사이트 안에서 옮겨 다니는 동안 다시 쓴다(에셋 사이트 site.js의 getMe와 같은 열쇠).
+  // 새로고침하거나 다른 사이트에서 들어오면 버리고 다시 묻는다. 로그인 안 된 상태는 담지 않는다(로그인하고 돌아오면 바로 보이게).
+  var ME_KEY = 'cx-me';
+  var cached = cachedMe();
+  if (cached) showUser(cached);
+  else fetch('/api/me', { credentials: 'same-origin', headers: { Accept: 'application/json' } })
     .then(function (res) { return res.ok ? res.json() : null; })
-    .then(function (me) { if (me) showUser(me); })
+    .then(function (me) {
+      if (!me) return;
+      try { sessionStorage.setItem(ME_KEY, JSON.stringify(me)); } catch (e) { /* 저장 막힘: 쪽마다 묻는다 */ }
+      showUser(me);
+    })
     .catch(function () { /* 로그인 단추 그대로 */ });
+
+  function cachedMe() {
+    try {
+      var nav = performance.getEntriesByType('navigation')[0];
+      var inside = !!document.referrer && new URL(document.referrer).origin === location.origin;
+      if (!inside || (nav && nav.type === 'reload')) { sessionStorage.removeItem(ME_KEY); return null; }
+      var me = JSON.parse(sessionStorage.getItem(ME_KEY) || 'null');
+      return me && typeof me === 'object' ? me : null;
+    } catch (e) { return null; }
+  }
 
   function avatarInto(host, url) {
     if (typeof url !== 'string' || !(/^https:\/\//i.test(url) || /^\/(?![\/\\])/.test(url))) return;
@@ -112,6 +131,7 @@
     head.querySelector(':scope > div > span').textContent = '@' + me.handle;
     avatarInto(btn.querySelector('.account-icon'), me.avatarUrl);
     menu.querySelector('[data-logout]').addEventListener('click', function () {
+      try { sessionStorage.removeItem(ME_KEY); } catch (e) { /* 저장 막힘 */ }
       fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin', headers: { 'X-Requested-With': 'chickxel' } })
         .then(function () { location.reload(); });
     });
