@@ -459,7 +459,7 @@ UiStrings.Anim_GroupScene,シーン,Scene
 UiStrings.Anim_ImageFilter,画像と Chickxel ドキュメント,Images and Chickxel documents
 UiStrings.Anim_ImportDocuments,開いているドキュメント,Open documents
 UiStrings.Anim_ImportFiles,ファイル,Files
-UiStrings.Anim_ImportInfo,ここで画像を選んでオブジェクトとして追加します。ファイル: ダブルクリック、またはステージにドラッグ（ドロップした位置に配置）。開いているドキュメント: ダブルクリックまたは「追加」（そのドキュメントの全フレーム）。,"Pick pictures here to add them as objects. Files: double-click, or drag onto the stage (placed where dropped). Open documents: double-click or 'Add' (all frames of that document)."
+UiStrings.Anim_ImportInfo,ここで画像を選んでオブジェクトとして追加します。ファイル: ダブルクリック、またはステージにドラッグ（ドロップした位置に配置）。開いているドキュメント: ダブルクリックまたは「追加」（そのドキュメントの全フレーム）。 開いているドキュメントもステージにドラッグ＆ドロップすると、ドロップした位置に追加されます。,"Pick pictures here to add them as objects. Files: double-click, or drag onto the stage (placed where dropped). Open documents: double-click or 'Add' (all frames of that document). Open documents can also be dragged onto the stage (placed where dropped)."
 UiStrings.Anim_KeyTip,キー: このフレームに現在の値でキーを追加し、既にあれば削除します（塗りつぶしの菱形 = このフレームにキー、輪郭 = 他のフレームにキー）,"Key: adds a key with the current value at this frame, or removes it if there is one (filled diamond = key at this frame, outline = keys at other frames)"
 UiStrings.Anim_Last,最後のフレーム,Last frame
 UiStrings.Anim_Length,長さ,Length

@@ -459,7 +459,7 @@ UiStrings.Anim_GroupScene,場景,Scene
 UiStrings.Anim_ImageFilter,圖片與 Chickxel 文件,Images and Chickxel documents
 UiStrings.Anim_ImportDocuments,已開啟的文件,Open documents
 UiStrings.Anim_ImportFiles,檔案,Files
-UiStrings.Anim_ImportInfo,在此選取圖片以加入為物件。檔案：按兩下，或拖曳到舞台上（放在放開的位置）。已開啟的文件：按兩下或按「加入」（該文件的所有影格）。,"Pick pictures here to add them as objects. Files: double-click, or drag onto the stage (placed where dropped). Open documents: double-click or 'Add' (all frames of that document)."
+UiStrings.Anim_ImportInfo,在此選取圖片以加入為物件。檔案：按兩下，或拖曳到舞台上（放在放開的位置）。已開啟的文件：按兩下或按「加入」（該文件的所有影格）。 開啟的文件也可以拖放到舞台上（放在放開的位置）。,"Pick pictures here to add them as objects. Files: double-click, or drag onto the stage (placed where dropped). Open documents: double-click or 'Add' (all frames of that document). Open documents can also be dragged onto the stage (placed where dropped)."
 UiStrings.Anim_KeyTip,關鍵影格：在此影格以目前數值加入關鍵影格，若已存在則移除（實心菱形 = 此影格有關鍵影格，空心 = 其他影格有關鍵影格）,"Key: adds a key with the current value at this frame, or removes it if there is one (filled diamond = key at this frame, outline = keys at other frames)"
 UiStrings.Anim_Last,最後影格,Last frame
 UiStrings.Anim_Length,長度,Length

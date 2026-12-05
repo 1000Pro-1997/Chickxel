@@ -459,7 +459,7 @@ UiStrings.Anim_GroupScene,Sahne,Scene
 UiStrings.Anim_ImageFilter,Görüntüler ve Chickxel belgeleri,Images and Chickxel documents
 UiStrings.Anim_ImportDocuments,Açık belgeler,Open documents
 UiStrings.Anim_ImportFiles,Dosyalar,Files
-UiStrings.Anim_ImportInfo,Nesne olarak eklemek için buradan resim seçin. Dosyalar: çift tıklayın veya sahneye sürükleyin (bırakıldığı yere yerleşir). Açık belgeler: çift tıklayın veya 'Ekle'ye basın (o belgenin tüm kareleri).,"Pick pictures here to add them as objects. Files: double-click, or drag onto the stage (placed where dropped). Open documents: double-click or 'Add' (all frames of that document)."
+UiStrings.Anim_ImportInfo,Nesne olarak eklemek için buradan resim seçin. Dosyalar: çift tıklayın veya sahneye sürükleyin (bırakıldığı yere yerleşir). Açık belgeler: çift tıklayın veya 'Ekle'ye basın (o belgenin tüm kareleri). Açık belgeler de sahneye sürüklenebilir (bırakıldığı yere konur).,"Pick pictures here to add them as objects. Files: double-click, or drag onto the stage (placed where dropped). Open documents: double-click or 'Add' (all frames of that document). Open documents can also be dragged onto the stage (placed where dropped)."
 UiStrings.Anim_KeyTip,"Anahtar: bu karede geçerli değerle bir anahtar ekler, varsa kaldırır (dolu elmas = bu karede anahtar, dış çizgi = diğer karelerde anahtar)","Key: adds a key with the current value at this frame, or removes it if there is one (filled diamond = key at this frame, outline = keys at other frames)"
 UiStrings.Anim_Last,Son kare,Last frame
 UiStrings.Anim_Length,Uzunluk,Length

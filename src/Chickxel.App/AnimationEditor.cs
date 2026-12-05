@@ -368,6 +368,13 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
         AddRootHandler(DragDrop.DragOverEvent, (_, e) =>
         {
             e.Handled = true;
+            // 열린 문서 목록에서 끈 문서
+            if (_dragDoc is { } doc)
+            {
+                e.DragEffects = DragDropEffects.Copy;
+                ShowDocumentPreview(doc, StagePoint(e));
+                return;
+            }
             var files = DroppedFiles(e);
             e.DragEffects = files.Count > 0 ? DragDropEffects.Copy : DragDropEffects.None;
             ShowDropPreview(files, StagePoint(e));
@@ -377,9 +384,15 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
         {
             e.Handled = true;
             ClearDropPreview();
-            var files = DroppedFiles(e);
             // 무대에 놓으면 놓은 자리에, 다른 곳이면 무대 가운데
             var at = StagePoint(e) is { } p ? _stage.ScenePoint(p) : (Vector?)null;
+            if (_dragDoc is { } doc)
+            {
+                _dragDoc = null;
+                Dispatcher.UIThread.Post(() => AddProject(doc.Project(), doc.Name, at));
+                return;
+            }
+            var files = DroppedFiles(e);
             if (files.Count > 0) Dispatcher.UIThread.Post(() => AddFiles(files, at));
         });
         AddRootHandler(KeyDownEvent, OnKey);
@@ -1332,7 +1345,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
             ClearDropPreview();
             return;
         }
-        var key = string.Join('\n', files);
+        var key = "files\n" + string.Join('\n', files);
         if (key != _dropKey)
         {
             _dropKey = key;
@@ -1346,6 +1359,26 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
                 n++;
                 objects.AddRange(imported);
             }
+            _stage.DropPreview = objects;
+        }
+        Place(_dropRoots, _stage.ScenePoint(screen));
+        _stage.InvalidateVisual();
+    }
+
+    /// <summary>끄는 열린 문서를 무대 위 놓을 자리에 반투명으로 보인다(<see cref="AddProject"/>와 같은 만들기·자리). 무대 밖이면 지운다.</summary>
+    private void ShowDocumentPreview(AnimationSource doc, Avalonia.Point? onStage)
+    {
+        if (onStage is not { } screen)
+        {
+            ClearDropPreview();
+            return;
+        }
+        var key = "doc\n" + doc.Name;
+        if (key != _dropKey)
+        {
+            _dropKey = key;
+            var objects = AnimProjectImport.FromProject(doc.Project());
+            _dropRoots = Roots(objects, default);
             _stage.DropPreview = objects;
         }
         Place(_dropRoots, _stage.ScenePoint(screen));
@@ -1366,12 +1399,26 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
     private readonly ListBox _docList = new() { Margin = new Thickness(2), Background = AppTheme.InputBrush };
 
     /// <summary>
-    /// 맨 왼쪽 가져오기 칸: 위 단추로 '파일'(메인 창과 같은 파일 브라우저 — 두 번 누르거나 무대로 끌어 놓으면 넣음)과 '열린 문서'(탭 목록 — 두 번 누르거나 '넣기')를 바꿔 본다.
+    /// 맨 왼쪽 가져오기 칸: 위 단추로 '파일'(메인 창과 같은 파일 브라우저 — 두 번 누르거나 무대로 끌어 놓으면 넣음)과 '열린 문서'(탭 목록 — 두 번 누르거나 '넣기', 무대로 끌어 놓기)를 바꿔 본다.
     /// </summary>
     private Control BuildImportPane()
     {
         _browser.FileActivated += (_, path) => Dispatcher.UIThread.Post(() => AddFiles([path]));
         _docList.DoubleTapped += (_, _) => AddSelectedDocument();
+        // 문서를 무대(또는 창 어디든)로 끌어 놓으면 넣는다 — 무대에 놓으면 놓은 자리에
+        _docList.AddHandler(PointerPressedEvent, (_, e) =>
+        {
+            _docPress = e.GetCurrentPoint(_docList).Properties.IsLeftButtonPressed && DocumentAt(e.Source) is { } d ? (d, e.GetPosition(_docList)) : null;
+        }, RoutingStrategies.Tunnel | RoutingStrategies.Bubble, handledEventsToo: true);
+        _docList.AddHandler(PointerMovedEvent, (_, e) =>
+        {
+            if (_docPress is not { } press || _dragDoc is not null) return;
+            var at = e.GetPosition(_docList);
+            if (Math.Abs(at.X - press.At.X) + Math.Abs(at.Y - press.At.Y) < 6) return;
+            _docPress = null;
+            StartDocumentDrag(e, press.Doc);
+        }, handledEventsToo: true);
+        _docList.AddHandler(PointerReleasedEvent, (_, _) => _docPress = null, handledEventsToo: true);
         var addDoc = Ui.Button(VectorIcon.Plus, UiStrings.Anim_AddSelected, (_, _) => AddSelectedDocument());
         var refresh = Ui.IconButton(VectorIcon.Refresh, UiStrings.Anim_RefreshDocuments, (_, _) => RefreshDocuments());
         var docTools = new DockPanel { Margin = new Thickness(4, 2) };
@@ -1412,6 +1459,29 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
         }
         if (_docList.Items.Count == 0)
             _docList.Items.Add(new ListBoxItem { Content = Ui.Label(UiStrings.PixelModel_NoDocuments), IsEnabled = false });
+    }
+
+    /// <summary>열린 문서 목록에서 누른 문서와 자리(끌기 시작 판정), 끄는 중인 문서.</summary>
+    private (AnimationSource Doc, Avalonia.Point At)? _docPress;
+    private AnimationSource? _dragDoc;
+
+    private static AnimationSource? DocumentAt(object? source)
+        => (source as Visual) is { } v ? Avalonia.VisualTree.VisualExtensions.FindAncestorOfType<ListBoxItem>(v, includeSelf: true)?.Tag as AnimationSource : null;
+
+    private async void StartDocumentDrag(PointerEventArgs e, AnimationSource doc)
+    {
+        _dragDoc = doc;
+        try
+        {
+            var data = new DataTransfer();
+            data.Add(DataTransferItem.Create(DataFormat.Text, doc.Name));
+            await DragDrop.DoDragDropAsync(e, data, DragDropEffects.Copy);
+        }
+        finally
+        {
+            _dragDoc = null;
+            ClearDropPreview();
+        }
     }
 
     private void AddSelectedDocument()
