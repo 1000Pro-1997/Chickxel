@@ -290,9 +290,6 @@ public sealed partial class LayerEffectsDialog : DialogBase, IHelpTargetSource
         if (_savePreset is not null) _savePreset.IsEnabled = block is not null;
         var (canBake, why) = CanBake(_project, _layer);
         var chosen = SelectedIndices();
-        // 자식까지 합친 그림 효과는 셀이 없는 합친 그림에 들므로 구울 수 없다(Core도 거절)
-        if (canBake && _project.HasChildren(_layer) && chosen.Any(i => _effects[i].IncludeChildren))
-            (canBake, why) = (false, UiStrings.LayerEffects_BakeChildrenEffect);
         _bake.IsEnabled = canBake && chosen.Any(i => _effects[i] is not MissingEffect);
         int extra = chosen.Count > 0 ? LayerEffects.BakeSet(_effects, chosen).Count - chosen.Count : 0;
         ToolTip.SetTip(_bake, why ?? (UiStrings.S_LayerEffectsDialog_UpdateButtons_ADC8E0220B

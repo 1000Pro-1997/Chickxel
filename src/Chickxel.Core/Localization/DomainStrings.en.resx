@@ -183,7 +183,6 @@
   <data name="Project_UnlockAllLayers" xml:space="preserve"><value>Unlock all layers</value></data>
   <data name="Project_LayerEffects" xml:space="preserve"><value>Layer effects</value></data>
   <data name="Project_ExpandCanvasForEffect" xml:space="preserve"><value>Expand canvas for effect</value></data>
-  <data name="Project_CannotBakeGroupEffects" xml:space="preserve"><value>Effects on the combined picture with children can't be applied permanently.</value></data>
   <data name="Project_CannotBakeLockedLayerEffects" xml:space="preserve"><value>Effects can't be applied permanently to a locked layer.</value></data>
   <data name="Project_NoEffectsToBake" xml:space="preserve"><value>No effects to apply permanently.</value></data>
   <data name="Project_BakeEffects" xml:space="preserve"><value>Apply effects permanently</value></data>

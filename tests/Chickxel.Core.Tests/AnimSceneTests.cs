@@ -480,7 +480,7 @@ public class AnimSceneTests
     }
 
     [Fact]
-    public void ParentOutline_GoesAroundTheChildren_LikeTheDocument_AndFollowsThem()
+    public void ParentOutline_IsSplitAmongTheParts_LikeTheDocument_AndFollowsThem()
     {
         var black = new Color32(0, 0, 0);
         var p = new SpriteProject(12, 12);
@@ -497,9 +497,9 @@ public class AnimSceneTests
 
         var scene = new AnimScene { Perspective = false };
         scene.Objects.AddRange(AnimProjectImport.FromProject(p));
-        // 자식 그림에는 부모 외곽선이 따로 박히지 않고, 묶음 효과로 부모에
-        Assert.All(scene.Objects.Where(o => o.Frames.Count > 0), o => Assert.DoesNotContain(black, o.Frames[0].Pixels));
-        Assert.Single(scene.Objects.Single(o => o.Name == "Character").GroupEffects);
+        // 부모 외곽선은 픽셀마다 가장 가까운 부품 그림에 나눠 들어감(사람이 부품마다 그려 넣은 것처럼)
+        Assert.Contains(black, scene.Objects.Single(o => o.Name == "Head").Frames[0].Pixels);
+        Assert.Contains(black, scene.Objects.Single(o => o.Name == "Hand").Frames[0].Pixels);
         var pivot = p.GetFramePivot(0);
         var view = new AnimView(1, pivot.X * 12, (1 - pivot.Y) * 12);
         PixelImage Render()
@@ -518,7 +518,7 @@ public class AnimSceneTests
         Assert.Equal(black, moved[11, 4]);
         Assert.Equal(0, moved[8, 4].A);
 
-        // 부모를 돌리면 외곽선은 부모 그림 픽셀 칸에서 계산돼 함께 돈다(90°면 칸 수 그대로, 그림 옆에 빈틈 없이)
+        // 부모를 돌리면 부품에 나뉜 외곽선도 함께 돈다(90°면 칸 수 그대로, 그림 옆에 빈틈 없이)
         handObject.Values[AnimProperty.PositionX] = handObject.BaseValue(AnimProperty.PositionX) - 3;
         var wide = new AnimView(1, 24, 24);
         int Outline(PixelImage image) => image.Pixels.Count(c => c == black);

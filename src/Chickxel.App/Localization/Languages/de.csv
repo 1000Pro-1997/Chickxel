@@ -1800,7 +1800,6 @@ UiStrings.Language_WithCsv,{name} (per CSV bearbeitet),{name} (edited by CSV)
 UiStrings.LayerColors_CountCapped,{0} / {1},{0} / {1}
 UiStrings.LayerColors_Tip,"Farben, die in allen Frames der ausgewählten Ebene verwendet werden (häufigste zuerst, ohne Transparenz – inklusive untergeordneter Ebenen, sichtbarer Skin). Klick auf ein Farbfeld setzt die Primärfarbe, Rechtsklick die Sekundärfarbe. Klick auf die Überschrift klappt ein oder aus.","Colors used in every frame of the selected layer (most used first, transparent excluded — including child layers, shown skin). Click a swatch for the primary color, right-click for the secondary. Click the header to collapse or expand."
 UiStrings.LayerColors_Title,Ebenenfarben,Layer colors
-UiStrings.LayerEffects_BakeChildrenEffect,Effekte mit „Mit untergeordneten kombiniert“ können nicht fest angewendet werden – stelle sie auf „Nur diese Ebene“ um oder wende sie auf die untergeordneten Ebenen an.,"""Combined with children"" effects can't be baked — switch them to ""This layer only"" or apply them to the child layers."
 UiStrings.LayerEffects_IntroChildren,"
 Ebenen mit untergeordneten Ebenen: Wähle für jeden Effekt das Ziel – „Nur diese Ebene“ wirkt nur auf das Bild dieser Ebene, „Mit untergeordneten kombiniert“ wirkt auf die kombinierte Form samt untergeordneten Ebenen und erscheint nur in Frame-Sheets.","
 Layers with children: choose what each effect applies to — ""This layer only"" affects just this layer's picture, ""Combined with children"" applies to the combined shape with its children and appears only in frame sheets."
@@ -6871,7 +6870,6 @@ DomainStrings.Project_BadCelLink,Ungültiger Eintrag für verknüpfte Cels über
 DomainStrings.Project_BadScript,Ein Skript in der Skripttabelle passt nicht zu seinem Hash und wurde nicht geladen: {hash},A script in the script table does not match its hash and was not loaded: {hash}
 DomainStrings.Project_BakeEffects,Effekte dauerhaft anwenden,Apply effects permanently
 DomainStrings.Project_BaseSkinName,Standard,Default
-DomainStrings.Project_CannotBakeGroupEffects,Effekte auf das mit Unterelementen kombinierte Bild können nicht dauerhaft angewendet werden.,Effects on the combined picture with children can't be applied permanently.
 DomainStrings.Project_CannotBakeLockedLayerEffects,Effekte können nicht dauerhaft auf eine gesperrte Ebene angewendet werden.,Effects can't be applied permanently to a locked layer.
 DomainStrings.Project_CannotDeleteLastFrame,Der letzte Frame kann nicht gelöscht werden.,The last frame can't be deleted.
 DomainStrings.Project_CannotDeleteLastLayer,Die letzte Ebene kann nicht gelöscht werden.,The last layer can't be deleted.

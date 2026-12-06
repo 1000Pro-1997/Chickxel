@@ -760,7 +760,6 @@ Export: </value></data>
   <data name="S_LayerEffectsDialog_BakeSummary_E38062A45D" xml:space="preserve"><value>Frame {0}</value></data>
   <data name="S_LayerEffectsDialog_BakeSummary_E39243C108" xml:space="preserve"><value> · layer size expanded to {0}×{1}</value></data>
   <data name="S_LayerEffectsDialog_CanBake_235F1CD0DC" xml:space="preserve"><value>Can't bake effects on a locked layer.</value></data>
-  <data name="LayerEffects_BakeChildrenEffect" xml:space="preserve"><value>"Combined with children" effects can't be baked — switch them to "This layer only" or apply them to the child layers.</value></data>
   <data name="S_LayerEffectsDialog_Canvas_CanvasExpansionSummary_332F7D70DF" xml:space="preserve"><value>Canvas expanded from {0}×{1} to {2}×{3}</value></data>
   <data name="S_LayerEffectsDialog_Canvas_SyncCanvasExpansion_6BBDE7B81F" xml:space="preserve"><value> · can't keep aspect ratio at max size</value></data>
   <data name="S_LayerEffectsDialog_Canvas_SyncCanvasExpansion_AA4018CCC5" xml:space="preserve"><value>Places the original image's top-left at ({0}, {1}) on the new canvas. Image pixels are not scaled.</value></data>

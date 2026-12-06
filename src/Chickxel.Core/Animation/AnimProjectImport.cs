@@ -5,7 +5,7 @@ namespace Chickxel.Core.Animation;
 
 /// <summary>
 /// Chickxel 문서를 레이어 그대로 애니메이션 오브젝트로 바꾼다: 맨 위 단계 레이어마다 뿌리 오브젝트, 그 아래는 레이어 나무 그대로(그룹 레이어의 자식 레이어 = 자식 오브젝트).
-/// 문서 파일 자체는 오브젝트가 되지 않는다. 레이어 오브젝트는 그 레이어 자기 그림(효과 포함, 프레임마다)을 모든 프레임에 걸쳐 그림이 있는 범위로 잘라 쓰고,
+/// 문서 파일 자체는 오브젝트가 되지 않는다. 레이어 오브젝트는 그 레이어 자기 그림(효과 포함, 부모 덩어리 효과 중 그 레이어 몫 포함 — <see cref="SpriteProject.OwnedImages"/>, 프레임마다)을 모든 프레임에 걸쳐 그림이 있는 범위로 잘라 쓰고,
 /// 피벗은 레이어 피벗(첫 프레임), 위치는 문서에서와 같은 자리에 보이도록 부모 피벗 기준(뿌리는 캔버스 피벗 기준 — 캔버스 피벗이 장면 원점에)으로 둔다.
 /// 자기 그림이 없는 레이어(그룹만 하는 레이어)는 그림 없는 오브젝트. 숨긴 레이어는 숨긴 오브젝트.
 /// </summary>
@@ -17,14 +17,16 @@ public static class AnimProjectImport
         var durations = project.Frames.Select(f => Math.Max(1, f.DurationMs)).ToList();
         var canvasPivot = Pixel(project.GetFramePivot(0), new Rectangle(0, 0, project.Width, project.Height));
         var list = new List<AnimObject>();
+        var owned = new Dictionary<(Layer, int), Dictionary<Layer, PixelImage>>();
         foreach (var layer in project.Layers.Where(l => l.Parent is null))
-            AddLayer(project, layer, null, canvasPivot, durations, list);
+            AddLayer(project, layer, null, canvasPivot, durations, list, owned);
         return list;
     }
 
-    private static void AddLayer(SpriteProject project, Layer layer, AnimObject? parent, PointF parentPivot, List<int> durations, List<AnimObject> list)
+    private static void AddLayer(SpriteProject project, Layer layer, AnimObject? parent, PointF parentPivot, List<int> durations, List<AnimObject> list,
+        Dictionary<(Layer, int), Dictionary<Layer, PixelImage>> owned)
     {
-        var o = LayerImage(project, layer, durations);
+        var o = LayerImage(project, layer, durations, owned);
         o.ParentId = parent?.Id;
         o.Visible = layer.Visible;
         // 불투명도는 그림에 굽지 않고 오브젝트 값으로(애니메이션도 자손까지 곱함 — 문서처럼 부모가 자식을 함께 옅게)
@@ -35,7 +37,7 @@ public static class AnimProjectImport
         o.Values[AnimProperty.PositionY] = pivot.Y - parentPivot.Y;
         list.Add(o);
         foreach (var child in project.ChildrenOf(layer))
-            AddLayer(project, child, o, pivot, durations, list);
+            AddLayer(project, child, o, pivot, durations, list, owned);
     }
 
     /// <summary>
@@ -44,17 +46,26 @@ public static class AnimProjectImport
     /// 문서가 바뀌면 이것으로 다시 가져온다(<see cref="AnimScene.UpdateFromSource"/>).
     /// </summary>
     public static AnimObject LayerImage(SpriteProject project, Layer layer)
-        => LayerImage(project, layer, [.. project.Frames.Select(f => Math.Max(1, f.DurationMs))]);
+        => LayerImage(project, layer, [.. project.Frames.Select(f => Math.Max(1, f.DurationMs))], null);
 
-    private static AnimObject LayerImage(SpriteProject project, Layer layer, List<int> durations)
+    private static AnimObject LayerImage(SpriteProject project, Layer layer, List<int> durations, Dictionary<(Layer, int), Dictionary<Layer, PixelImage>>? owned)
     {
-        // 자기 그림만(자식은 따로 오브젝트) 프레임마다 캔버스 크기로. 스킨이 둘 이상이면 스킨마다(잠깐 입혀 그리고 되돌림 — 문서 보기는 그대로)
-        List<PixelImage> Draw()
+        var root = layer;
+        while (root.Parent is { } up) root = up;
+        // 자기 그림만(자식은 따로 오브젝트 — 부모 덩어리 효과가 바꾼 픽셀은 레이어마다 나눠 받음) 프레임마다 캔버스 크기로.
+        // 스킨이 둘 이상이면 스킨마다(잠깐 입혀 그리고 되돌림 — 문서 보기는 그대로, 나눈 그림도 그 스킨으로 다시)
+        List<PixelImage> Draw(bool shared)
         {
             var images = new List<PixelImage>();
             for (int f = 0; f < project.Frames.Count; f++)
             {
-                images.Add(project.FlattenOwn(layer, f));
+                Dictionary<Layer, PixelImage>? all = null;
+                if (!shared || owned is null || !owned.TryGetValue((root, f), out all))
+                {
+                    all = project.OwnedImages(root, f);
+                    if (shared && owned is not null) owned[(root, f)] = all;
+                }
+                images.Add(all[layer]);
             }
             return images;
         }
@@ -68,7 +79,7 @@ public static class AnimProjectImport
                 foreach (var skin in layer.Skins)
                 {
                     layer.SetActiveSkinRaw(skin);
-                    skins.Add((skin, Draw()));
+                    skins.Add((skin, Draw(false)));
                 }
             }
             finally
@@ -77,7 +88,7 @@ public static class AnimProjectImport
             }
             full = skins.First(k => ReferenceEquals(k.Skin, layer.ActiveSkin)).Images;
         }
-        else full = Draw();
+        else full = Draw(true);
         var bounds = Rectangle.Empty;
         foreach (var image in skins.Count > 0 ? skins.SelectMany(k => k.Images) : full)
         {
@@ -91,8 +102,6 @@ public static class AnimProjectImport
             Name = layer.Name,
             SourceLayer = layer.Name,
             SourceOrigin = new PointF(bounds.X, bounds.Y),
-            // 자손까지 합친 그림에 입히는 효과(부모 외곽선 등)는 그리는 때 자기와 자손을 합친 그림에 입힌다(AnimRenderer)
-            GroupEffects = project.SubtreeEffectsOf(layer),
         };
         if (!bounds.IsEmpty)
         {

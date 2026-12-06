@@ -1800,7 +1800,6 @@ UiStrings.Language_WithCsv,{name} (modifiée par CSV),{name} (edited by CSV)
 UiStrings.LayerColors_CountCapped,{0} / {1},{0} / {1}
 UiStrings.LayerColors_Tip,"Couleurs utilisées dans toutes les frames du calque sélectionné (les plus utilisées d'abord, transparence exclue — calques enfants inclus, skin affiché). Clic sur une case pour la couleur principale, clic droit pour la secondaire. Cliquez sur l'en-tête pour replier ou déplier.","Colors used in every frame of the selected layer (most used first, transparent excluded — including child layers, shown skin). Click a swatch for the primary color, right-click for the secondary. Click the header to collapse or expand."
 UiStrings.LayerColors_Title,Couleurs du calque,Layer colors
-UiStrings.LayerEffects_BakeChildrenEffect,Les effets « Combiné avec les enfants » ne peuvent pas être appliqués définitivement — passez-les en « Ce calque seul » ou appliquez-les aux calques enfants.,"""Combined with children"" effects can't be baked — switch them to ""This layer only"" or apply them to the child layers."
 UiStrings.LayerEffects_IntroChildren,"
 Calques avec enfants : choisissez la cible de chaque effet — « Ce calque seul » n'affecte que l'image de ce calque, « Combiné avec les enfants » s'applique à la forme combinée avec ses enfants et n'apparaît que dans les feuilles de frames.","
 Layers with children: choose what each effect applies to — ""This layer only"" affects just this layer's picture, ""Combined with children"" applies to the combined shape with its children and appears only in frame sheets."
@@ -6871,7 +6870,6 @@ DomainStrings.Project_BadCelLink,Entrée de cel lié non valide ignorée : [{lin
 DomainStrings.Project_BadScript,Un script de la table des scripts ne correspond pas à son hash et n'a pas été chargé : {hash},A script in the script table does not match its hash and was not loaded: {hash}
 DomainStrings.Project_BakeEffects,Appliquer les effets définitivement,Apply effects permanently
 DomainStrings.Project_BaseSkinName,Par défaut,Default
-DomainStrings.Project_CannotBakeGroupEffects,Les effets appliqués à l'image combinée avec les enfants ne peuvent pas être appliqués définitivement.,Effects on the combined picture with children can't be applied permanently.
 DomainStrings.Project_CannotBakeLockedLayerEffects,Impossible d'appliquer définitivement des effets à un calque verrouillé.,Effects can't be applied permanently to a locked layer.
 DomainStrings.Project_CannotDeleteLastFrame,Impossible de supprimer la dernière frame.,The last frame can't be deleted.
 DomainStrings.Project_CannotDeleteLastLayer,Impossible de supprimer le dernier calque.,The last layer can't be deleted.

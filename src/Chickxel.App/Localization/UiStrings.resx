@@ -2681,7 +2681,6 @@ echo __LOGIN_FAILED__
     <value>잠긴 레이어에는 영구 적용할 수 없습니다.</value>
     <comment>src/Chickxel.App\LayerEffectsDialog.cs:496 · CanBake · "잠긴 레이어에는 영구 적용할 수 없습니다."</comment>
   </data>
-  <data name="LayerEffects_BakeChildrenEffect" xml:space="preserve"><value>"자식까지 합친 그림" 효과는 영구 적용할 수 없습니다 — "이 레이어만"으로 바꾸거나 자식 레이어에 적용하세요.</value></data>
   <data name="S_LayerEffectsDialog_Canvas_CanvasExpansionSummary_332F7D70DF" xml:space="preserve">
     <value>캔버스 {0}×{1} → {2}×{3}로 확대</value>
     <comment>src/Chickxel.App\LayerEffectsDialog.Canvas.cs:64 · CanvasExpansionSummary · $"캔버스 {oldWidth}×{oldHeight} → {plan.Width}×{plan.Height}로 확대"</comment>

@@ -191,7 +191,6 @@
   <data name="Project_UnlockAllLayers" xml:space="preserve"><value>모든 레이어 잠금 풀기</value></data>
   <data name="Project_LayerEffects" xml:space="preserve"><value>레이어 효과</value></data>
   <data name="Project_ExpandCanvasForEffect" xml:space="preserve"><value>효과에 맞춰 캔버스 늘리기</value><comment>실행취소 이름</comment></data>
-  <data name="Project_CannotBakeGroupEffects" xml:space="preserve"><value>자손까지 합친 그림에 입히는 효과는 영구 적용할 수 없습니다.</value></data>
   <data name="Project_CannotBakeLockedLayerEffects" xml:space="preserve"><value>잠긴 레이어에는 효과를 영구 적용할 수 없습니다.</value></data>
   <data name="Project_NoEffectsToBake" xml:space="preserve"><value>영구 적용할 효과가 없습니다.</value></data>
   <data name="Project_BakeEffects" xml:space="preserve"><value>효과 영구 적용</value></data>

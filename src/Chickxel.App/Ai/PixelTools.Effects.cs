@@ -92,7 +92,7 @@ public sealed partial class PixelTools
         yield return Tool("apply_effects",
             "Bake effects permanently into the pixels of a normal or part layer (destructive, like the editor's \"apply effects permanently\"): every stored " +
             "cel in the effects' frame range is replaced by its look with the effects, and the baked effects are removed from the stack. Enabled effects above " +
-            "(lower index than) a chosen effect are baked too, and clip groups are baked whole. A part grows to fit what spills outside it. Effects with includeChildren on a layer that has children cannot be baked. " +
+            "(lower index than) a chosen effect are baked too, and clip groups are baked whole. A part grows to fit what spills outside it. Effects with includeChildren on a layer that has children are split among the layers: each changed pixel goes to the topmost layer drawn there, and new pixels around the picture (outline, shadow) go to the layer of the nearest drawn pixel. " +
             "Only do this when the user asks for it; effects are normally kept non-destructive. One undo step.",
             new JsonObject
             {

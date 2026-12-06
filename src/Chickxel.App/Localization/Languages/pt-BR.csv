@@ -1800,7 +1800,6 @@ UiStrings.Language_WithCsv,{name} (editado por CSV),{name} (edited by CSV)
 UiStrings.LayerColors_CountCapped,{0} / {1},{0} / {1}
 UiStrings.LayerColors_Tip,"Cores usadas em todos os frames da layer selecionada (mais usadas primeiro, sem transparência — incluindo layers filhas, skin visível). Clique em uma amostra para a cor primária ou com o botão direito para a secundária. Clique no cabeçalho para recolher ou expandir.","Colors used in every frame of the selected layer (most used first, transparent excluded — including child layers, shown skin). Click a swatch for the primary color, right-click for the secondary. Click the header to collapse or expand."
 UiStrings.LayerColors_Title,Cores da layer,Layer colors
-UiStrings.LayerEffects_BakeChildrenEffect,"Efeitos ""Combinado com filhas"" não podem ser aplicados permanentemente — mude para ""Só esta layer"" ou aplique-os nas layers filhas.","""Combined with children"" effects can't be baked — switch them to ""This layer only"" or apply them to the child layers."
 UiStrings.LayerEffects_IntroChildren,"
 Layers com filhas: escolha onde cada efeito é aplicado — ""Só esta layer"" afeta apenas a imagem desta layer; ""Combinado com filhas"" é aplicado à forma combinada com as filhas e aparece só nas folhas de frames.","
 Layers with children: choose what each effect applies to — ""This layer only"" affects just this layer's picture, ""Combined with children"" applies to the combined shape with its children and appears only in frame sheets."
@@ -6871,7 +6870,6 @@ DomainStrings.Project_BadCelLink,Uma entrada inválida de cel vinculado foi igno
 DomainStrings.Project_BadScript,Um script da tabela de scripts não corresponde ao hash e não foi carregado: {hash},A script in the script table does not match its hash and was not loaded: {hash}
 DomainStrings.Project_BakeEffects,Aplicar efeitos permanentemente,Apply effects permanently
 DomainStrings.Project_BaseSkinName,Padrão,Default
-DomainStrings.Project_CannotBakeGroupEffects,Efeitos na imagem combinada com os filhos não podem ser aplicados permanentemente.,Effects on the combined picture with children can't be applied permanently.
 DomainStrings.Project_CannotBakeLockedLayerEffects,Efeitos não podem ser aplicados permanentemente a uma layer bloqueada.,Effects can't be applied permanently to a locked layer.
 DomainStrings.Project_CannotDeleteLastFrame,O último frame não pode ser excluído.,The last frame can't be deleted.
 DomainStrings.Project_CannotDeleteLastLayer,A última layer não pode ser excluída.,The last layer can't be deleted.

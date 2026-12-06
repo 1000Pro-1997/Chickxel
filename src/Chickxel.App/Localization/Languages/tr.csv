@@ -1777,7 +1777,6 @@ UiStrings.Language_WithCsv,{name} (CSV ile düzenlendi),{name} (edited by CSV)
 UiStrings.LayerColors_CountCapped,{0} / {1},{0} / {1}
 UiStrings.LayerColors_Tip,"Seçili katmanın tüm karelerinde kullanılan renkler (en çok kullanılan önce, saydam hariç — alt katmanlar ve gösterilen kaplama dahil). Ana renk için bir renk örneğine tıklayın, ikincil renk için sağ tıklayın. Daraltmak veya genişletmek için başlığa tıklayın.","Colors used in every frame of the selected layer (most used first, transparent excluded — including child layers, shown skin). Click a swatch for the primary color, right-click for the secondary. Click the header to collapse or expand."
 UiStrings.LayerColors_Title,Katman renkleri,Layer colors
-UiStrings.LayerEffects_BakeChildrenEffect,"""Alt katmanlarla birlikte"" efektleri kalıcı uygulanamaz — bunları ""Yalnızca bu katman"" olarak değiştirin veya alt katmanlara uygulayın.","""Combined with children"" effects can't be baked — switch them to ""This layer only"" or apply them to the child layers."
 UiStrings.LayerEffects_IntroChildren,"
 Alt katmanı olan katmanlar: her efektin neye uygulanacağını seçin — ""Yalnızca bu katman"" yalnızca bu katmanın resmini etkiler, ""Alt katmanlarla birlikte"" alt katmanlarıyla birleşik şekle uygulanır ve yalnızca kare sayfalarında görünür.","
 Layers with children: choose what each effect applies to — ""This layer only"" affects just this layer's picture, ""Combined with children"" applies to the combined shape with its children and appears only in frame sheets."
@@ -6849,7 +6848,6 @@ DomainStrings.Project_BadCelLink,Geçersiz bağlı hücre girdisi atlandı: [{li
 DomainStrings.Project_BadScript,Betik tablosundaki bir betik karma değeriyle eşleşmediği için yüklenmedi: {hash},A script in the script table does not match its hash and was not loaded: {hash}
 DomainStrings.Project_BakeEffects,Efektleri kalıcı uygula,Apply effects permanently
 DomainStrings.Project_BaseSkinName,Varsayılan,Default
-DomainStrings.Project_CannotBakeGroupEffects,Alt öğeleri olan birleşik resimdeki efektler kalıcı uygulanamaz.,Effects on the combined picture with children can't be applied permanently.
 DomainStrings.Project_CannotBakeLockedLayerEffects,Kilitli bir katmana efektler kalıcı uygulanamaz.,Effects can't be applied permanently to a locked layer.
 DomainStrings.Project_CannotDeleteLastFrame,Son kare silinemez.,The last frame can't be deleted.
 DomainStrings.Project_CannotDeleteLastLayer,Son katman silinemez.,The last layer can't be deleted.

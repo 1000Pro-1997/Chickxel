@@ -1777,7 +1777,6 @@ UiStrings.Language_WithCsv,{name}（已由 CSV 修改）,{name} (edited by CSV)
 UiStrings.LayerColors_CountCapped,{0} / {1},{0} / {1}
 UiStrings.LayerColors_Tip,目前所選圖層所有影格中使用的顏色（依使用次數排序，不含透明——包括子圖層、顯示中的外觀）。點選色塊設為主色，按右鍵設為副色。點選標題可收合或展開。,"Colors used in every frame of the selected layer (most used first, transparent excluded — including child layers, shown skin). Click a swatch for the primary color, right-click for the secondary. Click the header to collapse or expand."
 UiStrings.LayerColors_Title,圖層顏色,Layer colors
-UiStrings.LayerEffects_BakeChildrenEffect,「與子圖層合併」效果無法永久套用——請改為「僅此圖層」，或套用到子圖層。,"""Combined with children"" effects can't be baked — switch them to ""This layer only"" or apply them to the child layers."
 UiStrings.LayerEffects_IntroChildren,"
 有子圖層的圖層：可為每個效果選擇套用對象——「僅此圖層」只影響此圖層本身的圖像，「與子圖層合併」套用到與子圖層合併後的形狀，且只會出現在影格表中。","
 Layers with children: choose what each effect applies to — ""This layer only"" affects just this layer's picture, ""Combined with children"" applies to the combined shape with its children and appears only in frame sheets."
@@ -6871,7 +6870,6 @@ DomainStrings.Project_BadCelLink,已略過無效的連結儲存格項目：[{lin
 DomainStrings.Project_BadScript,指令碼表中的指令碼與其雜湊值不符，未載入：{hash},A script in the script table does not match its hash and was not loaded: {hash}
 DomainStrings.Project_BakeEffects,永久套用效果,Apply effects permanently
 DomainStrings.Project_BaseSkinName,預設,Default
-DomainStrings.Project_CannotBakeGroupEffects,套用於含子項目合成圖像的效果無法永久套用。,Effects on the combined picture with children can't be applied permanently.
 DomainStrings.Project_CannotBakeLockedLayerEffects,無法對鎖定的圖層永久套用效果。,Effects can't be applied permanently to a locked layer.
 DomainStrings.Project_CannotDeleteLastFrame,無法刪除最後一個影格。,The last frame can't be deleted.
 DomainStrings.Project_CannotDeleteLastLayer,無法刪除最後一個圖層。,The last layer can't be deleted.

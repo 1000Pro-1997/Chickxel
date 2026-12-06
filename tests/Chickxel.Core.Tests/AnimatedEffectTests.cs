@@ -673,8 +673,37 @@ public class AnimatedEffectTests
         var (qx, qy) = part.Pivot.ToLocalPixel(3, 3);
         Assert.Equal(px, qx, 4);
         Assert.Equal(py, qy, 4);
-        // 자손까지 합친 그림에 입히는 효과는 구울 수 없다
-        p.SetLayerEffects(p.IndexOf(g), [new ShadowEffect { Color = Black, IncludeChildren = true }]);
-        Assert.Throws<InvalidOperationException>(() => p.BakeLayerEffects(p.IndexOf(g), [0]));
+    }
+
+    [Fact]
+    public void Bake_ChildrenEffect_SplitsPixelsAmongTheParts_LooksTheSame_UndoRestores()
+    {
+        var p = new SpriteProject(12, 12);
+        var g = p.AddEmptyParent("몸");
+        var head = p.AddPart(g, "머리", 2, 2, new Point(2, 2));
+        var hand = p.AddPart(g, "손", 1, 1, new Point(8, 3));
+        p.SetCel(p.IndexOf(head), 0, Filled(2, 2, Red));
+        p.SetCel(p.IndexOf(hand), 0, Filled(1, 1, Red));
+        p.SetLayerEffects(p.IndexOf(g), [new OutlineEffect { Color = Black, Diagonal = true, IncludeChildren = true },
+            new ColorOverlayEffect { Color = Color32.White, Amount = 100, IncludeChildren = true }]);
+        var before = p.Flatten(0);
+        int steps = p.History.UndoCount;
+
+        var (_, _, cels, grown) = p.BakeLayerEffects(p.IndexOf(g), [0, 1]);
+        Assert.True(grown);
+        Assert.Equal(2, cels);
+        Assert.Empty(g.Effects);
+        Assert.True(p.Flatten(0).ContentEquals(before));
+        // 외곽선은 가장 가까운 부품에(둘레 한 칸씩 넓어짐), 그 위 색 덮기는 그 칸을 가진 부품 그림에
+        Assert.Equal(new Rectangle(1, 1, 4, 4), head.PartRect);
+        Assert.Equal(new Rectangle(7, 2, 3, 3), hand.PartRect);
+        Assert.All(p.GetCel(p.IndexOf(head), 0)!.Pixels, c => Assert.Equal(Color32.White, c));
+        Assert.All(p.GetCel(p.IndexOf(hand), 0)!.Pixels, c => Assert.Equal(Color32.White, c));
+        Assert.Equal(steps + 1, p.History.UndoCount);
+
+        Assert.True(p.Undo());
+        Assert.Equal(new Rectangle(2, 2, 2, 2), head.PartRect);
+        Assert.Equal(2, g.Effects.Count);
+        Assert.True(p.Flatten(0).ContentEquals(before));
     }
 }

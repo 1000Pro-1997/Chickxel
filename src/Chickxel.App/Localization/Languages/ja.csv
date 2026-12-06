@@ -1777,7 +1777,6 @@ UiStrings.Language_WithCsv,{name}（CSV で編集）,{name} (edited by CSV)
 UiStrings.LayerColors_CountCapped,{0} / {1},{0} / {1}
 UiStrings.LayerColors_Tip,選択中のレイヤーの全フレームで使われている色です（使用数の多い順、透明を除く — 子レイヤーと表示中のスキンを含む）。クリックでメインカラー、右クリックでサブカラーに設定します。見出しをクリックすると折りたたみ／展開します。,"Colors used in every frame of the selected layer (most used first, transparent excluded — including child layers, shown skin). Click a swatch for the primary color, right-click for the secondary. Click the header to collapse or expand."
 UiStrings.LayerColors_Title,レイヤーの色,Layer colors
-UiStrings.LayerEffects_BakeChildrenEffect,「子と合成」のエフェクトは焼き込めません — 「このレイヤーのみ」に切り替えるか、子レイヤーに適用してください。,"""Combined with children"" effects can't be baked — switch them to ""This layer only"" or apply them to the child layers."
 UiStrings.LayerEffects_IntroChildren,"
 子を持つレイヤー：エフェクトごとに適用対象を選びます — 「このレイヤーのみ」はこのレイヤーの絵だけに、「子と合成」は子と合成した形に適用され、フレームシートにのみ含まれます。","
 Layers with children: choose what each effect applies to — ""This layer only"" affects just this layer's picture, ""Combined with children"" applies to the combined shape with its children and appears only in frame sheets."
@@ -6871,7 +6870,6 @@ DomainStrings.Project_BadCelLink,無効なリンクセル情報をスキップ�
 DomainStrings.Project_BadScript,スクリプト表のスクリプトがハッシュと一致しないため、読み込みませんでした: {hash},A script in the script table does not match its hash and was not loaded: {hash}
 DomainStrings.Project_BakeEffects,エフェクトを確定適用,Apply effects permanently
 DomainStrings.Project_BaseSkinName,デフォルト,Default
-DomainStrings.Project_CannotBakeGroupEffects,子を含めて合成した画像へのエフェクトは確定適用できません。,Effects on the combined picture with children can't be applied permanently.
 DomainStrings.Project_CannotBakeLockedLayerEffects,ロックされたレイヤーにはエフェクトを確定適用できません。,Effects can't be applied permanently to a locked layer.
 DomainStrings.Project_CannotDeleteLastFrame,最後のフレームは削除できません。,The last frame can't be deleted.
 DomainStrings.Project_CannotDeleteLastLayer,最後のレイヤーは削除できません。,The last layer can't be deleted.

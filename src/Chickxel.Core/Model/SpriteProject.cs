@@ -943,7 +943,8 @@ public sealed partial class SpriteProject
     /// (모든 프레임·스킨 셀을 같이 옮기고, 피벗·테두리는 같은 그림 지점 — 자동 배치 그룹이면 다시 배치). 효과가 바꾸지 않는 프레임도 그대로 구운 것으로 친다.
     /// 부위에서 피벗 같이 옮기기가 켜진 효과(흔들기·둥실둥실 등)가 그림을 옮긴 거리는 그림에 굽지 않고, 그 프레임의 부위 위치를 그만큼(반올림) 옮긴다
     /// (<see cref="GetPartOffset"/> — 피벗은 부위 기준 비율이라 같이 따라가고, 그 프레임은 "현재 프레임부터" 따로 둔 프레임이 된다).
-    /// 자손까지 합친 그림에 입히는 효과(자식이 있는 레이어의 <see cref="LayerEffect.IncludeChildren"/>)가 끼거나 잠긴 레이어면 <see cref="InvalidOperationException"/>.
+    /// 자손까지 합친 그림에 입히는 효과(자식이 있는 레이어의 <see cref="LayerEffect.IncludeChildren"/>)는 바꾼 픽셀을 덩어리 안 레이어 셀마다 나눠 굽는다(<see cref="OwnedImages"/>).
+    /// 잠긴 레이어(나눠 받을 레이어 포함)면 <see cref="InvalidOperationException"/>.
     /// </summary>
     /// <returns>구운 효과(목록 순서)와 그 프레임 범위(합, null = 모든 프레임), 바꾼 셀 수, 부위를 넓혔는지.</returns>
     public (IReadOnlyList<LayerEffect> Baked, FrameRange? Frames, int Cels, bool Grown) BakeLayerEffects(int layerIndex, IEnumerable<int> effectIndices)
@@ -951,7 +952,7 @@ public sealed partial class SpriteProject
 
     /// <summary>
     /// 굽기 계산(<see cref="BakeLayerEffects"/>의 무거운 부분 — 셀마다 효과 입히기). 프로젝트는 읽기만 하므로 아무도 프로젝트를 고치지 않는 동안
-    /// 작업 스레드에서 돌려도 된다. 결과는 <see cref="ApplyBake"/>로 같은 상태에 넣는다. 자손까지 효과·잠긴 레이어·구울 효과 없음은 여기서 예외.
+    /// 작업 스레드에서 돌려도 된다. 결과는 <see cref="ApplyBake"/>로 같은 상태에 넣는다. 잠긴 레이어·구울 효과 없음은 여기서 예외.
     /// </summary>
     public BakePlan PrepareBake(int layerIndex, IEnumerable<int> effectIndices)
     {
@@ -960,11 +961,15 @@ public sealed partial class SpriteProject
         if (layer.IsModel) throw new InvalidOperationException(DomainStrings.Model3D_CannotDraw);
         var order = LayerEffects.BakeSet(layer.Effects, effectIndices);
         if (order.Count == 0) throw new ArgumentException(DomainStrings.Project_NoEffectsToBake, nameof(effectIndices));
-        if (HasChildren(layer) && order.Any(i => layer.Effects[i].IncludeChildren)) throw new InvalidOperationException(DomainStrings.Project_CannotBakeGroupEffects);
-        LayerEffect[] baked = [.. order.Select(i => layer.Effects[i] with { Enabled = true })];
+        // 자손까지 합친 그림에 입히는 효과는 바꾼 픽셀을 덩어리 안 레이어마다 나눠 굽는다(픽셀 책임 — PlanSubtreeBake)
+        bool children = HasChildren(layer);
+        LayerEffect[] all = [.. order.Select(i => layer.Effects[i] with { Enabled = true })];
+        LayerEffect[] baked = [.. all.Where(e => !(children && e.IncludeChildren))];
+        LayerEffect[] subtree = [.. all.Where(e => children && e.IncludeChildren)];
         LayerEffect[] rest = [.. layer.Effects.Where((_, i) => !order.Contains(i))];
-        FrameRange? range = baked.Any(e => e.Frames is null) ? null
-            : FrameRange.Of(baked.Min(e => e.Frames!.Value.From), baked.Max(e => e.Frames!.Value.To), _frames.Count);
+        FrameRange? range = all.Any(e => e.Frames is null) ? null
+            : FrameRange.Of(all.Min(e => e.Frames!.Value.From), all.Max(e => e.Frames!.Value.To), _frames.Count);
+        var spread = subtree.Length > 0 ? PlanSubtreeBake(layer, subtree) : [];
 
         var size = CelSize(layer);
         var pad = layer.IsPart ? LayerEffects.Padding(baked, size.Width, size.Height) : default;
@@ -975,7 +980,7 @@ public sealed partial class SpriteProject
         var shifts = new Dictionary<Frame, Point>();
         var area = keep;
         // 셀이 없어도 구울 효과 중 글씨처럼 원본 없이 그리는 효과가 켜진 프레임은 빈 그림에 그려 새 셀로 넣는다
-        foreach (var (key, cel) in CelsWithContentOf(layer, baked))
+        foreach (var (key, cel) in baked.Length > 0 ? CelsWithContentOf(layer, baked) : [])
         {
             int f = _frames.IndexOf(key.Frame);
             // 잔상은 같은 스킨의 다른 프레임 셀(굽기 전 그대로, 셀이 없으면 그리는 것과 같이 빈 그림)을 본다
@@ -1001,7 +1006,7 @@ public sealed partial class SpriteProject
         foreach (var (frame, s) in shifts.Where(kv => kv.Value.IsEmpty).ToList()) shifts.Remove(frame);
         bool grow = area != keep;
         if (grow) ValidatePartSize(area.Width, area.Height);
-        return new BakePlan(layer, baked, rest, range, size, keep, area, rendered, shifts);
+        return new BakePlan(layer, all, rest, range, size, keep, area, rendered, shifts, spread);
     }
 
     /// <summary>
@@ -1014,31 +1019,10 @@ public sealed partial class SpriteProject
         bool grow = area != keep;
         // 구운 셀의 원래 그림(링크 — 같은 그림을 같이 쓰던 셀 — 은 구운 결과가 모두 같으면 계속 같이 쓴다)
         var before = plan.Rendered.Where(r => _cels.ContainsKey(r.Key)).ToDictionary(r => r.Key, r => _cels[r.Key]);
+        (int Cels, bool Grown) spread = default;
         Edit(DomainStrings.Project_BakeEffects, ProjectChange.Layers | ProjectChange.Pixels, () =>
         {
-            if (grow)
-            {
-                int ox = keep.X - area.X, oy = keep.Y - area.Y; // 넓힌 부위 안 원래 셀 자리
-                var grown = OncePerImage(cel =>
-                {
-                    var moved = new PixelImage(area.Width, area.Height);
-                    moved.Blit(cel, ox, oy);
-                    return moved;
-                });
-                foreach (var (key, cel) in CelsOf(layer)) _cels[key] = grown(cel);
-                MapLayerPivots(layer, p =>
-                {
-                    var (px, py) = p.ToLocalPixel(size.Width, size.Height);
-                    return new Pivot((px + ox) / area.Width, 1f - (py + oy) / area.Height);
-                });
-                if (!layer.PartBorder.IsNone)
-                {
-                    var b = layer.PartBorder;
-                    layer.PartBorder = new SpriteBorder(b.Left + ox, b.Top + oy, b.Right + area.Right - keep.Right, b.Bottom + area.Bottom - keep.Bottom);
-                }
-                layer.PartOffset = new Point(layer.PartOffset.X - ox, layer.PartOffset.Y - oy);
-                layer.PartSize = area.Size;
-            }
+            if (grow) GrowPart(layer, size, keep, area);
             PutKeepingLinks(plan.Rendered.Select(r =>
             {
                 // 구운 그림을 새 셀 자리(area, 원래 셀 기준)에 놓는다 — 밖은 버림
@@ -1053,16 +1037,44 @@ public sealed partial class SpriteProject
                 SetShift(frame, layer, new Point(cur.X + s.X, cur.Y + s.Y));
             }
             layer.Effects = plan.Rest;
+            if (plan.Spread.Count > 0) spread = ApplySubtreeBake(plan.Spread);
         });
-        return (plan.Baked, plan.Frames, plan.Rendered.Count, grow);
+        return (plan.Baked, plan.Frames, plan.Rendered.Count + spread.Cels, grow || spread.Grown);
+    }
+
+    /// <summary>부위 <paramref name="layer"/>(셀 크기 <paramref name="size"/>, 지금 자리 <paramref name="keep"/>)를 <paramref name="area"/>(원래 셀 왼쪽 위 기준)로 넓힌다 — 그림·피벗·테두리는 제자리.</summary>
+    private void GrowPart(Layer layer, Size size, Rectangle keep, Rectangle area)
+    {
+        int ox = keep.X - area.X, oy = keep.Y - area.Y; // 넓힌 부위 안 원래 셀 자리
+        var grown = OncePerImage(cel =>
+        {
+            var moved = new PixelImage(area.Width, area.Height);
+            moved.Blit(cel, ox, oy);
+            return moved;
+        });
+        foreach (var (key, cel) in CelsOf(layer)) _cels[key] = grown(cel);
+        MapLayerPivots(layer, p =>
+        {
+            var (px, py) = p.ToLocalPixel(size.Width, size.Height);
+            return new Pivot((px + ox) / area.Width, 1f - (py + oy) / area.Height);
+        });
+        if (!layer.PartBorder.IsNone)
+        {
+            var b = layer.PartBorder;
+            layer.PartBorder = new SpriteBorder(b.Left + ox, b.Top + oy, b.Right + area.Right - keep.Right, b.Bottom + area.Bottom - keep.Bottom);
+        }
+        layer.PartOffset = new Point(layer.PartOffset.X - ox, layer.PartOffset.Y - oy);
+        layer.PartSize = area.Size;
     }
 
     /// <summary><see cref="PrepareBake"/>의 결과(넣기 전): 구울 효과·남길 효과, 셀마다 효과 입힌 그림, 부위를 넓힐 범위.</summary>
     public sealed class BakePlan
     {
         internal BakePlan(Layer layer, IReadOnlyList<LayerEffect> baked, IReadOnlyList<LayerEffect> rest, FrameRange? frames, Size size,
-            Rectangle keep, Rectangle area, IReadOnlyList<(CelKey Key, PixelImage Image, Point Offset)> rendered, IReadOnlyDictionary<Frame, Point> shifts)
+            Rectangle keep, Rectangle area, IReadOnlyList<(CelKey Key, PixelImage Image, Point Offset)> rendered, IReadOnlyDictionary<Frame, Point> shifts,
+            List<(Layer Layer, int Frame, List<(Point At, Color32 Color)> Pixels)> spread)
         {
+            Spread = spread;
             Layer = layer;
             Baked = baked;
             Rest = rest;
@@ -1087,6 +1099,8 @@ public sealed partial class SpriteProject
         internal IReadOnlyList<(CelKey Key, PixelImage Image, Point Offset)> Rendered { get; }
         /// <summary>부위: 프레임마다 효과가 옮긴 거리(0이 아닌 것만) — 그림 대신 그 프레임의 부위 위치를 옮긴다.</summary>
         internal IReadOnlyDictionary<Frame, Point> Shifts { get; }
+        /// <summary>자손까지 효과를 구워 레이어·프레임마다 바뀔 픽셀(캔버스 자리) — 그 레이어 셀에 넣는다.</summary>
+        internal List<(Layer Layer, int Frame, List<(Point At, Color32 Color)> Pixels)> Spread { get; }
     }
 
     // ───────────── 프레임 ─────────────
