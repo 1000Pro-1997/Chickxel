@@ -18,6 +18,17 @@ public sealed partial class LayerEffectsDialog
     internal static void AddDockSettings(EffectForm form, SpriteProject project, Layer layer, LayerEffect effect,
         Action<Func<LayerEffect, LayerEffect>> set, Action rebuild)
     {
+        // 자식이 있는 레이어: 이 레이어만 / 자식까지 합친 그림(효과 창의 적용 대상과 같음)
+        if (project.HasChildren(layer))
+        {
+            var scope = ScopeStrip(effect.IncludeChildren);
+            scope.SelectionChanged += (_, _) =>
+            {
+                bool children = scope.SelectedIndex == 1;
+                set(e => e.IncludeChildren == children ? e : e with { IncludeChildren = children });
+            };
+            form.Row(UiStrings.EffectPreset_ApplyTarget, scope);
+        }
         switch (effect)
         {
             case TextEffect text:

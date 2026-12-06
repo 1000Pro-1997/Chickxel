@@ -329,12 +329,12 @@ public sealed partial class LayerEffectsDialog : DialogBase, IHelpTargetSource
             : effect is AnimatedEffect);
         var range = !_addRangeTouched && animated ? _motionRange
             : _addAll.On() ? null : FrameRange.Of((int)_addFrom.NumValue() - 1, (int)_addTo.NumValue() - 1, n);
-        if (recipe is not null) return preview ? recipe.PreviewEffects(range) : recipe.Instantiate(_project, range);
-        return templates.Select((effect, index) => effect with
+        if (recipe is not null) return ScopedForLayer(_project, _layer, preview ? recipe.PreviewEffects(range) : recipe.Instantiate(_project, range));
+        return ScopedForLayer(_project, _layer, templates.Select((effect, index) => effect with
         {
             Frames = range,
             ClipToPrevious = index > 0 && effect.ClipToPrevious,
-        }).ToArray();
+        }).ToArray());
     }
 
     /// <summary>고른 줄을 지운다(묶음 머리면 구성 효과 전부). 기준 효과가 사라지면 바로 뒤의 클리핑 효과는 클리핑을 푼다.</summary>
@@ -644,11 +644,7 @@ public sealed partial class LayerEffectsDialog : DialogBase, IHelpTargetSource
     private TabStrip? ScopeEditor(int i)
     {
         if (!_project.HasChildren(_layer)) return null;
-        var scope = new TabStrip(TabStripKind.Segmented, UiStrings.LayerEffects_ScopeOwn, UiStrings.LayerEffects_ScopeChildren)
-        {
-            SelectedIndex = _effects[i].IncludeChildren ? 1 : 0,
-        };
-        scope.SetTip(0, UiStrings.LayerEffects_ScopeOwnTip).SetTip(1, UiStrings.LayerEffects_ScopeChildrenTip);
+        var scope = ScopeStrip(_effects[i].IncludeChildren);
         scope.SelectionChanged += (_, _) =>
         {
             bool children = scope.SelectedIndex == 1;
@@ -659,6 +655,21 @@ public sealed partial class LayerEffectsDialog : DialogBase, IHelpTargetSource
         };
         return scope;
     }
+
+    /// <summary>적용 대상 칸: "이 레이어만" / "자식까지 합친 그림"(<paramref name="children"/>면 뒤쪽이 골라짐). 효과 창과 도구 설정 독이 같이 쓴다.</summary>
+    private static TabStrip ScopeStrip(bool children)
+    {
+        var scope = new TabStrip(TabStripKind.Segmented, UiStrings.LayerEffects_ScopeOwn, UiStrings.LayerEffects_ScopeChildren) { SelectedIndex = children ? 1 : 0 };
+        scope.SetTip(0, UiStrings.LayerEffects_ScopeOwnTip).SetTip(1, UiStrings.LayerEffects_ScopeChildrenTip);
+        return scope;
+    }
+
+    /// <summary>
+    /// 새로 넣는 효과의 적용 대상: 자식이 있는 레이어면 자식까지 합친 그림(부모에 외곽선을 넣으면 캐릭터 전체 둘레에), 아니면 그대로.
+    /// 효과 창·타임라인에 끌어 놓기·효과 목록 두 번 누르기가 같이 쓴다.
+    /// </summary>
+    internal static IReadOnlyList<LayerEffect> ScopedForLayer(SpriteProject project, Layer layer, IReadOnlyList<LayerEffect> effects)
+        => project.HasChildren(layer) ? [.. effects.Select(e => e with { IncludeChildren = true })] : effects;
 
     /// <summary>고른 효과를 앞의 비클리핑 효과에 클리핑하는 칸(그 효과만 그려졌다고 보고 그림).</summary>
     private void AddClipEditor(int i)

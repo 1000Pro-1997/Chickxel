@@ -53,7 +53,7 @@ public sealed partial class TimelinePanel
         var layer = p.Layers[t.Layer];
         var original = layer.Effects.ToArray();
         var range = FrameRange.Of(t.From, t.To, p.Frames.Count);
-        var added = template?.PreviewEffects(range) ?? Placed(effects, range);
+        var added = LayerEffectsDialog.ScopedForLayer(p, layer, template?.PreviewEffects(range) ?? Placed(effects, range));
         _dropPreview = (p, layer, original, t);
         p.PreviewLayerEffects(t.Layer, [.. original, .. added]);
     }
@@ -97,7 +97,7 @@ public sealed partial class TimelinePanel
         IReadOnlyList<LayerEffect> added = [];
         _ctx.Structural(() =>
         {
-            added = template?.Instantiate(p, range) ?? Placed(effects, range);
+            added = LayerEffectsDialog.ScopedForLayer(p, target, template?.Instantiate(p, range) ?? Placed(effects, range));
             p.SetLayerEffects(layer, [.. target.Effects, .. added]);
         });
         if (target.Effects.Count != first + added.Count) return;
