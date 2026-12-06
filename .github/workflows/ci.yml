@@ -1,4 +1,5 @@
-# 푸시·풀 리퀘스트마다 빌드하고 Core 테스트를 돌린다(Windows·macOS·Linux).
+# 푸시·풀 리퀘스트마다 빌드하고 Core 테스트를 돌리고(Windows·macOS·Linux), 만든 파일(홈페이지·단축키 표)·업데이트 내역·카탈로그를 확인한다.
+# 문서만 바뀐 커밋(docs/·*.md)은 세 OS 빌드를 건너뛴다.
 name: ci
 
 on:
@@ -10,7 +11,29 @@ permissions:
   contents: read
 
 jobs:
+  # 바뀐 파일에 코드가 있는지(docs/와 *.md 밖의 파일이 하나라도 바뀌었는지)
+  changes:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      code: ${{ steps.filter.outputs.code }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          predicate-quantifier: every
+          filters: |
+            code:
+              - '**'
+              - '!docs/**'
+              - '!**/*.md'
+
   build:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -29,20 +52,53 @@ jobs:
       - name: Test
         run: dotnet test tests/Chickxel.Core.Tests -c Release --no-build
 
-      # 홈페이지 HTML이 docs/i18n(틀·언어별 문구 표)과 앱 문구(resx)로 만든 그대로인지
-      - name: Website pages up to date
-        if: matrix.os == 'ubuntu-latest'
+  # 만든 파일 확인(Linux 한 곳). main에 푸시한 커밋이면 단축키 표(docs/i18n/shortcuts.json)와 홈페이지·앱 도움말을
+  # 원본에서 다시 만들어 다르면 봇 커밋으로 올리고, 풀 리퀘스트면 다를 때 실패한다.
+  generated:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: ci-generated-${{ github.event_name == 'push' && 'main' || github.ref }}
+      cancel-in-progress: false
+    steps:
+      # main 푸시는 그 사이 올라온 커밋까지 받아 맨 끝에서 다시 만든다.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'push' && 'main' || '' }}
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      # 홈페이지 HTML·앱 도움말 JSON이 docs/i18n(틀·언어별 문구 표)·앱 문구(resx)·기본 단축키로 만든 그대로인지
+      - name: Website pages and shortcuts
+        env:
+          GENERATED: docs src/Chickxel.App/Assets/Help
         run: |
           dotnet run --project tools/GuideShots -c Release -- --shortcuts docs/i18n/shortcuts.json
-          git diff --exit-code docs/i18n/shortcuts.json
-          python3 tools/build-docs.py --check
+          # 체크아웃은 파일 시간을 새로 찍으므로, 이미 있는 도움말 스크린샷(WebP)을 PNG보다 새것으로 맞춰 다시 인코딩하지 않게 한다.
+          find src/Chickxel.App/Assets/Help/shots -name '*.webp' -exec touch {} +
+          python3 tools/build-docs.py
+          if [ -z "$(git status --porcelain -- $GENERATED)" ]; then
+            echo "만든 파일이 원본과 같습니다."
+            exit 0
+          fi
+          git status --short -- $GENERATED
+          if [ "${{ github.event_name }}" != "push" ]; then
+            echo "::error::만든 파일이 원본과 다릅니다. python tools/build-docs.py(기본 단축키를 바꿨으면 먼저 dotnet run --project tools/GuideShots -- --shortcuts docs/i18n/shortcuts.json)를 돌려 결과를 커밋해 주세요."
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- $GENERATED
+          git commit -m "Regenerate website pages and shortcuts from source"
+          git push origin HEAD:main
 
       # 맨 위 버전 절이 업데이트 내역 10개 언어(CHANGELOG.md·.ko.md·앱에 담은 8개 언어)에 다 있는지
       - name: Changelog in ten languages
-        if: matrix.os == 'ubuntu-latest'
         run: python3 tools/check-changelogs.py
 
       # 온라인 에셋 카탈로그(docs/catalog)가 catalog/의 제출 패키지를 검사해 만든 그대로인지
       - name: Asset catalog up to date
-        if: matrix.os == 'ubuntu-latest'
         run: dotnet run --project tools/CatalogBuilder -c Release -- --check
