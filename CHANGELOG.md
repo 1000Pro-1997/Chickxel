@@ -88,7 +88,7 @@ When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This 
 
 ### Animation effects: slash trail
 - A new effects button under the files button in the Animation tool bar opens the Animation effects list in the left column, like Draw's effect list: alone it fills the column, together with the files they split it top and bottom. Each effect shows a moving preview, and there is a search box. Drag an effect onto an object row in the timeline (it starts at that frame) or onto an object on the stage; double-click adds it to the selected object.
-- Slash trail paints a crescent where a weapon swept, on the picture-pixel grid: the newest edge is bright, older parts thin out, dither and fade a few frames after the effect ends. It takes the pixel farthest from the object's pivot as the tip, so put the pivot at the handle.
+- Slash trail draws a crescent where a weapon swept. By default it is drawn smoothly at screen resolution: a bright outer rim and a see-through inside that fade out. With Paint in picture pixels it is painted on the picture-pixel grid instead: the newest edge is bright, older parts thin out, dither and fade a few frames after the effect ends. It takes the pixel farthest from the object's pivot as the tip, so put the pivot at the handle.
 - Effects show as bars in the timeline: drag to move, drag the ends to lengthen, right-click or Delete to remove. The effect's settings (frames, colors, trail length, band start, dither, in front) appear at the top of the inspector. Each animation keeps its own effects, and they are drawn into GIF, video and picture exports.
 
 ### Animation timeline: All row and key marks

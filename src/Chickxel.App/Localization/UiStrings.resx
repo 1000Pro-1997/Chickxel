@@ -9229,6 +9229,8 @@ Esc·바깥 누르기: 닫기</value></data>
   <data name="AnimFx_Remove" xml:space="preserve"><value>효과 지우기</value></data>
   <data name="AnimFx_Hint" xml:space="preserve"><value>타임라인·무대의 오브젝트로 끌어 넣기</value></data>
   <data name="AnimFx_NoMatch" xml:space="preserve"><value>찾는 효과가 없습니다.</value></data>
+  <data name="AnimFx_Pixel" xml:space="preserve"><value>그림 픽셀로 칠하기</value></data>
+  <data name="AnimFx_PixelTip" xml:space="preserve"><value>켜면 궤적을 그림 픽셀 칸에 맞춰 칠합니다(픽셀 아트). 끄면 화면 해상도로 매끈하게 그리고 색이 이어지며 옅어집니다.</value></data>
   <data name="Anim_Rename" xml:space="preserve"><value>이름 바꾸기</value></data>
   <data name="Anim_Unparent" xml:space="preserve"><value>부모에서 빼기</value></data>
   <data name="Anim_Visible" xml:space="preserve"><value>보이기</value></data>

@@ -248,7 +248,7 @@ internal sealed partial class AnimationEditor
 
     private readonly StackPanel _effectPanel = new() { Spacing = 2, IsVisible = false };
     private TextBlock? _effectTitle;
-    private CheckBox? _effectEnabled, _effectDither, _effectFront;
+    private CheckBox? _effectEnabled, _effectDither, _effectFront, _effectPixel;
     private NumericUpDown? _effectFrom, _effectTo, _effectTrail, _effectInner;
     private Button? _effectColor, _effectEdge;
 
@@ -273,6 +273,8 @@ internal sealed partial class AnimationEditor
         _effectTrail.ValueChanged += (_, _) => ChangeEffect("fxTrail", e => e.Trail = (float)_effectTrail.NumValue());
         _effectInner = Ui.Num(0, 100, 40, 70).Presets(0, 25, 40, 60, 80).Unit("%").Tip(UiStrings.AnimFx_InnerTip);
         _effectInner.ValueChanged += (_, _) => ChangeEffect("fxInner", e => e.Inner = (int)_effectInner.NumValue());
+        _effectPixel = Ui.Check(UiStrings.AnimFx_Pixel, false).Tip(UiStrings.AnimFx_PixelTip);
+        _effectPixel.IsCheckedChanged += (_, _) => ChangeEffect(null, e => e.Pixel = _effectPixel.On());
         _effectDither = Ui.Check(UiStrings.AnimFx_Dither, true).Tip(UiStrings.AnimFx_DitherTip);
         _effectDither.IsCheckedChanged += (_, _) => ChangeEffect(null, e => e.Dither = _effectDither.On());
         _effectFront = Ui.Check(UiStrings.AnimFx_Front, false).Tip(UiStrings.AnimFx_FrontTip);
@@ -291,6 +293,7 @@ internal sealed partial class AnimationEditor
             (UiStrings.AnimFx_Edge, _effectEdge),
             (UiStrings.AnimFx_Trail, _effectTrail),
             (UiStrings.AnimFx_Inner, _effectInner),
+            ("", _effectPixel),
             ("", _effectDither),
             ("", _effectFront),
             ("", remove),
@@ -322,7 +325,9 @@ internal sealed partial class AnimationEditor
         _effectEdge!.Background = new Avalonia.Media.SolidColorBrush(e.Edge.ToColor());
         _effectTrail!.Value = (decimal)e.Trail;
         _effectInner!.Value = e.Inner;
+        _effectPixel!.IsChecked = e.Pixel;
         _effectDither!.IsChecked = e.Dither;
+        _effectDither.IsEnabled = e.Pixel;
         _effectFront!.IsChecked = e.Front;
     }
 }

@@ -543,7 +543,7 @@ public class AnimSceneTests
         sword.Set(AnimProperty.RotationZ, 90, 4);
         var scene = new AnimScene { Perspective = false };
         scene.Objects.Add(sword);
-        var fx = new AnimEffect { ObjectId = sword.Id, From = 0, To = 4, Trail = 3, Dither = false, Color = Blue, Edge = Color32.White };
+        var fx = new AnimEffect { ObjectId = sword.Id, From = 0, To = 4, Trail = 3, Dither = false, Color = Blue, Edge = Color32.White, Pixel = true };
         scene.Action.Effects.Add(fx);
         var view = new AnimView(1, 20, 20);
         PixelImage Render(double frame)
@@ -560,6 +560,12 @@ public class AnimSceneTests
         fx.Enabled = false;
         Assert.Equal(Render(2).Pixels.Count(c => c == Red), mid.Pixels.Count(c => c == Red));
         fx.Enabled = true;
+        // 부드럽게(픽셀 칸에 맞추지 않음): 가장자리가 반투명으로 이어지고 칼날은 그대로
+        fx.Pixel = false;
+        var smooth = Render(2);
+        Assert.Contains(smooth.Pixels, c => c.A is > 0 and < 255);
+        Assert.Equal(mid.Pixels.Count(c => c == Red), smooth.Pixels.Count(c => c == Red));
+        fx.Pixel = true;
         // 끝 프레임 뒤 궤적 길이만큼 지나면 사라짐, 길이는 궤적이 사라질 때까지
         Assert.Equal(8, scene.Length);
         Assert.DoesNotContain(Blue, Render(7.5).Pixels);
@@ -568,6 +574,7 @@ public class AnimSceneTests
         {
             AnimSceneFile.Save(scene, path);
             var back = AnimSceneFile.Load(path).Action.Effects.Single();
+            Assert.True(back.Pixel);
             Assert.Equal((fx.Id, sword.Id, 0, 4, 3f, false, Blue, Color32.White), (back.Id, back.ObjectId, back.From, back.To, back.Trail, back.Dither, back.Color, back.Edge));
         }
         finally

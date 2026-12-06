@@ -551,6 +551,8 @@ UiStrings.AnimFx_FrontTip,"Dessine la traînée devant l'image de l'objet (désa
 UiStrings.AnimFx_Remove,"Supprimer l'effet","Delete effect"
 UiStrings.AnimFx_Hint,"Glissez sur un objet de la chronologie ou de la scène","Drag onto an object in the timeline or on the stage"
 UiStrings.AnimFx_NoMatch,"Aucun effet ne correspond.","No effect matches."
+UiStrings.AnimFx_Pixel,"Peindre en pixels de l'image","Paint in picture pixels"
+UiStrings.AnimFx_PixelTip,"Activé : peint la traînée sur la grille des pixels de l'image (pixel art). Désactivé : la dessine lisse à la résolution de l'écran, avec des couleurs fondues qui s'estompent.","On: paints the trail on the picture-pixel grid (pixel art). Off: draws it smoothly at screen resolution, with colors blending and fading out."
 UiStrings.Anim_Rename,Renommer,Rename
 UiStrings.Anim_Save,Enregistrer…,Save…
 UiStrings.Anim_SaveAs,Enregistrer sous…,Save as…

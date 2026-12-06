@@ -113,6 +113,7 @@ public static class AnimSceneFile
         ["inner"] = e.Inner,
         ["dither"] = e.Dither,
         ["front"] = e.Front ? true : null,
+        ["pixel"] = e.Pixel,
     };
 
     /// <summary>효과 한 줄(모르는 종류·오브젝트 없음은 null).</summary>
@@ -129,6 +130,7 @@ public static class AnimSceneFile
         e.Inner = Math.Clamp((int?)n["inner"] ?? e.Inner, 0, 100);
         e.Dither = (bool?)n["dither"] ?? e.Dither;
         e.Front = (bool?)n["front"] ?? false;
+        e.Pixel = (bool?)n["pixel"] ?? true;
         return e;
     }
 

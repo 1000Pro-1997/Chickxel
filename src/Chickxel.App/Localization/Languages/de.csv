@@ -551,6 +551,8 @@ UiStrings.AnimFx_FrontTip,"Zeichnet die Spur vor dem Bild des Objekts (aus: hint
 UiStrings.AnimFx_Remove,"Effekt löschen","Delete effect"
 UiStrings.AnimFx_Hint,"Auf ein Objekt in Zeitleiste oder Bühne ziehen","Drag onto an object in the timeline or on the stage"
 UiStrings.AnimFx_NoMatch,"Kein passender Effekt.","No effect matches."
+UiStrings.AnimFx_Pixel,"In Bildpixeln malen","Paint in picture pixels"
+UiStrings.AnimFx_PixelTip,"An: malt die Spur im Bildpixelraster (Pixel-Art). Aus: zeichnet sie glatt in Bildschirmauflösung, mit fließenden, verblassenden Farben.","On: paints the trail on the picture-pixel grid (pixel art). Off: draws it smoothly at screen resolution, with colors blending and fading out."
 UiStrings.Anim_Rename,Umbenennen,Rename
 UiStrings.Anim_Save,Speichern…,Save…
 UiStrings.Anim_SaveAs,Speichern unter…,Save as…

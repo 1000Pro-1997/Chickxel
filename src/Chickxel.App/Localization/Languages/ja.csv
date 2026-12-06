@@ -547,6 +547,8 @@ UiStrings.AnimFx_FrontTip,オンにすると軌跡をオブジェクトの絵の
 UiStrings.AnimFx_Remove,効果を削除,"Delete effect"
 UiStrings.AnimFx_Hint,タイムラインやステージのオブジェクトへドラッグ,"Drag onto an object in the timeline or on the stage"
 UiStrings.AnimFx_NoMatch,一致する効果がありません。,"No effect matches."
+UiStrings.AnimFx_Pixel,絵のピクセルで塗る,"Paint in picture pixels"
+UiStrings.AnimFx_PixelTip,オン：軌跡を絵のピクセル単位で塗ります（ピクセルアート）。オフ：画面の解像度でなめらかに描き、色がつながって薄れていきます。,"On: paints the trail on the picture-pixel grid (pixel art). Off: draws it smoothly at screen resolution, with colors blending and fading out."
 UiStrings.Anim_Rename,名前の変更,Rename
 UiStrings.Anim_Save,保存…,Save…
 UiStrings.Anim_SaveAs,名前を付けて保存…,Save as…

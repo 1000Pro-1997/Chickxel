@@ -551,6 +551,8 @@ UiStrings.AnimFx_FrontTip,"Desenha o rastro na frente da imagem do objeto (desli
 UiStrings.AnimFx_Remove,"Excluir efeito","Delete effect"
 UiStrings.AnimFx_Hint,"Arraste para um objeto na linha do tempo ou no palco","Drag onto an object in the timeline or on the stage"
 UiStrings.AnimFx_NoMatch,"Nenhum efeito corresponde.","No effect matches."
+UiStrings.AnimFx_Pixel,"Pintar em pixels da imagem","Paint in picture pixels"
+UiStrings.AnimFx_PixelTip,"Ligado: pinta o rastro na grade de pixels da imagem (pixel art). Desligado: desenha suave na resolução da tela, com cores que se misturam e somem.","On: paints the trail on the picture-pixel grid (pixel art). Off: draws it smoothly at screen resolution, with colors blending and fading out."
 UiStrings.Anim_Rename,Renomear,Rename
 UiStrings.Anim_Save,Salvar…,Save…
 UiStrings.Anim_SaveAs,Salvar como…,Save as…

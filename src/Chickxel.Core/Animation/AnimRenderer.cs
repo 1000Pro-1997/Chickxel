@@ -87,14 +87,14 @@ public static class AnimRenderer
         }
         // 깊이가 같으면 계층 차례(위 → 아래 = 뒤 → 앞, 부모가 자식보다 뒤 — 유니티 계층 창과 같음)
         var quads = list.OrderBy(q => q.Quad.Depth).ThenBy(q => q.Order).Select(q => q.Quad).ToList();
-        // 애니메이션 효과: 그 오브젝트 그림 바로 뒤(또는 앞)에, 그림 픽셀 칸에 맞춘 한 장으로
+        // 애니메이션 효과: 그 오브젝트 그림 바로 뒤(또는 앞)에 한 장으로(그림 픽셀 칸 또는 출력 해상도)
         foreach (var e in scene.Action.Effects)
         {
             if (!e.VisibleAt(frame)) continue;
             int at = quads.FindIndex(q => !q.IsEffect && q.Object.Id == e.ObjectId);
-            if (at < 0 || AnimEffectRenderer.Render(scene, e, frame, view) is not var (image, x, y)) continue;
-            float left = (float)(view.OriginX + x * view.Scale), top = (float)(view.OriginY + y * view.Scale);
-            float right = left + (float)(image.Width * view.Scale), bottom = top + (float)(image.Height * view.Scale);
+            if (at < 0 || AnimEffectRenderer.Render(scene, e, frame, view) is not var (image, x, y, cell)) continue;
+            float left = (float)x, top = (float)y;
+            float right = left + (float)(image.Width * cell), bottom = top + (float)(image.Height * cell);
             Vector2[] corners = [new(left, top), new(right, top), new(right, bottom), new(left, bottom)];
             if (Homography(corners, image.Width, image.Height) is not { } forward || Invert(forward) is not { } inverse) continue;
             var owner = quads[at];

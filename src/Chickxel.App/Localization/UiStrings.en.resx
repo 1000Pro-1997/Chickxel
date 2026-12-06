@@ -3925,6 +3925,8 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="AnimFx_Remove" xml:space="preserve"><value>Delete effect</value></data>
   <data name="AnimFx_Hint" xml:space="preserve"><value>Drag onto an object in the timeline or on the stage</value></data>
   <data name="AnimFx_NoMatch" xml:space="preserve"><value>No effect matches.</value></data>
+  <data name="AnimFx_Pixel" xml:space="preserve"><value>Paint in picture pixels</value></data>
+  <data name="AnimFx_PixelTip" xml:space="preserve"><value>On: paints the trail on the picture-pixel grid (pixel art). Off: draws it smoothly at screen resolution, with colors blending and fading out.</value></data>
   <data name="Anim_Rename" xml:space="preserve"><value>Rename</value></data>
   <data name="Anim_Unparent" xml:space="preserve"><value>Unparent</value></data>
   <data name="Anim_Visible" xml:space="preserve"><value>Visible</value></data>
