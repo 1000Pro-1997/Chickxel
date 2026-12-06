@@ -77,7 +77,8 @@
 ## 더 보기
 
 - [FEATURES.md](FEATURES.md): 화면·도구·파일·스킨·AI 채팅·단축키 등 모든 기능 설명
-- [DEVELOPMENT.md](DEVELOPMENT.md): 빌드·배포·홈페이지·번역·기여 방법
+- [DEVELOPMENT.md](DEVELOPMENT.md): 빌드·배포·홈페이지·번역 방법
+- [CONTRIBUTING.ko.md](CONTRIBUTING.ko.md): 풀 리퀘스트로 기여하는 방법(영어 원문 [CONTRIBUTING.md](CONTRIBUTING.md), 14개 언어)
 - [CHANGELOG.md](CHANGELOG.md): 버전별 바뀐 점(영어) · 한국어: [CHANGELOG.ko.md](CHANGELOG.ko.md)
 - 버그 제보·불편한 점·기능 제안: [Discord](https://discord.gg/Avw7aUVxqr) (또는 GitHub [Issues](https://github.com/1000Pro-1997/Chickxel/issues))
 

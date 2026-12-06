@@ -69,4 +69,6 @@
 
 ## 기여
 
-버그 제보·불편한 점·기능 제안은 [Discord](https://discord.gg/Avw7aUVxqr)에 남겨 주세요(앱의 **도움말 > 제보·아이디어 (Discord)…**). GitHub 계정이 있으면 [Issues](https://github.com/1000Pro-1997/Chickxel/issues)도 받습니다(신고 양식에 버전·OS를 적어 주세요 — 버전은 **도움말 > Chickxel 정보…**). 풀 리퀘스트는 `dotnet build Chickxel.sln`·`dotnet test Chickxel.sln`이 통과하는 상태로 보내 주세요. 보낸 기여는 [LICENSE](LICENSE) 5항에 따라 저작권자가 Chickxel에 쓰고 라이선스를 정할 수 있습니다. Discord 주소는 앱에서 `AppInfo.DiscordUrl` 한 곳에 있습니다.
+버그 제보·불편한 점·기능 제안은 [Discord](https://discord.gg/Avw7aUVxqr)에 남겨 주세요(앱의 **도움말 > 제보·아이디어 (Discord)…**). GitHub 계정이 있으면 [Issues](https://github.com/1000Pro-1997/Chickxel/issues)도 받습니다(신고 양식에 버전·OS를 적어 주세요 — 버전은 **도움말 > Chickxel 정보…**). Discord 주소는 앱에서 `AppInfo.DiscordUrl` 한 곳에 있습니다.
+
+풀 리퀘스트 받는 방식·지킬 규칙·라이선스 5항 동의는 [CONTRIBUTING.ko.md](CONTRIBUTING.ko.md)(영어 원문 [CONTRIBUTING.md](CONTRIBUTING.md))에 있고, PR 양식은 `.github/pull_request_template.md`입니다. 기여 안내를 고치면 영어 원문·한국어와 나머지 12개 언어(`CONTRIBUTING.<코드>.md`, 코드는 CHANGELOG와 같음)를 함께 고칩니다. 메뉴 이름은 그 언어의 앱 번역과 같은 글자로 씁니다.
