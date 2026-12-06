@@ -146,7 +146,7 @@ public class ScriptTranslationTests
               render(img, ctx, s) {},
             });
             """;
-        string all = string.Join(", ", new[] { "ko", "ja", "\"zh-Hans\"", "\"zh-Hant\"", "es", "fr", "de", "\"pt-BR\"", "ru", "tr" }.Select(c => c + ": " + Entry("n")));
+        string all = string.Join(", ", new[] { "ko", "ja", "\"zh-Hans\"", "\"zh-Hant\"", "es", "fr", "de", "\"pt-BR\"", "ru", "tr", "id", "vi", "th" }.Select(c => c + ": " + Entry("n")));
         var complete = ScriptEffectProgram.Parse(Source(all)).Program!;
         Assert.Empty(ScriptTranslationCheck.Missing(complete));
 
@@ -154,5 +154,9 @@ public class ScriptTranslationTests
         string partial = all.Replace("\"pt-BR\"", "pt").Replace("\"zh-Hans\": " + Entry("n") + ", ", "").Replace("fr: " + Entry("n"), "fr: " + Entry("n", labels: false));
         var missing = ScriptTranslationCheck.Missing(ScriptEffectProgram.Parse(Source(partial)).Program!);
         Assert.Equal(["zh-Hans: no translation", "fr: missing labels mode, mode.a, group:Look"], missing);
+
+        // 앱 언어가 아닌 언어(pl)로 선언하면 그 언어가 원문이고, 영어를 포함한 앱 언어 14개가 모두 번역돼야 한다
+        var polish = ScriptEffectProgram.Parse(Source(all).Replace("language: \"en\"", "language: \"pl\"")).Program!;
+        Assert.Equal(["en: no translation"], ScriptTranslationCheck.Missing(polish));
     }
 }

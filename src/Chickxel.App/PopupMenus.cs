@@ -32,8 +32,22 @@ public static class PopupMenus
     /// <summary>지금 열린 우클릭 메뉴들(튜토리얼이 눌러야 할 항목을 찾음).</summary>
     public static IEnumerable<ContextMenu> OpenContextMenus => OpenMenus.Select(e => e.Popup).OfType<ContextMenu>().Where(m => m.IsOpen);
 
-    /// <summary>앱 시작 때 한 번: 앞으로 열리는 모든 창에 바깥 누르기·Esc 처리기를 단다.</summary>
-    public static void Install() => Window.WindowOpenedEvent.AddClassHandler<Window>((w, _) => Track(w));
+    /// <summary>
+    /// 앱 시작 때 한 번: 앞으로 열리는 모든 창에 바깥 누르기·Esc 처리기를 단다.
+    /// 펼친 목록(ComboBox)과 입력 제안 목록(AutoCompleteBox)도 메뉴처럼 바깥 누르기가 목록을 닫으면서 그 자리 컨트롤에 전해진다
+    /// (아니면 목록을 연 채 다른 단추를 누르면 두 번 눌러야 함). 목록 상자 자신을 누르면 ComboBox가 그 누르기로 목록을 닫는다(다시 열리지 않음).
+    /// </summary>
+    public static void Install()
+    {
+        Window.WindowOpenedEvent.AddClassHandler<Window>((w, _) => Track(w));
+        TemplatedControl.TemplateAppliedEvent.AddClassHandler<ComboBox>(PassDismissPress);
+        TemplatedControl.TemplateAppliedEvent.AddClassHandler<AutoCompleteBox>(PassDismissPress);
+    }
+
+    private static void PassDismissPress(TemplatedControl _, TemplateAppliedEventArgs e)
+    {
+        if (e.NameScope.Find<Popup>("PART_Popup") is { } popup) popup.OverlayDismissEventPassThrough = true;
+    }
 
     /// <summary>열린 메뉴를 모두 닫는다.</summary>
     public static void CloseAll() => CloseWhere(_ => true);

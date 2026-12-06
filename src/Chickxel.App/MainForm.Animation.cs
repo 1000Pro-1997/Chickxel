@@ -85,6 +85,18 @@ public sealed partial class MainForm
         return new AnimationImport(name, null, anim.Images, anim.DurationsMs);
     }
 
+    bool Ai.IAiHost.AnimationTabShown => WorkspaceTool(Workspace.Animation) is AnimationEditor { IsOnScreen: true };
+
+    /// <summary>AI 도구가 쓰는 애니메이션 탭: 닫혀 있으면 메인 창 안 탭으로 연다.</summary>
+    internal AnimationEditor AnimationForAi()
+    {
+        if (WorkspaceTool(Workspace.Animation) is not AnimationEditor) ShowAnimation(docked: true);
+        return (AnimationEditor)WorkspaceTool(Workspace.Animation)!;
+    }
+
+    /// <summary>AI 도구에 알릴 애니메이션에 넣을 수 있는 열린 문서(탭 차례).</summary>
+    internal IReadOnlyList<AnimationSource> AnimationDocuments() => AnimationSources();
+
     /// <summary>애니메이션에 넣을 수 있는 열린 문서 탭들(목록 썸네일 = 첫 프레임, 넣을 때 레이어 그대로).</summary>
     private IReadOnlyList<AnimationSource> AnimationSources()
     {

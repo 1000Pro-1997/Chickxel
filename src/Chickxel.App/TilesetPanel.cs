@@ -382,7 +382,7 @@ public sealed class TilesetPanel : UserControl
             edit.Click += (_, _) => Dispatcher.UIThread.Post(() => EditAutoTile(set));
             var delete = new MenuItem { Header = UiStrings.Tileset_DeleteAutoTile, Icon = Ui.Icon(VectorIcon.Trash, 14) };
             delete.Click += (_, _) => Dispatcher.UIThread.Post(() => DeleteAutoTile(set));
-            new ContextMenu { Items = { edit, new Separator(), delete } }.Open(_autoView);
+            PopupMenus.Show(_autoView, [edit, new Separator(), delete]);
         }
 
         private void EditAutoTile(AutoTileSet? set)
@@ -447,7 +447,7 @@ public sealed class TilesetPanel : UserControl
             ToolTip.SetTip(merge, UiStrings.Tileset_MergeTip);
             var delete = new MenuItem { Header = UiStrings.Tileset_DeleteTiles, IsEnabled = tiles.Count > 0, Icon = Ui.Icon(VectorIcon.Trash, 14) };
             delete.Click += (_, _) => Dispatcher.UIThread.Post(DeleteSelectedTiles);
-            new ContextMenu { Items = { settings, image, animate, new Separator(), dup, merge, new Separator(), delete } }.Open(_palette);
+            PopupMenus.Show(_palette, [settings, image, animate, new Separator(), dup, merge, new Separator(), delete]);
         }
 
         /// <summary>움직이는 타일 창: 타일의 그림들·장당 시간을 고친다(실행취소 한 단계).</summary>

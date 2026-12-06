@@ -27,6 +27,9 @@ public sealed partial class CodexProvider : AiProvider
     public override string AccountText => UiStrings.S_CodexCli_AccountText_1E08625C6D;
     public override IReadOnlyList<string> LoginArgs { get; } = ["login"];
     public override bool LoginTakesCode => false;
+    /// <summary><c>codex exec</c>는 이 변수가 있으면 로그인 대신 그 키(OpenAI API 크레딧)를 쓴다.</summary>
+    public override string? ApiKeyVariable => "CODEX_API_KEY";
+    public override string? ApiKeyUrl => "https://platform.openai.com/api-keys";
     public override string PathExample => UiStrings.S_CodexCli_PathExample_3ED981ED48;
 
     public override IReadOnlyList<(string Title, string Command)> InstallCommands
@@ -53,6 +56,11 @@ public sealed partial class CodexProvider : AiProvider
     public override async Task<AuthStatus> GetAuthStatusAsync(string path, CancellationToken cancellationToken = default)
     {
         var featuresTask = LoadFeaturesAsync(path, cancellationToken);
+        if (ApiKeyStatus is { } keyed)
+        {
+            await featuresTask.ConfigureAwait(false);
+            return keyed;
+        }
         var run = await AiCli.RunAsync(path, ["login", "status"], cancellationToken).ConfigureAwait(false);
         await featuresTask.ConfigureAwait(false);
         if (run.Error is { } error) return new AuthStatus(false, null, null, null, error);
@@ -309,6 +317,7 @@ public sealed class CodexSession : IChatSession
 
         var psi = AiCli.CreateStartInfo(_codexPath, args, work, true);
         psi.Environment[TokenVariable] = _mcp.TokenFor(_scope);
+        AiProvider.Codex.ApplyApiKey(psi);
         var p = new Process { StartInfo = psi };
         var stderr = new StringBuilder();
         _mcpSince = _mcp.Counters;

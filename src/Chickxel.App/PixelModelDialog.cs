@@ -527,18 +527,19 @@ public sealed partial class PixelModelDialog : DialogBase, IWorkspaceUndo
         // '3D 세부 설정…'·레이어에 반영 글이 길어도(번역 포함) 잘리지 않게(기본 단추는 너비가 정해져 있음)
         OkButton.Width = double.NaN;
         OkButton.MinWidth = 90;
-        if (exportPixels is not null)
-            AddFooter(Ui.Button(VectorIcon.ImageDown, UiStrings.PixelModel_ExportPixels, (_, _) => Dispatcher.UIThread.Post(() =>
-            {
-                if (CurrentSolid().Count == 0) Ui.Info(this, UiStrings.PixelModel_Empty);
-                else exportPixels(this);
-            })).Tip(UiStrings.PixelModel_ExportPixelsTip), OkButton);
+        // 같은 단추는 '3D 모델' 탭과 같은 차례로: 3D 파일로 저장… · 3D 레이어로 넣기 · 픽셀로 넣기 · (기본 단추)
         if (addLayer is not null)
             AddFooter(Ui.Button(VectorIcon.Cube, UiStrings.Model3D_AddLayerButton, (_, _) => Dispatcher.UIThread.Post(() =>
             {
                 if (CurrentSolid().Count == 0) Ui.Info(this, UiStrings.PixelModel_Empty);
                 else addLayer(this);
             })).Tip(UiStrings.Model3D_AddLayerFromPixelModelTip), OkButton);
+        if (exportPixels is not null)
+            AddFooter(Ui.Button(VectorIcon.ImageDown, UiStrings.PixelModel_ExportPixels, (_, _) => Dispatcher.UIThread.Post(() =>
+            {
+                if (CurrentSolid().Count == 0) Ui.Info(this, UiStrings.PixelModel_Empty);
+                else exportPixels(this);
+            })).Tip(UiStrings.PixelModel_ExportPixelsTip), OkButton);
         // 실행 취소·다시 실행·도구 키는 캔버스가 받기 전에(메인 창에서는 메인 창이 받는 키 — 본 창 탭 안이면 그 탭 안에서)
         AddRootHandler(KeyDownEvent, OnPreviewKey, RoutingStrategies.Tunnel);
         Closed += (_, _) =>

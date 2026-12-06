@@ -177,7 +177,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
             else _frameSeconds.Value = FrameSeconds(fps);
         };
         _timingFlyout = TimingFlyout();
-        _timing = Ui.IconButton(VectorIcon.Clock, null, (s, _) => _timingFlyout.ShowAt((Control)s!));
+        _timing = Ui.IconButton(VectorIcon.Clock, null, (s, _) => PopupMenus.Show((Control)s!, _timingFlyout));
         var transport = new WrapPanel
         {
             Orientation = Orientation.Horizontal,

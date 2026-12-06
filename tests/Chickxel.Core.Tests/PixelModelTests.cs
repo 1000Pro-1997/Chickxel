@@ -1,3 +1,4 @@
+using System.Numerics;
 using Chickxel.Core.Model;
 using Chickxel.Core.Scene3D;
 using Xunit;
@@ -389,13 +390,97 @@ public class PixelModelTests
     }
 
     [Fact]
+    public void Sides_rounding_and_solids_shape_the_cells()
+    {
+        var model = new PixelModel(new PixelImage(8, 8), 8);
+        PixelModelSolid Build(PixelModelPrimitive shape)
+        {
+            model.Primitives.Clear();
+            model.Primitives.Add(shape with { Width = 8, Height = 8, Thickness = 8, Color = Blue });
+            return model.Build();
+        }
+
+        // 변 4개 각뿔 = 예전 사각뿔: 위를 향하면 바닥 줄 귀퉁이가 참
+        var s = Build(new PixelModelPrimitive { Kind = PixelModelPrimitiveKind.Pyramid, Direction = PixelModelDirection.Up });
+        Assert.True(s.Occupied(0, 7, 0) && s.Occupied(7, 7, 7));
+        // 삼각뿔: 바닥 삼각형의 가로 변이 뒤쪽이라 바닥 줄 뒤는 차고 앞 귀퉁이는 빔
+        s = Build(new PixelModelPrimitive { Kind = PixelModelPrimitiveKind.Pyramid, Sides = 3, Direction = PixelModelDirection.Up });
+        Assert.True(s.Occupied(1, 7, 7));
+        Assert.False(s.Occupied(1, 7, 0));
+
+        // 앞을 향한 사각기둥: 둥글기 0이면 앞에서 본 귀퉁이가 차고, 100이면 원이라 귀퉁이는 비고 변 가운데는 참
+        s = Build(new PixelModelPrimitive { Kind = PixelModelPrimitiveKind.Prism, Direction = PixelModelDirection.Front });
+        Assert.Equal(8 * 8 * 8, s.Count);
+        s = Build(new PixelModelPrimitive { Kind = PixelModelPrimitiveKind.Prism, Round = 100, Direction = PixelModelDirection.Front });
+        Assert.False(s.Occupied(0, 0, 4));
+        Assert.True(s.Occupied(0, 4, 4));
+        // 둥글기 100인 정육면체 상자 = 구
+        s = Build(new PixelModelPrimitive { Round = 100 });
+        Assert.False(s.Occupied(0, 0, 0));
+        Assert.False(s.Occupied(0, 0, 4));
+        Assert.True(s.Occupied(4, 4, 0));
+
+        // 정다면체: 가운데는 차고 상자 귀퉁이는 비며, 면 수마다 모양이 다름
+        var counts = new HashSet<int>();
+        foreach (int faces in PixelModelPrimitive.SolidFaceCounts)
+        {
+            s = Build(new PixelModelPrimitive { Kind = PixelModelPrimitiveKind.Polyhedron, Faces = faces });
+            Assert.True(s.Occupied(4, 4, 4));
+            Assert.False(s.Occupied(0, 0, 0));
+            counts.Add(s.Count);
+        }
+        Assert.Equal(PixelModelPrimitive.SolidFaceCounts.Length, counts.Count);
+
+        // 앞을 향한 파이프: 가운데 축은 비고 벽은 참
+        s = Build(new PixelModelPrimitive { Kind = PixelModelPrimitiveKind.Pipe, Tube = 50, Direction = PixelModelDirection.Front });
+        Assert.False(s.Occupied(4, 4, 4));
+        Assert.True(s.Occupied(0, 4, 4));
+    }
+
+    [Fact]
+    public void New_shape_surfaces_are_closed_and_match_their_cells()
+    {
+        // 매끈한 겉면의 부피(겉면이 닫혀 있고 바깥을 향해야 맞음)가 칸 수와 비슷함 — 상자는 가로·세로·두께가 모두 다름
+        PixelModelPrimitive[] shapes =
+        [
+            new() { Round = 50 },
+            new() { Kind = PixelModelPrimitiveKind.Pyramid, Sides = 3, Direction = PixelModelDirection.Right },
+            new() { Kind = PixelModelPrimitiveKind.Pyramid, Sides = 6, Top = 40, Direction = PixelModelDirection.Back },
+            new() { Kind = PixelModelPrimitiveKind.Prism, Sides = 5, Direction = PixelModelDirection.Up },
+            new() { Kind = PixelModelPrimitiveKind.Prism, Sides = 4, Round = 100, Direction = PixelModelDirection.Front },
+            new() { Kind = PixelModelPrimitiveKind.Prism, Sides = 6, Round = 40, Direction = PixelModelDirection.Left },
+            new() { Kind = PixelModelPrimitiveKind.Polyhedron, Faces = 4, Direction = PixelModelDirection.Down },
+            new() { Kind = PixelModelPrimitiveKind.Polyhedron, Faces = 8 },
+            new() { Kind = PixelModelPrimitiveKind.Polyhedron, Faces = 12, Direction = PixelModelDirection.Front },
+            new() { Kind = PixelModelPrimitiveKind.Polyhedron, Faces = 20 },
+            new() { Kind = PixelModelPrimitiveKind.Capsule, Direction = PixelModelDirection.Up },
+            new() { Kind = PixelModelPrimitiveKind.Pipe, Tube = 50, Direction = PixelModelDirection.Front },
+        ];
+        foreach (var shape in shapes)
+        {
+            var model = new PixelModel(new PixelImage(24, 30), 16);
+            model.Primitives.Add(shape with { X = 2, Y = 1, Width = 20, Height = 28, Z = 1, Thickness = 14, Color = Blue });
+            var solid = model.Build();
+            var mesh = solid.Mesh().Primitives[1];
+            double volume = 0;
+            for (int i = 0; i < mesh.Indices.Length; i += 3)
+            {
+                Vector3 a = mesh.Positions[mesh.Indices[i]], b = mesh.Positions[mesh.Indices[i + 1]], c = mesh.Positions[mesh.Indices[i + 2]];
+                volume += Vector3.Dot(a, Vector3.Cross(b, c)) / 6.0;
+            }
+            double ratio = volume / solid.Count;
+            Assert.True(ratio is > 0.9 and < 1.1, $"{shape.Kind} sides {shape.Sides} faces {shape.Faces}: surface volume {volume:F0}, cells {solid.Count}");
+        }
+    }
+
+    [Fact]
     public void Primitives_survive_file_round_trip_clone_and_front_resize()
     {
         var model = new PixelModel(Arch(), 5);
         var cone = new PixelModelPrimitive
         {
             Kind = PixelModelPrimitiveKind.Cone, X = 1, Y = 2, Width = 4, Height = 3, Z = 1, Thickness = 3,
-            Direction = PixelModelDirection.Left, Top = 25, Tube = 60, Color = Green,
+            Direction = PixelModelDirection.Left, Top = 25, Tube = 60, Sides = 7, Round = 30, Faces = 12, Color = Green,
         };
         model.Primitives.Add(cone);
         Assert.Equal(cone, model.Clone().Primitives.Single());

@@ -60,6 +60,58 @@ public class Model3DLayerTests
     private static Color32[] Pixels(SpriteProject p, Layer layer, int frame) => p.GetCel(layer, p.Frames[frame])!.Pixels.ToArray();
 
     [Fact]
+    public void Layers_copied_from_another_document_paste_as_new_layers()
+    {
+        using var tmp = new TempDir();
+        var (src, model) = ProjectWithBox(BoxModel(tmp));
+        src.SetModelTransform(model, 1, Turned);
+        var paint = src.AddLayer(name: "paint");
+        var dot = new PixelImage(48, 48);
+        dot.Set(3, 4, new Color32(10, 20, 30, 255));
+        src.PlaceCel(src.IndexOf(paint), 0, dot);
+        var clip = src.CopyCelBlock([src.IndexOf(model), src.IndexOf(paint)], [0, 1], sourceLayers: [model, paint]);
+
+        // 다른 문서(크기·프레임 수 다름): 덮어쓰지 않고 새 레이어 둘, 3D 레이어는 3D 그대로(모델·변형·그림)
+        var dst = new SpriteProject(64, 64);
+        var first = dst.Layers[0];
+        Assert.Null(dst.ClipLayers(clip));
+        var made = dst.PasteLayerCopies("paste", clip, 1)!;
+        Assert.Equal(3, dst.Layers.Count);
+        Assert.Same(first, dst.Layers[0]);
+        Assert.Equal(2, dst.Frames.Count);
+        var pastedModel = made.Single(l => l.IsModel);
+        Assert.Same(model.Model, pastedModel.Model);
+        Assert.Equal(model.PartSize, pastedModel.PartSize);
+        Assert.Equal(Turned, dst.GetModelTransform(pastedModel, 1));
+        Assert.Equal(Pixels(src, model, 1), Pixels(dst, pastedModel, 1));
+        var pastedPaint = made.Single(l => l.Name == "paint");
+        Assert.Equal(new Color32(10, 20, 30, 255), dst.GetCel(pastedPaint, dst.Frames[0])!.Get(3, 4));
+        Assert.True(dst.IsCelEmpty(0, 0));
+
+        dst.Undo();
+        Assert.Single(dst.Layers);
+        Assert.Single(dst.Frames);
+    }
+
+    [Fact]
+    public void Layers_copied_as_images_only_paste_as_one_plain_canvas_layer()
+    {
+        using var tmp = new TempDir();
+        var (src, model) = ProjectWithBox(BoxModel(tmp));
+        var clip = src.CopyCelBlock([src.IndexOf(model)], [0, 1], links: false, sourceLayers: [model]);
+        var canvas = src.Flatten(0);
+
+        // 같은 문서에서도 3D 레이어 복제가 아닌 캔버스 크기 일반 레이어 하나(보이는 그대로의 그림)
+        Assert.Null(src.ClipLayers(clip));
+        var made = src.PasteLayerCopies("paste", clip, src.Layers.Count)!;
+        var pasted = Assert.Single(made);
+        Assert.False(pasted.IsModel);
+        Assert.False(pasted.IsPart);
+        Assert.Equal(src.Size, src.GetCel(pasted, src.Frames[0])!.Size);
+        Assert.Equal(canvas.Pixels.ToArray(), src.GetCel(pasted, src.Frames[0])!.Pixels.ToArray());
+    }
+
+    [Fact]
     public void Pasting_a_3d_cel_into_another_frame_copies_its_pose()
     {
         using var tmp = new TempDir();

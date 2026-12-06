@@ -26,6 +26,9 @@ public sealed class GeminiProvider : AiProvider
     /// <summary>로그인 명령이 따로 없다: 인자 없이 띄운 대화형 <c>gemini</c>가 처음에 인증 방식을 묻는다.</summary>
     public override IReadOnlyList<string> LoginArgs { get; } = [];
     public override bool LoginTakesCode => false;
+    /// <summary>Gemini CLI는 이 변수의 키로 Gemini API를 쓴다(시스템 설정에서 인증 방식도 API 키로 정함 — <see cref="GeminiConfig.WriteSystemSettings"/>).</summary>
+    public override string? ApiKeyVariable => "GEMINI_API_KEY";
+    public override string? ApiKeyUrl => "https://aistudio.google.com/apikey";
     public override bool SupportsHiddenLogin => false;
     public override IReadOnlyList<string>? LogoutArgs => null;
     public override string PathExample => UiStrings.Gemini_PathExample;
@@ -46,7 +49,7 @@ public sealed class GeminiProvider : AiProvider
     public override void SetModel(AppSettings settings, string? model) => settings.GeminiModel = model;
 
     public override Task<AuthStatus> GetAuthStatusAsync(string path, CancellationToken cancellationToken = default)
-        => Task.FromResult(GeminiConfig.Auth());
+        => Task.FromResult(ApiKeyStatus ?? GeminiConfig.Auth());
 
     public override IReadOnlyList<ModelChoice> Models(AppSettings settings)
     {
@@ -177,11 +180,14 @@ internal static class GeminiConfig
             },
             ["mcp"] = new JsonObject { ["allowed"] = new JsonArray(McpServer.ServerName) },
             ["tools"] = new JsonObject { ["core"] = webSearch ? new JsonArray("google_web_search", "web_fetch") : new JsonArray("read_file") },
-            ["security"] = new JsonObject { ["folderTrust"] = new JsonObject { ["enabled"] = false } },
+            ["security"] = AiProvider.Gemini.ApiKey is null
+                ? new JsonObject { ["folderTrust"] = new JsonObject { ["enabled"] = false } }
+                // Chickxel에 넣은 API 키로 쓰면 사용자 설정의 인증 방식(Google 로그인 등) 대신 API 키를 쓰게 한다
+                : new JsonObject { ["folderTrust"] = new JsonObject { ["enabled"] = false }, ["auth"] = new JsonObject { ["selectedType"] = "gemini-api-key" } },
             ["context"] = new JsonObject { ["fileName"] = "CHICKXEL-NO-CONTEXT.md" },
         };
         Directory.CreateDirectory(TempFolder);
-        var file = Path.Combine(TempFolder, webSearch ? "system-settings-web.json" : "system-settings.json");
+        var file = Path.Combine(TempFolder, (webSearch ? "system-settings-web" : "system-settings") + (AiProvider.Gemini.ApiKey is null ? "" : "-key") + ".json");
         // 다른 세션이 읽는 중일 수 있으므로 새 파일에 쓴 뒤 바꿔 넣는다(내용은 같은 서버면 늘 같음).
         var temp = file + "." + Guid.NewGuid().ToString("N") + ".tmp";
         File.WriteAllText(temp, settings.ToJsonString(), new UTF8Encoding(false));
@@ -348,6 +354,7 @@ public sealed class GeminiSession : IChatSession
         psi.Environment["GEMINI_SYSTEM_MD"] = _promptFile;
         psi.Environment[GeminiConfig.TokenVariable] = _mcp.TokenFor(_scope);
         psi.Environment["NO_COLOR"] = "1";
+        AiProvider.Gemini.ApplyApiKey(psi);
         var p = new Process { StartInfo = psi };
         var stderr = new StringBuilder();
         _mcpSince = _mcp.Counters;

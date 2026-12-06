@@ -40,7 +40,7 @@ internal static class AiStatusProbe
     internal static string Fingerprint(AppSettings settings)
     {
         var text = new StringBuilder();
-        foreach (var provider in AiProvider.All)
+        foreach (var provider in AiProvider.Clis)
             text.Append('|').Append(provider.Id).Append('|').Append(provider.GetPathOverride(settings)).Append('|').Append(provider.Locate(settings));
         return Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(text.ToString())));
     }

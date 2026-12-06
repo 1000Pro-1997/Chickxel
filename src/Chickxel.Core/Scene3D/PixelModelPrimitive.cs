@@ -17,10 +17,18 @@ public enum PixelModelPrimitiveKind
     Cylinder,
     /// <summary>원뿔(꼭짓점이 <see cref="PixelModelPrimitive.Direction"/> 쪽, <see cref="PixelModelPrimitive.Top"/>이 0보다 크면 잘린 원뿔).</summary>
     Cone,
-    /// <summary>사각뿔(꼭짓점이 <see cref="PixelModelPrimitive.Direction"/> 쪽, <see cref="PixelModelPrimitive.Top"/>이 0보다 크면 잘린 사각뿔).</summary>
+    /// <summary>각뿔(바닥 변 수 = <see cref="PixelModelPrimitive.Sides"/>, 꼭짓점이 <see cref="PixelModelPrimitive.Direction"/> 쪽, <see cref="PixelModelPrimitive.Top"/>이 0보다 크면 잘린 각뿔).</summary>
     Pyramid,
     /// <summary>도넛(구멍이 <see cref="PixelModelPrimitive.Direction"/> 축을 따라 뚫림, 관 굵기 = <see cref="PixelModelPrimitive.Tube"/>).</summary>
     Torus,
+    /// <summary>각기둥(바닥 변 수 = <see cref="PixelModelPrimitive.Sides"/>, 축 = <see cref="PixelModelPrimitive.Direction"/>, 옆 모서리 둥글기 = <see cref="PixelModelPrimitive.Round"/>).</summary>
+    Prism,
+    /// <summary>정다면체(면 수 = <see cref="PixelModelPrimitive.Faces"/>, 상자를 꽉 채움 — 정사면체는 꼭짓점이 <see cref="PixelModelPrimitive.Direction"/> 쪽).</summary>
+    Polyhedron,
+    /// <summary>캡슐(축 = <see cref="PixelModelPrimitive.Direction"/>, 양 끝이 반구).</summary>
+    Capsule,
+    /// <summary>파이프(속이 빈 원기둥, 축 = <see cref="PixelModelPrimitive.Direction"/>, 벽 굵기 = <see cref="PixelModelPrimitive.Tube"/>).</summary>
+    Pipe,
 }
 
 /// <summary>3D 도형의 방향(원뿔 꼭짓점·반구 돔이 향하는 쪽, 원기둥·도넛의 축). 앞 = 보는 사람 쪽(정면).</summary>
@@ -51,10 +59,16 @@ public sealed partial record PixelModelPrimitive
     /// <summary>도형 상자의 앞뒤 두께(칸 수).</summary>
     public int Thickness { get; init; } = 1;
     public PixelModelDirection Direction { get; init; }
-    /// <summary>원뿔·사각뿔 끝면 크기(바닥 대비 %, 0 = 뾰족).</summary>
+    /// <summary>원뿔·각뿔 끝면 크기(바닥 대비 %, 0 = 뾰족).</summary>
     public int Top { get; init; }
-    /// <summary>도넛 관 굵기(바깥 반지름 대비 %, 10~100).</summary>
+    /// <summary>도넛 관 굵기(바깥 반지름 대비 %, 10~100), 파이프 벽 굵기(반지름 대비 %, 100 = 구멍 없음).</summary>
     public int Tube { get; init; } = 40;
+    /// <summary>각기둥·각뿔 바닥 변 수(<see cref="MinSides"/>~<see cref="MaxSides"/>).</summary>
+    public int Sides { get; init; } = 4;
+    /// <summary>상자·각기둥 모서리 둥글기(%, 0 = 각짐 — 상자는 모든 모서리, 각기둥은 옆 모서리).</summary>
+    public int Round { get; init; }
+    /// <summary>정다면체 면 수(<see cref="SolidFaceCounts"/> 가운데 하나).</summary>
+    public int Faces { get; init; } = 20;
     public Color32 Color { get; init; }
     /// <summary>
     /// 정면에서 비춰 칠한 그림(도형 상자 크기 — 투명한 칸은 <see cref="Color"/>, 없으면 null). 정면 캔버스에서 도형 칸을 칠하면 여기 들어가고,
@@ -123,6 +137,7 @@ public sealed partial record PixelModelPrimitive
         // 축 위 자리 0(바닥)~1(끝)
         double t = (a + 1) / 2;
         double taper = 1 - t * (1 - Math.Clamp(Top, 0, 100) / 100.0);
+        var (hp, hq, ha) = LocalHalf();
         switch (Kind)
         {
             case PixelModelPrimitiveKind.Sphere:
@@ -134,15 +149,43 @@ public sealed partial record PixelModelPrimitive
             case PixelModelPrimitiveKind.Cone:
                 return p * p + q * q <= taper * taper;
             case PixelModelPrimitiveKind.Pyramid:
-                return Math.Max(Math.Abs(p), Math.Abs(q)) <= taper;
+                return taper > 0 ? InPolygon(Polygon(Sides), p / taper, q / taper) : p == 0 && q == 0;
             case PixelModelPrimitiveKind.Torus:
             {
                 // 관 반지름 r(바깥 반지름 1 기준), 고리 반지름 1 − r. 축 방향은 상자 두께가 관 지름에 꼭 맞게 늘림.
                 double r = Math.Clamp(Tube, 10, 100) / 200.0, ring = Math.Sqrt(p * p + q * q) - (1 - r);
                 return ring * ring + a * a * r * r <= r * r;
             }
-            default:
+            case PixelModelPrimitiveKind.Prism:
+                return InRoundedPolygon(Sides, hp, hq, Round, p * hp, q * hq);
+            case PixelModelPrimitiveKind.Polyhedron:
+            {
+                var solid = Solid(Faces);
+                for (int i = 0; i < solid.Normals.Length; i++)
+                {
+                    var n = solid.Normals[i];
+                    if (n.X * p + n.Y * q + n.Z * a > solid.Offsets[i] + 1e-5) return false;
+                }
                 return true;
+            }
+            case PixelModelPrimitiveKind.Capsule:
+            {
+                double c = CapsuleCap(hp, hq, ha), e = Math.Max(Math.Abs(a) - (1 - c), 0) / c;
+                return p * p + q * q + e * e <= 1;
+            }
+            case PixelModelPrimitiveKind.Pipe:
+            {
+                double rr = p * p + q * q, inner = PipeInner;
+                return rr <= 1 && rr >= inner * inner;
+            }
+            default:
+            {
+                if (Round <= 0) return true;
+                // 둥근 상자: 반지름만큼 줄인 상자에서 반지름 안의 점(실제 길이로)
+                float r = BoxRadius(hp, hq, ha);
+                double dp = Math.Max(Math.Abs(p) * hp - (hp - r), 0), dq = Math.Max(Math.Abs(q) * hq - (hq - r), 0), da = Math.Max(Math.Abs(a) * ha - (ha - r), 0);
+                return dp * dp + dq * dq + da * da <= (double)r * r;
+            }
         }
     }
 
@@ -237,7 +280,19 @@ public sealed partial record PixelModelPrimitive
             Tri(i0, i2, i3);
         }
         static Vector3 V(double p, double q, double a) => new((float)p, (float)q, (float)a);
-        // 원뿔·사각뿔 끝면 크기(바닥 대비, 0 = 뾰족)
+        // 실제 길이(칸)로 만든 도형 좌표 점·법선을 정규 좌표로(둥글기처럼 늘이면 안 되는 모양)
+        var (hp, hq, ha) = LocalHalf();
+        int VertexReal(Vector3 p, Vector3 n) => Vertex(new Vector3(p.X / hp, p.Y / hq, p.Z / ha), new Vector3(n.X * hp, n.Y * hq, n.Z * ha));
+        // 볼록 다각형 판(꼭짓점 차례대로, 한 법선 — 가운데에서 부채꼴)
+        void Fan(Vector3[] pts, Vector3 n)
+        {
+            var mid = Vector3.Zero;
+            foreach (var p in pts) mid += p;
+            int m = Vertex(mid / pts.Length, n), first = pos.Count;
+            foreach (var p in pts) Vertex(p, n);
+            for (int i = 0; i < pts.Length; i++) Tri(m, first + i, first + (i + 1) % pts.Length);
+        }
+        // 원뿔·각뿔 끝면 크기(바닥 대비, 0 = 뾰족)
         double tip = Math.Clamp(Top, 0, 100) / 100.0;
 
         switch (Kind)
@@ -280,15 +335,19 @@ public sealed partial record PixelModelPrimitive
                 break;
             case PixelModelPrimitiveKind.Pyramid:
             {
-                float k = (float)tip, slope = (1 - k) / 2;
-                Vector3 B(float p, float q) => new(p, q, -1);
-                Vector3 T(float p, float q) => new(p * k, q * k, 1);
-                Quad(B(1, -1), B(1, 1), T(1, 1), T(1, -1), new Vector3(1, 0, slope));
-                Quad(B(-1, 1), B(-1, -1), T(-1, -1), T(-1, 1), new Vector3(-1, 0, slope));
-                Quad(B(1, 1), B(-1, 1), T(-1, 1), T(1, 1), new Vector3(0, 1, slope));
-                Quad(B(-1, -1), B(1, -1), T(1, -1), T(-1, -1), new Vector3(0, -1, slope));
-                Quad(B(-1, -1), B(-1, 1), B(1, 1), B(1, -1), new Vector3(0, 0, -1));
-                if (k > 0) Quad(T(-1, -1), T(1, -1), T(1, 1), T(-1, 1), new Vector3(0, 0, 1));
+                var poly = Polygon(Sides);
+                float k = (float)tip;
+                Vector3 B(Vector2 c) => new(c.X, c.Y, -1);
+                Vector3 T(Vector2 c) => new(c.X * k, c.Y * k, 1);
+                for (int i = 0; i < poly.Length; i++)
+                {
+                    Vector2 c0 = poly[i], c1 = poly[(i + 1) % poly.Length];
+                    var n = Vector3.Normalize(Vector3.Cross(B(c1) - B(c0), T(c0) - B(c0)));
+                    if (n.X * (c0.X + c1.X) + n.Y * (c0.Y + c1.Y) < 0) n = -n;
+                    Quad(B(c0), B(c1), T(c1), T(c0), n);
+                }
+                Fan([.. poly.Select(B)], new Vector3(0, 0, -1));
+                if (k > 0) Fan([.. poly.Select(T)], new Vector3(0, 0, 1));
                 break;
             }
             case PixelModelPrimitiveKind.Torus:
@@ -302,7 +361,134 @@ public sealed partial record PixelModelPrimitive
                 });
                 break;
             }
+            case PixelModelPrimitiveKind.Prism:
+            {
+                int n = Polygon(Sides).Length;
+                var corners = new Vector2[n];
+                var edgeNormals = new Vector2[n];
+                float rr = InsetPolygon(Sides, hp, hq, Round, corners, edgeNormals);
+                // 둘레(실제 길이): 꼭짓점마다 앞 변 법선 → 뒤 변 법선으로 도는 호(둥글기 0이면 같은 자리 두 점)
+                int arc = rr > 0 ? Math.Max(2, seg / n) : 1;
+                var ring = new List<(Vector2 P, Vector2 N)>(n * (arc + 1));
+                for (int i = 0; i < n; i++)
+                {
+                    Vector2 from = edgeNormals[(i + n - 1) % n], to = edgeNormals[i];
+                    double a0 = Math.Atan2(from.Y, from.X), a1 = Math.Atan2(to.Y, to.X);
+                    if (a1 < a0) a1 += 2 * Math.PI;
+                    for (int k = 0; k <= arc; k++)
+                    {
+                        double f = a0 + (a1 - a0) * k / arc;
+                        var dir = new Vector2((float)Math.Cos(f), (float)Math.Sin(f));
+                        ring.Add((corners[i] + rr * dir, dir));
+                    }
+                }
+                for (int i = 0; i < ring.Count; i++)
+                {
+                    var (p0, n0) = ring[i];
+                    var (p1, n1) = ring[(i + 1) % ring.Count];
+                    if (Vector2.DistanceSquared(p0, p1) < 1e-10f) continue;
+                    int i0 = VertexReal(new(p0, -ha), new(n0, 0)), i1 = VertexReal(new(p1, -ha), new(n1, 0));
+                    int i2 = VertexReal(new(p1, ha), new(n1, 0)), i3 = VertexReal(new(p0, ha), new(n0, 0));
+                    Tri(i0, i1, i2);
+                    Tri(i0, i2, i3);
+                }
+                foreach (float side in new[] { -1f, 1f })
+                {
+                    int mid = VertexReal(new(0, 0, side * ha), new(0, 0, side)), first = pos.Count;
+                    foreach (var (p, _) in ring) VertexReal(new(p, side * ha), new(0, 0, side));
+                    for (int i = 0; i < ring.Count; i++) Tri(mid, first + i, first + (i + 1) % ring.Count);
+                }
+                break;
+            }
+            case PixelModelPrimitiveKind.Polyhedron:
+            {
+                var solid = Solid(Faces);
+                for (int i = 0; i < solid.Faces.Length; i++) Fan(solid.Faces[i], solid.Normals[i]);
+                break;
+            }
+            case PixelModelPrimitiveKind.Capsule:
+            {
+                // 끝 반구는 축 방향 높이 c(정규 좌표)로 늘인 반구라 법선의 a 성분은 1/c배
+                double c = CapsuleCap(hp, hq, ha), body = 1 - c;
+                foreach (int side in new[] { 1, -1 })
+                    Surface(seg, Math.Max(4, seg / 4), (s, t) =>
+                    {
+                        double f = s * 2 * Math.PI, th = t * Math.PI / 2, r = Math.Sin(th), h = Math.Cos(th) * side;
+                        return (V(r * Math.Cos(f), r * Math.Sin(f), side * body + c * h), V(r * Math.Cos(f), r * Math.Sin(f), h / c));
+                    });
+                if (body > 0)
+                    Surface(seg, 1, (s, t) =>
+                    {
+                        double f = s * 2 * Math.PI;
+                        return (V(Math.Cos(f), Math.Sin(f), body * (2 * t - 1)), V(Math.Cos(f), Math.Sin(f), 0));
+                    });
+                break;
+            }
+            case PixelModelPrimitiveKind.Pipe:
+            {
+                double inner = PipeInner;
+                Surface(seg, 1, (s, t) =>
+                {
+                    double f = s * 2 * Math.PI;
+                    return (V(Math.Cos(f), Math.Sin(f), 2 * t - 1), V(Math.Cos(f), Math.Sin(f), 0));
+                });
+                if (inner <= 0)
+                {
+                    Disk(-1, 1, -1);
+                    Disk(1, 1, 1);
+                    break;
+                }
+                // 안쪽 벽(법선은 축 쪽)과 양 끝 고리
+                Surface(seg, 1, (s, t) =>
+                {
+                    double f = s * 2 * Math.PI;
+                    return (V(inner * Math.Cos(f), inner * Math.Sin(f), 2 * t - 1), V(-Math.Cos(f), -Math.Sin(f), 0));
+                });
+                foreach (int side in new[] { -1, 1 })
+                    Surface(seg, 1, (s, t) =>
+                    {
+                        double f = s * 2 * Math.PI, r = inner + (1 - inner) * t;
+                        return (V(r * Math.Cos(f), r * Math.Sin(f), side), V(0, 0, side));
+                    });
+                break;
+            }
             default:
+            {
+                float r = BoxRadius(hp, hq, ha);
+                if (r > 0)
+                {
+                    // 둥근 상자: 구를 여덟 조각으로 나눠 줄인 상자의 여덟 꼭짓점에 붙이고, 조각 사이 이음매 줄이 평평한 면·둥근 모서리가 된다
+                    float ep = hp - r, eq = hq - r, ea = ha - r;
+                    int k = Math.Max(2, seg / 8), cols = 4 * (k + 1), rows = 2 * (k + 1), start = pos.Count;
+                    for (int row = 0; row < rows; row++)
+                    {
+                        int hemi = row / (k + 1);
+                        double th = (hemi + (double)(row % (k + 1)) / k) * Math.PI / 2;
+                        float sa = hemi == 0 ? 1 : -1;
+                        for (int col = 0; col < cols; col++)
+                        {
+                            int part = col / (k + 1);
+                            double f = (part + (double)(col % (k + 1)) / k) * Math.PI / 2;
+                            float sp = part is 0 or 3 ? 1 : -1, sq = part < 2 ? 1 : -1;
+                            var d = V(Math.Sin(th) * Math.Cos(f), Math.Sin(th) * Math.Sin(f), Math.Cos(th));
+                            VertexReal(new Vector3(sp * ep, sq * eq, sa * ea) + r * d, d);
+                        }
+                    }
+                    for (int row = 0; row + 1 < rows; row++)
+                        for (int col = 0; col < cols; col++)
+                        {
+                            int a0 = start + row * cols + col, b0 = start + row * cols + (col + 1) % cols;
+                            Tri(a0, b0, b0 + cols);
+                            Tri(a0, b0 + cols, a0 + cols);
+                        }
+                    // 위·아래 평평한 면(극점 네 자리)
+                    foreach (float side in new[] { -1f, 1f })
+                    {
+                        Vector3 P(float x, float y) => new(x * ep / hp, y * eq / hq, side);
+                        Quad(P(1, 1), P(-1, 1), P(-1, -1), P(1, -1), new Vector3(0, 0, side));
+                    }
+                    break;
+                }
                 Quad(V(1, -1, -1), V(1, 1, -1), V(1, 1, 1), V(1, -1, 1), V(1, 0, 0));
                 Quad(V(-1, 1, -1), V(-1, -1, -1), V(-1, -1, 1), V(-1, 1, 1), V(-1, 0, 0));
                 Quad(V(1, 1, -1), V(-1, 1, -1), V(-1, 1, 1), V(1, 1, 1), V(0, 1, 0));
@@ -310,6 +496,7 @@ public sealed partial record PixelModelPrimitive
                 Quad(V(-1, -1, -1), V(-1, 1, -1), V(1, 1, -1), V(1, -1, -1), V(0, 0, -1));
                 Quad(V(-1, -1, 1), V(1, -1, 1), V(1, 1, 1), V(-1, 1, 1), V(0, 0, 1));
                 break;
+            }
         }
     }
 

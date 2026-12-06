@@ -10,6 +10,9 @@ public interface IAiHost
     /// <summary>새 파일을 만들 폴더(파일 브라우저의 현재 폴더, 없으면 null).</summary>
     string? CurrentFolder { get; }
 
+    /// <summary>사용자가 애니메이션 탭(키프레임 무대)을 보고 있는지 — 채팅이 "애니메이션 만들어 줘"를 무대 키프레임으로 알아듣게 메시지 앞에 알린다.</summary>
+    bool AnimationTabShown { get; }
+
     /// <summary>파일 브라우저에 연 맨 위 폴더(없으면 null) — 폴더 그림 도구(<c>list_folder_images</c>)가 이 아래만 읽는다.</summary>
     string? RootFolder { get; }
 

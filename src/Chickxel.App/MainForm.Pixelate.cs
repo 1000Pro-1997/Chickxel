@@ -160,13 +160,14 @@ public sealed partial class MainForm : IPixelateHost
     /// <summary>
     /// 정리한 프레임을 넣는다: 열린 문서의 새 레이어(ImageDrop — 실행취소 한 단계, 프레임이 모자라면 더함, 캔버스 밖 픽셀은 캔버스 밖 그림으로 남음) 또는
     /// 새 탭의 새 문서(결과 크기). <paramref name="growCanvas"/>면 열린 문서의 캔버스를 결과 크기까지 가운데 기준으로 늘린 뒤 넣는다(같은 실행취소 단계).
-    /// <paramref name="interactive"/>면(창의 적용) 새 레이어로 넣은 뒤 변형 모드로 들어간다(AI 도구는 그대로 둠).
+    /// <paramref name="interactive"/>면(창의 적용·AI 채팅의 새 레이어로 넣기) 그리기 화면으로 바꾸고, 새 레이어로 넣은 뒤 변형 모드로 들어간다(AI 도구는 그대로 둠).
     /// </summary>
     private bool InsertPixelated(string name, IReadOnlyList<PixelImage> frames, int durationMs, bool newDocument, bool interactive, out string message,
         bool growCanvas = false)
     {
         message = "";
         if (frames.Count == 0) return false;
+        if (interactive && _workspace != Workspace.Draw) ShowWorkspace(Workspace.Draw);
         var size = frames[0].Size;
         if (!newDocument && _ctx.Project is { } p && !_ctx.IsCanvasResizing)
         {

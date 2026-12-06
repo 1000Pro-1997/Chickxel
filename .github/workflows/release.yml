@@ -79,6 +79,9 @@ jobs:
           fr|Français
           ru|Русский
           tr|Türkçe
+          id|Bahasa Indonesia
+          vi|Tiếng Việt
+          th|ไทย
           LANGS
           if [ -s dist/RELEASE_NOTES.md ]; then NOTES=(--notes-file dist/RELEASE_NOTES.md); else NOTES=(--generate-notes); fi
           gh release create "$GITHUB_REF_NAME" dist/*.zip dist/SHA256SUMS.txt CHANGELOG.md CHANGELOG.*.md --title "Chickxel $GITHUB_REF_NAME" "${NOTES[@]}"
@@ -103,3 +106,6 @@ jobs:
       DISCORD_RELEASE_WEBHOOK_FR: ${{ secrets.DISCORD_RELEASE_WEBHOOK_FR }}
       DISCORD_RELEASE_WEBHOOK_RU: ${{ secrets.DISCORD_RELEASE_WEBHOOK_RU }}
       DISCORD_RELEASE_WEBHOOK_TR: ${{ secrets.DISCORD_RELEASE_WEBHOOK_TR }}
+      DISCORD_RELEASE_WEBHOOK_ID: ${{ secrets.DISCORD_RELEASE_WEBHOOK_ID }}
+      DISCORD_RELEASE_WEBHOOK_VI: ${{ secrets.DISCORD_RELEASE_WEBHOOK_VI }}
+      DISCORD_RELEASE_WEBHOOK_TH: ${{ secrets.DISCORD_RELEASE_WEBHOOK_TH }}

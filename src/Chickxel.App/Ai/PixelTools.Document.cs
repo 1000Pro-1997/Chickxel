@@ -58,6 +58,7 @@ public sealed partial class PixelTools
                     o["partY"] = l.PartOffset.Y;
                     if (l.AutoLayout is { } al) o["autoLayout"] = LayoutText(al);
                 }
+                if (l.IsModel) o["model3d"] = true;
                 if (l.Skins.Count > 1)
                 {
                     o["skins"] = Strings(l.Skins.Select(s => s.Name).ToArray());

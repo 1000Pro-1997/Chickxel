@@ -535,14 +535,16 @@ public static class Ui
     /// 메시지 상자(WinForms MessageBox.Show 대신). 창 닫기 단추는 취소(YesNo는 아니요)다.
     /// <paramref name="okText"/>·<paramref name="cancelText"/> = 확인(예)·취소(아니요) 단추 글자를 바꿀 때.
     /// <paramref name="noText"/> = <see cref="MessageButtons.YesNoCancel"/>의 아니요 단추 글자를 바꿀 때.
+    /// <paramref name="enterConfirms"/> = 묻는 상자도 확인(예)에 초점을 둬 Enter로 답하게 할 때(사용자가 그 상자에 따로 시킨 곳만).
     /// </summary>
     public static DialogResult Ask(Visual? owner, string message, string title, MessageButtons buttons, MessageIcon icon = MessageIcon.None,
-        string? okText = null, string? cancelText = null, string? noText = null)
+        string? okText = null, string? cancelText = null, string? noText = null, bool enterConfirms = false)
     {
         var dialog = new MessageDialog(message, title, buttons, icon);
         if (okText is not null) dialog.SetOkText(okText);
         if (cancelText is not null) dialog.SetCancelText(cancelText);
         if (noText is not null) dialog.SetNoText(noText);
+        if (enterConfirms && buttons != MessageButtons.OK) dialog.Opened += (_, _) => dialog.FocusOk();
         return dialog.ShowDialog(owner);
     }
 
@@ -1060,6 +1062,9 @@ internal sealed class MessageDialog : DialogBase
         // 알림(확인 하나)만 확인에 초점을 둬 Enter·Esc로 닫는다. 묻는 상자는 단추에 초점을 두지 않아 Enter로 답하지 않는다.
         if (buttons == MessageButtons.OK) Opened += (_, _) => OkButton.Focus();
     }
+
+    /// <summary>확인(예) 단추에 초점을 둔다 — Enter로 누르게(<see cref="Ui.Ask"/>의 enterConfirms).</summary>
+    public void FocusOk() => OkButton.Focus();
 
     public void SetOkText(string text) => OkButton.Content = text;
 

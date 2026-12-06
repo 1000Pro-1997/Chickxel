@@ -53,7 +53,7 @@ internal sealed class AiStatusDialog : DialogBase
         var serverGroup = Ui.Group(UiStrings.AiStatus_ChickxelConnection, serverRow);
 
         var cards = new StackPanel { Spacing = 4 };
-        foreach (var provider in AiProvider.All)
+        foreach (var provider in AiProvider.Clis)
         {
             var card = new ProviderCard(this, provider);
             _cards[provider.Id] = card;
@@ -82,6 +82,7 @@ internal sealed class AiStatusDialog : DialogBase
 
         _recheck = Ui.Button(VectorIcon.Refresh, UiStrings.AiStatus_Recheck, async (_, _) => await CheckAllAsync()).HelpAt(page, anchor: "Check all again");
         _recheck.HorizontalAlignment = HorizontalAlignment.Left;
+        cards.Children.Add(ApiKeysGroup());
         Body.Children.AddRange([intro, _progress, serverGroup, Ui.ScrollHost(cards), _message, options, note, _recheck]);
 
         OkButton.IsEnabled = false;
@@ -126,7 +127,7 @@ internal sealed class AiStatusDialog : DialogBase
             SetStatus(_serverIcon, _serverText, server.Level,
                 server.Level == AiHealthLevel.Ok ? UiStrings.FormatAiStatus_McpServerReady(tools: server.ToolCount) : UiStrings.FormatAiStatus_Failed(reason: server.Error ?? UiStrings.AiStatus_Unknown));
 
-            foreach (var provider in AiProvider.All)
+            foreach (var provider in AiProvider.Clis)
             {
                 var health = await AiStatusProbe.CheckProviderAsync(provider, _settings, _mcp, _closed.Token);
                 if (_closed.IsCancellationRequested) return;
@@ -213,6 +214,13 @@ internal sealed class AiStatusDialog : DialogBase
         if (_checking || _cards[provider.Id].Path is not { } path) return;
         if (Ui.Ask(this, UiStrings.FormatAiStatus_LogoutConfirm(product: provider.ProductName), UiStrings.AiStatus_Logout,
                 MessageButtons.YesNo, MessageIcon.Question) != DialogResult.Yes) return;
+        // API 키로 쓰는 중이면 로그아웃 = 저장한 키 지우기(CLI 로그인은 그대로)
+        if (provider.ApiKey is not null)
+        {
+            RemoveKey(provider);
+            await CheckAllAsync();
+            return;
+        }
         _checking = true;
         _progress.IsVisible = true;
         _recheck.IsEnabled = false;
@@ -229,6 +237,67 @@ internal sealed class AiStatusDialog : DialogBase
         SetMessage(error is null
             ? UiStrings.FormatAiStatus_LoggedOut(product: provider.ProductName)
             : UiStrings.FormatAiStatus_ActionFailed(reason: error), error is not null);
+    }
+
+    /// <summary>저장한 API 키를 지운다(쓰지 못하면 알림 줄에 오류).</summary>
+    private void RemoveKey(AiProvider provider)
+    {
+        try
+        {
+            AiKeys.Set(provider.Id, null);
+            SetMessage(UiStrings.FormatAiKey_Removed(name: provider.Name));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            SetMessage(UiStrings.FormatAiStatus_ActionFailed(reason: ex.Message), true);
+        }
+    }
+
+    /// <summary>API로 직접 부르는 AI(베타)의 키 상태와 지우기 단추(Ollama는 키 대신 서버 주소).</summary>
+    private Control ApiKeysGroup()
+    {
+        var grid = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto"), RowSpacing = 4, ColumnSpacing = 10 };
+        int row = 0;
+        foreach (var provider in ApiProvider.All)
+        {
+            grid.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+            var name = Ui.Label(provider.Name);
+            name.VerticalAlignment = VerticalAlignment.Center;
+            var state = Ui.Label("");
+            state.VerticalAlignment = VerticalAlignment.Center;
+            state.Foreground = AppTheme.DimTextBrush;
+            Button? remove = null;
+            void Refresh()
+            {
+                state.Text = !provider.NeedsKey ? provider.Locate(_settings) ?? ""
+                    : provider.ApiKey is null ? UiStrings.AiKey_StateNone : UiStrings.AiKey_StateSaved;
+                if (remove is not null) remove.IsEnabled = provider.ApiKey is not null;
+            }
+            if (provider.NeedsKey)
+            {
+                remove = Ui.Button(UiStrings.AiKey_Remove, (_, _) =>
+                {
+                    RemoveKey(provider);
+                    Refresh();
+                });
+                Grid.SetRow(remove, row);
+                Grid.SetColumn(remove, 2);
+                grid.Children.Add(remove);
+            }
+            Refresh();
+            Grid.SetRow(name, row);
+            Grid.SetRow(state, row);
+            Grid.SetColumn(state, 1);
+            grid.Children.Add(name);
+            grid.Children.Add(state);
+            row++;
+        }
+        var stack = new StackPanel { Spacing = 6 };
+        var intro = Ui.Label(UiStrings.AiKey_StatusIntro);
+        intro.TextWrapping = TextWrapping.Wrap;
+        intro.Foreground = AppTheme.DimTextBrush;
+        stack.Children.AddRange([intro, grid]);
+        return Ui.Group(UiStrings.AiKey_StatusGroup, stack);
     }
 
     private void ChangePath(AiProvider provider)
@@ -406,7 +475,7 @@ internal sealed class AiStatusDialog : DialogBase
             _login.IsEnabled = health.Path is not null && health.Auth?.LoggedIn != true;
             _logout.IsEnabled = health.Path is not null && health.Auth?.LoggedIn == true;
             _login.IsVisible = health.Auth?.LoggedIn != true;
-            _logout.IsVisible = health.Auth?.LoggedIn == true && _provider.LogoutArgs is not null;
+            _logout.IsVisible = health.Auth?.LoggedIn == true && (_provider.LogoutArgs is not null || _provider.ApiKey is not null);
         }
     }
 }

@@ -4,10 +4,17 @@ namespace Chickxel.Core.Model;
 /// 타임라인에서 복사한 셀/프레임(<see cref="SpriteProject.CopyFrames"/>·<see cref="SpriteProject.CopyCelBlock"/>). <see cref="WholeFrames"/>면 프레임 전체
 /// (모든 레이어 셀 사본 + 길이, <see cref="Frames"/>), 아니면 고른 행 × 프레임 묶음(<see cref="Rows"/> = 행마다(위→아래) 프레임별 셀 사본
 /// (<see cref="SpriteProject.CopyCels"/> — 링크째 복사했으면 링크 묶음도 담겨 붙일 때 묶음을 지킨다), 붙일 때 클릭한 셀이 왼쪽 위).
-/// 레이어 선택을 복사했으면 <see cref="SourceLayers"/> = 그 레이어들(붙이면 같은 프로젝트에 남아 있는 한 새 레이어로 복제 — <see cref="SpriteProject.ClipLayers"/>).
+/// 레이어 선택을 복사했으면 <see cref="SourceLayers"/> = 그 레이어들(붙이면 같은 프로젝트에 남아 있는 한 새 레이어로 복제 — <see cref="SpriteProject.ClipLayers"/>),
+/// <see cref="LayerCopies"/> = 그 레이어 덩어리(자손째)의 모든 프레임 셀 사본(다른 문서에 붙이면 이것으로 새 레이어를 만듦 — <see cref="SpriteProject.PasteLayerCopies"/>).
 /// </summary>
 public sealed record CelClip(bool WholeFrames, int FrameCount, IReadOnlyList<IReadOnlyDictionary<Layer, CelCopy>> Frames, IReadOnlyList<int> Durations,
-    IReadOnlyList<CelCopy?[]> Rows, IReadOnlyList<Layer>? SourceLayers = null);
+    IReadOnlyList<CelCopy?[]> Rows, IReadOnlyList<Layer>? SourceLayers = null, IReadOnlyList<LayerCopy>? LayerCopies = null);
+
+/// <summary>
+/// 통째로 복사한 레이어 하나: 원래 레이어(설정을 본뜸), 같은 복사본 목록 안의 부모 차례(-1 = 덩어리 맨 위), 프레임 차례대로 셀 사본(지금 스킨),
+/// 타일맵이면 그 레이어가 쓰는 타일셋. <see cref="Flat"/>이면 이미지만 복사한 것(덩어리를 보이는 그대로 합친 캔버스 크기 그림 — 붙이면 일반 레이어 하나).
+/// </summary>
+public sealed record LayerCopy(Layer Source, int Parent, CelCopy?[] Cels, IReadOnlyList<Tiles.Tileset> Tilesets, bool Flat = false);
 
 // 타임라인 셀 묶음(행 × 프레임) 옮기기·복사·붙여넣기와 프레임·레이어 붙여넣기 규칙. 행은 레이어 번호(위→아래), 놓을 자리는 보이는 행 목록의 차례.
 public sealed partial class SpriteProject
@@ -67,11 +74,103 @@ public sealed partial class SpriteProject
     /// <paramref name="sourceLayers"/> = 레이어 통째 복사면 그 레이어들(붙일 때 새 레이어로 복제).
     /// </summary>
     public CelClip CopyCelBlock(IReadOnlyList<int> rowLayers, IReadOnlyList<int> frames, bool links = true, IReadOnlyList<Layer>? sourceLayers = null)
-        => new(false, frames.Count, [], [.. frames.Select(f => _frames[f].DurationMs)], CopyCelRows(rowLayers, frames, links), sourceLayers);
+        => new(false, frames.Count, [], [.. frames.Select(f => _frames[f].DurationMs)], CopyCelRows(rowLayers, frames, links), sourceLayers,
+            sourceLayers is { Count: > 0 } ? CopyLayerBlocks(sourceLayers, links) : null);
+
+    /// <summary>
+    /// 레이어 덩어리들(자손째, 목록 순서)을 모든 프레임 셀까지 담는다(<see cref="LayerCopy"/>). <paramref name="links"/>가 아니면(이미지만 복사)
+    /// 덩어리마다 프레임별로 보이는 그대로 합친 캔버스 크기 그림 하나(3D·자리 있는 레이어도 따로 크기 없는 일반 그림으로).
+    /// </summary>
+    private List<LayerCopy> CopyLayerBlocks(IReadOnlyList<Layer> sources, bool links)
+    {
+        var frames = Enumerable.Range(0, _frames.Count).ToList();
+        var list = new List<LayerCopy>();
+        foreach (var top in sources)
+        {
+            if (!links)
+            {
+                var include = SubtreeOf(top).ToHashSet(ReferenceEqualityComparer.Instance);
+                var flat = new CelCopy?[_frames.Count];
+                for (int f = 0; f < flat.Length; f++)
+                {
+                    var image = new PixelImage(_width, _height);
+                    FlattenInto(image, f, layerFilter: include.Contains);
+                    if (!image.IsRegionEmpty(new System.Drawing.Rectangle(0, 0, _width, _height))) flat[f] = new CelCopy(image, null, -1, null);
+                }
+                list.Add(new LayerCopy(top, -1, flat, [], Flat: true));
+                continue;
+            }
+            var block = SubtreeOf(top);
+            int first = list.Count;
+            foreach (var layer in block)
+            {
+                int parent = ReferenceEquals(layer, top) || layer.Parent is null ? -1 : first + IndexOfReference(block, layer.Parent);
+                var tilesets = layer.Tiles is { } tiles ? tiles.TilesetKeys.Where(_tilesets.ContainsKey).Select(k => _tilesets[k]).ToList() : [];
+                list.Add(new LayerCopy(layer, parent, CopyCels(layer, frames, links), tilesets));
+            }
+        }
+        return list;
+    }
+
+    /// <summary>
+    /// 다른 문서에서 통째로 복사한 레이어(<see cref="CelClip.LayerCopies"/>)를 새 레이어로 붙인다(실행취소 한 단계): <paramref name="index"/> 자리
+    /// (덩어리 안이면 그 최상위 레이어 위)에 최상위로, 자식째·설정(종류·크기·자리·효과·3D 모델·타일맵)째, 이름은 겹치지 않게. 셀은 프레임 차례 그대로
+    /// (모자라는 프레임은 붙임, 일반 레이어는 복사한 문서의 캔버스 좌표 그대로 — <see cref="PasteCels"/>). 3D 레이어는 이 문서의 남는 프레임에도 마지막 프레임 모습을 둔다.
+    /// 이미지만 복사한 것(<see cref="LayerCopy.Flat"/>)은 같은 문서여도 이렇게 붙고, 덩어리마다 그 그림의 일반 레이어 하나가 된다.
+    /// 만든 덩어리 맨 위 레이어들을 돌려준다(복사본이 없으면 null).
+    /// </summary>
+    public List<Layer>? PasteLayerCopies(string label, CelClip clip, int index)
+    {
+        if (clip.LayerCopies is not { Count: > 0 } items) return null;
+        var made = new List<Layer>(items.Count);
+        var tops = new List<Layer>();
+        Edit(label, ProjectChange.Layers | ProjectChange.Pixels | ProjectChange.Frames, () =>
+        {
+            int frameCount = items.Max(i => i.Cels.Length);
+            while (_frames.Count < frameCount) AddFrame(_frames.Count);
+            int at = TopLevelInsertIndex(index);
+            foreach (var item in items)
+            {
+                var src = item.Source;
+                var layer = item.Flat ? new Layer(UniqueLayerName(src.Name)) { Visible = src.Visible, Pivot = Sprite.DefaultPivot } : new Layer(UniqueLayerName(src.Name))
+                {
+                    Visible = src.Visible,
+                    Opacity = src.Opacity,
+                    Kind = src.Kind,
+                    Parent = item.Parent >= 0 ? made[item.Parent] : null,
+                    Collapsed = src.Collapsed,
+                    EffectsCollapsed = src.EffectsCollapsed,
+                    AutoLayout = src.AutoLayout,
+                    PartSize = src.PartSize,
+                    PartOffset = src.PartOffset,
+                    Pivot = src.Pivot,
+                    PartBorder = src.PartBorder,
+                    Effects = src.Effects,
+                    Tiles = src.Tiles,
+                    Model = src.Model,
+                };
+                foreach (var tileset in item.Tilesets) _tilesets.TryAdd(tileset.Key, tileset);
+                _layers.Insert(at++, layer);
+                made.Add(layer);
+                if (item.Parent < 0) tops.Add(layer);
+            }
+            var cels = new List<(int Layer, int Frame, CelCopy? Cel)>();
+            for (int i = 0; i < items.Count; i++)
+            {
+                var copies = items[i].Cels;
+                if (copies.Length == 0) continue;
+                int li = IndexOfReference(_layers, made[i]);
+                for (int f = 0; f < _frames.Count; f++)
+                    if ((f < copies.Length ? copies[f] : made[i].IsModel ? copies[^1] : null) is { } cel) cels.Add((li, f, cel));
+            }
+            if (cels.Count > 0) PasteCels(cels);
+        });
+        return tops;
+    }
 
     /// <summary>레이어 통째 복사본이고 그 레이어들이 모두 이 프로젝트에 남아 있으면 그 레이어들(새 레이어로 복제해 붙임 — <see cref="DuplicateLayers"/>), 아니면 null.</summary>
     public IReadOnlyList<Layer>? ClipLayers(CelClip clip)
-        => clip.SourceLayers is { Count: > 0 } sources && sources.All(l => IndexOf(l) >= 0) ? sources : null;
+        => clip.SourceLayers is { Count: > 0 } sources && sources.All(l => IndexOf(l) >= 0) && clip.LayerCopies?.Any(c => c.Flat) != true ? sources : null;
 
     /// <summary>레이어들을 새 레이어로 복제한다(실행취소 한 단계, 원래 레이어 바로 위, 자식째, 이름 끝 숫자 +1). 만든 레이어를 처음 순서대로 돌려준다.</summary>
     public List<Layer> DuplicateLayers(string label, IReadOnlyList<Layer> sources)

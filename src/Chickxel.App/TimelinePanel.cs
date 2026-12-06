@@ -669,6 +669,17 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
             Say(Ui.Shortcut(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_TimelinePanel_PasteSelection_7024507CB1,copies.Count,string.Join(", ", copies.Select(c => c.Name)))));
             return true;
         }
+        if (clip.LayerCopies is { Count: > 0 })
+        {
+            // 다른 문서에서 레이어 통째 복사: 지금 레이어 위에 새 레이어로(자식째, 설정·3D 모델째)
+            List<Layer> copies = [];
+            _ctx.Structural(() => copies = p.PasteLayerCopies(UiStrings.S_TimelinePanel_PasteSelection_9BF1D96331, clip, _ctx.CurrentLayer + 1) ?? []);
+            if (copies.Count == 0) return true;
+            _ctx.SetCurrentLayer(p.IndexOf(copies[0]));
+            _grid.SelectLayerSet(copies);
+            Say(Ui.Shortcut(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_TimelinePanel_PasteSelection_7024507CB1,copies.Count,string.Join(", ", copies.Select(c => c.Name)))));
+            return true;
+        }
         if (clip.WholeFrames)
         {
             int at = SelectedFrames().Max() + 1;
@@ -1822,6 +1833,8 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
         /// <summary>마우스가 올라간 "다음 레이어" 줄 단추(＋ 새 레이어 · ⧉ 마지막 레이어 복사)와 지금 띄운 도움말 풍선 글.</summary>
         private GhostRowButton _rowHover;
         private string? _tip;
+        /// <summary>마우스 아래 태그의 잘린 이름(다 보이면 null — 도움말 풍선으로 전체 이름).</summary>
+        private string? _tagTip;
         /// <summary>태그 범위 끌기: 대상 태그, 오른쪽 끝(true)/왼쪽 끝, 끄는 중인 범위.</summary>
         private AnimationTag? _tagEdit;
         private bool _tagEditRight;
@@ -2319,7 +2332,11 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
             _selFx.Clear();
             _kind = SelKind.Cels;
             _owner.QueueEffectFocus();
+            SyncPlaybackFrames();
         }
+
+        /// <summary>고른 프레임(머리글 선택)을 재생 범위로 알린다(둘 이상일 때만 — 셀·레이어·효과 선택이면 모든 프레임 재생).</summary>
+        private void SyncPlaybackFrames() => Ctx.PlaybackFrames = _kind == SelKind.Frames && _selFrames.Count >= 2 ? [.. _selFrames] : null;
 
         /// <summary>선택을 풀어 현재 칸 하나(셀 선택)로 돌아간다.</summary>
         public void ResetRange() { ClearSelection(); InvalidateVisual(); }
@@ -2332,6 +2349,7 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
             _selFrames.UnionWith(frames.Where(f => f >= 0 && f < n));
             if (_selFrames.Count > 0) _kind = SelKind.Frames;
             InvalidateVisual();
+            SyncPlaybackFrames();
         }
 
         /// <summary>이어진 프레임 [<paramref name="a"/>, <paramref name="b"/>](순서 상관없음)를 고른다.</summary>
@@ -2418,6 +2436,7 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
             }
             if (_selFrames.Count == 0) ClearSelection();
             InvalidateVisual();
+            SyncPlaybackFrames();
         }
 
         /// <summary>Ctrl/⌘+클릭: 레이어 하나를 더하거나 뺀다(더하면 현재 레이어·기준). 다 빠지면 현재 칸.</summary>
@@ -2544,6 +2563,7 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
             if ((_kind == SelKind.Frames && _selFrames.Count == 0) || (_kind == SelKind.Layers && _selLayers.Count == 0)
                 || (_kind == SelKind.Effects && _selFx.Count == 0)) ClearSelection();
             _owner.QueueEffectFocus();
+            SyncPlaybackFrames();
         }
 
         /// <summary>
@@ -2789,6 +2809,36 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
             if (Ctx.Project is not { } proj || p.Y >= TagH || p.X < NameW) return null;
             int f = FrameAt(p.X);
             return f < 0 ? null : proj.Tags.LastOrDefault(t => t.Contains(f));
+        }
+
+        /// <summary>태그 띠의 태그 상자(이 격자 좌표).</summary>
+        private Rect TagBox(AnimationTag tag)
+        {
+            var (tf, tt) = TagRange(tag);
+            int x0 = FrameX(tf), x1 = FrameX(tt) + FrameW(tt);
+            return new Rect(x0 + 1, 2, Math.Max(0, x1 - x0 - 2), TagH - 4);
+        }
+
+        /// <summary>방향 표시(역방향 = 왼쪽 화살표, 왕복 = 양쪽 화살표, 정방향 = 없음).</summary>
+        private static VectorIcon? TagArrow(AnimationTag tag)
+            => tag.Direction switch { TagDirection.Reverse => VectorIcon.ArrowLeft, TagDirection.PingPong => VectorIcon.MoveHorizontal, _ => null };
+
+        /// <summary>태그 상자에 쓰는 이름(한 번만 재생하는 태그는 표시를 붙임).</summary>
+        private static string TagLabel(AnimationTag tag) => tag.Name + (tag.Loop ? "" : UiStrings.S_TimelinePanel_Paint_6A31D51450);
+
+        /// <summary>태그 상자 안 이름 자리(방향 표시 뒤).</summary>
+        private static Rect TagTextRect(AnimationTag tag, Rect box)
+        {
+            var r = box.Deflate(new Thickness(2, 0));
+            return TagArrow(tag) is null ? r : new Rect(r.X + 14, r.Y, Math.Max(0, r.Width - 14), r.Height);
+        }
+
+        /// <summary>점 아래 태그의 이름이 상자에 다 들어가지 않으면 전체 이름(도움말 풍선), 아니면 null.</summary>
+        private string? TruncatedTagLabelAt(Avalonia.Point pos)
+        {
+            if (TagAt(pos) is not { } tag) return null;
+            var label = TagLabel(tag);
+            return AppTheme.MeasureText(label, AppTheme.SmallFontSize).Width > TagTextRect(tag, TagBox(tag)).Width ? label : null;
         }
 
         /// <summary>대상 도움말(F1): 점(이 격자 좌표) 아래 영역의 가이드 자리와 그 영역(같은 좌표).</summary>
@@ -3415,9 +3465,7 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
                 g.FillRectangle(AppTheme.PanelBrush, headerClip);
                 foreach (var tag in p.Tags)
                 {
-                    var (tf, tt) = TagRange(tag);
-                    int x0 = FrameX(tf), x1 = FrameX(tt) + FrameW(tt);
-                    var r = new Rect(x0 + 1, 2, Math.Max(0, x1 - x0 - 2), TagH - 4);
+                    var r = TagBox(tag);
                     var color = tag.Color.ToColor();
                     g.FillRectangle(AppTheme.Brush(color), r);
                     if (ReferenceEquals(tag, Ctx.ActiveTag) || ReferenceEquals(tag, _tagEdit)) g.DrawRectangle(null, WhitePen, r.Deflate(0.5));
@@ -3430,15 +3478,13 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
                     }
                     // 방향 표시(역방향 = 왼쪽 화살표, 왕복 = 양쪽 화살표) + 이름
                     var ink = IsBright(color) ? Brushes.Black : Brushes.White;
-                    VectorIcon? arrow = tag.Direction switch { TagDirection.Reverse => VectorIcon.ArrowLeft, TagDirection.PingPong => VectorIcon.MoveHorizontal, _ => null };
-                    var textRect = r.Deflate(new Thickness(2, 0));
-                    if (arrow is { } a)
+                    var textRect = TagTextRect(tag, r);
+                    if (TagArrow(tag) is { } a)
                     {
                         using (g.PushClip(r))
-                            VectorIcons.Draw(g, a, new Rect(textRect.X, r.Y, 11, r.Height), 10, ink);
-                        textRect = new Rect(textRect.X + 14, textRect.Y, Math.Max(0, textRect.Width - 14), textRect.Height);
+                            VectorIcons.Draw(g, a, new Rect(r.X + 2, r.Y, 11, r.Height), 10, ink);
                     }
-                    Text(g, tag.Name + (tag.Loop ? "" : UiStrings.S_TimelinePanel_Paint_6A31D51450), textRect, ink, small: true);
+                    Text(g, TagLabel(tag), textRect, ink, small: true);
                 }
                 for (int ck = 0; ck < _colT.SlotCount; ck++)
                 {
@@ -3760,6 +3806,8 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
             base.OnPointerPressed(e);
             if (FromChild(e)) return;
             EndRename(true);
+            // 누르면(태그 고르기·범위 끌기) 잘린 태그 이름 풍선을 닫는다 — 다시 움직이면 되살아남.
+            if (_tagTip is not null) { _tagTip = null; UpdateTip(); }
             Focus();
             if (Ctx.Project is not { } p) return;
             e.Handled = true;
@@ -4407,6 +4455,7 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
         {
             string? tip = _ghostDragShown ? null
                 : CanvasChipTip is { } chipTip ? chipTip
+                : _tagTip is { } tagTip ? tagTip
                 : _layoutBadgeHover is not null ? UiStrings.Timeline_LayoutBadgeTip
                 : _hover.Frame >= 0 ? (_hover.Header ? UiStrings.Timeline_AppendFrameTip : UiStrings.Timeline_AppendFrameCopyTip)
                 : _rowHover switch
@@ -4739,6 +4788,7 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
                 var fx = FxHitAt(pos);
                 Cursor = edge is not null || fx is { Grip: not FxGrip.Body } ? ResizeCursor : fx is not null ? MoveCursor : Cursor.Default;
                 if (!ReferenceEquals(edge?.Tag, _tagHover)) { _tagHover = edge?.Tag; InvalidateVisual(); }
+                _tagTip = TruncatedTagLabelAt(pos);
                 (Layer, int)? fxHover = fx is { } h ? (h.Layer, h.Index) : null;
                 if (fxHover != _fxHover) { _fxHover = fxHover; InvalidateVisual(); }
                 var badge = LayoutBadgeAt(pos);
@@ -4786,6 +4836,7 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
             base.OnPointerExited(e);
             if (_canvasChipHover != ChipPart.None) { _canvasChipHover = ChipPart.None; InvalidateVisual(); }
             if (_tagHover is not null) { _tagHover = null; InvalidateVisual(); }
+            _tagTip = null;
             if (_fxHover is not null) { _fxHover = null; InvalidateVisual(); }
             if (_layoutBadgeHover is not null) SetLayoutBadgeHover(null);
             if (_dividerHover && !_nameDrag) { _dividerHover = false; InvalidateVisual(); }

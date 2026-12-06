@@ -87,8 +87,11 @@ public abstract class AiProvider
     public static readonly AiProvider Codex = new CodexProvider();
     public static readonly AiProvider Gemini = new GeminiProvider();
 
-    /// <summary>채팅 창 AI 목록 순서.</summary>
-    public static IReadOnlyList<AiProvider> All { get; } = [Claude, Codex, Gemini];
+    /// <summary>채팅 창 AI 목록 순서: CLI 셋, 그 뒤에 API로 직접 부르는 AI(베타 — <see cref="ApiProvider"/>).</summary>
+    public static IReadOnlyList<AiProvider> All { get; } = [Claude, Codex, Gemini, .. ApiProvider.All];
+
+    /// <summary>CLI로 부르는 AI(설치·로그인·업데이트 점검 대상).</summary>
+    public static IReadOnlyList<AiProvider> Clis { get; } = [Claude, Codex, Gemini];
 
     /// <summary>설정 값으로 찾는다(모르는 값·null = Claude).</summary>
     public static AiProvider FromId(string? id) => All.FirstOrDefault(p => p.Id == id) ?? Claude;
@@ -130,8 +133,31 @@ public abstract class AiProvider
     public abstract string? GetModel(AppSettings settings);
     public abstract void SetModel(AppSettings settings, string? model);
 
-    /// <summary>실행 파일을 찾는다(설정에서 정한 경로 → PATH·흔한 설치 위치). 못 찾으면 null.</summary>
-    public string? Locate(AppSettings settings) => AiCli.Locate(Command, GetPathOverride(settings), ExtraCandidates());
+    /// <summary>실행 파일을 찾는다(설정에서 정한 경로 → PATH·흔한 설치 위치). 못 찾으면 null. API AI는 부를 주소(<see cref="ApiProvider"/>).</summary>
+    public virtual string? Locate(AppSettings settings) => AiCli.Locate(Command, GetPathOverride(settings), ExtraCandidates());
+
+    /// <summary>CLI 없이 API를 직접 부르는 AI인지(<see cref="ApiProvider"/>).</summary>
+    public virtual bool IsApi => false;
+
+    /// <summary>
+    /// 로그인 대신 API 키로 쓸 때 CLI에 키를 넘기는 환경 변수(null = 키로 쓸 수 없음). 키는 <see cref="AiKeys"/>에 저장하고 세션 프로세스를 띄울 때 넣는다.
+    /// </summary>
+    public virtual string? ApiKeyVariable => null;
+
+    /// <summary>API 키를 받는 곳(키 넣는 칸의 "키 받는 곳 열기" 단추). null이면 단추를 감춘다.</summary>
+    public virtual string? ApiKeyUrl => null;
+
+    /// <summary>저장한 API 키(없으면 null).</summary>
+    public string? ApiKey => AiKeys.Get(Id);
+
+    /// <summary>API 키로 로그인한 상태(키가 저장돼 있으면). 아니면 null.</summary>
+    protected AuthStatus? ApiKeyStatus => ApiKeyVariable is not null && ApiKey is not null ? new AuthStatus(true, null, null, UiStrings.AiKey_AuthName, null) : null;
+
+    /// <summary>저장한 API 키를 CLI 프로세스의 환경 변수(<see cref="ApiKeyVariable"/>)로 넣는다(없으면 그대로).</summary>
+    public void ApplyApiKey(System.Diagnostics.ProcessStartInfo psi)
+    {
+        if (ApiKeyVariable is { } variable && ApiKey is { } key) psi.Environment[variable] = key;
+    }
 
     /// <summary>상태 점검용: 직접 지정 경로부터 자동 탐색 경로까지, 실제 파일이 있는 후보를 순서대로 돌려준다.</summary>
     internal IEnumerable<string> LocateCandidates(AppSettings settings)

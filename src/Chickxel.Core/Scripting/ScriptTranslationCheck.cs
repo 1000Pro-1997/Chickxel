@@ -7,7 +7,7 @@ namespace Chickxel.Core.Scripting;
 public static class ScriptTranslationCheck
 {
     /// <summary>앱의 화면 언어(효과 번역을 꼭 적을 언어).</summary>
-    public static IReadOnlyList<string> AppLanguages { get; } = ["en", "ko", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de", "pt-BR", "ru", "tr"];
+    public static IReadOnlyList<string> AppLanguages { get; } = ["en", "ko", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de", "pt-BR", "ru", "tr", "id", "vi", "th"];
 
     /// <summary>번역해야 할 이름 키(설정 키, <c>"설정키.항목값"</c>, <c>"group:제목"</c>).</summary>
     public static IReadOnlyList<string> LabelKeys(ScriptEffectProgram program)

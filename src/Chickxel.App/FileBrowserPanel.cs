@@ -711,6 +711,13 @@ public sealed partial class FileBrowserPanel : UserControl
                 }
                 Dispatcher.UIThread.Post(() =>
                 {
+                    // 그 사이 목록을 새로 만들었거나(취소) 파일이 또 바뀌었으면 이 그림은 낡았다: 캐시·칸에 넣지 않는다
+                    // (늦게 온 옛 그림이 새 썸네일을 덮어 앱을 다시 켤 때까지 예전 모습으로 남지 않게 — 새 읽기가 따로 돈다).
+                    if (token.IsCancellationRequested || SafeStamp(path) != stamp)
+                    {
+                        thumb.Dispose();
+                        return;
+                    }
                     _thumbCache.TryGetValue(path, out var old);
                     _thumbCache[path] = (stamp, thumb);
                     if (_items.TryGetValue(path, out var item) && _unsaved.GetValueOrDefault(path).Thumb is null) item.Thumb.Source = thumb;

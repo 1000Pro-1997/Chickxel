@@ -32,13 +32,13 @@ internal sealed class ShapeDirectionPreview : Control
         VerticalAlignment = VerticalAlignment.Center;
     }
 
-    /// <summary>미리 볼 도형(모양·방향·끝면·관 굵기만 씀).</summary>
+    /// <summary>미리 볼 도형(모양 칸의 값만 씀 — 상자 크기는 1×1×1).</summary>
     public PixelModelPrimitive Shape
     {
         get => _shape;
         set
         {
-            if (_shape.Kind == value.Kind && _shape.Direction == value.Direction && _shape.Top == value.Top && _shape.Tube == value.Tube && _bitmap is not null) return;
+            if (_shape == value && _bitmap is not null) return;
             _shape = value;
             Redraw();
         }

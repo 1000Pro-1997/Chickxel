@@ -19,18 +19,26 @@ public sealed partial class PixelModelDialog
         (VectorIcon.Cube, UiStrings.PixelModel_KindBox), (VectorIcon.Sphere, UiStrings.PixelModel_KindSphere),
         (VectorIcon.Hemisphere, UiStrings.PixelModel_KindHemisphere), (VectorIcon.Cylinder, UiStrings.PixelModel_KindCylinder),
         (VectorIcon.Cone, UiStrings.PixelModel_KindCone), (VectorIcon.Pyramid, UiStrings.PixelModel_KindPyramid),
-        (VectorIcon.Torus, UiStrings.PixelModel_KindTorus),
+        (VectorIcon.Torus, UiStrings.PixelModel_KindTorus), (VectorIcon.Prism, UiStrings.PixelModel_KindPrism),
+        (VectorIcon.Polyhedron, UiStrings.PixelModel_KindPolyhedron), (VectorIcon.Capsule, UiStrings.PixelModel_KindCapsule),
+        (VectorIcon.Pipe, UiStrings.PixelModel_KindPipe),
+    ];
+
+    /// <summary>정다면체 콤보 순서 = <see cref="PixelModelPrimitive.SolidFaceCounts"/> 순서.</summary>
+    private static string[] SolidNames =>
+    [
+        UiStrings.PixelModel_SolidTetrahedron, UiStrings.PixelModel_SolidOctahedron, UiStrings.PixelModel_SolidDodecahedron, UiStrings.PixelModel_SolidIcosahedron,
     ];
 
     private ToggleButton _shapeTool = null!;
     private Control _shapePanel = null!;
-    private ComboBox _shapeDirection = null!;
+    private ComboBox _shapeDirection = null!, _shapeSolid = null!;
     /// <summary>모양·방향 미리보기(방향 칸 옆).</summary>
     private readonly ShapeDirectionPreview _shapePreview = new();
     /// <summary>모양 칸에서 고른 모양(단추 하나가 켜짐).</summary>
     private PixelModelPrimitiveKind _shapeKind = PixelModelPrimitiveKind.Sphere;
     private Button[] _shapeKindButtons = [];
-    private NumericUpDown _shapeTop = null!, _shapeTube = null!, _shapeX = null!, _shapeY = null!, _shapeZ = null!, _shapeThickness = null!;
+    private NumericUpDown _shapeTop = null!, _shapeTube = null!, _shapeSides = null!, _shapeRound = null!, _shapeX = null!, _shapeY = null!, _shapeZ = null!, _shapeThickness = null!;
     private SizeField _shapeSize = null!;
     private ListBox _shapeList = null!;
     private TextBlock _shapeEmpty = null!;
@@ -82,9 +90,16 @@ public sealed partial class PixelModelDialog
         _shapeDirection.SelectedIndex = (int)PixelModelDirection.Up;
         _shapeTop = Ui.Num(0, 100, 0, 60, increment: 10).Presets(0, 25, 50, 75).Unit("%").Tip(UiStrings.PixelModel_ShapeTopTip);
         _shapeTube = Ui.Num(10, 100, 40, 60, increment: 10).Presets(20, 30, 40, 60, 80).Unit("%").Tip(UiStrings.PixelModel_ShapeTubeTip);
+        _shapeSides = Ui.Num(PixelModelPrimitive.MinSides, PixelModelPrimitive.MaxSides, 4, 60).Presets(3, 4, 5, 6, 8).Tip(UiStrings.PixelModel_ShapeSidesTip);
+        _shapeRound = Ui.Num(0, 100, 0, 60, increment: 10).Presets(0, 25, 50, 100).Unit("%").Tip(UiStrings.PixelModel_ShapeRoundTip);
+        _shapeSolid = Ui.Combo(130, SolidNames).Tip(UiStrings.PixelModel_ShapeSolidTip);
+        _shapeSolid.SelectedIndex = Array.IndexOf(PixelModelPrimitive.SolidFaceCounts, new PixelModelPrimitive().Faces);
         _shapeDirection.SelectionChanged += (_, _) => ShapeLookChanged();
         _shapeTop.ValueChanged += (_, _) => ShapeLookChanged();
         _shapeTube.ValueChanged += (_, _) => ShapeLookChanged();
+        _shapeSides.ValueChanged += (_, _) => ShapeLookChanged();
+        _shapeRound.ValueChanged += (_, _) => ShapeLookChanged();
+        _shapeSolid.SelectionChanged += (_, _) => ShapeLookChanged();
 
         _shapeList = new ListBox { Height = 120, AutoScrollToSelectedItem = false };
         _shapeList.SelectionChanged += (_, _) =>
@@ -115,7 +130,10 @@ public sealed partial class PixelModelDialog
             (UiStrings.PixelModel_ShapeKind, kindRow),
             (UiStrings.PixelModel_ShapeDirection, Ui.Row(_shapeDirection, _shapePreview)),
             (UiStrings.PixelModel_ShapeTop, _shapeTop),
-            (UiStrings.PixelModel_ShapeTube, _shapeTube)));
+            (UiStrings.PixelModel_ShapeTube, _shapeTube),
+            (UiStrings.PixelModel_ShapeSides, _shapeSides),
+            (UiStrings.PixelModel_ShapeRounding, _shapeRound),
+            (UiStrings.PixelModel_ShapeSolid, _shapeSolid)));
         var listBox = Ui.Group(UiStrings.PixelModel_ShapeList, Ui.Stack(_shapeList, _shapeEmpty, Ui.Row(_shapeRecolor, _shapeDelete)));
         _shapePlace = Ui.Group(UiStrings.PixelModel_ShapePlace, ShapeRows(
             (UiStrings.PixelModel_ShapeCenter + " X", _shapeX),
@@ -238,13 +256,16 @@ public sealed partial class PixelModelDialog
         });
     }
 
-    /// <summary>모양 칸의 값(모양·방향·끝면·관 굵기)을 <paramref name="shape"/>에 넣는다.</summary>
+    /// <summary>모양 칸의 값(모양·방향·끝면·관 굵기·변 수·둥글기·정다면체)을 <paramref name="shape"/>에 넣는다.</summary>
     private PixelModelPrimitive ReadLook(PixelModelPrimitive shape) => shape with
     {
         Kind = _shapeKind,
         Direction = (PixelModelDirection)Math.Max(0, _shapeDirection.SelectedIndex),
         Top = (int)_shapeTop.NumValue(),
         Tube = (int)_shapeTube.NumValue(),
+        Sides = (int)_shapeSides.NumValue(),
+        Round = (int)_shapeRound.NumValue(),
+        Faces = PixelModelPrimitive.SolidFaceCounts[Math.Clamp(_shapeSolid.SelectedIndex, 0, PixelModelPrimitive.SolidFaceCounts.Length - 1)],
     };
 
     /// <summary>모양 칸이 바뀜: 쓰는 칸만 켜고, 고른 도형이 있으면 그 도형에 적용.</summary>
@@ -259,7 +280,10 @@ public sealed partial class PixelModelDialog
         var kind = _shapeKind;
         _shapeDirection.IsEnabled = kind is not (PixelModelPrimitiveKind.Box or PixelModelPrimitiveKind.Sphere);
         _shapeTop.IsEnabled = kind is PixelModelPrimitiveKind.Cone or PixelModelPrimitiveKind.Pyramid;
-        _shapeTube.IsEnabled = kind == PixelModelPrimitiveKind.Torus;
+        _shapeTube.IsEnabled = kind is PixelModelPrimitiveKind.Torus or PixelModelPrimitiveKind.Pipe;
+        _shapeSides.IsEnabled = kind is PixelModelPrimitiveKind.Prism or PixelModelPrimitiveKind.Pyramid;
+        _shapeRound.IsEnabled = kind is PixelModelPrimitiveKind.Box or PixelModelPrimitiveKind.Prism;
+        _shapeSolid.IsEnabled = kind == PixelModelPrimitiveKind.Polyhedron;
         _shapePreview.Shape = ReadLook(new PixelModelPrimitive());
     }
 
@@ -533,6 +557,9 @@ public sealed partial class PixelModelDialog
                 _shapeDirection.SelectedIndex = (int)s.Direction;
                 _shapeTop.Value = s.Top;
                 _shapeTube.Value = s.Tube;
+                _shapeSides.Value = s.Sides;
+                _shapeRound.Value = s.Round;
+                _shapeSolid.SelectedIndex = Math.Max(0, Array.IndexOf(PixelModelPrimitive.SolidFaceCounts, s.Faces));
                 _shapeX.Value = s.X + s.Width / 2;
                 _shapeY.Value = s.Y + s.Height / 2;
                 _shapeSize.Size = new PixelSize(s.Width, s.Height);

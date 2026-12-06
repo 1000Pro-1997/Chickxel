@@ -432,6 +432,11 @@ public sealed partial class ChatWindow
         private void ShowLogin(AuthStatus status)
         {
             var p = Provider;
+            if (p is ApiProvider api)
+            {
+                ShowApiLogin(api, status);
+                return;
+            }
             SetHeader(UiStrings.S_ChatWindow_ShowLogin_3B08918AF3, inChat: false);
             var stack = new StackPanel { Spacing = 8, Margin = new Thickness(14, 12) }.HelpAt("ai-setup", anchor: "Signing in");
             stack.Children.Add(TitleText(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_ChatWindow_ShowLogin_9B4E400681,p.Name)));
@@ -445,7 +450,85 @@ public sealed partial class ChatWindow
             var recheck = Ui.Button(UiStrings.S_ChatWindow_ShowLogin_E9BFEE873E, (_, _) => Recheck());
             stack.Children.Add(new WrapPanel { Children = { login, terminal, recheck } });
             stack.Children.Add(info);
+            if (p.ApiKeyVariable is { } variable) stack.Children.Add(ApiKeyGroup(UiStrings.FormatAiKey_CliHint(product: p.ProductName, variable: variable)));
             SetBody(Ui.ScrollHost(stack));
+        }
+
+        /// <summary>API AI(베타)의 연결 화면: 키 넣는 칸(Ollama는 서버 주소와 모델 받기 안내)·다시 확인.</summary>
+        private void ShowApiLogin(ApiProvider api, AuthStatus status)
+        {
+            SetHeader(UiStrings.S_ChatWindow_ShowLogin_3B08918AF3, inChat: false);
+            var stack = new StackPanel { Spacing = 8, Margin = new Thickness(14, 12) };
+            stack.Children.Add(TitleText(UiStrings.FormatAiKey_ApiTitle(name: api.Name)));
+            stack.Children.Add(WrapText(api.NeedsKey ? UiStrings.FormatAiKey_ApiHint(name: api.Name) : UiStrings.AiKey_OllamaHint));
+            if (status.Error is { } err) stack.Children.Add(WrapText(err, error: true));
+            if (api.NeedsKey) stack.Children.Add(ApiKeyGroup(null));
+            else
+            {
+                var url = new TextBox { Text = _w._settings.OllamaUrl ?? OllamaProvider.DefaultUrl, Watermark = OllamaProvider.DefaultUrl, Margin = new Thickness(0, 2) };
+                var save = Ui.Button(UiStrings.AiKey_Connect, (_, _) =>
+                {
+                    var text = (url.Text ?? "").Trim().TrimEnd('/');
+                    _w._settings.OllamaUrl = text.Length == 0 || text == OllamaProvider.DefaultUrl ? null : text;
+                    Recheck();
+                });
+                var row = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto") };
+                row.Children.Add(url);
+                Grid.SetColumn(save, 1);
+                row.Children.Add(save);
+                var group = new StackPanel { Spacing = 6 };
+                group.Children.Add(row);
+                var download = Ui.Button(UiStrings.AiKey_OllamaDownload, (_, _) => AiCli.OpenUrl("https://ollama.com/download"));
+                download.HorizontalAlignment = HorizontalAlignment.Left;
+                group.Children.Add(download);
+                group.Children.Add(_w.CommandBox(UiStrings.AiKey_OllamaPull, "ollama pull qwen3"));
+                stack.Children.Add(Ui.Group(UiStrings.AiKey_OllamaUrl, group));
+            }
+            var recheck = Ui.Button(UiStrings.S_ChatWindow_ShowLogin_E9BFEE873E, (_, _) => Recheck());
+            recheck.HorizontalAlignment = HorizontalAlignment.Left;
+            stack.Children.Add(recheck);
+            SetBody(Ui.ScrollHost(stack));
+        }
+
+        /// <summary>API 키 넣는 묶음 상자: 안내(<paramref name="hint"/>, null이면 없음)·키 칸·저장하고 연결·키 받는 곳 열기.</summary>
+        private Control ApiKeyGroup(string? hint)
+        {
+            var p = Provider;
+            var group = new StackPanel { Spacing = 6 };
+            if (hint is not null) group.Children.Add(WrapText(hint, dim: true));
+            var key = new TextBox { PasswordChar = '*', Watermark = UiStrings.AiKey_Watermark, Margin = new Thickness(0, 2) };
+            var error = WrapText("", error: true);
+            error.IsVisible = false;
+            var save = Ui.Button(UiStrings.AiKey_Connect, (_, _) =>
+            {
+                var text = (key.Text ?? "").Trim();
+                if (text.Length == 0) return;
+                try
+                {
+                    AiKeys.Set(p.Id, text);
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    error.Text = ex.Message;
+                    error.IsVisible = true;
+                    return;
+                }
+                _ai.Session?.Restart();
+                Recheck();
+            });
+            var row = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto") };
+            row.Children.Add(key);
+            Grid.SetColumn(save, 1);
+            row.Children.Add(save);
+            group.Children.Add(row);
+            if (p.ApiKeyUrl is { } url)
+            {
+                var open = Ui.Button(UiStrings.AiKey_GetKey, (_, _) => AiCli.OpenUrl(url)).Tip(url);
+                open.HorizontalAlignment = HorizontalAlignment.Left;
+                group.Children.Add(open);
+            }
+            group.Children.Add(error);
+            return Ui.Group(UiStrings.AiKey_Title, group);
         }
 
         private void StartLogin(StackPanel info)
@@ -556,6 +639,8 @@ public sealed partial class ChatWindow
             LeaveLogin();
             if (_ai.CliPath is not { } path) return;
             var who = status.Describe();
+            // 모델 목록을 새로 읽는다(CLI가 받아 둔 목록이 바뀌었거나, API AI는 로그인 확인 때 새로 받음)
+            _models.Fill();
             SetHeader(who.Length > 0 ? who : UiStrings.S_ChatWindow_ShowChat_B46AD2AE0A, inChat: true);
             if (_ai.Session is null) AttachSession(Provider.CreateSession(path, _w._mcp, () => AiCli.ChatSystemPrompt(_w._settings), McpScope.Full));
             EnterChat();
@@ -570,7 +655,7 @@ public sealed partial class ChatWindow
         /// </summary>
         private async Task ShowUpdateAsync(string path)
         {
-            if (await AiUpdateCheck.CheckAsync(Provider, path) is not { } update || _w._shutdown || _ai.CliPath != path || _updateHost.Children.Count > 0) return;
+            if (Provider.IsApi || await AiUpdateCheck.CheckAsync(Provider, path) is not { } update || _w._shutdown || _ai.CliPath != path || _updateHost.Children.Count > 0) return;
             var text = new TextBlock
             {
                 Text = UiStrings.FormatChat_Update_Available(product: Provider.ProductName, installed: update.Installed, latest: update.Latest),
@@ -836,6 +921,8 @@ public sealed partial class ChatWindow
             var drawingMode = _w._settings.AiDraw.EffectiveMode(Provider.Id, scope is not null);
             bool fallback = drawingMode == AiDrawMode.Generate && _w._settings.AiDraw.Mode == AiDrawMode.Auto;
             message = AiCli.DrawingModeLine(drawingMode, AiDrawSettings.CanGenerate(Provider.Id), fallback) + "\n" + message;
+            // 애니메이션 탭을 보고 있으면 "애니메이션 만들어 줘"는 무대 키프레임(그림 생성이 아님)
+            if (_w._mcp.Tools.Host.AnimationTabShown) message = AiCli.AnimationTabLine + "\n" + message;
             // "팔레트 색만 사용": 처음부터 팔레트 색으로 그리게 활성 팔레트 색을 알린다(도구도 다른 색은 가장 가까운 팔레트 색으로 바꿈).
             if (_w._settings.AiDraw.PaletteOnly && new PaletteLock(_w._mcp.Tools.Host.Palette) is { IsEmpty: false } palette)
                 message = AiCli.PaletteLine(palette) + "\n" + message;

@@ -106,4 +106,49 @@ public class SlicingTests
         Assert.Equal("head", clip.Frames[1].Slice);
         Assert.False(doc.RenameSlice(doc.Slices[0], "p_1"));
     }
+
+    /// <summary>열 × 행 칸마다 칸 안 이곳저곳에 크기가 다른 그림 하나(마지막 줄은 <paramref name="lastRow"/>칸만).</summary>
+    private static PixelImage Sheet(int columns, int rows, int cw, int ch, int offset, int pad, int lastRow, int margin = 0)
+    {
+        var blocks = new List<Rectangle>();
+        for (int row = 0; row < rows; row++)
+            for (int col = 0; col < (row == rows - 1 ? lastRow : columns); col++)
+            {
+                int bw = cw - 2 - (col + row) % 4, bh = ch - 3 - (col * 3 + row) % 3;
+                blocks.Add(new Rectangle(offset + col * (cw + pad) + (col + row) % 2 + 1, offset + row * (ch + pad) + (row + col) % 3, bw, bh));
+            }
+        return WithBlocks(offset + columns * (cw + pad) - pad + margin, offset + rows * (ch + pad) - pad + margin, [.. blocks]);
+    }
+
+    [Fact]
+    public void Detector_splits_by_cell_count_when_cells_fill_the_sheet()
+    {
+        // 6 × 5칸(28 × 14), 마지막 줄은 3칸 — 여백·간격 없이 칸 수로
+        var guess = SheetDetector.Guess(Sheet(6, 5, 28, 14, 0, 0, 3))!;
+        Assert.Equal((6, 5), (guess.Columns, guess.Rows));
+        Assert.True(guess.ByCount(168, 70));
+    }
+
+    [Fact]
+    public void Detector_adjusts_margin_and_spacing_only_as_needed()
+    {
+        // 칸 수로만 나누면 그림이 잘리는 시트(여백 5, 칸 14 × 12에 꽉 찬 그림, 간격 3): 여백·간격을 맞춰 그림 하나가 칸 하나에 온전히
+        var blocks = new List<Rectangle>();
+        for (int row = 0; row < 3; row++)
+            for (int col = 0; col < 4; col++)
+                blocks.Add(new Rectangle(5 + col * 17, 5 + row * 15, 14, 12));
+        var image = WithBlocks(5 + 4 * 17 - 3, 5 + 3 * 15 - 3, [.. blocks]);
+        var guess = SheetDetector.Guess(image)!;
+        Assert.Equal((4, 3), (guess.Columns, guess.Rows));
+        Assert.False(guess.ByCount(image.Width, image.Height));
+        var cells = GridSlicer.Slice(image, guess.Grid!);
+        Assert.Equal(12, cells.Count);
+        Assert.All(blocks, b => Assert.Contains(cells, c => c.Contains(b)));
+    }
+
+    [Fact]
+    public void Detector_finds_nothing_for_a_single_picture()
+    {
+        Assert.Null(SheetDetector.Guess(WithBlocks(32, 32, new Rectangle(4, 4, 20, 20))));
+    }
 }

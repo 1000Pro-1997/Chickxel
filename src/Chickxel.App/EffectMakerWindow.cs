@@ -866,7 +866,7 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
             return;
         }
         if (Ui.Ask(DialogOwner, string.Format(CultureInfo.CurrentCulture, UiStrings.EffectMaker_RevertQuestion, entry.DisplayName, web.Version), UiStrings.EffectMaker_Title,
-                MessageButtons.YesNo, MessageIcon.Question) != DialogResult.Yes) return;
+                MessageButtons.YesNo, MessageIcon.Question, enterConfirms: true) != DialogResult.Yes) return;
         if (id == _shownId && !ConfirmDiscard()) return;
         _downloadingId = web.Id;
         RebuildList();

@@ -108,7 +108,7 @@ public static class PixelModelFile
         }
     }
 
-    /// <summary>3D 도형(베타): 모양·방향은 이름, 상자·깊이·끝면·관 굵기, 색은 ARGB 16진수.</summary>
+    /// <summary>3D 도형(베타): 모양·방향은 이름, 상자·깊이·끝면·관 굵기·변 수·둥글기·면 수, 색은 ARGB 16진수.</summary>
     private static JsonArray? Primitives(List<PixelModelPrimitive> shapes)
     {
         if (shapes.Count == 0) return null;
@@ -127,6 +127,9 @@ public static class PixelModelFile
                 ["direction"] = s.Direction.ToString().ToLowerInvariant(),
                 ["top"] = s.Top,
                 ["tube"] = s.Tube,
+                ["sides"] = s.Sides,
+                ["round"] = s.Round,
+                ["faces"] = s.Faces,
                 ["color"] = s.Color.Argb.ToString("X8"),
             };
             WriteImage(shape, "paint", s.Paint);
@@ -166,6 +169,9 @@ public static class PixelModelFile
                 Direction = direction,
                 Top = Math.Clamp(Int("top", 0), 0, 100),
                 Tube = Math.Clamp(Int("tube", 40), 10, 100),
+                Sides = Math.Clamp(Int("sides", 4), PixelModelPrimitive.MinSides, PixelModelPrimitive.MaxSides),
+                Round = Math.Clamp(Int("round", 0), 0, 100),
+                Faces = Array.IndexOf(PixelModelPrimitive.SolidFaceCounts, Int("faces", 20)) >= 0 ? Int("faces", 20) : 20,
                 Color = new Color32(Convert.ToUInt32(s["color"]?.GetValue<string>() ?? "FFFFFFFF", 16)),
                 Paint = ReadImage("paint"),
                 Holes = ReadImage("holes"),

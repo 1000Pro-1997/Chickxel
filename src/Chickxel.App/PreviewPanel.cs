@@ -30,6 +30,17 @@ public sealed class PreviewPanel : UserControl, IHelpTargetSource
     private readonly Border _collapseButton;
     private bool _collapsed;
     private readonly Button _play;
+    /// <summary>재생 단추와 그 옆 아래 화살표(재생 설정 풍선) 묶음.</summary>
+    private readonly StackPanel _playGroup;
+    private PreviewLoop _loopMode = PreviewLoop.Forever;
+    /// <summary><see cref="PreviewLoop.Count"/>일 때 도는 횟수.</summary>
+    private int _loopCount = DefaultLoopCount;
+    /// <summary>한 바퀴를 다 돌고 처음으로 돌아가기 전에 끝 프레임을 더 보여 주는 시간(ms).</summary>
+    private int _loopPauseMs;
+    /// <summary>이번 재생에서 다 돈 바퀴 수(<see cref="PreviewLoop.Count"/>).</summary>
+    private int _loopsDone;
+    private const int DefaultLoopCount = 3;
+    private const int MaxLoopPauseMs = 10000;
     private readonly NumericUpDown _fps;
     /// <summary>배경 단추(지금 배경 견본 — 누르면 다음 배경)와 그 옆 아래 화살표(배경 목록) 묶음.</summary>
     private readonly Button _background;
@@ -98,6 +109,7 @@ public sealed class PreviewPanel : UserControl, IHelpTargetSource
         Background = AppTheme.PanelBrush;
         _view = new View(this);
         _play = Ui.IconButton(VectorIcon.Play, UiStrings.S_PreviewPanel_PreviewPanel_0F8DBBD3C8, (_, _) => TogglePlay(), 34, 13);
+        _playGroup = Ui.WithMenuArrow(_play, UiStrings.Preview_Loop_MenuTip, ShowLoopSettings);
         _fps = Ui.Num(0, 60, 0, 46)
             .Presets([0, 4, 6, 8, 10, 12, 15, 20, 24, 30, 60], [], v => v == 0 ? UiStrings.S_PreviewPanel_PreviewPanel_DFA250A1B3 : $"{v:0} FPS")
             .RecentKey("preview.fps")
@@ -132,7 +144,7 @@ public sealed class PreviewPanel : UserControl, IHelpTargetSource
         SetBackground(0, pickCustom: false);
         _bar = new WrapPanel { Orientation = Orientation.Horizontal, Background = AppTheme.PanelBrush };
         DockPanel.SetDock(_bar, Dock.Bottom);
-        _bar.Children.Add(_play);
+        _bar.Children.Add(_playGroup);
         var fpsLabel = Ui.Label("FPS");
         fpsLabel.VerticalAlignment = VerticalAlignment.Center;
         _bar.Children.Add(fpsLabel);
@@ -193,8 +205,9 @@ public sealed class PreviewPanel : UserControl, IHelpTargetSource
         // 움직이는 타일: 한 프레임 문서도, 멈춰 있어도 화면 시계에 맞춰 다시 그린다(합성은 이미 무효가 됨).
         ctx.TileClockTick += Redraw;
         _busyTimer.Tick += (_, _) => Redraw();
-        // 재생 중에 태그를 만들거나 고르면 그 태그 안에서 반복하도록 순서를 바꾼다.
+        // 재생 중에 태그를 만들거나 고르면 그 태그 안에서, 프레임을 둘 이상 고르면 그 프레임들 안에서 반복하도록 순서를 바꾼다.
         ctx.CurrentChanged += (_, _) => RefreshOrder();
+        ctx.PlaybackFramesChanged += (_, _) => RefreshOrder();
         ctx.ProjectChanged += (_, e) =>
         {
             if ((e.Change & (ProjectChange.Tags | ProjectChange.Frames)) != 0) RefreshOrder();
@@ -214,7 +227,7 @@ public sealed class PreviewPanel : UserControl, IHelpTargetSource
     {
         const string page = "screen-preview";
         if (ReferenceEquals(c, _view)) return new(page, Anchor: "①");
-        if (ReferenceEquals(c, _play)) return new(page, Anchor: "Playback");
+        if (ReferenceEquals(c, _play) || ReferenceEquals(c, _playGroup)) return new(page, Anchor: "Playback");
         if (ReferenceEquals(c, _fps)) return new(page, Anchor: "②");
         if (ReferenceEquals(c, _scaleGroup)) return new(page, Anchor: "③");
         if (ReferenceEquals(c, _backgroundGroup)) return new(page, Anchor: UiStrings.S_GifExportDialog_GifExportDialog_7934F88ACA);
@@ -402,6 +415,66 @@ public sealed class PreviewPanel : UserControl, IHelpTargetSource
         }
     }
 
+    /// <summary>재생 설정의 반복 방식(기본 = 계속 반복).</summary>
+    private enum PreviewLoop { Forever, Once, Count }
+
+    /// <summary>반복 방식 설정값("forever" · "once" · "count").</summary>
+    public string LoopSetting
+    {
+        get => _loopMode switch { PreviewLoop.Once => "once", PreviewLoop.Count => "count", _ => "forever" };
+        set => _loopMode = value switch { "once" => PreviewLoop.Once, "count" => PreviewLoop.Count, _ => PreviewLoop.Forever };
+    }
+
+    /// <summary>"정한 횟수만큼"일 때 도는 횟수(2~99).</summary>
+    public int LoopCountSetting
+    {
+        get => _loopCount;
+        set => _loopCount = Math.Clamp(value, 2, 99);
+    }
+
+    /// <summary>바퀴 사이에 끝 프레임을 더 보여 주는 시간(ms, 0~10000).</summary>
+    public int LoopPauseSetting
+    {
+        get => _loopPauseMs;
+        set => _loopPauseMs = Math.Clamp(value, 0, MaxLoopPauseMs);
+    }
+
+    /// <summary>재생 단추 옆 아래 화살표: 재생 설정 풍선(바꾸면 바로 적용 — 재생 중이면 다음 바퀴부터).</summary>
+    private void ShowLoopSettings(Control anchor)
+        => PopupMenus.Show(anchor, new Flyout { Placement = PlacementMode.BottomEdgeAlignedLeft, Content = LoopSettings() });
+
+    private Control LoopSettings()
+    {
+        var count = Ui.Num(2, 99, _loopCount, 54);
+        var pause = Ui.Num(0, MaxLoopPauseMs, _loopPauseMs, 72, increment: 100);
+        void Sync()
+        {
+            count.IsEnabled = _loopMode == PreviewLoop.Count;
+            pause.IsEnabled = _loopMode != PreviewLoop.Once;
+        }
+        RadioButton Mode(string text, PreviewLoop mode)
+        {
+            var radio = new RadioButton { Content = text, GroupName = "preview-loop", IsChecked = _loopMode == mode, Foreground = AppTheme.TextBrush };
+            radio.IsCheckedChanged += (_, _) =>
+            {
+                if (radio.IsChecked != true) return;
+                _loopMode = mode;
+                Sync();
+            };
+            return radio;
+        }
+        count.ValueChanged += (_, _) => _loopCount = Math.Clamp((int)count.NumValue(), 2, 99);
+        pause.ValueChanged += (_, _) => _loopPauseMs = Math.Clamp((int)pause.NumValue(), 0, MaxLoopPauseMs);
+        var repeat = Ui.Group(UiStrings.Preview_Loop_Repeat, Ui.Stack(
+            Mode(UiStrings.Preview_Loop_Forever, PreviewLoop.Forever),
+            Ui.Row(Mode(UiStrings.Preview_Loop_Once, PreviewLoop.Once), Ui.InfoBadge(UiStrings.Preview_Loop_OnceTip)),
+            Ui.Row(Mode(UiStrings.Preview_Loop_Count, PreviewLoop.Count), count, Ui.Label(UiStrings.Preview_Loop_Times))));
+        var end = Ui.Group(UiStrings.Preview_Loop_End,
+            Ui.Row(Ui.Label(UiStrings.Preview_Loop_Pause), pause, Ui.Label("ms"), Ui.InfoBadge(UiStrings.Preview_Loop_PauseTip)));
+        Sync();
+        return new StackPanel { MinWidth = 220, Children = { repeat, end } };
+    }
+
     /// <summary>배경 목록 항목 <paramref name="i"/>(마지막 = 지금 사용자 색).</summary>
     private BackgroundOption BackgroundAt(int i) => new(Backgrounds[i], i == Backgrounds.Length - 1 ? _customColor : PresetColors[i]);
 
@@ -554,9 +627,11 @@ public sealed class PreviewPanel : UserControl, IHelpTargetSource
         if (!_ctx.HasProject || _ctx.FrameCount == 0) return;
         _order = _ctx.PlaybackOrder();
         if (_order.Count == 0) return;
-        int at = _order.IndexOf(_ctx.CurrentFrame);
+        // 한 번만·횟수 재생은 처음부터 한 바퀴를 센다. 계속 반복이면 지금 프레임부터.
+        int at = _loopMode == PreviewLoop.Forever ? _order.IndexOf(_ctx.CurrentFrame) : 0;
         _orderIndex = at < 0 ? 0 : at;
         _elapsedInFrame = 0;
+        _loopsDone = 0;
         _clock.Restart();
         _timer.Start();
         ((IconView)_play.Content!).Icon = VectorIcon.Pause;
@@ -593,6 +668,18 @@ public sealed class PreviewPanel : UserControl, IHelpTargetSource
         return fps > 0 ? (int)Math.Round(1000 / (double)fps) : _ctx.FrameDuration(frame);
     }
 
+    /// <summary>이번 바퀴가 끝나면 처음으로 돌아가는지(한 번만 재생하는 태그, 재생 설정의 한 번만·횟수를 다 돈 경우는 멈춤).</summary>
+    private bool LoopsAgain => _ctx.PlaybackLoops && _loopMode switch
+    {
+        PreviewLoop.Once => false,
+        PreviewLoop.Count => _loopsDone + 1 < _loopCount,
+        _ => true,
+    };
+
+    /// <summary>재생 순서 <paramref name="index"/>번을 보이는 시간: 프레임 길이, 바퀴 끝 프레임이고 다시 돌면 쉬는 시간을 더함.</summary>
+    private double ShowMs(int index)
+        => FrameMs(_order[index]) + (index == _order.Count - 1 && LoopsAgain ? _loopPauseMs : 0);
+
     private void Tick()
     {
         if (!_ctx.HasProject || _order.Count == 0) { Stop(); return; }
@@ -600,19 +687,21 @@ public sealed class PreviewPanel : UserControl, IHelpTargetSource
         _clock.Restart();
         bool changed = false, waiting = false;
         int guard = 0;
-        while (_elapsedInFrame >= FrameMs(_order[_orderIndex]) && guard++ < 1000)
+        while (_elapsedInFrame >= ShowMs(_orderIndex) && guard++ < 1000)
         {
-            int next = _orderIndex + 1 < _order.Count ? _orderIndex + 1 : _ctx.PlaybackLoops ? 0 : -1;
+            bool wrap = _orderIndex + 1 >= _order.Count;
+            int next = !wrap ? _orderIndex + 1 : LoopsAgain ? 0 : -1;
             if (next < 0) { Stop(); return; }
             // 다음 프레임 합성이 아직이면(작업 스레드에서 계산 중) 지금 프레임을 그대로 두고 기다린다 — 회색 프레임을 끼우지 않는다.
             if (_ctx.FrameView(_order[next], RenderPriority.Current).Pending)
             {
-                _elapsedInFrame = FrameMs(_order[_orderIndex]);
+                _elapsedInFrame = ShowMs(_orderIndex);
                 _waitFrame = _order[next];
                 waiting = true;
                 break;
             }
-            _elapsedInFrame -= FrameMs(_order[_orderIndex]);
+            _elapsedInFrame -= ShowMs(_orderIndex);
+            if (wrap) _loopsDone++;
             _orderIndex = next;
             changed = true;
         }

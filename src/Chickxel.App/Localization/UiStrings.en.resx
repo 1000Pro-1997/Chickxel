@@ -3347,6 +3347,16 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="Preview_BackgroundMenuTip" xml:space="preserve"><value>Background list (same as right-clicking the button)</value></data>
   <data name="Preview_PresetPlaceholder" xml:space="preserve"><value>Preset</value></data>
   <data name="Preview_PresetTip" xml:space="preserve"><value>Apply a skin preset — only the layers in the preset change</value></data>
+  <data name="Preview_Loop_MenuTip" xml:space="preserve"><value>Playback settings (repeat, pause at the end)</value></data>
+  <data name="Preview_Loop_Repeat" xml:space="preserve"><value>Repeat</value></data>
+  <data name="Preview_Loop_Forever" xml:space="preserve"><value>Loop forever</value></data>
+  <data name="Preview_Loop_Once" xml:space="preserve"><value>Play once</value></data>
+  <data name="Preview_Loop_OnceTip" xml:space="preserve"><value>Each press plays one pass from the first frame and then stops. A selected play-once tag always plays once, whatever this is set to.</value></data>
+  <data name="Preview_Loop_Count" xml:space="preserve"><value>Fixed count</value></data>
+  <data name="Preview_Loop_Times" xml:space="preserve"><value>times</value></data>
+  <data name="Preview_Loop_End" xml:space="preserve"><value>After the last frame</value></data>
+  <data name="Preview_Loop_Pause" xml:space="preserve"><value>Pause</value></data>
+  <data name="Preview_Loop_PauseTip" xml:space="preserve"><value>Shows the last frame this much longer before going back to the start. Not used with Play once.</value></data>
   <data name="EffectPreset_ReceivedTileTip" xml:space="preserve"><value>A received preset of {1} effects ({0}). Double-click or drag it into the effect list.</value></data>
   <data name="ScriptEffect_Name" xml:space="preserve"><value>Script effect</value></data>
   <data name="ScriptEffect_Description" xml:space="preserve"><value>An effect you write in JavaScript. Its source is saved with the project.</value></data>
@@ -4999,7 +5009,7 @@ Brightness is measured the way the eye sees it (linear luminance), so blue, red 
   <data name="Model_ConvertPixels" xml:space="preserve"><value>Convert to 2D pixels</value></data>
   <data name="Model_ConvertPixelsTip" xml:space="preserve"><value>Draws every frame as pixel art with the current settings (angle, light, pixel cleanup, outline, frames) and opens it in a new document tab. This feature is in beta.</value></data>
   <data name="Model_SaveGlbTip" xml:space="preserve"><value>Saves the current model as a GLB file. A GLB you opened is copied as is; other formats and Pixel to 3D models are converted to GLB with meshes, materials and textures (rigs and animations are left out).</value></data>
-  <data name="Model_AddLayerTip" xml:space="preserve"><value>Adds the current model to the current document as a 3D object layer with these settings (size, angle, light, cleanup, outline). The model file and its side files are stored inside the project.</value></data>
+  <data name="Model_AddLayerTip" xml:space="preserve"><value>Opens the current model in a new document tab as a single 3D object layer with these settings (size, angle, light, cleanup, outline). The model file and its side files are stored inside the project.</value></data>
   <data name="Model_AddPixelsTip" xml:space="preserve"><value>Draws one still image as pixel art with the current settings (size, angle, light, cleanup, outline) and opens it in a new document tab. This window stays open.</value></data>
   <data name="Model_Size" xml:space="preserve"><value>Size</value></data>
   <data name="Model_Angle" xml:space="preserve"><value>View angle</value></data>
@@ -5557,14 +5567,28 @@ A canvas you leave empty (auto), or an empty row, follows another side face draw
   <data name="PixelModel_KindCone" xml:space="preserve"><value>Cone</value></data>
   <data name="PixelModel_KindPyramid" xml:space="preserve"><value>Pyramid</value></data>
   <data name="PixelModel_KindTorus" xml:space="preserve"><value>Torus</value></data>
+  <data name="PixelModel_KindPrism" xml:space="preserve"><value>Prism</value></data>
+  <data name="PixelModel_KindPolyhedron" xml:space="preserve"><value>Platonic solid</value></data>
+  <data name="PixelModel_KindCapsule" xml:space="preserve"><value>Capsule</value></data>
+  <data name="PixelModel_KindPipe" xml:space="preserve"><value>Pipe</value></data>
   <data name="PixelModel_ShapeLook" xml:space="preserve"><value>Shape</value></data>
   <data name="PixelModel_ShapeKind" xml:space="preserve"><value>Type</value></data>
   <data name="PixelModel_ShapeDirection" xml:space="preserve"><value>Direction</value></data>
-  <data name="PixelModel_ShapeDirectionTip" xml:space="preserve"><value>Where the cone or pyramid tip and the hemisphere dome point, or the axis of a cylinder or torus (front = toward the viewer)</value></data>
+  <data name="PixelModel_ShapeDirectionTip" xml:space="preserve"><value>Where the cone or pyramid tip, the hemisphere dome and the tetrahedron tip point, or the axis of a cylinder, prism, capsule, pipe or torus (front = toward the viewer)</value></data>
   <data name="PixelModel_ShapeTop" xml:space="preserve"><value>Tip size</value></data>
   <data name="PixelModel_ShapeTopTip" xml:space="preserve"><value>How wide to cut the cone or pyramid tip, as a % of the base (0 = sharp)</value></data>
   <data name="PixelModel_ShapeTube" xml:space="preserve"><value>Tube</value></data>
-  <data name="PixelModel_ShapeTubeTip" xml:space="preserve"><value>Torus tube thickness as a % of the outer diameter (100 = no hole)</value></data>
+  <data name="PixelModel_ShapeTubeTip" xml:space="preserve"><value>Torus tube or pipe wall thickness, as a % of the outer size (100 = no hole)</value></data>
+  <data name="PixelModel_ShapeSides" xml:space="preserve"><value>Sides</value></data>
+  <data name="PixelModel_ShapeSidesTip" xml:space="preserve"><value>Number of sides of the prism or pyramid base (3 = triangle, 4 = square, 6 = hexagon)</value></data>
+  <data name="PixelModel_ShapeRounding" xml:space="preserve"><value>Rounding</value></data>
+  <data name="PixelModel_ShapeRoundTip" xml:space="preserve"><value>How much to round the edges: every edge of a box, the side edges of a prism (0 = sharp, 100 = as round as possible; a 4-sided prism makes a rounded rectangle)</value></data>
+  <data name="PixelModel_ShapeSolid" xml:space="preserve"><value>Solid</value></data>
+  <data name="PixelModel_ShapeSolidTip" xml:space="preserve"><value>Which regular solid to make (it fills the shape box)</value></data>
+  <data name="PixelModel_SolidTetrahedron" xml:space="preserve"><value>Tetrahedron</value></data>
+  <data name="PixelModel_SolidOctahedron" xml:space="preserve"><value>Octahedron</value></data>
+  <data name="PixelModel_SolidDodecahedron" xml:space="preserve"><value>Dodecahedron</value></data>
+  <data name="PixelModel_SolidIcosahedron" xml:space="preserve"><value>Icosahedron</value></data>
   <data name="PixelModel_ShapeList" xml:space="preserve"><value>Shape list</value></data>
   <data name="PixelModel_ShapeListEmpty" xml:space="preserve"><value>None yet — drag on the front canvas to add a shape.</value></data>
   <data name="PixelModel_ShapeItem" xml:space="preserve"><value>{kind} {width}×{height}×{depth}</value></data>
@@ -5674,8 +5698,63 @@ A canvas you leave empty (auto), or an empty row, follows another side face draw
   <data name="Model3D_Settings" xml:space="preserve"><value>3D settings…</value></data>
   <data name="Model3D_SettingsTip" xml:space="preserve"><value>Reopens this layer's 3D model: camera, light, pixel tidy-up, outline and size (and painting and shape for Pixel-to-3D models). Applying redraws every frame.</value></data>
   <data name="Model3D_AddLayerButton" xml:space="preserve"><value>Add as 3D layer</value></data>
-  <data name="Model3D_AddLayerFromPixelModelTip" xml:space="preserve"><value>Adds the current model, as the 3D preview shows it, to the current document as a 3D object layer you can move and turn per frame.</value></data>
+  <data name="Model3D_AddLayerFromPixelModelTip" xml:space="preserve"><value>Opens the current model, as the 3D preview shows it, in a new document tab as a single 3D object layer you can move and turn per frame.</value></data>
   <data name="Model3D_ApplyButton" xml:space="preserve"><value>Apply to layer</value></data>
-  <data name="Model3D_NoDocument" xml:space="preserve"><value>There's no document to add the 3D object layer to. Open a document in the Draw screen first.</value></data>
   <data name="Model3D_Added" xml:space="preserve"><value>Added 3D object layer "{0}". Drag with the 3D tools to move and turn it in each frame.</value></data>
+  <data name="SplitFrames_Detect" xml:space="preserve"><value>Auto detect</value></data>
+  <data name="SplitFrames_DetectTip" xml:space="preserve"><value>Looks at the picture and fills in the cell size (or per blob when cells are uneven). Check the preview, adjust, then split.</value></data>
+  <data name="SplitFrames_DetectNone" xml:space="preserve"><value>No cells were found. Set the cell size or cell count yourself.</value></data>
+  <data name="AiTools_Model3D" xml:space="preserve"><value>3D object layers</value></data>
+  <data name="AiTools_Model3D_Tip" xml:space="preserve"><value>Turn, move and scale the document's 3D object layers per frame, and add 3D model files as new 3D layers.</value></data>
+  <data name="AiTools_Animation" xml:space="preserve"><value>Animation tab</value></data>
+  <data name="AiTools_Animation_Tip" xml:space="preserve"><value>Add objects to the Animation tab, move them with keyframes, look at frames and make the result into a new tab.</value></data>
+  <data name="Ai_Animation_Unavailable" xml:space="preserve"><value>The Animation tab is not available.</value></data>
+  <data name="Ai_Animation_Closed" xml:space="preserve"><value>The Animation tab is not open. add_animation_object or set_animation_scene opens it.</value></data>
+  <data name="Ai_Animation_NoObject" xml:space="preserve"><value>No object "{name}". Objects: {objects}</value></data>
+  <data name="Ai_Animation_ObjectAmbiguous" xml:space="preserve"><value>Several objects are named "{name}"; use its id (get_animation).</value></data>
+  <data name="Ai_VectorArg" xml:space="preserve"><value>{key} must be a JSON object (for example with x, y, z)</value></data>
+  <data name="Ai_Animation_BadFrame" xml:space="preserve"><value>{value} in frames is not a frame number (0 or more)</value></data>
+  <data name="Ai_Animation_TooManyRenders" xml:space="preserve"><value>At most {count} frames per call</value></data>
+  <data name="Ai_Animation_NoFile" xml:space="preserve"><value>File not found: {path}</value></data>
+  <data name="Ai_Animation_CantRead" xml:space="preserve"><value>Can't read the file: {path}</value></data>
+  <data name="Ai_Animation_NoDocument" xml:space="preserve"><value>No open document "{name}". Open documents: {documents}</value></data>
+  <data name="Ai_Animation_ParentLoop" xml:space="preserve"><value>"{name}" can't go under itself or its own child</value></data>
+  <data name="Ai_Animation_NoKeys" xml:space="preserve"><value>No keys to set or delete</value></data>
+  <data name="Ai_Animation_TooManyKeys" xml:space="preserve"><value>At most {count} key entries per call</value></data>
+  <data name="Ai_Animation_EmptyKey" xml:space="preserve"><value>The key for "{name}" at frame {frame} gives no value (position, rotation, scale, opacity or clip)</value></data>
+  <data name="Ai_Model3D_NotModel" xml:space="preserve"><value>Layer {index} "{name}" is not a 3D object layer</value></data>
+  <data name="Ai_Model3D_BadFrame" xml:space="preserve"><value>No frame {frame} (the document has {count} frames; add more with add_frame)</value></data>
+  <data name="Ai_Skin_ModelLayer" xml:space="preserve"><value>Layer {index} "{name}" is a 3D object layer and has no skins</value></data>
+  <data name="Ai_Skin_NoCells" xml:space="preserve"><value>No cells to put in (the picture is empty or the split settings are larger than the picture)</value></data>
+  <data name="Ai_Skin_PartTooSmall" xml:space="preserve"><value>The cells ({width}×{height}) are larger than the layer ({partWidth}×{partHeight}); enlarge it with set_part or use a normal layer</value></data>
+  <data name="Ai_Skin_Exists" xml:space="preserve"><value>Layer "{layer}" already has a skin "{name}"; pass replace=true to replace it or give another skin name</value></data>
+  <data name="AiKey_AuthName" xml:space="preserve"><value>API key</value></data>
+  <data name="Api_ChooserTip" xml:space="preserve"><value>{name}: chat through its API directly, no CLI needed (beta). Needs an API key; usage is billed.</value></data>
+  <data name="AiKey_OllamaAccount" xml:space="preserve"><value>Ollama on this computer</value></data>
+  <data name="Api_OllamaChooserTip" xml:space="preserve"><value>Ollama: chat with a model running in Ollama on this computer (beta). No key or fees; uses the models you pulled.</value></data>
+  <data name="AiKey_Invalid" xml:space="preserve"><value>The key is wrong or can't be used: {error}</value></data>
+  <data name="AiKey_Unreachable" xml:space="preserve"><value>Couldn't reach {name}: {error}</value></data>
+  <data name="AiKey_NoModels" xml:space="preserve"><value>No model is available. For Ollama, pull one in a terminal first (for example ollama pull qwen3), then check again.</value></data>
+  <data name="AiKey_ModelDefault" xml:space="preserve"><value>Default ({model})</value></data>
+  <data name="Api_NoImages" xml:space="preserve"><value>This AI can't take images, so the attached images were left out.</value></data>
+  <data name="Api_ToolLimit" xml:space="preserve"><value>Stopped after too many tool calls in one turn ({count}). Send again to continue.</value></data>
+  <data name="Api_Error" xml:space="preserve"><value>{name} error ({status}): {message}</value></data>
+  <data name="Api_ResumeMissing" xml:space="preserve"><value>Couldn't find this conversation's history file, so it continues as a new conversation.</value></data>
+  <data name="AiKey_CliHint" xml:space="preserve"><value>You can also use an API key instead of signing in (usage is billed). The key is stored only in Chickxel's settings folder on this computer and passed to {product} as the {variable} environment variable.</value></data>
+  <data name="AiKey_ApiTitle" xml:space="preserve"><value>Connect {name} (beta)</value></data>
+  <data name="AiKey_ApiHint" xml:space="preserve"><value>Chats by calling the {name} API directly. Usage is billed by {name}. The key is stored only in Chickxel's settings folder on this computer. Some models handle the editor tools poorly.</value></data>
+  <data name="AiKey_OllamaHint" xml:space="preserve"><value>Connects to Ollama running on this computer (or the address below). Pull a model that supports tool calling first (for example qwen3 or llama3.1). Small models may handle the editor tools poorly.</value></data>
+  <data name="AiKey_Connect" xml:space="preserve"><value>Save and connect</value></data>
+  <data name="AiKey_OllamaDownload" xml:space="preserve"><value>Download Ollama</value></data>
+  <data name="AiKey_OllamaPull" xml:space="preserve"><value>Pull a model (terminal)</value></data>
+  <data name="AiKey_OllamaUrl" xml:space="preserve"><value>Ollama address</value></data>
+  <data name="AiKey_Watermark" xml:space="preserve"><value>Paste an API key</value></data>
+  <data name="AiKey_GetKey" xml:space="preserve"><value>Get a key</value></data>
+  <data name="AiKey_Title" xml:space="preserve"><value>Use an API key</value></data>
+  <data name="AiKey_Removed" xml:space="preserve"><value>Removed the {name} API key.</value></data>
+  <data name="AiKey_StateNone" xml:space="preserve"><value>No key</value></data>
+  <data name="AiKey_StateSaved" xml:space="preserve"><value>Key saved</value></data>
+  <data name="AiKey_Remove" xml:space="preserve"><value>Remove key</value></data>
+  <data name="AiKey_StatusIntro" xml:space="preserve"><value>These AIs are called through their APIs directly, without a CLI (beta). Enter a key by choosing the AI in the AI chat window.</value></data>
+  <data name="AiKey_StatusGroup" xml:space="preserve"><value>API connections (beta)</value></data>
 </root>

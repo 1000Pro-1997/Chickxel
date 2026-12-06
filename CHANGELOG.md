@@ -2,6 +2,143 @@
 
 When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This English file is the original; write the same section in Korean in `CHANGELOG.ko.md` with the same heading (`## vX.Y.Z (date)`). Optional `CHANGELOG.<language>.md` files use the same headings. Inside a section, give each change a one-line summary subheading (`### Subheading`) followed directly by two to five short bullet points (`- Sentence`). The release notes and the app's update window read these version sections, preferring the selected UI language and falling back to English.
 
+## 미배포
+
+### File list thumbnails follow edits right away
+- The file list shows the open document's current picture shortly after each edit, including edits the AI makes through MCP, not only after switching tabs.
+- A file changed on disk no longer keeps its old thumbnail until the app is restarted.
+
+### More 3D shapes: prisms, n-sided pyramids, Platonic solids, capsules, pipes and rounding
+- 3D shapes in Pixel to 3D add Prism, Platonic solid, Capsule and Pipe. Prisms and pyramids take a number of sides from 3 to 12 (triangular, pentagonal, hexagonal and so on).
+- Platonic solid makes a tetrahedron, octahedron, dodecahedron or icosahedron that fills the shape box.
+- Rounding rounds every edge of a box or the side edges of a prism; a 4-sided prism facing front becomes a rounded rectangle.
+- Pipe is a hollow cylinder whose wall thickness is set with Tube.
+
+### AI chat with API keys, Ollama, OpenRouter, Grok and DeepSeek (beta)
+- Claude, Codex and Gemini can also run on an API key instead of a sign-in: paste the key on the sign-in screen; it is stored only on this computer and passed to the CLI.
+- New AIs in the chat list talk to their APIs directly without a CLI: OpenRouter, Grok (xAI) and DeepSeek with an API key, and Ollama with models running on this computer.
+- They use the same editor tools as the other AIs; models that handle tools poorly may not get far. DeepSeek can't see images.
+- Saved keys can be removed in AI Status and Settings.
+- When asked to create or organize files, the AI (chat and external connections) now aims for one tidy Chickxel project: sequences as tagged frames, same-size variants (tiles, weapons, monsters) as skins of one layer.
+
+### AI can animate: 3D object layers and the Animation tab
+- The AI (chat and External AI Connection) can turn, move and scale 3D object layers per frame, fill in smooth turns between two keys, move their pivot, and add 3D model files as new 3D layers.
+- The AI can work in the Animation tab: add pictures, open documents (3D layers become 3D objects) or empty group objects, change them, set and delete many keyframes at once with easing, change scene settings, look at rendered frames and make the result into a new tab.
+- The AI can gather separate picture files into one document as skins of one layer (one skin per file): single pictures become one frame, sprite sheets are cut into frames (grid found automatically, or a given cell size or count), animated files keep their frames. The canvas grows and frames are added as needed.
+- Two new tool groups in the AI tool settings, 3D object layers and Animation tab, can be turned off like the others. Each AI change in the Animation tab is one undo step there.
+
+### Indonesian, Vietnamese and Thai
+- The app can now be shown in Indonesian, Vietnamese and Thai, so it has the same 14 languages as the website. Pick one in Preferences > General > Language.
+- AI-made effects are translated into these languages too, and the effect language list shows Portuguese as `pt-BR`, the code the app uses, so a Portuguese translation is marked as done.
+
+### Pick, drag and delete several animation objects
+- In the Objects list, Ctrl+click adds or removes one object and Shift+click selects a range; drag or delete them together.
+- Deleting a parent now deletes its children too instead of moving them up a level.
+- Pressing a row again right after selecting it starts a drag instead of renaming; double-click and release to rename.
+
+### Several animations such as walk and attack in one animation file
+- Pick and add animations at the start of the Animation tab's playback bar, like Unity animation clips. Objects and the hierarchy are shared; only the keys differ per animation.
+- Its menu duplicates, renames, reorders and deletes animations and sets whether each loops in game engines. Everything is saved in one `.chickxel-anim` file.
+- Unity export writes one clip per animation as states of the Animator Controller; Godot export puts each into the AnimationPlayer. The first one in the list plays by default.
+- Dragging an open document onto the stage now puts its center under the mouse, the same as dragging a file.
+
+### Turn animation objects on and off with a check box, keyed per frame
+- Every row in the Objects list now starts with a check box, like turning a GameObject on or off in Unity. Unchecking hides the object and its children.
+- Changing the check box sets a key on the current frame, so objects can appear and disappear during an animation. The timeline shows it as a Visible row that switches exactly at its keys.
+- Unity export writes it as a GameObject active (m_IsActive) curve; Godot export as a visible track.
+
+### Animation export (GIF, APNG, PNG, MP4), grouped in the file list, and gallery upload
+- Export… at the bottom of the Animation tab writes each animation as GIF, APNG, PNG per frame or MP4 (needs ffmpeg). Files are named `{file name}@{animation}` and go next to the animation file by default.
+- `.chickxel-anim` files now show in the file list with a first-frame thumbnail, with the exported files grouped under them. Clicking one opens it in the Animation tab (File > Open works too).
+- Upload to Gallery while the Animation tab is showing renders the selected animation and uploads it as a GIF or PNG.
+
+### Pick skins for animation objects
+- Layers with skins now show the current skin name at the right of their row in the Objects list; click it to switch to another skin.
+- All skins come in with the same size and pivot, so switching keeps the object in place, and they are saved in the animation file.
+
+### Double-click in the Animation tab's file list opens the file in Draw
+- Double-clicking a picture in the Animation tab's file list now switches to the Draw screen and opens it. To add it as an object, drag it onto the stage or use Add image.
+- Animation files (.chickxel-anim) still open in the Animation tab on double-click.
+
+### Fold the Animation tab's file pane
+- The folder button at the top of the Animation tab's tool bar folds and unfolds the Files and Open documents pane on the left, like the Draw screen's file pane. It stays folded next time.
+
+### Copy, cut and paste animation objects
+- In the Objects list, Ctrl+C, Ctrl+X and Ctrl+V copy and paste the selected objects together with their children (also in the right-click menu). They can be pasted into another animation file too.
+- Duplicate (Ctrl+D) now copies children too and works on several selected objects at once.
+
+### Edit in Draw for animation objects
+- Right-click an object and choose Edit in Draw to switch to the Draw screen, open the file or open document it came from, and select the layer with the same name.
+- If its source can't be found, its picture opens as a new document tab.
+
+### Animation picture playback starts on the first tag and stays after deleting keys
+- A tagged document added to the Animation tab now plays only its first tag at first. Without tags it plays all frames as before.
+- Deleting all playback keys in the inspector's Animation group now keeps what was playing (tag, frame, range, loop and speed), the same way deleting position keys keeps the position.
+
+### One export window for animations (Ctrl+E)
+- In the Animation tab, Ctrl+E or Export… at the bottom picks GIF, APNG, PNG per frame, MP4, Unity or Godot in one window. The separate Unity and Godot buttons moved into it.
+
+### Animations button in the Animation import pane
+- The import pane on the left of the Animation tab has a new Animations button that shows only animation files (.chickxel-anim). Double-click one to open it.
+
+### Parent effects look the same in Animation as in Draw
+- An effect on a parent layer set to Combined with children (an outline around a character, for example) is split among the parts when brought into Animation, as if each part had been drawn with it: a pixel the effect changed goes to the part drawn there, and a new pixel around the picture (outline, shadow) goes to the nearest part. The character looks the same as in Draw, and turning one part takes its own share of the outline with it.
+- Apply permanently now works for effects Combined with children too. The changed pixels are split among the child layers the same way (parts grow to fit).
+- Layer opacity comes in as the object's opacity instead of being baked into the picture, so a parent fades its children too.
+
+### Animation timeline: All row and key marks
+- The top row of the timeline, All, gathers every object's keys per frame. Click a key there to select (and drag) every key at that frame, or click the name to select all keys.
+- Frames that have any key get a small mark under the frame numbers.
+
+### Animation reopens where you left off
+- Animation files open in tabs above the stage, like documents in Draw. New and Open add a tab, and each tab keeps its own undo, selection and frame.
+- The animation files that were open in the Animation tab open again the next time you start Chickxel, with the same tab chosen.
+- Backdrop and the snap buttons moved to the top bar, next to the AI button (they stay above the stage when Animation is in its own window).
+- Opening an animation file brings in changes from its linked documents (new effects and so on) right away, instead of only after visiting Draw.
+
+### Effects added to a layer with children cover the children too
+- An effect added to a layer that has children (a character, for example) now applies to the picture combined with its children from the start, so an outline on the parent goes around the whole character.
+- The effect settings in Tool settings now have Apply to (This layer only · Combined with children), so you can switch it without opening the Effects window.
+
+### Settings of the effect picked in the timeline appear above the tool settings
+- Picking an effect in the timeline now shows its settings at the top of the Tool settings panel, so you don't have to scroll down to find them.
+
+### Animation objects stay linked to the document they came from
+- Changing a layer's picture or pivot in Draw now shows up right away on the animation objects taken from that document (no need to drag it in again). A moved pivot keeps the picture where it is.
+- Changing a pivot in Animation changes that layer's pivot too (a document that isn't open is opened in a Draw tab; you save it yourself).
+
+### Animation export uses an export list, like Draw
+- The animation Export window (Ctrl+E) now looks like Draw's: the export list on the left, format, name, location and animations in the middle, and a playing preview on the right.
+- The list is saved in the animation file, and rows with their box ticked are rebuilt every time you save (Ctrl+S).
+
+### Pop the animation timeline out into its own window
+- The Pop out button at the right end of the Animation playback bar moves the playback bar and timeline into their own window so you can make them big (the stage takes the whole center panel). Close the window to put them back.
+
+### Skin previews in the Animation tab too
+- An animation object's skin chip now opens the same menu as the timeline's skin chip. With Show as previews on, each skin is a picture card to pick from (both share the setting).
+
+### Buttons respond to the first click while a drop-down list is open
+- With a drop-down list or a name suggestion list open, clicking another button closed the list but did nothing else, so it took a second click. The click now closes the list and presses the button.
+- The same fix applies to the Animation tab's timing balloon, the AI chat image balloon and the tile and auto-tile menus in the tileset panel.
+
+### Adding a picture from AI chat or Pixelate switches to the Draw tab
+- Add as new layer in AI chat and Apply in Pixelate now switch to the Draw tab when another tab is showing, so the transform mode for the added picture is on screen right away.
+- When nothing is open, the picture opens as a new document in the Draw tab the same way.
+
+### Full tag names on hover in the timeline
+- When a tag name doesn't fit in its box on the timeline's tag strip, hovering the tag shows the whole name in a tooltip.
+- Names that fit show no tooltip, and pressing the tag hides it until the mouse moves again.
+
+### Playback loops the selected frames
+- With two or more frame headers selected in the timeline (drag, Shift+click or Ctrl+click), playback loops only those frames; frames that aren't next to each other play in order.
+- A selected tag still comes first, with its direction and play-once setting. Selecting cels or layers, or a single frame, plays every frame again.
+- Changing the selection while playing updates the loop right away.
+
+### Preview playback settings: play once, a set count, pause at the end
+- The arrow next to the preview's play button opens playback settings. The default is still to loop forever.
+- Play once plays one pass from the first frame on each press and stops; Fixed count plays that many passes.
+- Pause (ms) under After the last frame shows the last frame that much longer before going back to the start. The settings are saved with the app.
+
 ## v1.14.165 (2026-12-05)
 
 ### Script effects can turn and scale 3D object layers
@@ -132,6 +269,11 @@ When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This 
 - Pixel to 3D models use far fewer vertices: flat areas of one color become one large face (also in saved 3D files).
 - A shallow straight line along the edge of a filled shape no longer leaves small holes in the face next to the slope.
 - The face list shows the six main faces (Front, Back, Left, Right, Top, Bottom) first; hidden layers and inner faces follow below.
+- Layers copied in the timeline and pasted into another document now become new layers there (children, settings and 3D objects included) instead of drawing over the current layer, also when pasting with the canvas focused.
+- Split into frames by grid shows a preview: the cells it will cut are drawn on the picture with their frame numbers, and only the settings of the chosen way (cell size, cell count or auto) are shown.
+- The split window guesses the cell size from the picture when it opens, and Auto detect fills it in again. It looks for a grid first: cell count when that splits the sheet cleanly, otherwise the same cells with just enough margin and spacing so no sprite is cut; only sheets with no grid get Auto (per blob). Check the preview, adjust, then split.
+- Add as 3D layer (Pixel to 3D and the 3D model tab) opens the model in a new document tab with just that 3D layer and switches to it.
+- Copy images only (Ctrl+Shift+C) on layers pastes one plain canvas-size layer per copied layer, showing it as it looks (3D objects and parts become ordinary pixels without their own layer box).
 - Settings in the 3D model tab can be undone and redone (Ctrl+Z, Ctrl+Shift+Z or Ctrl+Y, and Edit > Undo while the tab is shown).
 - Edit > Undo and Redo only act on the tab you are looking at: in Pixel to 3D, 3D model and Animation they undo that tab, and never the hidden drawing.
 - The 3D model tab has the same buttons as Pixel to 3D: Save as 3D file…, Add as 3D layer and Add as pixels. Import is now Convert to 2D pixels (beta).

@@ -90,6 +90,22 @@ public sealed partial class SpriteProject
     /// 같은 크기 그림 여러 장(움직이는 GIF·영상 프레임)으로 새 프로젝트를 만든다: 레이어 1개, 그림마다 프레임 하나(길이 = <paramref name="durationsMs"/>).
     /// 그림이 없거나 크기가 다르면 <see cref="ArgumentException"/>.
     /// </summary>
+    /// <summary>
+    /// 3D 오브젝트 레이어 하나짜리 새 문서(캔버스 = 레이어 크기 <paramref name="size"/>, 프레임 하나, 변형 없이 그림 <paramref name="image"/>). 실행취소 기록 없이 시작한다.
+    /// </summary>
+    public static SpriteProject FromModel(ModelObject model, Size size, PixelImage image, string name)
+    {
+        ArgumentNullException.ThrowIfNull(model);
+        if (image.Size != size) throw new ArgumentException(null, nameof(image));
+        var p = CreateBlank(size.Width, size.Height);
+        var layer = new Layer(name) { Kind = LayerKind.Part, PartSize = size, PartOffset = Point.Empty, Model = model };
+        p._layers.Add(layer);
+        var frame = new Frame();
+        p._frames.Add(frame);
+        p._cels[new(layer, frame, null)] = image;
+        return p;
+    }
+
     public static SpriteProject FromFrames(IReadOnlyList<PixelImage> images, IReadOnlyList<int> durationsMs, string? layerName = null)
     {
         if (images.Count == 0) throw new ArgumentException(null, nameof(images));

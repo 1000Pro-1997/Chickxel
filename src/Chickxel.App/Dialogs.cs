@@ -237,7 +237,11 @@ public sealed class AnchorPicker : Grid
     public event EventHandler? Changed;
 }
 
-/// <summary>시트 한 장을 격자(칸 크기/칸 수) 또는 자동(덩어리)으로 나눠 프레임으로 만드는 설정.</summary>
+/// <summary>
+/// 시트 한 장을 격자(칸 크기/칸 수) 또는 자동(덩어리)으로 나눠 프레임으로 만드는 설정. 왼쪽 미리보기에 자를 칸을 그림 위에 바로 그리고(칸 번호 = 프레임 차례,
+/// 칸 밖은 흐리게), 오른쪽에는 고른 방식에 쓰는 설정만 그 방식 이름의 묶음 상자로 보인다. 열 때 그림에서 칸 크기(또는 덩어리마다)를 짐작해 채운다
+/// (<see cref="Chickxel.Core.Slicing.SheetDetector"/>).
+/// </summary>
 public sealed class SplitFramesDialog : DialogBase
 {
     private readonly ComboBox _method;
@@ -245,6 +249,8 @@ public sealed class SplitFramesDialog : DialogBase
     private readonly NumericUpDown _offX, _offY, _padX, _padY, _cols, _rows, _minSize;
     private readonly CheckBox _skipEmpty;
     private readonly TextBlock _result;
+    private readonly SlicePreview _preview;
+    private readonly Control[] _groups;
     private readonly Chickxel.Core.Model.PixelImage _image;
 
     public SplitFramesDialog(Chickxel.Core.Model.PixelImage image, int cellW, int cellH) : base(UiStrings.S_Dialogs_SplitFramesDialog_AA00952270, UiStrings.S_Dialogs_SplitFramesDialog_CC55D4341C)
@@ -252,9 +258,9 @@ public sealed class SplitFramesDialog : DialogBase
         _image = image;
         // 대상 도움말(F1): 창 = "PNG 열기"의 칸 정보 없는 시트 나누기, 방식 = ④ 그림, 칸 크기·칸 수·자동 최소 크기 줄 = ⑤~⑦ 그림
         this.HelpAt("files-png-import", anchor: "Splitting sheets without cell information");
-        _method = Ui.Combo(170, UiStrings.S_Dialogs_SplitFramesDialog_E531B3BF12, UiStrings.S_Dialogs_SplitFramesDialog_6D54D43F1D, UiStrings.S_Dialogs_SplitFramesDialog_08AC8DBD4F)
-            .HelpAt("files-png-import", shot: "files-png-import-3");
-        if (_method.SelectedIndex < 0) _method.SelectedIndex = 0;
+        string[] methods = [UiStrings.S_Dialogs_SplitFramesDialog_E531B3BF12, UiStrings.S_Dialogs_SplitFramesDialog_6D54D43F1D, UiStrings.S_Dialogs_SplitFramesDialog_08AC8DBD4F];
+        _method = Ui.Combo(170, methods).HelpAt("files-png-import", shot: "files-png-import-3");
+        _method.SelectedIndex = 0;
         decimal[] counts = [1, 2, 3, 4, 5, 6, 8, 10, 12, 16];
         _cellSize = new SizeField(1, image.Width, Math.Min(cellW, image.Width), Math.Min(cellH, image.Height), 60, maxHeight: image.Height)
             .Presets(Ui.SpriteSizes).RecentKey("cell.size");
@@ -266,21 +272,66 @@ public sealed class SplitFramesDialog : DialogBase
         _rows = Ui.Num(1, image.Height, Math.Max(1, image.Height / Math.Max(1, cellH)), 60).Presets(counts).Unit(UiStrings.S_Dialogs_SplitFramesDialog_C156C2AE58).RecentKey("sheet.count");
         _minSize = Ui.Num(1, 1024, 2, 60).Presets(1, 2, 3, 4, 6, 8, 12, 16, 24, 32).Unit("px").RecentKey("autoslice.min");
         _skipEmpty = Ui.Check(UiStrings.S_Dialogs_SplitFramesDialog_B6C30C0EF4, true);
-        _result = Ui.Label("");
-        Body.Children.Add(Ui.Label(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_Dialogs_SplitFramesDialog_B7C2E8311F,image.Width,image.Height)));
-        Body.Children.Add(_method);
-        Body.Children.Add(Ui.Row(Ui.Label(UiStrings.SizeField_CellSize), _cellSize).HelpAt("files-png-import", shot: "files-png-import-4"));
-        Body.Children.Add(Ui.Row(Ui.Label(UiStrings.S_Dialogs_SplitFramesDialog_9C87DD306F), _offX, Ui.Label("Y"), _offY));
-        Body.Children.Add(Ui.Row(Ui.Label(UiStrings.S_Dialogs_SplitFramesDialog_DC3CD0F4DA), _padX, Ui.Label("Y"), _padY));
-        Body.Children.Add(Ui.Row(Ui.Label(UiStrings.S_Dialogs_SplitFramesDialog_D213350F0D), _cols, Ui.Label(UiStrings.S_Dialogs_SplitFramesDialog_7F8BCA446D), _rows).HelpAt("files-png-import", shot: "files-png-import-4"));
-        Body.Children.Add(Ui.Row(Ui.Label(UiStrings.S_Dialogs_SplitFramesDialog_36ABCCA237), _minSize).HelpAt("files-png-import", shot: "files-png-import-4"));
-        Body.Children.Add(_skipEmpty);
-        Body.Children.Add(_result);
+        _result = Ui.Label("", bold: true);
+        _preview = new SlicePreview(image);
+        Closed += (_, _) => _preview.Dispose();
+
+        // 방식마다 그 방식에 쓰는 줄만(이름 칸 폭은 상자끼리 맞춤)
+        Grid Rows(params (string Label, Control Content)[] rows)
+        {
+            var grid = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), RowSpacing = 4, ColumnSpacing = 6 };
+            grid.ColumnDefinitions[0].SharedSizeGroup = "SplitLabel";
+            for (int i = 0; i < rows.Length; i++)
+            {
+                grid.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+                var label = Ui.Label(rows[i].Label);
+                label.VerticalAlignment = VerticalAlignment.Center;
+                Grid.SetRow(label, i);
+                Grid.SetRow(rows[i].Content, i);
+                Grid.SetColumn(rows[i].Content, 1);
+                grid.Children.Add(label);
+                grid.Children.Add(rows[i].Content);
+            }
+            return grid;
+        }
+        _groups =
+        [
+            Ui.Group(methods[0], Rows(
+                (UiStrings.SizeField_CellSize, _cellSize),
+                (UiStrings.S_Dialogs_SplitFramesDialog_9C87DD306F, Ui.Row(_offX, Ui.Label("Y"), _offY)),
+                (UiStrings.S_Dialogs_SplitFramesDialog_DC3CD0F4DA, Ui.Row(_padX, Ui.Label("Y"), _padY)))).HelpAt("files-png-import", shot: "files-png-import-4"),
+            Ui.Group(methods[1], Rows(
+                (UiStrings.S_Dialogs_SplitFramesDialog_D213350F0D, _cols),
+                (UiStrings.S_Dialogs_SplitFramesDialog_7F8BCA446D, _rows))).HelpAt("files-png-import", shot: "files-png-import-4"),
+            Ui.Group(methods[2], Rows(
+                (UiStrings.S_Dialogs_SplitFramesDialog_36ABCCA237, _minSize))).HelpAt("files-png-import", shot: "files-png-import-4"),
+        ];
+        var settings = new StackPanel { Spacing = 4, Width = 300 };
+        var intro = Ui.Label(string.Format(global::System.Globalization.CultureInfo.CurrentCulture, UiStrings.S_Dialogs_SplitFramesDialog_B7C2E8311F, image.Width, image.Height));
+        intro.TextWrapping = TextWrapping.Wrap;
+        settings.Children.Add(intro);
+        var detect = Ui.Button(VectorIcon.Sparkles, UiStrings.SplitFrames_Detect, (_, _) => Detect()).Tip(UiStrings.SplitFrames_DetectTip);
+        settings.Children.Add(Ui.Row(_method, detect));
+        settings.Children.AddRange(_groups);
+        settings.Children.Add(_skipEmpty);
+        Grid.SetIsSharedSizeScope(settings, true);
+
+        var left = new StackPanel { Spacing = 4 };
+        left.Children.Add(new Border { Child = _preview, BorderBrush = AppTheme.BorderBrush, BorderThickness = new Thickness(1) });
+        left.Children.Add(_result);
+        var layout = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,Auto"), ColumnSpacing = 12 };
+        Grid.SetColumn(settings, 1);
+        layout.Children.Add(left);
+        layout.Children.Add(settings);
+        Body.Children.Add(layout);
+
         _cellSize.Changed += (_, _) => UpdateResult();
         foreach (var n in new[] { _offX, _offY, _padX, _padY, _cols, _rows, _minSize })
             n.ValueChanged += (_, _) => UpdateResult();
         _method.SelectionChanged += (_, _) => UpdateResult();
         _skipEmpty.IsCheckedChanged += (_, _) => UpdateResult();
+        // 그림을 보고 나누는 법을 짐작해 채워 연다(못 찾으면 받은 칸 크기 그대로)
+        if (Chickxel.Core.Slicing.SheetDetector.Guess(image) is { } guess) Apply(guess);
         UpdateResult();
         OkButton.Click += (_, _) =>
         {
@@ -288,6 +339,39 @@ public sealed class SplitFramesDialog : DialogBase
             Ui.Error(this, UiStrings.S_Dialogs_SplitFramesDialog_7AE557EFFF);
             DialogResult = DialogResult.None;
         };
+    }
+
+    /// <summary>'자동 찾기': 그림에서 나누는 법을 다시 짐작해 채운다(<see cref="Apply"/>). 못 찾으면 알림만. 채운 뒤 미리보기를 보고 고쳐서 나누면 된다.</summary>
+    private void Detect()
+    {
+        if (Chickxel.Core.Slicing.SheetDetector.Guess(_image) is not { } guess)
+        {
+            Ui.Info(this, UiStrings.SplitFrames_DetectNone);
+            return;
+        }
+        Apply(guess);
+        UpdateResult();
+    }
+
+    /// <summary>
+    /// 짐작한 나누는 법을 채운다: 칸 단위 격자가 기본 — 여백·간격 없이 칸 수만으로 나뉘면 '격자 – 칸 수', 여백·간격을 조금 조절했으면 '격자 – 칸 크기'
+    /// (칸 크기·여백·간격, 두 방식 숫자를 함께 맞춤). 격자를 못 찾은 들쭉날쭉한 시트만 '자동(덩어리마다)'.
+    /// </summary>
+    private void Apply(Chickxel.Core.Slicing.SheetGuess guess)
+    {
+        if (guess.Grid is not { } grid)
+        {
+            _method.SelectedIndex = 2;
+            return;
+        }
+        _cellSize.Size = new PixelSize(grid.CellW, grid.CellH);
+        _offX.Value = grid.OffsetX;
+        _offY.Value = grid.OffsetY;
+        _padX.Value = grid.PadX;
+        _padY.Value = grid.PadY;
+        _cols.Value = guess.Columns;
+        _rows.Value = guess.Rows;
+        _method.SelectedIndex = guess.ByCount(_image.Width, _image.Height) ? 1 : 0;
     }
 
     /// <summary>나눌 칸들(위→아래, 왼쪽→오른쪽).</summary>
@@ -315,10 +399,80 @@ public sealed class SplitFramesDialog : DialogBase
 
     private void UpdateResult()
     {
+        int method = Math.Max(0, _method.SelectedIndex);
+        for (int i = 0; i < _groups.Length; i++) _groups[i].IsVisible = i == method;
+        // 자동은 덩어리만 자르므로 빈 칸이 없음
+        _skipEmpty.IsVisible = method != 2;
         var rects = Rects;
+        _preview.Show(rects);
         _result.Text = rects.Count == 0
             ? UiStrings.S_Dialogs_UpdateResult_0CE7149528
             : string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_Dialogs_UpdateResult_7A4F61BFA8,rects.Count,rects.Max(r => r.Width),rects.Max(r => r.Height));
+    }
+
+    /// <summary>나눌 그림 위에 자를 칸(강조색 테두리 + 프레임 차례 번호)을 그린다. 칸 밖은 흐리게.</summary>
+    private sealed class SlicePreview : Control, IDisposable
+    {
+        private const double MaxWidth = 420, MaxHeight = 380, Pad = 6;
+        /// <summary>칸이 이보다 많으면 칸마다 밝게 다시 그리지 않고 테두리만(느려지지 않게).</summary>
+        private const int HighlightLimit = 400;
+        private static readonly IPen CellPen = new Pen(AppTheme.AccentBrush, 1);
+        private static readonly Typeface NumberFace = new(FontFamily.Default, FontStyle.Normal, FontWeight.Bold);
+
+        private readonly Bitmap _bitmap;
+        private readonly int _w, _h;
+        private readonly double _scale;
+        private List<System.Drawing.Rectangle> _rects = [];
+
+        public SlicePreview(Chickxel.Core.Model.PixelImage image)
+        {
+            _w = image.Width;
+            _h = image.Height;
+            _bitmap = ImageUtil.ToBitmap(image);
+            // 작은 시트는 정수배로 키워 픽셀이 고르게, 큰 시트는 칸에 맞게 줄임
+            double fit = Math.Min((MaxWidth - 2 * Pad) / _w, (MaxHeight - 2 * Pad) / _h);
+            _scale = fit >= 1 ? Math.Floor(fit) : fit;
+            Width = _w * _scale + 2 * Pad;
+            Height = _h * _scale + 2 * Pad;
+            ClipToBounds = true;
+        }
+
+        public void Dispose() => _bitmap.Dispose();
+
+        public void Show(List<System.Drawing.Rectangle> rects)
+        {
+            _rects = rects;
+            InvalidateVisual();
+        }
+
+        public override void Render(DrawingContext g)
+        {
+            g.FillRectangle(AppTheme.PanelBrush, new Rect(Bounds.Size));
+            var area = new Rect(Pad, Pad, _w * _scale, _h * _scale);
+            AppTheme.DrawChecker(g, area, Math.Clamp(_scale * 2, 4, 8));
+            var source = new Rect(0, 0, _w, _h);
+            Rect ToScreen(System.Drawing.Rectangle r) => new(Pad + r.X * _scale, Pad + r.Y * _scale, r.Width * _scale, r.Height * _scale);
+            bool highlight = _rects.Count <= HighlightLimit;
+            using (ImageUtil.Pixelated(g))
+            {
+                using (g.PushOpacity(highlight ? 0.3 : 1)) g.DrawImage(_bitmap, source, area);
+                if (highlight)
+                    foreach (var r in _rects)
+                        using (g.PushClip(ToScreen(r))) g.DrawImage(_bitmap, source, area);
+            }
+            for (int i = 0; i < _rects.Count; i++)
+            {
+                var cell = ToScreen(_rects[i]);
+                g.DrawRectangle(null, CellPen, cell.Deflate(0.5));
+                // 프레임 차례: 칸이 글자보다 넉넉할 때만
+                if (!highlight || cell.Width < 14 || cell.Height < 12) continue;
+                var text = new FormattedText((i + 1).ToString(global::System.Globalization.CultureInfo.InvariantCulture), global::System.Globalization.CultureInfo.CurrentCulture,
+                    FlowDirection.LeftToRight, NumberFace, 9, Brushes.White);
+                var box = new Rect(cell.X + 1, cell.Y + 1, text.Width + 4, text.Height);
+                g.FillRectangle(AppTheme.AccentBrush, box);
+                g.DrawText(text, new Avalonia.Point(box.X + 2, box.Y));
+            }
+        }
     }
 }
 

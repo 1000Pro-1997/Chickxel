@@ -29,6 +29,12 @@ on:
         required: false
       DISCORD_RELEASE_WEBHOOK_TR:
         required: false
+      DISCORD_RELEASE_WEBHOOK_ID:
+        required: false
+      DISCORD_RELEASE_WEBHOOK_VI:
+        required: false
+      DISCORD_RELEASE_WEBHOOK_TH:
+        required: false
   workflow_dispatch:
     inputs:
       message_id:
@@ -36,7 +42,7 @@ on:
         required: false
         type: string
       language:
-        description: "Channel of the message to update: en, ko, zh-Hans, zh-Hant, ja, es, pt-BR, de, fr, ru or tr (only used with message_id)"
+        description: "Channel of the message to update: en, ko, zh-Hans, zh-Hant, ja, es, pt-BR, de, fr, ru, tr, id, vi or th (only used with message_id)"
         required: false
         type: string
       tag:
@@ -75,6 +81,9 @@ jobs:
           DISCORD_RELEASE_WEBHOOK_FR: ${{ secrets.DISCORD_RELEASE_WEBHOOK_FR }}
           DISCORD_RELEASE_WEBHOOK_RU: ${{ secrets.DISCORD_RELEASE_WEBHOOK_RU }}
           DISCORD_RELEASE_WEBHOOK_TR: ${{ secrets.DISCORD_RELEASE_WEBHOOK_TR }}
+          DISCORD_RELEASE_WEBHOOK_ID: ${{ secrets.DISCORD_RELEASE_WEBHOOK_ID }}
+          DISCORD_RELEASE_WEBHOOK_VI: ${{ secrets.DISCORD_RELEASE_WEBHOOK_VI }}
+          DISCORD_RELEASE_WEBHOOK_TH: ${{ secrets.DISCORD_RELEASE_WEBHOOK_TH }}
           TARGET_LANG: ${{ inputs.language }}
           RELEASE_TAG: ${{ inputs.tag || github.event.release.tag_name }}
         run: |
@@ -113,7 +122,8 @@ jobs:
           # 릴리스 설명의 언어 절 머리(release.yml의 LANGS와 같은 이름) → 언어 코드. 첫 절(머리 없음)은 영어.
           SECTION_LANGS = {"english": "en", "한국어": "ko", "korean": "ko", "简体中文": "zh-Hans", "繁體中文": "zh-Hant",
                            "日本語": "ja", "español": "es", "português (brasil)": "pt-BR", "deutsch": "de",
-                           "français": "fr", "русский": "ru", "türkçe": "tr"}
+                           "français": "fr", "русский": "ru", "türkçe": "tr",
+                           "bahasa indonesia": "id", "tiếng việt": "vi", "ไทย": "th"}
           # Generic fix sections ("### Fixes" / "### 고친 것") say nothing as a heading alone: list their items under it instead.
           FIX_TITLES = ("fixes", "fixed", "bug fixes", "고친 것", "고친 점", "버그 수정", "수정")
 
@@ -201,6 +211,18 @@ jobs:
                      "more": "Devamı için sürüm notlarının tamamına bakın.", "downloads": "İndirmeler",
                      "release_page": "Sürüm sayfası", "notes": "Sürüm notlarının tamamı", "view": "GitHub'da görüntüle",
                      "footer": "Chickxel Güncellemeleri"},
+              "id": {"title": "Pembaruan Chickxel {tag}", "empty": "Lihat catatan rilis lengkap untuk detailnya.",
+                     "more": "Lihat catatan rilis lengkap untuk selebihnya.", "downloads": "Unduhan",
+                     "release_page": "Halaman rilis", "notes": "Catatan rilis lengkap", "view": "Lihat di GitHub",
+                     "footer": "Pembaruan Chickxel"},
+              "vi": {"title": "Bản cập nhật Chickxel {tag}", "empty": "Xem ghi chú phát hành đầy đủ để biết chi tiết.",
+                     "more": "Xem phần còn lại trong ghi chú phát hành đầy đủ.", "downloads": "Tải xuống",
+                     "release_page": "Trang phát hành", "notes": "Ghi chú phát hành đầy đủ", "view": "Xem trên GitHub",
+                     "footer": "Cập nhật Chickxel"},
+              "th": {"title": "อัปเดต Chickxel {tag}", "empty": "ดูรายละเอียดในบันทึกประจำรุ่นฉบับเต็ม",
+                     "more": "ดูส่วนที่เหลือในบันทึกประจำรุ่นฉบับเต็ม", "downloads": "ดาวน์โหลด",
+                     "release_page": "หน้ารุ่น", "notes": "บันทึกประจำรุ่นฉบับเต็ม", "view": "ดูบน GitHub",
+                     "footer": "อัปเดต Chickxel"},
           }
 
           all_headings = section_headings()
@@ -226,7 +248,8 @@ jobs:
                    ("ja", "DISCORD_RELEASE_WEBHOOK_JA", False), ("es", "DISCORD_RELEASE_WEBHOOK_ES", False),
                    ("pt-BR", "DISCORD_RELEASE_WEBHOOK_PT_BR", False), ("de", "DISCORD_RELEASE_WEBHOOK_DE", False),
                    ("fr", "DISCORD_RELEASE_WEBHOOK_FR", False), ("ru", "DISCORD_RELEASE_WEBHOOK_RU", False),
-                   ("tr", "DISCORD_RELEASE_WEBHOOK_TR", False)]
+                   ("tr", "DISCORD_RELEASE_WEBHOOK_TR", False), ("id", "DISCORD_RELEASE_WEBHOOK_ID", False),
+                   ("vi", "DISCORD_RELEASE_WEBHOOK_VI", False), ("th", "DISCORD_RELEASE_WEBHOOK_TH", False)]
 
           message_id = os.environ.get("MESSAGE_ID", "").strip()
           if message_id and not message_id.isdigit():

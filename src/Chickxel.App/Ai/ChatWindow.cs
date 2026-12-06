@@ -544,7 +544,7 @@ public sealed partial class ChatWindow : Window
                 Placement = PlacementMode.Top,
                 Content = new TextBlock { Text = message, TextWrapping = TextWrapping.Wrap, MaxWidth = 320, Foreground = AppTheme.TextBrush },
             };
-            flyout.ShowAt(button);
+            PopupMenus.Show(button, flyout);
         };
         return button;
     }

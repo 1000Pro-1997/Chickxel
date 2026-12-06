@@ -364,22 +364,22 @@ public sealed partial class AutoTileEditorDialog
         {
             var tiles = Rule.Tiles;
             if (tiles.IsDefaultOrEmpty) return;
-            var menu = new ContextMenu();
+            var menu = new List<object>();
             if (chip >= 0)
             {
                 var c = tiles[chip];
-                menu.Items.Add(Item(UiStrings.AutoTile_WeightSet, VectorIcon.Pencil, () =>
+                menu.Add(Item(UiStrings.AutoTile_WeightSet, VectorIcon.Pencil, () =>
                 {
                     if (WeightDialog.Ask(_owner, c.Weight) is { } weight && weight != c.Weight)
                         SetTiles(tiles.SetItem(chip, c with { Weight = weight }));
                 }));
-                menu.Items.Add(Item(UiStrings.AutoTile_WeightUp, VectorIcon.Plus, () => SetTiles(tiles.SetItem(chip, c with { Weight = c.Weight + 1 })), c.Weight < int.MaxValue));
-                menu.Items.Add(Item(UiStrings.AutoTile_WeightDown, VectorIcon.Minus, () => SetTiles(tiles.SetItem(chip, c with { Weight = c.Weight - 1 })), c.Weight > 1));
-                menu.Items.Add(Item(UiStrings.AutoTile_RemoveTile, VectorIcon.X, () => SetTiles(tiles.RemoveAt(chip))));
-                menu.Items.Add(new Separator());
+                menu.Add(Item(UiStrings.AutoTile_WeightUp, VectorIcon.Plus, () => SetTiles(tiles.SetItem(chip, c with { Weight = c.Weight + 1 })), c.Weight < int.MaxValue));
+                menu.Add(Item(UiStrings.AutoTile_WeightDown, VectorIcon.Minus, () => SetTiles(tiles.SetItem(chip, c with { Weight = c.Weight - 1 })), c.Weight > 1));
+                menu.Add(Item(UiStrings.AutoTile_RemoveTile, VectorIcon.X, () => SetTiles(tiles.RemoveAt(chip))));
+                menu.Add(new Separator());
             }
-            menu.Items.Add(Item(UiStrings.AutoTile_ClearRuleTiles, VectorIcon.Trash, () => SetTiles([])));
-            menu.Open(this);
+            menu.Add(Item(UiStrings.AutoTile_ClearRuleTiles, VectorIcon.Trash, () => SetTiles([])));
+            PopupMenus.Show(this, menu);
         }
 
         private static MenuItem Item(string text, VectorIcon icon, Action action, bool enabled = true)

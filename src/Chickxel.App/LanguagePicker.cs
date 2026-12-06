@@ -14,7 +14,7 @@ internal sealed class LanguagePicker
     public static readonly (string Code, string Native)[] CommonLanguages =
     [
         ("en", "English"), ("ja", "日本語"), ("zh-Hans", "简体中文"), ("zh-Hant", "繁體中文"), ("ko", "한국어"), ("es", "Español"), ("fr", "Français"),
-        ("de", "Deutsch"), ("pt", "Português"), ("ru", "Русский"), ("tr", "Türkçe"), ("id", "Bahasa Indonesia"), ("vi", "Tiếng Việt"), ("th", "ไทย"),
+        ("de", "Deutsch"), ("pt-BR", "Português (Brasil)"), ("ru", "Русский"), ("tr", "Türkçe"), ("id", "Bahasa Indonesia"), ("vi", "Tiếng Việt"), ("th", "ไทย"),
     ];
 
     private readonly ComboBox _language;

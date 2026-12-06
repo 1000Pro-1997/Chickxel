@@ -175,6 +175,8 @@ public sealed partial class MainForm : Window, Ai.IAiHost
     private PlayTestForm? _play;
     /// <summary>움직임 테스트 창: 편집이 잠시(400ms) 멈추면 문서를 다시 읽게 한다.</summary>
     private readonly UiDebouncer _playRefresh;
+    /// <summary>편집이 잠시 멈추면 지금 문서의 메모리 썸네일을 파일 목록에 다시 보인다(AI가 MCP로 고칠 때도 바로 보이게).</summary>
+    private readonly UiDebouncer _thumbRefresh;
     /// <summary>자동 저장: 편집할 때마다 다시 재는 한 번짜리 타이머(<see cref="RestartAutoSave"/>, <see cref="AutoSaveTick"/>).</summary>
     private readonly DispatcherTimer _autoSave = new();
     private bool _settingsApplied;
@@ -201,6 +203,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         _args = args;
         _settings = settings;
         _playRefresh = new UiDebouncer(TimeSpan.FromMilliseconds(400), () => _play?.DocumentChanged());
+        _thumbRefresh = new UiDebouncer(TimeSpan.FromMilliseconds(500), RefreshCurrentThumbnail);
         // 사용자가 더한 글꼴은 앱 설정 폴더의 Fonts에만 둔다(글씨를 그리기 전에 정해야 프로젝트의 글꼴 이름을 찾음).
         Chickxel.Core.Text.FontLibrary.UserFolder = Path.Combine(Platform.AppFolder, "Fonts");
         // 저장하는 프로젝트에 상점에서 받은 스크립트 효과의 패키지 ID를 적는다(받는 사람이 라이브러리에 없으면 상점에서 받게)
@@ -1156,10 +1159,12 @@ public sealed partial class MainForm : Window, Ai.IAiHost
             if ((e.Change & ProjectChange.Path) != 0) { RefreshPanes(); SyncUnsaved(); }
             // 움직임 테스트 창은 편집이 잠시 멈추면 다시 읽는다(스트로크 중에는 미룸).
             if (_play is not null && !_ctx.Project!.IsStrokeActive) _playRefresh.Restart();
+            // 파일 목록의 썸네일도(저장 안 한 문서는 메모리 속 그림)
+            if (!_ctx.Project!.IsStrokeActive) _thumbRefresh.Restart();
         };
         _ctx.CurrentChanged += (_, _) => { UpdateStatus(); UpdateToolUi(); };
         // 실행취소 기록이 바뀔 때마다(편집·실행취소·다시 실행, 문서 바꿈) 자동 저장 타이머를 처음부터 다시 잰다.
-        _ctx.UndoChanged += (_, _) => { UpdateUndoItems(); RestartAutoSave(); };
+        _ctx.UndoChanged += (_, _) => { UpdateUndoItems(); RestartAutoSave(); _thumbRefresh.Restart(); };
         _autoSave.Tick += (_, _) => AutoSaveTick();
         _ctx.ToolChanged += (_, _) => UpdateToolUi();
         _ctx.ToolOptionsChanged += (_, _) => UpdateToolUi();
@@ -1404,6 +1409,9 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         _canvas.AutoFit = s.AutoFit;
         _preview.ZoomSetting = s.PreviewZoom;
         _preview.FpsSetting = s.PreviewFps;
+        _preview.LoopSetting = s.PreviewLoop;
+        _preview.LoopCountSetting = s.PreviewLoopCount;
+        _preview.LoopPauseSetting = s.PreviewLoopPauseMs;
         _preview.BackgroundSetting = s.PreviewBackground;
     }
 
@@ -1654,6 +1662,9 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         s.AutoFit = _canvas.AutoFit;
         s.PreviewZoom = _preview.ZoomSetting;
         s.PreviewFps = _preview.FpsSetting;
+        s.PreviewLoop = _preview.LoopSetting;
+        s.PreviewLoopCount = _preview.LoopCountSetting;
+        s.PreviewLoopPauseMs = _preview.LoopPauseSetting;
         s.PreviewBackground = _preview.BackgroundSetting;
         // 다음에 켤 때 다시 열 탭(프로젝트 경로가 없는 문서 — 저장한 적 없는 새 문서·영상 등에서 만든 문서 — 와 미리보기 탭은 빼고).
         // 켜자마자 지난번 탭을 열기 전에 닫혔으면 저장한 목록 그대로.
@@ -2440,6 +2451,19 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException) { return false; }
         project = FindDoc(full)?.Project;
         return project is not null;
+    }
+
+    /// <summary>지금 문서가 저장 안 한 상태면 첫 프레임 그림을 다시 만들어 파일 목록 썸네일로 보인다(획 중이면 다음에).</summary>
+    private void RefreshCurrentThumbnail()
+    {
+        if (CurrentDoc is not { Project: { IsDirty: true } project } doc) return;
+        if (project.IsStrokeActive)
+        {
+            _thumbRefresh.Restart();
+            return;
+        }
+        doc.Thumbnail = project.Flatten(0);
+        SyncUnsaved();
     }
 
     /// <summary>파일 목록의 빨간 점(저장 안 한 변경)과 메모리 썸네일, 도구 막대의 저장·되돌리기 단추를 맞춘다.</summary>
@@ -3444,6 +3468,8 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         if (_pasting) return;
         // 타임라인에 포커스가 있으면 셀/프레임 대상
         if (_timeline.IsGridFocused && _timeline.PasteSelection()) { ShowMessage(MainStrings.Message_316); return; }
+        // 마지막 복사가 레이어 통째면(그림을 복사하면 비워짐) 캔버스에서 붙여도 레이어로 — 다른 문서로 옮겨 붙일 때 타임라인을 다시 누르지 않아도 되게
+        if (TimelineClipboard.Cels is { SourceLayers.Count: > 0 } && _timeline.PasteSelection()) { ShowMessage(MainStrings.Message_316); return; }
         if (_ctx.IsTilemapSelected)
         {
             // 타일맵: 복사한 칸 묶음이 붓에 들어 있으므로 붓으로 바꿔 찍게 한다.

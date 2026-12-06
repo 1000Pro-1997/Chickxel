@@ -847,8 +847,35 @@ public sealed partial class EditorContext : IDisposable
     public AnimationTag? ActiveTag
         => Project is { } p && _selectedTag is { } t && p.Tags.Contains(t) ? t : null;
 
-    /// <summary>재생 순서(태그가 있으면 그 방향대로, 없으면 모든 프레임).</summary>
-    public List<int> PlaybackOrder() => ActiveTag?.GetPlaybackOrder() ?? Enumerable.Range(0, FrameCount).ToList();
+    private IReadOnlyList<int>? _playbackFrames;
+
+    /// <summary>
+    /// 타임라인에서 프레임(머리글)을 둘 이상 고른 동안 그 프레임들(오름차순) — 태그를 고르지 않았으면 재생은 이 프레임들만 돈다. 아니면 null.
+    /// 바뀌면 <see cref="PlaybackFramesChanged"/>.
+    /// </summary>
+    public IReadOnlyList<int>? PlaybackFrames
+    {
+        get => _playbackFrames;
+        set
+        {
+            if (value is { Count: < 2 }) value = null;
+            if (value is null ? _playbackFrames is null : _playbackFrames is not null && value.SequenceEqual(_playbackFrames)) return;
+            _playbackFrames = value;
+            PlaybackFramesChanged?.Invoke(this, EventArgs.Empty);
+        }
+    }
+
+    /// <summary><see cref="PlaybackFrames"/>가 바뀜(재생 중이면 미리보기가 재생 순서를 다시 정함).</summary>
+    public event EventHandler? PlaybackFramesChanged;
+
+    /// <summary>재생 순서: 고른 태그가 있으면 그 방향대로, 프레임을 둘 이상 골랐으면 그 프레임들, 아니면 모든 프레임.</summary>
+    public List<int> PlaybackOrder()
+    {
+        if (ActiveTag is { } tag) return tag.GetPlaybackOrder();
+        int n = FrameCount;
+        if (_playbackFrames is { } frames && frames.Where(f => f < n).ToList() is { Count: >= 2 } inRange) return inRange;
+        return Enumerable.Range(0, n).ToList();
+    }
 
     public bool PlaybackLoops => ActiveTag?.Loop ?? true;
 

@@ -40,6 +40,9 @@ public sealed partial class ClaudeProvider : AiProvider
     public override string AccountText => UiStrings.S_ClaudeCli_AccountText_B2D662EB6E;
     public override IReadOnlyList<string> LoginArgs { get; } = ["auth", "login"];
     public override bool LoginTakesCode => true;
+    /// <summary>Claude Code는 이 변수가 있으면 로그인 대신 그 키(Claude API 크레딧)를 쓴다.</summary>
+    public override string? ApiKeyVariable => "ANTHROPIC_API_KEY";
+    public override string? ApiKeyUrl => "https://console.anthropic.com/settings/keys";
     public override IReadOnlyList<string>? LogoutArgs => ["auth", "logout"];
     public override string PathExample => UiStrings.S_ClaudeCli_PathExample_1B14AE488B;
 
@@ -60,6 +63,7 @@ public sealed partial class ClaudeProvider : AiProvider
 
     public override async Task<AuthStatus> GetAuthStatusAsync(string path, CancellationToken cancellationToken = default)
     {
+        if (ApiKeyStatus is { } keyed) return keyed;
         var run = await AiCli.RunAsync(path, ["auth", "status", "--json"], cancellationToken).ConfigureAwait(false);
         if (run.Error is { } error) return new AuthStatus(false, null, null, null, error);
         return ParseAuthStatus(run.Stdout) ?? new AuthStatus(false, null, null, null, AiCli.Tail((run.Stderr + "\n" + run.Stdout).Trim(), 600));
@@ -96,8 +100,9 @@ public sealed partial class ClaudeProvider : AiProvider
             return (catalog?.Names.TryGetValue(id, out var name) == true ? name : PrettyName(id)) + ctx;
         }
 
-        var defaultName = Learned(DefaultKeyPrefix + (configured ?? ""))
-                          ?? (configured is not null ? Name(configured) : catalog?.DefaultModel is { } d ? Name(d) : null);
+        // 설정한 모델이 없으면 Claude Code가 받아 둔 목록의 지금 기본 모델(예전에 기억한 실제 모델보다 새것)
+        var defaultName = configured is null && catalog?.DefaultModel is { } d ? Name(d)
+                          : Learned(DefaultKeyPrefix + (configured ?? "")) ?? (configured is not null ? Name(configured) : null);
         var list = new List<ModelChoice>
         {
             new(null, defaultName is not null ? string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_ClaudeCli_Models_C32F36E3D8,defaultName) : UiStrings.S_ClaudeCli_Models_497C1B2930,
@@ -105,10 +110,10 @@ public sealed partial class ClaudeProvider : AiProvider
                     ? string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_ClaudeCli_Models_576D372047,configured)
                     : UiStrings.S_ClaudeCli_Models_A14F4A45A8),
         };
-        // 목록은 Claude Code가 받아 둔 그대로(이름만) — 계열 설명은 풍선에만 둔다.
+        // 목록은 Claude Code가 받아 둔 그대로(이름만, 주요 모델 다음에 그 밖의 모델) — 계열 설명은 풍선에만 둔다.
         if (catalog is { Main.Count: > 0 })
         {
-            foreach (var m in catalog.Main)
+            foreach (var m in catalog.Main.Concat(catalog.More))
             {
                 var alias = Aliases.FirstOrDefault(a => a.Alias == m.Family);
                 list.Add(new ModelChoice(m.Id, m.Name, alias.Tip is { } tip ? $"{tip} ({m.Id})" : $"{m.Description} ({m.Id})".Trim()));
@@ -190,6 +195,7 @@ public sealed partial class ClaudeProvider : AiProvider
 /// </summary>
 public sealed record ClaudeCatalog(
     IReadOnlyList<(string Id, string Name, string Family, string Description)> Main,
+    IReadOnlyList<(string Id, string Name, string Family, string Description)> More,
     IReadOnlyDictionary<string, string> Names,
     IReadOnlyDictionary<string, string> AliasTargets,
     string? DefaultModel)
@@ -222,19 +228,21 @@ public sealed record ClaudeCatalog(
     {
         if (cat["config"] is not JsonObject config || config["models"] is not JsonArray models) return null;
         var main = new List<(string, string, string, string)>();
+        var more = new List<(string, string, string, string)>();
         var names = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         foreach (var node in models)
         {
             if (node is not JsonObject m || AiCli.Str(m["id"]) is not { Length: > 0 } id || AiCli.Str(m["name"]) is not { Length: > 0 } name) continue;
             names[id] = name;
-            if (AiCli.Str(m["section"]) == "main")
-                main.Add((id, name, AiCli.Str(m["runtime"]?["family"]) ?? "", AiCli.Str(m["description"]) ?? ""));
+            var entry = (id, name, AiCli.Str(m["runtime"]?["family"]) ?? "", AiCli.Str(m["description"]) ?? "");
+            if (AiCli.Str(m["section"]) == "main") main.Add(entry);
+            else more.Add(entry);
         }
         var aliases = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         if (config["provider_alias_targets"] is JsonObject targets)
             foreach (var (alias, node) in targets)
                 if (AiCli.Str(node?["default"]) is { Length: > 0 } target) aliases[alias] = target;
-        return names.Count == 0 ? null : new ClaudeCatalog(main, names, aliases, AiCli.Str(cat["state"]?["model"]));
+        return names.Count == 0 ? null : new ClaudeCatalog(main, more, names, aliases, AiCli.Str(cat["state"]?["model"]));
     }
 }
 
@@ -394,6 +402,7 @@ public sealed class ClaudeSession : IChatSession
         if (SessionId is not null) args.AddRange(["--resume", SessionId]);
 
         var psi = AiCli.CreateStartInfo(_claudePath, args, cwd, true);
+        AiProvider.Claude.ApplyApiKey(psi);
         // 그림 생성 도구(Codex에 맡김)는 몇 분 걸릴 수 있다 — 사용자가 따로 정하지 않았으면 MCP 도구 시간 제한을 늘린다.
         if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable("MCP_TOOL_TIMEOUT")))
             psi.Environment["MCP_TOOL_TIMEOUT"] = (CodexSession.ToolTimeoutSeconds * 1000).ToString(System.Globalization.CultureInfo.InvariantCulture);

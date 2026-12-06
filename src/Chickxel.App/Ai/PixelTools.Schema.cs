@@ -14,7 +14,7 @@ public sealed partial class PixelTools
             "canvas (frame) width/height, frames [{index,durationMs,name}], " +
             "layers [{index,name,kind (normal/part/tilemap; part = positioned layer with its own size and position),parent (index of the parent layer, only for child layers)," +
             "children (indices of the direct children, bottom to top, only when it has any),collapsed (only with children),visible,locked (also true under a locked ancestor; locked layers are never changed),opacity," +
-            "partWidth,partHeight,partX,partY (part layers only),autoLayout (parts whose children are auto-arranged),skins,activeSkin (only when the layer has more than one skin)," +
+            "partWidth,partHeight,partX,partY (part layers only),model3d (true for a 3D object layer: a part drawn from a 3D model; turn/move it per frame with get_model_layer and set_model_transform, never draw pixels on it),autoLayout (parts whose children are auto-arranged),skins,activeSkin (only when the layer has more than one skin)," +
             "effects (layer effect type ids in stack order, only when the layer has effects; see get_effects)," +
             "links (linked cels: [{frames, color}] — frames that share one drawing, only when the layer has links; see link_cels)," +
             "pivot {x,y} (the layer's own base pivot, 0..1, origin bottom-left; parts: part-local, other layers: canvas; used by its effects and, for parts, the part export), " +
@@ -373,6 +373,9 @@ public sealed partial class PixelTools
         .. EffectToolDefinitions(),
         .. EffectMakerToolDefinitions(),
         .. ModelMakerToolDefinitions(),
+        .. Model3DToolDefinitions(),
+        .. ImportSkinToolDefinitions(),
+        .. AnimationToolDefinitions(),
         .. ReferenceToolDefinitions(),
         .. GenerateToolDefinitions(),
         .. FolderToolDefinitions(),

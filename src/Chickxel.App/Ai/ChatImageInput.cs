@@ -213,7 +213,7 @@ internal static class ChatImages
             button.HorizontalAlignment = HorizontalAlignment.Left;
             stack.Children.Add(button);
         }
-        flyout.ShowAt(anchor);
+        PopupMenus.Show(anchor, flyout);
     }
 
     /// <summary>보낸 말풍선 글 사이의 칩: 작은 미리보기(없으면 그림 아이콘) + "#N". 마우스를 올리면 미리보기, 누르면 크게 보기.</summary>

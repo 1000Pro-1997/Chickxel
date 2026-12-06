@@ -66,16 +66,18 @@ public sealed partial class PixelTools
     [
         "get_document", "get_image", "get_pixels", "list_skins", "list_skin_presets", "list_effect_types", "get_effects",
         "get_script_api", "preview_effects", "get_effect_maker_source", "check_effect_maker", "list_script_effects", "get_script_effect_source",
-        "search_references", "get_reference", "get_style_rules", "get_tilemap", "get_tile_image", "get_tile_pixels",
+        "search_references", "get_reference", "get_style_rules", "get_tilemap", "get_tile_image", "get_tile_pixels", GetModelLayerTool,
     ];
     /// <summary>문서 밖(참고 자료 보관소·개인 에셋·효과 만들기 편집기·3D 모델 탭)에만 쓰는 도구(문서를 고치지 않으므로 "지금 그림만"이어도 됨).</summary>
     private static readonly HashSet<string> LibraryTools =
     [
         "add_reference", "set_reference_info", "save_script_effect", "set_effect_maker_source", "set_effect_maker_preview",
         GetModelStateTool, SetModelTool, RenderModelTool, SetModelViewTool,
+        // 애니메이션 탭(문서와 따로인 장면 — 새 탭으로 만들기는 빼고)
+        GetAnimationTool, AddAnimObjectTool, SetAnimObjectTool, RemoveAnimObjectTool, SetAnimKeysTool, SetAnimSceneTool, RenderAnimationTool,
     ];
     /// <summary>다른 문서를 열거나 만드는 도구(범위가 있으면 거부).</summary>
-    private static readonly HashSet<string> FileSwitchTools = ["open_file", "new_project"];
+    private static readonly HashSet<string> FileSwitchTools = ["open_file", "new_project", ExportAnimationTool];
     /// <summary>
     /// 효과 만들기 AI 칸(<see cref="McpScope.EffectMaker"/>)이 쓸 수 있는 도구: 읽기 도구(<see cref="ReadTools"/> — 문서·참고 자료를 보기만 함,
     /// 효과 만들기 원문 읽기·검증 포함)와 효과 만들기 편집기 원문·미리보기 설정 값 바꾸기. 문서·파일·팔레트·참고 자료·에셋을 바꾸는 도구는 MCP 서버가 막는다.
@@ -190,6 +192,19 @@ public sealed partial class PixelTools
                 GetModelStateTool => GetModelMakerState(),
                 SetModelTool => SetModelMakerModel(a),
                 SetModelViewTool => SetModelMakerView(a),
+                ImportSkinTool => ImportImageAsSkin(name, a),
+                GetModelLayerTool => GetModelLayer(a),
+                SetModelTransformTool => SetModelTransform(name, a),
+                SetModelPivotTool => SetModelPivot(name, a),
+                AddModelLayerTool => AddModelLayer(name, a),
+                GetAnimationTool => GetAnimation(),
+                AddAnimObjectTool => AddAnimationObject(a),
+                SetAnimObjectTool => SetAnimationObject(a),
+                RemoveAnimObjectTool => RemoveAnimationObject(a),
+                SetAnimKeysTool => SetAnimationKeys(a),
+                SetAnimSceneTool => SetAnimationScene(a),
+                RenderAnimationTool => RenderAnimation(a),
+                ExportAnimationTool => ExportAnimation(),
                 "resize_canvas" => ResizeCanvas(name, a),
                 "set_canvas_pivot" => SetCanvasPivot(name, a),
                 "set_palette" => SetPalette(name, a),

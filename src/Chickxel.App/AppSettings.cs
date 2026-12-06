@@ -246,6 +246,11 @@ public sealed class AppSettings
     public string PreviewBackground { get; set; } = "checker";
     public int PreviewZoom { get; set; } = 0;
     public int PreviewFps { get; set; } = 0;
+    /// <summary>미리보기 재생 반복("forever" 계속 · "once" 한 번만 · "count" <see cref="PreviewLoopCount"/>번).</summary>
+    public string PreviewLoop { get; set; } = "forever";
+    public int PreviewLoopCount { get; set; } = 3;
+    /// <summary>미리보기 재생에서 바퀴 사이에 끝 프레임을 더 보여 주는 시간(ms).</summary>
+    public int PreviewLoopPauseMs { get; set; }
     /// <summary>오른쪽 미리보기를 제목 줄만 남기고 접음(펼쳤을 때 높이는 <see cref="PreviewHeight"/>).</summary>
     public bool PreviewCollapsed { get; set; }
 
@@ -285,6 +290,10 @@ public sealed class AppSettings
     public string? GeminiModel { get; set; }
     /// <summary>gemini 실행 파일 경로를 직접 정함(null = 자동으로 찾음).</summary>
     public string? GeminiPath { get; set; }
+    /// <summary>API로 직접 부르는 AI(<see cref="Ai.ApiProvider"/>)의 고른 모델: AI id → 모델 id(없으면 그 AI의 기본 모델).</summary>
+    public Dictionary<string, string>? ApiModels { get; set; }
+    /// <summary>Ollama 서버 주소(null = http://localhost:11434).</summary>
+    public string? OllamaUrl { get; set; }
     public int ChatX { get; set; } = -1;
     public int ChatY { get; set; } = -1;
     public int ChatWidth { get; set; } = 420;

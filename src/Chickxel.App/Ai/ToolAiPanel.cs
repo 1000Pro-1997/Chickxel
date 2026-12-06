@@ -284,6 +284,7 @@ internal sealed class ToolAiPanel : Border
             }
             if (_ai.CliPath != path) DropSession();
             _ai.CliPath = path;
+            _models.Fill();
             var who = status.Describe();
             _status.Text = who.Length > 0 ? $"{provider.Name} · {who}" : provider.Name;
             if (_ai.Session is null)

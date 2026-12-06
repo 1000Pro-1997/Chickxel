@@ -117,40 +117,36 @@ public sealed partial class MainForm
     }
 
     /// <summary>
-    /// '레이어로 넣기'(픽셀로 3D 만들기): 지금 모델을 그 창 미리보기 그대로(크기·각도·빛·다듬기·외곽선, 맞춤 범위 = 칸 상자) 지금 문서의 3D 오브젝트 레이어로 넣는다.
-    /// 문서가 없으면 알림만.
+    /// '3D 레이어로 넣기'(픽셀로 3D 만들기): 지금 모델을 그 창 미리보기 그대로(크기·각도·빛·다듬기·외곽선, 맞춤 범위 = 칸 상자) 3D 오브젝트 레이어 하나짜리
+    /// 새 문서 탭으로 열고 그리기 화면으로 간다(<see cref="OpenModelDocument"/>).
     /// </summary>
     private void AddPixelModelLayer(PixelModelDialog dlg, string name)
     {
-        if (_ctx.Project is not { } p)
-        {
-            Ui.Info(dlg, UiStrings.Model3D_NoDocument);
-            return;
-        }
         var look = dlg.Look;
         var size = new System.Drawing.Size(look.Width, look.Height);
         var model = ModelObject.Create(ModelSource.FromPixelModel(dlg.Model, name), look, dlg.Fit);
         var built = BuildModelLayer(name, (_, ct) => new ModelLayerBuild(model, [model.RenderFrame(ModelTransform.Identity, size, ct)]));
-        if (built is null || _ctx.Project != p) return;
-        InsertModelLayer(p, built, size, SlotAboveCurrent(p));
-        ShowWorkspace(Workspace.Draw);
+        if (built is null) return;
+        OpenModelDocument(built, size, name);
     }
 
-    /// <summary>새 레이어 자리: 지금 레이어(그룹 안이면 맨 바깥 조상) 바로 위.</summary>
-    private int SlotAboveCurrent(SpriteProject p)
-        => p.IndexOf(p.AncestorsOf(p.Layers[_ctx.CurrentLayer]) is { Count: > 0 } up ? up[^1] : p.Layers[_ctx.CurrentLayer]) + 1;
+    /// <summary>3D 오브젝트 레이어 하나짜리 새 문서(캔버스 = 레이어 크기)를 새 탭으로 열고 그리기 화면으로 간다(만든 창은 그대로).</summary>
+    private void OpenModelDocument(ModelLayerBuild built, System.Drawing.Size size, string name)
+    {
+        var doc = SpriteProject.FromModel(built.Model, size, built.Images[0], name);
+        OpenInNewTab(new OpenDocument(doc, null));
+        doc.IsDirty = true;
+        ShowWorkspace(Workspace.Draw);
+        UpdateToolUi();
+        ShowMessage(string.Format(System.Globalization.CultureInfo.CurrentCulture, UiStrings.Model3D_Added, name));
+    }
 
     /// <summary>
-    /// '3D 레이어로 넣기'('3D 모델' 탭): 지금 모델을 그 창 설정 그대로(크기·각도·빛·다듬기·외곽선, 맞춤 범위) 지금 문서의 3D 오브젝트 레이어로 넣는다 —
-    /// 픽셀로 3D 만들기에서 넘어온 모델이면 그 모델로(다시 열면 그 창에서 고침), 모델 파일이면 그 파일과 옆 파일을, 그 밖의 장면은 GLB로 담는다. 문서가 없으면 알림만.
+    /// '3D 레이어로 넣기'('3D 모델' 탭): 지금 모델을 그 창 설정 그대로(크기·각도·빛·다듬기·외곽선, 맞춤 범위) 3D 오브젝트 레이어 하나짜리 새 문서 탭으로 연다 —
+    /// 픽셀로 3D 만들기에서 넘어온 모델이면 그 모델로(다시 열면 그 창에서 고침), 모델 파일이면 그 파일과 옆 파일을, 그 밖의 장면은 GLB로 담는다.
     /// </summary>
     private void AddModelImportLayer(ModelImportDialog dlg)
     {
-        if (_ctx.Project is not { } p)
-        {
-            Ui.Info(dlg, UiStrings.Model3D_NoDocument);
-            return;
-        }
         var (settings, fit, path, pixel, scene) = (dlg.RenderSettings, dlg.FitOverride, dlg.ModelPath, dlg.PixelSource, dlg.Scene);
         var size = new System.Drawing.Size(settings.Width, settings.Height);
         string name = path is not null ? Path.GetFileNameWithoutExtension(path) : string.IsNullOrWhiteSpace(scene.Name) ? "model" : scene.Name;
@@ -160,9 +156,8 @@ public sealed partial class MainForm
             var model = ModelObject.Create(source, settings, fit);
             return new ModelLayerBuild(model, [model.RenderFrame(ModelTransform.Identity, size, ct)]);
         });
-        if (built is null || _ctx.Project != p) return;
-        InsertModelLayer(p, built, size, SlotAboveCurrent(p));
-        ShowWorkspace(Workspace.Draw);
+        if (built is null) return;
+        OpenModelDocument(built, size, name);
     }
 
     /// <summary>

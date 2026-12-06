@@ -8651,6 +8651,16 @@ Esc·바깥 누르기: 닫기</value></data>
   <data name="Preview_BackgroundMenuTip" xml:space="preserve"><value>배경 목록(단추 우클릭과 같음)</value><comment>미리보기 배경 단추 옆 아래 화살표의 풍선.</comment></data>
   <data name="Preview_PresetPlaceholder" xml:space="preserve"><value>프리셋</value></data>
   <data name="Preview_PresetTip" xml:space="preserve"><value>스킨 프리셋 입히기 — 프리셋에 담긴 레이어만 바뀝니다</value></data>
+  <data name="Preview_Loop_MenuTip" xml:space="preserve"><value>재생 설정(반복·끝에서 쉬기)</value><comment>미리보기 재생 단추 옆 아래 화살표의 풍선.</comment></data>
+  <data name="Preview_Loop_Repeat" xml:space="preserve"><value>반복</value><comment>미리보기 재생 설정 풍선: 반복 방식 묶음 제목.</comment></data>
+  <data name="Preview_Loop_Forever" xml:space="preserve"><value>계속 반복</value><comment>미리보기 재생 설정: 끝없이 반복(기본).</comment></data>
+  <data name="Preview_Loop_Once" xml:space="preserve"><value>한 번만 재생</value><comment>미리보기 재생 설정: 누를 때마다 한 바퀴만.</comment></data>
+  <data name="Preview_Loop_OnceTip" xml:space="preserve"><value>누를 때마다 처음 프레임부터 한 바퀴만 돌고 멈춥니다. 한 번만 재생하는 태그를 고르면 이 설정과 관계없이 한 번만 돕니다.</value><comment>미리보기 재생 설정: 한 번만 재생 정보박스.</comment></data>
+  <data name="Preview_Loop_Count" xml:space="preserve"><value>정한 횟수</value><comment>미리보기 재생 설정: 옆 숫자만큼 반복.</comment></data>
+  <data name="Preview_Loop_Times" xml:space="preserve"><value>번</value><comment>미리보기 재생 설정: 횟수 숫자 뒤 단위.</comment></data>
+  <data name="Preview_Loop_End" xml:space="preserve"><value>끝 프레임 뒤</value><comment>미리보기 재생 설정 풍선: 끝에서 쉬기 묶음 제목.</comment></data>
+  <data name="Preview_Loop_Pause" xml:space="preserve"><value>쉬기</value><comment>미리보기 재생 설정: 바퀴 사이 쉬는 시간 이름.</comment></data>
+  <data name="Preview_Loop_PauseTip" xml:space="preserve"><value>한 바퀴를 다 돌고 처음으로 돌아가기 전에 끝 프레임을 이만큼 더 보여 줍니다. 한 번만 재생할 때는 쓰지 않습니다.</value><comment>미리보기 재생 설정: 쉬기 정보박스.</comment></data>
   <data name="EffectPreset_ReceivedTileTip" xml:space="preserve"><value>받은 프리셋입니다({0}). 효과 {1}개를 묶었습니다. 두 번 누르거나 효과 목록으로 끌어 넣습니다.</value></data>
   <data name="ScriptEffect_Name" xml:space="preserve"><value>스크립트 효과</value></data>
   <data name="ScriptEffect_Description" xml:space="preserve"><value>JavaScript로 직접 쓴 효과입니다. 원문은 프로젝트에 함께 저장됩니다.</value></data>
@@ -10303,7 +10313,7 @@ CIEDE2000: 눈에 보이는 색차 ΔE00으로 잽니다(100% ≈ ΔE 120). 더 
   <data name="Model_ConvertPixels" xml:space="preserve"><value>2D 픽셀로 변환</value></data>
   <data name="Model_ConvertPixelsTip" xml:space="preserve"><value>지금 설정(각도·빛·픽셀 다듬기·외곽선·프레임)으로 모든 프레임을 픽셀 그림으로 그려 새 문서 탭으로 엽니다. 시험 중인 기능입니다.</value></data>
   <data name="Model_SaveGlbTip" xml:space="preserve"><value>지금 모델을 GLB 파일로 저장합니다. 연 파일이 GLB면 그대로 복사하고, 다른 형식이나 픽셀로 3D 모델은 메시·재질·텍스처를 GLB로 바꿉니다(뼈대·애니메이션은 빠짐).</value></data>
-  <data name="Model_AddLayerTip" xml:space="preserve"><value>지금 모델을 이 설정(크기·각도·빛·다듬기·외곽선) 그대로 지금 문서의 3D 오브젝트 레이어로 넣습니다. 모델 파일과 옆 파일은 프로젝트 안에 담깁니다.</value></data>
+  <data name="Model_AddLayerTip" xml:space="preserve"><value>지금 모델을 이 설정(크기·각도·빛·다듬기·외곽선) 그대로 3D 오브젝트 레이어 하나짜리 새 문서 탭으로 엽니다. 모델 파일과 옆 파일은 프로젝트 안에 담깁니다.</value></data>
   <data name="Model_AddPixelsTip" xml:space="preserve"><value>지금 설정(크기·각도·빛·다듬기·외곽선)으로 멈춘 모습 한 장을 픽셀 그림으로 그려 새 문서 탭으로 엽니다. 이 창은 그대로 남습니다.</value></data>
   <data name="Model_Size" xml:space="preserve"><value>크기</value></data>
   <data name="Model_Angle" xml:space="preserve"><value>보는 각도</value></data>
@@ -10859,16 +10869,30 @@ Enter나 다른 도구·레이어·프레임으로 바꾸면 기본색(오른쪽
   <data name="PixelModel_KindHemisphere" xml:space="preserve"><value>반구</value></data>
   <data name="PixelModel_KindCylinder" xml:space="preserve"><value>원기둥</value></data>
   <data name="PixelModel_KindCone" xml:space="preserve"><value>원뿔</value></data>
-  <data name="PixelModel_KindPyramid" xml:space="preserve"><value>사각뿔</value></data>
+  <data name="PixelModel_KindPyramid" xml:space="preserve"><value>각뿔</value></data>
   <data name="PixelModel_KindTorus" xml:space="preserve"><value>도넛</value></data>
+  <data name="PixelModel_KindPrism" xml:space="preserve"><value>각기둥</value></data>
+  <data name="PixelModel_KindPolyhedron" xml:space="preserve"><value>정다면체</value></data>
+  <data name="PixelModel_KindCapsule" xml:space="preserve"><value>캡슐</value></data>
+  <data name="PixelModel_KindPipe" xml:space="preserve"><value>파이프</value></data>
   <data name="PixelModel_ShapeLook" xml:space="preserve"><value>모양</value><comment>3D 도형 설정의 묶음 상자 제목</comment></data>
   <data name="PixelModel_ShapeKind" xml:space="preserve"><value>도형</value></data>
   <data name="PixelModel_ShapeDirection" xml:space="preserve"><value>방향</value></data>
-  <data name="PixelModel_ShapeDirectionTip" xml:space="preserve"><value>원뿔·사각뿔 꼭짓점과 반구 돔이 향하는 쪽, 원기둥·도넛의 축(정면 = 보는 사람 쪽)</value></data>
+  <data name="PixelModel_ShapeDirectionTip" xml:space="preserve"><value>원뿔·각뿔 꼭짓점, 반구 돔, 정사면체 꼭짓점이 향하는 쪽, 원기둥·각기둥·캡슐·파이프·도넛의 축(정면 = 보는 사람 쪽)</value></data>
   <data name="PixelModel_ShapeTop" xml:space="preserve"><value>끝면 크기</value></data>
-  <data name="PixelModel_ShapeTopTip" xml:space="preserve"><value>원뿔·사각뿔 끝을 바닥 대비 몇 %로 자를지(0 = 뾰족)</value></data>
+  <data name="PixelModel_ShapeTopTip" xml:space="preserve"><value>원뿔·각뿔 끝을 바닥 대비 몇 %로 자를지(0 = 뾰족)</value></data>
   <data name="PixelModel_ShapeTube" xml:space="preserve"><value>관 굵기</value></data>
-  <data name="PixelModel_ShapeTubeTip" xml:space="preserve"><value>도넛 관의 굵기(바깥 지름 대비 %, 100 = 구멍 없음)</value></data>
+  <data name="PixelModel_ShapeTubeTip" xml:space="preserve"><value>도넛 관·파이프 벽의 굵기(바깥 크기 대비 %, 100 = 구멍 없음)</value></data>
+  <data name="PixelModel_ShapeSides" xml:space="preserve"><value>변 수</value></data>
+  <data name="PixelModel_ShapeSidesTip" xml:space="preserve"><value>각기둥·각뿔 바닥의 변 수(3 = 삼각, 4 = 사각, 6 = 육각)</value></data>
+  <data name="PixelModel_ShapeRounding" xml:space="preserve"><value>둥글기</value></data>
+  <data name="PixelModel_ShapeRoundTip" xml:space="preserve"><value>모서리를 얼마나 둥글릴지: 상자는 모든 모서리, 각기둥은 옆 모서리(0 = 각짐, 100 = 가장 둥글게 — 4각기둥이면 모서리가 둥근 직사각형)</value></data>
+  <data name="PixelModel_ShapeSolid" xml:space="preserve"><value>다면체</value></data>
+  <data name="PixelModel_ShapeSolidTip" xml:space="preserve"><value>만들 정다면체(도형 상자를 꽉 채움)</value></data>
+  <data name="PixelModel_SolidTetrahedron" xml:space="preserve"><value>정사면체</value></data>
+  <data name="PixelModel_SolidOctahedron" xml:space="preserve"><value>정팔면체</value></data>
+  <data name="PixelModel_SolidDodecahedron" xml:space="preserve"><value>정십이면체</value></data>
+  <data name="PixelModel_SolidIcosahedron" xml:space="preserve"><value>정이십면체</value></data>
   <data name="PixelModel_ShapeList" xml:space="preserve"><value>도형 목록</value></data>
   <data name="PixelModel_ShapeListEmpty" xml:space="preserve"><value>아직 없음 — 정면 캔버스에서 끌어 도형을 더하세요.</value></data>
   <data name="PixelModel_ShapeItem" xml:space="preserve"><value>{kind} {width}×{height}×{depth}</value><comment>{kind} = 도형 이름, {width}·{height} = 정면 크기, {depth} = 두께</comment></data>
@@ -10978,8 +11002,63 @@ Enter나 다른 도구·레이어·프레임으로 바꾸면 기본색(오른쪽
   <data name="Model3D_Settings" xml:space="preserve"><value>3D 설정…</value></data>
   <data name="Model3D_SettingsTip" xml:space="preserve"><value>이 레이어의 3D 모델을 다시 엽니다: 카메라·빛·픽셀 다듬기·외곽선·크기(픽셀로 3D 만들기 모델이면 칠하기·모양도). 반영하면 모든 프레임을 다시 그립니다.</value></data>
   <data name="Model3D_AddLayerButton" xml:space="preserve"><value>3D 레이어로 넣기</value></data>
-  <data name="Model3D_AddLayerFromPixelModelTip" xml:space="preserve"><value>지금 모델을 오른쪽 3D 미리보기 모습 그대로 지금 문서의 3D 오브젝트 레이어로 넣습니다. 프레임마다 옮기고 돌릴 수 있습니다.</value></data>
+  <data name="Model3D_AddLayerFromPixelModelTip" xml:space="preserve"><value>지금 모델을 오른쪽 3D 미리보기 모습 그대로 3D 오브젝트 레이어 하나짜리 새 문서 탭으로 엽니다. 프레임마다 옮기고 돌릴 수 있습니다.</value></data>
   <data name="Model3D_ApplyButton" xml:space="preserve"><value>레이어에 반영</value></data>
-  <data name="Model3D_NoDocument" xml:space="preserve"><value>3D 오브젝트 레이어를 넣을 문서가 없습니다. 그리기 화면에서 문서를 먼저 여세요.</value></data>
   <data name="Model3D_Added" xml:space="preserve"><value>3D 오브젝트 레이어 "{0}"을(를) 넣었습니다. 3D 도구로 끌어 프레임마다 옮기고 돌리세요.</value></data>
+  <data name="SplitFrames_Detect" xml:space="preserve"><value>자동 찾기</value></data>
+  <data name="SplitFrames_DetectTip" xml:space="preserve"><value>그림을 보고 칸 크기를 찾아 채웁니다(칸이 들쭉날쭉하면 덩어리마다). 미리보기를 보고 고친 뒤 나누면 됩니다.</value></data>
+  <data name="SplitFrames_DetectNone" xml:space="preserve"><value>나눌 칸을 찾지 못했습니다. 칸 크기나 칸 수를 직접 정해 주세요.</value></data>
+  <data name="AiTools_Model3D" xml:space="preserve"><value>3D 오브젝트 레이어</value></data>
+  <data name="AiTools_Model3D_Tip" xml:space="preserve"><value>문서의 3D 오브젝트 레이어를 프레임마다 돌리고 옮기고 크기를 바꾸며, 3D 모델 파일을 새 3D 레이어로 넣습니다.</value></data>
+  <data name="AiTools_Animation" xml:space="preserve"><value>애니메이션 탭</value></data>
+  <data name="AiTools_Animation_Tip" xml:space="preserve"><value>애니메이션 탭에 오브젝트를 넣고 키프레임으로 움직이며, 프레임을 그려 보고 새 탭으로 만듭니다.</value></data>
+  <data name="Ai_Animation_Unavailable" xml:space="preserve"><value>애니메이션 탭을 쓸 수 없습니다.</value></data>
+  <data name="Ai_Animation_Closed" xml:space="preserve"><value>애니메이션 탭이 열려 있지 않습니다. add_animation_object나 set_animation_scene이 탭을 엽니다.</value></data>
+  <data name="Ai_Animation_NoObject" xml:space="preserve"><value>오브젝트 "{name}"을(를) 찾을 수 없습니다. 있는 오브젝트: {objects}</value></data>
+  <data name="Ai_Animation_ObjectAmbiguous" xml:space="preserve"><value>이름이 "{name}"인 오브젝트가 여럿입니다. id로 가리키세요(get_animation).</value></data>
+  <data name="Ai_VectorArg" xml:space="preserve"><value>{key} 값은 JSON 객체여야 합니다(예: x·y·z 축)</value></data>
+  <data name="Ai_Animation_BadFrame" xml:space="preserve"><value>frames의 값 {value}은(는) 0 이상의 프레임 번호가 아닙니다</value></data>
+  <data name="Ai_Animation_TooManyRenders" xml:space="preserve"><value>한 번에 프레임 {count}개까지 그릴 수 있습니다</value></data>
+  <data name="Ai_Animation_NoFile" xml:space="preserve"><value>파일이 없습니다: {path}</value></data>
+  <data name="Ai_Animation_CantRead" xml:space="preserve"><value>파일을 읽을 수 없습니다: {path}</value></data>
+  <data name="Ai_Animation_NoDocument" xml:space="preserve"><value>열린 문서 "{name}"이(가) 없습니다. 열린 문서: {documents}</value></data>
+  <data name="Ai_Animation_ParentLoop" xml:space="preserve"><value>"{name}"을(를) 자기 자신이나 자손 아래로 옮길 수 없습니다</value></data>
+  <data name="Ai_Animation_NoKeys" xml:space="preserve"><value>넣거나 지울 키가 없습니다</value></data>
+  <data name="Ai_Animation_TooManyKeys" xml:space="preserve"><value>한 번에 키 항목 {count}개까지 넣을 수 있습니다</value></data>
+  <data name="Ai_Animation_EmptyKey" xml:space="preserve"><value>"{name}" 프레임 {frame} 키에 바꿀 값(position·rotation·scale·opacity·clip)이 없습니다</value></data>
+  <data name="Ai_Model3D_NotModel" xml:space="preserve"><value>레이어 {index} "{name}"은(는) 3D 오브젝트 레이어가 아닙니다</value></data>
+  <data name="Ai_Model3D_BadFrame" xml:space="preserve"><value>프레임 {frame}이(가) 없습니다(프레임 {count}개 — 더 필요하면 add_frame)</value></data>
+  <data name="Ai_Skin_ModelLayer" xml:space="preserve"><value>레이어 {index} "{name}"은(는) 3D 오브젝트 레이어라 스킨을 넣을 수 없습니다</value></data>
+  <data name="Ai_Skin_NoCells" xml:space="preserve"><value>그림에서 넣을 칸을 찾지 못했습니다(모두 투명하거나 나누기 설정이 그림보다 큼)</value></data>
+  <data name="Ai_Skin_PartTooSmall" xml:space="preserve"><value>칸({width}×{height})이 레이어 크기({partWidth}×{partHeight})보다 큽니다. set_part로 레이어를 키우거나 일반 레이어에 넣으세요</value></data>
+  <data name="Ai_Skin_Exists" xml:space="preserve"><value>레이어 "{layer}"에 이미 스킨 "{name}"이(가) 있습니다. 바꾸려면 replace=true, 아니면 다른 skin 이름을 주세요</value></data>
+  <data name="AiKey_AuthName" xml:space="preserve"><value>API 키</value></data>
+  <data name="Api_ChooserTip" xml:space="preserve"><value>{name}: CLI 없이 API로 직접 대화합니다(베타). API 키가 필요하고 쓴 만큼 요금이 듭니다.</value></data>
+  <data name="AiKey_OllamaAccount" xml:space="preserve"><value>이 컴퓨터의 Ollama</value></data>
+  <data name="Api_OllamaChooserTip" xml:space="preserve"><value>Ollama: 이 컴퓨터에서 도는 Ollama의 모델과 대화합니다(베타). 키·요금 없이 받아 둔 모델로 씁니다.</value></data>
+  <data name="AiKey_Invalid" xml:space="preserve"><value>키가 맞지 않거나 쓸 수 없습니다: {error}</value></data>
+  <data name="AiKey_Unreachable" xml:space="preserve"><value>{name}에 연결하지 못했습니다: {error}</value></data>
+  <data name="AiKey_NoModels" xml:space="preserve"><value>쓸 수 있는 모델이 없습니다. Ollama라면 터미널에서 ollama pull qwen3처럼 모델을 받은 뒤 다시 확인하세요.</value></data>
+  <data name="AiKey_ModelDefault" xml:space="preserve"><value>기본 ({model})</value></data>
+  <data name="Api_NoImages" xml:space="preserve"><value>이 AI는 그림을 받지 못해 첨부한 그림은 빼고 보냈습니다.</value></data>
+  <data name="Api_ToolLimit" xml:space="preserve"><value>한 차례에 도구를 너무 많이 불러 멈췄습니다({count}번). 이어서 하려면 다시 보내세요.</value></data>
+  <data name="Api_Error" xml:space="preserve"><value>{name} 오류({status}): {message}</value></data>
+  <data name="Api_ResumeMissing" xml:space="preserve"><value>이 대화의 기록 파일을 찾지 못해 새 대화로 이어 갑니다.</value></data>
+  <data name="AiKey_CliHint" xml:space="preserve"><value>로그인 대신 API 키로 쓸 수도 있습니다(쓴 만큼 요금이 듭니다). 키는 이 컴퓨터의 Chickxel 설정 폴더에만 저장되고, {product}를 띄울 때 환경 변수 {variable}로 넘깁니다.</value></data>
+  <data name="AiKey_ApiTitle" xml:space="preserve"><value>{name} 연결 (베타)</value></data>
+  <data name="AiKey_ApiHint" xml:space="preserve"><value>{name} API를 직접 불러 대화합니다. 쓴 만큼 {name}에 요금이 듭니다. 키는 이 컴퓨터의 Chickxel 설정 폴더에만 저장됩니다. 모델에 따라 도구를 잘 못 쓸 수 있습니다.</value></data>
+  <data name="AiKey_OllamaHint" xml:space="preserve"><value>이 컴퓨터(또는 적은 주소)에서 도는 Ollama에 연결합니다. 도구 호출을 받는 모델(예: qwen3, llama3.1)을 먼저 받아 두세요. 작은 모델은 도구를 잘 못 쓸 수 있습니다.</value></data>
+  <data name="AiKey_Connect" xml:space="preserve"><value>저장하고 연결</value></data>
+  <data name="AiKey_OllamaDownload" xml:space="preserve"><value>Ollama 받기</value></data>
+  <data name="AiKey_OllamaPull" xml:space="preserve"><value>모델 받기(터미널)</value></data>
+  <data name="AiKey_OllamaUrl" xml:space="preserve"><value>Ollama 주소</value></data>
+  <data name="AiKey_Watermark" xml:space="preserve"><value>API 키 붙여넣기</value></data>
+  <data name="AiKey_GetKey" xml:space="preserve"><value>키 받는 곳 열기</value></data>
+  <data name="AiKey_Title" xml:space="preserve"><value>API 키로 쓰기</value></data>
+  <data name="AiKey_Removed" xml:space="preserve"><value>{name} API 키를 지웠습니다.</value></data>
+  <data name="AiKey_StateNone" xml:space="preserve"><value>키 없음</value></data>
+  <data name="AiKey_StateSaved" xml:space="preserve"><value>키 저장됨</value></data>
+  <data name="AiKey_Remove" xml:space="preserve"><value>키 지우기</value></data>
+  <data name="AiKey_StatusIntro" xml:space="preserve"><value>CLI 없이 API로 직접 부르는 AI입니다(베타). 키는 AI 채팅 창에서 그 AI를 고르면 넣을 수 있습니다.</value></data>
+  <data name="AiKey_StatusGroup" xml:space="preserve"><value>API 연결 (베타)</value></data>
 </root>

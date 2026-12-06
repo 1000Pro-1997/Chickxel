@@ -81,3 +81,12 @@ node ../Chickxel-server/scripts/import-official.mjs --site https://chickxel.com 
 공식 모양 펜 세트(`chickxel.shapes.<ID>`, 작성자 `chickxel`, MIT, 영어·한국어 이름과 요약, 모양 격자 미리보기)를 세트마다 패키지(`chickxel.shapes.<ID>-<버전>.chickxel-asset`)와 앱에서 바로 가져올 세트 파일(`chickxel.shapes.<ID>.chickxel-shapes`)로 `<폴더>`에 쓰고, 서버의 공식 패키지 올리기가 읽는 목록 `index.json`(ID·버전·요약·꼬리표·패키지 파일)도 씁니다. 목록은 `tools/CatalogBuilder/LocalShapeSets.cs`: 앱이 기본으로 설치하는 다섯 가지(`src/Chickxel.Core/Assets/OfficialShapeSets.cs` — 꽃·반짝이·비눗방울·단풍잎·나뭇잎, 앱이 설치하는 것과 같은 바이트), 예전 기본 세트(`FormerBuiltInShapeSets.cs`), 크리스마스 트리 장식(`ChristmasShapeSets.cs`), 테마 세트(`ShapeSets/*.cs`, 목록은 `ShapeSets/ThemeShapeSets.cs`). 그림 도우미는 Core의 `ShapeArt` 하나입니다. 쓴 파일은 앱의 패키지 검사(엄격)와 세트 파일 읽기로 다시 읽어 확인합니다. 이 명령은 `catalog/`와 `docs/catalog/`(1.14.61까지의 정적 목록)를 건드리지 않습니다.
 
 세트를 고치면 그 세트의 버전을 올려 다시 올립니다(서버는 같은 버전을 다시 받지 않음). 기본 세트 다섯 가지는 `OfficialShapeSets.Packages`의 버전을 올리면 앱이 고치지 않은 설치본을 업데이트합니다. 기본 그라데이션 여덟 가지는 이 폴더의 `chickxel.gradients.*` 패키지 파일을 앱이 그대로 품어 설치하므로(`OfficialGradientPackages`), 고친 그라데이션은 새 버전 패키지로 파일을 바꿉니다.
+
+## 공식 테마 그라데이션 패키지
+
+기본 그라데이션 여덟 가지와 겹치지 않는, 앱에 넣지 않는 공식 그라데이션(`tools/CatalogBuilder/LocalGradients.cs`)도 같은 방식으로 올립니다.
+
+```
+dotnet run --project tools/CatalogBuilder -- --gradients <폴더>
+chick up --catalog <폴더>
+```
