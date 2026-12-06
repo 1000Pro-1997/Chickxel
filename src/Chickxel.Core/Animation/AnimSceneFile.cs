@@ -84,6 +84,14 @@ public static class AnimSceneFile
                         .Select(o => KeyValuePair.Create(o.Key, (JsonNode?)TracksJson(o.Value))))
                     : null,
             })]),
+            ["exports"] = scene.Exports.Count == 0 ? null : new JsonArray([.. scene.Exports.Select(e => (JsonNode)new JsonObject
+            {
+                ["kind"] = e.Kind.ToString(),
+                ["name"] = e.Name,
+                ["folder"] = e.Folder,
+                ["actions"] = e.Actions is null ? null : new JsonArray([.. e.Actions.Select(a => (JsonNode)a)]),
+                ["onSave"] = e.OnSave,
+            })]),
         };
     }
 
@@ -191,6 +199,16 @@ public static class AnimSceneFile
             }
             scene.SetActiveAction(active);
         }
+        foreach (var e in root["exports"]?.AsArray() ?? [])
+            if (e is not null && Enum.TryParse<AnimExportKind>((string?)e["kind"], out var kind) && Enum.IsDefined(kind))
+                scene.Exports.Add(new AnimExportEntry
+                {
+                    Kind = kind,
+                    Name = (string?)e["name"] ?? "",
+                    Folder = (string?)e["folder"],
+                    Actions = e["actions"] is JsonArray names ? [.. names.Select(n => (string?)n).OfType<string>()] : null,
+                    OnSave = (bool?)e["onSave"] ?? false,
+                });
         // 없는 부모·고리를 이루는 부모는 끊는다
         foreach (var o in scene.Objects)
             if (o.ParentId is not null && (scene.Find(o.ParentId) is not { } parent || !scene.CanParent(o, parent))) o.ParentId = null;

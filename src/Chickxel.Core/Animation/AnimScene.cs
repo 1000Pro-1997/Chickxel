@@ -491,6 +491,9 @@ public sealed class AnimScene
 
     private int _activeAction;
 
+    /// <summary>내보내기 목록(그리기 문서의 내보내기 목록처럼 — 저장할 때 체크한 줄을 같이 만듦).</summary>
+    public List<AnimExportEntry> Exports { get; init; } = [];
+
     /// <summary>고른 애니메이션 번호.</summary>
     public int ActiveAction => Math.Clamp(_activeAction, 0, Actions.Count - 1);
 
@@ -819,6 +822,7 @@ public sealed class AnimScene
         ExportSmooth = ExportSmooth,
         Objects = [.. Objects.Select(o => o.Clone())],
         Actions = [.. Actions.Select(a => a.Clone())],
+        Exports = [.. Exports.Select(e => e.Clone())],
         _activeAction = _activeAction,
     };
 }

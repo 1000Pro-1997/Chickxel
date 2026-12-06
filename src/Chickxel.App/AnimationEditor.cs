@@ -2154,6 +2154,8 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
         _path = path;
         _dirty = false;
         UpdateTitle();
+        // 내보내기 목록에서 '저장할 때' 체크한 줄을 같이 만든다(그리기 저장과 같음 — 못 쓰면 알리고 저장은 그대로)
+        if (_scene.Exports.Where(e => e.OnSave).ToList() is { Count: > 0 } onSave) RunExport(onSave, this);
         return true;
     }
 
@@ -2199,27 +2201,6 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
         var name = _path is null ? UiStrings.Anim_Title : Path.GetFileNameWithoutExtension(_path);
         if (_scene.Actions.Count > 1) name += " — " + ActionName(_scene.Action);
         _openAsDocument(frames, [.. Enumerable.Repeat(Math.Max(1, ms), frames.Count)], name);
-    }
-
-    /// <summary>
-    /// 게임 엔진 파일로 내보낸다(<see cref="AnimEngineExport"/> — 내보내기 창에서 고른 폴더·이름): 이미 있는 파일이면 덮어쓸지 묻는다.
-    /// </summary>
-    private void ExportEngine(AnimEngine engine, string folder, string name)
-    {
-        var title = engine == AnimEngine.Unity ? UiStrings.Anim_FormatUnity : UiStrings.Anim_FormatGodot;
-        var existing = AnimEngineExport.OutputPaths(_scene, folder, name, engine).Where(File.Exists).ToList();
-        if (existing.Count > 0 && Ui.Ask(this, string.Format(CultureInfo.CurrentCulture, UiStrings.Anim_EngineOverwrite, string.Join("\n", existing.Select(Path.GetFileName))),
-                title, MessageButtons.OKCancel, MessageIcon.Warning) != DialogResult.OK)
-            return;
-        try
-        {
-            var written = AnimEngineExport.Export(_scene.Clone(), folder, name, engine);
-            Ui.Info(this, string.Format(CultureInfo.CurrentCulture, UiStrings.Anim_EngineDone, folder, string.Join("\n", written.Select(Path.GetFileName))), title);
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-        {
-            Ui.Error(this, ex.Message);
-        }
     }
 
 

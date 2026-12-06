@@ -62,4 +62,30 @@ public class AnimFileExportTests
         Assert.Equal(["hero"], AnimFileExport.OutputNames(scene, "hero"));
         Assert.Null(AnimFileExport.Render(new AnimScene(), 0));
     }
+
+    [Fact]
+    public void ExportList_IsSavedInTheFile_AndPicksItsAnimationsAndFolder()
+    {
+        using var dir = new TempDir();
+        var scene = TwoAnimations();
+        scene.Exports.Add(new AnimExportEntry { Kind = AnimExportKind.Apng, Name = "hero", Folder = "out", Actions = ["Attack / heavy"], OnSave = true });
+        scene.Exports.Add(new AnimExportEntry { Kind = AnimExportKind.Godot, Name = "rig" });
+        var path = Path.Combine(dir.Path, "hero" + AnimSceneFile.Extension);
+        AnimSceneFile.Save(scene, path);
+        var loaded = AnimSceneFile.Load(path);
+
+        var apng = loaded.Exports[0];
+        Assert.Equal((AnimExportKind.Apng, "hero", "out", true), (apng.Kind, apng.Name, apng.Folder, apng.OnSave));
+        // 고른 애니메이션만, 위치는 애니메이션 파일 폴더 기준
+        Assert.Equal([Path.Combine(dir.Path, "out", "hero@Attack _ heavy.png")], apng.OutputPaths(loaded, dir.Path));
+        // 엔진은 고른 것과 상관없이 모든 애니메이션(Godot: 아틀라스 + 씬), 위치가 없으면 파일 옆
+        Assert.Equal(AnimExportKind.Godot, loaded.Exports[1].Kind);
+        Assert.Equal([0, 1], loaded.Exports[1].ActionIndices(loaded));
+        Assert.All(loaded.Exports[1].OutputPaths(loaded, dir.Path), f => Assert.Equal(dir.Path, Path.GetDirectoryName(f)));
+
+        // 사본은 따로 고침(실행취소 스냅숏)
+        var clone = loaded.Clone();
+        clone.Exports[0].Actions!.Add("Walk");
+        Assert.Single(loaded.Exports[0].Actions!);
+    }
 }

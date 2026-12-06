@@ -3877,11 +3877,6 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="Anim_FormatFrames" xml:space="preserve"><value>PNG per frame (folder)</value></data>
   <data name="Anim_FormatMp4" xml:space="preserve"><value>MP4 video</value></data>
   <data name="Anim_FormatMp4Info" xml:space="preserve"><value>MP4 is made with ffmpeg (set its path in Preferences or install it). Transparent areas are filled with the scene background (white if none), and small pictures are enlarged pixel by pixel.</value></data>
-  <data name="Anim_FileExportPlace" xml:space="preserve"><value>Save to</value></data>
-  <data name="Anim_FileExportFolder" xml:space="preserve"><value>Folder</value></data>
-  <data name="Anim_FileExportName" xml:space="preserve"><value>Name</value></data>
-  <data name="Anim_FileExportOverwrite" xml:space="preserve"><value>These files will be overwritten:
-{0}</value></data>
   <data name="Anim_FileExportFailed" xml:space="preserve"><value>Couldn't export: {0}</value></data>
   <data name="Anim_FileExportSkipped" xml:space="preserve"><value>Skipped animations with nothing to draw or too large: {0}</value></data>
   <data name="FileBrowser_AnimationBadge" xml:space="preserve"><value>Animation file — opens in the Animation tab</value></data>
@@ -3890,6 +3885,10 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="Anim_FormatGodot" xml:space="preserve"><value>Godot 4 (scene and AnimationPlayer)</value></data>
   <data name="Anim_TimelineWindow" xml:space="preserve"><value>Animation timeline</value></data>
   <data name="Anim_TimelineWindowTip" xml:space="preserve"><value>Pop out: moves the playback bar and timeline into their own window so you can make them big (the stage takes the whole center panel). Close the window to put them back.</value></data>
+  <data name="Anim_ExportListInfo" xml:space="preserve"><value>What this animation exports (saved in the animation file). The same format can appear on several rows with different names or locations. Click a row to edit its format, name, location and animations on the right. Tick the box in front of a row to rebuild it every time you save (Ctrl+S). The blue button exports the selected row now (existing files are overwritten).</value></data>
+  <data name="Anim_ExportAllActions" xml:space="preserve"><value>All animations</value></data>
+  <data name="Anim_ExportActionCount" xml:space="preserve"><value>{0} animation(s)</value></data>
+  <data name="Anim_ExportResult" xml:space="preserve"><value>Exported: {0}</value></data>
   <data name="Anim_Rename" xml:space="preserve"><value>Rename</value></data>
   <data name="Anim_Unparent" xml:space="preserve"><value>Unparent</value></data>
   <data name="Anim_Visible" xml:space="preserve"><value>Visible</value></data>
@@ -3960,10 +3959,6 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="Anim_ExportUnity" xml:space="preserve"><value>To Unity…</value></data>
   <data name="Anim_ExportGodot" xml:space="preserve"><value>To Godot…</value></data>
   <data name="Anim_EngineInfo" xml:space="preserve"><value>Exports the object tree as is into the folder you pick (such as an art folder inside the engine project). Every picture is trimmed of transparent margins, identical pictures are stored once, and all go into one sprite atlas PNG; keys keep their curve shapes (linear, ease in, ease out, step) instead of being baked per frame. Unity: atlas (.meta with sprites, pivots, pixels per unit), prefab (object tree, SpriteRenderer, Animator), animation clip (.anim), Animator Controller. Godot 4: atlas and scene (.tscn — Node2D/Sprite2D tree with an AnimationPlayer). Godot is 2D, so depth Z and X/Y rotation are dropped.</value></data>
-  <data name="Anim_EngineOverwrite" xml:space="preserve"><value>These files will be overwritten (Unity .meta guids are kept, so references in scenes stay intact):
-{0}</value></data>
-  <data name="Anim_EngineDone" xml:space="preserve"><value>Exported to {0}:
-{1}</value></data>
   <data name="Anim_Background" xml:space="preserve"><value>Background</value></data>
   <data name="Anim_BackgroundNone" xml:space="preserve"><value>None</value></data>
   <data name="Anim_BackgroundTip" xml:space="preserve"><value>Pick the background color (set alpha to 0 in the color picker for transparent)</value></data>

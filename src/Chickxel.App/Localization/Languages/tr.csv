@@ -421,13 +421,7 @@ UiStrings.Anim_EaseOut,Yavaş bitir,Ease out
 UiStrings.Anim_EaseStep,Adım (sonraki anahtarda atla),Step (jump at the next key)
 UiStrings.Anim_EmptyName,Boş,Empty
 UiStrings.Anim_EmptyObject,Görüntüsüz nesne (alt öğelerini taşıyan ve döndüren bir tutamaç — sahnede yalnızca pivotu görünür),Object without an image (a handle that moves and turns its children — only its pivot shows on the stage)
-UiStrings.Anim_EngineDone,"Şuraya dışa aktarıldı: {0}
-{1}","Exported to {0}:
-{1}"
 UiStrings.Anim_EngineInfo,"Nesne ağacını olduğu gibi seçtiğiniz klasöre (ör. motor projesindeki bir sanat klasörüne) dışa aktarır. Her resmin saydam kenar boşlukları kırpılır, aynı resimler bir kez saklanır ve hepsi tek bir sprite atlas PNG dosyasına girer; anahtarlar kare kare pişirilmek yerine eğri şekillerini (doğrusal, yavaş başla, yavaş bitir, adım) korur. Unity: atlas (sprite'lar, pivotlar ve birim başına piksel içeren .meta), prefab (nesne ağacı, SpriteRenderer, Animator), animasyon klibi (.anim), Animator Controller. Godot 4: atlas ve sahne (.tscn — AnimationPlayer içeren Node2D/Sprite2D ağacı). Godot 2B olduğundan Z derinliği ve X/Y dönüşü atlanır.","Exports the object tree as is into the folder you pick (such as an art folder inside the engine project). Every picture is trimmed of transparent margins, identical pictures are stored once, and all go into one sprite atlas PNG; keys keep their curve shapes (linear, ease in, ease out, step) instead of being baked per frame. Unity: atlas (.meta with sprites, pivots, pixels per unit), prefab (object tree, SpriteRenderer, Animator), animation clip (.anim), Animator Controller. Godot 4: atlas and scene (.tscn — Node2D/Sprite2D tree with an AnimationPlayer). Godot is 2D, so depth Z and X/Y rotation are dropped."
-UiStrings.Anim_EngineOverwrite,"Şu dosyaların üzerine yazılacak (Unity .meta guid'leri korunur, böylece sahnelerdeki başvurular bozulmaz):
-{0}","These files will be overwritten (Unity .meta guids are kept, so references in scenes stay intact):
-{0}"
 UiStrings.Anim_Export,Yeni sekmede aç,Open as new tab
 UiStrings.Anim_ExportEmpty,İşlenecek nesne yok. Önce bir görüntü ekleyin.,There are no objects to render. Add an image first.
 UiStrings.Anim_ExportGodot,Godot'ya…,To Godot…
@@ -514,12 +508,6 @@ UiStrings.Anim_FormatApng,APNG (hareketli PNG),APNG (animated PNG)
 UiStrings.Anim_FormatFrames,Kare başına PNG (klasör),PNG per frame (folder)
 UiStrings.Anim_FormatMp4,MP4 video,MP4 video
 UiStrings.Anim_FormatMp4Info,"MP4 ffmpeg ile oluşturulur (yolunu Tercihler'de belirleyin veya kurun). Saydam alanlar sahne arka planıyla (yoksa beyaz) doldurulur, küçük resimler piksel piksel büyütülür.","MP4 is made with ffmpeg (set its path in Preferences or install it). Transparent areas are filled with the scene background (white if none), and small pictures are enlarged pixel by pixel."
-UiStrings.Anim_FileExportPlace,Kaydedilecek yer,Save to
-UiStrings.Anim_FileExportFolder,Klasör,Folder
-UiStrings.Anim_FileExportName,Ad,Name
-UiStrings.Anim_FileExportOverwrite,"Bu dosyaların üzerine yazılacak:
-{0}","These files will be overwritten:
-{0}"
 UiStrings.Anim_FileExportFailed,Dışa aktarılamadı: {0},Couldn't export: {0}
 UiStrings.Anim_FileExportSkipped,Çizilecek bir şey olmadığı veya çok büyük olduğu için atlanan animasyonlar: {0},Skipped animations with nothing to draw or too large: {0}
 UiStrings.FileBrowser_AnimationBadge,Animasyon dosyası — Animasyon sekmesinde açılır,Animation file — opens in the Animation tab
@@ -528,6 +516,10 @@ UiStrings.Anim_FormatUnity,Unity (prefab ve animasyon klipleri),Unity (prefab an
 UiStrings.Anim_FormatGodot,Godot 4 (sahne ve AnimationPlayer),Godot 4 (scene and AnimationPlayer)
 UiStrings.Anim_TimelineWindow,"Animasyon zaman çizelgesi","Animation timeline"
 UiStrings.Anim_TimelineWindowTip,"Ayır: oynatma çubuğunu ve zaman çizelgesini büyütebilmen için ayrı bir pencereye taşır (sahne tüm orta paneli kullanır). Geri koymak için pencereyi kapat.","Pop out: moves the playback bar and timeline into their own window so you can make them big (the stage takes the whole center panel). Close the window to put them back."
+UiStrings.Anim_ExportListInfo,"Bu animasyonun dışa aktardıkları (animasyon dosyasına kaydedilir). Aynı biçim farklı ad veya konumla birkaç satırda olabilir. Biçimini, adını, konumunu ve animasyonlarını sağda düzenlemek için bir satıra tıkla. Her kaydetmede (Ctrl+S) yeniden oluşturmak için satırın önündeki kutuyu işaretle. Mavi düğme seçili satırı hemen dışa aktarır (var olan dosyaların üzerine yazar).","What this animation exports (saved in the animation file). The same format can appear on several rows with different names or locations. Click a row to edit its format, name, location and animations on the right. Tick the box in front of a row to rebuild it every time you save (Ctrl+S). The blue button exports the selected row now (existing files are overwritten)."
+UiStrings.Anim_ExportAllActions,"Tüm animasyonlar","All animations"
+UiStrings.Anim_ExportActionCount,"{0} animasyon","{0} animation(s)"
+UiStrings.Anim_ExportResult,"Dışa aktarıldı: {0}","Exported: {0}"
 UiStrings.Anim_Rename,Yeniden adlandır,Rename
 UiStrings.Anim_Save,Kaydet…,Save…
 UiStrings.Anim_SaveAs,Farklı kaydet…,Save as…

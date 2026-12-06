@@ -421,13 +421,7 @@ UiStrings.Anim_EaseOut,緩出,Ease out
 UiStrings.Anim_EaseStep,階梯（在下一個關鍵影格跳變）,Step (jump at the next key)
 UiStrings.Anim_EmptyName,空物件,Empty
 UiStrings.Anim_EmptyObject,沒有圖片的物件（用來移動和旋轉子物件的控制點 — 舞台上只顯示其樞紐點）,Object without an image (a handle that moves and turns its children — only its pivot shows on the stage)
-UiStrings.Anim_EngineDone,"已匯出至 {0}：
-{1}","Exported to {0}:
-{1}"
 UiStrings.Anim_EngineInfo,將物件樹原樣匯出到你選擇的資料夾（例如遊戲引擎專案內的美術資料夾）。每張圖片都會裁掉透明邊緣，相同的圖片只儲存一次，全部合併成一張 Sprite Atlas PNG；關鍵影格保留曲線形狀（線性、緩入、緩出、階梯），不會逐格烘焙。Unity：Atlas（.meta 含 Sprite、樞紐點、每單位像素數）、Prefab（物件樹、SpriteRenderer、Animator）、動畫片段（.anim）、Animator Controller。Godot 4：Atlas 與場景（.tscn — Node2D/Sprite2D 樹與 AnimationPlayer）。Godot 為 2D，因此深度 Z 與 X/Y 旋轉會被捨棄。,"Exports the object tree as is into the folder you pick (such as an art folder inside the engine project). Every picture is trimmed of transparent margins, identical pictures are stored once, and all go into one sprite atlas PNG; keys keep their curve shapes (linear, ease in, ease out, step) instead of being baked per frame. Unity: atlas (.meta with sprites, pivots, pixels per unit), prefab (object tree, SpriteRenderer, Animator), animation clip (.anim), Animator Controller. Godot 4: atlas and scene (.tscn — Node2D/Sprite2D tree with an AnimationPlayer). Godot is 2D, so depth Z and X/Y rotation are dropped."
-UiStrings.Anim_EngineOverwrite,"以下檔案將被覆寫（Unity .meta 的 guid 會保留，場景中的參照不會中斷）：
-{0}","These files will be overwritten (Unity .meta guids are kept, so references in scenes stay intact):
-{0}"
 UiStrings.Anim_Export,以新分頁開啟,Open as new tab
 UiStrings.Anim_ExportEmpty,沒有可算繪的物件。請先加入圖片。,There are no objects to render. Add an image first.
 UiStrings.Anim_ExportGodot,匯出至 Godot…,To Godot…
@@ -514,12 +508,6 @@ UiStrings.Anim_FormatApng,APNG（動態 PNG）,APNG (animated PNG)
 UiStrings.Anim_FormatFrames,逐格 PNG（資料夾）,PNG per frame (folder)
 UiStrings.Anim_FormatMp4,MP4 影片,MP4 video
 UiStrings.Anim_FormatMp4Info,MP4 由 ffmpeg 產生（請在偏好設定中指定路徑或安裝）。透明處以場景背景色（沒有則為白色）填滿，小圖依像素放大。,"MP4 is made with ffmpeg (set its path in Preferences or install it). Transparent areas are filled with the scene background (white if none), and small pictures are enlarged pixel by pixel."
-UiStrings.Anim_FileExportPlace,儲存位置,Save to
-UiStrings.Anim_FileExportFolder,資料夾,Folder
-UiStrings.Anim_FileExportName,名稱,Name
-UiStrings.Anim_FileExportOverwrite,"將覆寫下列檔案：
-{0}","These files will be overwritten:
-{0}"
 UiStrings.Anim_FileExportFailed,無法匯出：{0},Couldn't export: {0}
 UiStrings.Anim_FileExportSkipped,因無內容或過大而略過的動畫：{0},Skipped animations with nothing to draw or too large: {0}
 UiStrings.FileBrowser_AnimationBadge,動畫檔 — 在動畫分頁中開啟,Animation file — opens in the Animation tab
@@ -528,6 +516,10 @@ UiStrings.Anim_FormatUnity,Unity（預製物與動畫片段）,Unity (prefab and
 UiStrings.Anim_FormatGodot,Godot 4（場景與 AnimationPlayer）,Godot 4 (scene and AnimationPlayer)
 UiStrings.Anim_TimelineWindow,動畫時間軸,"Animation timeline"
 UiStrings.Anim_TimelineWindowTip,彈出為視窗：把播放列和時間軸移到獨立的視窗中放大檢視（舞台佔滿中間面板）。關閉視窗即可放回原處。,"Pop out: moves the playback bar and timeline into their own window so you can make them big (the stage takes the whole center panel). Close the window to put them back."
+UiStrings.Anim_ExportListInfo,此動畫要匯出的內容（隨動畫檔一起儲存）。同一格式可用不同名稱或位置放在多行。按一下某行，在右側編輯它的格式、名稱、位置和動畫。勾選行前的核取方塊後，每次儲存（Ctrl+S）都會重新產生該行。藍色按鈕立即匯出所選行（覆寫既有檔案）。,"What this animation exports (saved in the animation file). The same format can appear on several rows with different names or locations. Click a row to edit its format, name, location and animations on the right. Tick the box in front of a row to rebuild it every time you save (Ctrl+S). The blue button exports the selected row now (existing files are overwritten)."
+UiStrings.Anim_ExportAllActions,所有動畫,"All animations"
+UiStrings.Anim_ExportActionCount,"{0} 個動畫","{0} animation(s)"
+UiStrings.Anim_ExportResult,已匯出：{0},"Exported: {0}"
 UiStrings.Anim_Rename,重新命名,Rename
 UiStrings.Anim_Save,儲存…,Save…
 UiStrings.Anim_SaveAs,另存新檔…,Save as…

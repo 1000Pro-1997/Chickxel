@@ -108,7 +108,13 @@ internal sealed partial class AnimationEditor
     {
         var action = _scene.Action;
         if (InputDialog.Ask(this, UiStrings.Anim_Rename, UiStrings.Anim_ActionNamePrompt, ActionName(action))?.Trim() is not { Length: > 0 } name || name == action.Name) return;
-        Change(null, () => _scene.Action.Name = name);
+        Change(null, () =>
+        {
+            // 내보내기 목록에서 이 애니메이션을 고른 줄도 새 이름으로
+            foreach (var e in _scene.Exports)
+                if (e.Actions?.IndexOf(action.Name) is >= 0 and var i) e.Actions[i] = name;
+            action.Name = name;
+        });
     }
 
     private void DeleteAction()

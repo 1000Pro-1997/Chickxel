@@ -421,13 +421,7 @@ UiStrings.Anim_EaseOut,Décélération,Ease out
 UiStrings.Anim_EaseStep,Palier (saut à la clé suivante),Step (jump at the next key)
 UiStrings.Anim_EmptyName,Vide,Empty
 UiStrings.Anim_EmptyObject,Objet sans image (poignée qui déplace et fait pivoter ses enfants — seul son pivot apparaît sur la scène),Object without an image (a handle that moves and turns its children — only its pivot shows on the stage)
-UiStrings.Anim_EngineDone,"Exporté vers {0} :
-{1}","Exported to {0}:
-{1}"
 UiStrings.Anim_EngineInfo,"Exporte l'arborescence d'objets telle quelle dans le dossier choisi (par exemple un dossier d'images du projet du moteur). Les marges transparentes de chaque image sont rognées, les images identiques ne sont stockées qu'une fois et toutes sont regroupées dans un seul atlas de sprites PNG ; les clés conservent la forme de leur courbe (linéaire, accélération, décélération, palier) au lieu d'être précalculées à chaque frame. Unity : atlas (.meta avec sprites, pivots, pixels par unité), prefab (arborescence d'objets, SpriteRenderer, Animator), clip d'animation (.anim), Animator Controller. Godot 4 : atlas et scène (.tscn — arborescence Node2D/Sprite2D avec un AnimationPlayer). Godot étant en 2D, la profondeur Z et les rotations X/Y sont ignorées.","Exports the object tree as is into the folder you pick (such as an art folder inside the engine project). Every picture is trimmed of transparent margins, identical pictures are stored once, and all go into one sprite atlas PNG; keys keep their curve shapes (linear, ease in, ease out, step) instead of being baked per frame. Unity: atlas (.meta with sprites, pivots, pixels per unit), prefab (object tree, SpriteRenderer, Animator), animation clip (.anim), Animator Controller. Godot 4: atlas and scene (.tscn — Node2D/Sprite2D tree with an AnimationPlayer). Godot is 2D, so depth Z and X/Y rotation are dropped."
-UiStrings.Anim_EngineOverwrite,"Ces fichiers seront écrasés (les guid des .meta Unity sont conservés, les références dans les scènes restent donc intactes) :
-{0}","These files will be overwritten (Unity .meta guids are kept, so references in scenes stay intact):
-{0}"
 UiStrings.Anim_Export,Ouvrir dans un nouvel onglet,Open as new tab
 UiStrings.Anim_ExportEmpty,Aucun objet à rendre. Ajoutez d'abord une image.,There are no objects to render. Add an image first.
 UiStrings.Anim_ExportGodot,Vers Godot…,To Godot…
@@ -518,12 +512,6 @@ UiStrings.Anim_FormatApng,APNG (PNG animé),APNG (animated PNG)
 UiStrings.Anim_FormatFrames,PNG par image (dossier),PNG per frame (folder)
 UiStrings.Anim_FormatMp4,Vidéo MP4,MP4 video
 UiStrings.Anim_FormatMp4Info,Le MP4 est créé avec ffmpeg (indiquez son chemin dans les Préférences ou installez-le). Les zones transparentes sont remplies avec le fond de la scène (blanc s'il n'y en a pas) et les petites images sont agrandies pixel par pixel.,"MP4 is made with ffmpeg (set its path in Preferences or install it). Transparent areas are filled with the scene background (white if none), and small pictures are enlarged pixel by pixel."
-UiStrings.Anim_FileExportPlace,Enregistrer dans,Save to
-UiStrings.Anim_FileExportFolder,Dossier,Folder
-UiStrings.Anim_FileExportName,Nom,Name
-UiStrings.Anim_FileExportOverwrite,"Ces fichiers seront écrasés :
-{0}","These files will be overwritten:
-{0}"
 UiStrings.Anim_FileExportFailed,Impossible d'exporter : {0},Couldn't export: {0}
 UiStrings.Anim_FileExportSkipped,Animations ignorées (rien à dessiner ou trop grandes) : {0},Skipped animations with nothing to draw or too large: {0}
 UiStrings.FileBrowser_AnimationBadge,Fichier d'animation — s'ouvre dans l'onglet Animation,Animation file — opens in the Animation tab
@@ -532,6 +520,10 @@ UiStrings.Anim_FormatUnity,Unity (prefab et clips d'animation),Unity (prefab and
 UiStrings.Anim_FormatGodot,Godot 4 (scène et AnimationPlayer),Godot 4 (scene and AnimationPlayer)
 UiStrings.Anim_TimelineWindow,"Timeline d'animation","Animation timeline"
 UiStrings.Anim_TimelineWindowTip,"Détacher : place la barre de lecture et la timeline dans leur propre fenêtre pour les voir en grand (la scène occupe tout le panneau central). Fermez la fenêtre pour les remettre en place.","Pop out: moves the playback bar and timeline into their own window so you can make them big (the stage takes the whole center panel). Close the window to put them back."
+UiStrings.Anim_ExportListInfo,"Ce que cette animation exporte (enregistré dans le fichier d'animation). Un même format peut figurer sur plusieurs lignes avec un autre nom ou emplacement. Cliquez sur une ligne pour modifier à droite son format, son nom, son emplacement et ses animations. Cochez la case devant une ligne pour la refaire à chaque enregistrement (Ctrl+S). Le bouton bleu exporte la ligne choisie maintenant (les fichiers existants sont écrasés).","What this animation exports (saved in the animation file). The same format can appear on several rows with different names or locations. Click a row to edit its format, name, location and animations on the right. Tick the box in front of a row to rebuild it every time you save (Ctrl+S). The blue button exports the selected row now (existing files are overwritten)."
+UiStrings.Anim_ExportAllActions,"Toutes les animations","All animations"
+UiStrings.Anim_ExportActionCount,"{0} animation(s)","{0} animation(s)"
+UiStrings.Anim_ExportResult,"Exporté : {0}","Exported: {0}"
 UiStrings.Anim_Rename,Renommer,Rename
 UiStrings.Anim_Save,Enregistrer…,Save…
 UiStrings.Anim_SaveAs,Enregistrer sous…,Save as…

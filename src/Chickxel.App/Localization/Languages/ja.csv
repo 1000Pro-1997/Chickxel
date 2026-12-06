@@ -421,13 +421,7 @@ UiStrings.Anim_EaseOut,イーズアウト,Ease out
 UiStrings.Anim_EaseStep,ステップ (次のキーで切り替え),Step (jump at the next key)
 UiStrings.Anim_EmptyName,空オブジェクト,Empty
 UiStrings.Anim_EmptyObject,画像のないオブジェクト (子を動かしたり回転したりするハンドル — ステージにはピボットのみ表示),Object without an image (a handle that moves and turns its children — only its pivot shows on the stage)
-UiStrings.Anim_EngineDone,"{0} にエクスポートしました:
-{1}","Exported to {0}:
-{1}"
 UiStrings.Anim_EngineInfo,選んだフォルダー（エンジンプロジェクト内のアートフォルダーなど）にオブジェクトツリーをそのままエクスポートします。すべての画像は透明な余白を切り取り、同じ画像は1回だけ格納して1枚のスプライトアトラス PNG にまとめます。キーはフレームごとにベイクせず、カーブの形（リニア、イーズイン、イーズアウト、ステップ）を保持します。Unity: アトラス（スプライト・ピボット・ユニットあたりのピクセル数を含む .meta）、プレハブ（オブジェクトツリー、SpriteRenderer、Animator）、アニメーションクリップ（.anim）、Animator Controller。Godot 4: アトラスとシーン（.tscn — Node2D/Sprite2D ツリーと AnimationPlayer）。Godot は 2D のため、奥行き Z と X/Y 回転は省かれます。,"Exports the object tree as is into the folder you pick (such as an art folder inside the engine project). Every picture is trimmed of transparent margins, identical pictures are stored once, and all go into one sprite atlas PNG; keys keep their curve shapes (linear, ease in, ease out, step) instead of being baked per frame. Unity: atlas (.meta with sprites, pivots, pixels per unit), prefab (object tree, SpriteRenderer, Animator), animation clip (.anim), Animator Controller. Godot 4: atlas and scene (.tscn — Node2D/Sprite2D tree with an AnimationPlayer). Godot is 2D, so depth Z and X/Y rotation are dropped."
-UiStrings.Anim_EngineOverwrite,"以下のファイルを上書きします（Unity .meta の guid は保持されるため、シーン内の参照は切れません）:
-{0}","These files will be overwritten (Unity .meta guids are kept, so references in scenes stay intact):
-{0}"
 UiStrings.Anim_Export,新しいタブで開く,Open as new tab
 UiStrings.Anim_ExportEmpty,レンダリングするオブジェクトがありません。先に画像を追加してください。,There are no objects to render. Add an image first.
 UiStrings.Anim_ExportGodot,Godot へ…,To Godot…
@@ -514,12 +508,6 @@ UiStrings.Anim_FormatApng,APNG（動く PNG）,APNG (animated PNG)
 UiStrings.Anim_FormatFrames,フレームごとの PNG（フォルダー）,PNG per frame (folder)
 UiStrings.Anim_FormatMp4,MP4 動画,MP4 video
 UiStrings.Anim_FormatMp4Info,MP4 は ffmpeg で作ります（環境設定でパスを指定するかインストールしてください）。透明部分はシーンの背景色（なければ白）で塗り、小さい絵はピクセルのまま拡大します。,"MP4 is made with ffmpeg (set its path in Preferences or install it). Transparent areas are filled with the scene background (white if none), and small pictures are enlarged pixel by pixel."
-UiStrings.Anim_FileExportPlace,保存先,Save to
-UiStrings.Anim_FileExportFolder,フォルダー,Folder
-UiStrings.Anim_FileExportName,名前,Name
-UiStrings.Anim_FileExportOverwrite,"次のファイルを上書きします:
-{0}","These files will be overwritten:
-{0}"
 UiStrings.Anim_FileExportFailed,書き出せませんでした: {0},Couldn't export: {0}
 UiStrings.Anim_FileExportSkipped,描くものがないか大きすぎてスキップしたアニメーション: {0},Skipped animations with nothing to draw or too large: {0}
 UiStrings.FileBrowser_AnimationBadge,アニメーションファイル — アニメーションタブで開きます,Animation file — opens in the Animation tab
@@ -528,6 +516,10 @@ UiStrings.Anim_FormatUnity,Unity（プレハブ・アニメーションクリッ
 UiStrings.Anim_FormatGodot,Godot 4（シーン・AnimationPlayer）,Godot 4 (scene and AnimationPlayer)
 UiStrings.Anim_TimelineWindow,アニメーションタイムライン,"Animation timeline"
 UiStrings.Anim_TimelineWindowTip,"ウィンドウに切り離す: 再生バーとタイムラインを別ウィンドウに移して大きく表示します（ステージは中央パネル全体を使います）。ウィンドウを閉じると元の位置に戻ります。","Pop out: moves the playback bar and timeline into their own window so you can make them big (the stage takes the whole center panel). Close the window to put them back."
+UiStrings.Anim_ExportListInfo,このアニメーションから書き出すものです（アニメーションファイルに一緒に保存されます）。同じ形式でも名前や場所を変えて複数行置けます。行をクリックすると右側でその行の形式・名前・場所・アニメーションを編集します。行頭のチェックをオンにすると保存（Ctrl+S）のたびにその行も作り直します。青いボタンは選んだ行を今すぐ書き出します（既存のファイルは上書き）。,"What this animation exports (saved in the animation file). The same format can appear on several rows with different names or locations. Click a row to edit its format, name, location and animations on the right. Tick the box in front of a row to rebuild it every time you save (Ctrl+S). The blue button exports the selected row now (existing files are overwritten)."
+UiStrings.Anim_ExportAllActions,すべてのアニメーション,"All animations"
+UiStrings.Anim_ExportActionCount,"アニメーション {0} 個","{0} animation(s)"
+UiStrings.Anim_ExportResult,"書き出しました: {0}","Exported: {0}"
 UiStrings.Anim_Rename,名前の変更,Rename
 UiStrings.Anim_Save,保存…,Save…
 UiStrings.Anim_SaveAs,名前を付けて保存…,Save as…

@@ -8,25 +8,20 @@ namespace Chickxel.App;
 // 애니메이션 파일 내보내기(GIF·APNG·프레임마다 PNG·MP4 — 애니메이션마다 하나), 갤러리에 올리기, 파일 목록에서 .chickxel-anim 열기.
 internal sealed partial class AnimationEditor
 {
-    /// <summary>마지막으로 고른 내보내기 형식(이 창이 열려 있는 동안).</summary>
-    private AnimFileFormat _fileFormat = AnimFileFormat.Gif;
-    /// <summary>마지막으로 고른 게임 엔진(그림 파일을 골랐으면 null).</summary>
-    private AnimEngine? _fileEngine;
-
     /// <summary>
     /// 내보낼 파일 이름 앞부분: 저장한 애니메이션 파일 이름(없으면 맨 위 오브젝트 이름). 파일 목록이 <c>{이름}@{애니메이션}.gif</c>를 그 파일 아래에 묶는다.
     /// </summary>
-    private string ExportBaseName()
+    internal string ExportBaseName()
     {
         var raw = _path is null ? _scene.Tree()[0].Object.Name : Path.GetFileNameWithoutExtension(_path);
         var name = string.Concat(raw.Split(Path.GetInvalidFileNameChars())).Trim();
         return name.Length == 0 ? UiStrings.Anim_Title : name;
     }
 
-    /// <summary>
-    /// 내보내기(Ctrl+E): 창에서 애니메이션·형식(그림 파일·Unity·Godot)·폴더(기본은 애니메이션 파일 옆)·이름을 고르고, 있는 파일은 덮어쓸지 묻고,
-    /// 그림 파일은 애니메이션마다 그려 쓴다(되풀이는 그 애니메이션의 '게임 엔진에서 되풀이' 설정). 게임 엔진은 <see cref="ExportEngine"/>.
-    /// </summary>
+    /// <summary>내보내기 목록의 위치 기준 폴더: 애니메이션 파일 폴더(저장 전이면 마지막 폴더나 그림 폴더).</summary>
+    internal string ExportDir => _path is { } p ? Path.GetDirectoryName(Path.GetFullPath(p))! : _folder() ?? Environment.GetFolderPath(Environment.SpecialFolder.MyPictures);
+
+    /// <summary>내보내기(Ctrl+E): 그리기와 같은 모양의 내보내기 창(<see cref="AnimationExportDialog"/> — 목록은 애니메이션 파일에 담김).</summary>
     private void ExportFiles()
     {
         if (_scene.Objects.Count == 0)
@@ -34,49 +29,60 @@ internal sealed partial class AnimationEditor
             Ui.Info(this, UiStrings.Anim_ExportEmpty, UiStrings.Anim_Title);
             return;
         }
-        var folder = _path is { } p ? Path.GetDirectoryName(Path.GetFullPath(p))! : _folder() ?? Environment.GetFolderPath(Environment.SpecialFolder.MyPictures);
-        var ffmpeg = FfmpegTool.Locate(App.Settings);
-        var dialog = new AnimationFileExportDialog(_scene, folder, ExportBaseName(), ffmpeg is not null, _fileFormat, _fileEngine);
-        if (dialog.ShowDialog(this) != DialogResult.OK) return;
-        var choice = dialog.Choice;
-        _fileFormat = choice.Format;
-        _fileEngine = choice.Engine;
-        if (choice.Engine is { } engine)
-        {
-            ExportEngine(engine, choice.Folder, choice.BaseName);
-            return;
-        }
-        var scene = _scene.Clone();
-        var targets = choice.Actions.Select(i => (Action: i, Path: AnimFileExport.OutputPath(scene, i, choice.Folder, choice.BaseName, choice.Format))).ToList();
-        var existing = targets.Where(t => File.Exists(t.Path) || Directory.Exists(t.Path)).Select(t => Path.GetFileName(t.Path)).ToList();
-        if (existing.Count > 0 && Ui.Ask(this, string.Format(CultureInfo.CurrentCulture, UiStrings.Anim_FileExportOverwrite, string.Join("\n", existing)),
-                UiStrings.Anim_FileExportTitle, MessageButtons.OKCancel, MessageIcon.Warning) != DialogResult.OK)
-            return;
+        new AnimationExportDialog(this).ShowDialog(this);
+    }
 
-        var lengths = targets.Select(t => scene.ActiveAction == t.Action ? scene.Length : scene.WithAction(t.Action).Length).ToList();
+    /// <summary>내보낸 결과: 쓴 파일(프레임마다 PNG는 폴더, Unity는 .meta까지), 그릴 것이 없거나 너무 커서 건너뛴 애니메이션 이름.</summary>
+    internal sealed record AnimExportResult(List<string> Written, List<string> Skipped);
+
+    /// <summary>
+    /// 내보내기 목록 줄들을 쓴다(진행 창, 있는 파일은 덮어씀 — 그리기의 내보내기 목록과 같음). 그림 파일은 애니메이션마다 그려 쓰고(되풀이는 그 애니메이션의
+    /// '게임 엔진에서 되풀이' 설정), 엔진은 모든 애니메이션을 한 번에. 취소했거나 쓰지 못했으면(알림을 <paramref name="owner"/>에 띄움) null.
+    /// </summary>
+    internal AnimExportResult? RunExport(IReadOnlyList<AnimExportEntry> entries, Window owner)
+    {
+        var scene = _scene.Clone();
+        var dir = ExportDir;
+        string? ffmpeg = null;
+        if (entries.Any(e => e.Kind == AnimExportKind.Mp4) && (ffmpeg = FfmpegTool.Locate(App.Settings)) is null)
+        {
+            Ui.Error(owner, UiStrings.Anim_FormatMp4Info);
+            return null;
+        }
+        // 할 일: (줄, 애니메이션 — 엔진은 −1), 진행은 그림 파일 = 프레임 수, 엔진 = 1
+        var jobs = entries.SelectMany(e => e.IsEngine ? [(Entry: e, Action: -1)] : e.ActionIndices(scene).Select(i => (Entry: e, Action: i))).ToList();
+        var lengths = jobs.Select(j => j.Action < 0 ? 1 : scene.ActiveAction == j.Action ? scene.Length : scene.WithAction(j.Action).Length).ToList();
         var background = scene.Background.A > 0 ? new Color32(scene.Background.R, scene.Background.G, scene.Background.B) : new Color32(255, 255, 255);
         var skipped = new List<string>();
         List<string>? written;
         try
         {
-            written = ProgressDialog<List<string>>.Run(this, UiStrings.Anim_FileExportTitle, UiStrings.Anim_ExportProgress, lengths.Sum(), (progress, token) =>
+            written = ProgressDialog<List<string>>.Run(owner, UiStrings.Anim_FileExportTitle, UiStrings.Anim_ExportProgress, Math.Max(1, lengths.Sum()), (progress, token) =>
             {
                 var done = new List<string>();
                 int before = 0;
-                for (int k = 0; k < targets.Count; k++)
+                for (int k = 0; k < jobs.Count; k++)
                 {
-                    var (action, path) = targets[k];
+                    var (entry, action) = jobs[k];
+                    var folder = entry.ResolveFolder(dir);
                     int offset = before;
-                    var frames = AnimFileExport.Render(scene, action, n => progress.Report(offset + n), token);
                     before += lengths[k];
+                    if (action < 0)
+                    {
+                        done.AddRange(AnimEngineExport.Export(scene, folder, entry.Name, entry.Engine));
+                        progress.Report(before);
+                        continue;
+                    }
+                    var frames = AnimFileExport.Render(scene, action, n => progress.Report(offset + n), token);
                     if (frames is null)
                     {
                         skipped.Add(ActionName(scene.Actions[action]));
                         continue;
                     }
-                    Directory.CreateDirectory(choice.Folder);
-                    if (choice.Format == AnimFileFormat.Mp4) FfmpegTool.WriteMp4(ffmpeg!, frames.Images, frames.FrameMs, path, background, token);
-                    else AnimFileExport.Write(frames, choice.Format, path, scene.Actions[action].Loop);
+                    var path = AnimFileExport.OutputPath(scene, action, folder, entry.Name, entry.FileFormat);
+                    Directory.CreateDirectory(folder);
+                    if (entry.Kind == AnimExportKind.Mp4) FfmpegTool.WriteMp4(ffmpeg!, frames.Images, frames.FrameMs, path, background, token);
+                    else AnimFileExport.Write(frames, entry.FileFormat, path, scene.Actions[action].Loop);
                     done.Add(path);
                 }
                 return done;
@@ -84,13 +90,10 @@ internal sealed partial class AnimationEditor
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            Ui.Error(this, string.Format(CultureInfo.CurrentCulture, UiStrings.Anim_FileExportFailed, ex.Message));
-            return;
+            Ui.Error(owner, string.Format(CultureInfo.CurrentCulture, UiStrings.Anim_FileExportFailed, ex.Message));
+            return null;
         }
-        if (written is null) return;
-        var message = string.Format(CultureInfo.CurrentCulture, UiStrings.Anim_EngineDone, choice.Folder, string.Join("\n", written.Select(Path.GetFileName)));
-        if (skipped.Count > 0) message += "\n\n" + string.Format(CultureInfo.CurrentCulture, UiStrings.Anim_FileExportSkipped, string.Join(", ", skipped));
-        Ui.Info(this, message, UiStrings.Anim_FileExportTitle);
+        return written is null ? null : new AnimExportResult(written, skipped);
     }
 
     /// <summary>

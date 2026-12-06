@@ -9181,11 +9181,6 @@ Esc·바깥 누르기: 닫기</value></data>
   <data name="Anim_FormatFrames" xml:space="preserve"><value>프레임마다 PNG(폴더)</value></data>
   <data name="Anim_FormatMp4" xml:space="preserve"><value>MP4 영상</value></data>
   <data name="Anim_FormatMp4Info" xml:space="preserve"><value>MP4는 ffmpeg로 만듭니다(환경 설정에서 경로를 정하거나 설치하세요). 투명한 곳은 장면 배경색(없으면 흰색)으로 채우고, 작은 그림은 픽셀 그대로 키웁니다.</value></data>
-  <data name="Anim_FileExportPlace" xml:space="preserve"><value>저장할 곳</value></data>
-  <data name="Anim_FileExportFolder" xml:space="preserve"><value>폴더</value></data>
-  <data name="Anim_FileExportName" xml:space="preserve"><value>이름</value></data>
-  <data name="Anim_FileExportOverwrite" xml:space="preserve"><value>이 파일들을 덮어씁니다:
-{0}</value></data>
   <data name="Anim_FileExportFailed" xml:space="preserve"><value>내보내지 못했습니다: {0}</value></data>
   <data name="Anim_FileExportSkipped" xml:space="preserve"><value>그릴 것이 없거나 너무 커서 건너뛴 애니메이션: {0}</value></data>
   <data name="FileBrowser_AnimationBadge" xml:space="preserve"><value>애니메이션 파일 — 누르면 애니메이션 탭에서 엽니다</value></data>
@@ -9194,6 +9189,10 @@ Esc·바깥 누르기: 닫기</value></data>
   <data name="Anim_FormatGodot" xml:space="preserve"><value>Godot 4(씬·AnimationPlayer)</value></data>
   <data name="Anim_TimelineWindow" xml:space="preserve"><value>애니메이션 타임라인</value></data>
   <data name="Anim_TimelineWindowTip" xml:space="preserve"><value>창으로 떼기: 재생 줄과 타임라인을 따로 창으로 떼어 크게 봅니다(무대는 가운데 칸을 다 씀). 창을 닫으면 제자리로 돌아옵니다.</value></data>
+  <data name="Anim_ExportListInfo" xml:space="preserve"><value>이 애니메이션에서 내보내는 것들입니다(애니메이션 파일에 같이 저장됨). 같은 형식도 이름이나 위치를 달리해 여러 줄 둘 수 있습니다. 줄을 누르면 오른쪽에서 그 줄의 형식, 이름, 위치, 애니메이션을 고칩니다. 줄 앞 체크를 켜면 저장(Ctrl+S)할 때마다 그 줄도 다시 만듭니다. 파란 단추는 고른 줄을 지금 내보냅니다(있는 파일은 덮어씀).</value></data>
+  <data name="Anim_ExportAllActions" xml:space="preserve"><value>모든 애니메이션</value></data>
+  <data name="Anim_ExportActionCount" xml:space="preserve"><value>애니메이션 {0}개</value></data>
+  <data name="Anim_ExportResult" xml:space="preserve"><value>내보냈습니다: {0}</value></data>
   <data name="Anim_Rename" xml:space="preserve"><value>이름 바꾸기</value></data>
   <data name="Anim_Unparent" xml:space="preserve"><value>부모에서 빼기</value></data>
   <data name="Anim_Visible" xml:space="preserve"><value>보이기</value></data>
@@ -9264,10 +9263,6 @@ Esc·바깥 누르기: 닫기</value></data>
   <data name="Anim_ExportUnity" xml:space="preserve"><value>Unity로…</value></data>
   <data name="Anim_ExportGodot" xml:space="preserve"><value>Godot으로…</value></data>
   <data name="Anim_EngineInfo" xml:space="preserve"><value>고른 폴더(엔진 프로젝트 안 그림 폴더 등)에 오브젝트 나무 그대로 내보냅니다. 모든 그림은 투명한 둘레를 잘라내고 같은 그림은 한 번만 담아 스프라이트 아틀라스 PNG 한 장으로 묶고, 키는 곡선 모양(고르게·천천히 시작·천천히 멈춤·계단)까지 그대로 옮겨 프레임마다 굽지 않습니다. Unity: 아틀라스(.meta에 스프라이트·피벗·유닛당 픽셀) · 프리팹(오브젝트 나무, SpriteRenderer, Animator) · 애니메이션 클립(.anim) · Animator Controller. Godot 4: 아틀라스 · 씬(.tscn — Node2D·Sprite2D 나무와 AnimationPlayer). Godot은 2D라 깊이 Z와 X·Y 회전은 빠집니다.</value></data>
-  <data name="Anim_EngineOverwrite" xml:space="preserve"><value>이 파일들을 덮어씁니다(Unity .meta의 guid는 그대로 둬서 씬의 참조는 끊기지 않음):
-{0}</value><comment>0 = 파일 이름 목록</comment></data>
-  <data name="Anim_EngineDone" xml:space="preserve"><value>{0}에 내보냈습니다:
-{1}</value><comment>0 = 폴더, 1 = 파일 이름 목록</comment></data>
   <data name="Anim_Background" xml:space="preserve"><value>배경색</value></data>
   <data name="Anim_BackgroundNone" xml:space="preserve"><value>투명</value></data>
   <data name="Anim_BackgroundTip" xml:space="preserve"><value>배경색을 고릅니다(투명으로 되돌리려면 색 고르기에서 알파를 0으로)</value></data>
