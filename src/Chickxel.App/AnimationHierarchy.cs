@@ -448,6 +448,7 @@ internal sealed class AnimationHierarchy : Control
         {
             items.Add(new Separator());
             items.Add(Item(UiStrings.Anim_Rename, null, _ed.FocusName));
+            if (o.Frames.Count > 0) items.Add(Item(UiStrings.Anim_EditInDraw, VectorIcon.Pencil, () => _ed.EditInDraw(o)));
             items.Add(Item(MainStrings.Menu_Edit_Cut_093 + " (Ctrl+X)", null, _ed.CutSelected));
             items.Add(Item(MainStrings.Menu_Edit_Copy_095 + " (Ctrl+C)", VectorIcon.Copy, _ed.CopySelected));
             items.Add(paste);

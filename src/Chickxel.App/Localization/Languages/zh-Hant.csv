@@ -523,6 +523,7 @@ UiStrings.Anim_FileExportOverwrite,"將覆寫下列檔案：
 UiStrings.Anim_FileExportFailed,無法匯出：{0},Couldn't export: {0}
 UiStrings.Anim_FileExportSkipped,因無內容或過大而略過的動畫：{0},Skipped animations with nothing to draw or too large: {0}
 UiStrings.FileBrowser_AnimationBadge,動畫檔 — 在動畫分頁中開啟,Animation file — opens in the Animation tab
+UiStrings.Anim_EditInDraw,在繪圖中編輯,Edit in Draw
 UiStrings.Anim_Rename,重新命名,Rename
 UiStrings.Anim_Save,儲存…,Save…
 UiStrings.Anim_SaveAs,另存新檔…,Save as…

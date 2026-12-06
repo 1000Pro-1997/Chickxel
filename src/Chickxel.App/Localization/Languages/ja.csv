@@ -523,6 +523,7 @@ UiStrings.Anim_FileExportOverwrite,"次のファイルを上書きします:
 UiStrings.Anim_FileExportFailed,書き出せませんでした: {0},Couldn't export: {0}
 UiStrings.Anim_FileExportSkipped,描くものがないか大きすぎてスキップしたアニメーション: {0},Skipped animations with nothing to draw or too large: {0}
 UiStrings.FileBrowser_AnimationBadge,アニメーションファイル — アニメーションタブで開きます,Animation file — opens in the Animation tab
+UiStrings.Anim_EditInDraw,描画で編集,Edit in Draw
 UiStrings.Anim_Rename,名前の変更,Rename
 UiStrings.Anim_Save,保存…,Save…
 UiStrings.Anim_SaveAs,名前を付けて保存…,Save as…

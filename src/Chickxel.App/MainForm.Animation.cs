@@ -18,11 +18,7 @@ public sealed partial class MainForm
             return;
         }
         var editor = new AnimationEditor(LoadAnimationFile, AnimationSources, OpenAnimationAsDocument, () => _browser.CurrentFolder ?? _settings.LastFolder,
-            AnimationBrowser(), path =>
-            {
-                ShowWorkspace(Workspace.Draw);
-                OpenFile(path);
-            });
+            AnimationBrowser(), EditFromAnimation);
         editor.Host(this, Workspace.Animation, _ => true, docked);
     }
 
@@ -94,6 +90,23 @@ public sealed partial class MainForm
             list.Add(new AnimationSource(TabInfo(tab).Title, () => project.Flatten(0), () => project, doc.DiskPath));
         }
         return list;
+    }
+
+    /// <summary>
+    /// 애니메이션 탭에서 그리기로(파일 두 번 누르기·오브젝트 '그리기에서 편집'): 그리기 화면으로 가서 <paramref name="target"/>(파일 경로, 아니면 열린 문서 탭 이름)을 열고,
+    /// <paramref name="layer"/>가 있으면 그 이름의 레이어를 고른다.
+    /// </summary>
+    private void EditFromAnimation(string target, string? layer)
+    {
+        ShowWorkspace(Workspace.Draw);
+        if (File.Exists(target))
+        {
+            if (!OpenFile(target)) return;
+        }
+        else if (_tabs.All.FirstOrDefault(t => t.Doc is not null && TabInfo(t).Title == target)?.Doc is { } doc) ShowDocument(doc);
+        else return;
+        if (layer is not null && _ctx.Project is { } project && project.Layers.FirstOrDefault(l => l.Name == layer) is { } found)
+            _ctx.SetCurrentLayer(project.IndexOf(found));
     }
 
     /// <summary>애니메이션에서 그린 프레임을 새 문서 탭으로 열고 그리기 화면으로 간다(그 뒤 GIF·스프라이트 시트 내보내기는 여느 문서와 같음).</summary>

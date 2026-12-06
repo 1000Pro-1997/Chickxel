@@ -523,6 +523,7 @@ UiStrings.Anim_FileExportOverwrite,"Bu dosyaların üzerine yazılacak:
 UiStrings.Anim_FileExportFailed,Dışa aktarılamadı: {0},Couldn't export: {0}
 UiStrings.Anim_FileExportSkipped,Çizilecek bir şey olmadığı veya çok büyük olduğu için atlanan animasyonlar: {0},Skipped animations with nothing to draw or too large: {0}
 UiStrings.FileBrowser_AnimationBadge,Animasyon dosyası — Animasyon sekmesinde açılır,Animation file — opens in the Animation tab
+UiStrings.Anim_EditInDraw,Çizimde düzenle,Edit in Draw
 UiStrings.Anim_Rename,Yeniden adlandır,Rename
 UiStrings.Anim_Save,Kaydet…,Save…
 UiStrings.Anim_SaveAs,Farklı kaydet…,Save as…

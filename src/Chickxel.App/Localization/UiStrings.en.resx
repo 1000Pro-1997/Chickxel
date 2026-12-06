@@ -3885,6 +3885,7 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="Anim_FileExportFailed" xml:space="preserve"><value>Couldn't export: {0}</value></data>
   <data name="Anim_FileExportSkipped" xml:space="preserve"><value>Skipped animations with nothing to draw or too large: {0}</value></data>
   <data name="FileBrowser_AnimationBadge" xml:space="preserve"><value>Animation file — opens in the Animation tab</value></data>
+  <data name="Anim_EditInDraw" xml:space="preserve"><value>Edit in Draw</value></data>
   <data name="Anim_Rename" xml:space="preserve"><value>Rename</value></data>
   <data name="Anim_Unparent" xml:space="preserve"><value>Unparent</value></data>
   <data name="Anim_Visible" xml:space="preserve"><value>Visible</value></data>

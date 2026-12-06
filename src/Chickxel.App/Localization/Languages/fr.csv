@@ -527,6 +527,7 @@ UiStrings.Anim_FileExportOverwrite,"Ces fichiers seront écrasés :
 UiStrings.Anim_FileExportFailed,Impossible d'exporter : {0},Couldn't export: {0}
 UiStrings.Anim_FileExportSkipped,Animations ignorées (rien à dessiner ou trop grandes) : {0},Skipped animations with nothing to draw or too large: {0}
 UiStrings.FileBrowser_AnimationBadge,Fichier d'animation — s'ouvre dans l'onglet Animation,Animation file — opens in the Animation tab
+UiStrings.Anim_EditInDraw,Modifier dans Dessin,Edit in Draw
 UiStrings.Anim_Rename,Renommer,Rename
 UiStrings.Anim_Save,Enregistrer…,Save…
 UiStrings.Anim_SaveAs,Enregistrer sous…,Save as…

@@ -523,6 +523,7 @@ UiStrings.Anim_FileExportOverwrite,"将覆盖以下文件：
 UiStrings.Anim_FileExportFailed,无法导出：{0},Couldn't export: {0}
 UiStrings.Anim_FileExportSkipped,因无内容或过大而跳过的动画：{0},Skipped animations with nothing to draw or too large: {0}
 UiStrings.FileBrowser_AnimationBadge,动画文件 — 在动画标签页中打开,Animation file — opens in the Animation tab
+UiStrings.Anim_EditInDraw,在绘图中编辑,Edit in Draw
 UiStrings.Anim_Rename,重命名,Rename
 UiStrings.Anim_Save,保存…,Save…
 UiStrings.Anim_SaveAs,另存为…,Save as…

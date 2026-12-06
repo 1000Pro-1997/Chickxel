@@ -28,7 +28,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
     private AnimScene _scene = new();
     private readonly Func<Visual, string, bool, AnimationImport?> _loadFile;
     private readonly Func<IReadOnlyList<AnimationSource>> _documents;
-    private readonly Action<string> _openInDraw;
+    private readonly Action<string, string?> _openInDraw;
     private readonly Action<IReadOnlyList<PixelImage>, IReadOnlyList<int>, string> _openAsDocument;
     private readonly Func<string?> _folder;
 
@@ -83,10 +83,10 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
     /// <param name="openAsDocument">그린 프레임을 새 문서 탭으로 연다(프레임, 프레임 길이 ms, 이름).</param>
     /// <param name="folder">파일 고르기를 시작할 폴더.</param>
     /// <param name="browser">가져오기 칸의 파일 브라우저(끌어 온 파일을 넣음 — 메인 창이 만들어 이름 바꾸기·지우기 알림을 이어 줌).</param>
-    /// <param name="openInDraw">두 번 누른 파일을 그리기 화면에서 연다.</param>
+    /// <param name="openInDraw">그리기 화면으로 가서 연다(파일 경로 또는 열린 문서 탭 이름, 고를 레이어 이름 — 없으면 null).</param>
     public AnimationEditor(Func<Visual, string, bool, AnimationImport?> loadFile,
         Func<IReadOnlyList<AnimationSource>> documents, Action<IReadOnlyList<PixelImage>, IReadOnlyList<int>, string> openAsDocument, Func<string?> folder,
-        FileBrowserPanel browser, Action<string> openInDraw)
+        FileBrowserPanel browser, Action<string, string?> openInDraw)
         : base(UiStrings.Anim_Title)
     {
         _loadFile = loadFile;
@@ -1476,7 +1476,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
         _browser.FileActivated += (_, path) => Dispatcher.UIThread.Post(() =>
         {
             if (path.EndsWith(AnimSceneFile.Extension, StringComparison.OrdinalIgnoreCase)) OpenPath(path);
-            else _openInDraw(path);
+            else _openInDraw(path, null);
         });
         _docList.DoubleTapped += (_, _) => AddSelectedDocument();
         // 문서를 무대(또는 창 어디든)로 끌어 놓으면 넣는다 — 무대에 놓으면 놓은 자리에
@@ -1570,6 +1570,28 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
         if (_scene.Objects.All(o => o.Name != name)) return name;
         for (int i = 2; ; i++)
             if (_scene.Objects.All(o => o.Name != $"{name} {i}")) return $"{name} {i}";
+    }
+
+    /// <summary>
+    /// 그리기에서 편집(우클릭): 오브젝트를 넣어 온 파일·열린 문서를 그리기 화면에서 열고 같은 이름 레이어를 고른다.
+    /// 넣어 온 곳을 찾을 수 없으면(지운 파일·닫은 문서·직접 만든 그림) 그 그림 프레임을 새 문서 탭으로 연다. 그림 없는 오브젝트는 하지 않는다.
+    /// </summary>
+    internal void EditInDraw(AnimObject o)
+    {
+        if (o.Source is { } source)
+        {
+            if (File.Exists(source))
+            {
+                _openInDraw(source, o.Name);
+                return;
+            }
+            if (_documents().FirstOrDefault(d => d.Name == source) is { } doc)
+            {
+                _openInDraw(doc.Path is { } p && File.Exists(p) ? p : doc.Name, o.Name);
+                return;
+            }
+        }
+        if (o.Frames.Count > 0) _openAsDocument([.. o.Frames], [.. o.FrameDurations.Count == o.Frames.Count ? o.FrameDurations : Enumerable.Repeat(100, o.Frames.Count)], o.Name);
     }
 
     /// <summary>고른 오브젝트(여럿 고르기 포함)를 자손까지 지운다(한 번에 되돌림).</summary>
