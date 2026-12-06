@@ -123,6 +123,7 @@ public static class AnimEffectRenderer
         // 그림 픽셀로 칠할 때는 그 모습을 몇 단계 색·불투명도로 줄인다(픽셀 아트 — 성기게면 단계 사이를 바둑판으로 섞음)
         int ow = w / ss, oh = h / ss;
         var result = new PixelImage(ow, oh);
+        var tones = e.Pixel ? new (Color32 Color, bool Set)[ow * oh] : [];
         bool any = false;
         for (int oy = 0; oy < oh; oy++)
             for (int ox = 0; ox < ow; ox++)
@@ -145,33 +146,37 @@ public static class AnimEffectRenderer
                 float alpha = covered / (float)(ss * ss) * MathF.Pow(1 - a, 0.9f) * (0.2f + 0.8f * MathF.Pow(r, 1.5f));
                 if (e.Pixel)
                 {
+                    // 픽셀 아트: 비치는 정도를 따로 두지 않고 보이는 밝기(진하기 + 가장자리 빛)를 불투명한 색 단계로 — 옅은 안쪽은 빠지고, 꼬리 끝만 반투명 한 단계
                     bool odd = ((x0 / ss + ox + y0 / ss + oy) & 1) == 1;
-                    alpha = Step(alpha, AlphaSteps, e.Dither, odd);
-                    if (alpha <= 0) continue;
-                    glow = Step(glow, GlowSteps, false, odd);
+                    float level = alpha * 0.6f + glow * 0.4f + (glow > 0 ? 0.15f : 0);
+                    if (level < (e.Dither && odd ? 0.2f : 0.26f)) continue;
+                    var tone = level > 0.62f ? e.Edge : level > 0.44f ? Mix(e.Color, e.Edge, 0.45f) : e.Color;
+                    tones[oy * ow + ox] = (tone.WithAlpha((byte)(level < 0.32f ? tone.A / 2 : tone.A)), true);
+                    any = true;
+                    continue;
                 }
                 var c = Mix(e.Color, e.Edge, glow);
                 result.Pixels[oy * ow + ox] = c.WithAlpha((byte)Math.Clamp(Math.Round(c.A * alpha), 0, 255));
                 any = true;
             }
-        return any ? (result, view.OriginX + x0 * unit, view.OriginY + y0 * unit, cell) : null;
-    }
-
-    /// <summary>그림 픽셀로 칠할 때 쓰는 불투명도 단계(0 = 칠하지 않음)와 색 단계(띠 색 → 가장자리 색).</summary>
-    private static readonly float[] AlphaSteps = [0, 0.45f, 0.75f, 1], GlowSteps = [0, 0.5f, 1];
-
-    /// <summary>값을 가장 가까운 단계로(<paramref name="dither"/>면 두 단계 사이를 바둑판 칸으로 나눠 — <paramref name="odd"/>가 칸 색).</summary>
-    private static float Step(float v, float[] steps, bool dither, bool odd)
-    {
-        for (int i = 0; i + 1 < steps.Length; i++)
+        if (e.Pixel)
         {
-            float lo = steps[i], hi = steps[i + 1];
-            if (v > hi) continue;
-            float t = (v - lo) / (hi - lo);
-            if (dither && t is > 0.3f and < 0.7f) return odd ? hi : lo;
-            return t < 0.5f ? lo : hi;
+            // 떨어진 점(이웃 칸이 하나 이하) 지우기 — 픽셀 아트의 지저분한 낱 점
+            any = false;
+            for (int y = 0; y < oh; y++)
+                for (int x = 0; x < ow; x++)
+                {
+                    if (!tones[y * ow + x].Set) continue;
+                    int near = 0;
+                    for (int dy = -1; dy <= 1; dy++)
+                        for (int dx = -1; dx <= 1; dx++)
+                            if ((dx | dy) != 0 && x + dx >= 0 && y + dy >= 0 && x + dx < ow && y + dy < oh && tones[(y + dy) * ow + x + dx].Set) near++;
+                    if (near <= 1) continue;
+                    result.Pixels[y * ow + x] = tones[y * ow + x].Color;
+                    any = true;
+                }
         }
-        return steps[^1];
+        return any ? (result, view.OriginX + x0 * unit, view.OriginY + y0 * unit, cell) : null;
     }
 
     private static Color32 Mix(Color32 a, Color32 b, float t) => new(
