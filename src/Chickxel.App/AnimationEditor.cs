@@ -1574,7 +1574,6 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
 
     /// <summary>
     /// 그리기에서 편집(우클릭): 오브젝트를 넣어 온 파일·열린 문서를 그리기 화면에서 열고 같은 이름 레이어를 고른다.
-    /// 넣어 온 곳을 찾을 수 없으면(지운 파일·닫은 문서·직접 만든 그림) 그 그림 프레임을 새 문서 탭으로 연다. 그림 없는 오브젝트는 하지 않는다.
     /// 넣어 온 곳을 찾을 수 없으면(지운 파일·닫은 문서·직접 만든 그림) 그 그림 프레임을 새 문서 탭으로, 그림도 없는 오브젝트(빈 오브젝트)면 새 빈 그림(32×32)을 연다.
     /// </summary>
     internal void EditInDraw(AnimObject o)
