@@ -75,6 +75,7 @@ public static class AnimSceneFile
             ["camera"] = scene.CameraDistance,
             ["exportScale"] = scene.ExportScale,
             ["exportSmooth"] = scene.ExportSmooth,
+            ["exportInBetween"] = scene.ExportInBetween,
             ["objects"] = objects,
             // 애니메이션들: 고른 것의 키는 오브젝트의 tracks, 나머지는 여기에(오브젝트 id → tracks — 지운 오브젝트의 것은 뺌)
             ["action"] = scene.ActiveAction,
@@ -182,6 +183,7 @@ public static class AnimSceneFile
             CameraDistance = Math.Max(10, (float?)root["camera"] ?? 400),
             ExportScale = Math.Clamp((int?)root["exportScale"] ?? 4, 1, 32),
             ExportSmooth = (bool?)root["exportSmooth"] ?? false,
+            ExportInBetween = (bool?)root["exportInBetween"] ?? true,
         };
         foreach (var node in root["objects"]?.AsArray() ?? [])
         {

@@ -556,10 +556,20 @@ UiStrings.Anim_PreviewCurrent,"Geçerli animasyon","Current animation"
 UiStrings.Anim_PreviewActionTip,"Önizlenecek animasyon (oynatma çubuğundan ayrı). İlk seçenek oynatma çubuğunda seçilen animasyonu izler.","Animation to preview (separate from the playback bar). The first entry follows the animation chosen in the playback bar."
 UiStrings.Anim_PreviewSceneFps,"0 (sahne FPS'i)","0 (scene FPS)"
 UiStrings.Anim_PreviewFpsTip,"Önizleme FPS'i (0 = sahne FPS'i). Önizleme her zaman oynar.","Preview FPS (0 = scene FPS). The preview always plays."
-UiStrings.Anim_PreviewSceneBack,"Sahne arka planı","Scene background"
-UiStrings.Anim_PreviewSceneBackTip,"Açık: sahne arka plan renginin üzerinde. Kapalı: saydamlık damalı zemininde.","On: shown on the scene background color. Off: on the transparency checkerboard."
 UiStrings.Anim_PreviewDockTip,"Önizlemeyi sahnenin yanında, onu ikiye bölerek göster / denetçinin üstüne geri koy","Show the preview beside the stage, splitting it in half / put it back above the inspector"
 UiStrings.Anim_PreviewEmpty,"Gösterilecek bir şey yok","Nothing to show"
+UiStrings.Preview_ScaleManual,Elle,Manual
+UiStrings.Anim_PreviewScaleTip,"Yakınlaştırma: tıklayınca Sığdır → 1× → 2× → 4× sırasıyla, sağ tık listeyi açar. Önizleme üzerinde tekerlek = yakınlaştır, sürükle = kaydır (Elle görünür; Sığdır veya bir katı yeniden seçmek ortalar).","Zoom: click to step through Fit → 1× → 2× → 4×, right-click for the list. Over the preview, wheel = zoom and drag = pan (shown as Manual; choosing Fit or a multiple again re-centers)."
+UiStrings.Anim_ExportInBetween,"Anahtarlar arasını çiz","Draw between keys"
+UiStrings.Anim_ExportInBetweenTip,"Sahnedeki Yumuşak oynatma gibi: sahne kareleri arasına kare ekler, sonuç saniyede yaklaşık 50 kareyle akıcı hareket eder (GIF, APNG, PNG, MP4, yeni sekme). Kapalı: sahne karesi başına bir resim.","Like Smooth playback on the stage, adds frames between scene frames so the result moves smoothly at about 50 frames per second (GIF, APNG, PNG, MP4, new tab). Off: one picture per scene frame."
+UiStrings.Anim_FileExportLook,Resim,Picture
+UiStrings.Anim_UnitySourceAsk,"Unity'ye dışa aktarırken resimler kaynak dosyaların dışa aktardığı sprite'lardan gelir. Kaynak dosyalara ({0}) Unity dışa aktarımı eklensin mi (zaten varsa yeniden dışa aktarılır)?
+
+Evet: her kaynak dosya katman sprite'larını (tüm kaplamalar) bu klasöre aktarır ve dışa aktarım kaynak dosyaya kaydedilir.
+Hayır: yalnızca kaynaklarda bulunan sprite'lar kullanılır; kalanlar animasyonun kendi atlasına toplanır.","When exporting to Unity, the pictures come from the sprites the source files export. Add a Unity export to the source files ({0}) (or export again if they already have one)?
+
+Yes: each source file exports its layer sprites (all skins included) to this folder, and the export is saved in the source file.
+No: only sprites found in the sources are used; the rest are gathered into the animation's own atlas."
 UiStrings.Anim_Rename,Yeniden adlandır,Rename
 UiStrings.Anim_Save,Kaydet…,Save…
 UiStrings.Anim_SaveAs,Farklı kaydet…,Save as…
@@ -2810,7 +2820,7 @@ UiStrings.Preview_SaveFailed,"Kare kaydedilemedi.
 UiStrings.Preview_SaveFrame_Title,Kareyi PNG olarak kaydet,Save frame as PNG
 UiStrings.Preview_Saved,{0} kaydedildi ({1}×{2}),Saved {0} ({1}×{2})
 UiStrings.Preview_ScaleMenuTip,Yakınlaştırma listesi (düğmeye sağ tıklamakla aynı),Zoom list (same as right-clicking the button)
-UiStrings.Preview_ZoomTip,"Büyük önizleme penceresi açmak için tıklayın (resmi ölçeklemek için yeniden boyutlandırın, Space = oynat/duraklat, Esc = kapat). Sağ tık: kopyala ve kaydet","Click to open a large preview window (resize it to scale the picture, Space = play/pause, Esc = close). Right-click: copy and save"
+UiStrings.Preview_ZoomTip,"Büyük önizleme penceresi açmak için tıklayın (resmi ölçeklemek için yeniden boyutlandırın, Space = oynat/duraklat, Esc = kapat). Sağ tık: kopyala ve kaydet Tekerlek = yakınlaştır, herhangi bir tuşla sürükle = kaydır (yakınlaştırma Elle olur; ortalamak için Sığdır veya bir kat seçin).","Click to open a large preview window (resize it to scale the picture, Space = play/pause, Esc = close). Right-click: copy and save Wheel = zoom, drag with any mouse button = pan (zoom shows Manual; choose Fit or a multiple to re-center)."
 UiStrings.Preview_ZoomTitle,Önizleme (büyük),Preview (large)
 UiStrings.Project_FileType,Chickxel Projesi,Chickxel Project
 UiStrings.PublishLanguages_BaseHint,Kendi adı veya açıklaması olmayan bir dilde görüntüleyenlere gösterilir.,Shown to people viewing in a language that has no name or description of its own.

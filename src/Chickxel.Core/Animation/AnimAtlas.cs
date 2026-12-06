@@ -37,9 +37,10 @@ internal sealed class AnimAtlas
 
     /// <summary>
     /// 아틀라스를 만든다. <paramref name="pivotInKey"/>면 그림이 같아도 잘라 낸 그림 기준 피벗이 다르면 다른 스프라이트(Unity — 피벗이 스프라이트에 들어감),
-    /// 아니면 그림만 같으면 하나(Godot — 피벗은 노드의 offset).
+    /// 아니면 그림만 같으면 하나(Godot — 피벗은 노드의 offset). <paramref name="skip"/>이 true인 프레임(오브젝트, 프레임 번호, 잘라 낸 그림, 그 기준 피벗)은 넣지 않는다
+    /// (다른 곳의 스프라이트를 쓰는 프레임 — <see cref="AnimSourceSprites"/>).
     /// </summary>
-    public static AnimAtlas Build(IEnumerable<AnimObject> objects, bool pivotInKey)
+    public static AnimAtlas Build(IEnumerable<AnimObject> objects, bool pivotInKey, Func<AnimObject, int, PixelImage, float, float, bool>? skip = null)
     {
         var images = new List<PixelImage>();
         var sprites = new List<(string Name, float PivotX, float PivotY)>();
@@ -55,6 +56,7 @@ internal sealed class AnimAtlas
                 if (bounds.IsEmpty) continue;
                 var trimmed = bounds == frame.Bounds ? frame : frame.Crop(bounds);
                 float pivotX = o.PivotX - bounds.X, pivotY = o.PivotY - bounds.Y;
+                if (skip?.Invoke(o, f, trimmed, pivotX, pivotY) == true) continue;
                 var hash = new HashCode();
                 hash.Add(trimmed.Width);
                 hash.Add(trimmed.Height);
@@ -79,6 +81,7 @@ internal sealed class AnimAtlas
                 placements[(o, f)] = new Placement(index, bounds.X, bounds.Y);
             }
 
+        if (images.Count == 0) return new AnimAtlas(new PixelImage(1, 1), [], placements);
         var pack = AtlasPacker.Pack(images.Select(i => i.Size).ToList(), new AtlasPackOptions(Spacing: 2, Order: AtlasPackOrder.LargestFirst));
         var atlas = new PixelImage(pack.Size.Width, pack.Size.Height);
         for (int i = 0; i < images.Count; i++)

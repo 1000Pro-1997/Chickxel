@@ -7475,7 +7475,7 @@ Chickxel.app을 응용 프로그램 폴더 등으로 옮긴 뒤 다시 실행하
   <data name="Preview_Saved" xml:space="preserve"><value>{0} 저장함({1}×{2})</value></data>
   <data name="Preview_SaveFailed" xml:space="preserve"><value>프레임을 저장하지 못했습니다.&#10;{0}</value></data>
   <data name="Preview_ZoomTitle" xml:space="preserve"><value>미리보기 크게 보기</value></data>
-  <data name="Preview_ZoomTip" xml:space="preserve"><value>누르면 크게 보기 창이 열립니다(창 크기를 바꾸면 그림도 따라 커짐, Space = 재생/멈춤, Esc = 닫기). 우클릭: 복사·저장</value></data>
+  <data name="Preview_ZoomTip" xml:space="preserve"><value>누르면 크게 보기 창이 열립니다(창 크기를 바꾸면 그림도 따라 커짐, Space = 재생/멈춤, Esc = 닫기). 우클릭: 복사·저장 휠 = 확대·축소, 끌기(어느 단추로든) = 옮기기(배율이 '수동' — 맞춤·배수를 고르면 가운데로).</value></data>
   <data name="Preview_OpenTabTip" xml:space="preserve"><value>탭으로 열기: 오른쪽에 나눠 미리보기 탭으로 봅니다(나누지 않았으면 나눔, 미리보기 탭은 하나만)</value><comment>미리보기 제목 줄 오른쪽 끝 단추</comment></data>
   <data name="Preview_CollapseTip" xml:space="preserve"><value>미리보기 접기</value></data>
   <data name="Preview_ExpandTip" xml:space="preserve"><value>미리보기 펼치기</value></data>
@@ -9238,10 +9238,17 @@ Esc·바깥 누르기: 닫기</value></data>
   <data name="Anim_PreviewActionTip" xml:space="preserve"><value>미리보기로 볼 애니메이션(재생 줄에서 고른 것과 따로). 맨 앞은 재생 줄에서 고른 애니메이션을 따라갑니다.</value></data>
   <data name="Anim_PreviewSceneFps" xml:space="preserve"><value>0 (장면 FPS)</value></data>
   <data name="Anim_PreviewFpsTip" xml:space="preserve"><value>미리보기 FPS (0 = 장면 FPS). 미리보기는 늘 재생합니다.</value></data>
-  <data name="Anim_PreviewSceneBack" xml:space="preserve"><value>장면 배경</value></data>
-  <data name="Anim_PreviewSceneBackTip" xml:space="preserve"><value>켜면 장면 배경색 위에, 끄면 투명 체커 위에 보입니다.</value></data>
   <data name="Anim_PreviewDockTip" xml:space="preserve"><value>미리보기를 무대 옆에 반으로 나눠 보기 / 인스펙터 위 칸으로 돌려놓기</value></data>
   <data name="Anim_PreviewEmpty" xml:space="preserve"><value>보이는 그림 없음</value></data>
+  <data name="Preview_ScaleManual" xml:space="preserve"><value>수동</value></data>
+  <data name="Anim_PreviewScaleTip" xml:space="preserve"><value>배율: 클릭하면 맞춤 → 1× → 2× → 4× 차례로, 오른쪽 클릭은 목록. 미리보기 위에서 휠 = 확대·축소, 끌기 = 옮기기(그러면 '수동' — 맞춤·배수를 다시 고르면 가운데로 돌아감).</value></data>
+  <data name="Anim_ExportInBetween" xml:space="preserve"><value>키 사이 이어 그리기</value></data>
+  <data name="Anim_ExportInBetweenTip" xml:space="preserve"><value>무대 재생의 '부드럽게'처럼 장면 프레임 사이에 프레임을 더 넣어 초당 약 50장으로 매끄럽게 움직이게 그립니다(GIF·APNG·PNG·MP4·새 탭). 끄면 장면 프레임마다 한 장.</value></data>
+  <data name="Anim_FileExportLook" xml:space="preserve"><value>그림</value></data>
+  <data name="Anim_UnitySourceAsk" xml:space="preserve"><value>Unity로 내보낼 때 그림은 원본 파일이 내보낸 스프라이트를 가져다 씁니다. 원본 파일({0})에 Unity 내보내기를 추가(이미 있으면 다시 내보내기)하시겠습니까?
+
+예: 원본 파일마다 레이어 스프라이트(모든 스킨 포함)를 이 폴더로 내보내고 그 내보내기를 원본 파일에 저장합니다.
+아니요: 원본에서 찾은 스프라이트만 쓰고, 나머지는 애니메이션 쪽에 그림을 모아 내보냅니다.</value></data>
   <data name="Anim_Rename" xml:space="preserve"><value>이름 바꾸기</value></data>
   <data name="Anim_Unparent" xml:space="preserve"><value>부모에서 빼기</value></data>
   <data name="Anim_Visible" xml:space="preserve"><value>보이기</value></data>

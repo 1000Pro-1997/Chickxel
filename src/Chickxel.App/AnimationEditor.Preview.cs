@@ -19,12 +19,13 @@ internal sealed partial class AnimationEditor
     {
         _preview = new AnimationPreview(this);
         _preview.DockRequested += () => PlacePreview(!App.Settings.AnimPreviewInStage);
+        // 저장된 접기를 먼저(칸 나눔은 오른쪽 칸을 만든 뒤 PlacePreview가 맞춤)
+        _preview.Folded = App.Settings.AnimPreviewFolded;
         _preview.FoldChanged += () =>
         {
             App.Settings.AnimPreviewFolded = _preview.Folded;
             LayoutPreview();
         };
-        _preview.Folded = App.Settings.AnimPreviewFolded;
         _tabStrip.SplitButtonVisible = true;
         _tabStrip.SetTips(MainStrings.Tabs_Close, UiStrings.Anim_NewTab, UiStrings.Anim_PreviewDockTip);
         _tabStrip.SplitRequested += () => PlacePreview(!App.Settings.AnimPreviewInStage);

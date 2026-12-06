@@ -2,6 +2,20 @@
 
 Esta é uma tradução do CHANGELOG.md (original em inglês) com os mesmos títulos de versão.
 
+## v1.14.167 (2026-12-07)
+
+### A exportação para Unity usa os sprites dos arquivos de origem
+- Exportar uma animação para Unity não empacota mais uma cópia própria das imagens: o prefab e os clipes apontam para os sprites de camada que os arquivos .chickxel de origem exportam. Se estiverem faltando ou desatualizados, o app pergunta se deve adicionar uma exportação para Unity aos arquivos de origem (com todas as skins e Sprite Libraries quando houver skins) e a salva lá. Imagens não encontradas continuam indo para o atlas próprio da animação.
+
+### Exportações de animação suaves
+- As exportações para GIF, APNG, PNG, MP4 e nova aba desenham entre as chaves como a reprodução Suave do palco (cerca de 50 quadros por segundo). Desligue Desenhar entre as chaves para ter uma imagem por quadro da cena. A janela de exportação agora tem as configurações de imagem (escala, bordas suaves, desenhar entre as chaves), e a prévia dela é reproduzida da mesma forma.
+
+### Zoom e deslocamento nas prévias
+- Role sobre a prévia de desenho ou a prévia da animação para dar zoom em torno do mouse, e arraste com qualquer botão do mouse para deslocar. O botão de zoom passa a mostrar Manual; escolher Ajustar ou um múltiplo recentraliza. Um clique sem arrastar ainda abre a janela grande (esquerdo) ou o menu (direito).
+
+### Prévia da animação sempre em reprodução
+- Um painel Pré-visualização acima do inspetor na aba Animação é reproduzido sempre, separado da barra de reprodução: desenha como o palco (mesmos pixels, efeitos e ajuste Suave) e tem os mesmos botões da prévia de desenho: reproduzir/pausar com ajustes de repetição, FPS, zoom e fundo. Escolha qual animação ele mostra; role para dar zoom e arraste para deslocar (o botão de zoom mostra Manual, e escolher Ajustar ou um múltiplo recentraliza). Com Fundo de referência ligado, a prévia mostra essa imagem no mesmo lugar que no palco, com a cor de fundo escolhida ao redor. Recolha o painel ou mostre-o ao lado do palco com o botão de divisão na ponta direita da barra de abas de arquivos (ou na barra de título dele), dividindo o palco ao meio.
+
 ## v1.14.166 (2026-12-06)
 
 ### As miniaturas da lista de arquivos acompanham as edições na hora

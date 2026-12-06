@@ -499,6 +499,11 @@ public sealed class AnimScene
     public int ExportScale { get; set; } = 1;
     /// <summary>그림으로 만들 때 가장자리를 부드럽게(한 픽셀을 나눠 찍어 평균). 새 장면은 끔(픽셀 그대로).</summary>
     public bool ExportSmooth { get; set; }
+    /// <summary>
+    /// 그림으로 만들 때 키 사이를 이어 그리는지(무대 재생의 '부드럽게'처럼 — 장면 프레임 사이에 프레임을 더 넣어 초당 약 50장으로).
+    /// 끄면 장면 프레임마다 한 장. 새 장면·이 값이 없는 예전 파일 모두 켬.
+    /// </summary>
+    public bool ExportInBetween { get; set; } = true;
     public List<AnimObject> Objects { get; init; } = new();
 
     /// <summary>애니메이션들(하나 이상 — 차례 = 목록 차례). 고른 것의 키는 오브젝트에 있다.</summary>
@@ -907,6 +912,7 @@ public sealed class AnimScene
         CameraDistance = CameraDistance,
         ExportScale = ExportScale,
         ExportSmooth = ExportSmooth,
+        ExportInBetween = ExportInBetween,
         Objects = [.. Objects.Select(o => o.Clone())],
         Actions = [.. Actions.Select(a => a.Clone())],
         Exports = [.. Exports.Select(e => e.Clone())],

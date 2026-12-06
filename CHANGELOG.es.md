@@ -2,6 +2,20 @@
 
 Esta es una traducción de CHANGELOG.md (original en inglés) con los mismos encabezados de versión.
 
+## v1.14.167 (2026-12-07)
+
+### La exportación a Unity usa los sprites de los archivos de origen
+- Al exportar una animación a Unity ya no se empaqueta una copia propia de las imágenes: el prefab y los clips apuntan a los sprites de capa que exportan los archivos .chickxel de origen. Si faltan o están desactualizados, pregunta si quieres añadir una exportación a Unity a los archivos de origen (con todas las skins y Sprite Libraries cuando hay skins) y la guarda allí. Las imágenes que no se encuentran siguen yendo al atlas propio de la animación.
+
+### Exportaciones de animación fluidas
+- Las exportaciones a GIF, APNG, PNG, MP4 y a una pestaña nueva dibujan entre claves como la reproducción Suave del escenario (unos 50 fotogramas por segundo). Desactiva Dibujar entre claves para obtener una imagen por fotograma de la escena. La ventana de exportación ahora tiene los ajustes de imagen (escala, bordes suaves, dibujar entre claves) y su vista previa se reproduce igual.
+
+### Zoom y desplazamiento en las vistas previas
+- Desplaza la rueda sobre la vista previa de dibujo o de animación para hacer zoom alrededor del ratón, y arrastra con cualquier botón del ratón para desplazar. El botón de zoom muestra entonces Manual; elegir Ajustar o un múltiplo vuelve a centrar. Un clic sin arrastrar sigue abriendo la ventana grande (izquierdo) o el menú (derecho).
+
+### Vista previa de animación que siempre se reproduce
+- Un panel Vista previa encima del inspector en la pestaña Animación se reproduce siempre, aparte de la barra de reproducción: dibuja como el escenario (mismos píxeles, efectos y ajuste Suave) y tiene los mismos botones que la vista previa de dibujo: reproducir/pausa con ajustes de bucle, FPS, zoom y fondo. Elige qué animación muestra; desplaza la rueda para hacer zoom y arrastra para desplazar (el botón de zoom muestra Manual, y elegir Ajustar o un múltiplo vuelve a centrar). Con Fondo de referencia activado, la vista previa muestra esa imagen en el mismo lugar que en el escenario, rodeada del color de fondo elegido. Puedes plegarlo o mostrarlo junto al escenario con el botón de división del extremo derecho de la barra de pestañas de archivos (o en su barra de título), dividiendo el escenario por la mitad.
+
 ## v1.14.166 (2026-12-06)
 
 ### Las miniaturas de la lista de archivos siguen las ediciones al momento

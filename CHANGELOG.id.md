@@ -2,6 +2,20 @@
 
 File ini adalah terjemahan dari CHANGELOG.md (teks asli berbahasa Inggris) yang menggunakan judul versi yang sama.
 
+## v1.14.167 (2026-12-07)
+
+### Ekspor Unity memakai sprite dari file sumber
+- Mengekspor animasi ke Unity tidak lagi mengemas salinan gambarnya sendiri: prefab dan klip merujuk ke sprite layer yang diekspor oleh file .chickxel sumber. Jika sprite itu tidak ada atau sudah usang, aplikasi menanyakan apakah ekspor Unity perlu ditambahkan ke file sumber (semua skin disertakan, dengan Sprite Library bila ada skin) lalu menyimpannya di sana. Gambar yang tidak ditemukan tetap masuk ke atlas milik animasi itu sendiri.
+
+### Ekspor animasi yang halus
+- Ekspor GIF, APNG, PNG, MP4, dan tab baru menggambar di antara key seperti pemutaran Halus di panggung (sekitar 50 frame per detik). Matikan Gambar di antara key untuk mendapatkan satu gambar per frame adegan. Jendela ekspor kini memiliki pengaturan gambar (skala, tepi halus, gambar di antara key), dan pratinjaunya diputar dengan cara yang sama.
+
+### Zoom dan geser di pratinjau
+- Gulir di atas pratinjau Gambar atau pratinjau Animasi untuk zoom di sekitar mouse, dan seret dengan tombol mouse mana pun untuk menggeser. Tombol zoom lalu menampilkan Manual; memilih Pas atau suatu kelipatan akan memusatkan kembali. Klik tanpa menyeret tetap membuka jendela besar (kiri) atau menu (kanan).
+
+### Pratinjau animasi yang selalu diputar
+- Panel Pratinjau di atas inspektor pada tab Animasi selalu diputar, terpisah dari bilah pemutaran: menggambar seperti panggung (piksel, efek, dan pengaturan Halus yang sama) dan memiliki tombol yang sama dengan pratinjau Gambar: putar/jeda dengan pengaturan loop, FPS, zoom, dan latar belakang. Pilih animasi yang ditampilkan; gulir untuk zoom dan seret untuk menggeser (tombol zoom menampilkan Manual, dan memilih Pas atau suatu kelipatan memusatkan kembali). Saat Latar aktif, pratinjau menampilkan gambar latar di tempat yang sama seperti di panggung, dengan warna latar belakang pilihan di sekelilingnya. Lipat panel ini, atau tampilkan di samping panggung dengan tombol pisah di ujung kanan bilah tab file (atau di bilah judulnya), sehingga panggung terbagi dua.
+
 ## v1.14.166 (2026-12-06)
 
 ### Thumbnail daftar file langsung mengikuti suntingan

@@ -2,6 +2,20 @@
 
 Tệp này là bản dịch của CHANGELOG.md (bản gốc tiếng Anh) và dùng cùng các tiêu đề phiên bản.
 
+## v1.14.167 (2026-12-07)
+
+### Xuất Unity dùng sprite của tệp nguồn
+- Khi xuất hoạt ảnh sang Unity, ứng dụng không còn đóng gói bản sao hình riêng: prefab và clip trỏ tới các sprite lớp mà tệp .chickxel nguồn xuất ra. Nếu chúng bị thiếu hoặc đã cũ, ứng dụng hỏi có thêm bản xuất Unity vào tệp nguồn không (gồm mọi skin, kèm Sprite Library khi có skin) và lưu nó ở đó. Hình không tìm thấy vẫn được đưa vào atlas riêng của hoạt ảnh.
+
+### Xuất hoạt ảnh mượt
+- Xuất GIF, APNG, PNG, MP4 và sang tab mới sẽ vẽ giữa các khóa giống phát Mượt trên sân khấu (khoảng 50 khung hình mỗi giây). Tắt Vẽ giữa các khóa để có một hình cho mỗi khung hình của cảnh. Cửa sổ xuất giờ có các thiết lập hình (tỉ lệ, làm mượt cạnh, vẽ giữa các khóa) và phần xem trước của nó cũng phát theo cùng cách.
+
+### Thu phóng và kéo trong khung xem trước
+- Cuộn trên khung xem trước Vẽ hoặc khung xem trước Hoạt ảnh để thu phóng quanh con trỏ chuột, và kéo bằng bất kỳ nút chuột nào để di chuyển. Khi đó nút thu phóng hiện Thủ công; chọn Vừa khung hoặc một bội số sẽ căn giữa lại. Nhấp mà không kéo vẫn mở cửa sổ lớn (trái) hoặc menu (phải).
+
+### Xem trước hoạt ảnh luôn phát
+- Khung Xem trước phía trên bộ kiểm tra trong tab Hoạt ảnh luôn phát, tách biệt khỏi thanh phát: nó vẽ giống sân khấu (cùng pixel, hiệu ứng và thiết lập Mượt) và có các nút giống khung xem trước Vẽ: phát/tạm dừng với thiết lập lặp, FPS, thu phóng và nền. Chọn hoạt ảnh mà nó hiển thị; cuộn để thu phóng và kéo để di chuyển (nút thu phóng hiện Thủ công, chọn Vừa khung hoặc một bội số sẽ căn giữa lại). Khi bật Phông nền, khung xem trước hiển thị hình phông nền ở cùng vị trí như trên sân khấu, xung quanh là màu nền đã chọn. Có thể thu gọn nó, hoặc hiển thị cạnh sân khấu bằng nút chia ở đầu phải thanh tab tệp (hoặc trên thanh tiêu đề của nó), chia sân khấu làm đôi.
+
 ## v1.14.166 (2026-12-06)
 
 ### Ảnh thu nhỏ trong danh sách tệp cập nhật ngay theo chỉnh sửa

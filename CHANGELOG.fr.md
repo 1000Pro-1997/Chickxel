@@ -2,6 +2,20 @@
 
 Ceci est une traduction de CHANGELOG.md (original en anglais) avec les mêmes titres de version.
 
+## v1.14.167 (2026-12-07)
+
+### L'export Unity utilise les sprites des fichiers source
+- L'export d'une animation vers Unity n'empaquette plus sa propre copie des images : le prefab et les clips pointent vers les sprites de calques exportés par les fichiers .chickxel source. S'ils manquent ou ne sont pas à jour, l'app demande s'il faut ajouter un export Unity aux fichiers source (tous les skins inclus, avec des Sprite Libraries quand il y a des skins) et l'y enregistre. Les images introuvables vont toujours dans l'atlas propre à l'animation.
+
+### Exports d'animation fluides
+- Les exports GIF, APNG, PNG, MP4 et vers un nouvel onglet dessinent entre les clés comme la lecture Lissage de la scène (environ 50 images par seconde). Désactivez Dessiner entre les clés pour obtenir une image par frame de la scène. La fenêtre d'export propose désormais les réglages d'image (échelle, bords lissés, dessiner entre les clés), et son aperçu est lu de la même façon.
+
+### Zoom et déplacement dans les aperçus
+- Faites défiler la molette sur l'aperçu de dessin ou l'aperçu d'animation pour zoomer autour de la souris, et faites glisser avec n'importe quel bouton de la souris pour déplacer la vue. Le bouton de zoom affiche alors Manuel ; choisir Ajusté ou un multiple recentre la vue. Un clic sans glisser ouvre toujours la grande fenêtre (gauche) ou le menu (droit).
+
+### Aperçu d'animation toujours en lecture
+- Un panneau Aperçu au-dessus de l'inspecteur dans l'onglet Animation est toujours en lecture, indépendamment de la barre de lecture : il dessine comme la scène (mêmes pixels, effets et réglage Lissage) et a les mêmes boutons que l'aperçu de dessin : lecture/pause avec réglages de boucle, FPS, zoom et fond. Choisissez l'animation affichée ; la molette zoome et le glisser déplace la vue (le bouton de zoom affiche Manuel, et choisir Ajusté ou un multiple recentre). Avec Arrière-plan de référence activé, l'aperçu affiche cette image au même endroit que sur la scène, entourée de la couleur de fond choisie. Repliez-le, ou affichez-le à côté de la scène avec le bouton de partage à droite de la barre d'onglets de fichiers (ou dans sa barre de titre), ce qui partage la scène en deux.
+
 ## v1.14.166 (2026-12-06)
 
 ### Les miniatures de la liste de fichiers suivent les modifications tout de suite

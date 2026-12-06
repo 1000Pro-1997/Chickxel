@@ -1364,18 +1364,19 @@
 <div class="table-wrap"><table>
 <thead><tr><th>番号</th><th>項目と使い方</th></tr></thead>
 <tbody>
-<tr><td>①</td><td>再生ビュー。<a class="term" href="#screen-timeline">タイムライン</a>で<a class="term" href="#screen-tags">タグ</a>を選んでいればそのタグを、<a class="term" href="#screen-timeline">フレームヘッダー</a>を2つ以上選んでいればそのフレームだけを、それ以外は全フレームをループ再生します。クリックすると拡大ビューが開きます。</td></tr>
+<tr><td>①</td><td>再生ビュー。<a class="term" href="#screen-timeline">タイムライン</a>で<a class="term" href="#screen-tags">タグ</a>を選んでいればそのタグを、<a class="term" href="#screen-timeline">フレームヘッダー</a>を2つ以上選んでいればそのフレームだけを、それ以外は全フレームをループ再生します。ドラッグせずにクリックすると拡大ビューが開きます。</td></tr>
 <tr><td>②</td><td>プレビューのFPS（0～60、初期値0）。0のときは各フレームに設定された長さで再生します。</td></tr>
-<tr><td>③</td><td>クリックするたびに 全体表示 → 1× → 2× → 4× と切り替わります。小さな矢印または右クリックでリストから選ぶこともできます。</td></tr>
+<tr><td>③</td><td>クリックするたびに 全体表示 → 1× → 2× → 4× と切り替わります。小さな矢印または右クリックでリストから選ぶこともできます。ホイールやドラッグで表示を変えると<strong>手動</strong>になり、全体表示や倍率を選び直すと画像が中央に戻ります。</td></tr>
 <tr><td>④</td><td>背景。クリックするたびに チェッカー → 黒 → 白 → グレー → 緑 → カスタム と切り替わります。小さな矢印または右クリックでリストを開けます。</td></tr>
 </tbody>
 </table></div>
+<p>①の上でホイールを回すとマウス位置を中心に拡大縮小し、左・右・中ボタンのどれでドラッグしても画像を移動できます。ドラッグせずにクリックすると、左は拡大ビュー、右はメニューを開きます。</p>
 <h4>再生</h4>
 <ul>
 <li>⑥ 再生ボタンまたは <span class="key" data-cmd="프레임·레이어/재생 / 정지"><kbd>Shift</kbd>+<kbd>Enter</kbd></span> で再生・停止します。横の下向き矢印（<strong>再生設定（繰り返し・最後の待ち時間）</strong>）で再生設定を開きます。</li>
 <li><a class="term" href="#screen-palette">メイン</a>ウィンドウで <kbd>Space</kbd> を短く（0.4秒未満）押しても再生・停止します。押したままドラッグすると表示を移動します。テキスト入力欄にフォーカスがある場合は、その欄がキーを受け取ります。</li>
 <li>エフェクトの処理が追いつかない場合、次のフレームの準備ができるまで現在のフレームを表示したまま待ちます。</li>
-<li>FPS・<a class="term" href="#screen-top-bar">ズーム</a>・背景・再生設定はアプリの設定なので、他のドキュメントや次回起動時にも引き継がれます。</li>
+<li>FPS・<a class="term" href="#screen-top-bar">ズーム</a>・背景・再生設定はアプリの設定なので、他のドキュメントや次回起動時にも引き継がれます。ホイールやドラッグによる<strong>手動</strong>の倍率は保存されず、次回起動時は全体表示から始まります。</li>
 </ul>
 <figure class="shot"><img src="../assets/guide/screen-preview-loop.png" alt="再生ボタン横の下向き矢印で開いた再生設定ポップアップ：繰り返しグループ（ずっと繰り返す・1回だけ再生・回数指定）と、最後のフレームの後の休止（ms）" width="327" height="455" loading="lazy"><figcaption>⑦ 再生設定ポップアップ</figcaption></figure>
 <ul class="marks">
@@ -1395,7 +1396,7 @@
 <p>⑤ ヘッダー右端の矢印（<strong>プレビューを折りたたむ</strong>）をクリックするとヘッダーだけが残り、空いた領域を<a class="term" href="#screen-tool-settings">ツール設定</a>が使います。もう一度クリックすると展開します。この状態は次回起動時にも保持されます。</p>
 <h4>コピーと保存</h4>
 <figure class="shot"><img src="../assets/guide/screen-preview-2.png" alt="プレビューの右クリックメニュー：画像をコピー、拡大してコピー、フレームを保存、GIFとして保存" width="308" height="238" loading="lazy"><figcaption>⑧ 右クリックメニュー</figcaption></figure>
-<p>⑧ プレビュー画像を右クリックすると、コピーと保存のコマンドが表示されます。再生中は、右クリックした時点で表示されていたフレームが対象になります。</p>
+<p>⑧ プレビュー画像をドラッグせずに右クリックすると、コピーと保存のコマンドが表示されます。再生中は、右クリックした時点で表示されていたフレームが対象になります。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>コマンド</th><th>機能</th></tr></thead>
 <tbody>
@@ -1412,10 +1413,10 @@
 <p>複数の<a class="term" href="#parts-skins">スキン</a>を持つ<a class="term" href="#screen-timeline">レイヤー</a>や<a href="#parts-outfits">スキンプリセット</a>がある場合、プレビューの下に<strong>スキン</strong>の行が表示されます。まず<a class="term" href="#screen-export-sheet">プリセット</a>を選び、次にレイヤーごとに表示するスキンを選びます。レイヤー名または<strong>設定…</strong>をクリックすると<a href="#parts-skin-manager">スキン設定ウィンドウ</a>が開きます。</p>
 <h4>拡大表示とプレビュータブ</h4>
 <figure class="shot"><img src="../assets/guide/screen-preview-large.png" alt="オオカミ耳の冒険者を表示している拡大プレビューウィンドウ" width="750" height="782" loading="lazy"><figcaption>⑧ 拡大プレビューウィンドウ</figcaption></figure>
-<p>プレビュー画像をクリックすると⑧拡大表示が開き、同じ再生・背景・スキンを、収まる最大の整数倍率で表示します。</p>
+<p>プレビュー画像をドラッグせずにクリックすると⑧拡大表示が開き、同じ再生・背景・スキンを、収まる最大の整数倍率で表示します。</p>
 <ul>
 <li>開けるのは1つだけで、サイズは変更できます。<kbd>Space</kbd>で再生・停止、<kbd>Esc</kbd>で閉じ、右クリックでプレビューメニューを開きます。</li>
-<li>拡大ウィンドウと<a class="term" href="#screen-tabs">プレビュータブ</a>では、ホイールでカーソル位置を中心に拡大縮小（最大64×）し、ドラッグでパンします。ダブルクリックで再び<a class="term" href="#screen-top-bar">フィット</a>します（拡大ウィンドウでは<kbd>0</kbd>も可）。</li>
+<li>拡大ウィンドウと<a class="term" href="#screen-tabs">プレビュータブ</a>では、ホイールでカーソル位置を中心に拡大縮小（最大64×）し、左・右・中ボタンのどれでもドラッグでパンします。ダブルクリックで再び<a class="term" href="#screen-top-bar">フィット</a>します（拡大ウィンドウでは<kbd>0</kbd>も可）。</li>
 <li><a href="#screen-tabs">プレビュータブ</a>が開いている間は、画像をクリックするとそのタブが前面に表示されます。</li>
 </ul>
 
@@ -4893,7 +4894,7 @@
 <tr><td><a href="#animation-backdrop">背景画像</a></td><td>シーンの後ろに表示する参考画像</td></tr>
 <tr><td><a href="#animation-timeline">アニメーションのタイムライン</a></td><td>キーの<span class="nolink">選択</span>・移動・削除、<a class="term" href="#animation-timeline">キーのイージング</a></td></tr>
 <tr><td><a href="#animation-graph">グラフビュー</a></td><td>値のカーブの表示と編集</td></tr>
-<tr><td><a href="#animation-playback">再生バーと長さ</a></td><td>アニメーションの<span class="nolink">選択</span>（歩き・攻撃など）、再生ボタン、FPS・<a class="term" href="#screen-timeline-duration">フレームの長さ</a>、アニメーションの長さ、<a class="term" href="#screen-timeline">タイムライン</a>をウィンドウに切り離す</td></tr>
+<tr><td><a href="#animation-playback">再生バーと長さ</a></td><td>アニメーションの<span class="nolink">選択</span>（歩き・攻撃など）、再生ボタン、FPS・<a class="term" href="#screen-timeline-duration">フレームの長さ</a>、アニメーションの長さ、<a class="term" href="#screen-timeline">タイムライン</a>をウィンドウに切り離す、常に再生するプレビュー欄</td></tr>
 <tr><td><a href="#animation-effects"><span class="nolink">アニメーション効果</span></a></td><td>斬撃の軌跡のように動きから生まれる効果の追加・編集（ベータ）</td></tr>
 <tr><td><a href="#animation-export">エクスポートとシーン設定</a></td><td>書き出しウィンドウ（GIF・APNG・PNG・MP4・Unity・Godot）と書き出しリスト、シーン設定、画像にする</td></tr>
 </tbody>
@@ -4901,7 +4902,7 @@
 
 <h3 id="animation-screen">画面構成</h3>
 <p>描いた画像を動かしたいときは、<a class="term" href="#screen-top-bar">トップバー</a>の <strong><span class="nolink">アニメーション</span></strong> タブをクリックします。ウィンドウ全体がアニメーション画面に切り替わり、<strong><span class="nolink">描画</span></strong> をクリックすると描画に戻ります。他のタブを見ている間もアニメーションはそのまま残ります。</p>
-<figure class="shot"><img src="../assets/guide/animation-screen.png" alt="アニメーションタブ：左にファイル・アニメーション・開いているドキュメントのボタンがある読み込み欄と、Character・Gear の下に Legs・Body・Head・Weapon がチェックとスキンチップ付きで並ぶオブジェクト一覧、中央に上部にフォルダー・効果ボタンがある縦のツールバー、新しいアニメーションファイルのタブ、剣を持つ狼耳の冒険者のシーン、その下に attack のアニメーション<span class="nolink">選択</span>ボックスから始まる再生バーとキーの打たれたタイムライン、右に Weapon の値とシーン設定のあるインスペクター、上部バー右に背景画像・スナップボタン、最下部に新規・開く・保存ボタンと右下の書き出し…ボタン" width="1600" height="932" loading="lazy"><figcaption>① アニメーションタブ · ② 読み込み欄 · ③ オブジェクト階層 · ④ ステージのツールバー · ⑤ オプションバー · ⑥ シーン · ⑦ 再生バー · ⑧ タイムライン · ⑨ インスペクター · ⑩ ファイルボタン · ⑪ ファイル・効果欄ボタン · ⑫ アニメーションファイルのタブ</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/animation-screen.png" alt="アニメーションタブ：左にファイル・アニメーション・開いているドキュメントのボタンがある読み込み欄と、Character・Gear の下に Legs・Body・Head・Weapon がチェックとスキンチップ付きで並ぶオブジェクト一覧、中央に上部にフォルダー・効果ボタンがある縦のツールバー、新しいアニメーションファイルのタブ、剣を持つ狼耳の冒険者のシーン、その下に attack のアニメーション<span class="nolink">選択</span>ボックスから始まる再生バーとキーの打たれたタイムライン、右に Weapon の値とシーン設定のあるインスペクター、上部バー右に背景画像・スナップボタン、最下部に新規・開く・保存ボタンと右下の書き出し…ボタン、右の欄のいちばん上に狼耳の冒険者を再生中のプレビュー欄、ファイルタブ行の右端に分割ボタン" width="1600" height="932" loading="lazy"><figcaption>① アニメーションタブ · ② 読み込み欄 · ③ オブジェクト階層 · ④ ステージのツールバー · ⑤ オプションバー · ⑥ シーン · ⑦ 再生バー · ⑧ タイムライン · ⑨ インスペクター · ⑩ ファイルボタン · ⑪ ファイル・効果欄ボタン · ⑫ アニメーションファイルのタブ · ⑬ プレビュー欄 · ⑭ 分割ボタン</figcaption></figure>
 <ul class="marks">
 <li>① <strong><span class="nolink">アニメーション</span></strong> タブ：表示中のタブは明るい背景で、下に青い線が引かれます。</li>
 <li>② 読み込み欄：ファイルや開いているドキュメントを選んでオブジェクトとして追加し、アニメーションファイルを開きます（<a href="#animation-add">画像の追加</a>を参照）。⑪ のフォルダーボタンで折りたたみ・展開します。</li>
@@ -4915,6 +4916,8 @@
 <li>⑩ <strong><span class="nolink">新規</span></strong> · <strong><span class="nolink">開く…</span></strong> · <strong><span class="nolink">保存…</span></strong> · <strong><span class="nolink">名前を付けて保存…</span></strong>：アニメーションファイルを扱います（下の「ファイル」を参照）。ボタン列の右端の <strong><span class="nolink">書き出し…</span></strong>（<kbd>Ctrl</kbd>+<kbd>E</kbd>）は GIF・MP4 などのファイルやゲームエンジンへ書き出します（<a href="#animation-export">エクスポート</a>を参照）。</li>
 <li>⑪ ファイル・効果欄ボタン：<a class="term" href="#screen-toolbar">ツールバー</a>いちばん上のフォルダーボタンは ② 読み込み欄を、その下の効果ボタンは<a href="#animation-effects"><span class="nolink">アニメーション効果</span></a>の一覧を左端の欄にオン・オフします（描画画面の<a class="term" href="#screen-file-browser">ファイルブラウザー</a>・効果一覧ボタンと同じアイコンとツールチップ）。両方オンなら上（ファイル）・下（効果）に分け、両方オフなら欄が滑らかに折りたたまれます。状態はアプリを再起動しても記憶されます。</li>
 <li>⑫ アニメーションファイルのタブ：開いたアニメーションファイルごとにタブが 1 つできます（描画画面の<a class="term" href="#screen-tabs">ドキュメントタブ</a>と同じで、未保存のタブは名前の後ろに点）。タブごとにシーン・<a class="term" href="#files-history">元に戻す履歴</a>・<span class="nolink">選択</span>・折りたたみ・フレームを別々に持ち、アプリを再起動すると開いていたファイルと選んでいたタブがまた開きます。</li>
+<li>⑬ <strong><span class="nolink">プレビュー</span></strong>欄：アニメーションを常に再生して見せます（再生バーとは別）。タイトル行右のボタンで折りたたみ・展開し、下の境界をドラッグして高さを変えます（<a href="#animation-playback">再生バーと長さ</a>の「プレビュー欄」を参照）。</li>
+<li>⑭ 分割ボタン：ファイルタブ行の右端にあります。⑬ をステージの右半分に移し、もう一度押すと ⑨ の上に戻します。位置・折りたたみ・高さはアプリを再起動しても残ります。</li>
 </ul>
 <h4>シーン</h4>
 <p>シーンには<a class="term" href="#screen-canvas">キャンバス</a>がなく、グリッドと、原点を通る赤い X 軸・緑の Y 軸がある果てしない床が広がっています。<span class="nolink">選択</span>したオブジェクトには青い輪郭が、その子孫には薄い輪郭が付くので、どの画像が一緒に動くかがわかります。シーン下部の 1 行には現在のツールの使い方が表示されます。</p>
@@ -5235,7 +5238,7 @@
 <li>③ アニメーションメニュー：<strong><span class="nolink">新しいアニメーション</span></strong> · <strong><span class="nolink">このアニメーションを複製</span></strong> · <strong><span class="nolink">名前の変更</span></strong> · <strong><span class="nolink">ゲームエンジンでループ</span></strong>（オン・オフ）· <strong><span class="nolink">前へ（先頭 = ゲームエンジンのデフォルト）</span></strong> · <strong><span class="nolink">後ろへ</span></strong> · <strong><span class="nolink">このアニメーションを削除</span></strong>（1 つしかなければ削除不可）。複製は現在のアニメーションのキーをコピーした新しいアニメーションを作ります。</li>
 <li>④ 最初のフレーム · 前のキー（<kbd>,</kbd>）· 再生/一時停止（<kbd>Space</kbd>）· 次のキー（<kbd>.</kbd>）· 最後のフレーム。</li>
 <li>⑤ ループ：オンにすると、最後まで再生したら最初からやり直します。</li>
-<li>⑥ <strong><span class="nolink">スムーズ</span></strong>：オンにすると再生時に中間フレームも描くので、FPS が低くても動きが滑らかに見えます。プレビュー専用で、レンダリングした画像や GIF は FPS に従ってフレームごとに切り替わるため、その結果を正確に見たいときはオフにしてください。設定は記憶されます。</li>
+<li>⑥ <strong><span class="nolink">スムーズ</span></strong>：オンにすると再生時にフレームの間もつなげて描き、FPS が低くても滑らかに動きます。ステージとプレビュー欄に使われ、画像にする・画像ファイルの書き出しは別の <a href="#animation-export"><strong><span class="nolink">キーの間もつなげて描く</span></strong></a> 設定に従います。オン・オフは記憶されます。</li>
 <li>⑦ <strong><span class="nolink">フレーム</span></strong>：現在のフレーム番号。<kbd>←</kbd> と <kbd>→</kbd> で 1 フレーム、<kbd>Shift</kbd> 併用で 10 フレームずつ移動します。</li>
 <li>⑧ 時計ボタン：マウスを乗せると長さと FPS が表示され、クリックすると ⑫ が開きます。</li>
 <li>⑨ <a href="#animation-graph">グラフビュー</a>のオン・オフを切り替えます。</li>
@@ -5251,6 +5254,21 @@
 <h4>アニメーションの長さ</h4>
 <p>長さは別に決めません（Unity のクリップと同じ）。<span class="nolink">選択</span>中のアニメーションで最後に置いたキーの次のマスまでがアニメーションの範囲で、「25 フレーム · 2.08 秒」のように表示され、再生・ループ・画像にする・エクスポートはこの範囲を使います。キーがなければ、動く絵の 1 周分の長さです。</p>
 <p>長くするには、終わりより後に移動して値を変え、キーを追加します。短くするには、最後のキーを削除するか前に移動します。</p>
+<h4>プレビュー欄</h4>
+<p>右の欄のいちばん上にある <strong><span class="nolink">プレビュー</span></strong>欄は、編集中のアニメーションを常に再生して見せます。最初から再生中で、再生バーの再生やフレームとは別の自分の時計で動くので、ステージを止めてキーを直している間も動きを確認できます。ボタン行は描画画面の<a href="#screen-preview">プレビュー欄</a>と同じです。</p>
+<figure class="shot"><img src="../assets/guide/animation-playback-2.png" alt="プレビュー欄：タイトル行のプレビューと右の分割・折りたたみボタン、市松模様の上で再生中の狼耳の冒険者と左下の 12/25 · 12 FPS、その下に現在のアニメーションの欄、いちばん下に一時停止ボタンと矢印、FPS 0、フィットの倍率ボタンと矢印、市松模様の背景ボタンと矢印" width="344" height="262" loading="lazy"><figcaption>⑬ 表示するアニメーション · ⑭ 再生/一時停止・再生設定 · ⑮ FPS · ⑯ 倍率 · ⑰ 背景 · ⑱ 分割ボタン · ⑲ 折りたたみ</figcaption></figure>
+<ul class="marks">
+<li>⑬ 表示するアニメーション：先頭の <strong><span class="nolink">現在のアニメーション</span></strong> は ① で選んだアニメーションに従い、ほかのアニメーションを選ぶと再生バーとは関係なくそれだけを再生します。</li>
+<li>⑭ 再生/一時停止：プレビューだけを止めたり再生し直したりします。横の矢印は再生設定（描画のプレビューと同じ）で、<strong><span class="nolink">ずっと繰り返す</span></strong> · <strong><span class="nolink">1回だけ再生</span></strong> · <strong><span class="nolink">回数を指定</span></strong> と最終フレーム後の <strong><span class="nolink">待ち時間</span></strong> を選びます。</li>
+<li>⑮ FPS：プレビューの再生速度です。0 ならシーンの FPS に従い、欄を右クリックすると例の値を選べます。</li>
+<li>⑯ 倍率：押すと<a class="term" href="#screen-top-bar">フィット</a> → 1× → 2× → 4× の順に変わり、横の矢印か右クリックで一覧が出ます。</li>
+<li>⑰ 背景：押すと市松模様 → 黒 → 白 → グレー → 緑 → ユーザー色の順に変わり、横の矢印か右クリックで一覧が出ます。</li>
+<li>⑱ 分割ボタン：プレビューをステージの右半分に移すか、インスペクターの上に戻します（ファイルタブ行の右端の分割ボタンと同じ）。</li>
+<li>⑲ 折りたたみ：タイトル行だけを残して折りたたむか、また広げます。ステージの横にあるときは隠れます。</li>
+</ul>
+<p>絵はステージと同じ方法で描きます（最近傍のピク<a class="term" href="#screen-timeline">セル</a>、<a class="term" href="#screen-effect-motion">アニメーション効果</a>、⑥ がオンならキーの間もつなげて描く）。左下に現在のフレーム/長さと FPS が表示されます。<a class="term" href="#screen-top-bar">トップバー</a>の <a href="#animation-backdrop">背景画像</a>をオンにしておくと、プレビューにもステージと同じ位置・大きさ・不透明度で表示され、残りの部分は ⑰ で選んだ背景です。</p>
+<p>プレビューの上でホイールを回すとマウス位置を中心に拡大・縮小し（描画のプレビューと同じ段階）、どのマウスボタンでもドラッグすると表示を移動します。すると ⑯ が <strong><span class="nolink">手動</span></strong> になり、フィットや倍数を選び直すと絵の中央に戻ってその倍率で表示します。</p>
+<p>⑱ かファイルタブ行の右端の分割ボタンを押すと、プレビューがステージの右半分に移り（間の境界をドラッグして幅を調整）、もう一度押すとインスペクターの上に戻ります。インスペクターの上にあるときは下の境界をドラッグして高さを変えます。位置・折りたたみ・高さはアプリを再起動しても残ります。</p>
 
 <h3 id="animation-effects"><span class="nolink">アニメーション効果</span></h3>
 <p>剣を振ったときの斬撃の軌跡のように、動きから生まれる効果をオブジェクトに付けるときに使います。まだ調整中の機能なので、効果欄のタイトルとインスペクターの効果<span class="nolink">グループ</span>の名前の後ろに「(ベータ)」が付いています。今は <span class="nolink">斬撃の軌跡</span> が 1 つあります。</p>
@@ -5298,7 +5316,7 @@
 
 <h3 id="animation-export">エクスポートとシーン設定</h3>
 <p>完成したアニメーションを GIF・<a class="term" href="#screen-gif">APNG</a>・MP4 などの画像ファイルやゲームエンジンのファイルに書き出したり、<a class="term" href="#screen-timeline">フレーム</a>の画像にしたりするときに使います。ファイルへの書き出しは下のボタン列右の <strong><span class="nolink">書き出し…</span></strong>（<kbd>Ctrl</kbd>+<kbd>E</kbd>）で開くウィンドウで行い、画像にするはインスペクターの下部（オブジェクトを<span class="nolink">選択</span>していなければ最上部）にシーン設定と一緒にあります。</p>
-<figure class="shot"><img src="../assets/guide/animation-export.png" alt="オブジェクトを<span class="nolink">選択</span>していないインスペクターと下のボタン列の右端：シーン欄（ユニットあたりのピクセル 16、背景色 なし、カメラ 遠近 オフ・薄く表示された距離 400）、画像にする欄（倍率 1、エッジを滑らかに オフ、25 フレーム・毎秒 12 フレームの案内、新しいタブで作成ボタン）、ボタン列右の書き出し…ボタン" width="320" height="514" loading="lazy"><figcaption>① シーン · ② 書き出しボタン（ボタン列の右）· ③ 画像にする</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/animation-export.png" alt="オブジェクトを<span class="nolink">選択</span>していないインスペクターと下のボタン列の右端：シーン欄（ユニットあたりのピクセル 16、背景色 なし、カメラ 遠近 オフ・薄く表示された距離 400）、画像にする欄（倍率 1、エッジを滑らかに オフ、キーの間もつなげて描く オン、25 フレーム・毎秒 12 フレームの案内、新しいタブで作成ボタン）、ボタン列右の書き出し…ボタン" width="320" height="490" loading="lazy"><figcaption>① シーン · ② 書き出しボタン（ボタン列の右）· ③ 画像にする</figcaption></figure>
 <h4>シーン設定</h4>
 <ul class="marks">
 <li>① <strong><span class="nolink">シーン</span></strong>：シーン全体の設定です。</li>
@@ -5315,16 +5333,17 @@
 <ul class="marks">
 <li>② <strong><span class="nolink">書き出し…</span></strong>（<kbd>Ctrl</kbd>+<kbd>E</kbd>）：下のボタン列の右側にあり、このタブの主な用途です。押すと描画画面の書き出しウィンドウと同じ形のウィンドウが開きます（下の図）。</li>
 </ul>
-<figure class="shot"><img src="../assets/guide/animation-export-2.png" alt="アニメーションの書き出しウィンドウ：左の書き出しリストに保存時チェックがオンの wolf.gif — GIF の行（<span class="nolink">選択</span>中）と wolf — Unity の行、中央に形式<span class="nolink">グループ</span>（GIF、名前 wolf .gif、フォルダー、場所を変更…、作るファイル wolf@attack.gif）とアニメーション<span class="nolink">グループ</span>（すべてのアニメーション オフ、attack オン、walk オフ）、右に狼耳の冒険者の再生プレビュー、下に青い書き出しボタンと閉じるボタン" width="1180" height="672" loading="lazy"><figcaption>④ 書き出しリスト · ⑤ 形式 · ⑥ アニメーション · ⑦ プレビュー · ⑧ 書き出し</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/animation-export-2.png" alt="アニメーションの書き出しウィンドウ：左の書き出しリストに保存時チェックがオンの wolf.gif — GIF の行（<span class="nolink">選択</span>中）と wolf — Unity の行、中央に形式<span class="nolink">グループ</span>（GIF、名前 wolf .gif、フォルダー、場所を変更…、作るファイル wolf@attack.gif）とアニメーション<span class="nolink">グループ</span>（すべてのアニメーション オフ、attack オン、walk オフ）、その下に絵グループ（倍率 1、エッジを滑らかに オフ、キーの間もつなげて描く オン）、右に狼耳の冒険者の再生プレビュー、下に青い書き出しボタンと閉じるボタン" width="1180" height="672" loading="lazy"><figcaption>④ 書き出しリスト · ⑤ 形式 · ⑥ アニメーション · ⑦ プレビュー · ⑧ 書き出し · ⑨ <span class="nolink">絵</span></figcaption></figure>
 <ul class="marks">
 <li>④ <strong><span class="nolink">書き出しリスト</span></strong>：このアニメーションから書き出すものです（アニメーションファイルに一緒に保存）。行ごとに先頭のチェック（保存時にも作成）・名前と形式・ごみ箱（外す）があり、<strong><span class="nolink">追加</span></strong> は<span class="nolink">選択</span>した行を別の名前でコピーします。同じ形式でも名前や場所を変えて複数の行を置け、初めて開くと GIF の行が 1 つできます。リストの変更は元に戻せます。</li>
 <li>⑤ <strong><span class="nolink">形式</span></strong>：<span class="nolink">選択</span>した行の形式（下の表）、<strong><span class="nolink">名前</span></strong>（ファイル名の前半。最初はアニメーションファイルの名前）、<strong><span class="nolink">フォルダー</span></strong>（最初はアニメーションファイルの隣。<strong><span class="nolink">場所を変更…</span></strong> で選び、アニメーションファイルのフォルダーを基準に保存）、その下に作るファイルの名前が表示されます。</li>
 <li>⑥ <strong><span class="nolink">アニメーション</span></strong>：<span class="nolink">すべてのアニメーション</span>（あとで追加したものも）か、オフにしてチェックしたものだけを書き出します。ゲームエンジンは常にすべてのアニメーションをクリップとして書き出すので、この<span class="nolink">グループ</span>は隠れます。</li>
-<li>⑦ プレビュー：<span class="nolink">選択</span>した行が書き出す最初のアニメーションを再生して見せます。</li>
+<li>⑦ プレビュー：<span class="nolink">選択</span>した行が書き出す最初のアニメーションを⑨ の設定どおりに再生して見せます。</li>
 <li>⑧ <strong><span class="nolink">書き出し</span></strong>：<span class="nolink">選択</span>した行をすぐに書き出します。既存のファイルは上書きし、ウィンドウは開いたまま左下に作ったファイルが表示されます（描くものがない、または大きすぎるアニメーションは飛ばして知らせます）。閉じるでウィンドウを閉じます。</li>
+<li>⑨ <strong><span class="nolink">絵</span></strong>：<strong><span class="nolink">倍率</span></strong> · <strong><span class="nolink">エッジを滑らかに</span></strong> · <strong><span class="nolink">キーの間もつなげて描く</span></strong>（下の「画像にする」の表）。③ <strong><span class="nolink">画像にレンダリング</span></strong>と同じ設定としてシーンに保存され、ゲームエンジンの行では隠れます。</li>
 </ul>
 <p>④ で行の先頭のチェックをオンにしておくと、アニメーションファイルを保存（<kbd>Ctrl</kbd>+<kbd>S</kbd>）するたびにその行も作り直します（描画ドキュメントの書き出しリストと同じ）。書き出せなければ知らせ、保存はそのまま行われます。</p>
-<p>画像ファイルはアニメーションごとに 1 つずつ作ります。アニメーションが 1 つなら <code>hero.gif</code>、複数なら <code>hero@attack.gif</code> のように名前の後ろに @ とアニメーション名が付き、アニメーションファイルの隣に置くとファイル一覧でそのアニメーションファイルの下にまとまって表示されます。サイズは画像にするの倍率・エッジを滑らかにに、ループはアニメーションメニューの「ゲームエンジンでループ」に従います。</p>
+<p>画像ファイルはアニメーションごとに 1 つずつ作ります。アニメーションが 1 つなら <code>hero.gif</code>、複数なら <code>hero@attack.gif</code> のように名前の後ろに @ とアニメーション名が付き、アニメーションファイルの隣に置くとファイル一覧でそのアニメーションファイルの下にまとまって表示されます。サイズとフレーム数は ⑨ に、ループはアニメーションメニューの「ゲームエンジンでループ」に従います。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>形式</th><th>作るもの</th></tr></thead>
 <tbody>
@@ -5339,7 +5358,7 @@
 <p>⑤ で Unity か Godot 4 を選ぶと、フォルダー（エンジンのプロジェクト内のアートフォルダーなど）にオブジェクトツリーのままファイルを作ります。作るファイルの名前（png・prefab・anim・controller など）がウィンドウに表示され、既存のファイルは上書きしますが、Unity の <code>.meta</code> の guid は保持するのでエンジン内のリンクは切れません。</p>
 <ul>
 <li>オブジェクトのツリー（親・子・描画順）はそのまま保たれます。</li>
-<li>すべての画像は透明な余白が切り取られ、同じ画像は 1 回だけ保存されて、1 枚の<a class="term" href="#parts-export">アトラス</a> PNG にまとめられます。</li>
+<li>すべての画像は透明な余白が切り取られ、同じ画像は 1 回だけ保存されて、1 枚の<a class="term" href="#parts-export">アトラス</a> PNG にまとめられます。Unity では、下のように元のファイルが書き出したスプライトを先に使います。</li>
 <li>キーはフレームごとに<span class="nolink">ベイク</span>されず、<span class="nolink">イージング</span>ごとエクスポートされます。エンジンで再現できない形の区間だけが、フレームごとのキーに展開されます。</li>
 <li>回転する3Dオブジェクトは、シーンのフレームごとに描いた画像に固定してエクスポートします。そのオブジェクトに子がある場合は、位置用・画像・回転用のノードに分けるので、子はエンジン上でも親と一緒に回ります（<a href="#animation-3d">3Dオブジェクト</a>）。</li>
 <li>アニメーションごとにクリップ 1 つ：Unity はアニメーションが複数なら <code>{名前}_{アニメーション}.anim</code> ごとに Animator Controller のステート 1 つ（1 つなら <code>{名前}.anim</code>）、Godot は AnimationPlayer にアニメーションごとに 1 つです。一覧の先頭のアニメーションが既定で再生され、プレハブ・ノードの初期の姿はそのアニメーションの 0 フレームの値です。「ゲームエンジンでループ」をオフにしたアニメーションはループしません。</li>
@@ -5348,11 +5367,19 @@
 <div class="table-wrap"><table>
 <thead><tr><th>エンジン</th><th>作られるファイル</th><th>そのまま保たれる<span class="nolink">イージング</span></th></tr></thead>
 <tbody>
-<tr><td>Unity</td><td>アトラス（<code>.meta</code> にスプライト・<a class="term" href="#tools-pivot">ピボット</a>・ユニットあたりのピクセル）· プレハブ（オブジェクトツリー、SpriteRenderer、Animator）· アニメーションごとの<a class="term" href="#animation-playback">アニメーションクリップ</a>（<code>.anim</code>）· Animator Controller</td><td><span class="nolink">リニア</span> · <span class="nolink">イーズイン</span> · <span class="nolink">イーズアウト</span> · <span class="nolink">イーズインアウト</span> · <span class="nolink">ステップ (次のキーで切り替え)</span> · <span class="nolink">バックイン (引いてから進む)</span> · <span class="nolink">バックアウト (行き過ぎて戻る)</span></td></tr>
+<tr><td>Unity</td><td>アトラス（元のスプライトで全フレームが見つかれば作らない · <code>.meta</code> にスプライト・<a class="term" href="#tools-pivot">ピボット</a>・ユニットあたりのピクセル）· プレハブ（オブジェクトツリー、SpriteRenderer、Animator）· アニメーションごとの<a class="term" href="#animation-playback">アニメーションクリップ</a>（<code>.anim</code>）· Animator Controller</td><td><span class="nolink">リニア</span> · <span class="nolink">イーズイン</span> · <span class="nolink">イーズアウト</span> · <span class="nolink">イーズインアウト</span> · <span class="nolink">ステップ (次のキーで切り替え)</span> · <span class="nolink">バックイン (引いてから進む)</span> · <span class="nolink">バックアウト (行き過ぎて戻る)</span></td></tr>
 <tr><td>Godot 4</td><td>アトラス · シーン（<code>.tscn</code>：Node2D・Sprite2D のツリーと、アニメーションごとに 1 つずつ入った AnimationPlayer）。Godot は 2D なので、奥行き Z と X・Y 回転は入りません。</td><td><span class="nolink">リニア</span> · <span class="nolink">イーズイン</span> · <span class="nolink">イーズアウト</span> · <span class="nolink">イーズインアウト</span> · <span class="nolink">ステップ (次のキーで切り替え)</span></td></tr>
 </tbody>
 </table></div>
 <p>表にない形の区間（エラスティック、バウンス、Godot ではバックインとバックアウトも）はフレームごとのキーに展開されるので、動きは同じです。エンジンの単位にはシーン設定の <strong><span class="nolink">ユニットあたりのピクセル</span></strong> が使われます。</p>
+<p>Unity に書き出すときは、オブジェクトを入れた元の <code>.chickxel</code> ファイルが Unity（<code>.meta</code>）向けに書き出したレイヤーアトラスから、絵とピボットが同じスプライトを探し、プレハブとクリップがそのスプライトを指します。すべてのフレームが見つかれば、アニメーション側の <code>{名前}.png</code> アトラスは使わないので、ゲームプロジェクトに同じ絵が 2 つできません。</p>
+<p>見つからないフレームがあると（元のファイルに Unity のレイヤーアトラス書き出しがない、または元を直したあと書き出し直していない）、作業ごとに 1 回尋ねられます。</p>
+<ul>
+<li><strong>はい</strong>：元のファイルごとに Unity のレイヤーアトラス行（レイヤーアトラスのみ、すべてのスキン、スキンがあれば <a class="term" href="#parts-sprite-library">Sprite Library</a>、場所 = この Unity 書き出しフォルダー、保存時にも作成）を足すか、すでにある行で書き出して、元のファイルに保存します。開いている元のファイルは変更されたままになり、保存は自分で行います。</li>
+<li><strong>いいえ</strong>：見つかったスプライトだけを使い、残りのフレームはアニメーションのアトラスに入れます。</li>
+<li><strong>キャンセル</strong>：書き出しません。</li>
+</ul>
+<p>レイヤーアトラスにはツリーの外の普通の<a class="term" href="#screen-timeline">レイヤー</a>が入らないので、そのレイヤーから入れたオブジェクトは常にアニメーションのアトラスに入ります。</p>
 <h4>画像へのレンダリング</h4>
 <ul class="marks">
 <li>③ <strong><span class="nolink">画像にレンダリング</span></strong>：<span class="nolink">選択</span>中のアニメーションのすべてのフレームを画像として描きます（アニメーションが複数なら、新しいタブの名前にアニメーション名が付きます）。欄の中にフレーム数と FPS が表示されます。</li>
@@ -5362,6 +5389,7 @@
 <tbody>
 <tr><td class="nolink">倍率</td><td>画像の 1 <span class="nolink">ピクセル</span>を何<span class="nolink">ピクセル</span>にするか（新しいシーンでは 1）。大きいほど回転した<span class="nolink">ピクセル</span>が滑らかに保たれ、1 では回転した<span class="nolink">ピクセル</span>が<span class="nolink">ピクセル</span>グリッドに戻ります。</td></tr>
 <tr><td class="nolink">エッジを滑らかに</td><td>各<span class="nolink">ピクセル</span>を 3×3 でサンプリングして平均し、回転した画像の縁を滑らかにします。オフ = 半透明のないくっきりした表示。新しいシーンではオフです。</td></tr>
+<tr><td class="nolink">キーの間もつなげて描く</td><td>ステージ再生の <a href="#animation-playback"><strong><span class="nolink">スムーズ</span></strong></a> のように、シーンのフレームの間にフレームを足して毎秒約 50 枚で滑らかに動くように描きます（GIF・APNG・PNG・MP4・新しいタブ・ギャラリー）。新しいシーンではオンで、オフにするとシーンのフレームごとに 1 枚です。</td></tr>
 <tr><td class="nolink">新しいタブで開く</td><td>すべてのフレームを描き（進行状況ウィンドウが出ます）、新しい<a class="term" href="#screen-tabs">ドキュメントタブ</a>で開いて描画画面に移ります。そのドキュメントで手直ししてから<a href="#export">エクスポート</a>できます（動く画像ファイルだけが必要なら上の書き出しウィンドウのほうが早い）。</td></tr>
 </tbody>
 </table></div>

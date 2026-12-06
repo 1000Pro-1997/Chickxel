@@ -20,7 +20,8 @@ public static partial class AnimEngineExport
     /// <summary>Unity 곡선(Hermite)으로 옮길 모양: 모두 — 출렁임·통통은 <see cref="AnimCurves.FromTrack"/>가 구간 안에 키를 더 넣어 모양 그대로(프레임마다로 풀지 않음).</summary>
     private static bool UnityExact(AnimEase ease) => true;
 
-    private static void ExportUnity(List<Take> takes, string folder, string name)
+    /// <summary>Unity 에셋을 쓴다. 아틀라스 PNG(<c>{name}.png</c>)를 썼으면 true(모든 프레임이 원본 스프라이트를 쓰면 쓰지 않고 false).</summary>
+    private static bool ExportUnity(List<Take> takes, string folder, string name, AnimSourceSprites? sources)
     {
         // 프리팹 모습·스프라이트 단위는 첫 애니메이션(엔진의 기본 상태)으로
         var first = takes[0].Scene;
@@ -28,22 +29,37 @@ public static partial class AnimEngineExport
         foreach (var take in takes) take.Items = BuildTree(take.Scene, ProjectExport.CleanSpriteName);
         var items = takes[0].Items;
 
-        // ── 아틀라스와 스프라이트 칸(모든 애니메이션의 그림 — 같은 그림은 하나) ──
-        var atlas = AnimAtlas.Build(takes.SelectMany(t => t.Items).Select(i => i.Object), pivotInKey: true);
-        var png = Path.Combine(folder, name + PngExtension);
-        WritePngIfChanged(atlas.Image, png);
-        var doc = new Document(atlas.Image);
-        doc.Sprite.Mode = SpriteMode.Multiple;
-        doc.Sprite.PixelsPerUnit = (float)ppu;
-        doc.Sprite.FilterMode = TextureFilter.Point;
-        // 피벗: 잘라 낸 칸 기준 0~1, 아래 왼쪽 원점(칸 밖이어도 됨 — Unity Custom 피벗)
-        foreach (var s in atlas.Sprites)
-            doc.Slices.Add(new Slice(s.Name, s.Rect, new Pivot(s.PivotX / s.Rect.Width, 1 - s.PivotY / s.Rect.Height)));
-        var metaPath = UnityMeta.GetMetaPath(png);
-        UnityAssetWriter.WriteIfChanged(metaPath, UnityMeta.Generate(doc, UnityMeta.TryRead(metaPath)));
-        var refs = ProjectExport.SpriteRefs(png);
+        // ── 원본 문서의 스프라이트(그림·피벗이 같으면 그것을 가리킴), 나머지는 아틀라스와 스프라이트 칸(모든 애니메이션의 그림 — 같은 그림은 하나) ──
+        var external = new Dictionary<(AnimObject, int), SpriteRef>();
+        var atlas = AnimAtlas.Build(takes.SelectMany(t => t.Items).Select(i => i.Object), pivotInKey: true, (o, f, trimmed, px, py) =>
+        {
+            if (sources?.Find(trimmed, px, py) is not { } found) return false;
+            external[(o, f)] = found;
+            return true;
+        });
+        var refs = new Dictionary<string, SpriteRef>();
+        bool wroteAtlas = atlas.Sprites.Count > 0;
+        if (wroteAtlas)
+        {
+            var png = Path.Combine(folder, name + PngExtension);
+            WritePngIfChanged(atlas.Image, png);
+            var doc = new Document(atlas.Image);
+            doc.Sprite.Mode = SpriteMode.Multiple;
+            doc.Sprite.PixelsPerUnit = (float)ppu;
+            doc.Sprite.FilterMode = TextureFilter.Point;
+            // 피벗: 잘라 낸 칸 기준 0~1, 아래 왼쪽 원점(칸 밖이어도 됨 — Unity Custom 피벗)
+            foreach (var s in atlas.Sprites)
+                doc.Slices.Add(new Slice(s.Name, s.Rect, new Pivot(s.PivotX / s.Rect.Width, 1 - s.PivotY / s.Rect.Height)));
+            var metaPath = UnityMeta.GetMetaPath(png);
+            UnityAssetWriter.WriteIfChanged(metaPath, UnityMeta.Generate(doc, UnityMeta.TryRead(metaPath)));
+            refs = ProjectExport.SpriteRefs(png);
+        }
         SpriteRef? SpriteAt(AnimScene scene, AnimObject o, int frame)
-            => atlas.At(o, FrameIndexAt(scene, o, frame)) is { } p && refs.TryGetValue(atlas.Sprites[p.Sprite].Name, out var r) ? r : null;
+        {
+            int index = FrameIndexAt(scene, o, frame);
+            if (external.TryGetValue((o, index), out var r)) return r;
+            return atlas.At(o, index) is { } p && refs.TryGetValue(atlas.Sprites[p.Sprite].Name, out r) ? r : null;
+        }
 
         // ── 애니메이션마다 클립 ──
         var states = new List<UnityAssetWriter.State>();
@@ -85,6 +101,7 @@ public static partial class AnimEngineExport
         var prefabPath = Path.Combine(folder, name + ProjectExport.PrefabExtension);
         UnityAssetWriter.EnsureMeta(prefabPath, UnityAssetWriter.PrefabMeta);
         UnityAssetWriter.WriteIfChanged(prefabPath, UnityAssetWriter.GeneratePrefab(root, ProjectExport.SpriteMaterial(prefabPath), controllerGuid));
+        return wroteAtlas;
     }
 
     /// <summary>애니메이션 하나의 클립: 위치·회전·크기 곡선, 알파, 스프라이트 바꾸기(그 애니메이션의 길이·되풀이).</summary>

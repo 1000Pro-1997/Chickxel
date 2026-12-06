@@ -158,6 +158,52 @@ public class AnimEngineExportTests
     }
 
     [Fact]
+    public void Unity_UsesTheSourceDocumentsSprites_InsteadOfItsOwnAtlas()
+    {
+        using var dir = new TempDir();
+        // 원본 문서: 묶음 아래 부위 둘(크기·피벗 다름) — Unity 레이어 아틀라스(.meta)로 내보냄
+        var p = new SpriteProject(8, 8);
+        var body = p.AddEmptyParent("body");
+        var torso = p.AddPart(body, "Torso", 2, 1, new System.Drawing.Point(1, 3));
+        var head = p.AddPart(body, "Head", 1, 1, new System.Drawing.Point(4, 1));
+        var torsoStroke = p.BeginCelStroke(p.IndexOf(torso), 0);
+        torsoStroke.Set(0, 0, Red);
+        torsoStroke.Set(1, 0, Red);
+        Assert.True(p.CommitCelStroke("몸"));
+        p.BeginCelStroke(p.IndexOf(head), 0).Set(0, 0, Blue);
+        Assert.True(p.CommitCelStroke("머리"));
+        p.Export.ExportFrames = false;
+        p.Export.ExportParts = true;
+        p.Export.Engine = ExportEngine.Unity;
+        var docPath = dir.File("rig.chickxel");
+        ProjectExport.Write(p, ProjectExport.Plan(p, docPath));
+        var parts = ProjectExport.GetOutputPaths(p, docPath).Parts;
+        var partsGuid = UnityMeta.Read(UnityMeta.GetMetaPath(parts[0])).Guid;
+
+        Assert.NotEmpty(parts);
+        var objects = AnimProjectImport.FromProject(p);
+        var scene = new AnimScene { Perspective = false, PixelsPerUnit = UnityMeta.Read(UnityMeta.GetMetaPath(parts[0])).PixelsPerUnit, Objects = objects };
+        var torsoObject = objects.Single(o => o.Name == "Torso");
+        torsoObject.Set(AnimProperty.PositionX, 3, 4);
+        var sources = AnimSourceSprites.Load(parts, scene.PixelsPerUnit);
+        Assert.True(sources.Covers(objects));
+
+        // 모든 그림을 원본 스프라이트에서 찾으면 애니메이션 쪽 아틀라스는 쓰지 않고 프리팹·클립이 원본 텍스처를 가리킴
+        var outDir = Path.Combine(dir.Path, "anim");
+        var written = AnimEngineExport.Export(scene, outDir, "hero", AnimEngine.Unity, sources);
+        Assert.False(File.Exists(Path.Combine(outDir, "hero.png")));
+        Assert.DoesNotContain(written, w => Path.GetFileName(w).StartsWith("hero.png", StringComparison.Ordinal));
+        Assert.Contains($"guid: {partsGuid}", File.ReadAllText(Path.Combine(outDir, "hero.prefab")));
+
+        // 원본을 고친 뒤 다시 내보내지 않으면(그림이 다름) 그 프레임은 애니메이션 쪽 아틀라스로
+        objects.Single(o => o.Name == "Head").Frames[0].Set(0, 0, Red);
+        Assert.False(sources.Covers(objects));
+        AnimEngineExport.Export(scene, outDir, "hero", AnimEngine.Unity, sources);
+        Assert.True(File.Exists(Path.Combine(outDir, "hero.png")));
+        Assert.Single(UnityMeta.Read(UnityMeta.GetMetaPath(Path.Combine(outDir, "hero.png"))).Sprites);
+    }
+
+    [Fact]
     public void Unity_WritesAtlasPrefabClipController()
     {
         using var dir = new TempDir();

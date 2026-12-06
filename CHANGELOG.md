@@ -2,10 +2,19 @@
 
 When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This English file is the original; write the same section in Korean in `CHANGELOG.ko.md` with the same heading (`## vX.Y.Z (date)`). Optional `CHANGELOG.<language>.md` files use the same headings. Inside a section, give each change a one-line summary subheading (`### Subheading`) followed directly by two to five short bullet points (`- Sentence`). The release notes and the app's update window read these version sections, preferring the selected UI language and falling back to English.
 
-## 미배포
+## v1.14.167 (2026-12-07)
+
+### Unity export uses the source files' sprites
+- Exporting an animation to Unity no longer packs its own copy of the pictures: the prefab and clips point at the layer sprites the source .chickxel files export. If those are missing or out of date, it asks whether to add a Unity export to the source files (all skins included, with Sprite Libraries when there are skins) and saves it there. Pictures that are not found still go into the animation's own atlas.
+
+### Smooth animation exports
+- GIF, APNG, PNG, MP4 and new-tab exports draw between keys like Smooth playback on the stage (about 50 frames per second). Turn off Draw between keys to get one picture per scene frame. The export window now has the picture settings (scale, smooth edges, draw between keys), and its preview plays the same way.
+
+### Zoom and pan in the previews
+- Scroll over the Draw preview or the Animation preview to zoom around the mouse, and drag with any mouse button to pan. The zoom button then shows Manual; choosing Fit or a multiple re-centers. A click without dragging still opens the large window (left) or the menu (right).
 
 ### Animation preview that always plays
-- A Preview pane above the inspector in the Animation tab always plays, separately from the playback bar: pick which animation it shows, its own FPS, zoom and scene background. Fold it, or show it beside the stage with the split button at the right end of the file tab bar (or in its title bar), splitting the stage in half.
+- A Preview pane above the inspector in the Animation tab always plays, separately from the playback bar: it draws like the stage (same pixels, effects and Smooth setting) and has the same buttons as Draw's preview: play/pause with loop settings, FPS, zoom and background. Pick which animation it shows; scroll over it to zoom and drag to pan (the zoom button then shows Manual, and choosing Fit or a multiple re-centers). With Backdrop on, the preview shows the backdrop picture in the same place as on the stage, with the chosen background color around it. Fold it, or show it beside the stage with the split button at the right end of the file tab bar (or in its title bar), splitting the stage in half.
 
 ## v1.14.166 (2026-12-06)
 

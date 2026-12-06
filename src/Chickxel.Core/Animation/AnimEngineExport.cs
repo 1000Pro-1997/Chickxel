@@ -24,13 +24,18 @@ public static partial class AnimEngineExport
     /// <paramref name="folder"/>에 <c>{name}.*</c>로 쓴다. 쓴 파일 경로(Unity는 <c>.meta</c>까지)를 <see cref="OutputPaths"/> 차례로 돌려준다.
     /// 쓰지 못하면 <see cref="IOException"/>(권한 문제도 IOException으로 감쌈).
     /// </summary>
-    public static IReadOnlyList<string> Export(AnimScene scene, string folder, string name, AnimEngine engine)
+    /// <param name="sources">Unity: 원본 문서가 내보낸 스프라이트 — 그림·피벗이 같은 프레임은 그것을 가리키고, 나머지만 <c>{name}.png</c> 아틀라스에 모은다(모두 찾으면 아틀라스를 쓰지 않음).</param>
+    public static IReadOnlyList<string> Export(AnimScene scene, string folder, string name, AnimEngine engine, AnimSourceSprites? sources = null)
     {
         try
         {
             Directory.CreateDirectory(folder);
             var takes = Takes(scene, name);
-            if (engine == AnimEngine.Unity) ExportUnity(takes, folder, name);
+            if (engine == AnimEngine.Unity)
+            {
+                if (!ExportUnity(takes, folder, name, sources))
+                    return [.. OutputPaths(scene, folder, name, engine).Where(p => !p.StartsWith(Path.Combine(folder, name + PngExtension), StringComparison.OrdinalIgnoreCase))];
+            }
             else ExportGodot(takes, folder, name);
             return OutputPaths(scene, folder, name, engine);
         }

@@ -31,6 +31,12 @@ public class AnimFileExportTests
         var scene = TwoAnimations();
         Assert.Equal(["hero@Walk", "hero@Attack _ heavy"], AnimFileExport.OutputNames(scene, "hero"));
 
+        // 키 사이 이어 그리기(기본): 10 FPS 장면 프레임 하나를 5장으로 — 초당 50장, 걷기 4프레임 = 20장
+        var smooth = AnimFileExport.Render(scene, 0)!;
+        Assert.Equal((20, 20), (smooth.Images.Count, smooth.FrameMs));
+        Assert.Equal(20, AnimFileExport.FrameCount(scene, 0));
+
+        scene.ExportInBetween = false;
         var walk = AnimFileExport.Render(scene, 0)!;
         var attack = AnimFileExport.Render(scene, 1)!;
         Assert.Equal((4, 100), (walk.Images.Count, walk.FrameMs));

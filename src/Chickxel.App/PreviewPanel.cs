@@ -16,11 +16,11 @@ namespace Chickxel.App;
 /// </summary>
 public sealed class PreviewPanel : UserControl, IHelpTargetSource
 {
-    private static readonly string[] Backgrounds = [UiStrings.S_PreviewPanel_Backgrounds_D9726B3169, UiStrings.S_PreviewPanel_Backgrounds_7DB5254C5D, UiStrings.S_PreviewPanel_Backgrounds_E200745781, UiStrings.S_PreviewPanel_Backgrounds_3785BA5E7F, UiStrings.S_PreviewPanel_Backgrounds_9E0985F1EA, UiStrings.S_PreviewPanel_Backgrounds_0814BC3C7C];
-    private static readonly Color?[] PresetColors = [null, Colors.Black, Colors.White, Color.FromRgb(128, 128, 128), Color.FromRgb(60, 140, 70), null];
+    internal static readonly string[] Backgrounds = [UiStrings.S_PreviewPanel_Backgrounds_D9726B3169, UiStrings.S_PreviewPanel_Backgrounds_7DB5254C5D, UiStrings.S_PreviewPanel_Backgrounds_E200745781, UiStrings.S_PreviewPanel_Backgrounds_3785BA5E7F, UiStrings.S_PreviewPanel_Backgrounds_9E0985F1EA, UiStrings.S_PreviewPanel_Backgrounds_0814BC3C7C];
+    internal static readonly Color?[] PresetColors = [null, Colors.Black, Colors.White, Color.FromRgb(128, 128, 128), Color.FromRgb(60, 140, 70), null];
 
     /// <summary>배경 목록 항목: 이름 + 색 견본(null = 체커).</summary>
-    private sealed record BackgroundOption(string Name, Color? Color);
+    internal sealed record BackgroundOption(string Name, Color? Color);
 
     private readonly EditorContext _ctx;
     private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromMilliseconds(15) };
@@ -40,7 +40,7 @@ public sealed class PreviewPanel : UserControl, IHelpTargetSource
     /// <summary>이번 재생에서 다 돈 바퀴 수(<see cref="PreviewLoop.Count"/>).</summary>
     private int _loopsDone;
     private const int DefaultLoopCount = 3;
-    private const int MaxLoopPauseMs = 10000;
+    internal const int MaxLoopPauseMs = 10000;
     private readonly NumericUpDown _fps;
     /// <summary>배경 단추(지금 배경 견본 — 누르면 다음 배경)와 그 옆 아래 화살표(배경 목록) 묶음.</summary>
     private readonly Button _background;
@@ -51,6 +51,8 @@ public sealed class PreviewPanel : UserControl, IHelpTargetSource
     /// <summary>제목 줄 오른쪽 끝 "탭으로 열기" 단추.</summary>
     private readonly Control _tabButton;
     private static readonly int[] ScaleSteps = [0, 1, 2, 4];
+    /// <summary>배율 값: 미리보기 위 휠·끌기로 정한 보기(배율 단추에 '수동').</summary>
+    internal const int ManualScale = -1;
     private int _scale; // 0 = 맞춤
     private Color? _bgColor;
     private Color _customColor = Color.FromRgb(40, 60, 90);
@@ -185,7 +187,7 @@ public sealed class PreviewPanel : UserControl, IHelpTargetSource
         _view.Tip(UiStrings.Preview_ZoomTip);
         _view.PointerReleased += (_, e) =>
         {
-            if (e.InitialPressMouseButton != MouseButton.Left) return;
+            if (e.InitialPressMouseButton != MouseButton.Left || _view.Dragged) return;
             e.Handled = true;
             if (TabOpen) TabRequested?.Invoke(this, EventArgs.Empty);
             else OpenZoom();
@@ -376,19 +378,26 @@ public sealed class PreviewPanel : UserControl, IHelpTargetSource
         return items;
     }
 
-    private static string ScaleLabel(int scale) => scale == 0 ? UiStrings.S_PreviewPanel_SetScale_EBF1B9D1AA : $"{scale}×";
+    internal static string ScaleLabel(int scale) => scale switch
+    {
+        0 => UiStrings.S_PreviewPanel_SetScale_EBF1B9D1AA,
+        ManualScale => UiStrings.Preview_ScaleManual,
+        _ => $"{scale}×",
+    };
 
+    /// <summary>배율을 정한다: 맞춤·배수면 휠·끌기로 바꾼 보기를 버리고 가운데로, 수동이면 그 보기 그대로.</summary>
     private void SetScale(int scale)
     {
         _scale = scale;
         _scaleButton.Content = ScaleLabel(scale);
+        if (scale != ManualScale) _view.ResetZoom();
         Redraw();
     }
 
-    /// <summary>배율 설정값(0 = 맞춤).</summary>
+    /// <summary>배율 설정값(0 = 맞춤 — 수동은 맞춤으로 남김).</summary>
     public int ZoomSetting
     {
-        get => _scale;
+        get => Math.Max(0, _scale);
         set => SetScale(value is 1 or 2 or 4 ? value : 0);
     }
 
@@ -416,7 +425,7 @@ public sealed class PreviewPanel : UserControl, IHelpTargetSource
     }
 
     /// <summary>재생 설정의 반복 방식(기본 = 계속 반복).</summary>
-    private enum PreviewLoop { Forever, Once, Count }
+    internal enum PreviewLoop { Forever, Once, Count }
 
     /// <summary>반복 방식 설정값("forever" · "once" · "count").</summary>
     public string LoopSetting
@@ -443,28 +452,33 @@ public sealed class PreviewPanel : UserControl, IHelpTargetSource
     private void ShowLoopSettings(Control anchor)
         => PopupMenus.Show(anchor, new Flyout { Placement = PlacementMode.BottomEdgeAlignedLeft, Content = LoopSettings() });
 
-    private Control LoopSettings()
+    private Control LoopSettings() => LoopSettingsPanel(_loopMode, _loopCount, _loopPauseMs, m => _loopMode = m, c => _loopCount = c, p => _loopPauseMs = p);
+
+    /// <summary>재생 설정 풍선 내용(반복 방식·횟수, 끝에서 쉬기) — 그리기·애니메이션 미리보기가 함께 씀. 바꾸면 바로 알림.</summary>
+    internal static Control LoopSettingsPanel(PreviewLoop mode, int loops, int pauseMs, Action<PreviewLoop> setMode, Action<int> setCount, Action<int> setPause)
     {
-        var count = Ui.Num(2, 99, _loopCount, 54);
-        var pause = Ui.Num(0, MaxLoopPauseMs, _loopPauseMs, 72, increment: 100);
+        var current = mode;
+        var count = Ui.Num(2, 99, loops, 54);
+        var pause = Ui.Num(0, MaxLoopPauseMs, pauseMs, 72, increment: 100);
         void Sync()
         {
-            count.IsEnabled = _loopMode == PreviewLoop.Count;
-            pause.IsEnabled = _loopMode != PreviewLoop.Once;
+            count.IsEnabled = current == PreviewLoop.Count;
+            pause.IsEnabled = current != PreviewLoop.Once;
         }
-        RadioButton Mode(string text, PreviewLoop mode)
+        RadioButton Mode(string text, PreviewLoop value)
         {
-            var radio = new RadioButton { Content = text, GroupName = "preview-loop", IsChecked = _loopMode == mode, Foreground = AppTheme.TextBrush };
+            var radio = new RadioButton { Content = text, GroupName = "preview-loop", IsChecked = current == value, Foreground = AppTheme.TextBrush };
             radio.IsCheckedChanged += (_, _) =>
             {
                 if (radio.IsChecked != true) return;
-                _loopMode = mode;
+                current = value;
+                setMode(value);
                 Sync();
             };
             return radio;
         }
-        count.ValueChanged += (_, _) => _loopCount = Math.Clamp((int)count.NumValue(), 2, 99);
-        pause.ValueChanged += (_, _) => _loopPauseMs = Math.Clamp((int)pause.NumValue(), 0, MaxLoopPauseMs);
+        count.ValueChanged += (_, _) => setCount(Math.Clamp((int)count.NumValue(), 2, 99));
+        pause.ValueChanged += (_, _) => setPause(Math.Clamp((int)pause.NumValue(), 0, MaxLoopPauseMs));
         var repeat = Ui.Group(UiStrings.Preview_Loop_Repeat, Ui.Stack(
             Mode(UiStrings.Preview_Loop_Forever, PreviewLoop.Forever),
             Ui.Row(Mode(UiStrings.Preview_Loop_Once, PreviewLoop.Once), Ui.InfoBadge(UiStrings.Preview_Loop_OnceTip)),
@@ -476,7 +490,10 @@ public sealed class PreviewPanel : UserControl, IHelpTargetSource
     }
 
     /// <summary>배경 목록 항목 <paramref name="i"/>(마지막 = 지금 사용자 색).</summary>
-    private BackgroundOption BackgroundAt(int i) => new(Backgrounds[i], i == Backgrounds.Length - 1 ? _customColor : PresetColors[i]);
+    private BackgroundOption BackgroundAt(int i) => BackgroundAt(i, _customColor);
+
+    /// <summary>배경 목록 항목 <paramref name="i"/>(마지막 = <paramref name="custom"/> 사용자 색).</summary>
+    internal static BackgroundOption BackgroundAt(int i, Color custom) => new(Backgrounds[i], i == Backgrounds.Length - 1 ? custom : PresetColors[i]);
 
     /// <summary>배경을 <paramref name="i"/>번으로 바꾼다. 사용자 색을 목록에서 고르면(<paramref name="pickCustom"/>) 색 고르기 창을 먼저 연다(취소면 지금 사용자 색).</summary>
     private void SetBackground(int i, bool pickCustom)
@@ -506,14 +523,14 @@ public sealed class PreviewPanel : UserControl, IHelpTargetSource
     }
 
     /// <summary>둥근 색 견본 + 이름(배경 목록 항목).</summary>
-    private static Control SwatchRow(BackgroundOption? o) => new StackPanel
+    internal static Control SwatchRow(BackgroundOption? o) => new StackPanel
     {
         Orientation = Orientation.Horizontal,
         Spacing = 6,
         Children = { Swatch(o), new TextBlock { Text = o?.Name ?? "", VerticalAlignment = VerticalAlignment.Center } },
     };
 
-    private static Control Swatch(BackgroundOption? o)
+    internal static Control Swatch(BackgroundOption? o)
     {
         return new Border
         {
@@ -870,6 +887,7 @@ public sealed class PreviewPanel : UserControl, IHelpTargetSource
             _owner = owner;
             _fit = fit;
             ClipToBounds = true;
+            AddHandler(ContextRequestedEvent, SkipMenuAfterDrag, Avalonia.Interactivity.RoutingStrategies.Tunnel);
         }
 
         /// <summary>창에 맞춤으로 되돌린다.</summary>
@@ -880,39 +898,59 @@ public sealed class PreviewPanel : UserControl, IHelpTargetSource
             InvalidateVisual();
         }
 
+        /// <summary>마지막 누르기가 끌기였는지(놓을 때 누르기 동작 — 크게 보기 창·우클릭 메뉴 — 을 하지 않음).</summary>
+        public bool Dragged { get; private set; }
+
+        /// <summary>끌기로 보는 거리(이만큼 움직여야 옮기기 — 그보다 짧으면 누르기).</summary>
+        private const double DragSlop = 3;
+        private Avalonia.Point _pressAt;
+
+        /// <summary>보이는 그림 비트맵(없으면 null).</summary>
+        private Avalonia.Media.Imaging.Bitmap? Shown()
+            => _owner._ctx.FrameView(Math.Clamp(_owner.ShownFrame, 0, Math.Max(0, _owner._ctx.FrameCount - 1))).Bitmap;
+
+        /// <summary>휠·끌기로 보기를 바꾸기 시작: 미리보기 칸이면 배율을 '수동'으로(크게 보기 창·탭은 늘 받음).</summary>
+        private void BeginManual()
+        {
+            if (!_fit && _owner._scale != ManualScale) _owner.SetScale(ManualScale);
+        }
+
         protected override void OnPointerWheelChanged(PointerWheelEventArgs e)
         {
             base.OnPointerWheelChanged(e);
-            if (!_fit || e.Delta.Y == 0 || _shown.Width <= 0 || _owner._ctx.FrameView(Math.Clamp(_owner.ShownFrame, 0, Math.Max(0, _owner._ctx.FrameCount - 1))).Bitmap is not { } bmp)
-                return;
+            if (e.Delta.Y == 0 || _shown.Width <= 0 || Shown() is not { } bmp) return;
             double current = _zoom > 0 ? _zoom : _shown.Width / bmp.PixelSize.Width;
             double next = ImageUtil.ZoomWheelStep(current, e.Delta.Y > 0, MaxZoom);
-            if (next == current) { e.Handled = true; return; }
+            e.Handled = true;
+            if (next == current) return;
             // 포인터 아래 그림 자리가 그대로 있도록 옮긴다
             var p = e.GetPosition(this);
             double u = (p.X - _shown.X) / current, v = (p.Y - _shown.Y) / current;
             var area = Area(new Rect(Bounds.Size));
             double w = bmp.PixelSize.Width * next, h = bmp.PixelSize.Height * next;
             var centered = new Avalonia.Point(Math.Floor(area.X + (area.Width - w) / 2), Math.Floor(area.Y + (area.Height - h) / 2));
+            BeginManual();
             _pan = new Vector(Math.Round(p.X - u * next - centered.X), Math.Round(p.Y - v * next - centered.Y));
             _zoom = next;
             InvalidateVisual();
-            e.Handled = true;
         }
 
+        /// <summary>왼쪽·오른쪽·가운데 어느 단추로 끌어도 옮긴다. 크게 보기 창·탭에서 왼쪽 두 번 누르기 = 다시 맞춤.</summary>
         protected override void OnPointerPressed(PointerPressedEventArgs e)
         {
             base.OnPointerPressed(e);
-            if (!_fit || !e.GetCurrentPoint(this).Properties.IsLeftButtonPressed) return;
-            if (e.ClickCount == 2)
+            var props = e.GetCurrentPoint(this).Properties;
+            if (!props.IsLeftButtonPressed && !props.IsRightButtonPressed && !props.IsMiddleButtonPressed) return;
+            if (_fit && props.IsLeftButtonPressed && e.ClickCount == 2)
             {
                 ResetZoom();
                 e.Handled = true;
                 return;
             }
-            _drag = e.GetPosition(this);
+            Dragged = false;
+            _pressAt = e.GetPosition(this);
+            _drag = _pressAt;
             e.Pointer.Capture(this);
-            e.Handled = true;
         }
 
         protected override void OnPointerMoved(PointerEventArgs e)
@@ -920,12 +958,18 @@ public sealed class PreviewPanel : UserControl, IHelpTargetSource
             base.OnPointerMoved(e);
             if (_drag is not { } from) return;
             var p = e.GetPosition(this);
+            if (!Dragged)
+            {
+                if (Math.Abs(p.X - _pressAt.X) < DragSlop && Math.Abs(p.Y - _pressAt.Y) < DragSlop) return;
+                Dragged = true;
+            }
             if (_zoom == 0)
             {
-                // 맞춤 상태에서 끌면 지금 배율로 고정해 옮긴다
-                if (_owner._ctx.FrameView(Math.Clamp(_owner.ShownFrame, 0, Math.Max(0, _owner._ctx.FrameCount - 1))).Bitmap is not { } bmp || _shown.Width <= 0) return;
+                // 맞춤·배수 상태에서 끌면 지금 배율로 고정해 옮긴다
+                if (Shown() is not { } bmp || _shown.Width <= 0) return;
                 _zoom = Math.Max(0.05, _shown.Width / bmp.PixelSize.Width);
             }
+            BeginManual();
             _pan += p - from;
             _drag = p;
             InvalidateVisual();
@@ -937,6 +981,12 @@ public sealed class PreviewPanel : UserControl, IHelpTargetSource
             if (_drag is null) return;
             _drag = null;
             e.Pointer.Capture(null);
+        }
+
+        /// <summary>오른쪽 단추로 끌었으면 놓을 때 메뉴를 열지 않는다(우클릭 메뉴는 PopupMenus.Attach가 이 뒤에 받음).</summary>
+        private void SkipMenuAfterDrag(object? sender, ContextRequestedEventArgs e)
+        {
+            if (Dragged) e.Handled = true;
         }
 
         /// <summary>그림을 놓는 자리(아래 프레임 글자 줄을 뺀 영역).</summary>
@@ -959,9 +1009,9 @@ public sealed class PreviewPanel : UserControl, IHelpTargetSource
             if (view.Bitmap is not { } bmp) return;
             var src = new Rectangle(0, 0, bmp.PixelSize.Width, bmp.PixelSize.Height);
             Rect shown;
-            if (_fit && _zoom > 0)
+            if (_zoom > 0 && (_fit || _owner._scale == ManualScale))
             {
-                // 크게 보기 창에서 휠로 고른 배율: 가운데 + 옮긴 만큼
+                // 휠로 고른 배율(크게 보기 창·탭, 미리보기 칸의 수동): 가운데 + 옮긴 만큼
                 double w = src.Width * _zoom, h = src.Height * _zoom;
                 shown = new Rect(Math.Floor(area.X + (area.Width - w) / 2) + _pan.X, Math.Floor(area.Y + (area.Height - h) / 2) + _pan.Y, w, h);
                 using (ImageUtil.Pixelated(g))

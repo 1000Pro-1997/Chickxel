@@ -33,6 +33,11 @@ internal sealed class AnimationExportDialog : DialogBase
     private readonly StackPanel _actions = new() { Spacing = 2 };
     private readonly Control _actionsGroup;
     private readonly CheckBox _allActions = Ui.Check(UiStrings.Anim_ExportAllActions, true);
+    /// <summary>그림 파일의 모습(장면 설정 — 인스펙터 '그림으로 만들기'와 같은 값): 배율, 가장자리 부드럽게, 키 사이 이어 그리기. 엔진은 숨김.</summary>
+    private readonly NumericUpDown _scale = Ui.Num(1, 32, 1, 60).Presets(1, 2, 4, 8, 16).Unit("×").Tip(UiStrings.Anim_ExportScaleTip);
+    private readonly CheckBox _smoothEdges = Ui.Check(UiStrings.Anim_ExportSmooth, false).Tip(UiStrings.Anim_ExportSmoothTip);
+    private readonly CheckBox _inBetween = Ui.Check(UiStrings.Anim_ExportInBetween, true).Tip(UiStrings.Anim_ExportInBetweenTip);
+    private readonly Control _lookGroup;
     private readonly TextBlock _result = new() { Foreground = AppTheme.DimTextBrush, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis, MaxWidth = 620 };
     private readonly FramePlayer _preview = new() { MinWidth = 320, MinHeight = 300 };
     private int _selected;
@@ -92,7 +97,12 @@ internal sealed class AnimationExportDialog : DialogBase
             Edit(() => e.Actions = _allActions.On() ? null : [.. scene.Actions.Select(a => a.Name)]);
         };
         _actionsGroup = Ui.Group(UiStrings.Anim_FileExportActions, Ui.Stack(_allActions, _actions));
-        var middle = Ui.ScrollHost(Ui.Stack(formatGroup, _actionsGroup));
+        _scale.HorizontalAlignment = HorizontalAlignment.Left;
+        _scale.ValueChanged += (_, _) => { if (!_syncing) Edit(() => _editor.Scene.ExportScale = (int)_scale.NumValue()); };
+        _smoothEdges.IsCheckedChanged += (_, _) => { if (!_syncing) Edit(() => _editor.Scene.ExportSmooth = _smoothEdges.On()); };
+        _inBetween.IsCheckedChanged += (_, _) => { if (!_syncing) Edit(() => _editor.Scene.ExportInBetween = _inBetween.On()); };
+        _lookGroup = Ui.Group(UiStrings.Anim_FileExportLook, Ui.Stack(Line(UiStrings.Anim_ExportScale, _scale, new Control()), _smoothEdges, _inBetween));
+        var middle = Ui.ScrollHost(Ui.Stack(formatGroup, _actionsGroup, _lookGroup));
 
         // ── 목록 | 가운데 | 나눔줄 | 미리보기 ──
         var columns = new Grid
@@ -303,6 +313,10 @@ internal sealed class AnimationExportDialog : DialogBase
 
         // 애니메이션: 엔진은 늘 모두라 숨김, 하나뿐이면 고를 것이 없음
         _actionsGroup.IsVisible = e is { IsEngine: false } && scene.Actions.Count > 1;
+        _lookGroup.IsVisible = e is { IsEngine: false };
+        _scale.Value = scene.ExportScale;
+        _smoothEdges.IsChecked = scene.ExportSmooth;
+        _inBetween.IsChecked = scene.ExportInBetween;
         _allActions.IsChecked = e?.Actions is null;
         _actions.Children.Clear();
         if (e is { IsEngine: false })

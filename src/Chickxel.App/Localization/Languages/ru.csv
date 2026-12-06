@@ -556,10 +556,20 @@ UiStrings.Anim_PreviewCurrent,"Текущая анимация","Current animati
 UiStrings.Anim_PreviewActionTip,"Анимация для предпросмотра (отдельно от панели воспроизведения). Первый пункт следует за анимацией, выбранной на панели воспроизведения.","Animation to preview (separate from the playback bar). The first entry follows the animation chosen in the playback bar."
 UiStrings.Anim_PreviewSceneFps,"0 (FPS сцены)","0 (scene FPS)"
 UiStrings.Anim_PreviewFpsTip,"FPS предпросмотра (0 = FPS сцены). Предпросмотр воспроизводится всегда.","Preview FPS (0 = scene FPS). The preview always plays."
-UiStrings.Anim_PreviewSceneBack,"Фон сцены","Scene background"
-UiStrings.Anim_PreviewSceneBackTip,"Вкл.: на цвете фона сцены. Выкл.: на шахматке прозрачности.","On: shown on the scene background color. Off: on the transparency checkerboard."
 UiStrings.Anim_PreviewDockTip,"Показать предпросмотр рядом со сценой, разделив её пополам / вернуть над инспектором","Show the preview beside the stage, splitting it in half / put it back above the inspector"
 UiStrings.Anim_PreviewEmpty,"Нечего показать","Nothing to show"
+UiStrings.Preview_ScaleManual,Вручную,Manual
+UiStrings.Anim_PreviewScaleTip,"Масштаб: щелчок переключает Вписать → 1× → 2× → 4×, правый щелчок — список. Над предпросмотром колесо = масштаб, перетаскивание = сдвиг (появится «Вручную»; выбор «Вписать» или кратного масштаба снова центрирует).","Zoom: click to step through Fit → 1× → 2× → 4×, right-click for the list. Over the preview, wheel = zoom and drag = pan (shown as Manual; choosing Fit or a multiple again re-centers)."
+UiStrings.Anim_ExportInBetween,"Рисовать между ключами","Draw between keys"
+UiStrings.Anim_ExportInBetweenTip,"Как плавное воспроизведение на сцене: добавляет кадры между кадрами сцены, чтобы результат двигался плавно, около 50 кадров в секунду (GIF, APNG, PNG, MP4, новая вкладка). Выкл.: одно изображение на кадр сцены.","Like Smooth playback on the stage, adds frames between scene frames so the result moves smoothly at about 50 frames per second (GIF, APNG, PNG, MP4, new tab). Off: one picture per scene frame."
+UiStrings.Anim_FileExportLook,Изображение,Picture
+UiStrings.Anim_UnitySourceAsk,"При экспорте в Unity изображения берутся из спрайтов, которые экспортируют исходные файлы. Добавить экспорт Unity в исходные файлы ({0}) (или экспортировать заново, если он уже есть)?
+
+Да: каждый исходный файл экспортирует спрайты своих слоёв (все скины) в эту папку, и экспорт сохраняется в исходном файле.
+Нет: используются только спрайты, найденные в исходниках; остальное собирается в собственный атлас анимации.","When exporting to Unity, the pictures come from the sprites the source files export. Add a Unity export to the source files ({0}) (or export again if they already have one)?
+
+Yes: each source file exports its layer sprites (all skins included) to this folder, and the export is saved in the source file.
+No: only sprites found in the sources are used; the rest are gathered into the animation's own atlas."
 UiStrings.Anim_Rename,Переименовать,Rename
 UiStrings.Anim_Save,Сохранить…,Save…
 UiStrings.Anim_SaveAs,Сохранить как…,Save as…
@@ -2832,7 +2842,7 @@ UiStrings.Preview_SaveFailed,"Не удалось сохранить кадр.
 UiStrings.Preview_SaveFrame_Title,Сохранить кадр в PNG,Save frame as PNG
 UiStrings.Preview_Saved,Сохранено: {0} ({1}×{2}),Saved {0} ({1}×{2})
 UiStrings.Preview_ScaleMenuTip,Список масштабов (как правый клик по кнопке),Zoom list (same as right-clicking the button)
-UiStrings.Preview_ZoomTip,"Клик открывает большое окно предпросмотра (изображение масштабируется с окном, Space — воспроизведение/пауза, Esc — закрыть). Правый клик: копировать и сохранить","Click to open a large preview window (resize it to scale the picture, Space = play/pause, Esc = close). Right-click: copy and save"
+UiStrings.Preview_ZoomTip,"Клик открывает большое окно предпросмотра (изображение масштабируется с окном, Space — воспроизведение/пауза, Esc — закрыть). Правый клик: копировать и сохранить Колесо = масштаб, перетаскивание любой кнопкой = сдвиг (масштаб станет «Вручную»; выберите «Вписать» или кратный масштаб, чтобы вернуть в центр).","Click to open a large preview window (resize it to scale the picture, Space = play/pause, Esc = close). Right-click: copy and save Wheel = zoom, drag with any mouse button = pan (zoom shows Manual; choose Fit or a multiple to re-center)."
 UiStrings.Preview_ZoomTitle,Предпросмотр (крупно),Preview (large)
 UiStrings.Project_FileType,Проект Chickxel,Chickxel Project
 UiStrings.PublishLanguages_BaseHint,"Показывается тем, кто смотрит на языке без собственного названия и описания.",Shown to people viewing in a language that has no name or description of its own.

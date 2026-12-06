@@ -560,10 +560,20 @@ UiStrings.Anim_PreviewCurrent,"Animación actual","Current animation"
 UiStrings.Anim_PreviewActionTip,"Animación que se previsualiza (aparte de la barra de reproducción). La primera opción sigue la animación elegida en la barra de reproducción.","Animation to preview (separate from the playback bar). The first entry follows the animation chosen in the playback bar."
 UiStrings.Anim_PreviewSceneFps,"0 (FPS de la escena)","0 (scene FPS)"
 UiStrings.Anim_PreviewFpsTip,"FPS de la vista previa (0 = FPS de la escena). La vista previa siempre se reproduce.","Preview FPS (0 = scene FPS). The preview always plays."
-UiStrings.Anim_PreviewSceneBack,"Fondo de escena","Scene background"
-UiStrings.Anim_PreviewSceneBackTip,"Activado: sobre el color de fondo de la escena. Desactivado: sobre el damero de transparencia.","On: shown on the scene background color. Off: on the transparency checkerboard."
 UiStrings.Anim_PreviewDockTip,"Mostrar la vista previa junto al escenario, dividiéndolo a la mitad / devolverla encima del inspector","Show the preview beside the stage, splitting it in half / put it back above the inspector"
 UiStrings.Anim_PreviewEmpty,"Nada que mostrar","Nothing to show"
+UiStrings.Preview_ScaleManual,Manual,Manual
+UiStrings.Anim_PreviewScaleTip,"Zoom: haz clic para pasar por Ajustar → 1× → 2× → 4×; clic derecho para la lista. Sobre la vista previa, rueda = zoom y arrastrar = desplazar (aparece Manual; al volver a elegir Ajustar o un múltiplo se centra).","Zoom: click to step through Fit → 1× → 2× → 4×, right-click for the list. Over the preview, wheel = zoom and drag = pan (shown as Manual; choosing Fit or a multiple again re-centers)."
+UiStrings.Anim_ExportInBetween,"Dibujar entre claves","Draw between keys"
+UiStrings.Anim_ExportInBetweenTip,"Como la reproducción suave del escenario: añade fotogramas entre los de la escena para que el resultado se mueva con fluidez a unos 50 fotogramas por segundo (GIF, APNG, PNG, MP4, pestaña nueva). Desactivado: una imagen por fotograma de la escena.","Like Smooth playback on the stage, adds frames between scene frames so the result moves smoothly at about 50 frames per second (GIF, APNG, PNG, MP4, new tab). Off: one picture per scene frame."
+UiStrings.Anim_FileExportLook,Imagen,Picture
+UiStrings.Anim_UnitySourceAsk,"Al exportar a Unity, las imágenes salen de los sprites que exportan los archivos de origen. ¿Añadir una exportación de Unity a los archivos de origen ({0}) (o volver a exportar si ya la tienen)?
+
+Sí: cada archivo de origen exporta los sprites de sus capas (con todas las skins) a esta carpeta y la exportación se guarda en el archivo de origen.
+No: solo se usan los sprites encontrados en los orígenes; el resto se reúne en el atlas propio de la animación.","When exporting to Unity, the pictures come from the sprites the source files export. Add a Unity export to the source files ({0}) (or export again if they already have one)?
+
+Yes: each source file exports its layer sprites (all skins included) to this folder, and the export is saved in the source file.
+No: only sprites found in the sources are used; the rest are gathered into the animation's own atlas."
 UiStrings.Anim_Rename,Renombrar,Rename
 UiStrings.Anim_Save,Guardar…,Save…
 UiStrings.Anim_SaveAs,Guardar como…,Save as…
@@ -2878,7 +2888,7 @@ UiStrings.Preview_SaveFailed,"No se pudo guardar el frame.
 UiStrings.Preview_SaveFrame_Title,Guardar frame como PNG,Save frame as PNG
 UiStrings.Preview_Saved,Guardado: {0} ({1}×{2}),Saved {0} ({1}×{2})
 UiStrings.Preview_ScaleMenuTip,Lista de zoom (igual que clic derecho en el botón),Zoom list (same as right-clicking the button)
-UiStrings.Preview_ZoomTip,"Haz clic para abrir una ventana de vista previa grande (redimensiónala para escalar la imagen; Space = reproducir/pausar, Esc = cerrar). Clic derecho: copiar y guardar","Click to open a large preview window (resize it to scale the picture, Space = play/pause, Esc = close). Right-click: copy and save"
+UiStrings.Preview_ZoomTip,"Haz clic para abrir una ventana de vista previa grande (redimensiónala para escalar la imagen; Space = reproducir/pausar, Esc = cerrar). Clic derecho: copiar y guardar Rueda = zoom, arrastrar con cualquier botón = desplazar (el zoom muestra Manual; elige Ajustar o un múltiplo para centrar).","Click to open a large preview window (resize it to scale the picture, Space = play/pause, Esc = close). Right-click: copy and save Wheel = zoom, drag with any mouse button = pan (zoom shows Manual; choose Fit or a multiple to re-center)."
 UiStrings.Preview_ZoomTitle,Vista previa (grande),Preview (large)
 UiStrings.Project_FileType,Proyecto de Chickxel,Chickxel Project
 UiStrings.PublishLanguages_BaseHint,Se muestra a quienes ven en un idioma sin nombre ni descripción propios.,Shown to people viewing in a language that has no name or description of its own.

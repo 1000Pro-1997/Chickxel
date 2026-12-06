@@ -72,28 +72,19 @@ internal sealed partial class AnimationEditor
     {
         error = null;
         var scene = _scene.Clone();
-        if (scene.Objects.Count == 0 || AnimRenderer.ContentBounds(scene, snap: true) is not { } area)
+        if (scene.Objects.Count == 0 || AnimFileExport.Area(scene, scene.ActiveAction, out bool tooLarge) is null)
         {
             error = Localization.UiStrings.Anim_ExportEmpty;
             return null;
         }
-        int scale = scene.ExportScale, w = area.Width * scale, h = area.Height * scale;
-        if (w > PixelImage.MaxSize || h > PixelImage.MaxSize)
+        if (tooLarge || AnimFileExport.Render(scene, scene.ActiveAction) is not { } frames)
         {
             error = string.Format(System.Globalization.CultureInfo.CurrentCulture, Localization.UiStrings.Anim_ExportTooLarge, PixelImage.MaxSize);
             return null;
         }
-        var view = AnimView.Of(area, scale);
-        var frames = new List<PixelImage>(scene.Length);
-        for (int f = 0; f < scene.Length; f++)
-        {
-            var image = new PixelImage(w, h);
-            AnimRenderer.Render(scene, f, image, view, scene.ExportSmooth ? 3 : 1, snap: true);
-            frames.Add(image);
-        }
-        int ms = (int)Math.Round(1000.0 / scene.Fps);
         var name = _path is null ? Localization.UiStrings.Anim_Title : Path.GetFileNameWithoutExtension(_path);
-        _openAsDocument(frames, [.. Enumerable.Repeat(Math.Max(1, ms), frames.Count)], name);
-        return (frames.Count, w, h);
+        _openAsDocument(frames.Images, [.. Enumerable.Repeat(frames.FrameMs, frames.Images.Count)], name);
+        return (frames.Images.Count, frames.Images[0].Width, frames.Images[0].Height);
     }
+
 }

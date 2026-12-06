@@ -556,10 +556,20 @@ UiStrings.Anim_PreviewCurrent,当前动画,"Current animation"
 UiStrings.Anim_PreviewActionTip,要预览的动画（与播放栏分开）。第一项跟随播放栏中选择的动画。,"Animation to preview (separate from the playback bar). The first entry follows the animation chosen in the playback bar."
 UiStrings.Anim_PreviewSceneFps,"0（场景 FPS）","0 (scene FPS)"
 UiStrings.Anim_PreviewFpsTip,"预览 FPS（0 = 场景 FPS）。预览始终播放。","Preview FPS (0 = scene FPS). The preview always plays."
-UiStrings.Anim_PreviewSceneBack,场景背景,"Scene background"
-UiStrings.Anim_PreviewSceneBackTip,开启：显示在场景背景色上。关闭：显示在透明棋盘格上。,"On: shown on the scene background color. Off: on the transparency checkerboard."
 UiStrings.Anim_PreviewDockTip,"在舞台旁边分成两半显示预览 / 放回检查器上方","Show the preview beside the stage, splitting it in half / put it back above the inspector"
 UiStrings.Anim_PreviewEmpty,没有可显示的图,"Nothing to show"
+UiStrings.Preview_ScaleManual,手动,Manual
+UiStrings.Anim_PreviewScaleTip,"缩放：点击依次切换 适合 → 1× → 2× → 4×，右键打开列表。在预览上滚轮 = 缩放，拖动 = 平移（显示为手动；重新选择适合或倍数会回到中心）。","Zoom: click to step through Fit → 1× → 2× → 4×, right-click for the list. Over the preview, wheel = zoom and drag = pan (shown as Manual; choosing Fit or a multiple again re-centers)."
+UiStrings.Anim_ExportInBetween,在关键帧之间补帧,"Draw between keys"
+UiStrings.Anim_ExportInBetweenTip,"像舞台上的平滑播放一样，在场景帧之间补帧，让结果以约每秒 50 帧平滑运动（GIF、APNG、PNG、MP4、新标签页）。关闭：每个场景帧一张图。","Like Smooth playback on the stage, adds frames between scene frames so the result moves smoothly at about 50 frames per second (GIF, APNG, PNG, MP4, new tab). Off: one picture per scene frame."
+UiStrings.Anim_FileExportLook,图像,Picture
+UiStrings.Anim_UnitySourceAsk,"导出到 Unity 时，图像使用源文件导出的精灵。要给源文件（{0}）添加 Unity 导出吗（已有则重新导出）？
+
+是：每个源文件把图层精灵（包括所有皮肤）导出到此文件夹，并把该导出保存到源文件中。
+否：只使用在源文件中找到的精灵，其余的汇集到动画自己的图集中。","When exporting to Unity, the pictures come from the sprites the source files export. Add a Unity export to the source files ({0}) (or export again if they already have one)?
+
+Yes: each source file exports its layer sprites (all skins included) to this folder, and the export is saved in the source file.
+No: only sprites found in the sources are used; the rest are gathered into the animation's own atlas."
 UiStrings.Anim_Rename,重命名,Rename
 UiStrings.Anim_Save,保存…,Save…
 UiStrings.Anim_SaveAs,另存为…,Save as…
@@ -2832,7 +2842,7 @@ UiStrings.Preview_SaveFailed,"无法保存帧。
 UiStrings.Preview_SaveFrame_Title,将帧保存为 PNG,Save frame as PNG
 UiStrings.Preview_Saved,已保存 {0}（{1}×{2}）,Saved {0} ({1}×{2})
 UiStrings.Preview_ScaleMenuTip,缩放列表（与右键单击按钮相同）,Zoom list (same as right-clicking the button)
-UiStrings.Preview_ZoomTip,单击打开大预览窗口（调整窗口大小可缩放画面，Space = 播放/暂停，Esc = 关闭）。右键单击：复制和保存,"Click to open a large preview window (resize it to scale the picture, Space = play/pause, Esc = close). Right-click: copy and save"
+UiStrings.Preview_ZoomTip,"单击打开大预览窗口（调整窗口大小可缩放画面，Space = 播放/暂停，Esc = 关闭）。右键单击：复制和保存 滚轮 = 缩放，用任意鼠标键拖动 = 平移（缩放显示为手动；选择适合或倍数即回到中心）。","Click to open a large preview window (resize it to scale the picture, Space = play/pause, Esc = close). Right-click: copy and save Wheel = zoom, drag with any mouse button = pan (zoom shows Manual; choose Fit or a multiple to re-center)."
 UiStrings.Preview_ZoomTitle,预览（大）,Preview (large)
 UiStrings.Project_FileType,Chickxel 项目,Chickxel Project
 UiStrings.PublishLanguages_BaseHint,向使用未单独填写名称或描述的语言的用户显示。,Shown to people viewing in a language that has no name or description of its own.

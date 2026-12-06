@@ -2170,7 +2170,7 @@ Move Chickxel.app to the Applications folder or similar and relaunch it to use a
   <data name="Preview_Saved" xml:space="preserve"><value>Saved {0} ({1}×{2})</value></data>
   <data name="Preview_SaveFailed" xml:space="preserve"><value>Couldn't save the frame.&#10;{0}</value></data>
   <data name="Preview_ZoomTitle" xml:space="preserve"><value>Preview (large)</value></data>
-  <data name="Preview_ZoomTip" xml:space="preserve"><value>Click to open a large preview window (resize it to scale the picture, Space = play/pause, Esc = close). Right-click: copy and save</value></data>
+  <data name="Preview_ZoomTip" xml:space="preserve"><value>Click to open a large preview window (resize it to scale the picture, Space = play/pause, Esc = close). Right-click: copy and save Wheel = zoom, drag with any mouse button = pan (zoom shows Manual; choose Fit or a multiple to re-center).</value></data>
   <data name="Preview_OpenTabTip" xml:space="preserve"><value>Open as a tab: show the preview in a tab on the right side (splits the view if needed; only one preview tab)</value></data>
   <data name="Preview_CollapseTip" xml:space="preserve"><value>Collapse preview</value></data>
   <data name="Preview_ExpandTip" xml:space="preserve"><value>Expand preview</value></data>
@@ -3934,10 +3934,17 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="Anim_PreviewActionTip" xml:space="preserve"><value>Animation to preview (separate from the playback bar). The first entry follows the animation chosen in the playback bar.</value></data>
   <data name="Anim_PreviewSceneFps" xml:space="preserve"><value>0 (scene FPS)</value></data>
   <data name="Anim_PreviewFpsTip" xml:space="preserve"><value>Preview FPS (0 = scene FPS). The preview always plays.</value></data>
-  <data name="Anim_PreviewSceneBack" xml:space="preserve"><value>Scene background</value></data>
-  <data name="Anim_PreviewSceneBackTip" xml:space="preserve"><value>On: shown on the scene background color. Off: on the transparency checkerboard.</value></data>
   <data name="Anim_PreviewDockTip" xml:space="preserve"><value>Show the preview beside the stage, splitting it in half / put it back above the inspector</value></data>
   <data name="Anim_PreviewEmpty" xml:space="preserve"><value>Nothing to show</value></data>
+  <data name="Preview_ScaleManual" xml:space="preserve"><value>Manual</value></data>
+  <data name="Anim_PreviewScaleTip" xml:space="preserve"><value>Zoom: click to step through Fit → 1× → 2× → 4×, right-click for the list. Over the preview, wheel = zoom and drag = pan (shown as Manual; choosing Fit or a multiple again re-centers).</value></data>
+  <data name="Anim_ExportInBetween" xml:space="preserve"><value>Draw between keys</value></data>
+  <data name="Anim_ExportInBetweenTip" xml:space="preserve"><value>Like Smooth playback on the stage, adds frames between scene frames so the result moves smoothly at about 50 frames per second (GIF, APNG, PNG, MP4, new tab). Off: one picture per scene frame.</value></data>
+  <data name="Anim_FileExportLook" xml:space="preserve"><value>Picture</value></data>
+  <data name="Anim_UnitySourceAsk" xml:space="preserve"><value>When exporting to Unity, the pictures come from the sprites the source files export. Add a Unity export to the source files ({0}) (or export again if they already have one)?
+
+Yes: each source file exports its layer sprites (all skins included) to this folder, and the export is saved in the source file.
+No: only sprites found in the sources are used; the rest are gathered into the animation's own atlas.</value></data>
   <data name="Anim_Rename" xml:space="preserve"><value>Rename</value></data>
   <data name="Anim_Unparent" xml:space="preserve"><value>Unparent</value></data>
   <data name="Anim_Visible" xml:space="preserve"><value>Visible</value></data>

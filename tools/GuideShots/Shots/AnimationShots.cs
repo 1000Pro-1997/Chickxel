@@ -26,13 +26,16 @@ internal static class AnimationShots
     /// <summary>
     /// 예시 문서를 열고 애니메이션 탭을 연 뒤 그 문서를 레이어 그대로 넣고 키를 둔다. 고른 오브젝트 = <paramref name="select"/>, 프레임 = <paramref name="frame"/>.
     /// <paramref name="files"/> = 왼쪽 가져오기 칸을 펼칠지(끄면 가운데 칸이 넓어져 재생 줄이 한 줄에 들어감).
+    /// <paramref name="preview"/> = 인스펙터 위 미리보기 칸을 펼칠지(끄면 제목 줄만 남아 인스펙터가 길어짐).
     /// </summary>
-    private static (MainForm Main, Window Ed, AnimScene Scene) Open(ShotKit k, string? select = "Weapon", int frame = 10, Action? settings = null, int height = 900, bool files = true, int timeline = 0)
+    private static (MainForm Main, Window Ed, AnimScene Scene) Open(ShotKit k, string? select = "Weapon", int frame = 10, Action? settings = null, int height = 900, bool files = true, int timeline = 0, bool preview = true)
     {
         var path = PartsSample.Build(k);
         App.Settings.FilesVisible = true;
         App.Settings.AnimFilesVisible = files;
         App.Settings.AnimEffectsVisible = false;
+        App.Settings.AnimPreviewInStage = false;
+        App.Settings.AnimPreviewFolded = !preview;
         settings?.Invoke();
         var main = k.Main(path, k.WorkDir, 1600, height);
         ShotKit.Call(main, "OpenWorkspace", Workspace);
@@ -109,14 +112,14 @@ internal static class AnimationShots
 
     /// <summary>
     /// 애니메이션 탭 전체: ① 탭 ② 가져오기 칸 ③ 오브젝트 계층 ④ 무대 도구 막대 ⑤ 옵션 막대(본 창 위 막대) ⑥ 장면 ⑦ 재생 줄 ⑧ 타임라인 ⑨ 인스펙터
-    /// ⑩ 파일 단추 ⑪ 파일·효과 칸 단추 ⑫ 애니메이션 파일 탭.
+    /// ⑩ 파일 단추 ⑪ 파일·효과 칸 단추 ⑫ 애니메이션 파일 탭 ⑬ 미리보기 칸 ⑭ 탭 줄 나눔 단추.
     /// </summary>
     [Shot("animation-screen")]
     public static void Screen(ShotKit k)
     {
         var (main, ed, _) = Open(k);
         var stage = Stage(ed);
-        var stageHost = (DockPanel)stage.Parent!;
+        var stageHost = stage.GetVisualAncestors().OfType<DockPanel>().First();
         var bottom = ShotKit.Get<DockPanel>(ed, "_bottom");
         var importPane = ShotKit.Get<Control>(ed, "_importPane");
         var hierarchyPane = Hierarchy(ed).GetVisualAncestors().OfType<DockPanel>().First();
@@ -137,6 +140,8 @@ internal static class AnimationShots
             Union(main, newButton, saveAs).Inflate(3),
             Union(main, ShotKit.Get<Control>(ed, "_filesButton"), ShotKit.Get<Control>(ed, "_effectsButton")).Inflate(1),
             ShotKit.Get<Control>(ed, "_tabStrip"),
+            ShotKit.Bounds(ShotKit.Get<Control>(ed, "_preview"), main).Deflate(2),
+            ShotKit.Get<Control>(ShotKit.Get<Control>(ed, "_tabStrip"), "_splitButton"),
         ]);
     }
 
@@ -248,7 +253,7 @@ internal static class AnimationShots
     public static void KeysShot(ShotKit k)
     {
         // 인스펙터가 길어 피벗 단추까지 보이게 창을 높인다
-        var (main, ed, _) = Open(k, frame: 8, height: 1120);
+        var (main, ed, _) = Open(k, frame: 8, height: 1120, preview: false);
         var panel = ShotKit.Get<Control>(ed, "_objectPanel");
         var parent = ShotKit.Get<Control>(ed, "_parent");
         var fields = ShotKit.Get<System.Collections.IDictionary>(ed, "_fields");
@@ -385,7 +390,7 @@ internal static class AnimationShots
     {
         var (main, ed, scene, chick) = Open3D(k, frame: 3);
         var stage = Stage(ed);
-        var stageHost = (DockPanel)stage.Parent!;
+        var stageHost = stage.GetVisualAncestors().OfType<DockPanel>().First();
         var hierarchyPane = Hierarchy(ed).GetVisualAncestors().OfType<DockPanel>().First();
         var row = HierarchyRow(ed, main, scene, chick);
         var pivot = (Point)ShotKit.Call(stage, "PivotScreen", chick)!;
@@ -408,7 +413,7 @@ internal static class AnimationShots
     {
         var (main, ed, _) = Open(k, select: "Character");
         var stage = Stage(ed);
-        var stageHost = (DockPanel)stage.Parent!;
+        var stageHost = stage.GetVisualAncestors().OfType<DockPanel>().First();
         var buttons = ShotKit.Get<System.Collections.IDictionary>(ed, "_toolButtons");
         Control Tool(string name) => (Control)buttons[EnumValue("Chickxel.App.AnimTool", name)]!;
         var space = ShotKit.Get<Control>(ed, "_spaceButton");
@@ -573,6 +578,7 @@ internal static class AnimationShots
     /// <summary>
     /// 재생 줄과 시계 풍선: ① 애니메이션 고르기 ② 새 애니메이션 ③ 애니메이션 메뉴 ④ 처음·앞 키·재생·다음 키·끝 ⑤ 반복 ⑥ 부드럽게 ⑦ 프레임 ⑧ 시계
     /// ⑨ 그래프 ⑩ 넓히기 ⑪ 창으로 떼기 ⑫ 풍선.
+    /// 둘째 그림 = 인스펙터 위 미리보기 칸: ⑬ 볼 애니메이션 ⑭ 재생/멈춤·재생 설정 ⑮ FPS ⑯ 배율 ⑰ 배경 ⑱ 나눔 단추 ⑲ 접기 단추.
     /// </summary>
     [Shot("animation-playback")]
     public static void Playback(ShotKit k)
@@ -584,6 +590,18 @@ internal static class AnimationShots
         var c = transport.Children.Cast<Control>().ToList();
         var actions = ((Panel)c[0]).Children.Cast<Control>().ToList();
         var timing = ShotKit.Get<Control>(ed, "_timing");
+        var preview = ShotKit.Get<Control>(ed, "_preview");
+        var fold = ShotKit.Get<Control>(preview, "_foldButton");
+        k.Save(main, "animation-playback-2", crop: ShotKit.Bounds(preview, main).Inflate(new Thickness(14, 16, 6, 6)), marks:
+        [
+            ShotKit.Get<Control>(preview, "_action"),
+            (Control)ShotKit.Get<Control>(preview, "_play").Parent!,
+            ShotKit.Get<Control>(preview, "_fps"),
+            (Control)ShotKit.Get<Control>(preview, "_scaleButton").Parent!,
+            (Control)ShotKit.Get<Control>(preview, "_background").Parent!,
+            ((Panel)fold.Parent!).Children[1],
+            fold,
+        ], firstNumber: 13);
         k.Click(timing);
         k.Settle(300);
         var popup = ShotKit.OpenPopups.LastOrDefault()?.Child as Control;
@@ -662,13 +680,13 @@ internal static class AnimationShots
 
     /// <summary>
     /// 오브젝트를 고르지 않은 인스펙터와 단추 줄 오른쪽: ① 장면 ② 내보내기 단추 ③ 그림으로 만들기.
-    /// 둘째 그림 = 내보내기 창(GIF 줄 — attack만, 저장할 때 체크 · Unity 줄): ④ 내보내기 목록 ⑤ 형식 ⑥ 애니메이션 ⑦ 미리보기 ⑧ 내보내기 단추.
+    /// 둘째 그림 = 내보내기 창(GIF 줄 — attack만, 저장할 때 체크 · Unity 줄): ④ 내보내기 목록 ⑤ 형식 ⑥ 애니메이션 ⑦ 미리보기 ⑧ 내보내기 단추 ⑨ 그림.
     /// </summary>
     [Shot("animation-export")]
     public static void Export(ShotKit k)
     {
         // 창을 낮춰 인스펙터 아래 빈 곳을 줄인다(인스펙터와 단추 줄을 한 장에 담음)
-        var (main, ed, scene) = Open(k, select: null, height: 560);
+        var (main, ed, scene) = Open(k, select: null, height: 560, preview: false);
         var panel = (StackPanel)ShotKit.Get<Control>(ed, "_objectPanel").Parent!;
         var boxes = panel.Children.Where(c => c.IsVisible).ToList();
         var engine = ButtonWithText(Root(ed), UiStrings.Anim_FileExport);
@@ -690,7 +708,7 @@ internal static class AnimationShots
             var ok = ShotKit.All<Button>(d).First(x => x.Content as string == UiStrings.Anim_FileExportOk);
             k.Save(d, "animation-export-2", marks:
             [
-                columns.Children[0], formatGroup, actionsGroup, preview, ok,
+                columns.Children[0], formatGroup, actionsGroup, preview, ok, ShotKit.Get<Control>(d, "_lookGroup"),
             ], firstNumber: 4);
         });
     }

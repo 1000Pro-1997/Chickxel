@@ -1364,18 +1364,19 @@
 <div class="table-wrap"><table>
 <thead><tr><th>编号</th><th>项目与用法</th></tr></thead>
 <tbody>
-<tr><td>①</td><td>播放画面。若在<a class="term" href="#screen-timeline">时间轴</a>中选了<a class="term" href="#screen-tags">标签</a>则播放该标签；若选了两个以上的帧标题则只<a class="term" href="#tools-move">循环</a>这些帧；否则循环播放所有帧。点击可打开放大视图。</td></tr>
+<tr><td>①</td><td>播放画面。若在<a class="term" href="#screen-timeline">时间轴</a>中选了<a class="term" href="#screen-tags">标签</a>则播放该标签；若选了两个以上的帧标题则只<a class="term" href="#tools-move">循环</a>这些帧；否则循环播放所有帧。不拖动直接点击可打开放大视图。</td></tr>
 <tr><td>②</td><td>预览 FPS（0–60，初始为 0）。为 0 时按每帧各自的时长播放。</td></tr>
-<tr><td>③</td><td>每次点击依次切换 适应 → 1× → 2× → 4×，也可用小箭头或右键从列表中选择。</td></tr>
+<tr><td>③</td><td>每次点击依次切换 适应 → 1× → 2× → 4×，也可用小箭头或右键从列表中选择。用滚轮或拖动改变视图后会变为<strong>手动</strong>，重新选择适应或倍数时图像回到中央。</td></tr>
 <tr><td>④</td><td>背景色。每次点击依次切换 棋盘格 → 黑 → 白 → 灰 → 绿 → 自定义颜色，也可用小箭头或右键打开列表。</td></tr>
 </tbody>
 </table></div>
+<p>在 ① 上滚动滚轮会以鼠标位置为中心<a class="term" href="#screen-top-bar">缩放</a>，用左键、右键或中键拖动均可平移图像。不拖动直接点击时，左键打开放大视图，右键打开菜单。</p>
 <h4>播放</h4>
 <ul>
 <li>⑥ 用播放按钮或 <span class="key" data-cmd="프레임·레이어/재생 / 정지"><kbd>Shift</kbd>+<kbd>Enter</kbd></span> 播放或停止。旁边的下拉箭头（<strong>播放设置（重复、结尾停顿）</strong>）可打开播放设置。</li>
 <li>在主窗口中短按 <kbd>Space</kbd>（0.4 秒以内）也可播放或停止；按住并拖动则平移画面。若焦点在<a class="term" href="#tools-text">文本框</a>中，按键由文本框接收。</li>
 <li>若效果计算跟不上，播放会停留在当前帧，直到下一帧准备好。</li>
-<li>FPS、<a class="term" href="#screen-top-bar">缩放</a>、背景和播放设置属于应用设置，会沿用到其他文档和下次启动。</li>
+<li>FPS、缩放、背景和播放设置属于应用设置，会沿用到其他文档和下次启动。用滚轮或拖动得到的<strong>手动</strong>缩放不会保存，下次启动从适应开始。</li>
 </ul>
 <figure class="shot"><img src="../assets/guide/screen-preview-loop.png" alt="从播放按钮旁的下拉箭头打开的播放设置弹窗：重复组（一直循环、只播放一次、指定次数）以及最后一帧之后的停顿（毫秒）" width="327" height="455" loading="lazy"><figcaption>⑦ 播放设置弹窗</figcaption></figure>
 <ul class="marks">
@@ -1395,7 +1396,7 @@
 <p>⑤ 点击标题栏右端的箭头（<strong>折叠预览</strong>）后只保留标题栏，下方的<a class="term" href="#screen-tool-settings">工具选项</a>占用剩余空间。再次点击即可展开。折叠状态会保留到下次启动。</p>
 <h4>复制与保存</h4>
 <figure class="shot"><img src="../assets/guide/screen-preview-2.png" alt="预览右键菜单：复制图像、放大复制、保存帧、另存为 GIF" width="308" height="238" loading="lazy"><figcaption>⑧ 右键菜单</figcaption></figure>
-<p>⑧ 右键点击预览图像可打开复制和保存命令。播放时使用右键点击那一刻显示的帧。</p>
+<p>⑧ 不拖动直接右键点击预览图像可打开复制和保存命令。播放时使用右键点击那一刻显示的帧。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>命令</th><th>将显示的帧复制为透明 PNG，不含背景。</th></tr></thead>
 <tbody>
@@ -1412,10 +1413,10 @@
 <p>当<a class="term" href="#screen-timeline">图层</a>有多个<a class="term" href="#parts-skins">皮肤</a>或存在<a href="#parts-outfits">皮肤预设</a>时，预览下方会出现<strong>皮肤</strong>一行。先选择<a class="term" href="#screen-effect-recipes">预设</a>，再为每个图层选择要显示的皮肤。点击图层名称或<strong>设置…</strong>可打开<a href="#parts-skin-manager">皮肤设置窗口</a>。</p>
 <h4>放大视图与预览标签页</h4>
 <figure class="shot"><img src="../assets/guide/screen-preview-large.png" alt="显示狼耳冒险者的放大预览窗口" width="750" height="782" loading="lazy"><figcaption>⑧ 放大预览窗口</figcaption></figure>
-<p>点击预览图像可打开 ⑧ 放大视图，以<a class="term" href="#screen-top-bar">适合窗口</a>的最大整数倍缩放显示相同的播放、背景和皮肤。</p>
+<p>不拖动直接点击预览图像可打开 ⑧ 放大视图，以<a class="term" href="#screen-top-bar">适合窗口</a>的最大整数倍缩放显示相同的播放、背景和皮肤。</p>
 <ul>
 <li>只能打开一个，且可调整大小。<kbd>Space</kbd> 播放或停止，<kbd>Esc</kbd> 关闭，右键打开预览菜单。</li>
-<li>在放大窗口和<a class="term" href="#screen-tabs">预览标签页</a>中，滚轮以光标为中心缩放（最高 64×），拖动可平移。双击重新适应窗口（放大窗口中也可按 <kbd>0</kbd>）。</li>
+<li>在放大窗口和<a class="term" href="#screen-tabs">预览标签页</a>中，滚轮以光标为中心缩放（最高 64×），用左键、右键或中键拖动均可平移。双击重新适应窗口（放大窗口中也可按 <kbd>0</kbd>）。</li>
 <li>当<a href="#screen-tabs">预览标签页</a>已打开时，点击图像会将该标签页切换到前台。</li>
 </ul>
 
@@ -4893,7 +4894,7 @@
 <tr><td><a href="#animation-backdrop">背景图</a></td><td>显示在场景后面的参考图像</td></tr>
 <tr><td><a href="#animation-timeline">动画时间轴</a></td><td>选择、移动和删除关键帧；<a class="term" href="#animation-timeline">关键帧缓动</a></td></tr>
 <tr><td><a href="#animation-graph">曲线图视图</a></td><td>查看和编辑数值曲线</td></tr>
-<tr><td><a href="#animation-playback">播放栏和长度</a></td><td>选择动画（行走、攻击等）、播放按钮、FPS 和帧长度、动画长度、把<a class="term" href="#screen-timeline">时间轴</a>分离成窗口</td></tr>
+<tr><td><a href="#animation-playback">播放栏和长度</a></td><td>选择动画（行走、攻击等）、播放按钮、FPS 和帧长度、动画长度、把<a class="term" href="#screen-timeline">时间轴</a>分离成窗口、始终播放的预览栏</td></tr>
 <tr><td><a href="#animation-effects"><span class="nolink">动画效果</span></a></td><td>添加和编辑由动作产生的效果，例如斩击轨迹（测试版）</td></tr>
 <tr><td><a href="#animation-export">导出和场景设置</a></td><td><span class="nolink">导出窗口</span>（GIF、APNG、PNG、MP4、Unity、Godot）和导出列表、场景设置、渲染为图像</td></tr>
 </tbody>
@@ -4901,7 +4902,7 @@
 
 <h3 id="animation-screen">界面布局</h3>
 <p>想让画好的图像动起来时，点击<a class="term" href="#screen-top-bar">顶部栏</a>的 <strong><span class="nolink">动画</span></strong> <span class="nolink">标签页</span>。整个窗口会切换到动画界面；点击 <strong><span class="nolink">绘图</span></strong> 即可返回绘图。查看其他<span class="nolink">标签页</span>时，动画会保持原样。</p>
-<figure class="shot"><img src="../assets/guide/animation-screen.png" alt="动画标签页：左侧是带有文件、动画、已打开的文档按钮的导入栏，以及 Character、Gear 下有 Legs、Body、Head、Weapon 的对象列表（每行带勾选框和皮肤标签）；中间是顶部有文件夹和效果按钮的竖向工具栏、新动画文件标签、持剑狼耳冒险者的场景，其下是以 attack 动画选择框开头的播放栏和带关键帧的时间轴；右侧是显示 Weapon 数值和场景设置的检查器；顶部栏右侧是背景图和吸附按钮；底部是新建、打开、保存按钮，右下角是导出…按钮" width="1600" height="932" loading="lazy"><figcaption>① 动画标签页 · ② 导入栏 · ③ 对象层级 · ④ 舞台工具栏 · ⑤ 选项栏 · ⑥ 场景 · ⑦ 播放栏 · ⑧ 时间轴 · ⑨ 检查器 · ⑩ 文件按钮 · ⑪ 文件和效果栏按钮 · ⑫ 动画文件标签</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/animation-screen.png" alt="动画标签页：左侧是带有文件、动画、已打开的文档按钮的导入栏，以及 Character、Gear 下有 Legs、Body、Head、Weapon 的对象列表（每行带勾选框和皮肤标签）；中间是顶部有文件夹和效果按钮的竖向工具栏、新动画文件标签、持剑狼耳冒险者的场景，其下是以 attack 动画选择框开头的播放栏和带关键帧的时间轴；右侧是显示 Weapon 数值和场景设置的检查器；顶部栏右侧是背景图和吸附按钮；底部是新建、打开、保存按钮，右下角是导出…按钮，右栏最上方是正在播放狼耳冒险者的预览栏，文件标签行最右端是拆分按钮" width="1600" height="932" loading="lazy"><figcaption>① 动画标签页 · ② 导入栏 · ③ 对象层级 · ④ 舞台工具栏 · ⑤ 选项栏 · ⑥ 场景 · ⑦ 播放栏 · ⑧ 时间轴 · ⑨ 检查器 · ⑩ 文件按钮 · ⑪ 文件和效果栏按钮 · ⑫ 动画文件标签 · ⑬ 预览栏 · ⑭ 拆分按钮</figcaption></figure>
 <ul class="marks">
 <li>① <strong><span class="nolink">动画</span></strong> <a class="term" href="#screen-tags">标签</a>页：当前查看的标签页背景较亮，下方有一条蓝线。</li>
 <li>② 导入栏：选择文件或已打开的文档作为对象添加，也可打开动画文件（参见<a href="#animation-add">添加图像</a>）。用 ⑪ 的文件夹按钮折叠和展开。</li>
@@ -4915,6 +4916,8 @@
 <li>⑩ <strong><span class="nolink">新建</span></strong> · <strong><span class="nolink">打开…</span></strong> · <strong><span class="nolink">保存…</span></strong> · <strong><span class="nolink">另存为…</span></strong>：处理动画文件（参见下方的“文件”）。按钮行右端的 <strong><span class="nolink">导出…</span></strong>（<kbd>Ctrl</kbd>+<kbd>E</kbd>）可导出为 GIF、MP4 等文件或导出到游戏引擎（参见<a href="#animation-export">导出</a>）。</li>
 <li>⑪ 文件和效果栏按钮：<a class="term" href="#screen-toolbar">工具栏</a>最上面的文件夹按钮在最左侧栏中开关 ② 导入栏，其下的效果按钮开关<a href="#animation-effects"><span class="nolink">动画效果</span></a>列表（与绘图界面的<a class="term" href="#screen-file-browser">文件浏览器</a>和效果列表按钮图标、工具提示相同）。两者都开时上方为文件、下方为效果；两者都关时该栏会平滑折叠。开关状态在重启应用后仍会保留。</li>
 <li>⑫ 动画文件标签：每个打开的动画文件各有一个标签（与绘图界面的<a class="term" href="#screen-tabs">文档标签</a>相同，未保存的标签在名称后有一个点）。每个标签分别保存场景、<a class="term" href="#files-history">撤销记录</a>、选择、折叠状态和帧，重启应用后会重新打开之前打开的文件和所选标签。</li>
+<li>⑬ <strong><span class="nolink">预览</span></strong>栏：始终播放动画（与播放栏分开）。用标题行右侧的按钮折叠和展开，拖动下边界可改变高度（参见<a href="#animation-playback">播放栏和长度</a>中的“预览栏”）。</li>
+<li>⑭ 拆分按钮：位于文件标签行的最右端。把 ⑬ 移到舞台右半边，再按一次则放回 ⑨ 上方。位置、折叠状态和高度在重启应用后仍会保留。</li>
 </ul>
 <h4>场景</h4>
 <p>场景没有<a class="term" href="#screen-canvas">画布</a>：是一片无边的地面，带有网格，以及穿过原点的红色 X 轴和绿色 Y 轴。所选对象带有蓝色轮廓，其子孙对象带有淡淡的轮廓，方便看出哪些图像会一起移动。场景底部的一行文字会说明当前工具的用法。</p>
@@ -5235,7 +5238,7 @@
 <li>③ 动画菜单：<strong><span class="nolink">新建动画</span></strong> · <strong><span class="nolink">复制此动画</span></strong> · <strong><span class="nolink">重命名</span></strong> · <strong><span class="nolink">在游戏引擎中循环</span></strong>（开关）· <strong><span class="nolink">上移（第一个 = 游戏引擎默认）</span></strong> · <strong><span class="nolink">下移</span></strong> · <strong><span class="nolink">删除此动画</span></strong>（只有一个时无法删除）。复制会新建一个复制了当前动画关键帧的动画。</li>
 <li>④ 第一帧 · 上一个关键帧（<kbd>,</kbd>）· 播放/暂停（<kbd>Space</kbd>）· 下一个关键帧（<kbd>.</kbd>）· 最后一帧。</li>
 <li>⑤ <span class="nolink">循环</span>：开启时，播放到结尾后从头开始。</li>
-<li>⑥ <strong><span class="nolink">平滑</span></strong>：开启时，播放还会绘制中间帧，即使 FPS 较低，动作看起来也很平滑。这仅用于预览；渲染的图像和 GIF 按 FPS 逐帧切换，因此要准确查看那个结果请关闭它。此设置会被记住。</li>
+<li>⑥ <strong><span class="nolink">平滑</span></strong>：开启后播放时也会补画帧与帧之间的画面，即使 FPS 较低也能流畅运动。用于舞台和预览栏；渲染为图像和导出图像文件则遵循单独的 <a href="#animation-export"><strong><span class="nolink">在关键帧之间补帧</span></strong></a> 设置。开关状态会被记住。</li>
 <li>⑦ <strong><span class="nolink">帧</span></strong>：当前帧号。<kbd>←</kbd> 和 <kbd>→</kbd> 移动一帧，按住 <kbd>Shift</kbd> 则移动 10 帧。</li>
 <li>⑧ 时钟按钮：悬停可查看长度和 FPS；点击打开 ⑫。</li>
 <li>⑨ 开启或关闭<a href="#animation-graph">曲线图视图</a>。</li>
@@ -5251,6 +5254,21 @@
 <h4>动画长度</h4>
 <p>长度不单独设置（与 Unity 剪辑相同）。所选动画到最后一个关键帧的下一格为止是动画范围，显示为“25 帧 · 2.08 秒”，播放、<span class="nolink">循环</span>、渲染和导出都使用此范围。没有关键帧时，长度为动态图像播放一轮的长度。</p>
 <p>移到结尾之后并更改数值即可添加关键帧，使动画变长；删除最后一个关键帧或把它往前移，即可使动画变短。</p>
+<h4>预览栏</h4>
+<p>右栏最上方的<strong><span class="nolink">预览</span></strong>栏会始终播放正在编辑的动画。它一开始就在播放，并按自己的时钟运行，与播放栏的播放和帧无关，因此在舞台停住、修改关键帧时也能看到动作。按钮行与绘图界面的<a href="#screen-preview">预览栏</a>相同。</p>
+<figure class="shot"><img src="../assets/guide/animation-playback-2.png" alt="预览栏：标题行的“预览”和右侧的拆分、折叠按钮，在棋盘格上播放的狼耳冒险者和左下角的 12/25 · 12 FPS，下方是当前动画框，最下方是暂停按钮和箭头、FPS 0、适应倍率按钮和箭头、棋盘格背景按钮和箭头" width="344" height="262" loading="lazy"><figcaption>⑬ 要显示的动画 · ⑭ 播放/暂停和播放设置 · ⑮ FPS · ⑯ 倍率 · ⑰ 背景 · ⑱ 拆分按钮 · ⑲ 折叠</figcaption></figure>
+<ul class="marks">
+<li>⑬ 要显示的动画：最前面的 <strong><span class="nolink">当前动画</span></strong> 跟随 ① 中选择的动画；选择其他动画则与播放栏无关，只播放那个动画。</li>
+<li>⑭ 播放/暂停：只暂停或重新播放预览。旁边的箭头是播放设置（与绘图预览相同）：<strong><span class="nolink">一直循环</span></strong> · <strong><span class="nolink">只播放一次</span></strong> · <strong><span class="nolink">指定次数</span></strong>，以及最后一帧之后的 <strong><span class="nolink">停顿</span></strong>。</li>
+<li>⑮ FPS：预览的播放速度。为 0 时跟随场景 FPS，右键点击该框可选择<a class="term" href="#screen-effect-recipes">预设</a>值。</li>
+<li>⑯ 倍率：点击后按 适应 → 1× → 2× → 4× 依次切换；旁边的箭头或右键点击显示列表。</li>
+<li>⑰ 背景：点击后按 棋盘格 → 黑 → 白 → 灰 → 绿 → 自定义颜色 依次切换；旁边的箭头或右键点击显示列表。</li>
+<li>⑱ 拆分按钮：把预览移到舞台右半边，或放回检查器上方（与文件标签行最右端的拆分按钮相同）。</li>
+<li>⑲ 折叠：折叠到只剩标题行，或重新展开。预览在舞台旁边时隐藏。</li>
+</ul>
+<p>图像按与舞台相同的方式绘制（<a class="term" href="#tools-transform">最近邻</a>像素、<a class="term" href="#screen-effect-motion">动画效果</a>，开启 ⑥ 时也会补画关键帧之间的画面）。左下角显示当前帧/长度和 FPS。开启<a class="term" href="#screen-top-bar">顶栏</a>的<a href="#animation-backdrop">背景图</a>后，预览中也会以与舞台相同的位置、大小和不透明度显示它，其余部分是 ⑰ 中选择的背景。</p>
+<p>在预览上滚动滚轮会以鼠标位置为中心放大或缩小（与绘图预览的级数相同），用任意鼠标按键拖动可移动视图。此时 ⑯ 变为 <strong><span class="nolink">手动</span></strong>；重新选择适应或倍数会回到图像中央并按该倍率显示。</p>
+<p>点击 ⑱ 或文件标签行最右端的拆分按钮，预览会移到舞台右半边（拖动两者之间的分隔线可调整宽度），再点击一次则回到检查器上方。在检查器上方时，拖动下边界可改变高度。位置、折叠状态和高度在重启应用后仍会保留。</p>
 
 <h3 id="animation-effects"><span class="nolink">动画效果</span></h3>
 <p>用于给对象添加由动作产生的效果，例如挥剑时的斩击轨迹。该功能仍在完善中，因此效果栏标题和检查器中效果组的名称后面带有“（测试版）”。目前只有 <span class="nolink">斩击轨迹</span> 一种。</p>
@@ -5298,7 +5316,7 @@
 
 <h3 id="animation-export">导出和场景设置</h3>
 <p>用于把完成的动画导出为 GIF、<a class="term" href="#screen-gif">APNG</a>、MP4 等图像文件或游戏引擎文件，或渲染为<a class="term" href="#screen-timeline">帧</a>图像。导出为文件在底部按钮行右侧的 <strong><span class="nolink">导出…</span></strong>（<kbd>Ctrl</kbd>+<kbd>E</kbd>）打开的窗口中进行；渲染为图像位于检查器下部（未选中对象时在最上方），与场景设置在一起。</p>
-<figure class="shot"><img src="../assets/guide/animation-export.png" alt="未选中对象时的检查器和底部按钮行右端：场景框（每单位像素 16、背景色 无、相机 透视 关闭·变暗的距离 400）、渲染为图像框（倍率 1、平滑边缘 关闭、25 帧·每秒 12 帧的说明、以新标签页创建按钮），以及按钮行右侧的导出…按钮" width="320" height="514" loading="lazy"><figcaption>① 场景 · ② 导出按钮（按钮行右侧）· ③ 渲染为图像</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/animation-export.png" alt="未选中对象时的检查器和底部按钮行右端：场景框（每单位像素 16、背景色 无、相机 透视 关闭·变暗的距离 400）、渲染为图像框（倍率 1、平滑边缘 关闭、在关键帧之间补帧 开启、25 帧·每秒 12 帧的说明、以新标签页创建按钮），以及按钮行右侧的导出…按钮" width="320" height="490" loading="lazy"><figcaption>① 场景 · ② 导出按钮（按钮行右侧）· ③ 渲染为图像</figcaption></figure>
 <h4>场景设置</h4>
 <ul class="marks">
 <li>① <strong><span class="nolink">场景</span></strong>：整个场景的设置。</li>
@@ -5315,16 +5333,17 @@
 <ul class="marks">
 <li>② <strong><span class="nolink">导出…</span></strong>（<kbd>Ctrl</kbd>+<kbd>E</kbd>）：位于底部按钮行右侧，是这个<span class="nolink">标签页</span>的<span class="nolink">主要</span>用途。点击会打开与绘图界面<a class="term" href="#screen-export">导出窗口</a>布局相同的窗口（见下图）。</li>
 </ul>
-<figure class="shot"><img src="../assets/guide/animation-export-2.png" alt="导出动画窗口：左侧导出列表中有勾选了保存时生成的 wolf.gif — GIF 行（已选中）和 wolf — Unity 行，中间是格式组（GIF、名称 wolf .gif、文件夹、更改位置…、将生成的文件 wolf@attack.gif）和动画组（所有动画 关闭、attack 开启、walk 关闭），右侧是狼耳冒险者的播放预览，底部是蓝色的导出按钮和关闭按钮" width="1180" height="672" loading="lazy"><figcaption>④ 导出列表 · ⑤ 格式 · ⑥ 动画 · ⑦ 预览 · ⑧ 导出</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/animation-export-2.png" alt="导出动画窗口：左侧导出列表中有勾选了保存时生成的 wolf.gif — GIF 行（已选中）和 wolf — Unity 行，中间是格式组（GIF、名称 wolf .gif、文件夹、更改位置…、将生成的文件 wolf@attack.gif）和动画组（所有动画 关闭、attack 开启、walk 关闭），其下是图像组（倍率 1、平滑边缘 关闭、在关键帧之间补帧 开启），右侧是狼耳冒险者的播放预览，底部是蓝色的导出按钮和关闭按钮" width="1180" height="672" loading="lazy"><figcaption>④ 导出列表 · ⑤ 格式 · ⑥ 动画 · ⑦ 预览 · ⑧ 导出 · ⑨ <span class="nolink">图像</span></figcaption></figure>
 <ul class="marks">
 <li>④ <strong><span class="nolink">导出列表</span></strong>：此动画要导出的内容（一起保存在动画文件中）。每行前面有勾选框（保存时一并生成）、名称和格式以及垃圾桶（移除）；<strong><span class="nolink">添加</span></strong> 会把所选行以另一个名称复制。同一种格式也可以用不同名称或位置放多行，第一次打开时会生成一个 GIF 行。对列表的修改可以撤销。</li>
 <li>⑤ <strong><span class="nolink">格式</span></strong>：所选行的格式（见下表）、<strong><span class="nolink">名称</span></strong>（文件名的前半部分，初始为动画文件名）、<strong><span class="nolink">文件夹</span></strong>（初始在动画文件旁边，用 <strong><span class="nolink">更改位置…</span></strong> 选择，以动画文件所在文件夹为基准保存），下方显示将要生成的文件名。</li>
 <li>⑥ <strong><span class="nolink">动画</span></strong>：<span class="nolink">所有动画</span>（包括之后添加的），或关闭后只导出勾选的动画。游戏引擎格式总是把所有动画导出为剪辑，因此会隐藏此组。</li>
-<li>⑦ 预览：播放所选行导出的第一个动画。</li>
+<li>⑦ 预览：播放所选行导出的第一个动画，按 ⑨ 的设置绘制。</li>
 <li>⑧ <strong><span class="nolink">导出</span></strong>：立即写出所选行。已有文件会被覆盖，窗口保持打开，左下角显示生成的文件（没有可绘制内容或过大的动画会跳过并提示）。用关闭按钮关闭窗口。</li>
+<li>⑨ <strong><span class="nolink">图像</span></strong>：<strong><span class="nolink">倍率</span></strong> · <strong><span class="nolink">平滑边缘</span></strong> · <strong><span class="nolink">在关键帧之间补帧</span></strong>（见下方“渲染为图像”的表格）。与 ③ <strong><span class="nolink">渲染为图像</span></strong>是同一组设置，保存在场景中；游戏引擎行中会隐藏。</li>
 </ul>
 <p>在 ④ 中勾选行前面的勾选框后，每次保存动画文件（<kbd>Ctrl</kbd>+<kbd>S</kbd>）时都会重新生成该行（与绘图文档的导出列表相同）。无法写出时会提示，保存照常完成。</p>
-<p>图像文件按动画各生成一个。只有一个动画时为 <code>hero.gif</code>，有多个时会像 <code>hero@attack.gif</code> 这样在名称后加上 @ 和动画名称；放在动画文件旁边时，文件列表会把它们归在该动画文件下。尺寸遵循渲染为图像的倍率和平滑边缘，<span class="nolink">循环</span>遵循动画菜单中的“在游戏引擎中<span class="nolink">循环</span>”。</p>
+<p>图像文件按动画各生成一个。只有一个动画时为 <code>hero.gif</code>，有多个时会像 <code>hero@attack.gif</code> 这样在名称后加上 @ 和动画名称；放在动画文件旁边时，文件列表会把它们归在该动画文件下。尺寸和帧数遵循 ⑨，<span class="nolink">循环</span>遵循动画菜单中的“在游戏引擎中<span class="nolink">循环</span>”。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>格式</th><th>生成内容</th></tr></thead>
 <tbody>
@@ -5339,7 +5358,7 @@
 <p>在 ⑤ 中选择 Unity 或 Godot 4 后，会在所选文件夹（如引擎项目中的美术文件夹）中按对象树原样生成文件。窗口会列出将要生成的文件名（png、prefab、anim、controller 等）；已有文件会被覆盖，但会保留 Unity <code>.meta</code> 的 guid，使引擎中的引用不会断开。</p>
 <ul>
 <li>对象树原样保留（父级、子级和绘制顺序）。</li>
-<li>每张图像都会裁掉透明边距，相同的图像只存一次，全部放进一张<a class="term" href="#parts-export">图集</a> PNG。</li>
+<li>每张图像都会裁掉透明边距，相同的图像只存一次，全部放进一张<a class="term" href="#parts-export">图集</a> PNG。Unity 会如下所述优先使用源文件导出的精灵。</li>
 <li>关键帧连同<span class="nolink">缓动</span>一起导出，而不是逐帧烘焙。只有引擎无法还原其形状的区间才会展开为逐帧关键帧。</li>
 <li>旋转的 3D 对象会烘焙成按场景每帧绘制的图像导出。如果该对象有子对象，会拆分为位置节点、图像节点和旋转节点，子对象在引擎中仍会随父对象旋转（见<a href="#animation-3d">3D 对象</a>）。</li>
 <li>每个动画一个剪辑：有多个动画时，Unity 为每个 <code>{名称}_{动画}.anim</code> 建一个 Animator Controller 状态（只有一个时为 <code>{名称}.anim</code>），Godot 则在 AnimationPlayer 中为每个动画建一个。列表最前面的动画默认播放，预制体或节点的初始样子是该动画第 0 帧的值。关闭了“在游戏引擎中<span class="nolink">循环</span>”的动画不会<span class="nolink">循环</span>。</li>
@@ -5348,11 +5367,19 @@
 <div class="table-wrap"><table>
 <thead><tr><th>引擎</th><th>生成的文件</th><th>原样保留的<span class="nolink">缓动</span></th></tr></thead>
 <tbody>
-<tr><td>Unity</td><td>图集（<code>.meta</code> 中含精灵、<a class="term" href="#tools-pivot">轴心</a>和每单位像素）· 预制体（对象树、SpriteRenderer、Animator）· 每个动画一个<a class="term" href="#animation-playback">动画剪辑</a>（<code>.anim</code>）· Animator Controller</td><td><span class="nolink">线性</span> · <span class="nolink">缓入</span> · <span class="nolink">缓出</span> · <span class="nolink">缓入缓出</span> · <span class="nolink">阶跃（在下一关键帧跳变）</span> · <span class="nolink">回拉缓入（先后拉再出发）</span> · <span class="nolink">回弹缓出（越过后回落）</span></td></tr>
+<tr><td>Unity</td><td>图集（若在源精灵中找到所有帧则不生成 · <code>.meta</code> 中含精灵、<a class="term" href="#tools-pivot">轴心</a>和每单位像素）· 预制体（对象树、SpriteRenderer、Animator）· 每个动画一个<a class="term" href="#animation-playback">动画剪辑</a>（<code>.anim</code>）· Animator Controller</td><td><span class="nolink">线性</span> · <span class="nolink">缓入</span> · <span class="nolink">缓出</span> · <span class="nolink">缓入缓出</span> · <span class="nolink">阶跃（在下一关键帧跳变）</span> · <span class="nolink">回拉缓入（先后拉再出发）</span> · <span class="nolink">回弹缓出（越过后回落）</span></td></tr>
 <tr><td>Godot 4</td><td>图集 · 场景（<code>.tscn</code>：Node2D/Sprite2D 树，以及每个动画各含一个的 AnimationPlayer）。Godot 是 2D，因此深度 Z 和 X、Y 旋转不会导出。</td><td><span class="nolink">线性</span> · <span class="nolink">缓入</span> · <span class="nolink">缓出</span> · <span class="nolink">缓入缓出</span> · <span class="nolink">阶跃（在下一关键帧跳变）</span></td></tr>
 </tbody>
 </table></div>
 <p>表中没有的形状所在的区间（弹性和弹跳，Godot 还包括回拉缓入和回弹缓出）会展开为逐帧关键帧，因此动作相同。引擎单位使用场景设置中的 <strong><span class="nolink">每单位像素数</span></strong>。</p>
+<p>导出到 Unity 时，会在添加对象时所用的源 <code>.chickxel</code> 文件为 Unity（<code>.meta</code>）导出的图层图集中，查找图像和轴心相同的精灵，预制体和剪辑会引用这些精灵。如果所有帧都找到了，就不使用动画这边的 <code>{名称}.png</code> 图集，游戏项目中不会出现两份相同的图像。</p>
+<p>如果有找不到的帧（源文件没有 Unity 图层图集导出，或修改源文件后没有重新导出），每次作业会询问一次。</p>
+<ul>
+<li><strong>是</strong>：为每个源文件添加 Unity 图层图集行（仅图层图集、所有皮肤、有皮肤时含 <a class="term" href="#parts-sprite-library">Sprite Library</a>、位置 = 此 Unity 导出文件夹、保存时也生成），或用已有的行导出，并保存源文件。已打开的源文件保持已修改状态，由你自己保存。</li>
+<li><strong>否</strong>：只使用找到的精灵，其余帧放进动画图集。</li>
+<li><strong>取消</strong>：不导出。</li>
+</ul>
+<p>图层图集不包含树外的普通<a class="term" href="#screen-timeline">图层</a>，因此从这类图层添加的对象总是放进动画图集。</p>
 <h4>渲染为图像</h4>
 <ul class="marks">
 <li>③ <strong><span class="nolink">渲染为图像</span></strong>：把所选动画的所有帧绘制成图像（有多个动画时，新<a class="term" href="#screen-tags">标签</a>页名称中会带上动画名称）。框中会显示帧数和 FPS。</li>
@@ -5362,6 +5389,7 @@
 <tbody>
 <tr><td class="nolink">倍率</td><td>一个图像像素变成多少个像素（新场景为 1）。越大，旋转后的像素越平滑；为 1 时，旋转后的像素会重新对齐到<a class="term" href="#screen-top-bar-view">像素网格</a>。</td></tr>
 <tr><td class="nolink">平滑边缘</td><td>对每个像素进行 3×3 采样并取平均，使旋转图像的边缘更平滑。关闭 = 清晰锐利，没有半透明。新场景中为关闭。</td></tr>
+<tr><td class="nolink">在关键帧之间补帧</td><td>与舞台播放的 <a href="#animation-playback"><strong><span class="nolink">平滑</span></strong></a> 一样，在场景帧之间加入更多帧，以每秒约 50 张的速度流畅绘制（GIF、APNG、PNG、MP4、新标签页、画廊）。新场景默认开启；关闭则每个场景帧一张。</td></tr>
 <tr><td class="nolink">在新标签页中打开</td><td>渲染所有帧（会显示进度窗口），在新<a class="term" href="#screen-tabs">文档标签页</a>中打开并切换到绘图界面。可以在该文档中修改后再<a href="#export">导出</a>（只需要动态图像文件时，上面的<span class="nolink">导出窗口</span>更快）。</td></tr>
 </tbody>
 </table></div>

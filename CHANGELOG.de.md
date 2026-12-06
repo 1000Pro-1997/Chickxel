@@ -2,6 +2,20 @@
 
 Dies ist eine Übersetzung von CHANGELOG.md (englisches Original) mit denselben Versionsüberschriften.
 
+## v1.14.167 (2026-12-07)
+
+### Unity-Export nutzt die Sprites der Quelldateien
+- Beim Export einer Animation nach Unity wird keine eigene Kopie der Bilder mehr gepackt: Prefab und Clips verweisen auf die Ebenen-Sprites, die die .chickxel-Quelldateien exportieren. Fehlen diese oder sind sie veraltet, fragt die App, ob den Quelldateien ein Unity-Export hinzugefügt werden soll (alle Skins enthalten, mit Sprite Libraries, wenn es Skins gibt), und speichert ihn dort. Nicht gefundene Bilder kommen weiterhin in den eigenen Atlas der Animation.
+
+### Flüssige Animationsexporte
+- GIF-, APNG-, PNG-, MP4- und Neuer-Tab-Exporte zeichnen zwischen Keys wie die flüssige Wiedergabe (Flüssig) auf der Bühne (etwa 50 Bilder pro Sekunde). Schalte Zwischen Keys zeichnen aus, um ein Bild pro Szenen-Frame zu erhalten. Das Exportfenster hat jetzt die Bildeinstellungen (Skalierung, glatte Kanten, zwischen Keys zeichnen), und seine Vorschau spielt genauso ab.
+
+### Zoomen und Verschieben in den Vorschauen
+- Scrolle über der Zeichen- oder Animationsvorschau, um um die Maus herum zu zoomen, und ziehe mit einer beliebigen Maustaste, um zu verschieben. Die Zoom-Schaltfläche zeigt dann Manuell; Einpassen oder ein Vielfaches zentriert wieder. Ein Klick ohne Ziehen öffnet weiterhin das große Fenster (links) oder das Menü (rechts).
+
+### Animationsvorschau, die immer abspielt
+- Ein Vorschau-Bereich über dem Inspektor im Animations-Tab spielt immer ab, unabhängig von der Wiedergabeleiste: Er zeichnet wie die Bühne (gleiche Pixel, Effekte und Flüssig-Einstellung) und hat dieselben Schaltflächen wie die Zeichenvorschau: Wiedergabe/Pause mit Schleifeneinstellungen, FPS, Zoom und Hintergrund. Wähle, welche Animation er zeigt; scrolle darüber zum Zoomen und ziehe zum Verschieben (die Zoom-Schaltfläche zeigt dann Manuell, und Einpassen oder ein Vielfaches zentriert wieder). Mit eingeschaltetem Hintergrundbild zeigt die Vorschau dieses an derselben Stelle wie auf der Bühne, umgeben von der gewählten Hintergrundfarbe. Klappe ihn ein oder zeige ihn mit der Teilen-Schaltfläche am rechten Ende der Datei-Tableiste (oder in seiner Titelleiste) neben der Bühne an, wodurch die Bühne halbiert wird.
+
 ## v1.14.166 (2026-12-06)
 
 ### Miniaturen in der Dateiliste folgen Bearbeitungen sofort

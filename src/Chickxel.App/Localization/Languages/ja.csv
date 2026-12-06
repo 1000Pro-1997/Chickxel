@@ -556,10 +556,20 @@ UiStrings.Anim_PreviewCurrent,現在のアニメーション,"Current animation"
 UiStrings.Anim_PreviewActionTip,プレビューするアニメーション（再生バーとは別）。先頭は再生バーで選んだアニメーションに従います。,"Animation to preview (separate from the playback bar). The first entry follows the animation chosen in the playback bar."
 UiStrings.Anim_PreviewSceneFps,"0（シーンの FPS）","0 (scene FPS)"
 UiStrings.Anim_PreviewFpsTip,"プレビューの FPS（0 = シーンの FPS）。プレビューは常に再生します。","Preview FPS (0 = scene FPS). The preview always plays."
-UiStrings.Anim_PreviewSceneBack,シーン背景,"Scene background"
-UiStrings.Anim_PreviewSceneBackTip,オン：シーンの背景色の上に表示。オフ：透明のチェッカーの上に表示。,"On: shown on the scene background color. Off: on the transparency checkerboard."
 UiStrings.Anim_PreviewDockTip,"プレビューをステージの横に半分ずつ並べて表示 / インスペクターの上に戻す","Show the preview beside the stage, splitting it in half / put it back above the inspector"
 UiStrings.Anim_PreviewEmpty,表示する絵がありません,"Nothing to show"
+UiStrings.Preview_ScaleManual,手動,Manual
+UiStrings.Anim_PreviewScaleTip,"倍率：クリックで合わせる → 1× → 2× → 4× の順、右クリックで一覧。プレビュー上でホイール = 拡大・縮小、ドラッグ = 移動（すると「手動」。合わせる・倍数を選び直すと中央に戻ります）。","Zoom: click to step through Fit → 1× → 2× → 4×, right-click for the list. Over the preview, wheel = zoom and drag = pan (shown as Manual; choosing Fit or a multiple again re-centers)."
+UiStrings.Anim_ExportInBetween,キーの間もつなげて描く,"Draw between keys"
+UiStrings.Anim_ExportInBetweenTip,"ステージの「なめらか」再生のように、シーンのフレームの間にフレームを足して毎秒約 50 枚でなめらかに動くように描きます（GIF・APNG・PNG・MP4・新しいタブ）。オフ：シーンのフレームごとに 1 枚。","Like Smooth playback on the stage, adds frames between scene frames so the result moves smoothly at about 50 frames per second (GIF, APNG, PNG, MP4, new tab). Off: one picture per scene frame."
+UiStrings.Anim_FileExportLook,絵,Picture
+UiStrings.Anim_UnitySourceAsk,"Unity に書き出すとき、絵は元のファイルが書き出したスプライトを使います。元のファイル（{0}）に Unity 書き出しを追加しますか（すでにあれば書き出し直し）？
+
+はい：元のファイルごとにレイヤーのスプライト（すべてのスキン）をこのフォルダーに書き出し、その書き出しを元のファイルに保存します。
+いいえ：元のファイルで見つかったスプライトだけを使い、残りはアニメーション側のアトラスにまとめて書き出します。","When exporting to Unity, the pictures come from the sprites the source files export. Add a Unity export to the source files ({0}) (or export again if they already have one)?
+
+Yes: each source file exports its layer sprites (all skins included) to this folder, and the export is saved in the source file.
+No: only sprites found in the sources are used; the rest are gathered into the animation's own atlas."
 UiStrings.Anim_Rename,名前の変更,Rename
 UiStrings.Anim_Save,保存…,Save…
 UiStrings.Anim_SaveAs,名前を付けて保存…,Save as…
@@ -2832,7 +2842,7 @@ UiStrings.Preview_SaveFailed,"フレームを保存できませんでした。
 UiStrings.Preview_SaveFrame_Title,フレームをPNGとして保存,Save frame as PNG
 UiStrings.Preview_Saved,{0} を保存しました（{1}×{2}）,Saved {0} ({1}×{2})
 UiStrings.Preview_ScaleMenuTip,倍率リスト（ボタンの右クリックと同じ）,Zoom list (same as right-clicking the button)
-UiStrings.Preview_ZoomTip,クリックで拡大プレビューウィンドウを開きます（ウィンドウのサイズに合わせて画像も拡大、Space = 再生/一時停止、Esc = 閉じる）。右クリック: コピー・保存,"Click to open a large preview window (resize it to scale the picture, Space = play/pause, Esc = close). Right-click: copy and save"
+UiStrings.Preview_ZoomTip,"クリックで拡大プレビューウィンドウを開きます（ウィンドウのサイズに合わせて画像も拡大、Space = 再生/一時停止、Esc = 閉じる）。右クリック: コピー・保存 ホイール = 拡大・縮小、どのボタンでもドラッグ = 移動（倍率は「手動」。合わせる・倍数を選ぶと中央に戻ります）。","Click to open a large preview window (resize it to scale the picture, Space = play/pause, Esc = close). Right-click: copy and save Wheel = zoom, drag with any mouse button = pan (zoom shows Manual; choose Fit or a multiple to re-center)."
 UiStrings.Preview_ZoomTitle,プレビュー（拡大）,Preview (large)
 UiStrings.Project_FileType,Chickxel プロジェクト,Chickxel Project
 UiStrings.PublishLanguages_BaseHint,名前・説明が個別に設定されていない言語で閲覧する人に表示されます。,Shown to people viewing in a language that has no name or description of its own.

@@ -66,7 +66,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
     private readonly NumericUpDown _ppu;
     private readonly CheckBox _perspective;
     private readonly NumericUpDown _camera, _exportScale;
-    private readonly CheckBox _exportSmooth;
+    private readonly CheckBox _exportSmooth, _exportInBetween;
     private readonly Button _background;
     private readonly TextBlock _exportInfo = new() { Foreground = AppTheme.DimTextBrush, TextWrapping = TextWrapping.Wrap, MaxWidth = 260 };
 
@@ -337,10 +337,16 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
         {
             if (!_syncing) Change(null, () => _scene.ExportSmooth = _exportSmooth.On());
         };
+        _exportInBetween = Ui.Check(UiStrings.Anim_ExportInBetween, true).Tip(UiStrings.Anim_ExportInBetweenTip);
+        _exportInBetween.IsCheckedChanged += (_, _) =>
+        {
+            if (!_syncing) Change(null, () => _scene.ExportInBetween = _exportInBetween.On());
+        };
         var export = Ui.Button(VectorIcon.Film, UiStrings.Anim_Export, (_, _) => Dispatcher.UIThread.Post(Export)).Tip(UiStrings.Anim_ExportTip);
         var exportBox = Ui.Group(UiStrings.Anim_GroupExport, Rows(
             (UiStrings.Anim_ExportScale, _exportScale),
             ("", _exportSmooth),
+            ("", _exportInBetween),
             ("", _exportInfo),
             ("", export)));
         BuildEffectInspector(Rows);
@@ -1934,6 +1940,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
             ToolTip.SetTip(_timing, string.Format(CultureInfo.CurrentCulture, UiStrings.Anim_TimingTip, lengthText, _scene.Fps));
             _exportScale.Value = _scene.ExportScale;
             _exportSmooth.IsChecked = _scene.ExportSmooth;
+            _exportInBetween.IsChecked = _scene.ExportInBetween;
             UpdateExportInfo();
         }
         finally { _syncing = false; }
@@ -2279,7 +2286,10 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
 
     // ───────────── 그림으로 만들기 ─────────────
 
-    /// <summary>모든 프레임을 내보내기 배율로 그려(진행 창) 새 문서 탭으로 연다(그 뒤 내보내기는 여느 문서와 같음).</summary>
+    /// <summary>
+    /// 지금 애니메이션의 모든 프레임을 파일 내보내기와 같게(내보내기 배율·가장자리 부드럽게·키 사이 이어 그리기) 그려(진행 창) 새 문서 탭으로 연다
+    /// (그 뒤 내보내기는 여느 문서와 같음).
+    /// </summary>
     private void Export()
     {
         if (_scene.Objects.Count == 0)
@@ -2288,37 +2298,17 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
             return;
         }
         var scene = _scene.Clone();
-        // 캔버스가 없으니 모든 프레임에서 그림이 닿는 범위 크기로. 돌지 않은 그림은 그림 픽셀 칸에 맞춰 놓는다(반 픽셀 자리에서 번지거나 한 칸 밀리지 않게)
-        if (AnimRenderer.ContentBounds(scene, snap: true) is not { } area)
+        if (AnimFileExport.Area(scene, scene.ActiveAction, out bool tooLarge) is null || tooLarge)
         {
-            Ui.Info(this, UiStrings.Anim_ExportEmpty, UiStrings.Anim_Title);
+            Ui.Info(this, tooLarge ? string.Format(CultureInfo.CurrentCulture, UiStrings.Anim_ExportTooLarge, PixelImage.MaxSize) : UiStrings.Anim_ExportEmpty, UiStrings.Anim_Title);
             return;
         }
-        int scale = scene.ExportScale, w = area.Width * scale, h = area.Height * scale;
-        if (w > PixelImage.MaxSize || h > PixelImage.MaxSize)
-        {
-            Ui.Info(this, string.Format(CultureInfo.CurrentCulture, UiStrings.Anim_ExportTooLarge, PixelImage.MaxSize), UiStrings.Anim_Title);
-            return;
-        }
-        var frames = ProgressDialog<List<PixelImage>>.Run(this, UiStrings.Anim_Export, UiStrings.Anim_ExportProgress, scene.Length, (progress, token) =>
-        {
-            var list = new List<PixelImage>();
-            var view = AnimView.Of(area, scale);
-            for (int f = 0; f < scene.Length; f++)
-            {
-                token.ThrowIfCancellationRequested();
-                var image = new PixelImage(w, h);
-                AnimRenderer.Render(scene, f, image, view, scene.ExportSmooth ? 3 : 1, snap: true);
-                list.Add(image);
-                progress.Report(f + 1);
-            }
-            return list;
-        });
+        var frames = ProgressDialog<AnimFrames>.Run(this, UiStrings.Anim_Export, UiStrings.Anim_ExportProgress, AnimFileExport.FrameCount(scene, scene.ActiveAction),
+            (progress, token) => AnimFileExport.Render(scene, scene.ActiveAction, progress.Report, token)!);
         if (frames is null) return;
-        int ms = (int)Math.Round(1000.0 / scene.Fps);
         var name = _path is null ? UiStrings.Anim_Title : Path.GetFileNameWithoutExtension(_path);
         if (_scene.Actions.Count > 1) name += " — " + ActionName(_scene.Action);
-        _openAsDocument(frames, [.. Enumerable.Repeat(Math.Max(1, ms), frames.Count)], name);
+        _openAsDocument(frames.Images, [.. Enumerable.Repeat(frames.FrameMs, frames.Images.Count)], name);
     }
 
 

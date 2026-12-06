@@ -1,0 +1,128 @@
+using System.Runtime.InteropServices;
+using Chickxel.Core.IO;
+using Chickxel.Core.Model;
+using SpriteRef = Chickxel.Core.IO.SpriteLibraryAssetWriter.SpriteRef;
+
+namespace Chickxel.Core.Animation;
+
+/// <summary>
+/// 원본 문서가 Unity로 내보낸 스프라이트(레이어 아틀라스 PNG + <c>.meta</c>) 모음: 애니메이션을 Unity로 내보낼 때 그림을 따로 모으지 않고 이 스프라이트를 가리킨다.
+/// 칸마다 투명 가장자리를 잘라 낸 그림과 그 기준 피벗으로 찾는다 — 오브젝트 프레임과 그림·피벗이 모두 같은 스프라이트만 쓴다(원본을 고친 뒤 다시 내보내지 않았으면 안 맞아서 쓰지 않음).
+/// 배율을 키워 내보낸 시트(텍스처 PPU = 장면 PPU × 정수배)는 그 배율로 줄여 견준다.
+/// </summary>
+public sealed class AnimSourceSprites
+{
+    private sealed record Entry(PixelImage Image, float PivotX, float PivotY, SpriteRef Ref);
+
+    private readonly Dictionary<int, List<Entry>> _byHash = [];
+
+    /// <summary>모은 스프라이트 수.</summary>
+    public int Count { get; private set; }
+
+    /// <summary>
+    /// 이미지 파일들(그 옆 <c>.meta</c>가 있는 것만)의 스프라이트를 읽는다. <paramref name="scenePixelsPerUnit"/>는 애니메이션 장면의 유닛당 픽셀 —
+    /// 텍스처 PPU가 그 정수배가 아니면 크기가 맞지 않아 그 파일은 쓰지 않는다. 읽지 못하는 파일은 건너뛴다.
+    /// </summary>
+    public static AnimSourceSprites Load(IEnumerable<string> imagePaths, double scenePixelsPerUnit)
+    {
+        var result = new AnimSourceSprites();
+        foreach (var path in imagePaths.Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            if (!File.Exists(path) || UnityMeta.TryRead(UnityMeta.GetMetaPath(path)) is not { Guid: { } guid } meta) continue;
+            double ratio = meta.PixelsPerUnit / Math.Max(1e-6, scenePixelsPerUnit);
+            int scale = (int)Math.Round(ratio);
+            if (scale < 1 || Math.Abs(ratio - scale) > 0.01) continue;
+            PixelImage sheet;
+            try
+            {
+                sheet = PngIO.Load(path);
+            }
+            catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException)
+            {
+                continue;
+            }
+            if (meta.Sprites.Count == 0)
+                result.Add(sheet, sheet.Bounds, meta.SpritePivot, scale, new SpriteRef(21300000, guid));
+            else
+                foreach (var s in meta.Sprites)
+                    result.Add(sheet, s.ToTopLeftRect(sheet.Height), s.Pivot, scale, new SpriteRef(s.InternalId, guid));
+        }
+        return result;
+    }
+
+    private void Add(PixelImage sheet, System.Drawing.Rectangle rect, Pivot pivot, int scale, SpriteRef reference)
+    {
+        rect.Intersect(sheet.Bounds);
+        if (rect.Width <= 0 || rect.Height <= 0 || rect.Width % scale != 0 || rect.Height % scale != 0) return;
+        var cell = sheet.Crop(rect);
+        if (scale > 1)
+        {
+            if (Shrink(cell, scale) is not { } shrunk) return;
+            cell = shrunk;
+        }
+        var bounds = cell.GetOpaqueBounds();
+        if (bounds.IsEmpty) return;
+        var trimmed = bounds == cell.Bounds ? cell : cell.Crop(bounds);
+        // Unity 피벗: 칸 기준 0~1, 아래 왼쪽 원점 → 잘라 낸 그림 기준 픽셀(왼쪽 위 원점)
+        float px = pivot.X * cell.Width - bounds.X, py = (1 - pivot.Y) * cell.Height - bounds.Y;
+        int key = Hash(trimmed);
+        if (!_byHash.TryGetValue(key, out var list)) _byHash[key] = list = [];
+        list.Add(new Entry(trimmed, px, py, reference));
+        Count++;
+    }
+
+    /// <summary>
+    /// 투명 가장자리를 잘라 낸 그림 <paramref name="trimmed"/>와 그 기준 피벗(픽셀, 왼쪽 위 원점)이 같은 스프라이트(없으면 null).
+    /// </summary>
+    public SpriteRef? Find(PixelImage trimmed, float pivotX, float pivotY)
+    {
+        if (!_byHash.TryGetValue(Hash(trimmed), out var list)) return null;
+        foreach (var e in list)
+            if (Math.Abs(e.PivotX - pivotX) < 0.01f && Math.Abs(e.PivotY - pivotY) < 0.01f && e.Image.ContentEquals(trimmed))
+                return e.Ref;
+        return null;
+    }
+
+    /// <summary>
+    /// 오브젝트들의 프레임 중 여기서 스프라이트를 찾지 못하는 것이 있는지(모두 투명한 프레임은 셈하지 않음 — 엔진 내보내기에도 스프라이트가 없음).
+    /// 피벗·잘라 내기는 엔진 아틀라스(<see cref="AnimAtlas"/>)와 같은 기준.
+    /// </summary>
+    public bool Covers(IEnumerable<AnimObject> objects)
+    {
+        foreach (var o in objects)
+            foreach (var frame in o.Frames)
+            {
+                var bounds = frame.GetOpaqueBounds();
+                if (bounds.IsEmpty) continue;
+                var trimmed = bounds == frame.Bounds ? frame : frame.Crop(bounds);
+                if (Find(trimmed, o.PivotX - bounds.X, o.PivotY - bounds.Y) is null) return false;
+            }
+        return true;
+    }
+
+    private static int Hash(PixelImage image)
+    {
+        var hash = new HashCode();
+        hash.Add(image.Width);
+        hash.Add(image.Height);
+        hash.AddBytes(MemoryMarshal.AsBytes(image.Pixels.AsSpan()));
+        return hash.ToHashCode();
+    }
+
+    /// <summary>정수배로 키운 그림을 원래 크기로(칸마다 모든 픽셀이 같을 때만 — 아니면 null).</summary>
+    private static PixelImage? Shrink(PixelImage image, int scale)
+    {
+        int w = image.Width / scale, h = image.Height / scale;
+        var result = new PixelImage(w, h);
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
+            {
+                var c = image.Pixels[y * scale * image.Width + x * scale];
+                for (int dy = 0; dy < scale; dy++)
+                    for (int dx = 0; dx < scale; dx++)
+                        if (image.Pixels[(y * scale + dy) * image.Width + x * scale + dx] != c) return null;
+                result.Pixels[y * w + x] = c;
+            }
+        return result;
+    }
+}

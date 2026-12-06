@@ -2,6 +2,20 @@
 
 Bu dosya, CHANGELOG.md dosyasının (İngilizce asıl metin) aynı sürüm başlıklarını kullanan çevirisidir.
 
+## v1.14.167 (2026-12-07)
+
+### Unity dışa aktarma kaynak dosyaların sprite'larını kullanır
+- Bir animasyonu Unity'ye dışa aktarmak artık resimlerin kendi kopyasını paketlemez: prefab ve klipler, kaynak .chickxel dosyalarının dışa aktardığı katman sprite'larını gösterir. Bunlar yoksa veya güncel değilse, kaynak dosyalara bir Unity dışa aktarımı eklenip eklenmeyeceğini sorar (tüm kostümler dahil, kostüm varsa Sprite Library'lerle) ve onu oraya kaydeder. Bulunamayan resimler yine animasyonun kendi atlasına girer.
+
+### Akıcı animasyon dışa aktarımları
+- GIF, APNG, PNG, MP4 ve yeni sekme dışa aktarımları, sahnedeki Akıcı oynatma gibi anahtarlar arasını çizer (saniyede yaklaşık 50 kare). Sahne karesi başına bir resim almak için Anahtarlar arasını çiz seçeneğini kapatın. Dışa aktarma penceresinde artık resim ayarları (ölçek, yumuşak kenarlar, anahtarlar arasını çiz) var ve önizlemesi de aynı şekilde oynar.
+
+### Önizlemelerde yakınlaştırma ve kaydırma
+- Çizim önizlemesi veya Animasyon önizlemesi üzerinde kaydırarak fare çevresinde yakınlaştırın, herhangi bir fare düğmesiyle sürükleyerek kaydırın. Yakınlaştırma düğmesi bu durumda Elle gösterir; Sığdır'ı veya bir katı seçmek yeniden ortalar. Sürüklemeden tıklamak yine büyük pencereyi (sol) veya menüyü (sağ) açar.
+
+### Her zaman oynayan animasyon önizlemesi
+- Animasyon sekmesinde denetçinin üstündeki Önizleme paneli, oynatma çubuğundan bağımsız olarak her zaman oynar: sahne gibi çizer (aynı pikseller, efektler ve Akıcı ayarı) ve Çizim önizlemesiyle aynı düğmelere sahiptir: döngü ayarlı oynat/duraklat, FPS, yakınlaştırma ve arka plan. Hangi animasyonu göstereceğini seçin; üzerinde kaydırarak yakınlaştırın, sürükleyerek kaydırın (yakınlaştırma düğmesi Elle gösterir, Sığdır'ı veya bir katı seçmek yeniden ortalar). Fon açıkken önizleme fon resmini sahnedekiyle aynı yerde, çevresinde seçilen arka plan rengiyle gösterir. Paneli daraltın ya da dosya sekme çubuğunun sağ ucundaki (veya kendi başlık çubuğundaki) bölme düğmesiyle sahnenin yanında göstererek sahneyi ikiye bölün.
+
 ## v1.14.166 (2026-12-06)
 
 ### Dosya listesi küçük resimleri düzenlemeleri hemen izler

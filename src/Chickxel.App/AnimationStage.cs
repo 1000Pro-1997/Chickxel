@@ -146,7 +146,10 @@ internal sealed class AnimationStage : Control
     }
 
     /// <summary>그림들을 차례로(뒤 → 앞) 그린다: 그림 픽셀 → 화면 원근 사상을 변환 행렬로 걸고, 가까운 픽셀·각진 가장자리로.</summary>
-    private void DrawQuads(DrawingContext g, IReadOnlyList<AnimQuad> quads)
+    private void DrawQuads(DrawingContext g, IReadOnlyList<AnimQuad> quads) => DrawQuads(g, quads, BitmapOf);
+
+    /// <summary>무대와 같은 방식으로 그림들을 그린다(<paramref name="bitmapOf"/> = 그림의 비트맵 — 부르는 쪽이 모아 둠).</summary>
+    internal static void DrawQuads(DrawingContext g, IReadOnlyList<AnimQuad> quads, Func<PixelImage, WriteableBitmap> bitmapOf)
     {
         using var options = g.PushRenderOptions(new RenderOptions { BitmapInterpolationMode = BitmapInterpolationMode.None, EdgeMode = EdgeMode.Aliased });
         foreach (var q in quads)
@@ -156,7 +159,7 @@ internal sealed class AnimationStage : Control
             using var transform = g.PushTransform(new Matrix(h[0], h[3], h[6], h[1], h[4], h[7], h[2], h[5], h[8]));
             using var opacity = g.PushOpacity(q.Opacity);
             var rect = new Rect(0, 0, q.Image.Width, q.Image.Height);
-            g.DrawImage(BitmapOf(q.Image), rect, rect);
+            g.DrawImage(bitmapOf(q.Image), rect, rect);
         }
     }
 

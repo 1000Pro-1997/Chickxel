@@ -1364,18 +1364,19 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Number</th><th>Item and use</th></tr></thead>
 <tbody>
-<tr><td>①</td><td>Playback view. It plays the <a class="term" href="#screen-tags">tag</a> selected in the <a class="term" href="#screen-timeline">timeline</a>; with two or more <a class="term" href="#screen-timeline">frame headers</a> selected it loops only those frames; otherwise it loops all frames. Click it for the enlarged view.</td></tr>
+<tr><td>①</td><td>Playback view. It plays the <a class="term" href="#screen-tags">tag</a> selected in the <a class="term" href="#screen-timeline">timeline</a>; with two or more <a class="term" href="#screen-timeline">frame headers</a> selected it loops only those frames; otherwise it loops all frames. Click it without dragging for the enlarged view.</td></tr>
 <tr><td>②</td><td>Preview FPS (0–60, 0 at first). 0 uses each frame's own duration.</td></tr>
-<tr><td>③</td><td>Click to cycle Fit → 1× → 2× → 4×, or pick from the list with the small arrow or a right-click.</td></tr>
+<tr><td>③</td><td>Click to cycle Fit → 1× → 2× → 4×, or pick from the list with the small arrow or a right-click. Zooming with the wheel or dragging switches it to <strong>Manual</strong>; choosing Fit or a multiple again re-centers the image.</td></tr>
 <tr><td>④</td><td>Background. Click to cycle checker → black → white → gray → green → custom, or open the list with the small arrow or a right-click.</td></tr>
 </tbody>
 </table></div>
+<p>Over ①, the mouse wheel zooms around the pointer, and dragging with the left, right or middle button pans the image. A click without dragging still opens the enlarged view (left) or the menu (right).</p>
 <h4>Playback</h4>
 <ul>
 <li>⑥ Play or stop with the play button or <span class="key" data-cmd="프레임·레이어/재생 / 정지"><kbd>Shift</kbd>+<kbd>Enter</kbd></span>. The down arrow next to it (<strong>Playback settings (repeat, pause at the end)</strong>) opens the playback settings.</li>
 <li>A short tap of <kbd>Space</kbd> (under 0.4 seconds) in the main window also plays or stops; holding it while dragging pans. A focused text field gets the key instead.</li>
 <li>If effects fall behind, playback holds the current frame until the next is ready.</li>
-<li>FPS, zoom, background and playback settings are app settings, so they carry over to other documents and the next launch.</li>
+<li>FPS, zoom, background and playback settings are app settings, so they carry over to other documents and the next launch. A <strong>Manual</strong> zoom from the wheel or dragging isn't saved; the next launch starts at Fit.</li>
 </ul>
 <figure class="shot"><img src="../assets/guide/screen-preview-loop.png" alt="The playback settings popup opened from the down arrow next to the play button: the Repeat group (Loop forever, Play once, Fixed count) and the pause (ms) after the last frame" width="327" height="455" loading="lazy"><figcaption>⑦ Playback settings popup</figcaption></figure>
 <ul class="marks">
@@ -1395,7 +1396,7 @@
 <p>⑤ Click the arrow at the right end of the header (<strong>Collapse preview</strong>) to leave only the header; <a class="term" href="#screen-tool-settings">Tool options</a> takes the space. Click again to expand. The state is kept for the next launch.</p>
 <h4>Copying and saving</h4>
 <figure class="shot"><img src="../assets/guide/screen-preview-2.png" alt="Preview right-click menu: Copy image, Copy enlarged, Save frame, Save as GIF" width="308" height="238" loading="lazy"><figcaption>⑧ Right-click menu</figcaption></figure>
-<p>⑧ Right-click the preview image for copy and save commands. During playback they use the frame shown when you right-clicked.</p>
+<p>⑧ Right-click the preview image without dragging for copy and save commands. During playback they use the frame shown when you right-clicked.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th></tr></thead>
 <tbody>
@@ -1412,10 +1413,10 @@
 <p>With <a class="term" href="#screen-timeline">layers</a> that have several <a class="term" href="#parts-skins">skins</a> or with <a href="#parts-outfits">skin presets</a>, a <strong>Skins</strong> row appears below the preview. Pick a preset first, then the skin to show for each layer. Click a layer name or <strong>Settings…</strong> to open the <a href="#parts-skin-manager">skin settings window</a>.</p>
 <h4>Enlarged view and preview tab</h4>
 <figure class="shot"><img src="../assets/guide/screen-preview-large.png" alt="Enlarged preview window showing the wolf-eared adventurer" width="750" height="782" loading="lazy"><figcaption>⑧ Enlarged preview window</figcaption></figure>
-<p>Click the preview image to open ⑧ the enlarged view, which shows the same playback, background and skins at the largest whole zoom that fits.</p>
+<p>Click the preview image without dragging to open ⑧ the enlarged view, which shows the same playback, background and skins at the largest whole zoom that fits.</p>
 <ul>
 <li>Only one opens, and you can resize it. <kbd>Space</kbd> plays or stops, <kbd>Esc</kbd> closes and right-click opens the preview menu.</li>
-<li>In the enlarged window and the <a class="term" href="#screen-tabs">preview tab</a>, the wheel zooms around the cursor (up to 64×) and dragging pans. Double-click fits again (<kbd>0</kbd> too in the enlarged window).</li>
+<li>In the enlarged window and the <a class="term" href="#screen-tabs">preview tab</a>, the wheel zooms around the cursor (up to 64×) and dragging with the left, right or middle button pans. Double-click fits again (<kbd>0</kbd> too in the enlarged window).</li>
 <li>While a <a href="#screen-tabs">preview tab</a> is open, clicking the image brings that tab forward instead.</li>
 </ul>
 
@@ -4893,7 +4894,7 @@
 <tr><td><a href="#animation-backdrop">Backdrop</a></td><td>A reference picture shown behind the scene</td></tr>
 <tr><td><a href="#animation-timeline">Animation timeline</a></td><td>Selecting, moving and deleting keys; <a class="term" href="#animation-timeline">key eases</a></td></tr>
 <tr><td><a href="#animation-graph">Graph view</a></td><td>Viewing and editing value curves</td></tr>
-<tr><td><a href="#animation-playback">Playback bar and length</a></td><td>Choosing an animation (walk, attack and so on), playback buttons, FPS and frame length, animation length, popping the <a class="term" href="#screen-timeline">timeline</a> out</td></tr>
+<tr><td><a href="#animation-playback">Playback bar and length</a></td><td>Choosing an animation (walk, attack and so on), playback buttons, FPS and frame length, animation length, popping the <a class="term" href="#screen-timeline">timeline</a> out, the always-playing Preview pane</td></tr>
 <tr><td><a href="#animation-effects">Animation effects</a></td><td>Adding and editing effects that come from motion, such as slash trails (beta)</td></tr>
 <tr><td><a href="#animation-export">Exporting and scene settings</a></td><td>The export window (GIF, APNG, PNG, MP4, Unity, Godot) and export list, scene settings, rendering to an image</td></tr>
 </tbody>
@@ -4901,7 +4902,7 @@
 
 <h3 id="animation-screen">Screen layout</h3>
 <p>Click the <strong><span class="nolink">Animation</span></strong> tab in the <a class="term" href="#screen-top-bar">top bar</a> when you want to move the pictures you drew. The whole window switches to the animation screen; click <strong><span class="nolink">Draw</span></strong> to go back to drawing. The animation stays as it is while you look at other tabs.</p>
-<figure class="shot"><img src="../assets/guide/animation-screen.png" alt="Animation tab: on the left the import pane with Files, Animations and Open documents buttons and the object list with Legs, Body, Head and Weapon under Character and Gear, each row with a check box and skin chip; in the middle the vertical toolbar with folder and effects buttons at the top, a New animation file tab, the scene with the wolf-eared adventurer holding a sword, and below it the playback bar starting with the attack animation box and the timeline with keys; on the right the inspector with Weapon's values and scene settings; backdrop and snap buttons at the right of the top bar; New, Open and Save at the bottom and the Export… button at the bottom right" width="1600" height="932" loading="lazy"><figcaption>① Animation tab · ② Import pane · ③ Object hierarchy · ④ Stage toolbar · ⑤ Options bar · ⑥ Scene · ⑦ Playback bar · ⑧ Timeline · ⑨ Inspector · ⑩ File buttons · ⑪ Files and effects pane buttons · ⑫ Animation file tabs</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/animation-screen.png" alt="Animation tab: on the left the import pane with Files, Animations and Open documents buttons and the object list with Legs, Body, Head and Weapon under Character and Gear, each row with a check box and skin chip; in the middle the vertical toolbar with folder and effects buttons at the top, a New animation file tab, the scene with the wolf-eared adventurer holding a sword, and below it the playback bar starting with the attack animation box and the timeline with keys; on the right the inspector with Weapon's values and scene settings; backdrop and snap buttons at the right of the top bar; New, Open and Save at the bottom and the Export… button at the bottom right; at the top of the right column the Preview pane playing the wolf-eared adventurer, and the split button at the right end of the file tab row" width="1600" height="932" loading="lazy"><figcaption>① Animation tab · ② Import pane · ③ Object hierarchy · ④ Stage toolbar · ⑤ Options bar · ⑥ Scene · ⑦ Playback bar · ⑧ Timeline · ⑨ Inspector · ⑩ File buttons · ⑪ Files and effects pane buttons · ⑫ Animation file tabs · ⑬ Preview pane · ⑭ Split button</figcaption></figure>
 <ul class="marks">
 <li>① <strong><span class="nolink">Animation</span></strong> tab: the tab you're viewing has a light background with a blue line underneath.</li>
 <li>② Import pane: pick files or open documents to add as objects, and open animation files (see <a href="#animation-add">Adding images</a>). Fold and unfold it with the folder button in ⑪.</li>
@@ -4915,6 +4916,8 @@
 <li>⑩ <strong><span class="nolink">New</span></strong> · <strong><span class="nolink">Open…</span></strong> · <strong><span class="nolink">Save…</span></strong> · <strong><span class="nolink">Save as…</span></strong>: work with animation files (see “Files” below). <strong><span class="nolink">Export…</span></strong> (<kbd>Ctrl</kbd>+<kbd>E</kbd>) at the right end of the button row exports to files such as GIF and MP4 or to a game engine (see <a href="#animation-export">Exporting</a>).</li>
 <li>⑪ Files and effects pane buttons: the folder button at the top of the <a class="term" href="#screen-toolbar">toolbar</a> turns the ② import pane on and off in the far-left pane, and the effects button below it does the same for the <a href="#animation-effects">animation effects</a> list (same icons and tooltips as the drawing screen's <a class="term" href="#screen-file-browser">file browser</a> and effect list buttons). With both on, the pane splits into files on top and effects below; with both off, it folds away smoothly. The state is remembered when you restart the app.</li>
 <li>⑫ Animation file tabs: each open animation file gets its own tab (like the <a class="term" href="#screen-tabs">document tabs</a> on the drawing screen; a dot after the name marks unsaved changes). Each tab keeps its own scene, <a class="term" href="#files-history">undo history</a>, <span class="nolink">selection</span>, folding and frame, and the open files and chosen tab come back when you restart the app.</li>
+<li>⑬ <strong><span class="nolink">Preview</span></strong> pane: always plays an animation (separately from the playback bar). Fold and unfold it with the button at the right of its title row, and drag its bottom edge to change its height (see “Preview pane” under <a href="#animation-playback">Playback bar and length</a>).</li>
+<li>⑭ Split button: at the right end of the file tab row. Moves ⑬ into the right half of the stage; click again to put it back above ⑨. Its place, folding and height are remembered after restarting the app.</li>
 </ul>
 <h4>Scene</h4>
 <p>The scene has no <a class="term" href="#screen-canvas">canvas</a>: an endless floor with a grid and a red X axis and green Y axis through the origin. The selected object gets a blue outline and its descendants a faint one, so you can see which pictures move together. A line at the bottom of the scene shows how to use the current tool.</p>
@@ -5235,7 +5238,7 @@
 <li>③ Animation menu: <strong><span class="nolink">New animation</span></strong> · <strong><span class="nolink">Duplicate this animation</span></strong> · <strong><span class="nolink">Rename</span></strong> · <strong><span class="nolink">Loop in game engines</span></strong> (on/off) · <strong><span class="nolink">Move up (first = engine default)</span></strong> · <strong><span class="nolink">Move down</span></strong> · <strong><span class="nolink">Delete this animation</span></strong> (not possible when it's the only one). Duplicate makes a new animation with a copy of the current animation's keys.</li>
 <li>④ First frame · previous key (<kbd>,</kbd>) · play/pause (<kbd>Space</kbd>) · next key (<kbd>.</kbd>) · last frame.</li>
 <li>⑤ Loop: when on, playback starts over at the end.</li>
-<li>⑥ <strong><span class="nolink">Smooth</span></strong>: when on, playback also draws in-between frames so motion looks smooth even at a low FPS. It's for the preview only; rendered images and GIFs step frame by frame at the FPS, so turn it off to see exactly that result. The setting is remembered.</li>
+<li>⑥ <strong><span class="nolink">Smooth</span></strong>: when on, playback also draws in-between frames so motion looks smooth even at a low FPS. It applies to the stage and the Preview pane; rendering and picture-file export follow their own <a href="#animation-export"><strong><span class="nolink">Draw between keys</span></strong></a> setting. The setting is remembered.</li>
 <li>⑦ <strong><span class="nolink">Frame</span></strong>: the current frame number. <kbd>←</kbd> and <kbd>→</kbd> step one frame, or 10 frames with <kbd>Shift</kbd>.</li>
 <li>⑧ Clock button: hover to see the length and FPS; click to open ⑫.</li>
 <li>⑨ Turns the <a href="#animation-graph">graph view</a> on and off.</li>
@@ -5251,6 +5254,21 @@
 <h4>Animation length</h4>
 <p>The length isn't set by hand (like a Unity clip). The chosen animation runs up to the frame after its last key, shown as “25 frames · 2.08 s”, and playback, looping, rendering and export use that range. Without keys it's one loop of the animated pictures.</p>
 <p>Move past the end and change a value to add a key and make it longer; delete the last key or move it earlier to make it shorter.</p>
+<h4>Preview pane</h4>
+<p>The <strong><span class="nolink">Preview</span></strong> pane at the top of the right column always plays the animation you're editing. It starts playing right away and runs on its own clock, apart from the playback bar's play button and frame, so you can watch the motion while the stage is stopped and you edit keys. Its button row is the same as the drawing screen's <a href="#screen-preview">preview pane</a>.</p>
+<figure class="shot"><img src="../assets/guide/animation-playback-2.png" alt="Preview pane: Preview in the title row with split and fold buttons at its right, the wolf-eared adventurer playing on a checkerboard with 12/25 · 12 FPS at the bottom left, the Current animation box below, and at the bottom the pause button and arrow, FPS 0, the Fit scale button and arrow and the checkerboard background button and arrow" width="344" height="262" loading="lazy"><figcaption>⑬ Animation to show · ⑭ Play/pause and playback settings · ⑮ FPS · ⑯ Scale · ⑰ Background · ⑱ Split button · ⑲ Fold</figcaption></figure>
+<ul class="marks">
+<li>⑬ Animation to show: <strong><span class="nolink">Current animation</span></strong> at the top follows the animation chosen in ①; pick another animation to play only that one, whatever the playback bar shows.</li>
+<li>⑭ Play/pause: stops or restarts only the preview. The arrow next to it opens the playback settings (same as the drawing preview): <strong><span class="nolink">Loop forever</span></strong> · <strong><span class="nolink">Play once</span></strong> · <strong><span class="nolink">Fixed count</span></strong>, and a <strong><span class="nolink">Pause</span></strong> after the last frame.</li>
+<li>⑮ FPS: the preview playback speed. 0 follows the scene FPS; right-click the box for presets.</li>
+<li>⑯ Scale: click to cycle Fit → 1× → 2× → 4×; the arrow next to it or a right-click shows the list.</li>
+<li>⑰ Background: click to cycle checkerboard → black → white → gray → green → custom color; the arrow next to it or a right-click shows the list.</li>
+<li>⑱ Split button: moves the preview into the right half of the stage or back above the inspector (same as the split button at the right end of the file tab row).</li>
+<li>⑲ Fold: folds the pane down to its title row or unfolds it. Hidden while the preview sits beside the stage.</li>
+</ul>
+<p>Pictures are drawn the same way as on the stage (nearest pixel, animation effects, and in-between frames when ⑥ is on). The current frame/length and FPS show at the bottom left. With the <a href="#animation-backdrop">Backdrop</a> turned on in the <a class="term" href="#screen-top-bar">top bar</a>, the preview shows it too, at the same place, size and opacity as on the stage, and the rest is the background chosen in ⑰.</p>
+<p>Roll the wheel over the preview to zoom in and out around the mouse (in the same steps as the drawing preview), and drag with any mouse button to move the view. ⑯ then shows <strong><span class="nolink">Manual</span></strong>; pick Fit or a multiple again to return to the center of the picture at that scale.</p>
+<p>Click ⑱ or the split button at the right end of the file tab row to move the preview into the right half of the stage (drag the divider between them to change the width); click again to bring it back above the inspector. Above the inspector, drag its bottom edge to change the height. Its place, folding and height are remembered after restarting the app.</p>
 
 <h3 id="animation-effects">Animation effects</h3>
 <p>Use these to add effects that come from motion to an object, such as the slash trail of a swung sword. The feature is still being refined, so the effects pane title and the <span class="nolink">effect box</span> in the inspector have “(beta)” after their names. For now there is one effect, <span class="nolink">Slash trail</span>.</p>
@@ -5298,7 +5316,7 @@
 
 <h3 id="animation-export">Exporting and scene settings</h3>
 <p>Use these to export the finished animation as picture files such as GIF, APNG and MP4 or as game engine files, or to render it to <a class="term" href="#screen-timeline">frames</a>. File export happens in the window opened with <strong><span class="nolink">Export…</span></strong> (<kbd>Ctrl</kbd>+<kbd>E</kbd>) at the right of the bottom button row; rendering sits at the bottom of the inspector (at the top when no object is selected), together with the scene settings.</p>
-<figure class="shot"><img src="../assets/guide/animation-export.png" alt="The inspector with no object selected and the right end of the bottom button row: the Scene box (pixels per unit 16, background none, camera Perspective off with a dimmed distance of 400), the Render to image box (scale 1, Smooth edges off, a note about 25 frames at 12 fps, and Open as new tab) and the Export… button in the button row" width="320" height="514" loading="lazy"><figcaption>① Scene · ② Export button (right of the button row) · ③ Render to image</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/animation-export.png" alt="The inspector with no object selected and the right end of the bottom button row: the Scene box (pixels per unit 16, background none, camera Perspective off with a dimmed distance of 400), the Render to image box (scale 1, Smooth edges off, Draw between keys on, a note about 25 frames at 12 fps, and Open as new tab) and the Export… button in the button row" width="320" height="490" loading="lazy"><figcaption>① Scene · ② Export button (right of the button row) · ③ Render to image</figcaption></figure>
 <h4>Scene settings</h4>
 <ul class="marks">
 <li>① <strong><span class="nolink">Scene</span></strong>: settings for the whole scene.</li>
@@ -5315,16 +5333,17 @@
 <ul class="marks">
 <li>② <strong><span class="nolink">Export…</span></strong> (<kbd>Ctrl</kbd>+<kbd>E</kbd>): at the right of the bottom button row, and the main use of this tab. It opens a window laid out like the drawing screen's export window (picture below).</li>
 </ul>
-<figure class="shot"><img src="../assets/guide/animation-export-2.png" alt="Export animation window: in the export list on the left, a wolf.gif — GIF row (selected) with its save check box on and a wolf — Unity row; in the middle the Format box (GIF, Name wolf .gif, Folder, Change location…, the file to be made wolf@attack.gif) and the Animations box (All animations off, attack on, walk off); on the right the playback preview of the wolf-eared adventurer; the blue Export and Close buttons at the bottom" width="1180" height="672" loading="lazy"><figcaption>④ Export list · ⑤ Format · ⑥ Animations · ⑦ Preview · ⑧ Export</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/animation-export-2.png" alt="Export animation window: in the export list on the left, a wolf.gif — GIF row (selected) with its save check box on and a wolf — Unity row; in the middle the Format box (GIF, Name wolf .gif, Folder, Change location…, the file to be made wolf@attack.gif) and the Animations box (All animations off, attack on, walk off) and below it the Picture box (Scale 1, Smooth edges off, Draw between keys on); on the right the playback preview of the wolf-eared adventurer; the blue Export and Close buttons at the bottom" width="1180" height="672" loading="lazy"><figcaption>④ Export list · ⑤ Format · ⑥ Animations · ⑦ Preview · ⑧ Export · ⑨ <span class="nolink">Picture</span></figcaption></figure>
 <ul class="marks">
 <li>④ <strong><span class="nolink">Export list</span></strong>: what this animation exports (saved in the animation file). Each row has a check box at the front (also make it when saving), its name and format, and a trash button (remove); <strong><span class="nolink">Add</span></strong> copies the selected row under another name. You can have several rows of the same format with different names or folders, and the first time you open the window a GIF row is created. Changes to the list can be undone.</li>
 <li>⑤ <strong><span class="nolink">Format</span></strong>: the selected row's format (table below), <strong><span class="nolink">Name</span></strong> (the start of the file name; the animation file's name at first), <strong><span class="nolink">Folder</span></strong> (next to the animation file at first; pick with <strong><span class="nolink">Change location…</span></strong>; stored relative to the animation file's folder), and below them the names of the files to be made.</li>
 <li>⑥ <strong><span class="nolink">Animations</span></strong>: <span class="nolink">All animations</span> (including ones added later), or turn it off and export only the checked ones. Game engine formats always export every animation as clips, so this box is hidden for them.</li>
-<li>⑦ Preview: plays the first animation the selected row exports.</li>
+<li>⑦ Preview: plays the first animation the selected row exports, drawn with the ⑨ settings.</li>
 <li>⑧ <strong><span class="nolink">Export</span></strong>: writes the selected row right away. Existing files are overwritten, and the window stays open with the written files listed at the bottom left (animations with nothing to draw or that are too large are skipped and reported). Close the window with Close.</li>
+<li>⑨ <strong><span class="nolink">Picture</span></strong>: <strong><span class="nolink">Scale</span></strong> · <strong><span class="nolink">Smooth edges</span></strong> · <strong><span class="nolink">Draw between keys</span></strong> (see the table under “Rendering to images” below). These are the same settings as ③ <strong><span class="nolink">Render to image</span></strong> and are saved with the scene; the box is hidden for game engine rows.</li>
 </ul>
 <p>With the check box at the front of a row in ④ on, that row is made again every time you save the animation file (<kbd>Ctrl</kbd>+<kbd>S</kbd>), like a drawing document's export list. If it can't be written you're told, and the save still goes through.</p>
-<p>Picture files are made one per animation. With one animation the file is <code>hero.gif</code>; with several, @ and the animation name are added, as in <code>hero@attack.gif</code>, and when they sit next to the animation file the file list groups them under it. Size follows Scale and Smooth edges under rendering, and looping follows “Loop in game engines” in the animation menu.</p>
+<p>Picture files are made one per animation. With one animation the file is <code>hero.gif</code>; with several, @ and the animation name are added, as in <code>hero@attack.gif</code>, and when they sit next to the animation file the file list groups them under it. Size and frame count follow ⑨, and looping follows “Loop in game engines” in the animation menu.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Format</th><th>What it makes</th></tr></thead>
 <tbody>
@@ -5339,7 +5358,7 @@
 <p>Choose Unity or Godot 4 in ⑤ to make files for the object tree as is in the chosen folder (such as an art folder inside the engine project). The window lists the files to be made (png, prefab, anim, controller and so on); existing files are overwritten, but Unity <code>.meta</code> guids are kept so links inside the engine don't break.</p>
 <ul>
 <li>The object tree is kept as is (parents, children and drawing order).</li>
-<li>Every picture is trimmed of transparent margins, identical pictures are stored once, and all go into one atlas PNG.</li>
+<li>Every picture is trimmed of transparent margins, identical pictures are stored once, and all go into one atlas PNG. Unity first uses the sprites the source files exported, as described below.</li>
 <li>Keys are exported with their eases instead of being baked per frame. Only stretches with a shape the engine can't reproduce are expanded into a key per frame.</li>
 <li>A turning 3D object is exported baked into pictures drawn for every scene frame. If the object has children, it is split into a placement node, a picture node and a turning node so the children still turn with it in the engine (see <a href="#animation-3d">3D objects</a>).</li>
 <li>One clip per animation: with several animations, Unity gets one Animator Controller state per <code>{name}_{animation}.anim</code> (just <code>{name}.anim</code> with one animation), and Godot gets one animation per animation in its AnimationPlayer. The first animation in the list plays by default, and the prefab's or node's initial look is that animation's frame 0. Animations with “Loop in game engines” turned off don't loop.</li>
@@ -5348,11 +5367,19 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Engine</th><th>Files created</th><th>Eases kept as is</th></tr></thead>
 <tbody>
-<tr><td>Unity</td><td>Atlas (sprites, pivots and pixels per unit in its <code>.meta</code>) · prefab (object tree, SpriteRenderer, Animator) · an <a class="term" href="#animation-playback">animation clip</a> (<code>.anim</code>) per animation · Animator Controller</td><td><span class="nolink">Linear</span> · <span class="nolink">Ease in</span> · <span class="nolink">Ease out</span> · <span class="nolink">Ease in and out</span> · <span class="nolink">Step (jump at the next key)</span> · <span class="nolink">Back in (pull back, then go)</span> · <span class="nolink">Back out (overshoot, then settle)</span></td></tr>
+<tr><td>Unity</td><td>Atlas (not made when every frame is found in the source sprites; sprites, pivots and pixels per unit in its <code>.meta</code>) · prefab (object tree, SpriteRenderer, Animator) · an <a class="term" href="#animation-playback">animation clip</a> (<code>.anim</code>) per animation · Animator Controller</td><td><span class="nolink">Linear</span> · <span class="nolink">Ease in</span> · <span class="nolink">Ease out</span> · <span class="nolink">Ease in and out</span> · <span class="nolink">Step (jump at the next key)</span> · <span class="nolink">Back in (pull back, then go)</span> · <span class="nolink">Back out (overshoot, then settle)</span></td></tr>
 <tr><td>Godot 4</td><td>Atlas · scene (<code>.tscn</code>: a Node2D/Sprite2D tree and an AnimationPlayer with one animation per animation). Godot is 2D, so depth Z and X/Y rotation are left out.</td><td><span class="nolink">Linear</span> · <span class="nolink">Ease in</span> · <span class="nolink">Ease out</span> · <span class="nolink">Ease in and out</span> · <span class="nolink">Step (jump at the next key)</span></td></tr>
 </tbody>
 </table></div>
 <p>Stretches with shapes not in the table (elastic and bounce, and for Godot also back in and back out) are expanded into per-frame keys, so the motion is the same. Engine units use <strong><span class="nolink">Pixels per unit</span></strong> from the scene settings.</p>
+<p>When exporting to Unity, the sprites are looked up in the <a class="term" href="#screen-timeline">layer</a> atlases that the source <code>.chickxel</code> files (the ones the objects were added from) exported for Unity (<code>.meta</code>): sprites with the same picture and <a class="term" href="#tools-pivot">pivot</a> are found, and the prefab and clips point to them. If every frame is found, the animation's own <code>{name}.png</code> atlas isn't used, so the game project doesn't get two copies of the same pictures.</p>
+<p>If some frames aren't found (the source has no Unity <a class="term" href="#parts-export">layer atlas</a> export, or it was edited and not exported again), you're asked once per session.</p>
+<ul>
+<li><strong>Yes</strong>: adds a Unity layer atlas row to each source file (layer atlas only, all skins, a <a class="term" href="#parts-sprite-library">Sprite Library</a> if there are skins, folder = this Unity export folder, also made on save), or exports with the row it already has, and saves the source file. A source that's open is left modified for you to save.</li>
+<li><strong>No</strong>: uses the sprites that were found and puts the other frames in the animation atlas.</li>
+<li><strong>Cancel</strong>: doesn't export.</li>
+</ul>
+<p>Plain layers outside the <a class="term" href="#parts-concept">layer tree</a> aren't included in a layer atlas, so objects added from such layers always go into the animation atlas.</p>
 <h4>Rendering to images</h4>
 <ul class="marks">
 <li>③ <strong><span class="nolink">Render to image</span></strong>: draws every frame of the chosen animation as images (with several animations, the new tab's name includes the animation name). The box shows the frame count and FPS.</li>
@@ -5362,6 +5389,7 @@
 <tbody>
 <tr><td class="nolink">Scale</td><td>How many pixels one image pixel becomes (1 in new scenes). Bigger keeps rotated pixels smoother; at 1, rotated pixels snap back to the <a class="term" href="#screen-top-bar-view">pixel grid</a>.</td></tr>
 <tr><td class="nolink">Smooth edges</td><td>Samples each pixel 3×3 and averages it to smooth the edges of rotated pictures. Off = crisp, with no semi-transparency. Off in new scenes.</td></tr>
+<tr><td class="nolink">Draw between keys</td><td>Like <a href="#animation-playback"><strong><span class="nolink">Smooth</span></strong></a> in stage playback, adds frames between the scene frames so the motion is drawn smoothly at about 50 per second (GIF, APNG, PNG, MP4, new tab, gallery). On in new scenes; off = one picture per scene frame.</td></tr>
 <tr><td class="nolink">Open as new tab</td><td>Renders every frame (with a progress window), opens them as a new <a class="term" href="#screen-tabs">document tab</a> and switches to the drawing screen. You can edit that document and <a href="#export">export</a> it (if you only need an animated picture file, the export window above is quicker).</td></tr>
 </tbody>
 </table></div>

@@ -59,16 +59,30 @@ public static class AnimFileExport
         if (Area(s, s.ActiveAction, out bool tooLarge) is not { } area || tooLarge) return null;
         int scale = s.ExportScale, w = area.Width * scale, h = area.Height * scale;
         var view = AnimView.Of(area, scale);
-        var list = new List<PixelImage>();
-        for (int f = 0; f < s.Length; f++)
+        int steps = Steps(s), count = s.Length * steps;
+        var list = new List<PixelImage>(count);
+        for (int f = 0; f < count; f++)
         {
             token.ThrowIfCancellationRequested();
             var image = new PixelImage(w, h);
-            AnimRenderer.Render(s, f, image, view, s.ExportSmooth ? 3 : 1, snap: true);
+            AnimRenderer.Render(s, f / (double)steps, image, view, s.ExportSmooth ? 3 : 1, snap: true);
             list.Add(image);
             progress?.Invoke(f + 1);
         }
-        return new AnimFrames(list, Math.Max(1, (int)Math.Round(1000.0 / Math.Max(1, s.Fps))));
+        return new AnimFrames(list, Math.Max(1, (int)Math.Round(1000.0 / (Math.Max(1, s.Fps) * steps))));
+    }
+
+    /// <summary>이어 그릴 때 초당 장 수(GIF는 1/100초 단위라 20ms = 50장이 가장 잘게 맞음).</summary>
+    public const int InBetweenFps = 50;
+
+    /// <summary>장면 프레임 하나를 몇 장으로 그리는지(키 사이를 이어 그리지 않거나 장면 FPS가 이미 높으면 1).</summary>
+    public static int Steps(AnimScene scene) => scene.ExportInBetween ? Math.Max(1, (int)Math.Round(InBetweenFps / (double)Math.Max(1, scene.Fps))) : 1;
+
+    /// <summary>애니메이션 <paramref name="action"/>을 그리면 나오는 장 수(진행 표시용 — <see cref="Render"/>와 같음).</summary>
+    public static int FrameCount(AnimScene scene, int action)
+    {
+        var s = scene.ActiveAction == action ? scene : scene.WithAction(action);
+        return s.Length * Steps(s);
     }
 
     /// <summary>
