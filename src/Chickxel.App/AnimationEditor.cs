@@ -1572,15 +1572,6 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
             if (_scene.Objects.All(o => o.Name != $"{name} {i}")) return $"{name} {i}";
     }
 
-    internal void DuplicateSelected()
-    {
-        if (Selected is not { } o) return;
-        var copy = o.Clone(newId: true);
-        copy.Name = UniqueName(o.Name);
-        Change(null, () => _scene.Objects.Insert(_scene.Objects.IndexOf(o) + 1, copy));
-        Select(copy);
-    }
-
     /// <summary>고른 오브젝트(여럿 고르기 포함)를 자손까지 지운다(한 번에 되돌림).</summary>
     internal void RemoveSelected()
     {
@@ -1956,6 +1947,9 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
             case Key.OemPeriod when !cmd: JumpKey(1); break;
             case Key.K when !cmd: KeyAll(); break;
             case Key.D when cmd: DuplicateSelected(); break;
+            case Key.C when cmd && !shift: CopySelected(); break;
+            case Key.X when cmd && !shift: CutSelected(); break;
+            case Key.V when cmd && !shift: PasteObjects(); break;
             case Key.A when cmd:
                 if (Selected is { } all) SelectRowKeys(all, null);
                 break;

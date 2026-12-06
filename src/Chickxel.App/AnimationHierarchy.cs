@@ -441,16 +441,23 @@ internal sealed class AnimationHierarchy : Control
         }
         // 빈 오브젝트는 누른 줄의 자식으로(빈 곳이면 맨 위 단계)
         var items = new List<object> { Item(UiStrings.Anim_CreateEmpty, VectorIcon.Package, () => _ed.AddEmpty(o)) };
+        // 복사·잘라내기는 고른 것(자식까지), 붙여넣기는 고른 것 뒤에
+        var paste = Item(MainStrings.Menu_Edit_Paste_097 + " (Ctrl+V)", null, _ed.PasteObjects);
+        paste.IsEnabled = _ed.CanPaste;
         if (o is not null)
         {
             items.Add(new Separator());
             items.Add(Item(UiStrings.Anim_Rename, null, _ed.FocusName));
+            items.Add(Item(MainStrings.Menu_Edit_Cut_093 + " (Ctrl+X)", null, _ed.CutSelected));
+            items.Add(Item(MainStrings.Menu_Edit_Copy_095 + " (Ctrl+C)", VectorIcon.Copy, _ed.CopySelected));
+            items.Add(paste);
             items.Add(Item(UiStrings.Anim_Duplicate, VectorIcon.Copy, _ed.DuplicateSelected));
             if (o.ParentId is not null)
                 items.Add(Item(UiStrings.Anim_Unparent, null, () => _ed.Change(null, () => _ed.Scene.Move(o, null, null, _ed.Frame))));
             items.Add(new Separator());
             items.Add(Item(UiStrings.Anim_Remove, VectorIcon.Trash, _ed.RemoveSelected));
         }
+        else items.Add(paste);
         PopupMenus.Show(this, items);
     }
 }
