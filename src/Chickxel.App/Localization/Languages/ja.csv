@@ -504,7 +504,7 @@ UiStrings.Anim_ActionDelete,このアニメーションを削除,Delete this ani
 UiStrings.Anim_ActionNamePrompt,アニメーション名,Animation name
 UiStrings.Anim_ActionDeleteAsk,アニメーション「{0}」とそのキーをすべて削除しますか？,Delete the animation '{0}' and all its keys?
 UiStrings.Anim_FileExport,書き出し…,Export…
-UiStrings.Anim_FileExportTip,アニメーションを GIF・APNG・フレームごとの PNG・MP4 で書き出します（アニメーションごとに1つ。アニメーションファイルの横に置くとファイル一覧でその下にまとまります）,"Exports animations as GIF, APNG, PNG per frame or MP4 files, one per animation. Next to the animation file, they're grouped under it in the file list."
+UiStrings.Anim_FileExportTip,アニメーションを GIF・APNG・フレームごとの PNG・MP4（アニメーションごとに1つ。アニメーションファイルの横に置くとファイル一覧でその下にまとまります）、または Unity・Godot のファイルに書き出します（Ctrl+E）,"Exports animations as GIF, APNG, PNG per frame or MP4 files (one per animation; next to the animation file they're grouped under it in the file list) or as Unity or Godot files (Ctrl+E)"
 UiStrings.Anim_FileExportTitle,アニメーションを書き出し,Export animation
 UiStrings.Anim_FileExportOk,書き出し,Export
 UiStrings.Anim_FileExportActions,アニメーション,Animations
@@ -524,6 +524,8 @@ UiStrings.Anim_FileExportFailed,書き出せませんでした: {0},Couldn't exp
 UiStrings.Anim_FileExportSkipped,描くものがないか大きすぎてスキップしたアニメーション: {0},Skipped animations with nothing to draw or too large: {0}
 UiStrings.FileBrowser_AnimationBadge,アニメーションファイル — アニメーションタブで開きます,Animation file — opens in the Animation tab
 UiStrings.Anim_EditInDraw,描画で編集,Edit in Draw
+UiStrings.Anim_FormatUnity,Unity（プレハブ・アニメーションクリップ）,Unity (prefab and animation clips)
+UiStrings.Anim_FormatGodot,Godot 4（シーン・AnimationPlayer）,Godot 4 (scene and AnimationPlayer)
 UiStrings.Anim_Rename,名前の変更,Rename
 UiStrings.Anim_Save,保存…,Save…
 UiStrings.Anim_SaveAs,名前を付けて保存…,Save as…

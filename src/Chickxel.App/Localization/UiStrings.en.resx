@@ -3867,7 +3867,7 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="Anim_ActionNamePrompt" xml:space="preserve"><value>Animation name</value></data>
   <data name="Anim_ActionDeleteAsk" xml:space="preserve"><value>Delete the animation '{0}' and all its keys?</value></data>
   <data name="Anim_FileExport" xml:space="preserve"><value>Export…</value></data>
-  <data name="Anim_FileExportTip" xml:space="preserve"><value>Exports animations as GIF, APNG, PNG per frame or MP4 files, one per animation. Next to the animation file, they're grouped under it in the file list.</value></data>
+  <data name="Anim_FileExportTip" xml:space="preserve"><value>Exports animations as GIF, APNG, PNG per frame or MP4 files (one per animation; next to the animation file they're grouped under it in the file list) or as Unity or Godot files (Ctrl+E)</value></data>
   <data name="Anim_FileExportTitle" xml:space="preserve"><value>Export animation</value></data>
   <data name="Anim_FileExportOk" xml:space="preserve"><value>Export</value></data>
   <data name="Anim_FileExportActions" xml:space="preserve"><value>Animations</value></data>
@@ -3886,6 +3886,8 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="Anim_FileExportSkipped" xml:space="preserve"><value>Skipped animations with nothing to draw or too large: {0}</value></data>
   <data name="FileBrowser_AnimationBadge" xml:space="preserve"><value>Animation file — opens in the Animation tab</value></data>
   <data name="Anim_EditInDraw" xml:space="preserve"><value>Edit in Draw</value></data>
+  <data name="Anim_FormatUnity" xml:space="preserve"><value>Unity (prefab and animation clips)</value></data>
+  <data name="Anim_FormatGodot" xml:space="preserve"><value>Godot 4 (scene and AnimationPlayer)</value></data>
   <data name="Anim_Rename" xml:space="preserve"><value>Rename</value></data>
   <data name="Anim_Unparent" xml:space="preserve"><value>Unparent</value></data>
   <data name="Anim_Visible" xml:space="preserve"><value>Visible</value></data>

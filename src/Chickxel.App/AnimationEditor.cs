@@ -365,11 +365,8 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
             Ui.Button(VectorIcon.FolderOpen, UiStrings.Anim_Open, (_, _) => Dispatcher.UIThread.Post(OpenFile)),
             Ui.Button(VectorIcon.Save, UiStrings.Anim_Save, (_, _) => Dispatcher.UIThread.Post(() => SaveFile(false))),
             Ui.Button(UiStrings.Anim_SaveAs, (_, _) => Dispatcher.UIThread.Post(() => SaveFile(true)))));
-        // 단추 줄 오른쪽: 게임 엔진으로 내보내기(오브젝트 나무·스프라이트 아틀라스·키 곡선 그대로 — 유니티 프리팹·클립, 고도 씬)
-        AddFooter(Ui.Row(
-            Ui.Button(VectorIcon.Download, UiStrings.Anim_FileExport, (_, _) => Dispatcher.UIThread.Post(ExportFiles)).Tip(UiStrings.Anim_FileExportTip),
-            Ui.Button(UiStrings.Anim_ExportUnity, (_, _) => Dispatcher.UIThread.Post(() => ExportEngine(AnimEngine.Unity))).Tip(UiStrings.Anim_EngineInfo),
-            Ui.Button(UiStrings.Anim_ExportGodot, (_, _) => Dispatcher.UIThread.Post(() => ExportEngine(AnimEngine.Godot))).Tip(UiStrings.Anim_EngineInfo)),
+        // 단추 줄 오른쪽: 내보내기(Ctrl+E — 움직이는 그림·영상·Unity·Godot)
+        AddFooter(Ui.Button(VectorIcon.Download, UiStrings.Anim_FileExport, (_, _) => Dispatcher.UIThread.Post(ExportFiles)).Tip(UiStrings.Anim_FileExportTip),
             CancelButtonControl);
 
         // 그림 파일 끌어 놓기(창·탭 어디든) = 오브젝트로 넣기. 무대 위에서는 놓을 자리에 반투명 미리보기를 보이고 그 자리에 넣는다
@@ -1973,6 +1970,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
             case Key.OemPeriod when !cmd: JumpKey(1); break;
             case Key.K when !cmd: KeyAll(); break;
             case Key.D when cmd: DuplicateSelected(); break;
+            case Key.E when cmd && !shift: ExportFiles(); break;
             case Key.C when cmd && !shift: CopySelected(); break;
             case Key.X when cmd && !shift: CutSelected(); break;
             case Key.V when cmd && !shift: PasteObjects(); break;
@@ -2113,22 +2111,11 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
     }
 
     /// <summary>
-    /// 게임 엔진 파일로 내보낸다(<see cref="AnimEngineExport"/>): 폴더를 고르고(엔진 프로젝트의 그림 폴더 등), 이미 있는 파일이면 덮어쓸지 묻는다.
-    /// 이름은 저장한 애니메이션 파일 이름(없으면 맨 위 오브젝트 이름).
+    /// 게임 엔진 파일로 내보낸다(<see cref="AnimEngineExport"/> — 내보내기 창에서 고른 폴더·이름): 이미 있는 파일이면 덮어쓸지 묻는다.
     /// </summary>
-    private void ExportEngine(AnimEngine engine)
+    private void ExportEngine(AnimEngine engine, string folder, string name)
     {
-        if (_scene.Objects.Count == 0)
-        {
-            Ui.Info(this, UiStrings.Anim_ExportEmpty, UiStrings.Anim_Title);
-            return;
-        }
-        var title = engine == AnimEngine.Unity ? UiStrings.Anim_ExportUnity : UiStrings.Anim_ExportGodot;
-        if (Ui.PickFolder(this, title, _engineFolder ?? _folder()) is not { } folder) return;
-        _engineFolder = folder;
-        var raw = _path is null ? _scene.Tree()[0].Object.Name : Path.GetFileNameWithoutExtension(_path);
-        var name = string.Concat(raw.Split(Path.GetInvalidFileNameChars())).Trim();
-        if (name.Length == 0) name = UiStrings.Anim_Title;
+        var title = engine == AnimEngine.Unity ? UiStrings.Anim_FormatUnity : UiStrings.Anim_FormatGodot;
         var existing = AnimEngineExport.OutputPaths(_scene, folder, name, engine).Where(File.Exists).ToList();
         if (existing.Count > 0 && Ui.Ask(this, string.Format(CultureInfo.CurrentCulture, UiStrings.Anim_EngineOverwrite, string.Join("\n", existing.Select(Path.GetFileName))),
                 title, MessageButtons.OKCancel, MessageIcon.Warning) != DialogResult.OK)
@@ -2144,8 +2131,6 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
         }
     }
 
-    /// <summary>마지막으로 게임 엔진 파일을 내보낸 폴더(이 창이 열려 있는 동안).</summary>
-    private string? _engineFolder;
 
     /// <summary>
     /// 값 옆 키 표시(마름모): 없음 = 흐린 테두리, 키가 있는 값 = 파란 테두리, 지금 프레임에 키 = 채운 파랑.

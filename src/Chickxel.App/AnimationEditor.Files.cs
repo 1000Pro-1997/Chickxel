@@ -10,6 +10,8 @@ internal sealed partial class AnimationEditor
 {
     /// <summary>마지막으로 고른 내보내기 형식(이 창이 열려 있는 동안).</summary>
     private AnimFileFormat _fileFormat = AnimFileFormat.Gif;
+    /// <summary>마지막으로 고른 게임 엔진(그림 파일을 골랐으면 null).</summary>
+    private AnimEngine? _fileEngine;
 
     /// <summary>
     /// 내보낼 파일 이름 앞부분: 저장한 애니메이션 파일 이름(없으면 맨 위 오브젝트 이름). 파일 목록이 <c>{이름}@{애니메이션}.gif</c>를 그 파일 아래에 묶는다.
@@ -22,8 +24,8 @@ internal sealed partial class AnimationEditor
     }
 
     /// <summary>
-    /// 애니메이션을 그림 파일로 내보낸다: 창에서 애니메이션·형식·폴더(기본은 애니메이션 파일 옆)·이름을 고르고, 있는 파일은 덮어쓸지 묻고,
-    /// 애니메이션마다 그려 쓴다(되풀이는 그 애니메이션의 '게임 엔진에서 되풀이' 설정).
+    /// 내보내기(Ctrl+E): 창에서 애니메이션·형식(그림 파일·Unity·Godot)·폴더(기본은 애니메이션 파일 옆)·이름을 고르고, 있는 파일은 덮어쓸지 묻고,
+    /// 그림 파일은 애니메이션마다 그려 쓴다(되풀이는 그 애니메이션의 '게임 엔진에서 되풀이' 설정). 게임 엔진은 <see cref="ExportEngine"/>.
     /// </summary>
     private void ExportFiles()
     {
@@ -34,10 +36,16 @@ internal sealed partial class AnimationEditor
         }
         var folder = _path is { } p ? Path.GetDirectoryName(Path.GetFullPath(p))! : _folder() ?? Environment.GetFolderPath(Environment.SpecialFolder.MyPictures);
         var ffmpeg = FfmpegTool.Locate(App.Settings);
-        var dialog = new AnimationFileExportDialog(_scene, folder, ExportBaseName(), ffmpeg is not null, _fileFormat);
+        var dialog = new AnimationFileExportDialog(_scene, folder, ExportBaseName(), ffmpeg is not null, _fileFormat, _fileEngine);
         if (dialog.ShowDialog(this) != DialogResult.OK) return;
         var choice = dialog.Choice;
         _fileFormat = choice.Format;
+        _fileEngine = choice.Engine;
+        if (choice.Engine is { } engine)
+        {
+            ExportEngine(engine, choice.Folder, choice.BaseName);
+            return;
+        }
         var scene = _scene.Clone();
         var targets = choice.Actions.Select(i => (Action: i, Path: AnimFileExport.OutputPath(scene, i, choice.Folder, choice.BaseName, choice.Format))).ToList();
         var existing = targets.Where(t => File.Exists(t.Path) || Directory.Exists(t.Path)).Select(t => Path.GetFileName(t.Path)).ToList();

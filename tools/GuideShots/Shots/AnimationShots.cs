@@ -546,7 +546,7 @@ internal static class AnimationShots
 
     // ───────────── 내보내기 ─────────────
 
-    /// <summary>오브젝트를 고르지 않은 인스펙터와 단추 줄 오른쪽: ① 장면 ② 게임 엔진으로 내보내기 단추(단추 줄) ③ 그림으로 만들기.</summary>
+    /// <summary>오브젝트를 고르지 않은 인스펙터와 단추 줄 오른쪽: ① 장면 ② 내보내기 단추(단추 줄 — GIF·MP4·Unity·Godot 등) ③ 그림으로 만들기.</summary>
     [Shot("animation-export")]
     public static void Export(ShotKit k)
     {
@@ -554,7 +554,7 @@ internal static class AnimationShots
         var (main, ed, _) = Open(k, select: null, height: 560);
         var panel = (StackPanel)ShotKit.Get<Control>(ed, "_objectPanel").Parent!;
         var boxes = panel.Children.Where(c => c.IsVisible).ToList();
-        var engine = (Control)ButtonWithText(Root(ed), UiStrings.Anim_ExportUnity).Parent!;
+        var engine = ButtonWithText(Root(ed), UiStrings.Anim_FileExport);
         var u = Union(main, [.. boxes, engine]);
         var b = new Rect(u.X - 4, u.Y - 14, u.Width + 8, u.Height + 18);
         k.Save(main, "animation-export", crop: b, marks: [boxes[0], engine, boxes[1]]);

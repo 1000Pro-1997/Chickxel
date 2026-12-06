@@ -508,7 +508,7 @@ UiStrings.Anim_ActionDelete,Supprimer cette animation,Delete this animation
 UiStrings.Anim_ActionNamePrompt,Nom de l'animation,Animation name
 UiStrings.Anim_ActionDeleteAsk,Supprimer l'animation « {0} » et toutes ses clés ?,Delete the animation '{0}' and all its keys?
 UiStrings.Anim_FileExport,Exporter…,Export…
-UiStrings.Anim_FileExportTip,"Exporte les animations en GIF, APNG, PNG par image ou MP4, un fichier par animation. À côté du fichier d'animation, la liste des fichiers les regroupe sous lui.","Exports animations as GIF, APNG, PNG per frame or MP4 files, one per animation. Next to the animation file, they're grouped under it in the file list."
+UiStrings.Anim_FileExportTip,"Exporte les animations en GIF, APNG, PNG par image ou MP4 (un par animation ; à côté du fichier d'animation, la liste les regroupe sous lui) ou en fichiers Unity ou Godot (Ctrl+E)","Exports animations as GIF, APNG, PNG per frame or MP4 files (one per animation; next to the animation file they're grouped under it in the file list) or as Unity or Godot files (Ctrl+E)"
 UiStrings.Anim_FileExportTitle,Exporter l'animation,Export animation
 UiStrings.Anim_FileExportOk,Exporter,Export
 UiStrings.Anim_FileExportActions,Animations,Animations
@@ -528,6 +528,8 @@ UiStrings.Anim_FileExportFailed,Impossible d'exporter : {0},Couldn't export: {0}
 UiStrings.Anim_FileExportSkipped,Animations ignorées (rien à dessiner ou trop grandes) : {0},Skipped animations with nothing to draw or too large: {0}
 UiStrings.FileBrowser_AnimationBadge,Fichier d'animation — s'ouvre dans l'onglet Animation,Animation file — opens in the Animation tab
 UiStrings.Anim_EditInDraw,Modifier dans Dessin,Edit in Draw
+UiStrings.Anim_FormatUnity,Unity (prefab et clips d'animation),Unity (prefab and animation clips)
+UiStrings.Anim_FormatGodot,Godot 4 (scène et AnimationPlayer),Godot 4 (scene and AnimationPlayer)
 UiStrings.Anim_Rename,Renommer,Rename
 UiStrings.Anim_Save,Enregistrer…,Save…
 UiStrings.Anim_SaveAs,Enregistrer sous…,Save as…

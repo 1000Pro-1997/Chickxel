@@ -504,7 +504,7 @@ UiStrings.Anim_ActionDelete,删除此动画,Delete this animation
 UiStrings.Anim_ActionNamePrompt,动画名称,Animation name
 UiStrings.Anim_ActionDeleteAsk,要删除动画“{0}”及其所有关键帧吗？,Delete the animation '{0}' and all its keys?
 UiStrings.Anim_FileExport,导出…,Export…
-UiStrings.Anim_FileExportTip,将动画导出为 GIF、APNG、逐帧 PNG 或 MP4 文件（每个动画一个；放在动画文件旁边时，文件列表会把它们归在该文件下）,"Exports animations as GIF, APNG, PNG per frame or MP4 files, one per animation. Next to the animation file, they're grouped under it in the file list."
+UiStrings.Anim_FileExportTip,将动画导出为 GIF、APNG、逐帧 PNG 或 MP4 文件（每个动画一个；放在动画文件旁边时，文件列表会把它们归在该文件下），或导出为 Unity、Godot 文件（Ctrl+E）,"Exports animations as GIF, APNG, PNG per frame or MP4 files (one per animation; next to the animation file they're grouped under it in the file list) or as Unity or Godot files (Ctrl+E)"
 UiStrings.Anim_FileExportTitle,导出动画,Export animation
 UiStrings.Anim_FileExportOk,导出,Export
 UiStrings.Anim_FileExportActions,动画,Animations
@@ -524,6 +524,8 @@ UiStrings.Anim_FileExportFailed,无法导出：{0},Couldn't export: {0}
 UiStrings.Anim_FileExportSkipped,因无内容或过大而跳过的动画：{0},Skipped animations with nothing to draw or too large: {0}
 UiStrings.FileBrowser_AnimationBadge,动画文件 — 在动画标签页中打开,Animation file — opens in the Animation tab
 UiStrings.Anim_EditInDraw,在绘图中编辑,Edit in Draw
+UiStrings.Anim_FormatUnity,Unity（预制体和动画剪辑）,Unity (prefab and animation clips)
+UiStrings.Anim_FormatGodot,Godot 4（场景和 AnimationPlayer）,Godot 4 (scene and AnimationPlayer)
 UiStrings.Anim_Rename,重命名,Rename
 UiStrings.Anim_Save,保存…,Save…
 UiStrings.Anim_SaveAs,另存为…,Save as…

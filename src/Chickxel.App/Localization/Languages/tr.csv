@@ -504,7 +504,7 @@ UiStrings.Anim_ActionDelete,Bu animasyonu sil,Delete this animation
 UiStrings.Anim_ActionNamePrompt,Animasyon adı,Animation name
 UiStrings.Anim_ActionDeleteAsk,'{0}' animasyonu ve tüm anahtarları silinsin mi?,Delete the animation '{0}' and all its keys?
 UiStrings.Anim_FileExport,Dışa aktar…,Export…
-UiStrings.Anim_FileExportTip,"Animasyonları GIF, APNG, kare başına PNG veya MP4 olarak dışa aktarır; her animasyon için bir dosya. Animasyon dosyasının yanındaysa dosya listesi onları onun altında toplar.","Exports animations as GIF, APNG, PNG per frame or MP4 files, one per animation. Next to the animation file, they're grouped under it in the file list."
+UiStrings.Anim_FileExportTip,"Animasyonları GIF, APNG, kare başına PNG veya MP4 (her animasyon için bir dosya; animasyon dosyasının yanındaysa listede onun altında toplanır) ya da Unity veya Godot dosyaları olarak dışa aktarır (Ctrl+E)","Exports animations as GIF, APNG, PNG per frame or MP4 files (one per animation; next to the animation file they're grouped under it in the file list) or as Unity or Godot files (Ctrl+E)"
 UiStrings.Anim_FileExportTitle,Animasyonu dışa aktar,Export animation
 UiStrings.Anim_FileExportOk,Dışa aktar,Export
 UiStrings.Anim_FileExportActions,Animasyonlar,Animations
@@ -524,6 +524,8 @@ UiStrings.Anim_FileExportFailed,Dışa aktarılamadı: {0},Couldn't export: {0}
 UiStrings.Anim_FileExportSkipped,Çizilecek bir şey olmadığı veya çok büyük olduğu için atlanan animasyonlar: {0},Skipped animations with nothing to draw or too large: {0}
 UiStrings.FileBrowser_AnimationBadge,Animasyon dosyası — Animasyon sekmesinde açılır,Animation file — opens in the Animation tab
 UiStrings.Anim_EditInDraw,Çizimde düzenle,Edit in Draw
+UiStrings.Anim_FormatUnity,Unity (prefab ve animasyon klipleri),Unity (prefab and animation clips)
+UiStrings.Anim_FormatGodot,Godot 4 (sahne ve AnimationPlayer),Godot 4 (scene and AnimationPlayer)
 UiStrings.Anim_Rename,Yeniden adlandır,Rename
 UiStrings.Anim_Save,Kaydet…,Save…
 UiStrings.Anim_SaveAs,Farklı kaydet…,Save as…
