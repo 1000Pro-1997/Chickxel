@@ -1572,6 +1572,9 @@
       lastInput = performance.now(); follow = 'me'; markActive();
       me.rest = performance.now() + MANUAL_PAUSE;
       walkTo(me, w.x, w.y, function () { me.rest = performance.now() + MANUAL_PAUSE; });
+      // 가는 곳 표시: 길 끝(못 가는 곳이면 누른 자리에 빨갛게 잠깐)
+      var end = me.path && me.path[me.path.length - 1];
+      ping = { path: me.path, x: end ? end.x : w.x, y: end ? end.y : w.y, at: performance.now(), done: 0, bad: !end && dist(me.x, me.y, w.x, w.y) > 6 };
       return;
     }
     // 광산 바위: 누르는 순간 걸어가고, 누르고 있는 동안 계속 캔다
@@ -1584,6 +1587,31 @@
     tap = pointers.size === 1 ? { x: e.clientX, y: e.clientY, at: e.timeStamp, touch: e.pointerType !== 'mouse' } : null;
     if (pointers.size === 2) { stopStick(); var p = Array.from(pointers.values()); pinch = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y); }
   });
+  // 우클릭으로 가는 곳: 땅에 고리(바깥 고리는 1초마다 퍼지며 옅어짐) + 위에서 통통 튀는 화살촉.
+  // 도착하거나 다른 걸음으로 바뀌면 고리가 한 번 퍼지며 사라진다
+  var ping = null;
+  function ring(g, x, y, r, color) { g.strokeStyle = color; g.beginPath(); g.ellipse(x, y, r, r * 0.5, 0, 0, Math.PI * 2); g.stroke(); }
+  function drawPing(g, now) {
+    if (!ping) return;
+    if (!ping.done && me.path !== ping.path) ping.done = now;
+    var gone = ping.done ? (now - ping.done) / 400 : 0;
+    if (gone >= 1) { ping = null; return; }
+    var fade = 1 - gone, spread = 1 + gone * 0.8, age = (now - ping.at) / 1000, pulse = age % 1;
+    var col = ping.bad ? '255,110,90' : '255,214,80', x = ping.x, y = ping.y;
+    g.save();
+    g.lineWidth = 1;
+    ring(g, x, y + 0.5, 5 * spread + 0.6, 'rgba(20,16,8,' + 0.45 * fade + ')');
+    ring(g, x, y, 5 * spread, 'rgba(' + col + ',' + 0.95 * fade + ')');
+    ring(g, x, y, (5 + pulse * 6) * spread, 'rgba(' + col + ',' + (1 - pulse) * 0.7 * fade + ')');
+    if (!ping.done) {
+      var tip = y - 4 - Math.abs(Math.sin(age * Math.PI * 1.6)) * 3;
+      g.beginPath(); g.moveTo(x - 3.5, tip - 4.5); g.lineTo(x + 3.5, tip - 4.5); g.lineTo(x, tip + 0.5); g.closePath();
+      g.fillStyle = 'rgba(20,16,8,0.6)'; g.fill();
+      g.beginPath(); g.moveTo(x - 2.5, tip - 4); g.lineTo(x + 2.5, tip - 4); g.lineTo(x, tip - 0.5); g.closePath();
+      g.fillStyle = 'rgb(' + col + ')'; g.fill();
+    }
+    g.restore();
+  }
   screen.addEventListener('pointermove', function (e) {
     var prev = pointers.get(e.pointerId);
     if (buildMode && e.pointerType === 'mouse') hover = toWorld(e.clientX, e.clientY);
@@ -2988,6 +3016,7 @@
   function drawRoom(g, now, t) {
     g.drawImage(roomGround(scene, now), 0, 0);
     drawPlatform(g, scene, now);
+    drawPing(g, now);
     scene.lights.forEach(function (l) {
       var fl = Math.floor(hash(Math.floor(now / 110), l.x) * 3) - 1;
       [[l.r, 0.05], [l.r * 0.65, 0.06], [l.r * 0.38, 0.07]].forEach(function (q) { disc(g, l.x, l.y, Math.round(q[0]) + fl, 'rgba(' + l.col + ',' + q[1] + ')'); });
@@ -3181,6 +3210,7 @@
     sctx.drawImage(frames[step], 0, 0);
     sctx.drawImage(buildGround, 0, 0);
     if (!still) drawSparkles(sctx, now, view);
+    drawPing(sctx, now);
     // 세운 것과 움직이는 것: 발 자리가 위인 것부터(같으면 움직이는 것이 앞). 동물 자리는 화면 밖이어도 매번 셈(누를 때 씀)
     var moving = dynamicStanding.slice(), st = serverNow();
     cropDraws(t, moving);
