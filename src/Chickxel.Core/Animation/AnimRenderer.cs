@@ -27,10 +27,6 @@ public sealed class AnimQuad
     public required float Opacity { get; init; }
     /// <summary>출력 → 그림 픽셀(3×3, 행 우선).</summary>
     public required double[] Inverse { get; init; }
-    /// <summary>
-    /// 묶음 효과로 합친 그림이면(<see cref="AnimObject.GroupEffects"/>) 합치기 전의 그림들(뒤 → 앞 — 누른 자리의 오브젝트를 찾을 때), 아니면 null.
-    /// </summary>
-    public IReadOnlyList<AnimQuad>? Members { get; init; }
 
     /// <summary>출력 점의 그림 픽셀 자리(그림 밖이거나 뒤집혀 보이지 않으면 false).</summary>
     public bool ToImage(double x, double y, out double u, out double v)
@@ -98,22 +94,24 @@ public static class AnimRenderer
             if (!LayerEffects.AnyEnabled(g.GroupEffects) || !scene.IsShown(g, frame)) continue;
             var subtree = scene.SubtreeIds(g);
             var members = list.Where(q => subtree.Contains(q.Quad.Object.Id)).ToList();
-            if (members.Count == 0 || Grouped(scene, g, frame, view, members.Select(m => m.Quad).ToList()) is not { } quad) continue;
-            int at = list.IndexOf(members[0]);
-            list.RemoveAll(members.Contains);
-            list.Insert(Math.Min(at, list.Count), (quad, i));
+            if (members.Count == 0) continue;
+            var (behind, front) = Grouped(scene, g, frame, view, members.Select(m => m.Quad).ToList());
+            // 효과가 그림 밖에 더한 것(외곽선·그림자·빛)은 묶음 맨 뒤, 그림 위를 바꾼 것(색 입히기 등)은 맨 앞 — 그림 자체는 제 자리·회전 그대로(돌린 픽셀도 그대로 보임)
+            if (front is not null) list.Insert(list.IndexOf(members[^1]) + 1, (front, i));
+            if (behind is not null) list.Insert(list.IndexOf(members[0]), (behind, i));
         }
         return [.. list.Select(q => q.Quad)];
     }
 
     /// <summary>묶음 효과 결과를 다시 쓰려고 오브젝트마다 마지막으로 만든 것(같은 그림·자리·프레임이면 효과를 다시 돌리지 않음).</summary>
-    private static readonly ConditionalWeakTable<AnimObject, Tuple<int, AnimQuad>> GroupCache = new();
+    private static readonly ConditionalWeakTable<AnimObject, Tuple<int, AnimQuad?, AnimQuad?>> GroupCache = new();
 
     /// <summary>
     /// 묶음 <paramref name="g"/>의 그림들(<paramref name="members"/> — 그릴 차례)을 그림 픽셀 칸(출력 <see cref="AnimView.Scale"/>픽셀마다 한 칸 — 문서에서처럼 효과가 그림 픽셀
-    /// 단위로 입혀짐)에 합쳐 그린 한 장에 묶음 효과를 입힌 그림. 효과 피벗은 그 오브젝트 피벗이 비친 자리, 효과 프레임은 그 오브젝트(그림이 없으면 첫 자손)의 지금 그림 프레임.
+    /// 단위로 입혀짐)에 합쳐 그린 한 장에 묶음 효과를 입히고, 효과가 바꾼 칸만 남긴 두 장: 빈 칸에 더한 것(뒤 — 외곽선·그림자 등)과 그림 칸을 바꾼 것(앞 — 색 입히기 등).
+    /// 바뀌지 않은 그림은 각 오브젝트 그림이 제 자리에서 그대로 보인다. 효과 피벗은 그 오브젝트 피벗이 비친 자리, 효과 프레임은 그 오브젝트(그림이 없으면 첫 자손)의 지금 그림 프레임.
     /// </summary>
-    private static AnimQuad? Grouped(AnimScene scene, AnimObject g, double frame, AnimView view, List<AnimQuad> members)
+    private static (AnimQuad? Behind, AnimQuad? Front) Grouped(AnimScene scene, AnimObject g, double frame, AnimView view, List<AnimQuad> members)
     {
         double left = double.MaxValue, top = double.MaxValue, right = double.MinValue, bottom = double.MinValue;
         foreach (var q in members)
@@ -128,7 +126,7 @@ public static class AnimRenderer
         int x0 = (int)Math.Floor((left - view.OriginX) / view.Scale + 1e-4), y0 = (int)Math.Floor((top - view.OriginY) / view.Scale + 1e-4);
         int x1 = (int)Math.Ceiling((right - view.OriginX) / view.Scale - 1e-4), y1 = (int)Math.Ceiling((bottom - view.OriginY) / view.Scale - 1e-4);
         int w = Math.Max(1, x1 - x0), h = Math.Max(1, y1 - y0);
-        if ((long)w * h > (long)PixelImage.MaxSize * PixelImage.MaxSize) return null;
+        if ((long)w * h > (long)PixelImage.MaxSize * PixelImage.MaxSize) return (null, null);
         var timed = g.Frames.Count > 0 ? g : scene.Tree().Select(n => n.Object).FirstOrDefault(o => o.Frames.Count > 0 && scene.SubtreeIds(g).Contains(o.Id));
         int fi = timed?.FrameIndex(frame, scene.Fps) ?? 0, fc = Math.Max(1, timed?.Frames.Count ?? 1);
         System.Drawing.PointF? pivot = Project(scene, view, Vector3.Transform(new Vector3(g.PivotX, g.PivotY, 0), scene.WorldMatrix(g, frame)), out var ps)
@@ -144,7 +142,7 @@ public static class AnimRenderer
         }
         int hash = key.ToHashCode();
         lock (GroupCache)
-            if (GroupCache.TryGetValue(g, out var hit) && hit.Item1 == hash) return hit.Item2;
+            if (GroupCache.TryGetValue(g, out var hit) && hit.Item1 == hash) return (hit.Item2, hit.Item3);
 
         var image = new PixelImage(w, h);
         foreach (var q in members) _ = q.Bounds;
@@ -157,16 +155,39 @@ public static class AnimRenderer
                 image.Pixels[y * w + x] = c;
             }
         var (result, ex, ey) = LayerEffects.Render(image, LayerEffects.At(g.GroupEffects, fi, fc, pivot));
-        float left0 = (float)(view.OriginX + (x0 + ex) * view.Scale), top0 = (float)(view.OriginY + (y0 + ey) * view.Scale);
-        float sw = (float)(result.Width * view.Scale), sh = (float)(result.Height * view.Scale);
-        Vector2[] corners = [new(left0, top0), new(left0 + sw, top0), new(left0 + sw, top0 + sh), new(left0, top0 + sh)];
-        if (Homography(corners, result.Width, result.Height) is not { } forward || Invert(forward) is not { } inverse) return null;
-        var quad = new AnimQuad
+        // 효과가 바꾼 칸만: 원래 빈 칸이면 뒤, 그림 칸이면 앞
+        var behind = new PixelImage(result.Width, result.Height);
+        var front = new PixelImage(result.Width, result.Height);
+        bool anyBehind = false, anyFront = false;
+        for (int y = 0; y < result.Height; y++)
+            for (int x = 0; x < result.Width; x++)
+            {
+                int sx = x + ex, sy = y + ey;
+                var src = sx >= 0 && sy >= 0 && sx < w && sy < h ? image.Pixels[sy * w + sx] : Color32.Transparent;
+                var c = result.Pixels[y * result.Width + x];
+                if (c == src) continue;
+                if (src.A == 0)
+                {
+                    behind.Pixels[y * result.Width + x] = c;
+                    anyBehind = true;
+                }
+                else
+                {
+                    front.Pixels[y * result.Width + x] = c.A == 0 ? Color32.Transparent : c;
+                    anyFront = true;
+                }
+            }
+        AnimQuad? Quad(PixelImage layer)
         {
-            Object = g, Image = result, Corners = corners, Depth = members.Min(q => q.Depth), Opacity = 1, Inverse = inverse, Members = members,
-        };
-        lock (GroupCache) GroupCache.AddOrUpdate(g, Tuple.Create(hash, quad));
-        return quad;
+            float left0 = (float)(view.OriginX + (x0 + ex) * view.Scale), top0 = (float)(view.OriginY + (y0 + ey) * view.Scale);
+            float sw = (float)(layer.Width * view.Scale), sh = (float)(layer.Height * view.Scale);
+            Vector2[] corners = [new(left0, top0), new(left0 + sw, top0), new(left0 + sw, top0 + sh), new(left0, top0 + sh)];
+            if (Homography(corners, layer.Width, layer.Height) is not { } forward || Invert(forward) is not { } inverse) return null;
+            return new AnimQuad { Object = g, Image = layer, Corners = corners, Depth = members.Min(q => q.Depth), Opacity = 1, Inverse = inverse };
+        }
+        var made = (anyBehind ? Quad(behind) : null, anyFront ? Quad(front) : null);
+        lock (GroupCache) GroupCache.AddOrUpdate(g, Tuple.Create(hash, made.Item1, made.Item2));
+        return made;
     }
 
     /// <summary>
@@ -285,11 +306,7 @@ public static class AnimRenderer
     public static AnimObject? HitTest(IReadOnlyList<AnimQuad> quads, double x, double y)
     {
         for (int i = quads.Count - 1; i >= 0; i--)
-        {
-            // 묶음 효과로 합친 그림은 합치기 전 그림에서 찾고(자식을 누를 수 있게), 효과만 있는 자리(외곽선 등)면 묶음 오브젝트
-            if (quads[i].Members is { } members && HitTest(members, x, y) is { } inner) return inner;
             if (quads[i].Sample(x, y).A > 0) return quads[i].Object;
-        }
         return null;
     }
 
