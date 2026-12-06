@@ -499,7 +499,7 @@ public sealed partial class MainForm
                 Target = () =>
                 {
                     var section = _toolOptions.EffectSection;
-                    // 오른쪽 독 아래쪽이라 처음 보일 때 한 번 그리로 굴린다.
+                    // 도구 설정을 내려 보던 중일 수 있어 처음 보일 때 한 번 그리로 굴린다.
                     if (section.IsEffectivelyVisible && !sectionShown)
                     {
                         sectionShown = true;

@@ -1,3 +1,4 @@
+using Avalonia.Threading;
 using Chickxel.Core.Model;
 using Chickxel.App.Localization;
 using Chickxel.Core.Scripting;
@@ -64,7 +65,7 @@ public sealed partial class ToolOptionsPanel
             var effectHead = (StackPanel)((StackPanel)_effectBox.Child!).Children[0];
             _effectTitle = (TextBlock)effectHead.Children[0];
             _effectInfo = effectHead.Children[1];
-            _effectSection = new StackPanel { IsVisible = false, Margin = new Thickness(0, 6, 0, 0) };
+            _effectSection = new StackPanel { IsVisible = false, Margin = new Thickness(0, 0, 0, 6) };
             Ui.Foldable(_effectBox);
             var effectHeader = Ui.Header(UiStrings.EffectDock_Header);
             _effectSection.Children.Add(effectHeader);
@@ -80,6 +81,8 @@ public sealed partial class ToolOptionsPanel
             _fxLayer = layer;
             _fxIndex = layer is null ? -1 : index;
             Build();
+            // 맨 위에 있으니 도구 설정을 내려 보던 중이어도 바로 보이게 굴린다
+            if (_effectSection.IsVisible) Dispatcher.UIThread.Post(() => _effectSection.BringIntoView());
         }
 
         /// <summary>고른 효과가 있고 변형·캔버스 크기 모드가 아닐 때만 묶음을 보인다.</summary>

@@ -13,7 +13,7 @@ namespace Chickxel.App;
 /// 레이어 크기 모드(Alt+Shift+C)는 같은 묶음에서 캔버스 가로·세로·중심 기준·9-slice 줄·특수 비율 단추를 숨기고 제목·설명만 바꾼다.
 /// 도구 설정은 <see cref="EditorContext"/>에 있고(실행취소 없음) 바뀌면 <see cref="EditorContext.ToolOptionsChanged"/>로 다시 맞춘다.
 /// 피벗 값 바꾸기는 프로젝트 편집이라 실행취소된다.
-/// 타임라인에서 효과 하나를 고르면 맨 아래에 그 효과의 설정이 보인다(<see cref="ShowEffect"/> — 바로 문서에 들어가고, 잠깐 사이에 이어 바꾼 값은 실행취소 한 단계, <c>ToolOptionsPanel.Effect.cs</c>).
+/// 타임라인에서 효과 하나를 고르면 맨 위(도구 설정 위)에 그 효과의 설정이 보인다(<see cref="ShowEffect"/> — 바로 문서에 들어가고, 잠깐 사이에 이어 바꾼 값은 실행취소 한 단계, <c>ToolOptionsPanel.Effect.cs</c>).
 /// 묶음 상자는 제목 줄을 눌러 접고 편다(<see cref="Ui.Foldable"/>).
 /// </summary>
 public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
@@ -608,7 +608,7 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
         var toolBody = Ui.FoldableHeader(header, Ui.Stack(boxes));
         var root = new DockPanel();
         root.Children.Add(header);
-        root.Children.Add(Ui.ScrollHost(new StackPanel { Children = { toolBody, _effect.Section } }));
+        root.Children.Add(Ui.ScrollHost(new StackPanel { Children = { _effect.Section, toolBody } }));
         Content = root;
 
         ctx.ToolChanged += (_, _) => Refresh();
