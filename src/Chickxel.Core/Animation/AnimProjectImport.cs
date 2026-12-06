@@ -27,6 +27,8 @@ public static class AnimProjectImport
         var o = LayerImage(project, layer, durations);
         o.ParentId = parent?.Id;
         o.Visible = layer.Visible;
+        // 불투명도는 그림에 굽지 않고 오브젝트 값으로(애니메이션도 자손까지 곱함 — 문서처럼 부모가 자식을 함께 옅게)
+        if (layer.Opacity < 255) o.Values[AnimProperty.Opacity] = layer.Opacity / 255f;
         // 위치는 부모 피벗에서 이 피벗까지(문서에서와 같은 자리에 보이게)
         var pivot = new PointF(o.PivotX + o.SourceOrigin!.Value.X, o.PivotY + o.SourceOrigin.Value.Y);
         o.Values[AnimProperty.PositionX] = pivot.X - parentPivot.X;
@@ -52,9 +54,7 @@ public static class AnimProjectImport
             var images = new List<PixelImage>();
             for (int f = 0; f < project.Frames.Count; f++)
             {
-                var image = new PixelImage(project.Width, project.Height);
-                project.FlattenInto(image, f, includeHidden: true, layerFilter: l => ReferenceEquals(l, layer));
-                images.Add(image);
+                images.Add(project.FlattenOwn(layer, f));
             }
             return images;
         }
@@ -86,7 +86,14 @@ public static class AnimProjectImport
         }
         var area = layer.IsPart ? project.GetPartRect(layer, 0) : new Rectangle(0, 0, project.Width, project.Height);
         var pivot = Pixel(project.GetLayerPivot(layer, 0), area);
-        var o = new AnimObject { Name = layer.Name, SourceLayer = layer.Name, SourceOrigin = new PointF(bounds.X, bounds.Y) };
+        var o = new AnimObject
+        {
+            Name = layer.Name,
+            SourceLayer = layer.Name,
+            SourceOrigin = new PointF(bounds.X, bounds.Y),
+            // 자손까지 합친 그림에 입히는 효과(부모 외곽선 등)는 그리는 때 자기와 자손을 합친 그림에 입힌다(AnimRenderer)
+            GroupEffects = project.SubtreeEffectsOf(layer),
+        };
         if (!bounds.IsEmpty)
         {
             o.FrameDurations.AddRange(durations);

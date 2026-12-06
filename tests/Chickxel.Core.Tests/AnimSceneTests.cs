@@ -478,4 +478,44 @@ public class AnimSceneTests
         // 바뀐 것이 없으면 그대로
         Assert.False(scene.UpdateFromSource(o, AnimProjectImport.LayerImage(p, top)));
     }
+
+    [Fact]
+    public void ParentOutline_GoesAroundTheChildren_LikeTheDocument_AndFollowsThem()
+    {
+        var black = new Color32(0, 0, 0);
+        var p = new SpriteProject(12, 12);
+        var g = p.AddEmptyParent("Character");
+        var head = p.AddPart(g, "Head", 2, 2, new System.Drawing.Point(3, 3));
+        var hand = p.AddPart(g, "Hand", 1, 1, new System.Drawing.Point(7, 4));
+        var red = new PixelImage(2, 2);
+        red.Clear(Red);
+        p.SetCel(p.IndexOf(head), 0, red);
+        var blue = new PixelImage(1, 1);
+        blue.Clear(Blue);
+        p.SetCel(p.IndexOf(hand), 0, blue);
+        p.SetLayerEffects(p.IndexOf(g), [new OutlineEffect { Color = black, IncludeChildren = true }]);
+
+        var scene = new AnimScene { Perspective = false };
+        scene.Objects.AddRange(AnimProjectImport.FromProject(p));
+        // 자식 그림에는 부모 외곽선이 따로 박히지 않고, 묶음 효과로 부모에
+        Assert.All(scene.Objects.Where(o => o.Frames.Count > 0), o => Assert.DoesNotContain(black, o.Frames[0].Pixels));
+        Assert.Single(scene.Objects.Single(o => o.Name == "Character").GroupEffects);
+        var pivot = p.GetFramePivot(0);
+        var view = new AnimView(1, pivot.X * 12, (1 - pivot.Y) * 12);
+        PixelImage Render()
+        {
+            var image = new PixelImage(12, 12);
+            AnimRenderer.Render(scene, 0, image, view, snap: true);
+            return image;
+        }
+        // 문서와 같은 모습
+        Assert.True(Render().ContentEquals(p.Flatten(0)));
+        // 손을 옮기면 외곽선이 따라감(옛 자리 옆은 비고 새 자리 옆에 외곽선)
+        var handObject = scene.Objects.Single(o => o.Name == "Hand");
+        handObject.Values[AnimProperty.PositionX] = handObject.BaseValue(AnimProperty.PositionX) + 3;
+        var moved = Render();
+        Assert.Equal(Blue, moved[10, 4]);
+        Assert.Equal(black, moved[11, 4]);
+        Assert.Equal(0, moved[8, 4].A);
+    }
 }

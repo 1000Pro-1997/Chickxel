@@ -118,7 +118,10 @@ internal sealed class AnimationStage : Control
         // 고른 오브젝트: 테두리(자손은 옅게 — 그룹을 고르면 묶인 그림이 보이게)와 지금 도구의 손잡이
         if (_ed.Selected is { } sel)
         {
-            foreach (var quad in _quads)
+            // 묶음 효과로 합친 그림 안의 오브젝트도 제 그림 테두리로
+            static IEnumerable<AnimQuad> All(IEnumerable<AnimQuad> quads)
+                => quads.SelectMany(q => q.Members is { } members ? All(members).Append(q) : [q]);
+            foreach (var quad in All(_quads))
             {
                 if (quad.Object == sel) DrawQuad(g, quad, SelectPen);
                 else if (IsDescendant(scene, quad.Object, sel)) DrawQuad(g, quad, ChildPen);

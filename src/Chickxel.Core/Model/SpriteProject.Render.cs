@@ -39,6 +39,17 @@ public sealed partial class SpriteProject
         if (composite && target.Count > 0) steps.Add(SubtreeStepOf(layer, target, subtree, pass.Frame, pass.Cels, alpha, pass.Nested));
     }
 
+    /// <summary>
+    /// 레이어 하나의 자기 그림만 캔버스 크기로(자기 셀 효과까지 — 자식이 있으면 자기 그림 효과만): 조상·자신의 "자손까지 효과"와 불투명도, 자식은 빼고 보이기는 무시.
+    /// 애니메이션 탭이 레이어마다 오브젝트로 가져갈 때 쓴다(자손까지 효과는 오브젝트 묶음에 따로 입힘 — <see cref="Animation.AnimObject.GroupEffects"/>).
+    /// </summary>
+    public PixelImage FlattenOwn(Layer layer, int frameIndex)
+    {
+        var steps = new List<RenderStep>();
+        if (RenderCel(layer, frameIndex) is { } cel) steps.Add(CelStepOf(layer, frameIndex, cel, 255, DefaultCels, own: OwnEffectsOf(layer)));
+        return new RenderPlan(_width, _height, steps).Render();
+    }
+
     /// <summary>덩어리 단계: 안쪽 단계 <paramref name="inner"/>를 합친 그림에 자손까지 효과 <paramref name="effects"/>를 입혀 <paramref name="opacity"/>로.</summary>
     private BlockStep SubtreeStepOf(Layer layer, IReadOnlyList<RenderStep> inner, IReadOnlyList<LayerEffect> effects, int frameIndex,
         Func<Layer, int, PixelImage?> cels, byte opacity, bool nested)

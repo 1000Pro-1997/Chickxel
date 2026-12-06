@@ -1,4 +1,6 @@
 using System.Numerics;
+using System.Runtime.CompilerServices;
+using Chickxel.Core.Edit;
 using Chickxel.Core.Model;
 
 namespace Chickxel.Core.Animation;
@@ -25,6 +27,10 @@ public sealed class AnimQuad
     public required float Opacity { get; init; }
     /// <summary>출력 → 그림 픽셀(3×3, 행 우선).</summary>
     public required double[] Inverse { get; init; }
+    /// <summary>
+    /// 묶음 효과로 합친 그림이면(<see cref="AnimObject.GroupEffects"/>) 합치기 전의 그림들(뒤 → 앞 — 누른 자리의 오브젝트를 찾을 때), 아니면 null.
+    /// </summary>
+    public IReadOnlyList<AnimQuad>? Members { get; init; }
 
     /// <summary>출력 점의 그림 픽셀 자리(그림 밖이거나 뒤집혀 보이지 않으면 false).</summary>
     public bool ToImage(double x, double y, out double u, out double v)
@@ -84,7 +90,83 @@ public static class AnimRenderer
             list.Add((new AnimQuad { Object = o, Image = image, Corners = corners, Depth = depth, Opacity = opacity, Inverse = inverse }, i));
         }
         // 깊이가 같으면 계층 차례(위 → 아래 = 뒤 → 앞, 부모가 자식보다 뒤 — 유니티 계층 창과 같음)
-        return [.. list.OrderBy(q => q.Quad.Depth).ThenBy(q => q.Order).Select(q => q.Quad)];
+        list = [.. list.OrderBy(q => q.Quad.Depth).ThenBy(q => q.Order)];
+        // 묶음 효과: 안쪽 묶음부터(계층 뒤 → 앞) 자기와 자손 그림을 한 장으로 합쳐 효과를 입힌다
+        for (int i = tree.Count - 1; i >= 0; i--)
+        {
+            var g = tree[i].Object;
+            if (!LayerEffects.AnyEnabled(g.GroupEffects) || !scene.IsShown(g, frame)) continue;
+            var subtree = scene.SubtreeIds(g);
+            var members = list.Where(q => subtree.Contains(q.Quad.Object.Id)).ToList();
+            if (members.Count == 0 || Grouped(scene, g, frame, view, members.Select(m => m.Quad).ToList()) is not { } quad) continue;
+            int at = list.IndexOf(members[0]);
+            list.RemoveAll(members.Contains);
+            list.Insert(Math.Min(at, list.Count), (quad, i));
+        }
+        return [.. list.Select(q => q.Quad)];
+    }
+
+    /// <summary>묶음 효과 결과를 다시 쓰려고 오브젝트마다 마지막으로 만든 것(같은 그림·자리·프레임이면 효과를 다시 돌리지 않음).</summary>
+    private static readonly ConditionalWeakTable<AnimObject, Tuple<int, AnimQuad>> GroupCache = new();
+
+    /// <summary>
+    /// 묶음 <paramref name="g"/>의 그림들(<paramref name="members"/> — 그릴 차례)을 그림 픽셀 칸(출력 <see cref="AnimView.Scale"/>픽셀마다 한 칸 — 문서에서처럼 효과가 그림 픽셀
+    /// 단위로 입혀짐)에 합쳐 그린 한 장에 묶음 효과를 입힌 그림. 효과 피벗은 그 오브젝트 피벗이 비친 자리, 효과 프레임은 그 오브젝트(그림이 없으면 첫 자손)의 지금 그림 프레임.
+    /// </summary>
+    private static AnimQuad? Grouped(AnimScene scene, AnimObject g, double frame, AnimView view, List<AnimQuad> members)
+    {
+        double left = double.MaxValue, top = double.MaxValue, right = double.MinValue, bottom = double.MinValue;
+        foreach (var q in members)
+        {
+            var (l, t, r, b) = q.Bounds;
+            left = Math.Min(left, l);
+            top = Math.Min(top, t);
+            right = Math.Max(right, r);
+            bottom = Math.Max(bottom, b);
+        }
+        // 그림 픽셀 칸으로(장면 좌표)
+        int x0 = (int)Math.Floor((left - view.OriginX) / view.Scale + 1e-4), y0 = (int)Math.Floor((top - view.OriginY) / view.Scale + 1e-4);
+        int x1 = (int)Math.Ceiling((right - view.OriginX) / view.Scale - 1e-4), y1 = (int)Math.Ceiling((bottom - view.OriginY) / view.Scale - 1e-4);
+        int w = Math.Max(1, x1 - x0), h = Math.Max(1, y1 - y0);
+        if ((long)w * h > (long)PixelImage.MaxSize * PixelImage.MaxSize) return null;
+        var timed = g.Frames.Count > 0 ? g : scene.Tree().Select(n => n.Object).FirstOrDefault(o => o.Frames.Count > 0 && scene.SubtreeIds(g).Contains(o.Id));
+        int fi = timed?.FrameIndex(frame, scene.Fps) ?? 0, fc = Math.Max(1, timed?.Frames.Count ?? 1);
+        System.Drawing.PointF? pivot = Project(scene, view, Vector3.Transform(new Vector3(g.PivotX, g.PivotY, 0), scene.WorldMatrix(g, frame)), out var ps)
+            ? new System.Drawing.PointF((float)((ps.X - view.OriginX) / view.Scale - x0), (float)((ps.Y - view.OriginY) / view.Scale - y0))
+            : null;
+        var key = new HashCode();
+        key.Add(x0); key.Add(y0); key.Add(w); key.Add(h); key.Add(fi); key.Add(view); key.Add(pivot);
+        foreach (var q in members)
+        {
+            key.Add(RuntimeHelpers.GetHashCode(q.Image));
+            foreach (var c in q.Corners) key.Add(c);
+            key.Add(q.Opacity);
+        }
+        int hash = key.ToHashCode();
+        lock (GroupCache)
+            if (GroupCache.TryGetValue(g, out var hit) && hit.Item1 == hash) return hit.Item2;
+
+        var image = new PixelImage(w, h);
+        foreach (var q in members) _ = q.Bounds;
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
+            {
+                double ox = view.OriginX + (x0 + x + 0.5) * view.Scale, oy = view.OriginY + (y0 + y + 0.5) * view.Scale;
+                var c = Color32.Transparent;
+                foreach (var q in members) c = Blend(c, q, ox, oy);
+                image.Pixels[y * w + x] = c;
+            }
+        var (result, ex, ey) = LayerEffects.Render(image, LayerEffects.At(g.GroupEffects, fi, fc, pivot));
+        float left0 = (float)(view.OriginX + (x0 + ex) * view.Scale), top0 = (float)(view.OriginY + (y0 + ey) * view.Scale);
+        float sw = (float)(result.Width * view.Scale), sh = (float)(result.Height * view.Scale);
+        Vector2[] corners = [new(left0, top0), new(left0 + sw, top0), new(left0 + sw, top0 + sh), new(left0, top0 + sh)];
+        if (Homography(corners, result.Width, result.Height) is not { } forward || Invert(forward) is not { } inverse) return null;
+        var quad = new AnimQuad
+        {
+            Object = g, Image = result, Corners = corners, Depth = members.Min(q => q.Depth), Opacity = 1, Inverse = inverse, Members = members,
+        };
+        lock (GroupCache) GroupCache.AddOrUpdate(g, Tuple.Create(hash, quad));
+        return quad;
     }
 
     /// <summary>
@@ -203,7 +285,11 @@ public static class AnimRenderer
     public static AnimObject? HitTest(IReadOnlyList<AnimQuad> quads, double x, double y)
     {
         for (int i = quads.Count - 1; i >= 0; i--)
+        {
+            // 묶음 효과로 합친 그림은 합치기 전 그림에서 찾고(자식을 누를 수 있게), 효과만 있는 자리(외곽선 등)면 묶음 오브젝트
+            if (quads[i].Members is { } members && HitTest(members, x, y) is { } inner) return inner;
             if (quads[i].Sample(x, y).A > 0) return quads[i].Object;
+        }
         return null;
     }
 

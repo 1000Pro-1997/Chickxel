@@ -203,6 +203,11 @@ public sealed class AnimObject
     /// 그림(잘라 낸 것)의 왼쪽 위가 문서 캔버스의 어디였는지(캔버스 픽셀 — 피벗을 문서 레이어 피벗과 오가며 바꿀 때 씀). 문서에서 넣지 않았거나 예전 파일이면 null.
     /// </summary>
     public System.Drawing.PointF? SourceOrigin { get; set; }
+    /// <summary>
+    /// 자기와 자손을 합친 그림에 입히는 효과(문서의 "자손까지 합친 그림" 효과 — 부모에 넣은 외곽선 등). 그릴 때마다 지금 자리로 합친 그림에 입힌다
+    /// (<see cref="AnimRenderer.Layout"/> — 자식이 움직여도 둘레를 따라감). 효과 프레임은 이 오브젝트(그림이 없으면 첫 자손)의 지금 그림 프레임.
+    /// </summary>
+    public IReadOnlyList<LayerEffect> GroupEffects { get; set; } = [];
     /// <summary>키가 없을 때 켜져 있는지(<see cref="AnimProperty.Active"/>의 기본값 — 계층 목록의 체크).</summary>
     public bool Visible
     {
@@ -375,6 +380,7 @@ public sealed class AnimObject
         Source = Source,
         SourceLayer = SourceLayer,
         SourceOrigin = SourceOrigin,
+        GroupEffects = GroupEffects,
         Model = Model,
         Frames = [.. Frames],
         FrameDurations = [.. FrameDurations],
@@ -597,6 +603,19 @@ public sealed class AnimScene
     /// <summary>파일 읽기: 고른 번호를 그대로 둔다(키는 이미 오브젝트에 — 그 애니메이션의 <see cref="AnimAction.Stored"/>는 null이어야 함).</summary>
     internal void SetActiveAction(int index) => _activeAction = Math.Clamp(index, 0, Actions.Count - 1);
 
+    /// <summary><paramref name="o"/>와 그 자손 모두의 id.</summary>
+    public HashSet<string> SubtreeIds(AnimObject o)
+    {
+        var ids = new HashSet<string> { o.Id };
+        for (bool grew = true; grew;)
+        {
+            grew = false;
+            foreach (var x in Objects)
+                if (x.ParentId is { } p && ids.Contains(p) && ids.Add(x.Id)) grew = true;
+        }
+        return ids;
+    }
+
     public AnimObject? Find(string? id) => id is null ? null : Objects.Find(o => o.Id == id);
 
     /// <summary>
@@ -692,7 +711,8 @@ public sealed class AnimScene
             => a.Count == b.Count && a.Zip(b).All(p => ReferenceEquals(p.First, p.Second) || p.First.ContentEquals(p.Second));
         bool same = SameFrames(o.Frames, fresh.Frames) && o.FrameDurations.SequenceEqual(fresh.FrameDurations) && o.Tags.SequenceEqual(fresh.Tags)
                     && o.Skins.Count == fresh.Skins.Count && o.Skins.Zip(fresh.Skins).All(p => p.First.Name == p.Second.Name && SameFrames(p.First.Frames, p.Second.Frames))
-                    && oldOrigin == origin && Math.Abs(o.PivotX - fresh.PivotX) < 1e-3f && Math.Abs(o.PivotY - fresh.PivotY) < 1e-3f;
+                    && oldOrigin == origin && Math.Abs(o.PivotX - fresh.PivotX) < 1e-3f && Math.Abs(o.PivotY - fresh.PivotY) < 1e-3f
+                    && o.GroupEffects.SequenceEqual(fresh.GroupEffects);
         if (same)
         {
             // 예전 파일(잘라 낸 자리를 몰랐음): 그대로이니 자리만 적어 둠
@@ -710,6 +730,7 @@ public sealed class AnimScene
         o.Skins.AddRange(fresh.Skins);
         if (o.Skins.Count > 0) o.SetSkin(o.Skins.FindIndex(k => k.Name == skin) is >= 0 and var i ? i : fresh.SkinIndex);
         o.Model = fresh.Model;
+        o.GroupEffects = fresh.GroupEffects;
         o.SourceOrigin = origin;
         // 문서 캔버스에서 같은 피벗 자리를 새로 잘라 낸 그림 기준으로, 그다음 문서에서 옮긴 만큼 제자리 옮김
         o.PivotX += oldOrigin.X - origin.X;
