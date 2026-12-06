@@ -82,7 +82,7 @@ internal sealed partial class AnimationEditor
     /// </summary>
     private Control BuildEffectsPane()
     {
-        var header = Ui.Header(UiStrings.AnimFx_Title);
+        var header = Ui.Header(string.Format(global::System.Globalization.CultureInfo.CurrentCulture, UiStrings.BetaName, UiStrings.AnimFx_Title));
         var hint = Ui.Label(UiStrings.AnimFx_Hint);
         hint.Foreground = AppTheme.DimTextBrush;
         hint.TextTrimming = Avalonia.Media.TextTrimming.CharacterEllipsis;
@@ -311,7 +311,7 @@ internal sealed partial class AnimationEditor
             if (SelectedEffect is { } e) DeleteEffect(e);
         });
         var head = Ui.Row(_effectTitle, Ui.InfoBadge(UiStrings.AnimFx_SlashInfo));
-        _effectPanel.Children.Add(Ui.Group(UiStrings.AnimFx_Group, rows(
+        _effectPanel.Children.Add(Ui.Group(string.Format(global::System.Globalization.CultureInfo.CurrentCulture, UiStrings.BetaName, UiStrings.AnimFx_Group), rows(
         [
             ("", head),
             ("", _effectEnabled),

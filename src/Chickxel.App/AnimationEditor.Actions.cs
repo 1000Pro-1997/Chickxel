@@ -30,7 +30,7 @@ internal sealed partial class AnimationEditor
     }
 
     /// <summary>화면에 보일 애니메이션 이름(이름 없는 것 — 예전 파일 — 은 기본 이름).</summary>
-    private static string ActionName(AnimAction action) => string.IsNullOrWhiteSpace(action.Name) ? UiStrings.Anim_ActionDefault : action.Name;
+    internal static string ActionName(AnimAction action) => string.IsNullOrWhiteSpace(action.Name) ? UiStrings.Anim_ActionDefault : action.Name;
 
     /// <summary>고르기 상자를 장면에 맞춘다(이름·차례·고른 것이 바뀌었을 때만 목록을 다시 만듦).</summary>
     private void RefreshActions()
@@ -83,7 +83,7 @@ internal sealed partial class AnimationEditor
     }
 
     /// <summary>다른 애니메이션을 고른다(실행 취소 기록 없음 — 고친 것도 아님). 처음 프레임부터 보인다.</summary>
-    private void SelectAction(int index)
+    internal void SelectAction(int index)
     {
         _scene.SelectAction(index);
         SelectedKeys.Clear();
@@ -99,15 +99,22 @@ internal sealed partial class AnimationEditor
         var suggestion = baseName;
         for (int n = 2; used.Contains(suggestion); n++) suggestion = baseName + " " + n;
         if (InputDialog.Ask(this, UiStrings.Anim_ActionNew, UiStrings.Anim_ActionNamePrompt, suggestion)?.Trim() is not { Length: > 0 } name) return;
+        NewAction(name, copy);
+    }
+
+    /// <summary>새 애니메이션 <paramref name="name"/>을 더해 고른다(실행 취소 한 단계, 처음 프레임부터).</summary>
+    internal void NewAction(string name, bool copy)
+    {
         Change(null, () => _scene.SelectAction(_scene.AddAction(name, copy)));
         SelectedKeys.Clear();
         SetFrame(0);
     }
 
-    private void RenameAction()
+    /// <summary>고른 애니메이션 이름을 바꾼다(실행 취소 한 단계 — 내보내기 목록에서 고른 이름도).</summary>
+    internal void SetActionName(string name)
     {
         var action = _scene.Action;
-        if (InputDialog.Ask(this, UiStrings.Anim_Rename, UiStrings.Anim_ActionNamePrompt, ActionName(action))?.Trim() is not { Length: > 0 } name || name == action.Name) return;
+        if (name == action.Name) return;
         Change(null, () =>
         {
             // 내보내기 목록에서 이 애니메이션을 고른 줄도 새 이름으로
@@ -117,14 +124,26 @@ internal sealed partial class AnimationEditor
         });
     }
 
+    /// <summary>애니메이션 <paramref name="index"/>를 지운다(하나뿐이면 지우지 않음, 실행 취소 한 단계).</summary>
+    internal void RemoveActionAt(int index)
+    {
+        if (_scene.Actions.Count <= 1) return;
+        Change(null, () => _scene.RemoveAction(index));
+        SelectedKeys.Clear();
+        SetFrame(0);
+    }
+
+    private void RenameAction()
+    {
+        if (InputDialog.Ask(this, UiStrings.Anim_Rename, UiStrings.Anim_ActionNamePrompt, ActionName(_scene.Action))?.Trim() is { Length: > 0 } name) SetActionName(name);
+    }
+
     private void DeleteAction()
     {
         if (_scene.Actions.Count <= 1) return;
         if (Ui.Ask(this, string.Format(System.Globalization.CultureInfo.CurrentCulture, UiStrings.Anim_ActionDeleteAsk, ActionName(_scene.Action)),
                 UiStrings.Anim_ActionDelete, MessageButtons.OKCancel, MessageIcon.Warning) != DialogResult.OK)
             return;
-        Change(null, () => _scene.RemoveAction(_scene.ActiveAction));
-        SelectedKeys.Clear();
-        SetFrame(0);
+        RemoveActionAt(_scene.ActiveAction);
     }
 }

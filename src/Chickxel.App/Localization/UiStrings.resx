@@ -8852,7 +8852,7 @@ Esc·바깥 누르기: 닫기</value></data>
   <data name="ImageMarkup_SketchSendTip" xml:space="preserve"><value>Enter — 그린 그림과 댓글을 함께 보냅니다 (Shift+Enter 줄바꿈)</value></data>
   <data name="ImageMarkup_SketchLine" xml:space="preserve"><value>{0} 사용자가 그린 그림</value><comment>AI에게 보내는 글. 0 = 그림판에서 그린 그림 칩.</comment></data>
   <data name="ImageMarkup_RatioTip" xml:space="preserve"><value>그림의 가로:세로 비율. 바꾸면 이미 그린 선과 댓글은 새 비율에 맞춰 늘어납니다.</value></data>
-  <data name="BetaName" xml:space="preserve"><value>{0} (베타)</value><comment>시험 중인 기능 이름 꼬리표(AI 목록·애니메이션 탭). 0 = 이름.</comment></data>
+  <data name="BetaName" xml:space="preserve"><value>{0} (베타)</value><comment>시험 중인 기능 이름 꼬리표(AI 목록·애니메이션 효과). 0 = 이름.</comment></data>
   <data name="Gemini_AccountText" xml:space="preserve"><value>유료 Gemini API 키·Vertex AI·기업용 Gemini Code Assist 인증(개인 Google 계정 로그인은 2026년 6월부터 Gemini CLI에서 막혔습니다)</value></data>
   <data name="Gemini_ChooserTip" xml:space="preserve"><value>Gemini(베타): 이 컴퓨터의 Gemini CLI와 그 인증(유료 Gemini API 키 등)으로 대화합니다. Chickxel은 키를 받지 않습니다. 개인 Google 계정 로그인은 Gemini CLI가 더 이상 받지 않습니다.</value></data>
   <data name="Gemini_PathExample" xml:space="preserve"><value>예: /opt/homebrew/bin/gemini</value></data>
@@ -9232,6 +9232,8 @@ Esc·바깥 누르기: 닫기</value></data>
   <data name="AnimFx_Pixel" xml:space="preserve"><value>그림 픽셀로 칠하기</value></data>
   <data name="AnimFx_PixelTip" xml:space="preserve"><value>켜면 궤적을 그림 픽셀 칸에 맞춰 칠합니다(픽셀 아트). 끄면 화면 해상도로 매끈하게 그리고 색이 이어지며 옅어집니다.</value></data>
   <data name="AnimFx_GradientInfo" xml:space="preserve"><value>그리기 효과의 색처럼 일반색이나 그라데이션을 고릅니다. 그라데이션은 궤적 머리(지금 칼이 지나는 쪽)에서 꼬리(오래된 쪽)로 칠합니다. 그라데이션 모양을 시간에 따라 바뀌는 한 색으로 두면, 효과가 켜진 처음부터 사라질 때까지 색이 바뀝니다. 가장자리 색은 그 위 밝은 테에 따로 씁니다.</value></data>
+  <data name="Ai_Animation_NoAction" xml:space="preserve"><value>애니메이션 "{name}"을(를) 찾을 수 없습니다. 있는 애니메이션: {animations}</value></data>
+  <data name="Ai_Animation_ActionExists" xml:space="preserve"><value>애니메이션 "{name}"이(가) 이미 있습니다. 그것을 고르거나 다른 이름을 쓰세요.</value></data>
   <data name="Anim_Rename" xml:space="preserve"><value>이름 바꾸기</value></data>
   <data name="Anim_Unparent" xml:space="preserve"><value>부모에서 빼기</value></data>
   <data name="Anim_Visible" xml:space="preserve"><value>보이기</value></data>

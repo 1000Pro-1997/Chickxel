@@ -74,7 +74,7 @@ public sealed partial class PixelTools
         "add_reference", "set_reference_info", "save_script_effect", "set_effect_maker_source", "set_effect_maker_preview",
         GetModelStateTool, SetModelTool, RenderModelTool, SetModelViewTool,
         // 애니메이션 탭(문서와 따로인 장면 — 새 탭으로 만들기는 빼고)
-        GetAnimationTool, AddAnimObjectTool, SetAnimObjectTool, RemoveAnimObjectTool, SetAnimKeysTool, SetAnimSceneTool, RenderAnimationTool,
+        GetAnimationTool, AddAnimObjectTool, SetAnimObjectTool, RemoveAnimObjectTool, SetAnimKeysTool, SetAnimSceneTool, SetAnimActionTool, RenderAnimationTool,
     ];
     /// <summary>다른 문서를 열거나 만드는 도구(범위가 있으면 거부).</summary>
     private static readonly HashSet<string> FileSwitchTools = ["open_file", "new_project", ExportAnimationTool];
@@ -203,6 +203,7 @@ public sealed partial class PixelTools
                 RemoveAnimObjectTool => RemoveAnimationObject(a),
                 SetAnimKeysTool => SetAnimationKeys(a),
                 SetAnimSceneTool => SetAnimationScene(a),
+                SetAnimActionTool => SetAnimationAction(a),
                 RenderAnimationTool => RenderAnimation(a),
                 ExportAnimationTool => ExportAnimation(),
                 "resize_canvas" => ResizeCanvas(name, a),

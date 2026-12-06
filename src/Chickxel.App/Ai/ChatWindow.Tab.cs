@@ -167,33 +167,47 @@ public sealed partial class ChatWindow
                 if (_w.RunningTab is { } running) running.StopTurn();
                 else SendQueued();
             };
-            var imageButton = Ui.Button(UiStrings.S_ChatWindow_ChatTab_B428204BA3, (_, _) => _imageInput.AttachFile()).Tip(UiStrings.S_ChatWindow_ChatTab_046C36A571);
-            var canvasButton = Ui.Button(UiStrings.S_ChatWindow_ChatTab_F9D4399092, (_, _) => AttachCanvas()).Tip(UiStrings.S_ChatWindow_ChatTab_B9C7852D0E);
-            var sketchButton = Ui.Button(UiStrings.Chat_SketchPad, (_, _) => _w.OpenSketchPad()).Tip(UiStrings.Chat_SketchPadTip);
-            _scopeToggle = new ToggleButton
+            // 아이콘 + 줄임표로 잘리는 이름(칸이 좁으면 왼쪽 단추들이 줄어듦 — 마우스를 올리면 풍선에 이름과 설명)
+            static Control Label(VectorIcon icon, string text)
             {
-                Content = UiStrings.Chat_FileOnly,
+                var glyph = Ui.Icon(icon, 13);
+                DockPanel.SetDock(glyph, Dock.Left);
+                return new DockPanel
+                {
+                    Children = { glyph, new TextBlock { Text = text, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(5, 0, 0, 0) } },
+                };
+            }
+            static T Shrinkable<T>(T b, VectorIcon icon, string text, string tip) where T : Button
+            {
+                b.Content = Label(icon, text);
+                b.MinWidth = 0;
+                b.Margin = new Thickness(0);
+                b.HorizontalAlignment = HorizontalAlignment.Stretch;
+                b.HorizontalContentAlignment = HorizontalAlignment.Left;
+                b.VerticalAlignment = VerticalAlignment.Center;
+                return b.Tip(text + " — " + tip);
+            }
+            var imageButton = Shrinkable(Ui.Button("", (_, _) => _imageInput.AttachFile()), VectorIcon.Image, UiStrings.S_ChatWindow_ChatTab_B428204BA3, UiStrings.S_ChatWindow_ChatTab_046C36A571);
+            var canvasButton = Shrinkable(Ui.Button("", (_, _) => AttachCanvas()), VectorIcon.Layers, UiStrings.S_ChatWindow_ChatTab_F9D4399092, UiStrings.S_ChatWindow_ChatTab_B9C7852D0E);
+            var sketchButton = Shrinkable(Ui.Button("", (_, _) => _w.OpenSketchPad()), VectorIcon.Pencil, UiStrings.Chat_SketchPad, UiStrings.Chat_SketchPadTip);
+            _scopeToggle = Shrinkable(new ToggleButton
+            {
                 IsChecked = _w._settings.AiCurrentFileOnly,
-                Margin = new Thickness(3, 0, 0, 0),
                 Padding = new Thickness(8, 3),
-                VerticalAlignment = VerticalAlignment.Center,
                 Focusable = false,
-            }.Tip(UiStrings.Chat_FileOnly_Tip);
+            }, VectorIcon.Lock, UiStrings.Chat_FileOnly, UiStrings.Chat_FileOnly_Tip);
             _scopeToggle.IsCheckedChanged += (_, _) => _w.SetCurrentFileOnly(_scopeToggle.IsChecked == true);
-            _sendButton = Ui.Button(UiStrings.S_ChatWindow_ChatTab_CF5843D1B0, (_, _) => Send()).Tip("Enter");
-            _stopButton = Ui.Button(UiStrings.S_ChatWindow_ChatTab_1CB431966C, (_, _) => StopTurn());
+            // 보내기·멈추기는 줄지 않고 늘 오른쪽 끝에 다 보임(창이 좁아도 누를 수 있게)
+            _sendButton = Ui.Button(VectorIcon.ArrowUp, UiStrings.S_ChatWindow_ChatTab_CF5843D1B0, (_, _) => Send()).Tip("Enter");
+            _stopButton = Ui.Button(VectorIcon.Square, UiStrings.S_ChatWindow_ChatTab_1CB431966C, (_, _) => StopTurn());
             _stopButton.IsVisible = false;
-            var buttons = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,Auto,Auto,Auto,*,Auto,Auto"), Margin = new Thickness(0, 4, 0, 0) };
-            buttons.Children.Add(imageButton);
-            Grid.SetColumn(canvasButton, 1);
-            buttons.Children.Add(canvasButton);
-            Grid.SetColumn(sketchButton, 2);
-            buttons.Children.Add(sketchButton);
-            Grid.SetColumn(_scopeToggle, 3);
-            buttons.Children.Add(_scopeToggle);
-            Grid.SetColumn(_sendButton, 5);
+            var left = new ShrinkRow { Spacing = 3, Margin = new Thickness(2, 0, 4, 0), VerticalAlignment = VerticalAlignment.Center };
+            foreach (var c in new Control[] { imageButton, canvasButton, sketchButton, _scopeToggle }) left.Children.Add(c);
+            var buttons = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto,Auto"), Margin = new Thickness(0, 4, 0, 0) };
+            buttons.Children.Add(left);
+            Grid.SetColumn(_sendButton, 1);
             buttons.Children.Add(_sendButton);
-            Grid.SetColumn(_stopButton, 6);
+            Grid.SetColumn(_stopButton, 2);
             buttons.Children.Add(_stopButton);
             _questionHost = new StackPanel();
             _updateHost = new StackPanel();

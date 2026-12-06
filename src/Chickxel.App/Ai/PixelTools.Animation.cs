@@ -19,12 +19,13 @@ public sealed partial class PixelTools
     private const string RemoveAnimObjectTool = "remove_animation_object";
     private const string SetAnimKeysTool = "set_animation_keys";
     private const string SetAnimSceneTool = "set_animation_scene";
+    private const string SetAnimActionTool = "set_animation_action";
     private const string RenderAnimationTool = "render_animation";
     private const string ExportAnimationTool = "export_animation";
 
     /// <summary>애니메이션 탭 도구(도구 묶음 — <see cref="AiToolGroup.Animation"/>).</summary>
     internal static readonly string[] AnimationTools =
-        [GetAnimationTool, AddAnimObjectTool, SetAnimObjectTool, RemoveAnimObjectTool, SetAnimKeysTool, SetAnimSceneTool, RenderAnimationTool, ExportAnimationTool];
+        [GetAnimationTool, AddAnimObjectTool, SetAnimObjectTool, RemoveAnimObjectTool, SetAnimKeysTool, SetAnimSceneTool, SetAnimActionTool, RenderAnimationTool, ExportAnimationTool];
 
     /// <summary>render_animation이 한 번에 돌려줄 프레임 수 상한.</summary>
     private const int MaxAnimRenders = 8;
@@ -127,7 +128,7 @@ public sealed partial class PixelTools
             },
             "objects");
         yield return Tool(SetAnimKeysTool,
-            "Set and delete keyframes in the Animation tab, many at once (one undo step). Each entry of `keys` puts keys on one object at one frame for the values it gives " +
+            "Set and delete keyframes in the current animation of the Animation tab, many at once (one undo step; a different motion goes in its own animation — set_animation_action). Each entry of `keys` puts keys on one object at one frame for the values it gives " +
             "(position/rotation x,y,z; scale x,y; opacity; clip) and `ease` (default linear, or keep the key's ease) shapes the change from that key to the next one. " +
             "The first key of a value set at a frame other than 0 also keys frame 0 with the value before (like recording), so give frame 0 yourself when it should start elsewhere. " +
             "The animation length is the last key + 1; values hold before the first and after the last key. Frames count at the scene fps (default 24). " +
@@ -185,6 +186,20 @@ public sealed partial class PixelTools
                 ["export_scale"] = Int("Pixels per picture pixel when made into a document.", 1, 16),
                 ["export_smooth"] = Bool("Smooth edges when made into a document."),
                 ["frame"] = Int("Move the current frame here.", 0, AnimationEditor.MaxFrame),
+            });
+        yield return Tool(SetAnimActionTool,
+            "Manage the animations of the Animation tab file (like Unity animation clips: one per motion — idle, walk, attack, jump...; objects are shared, keys belong to one animation). " +
+            "Keys from set_animation_keys go into the current animation. Before keying a motion that is not the current animation's motion, make a new animation for it with `new` " +
+            "(a short name for the motion) instead of adding the keys after the current animation's last frame. If the current animation has no keys yet, use `rename` to name it for the motion instead. " +
+            "Steps run in this order: delete, select, new, rename, loop. One undo step each (selecting is not an edit).",
+            new JsonObject
+            {
+                ["select"] = Str("Switch to this animation (name or 0-based index)."),
+                ["new"] = Str("Add a new animation with this name and switch to it."),
+                ["copy_keys"] = Bool("With `new`: start from a copy of the current animation's keys (default: no keys)."),
+                ["rename"] = Str("New name for the current animation."),
+                ["loop"] = Bool("Whether the current animation loops in game engines (walk/idle = true, attack/jump = false)."),
+                ["delete"] = Str("Delete this animation (name or 0-based index; not the last remaining one)."),
             });
         yield return Tool(RenderAnimationTool,
             "Look at the Animation tab: renders frames as PNGs exactly as 'make into a document' does at scale 1 (same area for every frame — the area every frame's pictures cover — so motion is comparable; " +
@@ -299,6 +314,11 @@ public sealed partial class PixelTools
         }
         var scene = editor.Scene;
         if (editor.ScenePath is { } path) o["file"] = path;
+        o["animations"] = new JsonArray([.. scene.Actions.Select((x, i) => (JsonNode)new JsonObject
+        {
+            ["index"] = i, ["name"] = AnimationEditor.ActionName(x), ["loop"] = x.Loop, ["current"] = i == scene.ActiveAction,
+        })]);
+        o["animations_note"] = $"Keys, length and objects' keys below are the current animation's. Use {SetAnimActionTool} to make a new animation for a different motion.";
         o["fps"] = scene.Fps;
         o["length"] = scene.Length;
         o["frame"] = editor.Frame;
@@ -615,6 +635,45 @@ public sealed partial class PixelTools
             });
         if (frame is { } at) editor.AiSetFrame(at);
         return TextResult($"{SetAnimSceneTool}: fps {scene.Fps}, length {scene.Length}, perspective {scene.Perspective}, frame {editor.Frame}.");
+    }
+
+    private JsonObject SetAnimationAction(JsonObject? a)
+    {
+        string? select = OptString(a, "select")?.Trim(), made = OptString(a, "new")?.Trim(), rename = OptString(a, "rename")?.Trim(), delete = OptString(a, "delete")?.Trim();
+        bool copy = OptBool(a, "copy_keys") ?? false;
+        bool? loop = OptBool(a, "loop");
+        var editor = Animation(open: true)!;
+        var scene = editor.Scene;
+        bool Taken(string name, AnimAction? except = null) => scene.Actions.Any(x => x != except && string.Equals(AnimationEditor.ActionName(x), name, StringComparison.OrdinalIgnoreCase));
+        if (!string.IsNullOrEmpty(delete)) editor.RemoveActionAt(ActionIndex(delete));
+        if (!string.IsNullOrEmpty(select))
+        {
+            int index = ActionIndex(select);
+            if (index != scene.ActiveAction) editor.SelectAction(index);
+        }
+        if (!string.IsNullOrEmpty(made))
+        {
+            if (Taken(made)) throw new ToolError(UiStrings.FormatAi_Animation_ActionExists(name: made));
+            editor.NewAction(made, copy);
+        }
+        if (!string.IsNullOrEmpty(rename))
+        {
+            if (Taken(rename, scene.Action)) throw new ToolError(UiStrings.FormatAi_Animation_ActionExists(name: rename));
+            editor.SetActionName(rename);
+        }
+        if (loop is { } l && l != scene.Action.Loop) editor.AiEdit(() => scene.Action.Loop = l);
+        var list = string.Join(", ", scene.Actions.Select((x, i) => (i == scene.ActiveAction ? "*" : "") + $"{i} \"{AnimationEditor.ActionName(x)}\""));
+        return TextResult($"{SetAnimActionTool}: current animation \"{AnimationEditor.ActionName(scene.Action)}\" (loop {scene.Action.Loop}, length {scene.Length}); animations: {list}.");
+
+        int ActionIndex(string text)
+        {
+            var exact = scene.Actions.FindIndex(x => AnimationEditor.ActionName(x) == text);
+            if (exact >= 0) return exact;
+            var loose = scene.Actions.FindIndex(x => string.Equals(AnimationEditor.ActionName(x), text, StringComparison.OrdinalIgnoreCase));
+            if (loose >= 0) return loose;
+            if (int.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out int n) && n < scene.Actions.Count) return n;
+            throw new ToolError(UiStrings.FormatAi_Animation_NoAction(name: text, animations: string.Join(", ", scene.Actions.Select(x => $"\"{AnimationEditor.ActionName(x)}\""))));
+        }
     }
 
     private JsonObject ExportAnimation()

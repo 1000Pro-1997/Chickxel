@@ -554,6 +554,8 @@ UiStrings.AnimFx_NoMatch,"Kein passender Effekt.","No effect matches."
 UiStrings.AnimFx_Pixel,"In Bildpixeln malen","Paint in picture pixels"
 UiStrings.AnimFx_PixelTip,"An: malt die Spur im Bildpixelraster (Pixel-Art). Aus: zeichnet sie glatt in Bildschirmauflösung, mit fließenden, verblassenden Farben.","On: paints the trail on the picture-pixel grid (pixel art). Off: draws it smoothly at screen resolution, with colors blending and fading out."
 UiStrings.AnimFx_GradientInfo,"Wähle wie bei den Farben der Zeichnen-Effekte eine Vollfarbe oder einen Verlauf. Ein Verlauf läuft vom Kopf der Spur (wo die Klinge gerade ist) zum Ende (älterer Teil). Stellst du den Verlauf auf eine Farbe ein, die sich mit der Zeit ändert, wechselt die Farbe vom Start des Effekts bis zum Verblassen. Die Kantenfarbe gilt weiterhin für den hellen Rand darüber.","Pick a solid color or a gradient, like the colors of Draw effects. A gradient runs from the head of the trail (where the blade is now) to the tail (the older part). Set the gradient to one color that changes over time to change the color from when the effect starts until it fades. The edge color is still used for the bright rim on top."
+UiStrings.Ai_Animation_NoAction,"Animation „{name}“ nicht gefunden. Animationen: {animations}","Animation ""{name}"" was not found. Animations: {animations}"
+UiStrings.Ai_Animation_ActionExists,"Eine Animation „{name}“ gibt es schon. Wähle sie aus oder nimm einen anderen Namen.","An animation named ""{name}"" already exists. Select it or use another name."
 UiStrings.Anim_Rename,Umbenennen,Rename
 UiStrings.Anim_Save,Speichern…,Save…
 UiStrings.Anim_SaveAs,Speichern unter…,Save as…
