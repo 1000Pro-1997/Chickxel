@@ -1099,66 +1099,35 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
     /// <summary>메뉴 글자를 그대로 보이는 머리글(스킨·레이어 이름의 '_'가 접근 키로 바뀌지 않게).</summary>
     private static TextBlock Plain(string text) => new() { Text = text };
 
+    /// <summary>레이어 스킨 고르기 항목(첫 스킨 = 기본, 고르면 바로 입힘).</summary>
+    private List<SkinMenu.Choice> SkinChoices(Layer layer)
+        => [.. layer.Skins.Select((skin, i) => new SkinMenu.Choice(
+            i == 0 ? string.Format(global::System.Globalization.CultureInfo.CurrentCulture, UiStrings.S_TimelinePanel_SkinMenuItems_38CB630C12, skin.Name) : skin.Name,
+            ReferenceEquals(skin, layer.ActiveSkin), () => _ctx.SetActiveSkin(layer, skin)))];
+
     /// <summary>레이어 스킨 목록 메뉴 항목: 고르면 바로 입힘(지금 스킨에 표시, 첫 스킨 = 기본).</summary>
     private List<Control> SkinChoiceItems(Layer layer)
     {
-        var skins = layer.Skins;
         var items = new List<Control>();
-        for (int i = 0; i < skins.Count; i++)
+        foreach (var c in SkinChoices(layer))
         {
-            var skin = skins[i];
-            var item = new MenuItem
-            {
-                Header = Plain(i == 0 ? string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_TimelinePanel_SkinMenuItems_38CB630C12,skin.Name) : skin.Name),
-                ToggleType = MenuItemToggleType.Radio,
-                IsChecked = ReferenceEquals(skin, layer.ActiveSkin),
-            };
-            item.Click += (_, _) => Dispatcher.UIThread.Post(() => _ctx.SetActiveSkin(layer, skin));
+            var item = new MenuItem { Header = Plain(c.Title), ToggleType = MenuItemToggleType.Radio, IsChecked = c.Active };
+            item.Click += (_, _) => Dispatcher.UIThread.Post(c.Pick);
             items.Add(item);
         }
         return items;
     }
 
     /// <summary>
-    /// 스킨 칩을 누름: 그 레이어 스킨 목록 + "미리보기로 보기"(켜면 목록이 그림 카드 묶음) + "스킨 설정…" 메뉴.
-    /// 미리보기로 보기를 누르면 설정을 바꾸고 메뉴를 그 모양으로 다시 연다.
+    /// 스킨 칩을 누름: <see cref="SkinMenu"/>(스킨 목록 또는 미리보기 카드 — 그림은 스킨 설정 창과 같이 그 레이어 스킨들이 칠한 자리로 잘라 꽉 차게) + "스킨 설정…".
     /// </summary>
     private void ShowSkinChipMenu(Layer layer)
     {
         if (P is not { } p || p.IndexOf(layer) < 0) return;
-        bool preview = App.Settings.SkinMenuPreview;
-        var items = preview ? [SkinPreviewGrid(p, layer)] : SkinChoiceItems(layer);
-        items.Add(new Separator());
-        var toggle = new MenuItem { Header = Plain(UiStrings.Timeline_SkinMenuPreview), ToggleType = MenuItemToggleType.CheckBox, IsChecked = preview };
-        toggle.Click += (_, _) =>
-        {
-            App.Settings.SkinMenuPreview = !preview;
-            Dispatcher.UIThread.Post(() => ShowSkinChipMenu(layer));
-        };
-        items.Add(toggle);
-        items.Add(Item(UiStrings.S_TimelinePanel_SkinMenuItems_B61606E9A0, () => OpenSkinManager(layer)));
-        ShowMenu([.. items]);
-    }
-
-    private const int SkinPreviewThumb = 48, SkinPreviewColumns = 6;
-
-    /// <summary>
-    /// 스킨 칩 메뉴의 미리보기 묶음: 스킨마다 그림 카드(스킨 설정 창과 같이 그 레이어 스킨들이 칠한 자리로 잘라 꽉 차게) + 이름, 지금 스킨은 강조 테두리.
-    /// 카드를 누르면 그 스킨을 입히고 메뉴가 닫힌다(<see cref="PreviewCards"/>).
-    /// </summary>
-    private MenuItem SkinPreviewGrid(SpriteProject p, Layer layer)
-    {
-        int index = p.IndexOf(layer), frame = Math.Clamp(_ctx.CurrentFrame, 0, Math.Max(0, p.Frames.Count - 1));
-        var skins = layer.Skins;
-        var thumbs = p.RenderSkinThumbnails(index, frame, skins);
-        var cards = new List<PreviewCards.Card>(skins.Count);
-        for (int i = 0; i < skins.Count; i++)
-        {
-            var skin = skins[i];
-            string title = i == 0 ? string.Format(global::System.Globalization.CultureInfo.CurrentCulture, UiStrings.S_TimelinePanel_SkinMenuItems_38CB630C12, skin.Name) : skin.Name;
-            cards.Add(new PreviewCards.Card(title, thumbs[i], () => _ctx.SetActiveSkin(layer, skin), ReferenceEquals(skin, layer.ActiveSkin)));
-        }
-        return PreviewCards.Grid(cards, SkinPreviewThumb, SkinPreviewColumns);
+        ShowMenu([.. SkinMenu.Items(SkinChoices(layer),
+            () => p.RenderSkinThumbnails(p.IndexOf(layer), Math.Clamp(_ctx.CurrentFrame, 0, Math.Max(0, p.Frames.Count - 1)), layer.Skins),
+            () => ShowSkinChipMenu(layer),
+            Item(UiStrings.S_TimelinePanel_SkinMenuItems_B61606E9A0, () => OpenSkinManager(layer)))]);
     }
 
     /// <summary>레이어 메뉴 "스킨: …" 항목: 스킨 목록 + 이름 바꾸기·삭제·순서(지금 스킨 대상) + 스킨 설정 창.</summary>

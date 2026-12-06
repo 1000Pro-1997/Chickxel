@@ -200,18 +200,17 @@ internal sealed class AnimationHierarchy : Control
         return new Rect(width - 4 - chipWidth, rowTop + 3, chipWidth, RowHeight - 6);
     }
 
-    /// <summary>스킨 고르기 메뉴(지금 스킨에 표시). 고르면 그 오브젝트(고른 것 중 하나면 같은 이름 스킨이 있는 고른 것 모두)에 입힌다.</summary>
+    /// <summary>
+    /// 스킨 고르기 메뉴(타임라인 스킨 칩과 같은 <see cref="SkinMenu"/> — 목록 또는 미리보기 카드, 카드 그림은 지금 프레임의 그 스킨 그림).
+    /// 고르면 그 오브젝트(고른 것 중 하나면 같은 이름 스킨이 있는 고른 것 모두)에 입힌다.
+    /// </summary>
     private void ShowSkinMenu(AnimObject o)
     {
-        var items = new List<object>();
-        for (int i = 0; i < o.Skins.Count; i++)
-        {
-            int index = i;
-            var item = new MenuItem { Header = o.Skins[i].Name, ToggleType = MenuItemToggleType.Radio, IsChecked = i == o.SkinIndex };
-            item.Click += (_, _) => _ed.SetSkin(o, o.Skins[index].Name);
-            items.Add(item);
-        }
-        PopupMenus.Show(this, items, PlacementMode.Pointer);
+        var choices = o.Skins.Select((k, i) => new SkinMenu.Choice(k.Name, i == o.SkinIndex, () => _ed.SetSkin(o, k.Name))).ToList();
+        int frame = o.Frames.Count == 0 ? 0 : Math.Max(0, o.Frames.IndexOf(o.FrameAt(_ed.Frame, _ed.Scene.Fps)));
+        PopupMenus.Show(this, SkinMenu.Items(choices,
+            () => [.. o.Skins.Select(k => k.Frames.Count == 0 ? null : k.Frames[Math.Min(frame, k.Frames.Count - 1)])],
+            () => ShowSkinMenu(o)), PlacementMode.Pointer);
     }
 
     /// <summary>체크 칸: 켜면 강조색 칸에 흰 체크, 끄면 빈 테두리.</summary>
