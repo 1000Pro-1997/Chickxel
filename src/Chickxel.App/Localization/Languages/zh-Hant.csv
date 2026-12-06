@@ -522,6 +522,7 @@ UiStrings.Anim_ExportActionCount,"{0} 個動畫","{0} animation(s)"
 UiStrings.Anim_ExportResult,已匯出：{0},"Exported: {0}"
 UiStrings.Anim_ImportAnimations,動畫,Animations
 UiStrings.Anim_ImportAnimationsTip,只顯示動畫檔（.chickxel-anim）。按兩下即可在此開啟。,"Show only animation files (.chickxel-anim). Double-click one to open it here."
+UiStrings.Anim_AllKeysRow,全部,All
 UiStrings.Anim_Rename,重新命名,Rename
 UiStrings.Anim_Save,儲存…,Save…
 UiStrings.Anim_SaveAs,另存新檔…,Save as…

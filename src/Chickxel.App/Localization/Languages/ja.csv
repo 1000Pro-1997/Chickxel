@@ -522,6 +522,7 @@ UiStrings.Anim_ExportActionCount,"アニメーション {0} 個","{0} animation(
 UiStrings.Anim_ExportResult,"書き出しました: {0}","Exported: {0}"
 UiStrings.Anim_ImportAnimations,アニメーション,Animations
 UiStrings.Anim_ImportAnimationsTip,アニメーションファイル（.chickxel-anim）だけを表示します。ダブルクリックするとここで開きます。,"Show only animation files (.chickxel-anim). Double-click one to open it here."
+UiStrings.Anim_AllKeysRow,すべて,All
 UiStrings.Anim_Rename,名前の変更,Rename
 UiStrings.Anim_Save,保存…,Save…
 UiStrings.Anim_SaveAs,名前を付けて保存…,Save as…

@@ -60,6 +60,8 @@ internal sealed class AnimationTimeline : Control
     /// <summary>펼침 화살표를 보일 오브젝트 줄(키가 있거나 보이는 자식이 있음).</summary>
     private readonly HashSet<AnimObject> _expandable = new();
     private readonly List<(AnimObject Object, AnimProperty? Property)> _rows = new();
+    /// <summary>맨 위 '전체' 줄 자리표(오브젝트가 아님 — 장면 모든 키를 프레임마다 모아 보임).</summary>
+    private static readonly AnimObject AllRow = new() { Name = "" };
     private readonly Dictionary<AnimObject, int> _depth = new();
     /// <summary>그래프에 보이는 값(오브젝트 id, 값).</summary>
     private readonly HashSet<(string ObjectId, AnimProperty Property)> _graphed = new();
@@ -132,6 +134,8 @@ internal sealed class AnimationTimeline : Control
             if (o == _ed.Selected || o.Tracks.Values.Any(t => t.Keys.Count > 0))
                 for (var p = o; p is not null && keep.Add(p); p = scene.Find(p.ParentId)) { }
         var hidden = new HashSet<string>();
+        // 맨 위 '전체' 줄: 어느 오브젝트든 키가 있는 프레임
+        if (scene.Objects.Any(o => o.Tracks.Values.Any(t => t.Keys.Count > 0))) _rows.Add((AllRow, null));
         foreach (var (o, depth) in tree)
         {
             if (!keep.Contains(o)) continue;
@@ -222,9 +226,17 @@ internal sealed class AnimationTimeline : Control
     /// <summary>세로 1 DIP가 값 얼마인지.</summary>
     private double ValuePerDip => (_range.Max - _range.Min) / Math.Max(1, GraphArea.Height - 2 * GraphPad);
 
-    /// <summary>그 줄의 키 프레임들(오브젝트 줄이면 모든 값의 키를 모음).</summary>
-    private static IEnumerable<int> KeyFrames(AnimObject o, AnimProperty? p)
-        => p is { } only ? o.TrackOf(only)?.Keys.Select(k => k.Frame) ?? [] : o.Tracks.Values.SelectMany(t => t.Keys).Select(k => k.Frame).Distinct();
+    /// <summary>그 줄의 키 프레임들(오브젝트 줄이면 모든 값의 키를 모음, '전체' 줄이면 모든 오브젝트의 키).</summary>
+    private IEnumerable<int> KeyFrames(AnimObject o, AnimProperty? p)
+        => o == AllRow ? _ed.Scene.Objects.SelectMany(x => x.Tracks.Values).SelectMany(t => t.Keys).Select(k => k.Frame).Distinct()
+            : p is { } only ? o.TrackOf(only)?.Keys.Select(k => k.Frame) ?? [] : o.Tracks.Values.SelectMany(t => t.Keys).Select(k => k.Frame).Distinct();
+
+    /// <summary>그 줄·프레임의 키(<paramref name="frame"/>이 null이면 모든 프레임 — '전체' 줄이면 모든 오브젝트).</summary>
+    private IEnumerable<KeyRef> RowKeys(AnimObject o, AnimProperty? p, int? frame)
+        => o == AllRow ? _ed.Scene.Objects.SelectMany(x => AnimationEditor.KeysOf(x, null, frame)) : AnimationEditor.KeysOf(o, p, frame);
+
+    /// <summary>키가 하나라도 있는 프레임(눈금 줄 표시).</summary>
+    private HashSet<int> AnyKeyFrames() => [.. KeyFrames(AllRow, null)];
 
     /// <summary>그래프에 그릴 곡선(줄 차례 — 접혀 줄이 없어도 그림).</summary>
     private List<(AnimObject Object, AnimProperty Property, AnimTrack Track)> GraphTracks()
@@ -295,7 +307,7 @@ internal sealed class AnimationTimeline : Control
                 if (!GraphMode)
                 {
                     var rowRect = new Rect(0, y, w, RowHeight);
-                    if (o == _ed.Selected) g.FillRectangle(SelectedRow, rowRect);
+                    if (o == _ed.Selected && o != AllRow) g.FillRectangle(SelectedRow, rowRect);
                     else if (p is null) g.FillRectangle(RowBrush, rowRect);
                     // 길이 뒤는 어둡게
                     double end = FrameX(scene.Length);
@@ -323,7 +335,7 @@ internal sealed class AnimationTimeline : Control
                             double cx = KeyX(f), size = p is null ? 9 : 10;
                             bool selected = p is { } only
                                 ? _ed.SelectedKeys.Contains(new KeyRef(o.Id, only, f))
-                                : AnimationEditor.KeysOf(o, null, f).All(_ed.SelectedKeys.Contains);
+                                : RowKeys(o, null, f).All(_ed.SelectedKeys.Contains);
                             // 오브젝트 줄: 그 프레임에 그림 애니메이션 키가 있으면 칸 바탕이 주황(값 키와 겹쳐도 보이게)
                             bool clipKey = clipTrack?.At(f) is not null;
                             if (p is null && clipKey) g.FillRectangle(ClipCellBrush, new Rect(FrameX(f) + 1, y + 2, Math.Max(1, _frameWidth - 2), RowHeight - 4), 2);
@@ -337,7 +349,9 @@ internal sealed class AnimationTimeline : Control
                 g.FillRectangle(AppTheme.PanelBrush, new Rect(0, y, NameWidth, RowHeight));
                 if (GraphMode && o == _ed.Selected) g.FillRectangle(SelectedRow, new Rect(0, y, NameWidth, RowHeight));
                 double indent = Math.Min(6, _depth.GetValueOrDefault(o)) * 10;
-                if (p is null)
+                if (o == AllRow)
+                    AppTheme.DrawTextIn(g, UiStrings.Anim_AllKeysRow, new Rect(8, y, NameWidth - 12, RowHeight), AppTheme.TextBrush, 12, bold: true);
+                else if (p is null)
                 {
                     bool collapsed = _ed.Collapsed.Contains(o.Id);
                     if (_expandable.Contains(o))
@@ -366,12 +380,15 @@ internal sealed class AnimationTimeline : Control
         g.FillRectangle(AppTheme.PanelBrush, new Rect(0, 0, w, RulerHeight));
         using (g.PushClip(new Rect(NameWidth, 0, Math.Max(0, w - NameWidth), h)))
         {
+            var keyed = AnyKeyFrames();
             for (int f = first; f <= last; f++)
             {
                 double x = FrameX(f);
                 bool major = f % labelEvery == 0;
                 g.DrawLine(TickPen, new Avalonia.Point(x, major ? 8 : 15), new Avalonia.Point(x, RulerHeight));
                 if (major) AppTheme.DrawText(g, f.ToString(CultureInfo.CurrentCulture), new Avalonia.Point(x + 2, 2), f < scene.Length ? AppTheme.DimTextBrush : AppTheme.BorderBrush, 10);
+                // 키가 하나라도 있는 프레임: 칸 아래에 작은 마름모
+                if (keyed.Contains(f)) DrawKey(g, KeyX(f), RulerHeight - 4, 6, AppTheme.AccentBrush, false);
             }
             // 지금 프레임
             double px = FrameX(_ed.Frame);
@@ -521,6 +538,18 @@ internal sealed class AnimationTimeline : Control
         if (p.X < NameWidth)
         {
             e.Handled = true;
+            if (o == AllRow)
+            {
+                // '전체' 줄 이름: 장면 키 모두 고르기(그래프면 모든 곡선 보기)
+                if (!left) return;
+                if (GraphMode)
+                {
+                    _graphed.Clear();
+                    foreach (var x in _ed.Scene.Objects) _graphed.UnionWith(Animated(x, null));
+                }
+                SelectOnly(RowKeys(o, null, null));
+                return;
+            }
             if (right)
             {
                 ShowRowMenu(o, prop);
@@ -549,8 +578,8 @@ internal sealed class AnimationTimeline : Control
         }
         if (KeyAt(p) is { } key)
         {
-            var keys = AnimationEditor.KeysOf(o, prop, key.Frame).ToList();
-            _ed.Select(o);
+            var keys = RowKeys(o, prop, key.Frame).ToList();
+            if (o != AllRow) _ed.Select(o);
             if (right)
             {
                 if (!keys.All(_ed.SelectedKeys.Contains)) SelectOnly(keys);
@@ -576,7 +605,7 @@ internal sealed class AnimationTimeline : Control
         if (!add)
         {
             _ed.SelectedKeys.Clear();
-            _ed.Select(o);
+            if (o != AllRow) _ed.Select(o);
         }
         BeginBox(e, p, add);
     }
@@ -685,7 +714,7 @@ internal sealed class AnimationTimeline : Control
             {
                 double cx = KeyX(f);
                 if (cx >= NameWidth && cx >= box.Left && cx <= box.Right)
-                    foreach (var k in AnimationEditor.KeysOf(o, prop, f)) yield return k;
+                    foreach (var k in RowKeys(o, prop, f)) yield return k;
             }
         }
     }

@@ -522,6 +522,7 @@ UiStrings.Anim_ExportActionCount,"Анимаций: {0}","{0} animation(s)"
 UiStrings.Anim_ExportResult,"Экспортировано: {0}","Exported: {0}"
 UiStrings.Anim_ImportAnimations,Анимации,Animations
 UiStrings.Anim_ImportAnimationsTip,"Показывать только файлы анимации (.chickxel-anim). Двойной щелчок открывает файл здесь.","Show only animation files (.chickxel-anim). Double-click one to open it here."
+UiStrings.Anim_AllKeysRow,Все,All
 UiStrings.Anim_Rename,Переименовать,Rename
 UiStrings.Anim_Save,Сохранить…,Save…
 UiStrings.Anim_SaveAs,Сохранить как…,Save as…

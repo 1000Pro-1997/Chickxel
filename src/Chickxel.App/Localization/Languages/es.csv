@@ -526,6 +526,7 @@ UiStrings.Anim_ExportActionCount,"{0} animación(es)","{0} animation(s)"
 UiStrings.Anim_ExportResult,"Exportado: {0}","Exported: {0}"
 UiStrings.Anim_ImportAnimations,Animaciones,Animations
 UiStrings.Anim_ImportAnimationsTip,"Muestra solo archivos de animación (.chickxel-anim). Haz doble clic para abrir uno aquí.","Show only animation files (.chickxel-anim). Double-click one to open it here."
+UiStrings.Anim_AllKeysRow,Todo,All
 UiStrings.Anim_Rename,Renombrar,Rename
 UiStrings.Anim_Save,Guardar…,Save…
 UiStrings.Anim_SaveAs,Guardar como…,Save as…
