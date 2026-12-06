@@ -23,11 +23,16 @@ internal static class AnimationShots
 
     private static object Workspace => EnumValue("Chickxel.App.MainForm+Workspace", "Animation");
 
-    /// <summary>예시 문서를 열고 애니메이션 탭을 연 뒤 그 문서를 레이어 그대로 넣고 키를 둔다. 고른 오브젝트 = <paramref name="select"/>, 프레임 = <paramref name="frame"/>.</summary>
-    private static (MainForm Main, Window Ed, AnimScene Scene) Open(ShotKit k, string? select = "Weapon", int frame = 10, Action? settings = null, int height = 900)
+    /// <summary>
+    /// 예시 문서를 열고 애니메이션 탭을 연 뒤 그 문서를 레이어 그대로 넣고 키를 둔다. 고른 오브젝트 = <paramref name="select"/>, 프레임 = <paramref name="frame"/>.
+    /// <paramref name="files"/> = 왼쪽 가져오기 칸을 펼칠지(끄면 가운데 칸이 넓어져 재생 줄이 한 줄에 들어감).
+    /// </summary>
+    private static (MainForm Main, Window Ed, AnimScene Scene) Open(ShotKit k, string? select = "Weapon", int frame = 10, Action? settings = null, int height = 900, bool files = true, int timeline = 0)
     {
         var path = PartsSample.Build(k);
         App.Settings.FilesVisible = true;
+        App.Settings.AnimFilesVisible = files;
+        App.Settings.AnimEffectsVisible = false;
         settings?.Invoke();
         var main = k.Main(path, k.WorkDir, 1600, height);
         ShotKit.Call(main, "OpenWorkspace", Workspace);
@@ -41,13 +46,18 @@ internal static class AnimationShots
         ShotKit.Call(ed, "Select", select is null ? null : Obj(scene, select));
         ShotKit.Call(ed, "SetFrame", frame);
         ShotKit.Call(Stage(ed), "Fit");
+        // 재생 줄·타임라인 높이(타임라인 그림에서 줄이 다 보이게)
+        if (timeline > 0) ShotKit.Get<RowDefinition>(ed, "_centerRow").Height = new GridLength(timeline);
         k.Settle(400);
         return (main, ed, scene);
     }
 
     private static AnimObject Obj(AnimScene scene, string name) => scene.Objects.First(o => o.Name == name);
 
-    /// <summary>키: Character가 오른쪽으로 깡충(X 천천히 시작·멈춤, Y 위로 갔다 내려옴), Head 까딱, Weapon 휘두르기(지나쳤다 돌아옴).</summary>
+    /// <summary>
+    /// 키: Character가 오른쪽으로 깡충(X 천천히 시작·멈춤, Y 위로 갔다 내려옴), Head 까딱, Weapon 휘두르기(지나쳤다 돌아옴).
+    /// 이 키는 'attack' 애니메이션이고, 키 없는 'walk' 애니메이션이 하나 더 있다(파일 하나에 애니메이션 여럿).
+    /// </summary>
     private static void Keys(AnimScene scene)
     {
         void Key(string name, AnimProperty p, AnimEase ease, params (int Frame, float Delta)[] keys)
@@ -59,6 +69,9 @@ internal static class AnimationShots
             foreach (var key in track.Keys.ToList()) track.Set(key with { Ease = ease });
         }
         scene.Fps = 12;
+        // 파일 하나에 애니메이션 여럿: 이 키는 'attack', 키 없는 'walk'가 하나 더
+        scene.Action.Name = "attack";
+        scene.AddAction("walk");
         Key("Character", AnimProperty.PositionX, AnimEase.EaseInOut, (0, -24), (24, 24));
         Key("Character", AnimProperty.PositionY, AnimEase.EaseOut, (0, 0), (12, -10), (24, 0));
         Obj(scene, "Character").Tracks[AnimProperty.PositionY].Set(new AnimKey(12, Obj(scene, "Character").Tracks[AnimProperty.PositionY].At(12)!.Value.Value, AnimEase.EaseIn));
@@ -94,7 +107,10 @@ internal static class AnimationShots
 
     // ───────────── 화면 구성 ─────────────
 
-    /// <summary>애니메이션 탭 전체: ① 탭 ② 가져오기 칸 ③ 오브젝트 계층 ④ 무대 도구 막대 ⑤ 옵션 막대 ⑥ 장면 ⑦ 재생 줄 ⑧ 타임라인 ⑨ 인스펙터 ⑩ 파일 단추.</summary>
+    /// <summary>
+    /// 애니메이션 탭 전체: ① 탭 ② 가져오기 칸 ③ 오브젝트 계층 ④ 무대 도구 막대 ⑤ 옵션 막대(본 창 위 막대) ⑥ 장면 ⑦ 재생 줄 ⑧ 타임라인 ⑨ 인스펙터
+    /// ⑩ 파일 단추 ⑪ 파일·효과 칸 단추 ⑫ 애니메이션 파일 탭.
+    /// </summary>
     [Shot("animation-screen")]
     public static void Screen(ShotKit k)
     {
@@ -102,8 +118,7 @@ internal static class AnimationShots
         var stage = Stage(ed);
         var stageHost = (DockPanel)stage.Parent!;
         var bottom = ShotKit.Get<DockPanel>(ed, "_bottom");
-        var browser = ShotKit.Get<Control>(ed, "_browser");
-        var importPane = browser.GetVisualAncestors().OfType<DockPanel>().First(d => d.Children.OfType<StackPanel>().Any());
+        var importPane = ShotKit.Get<Control>(ed, "_importPane");
         var hierarchyPane = Hierarchy(ed).GetVisualAncestors().OfType<DockPanel>().First();
         var inspector = ShotKit.Get<Control>(ed, "_objectPanel").GetVisualAncestors().OfType<ScrollViewer>().First();
         var newButton = ButtonWithText(Root(ed), UiStrings.Anim_New);
@@ -113,28 +128,29 @@ internal static class AnimationShots
             (Control)ShotKit.Call(main, "WorkspaceTabOf", Workspace)!,
             ShotKit.Bounds(importPane, main).Deflate(2),
             ShotKit.Bounds(hierarchyPane, main).Deflate(2),
-            stageHost.Children[0],
-            stageHost.Children[1],
+            ShotKit.Bounds(stageHost.Children[0], main).Deflate(1),
+            ShotKit.Get<Control>(ed, "_snapRow"),
             ShotKit.Bounds(stage, main).Deflate(4),
             bottom.Children[0],
             Timeline(ed),
             ShotKit.Bounds(inspector, main).Deflate(2),
             Union(main, newButton, saveAs).Inflate(3),
+            Union(main, ShotKit.Get<Control>(ed, "_filesButton"), ShotKit.Get<Control>(ed, "_effectsButton")).Inflate(1),
+            ShotKit.Get<Control>(ed, "_tabStrip"),
         ]);
     }
 
     // ───────────── 그림 넣기 ─────────────
 
-    /// <summary>가져오기 칸(열린 문서)과 계층 위 '그림 넣기' 메뉴: ① 파일 ② 열린 문서 ③ 넣기 ④ 새로 고침 ⑤ 그림 넣기.</summary>
+    /// <summary>가져오기 칸(열린 문서)과 계층 위 '그림 넣기' 메뉴: ① 파일 ② 애니메이션 ③ 열린 문서 ④ 넣기 ⑤ 새로 고침 ⑥ 그림 넣기.</summary>
     [Shot("animation-add")]
     public static void Add(ShotKit k)
     {
         var (main, ed, _) = Open(k, height: 600);
-        var browser = ShotKit.Get<Control>(ed, "_browser");
-        var importPane = browser.GetVisualAncestors().OfType<DockPanel>().First(d => d.Children.OfType<StackPanel>().Any());
-        var head = importPane.Children.OfType<StackPanel>().First();
+        var importPane = (DockPanel)ShotKit.Get<Control>(ed, "_importPane");
+        var head = (Panel)importPane.Children[0];
         var toggles = head.Children.OfType<ToggleButton>().ToList();
-        k.Click(toggles[1]);
+        k.Click(toggles[2]);
         var docList = ShotKit.Get<ListBox>(ed, "_docList");
         docList.SelectedIndex = 0;
         k.Settle(200);
@@ -147,30 +163,60 @@ internal static class AnimationShots
         var area = Union(main, importPane, hierarchyPane);
         k.Save(main, "animation-add", crop: area, marks:
         [
-            toggles[0], toggles[1], addDoc, refresh, add,
+            toggles[0], toggles[1], toggles[2], addDoc, refresh, add,
         ]);
     }
 
     // ───────────── 오브젝트 계층 ─────────────
 
-    /// <summary>계층 목록과 줄 우클릭 메뉴: ① 줄 단추 ② 같은 파일 색 띠 ③ 그림 없는 오브젝트 ④ 펼침 화살표 ⑤ 숨긴 오브젝트의 눈 ⑥ 고른 줄.</summary>
+    /// <summary>
+    /// 계층 목록과 줄 우클릭 메뉴: ① 줄 단추 ② 같은 파일 색 띠 ③ 그림 없는 오브젝트 ④ 펼침 화살표 ⑤ 켜기 체크(꺼진 Head) ⑥ 고른 줄 ⑦ 스킨 칩.
+    /// 둘째 그림 = Body 스킨 칩 메뉴를 미리보기 카드로 연 모습(⑧).
+    /// </summary>
     [Shot("animation-hierarchy")]
     public static void HierarchyShot(ShotKit k)
     {
-        var (main, ed, scene) = Open(k);
+        var (main, ed, scene) = Open(k, settings: () => App.Settings.SkinMenuPreview = true);
         var weapon = Obj(scene, "Weapon");
         var character = Obj(scene, "Character");
         var head = Obj(scene, "Head");
         var legs = Obj(scene, "Legs");
+        var body = Obj(scene, "Body");
         var gear = Obj(scene, "Gear");
         var hierarchy = Hierarchy(ed);
         var pane = hierarchy.GetVisualAncestors().OfType<DockPanel>().First();
         var duplicate = pane.GetVisualDescendants().OfType<Button>().First(b => ToolTip.GetTip(b) as string == UiStrings.Anim_Duplicate);
         var remove = pane.GetVisualDescendants().OfType<Button>().First(b => ToolTip.GetTip(b) as string == UiStrings.Anim_Remove);
-        // 숨긴 오브젝트는 눈(꺼짐)이 늘 보인다
+        // 꺼진 오브젝트는 빈 체크, 이름이 흐림
         head.Visible = false;
         ShotKit.Call(ed, "RefreshAll");
+        k.Settle(200);
         var weaponRow = HierarchyRow(ed, main, scene, weapon);
+        var bodyRow = HierarchyRow(ed, main, scene, body);
+        var b = ShotKit.Bounds(pane, main);
+        var listCrop = new Rect(b.X, b.Y, b.Width, weaponRow.Bottom + 40 - b.Y);
+        Rect Chip(AnimObject o, Rect row)
+        {
+            var method = typeof(MainForm).Assembly.GetType("Chickxel.App.AnimationHierarchy", throwOnError: true)!
+                .GetMethod("SkinChip", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!;
+            var chip = (Rect?)method.Invoke(null, [o, 0.0, row.Width]) ?? default;
+            return new Rect(row.X + chip.X, row.Y + chip.Y, chip.Width, chip.Height).Inflate(1);
+        }
+        var bodyChip = Chip(body, bodyRow);
+
+        // 둘째 그림: Body 스킨 칩 메뉴(미리보기 카드)
+        k.Hover(main, bodyChip.Center);
+        ShotKit.Call(hierarchy, "ShowSkinMenu", body);
+        k.Settle(400);
+        var skinMenu = ShotKit.OpenPopups.LastOrDefault();
+        if (skinMenu?.Child is Control skinPanel)
+        {
+            var m = ShotKit.Bounds(skinPanel, main);
+            k.Save(main, "animation-hierarchy-2", crop: listCrop.Union(m.Inflate(6)), marks: [m], firstNumber: 8);
+            skinMenu.IsOpen = false;
+            k.Settle(200);
+        }
+
         // 우클릭 메뉴는 마우스 자리에 뜬다(줄을 가리지 않게 고른 줄 오른쪽 끝에서)
         k.Hover(main, new Point(weaponRow.Right - 8, weaponRow.Bottom - 2));
         ShotKit.Call(hierarchy, "ShowMenu", weapon);
@@ -181,8 +227,7 @@ internal static class AnimationShots
         var characterRow = HierarchyRow(ed, main, scene, character);
         var gearRow = HierarchyRow(ed, main, scene, gear);
         double ContentX(AnimObject o) => 22 + Depth(scene, o) * 14;
-        var b = ShotKit.Bounds(pane, main);
-        var crop = new Rect(b.X, b.Y, b.Width, weaponRow.Bottom + 40 - b.Y);
+        var crop = listCrop;
         if (menu is not null) crop = crop.Union(ShotKit.Bounds(menu, main).Inflate(6));
         k.Save(main, "animation-hierarchy", crop: crop, marks:
         [
@@ -190,8 +235,9 @@ internal static class AnimationShots
             new Rect(legsRow.X - 1, legsRow.Y, 6, weaponRow.Bottom - legsRow.Y),
             new Rect(characterRow.X + ContentX(character) + 12, characterRow.Y + 1, 20, 20),
             new Rect(gearRow.X + ContentX(gear) - 3, gearRow.Y + 2, 18, 18),
-            new Rect(headRow.X + 1, headRow.Y + 1, 20, 20),
+            new Rect(headRow.X + 2, headRow.Y + 2, 18, 18),
             new Rect(weaponRow.X + ContentX(weapon) + 12, weaponRow.Y + 1, 90, 20),
+            bodyChip,
         ]);
     }
 
@@ -251,7 +297,7 @@ internal static class AnimationShots
     [Shot("animation-clip")]
     public static void ClipShot(ShotKit k)
     {
-        var (main, ed, scene) = Open(k, select: "Head", frame: 9);
+        var (main, ed, scene) = Open(k, select: "Head", frame: 9, files: false, timeline: 280);
         ClipKeys(scene);
         ShotKit.Call(ed, "RefreshAll");
         ShotKit.Call(ed, "Select", Obj(scene, "Head"));
@@ -381,7 +427,7 @@ internal static class AnimationShots
         ShotKit.Call(ed, "ToggleSpace");
     }
 
-    /// <summary>옵션 막대와 이동 스냅 간격 팝업: ① 스냅 단추 ② 간격 화살표 ③ 간격 팝업.</summary>
+    /// <summary>옵션 막대(본 창 위 막대 AI 단추 왼쪽)와 이동 스냅 간격 팝업: ① 스냅 단추 ② 간격 화살표 ③ 간격 팝업.</summary>
     [Shot("animation-snap")]
     public static void Snap(ShotKit k)
     {
@@ -390,9 +436,7 @@ internal static class AnimationShots
             App.Settings.AnimSnapMove = true;
             App.Settings.AnimSnapRotate = true;
         });
-        var stageHost = (DockPanel)Stage(ed).Parent!;
-        var bar = stageHost.Children[1];
-        var row = (StackPanel)((Border)bar).Child!;
+        var row = ShotKit.Get<StackPanel>(ed, "_snapRow");
         var groups = row.Children.OfType<StackPanel>().ToList();
         // groups[0] = 배경 그림, 1~3 = 이동·회전·크기 스냅
         var toggles = groups.Skip(1).Select(g => g.Children.OfType<ToggleButton>().First()).ToList();
@@ -400,13 +444,17 @@ internal static class AnimationShots
         k.Click(toggles[0], MouseButton.Right);
         k.Settle(300);
         var popup = ShotKit.OpenPopups.LastOrDefault()?.Child as Control;
-        var b = ShotKit.Bounds(bar, main);
+        var crop = Union(main, [.. groups]).Inflate(new Thickness(16, 8));
         var marks = new List<Mark> { Union(main, toggles.ToArray()).Inflate(2), arrow };
-        if (popup is not null) marks.Add(ShotKit.Bounds(popup, main));
-        k.Save(main, "animation-snap", crop: new Rect(b.X, b.Y - 4, b.Width, 150), marks: marks);
+        if (popup is not null)
+        {
+            marks.Add(ShotKit.Bounds(popup, main));
+            crop = crop.Union(ShotKit.Bounds(popup, main).Inflate(10));
+        }
+        k.Save(main, "animation-snap", crop: crop, marks: marks);
     }
 
-    /// <summary>배경 그림을 깐 장면과 배경 그림 팝업: ① 배경 그림 단추 ② 팝업.</summary>
+    /// <summary>배경 그림을 깐 장면과 배경 그림 팝업(본 창 위 막대의 단추에서): ① 배경 그림 단추 ② 팝업.</summary>
     [Shot("animation-backdrop")]
     public static void Backdrop(ShotKit k)
     {
@@ -419,15 +467,20 @@ internal static class AnimationShots
             App.Settings.AnimBackdropOpacity = 60;
             App.Settings.AnimBackdropY = 12;
         });
-        var stageHost = (DockPanel)Stage(ed).Parent!;
-        var row = (StackPanel)((Border)stageHost.Children[1]).Child!;
+        var stage = Stage(ed);
+        var row = ShotKit.Get<StackPanel>(ed, "_snapRow");
         var toggle = row.Children.OfType<StackPanel>().First().Children.OfType<ToggleButton>().First();
         k.Click(toggle, MouseButton.Right);
         k.Settle(300);
         var popup = ShotKit.OpenPopups.LastOrDefault()?.Child as Control;
         var marks = new List<Mark> { toggle };
-        if (popup is not null) marks.Add(ShotKit.Bounds(popup, main));
-        k.Save(main, "animation-backdrop", crop: ShotKit.Bounds(stageHost, main), marks: marks);
+        var crop = ShotKit.Bounds(stage, main).Union(ShotKit.Bounds(row, main).Inflate(6));
+        if (popup is not null)
+        {
+            marks.Add(ShotKit.Bounds(popup, main));
+            crop = crop.Union(ShotKit.Bounds(popup, main).Inflate(6));
+        }
+        k.Save(main, "animation-backdrop", crop: crop, marks: marks);
     }
 
     /// <summary>참고용 배경 그림: 하늘·먼 언덕·풀밭·흙(160×120).</summary>
@@ -453,7 +506,7 @@ internal static class AnimationShots
     [Shot("animation-timeline")]
     public static void TimelineShot(ShotKit k)
     {
-        var (main, ed, scene) = Open(k);
+        var (main, ed, scene) = Open(k, files: false, timeline: 280);
         var weapon = Obj(scene, "Weapon");
         var character = Obj(scene, "Character");
         var keyRef = AppAssembly.GetType("Chickxel.App.KeyRef", throwOnError: true)!;
@@ -497,7 +550,7 @@ internal static class AnimationShots
     [Shot("animation-graph")]
     public static void Graph(ShotKit k)
     {
-        var (main, ed, scene) = Open(k, select: "Character");
+        var (main, ed, scene) = Open(k, select: "Character", files: false, timeline: 280);
         var timeline = Timeline(ed);
         ShotKit.Call(timeline, "ShowGraph", true, Obj(scene, "Character"), null);
         var graphed = ShotKit.Get<HashSet<(string, AnimProperty)>>(timeline, "_graphed");
@@ -517,26 +570,33 @@ internal static class AnimationShots
 
     // ───────────── 재생 줄 ─────────────
 
-    /// <summary>재생 줄과 시계 풍선: ① 처음·앞 키·재생·다음 키·끝 ② 반복 ③ 부드럽게 ④ 프레임 ⑤ 시계 ⑥ 그래프 ⑦ 넓히기 ⑧ 풍선.</summary>
+    /// <summary>
+    /// 재생 줄과 시계 풍선: ① 애니메이션 고르기 ② 새 애니메이션 ③ 애니메이션 메뉴 ④ 처음·앞 키·재생·다음 키·끝 ⑤ 반복 ⑥ 부드럽게 ⑦ 프레임 ⑧ 시계
+    /// ⑨ 그래프 ⑩ 넓히기 ⑪ 창으로 떼기 ⑫ 풍선.
+    /// </summary>
     [Shot("animation-playback")]
     public static void Playback(ShotKit k)
     {
-        var (main, ed, _) = Open(k);
+        var (main, ed, _) = Open(k, files: false);
         var bottom = ShotKit.Get<DockPanel>(ed, "_bottom");
         var transport = (WrapPanel)bottom.Children[0];
+        // 0 = 애니메이션 줄(고르기 상자 · 새 애니메이션 · 메뉴), 1 = 나눔, 2~6 = 처음·앞 키·재생·다음 키·끝, 7 반복, 8 부드럽게, 9 나눔, 10·11 프레임, 12 시계
         var c = transport.Children.Cast<Control>().ToList();
+        var actions = ((Panel)c[0]).Children.Cast<Control>().ToList();
         var timing = ShotKit.Get<Control>(ed, "_timing");
         k.Click(timing);
         k.Settle(300);
         var popup = ShotKit.OpenPopups.LastOrDefault()?.Child as Control;
         var marks = new List<Mark>
         {
-            Union(main, c[0], c[4]).Inflate(2),
-            c[5], c[6],
-            Union(main, c[8], c[9]).Inflate(2),
+            actions[0], actions[1], actions[2],
+            Union(main, c[2], c[6]).Inflate(2),
+            c[7], c[8],
+            Union(main, c[10], c[11]).Inflate(2),
             timing,
             ShotKit.Get<Control>(ed, "_graph"),
             ShotKit.Get<Control>(ed, "_wide"),
+            ShotKit.Get<Control>(ed, "_popOut"),
         };
         if (popup is not null) marks.Add(ShotKit.Bounds(popup, main));
         var b = ShotKit.Bounds(transport, main);
@@ -544,19 +604,94 @@ internal static class AnimationShots
         k.Save(main, "animation-playback", crop: new Rect(b.X, top, b.Width, b.Bottom - top + 4), marks: marks);
     }
 
+    // ───────────── 애니메이션 효과 ─────────────
+
+    /// <summary>
+    /// 애니메이션 효과(베타): Weapon에 베기 궤적(8~15 프레임)을 넣고 고른 12 프레임 화면. ① 효과 단추 ② 효과 칸 ③ 타임라인 효과 줄 ④ 무대의 궤적 ⑤ 인스펙터 효과 묶음.
+    /// 효과 줄이 보이게 Character는 접는다.
+    /// </summary>
+    [Shot("animation-effects")]
+    public static void Effects(ShotKit k)
+    {
+        var (main, ed, scene) = Open(k, frame: 12, files: false, settings: () => App.Settings.AnimEffectsVisible = true);
+        var weapon = Obj(scene, "Weapon");
+        // 베기 궤적은 피벗에서 가장 먼 픽셀(칼끝)이 지나간 자리: 피벗을 손잡이 끝(그림 오른쪽 아래)으로 옮기고 그림은 제자리에 둔다
+        var sword = weapon.Frames[0];
+        float dx = sword.Width - 2 - weapon.PivotX, dy = sword.Height - 2 - weapon.PivotY;
+        weapon.PivotX += dx;
+        weapon.PivotY += dy;
+        weapon.Values[AnimProperty.PositionX] = weapon.BaseValue(AnimProperty.PositionX) + dx;
+        weapon.Values[AnimProperty.PositionY] = weapon.BaseValue(AnimProperty.PositionY) + dy;
+        // 밝은 주황 띠를 그림 앞에(늑대 옷 위에서도 보이게), 궤적을 조금 길게
+        var fx = new AnimEffect
+        {
+            Kind = AnimEffectKind.Slash, ObjectId = weapon.Id, From = 8, To = 15, Trail = 5, Inner = 20, Front = true,
+            Color = new Color32(255, 150, 60), Edge = new Color32(255, 246, 200),
+        };
+        scene.Action.Effects.Add(fx);
+        ShotKit.Get<HashSet<string>>(ed, "Collapsed").Add(Obj(scene, "Character").Id);
+        ShotKit.Call(ed, "RefreshAll");
+        ShotKit.Call(ed, "SelectEffect", fx);
+        ShotKit.Call(ed, "SetFrame", 11);
+        ShotKit.Call(ed, "SetFrame", 12);
+        Stage(ed).InvalidateVisual();
+        k.Settle(500);
+        var timeline = Timeline(ed);
+        var t = ShotKit.Bounds(timeline, main);
+        var effectRows = ShotKit.Get<System.Collections.IDictionary>(timeline, "_effectRows");
+        int row = effectRows.Keys.Cast<int>().First();
+        var stage = Stage(ed);
+        // ④ = 무대에 그린 궤적(효과 그림)의 자리
+        var fxQuad = ShotKit.Get<System.Collections.IList>(stage, "_quads").Cast<object>()
+            .First(q => (bool)q.GetType().GetProperty("IsEffect")!.GetValue(q)!);
+        var corners = (System.Numerics.Vector2[])fxQuad.GetType().GetProperty("Corners")!.GetValue(fxQuad)!;
+        var a = stage.TranslatePoint(new Point(corners[0].X, corners[0].Y), main)!.Value;
+        var z = stage.TranslatePoint(new Point(corners[2].X, corners[2].Y), main)!.Value;
+        var trailRect = new Rect(a, z).Inflate(8);
+        k.Save(main, "animation-effects", marks:
+        [
+            ShotKit.Get<Control>(ed, "_effectsButton"),
+            ShotKit.Bounds(ShotKit.Get<Control>(ed, "_effectsPane"), main).Deflate(2),
+            new Rect(t.X + 1, t.Y + 22 + row * 20, t.Width - 2, 20),
+            trailRect,
+            ShotKit.Get<Control>(ed, "_effectPanel"),
+        ]);
+    }
+
     // ───────────── 내보내기 ─────────────
 
-    /// <summary>오브젝트를 고르지 않은 인스펙터와 단추 줄 오른쪽: ① 장면 ② 내보내기 단추(단추 줄 — GIF·MP4·Unity·Godot 등) ③ 그림으로 만들기.</summary>
+    /// <summary>
+    /// 오브젝트를 고르지 않은 인스펙터와 단추 줄 오른쪽: ① 장면 ② 내보내기 단추 ③ 그림으로 만들기.
+    /// 둘째 그림 = 내보내기 창(GIF 줄 — attack만, 저장할 때 체크 · Unity 줄): ④ 내보내기 목록 ⑤ 형식 ⑥ 애니메이션 ⑦ 미리보기 ⑧ 내보내기 단추.
+    /// </summary>
     [Shot("animation-export")]
     public static void Export(ShotKit k)
     {
         // 창을 낮춰 인스펙터 아래 빈 곳을 줄인다(인스펙터와 단추 줄을 한 장에 담음)
-        var (main, ed, _) = Open(k, select: null, height: 560);
+        var (main, ed, scene) = Open(k, select: null, height: 560);
         var panel = (StackPanel)ShotKit.Get<Control>(ed, "_objectPanel").Parent!;
         var boxes = panel.Children.Where(c => c.IsVisible).ToList();
         var engine = ButtonWithText(Root(ed), UiStrings.Anim_FileExport);
         var u = Union(main, [.. boxes, engine]);
         var b = new Rect(u.X - 4, u.Y - 14, u.Width + 8, u.Height + 18);
         k.Save(main, "animation-export", crop: b, marks: [boxes[0], engine, boxes[1]]);
+
+        scene.Exports.Add(new AnimExportEntry { Kind = AnimExportKind.Gif, Name = "wolf", OnSave = true, Actions = ["attack"] });
+        scene.Exports.Add(new AnimExportEntry { Kind = AnimExportKind.Unity, Name = "wolf" });
+        var dialog = (Window)Activator.CreateInstance(AppAssembly.GetType("Chickxel.App.AnimationExportDialog", throwOnError: true)!, ed)!;
+        var show = dialog.GetType().GetMethod("ShowDialog", [typeof(Visual)])!;
+        k.Dialog(() => show.Invoke(dialog, [main]), d =>
+        {
+            ShotKit.Pump(1200);
+            var preview = ShotKit.Get<Control>(d, "_preview");
+            var columns = (Grid)preview.Parent!;
+            var actionsGroup = ShotKit.Get<Control>(d, "_actionsGroup");
+            var formatGroup = ((Panel)actionsGroup.Parent!).Children[0];
+            var ok = ShotKit.All<Button>(d).First(x => x.Content as string == UiStrings.Anim_FileExportOk);
+            k.Save(d, "animation-export-2", marks:
+            [
+                columns.Children[0], formatGroup, actionsGroup, preview, ok,
+            ], firstNumber: 4);
+        });
     }
 }

@@ -2284,7 +2284,7 @@ Unconfirmed changes made in this window are discarded and the window closes. If 
   <data name="LayerEffects_ScopeOwn" xml:space="preserve"><value>This layer only</value></data>
   <data name="LayerEffects_ScopeOwnTip" xml:space="preserve"><value>Applies only to this layer's own picture (children unchanged). Also goes into the layer atlas sprites.</value></data>
   <data name="LayerEffects_ScopeChildren" xml:space="preserve"><value>Combined with children</value></data>
-  <data name="LayerEffects_ScopeChildrenTip" xml:space="preserve"><value>Applies to this layer combined with its children (frame sheets only; can't be baked).</value></data>
+  <data name="LayerEffects_ScopeChildrenTip" xml:space="preserve"><value>Applies to this layer combined with its children (frame sheets only; applying permanently splits the changed pixels into the child layers).</value></data>
   <data name="EffectPreset_ClipToPrevious" xml:space="preserve"><value>Clip to effect above</value></data>
   <data name="EffectPreset_ClipTip" xml:space="preserve"><value>Draws this effect as if only the preceding non-clipped effect had been drawn: it sees just that effect's pixels, and its result is laid over the picture even where it spreads beyond them. Consecutive clipped effects build on each other's result.</value></data>
   <data name="EffectPreset_ClipUnavailableTip" xml:space="preserve"><value>Requires a base effect before it. Afterimage can't be used as a clipping base.</value></data>

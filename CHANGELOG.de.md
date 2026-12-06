@@ -2,6 +2,152 @@
 
 Dies ist eine Übersetzung von CHANGELOG.md (englisches Original) mit denselben Versionsüberschriften.
 
+## v1.14.166 (2026-12-06)
+
+### Miniaturen in der Dateiliste folgen Bearbeitungen sofort
+- Die Dateiliste zeigt das aktuelle Bild des geöffneten Dokuments kurz nach jeder Bearbeitung, auch bei Bearbeitungen der KI über MCP, nicht erst nach einem Tabwechsel.
+- Eine auf der Festplatte geänderte Datei behält ihre alte Miniatur nicht mehr bis zum Neustart der App.
+
+### Mehr 3D-Formen: Prismen, n-seitige Pyramiden, platonische Körper, Kapseln, Rohre und Rundung
+- Die 3D-Formen in Pixel zu 3D bekommen Prisma, Platonischer Körper, Kapsel und Rohr. Prismen und Pyramiden haben 3 bis 12 Seiten (dreieckig, fünfeckig, sechseckig usw.).
+- Platonischer Körper erzeugt einen Tetraeder, Oktaeder, Dodekaeder oder Ikosaeder, der die Formbox ausfüllt.
+- Rundung rundet alle Kanten einer Box oder die Seitenkanten eines Prismas ab; ein vierseitiges Prisma, das nach vorne zeigt, wird zum abgerundeten Rechteck.
+- Rohr ist ein hohler Zylinder, dessen Wandstärke mit Rohr eingestellt wird.
+
+### KI-Chat mit API-Schlüsseln, Ollama, OpenRouter, Grok und DeepSeek (Beta)
+- Claude, Codex und Gemini können statt mit einer Anmeldung auch mit einem API-Schlüssel laufen: Den Schlüssel im Anmeldebildschirm einfügen; er wird nur auf diesem Computer gespeichert und an die CLI übergeben.
+- Neue KIs in der Chatliste sprechen ohne CLI direkt mit ihren APIs: OpenRouter, Grok (xAI) und DeepSeek mit einem API-Schlüssel und Ollama mit Modellen, die auf diesem Computer laufen.
+- Sie nutzen dieselben Editor-Werkzeuge wie die anderen KIs; Modelle, die schlecht mit Werkzeugen umgehen, kommen eventuell nicht weit. DeepSeek kann keine Bilder sehen.
+- Gespeicherte Schlüssel lassen sich im KI-Status und in den Einstellungen entfernen.
+- Wenn sie Dateien erstellen oder ordnen soll, zielt die KI (Chat und externe Verbindungen) jetzt auf ein einziges aufgeräumtes Chickxel-Projekt: Abfolgen als getaggte Frames, gleich große Varianten (Tiles, Waffen, Monster) als Skins einer Ebene.
+
+### Die KI kann animieren: 3D-Objektebenen und der Animation-Tab
+- Die KI (Chat und Externe KI-Verbindung) kann 3D-Objektebenen pro Frame drehen, verschieben und skalieren, weiche Drehungen zwischen zwei Keys auffüllen, ihren Pivot verschieben und 3D-Modelldateien als neue 3D-Ebenen hinzufügen.
+- Die KI kann im Animation-Tab arbeiten: Bilder hinzufügen, Dokumente öffnen (3D-Ebenen werden zu 3D-Objekten) oder leere Gruppenobjekte anlegen, sie ändern, viele Keys auf einmal mit Easing setzen und löschen, Szeneneinstellungen ändern, gerenderte Frames ansehen und das Ergebnis zu einem neuen Tab machen.
+- Die KI kann einzelne Bilddateien als Skins einer Ebene in einem Dokument sammeln (eine Skin pro Datei): Einzelbilder werden zu einem Frame, Spritesheets werden in Frames zerlegt (Raster automatisch erkannt oder vorgegebene Zellgröße bzw. -anzahl), animierte Dateien behalten ihre Frames. Der Canvas wächst und Frames werden nach Bedarf hinzugefügt.
+- Zwei neue Werkzeuggruppen in den KI-Werkzeugeinstellungen, 3D-Objektebenen und Animation-Tab, lassen sich wie die anderen abschalten. Jede KI-Änderung im Animation-Tab ist dort ein Rückgängig-Schritt.
+
+### Indonesisch, Vietnamesisch und Thai
+- Die App kann jetzt auf Indonesisch, Vietnamesisch und Thai angezeigt werden und hat damit dieselben 14 Sprachen wie die Website. Wählen Sie eine unter Einstellungen > Allgemein > Sprache.
+- KI-Effekte werden ebenfalls in diese Sprachen übersetzt, und die Sprachliste des Effekts zeigt Portugiesisch als `pt-BR`, den Code, den die App verwendet, sodass eine portugiesische Übersetzung als erledigt markiert wird.
+
+### Mehrere Animationsobjekte auswählen, ziehen und löschen
+- In der Liste Objekte fügt Strg+Klick ein Objekt hinzu oder entfernt es, Umschalt+Klick wählt einen Bereich aus; ziehen oder löschen Sie sie gemeinsam.
+- Das Löschen eines Elternobjekts löscht jetzt auch seine Kinder, statt sie eine Ebene nach oben zu verschieben.
+- Erneutes Drücken auf eine gerade ausgewählte Zeile startet ein Ziehen statt einer Umbenennung; zum Umbenennen doppelklicken und loslassen.
+
+### Mehrere Animationen wie Gehen und Angreifen in einer Animationsdatei
+- Animationen am Anfang der Wiedergabeleiste des Animation-Tabs auswählen und hinzufügen, wie Animationsclips in Unity. Objekte und Hierarchie werden geteilt; nur die Keys unterscheiden sich pro Animation.
+- Ihr Menü dupliziert, benennt um, ordnet um und löscht Animationen und legt fest, ob jede in Spiel-Engines in Schleife läuft. Alles wird in einer `.chickxel-anim`-Datei gespeichert.
+- Der Unity-Export schreibt einen Clip pro Animation als Zustände des Animator Controllers; der Godot-Export legt jede in den AnimationPlayer. Die erste in der Liste wird standardmäßig abgespielt.
+- Ein geöffnetes Dokument auf die Bühne zu ziehen setzt seine Mitte jetzt unter die Maus, genau wie beim Ziehen einer Datei.
+
+### Animationsobjekte per Kontrollkästchen ein- und ausschalten, mit Keys pro Frame
+- Jede Zeile der Liste Objekte beginnt jetzt mit einem Kontrollkästchen, wie das Ein- und Ausschalten eines GameObjects in Unity. Abwählen blendet das Objekt und seine Kinder aus.
+- Das Ändern des Kontrollkästchens setzt einen Key auf dem aktuellen Frame, sodass Objekte während einer Animation erscheinen und verschwinden können. Die Timeline zeigt das als Zeile Sichtbar, die genau an ihren Keys umschaltet.
+- Der Unity-Export schreibt es als Kurve für GameObject aktiv (m_IsActive), der Godot-Export als visible-Spur.
+
+### Animationsexport (GIF, APNG, PNG, MP4), gruppiert in der Dateiliste, und Galerie-Upload
+- Exportieren… unten im Animation-Tab schreibt jede Animation als GIF, APNG, PNG pro Frame oder MP4 (benötigt ffmpeg). Die Dateien heißen `{Dateiname}@{Animation}` und landen standardmäßig neben der Animationsdatei.
+- `.chickxel-anim`-Dateien erscheinen jetzt in der Dateiliste mit einer Miniatur des ersten Frames, die exportierten Dateien darunter gruppiert. Ein Klick öffnet sie im Animation-Tab (Datei > Öffnen geht auch).
+- In Galerie hochladen bei angezeigtem Animation-Tab rendert die ausgewählte Animation und lädt sie als GIF oder PNG hoch.
+
+### Skins für Animationsobjekte auswählen
+- Ebenen mit Skins zeigen jetzt den Namen der aktuellen Skin rechts in ihrer Zeile der Liste Objekte; ein Klick darauf wechselt zu einer anderen Skin.
+- Alle Skins kommen mit derselben Größe und demselben Pivot, sodass das Objekt beim Wechseln an seinem Platz bleibt, und sie werden in der Animationsdatei gespeichert.
+
+### Doppelklick in der Dateiliste des Animation-Tabs öffnet die Datei in Zeichnen
+- Ein Doppelklick auf ein Bild in der Dateiliste des Animation-Tabs wechselt jetzt zum Zeichnen-Bildschirm und öffnet es. Um es als Objekt hinzuzufügen, ziehen Sie es auf die Bühne oder verwenden Bild hinzufügen.
+- Animationsdateien (.chickxel-anim) öffnen sich per Doppelklick weiterhin im Animation-Tab.
+
+### Dateibereich des Animation-Tabs einklappen
+- Die Ordner-Schaltfläche oben in der Werkzeugleiste des Animation-Tabs klappt den Bereich Dateien und Offene Dokumente links ein und aus, wie den Dateibereich des Zeichnen-Bildschirms. Beim nächsten Mal bleibt er eingeklappt.
+
+### Animationsobjekte kopieren, ausschneiden und einfügen
+- In der Liste Objekte kopieren und fügen Strg+C, Strg+X und Strg+V die ausgewählten Objekte samt ihren Kindern ein (auch im Rechtsklickmenü). Sie lassen sich auch in eine andere Animationsdatei einfügen.
+- Duplizieren (Strg+D) kopiert jetzt auch die Kinder und funktioniert mit mehreren ausgewählten Objekten auf einmal.
+- Ausgewählte Keyframes lassen sich kopieren (Strg+C), ausschneiden (Strg+X) und am aktuellen Frame einfügen (Strg+V), mit gleichen Abständen, Werten und Verläufen; Keys eines Objekts werden auf das ausgewählte Objekt eingefügt. Auch im Rechtsklickmenü der Keys.
+
+### Im Zeichnen bearbeiten für Animationsobjekte
+- Rechtsklicken Sie auf ein Objekt und wählen Sie Im Zeichnen bearbeiten, um zum Zeichnen-Bildschirm zu wechseln, die Datei oder das geöffnete Dokument zu öffnen, aus dem es stammt, und die gleichnamige Ebene auszuwählen.
+- Wird die Quelle nicht gefunden, öffnet sich sein Bild als neuer Dokument-Tab.
+
+### Bildwiedergabe in der Animation beginnt beim ersten Tag und bleibt nach dem Löschen von Keys erhalten
+- Ein getaggtes Dokument, das dem Animation-Tab hinzugefügt wird, spielt zunächst nur sein erstes Tag. Ohne Tags spielt es wie bisher alle Frames.
+- Das Löschen aller Wiedergabe-Keys in der Gruppe Animation des Inspektors behält jetzt bei, was gerade lief (Tag, Frame, Bereich, Schleife und Geschwindigkeit), so wie das Löschen von Positions-Keys die Position behält.
+
+### Ein Exportfenster für Animationen (Strg+E)
+- Im Animation-Tab wählen Strg+E oder Exportieren… unten GIF, APNG, PNG pro Frame, MP4, Unity oder Godot in einem Fenster. Die separaten Unity- und Godot-Schaltflächen sind dorthin umgezogen.
+
+### Schaltfläche Animationen im Importbereich der Animation
+- Der Importbereich links im Animation-Tab hat eine neue Schaltfläche Animationen, die nur Animationsdateien (.chickxel-anim) anzeigt. Doppelklicken Sie auf eine, um sie zu öffnen.
+
+### Effekte des Elternobjekts sehen in Animation genauso aus wie in Zeichnen
+- Ein Effekt auf einer Elternebene mit Mit untergeordneten kombiniert (etwa ein Umriss um eine Figur) wird beim Übernehmen in Animation auf die Teile aufgeteilt, als wäre jedes Teil damit gezeichnet worden: Ein Pixel, den der Effekt verändert hat, geht an das dort gezeichnete Teil, und ein neuer Pixel um das Bild herum (Umriss, Schatten) geht an das nächstgelegene Teil. Die Figur sieht aus wie in Zeichnen, und das Drehen eines Teils nimmt seinen eigenen Anteil am Umriss mit.
+- Dauerhaft anwenden funktioniert jetzt auch für Effekte mit Mit untergeordneten kombiniert. Die veränderten Pixel werden auf dieselbe Weise auf die Kindebenen aufgeteilt (Teile wachsen bei Bedarf).
+- Die Ebenendeckkraft kommt als Deckkraft des Objekts an, statt ins Bild eingebacken zu werden, sodass ein Elternobjekt auch seine Kinder ausblendet.
+
+### Animationseffekte: Hiebspur
+- Eine neue Effekt-Schaltfläche unter der Datei-Schaltfläche in der Werkzeugleiste der Animation öffnet die Liste Animationseffekte in der linken Spalte, wie die Effektliste in Zeichnen: allein füllt sie die Spalte, zusammen mit den Dateien teilen sie sie oben und unten. Jeder Effekt zeigt eine bewegte Vorschau, und es gibt ein Suchfeld. Ziehen Sie einen Effekt auf die Zeile eines Objekts in der Timeline (er beginnt an diesem Frame) oder auf ein Objekt auf der Bühne; ein Doppelklick fügt ihn dem ausgewählten Objekt hinzu.
+- Hiebspur zeichnet eine Sichel dort, wo eine Waffe entlanggeschwungen ist. Standardmäßig wird sie weich in Bildschirmauflösung gezeichnet: ein heller Außenrand und ein durchscheinendes Inneres, die ausblenden. Mit In Bildpixeln malen wird derselbe Look zu Pixel-Art auf dem Bildpixel-Raster: Die Helligkeit jedes Pixels wird zu einem von drei Tönen (Rand, Licht, Bandfarbe), und das durchscheinende Innere behält drei Deckkraftstufen (35, 65, 100 %), einzelne verirrte Pixel werden entfernt. Die Bandfarbe kann eine Volltonfarbe oder ein Verlauf sein, wie die Effektfarben in Zeichnen: Ein Verlauf läuft vom Kopf der Spur zum Schwanz oder ändert sich als zeitabhängige Farbe, während der Effekt läuft: Die neueste Kante ist hell, ältere Teile werden dünner, gedithert und blenden einige Frames nach dem Ende des Effekts aus. Als Spitze gilt der Pixel, der am weitesten vom Pivot des Objekts entfernt ist, setzen Sie den Pivot also an den Griff.
+- Die KI kann die Animationen des Animation-Tabs verwalten (neu, auswählen, umbenennen, Schleife, löschen) und legt eine andere Bewegung in eine eigene benannte Animation, statt Keys hinter der aktuellen anzuhängen.
+- KI-Chatfenster: Ist das Fenster schmal, schrumpfen die Schaltflächen Bild, Canvas anhängen, Skizzenblock und Nur aktuelle Datei (die Symbole bleiben, die Namen werden gekürzt; beim Überfahren erscheinen voller Name und Beschreibung), und Senden bleibt immer vollständig sichtbar.
+- Der Animation-Tab ist nicht mehr als Beta markiert; stattdessen sind die Animationseffekte als Beta markiert.
+- Effekte erscheinen als Balken in der Timeline: ziehen zum Verschieben, die Enden ziehen zum Verlängern, Rechtsklick oder Entf zum Entfernen. Die Effekteinstellungen (Frames, Farben, Spurlänge, Bandbeginn, Dithering, davor) erscheinen oben im Inspektor. Jede Animation behält ihre eigenen Effekte, und sie werden in GIF-, Video- und Bildexporte gezeichnet.
+
+### Animations-Timeline: Zeile Alle und Key-Markierungen
+- Die oberste Zeile der Timeline, Alle, sammelt die Keys aller Objekte pro Frame. Klicken Sie dort auf einen Key, um alle Keys dieses Frames auszuwählen (und zu ziehen), oder auf den Namen, um alle Keys auszuwählen.
+- Frames mit mindestens einem Key bekommen eine kleine Markierung unter den Framenummern.
+
+### Animation öffnet sich dort wieder, wo Sie aufgehört haben
+- Animationsdateien öffnen sich in Tabs über der Bühne, wie Dokumente in Zeichnen. Neu und Öffnen fügen einen Tab hinzu, und jeder Tab behält sein eigenes Rückgängig, seine Auswahl und seinen Frame.
+- Die Animationsdateien, die im Animation-Tab geöffnet waren, öffnen sich beim nächsten Start von Chickxel wieder, mit demselben ausgewählten Tab.
+- Hintergrundbild und die Einrast-Schaltflächen sind in die obere Leiste neben die KI-Schaltfläche gewandert (sie bleiben über der Bühne, wenn Animation in einem eigenen Fenster ist).
+- Das Öffnen einer Animationsdatei übernimmt Änderungen aus ihren verknüpften Dokumenten (neue Effekte usw.) sofort, statt erst nach einem Besuch in Zeichnen.
+
+### Effekte auf einer Ebene mit Kindern decken auch die Kinder ab
+- Ein Effekt, der einer Ebene mit Kindern (etwa einer Figur) hinzugefügt wird, wirkt jetzt von Anfang an auf das mit den Kindern kombinierte Bild, sodass ein Umriss am Elternobjekt die ganze Figur umschließt.
+- Die Effekteinstellungen in den Werkzeugeinstellungen haben jetzt Anwenden auf (Nur diese Ebene · Mit untergeordneten kombiniert), sodass Sie es umschalten können, ohne das Effekte-Fenster zu öffnen.
+
+### Einstellungen des in der Timeline gewählten Effekts erscheinen über den Werkzeugeinstellungen
+- Wird ein Effekt in der Timeline gewählt, erscheinen seine Einstellungen jetzt oben im Bereich Werkzeugeinstellungen, sodass Sie nicht nach unten scrollen müssen, um sie zu finden.
+
+### Animationsobjekte bleiben mit ihrem Quelldokument verknüpft
+- Änderungen am Bild oder Pivot einer Ebene in Zeichnen erscheinen jetzt sofort an den Animationsobjekten aus diesem Dokument (kein erneutes Hineinziehen nötig). Ein verschobener Pivot lässt das Bild, wo es ist.
+- Das Ändern eines Pivots in Animation ändert auch den Pivot dieser Ebene (ein nicht geöffnetes Dokument wird in einem Zeichnen-Tab geöffnet; speichern müssen Sie es selbst).
+
+### Der Animationsexport nutzt eine Exportliste wie Zeichnen
+- Das Exportfenster der Animation (Strg+E) sieht jetzt aus wie das von Zeichnen: die Exportliste links, Format, Name, Speicherort und Animationen in der Mitte und eine laufende Vorschau rechts.
+- Die Liste wird in der Animationsdatei gespeichert, und Zeilen mit angehaktem Kästchen werden bei jedem Speichern (Strg+S) neu erzeugt.
+
+### Die Animations-Timeline in ein eigenes Fenster abdocken
+- Die Schaltfläche Abdocken am rechten Ende der Wiedergabeleiste der Animation verschiebt Wiedergabeleiste und Timeline in ein eigenes Fenster, damit Sie sie groß machen können (die Bühne nimmt den ganzen mittleren Bereich ein). Schließen Sie das Fenster, um sie zurückzuholen.
+
+### Skin-Vorschauen auch im Animation-Tab
+- Der Skin-Chip eines Animationsobjekts öffnet jetzt dasselbe Menü wie der Skin-Chip der Timeline. Mit Als Vorschau anzeigen ist jede Skin eine Bildkarte zum Auswählen (beide teilen die Einstellung).
+
+### Schaltflächen reagieren auf den ersten Klick, während eine Dropdown-Liste offen ist
+- War eine Dropdown-Liste oder eine Namensvorschlagsliste offen, schloss ein Klick auf eine andere Schaltfläche nur die Liste und tat sonst nichts, sodass ein zweiter Klick nötig war. Der Klick schließt jetzt die Liste und drückt die Schaltfläche.
+- Dieselbe Korrektur gilt für die Timing-Sprechblase des Animation-Tabs, die Bild-Sprechblase des KI-Chats und die Tile- und Auto-Tile-Menüs im Tileset-Bereich.
+
+### Ein Bild aus dem KI-Chat oder Pixelieren hinzuzufügen wechselt zum Zeichnen-Tab
+- Als neue Ebene einfügen im KI-Chat und Anwenden in Pixelieren wechseln jetzt zum Zeichnen-Tab, wenn ein anderer Tab angezeigt wird, sodass der Transformationsmodus für das hinzugefügte Bild sofort auf dem Bildschirm ist.
+- Ist nichts geöffnet, öffnet sich das Bild auf dieselbe Weise als neues Dokument im Zeichnen-Tab.
+
+### Vollständige Tag-Namen beim Überfahren in der Timeline
+- Passt ein Tag-Name nicht in sein Feld auf dem Tag-Streifen der Timeline, zeigt das Überfahren des Tags den ganzen Namen in einem Tooltip.
+- Namen, die passen, zeigen keinen Tooltip, und ein Druck auf das Tag blendet ihn aus, bis sich die Maus wieder bewegt.
+
+### Die Wiedergabe wiederholt die ausgewählten Frames
+- Sind in der Timeline zwei oder mehr Frame-Köpfe ausgewählt (Ziehen, Umschalt+Klick oder Strg+Klick), wiederholt die Wiedergabe nur diese Frames; nicht benachbarte Frames werden der Reihe nach abgespielt.
+- Ein ausgewähltes Tag hat weiterhin Vorrang, mit seiner Richtung und seiner Einstellung für einmaliges Abspielen. Das Auswählen von Cels oder Ebenen oder eines einzelnen Frames spielt wieder alle Frames.
+- Eine Änderung der Auswahl während der Wiedergabe aktualisiert die Schleife sofort.
+
+### Wiedergabeeinstellungen der Vorschau: einmal abspielen, feste Anzahl, Pause am Ende
+- Der Pfeil neben der Wiedergabe-Schaltfläche der Vorschau öffnet die Wiedergabeeinstellungen. Standard ist weiterhin endlose Wiederholung.
+- Einmal abspielen spielt bei jedem Drücken einen Durchlauf ab dem ersten Frame und stoppt; Feste Anzahl spielt so viele Durchläufe.
+- Pause (ms) unter Nach dem letzten Frame zeigt den letzten Frame so viel länger, bevor es zum Anfang zurückgeht. Die Einstellungen werden mit der App gespeichert.
+
 ## v1.14.165 (2026-12-05)
 
 ### Skripteffekte können 3D-Objektebenen drehen und skalieren

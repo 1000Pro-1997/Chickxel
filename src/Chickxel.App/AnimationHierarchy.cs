@@ -267,6 +267,8 @@ internal sealed class AnimationHierarchy : Control
         var point = e.GetCurrentPoint(this);
         int r = RowAt(pos.Y);
         var o = r >= 0 && r < _rows.Count ? _rows[r].Object : null;
+        // 계층 목록을 누르면 오브젝트를 다루는 것 — 타임라인에서 고른 키는 놓는다(Ctrl+C·V가 오브젝트에)
+        _ed.ClearKeySelection();
         if (point.Properties.IsRightButtonPressed)
         {
             if (o is not null) _ed.Select(o);

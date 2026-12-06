@@ -1812,7 +1812,7 @@ UiStrings.LayerEffects_IntroChildren,"
 Layers with children: choose what each effect applies to — ""This layer only"" affects just this layer's picture, ""Combined with children"" applies to the combined shape with its children and appears only in frame sheets."
 UiStrings.LayerEffects_PreviewChildren," (子を含めて合成)"," (combined with children)"
 UiStrings.LayerEffects_ScopeChildren,子と合成,Combined with children
-UiStrings.LayerEffects_ScopeChildrenTip,このレイヤーと子を合成した絵に適用します（フレームシートのみ、焼き込み不可）。,"Applies to this layer combined with its children (frame sheets only; can't be baked)."
+UiStrings.LayerEffects_ScopeChildrenTip,このレイヤーと子を合成した絵に適用します（フレームシートのみ。焼き込むと変わったピクセルを子レイヤーごとに分けて焼き込みます）。,"Applies to this layer combined with its children (frame sheets only; applying permanently splits the changed pixels into the child layers)."
 UiStrings.LayerEffects_ScopeOwn,このレイヤーのみ,This layer only
 UiStrings.LayerEffects_ScopeOwnTip,このレイヤー自身の絵にのみ適用します（子は変更なし）。レイヤーアトラスのスプライトにも含まれます。,Applies only to this layer's own picture (children unchanged). Also goes into the layer atlas sprites.
 UiStrings.LayerOpacity_ByteTip,0～255 の値で表示・入力します（255 = 不透明）。,Show and enter as a 0-255 value (255 = opaque).

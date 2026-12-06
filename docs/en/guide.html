@@ -150,7 +150,7 @@
 <ol><li><a href="#screen-export">Export dialog</a></li><li><a href="#screen-export-sheet">Sheet settings</a></li><li><a href="#screen-export-engine">Game engine files</a></li><li><a href="#screen-export-unity-import">Unity Import Settings</a></li><li><a href="#screen-gif">Exporting GIF, APNG and frame PNGs</a></li><li><a href="#screen-gallery">Upload to gallery</a></li></ol>
 </li>
 <li><a href="#animation">Animation tab</a>
-<ol><li><a href="#animation-screen">Screen layout</a></li><li><a href="#animation-add">Adding pictures</a></li><li><a href="#animation-hierarchy">Object hierarchy</a></li><li><a href="#animation-keys">Keys and the inspector</a></li><li><a href="#animation-clip">Image animation</a></li><li><a href="#animation-3d">3D objects</a></li><li><a href="#animation-stage">Stage and tools</a></li><li><a href="#animation-snap">Snap</a></li><li><a href="#animation-backdrop">Backdrop</a></li><li><a href="#animation-timeline">Animation timeline</a></li><li><a href="#animation-graph">Graph view</a></li><li><a href="#animation-playback">Playback bar and length</a></li><li><a href="#animation-export">Exporting and scene settings</a></li></ol>
+<ol><li><a href="#animation-screen">Screen layout</a></li><li><a href="#animation-add">Adding pictures</a></li><li><a href="#animation-hierarchy">Object hierarchy</a></li><li><a href="#animation-keys">Keys and the inspector</a></li><li><a href="#animation-clip">Image animation</a></li><li><a href="#animation-3d">3D objects</a></li><li><a href="#animation-stage">Stage and tools</a></li><li><a href="#animation-snap">Snap</a></li><li><a href="#animation-backdrop">Backdrop</a></li><li><a href="#animation-timeline">Animation timeline</a></li><li><a href="#animation-graph">Graph view</a></li><li><a href="#animation-playback">Playback bar and length</a></li><li><a href="#animation-effects">Animation effects</a></li><li><a href="#animation-export">Exporting and scene settings</a></li></ol>
 </li>
 <li><a href="#model">Importing 3D models</a>
 <ol><li><a href="#model-open">Opening 3D models</a></li><li><a href="#model-import">The import window</a></li><li><a href="#model-import-ai">3D Model AI</a></li><li><a href="#model-view">Size, angle, light and shading</a></li><li><a href="#model-pixel">Pixel cleanup and outlines</a></li><li><a href="#model-frames">Frames: single image, turntable, animation</a></li><li><a href="#model-animation">Attaching animations from other files</a></li><li><a href="#model-pixel3d">Pixel to 3D</a></li><li><a href="#model-pixel3d-faces">Front and exposed faces</a></li><li><a href="#model-pixel3d-rules">Thickness rules and omitted faces</a></li><li><a href="#model-pixel3d-share">Back, bottom and opposite faces</a></li><li><a href="#model-pixel3d-lines">Straight lines</a></li><li><a href="#model-pixel3d-shapes">3D shapes</a></li><li><a href="#model-pixel3d-preview">Preview and output</a></li><li><a href="#model-layer">3D object layers</a></li></ol>
@@ -628,7 +628,7 @@
 </ul>
 <h4>Supporting development</h4>
 <p>To support development, click the ⑦ <strong>Visit Chickxel Village</strong> button at the top right of the in-app guide (F1) or in the Support group on the right of ③ <strong>Help &gt; About Chickxel…</strong>. Chickxel Village on the website opens in your browser, and you support development from there. The <strong>Website</strong> button in the same window opens the Chickxel website in the app's language.</p>
-<p>If you leave your name when buying a coffee, it appears in the <strong>Coffee supporters</strong> list in the About window, on the website and in Chickxel Village. Without a name, or with a private message, it doesn't appear. The About window gets the list when opened (at most every 30 minutes) and shows the last list received if it can't reach the server.</p>
+<p>If you leave your name when buying a coffee, it appears in the <strong>Coffee supporters</strong> list in the About window, on the website and in Chickxel Village. Without a name it doesn't appear. Messages are never shown in the list. The About window gets the list when opened (at most every 30 minutes) and shows the last list received if it can't reach the server.</p>
 <p>After you've applied AI pixel cleanup three times or used the app for over 30 minutes in total, saving shows the <strong>Star Chickxel</strong> window once. <strong>Star on GitHub</strong> stars the repository right away if the GitHub CLI (<code>gh</code>) is signed in; otherwise it opens the repository page in your browser.</p>
 
 <h3 id="start-account">Chickxel account</h3>
@@ -818,13 +818,13 @@
 <h4>Other buttons</h4>
 <figure class="shot"><img src="../assets/guide/screen-top-bar-menu.png" alt="The right end of the menu bar: the store-icon gallery button glowing with sparkles, and the account button with the profile picture, name and an Lv 7 level badge" width="698" height="80" loading="lazy"><figcaption>⑦ Gallery button (sparkling after a save) · ⑧ Account button with level badge</figcaption></figure>
 <ul>
-<li>⑦ Gallery button: <a href="#screen-gallery">uploads the current drawing to the gallery</a>. It sparkles briefly after you save, inviting you to share.</li>
+<li>⑦ Gallery button: <a href="#screen-gallery">uploads the current drawing to the gallery</a>. It sparkles briefly after you save, inviting you to share. In the <a class="term" href="#animation">Animation tab</a> it uploads the selected animation, and it is enabled even with no document open.</li>
 <li>⑧ Account button: shows your picture and level and opens the account menu (<a href="#start-account">Chickxel account</a>).</li>
 <li><strong>Update</strong> button: appears on the top bar only when a new version is out (<a href="#start-update">Updates</a>).</li>
 </ul>
 
 <h3 id="screen-workspaces">Workspace tabs</h3>
-<figure class="shot"><img src="../assets/guide/screen-workspaces.png" alt="The workspace tabs on the left of the top bar: the Draw tab with a light background and blue underline, dim Animation (beta), Pixel to 3D and 3D model tabs, the Pixelate tab with bright text, and the Effect Maker tab with a window icon after its name" width="1234" height="112" loading="lazy"><figcaption>① Current tab · ② Tab with an open tool · ③ Tab used in its own window (window icon)</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/screen-workspaces.png" alt="The workspace tabs on the left of the top bar: the Draw tab with a light background and blue underline, dim Animation, Pixel to 3D and 3D model tabs, the Pixelate tab with bright text, and the Effect Maker tab with a window icon after its name" width="1212" height="112" loading="lazy"><figcaption>① Current tab · ② Tab with an open tool · ③ Tab used in its own window (window icon)</figcaption></figure>
 <p>Click the tabs on the left of the <a class="term" href="#screen-top-bar">top bar</a> to use the big tools inside the main window instead of separate windows. Like the Layout and Modeling tabs in Blender, the menus, top bar and <a class="term" href="#screen-status-bar">status bar</a> stay, and everything between them changes.</p>
 <ul class="marks">
 <li>① The tab you are looking at has a light background, bold text and a blue line underneath.</li>
@@ -836,7 +836,7 @@
 <thead><tr><th>Tab</th><th>Workspace</th></tr></thead>
 <tbody>
 <tr><td>Draw<br>(brush)</td><td>The main drawing workspace with the <a class="term" href="#screen-file-browser">file browser</a>, <a class="term" href="#screen-toolbar">toolbar</a>, <a class="term" href="#screen-palette">palette</a>, <a class="term" href="#screen-canvas">canvas</a> and <a class="term" href="#screen-timeline">timeline</a> (the other pages of this chapter)</td></tr>
-<tr><td>Animation (beta)<br>(film)</td><td>Place several images on a stage and move them with keyframes (<a href="#animation">Animation</a>)</td></tr>
+<tr><td>Animation<br>(film)</td><td>Place several images on a stage and move them with keyframes (<a href="#animation">Animation</a>)</td></tr>
 <tr><td><a class="term" href="#model-pixel3d">Pixel to 3D</a><br>(cube)</td><td>Draw a front view and build a 3D model from it (<a href="#model-pixel3d">Pixel to 3D</a>)</td></tr>
 <tr><td>3D model<br>(sphere)</td><td>Import a 3D model file as pixel art (<a href="#model-import">3D model import</a>)</td></tr>
 <tr><td><a class="term" href="#pixelate">Pixelate</a><br>(grid)</td><td>Clean up an AI image into pixel art (<a href="#pixelate-open">Pixelate AI image</a>)</td></tr>
@@ -850,7 +850,7 @@
 <li>A tool inside its tab does not close with <kbd>Esc</kbd>.</li>
 </ul>
 <h4>Tab right-click menu</h4>
-<figure class="shot"><img src="../assets/guide/screen-workspaces-2.png" alt="The menu opened by right-clicking the open Pixelate tab: Pop out and Reset tool" width="624" height="90" loading="lazy"><figcaption>④ Pop out · ⑤ Reset tool</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/screen-workspaces-2.png" alt="The menu opened by right-clicking the open Pixelate tab: Pop out and Reset tool" width="613" height="96" loading="lazy"><figcaption>④ Pop out · ⑤ Reset tool</figcaption></figure>
 <p>Right-click the tab of an open tool for its menu (closed tools have none).</p>
 <ul class="marks">
 <li>④ <strong>Pop out</strong>: moves the tool into its own window. The window is not modal, so you can keep using the Draw workspace. While the tool is in a window, <strong>Dock in main window</strong> appears here instead and puts it back into its tab.</li>
@@ -1359,12 +1359,12 @@
 <p>Tabs open when you quit reopen next launch with their split, order and focus. Missing files, never-saved documents and the preview tab are skipped.</p>
 
 <h3 id="screen-preview">Preview</h3>
-<figure class="shot"><img src="../assets/guide/screen-preview.png" alt="Preview panel: playback, FPS, zoom button, background, collapse button in the header" width="339" height="251" loading="lazy"><figcaption>① Playback · ② FPS · ③ Zoom button (Fit) · ④ Background · ⑤ Collapse button</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/screen-preview.png" alt="Preview panel: playback, FPS, zoom button, background, collapse button in the header, play button with its down arrow" width="339" height="252" loading="lazy"><figcaption>① Playback · ② FPS · ③ Zoom button (Fit) · ④ Background · ⑤ Collapse button · ⑥ Play button and playback settings arrow</figcaption></figure>
 <p>The preview at the top right plays the animation, effects included, at real speed, separately from the <a class="term" href="#screen-timeline">frame</a> you edit.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Number</th><th>Item and use</th></tr></thead>
 <tbody>
-<tr><td>①</td><td>Playback view. It plays the <a class="term" href="#screen-tags">tag</a> selected in the <a class="term" href="#screen-timeline">timeline</a>, or loops all frames. Click it for the enlarged view.</td></tr>
+<tr><td>①</td><td>Playback view. It plays the <a class="term" href="#screen-tags">tag</a> selected in the <a class="term" href="#screen-timeline">timeline</a>; with two or more <a class="term" href="#screen-timeline">frame headers</a> selected it loops only those frames; otherwise it loops all frames. Click it for the enlarged view.</td></tr>
 <tr><td>②</td><td>Preview FPS (0–60, 0 at first). 0 uses each frame's own duration.</td></tr>
 <tr><td>③</td><td>Click to cycle Fit → 1× → 2× → 4×, or pick from the list with the small arrow or a right-click.</td></tr>
 <tr><td>④</td><td>Background. Click to cycle checker → black → white → gray → green → custom, or open the list with the small arrow or a right-click.</td></tr>
@@ -1372,16 +1372,30 @@
 </table></div>
 <h4>Playback</h4>
 <ul>
-<li>Play or stop with the play button or <span class="key" data-cmd="프레임·레이어/재생 / 정지"><kbd>Shift</kbd>+<kbd>Enter</kbd></span>.</li>
+<li>⑥ Play or stop with the play button or <span class="key" data-cmd="프레임·레이어/재생 / 정지"><kbd>Shift</kbd>+<kbd>Enter</kbd></span>. The down arrow next to it (<strong>Playback settings (repeat, pause at the end)</strong>) opens the playback settings.</li>
 <li>A short tap of <kbd>Space</kbd> (under 0.4 seconds) in the main window also plays or stops; holding it while dragging pans. A focused text field gets the key instead.</li>
 <li>If effects fall behind, playback holds the current frame until the next is ready.</li>
-<li>FPS, zoom and background are app settings, so they carry over to other documents and the next launch.</li>
+<li>FPS, zoom, background and playback settings are app settings, so they carry over to other documents and the next launch.</li>
 </ul>
+<figure class="shot"><img src="../assets/guide/screen-preview-loop.png" alt="The playback settings popup opened from the down arrow next to the play button: the Repeat group (Loop forever, Play once, Fixed count) and the pause (ms) after the last frame" width="327" height="455" loading="lazy"><figcaption>⑦ Playback settings popup</figcaption></figure>
+<ul class="marks">
+<li>⑦ The popup sets how playback repeats and how long it pauses after the last frame. Changes apply at once; during playback they take effect from the next loop.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><strong>Loop forever</strong></td><td>Loops endlessly (the default).</td></tr>
+<tr><td><strong>Play once</strong></td><td>Each time you press play, plays one pass from the first frame and stops. The pause after the last frame is turned off.</td></tr>
+<tr><td><strong>Fixed count</strong></td><td>Plays the number of passes in the box next to it (2–99) from the first frame, then stops.</td></tr>
+<tr><td><strong>After the last frame</strong> &gt; <strong>Pause</strong></td><td>Shows the last frame this much longer before going back to the start (0–10000 ms, 0 by default).</td></tr>
+</tbody>
+</table></div>
+<p>A selected tag with Loop off plays once regardless of these settings.</p>
 <h4>Collapsing the preview</h4>
 <p>⑤ Click the arrow at the right end of the header (<strong>Collapse preview</strong>) to leave only the header; <a class="term" href="#screen-tool-settings">Tool options</a> takes the space. Click again to expand. The state is kept for the next launch.</p>
 <h4>Copying and saving</h4>
-<figure class="shot"><img src="../assets/guide/screen-preview-2.png" alt="Preview right-click menu: Copy image, Copy enlarged, Save frame, Save as GIF" width="308" height="238" loading="lazy"><figcaption>⑥ Right-click menu</figcaption></figure>
-<p>⑥ Right-click the preview image for copy and save commands. During playback they use the frame shown when you right-clicked.</p>
+<figure class="shot"><img src="../assets/guide/screen-preview-2.png" alt="Preview right-click menu: Copy image, Copy enlarged, Save frame, Save as GIF" width="308" height="238" loading="lazy"><figcaption>⑧ Right-click menu</figcaption></figure>
+<p>⑧ Right-click the preview image for copy and save commands. During playback they use the frame shown when you right-clicked.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th></tr></thead>
 <tbody>
@@ -1392,8 +1406,8 @@
 </tbody>
 </table></div>
 <h4>Background</h4>
-<figure class="shot"><img src="../assets/guide/screen-preview-3.png" alt="Preview background list: checker, black, white, gray, green, custom color" width="308" height="396" loading="lazy"><figcaption>⑦ Background list</figcaption></figure>
-<p>⑦ Pick a background from the list; choosing the custom color opens the <a class="term" href="#screen-color-picker">color picker</a>. The background is for the preview only, never in copies, saved frames or exports.</p>
+<figure class="shot"><img src="../assets/guide/screen-preview-3.png" alt="Preview background list: checker, black, white, gray, green, custom color" width="308" height="396" loading="lazy"><figcaption>⑨ Background list</figcaption></figure>
+<p>⑨ Pick a background from the list; choosing the custom color opens the <a class="term" href="#screen-color-picker">color picker</a>. The background is for the preview only, never in copies, saved frames or exports.</p>
 <h4>Skins</h4>
 <p>With <a class="term" href="#screen-timeline">layers</a> that have several <a class="term" href="#parts-skins">skins</a> or with <a href="#parts-outfits">skin presets</a>, a <strong>Skins</strong> row appears below the preview. Pick a preset first, then the skin to show for each layer. Click a layer name or <strong>Settings…</strong> to open the <a href="#parts-skin-manager">skin settings window</a>.</p>
 <h4>Enlarged view and preview tab</h4>
@@ -1506,8 +1520,8 @@
 <h4>Collapsing</h4>
 <p>Click ① the title row to collapse the whole panel. Groups such as Brush and Options also collapse from their titles; the state lasts while the app runs.</p>
 <h4>Settings of the selected effect</h4>
-<figure class="shot"><img src="../assets/guide/screen-effect-dock.png" alt="Outline effect selected in the timeline with a separate Effects panel and effect-specific settings in the right dock" width="1104" height="735" loading="lazy"><figcaption>③ Selected Outline effect · ④ Effects panel below Tool options</figcaption></figure>
-<p>Select ③ one effect in the <a class="term" href="#screen-timeline">timeline</a> to show ④ its settings below Tool options. Changes apply at once; quick consecutive edits are one undo step.</p>
+<figure class="shot"><img src="../assets/guide/screen-effect-dock.png" alt="Outline effect selected in the timeline with a separate Effects panel and effect-specific settings in the right dock" width="1104" height="735" loading="lazy"><figcaption>③ Selected Outline effect · ④ Effect settings at the top of Tool options</figcaption></figure>
+<p>Select ③ one effect in the <a class="term" href="#screen-timeline">timeline</a> and ④ its settings appear at the top of Tool options, above the tool's own groups; if you had scrolled down Tool options, it scrolls up to them. Changes apply at once; quick consecutive edits are one undo step.</p>
 <ul>
 <li>Change the <a class="term" href="#tools-brush-frames">frame range</a>, <a class="term" href="#screen-effect-colors">clipping</a>, script or permanent application in the <a href="#screen-effects-dialog">Effects dialog</a> with <strong>Open in <a class="term" href="#screen-effects-dialog">Effects dialog</a>…</strong>.</li>
 <li><strong>Expand <a class="term" href="#screen-canvas">canvas</a>…</strong> opens a window that grows the canvas to fit the effect's result.</li>
@@ -1685,6 +1699,7 @@
 </tbody>
 </table></div>
 <p>The ③ <a class="term" href="#screen-status-bar">status bar</a> shows what's selected and what <kbd>Delete</kbd> will do.</p>
+<p>With two or more frame headers selected (drag, <kbd>Shift</kbd>+click or <kbd>Ctrl</kbd>+click, even non-adjacent frames), the preview loops only those frames. A selected <a class="term" href="#screen-tags">tag</a> takes precedence; with cels or layers selected, or just one frame, all frames play. Changing the selection during playback takes effect immediately.</p>
 <h4>Keyboard</h4>
 <p>After clicking the timeline, <kbd>←</kbd><kbd>→</kbd> go to the adjacent frame and <kbd>↑</kbd><kbd>↓</kbd> to the adjacent layer (stopping at the first and last). Moving left/right with frames selected, or up/down with layers selected, keeps that kind; moving the other way switches to cel selection. <kbd>Shift</kbd>+arrow extends the selection.</p>
 <p><span class="key" data-cmd="프레임·레이어/레이어 이름 바꾸기"><kbd>F2</kbd></span> = rename the current layer, <span class="key" data-cmd="편집/지우기"><kbd>Delete</kbd></span> = delete what is selected (also <kbd>Backspace</kbd> on macOS; if the <a class="term" href="#screen-canvas">canvas</a> has a selection, only its pixels are cleared), <kbd>Esc</kbd> = cancel a drag. For frame navigation shortcuts see <a href="#shortcuts-timeline">Timeline shortcuts</a>.</p>
@@ -1744,9 +1759,10 @@
 <li>Holding <kbd>Alt</kbd> when you drop copies too. Starting the drag with <kbd>Ctrl</kbd> held copies from the start.</li>
 <li>Cels can't move to rows of a different size or type.</li>
 <li>When pasting, cels overwrite starting at the clicked cell, frames go after the selected frame, and layers go above the original.</li>
+<li>Copy a layer (select its name) and paste it into another document to add it as a new layer, with its children, effects, 3D object and tilemap; a clashing name gets a number, and missing frames are added. If the last thing copied was a layer, <span class="key" data-cmd="편집/붙여넣기"><kbd>Ctrl</kbd>+<kbd>V</kbd></span> on the <a class="term" href="#screen-canvas">canvas</a> also pastes it as a layer.</li>
 <li>Cels of a <a class="term" href="#model-layer">3D object layer</a> are handled together with that frame's transform. Deleting one hides the object in that frame only and keeps the transform values; copy and paste and Copy image from previous frame carry the position, rotation and scale values and redraw with the target layer's model.</li>
 <li>Cels picked across gaps can't be copied.</li>
-<li>Cels copied from a document with a different <a class="term" href="#screen-canvas">canvas</a> size also paste into normal layers, aligned to the top left; parts past the canvas are kept as <a href="#screen-outside-canvas">outside-canvas artwork</a>. Layers with their own size need the same size.</li>
+<li>Cels copied from a document with a different canvas size also paste into normal layers, aligned to the top left; parts past the canvas are kept as <a href="#screen-outside-canvas">outside-canvas artwork</a>. Layers with their own size need the same size.</li>
 <li>New layers made by copying get their trailing number raised by 1 (<code>item_1</code> → <code>item_2</code>, or <code>_1</code> if there's no number). <strong>Duplicate</strong> in the layer menu does the same.</li>
 </ul>
 <h4>Linked copies and images-only copies</h4>
@@ -1757,6 +1773,7 @@
 <li>Dragging a block of cels to move or copy it works the same way.</li>
 </ul>
 <p>To copy only the images without links, press <span class="key" data-cmd="편집/이미지만 복사"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd></span> or use the <strong>images only, no links</strong> copy items in the cel and frame right-click menus. Outside the timeline (for example on the canvas) it works like a regular copy.</p>
+<p>With layers selected, <span class="key" data-cmd="편집/이미지만 복사"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd></span> pastes each copied layer (its visible image merged with its children) as one canvas-size normal layer; 3D object and part layers become pixel images too, even in the same document. <span class="key" data-cmd="편집/복사"><kbd>Ctrl</kbd>+<kbd>C</kbd></span> keeps 3D layers and layer sizes as they are.</p>
 <h4>Copying cels as an image</h4>
 <figure class="shot"><img src="../assets/guide/screen-timeline-copy-image.png" alt="Cel right-click menu showing Copy cels as image with effects and Copy frame as image" width="408" height="573" loading="lazy"><figcaption>⑤ Right-clicked cel · ⑥ Image-copy commands</figcaption></figure>
 <p>Right-click ⑤ a cel to see ⑥ commands to copy the selected cels with effects, or the entire frame, as an image.</p>
@@ -1790,7 +1807,7 @@
 <ul>
 <li>Hover near either inner end of a ⑦ tag box until the cursor becomes <code>↔</code>, then drag to change the range.</li>
 <li>Right-click a tag for the ⑧ menu with <strong>Tag properties…</strong> (the same dialog as when creating; double-clicking the tag also opens it), <strong>Play this tag</strong> and <strong>Delete</strong>.</li>
-<li>Clicking a tag selects it (white outline), and the preview plays that tag in its direction (a tag with Loop off plays once and stops). Clicking the frame area outside tags (headers, <a class="term" href="#screen-timeline">cels</a>, <a class="term" href="#screen-effect-timeline">effect rows</a> or empty space on the tag strip) deselects it, and the preview loops all frames again.</li>
+<li>Clicking a tag selects it (white outline), and the preview plays that tag in its direction (a tag with Loop off plays once and stops). Clicking the frame area outside tags (headers, <a class="term" href="#screen-timeline">cels</a>, <a class="term" href="#screen-effect-timeline">effect rows</a> or empty space on the tag strip) deselects it, and the preview loops all frames again. Selecting two or more <a class="term" href="#screen-timeline">frame headers</a> instead loops only those frames.</li>
 </ul>
 <p>Tag names are used for <strong>By tag</strong> <a class="term" href="#screen-export-sheet">cell names</a> and per-tag files in <a href="#screen-export">Export</a>, and for the range in <a href="#screen-gif">GIF export</a>. Tags are saved in the <code>.chickxel</code> file.</p>
 </section>
@@ -1840,11 +1857,11 @@
 <li>To apply an effect only to what the effect above drew, turn on <a href="#screen-effect-colors">clipping</a> (for example, rainbow colors on the outline only).</li>
 </ul>
 <h4>Layers with children</h4>
-<p>For a layer with <a class="term" href="#parts-concept">child layers</a>, pick the target in the common settings. <strong>This layer only</strong> applies to that layer's own drawing; <strong>Combined with children</strong> applies around the shape combined with its children (frame sheets only).</p>
+<p>For a layer with <a class="term" href="#parts-concept">child layers</a>, pick <strong>Apply to</strong> in the common settings. <strong>This layer only</strong> applies to that layer's own drawing; <strong>Combined with children</strong> applies around the shape combined with its children (frame sheets only). An effect you add to a layer with children (Add in the <a class="term" href="#screen-effects-dialog">effects dialog</a>, dropping it on the timeline, or double-clicking it in the effect list) starts as <strong>Combined with children</strong>, so an outline on a parent with no drawing of its own still shows around the whole character.</p>
 <h4>Applying permanently</h4>
-<p>Use <strong>Apply effect permanently</strong> when you want to turn an effect into real pixels and edit it like a drawing. Use the <strong>Apply permanently</strong> button in the <a class="term" href="#screen-effects-dialog">effects dialog</a> or the effect box's right-click menu; enabled effects above it become part of the drawing too.</p>
+<p>Use <strong>Apply effect permanently</strong> when you want to turn an effect into real pixels and edit it like a drawing. Use the <strong>Apply permanently</strong> button in the effects dialog or the effect box's right-click menu; enabled effects above it become part of the drawing too.</p>
 <ul>
-<li>Switch a <strong>Combined with children</strong> effect to <strong>This layer only</strong> before applying it permanently. Effects on <a class="term" href="#screen-timeline">locked layers</a> can't be applied permanently.</li>
+<li>Applying a <strong>Combined with children</strong> effect permanently splits the pixels it changed among the child layers' cels. Pixels over the drawing go to the topmost layer at that spot, new outline and shadow pixels around it go to the layer of the nearest drawn pixel, and parts grow if they overflow. Effects can't be applied permanently on <a class="term" href="#screen-timeline">locked layers</a> (including children that would receive pixels).</li>
 <li>Duplicating a layer also copies its effects, and <strong>Merge down</strong> turns the upper layer's effects into part of the drawing.</li>
 </ul>
 <h4>Where effects show</h4>
@@ -2073,7 +2090,7 @@
 <tr><td><strong><a class="term" href="#screen-timeline">Cels</a> after the range: Keep the end look</strong></td><td>Animated effects (when the range isn't All frames)</td><td>Whether the final look stays after the range ends</td></tr>
 </tbody>
 </table></div>
-<p>The effect group in the <a class="term" href="#screen-tool-settings">tool options</a> dock shows some of these rows too (range and <a class="term" href="#screen-effect-colors">clipping</a> only in the <a class="term" href="#screen-effects-dialog">effects dialog</a>).</p>
+<p>The effect group in the <a class="term" href="#screen-tool-settings">tool options</a> dock shows some of these rows too (range and <a class="term" href="#screen-effect-colors">clipping</a> only in the <a class="term" href="#screen-effects-dialog">effects dialog</a>). On a <a class="term" href="#screen-timeline">layer</a> with children, the group starts with an <strong>Apply to</strong> row (<strong>This layer only</strong> · <strong>Combined with children</strong>).</p>
 <h4>Effect range</h4>
 <p>The effect range is the frames an effect covers: <strong>All frames</strong> (including frames added later) or a start–end range.</p>
 <ul>
@@ -2098,7 +2115,7 @@
 <ul>
 <li>The row appears only for effects that report movement: the official Shake and Bob (1.0.2 or later) and <a class="term" href="#screen-script-effects">script effects</a> with <code>ctx.movePivot</code> in the source.</li>
 <li>The moved center is used by later effects that work around a center point, such as Rotate and Squash & stretch.</li>
-<li>With a <a class="term" href="#screen-timeline">layer</a> that has its own size selected, the pivot marker follows the moved position, and the original spot is shown as a small circle and dotted line.</li>
+<li>With a layer that has its own size selected, the pivot marker follows the moved position, and the original spot is shown as a small circle and dotted line.</li>
 </ul>
 <h4>Keep the end look</h4>
 <figure class="shot"><img src="../assets/guide/screen-layer-effects-hold-end.png" alt="Timeline effect row showing a faint tail beyond the range and an even fainter tail over unlinked cels" width="711" height="350" loading="lazy"><figcaption>⑥ Faint tail after the effect's range</figcaption></figure>
@@ -2769,7 +2786,7 @@
 <p>The rules cover:</p>
 <ul>
 <li>one <code>effect({ … })</code> per code file, always with name, description, tags and language (plus an English translation when not English)</li>
-<li>when possible, for every app language (en, ko, ja, zh-Hans, zh-Hant, es, fr, de, pt-BR, ru, tr) other than <code>language</code>, writing the name, description and every setting label in <code>translations</code>, so the effect reads in whatever UI language is used</li>
+<li>when possible, for every app language (en, ko, ja, zh-Hans, zh-Hant, es, fr, de, pt-BR, ru, tr, id, vi, th) other than <code>language</code>, writing the name, description and every setting label in <code>translations</code>, so the effect reads in whatever UI language is used</li>
 <li>the same input always gives the same result (randomness via a <code>seed</code> setting), run limits, the <a class="term" href="#screen-script-api-tips">fast path</a> and setting types</li>
 <li>adding useful settings unasked: a reference point (pivot, center, source bounds) plus direction, speed, loop, range, offset, color, strength, size and so on, usually 3–8</li>
 <li>picking colors per pixel with <code>ctx.color("key", x, y)</code> so gradients are followed (with worse/better examples)</li>
@@ -4324,6 +4341,7 @@
 <tr><td>JPG, BMP, GIF, WebP, ICO, <a class="term" href="#screen-gif">animated PNG</a></td><td>A new document with one <a class="term" href="#screen-timeline">frame</a> per image frame (<a href="#files-open-media">Opening images, animations and videos</a>).</td></tr>
 <tr><td>Videos (MP4, WebM, MOV, …), AVIF, HEIC</td><td>Turned into frames in a new document (<a href="#files-open-media">needs ffmpeg</a>). Videos first show the <strong><a class="term" href="#files-open-media">Import video</a></strong> window.</td></tr>
 <tr><td>3D models (GLB, glTF, OBJ, FBX)</td><td>Set the angle, light and frames in the <strong><a class="term" href="#model-import">Import 3D model</a></strong> window; the drawn frames become a new document (<a href="#model-open">Opening 3D models</a>).</td></tr>
+<tr><td><code>.chickxel-anim</code></td><td>Opens in a new tab of the <a class="term" href="#animation">Animation tab</a> (or switches to it if it's already open). The file type list of <strong>File &gt; Open (.chickxel · image · GIF · video)…</strong> also has <strong>Chickxel animation</strong>. In the file browser it shows its first frame as a thumbnail with a film badge, and files exported from it in the same folder (<code>{name}@….gif</code>, <code>.png</code>, <code>.mp4</code> and so on) are grouped under it.</td></tr>
 </tbody>
 </table></div>
 <h4>Opening by double-clicking in Explorer or Finder</h4>
@@ -4366,10 +4384,15 @@
 <li>Importing as animation frames makes one frame per cell, and each cell's name becomes that frame's <a href="#files-cell-names">export cell name</a>. Frames are aligned on each cell's pivot.</li>
 </ul>
 <h4>Splitting sheets without cell information</h4>
-<figure class="shot"><img src="../assets/guide/files-png-import-2.png" alt="The Frame·Layer menu opened, with Split into frames by grid marked 3" width="349" height="530" loading="lazy"><figcaption>③ Split into frames by grid in the Frame·Layer menu</figcaption></figure>
-<figure class="shot"><img src="../assets/guide/files-png-import-3.png" alt="The Split into frames by grid dialog with the method list open, marked 4" width="398" height="364" loading="lazy"><figcaption>④ Split method: Grid - cell size / Grid - cell count / Auto (per blob)</figcaption></figure>
-<figure class="shot"><img src="../assets/guide/files-png-import-4.png" alt="The Split into frames by grid dialog, with the cell size, cell count and auto minimum size rows marked 5 to 7" width="398" height="364" loading="lazy"><figcaption>⑤ Cell size (Cell width · Vertical) · ⑥ Cell count (Columns · Rows) · ⑦ Auto: minimum size</figcaption></figure>
-<p>Use ③ <strong>Frame·<a class="term" href="#screen-timeline">Layer</a> &gt; Split into frames by grid</strong>: ④ pick the method and split by ⑤ cell size, ⑥ cell count or ⑦ automatically (by blobs).</p>
+<figure class="shot"><img src="../assets/guide/files-png-import-2.png" alt="The Frame·Layer menu opened, with Split into frames by grid marked 3" width="349" height="596" loading="lazy"><figcaption>③ Split into frames by grid in the Frame·Layer menu</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/files-png-import-3.png" alt="The Split into frames by grid dialog, with the open method list, the Auto detect button and the preview on the left marked 4 to 6" width="573" height="430" loading="lazy"><figcaption>④ Split method · ⑤ Auto detect · ⑥ Preview (cells to cut and frame numbers)</figcaption></figure>
+<p>Open the dialog with ③ <strong>Frame·<a class="term" href="#screen-timeline">Layer</a> &gt; Split into frames by grid</strong>. Pick ④ a method (<strong>Grid – cell size</strong> · <strong>Grid – cell count</strong> · <strong>Auto (per blob)</strong>) and only that method's group shows on the right. The dialog opens with a guess based on the image, and ⑤ <strong>Auto detect</strong> guesses again. It looks for a grid of whole cells first, choosing the layout whose cell borders cut the drawing least and whose number of filled cells is closest to the number of blobs; with no margin or spacing it fills in <strong>Grid – cell count</strong>, otherwise <strong>Grid – cell size</strong>. Only irregular sheets with no grid get <strong>Auto (per blob)</strong>, and if nothing is found you get a notice. ⑥ The preview on the left outlines each cell with its frame number and dims what lies outside the cells; the number of frames to create is shown below it.</p>
+<figure class="shot"><img src="../assets/guide/files-png-import-4.png" alt="The Split into frames by grid dialog with Grid – cell size picked, with the cell size, margin and spacing group and the Skip empty cells check box marked 7 and 8" width="573" height="430" loading="lazy"><figcaption>⑦ Grid – cell size group · ⑧ Skip empty cells</figcaption></figure>
+<p>⑦ <strong>Grid – cell size</strong> splits by <strong>Cell size</strong> (width × height), <strong>Margin X</strong>/Y (before the first cell) and <strong>Spacing X</strong>/Y (between cells). ⑧ With <strong>Skip empty cells</strong> on, cells with no drawing don't become frames, and the preview shows this right away. The check box shows only for the two grid methods and is hidden for <strong>Auto (per blob)</strong>.</p>
+<figure class="shot"><img src="../assets/guide/files-png-import-5.png" alt="The Split into frames by grid dialog with Grid – cell count picked, with the columns and rows group marked 9" width="573" height="430" loading="lazy"><figcaption>⑨ Grid – cell count group</figcaption></figure>
+<p>⑨ <strong>Grid – cell count</strong> splits the image evenly into <strong>Columns</strong> × <strong>Rows</strong> cells (cell size = length ÷ count; leftover pixels are dropped).</p>
+<figure class="shot"><img src="../assets/guide/files-png-import-6.png" alt="The Split into frames by grid dialog with Auto (per blob) picked, with the minimum size group marked 10" width="566" height="430" loading="lazy"><figcaption>⑩ Auto (per blob) group</figcaption></figure>
+<p>⑩ <strong>Auto (per blob)</strong> cuts one frame per connected blob of drawing (blobs whose bounding boxes overlap are merged). Specks whose longer side is smaller than <strong>Auto: minimum size</strong> are dropped.</p>
 
 <h3 id="files-open-media">Opening images, animations and videos</h3>
 <p>Use this to bring a picture such as a GIF or JPG, or a video, in as <a class="term" href="#screen-timeline">frames</a> you can edit. It opens as a new document, and the first save asks where to put it.</p>
@@ -4746,7 +4769,7 @@
 <p>Choosing Unity shows the two options below (off at first). The files are created in the frame sheet's folder, named after the sheet, and written every time the sheets are exported.</p>
 <ul>
 <li><strong>Prefab (<a class="term" href="#screen-timeline">layers</a> placed)</strong>: a Unity object, <code>sheetname.prefab</code>, with the layers in place. It follows the <a class="term" href="#parts-concept">layer tree</a>, and hidden layers go in turned off. Without a <a class="term" href="#parts-export">layer atlas</a>, it holds one sprite.</li>
-<li><strong>Animation (clips and Animator)</strong>: an animation clip per <a class="term" href="#screen-tags">tag</a>, <code>sheetname_tag.anim</code>, and an Animator that plays them, <code>sheetname.controller</code>. Speed, direction and looping follow the tags, and the first tag plays first.</li>
+<li><strong>Animation (clips and Animator)</strong>: an <a class="term" href="#animation-playback">animation clip</a> per <a class="term" href="#screen-tags">tag</a>, <code>sheetname_tag.anim</code>, and an Animator that plays them, <code>sheetname.controller</code>. Speed, direction and looping follow the tags, and the first tag plays first.</li>
 <li><strong>Files to be created</strong>: with an option on, the names of the files to be created are listed (each also gets a <code>.meta</code>).</li>
 </ul>
 <div class="note">The prefab, clips and controller are rewritten on every export. To add components or child objects in Unity, do it in a Prefab Variant of this prefab.</div>
@@ -4835,6 +4858,8 @@
 <p><strong>Scale</strong> (1–10×, 1× at first, result up to 2048 px), <strong>Speed</strong> (as in <a href="#screen-gif">GIF export</a>), the title, description and tags, and the two sharing settings below apply to the whole post. Pictures larger than 2048 px can't be uploaded.</p>
 <figure class="shot"><img src="../assets/guide/screen-gallery-2.png" alt="Left side of multi-image upload: ordered PNG and GIF list" width="266" height="740" loading="lazy"><figcaption>⑦ Pictures and their order · ⑧ Add picture · ⑨ Duplicate-picture warning</figcaption></figure>
 <p>⑦ In the list, ⑧ <strong>Add</strong> appends a row (a GIF of all frames when there are several, otherwise a PNG of the current frame). Reorder rows with the up and down buttons and remove one with its Remove button. Choosing the same picture twice shows ⑨ a warning, and only the earlier one is uploaded.</p>
+<h4>Uploading an animation</h4>
+<p>While you're looking at the <a class="term" href="#animation">Animation tab</a>, the gallery button on the <a class="term" href="#screen-top-bar">top bar</a> renders the animation selected there and opens this window with its frames (GIF or PNG; the <a class="term" href="#tools-brush-frames">frame range</a> choices are the same as for a document). The button is enabled in the Animation tab even when no document is open.</p>
 <h4>Sharing the editable file</h4>
 <p>Turn on <strong>Also share the editable .chickxel file</strong> (off at first) to upload this project's <code>.chickxel</code> too, so anyone can download and edit it in Chickxel. The shared copy leaves out your export folder and includes <a class="term" href="#screen-script-effects">script effect</a> source code. The file can be up to 8 MiB.</p>
 <h4>Allowing image download</h4>
@@ -4853,13 +4878,13 @@
 <section class="doc" id="animation">
 <h2>Animation tab</h2>
 <p>The <strong><span class="nolink">Animation</span></strong> tab in the <a class="term" href="#screen-top-bar">top bar</a> (film icon, just right of <strong><span class="nolink">Draw</span></strong>) is a workspace where, much like Unity animation, you place several pictures on a stage as objects and move them with keyframes for position, rotation, scale and opacity. Pictures move smoothly instead of snapping to the <a class="term" href="#screen-top-bar-view">pixel grid</a>, and when rotated the pixels turn with them as squares.</p>
-<p>Its main use is animating split pictures such as a body, arms and a weapon and <a href="#animation-export">exporting the object tree and keys as they are to a game engine (Unity or Godot)</a>. You can also render the motion to <a class="term" href="#screen-timeline">frames</a> in a new <a class="term" href="#screen-tabs">document tab</a> and export it from there as a GIF or sprite sheet.</p>
+<p>Its main use is to move pictures split into parts such as body, arms and weapon, and <a href="#animation-export">export the object tree and keys as they are to a game engine (Unity, Godot)</a>. The same export window also writes animated picture files such as GIF, APNG and MP4, and you can render the <a class="term" href="#screen-timeline">frames</a> into a new <a class="term" href="#screen-tabs">document tab</a>. One file can hold several animations, such as walk and attack (see <a href="#animation-playback">Playback bar and length</a>).</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Page</th><th>What it covers</th></tr></thead>
 <tbody>
 <tr><td><a href="#animation-screen">Screen layout</a></td><td>Layout, the tab's right-click menu, saving and opening files, shortcuts</td></tr>
-<tr><td><a href="#animation-add">Adding pictures</a></td><td>Adding image files and open documents as objects, adding Chickxel documents <a class="term" href="#screen-timeline">layer</a> by layer</td></tr>
-<tr><td><a href="#animation-hierarchy">Object hierarchy</a></td><td>Order, parents, folding and visibility in the object list; dragging rows</td></tr>
+<tr><td><a href="#animation-add">Adding pictures</a></td><td>Adding image files and open documents as objects, adding a Chickxel document <a class="term" href="#screen-timeline">layer</a> by layer and keeping it linked</td></tr>
+<tr><td><a href="#animation-hierarchy">Object hierarchy</a></td><td>Order, parents, folding and turning objects on and off in the object list, multiple <span class="nolink">selection</span>, <a class="term" href="#parts-timeline">skin chips</a>, dragging, copy and paste, editing in Draw</td></tr>
 <tr><td><a href="#animation-keys">Keys and the inspector</a></td><td>Animated values, when keys are made, key buttons, parent and <a class="term" href="#tools-pivot">pivot</a></td></tr>
 <tr><td><a href="#animation-clip">Image animation</a></td><td>What a multi-frame picture plays (all frames, a <a class="term" href="#screen-tags">tag</a>, one frame, a range) and the Animation row</td></tr>
 <tr><td><a href="#animation-3d">3D objects</a></td><td>Turning objects added from <a class="term" href="#model-layer">3D object layers</a>, saving and export</td></tr>
@@ -4868,33 +4893,36 @@
 <tr><td><a href="#animation-backdrop">Backdrop</a></td><td>A reference picture shown behind the scene</td></tr>
 <tr><td><a href="#animation-timeline">Animation timeline</a></td><td>Selecting, moving and deleting keys; <a class="term" href="#animation-timeline">key eases</a></td></tr>
 <tr><td><a href="#animation-graph">Graph view</a></td><td>Viewing and editing value curves</td></tr>
-<tr><td><a href="#animation-playback">Playback bar and length</a></td><td>Playback buttons, FPS and frame length, animation length</td></tr>
-<tr><td><a href="#animation-export">Exporting and scene settings</a></td><td>Scene settings, exporting to Unity or Godot, rendering to images</td></tr>
+<tr><td><a href="#animation-playback">Playback bar and length</a></td><td>Choosing an animation (walk, attack and so on), playback buttons, FPS and frame length, animation length, popping the <a class="term" href="#screen-timeline">timeline</a> out</td></tr>
+<tr><td><a href="#animation-effects">Animation effects</a></td><td>Adding and editing effects that come from motion, such as slash trails (beta)</td></tr>
+<tr><td><a href="#animation-export">Exporting and scene settings</a></td><td>The export window (GIF, APNG, PNG, MP4, Unity, Godot) and export list, scene settings, rendering to an image</td></tr>
 </tbody>
 </table></div>
 
 <h3 id="animation-screen">Screen layout</h3>
 <p>Click the <strong><span class="nolink">Animation</span></strong> tab in the <a class="term" href="#screen-top-bar">top bar</a> when you want to move the pictures you drew. The whole window switches to the animation screen; click <strong><span class="nolink">Draw</span></strong> to go back to drawing. The animation stays as it is while you look at other tabs.</p>
-<figure class="shot"><img src="../assets/guide/animation-screen.png" alt="Animation tab: on the left the Files/Open documents import pane and an object list with Legs, Body, Head under Character and Weapon under Gear; in the middle a vertical toolbar, option bar and a scene of the wolf-eared adventurer holding a sword, with the playback bar and a timeline of keys below; on the right the inspector with Weapon's name, parent, position, rotation, scale, pivot and scene settings; New, Open and Save buttons at the bottom; To Unity… and To Godot… buttons at the bottom right" width="1600" height="932" loading="lazy"><figcaption>① Animation tab · ② Import pane · ③ Object hierarchy · ④ Stage toolbar · ⑤ Option bar · ⑥ Scene · ⑦ Playback bar · ⑧ Timeline · ⑨ Inspector · ⑩ File buttons</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/animation-screen.png" alt="Animation tab: on the left the import pane with Files, Animations and Open documents buttons and the object list with Legs, Body, Head and Weapon under Character and Gear, each row with a check box and skin chip; in the middle the vertical toolbar with folder and effects buttons at the top, a New animation file tab, the scene with the wolf-eared adventurer holding a sword, and below it the playback bar starting with the attack animation box and the timeline with keys; on the right the inspector with Weapon's values and scene settings; backdrop and snap buttons at the right of the top bar; New, Open and Save at the bottom and the Export… button at the bottom right" width="1600" height="932" loading="lazy"><figcaption>① Animation tab · ② Import pane · ③ Object hierarchy · ④ Stage toolbar · ⑤ Options bar · ⑥ Scene · ⑦ Playback bar · ⑧ Timeline · ⑨ Inspector · ⑩ File buttons · ⑪ Files and effects pane buttons · ⑫ Animation file tabs</figcaption></figure>
 <ul class="marks">
-<li>① <strong><span class="nolink">Animation</span></strong> tab: the tab you're on has a light background and a blue line underneath. The “(beta)” after its name means the feature is still being refined.</li>
-<li>② Import pane: pick files or open documents to add as objects (see <a href="#animation-add">Adding pictures</a>).</li>
+<li>① <strong><span class="nolink">Animation</span></strong> tab: the tab you're viewing has a light background with a blue line underneath.</li>
+<li>② Import pane: pick files or open documents to add as objects, and open animation files (see <a href="#animation-add">Adding images</a>). Fold and unfold it with the folder button in ⑪.</li>
 <li>③ <strong><span class="nolink">Objects</span></strong>: the hierarchy of objects on the stage. You select objects in this list (see <a href="#animation-hierarchy">Object hierarchy</a>).</li>
-<li>④ Stage <span class="nolink">toolbar</span>: the move, rotate, scale and <a class="term" href="#tools-pivot">pivot</a> tools and the <a class="term" href="#animation-stage">handle space</a> button (see <a href="#animation-stage">Stage and tools</a>).</li>
-<li>⑤ Option bar: <a href="#animation-backdrop">Backdrop</a> and <a href="#animation-snap">move, rotation and scale snap</a>.</li>
+<li>④ Stage <span class="nolink">toolbar</span>: the tools (move, rotate, scale, <a class="term" href="#tools-pivot">pivot</a>) and the <a class="term" href="#animation-stage">handle space</a> button (see <a href="#animation-stage">Stage and tools</a>). The two buttons at the top are ⑪.</li>
+<li>⑤ Options bar: <a href="#animation-backdrop">Backdrop</a> and <a href="#animation-snap">move, rotation and scale snap</a>. While the <a class="term" href="#animation">Animation tab</a> is shown inside the main window, it sits in the main top bar left of the AI button; when you pop the tab out into its own window, it moves to the right end of that window's ⑫ row.</li>
 <li>⑥ Scene: objects appear as they are at the current <a class="term" href="#screen-timeline">frame</a>; drag the selected object to move it.</li>
-<li>⑦ Playback bar: play and step through frames, FPS, <a class="term" href="#animation-graph">graph view</a> and widening the <span class="nolink">timeline</span> (see <a href="#animation-playback">Playback bar and length</a>).</li>
+<li>⑦ Playback bar: choosing the animation at the front, play and step through frames, FPS, <a class="term" href="#animation-graph">graph view</a>, and widening or popping out the <span class="nolink">timeline</span> (see <a href="#animation-playback">Playback bar and length</a>).</li>
 <li>⑧ <span class="nolink">Timeline</span>: keys appear at their frames for each object and value (see <a href="#animation-timeline">Animation timeline</a>).</li>
 <li>⑨ Inspector: the selected object's values and key buttons, with scene settings and rendering below (see <a href="#animation-keys">Keys and the inspector</a> and <a href="#animation-export">Exporting</a>).</li>
-<li>⑩ <strong><span class="nolink">New</span></strong> · <strong><span class="nolink">Open…</span></strong> · <strong><span class="nolink">Save…</span></strong> · <strong><span class="nolink">Save as…</span></strong>: work with animation files (see “Files” below). <strong><span class="nolink">To Unity…</span></strong> · <strong><span class="nolink">To Godot…</span></strong> at the right end of the button row export to a game engine (see <a href="#animation-export">Exporting</a>).</li>
+<li>⑩ <strong><span class="nolink">New</span></strong> · <strong><span class="nolink">Open…</span></strong> · <strong><span class="nolink">Save…</span></strong> · <strong><span class="nolink">Save as…</span></strong>: work with animation files (see “Files” below). <strong><span class="nolink">Export…</span></strong> (<kbd>Ctrl</kbd>+<kbd>E</kbd>) at the right end of the button row exports to files such as GIF and MP4 or to a game engine (see <a href="#animation-export">Exporting</a>).</li>
+<li>⑪ Files and effects pane buttons: the folder button at the top of the <a class="term" href="#screen-toolbar">toolbar</a> turns the ② import pane on and off in the far-left pane, and the effects button below it does the same for the <a href="#animation-effects">animation effects</a> list (same icons and tooltips as the drawing screen's <a class="term" href="#screen-file-browser">file browser</a> and effect list buttons). With both on, the pane splits into files on top and effects below; with both off, it folds away smoothly. The state is remembered when you restart the app.</li>
+<li>⑫ Animation file tabs: each open animation file gets its own tab (like the <a class="term" href="#screen-tabs">document tabs</a> on the drawing screen; a dot after the name marks unsaved changes). Each tab keeps its own scene, <a class="term" href="#files-history">undo history</a>, <span class="nolink">selection</span>, folding and frame, and the open files and chosen tab come back when you restart the app.</li>
 </ul>
 <h4>Scene</h4>
 <p>The scene has no <a class="term" href="#screen-canvas">canvas</a>: an endless floor with a grid and a red X axis and green Y axis through the origin. The selected object gets a blue outline and its descendants a faint one, so you can see which pictures move together. A line at the bottom of the scene shows how to use the current tool.</p>
 <h4>Tab right-click menu</h4>
 <p>As with the other big tools, right-click the <strong><span class="nolink">Animation</span></strong> tab to choose <strong><span class="nolink">Pop out</span></strong> (a separate window you can use alongside the drawing screen) or <strong><span class="nolink">Dock in main window</span></strong>, and <strong><span class="nolink">Reset tool</span></strong> closes the animation. While it's in its own window, clicking the tab brings that window to the front.</p>
 <h4>Files</h4>
-<p>⑩ <strong><span class="nolink">Save…</span></strong> saves the scene as a <code>.chickxel-anim</code> file. The pictures you added are stored inside the file, so it opens even if the original image files are moved or deleted. <strong><span class="nolink">Open…</span></strong> opens a saved animation and <strong><span class="nolink">New</span></strong> starts an empty scene.</p>
-<p>If there are unsaved changes when you quit the app or close the animation with New, Open or <strong><span class="nolink">Reset tool</span></strong>, you're asked whether to save (<strong>Yes</strong> = save and close, <strong>No</strong> = discard and close, <strong>Cancel</strong> = keep it open).</p>
+<p>⑩ <strong><span class="nolink">Save…</span></strong> saves the scene as a <code>.chickxel-anim</code> file. One file holds every animation (walk, attack and so on), which one is chosen, and the export list. Added images are stored inside the file too, so it still opens if you move or delete the original image files. <strong><span class="nolink">Open…</span></strong> opens a saved animation in a new tab (or switches to its tab if it's already open), and <strong><span class="nolink">New</span></strong> makes an empty scene tab. Double-clicking an animation file in the file list or the import pane also opens it here. Files made before animations could be multiple open as a single unnamed animation shown as “Animation”.</p>
+<p>When you close a tab with unsaved changes, quit the app, or close the animation with <strong><span class="nolink">Reset tool</span></strong>, you're asked for each such tab whether to save (<strong>Yes</strong> = save and close, <strong>No</strong> = discard and close, <strong>Cancel</strong> = keep it open).</p>
 <h4>Shortcuts</h4>
 <div class="table-wrap"><table>
 <thead><tr><th>Key</th><th>What it does</th></tr></thead>
@@ -4905,27 +4933,30 @@
 <tr><td><kbd>Space</kbd></td><td>Play / pause</td></tr>
 <tr><td><kbd>,</kbd> · <kbd>.</kbd></td><td>Previous key · next key</td></tr>
 <tr><td><kbd>←</kbd> · <kbd>→</kbd></td><td>One frame back or forward (10 frames with <kbd>Shift</kbd>)</td></tr>
-<tr><td><kbd>Ctrl</kbd>+<kbd>D</kbd></td><td>Duplicate the selected object</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>D</kbd></td><td>Duplicate the selected objects with their children (all of them if several are selected)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd> · <kbd>Ctrl</kbd>+<kbd>X</kbd> · <kbd>Ctrl</kbd>+<kbd>V</kbd></td><td>Copy · cut · paste the selected keys (if none, the selected objects with their children) (see <a href="#animation-timeline">Animation timeline</a> and <a href="#animation-hierarchy">Object hierarchy</a>)</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>A</kbd></td><td>Select all keys of the selected object</td></tr>
-<tr><td><kbd>Delete</kbd></td><td>Delete the selected keys (or the selected object if no key is selected)</td></tr>
+<tr><td><kbd>Delete</kbd></td><td>Delete the selected keys (if none, the selected effect; if none either, the selected objects with their descendants)</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> · <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> · <kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>Undo · redo</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd> · <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td>Save · save as</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>E</kbd></td><td>The <a href="#animation-export">export</a> window</td></tr>
 </tbody>
 </table></div>
 
 <h3 id="animation-add">Adding pictures</h3>
 <p>Use this to put the pictures you want to animate into the scene as objects. You can add image files (PNG, GIF, APNG, WebP, JPG, BMP) and Chickxel documents, from the import pane on the far left or the button above the object list.</p>
-<figure class="shot"><img src="../assets/guide/animation-add.png" alt="The import pane's open document list with the wolf adventurer.chickxel thumbnail selected and Add and refresh buttons below; on the right, the menu under the Add image button above the object list with From file…, From open document and Create empty" width="523" height="472" loading="lazy"><figcaption>① Files · ② Open documents · ③ Add · ④ Refresh · ⑤ Add image</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/animation-add.png" alt="Of the Files, Animations and Open documents buttons above the import pane, Open documents is on and the wolf adventurer.chickxel thumbnail is selected in its list, with Add and Refresh buttons below; on the right, the From file…, From open document and Create empty menu under the Add image button above the object list" width="523" height="472" loading="lazy"><figcaption>① Files · ② Animations · ③ Open documents · ④ Add · ⑤ Refresh · ⑥ Add image</figcaption></figure>
 <ul class="marks">
-<li>① <strong><span class="nolink">Files</span></strong>: the same <a class="term" href="#screen-file-browser">file browser</a> as on the drawing screen. Double-click a file to add it, or drag it onto the stage to add it where you drop it. The right-click menu, renaming and deleting work as in the drawing screen's browser.</li>
-<li>② <strong><span class="nolink">Open documents</span></strong>: the documents open in the drawing tab, with thumbnails. Double-click one to add all of its <a class="term" href="#screen-timeline">frames</a>.</li>
-<li>③ <strong><span class="nolink">Add</span></strong>: adds the document selected in the list (same as double-clicking).</li>
-<li>④ Refresh: rebuilds the list after you open or close documents.</li>
-<li>⑤ <strong><span class="nolink">Add image</span></strong>: <strong><span class="nolink">From file…</span></strong> (pick several files at once) · <strong><span class="nolink">From open document</span></strong> (list of open tabs) · <strong><span class="nolink">Create empty</span></strong> (an object without a picture).</li>
+<li>① <strong><span class="nolink">Files</span></strong>: the same <a class="term" href="#screen-file-browser">file browser</a> as on the drawing screen. Drag an image file onto the stage to add it as an object where you drop it. Double-clicking an image doesn't add it; it goes to the drawing screen and opens that file. Double-clicking an animation file (<code>.chickxel-anim</code>) opens it in the <a class="term" href="#animation">Animation tab</a>. The right-click menu, renaming and deleting work as in the drawing screen's browser.</li>
+<li>② <strong><span class="nolink">Animations</span></strong>: the same file list showing only animation files (<code>.chickxel-anim</code>); GIFs and other files exported from one are grouped under it. Double-click one to open it in the Animation tab. When the pane is narrow, the ①②③ button labels are cut short with an ellipsis; hover to see the name.</li>
+<li>③ <strong><span class="nolink">Open documents</span></strong>: documents open in the Draw tab, with thumbnails. Double-click one to add all of its <a class="term" href="#screen-timeline">frames</a>, or drag it onto the stage to add it where you drop it.</li>
+<li>④ <strong><span class="nolink">Add</span></strong>: adds the document selected in the list (same as double-clicking).</li>
+<li>⑤ Refresh: rebuilds the list after you open or close documents.</li>
+<li>⑥ <strong><span class="nolink">Add image</span></strong>: <strong><span class="nolink">From file…</span></strong> (pick several files at once) · <strong><span class="nolink">From open document</span></strong> (list of open tabs) · <strong><span class="nolink">Create empty</span></strong> (an object without a picture).</li>
 </ul>
 <p>You can also drag image files from elsewhere, such as your file manager, onto the animation screen.</p>
 <h4>Drop preview</h4>
-<p>While you drag an image file or Chickxel document over the stage, a semi-transparent preview with a blue outline follows the mouse, and on drop it lands exactly where the preview was (documents <a class="term" href="#screen-timeline">layer</a> by layer). The preview disappears when you leave the stage, and dropping outside the stage puts it in the middle of the stage.</p>
+<p>While you drag an image file, a Chickxel document or an open document from the ③ list over the stage, a see-through picture with a blue outline follows the mouse to show where it will land, and dropping it puts it right where the preview was (documents <a class="term" href="#screen-timeline">layer</a> by layer). Moving off the stage hides the preview, and dropping outside the stage adds it in the same place as ④ or ⑥ would.</p>
 <h4>Image files</h4>
 <p>Each image file becomes one object, with its <a class="term" href="#tools-pivot">pivot</a> at the picture's center and its position in the middle of the stage (or where you dropped it). Animated pictures such as GIFs keep looping at their own frame durations.</p>
 <h4>Chickxel documents keep their layers</h4>
@@ -4934,33 +4965,56 @@
 <li>Each top-level layer becomes a root object, and a group layer's <a class="term" href="#parts-concept">child layers</a> become child objects (the <a class="term" href="#parts-concept">layer tree</a> is kept).</li>
 <li>The document's <a class="term" href="#tools-pivot">canvas pivot</a> goes to the scene origin (or, when dropped on the stage, the <a class="term" href="#screen-canvas">canvas</a> center goes where you dropped it). If the scene was empty, pixels per unit is also set from the document.</li>
 <li>A layer object uses that layer's own picture (effects included, all frames) cropped to where there are pixels, with the <a class="term" href="#tools-pivot">layer pivot</a> (first frame) as its pivot. At first everything lines up just as in the document.</li>
+<li>Pixels changed by an effect applied to a <a class="term" href="#parts-concept">parent layer</a> on “the picture merged with its children” (outlines, shadows and so on) are split among the layers: pixels over the picture belong to the topmost layer at that spot, and new pixels around it belong to the layer of the nearest picture pixel. So it comes in looking the same as in the document, turning one part also turns its share of the outline, and the Unity and Godot exports carry it as is.</li>
 <li>Hidden layers come in as hidden objects, and group layers without their own picture as objects without a picture.</li>
-<li>A <a class="term" href="#model-layer">3D object layer</a> becomes a 3D object: changing its rotation turns the model and redraws it (see <a href="#animation-3d">3D objects</a>).</li>
+<li>A layer with two or more <a class="term" href="#parts-skins">skins</a> (except <a class="term" href="#model-layer">3D object layers</a>) brings all of its skins. They're cropped to the combined area painted by every skin, so every skin has the same size and pivot, and the object comes in wearing the skin shown in the document (the document's skins stay as they are). Change the worn skin with the <a href="#animation-hierarchy">skin chip in the object list</a>.</li>
+<li>A layer with <a class="term" href="#screen-tags">tags</a> plays only its first tag on a loop even without <a href="#animation-clip">image animation</a> keys (all frames if it has no tags).</li>
+<li>A 3D object layer becomes a 3D object: changing its rotation turns the model and redraws it (see <a href="#animation-3d">3D objects</a>).</li>
 <li>If the file is open as a document, its current unsaved content is used.</li>
+</ul>
+<h4>Staying linked to the source document</h4>
+<ul>
+<li>Objects added from a document (a <code>.chickxel</code> file or an open document) stay linked to that document's layers. When you change a layer's picture or pivot in Draw, the change comes in when you return to the Animation tab (right away if the animation is visible, for example in the popped-out <a class="term" href="#screen-timeline">timeline</a> window). Positions, keys and names stay as they are, and when the pivot moves the picture and children stay in place. If only the file changed because it was edited elsewhere, that also comes in when you return to the tab.</li>
+<li>Changing the pivot in the animation (X and Y in the inspector, the <span class="nolink">Center</span> and <span class="nolink">Bottom center</span> buttons, dragging with the <a class="term" href="#tools-pivot">pivot tool</a>) also changes that layer's pivot (one undo step in that document). If the document isn't open, it opens in the Draw tab; saving it is up to you.</li>
+<li>Layers are found by name, so renaming a layer in Draw breaks the link. Objects added from image files (PNG, GIF and so on) aren't linked.</li>
 </ul>
 
 <h3 id="animation-hierarchy">Object hierarchy</h3>
-<p>The <strong><span class="nolink">Objects</span></strong> list shows the objects on the stage like Unity's Hierarchy window. Use it to select objects, change parents and order, and show or hide them. Objects are selected only in this list (clicking the stage doesn't select another object).</p>
-<figure class="shot"><img src="../assets/guide/animation-hierarchy.png" alt="Object list: Legs, Body and Head (hidden, crossed-out eye) under Character and Weapon (selected) under Gear joined by tree lines, an orange color strip on the left of the rows, Add image, Duplicate, Up, Down and Delete buttons above, and Weapon's right-click menu with Create empty, Rename, Duplicate, Unparent and Delete" width="699" height="333" loading="lazy"><figcaption>① Row buttons · ② Same-file color strip · ③ Object without a picture · ④ Fold arrow · ⑤ Eye of a hidden object · ⑥ Selected row</figcaption></figure>
+<p>The <strong><span class="nolink">Objects</span></strong> list shows the objects on the stage like Unity's Hierarchy window. Use it to select objects, change parents and order, turn them on and off, and dress them in <a class="term" href="#parts-skins">skins</a>. Objects are selected only in this list (clicking the stage doesn't select another object).</p>
+<figure class="shot"><img src="../assets/guide/animation-hierarchy.png" alt="Object list: an on/off check box at the front of each row, Legs, Body and Head (off: empty check box and dimmed name) under Character and Weapon (selected) under Gear joined by tree lines, an orange color strip on the left of the rows, knight and Sword skin chips at the right end, Add image, Duplicate, Up, Down and Delete buttons above, and Weapon's right-click menu with Create empty, Rename, Edit in Draw, Cut, Copy, Paste, Duplicate, Unparent and Delete" width="694" height="453" loading="lazy"><figcaption>① Row buttons · ② Same-file color strip · ③ Object without an image · ④ Expand arrow · ⑤ On/off check box · ⑥ Selected row · ⑦ Skin chip</figcaption></figure>
 <ul class="marks">
-<li>① Duplicate (<kbd>Ctrl</kbd>+<kbd>D</kbd>) · Up · Down (change the order among siblings) · Delete. When you delete an object, its children move under its parent.</li>
+<li>① Duplicate (<kbd>Ctrl</kbd>+<kbd>D</kbd>) · Up · Down (change the order among siblings) · Delete. Deleting removes every selected object together with its descendants.</li>
 <li>② When several objects came from one file or document (a Chickxel document with several <a class="term" href="#screen-timeline">layers</a>), their rows start with the same color strip for that file. No strip means a single-layer file or image, or an object you made yourself. The strips are kept when you save.</li>
 <li>③ A box icon marks an object without a picture (a group layer or an empty object). Use it as a handle to move and turn its children together; only its <a class="term" href="#tools-pivot">pivot</a> shows on the stage.</li>
 <li>④ The arrow folds and unfolds the children. Folding also hides the descendants in the <span class="nolink">timeline</span>.</li>
-<li>⑤ The eye on the left = visibility. Hidden objects always show a crossed-out eye; otherwise the eye appears only on the row under the mouse. Click it to show or hide.</li>
-<li>⑥ The selected row is dark blue. Double-click a row to edit its name in the inspector's name box.</li>
+<li>⑤ The check box at the front of a row = on/off (like a Unity GameObject's check box). Turning it off hides the object and its children, and objects that are off or under a parent that is off show a dimmed name. Changing it keys the on/off state at the current <a class="term" href="#screen-timeline">frame</a> (and, for a first key on a frame other than 0, also a key with the previous value at frame 0). Clicking it on one of several selected objects changes all of them. The <strong><span class="nolink">Visible</span></strong> check box in the inspector does the same.</li>
+<li>⑥ Selected rows are dark blue (all of them when several are selected). Double-click a row and release to edit its name in the inspector's name box.</li>
+<li>⑦ An object with two or more skins shows the name of the skin it's wearing as a chip at the right end of its row. Click it to open the skin menu (see “<a class="term" href="#parts-timeline">Skin chip</a>” below).</li>
 </ul>
 <h4>Order and parents</h4>
 <p>Children are indented under their parent and joined by tree lines, and they move and turn with the parent. Top to bottom in the list is the drawing order: rows further down are drawn in front. When depth Z differs, depth comes first.</p>
 <p>Rows of objects added from <a class="term" href="#model-layer">3D object layers</a> have a light purple background (see <a href="#animation-3d">3D objects</a>).</p>
+<h4>Selecting several objects</h4>
+<p><kbd>Ctrl</kbd>+click adds or removes one object at a time, and <kbd>Shift</kbd>+click selects the range from the row clicked before to the row you click. The inspector and stage show the object you clicked last. With several selected, Delete, Duplicate, Copy, the on/off check box and the skin chip apply to all of them.</p>
 <h4>Dragging rows</h4>
-<p>Drag a row onto another row to make it that object's child, between rows to move it there, or onto empty space to move it to the top level. The object stays where it is on screen even when its parent changes (its position values are converted to the new parent). The same holds when you change the parent in the inspector.</p>
+<p>Drag a row onto another row to make it that object's child, between rows to move it there, or onto empty space to move it to the top level. With several selected, dragging moves them together, and children under a selected parent follow it. Pressing and releasing one row without dragging while several are selected selects just that row. Pressing again right after selecting and dragging still drags (double-clicking and releasing without moving renames). The object stays where it is on screen even when its parent changes (its position values are converted to the new parent). The same holds when you change the parent in the inspector.</p>
+<h4>Skin chip</h4>
+<figure class="shot"><img src="../assets/guide/animation-hierarchy-2.png" alt="Menu opened from the knight skin chip on the Body row: picture cards for the Default, knight (worn) and zombie skins, with Show as previews checked" width="444" height="252" loading="lazy"><figcaption>⑧ Skin chip menu (previews)</figcaption></figure>
+<ul class="marks">
+<li>⑧ Clicking ⑦ opens the same menu as the skin chip on a <a class="term" href="#screen-timeline">timeline</a> layer. Pick a skin in the list to dress the object in it; turn on “Show as previews” at the bottom to see each skin as a card with its picture at the current frame (the same setting as in the timeline). There's no <a class="term" href="#parts-skin-manager">skin settings window</a> item (animation objects hold copies of the document's skins).</li>
+</ul>
+<p>Picking from one of several selected objects dresses every selected object that has a skin with the same name. A skin isn't a key but an object setting, so it's the same in every animation; it can be undone and is saved in the animation file. Picture-file and game engine exports and rendering use the worn skin.</p>
 <h4>Right-click menu</h4>
-<p>Right-click a row for <strong><span class="nolink">Create empty</span></strong> (as a child of that row) · <strong><span class="nolink">Rename</span></strong> · Duplicate · <strong><span class="nolink">Unparent</span></strong> · Delete. Right-click empty space to create an empty object at the top level.</p>
+<p>Right-clicking a row selects it and shows <strong><span class="nolink">Create empty</span></strong> (as a child of that row) · <strong><span class="nolink">Rename</span></strong> · <strong><span class="nolink">Edit in Draw</span></strong> · Cut · Copy · Paste · Duplicate · <strong><span class="nolink">Unparent</span></strong> · Delete. Right-click empty space to create an empty object at the top level or to paste.</p>
+<h4>Copy and paste</h4>
+<p>In the object list or on the stage, <kbd>Ctrl</kbd>+<kbd>C</kbd> (copy), <kbd>Ctrl</kbd>+<kbd>X</kbd> (cut) and <kbd>Ctrl</kbd>+<kbd>V</kbd> (paste) work on the selected objects with their children. Pasting makes new objects (the top ones go under their original parent if it's in this scene, and a number is added when a name is taken), places them after the selected object's descendants and selects them. Only the current animation's keys come along. The clipboard is inside the app, so you can also paste into another animation file (tab). Duplicate (<kbd>Ctrl</kbd>+<kbd>D</kbd>) also includes children and duplicates several objects at once.</p>
+<p>If keys are selected in the timeline, these shortcuts work on the keys instead (see <a href="#animation-timeline">Animation timeline</a>). When a <span class="nolink">text box</span> has focus, these copy and paste its text instead. While you're in the <a class="term" href="#animation">Animation tab</a> only this tab's shortcuts apply, so they don't mix with copy and paste on the drawing screen.</p>
+<h4><span class="nolink">Edit in Draw</span></h4>
+<p><strong><span class="nolink">Edit in Draw</span></strong> on the right-click menu opens the object's source on the drawing screen. If it came from a file, that file opens (or its tab, if already open); if it came from an open document, that document's tab comes up; either way the layer with the same name is selected (for an object without an image, the group layer it came from). If the file was deleted, the document closed, or there's no source, the object's picture opens as a new <a class="term" href="#screen-tabs">document tab</a>, and an object with no picture opens a new empty 32×32 picture. For objects added from a document, picture and pivot edits made in Draw come in when you return to the Animation tab (see <a href="#animation-add">Staying linked to the source document</a>); otherwise add the object again to update it.</p>
 
 <h3 id="animation-keys">Keys and the inspector</h3>
 <p>The inspector on the right shows and edits the selected object's values. Changing a value makes a keyframe (key) at the current <a class="term" href="#screen-timeline">frame</a>, and the motion between keys is filled in automatically.</p>
-<figure class="shot"><img src="../assets/guide/animation-keys.png" alt="Weapon's inspector: the Object box (name, parent Gear, visible); the position, rotation, and scale and opacity boxes, each with a Local button at the top and rows with a value and a diamond key button; a filled diamond on rotation Z; the Animation box (Play, At the end, Speed); and the pivot and image box with X/Y and Center and Bottom center buttons" width="324" height="840" loading="lazy"><figcaption>① Key diamond · ② Local/Global · ③ Parent · ④ Pivot buttons</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/animation-keys.png" alt="Weapon's inspector: the Object box (name, parent Gear, visible); the position, rotation, and scale and opacity boxes, each with a Local button at the top and rows with a value and a diamond key button; a filled diamond on rotation Z; the Animation box (Play, At the end, Speed); and the pivot and image box with X/Y and Center and Bottom center buttons" width="324" height="870" loading="lazy"><figcaption>① Key diamond · ② Local/Global · ③ Parent · ④ Pivot buttons</figcaption></figure>
 <h4>Animated values</h4>
 <div class="table-wrap"><table>
 <thead><tr><th>Value</th><th>Meaning</th></tr></thead>
@@ -4969,6 +5023,7 @@
 <tr><td class="nolink">Rotation X · Y · Z</td><td>Angle around the pivot (degrees). Z turns within the screen; X and Y tilt forward or sideways. Objects from 3D <a class="term" href="#screen-timeline">layers</a> turn the model instead of tilting the picture (see <a href="#animation-3d">3D objects</a>).</td></tr>
 <tr><td class="nolink">Scale X · Scale Y</td><td>Horizontal and vertical scale around the pivot (1 = original size, negative flips)</td></tr>
 <tr><td class="nolink">Opacity</td><td>0–100%; multiplied by the parent's opacity.</td></tr>
+<tr><td class="nolink">Visible</td><td>On or off (the same as the <a href="#animation-hierarchy">check box in the object list</a>; off hides the children too). It switches exactly at the key, whatever the ease.</td></tr>
 </tbody>
 </table></div>
 <p>With a perspective camera in the scene settings, larger Z looks bigger and X/Y rotation gets perspective. With perspective off, Z only decides the drawing order (see <a href="#animation-export">Scene settings</a>). New scenes start with perspective off.</p>
@@ -4978,7 +5033,7 @@
 <ul class="marks">
 <li>① The diamond next to a value is its key button: filled blue = there's a key at the current frame, blue outline = keys only at other frames, dim outline = no keys. Click it to add a key with the current value at this frame, or to remove the key that's there.</li>
 </ul>
-<p>Press <kbd>K</kbd> to key every value of the selected object at the current frame.</p>
+<p>Press <kbd>K</kbd> to key every value of the selected object at the current frame (visibility only if it already has on/off keys).</p>
 <h4>Local and global values</h4>
 <ul class="marks">
 <li>② <strong><span class="nolink">Local</span></strong> · <strong><span class="nolink">Global</span></strong>: the button at the top of the <strong><span class="nolink">Position</span></strong>, <strong><span class="nolink">Rotation</span></strong> and <strong><span class="nolink">Scale and opacity</span></strong> groups switches which values that group's number boxes show and edit. Its icon matches the stage's <a href="#animation-stage">handle space</a> button (box = local, globe = global). Each group keeps its own choice, even after the app restarts.</li>
@@ -4990,11 +5045,11 @@
 <li>③ <strong><span class="nolink">Parent</span></strong>: attach the object to another one to make position, rotation and scale relative to that parent (position 0, 0 = the parent's pivot), like attaching an arm to a body. An object's own descendants can't be its parent, and changing the parent keeps it where it is on screen.</li>
 <li>④ <strong><span class="nolink">Pivot and image</span></strong>: the pivot is the center of rotation and scaling and the point the position refers to (image pixel coordinates, top left = 0, 0). Type X and Y or use the <strong><span class="nolink">Center</span></strong> and <strong><span class="nolink">Bottom center</span></strong> buttons. The pivot has no keys, so it's the same at every frame. The picture size and frame count are shown below.</li>
 </ul>
-<p>In the <strong><span class="nolink">Object</span></strong> box at the top you rename the object and toggle <strong><span class="nolink">Visible</span></strong>. With no object selected these boxes are hidden and the scene settings come first.</p>
+<p>In the <strong><span class="nolink">Object</span></strong> box at the top you rename the object and toggle <strong><span class="nolink">Visible</span></strong> (the same as the <a href="#animation-hierarchy">check box in the object list</a>; it keys the current frame). With no object selected these boxes are hidden and the scene settings come first.</p>
 
 <h3 id="animation-clip">Image animation</h3>
 <p>Use this when an object made from a picture with several <a class="term" href="#screen-timeline">frames</a> (a multi-frame Chickxel document, an animated GIF and so on) should play something specific from a given frame. For example, loop a walk <a class="term" href="#screen-tags">tag</a> at first, then stand still on one frame from frame 12. Select such an object and the <strong><span class="nolink">Animation</span></strong> group appears in the inspector below <strong><span class="nolink">Scale and opacity</span></strong>.</p>
-<figure class="shot"><img src="../assets/guide/animation-clip.png" alt="The Animation box in the inspector with Head selected: Play set to Tag with the key button, Tag idle, At the end Ping-pong, Speed 2×" width="320" height="153" loading="lazy"><figcaption>① Play · ② Key button · ③ Tag · ④ At the end · ⑤ Speed</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/animation-clip.png" alt="The Animation box in the inspector with Head selected: Play set to Tag with the key button, Tag idle, At the end Ping-pong, Speed 2×" width="320" height="154" loading="lazy"><figcaption>① Play · ② Key button · ③ Tag · ④ At the end · ⑤ Speed</figcaption></figure>
 <ul class="marks">
 <li>① <strong><span class="nolink">Play</span></strong>: choose what plays from the current frame: <span class="nolink">All frames</span> · <span class="nolink">Tag</span> (one tag) · <span class="nolink">One frame</span> (holds that frame) · <span class="nolink">Range</span> (frames you set).</li>
 <li>② Key button (diamond): removes the animation key at the current frame if there is one; otherwise adds a key with what is playing now. The <a class="term" href="#screen-common-controls">info badge</a> next to it explains the box.</li>
@@ -5004,10 +5059,11 @@
 </ul>
 <p>When ① is <span class="nolink">One frame</span>, enter the frame to hold in <strong><span class="nolink">Frame</span></strong>; for <span class="nolink">Range</span>, enter the first and last frames in <strong><span class="nolink">Frame</span></strong> and <strong><span class="nolink">To</span></strong> (counting from 1). ④ and ⑤ are hidden for <span class="nolink">One frame</span>.</p>
 <h4>Animation keys</h4>
-<p>Changing a value in this box adds an animation key (orange) at the current frame. If the first key goes on a frame other than 0, an <span class="nolink">All frames</span> key is added at frame 0 first.</p>
-<p>At each key the chosen frames start over from the beginning and keep playing until the next animation key. Without animation keys, all frames loop in step with the scene time.</p>
+<p>Changing a value in this box adds an animation key (orange) at the current frame. If the first key goes on a frame other than 0, a key with the default (what played without keys) is added at frame 0 first.</p>
+<p>At each key the chosen frames start over from the beginning and keep playing until the next animation key. Without animation keys the default loops in step with the scene time. The default is the first tag if the object came from a document (<a class="term" href="#screen-timeline">layer</a>) with tags, otherwise all frames, and without keys this box shows it.</p>
+<p>When you delete all animation keys, the playback settings shown at that frame when you deleted them (tag, single frame, range, at the end, speed) stay as the default without keys (just as deleting all position keys leaves the object where it was). The default is saved in the animation file.</p>
 <h4>The Animation row</h4>
-<figure class="shot"><img src="../assets/guide/animation-clip-2.png" alt="Timeline: under Head's value rows, the Animation row shows orange bars labeled “All frames” from frame 0, “Frame 3” from frame 4, “idle · Ping-pong · 2×” from frame 9 and “2–4” from frame 19; Head's object row has orange cells at frames 4, 9 and 19" width="741" height="230" loading="lazy"><figcaption>⑥ Animation row · ⑦ Animation key cells</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/animation-clip-2.png" alt="Timeline: under Head's value rows, the Animation row shows orange bars labeled “All frames” from frame 0, “Frame 3” from frame 4, “idle · Ping-pong · 2×” from frame 9 and “2–4” from frame 19; Head's object row has orange cells at frames 4, 9 and 19" width="994" height="280" loading="lazy"><figcaption>⑥ Animation row · ⑦ Animation key cells</figcaption></figure>
 <ul class="marks">
 <li>⑥ Expand an object to see the <strong><span class="nolink">Animation</span></strong> row under its value rows. From each key to the next (the last key until it has played once), an orange bar shows the name of what plays (for example “walk · <a class="term" href="#screen-tags">Ping-pong</a> · 2×”, “Frame 5”, “2–5”).</li>
 <li>⑦ In the object row, cells with an animation key have an orange background (visible even when a value key shares the frame). If the only key on that frame is an animation key, the diamond is orange too.</li>
@@ -5045,7 +5101,7 @@
 <li>⑤ Handle space (<kbd>X</kbd>): switches whether the handles follow the scene's axes or the object's (see “Handle space” below).</li>
 </ul>
 <p>When the mouse is over a handle (and while dragging it), that part turns yellow and the cursor becomes a hand (a four-way arrow over the center square). The handle colors, size and yellow highlight are the same as for the <a class="term" href="#tools-move">Move tool</a> and 3D tools on the drawing screen.</p>
-<figure class="shot"><img src="../assets/guide/animation-stage-2.png" alt="The stage with the rotate tool and Weapon selected: a blue ring with clock ticks around the sword's pivot and a white reference line from the pivot to the ring" width="417" height="489" loading="lazy"><figcaption>Rotate handle (local space)</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/animation-stage-2.png" alt="The stage with the rotate tool and Weapon selected: a blue ring with clock ticks around the sword's pivot and a white reference line from the pivot to the ring" width="417" height="485" loading="lazy"><figcaption>Rotate handle (local space)</figcaption></figure>
 <p>The rotate handle is a blue ring around the pivot, with a clock tick every 15° and a long tick every 45° (screen horizontal is 0°). A white reference line from the pivot to the ring points along the object's X axis; while you drag, the starting line stays faintly visible.</p>
 <h4>Handle space</h4>
 <p>Switch with button ⑤, like Unity's Global and Local. Globe = global (handles follow the scene's horizontal and vertical), box = local (handles turn with the rotation of the selected object and its parents). In local space the arrows move along the object's own axes, and the <kbd>Shift</kbd> single axis, pivot moves and scale handles use those axes too. The choice is remembered after restarting the app.</p>
@@ -5054,7 +5110,7 @@
 
 <h3 id="animation-snap">Snap</h3>
 <p>Use snap when you want position, rotation or scale to land on fixed steps while dragging on the stage. Like the grid button in the drawing screen's <a class="term" href="#screen-top-bar">top bar</a>, each snap button in the option bar above the scene is an on/off button with a settings arrow.</p>
-<figure class="shot"><img src="../assets/guide/animation-snap.png" alt="The option bar with Move snap and Rotation snap on and Scale snap off, and a popup under Move snap with a Step box set to 1.00" width="695" height="150" loading="lazy"><figcaption>① Snap buttons · ② Step arrow · ③ Step popup</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/animation-snap.png" alt="The option bar with Move snap and Rotation snap on and Scale snap off, and a popup under Move snap with a Step box set to 1.00" width="403" height="125" loading="lazy"><figcaption>① Snap buttons · ② Step arrow · ③ Step popup</figcaption></figure>
 <ul class="marks">
 <li>① <strong><span class="nolink">Move snap</span></strong> · <strong><span class="nolink">Rotation snap</span></strong> · <strong><span class="nolink">Scale snap</span></strong>: each click turns it on or off. Buttons that are on are blue.</li>
 <li>② The arrow at the button's lower right (or right-clicking the button) opens ③.</li>
@@ -5073,7 +5129,7 @@
 
 <h3 id="animation-backdrop">Backdrop</h3>
 <p>Use a backdrop to lay a reference picture, such as a background or floor, behind the scene to line up the motion. It's for viewing only and isn't included in the animation file, rendered images or engine exports.</p>
-<figure class="shot"><img src="../assets/guide/animation-backdrop.png" alt="A scene with a semi-transparent sky, hills and dirt backdrop behind it and the Backdrop popup: Choose picture… with meadow.png, Opacity 60, Size 1.00, Center position X 0 and Y 12, and a Remove backdrop button" width="741" height="539" loading="lazy"><figcaption>① Backdrop button · ② Backdrop popup</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/animation-backdrop.png" alt="A scene with a semi-transparent sky, hills and dirt backdrop behind it and the Backdrop popup: Choose picture… with meadow.png, Opacity 60, Size 1.00, Center position X 0 and Y 12, and a Remove backdrop button" width="976" height="572" loading="lazy"><figcaption>① Backdrop button · ② Backdrop popup</figcaption></figure>
 <ul class="marks">
 <li>① <strong><span class="nolink">Backdrop</span></strong> at the left end of the option bar: shows or hides the backdrop. The first time you turn it on, you pick a picture.</li>
 <li>② The settings popup, opened with the arrow on the button's right or by right-clicking it (table below).</li>
@@ -5095,7 +5151,7 @@
 
 <h3 id="animation-timeline">Animation timeline</h3>
 <p>The <span class="nolink">timeline</span> under the scene is a dope sheet that shows keys at their <a class="term" href="#screen-timeline">frames</a>. Use it to select keys, move them to other frames, delete them and choose how values change between keys.</p>
-<figure class="shot"><img src="../assets/guide/animation-timeline.png" alt="Timeline: name rows on the left for Character (Position X, Position Y), Head (Rotation Z), Gear and Weapon (Rotation Z); diamond keys on a 0–40 ruler on the right; a red vertical line at frame 10; Weapon's rotation Z keys at frames 8 and 16 selected in yellow; everything after frame 25 darker" width="741" height="230" loading="lazy"><figcaption>① Object row · ② Value row · ③ Selected keys · ④ Past the end</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/animation-timeline.png" alt="Timeline: name rows on the left for Character (Position X, Position Y), Head (Rotation Z), Gear and Weapon (Rotation Z); diamond keys on a 0–40 ruler on the right; a red vertical line at frame 10; Weapon's rotation Z keys at frames 8 and 16 selected in yellow; everything after frame 25 darker" width="994" height="280" loading="lazy"><figcaption>① Object row · ② Value row · ③ Selected keys · ④ Past the end</figcaption></figure>
 <p>Only objects with keys and the selected object are listed, plus their ancestors to keep the tree shape (objects without keys are left out).</p>
 <ul class="marks">
 <li>① Object row: gathers that object's keys as grey diamonds. Fold it with the arrow to hide its value rows and descendants (folds together with the hierarchy list).</li>
@@ -5117,7 +5173,7 @@
 </tbody>
 </table></div>
 <h4>Key eases</h4>
-<figure class="shot"><img src="../assets/guide/animation-timeline-2.png" alt="The right-click menu of the selected keys: Linear, Ease in, Ease out, Ease in and out, Step, Back in, Back out (marked with a dot), Elastic out and Bounce out, each with a curve picture, and Delete key below" width="741" height="284" loading="lazy"><figcaption>⑤ Key right-click menu</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/animation-timeline-2.png" alt="The right-click menu of the selected keys: Linear, Ease in, Ease out, Ease in and out, Step, Back in, Back out (marked with a dot), Elastic out and Bounce out, each with a curve picture, and Copy (Ctrl+C), Paste (Ctrl+V) and Delete key below" width="994" height="376" loading="lazy"><figcaption>⑤ Key right-click menu</figcaption></figure>
 <p>Right-click a key to open menu ⑤, with a curve picture for each shape, and set the ease of all selected keys or remove them with <strong><span class="nolink">Delete key</span></strong>. The shape chosen on a key applies to the stretch up to the next key.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Shape</th><th>Motion</th></tr></thead>
@@ -5134,12 +5190,15 @@
 </tbody>
 </table></div>
 <p>When position X and Y are both linear, the object moves along a straight line on the stage.</p>
+<h4>Copying and pasting keys</h4>
+<p>With keys selected, <kbd>Ctrl</kbd>+<kbd>C</kbd> copies, <kbd>Ctrl</kbd>+<kbd>X</kbd> cuts and <kbd>Ctrl</kbd>+<kbd>V</kbd> pastes starting at the current frame (Copy and Paste on the key right-click menu do the same). The earliest copied key lands on the current frame; spacing, values, eases and <a class="term" href="#animation-clip">image animation</a> stay the same, and keys already on those frames are replaced. Pasting is one undo step, and the pasted keys are selected.</p>
+<p>Keys copied from one object paste onto the selected object, so you can move a motion to another object. Keys copied from several objects paste onto their original objects (or objects with the same names). With no keys selected, <kbd>Ctrl</kbd>+<kbd>C</kbd> and <kbd>X</kbd> <a href="#animation-hierarchy">copy objects</a>, and clicking the hierarchy list releases the selected keys. <kbd>Ctrl</kbd>+<kbd>V</kbd> pastes whatever you copied last (keys or objects).</p>
 <h4>Right-clicking a name</h4>
 <p>Right-click a value name on the left for <strong><span class="nolink">Show graph</span></strong> · <strong><span class="nolink">Select all keys</span></strong> · deleting the key at the current frame (<strong>Delete key at frame N</strong>) · <strong><span class="nolink">Delete all keys</span></strong>. Right-clicking an object name applies to all of that object's values.</p>
 
 <h3 id="animation-graph">Graph view</h3>
 <p>Use the graph view to see and edit how values change over time as curves (like Unity's Curves). Open it with the graph button on the right of the playback bar or <strong><span class="nolink">Show graph</span></strong> when right-clicking a name. The dope sheet area turns into curves; the <a class="term" href="#screen-timeline">frame</a> ruler and current-frame line stay.</p>
-<figure class="shot"><img src="../assets/guide/animation-graph.png" alt="Graph view: on the left the name rows with Character Position X (red bar), Position Y (green bar) and Weapon Rotation Z (light blue bar); on the right red, green and light blue curves with diamond keys and 50, 0, −50 value labels; the graph button on in the playback bar" width="741" height="230" loading="lazy"><figcaption>① Graph view button · ② Value names · ③ Curves</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/animation-graph.png" alt="Graph view: on the left the name rows with Character Position X (red bar), Position Y (green bar) and Weapon Rotation Z (light blue bar); on the right red, green and light blue curves with diamond keys and 50, 0, −50 value labels; the graph button on in the playback bar" width="994" height="280" loading="lazy"><figcaption>① Graph view button · ② Value names · ③ Curves</figcaption></figure>
 <ul class="marks">
 <li>① Graph view button: click it again to go back to the dope sheet.</li>
 <li>② Click a value name to show only that value, <kbd>Ctrl</kbd>+click to add or remove it, or click an object name to show all of its values. Values on the graph get a bar in their curve color left of the name.</li>
@@ -5168,27 +5227,78 @@
 </table></div>
 
 <h3 id="animation-playback">Playback bar and length</h3>
-<p>Use the playback bar under the scene to play the animation, move between <a class="term" href="#screen-timeline">frames</a> and set the FPS. The animation's length isn't set by hand; it comes from the keys.</p>
-<figure class="shot"><img src="../assets/guide/animation-playback.png" alt="Playback bar: first, previous key, play, next key and last buttons, loop on, Smooth checked, frame box at 10, clock button, graph and left-right arrow buttons, and a popup above with Length 25 frames · 2.08 s, FPS 12 and Frame length 0.0833" width="733" height="154" loading="lazy"><figcaption>① First, previous key, play/pause, next key, last · ② Loop · ③ Smooth · ④ Frame · ⑤ Clock · ⑥ Graph view · ⑦ Widen timeline · ⑧ Clock popup</figcaption></figure>
+<p>Use the playback bar under the scene to choose which animation you're working on, play it, move between <a class="term" href="#screen-timeline">frames</a> and set the FPS. The animation's length isn't set by hand; it comes from the keys.</p>
+<figure class="shot"><img src="../assets/guide/animation-playback.png" alt="Playback bar: the animation box with attack chosen, new animation and menu buttons, first, previous key, play, next key and last buttons, loop on, Smooth checked, frame box at 10, clock button, graph, left-right arrow and pop-out buttons, and a popup above with Length 25 frames · 2.08 s, FPS 12 and Frame length 0.0833" width="986" height="161" loading="lazy"><figcaption>① Choose animation · ② New animation · ③ Animation menu · ④ First, previous key, play/pause, next key, last · ⑤ Loop · ⑥ Smooth · ⑦ Frame · ⑧ Clock · ⑨ Graph view · ⑩ Widen timeline · ⑪ Pop out · ⑫ Clock popup</figcaption></figure>
 <ul class="marks">
-<li>① First frame · previous key (<kbd>,</kbd>) · play/pause (<kbd>Space</kbd>) · next key (<kbd>.</kbd>) · last frame.</li>
-<li>② Loop: when on, playback starts over at the end.</li>
-<li>③ <strong><span class="nolink">Smooth</span></strong>: when on, playback also draws in-between frames so motion looks smooth even at a low FPS. It's for the preview only; rendered images and GIFs step frame by frame at the FPS, so turn it off to see exactly that result. The setting is remembered.</li>
-<li>④ <strong><span class="nolink">Frame</span></strong>: the current frame number. <kbd>←</kbd> and <kbd>→</kbd> step one frame, or 10 frames with <kbd>Shift</kbd>.</li>
-<li>⑤ Clock button: hover to see the length and FPS; click to open ⑧.</li>
-<li>⑥ Turns the <a href="#animation-graph">graph view</a> on and off.</li>
-<li>⑦ Widen <span class="nolink">timeline</span>: when on, the playback bar and <span class="nolink">timeline</span> smoothly spread from the middle column to under the side panels (import, objects and inspector) and span the whole window. Their height and the stage size stay the same; only the side panels get shorter. While widened, drag the divider above the <span class="nolink">timeline</span> to change its height. Click again to fold it back to the middle column. The setting is remembered after restarting the app.</li>
-<li>⑧ Clock popup: <strong><span class="nolink">Length</span></strong> (the <a class="term" href="#screen-common-controls">info box</a> explains the length), <strong><span class="nolink">FPS</span></strong> (right-click presets 8, 12, 15, 24, 30, 60) and <strong><span class="nolink">Frame length</span></strong> (seconds).</li>
+<li>① Choose animation: pick which of this file's animations (one per motion, such as walk or attack) to edit. The chosen one shows from its first frame; choosing isn't recorded in undo (see “Several animations” below).</li>
+<li>② New animation: asks for a name, then adds an animation with no keys and chooses it.</li>
+<li>③ Animation menu: <strong><span class="nolink">New animation</span></strong> · <strong><span class="nolink">Duplicate this animation</span></strong> · <strong><span class="nolink">Rename</span></strong> · <strong><span class="nolink">Loop in game engines</span></strong> (on/off) · <strong><span class="nolink">Move up (first = engine default)</span></strong> · <strong><span class="nolink">Move down</span></strong> · <strong><span class="nolink">Delete this animation</span></strong> (not possible when it's the only one). Duplicate makes a new animation with a copy of the current animation's keys.</li>
+<li>④ First frame · previous key (<kbd>,</kbd>) · play/pause (<kbd>Space</kbd>) · next key (<kbd>.</kbd>) · last frame.</li>
+<li>⑤ Loop: when on, playback starts over at the end.</li>
+<li>⑥ <strong><span class="nolink">Smooth</span></strong>: when on, playback also draws in-between frames so motion looks smooth even at a low FPS. It's for the preview only; rendered images and GIFs step frame by frame at the FPS, so turn it off to see exactly that result. The setting is remembered.</li>
+<li>⑦ <strong><span class="nolink">Frame</span></strong>: the current frame number. <kbd>←</kbd> and <kbd>→</kbd> step one frame, or 10 frames with <kbd>Shift</kbd>.</li>
+<li>⑧ Clock button: hover to see the length and FPS; click to open ⑫.</li>
+<li>⑨ Turns the <a href="#animation-graph">graph view</a> on and off.</li>
+<li>⑩ Widen <span class="nolink">timeline</span>: when on, the playback bar and <span class="nolink">timeline</span> smoothly spread from the middle column to under the side panels (import, objects and inspector) and span the whole window. Their height and the stage size stay the same; only the side panels get shorter. While widened, drag the divider above the <span class="nolink">timeline</span> to change its height. Click again to fold it back to the middle column. The setting is remembered after restarting the app.</li>
+<li>⑪ Pop out: moves the playback bar and <span class="nolink">timeline</span> into their own window (titled “<span class="nolink">Animation timeline</span>”) so you can see them larger, and the stage takes the whole middle column. Close the window or click the button again to put them back (in the widened place if widening is on). While popped out, ⑩ is dimmed and off, and the animation shortcuts still work inside the window. Switching to another <a class="term" href="#screen-workspaces">workspace tab</a> hides the window, and it comes back when you return.</li>
+<li>⑫ Clock popup: <strong><span class="nolink">Length</span></strong> (the <a class="term" href="#screen-common-controls">info box</a> explains the length), <strong><span class="nolink">FPS</span></strong> (right-click presets 8, 12, 15, 24, 30, 60) and <strong><span class="nolink">Frame length</span></strong> (seconds).</li>
 </ul>
+<h4>Several animations</h4>
+<p>One file can hold several animation clips such as walk and attack (like Unity animation clips). Objects, hierarchy, pivots, defaults and <a class="term" href="#parts-skins">skins</a> are shared by every animation; only keys and <a href="#animation-effects">animation effects</a> are separate per animation. Each animation's length also comes from its own keys. Adding, deleting, renaming, reordering and changing the loop setting can be undone.</p>
+<p>Exporting to a game engine turns each animation into a clip (an animation in Godot's AnimationPlayer), and the first one in the list plays by default. Picture-file export writes one file per animation, and rendering draws only the chosen animation (see <a href="#animation-export">Exporting and scene settings</a>).</p>
 <h4>Frame length in seconds</h4>
 <p>Type how long one frame shows, in seconds, and it's turned into the nearest whole FPS (0.04 s = 25, 0.1 s = 10). The box then shows that FPS's actual frame length (0.035 → 29 FPS → 0.0345). Changing the FPS updates this box too. Right-click it for 0.125, 0.0833, 0.0667, 0.0417, 0.0333 and 0.0167 s (= 8, 12, 15, 24, 30 and 60 FPS).</p>
 <h4>Animation length</h4>
-<p>The length isn't set by hand (like a Unity clip). The animation runs up to the frame after the last key, shown as “25 frames · 2.08 s”, and playback, looping, rendering and engine export use that range. Without keys it's one loop of the animated pictures.</p>
+<p>The length isn't set by hand (like a Unity clip). The chosen animation runs up to the frame after its last key, shown as “25 frames · 2.08 s”, and playback, looping, rendering and export use that range. Without keys it's one loop of the animated pictures.</p>
 <p>Move past the end and change a value to add a key and make it longer; delete the last key or move it earlier to make it shorter.</p>
 
+<h3 id="animation-effects">Animation effects</h3>
+<p>Use these to add effects that come from motion to an object, such as the slash trail of a swung sword. The feature is still being refined, so the effects pane title and the <span class="nolink">effect box</span> in the inspector have “(beta)” after their names. For now there is one effect, <span class="nolink">Slash trail</span>.</p>
+<figure class="shot"><img src="../assets/guide/animation-effects.png" alt="Animation tab: on the left the Animation effects (beta) pane with Slash trail and its preview, the effects button on the toolbar turned on, an orange crescent trail on the stage where the sword tip swept, a Slash trail row under Weapon in the timeline with a purple band over frames 8–15 and a faint tail, and at the top of the inspector the Effect (beta) box (On, Frames 8–15, Color, Edge color, Trail length, Band start, Paint in picture pixels, Dither the old part, In front of the object, Delete effect)" width="1600" height="932" loading="lazy"><figcaption>① Effects button · ② Animation effects pane · ③ Effect band row · ④ Trail on the stage · ⑤ Effect settings</figcaption></figure>
+<ul class="marks">
+<li>① Effects button (below the files button on the <a class="term" href="#screen-toolbar">toolbar</a>, with the same icon as the drawing screen's effect list button): turns ② on and off in the far-left pane. It's separate from the import pane; with both on, the pane splits into files on top and effects below.</li>
+<li>② <span class="nolink">Animation effects</span> (beta) pane: each effect shows a moving preview of a sword swing, its name and a description; find effects with the search box at the top. Drag them from here to add them (see “Adding” below).</li>
+<li>③ Effect band row: in the <a class="term" href="#screen-timeline">timeline</a>, a row with a sparkle icon and the effect's name below the object's value rows. The purple band = <a class="term" href="#screen-timeline">frames</a> where the effect is on, the faint tail after it = frames where the trail fades out; the selected effect has a yellow outline.</li>
+<li>④ Stage: the trail shows where the weapon tip has swept up to the current frame. Playback, rendering and picture-file export show it the same way.</li>
+<li>⑤ <span class="nolink">Effect</span> (beta) box: select an effect (click its band or row name) and its settings appear at the top of the inspector (table below). The top line shows the effect and object names and an <a class="term" href="#screen-common-controls">info badge</a>.</li>
+</ul>
+<h4>Adding</h4>
+<p>Drag an effect from the ② list onto an object row, value row or effect band row in the timeline to add it from the frame where you drop it, or onto an object on the stage to add it from the current frame; either way it's 4 frames long. Double-click an effect to add it to the selected object at the current frame. The added effect is selected and its settings show in ⑤.</p>
+<h4>Editing the band</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Action</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Drag the band</td><td>Selects the effect and moves it to other frames.</td></tr>
+<tr><td>Drag an end of the band</td><td>Lengthens or shortens the frames where the effect is on.</td></tr>
+<tr><td>Right-click the band or row name</td><td>The <strong><span class="nolink">Delete effect</span></strong> menu</td></tr>
+<tr><td><kbd>Delete</kbd></td><td>Deletes the selected effect (selected keys go first if there are any).</td></tr>
+</tbody>
+</table></div>
+<h4>Effect settings</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Item</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td class="nolink">On</td><td>Turn off to leave the effect out for now without deleting it (the band turns faint).</td></tr>
+<tr><td class="nolink">Frames</td><td>The frames where the effect is on (first–last), the same as the timeline band.</td></tr>
+<tr><td class="nolink">Color</td><td>The band color. As with Draw effect colors, pick a solid color or a gradient. A gradient runs from the head of the trail (0, where the blade is now) to its tail (1, the oldest part); if the gradient shape is one color changing over time, the color changes from when the effect turns on until the trail fades.</td></tr>
+<tr><td class="nolink">Edge color</td><td>The color of the bright rim on the outer edge of the trail (separate from the band color).</td></tr>
+<tr><td class="nolink">Trail length</td><td>How long the trail stays (frames).</td></tr>
+<tr><td class="nolink">Band start</td><td>Where the band starts between the <a class="term" href="#tools-pivot">pivot</a> and the weapon tip (%); a larger value gives a thin band near the tip only.</td></tr>
+<tr><td class="nolink">Paint in picture pixels</td><td>When on, paints on the picture-<a class="term" href="#screen-top-bar-view">pixel grid</a> (see “How it's drawn” below).</td></tr>
+<tr><td class="nolink">Dither the old part</td><td>Draws the faintest part of the trail on every other pixel in a checkerboard so it seems to fade away. Only available when painting in picture pixels.</td></tr>
+<tr><td class="nolink">In front of the object</td><td>When on, the trail is drawn in front of the object's picture; when off, behind it (behind the blade).</td></tr>
+<tr><td class="nolink">Delete effect</td><td>Deletes the selected effect.</td></tr>
+</tbody>
+</table></div>
+<h4>Slash trail and how it's drawn</h4>
+<p><span class="nolink">Slash trail</span> takes the pixel farthest from the pivot in the object's picture as the weapon tip and paints where that tip and an inner point (the band start) have passed. The newest part uses the edge color, and older parts thin out and fade. Add it to an object whose pivot is on the handle side, like a sword.</p>
+<p>By default it's drawn smoothly at screen resolution (bright and solid at the outer edge, see-through inside, fainter as it gets older). Turn on <span class="nolink">Paint in picture pixels</span> to gather the same smooth look into the picture-pixel grid: it's painted in three colors (edge color, a bright color, band color) by apparent brightness and three levels of see-through (35, 65, 100%), and stray single pixels are removed.</p>
+<h4>Saving and exporting</h4>
+<p>Effects belong to each animation (attack, walk and so on) separately and are saved in the animation file. They're included in GIF, APNG, MP4 and PNG-per-frame export and in rendering, and left out of Unity and Godot export.</p>
+
 <h3 id="animation-export">Exporting and scene settings</h3>
-<p>Use these to export the finished animation as game engine files or render it to <a class="term" href="#screen-timeline">frames</a>. The game engine export buttons sit at the right of the bottom button row; rendering sits at the bottom of the inspector (at the top when no object is selected), together with the scene settings.</p>
-<figure class="shot"><img src="../assets/guide/animation-export.png" alt="The inspector with no object selected and the right end of the bottom button row: the Scene box (pixels per unit 16, background none, camera Perspective off with a dimmed distance of 400), the Render to image box (scale 1, Smooth edges off, a note about 25 frames at 12 fps, and Open as new tab) and the To Unity… and To Godot… buttons in the button row" width="322" height="516" loading="lazy"><figcaption>① Scene · ② Export to game engine (right of the button row) · ③ Render to image</figcaption></figure>
+<p>Use these to export the finished animation as picture files such as GIF, APNG and MP4 or as game engine files, or to render it to <a class="term" href="#screen-timeline">frames</a>. File export happens in the window opened with <strong><span class="nolink">Export…</span></strong> (<kbd>Ctrl</kbd>+<kbd>E</kbd>) at the right of the bottom button row; rendering sits at the bottom of the inspector (at the top when no object is selected), together with the scene settings.</p>
+<figure class="shot"><img src="../assets/guide/animation-export.png" alt="The inspector with no object selected and the right end of the bottom button row: the Scene box (pixels per unit 16, background none, camera Perspective off with a dimmed distance of 400), the Render to image box (scale 1, Smooth edges off, a note about 25 frames at 12 fps, and Open as new tab) and the Export… button in the button row" width="320" height="514" loading="lazy"><figcaption>① Scene · ② Export button (right of the button row) · ③ Render to image</figcaption></figure>
 <h4>Scene settings</h4>
 <ul class="marks">
 <li>① <strong><span class="nolink">Scene</span></strong>: settings for the whole scene.</li>
@@ -5201,34 +5311,58 @@
 <tr><td class="nolink">Camera</td><td>With <strong><span class="nolink">Perspective</span></strong> on, nearer objects (larger Z) look bigger and X/Y rotation gets perspective. The box next to it is the camera distance (image pixels): smaller means stronger perspective, and objects with Z beyond it (behind the camera) aren't drawn. Turned off, Z only decides the drawing order. New scenes start with it off.</td></tr>
 </tbody>
 </table></div>
-<h4>Exporting to a game engine</h4>
+<h4>The export window</h4>
 <ul class="marks">
-<li>② <strong><span class="nolink">To Unity…</span></strong> · <strong><span class="nolink">To Godot…</span></strong>: at the right of the bottom button row, and the main use of this tab. Hover over a button for a tooltip on what it creates. Pick a folder (such as an art folder inside the engine project) and the files are made there. If files already exist you're asked whether to overwrite them, and Unity <code>.meta</code> guids are kept so links inside the engine don't break.</li>
+<li>② <strong><span class="nolink">Export…</span></strong> (<kbd>Ctrl</kbd>+<kbd>E</kbd>): at the right of the bottom button row, and the main use of this tab. It opens a window laid out like the drawing screen's export window (picture below).</li>
 </ul>
+<figure class="shot"><img src="../assets/guide/animation-export-2.png" alt="Export animation window: in the export list on the left, a wolf.gif — GIF row (selected) with its save check box on and a wolf — Unity row; in the middle the Format box (GIF, Name wolf .gif, Folder, Change location…, the file to be made wolf@attack.gif) and the Animations box (All animations off, attack on, walk off); on the right the playback preview of the wolf-eared adventurer; the blue Export and Close buttons at the bottom" width="1180" height="672" loading="lazy"><figcaption>④ Export list · ⑤ Format · ⑥ Animations · ⑦ Preview · ⑧ Export</figcaption></figure>
+<ul class="marks">
+<li>④ <strong><span class="nolink">Export list</span></strong>: what this animation exports (saved in the animation file). Each row has a check box at the front (also make it when saving), its name and format, and a trash button (remove); <strong><span class="nolink">Add</span></strong> copies the selected row under another name. You can have several rows of the same format with different names or folders, and the first time you open the window a GIF row is created. Changes to the list can be undone.</li>
+<li>⑤ <strong><span class="nolink">Format</span></strong>: the selected row's format (table below), <strong><span class="nolink">Name</span></strong> (the start of the file name; the animation file's name at first), <strong><span class="nolink">Folder</span></strong> (next to the animation file at first; pick with <strong><span class="nolink">Change location…</span></strong>; stored relative to the animation file's folder), and below them the names of the files to be made.</li>
+<li>⑥ <strong><span class="nolink">Animations</span></strong>: <span class="nolink">All animations</span> (including ones added later), or turn it off and export only the checked ones. Game engine formats always export every animation as clips, so this box is hidden for them.</li>
+<li>⑦ Preview: plays the first animation the selected row exports.</li>
+<li>⑧ <strong><span class="nolink">Export</span></strong>: writes the selected row right away. Existing files are overwritten, and the window stays open with the written files listed at the bottom left (animations with nothing to draw or that are too large are skipped and reported). Close the window with Close.</li>
+</ul>
+<p>With the check box at the front of a row in ④ on, that row is made again every time you save the animation file (<kbd>Ctrl</kbd>+<kbd>S</kbd>), like a drawing document's export list. If it can't be written you're told, and the save still goes through.</p>
+<p>Picture files are made one per animation. With one animation the file is <code>hero.gif</code>; with several, @ and the animation name are added, as in <code>hero@attack.gif</code>, and when they sit next to the animation file the file list groups them under it. Size follows Scale and Smooth edges under rendering, and looping follows “Loop in game engines” in the animation menu.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Format</th><th>What it makes</th></tr></thead>
+<tbody>
+<tr><td class="nolink">GIF</td><td>One animated GIF per animation</td></tr>
+<tr><td class="nolink">APNG (animated PNG)</td><td>One <a class="term" href="#screen-gif">animated PNG</a> per animation</td></tr>
+<tr><td class="nolink">PNG per frame (folder)</td><td>One folder of per-frame PNGs per animation</td></tr>
+<tr><td class="nolink">MP4 video</td><td>One MP4 video per animation. Needs <a class="term" href="#files-open-media">ffmpeg</a> (set its path in Preferences or install it). Transparent areas are filled with the scene background color (white if none), and the picture is scaled up by a whole number with crisp pixels until the short side reaches 256 pixels.</td></tr>
+<tr><td class="nolink">Unity (prefab and animation clips) · Godot 4 (scene and AnimationPlayer)</td><td>The object tree and every animation (see “Exporting to a game engine” below)</td></tr>
+</tbody>
+</table></div>
+<h4>Exporting to a game engine</h4>
+<p>Choose Unity or Godot 4 in ⑤ to make files for the object tree as is in the chosen folder (such as an art folder inside the engine project). The window lists the files to be made (png, prefab, anim, controller and so on); existing files are overwritten, but Unity <code>.meta</code> guids are kept so links inside the engine don't break.</p>
 <ul>
 <li>The object tree is kept as is (parents, children and drawing order).</li>
 <li>Every picture is trimmed of transparent margins, identical pictures are stored once, and all go into one atlas PNG.</li>
 <li>Keys are exported with their eases instead of being baked per frame. Only stretches with a shape the engine can't reproduce are expanded into a key per frame.</li>
 <li>A turning 3D object is exported baked into pictures drawn for every scene frame. If the object has children, it is split into a placement node, a picture node and a turning node so the children still turn with it in the engine (see <a href="#animation-3d">3D objects</a>).</li>
+<li>One clip per animation: with several animations, Unity gets one Animator Controller state per <code>{name}_{animation}.anim</code> (just <code>{name}.anim</code> with one animation), and Godot gets one animation per animation in its AnimationPlayer. The first animation in the list plays by default, and the prefab's or node's initial look is that animation's frame 0. Animations with “Loop in game engines” turned off don't loop.</li>
+<li>Turning objects on and off becomes an m_IsActive curve (GameObject active state) in Unity and a visible track in Godot. Objects are exported with the pictures of the <a class="term" href="#parts-skins">skins</a> they're wearing, and animation effects are left out.</li>
 </ul>
 <div class="table-wrap"><table>
 <thead><tr><th>Engine</th><th>Files created</th><th>Eases kept as is</th></tr></thead>
 <tbody>
-<tr><td>Unity</td><td>Atlas (sprites, pivots and pixels per unit in its <code>.meta</code>) · prefab (object tree, SpriteRenderer, Animator) · animation clip (<code>.anim</code>) · Animator Controller</td><td><span class="nolink">Linear</span> · <span class="nolink">Ease in</span> · <span class="nolink">Ease out</span> · <span class="nolink">Ease in and out</span> · <span class="nolink">Step (jump at the next key)</span> · <span class="nolink">Back in (pull back, then go)</span> · <span class="nolink">Back out (overshoot, then settle)</span></td></tr>
-<tr><td>Godot 4</td><td>Atlas · scene (<code>.tscn</code>: a Node2D/Sprite2D tree with an AnimationPlayer). Godot is 2D, so depth Z and X/Y rotation are dropped.</td><td><span class="nolink">Linear</span> · <span class="nolink">Ease in</span> · <span class="nolink">Ease out</span> · <span class="nolink">Ease in and out</span> · <span class="nolink">Step (jump at the next key)</span></td></tr>
+<tr><td>Unity</td><td>Atlas (sprites, pivots and pixels per unit in its <code>.meta</code>) · prefab (object tree, SpriteRenderer, Animator) · an <a class="term" href="#animation-playback">animation clip</a> (<code>.anim</code>) per animation · Animator Controller</td><td><span class="nolink">Linear</span> · <span class="nolink">Ease in</span> · <span class="nolink">Ease out</span> · <span class="nolink">Ease in and out</span> · <span class="nolink">Step (jump at the next key)</span> · <span class="nolink">Back in (pull back, then go)</span> · <span class="nolink">Back out (overshoot, then settle)</span></td></tr>
+<tr><td>Godot 4</td><td>Atlas · scene (<code>.tscn</code>: a Node2D/Sprite2D tree and an AnimationPlayer with one animation per animation). Godot is 2D, so depth Z and X/Y rotation are left out.</td><td><span class="nolink">Linear</span> · <span class="nolink">Ease in</span> · <span class="nolink">Ease out</span> · <span class="nolink">Ease in and out</span> · <span class="nolink">Step (jump at the next key)</span></td></tr>
 </tbody>
 </table></div>
 <p>Stretches with shapes not in the table (elastic and bounce, and for Godot also back in and back out) are expanded into per-frame keys, so the motion is the same. Engine units use <strong><span class="nolink">Pixels per unit</span></strong> from the scene settings.</p>
 <h4>Rendering to images</h4>
 <ul class="marks">
-<li>③ <strong><span class="nolink">Render to image</span></strong>: draws every frame of the animation as images. The box shows the frame count and FPS.</li>
+<li>③ <strong><span class="nolink">Render to image</span></strong>: draws every frame of the chosen animation as images (with several animations, the new tab's name includes the animation name). The box shows the frame count and FPS.</li>
 </ul>
 <div class="table-wrap"><table>
 <thead><tr><th>Item</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td class="nolink">Scale</td><td>How many pixels one image pixel becomes (1 in new scenes). Bigger keeps rotated pixels smoother; at 1, rotated pixels snap back to the <a class="term" href="#screen-top-bar-view">pixel grid</a>.</td></tr>
 <tr><td class="nolink">Smooth edges</td><td>Samples each pixel 3×3 and averages it to smooth the edges of rotated pictures. Off = crisp, with no semi-transparency. Off in new scenes.</td></tr>
-<tr><td class="nolink">Open as new tab</td><td>Renders every frame (with a progress window), opens them as a new <a class="term" href="#screen-tabs">document tab</a> and switches to the drawing screen. Export GIFs, PNGs or sprite sheets <a href="#export">from that document</a>.</td></tr>
+<tr><td class="nolink">Open as new tab</td><td>Renders every frame (with a progress window), opens them as a new <a class="term" href="#screen-tabs">document tab</a> and switches to the drawing screen. You can edit that document and <a href="#export">export</a> it (if you only need an animated picture file, the export window above is quicker).</td></tr>
 </tbody>
 </table></div>
 <p>Pictures that aren't rotated are aligned to the image pixel grid, so they don't blur or grow by one pixel when they sit at a half-pixel position. The stage preview still shows them exactly where they are.</p>
@@ -5356,8 +5490,8 @@
 <figure class="shot"><img src="../assets/guide/model-import-3.png" alt="The bottom button row of the '3D model' tab, with Save as 3D file, Add as 3D layer, Add as pixels and Convert to 2D pixels (beta) marked 19 to 22" width="625" height="48" loading="lazy"><figcaption>⑲ Save as 3D file… · ⑳ Add as 3D layer · ㉑ Add as pixels · ㉒ Convert to 2D pixels (beta)</figcaption></figure>
 <ul class="marks">
 <li>⑲ Saves the current model as a GLB file. A GLB you opened is copied as is; other formats and <a class="term" href="#model-pixel3d">Pixel to 3D</a> models are converted to GLB with their mesh, materials and textures (skeleton and animations are left out).</li>
-<li>⑳ Adds the model to the current document as a 3D object layer with the current settings (see <a href="#model-layer">3D object layers</a>). A model handed over from Pixel to 3D is stored as that model, so reopening it brings back the Pixel to 3D window to edit it.</li>
-<li>㉑ Opens one still picture with the current settings in a new <a class="term" href="#screen-tabs">document tab</a>. The '3D model' tab stays as it is.</li>
+<li>⑳ Opens a new <a class="term" href="#screen-tabs">document tab</a> holding the model as a single 3D object layer with the current settings (<a class="term" href="#screen-canvas">canvas</a> = <a class="term" href="#screen-timeline">layer</a> size) and switches to the drawing screen (see <a href="#model-layer">3D object layers</a>). It isn't added to the current document; to put it there, copy the layer and paste it into that document. A model handed over from Pixel to 3D is stored as that model, so reopening it brings back the Pixel to 3D window to edit it.</li>
+<li>㉑ Opens one still picture with the current settings in a new document tab. The '3D model' tab stays as it is.</li>
 <li>㉒ This was the <strong>Import</strong> button. It draws every frame (turntable or animation) as pixel art and opens them in a new document tab (see <a href="#model-frames">Frames</a>).</li>
 </ul>
 <p>The window that comes up when you open a model file with File &gt; Open doesn't have these buttons; it still has just <strong>Import</strong>.</p>
@@ -5575,7 +5709,7 @@
 <li>⑰ The two buttons at the top of the toolbar (side-panel icon and <a class="term" href="#screen-palette">palette</a> icon) collapse and expand the left column (canvases, size, omitted faces, pixel cleanup, outline) and the palette column (on = expanded). A collapsed column stays collapsed the next time you open the tool.</li>
 <li>⑱ <strong>Add as pixels</strong> opens the preview image as one picture in a new <a class="term" href="#screen-tabs">document tab</a> (see <a href="#model-pixel3d-preview">Preview and output</a>).</li>
 <li>⑲ The small button to the right of the Canvases box title (outward-arrow icon) detaches that box (the list of the front and <a class="term" href="#model-pixel3d-faces">exposed faces</a>, or the unfolded view) into a small separate window, “Canvases”. It always floats above the main window (or above the tool's own window when the tool is detached), hides when you switch to another <a class="term" href="#screen-workspaces">workspace tab</a> and reappears when you come back. Closing it puts the box back at the top of the left column.</li>
-<li>⑳ <strong>Add as 3D layer</strong> adds the model to the current document as a <a class="term" href="#model-layer">3D object layer</a>, exactly as the preview shows it (see <a href="#model-pixel3d-preview">Preview and output</a>).</li>
+<li>⑳ <strong>Add as 3D layer</strong> opens a new document tab holding the model as a single <a class="term" href="#model-layer">3D object layer</a>, exactly as the preview shows it (see <a href="#model-pixel3d-preview">Preview and output</a>).</li>
 <li>㉑ <strong>Light mode</strong> in the <strong>Lighting</strong> group of the left column works as in the 3D model window (see <a href="#model-view">Light mode and shading touches</a>). The preview is drawn with the chosen mode, and adding or applying as a 3D layer carries that mode over.</li>
 </ul>
 <h4>Good to know</h4>
@@ -5723,11 +5857,11 @@
 <h3 id="model-pixel3d-shapes">3D shapes</h3>
 <p>The 3D shape tool (beta) adds shapes such as spheres, cylinders and cones by dragging on the front <a class="term" href="#screen-canvas">canvas</a>. Shapes are kept apart from the canvas drawing, and you can later move them, resize them, and paint or cut them face by face. Use it for round bodies, wheels and roofs that are hard to draw in cells.</p>
 <h4>Drawing shapes</h4>
-<figure class="shot"><img src="../assets/guide/model-pixel3d-shapes.png" alt="The front canvas with the 3D shape tool on, with the cube button in the toolbar, the row of shape icon buttons in the tool settings, the Direction, Tip size and Tube boxes, the sphere and cylinder on the canvas and the 3D shapes list below the canvas marked 1 to 5" width="1223" height="846" loading="lazy"><figcaption>A front with a sphere and a cylinder: ① 3D shape button · ② Type (icon buttons) · ③ Direction, Tip size, Tube · ④ Shapes on the canvas · ⑤ 3D shapes list</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/model-pixel3d-shapes.png" alt="The front canvas with the 3D shape tool on, with the cube button in the toolbar, the row of shape icon buttons in the tool settings, the Direction, Tip size, Tube, Sides, Rounding and Solid boxes, the sphere and cylinder on the canvas and the 3D shapes list below the canvas marked 1 to 5" width="1223" height="846" loading="lazy"><figcaption>A front with a sphere and a cylinder: ① 3D shape button · ② Type (icon buttons) · ③ Direction, Tip size, Tube, Sides, Rounding, Solid · ④ Shapes on the canvas · ⑤ 3D shapes list</figcaption></figure>
 <ul class="marks">
 <li>① Click the cube button at the bottom of the <a class="term" href="#screen-toolbar">toolbar</a> to go to the front canvas; the shape settings replace the tool settings. Drag on the front canvas to see the shape's front outline faintly, and release to create a shape that fits the box you dragged. Hold Shift for a square, and press the right button while dragging to cancel.</li>
-<li>② <strong>Type</strong> is a row of icon buttons: box, sphere, hemisphere, cylinder, cone, pyramid and torus (hover for the name). Curved surfaces are made smooth, without cell steps.</li>
-<li>③ <strong>Direction</strong> is where the tip of a cone or pyramid and the dome of a hemisphere point, or the axis of a cylinder or torus. <strong>Tip size</strong> cuts the end of a cone or pyramid at that % of the base (0 = pointed), and <strong>Tube</strong> is the torus tube width (100 = no hole). Boxes the shape doesn't use are off. The picture next to the direction box shows the chosen shape seen at an angle from the upper right front, with a yellow arrow for the direction (dashed when it points to the back; boxes and spheres have no arrow). It follows the shape, direction, tip size and tube thickness.</li>
+<li>② <strong>Type</strong> is a row of icon buttons: box, sphere, hemisphere, cylinder, cone, pyramid, torus, prism, regular polyhedron, capsule and pipe (hover for the name). Curved surfaces are made smooth, without cell steps.</li>
+<li>③ <strong>Direction</strong> is where the tip of a cone or pyramid, the dome of a hemisphere and the vertex of a tetrahedron point, or the axis of a cylinder, prism, capsule, pipe or torus. <strong>Tip size</strong> cuts the end of a cone or pyramid at that % of the base (0 = pointed), and <strong>Tube</strong> is the width of a torus tube or a pipe wall (100 = no hole). <strong>Sides</strong> is the number of base sides of a prism or pyramid (3 to 12, default 4), and <strong>Rounding</strong> rounds every edge of a box or the side edges of a prism (0 to 100%). A four-sided prism facing front with rounding becomes a rounded rectangle. <strong>Solid</strong> picks the regular polyhedron (tetrahedron, octahedron, dodecahedron or icosahedron), which fills the shape box. Boxes the shape doesn't use are off. The picture next to the direction box shows the chosen shape seen at an angle from the upper right front, with a yellow arrow for the direction (dashed when it points to the back; boxes and spheres have no arrow). It follows the shape, direction, tip size and tube thickness.</li>
 <li>④ Shapes show over the front canvas and appear in the 3D preview right away.</li>
 <li>⑤ The <strong>3D shapes</strong> list below the canvas shows each shape's color, name and size with edit (<a class="term" href="#tools-pencil">pencil</a>) and delete buttons. Pick <strong>Edit drawing</strong> at the top to select no shape.</li>
 </ul>
@@ -5753,7 +5887,7 @@
 </ul>
 
 <h3 id="model-pixel3d-preview">Preview and output</h3>
-<p>Turn the block around to check it, then use <strong>Detailed 3D settings…</strong> to hand it to the '3D model' tab and make <a class="term" href="#screen-timeline">frames</a>, <strong>Add as pixels</strong> to open what you see as one image in a new tab, or <strong>Add as 3D <a class="term" href="#screen-timeline">layer</a></strong> to put it in the current document as a <a class="term" href="#model-layer">3D object layer</a>.</p>
+<p>Turn the block around to check it, then use <strong>Detailed 3D settings…</strong> to hand it to the '3D model' tab and make <a class="term" href="#screen-timeline">frames</a>, <strong>Add as pixels</strong> to open what you see as one image in a new tab, or <strong>Add as 3D <a class="term" href="#screen-timeline">layer</a></strong> to open a new <a class="term" href="#screen-tabs">document tab</a> holding it as a single <a class="term" href="#model-layer">3D object layer</a>.</p>
 <figure class="shot"><img src="../assets/guide/model-pixel3d-preview.png" alt="One cell of the right leg on the front canvas pointed at, with that cell, the 3D preview showing a yellow box, the view buttons, the spin button, the cell and face count and the Show face button marked 1 to 6" width="962" height="673" loading="lazy"><figcaption>Pointing at the right leg on the front canvas: ① The cell pointed at · ② 3D preview (yellow box = that cell) · ③ Front, Angled, Side, Top · ④ Spin · ⑤ Cell and face count · ⑥ Show face</figcaption></figure>
 <ul class="marks">
 <li>① Hovering over the <a class="term" href="#screen-canvas">canvas</a> shows the 3D cell that canvas cell points at as a yellow box in the preview: on the front, the frontmost cell at that spot; on a side or top, the first cell reached from that side at that row and depth; on an empty spot, where the face would be. It follows as you turn the model.</li>
@@ -5778,13 +5912,13 @@
 <h4>Detailed 3D settings</h4>
 <ul>
 <li><strong>Detailed 3D settings…</strong> switches to the '3D model' tab (or its window, if you use it detached), and <a class="term" href="#model-pixel3d">Pixel to 3D</a> stays in its tab. If another model was open in the 3D model tab, it's replaced by this one. The screen starts with the same picture as this preview: the same size, view angle, light direction and brightness (ambient 50, light strength 70, no shading steps), orthographic projection, fitted zoom, cleanup and outline. The camera fits the whole cell box of the canvases rather than the model's bounds, so the size and position match too.</li>
-<li>Set the angle, light, outline and <a class="term" href="#model-frames">turntable</a> and import: the frames open in a new <a class="term" href="#screen-tabs">document tab</a> named after the model (for example, wolf-ear adventurer-3d) (see <a href="#model-frames">Frames</a>). If you then open a model file there with <strong>Open model…</strong>, the camera fits the model's bounds again, and values changed on a screen opened this way don't become the starting values for other model imports.</li>
+<li>Set the angle, light, outline and <a class="term" href="#model-frames">turntable</a> and import: the frames open in a new document tab named after the model (for example, wolf-ear adventurer-3d) (see <a href="#model-frames">Frames</a>). If you then open a model file there with <strong>Open model…</strong>, the camera fits the model's bounds again, and values changed on a screen opened this way don't become the starting values for other model imports.</li>
 <li>With no cells, a message says <strong>There are no cells yet. Draw the front first.</strong></li>
 </ul>
 <h4>Add as pixels</h4>
 <p><strong>Add as pixels</strong>, between <strong>Save as 3D file…</strong> and <strong>Add as 3D layer</strong> in the bottom button row, opens exactly what the 3D preview on the right shows (view angle, light, size, edge smoothing and outline) as one image in a new document tab and switches to the drawing screen. It skips Import 3D model, and Pixel to 3D stays in its tab, so you can go back with the top tab and keep editing. For other angles or turntable frames, use <strong>Detailed 3D settings…</strong>.</p>
 <h4>Add as 3D layer</h4>
-<p><strong>Add as 3D layer</strong> in the bottom button row adds a 3D object layer to the current document, exactly as the preview shows it. The layer keeps this window's model, so reopening the layer brings you back here to paint and edit it (see <a href="#model-layer">3D object layers</a>).</p>
+<p><strong>Add as 3D layer</strong> in the bottom button row doesn't add to the current document: it opens a new document tab holding a single 3D object layer, exactly as the preview shows it (canvas = layer size), and switches to the drawing screen. To put it in the current document, copy that layer and paste it. The layer keeps this window's model, so reopening the layer brings you back here to paint and edit it (see <a href="#model-layer">3D object layers</a>).</p>
 <h4>Saving as a 3D file</h4>
 <ul>
 <li><strong>Save as 3D file…</strong>, left of <strong>Detailed 3D settings…</strong> at the bottom of the window, saves the current model as a GLB (glTF 2.0 binary) file and keeps the window open. It's the same mesh as the preview (one cell = 1 unit, origin at the center, +Y up, front +Z); cell colors become vertex colors and painted 3D shapes a PNG texture (nearest filtering), so Blender, Unity, Godot and others can open it.</li>
@@ -5801,7 +5935,7 @@
 <li>Click <strong>Add as 3D layer</strong>. The new layer is added and selected. At first every frame looks the same.</li>
 </ol>
 <ul>
-<li>The <a href="#model-pixel3d">Pixel to 3D</a> window and the 3D model tab also have an <strong>Add as 3D layer</strong> button that adds the model to the current document just as it looks there. A layer added from <a class="term" href="#model-pixel3d">Pixel to 3D</a> reopens in that window.</li>
+<li>The <a href="#model-pixel3d">Pixel to 3D</a> window and the 3D model tab also have an <strong>Add as 3D layer</strong> button, but it doesn't add to the current document: it opens a new <a class="term" href="#screen-tabs">document tab</a> holding a single 3D object layer just as the model looks there (canvas = layer size) and switches to the drawing screen. To put it in the current document, copy that layer and paste it. A layer added from <a class="term" href="#model-pixel3d">Pixel to 3D</a> reopens in that window.</li>
 <li>The model file and its side files (.bin, .mtl, textures) are stored inside the <a class="term" href="#files-roles">project file</a>, so you can move or delete the originals.</li>
 </ul>
 <h4>As a layer</h4>
@@ -6703,6 +6837,7 @@
 <h4>Good to know</h4>
 <ul>
 <li>A single-frame result enters <a href="#tools-transform">transform mode</a>. Move it and press <span class="key" data-cmd="편집/선택 내려놓기"><kbd>Enter</kbd></span>, or <span class="key" data-cmd="편집/선택 해제(캔버스)"><kbd>Esc</kbd></span> to keep it as inserted.</li>
+<li>If another <a class="term" href="#screen-workspaces">workspace tab</a> (Animation and so on) is showing, Chickxel switches to the Draw tab before inserting. It also goes to the Draw tab when the result opens as a new document because none is open.</li>
 <li>Parts outside the canvas aren't cut off. <kbd>Enter</kbd> doesn't apply.</li>
 <li>If options in the <a href="#pixelate-ai">AI (experimental)</a> step are on, the chat opens after inserting.</li>
 </ul>
@@ -6918,13 +7053,13 @@
 
 <h3 id="parts-effects">Layer effects in the tree</h3>
 <figure class="shot"><img src="../assets/guide/parts-effects.png" alt="The effects dialog of the Character layer: in the Outline effect's settings, Apply to is set to Combined with children, and the before/after preview on the right shows a yellow outline around the whole character" width="1364" height="884" loading="lazy"><figcaption>① Apply to (This layer only | Combined with children)</figcaption></figure>
-<p>Read this to decide whether an effect such as an outline goes on one <a class="term" href="#screen-timeline">layer</a> or the whole character. On a layer with children, each effect in the <a class="term" href="#screen-effects-dialog">effects dialog</a> has ① <strong>Apply to</strong>.</p>
+<p>Read this to decide whether an effect such as an outline goes on one <a class="term" href="#screen-timeline">layer</a> or the whole character. On a layer with children, each effect in the <a class="term" href="#screen-effects-dialog">effects dialog</a> has ① <strong>Apply to</strong>. An effect newly added to a layer with children starts as <strong>Combined with children</strong>.</p>
 <h4>Differences by target</h4>
 <div class="table-wrap"><table>
 <thead><tr><th>Applies to</th><th><a class="term" href="#screen-canvas">Canvas</a>, preview, <a class="term" href="#screen-export">frame sheet</a></th><th><a class="term" href="#parts-export">Layer atlas</a></th><th>Baking</th></tr></thead>
 <tbody>
 <tr><td><strong>This layer only</strong> (also any layer without children)</td><td>That layer's own picture.</td><td>Included. The sprite grows to fit effects that spread outward, like outlines.</td><td>Possible; the layer grows to fit.</td></tr>
-<tr><td><strong>Combined with children</strong></td><td>The picture combined with its children.</td><td>Not included (frame sheet and screen only), nor in the Unity prefab.</td><td>Not possible (<strong>&quot;Combined with children&quot; effects can&#x27;t be baked — switch them to &quot;This layer only&quot; or apply them to the <a class="term" href="#parts-concept">child layers</a>.</strong>).</td></tr>
+<tr><td><strong>Combined with children</strong></td><td>The picture combined with its children.</td><td>Not included (frame sheet and screen only), nor in the Unity prefab.</td><td>Possible; the pixels the effect changed are split among the <a class="term" href="#parts-concept">child layers</a>' <a class="term" href="#screen-timeline">cels</a>, and parts grow to fit.</td></tr>
 </tbody>
 </table></div>
 <h4>Editing a layer with effects hidden</h4>
@@ -7061,7 +7196,7 @@
 <li>Only layers in a tree go in, one per drawn frame, in <a class="term" href="#screen-timeline">timeline</a> order. Normal layers outside a tree and tilemaps are left out.</li>
 <li>Each sprite's <a class="term" href="#tools-pivot">Pivot</a> is the <a class="term" href="#tools-pivot">layer pivot</a> and its Border is the <a class="term" href="#tools-nine-slice">9-slice</a> border. Only the layer's own effects are included.</li>
 <li>Layout, sorting and <a class="term" href="#screen-export-sheet">cell names</a> follow ⑤ the common settings. Old files no longer produced go to the <a class="term" href="#screen-file-browser">app trash</a> (<a href="#files-cleanup">Files</a>).</li>
-<li>With Unity as the engine, <code>.meta</code> files are written too, and you can produce <strong>Prefab (layers placed)</strong> (objects nested like the tree), animation clips and a Controller (<a href="#screen-export">Export</a>).</li>
+<li>With Unity as the engine, <code>.meta</code> files are written too, and you can produce <strong>Prefab (layers placed)</strong> (objects nested like the tree), <a class="term" href="#animation-playback">animation clips</a> and a Controller (<a href="#screen-export">Export</a>).</li>
 </ul>
 
 <h3 id="parts-skin-export">Exporting skins</h3>
@@ -7613,7 +7748,7 @@
 </tbody>
 </table></div>
 <h4>What you need</h4>
-<p>Claude and Codex need no API key. Chickxel uses <strong><a class="term" href="#ai-setup">Claude Code</a></strong> (Claude subscription) or <strong><a class="term" href="#ai-setup">Codex CLI</a></strong> (ChatGPT subscription) installed on your computer, and usage counts against that subscription. <strong><a class="term" href="#ai-setup">Gemini CLI</a></strong> (beta) needs sign-in such as a paid Gemini API key. Pick the AI in the ③ list.</p>
+<p>Claude and Codex need no API key: Chickxel uses <strong><a class="term" href="#ai-setup">Claude Code</a></strong> (Claude subscription) or <strong><a class="term" href="#ai-setup">Codex CLI</a></strong> (ChatGPT subscription) installed on your computer, and usage counts against that subscription (you can use an API key instead). <strong><a class="term" href="#ai-setup">Gemini CLI</a></strong> (beta) needs sign-in such as a paid Gemini API key. OpenRouter, Grok, DeepSeek and Ollama (beta) work without a CLI, with an API key or Ollama on your computer. Pick the AI in the ③ list.</p>
 
 <h3 id="ai-setup">One-time setup: install and log in</h3>
 <p>Chickxel doesn't include Claude Code, Codex CLI or Gemini CLI, so install one and sign in once. The chat window's buttons do it.</p>
@@ -7633,6 +7768,23 @@
 <figure class="shot"><img src="../assets/guide/ai-setup-4.png" alt="The Codex tab when installed but not logged in: Log in with Codex and Log in via terminal buttons" width="520" height="200" loading="lazy"><figcaption>⑩ Log in with Codex · ⑪ Log in via terminal</figcaption></figure>
 <figure class="shot"><img src="../assets/guide/ai-setup-5.png" alt="The logged-in account shown at the top of the chat window" width="760" height="37" loading="lazy"><figcaption>⑫ Logged-in account</figcaption></figure>
 <p>If it's installed but not signed in, click ⑩ <strong>Log in with Claude / Log in with Codex</strong> or ⑪ <strong>Log in via terminal</strong>. The signed-in account shows at the top of the window (⑫).</p>
+<h4>Use an API key</h4>
+<figure class="shot"><img src="../assets/guide/ai-setup-6.png" alt="The Use an API key group under the Codex sign-in screen: the key box and the Save and connect and Get a key buttons" width="504" height="158" loading="lazy"><figcaption>⑬ API key box · ⑭ Save and connect · ⑮ Get a key</figcaption></figure>
+<p>Claude Code, Codex CLI and Gemini CLI can also run on an API key instead of a sign-in (usage is billed by that company). Paste the key into the ⑬ box of the <strong>Use an API key</strong> group under the sign-in screen and press ⑭ <strong>Save and connect</strong>. Without a key, ⑮ <strong>Get a key</strong> opens the page that issues one.</p>
+<ul>
+<li>The key is passed to the CLI as an environment variable when it starts: <code>ANTHROPIC_API_KEY</code> for Claude Code, <code>CODEX_API_KEY</code> for Codex CLI and <code>GEMINI_API_KEY</code> for Gemini CLI.</li>
+<li>The key is stored only in <code>ai-keys.json</code> in Chickxel's <a class="term" href="#files-settings">settings folder</a> on this computer. To remove it, press <strong>Sign out</strong> for that AI in the <a href="#ai-setup-status">AI Status and Settings</a> window.</li>
+</ul>
+<h4>AIs used directly through an API (beta)</h4>
+<figure class="shot"><img src="../assets/guide/ai-setup-7.png" alt="The connection screen after choosing Ollama (beta) in the AI list: the Ollama address box with Save and connect, Download Ollama, and the model pull command with Copy" width="520" height="338" loading="lazy"><figcaption>⑯ Ollama address · Save and connect · ⑰ Download Ollama · ⑱ Pull a model (terminal)</figcaption></figure>
+<p><strong>OpenRouter</strong>, <strong>Grok</strong>, <strong>DeepSeek</strong> and <strong>Ollama</strong> (all beta) in the AI list talk to the model through its API directly, with no CLI. There's nothing to install; the first time you pick one, a connection screen appears instead of a sign-in. Some models handle the editor tools poorly.</p>
+<ul>
+<li>OpenRouter, Grok, DeepSeek: enter that company's API key in the <strong>Use an API key</strong> group on the connection screen (the same as ⑬–⑮). Usage is billed by that company.</li>
+<li>Ollama: instead of a key, it connects to Ollama on this computer (or at the address you enter) through the ⑯ address (default <code>http://localhost:11434</code>). Without Ollama, use ⑰ <strong>Download Ollama</strong>; get a model with the ⑱ command. The model must support tool calling (qwen3, for example).</li>
+<li>The model list is fetched when connecting. OpenRouter shows only models that accept tool calls.</li>
+<li>DeepSeek doesn't accept images: attached images and the images the AI looks at with tools aren't sent to the model.</li>
+<li>Like CLI keys, these keys are stored only in <code>ai-keys.json</code>; remove them in the <strong>API connections (beta)</strong> group of <a href="#ai-setup-status">AI Status and Settings</a>.</li>
+</ul>
 <h4>Updating the CLI</h4>
 <p>When the CLI you use has a new version, a notice appears above the chat input box. Press <strong>Update</strong> and confirm: a terminal updates the CLI only, and the next message uses the new version.</p>
 <p>You stay signed in. You can't update while a reply is coming in, and there is no notice when you're offline.</p>
@@ -7640,8 +7792,8 @@
 <ul>
 <li>Gemini CLI is installed with <code>npm install -g @google/gemini-cli</code>; the install button runs this command too.</li>
 <li>Since June 18, 2026, Gemini CLI blocks personal Google account sign-in (free, AI Pro, Ultra). You need a paid Gemini API key, Vertex AI or business Gemini Code Assist.</li>
-<li>The sign-in screen has only <strong>Log in via terminal</strong>. Choose the sign-in method in the <code>gemini</code> that opens in the terminal.</li>
-<li>Sign-in is detected from the sign-in method in Gemini CLI's settings, environment variables and the key in <code>~/.gemini/.env</code>. Chickxel never asks for the key.</li>
+<li>The sign-in screen has only <strong>Log in via terminal</strong>. Choose the sign-in method in the <code>gemini</code> that opens in the terminal, or enter a Gemini API key in the <strong>Use an API key</strong> group below it.</li>
+<li>Sign-in is detected from the sign-in method in Gemini CLI's settings, environment variables, the key in <code>~/.gemini/.env</code> and a key saved in Chickxel.</li>
 </ul>
 <h4>Good to know</h4>
 <ul>
@@ -7652,7 +7804,7 @@
 </ul>
 
 <h3 id="ai-setup-status">The AI Status and Settings window</h3>
-<figure class="shot"><img src="../assets/guide/ai-setup-3.png" alt="The AI Status window shown on first use: Claude Code installed, signed in and the live CLI connection passed, Codex CLI not installed, Gemini CLI ready with a Gemini API key (no sign-out button)" width="724" height="701" loading="lazy"><figcaption>⑦ Claude Code installed, signed in and connected over MCP · ⑧ Codex CLI not installed · ⑨ Continue to AI</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/ai-setup-3.png" alt="The AI Status window shown on first use: Claude Code installed, signed in and the live CLI connection passed, Codex CLI not installed, Gemini CLI ready with a Gemini API key (no sign-out button), and the API connections (beta) group at the bottom (no keys)" width="724" height="796" loading="lazy"><figcaption>⑦ Claude Code installed, signed in and connected over MCP · ⑧ Codex CLI not installed · ⑨ Continue to AI · ⑩ API connections (beta)</figcaption></figure>
 <p>The <strong>AI Status and Settings</strong> window checks the CLI installation, sign-in and editor connection. It sends no model request, so it uses no AI usage.</p>
 <p>Chickxel checks the install and login status (⑦ ready, ⑧ not installed); ⑨ <strong>Continue to AI</strong> opens the chat.</p>
 <p>It appears first each time you open the chat window. Open it anytime with <strong>AI &gt; Open AI Status…</strong> or <strong>Open AI status and settings</strong> in <strong>Preferences &gt; AI Status</strong>.</p>
@@ -7672,7 +7824,7 @@
 <tbody>
 <tr><td><strong>Install or update</strong></td><td>Shows the commands to run and, once you approve, installs or updates and signs in in a terminal. It checks again automatically afterwards.</td></tr>
 <tr><td><strong>Sign in</strong></td><td>Opens the CLI's sign-in command in a terminal, then checks again automatically.</td></tr>
-<tr><td><strong>Sign out</strong></td><td>Signs out after asking. Chickxel doesn't store passwords or tokens. The Gemini card has none (<a class="term" href="#ai-setup">Gemini CLI</a> has no sign-out command).</td></tr>
+<tr><td><strong>Sign out</strong></td><td>Signs out after asking. Chickxel doesn't store passwords or tokens. If that CLI runs on a saved API key, only the key is removed (the CLI's own sign-in stays). The Gemini card shows it only when a key is saved (<a class="term" href="#ai-setup">Gemini CLI</a> has no sign-out command).</td></tr>
 <tr><td><strong>Change executable</strong></td><td>Lets you pick the CLI executable to use.</td></tr>
 <tr><td><strong>Find automatically</strong></td><td>Clears the chosen path and searches the known locations again.</td></tr>
 <tr><td><strong>Check all again</strong></td><td>Checks every row again.</td></tr>
@@ -7686,6 +7838,8 @@
 <tr><td><strong>Open in center</strong></td><td>On (default): the chat window opens at the center of the editor each time. Off: it opens where you last left it.</td></tr>
 </tbody>
 </table></div>
+<h4>API connections (beta)</h4>
+<p>Group ⑩ lists each AI (beta) that is called through its API without a CLI, with its key state (<strong>Key saved</strong> or <strong>No key</strong>) and a <strong>Remove key</strong> button. Ollama shows the address it connects to instead of a key. Enter a key by choosing that AI in the <a class="term" href="#ai">AI chat</a> window (<a href="#ai-setup">One-time setup: install and log in</a>).</p>
 
 <h3 id="ai-open">Opening the chat and its tabs</h3>
 <p>There are three ways to open the <a class="term" href="#ai">AI chat</a> window. If it is already open, the same command brings it to the front.</p>
@@ -7696,12 +7850,13 @@
 <li><span class="key" data-cmd="AI/AI 채팅"><kbd>Ctrl</kbd>+<kbd>L</kbd></span> (shown next to ③)</li>
 </ul>
 <p>The chat is a separate window that remembers its size and reopens next time if it was open when you quit. Its position follows <strong>Open in center</strong> in <a href="#ai-setup-status">AI Status and Settings</a>.</p>
-<h4>Choosing the AI: Claude, Codex, Gemini</h4>
-<figure class="shot"><img src="../assets/guide/ai-tabs.png" alt="The AI list in the header opened while Codex is busy; a message sent from Claude waits in the queue above the input box" width="520" height="672" loading="lazy"><figcaption>④ AI list (Claude · Codex · Gemini (beta) — a dot after the busy Codex) · ⑤ Message waiting in the queue</figcaption></figure>
+<h4>Choosing the AI: Claude, Codex, Gemini and API AIs</h4>
+<figure class="shot"><img src="../assets/guide/ai-tabs.png" alt="The AI list in the header opened while Codex is busy; a message sent from Claude waits in the queue above the input box" width="520" height="672" loading="lazy"><figcaption>④ AI list (Claude · Codex · Gemini (beta) · OpenRouter · Grok · DeepSeek · Ollama (beta) — a dot after the busy Codex) · ⑤ Message waiting in the queue</figcaption></figure>
 <p>Pick the AI in the ④ list in the header. Each AI has its own conversation, input box, attachments and model, and conversations carry on when you switch.</p>
 <ul>
 <li>Work continues if you switch AI during a reply; a dot shows after the busy AI's name in the list.</li>
 <li><strong>Only one AI works at a time.</strong> Messages sent from another AI meanwhile wait in the ⑤ queue and go out in order (<a href="#ai-chat">Chatting</a>).</li>
+<li>OpenRouter, Grok, DeepSeek and Ollama (beta) talk through their APIs directly, with no CLI. The first time you pick one, a connection screen asks for a key or address (<a href="#ai-setup">One-time setup: install and log in</a>).</li>
 </ul>
 
 <h3 id="ai-how">How it works</h3>
@@ -7729,6 +7884,7 @@
 <li>Web search is used only when you ask the AI to look something up (<a href="#ai-references">References</a>).</li>
 <li><a href="#ai-generate">Image generation</a> starts a separate Codex CLI with image generation on, just for that picture. Gemini calls the Gemini API directly.</li>
 <li>The AI pane in <a href="#screen-effect-maker">Effect Maker</a> can only read the document and references and replace that editor's source.</li>
+<li>API AIs (beta): Chickxel sends requests straight to that company's API (for Ollama, this computer or the address you entered), with no CLI. Only Chickxel's tools are available; there is no web search.</li>
 </ul>
 <h4>What is sent and what is stored</h4>
 <ul>
@@ -7739,7 +7895,7 @@
 <h3 id="ai-chat">Chatting</h3>
 <p>Use this window to ask the AI to draw or edit. Type a request in the input box and send it; the AI replies and edits the open image.</p>
 <figure class="shot"><img src="../assets/guide/ai-chat.png" alt="The chat window in a conversation: Send, Image…, Attach canvas, Sketch pad, model, New chat, question mark, and the pencil and trash under the last message" width="520" height="752" loading="lazy"><figcaption>① Send · ② Image… · ③ Attach canvas · ④ Model · ⑤ New chat · ⑥ Question mark button · ⑦ Pencil (edit) and trash (delete)</figcaption></figure>
-<figure class="shot"><img src="../assets/guide/ai-chat-2.png" alt="The Stop button shown in place of Send while a reply is coming in" width="520" height="188" loading="lazy"><figcaption>⑧ Stop</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/ai-chat-2.png" alt="The Stop button shown next to Send while a reply is coming in; the row is narrow, so the left buttons' names are cut short with an ellipsis" width="520" height="164" loading="lazy"><figcaption>⑧ Stop</figcaption></figure>
 <div class="table-wrap"><table>
 <thead><tr><th>To do this</th><th>How</th></tr></thead>
 <tbody>
@@ -7751,11 +7907,12 @@
 <tr><td>See past chats / start a new one</td><td>⑤ <strong>New chat</strong> (shows the past chats list)</td></tr>
 <tr><td>See what the AI can do, examples, and tips</td><td>The ⑥ question mark button next to <strong>New chat</strong></td></tr>
 <tr><td>Edit or delete the last message</td><td>The ⑦ <span class="nolink">pencil</span> and trash icons under the last message (<a href="#ai-edit-last">Editing or deleting the last message</a>)</td></tr>
-<tr><td>Stop the reply</td><td>⑧ <strong>Stop</strong> (in place of Send while a reply is coming in)</td></tr>
+<tr><td>Stop the reply</td><td>⑧ <strong>Stop</strong> (next to Send while a reply is coming in)</td></tr>
 </tbody>
 </table></div>
+<p>The buttons under the input box have icons: <strong>Image…</strong> (picture), <strong>Attach canvas</strong> (<a class="term" href="#screen-timeline">layers</a>), <strong>Sketch pad</strong> (<a class="term" href="#tools-pencil">pencil</a>), <strong><a class="term" href="#ai-file-only">Current file only</a></strong> (lock), <strong>Send</strong> (up arrow) and <strong>Stop</strong> (square). When the window is narrow, the four buttons on the left shrink and their names are cut short with an ellipsis (…) (see the ⑧ figure); hover one for a tooltip with its name and description. <strong>Send</strong> and <strong>Stop</strong> always stay fully visible.</p>
 <h4>Choosing a model</h4>
-<figure class="shot"><img src="../assets/guide/ai-chat-3.png" alt="The model list open: the first entry is Default with the model actually used" width="520" height="182" loading="lazy"><figcaption>⑨ Default · the model actually used</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/ai-chat-3.png" alt="The model list open: the first entry is Default with the model actually used" width="520" height="439" loading="lazy"><figcaption>⑨ Default · the model actually used</figcaption></figure>
 <p>⑨ <strong>Default</strong> is the model set in that CLI, shown with its real name. Hover a model for its description.</p>
 <p>Gemini (beta) models are <strong>Default (auto)</strong>, Pro, Flash and Flash Lite.</p>
 <p>The chosen model is remembered per AI, and the <a href="#screen-effect-maker">Effect Maker</a> AI pane uses it too.</p>
@@ -7766,12 +7923,12 @@
 <li>Hover a chip for a ⑪ preview.</li>
 <li>Delete a chip like a single character with <kbd>Backspace</kbd> or <kbd>Delete</kbd>; its attachment goes too.</li>
 </ul>
-<figure class="shot"><img src="../assets/guide/ai-chat-5.png" alt="Clicking the image chip shows the image large with Edit image, Copy image, Save image… and Remove attachment buttons" width="520" height="561" loading="lazy"><figcaption>⑫ The image shown large · ⑬ Edit image · Copy image · Save image… · ⑭ Remove attachment</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/ai-chat-5.png" alt="Clicking the image chip shows the image large with Edit image, Copy image, Save image… and Remove attachment buttons" width="520" height="567" loading="lazy"><figcaption>⑫ The image shown large · ⑬ Edit image · Copy image · Save image… · ⑭ Remove attachment</figcaption></figure>
 <ul>
 <li>Click a chip to see it ⑫ large, with ⑬ <strong>Edit image</strong>, <strong>Copy image</strong>, <strong>Save image…</strong> and ⑭ <strong>Remove attachment</strong>.</li>
 <li><strong>Edit image</strong> opens that image in the <a href="#ai-image-markup">image markup window</a>. Chips in sent messages work the same way. The attached original is not changed, and the lines and comments you add are not sent to the AI until you send them from that window.</li>
 </ul>
-<figure class="shot"><img src="../assets/guide/ai-chat-6.png" alt="The image chip inside a sent message and the copy button under the bubble" width="322" height="121" loading="lazy"><figcaption>⑮ Image chip in the sent message · ⑯ Copy message text</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/ai-chat-6.png" alt="The image chip inside a sent message and the copy button under the bubble" width="350" height="120" loading="lazy"><figcaption>⑮ Image chip in the sent message · ⑯ Copy message text</figcaption></figure>
 <ul>
 <li>The sent message shows chips (⑮) in the same places. The AI also knows each image by its chip number.</li>
 <li>Reopened chats show the chips too; clicking one enlarges the saved 64 px thumbnail.</li>
@@ -7783,7 +7940,7 @@
 <li>Right-click any image for <strong>Save image…</strong> and <strong>Copy image</strong>.</li>
 </ul>
 <h4>Sending while a reply is coming in</h4>
-<figure class="shot"><img src="../assets/guide/ai-chat-7.png" alt="The queue above the input box with two messages sent while a reply is coming in: drag handle, text, and the edit, delete and Send now buttons" width="520" height="207" loading="lazy"><figcaption>⑰ Drag handle · ⑱ Edit (pencil) · ⑲ Delete (trash) · ⑳ Send now</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/ai-chat-7.png" alt="The queue above the input box with two messages sent while a reply is coming in: drag handle, text, and the edit, delete and Send now buttons" width="520" height="208" loading="lazy"><figcaption>⑰ Drag handle · ⑱ Edit (pencil) · ⑲ Delete (trash) · ⑳ Send now</figcaption></figure>
 <p>Messages you send while a reply is coming in wait in the queue above the input box and go out in order. Starting a new chat clears the queue.</p>
 <ul class="marks">
 <li>⑰ Handle: drag up or down to change the order.</li>
@@ -7836,13 +7993,13 @@
 <div class="note">Large jobs that draw many frames can take over a minute to prepare. If the received character count keeps growing, it's working.</div>
 
 <h3 id="ai-edit-last">Editing or deleting the last message</h3>
-<figure class="shot"><img src="../assets/guide/ai-edit-last.png" alt="The pencil and trash icons under the last message you sent" width="468" height="129" loading="lazy"><figcaption>① Pencil (edit) · ② Trash (delete)</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/ai-edit-last.png" alt="The pencil and trash icons under the last message you sent" width="468" height="135" loading="lazy"><figcaption>① Pencil (edit) · ② Trash (delete)</figcaption></figure>
 <p>The ① <strong><span class="nolink">pencil</span> (edit)</strong> and ② <strong>trash (delete)</strong> icons sit under your last message. They're disabled while a reply is coming in; a turn you stopped can be deleted.</p>
 <ul>
 <li><strong>Delete</strong>: removes that message and the reply after it. The previous message then gets the icons, so you can step back one message at a time.</li>
 <li><strong>Edit</strong>: removes it the same way and puts its text and <a class="term" href="#ai-chat">image chips</a> back in the input box to change and resend.</li>
 </ul>
-<figure class="shot"><img src="../assets/guide/ai-edit-last-2.png" alt="The question shown when deleting a turn that changed the drawing" width="345" height="126" loading="lazy"><figcaption>③ Undo · ④ Keep drawing · ⑤ Cancel</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/ai-edit-last-2.png" alt="The question shown when deleting a turn that changed the drawing" width="374" height="126" loading="lazy"><figcaption>③ Undo · ④ Keep drawing · ⑤ Cancel</figcaption></figure>
 <ul>
 <li>If that reply changed the drawing, you're asked <strong>Also undo the drawing changes made in this exchange?</strong> Choose ③ <strong>Undo</strong>, ④ <strong>Keep drawing</strong> or ⑤ <strong>Cancel</strong> (nothing is removed).</li>
 <li>You can also delete or edit the last message of a reopened chat. The drawing question isn't asked there, and its images aren't resent.</li>
@@ -7856,7 +8013,7 @@
 <li>Press ① <strong>New chat</strong> to show the ② <strong>past chats list</strong>. Each row shows the title (first message), date and model.</li>
 <li>Click a row to see that chat again; messages you send continue it. The <strong><a class="term" href="#ai-undo">Undo this step</a></strong> buttons of earlier turns don't come back.</li>
 </ul>
-<figure class="shot"><img src="../assets/guide/ai-history-2.png" alt="The Delete chat question shown after pressing the trash icon" width="304" height="126" loading="lazy"><figcaption>⑥ Delete (Yes)</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/ai-history-2.png" alt="The Delete chat question shown after pressing the trash icon" width="304" height="128" loading="lazy"><figcaption>⑥ Delete (Yes)</figcaption></figure>
 <ul>
 <li>The ③ star makes a chat a <strong>favorite</strong>: pinned to the top and never deleted automatically. The ④ trash deletes a chat after asking (⑥).</li>
 <li>Type a message in the ⑤ box below the list and send it to start a new chat.</li>
@@ -7892,9 +8049,11 @@
 <tr><td><strong>Layers</strong></td><td>Adds layers, changes their name, visibility, opacity, and <a class="term" href="#tools-pivot">pivot</a>, and picks the frame and layer shown in the editor.</td><td><code>add_layer</code> <code>set_layer</code> <code>set_current</code></td></tr>
 <tr><td><strong><a class="term" href="#parts-concept">Layer tree</a></strong></td><td>Creates <a class="term" href="#parts-concept">empty layers</a> and <a class="term" href="#parts-concept">child layers</a> to split a character into layers such as head, body, and arms, and sets their position, size and parent.</td><td><code>add_empty_layer</code> <code>add_part</code> <code>set_part</code> <code>move_layer</code> <code>delete_layer</code></td></tr>
 <tr><td><strong><a href="#tilemap">Tilemaps</a></strong></td><td>Reads <a class="term" href="#tilemap">tilemap layers</a>, places or erases tiles, paints ground with <a class="term" href="#tilemap-autotile">auto tiles</a>, and changes floor settings and adds, changes or deletes <a class="term" href="#tilemap">tileset</a> tiles.</td><td><code>get_tilemap</code> <code>set_tiles</code> <code>paint_auto_tile</code> <code>clear_tiles</code> <code>set_tile_floor</code> <code>add_tilemap_layer</code> <code>add_tile</code> <code>set_tile</code> <code>delete_tile</code> <code>get_tile_image</code> <code>get_tile_pixels</code> <code>draw_tile_pixels</code></td></tr>
-<tr><td><strong><a class="term" href="#parts-skins">Skins</a> and <a class="term" href="#parts-outfits">skin presets</a></strong></td><td>Creates alternative drawings of a layer (such as clothes), switches between them, and saves or applies skin presets.</td><td><code>list_skins</code> <code>add_skin</code> <code>set_skin</code> <code>edit_skin</code> <code>list_skin_presets</code> <code>save_skin_preset</code> <code>apply_skin_preset</code></td></tr>
+<tr><td><strong><a class="term" href="#parts-skins">Skins</a> and <a class="term" href="#parts-outfits">skin presets</a></strong></td><td>Creates alternative drawings of a layer (such as clothes), switches between them, and saves or applies skin presets.</td><td><code>list_skins</code> <code>add_skin</code> <code>set_skin</code> <code>edit_skin</code> <code>list_skin_presets</code> <code>save_skin_preset</code> <code>apply_skin_preset</code> <code>import_image_as_skin</code></td></tr>
 <tr><td><strong><a href="#ai-effects">Layer effects</a></strong></td><td>Adds, changes, and removes <a class="term" href="#screen-layer-effects">layer effects</a> that leave the drawing untouched, such as outlines, shadows, glow, hit flashes, shaking, and appear/disappear. When asked, it also applies them permanently or enlarges the <a class="term" href="#screen-canvas">canvas</a> to fit them.</td><td><code>list_effect_types</code> <code>get_effects</code> <code>add_effect</code> <code>set_effect</code> <code>remove_effect</code> <code>apply_effects</code> <code>expand_canvas_for_effects</code></td></tr>
 <tr><td><strong><a href="#ai-effects">Effect making</a></strong></td><td>Writes <a class="term" href="#screen-script-effects">script effects</a> (JavaScript) for looks the installed effects (the <a class="term" href="#screen-effect-list">official effects</a> and your packages) can&#x27;t make and checks them on the <a class="term" href="#screen-effect-maker">preview chick</a>. Saves a finished script as a personal script effect and opens it in the <a class="term" href="#screen-effect-maker">Effect Maker</a> (you upload it yourself). While the Effect Maker is open it can read, rewrite and validate the source in its editor.</td><td><code>get_script_api</code> <code>write_script_effect</code> <code>preview_effects</code> <code>save_script_effect</code> <code>list_script_effects</code> <code>get_script_effect_source</code> <code>get_effect_maker_source</code> <code>set_effect_maker_source</code> <code>set_effect_maker_preview</code> <code>check_effect_maker</code></td></tr>
+<tr><td><strong><a href="#model-layer">3D object layers</a></strong></td><td>Reads <a href="#model-layer">3D object layers</a>, rotates, moves and scales them per frame, sets their pivot, and adds a 3D model file as a new 3D layer.</td><td><code>get_model_layer</code> <code>set_model_transform</code> <code>set_model_pivot</code> <code>add_model_layer</code></td></tr>
+<tr><td><strong><a href="#animation">Animation tab</a></strong></td><td>Adds objects to the <a href="#animation">Animation tab</a> and moves them with keyframes, sets the scene and animations (walk, attack…), renders frames to check them and makes the result into a new tab.</td><td><code>get_animation</code> <code>add_animation_object</code> <code>set_animation_object</code> <code>remove_animation_object</code> <code>set_animation_keys</code> <code>set_animation_scene</code> <code>set_animation_action</code> <code>render_animation</code> <code>export_animation</code></td></tr>
 <tr><td><strong>Canvas and colors</strong></td><td>Changes the canvas size, the canvas (export) pivot and its <a class="term" href="#tools-pivot">representative layer</a>, the <a class="term" href="#screen-palette">palette</a> colors, and the <a class="term" href="#screen-palette">primary</a> and <a class="term" href="#screen-palette">secondary</a> colors.</td><td><code>resize_canvas</code> <code>set_canvas_pivot</code> <code>set_palette</code> <code>set_colors</code></td></tr>
 <tr><td><strong>Files</strong></td><td>Creates a new drawing, sets the temporary title of an unsaved new drawing, saves, and opens files (opening and creating are blocked while &quot;<a class="term" href="#ai-file-only">Current file only</a>&quot; is on).</td><td><code>new_project</code> <code>set_document_title</code> <code>save_project</code> <code>open_file</code></td></tr>
 <tr><td><strong><a href="#ai-references">References</a></strong></td><td>Searches the images, notes and <a class="term" href="#ai-references">style rules</a> in your reference folder and the user guide, saves the current drawing as a reference, and captions references.</td><td><code>search_references</code> <code>get_reference</code> <code>get_style_rules</code> <code>add_reference</code> <code>set_reference_info</code></td></tr>
@@ -7903,6 +8062,22 @@
 </tbody>
 </table></div>
 <p>Turning a group off in <a href="#ai-generate-tips">Tools the AI can use</a> keeps the AI from using its tools. The view and drawing tools are always on.</p>
+<h4>3D layers and the Animation tab</h4>
+<ul>
+<li><code>set_model_transform</code> changes rotation, position (in world units or screen pixels) and scale per frame. It can set a whole <a class="term" href="#tools-brush-frames">frame range</a> at once, fill in the frames between, or add relative values to the current ones. <code>set_model_pivot</code> sets the center it turns around, and <code>add_model_layer</code> adds a 3D model file as a new 3D layer.</li>
+<li>In the layer list from <code>get_document</code>, <a class="term" href="#model-layer">3D object layers</a> are marked <code>model3d</code>, so the AI knows to edit them with the 3D tools instead of pixels.</li>
+<li><code>get_animation</code> reads the tab, <code>add_animation_object</code> adds a file, an open document or an empty object, and <code>set_animation_object</code> and <code>remove_animation_object</code> change or remove objects. <code>set_animation_keys</code> sets or deletes many keys at once and chooses how values change between them; <code>set_animation_scene</code> sets up the scene.</li>
+<li><code>set_animation_action</code> creates animations (walk, attack…), optionally copying the current keys, picks one, and renames, loops or deletes them. For a different motion, the AI puts it in a new animation instead of changing the current one.</li>
+<li><code>render_animation</code> renders frames so the AI can see the result, and <code>export_animation</code> turns the result into an image document in a new tab.</li>
+<li>If the <a class="term" href="#animation">Animation tab</a> is closed, the editing tools open it as a tab in the main window. With <a href="#ai-file-only">Current file only</a> on, the Animation tab tools still work; only making a new tab is blocked.</li>
+</ul>
+<h4>Importing picture files as skins</h4>
+<p><code>import_image_as_skin</code> brings one picture file into a layer as one skin. When gathering many picture files into one document, the AI uses this tool instead of copying pixels. For example, "Combine all the fish files into one, as skins" makes a new document and then calls it once per file.</p>
+<ul>
+<li>A single picture becomes one frame, a sprite sheet is cut into cells that become frames in order, and an animated picture keeps its frames. How it cuts is set by <code>split</code>: <code>auto</code> (default; cuts only a grid of 3 or more cells), <code>none</code>, <code>grid</code>, <code>count</code> or <code>blobs</code>.</li>
+<li>A cell smaller than the canvas is placed by <code>align</code> (center, bottom center or top left); a cell larger than the canvas grows the canvas around its center. Missing frames are added, and leftover frames are filled by <code>fill</code> (empty, repeat the last, or loop).</li>
+<li>On an empty layer with only one skin, that skin is renamed and used. A skin whose name already exists is replaced only with <code>replace=true</code>.</li>
+</ul>
 <h4>Tilemap tools</h4>
 <ul>
 <li>Grid floor coordinates are in cells; <a class="term" href="#tilemap-floors">free floor</a> coordinates are pixels from the grid origin. Auto-tile painting (<code>paint_auto_tile</code>) works on grid floors only. Each changing call is one undo step, and <a class="term" href="#screen-timeline">locked layers</a> and floors aren't changed.</li>
@@ -8006,7 +8181,7 @@ rows:
 </ul>
 
 <h3 id="ai-generate-tips">AI drawing tips and tools</h3>
-<figure class="shot"><img src="../assets/guide/ai-generate-7.png" alt="AI drawing tips (Characters and people edited, with the edited mark) and Tools the AI can use in the drawing settings panel" width="347" height="667" loading="lazy"><figcaption>㉔ Tip rows · ㉕ Pencil button · ㉖ edited mark · ㉗ Tools the AI can use</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/ai-generate-7.png" alt="AI drawing tips (Characters and people edited, with the edited mark) and Tools the AI can use in the drawing settings panel" width="347" height="751" loading="lazy"><figcaption>㉔ Tip rows · ㉕ Pencil button · ㉖ edited mark · ㉗ Tools the AI can use</figcaption></figure>
 <p>The lower part of the <a class="term" href="#ai-generate-settings">drawing settings</a> panel turns on or off the tips given to the AI and the tools it may use. Changes apply from the next message.</p>
 <h4>AI drawing tips</h4>
 <div class="table-wrap"><table>
@@ -8080,7 +8255,7 @@ rows:
 </tbody>
 </table></div>
 <p>When some references have no description, the window shows ⑬ "N references have no description". Descriptions and <span class="nolink">tags</span> help the AI find them.</p>
-<figure class="shot"><img src="../assets/guide/ai-references-2.png" alt="The kind filter list open" width="328" height="304" loading="lazy"><figcaption>③ Kind filter (All kinds, Character, Item, Tile, Effect, UI, Other)</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/ai-references-2.png" alt="The kind filter list open" width="328" height="311" loading="lazy"><figcaption>③ Kind filter (All kinds, Character, Item, Tile, Effect, UI, Other)</figcaption></figure>
 <h4>Using references in the chat</h4>
 <ul>
 <li><strong>Asking</strong>: say something like "Draw a 32px bat like the slime in the references." and the AI looks up the references before drawing. It searches this user guide too.</li>
@@ -8088,7 +8263,7 @@ rows:
 <li><strong>Looking it up on the web</strong>: the AI searches the web only when you ask, for example "look it up on the web and draw it". It can't see pictures on the pages and draws from what it read.</li>
 </ul>
 <h4>Folder and files</h4>
-<figure class="shot"><img src="../assets/guide/ai-references-3.png" alt="The AI references tab in Preferences" width="673" height="301" loading="lazy"><figcaption>⑭ References folder · ⑮ Change… · ⑯ Default · ⑰ Open folder · ⑱ Show built-in examples</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/ai-references-3.png" alt="The AI references tab in Preferences" width="689" height="338" loading="lazy"><figcaption>⑭ References folder · ⑮ Change… · ⑯ Default · ⑰ Open folder · ⑱ Show built-in examples</figcaption></figure>
 <ul>
 <li><strong>Folder</strong> (⑭): by default <code>&lt;settings folder&gt;/Chickxel/References</code>. Files you put there outside the app appear when the window opens.</li>
 <li><strong>Supported files</strong>: images (<code>.png</code>, <code>.gif</code>, <code>.chickxel</code>) and text notes (<code>.md</code>, <code>.txt</code>). Titles, descriptions and other details are stored in <code>index.json</code> in the same folder.</li>
@@ -8099,7 +8274,7 @@ rows:
 <div class="note"><p>References stay on your computer. Only the AI CLI you use (<a class="term" href="#ai-setup">Claude Code</a> or Codex) sees what the AI fetches with its tools.</p></div>
 
 <h3 id="ai-undo">Undoing</h3>
-<figure class="shot"><img src="../assets/guide/ai-undo.png" alt="Result image under an AI reply with the Undo this step and Add as new layer buttons" width="428" height="373" loading="lazy"><figcaption>① Result image of the reply · ② Undo this step · ③ Add as new layer</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/ai-undo.png" alt="Result image under an AI reply with the Undo this step and Add as new layer buttons" width="428" height="379" loading="lazy"><figcaption>① Result image of the reply · ② Undo this step · ③ Add as new layer</figcaption></figure>
 <figure class="shot"><img src="../assets/guide/ai-undo-2.png" alt="After pressing Undo this step: the outline is gone from the canvas and the button reads Reapply" width="1280" height="812" loading="lazy"><figcaption>④ Reapply</figcaption></figure>
 <p>Each AI reply is <strong>one</strong> undo step, so <span class="key" data-cmd="편집/실행취소"><kbd>Ctrl</kbd>+<kbd>Z</kbd></span> undoes it all at once. Each reply also has a ① result image and ② <strong>Undo this step</strong> / ④ <strong>Reapply</strong> buttons.</p>
 <h4>Adding a chat image as a new layer</h4>
@@ -8107,6 +8282,7 @@ rows:
 <ul>
 <li>It's on reply result images, <a href="#ai-generate">image generation</a> result cards whose record is gone, and images in reopened chats.</li>
 <li>Adding is one undo step; with no document open, it opens as a new document.</li>
+<li>If another <a class="term" href="#screen-workspaces">workspace tab</a> (such as Animation) is showing, it switches to the <strong>Draw</strong> tab first, then adds the image. When it opens as a new document, it also goes to the <strong>Draw</strong> tab.</li>
 <li>While the AI is working, you're only told to try again when it's done.</li>
 </ul>
 
@@ -8118,6 +8294,7 @@ rows:
 <li>Inside that image the AI can still draw, add <a class="term" href="#screen-timeline">layers</a>, <a class="term" href="#screen-timeline">frames</a> and <a class="term" href="#parts-skins">skins</a>, and add <a class="term" href="#screen-layer-effects">layer effects</a>.</li>
 <li>Opening or creating other files (new project, open) is refused with a ③ red line. Saving still works.</li>
 <li>Tools that only write outside the document, such as adding references or saving a <a class="term" href="#screen-script-effects">script effect</a>, still work.</li>
+<li>The <a href="#ai-edits">Animation tab tools</a> work too; only turning the result into a new tab is blocked.</li>
 <li>If you switch <a class="term" href="#screen-tabs">document tabs</a> while the AI works, everything except reading is refused until that turn ends.</li>
 <li>The chat shows the scope (②), like <code>Edit scope: current file "slime.chickxel" only</code>. Turn it off to lift the limit from the next message.</li>
 </ul>
@@ -8132,7 +8309,7 @@ rows:
 <h3 id="ai-external">Using other AI apps</h3>
 <p>Use this when you want another AI app, such as Claude Desktop, Cursor or <a class="term" href="#ai-setup">Codex CLI</a>, to edit the image in Chickxel. Turn it on in <strong>AI &gt; External AI Connection…</strong>; it's off at first.</p>
 <h4>Turning it on</h4>
-<figure class="shot"><img src="../assets/guide/ai-external.png" alt="The AI &gt; External AI connection window: the allow checkbox (on) with its info box, the Tools the AI can use column on the left (Open files and Image generation off) and the AI drawing tips column on the right, the connection settings JSON box with the copy button on its right, the How to connect button, and OK and Cancel" width="600" height="395" loading="lazy"><figcaption>① Allow external AI apps and its info box · ② Tools the AI can use · ③ AI drawing tips · ④ Connection settings box and copy button</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/ai-external.png" alt="The AI &gt; External AI connection window: the allow checkbox (on) with its info box, the Tools the AI can use column on the left (Open files and Image generation off) and the AI drawing tips column on the right, the connection settings JSON box with the copy button on its right, the How to connect button, and OK and Cancel" width="820" height="795" loading="lazy"><figcaption>① Allow external AI apps and its info box · ② Tools the AI can use · ③ AI drawing tips · ④ Connection settings box and copy button</figcaption></figure>
 <ul class="marks">
 <li>① <strong>Allow external AI apps</strong>: turn it on and press <strong>OK</strong> to start accepting connections. Turning it off cuts off connected apps.</li>
 <li>② <strong>Tools the AI can use</strong>: turns tool groups on or off for that app. Open files and image generation are off at first.</li>
@@ -8579,7 +8756,7 @@ tool_timeout_sec = 3600</code></pre>
 
 <section class="doc" id="language">
 <h2>Language</h2>
-<p>Chickxel includes Korean and English plus Simplified Chinese, Traditional Chinese, Japanese, Spanish, Brazilian Portuguese, German, French, Russian and Turkish. You can add other languages with a <a class="term" href="#language-make">translation CSV</a>, and edit the included text with a CSV too. A new <a class="term" href="#language-change">display language</a> takes effect after a restart.</p>
+<p>Chickxel includes Korean and English plus Simplified Chinese, Traditional Chinese, Japanese, Spanish, Brazilian Portuguese, German, French, Russian, Turkish, Indonesian, Vietnamese and Thai. You can add other languages with a <a class="term" href="#language-make">translation CSV</a>, and edit the included text with a CSV too. A new <a class="term" href="#language-change">display language</a> takes effect after a restart.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Page</th><th>Read it when</th></tr></thead>
 <tbody>
@@ -8592,14 +8769,14 @@ tool_timeout_sec = 3600</code></pre>
 <h3 id="language-change">Changing the display language</h3>
 <p>Choose the display language at the top of the <strong>General</strong> tab in <strong>Edit &gt; Preferences…</strong>. A new language takes effect after Chickxel restarts.</p>
 <h4>Choosing a language</h4>
-<figure class="shot"><img src="../assets/guide/language-change.png" alt="The Edit menu open with the Preferences… item at the bottom marked" width="347" height="635" loading="lazy"><figcaption>① Edit &gt; Preferences… (Ctrl+,)</figcaption></figure>
-<figure class="shot"><img src="../assets/guide/language-change-2.png" alt="The General tab of Preferences: the Display language list in the Language part at the top is open, showing 한국어 and English followed by 简体中文, 繁體中文, 日本語, Español, Português (Brasil), Deutsch, Français and Русский, with the OK button at the bottom right" width="991" height="832" loading="lazy"><figcaption>② Language part · ③ Display language list · ④ OK</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/language-change.png" alt="The Edit menu open with the Preferences… item at the bottom marked" width="363" height="659" loading="lazy"><figcaption>① Edit &gt; Preferences… (Ctrl+,)</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/language-change-2.png" alt="The General tab of Preferences: the Display language list in the Language part at the top is open, showing 한국어 and English followed by 简体中文, 繁體中文, 日本語, Español, Português (Brasil), Deutsch, Français, Русский, Türkçe, Bahasa Indonesia, Tiếng Việt and ไทย, with the OK button at the bottom right" width="1020" height="894" loading="lazy"><figcaption>② Language part · ③ Display language list · ④ OK</figcaption></figure>
 <ul class="marks">
 <li>Open ① <strong>Edit &gt; Preferences…</strong> (<span class="key" data-cmd="편집/환경 설정…"><kbd>Ctrl</kbd>+<kbd>,</kbd></span>). ② <strong>Language</strong> is at the top.</li>
 <li>Choose from the ③ <strong>Display language</strong> list and click ④ <strong>OK</strong>. Included languages are listed by name only, after 한국어 and English; languages added from a CSV appear as <code>Name (code)</code>. An included language edited by a CSV appears as <code>{name} (edited by CSV)</code>.</li>
 </ul>
 <h4>Restarting to apply</h4>
-<figure class="shot"><img src="../assets/guide/language-change-3.png" alt="The prompt after OK: language settings changed, restart Chickxel to apply them, with Restart now and Later buttons" width="366" height="126" loading="lazy"><figcaption>⑤ Restart now · ⑥ Later</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/language-change-3.png" alt="The prompt after OK: language settings changed, restart Chickxel to apply them, with Restart now and Later buttons" width="394" height="126" loading="lazy"><figcaption>⑤ Restart now · ⑥ Later</figcaption></figure>
 <ul class="marks">
 <li>Click ⑤ <strong>Restart now</strong> to close the app and reopen it in the new language (you're asked about unsaved documents first). Choose ⑥ <strong>Later</strong> to apply it the next time you launch.</li>
 </ul>
@@ -8610,7 +8787,7 @@ tool_timeout_sec = 3600</code></pre>
 <thead><tr><th>Item</th><th>Language shown</th></tr></thead>
 <tbody>
 <tr><td>Menus, windows and messages</td><td>The chosen language; untranslated text uses the same built-in language, or English. In a language added from a CSV, text whose English source changed in an update also shows in English (<a href="#language-make">Creating a new language</a>)</td></tr>
-<tr><td>Guide (F1)</td><td>The guide in the chosen language (Korean, English and the eight included languages), otherwise English</td></tr>
+<tr><td>Guide (F1)</td><td>The guide in the chosen language (Korean, English, Japanese, Simplified and Traditional Chinese, Spanish, French, German, Portuguese, Russian and Turkish); other languages (including Indonesian, Vietnamese and Thai) get English</td></tr>
 <tr><td>Changes in the <a class="term" href="#start-update">update dialog</a></td><td>Notes in the chosen language, or English (see <a href="#start-update">Updates</a>)</td></tr>
 <tr><td><strong>Help &gt; Website</strong> and the Website button in the About window</td><td>The Korean website for Korean, otherwise the English website</td></tr>
 <tr><td>Number and date formats</td><td>Unchanged: they follow your computer's regional format (Russian region: 1,5 · 12 345 · 02.12.2026). In regions with a decimal comma (Russia, France and others), typing <code>.</code> in a <a class="term" href="#screen-common-controls">number field</a> is also read as the decimal point (not where <code>.</code> groups digits, as in Germany or Spain).</td></tr>
@@ -8622,7 +8799,7 @@ tool_timeout_sec = 3600</code></pre>
 <h3 id="language-make">Creating a new language</h3>
 <p>To make a new language, export the translation CSV, add a language column, translate it and add the file back. Edit the CSV in a spreadsheet such as Excel or Google Sheets. You can add a partial translation; empty cells show English.</p>
 <h4>Exporting and translating</h4>
-<figure class="shot"><img src="../assets/guide/language-make.png" alt="The Language part of the General tab in Preferences: the Display language list, the Export translation CSV…, Add language from CSV… and Open language folder buttons and the note" width="961" height="209" loading="lazy"><figcaption>① Export translation CSV… · ② Add language from CSV…</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/language-make.png" alt="The Language part of the General tab in Preferences: the Display language list, the Export translation CSV…, Add language from CSV… and Open language folder buttons and the note" width="990" height="237" loading="lazy"><figcaption>① Export translation CSV… · ② Add language from CSV…</figcaption></figure>
 <ol>
 <li>Save a CSV file with ① <strong>Export translation CSV…</strong> in Preferences. You can open it in Excel, Google Sheets and so on.</li>
 <li>The first row is <code>key,ko,en,zh-Hans,…</code> (one column per included language), the second row is <code>#name,한국어,English,…</code>, and a few translation-rule rows (<code>#rule</code>) follow. Add a new column at the far right with the language code in the first row (e.g. <code>it</code>) and the language name in the second row (e.g. <code>Italiano</code>).</li>
@@ -8640,7 +8817,7 @@ tool_timeout_sec = 3600</code></pre>
 </table></div>
 <p>The exported file is comma-separated UTF-8. Importing reads comma, semicolon and tab separators, so it's fine if Excel saves with semicolons. One file can contain several language columns. Rows starting with <code>#</code>, and columns whose first-row header starts with <code>#</code>, are notes and are ignored when importing.</p>
 <h4>Adding and applying it</h4>
-<figure class="shot"><img src="../assets/guide/language-make-2.png" alt="The Display language list open after adding a CSV with an Italian column: Italiano (it) appears at the bottom, after the included languages, with the import result behind the list" width="961" height="374" loading="lazy"><figcaption>③ The language added from the CSV (e.g. Italiano (it)); the number of imported strings is shown below the list</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/language-make-2.png" alt="The Display language list open after adding a CSV with an Italian column: Italiano (it) appears at the bottom, after the included languages, with the import result behind the list" width="990" height="499" loading="lazy"><figcaption>③ The language added from the CSV (e.g. Italiano (it)); the number of imported strings is shown below the list</figcaption></figure>
 <ul class="marks">
 <li>Choose the file with ② <strong>Add language from CSV…</strong> and it appears in the ③ language list. If you added just one new language, it is selected for you. Click OK and restart to apply it.</li>
 </ul>
@@ -8659,7 +8836,7 @@ tool_timeout_sec = 3600</code></pre>
 <h4>Editing built-in text</h4>
 <p>Edit the column of an included language (<code>ko</code>, <code>en</code>, <code>ja</code> and so on) in an exported CSV and add it with <strong>Add language from CSV…</strong>: only the cells that differ from the text shipped with the app are saved in the language folder, and only those override it. If no cell differs, that language's CSV is removed.</p>
 <h4>Removing an added language</h4>
-<figure class="shot"><img src="../assets/guide/language-fix.png" alt="The Language part of the General tab in Preferences with the Open language folder button marked" width="961" height="209" loading="lazy"><figcaption>① Open language folder</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/language-fix.png" alt="The Language part of the General tab in Preferences with the Open language folder button marked" width="990" height="237" loading="lazy"><figcaption>① Open language folder</figcaption></figure>
 <ul class="marks">
 <li>① <strong>Open language folder</strong> opens the folder containing the CSV files of added languages. Deleting a file removes that language from the list, or, for a file that edited a built-in language, restores the original text.</li>
 </ul>
@@ -8686,6 +8863,7 @@ tool_timeout_sec = 3600</code></pre>
 <tr><td><a href="#screen-effect-motion">animated effect</a> <span class="term-aka nolink">(animated effects)</span></td><td>An effect that changes over its effect range (flash, shake, explode and so on).</td></tr>
 <tr><td><a href="#tilemap-animated">animated tile</a> <span class="term-aka nolink">(animated tiles)</span></td><td>A tile that cycles through several images at a set time per image.</td></tr>
 <tr><td><a href="#animation-backdrop">animation backdrop</a> <span class="term-aka nolink">(backdrop picture)</span></td><td>A view-only reference picture laid behind the animation scene.</td></tr>
+<tr><td><a href="#animation-playback">animation clip</a> <span class="term-aka nolink">(animation clips)</span></td><td>One motion (walk, attack and so on) of several that an animation file can hold; it shares the objects, has its own keys, and becomes one clip in a game engine.</td></tr>
 <tr><td><a href="#animation">Animation tab</a> <span class="term-aka nolink">(animation workspace)</span></td><td>The workspace where you place pictures on a stage as objects, animate them with keyframes and export them to a game engine.</td></tr>
 <tr><td><a href="#screen-file-browser">app trash</a></td><td>Chickxel's own trash that keeps deleted files and old export outputs for a while (separate from the Windows or macOS trash; File &gt; View <a class="term" href="#screen-file-browser">app trash</a>…).</td></tr>
 <tr><td><a href="#screen-layer-effects">apply effect permanently</a> <span class="term-aka nolink">(apply permanently, applied permanently)</span></td><td>Bakes an effect into the <a class="term" href="#screen-timeline">cel</a> pixels and removes it from the effect list.</td></tr>

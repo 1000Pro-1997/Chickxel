@@ -2196,9 +2196,9 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
             case Key.K when !cmd: KeyAll(); break;
             case Key.D when cmd: DuplicateSelected(); break;
             case Key.E when cmd && !shift: ExportFiles(); break;
-            case Key.C when cmd && !shift: CopySelected(); break;
-            case Key.X when cmd && !shift: CutSelected(); break;
-            case Key.V when cmd && !shift: PasteObjects(); break;
+            case Key.C when cmd && !shift: Copy(); break;
+            case Key.X when cmd && !shift: Cut(); break;
+            case Key.V when cmd && !shift: Paste(); break;
             case Key.A when cmd:
                 if (Selected is { } all) SelectRowKeys(all, null);
                 break;

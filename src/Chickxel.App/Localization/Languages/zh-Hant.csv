@@ -1812,7 +1812,7 @@ UiStrings.LayerEffects_IntroChildren,"
 Layers with children: choose what each effect applies to — ""This layer only"" affects just this layer's picture, ""Combined with children"" applies to the combined shape with its children and appears only in frame sheets."
 UiStrings.LayerEffects_PreviewChildren," （與子圖層合併）"," (combined with children)"
 UiStrings.LayerEffects_ScopeChildren,與子圖層合併,Combined with children
-UiStrings.LayerEffects_ScopeChildrenTip,套用到此圖層與子圖層合併後的圖像（僅限影格表，無法永久套用）。,"Applies to this layer combined with its children (frame sheets only; can't be baked)."
+UiStrings.LayerEffects_ScopeChildrenTip,作用於此圖層與子圖層合成後的圖（僅幀表；永久套用時會把改變的像素分到各個子圖層）。,"Applies to this layer combined with its children (frame sheets only; applying permanently splits the changed pixels into the child layers)."
 UiStrings.LayerEffects_ScopeOwn,僅此圖層,This layer only
 UiStrings.LayerEffects_ScopeOwnTip,只套用到此圖層本身的圖像（子圖層不變）。也會套用到圖層圖集的 sprite。,Applies only to this layer's own picture (children unchanged). Also goes into the layer atlas sprites.
 UiStrings.LayerOpacity_ByteTip,以 0-255 數值顯示及輸入（255 = 不透明）。,Show and enter as a 0-255 value (255 = opaque).

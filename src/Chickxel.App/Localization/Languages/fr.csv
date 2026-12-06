@@ -1835,7 +1835,7 @@ Calques avec enfants : choisissez la cible de chaque effet — « Ce calque seul
 Layers with children: choose what each effect applies to — ""This layer only"" affects just this layer's picture, ""Combined with children"" applies to the combined shape with its children and appears only in frame sheets."
 UiStrings.LayerEffects_PreviewChildren," (combiné avec les enfants)"," (combined with children)"
 UiStrings.LayerEffects_ScopeChildren,Combiné avec les enfants,Combined with children
-UiStrings.LayerEffects_ScopeChildrenTip,"S'applique à ce calque combiné avec ses enfants (feuilles de frames uniquement ; application définitive impossible).","Applies to this layer combined with its children (frame sheets only; can't be baked)."
+UiStrings.LayerEffects_ScopeChildrenTip,"S'applique à ce calque combiné avec ses enfants (feuilles d'images uniquement ; l'application permanente répartit les pixels modifiés entre les calques enfants).","Applies to this layer combined with its children (frame sheets only; applying permanently splits the changed pixels into the child layers)."
 UiStrings.LayerEffects_ScopeOwn,Ce calque seul,This layer only
 UiStrings.LayerEffects_ScopeOwnTip,S'applique uniquement à l'image propre de ce calque (enfants inchangés). Inclus aussi dans les sprites de l'atlas de calques.,Applies only to this layer's own picture (children unchanged). Also goes into the layer atlas sprites.
 UiStrings.LayerOpacity_ByteTip,Afficher et saisir une valeur de 0 à 255 (255 = opaque).,Show and enter as a 0-255 value (255 = opaque).

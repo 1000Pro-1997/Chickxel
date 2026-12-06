@@ -286,20 +286,29 @@ internal static class FilesShots
         });
         // ③ 프레임·레이어 메뉴의 격자로 나눠 프레임 만들기.
         MenuShot(k, m, 3, "프레임·레이어/격자로 나눠 프레임 만들기(시트 → 프레임)", "files-png-import-2", 3);
-        // ④ 나누는 기준(칸 크기 / 칸 수 / 자동) 목록을 편 창, 이어서 ⑤ 칸 크기 ⑥ 칸 수 ⑦ 자동(덩어리) 최소 크기.
+        // ④ 나누는 방법 목록을 편 창 · ⑤ 자동 찾기 · ⑥ 미리보기, 이어서 방식마다 그 방식 묶음만 보이는 창:
+        // ⑦ 격자 – 칸 크기 묶음 · ⑧ 빈 칸 건너뛰기 / ⑨ 격자 – 칸 수 묶음 / ⑩ 자동(덩어리마다) 묶음.
         k.Dialog(() => k.Command("프레임·레이어/격자로 나눠 프레임 만들기(시트 → 프레임)"), w =>
         {
             var method = ShotKit.Get<ComboBox>(w, "_method");
+            var detect = Button(w, UiStrings.SplitFrames_Detect);
+            var preview = (Control)ShotKit.Get<Control>(w, "_preview").Parent!;
             method.IsDropDownOpen = true;
             ShotKit.Pump(400);
             var list = ToolFileShotsMenus.OpenMenuRect(w) ?? throw new InvalidOperationException("split method list did not open");
-            SaveWindow(k, w, "files-png-import-3", [list], 4);
+            SaveWindow(k, w, "files-png-import-3", [list, detect, preview], 4);
             method.IsDropDownOpen = false;
             ShotKit.Pump(200);
-            var cellH = ShotKit.Get<Control>(w, "_cellSize");
-            var rows = ShotKit.Get<Control>(w, "_rows");
-            var min = ShotKit.Get<Control>(w, "_minSize");
-            SaveWindow(k, w, "files-png-import-4", [RowUpTo(cellH, w, 6), RowUpTo(rows, w, 6), RowUpTo(min, w, 6)], 5);
+            var groups = ShotKit.Get<Control[]>(w, "_groups");
+            Control ShowMethod(int index)
+            {
+                method.SelectedIndex = index;
+                ShotKit.Pump(400);
+                return groups[index];
+            }
+            SaveWindow(k, w, "files-png-import-4", [ShowMethod(0), ShotKit.Get<Control>(w, "_skipEmpty")], 7);
+            SaveWindow(k, w, "files-png-import-5", [ShowMethod(1)], 9);
+            SaveWindow(k, w, "files-png-import-6", [ShowMethod(2)], 10);
         });
     }
 

@@ -987,6 +987,12 @@ internal sealed class AnimationTimeline : Control
             items.Add(item);
         }
         if (items.Count > 0) items.Add(new Separator());
+        var copy = new MenuItem { Header = MainStrings.Menu_Edit_Copy_095 + " (Ctrl+C)", Icon = Ui.Icon(VectorIcon.Copy, 14) };
+        copy.Click += (_, _) => _ed.CopyKeys();
+        items.Add(copy);
+        var paste = new MenuItem { Header = MainStrings.Menu_Edit_Paste_097 + " (Ctrl+V)", IsEnabled = _ed.CanPasteKeys };
+        paste.Click += (_, _) => _ed.PasteKeys();
+        items.Add(paste);
         var delete = new MenuItem { Header = UiStrings.Anim_DeleteKey, Icon = Ui.Icon(VectorIcon.Trash, 14) };
         delete.Click += (_, _) =>
         {

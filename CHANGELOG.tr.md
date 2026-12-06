@@ -2,6 +2,152 @@
 
 Bu dosya, CHANGELOG.md dosyasının (İngilizce asıl metin) aynı sürüm başlıklarını kullanan çevirisidir.
 
+## v1.14.166 (2026-12-06)
+
+### Dosya listesi küçük resimleri düzenlemeleri hemen izler
+- Dosya listesi, açık belgenin güncel resmini yalnızca sekme değiştirince değil, her düzenlemeden kısa süre sonra gösterir; yapay zekanın MCP üzerinden yaptığı düzenlemeler de dahil.
+- Diskte değişen bir dosya artık uygulama yeniden başlatılana kadar eski küçük resmini korumaz.
+
+### Daha fazla 3D şekil: prizmalar, n kenarlı piramitler, düzgün çokyüzlüler, kapsüller, borular ve yuvarlama
+- Pikselden 3D'ye içindeki 3D şekiller Prizma, Düzgün çokyüzlü, Kapsül ve Boru ekler. Prizmalar ve piramitler 3 ile 12 arasında kenar sayısı alır (üçgen, beşgen, altıgen vb.).
+- Düzgün çokyüzlü, şekil kutusunu dolduran bir dörtyüzlü, sekizyüzlü, onikiyüzlü ya da yirmiyüzlü oluşturur.
+- Yuvarlama, bir kutunun tüm kenarlarını veya bir prizmanın yan kenarlarını yuvarlar; öne bakan 4 kenarlı bir prizma yuvarlatılmış dikdörtgen olur.
+- Boru, duvar kalınlığı Tüp ile ayarlanan içi boş bir silindirdir.
+
+### API anahtarları, Ollama, OpenRouter, Grok ve DeepSeek ile yapay zeka sohbeti (beta)
+- Claude, Codex ve Gemini oturum açma yerine bir API anahtarıyla da çalışabilir: anahtarı oturum açma ekranına yapıştırın; yalnızca bu bilgisayarda saklanır ve CLI'ya aktarılır.
+- Sohbet listesindeki yeni yapay zekalar CLI olmadan doğrudan kendi API'leriyle konuşur: API anahtarıyla OpenRouter, Grok (xAI) ve DeepSeek; bu bilgisayarda çalışan modellerle Ollama.
+- Diğer yapay zekalarla aynı düzenleyici araçlarını kullanırlar; araçları iyi kullanamayan modeller fazla ilerleyemeyebilir. DeepSeek resimleri göremez.
+- Kayıtlı anahtarlar AI Durumu ve Ayarlar içinden kaldırılabilir.
+- Dosya oluşturması veya düzenlemesi istendiğinde yapay zeka (sohbet ve harici bağlantılar) artık tek ve düzenli bir Chickxel projesi hedefler: diziler etiketli kareler, aynı boyuttaki varyantlar (karolar, silahlar, canavarlar) tek bir katmanın kaplamaları olarak.
+
+### Yapay zeka animasyon yapabilir: 3D nesne katmanları ve Animasyon sekmesi
+- Yapay zeka (sohbet ve Harici Yapay Zekâ Bağlantısı) 3D nesne katmanlarını kare başına döndürebilir, taşıyabilir ve ölçekleyebilir, iki anahtar arasına yumuşak dönüşler ekleyebilir, pivotlarını taşıyabilir ve 3D model dosyalarını yeni 3D katmanlar olarak ekleyebilir.
+- Yapay zeka Animasyon sekmesinde çalışabilir: resim ekleyebilir, belge (3D katmanlar 3D nesne olur) veya boş grup nesneleri açabilir, bunları değiştirebilir, yumuşatmayla birlikte çok sayıda anahtar kareyi aynı anda ayarlayıp silebilir, sahne ayarlarını değiştirebilir, oluşturulan karelere bakabilir ve sonucu yeni bir sekmeye dönüştürebilir.
+- Yapay zeka ayrı resim dosyalarını tek bir belgede tek bir katmanın kaplamaları olarak toplayabilir (dosya başına bir kaplama): tekil resimler tek kare olur, sprite sayfaları karelere bölünür (ızgara otomatik bulunur ya da belirli bir hücre boyutu veya sayısı verilir), hareketli dosyalar karelerini korur. Tuval büyür ve gerektiğinde kareler eklenir.
+- Yapay zeka araç ayarlarındaki iki yeni araç grubu, 3D nesne katmanları ve Animasyon sekmesi, diğerleri gibi kapatılabilir. Animasyon sekmesindeki her yapay zeka değişikliği orada tek bir geri alma adımıdır.
+
+### Endonezce, Vietnamca ve Tayca
+- Uygulama artık Endonezce, Vietnamca ve Tayca gösterilebilir; böylece web sitesiyle aynı 14 dile sahiptir. Tercihler > Genel > Dil içinden birini seçin.
+- Yapay zekanın yaptığı efektler de bu dillere çevrilir ve efekt dil listesi Portekizceyi uygulamanın kullandığı kod olan `pt-BR` olarak gösterir; böylece Portekizce çeviri tamamlanmış olarak işaretlenir.
+
+### Birden çok animasyon nesnesini seçme, sürükleme ve silme
+- Nesneler listesinde Ctrl+tıklama bir nesneyi ekler veya çıkarır, Shift+tıklama bir aralık seçer; bunları birlikte sürükleyin veya silin.
+- Bir üst öğeyi silmek artık alt öğelerini bir düzey yukarı taşımak yerine onları da siler.
+- Bir satırı seçtikten hemen sonra yeniden basmak yeniden adlandırma yerine sürüklemeyi başlatır; yeniden adlandırmak için çift tıklayıp bırakın.
+
+### Yürüme ve saldırı gibi birden çok animasyon tek animasyon dosyasında
+- Unity animasyon klipleri gibi, Animasyon sekmesinin oynatma çubuğunun başında animasyonları seçin ve ekleyin. Nesneler ve hiyerarşi ortaktır; animasyona göre yalnızca anahtarlar farklıdır.
+- Menüsü animasyonları çoğaltır, yeniden adlandırır, sıralar ve siler, ayrıca her birinin oyun motorlarında döngüye girip girmeyeceğini ayarlar. Her şey tek bir `.chickxel-anim` dosyasına kaydedilir.
+- Unity dışa aktarımı her animasyon için bir klibi Animator Controller durumları olarak yazar; Godot dışa aktarımı her birini AnimationPlayer içine koyar. Listedeki ilk animasyon varsayılan olarak oynatılır.
+- Açık bir belgeyi sahneye sürüklemek artık bir dosyayı sürüklemekte olduğu gibi merkezini farenin altına koyar.
+
+### Animasyon nesnelerini onay kutusuyla açıp kapatma, kare başına anahtarlı
+- Nesneler listesindeki her satır artık Unity'de bir GameObject'i açıp kapatmak gibi bir onay kutusuyla başlar. İşareti kaldırmak nesneyi ve alt öğelerini gizler.
+- Onay kutusunu değiştirmek geçerli kareye bir anahtar koyar; böylece nesneler animasyon sırasında görünüp kaybolabilir. Zaman çizelgesi bunu tam anahtarlarında değişen bir Görünür satırı olarak gösterir.
+- Unity dışa aktarımı bunu GameObject active (m_IsActive) eğrisi olarak, Godot dışa aktarımı visible izi olarak yazar.
+
+### Animasyonu dışa aktarma (GIF, APNG, PNG, MP4), dosya listesinde gruplama ve galeriye yükleme
+- Animasyon sekmesinin altındaki Dışa aktar… her animasyonu GIF, APNG, kare başına PNG veya MP4 (ffmpeg gerekir) olarak yazar. Dosyalar `{dosya adı}@{animasyon}` olarak adlandırılır ve varsayılan olarak animasyon dosyasının yanına gider.
+- `.chickxel-anim` dosyaları artık dosya listesinde ilk kare küçük resmiyle görünür ve dışa aktarılan dosyalar altlarında gruplanır. Birine tıklamak onu Animasyon sekmesinde açar (Dosya > Aç da çalışır).
+- Animasyon sekmesi görünürken Galeriye Yükle seçili animasyonu oluşturur ve GIF veya PNG olarak yükler.
+
+### Animasyon nesneleri için kaplama seçme
+- Kaplamaları olan katmanlar artık Nesneler listesinde satırlarının sağında geçerli kaplama adını gösterir; başka bir kaplamaya geçmek için tıklayın.
+- Tüm kaplamalar aynı boyut ve pivotla gelir; böylece geçiş nesneyi yerinde tutar ve animasyon dosyasına kaydedilirler.
+
+### Animasyon sekmesinin dosya listesinde çift tıklama dosyayı Çizim'de açar
+- Animasyon sekmesinin dosya listesinde bir resme çift tıklamak artık Çizim ekranına geçip onu açar. Nesne olarak eklemek için sahneye sürükleyin veya Resim ekle'yi kullanın.
+- Animasyon dosyaları (.chickxel-anim) çift tıklamayla hâlâ Animasyon sekmesinde açılır.
+
+### Animasyon sekmesinin dosya bölmesini katlama
+- Animasyon sekmesinin araç çubuğunun üstündeki klasör düğmesi, Çizim ekranının dosya bölmesi gibi soldaki Dosyalar ve Açık belgeler bölmesini katlar ve açar. Bir sonraki sefere de katlı kalır.
+
+### Animasyon nesnelerini kopyalama, kesme ve yapıştırma
+- Nesneler listesinde Ctrl+C, Ctrl+X ve Ctrl+V seçili nesneleri alt öğeleriyle birlikte kopyalar ve yapıştırır (sağ tıklama menüsünde de). Başka bir animasyon dosyasına da yapıştırılabilirler.
+- Çoğalt (Ctrl+D) artık alt öğeleri de kopyalar ve seçili birden çok nesnede aynı anda çalışır.
+- Seçili anahtar kareler kopyalanabilir (Ctrl+C), kesilebilir (Ctrl+X) ve geçerli kareye yapıştırılabilir (Ctrl+V); aralıklar, değerler ve geçişler aynı kalır, tek bir nesnenin anahtarları seçili nesneye yapıştırılır. Anahtarların sağ tık menüsünde de var.
+
+### Animasyon nesneleri için Çizimde düzenle
+- Bir nesneye sağ tıklayıp Çizimde düzenle'yi seçerek Çizim ekranına geçin, geldiği dosyayı veya açık belgeyi açın ve aynı adlı katmanı seçin.
+- Kaynağı bulunamazsa resmi yeni bir belge sekmesinde açılır.
+
+### Animasyon resmi oynatma ilk etiketle başlar ve anahtarlar silindikten sonra korunur
+- Animasyon sekmesine eklenen etiketli bir belge artık başta yalnızca ilk etiketini oynatır. Etiket yoksa eskisi gibi tüm kareleri oynatır.
+- Denetçinin Animasyon grubunda tüm oynatma anahtarlarını silmek artık, konum anahtarlarını silmenin konumu koruması gibi, oynatılanı (etiket, kare, aralık, döngü ve hız) korur.
+
+### Animasyonlar için tek dışa aktarma penceresi (Ctrl+E)
+- Animasyon sekmesinde Ctrl+E veya alttaki Dışa aktar… tek bir pencerede GIF, APNG, kare başına PNG, MP4, Unity veya Godot seçer. Ayrı Unity ve Godot düğmeleri bu pencereye taşındı.
+
+### Animasyon içe aktarma bölmesinde Animasyonlar düğmesi
+- Animasyon sekmesinin solundaki içe aktarma bölmesinde yalnızca animasyon dosyalarını (.chickxel-anim) gösteren yeni bir Animasyonlar düğmesi var. Açmak için birine çift tıklayın.
+
+### Üst katman efektleri Animasyon'da Çizim'dekiyle aynı görünür
+- Alt katmanlarla birlikte olarak ayarlanmış bir üst katmandaki efekt (örneğin bir karakterin çevresindeki dış çizgi), Animasyon'a getirildiğinde her parça onunla çizilmiş gibi parçalar arasında bölünür: efektin değiştirdiği bir piksel orada çizilen parçaya, resmin çevresindeki yeni bir piksel (dış çizgi, gölge) en yakın parçaya gider. Karakter Çizim'dekiyle aynı görünür ve bir parçayı döndürmek dış çizginin kendi payını da onunla götürür.
+- Kalıcı olarak uygula artık Alt katmanlarla birlikte efektlerde de çalışır. Değişen pikseller alt katmanlar arasında aynı şekilde bölünür (parçalar sığacak şekilde büyür).
+- Katman opaklığı resme işlenmek yerine nesnenin opaklığı olarak gelir; böylece bir üst öğe alt öğelerini de soldurur.
+
+### Animasyon efektleri: kesme izi
+- Animasyon araç çubuğunda dosyalar düğmesinin altındaki yeni efektler düğmesi, Çizim'in efekt listesi gibi sol sütunda Animasyon efektleri listesini açar: tek başına sütunu doldurur, dosyalarla birlikte sütunu üst ve alt olarak paylaşırlar. Her efekt hareketli bir önizleme gösterir ve bir arama kutusu vardır. Bir efekti zaman çizelgesinde bir nesne satırına (o karede başlar) veya sahnedeki bir nesneye sürükleyin; çift tıklama onu seçili nesneye ekler.
+- Kesme izi, bir silahın savrulduğu yere hilal çizer. Varsayılan olarak ekran çözünürlüğünde yumuşak çizilir: parlak bir dış kenar ve solup giden yarı saydam bir iç kısım. Resim pikselleriyle boya ile aynı görünüm resim pikseli ızgarasında piksel sanatına dönüştürülür: her pikselin parlaklığı üç tondan biri olur (kenar, ışık, bant rengi) ve yarı saydam iç kısım üç opaklık basamağını (%35, %65, %100) korur, tek başına kalan pikseller kaldırılır. Bant rengi, Çizim'in efekt renkleri gibi düz renk veya degrade olabilir: degrade izin başından kuyruğuna doğru ilerler ya da zamanla değişen tek renk olarak efekt oynarken değişir: en yeni kenar parlaktır, eski kısımlar incelir, efekt bittikten birkaç kare sonra titreşimle (dither) solar. Nesnenin pivotundan en uzak pikseli uç olarak alır, bu yüzden pivotu sapa koyun.
+- Yapay zeka Animasyon sekmesinin animasyonlarını yönetebilir (yeni, seçme, yeniden adlandırma, döngü, silme) ve farklı bir hareketi geçerli animasyonun ardına anahtar eklemek yerine kendi adlı animasyonuna koyar.
+- Yapay zeka sohbet penceresi: pencere dar olduğunda Görüntü, Tuvali ekle, Eskiz defteri ve Yalnızca geçerli dosya düğmeleri küçülür (simgeler kalır, adlar kısaltılır; üzerine gelmek tam adı ve açıklamayı gösterir) ve Gönder her zaman tamamen görünür kalır.
+- Animasyon sekmesi artık beta olarak işaretli değil; bunun yerine Animasyon efektleri beta olarak işaretlendi.
+- Efektler zaman çizelgesinde çubuk olarak görünür: taşımak için sürükleyin, uzatmak için uçlarını sürükleyin, kaldırmak için sağ tıklayın veya Delete'e basın. Efektin ayarları (kareler, renkler, iz uzunluğu, bant başlangıcı, titreşim, önde) denetçinin üstünde görünür. Her animasyon kendi efektlerini tutar ve bunlar GIF, video ve resim dışa aktarımlarına çizilir.
+
+### Animasyon zaman çizelgesi: Tümü satırı ve anahtar işaretleri
+- Zaman çizelgesinin en üst satırı Tümü, her nesnenin anahtarlarını kare başına toplar. O karedeki tüm anahtarları seçmek (ve sürüklemek) için oradaki bir anahtara, tüm anahtarları seçmek için ada tıklayın.
+- Herhangi bir anahtarı olan kareler, kare numaralarının altında küçük bir işaret alır.
+
+### Animasyon kaldığınız yerden yeniden açılır
+- Animasyon dosyaları, Çizim'deki belgeler gibi sahnenin üstündeki sekmelerde açılır. Yeni ve Aç bir sekme ekler ve her sekme kendi geri alma geçmişini, seçimini ve karesini tutar.
+- Animasyon sekmesinde açık olan animasyon dosyaları, Chickxel bir sonraki başlatıldığında aynı sekme seçili olarak yeniden açılır.
+- Fon ve yakalama düğmeleri üst çubuğa, AI düğmesinin yanına taşındı (Animasyon kendi penceresindeyken sahnenin üstünde kalırlar).
+- Bir animasyon dosyasını açmak, bağlı belgelerindeki değişiklikleri (yeni efektler vb.) yalnızca Çizim'e uğradıktan sonra değil hemen getirir.
+
+### Alt katmanları olan bir katmana eklenen efektler alt katmanları da kapsar
+- Alt katmanları olan bir katmana (örneğin bir karakter) eklenen efekt artık baştan alt katmanlarıyla birleştirilmiş resme uygulanır; böylece üst katmandaki dış çizgi tüm karakterin çevresinden geçer.
+- Araç ayarlarındaki efekt ayarlarında artık Uygulama hedefi (Yalnızca bu katman · Alt katmanlarla birlikte) var; böylece Efektler penceresini açmadan değiştirebilirsiniz.
+
+### Zaman çizelgesinde seçilen efektin ayarları araç ayarlarının üstünde görünür
+- Zaman çizelgesinde bir efekt seçmek artık ayarlarını Araç ayarları panelinin en üstünde gösterir; böylece bulmak için aşağı kaydırmanız gerekmez.
+
+### Animasyon nesneleri geldikleri belgeye bağlı kalır
+- Çizim'de bir katmanın resmini veya pivotunu değiştirmek artık o belgeden alınan animasyon nesnelerinde hemen görünür (yeniden sürüklemeye gerek yok). Taşınan bir pivot resmi yerinde tutar.
+- Animasyon'da bir pivotu değiştirmek o katmanın pivotunu da değiştirir (açık olmayan bir belge bir Çizim sekmesinde açılır; kaydetmeyi siz yaparsınız).
+
+### Animasyon dışa aktarımı Çizim'deki gibi bir dışa aktarma listesi kullanır
+- Animasyon Dışa aktarma penceresi (Ctrl+E) artık Çizim'inkine benzer: solda dışa aktarma listesi, ortada biçim, ad, konum ve animasyonlar, sağda oynayan bir önizleme.
+- Liste animasyon dosyasına kaydedilir ve kutusu işaretli satırlar her kaydettiğinizde (Ctrl+S) yeniden oluşturulur.
+
+### Animasyon zaman çizelgesini kendi penceresine ayırma
+- Animasyon oynatma çubuğunun sağ ucundaki Ayır düğmesi, oynatma çubuğunu ve zaman çizelgesini büyütebilmeniz için kendi penceresine taşır (sahne tüm orta paneli kaplar). Geri koymak için pencereyi kapatın.
+
+### Animasyon sekmesinde de kaplama önizlemeleri
+- Bir animasyon nesnesinin kaplama çipi artık zaman çizelgesinin kaplama çipiyle aynı menüyü açar. Önizleme olarak göster açıkken her kaplama seçilecek bir resim kartıdır (ikisi ayarı paylaşır).
+
+### Açılır liste açıkken düğmeler ilk tıklamaya yanıt verir
+- Bir açılır liste veya ad önerisi listesi açıkken başka bir düğmeye tıklamak listeyi kapatıyor ama başka bir şey yapmıyordu, bu yüzden ikinci bir tıklama gerekiyordu. Tıklama artık listeyi kapatır ve düğmeye basar.
+- Aynı düzeltme Animasyon sekmesinin zamanlama balonu, yapay zeka sohbetinin resim balonu ve karo seti panelindeki karo ve otomatik karo menüleri için de geçerlidir.
+
+### Yapay zeka sohbetinden veya Piksele Dönüştür'den resim eklemek Çizim sekmesine geçer
+- Yapay zeka sohbetindeki Yeni katman olarak ekle ve Piksele Dönüştür'deki Uygula, başka bir sekme görünürken artık Çizim sekmesine geçer; böylece eklenen resmin dönüştürme modu hemen ekranda olur.
+- Hiçbir şey açık değilken resim aynı şekilde Çizim sekmesinde yeni bir belge olarak açılır.
+
+### Zaman çizelgesinde üzerine gelince tam etiket adları
+- Bir etiket adı zaman çizelgesinin etiket şeridindeki kutusuna sığmadığında, etiketin üzerine gelmek tam adı bir araç ipucunda gösterir.
+- Sığan adlar araç ipucu göstermez ve etikete basmak fare yeniden hareket edene kadar onu gizler.
+
+### Oynatma seçili kareleri döngüye alır
+- Zaman çizelgesinde iki veya daha fazla kare başlığı seçiliyken (sürükleme, Shift+tıklama veya Ctrl+tıklama) oynatma yalnızca o kareleri döngüye alır; yan yana olmayan kareler sırayla oynatılır.
+- Seçili bir etiket yönü ve bir kez oynatma ayarıyla hâlâ önceliklidir. Hücreleri veya katmanları ya da tek bir kareyi seçmek yeniden tüm kareleri oynatır.
+- Oynatırken seçimi değiştirmek döngüyü hemen günceller.
+
+### Önizleme oynatma ayarları: bir kez oynat, belirli sayı, sonda duraklama
+- Önizlemenin oynat düğmesinin yanındaki ok oynatma ayarlarını açar. Varsayılan hâlâ sonsuz döngüdür.
+- Bir kez oynat her basışta ilk kareden bir tur oynatıp durur; Belirli sayı o kadar tur oynatır.
+- Son kareden sonra altındaki Duraklat (ms), başa dönmeden önce son kareyi o kadar daha uzun gösterir. Ayarlar uygulamayla birlikte kaydedilir.
+
 ## v1.14.165 (2026-12-05)
 
 ### Betik efektleri 3D nesne katmanlarını döndürüp ölçekleyebilir

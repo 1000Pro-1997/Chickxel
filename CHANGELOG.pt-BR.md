@@ -2,6 +2,152 @@
 
 Esta é uma tradução do CHANGELOG.md (original em inglês) com os mesmos títulos de versão.
 
+## v1.14.166 (2026-12-06)
+
+### As miniaturas da lista de arquivos acompanham as edições na hora
+- A lista de arquivos mostra a imagem atual do documento aberto logo após cada edição, inclusive as feitas pela IA via MCP, e não só ao trocar de aba.
+- Um arquivo alterado no disco não mantém mais a miniatura antiga até o app ser reiniciado.
+
+### Mais formas 3D: prismas, pirâmides de n lados, sólidos platônicos, cápsulas, canos e arredondamento
+- As formas 3D do Pixel para 3D ganham Prisma, Sólido platônico, Cápsula e Cano. Prismas e pirâmides aceitam de 3 a 12 lados (triangular, pentagonal, hexagonal e assim por diante).
+- Sólido platônico cria um tetraedro, octaedro, dodecaedro ou icosaedro que preenche a caixa da forma.
+- Arredondamento arredonda todas as arestas de uma caixa ou as arestas laterais de um prisma; um prisma de 4 lados virado para a frente vira um retângulo arredondado.
+- Cano é um cilindro oco cuja espessura de parede é definida em Tubo.
+
+### Chat de IA com chaves de API, Ollama, OpenRouter, Grok e DeepSeek (beta)
+- Claude, Codex e Gemini também podem funcionar com uma chave de API em vez de login: cole a chave na tela de login; ela fica salva só neste computador e é passada para a CLI.
+- Novas IAs na lista do chat falam direto com suas APIs, sem CLI: OpenRouter, Grok (xAI) e DeepSeek com uma chave de API, e Ollama com modelos rodando neste computador.
+- Elas usam as mesmas ferramentas do editor que as outras IAs; modelos que lidam mal com ferramentas podem não ir longe. O DeepSeek não consegue ver imagens.
+- Chaves salvas podem ser removidas em Status da IA e em Preferências.
+- Quando pedem para criar ou organizar arquivos, a IA (chat e conexões externas) agora busca um único projeto Chickxel organizado: sequências como quadros com tags e variantes do mesmo tamanho (tiles, armas, monstros) como skins de uma camada.
+
+### A IA pode animar: camadas de objeto 3D e a aba Animação
+- A IA (chat e Conexão de IA externa) pode girar, mover e escalar camadas de objeto 3D por quadro, preencher giros suaves entre duas chaves, mover o pivô e adicionar arquivos de modelo 3D como novas camadas 3D.
+- A IA pode trabalhar na aba Animação: adicionar imagens, abrir documentos (camadas 3D viram objetos 3D) ou objetos de grupo vazios, alterá-los, definir e apagar várias chaves de uma vez com suavização, mudar as configurações da cena, ver quadros renderizados e transformar o resultado em uma nova aba.
+- A IA pode reunir arquivos de imagem separados em um documento como skins de uma camada (uma skin por arquivo): imagens soltas viram um quadro, sprite sheets são cortadas em quadros (grade detectada automaticamente, ou um tamanho ou número de células informado) e arquivos animados mantêm seus quadros. O canvas cresce e quadros são adicionados conforme necessário.
+- Dois novos grupos de ferramentas nas configurações de ferramentas da IA, camadas de objeto 3D e aba Animação, podem ser desativados como os outros. Cada alteração da IA na aba Animação é um passo de desfazer lá.
+
+### Indonésio, vietnamita e tailandês
+- O app agora pode ser exibido em indonésio, vietnamita e tailandês, ficando com os mesmos 14 idiomas do site. Escolha um em Preferências > Geral > Idioma.
+- Efeitos feitos pela IA também são traduzidos para esses idiomas, e a lista de idiomas do efeito mostra o português como `pt-BR`, o código que o app usa, então uma tradução para português aparece como concluída.
+
+### Selecionar, arrastar e apagar vários objetos de animação
+- Na lista Objetos, Ctrl+clique adiciona ou remove um objeto e Shift+clique seleciona um intervalo; arraste ou apague todos juntos.
+- Apagar um pai agora apaga também os filhos, em vez de subi-los um nível.
+- Pressionar uma linha de novo logo depois de selecioná-la inicia um arraste em vez de renomear; dê um clique duplo e solte para renomear.
+
+### Várias animações, como andar e atacar, em um arquivo de animação
+- Escolha e adicione animações no início da barra de reprodução da aba Animação, como os clipes de animação do Unity. Objetos e hierarquia são compartilhados; só as chaves mudam por animação.
+- O menu dela duplica, renomeia, reordena e apaga animações e define se cada uma repete em engines de jogo. Tudo é salvo em um arquivo `.chickxel-anim`.
+- A exportação para Unity grava um clipe por animação como estados do Animator Controller; a exportação para Godot coloca cada uma no AnimationPlayer. A primeira da lista toca por padrão.
+- Arrastar um documento aberto para o palco agora coloca o centro dele sob o mouse, igual a arrastar um arquivo.
+
+### Ligar e desligar objetos de animação com uma caixa de seleção, com chaves por quadro
+- Cada linha da lista Objetos agora começa com uma caixa de seleção, como ligar ou desligar um GameObject no Unity. Desmarcar oculta o objeto e seus filhos.
+- Mudar a caixa define uma chave no quadro atual, então objetos podem aparecer e sumir durante uma animação. A linha do tempo mostra isso como uma linha Visível que muda exatamente nas chaves.
+- A exportação para Unity grava isso como uma curva de GameObject ativo (m_IsActive); a exportação para Godot, como uma trilha visible.
+
+### Exportação de animação (GIF, APNG, PNG, MP4), agrupada na lista de arquivos, e envio à galeria
+- Exportar… na parte de baixo da aba Animação grava cada animação como GIF, APNG, PNG por quadro ou MP4 (precisa de ffmpeg). Os arquivos se chamam `{nome do arquivo}@{animação}` e ficam ao lado do arquivo de animação por padrão.
+- Arquivos `.chickxel-anim` agora aparecem na lista de arquivos com uma miniatura do primeiro quadro, com os arquivos exportados agrupados abaixo. Clicar em um abre na aba Animação (Arquivo > Abrir também funciona).
+- Enviar à galeria com a aba Animação visível renderiza a animação selecionada e a envia como GIF ou PNG.
+
+### Escolher skins para objetos de animação
+- Camadas com skins agora mostram o nome da skin atual à direita da linha na lista Objetos; clique para trocar por outra skin.
+- Todas as skins vêm com o mesmo tamanho e pivô, então trocar mantém o objeto no lugar, e elas são salvas no arquivo de animação.
+
+### Clique duplo na lista de arquivos da aba Animação abre o arquivo em Desenhar
+- Clicar duas vezes em uma imagem na lista de arquivos da aba Animação agora muda para a tela Desenhar e a abre. Para adicioná-la como objeto, arraste-a para o palco ou use Adicionar imagem.
+- Arquivos de animação (.chickxel-anim) continuam abrindo na aba Animação com clique duplo.
+
+### Recolher o painel de arquivos da aba Animação
+- O botão de pasta no topo da barra de ferramentas da aba Animação recolhe e expande o painel Arquivos e Documentos abertos à esquerda, como o painel de arquivos da tela Desenhar. Ele continua recolhido na próxima vez.
+
+### Copiar, recortar e colar objetos de animação
+- Na lista Objetos, Ctrl+C, Ctrl+X e Ctrl+V copiam e colam os objetos selecionados junto com os filhos (também no menu do botão direito). Eles também podem ser colados em outro arquivo de animação.
+- Duplicar (Ctrl+D) agora copia os filhos também e funciona em vários objetos selecionados de uma vez.
+- Os quadros-chave selecionados podem ser copiados (Ctrl+C), recortados (Ctrl+X) e colados (Ctrl+V) no quadro atual, com o mesmo espaçamento, valores e curvas; chaves de um só objeto são coladas no objeto selecionado. Também no menu de clique direito das chaves.
+
+### Editar em Desenhar para objetos de animação
+- Clique com o botão direito em um objeto e escolha Editar em Desenhar para mudar para a tela Desenhar, abrir o arquivo ou documento aberto de onde ele veio e selecionar a camada com o mesmo nome.
+- Se a origem não for encontrada, a imagem abre como uma nova aba de documento.
+
+### A reprodução de imagens na Animação começa na primeira tag e se mantém ao apagar chaves
+- Um documento com tags adicionado à aba Animação agora toca só a primeira tag no começo. Sem tags, toca todos os quadros como antes.
+- Apagar todas as chaves de reprodução no grupo Animação do inspetor agora mantém o que estava tocando (tag, quadro, intervalo, repetição e velocidade), do mesmo jeito que apagar chaves de posição mantém a posição.
+
+### Uma janela de exportação para animações (Ctrl+E)
+- Na aba Animação, Ctrl+E ou Exportar… na parte de baixo escolhe GIF, APNG, PNG por quadro, MP4, Unity ou Godot em uma única janela. Os botões separados de Unity e Godot foram para dentro dela.
+
+### Botão Animações no painel de importação da Animação
+- O painel de importação à esquerda da aba Animação tem um novo botão Animações que mostra só arquivos de animação (.chickxel-anim). Clique duas vezes em um para abri-lo.
+
+### Efeitos do pai ficam iguais na Animação e em Desenhar
+- Um efeito em uma camada pai definido como Combinado com filhas (um contorno em volta de um personagem, por exemplo) é dividido entre as partes ao ir para a Animação, como se cada parte tivesse sido desenhada com ele: um pixel que o efeito mudou vai para a parte desenhada ali, e um pixel novo em volta da imagem (contorno, sombra) vai para a parte mais próxima. O personagem fica igual a Desenhar, e girar uma parte leva junto a parte dela do contorno.
+- Aplicar permanentemente agora funciona também para efeitos Combinado com filhas. Os pixels alterados são divididos entre as camadas filhas do mesmo jeito (as partes crescem para caber).
+- A opacidade da camada vem como opacidade do objeto em vez de ficar embutida na imagem, então um pai também esmaece os filhos.
+
+### Efeitos de animação: rastro de corte
+- Um novo botão de efeitos abaixo do botão de arquivos na barra de ferramentas da Animação abre a lista Efeitos de animação na coluna da esquerda, como a lista de efeitos de Desenhar: sozinha ela preenche a coluna; junto com os arquivos, os dois dividem a coluna em cima e embaixo. Cada efeito mostra uma prévia animada, e há uma caixa de busca. Arraste um efeito para a linha de um objeto na linha do tempo (ele começa naquele quadro) ou para um objeto no palco; clique duplo adiciona ao objeto selecionado.
+- Rastro de corte desenha uma meia-lua por onde uma arma passou. Por padrão é desenhado suave na resolução da tela: uma borda externa brilhante e um interior translúcido que desaparecem. Com Pintar em pixels da imagem o mesmo visual vira pixel art na grade de pixels da imagem: o brilho de cada pixel vira um de três tons (borda, luz, cor da faixa) e o interior translúcido mantém três níveis de opacidade (35, 65, 100%), sem pixels soltos. A cor da faixa pode ser uma cor sólida ou um degradê, como as cores de efeito de Desenhar: um degradê vai da cabeça do rastro até a cauda ou, como uma cor que muda com o tempo, muda enquanto o efeito toca: a borda mais nova é brilhante, as partes mais antigas afinam, recebem dither e somem alguns quadros depois do fim do efeito. A ponta é o pixel mais distante do pivô do objeto, então coloque o pivô no cabo.
+- A IA pode gerenciar as animações da aba Animação (criar, selecionar, renomear, repetição, apagar) e coloca um movimento diferente em uma animação própria com nome em vez de adicionar chaves depois da atual.
+- Janela do chat de IA: quando a janela é estreita, os botões Imagem, Anexar canvas, Bloco de esboço e Só o arquivo atual encolhem (os ícones ficam, os nomes são encurtados; passar o mouse mostra o nome completo e a descrição), e Enviar fica sempre totalmente visível.
+- A aba Animação não é mais marcada como beta; os Efeitos de animação passam a ser marcados como beta.
+- Os efeitos aparecem como barras na linha do tempo: arraste para mover, arraste as pontas para alongar, clique com o botão direito ou Delete para remover. As configurações do efeito (quadros, cores, comprimento do rastro, início da faixa, dither, na frente) aparecem no topo do inspetor. Cada animação guarda seus próprios efeitos, e eles são desenhados nas exportações de GIF, vídeo e imagem.
+
+### Linha do tempo da animação: linha Tudo e marcas de chave
+- A linha de cima da linha do tempo, Tudo, reúne as chaves de todos os objetos por quadro. Clique em uma chave ali para selecionar (e arrastar) todas as chaves daquele quadro, ou clique no nome para selecionar todas as chaves.
+- Quadros que têm alguma chave ganham uma pequena marca abaixo dos números de quadro.
+
+### A Animação reabre onde você parou
+- Arquivos de animação abrem em abas acima do palco, como documentos em Desenhar. Novo e Abrir adicionam uma aba, e cada aba mantém seu próprio desfazer, seleção e quadro.
+- Os arquivos de animação que estavam abertos na aba Animação abrem de novo na próxima vez que você iniciar o Chickxel, com a mesma aba escolhida.
+- Fundo de referência e os botões de snap foram para a barra superior, ao lado do botão de IA (eles ficam acima do palco quando a Animação está na própria janela).
+- Abrir um arquivo de animação traz na hora as mudanças dos documentos vinculados (novos efeitos e assim por diante), em vez de só depois de passar por Desenhar.
+
+### Efeitos adicionados a uma camada com filhas cobrem as filhas também
+- Um efeito adicionado a uma camada que tem filhas (um personagem, por exemplo) agora se aplica desde o início à imagem combinada com as filhas, então um contorno no pai envolve o personagem inteiro.
+- As configurações do efeito em Config. da ferramenta agora têm Aplicar a (Só esta layer · Combinado com filhas), para trocar sem abrir a janela Efeitos.
+
+### As configurações do efeito escolhido na linha do tempo aparecem acima das configurações da ferramenta
+- Escolher um efeito na linha do tempo agora mostra as configurações dele no topo do painel Config. da ferramenta, sem precisar rolar para baixo para encontrá-las.
+
+### Objetos de animação continuam ligados ao documento de onde vieram
+- Mudar a imagem ou o pivô de uma camada em Desenhar agora aparece na hora nos objetos de animação tirados daquele documento (sem precisar arrastá-lo de novo). Um pivô movido mantém a imagem onde está.
+- Mudar um pivô na Animação muda também o pivô daquela camada (um documento que não está aberto é aberto em uma aba de Desenhar; você mesmo o salva).
+
+### A exportação de animação usa uma lista de exportação, como Desenhar
+- A janela Exportar da animação (Ctrl+E) agora é como a de Desenhar: a lista de exportação à esquerda, formato, nome, local e animações no meio e uma prévia tocando à direita.
+- A lista é salva no arquivo de animação, e as linhas com a caixa marcada são refeitas toda vez que você salva (Ctrl+S).
+
+### Destacar a linha do tempo da animação em uma janela própria
+- O botão Destacar na ponta direita da barra de reprodução da Animação move a barra de reprodução e a linha do tempo para uma janela própria, para você deixá-las grandes (o palco ocupa todo o painel central). Feche a janela para devolvê-las.
+
+### Prévias de skins também na aba Animação
+- O chip de skin de um objeto de animação agora abre o mesmo menu que o chip de skin da linha do tempo. Com Mostrar como prévias ligado, cada skin é um cartão com imagem para escolher (os dois compartilham a configuração).
+
+### Botões respondem ao primeiro clique com uma lista suspensa aberta
+- Com uma lista suspensa ou uma lista de sugestões de nome aberta, clicar em outro botão fechava a lista mas não fazia mais nada, então era preciso um segundo clique. Agora o clique fecha a lista e pressiona o botão.
+- A mesma correção vale para o balão de tempos da aba Animação, o balão de imagem do chat de IA e os menus de tile e autotile no painel de tilesets.
+
+### Adicionar uma imagem pelo chat de IA ou pelo Pixelizar muda para a aba Desenhar
+- Adicionar como nova camada no chat de IA e Aplicar no Pixelizar agora mudam para a aba Desenhar quando outra aba está à mostra, então o modo de transformação da imagem adicionada aparece na tela na hora.
+- Quando nada está aberto, a imagem abre do mesmo jeito como um novo documento na aba Desenhar.
+
+### Nomes completos das tags ao passar o mouse na linha do tempo
+- Quando o nome de uma tag não cabe na caixa da faixa de tags da linha do tempo, passar o mouse sobre a tag mostra o nome inteiro em uma dica.
+- Nomes que cabem não mostram dica, e pressionar a tag a esconde até o mouse se mover de novo.
+
+### A reprodução repete os quadros selecionados
+- Com dois ou mais cabeçalhos de quadro selecionados na linha do tempo (arrastar, Shift+clique ou Ctrl+clique), a reprodução repete só esses quadros; quadros que não são vizinhos tocam em ordem.
+- Uma tag selecionada continua tendo prioridade, com sua direção e a configuração de tocar uma vez. Selecionar cels ou camadas, ou um só quadro, volta a tocar todos os quadros.
+- Mudar a seleção durante a reprodução atualiza a repetição na hora.
+
+### Configurações de reprodução da prévia: tocar uma vez, um número fixo, pausa no fim
+- A seta ao lado do botão de reproduzir da prévia abre as configurações de reprodução. O padrão continua sendo repetir sem parar.
+- Reproduzir uma vez toca uma passada a partir do primeiro quadro a cada clique e para; Número fixo toca essa quantidade de passadas.
+- Pausa (ms) em Depois do último quadro mostra o último quadro por esse tempo a mais antes de voltar ao início. As configurações são salvas com o app.
+
 ## v1.14.165 (2026-12-05)
 
 ### Efeitos de script podem girar e escalar camadas de objeto 3D

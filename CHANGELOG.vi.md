@@ -2,6 +2,152 @@
 
 Tệp này là bản dịch của CHANGELOG.md (bản gốc tiếng Anh) và dùng cùng các tiêu đề phiên bản.
 
+## v1.14.166 (2026-12-06)
+
+### Ảnh thu nhỏ trong danh sách tệp cập nhật ngay theo chỉnh sửa
+- Danh sách tệp hiển thị hình hiện tại của tài liệu đang mở ngay sau mỗi lần chỉnh sửa, kể cả chỉnh sửa do AI thực hiện qua MCP, chứ không chỉ sau khi chuyển thẻ.
+- Tệp bị thay đổi trên đĩa không còn giữ ảnh thu nhỏ cũ cho đến khi khởi động lại ứng dụng.
+
+### Thêm hình 3D: lăng trụ, chóp n cạnh, khối đa diện đều, viên nang, ống rỗng và bo tròn
+- Hình 3D trong Pixel sang 3D có thêm Lăng trụ, Khối đa diện đều, Viên nang và Ống rỗng. Lăng trụ và hình chóp nhận số cạnh từ 3 đến 12 (tam giác, ngũ giác, lục giác, v.v.).
+- Khối đa diện đều tạo khối tứ diện, bát diện, thập nhị diện hoặc nhị thập diện lấp đầy hộp hình.
+- Bo tròn làm tròn mọi cạnh của hộp hoặc các cạnh bên của lăng trụ; lăng trụ 4 cạnh quay mặt về phía trước trở thành hình chữ nhật bo góc.
+- Ống rỗng là hình trụ rỗng có độ dày thành được đặt bằng Ống.
+
+### Trò chuyện AI với khóa API, Ollama, OpenRouter, Grok và DeepSeek (beta)
+- Claude, Codex và Gemini cũng có thể chạy bằng khóa API thay vì đăng nhập: dán khóa vào màn hình đăng nhập; khóa chỉ được lưu trên máy tính này và được chuyển cho CLI.
+- Các AI mới trong danh sách trò chuyện nói chuyện trực tiếp với API của chúng mà không cần CLI: OpenRouter, Grok (xAI) và DeepSeek bằng khóa API, và Ollama với các mô hình chạy trên máy tính này.
+- Chúng dùng cùng công cụ chỉnh sửa như các AI khác; mô hình xử lý công cụ kém có thể không làm được nhiều. DeepSeek không thể xem hình ảnh.
+- Có thể xóa các khóa đã lưu trong Trạng thái AI và Cài đặt.
+- Khi được yêu cầu tạo hoặc sắp xếp tệp, AI (trò chuyện và kết nối bên ngoài) giờ hướng tới một dự án Chickxel gọn gàng: chuỗi hình là các khung có thẻ, các biến thể cùng kích thước (ô gạch, vũ khí, quái vật) là skin của một lớp.
+
+### AI có thể làm hoạt ảnh: lớp đối tượng 3D và thẻ Hoạt ảnh
+- AI (trò chuyện và Kết nối AI bên ngoài) có thể xoay, di chuyển và co giãn lớp đối tượng 3D theo từng khung, điền chuyển động xoay mượt giữa hai khóa, di chuyển điểm xoay và thêm tệp mô hình 3D làm lớp 3D mới.
+- AI có thể làm việc trong thẻ Hoạt ảnh: thêm hình, mở tài liệu (lớp 3D trở thành đối tượng 3D) hoặc đối tượng nhóm trống, thay đổi chúng, đặt và xóa nhiều khung khóa cùng lúc kèm easing, thay đổi cài đặt cảnh, xem các khung đã kết xuất và biến kết quả thành thẻ mới.
+- AI có thể gom các tệp hình riêng lẻ vào một tài liệu dưới dạng skin của một lớp (mỗi tệp một skin): hình đơn trở thành một khung, sprite sheet được cắt thành các khung (lưới được tìm tự động, hoặc theo kích thước ô hay số lượng cho trước), tệp động giữ nguyên các khung. Canvas được mở rộng và khung được thêm khi cần.
+- Hai nhóm công cụ mới trong cài đặt công cụ AI, Lớp đối tượng 3D và Thẻ Hoạt ảnh, có thể tắt như các nhóm khác. Mỗi thay đổi của AI trong thẻ Hoạt ảnh là một bước hoàn tác ở đó.
+
+### Tiếng Indonesia, tiếng Việt và tiếng Thái
+- Ứng dụng giờ có thể hiển thị bằng tiếng Indonesia, tiếng Việt và tiếng Thái, nên có cùng 14 ngôn ngữ như trang web. Chọn trong Tùy chọn > Chung > Ngôn ngữ.
+- Hiệu ứng do AI tạo cũng được dịch sang các ngôn ngữ này, và danh sách ngôn ngữ của hiệu ứng hiển thị tiếng Bồ Đào Nha là `pt-BR`, mã mà ứng dụng dùng, nên bản dịch tiếng Bồ Đào Nha được đánh dấu là đã xong.
+
+### Chọn, kéo và xóa nhiều đối tượng hoạt ảnh
+- Trong danh sách Đối tượng, Ctrl+nhấp thêm hoặc bỏ một đối tượng và Shift+nhấp chọn một dải; kéo hoặc xóa chúng cùng lúc.
+- Xóa đối tượng cha giờ cũng xóa các đối tượng con thay vì đưa chúng lên một cấp.
+- Nhấn lại một hàng ngay sau khi chọn sẽ bắt đầu kéo thay vì đổi tên; nhấp đúp rồi thả để đổi tên.
+
+### Nhiều hoạt ảnh như đi bộ và tấn công trong một tệp hoạt ảnh
+- Chọn và thêm hoạt ảnh ở đầu thanh phát của thẻ Hoạt ảnh, giống clip hoạt ảnh của Unity. Đối tượng và phân cấp được dùng chung; chỉ các khóa khác nhau theo từng hoạt ảnh.
+- Menu của nó nhân bản, đổi tên, sắp xếp lại và xóa hoạt ảnh, và đặt việc mỗi hoạt ảnh có lặp trong game engine hay không. Mọi thứ được lưu trong một tệp `.chickxel-anim`.
+- Xuất Unity ghi mỗi hoạt ảnh thành một clip dưới dạng state của Animator Controller; xuất Godot đưa từng hoạt ảnh vào AnimationPlayer. Hoạt ảnh đầu tiên trong danh sách được phát mặc định.
+- Kéo một tài liệu đang mở vào sân khấu giờ đặt tâm của nó dưới con trỏ chuột, giống như khi kéo tệp.
+
+### Bật và tắt đối tượng hoạt ảnh bằng hộp kiểm, đặt khóa theo từng khung
+- Mỗi hàng trong danh sách Đối tượng giờ bắt đầu bằng một hộp kiểm, giống bật hoặc tắt GameObject trong Unity. Bỏ chọn sẽ ẩn đối tượng và các đối tượng con.
+- Thay đổi hộp kiểm đặt một khóa tại khung hiện tại, nên đối tượng có thể xuất hiện và biến mất trong hoạt ảnh. Dòng thời gian hiển thị điều này thành hàng Hiển thị chuyển đổi đúng tại các khóa.
+- Xuất Unity ghi nó thành đường cong GameObject active (m_IsActive); xuất Godot thành track visible.
+
+### Xuất hoạt ảnh (GIF, APNG, PNG, MP4), gom nhóm trong danh sách tệp và tải lên thư viện
+- Xuất… ở cuối thẻ Hoạt ảnh ghi từng hoạt ảnh thành GIF, APNG, PNG theo từng khung hoặc MP4 (cần ffmpeg). Tệp được đặt tên `{tên tệp}@{hoạt ảnh}` và mặc định nằm cạnh tệp hoạt ảnh.
+- Tệp `.chickxel-anim` giờ hiển thị trong danh sách tệp với ảnh thu nhỏ của khung đầu tiên, các tệp đã xuất được gom nhóm bên dưới. Nhấp vào một tệp sẽ mở nó trong thẻ Hoạt ảnh (Tệp > Mở cũng được).
+- Tải lên Thư viện khi thẻ Hoạt ảnh đang hiển thị sẽ kết xuất hoạt ảnh đã chọn và tải lên dưới dạng GIF hoặc PNG.
+
+### Chọn skin cho đối tượng hoạt ảnh
+- Lớp có skin giờ hiển thị tên skin hiện tại ở bên phải hàng của nó trong danh sách Đối tượng; nhấp vào để chuyển sang skin khác.
+- Mọi skin được đưa vào với cùng kích thước và điểm xoay, nên khi chuyển đổi đối tượng vẫn giữ nguyên vị trí, và chúng được lưu trong tệp hoạt ảnh.
+
+### Nhấp đúp trong danh sách tệp của thẻ Hoạt ảnh mở tệp trong Vẽ
+- Nhấp đúp vào một hình trong danh sách tệp của thẻ Hoạt ảnh giờ chuyển sang màn hình Vẽ và mở nó. Để thêm làm đối tượng, kéo nó vào sân khấu hoặc dùng Thêm hình ảnh.
+- Tệp hoạt ảnh (.chickxel-anim) vẫn mở trong thẻ Hoạt ảnh khi nhấp đúp.
+
+### Thu gọn ngăn tệp của thẻ Hoạt ảnh
+- Nút thư mục ở đầu thanh công cụ của thẻ Hoạt ảnh thu gọn và mở rộng ngăn Tệp và Tài liệu đang mở bên trái, giống ngăn tệp của màn hình Vẽ. Lần sau ngăn vẫn được thu gọn.
+
+### Sao chép, cắt và dán đối tượng hoạt ảnh
+- Trong danh sách Đối tượng, Ctrl+C, Ctrl+X và Ctrl+V sao chép và dán các đối tượng đã chọn cùng với đối tượng con (cũng có trong menu chuột phải). Có thể dán chúng vào tệp hoạt ảnh khác.
+- Nhân bản (Ctrl+D) giờ cũng sao chép đối tượng con và hoạt động trên nhiều đối tượng đã chọn cùng lúc.
+- Có thể sao chép (Ctrl+C), cắt (Ctrl+X) khung hình chính đã chọn và dán (Ctrl+V) vào khung hình hiện tại, giữ nguyên khoảng cách, giá trị và kiểu chuyển; khóa của một đối tượng được dán vào đối tượng đang chọn. Cũng có trong menu chuột phải của khóa.
+
+### Sửa trong Vẽ cho đối tượng hoạt ảnh
+- Nhấp chuột phải vào đối tượng và chọn Sửa trong Vẽ để chuyển sang màn hình Vẽ, mở tệp hoặc tài liệu đang mở mà nó đến từ đó và chọn lớp cùng tên.
+- Nếu không tìm thấy nguồn, hình của nó được mở thành thẻ tài liệu mới.
+
+### Phát hình hoạt ảnh bắt đầu từ thẻ đầu tiên và được giữ sau khi xóa khóa
+- Tài liệu có thẻ được thêm vào thẻ Hoạt ảnh giờ ban đầu chỉ phát thẻ đầu tiên. Không có thẻ thì phát tất cả các khung như trước.
+- Xóa tất cả khóa phát trong nhóm Hoạt ảnh của trình kiểm tra giờ giữ nguyên những gì đang phát (thẻ, khung, phạm vi, lặp và tốc độ), giống như xóa khóa vị trí vẫn giữ vị trí.
+
+### Một cửa sổ xuất cho hoạt ảnh (Ctrl+E)
+- Trong thẻ Hoạt ảnh, Ctrl+E hoặc Xuất… ở cuối chọn GIF, APNG, PNG theo từng khung, MP4, Unity hoặc Godot trong một cửa sổ. Các nút Unity và Godot riêng đã được chuyển vào đó.
+
+### Nút Hoạt ảnh trong ngăn nhập của Hoạt ảnh
+- Ngăn nhập bên trái thẻ Hoạt ảnh có nút Hoạt ảnh mới chỉ hiển thị tệp hoạt ảnh (.chickxel-anim). Nhấp đúp vào một tệp để mở.
+
+### Hiệu ứng của lớp cha trong Hoạt ảnh trông giống như trong Vẽ
+- Hiệu ứng trên lớp cha được đặt Kết hợp với lớp con (ví dụ đường viền quanh nhân vật) được chia cho các bộ phận khi đưa vào Hoạt ảnh, như thể mỗi bộ phận được vẽ cùng nó: điểm ảnh bị hiệu ứng thay đổi thuộc về bộ phận được vẽ ở đó, và điểm ảnh mới quanh hình (đường viền, bóng đổ) thuộc về bộ phận gần nhất. Nhân vật trông giống như trong Vẽ, và xoay một bộ phận sẽ mang theo phần đường viền của riêng nó.
+- Áp dụng vĩnh viễn giờ cũng hoạt động với hiệu ứng Kết hợp với lớp con. Các điểm ảnh thay đổi được chia cho các lớp con theo cùng cách (bộ phận được mở rộng cho vừa).
+- Độ mờ đục của lớp được đưa vào thành độ mờ đục của đối tượng thay vì được nung vào hình, nên lớp cha cũng làm mờ các lớp con.
+
+### Hiệu ứng hoạt ảnh: vệt chém
+- Nút hiệu ứng mới bên dưới nút tệp trên thanh công cụ Hoạt ảnh mở danh sách Hiệu ứng hoạt ảnh ở cột trái, giống danh sách hiệu ứng của Vẽ: một mình thì chiếm cả cột, cùng với tệp thì chia cột thành trên và dưới. Mỗi hiệu ứng có bản xem trước chuyển động và có ô tìm kiếm. Kéo hiệu ứng vào hàng đối tượng trên dòng thời gian (bắt đầu tại khung đó) hoặc vào đối tượng trên sân khấu; nhấp đúp sẽ thêm nó vào đối tượng đã chọn.
+- Vệt chém vẽ một hình lưỡi liềm ở nơi vũ khí quét qua. Mặc định nó được vẽ mượt ở độ phân giải màn hình: viền ngoài sáng và phần trong trong suốt mờ dần. Với Tô theo điểm ảnh của hình, cùng diện mạo đó được chuyển thành pixel art trên lưới điểm ảnh của hình: độ sáng của mỗi điểm ảnh trở thành một trong ba tông (viền, sáng, màu dải) và phần trong trong suốt giữ ba mức độ mờ đục (35, 65, 100%), các điểm ảnh lẻ loi bị loại bỏ. Màu dải có thể là màu đặc hoặc chuyển sắc, giống màu hiệu ứng của Vẽ: chuyển sắc chạy từ đầu vệt đến đuôi, hoặc, như một màu thay đổi theo thời gian, thay đổi khi hiệu ứng phát: mép mới nhất sáng, phần cũ mỏng dần, được dither và mờ đi vài khung sau khi hiệu ứng kết thúc. Điểm ảnh xa điểm xoay của đối tượng nhất được lấy làm đầu mũi, vì vậy hãy đặt điểm xoay ở chuôi.
+- AI có thể quản lý các hoạt ảnh của thẻ Hoạt ảnh (mới, chọn, đổi tên, lặp, xóa) và đặt một chuyển động khác vào hoạt ảnh có tên riêng thay vì nối thêm khóa sau hoạt ảnh hiện tại.
+- Cửa sổ trò chuyện AI: khi cửa sổ hẹp, các nút Hình ảnh, Đính kèm canvas, Bảng phác thảo và Chỉ tệp hiện tại thu nhỏ lại (biểu tượng vẫn còn, tên được rút gọn; di chuột để xem tên đầy đủ và mô tả), và Gửi luôn hiển thị đầy đủ.
+- Thẻ Hoạt ảnh không còn được đánh dấu beta; thay vào đó Hiệu ứng hoạt ảnh được đánh dấu beta.
+- Hiệu ứng hiển thị thành thanh trên dòng thời gian: kéo để di chuyển, kéo hai đầu để kéo dài, nhấp chuột phải hoặc Delete để xóa. Cài đặt của hiệu ứng (khung, màu, độ dài vệt, điểm bắt đầu dải, dither, ở phía trước) xuất hiện ở đầu trình kiểm tra. Mỗi hoạt ảnh giữ hiệu ứng riêng, và chúng được vẽ vào bản xuất GIF, video và hình ảnh.
+
+### Dòng thời gian hoạt ảnh: hàng Tất cả và dấu khóa
+- Hàng trên cùng của dòng thời gian, Tất cả, gom các khóa của mọi đối tượng theo từng khung. Nhấp vào một khóa ở đó để chọn (và kéo) mọi khóa tại khung đó, hoặc nhấp vào tên để chọn tất cả khóa.
+- Các khung có bất kỳ khóa nào sẽ có một dấu nhỏ bên dưới số khung.
+
+### Hoạt ảnh mở lại đúng chỗ bạn đã dừng
+- Tệp hoạt ảnh mở trong các thẻ phía trên sân khấu, giống tài liệu trong Vẽ. Mới và Mở thêm một thẻ, và mỗi thẻ giữ lịch sử hoàn tác, vùng chọn và khung riêng.
+- Các tệp hoạt ảnh đang mở trong thẻ Hoạt ảnh sẽ mở lại vào lần khởi động Chickxel tiếp theo, với cùng thẻ được chọn.
+- Phông nền và các nút bắt dính đã chuyển lên thanh trên cùng, cạnh nút AI (chúng vẫn ở phía trên sân khấu khi Hoạt ảnh ở cửa sổ riêng).
+- Mở một tệp hoạt ảnh sẽ đưa vào ngay các thay đổi từ tài liệu liên kết (hiệu ứng mới, v.v.), thay vì chỉ sau khi ghé qua Vẽ.
+
+### Hiệu ứng thêm vào lớp có lớp con cũng bao phủ các lớp con
+- Hiệu ứng thêm vào lớp có lớp con (ví dụ một nhân vật) giờ áp dụng ngay từ đầu cho hình kết hợp với các lớp con, nên đường viền trên lớp cha bao quanh toàn bộ nhân vật.
+- Cài đặt hiệu ứng trong Cài đặt công cụ giờ có Áp dụng cho (Chỉ lớp này · Kết hợp với lớp con), nên bạn có thể đổi mà không cần mở cửa sổ Hiệu ứng.
+
+### Cài đặt của hiệu ứng được chọn trên dòng thời gian xuất hiện phía trên cài đặt công cụ
+- Chọn một hiệu ứng trên dòng thời gian giờ hiển thị cài đặt của nó ở đầu bảng Cài đặt công cụ, nên bạn không phải cuộn xuống để tìm.
+
+### Đối tượng hoạt ảnh vẫn liên kết với tài liệu nguồn
+- Thay đổi hình hoặc điểm xoay của một lớp trong Vẽ giờ hiển thị ngay trên các đối tượng hoạt ảnh lấy từ tài liệu đó (không cần kéo vào lại). Điểm xoay bị di chuyển vẫn giữ hình ở nguyên chỗ.
+- Thay đổi điểm xoay trong Hoạt ảnh cũng thay đổi điểm xoay của lớp đó (tài liệu chưa mở sẽ được mở trong một thẻ Vẽ; bạn tự lưu nó).
+
+### Xuất hoạt ảnh dùng danh sách xuất, giống Vẽ
+- Cửa sổ Xuất hoạt ảnh (Ctrl+E) giờ giống của Vẽ: danh sách xuất bên trái, định dạng, tên, vị trí và các hoạt ảnh ở giữa, và bản xem trước đang phát bên phải.
+- Danh sách được lưu trong tệp hoạt ảnh, và các hàng có hộp được đánh dấu sẽ được tạo lại mỗi lần bạn lưu (Ctrl+S).
+
+### Tách dòng thời gian hoạt ảnh ra cửa sổ riêng
+- Nút Tách ra ở đầu bên phải thanh phát Hoạt ảnh chuyển thanh phát và dòng thời gian sang cửa sổ riêng để bạn có thể phóng to chúng (sân khấu chiếm toàn bộ bảng giữa). Đóng cửa sổ để đưa chúng về chỗ cũ.
+
+### Xem trước skin cũng có trong thẻ Hoạt ảnh
+- Chip skin của đối tượng hoạt ảnh giờ mở cùng menu với chip skin của dòng thời gian. Khi bật Hiển thị dạng xem trước, mỗi skin là một thẻ hình để chọn (hai nơi dùng chung cài đặt này).
+
+### Nút phản hồi ngay cú nhấp đầu tiên khi danh sách thả xuống đang mở
+- Khi danh sách thả xuống hoặc danh sách gợi ý tên đang mở, nhấp vào nút khác chỉ đóng danh sách mà không làm gì khác, nên phải nhấp lần hai. Giờ cú nhấp vừa đóng danh sách vừa nhấn nút.
+- Bản sửa tương tự áp dụng cho bong bóng thời gian của thẻ Hoạt ảnh, bong bóng hình ảnh của trò chuyện AI và menu ô gạch và ô gạch tự động trong bảng tileset.
+
+### Thêm hình từ trò chuyện AI hoặc Pixel hóa sẽ chuyển sang thẻ Vẽ
+- Thêm thành lớp mới trong trò chuyện AI và Áp dụng trong Pixel hóa giờ chuyển sang thẻ Vẽ khi đang hiển thị thẻ khác, nên chế độ biến đổi cho hình được thêm xuất hiện ngay trên màn hình.
+- Khi không có gì đang mở, hình được mở thành tài liệu mới trong thẻ Vẽ theo cùng cách.
+
+### Tên thẻ đầy đủ khi di chuột trên dòng thời gian
+- Khi tên thẻ không vừa trong ô của nó trên dải thẻ của dòng thời gian, di chuột lên thẻ sẽ hiện tên đầy đủ trong chú giải.
+- Tên vừa ô không hiện chú giải, và nhấn vào thẻ sẽ ẩn chú giải cho đến khi chuột di chuyển lại.
+
+### Phát lặp các khung đã chọn
+- Khi chọn từ hai tiêu đề khung trở lên trên dòng thời gian (kéo, Shift+nhấp hoặc Ctrl+nhấp), việc phát chỉ lặp các khung đó; các khung không liền nhau được phát theo thứ tự.
+- Thẻ đã chọn vẫn được ưu tiên, với hướng phát và cài đặt phát một lần của nó. Chọn cel hoặc lớp, hoặc một khung duy nhất, sẽ phát lại tất cả các khung.
+- Thay đổi vùng chọn khi đang phát sẽ cập nhật vòng lặp ngay lập tức.
+
+### Cài đặt phát xem trước: phát một lần, số lần cố định, tạm dừng ở cuối
+- Mũi tên cạnh nút phát của bản xem trước mở cài đặt phát. Mặc định vẫn là lặp vô hạn.
+- Phát một lần phát một lượt từ khung đầu tiên mỗi lần nhấn rồi dừng; Số lần cố định phát đúng số lượt đó.
+- Tạm dừng (ms) dưới Sau khung cuối hiển thị khung cuối lâu thêm khoảng thời gian đó trước khi quay về đầu. Cài đặt được lưu cùng ứng dụng.
+
 ## v1.14.165 (2026-12-05)
 
 ### Hiệu ứng script có thể xoay và co giãn lớp đối tượng 3D

@@ -2,6 +2,152 @@
 
 Ceci est une traduction de CHANGELOG.md (original en anglais) avec les mêmes titres de version.
 
+## v1.14.166 (2026-12-06)
+
+### Les miniatures de la liste de fichiers suivent les modifications tout de suite
+- La liste de fichiers affiche l'image actuelle du document ouvert peu après chaque modification, y compris celles que l'IA fait via MCP, et pas seulement au changement d'onglet.
+- Un fichier modifié sur le disque ne garde plus son ancienne miniature jusqu'au redémarrage de l'app.
+
+### Plus de formes 3D : prismes, pyramides à n côtés, solides de Platon, capsules, tuyaux et arrondi
+- Les formes 3D de Pixel to 3D ajoutent Prisme, Solide de Platon, Capsule et Tuyau. Les prismes et les pyramides prennent de 3 à 12 côtés (triangulaire, pentagonal, hexagonal, etc.).
+- Solide de Platon crée un tétraèdre, un octaèdre, un dodécaèdre ou un icosaèdre qui remplit la boîte de la forme.
+- Arrondi arrondit toutes les arêtes d'une boîte ou les arêtes latérales d'un prisme ; un prisme à 4 côtés tourné vers l'avant devient un rectangle arrondi.
+- Tuyau est un cylindre creux dont l'épaisseur de paroi se règle avec Tube.
+
+### Chat IA avec clés d'API, Ollama, OpenRouter, Grok et DeepSeek (bêta)
+- Claude, Codex et Gemini peuvent aussi fonctionner avec une clé d'API au lieu d'une connexion : collez la clé dans l'écran de connexion ; elle est stockée uniquement sur cet ordinateur et transmise à la CLI.
+- De nouvelles IA dans la liste du chat parlent directement à leurs API sans CLI : OpenRouter, Grok (xAI) et DeepSeek avec une clé d'API, et Ollama avec des modèles qui tournent sur cet ordinateur.
+- Elles utilisent les mêmes outils d'édition que les autres IA ; les modèles qui gèrent mal les outils risquent de ne pas aller loin. DeepSeek ne peut pas voir les images.
+- Les clés enregistrées peuvent être supprimées dans État de l'IA et dans les Préférences.
+- Quand on lui demande de créer ou d'organiser des fichiers, l'IA (chat et connexions externes) vise désormais un seul projet Chickxel bien rangé : les séquences en images étiquetées, les variantes de même taille (tuiles, armes, monstres) en skins d'un même calque.
+
+### L'IA peut animer : calques d'objet 3D et onglet Animation
+- L'IA (chat et Connexion d'IA externe) peut faire tourner, déplacer et redimensionner les calques d'objet 3D image par image, remplir des rotations fluides entre deux clés, déplacer leur pivot et ajouter des fichiers de modèle 3D comme nouveaux calques 3D.
+- L'IA peut travailler dans l'onglet Animation : ajouter des images, ouvrir des documents (les calques 3D deviennent des objets 3D) ou des objets de groupe vides, les modifier, poser et supprimer de nombreuses clés d'un coup avec lissage, changer les réglages de la scène, regarder des images rendues et faire du résultat un nouvel onglet.
+- L'IA peut rassembler des fichiers d'image séparés dans un document comme skins d'un calque (une skin par fichier) : une image seule devient une frame, les feuilles de sprites sont découpées en frames (grille trouvée automatiquement, ou taille ou nombre de cellules donné), les fichiers animés gardent leurs frames. Le canevas s'agrandit et des frames sont ajoutées si besoin.
+- Deux nouveaux groupes d'outils dans les réglages des outils de l'IA, calques d'objet 3D et onglet Animation, peuvent être désactivés comme les autres. Chaque modification de l'IA dans l'onglet Animation y constitue une étape d'annulation.
+
+### Indonésien, vietnamien et thaï
+- L'app peut maintenant s'afficher en indonésien, vietnamien et thaï ; elle a ainsi les mêmes 14 langues que le site web. Choisissez-en une dans Préférences > Général > Langue.
+- Les effets créés par l'IA sont aussi traduits dans ces langues, et la liste des langues de l'effet affiche le portugais en `pt-BR`, le code utilisé par l'app, si bien qu'une traduction portugaise est marquée comme faite.
+
+### Sélectionner, glisser et supprimer plusieurs objets d'animation
+- Dans la liste Objets, Ctrl+clic ajoute ou retire un objet et Maj+clic sélectionne une plage ; glissez-les ou supprimez-les ensemble.
+- Supprimer un parent supprime désormais aussi ses enfants au lieu de les remonter d'un niveau.
+- Appuyer de nouveau sur une ligne juste après l'avoir sélectionnée lance un glisser au lieu de renommer ; double-cliquez et relâchez pour renommer.
+
+### Plusieurs animations, comme marcher et attaquer, dans un seul fichier d'animation
+- Choisissez et ajoutez des animations au début de la barre de lecture de l'onglet Animation, comme les clips d'animation de Unity. Les objets et la hiérarchie sont partagés ; seules les clés diffèrent d'une animation à l'autre.
+- Son menu duplique, renomme, réordonne et supprime les animations et indique si chacune boucle dans les moteurs de jeu. Tout est enregistré dans un seul fichier `.chickxel-anim`.
+- L'export Unity écrit un clip par animation comme états de l'Animator Controller ; l'export Godot met chacune dans l'AnimationPlayer. La première de la liste est jouée par défaut.
+- Glisser un document ouvert sur la scène place maintenant son centre sous la souris, comme le glisser d'un fichier.
+
+### Activer et désactiver les objets d'animation avec une case, avec des clés par image
+- Chaque ligne de la liste Objets commence désormais par une case à cocher, comme activer ou désactiver un GameObject dans Unity. La décocher masque l'objet et ses enfants.
+- Changer la case pose une clé sur l'image courante, si bien que les objets peuvent apparaître et disparaître pendant une animation. La timeline l'affiche comme une ligne Visible qui bascule exactement à ses clés.
+- L'export Unity l'écrit comme une courbe de GameObject actif (m_IsActive) ; l'export Godot comme une piste visible.
+
+### Export d'animation (GIF, APNG, PNG, MP4), regroupé dans la liste de fichiers, et publication dans la galerie
+- Exporter… en bas de l'onglet Animation écrit chaque animation en GIF, APNG, PNG par image ou MP4 (ffmpeg requis). Les fichiers sont nommés `{nom du fichier}@{animation}` et sont placés par défaut à côté du fichier d'animation.
+- Les fichiers `.chickxel-anim` apparaissent maintenant dans la liste de fichiers avec une miniature de la première image, avec les fichiers exportés regroupés en dessous. Un clic sur l'un d'eux l'ouvre dans l'onglet Animation (Fichier > Ouvrir fonctionne aussi).
+- Publier dans la galerie pendant que l'onglet Animation est affiché rend l'animation sélectionnée et la publie en GIF ou PNG.
+
+### Choisir les skins des objets d'animation
+- Les calques avec skins affichent maintenant le nom de la skin actuelle à droite de leur ligne dans la liste Objets ; cliquez dessus pour passer à une autre skin.
+- Toutes les skins arrivent avec la même taille et le même pivot, donc changer de skin garde l'objet en place, et elles sont enregistrées dans le fichier d'animation.
+
+### Double-cliquer dans la liste de fichiers de l'onglet Animation ouvre le fichier dans Dessin
+- Double-cliquer sur une image dans la liste de fichiers de l'onglet Animation passe maintenant à l'écran Dessin et l'ouvre. Pour l'ajouter comme objet, glissez-la sur la scène ou utilisez Ajouter une image.
+- Les fichiers d'animation (.chickxel-anim) s'ouvrent toujours dans l'onglet Animation au double-clic.
+
+### Replier le volet de fichiers de l'onglet Animation
+- Le bouton dossier en haut de la barre d'outils de l'onglet Animation replie et déplie le volet Fichiers et Documents ouverts à gauche, comme le volet de fichiers de l'écran Dessin. Il reste replié la fois suivante.
+
+### Copier, couper et coller des objets d'animation
+- Dans la liste Objets, Ctrl+C, Ctrl+X et Ctrl+V copient et collent les objets sélectionnés avec leurs enfants (aussi dans le menu contextuel). Ils peuvent aussi être collés dans un autre fichier d'animation.
+- Dupliquer (Ctrl+D) copie maintenant aussi les enfants et fonctionne sur plusieurs objets sélectionnés à la fois.
+- Les images clés sélectionnées peuvent être copiées (Ctrl+C), coupées (Ctrl+X) et collées (Ctrl+V) à l'image actuelle, avec le même espacement, les mêmes valeurs et courbes ; les clés d'un seul objet se collent sur l'objet sélectionné. Aussi dans le menu contextuel des clés.
+
+### Modifier dans Dessin pour les objets d'animation
+- Faites un clic droit sur un objet et choisissez Modifier dans Dessin pour passer à l'écran Dessin, ouvrir le fichier ou le document ouvert d'où il vient et sélectionner le calque du même nom.
+- Si sa source est introuvable, son image s'ouvre dans un nouvel onglet de document.
+
+### La lecture d'images dans Animation commence à la première étiquette et reste après suppression des clés
+- Un document étiqueté ajouté à l'onglet Animation ne joue d'abord que sa première étiquette. Sans étiquettes, il joue toutes les images comme avant.
+- Supprimer toutes les clés de lecture dans le groupe Animation de l'inspecteur garde désormais ce qui était joué (étiquette, image, plage, boucle et vitesse), de même que supprimer les clés de position garde la position.
+
+### Une seule fenêtre d'export pour les animations (Ctrl+E)
+- Dans l'onglet Animation, Ctrl+E ou Exporter… en bas permet de choisir GIF, APNG, PNG par image, MP4, Unity ou Godot dans une seule fenêtre. Les boutons Unity et Godot séparés y ont été déplacés.
+
+### Bouton Animations dans le volet d'import d'Animation
+- Le volet d'import à gauche de l'onglet Animation a un nouveau bouton Animations qui n'affiche que les fichiers d'animation (.chickxel-anim). Double-cliquez sur l'un d'eux pour l'ouvrir.
+
+### Les effets du parent ont le même rendu dans Animation que dans Dessin
+- Un effet sur un calque parent réglé sur Combiné avec les enfants (un contour autour d'un personnage, par exemple) est réparti entre les parties lors de l'import dans Animation, comme si chaque partie avait été dessinée avec : un pixel modifié par l'effet va à la partie dessinée à cet endroit, et un nouveau pixel autour de l'image (contour, ombre) va à la partie la plus proche. Le personnage a le même aspect que dans Dessin, et faire tourner une partie emporte sa propre part du contour.
+- Appliquer définitivement fonctionne maintenant aussi pour les effets Combiné avec les enfants. Les pixels modifiés sont répartis entre les calques enfants de la même façon (les parties s'agrandissent pour les contenir).
+- L'opacité du calque arrive comme opacité de l'objet au lieu d'être intégrée à l'image, si bien qu'un parent estompe aussi ses enfants.
+
+### Effets d'animation : traînée de coup
+- Un nouveau bouton d'effets sous le bouton de fichiers dans la barre d'outils d'Animation ouvre la liste Effets d'animation dans la colonne de gauche, comme la liste d'effets de Dessin : seule, elle remplit la colonne ; avec les fichiers, ils se la partagent en haut et en bas. Chaque effet montre un aperçu animé, et il y a un champ de recherche. Glissez un effet sur la ligne d'un objet dans la timeline (il commence à cette image) ou sur un objet de la scène ; un double-clic l'ajoute à l'objet sélectionné.
+- Traînée de coup dessine un croissant là où une arme est passée. Par défaut il est dessiné de façon lisse à la résolution de l'écran : un bord extérieur lumineux et un intérieur transparent qui s'estompent. Avec Peindre en pixels de l'image, le même rendu devient du pixel art sur la grille des pixels de l'image : la luminosité de chaque pixel devient l'un de trois tons (bord, clair, couleur de bande) et l'intérieur transparent garde trois niveaux d'opacité (35, 65, 100 %), sans pixels isolés. La couleur de bande peut être une couleur unie ou un dégradé, comme les couleurs d'effet de Dessin : un dégradé va de la tête de la traînée à la queue, ou, en couleur qui change dans le temps, change pendant que l'effet joue : le bord le plus récent est lumineux, les parties plus anciennes s'amincissent, sont tramées et s'effacent quelques images après la fin de l'effet. La pointe est le pixel le plus éloigné du pivot de l'objet, placez donc le pivot sur la poignée.
+- L'IA peut gérer les animations de l'onglet Animation (créer, sélectionner, renommer, boucle, supprimer) et place un mouvement différent dans sa propre animation nommée au lieu d'ajouter des clés après l'animation actuelle.
+- Fenêtre du chat IA : quand la fenêtre est étroite, les boutons Image, Joindre le canevas, Bloc d'esquisse et Fichier actuel seul rétrécissent (les icônes restent, les noms sont raccourcis ; le survol affiche le nom complet et la description), et Envoyer reste toujours entièrement visible.
+- L'onglet Animation n'est plus marqué bêta ; ce sont désormais les Effets d'animation qui le sont.
+- Les effets apparaissent comme des barres dans la timeline : glissez pour les déplacer, glissez les extrémités pour les allonger, clic droit ou Suppr pour les retirer. Les réglages de l'effet (images, couleurs, longueur de traînée, début de bande, tramage, devant) apparaissent en haut de l'inspecteur. Chaque animation garde ses propres effets, et ils sont dessinés dans les exports GIF, vidéo et image.
+
+### Timeline d'animation : ligne Tout et marques de clés
+- La ligne du haut de la timeline, Tout, rassemble les clés de tous les objets par image. Cliquez sur une clé de cette ligne pour sélectionner (et glisser) toutes les clés de cette image, ou sur le nom pour sélectionner toutes les clés.
+- Les images qui ont au moins une clé reçoivent une petite marque sous les numéros d'image.
+
+### Animation rouvre là où vous vous étiez arrêté
+- Les fichiers d'animation s'ouvrent dans des onglets au-dessus de la scène, comme les documents dans Dessin. Nouveau et Ouvrir ajoutent un onglet, et chaque onglet garde son propre historique d'annulation, sa sélection et son image.
+- Les fichiers d'animation ouverts dans l'onglet Animation se rouvrent au prochain démarrage de Chickxel, avec le même onglet choisi.
+- Arrière-plan de référence et les boutons d'aimantation ont été déplacés dans la barre du haut, à côté du bouton IA (ils restent au-dessus de la scène quand Animation est dans sa propre fenêtre).
+- Ouvrir un fichier d'animation récupère tout de suite les changements de ses documents liés (nouveaux effets, etc.), au lieu de seulement après un passage par Dessin.
+
+### Les effets ajoutés à un calque avec enfants couvrent aussi les enfants
+- Un effet ajouté à un calque qui a des enfants (un personnage, par exemple) s'applique désormais dès le départ à l'image combinée avec ses enfants, si bien qu'un contour sur le parent entoure tout le personnage.
+- Les réglages de l'effet dans les Paramètres de l'outil ont maintenant Appliquer à (Ce calque seul · Combiné avec les enfants), pour changer sans ouvrir la fenêtre Effets.
+
+### Les réglages de l'effet choisi dans la timeline apparaissent au-dessus des paramètres de l'outil
+- Choisir un effet dans la timeline affiche maintenant ses réglages en haut du panneau Paramètres de l'outil, plus besoin de faire défiler vers le bas pour les trouver.
+
+### Les objets d'animation restent liés au document d'où ils viennent
+- Modifier l'image ou le pivot d'un calque dans Dessin se voit maintenant tout de suite sur les objets d'animation tirés de ce document (inutile de le glisser à nouveau). Un pivot déplacé laisse l'image à sa place.
+- Modifier un pivot dans Animation modifie aussi le pivot de ce calque (un document qui n'est pas ouvert s'ouvre dans un onglet Dessin ; c'est à vous de l'enregistrer).
+
+### L'export d'animation utilise une liste d'export, comme Dessin
+- La fenêtre Exporter d'animation (Ctrl+E) ressemble maintenant à celle de Dessin : la liste d'export à gauche, le format, le nom, l'emplacement et les animations au milieu, et un aperçu en lecture à droite.
+- La liste est enregistrée dans le fichier d'animation, et les lignes cochées sont reconstruites à chaque enregistrement (Ctrl+S).
+
+### Détacher la timeline d'animation dans sa propre fenêtre
+- Le bouton Détacher à l'extrémité droite de la barre de lecture d'Animation déplace la barre de lecture et la timeline dans leur propre fenêtre pour pouvoir les agrandir (la scène occupe tout le panneau central). Fermez la fenêtre pour les remettre en place.
+
+### Aperçus des skins aussi dans l'onglet Animation
+- La pastille de skin d'un objet d'animation ouvre maintenant le même menu que la pastille de skin de la timeline. Avec Afficher en aperçus activé, chaque skin est une carte illustrée à choisir (les deux partagent le réglage).
+
+### Les boutons répondent au premier clic quand une liste déroulante est ouverte
+- Avec une liste déroulante ou une liste de suggestions de nom ouverte, cliquer sur un autre bouton fermait la liste sans rien faire d'autre, il fallait donc cliquer une deuxième fois. Le clic ferme maintenant la liste et appuie sur le bouton.
+- La même correction s'applique à la bulle de durées de l'onglet Animation, à la bulle d'image du chat IA et aux menus de tuile et d'auto-tuile du panneau de tilesets.
+
+### Ajouter une image depuis le chat IA ou Pixelate passe à l'onglet Dessin
+- Ajouter en nouveau calque dans le chat IA et Appliquer dans Pixelate passent maintenant à l'onglet Dessin quand un autre onglet est affiché, si bien que le mode de transformation de l'image ajoutée est tout de suite à l'écran.
+- Quand rien n'est ouvert, l'image s'ouvre de la même façon comme nouveau document dans l'onglet Dessin.
+
+### Noms d'étiquettes complets au survol dans la timeline
+- Quand le nom d'une étiquette ne tient pas dans sa case sur la bande d'étiquettes de la timeline, le survol de l'étiquette affiche le nom entier dans une info-bulle.
+- Les noms qui tiennent n'affichent pas d'info-bulle, et appuyer sur l'étiquette la masque jusqu'au prochain mouvement de la souris.
+
+### La lecture boucle sur les images sélectionnées
+- Avec deux en-têtes d'image ou plus sélectionnés dans la timeline (glisser, Maj+clic ou Ctrl+clic), la lecture ne boucle que sur ces images ; les images non contiguës sont jouées dans l'ordre.
+- Une étiquette sélectionnée reste prioritaire, avec sa direction et son réglage de lecture unique. Sélectionner des cels ou des calques, ou une seule image, rejoue toutes les images.
+- Changer la sélection pendant la lecture met la boucle à jour immédiatement.
+
+### Réglages de lecture de l'aperçu : lire une fois, un nombre fixe, pause à la fin
+- La flèche à côté du bouton de lecture de l'aperçu ouvre les réglages de lecture. Par défaut, la lecture boucle toujours indéfiniment.
+- Lire une fois joue un passage depuis la première image à chaque appui puis s'arrête ; Nombre fixe joue ce nombre de passages.
+- Pause (ms) sous Après la dernière image affiche la dernière image d'autant plus longtemps avant de revenir au début. Les réglages sont enregistrés avec l'app.
+
 ## v1.14.165 (2026-12-05)
 
 ### Les effets de script peuvent faire tourner et redimensionner les calques d'objet 3D

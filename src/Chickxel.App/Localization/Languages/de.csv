@@ -1835,7 +1835,7 @@ Ebenen mit untergeordneten Ebenen: Wähle für jeden Effekt das Ziel – „Nur 
 Layers with children: choose what each effect applies to — ""This layer only"" affects just this layer's picture, ""Combined with children"" applies to the combined shape with its children and appears only in frame sheets."
 UiStrings.LayerEffects_PreviewChildren," (mit untergeordneten kombiniert)"," (combined with children)"
 UiStrings.LayerEffects_ScopeChildren,Mit untergeordneten kombiniert,Combined with children
-UiStrings.LayerEffects_ScopeChildrenTip,"Wirkt auf diese Ebene kombiniert mit ihren untergeordneten Ebenen (nur in Frame-Sheets; nicht fest anwendbar).","Applies to this layer combined with its children (frame sheets only; can't be baked)."
+UiStrings.LayerEffects_ScopeChildrenTip,"Wirkt auf diese Ebene zusammen mit ihren Kind-Ebenen (nur Frame-Sheets; dauerhaft anwenden verteilt die geänderten Pixel auf die Kind-Ebenen).","Applies to this layer combined with its children (frame sheets only; applying permanently splits the changed pixels into the child layers)."
 UiStrings.LayerEffects_ScopeOwn,Nur diese Ebene,This layer only
 UiStrings.LayerEffects_ScopeOwnTip,Wirkt nur auf das eigene Bild dieser Ebene (untergeordnete bleiben unverändert). Fließt auch in die Sprites des Ebenen-Atlas ein.,Applies only to this layer's own picture (children unchanged). Also goes into the layer atlas sprites.
 UiStrings.LayerOpacity_ByteTip,Als Wert von 0–255 anzeigen und eingeben (255 = deckend).,Show and enter as a 0-255 value (255 = opaque).

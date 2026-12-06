@@ -2,6 +2,152 @@
 
 File ini adalah terjemahan dari CHANGELOG.md (teks asli berbahasa Inggris) yang menggunakan judul versi yang sama.
 
+## v1.14.166 (2026-12-06)
+
+### Thumbnail daftar file langsung mengikuti suntingan
+- Daftar file menampilkan gambar terkini dari dokumen yang terbuka sesaat setelah setiap suntingan, termasuk suntingan yang dibuat AI melalui MCP, tidak hanya setelah berpindah tab.
+- File yang berubah di disk tidak lagi mempertahankan thumbnail lamanya sampai aplikasi dimulai ulang.
+
+### Lebih banyak bentuk 3D: prisma, piramida bersisi n, polihedron beraturan, kapsul, pipa, dan pembulatan
+- Bentuk 3D di Piksel ke 3D menambahkan Prisma, Polihedron beraturan, Kapsul, dan Pipa. Prisma dan piramida menerima jumlah sisi dari 3 hingga 12 (segitiga, segi lima, segi enam, dan seterusnya).
+- Polihedron beraturan membuat tetrahedron, oktahedron, dodekahedron, atau ikosahedron yang memenuhi kotak bentuk.
+- Pembulatan membulatkan setiap tepi kotak atau tepi samping prisma; prisma bersisi 4 yang menghadap depan menjadi persegi panjang membulat.
+- Pipa adalah silinder berongga yang ketebalan dindingnya diatur dengan Tabung.
+
+### Obrolan AI dengan kunci API, Ollama, OpenRouter, Grok, dan DeepSeek (beta)
+- Claude, Codex, dan Gemini juga dapat berjalan dengan kunci API alih-alih masuk akun: tempel kunci di layar masuk; kunci hanya disimpan di komputer ini dan diteruskan ke CLI.
+- AI baru di daftar obrolan berbicara langsung dengan API-nya tanpa CLI: OpenRouter, Grok (xAI), dan DeepSeek dengan kunci API, serta Ollama dengan model yang berjalan di komputer ini.
+- Mereka memakai alat editor yang sama dengan AI lainnya; model yang kurang baik menangani alat mungkin tidak bisa banyak membantu. DeepSeek tidak dapat melihat gambar.
+- Kunci yang tersimpan dapat dihapus di Status AI dan Pengaturan.
+- Saat diminta membuat atau merapikan file, AI (obrolan dan koneksi eksternal) kini mengarah ke satu proyek Chickxel yang rapi: urutan sebagai frame bertag, varian berukuran sama (tile, senjata, monster) sebagai skin dari satu layer.
+
+### AI dapat membuat animasi: layer objek 3D dan tab Animasi
+- AI (obrolan dan Koneksi AI Eksternal) dapat memutar, memindahkan, dan menskalakan layer objek 3D per frame, mengisi putaran halus di antara dua key, memindahkan pivotnya, dan menambahkan file model 3D sebagai layer 3D baru.
+- AI dapat bekerja di tab Animasi: menambahkan gambar, membuka dokumen (layer 3D menjadi objek 3D) atau objek grup kosong, mengubahnya, mengatur dan menghapus banyak keyframe sekaligus dengan easing, mengubah pengaturan adegan, melihat frame hasil render, dan menjadikan hasilnya tab baru.
+- AI dapat mengumpulkan file gambar terpisah ke dalam satu dokumen sebagai skin dari satu layer (satu skin per file): gambar tunggal menjadi satu frame, sprite sheet dipotong menjadi frame (grid ditemukan otomatis, atau ukuran sel atau jumlah tertentu), file animasi mempertahankan frame-nya. Kanvas membesar dan frame ditambahkan sesuai kebutuhan.
+- Dua grup alat baru di pengaturan alat AI, Layer objek 3D dan Tab Animasi, dapat dimatikan seperti yang lain. Setiap perubahan AI di tab Animasi adalah satu langkah urungkan di sana.
+
+### Bahasa Indonesia, Vietnam, dan Thai
+- Aplikasi kini dapat ditampilkan dalam bahasa Indonesia, Vietnam, dan Thai, sehingga memiliki 14 bahasa yang sama dengan situs web. Pilih salah satunya di Preferensi > Umum > Bahasa.
+- Efek buatan AI juga diterjemahkan ke bahasa-bahasa ini, dan daftar bahasa efek menampilkan bahasa Portugis sebagai `pt-BR`, kode yang dipakai aplikasi, sehingga terjemahan Portugis ditandai selesai.
+
+### Memilih, menyeret, dan menghapus beberapa objek animasi
+- Di daftar Objek, Ctrl+klik menambahkan atau melepas satu objek dan Shift+klik memilih rentang; seret atau hapus semuanya sekaligus.
+- Menghapus induk kini juga menghapus anak-anaknya, alih-alih memindahkan mereka naik satu tingkat.
+- Menekan baris lagi tepat setelah memilihnya memulai seret, bukan ganti nama; klik ganda lalu lepas untuk mengganti nama.
+
+### Beberapa animasi seperti jalan dan serang dalam satu file animasi
+- Pilih dan tambahkan animasi di awal bilah pemutaran tab Animasi, seperti klip animasi Unity. Objek dan hierarki dipakai bersama; hanya key yang berbeda per animasi.
+- Menunya menduplikat, mengganti nama, mengurutkan ulang, dan menghapus animasi, serta mengatur apakah masing-masing berulang di mesin game. Semuanya disimpan dalam satu file `.chickxel-anim`.
+- Ekspor Unity menulis satu klip per animasi sebagai state dari Animator Controller; ekspor Godot memasukkan masing-masing ke AnimationPlayer. Animasi pertama dalam daftar diputar secara default.
+- Menyeret dokumen yang terbuka ke panggung kini menempatkan pusatnya di bawah mouse, sama seperti menyeret file.
+
+### Menyalakan dan mematikan objek animasi dengan kotak centang, dengan key per frame
+- Setiap baris di daftar Objek kini diawali kotak centang, seperti menyalakan atau mematikan GameObject di Unity. Menghapus centang menyembunyikan objek dan anak-anaknya.
+- Mengubah kotak centang memasang key di frame saat ini, sehingga objek dapat muncul dan menghilang selama animasi. Timeline menampilkannya sebagai baris Terlihat yang berganti tepat pada key-nya.
+- Ekspor Unity menulisnya sebagai kurva GameObject active (m_IsActive); ekspor Godot sebagai track visible.
+
+### Ekspor animasi (GIF, APNG, PNG, MP4), dikelompokkan di daftar file, dan unggah ke galeri
+- Ekspor… di bagian bawah tab Animasi menulis setiap animasi sebagai GIF, APNG, PNG per frame, atau MP4 (memerlukan ffmpeg). File diberi nama `{nama file}@{animasi}` dan secara default diletakkan di samping file animasi.
+- File `.chickxel-anim` kini tampil di daftar file dengan thumbnail frame pertama, dengan file hasil ekspor dikelompokkan di bawahnya. Mengklik salah satunya membukanya di tab Animasi (File > Buka juga bisa).
+- Unggah ke Galeri saat tab Animasi tampil merender animasi yang dipilih dan mengunggahnya sebagai GIF atau PNG.
+
+### Memilih skin untuk objek animasi
+- Layer yang memiliki skin kini menampilkan nama skin saat ini di sisi kanan barisnya di daftar Objek; klik untuk beralih ke skin lain.
+- Semua skin masuk dengan ukuran dan pivot yang sama, sehingga peralihan menjaga objek tetap di tempatnya, dan skin disimpan di file animasi.
+
+### Klik ganda di daftar file tab Animasi membuka file di Menggambar
+- Klik ganda pada gambar di daftar file tab Animasi kini beralih ke layar Menggambar dan membukanya. Untuk menambahkannya sebagai objek, seret ke panggung atau gunakan Tambah gambar.
+- File animasi (.chickxel-anim) tetap terbuka di tab Animasi saat diklik ganda.
+
+### Melipat panel file tab Animasi
+- Tombol folder di bagian atas bilah alat tab Animasi melipat dan membuka panel File dan Dokumen terbuka di sebelah kiri, seperti panel file di layar Menggambar. Panel tetap terlipat di lain waktu.
+
+### Menyalin, memotong, dan menempel objek animasi
+- Di daftar Objek, Ctrl+C, Ctrl+X, dan Ctrl+V menyalin dan menempel objek yang dipilih bersama anak-anaknya (juga di menu klik kanan). Objek juga dapat ditempel ke file animasi lain.
+- Duplikat (Ctrl+D) kini juga menyalin anak-anaknya dan bekerja pada beberapa objek terpilih sekaligus.
+- Keyframe yang dipilih bisa disalin (Ctrl+C), dipotong (Ctrl+X) dan ditempel (Ctrl+V) di frame sekarang dengan jarak, nilai, dan kurva yang sama; key dari satu objek ditempel ke objek yang dipilih. Juga ada di menu klik kanan key.
+
+### Edit di Gambar untuk objek animasi
+- Klik kanan objek dan pilih Edit di Gambar untuk beralih ke layar Menggambar, membuka file atau dokumen terbuka asalnya, dan memilih layer dengan nama yang sama.
+- Jika sumbernya tidak ditemukan, gambarnya dibuka sebagai tab dokumen baru.
+
+### Pemutaran gambar animasi dimulai dari tag pertama dan tetap setelah key dihapus
+- Dokumen bertag yang ditambahkan ke tab Animasi kini pada awalnya hanya memutar tag pertamanya. Tanpa tag, semua frame diputar seperti sebelumnya.
+- Menghapus semua key pemutaran di grup Animasi pada inspektur kini mempertahankan apa yang sedang diputar (tag, frame, rentang, perulangan, dan kecepatan), sama seperti menghapus key posisi mempertahankan posisi.
+
+### Satu jendela ekspor untuk animasi (Ctrl+E)
+- Di tab Animasi, Ctrl+E atau Ekspor… di bagian bawah memilih GIF, APNG, PNG per frame, MP4, Unity, atau Godot dalam satu jendela. Tombol Unity dan Godot yang terpisah dipindahkan ke dalamnya.
+
+### Tombol Animasi di panel impor Animasi
+- Panel impor di sebelah kiri tab Animasi memiliki tombol Animasi baru yang hanya menampilkan file animasi (.chickxel-anim). Klik ganda salah satunya untuk membukanya.
+
+### Efek induk terlihat sama di Animasi seperti di Menggambar
+- Efek pada layer induk yang diatur ke Gabungan dengan anak (misalnya garis tepi di sekeliling karakter) dibagi ke bagian-bagian saat dibawa ke Animasi, seolah-olah setiap bagian digambar dengannya: piksel yang diubah efek masuk ke bagian yang tergambar di sana, dan piksel baru di sekitar gambar (garis tepi, bayangan) masuk ke bagian terdekat. Karakter terlihat sama seperti di Menggambar, dan memutar satu bagian ikut membawa bagian garis tepinya sendiri.
+- Terapkan permanen kini juga berfungsi untuk efek Gabungan dengan anak. Piksel yang berubah dibagi ke layer anak dengan cara yang sama (bagian membesar agar muat).
+- Opasitas layer masuk sebagai opasitas objek alih-alih dipanggang ke gambar, sehingga induk juga memudarkan anak-anaknya.
+
+### Efek animasi: jejak tebasan
+- Tombol efek baru di bawah tombol file pada bilah alat Animasi membuka daftar Efek animasi di kolom kiri, seperti daftar efek di Menggambar: sendirian ia memenuhi kolom, bersama file keduanya membaginya atas dan bawah. Setiap efek menampilkan pratinjau bergerak, dan ada kotak pencarian. Seret efek ke baris objek di timeline (dimulai di frame itu) atau ke objek di panggung; klik ganda menambahkannya ke objek yang dipilih.
+- Jejak tebasan menggambar bulan sabit di tempat senjata diayunkan. Secara default digambar halus pada resolusi layar: tepi luar yang terang dan bagian dalam tembus pandang yang memudar. Dengan Warnai dalam piksel gambar tampilan yang sama diubah menjadi pixel art pada grid piksel gambar: kecerahan setiap piksel menjadi salah satu dari tiga nada (tepi, terang, warna pita) dan bagian dalam yang tembus pandang mempertahankan tiga tingkat opasitas (35, 65, 100%), dengan piksel tunggal yang tersesat dihapus. Warna pita dapat berupa warna solid atau gradien, seperti warna efek di Menggambar: gradien berjalan dari kepala jejak ke ekornya, atau, sebagai satu warna yang berubah seiring waktu, berubah saat efek diputar: tepi terbaru terang, bagian lama menipis, ter-dither, dan memudar beberapa frame setelah efek berakhir. Piksel terjauh dari pivot objek diambil sebagai ujung, jadi letakkan pivot di gagang.
+- AI dapat mengelola animasi di tab Animasi (baru, pilih, ganti nama, perulangan, hapus) dan menempatkan gerakan yang berbeda ke animasinya sendiri yang bernama, alih-alih menambahkan key setelah animasi saat ini.
+- Jendela obrolan AI: saat jendela sempit, tombol Gambar, Lampirkan kanvas, Papan sketsa, dan Hanya file saat ini mengecil (ikon tetap, nama dipersingkat; arahkan kursor untuk melihat nama lengkap dan deskripsi), dan Kirim selalu tetap terlihat penuh.
+- Tab Animasi tidak lagi ditandai beta; sebagai gantinya Efek animasi yang ditandai beta.
+- Efek tampil sebagai bilah di timeline: seret untuk memindahkan, seret ujungnya untuk memperpanjang, klik kanan atau Delete untuk menghapus. Pengaturan efek (frame, warna, panjang jejak, awal pita, dither, di depan) muncul di bagian atas inspektur. Setiap animasi menyimpan efeknya sendiri, dan efek ikut digambar ke ekspor GIF, video, dan gambar.
+
+### Timeline animasi: baris Semua dan tanda key
+- Baris teratas timeline, Semua, mengumpulkan key setiap objek per frame. Klik key di sana untuk memilih (dan menyeret) semua key di frame itu, atau klik namanya untuk memilih semua key.
+- Frame yang memiliki key apa pun mendapat tanda kecil di bawah nomor frame.
+
+### Animasi dibuka kembali di tempat terakhir Anda
+- File animasi dibuka di tab di atas panggung, seperti dokumen di Menggambar. Baru dan Buka menambahkan tab, dan setiap tab menyimpan urungkan, seleksi, dan frame-nya sendiri.
+- File animasi yang terbuka di tab Animasi dibuka lagi saat Chickxel dimulai berikutnya, dengan tab yang sama terpilih.
+- Latar dan tombol snap dipindahkan ke bilah atas, di samping tombol AI (keduanya tetap di atas panggung saat Animasi berada di jendelanya sendiri).
+- Membuka file animasi langsung membawa perubahan dari dokumen yang tertaut (efek baru dan sebagainya), tidak hanya setelah mengunjungi Menggambar.
+
+### Efek yang ditambahkan ke layer dengan anak juga mencakup anak-anaknya
+- Efek yang ditambahkan ke layer yang memiliki anak (misalnya karakter) kini sejak awal diterapkan pada gambar gabungan dengan anak-anaknya, sehingga garis tepi pada induk mengelilingi seluruh karakter.
+- Pengaturan efek di Pengaturan alat kini memiliki Terapkan ke (Layer ini saja · Gabungan dengan anak), sehingga Anda dapat mengubahnya tanpa membuka jendela Efek.
+
+### Pengaturan efek yang dipilih di timeline muncul di atas pengaturan alat
+- Memilih efek di timeline kini menampilkan pengaturannya di bagian atas panel Pengaturan alat, sehingga Anda tidak perlu menggulir ke bawah untuk menemukannya.
+
+### Objek animasi tetap tertaut ke dokumen asalnya
+- Mengubah gambar atau pivot layer di Menggambar kini langsung tampil pada objek animasi yang diambil dari dokumen itu (tidak perlu menyeretnya lagi). Pivot yang dipindahkan menjaga gambar tetap di tempatnya.
+- Mengubah pivot di Animasi juga mengubah pivot layer itu (dokumen yang tidak terbuka dibuka di tab Menggambar; Anda menyimpannya sendiri).
+
+### Ekspor animasi memakai daftar ekspor, seperti di Menggambar
+- Jendela Ekspor animasi (Ctrl+E) kini mirip dengan milik Menggambar: daftar ekspor di kiri, format, nama, lokasi, dan animasi di tengah, serta pratinjau yang diputar di kanan.
+- Daftar disimpan di file animasi, dan baris yang kotaknya dicentang dibuat ulang setiap kali Anda menyimpan (Ctrl+S).
+
+### Melepaskan timeline animasi ke jendelanya sendiri
+- Tombol Lepaskan di ujung kanan bilah pemutaran Animasi memindahkan bilah pemutaran dan timeline ke jendelanya sendiri agar dapat diperbesar (panggung mengambil seluruh panel tengah). Tutup jendela untuk mengembalikannya.
+
+### Pratinjau skin juga di tab Animasi
+- Chip skin objek animasi kini membuka menu yang sama dengan chip skin di timeline. Dengan Tampilkan sebagai pratinjau aktif, setiap skin adalah kartu gambar untuk dipilih (keduanya berbagi pengaturan).
+
+### Tombol merespons klik pertama saat daftar drop-down terbuka
+- Saat daftar drop-down atau daftar saran nama terbuka, mengklik tombol lain menutup daftar tetapi tidak melakukan hal lain, sehingga perlu klik kedua. Klik kini menutup daftar dan menekan tombol.
+- Perbaikan yang sama berlaku untuk balon pengaturan waktu tab Animasi, balon gambar obrolan AI, serta menu tile dan auto-tile di panel tileset.
+
+### Menambahkan gambar dari obrolan AI atau Pikselkan beralih ke tab Menggambar
+- Tambahkan sebagai layer baru di obrolan AI dan Terapkan di Pikselkan kini beralih ke tab Menggambar saat tab lain sedang tampil, sehingga mode transformasi untuk gambar yang ditambahkan langsung ada di layar.
+- Saat tidak ada yang terbuka, gambar dibuka sebagai dokumen baru di tab Menggambar dengan cara yang sama.
+
+### Nama tag lengkap saat kursor diarahkan di timeline
+- Saat nama tag tidak muat di kotaknya pada strip tag timeline, mengarahkan kursor ke tag menampilkan nama lengkapnya dalam tooltip.
+- Nama yang muat tidak menampilkan tooltip, dan menekan tag menyembunyikannya sampai mouse bergerak lagi.
+
+### Pemutaran mengulang frame yang dipilih
+- Dengan dua atau lebih header frame dipilih di timeline (seret, Shift+klik, atau Ctrl+klik), pemutaran hanya mengulang frame tersebut; frame yang tidak bersebelahan diputar berurutan.
+- Tag yang dipilih tetap didahulukan, dengan arah dan pengaturan putar sekalinya. Memilih cel atau layer, atau satu frame, kembali memutar semua frame.
+- Mengubah seleksi saat memutar langsung memperbarui perulangan.
+
+### Pengaturan pemutaran pratinjau: putar sekali, jumlah tetap, jeda di akhir
+- Panah di samping tombol putar pratinjau membuka pengaturan pemutaran. Defaultnya tetap berulang tanpa henti.
+- Putar sekali memutar satu putaran dari frame pertama setiap kali ditekan lalu berhenti; Jumlah tetap memutar sebanyak putaran itu.
+- Jeda (ms) di bawah Setelah frame terakhir menampilkan frame terakhir selama itu lebih lama sebelum kembali ke awal. Pengaturan disimpan bersama aplikasi.
+
 ## v1.14.165 (2026-12-05)
 
 ### Efek skrip dapat memutar dan menskalakan layer objek 3D

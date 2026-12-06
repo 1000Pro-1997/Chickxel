@@ -7588,7 +7588,7 @@ Chickxel.app을 응용 프로그램 폴더 등으로 옮긴 뒤 다시 실행하
   <data name="LayerEffects_ScopeOwn" xml:space="preserve"><value>이 레이어만</value></data>
   <data name="LayerEffects_ScopeOwnTip" xml:space="preserve"><value>이 레이어 자신의 그림에만 입힙니다(자식은 그대로). 레이어 아틀라스의 스프라이트에도 들어갑니다.</value></data>
   <data name="LayerEffects_ScopeChildren" xml:space="preserve"><value>자식까지 합친 그림</value></data>
-  <data name="LayerEffects_ScopeChildrenTip" xml:space="preserve"><value>이 레이어와 자식들을 합친 그림에 입힙니다(프레임 시트에만 들어가고 영구 적용할 수 없음).</value></data>
+  <data name="LayerEffects_ScopeChildrenTip" xml:space="preserve"><value>이 레이어와 자식들을 합친 그림에 입힙니다(프레임 시트에만 들어가고, 영구 적용하면 바뀐 픽셀을 자식 레이어마다 나눠 굽습니다).</value></data>
   <data name="EffectPreset_ClipToPrevious" xml:space="preserve"><value>바로 위 효과에 클리핑</value></data>
   <data name="EffectPreset_ClipTip" xml:space="preserve"><value>앞의 비클리핑 효과만 그려졌다고 보고 이 효과를 그립니다: 그 효과가 그린 픽셀만 보고 만든 결과를 그림 위에 얹으며, 결과는 그 픽셀 밖으로도 번집니다. 이어진 클리핑 효과는 앞 클리핑 효과의 결과를 이어받습니다.</value></data>
   <data name="EffectPreset_ClipUnavailableTip" xml:space="preserve"><value>앞에 기준 효과가 있어야 합니다. 잔상은 클리핑 기준으로 사용할 수 없습니다.</value></data>

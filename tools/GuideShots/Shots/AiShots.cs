@@ -312,6 +312,25 @@ internal static class AiShots
         var login = VisibleButton(w, string.Format(CultureInfo.CurrentCulture, UiStrings.S_ChatWindow_ShowLogin_86A2C2515E, AiProvider.Codex.Name));
         var terminal = VisibleButton(w, UiStrings.S_ChatWindow_ShowLogin_F93C9FEC46);
         k.Save(w, "ai-setup-4", crop: new Rect(0, 0, 520, 200), marks: [login, terminal], firstNumber: 10);
+
+        // ⑬~⑮ 같은 로그인 화면 아래 "API 키로 쓰기" 묶음: 키 칸 · 저장하고 연결 · 키 받는 곳 열기.
+        var keyBox = ShotKit.All<TextBox>(w).First(t => t.IsEffectivelyVisible && t.Watermark == UiStrings.AiKey_Watermark);
+        var keyGroup = keyBox.GetVisualAncestors().OfType<GroupBox>().First();
+        k.Save(w, "ai-setup-6", crop: Union(w, 8, keyGroup).Intersect(new Rect(w.Bounds.Size)),
+            marks: [keyBox, VisibleButton(keyGroup, UiStrings.AiKey_Connect), VisibleButton(keyGroup, UiStrings.AiKey_GetKey)], firstNumber: 13);
+
+        // ⑯~⑱ API AI(베타) 연결 화면 — Ollama: 주소 칸과 저장하고 연결 · Ollama 받기 · 모델 받기 명령.
+        chat.Show(ApiProvider.Ollama.Id);
+        ShotKit.Call(chat.Tab(ApiProvider.Ollama.Id), "ShowLogin", new AuthStatus(false, null, null, null, null));
+        k.Settle(300);
+        var url = ShotKit.All<TextBox>(w).First(t => t.IsEffectivelyVisible && t.Watermark?.StartsWith("http", StringComparison.Ordinal) == true);
+        var urlGroup = url.GetVisualAncestors().OfType<GroupBox>().First();
+        var connect = VisibleButton(urlGroup, UiStrings.AiKey_Connect);
+        var download = VisibleButton(urlGroup, UiStrings.AiKey_OllamaDownload);
+        var pull = ShotKit.FindText(urlGroup, "ollama pull qwen3").GetVisualAncestors().OfType<GroupBox>().First();
+        var recheckApi = VisibleButton(w, UiStrings.S_ChatWindow_ShowLogin_E9BFEE873E);
+        k.Save(w, "ai-setup-7", crop: new Rect(0, 0, w.Bounds.Width, Math.Min(w.Bounds.Height, ShotKit.Bounds(recheckApi, w).Bottom + 12)),
+            marks: [Union(w, 2, url, connect), download, pull], firstNumber: 16);
     }
 
     /// <summary>AI 상태 창을 점검(CLI 실행) 없이 예시 결과로 채워 찍는다.</summary>
@@ -352,7 +371,9 @@ internal static class AiShots
             // 줄 앞의 상태 아이콘까지 담는다(번호가 글을 가리지 않게). Claude Code: 실행·버전 · 로그인 · 실제 CLI 연결.
             var claudeRows = Room(Union(w, 2, Line("2.1.4"), Line(UiStrings.AiStatus_McpConnected)), left: 22, up: 0);
             var codexRow = Room(Line(AiProvider.Codex.ProductName + " was not found"), w, left: 22, up: 0);
-            k.Save(w, name, marks: [claudeRows, codexRow, ShotKit.Get<Button>(dlg, "OkButton")], firstNumber: firstNumber);
+            // API 연결(베타) 묶음: 키 상태와 키 지우기.
+            var apiGroup = ShotKit.FindText(w, UiStrings.AiKey_StatusGroup).GetVisualAncestors().OfType<GroupBox>().First();
+            k.Save(w, name, marks: [claudeRows, codexRow, ShotKit.Get<Button>(dlg, "OkButton"), apiGroup], firstNumber: firstNumber);
         });
     }
 

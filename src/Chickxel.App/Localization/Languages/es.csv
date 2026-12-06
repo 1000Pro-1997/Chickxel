@@ -1835,7 +1835,7 @@ Capas con hijas: elige a qué se aplica cada efecto. ""Solo esta capa"" afecta s
 Layers with children: choose what each effect applies to — ""This layer only"" affects just this layer's picture, ""Combined with children"" applies to the combined shape with its children and appears only in frame sheets."
 UiStrings.LayerEffects_PreviewChildren," (combinado con hijas)"," (combined with children)"
 UiStrings.LayerEffects_ScopeChildren,Combinado con hijas,Combined with children
-UiStrings.LayerEffects_ScopeChildrenTip,"Se aplica a esta capa combinada con sus hijas (solo hojas de frames; no se puede aplicar permanentemente).","Applies to this layer combined with its children (frame sheets only; can't be baked)."
+UiStrings.LayerEffects_ScopeChildrenTip,"Se aplica a esta capa combinada con sus hijas (solo hojas de fotogramas; al aplicarlo de forma permanente, los píxeles cambiados se reparten entre las capas hijas).","Applies to this layer combined with its children (frame sheets only; applying permanently splits the changed pixels into the child layers)."
 UiStrings.LayerEffects_ScopeOwn,Solo esta capa,This layer only
 UiStrings.LayerEffects_ScopeOwnTip,Se aplica solo a la imagen propia de esta capa (las hijas no cambian). También se incluye en los sprites del atlas de capas.,Applies only to this layer's own picture (children unchanged). Also goes into the layer atlas sprites.
 UiStrings.LayerOpacity_ByteTip,Mostrar e introducir como valor 0-255 (255 = opaco).,Show and enter as a 0-255 value (255 = opaque).

@@ -302,9 +302,9 @@ public sealed class SplitFramesDialog : DialogBase
                 (UiStrings.S_Dialogs_SplitFramesDialog_DC3CD0F4DA, Ui.Row(_padX, Ui.Label("Y"), _padY)))).HelpAt("files-png-import", shot: "files-png-import-4"),
             Ui.Group(methods[1], Rows(
                 (UiStrings.S_Dialogs_SplitFramesDialog_D213350F0D, _cols),
-                (UiStrings.S_Dialogs_SplitFramesDialog_7F8BCA446D, _rows))).HelpAt("files-png-import", shot: "files-png-import-4"),
+                (UiStrings.S_Dialogs_SplitFramesDialog_7F8BCA446D, _rows))).HelpAt("files-png-import", shot: "files-png-import-5"),
             Ui.Group(methods[2], Rows(
-                (UiStrings.S_Dialogs_SplitFramesDialog_36ABCCA237, _minSize))).HelpAt("files-png-import", shot: "files-png-import-4"),
+                (UiStrings.S_Dialogs_SplitFramesDialog_36ABCCA237, _minSize))).HelpAt("files-png-import", shot: "files-png-import-6"),
         ];
         var settings = new StackPanel { Spacing = 4, Width = 300 };
         var intro = Ui.Label(string.Format(global::System.Globalization.CultureInfo.CurrentCulture, UiStrings.S_Dialogs_SplitFramesDialog_B7C2E8311F, image.Width, image.Height));

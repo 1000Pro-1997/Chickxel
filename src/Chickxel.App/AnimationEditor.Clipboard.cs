@@ -25,7 +25,9 @@ internal sealed partial class AnimationEditor
     internal void CopySelected()
     {
         var chosen = SelectionWithDescendants();
-        if (chosen.Count > 0) _copied = [.. chosen.Select(o => o.Clone())];
+        if (chosen.Count == 0) return;
+        _copied = [.. chosen.Select(o => o.Clone())];
+        _keysCopiedLast = false;
     }
 
     /// <summary>복사하고 지운다(Ctrl+X — 한 번에 되돌림).</summary>
@@ -33,6 +35,89 @@ internal sealed partial class AnimationEditor
     {
         CopySelected();
         RemoveSelected();
+    }
+
+    // ───────────── 키 복사·붙여넣기 ─────────────
+
+    /// <summary>복사한 키(오브젝트 id·이름, 값, 키 — 프레임은 복사한 것 중 가장 앞 키에서 센 거리).</summary>
+    private static List<(string ObjectId, string ObjectName, AnimProperty Property, AnimKey Key)>? _copiedKeys;
+    /// <summary>마지막 복사가 키인지(Ctrl+V가 키를 붙임 — 아니면 오브젝트).</summary>
+    private static bool _keysCopiedLast;
+
+    internal bool CanPasteKeys => _copiedKeys is { Count: > 0 };
+
+    /// <summary>타임라인에서 고른 키를 모두 놓는다.</summary>
+    internal void ClearKeySelection()
+    {
+        if (SelectedKeys.Count == 0) return;
+        SelectedKeys.Clear();
+        _timeline.InvalidateVisual();
+    }
+
+    /// <summary>Ctrl+C: 타임라인에서 고른 키가 있으면 그 키, 없으면 고른 오브젝트.</summary>
+    internal void Copy()
+    {
+        if (SelectedKeys.Count > 0) CopyKeys();
+        else CopySelected();
+    }
+
+    /// <summary>Ctrl+X: 고른 키가 있으면 키를 복사하고 지움, 없으면 오브젝트.</summary>
+    internal void Cut()
+    {
+        if (SelectedKeys.Count == 0)
+        {
+            CutSelected();
+            return;
+        }
+        CopyKeys();
+        DeleteSelectedKeys();
+    }
+
+    /// <summary>Ctrl+V: 마지막에 복사한 것(키 — 지금 프레임에, 아니면 오브젝트)을 붙인다.</summary>
+    internal void Paste()
+    {
+        if (_keysCopiedLast) PasteKeys();
+        else PasteObjects();
+    }
+
+    /// <summary>고른 키를 복사한다(값·모양·그림 재생 그대로, 프레임 사이 거리 그대로).</summary>
+    internal void CopyKeys()
+    {
+        var list = new List<(string, string, AnimProperty, AnimKey)>();
+        foreach (var k in SelectedKeys)
+            if (_scene.Find(k.ObjectId) is { } o && o.TrackOf(k.Property)?.At(k.Frame) is { } key)
+                list.Add((o.Id, o.Name, k.Property, key));
+        if (list.Count == 0) return;
+        int first = list.Min(x => x.Item4.Frame);
+        _copiedKeys = [.. list.Select(x => (x.Item1, x.Item2, x.Item3, x.Item4 with { Frame = x.Item4.Frame - first }))];
+        _keysCopiedLast = true;
+    }
+
+    /// <summary>
+    /// 복사한 키를 지금 프레임부터 붙인다(같은 프레임의 키는 바꿔 씀, 실행 취소 한 단계). 한 오브젝트의 키였고 오브젝트를 골라 두었으면 고른 오브젝트에(다른 오브젝트로 옮겨 붙이기),
+    /// 아니면 원래 오브젝트(없으면 같은 이름 오브젝트)에. 붙인 키를 고른다.
+    /// </summary>
+    internal void PasteKeys()
+    {
+        if (_copiedKeys is not { Count: > 0 } copied) return;
+        bool oneObject = copied.Select(x => x.ObjectId).Distinct().Count() == 1;
+        AnimObject? Target((string ObjectId, string ObjectName, AnimProperty, AnimKey) x)
+            => oneObject && Selected is { } chosen ? chosen
+                : _scene.Find(x.ObjectId) ?? _scene.Objects.FirstOrDefault(o => o.Name == x.ObjectName);
+        var placed = copied.Select(x => (Object: Target(x), x.Property, Key: x.Key with { Frame = x.Key.Frame + Frame })).Where(x => x.Object is not null).ToList();
+        if (placed.Count == 0) return;
+        Change(null, () =>
+        {
+            foreach (var (o, p, key) in placed)
+            {
+                if (!o!.Tracks.TryGetValue(p, out var track)) track = o.Tracks[p] = new AnimTrack();
+                track.Set(key);
+            }
+        });
+        SelectedKeys.Clear();
+        foreach (var (o, p, key) in placed)
+            if (o!.Id == _selectedId) SelectedKeys.Add(new KeyRef(o.Id, p, key.Frame));
+        _timeline.InvalidateVisual();
     }
 
     internal bool CanPaste => _copied is { Count: > 0 };

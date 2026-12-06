@@ -2,7 +2,7 @@
 
 When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This English file is the original; write the same section in Korean in `CHANGELOG.ko.md` with the same heading (`## vX.Y.Z (date)`). Optional `CHANGELOG.<language>.md` files use the same headings. Inside a section, give each change a one-line summary subheading (`### Subheading`) followed directly by two to five short bullet points (`- Sentence`). The release notes and the app's update window read these version sections, preferring the selected UI language and falling back to English.
 
-## 미배포
+## v1.14.166 (2026-12-06)
 
 ### File list thumbnails follow edits right away
 - The file list shows the open document's current picture shortly after each edit, including edits the AI makes through MCP, not only after switching tabs.
@@ -66,6 +66,7 @@ When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This 
 ### Copy, cut and paste animation objects
 - In the Objects list, Ctrl+C, Ctrl+X and Ctrl+V copy and paste the selected objects together with their children (also in the right-click menu). They can be pasted into another animation file too.
 - Duplicate (Ctrl+D) now copies children too and works on several selected objects at once.
+- Selected keyframes can be copied (Ctrl+C), cut (Ctrl+X) and pasted (Ctrl+V) at the current frame, keeping their spacing, values and easing; keys of one object paste onto the selected object. Also in the key right-click menu.
 
 ### Edit in Draw for animation objects
 - Right-click an object and choose Edit in Draw to switch to the Draw screen, open the file or open document it came from, and select the layer with the same name.

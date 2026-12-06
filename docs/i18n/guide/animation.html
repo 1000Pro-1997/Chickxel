@@ -17,6 +17,7 @@
 <tr><td><a href="#animation-timeline">{{animation-timeline.1}}</a></td><td>{{animation.p-timeline}}</td></tr>
 <tr><td><a href="#animation-graph">{{animation-graph.1}}</a></td><td>{{animation.p-graph}}</td></tr>
 <tr><td><a href="#animation-playback">{{animation-playback.1}}</a></td><td>{{animation.p-playback}}</td></tr>
+<tr><td><a href="#animation-effects">{{animation-effects.1}}</a></td><td>{{animation.p-effects}}</td></tr>
 <tr><td><a href="#animation-export">{{animation-export.1}}</a></td><td>{{animation.p-export}}</td></tr>
 </tbody>
 </table></div>
@@ -35,6 +36,8 @@
 <li>{{animation-screen.m-timeline}}</li>
 <li>{{animation-screen.m-inspector}}</li>
 <li>{{animation-screen.m-files}}</li>
+<li>{{animation-screen.m-panes}}</li>
+<li>{{animation-screen.m-tabs}}</li>
 </ul>
 <h4>{{animation-screen.h-scene}}</h4>
 <p>{{animation-screen.scene}}</p>
@@ -54,10 +57,12 @@
 <tr><td><kbd>,</kbd> · <kbd>.</kbd></td><td>{{animation-screen.k-jump}}</td></tr>
 <tr><td><kbd>←</kbd> · <kbd>→</kbd></td><td>{{animation-screen.k-frame}}</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>D</kbd></td><td>{{animation-screen.k-duplicate}}</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd> · <kbd>Ctrl</kbd>+<kbd>X</kbd> · <kbd>Ctrl</kbd>+<kbd>V</kbd></td><td>{{animation-screen.k-clipboard}}</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>A</kbd></td><td>{{animation-screen.k-all}}</td></tr>
 <tr><td><kbd>Delete</kbd></td><td>{{animation-screen.k-delete}}</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> · <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> · <kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>{{animation-screen.k-undo}}</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd> · <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td>{{animation-screen.k-save}}</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>E</kbd></td><td>{{animation-screen.k-export}}</td></tr>
 </tbody>
 </table></div>
 
@@ -66,6 +71,7 @@
 <figure class="shot"><img src="{{root}}assets/guide/animation-add.png" alt="{{animation-add.alt}}" width="523" height="472" loading="lazy"><figcaption>{{animation-add.caption}}</figcaption></figure>
 <ul class="marks">
 <li>{{animation-add.m-files}}</li>
+<li>{{animation-add.m-anims}}</li>
 <li>{{animation-add.m-docs}}</li>
 <li>{{animation-add.m-add}}</li>
 <li>{{animation-add.m-refresh}}</li>
@@ -82,14 +88,23 @@
 <li>{{animation-add.doc-tree}}</li>
 <li>{{animation-add.doc-place}}</li>
 <li>{{animation-add.doc-image}}</li>
+<li>{{animation-add.doc-parentfx}}</li>
 <li>{{animation-add.doc-hidden}}</li>
+<li>{{animation-add.doc-skins}}</li>
+<li>{{animation-add.doc-clip}}</li>
 <li>{{animation-add.doc-model}}</li>
 <li>{{animation-add.doc-open}}</li>
+</ul>
+<h4>{{animation-add.h-link}}</h4>
+<ul>
+<li>{{animation-add.link-sync}}</li>
+<li>{{animation-add.link-pivot}}</li>
+<li>{{animation-add.link-name}}</li>
 </ul>
 
 <h3 id="animation-hierarchy">{{animation-hierarchy.1}}</h3>
 <p>{{animation-hierarchy.intro}}</p>
-<figure class="shot"><img src="{{root}}assets/guide/animation-hierarchy.png" alt="{{animation-hierarchy.alt}}" width="699" height="333" loading="lazy"><figcaption>{{animation-hierarchy.caption}}</figcaption></figure>
+<figure class="shot"><img src="{{root}}assets/guide/animation-hierarchy.png" alt="{{animation-hierarchy.alt}}" width="694" height="453" loading="lazy"><figcaption>{{animation-hierarchy.caption}}</figcaption></figure>
 <ul class="marks">
 <li>{{animation-hierarchy.m-buttons}}</li>
 <li>{{animation-hierarchy.m-source}}</li>
@@ -97,18 +112,32 @@
 <li>{{animation-hierarchy.m-fold}}</li>
 <li>{{animation-hierarchy.m-eye}}</li>
 <li>{{animation-hierarchy.m-selected}}</li>
+<li>{{animation-hierarchy.m-skin}}</li>
 </ul>
 <h4>{{animation-hierarchy.h-order}}</h4>
 <p>{{animation-hierarchy.order}}</p>
 <p>{{animation-hierarchy.model}}</p>
+<h4>{{animation-hierarchy.h-select}}</h4>
+<p>{{animation-hierarchy.select}}</p>
 <h4>{{animation-hierarchy.h-drag}}</h4>
 <p>{{animation-hierarchy.drag}}</p>
+<h4>{{animation-hierarchy.h-skin}}</h4>
+<figure class="shot"><img src="{{root}}assets/guide/animation-hierarchy-2.png" alt="{{animation-hierarchy.alt2}}" width="444" height="252" loading="lazy"><figcaption>{{animation-hierarchy.caption2}}</figcaption></figure>
+<ul class="marks">
+<li>{{animation-hierarchy.m-skinmenu}}</li>
+</ul>
+<p>{{animation-hierarchy.skin-note}}</p>
 <h4>{{animation-hierarchy.h-menu}}</h4>
 <p>{{animation-hierarchy.menu}}</p>
+<h4>{{animation-hierarchy.h-clipboard}}</h4>
+<p>{{animation-hierarchy.clipboard}}</p>
+<p>{{animation-hierarchy.clipboard-focus}}</p>
+<h4>{{animation-hierarchy.h-edit}}</h4>
+<p>{{animation-hierarchy.edit}}</p>
 
 <h3 id="animation-keys">{{animation-keys.1}}</h3>
 <p>{{animation-keys.intro}}</p>
-<figure class="shot"><img src="{{root}}assets/guide/animation-keys.png" alt="{{animation-keys.alt}}" width="324" height="840" loading="lazy"><figcaption>{{animation-keys.caption}}</figcaption></figure>
+<figure class="shot"><img src="{{root}}assets/guide/animation-keys.png" alt="{{animation-keys.alt}}" width="324" height="870" loading="lazy"><figcaption>{{animation-keys.caption}}</figcaption></figure>
 <h4>{{animation-keys.h-values}}</h4>
 <div class="table-wrap"><table>
 <thead><tr><th>{{animation-keys.th-value}}</th><th>{{animation-keys.th-means}}</th></tr></thead>
@@ -117,6 +146,7 @@
 <tr><td class="nolink">{{UiStrings.Anim_GroupRotation}} X · Y · Z</td><td>{{animation-keys.v-rotation}}</td></tr>
 <tr><td class="nolink">{{UiStrings.Anim_ScaleX}} · {{UiStrings.Anim_ScaleY}}</td><td>{{animation-keys.v-scale}}</td></tr>
 <tr><td class="nolink">{{UiStrings.Anim_Opacity}}</td><td>{{animation-keys.v-opacity}}</td></tr>
+<tr><td class="nolink">{{UiStrings.Anim_Visible}}</td><td>{{animation-keys.v-active}}</td></tr>
 </tbody>
 </table></div>
 <p>{{animation-keys.smooth}}</p>
@@ -142,7 +172,7 @@
 
 <h3 id="animation-clip">{{animation-clip.1}}</h3>
 <p>{{animation-clip.intro}}</p>
-<figure class="shot"><img src="{{root}}assets/guide/animation-clip.png" alt="{{animation-clip.alt}}" width="320" height="153" loading="lazy"><figcaption>{{animation-clip.caption}}</figcaption></figure>
+<figure class="shot"><img src="{{root}}assets/guide/animation-clip.png" alt="{{animation-clip.alt}}" width="320" height="154" loading="lazy"><figcaption>{{animation-clip.caption}}</figcaption></figure>
 <ul class="marks">
 <li>{{animation-clip.m-play}}</li>
 <li>{{animation-clip.m-key}}</li>
@@ -154,8 +184,9 @@
 <h4>{{animation-clip.h-key}}</h4>
 <p>{{animation-clip.key}}</p>
 <p>{{animation-clip.play}}</p>
+<p>{{animation-clip.default}}</p>
 <h4>{{animation-clip.h-row}}</h4>
-<figure class="shot"><img src="{{root}}assets/guide/animation-clip-2.png" alt="{{animation-clip.alt2}}" width="741" height="230" loading="lazy"><figcaption>{{animation-clip.caption2}}</figcaption></figure>
+<figure class="shot"><img src="{{root}}assets/guide/animation-clip-2.png" alt="{{animation-clip.alt2}}" width="994" height="280" loading="lazy"><figcaption>{{animation-clip.caption2}}</figcaption></figure>
 <ul class="marks">
 <li>{{animation-clip.m-row}}</li>
 <li>{{animation-clip.m-cells}}</li>
@@ -193,7 +224,7 @@
 <li>{{animation-stage.m-space}}</li>
 </ul>
 <p>{{animation-stage.hover}}</p>
-<figure class="shot"><img src="{{root}}assets/guide/animation-stage-2.png" alt="{{animation-stage.alt2}}" width="417" height="489" loading="lazy"><figcaption>{{animation-stage.caption2}}</figcaption></figure>
+<figure class="shot"><img src="{{root}}assets/guide/animation-stage-2.png" alt="{{animation-stage.alt2}}" width="417" height="485" loading="lazy"><figcaption>{{animation-stage.caption2}}</figcaption></figure>
 <p>{{animation-stage.rotate}}</p>
 <h4>{{animation-stage.h-space}}</h4>
 <p>{{animation-stage.space}}</p>
@@ -202,7 +233,7 @@
 
 <h3 id="animation-snap">{{animation-snap.1}}</h3>
 <p>{{animation-snap.intro}}</p>
-<figure class="shot"><img src="{{root}}assets/guide/animation-snap.png" alt="{{animation-snap.alt}}" width="695" height="150" loading="lazy"><figcaption>{{animation-snap.caption}}</figcaption></figure>
+<figure class="shot"><img src="{{root}}assets/guide/animation-snap.png" alt="{{animation-snap.alt}}" width="403" height="125" loading="lazy"><figcaption>{{animation-snap.caption}}</figcaption></figure>
 <ul class="marks">
 <li>{{animation-snap.m-toggle}}</li>
 <li>{{animation-snap.m-arrow}}</li>
@@ -221,7 +252,7 @@
 
 <h3 id="animation-backdrop">{{animation-backdrop.1}}</h3>
 <p>{{animation-backdrop.intro}}</p>
-<figure class="shot"><img src="{{root}}assets/guide/animation-backdrop.png" alt="{{animation-backdrop.alt}}" width="741" height="539" loading="lazy"><figcaption>{{animation-backdrop.caption}}</figcaption></figure>
+<figure class="shot"><img src="{{root}}assets/guide/animation-backdrop.png" alt="{{animation-backdrop.alt}}" width="976" height="572" loading="lazy"><figcaption>{{animation-backdrop.caption}}</figcaption></figure>
 <ul class="marks">
 <li>{{animation-backdrop.m-toggle}}</li>
 <li>{{animation-backdrop.m-popup}}</li>
@@ -243,7 +274,7 @@
 
 <h3 id="animation-timeline">{{animation-timeline.1}}</h3>
 <p>{{animation-timeline.intro}}</p>
-<figure class="shot"><img src="{{root}}assets/guide/animation-timeline.png" alt="{{animation-timeline.alt}}" width="741" height="230" loading="lazy"><figcaption>{{animation-timeline.caption}}</figcaption></figure>
+<figure class="shot"><img src="{{root}}assets/guide/animation-timeline.png" alt="{{animation-timeline.alt}}" width="994" height="280" loading="lazy"><figcaption>{{animation-timeline.caption}}</figcaption></figure>
 <p>{{animation-timeline.rows}}</p>
 <ul class="marks">
 <li>{{animation-timeline.m-object}}</li>
@@ -265,7 +296,7 @@
 </tbody>
 </table></div>
 <h4>{{animation-timeline.h-ease}}</h4>
-<figure class="shot"><img src="{{root}}assets/guide/animation-timeline-2.png" alt="{{animation-timeline.alt2}}" width="741" height="284" loading="lazy"><figcaption>{{animation-timeline.caption2}}</figcaption></figure>
+<figure class="shot"><img src="{{root}}assets/guide/animation-timeline-2.png" alt="{{animation-timeline.alt2}}" width="994" height="376" loading="lazy"><figcaption>{{animation-timeline.caption2}}</figcaption></figure>
 <p>{{animation-timeline.ease}}</p>
 <div class="table-wrap"><table>
 <thead><tr><th>{{animation-timeline.th-ease}}</th><th>{{animation-timeline.th-moves}}</th></tr></thead>
@@ -282,12 +313,15 @@
 </tbody>
 </table></div>
 <p>{{animation-timeline.ease-line}}</p>
+<h4>{{animation-timeline.h-copy}}</h4>
+<p>{{animation-timeline.copy}}</p>
+<p>{{animation-timeline.copy-target}}</p>
 <h4>{{animation-timeline.h-name}}</h4>
 <p>{{animation-timeline.name}}</p>
 
 <h3 id="animation-graph">{{animation-graph.1}}</h3>
 <p>{{animation-graph.intro}}</p>
-<figure class="shot"><img src="{{root}}assets/guide/animation-graph.png" alt="{{animation-graph.alt}}" width="741" height="230" loading="lazy"><figcaption>{{animation-graph.caption}}</figcaption></figure>
+<figure class="shot"><img src="{{root}}assets/guide/animation-graph.png" alt="{{animation-graph.alt}}" width="994" height="280" loading="lazy"><figcaption>{{animation-graph.caption}}</figcaption></figure>
 <ul class="marks">
 <li>{{animation-graph.m-button}}</li>
 <li>{{animation-graph.m-names}}</li>
@@ -317,8 +351,11 @@
 
 <h3 id="animation-playback">{{animation-playback.1}}</h3>
 <p>{{animation-playback.intro}}</p>
-<figure class="shot"><img src="{{root}}assets/guide/animation-playback.png" alt="{{animation-playback.alt}}" width="733" height="154" loading="lazy"><figcaption>{{animation-playback.caption}}</figcaption></figure>
+<figure class="shot"><img src="{{root}}assets/guide/animation-playback.png" alt="{{animation-playback.alt}}" width="986" height="161" loading="lazy"><figcaption>{{animation-playback.caption}}</figcaption></figure>
 <ul class="marks">
+<li>{{animation-playback.m-action}}</li>
+<li>{{animation-playback.m-new}}</li>
+<li>{{animation-playback.m-menu}}</li>
 <li>{{animation-playback.m-transport}}</li>
 <li>{{animation-playback.m-loop}}</li>
 <li>{{animation-playback.m-smooth}}</li>
@@ -326,17 +363,65 @@
 <li>{{animation-playback.m-clock}}</li>
 <li>{{animation-playback.m-graph}}</li>
 <li>{{animation-playback.m-wide}}</li>
+<li>{{animation-playback.m-popout}}</li>
 <li>{{animation-playback.m-popup}}</li>
 </ul>
+<h4>{{animation-playback.h-actions}}</h4>
+<p>{{animation-playback.actions}}</p>
+<p>{{animation-playback.actions-export}}</p>
 <h4>{{animation-playback.h-seconds}}</h4>
 <p>{{animation-playback.seconds}}</p>
 <h4>{{animation-playback.h-length}}</h4>
 <p>{{animation-playback.length}}</p>
 <p>{{animation-playback.length-change}}</p>
 
+<h3 id="animation-effects">{{animation-effects.1}}</h3>
+<p>{{animation-effects.intro}}</p>
+<figure class="shot"><img src="{{root}}assets/guide/animation-effects.png" alt="{{animation-effects.alt}}" width="1600" height="932" loading="lazy"><figcaption>{{animation-effects.caption}}</figcaption></figure>
+<ul class="marks">
+<li>{{animation-effects.m-button}}</li>
+<li>{{animation-effects.m-pane}}</li>
+<li>{{animation-effects.m-row}}</li>
+<li>{{animation-effects.m-trail}}</li>
+<li>{{animation-effects.m-settings}}</li>
+</ul>
+<h4>{{animation-effects.h-add}}</h4>
+<p>{{animation-effects.add}}</p>
+<h4>{{animation-effects.h-band}}</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>{{animation-timeline.th-do}}</th><th>{{animation-timeline.th-result}}</th></tr></thead>
+<tbody>
+<tr><td>{{animation-effects.a-move}}</td><td>{{animation-effects.r-move}}</td></tr>
+<tr><td>{{animation-effects.a-end}}</td><td>{{animation-effects.r-end}}</td></tr>
+<tr><td>{{animation-effects.a-right}}</td><td>{{animation-effects.r-right}}</td></tr>
+<tr><td><kbd>Delete</kbd></td><td>{{animation-effects.r-delete}}</td></tr>
+</tbody>
+</table></div>
+<h4>{{animation-effects.h-settings}}</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>{{animation-backdrop.th-item}}</th><th>{{animation-backdrop.th-does}}</th></tr></thead>
+<tbody>
+<tr><td class="nolink">{{UiStrings.AnimFx_Enabled}}</td><td>{{animation-effects.s-enabled}}</td></tr>
+<tr><td class="nolink">{{UiStrings.AnimFx_Frames}}</td><td>{{animation-effects.s-frames}}</td></tr>
+<tr><td class="nolink">{{UiStrings.AnimFx_Color}}</td><td>{{animation-effects.s-color}}</td></tr>
+<tr><td class="nolink">{{UiStrings.AnimFx_Edge}}</td><td>{{animation-effects.s-edge}}</td></tr>
+<tr><td class="nolink">{{UiStrings.AnimFx_Trail}}</td><td>{{animation-effects.s-trail}}</td></tr>
+<tr><td class="nolink">{{UiStrings.AnimFx_Inner}}</td><td>{{animation-effects.s-inner}}</td></tr>
+<tr><td class="nolink">{{UiStrings.AnimFx_Pixel}}</td><td>{{animation-effects.s-pixel}}</td></tr>
+<tr><td class="nolink">{{UiStrings.AnimFx_Dither}}</td><td>{{animation-effects.s-dither}}</td></tr>
+<tr><td class="nolink">{{UiStrings.AnimFx_Front}}</td><td>{{animation-effects.s-front}}</td></tr>
+<tr><td class="nolink">{{UiStrings.AnimFx_Remove}}</td><td>{{animation-effects.s-remove}}</td></tr>
+</tbody>
+</table></div>
+<h4>{{animation-effects.h-slash}}</h4>
+<p>{{animation-effects.slash}}</p>
+<p>{{animation-effects.look}}</p>
+<h4>{{animation-effects.h-save}}</h4>
+<p>{{animation-effects.save}}</p>
+
 <h3 id="animation-export">{{animation-export.1}}</h3>
 <p>{{animation-export.intro}}</p>
-<figure class="shot"><img src="{{root}}assets/guide/animation-export.png" alt="{{animation-export.alt}}" width="322" height="516" loading="lazy"><figcaption>{{animation-export.caption}}</figcaption></figure>
+<figure class="shot"><img src="{{root}}assets/guide/animation-export.png" alt="{{animation-export.alt}}" width="320" height="514" loading="lazy"><figcaption>{{animation-export.caption}}</figcaption></figure>
 <h4>{{animation-export.h-scene}}</h4>
 <ul class="marks">
 <li>{{animation-export.m-scene}}</li>
@@ -349,15 +434,39 @@
 <tr><td class="nolink">{{UiStrings.Anim_Camera}}</td><td>{{animation-export.s-camera}}</td></tr>
 </tbody>
 </table></div>
-<h4>{{animation-export.h-engine}}</h4>
+<h4>{{animation-export.h-window}}</h4>
 <ul class="marks">
 <li>{{animation-export.m-engine}}</li>
 </ul>
+<figure class="shot"><img src="{{root}}assets/guide/animation-export-2.png" alt="{{animation-export.alt2}}" width="1180" height="672" loading="lazy"><figcaption>{{animation-export.caption2}}</figcaption></figure>
+<ul class="marks">
+<li>{{animation-export.m-list}}</li>
+<li>{{animation-export.m-format}}</li>
+<li>{{animation-export.m-actions}}</li>
+<li>{{animation-export.m-preview}}</li>
+<li>{{animation-export.m-ok}}</li>
+</ul>
+<p>{{animation-export.onsave}}</p>
+<p>{{animation-export.files}}</p>
+<div class="table-wrap"><table>
+<thead><tr><th>{{animation-export.th-format}}</th><th>{{animation-export.th-makes}}</th></tr></thead>
+<tbody>
+<tr><td class="nolink">{{UiStrings.Anim_FormatGif}}</td><td>{{animation-export.f-gif}}</td></tr>
+<tr><td class="nolink">{{UiStrings.Anim_FormatApng}}</td><td>{{animation-export.f-apng}}</td></tr>
+<tr><td class="nolink">{{UiStrings.Anim_FormatFrames}}</td><td>{{animation-export.f-frames}}</td></tr>
+<tr><td class="nolink">{{UiStrings.Anim_FormatMp4}}</td><td>{{animation-export.f-mp4}}</td></tr>
+<tr><td class="nolink">{{UiStrings.Anim_FormatUnity}} · {{UiStrings.Anim_FormatGodot}}</td><td>{{animation-export.f-engine}}</td></tr>
+</tbody>
+</table></div>
+<h4>{{animation-export.h-engine}}</h4>
+<p>{{animation-export.engine-intro}}</p>
 <ul>
 <li>{{animation-export.engine-tree}}</li>
 <li>{{animation-export.engine-atlas}}</li>
 <li>{{animation-export.engine-keys}}</li>
 <li>{{animation-export.engine-model}}</li>
+<li>{{animation-export.engine-actions}}</li>
+<li>{{animation-export.engine-active}}</li>
 </ul>
 <div class="table-wrap"><table>
 <thead><tr><th>{{animation-export.th-engine}}</th><th>{{animation-export.th-files}}</th><th>{{animation-export.th-shapes}}</th></tr></thead>

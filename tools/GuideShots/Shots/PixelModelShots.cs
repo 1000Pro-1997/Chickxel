@@ -645,7 +645,7 @@ internal static class PixelModelShots
             var look = F<Control>(w, "_shapeLook");
             var kinds = ShotKit.All<WrapPanel>(look).First();
             var direction = F<Control>(w, "_shapeDirection");
-            var tube = F<Control>(w, "_shapeTube");
+            var solid = F<Control>(w, "_shapeSolid");
             var canvas = F<Control>(w, "_canvas");
             var foot = F<Control>(w, "_shapeFoot");
             var panel = F<Control>(w, "_shapePanel");
@@ -655,7 +655,7 @@ internal static class PixelModelShots
             [
                 Box(F<Control>(w, "_shapeTool"), w, 1),
                 Box(kinds, w, 2),
-                ShotKit.Bounds(direction, w).Union(ShotKit.Bounds(tube, w)).Union(ShotKit.Bounds(F<Control>(w, "_shapePreview"), w)).Inflate(3),
+                ShotKit.Bounds(direction, w).Union(ShotKit.Bounds(solid, w)).Union(ShotKit.Bounds(F<Control>(w, "_shapePreview"), w)).Inflate(3),
                 Cells(w, 2, 3, 20, 19).Inflate(3),
                 Box(foot, w),
             ]);

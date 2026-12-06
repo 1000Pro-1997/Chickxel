@@ -2,6 +2,152 @@
 
 Esta es una traducción de CHANGELOG.md (original en inglés) con los mismos encabezados de versión.
 
+## v1.14.166 (2026-12-06)
+
+### Las miniaturas de la lista de archivos siguen las ediciones al momento
+- La lista de archivos muestra la imagen actual del documento abierto poco después de cada edición, incluidas las que hace la IA mediante MCP, no solo al cambiar de pestaña.
+- Un archivo cambiado en el disco ya no conserva su miniatura antigua hasta reiniciar la app.
+
+### Más formas 3D: prismas, pirámides de n lados, sólidos platónicos, cápsulas, tuberías y redondeo
+- Las formas 3D de Pixel a 3D añaden Prisma, Sólido platónico, Cápsula y Tubería. Los prismas y las pirámides admiten de 3 a 12 lados (triangular, pentagonal, hexagonal, etc.).
+- Sólido platónico crea un tetraedro, octaedro, dodecaedro o icosaedro que llena la caja de la forma.
+- Redondeo redondea todas las aristas de una caja o las aristas laterales de un prisma; un prisma de 4 lados mirando al frente se convierte en un rectángulo redondeado.
+- Tubería es un cilindro hueco cuyo grosor de pared se ajusta con Tubo.
+
+### Chat de IA con claves de API, Ollama, OpenRouter, Grok y DeepSeek (beta)
+- Claude, Codex y Gemini también pueden funcionar con una clave de API en lugar de iniciar sesión: pega la clave en la pantalla de inicio de sesión; se guarda solo en este equipo y se pasa a la CLI.
+- Nuevas IA en la lista del chat hablan directamente con sus API sin CLI: OpenRouter, Grok (xAI) y DeepSeek con una clave de API, y Ollama con modelos que se ejecutan en este equipo.
+- Usan las mismas herramientas del editor que las demás IA; los modelos que manejan mal las herramientas pueden no llegar lejos. DeepSeek no puede ver imágenes.
+- Las claves guardadas se pueden quitar en Estado de IA y en Preferencias.
+- Cuando se le pide crear u organizar archivos, la IA (chat y conexiones externas) ahora busca un único proyecto de Chickxel ordenado: secuencias como fotogramas con etiquetas y variantes del mismo tamaño (tiles, armas, monstruos) como skins de una capa.
+
+### La IA puede animar: capas de objeto 3D y la pestaña Animación
+- La IA (chat y Conexión de IA externa) puede girar, mover y escalar capas de objeto 3D por fotograma, rellenar giros suaves entre dos claves, mover su pivote y añadir archivos de modelo 3D como nuevas capas 3D.
+- La IA puede trabajar en la pestaña Animación: añadir imágenes, abrir documentos (las capas 3D se convierten en objetos 3D) u objetos de grupo vacíos, cambiarlos, poner y borrar muchas claves a la vez con suavizado, cambiar los ajustes de la escena, ver fotogramas renderizados y convertir el resultado en una pestaña nueva.
+- La IA puede reunir archivos de imagen separados en un documento como skins de una capa (una skin por archivo): las imágenes sueltas se vuelven un fotograma, las hojas de sprites se cortan en fotogramas (cuadrícula detectada automáticamente, o un tamaño o número de celdas dado) y los archivos animados conservan sus fotogramas. El canvas crece y se añaden fotogramas según haga falta.
+- Dos grupos de herramientas nuevos en los ajustes de herramientas de la IA, capas de objeto 3D y pestaña Animación, se pueden desactivar como los demás. Cada cambio de la IA en la pestaña Animación es un paso de deshacer allí.
+
+### Indonesio, vietnamita y tailandés
+- La app ya se puede mostrar en indonesio, vietnamita y tailandés, así que tiene los mismos 14 idiomas que el sitio web. Elige uno en Preferencias > General > Idioma.
+- Los efectos creados por la IA también se traducen a estos idiomas, y la lista de idiomas del efecto muestra el portugués como `pt-BR`, el código que usa la app, de modo que una traducción al portugués se marca como hecha.
+
+### Seleccionar, arrastrar y borrar varios objetos de animación
+- En la lista Objetos, Ctrl+clic añade o quita un objeto y Mayús+clic selecciona un rango; arrástralos o bórralos juntos.
+- Borrar un padre ahora borra también sus hijos en lugar de subirlos un nivel.
+- Pulsar una fila otra vez justo después de seleccionarla inicia un arrastre en lugar de renombrar; haz doble clic y suelta para renombrar.
+
+### Varias animaciones, como caminar y atacar, en un archivo de animación
+- Elige y añade animaciones al inicio de la barra de reproducción de la pestaña Animación, como los clips de animación de Unity. Los objetos y la jerarquía se comparten; solo las claves cambian por animación.
+- Su menú duplica, renombra, reordena y borra animaciones y define si cada una se repite en los motores de juego. Todo se guarda en un archivo `.chickxel-anim`.
+- La exportación a Unity escribe un clip por animación como estados del Animator Controller; la exportación a Godot pone cada una en el AnimationPlayer. La primera de la lista se reproduce por defecto.
+- Arrastrar un documento abierto al escenario ahora pone su centro bajo el ratón, igual que al arrastrar un archivo.
+
+### Activar y desactivar objetos de animación con una casilla, con claves por fotograma
+- Cada fila de la lista Objetos empieza ahora con una casilla, como activar o desactivar un GameObject en Unity. Desmarcarla oculta el objeto y sus hijos.
+- Cambiar la casilla pone una clave en el fotograma actual, así que los objetos pueden aparecer y desaparecer durante una animación. La línea de tiempo lo muestra como una fila Visible que cambia exactamente en sus claves.
+- La exportación a Unity la escribe como una curva de GameObject activo (m_IsActive); la exportación a Godot, como una pista visible.
+
+### Exportación de animaciones (GIF, APNG, PNG, MP4), agrupadas en la lista de archivos, y subida a la galería
+- Exportar… en la parte inferior de la pestaña Animación escribe cada animación como GIF, APNG, PNG por fotograma o MP4 (requiere ffmpeg). Los archivos se llaman `{nombre de archivo}@{animación}` y van junto al archivo de animación por defecto.
+- Los archivos `.chickxel-anim` ahora aparecen en la lista de archivos con una miniatura del primer fotograma, con los archivos exportados agrupados debajo. Al hacer clic en uno se abre en la pestaña Animación (Archivo > Abrir también funciona).
+- Subir a la galería con la pestaña Animación visible renderiza la animación seleccionada y la sube como GIF o PNG.
+
+### Elegir skins para los objetos de animación
+- Las capas con skins muestran ahora el nombre de la skin actual a la derecha de su fila en la lista Objetos; haz clic para cambiar a otra skin.
+- Todas las skins llegan con el mismo tamaño y pivote, así que al cambiar el objeto no se mueve, y se guardan en el archivo de animación.
+
+### Doble clic en la lista de archivos de la pestaña Animación abre el archivo en Dibujar
+- Hacer doble clic en una imagen de la lista de archivos de la pestaña Animación ahora cambia a la pantalla Dibujar y la abre. Para añadirla como objeto, arrástrala al escenario o usa Añadir imagen.
+- Los archivos de animación (.chickxel-anim) siguen abriéndose en la pestaña Animación con doble clic.
+
+### Plegar el panel de archivos de la pestaña Animación
+- El botón de carpeta en la parte superior de la barra de herramientas de la pestaña Animación pliega y despliega el panel Archivos y Documentos abiertos de la izquierda, como el panel de archivos de la pantalla Dibujar. La próxima vez sigue plegado.
+
+### Copiar, cortar y pegar objetos de animación
+- En la lista Objetos, Ctrl+C, Ctrl+X y Ctrl+V copian y pegan los objetos seleccionados junto con sus hijos (también en el menú contextual). También se pueden pegar en otro archivo de animación.
+- Duplicar (Ctrl+D) ahora copia también los hijos y funciona con varios objetos seleccionados a la vez.
+- Los fotogramas clave seleccionados se pueden copiar (Ctrl+C), cortar (Ctrl+X) y pegar (Ctrl+V) en el fotograma actual, con la misma separación, valores y curvas; las claves de un solo objeto se pegan en el objeto seleccionado. También en el menú contextual de las claves.
+
+### Editar en Dibujar para objetos de animación
+- Haz clic derecho en un objeto y elige Editar en Dibujar para cambiar a la pantalla Dibujar, abrir el archivo o documento abierto del que vino y seleccionar la capa con el mismo nombre.
+- Si no se encuentra su origen, su imagen se abre como una nueva pestaña de documento.
+
+### La reproducción de imágenes en Animación empieza por la primera etiqueta y se mantiene al borrar claves
+- Un documento con etiquetas añadido a la pestaña Animación ahora reproduce al principio solo su primera etiqueta. Sin etiquetas reproduce todos los fotogramas como antes.
+- Borrar todas las claves de reproducción en el grupo Animación del inspector ahora conserva lo que se estaba reproduciendo (etiqueta, fotograma, rango, bucle y velocidad), igual que borrar las claves de posición conserva la posición.
+
+### Una sola ventana de exportación para animaciones (Ctrl+E)
+- En la pestaña Animación, Ctrl+E o Exportar… en la parte inferior elige GIF, APNG, PNG por fotograma, MP4, Unity o Godot en una sola ventana. Los botones separados de Unity y Godot se han movido a ella.
+
+### Botón Animaciones en el panel de importación de Animación
+- El panel de importación a la izquierda de la pestaña Animación tiene un nuevo botón Animaciones que muestra solo los archivos de animación (.chickxel-anim). Haz doble clic en uno para abrirlo.
+
+### Los efectos del padre se ven igual en Animación que en Dibujar
+- Un efecto en una capa padre con Combinado con hijas (un contorno alrededor de un personaje, por ejemplo) se reparte entre las partes al llevarlo a Animación, como si cada parte se hubiera dibujado con él: un píxel que el efecto cambió va a la parte dibujada allí, y un píxel nuevo alrededor de la imagen (contorno, sombra) va a la parte más cercana. El personaje se ve igual que en Dibujar, y al girar una parte se lleva consigo su propia porción del contorno.
+- Aplicar permanentemente ahora funciona también con efectos Combinado con hijas. Los píxeles cambiados se reparten entre las capas hijas de la misma forma (las partes crecen para caber).
+- La opacidad de la capa llega como opacidad del objeto en lugar de quedar integrada en la imagen, así que un padre también desvanece a sus hijos.
+
+### Efectos de animación: estela de corte
+- Un nuevo botón de efectos bajo el botón de archivos en la barra de herramientas de Animación abre la lista Efectos de animación en la columna izquierda, como la lista de efectos de Dibujar: solo llena la columna, y junto con los archivos la dividen arriba y abajo. Cada efecto muestra una vista previa en movimiento y hay un cuadro de búsqueda. Arrastra un efecto a la fila de un objeto en la línea de tiempo (empieza en ese fotograma) o a un objeto del escenario; con doble clic se añade al objeto seleccionado.
+- Estela de corte dibuja una media luna por donde pasó un arma. Por defecto se dibuja suave a resolución de pantalla: un borde exterior brillante y un interior translúcido que se desvanecen. Con Pintar en píxeles de la imagen el mismo aspecto se convierte en pixel art sobre la cuadrícula de píxeles de la imagen: el brillo de cada píxel pasa a ser uno de tres tonos (borde, luz, color de la banda) y el interior translúcido conserva tres niveles de opacidad (35, 65, 100%), sin píxeles sueltos. El color de la banda puede ser un color sólido o un degradado, como los colores de efecto de Dibujar: un degradado va de la cabeza de la estela a la cola o, como un color que cambia con el tiempo, cambia mientras el efecto se reproduce: el borde más nuevo es brillante, las partes más viejas se adelgazan, reciben tramado y se desvanecen unos fotogramas después de que acabe el efecto. Toma como punta el píxel más alejado del pivote del objeto, así que pon el pivote en la empuñadura.
+- La IA puede gestionar las animaciones de la pestaña Animación (crear, seleccionar, renombrar, bucle, borrar) y pone un movimiento distinto en su propia animación con nombre en lugar de añadir claves tras la actual.
+- Ventana de chat de IA: cuando la ventana es estrecha, los botones Imagen, Adjuntar canvas, Bloc de bocetos y Solo archivo actual se encogen (los iconos se quedan, los nombres se acortan; al pasar el ratón se ven el nombre completo y la descripción), y Enviar siempre se ve entero.
+- La pestaña Animación ya no está marcada como beta; ahora lo están los Efectos de animación.
+- Los efectos aparecen como barras en la línea de tiempo: arrastra para moverlos, arrastra los extremos para alargarlos, clic derecho o Supr para quitarlos. Los ajustes del efecto (fotogramas, colores, longitud de la estela, inicio de la banda, tramado, delante) aparecen en la parte superior del inspector. Cada animación guarda sus propios efectos, y se dibujan en las exportaciones de GIF, vídeo e imagen.
+
+### Línea de tiempo de animación: fila Todo y marcas de clave
+- La fila superior de la línea de tiempo, Todo, reúne las claves de todos los objetos por fotograma. Haz clic en una clave allí para seleccionar (y arrastrar) todas las claves de ese fotograma, o en el nombre para seleccionar todas las claves.
+- Los fotogramas que tienen alguna clave llevan una pequeña marca bajo los números de fotograma.
+
+### Animación se reabre donde lo dejaste
+- Los archivos de animación se abren en pestañas sobre el escenario, como los documentos en Dibujar. Nuevo y Abrir añaden una pestaña, y cada pestaña guarda su propio deshacer, selección y fotograma.
+- Los archivos de animación que estaban abiertos en la pestaña Animación se vuelven a abrir la próxima vez que inicies Chickxel, con la misma pestaña elegida.
+- Fondo de referencia y los botones de ajuste se movieron a la barra superior, junto al botón de IA (se quedan sobre el escenario cuando Animación está en su propia ventana).
+- Abrir un archivo de animación trae enseguida los cambios de sus documentos vinculados (efectos nuevos, etc.), en lugar de solo después de pasar por Dibujar.
+
+### Los efectos añadidos a una capa con hijas cubren también a las hijas
+- Un efecto añadido a una capa que tiene hijas (un personaje, por ejemplo) ahora se aplica desde el principio a la imagen combinada con sus hijas, así que un contorno en el padre rodea a todo el personaje.
+- Los ajustes del efecto en Ajustes de herramienta tienen ahora Aplicar a (Solo esta capa · Combinado con hijas), así que puedes cambiarlo sin abrir la ventana Efectos.
+
+### Los ajustes del efecto elegido en la línea de tiempo aparecen sobre los ajustes de herramienta
+- Elegir un efecto en la línea de tiempo ahora muestra sus ajustes en la parte superior del panel Ajustes de herramienta, así que no hace falta desplazarse hacia abajo para encontrarlos.
+
+### Los objetos de animación siguen vinculados al documento del que vinieron
+- Cambiar la imagen o el pivote de una capa en Dibujar ahora se ve al momento en los objetos de animación tomados de ese documento (no hace falta volver a arrastrarlo). Un pivote movido deja la imagen donde está.
+- Cambiar un pivote en Animación cambia también el pivote de esa capa (un documento que no está abierto se abre en una pestaña de Dibujar; lo guardas tú).
+
+### La exportación de animaciones usa una lista de exportación, como Dibujar
+- La ventana Exportar de animación (Ctrl+E) ahora se parece a la de Dibujar: la lista de exportación a la izquierda, formato, nombre, ubicación y animaciones en el centro, y una vista previa en reproducción a la derecha.
+- La lista se guarda en el archivo de animación, y las filas con la casilla marcada se regeneran cada vez que guardas (Ctrl+S).
+
+### Sacar la línea de tiempo de animación a su propia ventana
+- El botón Desacoplar en el extremo derecho de la barra de reproducción de Animación mueve la barra de reproducción y la línea de tiempo a su propia ventana para que puedas agrandarlas (el escenario ocupa todo el panel central). Cierra la ventana para devolverlas.
+
+### Vistas previas de skins también en la pestaña Animación
+- La etiqueta de skin de un objeto de animación abre ahora el mismo menú que la etiqueta de skin de la línea de tiempo. Con Mostrar como vistas previas activado, cada skin es una tarjeta con imagen para elegir (ambas comparten el ajuste).
+
+### Los botones responden al primer clic con una lista desplegable abierta
+- Con una lista desplegable o una lista de sugerencias de nombre abierta, hacer clic en otro botón cerraba la lista pero no hacía nada más, así que hacía falta un segundo clic. Ahora el clic cierra la lista y pulsa el botón.
+- La misma corrección se aplica al globo de tiempos de la pestaña Animación, al globo de imagen del chat de IA y a los menús de tile y autotile del panel de tilesets.
+
+### Añadir una imagen desde el chat de IA o Pixelate cambia a la pestaña Dibujar
+- Añadir como capa nueva en el chat de IA y Aplicar en Pixelate ahora cambian a la pestaña Dibujar cuando se muestra otra pestaña, así que el modo de transformación de la imagen añadida está en pantalla al momento.
+- Si no hay nada abierto, la imagen se abre igual como un documento nuevo en la pestaña Dibujar.
+
+### Nombres completos de etiquetas al pasar el ratón en la línea de tiempo
+- Cuando el nombre de una etiqueta no cabe en su caja en la franja de etiquetas de la línea de tiempo, al pasar el ratón por la etiqueta se ve el nombre completo en un tooltip.
+- Los nombres que caben no muestran tooltip, y al pulsar la etiqueta se oculta hasta que el ratón se vuelva a mover.
+
+### La reproducción repite los fotogramas seleccionados
+- Con dos o más cabeceras de fotograma seleccionadas en la línea de tiempo (arrastrar, Mayús+clic o Ctrl+clic), la reproducción repite solo esos fotogramas; los que no están seguidos se reproducen en orden.
+- Una etiqueta seleccionada sigue teniendo prioridad, con su dirección y su ajuste de reproducir una vez. Seleccionar cels o capas, o un solo fotograma, vuelve a reproducir todos los fotogramas.
+- Cambiar la selección durante la reproducción actualiza el bucle al momento.
+
+### Ajustes de reproducción de la vista previa: reproducir una vez, un número fijo, pausa al final
+- La flecha junto al botón de reproducir de la vista previa abre los ajustes de reproducción. Por defecto sigue repitiéndose sin fin.
+- Reproducir una vez reproduce una pasada desde el primer fotograma en cada pulsación y se detiene; Número fijo reproduce esa cantidad de pasadas.
+- Pausa (ms) en Tras el último fotograma muestra el último fotograma ese tiempo más antes de volver al principio. Los ajustes se guardan con la app.
+
 ## v1.14.165 (2026-12-05)
 
 ### Los efectos de script pueden girar y escalar capas de objeto 3D
