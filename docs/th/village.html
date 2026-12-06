@@ -45,7 +45,7 @@
 </script>
 <link rel="icon" href="../assets/icon-256.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../style.css?v=f2212585f3">
+<link rel="stylesheet" href="../style.css?v=acdaedbff2">
 <script src="/static/analytics.js" defer></script>
 </head>
 <body class="village-page">
@@ -148,7 +148,8 @@
 <h2 id="my-chick-title">ลูกเจี๊ยบของฉัน</h2>
 <p class="my-chick-status" id="my-chick-status" role="status" aria-live="polite"
   data-loading="กำลังโหลดลูกเจี๊ยบของคุณ" data-error="เกิดข้อผิดพลาด ลองใหม่อีกครั้งในอีกสักครู่" data-sent="หากมีการบริจาคที่เชื่อมกับบัญชีนี้ได้ เราจะส่งรหัสทางอีเมล รหัสหมดอายุใน 10 นาที"
-  data-bad-code="รหัสไม่ถูกต้องหรือหมดอายุ ตรวจสอบรหัสหรือขอรหัสใหม่" data-saved="บันทึกการตั้งค่าลูกเจี๊ยบแล้ว" data-ineligible="การแต่งตัวและการแสดงต่อสาธารณะถูกพักไว้ เพราะตอนนี้ไม่มีการบริจาคที่เชื่อมไว้ซึ่งมีสิทธิ์"></p>
+  data-bad-code="รหัสไม่ถูกต้องหรือหมดอายุ ตรวจสอบรหัสหรือขอรหัสใหม่" data-saved="บันทึกการตั้งค่าลูกเจี๊ยบแล้ว" data-ineligible="การแต่งตัวและการแสดงต่อสาธารณะถูกพักไว้ เพราะตอนนี้ไม่มีการบริจาคที่เชื่อมไว้ซึ่งมีสิทธิ์"
+  data-ask-sent="ส่งคำถามแล้ว เราจะตอบกลับไปที่อีเมลที่คุณกรอก" data-ask-bad-shots="ภาพหน้าจอ: ได้สูงสุด 3 ภาพ PNG, JPG, GIF หรือ WebP ภาพละ 4MB" data-ask-limit="วันนี้ส่งคำถามเพิ่มไม่ได้แล้ว โปรดลองอีกครั้งพรุ่งนี้"></p>
 <a class="btn" id="my-chick-login" href="/login" hidden>เข้าสู่ระบบ</a>
 <button type="button" class="btn" id="my-chick-start" hidden>ยืนยันการสนับสนุน</button>
 <form id="my-chick-email" hidden>
@@ -186,11 +187,25 @@
 <button class="btn" type="submit">บันทึก</button>
 </fieldset>
 </form>
+<form id="my-chick-inquiry" hidden>
+<fieldset><legend>สอบถามการยืนยัน</legend>
+<p>หากไม่ได้รับรหัสหรือเชื่อมต่อไม่ได้ โปรดแจ้งรายละเอียดการสนับสนุน ข้อความจะส่งไปยังอีเมล Chickxel และเราจะตอบกลับไปที่อีเมลที่คุณกรอก <a href="/privacy">นโยบายความเป็นส่วนตัว</a></p>
+<label>อีเมลที่ใช้บริจาค<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+<label>หัวข้อ<input name="subject" maxlength="100" required></label>
+<label>ข้อความ<textarea name="message" rows="5" maxlength="5000" required></textarea></label>
+<label>ภาพหน้าจอ (สูงสุด 3 ภาพ ภาพละ 4MB)<input name="shots" type="file" accept="image/png,image/jpeg,image/gif,image/webp" multiple></label>
+<button class="btn" type="submit">ส่งคำถาม</button>
+<button class="btn" type="button" id="my-chick-ask-back">กลับ</button>
+</fieldset>
+</form>
+<div class="my-chick-actions">
+<button class="btn" type="button" id="my-chick-ask" hidden>สอบถามเรื่องการยืนยัน</button>
 <button class="btn" type="button" id="my-chick-close">ปิด</button>
+</div>
 </dialog>
 <dialog class="village-codex" id="village-codex" aria-labelledby="codex-title"></dialog>
 <script src="../nav.js?v=20261205"></script>
-<script src="../village.js?v=20261201e" data-world="../assets/village/world.json?v=b38b3e239f" data-atlas="../assets/village/world.png?v=1063a43b91"></script>
-<script src="../village-chick.js?v=20261129b"></script>
+<script src="../village.js?v=20261206a" data-world="../assets/village/world.json?v=b38b3e239f" data-atlas="../assets/village/world.png?v=1063a43b91"></script>
+<script src="../village-chick.js?v=20261206a"></script>
 </body>
 </html>

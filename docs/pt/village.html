@@ -45,7 +45,7 @@
 </script>
 <link rel="icon" href="../assets/icon-256.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../style.css?v=f2212585f3">
+<link rel="stylesheet" href="../style.css?v=acdaedbff2">
 <script src="/static/analytics.js" defer></script>
 </head>
 <body class="village-page">
@@ -148,7 +148,8 @@
 <h2 id="my-chick-title">Meu pintinho</h2>
 <p class="my-chick-status" id="my-chick-status" role="status" aria-live="polite"
   data-loading="Carregando seu pintinho." data-error="Algo deu errado. Tente novamente daqui a pouco." data-sent="Se houver uma doação que possa ser vinculada a esta conta, enviaremos um código por e-mail. Ele expira em 10 minutos."
-  data-bad-code="O código está incorreto ou expirou. Confira o código ou peça um novo." data-saved="As configurações do seu pintinho foram salvas." data-ineligible="A personalização e a exibição pública estão pausadas porque nenhuma doação vinculada está válida no momento."></p>
+  data-bad-code="O código está incorreto ou expirou. Confira o código ou peça um novo." data-saved="As configurações do seu pintinho foram salvas." data-ineligible="A personalização e a exibição pública estão pausadas porque nenhuma doação vinculada está válida no momento."
+  data-ask-sent="Sua dúvida foi enviada. Responderemos no e-mail informado." data-ask-bad-shots="Capturas: até 3 imagens PNG, JPG, GIF ou WebP de 4 MB cada." data-ask-limit="Você não pode enviar mais dúvidas hoje. Tente amanhã."></p>
 <a class="btn" id="my-chick-login" href="/login" hidden>Entrar</a>
 <button type="button" class="btn" id="my-chick-start" hidden>Verificar seu apoio</button>
 <form id="my-chick-email" hidden>
@@ -186,11 +187,25 @@
 <button class="btn" type="submit">Salvar</button>
 </fieldset>
 </form>
+<form id="my-chick-inquiry" hidden>
+<fieldset><legend>Dúvida sobre verificação</legend>
+<p>Se o código não chegar ou a vinculação falhar, conte sobre seu apoio. A mensagem vai para o e-mail do Chickxel e respondemos no e-mail informado. <a href="/privacy">Política de privacidade</a></p>
+<label>E-mail usado na doação<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+<label>Assunto<input name="subject" maxlength="100" required></label>
+<label>Mensagem<textarea name="message" rows="5" maxlength="5000" required></textarea></label>
+<label>Capturas de tela (até 3, 4 MB cada)<input name="shots" type="file" accept="image/png,image/jpeg,image/gif,image/webp" multiple></label>
+<button class="btn" type="submit">Enviar dúvida</button>
+<button class="btn" type="button" id="my-chick-ask-back">Voltar</button>
+</fieldset>
+</form>
+<div class="my-chick-actions">
+<button class="btn" type="button" id="my-chick-ask" hidden>Perguntar sobre a verificação</button>
 <button class="btn" type="button" id="my-chick-close">Fechar</button>
+</div>
 </dialog>
 <dialog class="village-codex" id="village-codex" aria-labelledby="codex-title"></dialog>
 <script src="../nav.js?v=20261205"></script>
-<script src="../village.js?v=20261201e" data-world="../assets/village/world.json?v=b38b3e239f" data-atlas="../assets/village/world.png?v=1063a43b91"></script>
-<script src="../village-chick.js?v=20261129b"></script>
+<script src="../village.js?v=20261206a" data-world="../assets/village/world.json?v=b38b3e239f" data-atlas="../assets/village/world.png?v=1063a43b91"></script>
+<script src="../village-chick.js?v=20261206a"></script>
 </body>
 </html>

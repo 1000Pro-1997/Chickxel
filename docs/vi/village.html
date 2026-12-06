@@ -45,7 +45,7 @@
 </script>
 <link rel="icon" href="../assets/icon-256.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../style.css?v=f2212585f3">
+<link rel="stylesheet" href="../style.css?v=acdaedbff2">
 <script src="/static/analytics.js" defer></script>
 </head>
 <body class="village-page">
@@ -148,7 +148,8 @@
 <h2 id="my-chick-title">Gà con của tôi</h2>
 <p class="my-chick-status" id="my-chick-status" role="status" aria-live="polite"
   data-loading="Đang tải gà con của bạn." data-error="Đã có lỗi xảy ra. Hãy thử lại sau giây lát." data-sent="Nếu có khoản ủng hộ liên kết được với tài khoản này, chúng mình sẽ gửi mã qua email. Mã hết hạn sau 10 phút."
-  data-bad-code="Mã không đúng hoặc đã hết hạn. Hãy kiểm tra lại hoặc yêu cầu mã mới." data-saved="Đã lưu thiết lập cho gà con của bạn." data-ineligible="Tính năng trang trí và hiển thị công khai đang tạm dừng vì hiện không có khoản ủng hộ liên kết nào hợp lệ."></p>
+  data-bad-code="Mã không đúng hoặc đã hết hạn. Hãy kiểm tra lại hoặc yêu cầu mã mới." data-saved="Đã lưu thiết lập cho gà con của bạn." data-ineligible="Tính năng trang trí và hiển thị công khai đang tạm dừng vì hiện không có khoản ủng hộ liên kết nào hợp lệ."
+  data-ask-sent="Đã gửi câu hỏi. Chúng tôi sẽ trả lời tới email bạn nhập." data-ask-bad-shots="Ảnh chụp: tối đa 3 ảnh PNG, JPG, GIF hoặc WebP, mỗi ảnh 4 MB." data-ask-limit="Hôm nay bạn không thể gửi thêm câu hỏi. Hãy thử lại vào ngày mai."></p>
 <a class="btn" id="my-chick-login" href="/login" hidden>Đăng nhập</a>
 <button type="button" class="btn" id="my-chick-start" hidden>Xác minh ủng hộ</button>
 <form id="my-chick-email" hidden>
@@ -186,11 +187,25 @@
 <button class="btn" type="submit">Lưu</button>
 </fieldset>
 </form>
+<form id="my-chick-inquiry" hidden>
+<fieldset><legend>Câu hỏi xác minh</legend>
+<p>Nếu không nhận được mã hoặc không liên kết được, hãy cho chúng tôi biết về khoản ủng hộ. Thư sẽ gửi tới hộp thư Chickxel và chúng tôi trả lời tới email bạn nhập. <a href="/privacy">Chính sách quyền riêng tư</a></p>
+<label>Email bạn dùng khi ủng hộ<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+<label>Tiêu đề<input name="subject" maxlength="100" required></label>
+<label>Nội dung<textarea name="message" rows="5" maxlength="5000" required></textarea></label>
+<label>Ảnh chụp màn hình (tối đa 3, mỗi ảnh 4 MB)<input name="shots" type="file" accept="image/png,image/jpeg,image/gif,image/webp" multiple></label>
+<button class="btn" type="submit">Gửi câu hỏi</button>
+<button class="btn" type="button" id="my-chick-ask-back">Quay lại</button>
+</fieldset>
+</form>
+<div class="my-chick-actions">
+<button class="btn" type="button" id="my-chick-ask" hidden>Hỏi về xác minh</button>
 <button class="btn" type="button" id="my-chick-close">Đóng</button>
+</div>
 </dialog>
 <dialog class="village-codex" id="village-codex" aria-labelledby="codex-title"></dialog>
 <script src="../nav.js?v=20261205"></script>
-<script src="../village.js?v=20261201e" data-world="../assets/village/world.json?v=b38b3e239f" data-atlas="../assets/village/world.png?v=1063a43b91"></script>
-<script src="../village-chick.js?v=20261129b"></script>
+<script src="../village.js?v=20261206a" data-world="../assets/village/world.json?v=b38b3e239f" data-atlas="../assets/village/world.png?v=1063a43b91"></script>
+<script src="../village-chick.js?v=20261206a"></script>
 </body>
 </html>

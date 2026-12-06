@@ -45,7 +45,7 @@
 </script>
 <link rel="icon" href="../assets/icon-256.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../style.css?v=f2212585f3">
+<link rel="stylesheet" href="../style.css?v=acdaedbff2">
 <script src="/static/analytics.js" defer></script>
 </head>
 <body class="village-page">
@@ -148,7 +148,8 @@
 <h2 id="my-chick-title">マイひよこ</h2>
 <p class="my-chick-status" id="my-chick-status" role="status" aria-live="polite"
   data-loading="ひよこを読み込んでいます。" data-error="問題が発生しました。しばらくしてからもう一度お試しください。" data-sent="このアカウントに紐付けられる寄付があれば、メールでコードをお送りします。有効期限は10分です。"
-  data-bad-code="コードが正しくないか、期限切れです。コードを確認するか、新しいコードをリクエストしてください。" data-saved="ひよこの設定を保存しました。" data-ineligible="現在対象となる紐付け済みの寄付がないため、カスタマイズと公開は一時停止中です。"></p>
+  data-bad-code="コードが正しくないか、期限切れです。コードを確認するか、新しいコードをリクエストしてください。" data-saved="ひよこの設定を保存しました。" data-ineligible="現在対象となる紐付け済みの寄付がないため、カスタマイズと公開は一時停止中です。"
+  data-ask-sent="お問い合わせを送信しました。入力したメールアドレスに返信します。" data-ask-bad-shots="スクリーンショットはPNG・JPG・GIF・WebP画像を最大3枚、各4MBまで送れます。" data-ask-limit="本日はこれ以上送信できません。明日もう一度お試しください。"></p>
 <a class="btn" id="my-chick-login" href="/login" hidden>ログイン</a>
 <button type="button" class="btn" id="my-chick-start" hidden>応援を確認</button>
 <form id="my-chick-email" hidden>
@@ -186,11 +187,25 @@
 <button class="btn" type="submit">保存</button>
 </fieldset>
 </form>
+<form id="my-chick-inquiry" hidden>
+<fieldset><legend>認証のお問い合わせ</legend>
+<p>コードが届かない、または紐付けできない場合は、寄付の内容をお知らせください。Chickxelのメールに届き、入力したメールアドレスに返信します。 <a href="/privacy">プライバシーポリシー</a></p>
+<label>寄付に使ったメールアドレス<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+<label>件名<input name="subject" maxlength="100" required></label>
+<label>内容<textarea name="message" rows="5" maxlength="5000" required></textarea></label>
+<label>スクリーンショット（最大3枚、各4MB）<input name="shots" type="file" accept="image/png,image/jpeg,image/gif,image/webp" multiple></label>
+<button class="btn" type="submit">問い合わせを送信</button>
+<button class="btn" type="button" id="my-chick-ask-back">戻る</button>
+</fieldset>
+</form>
+<div class="my-chick-actions">
+<button class="btn" type="button" id="my-chick-ask" hidden>認証について問い合わせる</button>
 <button class="btn" type="button" id="my-chick-close">閉じる</button>
+</div>
 </dialog>
 <dialog class="village-codex" id="village-codex" aria-labelledby="codex-title"></dialog>
 <script src="../nav.js?v=20261205"></script>
-<script src="../village.js?v=20261201e" data-world="../assets/village/world.json?v=b38b3e239f" data-atlas="../assets/village/world.png?v=1063a43b91"></script>
-<script src="../village-chick.js?v=20261129b"></script>
+<script src="../village.js?v=20261206a" data-world="../assets/village/world.json?v=b38b3e239f" data-atlas="../assets/village/world.png?v=1063a43b91"></script>
+<script src="../village-chick.js?v=20261206a"></script>
 </body>
 </html>

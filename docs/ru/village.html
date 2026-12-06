@@ -45,7 +45,7 @@
 </script>
 <link rel="icon" href="../assets/icon-256.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../style.css?v=f2212585f3">
+<link rel="stylesheet" href="../style.css?v=acdaedbff2">
 <script src="/static/analytics.js" defer></script>
 </head>
 <body class="village-page">
@@ -148,7 +148,8 @@
 <h2 id="my-chick-title">Мой цыплёнок</h2>
 <p class="my-chick-status" id="my-chick-status" role="status" aria-live="polite"
   data-loading="Загружаем вашего цыплёнка." data-error="Что-то пошло не так. Попробуйте чуть позже." data-sent="Если пожертвование можно привязать к этому аккаунту, мы пришлём вам код на email. Он действует 10 минут."
-  data-bad-code="Код неверный или устарел. Проверьте код или запросите новый." data-saved="Настройки цыплёнка сохранены." data-ineligible="Настройка и публичный показ приостановлены: сейчас нет привязанного пожертвования, которое бы подходило."></p>
+  data-bad-code="Код неверный или устарел. Проверьте код или запросите новый." data-saved="Настройки цыплёнка сохранены." data-ineligible="Настройка и публичный показ приостановлены: сейчас нет привязанного пожертвования, которое бы подходило."
+  data-ask-sent="Вопрос отправлен. Ответим на указанный адрес." data-ask-bad-shots="Скриншоты: до 3 изображений PNG, JPG, GIF или WebP, по 4 МБ." data-ask-limit="Сегодня больше нельзя отправлять вопросы. Попробуйте завтра."></p>
 <a class="btn" id="my-chick-login" href="/login" hidden>Войти</a>
 <button type="button" class="btn" id="my-chick-start" hidden>Подтвердить поддержку</button>
 <form id="my-chick-email" hidden>
@@ -186,11 +187,25 @@
 <button class="btn" type="submit">Сохранить</button>
 </fieldset>
 </form>
+<form id="my-chick-inquiry" hidden>
+<fieldset><legend>Вопрос о подтверждении</legend>
+<p>Если код не приходит или привязка не удаётся, расскажите о своём пожертвовании. Сообщение придёт на почту Chickxel, ответим на указанный адрес. <a href="/privacy">Политика конфиденциальности</a></p>
+<label>Email, указанный при пожертвовании<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+<label>Тема<input name="subject" maxlength="100" required></label>
+<label>Сообщение<textarea name="message" rows="5" maxlength="5000" required></textarea></label>
+<label>Скриншоты (до 3, по 4 МБ)<input name="shots" type="file" accept="image/png,image/jpeg,image/gif,image/webp" multiple></label>
+<button class="btn" type="submit">Отправить вопрос</button>
+<button class="btn" type="button" id="my-chick-ask-back">Назад</button>
+</fieldset>
+</form>
+<div class="my-chick-actions">
+<button class="btn" type="button" id="my-chick-ask" hidden>Вопрос о подтверждении</button>
 <button class="btn" type="button" id="my-chick-close">Закрыть</button>
+</div>
 </dialog>
 <dialog class="village-codex" id="village-codex" aria-labelledby="codex-title"></dialog>
 <script src="../nav.js?v=20261205"></script>
-<script src="../village.js?v=20261201e" data-world="../assets/village/world.json?v=b38b3e239f" data-atlas="../assets/village/world.png?v=1063a43b91"></script>
-<script src="../village-chick.js?v=20261129b"></script>
+<script src="../village.js?v=20261206a" data-world="../assets/village/world.json?v=b38b3e239f" data-atlas="../assets/village/world.png?v=1063a43b91"></script>
+<script src="../village-chick.js?v=20261206a"></script>
 </body>
 </html>

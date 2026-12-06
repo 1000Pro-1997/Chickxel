@@ -45,7 +45,7 @@
 </script>
 <link rel="icon" href="../assets/icon-256.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../style.css?v=f2212585f3">
+<link rel="stylesheet" href="../style.css?v=acdaedbff2">
 <script src="/static/analytics.js" defer></script>
 </head>
 <body class="village-page">
@@ -148,7 +148,8 @@
 <h2 id="my-chick-title">Mi pollito</h2>
 <p class="my-chick-status" id="my-chick-status" role="status" aria-live="polite"
   data-loading="Cargando tu pollito." data-error="Algo salió mal. Inténtalo de nuevo en un momento." data-sent="Si se puede vincular una donación a esta cuenta, te enviaremos un código por correo. Caduca en 10 minutos."
-  data-bad-code="El código es incorrecto o ha caducado. Revisa el código o pide uno nuevo." data-saved="Se guardaron los ajustes de tu pollito." data-ineligible="La personalización y la visibilidad pública están en pausa porque ahora mismo no hay ninguna donación vinculada válida."></p>
+  data-bad-code="El código es incorrecto o ha caducado. Revisa el código o pide uno nuevo." data-saved="Se guardaron los ajustes de tu pollito." data-ineligible="La personalización y la visibilidad pública están en pausa porque ahora mismo no hay ninguna donación vinculada válida."
+  data-ask-sent="Enviamos tu consulta. Te responderemos al correo que indicaste." data-ask-bad-shots="Capturas: hasta 3 imágenes PNG, JPG, GIF o WebP de 4 MB cada una." data-ask-limit="Hoy no puedes enviar más consultas. Inténtalo mañana."></p>
 <a class="btn" id="my-chick-login" href="/login" hidden>Iniciar sesión</a>
 <button type="button" class="btn" id="my-chick-start" hidden>Verifica tu apoyo</button>
 <form id="my-chick-email" hidden>
@@ -186,11 +187,25 @@
 <button class="btn" type="submit">Guardar</button>
 </fieldset>
 </form>
+<form id="my-chick-inquiry" hidden>
+<fieldset><legend>Consulta de verificación</legend>
+<p>Si no te llega el código o no se puede vincular, cuéntanos sobre tu aporte. Llegará al correo de Chickxel y te responderemos al correo que indiques. <a href="/privacy">Política de privacidad</a></p>
+<label>Correo usado en tu donación<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+<label>Asunto<input name="subject" maxlength="100" required></label>
+<label>Mensaje<textarea name="message" rows="5" maxlength="5000" required></textarea></label>
+<label>Capturas (hasta 3, 4 MB cada una)<input name="shots" type="file" accept="image/png,image/jpeg,image/gif,image/webp" multiple></label>
+<button class="btn" type="submit">Enviar consulta</button>
+<button class="btn" type="button" id="my-chick-ask-back">Volver</button>
+</fieldset>
+</form>
+<div class="my-chick-actions">
+<button class="btn" type="button" id="my-chick-ask" hidden>Consultar sobre la verificación</button>
 <button class="btn" type="button" id="my-chick-close">Cerrar</button>
+</div>
 </dialog>
 <dialog class="village-codex" id="village-codex" aria-labelledby="codex-title"></dialog>
 <script src="../nav.js?v=20261205"></script>
-<script src="../village.js?v=20261201e" data-world="../assets/village/world.json?v=b38b3e239f" data-atlas="../assets/village/world.png?v=1063a43b91"></script>
-<script src="../village-chick.js?v=20261129b"></script>
+<script src="../village.js?v=20261206a" data-world="../assets/village/world.json?v=b38b3e239f" data-atlas="../assets/village/world.png?v=1063a43b91"></script>
+<script src="../village-chick.js?v=20261206a"></script>
 </body>
 </html>

@@ -45,7 +45,7 @@
 </script>
 <link rel="icon" href="../assets/icon-256.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../style.css?v=f2212585f3">
+<link rel="stylesheet" href="../style.css?v=acdaedbff2">
 <script src="/static/analytics.js" defer></script>
 </head>
 <body class="village-page">
@@ -148,7 +148,8 @@
 <h2 id="my-chick-title">Mein Küken</h2>
 <p class="my-chick-status" id="my-chick-status" role="status" aria-live="polite"
   data-loading="Dein Küken wird geladen." data-error="Etwas ist schiefgelaufen. Versuch es gleich noch einmal." data-sent="Falls eine Spende mit diesem Konto verknüpft werden kann, schicken wir dir einen Code per E-Mail. Er ist 10 Minuten gültig."
-  data-bad-code="Der Code ist falsch oder abgelaufen. Prüfe den Code oder fordere einen neuen an." data-saved="Die Einstellungen deines Kükens wurden gespeichert." data-ineligible="Gestaltung und öffentliche Anzeige sind pausiert, weil derzeit keine verknüpfte Spende berechtigt ist."></p>
+  data-bad-code="Der Code ist falsch oder abgelaufen. Prüfe den Code oder fordere einen neuen an." data-saved="Die Einstellungen deines Kükens wurden gespeichert." data-ineligible="Gestaltung und öffentliche Anzeige sind pausiert, weil derzeit keine verknüpfte Spende berechtigt ist."
+  data-ask-sent="Deine Anfrage wurde gesendet. Wir antworten an die angegebene E-Mail." data-ask-bad-shots="Screenshots: bis zu 3 PNG-, JPG-, GIF- oder WebP-Bilder mit je 4 MB." data-ask-limit="Heute kannst du keine weiteren Anfragen senden. Versuch es morgen erneut."></p>
 <a class="btn" id="my-chick-login" href="/login" hidden>Anmelden</a>
 <button type="button" class="btn" id="my-chick-start" hidden>Unterstützung bestätigen</button>
 <form id="my-chick-email" hidden>
@@ -186,11 +187,25 @@
 <button class="btn" type="submit">Speichern</button>
 </fieldset>
 </form>
+<form id="my-chick-inquiry" hidden>
+<fieldset><legend>Anfrage zur Bestätigung</legend>
+<p>Wenn kein Code ankommt oder die Verknüpfung nicht klappt, erzähl uns von deiner Unterstützung. Die Nachricht geht an das Chickxel-Postfach, und wir antworten an die angegebene E-Mail. <a href="/privacy">Datenschutzerklärung</a></p>
+<label>E-Mail-Adresse deiner Spende<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+<label>Betreff<input name="subject" maxlength="100" required></label>
+<label>Nachricht<textarea name="message" rows="5" maxlength="5000" required></textarea></label>
+<label>Screenshots (bis zu 3, je 4 MB)<input name="shots" type="file" accept="image/png,image/jpeg,image/gif,image/webp" multiple></label>
+<button class="btn" type="submit">Anfrage senden</button>
+<button class="btn" type="button" id="my-chick-ask-back">Zurück</button>
+</fieldset>
+</form>
+<div class="my-chick-actions">
+<button class="btn" type="button" id="my-chick-ask" hidden>Frage zur Bestätigung</button>
 <button class="btn" type="button" id="my-chick-close">Schließen</button>
+</div>
 </dialog>
 <dialog class="village-codex" id="village-codex" aria-labelledby="codex-title"></dialog>
 <script src="../nav.js?v=20261205"></script>
-<script src="../village.js?v=20261201e" data-world="../assets/village/world.json?v=b38b3e239f" data-atlas="../assets/village/world.png?v=1063a43b91"></script>
-<script src="../village-chick.js?v=20261129b"></script>
+<script src="../village.js?v=20261206a" data-world="../assets/village/world.json?v=b38b3e239f" data-atlas="../assets/village/world.png?v=1063a43b91"></script>
+<script src="../village-chick.js?v=20261206a"></script>
 </body>
 </html>

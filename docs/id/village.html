@@ -45,7 +45,7 @@
 </script>
 <link rel="icon" href="../assets/icon-256.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../style.css?v=f2212585f3">
+<link rel="stylesheet" href="../style.css?v=acdaedbff2">
 <script src="/static/analytics.js" defer></script>
 </head>
 <body class="village-page">
@@ -148,7 +148,8 @@
 <h2 id="my-chick-title">Anak ayamku</h2>
 <p class="my-chick-status" id="my-chick-status" role="status" aria-live="polite"
   data-loading="Memuat anak ayam Anda." data-error="Terjadi kesalahan. Coba lagi sebentar lagi." data-sent="Jika ada donasi yang bisa ditautkan ke akun ini, kami akan mengirimkan kode lewat email. Kode berlaku 10 menit."
-  data-bad-code="Kode salah atau kedaluwarsa. Periksa kodenya atau minta kode baru." data-saved="Pengaturan anak ayam Anda telah disimpan." data-ineligible="Kustomisasi dan tampilan publik dijeda karena saat ini tidak ada donasi tertaut yang memenuhi syarat."></p>
+  data-bad-code="Kode salah atau kedaluwarsa. Periksa kodenya atau minta kode baru." data-saved="Pengaturan anak ayam Anda telah disimpan." data-ineligible="Kustomisasi dan tampilan publik dijeda karena saat ini tidak ada donasi tertaut yang memenuhi syarat."
+  data-ask-sent="Pertanyaan terkirim. Kami akan membalas ke email yang kamu tulis." data-ask-bad-shots="Tangkapan layar: maks. 3 gambar PNG, JPG, GIF, atau WebP, masing-masing 4 MB." data-ask-limit="Hari ini kamu tidak bisa mengirim pertanyaan lagi. Coba lagi besok."></p>
 <a class="btn" id="my-chick-login" href="/login" hidden>Masuk</a>
 <button type="button" class="btn" id="my-chick-start" hidden>Verifikasi dukungan Anda</button>
 <form id="my-chick-email" hidden>
@@ -186,11 +187,25 @@
 <button class="btn" type="submit">Simpan</button>
 </fieldset>
 </form>
+<form id="my-chick-inquiry" hidden>
+<fieldset><legend>Pertanyaan verifikasi</legend>
+<p>Jika kode tidak datang atau gagal ditautkan, ceritakan dukunganmu. Pesan masuk ke email Chickxel dan kami balas ke email yang kamu tulis. <a href="/privacy">Kebijakan privasi</a></p>
+<label>Email yang dipakai untuk donasi<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+<label>Subjek<input name="subject" maxlength="100" required></label>
+<label>Pesan<textarea name="message" rows="5" maxlength="5000" required></textarea></label>
+<label>Tangkapan layar (maks. 3, masing-masing 4 MB)<input name="shots" type="file" accept="image/png,image/jpeg,image/gif,image/webp" multiple></label>
+<button class="btn" type="submit">Kirim pertanyaan</button>
+<button class="btn" type="button" id="my-chick-ask-back">Kembali</button>
+</fieldset>
+</form>
+<div class="my-chick-actions">
+<button class="btn" type="button" id="my-chick-ask" hidden>Tanya soal verifikasi</button>
 <button class="btn" type="button" id="my-chick-close">Tutup</button>
+</div>
 </dialog>
 <dialog class="village-codex" id="village-codex" aria-labelledby="codex-title"></dialog>
 <script src="../nav.js?v=20261205"></script>
-<script src="../village.js?v=20261201e" data-world="../assets/village/world.json?v=b38b3e239f" data-atlas="../assets/village/world.png?v=1063a43b91"></script>
-<script src="../village-chick.js?v=20261129b"></script>
+<script src="../village.js?v=20261206a" data-world="../assets/village/world.json?v=b38b3e239f" data-atlas="../assets/village/world.png?v=1063a43b91"></script>
+<script src="../village-chick.js?v=20261206a"></script>
 </body>
 </html>

@@ -100,7 +100,8 @@
 <h2 id="my-chick-title">{{chick.title}}</h2>
 <p class="my-chick-status" id="my-chick-status" role="status" aria-live="polite"
   data-loading="{{chick.loading}}" data-error="{{chick.error}}" data-sent="{{chick.sent}}"
-  data-bad-code="{{chick.badCode}}" data-saved="{{chick.saved}}" data-ineligible="{{chick.ineligible}}"></p>
+  data-bad-code="{{chick.badCode}}" data-saved="{{chick.saved}}" data-ineligible="{{chick.ineligible}}"
+  data-ask-sent="{{chick.askSent}}" data-ask-bad-shots="{{chick.askBadShots}}" data-ask-limit="{{chick.askLimit}}"></p>
 <a class="btn" id="my-chick-login" href="/login" hidden>{{nav.login}}</a>
 <button type="button" class="btn" id="my-chick-start" hidden>{{chick.verify}}</button>
 <form id="my-chick-email" hidden>
@@ -138,11 +139,25 @@
 <button class="btn" type="submit">{{chick.save}}</button>
 </fieldset>
 </form>
+<form id="my-chick-inquiry" hidden>
+<fieldset><legend>{{chick.askTitle}}</legend>
+<p>{{chick.askNote}} <a href="/privacy">{{chick.privacy}}</a></p>
+<label>{{chick.email}}<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+<label>{{chick.askSubject}}<input name="subject" maxlength="100" required></label>
+<label>{{chick.askMessage}}<textarea name="message" rows="5" maxlength="5000" required></textarea></label>
+<label>{{chick.askShots}}<input name="shots" type="file" accept="image/png,image/jpeg,image/gif,image/webp" multiple></label>
+<button class="btn" type="submit">{{chick.askSend}}</button>
+<button class="btn" type="button" id="my-chick-ask-back">{{chick.back}}</button>
+</fieldset>
+</form>
+<div class="my-chick-actions">
+<button class="btn" type="button" id="my-chick-ask" hidden>{{chick.ask}}</button>
 <button class="btn" type="button" id="my-chick-close">{{chick.close}}</button>
+</div>
 </dialog>
 <dialog class="village-codex" id="village-codex" aria-labelledby="codex-title"></dialog>
 <script src="{{root}}nav.js?v=20261205"></script>
-<script src="{{root}}village.js?v=20261201e" data-world="{{root}}assets/village/world.json?v=auto" data-atlas="{{root}}assets/village/world.png?v=auto"></script>
-<script src="{{root}}village-chick.js?v=20261129b"></script>
+<script src="{{root}}village.js?v=20261206a" data-world="{{root}}assets/village/world.json?v=auto" data-atlas="{{root}}assets/village/world.png?v=auto"></script>
+<script src="{{root}}village-chick.js?v=20261206a"></script>
 </body>
 </html>

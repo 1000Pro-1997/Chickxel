@@ -289,12 +289,13 @@ pre code { background: none; border: 0; padding: 0; }
 .my-chick fieldset { min-width: 0; margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 10px; }
 .my-chick legend { padding: 0 5px; font-weight: 700; }
 .my-chick label { display: grid; gap: 4px; margin-bottom: 10px; }
-.my-chick label > :is(input:not([type=checkbox]), select) { padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--soft); color: var(--ink); font: inherit; }
+.my-chick label > :is(input:not([type=checkbox]), select, textarea) { padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--soft); color: var(--ink); font: inherit; }
+.my-chick textarea { resize: vertical; min-height: 96px; }
 .my-chick .my-chick-check { display: flex; align-items: center; gap: 8px; }
 .my-chick-preview { display: block; width: 48px; height: 48px; margin: 0 auto 8px; }
 .my-chick .btn { padding: 7px 13px; font: inherit; cursor: pointer; }
 .my-chick .btn:disabled { opacity: .6; cursor: wait; }
-#my-chick-close { margin-top: 12px; }
+.my-chick-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .village-residents { right: 16px; top: calc(var(--top) + 16px); width: 220px; max-height: calc(100vh - var(--top) - 120px); display: flex; flex-direction: column; padding: 10px 10px 12px; }
 .residents-head { display: flex; align-items: center; gap: 8px; padding: 0 0 0 6px; color: var(--ink-deep); font-size: 14px; }
 .residents-head strong { flex: 1; }

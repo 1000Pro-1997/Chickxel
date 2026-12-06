@@ -45,7 +45,7 @@
 </script>
 <link rel="icon" href="../assets/icon-256.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../style.css?v=f2212585f3">
+<link rel="stylesheet" href="../style.css?v=acdaedbff2">
 <script src="/static/analytics.js" defer></script>
 </head>
 <body class="village-page">
@@ -148,7 +148,8 @@
 <h2 id="my-chick-title">我的小雞</h2>
 <p class="my-chick-status" id="my-chick-status" role="status" aria-live="polite"
   data-loading="正在載入你的小雞。" data-error="發生錯誤，請稍後再試。" data-sent="如果有可連結到此帳戶的贊助，我們會寄驗證碼到你的信箱。驗證碼 10 分鐘內有效。"
-  data-bad-code="驗證碼錯誤或已過期。請檢查驗證碼或重新申請。" data-saved="已儲存小雞的設定。" data-ineligible="目前沒有符合資格的已連結贊助，因此裝扮與公開顯示暫停中。"></p>
+  data-bad-code="驗證碼錯誤或已過期。請檢查驗證碼或重新申請。" data-saved="已儲存小雞的設定。" data-ineligible="目前沒有符合資格的已連結贊助，因此裝扮與公開顯示暫停中。"
+  data-ask-sent="詢問已送出。我們會回覆到你填寫的電子郵件。" data-ask-bad-shots="螢幕截圖最多 3 張 PNG、JPG、GIF 或 WebP 圖片，每張不超過 4MB。" data-ask-limit="今天無法再送出詢問，請明天再試。"></p>
 <a class="btn" id="my-chick-login" href="/login" hidden>登入</a>
 <button type="button" class="btn" id="my-chick-start" hidden>驗證贊助</button>
 <form id="my-chick-email" hidden>
@@ -186,11 +187,25 @@
 <button class="btn" type="submit">儲存</button>
 </fieldset>
 </form>
+<form id="my-chick-inquiry" hidden>
+<fieldset><legend>贊助驗證詢問</legend>
+<p>如果沒有收到驗證碼或無法連結，請告訴我們你的贊助紀錄。內容會寄到 Chickxel 信箱，我們會回覆到你填寫的電子郵件。 <a href="/privacy">隱私權政策</a></p>
+<label>贊助時使用的電子郵件<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+<label>標題<input name="subject" maxlength="100" required></label>
+<label>內容<textarea name="message" rows="5" maxlength="5000" required></textarea></label>
+<label>螢幕截圖（最多 3 張，每張 4MB）<input name="shots" type="file" accept="image/png,image/jpeg,image/gif,image/webp" multiple></label>
+<button class="btn" type="submit">送出詢問</button>
+<button class="btn" type="button" id="my-chick-ask-back">返回</button>
+</fieldset>
+</form>
+<div class="my-chick-actions">
+<button class="btn" type="button" id="my-chick-ask" hidden>詢問贊助驗證</button>
 <button class="btn" type="button" id="my-chick-close">關閉</button>
+</div>
 </dialog>
 <dialog class="village-codex" id="village-codex" aria-labelledby="codex-title"></dialog>
 <script src="../nav.js?v=20261205"></script>
-<script src="../village.js?v=20261201e" data-world="../assets/village/world.json?v=b38b3e239f" data-atlas="../assets/village/world.png?v=1063a43b91"></script>
-<script src="../village-chick.js?v=20261129b"></script>
+<script src="../village.js?v=20261206a" data-world="../assets/village/world.json?v=b38b3e239f" data-atlas="../assets/village/world.png?v=1063a43b91"></script>
+<script src="../village-chick.js?v=20261206a"></script>
 </body>
 </html>

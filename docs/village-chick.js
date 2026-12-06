@@ -11,23 +11,33 @@
   var preview = document.getElementById('my-chick-preview');
   var assetBase = new URL('assets/mascot/', document.currentScript.src);
   var close = document.getElementById('my-chick-close');
+  var inquiry = document.getElementById('my-chick-inquiry');
+  var ask = document.getElementById('my-chick-ask');
+  var SHOT_TYPES = ['image/png', 'image/jpeg', 'image/gif', 'image/webp'];
   var busy = false;
+  // 문의를 열기 전 단계(돌아가기·보낸 뒤 그 단계로)
+  var shown = { control: null, message: null };
+  var before = shown;
   login.href = '/login?return=' + encodeURIComponent(location.pathname);
 
   async function request(action, method, payload) {
     var headers = { Accept: 'application/json' };
+    var form = payload instanceof FormData;
     if (payload) {
-      headers['Content-Type'] = 'application/json';
+      if (!form) headers['Content-Type'] = 'application/json';
       headers['X-Requested-With'] = 'chickxel';
     }
-    var response = await fetch('/api/me/village' + action, { method: method, headers: headers, credentials: 'same-origin', body: payload && JSON.stringify(payload) });
+    var response = await fetch('/api/me/village' + action, { method: method, headers: headers, credentials: 'same-origin', body: payload && (form ? payload : JSON.stringify(payload)) });
     if (response.status === 401) { step(login); return null; }
     return response;
   }
 
   function step(control, message) {
-    [login, start, email, code, edit].forEach(function (item) { item.hidden = item !== control; });
+    [login, start, email, code, edit, inquiry].forEach(function (item) { item.hidden = item !== control; });
     status.textContent = message ? status.dataset[message] : '';
+    // 후원 인증을 못 한 사람(인증 전·코드 입력·유효한 후원 없음)만 문의할 수 있다
+    ask.hidden = !(control === start || control === email || control === code || message === 'ineligible');
+    if (control !== inquiry) shown = { control: control, message: message === 'ineligible' ? message : null };
     if (dialog.open) (control ? control.querySelector('input, select') || control : close).focus();
   }
 
@@ -58,7 +68,14 @@
     }
   });
   close.addEventListener('click', function () { dialog.close(); });
-  dialog.addEventListener('close', function () { code.reset(); email.reset(); });
+  dialog.addEventListener('close', function () { code.reset(); email.reset(); inquiry.reset(); });
+  ask.addEventListener('click', function () {
+    if (busy) return;
+    before = shown;
+    if (!inquiry.elements.email.value) inquiry.elements.email.value = email.elements.email.value;
+    step(inquiry);
+  });
+  document.getElementById('my-chick-ask-back').addEventListener('click', function () { if (!busy) step(before.control, before.message); });
   dialog.addEventListener('keydown', function (event) {
     if (event.key === 'Enter' && event.target.matches('input:not([type=checkbox])')) event.preventDefault();
   });
@@ -112,5 +129,22 @@
     if (!response.ok) throw Error();
     showChick((await response.json()).chick, 'saved');
     residentsChanged();
+  });
+  submit(inquiry, async function () {
+    var shots = Array.prototype.slice.call(inquiry.elements.shots.files);
+    if (shots.length > 3 || shots.some(function (f) { return f.size > 4 * 1024 * 1024 || SHOT_TYPES.indexOf(f.type) < 0; })) {
+      status.textContent = status.dataset.askBadShots;
+      return;
+    }
+    var response = await request('/inquiry', 'POST', new FormData(inquiry));
+    if (!response) return;
+    if (response.status === 429) { status.textContent = status.dataset.askLimit; return; }
+    if (response.status === 400) {
+      var detail = ((await response.json().catch(function () { return null; })) || {}).detail;
+      if (Array.isArray(detail) && detail.some(function (d) { return d.field === 'shots'; })) { status.textContent = status.dataset.askBadShots; return; }
+    }
+    if (!response.ok) throw Error();
+    inquiry.reset();
+    step(before.control, 'askSent');
   });
 })();

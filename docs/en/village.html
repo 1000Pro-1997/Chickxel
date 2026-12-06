@@ -45,7 +45,7 @@
 </script>
 <link rel="icon" href="../assets/icon-256.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../style.css?v=f2212585f3">
+<link rel="stylesheet" href="../style.css?v=acdaedbff2">
 <script src="/static/analytics.js" defer></script>
 </head>
 <body class="village-page">
@@ -148,7 +148,8 @@
 <h2 id="my-chick-title">My chick</h2>
 <p class="my-chick-status" id="my-chick-status" role="status" aria-live="polite"
   data-loading="Loading your chick." data-error="Something went wrong. Try again in a moment." data-sent="If a donation can be linked to this account we’ll email you a code. It expires in 10 minutes."
-  data-bad-code="The code is incorrect or expired. Check the code or request a new one." data-saved="Your chick’s settings were saved." data-ineligible="Customization and public visibility are paused because no linked donation is currently eligible."></p>
+  data-bad-code="The code is incorrect or expired. Check the code or request a new one." data-saved="Your chick’s settings were saved." data-ineligible="Customization and public visibility are paused because no linked donation is currently eligible."
+  data-ask-sent="Your inquiry was sent. We'll reply to the email you entered." data-ask-bad-shots="Screenshots: up to 3 PNG, JPG, GIF or WebP images, 4 MB each." data-ask-limit="You can't send more inquiries today. Please try again tomorrow."></p>
 <a class="btn" id="my-chick-login" href="/login" hidden>Sign in</a>
 <button type="button" class="btn" id="my-chick-start" hidden>Verify your support</button>
 <form id="my-chick-email" hidden>
@@ -186,11 +187,25 @@
 <button class="btn" type="submit">Save</button>
 </fieldset>
 </form>
+<form id="my-chick-inquiry" hidden>
+<fieldset><legend>Verification inquiry</legend>
+<p>If no code arrives or linking fails, tell us about your donation. It goes to the Chickxel mailbox, and we reply to the email you enter. <a href="/privacy">Privacy policy</a></p>
+<label>Email used for your donation<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+<label>Subject<input name="subject" maxlength="100" required></label>
+<label>Message<textarea name="message" rows="5" maxlength="5000" required></textarea></label>
+<label>Screenshots (up to 3, 4 MB each)<input name="shots" type="file" accept="image/png,image/jpeg,image/gif,image/webp" multiple></label>
+<button class="btn" type="submit">Send inquiry</button>
+<button class="btn" type="button" id="my-chick-ask-back">Back</button>
+</fieldset>
+</form>
+<div class="my-chick-actions">
+<button class="btn" type="button" id="my-chick-ask" hidden>Ask about verification</button>
 <button class="btn" type="button" id="my-chick-close">Close</button>
+</div>
 </dialog>
 <dialog class="village-codex" id="village-codex" aria-labelledby="codex-title"></dialog>
 <script src="../nav.js?v=20261205"></script>
-<script src="../village.js?v=20261201e" data-world="../assets/village/world.json?v=b38b3e239f" data-atlas="../assets/village/world.png?v=1063a43b91"></script>
-<script src="../village-chick.js?v=20261129b"></script>
+<script src="../village.js?v=20261206a" data-world="../assets/village/world.json?v=b38b3e239f" data-atlas="../assets/village/world.png?v=1063a43b91"></script>
+<script src="../village-chick.js?v=20261206a"></script>
 </body>
 </html>
