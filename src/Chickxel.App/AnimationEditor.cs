@@ -438,6 +438,18 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
         _timer.Tick += (_, _) => Tick();
 
         RefreshAll();
+        // 지난번에 열려 있던 애니메이션 파일을 다시 연다(없거나 못 읽으면 빈 장면 그대로)
+        if (App.Settings.AnimLastFile is { } last && File.Exists(last))
+        {
+            try
+            {
+                ReplaceScene(AnimSceneFile.Load(last), last);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or System.Text.Json.JsonException or FormatException)
+            {
+                App.Settings.AnimLastFile = null;
+            }
+        }
     }
 
     private static Control Gap() => new Border { Width = 1, Height = 18, Background = AppTheme.BorderBrush, Margin = new Thickness(6, 0) };
@@ -2156,6 +2168,9 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
         SetFrame(0);
         _stage.Fit();
         RefreshAll();
+        App.Settings.AnimLastFile = path;
+        // 넣어 온 문서가 그사이 바뀌었으면(효과 등) 열자마자 가져온다
+        Dispatcher.UIThread.Post(SyncSources);
     }
 
     private bool SaveFile(bool saveAs)
@@ -2177,6 +2192,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
             return false;
         }
         _path = path;
+        App.Settings.AnimLastFile = path;
         _dirty = false;
         UpdateTitle();
         // 내보내기 목록에서 '저장할 때' 체크한 줄을 같이 만든다(그리기 저장과 같음 — 못 쓰면 알리고 저장은 그대로)
