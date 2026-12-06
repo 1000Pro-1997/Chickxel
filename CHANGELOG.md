@@ -2,6 +2,11 @@
 
 When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This English file is the original; write the same section in Korean in `CHANGELOG.ko.md` with the same heading (`## vX.Y.Z (date)`). Optional `CHANGELOG.<language>.md` files use the same headings. Inside a section, give each change a one-line summary subheading (`### Subheading`) followed directly by two to five short bullet points (`- Sentence`). The release notes and the app's update window read these version sections, preferring the selected UI language and falling back to English.
 
+## 미배포
+
+### Animation preview that always plays
+- A Preview pane above the inspector in the Animation tab always plays, separately from the playback bar: pick which animation it shows, its own FPS, zoom and scene background. Fold it, or show it beside the stage with the split button at the right end of the file tab bar (or in its title bar), splitting the stage in half.
+
 ## v1.14.166 (2026-12-06)
 
 ### File list thumbnails follow edits right away

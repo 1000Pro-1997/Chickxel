@@ -556,6 +556,14 @@ UiStrings.AnimFx_PixelTip,"An: malt die Spur im Bildpixelraster (Pixel-Art). Aus
 UiStrings.AnimFx_GradientInfo,"Wähle wie bei den Farben der Zeichnen-Effekte eine Vollfarbe oder einen Verlauf. Ein Verlauf läuft vom Kopf der Spur (wo die Klinge gerade ist) zum Ende (älterer Teil). Stellst du den Verlauf auf eine Farbe ein, die sich mit der Zeit ändert, wechselt die Farbe vom Start des Effekts bis zum Verblassen. Die Kantenfarbe gilt weiterhin für den hellen Rand darüber.","Pick a solid color or a gradient, like the colors of Draw effects. A gradient runs from the head of the trail (where the blade is now) to the tail (the older part). Set the gradient to one color that changes over time to change the color from when the effect starts until it fades. The edge color is still used for the bright rim on top."
 UiStrings.Ai_Animation_NoAction,"Animation „{name}“ nicht gefunden. Animationen: {animations}","Animation ""{name}"" was not found. Animations: {animations}"
 UiStrings.Ai_Animation_ActionExists,"Eine Animation „{name}“ gibt es schon. Wähle sie aus oder nimm einen anderen Namen.","An animation named ""{name}"" already exists. Select it or use another name."
+UiStrings.Anim_PreviewCurrent,"Aktuelle Animation","Current animation"
+UiStrings.Anim_PreviewActionTip,"Animation für die Vorschau (unabhängig von der Wiedergabeleiste). Der erste Eintrag folgt der in der Wiedergabeleiste gewählten Animation.","Animation to preview (separate from the playback bar). The first entry follows the animation chosen in the playback bar."
+UiStrings.Anim_PreviewSceneFps,"0 (Szenen-FPS)","0 (scene FPS)"
+UiStrings.Anim_PreviewFpsTip,"Vorschau-FPS (0 = Szenen-FPS). Die Vorschau spielt immer.","Preview FPS (0 = scene FPS). The preview always plays."
+UiStrings.Anim_PreviewSceneBack,Szenenhintergrund,"Scene background"
+UiStrings.Anim_PreviewSceneBackTip,"An: auf der Hintergrundfarbe der Szene. Aus: auf dem Transparenz-Schachbrett.","On: shown on the scene background color. Off: on the transparency checkerboard."
+UiStrings.Anim_PreviewDockTip,"Vorschau neben der Bühne anzeigen (halbiert sie) / zurück über den Inspektor","Show the preview beside the stage, splitting it in half / put it back above the inspector"
+UiStrings.Anim_PreviewEmpty,"Nichts zu zeigen","Nothing to show"
 UiStrings.Anim_Rename,Umbenennen,Rename
 UiStrings.Anim_Save,Speichern…,Save…
 UiStrings.Anim_SaveAs,Speichern unter…,Save as…

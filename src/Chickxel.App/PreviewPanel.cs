@@ -758,7 +758,7 @@ public sealed class PreviewPanel : UserControl, IHelpTargetSource
     public void CloseZoom() => _zoom?.Close();
 
     /// <summary>제목 줄 오른쪽 끝의 납작한 아이콘 단추(마우스를 올리면 밝게).</summary>
-    private static Border HeaderIconButton(VectorIcon icon, string tip, Action onClick)
+    internal static Border HeaderIconButton(VectorIcon icon, string tip, Action onClick)
     {
         var ink = new IconView(icon, AppTheme.DimTextBrush) { Width = 14, Height = 14, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
         var b = new Border

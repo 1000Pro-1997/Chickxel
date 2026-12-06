@@ -9234,6 +9234,14 @@ Esc·바깥 누르기: 닫기</value></data>
   <data name="AnimFx_GradientInfo" xml:space="preserve"><value>그리기 효과의 색처럼 일반색이나 그라데이션을 고릅니다. 그라데이션은 궤적 머리(지금 칼이 지나는 쪽)에서 꼬리(오래된 쪽)로 칠합니다. 그라데이션 모양을 시간에 따라 바뀌는 한 색으로 두면, 효과가 켜진 처음부터 사라질 때까지 색이 바뀝니다. 가장자리 색은 그 위 밝은 테에 따로 씁니다.</value></data>
   <data name="Ai_Animation_NoAction" xml:space="preserve"><value>애니메이션 "{name}"을(를) 찾을 수 없습니다. 있는 애니메이션: {animations}</value></data>
   <data name="Ai_Animation_ActionExists" xml:space="preserve"><value>애니메이션 "{name}"이(가) 이미 있습니다. 그것을 고르거나 다른 이름을 쓰세요.</value></data>
+  <data name="Anim_PreviewCurrent" xml:space="preserve"><value>지금 애니메이션</value></data>
+  <data name="Anim_PreviewActionTip" xml:space="preserve"><value>미리보기로 볼 애니메이션(재생 줄에서 고른 것과 따로). 맨 앞은 재생 줄에서 고른 애니메이션을 따라갑니다.</value></data>
+  <data name="Anim_PreviewSceneFps" xml:space="preserve"><value>0 (장면 FPS)</value></data>
+  <data name="Anim_PreviewFpsTip" xml:space="preserve"><value>미리보기 FPS (0 = 장면 FPS). 미리보기는 늘 재생합니다.</value></data>
+  <data name="Anim_PreviewSceneBack" xml:space="preserve"><value>장면 배경</value></data>
+  <data name="Anim_PreviewSceneBackTip" xml:space="preserve"><value>켜면 장면 배경색 위에, 끄면 투명 체커 위에 보입니다.</value></data>
+  <data name="Anim_PreviewDockTip" xml:space="preserve"><value>미리보기를 무대 옆에 반으로 나눠 보기 / 인스펙터 위 칸으로 돌려놓기</value></data>
+  <data name="Anim_PreviewEmpty" xml:space="preserve"><value>보이는 그림 없음</value></data>
   <data name="Anim_Rename" xml:space="preserve"><value>이름 바꾸기</value></data>
   <data name="Anim_Unparent" xml:space="preserve"><value>부모에서 빼기</value></data>
   <data name="Anim_Visible" xml:space="preserve"><value>보이기</value></data>

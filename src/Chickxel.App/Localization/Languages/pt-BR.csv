@@ -556,6 +556,14 @@ UiStrings.AnimFx_PixelTip,"Ligado: pinta o rastro na grade de pixels da imagem (
 UiStrings.AnimFx_GradientInfo,"Escolha uma cor sólida ou um degradê, como nas cores dos efeitos de Desenhar. O degradê vai da cabeça do rastro (onde a lâmina está agora) até a cauda (a parte mais antiga). Defina o degradê como uma cor que muda com o tempo para mudar a cor do início do efeito até ele sumir. A cor da borda continua sendo usada na borda clara por cima.","Pick a solid color or a gradient, like the colors of Draw effects. A gradient runs from the head of the trail (where the blade is now) to the tail (the older part). Set the gradient to one color that changes over time to change the color from when the effect starts until it fades. The edge color is still used for the bright rim on top."
 UiStrings.Ai_Animation_NoAction,"Animação ""{name}"" não encontrada. Animações: {animations}","Animation ""{name}"" was not found. Animations: {animations}"
 UiStrings.Ai_Animation_ActionExists,"Já existe uma animação ""{name}"". Selecione-a ou use outro nome.","An animation named ""{name}"" already exists. Select it or use another name."
+UiStrings.Anim_PreviewCurrent,"Animação atual","Current animation"
+UiStrings.Anim_PreviewActionTip,"Animação na pré-visualização (separada da barra de reprodução). A primeira opção segue a animação escolhida na barra de reprodução.","Animation to preview (separate from the playback bar). The first entry follows the animation chosen in the playback bar."
+UiStrings.Anim_PreviewSceneFps,"0 (FPS da cena)","0 (scene FPS)"
+UiStrings.Anim_PreviewFpsTip,"FPS da pré-visualização (0 = FPS da cena). A pré-visualização está sempre tocando.","Preview FPS (0 = scene FPS). The preview always plays."
+UiStrings.Anim_PreviewSceneBack,"Fundo da cena","Scene background"
+UiStrings.Anim_PreviewSceneBackTip,"Ligado: sobre a cor de fundo da cena. Desligado: sobre o xadrez de transparência.","On: shown on the scene background color. Off: on the transparency checkerboard."
+UiStrings.Anim_PreviewDockTip,"Mostrar a pré-visualização ao lado do palco, dividindo-o ao meio / devolvê-la acima do inspetor","Show the preview beside the stage, splitting it in half / put it back above the inspector"
+UiStrings.Anim_PreviewEmpty,"Nada para mostrar","Nothing to show"
 UiStrings.Anim_Rename,Renomear,Rename
 UiStrings.Anim_Save,Salvar…,Save…
 UiStrings.Anim_SaveAs,Salvar como…,Save as…

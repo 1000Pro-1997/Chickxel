@@ -556,6 +556,14 @@ UiStrings.AnimFx_PixelTip,"Activé : peint la traînée sur la grille des pixels
 UiStrings.AnimFx_GradientInfo,"Choisissez une couleur unie ou un dégradé, comme pour les couleurs des effets de Dessin. Le dégradé va de la tête de la traînée (là où passe la lame) à la queue (la partie ancienne). Réglez le dégradé sur une couleur qui change avec le temps pour changer la couleur du début de l'effet jusqu'à sa disparition. La couleur de bord sert toujours au liseré clair par-dessus.","Pick a solid color or a gradient, like the colors of Draw effects. A gradient runs from the head of the trail (where the blade is now) to the tail (the older part). Set the gradient to one color that changes over time to change the color from when the effect starts until it fades. The edge color is still used for the bright rim on top."
 UiStrings.Ai_Animation_NoAction,"Animation « {name} » introuvable. Animations : {animations}","Animation ""{name}"" was not found. Animations: {animations}"
 UiStrings.Ai_Animation_ActionExists,"Une animation « {name} » existe déjà. Sélectionnez-la ou utilisez un autre nom.","An animation named ""{name}"" already exists. Select it or use another name."
+UiStrings.Anim_PreviewCurrent,"Animation actuelle","Current animation"
+UiStrings.Anim_PreviewActionTip,"Animation à prévisualiser (indépendante de la barre de lecture). La première entrée suit l'animation choisie dans la barre de lecture.","Animation to preview (separate from the playback bar). The first entry follows the animation chosen in the playback bar."
+UiStrings.Anim_PreviewSceneFps,"0 (FPS de la scène)","0 (scene FPS)"
+UiStrings.Anim_PreviewFpsTip,"FPS de l'aperçu (0 = FPS de la scène). L'aperçu est toujours en lecture.","Preview FPS (0 = scene FPS). The preview always plays."
+UiStrings.Anim_PreviewSceneBack,"Fond de scène","Scene background"
+UiStrings.Anim_PreviewSceneBackTip,"Activé : sur la couleur de fond de la scène. Désactivé : sur le damier de transparence.","On: shown on the scene background color. Off: on the transparency checkerboard."
+UiStrings.Anim_PreviewDockTip,"Afficher l'aperçu à côté de la scène en la coupant en deux / le remettre au-dessus de l'inspecteur","Show the preview beside the stage, splitting it in half / put it back above the inspector"
+UiStrings.Anim_PreviewEmpty,"Rien à afficher","Nothing to show"
 UiStrings.Anim_Rename,Renommer,Rename
 UiStrings.Anim_Save,Enregistrer…,Save…
 UiStrings.Anim_SaveAs,Enregistrer sous…,Save as…

@@ -552,6 +552,14 @@ UiStrings.AnimFx_PixelTip,オン：軌跡を絵のピクセル単位で塗りま
 UiStrings.AnimFx_GradientInfo,描画の効果の色と同じく、単色かグラデーションを選びます。グラデーションは軌跡の頭（いま刃が通る側）から尾（古い側）へ塗ります。グラデーションを時間で変わる一色にすると、効果の始まりから消えるまで色が変わります。縁の色はその上の明るい縁に使います。,"Pick a solid color or a gradient, like the colors of Draw effects. A gradient runs from the head of the trail (where the blade is now) to the tail (the older part). Set the gradient to one color that changes over time to change the color from when the effect starts until it fades. The edge color is still used for the bright rim on top."
 UiStrings.Ai_Animation_NoAction,"アニメーション「{name}」が見つかりません。あるアニメーション: {animations}","Animation ""{name}"" was not found. Animations: {animations}"
 UiStrings.Ai_Animation_ActionExists,アニメーション「{name}」はすでにあります。それを選ぶか別の名前にしてください。,"An animation named ""{name}"" already exists. Select it or use another name."
+UiStrings.Anim_PreviewCurrent,現在のアニメーション,"Current animation"
+UiStrings.Anim_PreviewActionTip,プレビューするアニメーション（再生バーとは別）。先頭は再生バーで選んだアニメーションに従います。,"Animation to preview (separate from the playback bar). The first entry follows the animation chosen in the playback bar."
+UiStrings.Anim_PreviewSceneFps,"0（シーンの FPS）","0 (scene FPS)"
+UiStrings.Anim_PreviewFpsTip,"プレビューの FPS（0 = シーンの FPS）。プレビューは常に再生します。","Preview FPS (0 = scene FPS). The preview always plays."
+UiStrings.Anim_PreviewSceneBack,シーン背景,"Scene background"
+UiStrings.Anim_PreviewSceneBackTip,オン：シーンの背景色の上に表示。オフ：透明のチェッカーの上に表示。,"On: shown on the scene background color. Off: on the transparency checkerboard."
+UiStrings.Anim_PreviewDockTip,"プレビューをステージの横に半分ずつ並べて表示 / インスペクターの上に戻す","Show the preview beside the stage, splitting it in half / put it back above the inspector"
+UiStrings.Anim_PreviewEmpty,表示する絵がありません,"Nothing to show"
 UiStrings.Anim_Rename,名前の変更,Rename
 UiStrings.Anim_Save,保存…,Save…
 UiStrings.Anim_SaveAs,名前を付けて保存…,Save as…

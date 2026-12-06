@@ -53,6 +53,12 @@ public sealed class AppSettings
     public bool AnimFilesVisible { get; set; } = true;
     /// <summary>애니메이션 작업 화면 왼쪽 끝 칸의 효과 목록을 펴 두었는지(도구 막대 효과 단추 — 가져오기 칸과 함께면 그 아래).</summary>
     public bool AnimEffectsVisible { get; set; }
+    /// <summary>애니메이션 미리보기(늘 재생)를 무대 오른쪽 반쪽에 두었는지(끄면 인스펙터 위 칸).</summary>
+    public bool AnimPreviewInStage { get; set; }
+    /// <summary>인스펙터 위 애니메이션 미리보기를 접었는지.</summary>
+    public bool AnimPreviewFolded { get; set; }
+    /// <summary>인스펙터 위 애니메이션 미리보기 칸 높이.</summary>
+    public int AnimPreviewHeight { get; set; } = 240;
     /// <summary>애니메이션 무대 손잡이를 고른 오브젝트의 로컬 축으로 그리고 쓰는지(끄면 글로벌 — 장면 가로·세로).</summary>
     public bool AnimLocalSpace { get; set; }
     /// <summary>애니메이션 작업 화면에서 고른 탭의 애니메이션 파일(다음에 켜면 그 탭을 고름 — 새 장면이면 null).</summary>

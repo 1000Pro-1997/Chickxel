@@ -29,8 +29,6 @@ internal sealed partial class AnimationEditor
 
     private void InitTabs()
     {
-        _tabStrip.SplitButtonVisible = false;
-        _tabStrip.SetTips(MainStrings.Tabs_Close, UiStrings.Anim_NewTab, "");
         _tabStrip.TabPressed += SwitchTab;
         _tabStrip.CloseRequested += index => Dispatcher.UIThread.Post(() => CloseTab(index));
         _tabStrip.NewRequested += () => Dispatcher.UIThread.Post(NewScene);

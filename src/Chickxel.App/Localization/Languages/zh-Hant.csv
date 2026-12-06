@@ -552,6 +552,14 @@ UiStrings.AnimFx_PixelTip,開啟：按圖像像素格繪製軌跡（像素畫）
 UiStrings.AnimFx_GradientInfo,像繪圖效果的顏色一樣選擇單色或漸層。漸層從軌跡頭部（刀刃此刻經過的一側）塗到尾部（較舊的一側）。把漸層設為隨時間變化的單一顏色，顏色會從效果開始到消失一直變化。邊緣色仍用於上面的亮邊。,"Pick a solid color or a gradient, like the colors of Draw effects. A gradient runs from the head of the trail (where the blade is now) to the tail (the older part). Set the gradient to one color that changes over time to change the color from when the effect starts until it fades. The edge color is still used for the bright rim on top."
 UiStrings.Ai_Animation_NoAction,找不到動畫「{name}」。現有動畫：{animations},"Animation ""{name}"" was not found. Animations: {animations}"
 UiStrings.Ai_Animation_ActionExists,已有名為「{name}」的動畫。請選擇它或換個名稱。,"An animation named ""{name}"" already exists. Select it or use another name."
+UiStrings.Anim_PreviewCurrent,目前動畫,"Current animation"
+UiStrings.Anim_PreviewActionTip,要預覽的動畫（與播放列分開）。第一項跟隨播放列中選擇的動畫。,"Animation to preview (separate from the playback bar). The first entry follows the animation chosen in the playback bar."
+UiStrings.Anim_PreviewSceneFps,"0（場景 FPS）","0 (scene FPS)"
+UiStrings.Anim_PreviewFpsTip,"預覽 FPS（0 = 場景 FPS）。預覽始終播放。","Preview FPS (0 = scene FPS). The preview always plays."
+UiStrings.Anim_PreviewSceneBack,場景背景,"Scene background"
+UiStrings.Anim_PreviewSceneBackTip,開啟：顯示在場景背景色上。關閉：顯示在透明棋盤格上。,"On: shown on the scene background color. Off: on the transparency checkerboard."
+UiStrings.Anim_PreviewDockTip,"在舞台旁邊分成兩半顯示預覽 / 放回檢查器上方","Show the preview beside the stage, splitting it in half / put it back above the inspector"
+UiStrings.Anim_PreviewEmpty,沒有可顯示的圖,"Nothing to show"
 UiStrings.Anim_Rename,重新命名,Rename
 UiStrings.Anim_Save,儲存…,Save…
 UiStrings.Anim_SaveAs,另存新檔…,Save as…

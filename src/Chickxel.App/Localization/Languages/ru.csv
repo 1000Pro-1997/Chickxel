@@ -552,6 +552,14 @@ UiStrings.AnimFx_PixelTip,"Вкл.: рисует след по сетке пик
 UiStrings.AnimFx_GradientInfo,"Выберите сплошной цвет или градиент, как у цветов эффектов рисования. Градиент идёт от головы следа (где сейчас клинок) к хвосту (старой части). Если задать градиент как один цвет, меняющийся со временем, цвет будет меняться от начала эффекта до его исчезновения. Цвет кромки по-прежнему идёт на яркую кромку сверху.","Pick a solid color or a gradient, like the colors of Draw effects. A gradient runs from the head of the trail (where the blade is now) to the tail (the older part). Set the gradient to one color that changes over time to change the color from when the effect starts until it fades. The edge color is still used for the bright rim on top."
 UiStrings.Ai_Animation_NoAction,"Анимация «{name}» не найдена. Анимации: {animations}","Animation ""{name}"" was not found. Animations: {animations}"
 UiStrings.Ai_Animation_ActionExists,"Анимация «{name}» уже есть. Выберите её или задайте другое имя.","An animation named ""{name}"" already exists. Select it or use another name."
+UiStrings.Anim_PreviewCurrent,"Текущая анимация","Current animation"
+UiStrings.Anim_PreviewActionTip,"Анимация для предпросмотра (отдельно от панели воспроизведения). Первый пункт следует за анимацией, выбранной на панели воспроизведения.","Animation to preview (separate from the playback bar). The first entry follows the animation chosen in the playback bar."
+UiStrings.Anim_PreviewSceneFps,"0 (FPS сцены)","0 (scene FPS)"
+UiStrings.Anim_PreviewFpsTip,"FPS предпросмотра (0 = FPS сцены). Предпросмотр воспроизводится всегда.","Preview FPS (0 = scene FPS). The preview always plays."
+UiStrings.Anim_PreviewSceneBack,"Фон сцены","Scene background"
+UiStrings.Anim_PreviewSceneBackTip,"Вкл.: на цвете фона сцены. Выкл.: на шахматке прозрачности.","On: shown on the scene background color. Off: on the transparency checkerboard."
+UiStrings.Anim_PreviewDockTip,"Показать предпросмотр рядом со сценой, разделив её пополам / вернуть над инспектором","Show the preview beside the stage, splitting it in half / put it back above the inspector"
+UiStrings.Anim_PreviewEmpty,"Нечего показать","Nothing to show"
 UiStrings.Anim_Rename,Переименовать,Rename
 UiStrings.Anim_Save,Сохранить…,Save…
 UiStrings.Anim_SaveAs,Сохранить как…,Save as…

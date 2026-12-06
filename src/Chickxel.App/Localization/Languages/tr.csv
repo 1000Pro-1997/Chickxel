@@ -552,6 +552,14 @@ UiStrings.AnimFx_PixelTip,"Açık: izi resim piksel ızgarasında boyar (piksel 
 UiStrings.AnimFx_GradientInfo,"Çizim efektlerinin renkleri gibi düz renk veya degrade seçin. Degrade, izin başından (bıçağın şu an olduğu yer) kuyruğuna (eski kısım) gider. Degradeyi zamanla değişen tek renk yaparsanız renk, efekt başladığından kaybolana kadar değişir. Kenar rengi yine üstteki parlak kenarda kullanılır.","Pick a solid color or a gradient, like the colors of Draw effects. A gradient runs from the head of the trail (where the blade is now) to the tail (the older part). Set the gradient to one color that changes over time to change the color from when the effect starts until it fades. The edge color is still used for the bright rim on top."
 UiStrings.Ai_Animation_NoAction,"""{name}"" animasyonu bulunamadı. Animasyonlar: {animations}","Animation ""{name}"" was not found. Animations: {animations}"
 UiStrings.Ai_Animation_ActionExists,"""{name}"" adlı bir animasyon zaten var. Onu seçin veya başka bir ad kullanın.","An animation named ""{name}"" already exists. Select it or use another name."
+UiStrings.Anim_PreviewCurrent,"Geçerli animasyon","Current animation"
+UiStrings.Anim_PreviewActionTip,"Önizlenecek animasyon (oynatma çubuğundan ayrı). İlk seçenek oynatma çubuğunda seçilen animasyonu izler.","Animation to preview (separate from the playback bar). The first entry follows the animation chosen in the playback bar."
+UiStrings.Anim_PreviewSceneFps,"0 (sahne FPS'i)","0 (scene FPS)"
+UiStrings.Anim_PreviewFpsTip,"Önizleme FPS'i (0 = sahne FPS'i). Önizleme her zaman oynar.","Preview FPS (0 = scene FPS). The preview always plays."
+UiStrings.Anim_PreviewSceneBack,"Sahne arka planı","Scene background"
+UiStrings.Anim_PreviewSceneBackTip,"Açık: sahne arka plan renginin üzerinde. Kapalı: saydamlık damalı zemininde.","On: shown on the scene background color. Off: on the transparency checkerboard."
+UiStrings.Anim_PreviewDockTip,"Önizlemeyi sahnenin yanında, onu ikiye bölerek göster / denetçinin üstüne geri koy","Show the preview beside the stage, splitting it in half / put it back above the inspector"
+UiStrings.Anim_PreviewEmpty,"Gösterilecek bir şey yok","Nothing to show"
 UiStrings.Anim_Rename,Yeniden adlandır,Rename
 UiStrings.Anim_Save,Kaydet…,Save…
 UiStrings.Anim_SaveAs,Farklı kaydet…,Save as…

@@ -3930,6 +3930,14 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="AnimFx_GradientInfo" xml:space="preserve"><value>Pick a solid color or a gradient, like the colors of Draw effects. A gradient runs from the head of the trail (where the blade is now) to the tail (the older part). Set the gradient to one color that changes over time to change the color from when the effect starts until it fades. The edge color is still used for the bright rim on top.</value></data>
   <data name="Ai_Animation_NoAction" xml:space="preserve"><value>Animation "{name}" was not found. Animations: {animations}</value></data>
   <data name="Ai_Animation_ActionExists" xml:space="preserve"><value>An animation named "{name}" already exists. Select it or use another name.</value></data>
+  <data name="Anim_PreviewCurrent" xml:space="preserve"><value>Current animation</value></data>
+  <data name="Anim_PreviewActionTip" xml:space="preserve"><value>Animation to preview (separate from the playback bar). The first entry follows the animation chosen in the playback bar.</value></data>
+  <data name="Anim_PreviewSceneFps" xml:space="preserve"><value>0 (scene FPS)</value></data>
+  <data name="Anim_PreviewFpsTip" xml:space="preserve"><value>Preview FPS (0 = scene FPS). The preview always plays.</value></data>
+  <data name="Anim_PreviewSceneBack" xml:space="preserve"><value>Scene background</value></data>
+  <data name="Anim_PreviewSceneBackTip" xml:space="preserve"><value>On: shown on the scene background color. Off: on the transparency checkerboard.</value></data>
+  <data name="Anim_PreviewDockTip" xml:space="preserve"><value>Show the preview beside the stage, splitting it in half / put it back above the inspector</value></data>
+  <data name="Anim_PreviewEmpty" xml:space="preserve"><value>Nothing to show</value></data>
   <data name="Anim_Rename" xml:space="preserve"><value>Rename</value></data>
   <data name="Anim_Unparent" xml:space="preserve"><value>Unparent</value></data>
   <data name="Anim_Visible" xml:space="preserve"><value>Visible</value></data>

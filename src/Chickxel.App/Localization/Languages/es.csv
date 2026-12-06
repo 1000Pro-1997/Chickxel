@@ -556,6 +556,14 @@ UiStrings.AnimFx_PixelTip,"Activado: pinta la estela en la cuadrícula de píxel
 UiStrings.AnimFx_GradientInfo,"Elige un color sólido o un degradado, como en los colores de los efectos de Dibujar. El degradado va de la cabeza de la estela (donde está la hoja ahora) a la cola (la parte más antigua). Si pones el degradado como un color que cambia con el tiempo, el color cambia desde que empieza el efecto hasta que se desvanece. El color de borde se sigue usando para el borde brillante de encima.","Pick a solid color or a gradient, like the colors of Draw effects. A gradient runs from the head of the trail (where the blade is now) to the tail (the older part). Set the gradient to one color that changes over time to change the color from when the effect starts until it fades. The edge color is still used for the bright rim on top."
 UiStrings.Ai_Animation_NoAction,"No se encontró la animación ""{name}"". Animaciones: {animations}","Animation ""{name}"" was not found. Animations: {animations}"
 UiStrings.Ai_Animation_ActionExists,"Ya existe una animación ""{name}"". Selecciónala o usa otro nombre.","An animation named ""{name}"" already exists. Select it or use another name."
+UiStrings.Anim_PreviewCurrent,"Animación actual","Current animation"
+UiStrings.Anim_PreviewActionTip,"Animación que se previsualiza (aparte de la barra de reproducción). La primera opción sigue la animación elegida en la barra de reproducción.","Animation to preview (separate from the playback bar). The first entry follows the animation chosen in the playback bar."
+UiStrings.Anim_PreviewSceneFps,"0 (FPS de la escena)","0 (scene FPS)"
+UiStrings.Anim_PreviewFpsTip,"FPS de la vista previa (0 = FPS de la escena). La vista previa siempre se reproduce.","Preview FPS (0 = scene FPS). The preview always plays."
+UiStrings.Anim_PreviewSceneBack,"Fondo de escena","Scene background"
+UiStrings.Anim_PreviewSceneBackTip,"Activado: sobre el color de fondo de la escena. Desactivado: sobre el damero de transparencia.","On: shown on the scene background color. Off: on the transparency checkerboard."
+UiStrings.Anim_PreviewDockTip,"Mostrar la vista previa junto al escenario, dividiéndolo a la mitad / devolverla encima del inspector","Show the preview beside the stage, splitting it in half / put it back above the inspector"
+UiStrings.Anim_PreviewEmpty,"Nada que mostrar","Nothing to show"
 UiStrings.Anim_Rename,Renombrar,Rename
 UiStrings.Anim_Save,Guardar…,Save…
 UiStrings.Anim_SaveAs,Guardar como…,Save as…

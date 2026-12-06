@@ -215,7 +215,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
         DockPanel.SetDock(stageTop, Dock.Top);
         InitTabs();
         stageHost.Children.Add(stageTop);
-        stageHost.Children.Add(_stage);
+        stageHost.Children.Add(BuildStageArea(_stage));
         (_center, _centerRow, _centerSplitter) = MakeRowSplit(stageHost, bottom, fixedFirst: false, 230);
         var center = _center;
 
@@ -348,7 +348,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
         Grid.SetIsSharedSizeScope(inspector, true);
         var right = new ScrollViewer { Content = inspector, Background = AppTheme.PanelBrush, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
 
-        var (inner, _, _) = MakeColumnSplit(center, right, fixedFirst: false, 330);
+        var (inner, _, _) = MakeColumnSplit(center, BuildRightColumn(right), fixedFirst: false, 330);
         var (objectsAndStage, _, _) = MakeColumnSplit(left, inner, fixedFirst: true, 270);
         // 왼쪽 끝 칸(그리기와 같음): 가져오기 칸(파일 단추, 위) · 나눔 막대 · 효과 목록(효과 단추, 아래) — 따로 켜고 끄고, 둘 다면 위아래로 나눔
         _importPane = BuildImportPane();
@@ -1206,6 +1206,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
     {
         _dirty = true;
         _stage.InvalidateVisual();
+        _preview.Invalidate();
         if (_refreshQueued) return;
         _refreshQueued = true;
         Dispatcher.UIThread.Post(() =>
@@ -1410,6 +1411,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
 
     private void RefreshAll()
     {
+        _preview.Invalidate();
         RefreshActions();
         RefreshList();
         RefreshInspector();
