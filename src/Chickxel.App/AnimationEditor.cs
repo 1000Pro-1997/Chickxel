@@ -1825,10 +1825,13 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
             var (id, p) = group.Key;
             if (_scene.Find(id) is not { } o || o.TrackOf(p) is not { } track) continue;
             float now = o.Evaluate(p, Frame);
+            var clipNow = p == AnimProperty.Clip ? ClipAt(o).Clip : null;
             foreach (var k in group) track.Remove(k.Frame);
             if (track.Keys.Count > 0) continue;
             o.Tracks.Remove(p);
-            if (p != AnimProperty.Clip) o.Values[p] = now;
+            // 마지막 키를 지우면 지금 보이던 것을 기본으로 남긴다(위치 값처럼 — 그림 애니메이션은 트던 것)
+            if (clipNow is not null) o.BaseClip = clipNow;
+            else o.Values[p] = now;
         }
     }
 

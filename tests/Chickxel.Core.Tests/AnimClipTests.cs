@@ -73,4 +73,31 @@ public class AnimClipTests
         Assert.Equal([new AnimFrameTag("walk", 1, 2)], loaded.Tags);
         Assert.Equal(clip, loaded.TrackOf(AnimProperty.Clip)!.At(2)!.Value.Clip);
     }
+
+    [Fact]
+    public void Without_keys_the_base_clip_plays_and_survives_the_file()
+    {
+        var (scene, o) = Sample();
+        o.BaseClip = new AnimClip(AnimClipKind.Tag, "walk");
+        Assert.Equal([1, 2, 1, 2], Frames(o, 4));
+        Assert.Equal(2, scene.Length);
+        var back = AnimSceneFile.FromJson(AnimSceneFile.ToJson(scene)).Objects[0];
+        Assert.Equal(o.BaseClip, back.BaseClip);
+        Assert.Equal(o.BaseClip, back.Clone().BaseClip);
+    }
+
+    [Fact]
+    public void A_tagged_document_starts_on_its_first_tag()
+    {
+        var p = new SpriteProject(2, 2);
+        p.AddFrame();
+        p.AddFrame();
+        var img = new PixelImage(2, 2);
+        img[0, 0] = new Color32(255, 0, 0);
+        for (int f = 0; f < 3; f++) p.SetCel(0, f, img);
+        p.AddTag("idle", 1, 2);
+        var o = AnimProjectImport.FromProject(p).First(x => x.Frames.Count > 1);
+        Assert.Equal(new AnimClip(AnimClipKind.Tag, "idle"), o.BaseClip);
+        Assert.Equal(1, o.FrameIndex(0, 10));
+    }
 }

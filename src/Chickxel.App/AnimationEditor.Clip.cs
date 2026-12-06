@@ -46,7 +46,7 @@ internal sealed partial class AnimationEditor
         return _clipBox;
     }
 
-    /// <summary>지금 프레임에서 그 오브젝트가 트는 것(앞의 마지막 키 — 없으면 전체)과 지금 프레임에 키가 있는지.</summary>
+    /// <summary>지금 프레임에서 그 오브젝트가 트는 것(앞의 마지막 키 — 없으면 <see cref="AnimObject.BaseClip"/>)과 지금 프레임에 키가 있는지.</summary>
     private (AnimClip Clip, bool Keyed) ClipAt(AnimObject o)
     {
         AnimKey? active = null;
@@ -56,7 +56,7 @@ internal sealed partial class AnimationEditor
                 if (k.Frame > Frame) break;
                 active = k;
             }
-        return (active?.Clip ?? AnimClip.Default, active is { } a && a.Frame == Frame);
+        return (active?.Clip ?? o.BaseClip, active is { } a && a.Frame == Frame);
     }
 
     /// <summary>애니메이션 묶음을 고른 오브젝트에 맞춘다(<see cref="RefreshInspector"/> 안 — 맞추는 동안은 고침으로 받지 않음).</summary>
@@ -138,12 +138,12 @@ internal sealed partial class AnimationEditor
         if (clip != old) SetClip(o, clip, merge: "clip" + o.Id);
     }
 
-    /// <summary>지금 프레임에 그림 애니메이션 키를 둔다(그 프레임 키가 있으면 바꿈). 처음 키를 0이 아닌 프레임에 두면 0 프레임에 '전체' 키를 먼저.</summary>
+    /// <summary>지금 프레임에 그림 애니메이션 키를 둔다(그 프레임 키가 있으면 바꿈). 처음 키를 0이 아닌 프레임에 두면 0 프레임에 키 없을 때 트던 것(<see cref="AnimObject.BaseClip"/>) 키를 먼저.</summary>
     private void SetClip(AnimObject o, AnimClip clip, string? merge)
     {
         PushUndo(merge);
         var track = o.Tracks.TryGetValue(AnimProperty.Clip, out var t) ? t : o.Tracks[AnimProperty.Clip] = new AnimTrack();
-        if (track.Keys.Count == 0 && Frame != 0) track.Set(new AnimKey(0, 0, Clip: AnimClip.Default));
+        if (track.Keys.Count == 0 && Frame != 0) track.Set(new AnimKey(0, 0, Clip: o.BaseClip));
         track.Set(new AnimKey(Frame, 0, Clip: clip));
         Edited();
     }

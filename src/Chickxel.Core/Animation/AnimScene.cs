@@ -226,6 +226,12 @@ public sealed class AnimObject
     public Dictionary<AnimProperty, float> Values { get; init; } = new();
     public Dictionary<AnimProperty, AnimTrack> Tracks { get; init; } = new();
 
+    /// <summary>
+    /// 그림 애니메이션 키(<see cref="AnimProperty.Clip"/>)가 없을 때(첫 키 앞도) 트는 것 — 위치 기본값처럼 키를 다 지우면 마지막에 보던 것이 남는다.
+    /// 태그가 있는 문서를 넣으면 첫 태그, 아니면 전체.
+    /// </summary>
+    public AnimClip BaseClip { get; set; } = AnimClip.Default;
+
     /// <summary>스킨들(넣어 온 레이어에 스킨이 둘 이상일 때 — 아니면 비었음). 지금 그림(<see cref="Frames"/>)은 <see cref="SkinIndex"/> 스킨의 프레임.</summary>
     public List<AnimSkin> Skins { get; init; } = new();
 
@@ -287,7 +293,7 @@ public sealed class AnimObject
 
     /// <summary>
     /// 장면 시점(<paramref name="frame"/>, 소수 가능)에 보이는 그림 프레임 번호: 그 시점 앞의 마지막 그림 애니메이션 키(<see cref="AnimProperty.Clip"/>)가 고른 프레임들을
-    /// 그 키에서 처음부터 그 빠르기·되풀이 방식대로 튼다. 키가 없거나 첫 키 앞이면 전체를 장면 시간에 맞춰 되풀이.
+    /// 그 키에서 처음부터 그 빠르기·되풀이 방식대로 튼다. 키가 없거나 첫 키 앞이면 <see cref="BaseClip"/>(보통 전체)을 장면 처음부터.
     /// </summary>
     public int FrameIndex(double frame, int fps)
     {
@@ -300,7 +306,7 @@ public sealed class AnimObject
                 if (k.Frame > frame) break;
                 active = k;
             }
-        if (active is not { } key) return Play(Sequence(AnimClip.Default), AnimClipLoop.Loop, frame * msPerFrame);
+        if (active is not { } key) return Play(Sequence(BaseClip), BaseClip.Loop, frame * msPerFrame * SpeedOf(BaseClip));
         var clip = key.Clip ?? AnimClip.Default;
         return Play(Sequence(clip), clip.Loop, (frame - key.Frame) * msPerFrame * SpeedOf(clip));
     }
@@ -365,6 +371,7 @@ public sealed class AnimObject
         Frames = [.. Frames],
         FrameDurations = [.. FrameDurations],
         Tags = [.. Tags],
+        BaseClip = BaseClip,
         PivotX = PivotX,
         PivotY = PivotY,
         Values = new(Values),
@@ -462,7 +469,7 @@ public sealed class AnimScene
             int cycle = 1;
             foreach (var o in Objects)
                 if (o.Frames.Count > 1)
-                    cycle = Math.Max(cycle, o.ClipFrames(AnimClip.Default, Fps));
+                    cycle = Math.Max(cycle, o.ClipFrames(o.BaseClip, Fps));
             return cycle;
         }
     }

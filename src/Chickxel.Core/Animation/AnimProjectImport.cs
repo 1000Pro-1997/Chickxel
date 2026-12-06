@@ -77,6 +77,8 @@ public static class AnimProjectImport
             else o.Frames.AddRange(full.Select(i => i.Crop(bounds)));
             // 문서 태그는 그림 애니메이션 키가 태그로 고를 수 있게
             if (full.Count > 1) o.Tags.AddRange(project.Tags.Select(t => new AnimFrameTag(t.Name, t.From, t.To)));
+            // 태그로 나뉜 문서는 처음엔 첫 태그만 튼다(태그가 없으면 전체)
+            if (o.Tags.Count > 0) o.BaseClip = new AnimClip(AnimClipKind.Tag, o.Tags[0].Name);
             // 3D 레이어: 프레임마다 변형과 레이어 그림 자리(잘라 낸 그림 기준), 셀을 지운 프레임은 안 보임, 효과 피벗 — 돌리면 모델을 돌려 다시 그리고 레이어 효과를 입힌다
             if (layer.Model is { } model)
                 o.Model = new AnimModel(model, layer.PartSize, [.. Enumerable.Range(0, full.Count).Select(f =>

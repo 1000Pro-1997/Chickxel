@@ -55,6 +55,8 @@ public static class AnimSceneFile
                 ["skin"] = o.Skins.Count == 0 ? null : o.SkinIndex,
                 ["durations"] = new JsonArray([.. o.FrameDurations.Select(d => (JsonNode)d)]),
                 ["tags"] = o.Tags.Count == 0 ? null : new JsonArray([.. o.Tags.Select(t => (JsonNode)new JsonObject { ["name"] = t.Name, ["from"] = t.From, ["to"] = t.To })]),
+                // 키가 없을 때 트는 것(전체면 적지 않음)
+                ["clip"] = o.BaseClip == AnimClip.Default ? null : ClipJson(o.BaseClip),
                 ["values"] = values,
                 ["tracks"] = tracks,
             });
@@ -169,6 +171,7 @@ public static class AnimSceneFile
                 foreach (var (name, v) in values)
                     if (Parse(name) is { } p && (float?)v is { } value) o.Values[p] = value;
             foreach (var (p, t) in ReadTracks(node["tracks"])) o.Tracks[p] = t;
+            if (node["clip"] is JsonObject baseClip) o.BaseClip = ParseClip(baseClip);
             if (node["model"] is JsonObject modelNode) o.Model = ParseModel(modelNode, o.Frames.Count);
             scene.Objects.Add(o);
         }
