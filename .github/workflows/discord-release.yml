@@ -1,6 +1,12 @@
 name: Discord release announcement
 
 on:
+  # 손으로 다시 알릴 때(릴리스는 있는데 release.yml의 알림이 돌지 못했을 때): 태그 이름만 넣는다. 웹후크는 저장소 시크릿에서
+  workflow_dispatch:
+    inputs:
+      tag:
+        required: true
+        type: string
   workflow_call:
     inputs:
       tag:
