@@ -484,6 +484,8 @@ internal sealed class AnimationStage : Control
     protected override void OnPointerReleased(PointerReleasedEventArgs e)
     {
         base.OnPointerReleased(e);
+        // 피벗을 끌어 옮겼으면 넣어 온 문서 레이어에도(놓을 때 한 번)
+        if (_editing && _ed.Tool == AnimTool.Pivot && _ed.Selected is { } moved) _ed.PushPivotToSource(moved);
         _panning = _editing = false;
         e.Pointer.Capture(null);
         UpdateHover(e.GetPosition(this));

@@ -84,9 +84,10 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
     /// <param name="folder">파일 고르기를 시작할 폴더.</param>
     /// <param name="browser">가져오기 칸의 파일 브라우저(끌어 온 파일을 넣음 — 메인 창이 만들어 이름 바꾸기·지우기 알림을 이어 줌).</param>
     /// <param name="openInDraw">그리기 화면으로 가서 연다(파일 경로 또는 열린 문서 탭 이름, 고를 레이어 이름 — 없으면 null).</param>
+    /// <param name="sourceProject">넣어 온 곳(파일 경로나 열린 문서 이름)의 열린 문서. 열려 있지 않으면 null, 두 번째 값이 true면 문서 파일을 그리기 탭으로 열어서.</param>
     public AnimationEditor(Func<Visual, string, bool, AnimationImport?> loadFile,
         Func<IReadOnlyList<AnimationSource>> documents, Action<IReadOnlyList<PixelImage>, IReadOnlyList<int>, string> openAsDocument, Func<string?> folder,
-        FileBrowserPanel browser, Action<string, string?> openInDraw)
+        FileBrowserPanel browser, Action<string, string?> openInDraw, Func<string, bool, SpriteProject?> sourceProject)
         : base(UiStrings.Anim_Title)
     {
         _loadFile = loadFile;
@@ -95,6 +96,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
         _folder = folder;
         _browser = browser;
         _openInDraw = openInDraw;
+        _sourceProject = sourceProject;
         CloseOnly();
         CanResize = true;
         SizeToContent = SizeToContent.Manual;
@@ -398,7 +400,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
             if (_dragDoc is { } doc)
             {
                 _dragDoc = null;
-                Dispatcher.UIThread.Post(() => AddProject(doc.Project(), doc.Name, at));
+                Dispatcher.UIThread.Post(() => AddProject(doc.Project(), doc.Path ?? doc.Name, at));
                 return;
             }
             var files = DroppedFiles(e);
@@ -422,6 +424,16 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
                 if (IsOnScreen) w.Show(HostWindow);
                 else w.Hide();
             }
+        };
+        // 애니메이션 탭으로 돌아오면 넣어 온 문서에서 바뀐 그림·피벗을 가져온다
+        OnScreenChanged += () =>
+        {
+            if (IsOnScreen) Dispatcher.UIThread.Post(SyncSources);
+        };
+        _sourceTimer.Tick += (_, _) =>
+        {
+            _sourceTimer.Stop();
+            SyncSources();
         };
         _timer.Tick += (_, _) => Tick();
 
@@ -1367,7 +1379,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
         foreach (var d in docs)
         {
             var item = new MenuItem { Header = d.Name };
-            item.Click += (_, _) => AddProject(d.Project(), d.Name, null);
+            item.Click += (_, _) => AddProject(d.Project(), d.Path ?? d.Name, null);
             fromDoc.Items.Add(item);
         }
         items.Add(fromDoc);
@@ -1471,7 +1483,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
     }
 
     /// <summary>
-    /// 열린 문서(이름 <paramref name="source"/>)를 레이어 그대로 넣는다: <paramref name="at"/>(끌어 놓은 자리)이 있으면 파일처럼 문서 가운데가 그 자리에, 없으면 캔버스 피벗이 장면 원점에.
+    /// 열린 문서(<paramref name="source"/> = 문서 파일 경로, 저장 안 한 문서는 탭 이름 — 그 문서와 이어짐)를 레이어 그대로 넣는다: <paramref name="at"/>(끌어 놓은 자리)이 있으면 파일처럼 문서 가운데가 그 자리에, 없으면 캔버스 피벗이 장면 원점에.
     /// </summary>
     private void AddProject(SpriteProject project, string source, Vector? at)
     {
@@ -1649,7 +1661,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
     private void AddSelectedDocument()
     {
         if (_docList.SelectedItem is not ListBoxItem { Tag: AnimationSource d }) return;
-        AddProject(d.Project(), d.Name, null);
+        AddProject(d.Project(), d.Path ?? d.Name, null);
     }
 
     private string UniqueName(string name)
@@ -1830,12 +1842,14 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
     {
         if (_syncing || Selected is not { } o) return;
         Change("pivot" + o.Id, () => (o.PivotX, o.PivotY) = ((float)_pivotX.NumValue(), (float)_pivotY.NumValue()));
+        PushPivotToSource(o);
     }
 
     private void PivotPreset(float fx, float fy)
     {
         if (Selected is not { Frames: [var first, ..] } o) return;
         Change(null, () => (o.PivotX, o.PivotY) = (first.Width * fx, first.Height * fy));
+        PushPivotToSource(o);
     }
 
     private void PickBackground()

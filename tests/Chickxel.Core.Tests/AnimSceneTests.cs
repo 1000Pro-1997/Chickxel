@@ -424,4 +424,58 @@ public class AnimSceneTests
             for (int x = 0; x < 2 * scale; x++)
                 Assert.Equal(x < scale ? Red : Blue, image[x, y]);
     }
+
+    [Fact]
+    public void DocumentChanges_ComeIn_WithPicturesAndChildrenKeptInPlace()
+    {
+        var p = new SpriteProject(8, 8);
+        var top = p.AddLayer(name: "top");
+        var cel = new PixelImage(8, 8);
+        cel.Set(5, 6, Blue);
+        p.SetCel(p.IndexOf(top), 0, cel);
+        p.SetLayerPivot(p.IndexOf(top), new Pivot(5.5f / 8, 1 - 6.5f / 8));
+        var scene = new AnimScene { Perspective = false };
+        scene.Objects.AddRange(AnimProjectImport.FromProject(p));
+        var o = scene.Objects.Single(x => x.SourceLayer == "top");
+        var dot = new PixelImage(1, 1);
+        dot.Set(0, 0, Red);
+        var child = new AnimObject { Name = "child", ParentId = o.Id, Frames = [dot], FrameDurations = [100] };
+        child.Values[AnimProperty.PositionX] = -3;
+        scene.Objects.Add(child);
+        // 다른 애니메이션은 위치 키로 옮겨 둠
+        scene.SelectAction(scene.AddAction("Walk"));
+        o.Set(AnimProperty.PositionX, o.BaseValue(AnimProperty.PositionX) + 1, 0);
+        scene.SelectAction(0);
+        var canvasPivot = p.GetFramePivot(0);
+        var view = new AnimView(1, canvasPivot.X * 8, (1 - canvasPivot.Y) * 8);
+        PixelImage Render(int action)
+        {
+            scene.SelectAction(action);
+            var image = new PixelImage(8, 8);
+            AnimRenderer.Render(scene, 0, image, view);
+            scene.SelectAction(0);
+            return image;
+        }
+        var before = (Render(0), Render(1));
+
+        // 문서에서 피벗만 옮김: 피벗은 따라오고 그림·자식은 두 애니메이션 모두 제자리
+        p.SetLayerPivot(p.IndexOf(top), new Pivot(2.5f / 8, 1 - 2.5f / 8));
+        Assert.True(scene.UpdateFromSource(o, AnimProjectImport.LayerImage(p, top)));
+        Assert.True(Render(0).ContentEquals(before.Item1));
+        Assert.True(Render(1).ContentEquals(before.Item2));
+        // 여기서 본 피벗을 레이어 피벗으로 되돌리면 문서와 같음
+        var back = AnimProjectImport.LayerPivotOf(p, top, o);
+        Assert.Equal(p.GetLayerPivot(top, 0).X, back.X, 4);
+        Assert.Equal(p.GetLayerPivot(top, 0).Y, back.Y, 4);
+
+        // 문서에 더 그림: 잘라 낸 범위가 넓어져도 문서와 같은 그림
+        cel = cel.Clone();
+        cel.Set(1, 1, Red);
+        p.SetCel(p.IndexOf(top), 0, cel);
+        Assert.True(scene.UpdateFromSource(o, AnimProjectImport.LayerImage(p, top)));
+        child.Visible = false;
+        Assert.True(Render(0).ContentEquals(p.Flatten(0)));
+        // 바뀐 것이 없으면 그대로
+        Assert.False(scene.UpdateFromSource(o, AnimProjectImport.LayerImage(p, top)));
+    }
 }

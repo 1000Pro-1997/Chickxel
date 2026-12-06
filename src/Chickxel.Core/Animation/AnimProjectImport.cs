@@ -24,6 +24,28 @@ public static class AnimProjectImport
 
     private static void AddLayer(SpriteProject project, Layer layer, AnimObject? parent, PointF parentPivot, List<int> durations, List<AnimObject> list)
     {
+        var o = LayerImage(project, layer, durations);
+        o.ParentId = parent?.Id;
+        o.Visible = layer.Visible;
+        // 위치는 부모 피벗에서 이 피벗까지(문서에서와 같은 자리에 보이게)
+        var pivot = new PointF(o.PivotX + o.SourceOrigin!.Value.X, o.PivotY + o.SourceOrigin.Value.Y);
+        o.Values[AnimProperty.PositionX] = pivot.X - parentPivot.X;
+        o.Values[AnimProperty.PositionY] = pivot.Y - parentPivot.Y;
+        list.Add(o);
+        foreach (var child in project.ChildrenOf(layer))
+            AddLayer(project, child, o, pivot, durations, list);
+    }
+
+    /// <summary>
+    /// 레이어 하나의 그림 부분(부모·위치 없이): 이름, 프레임(자기 그림만 — 효과 포함, 모든 프레임에 걸쳐 그림이 있는 범위로 잘라 냄)·길이·스킨·태그·3D 모델,
+    /// 피벗(잘라 낸 그림 기준 — 레이어 피벗, 첫 프레임), 넣어 온 레이어 이름과 잘라 낸 자리(<see cref="AnimObject.SourceOrigin"/>).
+    /// 문서가 바뀌면 이것으로 다시 가져온다(<see cref="AnimScene.UpdateFromSource"/>).
+    /// </summary>
+    public static AnimObject LayerImage(SpriteProject project, Layer layer)
+        => LayerImage(project, layer, [.. project.Frames.Select(f => Math.Max(1, f.DurationMs))]);
+
+    private static AnimObject LayerImage(SpriteProject project, Layer layer, List<int> durations)
+    {
         // 자기 그림만(자식은 따로 오브젝트) 프레임마다 캔버스 크기로. 스킨이 둘 이상이면 스킨마다(잠깐 입혀 그리고 되돌림 — 문서 보기는 그대로)
         List<PixelImage> Draw()
         {
@@ -64,7 +86,7 @@ public static class AnimProjectImport
         }
         var area = layer.IsPart ? project.GetPartRect(layer, 0) : new Rectangle(0, 0, project.Width, project.Height);
         var pivot = Pixel(project.GetLayerPivot(layer, 0), area);
-        var o = new AnimObject { Name = layer.Name, ParentId = parent?.Id, Visible = layer.Visible };
+        var o = new AnimObject { Name = layer.Name, SourceLayer = layer.Name, SourceOrigin = new PointF(bounds.X, bounds.Y) };
         if (!bounds.IsEmpty)
         {
             o.FrameDurations.AddRange(durations);
@@ -88,14 +110,21 @@ public static class AnimProjectImport
                         project.EffectPivot(layer, f));
                 })], project.OwnEffectsOf(layer));
         }
-        // 피벗은 잘라 낸 그림 기준, 위치는 부모 피벗에서 이 피벗까지(문서에서와 같은 자리에 보이게)
+        // 피벗은 잘라 낸 그림 기준
         o.PivotX = pivot.X - bounds.X;
         o.PivotY = pivot.Y - bounds.Y;
-        o.Values[AnimProperty.PositionX] = pivot.X - parentPivot.X;
-        o.Values[AnimProperty.PositionY] = pivot.Y - parentPivot.Y;
-        list.Add(o);
-        foreach (var child in project.ChildrenOf(layer))
-            AddLayer(project, child, o, pivot, durations, list);
+        return o;
+    }
+
+    /// <summary>
+    /// 오브젝트 피벗(잘라 낸 그림 기준 픽셀 — <see cref="AnimObject.SourceOrigin"/>로 캔버스 자리)을 레이어 <paramref name="layer"/>의 피벗(그 레이어 공간 0~1, 첫 프레임 기준)으로.
+    /// </summary>
+    public static Pivot LayerPivotOf(SpriteProject project, Layer layer, AnimObject o)
+    {
+        var origin = o.SourceOrigin ?? default;
+        float x = o.PivotX + origin.X, y = o.PivotY + origin.Y;
+        var area = layer.IsPart ? project.GetPartRect(layer, 0) : new Rectangle(0, 0, project.Width, project.Height);
+        return new Pivot((x - area.X) / area.Width, 1 - (y - area.Y) / area.Height);
     }
 
     /// <summary>0~1 피벗(아래 왼쪽 원점)을 <paramref name="area"/> 안의 픽셀 자리(왼쪽 위 원점)로.</summary>

@@ -18,7 +18,14 @@ public sealed partial class MainForm
             return;
         }
         var editor = new AnimationEditor(LoadAnimationFile, AnimationSources, OpenAnimationAsDocument, () => _browser.CurrentFolder ?? _settings.LastFolder,
-            AnimationBrowser(), EditFromAnimation);
+            AnimationBrowser(), EditFromAnimation, AnimationSourceProject);
+        // 그리기에서 문서를 고치면 그 문서에서 넣은 오브젝트도(애니메이션 탭이 보일 때 — 아니면 탭으로 돌아올 때 가져옴, 획 중에는 미룸)
+        EventHandler<ProjectChangedEventArgs> sourceChanged = (_, _) =>
+        {
+            if (_ctx.Project is { IsStrokeActive: false }) editor.SourceChanged();
+        };
+        _ctx.ProjectChanged += sourceChanged;
+        editor.Closed += (_, _) => _ctx.ProjectChanged -= sourceChanged;
         editor.Host(this, Workspace.Animation, _ => true, docked);
     }
 
@@ -107,6 +114,19 @@ public sealed partial class MainForm
         else return;
         if (layer is not null && _ctx.Project is { } project && project.Layers.FirstOrDefault(l => l.Name == layer) is { } found)
             _ctx.SetCurrentLayer(project.IndexOf(found));
+    }
+
+    /// <summary>
+    /// 애니메이션 오브젝트를 넣어 온 곳(<paramref name="source"/> — 파일 경로나 저장 안 한 문서 탭 이름)의 열린 문서. 열려 있지 않으면 null,
+    /// <paramref name="open"/>이면 문서 파일을 그리기 탭으로 열어서(애니메이션에서 피벗을 바꿔 그 레이어에 넣을 때 — 저장은 사용자가).
+    /// </summary>
+    private SpriteProject? AnimationSourceProject(string source, bool open)
+    {
+        foreach (var tab in _tabs.All)
+            if (tab.Doc is { } doc && (doc.Matches(source) || TabInfo(tab).Title == source))
+                return doc.Project;
+        if (!open || !File.Exists(source) || !SpriteProject.IsProjectFile(source) || !OpenFile(source, interactive: false, out _)) return null;
+        return FindDoc(source)?.Project;
     }
 
     /// <summary>애니메이션에서 그린 프레임을 새 문서 탭으로 열고 그리기 화면으로 간다(그 뒤 GIF·스프라이트 시트 내보내기는 여느 문서와 같음).</summary>

@@ -197,6 +197,12 @@ public sealed class AnimObject
     public string? ParentId { get; set; }
     /// <summary>넣어 온 곳(파일 경로나 열린 문서 이름 — 한 번에 넣은 오브젝트가 같음, 직접 만든 오브젝트는 null). 계층 목록이 같은 곳끼리 같은 색 띠로 묶어 보인다.</summary>
     public string? Source { get; set; }
+    /// <summary>넣어 온 문서의 레이어 이름(문서에서 넣은 오브젝트만 — 그 문서가 바뀌면 그림·피벗을 다시 가져오고, 여기서 피벗을 바꾸면 그 레이어에도). 그 밖에는 null.</summary>
+    public string? SourceLayer { get; set; }
+    /// <summary>
+    /// 그림(잘라 낸 것)의 왼쪽 위가 문서 캔버스의 어디였는지(캔버스 픽셀 — 피벗을 문서 레이어 피벗과 오가며 바꿀 때 씀). 문서에서 넣지 않았거나 예전 파일이면 null.
+    /// </summary>
+    public System.Drawing.PointF? SourceOrigin { get; set; }
     /// <summary>키가 없을 때 켜져 있는지(<see cref="AnimProperty.Active"/>의 기본값 — 계층 목록의 체크).</summary>
     public bool Visible
     {
@@ -367,6 +373,8 @@ public sealed class AnimObject
         Name = Name,
         ParentId = ParentId,
         Source = Source,
+        SourceLayer = SourceLayer,
+        SourceOrigin = SourceOrigin,
         Model = Model,
         Frames = [.. Frames],
         FrameDurations = [.. FrameDurations],
@@ -638,6 +646,78 @@ public sealed class AnimScene
     }
 
     /// <summary>값을 모든 프레임에서 똑같이 옮긴다(기본값과 키 모두 — 움직임 모양은 그대로).</summary>
+    /// <summary>
+    /// 피벗을 (<paramref name="pivotX"/>, <paramref name="pivotY"/>)(그림 픽셀)로 옮기되 그림과 자식은 제자리에 둔다: 그만큼 위치를 옮기고(변형은 <paramref name="frame"/>의 크기·회전으로 —
+    /// 모든 애니메이션의 키와 기본값), 자식은 거꾸로 옮긴다(자식은 부모 피벗에 붙음). 문서에서 레이어 피벗을 바꿨을 때처럼.
+    /// </summary>
+    public void MovePivotInPlace(AnimObject o, float pivotX, float pivotY, double frame)
+    {
+        float sx = pivotX - o.PivotX, sy = pivotY - o.PivotY;
+        if (sx == 0 && sy == 0) return;
+        var linear = o.LocalMatrix(frame);
+        linear.Translation = Vector3.Zero;
+        var applied = Vector3.TransformNormal(new Vector3(sx, sy, 0), linear);
+        o.PivotX = pivotX;
+        o.PivotY = pivotY;
+        OffsetEverywhere(o, AnimProperty.PositionX, applied.X);
+        OffsetEverywhere(o, AnimProperty.PositionY, applied.Y);
+        OffsetEverywhere(o, AnimProperty.PositionZ, applied.Z);
+        foreach (var child in Objects.Where(c => c.ParentId == o.Id))
+        {
+            OffsetEverywhere(child, AnimProperty.PositionX, -sx);
+            OffsetEverywhere(child, AnimProperty.PositionY, -sy);
+        }
+    }
+
+    /// <summary><see cref="Offset"/>를 기본값·지금 애니메이션의 키와 다른 애니메이션에 맡겨 둔 키 모두에.</summary>
+    private void OffsetEverywhere(AnimObject o, AnimProperty p, float delta)
+    {
+        if (delta == 0) return;
+        Offset(o, p, delta);
+        foreach (var a in Actions)
+            if (a.Stored is { } stored && stored.TryGetValue(o.Id, out var tracks) && tracks.TryGetValue(p, out var track))
+                foreach (var k in track.Keys.ToList()) track.Set(k with { Value = k.Value + delta });
+    }
+
+    /// <summary>
+    /// 문서에서 다시 가져온 그림(<paramref name="fresh"/> — <see cref="AnimProjectImport.LayerImage"/>)을 넣는다: 프레임·길이·스킨(입던 이름이 있으면 그대로)·태그·모델,
+    /// 피벗은 문서 캔버스에서 같은 자리면 그대로(잘라 낸 범위가 바뀌면 그만큼 맞춤), 문서 피벗이 옮겨졌으면 그림·자식은 제자리에 두고 옮긴다(<see cref="MovePivotInPlace"/>).
+    /// 위치·키·이름은 그대로. 바뀐 것이 없으면 false.
+    /// </summary>
+    public bool UpdateFromSource(AnimObject o, AnimObject fresh)
+    {
+        var origin = fresh.SourceOrigin ?? default;
+        var oldOrigin = o.SourceOrigin ?? origin;
+        static bool SameFrames(IReadOnlyList<PixelImage> a, IReadOnlyList<PixelImage> b)
+            => a.Count == b.Count && a.Zip(b).All(p => ReferenceEquals(p.First, p.Second) || p.First.ContentEquals(p.Second));
+        bool same = SameFrames(o.Frames, fresh.Frames) && o.FrameDurations.SequenceEqual(fresh.FrameDurations) && o.Tags.SequenceEqual(fresh.Tags)
+                    && o.Skins.Count == fresh.Skins.Count && o.Skins.Zip(fresh.Skins).All(p => p.First.Name == p.Second.Name && SameFrames(p.First.Frames, p.Second.Frames))
+                    && oldOrigin == origin && Math.Abs(o.PivotX - fresh.PivotX) < 1e-3f && Math.Abs(o.PivotY - fresh.PivotY) < 1e-3f;
+        if (same)
+        {
+            // 예전 파일(잘라 낸 자리를 몰랐음): 그대로이니 자리만 적어 둠
+            o.SourceOrigin = origin;
+            return false;
+        }
+        string? skin = o.Skins.Count > o.SkinIndex ? o.Skins[o.SkinIndex].Name : null;
+        o.Frames.Clear();
+        o.Frames.AddRange(fresh.Frames);
+        o.FrameDurations.Clear();
+        o.FrameDurations.AddRange(fresh.FrameDurations);
+        o.Tags.Clear();
+        o.Tags.AddRange(fresh.Tags);
+        o.Skins.Clear();
+        o.Skins.AddRange(fresh.Skins);
+        if (o.Skins.Count > 0) o.SetSkin(o.Skins.FindIndex(k => k.Name == skin) is >= 0 and var i ? i : fresh.SkinIndex);
+        o.Model = fresh.Model;
+        o.SourceOrigin = origin;
+        // 문서 캔버스에서 같은 피벗 자리를 새로 잘라 낸 그림 기준으로, 그다음 문서에서 옮긴 만큼 제자리 옮김
+        o.PivotX += oldOrigin.X - origin.X;
+        o.PivotY += oldOrigin.Y - origin.Y;
+        MovePivotInPlace(o, fresh.PivotX, fresh.PivotY, 0);
+        return true;
+    }
+
     public static void Offset(AnimObject o, AnimProperty p, float delta)
     {
         if (delta == 0) return;
