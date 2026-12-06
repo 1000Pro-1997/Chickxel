@@ -76,47 +76,133 @@ internal sealed partial class AnimationEditor
 
     // ───────────── 효과 칸 ─────────────
 
-    /// <summary>왼쪽 효과 칸: 넣을 수 있는 효과 목록(끌어서 타임라인·무대 오브젝트에, 두 번 누르면 고른 오브젝트의 지금 프레임에).</summary>
+    /// <summary>
+    /// 효과 목록(왼쪽 끝 칸 아래 — 그리기의 효과 목록 패널과 같은 모양): 제목, 안내 한 줄과 정보박스, 검색 칸, 효과마다 움직이는 미리보기 + 이름 + 설명 한 줄.
+    /// 끌어서 타임라인·무대 오브젝트에 놓고, 두 번 누르면 고른 오브젝트의 지금 프레임에 넣는다.
+    /// </summary>
     private Control BuildEffectsPane()
     {
-        var list = new ListBox { Background = Avalonia.Media.Brushes.Transparent };
+        var header = Ui.Header(UiStrings.AnimFx_Title);
+        var hint = Ui.Label(UiStrings.AnimFx_Hint);
+        hint.Foreground = AppTheme.DimTextBrush;
+        hint.TextTrimming = Avalonia.Media.TextTrimming.CharacterEllipsis;
+        var hintRow = new DockPanel { Margin = new Thickness(2, 2, 2, 0) };
+        var badge = Ui.InfoBadge(UiStrings.AnimFx_Info);
+        DockPanel.SetDock(badge, Dock.Right);
+        hintRow.Children.Add(badge);
+        hintRow.Children.Add(hint);
+        DockPanel.SetDock(hintRow, Dock.Top);
+        var search = new TextBox
+        {
+            Watermark = UiStrings.EffectList_Search,
+            Margin = new Thickness(4, 4, 4, 2),
+            InnerLeftContent = new IconView(VectorIcon.Search) { Width = 14, Height = 14, Margin = new Thickness(6, 0, 0, 0), Foreground = AppTheme.DimTextBrush },
+        };
+        search.Classes.Add("clearButton");
+        DockPanel.SetDock(search, Dock.Top);
+        var rows = new StackPanel { Spacing = 2, Margin = new Thickness(4, 2, 4, 4) };
+        var tiles = new List<(AnimEffectKind Kind, Border Tile, Image Thumb)>();
         foreach (var kind in Enum.GetValues<AnimEffectKind>())
         {
-            var name = new TextBlock { Text = EffectName(kind), FontWeight = Avalonia.Media.FontWeight.SemiBold };
-            var tip = new TextBlock { Text = EffectTip(kind), Foreground = AppTheme.DimTextBrush, TextWrapping = Avalonia.Media.TextWrapping.Wrap, FontSize = 11 };
-            var icon = Ui.Icon(VectorIcon.Sparkles, 18);
-            icon.VerticalAlignment = VerticalAlignment.Top;
-            icon.Margin = new Thickness(0, 2, 8, 0);
-            DockPanel.SetDock(icon, Dock.Left);
-            list.Items.Add(new ListBoxItem
+            var thumb = new Image { Width = 40, Height = 40, Stretch = Avalonia.Media.Stretch.Uniform };
+            Avalonia.Media.RenderOptions.SetBitmapInterpolationMode(thumb, Avalonia.Media.Imaging.BitmapInterpolationMode.None);
+            var name = new TextBlock { Text = EffectName(kind), FontWeight = Avalonia.Media.FontWeight.SemiBold, TextTrimming = Avalonia.Media.TextTrimming.CharacterEllipsis };
+            var tip = new TextBlock { Text = EffectTip(kind), Foreground = AppTheme.DimTextBrush, FontSize = 11, TextTrimming = Avalonia.Media.TextTrimming.CharacterEllipsis };
+            var thumbBox = new Border { Width = 44, Height = 44, Background = AppTheme.BackBrush, CornerRadius = new CornerRadius(3), Child = thumb, Margin = new Thickness(0, 0, 8, 0) };
+            DockPanel.SetDock(thumbBox, Dock.Left);
+            var text = new StackPanel { Spacing = 2, VerticalAlignment = VerticalAlignment.Center, Children = { name, tip } };
+            var tile = new Border
             {
                 Tag = kind,
-                Content = new DockPanel { Children = { icon, new StackPanel { Spacing = 2, Children = { name, tip } } } },
-            });
+                Padding = new Thickness(2),
+                BorderBrush = AppTheme.BorderBrush,
+                BorderThickness = new Thickness(1),
+                Background = AppTheme.PanelBrush,
+                Cursor = new Cursor(StandardCursorType.Hand),
+                Child = new DockPanel { Children = { thumbBox, text } },
+            }.Tip(EffectName(kind) + " — " + EffectTip(kind));
+            tile.PointerEntered += (_, _) => tile.Background = AppTheme.HoverBrush;
+            tile.PointerExited += (_, _) => tile.Background = AppTheme.PanelBrush;
+            tile.DoubleTapped += (_, _) =>
+            {
+                if (Selected is { } o) AddEffect(kind, o, Frame);
+            };
+            tile.AddHandler(PointerPressedEvent, (_, e) =>
+            {
+                _effectPress = e.GetCurrentPoint(tile).Properties.IsLeftButtonPressed ? (kind, e.GetPosition(tile)) : null;
+            }, RoutingStrategies.Tunnel | RoutingStrategies.Bubble, handledEventsToo: true);
+            tile.AddHandler(PointerMovedEvent, (_, e) =>
+            {
+                if (_effectPress is not { } press || _dragEffect is not null) return;
+                var at = e.GetPosition(tile);
+                if (Math.Abs(at.X - press.At.X) + Math.Abs(at.Y - press.At.Y) < 6) return;
+                _effectPress = null;
+                StartEffectDrag(e, press.Kind);
+            }, handledEventsToo: true);
+            tile.AddHandler(PointerReleasedEvent, (_, _) => _effectPress = null, handledEventsToo: true);
+            tiles.Add((kind, tile, thumb));
+            rows.Children.Add(tile);
         }
-        list.DoubleTapped += (_, _) =>
+        var empty = Ui.Label(UiStrings.AnimFx_NoMatch);
+        empty.Foreground = AppTheme.DimTextBrush;
+        empty.Margin = new Thickness(6, 4);
+        empty.IsVisible = false;
+        rows.Children.Add(empty);
+        search.TextChanged += (_, _) =>
         {
-            if (list.SelectedItem is ListBoxItem { Tag: AnimEffectKind kind } && Selected is { } o) AddEffect(kind, o, Frame);
+            var q = search.Text?.Trim() ?? "";
+            foreach (var (kind, tile, _) in tiles)
+                tile.IsVisible = q.Length == 0 || EffectName(kind).Contains(q, StringComparison.CurrentCultureIgnoreCase)
+                                 || EffectTip(kind).Contains(q, StringComparison.CurrentCultureIgnoreCase);
+            empty.IsVisible = tiles.All(t => !t.Tile.IsVisible);
         };
-        list.AddHandler(PointerPressedEvent, (_, e) =>
+        // 미리보기: 효과마다 칼을 한 번 휘두르는 모습을 돌려 보임(보일 때만)
+        var previews = tiles.ToDictionary(t => t.Kind, t => EffectPreview(t.Kind));
+        int tick = 0;
+        var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(90) };
+        timer.Tick += (_, _) =>
         {
-            _effectPress = e.GetCurrentPoint(list).Properties.IsLeftButtonPressed && (e.Source as Visual) is { } v
-                           && Avalonia.VisualTree.VisualExtensions.FindAncestorOfType<ListBoxItem>(v, includeSelf: true) is { Tag: AnimEffectKind kind }
-                ? (kind, e.GetPosition(list)) : null;
-        }, RoutingStrategies.Tunnel | RoutingStrategies.Bubble, handledEventsToo: true);
-        list.AddHandler(PointerMovedEvent, (_, e) =>
+            tick++;
+            foreach (var (kind, _, thumb) in tiles)
+                if (previews[kind] is { Count: > 0 } frames) thumb.Source = frames[tick % frames.Count];
+        };
+        var scroll = new ScrollViewer { Content = rows, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
+        var pane = new DockPanel { Background = AppTheme.PanelBrush, Children = { header, hintRow, search, scroll } };
+        DockPanel.SetDock(header, Dock.Top);
+        pane.PropertyChanged += (_, e) =>
         {
-            if (_effectPress is not { } press || _dragEffect is not null) return;
-            var at = e.GetPosition(list);
-            if (Math.Abs(at.X - press.At.X) + Math.Abs(at.Y - press.At.Y) < 6) return;
-            _effectPress = null;
-            StartEffectDrag(e, press.Kind);
-        }, handledEventsToo: true);
-        list.AddHandler(PointerReleasedEvent, (_, _) => _effectPress = null, handledEventsToo: true);
-        var title = Ui.Row(Ui.Label(UiStrings.AnimFx_Title, bold: true), Ui.InfoBadge(UiStrings.AnimFx_Info));
-        title.Margin = new Thickness(6, 6, 6, 4);
-        DockPanel.SetDock(title, Dock.Top);
-        return new DockPanel { Background = AppTheme.PanelBrush, Children = { title, list } };
+            if (e.Property != IsVisibleProperty) return;
+            if (pane.IsVisible) timer.Start();
+            else timer.Stop();
+        };
+        foreach (var (kind, _, thumb) in tiles)
+            if (previews[kind] is { Count: > 0 } frames) thumb.Source = frames[0];
+        if (pane.IsVisible) timer.Start();
+        return pane;
+    }
+
+    /// <summary>효과 미리보기 그림들: 작은 칼(피벗 = 손잡이)을 한 번 휘두를 때 그 효과를 입힌 프레임(마지막에 잠깐 멈춤).</summary>
+    private static List<Avalonia.Media.Imaging.Bitmap> EffectPreview(AnimEffectKind kind)
+    {
+        var blade = new PixelImage(14, 2);
+        blade.Clear(new Color32(220, 226, 236));
+        for (int x = 0; x < 3; x++) blade[x, 0] = blade[x, 1] = new Color32(150, 100, 60);
+        var sword = new AnimObject { Name = "Sword", PivotX = 0, PivotY = 1 };
+        sword.Frames.Add(blade);
+        sword.Set(AnimProperty.RotationZ, -150, 0);
+        sword.Set(AnimProperty.RotationZ, 40, 5);
+        var scene = new AnimScene { Perspective = false };
+        scene.Objects.Add(sword);
+        scene.Action.Effects.Add(new AnimEffect { Kind = kind, ObjectId = sword.Id, From = 0, To = 5 });
+        var view = new AnimView(1, 20, 21);
+        var frames = new List<Avalonia.Media.Imaging.Bitmap>();
+        for (int f = 0; f < 12; f++)
+        {
+            var image = new PixelImage(40, 40);
+            AnimRenderer.Render(scene, Math.Min(f, 9), image, view, snap: true);
+            frames.Add(ImageUtil.ToBitmap(image));
+        }
+        return frames;
     }
 
     private async void StartEffectDrag(PointerEventArgs e, AnimEffectKind kind)

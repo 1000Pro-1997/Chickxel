@@ -545,6 +545,8 @@ UiStrings.AnimFx_DitherTip,軌跡の古い部分を市松模様に1ピクセル�
 UiStrings.AnimFx_Front,オブジェクトの手前,"In front of the object"
 UiStrings.AnimFx_FrontTip,オンにすると軌跡をオブジェクトの絵の手前に描きます（オフ：刃の後ろ）,"Draws the trail in front of the object's picture (off: behind the blade)"
 UiStrings.AnimFx_Remove,効果を削除,"Delete effect"
+UiStrings.AnimFx_Hint,タイムラインやステージのオブジェクトへドラッグ,"Drag onto an object in the timeline or on the stage"
+UiStrings.AnimFx_NoMatch,一致する効果がありません。,"No effect matches."
 UiStrings.Anim_Rename,名前の変更,Rename
 UiStrings.Anim_Save,保存…,Save…
 UiStrings.Anim_SaveAs,名前を付けて保存…,Save as…

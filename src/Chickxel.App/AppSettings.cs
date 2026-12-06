@@ -51,6 +51,8 @@ public sealed class AppSettings
     public bool AnimWideTimeline { get; set; }
     /// <summary>애니메이션 작업 화면 왼쪽 가져오기 칸(파일·열린 문서)을 펴 두었는지(도구 막대 맨 위 폴더 단추로 접고 폄 — 그리기 화면의 파일 칸처럼).</summary>
     public bool AnimFilesVisible { get; set; } = true;
+    /// <summary>애니메이션 작업 화면 왼쪽 끝 칸의 효과 목록을 펴 두었는지(도구 막대 효과 단추 — 가져오기 칸과 함께면 그 아래).</summary>
+    public bool AnimEffectsVisible { get; set; }
     /// <summary>애니메이션 무대 손잡이를 고른 오브젝트의 로컬 축으로 그리고 쓰는지(끄면 글로벌 — 장면 가로·세로).</summary>
     public bool AnimLocalSpace { get; set; }
     /// <summary>애니메이션 작업 화면에서 고른 탭의 애니메이션 파일(다음에 켜면 그 탭을 고름 — 새 장면이면 null).</summary>

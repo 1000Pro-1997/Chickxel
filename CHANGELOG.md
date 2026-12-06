@@ -87,7 +87,7 @@ When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This 
 - Layer opacity comes in as the object's opacity instead of being baked into the picture, so a parent fades its children too.
 
 ### Animation effects: slash trail
-- A new effects button under the files button in the Animation tool bar opens the Animation effects list. Drag an effect onto an object row in the timeline (it starts at that frame) or onto an object on the stage; double-click adds it to the selected object.
+- A new effects button under the files button in the Animation tool bar opens the Animation effects list in the left column, like Draw's effect list: alone it fills the column, together with the files they split it top and bottom. Each effect shows a moving preview, and there is a search box. Drag an effect onto an object row in the timeline (it starts at that frame) or onto an object on the stage; double-click adds it to the selected object.
 - Slash trail paints a crescent where a weapon swept, on the picture-pixel grid: the newest edge is bright, older parts thin out, dither and fade a few frames after the effect ends. It takes the pixel farthest from the object's pivot as the tip, so put the pivot at the handle.
 - Effects show as bars in the timeline: drag to move, drag the ends to lengthen, right-click or Delete to remove. The effect's settings (frames, colors, trail length, band start, dither, in front) appear at the top of the inspector. Each animation keeps its own effects, and they are drawn into GIF, video and picture exports.
 

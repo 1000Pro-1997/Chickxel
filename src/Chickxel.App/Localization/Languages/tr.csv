@@ -545,6 +545,8 @@ UiStrings.AnimFx_DitherTip,"İzin eski kısmını bir piksel atlayarak çizer, b
 UiStrings.AnimFx_Front,"Nesnenin önünde","In front of the object"
 UiStrings.AnimFx_FrontTip,"İzi nesnenin resminin önüne çizer (kapalı: bıçağın arkasına)","Draws the trail in front of the object's picture (off: behind the blade)"
 UiStrings.AnimFx_Remove,"Efekti sil","Delete effect"
+UiStrings.AnimFx_Hint,"Zaman çizelgesindeki veya sahnedeki bir nesneye sürükleyin","Drag onto an object in the timeline or on the stage"
+UiStrings.AnimFx_NoMatch,"Eşleşen efekt yok.","No effect matches."
 UiStrings.Anim_Rename,Yeniden adlandır,Rename
 UiStrings.Anim_Save,Kaydet…,Save…
 UiStrings.Anim_SaveAs,Farklı kaydet…,Save as…

@@ -549,6 +549,8 @@ UiStrings.AnimFx_DitherTip,"Dibuja la parte más antigua de la estela en píxele
 UiStrings.AnimFx_Front,"Delante del objeto","In front of the object"
 UiStrings.AnimFx_FrontTip,"Dibuja la estela delante de la imagen del objeto (apagado: detrás de la hoja)","Draws the trail in front of the object's picture (off: behind the blade)"
 UiStrings.AnimFx_Remove,"Eliminar efecto","Delete effect"
+UiStrings.AnimFx_Hint,"Arrastra a un objeto de la línea de tiempo o del escenario","Drag onto an object in the timeline or on the stage"
+UiStrings.AnimFx_NoMatch,"Ningún efecto coincide.","No effect matches."
 UiStrings.Anim_Rename,Renombrar,Rename
 UiStrings.Anim_Save,Guardar…,Save…
 UiStrings.Anim_SaveAs,Guardar como…,Save as…

@@ -545,6 +545,8 @@ UiStrings.AnimFx_DitherTip,"Рисует старую часть следа че
 UiStrings.AnimFx_Front,"Перед объектом","In front of the object"
 UiStrings.AnimFx_FrontTip,"Рисует след перед рисунком объекта (выкл.: за клинком)","Draws the trail in front of the object's picture (off: behind the blade)"
 UiStrings.AnimFx_Remove,"Удалить эффект","Delete effect"
+UiStrings.AnimFx_Hint,"Перетащите на объект на шкале времени или сцене","Drag onto an object in the timeline or on the stage"
+UiStrings.AnimFx_NoMatch,"Подходящих эффектов нет.","No effect matches."
 UiStrings.Anim_Rename,Переименовать,Rename
 UiStrings.Anim_Save,Сохранить…,Save…
 UiStrings.Anim_SaveAs,Сохранить как…,Save as…

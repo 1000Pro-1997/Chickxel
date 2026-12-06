@@ -549,6 +549,8 @@ UiStrings.AnimFx_DitherTip,"Desenha a parte mais antiga do rastro em pixels alte
 UiStrings.AnimFx_Front,"Na frente do objeto","In front of the object"
 UiStrings.AnimFx_FrontTip,"Desenha o rastro na frente da imagem do objeto (desligado: atrás da lâmina)","Draws the trail in front of the object's picture (off: behind the blade)"
 UiStrings.AnimFx_Remove,"Excluir efeito","Delete effect"
+UiStrings.AnimFx_Hint,"Arraste para um objeto na linha do tempo ou no palco","Drag onto an object in the timeline or on the stage"
+UiStrings.AnimFx_NoMatch,"Nenhum efeito corresponde.","No effect matches."
 UiStrings.Anim_Rename,Renomear,Rename
 UiStrings.Anim_Save,Salvar…,Save…
 UiStrings.Anim_SaveAs,Salvar como…,Save as…

@@ -3923,6 +3923,8 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="AnimFx_Front" xml:space="preserve"><value>In front of the object</value></data>
   <data name="AnimFx_FrontTip" xml:space="preserve"><value>Draws the trail in front of the object's picture (off: behind the blade)</value></data>
   <data name="AnimFx_Remove" xml:space="preserve"><value>Delete effect</value></data>
+  <data name="AnimFx_Hint" xml:space="preserve"><value>Drag onto an object in the timeline or on the stage</value></data>
+  <data name="AnimFx_NoMatch" xml:space="preserve"><value>No effect matches.</value></data>
   <data name="Anim_Rename" xml:space="preserve"><value>Rename</value></data>
   <data name="Anim_Unparent" xml:space="preserve"><value>Unparent</value></data>
   <data name="Anim_Visible" xml:space="preserve"><value>Visible</value></data>

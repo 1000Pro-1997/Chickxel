@@ -9227,6 +9227,8 @@ Esc·바깥 누르기: 닫기</value></data>
   <data name="AnimFx_Front" xml:space="preserve"><value>오브젝트 앞에</value></data>
   <data name="AnimFx_FrontTip" xml:space="preserve"><value>켜면 궤적을 오브젝트 그림 앞에 그립니다(끄면 칼날 뒤)</value></data>
   <data name="AnimFx_Remove" xml:space="preserve"><value>효과 지우기</value></data>
+  <data name="AnimFx_Hint" xml:space="preserve"><value>타임라인·무대의 오브젝트로 끌어 넣기</value></data>
+  <data name="AnimFx_NoMatch" xml:space="preserve"><value>찾는 효과가 없습니다.</value></data>
   <data name="Anim_Rename" xml:space="preserve"><value>이름 바꾸기</value></data>
   <data name="Anim_Unparent" xml:space="preserve"><value>부모에서 빼기</value></data>
   <data name="Anim_Visible" xml:space="preserve"><value>보이기</value></data>

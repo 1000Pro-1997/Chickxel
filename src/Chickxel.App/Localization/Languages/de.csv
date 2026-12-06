@@ -549,6 +549,8 @@ UiStrings.AnimFx_DitherTip,"Zeichnet den älteren Teil der Spur nur auf jedes zw
 UiStrings.AnimFx_Front,"Vor dem Objekt","In front of the object"
 UiStrings.AnimFx_FrontTip,"Zeichnet die Spur vor dem Bild des Objekts (aus: hinter der Klinge)","Draws the trail in front of the object's picture (off: behind the blade)"
 UiStrings.AnimFx_Remove,"Effekt löschen","Delete effect"
+UiStrings.AnimFx_Hint,"Auf ein Objekt in Zeitleiste oder Bühne ziehen","Drag onto an object in the timeline or on the stage"
+UiStrings.AnimFx_NoMatch,"Kein passender Effekt.","No effect matches."
 UiStrings.Anim_Rename,Umbenennen,Rename
 UiStrings.Anim_Save,Speichern…,Save…
 UiStrings.Anim_SaveAs,Speichern unter…,Save as…

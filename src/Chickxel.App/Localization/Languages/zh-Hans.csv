@@ -545,6 +545,8 @@ UiStrings.AnimFx_DitherTip,轨迹较旧的部分隔一个像素画一个，产�
 UiStrings.AnimFx_Front,在对象前面,"In front of the object"
 UiStrings.AnimFx_FrontTip,开启时把轨迹画在对象图的前面（关闭：刀刃后面）,"Draws the trail in front of the object's picture (off: behind the blade)"
 UiStrings.AnimFx_Remove,删除效果,"Delete effect"
+UiStrings.AnimFx_Hint,拖到时间轴或舞台上的对象,"Drag onto an object in the timeline or on the stage"
+UiStrings.AnimFx_NoMatch,没有匹配的效果。,"No effect matches."
 UiStrings.Anim_Rename,重命名,Rename
 UiStrings.Anim_Save,保存…,Save…
 UiStrings.Anim_SaveAs,另存为…,Save as…

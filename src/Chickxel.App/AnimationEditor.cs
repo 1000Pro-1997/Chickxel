@@ -350,12 +350,22 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
 
         var (inner, _, _) = MakeColumnSplit(center, right, fixedFirst: false, 330);
         var (objectsAndStage, _, _) = MakeColumnSplit(left, inner, fixedFirst: true, 270);
-        // 왼쪽 끝 칸: 가져오기 칸(파일 단추) 또는 효과 칸(효과 단추) — 같은 자리에 바꿔 보임
+        // 왼쪽 끝 칸(그리기와 같음): 가져오기 칸(파일 단추, 위) · 나눔 막대 · 효과 목록(효과 단추, 아래) — 따로 켜고 끄고, 둘 다면 위아래로 나눔
         _importPane = BuildImportPane();
-        _leftHost.Child = _importPane;
+        _effectsPane = BuildEffectsPane();
+        _leftSplitter.IsVisible = false;
+        _leftHost.RowDefinitions.Add(new RowDefinition(1, GridUnitType.Star) { MinHeight = EditorLayout.MinPanelSize });
+        _leftHost.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+        _leftHost.RowDefinitions.Add(new RowDefinition(0, GridUnitType.Pixel));
+        Grid.SetRow(_importPane, 0);
+        Grid.SetRow(_leftSplitter, 1);
+        Grid.SetRow(_effectsPane, 2);
+        _leftHost.Children.Add(_importPane);
+        _leftHost.Children.Add(_leftSplitter);
+        _leftHost.Children.Add(_effectsPane);
         var (columns, importColumn, importSplitter) = MakeColumnSplit(_leftHost, objectsAndStage, fixedFirst: true, 250);
         _importFold = new EditorLayout.Fold(importColumn, columns, _leftHost, importSplitter) { Saved = 250 };
-        if (!App.Settings.AnimFilesVisible) SetFilesShown(false, animate: false);
+        SetLeftPanes(App.Settings.AnimFilesVisible, App.Settings.AnimEffectsVisible, animate: false);
         var root = (DockPanel)Content!;
         root.Children.Remove((Control)Body.Parent!);
         // 칸들 아래: 넓힌 타임라인 자리(켜면 재생 줄·타임라인이 가운데 칸에서 여기로 옮겨 와 양옆으로 펼쳐짐)
@@ -547,58 +557,64 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
         IsChecked = true,
     };
 
-    /// <summary>왼쪽 끝 칸 자리와 그 안에 보이는 것(가져오기 칸 또는 효과 칸).</summary>
-    private readonly Border _leftHost = new();
-    private Control? _importPane, _effectsPane;
-    private bool _effectsShown;
+    /// <summary>왼쪽 끝 칸: 가져오기 칸(위) · 나눔 막대 · 효과 목록(아래).</summary>
+    private readonly Grid _leftHost = new() { Background = AppTheme.PanelBrush };
+    private readonly GridSplitter _leftSplitter = Splitter(GridResizeDirection.Rows);
+    private Control _importPane = null!, _effectsPane = null!;
+    /// <summary>둘 다 보일 때의 위·아래 높이(하나를 숨겼다 다시 켜면 되살림).</summary>
+    private (GridLength Files, GridLength Effects) _leftRows = (new(1, GridUnitType.Star), new(1, GridUnitType.Star));
 
-    /// <summary>도구 막대 효과 단추: 왼쪽 끝 칸에 애니메이션 효과 목록.</summary>
+    /// <summary>도구 막대 효과 단추(그리기 도구 막대의 효과 목록 단추와 같은 그림): 왼쪽 끝 칸 아래에 애니메이션 효과 목록.</summary>
     private readonly ToggleButton _effectsButton = new()
     {
-        Content = Ui.Icon(VectorIcon.Sparkles, 26),
-        Width = Icons.Size + 4,
-        Height = Icons.Size + 4,
+        Content = MainForm.IconImage(Icons.Effects, Icons.Size),
         Padding = new Thickness(2),
         Margin = new Thickness(1),
         MinWidth = 0,
         MinHeight = 0,
         HorizontalAlignment = HorizontalAlignment.Center,
-        HorizontalContentAlignment = HorizontalAlignment.Center,
-        VerticalContentAlignment = VerticalAlignment.Center,
         Focusable = false,
     };
 
-    /// <summary>왼쪽 끝 칸에 가져오기 칸(<paramref name="effects"/> = false) 또는 효과 칸을 연다. 이미 그것을 보고 있으면 접는다.</summary>
-    private void ToggleLeftPane(bool effects)
+    /// <summary>
+    /// 왼쪽 끝 칸 안에 가져오기 칸(<paramref name="files"/>)과 효과 목록(<paramref name="effects"/>)을 켜고 끈다(그리기의 파일·효과 목록 칸과 같음):
+    /// 켠 것만 보이고 둘 다면 위아래로 나누며(나눈 높이는 기억), 둘 다 끄면 칸을 접는다. 앱 설정에 남는다.
+    /// </summary>
+    private void SetLeftPanes(bool files, bool effects, bool animate)
     {
-        if (_importFold is { Shown: true } && _effectsShown == effects)
+        var rows = _leftHost.RowDefinitions;
+        // 둘 다 보이던 나눔은 기억(다시 둘 다 켜면 되살림)
+        if (_leftSplitter.IsVisible && _importFold is { Shown: true }) _leftRows = (rows[0].Height, rows[2].Height);
+        bool any = files || effects;
+        if (any)
         {
-            SetFilesShown(false, animate: true);
-            return;
+            _importPane.IsVisible = files;
+            _effectsPane.IsVisible = effects;
+            _leftSplitter.IsVisible = files && effects;
+            var fill = new GridLength(1, GridUnitType.Star);
+            rows[0].Height = files ? (effects ? _leftRows.Files : fill) : new GridLength(0);
+            rows[2].Height = effects ? (files ? _leftRows.Effects : fill) : new GridLength(0);
+            rows[0].MinHeight = files ? EditorLayout.MinPanelSize : 0;
+            rows[2].MinHeight = effects ? EditorLayout.MinPanelSize : 0;
         }
-        _effectsShown = effects;
-        _leftHost.Child = effects ? _effectsPane ??= BuildEffectsPane() : _importPane;
-        SetFilesShown(true, animate: true);
-    }
-
-    private void SetFilesShown(bool shown, bool animate)
-    {
-        _importFold?.Set(shown, animate);
-        _filesButton.IsChecked = shown && !_effectsShown;
-        _effectsButton.IsChecked = shown && _effectsShown;
-        if (App.Settings.AnimFilesVisible == shown) return;
-        App.Settings.AnimFilesVisible = shown;
-        App.Settings.Save();
+        _importFold?.Set(any, animate);
+        _filesButton.IsChecked = files;
+        _effectsButton.IsChecked = effects;
+        var s = App.Settings;
+        if (s.AnimFilesVisible == files && s.AnimEffectsVisible == effects) return;
+        s.AnimFilesVisible = files;
+        s.AnimEffectsVisible = effects;
+        s.Save();
     }
 
     private Control BuildToolBar()
     {
         var stack = new StackPanel { Orientation = Orientation.Vertical, Spacing = 1 };
         _filesButton.Tip(Localization.MainStrings.Ui_241);
-        _filesButton.Click += (_, _) => ToggleLeftPane(effects: false);
+        _filesButton.Click += (_, _) => SetLeftPanes(_filesButton.On(), _effectsButton.On(), animate: true);
         stack.Children.Add(_filesButton);
         _effectsButton.Tip(UiStrings.AnimFx_PaneTip);
-        _effectsButton.Click += (_, _) => ToggleLeftPane(effects: true);
+        _effectsButton.Click += (_, _) => SetLeftPanes(_filesButton.On(), _effectsButton.On(), animate: true);
         stack.Children.Add(_effectsButton);
         stack.Children.Add(new Border { Height = 1, Margin = new Thickness(4, 3), Background = AppTheme.BorderBrush });
         foreach (var (tool, icon, tip) in new[]
