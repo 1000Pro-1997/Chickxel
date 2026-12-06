@@ -517,5 +517,17 @@ public class AnimSceneTests
         Assert.Equal(Blue, moved[10, 4]);
         Assert.Equal(black, moved[11, 4]);
         Assert.Equal(0, moved[8, 4].A);
+
+        // 부모를 돌리면 외곽선은 부모 그림 픽셀 칸에서 계산돼 함께 돈다(90°면 칸 수 그대로, 그림 옆에 빈틈 없이)
+        handObject.Values[AnimProperty.PositionX] = handObject.BaseValue(AnimProperty.PositionX) - 3;
+        var wide = new AnimView(1, 24, 24);
+        int Outline(PixelImage image) => image.Pixels.Count(c => c == black);
+        var still = new PixelImage(48, 48);
+        AnimRenderer.Render(scene, 0, still, wide);
+        scene.Objects.Single(o => o.Name == "Character").Values[AnimProperty.RotationZ] = 90;
+        var turned = new PixelImage(48, 48);
+        AnimRenderer.Render(scene, 0, turned, wide);
+        Assert.Equal(Outline(still), Outline(turned));
+        Assert.Equal(still.Pixels.Count(c => c.A > 0), turned.Pixels.Count(c => c.A > 0));
     }
 }

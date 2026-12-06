@@ -95,7 +95,7 @@ public static class AnimRenderer
             var subtree = scene.SubtreeIds(g);
             var members = list.Where(q => subtree.Contains(q.Quad.Object.Id)).ToList();
             if (members.Count == 0) continue;
-            var (behind, front) = Grouped(scene, g, frame, view, members.Select(m => m.Quad).ToList());
+            var (behind, front) = Grouped(scene, g, frame, view, members.Select(m => m.Quad).ToList(), snap);
             // 효과가 그림 밖에 더한 것(외곽선·그림자·빛)은 묶음 맨 뒤, 그림 위를 바꾼 것(색 입히기 등)은 맨 앞 — 그림 자체는 제 자리·회전 그대로(돌린 픽셀도 그대로 보임)
             if (front is not null) list.Insert(list.IndexOf(members[^1]) + 1, (front, i));
             if (behind is not null) list.Insert(list.IndexOf(members[0]), (behind, i));
@@ -107,33 +107,49 @@ public static class AnimRenderer
     private static readonly ConditionalWeakTable<AnimObject, Tuple<int, AnimQuad?, AnimQuad?>> GroupCache = new();
 
     /// <summary>
-    /// 묶음 <paramref name="g"/>의 그림들(<paramref name="members"/> — 그릴 차례)을 그림 픽셀 칸(출력 <see cref="AnimView.Scale"/>픽셀마다 한 칸 — 문서에서처럼 효과가 그림 픽셀
-    /// 단위로 입혀짐)에 합쳐 그린 한 장에 묶음 효과를 입히고, 효과가 바꾼 칸만 남긴 두 장: 빈 칸에 더한 것(뒤 — 외곽선·그림자 등)과 그림 칸을 바꾼 것(앞 — 색 입히기 등).
+    /// 묶음 <paramref name="g"/>의 그림들(<paramref name="members"/> — 그릴 차례)을 그 오브젝트의 그림 픽셀 칸(돌리고 키운 묶음 평면 — 문서에서처럼 효과가 그림 픽셀
+    /// 단위로 입혀지고 묶음과 함께 돎)에 합쳐 그린 한 장에 묶음 효과를 입히고, 효과가 바꾼 칸만 남긴 두 장: 빈 칸에 더한 것(뒤 — 외곽선·그림자 등)과 그림 칸을 바꾼 것(앞 — 색 입히기 등).
     /// 바뀌지 않은 그림은 각 오브젝트 그림이 제 자리에서 그대로 보인다. 효과 피벗은 그 오브젝트 피벗이 비친 자리, 효과 프레임은 그 오브젝트(그림이 없으면 첫 자손)의 지금 그림 프레임.
     /// </summary>
-    private static (AnimQuad? Behind, AnimQuad? Front) Grouped(AnimScene scene, AnimObject g, double frame, AnimView view, List<AnimQuad> members)
+    private static (AnimQuad? Behind, AnimQuad? Front) Grouped(AnimScene scene, AnimObject g, double frame, AnimView view, List<AnimQuad> members, bool snap)
     {
+        // 묶음 오브젝트의 그림 픽셀 평면(돌리고 키운 그대로) ↔ 출력: 그 평면의 그림 픽셀 칸에서 효과를 계산해 묶음과 함께 돈다(문서의 픽셀 원본에 입히듯)
+        const float S = 1024;
+        var world = scene.WorldMatrix(g, frame);
+        var plane = new Vector2[4];
+        Vector3[] square = [new(0, 0, 0), new(S, 0, 0), new(S, S, 0), new(0, S, 0)];
+        for (int c = 0; c < 4; c++)
+            if (!Project(scene, view, Vector3.Transform(square[c], world), out plane[c])) return (null, null);
+        // 그림으로 만들 때는 그림들처럼 돌지 않은 평면을 그림 픽셀 칸에 맞춤(그림과 효과 칸이 어긋나지 않게)
+        if (snap) SnapToPixels(plane, view);
+        if (Homography(plane, (int)S, (int)S) is not { } toScreen || Invert(toScreen) is not { } toLocal) return (null, null);
+        static Vector2 Map(double[] m, double x, double y)
+        {
+            double w = m[6] * x + m[7] * y + m[8];
+            return new Vector2((float)((m[0] * x + m[1] * y + m[2]) / w), (float)((m[3] * x + m[4] * y + m[5]) / w));
+        }
         double left = double.MaxValue, top = double.MaxValue, right = double.MinValue, bottom = double.MinValue;
         foreach (var q in members)
-        {
-            var (l, t, r, b) = q.Bounds;
-            left = Math.Min(left, l);
-            top = Math.Min(top, t);
-            right = Math.Max(right, r);
-            bottom = Math.Max(bottom, b);
-        }
-        // 그림 픽셀 칸으로(장면 좌표)
-        int x0 = (int)Math.Floor((left - view.OriginX) / view.Scale + 1e-4), y0 = (int)Math.Floor((top - view.OriginY) / view.Scale + 1e-4);
-        int x1 = (int)Math.Ceiling((right - view.OriginX) / view.Scale - 1e-4), y1 = (int)Math.Ceiling((bottom - view.OriginY) / view.Scale - 1e-4);
+            foreach (var corner in q.Corners)
+            {
+                var l = Map(toLocal, corner.X, corner.Y);
+                left = Math.Min(left, l.X);
+                top = Math.Min(top, l.Y);
+                right = Math.Max(right, l.X);
+                bottom = Math.Max(bottom, l.Y);
+            }
+        if (!double.IsFinite(left) || !double.IsFinite(bottom)) return (null, null);
+        int x0 = (int)Math.Floor(left + 1e-3), y0 = (int)Math.Floor(top + 1e-3);
+        int x1 = (int)Math.Ceiling(right - 1e-3), y1 = (int)Math.Ceiling(bottom - 1e-3);
         int w = Math.Max(1, x1 - x0), h = Math.Max(1, y1 - y0);
         if ((long)w * h > (long)PixelImage.MaxSize * PixelImage.MaxSize) return (null, null);
         var timed = g.Frames.Count > 0 ? g : scene.Tree().Select(n => n.Object).FirstOrDefault(o => o.Frames.Count > 0 && scene.SubtreeIds(g).Contains(o.Id));
         int fi = timed?.FrameIndex(frame, scene.Fps) ?? 0, fc = Math.Max(1, timed?.Frames.Count ?? 1);
-        System.Drawing.PointF? pivot = Project(scene, view, Vector3.Transform(new Vector3(g.PivotX, g.PivotY, 0), scene.WorldMatrix(g, frame)), out var ps)
-            ? new System.Drawing.PointF((float)((ps.X - view.OriginX) / view.Scale - x0), (float)((ps.Y - view.OriginY) / view.Scale - y0))
-            : null;
+        System.Drawing.PointF? pivot = new System.Drawing.PointF(g.PivotX - x0, g.PivotY - y0);
         var key = new HashCode();
-        key.Add(x0); key.Add(y0); key.Add(w); key.Add(h); key.Add(fi); key.Add(view); key.Add(pivot);
+        key.Add(x0); key.Add(y0); key.Add(w); key.Add(h); key.Add(fi); key.Add(pivot);
+        foreach (var e in g.GroupEffects) key.Add(e);
+        foreach (var v in toScreen) key.Add(v);
         foreach (var q in members)
         {
             key.Add(RuntimeHelpers.GetHashCode(q.Image));
@@ -149,9 +165,9 @@ public static class AnimRenderer
         for (int y = 0; y < h; y++)
             for (int x = 0; x < w; x++)
             {
-                double ox = view.OriginX + (x0 + x + 0.5) * view.Scale, oy = view.OriginY + (y0 + y + 0.5) * view.Scale;
+                var o = Map(toScreen, x0 + x + 0.5, y0 + y + 0.5);
                 var c = Color32.Transparent;
-                foreach (var q in members) c = Blend(c, q, ox, oy);
+                foreach (var q in members) c = Blend(c, q, o.X, o.Y);
                 image.Pixels[y * w + x] = c;
             }
         var (result, ex, ey) = LayerEffects.Render(image, LayerEffects.At(g.GroupEffects, fi, fc, pivot));
@@ -179,9 +195,8 @@ public static class AnimRenderer
             }
         AnimQuad? Quad(PixelImage layer)
         {
-            float left0 = (float)(view.OriginX + (x0 + ex) * view.Scale), top0 = (float)(view.OriginY + (y0 + ey) * view.Scale);
-            float sw = (float)(layer.Width * view.Scale), sh = (float)(layer.Height * view.Scale);
-            Vector2[] corners = [new(left0, top0), new(left0 + sw, top0), new(left0 + sw, top0 + sh), new(left0, top0 + sh)];
+            double lx = x0 + ex, ly = y0 + ey;
+            Vector2[] corners = [Map(toScreen, lx, ly), Map(toScreen, lx + layer.Width, ly), Map(toScreen, lx + layer.Width, ly + layer.Height), Map(toScreen, lx, ly + layer.Height)];
             if (Homography(corners, layer.Width, layer.Height) is not { } forward || Invert(forward) is not { } inverse) return null;
             return new AnimQuad { Object = g, Image = layer, Corners = corners, Depth = members.Min(q => q.Depth), Opacity = 1, Inverse = inverse };
         }
