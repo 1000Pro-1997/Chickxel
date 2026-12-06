@@ -1622,9 +1622,25 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
         var docs = new DockPanel { Children = { docTools, _docList } };
 
         var host = new Border { Child = _browser };
-        var files = new ToggleButton { Content = Ui.IconLabel(VectorIcon.FolderOpen, UiStrings.Anim_ImportFiles), IsChecked = true, Focusable = false };
-        var animations = new ToggleButton { Content = Ui.IconLabel(VectorIcon.Film, UiStrings.Anim_ImportAnimations), Focusable = false }.Tip(UiStrings.Anim_ImportAnimationsTip);
-        var opened = new ToggleButton { Content = Ui.IconLabel(VectorIcon.Image, UiStrings.Anim_ImportDocuments), Focusable = false };
+        // 단추 글자는 칸이 좁으면 줄임표로 잘림(마우스를 올리면 풍선에 이름)
+        static ToggleButton HeadButton(VectorIcon icon, string text, string? tip)
+        {
+            var label = new TextBlock { Text = text, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(5, 0, 0, 0) };
+            var glyph = Ui.Icon(icon, 13);
+            DockPanel.SetDock(glyph, Dock.Left);
+            return new ToggleButton
+            {
+                Content = new DockPanel { Children = { glyph, label } },
+                Focusable = false,
+                HorizontalAlignment = HorizontalAlignment.Stretch,
+                HorizontalContentAlignment = HorizontalAlignment.Left,
+                MinWidth = 0,
+            }.Tip(tip is null ? text : text + " — " + tip);
+        }
+        var files = HeadButton(VectorIcon.FolderOpen, UiStrings.Anim_ImportFiles, null);
+        files.IsChecked = true;
+        var animations = HeadButton(VectorIcon.Film, UiStrings.Anim_ImportAnimations, UiStrings.Anim_ImportAnimationsTip);
+        var opened = HeadButton(VectorIcon.Image, UiStrings.Anim_ImportDocuments, null);
         // 0 = 파일, 1 = 애니메이션 파일만(같은 파일 브라우저), 2 = 열린 문서
         void Show(int mode)
         {
@@ -1638,11 +1654,11 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
         files.Click += (_, _) => Show(0);
         animations.Click += (_, _) => Show(1);
         opened.Click += (_, _) => Show(2);
-        // 칸이 좁으면 다음 줄로(단추 셋 + 정보박스)
-        var head = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(4, 4, 4, 2) };
+        // 늘 한 줄(단추 셋 + 정보박스): 좁으면 넓은 단추부터 줄어 글자가 잘림
+        var head = new ShrinkRow { Margin = new Thickness(4, 4, 4, 2) };
         foreach (var c in new Control[] { files, animations, opened, Ui.InfoBadge(UiStrings.Anim_ImportInfo) })
         {
-            c.Margin = new Thickness(0, 0, 4, 2);
+            c.Margin = new Thickness(0, 0, 0, 2);
             c.VerticalAlignment = VerticalAlignment.Center;
             head.Children.Add(c);
         }
