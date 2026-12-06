@@ -525,6 +525,26 @@ UiStrings.Anim_ImportAnimationsTip,"Yalnızca animasyon dosyalarını (.chickxel
 UiStrings.Anim_AllKeysRow,Tümü,All
 UiStrings.Anim_Untitled,"Yeni animasyon","New animation"
 UiStrings.Anim_NewTab,"Yeni animasyon (yeni sekme)","New animation (new tab)"
+UiStrings.AnimFx_PaneTip,"Animasyon efektleri (zaman çizelgesindeki veya sahnedeki bir nesneye sürükleyin)","Animation effects (drag onto an object in the timeline or on the stage)"
+UiStrings.AnimFx_Title,"Animasyon efektleri","Animation effects"
+UiStrings.AnimFx_Info,"Hareketten doğan efektler. Listeden bir efekti zaman çizelgesindeki bir nesne satırına (bıraktığınız kareden başlar) veya sahnedeki bir nesneye (geçerli kareden başlar) sürükleyin. Çift tıklama onu seçili nesneye geçerli karede ekler. Taşımak için zaman çizelgesindeki efekt çubuğunu, uzatmak için uçlarını sürükleyin. Her animasyon kendi efektlerini tutar.","Effects that come from movement. Drag an effect from the list onto an object row in the timeline (it starts at the frame you drop on) or onto an object on the stage (it starts at the current frame). Double-click adds it to the selected object at the current frame. Drag the effect bar in the timeline to move it, or drag its ends to lengthen it. Each animation keeps its own effects."
+UiStrings.AnimFx_Slash,"Kesme izi","Slash trail"
+UiStrings.AnimFx_SlashTip,"Silahın geçtiği yerde hilal biçiminde bir şerit bırakır","Leaves a crescent band where the weapon swept"
+UiStrings.AnimFx_SlashInfo,"Pivottan en uzak pikseli silah ucu sayar ve ucun ile iç bir noktanın geçtiği yeri resim piksel ızgarasında boyar. En yeni kısım kenar rengini alır; eski kısımlar incelip kaybolur. Kılıç gibi pivotu sapta olan bir nesneye ekleyin.","Takes the pixel farthest from the pivot as the weapon tip and paints where the tip and an inner point swept, on the picture-pixel grid. The newest part gets the edge color; older parts thin out and fade. Put it on an object whose pivot is at the handle, like a sword."
+UiStrings.AnimFx_Group,Efekt,Effect
+UiStrings.AnimFx_Enabled,Açık,On
+UiStrings.AnimFx_Frames,Kareler,Frames
+UiStrings.AnimFx_Color,Renk,Color
+UiStrings.AnimFx_Edge,"Kenar rengi","Edge color"
+UiStrings.AnimFx_Trail,"İz uzunluğu","Trail length"
+UiStrings.AnimFx_TrailTip,"İzin ne kadar kaldığı (kare)","How long the trail stays (frames)"
+UiStrings.AnimFx_Inner,"Şerit başlangıcı","Band start"
+UiStrings.AnimFx_InnerTip,"Şeridin pivot ile silah ucu arasında nereden başladığı (%) — yüksek değer yalnızca uca yakın ince bir şerit çizer","Where the band starts between the pivot and the weapon tip (%) — higher draws only a thin band near the tip"
+UiStrings.AnimFx_Dither,"Eski kısmı seyrekleştir","Dither the old part"
+UiStrings.AnimFx_DitherTip,"İzin eski kısmını bir piksel atlayarak çizer, böylece kaybolur","Draws the older part of the trail on every other pixel so it fades out"
+UiStrings.AnimFx_Front,"Nesnenin önünde","In front of the object"
+UiStrings.AnimFx_FrontTip,"İzi nesnenin resminin önüne çizer (kapalı: bıçağın arkasına)","Draws the trail in front of the object's picture (off: behind the blade)"
+UiStrings.AnimFx_Remove,"Efekti sil","Delete effect"
 UiStrings.Anim_Rename,Yeniden adlandır,Rename
 UiStrings.Anim_Save,Kaydet…,Save…
 UiStrings.Anim_SaveAs,Farklı kaydet…,Save as…

@@ -3903,6 +3903,26 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="Anim_AllKeysRow" xml:space="preserve"><value>All</value></data>
   <data name="Anim_Untitled" xml:space="preserve"><value>New animation</value></data>
   <data name="Anim_NewTab" xml:space="preserve"><value>New animation (new tab)</value></data>
+  <data name="AnimFx_PaneTip" xml:space="preserve"><value>Animation effects (drag onto an object in the timeline or on the stage)</value></data>
+  <data name="AnimFx_Title" xml:space="preserve"><value>Animation effects</value></data>
+  <data name="AnimFx_Info" xml:space="preserve"><value>Effects that come from movement. Drag an effect from the list onto an object row in the timeline (it starts at the frame you drop on) or onto an object on the stage (it starts at the current frame). Double-click adds it to the selected object at the current frame. Drag the effect bar in the timeline to move it, or drag its ends to lengthen it. Each animation keeps its own effects.</value></data>
+  <data name="AnimFx_Slash" xml:space="preserve"><value>Slash trail</value></data>
+  <data name="AnimFx_SlashTip" xml:space="preserve"><value>Leaves a crescent band where the weapon swept</value></data>
+  <data name="AnimFx_SlashInfo" xml:space="preserve"><value>Takes the pixel farthest from the pivot as the weapon tip and paints where the tip and an inner point swept, on the picture-pixel grid. The newest part gets the edge color; older parts thin out and fade. Put it on an object whose pivot is at the handle, like a sword.</value></data>
+  <data name="AnimFx_Group" xml:space="preserve"><value>Effect</value></data>
+  <data name="AnimFx_Enabled" xml:space="preserve"><value>On</value></data>
+  <data name="AnimFx_Frames" xml:space="preserve"><value>Frames</value></data>
+  <data name="AnimFx_Color" xml:space="preserve"><value>Color</value></data>
+  <data name="AnimFx_Edge" xml:space="preserve"><value>Edge color</value></data>
+  <data name="AnimFx_Trail" xml:space="preserve"><value>Trail length</value></data>
+  <data name="AnimFx_TrailTip" xml:space="preserve"><value>How long the trail stays (frames)</value></data>
+  <data name="AnimFx_Inner" xml:space="preserve"><value>Band start</value></data>
+  <data name="AnimFx_InnerTip" xml:space="preserve"><value>Where the band starts between the pivot and the weapon tip (%) — higher draws only a thin band near the tip</value></data>
+  <data name="AnimFx_Dither" xml:space="preserve"><value>Dither the old part</value></data>
+  <data name="AnimFx_DitherTip" xml:space="preserve"><value>Draws the older part of the trail on every other pixel so it fades out</value></data>
+  <data name="AnimFx_Front" xml:space="preserve"><value>In front of the object</value></data>
+  <data name="AnimFx_FrontTip" xml:space="preserve"><value>Draws the trail in front of the object's picture (off: behind the blade)</value></data>
+  <data name="AnimFx_Remove" xml:space="preserve"><value>Delete effect</value></data>
   <data name="Anim_Rename" xml:space="preserve"><value>Rename</value></data>
   <data name="Anim_Unparent" xml:space="preserve"><value>Unparent</value></data>
   <data name="Anim_Visible" xml:space="preserve"><value>Visible</value></data>

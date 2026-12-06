@@ -529,6 +529,26 @@ UiStrings.Anim_ImportAnimationsTip,"Mostra apenas arquivos de animação (.chick
 UiStrings.Anim_AllKeysRow,Tudo,All
 UiStrings.Anim_Untitled,"Nova animação","New animation"
 UiStrings.Anim_NewTab,"Nova animação (nova aba)","New animation (new tab)"
+UiStrings.AnimFx_PaneTip,"Efeitos de animação (arraste para um objeto na linha do tempo ou no palco)","Animation effects (drag onto an object in the timeline or on the stage)"
+UiStrings.AnimFx_Title,"Efeitos de animação","Animation effects"
+UiStrings.AnimFx_Info,"Efeitos que surgem do movimento. Arraste um efeito da lista para a linha de um objeto na linha do tempo (começa no quadro onde você soltar) ou para um objeto no palco (começa no quadro atual). Clique duas vezes para adicioná-lo ao objeto selecionado no quadro atual. Arraste a barra do efeito na linha do tempo para movê-la ou as pontas para alongá-la. Cada animação guarda os próprios efeitos.","Effects that come from movement. Drag an effect from the list onto an object row in the timeline (it starts at the frame you drop on) or onto an object on the stage (it starts at the current frame). Double-click adds it to the selected object at the current frame. Drag the effect bar in the timeline to move it, or drag its ends to lengthen it. Each animation keeps its own effects."
+UiStrings.AnimFx_Slash,"Rastro de corte","Slash trail"
+UiStrings.AnimFx_SlashTip,"Deixa uma faixa em meia-lua por onde a arma passou","Leaves a crescent band where the weapon swept"
+UiStrings.AnimFx_SlashInfo,"Considera o pixel mais distante do pivô como a ponta da arma e pinta, na grade de pixels da imagem, por onde a ponta e um ponto interno passaram. A parte mais recente usa a cor da borda; as mais antigas afinam e somem. Use em um objeto com o pivô no cabo, como uma espada.","Takes the pixel farthest from the pivot as the weapon tip and paints where the tip and an inner point swept, on the picture-pixel grid. The newest part gets the edge color; older parts thin out and fade. Put it on an object whose pivot is at the handle, like a sword."
+UiStrings.AnimFx_Group,Efeito,Effect
+UiStrings.AnimFx_Enabled,Ativado,On
+UiStrings.AnimFx_Frames,Quadros,Frames
+UiStrings.AnimFx_Color,Cor,Color
+UiStrings.AnimFx_Edge,"Cor da borda","Edge color"
+UiStrings.AnimFx_Trail,"Duração do rastro","Trail length"
+UiStrings.AnimFx_TrailTip,"Quanto tempo o rastro fica (quadros)","How long the trail stays (frames)"
+UiStrings.AnimFx_Inner,"Início da faixa","Band start"
+UiStrings.AnimFx_InnerTip,"Onde a faixa começa entre o pivô e a ponta da arma (%) — mais alto desenha só uma faixa fina perto da ponta","Where the band starts between the pivot and the weapon tip (%) — higher draws only a thin band near the tip"
+UiStrings.AnimFx_Dither,"Pontilhar a parte antiga","Dither the old part"
+UiStrings.AnimFx_DitherTip,"Desenha a parte mais antiga do rastro em pixels alternados para que ela suma","Draws the older part of the trail on every other pixel so it fades out"
+UiStrings.AnimFx_Front,"Na frente do objeto","In front of the object"
+UiStrings.AnimFx_FrontTip,"Desenha o rastro na frente da imagem do objeto (desligado: atrás da lâmina)","Draws the trail in front of the object's picture (off: behind the blade)"
+UiStrings.AnimFx_Remove,"Excluir efeito","Delete effect"
 UiStrings.Anim_Rename,Renomear,Rename
 UiStrings.Anim_Save,Salvar…,Save…
 UiStrings.Anim_SaveAs,Salvar como…,Save as…

@@ -530,4 +530,49 @@ public class AnimSceneTests
         Assert.Equal(Outline(still), Outline(turned));
         Assert.Equal(still.Pixels.Count(c => c.A > 0), turned.Pixels.Count(c => c.A > 0));
     }
+
+    [Fact]
+    public void SlashEffect_PaintsWhereTheBladeSwept_FadesAfterItsEnd_AndRoundTrips()
+    {
+        // 칼: 피벗(손잡이)이 왼쪽 끝, 오른쪽으로 10픽셀 — 0 → 4 프레임에 90° 휘두름
+        var blade = new PixelImage(10, 1);
+        blade.Clear(Red);
+        var sword = new AnimObject { Name = "Sword", PivotX = 0, PivotY = 0.5f };
+        sword.Frames.Add(blade);
+        sword.Set(AnimProperty.RotationZ, 0, 0);
+        sword.Set(AnimProperty.RotationZ, 90, 4);
+        var scene = new AnimScene { Perspective = false };
+        scene.Objects.Add(sword);
+        var fx = new AnimEffect { ObjectId = sword.Id, From = 0, To = 4, Trail = 3, Dither = false, Color = Blue, Edge = Color32.White };
+        scene.Action.Effects.Add(fx);
+        var view = new AnimView(1, 20, 20);
+        PixelImage Render(double frame)
+        {
+            var image = new PixelImage(40, 40);
+            AnimRenderer.Render(scene, frame, image, view, snap: true);
+            return image;
+        }
+        // 휘두르는 중: 칼날 뒤(지나온 쪽)에 궤적 — 새것 쪽은 가장자리 색, 오래된 쪽은 띠 색
+        var mid = Render(2);
+        Assert.Contains(Color32.White, mid.Pixels);
+        Assert.Contains(Blue, mid.Pixels);
+        // 칼날은 그대로 앞에 보임(궤적은 뒤)
+        fx.Enabled = false;
+        Assert.Equal(Render(2).Pixels.Count(c => c == Red), mid.Pixels.Count(c => c == Red));
+        fx.Enabled = true;
+        // 끝 프레임 뒤 궤적 길이만큼 지나면 사라짐, 길이는 궤적이 사라질 때까지
+        Assert.Equal(8, scene.Length);
+        Assert.DoesNotContain(Blue, Render(7.5).Pixels);
+        var path = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N") + AnimSceneFile.Extension);
+        try
+        {
+            AnimSceneFile.Save(scene, path);
+            var back = AnimSceneFile.Load(path).Action.Effects.Single();
+            Assert.Equal((fx.Id, sword.Id, 0, 4, 3f, false, Blue, Color32.White), (back.Id, back.ObjectId, back.From, back.To, back.Trail, back.Dither, back.Color, back.Edge));
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
 }

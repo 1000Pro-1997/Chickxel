@@ -343,15 +343,18 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
             ("", _exportSmooth),
             ("", _exportInfo),
             ("", export)));
-        var inspector = new StackPanel { Spacing = 2, Margin = new Thickness(6, 4, 8, 4), Children = { _objectPanel, sceneBox, exportBox } };
+        BuildEffectInspector(Rows);
+        var inspector = new StackPanel { Spacing = 2, Margin = new Thickness(6, 4, 8, 4), Children = { _effectPanel, _objectPanel, sceneBox, exportBox } };
         Grid.SetIsSharedSizeScope(inspector, true);
         var right = new ScrollViewer { Content = inspector, Background = AppTheme.PanelBrush, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
 
         var (inner, _, _) = MakeColumnSplit(center, right, fixedFirst: false, 330);
         var (objectsAndStage, _, _) = MakeColumnSplit(left, inner, fixedFirst: true, 270);
-        var importPane = BuildImportPane();
-        var (columns, importColumn, importSplitter) = MakeColumnSplit(importPane, objectsAndStage, fixedFirst: true, 250);
-        _importFold = new EditorLayout.Fold(importColumn, columns, importPane, importSplitter) { Saved = 250 };
+        // 왼쪽 끝 칸: 가져오기 칸(파일 단추) 또는 효과 칸(효과 단추) — 같은 자리에 바꿔 보임
+        _importPane = BuildImportPane();
+        _leftHost.Child = _importPane;
+        var (columns, importColumn, importSplitter) = MakeColumnSplit(_leftHost, objectsAndStage, fixedFirst: true, 250);
+        _importFold = new EditorLayout.Fold(importColumn, columns, _leftHost, importSplitter) { Saved = 250 };
         if (!App.Settings.AnimFilesVisible) SetFilesShown(false, animate: false);
         var root = (DockPanel)Content!;
         root.Children.Remove((Control)Body.Parent!);
@@ -383,6 +386,12 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
         AddRootHandler(DragDrop.DragOverEvent, (_, e) =>
         {
             e.Handled = true;
+            // 효과 칸에서 끈 효과: 타임라인 오브젝트 줄이나 무대 오브젝트에
+            if (_dragEffect is not null)
+            {
+                e.DragEffects = EffectDragOver(e) ? DragDropEffects.Copy : DragDropEffects.None;
+                return;
+            }
             // 열린 문서 목록에서 끈 문서
             if (_dragDoc is { } doc)
             {
@@ -394,11 +403,20 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
             e.DragEffects = files.Count > 0 ? DragDropEffects.Copy : DragDropEffects.None;
             ShowDropPreview(files, StagePoint(e));
         });
-        AddRootHandler(DragDrop.DragLeaveEvent, (_, _) => ClearDropPreview());
+        AddRootHandler(DragDrop.DragLeaveEvent, (_, _) =>
+        {
+            ClearDropPreview();
+            _timeline.ShowEffectDrop(null);
+        });
         AddRootHandler(DragDrop.DropEvent, (_, e) =>
         {
             e.Handled = true;
             ClearDropPreview();
+            if (_dragEffect is { } kind)
+            {
+                EffectDrop(e, kind);
+                return;
+            }
             // 무대에 놓으면 놓은 자리에, 다른 곳이면 무대 가운데
             var at = StagePoint(e) is { } p ? _stage.ScenePoint(p) : (Vector?)null;
             if (_dragDoc is { } doc)
@@ -529,10 +547,45 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
         IsChecked = true,
     };
 
+    /// <summary>왼쪽 끝 칸 자리와 그 안에 보이는 것(가져오기 칸 또는 효과 칸).</summary>
+    private readonly Border _leftHost = new();
+    private Control? _importPane, _effectsPane;
+    private bool _effectsShown;
+
+    /// <summary>도구 막대 효과 단추: 왼쪽 끝 칸에 애니메이션 효과 목록.</summary>
+    private readonly ToggleButton _effectsButton = new()
+    {
+        Content = Ui.Icon(VectorIcon.Sparkles, 26),
+        Width = Icons.Size + 4,
+        Height = Icons.Size + 4,
+        Padding = new Thickness(2),
+        Margin = new Thickness(1),
+        MinWidth = 0,
+        MinHeight = 0,
+        HorizontalAlignment = HorizontalAlignment.Center,
+        HorizontalContentAlignment = HorizontalAlignment.Center,
+        VerticalContentAlignment = VerticalAlignment.Center,
+        Focusable = false,
+    };
+
+    /// <summary>왼쪽 끝 칸에 가져오기 칸(<paramref name="effects"/> = false) 또는 효과 칸을 연다. 이미 그것을 보고 있으면 접는다.</summary>
+    private void ToggleLeftPane(bool effects)
+    {
+        if (_importFold is { Shown: true } && _effectsShown == effects)
+        {
+            SetFilesShown(false, animate: true);
+            return;
+        }
+        _effectsShown = effects;
+        _leftHost.Child = effects ? _effectsPane ??= BuildEffectsPane() : _importPane;
+        SetFilesShown(true, animate: true);
+    }
+
     private void SetFilesShown(bool shown, bool animate)
     {
         _importFold?.Set(shown, animate);
-        _filesButton.IsChecked = shown;
+        _filesButton.IsChecked = shown && !_effectsShown;
+        _effectsButton.IsChecked = shown && _effectsShown;
         if (App.Settings.AnimFilesVisible == shown) return;
         App.Settings.AnimFilesVisible = shown;
         App.Settings.Save();
@@ -542,8 +595,11 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
     {
         var stack = new StackPanel { Orientation = Orientation.Vertical, Spacing = 1 };
         _filesButton.Tip(Localization.MainStrings.Ui_241);
-        _filesButton.Click += (_, _) => SetFilesShown(_importFold is { Shown: false }, animate: true);
+        _filesButton.Click += (_, _) => ToggleLeftPane(effects: false);
         stack.Children.Add(_filesButton);
+        _effectsButton.Tip(UiStrings.AnimFx_PaneTip);
+        _effectsButton.Click += (_, _) => ToggleLeftPane(effects: true);
+        stack.Children.Add(_effectsButton);
         stack.Children.Add(new Border { Height = 1, Margin = new Thickness(4, 3), Background = AppTheme.BorderBrush });
         foreach (var (tool, icon, tip) in new[]
                  {
@@ -1053,6 +1109,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
         if (primary is not null) _selection.Add(primary.Id);
         _selectedId = primary?.Id;
         SelectedKeys.RemoveWhere(k => k.ObjectId != _selectedId);
+        if (SelectedEffect is { } fx && fx.ObjectId != _selectedId) _selectedEffectId = null;
         RefreshList();
         RefreshInspector();
         _stage.InvalidateVisual();
@@ -1814,6 +1871,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
         _syncing = true;
         try
         {
+            RefreshEffectInspector();
             var o = Selected;
             _objectPanel.IsVisible = o is not null;
             if (o is not null)
@@ -2130,6 +2188,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
                 break;
             case Key.Delete or Key.Back when !cmd:
                 if (SelectedKeys.Count > 0) DeleteSelectedKeys();
+                else if (SelectedEffect is { } fx) DeleteEffect(fx);
                 else RemoveSelected();
                 break;
             default: return;

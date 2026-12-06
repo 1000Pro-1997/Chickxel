@@ -442,10 +442,14 @@ public sealed class AnimAction
     /// <summary>고르지 않은 동안의 키(오브젝트 id → 속성 → 트랙). 고른 애니메이션이면 null.</summary>
     internal Dictionary<string, Dictionary<AnimProperty, AnimTrack>>? Stored { get; set; } = new();
 
+    /// <summary>이 애니메이션의 효과(오브젝트마다 프레임 범위 — 고르지 않은 애니메이션도 여기 그대로).</summary>
+    public List<AnimEffect> Effects { get; init; } = [];
+
     public AnimAction Clone() => new()
     {
         Name = Name,
         Loop = Loop,
+        Effects = [.. Effects.Select(e => e.Clone())],
         Stored = Stored?.ToDictionary(o => o.Key, o => o.Value.ToDictionary(t => t.Key, t => t.Value.Clone())),
     };
 }
@@ -473,6 +477,9 @@ public sealed class AnimScene
                     // 그림 애니메이션은 마지막 키가 고른 것을 한 번 다 틀 때까지
                     last = Math.Max(last, p == AnimProperty.Clip ? end.Frame + o.ClipFrames(end.Clip ?? AnimClip.Default, Fps) - 1 : end.Frame);
                 }
+            // 효과는 끝 프레임 뒤 궤적이 사라질 때까지
+            foreach (var e in Action.Effects)
+                if (e.Enabled && Find(e.ObjectId) is not null) last = Math.Max(last, e.To + (int)Math.Ceiling(e.Trail));
             if (last >= 0) return last + 1;
             int cycle = 1;
             foreach (var o in Objects)

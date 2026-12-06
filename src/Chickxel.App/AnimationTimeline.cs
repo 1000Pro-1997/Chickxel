@@ -69,7 +69,7 @@ internal sealed class AnimationTimeline : Control
     /// <summary>그래프 세로 범위(값 — 그릴 때마다 곡선에 맞춤, 키를 끄는 동안은 그대로).</summary>
     private (double Min, double Max) _range = (0, 1);
 
-    private enum Drag { None, Scrub, Key, GraphKey, Box }
+    private enum Drag { None, Scrub, Key, GraphKey, Box, Effect }
     private Drag _drag;
     /// <summary>끌기 시작한 점과 누른 키 프레임.</summary>
     private Avalonia.Point _dragStart;
@@ -82,6 +82,18 @@ internal sealed class AnimationTimeline : Control
     /// <summary>끌어 고르는 네모(아직 끌지 않았으면 null)와 끌기 전에 골라 둔 키(더하기로 시작했을 때만).</summary>
     private Rect? _box;
     private HashSet<KeyRef> _boxBase = [];
+    /// <summary>효과 줄(줄 번호 → 그 효과 — 그 줄의 <c>_rows</c> 칸은 주인 오브젝트).</summary>
+    private readonly Dictionary<int, AnimEffect> _effectRows = new();
+    /// <summary>끄는 효과 띠: 효과, 잡은 곳(-1 = 왼쪽 끝, 0 = 가운데, 1 = 오른쪽 끝), 끌기 전 범위, 옮겼는지.</summary>
+    private AnimEffect? _dragFx;
+    private int _dragFxEdge;
+    private (int From, int To) _dragFxStart;
+    private bool _fxMoved;
+    /// <summary>효과 칸에서 끄는 중인 자리(놓을 줄·프레임 표시 — 없으면 null).</summary>
+    private Avalonia.Point? _fxDrop;
+    private static readonly IBrush FxBarBrush = new SolidColorBrush(Color.FromArgb(150, 150, 110, 230));
+    private static readonly IBrush FxTailBrush = new SolidColorBrush(Color.FromArgb(60, 150, 110, 230));
+    private static readonly IBrush FxDropBrush = new SolidColorBrush(Color.FromArgb(60, 150, 110, 230));
 
     public AnimationTimeline(AnimationEditor editor)
     {
@@ -125,13 +137,15 @@ internal sealed class AnimationTimeline : Control
     public void Rebuild()
     {
         _rows.Clear();
+        _effectRows.Clear();
         _depth.Clear();
         _expandable.Clear();
         var scene = _ed.Scene;
         var tree = scene.Tree();
         var keep = new HashSet<AnimObject>();
+        var effects = scene.Action.Effects;
         foreach (var (o, _) in tree)
-            if (o == _ed.Selected || o.Tracks.Values.Any(t => t.Keys.Count > 0))
+            if (o == _ed.Selected || o.Tracks.Values.Any(t => t.Keys.Count > 0) || effects.Any(e => e.ObjectId == o.Id))
                 for (var p = o; p is not null && keep.Add(p); p = scene.Find(p.ParentId)) { }
         var hidden = new HashSet<string>();
         // 맨 위 '전체' 줄: 어느 오브젝트든 키가 있는 프레임
@@ -145,7 +159,7 @@ internal sealed class AnimationTimeline : Control
                 continue;
             }
             _depth[o] = depth;
-            if (o.Tracks.Values.Any(t => t.Keys.Count > 0) || keep.Any(c => c.ParentId == o.Id)) _expandable.Add(o);
+            if (o.Tracks.Values.Any(t => t.Keys.Count > 0) || keep.Any(c => c.ParentId == o.Id) || effects.Any(e => e.ObjectId == o.Id)) _expandable.Add(o);
             _rows.Add((o, null));
             if (_ed.Collapsed.Contains(o.Id))
             {
@@ -154,6 +168,12 @@ internal sealed class AnimationTimeline : Control
             }
             foreach (var p in Enum.GetValues<AnimProperty>())
                 if (o.TrackOf(p) is not null) _rows.Add((o, p));
+            // 효과 줄(띠 — 켜진 프레임 범위)
+            foreach (var e in effects.Where(e => e.ObjectId == o.Id))
+            {
+                _effectRows[_rows.Count] = e;
+                _rows.Add((o, null));
+            }
         }
         ClampScroll();
         InvalidateVisual();
@@ -304,6 +324,11 @@ internal sealed class AnimationTimeline : Control
                 double y = RulerHeight + r * RowHeight - _scrollY;
                 if (y + RowHeight < RulerHeight || y > h) continue;
                 var (o, p) = _rows[r];
+                if (_effectRows.TryGetValue(r, out var fx))
+                {
+                    DrawEffectRow(g, fx, o, y, w, scene.Length);
+                    continue;
+                }
                 if (!GraphMode)
                 {
                     var rowRect = new Rect(0, y, w, RowHeight);
@@ -374,6 +399,14 @@ internal sealed class AnimationTimeline : Control
         {
             g.FillRectangle(BoxFill, box);
             g.DrawRectangle(null, BoxPen, box);
+        }
+        // 효과를 놓을 자리: 그 줄과 프레임 칸
+        if (_fxDrop is { } drop && EffectDropTarget(drop) is var (_, dropFrame))
+        {
+            int dr = RowAt(drop.Y);
+            double dy = RulerHeight + dr * RowHeight - _scrollY;
+            g.FillRectangle(FxDropBrush, new Rect(0, dy, w, RowHeight));
+            g.FillRectangle(FxBarBrush, new Rect(FrameX(dropFrame), dy + 2, _frameWidth, RowHeight - 4), 2);
         }
 
         // 눈금 줄
@@ -473,7 +506,7 @@ internal sealed class AnimationTimeline : Control
     private (int Row, int Frame)? KeyAt(Avalonia.Point p)
     {
         int r = RowAt(p.Y);
-        if (r < 0 || r >= _rows.Count || p.X < NameWidth) return null;
+        if (r < 0 || r >= _rows.Count || p.X < NameWidth || _effectRows.ContainsKey(r)) return null;
         var (o, prop) = _rows[r];
         foreach (int f in KeyFrames(o, prop))
             if (Math.Abs(KeyX(f) - p.X) <= Math.Max(Hit, _frameWidth / 2)) return (r, f);
@@ -535,6 +568,12 @@ internal sealed class AnimationTimeline : Control
         }
         if (r < 0 || r >= _rows.Count) return;
         var (o, prop) = _rows[r];
+        if (_effectRows.TryGetValue(r, out var effect))
+        {
+            e.Handled = true;
+            EffectPressed(e, effect, p, left, right);
+            return;
+        }
         if (p.X < NameWidth)
         {
             e.Handled = true;
@@ -708,7 +747,7 @@ internal sealed class AnimationTimeline : Control
         for (int r = 0; r < _rows.Count; r++)
         {
             double cy = RulerHeight + r * RowHeight - _scrollY + RowHeight / 2;
-            if (cy < box.Top || cy > box.Bottom) continue;
+            if (cy < box.Top || cy > box.Bottom || _effectRows.ContainsKey(r)) continue;
             var (o, prop) = _rows[r];
             foreach (int f in KeyFrames(o, prop))
             {
@@ -759,6 +798,23 @@ internal sealed class AnimationTimeline : Control
             _ed.SetFrame(Math.Max(0, GraphMode && p.Y >= RulerHeight ? (int)Math.Round(TimeAt(p.X)) : FrameAt(p.X)));
             return;
         }
+        if (_drag == Drag.Effect && _dragFx is { } fx)
+        {
+            int d = (int)Math.Round((p.X - _dragStart.X) / _frameWidth);
+            var (from, to) = _dragFxStart;
+            int length = to - from;
+            (from, to) = _dragFxEdge switch
+            {
+                < 0 => (Math.Min(from + d, to), to),
+                > 0 => (from, Math.Max(from, to + d)),
+                _ => (Math.Max(0, from + d), Math.Max(0, from + d) + length),
+            };
+            if (from == fx.From && to == fx.To) return;
+            _ed.PlaceEffect(fx, from, to, pushUndo: !_fxMoved);
+            _fxMoved = true;
+            InvalidateVisual();
+            return;
+        }
         if (_drag == Drag.Box)
         {
             if (_box is null && Math.Abs(p.X - _dragStart.X) + Math.Abs(p.Y - _dragStart.Y) < 4) return;
@@ -797,6 +853,12 @@ internal sealed class AnimationTimeline : Control
     {
         base.OnPointerReleased(e);
         bool graph = _drag == Drag.GraphKey;
+        if (_drag == Drag.Effect)
+        {
+            // 끌지 않고 뗐으면 누른 프레임으로
+            if (!_fxMoved) _ed.SetFrame(Math.Max(0, FrameAt(_dragStart.X)));
+            _dragFx = null;
+        }
         if (_drag == Drag.Box)
         {
             // 끌지 않고 뗐으면 누른 프레임으로
@@ -834,6 +896,76 @@ internal sealed class AnimationTimeline : Control
     {
         base.OnSizeChanged(e);
         ClampScroll();
+    }
+
+    /// <summary>효과 줄: 이름 칸(효과 이름), 켜진 프레임 띠와 그 뒤 궤적이 사라지는 꼬리(옅게), 고른 효과는 테두리.</summary>
+    private void DrawEffectRow(DrawingContext g, AnimEffect fx, AnimObject o, double y, double w, int length)
+    {
+        bool selected = _ed.SelectedEffect?.Id == fx.Id;
+        if (!GraphMode)
+        {
+            if (selected) g.FillRectangle(SelectedRow, new Rect(0, y, w, RowHeight));
+            double end = FrameX(length);
+            if (end < w) g.FillRectangle(PastEnd, new Rect(Math.Max(NameWidth, end), y, w - Math.Max(NameWidth, end), RowHeight));
+            using (g.PushClip(new Rect(NameWidth, y, Math.Max(0, w - NameWidth), RowHeight)))
+            {
+                double x0 = FrameX(fx.From), x1 = FrameX(fx.To + 1), tail = x1 + fx.Trail * _frameWidth;
+                g.FillRectangle(FxTailBrush, new Rect(x1, y + 5, Math.Max(0, tail - x1), RowHeight - 10), 2);
+                var bar = new Rect(x0 + 1, y + 3, Math.Max(2, x1 - x0 - 2), RowHeight - 6);
+                g.FillRectangle(fx.Enabled ? FxBarBrush : FxTailBrush, bar, 3);
+                if (selected) g.DrawRectangle(null, new Pen(SelectedKeyBrush, 1.5), bar, 3, 3);
+                AppTheme.DrawTextIn(g, AnimationEditor.EffectName(fx.Kind), new Rect(x0 + 6, y, Math.Max(1, bar.Width - 8), RowHeight), AppTheme.TextBrush, 10);
+            }
+        }
+        g.FillRectangle(AppTheme.PanelBrush, new Rect(0, y, NameWidth, RowHeight));
+        if (selected) g.FillRectangle(SelectedRow, new Rect(0, y, NameWidth, RowHeight));
+        double indent = Math.Min(6, _depth.GetValueOrDefault(o)) * 10;
+        VectorIcons.Draw(g, VectorIcon.Sparkles, new Rect(22 + indent, y + 4, 12, 12), 12, AppTheme.DimTextBrush, 1.5);
+        AppTheme.DrawTextIn(g, AnimationEditor.EffectName(fx.Kind), new Rect(38 + indent, y, Math.Max(1, NameWidth - 42 - indent), RowHeight), AppTheme.TextBrush, 11);
+    }
+
+    /// <summary>효과 줄을 누름: 이름 칸 = 고르기(우클릭 = 메뉴), 띠 = 고르고 끌어 옮기기(끝을 잡으면 늘이기), 빈 곳 = 그 프레임으로.</summary>
+    private void EffectPressed(PointerPressedEventArgs e, AnimEffect fx, Avalonia.Point p, bool left, bool right)
+    {
+        _ed.SelectEffect(fx);
+        if (right)
+        {
+            var delete = new MenuItem { Header = UiStrings.AnimFx_Remove, Icon = Ui.Icon(VectorIcon.Trash, 14) };
+            delete.Click += (_, _) => _ed.DeleteEffect(fx);
+            PopupMenus.Show(this, new object[] { delete });
+            return;
+        }
+        if (!left || p.X < NameWidth || GraphMode) return;
+        double x0 = FrameX(fx.From), x1 = FrameX(fx.To + 1);
+        const double EdgeGrip = 5;
+        if (p.X < x0 - EdgeGrip || p.X > x1 + EdgeGrip)
+        {
+            _ed.SetFrame(Math.Max(0, FrameAt(p.X)));
+            return;
+        }
+        _dragFx = fx;
+        _dragFxEdge = Math.Abs(p.X - x0) <= EdgeGrip ? -1 : Math.Abs(p.X - x1) <= EdgeGrip ? 1 : 0;
+        _dragFxStart = (fx.From, fx.To);
+        _fxMoved = false;
+        _drag = Drag.Effect;
+        _dragStart = p;
+        e.Pointer.Capture(this);
+    }
+
+    /// <summary>효과를 놓을 오브젝트와 프레임(점이 오브젝트·값·효과 줄 위면 그 오브젝트, 이름 칸이면 지금 프레임). 없으면 null.</summary>
+    internal (AnimObject Object, int Frame)? EffectDropTarget(Avalonia.Point p)
+    {
+        int r = RowAt(p.Y);
+        if (r < 0 || r >= _rows.Count || _rows[r].Object == AllRow) return null;
+        return (_rows[r].Object, p.X >= NameWidth ? Math.Max(0, FrameAt(p.X)) : _ed.Frame);
+    }
+
+    /// <summary>효과 칸에서 끄는 자리 표시(null = 지움).</summary>
+    internal void ShowEffectDrop(Avalonia.Point? p)
+    {
+        if (_fxDrop == p) return;
+        _fxDrop = p;
+        InvalidateVisual();
     }
 
     /// <summary>키 우클릭: 고른 키들의 모양(대표 그래프 — 곡선 그림과 이름)과 지우기.</summary>

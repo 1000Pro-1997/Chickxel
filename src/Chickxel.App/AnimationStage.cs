@@ -120,6 +120,7 @@ internal sealed class AnimationStage : Control
         {
             foreach (var quad in _quads)
             {
+                if (quad.IsEffect) continue;
                 if (quad.Object == sel) DrawQuad(g, quad, SelectPen);
                 else if (IsDescendant(scene, quad.Object, sel)) DrawQuad(g, quad, ChildPen);
             }
@@ -234,6 +235,9 @@ internal sealed class AnimationStage : Control
         g.DrawLine(AxisXPen, new Avalonia.Point(0, oy), new Avalonia.Point(w, oy));
         g.DrawLine(AxisYPen, new Avalonia.Point(ox, 0), new Avalonia.Point(ox, h));
     }
+
+    /// <summary>화면 점에 맨 앞으로 보이는 오브젝트(마지막으로 그린 모습 기준 — 효과는 빼고, 없으면 null).</summary>
+    public AnimObject? ObjectAt(Avalonia.Point p) => AnimRenderer.HitTest(_quads, p.X, p.Y);
 
     /// <summary>화면 점의 장면 좌표(z = 0 평면 — 원근이어도 z = 0이면 그대로).</summary>
     public Vector ScenePoint(Avalonia.Point p)

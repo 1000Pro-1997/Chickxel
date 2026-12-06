@@ -86,6 +86,7 @@ public static class AnimSceneFile
                     ? new JsonObject(stored.Where(o => scene.Find(o.Key) is not null)
                         .Select(o => KeyValuePair.Create(o.Key, (JsonNode?)TracksJson(o.Value))))
                     : null,
+                ["effects"] = a.Effects.Count == 0 ? null : new JsonArray([.. a.Effects.Where(e => scene.Find(e.ObjectId) is not null).Select(e => (JsonNode)EffectJson(e))]),
             })]),
             ["exports"] = scene.Exports.Count == 0 ? null : new JsonArray([.. scene.Exports.Select(e => (JsonNode)new JsonObject
             {
@@ -96,6 +97,39 @@ public static class AnimSceneFile
                 ["onSave"] = e.OnSave,
             })]),
         };
+    }
+
+    private static JsonObject EffectJson(AnimEffect e) => new()
+    {
+        ["id"] = e.Id,
+        ["object"] = e.ObjectId,
+        ["kind"] = e.Kind.ToString(),
+        ["from"] = e.From,
+        ["to"] = e.To,
+        ["enabled"] = e.Enabled ? null : false,
+        ["color"] = e.Color.ToHex(),
+        ["edge"] = e.Edge.ToHex(),
+        ["trail"] = e.Trail,
+        ["inner"] = e.Inner,
+        ["dither"] = e.Dither,
+        ["front"] = e.Front ? true : null,
+    };
+
+    /// <summary>효과 한 줄(모르는 종류·오브젝트 없음은 null).</summary>
+    private static AnimEffect? ReadEffect(JsonObject n)
+    {
+        if (!Enum.TryParse<AnimEffectKind>((string?)n["kind"], out var kind) || !Enum.IsDefined(kind) || (string?)n["object"] is not { } owner) return null;
+        var e = new AnimEffect { Id = (string?)n["id"] ?? Guid.NewGuid().ToString("N")[..12], ObjectId = owner, Kind = kind };
+        e.From = Math.Max(0, (int?)n["from"] ?? 0);
+        e.To = Math.Max(e.From, (int?)n["to"] ?? e.From);
+        e.Enabled = (bool?)n["enabled"] ?? true;
+        if (Color32.TryParseHex((string?)n["color"], out var color)) e.Color = color;
+        if (Color32.TryParseHex((string?)n["edge"], out var edge)) e.Edge = edge;
+        e.Trail = Math.Clamp((float?)n["trail"] ?? e.Trail, 0.25f, 60);
+        e.Inner = Math.Clamp((int?)n["inner"] ?? e.Inner, 0, 100);
+        e.Dither = (bool?)n["dither"] ?? e.Dither;
+        e.Front = (bool?)n["front"] ?? false;
+        return e;
     }
 
     private static JsonObject TracksJson(IReadOnlyDictionary<AnimProperty, AnimTrack> source)
@@ -200,6 +234,8 @@ public static class AnimSceneFile
                 if (action.Stored is { } stored && a?["tracks"] is JsonObject byObject)
                     foreach (var (id, tracks) in byObject)
                         if (ReadTracks(tracks) is { Count: > 0 } read) stored[id] = read;
+                foreach (var node in a?["effects"]?.AsArray() ?? [])
+                    if (node is JsonObject effect && ReadEffect(effect) is { } read) action.Effects.Add(read);
                 scene.Actions.Add(action);
             }
             scene.SetActiveAction(active);
