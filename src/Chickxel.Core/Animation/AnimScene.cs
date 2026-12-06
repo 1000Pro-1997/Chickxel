@@ -361,6 +361,30 @@ public sealed class AnimObject
 }
 
 /// <summary>
+/// 장면 안의 애니메이션 하나(유니티 애니메이션 클립처럼 — 걷기·공격 같은 동작마다 하나): 이름, 게임 엔진에서 되풀이하는지, 고르지 않은 동안 맡아 둔 키.
+/// 오브젝트·계층·기본값은 모든 애니메이션이 함께 쓰고, 키(<see cref="AnimObject.Tracks"/>)만 애니메이션마다 다르다.
+/// 고른 애니메이션(<see cref="AnimScene.Action"/>)의 키는 오브젝트에 들어 있고, 나머지는 여기에 맡겨 둔다(<see cref="AnimScene.SelectAction"/>가 바꿔 넣음).
+/// </summary>
+public sealed class AnimAction
+{
+    /// <summary>이름(비면 화면에서 기본 이름으로 보임 — 예전 파일의 하나뿐인 애니메이션).</summary>
+    public string Name { get; set; } = "";
+
+    /// <summary>게임 엔진으로 내보낼 때 되풀이하는지(걷기 = 켬, 공격 = 끔).</summary>
+    public bool Loop { get; set; } = true;
+
+    /// <summary>고르지 않은 동안의 키(오브젝트 id → 속성 → 트랙). 고른 애니메이션이면 null.</summary>
+    internal Dictionary<string, Dictionary<AnimProperty, AnimTrack>>? Stored { get; set; } = new();
+
+    public AnimAction Clone() => new()
+    {
+        Name = Name,
+        Loop = Loop,
+        Stored = Stored?.ToDictionary(o => o.Key, o => o.Value.ToDictionary(t => t.Key, t => t.Value.Clone())),
+    };
+}
+
+/// <summary>
 /// 애니메이션 장면(캔버스 없음 — 끝없는 공간, 원점은 장면 가운데): 초당 프레임, 길이(프레임), 배경색, 원근(카메라 거리), 게임 엔진 단위(유닛당 픽셀),
 /// 오브젝트(계층 차례로 그림 — 깊이(z)가 다르면 깊이가 먼저).
 /// </summary>
@@ -403,6 +427,106 @@ public sealed class AnimScene
     /// <summary>그림으로 만들 때 가장자리를 부드럽게(한 픽셀을 나눠 찍어 평균). 새 장면은 끔(픽셀 그대로).</summary>
     public bool ExportSmooth { get; set; }
     public List<AnimObject> Objects { get; init; } = new();
+
+    /// <summary>애니메이션들(하나 이상 — 차례 = 목록 차례). 고른 것의 키는 오브젝트에 있다.</summary>
+    public List<AnimAction> Actions { get; init; } = [new() { Stored = null }];
+
+    private int _activeAction;
+
+    /// <summary>고른 애니메이션 번호.</summary>
+    public int ActiveAction => Math.Clamp(_activeAction, 0, Actions.Count - 1);
+
+    /// <summary>고른 애니메이션(그 키가 오브젝트에 들어 있음).</summary>
+    public AnimAction Action => Actions[ActiveAction];
+
+    /// <summary>
+    /// 애니메이션 <paramref name="index"/>를 고른다: 지금 키를 지금 애니메이션에 맡기고 그 애니메이션의 키를 오브젝트에 넣는다(맡긴 키가 없는 오브젝트는 키 없음).
+    /// </summary>
+    public void SelectAction(int index)
+    {
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual((uint)index, (uint)Actions.Count, nameof(index));
+        if (index == ActiveAction && Action.Stored is null) return;
+        Stash(Action);
+        var next = Actions[index];
+        var stored = next.Stored ?? new();
+        foreach (var o in Objects)
+        {
+            o.Tracks.Clear();
+            if (stored.TryGetValue(o.Id, out var tracks))
+                foreach (var (p, t) in tracks) o.Tracks[p] = t;
+        }
+        next.Stored = null;
+        _activeAction = index;
+    }
+
+    /// <summary>오브젝트의 키를 <paramref name="action"/>에 맡긴다(이미 맡겨 둔 애니메이션이면 그대로).</summary>
+    private void Stash(AnimAction action)
+    {
+        if (action.Stored is not null) return;
+        var stored = new Dictionary<string, Dictionary<AnimProperty, AnimTrack>>();
+        foreach (var o in Objects)
+        {
+            var tracks = o.Tracks.Where(t => t.Value.Keys.Count > 0).ToDictionary(t => t.Key, t => t.Value);
+            if (tracks.Count > 0) stored[o.Id] = tracks;
+        }
+        action.Stored = stored;
+    }
+
+    /// <summary>
+    /// 새 애니메이션을 끝에 더한다(고르지는 않음): <paramref name="copyCurrent"/>면 고른 애니메이션의 키를 복사해서, 아니면 키 없이. 더한 번호를 돌려준다.
+    /// </summary>
+    public int AddAction(string name, bool copyCurrent = false)
+    {
+        var action = new AnimAction { Name = name, Loop = copyCurrent ? Action.Loop : true };
+        if (copyCurrent)
+            foreach (var o in Objects)
+            {
+                var tracks = o.Tracks.Where(t => t.Value.Keys.Count > 0).ToDictionary(t => t.Key, t => t.Value.Clone());
+                if (tracks.Count > 0) action.Stored![o.Id] = tracks;
+            }
+        Actions.Add(action);
+        return Actions.Count - 1;
+    }
+
+    /// <summary>애니메이션을 지운다(하나뿐이면 지우지 않고 false). 고른 것을 지우면 그 앞(없으면 다음) 것을 고른다.</summary>
+    public bool RemoveAction(int index)
+    {
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual((uint)index, (uint)Actions.Count, nameof(index));
+        if (Actions.Count <= 1) return false;
+        int active = ActiveAction;
+        if (index == active)
+        {
+            SelectAction(index > 0 ? index - 1 : index + 1);
+            active = ActiveAction;
+        }
+        Actions.RemoveAt(index);
+        _activeAction = active > index ? active - 1 : active;
+        return true;
+    }
+
+    /// <summary>애니메이션 차례를 옮긴다(고른 것은 그대로 고른 채).</summary>
+    public void MoveAction(int from, int to)
+    {
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual((uint)from, (uint)Actions.Count, nameof(from));
+        to = Math.Clamp(to, 0, Actions.Count - 1);
+        if (from == to) return;
+        var active = Action;
+        var item = Actions[from];
+        Actions.RemoveAt(from);
+        Actions.Insert(to, item);
+        _activeAction = Actions.IndexOf(active);
+    }
+
+    /// <summary>애니메이션 <paramref name="index"/>를 고른 사본(그림은 나눠 씀 — 게임 엔진 내보내기에서 애니메이션마다).</summary>
+    public AnimScene WithAction(int index)
+    {
+        var copy = Clone();
+        copy.SelectAction(index);
+        return copy;
+    }
+
+    /// <summary>파일 읽기: 고른 번호를 그대로 둔다(키는 이미 오브젝트에 — 그 애니메이션의 <see cref="AnimAction.Stored"/>는 null이어야 함).</summary>
+    internal void SetActiveAction(int index) => _activeAction = Math.Clamp(index, 0, Actions.Count - 1);
 
     public AnimObject? Find(string? id) => id is null ? null : Objects.Find(o => o.Id == id);
 
@@ -636,5 +760,7 @@ public sealed class AnimScene
         ExportScale = ExportScale,
         ExportSmooth = ExportSmooth,
         Objects = [.. Objects.Select(o => o.Clone())],
+        Actions = [.. Actions.Select(a => a.Clone())],
+        _activeAction = _activeAction,
     };
 }

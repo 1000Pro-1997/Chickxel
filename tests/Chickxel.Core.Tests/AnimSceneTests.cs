@@ -181,6 +181,74 @@ public class AnimSceneTests
         }
     }
 
+    [Fact]
+    public void Animations_KeepTheirOwnKeys_ShareObjects_AndRoundTripThroughTheFile()
+    {
+        var o = Sprite(Red);
+        o.Values[AnimProperty.ScaleX] = 2;
+        var scene = new AnimScene { Objects = [o] };
+        scene.Action.Name = "Walk";
+        o.Set(AnimProperty.PositionX, 0, 0);
+        o.Set(AnimProperty.PositionX, 10, 6);
+        int attack = scene.AddAction("Attack");
+        Assert.Equal(0, scene.ActiveAction);
+
+        // 새 애니메이션: 키 없음(기본값은 같이 씀), 길이도 따로
+        scene.SelectAction(attack);
+        Assert.Null(o.TrackOf(AnimProperty.PositionX));
+        Assert.Equal(2, o.Evaluate(AnimProperty.ScaleX, 0));
+        o.Set(AnimProperty.RotationZ, 0, 0);
+        o.Set(AnimProperty.RotationZ, 90, 2);
+        scene.Action.Loop = false;
+        Assert.Equal(3, scene.Length);
+
+        // 되돌아가면 그 키 그대로
+        scene.SelectAction(0);
+        Assert.Equal(7, scene.Length);
+        Assert.Null(o.TrackOf(AnimProperty.RotationZ));
+        Assert.Equal(10, o.Evaluate(AnimProperty.PositionX, 6));
+
+        // 복제는 키 사본(고쳐도 원래 것은 그대로)
+        int copy = scene.AddAction("Walk 2", copyCurrent: true);
+        scene.SelectAction(copy);
+        o.Set(AnimProperty.PositionX, 50, 6);
+        scene.SelectAction(0);
+        Assert.Equal(10, o.Evaluate(AnimProperty.PositionX, 6));
+
+        // 실행 취소용 사본은 따로 움직임
+        var snapshot = scene.Clone();
+        scene.SelectAction(attack);
+        Assert.Equal(0, snapshot.ActiveAction);
+        Assert.Equal(10, snapshot.Objects[0].Evaluate(AnimProperty.PositionX, 6));
+
+        var path = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N") + AnimSceneFile.Extension);
+        try
+        {
+            AnimSceneFile.Save(scene, path);
+            var back = AnimSceneFile.Load(path);
+            var b = back.Objects[0];
+            Assert.Equal(["Walk", "Attack", "Walk 2"], back.Actions.Select(a => a.Name));
+            Assert.Equal((attack, false), (back.ActiveAction, back.Action.Loop));
+            Assert.Equal(90, b.Evaluate(AnimProperty.RotationZ, 2));
+            back.SelectAction(0);
+            Assert.Equal(10, b.Evaluate(AnimProperty.PositionX, 6));
+            Assert.Null(b.TrackOf(AnimProperty.RotationZ));
+            back.SelectAction(2);
+            Assert.Equal(50, b.Evaluate(AnimProperty.PositionX, 6));
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+
+        // 지우기: 고른 것을 지우면 앞 것을 고름, 하나뿐이면 지우지 않음
+        Assert.True(scene.RemoveAction(attack));
+        Assert.Equal(0, scene.ActiveAction);
+        Assert.Equal(10, o.Evaluate(AnimProperty.PositionX, 6));
+        Assert.True(scene.RemoveAction(1));
+        Assert.False(scene.RemoveAction(0));
+    }
+
     /// <summary>부모 아래 오브젝트(부모: 자리·Z 회전·크기·불투명도, 피벗 있음).</summary>
     private static (AnimScene Scene, AnimObject Child, AnimObject Parent) Family(float parentX, float parentY)
     {

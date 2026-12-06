@@ -491,6 +491,18 @@ UiStrings.Anim_PpuTip,Сколько пикселей изображения с�
 UiStrings.Anim_PrevKey,"Предыдущий ключ (,)","Previous key (,)"
 UiStrings.Anim_RefreshDocuments,Обновить список открытых документов,Refresh the open documents
 UiStrings.Anim_Remove,"Удалить (Delete — удаляет выбранный ключ, если он есть)",Delete (Delete — removes the selected key if there is one)
+UiStrings.Anim_ActionsTip,"Анимации этого файла (по одной на движение — ходьба, атака, как клипы анимации в Unity). Объекты, иерархия и базовые значения общие; различаются только ключи. При экспорте в движок каждая анимация становится клипом (в Godot — анимацией), первая в списке воспроизводится по умолчанию.","Animations in this file (one per motion such as walk or attack, like Unity animation clips). Objects, hierarchy and base values are shared; only the keys differ per animation. Engine export writes one clip per animation (an animation in Godot), and the first one in the list plays by default."
+UiStrings.Anim_ActionDefault,Анимация,Animation
+UiStrings.Anim_ActionNew,Новая анимация,New animation
+UiStrings.Anim_ActionNewTip,Новая анимация (без ключей),New animation (no keys)
+UiStrings.Anim_ActionMenuTip,Меню анимации,Animation menu
+UiStrings.Anim_ActionDuplicate,Дублировать эту анимацию,Duplicate this animation
+UiStrings.Anim_ActionLoop,Повторять в игровых движках,Loop in game engines
+UiStrings.Anim_ActionMoveUp,Выше (первая = по умолчанию в движке),Move up (first = engine default)
+UiStrings.Anim_ActionMoveDown,Ниже,Move down
+UiStrings.Anim_ActionDelete,Удалить эту анимацию,Delete this animation
+UiStrings.Anim_ActionNamePrompt,Название анимации,Animation name
+UiStrings.Anim_ActionDeleteAsk,Удалить анимацию «{0}» и все её ключи?,Delete the animation '{0}' and all its keys?
 UiStrings.Anim_Rename,Переименовать,Rename
 UiStrings.Anim_Save,Сохранить…,Save…
 UiStrings.Anim_SaveAs,Сохранить как…,Save as…

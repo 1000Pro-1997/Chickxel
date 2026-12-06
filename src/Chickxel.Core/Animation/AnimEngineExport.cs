@@ -29,11 +29,10 @@ public static partial class AnimEngineExport
         try
         {
             Directory.CreateDirectory(folder);
-            // 돌리는 3D 오브젝트는 엔진이 다시 그릴 수 없으니 장면 프레임마다 그린 그림으로 굳힌다
-            scene = AnimModelBake.Baked(scene);
-            if (engine == AnimEngine.Unity) ExportUnity(scene, folder, name);
-            else ExportGodot(scene, folder, name);
-            return OutputPaths(folder, name, engine);
+            var takes = Takes(scene, name);
+            if (engine == AnimEngine.Unity) ExportUnity(takes, folder, name);
+            else ExportGodot(takes, folder, name);
+            return OutputPaths(scene, folder, name, engine);
         }
         catch (UnauthorizedAccessException ex)
         {
@@ -41,13 +40,49 @@ public static partial class AnimEngineExport
         }
     }
 
-    /// <summary><see cref="Export"/>가 쓸 파일 경로(덮어쓰기 확인용 — 장면과 관계없이 늘 같음).</summary>
-    public static IReadOnlyList<string> OutputPaths(string folder, string name, AnimEngine engine)
+    /// <summary>
+    /// <see cref="Export"/>가 쓸 파일 경로(덮어쓰기 확인용). Unity 클립은 애니메이션이 하나면 <c>{name}.anim</c>, 여럿이면 애니메이션마다
+    /// <c>{name}_{애니메이션 이름}.anim</c>(<see cref="ClipFileNames"/>).
+    /// </summary>
+    public static IReadOnlyList<string> OutputPaths(AnimScene scene, string folder, string name, AnimEngine engine)
     {
-        string P(string extension) => Path.Combine(folder, name + extension);
-        if (engine == AnimEngine.Godot) return [P(PngExtension), P(ProjectExport.GodotSceneExtension)];
-        var assets = new[] { PngExtension, ProjectExport.PrefabExtension, ProjectExport.ClipExtension, ProjectExport.ControllerExtension };
-        return assets.SelectMany(e => new[] { P(e), UnityMeta.GetMetaPath(P(e)) }).ToList();
+        string P(string file) => Path.Combine(folder, file);
+        if (engine == AnimEngine.Godot) return [P(name + PngExtension), P(name + ProjectExport.GodotSceneExtension)];
+        var files = new List<string> { name + PngExtension, name + ProjectExport.PrefabExtension };
+        files.AddRange(ClipFileNames(scene, name).Select(c => c + ProjectExport.ClipExtension));
+        files.Add(name + ProjectExport.ControllerExtension);
+        return files.SelectMany(f => new[] { P(f), UnityMeta.GetMetaPath(P(f)) }).ToList();
+    }
+
+    /// <summary>애니메이션마다 엔진에서 쓸 이름(비면 "Animation", 겹치면 숫자 — 목록 차례).</summary>
+    private static List<string> ActionNames(AnimScene scene)
+    {
+        var used = new HashSet<string>(StringComparer.Ordinal);
+        return [.. scene.Actions.Select(a => ProjectExport.Unique(used, string.IsNullOrWhiteSpace(a.Name) ? "Animation" : a.Name.Trim()))];
+    }
+
+    /// <summary>Unity 클립 파일 이름(확장자 없이): 애니메이션이 하나면 <paramref name="name"/>, 여럿이면 <c>{name}_{애니메이션}</c>.</summary>
+    private static List<string> ClipFileNames(AnimScene scene, string name)
+    {
+        if (scene.Actions.Count <= 1) return [name];
+        var used = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { name };
+        return [.. ActionNames(scene).Select(a => ProjectExport.Unique(used, name + "_" + ProjectExport.CleanFileName(a)))];
+    }
+
+    /// <summary>
+    /// 내보낼 애니메이션 하나: 그 애니메이션을 고른 장면(돌리는 3D 오브젝트는 그림으로 굳힘 — 엔진이 다시 그릴 수 없음), 그 계층, 엔진 이름, 클립 파일 이름, 되풀이.
+    /// </summary>
+    private sealed record Take(AnimScene Scene, string Name, string ClipFile, bool Loop)
+    {
+        public List<Item> Items { get; set; } = [];
+    }
+
+    /// <summary>애니메이션마다 <see cref="Take"/>(목록 차례 — 첫 애니메이션이 엔진의 기본 애니메이션).</summary>
+    private static List<Take> Takes(AnimScene scene, string name)
+    {
+        var names = ActionNames(scene);
+        var files = ClipFileNames(scene, name);
+        return [.. scene.Actions.Select((a, i) => new Take(AnimModelBake.Baked(scene.WithAction(i)), scene.Actions.Count <= 1 ? name : names[i], files[i], a.Loop))];
     }
 
     // ───────────── 공통 ─────────────

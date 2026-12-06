@@ -5,7 +5,7 @@ using Chickxel.Core.Model;
 
 namespace Chickxel.Core.Animation;
 
-// Godot 4: 씬(.tscn) 하나 — 맨 위 Node2D {name} 아래 장면 계층(Node2D·Sprite2D), AnimationPlayer(애니메이션 {name}, 반복).
+// Godot 4: 씬(.tscn) 하나 — 맨 위 Node2D {name} 아래 장면 계층(Node2D·Sprite2D), AnimationPlayer(애니메이션마다 하나 — 하나뿐이면 이름 {name}, 첫 것이 자동 재생).
 // Godot 2D는 우리와 같은 픽셀 단위·y 아래·시계 방향 + 회전이라 도 → 라디안만 바꾼다.
 // 2D 노드에 없는 값은 버린다: 위치 Z, 회전 X·Y(원근·기울기 — 엔진에서는 평면 그대로).
 public static partial class AnimEngineExport
@@ -22,18 +22,16 @@ public static partial class AnimEngineExport
         (AnimProperty.ScaleY, "scale:y", 1),
     ];
 
-    private static void ExportGodot(AnimScene scene, string folder, string name)
+    private static void ExportGodot(List<Take> takes, string folder, string name)
     {
-        double fps = Fps(scene);
-        int length = Length(scene);
-        var items = BuildTree(scene, GodotName, AnimationPlayerName);
-        var atlas = AnimAtlas.Build(items.Select(i => i.Object), pivotInKey: false);
+        foreach (var take in takes) take.Items = BuildTree(take.Scene, GodotName, AnimationPlayerName);
+        var atlas = AnimAtlas.Build(takes.SelectMany(t => t.Items).Select(i => i.Object), pivotInKey: false);
         var png = Path.Combine(folder, name + PngExtension);
         var tscn = Path.Combine(folder, name + ProjectExport.GodotSceneExtension);
         WritePngIfChanged(atlas.Image, png);
 
         var sb = new StringBuilder();
-        sb.Append(CultureInfo.InvariantCulture, $"[gd_scene load_steps={atlas.Sprites.Count + 4} format=3]\n\n");
+        sb.Append(CultureInfo.InvariantCulture, $"[gd_scene load_steps={atlas.Sprites.Count + takes.Count + 3} format=3]\n\n");
         sb.Append(CultureInfo.InvariantCulture, $"[ext_resource type=\"Texture2D\" path={ProjectExport.GodotString(ProjectExport.GodotPath(tscn, png))} id=\"1_atlas\"]\n\n");
         for (int i = 0; i < atlas.Sprites.Count; i++)
         {
@@ -43,8 +41,78 @@ public static partial class AnimEngineExport
             sb.Append(CultureInfo.InvariantCulture, $"region = Rect2({r.X}, {r.Y}, {r.Width}, {r.Height})\n\n");
         }
 
-        // ── 애니메이션 ──
-        var animationName = GodotAnimationName(name);
+        // ── 애니메이션마다 Animation 리소스(첫 것이 자동 재생) ──
+        var usedNames = new HashSet<string>(StringComparer.Ordinal);
+        var animationNames = new List<string>();
+        for (int a = 0; a < takes.Count; a++)
+        {
+            var take = takes[a];
+            var animationName = ProjectExport.Unique(usedNames, GodotAnimationName(take.Name));
+            animationNames.Add(animationName);
+            double fps = Fps(take.Scene);
+            int length = Length(take.Scene);
+            sb.Append(CultureInfo.InvariantCulture, $"[sub_resource type=\"Animation\" id=\"Animation_{a + 1}\"]\n");
+            sb.Append("resource_name = ").Append(ProjectExport.GodotString(animationName)).Append('\n');
+            sb.Append("length = ").Append(Num(length / fps)).Append('\n');
+            sb.Append("loop_mode = ").Append(take.Loop ? '1' : '0').Append('\n');
+            sb.Append("step = ").Append(Num(1 / fps)).Append('\n');
+            sb.Append(GodotTracks(take, atlas)).Append('\n');
+        }
+        sb.Append("[sub_resource type=\"AnimationLibrary\" id=\"AnimationLibrary_1\"]\n");
+        sb.Append("_data = {\n")
+            .AppendJoin(",\n", animationNames.Select((n, a) => ProjectExport.GodotString(n) + ": SubResource(\"Animation_" + (a + 1).ToString(CultureInfo.InvariantCulture) + "\")"))
+            .Append("\n}\n\n");
+
+        // ── 노드(첫 애니메이션의 0프레임 모습) ──
+        var first = takes[0];
+        var nodes = new StringBuilder();
+        foreach (var item in first.Items)
+        {
+            var o = item.Object;
+            float V(AnimProperty p) => o.Evaluate(p, 0);
+            bool sprite = o.Frames.Count > 0;
+            nodes.Append(CultureInfo.InvariantCulture,
+                $"[node name={ProjectExport.GodotString(item.Name)} type=\"{(sprite ? "Sprite2D" : "Node2D")}\" parent={ProjectExport.GodotString(item.Parent?.Path ?? ".")}]\n");
+            if (!o.Visible) nodes.Append("visible = false\n");
+            double alpha = Opacity(o, 0);
+            if (alpha != 1) nodes.Append(CultureInfo.InvariantCulture, $"modulate = Color(1, 1, 1, {Num(alpha)})\n");
+            if (V(AnimProperty.PositionX) != 0 || V(AnimProperty.PositionY) != 0)
+                nodes.Append(CultureInfo.InvariantCulture, $"position = Vector2({Num(V(AnimProperty.PositionX))}, {Num(V(AnimProperty.PositionY))})\n");
+            if (V(AnimProperty.RotationZ) != 0) nodes.Append(CultureInfo.InvariantCulture, $"rotation = {Num(V(AnimProperty.RotationZ) * Math.PI / 180)}\n");
+            if (V(AnimProperty.ScaleX) != 1 || V(AnimProperty.ScaleY) != 1)
+                nodes.Append(CultureInfo.InvariantCulture, $"scale = Vector2({Num(V(AnimProperty.ScaleX))}, {Num(V(AnimProperty.ScaleY))})\n");
+            if (!sprite)
+            {
+                nodes.Append('\n');
+                continue;
+            }
+            // 그림: 노드 원점 = 피벗(offset = 잘라 낸 칸 자리 − 피벗)
+            var look = GodotLook(first.Scene, atlas, o, 0);
+            if (look.Sprite >= 0) nodes.Append(CultureInfo.InvariantCulture, $"texture = SubResource(\"{AtlasId(look.Sprite)}\")\n");
+            nodes.Append("centered = false\n");
+            nodes.Append(CultureInfo.InvariantCulture, $"offset = Vector2({Num(look.X)}, {Num(look.Y)})\n\n");
+        }
+
+        // 맨 위: 픽셀 그대로(Nearest — 자식이 물려받음)
+        sb.Append(CultureInfo.InvariantCulture, $"[node name={ProjectExport.GodotString(GodotName(name))} type=\"Node2D\"]\n");
+        sb.Append("texture_filter = 1\n\n");
+        sb.Append(nodes);
+        sb.Append(CultureInfo.InvariantCulture, $"[node name=\"{AnimationPlayerName}\" type=\"AnimationPlayer\" parent=\".\"]\n");
+        sb.Append("libraries = {\n\"\": SubResource(\"AnimationLibrary_1\")\n}\n");
+        sb.Append("autoplay = ").Append(ProjectExport.GodotString(animationNames[0])).Append('\n');
+        UnityAssetWriter.WriteIfChanged(tscn, sb.ToString());
+    }
+
+    /// <summary>프레임 <paramref name="f"/>에 보이는 그림: 아틀라스 스프라이트(없으면 −1)와 offset(잘라 낸 칸 자리 − 피벗).</summary>
+    private static (int Sprite, double X, double Y) GodotLook(AnimScene scene, AnimAtlas atlas, AnimObject o, int f)
+        => atlas.At(o, FrameIndexAt(scene, o, f)) is { } p ? (p.Sprite, p.OffsetX - o.PivotX, p.OffsetY - o.PivotY) : (-1, -o.PivotX, -o.PivotY);
+
+    /// <summary>애니메이션 하나의 트랙들(값·불투명도·그림 바꾸기).</summary>
+    private static StringBuilder GodotTracks(Take take, AnimAtlas atlas)
+    {
+        var scene = take.Scene;
+        double fps = Fps(scene);
+        int length = Length(scene);
         var tracks = new StringBuilder();
         int trackCount = 0;
         void Track(string path, int update, IReadOnlyList<(double Time, double Transition, string Value)> keys)
@@ -66,23 +134,9 @@ public static partial class AnimEngineExport
             trackCount++;
         }
 
-        var nodes = new StringBuilder();
-        foreach (var item in items)
+        foreach (var item in take.Items)
         {
             var o = item.Object;
-            float V(AnimProperty p) => o.Evaluate(p, 0);
-            bool sprite = o.Frames.Count > 0;
-            nodes.Append(CultureInfo.InvariantCulture,
-                $"[node name={ProjectExport.GodotString(item.Name)} type=\"{(sprite ? "Sprite2D" : "Node2D")}\" parent={ProjectExport.GodotString(item.Parent?.Path ?? ".")}]\n");
-            if (!o.Visible) nodes.Append("visible = false\n");
-            double alpha = Opacity(o, 0);
-            if (alpha != 1) nodes.Append(CultureInfo.InvariantCulture, $"modulate = Color(1, 1, 1, {Num(alpha)})\n");
-            if (V(AnimProperty.PositionX) != 0 || V(AnimProperty.PositionY) != 0)
-                nodes.Append(CultureInfo.InvariantCulture, $"position = Vector2({Num(V(AnimProperty.PositionX))}, {Num(V(AnimProperty.PositionY))})\n");
-            if (V(AnimProperty.RotationZ) != 0) nodes.Append(CultureInfo.InvariantCulture, $"rotation = {Num(V(AnimProperty.RotationZ) * Math.PI / 180)}\n");
-            if (V(AnimProperty.ScaleX) != 1 || V(AnimProperty.ScaleY) != 1)
-                nodes.Append(CultureInfo.InvariantCulture, $"scale = Vector2({Num(V(AnimProperty.ScaleX))}, {Num(V(AnimProperty.ScaleY))})\n");
-
             // 값 트랙: 키 그대로(모양 = transition — Godot ease(x, c)), 바뀌지 않는 값은 트랙 없음
             foreach (var (property, path, scale) in GodotProperties)
                 if (Moving(o, property, GodotExact) is { } track)
@@ -95,27 +149,18 @@ public static partial class AnimEngineExport
                 else if (AnimCurves.Sampled(f => Opacity(o, f), length, fps) is var sampled && !AnimCurves.IsFlat(sampled))
                     Track(item.Path + ":modulate:a", 0, sampled.Select(k => (k.Time, 1.0, Num(k.Value))).ToList());
             }
-            if (!sprite)
-            {
-                nodes.Append('\n');
-                continue;
-            }
+            if (o.Frames.Count == 0) continue;
 
-            // 그림: 노드 원점 = 피벗(offset = 잘라 낸 칸 자리 − 피벗). 프레임마다 그림·잘라 낸 자리가 바뀌면 texture·offset 트랙(끊어 바꿈)
-            (int Sprite, double X, double Y) Look(int f)
-                => atlas.At(o, FrameIndexAt(scene, o, f)) is { } p ? (p.Sprite, p.OffsetX - o.PivotX, p.OffsetY - o.PivotY) : (-1, -o.PivotX, -o.PivotY);
+            // 프레임마다 그림·잘라 낸 자리가 바뀌면 texture·offset 트랙(끊어 바꿈)
             var changes = new List<(int Frame, (int Sprite, double X, double Y) Look)>();
             for (int f = 0; f < length; f++)
             {
-                var look = Look(f);
+                var look = GodotLook(scene, atlas, o, f);
                 // 빈(모두 투명) 프레임은 offset을 바꾸지 않음
                 if (look.Sprite < 0 && changes.Count > 0) look = (-1, changes[^1].Look.X, changes[^1].Look.Y);
                 if (changes.Count == 0 || changes[^1].Look != look) changes.Add((f, look));
             }
             var first = changes[0].Look;
-            if (first.Sprite >= 0) nodes.Append(CultureInfo.InvariantCulture, $"texture = SubResource(\"{AtlasId(first.Sprite)}\")\n");
-            nodes.Append("centered = false\n");
-            nodes.Append(CultureInfo.InvariantCulture, $"offset = Vector2({Num(first.X)}, {Num(first.Y)})\n\n");
             if (changes.Count > 1)
             {
                 if (changes.Any(c => c.Look.Sprite != first.Sprite))
@@ -125,24 +170,7 @@ public static partial class AnimEngineExport
                     Track(item.Path + ":offset", 1, changes.Select(c => (c.Frame / fps, 1.0, $"Vector2({Num(c.Look.X)}, {Num(c.Look.Y)})")).ToList());
             }
         }
-
-        sb.Append("[sub_resource type=\"Animation\" id=\"Animation_1\"]\n");
-        sb.Append("resource_name = ").Append(ProjectExport.GodotString(animationName)).Append('\n');
-        sb.Append("length = ").Append(Num(length / fps)).Append('\n');
-        sb.Append("loop_mode = 1\n");
-        sb.Append("step = ").Append(Num(1 / fps)).Append('\n');
-        sb.Append(tracks).Append('\n');
-        sb.Append("[sub_resource type=\"AnimationLibrary\" id=\"AnimationLibrary_1\"]\n");
-        sb.Append("_data = {\n").Append(ProjectExport.GodotString(animationName)).Append(": SubResource(\"Animation_1\")\n}\n\n");
-
-        // 맨 위: 픽셀 그대로(Nearest — 자식이 물려받음)
-        sb.Append(CultureInfo.InvariantCulture, $"[node name={ProjectExport.GodotString(GodotName(name))} type=\"Node2D\"]\n");
-        sb.Append("texture_filter = 1\n\n");
-        sb.Append(nodes);
-        sb.Append(CultureInfo.InvariantCulture, $"[node name=\"{AnimationPlayerName}\" type=\"AnimationPlayer\" parent=\".\"]\n");
-        sb.Append("libraries = {\n\"\": SubResource(\"AnimationLibrary_1\")\n}\n");
-        sb.Append("autoplay = ").Append(ProjectExport.GodotString(animationName)).Append('\n');
-        UnityAssetWriter.WriteIfChanged(tscn, sb.ToString());
+        return tracks;
     }
 
     private static string AtlasId(int sprite) => "AtlasTexture_" + sprite.ToString(CultureInfo.InvariantCulture);

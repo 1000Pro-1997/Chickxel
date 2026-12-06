@@ -5,7 +5,7 @@ using SpriteRef = Chickxel.Core.IO.SpriteLibraryAssetWriter.SpriteRef;
 
 namespace Chickxel.Core.Animation;
 
-// Unity: 아틀라스(Multiple 모드 스프라이트 칸 — 피벗이 칸에 들어감), 프리팹(맨 위 {name} 오브젝트에 Animator, 그 아래 장면 계층), 클립, Controller.
+// Unity: 아틀라스(Multiple 모드 스프라이트 칸 — 피벗이 칸에 들어감), 프리팹(맨 위 {name} 오브젝트에 Animator, 그 아래 장면 계층), 애니메이션마다 클립, Controller(애니메이션마다 상태).
 public static partial class AnimEngineExport
 {
     /// <summary>
@@ -20,16 +20,16 @@ public static partial class AnimEngineExport
     /// <summary>Unity 곡선(Hermite)으로 옮길 모양: 모두 — 출렁임·통통은 <see cref="AnimCurves.FromTrack"/>가 구간 안에 키를 더 넣어 모양 그대로(프레임마다로 풀지 않음).</summary>
     private static bool UnityExact(AnimEase ease) => true;
 
-    private static void ExportUnity(AnimScene scene, string folder, string name)
+    private static void ExportUnity(List<Take> takes, string folder, string name)
     {
-        double fps = Fps(scene);
-        int length = Length(scene);
-        double end = length / fps;
-        double ppu = scene.PixelsPerUnit > 0 ? scene.PixelsPerUnit : SpriteSettings.DefaultPixelsPerUnit;
-        var items = BuildTree(scene, ProjectExport.CleanSpriteName);
+        // 프리팹 모습·스프라이트 단위는 첫 애니메이션(엔진의 기본 상태)으로
+        var first = takes[0].Scene;
+        double ppu = first.PixelsPerUnit > 0 ? first.PixelsPerUnit : SpriteSettings.DefaultPixelsPerUnit;
+        foreach (var take in takes) take.Items = BuildTree(take.Scene, ProjectExport.CleanSpriteName);
+        var items = takes[0].Items;
 
-        // ── 아틀라스와 스프라이트 칸 ──
-        var atlas = AnimAtlas.Build(items.Select(i => i.Object), pivotInKey: true);
+        // ── 아틀라스와 스프라이트 칸(모든 애니메이션의 그림 — 같은 그림은 하나) ──
+        var atlas = AnimAtlas.Build(takes.SelectMany(t => t.Items).Select(i => i.Object), pivotInKey: true);
         var png = Path.Combine(folder, name + PngExtension);
         WritePngIfChanged(atlas.Image, png);
         var doc = new Document(atlas.Image);
@@ -42,14 +42,62 @@ public static partial class AnimEngineExport
         var metaPath = UnityMeta.GetMetaPath(png);
         UnityAssetWriter.WriteIfChanged(metaPath, UnityMeta.Generate(doc, UnityMeta.TryRead(metaPath)));
         var refs = ProjectExport.SpriteRefs(png);
-        SpriteRef? SpriteAt(AnimObject o, int frame)
+        SpriteRef? SpriteAt(AnimScene scene, AnimObject o, int frame)
             => atlas.At(o, FrameIndexAt(scene, o, frame)) is { } p && refs.TryGetValue(atlas.Sprites[p.Sprite].Name, out var r) ? r : null;
 
-        // ── 곡선 ──
+        // ── 애니메이션마다 클립 ──
+        var states = new List<UnityAssetWriter.State>();
+        foreach (var take in takes)
+        {
+            var clip = UnityClip(take, ppu, SpriteAt);
+            var clipPath = Path.Combine(folder, take.ClipFile + ProjectExport.ClipExtension);
+            var clipGuid = UnityAssetWriter.EnsureMeta(clipPath, g => UnityAssetWriter.NativeMeta(g, 7400000));
+            UnityAssetWriter.WriteIfChanged(clipPath, UnityAssetWriter.GenerateClip(clip));
+            states.Add(new UnityAssetWriter.State(take.Name, clipGuid));
+        }
+
+        // ── 프리팹 오브젝트(첫 애니메이션의 0프레임 모습) ──
+        UnityAssetWriter.Node NodeOf(Item item)
+        {
+            var o = item.Object;
+            float V(AnimProperty p) => o.Evaluate(p, 0);
+            float rx = V(AnimProperty.RotationX), ry = -V(AnimProperty.RotationY), rz = -V(AnimProperty.RotationZ);
+            const float Deg = MathF.PI / 180f;
+            var q = Quaternion.Normalize(Quaternion.CreateFromRotationMatrix(
+                Matrix4x4.CreateRotationX(rx * Deg) * Matrix4x4.CreateRotationY(ry * Deg) * Matrix4x4.CreateRotationZ(rz * Deg)));
+            if (q.W < 0) q = Quaternion.Negate(q);
+            float alpha = (float)item.SelfAndAncestors().Aggregate(1.0, (a, i) => a * Opacity(i.Object, 0));
+            return new UnityAssetWriter.Node(item.Name, o.Visible,
+                (float)(V(AnimProperty.PositionX) / ppu), (float)(-V(AnimProperty.PositionY) / ppu),
+                o.Frames.Count > 0, o.Frames.Count > 0 ? SpriteAt(first, o, 0) : null, item.Order,
+                item.Children.Select(NodeOf).ToList(),
+                Z: (float)(-V(AnimProperty.PositionZ) / ppu), Rotation: q, EulerHint: new Vector3(rx, ry, rz),
+                ScaleX: V(AnimProperty.ScaleX), ScaleY: V(AnimProperty.ScaleY), Alpha: alpha);
+        }
+        var root = new UnityAssetWriter.Node(ProjectExport.CleanSpriteName(name), true, 0, 0, false, null, 0,
+            items.Where(i => i.Parent is null).Select(NodeOf).ToList());
+
+        // ── Controller(애니메이션마다 상태 — 첫 것이 기본) → 프리팹 ──
+        var controllerPath = Path.Combine(folder, name + ProjectExport.ControllerExtension);
+        var controllerGuid = UnityAssetWriter.EnsureMeta(controllerPath, g => UnityAssetWriter.NativeMeta(g, 9100000));
+        UnityAssetWriter.WriteIfChanged(controllerPath, UnityAssetWriter.GenerateController(name, states));
+
+        var prefabPath = Path.Combine(folder, name + ProjectExport.PrefabExtension);
+        UnityAssetWriter.EnsureMeta(prefabPath, UnityAssetWriter.PrefabMeta);
+        UnityAssetWriter.WriteIfChanged(prefabPath, UnityAssetWriter.GeneratePrefab(root, ProjectExport.SpriteMaterial(prefabPath), controllerGuid));
+    }
+
+    /// <summary>애니메이션 하나의 클립: 위치·회전·크기 곡선, 알파, 스프라이트 바꾸기(그 애니메이션의 길이·되풀이).</summary>
+    private static UnityAssetWriter.Clip UnityClip(Take take, double ppu, Func<AnimScene, AnimObject, int, SpriteRef?> spriteAt)
+    {
+        var scene = take.Scene;
+        double fps = Fps(scene);
+        int length = Length(scene);
+        double end = length / fps;
         var sprites = new List<UnityAssetWriter.SpriteCurve>();
         var vectors = new List<UnityAssetWriter.VectorCurve>();
         var floats = new List<UnityAssetWriter.FloatCurve>();
-        foreach (var item in items)
+        foreach (var item in take.Items)
         {
             var o = item.Object;
             // 축: Unity는 y 위, 카메라가 −z에서 봄 → y·z 뒤집기(위치는 유닛으로)
@@ -70,7 +118,7 @@ public static partial class AnimEngineExport
                 var keys = new List<(float Time, SpriteRef? Sprite)>();
                 for (int f = 0; f < length; f++)
                 {
-                    var s = SpriteAt(o, f);
+                    var s = spriteAt(scene, o, f);
                     if (f == 0 || !Equals(s, keys[^1].Sprite)) keys.Add(((float)(f / fps), s));
                 }
                 if (keys.Count > 1)
@@ -81,41 +129,7 @@ public static partial class AnimEngineExport
                 }
             }
         }
-
-        // ── 프리팹 오브젝트 ──
-        UnityAssetWriter.Node NodeOf(Item item)
-        {
-            var o = item.Object;
-            float V(AnimProperty p) => o.Evaluate(p, 0);
-            float rx = V(AnimProperty.RotationX), ry = -V(AnimProperty.RotationY), rz = -V(AnimProperty.RotationZ);
-            const float Deg = MathF.PI / 180f;
-            var q = Quaternion.Normalize(Quaternion.CreateFromRotationMatrix(
-                Matrix4x4.CreateRotationX(rx * Deg) * Matrix4x4.CreateRotationY(ry * Deg) * Matrix4x4.CreateRotationZ(rz * Deg)));
-            if (q.W < 0) q = Quaternion.Negate(q);
-            float alpha = (float)item.SelfAndAncestors().Aggregate(1.0, (a, i) => a * Opacity(i.Object, 0));
-            return new UnityAssetWriter.Node(item.Name, o.Visible,
-                (float)(V(AnimProperty.PositionX) / ppu), (float)(-V(AnimProperty.PositionY) / ppu),
-                o.Frames.Count > 0, o.Frames.Count > 0 ? SpriteAt(o, 0) : null, item.Order,
-                item.Children.Select(NodeOf).ToList(),
-                Z: (float)(-V(AnimProperty.PositionZ) / ppu), Rotation: q, EulerHint: new Vector3(rx, ry, rz),
-                ScaleX: V(AnimProperty.ScaleX), ScaleY: V(AnimProperty.ScaleY), Alpha: alpha);
-        }
-        var root = new UnityAssetWriter.Node(ProjectExport.CleanSpriteName(name), true, 0, 0, false, null, 0,
-            items.Where(i => i.Parent is null).Select(NodeOf).ToList());
-
-        // ── 클립 → Controller → 프리팹(서로 가리킬 guid를 먼저 정함) ──
-        var clip = new UnityAssetWriter.Clip(name, true, (float)fps, sprites, [], (float)end, vectors, floats);
-        var clipPath = Path.Combine(folder, name + ProjectExport.ClipExtension);
-        var clipGuid = UnityAssetWriter.EnsureMeta(clipPath, g => UnityAssetWriter.NativeMeta(g, 7400000));
-        UnityAssetWriter.WriteIfChanged(clipPath, UnityAssetWriter.GenerateClip(clip));
-
-        var controllerPath = Path.Combine(folder, name + ProjectExport.ControllerExtension);
-        var controllerGuid = UnityAssetWriter.EnsureMeta(controllerPath, g => UnityAssetWriter.NativeMeta(g, 9100000));
-        UnityAssetWriter.WriteIfChanged(controllerPath, UnityAssetWriter.GenerateController(name, [new UnityAssetWriter.State(name, clipGuid)]));
-
-        var prefabPath = Path.Combine(folder, name + ProjectExport.PrefabExtension);
-        UnityAssetWriter.EnsureMeta(prefabPath, UnityAssetWriter.PrefabMeta);
-        UnityAssetWriter.WriteIfChanged(prefabPath, UnityAssetWriter.GeneratePrefab(root, ProjectExport.SpriteMaterial(prefabPath), controllerGuid));
+        return new UnityAssetWriter.Clip(take.Name, take.Loop, (float)fps, sprites, [], (float)end, vectors, floats);
     }
 
     /// <summary>

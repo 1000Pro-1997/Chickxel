@@ -495,6 +495,18 @@ UiStrings.Anim_PpuTip,Quantos pixels da imagem formam uma unidade ao exportar pa
 UiStrings.Anim_PrevKey,"Chave anterior (,)","Previous key (,)"
 UiStrings.Anim_RefreshDocuments,Atualizar os documentos abertos,Refresh the open documents
 UiStrings.Anim_Remove,"Excluir (Delete — remove a chave selecionada, se houver)",Delete (Delete — removes the selected key if there is one)
+UiStrings.Anim_ActionsTip,"Animações deste arquivo (uma por movimento, como andar ou atacar, como os clipes de animação do Unity). Objetos, hierarquia e valores base são compartilhados; só as chaves mudam em cada animação. Ao exportar para um motor, cada animação vira um clipe (uma animação no Godot) e a primeira da lista toca por padrão.","Animations in this file (one per motion such as walk or attack, like Unity animation clips). Objects, hierarchy and base values are shared; only the keys differ per animation. Engine export writes one clip per animation (an animation in Godot), and the first one in the list plays by default."
+UiStrings.Anim_ActionDefault,Animação,Animation
+UiStrings.Anim_ActionNew,Nova animação,New animation
+UiStrings.Anim_ActionNewTip,Nova animação (sem chaves),New animation (no keys)
+UiStrings.Anim_ActionMenuTip,Menu de animação,Animation menu
+UiStrings.Anim_ActionDuplicate,Duplicar esta animação,Duplicate this animation
+UiStrings.Anim_ActionLoop,Repetir em motores de jogo,Loop in game engines
+UiStrings.Anim_ActionMoveUp,Subir (a primeira = padrão do motor),Move up (first = engine default)
+UiStrings.Anim_ActionMoveDown,Descer,Move down
+UiStrings.Anim_ActionDelete,Excluir esta animação,Delete this animation
+UiStrings.Anim_ActionNamePrompt,Nome da animação,Animation name
+UiStrings.Anim_ActionDeleteAsk,"Excluir a animação ""{0}"" e todas as suas chaves?",Delete the animation '{0}' and all its keys?
 UiStrings.Anim_Rename,Renomear,Rename
 UiStrings.Anim_Save,Salvar…,Save…
 UiStrings.Anim_SaveAs,Salvar como…,Save as…

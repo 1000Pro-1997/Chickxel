@@ -495,6 +495,18 @@ UiStrings.Anim_PpuTip,Nombre de pixels d'image formant une unité lors de l'expo
 UiStrings.Anim_PrevKey,"Clé précédente (,)","Previous key (,)"
 UiStrings.Anim_RefreshDocuments,Actualiser les documents ouverts,Refresh the open documents
 UiStrings.Anim_Remove,Supprimer (Delete — supprime la clé sélectionnée s'il y en a une),Delete (Delete — removes the selected key if there is one)
+UiStrings.Anim_ActionsTip,"Animations de ce fichier (une par mouvement, comme marcher ou attaquer, à la manière des clips d'animation Unity). Les objets, la hiérarchie et les valeurs de base sont partagés ; seules les clés diffèrent selon l'animation. À l'export vers un moteur, chaque animation devient un clip (une animation dans Godot) et la première de la liste est jouée par défaut.","Animations in this file (one per motion such as walk or attack, like Unity animation clips). Objects, hierarchy and base values are shared; only the keys differ per animation. Engine export writes one clip per animation (an animation in Godot), and the first one in the list plays by default."
+UiStrings.Anim_ActionDefault,Animation,Animation
+UiStrings.Anim_ActionNew,Nouvelle animation,New animation
+UiStrings.Anim_ActionNewTip,Nouvelle animation (sans clés),New animation (no keys)
+UiStrings.Anim_ActionMenuTip,Menu d'animation,Animation menu
+UiStrings.Anim_ActionDuplicate,Dupliquer cette animation,Duplicate this animation
+UiStrings.Anim_ActionLoop,Boucler dans les moteurs de jeu,Loop in game engines
+UiStrings.Anim_ActionMoveUp,Monter (la première = par défaut dans le moteur),Move up (first = engine default)
+UiStrings.Anim_ActionMoveDown,Descendre,Move down
+UiStrings.Anim_ActionDelete,Supprimer cette animation,Delete this animation
+UiStrings.Anim_ActionNamePrompt,Nom de l'animation,Animation name
+UiStrings.Anim_ActionDeleteAsk,Supprimer l'animation « {0} » et toutes ses clés ?,Delete the animation '{0}' and all its keys?
 UiStrings.Anim_Rename,Renommer,Rename
 UiStrings.Anim_Save,Enregistrer…,Save…
 UiStrings.Anim_SaveAs,Enregistrer sous…,Save as…

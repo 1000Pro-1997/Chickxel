@@ -3854,6 +3854,18 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="Anim_MoveDown" xml:space="preserve"><value>Move down (drawn further forward among siblings)</value></data>
   <data name="Anim_CreateEmpty" xml:space="preserve"><value>Create empty</value></data>
   <data name="Anim_EmptyName" xml:space="preserve"><value>Empty</value></data>
+  <data name="Anim_ActionsTip" xml:space="preserve"><value>Animations in this file (one per motion such as walk or attack, like Unity animation clips). Objects, hierarchy and base values are shared; only the keys differ per animation. Engine export writes one clip per animation (an animation in Godot), and the first one in the list plays by default.</value></data>
+  <data name="Anim_ActionDefault" xml:space="preserve"><value>Animation</value></data>
+  <data name="Anim_ActionNew" xml:space="preserve"><value>New animation</value></data>
+  <data name="Anim_ActionNewTip" xml:space="preserve"><value>New animation (no keys)</value></data>
+  <data name="Anim_ActionMenuTip" xml:space="preserve"><value>Animation menu</value></data>
+  <data name="Anim_ActionDuplicate" xml:space="preserve"><value>Duplicate this animation</value></data>
+  <data name="Anim_ActionLoop" xml:space="preserve"><value>Loop in game engines</value></data>
+  <data name="Anim_ActionMoveUp" xml:space="preserve"><value>Move up (first = engine default)</value></data>
+  <data name="Anim_ActionMoveDown" xml:space="preserve"><value>Move down</value></data>
+  <data name="Anim_ActionDelete" xml:space="preserve"><value>Delete this animation</value></data>
+  <data name="Anim_ActionNamePrompt" xml:space="preserve"><value>Animation name</value></data>
+  <data name="Anim_ActionDeleteAsk" xml:space="preserve"><value>Delete the animation '{0}' and all its keys?</value></data>
   <data name="Anim_Rename" xml:space="preserve"><value>Rename</value></data>
   <data name="Anim_Unparent" xml:space="preserve"><value>Unparent</value></data>
   <data name="Anim_Visible" xml:space="preserve"><value>Visible</value></data>

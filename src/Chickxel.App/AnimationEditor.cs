@@ -176,6 +176,8 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
             Margin = new Thickness(4, 3),
             Children =
             {
+                BuildActionBar(),
+                Gap(),
                 Ui.IconButton(VectorIcon.SkipBack, UiStrings.Anim_First, (_, _) => SetFrame(0)),
                 Ui.IconButton(VectorIcon.ChevronLeft, UiStrings.Anim_PrevKey, (_, _) => JumpKey(-1)),
                 _play,
@@ -1157,6 +1159,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
 
     private void RefreshAll()
     {
+        RefreshActions();
         RefreshList();
         RefreshInspector();
         _stage.InvalidateVisual();
@@ -2016,6 +2019,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
         if (frames is null) return;
         int ms = (int)Math.Round(1000.0 / scene.Fps);
         var name = _path is null ? UiStrings.Anim_Title : Path.GetFileNameWithoutExtension(_path);
+        if (_scene.Actions.Count > 1) name += " — " + ActionName(_scene.Action);
         _openAsDocument(frames, [.. Enumerable.Repeat(Math.Max(1, ms), frames.Count)], name);
     }
 
@@ -2036,7 +2040,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
         var raw = _path is null ? _scene.Tree()[0].Object.Name : Path.GetFileNameWithoutExtension(_path);
         var name = string.Concat(raw.Split(Path.GetInvalidFileNameChars())).Trim();
         if (name.Length == 0) name = UiStrings.Anim_Title;
-        var existing = AnimEngineExport.OutputPaths(folder, name, engine).Where(File.Exists).ToList();
+        var existing = AnimEngineExport.OutputPaths(_scene, folder, name, engine).Where(File.Exists).ToList();
         if (existing.Count > 0 && Ui.Ask(this, string.Format(CultureInfo.CurrentCulture, UiStrings.Anim_EngineOverwrite, string.Join("\n", existing.Select(Path.GetFileName))),
                 title, MessageButtons.OKCancel, MessageIcon.Warning) != DialogResult.OK)
             return;

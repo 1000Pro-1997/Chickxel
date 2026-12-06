@@ -491,6 +491,18 @@ UiStrings.Anim_PpuTip,导出到游戏引擎时多少图像像素构成一个单�
 UiStrings.Anim_PrevKey,"上一个关键帧 (,)","Previous key (,)"
 UiStrings.Anim_RefreshDocuments,刷新已打开的文档,Refresh the open documents
 UiStrings.Anim_Remove,删除（Delete——如有选中的关键帧则删除关键帧）,Delete (Delete — removes the selected key if there is one)
+UiStrings.Anim_ActionsTip,此文件中的动画（走路、攻击等每个动作一个 — 类似 Unity 动画剪辑）。对象、层级和基础值共用，只有关键帧按动画分开。导出到游戏引擎时每个动画成为一个剪辑（Godot 中为动画），列表中的第一个默认播放。,"Animations in this file (one per motion such as walk or attack, like Unity animation clips). Objects, hierarchy and base values are shared; only the keys differ per animation. Engine export writes one clip per animation (an animation in Godot), and the first one in the list plays by default."
+UiStrings.Anim_ActionDefault,动画,Animation
+UiStrings.Anim_ActionNew,新建动画,New animation
+UiStrings.Anim_ActionNewTip,新建动画（无关键帧）,New animation (no keys)
+UiStrings.Anim_ActionMenuTip,动画菜单,Animation menu
+UiStrings.Anim_ActionDuplicate,复制此动画,Duplicate this animation
+UiStrings.Anim_ActionLoop,在游戏引擎中循环,Loop in game engines
+UiStrings.Anim_ActionMoveUp,上移（第一个 = 游戏引擎默认）,Move up (first = engine default)
+UiStrings.Anim_ActionMoveDown,下移,Move down
+UiStrings.Anim_ActionDelete,删除此动画,Delete this animation
+UiStrings.Anim_ActionNamePrompt,动画名称,Animation name
+UiStrings.Anim_ActionDeleteAsk,要删除动画“{0}”及其所有关键帧吗？,Delete the animation '{0}' and all its keys?
 UiStrings.Anim_Rename,重命名,Rename
 UiStrings.Anim_Save,保存…,Save…
 UiStrings.Anim_SaveAs,另存为…,Save as…

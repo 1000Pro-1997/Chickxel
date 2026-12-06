@@ -163,7 +163,7 @@ public class AnimEngineExportTests
         using var dir = new TempDir();
         var scene = Scene();
         var written = AnimEngineExport.Export(scene, dir.Path, "hero", AnimEngine.Unity);
-        Assert.Equal(AnimEngineExport.OutputPaths(dir.Path, "hero", AnimEngine.Unity), written);
+        Assert.Equal(AnimEngineExport.OutputPaths(scene, dir.Path, "hero", AnimEngine.Unity), written);
         Assert.All(written, p => Assert.True(File.Exists(p), p));
         Assert.Equal(
             ["hero.png", "hero.png.meta", "hero.prefab", "hero.prefab.meta", "hero.anim", "hero.anim.meta", "hero.controller", "hero.controller.meta"],
@@ -230,5 +230,48 @@ public class AnimEngineExportTests
         Assert.Contains("loop_mode = 1", tscn);
         Assert.Contains("autoplay = \"hero\"", tscn);
         Assert.Contains("offset = Vector2(-1.0, -1.0)", tscn);
+    }
+
+    [Fact]
+    public void SeveralAnimations_BecomeOneClipEach_FirstIsTheDefault()
+    {
+        using var dir = new TempDir();
+        var scene = Scene();
+        scene.Action.Name = "Walk";
+        var attack = scene.AddAction("Attack");
+        scene.SelectAction(attack);
+        scene.Action.Loop = false;
+        scene.Objects[0].Set(AnimProperty.PositionX, 0, 0);
+        scene.Objects[0].Set(AnimProperty.PositionX, 9, 4);
+        scene.SelectAction(0);
+
+        var written = AnimEngineExport.Export(scene, dir.Path, "hero", AnimEngine.Unity);
+        Assert.Equal(
+            ["hero.png", "hero.png.meta", "hero.prefab", "hero.prefab.meta", "hero_Walk.anim", "hero_Walk.anim.meta", "hero_Attack.anim", "hero_Attack.anim.meta",
+             "hero.controller", "hero.controller.meta"],
+            written.Select(Path.GetFileName));
+        var walk = File.ReadAllText(dir.File("hero_Walk.anim"));
+        var attackClip = File.ReadAllText(dir.File("hero_Attack.anim"));
+        Assert.Contains("m_Name: Walk\n", walk);
+        Assert.Contains("m_LoopTime: 1", walk);
+        Assert.Contains("attribute: localEulerAnglesRaw.z", walk);
+        Assert.Contains("m_Name: Attack\n", attackClip);
+        Assert.Contains("m_LoopTime: 0", attackClip);
+        Assert.Contains("attribute: m_LocalPosition.x", attackClip);
+        Assert.DoesNotContain("attribute: localEulerAnglesRaw.z", attackClip);
+        var controller = File.ReadAllText(dir.File("hero.controller"));
+        int w = controller.IndexOf("m_Name: Walk", StringComparison.Ordinal), a = controller.IndexOf("m_Name: Attack", StringComparison.Ordinal);
+        Assert.True(w >= 0 && a >= 0);
+        // 장면은 그대로(내보내기는 사본으로 애니메이션을 바꿔 고름)
+        Assert.Equal(0, scene.ActiveAction);
+        Assert.NotNull(scene.Objects.First(o => o.Name == "Body").TrackOf(AnimProperty.Opacity));
+
+        AnimEngineExport.Export(scene, dir.Path, "hero", AnimEngine.Godot);
+        var tscn = File.ReadAllText(dir.File("hero.tscn"));
+        Assert.Contains("resource_name = \"Walk\"", tscn);
+        Assert.Contains("resource_name = \"Attack\"", tscn);
+        Assert.Contains("loop_mode = 0", tscn);
+        Assert.Contains("\"Attack\": SubResource(\"Animation_2\")", tscn);
+        Assert.Contains("autoplay = \"Walk\"", tscn);
     }
 }

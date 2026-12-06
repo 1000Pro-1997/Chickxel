@@ -491,6 +491,18 @@ UiStrings.Anim_PpuTip,Oyun motoruna aktarırken kaç görüntü pikselinin bir b
 UiStrings.Anim_PrevKey,"Önceki anahtar (,)","Previous key (,)"
 UiStrings.Anim_RefreshDocuments,Açık belgeleri yenile,Refresh the open documents
 UiStrings.Anim_Remove,Sil (Delete — varsa seçili anahtarı kaldırır),Delete (Delete — removes the selected key if there is one)
+UiStrings.Anim_ActionsTip,"Bu dosyadaki animasyonlar (yürüme, saldırı gibi her hareket için bir tane — Unity animasyon klipleri gibi). Nesneler, hiyerarşi ve temel değerler ortaktır; yalnızca anahtarlar animasyona göre değişir. Oyun motoruna dışa aktarırken her animasyon bir klip (Godot'da animasyon) olur ve listedeki ilk animasyon varsayılan olarak oynatılır.","Animations in this file (one per motion such as walk or attack, like Unity animation clips). Objects, hierarchy and base values are shared; only the keys differ per animation. Engine export writes one clip per animation (an animation in Godot), and the first one in the list plays by default."
+UiStrings.Anim_ActionDefault,Animasyon,Animation
+UiStrings.Anim_ActionNew,Yeni animasyon,New animation
+UiStrings.Anim_ActionNewTip,Yeni animasyon (anahtarsız),New animation (no keys)
+UiStrings.Anim_ActionMenuTip,Animasyon menüsü,Animation menu
+UiStrings.Anim_ActionDuplicate,Bu animasyonu çoğalt,Duplicate this animation
+UiStrings.Anim_ActionLoop,Oyun motorlarında döngü,Loop in game engines
+UiStrings.Anim_ActionMoveUp,Yukarı (ilk = motor varsayılanı),Move up (first = engine default)
+UiStrings.Anim_ActionMoveDown,Aşağı,Move down
+UiStrings.Anim_ActionDelete,Bu animasyonu sil,Delete this animation
+UiStrings.Anim_ActionNamePrompt,Animasyon adı,Animation name
+UiStrings.Anim_ActionDeleteAsk,'{0}' animasyonu ve tüm anahtarları silinsin mi?,Delete the animation '{0}' and all its keys?
 UiStrings.Anim_Rename,Yeniden adlandır,Rename
 UiStrings.Anim_Save,Kaydet…,Save…
 UiStrings.Anim_SaveAs,Farklı kaydet…,Save as…

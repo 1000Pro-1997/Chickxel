@@ -34,18 +34,7 @@ public static class AnimSceneFile
         {
             var values = new JsonObject();
             foreach (var (p, v) in o.Values) values[Name(p)] = v;
-            var tracks = new JsonObject();
-            foreach (var (p, t) in o.Tracks)
-            {
-                if (t.Keys.Count == 0) continue;
-                tracks[Name(p)] = new JsonArray([.. t.Keys.Select(k => (JsonNode)new JsonObject
-                {
-                    ["f"] = k.Frame,
-                    ["v"] = k.Value,
-                    ["e"] = k.Ease == AnimEase.Linear ? null : k.Ease.ToString(),
-                    ["c"] = k.Clip is { } c ? ClipJson(c) : null,
-                })]);
-            }
+            var tracks = TracksJson(o.Tracks);
             objects.Add(new JsonObject
             {
                 ["id"] = o.Id,
@@ -75,7 +64,52 @@ public static class AnimSceneFile
             ["exportScale"] = scene.ExportScale,
             ["exportSmooth"] = scene.ExportSmooth,
             ["objects"] = objects,
+            // 애니메이션들: 고른 것의 키는 오브젝트의 tracks, 나머지는 여기에(오브젝트 id → tracks — 지운 오브젝트의 것은 뺌)
+            ["action"] = scene.ActiveAction,
+            ["actions"] = new JsonArray([.. scene.Actions.Select(a => (JsonNode)new JsonObject
+            {
+                ["name"] = a.Name,
+                ["loop"] = a.Loop,
+                ["tracks"] = a.Stored is { } stored
+                    ? new JsonObject(stored.Where(o => scene.Find(o.Key) is not null)
+                        .Select(o => KeyValuePair.Create(o.Key, (JsonNode?)TracksJson(o.Value))))
+                    : null,
+            })]),
         };
+    }
+
+    private static JsonObject TracksJson(IReadOnlyDictionary<AnimProperty, AnimTrack> source)
+    {
+        var tracks = new JsonObject();
+        foreach (var (p, t) in source)
+        {
+            if (t.Keys.Count == 0) continue;
+            tracks[Name(p)] = new JsonArray([.. t.Keys.Select(k => (JsonNode)new JsonObject
+            {
+                ["f"] = k.Frame,
+                ["v"] = k.Value,
+                ["e"] = k.Ease == AnimEase.Linear ? null : k.Ease.ToString(),
+                ["c"] = k.Clip is { } c ? ClipJson(c) : null,
+            })]);
+        }
+        return tracks;
+    }
+
+    private static Dictionary<AnimProperty, AnimTrack> ReadTracks(JsonNode? node)
+    {
+        var result = new Dictionary<AnimProperty, AnimTrack>();
+        if (node is not JsonObject tracks) return result;
+        foreach (var (name, keys) in tracks)
+        {
+            if (Parse(name) is not { } p || keys is not JsonArray list) continue;
+            var track = new AnimTrack();
+            foreach (var k in list)
+                if (k is not null && (int?)k["f"] is { } frame && (float?)k["v"] is { } value)
+                    track.Set(new AnimKey(Math.Max(0, frame), value, Enum.TryParse<AnimEase>((string?)k["e"], out var ease) ? ease : AnimEase.Linear,
+                        p == AnimProperty.Clip ? ParseClip(k["c"]) : null));
+            if (track.Keys.Count > 0) result[p] = track;
+        }
+        return result;
     }
 
     public static AnimScene FromJson(JsonNode root)
@@ -114,19 +148,25 @@ public static class AnimSceneFile
             if (node["values"] is JsonObject values)
                 foreach (var (name, v) in values)
                     if (Parse(name) is { } p && (float?)v is { } value) o.Values[p] = value;
-            if (node["tracks"] is JsonObject tracks)
-                foreach (var (name, keys) in tracks)
-                {
-                    if (Parse(name) is not { } p || keys is not JsonArray list) continue;
-                    var track = new AnimTrack();
-                    foreach (var k in list)
-                        if (k is not null && (int?)k["f"] is { } frame && (float?)k["v"] is { } value)
-                            track.Set(new AnimKey(Math.Max(0, frame), value, Enum.TryParse<AnimEase>((string?)k["e"], out var ease) ? ease : AnimEase.Linear,
-                                p == AnimProperty.Clip ? ParseClip(k["c"]) : null));
-                    if (track.Keys.Count > 0) o.Tracks[p] = track;
-                }
+            foreach (var (p, t) in ReadTracks(node["tracks"])) o.Tracks[p] = t;
             if (node["model"] is JsonObject modelNode) o.Model = ParseModel(modelNode, o.Frames.Count);
             scene.Objects.Add(o);
+        }
+        // 애니메이션들(예전 파일은 하나뿐 — 이름 없음). 고른 것의 키는 위 오브젝트에
+        if (root["actions"] is JsonArray actions && actions.Count > 0)
+        {
+            int active = Math.Clamp((int?)root["action"] ?? 0, 0, actions.Count - 1);
+            scene.Actions.Clear();
+            for (int i = 0; i < actions.Count; i++)
+            {
+                var a = actions[i];
+                var action = new AnimAction { Name = (string?)a?["name"] ?? "", Loop = (bool?)a?["loop"] ?? true, Stored = i == active ? null : new() };
+                if (action.Stored is { } stored && a?["tracks"] is JsonObject byObject)
+                    foreach (var (id, tracks) in byObject)
+                        if (ReadTracks(tracks) is { Count: > 0 } read) stored[id] = read;
+                scene.Actions.Add(action);
+            }
+            scene.SetActiveAction(active);
         }
         // 없는 부모·고리를 이루는 부모는 끊는다
         foreach (var o in scene.Objects)

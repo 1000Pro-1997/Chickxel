@@ -491,6 +491,18 @@ UiStrings.Anim_PpuTip,ゲームエンジンへ書き出すとき、1 ユニッ�
 UiStrings.Anim_PrevKey,"前のキー (,)","Previous key (,)"
 UiStrings.Anim_RefreshDocuments,開いているドキュメントを更新,Refresh the open documents
 UiStrings.Anim_Remove,削除（Delete — キーを選択している場合はそのキーを削除）,Delete (Delete — removes the selected key if there is one)
+UiStrings.Anim_ActionsTip,このファイルのアニメーション（歩く・攻撃など動作ごとに一つ — Unity のアニメーションクリップのように）。オブジェクト・階層・基本値は共有し、キーだけがアニメーションごとに別です。ゲームエンジンに書き出すとアニメーションごとにクリップ（Godot ではアニメーション）になり、リストの先頭がデフォルトで再生されます。,"Animations in this file (one per motion such as walk or attack, like Unity animation clips). Objects, hierarchy and base values are shared; only the keys differ per animation. Engine export writes one clip per animation (an animation in Godot), and the first one in the list plays by default."
+UiStrings.Anim_ActionDefault,アニメーション,Animation
+UiStrings.Anim_ActionNew,新しいアニメーション,New animation
+UiStrings.Anim_ActionNewTip,新しいアニメーション（キーなし）,New animation (no keys)
+UiStrings.Anim_ActionMenuTip,アニメーションメニュー,Animation menu
+UiStrings.Anim_ActionDuplicate,このアニメーションを複製,Duplicate this animation
+UiStrings.Anim_ActionLoop,ゲームエンジンでループ,Loop in game engines
+UiStrings.Anim_ActionMoveUp,前へ（先頭 = ゲームエンジンのデフォルト）,Move up (first = engine default)
+UiStrings.Anim_ActionMoveDown,後ろへ,Move down
+UiStrings.Anim_ActionDelete,このアニメーションを削除,Delete this animation
+UiStrings.Anim_ActionNamePrompt,アニメーション名,Animation name
+UiStrings.Anim_ActionDeleteAsk,アニメーション「{0}」とそのキーをすべて削除しますか？,Delete the animation '{0}' and all its keys?
 UiStrings.Anim_Rename,名前の変更,Rename
 UiStrings.Anim_Save,保存…,Save…
 UiStrings.Anim_SaveAs,名前を付けて保存…,Save as…
