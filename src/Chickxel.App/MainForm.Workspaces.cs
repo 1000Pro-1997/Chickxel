@@ -116,6 +116,7 @@ public sealed partial class MainForm
         _cbRight.IsVisible = _cbAiSeparator.IsVisible = _cbToolName.IsVisible = _cbHint.IsVisible = draw;
         UpdateWorkspaceTabs();
         UpdateAiButton();
+        UpdateWorkspaceBar();
         if (draw) _canvas.Focus();
         else if (!IsInWorkspace(FocusManager?.GetFocusedElement())) _slots[workspace].Content?.Focus();
     }
@@ -198,6 +199,25 @@ public sealed partial class MainForm
         content.IsVisible = true;
         if (_workspace == kind) ShowWorkspace(Workspace.Draw);
         else UpdateWorkspaceTabs();
+        UpdateWorkspaceBar();
+    }
+
+    /// <summary>위 막대 AI 단추 옆 자리: 탭 안에서 보고 있는 도구의 옵션 막대(<see cref="IWorkspaceBar"/>).</summary>
+    private readonly ContentControl _workspaceBarHost = new() { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 4, 0) };
+    private IWorkspaceBar? _workspaceBarOwner;
+
+    /// <summary>보고 있는 탭에 맞춰 옵션 막대를 가져오거나 돌려준다.</summary>
+    internal void UpdateWorkspaceBar()
+    {
+        var want = _workspace != Workspace.Draw && _slots[_workspace] is { Content: not null, Tool: IWorkspaceBar bar } ? bar : null;
+        if (ReferenceEquals(want, _workspaceBarOwner)) return;
+        if (_workspaceBarOwner is { } old)
+        {
+            _workspaceBarHost.Content = null;
+            old.ReturnBar();
+        }
+        _workspaceBarOwner = want;
+        if (want is not null) _workspaceBarHost.Content = want.TakeBar();
     }
 
     /// <summary>탭의 도구가 열림(탭 안이든 창이든): 탭에 열림 표시, 우클릭 메뉴의 끄기·창으로 떼기·본 창에 넣기가 할 일.</summary>
@@ -209,6 +229,7 @@ public sealed partial class MainForm
         slot.PopOut = popOut;
         slot.DockIn = dockIn;
         UpdateWorkspaceTabs();
+        UpdateWorkspaceBar();
     }
 
     /// <summary>탭의 도구가 닫힘.</summary>
@@ -220,6 +241,7 @@ public sealed partial class MainForm
         slot.Close = null;
         UndockWorkspace(kind);
         UpdateWorkspaceTabs();
+        UpdateWorkspaceBar();
     }
 
     /// <summary>그 탭에 열려 있는 도구(없으면 null).</summary>
@@ -371,6 +393,18 @@ public sealed partial class MainForm
             _text.FontWeight = _active ? FontWeight.SemiBold : FontWeight.Normal;
         }
     }
+}
+
+/// <summary>
+/// 자기 옵션 막대를 둔 작업 화면 도구(애니메이션 — 배경 그림·스냅). 본 창 탭에 넣어 보고 있으면 그 막대를 본 창 위 막대의 AI 단추 옆(그리기의 보기 단추 자리)으로 옮겨 오고,
+/// 다른 탭으로 가거나 창으로 떼면 돌려준다(<see cref="MainForm.UpdateWorkspaceBar"/>).
+/// </summary>
+internal interface IWorkspaceBar
+{
+    /// <summary>막대를 자기 자리에서 빼서 준다.</summary>
+    Control TakeBar();
+    /// <summary>준 막대를 자기 자리로 되돌린다(본 창이 먼저 떼어 둠).</summary>
+    void ReturnBar();
 }
 
 /// <summary>

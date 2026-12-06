@@ -121,14 +121,17 @@ internal sealed partial class AnimationEditor
         GalleryUploadDialog.Run(project, Math.Clamp(Frame, 0, frames.Images.Count - 1), owner);
     }
 
-    /// <summary>애니메이션 파일을 연다(파일 목록·파일 > 열기 — 고친 것이 있으면 먼저 버릴지 묻는다). 열었으면 true.</summary>
+    /// <summary>애니메이션 파일을 탭으로 연다(파일 목록·파일 > 열기 — 이미 열려 있으면 그 탭으로). 열었으면 true.</summary>
     internal bool OpenPath(string path)
     {
-        if (string.Equals(_path, path, StringComparison.OrdinalIgnoreCase) && !_dirty) return true;
-        if (!ConfirmDiscard()) return false;
+        if (TabOf(path) is { } open)
+        {
+            SwitchTab(open);
+            return true;
+        }
         try
         {
-            ReplaceScene(AnimSceneFile.Load(path), path);
+            OpenScene(AnimSceneFile.Load(path), path);
             return true;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or System.Text.Json.JsonException or FormatException)

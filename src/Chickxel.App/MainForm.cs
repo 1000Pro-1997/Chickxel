@@ -562,6 +562,9 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         var claude = _tbChat = BarButton(ai, Ui.IconLabel(VectorIcon.Bot, "AI", 14), MainStrings.Ui_055, AiButtonClick);
         claude.Padding = new Thickness(6, 2, 7, 2);
         bar.Children.Insert(0, ai);
+        // AI 단추 왼쪽: 탭 안 도구의 옵션 막대(애니메이션 배경 그림·스냅 — IWorkspaceBar)
+        DockPanel.SetDock(_workspaceBarHost, Dock.Right);
+        bar.Children.Insert(1, _workspaceBarHost);
 
         // 왼쪽: 작업 화면 탭(그리기 · 효과 만들기 — MainForm.Workspaces.cs)
         bar.Children.Add(BuildWorkspaceTabs());

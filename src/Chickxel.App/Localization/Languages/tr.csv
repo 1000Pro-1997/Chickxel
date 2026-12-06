@@ -523,6 +523,8 @@ UiStrings.Anim_ExportResult,"Dışa aktarıldı: {0}","Exported: {0}"
 UiStrings.Anim_ImportAnimations,Animasyonlar,Animations
 UiStrings.Anim_ImportAnimationsTip,"Yalnızca animasyon dosyalarını (.chickxel-anim) gösterir. Burada açmak için çift tıkla.","Show only animation files (.chickxel-anim). Double-click one to open it here."
 UiStrings.Anim_AllKeysRow,Tümü,All
+UiStrings.Anim_Untitled,"Yeni animasyon","New animation"
+UiStrings.Anim_NewTab,"Yeni animasyon (yeni sekme)","New animation (new tab)"
 UiStrings.Anim_Rename,Yeniden adlandır,Rename
 UiStrings.Anim_Save,Kaydet…,Save…
 UiStrings.Anim_SaveAs,Farklı kaydet…,Save as…

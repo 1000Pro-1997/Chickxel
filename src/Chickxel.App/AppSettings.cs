@@ -53,8 +53,10 @@ public sealed class AppSettings
     public bool AnimFilesVisible { get; set; } = true;
     /// <summary>애니메이션 무대 손잡이를 고른 오브젝트의 로컬 축으로 그리고 쓰는지(끄면 글로벌 — 장면 가로·세로).</summary>
     public bool AnimLocalSpace { get; set; }
-    /// <summary>애니메이션 작업 화면에 마지막으로 열려 있던 애니메이션 파일(다음에 켜면 다시 엶 — 새 장면이면 null).</summary>
+    /// <summary>애니메이션 작업 화면에서 고른 탭의 애니메이션 파일(다음에 켜면 그 탭을 고름 — 새 장면이면 null).</summary>
     public string? AnimLastFile { get; set; }
+    /// <summary>애니메이션 작업 화면 탭에 열려 있던 애니메이션 파일들(탭 차례 — 다음에 켜면 다시 엶).</summary>
+    public List<string>? AnimOpenFiles { get; set; }
     /// <summary>애니메이션 인스펙터의 위치·회전·크기 값을 글로벌(장면 기준 — 부모 변형을 더함)로 보이고 고치는지(끄면 로컬 — 부모 기준 값).</summary>
     public bool AnimGlobalPosition { get; set; }
     public bool AnimGlobalRotation { get; set; }

@@ -523,6 +523,8 @@ UiStrings.Anim_ExportResult,已导出：{0},"Exported: {0}"
 UiStrings.Anim_ImportAnimations,动画,Animations
 UiStrings.Anim_ImportAnimationsTip,只显示动画文件（.chickxel-anim）。双击即可在此打开。,"Show only animation files (.chickxel-anim). Double-click one to open it here."
 UiStrings.Anim_AllKeysRow,全部,All
+UiStrings.Anim_Untitled,新动画,"New animation"
+UiStrings.Anim_NewTab,新动画（新标签页）,"New animation (new tab)"
 UiStrings.Anim_Rename,重命名,Rename
 UiStrings.Anim_Save,保存…,Save…
 UiStrings.Anim_SaveAs,另存为…,Save as…

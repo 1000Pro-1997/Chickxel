@@ -23,7 +23,7 @@ internal sealed record AnimationImport(string Name, SpriteProject? Project, IRea
 /// 칸: 왼쪽 오브젝트 목록 | 무대 / 재생 줄 · 타임라인 | 오른쪽 인스펙터(선택한 오브젝트 · 장면 · 그림으로 만들기).
 /// 값을 바꾸면: 그 값에 키가 있거나 녹화 중이면 지금 프레임에 키, 아니면 기본값(<see cref="AnimObject.Set"/>). 실행 취소는 장면 사본으로.
 /// </summary>
-internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
+internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWorkspaceBar
 {
     private AnimScene _scene = new();
     private readonly Func<Visual, string, bool, AnimationImport?> _loadFile;
@@ -207,10 +207,14 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
         var toolBar = BuildToolBar();
         DockPanel.SetDock(toolBar, Dock.Left);
         stageHost.Children.Add(toolBar);
-        // 도구 막대 오른쪽 위: 스냅 옵션 막대(장면 폭만큼)
-        var snapBar = BuildSnapBar();
-        DockPanel.SetDock(snapBar, Dock.Top);
-        stageHost.Children.Add(snapBar);
+        // 도구 막대 오른쪽 위: 애니메이션 파일 탭 줄, 그 오른쪽 끝에 배경 그림·스냅 막대(본 창 탭에 넣으면 본 창 위 막대 AI 단추 옆으로 옮겨 감 — IWorkspaceBar)
+        _snapRow = BuildSnapBar();
+        _snapSlot.Child = _snapRow;
+        DockPanel.SetDock(_snapSlot, Dock.Right);
+        var stageTop = new DockPanel { Background = AppTheme.PanelBrush, Children = { _snapSlot, _tabStrip } };
+        DockPanel.SetDock(stageTop, Dock.Top);
+        InitTabs();
+        stageHost.Children.Add(stageTop);
         stageHost.Children.Add(_stage);
         (_center, _centerRow, _centerSplitter) = MakeRowSplit(stageHost, bottom, fixedFirst: false, 230);
         var center = _center;
@@ -409,7 +413,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
         AddRootHandler(KeyDownEvent, OnKey);
         Closing += (_, e) =>
         {
-            if (!ConfirmDiscard()) e.Cancel = true;
+            if (!ConfirmDiscardAll()) e.Cancel = true;
         };
         Closed += (_, _) =>
         {
@@ -438,18 +442,8 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
         _timer.Tick += (_, _) => Tick();
 
         RefreshAll();
-        // 지난번에 열려 있던 애니메이션 파일을 다시 연다(없거나 못 읽으면 빈 장면 그대로)
-        if (App.Settings.AnimLastFile is { } last && File.Exists(last))
-        {
-            try
-            {
-                ReplaceScene(AnimSceneFile.Load(last), last);
-            }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or System.Text.Json.JsonException or FormatException)
-            {
-                App.Settings.AnimLastFile = null;
-            }
-        }
+        RefreshTabs();
+        RestoreTabs();
     }
 
     private static Control Gap() => new Border { Width = 1, Height = 18, Background = AppTheme.BorderBrush, Margin = new Thickness(6, 0) };
@@ -588,7 +582,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
     /// </summary>
     private Control BuildSnapBar()
     {
-        var row = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Spacing = 2 };
+        var row = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center, Spacing = 2 };
         void Add(string text, string tip, string title, string unit, decimal min, decimal max, int decimals, decimal[] presets,
             Func<bool> get, Action<bool> set, Func<float> getStep, Action<float> setStep)
         {
@@ -636,14 +630,24 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
             () => s.AnimSnapRotate, v => s.AnimSnapRotate = v, () => s.AnimSnapRotateStep, v => s.AnimSnapRotateStep = v);
         Add(UiStrings.Anim_SnapScale, UiStrings.Anim_SnapScaleTip, UiStrings.Anim_SnapScaleTitle, "×", 0.01m, 10, 2, [0.05m, 0.1m, 0.25m, 0.5m, 1],
             () => s.AnimSnapScale, v => s.AnimSnapScale = v, () => s.AnimSnapScaleStep, v => s.AnimSnapScaleStep = v);
-        return new Border
-        {
-            Background = AppTheme.PanelBrush,
-            BorderBrush = AppTheme.BorderBrush,
-            BorderThickness = new Thickness(0, 0, 0, 1),
-            Padding = new Thickness(6, 2),
-            Child = row,
-        };
+        return row;
+    }
+
+    /// <summary>배경 그림·스냅 막대(<see cref="BuildSnapBar"/>)와 창 안의 그 자리(탭 줄 오른쪽 끝 — 본 창 탭에 넣으면 비고 본 창 위 막대로 감).</summary>
+    private readonly Control _snapRow;
+    private readonly Border _snapSlot = new() { Padding = new Thickness(6, 2), BorderBrush = AppTheme.BorderBrush, BorderThickness = new Thickness(0, 0, 0, 2) };
+
+    Control IWorkspaceBar.TakeBar()
+    {
+        _snapSlot.Child = null;
+        _snapSlot.IsVisible = false;
+        return _snapRow;
+    }
+
+    void IWorkspaceBar.ReturnBar()
+    {
+        _snapSlot.Child = _snapRow;
+        _snapSlot.IsVisible = true;
     }
 
     // ───────────── 타임라인 넓히기(재생 줄 오른쪽 끝 단추) ─────────────
@@ -1341,7 +1345,10 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
     }
 
     private void UpdateTitle()
-        => Title = UiStrings.Anim_Title + (_path is null ? "" : " — " + Path.GetFileName(_path)) + (_dirty ? " *" : "");
+    {
+        Title = UiStrings.Anim_Title + (_path is null ? "" : " — " + Path.GetFileName(_path)) + (_dirty ? " *" : "");
+        RefreshTabs();
+    }
 
     // ───────────── 목록 ─────────────
 
@@ -2129,48 +2136,25 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
     /// <summary>앱을 닫기 전(본 창이 물어봄): 물었으면 닫힐 때 다시 묻지 않는다.</summary>
     internal bool ConfirmCloseForApp()
     {
-        if (!ConfirmDiscard()) return false;
+        if (!ConfirmDiscardAll()) return false;
         _confirmedClose = true;
         return true;
     }
 
-    private void NewScene()
-    {
-        if (!ConfirmDiscard()) return;
-        ReplaceScene(new AnimScene(), null);
-    }
+    private void NewScene() => OpenScene(new AnimScene(), null);
 
     private void OpenFile()
     {
-        if (!ConfirmDiscard()) return;
         if (Ui.OpenFile(this, UiStrings.Anim_Open, _folder(), new FileFilter(UiStrings.Anim_FileFilter, "*" + AnimSceneFile.Extension)) is not { } path) return;
         try
         {
-            ReplaceScene(AnimSceneFile.Load(path), path);
+            if (TabOf(path) is { } open) SwitchTab(open);
+            else OpenScene(AnimSceneFile.Load(path), path);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or System.Text.Json.JsonException or FormatException)
         {
             Ui.Error(this, string.Format(CultureInfo.CurrentCulture, UiStrings.Anim_OpenFailed, ex.Message));
         }
-    }
-
-    private void ReplaceScene(AnimScene scene, string? path)
-    {
-        _scene = scene;
-        _path = path;
-        _dirty = false;
-        _undo.Clear();
-        _redo.Clear();
-        _selectedId = null;
-        _selection.Clear();
-        SelectedKeys.Clear();
-        UpdateTitle();
-        SetFrame(0);
-        _stage.Fit();
-        RefreshAll();
-        App.Settings.AnimLastFile = path;
-        // 넣어 온 문서가 그사이 바뀌었으면(효과 등) 열자마자 가져온다
-        Dispatcher.UIThread.Post(SyncSources);
     }
 
     private bool SaveFile(bool saveAs)
@@ -2192,9 +2176,9 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
             return false;
         }
         _path = path;
-        App.Settings.AnimLastFile = path;
         _dirty = false;
         UpdateTitle();
+        SaveOpenTabs();
         // 내보내기 목록에서 '저장할 때' 체크한 줄을 같이 만든다(그리기 저장과 같음 — 못 쓰면 알리고 저장은 그대로)
         if (_scene.Exports.Where(e => e.OnSave).ToList() is { Count: > 0 } onSave) RunExport(onSave, this);
         return true;

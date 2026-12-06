@@ -3891,6 +3891,8 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="Anim_ImportAnimations" xml:space="preserve"><value>Animations</value></data>
   <data name="Anim_ImportAnimationsTip" xml:space="preserve"><value>Show only animation files (.chickxel-anim). Double-click one to open it here.</value></data>
   <data name="Anim_AllKeysRow" xml:space="preserve"><value>All</value></data>
+  <data name="Anim_Untitled" xml:space="preserve"><value>New animation</value></data>
+  <data name="Anim_NewTab" xml:space="preserve"><value>New animation (new tab)</value></data>
   <data name="Anim_Rename" xml:space="preserve"><value>Rename</value></data>
   <data name="Anim_Unparent" xml:space="preserve"><value>Unparent</value></data>
   <data name="Anim_Visible" xml:space="preserve"><value>Visible</value></data>
