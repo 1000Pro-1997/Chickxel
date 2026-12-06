@@ -1,0 +1,26 @@
+# 의존성 버전 확인(매주). 보안 업데이트는 저장소 설정의 Dependabot security updates가 따로 바로 올린다.
+# PR은 생태계마다 하나로 묶어 수를 줄인다. 외부 작성자 Action은 커밋 SHA로 고정해 두었으므로 이 PR이 SHA와 주석을 함께 올린다.
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directories:
+      - "/src/*"
+      - "/tests/*"
+      - "/tools/*"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      avalonia:
+        patterns: ["Avalonia*"]
+      nuget:
+        patterns: ["*"]
+        exclude-patterns: ["Avalonia*"]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
