@@ -286,6 +286,48 @@ public class AnimSceneTests
         }
     }
 
+    [Fact]
+    public void LayerSkins_ComeInAsSwitchableSkins_AndRoundTrip()
+    {
+        var p = new SpriteProject(8, 8);
+        var hair = p.AddPart(p.AddEmptyParent("body"), "Hair", 8, 8, new System.Drawing.Point(0, 0));
+        var red = new PixelImage(8, 8);
+        red[1, 1] = Red;
+        p.SetCel(p.IndexOf(hair), 0, red);
+        p.AddSkin(hair, "curly");
+        var blue = new PixelImage(8, 8);
+        blue[3, 2] = Blue;
+        p.SetCel(p.IndexOf(hair), 0, blue);
+        p.SetActiveSkin(hair, hair.Skins[0]);
+
+        var o = AnimProjectImport.FromProject(p).Single(x => x.Name == "Hair");
+        // 두 스킨이 칠한 자리를 합친 (1,1)–(3,2) 3×2로 같은 자리에서 잘림, 문서에서 보던 첫 스킨을 입음(문서 스킨은 그대로)
+        Assert.Equal([hair.Skins[0].Name, "curly"], o.Skins.Select(k => k.Name));
+        Assert.Equal(0, o.SkinIndex);
+        Assert.Same(hair.Skins[0], hair.ActiveSkin);
+        Assert.Equal((3, 2), (o.Frames[0].Width, o.Frames[0].Height));
+        Assert.Equal(Red, o.Frames[0][0, 0]);
+        o.SetSkin(1);
+        Assert.Equal(Blue, o.Frames[0][2, 1]);
+        Assert.Equal(0, o.Frames[0][0, 0].A);
+
+        var scene = new AnimScene { Objects = [o] };
+        var path = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N") + AnimSceneFile.Extension);
+        try
+        {
+            AnimSceneFile.Save(scene, path);
+            var back = AnimSceneFile.Load(path).Objects[0];
+            Assert.Equal(1, back.SkinIndex);
+            Assert.Equal(Blue, back.Frames[0][2, 1]);
+            back.SetSkin(0);
+            Assert.Equal(Red, back.Frames[0][0, 0]);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
     /// <summary>부모 아래 오브젝트(부모: 자리·Z 회전·크기·불투명도, 피벗 있음).</summary>
     private static (AnimScene Scene, AnimObject Child, AnimObject Parent) Family(float parentX, float parentY)
     {

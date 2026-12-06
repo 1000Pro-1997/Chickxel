@@ -24,16 +24,40 @@ public static class AnimProjectImport
 
     private static void AddLayer(SpriteProject project, Layer layer, AnimObject? parent, PointF parentPivot, List<int> durations, List<AnimObject> list)
     {
-        // 자기 그림만(자식은 따로 오브젝트) 프레임마다 캔버스 크기로
-        var full = new List<PixelImage>();
-        for (int f = 0; f < project.Frames.Count; f++)
+        // 자기 그림만(자식은 따로 오브젝트) 프레임마다 캔버스 크기로. 스킨이 둘 이상이면 스킨마다(잠깐 입혀 그리고 되돌림 — 문서 보기는 그대로)
+        List<PixelImage> Draw()
         {
-            var image = new PixelImage(project.Width, project.Height);
-            project.FlattenInto(image, f, includeHidden: true, layerFilter: l => ReferenceEquals(l, layer));
-            full.Add(image);
+            var images = new List<PixelImage>();
+            for (int f = 0; f < project.Frames.Count; f++)
+            {
+                var image = new PixelImage(project.Width, project.Height);
+                project.FlattenInto(image, f, includeHidden: true, layerFilter: l => ReferenceEquals(l, layer));
+                images.Add(image);
+            }
+            return images;
         }
+        var skins = new List<(Skin Skin, List<PixelImage> Images)>();
+        List<PixelImage> full;
+        if (layer.Model is null && layer.Skins.Count > 1)
+        {
+            var was = layer.ActiveSkinRaw;
+            try
+            {
+                foreach (var skin in layer.Skins)
+                {
+                    layer.SetActiveSkinRaw(skin);
+                    skins.Add((skin, Draw()));
+                }
+            }
+            finally
+            {
+                layer.SetActiveSkinRaw(was);
+            }
+            full = skins.First(k => ReferenceEquals(k.Skin, layer.ActiveSkin)).Images;
+        }
+        else full = Draw();
         var bounds = Rectangle.Empty;
-        foreach (var image in full)
+        foreach (var image in skins.Count > 0 ? skins.SelectMany(k => k.Images) : full)
         {
             var b = image.GetOpaqueBounds();
             if (b.Width > 0 && b.Height > 0) bounds = bounds.IsEmpty ? b : Rectangle.Union(bounds, b);
@@ -43,8 +67,14 @@ public static class AnimProjectImport
         var o = new AnimObject { Name = layer.Name, ParentId = parent?.Id, Visible = layer.Visible };
         if (!bounds.IsEmpty)
         {
-            o.Frames.AddRange(full.Select(i => i.Crop(bounds)));
             o.FrameDurations.AddRange(durations);
+            if (skins.Count > 0)
+            {
+                // 스킨: 모두 같은 범위로 잘라(피벗 같음) 담고 문서에서 보던 스킨을 입힘
+                o.Skins.AddRange(skins.Select(k => new AnimSkin(k.Skin.Name, [.. k.Images.Select(i => i.Crop(bounds))])));
+                o.SetSkin(skins.FindIndex(k => ReferenceEquals(k.Skin, layer.ActiveSkin)));
+            }
+            else o.Frames.AddRange(full.Select(i => i.Crop(bounds)));
             // 문서 태그는 그림 애니메이션 키가 태그로 고를 수 있게
             if (full.Count > 1) o.Tags.AddRange(project.Tags.Select(t => new AnimFrameTag(t.Name, t.From, t.To)));
             // 3D 레이어: 프레임마다 변형과 레이어 그림 자리(잘라 낸 그림 기준), 셀을 지운 프레임은 안 보임, 효과 피벗 — 돌리면 모델을 돌려 다시 그리고 레이어 효과를 입힌다

@@ -46,6 +46,13 @@ public static class AnimSceneFile
                 ["pivotX"] = o.PivotX,
                 ["pivotY"] = o.PivotY,
                 ["frames"] = new JsonArray([.. o.Frames.Select(f => (JsonNode)Png(f))]),
+                // 스킨(둘 이상일 때): 이름과 프레임. 입힌 스킨 번호 — frames는 그 스킨 그림(예전 앱도 읽게)
+                ["skins"] = o.Skins.Count == 0 ? null : new JsonArray([.. o.Skins.Select((k, i) => (JsonNode)new JsonObject
+                {
+                    ["name"] = k.Name,
+                    ["frames"] = i == o.SkinIndex ? null : new JsonArray([.. k.Frames.Select(f => (JsonNode)Png(f))]),
+                })]),
+                ["skin"] = o.Skins.Count == 0 ? null : o.SkinIndex,
                 ["durations"] = new JsonArray([.. o.FrameDurations.Select(d => (JsonNode)d)]),
                 ["tags"] = o.Tags.Count == 0 ? null : new JsonArray([.. o.Tags.Select(t => (JsonNode)new JsonObject { ["name"] = t.Name, ["from"] = t.From, ["to"] = t.To })]),
                 ["values"] = values,
@@ -140,6 +147,19 @@ public static class AnimSceneFile
             };
             foreach (var f in node["frames"]?.AsArray() ?? [])
                 if ((string?)f is { } data) o.Frames.Add(PngIO.Load(new MemoryStream(Convert.FromBase64String(data))));
+            if (node["skins"] is JsonArray skinNodes && skinNodes.Count > 1)
+            {
+                int active = Math.Clamp((int?)node["skin"] ?? 0, 0, skinNodes.Count - 1);
+                for (int i = 0; i < skinNodes.Count; i++)
+                {
+                    var frames = i == active ? [.. o.Frames]
+                        : (skinNodes[i]?["frames"]?.AsArray() ?? []).Select(f => (string?)f is { } d ? PngIO.Load(new MemoryStream(Convert.FromBase64String(d))) : null)
+                            .OfType<PixelImage>().ToList();
+                    o.Skins.Add(new AnimSkin((string?)skinNodes[i]?["name"] ?? "", frames));
+                }
+                // 프레임 수가 다른 스킨(손상된 파일)은 빼지 않고 그대로 — 입힐 때 그 프레임 수로
+                o.SetSkin(active);
+            }
             var durations = node["durations"]?.AsArray().Select(d => (int?)d ?? 100).ToList() ?? [];
             for (int i = 0; i < o.Frames.Count; i++) o.FrameDurations.Add(i < durations.Count ? Math.Max(1, durations[i]) : 100);
             foreach (var t in node["tags"]?.AsArray() ?? [])

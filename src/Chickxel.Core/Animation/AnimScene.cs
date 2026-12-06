@@ -226,6 +226,21 @@ public sealed class AnimObject
     public Dictionary<AnimProperty, float> Values { get; init; } = new();
     public Dictionary<AnimProperty, AnimTrack> Tracks { get; init; } = new();
 
+    /// <summary>스킨들(넣어 온 레이어에 스킨이 둘 이상일 때 — 아니면 비었음). 지금 그림(<see cref="Frames"/>)은 <see cref="SkinIndex"/> 스킨의 프레임.</summary>
+    public List<AnimSkin> Skins { get; init; } = new();
+
+    /// <summary>지금 입힌 스킨 번호(<see cref="Skins"/>가 비었으면 0).</summary>
+    public int SkinIndex { get; private set; }
+
+    /// <summary>스킨을 바꿔 입힌다(그림 프레임이 그 스킨 것으로). 범위 밖이면 그대로.</summary>
+    public void SetSkin(int index)
+    {
+        if ((uint)index >= (uint)Skins.Count) return;
+        SkinIndex = index;
+        Frames.Clear();
+        Frames.AddRange(Skins[index].Frames);
+    }
+
     public static float DefaultValue(AnimProperty p) => p is AnimProperty.ScaleX or AnimProperty.ScaleY or AnimProperty.Opacity or AnimProperty.Active ? 1 : 0;
 
     /// <summary>키가 없을 때의 값.</summary>
@@ -354,6 +369,8 @@ public sealed class AnimObject
         PivotY = PivotY,
         Values = new(Values),
         Tracks = Tracks.ToDictionary(kv => kv.Key, kv => kv.Value.Clone()),
+        Skins = [.. Skins],
+        SkinIndex = SkinIndex,
     };
 
     /// <summary>
@@ -390,6 +407,9 @@ public sealed class AnimObject
         return (Frames[index], 0, 0, false);
     }
 }
+
+/// <summary>오브젝트 그림의 스킨 하나(넣어 온 문서 레이어의 스킨): 이름과 그 스킨의 프레임(모든 스킨이 같은 크기·피벗 — 레이어 스킨을 모두 담는 범위로 자름).</summary>
+public sealed record AnimSkin(string Name, IReadOnlyList<PixelImage> Frames);
 
 /// <summary>
 /// 장면 안의 애니메이션 하나(유니티 애니메이션 클립처럼 — 걷기·공격 같은 동작마다 하나): 이름, 게임 엔진에서 되풀이하는지, 고르지 않은 동안 맡아 둔 키.

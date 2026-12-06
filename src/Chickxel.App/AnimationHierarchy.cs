@@ -167,7 +167,16 @@ internal sealed class AnimationHierarchy : Control
             if (o.Frames.Count > 0) DrawThumb(g, o.Frames[0], icon);
             else VectorIcons.Draw(g, VectorIcon.Package, icon, 16, AppTheme.DimTextBrush, 1.6);
             x += 21;
-            AppTheme.DrawTextIn(g, o.Name, new Rect(x, y, Math.Max(1, w - x - 4), RowHeight), shown ? AppTheme.TextBrush : AppTheme.DimTextBrush, 12);
+            // 스킨이 있으면 오른쪽 끝에 지금 스킨 칩(누르면 스킨 고르기)
+            double right = w - 4;
+            if (SkinChip(o, y, w) is { } chip)
+            {
+                g.DrawRectangle(AppTheme.InputBrush, new Pen(AppTheme.BorderBrush, 1), chip, 3, 3);
+                AppTheme.DrawTextIn(g, o.Skins[o.SkinIndex].Name, new Rect(chip.X + 5, chip.Y, chip.Width - 19, chip.Height), AppTheme.TextBrush, 11);
+                VectorIcons.Draw(g, VectorIcon.ChevronDown, new Rect(chip.Right - 13, chip.Y + 3, 10, 10), 10, AppTheme.DimTextBrush, 1.8);
+                right = chip.X - 4;
+            }
+            AppTheme.DrawTextIn(g, o.Name, new Rect(x, y, Math.Max(1, right - x), RowHeight), shown ? AppTheme.TextBrush : AppTheme.DimTextBrush, 12);
         }
         if (_drop is { LineRow: var line } && line >= 0)
         {
@@ -181,6 +190,29 @@ internal sealed class AnimationHierarchy : Control
     /// <summary>
     /// 나무 선: 위 단계 세로선(그 단계에 아래로 더 있는 동안), 부모에서 내려와 이 줄로 꺾이는 선(마지막 자식이면 여기서 끝), 펼친 부모면 화살표 아래에서 자식으로.
     /// </summary>
+
+    /// <summary>스킨 칩 자리(줄 오른쪽 끝 — 스킨 이름 폭, 너무 길면 줄 폭의 반까지). 스킨이 둘 미만이면 null.</summary>
+    private static Rect? SkinChip(AnimObject o, double rowTop, double width)
+    {
+        if (o.Skins.Count < 2) return null;
+        double text = Math.Min(AppTheme.MeasureText(o.Skins[o.SkinIndex].Name, 11).Width, Math.Max(24, width / 2 - 24));
+        double chipWidth = text + 24;
+        return new Rect(width - 4 - chipWidth, rowTop + 3, chipWidth, RowHeight - 6);
+    }
+
+    /// <summary>스킨 고르기 메뉴(지금 스킨에 표시). 고르면 그 오브젝트(고른 것 중 하나면 같은 이름 스킨이 있는 고른 것 모두)에 입힌다.</summary>
+    private void ShowSkinMenu(AnimObject o)
+    {
+        var items = new List<object>();
+        for (int i = 0; i < o.Skins.Count; i++)
+        {
+            int index = i;
+            var item = new MenuItem { Header = o.Skins[i].Name, ToggleType = MenuItemToggleType.Radio, IsChecked = i == o.SkinIndex };
+            item.Click += (_, _) => _ed.SetSkin(o, o.Skins[index].Name);
+            items.Add(item);
+        }
+        PopupMenus.Show(this, items, PlacementMode.Pointer);
+    }
 
     /// <summary>체크 칸: 켜면 강조색 칸에 흰 체크, 끄면 빈 테두리.</summary>
     private static void DrawCheck(DrawingContext g, Rect box, bool on)
@@ -253,6 +285,11 @@ internal sealed class AnimationHierarchy : Control
         if (pos.X < Gutter)
         {
             _ed.SetActive(o, !o.IsActiveAt(_ed.Frame));
+            return;
+        }
+        if (SkinChip(o, RowTop(r), Bounds.Width) is { } chip && chip.Contains(pos))
+        {
+            ShowSkinMenu(o);
             return;
         }
         double chevron = ContentX(_rows[r].Depth);

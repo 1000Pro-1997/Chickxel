@@ -1001,6 +1001,19 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
     }
 
     /// <summary>
+    /// 스킨을 입힌다(넣어 온 레이어의 스킨 중 이름이 <paramref name="name"/>인 것). <paramref name="o"/>가 고른 것 중 하나면 그 이름의 스킨이 있는 고른 것 모두에.
+    /// 키가 아니라 오브젝트 설정(모든 애니메이션에 같음).
+    /// </summary>
+    internal void SetSkin(AnimObject o, string name)
+    {
+        var targets = (IsSelected(o) ? SelectedObjects.ToList() : [o]).Where(t => t.Skins.Any(k => k.Name == name)).ToList();
+        Change(null, () =>
+        {
+            foreach (var t in targets) t.SetSkin(t.Skins.FindIndex(k => k.Name == name));
+        });
+    }
+
+    /// <summary>
     /// 켜고 끈다(유니티 게임 오브젝트 켜기처럼 — 지금 프레임에 켜짐 키). <paramref name="o"/>가 고른 것 중 하나면 고른 것 모두를.
     /// </summary>
     internal void SetActive(AnimObject o, bool on)
