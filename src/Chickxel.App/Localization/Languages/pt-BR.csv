@@ -553,6 +553,7 @@ UiStrings.AnimFx_Hint,"Arraste para um objeto na linha do tempo ou no palco","Dr
 UiStrings.AnimFx_NoMatch,"Nenhum efeito corresponde.","No effect matches."
 UiStrings.AnimFx_Pixel,"Pintar em pixels da imagem","Paint in picture pixels"
 UiStrings.AnimFx_PixelTip,"Ligado: pinta o rastro na grade de pixels da imagem (pixel art). Desligado: desenha suave na resolução da tela, com cores que se misturam e somem.","On: paints the trail on the picture-pixel grid (pixel art). Off: draws it smoothly at screen resolution, with colors blending and fading out."
+UiStrings.AnimFx_GradientInfo,"Escolha uma cor sólida ou um degradê, como nas cores dos efeitos de Desenhar. O degradê vai da cabeça do rastro (onde a lâmina está agora) até a cauda (a parte mais antiga). Defina o degradê como uma cor que muda com o tempo para mudar a cor do início do efeito até ele sumir. A cor da borda continua sendo usada na borda clara por cima.","Pick a solid color or a gradient, like the colors of Draw effects. A gradient runs from the head of the trail (where the blade is now) to the tail (the older part). Set the gradient to one color that changes over time to change the color from when the effect starts until it fades. The edge color is still used for the bright rim on top."
 UiStrings.Anim_Rename,Renomear,Rename
 UiStrings.Anim_Save,Salvar…,Save…
 UiStrings.Anim_SaveAs,Salvar como…,Save as…

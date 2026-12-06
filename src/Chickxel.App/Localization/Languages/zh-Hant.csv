@@ -549,6 +549,7 @@ UiStrings.AnimFx_Hint,拖到時間軸或舞台上的物件,"Drag onto an object 
 UiStrings.AnimFx_NoMatch,沒有符合的效果。,"No effect matches."
 UiStrings.AnimFx_Pixel,按圖像像素繪製,"Paint in picture pixels"
 UiStrings.AnimFx_PixelTip,開啟：按圖像像素格繪製軌跡（像素畫）。關閉：以螢幕解析度平滑繪製，顏色漸變並淡出。,"On: paints the trail on the picture-pixel grid (pixel art). Off: draws it smoothly at screen resolution, with colors blending and fading out."
+UiStrings.AnimFx_GradientInfo,像繪圖效果的顏色一樣選擇單色或漸層。漸層從軌跡頭部（刀刃此刻經過的一側）塗到尾部（較舊的一側）。把漸層設為隨時間變化的單一顏色，顏色會從效果開始到消失一直變化。邊緣色仍用於上面的亮邊。,"Pick a solid color or a gradient, like the colors of Draw effects. A gradient runs from the head of the trail (where the blade is now) to the tail (the older part). Set the gradient to one color that changes over time to change the color from when the effect starts until it fades. The edge color is still used for the bright rim on top."
 UiStrings.Anim_Rename,重新命名,Rename
 UiStrings.Anim_Save,儲存…,Save…
 UiStrings.Anim_SaveAs,另存新檔…,Save as…

@@ -553,6 +553,7 @@ UiStrings.AnimFx_Hint,"Arrastra a un objeto de la línea de tiempo o del escenar
 UiStrings.AnimFx_NoMatch,"Ningún efecto coincide.","No effect matches."
 UiStrings.AnimFx_Pixel,"Pintar en píxeles de la imagen","Paint in picture pixels"
 UiStrings.AnimFx_PixelTip,"Activado: pinta la estela en la cuadrícula de píxeles de la imagen (pixel art). Desactivado: la dibuja suave a la resolución de pantalla, con colores que se funden y se desvanecen.","On: paints the trail on the picture-pixel grid (pixel art). Off: draws it smoothly at screen resolution, with colors blending and fading out."
+UiStrings.AnimFx_GradientInfo,"Elige un color sólido o un degradado, como en los colores de los efectos de Dibujar. El degradado va de la cabeza de la estela (donde está la hoja ahora) a la cola (la parte más antigua). Si pones el degradado como un color que cambia con el tiempo, el color cambia desde que empieza el efecto hasta que se desvanece. El color de borde se sigue usando para el borde brillante de encima.","Pick a solid color or a gradient, like the colors of Draw effects. A gradient runs from the head of the trail (where the blade is now) to the tail (the older part). Set the gradient to one color that changes over time to change the color from when the effect starts until it fades. The edge color is still used for the bright rim on top."
 UiStrings.Anim_Rename,Renombrar,Rename
 UiStrings.Anim_Save,Guardar…,Save…
 UiStrings.Anim_SaveAs,Guardar como…,Save as…

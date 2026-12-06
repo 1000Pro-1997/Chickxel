@@ -1,5 +1,6 @@
 using System.Numerics;
 using System.Runtime.CompilerServices;
+using Chickxel.Core.Edit;
 using Chickxel.Core.Model;
 
 namespace Chickxel.Core.Animation;
@@ -25,8 +26,10 @@ public sealed class AnimEffect
     /// <summary>마지막 프레임(포함). 그 뒤로 <see cref="Trail"/>프레임 동안 남은 궤적이 사라진다.</summary>
     public int To { get; set; }
     public bool Enabled { get; set; } = true;
-    /// <summary>띠 색.</summary>
+    /// <summary>띠 색(<see cref="Gradient"/>가 없을 때).</summary>
     public Color32 Color { get; set; } = new(110, 190, 255);
+    /// <summary>띠 그라데이션(그리기 효과의 색과 같음 — 궤적 머리에서 꼬리로, 모양이 '시간'이면 효과가 진행하며 바뀜). null이면 일반색 <see cref="Color"/>.</summary>
+    public EffectColorGradient? Gradient { get; set; }
     /// <summary>가장 새로 지나간 쪽(앞 가장자리) 색.</summary>
     public Color32 Edge { get; set; } = new(235, 248, 255);
     /// <summary>궤적이 남는 길이(프레임).</summary>
@@ -49,7 +52,7 @@ public sealed class AnimEffect
     public AnimEffect Copy() => new()
     {
         ObjectId = ObjectId, Kind = Kind, From = From, To = To, Enabled = Enabled, Color = Color, Edge = Edge,
-        Trail = Trail, Inner = Inner, Dither = Dither, Front = Front, Pixel = Pixel,
+        Trail = Trail, Inner = Inner, Dither = Dither, Front = Front, Pixel = Pixel, Gradient = Gradient,
     };
 }
 
@@ -144,18 +147,21 @@ public static class AnimEffectRenderer
                 // 바깥 가장자리(칼끝이 지난 곳)는 진하고 밝게, 안쪽은 옅게
                 float glow = Math.Clamp((r - 0.72f) / 0.22f, 0, 1) * (1 - a * 0.8f);
                 float alpha = covered / (float)(ss * ss) * MathF.Pow(1 - a, 0.9f) * (0.2f + 0.8f * MathF.Pow(r, 1.5f));
+                var bandColor = BandColor(e, a, frame, x0 / ss + ox, y0 / ss + oy);
                 if (e.Pixel)
                 {
-                    // 픽셀 아트: 비치는 정도를 따로 두지 않고 보이는 밝기(진하기 + 가장자리 빛)를 불투명한 색 단계로 — 옅은 안쪽은 빠지고, 꼬리 끝만 반투명 한 단계
+                    // 픽셀 아트: 보이는 밝기(진하기 + 가장자리 빛)로 색 세 단계(띠 색 · 밝은 색 · 가장자리 색), 비치는 정도는 세 단계(35 · 65 · 100%) —
+                    // 밝은 테는 불투명, 안쪽은 매끈할 때처럼 비침(성기게면 가장 옅은 곳은 바둑판으로)
                     bool odd = ((x0 / ss + ox + y0 / ss + oy) & 1) == 1;
+                    if (alpha < 0.08f || (e.Dither && alpha < 0.2f && odd)) continue;
                     float level = alpha * 0.6f + glow * 0.4f + (glow > 0 ? 0.15f : 0);
-                    if (level < (e.Dither && odd ? 0.2f : 0.26f)) continue;
-                    var tone = level > 0.62f ? e.Edge : level > 0.44f ? Mix(e.Color, e.Edge, 0.45f) : e.Color;
-                    tones[oy * ow + ox] = (tone.WithAlpha((byte)(level < 0.32f ? tone.A / 2 : tone.A)), true);
+                    var tone = level > 0.62f ? e.Edge : level > 0.44f ? Mix(bandColor, e.Edge, 0.45f) : bandColor;
+                    float stepped = level > 0.44f ? 1 : alpha >= 0.45f ? 0.65f : 0.35f;
+                    tones[oy * ow + ox] = (tone.WithAlpha((byte)Math.Round(tone.A * stepped)), true);
                     any = true;
                     continue;
                 }
-                var c = Mix(e.Color, e.Edge, glow);
+                var c = Mix(bandColor, e.Edge, glow);
                 result.Pixels[oy * ow + ox] = c.WithAlpha((byte)Math.Clamp(Math.Round(c.A * alpha), 0, 255));
                 any = true;
             }
@@ -177,6 +183,16 @@ public static class AnimEffectRenderer
                 }
         }
         return any ? (result, view.OriginX + x0 * unit, view.OriginY + y0 * unit, cell) : null;
+    }
+
+    /// <summary>
+    /// 띠 색: 일반색이면 <see cref="AnimEffect.Color"/>, 그라데이션이면 궤적 머리(새것 0)에서 꼬리(오래된 것 1)로 — 모양이 '시간'(Uniform)이면 효과가 진행한 만큼(켜진 첫 프레임 0 → 사라질 때 1) 한 색.
+    /// </summary>
+    private static Color32 BandColor(AnimEffect e, float age, double frame, int x, int y)
+    {
+        if (e.Gradient is not { } g) return e.Color;
+        double position = g.Shape == EffectGradientShape.Uniform ? Math.Clamp((frame - e.From) / Math.Max(0.25, e.To - e.From + e.Trail), 0, 1) : age;
+        return EffectGradientSampler.SampleAt(g, position, x, y);
     }
 
     private static Color32 Mix(Color32 a, Color32 b, float t) => new(

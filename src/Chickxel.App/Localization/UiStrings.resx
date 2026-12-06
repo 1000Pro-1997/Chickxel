@@ -9231,6 +9231,7 @@ Esc·바깥 누르기: 닫기</value></data>
   <data name="AnimFx_NoMatch" xml:space="preserve"><value>찾는 효과가 없습니다.</value></data>
   <data name="AnimFx_Pixel" xml:space="preserve"><value>그림 픽셀로 칠하기</value></data>
   <data name="AnimFx_PixelTip" xml:space="preserve"><value>켜면 궤적을 그림 픽셀 칸에 맞춰 칠합니다(픽셀 아트). 끄면 화면 해상도로 매끈하게 그리고 색이 이어지며 옅어집니다.</value></data>
+  <data name="AnimFx_GradientInfo" xml:space="preserve"><value>그리기 효과의 색처럼 일반색이나 그라데이션을 고릅니다. 그라데이션은 궤적 머리(지금 칼이 지나는 쪽)에서 꼬리(오래된 쪽)로 칠합니다. 그라데이션 모양을 시간에 따라 바뀌는 한 색으로 두면, 효과가 켜진 처음부터 사라질 때까지 색이 바뀝니다. 가장자리 색은 그 위 밝은 테에 따로 씁니다.</value></data>
   <data name="Anim_Rename" xml:space="preserve"><value>이름 바꾸기</value></data>
   <data name="Anim_Unparent" xml:space="preserve"><value>부모에서 빼기</value></data>
   <data name="Anim_Visible" xml:space="preserve"><value>보이기</value></data>

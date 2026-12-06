@@ -251,6 +251,11 @@ internal sealed partial class AnimationEditor
     private CheckBox? _effectEnabled, _effectDither, _effectFront, _effectPixel;
     private NumericUpDown? _effectFrom, _effectTo, _effectTrail, _effectInner;
     private Button? _effectColor, _effectEdge;
+    /// <summary>띠 색 방식(일반색 · 그라데이션 — 그리기 효과 색과 같은 고르기)과 그라데이션 편집기.</summary>
+    private ComboBox? _effectColorMode;
+    private GradientEditor? _effectGradient;
+    /// <summary>일반색으로 바꿨다 다시 그라데이션으로 오면 되살릴 마지막 그라데이션.</summary>
+    private EffectColorGradient? _lastEffectGradient;
 
     /// <summary>고른 효과 설정 묶음(인스펙터 맨 위).</summary>
     private void BuildEffectInspector(Func<(string, Control)[], Control> rows)
@@ -269,6 +274,28 @@ internal sealed partial class AnimationEditor
         _effectTo.ValueChanged += (_, _) => ChangeEffect("fxTo", e => e.To = Math.Max(e.From, (int)_effectTo.NumValue()));
         _effectColor = ColorButton(UiStrings.AnimFx_Color, e => e.Color, (e, c) => e.Color = c);
         _effectEdge = ColorButton(UiStrings.AnimFx_Edge, e => e.Edge, (e, c) => e.Edge = c);
+        _effectColorMode = Ui.Combo(104, UiStrings.S_EffectColorEditors_EffectColorEditor_87B10DCF76, UiStrings.S_EffectColorEditors_EffectColorEditor_14AD8463A1);
+        _effectGradient = new GradientEditor(spatialAngle: true) { MaxWidth = GradientBar.PreferredWidth, HorizontalAlignment = HorizontalAlignment.Left, IsVisible = false };
+        EffectColorGradient Edited() => new()
+        {
+            Stops = _effectGradient.Stops, AlphaStops = _effectGradient.AlphaStops, Angle = _effectGradient.Angle, Shape = _effectGradient.Shape,
+            Animated = _effectGradient.Animated, Reverse = _effectGradient.Reverse, Cycles = _effectGradient.Cycles, Easing = _effectGradient.Easing,
+            PingPong = _effectGradient.PingPong, Interpolation = _effectGradient.Interpolation, ColorSpace = _effectGradient.ColorSpace, Dither = _effectGradient.Dither,
+        };
+        _effectGradient.Changed += () => ChangeEffect("fxGradient", e => e.Gradient = _lastEffectGradient = Edited());
+        _effectColorMode.SelectionChanged += (_, _) =>
+        {
+            if (_syncing || SelectedEffect is not { } fx || _effectColorMode.SelectedIndex < 0) return;
+            bool gradient = _effectColorMode.SelectedIndex == 1;
+            if (gradient == fx.Gradient is not null) return;
+            // 처음 그라데이션: 띠 색 → 가장자리 색(머리에서 꼬리로)
+            var next = gradient ? _lastEffectGradient ?? new EffectColorGradient
+            {
+                Stops = [new GradientStop(0, fx.Color), new GradientStop(1, fx.Edge)],
+                AlphaStops = EditorContext.DefaultGradientAlphaStops,
+            } : null;
+            ChangeEffect(null, e => e.Gradient = next);
+        };
         _effectTrail = Ui.Num(0.25m, 60, 3, 70, decimals: 2, increment: 0.5m).Presets(1, 2, 3, 4, 6).Tip(UiStrings.AnimFx_TrailTip);
         _effectTrail.ValueChanged += (_, _) => ChangeEffect("fxTrail", e => e.Trail = (float)_effectTrail.NumValue());
         _effectInner = Ui.Num(0, 100, 40, 70).Presets(0, 25, 40, 60, 80).Unit("%").Tip(UiStrings.AnimFx_InnerTip);
@@ -289,7 +316,7 @@ internal sealed partial class AnimationEditor
             ("", head),
             ("", _effectEnabled),
             (UiStrings.AnimFx_Frames, Ui.Row(_effectFrom, Ui.Label("–"), _effectTo)),
-            (UiStrings.AnimFx_Color, _effectColor),
+            (UiStrings.AnimFx_Color, Ui.Stack(Ui.Row(_effectColor, _effectColorMode, Ui.InfoBadge(UiStrings.AnimFx_GradientInfo)), _effectGradient)),
             (UiStrings.AnimFx_Edge, _effectEdge),
             (UiStrings.AnimFx_Trail, _effectTrail),
             (UiStrings.AnimFx_Inner, _effectInner),
@@ -322,6 +349,14 @@ internal sealed partial class AnimationEditor
         _effectFrom!.Value = e.From;
         _effectTo!.Value = e.To;
         _effectColor!.Background = new Avalonia.Media.SolidColorBrush(e.Color.ToColor());
+        _effectColor.IsVisible = e.Gradient is null;
+        _effectColorMode!.SelectedIndex = e.Gradient is null ? 0 : 1;
+        _effectGradient!.IsVisible = e.Gradient is not null;
+        if (e.Gradient is { } g)
+        {
+            _lastEffectGradient = g;
+            _effectGradient.Load(g.Stops, g.AlphaStops, g.Interpolation, g.Dither, g.Angle, g.Shape, g.Animated, g.Reverse, g.Cycles, g.Easing, g.PingPong, g.ColorSpace);
+        }
         _effectEdge!.Background = new Avalonia.Media.SolidColorBrush(e.Edge.ToColor());
         _effectTrail!.Value = (decimal)e.Trail;
         _effectInner!.Value = e.Inner;

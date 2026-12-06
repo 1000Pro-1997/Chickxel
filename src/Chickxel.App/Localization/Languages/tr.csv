@@ -549,6 +549,7 @@ UiStrings.AnimFx_Hint,"Zaman çizelgesindeki veya sahnedeki bir nesneye sürükl
 UiStrings.AnimFx_NoMatch,"Eşleşen efekt yok.","No effect matches."
 UiStrings.AnimFx_Pixel,"Resim pikselleriyle boya","Paint in picture pixels"
 UiStrings.AnimFx_PixelTip,"Açık: izi resim piksel ızgarasında boyar (piksel sanatı). Kapalı: ekran çözünürlüğünde yumuşak çizer, renkler geçişli ve solarak.","On: paints the trail on the picture-pixel grid (pixel art). Off: draws it smoothly at screen resolution, with colors blending and fading out."
+UiStrings.AnimFx_GradientInfo,"Çizim efektlerinin renkleri gibi düz renk veya degrade seçin. Degrade, izin başından (bıçağın şu an olduğu yer) kuyruğuna (eski kısım) gider. Degradeyi zamanla değişen tek renk yaparsanız renk, efekt başladığından kaybolana kadar değişir. Kenar rengi yine üstteki parlak kenarda kullanılır.","Pick a solid color or a gradient, like the colors of Draw effects. A gradient runs from the head of the trail (where the blade is now) to the tail (the older part). Set the gradient to one color that changes over time to change the color from when the effect starts until it fades. The edge color is still used for the bright rim on top."
 UiStrings.Anim_Rename,Yeniden adlandır,Rename
 UiStrings.Anim_Save,Kaydet…,Save…
 UiStrings.Anim_SaveAs,Farklı kaydet…,Save as…

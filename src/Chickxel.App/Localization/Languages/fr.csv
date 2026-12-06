@@ -553,6 +553,7 @@ UiStrings.AnimFx_Hint,"Glissez sur un objet de la chronologie ou de la scène","
 UiStrings.AnimFx_NoMatch,"Aucun effet ne correspond.","No effect matches."
 UiStrings.AnimFx_Pixel,"Peindre en pixels de l'image","Paint in picture pixels"
 UiStrings.AnimFx_PixelTip,"Activé : peint la traînée sur la grille des pixels de l'image (pixel art). Désactivé : la dessine lisse à la résolution de l'écran, avec des couleurs fondues qui s'estompent.","On: paints the trail on the picture-pixel grid (pixel art). Off: draws it smoothly at screen resolution, with colors blending and fading out."
+UiStrings.AnimFx_GradientInfo,"Choisissez une couleur unie ou un dégradé, comme pour les couleurs des effets de Dessin. Le dégradé va de la tête de la traînée (là où passe la lame) à la queue (la partie ancienne). Réglez le dégradé sur une couleur qui change avec le temps pour changer la couleur du début de l'effet jusqu'à sa disparition. La couleur de bord sert toujours au liseré clair par-dessus.","Pick a solid color or a gradient, like the colors of Draw effects. A gradient runs from the head of the trail (where the blade is now) to the tail (the older part). Set the gradient to one color that changes over time to change the color from when the effect starts until it fades. The edge color is still used for the bright rim on top."
 UiStrings.Anim_Rename,Renommer,Rename
 UiStrings.Anim_Save,Enregistrer…,Save…
 UiStrings.Anim_SaveAs,Enregistrer sous…,Save as…

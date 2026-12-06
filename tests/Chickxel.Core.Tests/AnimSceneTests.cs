@@ -552,11 +552,11 @@ public class AnimSceneTests
             AnimRenderer.Render(scene, frame, image, view, snap: true);
             return image;
         }
-        // 휘두르는 중: 칼날 뒤(지나온 쪽)에 궤적 — 그림 픽셀로 칠하면 불투명한 색 단계(꼬리 끝만 반투명 한 단계, 픽셀 아트)
+        // 휘두르는 중: 칼날 뒤(지나온 쪽)에 궤적 — 그림 픽셀로 칠하면 비치는 정도가 세 단계(35 · 65 · 100%, 픽셀 아트)
         var mid = Render(2);
         var trail = mid.Pixels.Where(c => c.A > 0 && c != Red).ToList();
         Assert.NotEmpty(trail);
-        Assert.All(trail, c => Assert.Contains(c.A, new byte[] { 127, 255 }));
+        Assert.All(trail, c => Assert.Contains(c.A, new byte[] { 89, 166, 255 }));
         Assert.Contains(Color32.White, trail);
         // 칼날은 그대로 앞에 보임(궤적은 뒤)
         fx.Enabled = false;
@@ -571,12 +571,17 @@ public class AnimSceneTests
         // 끝 프레임 뒤 궤적 길이만큼 지나면 사라짐, 길이는 궤적이 사라질 때까지
         Assert.Equal(8, scene.Length);
         Assert.DoesNotContain(Blue, Render(7.5).Pixels);
+        // 그라데이션 띠(머리 → 꼬리): 일반색이 아닌 그라데이션 색이 칠해짐
+        var green = new Color32(0, 255, 0);
+        fx.Gradient = new EffectColorGradient { Stops = [new Chickxel.Core.Edit.GradientStop(0, green), new Chickxel.Core.Edit.GradientStop(1, green)] };
+        Assert.Contains(Render(2).Pixels, c => c.A > 0 && c.G > c.B && c != Red);
         var path = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N") + AnimSceneFile.Extension);
         try
         {
             AnimSceneFile.Save(scene, path);
             var back = AnimSceneFile.Load(path).Action.Effects.Single();
             Assert.True(back.Pixel);
+            Assert.Equal(green, back.Gradient!.Stops[0].Color);
             Assert.Equal((fx.Id, sword.Id, 0, 4, 3f, false, Blue, Color32.White), (back.Id, back.ObjectId, back.From, back.To, back.Trail, back.Dither, back.Color, back.Edge));
         }
         finally

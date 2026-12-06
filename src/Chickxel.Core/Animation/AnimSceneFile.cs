@@ -114,6 +114,7 @@ public static class AnimSceneFile
         ["dither"] = e.Dither,
         ["front"] = e.Front ? true : null,
         ["pixel"] = e.Pixel,
+        ["gradient"] = e.Gradient is { } g ? EffectCodec.WriteGradients(new Dictionary<string, EffectColorGradient> { ["color"] = g }) : null,
     };
 
     /// <summary>효과 한 줄(모르는 종류·오브젝트 없음은 null).</summary>
@@ -131,6 +132,7 @@ public static class AnimSceneFile
         e.Dither = (bool?)n["dither"] ?? e.Dither;
         e.Front = (bool?)n["front"] ?? false;
         e.Pixel = (bool?)n["pixel"] ?? true;
+        if (n["gradient"] is JsonObject gradient && EffectCodec.ReadGradients(gradient).TryGetValue("color", out var g)) e.Gradient = g;
         return e;
     }
 
