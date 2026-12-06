@@ -524,6 +524,8 @@ UiStrings.Anim_ExportListInfo,"O que esta animação exporta (salvo no arquivo d
 UiStrings.Anim_ExportAllActions,"Todas as animações","All animations"
 UiStrings.Anim_ExportActionCount,"{0} animação(ões)","{0} animation(s)"
 UiStrings.Anim_ExportResult,"Exportado: {0}","Exported: {0}"
+UiStrings.Anim_ImportAnimations,Animações,Animations
+UiStrings.Anim_ImportAnimationsTip,"Mostra apenas arquivos de animação (.chickxel-anim). Clique duas vezes para abrir um aqui.","Show only animation files (.chickxel-anim). Double-click one to open it here."
 UiStrings.Anim_Rename,Renomear,Rename
 UiStrings.Anim_Save,Salvar…,Save…
 UiStrings.Anim_SaveAs,Salvar como…,Save as…

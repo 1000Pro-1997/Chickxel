@@ -1604,18 +1604,29 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
 
         var host = new Border { Child = _browser };
         var files = new ToggleButton { Content = Ui.IconLabel(VectorIcon.FolderOpen, UiStrings.Anim_ImportFiles), IsChecked = true, Focusable = false };
+        var animations = new ToggleButton { Content = Ui.IconLabel(VectorIcon.Film, UiStrings.Anim_ImportAnimations), Focusable = false }.Tip(UiStrings.Anim_ImportAnimationsTip);
         var opened = new ToggleButton { Content = Ui.IconLabel(VectorIcon.Image, UiStrings.Anim_ImportDocuments), Focusable = false };
-        void Show(bool showFiles)
+        // 0 = 파일, 1 = 애니메이션 파일만(같은 파일 브라우저), 2 = 열린 문서
+        void Show(int mode)
         {
-            files.IsChecked = showFiles;
-            opened.IsChecked = !showFiles;
-            host.Child = showFiles ? _browser : docs;
-            if (!showFiles) RefreshDocuments();
+            files.IsChecked = mode == 0;
+            animations.IsChecked = mode == 1;
+            opened.IsChecked = mode == 2;
+            if (mode < 2) _browser.AnimationsOnly = mode == 1;
+            host.Child = mode < 2 ? _browser : docs;
+            if (mode == 2) RefreshDocuments();
         }
-        files.Click += (_, _) => Show(true);
-        opened.Click += (_, _) => Show(false);
-        var head = Ui.Row(files, opened, Ui.InfoBadge(UiStrings.Anim_ImportInfo));
-        head.Margin = new Thickness(4, 4, 4, 2);
+        files.Click += (_, _) => Show(0);
+        animations.Click += (_, _) => Show(1);
+        opened.Click += (_, _) => Show(2);
+        // 칸이 좁으면 다음 줄로(단추 셋 + 정보박스)
+        var head = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(4, 4, 4, 2) };
+        foreach (var c in new Control[] { files, animations, opened, Ui.InfoBadge(UiStrings.Anim_ImportInfo) })
+        {
+            c.Margin = new Thickness(0, 0, 4, 2);
+            c.VerticalAlignment = VerticalAlignment.Center;
+            head.Children.Add(c);
+        }
         DockPanel.SetDock(head, Dock.Top);
         return new DockPanel { Background = AppTheme.PanelBrush, Children = { head, host } };
     }

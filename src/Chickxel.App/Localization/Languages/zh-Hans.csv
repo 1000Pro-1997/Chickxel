@@ -520,6 +520,8 @@ UiStrings.Anim_ExportListInfo,此动画要导出的内容（随动画文件一�
 UiStrings.Anim_ExportAllActions,所有动画,"All animations"
 UiStrings.Anim_ExportActionCount,"{0} 个动画","{0} animation(s)"
 UiStrings.Anim_ExportResult,已导出：{0},"Exported: {0}"
+UiStrings.Anim_ImportAnimations,动画,Animations
+UiStrings.Anim_ImportAnimationsTip,只显示动画文件（.chickxel-anim）。双击即可在此打开。,"Show only animation files (.chickxel-anim). Double-click one to open it here."
 UiStrings.Anim_Rename,重命名,Rename
 UiStrings.Anim_Save,保存…,Save…
 UiStrings.Anim_SaveAs,另存为…,Save as…

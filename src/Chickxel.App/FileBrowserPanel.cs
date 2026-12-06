@@ -357,6 +357,19 @@ public sealed partial class FileBrowserPanel : UserControl
     /// </summary>
     public bool ActivateOnDoubleClick { get; init; }
 
+    /// <summary>애니메이션 파일(<c>.chickxel-anim</c>)만 보이는지(내보낸 결과물은 그 아래 묶음 그대로) — 애니메이션 가져오기 칸의 '애니메이션' 단추. 바꾸면 목록을 다시 만든다.</summary>
+    public bool AnimationsOnly
+    {
+        get => _animationsOnly;
+        set
+        {
+            if (_animationsOnly == value) return;
+            _animationsOnly = value;
+            RefreshList();
+        }
+    }
+    private bool _animationsOnly;
+
     public event EventHandler<string>? FileActivated;
     /// <summary>새 프로젝트를 만들 폴더.</summary>
     public event EventHandler<string>? NewImageRequested;
@@ -505,7 +518,9 @@ public sealed partial class FileBrowserPanel : UserControl
         // 프로젝트가 내보낸 그림(등록된 결과물 + 같은 폴더의 이름이 프로젝트 이름으로 시작하는 그림·영상)은 따로 칸을 만들지 않고 프로젝트 묶음으로 펼친다.
         var family = ProjectFamily.Group(projects, media, project => IsAnimation(project) ? [] : ProjectIO.GetRegisteredExportPaths(project, App.PathCipher));
         var grouped = family.Values.SelectMany(c => c).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        var files = SetGroups(projects.Concat(media.Where(m => !grouped.Contains(m))).Order(StringComparer.OrdinalIgnoreCase), family, (_search.Text ?? "").Trim());
+        var shown = projects.Concat(media.Where(m => !grouped.Contains(m)));
+        if (_animationsOnly) shown = shown.Where(IsAnimation);
+        var files = SetGroups(shown.Order(StringComparer.OrdinalIgnoreCase), family, (_search.Text ?? "").Trim());
 
         var pending = new List<(string Path, DateTime Stamp)>();
         FileItem? kept = null;
