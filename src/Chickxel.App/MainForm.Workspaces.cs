@@ -105,6 +105,7 @@ public sealed partial class MainForm
             workspace = Workspace.Draw;
         }
         _workspace = workspace;
+        UpdateGalleryButton();
         bool draw = workspace == Workspace.Draw;
         foreach (var (kind, slot) in _slots)
             if (slot.Content is { } content) content.IsVisible = kind == workspace;

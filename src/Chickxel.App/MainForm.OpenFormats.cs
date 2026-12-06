@@ -23,8 +23,9 @@ public sealed partial class MainForm
     private void OpenFileDialogCmd()
     {
         var paths = Ui.OpenFiles(this, MainStrings.Message_290, _browser.CurrentFolder ?? _settings.LastFolder,
-            new FileFilter(MainStrings.Open_FilterSupported, MediaFormats.Patterns(MediaFormats.AllExtensions)),
+            new FileFilter(MainStrings.Open_FilterSupported, MediaFormats.Patterns([.. MediaFormats.AllExtensions, Chickxel.Core.Animation.AnimSceneFile.Extension])),
             new FileFilter(MainStrings.Ui_292, MediaFormats.Patterns(SpriteProject.FileExtensions)),
+            new FileFilter(Localization.UiStrings.Anim_FileFilter, "*" + Chickxel.Core.Animation.AnimSceneFile.Extension),
             new FileFilter(MainStrings.Open_FilterImages, MediaFormats.Patterns(MediaFormats.ImageExtensions)),
             new FileFilter(MainStrings.Open_FilterAnimations, MediaFormats.Patterns(MediaFormats.AnimationExtensions)),
             new FileFilter(MainStrings.Open_FilterVideos, MediaFormats.Patterns(MediaFormats.VideoExtensions)),

@@ -503,6 +503,26 @@ UiStrings.Anim_ActionMoveDown,下移,Move down
 UiStrings.Anim_ActionDelete,刪除此動畫,Delete this animation
 UiStrings.Anim_ActionNamePrompt,動畫名稱,Animation name
 UiStrings.Anim_ActionDeleteAsk,要刪除動畫「{0}」及其所有關鍵影格嗎？,Delete the animation '{0}' and all its keys?
+UiStrings.Anim_FileExport,匯出…,Export…
+UiStrings.Anim_FileExportTip,將動畫匯出為 GIF、APNG、逐格 PNG 或 MP4 檔案（每個動畫一個；放在動畫檔旁邊時，檔案清單會把它們歸在該檔案下）,"Exports animations as GIF, APNG, PNG per frame or MP4 files, one per animation. Next to the animation file, they're grouped under it in the file list."
+UiStrings.Anim_FileExportTitle,匯出動畫,Export animation
+UiStrings.Anim_FileExportOk,匯出,Export
+UiStrings.Anim_FileExportActions,動畫,Animations
+UiStrings.Anim_FileExportFormat,格式,Format
+UiStrings.Anim_FormatGif,GIF,GIF
+UiStrings.Anim_FormatApng,APNG（動態 PNG）,APNG (animated PNG)
+UiStrings.Anim_FormatFrames,逐格 PNG（資料夾）,PNG per frame (folder)
+UiStrings.Anim_FormatMp4,MP4 影片,MP4 video
+UiStrings.Anim_FormatMp4Info,MP4 由 ffmpeg 產生（請在偏好設定中指定路徑或安裝）。透明處以場景背景色（沒有則為白色）填滿，小圖依像素放大。,"MP4 is made with ffmpeg (set its path in Preferences or install it). Transparent areas are filled with the scene background (white if none), and small pictures are enlarged pixel by pixel."
+UiStrings.Anim_FileExportPlace,儲存位置,Save to
+UiStrings.Anim_FileExportFolder,資料夾,Folder
+UiStrings.Anim_FileExportName,名稱,Name
+UiStrings.Anim_FileExportOverwrite,"將覆寫下列檔案：
+{0}","These files will be overwritten:
+{0}"
+UiStrings.Anim_FileExportFailed,無法匯出：{0},Couldn't export: {0}
+UiStrings.Anim_FileExportSkipped,因無內容或過大而略過的動畫：{0},Skipped animations with nothing to draw or too large: {0}
+UiStrings.FileBrowser_AnimationBadge,動畫檔 — 在動畫分頁中開啟,Animation file — opens in the Animation tab
 UiStrings.Anim_Rename,重新命名,Rename
 UiStrings.Anim_Save,儲存…,Save…
 UiStrings.Anim_SaveAs,另存新檔…,Save as…

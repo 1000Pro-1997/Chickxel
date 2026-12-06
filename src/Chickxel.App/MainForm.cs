@@ -1880,7 +1880,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         UpdateTileMode();
         UpdateModelMode();
         _miPlayTest.IsEnabled = has;
-        _galleryButton.IsEnabled = has;
+        UpdateGalleryButton();
         UpdateTitle();
         UpdateStatus();
         UpdateUndoItems();
@@ -2616,6 +2616,12 @@ public sealed partial class MainForm : Window, Ai.IAiHost
             if (interactive) Ui.Error(this, message);
             return false;
         }
+        // 애니메이션 파일은 애니메이션 탭에서 연다
+        if (full.EndsWith(Chickxel.Core.Animation.AnimSceneFile.Extension, StringComparison.OrdinalIgnoreCase))
+        {
+            OpenWorkspace(Workspace.Animation);
+            return WorkspaceTool(Workspace.Animation) is AnimationEditor animation && animation.OpenPath(full);
+        }
         var target = !SpriteProject.IsProjectFile(full) && ProjectImport.FindProjectForImage(full, App.PathCipher) is { } owner
             ? owner
             : full;
@@ -2816,9 +2822,18 @@ public sealed partial class MainForm : Window, Ai.IAiHost
     /// <summary>파일 > 갤러리에 올리기(메뉴 줄 갤러리 단추도): 타임라인에서 고른 프레임을 넘겨 창을 열고, 올렸으면 다음 저장 때 다시 권할 수 있게 한다.</summary>
     private void UploadToGallery()
     {
+        // 애니메이션 탭: 고른 애니메이션을 그린 프레임을 올린다
+        if (_workspace == Workspace.Animation && WorkspaceTool(Workspace.Animation) is AnimationEditor animation)
+        {
+            animation.UploadToGallery();
+            return;
+        }
         if (_ctx.Project is not { } p) return;
         if (GalleryUploadDialog.Run(_ctx, this, _timeline.SelectedFrames())) _galleryButton.Uploaded(p);
     }
+
+    /// <summary>갤러리 단추: 열린 문서가 있거나 애니메이션 탭을 보고 있을 때.</summary>
+    private void UpdateGalleryButton() => _galleryButton.IsEnabled = _ctx.HasProject || _workspace == Workspace.Animation;
 
     /// <summary>자동 저장 타이머를 처음부터 다시 잰다(편집할 때마다 — 편집이 멈춘 지 정한 시간이 지나야 저장). 꺼져 있으면 멈춘다.</summary>
     private void RestartAutoSave()

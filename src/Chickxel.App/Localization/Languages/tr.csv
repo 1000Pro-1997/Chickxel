@@ -503,6 +503,26 @@ UiStrings.Anim_ActionMoveDown,Aşağı,Move down
 UiStrings.Anim_ActionDelete,Bu animasyonu sil,Delete this animation
 UiStrings.Anim_ActionNamePrompt,Animasyon adı,Animation name
 UiStrings.Anim_ActionDeleteAsk,'{0}' animasyonu ve tüm anahtarları silinsin mi?,Delete the animation '{0}' and all its keys?
+UiStrings.Anim_FileExport,Dışa aktar…,Export…
+UiStrings.Anim_FileExportTip,"Animasyonları GIF, APNG, kare başına PNG veya MP4 olarak dışa aktarır; her animasyon için bir dosya. Animasyon dosyasının yanındaysa dosya listesi onları onun altında toplar.","Exports animations as GIF, APNG, PNG per frame or MP4 files, one per animation. Next to the animation file, they're grouped under it in the file list."
+UiStrings.Anim_FileExportTitle,Animasyonu dışa aktar,Export animation
+UiStrings.Anim_FileExportOk,Dışa aktar,Export
+UiStrings.Anim_FileExportActions,Animasyonlar,Animations
+UiStrings.Anim_FileExportFormat,Biçim,Format
+UiStrings.Anim_FormatGif,GIF,GIF
+UiStrings.Anim_FormatApng,APNG (hareketli PNG),APNG (animated PNG)
+UiStrings.Anim_FormatFrames,Kare başına PNG (klasör),PNG per frame (folder)
+UiStrings.Anim_FormatMp4,MP4 video,MP4 video
+UiStrings.Anim_FormatMp4Info,"MP4 ffmpeg ile oluşturulur (yolunu Tercihler'de belirleyin veya kurun). Saydam alanlar sahne arka planıyla (yoksa beyaz) doldurulur, küçük resimler piksel piksel büyütülür.","MP4 is made with ffmpeg (set its path in Preferences or install it). Transparent areas are filled with the scene background (white if none), and small pictures are enlarged pixel by pixel."
+UiStrings.Anim_FileExportPlace,Kaydedilecek yer,Save to
+UiStrings.Anim_FileExportFolder,Klasör,Folder
+UiStrings.Anim_FileExportName,Ad,Name
+UiStrings.Anim_FileExportOverwrite,"Bu dosyaların üzerine yazılacak:
+{0}","These files will be overwritten:
+{0}"
+UiStrings.Anim_FileExportFailed,Dışa aktarılamadı: {0},Couldn't export: {0}
+UiStrings.Anim_FileExportSkipped,Çizilecek bir şey olmadığı veya çok büyük olduğu için atlanan animasyonlar: {0},Skipped animations with nothing to draw or too large: {0}
+UiStrings.FileBrowser_AnimationBadge,Animasyon dosyası — Animasyon sekmesinde açılır,Animation file — opens in the Animation tab
 UiStrings.Anim_Rename,Yeniden adlandır,Rename
 UiStrings.Anim_Save,Kaydet…,Save…
 UiStrings.Anim_SaveAs,Farklı kaydet…,Save as…

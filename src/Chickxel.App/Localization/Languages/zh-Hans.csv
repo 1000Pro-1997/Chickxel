@@ -503,6 +503,26 @@ UiStrings.Anim_ActionMoveDown,下移,Move down
 UiStrings.Anim_ActionDelete,删除此动画,Delete this animation
 UiStrings.Anim_ActionNamePrompt,动画名称,Animation name
 UiStrings.Anim_ActionDeleteAsk,要删除动画“{0}”及其所有关键帧吗？,Delete the animation '{0}' and all its keys?
+UiStrings.Anim_FileExport,导出…,Export…
+UiStrings.Anim_FileExportTip,将动画导出为 GIF、APNG、逐帧 PNG 或 MP4 文件（每个动画一个；放在动画文件旁边时，文件列表会把它们归在该文件下）,"Exports animations as GIF, APNG, PNG per frame or MP4 files, one per animation. Next to the animation file, they're grouped under it in the file list."
+UiStrings.Anim_FileExportTitle,导出动画,Export animation
+UiStrings.Anim_FileExportOk,导出,Export
+UiStrings.Anim_FileExportActions,动画,Animations
+UiStrings.Anim_FileExportFormat,格式,Format
+UiStrings.Anim_FormatGif,GIF,GIF
+UiStrings.Anim_FormatApng,APNG（动态 PNG）,APNG (animated PNG)
+UiStrings.Anim_FormatFrames,逐帧 PNG（文件夹）,PNG per frame (folder)
+UiStrings.Anim_FormatMp4,MP4 视频,MP4 video
+UiStrings.Anim_FormatMp4Info,MP4 由 ffmpeg 生成（请在偏好设置中指定路径或安装）。透明处用场景背景色（没有则为白色）填充，小图按像素放大。,"MP4 is made with ffmpeg (set its path in Preferences or install it). Transparent areas are filled with the scene background (white if none), and small pictures are enlarged pixel by pixel."
+UiStrings.Anim_FileExportPlace,保存位置,Save to
+UiStrings.Anim_FileExportFolder,文件夹,Folder
+UiStrings.Anim_FileExportName,名称,Name
+UiStrings.Anim_FileExportOverwrite,"将覆盖以下文件：
+{0}","These files will be overwritten:
+{0}"
+UiStrings.Anim_FileExportFailed,无法导出：{0},Couldn't export: {0}
+UiStrings.Anim_FileExportSkipped,因无内容或过大而跳过的动画：{0},Skipped animations with nothing to draw or too large: {0}
+UiStrings.FileBrowser_AnimationBadge,动画文件 — 在动画标签页中打开,Animation file — opens in the Animation tab
 UiStrings.Anim_Rename,重命名,Rename
 UiStrings.Anim_Save,保存…,Save…
 UiStrings.Anim_SaveAs,另存为…,Save as…

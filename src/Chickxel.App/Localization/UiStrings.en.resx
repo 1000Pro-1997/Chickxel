@@ -3866,6 +3866,25 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="Anim_ActionDelete" xml:space="preserve"><value>Delete this animation</value></data>
   <data name="Anim_ActionNamePrompt" xml:space="preserve"><value>Animation name</value></data>
   <data name="Anim_ActionDeleteAsk" xml:space="preserve"><value>Delete the animation '{0}' and all its keys?</value></data>
+  <data name="Anim_FileExport" xml:space="preserve"><value>Export…</value></data>
+  <data name="Anim_FileExportTip" xml:space="preserve"><value>Exports animations as GIF, APNG, PNG per frame or MP4 files, one per animation. Next to the animation file, they're grouped under it in the file list.</value></data>
+  <data name="Anim_FileExportTitle" xml:space="preserve"><value>Export animation</value></data>
+  <data name="Anim_FileExportOk" xml:space="preserve"><value>Export</value></data>
+  <data name="Anim_FileExportActions" xml:space="preserve"><value>Animations</value></data>
+  <data name="Anim_FileExportFormat" xml:space="preserve"><value>Format</value></data>
+  <data name="Anim_FormatGif" xml:space="preserve"><value>GIF</value></data>
+  <data name="Anim_FormatApng" xml:space="preserve"><value>APNG (animated PNG)</value></data>
+  <data name="Anim_FormatFrames" xml:space="preserve"><value>PNG per frame (folder)</value></data>
+  <data name="Anim_FormatMp4" xml:space="preserve"><value>MP4 video</value></data>
+  <data name="Anim_FormatMp4Info" xml:space="preserve"><value>MP4 is made with ffmpeg (set its path in Preferences or install it). Transparent areas are filled with the scene background (white if none), and small pictures are enlarged pixel by pixel.</value></data>
+  <data name="Anim_FileExportPlace" xml:space="preserve"><value>Save to</value></data>
+  <data name="Anim_FileExportFolder" xml:space="preserve"><value>Folder</value></data>
+  <data name="Anim_FileExportName" xml:space="preserve"><value>Name</value></data>
+  <data name="Anim_FileExportOverwrite" xml:space="preserve"><value>These files will be overwritten:
+{0}</value></data>
+  <data name="Anim_FileExportFailed" xml:space="preserve"><value>Couldn't export: {0}</value></data>
+  <data name="Anim_FileExportSkipped" xml:space="preserve"><value>Skipped animations with nothing to draw or too large: {0}</value></data>
+  <data name="FileBrowser_AnimationBadge" xml:space="preserve"><value>Animation file — opens in the Animation tab</value></data>
   <data name="Anim_Rename" xml:space="preserve"><value>Rename</value></data>
   <data name="Anim_Unparent" xml:space="preserve"><value>Unparent</value></data>
   <data name="Anim_Visible" xml:space="preserve"><value>Visible</value></data>

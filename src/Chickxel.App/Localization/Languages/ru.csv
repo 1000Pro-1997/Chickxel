@@ -503,6 +503,26 @@ UiStrings.Anim_ActionMoveDown,Ниже,Move down
 UiStrings.Anim_ActionDelete,Удалить эту анимацию,Delete this animation
 UiStrings.Anim_ActionNamePrompt,Название анимации,Animation name
 UiStrings.Anim_ActionDeleteAsk,Удалить анимацию «{0}» и все её ключи?,Delete the animation '{0}' and all its keys?
+UiStrings.Anim_FileExport,Экспорт…,Export…
+UiStrings.Anim_FileExportTip,"Экспортирует анимации в GIF, APNG, PNG по кадрам или MP4, по файлу на анимацию. Рядом с файлом анимации список файлов группирует их под ним.","Exports animations as GIF, APNG, PNG per frame or MP4 files, one per animation. Next to the animation file, they're grouped under it in the file list."
+UiStrings.Anim_FileExportTitle,Экспорт анимации,Export animation
+UiStrings.Anim_FileExportOk,Экспорт,Export
+UiStrings.Anim_FileExportActions,Анимации,Animations
+UiStrings.Anim_FileExportFormat,Формат,Format
+UiStrings.Anim_FormatGif,GIF,GIF
+UiStrings.Anim_FormatApng,APNG (анимированный PNG),APNG (animated PNG)
+UiStrings.Anim_FormatFrames,PNG по кадрам (папка),PNG per frame (folder)
+UiStrings.Anim_FormatMp4,Видео MP4,MP4 video
+UiStrings.Anim_FormatMp4Info,"MP4 создаётся с помощью ffmpeg (укажите путь в настройках или установите его). Прозрачные области заливаются фоном сцены (белым, если его нет), маленькие изображения увеличиваются попиксельно.","MP4 is made with ffmpeg (set its path in Preferences or install it). Transparent areas are filled with the scene background (white if none), and small pictures are enlarged pixel by pixel."
+UiStrings.Anim_FileExportPlace,Куда сохранить,Save to
+UiStrings.Anim_FileExportFolder,Папка,Folder
+UiStrings.Anim_FileExportName,Имя,Name
+UiStrings.Anim_FileExportOverwrite,"Эти файлы будут перезаписаны:
+{0}","These files will be overwritten:
+{0}"
+UiStrings.Anim_FileExportFailed,Не удалось экспортировать: {0},Couldn't export: {0}
+UiStrings.Anim_FileExportSkipped,"Пропущены анимации, в которых нечего рисовать или которые слишком велики: {0}",Skipped animations with nothing to draw or too large: {0}
+UiStrings.FileBrowser_AnimationBadge,Файл анимации — открывается на вкладке «Анимация»,Animation file — opens in the Animation tab
 UiStrings.Anim_Rename,Переименовать,Rename
 UiStrings.Anim_Save,Сохранить…,Save…
 UiStrings.Anim_SaveAs,Сохранить как…,Save as…

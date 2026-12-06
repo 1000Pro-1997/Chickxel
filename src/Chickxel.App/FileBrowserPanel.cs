@@ -1,6 +1,7 @@
 using Avalonia.Controls.Templates;
 using Avalonia.Platform.Storage;
 using Avalonia.VisualTree;
+using Chickxel.Core.Animation;
 using Chickxel.Core.IO;
 using Chickxel.Core.Model;
 using Chickxel.Core.Scene3D;
@@ -492,7 +493,8 @@ public sealed partial class FileBrowserPanel : UserControl
                 MatchCasing = MatchCasing.CaseInsensitive,
                 AttributesToSkip = FileAttributes.Hidden | FileAttributes.System,
             };
-            projects = SpriteProject.FileExtensions.SelectMany(e => Directory.EnumerateFiles(folder, "*" + e, options)).ToList();
+            // 애니메이션 파일(.chickxel-anim)도 묶음 머리로: 내보낸 {이름}@{애니메이션}.gif 등이 그 아래에 펼쳐진다
+            projects = SpriteProject.FileExtensions.Append(AnimSceneFile.Extension).SelectMany(e => Directory.EnumerateFiles(folder, "*" + e, options)).ToList();
             media = Directory.EnumerateFiles(folder, "*", options).Where(p => MediaFormats.KindOf(p) is MediaKind.Image or MediaKind.Video or MediaKind.Model).ToList();
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -501,7 +503,7 @@ public sealed partial class FileBrowserPanel : UserControl
             media = [];
         }
         // 프로젝트가 내보낸 그림(등록된 결과물 + 같은 폴더의 이름이 프로젝트 이름으로 시작하는 그림·영상)은 따로 칸을 만들지 않고 프로젝트 묶음으로 펼친다.
-        var family = ProjectFamily.Group(projects, media, project => ProjectIO.GetRegisteredExportPaths(project, App.PathCipher));
+        var family = ProjectFamily.Group(projects, media, project => IsAnimation(project) ? [] : ProjectIO.GetRegisteredExportPaths(project, App.PathCipher));
         var grouped = family.Values.SelectMany(c => c).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var files = SetGroups(projects.Concat(media.Where(m => !grouped.Contains(m))).Order(StringComparer.OrdinalIgnoreCase), family, (_search.Text ?? "").Trim());
 
@@ -614,6 +616,11 @@ public sealed partial class FileBrowserPanel : UserControl
         var dot = UnsavedDot();
         var tile = new Grid { Width = ThumbSize, Height = ThumbSize, HorizontalAlignment = HorizontalAlignment.Center, Children = { thumb } };
         if (IsProject(path)) tile.Children.Add(ProjectBadge());
+        else if (IsAnimation(path))
+        {
+            tile.Children.Insert(0, new IconView(VectorIcon.Film, AppTheme.DimTextBrush, 1.6) { Width = 30, Height = 30, IsHitTestVisible = false });
+            tile.Children.Add(MediaBadge(VectorIcon.Film, UiStrings.FileBrowser_AnimationBadge));
+        }
         else if (MediaFormats.KindOf(path) is MediaKind.Video or MediaKind.Model)
         {
             // 썸네일(영상은 ffmpeg로 뽑은 첫 프레임, 3D 모델은 그린 그림)이 오기 전·못 만들 때 보이는 그림 + 오른쪽 아래 배지.
@@ -677,7 +684,9 @@ public sealed partial class FileBrowserPanel : UserControl
                 WriteableBitmap thumb;
                 try
                 {
-                    var img = IsProject(path) ? ProjectIO.LoadThumbnail(path, App.PathCipher) : LoadPreview(path, ffmpeg, token);
+                    var img = IsProject(path) ? ProjectIO.LoadThumbnail(path, App.PathCipher)
+                        : IsAnimation(path) ? AnimationThumbnail(path)
+                        : LoadPreview(path, ffmpeg, token);
                     if (img is null) continue;
                     thumb = ImageUtil.MakeThumbnail(img, ThumbSize);
                 }
@@ -1349,6 +1358,20 @@ public sealed partial class FileBrowserPanel : UserControl
     }
 
     private static bool IsProject(string path) => SpriteProject.IsProjectFile(path);
+
+    private static bool IsAnimation(string path) => path.EndsWith(AnimSceneFile.Extension, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>애니메이션 파일 썸네일: 고른 애니메이션의 처음 프레임(그림이 닿는 범위, 배율 1). 그릴 것이 없으면 null.</summary>
+    private static PixelImage? AnimationThumbnail(string path)
+    {
+        AnimScene scene;
+        try { scene = AnimSceneFile.Load(path); }
+        catch (Exception ex) when (ex is System.Text.Json.JsonException or FormatException) { return null; }
+        if (AnimRenderer.ContentBounds(scene, snap: true) is not { } area || area.Width > PixelImage.MaxSize || area.Height > PixelImage.MaxSize) return null;
+        var image = new PixelImage(area.Width, area.Height);
+        AnimRenderer.Render(scene, 0, image, AnimView.Of(area, 1), snap: true);
+        return image;
+    }
 
     // ───────────── 변경 감시 ─────────────
 

@@ -503,6 +503,26 @@ UiStrings.Anim_ActionMoveDown,後ろへ,Move down
 UiStrings.Anim_ActionDelete,このアニメーションを削除,Delete this animation
 UiStrings.Anim_ActionNamePrompt,アニメーション名,Animation name
 UiStrings.Anim_ActionDeleteAsk,アニメーション「{0}」とそのキーをすべて削除しますか？,Delete the animation '{0}' and all its keys?
+UiStrings.Anim_FileExport,書き出し…,Export…
+UiStrings.Anim_FileExportTip,アニメーションを GIF・APNG・フレームごとの PNG・MP4 で書き出します（アニメーションごとに1つ。アニメーションファイルの横に置くとファイル一覧でその下にまとまります）,"Exports animations as GIF, APNG, PNG per frame or MP4 files, one per animation. Next to the animation file, they're grouped under it in the file list."
+UiStrings.Anim_FileExportTitle,アニメーションを書き出し,Export animation
+UiStrings.Anim_FileExportOk,書き出し,Export
+UiStrings.Anim_FileExportActions,アニメーション,Animations
+UiStrings.Anim_FileExportFormat,形式,Format
+UiStrings.Anim_FormatGif,GIF,GIF
+UiStrings.Anim_FormatApng,APNG（動く PNG）,APNG (animated PNG)
+UiStrings.Anim_FormatFrames,フレームごとの PNG（フォルダー）,PNG per frame (folder)
+UiStrings.Anim_FormatMp4,MP4 動画,MP4 video
+UiStrings.Anim_FormatMp4Info,MP4 は ffmpeg で作ります（環境設定でパスを指定するかインストールしてください）。透明部分はシーンの背景色（なければ白）で塗り、小さい絵はピクセルのまま拡大します。,"MP4 is made with ffmpeg (set its path in Preferences or install it). Transparent areas are filled with the scene background (white if none), and small pictures are enlarged pixel by pixel."
+UiStrings.Anim_FileExportPlace,保存先,Save to
+UiStrings.Anim_FileExportFolder,フォルダー,Folder
+UiStrings.Anim_FileExportName,名前,Name
+UiStrings.Anim_FileExportOverwrite,"次のファイルを上書きします:
+{0}","These files will be overwritten:
+{0}"
+UiStrings.Anim_FileExportFailed,書き出せませんでした: {0},Couldn't export: {0}
+UiStrings.Anim_FileExportSkipped,描くものがないか大きすぎてスキップしたアニメーション: {0},Skipped animations with nothing to draw or too large: {0}
+UiStrings.FileBrowser_AnimationBadge,アニメーションファイル — アニメーションタブで開きます,Animation file — opens in the Animation tab
 UiStrings.Anim_Rename,名前の変更,Rename
 UiStrings.Anim_Save,保存…,Save…
 UiStrings.Anim_SaveAs,名前を付けて保存…,Save as…

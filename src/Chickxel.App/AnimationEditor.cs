@@ -361,6 +361,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
             Ui.Button(UiStrings.Anim_SaveAs, (_, _) => Dispatcher.UIThread.Post(() => SaveFile(true)))));
         // 단추 줄 오른쪽: 게임 엔진으로 내보내기(오브젝트 나무·스프라이트 아틀라스·키 곡선 그대로 — 유니티 프리팹·클립, 고도 씬)
         AddFooter(Ui.Row(
+            Ui.Button(VectorIcon.Download, UiStrings.Anim_FileExport, (_, _) => Dispatcher.UIThread.Post(ExportFiles)).Tip(UiStrings.Anim_FileExportTip),
             Ui.Button(UiStrings.Anim_ExportUnity, (_, _) => Dispatcher.UIThread.Post(() => ExportEngine(AnimEngine.Unity))).Tip(UiStrings.Anim_EngineInfo),
             Ui.Button(UiStrings.Anim_ExportGodot, (_, _) => Dispatcher.UIThread.Post(() => ExportEngine(AnimEngine.Godot))).Tip(UiStrings.Anim_EngineInfo)),
             CancelButtonControl);
@@ -1424,7 +1425,12 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
     /// </summary>
     private Control BuildImportPane()
     {
-        _browser.FileActivated += (_, path) => Dispatcher.UIThread.Post(() => AddFiles([path]));
+        // 두 번 누른 그림은 오브젝트로 넣고, 애니메이션 파일은 연다
+        _browser.FileActivated += (_, path) => Dispatcher.UIThread.Post(() =>
+        {
+            if (path.EndsWith(AnimSceneFile.Extension, StringComparison.OrdinalIgnoreCase)) OpenPath(path);
+            else AddFiles([path]);
+        });
         _docList.DoubleTapped += (_, _) => AddSelectedDocument();
         // 문서를 무대(또는 창 어디든)로 끌어 놓으면 넣는다 — 무대에 놓으면 놓은 자리에
         _docList.AddHandler(PointerPressedEvent, (_, e) =>

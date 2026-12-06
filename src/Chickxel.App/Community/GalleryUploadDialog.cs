@@ -37,7 +37,8 @@ public sealed class GalleryUploadDialog : DialogBase
         public int From = 1, To = 1;
     }
 
-    private readonly EditorContext _ctx;
+    /// <summary>창을 열 때의 프레임(고른 줄의 처음 프레임·태그).</summary>
+    private readonly int _currentFrame;
     private readonly SpriteProject _project;
     private readonly List<UploadItem> _items = [];
     /// <summary>가운데 칸에서 고치는 줄.</summary>
@@ -90,16 +91,22 @@ public sealed class GalleryUploadDialog : DialogBase
     /// <summary>창을 띄운다. <paramref name="selectedFrames"/>는 타임라인에서 고른 프레임(0부터). 올렸으면 true.</summary>
     public static bool Run(EditorContext ctx, Window owner, IReadOnlyList<int>? selectedFrames = null)
     {
-        if (!ctx.HasProject) return false;
-        var dialog = new GalleryUploadDialog(ctx, selectedFrames ?? []);
+        if (ctx.Project is not { } project) return false;
+        return Run(project, ctx.CurrentFrame, owner, selectedFrames);
+    }
+
+    /// <summary>문서 <paramref name="project"/>를 올리는 창(애니메이션 탭이 그린 프레임처럼 탭에 없는 문서도). 올렸으면 true.</summary>
+    public static bool Run(SpriteProject project, int currentFrame, Window owner, IReadOnlyList<int>? selectedFrames = null)
+    {
+        var dialog = new GalleryUploadDialog(project, currentFrame, selectedFrames ?? []);
         dialog.ShowDialog(owner);
         return dialog.Uploaded;
     }
 
-    private GalleryUploadDialog(EditorContext ctx, IReadOnlyList<int> selectedFrames) : base(UiStrings.Gallery_Title, UiStrings.Gallery_Upload)
+    private GalleryUploadDialog(SpriteProject project, int currentFrame, IReadOnlyList<int> selectedFrames) : base(UiStrings.Gallery_Title, UiStrings.Gallery_Upload)
     {
-        _ctx = ctx;
-        _project = ctx.Project ?? throw new InvalidOperationException(nameof(ctx.Project));
+        _project = project;
+        _currentFrame = currentFrame;
         int frameCount = _project.Frames.Count;
         _selectedFrames = GalleryFrames.Select(_project, GalleryFrameMode.Selected, selected: selectedFrames);
         OkButton.Width = double.NaN;
@@ -324,8 +331,8 @@ public sealed class GalleryUploadDialog : DialogBase
         return new UploadItem
         {
             Type = type,
-            Frame = Math.Clamp(_ctx.CurrentFrame, 0, Math.Max(0, _project.Frames.Count - 1)),
-            Tag = _project.TagOfFrame(_ctx.CurrentFrame) ?? (tags.Count > 0 ? tags[0] : null),
+            Frame = Math.Clamp(_currentFrame, 0, Math.Max(0, _project.Frames.Count - 1)),
+            Tag = _project.TagOfFrame(_currentFrame) ?? (tags.Count > 0 ? tags[0] : null),
             From = 1,
             To = Math.Max(1, _project.Frames.Count),
         };

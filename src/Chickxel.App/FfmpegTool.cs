@@ -161,6 +161,50 @@ public static class FfmpegTool
         }
     }
 
+    /// <summary>
+    /// 그린 프레임을 MP4(H.264) 영상으로 쓴다: 투명한 곳은 <paramref name="background"/>에 합성하고, 작은 그림은 짧은 변이 256픽셀이 되도록
+    /// 정수배로 픽셀 그대로 키운다(영상 재생기가 작은 영상을 흐리게 키우지 않게 — 가로·세로는 짝수로 맞춤). 실패하면 <see cref="IOException"/>(ffmpeg 오류 마지막 줄).
+    /// </summary>
+    public static void WriteMp4(string ffmpeg, IReadOnlyList<PixelImage> frames, int frameMs, string path, Color32 background, CancellationToken token = default)
+    {
+        var temp = Path.Combine(Path.GetTempPath(), "chickxel-mp4-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(temp);
+        try
+        {
+            for (int i = 0; i < frames.Count; i++)
+            {
+                token.ThrowIfCancellationRequested();
+                PngIO.Save(GifWriter.Prepare(frames[i], background), Path.Combine(temp, $"f{i:00000}.png"));
+            }
+            int side = Math.Max(1, Math.Min(frames[0].Width, frames[0].Height));
+            int scale = Math.Max(1, (int)Math.Ceiling(256.0 / side));
+            using var p = Start(ffmpeg,
+            [
+                "-hide_banner", "-loglevel", "error", "-y",
+                "-framerate", $"1000/{Math.Max(1, frameMs)}",
+                "-i", Path.Combine(temp, "f%05d.png"),
+                "-vf", $"scale=iw*{scale}:ih*{scale}:flags=neighbor,pad=ceil(iw/2)*2:ceil(ih/2)*2",
+                "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16", "-movflags", "+faststart",
+                path,
+            ]);
+            var stderr = p.StandardError.ReadToEndAsync(token);
+            _ = p.StandardOutput.ReadToEndAsync(token);
+            using var reg = token.Register(() => Kill(p));
+            p.WaitForExit();
+            token.ThrowIfCancellationRequested();
+            if (p.ExitCode != 0)
+            {
+                var lines = stderr.Result.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+                throw new IOException(lines.Length > 0 ? lines[^1] : "ffmpeg " + p.ExitCode);
+            }
+        }
+        finally
+        {
+            try { Directory.Delete(temp, recursive: true); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        }
+    }
+
     /// <summary>ffmpeg가 없을 때: 내려받는 곳과 설정 위치를 알리고, 원하면 내려받기 쪽을 연다.</summary>
     public static void ShowMissing(Visual? owner)
     {

@@ -507,6 +507,26 @@ UiStrings.Anim_ActionMoveDown,Bajar,Move down
 UiStrings.Anim_ActionDelete,Eliminar esta animación,Delete this animation
 UiStrings.Anim_ActionNamePrompt,Nombre de la animación,Animation name
 UiStrings.Anim_ActionDeleteAsk,¿Eliminar la animación «{0}» y todas sus claves?,Delete the animation '{0}' and all its keys?
+UiStrings.Anim_FileExport,Exportar…,Export…
+UiStrings.Anim_FileExportTip,"Exporta las animaciones como GIF, APNG, PNG por fotograma o MP4, uno por animación. Junto al archivo de animación, la lista de archivos los agrupa bajo él.","Exports animations as GIF, APNG, PNG per frame or MP4 files, one per animation. Next to the animation file, they're grouped under it in the file list."
+UiStrings.Anim_FileExportTitle,Exportar animación,Export animation
+UiStrings.Anim_FileExportOk,Exportar,Export
+UiStrings.Anim_FileExportActions,Animaciones,Animations
+UiStrings.Anim_FileExportFormat,Formato,Format
+UiStrings.Anim_FormatGif,GIF,GIF
+UiStrings.Anim_FormatApng,APNG (PNG animado),APNG (animated PNG)
+UiStrings.Anim_FormatFrames,PNG por fotograma (carpeta),PNG per frame (folder)
+UiStrings.Anim_FormatMp4,Vídeo MP4,MP4 video
+UiStrings.Anim_FormatMp4Info,El MP4 se crea con ffmpeg (indica su ruta en Preferencias o instálalo). Las zonas transparentes se rellenan con el fondo de la escena (blanco si no hay) y las imágenes pequeñas se amplían píxel a píxel.,"MP4 is made with ffmpeg (set its path in Preferences or install it). Transparent areas are filled with the scene background (white if none), and small pictures are enlarged pixel by pixel."
+UiStrings.Anim_FileExportPlace,Guardar en,Save to
+UiStrings.Anim_FileExportFolder,Carpeta,Folder
+UiStrings.Anim_FileExportName,Nombre,Name
+UiStrings.Anim_FileExportOverwrite,"Se sobrescribirán estos archivos:
+{0}","These files will be overwritten:
+{0}"
+UiStrings.Anim_FileExportFailed,No se pudo exportar: {0},Couldn't export: {0}
+UiStrings.Anim_FileExportSkipped,Animaciones omitidas por no tener nada que dibujar o ser demasiado grandes: {0},Skipped animations with nothing to draw or too large: {0}
+UiStrings.FileBrowser_AnimationBadge,Archivo de animación: se abre en la pestaña Animación,Animation file — opens in the Animation tab
 UiStrings.Anim_Rename,Renombrar,Rename
 UiStrings.Anim_Save,Guardar…,Save…
 UiStrings.Anim_SaveAs,Guardar como…,Save as…

@@ -507,6 +507,26 @@ UiStrings.Anim_ActionMoveDown,Descer,Move down
 UiStrings.Anim_ActionDelete,Excluir esta animação,Delete this animation
 UiStrings.Anim_ActionNamePrompt,Nome da animação,Animation name
 UiStrings.Anim_ActionDeleteAsk,"Excluir a animação ""{0}"" e todas as suas chaves?",Delete the animation '{0}' and all its keys?
+UiStrings.Anim_FileExport,Exportar…,Export…
+UiStrings.Anim_FileExportTip,"Exporta as animações como GIF, APNG, PNG por quadro ou MP4, um por animação. Ao lado do arquivo de animação, a lista de arquivos os agrupa sob ele.","Exports animations as GIF, APNG, PNG per frame or MP4 files, one per animation. Next to the animation file, they're grouped under it in the file list."
+UiStrings.Anim_FileExportTitle,Exportar animação,Export animation
+UiStrings.Anim_FileExportOk,Exportar,Export
+UiStrings.Anim_FileExportActions,Animações,Animations
+UiStrings.Anim_FileExportFormat,Formato,Format
+UiStrings.Anim_FormatGif,GIF,GIF
+UiStrings.Anim_FormatApng,APNG (PNG animado),APNG (animated PNG)
+UiStrings.Anim_FormatFrames,PNG por quadro (pasta),PNG per frame (folder)
+UiStrings.Anim_FormatMp4,Vídeo MP4,MP4 video
+UiStrings.Anim_FormatMp4Info,O MP4 é criado com o ffmpeg (defina o caminho nas Preferências ou instale-o). Áreas transparentes recebem o fundo da cena (branco se não houver) e imagens pequenas são ampliadas pixel a pixel.,"MP4 is made with ffmpeg (set its path in Preferences or install it). Transparent areas are filled with the scene background (white if none), and small pictures are enlarged pixel by pixel."
+UiStrings.Anim_FileExportPlace,Salvar em,Save to
+UiStrings.Anim_FileExportFolder,Pasta,Folder
+UiStrings.Anim_FileExportName,Nome,Name
+UiStrings.Anim_FileExportOverwrite,"Estes arquivos serão substituídos:
+{0}","These files will be overwritten:
+{0}"
+UiStrings.Anim_FileExportFailed,Não foi possível exportar: {0},Couldn't export: {0}
+UiStrings.Anim_FileExportSkipped,Animações ignoradas por não ter o que desenhar ou serem grandes demais: {0},Skipped animations with nothing to draw or too large: {0}
+UiStrings.FileBrowser_AnimationBadge,Arquivo de animação — abre na aba Animação,Animation file — opens in the Animation tab
 UiStrings.Anim_Rename,Renomear,Rename
 UiStrings.Anim_Save,Salvar…,Save…
 UiStrings.Anim_SaveAs,Salvar como…,Save as…
