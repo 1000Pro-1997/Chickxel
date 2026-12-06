@@ -236,6 +236,7 @@
     // 후원자: 자리를 비운 동안 서버가 대신 한 알아서 할 일
     var away = data.me && data.me.offline_gained || [];
     if (away.length) toast(say('play.away') + ' ' + away.map(function (g) { return itemName(g.item) + ' ×' + g.count; }).join(', '));
+    syncGhosts(data.ghosts || []);
     worldChanged();
   }
   // 창고가 꽉 찼는지(얻으려다 서버가 storage_full이라 한 뒤 ~ 빈 칸이나 덜 찬 칸이 생길 때까지): 꽉 차면 알아서 할 일 대신 돌아다닌다
@@ -253,6 +254,8 @@
     try {
       applyWorld(await api('/api/village/world'));
       online = true;
+      // 게스트 쿠키를 받은 첫 응답 뒤에 "여기 있음"을 알리기 시작(먼저 보내면 쿠키가 둘로 갈림)
+      if (!presenceStarted) { presenceStarted = true; heartbeat(); setInterval(heartbeat, HERE_MS); }
     } catch (e) {
       if (online || !S.me) toast(errorText(e));
       online = false;
@@ -261,6 +264,24 @@
   refresh();
   setInterval(function () { if (!document.hidden) refresh(); }, 10000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(); });
+
+  // 마을에 있음 알리기: 1분마다 "여기 있음"(숨긴 탭에서도), 페이지를 닫으면 "나감", 12시간 동안 아무것도 안 하면(누르기·키·휠 없음) 나간 것으로.
+  // 다른 사람 화면에는 주민이 아닌 사람이 유령 병아리로 보인다(서버는 3분 넘게 소식이 없으면 뺌)
+  var HERE_MS = 60000, IDLE_MS = 12 * 3600000, activeAt = Date.now(), here = false, presenceStarted = false;
+  function presence(on, keep) {
+    here = on;
+    fetch('/api/village/presence', { method: 'POST', keepalive: !!keep, credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'chickxel' }, body: JSON.stringify({ here: on }) }).catch(function () { /* 다음 번에 */ });
+  }
+  function heartbeat() {
+    if (Date.now() - activeAt < IDLE_MS) presence(true);
+    else if (here) presence(false);
+  }
+  ['pointerdown', 'keydown', 'wheel'].forEach(function (type) {
+    window.addEventListener(type, function () { activeAt = Date.now(); if (presenceStarted && !here) presence(true); }, { passive: true });
+  });
+  window.addEventListener('pagehide', function () { if (here) presence(false, true); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted && presenceStarted) { activeAt = Date.now(); presence(true); } });
 
   // 땅 주인: 칸 → 후원자 땅(world.lots + 서버의 주인)
   function lotAt(x, y) {
@@ -698,7 +719,19 @@
   }
   var me = makeChick(say('play.me'), true);
   var residents = [];
-  function chicks() { return [me].concat(residents); }
+  // 같이 있는 다른 방문자(주민 아님): 서버가 준 id마다 유령 병아리 하나, 주민처럼 id로 정해진 길을 마을 들어오는 곳 둘레에서 돌아다닌다(이름표 없음)
+  var ghosts = [];
+  function syncGhosts(ids) {
+    var keep = ghosts.filter(function (g) { return ids.indexOf(g.id) >= 0; });
+    ids.forEach(function (id) {
+      if (keep.some(function (g) { return g.id === id; })) return;
+      var g = makeChick('ghost:' + id, false);
+      g.id = id; g.ghost = true; g.home = { x: world.spawn[0], y: world.spawn[1] };
+      keep.push(g);
+    });
+    ghosts = keep;
+  }
+  function chicks() { return [me].concat(residents, ghosts); }
   function seatTaken(seat, who) { return chicks().some(function (c) { return c !== who && c.seat === seat; }); }
 
   // 할 일 하나: 걸어가서(approach) 그림(kind, 시간)을 보인 뒤 서버에 알린다(server) — 내 병아리만 서버, 주민은 흉내만
@@ -1187,8 +1220,8 @@
     // 칼 없이 사냥: 앞으로 콕 쪼기
     var a0 = c.act;
     if (a0 && a0.kind === 'attack' && !a0.opts.sword) x += Math.round(Math.sin(Math.min(1, (t - a0.start) / (a0.end - a0.start)) * Math.PI) * 3) * (c.face === WEST ? -1 : 1);
-    // 마을 주민(후원자)이 아닌 사람(게스트·로그인만 한 사람)의 내 병아리: 유령처럼 반투명·푸르스름하게 둥둥 떠다닌다(다리 안 움직임, 그림자 옅게)
-    var ghost = c.me && S.me && !S.me.supporter;
+    // 마을 주민(후원자)이 아닌 사람(게스트·로그인만 한 사람)의 병아리(내 것과 같이 있는 방문자): 유령처럼 반투명·푸르스름하게 둥둥 떠다닌다(다리 안 움직임, 그림자 옅게)
+    var ghost = c.ghost || c.me && S.me && !S.me.supporter;
     var float = ghost ? 3 + Math.sin(t / 450) * 1.5 : 0;
     if (!c.seat) {
       ctx.fillStyle = ghost ? 'rgba(12,28,8,0.18)' : 'rgba(12,28,8,0.4)';
@@ -3111,6 +3144,7 @@
     }
     // 이름표(HTML): 병아리 머리 위, 땅 표지판 위(방 안에서는 방의 이름표)
     all.forEach(function (c, i) {
+      if (!c.label) return;
       var p = toScreen(c.x, c.y - CH - 2);
       c.label.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px) translate(-50%,-100%)';
       c.label.classList.toggle('active', i > 0 && follow === i - 1);
