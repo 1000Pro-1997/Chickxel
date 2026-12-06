@@ -73,7 +73,7 @@ public static partial class AnimEngineExport
             bool sprite = o.Frames.Count > 0;
             nodes.Append(CultureInfo.InvariantCulture,
                 $"[node name={ProjectExport.GodotString(item.Name)} type=\"{(sprite ? "Sprite2D" : "Node2D")}\" parent={ProjectExport.GodotString(item.Parent?.Path ?? ".")}]\n");
-            if (!o.Visible) nodes.Append("visible = false\n");
+            if (!o.IsActiveAt(0)) nodes.Append("visible = false\n");
             double alpha = Opacity(o, 0);
             if (alpha != 1) nodes.Append(CultureInfo.InvariantCulture, $"modulate = Color(1, 1, 1, {Num(alpha)})\n");
             if (V(AnimProperty.PositionX) != 0 || V(AnimProperty.PositionY) != 0)
@@ -141,6 +141,9 @@ public static partial class AnimEngineExport
             foreach (var (property, path, scale) in GodotProperties)
                 if (Moving(o, property, GodotExact) is { } track)
                     Track(item.Path + ":" + path, 0, track.Keys.Select(k => (k.Frame / fps, Transition(k.Ease), Num(k.Value * scale))).ToList());
+            // 켜짐: visible을 키마다 끊어 바꿈
+            if (ActiveKeys(o) is { } active)
+                Track(item.Path + ":visible", 1, active.Select(k => (k.Frame / fps, 1.0, k.On ? "true" : "false")).ToList());
             // 불투명도: Godot modulate도 부모를 따라 곱해져 자기 값만. 0~1 밖 키가 있으면 프레임마다 자른 값을 직선으로
             if (Moving(o, AnimProperty.Opacity, GodotExact) is { } opacity)
             {

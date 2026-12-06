@@ -146,6 +146,19 @@ public static partial class AnimEngineExport
     private static int FrameIndexAt(AnimScene scene, AnimObject o, int frame)
         => o.Frames.Count <= 1 ? 0 : Math.Max(0, o.Frames.IndexOf(o.FrameAt(frame, scene.Fps)));
 
+    /// <summary>켜짐이 바뀌는 키(바뀌는 곳만 — 처음 키는 늘 넣음). 키가 없거나 한 번도 바뀌지 않으면 null(고정 값 — 노드에 씀).</summary>
+    private static List<(int Frame, bool On)>? ActiveKeys(AnimObject o)
+    {
+        if (o.TrackOf(AnimProperty.Active) is not { } track) return null;
+        var keys = new List<(int Frame, bool On)>();
+        foreach (var k in track.Keys)
+        {
+            bool on = k.Value >= 0.5f;
+            if (keys.Count == 0 || keys[^1].On != on) keys.Add((k.Frame, on));
+        }
+        return keys.Count > 1 ? keys : null;
+    }
+
     private static double Fps(AnimScene scene) => Math.Max(1, scene.Fps);
 
     private static int Length(AnimScene scene) => Math.Max(1, scene.Length);

@@ -249,6 +249,43 @@ public class AnimSceneTests
         Assert.False(scene.RemoveAction(0));
     }
 
+    [Fact]
+    public void Active_SwitchesAtKeys_HidesChildren_AndRoundTrips()
+    {
+        var parent = Sprite(Red);
+        var child = Sprite(Blue);
+        child.ParentId = parent.Id;
+        var scene = new AnimScene { Objects = [parent, child] };
+        // 끄기 키: 0프레임에 켬(바꾸기 전 값), 4프레임에 끔 — 사이는 끊어 바꿈(선형 모양 키여도)
+        parent.Set(AnimProperty.Active, 0, 4);
+        Assert.Equal(AnimEase.Step, parent.TrackOf(AnimProperty.Active)!.Keys[^1].Ease);
+        parent.TrackOf(AnimProperty.Active)!.Set(new AnimKey(8, 1, AnimEase.Linear));
+        Assert.True(parent.IsActiveAt(3.9));
+        Assert.False(parent.IsActiveAt(4));
+        Assert.False(parent.IsActiveAt(7.5));
+        Assert.True(parent.IsActiveAt(8));
+        Assert.False(scene.IsShown(child, 5));
+        Assert.True(scene.IsShown(child, 2));
+        Assert.Empty(AnimRenderer.Layout(scene, 5, AnimView.Of(new System.Drawing.Rectangle(-4, -4, 8, 8), 1)));
+
+        // 키 없는 켜짐은 Visible(예전 파일의 "visible": false도)
+        child.Visible = false;
+        Assert.False(child.IsActiveAt(0));
+        var path = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N") + AnimSceneFile.Extension);
+        try
+        {
+            AnimSceneFile.Save(scene, path);
+            var back = AnimSceneFile.Load(path);
+            Assert.False(back.Objects[1].Visible);
+            Assert.False(back.Objects[0].IsActiveAt(5));
+            Assert.True(back.Objects[0].IsActiveAt(8));
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
     /// <summary>부모 아래 오브젝트(부모: 자리·Z 회전·크기·불투명도, 피벗 있음).</summary>
     private static (AnimScene Scene, AnimObject Child, AnimObject Parent) Family(float parentX, float parentY)
     {

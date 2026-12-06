@@ -218,7 +218,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
         };
         _visible.IsCheckedChanged += (_, _) =>
         {
-            if (!_syncing && Selected is { } o) Change(null, () => o.Visible = _visible.On());
+            if (!_syncing && Selected is { } o) SetActive(o, _visible.On());
         };
         _parent.SelectionChanged += (_, _) => SetParentFromCombo();
         _pivotX = Ui.Num(-100000, 100000, 0, 70, decimals: 1, increment: 0.5m);
@@ -937,6 +937,8 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
         RefreshInspector();
         _stage.InvalidateVisual();
         _timeline.InvalidateVisual();
+        // 켜짐 체크가 프레임마다 다를 수 있음
+        _hierarchy.InvalidateVisual();
     }
 
     /// <summary>무대에 보이는 시점(프레임, 이어 그리며 재생하는 동안은 소수 — 아니면 <see cref="Frame"/>).</summary>
@@ -995,6 +997,18 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
         PushUndo(merge);
         mutate();
         Edited();
+    }
+
+    /// <summary>
+    /// 켜고 끈다(유니티 게임 오브젝트 켜기처럼 — 지금 프레임에 켜짐 키). <paramref name="o"/>가 고른 것 중 하나면 고른 것 모두를.
+    /// </summary>
+    internal void SetActive(AnimObject o, bool on)
+    {
+        var targets = IsSelected(o) ? SelectedObjects.ToList() : [o];
+        Change(null, () =>
+        {
+            foreach (var t in targets) t.Set(AnimProperty.Active, on ? 1 : 0, Frame);
+        });
     }
 
     /// <summary>값을 바꾼다(키가 있거나 녹화 중이면 지금 프레임에 키 — <see cref="AnimObject.Set"/>).</summary>
@@ -1592,7 +1606,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
             if (o is not null)
             {
                 if (!_name.IsFocused) _name.Text = o.Name;
-                _visible.IsChecked = o.Visible;
+                _visible.IsChecked = o.IsActiveAt(Frame);
                 var parents = _scene.Objects.Where(p => p != o && _scene.CanParent(o, p)).ToList();
                 // 고를 수 있는 부모가 그대로면 목록을 다시 만들지 않는다(끄는 동안 매번 만들면 느림)
                 var parentKey = o.Id + "\n" + string.Join("\n", parents.Select(p => p.Id + ":" + p.Name));
@@ -1695,7 +1709,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
                     o.Values[p] = now;
                 }
             }
-            else track.Set(new AnimKey(Frame, o.Evaluate(p, Frame)));
+            else track.Set(new AnimKey(Frame, o.Evaluate(p, Frame), p == AnimProperty.Active ? AnimEase.Step : AnimEase.Linear));
         });
     }
 
@@ -1709,6 +1723,8 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
             {
                 // 그림 애니메이션 키는 수가 아님 — 그 칸(애니메이션 묶음)에서 따로
                 if (p == AnimProperty.Clip) continue;
+                // 켜짐은 키가 이미 있을 때만(모든 K에 켜짐 트랙이 생기지 않게)
+                if (p == AnimProperty.Active && o.TrackOf(p) is null) continue;
                 float v = o.Evaluate(p, Frame);
                 var track = o.Tracks.TryGetValue(p, out var t) ? t : o.Tracks[p] = new AnimTrack();
                 track.Set(new AnimKey(Frame, v, track.At(Frame)?.Ease ?? AnimEase.Linear));

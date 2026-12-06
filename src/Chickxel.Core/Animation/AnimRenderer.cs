@@ -66,7 +66,7 @@ public static class AnimRenderer
         for (int i = 0; i < tree.Count; i++)
         {
             var o = tree[i].Object;
-            if (o.Frames.Count == 0 || !scene.IsShown(o)) continue;
+            if (o.Frames.Count == 0 || !scene.IsShown(o, frame)) continue;
             float opacity = scene.OpacityOf(o, frame);
             if (opacity <= 0) continue;
             // 돌린 3D 오브젝트는 모델을 돌려 다시 그린 그림을 돌리지 않은 평면에 (x, y)부터 놓는다

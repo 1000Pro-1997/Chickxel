@@ -154,10 +154,9 @@ internal sealed class AnimationHierarchy : Control
             if (_sourceGroup.TryGetValue(o, out int group)) g.FillRectangle(SourceBrushes[group % SourceBrushes.Length], new Rect(0, y, 3, RowHeight));
             if (_drop is { IntoRow: var into } && into == r) g.DrawRectangle(null, DropPen, rowRect.Deflate(1));
 
-            // 눈(숨긴 것은 늘, 보이는 것은 마우스를 올린 줄만)
-            bool shown = _ed.Scene.IsShown(o);
-            if (!o.Visible || r == _hover)
-                VectorIcons.Draw(g, o.Visible ? VectorIcon.Eye : VectorIcon.EyeOff, new Rect(4, y + 4, 14, 14), 14, AppTheme.DimTextBrush, 1.6);
+            // 켜짐 체크(지금 프레임 — 유니티 게임 오브젝트 체크처럼). 꺼진 부모 아래면 이름이 흐림
+            bool shown = _ed.Scene.IsShown(o, _ed.Frame);
+            DrawCheck(g, new Rect(5, y + 5, 12, 12), o.IsActiveAt(_ed.Frame));
 
             double x = ContentX(depth);
             DrawGuides(g, r, y, depth, hasChildren);
@@ -182,6 +181,17 @@ internal sealed class AnimationHierarchy : Control
     /// <summary>
     /// 나무 선: 위 단계 세로선(그 단계에 아래로 더 있는 동안), 부모에서 내려와 이 줄로 꺾이는 선(마지막 자식이면 여기서 끝), 펼친 부모면 화살표 아래에서 자식으로.
     /// </summary>
+
+    /// <summary>체크 칸: 켜면 강조색 칸에 흰 체크, 끄면 빈 테두리.</summary>
+    private static void DrawCheck(DrawingContext g, Rect box, bool on)
+    {
+        if (on)
+        {
+            g.DrawRectangle(AppTheme.AccentBrush, null, box, 2, 2);
+            VectorIcons.Draw(g, VectorIcon.Check, box.Deflate(1), box.Width - 2, Brushes.White, 2.2);
+        }
+        else g.DrawRectangle(null, new Pen(AppTheme.DimTextBrush, 1.2), box.Deflate(0.5), 2, 2);
+    }
     private void DrawGuides(DrawingContext g, int r, double y, int depth, bool hasChildren)
     {
         var (cont, last) = _guides[r];
@@ -242,7 +252,7 @@ internal sealed class AnimationHierarchy : Control
         }
         if (pos.X < Gutter)
         {
-            _ed.Change(null, () => o.Visible = !o.Visible);
+            _ed.SetActive(o, !o.IsActiveAt(_ed.Frame));
             return;
         }
         double chevron = ContentX(_rows[r].Depth);

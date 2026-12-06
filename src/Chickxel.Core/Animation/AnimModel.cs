@@ -110,7 +110,7 @@ internal static class AnimModelBake
 {
     private static readonly AnimProperty[] Rotations = [AnimProperty.RotationX, AnimProperty.RotationY, AnimProperty.RotationZ];
     private static readonly AnimProperty[] Scales = [AnimProperty.ScaleX, AnimProperty.ScaleY];
-    private static readonly AnimProperty[] Placement = [AnimProperty.PositionX, AnimProperty.PositionY, AnimProperty.PositionZ, AnimProperty.Opacity];
+    private static readonly AnimProperty[] Placement = [AnimProperty.PositionX, AnimProperty.PositionY, AnimProperty.PositionZ, AnimProperty.Opacity, AnimProperty.Active];
 
     public static AnimScene Baked(AnimScene scene)
     {

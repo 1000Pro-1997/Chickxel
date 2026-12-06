@@ -274,4 +274,22 @@ public class AnimEngineExportTests
         Assert.Contains("\"Attack\": SubResource(\"Animation_2\")", tscn);
         Assert.Contains("autoplay = \"Walk\"", tscn);
     }
+
+    [Fact]
+    public void ActiveKeys_BecomeIsActiveAndVisibleTracks()
+    {
+        using var dir = new TempDir();
+        var scene = Scene();
+        var body = scene.Objects.First(o => o.Name == "Body");
+        body.Set(AnimProperty.Active, 0, 1);
+        AnimEngineExport.Export(scene, dir.Path, "hero", AnimEngine.Unity);
+        var clip = File.ReadAllText(dir.File("hero.anim"));
+        int at = clip.IndexOf("attribute: m_IsActive", StringComparison.Ordinal);
+        Assert.True(at > 0);
+        Assert.Contains("classID: 1\n", clip[at..]);
+        AnimEngineExport.Export(scene, dir.Path, "hero", AnimEngine.Godot);
+        var tscn = File.ReadAllText(dir.File("hero.tscn"));
+        Assert.Contains("NodePath(\"Body:visible\")", tscn);
+        Assert.Contains("\"values\": [true, false]", tscn);
+    }
 }

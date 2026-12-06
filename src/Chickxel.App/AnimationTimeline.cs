@@ -166,6 +166,7 @@ internal sealed class AnimationTimeline : Control
         AnimProperty.ScaleX => UiStrings.Anim_ScaleX,
         AnimProperty.ScaleY => UiStrings.Anim_ScaleY,
         AnimProperty.Opacity => UiStrings.Anim_Opacity,
+        AnimProperty.Active => UiStrings.Anim_Visible,
         _ => UiStrings.Anim_Clip,
     };
 

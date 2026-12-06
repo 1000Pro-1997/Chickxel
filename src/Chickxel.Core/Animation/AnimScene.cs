@@ -20,6 +20,11 @@ public enum AnimProperty
     /// 키가 없으면 전체를 장면 시간에 맞춰 되풀이.
     /// </summary>
     Clip,
+    /// <summary>
+    /// 켜짐(유니티 게임 오브젝트 켜기·끄기처럼): 1 = 켬, 0 = 끔(자기와 자식이 그려지지 않음). 수가 아니라 다음 키에서 딱 바뀐다(키 모양과 관계없이 끊어 바꿈).
+    /// 키가 없을 때의 값은 <see cref="AnimObject.Visible"/>.
+    /// </summary>
+    Active,
 }
 
 /// <summary>그림 애니메이션 키가 틀 프레임: 전체, 넣어 온 문서의 태그 하나, 한 프레임(멈춤), 직접 정한 구간.</summary>
@@ -192,7 +197,19 @@ public sealed class AnimObject
     public string? ParentId { get; set; }
     /// <summary>넣어 온 곳(파일 경로나 열린 문서 이름 — 한 번에 넣은 오브젝트가 같음, 직접 만든 오브젝트는 null). 계층 목록이 같은 곳끼리 같은 색 띠로 묶어 보인다.</summary>
     public string? Source { get; set; }
-    public bool Visible { get; set; } = true;
+    /// <summary>키가 없을 때 켜져 있는지(<see cref="AnimProperty.Active"/>의 기본값 — 계층 목록의 체크).</summary>
+    public bool Visible
+    {
+        get => BaseValue(AnimProperty.Active) >= 0.5f;
+        set
+        {
+            if (value) Values.Remove(AnimProperty.Active);
+            else Values[AnimProperty.Active] = 0;
+        }
+    }
+
+    /// <summary>그 시점에 켜져 있는지(자기만 — 부모까지는 <see cref="AnimScene.IsShown"/>).</summary>
+    public bool IsActiveAt(double frame) => Evaluate(AnimProperty.Active, frame) >= 0.5f;
     /// <summary>3D 레이어에서 넣어 온 오브젝트의 모델(자기 회전은 모델을 돌려 다시 그림, 그 밖에는 null).</summary>
     public AnimModel? Model { get; set; }
     /// <summary>3D 레이어에서 넣어 온 오브젝트인지.</summary>
@@ -209,14 +226,29 @@ public sealed class AnimObject
     public Dictionary<AnimProperty, float> Values { get; init; } = new();
     public Dictionary<AnimProperty, AnimTrack> Tracks { get; init; } = new();
 
-    public static float DefaultValue(AnimProperty p) => p is AnimProperty.ScaleX or AnimProperty.ScaleY or AnimProperty.Opacity ? 1 : 0;
+    public static float DefaultValue(AnimProperty p) => p is AnimProperty.ScaleX or AnimProperty.ScaleY or AnimProperty.Opacity or AnimProperty.Active ? 1 : 0;
 
     /// <summary>키가 없을 때의 값.</summary>
     public float BaseValue(AnimProperty p) => Values.TryGetValue(p, out var v) ? v : DefaultValue(p);
 
     /// <summary>그 시점의 값(키가 있으면 키에서, 없으면 기본값).</summary>
     public float Evaluate(AnimProperty p, double frame)
-        => Tracks.TryGetValue(p, out var track) && track.Evaluate(frame) is { } v ? v : BaseValue(p);
+    {
+        if (!Tracks.TryGetValue(p, out var track) || track.Keys.Count == 0) return BaseValue(p);
+        if (p == AnimProperty.Active)
+        {
+            // 켜짐은 끊어 바꿈: 그 시점 앞의 마지막 키 값(첫 키 앞은 첫 키 값)
+            var keys = track.Keys;
+            var last = keys[0];
+            foreach (var k in keys)
+            {
+                if (k.Frame > frame) break;
+                last = k;
+            }
+            return last.Value >= 0.5f ? 1 : 0;
+        }
+        return track.Evaluate(frame) ?? BaseValue(p);
+    }
 
     /// <summary>키가 하나라도 있는 값의 트랙(없으면 null).</summary>
     public AnimTrack? TrackOf(AnimProperty p) => Tracks.TryGetValue(p, out var t) && t.Keys.Count > 0 ? t : null;
@@ -232,7 +264,7 @@ public sealed class AnimObject
             track = Tracks[p] = new AnimTrack();
             if (frame != 0) track.Set(new AnimKey(0, BaseValue(p)));
         }
-        track.Set(new AnimKey(frame, value, track.At(frame)?.Ease ?? AnimEase.Linear));
+        track.Set(new AnimKey(frame, value, p == AnimProperty.Active ? AnimEase.Step : track.At(frame)?.Ease ?? AnimEase.Linear));
     }
 
     /// <summary>장면 시점(<paramref name="frame"/>, 소수 가능)에 보이는 그림 프레임.</summary>
@@ -315,7 +347,6 @@ public sealed class AnimObject
         ParentId = ParentId,
         Source = Source,
         Model = Model,
-        Visible = Visible,
         Frames = [.. Frames],
         FrameDurations = [.. FrameDurations],
         Tags = [.. Tags],
@@ -714,12 +745,12 @@ public sealed class AnimScene
         return parents == 0 ? o.Evaluate(AnimProperty.Opacity, frame) : Math.Clamp(global / parents, 0, 1);
     }
 
-    /// <summary>오브젝트가 화면에 보이는지(자기와 부모가 모두 보임).</summary>
-    public bool IsShown(AnimObject o)
+    /// <summary>오브젝트가 그 시점에 화면에 보이는지(자기와 부모가 모두 켜짐 — 유니티처럼 꺼진 부모의 자식도 꺼짐).</summary>
+    public bool IsShown(AnimObject o, double frame)
     {
         var seen = new HashSet<string>();
         for (var p = o; p is not null && seen.Add(p.Id); p = Find(p.ParentId))
-            if (!p.Visible) return false;
+            if (!p.IsActiveAt(frame)) return false;
         return true;
     }
 

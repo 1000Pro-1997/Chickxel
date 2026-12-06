@@ -67,7 +67,7 @@ public static partial class AnimEngineExport
                 Matrix4x4.CreateRotationX(rx * Deg) * Matrix4x4.CreateRotationY(ry * Deg) * Matrix4x4.CreateRotationZ(rz * Deg)));
             if (q.W < 0) q = Quaternion.Negate(q);
             float alpha = (float)item.SelfAndAncestors().Aggregate(1.0, (a, i) => a * Opacity(i.Object, 0));
-            return new UnityAssetWriter.Node(item.Name, o.Visible,
+            return new UnityAssetWriter.Node(item.Name, o.IsActiveAt(0),
                 (float)(V(AnimProperty.PositionX) / ppu), (float)(-V(AnimProperty.PositionY) / ppu),
                 o.Frames.Count > 0, o.Frames.Count > 0 ? SpriteAt(first, o, 0) : null, item.Order,
                 item.Children.Select(NodeOf).ToList(),
@@ -107,6 +107,10 @@ public static partial class AnimEngineExport
                 (AnimProperty.RotationX, 1), (AnimProperty.RotationY, -1), (AnimProperty.RotationZ, -1));
             AddVector(vectors, o, item.Path, UnityAssetWriter.VectorKind.Scale, fps, end, 4,
                 (AnimProperty.ScaleX, 1), (AnimProperty.ScaleY, 1), (null, 1));
+            // 켜짐: 게임 오브젝트 m_IsActive(classID 1)를 키마다 끊어 바꿈(기울기 무한 = 상수)
+            if (ActiveKeys(o) is { } active)
+                floats.Add(new UnityAssetWriter.FloatCurve(item.Path, "m_IsActive", 1,
+                    [.. active.Select(k => new UnityAssetWriter.CurveKey((float)(k.Frame / fps), k.On ? 1 : 0, float.PositiveInfinity, float.PositiveInfinity))]));
             if (o.Frames.Count == 0) continue;
 
             if (UnityAlpha(item, fps, length, end) is { } alpha)
