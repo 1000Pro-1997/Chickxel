@@ -150,6 +150,9 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
         _wide = new ToggleButton { Content = new IconView(VectorIcon.MoveHorizontal) { Width = 14, Height = 14 }, Padding = new Thickness(5, 4), Focusable = false }
             .Tip(UiStrings.Anim_WideTimelineTip);
         _wide.Click += (_, _) => SetWide(_wide.On());
+        _popOut = new ToggleButton { Content = new IconView(VectorIcon.ExternalLink) { Width = 14, Height = 14 }, Padding = new Thickness(5, 4), Focusable = false }
+            .Tip(UiStrings.Anim_TimelineWindowTip);
+        _popOut.Click += (_, _) => SetTimelineWindow(_popOut.On());
         _frameBox = Ui.Num(0, 100000, 0, 64);
         _frameBox.ValueChanged += (_, _) =>
         {
@@ -191,7 +194,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
                 Ui.Label(UiStrings.Anim_Frame), _frameBox,
                 _timing,
                 Gap(),
-                _graph, _wide,
+                _graph, _wide, _popOut,
             },
         };
         foreach (var c in transport.Children) c.VerticalAlignment = VerticalAlignment.Center;
@@ -406,7 +409,20 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
         {
             if (!ConfirmDiscard()) e.Cancel = true;
         };
-        Closed += (_, _) => _timer.Stop();
+        Closed += (_, _) =>
+        {
+            _timer.Stop();
+            _timelineWindow?.Close();
+        };
+        // 작업 화면 탭을 바꾸면 떼어 낸 타임라인 창도 숨기고, 돌아오면 다시 띄운다
+        OnScreenChanged += () =>
+        {
+            if (_timelineWindow is { } w && IsOnScreen != w.IsVisible)
+            {
+                if (IsOnScreen) w.Show(HostWindow);
+                else w.Hide();
+            }
+        };
         _timer.Tick += (_, _) => Tick();
 
         RefreshAll();
@@ -645,12 +661,8 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
             if (!moved)
             {
                 // 가운데 칸 안 자리(창 아래 칸 기준 좌우 여백)에서 시작한다
-                double height = _bottom.Bounds.Height > 0 ? _bottom.Bounds.Height : _centerRow.Height.Value;
                 var from = CenterInset();
-                _center.Children.Remove(_bottom);
-                _centerSplitter.IsVisible = false;
-                _centerRow.MinHeight = 0;
-                _centerRow.Height = new GridLength(0);
+                double height = TakeTimelineFromCenter();
                 _shell.RowDefinitions[2].Height = new GridLength(height);
                 _shellSplitter.IsVisible = true;
                 _bottom.Margin = animate ? from : default;
@@ -714,18 +726,97 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
     }
 
     /// <summary>좁히기가 끝남: 재생 줄·타임라인을 창 아래 칸의 높이 그대로 가운데 칸 아래로 되돌린다.</summary>
-    private void ReturnTimeline()
+    private void ReturnTimeline() => PutTimelineInCenter(TakeTimelineFromWide());
+
+    /// <summary>넓힌 자리(창 아래 칸)에서 재생 줄·타임라인을 빼고 그 칸을 접는다. 돌려주는 값 = 있던 높이.</summary>
+    private double TakeTimelineFromWide()
     {
         double height = _wideHost.Bounds.Height > 0 ? _wideHost.Bounds.Height : _shell.RowDefinitions[2].Height.Value;
         _wideHost.Child = null;
         _bottom.Margin = default;
         _shell.RowDefinitions[2].Height = new GridLength(0);
         _shellSplitter.IsVisible = false;
+        return height;
+    }
+
+    /// <summary>가운데 칸에서 재생 줄·타임라인을 빼고 그 줄을 접는다. 돌려주는 값 = 있던 높이.</summary>
+    private double TakeTimelineFromCenter()
+    {
+        double height = _bottom.Bounds.Height > 0 ? _bottom.Bounds.Height : _centerRow.Height.Value;
+        _center.Children.Remove(_bottom);
+        _centerSplitter.IsVisible = false;
+        _centerRow.MinHeight = 0;
+        _centerRow.Height = new GridLength(0);
+        return height;
+    }
+
+    /// <summary>재생 줄·타임라인을 가운데 칸 아래(높이 <paramref name="height"/>)로 넣는다.</summary>
+    private void PutTimelineInCenter(double height)
+    {
         _centerRow.MinHeight = MinPanelSize;
         _centerRow.Height = new GridLength(Math.Max(MinPanelSize, height));
         _centerSplitter.IsVisible = true;
         Grid.SetRow(_bottom, 2);
         _center.Children.Add(_bottom);
+    }
+
+    // ───────────── 타임라인 창으로 떼기(재생 줄 오른쪽 끝 단추) ─────────────
+
+    private readonly ToggleButton _popOut;
+    /// <summary>재생 줄·타임라인을 담은 따로 창(떼어 냈을 때만, 아니면 null).</summary>
+    private Window? _timelineWindow;
+    /// <summary>떼어 낸 창 크기(앱을 켜 있는 동안 기억).</summary>
+    private static Avalonia.Size s_timelineWindowSize = new(1280, 520);
+
+    /// <summary>
+    /// 재생 줄·타임라인을 따로 창으로 떼어 크게 보거나(무대는 가운데 칸을 다 씀) 창을 닫아 제자리로 되돌린다.
+    /// 떼어 낸 동안 넓히기 단추는 쓰지 않고, 닫으면 넓히기 설정대로 돌아간다. 창 안의 단축키는 이 편집기 단축키 그대로.
+    /// </summary>
+    private void SetTimelineWindow(bool open)
+    {
+        _popOut.IsChecked = open;
+        if (open == _timelineWindow is not null)
+        {
+            if (open) _timelineWindow!.Activate();
+            return;
+        }
+        if (!open)
+        {
+            _timelineWindow!.Close();
+            return;
+        }
+        // 넓히는 중이면 멈추고, 넓힌 자리나 가운데 칸에서 뺀다
+        _wideDone = null;
+        _wideMs = 0;
+        _wideTo = default;
+        double height = ReferenceEquals(_bottom.Parent, _wideHost) ? TakeTimelineFromWide() : TakeTimelineFromCenter();
+        _wide.IsEnabled = false;
+        var w = new Window
+        {
+            Title = UiStrings.Anim_TimelineWindow,
+            Width = s_timelineWindowSize.Width,
+            Height = s_timelineWindowSize.Height,
+            MinWidth = 480,
+            MinHeight = 200,
+            ShowInTaskbar = false,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            Background = AppTheme.PanelBrush,
+            Content = _bottom,
+        };
+        w.HelpAt("animation");
+        w.AddHandler(KeyDownEvent, OnKey);
+        w.Closing += (_, _) => s_timelineWindowSize = w.ClientSize;
+        w.Closed += (_, _) =>
+        {
+            _timelineWindow = null;
+            w.Content = null;
+            _popOut.IsChecked = false;
+            _wide.IsEnabled = true;
+            PutTimelineInCenter(height);
+            if (_wide.On()) SetWide(true, animate: false);
+        };
+        _timelineWindow = w;
+        w.Show(HostWindow);
     }
 
     // ───────────── 배경 그림(장면에서만 보는 참고용 — 그림으로 만들기·엔진 내보내기에는 들어가지 않음) ─────────────
@@ -1950,7 +2041,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
 
     private void OnKey(object? sender, KeyEventArgs e)
     {
-        if (e.Handled || HostWindow.FocusManager?.GetFocusedElement() is TextBox) return;
+        if (e.Handled || ((sender as TopLevel)?.FocusManager ?? HostWindow.FocusManager)?.GetFocusedElement() is TextBox) return;
         bool cmd = Ui.HasCommand(e.KeyModifiers), shift = e.KeyModifiers.HasFlag(KeyModifiers.Shift);
         switch (e.Key)
         {

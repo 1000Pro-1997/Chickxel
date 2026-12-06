@@ -530,6 +530,8 @@ UiStrings.FileBrowser_AnimationBadge,Archivo de animación: se abre en la pesta�
 UiStrings.Anim_EditInDraw,Editar en Dibujar,Edit in Draw
 UiStrings.Anim_FormatUnity,Unity (prefab y clips de animación),Unity (prefab and animation clips)
 UiStrings.Anim_FormatGodot,Godot 4 (escena y AnimationPlayer),Godot 4 (scene and AnimationPlayer)
+UiStrings.Anim_TimelineWindow,"Línea de tiempo de animación","Animation timeline"
+UiStrings.Anim_TimelineWindowTip,"Separar: lleva la barra de reproducción y la línea de tiempo a su propia ventana para verlas en grande (el escenario ocupa todo el panel central). Cierra la ventana para devolverlas.","Pop out: moves the playback bar and timeline into their own window so you can make them big (the stage takes the whole center panel). Close the window to put them back."
 UiStrings.Anim_Rename,Renombrar,Rename
 UiStrings.Anim_Save,Guardar…,Save…
 UiStrings.Anim_SaveAs,Guardar como…,Save as…

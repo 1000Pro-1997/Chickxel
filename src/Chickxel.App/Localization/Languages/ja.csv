@@ -526,6 +526,8 @@ UiStrings.FileBrowser_AnimationBadge,アニメーションファイル — ア�
 UiStrings.Anim_EditInDraw,描画で編集,Edit in Draw
 UiStrings.Anim_FormatUnity,Unity（プレハブ・アニメーションクリップ）,Unity (prefab and animation clips)
 UiStrings.Anim_FormatGodot,Godot 4（シーン・AnimationPlayer）,Godot 4 (scene and AnimationPlayer)
+UiStrings.Anim_TimelineWindow,アニメーションタイムライン,"Animation timeline"
+UiStrings.Anim_TimelineWindowTip,"ウィンドウに切り離す: 再生バーとタイムラインを別ウィンドウに移して大きく表示します（ステージは中央パネル全体を使います）。ウィンドウを閉じると元の位置に戻ります。","Pop out: moves the playback bar and timeline into their own window so you can make them big (the stage takes the whole center panel). Close the window to put them back."
 UiStrings.Anim_Rename,名前の変更,Rename
 UiStrings.Anim_Save,保存…,Save…
 UiStrings.Anim_SaveAs,名前を付けて保存…,Save as…

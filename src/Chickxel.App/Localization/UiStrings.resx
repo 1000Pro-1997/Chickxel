@@ -9192,6 +9192,8 @@ Esc·바깥 누르기: 닫기</value></data>
   <data name="Anim_EditInDraw" xml:space="preserve"><value>그리기에서 편집</value></data>
   <data name="Anim_FormatUnity" xml:space="preserve"><value>Unity(프리팹·애니메이션 클립)</value></data>
   <data name="Anim_FormatGodot" xml:space="preserve"><value>Godot 4(씬·AnimationPlayer)</value></data>
+  <data name="Anim_TimelineWindow" xml:space="preserve"><value>애니메이션 타임라인</value></data>
+  <data name="Anim_TimelineWindowTip" xml:space="preserve"><value>창으로 떼기: 재생 줄과 타임라인을 따로 창으로 떼어 크게 봅니다(무대는 가운데 칸을 다 씀). 창을 닫으면 제자리로 돌아옵니다.</value></data>
   <data name="Anim_Rename" xml:space="preserve"><value>이름 바꾸기</value></data>
   <data name="Anim_Unparent" xml:space="preserve"><value>부모에서 빼기</value></data>
   <data name="Anim_Visible" xml:space="preserve"><value>보이기</value></data>

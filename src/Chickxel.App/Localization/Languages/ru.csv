@@ -526,6 +526,8 @@ UiStrings.FileBrowser_AnimationBadge,Файл анимации — открыв�
 UiStrings.Anim_EditInDraw,Изменить в рисовании,Edit in Draw
 UiStrings.Anim_FormatUnity,Unity (префаб и клипы анимации),Unity (prefab and animation clips)
 UiStrings.Anim_FormatGodot,Godot 4 (сцена и AnimationPlayer),Godot 4 (scene and AnimationPlayer)
+UiStrings.Anim_TimelineWindow,"Таймлайн анимации","Animation timeline"
+UiStrings.Anim_TimelineWindowTip,"Открепить: переносит панель воспроизведения и таймлайн в отдельное окно, чтобы сделать их крупнее (сцена занимает всю центральную панель). Закройте окно, чтобы вернуть их на место.","Pop out: moves the playback bar and timeline into their own window so you can make them big (the stage takes the whole center panel). Close the window to put them back."
 UiStrings.Anim_Rename,Переименовать,Rename
 UiStrings.Anim_Save,Сохранить…,Save…
 UiStrings.Anim_SaveAs,Сохранить как…,Save as…

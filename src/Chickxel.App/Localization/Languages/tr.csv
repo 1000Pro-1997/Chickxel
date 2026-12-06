@@ -526,6 +526,8 @@ UiStrings.FileBrowser_AnimationBadge,Animasyon dosyası — Animasyon sekmesinde
 UiStrings.Anim_EditInDraw,Çizimde düzenle,Edit in Draw
 UiStrings.Anim_FormatUnity,Unity (prefab ve animasyon klipleri),Unity (prefab and animation clips)
 UiStrings.Anim_FormatGodot,Godot 4 (sahne ve AnimationPlayer),Godot 4 (scene and AnimationPlayer)
+UiStrings.Anim_TimelineWindow,"Animasyon zaman çizelgesi","Animation timeline"
+UiStrings.Anim_TimelineWindowTip,"Ayır: oynatma çubuğunu ve zaman çizelgesini büyütebilmen için ayrı bir pencereye taşır (sahne tüm orta paneli kullanır). Geri koymak için pencereyi kapat.","Pop out: moves the playback bar and timeline into their own window so you can make them big (the stage takes the whole center panel). Close the window to put them back."
 UiStrings.Anim_Rename,Yeniden adlandır,Rename
 UiStrings.Anim_Save,Kaydet…,Save…
 UiStrings.Anim_SaveAs,Farklı kaydet…,Save as…
