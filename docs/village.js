@@ -289,6 +289,14 @@
     var g = buildGround.getContext('2d');
     g.clearRect(0, 0, WW, WH);
     blocked.set(baseBlocked);
+    // 없어진 지도 나무(그루터기를 파냈거나 그 자리에 새싹이 남): 줄기 자리를 다시 걷게 연다(VillageExport가 막은 BlockRect(cx - 4, 기준선 - 5, 8, 5))
+    world.trees.forEach(function (tr, k) {
+      var st = treeState(k);
+      if (!st || st.state !== 'gone') return;
+      for (var gy = Math.floor((tr[2] - 5) / G); gy <= Math.floor((tr[2] - 1) / G); gy++) {
+        for (var gx = Math.floor((tr[1] - 4) / G); gx <= Math.floor((tr[1] + 3) / G); gx++) blocked[gy * GW + gx] = 0;
+      }
+    });
     dynamicStanding = [];
     var list = Object.keys(S.builds).map(function (k) { return S.builds[k]; });
     GROUND_LAYERS.forEach(function (layer) {
@@ -695,7 +703,7 @@
 
   // 할 일 하나: 걸어가서(approach) 그림(kind, 시간)을 보인 뒤 서버에 알린다(server) — 내 병아리만 서버, 주민은 흉내만
   var ACT_MS = { fish: [2400, 5000], net: [500, 500], plant: [900, 900], water: [1500, 1500], harvest: [600, 600], chop: [1800, 1800], gather: [1000, 1000],
-    hop: [1200, 1200], sit: [6000, 12000], sleep: [8000, 16000], attack: [700, 700], light: [900, 900], cook: [1800, 1800], dig: [520, 520] };
+    hop: [1200, 1200], sit: [6000, 12000], sleep: [8000, 16000], attack: [700, 700], light: [900, 900], cook: [1800, 1800], dig: [520, 520], shovel: [1500, 1500] };
   function walkTo(c, x, y, then) {
     if (c.seat) standUp(c);
     c.act = null;
@@ -750,7 +758,7 @@
   function applyChangeFor(body, change) {
     if (body.kind === 'plant' || body.kind === 'water') S.crops[key(body.x, body.y)] = change;
     else if (body.kind === 'harvest') delete S.crops[key(body.x, body.y)];
-    else if (body.kind === 'chop') { if (change.state === 'gone') delete S.trees[body.tree]; else S.trees[body.tree] = change; }
+    else if (body.kind === 'chop' || body.kind === 'dig') S.trees[body.tree] = change;
     else if (body.kind === 'gather') S.bushes[body.bush] = change;
     worldChanged();
   }
@@ -772,7 +780,11 @@
     for (var i = standing.length - 1; i >= 0; i--) {
       var o = standing[i], r = sprites[spriteAt(o.id, 0)];
       if (wx < o.x || wy < o.y || wx >= o.x + r[2] || wy >= o.y + r[3]) continue;
-      if (treeOfDraw[i] !== undefined) return { type: 'tree', id: 'm' + treeOfDraw[i], tree: world.trees[treeOfDraw[i]] };
+      if (treeOfDraw[i] !== undefined) {
+        var gone = treeState(treeOfDraw[i]);
+        if (gone && gone.state === 'gone') continue;
+        return { type: 'tree', id: 'm' + treeOfDraw[i], tree: world.trees[treeOfDraw[i]] };
+      }
       if (bushOfDraw[i] !== undefined) return { type: 'bush', id: bushOfDraw[i], bush: world.bushes[bushOfDraw[i]] };
       var spot = [].concat(world.beds.map(function (s) { return ['bed', s]; }), world.chairs.map(function (s) { return ['chair', s]; }), world.chests.map(function (s) { return ['chest', s]; }))
         .filter(function (p) { return Math.floor(p[1][0] / T) === Math.floor((o.x + r[2] / 2) / T) && Math.abs(p[1][1] - o.base) < 20; })[0];
@@ -847,7 +859,10 @@
     }
     if (t.type === 'tree') {
       var st = t.id.charAt(0) === 'm' ? treeState(t.id.slice(1)) : S.trees[t.id], tx = t.tree ? t.tree[3] : st.x, ty = t.tree ? t.tree[4] : st.y;
-      if (st && st.state === 'stump') return { title: say('play.stump'), lines: [owner(tx, ty)], acts: [] };
+      if (st && st.state === 'stump') {
+        if (!othersLot(tx, ty)) acts.push([say('play.dig'), function () { doStump(t); }]);
+        return { title: say('play.stump'), lines: [owner(tx, ty)], acts: acts };
+      }
       if (st && st.state === 'sapling') return { title: say('play.tree'), lines: [say('play.sapling', duration(st.since_ms + 2 * 86400000 - now)), owner(tx, ty)], acts: [] };
       lines.push(owner(tx, ty));
       if (!othersLot(tx, ty)) acts.push([say('play.chop'), function () { doTree(t); }]);
@@ -959,6 +974,12 @@
     var st = t.tree ? null : S.trees[t.id], cx = t.tree ? t.tree[1] : st.x * T + T / 2, base = t.tree ? t.tree[2] : st.y * T + T - 2;
     walkTo(me, cx + (me.x < cx ? -8 : 8), base + 2, function () {
       startAct(me, 'chop', { face: me.x < cx ? EAST : WEST, done: function () { serverAct({ kind: 'chop', tree: t.id }); } });
+    });
+  }
+  function doStump(t) {
+    var cx = t.tree[1], base = t.tree[2];
+    walkTo(me, cx + (me.x < cx ? -8 : 8), base + 2, function () {
+      startAct(me, 'shovel', { face: me.x < cx ? EAST : WEST, done: function () { serverAct({ kind: 'dig', tree: t.id }); } });
     });
   }
   function doBush(t) {
@@ -1219,6 +1240,11 @@
       var up = Math.floor(t / 220) % 2, ax = x + (c.face === WEST ? -7 : 5), ay = y - 9 + up * 3;
       ctx.fillStyle = '#8a5a32'; line(ctx, x + (c.face === WEST ? -2 : 2), y - 5, ax, ay);
       ctx.fillStyle = '#c8ced6'; ctx.fillRect(ax - 1, ay - 2, 3, 3);
+    } else if (a.kind === 'shovel') {
+      // 삽: 앞쪽 땅에 꽂았다 떠내기를 장마다 되풀이
+      var sd = c.face === WEST ? -1 : 1, push = Math.floor(t / 250) % 2, bx = x + sd * 7, by = y - 1 + push * 2;
+      ctx.fillStyle = '#8a5a32'; line(ctx, x + sd * 2, y - 9 + push * 2, bx, by - 3);
+      ctx.fillStyle = '#9aa3ad'; ctx.fillRect(bx - 1, by - 3, 3, 3);
     } else if (a.kind === 'plant' || a.kind === 'harvest' || a.kind === 'gather') {
       ctx.fillStyle = a.kind === 'gather' ? '#c8364a' : '#6e4126';
       var k = Math.floor(t / 150) % 2;
@@ -3143,7 +3169,8 @@
       if (o.x + r[2] < view.x0 || o.x > view.x1 || o.y + r[3] < view.y0 || o.y > view.y1) continue;
       var tree = treeOfDraw[i];
       if (tree !== undefined && treeState(tree)) {
-        // 벤 나무: 그 자리에 그루터기
+        // 벤 나무: 그 자리에 그루터기(파냈거나 새싹이 대신 났으면 아무것도 없음)
+        if (treeState(tree).state === 'gone') continue;
         var ts = sprites[art.stump], tr = world.trees[tree];
         paint(sctx, art.stump, Math.round(tr[1] - ts[2] / 2), tr[2] - ts[3]);
         continue;
