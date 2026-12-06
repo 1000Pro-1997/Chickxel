@@ -9148,7 +9148,7 @@ Esc·바깥 누르기: 닫기</value></data>
   <data name="Anim_EmptyObject" xml:space="preserve"><value>그림 없는 오브젝트(자식을 묶어 옮기고 돌리는 손잡이 — 무대에는 피벗만 보임)</value></data>
   <data name="Anim_ImportFiles" xml:space="preserve"><value>파일</value></data>
   <data name="Anim_ImportDocuments" xml:space="preserve"><value>열린 문서</value></data>
-  <data name="Anim_ImportInfo" xml:space="preserve"><value>여기서 그림을 골라 오브젝트로 넣습니다. 파일: 두 번 누르거나 무대로 끌어 놓으면(놓은 자리에) 넣습니다. 열린 문서: 두 번 누르거나 '넣기'(그 문서의 모든 프레임). 열린 문서도 무대로 끌어 놓으면 놓은 자리에 넣습니다.</value></data>
+  <data name="Anim_ImportInfo" xml:space="preserve"><value>여기서 그림을 골라 오브젝트로 넣습니다. 파일: 무대로 끌어 놓으면(놓은 자리에) 넣습니다. 두 번 누르면 그리기 화면에서 그 파일을 엽니다(애니메이션 파일은 여기서 엶). 열린 문서: 두 번 누르거나 '넣기'(그 문서의 모든 프레임). 열린 문서도 무대로 끌어 놓으면 놓은 자리에 넣습니다.</value></data>
   <data name="Anim_AddSelected" xml:space="preserve"><value>넣기</value></data>
   <data name="Anim_RefreshDocuments" xml:space="preserve"><value>열린 문서 목록 새로 고침</value></data>
   <data name="Anim_ImageFilter" xml:space="preserve"><value>그림·Chickxel 문서</value></data>

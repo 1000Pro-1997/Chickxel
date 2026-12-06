@@ -459,7 +459,7 @@ UiStrings.Anim_GroupScene,场景,Scene
 UiStrings.Anim_ImageFilter,图像和 Chickxel 文档,Images and Chickxel documents
 UiStrings.Anim_ImportDocuments,已打开的文档,Open documents
 UiStrings.Anim_ImportFiles,文件,Files
-UiStrings.Anim_ImportInfo,在此选择图片以添加为对象。文件：双击，或拖到舞台上（放置在松开处）。已打开的文档：双击或点击“添加”（该文档的所有帧）。 打开的文档也可以拖放到舞台上（放在松开的位置）。,"Pick pictures here to add them as objects. Files: double-click, or drag onto the stage (placed where dropped). Open documents: double-click or 'Add' (all frames of that document). Open documents can also be dragged onto the stage (placed where dropped)."
+UiStrings.Anim_ImportInfo,在此选择图片以添加为对象。文件：拖到舞台上（放置在松开处）。双击会在绘图界面中打开该文件（动画文件在此打开）。已打开的文档：双击或点击“添加”（该文档的所有帧）。 打开的文档也可以拖放到舞台上（放在松开的位置）。,"Pick pictures here to add them as objects. Files: drag onto the stage (placed where dropped). Double-click opens the file in the Draw screen (animation files open here). Open documents: double-click or 'Add' (all frames of that document). Open documents can also be dragged onto the stage (placed where dropped)."
 UiStrings.Anim_KeyTip,关键帧：在当前帧以当前值添加关键帧，若已有则删除（实心菱形 = 当前帧有关键帧，空心 = 其他帧有关键帧）,"Key: adds a key with the current value at this frame, or removes it if there is one (filled diamond = key at this frame, outline = keys at other frames)"
 UiStrings.Anim_Last,最后一帧,Last frame
 UiStrings.Anim_Length,长度,Length

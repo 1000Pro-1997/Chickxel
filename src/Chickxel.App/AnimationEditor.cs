@@ -28,6 +28,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
     private AnimScene _scene = new();
     private readonly Func<Visual, string, bool, AnimationImport?> _loadFile;
     private readonly Func<IReadOnlyList<AnimationSource>> _documents;
+    private readonly Action<string> _openInDraw;
     private readonly Action<IReadOnlyList<PixelImage>, IReadOnlyList<int>, string> _openAsDocument;
     private readonly Func<string?> _folder;
 
@@ -81,10 +82,11 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
     /// <param name="documents">넣을 수 있는 열린 문서들.</param>
     /// <param name="openAsDocument">그린 프레임을 새 문서 탭으로 연다(프레임, 프레임 길이 ms, 이름).</param>
     /// <param name="folder">파일 고르기를 시작할 폴더.</param>
-    /// <param name="browser">가져오기 칸의 파일 브라우저(두 번 누른 파일·끌어 온 파일을 넣음 — 메인 창이 만들어 이름 바꾸기·지우기 알림을 이어 줌).</param>
+    /// <param name="browser">가져오기 칸의 파일 브라우저(끌어 온 파일을 넣음 — 메인 창이 만들어 이름 바꾸기·지우기 알림을 이어 줌).</param>
+    /// <param name="openInDraw">두 번 누른 파일을 그리기 화면에서 연다.</param>
     public AnimationEditor(Func<Visual, string, bool, AnimationImport?> loadFile,
         Func<IReadOnlyList<AnimationSource>> documents, Action<IReadOnlyList<PixelImage>, IReadOnlyList<int>, string> openAsDocument, Func<string?> folder,
-        FileBrowserPanel browser)
+        FileBrowserPanel browser, Action<string> openInDraw)
         : base(UiStrings.Anim_Title)
     {
         _loadFile = loadFile;
@@ -92,6 +94,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
         _openAsDocument = openAsDocument;
         _folder = folder;
         _browser = browser;
+        _openInDraw = openInDraw;
         CloseOnly();
         CanResize = true;
         SizeToContent = SizeToContent.Manual;
@@ -1438,11 +1441,11 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
     /// </summary>
     private Control BuildImportPane()
     {
-        // 두 번 누른 그림은 오브젝트로 넣고, 애니메이션 파일은 연다
+        // 두 번 누른 파일: 애니메이션 파일은 여기서 열고, 그림은 그리기 화면에서 연다(오브젝트로 넣기는 무대로 끌어 놓기·'그림 넣기')
         _browser.FileActivated += (_, path) => Dispatcher.UIThread.Post(() =>
         {
             if (path.EndsWith(AnimSceneFile.Extension, StringComparison.OrdinalIgnoreCase)) OpenPath(path);
-            else AddFiles([path]);
+            else _openInDraw(path);
         });
         _docList.DoubleTapped += (_, _) => AddSelectedDocument();
         // 문서를 무대(또는 창 어디든)로 끌어 놓으면 넣는다 — 무대에 놓으면 놓은 자리에

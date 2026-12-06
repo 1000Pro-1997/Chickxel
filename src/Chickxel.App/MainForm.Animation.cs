@@ -18,12 +18,16 @@ public sealed partial class MainForm
             return;
         }
         var editor = new AnimationEditor(LoadAnimationFile, AnimationSources, OpenAnimationAsDocument, () => _browser.CurrentFolder ?? _settings.LastFolder,
-            AnimationBrowser());
+            AnimationBrowser(), path =>
+            {
+                ShowWorkspace(Workspace.Draw);
+                OpenFile(path);
+            });
         editor.Host(this, Workspace.Animation, _ => true, docked);
     }
 
     /// <summary>
-    /// 애니메이션 가져오기 칸의 파일 브라우저: 메인 파일 브라우저와 같은 폴더·설정으로 열고, 두 번 누른 파일만 넣는다(<see cref="FileBrowserPanel.ActivateOnDoubleClick"/>).
+    /// 애니메이션 가져오기 칸의 파일 브라우저: 메인 파일 브라우저와 같은 폴더·설정으로 열고, 두 번 누른 파일만 연다(<see cref="FileBrowserPanel.ActivateOnDoubleClick"/> — 그림은 그리기 화면에서, 애니메이션 파일은 애니메이션 탭에서).
     /// 이름 바꾸기·지우기·새 그림·픽셀로 정리·내보내기 설정은 메인 파일 브라우저와 같이 처리한다(파일 바뀜 감시는 메인 브라우저가 이미 함).
     /// </summary>
     private FileBrowserPanel AnimationBrowser()

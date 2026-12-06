@@ -3844,7 +3844,7 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="Anim_EmptyObject" xml:space="preserve"><value>Object without an image (a handle that moves and turns its children — only its pivot shows on the stage)</value></data>
   <data name="Anim_ImportFiles" xml:space="preserve"><value>Files</value></data>
   <data name="Anim_ImportDocuments" xml:space="preserve"><value>Open documents</value></data>
-  <data name="Anim_ImportInfo" xml:space="preserve"><value>Pick pictures here to add them as objects. Files: double-click, or drag onto the stage (placed where dropped). Open documents: double-click or 'Add' (all frames of that document). Open documents can also be dragged onto the stage (placed where dropped).</value></data>
+  <data name="Anim_ImportInfo" xml:space="preserve"><value>Pick pictures here to add them as objects. Files: drag onto the stage (placed where dropped). Double-click opens the file in the Draw screen (animation files open here). Open documents: double-click or 'Add' (all frames of that document). Open documents can also be dragged onto the stage (placed where dropped).</value></data>
   <data name="Anim_AddSelected" xml:space="preserve"><value>Add</value></data>
   <data name="Anim_RefreshDocuments" xml:space="preserve"><value>Refresh the open documents</value></data>
   <data name="Anim_ImageFilter" xml:space="preserve"><value>Images and Chickxel documents</value></data>
