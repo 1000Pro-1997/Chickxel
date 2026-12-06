@@ -66,8 +66,13 @@ jobs:
           while IFS='|' read -r code name; do
             TEXT="$(section "CHANGELOG.$code.md")"
             [ -n "$TEXT" ] || continue
-            if [ -s dist/RELEASE_NOTES.md ]; then printf '\n---\n\n## %s\n\n' "$name" >> dist/RELEASE_NOTES.md; fi
-            printf '%s\n' "$TEXT" >> dist/RELEASE_NOTES.md
+            PART="$(if [ -s dist/RELEASE_NOTES.md ]; then printf '\n---\n\n## %s\n\n' "$name"; fi; printf '%s\n' "$TEXT")"
+            # GitHub 릴리스 설명은 125000자까지 — 넘칠 언어는 빼고(앱 업데이트 창은 자산의 CHANGELOG.<언어>.md를 읽으므로 그대로) 끝에 안내 한 줄
+            if [ "$(printf '%s\n' "$PART" | cat dist/RELEASE_NOTES.md - | python3 -c 'import sys; print(len(sys.stdin.read()))')" -gt 120000 ]; then
+              SKIPPED="${SKIPPED:+$SKIPPED, }$name"
+              continue
+            fi
+            printf '%s\n' "$PART" >> dist/RELEASE_NOTES.md
           done <<'LANGS'
           ko|한국어
           zh-Hans|简体中文
@@ -83,6 +88,7 @@ jobs:
           vi|Tiếng Việt
           th|ไทย
           LANGS
+          if [ -n "${SKIPPED:-}" ]; then printf '\n---\n\nThe full notes in %s are in the attached CHANGELOG files.\n' "$SKIPPED" >> dist/RELEASE_NOTES.md; fi
           if [ -s dist/RELEASE_NOTES.md ]; then NOTES=(--notes-file dist/RELEASE_NOTES.md); else NOTES=(--generate-notes); fi
           gh release create "$GITHUB_REF_NAME" dist/*.zip dist/SHA256SUMS.txt CHANGELOG.md CHANGELOG.*.md --title "Chickxel $GITHUB_REF_NAME" "${NOTES[@]}"
 
