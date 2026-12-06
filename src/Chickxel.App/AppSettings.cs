@@ -49,6 +49,8 @@ public sealed class AppSettings
     public bool AnimSmoothPlayback { get; set; } = true;
     /// <summary>애니메이션 작업 화면의 재생 줄·타임라인을 창 폭 전체로 넓혀 양옆 칸 아래까지 펼쳤는지.</summary>
     public bool AnimWideTimeline { get; set; }
+    /// <summary>애니메이션 작업 화면 왼쪽 가져오기 칸(파일·열린 문서)을 펴 두었는지(도구 막대 맨 위 폴더 단추로 접고 폄 — 그리기 화면의 파일 칸처럼).</summary>
+    public bool AnimFilesVisible { get; set; } = true;
     /// <summary>애니메이션 무대 손잡이를 고른 오브젝트의 로컬 축으로 그리고 쓰는지(끄면 글로벌 — 장면 가로·세로).</summary>
     public bool AnimLocalSpace { get; set; }
     /// <summary>애니메이션 인스펙터의 위치·회전·크기 값을 글로벌(장면 기준 — 부모 변형을 더함)로 보이고 고치는지(끄면 로컬 — 부모 기준 값).</summary>

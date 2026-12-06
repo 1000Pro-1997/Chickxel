@@ -62,7 +62,7 @@ internal sealed class EditorLayout
     public void SetPaletteShown(bool shown, bool animate = false) => _paletteFold.Set(shown, animate);
 
     /// <summary>접을 수 있는 고정 폭 칸: 접으면 폭 0과 나눔 막대 숨김, 펴면 접기 전 폭(최소 폭도 되돌림).</summary>
-    private sealed class Fold(ColumnDefinition column, Grid grid, Control content, GridSplitter splitter)
+    internal sealed class Fold(ColumnDefinition column, Grid grid, Control content, GridSplitter splitter)
     {
         public int Saved;
         public bool Shown = true;

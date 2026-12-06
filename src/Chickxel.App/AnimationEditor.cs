@@ -340,7 +340,10 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
 
         var (inner, _, _) = MakeColumnSplit(center, right, fixedFirst: false, 330);
         var (objectsAndStage, _, _) = MakeColumnSplit(left, inner, fixedFirst: true, 270);
-        var (columns, _, _) = MakeColumnSplit(BuildImportPane(), objectsAndStage, fixedFirst: true, 250);
+        var importPane = BuildImportPane();
+        var (columns, importColumn, importSplitter) = MakeColumnSplit(importPane, objectsAndStage, fixedFirst: true, 250);
+        _importFold = new EditorLayout.Fold(importColumn, columns, importPane, importSplitter) { Saved = 250 };
+        if (!App.Settings.AnimFilesVisible) SetFilesShown(false, animate: false);
         var root = (DockPanel)Content!;
         root.Children.Remove((Control)Body.Parent!);
         // 칸들 아래: 넓힌 타임라인 자리(켜면 재생 줄·타임라인이 가운데 칸에서 여기로 옮겨 와 양옆으로 펼쳐짐)
@@ -480,9 +483,37 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo
     }
 
     /// <summary>무대 왼쪽 세로 도구 막대(메인 그리기 화면과 같은 점 그림 아이콘 칸).</summary>
+    /// <summary>왼쪽 가져오기 칸(파일·열린 문서) 접기·펴기 — 그리기 화면의 파일 칸처럼 도구 막대 맨 위 폴더 단추로.</summary>
+    private EditorLayout.Fold? _importFold;
+
+    private readonly ToggleButton _filesButton = new()
+    {
+        Content = MainForm.IconImage(Icons.Folder, Icons.Size),
+        Padding = new Thickness(2),
+        Margin = new Thickness(1),
+        MinWidth = 0,
+        MinHeight = 0,
+        HorizontalAlignment = HorizontalAlignment.Center,
+        Focusable = false,
+        IsChecked = true,
+    };
+
+    private void SetFilesShown(bool shown, bool animate)
+    {
+        _importFold?.Set(shown, animate);
+        _filesButton.IsChecked = shown;
+        if (App.Settings.AnimFilesVisible == shown) return;
+        App.Settings.AnimFilesVisible = shown;
+        App.Settings.Save();
+    }
+
     private Control BuildToolBar()
     {
         var stack = new StackPanel { Orientation = Orientation.Vertical, Spacing = 1 };
+        _filesButton.Tip(Localization.MainStrings.Ui_241);
+        _filesButton.Click += (_, _) => SetFilesShown(_importFold is { Shown: false }, animate: true);
+        stack.Children.Add(_filesButton);
+        stack.Children.Add(new Border { Height = 1, Margin = new Thickness(4, 3), Background = AppTheme.BorderBrush });
         foreach (var (tool, icon, tip) in new[]
                  {
                      (AnimTool.Move, Icons.For(ToolKind.Move), UiStrings.Anim_ToolMove),
