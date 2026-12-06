@@ -76,9 +76,10 @@ public static class AnimEffectRenderer
         double start = Math.Max(e.From, frame - trail), end = Math.Min(frame, e.To);
         if (end <= start) return null;
         int n = Math.Max(2, (int)Math.Ceiling((end - start) * Steps) + 1);
-        // 계산 칸: 픽셀이면 그림 픽셀 칸, 부드럽게면 출력 픽셀을 Supersample×Supersample로 나눈 칸
-        int ss = e.Pixel ? 1 : Supersample;
-        double unit = e.Pixel ? view.Scale : 1.0 / ss;
+        // 결과 한 칸: 픽셀이면 그림 픽셀 칸, 부드럽게면 출력 픽셀. 계산은 그 칸을 Supersample×Supersample로 나눠서(같은 매끈한 모양을 칸에 모음)
+        const int ss = Supersample;
+        double cell = e.Pixel ? view.Scale : 1;
+        double unit = cell / ss;
         // 무기 자리(계산 칸 좌표): 안쪽 점·끝 점, 그 순간의 나이(0 = 지금, 1 = 사라질 때)
         var inner = new Vector2[n];
         var outer = new Vector2[n];
@@ -118,24 +119,11 @@ public static class AnimEffectRenderer
             Fill(new(inner[i], age[i], 0), new(outer[i], age[i], 1), new(outer[i + 1], age[i + 1], 1), newest, band, x0, y0, w, h);
             Fill(new(inner[i], age[i], 0), new(outer[i + 1], age[i + 1], 1), new(inner[i + 1], age[i + 1], 0), newest, band, x0, y0, w, h);
         }
-        var result = new PixelImage(w / ss, h / ss);
-        bool any = false;
-        if (e.Pixel)
-        {
-            for (int y = 0; y < h; y++)
-                for (int x = 0; x < w; x++)
-                {
-                    float a = newest[y * w + x];
-                    if (a > 1) continue;
-                    // 새것 쪽 1/4은 가장자리 색, 오래된 쪽 1/3은 바둑판으로 성기게
-                    if (e.Dither && a > 0.66 && ((x0 + x + y0 + y) & 1) == 1) continue;
-                    result.Pixels[y * w + x] = a < 0.25 ? e.Edge : e.Color;
-                    any = true;
-                }
-            return any ? (result, view.OriginX + x0 * unit, view.OriginY + y0 * unit, view.Scale) : null;
-        }
-        // 부드럽게: 출력 픽셀마다 나눈 칸을 모아 덮인 만큼 불투명, 바깥 가장자리·새것일수록 가장자리 색, 오래될수록 옅게
+        // 결과 칸마다 나눈 칸을 모아: 덮인 만큼 불투명, 바깥 가장자리·새것일수록 가장자리 색, 오래될수록 옅게.
+        // 그림 픽셀로 칠할 때는 그 모습을 몇 단계 색·불투명도로 줄인다(픽셀 아트 — 성기게면 단계 사이를 바둑판으로 섞음)
         int ow = w / ss, oh = h / ss;
+        var result = new PixelImage(ow, oh);
+        bool any = false;
         for (int oy = 0; oy < oh; oy++)
             for (int ox = 0; ox < ow; ox++)
             {
@@ -154,12 +142,36 @@ public static class AnimEffectRenderer
                 float a = ageSum / covered, r = bandSum / covered;
                 // 바깥 가장자리(칼끝이 지난 곳)는 진하고 밝게, 안쪽은 옅게
                 float glow = Math.Clamp((r - 0.72f) / 0.22f, 0, 1) * (1 - a * 0.8f);
-                var c = Mix(e.Color, e.Edge, glow);
                 float alpha = covered / (float)(ss * ss) * MathF.Pow(1 - a, 0.9f) * (0.2f + 0.8f * MathF.Pow(r, 1.5f));
+                if (e.Pixel)
+                {
+                    bool odd = ((x0 / ss + ox + y0 / ss + oy) & 1) == 1;
+                    alpha = Step(alpha, AlphaSteps, e.Dither, odd);
+                    if (alpha <= 0) continue;
+                    glow = Step(glow, GlowSteps, false, odd);
+                }
+                var c = Mix(e.Color, e.Edge, glow);
                 result.Pixels[oy * ow + ox] = c.WithAlpha((byte)Math.Clamp(Math.Round(c.A * alpha), 0, 255));
                 any = true;
             }
-        return any ? (result, view.OriginX + x0 * unit, view.OriginY + y0 * unit, 1) : null;
+        return any ? (result, view.OriginX + x0 * unit, view.OriginY + y0 * unit, cell) : null;
+    }
+
+    /// <summary>그림 픽셀로 칠할 때 쓰는 불투명도 단계(0 = 칠하지 않음)와 색 단계(띠 색 → 가장자리 색).</summary>
+    private static readonly float[] AlphaSteps = [0, 0.45f, 0.75f, 1], GlowSteps = [0, 0.5f, 1];
+
+    /// <summary>값을 가장 가까운 단계로(<paramref name="dither"/>면 두 단계 사이를 바둑판 칸으로 나눠 — <paramref name="odd"/>가 칸 색).</summary>
+    private static float Step(float v, float[] steps, bool dither, bool odd)
+    {
+        for (int i = 0; i + 1 < steps.Length; i++)
+        {
+            float lo = steps[i], hi = steps[i + 1];
+            if (v > hi) continue;
+            float t = (v - lo) / (hi - lo);
+            if (dither && t is > 0.3f and < 0.7f) return odd ? hi : lo;
+            return t < 0.5f ? lo : hi;
+        }
+        return steps[^1];
     }
 
     private static Color32 Mix(Color32 a, Color32 b, float t) => new(

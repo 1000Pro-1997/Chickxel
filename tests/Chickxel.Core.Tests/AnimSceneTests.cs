@@ -552,10 +552,11 @@ public class AnimSceneTests
             AnimRenderer.Render(scene, frame, image, view, snap: true);
             return image;
         }
-        // 휘두르는 중: 칼날 뒤(지나온 쪽)에 궤적 — 새것 쪽은 가장자리 색, 오래된 쪽은 띠 색
+        // 휘두르는 중: 칼날 뒤(지나온 쪽)에 궤적 — 그림 픽셀로 칠하면 불투명도가 몇 단계뿐(픽셀 아트)
         var mid = Render(2);
-        Assert.Contains(Color32.White, mid.Pixels);
-        Assert.Contains(Blue, mid.Pixels);
+        var trail = mid.Pixels.Where(c => c.A > 0 && c != Red).ToList();
+        Assert.NotEmpty(trail);
+        Assert.All(trail, c => Assert.Contains(c.A, new byte[] { 115, 191, 255 }));
         // 칼날은 그대로 앞에 보임(궤적은 뒤)
         fx.Enabled = false;
         Assert.Equal(Render(2).Pixels.Count(c => c == Red), mid.Pixels.Count(c => c == Red));
