@@ -563,13 +563,29 @@ UiStrings.Anim_PreviewScaleTip,"Yakınlaştırma: tıklayınca Sığdır → 1×
 UiStrings.Anim_ExportInBetween,"Anahtarlar arasını çiz","Draw between keys"
 UiStrings.Anim_ExportInBetweenTip,"Sahnedeki Yumuşak oynatma gibi: sahne kareleri arasına kare ekler, sonuç saniyede yaklaşık 50 kareyle akıcı hareket eder (GIF, APNG, PNG, MP4, yeni sekme). Kapalı: sahne karesi başına bir resim.","Like Smooth playback on the stage, adds frames between scene frames so the result moves smoothly at about 50 frames per second (GIF, APNG, PNG, MP4, new tab). Off: one picture per scene frame."
 UiStrings.Anim_FileExportLook,Resim,Picture
-UiStrings.Anim_UnitySourceAsk,"Unity'ye dışa aktarırken resimler kaynak dosyaların dışa aktardığı sprite'lardan gelir. Kaynak dosyalara ({0}) Unity dışa aktarımı eklensin mi (zaten varsa yeniden dışa aktarılır)?
-
-Evet: her kaynak dosya katman sprite'larını (tüm kaplamalar) bu klasöre aktarır ve dışa aktarım kaynak dosyaya kaydedilir.
-Hayır: yalnızca kaynaklarda bulunan sprite'lar kullanılır; kalanlar animasyonun kendi atlasına toplanır.","When exporting to Unity, the pictures come from the sprites the source files export. Add a Unity export to the source files ({0}) (or export again if they already have one)?
-
-Yes: each source file exports its layer sprites (all skins included) to this folder, and the export is saved in the source file.
-No: only sprites found in the sources are used; the rest are gathered into the animation's own atlas."
+UiStrings.Anim_UnitySourceIntro,"Unity'ye dışa aktarırken resimler, kaynak dosyaların dışa aktardığı sprite'ları gösterir. Bazı resimler kaynaklarda henüz bulunamadı. Bunları kaynak dosyalardan mı dışa aktaracağınızı yoksa animasyon tarafında mı toplayacağınızı seçin.","When exporting to Unity, the pictures point at the sprites the source files export. Some pictures are not found in the sources yet. Choose whether to export them from the source files or gather them on the animation's side."
+UiStrings.Anim_UnitySourceExportGroup,Kaynaklara aktar seçilirse,If you choose Export to sources
+UiStrings.Anim_UnitySourceGatherGroup,Burada topla seçilirse,If you choose Gather here
+UiStrings.Anim_UnitySourceReusedGroup,Olduğu gibi kullanılan kaynak dosyalar,Source files used as they are
+UiStrings.Anim_UnitySourceExport,Kaynaklara aktar,Export to sources
+UiStrings.Anim_UnitySourceGather,Burada topla,Gather here
+UiStrings.Anim_UnitySourceRefresh,Yeniden aktar,Export again
+UiStrings.Anim_UnitySourceRefreshText,{0} — güncel kaynak resminden aynı dosyaya yeniden yazılır.,"{0} — written again from the current source picture, same file."
+UiStrings.Anim_UnitySourceConvert,Unity'ye geçir,Switch to Unity
+UiStrings.Anim_UnitySourceConvertText,{0} — resim dosyası aynı kalır; bu dışa aktarımın motoru Unity olur ve yanına .meta yazılır (Unity'nin verdiği guid korunur).,{0} — the image file stays; this export's engine becomes Unity and a .meta is written next to it (the guid Unity gave it is kept).
+UiStrings.Anim_UnitySourceWiden,Katman ve kaplama ekle,Add layers and skins
+UiStrings.Anim_UnitySourceWidenText,"{0} — bu katman atlasının dışarıda bıraktığı tüm katmanlar ve kaplamalar eklenir, sonra yeniden yazılır.","{0} — every layer and skin this layer atlas left out is added, and it is written again."
+UiStrings.Anim_UnitySourceCreate,Oluştur,Create
+UiStrings.Anim_UnitySourceCreateText,{0} — kullanılacak dışa aktarım yok; yeni bir katman atlası oluşturulur ve kaynağın dışa aktarma listesine bir satır eklenir.,"{0} — there is no export to use, so a new layer atlas is made and a line is added to the source's export list."
+UiStrings.Anim_UnitySourceDiffers,Kaynaktan farklı,Differs from source
+UiStrings.Anim_UnitySourceDiffersText,"{0} — resim kaynak dosyadakinden farklı (kaynak ya da animasyon düzenlendi), bu yüzden orada bulunamaz.","{0} — the picture differs from the source file (the source or the animation was edited), so it cannot be found there."
+UiStrings.Anim_UnitySourceSave,Kaynak dosya,Source file
+UiStrings.Anim_UnitySourceSaveFile,Değiştirilen dışa aktarım kaynak dosyaya kaydedilir.,The changed export is saved in the source file.
+UiStrings.Anim_UnitySourceSaveOpen,Belge açık olduğundan değiştirilmiş olarak kalır. Kendiniz kaydedin.,"The document is open, so it is left modified. Save it yourself."
+UiStrings.Anim_UnitySourceGatherKeep,Kaynak dosyalar değiştirilmez.,The source files are not changed.
+UiStrings.Anim_UnitySourceAtlas,Animasyonun atlası,Animation's atlas
+UiStrings.Anim_UnitySourceAtlasNone,{0} oluşturulmaz.,{0} is not created.
+UiStrings.Anim_UnitySourceAtlasSome,{0} içinde toplanır: {1},Gathered into {0}: {1}
 UiStrings.Anim_Rename,Yeniden adlandır,Rename
 UiStrings.Anim_Save,Kaydet…,Save…
 UiStrings.Anim_SaveAs,Farklı kaydet…,Save as…

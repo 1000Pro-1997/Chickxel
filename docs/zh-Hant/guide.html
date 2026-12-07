@@ -4670,7 +4670,7 @@
 <p>清單中每一列代表此專案要匯出的一個項目。第一列是專案的 Sheet；你可以再加入相同格式但名稱或資料夾不同的列（例如每個<a class="term" href="#screen-tags">標籤</a>各一個 GIF）。</p>
 <ul class="marks">
 <li>① <strong>匯出清單</strong>：點選某列，即可在中間與右側欄顯示該列。每列會顯示其檔名與類型。</li>
-<li>② <strong>新增</strong>：將所選列複製到清單末端，並在名稱後加上 <code>_2</code>、<code>_3</code>…（④ 為關閉）。可在 ⑥ 變更其格式。</li>
+<li>② <strong>新增</strong>：將所選列複製到清單末端，並在名稱後加上 <code>_2</code>、<code>_3</code>…（④ 為開啟）。可在 ⑥ 變更其格式。</li>
 <li>③ <strong>清單預設集</strong>：將整份清單以名稱儲存，以便在其他專案中載入。</li>
 <li>④ <strong>儲存時</strong>核取方塊：開啟後，每次儲存時都會重新產生該列。<a class="term" href="#start-new-project">新專案</a>的 Sheet 列預設為開啟。</li>
 <li>⑤ 紅色<strong>垃圾桶</strong>按鈕：移除該列。若該列已產生檔案，會詢問是否將檔案移至 <a class="term" href="#screen-file-browser">App 垃圾桶</a>；選擇<strong>取消</strong>則保留檔案。</li>
@@ -5335,7 +5335,7 @@
 </ul>
 <figure class="shot"><img src="../assets/guide/animation-export-2.png" alt="<span class="nolink">匯出</span>動畫視窗：左側<span class="nolink">匯出</span>清單中有勾選了儲存時產生的 wolf.gif — GIF 列（已選取）和 wolf — Unity 列，中間是<span class="nolink">格式</span><span class="nolink">群組</span>（GIF、名稱 wolf .gif、資料夾、變更位置…、將產生的檔案 wolf@attack.gif）和動畫<span class="nolink">群組</span>（所有動畫 關閉、attack 開啟、walk 關閉），其下是圖像<span class="nolink">群組</span>（縮放 1、平滑邊緣 關閉、在關鍵影格之間補影格 開啟），右側是狼耳冒險者的播放預覽，底部是藍色的<span class="nolink">匯出</span>按鈕和關閉按鈕" width="1180" height="672" loading="lazy"><figcaption>④ <span class="nolink">匯出</span>清單 · ⑤ <span class="nolink">格式</span> · ⑥ 動畫 · ⑦ 預覽 · ⑧ <span class="nolink">匯出</span> · ⑨ <span class="nolink">圖像</span></figcaption></figure>
 <ul class="marks">
-<li>④ <strong><span class="nolink">匯出清單</span></strong>：此動畫要<span class="nolink">匯出</span>的內容（一起儲存在動畫檔案中）。每列前面有勾選框（儲存時一併產生）、名稱和<span class="nolink">格式</span>以及垃圾桶（移除）；<strong><span class="nolink">新增</span></strong> 會把所選列以另一個名稱複製。同一種<span class="nolink">格式</span>也可以用不同名稱或位置放多列，第一次開啟時會產生一個 GIF 列。對清單的修改可以復原。</li>
+<li>④ <strong><span class="nolink">匯出清單</span></strong>：此動畫要<span class="nolink">匯出</span>的內容（一起儲存在動畫檔案中）。每列前面有勾選框（儲存時一併產生）、名稱和<span class="nolink">格式</span>以及垃圾桶（移除）；<strong><span class="nolink">新增</span></strong> 會把所選列以另一個名稱複製。同一種<span class="nolink">格式</span>也可以用不同名稱或位置放多列，第一次開啟時會產生一個 GIF 列。對清單的修改可以復原。新建立的列預設勾選前面的勾選框。</li>
 <li>⑤ <strong><span class="nolink">格式</span></strong>：所選列的<span class="nolink">格式</span>（見下表）、<strong><span class="nolink">名稱</span></strong>（檔名的前半部分，初始為動畫檔名）、<strong><span class="nolink">資料夾</span></strong>（初始在動畫檔案旁邊，用 <strong><span class="nolink">變更位置…</span></strong> 選擇，以動畫檔案所在資料夾為基準儲存），下方顯示將要產生的檔名。</li>
 <li>⑥ <strong><span class="nolink">動畫</span></strong>：<span class="nolink">所有動畫</span>（包括之後加入的），或關閉後只<span class="nolink">匯出</span>勾選的動畫。遊戲引擎<span class="nolink">格式</span>總是把所有動畫<span class="nolink">匯出</span>為片段，因此會隱藏此<span class="nolink">群組</span>。</li>
 <li>⑦ 預覽：播放所選列<span class="nolink">匯出</span>的第一個動畫，依 ⑨ 的設定繪製。</li>
@@ -5372,14 +5372,26 @@
 </tbody>
 </table></div>
 <p>表中沒有的形狀所在的區段（彈性與彈跳，Godot 還包括回拉進入與回彈結束）會展開為逐<span class="nolink">格</span>關鍵影格，因此動作相同。引擎單位使用場景設定中的 <strong><span class="nolink">每單位像素</span></strong>。</p>
-<p>匯出到 Unity 時，會在加入物件時所用的來源 <code>.chickxel</code> 檔案為 Unity（<code>.meta</code>）匯出的<a class="term" href="#parts-export">圖層圖集</a>中，尋找圖片和軸心相同的 Sprite，預製物和片段會參照這些 Sprite。如果所有影格都找到了，就不使用動畫這邊的 <code>{名稱}.png</code> 圖集，遊戲專案中不會出現兩份相同的圖片。</p>
-<p>如果有找不到的影格（來源檔案沒有 Unity 圖層圖集匯出，或修改來源檔案後沒有重新匯出），每次作業會詢問一次。</p>
-<ul>
-<li><strong>是</strong>：為每個來源檔案加入 Unity 圖層圖集列（僅圖層圖集、所有外觀、有外觀時含 <a class="term" href="#parts-sprite-library">Sprite Library</a>、位置 = 此 Unity 匯出資料夾、儲存時也產生），或用已有的列匯出，並儲存來源檔案。已開啟的來源檔案保持已修改狀態，由你自行儲存。</li>
-<li><strong>否</strong>：只使用找到的 Sprite，其餘影格放進動畫圖集。</li>
-<li><strong>取消</strong>：不匯出。</li>
+<p>匯出到 Unity 時，會在加入物件時所用的來源 <code>.chickxel</code> 檔案為 Unity（<code>.meta</code>）匯出的圖片中尋找圖片相同的 Sprite，預製物和片段會參照這些 Sprite。尋找的是<a class="term" href="#parts-export">圖層圖集</a>；只有一個<a class="term" href="#screen-timeline">圖層</a>、一個外觀的文件也會使用直接匯出的<a class="term" href="#screen-export">影格表</a>。在動畫中移動過軸心的物件也使用該 Sprite，並把 SpriteRenderer 放在 <code>Sprite</code> 子物件上，按軸心差移動。與匯出動畫的 Unity 專案不同的專案中的圖片不會使用。如果所有影格都找到了，就不使用動畫這邊的 <code>{名稱}.png</code> 圖集，遊戲專案中不會出現兩份相同的圖片。</p>
+<p>如果有找不到的圖片（來源檔案沒有 Unity 匯出，或修改來源檔案後沒有重新匯出），每次作業會開啟一次視窗，顯示對每個來源檔案要做什麼。</p>
+<figure class="shot"><img src="../assets/guide/animation-export-3.png" alt="Unity 來源 Sprite 視窗：「匯出到來源檔案」組（wolf.chickxel — 把 wolf_parts.png 改為 Unity，Weapon 與來源不同，已開啟需自行儲存 · shield.chickxel — 新建 shield_parts.png，儲存到來源檔案 · 動畫這邊的圖像 wolf.png 放入 Weapon）、「集中到這裡」組（來源檔案不變，wolf.png 放入 Legs、Body、Head、Weapon、Shield）、照原樣使用的來源檔案組（hat.chickxel — hat_parts.png），底部是藍色的「匯出到來源檔案」以及「集中到這裡」和取消按鈕" width="760" height="632" loading="lazy"><figcaption>⑩ <strong><span class="nolink">匯出到來源檔案</span></strong> · ⑪ <strong><span class="nolink">集中到這裡</span></strong> · ⑫ <span class="nolink">照原樣使用的來源檔案</span> · ⑬ <strong><span class="nolink">匯出到來源檔案</span></strong></figcaption></figure>
+<ul class="marks">
+<li>⑩ 選擇 <strong><span class="nolink">匯出到來源檔案</span></strong> 時對每個來源檔案要做的事，按列顯示（見下表）。只有在沒有可用匯出時才新建檔案；與來源圖片不同而找不到的物件，以及因此放進動畫這邊圖像的物件也會列出。</li>
+<li>⑪ 選擇 <strong><span class="nolink">集中到這裡</span></strong> 時不修改來源檔案，把來源中找不到的圖片全部放進動畫這邊的 <code>{名稱}.png</code>，並列出會放進去的物件。</li>
+<li>⑫ 所有圖片都已找到的來源檔案，以及直接參照的 Sprite 圖片。無論選擇哪一項，這些來源檔案都不會修改。</li>
+<li>⑬ <strong><span class="nolink">匯出到來源檔案</span></strong>：按 ⑩ 修改來源檔案的匯出並匯出，儲存到來源檔案（來源已開啟時保持修改狀態，請自行儲存），然後參照這些 Sprite。這是建議的選擇，所以是藍色按鈕。<strong><span class="nolink">集中到這裡</span></strong> 按 ⑪ 處理，<strong>取消</strong>則不匯出。</li>
 </ul>
-<p>圖層圖集不包含樹外的一般<a class="term" href="#screen-timeline">圖層</a>，因此從這類圖層加入的物件一律放進動畫圖集。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>操作</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td>重新匯出</td><td>把已經為 Unity 匯出的圖片用目前來源圖片重寫到同一個檔案。</td></tr>
+<tr><td>改為 Unity</td><td>把引擎為「無」的 PNG 匯出（圖層圖集，或只有一個圖層、一個外觀的文件的影格表）改為 Unity。圖片檔案保持不變，在旁邊寫入 <code>.meta</code>，保留 Unity 指定的 guid。</td></tr>
+<tr><td>加入圖層和外觀</td><td>把圖層圖集未選取而漏掉的圖層和外觀全部加入後重寫。</td></tr>
+<tr><td>新建</td><td>僅在沒有可用匯出時，在此 Unity 匯出資料夾中新建圖層圖集 <code>{文件名}_parts.png</code>（所有外觀，有外觀時還有 <a class="term" href="#parts-sprite-library">Sprite Library</a>），並在來源檔案的匯出清單中新增一列（儲存時也產生）。</td></tr>
+<tr><td>與來源不同</td><td>圖片與來源檔案不同（來源或動畫被修改過），即使匯出來源也找不到的物件。無論選擇哪一項，都會放進動畫這邊的圖像。</td></tr>
+</tbody>
+</table></div>
+<p>圖層圖集不包含樹外的一般圖層，因此從這類圖層加入的物件一律放進動畫圖集。</p>
 <h4>算繪為圖片</h4>
 <ul class="marks">
 <li>③ <strong><span class="nolink">算繪為圖片</span></strong>：把所選動畫的所有影格繪製成圖片（有多個動畫時，新分頁名稱中會帶上動畫名稱）。方塊中會顯示影格數和 FPS。</li>

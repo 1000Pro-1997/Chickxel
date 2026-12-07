@@ -2,6 +2,21 @@
 
 Esta é uma tradução do CHANGELOG.md (original em inglês) com os mesmos títulos de versão.
 
+## v1.14.168 (2026-12-07)
+
+### A exportação para Unity reutiliza o que os arquivos de origem já exportam
+- Exportar uma animação para Unity não empacota mais outra cópia das imagens que os arquivos .chickxel de origem já exportam: um atlas de camadas PNG sem motor também é usado (mudado para Unity no lugar, mantendo o guid dado pelo Unity), assim como o PNG simples de um documento com uma camada e uma skin.
+- Mover um pivô na animação não cria mais uma cópia: o objeto continua usando o sprite de origem e o SpriteRenderer fica num filho Sprite deslocado pela diferença.
+- Quando falta algo, uma janela mostra o que acontece com cada arquivo de origem (exportar de novo, mudar para Unity, adicionar camadas e skins, ou criar só quando não há nada para usar) e quais objetos iriam para o atlas da própria animação, com Exportar para as origens destacado.
+
+### Nomes de arquivo em coreano no macOS
+- Os arquivos que o Chickxel salva e exporta no macOS usam nomes coreanos compostos, então o Unity e outras ferramentas não mostram mais as letras separadas.
+- Salvar de novo um arquivo antigo também corrige o nome e o .meta.
+
+### Nomes de animação e linhas de exportação
+- Uma animação nova recebe o nome do documento de origem em vez de "Camada 1", na janela de salvar e nos nomes de exportação; linhas que mantinham o nome padrão seguem o nome do arquivo ao salvar.
+- Linhas novas nas listas de exportação de Desenho e Animação começam com "gerar também ao salvar" ligado.
+
 ## v1.14.167 (2026-12-07)
 
 ### A exportação para Unity usa os sprites dos arquivos de origem

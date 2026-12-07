@@ -2,6 +2,21 @@
 
 Tệp này là bản dịch của CHANGELOG.md (bản gốc tiếng Anh) và dùng cùng các tiêu đề phiên bản.
 
+## v1.14.168 (2026-12-07)
+
+### Xuất Unity dùng lại những gì tệp nguồn đã xuất
+- Khi xuất hoạt ảnh sang Unity, ứng dụng không còn đóng gói thêm bản sao của hình mà tệp .chickxel nguồn đã xuất: atlas lớp PNG không có engine cũng được dùng (chuyển sang Unity ngay tại chỗ, giữ nguyên guid Unity đã cấp), và PNG thường của tài liệu chỉ có một lớp, một skin cũng vậy.
+- Dời pivot trong hoạt ảnh không còn tạo bản sao: đối tượng vẫn dùng sprite nguồn và SpriteRenderer được gắn vào đối tượng con Sprite, dời đúng bằng phần chênh lệch.
+- Khi thiếu hình, một cửa sổ cho biết sẽ làm gì với từng tệp nguồn (xuất lại, chuyển sang Unity, thêm lớp và skin, hoặc chỉ tạo mới khi không có gì để dùng) và đối tượng nào sẽ vào atlas riêng của hoạt ảnh, với nút Export to sources được tô nổi.
+
+### Tên tệp tiếng Hàn trên macOS
+- Tệp Chickxel lưu và xuất trên macOS giờ dùng tên tiếng Hàn dạng ghép, nên Unity và các công cụ khác không còn hiển thị chữ bị tách rời.
+- Lưu lại một tệp cũ cũng sửa tên và tệp .meta của nó.
+
+### Tên hoạt ảnh và dòng xuất
+- Hoạt ảnh mới được đặt theo tên tài liệu nguồn thay vì "Lớp 1", cả trong cửa sổ lưu lẫn tên xuất; các dòng xuất còn giữ tên mặc định sẽ theo tên tệp khi lưu.
+- Dòng mới trong danh sách xuất của Vẽ và Hoạt ảnh bắt đầu với "tạo cả khi lưu" được bật.
+
 ## v1.14.167 (2026-12-07)
 
 ### Xuất Unity dùng sprite của tệp nguồn

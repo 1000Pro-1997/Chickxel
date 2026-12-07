@@ -567,13 +567,29 @@ UiStrings.Anim_PreviewScaleTip,"Zoom: Klicken wechselt Einpassen → 1× → 2×
 UiStrings.Anim_ExportInBetween,"Zwischen Keys zeichnen","Draw between keys"
 UiStrings.Anim_ExportInBetweenTip,"Wie die weiche Wiedergabe auf der Bühne: fügt Frames zwischen den Szenen-Frames ein, damit sich das Ergebnis mit etwa 50 Bildern pro Sekunde flüssig bewegt (GIF, APNG, PNG, MP4, neuer Tab). Aus: ein Bild pro Szenen-Frame.","Like Smooth playback on the stage, adds frames between scene frames so the result moves smoothly at about 50 frames per second (GIF, APNG, PNG, MP4, new tab). Off: one picture per scene frame."
 UiStrings.Anim_FileExportLook,Bild,Picture
-UiStrings.Anim_UnitySourceAsk,"Beim Export nach Unity kommen die Bilder aus den Sprites, die die Quelldateien exportieren. Den Quelldateien ({0}) einen Unity-Export hinzufügen (oder erneut exportieren, falls vorhanden)?
-
-Ja: Jede Quelldatei exportiert ihre Ebenen-Sprites (alle Skins) in diesen Ordner, und der Export wird in der Quelldatei gespeichert.
-Nein: Nur in den Quellen gefundene Sprites werden verwendet; der Rest kommt in den eigenen Atlas der Animation.","When exporting to Unity, the pictures come from the sprites the source files export. Add a Unity export to the source files ({0}) (or export again if they already have one)?
-
-Yes: each source file exports its layer sprites (all skins included) to this folder, and the export is saved in the source file.
-No: only sprites found in the sources are used; the rest are gathered into the animation's own atlas."
+UiStrings.Anim_UnitySourceIntro,"Beim Export nach Unity verweisen die Bilder auf die Sprites, die die Quelldateien exportieren. Einige Bilder wurden in den Quellen noch nicht gefunden. Wähle, ob sie aus den Quelldateien exportiert oder auf der Seite der Animation gesammelt werden.","When exporting to Unity, the pictures point at the sprites the source files export. Some pictures are not found in the sources yet. Choose whether to export them from the source files or gather them on the animation's side."
+UiStrings.Anim_UnitySourceExportGroup,Wenn du In Quellen exportieren wählst,If you choose Export to sources
+UiStrings.Anim_UnitySourceGatherGroup,Wenn du Hier sammeln wählst,If you choose Gather here
+UiStrings.Anim_UnitySourceReusedGroup,Unverändert verwendete Quelldateien,Source files used as they are
+UiStrings.Anim_UnitySourceExport,In Quellen exportieren,Export to sources
+UiStrings.Anim_UnitySourceGather,Hier sammeln,Gather here
+UiStrings.Anim_UnitySourceRefresh,Erneut exportieren,Export again
+UiStrings.Anim_UnitySourceRefreshText,"{0} – wird aus dem aktuellen Quellbild neu geschrieben, gleiche Datei.","{0} — written again from the current source picture, same file."
+UiStrings.Anim_UnitySourceConvert,Auf Unity umstellen,Switch to Unity
+UiStrings.Anim_UnitySourceConvertText,"{0} – die Bilddatei bleibt; die Engine dieses Exports wird Unity, und daneben wird eine .meta geschrieben (die von Unity vergebene guid bleibt).",{0} — the image file stays; this export's engine becomes Unity and a .meta is written next to it (the guid Unity gave it is kept).
+UiStrings.Anim_UnitySourceWiden,Ebenen und Skins ergänzen,Add layers and skins
+UiStrings.Anim_UnitySourceWidenText,"{0} – alle Ebenen und Skins, die dieser Ebenen-Atlas ausließ, werden aufgenommen, dann wird er neu geschrieben.","{0} — every layer and skin this layer atlas left out is added, and it is written again."
+UiStrings.Anim_UnitySourceCreate,Neu erstellen,Create
+UiStrings.Anim_UnitySourceCreateText,"{0} – es gibt keinen nutzbaren Export, daher wird ein neuer Ebenen-Atlas erstellt und der Exportliste der Quelle eine Zeile hinzugefügt.","{0} — there is no export to use, so a new layer atlas is made and a line is added to the source's export list."
+UiStrings.Anim_UnitySourceDiffers,Weicht von der Quelle ab,Differs from source
+UiStrings.Anim_UnitySourceDiffersText,{0} – das Bild weicht von der Quelldatei ab (Quelle oder Animation wurde bearbeitet) und wird dort daher nicht gefunden.,"{0} — the picture differs from the source file (the source or the animation was edited), so it cannot be found there."
+UiStrings.Anim_UnitySourceSave,Quelldatei,Source file
+UiStrings.Anim_UnitySourceSaveFile,Der geänderte Export wird in der Quelldatei gespeichert.,The changed export is saved in the source file.
+UiStrings.Anim_UnitySourceSaveOpen,Das Dokument ist geöffnet und bleibt daher geändert. Speichere es selbst.,"The document is open, so it is left modified. Save it yourself."
+UiStrings.Anim_UnitySourceGatherKeep,Die Quelldateien werden nicht geändert.,The source files are not changed.
+UiStrings.Anim_UnitySourceAtlas,Atlas der Animation,Animation's atlas
+UiStrings.Anim_UnitySourceAtlasNone,{0} wird nicht erstellt.,{0} is not created.
+UiStrings.Anim_UnitySourceAtlasSome,In {0} gesammelt: {1},Gathered into {0}: {1}
 UiStrings.Anim_Rename,Umbenennen,Rename
 UiStrings.Anim_Save,Speichern…,Save…
 UiStrings.Anim_SaveAs,Speichern unter…,Save as…

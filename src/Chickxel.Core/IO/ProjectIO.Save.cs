@@ -18,7 +18,7 @@ public static partial class ProjectIO
     /// <param name="cipher">이 컴퓨터의 경로를 암호화할 이 설치의 암호(<see cref="LocalPathCipher"/>). null이면 그대로 쓴다.</param>
     public static void Save(SpriteProject project, string path, LocalPathCipher? cipher)
     {
-        var full = Path.GetFullPath(path);
+        var full = FileNames.Nfc(Path.GetFullPath(path));
         WriteFile(project, full, null, cipher);
         project.Path = full;
         project.IsDirty = false;
@@ -41,6 +41,7 @@ public static partial class ProjectIO
             using (var fs = new FileStream(temp, FileMode.Create, FileAccess.Write, FileShare.None))
                 Save(project, fs, full, stage, cipher);
             FileReplace.Commit(temp, full);
+            FileNames.FixStored([full]); // 옛 NFD 이름으로 남은 .meta 등
         }
         finally
         {
@@ -242,9 +243,9 @@ public static partial class ProjectIO
     public static ProjectSaveJob BeginSave(SpriteProject project, LocalPathCipher? cipher, string? path = null, bool snapshot = false)
     {
         path ??= project.Path ?? throw new InvalidOperationException(Chickxel.Core.Localization.DomainStrings.Document_NoSavePath);
-        var full = Path.GetFullPath(path);
+        var full = FileNames.Nfc(Path.GetFullPath(path));
         var previous = project.ExportedFiles;
-        if (project.Path is { } current && !string.Equals(Path.GetFullPath(current), full, StringComparison.OrdinalIgnoreCase))
+        if (project.Path is { } current && !string.Equals(FileNames.Nfc(Path.GetFullPath(current)), full, StringComparison.OrdinalIgnoreCase))
             project.ExportedFiles = null;
         ExportPlan? plan = null;
         Exception? planError = null;

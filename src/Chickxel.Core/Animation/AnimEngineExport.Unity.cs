@@ -20,6 +20,9 @@ public static partial class AnimEngineExport
     /// <summary>Unity 곡선(Hermite)으로 옮길 모양: 모두 — 출렁임·통통은 <see cref="AnimCurves.FromTrack"/>가 구간 안에 키를 더 넣어 모양 그대로(프레임마다로 풀지 않음).</summary>
     private static bool UnityExact(AnimEase ease) => true;
 
+    /// <summary>원본 스프라이트의 피벗이 오브젝트 피벗과 다를 때 SpriteRenderer를 옮겨 다는 자식 오브젝트 이름(겹치면 숫자).</summary>
+    private const string RendererChildName = "Sprite";
+
     /// <summary>Unity 에셋을 쓴다. 아틀라스 PNG(<c>{name}.png</c>)를 썼으면 true(모든 프레임이 원본 스프라이트를 쓰면 쓰지 않고 false).</summary>
     private static bool ExportUnity(List<Take> takes, string folder, string name, AnimSourceSprites? sources)
     {
@@ -29,14 +32,28 @@ public static partial class AnimEngineExport
         foreach (var take in takes) take.Items = BuildTree(take.Scene, ProjectExport.CleanSpriteName);
         var items = takes[0].Items;
 
-        // ── 원본 문서의 스프라이트(그림·피벗이 같으면 그것을 가리킴), 나머지는 아틀라스와 스프라이트 칸(모든 애니메이션의 그림 — 같은 그림은 하나) ──
+        // ── 원본 문서의 스프라이트(그림이 같으면 그것을 가리킴 — 피벗이 다르면 SpriteRenderer를 자식으로 옮겨 메움), 나머지는 아틀라스와 스프라이트 칸
+        //    (모든 애니메이션의 그림 — 같은 그림은 하나, 옮긴 오브젝트는 같은 차이만큼 피벗을 옮겨 둠) ──
         var external = new Dictionary<(AnimObject, int), SpriteRef>();
-        var atlas = AnimAtlas.Build(takes.SelectMany(t => t.Items).Select(i => i.Object), pivotInKey: true, (o, f, trimmed, px, py) =>
-        {
-            if (sources?.Find(trimmed, px, py) is not { } found) return false;
-            external[(o, f)] = found;
-            return true;
-        });
+        var shifts = new Dictionary<string, (float X, float Y)>(StringComparer.Ordinal);
+        var objectShifts = new Dictionary<AnimObject, (float X, float Y)>();
+        if (sources is not null)
+            foreach (var item in takes.SelectMany(t => t.Items))
+            {
+                if (item.Object.Frames.Count == 0) continue;
+                var match = shifts.TryGetValue(item.Path, out var known) ? sources.Match(item.Object, known) : sources.Match(item.Object);
+                shifts.TryAdd(item.Path, (match.ShiftX, match.ShiftY));
+                objectShifts[item.Object] = (match.ShiftX, match.ShiftY);
+                foreach (var (f, r) in match.Frames) external[(item.Object, f)] = r;
+            }
+        var atlas = AnimAtlas.Build(takes.SelectMany(t => t.Items).Select(i => i.Object), pivotInKey: true,
+            (o, f) => external.ContainsKey((o, f)), o => objectShifts.GetValueOrDefault(o));
+        // 옮긴 SpriteRenderer를 단 자식 이름(오브젝트 경로마다 — 자식 이름과 겹치지 않게)
+        var renderers = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var item in items)
+            if (shifts.TryGetValue(item.Path, out var s) && (MathF.Abs(s.X) > 0.001f || MathF.Abs(s.Y) > 0.001f))
+                renderers[item.Path] = ProjectExport.Unique(new HashSet<string>(item.Children.Select(c => c.Name), StringComparer.Ordinal), RendererChildName);
+        string RendererPath(Item item) => renderers.TryGetValue(item.Path, out var child) ? item.Path + "/" + child : item.Path;
         var refs = new Dictionary<string, SpriteRef>();
         bool wroteAtlas = atlas.Sprites.Count > 0;
         if (wroteAtlas)
@@ -65,7 +82,7 @@ public static partial class AnimEngineExport
         var states = new List<UnityAssetWriter.State>();
         foreach (var take in takes)
         {
-            var clip = UnityClip(take, ppu, SpriteAt);
+            var clip = UnityClip(take, ppu, SpriteAt, RendererPath);
             var clipPath = Path.Combine(folder, take.ClipFile + ProjectExport.ClipExtension);
             var clipGuid = UnityAssetWriter.EnsureMeta(clipPath, g => UnityAssetWriter.NativeMeta(g, 7400000));
             UnityAssetWriter.WriteIfChanged(clipPath, UnityAssetWriter.GenerateClip(clip));
@@ -83,10 +100,21 @@ public static partial class AnimEngineExport
                 Matrix4x4.CreateRotationX(rx * Deg) * Matrix4x4.CreateRotationY(ry * Deg) * Matrix4x4.CreateRotationZ(rz * Deg)));
             if (q.W < 0) q = Quaternion.Negate(q);
             float alpha = (float)item.SelfAndAncestors().Aggregate(1.0, (a, i) => a * Opacity(i.Object, 0));
+            var sprite = o.Frames.Count > 0 ? SpriteAt(first, o, 0) : null;
+            var children = item.Children.Select(NodeOf).ToList();
+            bool ownRenderer = o.Frames.Count > 0;
+            if (renderers.TryGetValue(item.Path, out var rendererName))
+            {
+                // 원본 스프라이트 피벗이 오브젝트 피벗에서 떨어진 만큼 SpriteRenderer를 옮김(오브젝트 회전·크기를 그대로 따름)
+                var (sx, sy) = shifts[item.Path];
+                children.Insert(0, new UnityAssetWriter.Node(rendererName, true, (float)(sx / ppu), (float)(-sy / ppu), true, sprite, item.Order, [], Alpha: alpha));
+                ownRenderer = false;
+                sprite = null;
+                alpha = 1;
+            }
             return new UnityAssetWriter.Node(item.Name, o.IsActiveAt(0),
                 (float)(V(AnimProperty.PositionX) / ppu), (float)(-V(AnimProperty.PositionY) / ppu),
-                o.Frames.Count > 0, o.Frames.Count > 0 ? SpriteAt(first, o, 0) : null, item.Order,
-                item.Children.Select(NodeOf).ToList(),
+                ownRenderer, sprite, item.Order, children,
                 Z: (float)(-V(AnimProperty.PositionZ) / ppu), Rotation: q, EulerHint: new Vector3(rx, ry, rz),
                 ScaleX: V(AnimProperty.ScaleX), ScaleY: V(AnimProperty.ScaleY), Alpha: alpha);
         }
@@ -104,8 +132,11 @@ public static partial class AnimEngineExport
         return wroteAtlas;
     }
 
-    /// <summary>애니메이션 하나의 클립: 위치·회전·크기 곡선, 알파, 스프라이트 바꾸기(그 애니메이션의 길이·되풀이).</summary>
-    private static UnityAssetWriter.Clip UnityClip(Take take, double ppu, Func<AnimScene, AnimObject, int, SpriteRef?> spriteAt)
+    /// <summary>
+    /// 애니메이션 하나의 클립: 위치·회전·크기 곡선, 알파, 스프라이트 바꾸기(그 애니메이션의 길이·되풀이). 알파·스프라이트는 <paramref name="rendererPath"/>
+    /// (SpriteRenderer를 단 오브젝트 — 옮겨 단 자식이 있으면 그 자식)에 건다.
+    /// </summary>
+    private static UnityAssetWriter.Clip UnityClip(Take take, double ppu, Func<AnimScene, AnimObject, int, SpriteRef?> spriteAt, Func<Item, string> rendererPath)
     {
         var scene = take.Scene;
         double fps = Fps(scene);
@@ -131,7 +162,7 @@ public static partial class AnimEngineExport
             if (o.Frames.Count == 0) continue;
 
             if (UnityAlpha(item, fps, length, end) is { } alpha)
-                floats.Add(new UnityAssetWriter.FloatCurve(item.Path, "m_Color.a", 212, ToUnity(alpha)));
+                floats.Add(new UnityAssetWriter.FloatCurve(rendererPath(item), "m_Color.a", 212, ToUnity(alpha)));
 
             // 스프라이트 바꾸기: 장면 프레임마다 보이는 그림이 바뀔 때만 키, 끝 − 한 프레임에 마지막 키(PPtr 곡선 길이 = 마지막 키 + 한 샘플)
             if (o.Frames.Count > 1)
@@ -146,7 +177,7 @@ public static partial class AnimEngineExport
                 {
                     float last = (float)((length - 1) / fps);
                     if (keys[^1].Time < last - 1e-6f) keys.Add((last, keys[^1].Sprite));
-                    sprites.Add(new UnityAssetWriter.SpriteCurve(item.Path, keys));
+                    sprites.Add(new UnityAssetWriter.SpriteCurve(rendererPath(item), keys));
                 }
             }
         }

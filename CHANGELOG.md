@@ -2,6 +2,21 @@
 
 When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This English file is the original; write the same section in Korean in `CHANGELOG.ko.md` with the same heading (`## vX.Y.Z (date)`). Optional `CHANGELOG.<language>.md` files use the same headings. Inside a section, give each change a one-line summary subheading (`### Subheading`) followed directly by two to five short bullet points (`- Sentence`). The release notes and the app's update window read these version sections, preferring the selected UI language and falling back to English.
 
+## v1.14.168 (2026-12-07)
+
+### Unity export reuses what the source files already export
+- An animation exported to Unity no longer packs a second copy of pictures the source .chickxel files already export: a plain PNG layer atlas is used too (switched to Unity in place, keeping the guid Unity gave it), and so is the plain PNG of a document with one layer and one skin.
+- Moving a pivot in the animation no longer makes a copy: the object keeps the source sprite and its SpriteRenderer sits on a Sprite child shifted by the difference.
+- When something is missing, a window shows what will happen to each source file (export again, switch to Unity, add layers and skins, or create only when there is nothing to use) and which objects would go into the animation's own atlas, with Export to sources highlighted.
+
+### Korean file names on macOS
+- Files Chickxel saves and exports on macOS now use composed Korean names, so Unity and other tools no longer show the letters split apart.
+- Saving an older file again also fixes its name and its .meta.
+
+### Animation names and export rows
+- A new animation is named after the source document it was made from instead of "Layer 1", for both the save window and export names; export rows that kept the default name follow the file name when you save.
+- New rows in the Draw and Animation export lists start with "also make it when saving" turned on.
+
 ## v1.14.167 (2026-12-07)
 
 ### Unity export uses the source files' sprites

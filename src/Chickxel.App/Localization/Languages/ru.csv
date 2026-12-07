@@ -563,13 +563,29 @@ UiStrings.Anim_PreviewScaleTip,"Масштаб: щелчок переключа�
 UiStrings.Anim_ExportInBetween,"Рисовать между ключами","Draw between keys"
 UiStrings.Anim_ExportInBetweenTip,"Как плавное воспроизведение на сцене: добавляет кадры между кадрами сцены, чтобы результат двигался плавно, около 50 кадров в секунду (GIF, APNG, PNG, MP4, новая вкладка). Выкл.: одно изображение на кадр сцены.","Like Smooth playback on the stage, adds frames between scene frames so the result moves smoothly at about 50 frames per second (GIF, APNG, PNG, MP4, new tab). Off: one picture per scene frame."
 UiStrings.Anim_FileExportLook,Изображение,Picture
-UiStrings.Anim_UnitySourceAsk,"При экспорте в Unity изображения берутся из спрайтов, которые экспортируют исходные файлы. Добавить экспорт Unity в исходные файлы ({0}) (или экспортировать заново, если он уже есть)?
-
-Да: каждый исходный файл экспортирует спрайты своих слоёв (все скины) в эту папку, и экспорт сохраняется в исходном файле.
-Нет: используются только спрайты, найденные в исходниках; остальное собирается в собственный атлас анимации.","When exporting to Unity, the pictures come from the sprites the source files export. Add a Unity export to the source files ({0}) (or export again if they already have one)?
-
-Yes: each source file exports its layer sprites (all skins included) to this folder, and the export is saved in the source file.
-No: only sprites found in the sources are used; the rest are gathered into the animation's own atlas."
+UiStrings.Anim_UnitySourceIntro,"При экспорте в Unity изображения ссылаются на спрайты, которые экспортируют исходные файлы. Некоторые изображения пока не найдены в исходных файлах. Выберите: экспортировать их из исходных файлов или собрать на стороне анимации.","When exporting to Unity, the pictures point at the sprites the source files export. Some pictures are not found in the sources yet. Choose whether to export them from the source files or gather them on the animation's side."
+UiStrings.Anim_UnitySourceExportGroup,Если выбрать «Экспорт в исходные»,If you choose Export to sources
+UiStrings.Anim_UnitySourceGatherGroup,Если выбрать «Собрать здесь»,If you choose Gather here
+UiStrings.Anim_UnitySourceReusedGroup,"Исходные файлы, используемые как есть",Source files used as they are
+UiStrings.Anim_UnitySourceExport,Экспорт в исходные,Export to sources
+UiStrings.Anim_UnitySourceGather,Собрать здесь,Gather here
+UiStrings.Anim_UnitySourceRefresh,Экспортировать заново,Export again
+UiStrings.Anim_UnitySourceRefreshText,"{0} — перезаписывается по текущему исходному изображению, тот же файл.","{0} — written again from the current source picture, same file."
+UiStrings.Anim_UnitySourceConvert,Переключить на Unity,Switch to Unity
+UiStrings.Anim_UnitySourceConvertText,"{0} — файл изображения не меняется; движок этого экспорта становится Unity, и рядом записывается .meta (guid, выданный Unity, сохраняется).",{0} — the image file stays; this export's engine becomes Unity and a .meta is written next to it (the guid Unity gave it is kept).
+UiStrings.Anim_UnitySourceWiden,Добавить слои и скины,Add layers and skins
+UiStrings.Anim_UnitySourceWidenText,"{0} — в этот атлас слоёв добавляются все пропущенные слои и скины, и он записывается заново.","{0} — every layer and skin this layer atlas left out is added, and it is written again."
+UiStrings.Anim_UnitySourceCreate,Создать,Create
+UiStrings.Anim_UnitySourceCreateText,"{0} — подходящего экспорта нет, поэтому создаётся новый атлас слоёв, а в список экспорта исходного файла добавляется строка.","{0} — there is no export to use, so a new layer atlas is made and a line is added to the source's export list."
+UiStrings.Anim_UnitySourceDiffers,Отличается от исходного,Differs from source
+UiStrings.Anim_UnitySourceDiffersText,"{0} — изображение отличается от исходного файла (изменён исходный файл или анимация), поэтому его там не найти.","{0} — the picture differs from the source file (the source or the animation was edited), so it cannot be found there."
+UiStrings.Anim_UnitySourceSave,Исходный файл,Source file
+UiStrings.Anim_UnitySourceSaveFile,Изменённый экспорт сохраняется в исходном файле.,The changed export is saved in the source file.
+UiStrings.Anim_UnitySourceSaveOpen,"Документ открыт, поэтому остаётся изменённым. Сохраните его сами.","The document is open, so it is left modified. Save it yourself."
+UiStrings.Anim_UnitySourceGatherKeep,Исходные файлы не меняются.,The source files are not changed.
+UiStrings.Anim_UnitySourceAtlas,Атлас анимации,Animation's atlas
+UiStrings.Anim_UnitySourceAtlasNone,{0} не создаётся.,{0} is not created.
+UiStrings.Anim_UnitySourceAtlasSome,Собирается в {0}: {1},Gathered into {0}: {1}
 UiStrings.Anim_Rename,Переименовать,Rename
 UiStrings.Anim_Save,Сохранить…,Save…
 UiStrings.Anim_SaveAs,Сохранить как…,Save as…

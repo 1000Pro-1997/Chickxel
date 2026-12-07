@@ -2,6 +2,21 @@
 
 Ceci est une traduction de CHANGELOG.md (original en anglais) avec les mêmes titres de version.
 
+## v1.14.168 (2026-12-07)
+
+### L'export Unity réutilise ce que les fichiers source exportent déjà
+- L'export d'une animation vers Unity n'empaquette plus une seconde copie des images que les fichiers .chickxel source exportent déjà : un atlas de calques PNG sans moteur sert aussi (passé à Unity sur place, en gardant le guid donné par Unity), ainsi que le PNG simple d'un document d'un calque et d'un skin.
+- Déplacer un pivot dans l'animation ne crée plus de copie : l'objet garde le sprite source et son SpriteRenderer est placé sur un enfant Sprite décalé de la différence.
+- S'il manque quelque chose, une fenêtre montre ce qui sera fait pour chaque fichier source (réexporter, passer à Unity, ajouter calques et skins, ou créer seulement s'il n'y a rien d'utilisable) et quels objets iraient dans l'atlas propre à l'animation, avec Exporter vers les sources mis en avant.
+
+### Noms de fichiers coréens sous macOS
+- Les fichiers que Chickxel enregistre et exporte sous macOS ont maintenant des noms coréens composés : Unity et les autres outils n'affichent plus les lettres séparées.
+- Réenregistrer un ancien fichier corrige aussi son nom et son .meta.
+
+### Noms d'animation et lignes d'export
+- Une nouvelle animation prend le nom du document source au lieu de « Calque 1 », dans la fenêtre d'enregistrement comme pour les noms d'export ; les lignes d'export qui gardaient le nom par défaut suivent le nom du fichier à l'enregistrement.
+- Les nouvelles lignes des listes d'export de Dessin et d'Animation commencent avec « générer aussi à l'enregistrement » activé.
+
 ## v1.14.167 (2026-12-07)
 
 ### L'export Unity utilise les sprites des fichiers source

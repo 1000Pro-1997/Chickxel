@@ -204,6 +204,62 @@ public class AnimEngineExportTests
     }
 
     [Fact]
+    public void Unity_UsesSourceSprite_WhenThePivotWasMovedInTheAnimation()
+    {
+        using var dir = new TempDir();
+        var p = new SpriteProject(8, 8);
+        var body = p.AddEmptyParent("body");
+        var hand = p.AddPart(body, "Hand", 2, 1, new System.Drawing.Point(1, 3));
+        var stroke = p.BeginCelStroke(p.IndexOf(hand), 0);
+        stroke.Set(0, 0, Red);
+        stroke.Set(1, 0, Blue);
+        Assert.True(p.CommitCelStroke("손"));
+        p.Export.ExportFrames = false;
+        p.Export.ExportParts = true;
+        p.Export.Engine = ExportEngine.Unity;
+        var docPath = dir.File("rig.chickxel");
+        ProjectExport.Write(p, ProjectExport.Plan(p, docPath));
+        var parts = ProjectExport.GetOutputPaths(p, docPath).Parts;
+        var partsGuid = UnityMeta.Read(UnityMeta.GetMetaPath(parts[0])).Guid;
+
+        var objects = AnimProjectImport.FromProject(p);
+        var handObject = objects.Single(o => o.Name == "Hand");
+        // 애니메이션에서 피벗을 오른쪽으로 3, 아래로 2 옮김(손목을 축으로 돌리기)
+        handObject.PivotX += 3;
+        handObject.PivotY += 2;
+        handObject.Set(AnimProperty.RotationZ, 0, 0);
+        handObject.Set(AnimProperty.RotationZ, 90, 12);
+        var scene = new AnimScene { Perspective = false, PixelsPerUnit = UnityMeta.Read(UnityMeta.GetMetaPath(parts[0])).PixelsPerUnit, Objects = objects };
+        var sources = AnimSourceSprites.Load(parts, scene.PixelsPerUnit);
+        Assert.True(sources.Covers(objects));
+
+        var outDir = Path.Combine(dir.Path, "anim");
+        AnimEngineExport.Export(scene, outDir, "hero", AnimEngine.Unity, sources);
+        Assert.False(File.Exists(Path.Combine(outDir, "hero.png")));
+        var prefab = File.ReadAllText(Path.Combine(outDir, "hero.prefab"));
+        Assert.Contains($"guid: {partsGuid}", prefab);
+        // SpriteRenderer는 옮긴 피벗을 되돌리는 자리(-3, +2 픽셀 → 유닛, y 위)의 자식 "Sprite"에
+        Assert.Contains("m_Name: Sprite\n", prefab);
+        float ppu = (float)scene.PixelsPerUnit;
+        Assert.Contains($"m_LocalPosition: {{x: {Fmt(-3 / ppu)}, y: {Fmt(2 / ppu)}, z: 0}}", prefab);
+    }
+
+    private static string Fmt(float v) => v.ToString("R", System.Globalization.CultureInfo.InvariantCulture);
+
+    [Fact]
+    public void Unity_FileNamesAreNfc_EvenWhenTheNameComesInNfd()
+    {
+        // macOS 파일 대화상자는 "레이어"를 자모로 푼 NFD로 준다 — 결과 파일은 NFC여야 Unity에서 글자가 흩어지지 않음
+        using var dir = new TempDir();
+        var nfd = "레이어".Normalize(System.Text.NormalizationForm.FormD);
+        var written = AnimEngineExport.Export(Scene(), dir.Path, nfd, AnimEngine.Unity);
+        Assert.All(written, p => Assert.True(Path.GetFileName(p).IsNormalized(), p));
+        Assert.All(Directory.GetFiles(dir.Path), p => Assert.True(Path.GetFileName(p).IsNormalized(), p));
+        Assert.Contains(Path.Combine(dir.Path, "레이어.prefab"), written);
+        Assert.Equal(written, AnimEngineExport.OutputPaths(Scene(), dir.Path, nfd, AnimEngine.Unity));
+    }
+
+    [Fact]
     public void Unity_WritesAtlasPrefabClipController()
     {
         using var dir = new TempDir();

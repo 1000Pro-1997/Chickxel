@@ -3941,10 +3941,29 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="Anim_ExportInBetween" xml:space="preserve"><value>Draw between keys</value></data>
   <data name="Anim_ExportInBetweenTip" xml:space="preserve"><value>Like Smooth playback on the stage, adds frames between scene frames so the result moves smoothly at about 50 frames per second (GIF, APNG, PNG, MP4, new tab). Off: one picture per scene frame.</value></data>
   <data name="Anim_FileExportLook" xml:space="preserve"><value>Picture</value></data>
-  <data name="Anim_UnitySourceAsk" xml:space="preserve"><value>When exporting to Unity, the pictures come from the sprites the source files export. Add a Unity export to the source files ({0}) (or export again if they already have one)?
-
-Yes: each source file exports its layer sprites (all skins included) to this folder, and the export is saved in the source file.
-No: only sprites found in the sources are used; the rest are gathered into the animation's own atlas.</value></data>
+  <data name="Anim_UnitySourceIntro" xml:space="preserve"><value>When exporting to Unity, the pictures point at the sprites the source files export. Some pictures are not found in the sources yet. Choose whether to export them from the source files or gather them on the animation's side.</value></data>
+  <data name="Anim_UnitySourceExportGroup" xml:space="preserve"><value>If you choose Export to sources</value></data>
+  <data name="Anim_UnitySourceGatherGroup" xml:space="preserve"><value>If you choose Gather here</value></data>
+  <data name="Anim_UnitySourceReusedGroup" xml:space="preserve"><value>Source files used as they are</value></data>
+  <data name="Anim_UnitySourceExport" xml:space="preserve"><value>Export to sources</value></data>
+  <data name="Anim_UnitySourceGather" xml:space="preserve"><value>Gather here</value></data>
+  <data name="Anim_UnitySourceRefresh" xml:space="preserve"><value>Export again</value></data>
+  <data name="Anim_UnitySourceRefreshText" xml:space="preserve"><value>{0} — written again from the current source picture, same file.</value></data>
+  <data name="Anim_UnitySourceConvert" xml:space="preserve"><value>Switch to Unity</value></data>
+  <data name="Anim_UnitySourceConvertText" xml:space="preserve"><value>{0} — the image file stays; this export's engine becomes Unity and a .meta is written next to it (the guid Unity gave it is kept).</value></data>
+  <data name="Anim_UnitySourceWiden" xml:space="preserve"><value>Add layers and skins</value></data>
+  <data name="Anim_UnitySourceWidenText" xml:space="preserve"><value>{0} — every layer and skin this layer atlas left out is added, and it is written again.</value></data>
+  <data name="Anim_UnitySourceCreate" xml:space="preserve"><value>Create</value></data>
+  <data name="Anim_UnitySourceCreateText" xml:space="preserve"><value>{0} — there is no export to use, so a new layer atlas is made and a line is added to the source's export list.</value></data>
+  <data name="Anim_UnitySourceDiffers" xml:space="preserve"><value>Differs from source</value></data>
+  <data name="Anim_UnitySourceDiffersText" xml:space="preserve"><value>{0} — the picture differs from the source file (the source or the animation was edited), so it cannot be found there.</value></data>
+  <data name="Anim_UnitySourceSave" xml:space="preserve"><value>Source file</value></data>
+  <data name="Anim_UnitySourceSaveFile" xml:space="preserve"><value>The changed export is saved in the source file.</value></data>
+  <data name="Anim_UnitySourceSaveOpen" xml:space="preserve"><value>The document is open, so it is left modified. Save it yourself.</value></data>
+  <data name="Anim_UnitySourceGatherKeep" xml:space="preserve"><value>The source files are not changed.</value></data>
+  <data name="Anim_UnitySourceAtlas" xml:space="preserve"><value>Animation's atlas</value></data>
+  <data name="Anim_UnitySourceAtlasNone" xml:space="preserve"><value>{0} is not created.</value></data>
+  <data name="Anim_UnitySourceAtlasSome" xml:space="preserve"><value>Gathered into {0}: {1}</value></data>
   <data name="Anim_Rename" xml:space="preserve"><value>Rename</value></data>
   <data name="Anim_Unparent" xml:space="preserve"><value>Unparent</value></data>
   <data name="Anim_Visible" xml:space="preserve"><value>Visible</value></data>

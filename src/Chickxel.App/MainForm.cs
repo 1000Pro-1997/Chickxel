@@ -2913,6 +2913,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
     /// <summary>지금 상태의 사본을 만들고(UI 스레드, 셀 복사) 작업 스레드에서 쓴다. 끝나면 UI 스레드에서 결과를 반영한다(<see cref="FinishAutoSave"/>).</summary>
     private void StartAutoSave(SpriteProject p, string path)
     {
+        path = Chickxel.Core.IO.FileNames.Nfc(path); // 한글 이름은 NFC로 저장(macOS NFD 이름도 이번 저장에 바뀜)
         var stampBefore = SafeStamp(path);
         ProjectSaveJob job;
         try
@@ -2976,6 +2977,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
     /// </summary>
     private bool SaveDocument(SpriteProject p, string path, bool interactive, out string message)
     {
+        path = Chickxel.Core.IO.FileNames.Nfc(path); // 한글 이름은 NFC로 저장(macOS NFD 이름도 이번 저장에 바뀜)
         FinishAutoSave(); // 자동 저장이 같은 파일을 쓰는 중이면 끝난 뒤에
         if (ReferenceEquals(p, _ctx.Project)) _ctx.CommitFloating();
         var stampBefore = SafeStamp(path);

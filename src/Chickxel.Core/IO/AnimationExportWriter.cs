@@ -14,7 +14,7 @@ public static class AnimationExportWriter
 
     /// <summary>대상 전체 경로(상대 경로면 프로젝트 파일 폴더 기준).</summary>
     public static string ResolvePath(AnimationExport export, string projectPath)
-        => Path.GetFullPath(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(projectPath)) ?? "", export.Path));
+        => FileNames.Nfc(Path.GetFullPath(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(projectPath)) ?? "", export.Path)));
 
     /// <summary>목록에 적을 경로: 프로젝트 파일 폴더 안이면 상대 경로, 밖이거나 프로젝트 경로가 없으면 전체 경로.</summary>
     public static string StoredPath(string fullPath, string? projectPath)
@@ -35,7 +35,7 @@ public static class AnimationExportWriter
     /// <summary>프레임마다 PNG의 이름 앞부분: <c>{프로젝트}</c> 또는 <c>{프로젝트}_{태그}</c>.</summary>
     public static string FramesBaseName(SpriteProject project, AnimationTag? tag, string? projectPath)
     {
-        var name = projectPath is not null ? Path.GetFileNameWithoutExtension(projectPath) : ProjectExport.CleanFileName(project.DisplayName);
+        var name = projectPath is not null ? FileNames.Stem(projectPath) : ProjectExport.CleanFileName(project.DisplayName);
         return tag is not null ? $"{name}_{ProjectExport.CleanFileName(tag.Name)}" : name;
     }
 

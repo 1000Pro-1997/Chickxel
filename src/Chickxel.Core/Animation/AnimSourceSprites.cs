@@ -6,8 +6,9 @@ using SpriteRef = Chickxel.Core.IO.SpriteLibraryAssetWriter.SpriteRef;
 namespace Chickxel.Core.Animation;
 
 /// <summary>
-/// 원본 문서가 Unity로 내보낸 스프라이트(레이어 아틀라스 PNG + <c>.meta</c>) 모음: 애니메이션을 Unity로 내보낼 때 그림을 따로 모으지 않고 이 스프라이트를 가리킨다.
-/// 칸마다 투명 가장자리를 잘라 낸 그림과 그 기준 피벗으로 찾는다 — 오브젝트 프레임과 그림·피벗이 모두 같은 스프라이트만 쓴다(원본을 고친 뒤 다시 내보내지 않았으면 안 맞아서 쓰지 않음).
+/// 원본 문서가 Unity로 내보낸 스프라이트(레이어 아틀라스·프레임 시트 PNG + <c>.meta</c>) 모음: 애니메이션을 Unity로 내보낼 때 그림을 따로 모으지 않고 이 스프라이트를 가리킨다.
+/// 칸마다 투명 가장자리를 잘라 낸 그림으로 찾는다 — 그림이 같으면 피벗이 달라도 쓰고(애니메이션에서 피벗을 옮김), 그 차이는 내보낼 때 SpriteRenderer를 옮겨 메운다
+/// (<see cref="Match"/>). 원본을 고친 뒤 다시 내보내지 않았으면 그림이 달라 쓰지 않는다.
 /// 배율을 키워 내보낸 시트(텍스처 PPU = 장면 PPU × 정수배)는 그 배율로 줄여 견준다.
 /// </summary>
 public sealed class AnimSourceSprites
@@ -72,33 +73,53 @@ public sealed class AnimSourceSprites
     }
 
     /// <summary>
-    /// 투명 가장자리를 잘라 낸 그림 <paramref name="trimmed"/>와 그 기준 피벗(픽셀, 왼쪽 위 원점)이 같은 스프라이트(없으면 null).
+    /// 오브젝트 하나가 쓸 원본 스프라이트: 프레임 번호 → 스프라이트, 그 스프라이트들의 피벗이 오브젝트 피벗에서 떨어진 양(픽셀, 오른쪽·아래가 +).
+    /// 떨어진 양은 오브젝트의 모든 프레임이 같다 — 엔진 쪽 SpriteRenderer를 그만큼 옮겨 한 번에 메우므로.
     /// </summary>
-    public SpriteRef? Find(PixelImage trimmed, float pivotX, float pivotY)
-    {
-        if (!_byHash.TryGetValue(Hash(trimmed), out var list)) return null;
-        foreach (var e in list)
-            if (Math.Abs(e.PivotX - pivotX) < 0.01f && Math.Abs(e.PivotY - pivotY) < 0.01f && e.Image.ContentEquals(trimmed))
-                return e.Ref;
-        return null;
-    }
+    public sealed record ObjectMatch(float ShiftX, float ShiftY, IReadOnlyDictionary<int, SpriteRef> Frames);
 
     /// <summary>
-    /// 오브젝트들의 프레임 중 여기서 스프라이트를 찾지 못하는 것이 있는지(모두 투명한 프레임은 셈하지 않음 — 엔진 내보내기에도 스프라이트가 없음).
-    /// 피벗·잘라 내기는 엔진 아틀라스(<see cref="AnimAtlas"/>)와 같은 기준.
+    /// 오브젝트 프레임들(투명 가장자리를 잘라 낸 그림)과 그림이 같은 스프라이트를 찾는다. 피벗 차이(<paramref name="shift"/>)를 주지 않으면 가장 많은 프레임이
+    /// 같은 차이로 찾아지는 값(같으면 차이가 작은 쪽 — 피벗이 같은 것 먼저)을 고른다. 모두 투명한 프레임은 넣지 않는다. 잘라 내기는 엔진 아틀라스(<see cref="AnimAtlas"/>)와 같은 기준.
     /// </summary>
-    public bool Covers(IEnumerable<AnimObject> objects)
+    public ObjectMatch Match(AnimObject o, (float X, float Y)? shift = null)
     {
-        foreach (var o in objects)
-            foreach (var frame in o.Frames)
-            {
-                var bounds = frame.GetOpaqueBounds();
-                if (bounds.IsEmpty) continue;
-                var trimmed = bounds == frame.Bounds ? frame : frame.Crop(bounds);
-                if (Find(trimmed, o.PivotX - bounds.X, o.PivotY - bounds.Y) is null) return false;
-            }
-        return true;
+        static (int, int) Key(float x, float y) => ((int)MathF.Round(x * 100), (int)MathF.Round(y * 100));
+        var candidates = new List<(int Frame, List<(float X, float Y, SpriteRef Ref)> Found)>();
+        for (int f = 0; f < o.Frames.Count; f++)
+        {
+            var frame = o.Frames[f];
+            var bounds = frame.GetOpaqueBounds();
+            if (bounds.IsEmpty) continue;
+            var trimmed = bounds == frame.Bounds ? frame : frame.Crop(bounds);
+            if (!_byHash.TryGetValue(Hash(trimmed), out var list)) continue;
+            float px = o.PivotX - bounds.X, py = o.PivotY - bounds.Y;
+            var found = list.Where(e => e.Image.ContentEquals(trimmed)).Select(e => (e.PivotX - px, e.PivotY - py, e.Ref)).ToList();
+            if (found.Count > 0) candidates.Add((f, found));
+        }
+        (float X, float Y) chosen;
+        if (shift is { } s) chosen = s;
+        else if (candidates.Count == 0) chosen = (0, 0);
+        else
+            chosen = candidates.SelectMany(c => c.Found.Select(x => (x.X, x.Y)).DistinctBy(x => Key(x.X, x.Y)))
+                .GroupBy(x => Key(x.X, x.Y))
+                .OrderByDescending(g => g.Count()).ThenBy(g => g.First().X * g.First().X + g.First().Y * g.First().Y)
+                .First().First();
+        var key = Key(chosen.X, chosen.Y);
+        var frames = new Dictionary<int, SpriteRef>();
+        foreach (var (f, found) in candidates)
+            foreach (var c in found)
+                if (Key(c.X, c.Y) == key)
+                {
+                    frames[f] = c.Ref;
+                    break;
+                }
+        return new ObjectMatch(chosen.X, chosen.Y, frames);
     }
+
+    /// <summary>오브젝트들의 그림 있는 프레임을 모두 여기서 찾는지(<see cref="Match"/> — 오브젝트마다 한 피벗 차이로).</summary>
+    public bool Covers(IEnumerable<AnimObject> objects)
+        => objects.All(o => Match(o).Frames.Count == o.Frames.Count(f => !f.GetOpaqueBounds().IsEmpty));
 
     private static int Hash(PixelImage image)
     {

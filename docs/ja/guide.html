@@ -4670,7 +4670,7 @@
 <p>リストには、このプロジェクトが書き出すものが1行ずつ並びます。最初の行はプロジェクトのシートです。同じ形式でも名前やフォルダーを変えて行を追加できます（例：<a class="term" href="#screen-tags">タグ</a>ごとの GIF）。</p>
 <ul class="marks">
 <li>① <strong>書き出しリスト</strong>：行をクリックすると、中央と右の列にその行が表示されます。各行にはファイル名と種類が表示されます。</li>
-<li>② <strong>追加</strong>：選択した行をコピーし、名前に <code>_2</code>、<code>_3</code>… を付けてリストの末尾に追加します（④ はオフ）。形式は ⑥ で変更します。</li>
+<li>② <strong>追加</strong>：選択した行をコピーし、名前に <code>_2</code>、<code>_3</code>… を付けてリストの末尾に追加します（④ はオン）。形式は ⑥ で変更します。</li>
 <li>③ <strong>リスト<a class="term" href="#screen-export-sheet">プリセット</a></strong>：リスト全体に名前を付けて保存し、他のプロジェクトで読み込めます。</li>
 <li>④ <strong>保存時</strong>チェックボックス：オンにすると、保存のたびにその行を作り直します。<a class="term" href="#start-new-project">新規プロジェクト</a>のシート行はオンになっています。</li>
 <li>⑤ 赤い<strong><a class="term" href="#screen-file-browser">ゴミ箱</a></strong>ボタン：行を削除します。その行が作ったファイルがある場合は、アプリのゴミ箱に移すか確認されます。<strong>キャンセル</strong>するとファイルは残ります。</li>
@@ -5335,7 +5335,7 @@
 </ul>
 <figure class="shot"><img src="../assets/guide/animation-export-2.png" alt="アニメーションの書き出しウィンドウ：左の書き出しリストに保存時チェックがオンの wolf.gif — GIF の行（<span class="nolink">選択</span>中）と wolf — Unity の行、中央に形式<span class="nolink">グループ</span>（GIF、名前 wolf .gif、フォルダー、場所を変更…、作るファイル wolf@attack.gif）とアニメーション<span class="nolink">グループ</span>（すべてのアニメーション オフ、attack オン、walk オフ）、その下に絵グループ（倍率 1、エッジを滑らかに オフ、キーの間もつなげて描く オン）、右に狼耳の冒険者の再生プレビュー、下に青い書き出しボタンと閉じるボタン" width="1180" height="672" loading="lazy"><figcaption>④ 書き出しリスト · ⑤ 形式 · ⑥ アニメーション · ⑦ プレビュー · ⑧ 書き出し · ⑨ <span class="nolink">絵</span></figcaption></figure>
 <ul class="marks">
-<li>④ <strong><span class="nolink">書き出しリスト</span></strong>：このアニメーションから書き出すものです（アニメーションファイルに一緒に保存）。行ごとに先頭のチェック（保存時にも作成）・名前と形式・ごみ箱（外す）があり、<strong><span class="nolink">追加</span></strong> は<span class="nolink">選択</span>した行を別の名前でコピーします。同じ形式でも名前や場所を変えて複数の行を置け、初めて開くと GIF の行が 1 つできます。リストの変更は元に戻せます。</li>
+<li>④ <strong><span class="nolink">書き出しリスト</span></strong>：このアニメーションから書き出すものです（アニメーションファイルに一緒に保存）。行ごとに先頭のチェック（保存時にも作成）・名前と形式・ごみ箱（外す）があり、<strong><span class="nolink">追加</span></strong> は<span class="nolink">選択</span>した行を別の名前でコピーします。同じ形式でも名前や場所を変えて複数の行を置け、初めて開くと GIF の行が 1 つできます。リストの変更は元に戻せます。新しくできる行は先頭のチェックがオンの状態で作られます。</li>
 <li>⑤ <strong><span class="nolink">形式</span></strong>：<span class="nolink">選択</span>した行の形式（下の表）、<strong><span class="nolink">名前</span></strong>（ファイル名の前半。最初はアニメーションファイルの名前）、<strong><span class="nolink">フォルダー</span></strong>（最初はアニメーションファイルの隣。<strong><span class="nolink">場所を変更…</span></strong> で選び、アニメーションファイルのフォルダーを基準に保存）、その下に作るファイルの名前が表示されます。</li>
 <li>⑥ <strong><span class="nolink">アニメーション</span></strong>：<span class="nolink">すべてのアニメーション</span>（あとで追加したものも）か、オフにしてチェックしたものだけを書き出します。ゲームエンジンは常にすべてのアニメーションをクリップとして書き出すので、この<span class="nolink">グループ</span>は隠れます。</li>
 <li>⑦ プレビュー：<span class="nolink">選択</span>した行が書き出す最初のアニメーションを⑨ の設定どおりに再生して見せます。</li>
@@ -5372,14 +5372,26 @@
 </tbody>
 </table></div>
 <p>表にない形の区間（エラスティック、バウンス、Godot ではバックインとバックアウトも）はフレームごとのキーに展開されるので、動きは同じです。エンジンの単位にはシーン設定の <strong><span class="nolink">ユニットあたりのピクセル</span></strong> が使われます。</p>
-<p>Unity に書き出すときは、オブジェクトを入れた元の <code>.chickxel</code> ファイルが Unity（<code>.meta</code>）向けに書き出したレイヤーアトラスから、絵とピボットが同じスプライトを探し、プレハブとクリップがそのスプライトを指します。すべてのフレームが見つかれば、アニメーション側の <code>{名前}.png</code> アトラスは使わないので、ゲームプロジェクトに同じ絵が 2 つできません。</p>
-<p>見つからないフレームがあると（元のファイルに Unity のレイヤーアトラス書き出しがない、または元を直したあと書き出し直していない）、作業ごとに 1 回尋ねられます。</p>
-<ul>
-<li><strong>はい</strong>：元のファイルごとに Unity のレイヤーアトラス行（レイヤーアトラスのみ、すべてのスキン、スキンがあれば <a class="term" href="#parts-sprite-library">Sprite Library</a>、場所 = この Unity 書き出しフォルダー、保存時にも作成）を足すか、すでにある行で書き出して、元のファイルに保存します。開いている元のファイルは変更されたままになり、保存は自分で行います。</li>
-<li><strong>いいえ</strong>：見つかったスプライトだけを使い、残りのフレームはアニメーションのアトラスに入れます。</li>
-<li><strong>キャンセル</strong>：書き出しません。</li>
+<p>Unity に書き出すときは、オブジェクトを入れた元の <code>.chickxel</code> ファイルが Unity（<code>.meta</code>）向けに書き出した画像から絵が同じスプライトを探し、プレハブとクリップがそのスプライトを指します。探すのはレイヤーアトラスで、<a class="term" href="#screen-timeline">レイヤー</a> 1 つ・スキン 1 つの書類はそのまま書き出した<a class="term" href="#screen-export">フレームシート</a>も使います。アニメーションでピボットを動かしたオブジェクトもそのスプライトを使い、SpriteRenderer を <code>Sprite</code> 子オブジェクトに付けてピボットの差だけずらします。アニメーションを書き出す Unity プロジェクトと別のプロジェクトにある画像は使いません。すべてのフレームが見つかれば、アニメーション側の <code>{名前}.png</code> アトラスは使わないので、ゲームプロジェクトに同じ絵が 2 つできません。</p>
+<p>見つからない絵があると（元のファイルに Unity 書き出しがない、または元を直したあと書き出し直していない）、作業ごとに 1 回、元のファイルごとに何をするかを示すウィンドウが開きます。</p>
+<figure class="shot"><img src="../assets/guide/animation-export-3.png" alt="Unity の元スプライトのウィンドウ：「元のファイルに書き出す」のまとまり（wolf.chickxel — wolf_parts.png を Unity に切り替え、Weapon は元と異なる、開いているので自分で保存 · shield.chickxel — shield_parts.png を新規作成、元のファイルに保存 · アニメーション側の絵 wolf.png に Weapon）、「ここにまとめる」のまとまり（元のファイルはそのまま、wolf.png に Legs・Body・Head・Weapon・Shield）、そのまま使う元のファイルのまとまり（hat.chickxel — hat_parts.png）、下に青い「元のファイルに書き出す」と「ここにまとめる」・キャンセルのボタン" width="760" height="632" loading="lazy"><figcaption>⑩ <strong><span class="nolink">元のファイルに書き出す</span></strong> · ⑪ <strong><span class="nolink">ここにまとめる</span></strong> · ⑫ <span class="nolink">そのまま使う元のファイル</span> · ⑬ <strong><span class="nolink">元のファイルに書き出す</span></strong></figcaption></figure>
+<ul class="marks">
+<li>⑩ <strong><span class="nolink">元のファイルに書き出す</span></strong> を選んだとき元のファイルごとにすることを行で示します（下の表）。新しいファイルは使える書き出しがないときだけ作り、元と絵が違って見つからないオブジェクトと、そのためアニメーション側の絵に入るオブジェクトも示します。</li>
+<li>⑪ <strong><span class="nolink">ここにまとめる</span></strong> を選ぶと元のファイルは変えず、元で見つからない絵をすべてアニメーション側の <code>{名前}.png</code> に入れます。入るオブジェクトを示します。</li>
+<li>⑫ すべての絵が見つかった元のファイルと、そのまま指すスプライト画像です。どちらを選んでもこの元のファイルは変えません。</li>
+<li>⑬ <strong><span class="nolink">元のファイルに書き出す</span></strong>：⑩ のとおり元の書き出しを変えて書き出し、元のファイルに保存してから（元が開いていれば変更したままにし、保存はご自身で）そのスプライトを指します。おすすめなので青いボタンです。<strong><span class="nolink">ここにまとめる</span></strong> は ⑪ のとおり、<strong>キャンセル</strong>は書き出しません。</li>
 </ul>
-<p>レイヤーアトラスにはツリーの外の普通の<a class="term" href="#screen-timeline">レイヤー</a>が入らないので、そのレイヤーから入れたオブジェクトは常にアニメーションのアトラスに入ります。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>すること</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>書き出し直し</td><td>すでに Unity 向けに書き出している画像を、今の元の絵で同じファイルに書き直します。</td></tr>
+<tr><td>Unity に切り替え</td><td>エンジンが「なし」の PNG 書き出し（レイヤーアトラス、またはレイヤー 1 つ・スキン 1 つの書類のフレームシート）を Unity に切り替えます。画像ファイルはそのままで横に <code>.meta</code> を書き、Unity が付けた guid はそのままです。</td></tr>
+<tr><td>レイヤー・スキンを追加</td><td>レイヤーアトラスで選ばれず抜けていたレイヤー・スキンをすべて入れて書き直します。</td></tr>
+<tr><td>新規作成</td><td>使える書き出しがないときだけ、この Unity 書き出しフォルダーにレイヤーアトラス <code>{書類名}_parts.png</code>（すべてのスキン、スキンがあれば <a class="term" href="#parts-sprite-library">Sprite Library</a> も）を作り、元の書き出しリストに行（保存時にも作成）を追加します。</td></tr>
+<tr><td>元と異なる</td><td>元のファイルの絵と違うため（元かアニメーションで編集）、元を書き出しても見つからないオブジェクトです。どちらを選んでもアニメーション側の絵に入ります。</td></tr>
+</tbody>
+</table></div>
+<p>レイヤーアトラスにはツリーの外の普通のレイヤーが入らないので、そのレイヤーから入れたオブジェクトは常にアニメーションのアトラスに入ります。</p>
 <h4>画像へのレンダリング</h4>
 <ul class="marks">
 <li>③ <strong><span class="nolink">画像にレンダリング</span></strong>：<span class="nolink">選択</span>中のアニメーションのすべてのフレームを画像として描きます（アニメーションが複数なら、新しいタブの名前にアニメーション名が付きます）。欄の中にフレーム数と FPS が表示されます。</li>

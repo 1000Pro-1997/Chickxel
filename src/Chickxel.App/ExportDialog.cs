@@ -443,13 +443,17 @@ public sealed class ExportDialog : DialogBase
         ShowName();
     }
 
-    /// <summary>[더하기]: 고른 줄을 복사해 다른 이름(뒤에 _2 …)으로 목록 끝에 넣고 고른다(저장할 때는 꺼짐). 목록이 비었으면 프로젝트의 시트를 다시 넣는다.</summary>
+    /// <summary>[더하기]: 고른 줄을 복사해 다른 이름(뒤에 _2 …)으로 목록 끝에 넣고 고른다(저장할 때 같이 만들기는 켜짐). 목록이 비었으면 프로젝트의 시트를 다시 넣는다.</summary>
     private void AddCopy()
     {
         var x = _project.Export;
         if (!x.SheetListed && x.Entries.Count == 0)
         {
-            _project.Edit(UiStrings.ExportList_Undo, ProjectChange.Settings, () => x.ExportFrames = true);
+            _project.Edit(UiStrings.ExportList_Undo, ProjectChange.Settings, () =>
+            {
+                x.ExportFrames = true;
+                x.ExportOnSave = true;
+            });
             Select(-1);
             return;
         }
@@ -460,7 +464,7 @@ public sealed class ExportDialog : DialogBase
         }
         var source = SelectedSheet ?? x;
         var copy = source.CloneSheet();
-        copy.ExportOnSave = false;
+        copy.ExportOnSave = true;
         copy.FileName = UniqueSheetName(source.FileName ?? _project.BaseName, copy);
         if (!copy.SheetListed) copy.ExportFrames = true;
         _project.Edit(UiStrings.ExportList_Undo, ProjectChange.Settings, () => x.Entries.Add(ExportEntry.ForSheet(copy)));
@@ -483,7 +487,7 @@ public sealed class ExportDialog : DialogBase
 
     /// <summary>
     /// 애니메이션 줄을 목록 끝에 넣는다: <paramref name="source"/>가 있으면 그 사본(다른 이름), 없으면 지금 칸의 범위·배율 등과 프로젝트 이름의 기본 대상.
-    /// 넣은 줄 번호.
+    /// 저장할 때 같이 만들기는 켜짐. 넣은 줄 번호.
     /// </summary>
     private int AddAnimation(AnimationExportFormat format, AnimationExport? source)
     {
@@ -496,7 +500,7 @@ public sealed class ExportDialog : DialogBase
             Background = _anim.BackgroundColor,
             Timing = _anim.Timing,
         };
-        entry.OnSave = false;
+        entry.OnSave = true;
         var dir = source is null ? ProjectDir : Path.GetDirectoryName(AnimationPath(source).TrimEnd('/', '\\')) ?? ProjectDir;
         var stem = source is null
             ? AnimationExportWriter.FramesBaseName(_project, _anim.RangeTag, _project.Path) + (format == AnimationExportFormat.FramePngs ? "_frames" : "")

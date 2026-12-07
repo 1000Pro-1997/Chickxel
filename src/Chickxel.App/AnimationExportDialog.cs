@@ -207,14 +207,14 @@ internal sealed class AnimationExportDialog : DialogBase
         };
     }
 
-    /// <summary>새 줄(모든 애니메이션, 애니메이션 파일 옆, 저장할 때는 꺼짐) — 이름이 목록의 같은 형식 줄과 겹치면 _2, _3 ….</summary>
+    /// <summary>새 줄(모든 애니메이션, 애니메이션 파일 옆, 저장할 때 같이 만들기 켜짐) — 이름이 목록의 같은 형식 줄과 겹치면 _2, _3 ….</summary>
     private AnimExportEntry NewEntry(AnimExportKind kind, string stem)
     {
         stem = System.Text.RegularExpressions.Regex.Replace(stem, @"_\d+$", "");
         var taken = Entries.Where(e => e.Kind == kind).Select(e => e.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var name = stem;
         for (int n = 2; taken.Contains(name); n++) name = $"{stem}_{n}";
-        return new AnimExportEntry { Kind = kind, Name = name };
+        return new AnimExportEntry { Kind = kind, Name = name, OnSave = true };
     }
 
     /// <summary>[더하기]: 고른 줄을 복사해 다른 이름으로 목록 끝에 넣고 고른다(없으면 GIF 줄).</summary>
@@ -225,7 +225,7 @@ internal sealed class AnimationExportDialog : DialogBase
         if (Entry is { } source)
         {
             entry = source.Clone();
-            entry.OnSave = false;
+            entry.OnSave = true;
             entry.Name = NewEntry(source.Kind, source.Name).Name;
         }
         else entry = NewEntry(AnimExportKind.Gif, _editor.ExportBaseName());

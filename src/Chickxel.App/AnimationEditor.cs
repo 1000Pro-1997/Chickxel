@@ -2262,13 +2262,21 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
         var path = _path;
         if (saveAs || path is null)
         {
-            path = Ui.SaveFile(this, UiStrings.Anim_Save, _folder(), (_scene.Objects.FirstOrDefault()?.Name ?? "animation") + AnimSceneFile.Extension,
+            path = Ui.SaveFile(this, UiStrings.Anim_Save, _folder(), ExportBaseName() + AnimSceneFile.Extension,
                 AnimSceneFile.Extension, new FileFilter(UiStrings.Anim_FileFilter, "*" + AnimSceneFile.Extension));
             if (path is null) return false;
         }
+        // 한글 파일 이름은 NFC로 저장(예전에 macOS가 NFD로 준 이름으로 저장한 파일도 이번 저장에 NFC로 바뀜 — Unity에서 자모가 흩어져 보이지 않게)
+        path = Chickxel.Core.IO.FileNames.Nfc(path);
+        // 기본 이름(저장 전 이름·옛 파일 이름)을 그대로 쓰던 내보내기 줄은 새 파일 이름을 따라감(그리기 내보내기가 문서 이름을 따르는 것과 같게)
+        string oldBase = ExportBaseName(), newBase = ExportBaseName(path);
+        if (oldBase != newBase)
+            foreach (var e in _scene.Exports.Where(e => string.Equals(e.Name.Normalize(), oldBase, StringComparison.Ordinal)))
+                e.Name = newBase;
         try
         {
             AnimSceneFile.Save(_scene, path);
+            Chickxel.Core.IO.FileNames.FixStored([path]);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {

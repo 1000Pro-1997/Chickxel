@@ -9,13 +9,27 @@ namespace Chickxel.App;
 internal sealed partial class AnimationEditor
 {
     /// <summary>
-    /// 내보낼 파일 이름 앞부분: 저장한 애니메이션 파일 이름(없으면 맨 위 오브젝트 이름). 파일 목록이 <c>{이름}@{애니메이션}.gif</c>를 그 파일 아래에 묶는다.
+    /// 내보낼 파일 이름 앞부분: 저장한 애니메이션 파일 이름(저장 전이면 <see cref="DefaultName"/>). 파일 목록이 <c>{이름}@{애니메이션}.gif</c>를 그 파일 아래에 묶는다.
     /// </summary>
-    internal string ExportBaseName()
+    internal string ExportBaseName() => ExportBaseName(_path);
+
+    private string ExportBaseName(string? path)
     {
-        var raw = _path is null ? _scene.Tree()[0].Object.Name : Path.GetFileNameWithoutExtension(_path);
+        var raw = path is null ? DefaultName() : Chickxel.Core.IO.FileNames.Stem(path);
         var name = string.Concat(raw.Split(Path.GetInvalidFileNameChars())).Trim();
         return name.Length == 0 ? UiStrings.Anim_Title : name;
+    }
+
+    /// <summary>
+    /// 저장 전 애니메이션의 기본 이름(저장 창의 제안 이름, 내보내기 이름): 오브젝트를 넣어 온 원본 문서 이름(계층 차례로 처음 것 — 그 캐릭터·물건의 이름),
+    /// 원본이 없으면 맨 위 오브젝트 이름. 맨 위 오브젝트는 넣어 온 레이어 묶음이라 "레이어 1" 같은 이름이 흔해 원본 문서 이름을 먼저 쓴다.
+    /// </summary>
+    private string DefaultName()
+    {
+        var tree = _scene.Tree();
+        if (tree.Select(t => t.Object.Source).FirstOrDefault(s => !string.IsNullOrWhiteSpace(s)) is { } source)
+            return Chickxel.Core.IO.FileNames.Stem(source);
+        return tree.Count > 0 ? tree[0].Object.Name.Normalize() : "animation";
     }
 
     /// <summary>내보내기 목록의 위치 기준 폴더: 애니메이션 파일 폴더(저장 전이면 마지막 폴더나 그림 폴더).</summary>
@@ -53,7 +67,7 @@ internal sealed partial class AnimationEditor
         AnimSourceSprites? sources = null;
         if (entries.FirstOrDefault(e => e.Kind == AnimExportKind.Unity) is { } unity)
         {
-            if (!PrepareSourceSprites(scene, unity.ResolveFolder(dir), owner, out sources)) return null;
+            if (!PrepareSourceSprites(scene, unity.ResolveFolder(dir), unity.Name, owner, out sources)) return null;
         }
         // 할 일: (줄, 애니메이션 — 엔진은 −1), 진행은 그림 파일 = 프레임 수, 엔진 = 1
         var jobs = entries.SelectMany(e => e.IsEngine ? [(Entry: e, Action: -1)] : e.ActionIndices(scene).Select(i => (Entry: e, Action: i))).ToList();
@@ -91,6 +105,8 @@ internal sealed partial class AnimationEditor
                     else AnimFileExport.Write(frames, entry.FileFormat, path, scene.Actions[action].Loop);
                     done.Add(path);
                 }
+                // GIF 등은 있던 파일을 열어 덮어써 옛 NFD 이름(macOS)이 남을 수 있어 NFC로 바꿈
+                Chickxel.Core.IO.FileNames.FixStored(done);
                 return done;
             });
         }
@@ -100,114 +116,6 @@ internal sealed partial class AnimationEditor
             return null;
         }
         return written is null ? null : new AnimExportResult(written, skipped);
-    }
-
-    /// <summary>이번 작업 동안 '원본 파일에 내보내기 추가'를 이미 물었는지(저장할 때마다 다시 묻지 않음 — 그 뒤 원본은 원본을 저장할 때 다시 내보내짐).</summary>
-    private bool _sourceExportsAsked;
-
-    /// <summary>
-    /// Unity 내보내기 전에 원본 문서(오브젝트를 넣어 온 <c>.chickxel</c> 파일)가 Unity로 내보낸 레이어 스프라이트를 모은다 — 애니메이션은 그림을 따로 모으지 않고 그것을 가리킴.
-    /// 원본이 내보낸 스프라이트로 모든 프레임을 찾지 못하면(내보내기가 없거나 원본을 고친 뒤 다시 내보내지 않음) 원본 파일들에 Unity 레이어 내보내기를 더할지(있으면 다시 내보낼지) 묻는다:
-    /// 예 = 원본마다 Unity 레이어 아틀라스 줄(모든 스킨, 스킨이 있으면 Sprite Library도 — 위치는 이 Unity 내보내기 폴더, 저장할 때도 다시 만듦)을 더하거나 있는 줄로 내보내고
-    /// 원본 파일에 저장(열려 있는 문서는 고친 것으로 두고 저장은 사용자가), 아니요 = 찾은 것만 쓰고 나머지는 애니메이션 쪽 아틀라스, 취소 = 내보내지 않음(false).
-    /// </summary>
-    private bool PrepareSourceSprites(AnimScene scene, string unityFolder, Window owner, out AnimSourceSprites? sources)
-    {
-        sources = null;
-        var linked = scene.Objects.Where(o => o.Frames.Count > 0 && !o.IsModel && o.SourceLayer is not null && o.Source is { } s
-            && SpriteProject.IsProjectFile(s) && File.Exists(s)).ToList();
-        if (linked.Count == 0) return true;
-        var docs = new List<(string Path, SpriteProject Project, bool Open)>();
-        foreach (var path in linked.Select(o => o.Source!).Distinct(StringComparer.OrdinalIgnoreCase))
-        {
-            var open = _sourceProject(path, false);
-            if ((open ?? _loadFile(this, path, false)?.Project) is { } project) docs.Add((path, project, open is not null));
-        }
-        double ppu = scene.PixelsPerUnit > 0 ? scene.PixelsPerUnit : SpriteSettings.DefaultPixelsPerUnit;
-        AnimSourceSprites Collect() => AnimSourceSprites.Load(docs.SelectMany(d => UnityPartImages(d.Project, d.Path)), ppu);
-        var found = Collect();
-        sources = found;
-        var missing = docs.Where(d => !found.Covers(linked.Where(o => string.Equals(o.Source, d.Path, StringComparison.OrdinalIgnoreCase)))).ToList();
-        if (missing.Count == 0 || _sourceExportsAsked) return true;
-        var names = string.Join(", ", missing.Select(d => Path.GetFileName(d.Path)));
-        switch (Ui.Ask(owner, string.Format(CultureInfo.CurrentCulture, UiStrings.Anim_UnitySourceAsk, names), UiStrings.Anim_FormatUnity, MessageButtons.YesNoCancel, MessageIcon.Question))
-        {
-            case DialogResult.Cancel:
-                return false;
-            case DialogResult.No:
-                _sourceExportsAsked = true;
-                return true;
-        }
-        _sourceExportsAsked = true;
-        try
-        {
-            foreach (var (path, project, open) in missing)
-            {
-                int entry = EnsureUnityPartsEntry(project, path, unityFolder);
-                var plan = Chickxel.Core.IO.ProjectExport.BeginExport(project, entry < 0 ? null : entry);
-                Chickxel.Core.IO.ProjectExport.Write(project, plan);
-                if (open) project.IsDirty = true;
-                else Chickxel.Core.IO.ProjectIO.Save(project, path, App.PathCipher);
-            }
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
-        {
-            Ui.Error(owner, string.Format(CultureInfo.CurrentCulture, UiStrings.Anim_FileExportFailed, ex.Message));
-            return false;
-        }
-        sources = Collect();
-        return true;
-    }
-
-    /// <summary>문서가 Unity(<c>.meta</c>)로 내보내는 레이어 아틀라스 이미지 경로들(프로젝트 시트와 목록의 시트 줄 — 아직 없는 파일도).</summary>
-    private static IEnumerable<string> UnityPartImages(SpriteProject project, string path)
-    {
-        var paths = new List<string>();
-        foreach (var sheet in project.Export.AllSheets)
-        {
-            if (sheet.Engine != ExportEngine.Unity || !sheet.ExportParts) continue;
-            using var _ = Chickxel.Core.IO.ProjectExport.UseSheet(sheet);
-            paths.AddRange(Chickxel.Core.IO.ProjectExport.GetOutputPaths(project, path).Parts);
-        }
-        return paths;
-    }
-
-    /// <summary>
-    /// 문서의 Unity 레이어 아틀라스 줄: 이미 있으면 그 줄(프로젝트 시트면 −1, 목록 줄이면 번호), 없으면 새 줄을 목록 끝에 더한다 — 레이어 아틀라스만, Unity <c>.meta</c>,
-    /// 모든 스킨·레이어(스킨이 둘 이상인 레이어가 있으면 Sprite Library도), 위치 = <paramref name="folder"/>(문서 폴더 기준 상대 경로), 이름 = 문서 이름, 저장할 때도 다시 만듦.
-    /// </summary>
-    private static int EnsureUnityPartsEntry(SpriteProject project, string path, string folder)
-    {
-        var export = project.Export;
-        if (export.Engine == ExportEngine.Unity && export.ExportParts) return -1;
-        for (int i = 0; i < export.Entries.Count; i++)
-            if (export.Entries[i].Sheet is { Engine: ExportEngine.Unity, ExportParts: true }) return i;
-        var sheet = export.CloneSheet();
-        var docDir = Path.GetDirectoryName(Path.GetFullPath(path))!;
-        var name = Path.GetFileNameWithoutExtension(path);
-        sheet.ExportOnSave = true;
-        sheet.Folder = Path.GetRelativePath(docDir, folder);
-        sheet.FileName = name;
-        sheet.PartsFileName = name;
-        sheet.ExportFrames = false;
-        sheet.ExportParts = true;
-        sheet.Engine = ExportEngine.Unity;
-        sheet.WritePrefab = false;
-        sheet.WriteAnimations = false;
-        sheet.WriteSpriteLibrary = project.Layers.Any(l => l.Skins.Count > 1);
-        sheet.TintBase = false;
-        sheet.PartsOverride = null;
-        var parts = sheet.Common;
-        parts.Scale = 1;
-        parts.Skins = SkinSource.Selected;
-        parts.ExcludedSkins = [];
-        parts.ExcludedLayers = [];
-        parts.SplitSkins = false;
-        parts.SplitParts = false;
-        parts.SplitTags = false;
-        export.Entries.Add(ExportEntry.ForSheet(sheet));
-        project.IsDirty = true;
-        return export.Entries.Count - 1;
     }
 
     /// <summary>

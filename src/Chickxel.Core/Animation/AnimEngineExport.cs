@@ -24,9 +24,10 @@ public static partial class AnimEngineExport
     /// <paramref name="folder"/>에 <c>{name}.*</c>로 쓴다. 쓴 파일 경로(Unity는 <c>.meta</c>까지)를 <see cref="OutputPaths"/> 차례로 돌려준다.
     /// 쓰지 못하면 <see cref="IOException"/>(권한 문제도 IOException으로 감쌈).
     /// </summary>
-    /// <param name="sources">Unity: 원본 문서가 내보낸 스프라이트 — 그림·피벗이 같은 프레임은 그것을 가리키고, 나머지만 <c>{name}.png</c> 아틀라스에 모은다(모두 찾으면 아틀라스를 쓰지 않음).</param>
+    /// <param name="sources">Unity: 원본 문서가 내보낸 스프라이트 — 그림이 같은 프레임은 그것을 가리키고(피벗이 다르면 SpriteRenderer를 자식으로 옮겨 맞춤), 나머지만 <c>{name}.png</c> 아틀라스에 모은다(모두 찾으면 아틀라스를 쓰지 않음).</param>
     public static IReadOnlyList<string> Export(AnimScene scene, string folder, string name, AnimEngine engine, AnimSourceSprites? sources = null)
     {
+        name = name.Normalize(); // 파일 이름은 NFC(FileNames.Stem)
         try
         {
             Directory.CreateDirectory(folder);
@@ -51,6 +52,7 @@ public static partial class AnimEngineExport
     /// </summary>
     public static IReadOnlyList<string> OutputPaths(AnimScene scene, string folder, string name, AnimEngine engine)
     {
+        name = name.Normalize();
         string P(string file) => Path.Combine(folder, file);
         if (engine == AnimEngine.Godot) return [P(name + PngExtension), P(name + ProjectExport.GodotSceneExtension)];
         var files = new List<string> { name + PngExtension, name + ProjectExport.PrefabExtension };

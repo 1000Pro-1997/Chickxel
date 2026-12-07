@@ -712,4 +712,43 @@ internal static class AnimationShots
             ], firstNumber: 4);
         });
     }
+
+    /// <summary>
+    /// Unity로 내보낼 때 원본에서 찾지 못한 그림이 있으면 뜨는 창(예시: wolf.chickxel은 엔진 없는 레이어 아틀라스를 Unity로 바꾸고 Weapon 하나는 원본과 달라 애니메이션 쪽으로,
+    /// shield.chickxel은 쓸 내보내기가 없어 새로 만들고, hat.chickxel은 이미 Unity로 내보낸 그림을 그대로 씀):
+    /// ⑩ 원본에 내보내기를 고르면 ⑪ 여기에 모으기를 고르면 ⑫ 원본 그대로 쓰는 파일 ⑬ 원본에 내보내기 단추.
+    /// </summary>
+    [Shot("animation-export-unity")]
+    public static void ExportUnitySources(ShotKit k)
+    {
+        var main = k.Main();
+        var editor = AppAssembly.GetType("Chickxel.App.AnimationEditor", throwOnError: true)!;
+        const System.Reflection.BindingFlags Nested = System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic;
+        var docType = editor.GetNestedType("SourceDoc", Nested)!;
+        var actionType = editor.GetNestedType("SourceAction", Nested)!;
+        var stepType = editor.GetNestedType("SourceStep", Nested)!;
+        var dir = Path.Combine(k.WorkDir, "Assets");
+        object Doc(string name, bool open) => Activator.CreateInstance(docType, Path.Combine(dir, name), new SpriteProject(8, 8), open)!;
+        System.Collections.IList List(object doc, string property) => (System.Collections.IList)docType.GetProperty(property)!.GetValue(doc)!;
+        object Action(string step, string file)
+            => Activator.CreateInstance(actionType, Enum.Parse(stepType, step), -1, null, (IReadOnlyList<string>)[Path.Combine(dir, file)])!;
+        var wolf = Doc("wolf.chickxel", open: true);
+        List(wolf, "Actions").Add(Action("Convert", "wolf_parts.png"));
+        List(wolf, "Changed").Add("Weapon");
+        var shield = Doc("shield.chickxel", open: false);
+        List(shield, "Actions").Add(Action("Create", "shield_parts.png"));
+        var hat = Doc("hat.chickxel", open: false);
+        List(hat, "Reused").Add(Path.Combine(dir, "hat_parts.png"));
+        var docs = (System.Collections.IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(docType))!;
+        foreach (var d in new[] { wolf, shield, hat }) docs.Add(d);
+        var dialog = (DialogBase)Activator.CreateInstance(AppAssembly.GetType("Chickxel.App.UnitySourceDialog", throwOnError: true)!,
+            System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance, null,
+            [docs, "wolf", (IReadOnlyList<string>)["Weapon"], (IReadOnlyList<string>)["Legs", "Body", "Head", "Weapon", "Shield"]], null)!;
+        k.Dialog(() => dialog.ShowDialog(main), d =>
+        {
+            var groups = ShotKit.All<GroupBox>(d).Where(g => g.IsEffectivelyVisible).ToList();
+            var ok = ShotKit.All<Button>(d).First(x => x.Content as string == UiStrings.Anim_UnitySourceExport);
+            k.Save(d, "animation-export-3", marks: [groups[0], groups[1], groups[2], ok], firstNumber: 10);
+        });
+    }
 }

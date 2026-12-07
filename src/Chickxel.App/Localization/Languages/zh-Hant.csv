@@ -563,13 +563,29 @@ UiStrings.Anim_PreviewScaleTip,"縮放：點擊依序切換 符合 → 1× → 2
 UiStrings.Anim_ExportInBetween,在關鍵影格之間補影格,"Draw between keys"
 UiStrings.Anim_ExportInBetweenTip,"像舞台上的平滑播放一樣，在場景影格之間補影格，讓結果以約每秒 50 格平滑運動（GIF、APNG、PNG、MP4、新分頁）。關閉：每個場景影格一張圖。","Like Smooth playback on the stage, adds frames between scene frames so the result moves smoothly at about 50 frames per second (GIF, APNG, PNG, MP4, new tab). Off: one picture per scene frame."
 UiStrings.Anim_FileExportLook,圖像,Picture
-UiStrings.Anim_UnitySourceAsk,"匯出到 Unity 時，圖像使用來源檔案匯出的精靈。要為來源檔案（{0}）新增 Unity 匯出嗎（已有則重新匯出）？
-
-是：每個來源檔案把圖層精靈（包括所有外觀）匯出到此資料夾，並把該匯出儲存到來源檔案中。
-否：只使用在來源檔案中找到的精靈，其餘的彙集到動畫自己的圖集中。","When exporting to Unity, the pictures come from the sprites the source files export. Add a Unity export to the source files ({0}) (or export again if they already have one)?
-
-Yes: each source file exports its layer sprites (all skins included) to this folder, and the export is saved in the source file.
-No: only sprites found in the sources are used; the rest are gathered into the animation's own atlas."
+UiStrings.Anim_UnitySourceIntro,匯出到 Unity 時，圖像指向來源檔案匯出的精靈。有些圖像在來源檔案中還找不到。請選擇要從來源檔案匯出，還是集中到動畫這邊。,"When exporting to Unity, the pictures point at the sprites the source files export. Some pictures are not found in the sources yet. Choose whether to export them from the source files or gather them on the animation's side."
+UiStrings.Anim_UnitySourceExportGroup,選擇「匯出到來源檔案」時,If you choose Export to sources
+UiStrings.Anim_UnitySourceGatherGroup,選擇「集中到這裡」時,If you choose Gather here
+UiStrings.Anim_UnitySourceReusedGroup,照原樣使用的來源檔案,Source files used as they are
+UiStrings.Anim_UnitySourceExport,匯出到來源檔案,Export to sources
+UiStrings.Anim_UnitySourceGather,集中到這裡,Gather here
+UiStrings.Anim_UnitySourceRefresh,重新匯出,Export again
+UiStrings.Anim_UnitySourceRefreshText,{0} — 用目前的來源圖像重寫同一個檔案。,"{0} — written again from the current source picture, same file."
+UiStrings.Anim_UnitySourceConvert,改為 Unity,Switch to Unity
+UiStrings.Anim_UnitySourceConvertText,{0} — 圖像檔案保持不變，把這個匯出的引擎改為 Unity，並在旁邊寫入 .meta（保留 Unity 指定的 guid）。,{0} — the image file stays; this export's engine becomes Unity and a .meta is written next to it (the guid Unity gave it is kept).
+UiStrings.Anim_UnitySourceWiden,加入圖層和外觀,Add layers and skins
+UiStrings.Anim_UnitySourceWidenText,{0} — 把這個圖層圖集漏掉的圖層和外觀全部加入後重寫。,"{0} — every layer and skin this layer atlas left out is added, and it is written again."
+UiStrings.Anim_UnitySourceCreate,新建,Create
+UiStrings.Anim_UnitySourceCreateText,{0} — 沒有可用的匯出，因此新建圖層圖集，並在來源檔案的匯出清單中新增一列。,"{0} — there is no export to use, so a new layer atlas is made and a line is added to the source's export list."
+UiStrings.Anim_UnitySourceDiffers,與來源不同,Differs from source
+UiStrings.Anim_UnitySourceDiffersText,{0} — 圖像與來源檔案不同（來源或動畫被修改過），因此在來源檔案中找不到。,"{0} — the picture differs from the source file (the source or the animation was edited), so it cannot be found there."
+UiStrings.Anim_UnitySourceSave,來源檔案,Source file
+UiStrings.Anim_UnitySourceSaveFile,把修改後的匯出儲存到來源檔案。,The changed export is saved in the source file.
+UiStrings.Anim_UnitySourceSaveOpen,文件已開啟，因此保持修改狀態，請自行儲存。,"The document is open, so it is left modified. Save it yourself."
+UiStrings.Anim_UnitySourceGatherKeep,不修改來源檔案。,The source files are not changed.
+UiStrings.Anim_UnitySourceAtlas,動畫這邊的圖像,Animation's atlas
+UiStrings.Anim_UnitySourceAtlasNone,不建立 {0}。,{0} is not created.
+UiStrings.Anim_UnitySourceAtlasSome,集中到 {0}：{1},Gathered into {0}: {1}
 UiStrings.Anim_Rename,重新命名,Rename
 UiStrings.Anim_Save,儲存…,Save…
 UiStrings.Anim_SaveAs,另存新檔…,Save as…

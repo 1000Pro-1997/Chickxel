@@ -2,6 +2,21 @@
 
 Bu dosya, CHANGELOG.md dosyasının (İngilizce asıl metin) aynı sürüm başlıklarını kullanan çevirisidir.
 
+## v1.14.168 (2026-12-07)
+
+### Unity dışa aktarma, kaynak dosyaların zaten aktardıklarını kullanır
+- Bir animasyonu Unity'ye aktarmak, kaynak .chickxel dosyalarının zaten aktardığı resimlerin ikinci bir kopyasını artık paketlemez: motorsuz bir PNG katman atlası da kullanılır (yerinde Unity'ye geçirilir, Unity'nin verdiği guid korunur), tek katmanlı ve tek kaplamalı bir belgenin düz PNG'si de.
+- Animasyonda pivotu taşımak artık kopya oluşturmaz: nesne kaynak sprite'ı kullanmaya devam eder ve SpriteRenderer'ı farka göre kaydırılmış bir Sprite alt nesnesine konur.
+- Eksik bir şey varsa bir pencere, her kaynak dosyaya ne yapılacağını (yeniden aktar, Unity'ye geçir, katman ve kaplama ekle ya da kullanılacak bir şey yoksa oluştur) ve animasyonun kendi atlasına hangi nesnelerin gireceğini gösterir; Kaynaklara aktar vurgulanır.
+
+### macOS'ta Korece dosya adları
+- Chickxel'in macOS'ta kaydettiği ve dışa aktardığı dosyalar artık birleşik Korece adlar kullanır; Unity ve diğer araçlar harfleri ayrık göstermez.
+- Eski bir dosyayı yeniden kaydetmek adını ve .meta dosyasını da düzeltir.
+
+### Animasyon adları ve dışa aktarma satırları
+- Yeni bir animasyon, "Katman 1" yerine kaynak belgenin adını alır; hem kaydetme penceresinde hem dışa aktarma adlarında. Varsayılan adı koruyan satırlar kaydederken dosya adını izler.
+- Çizim ve Animasyon dışa aktarma listelerindeki yeni satırlar "kaydederken de oluştur" açık olarak başlar.
+
 ## v1.14.167 (2026-12-07)
 
 ### Unity dışa aktarma kaynak dosyaların sprite'larını kullanır

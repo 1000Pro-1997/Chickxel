@@ -2,6 +2,21 @@
 
 Dies ist eine Übersetzung von CHANGELOG.md (englisches Original) mit denselben Versionsüberschriften.
 
+## v1.14.168 (2026-12-07)
+
+### Unity-Export nutzt, was die Quelldateien schon exportieren
+- Beim Export einer Animation nach Unity wird keine zweite Kopie von Bildern mehr gepackt, die die .chickxel-Quelldateien schon exportieren: Auch ein einfacher PNG-Ebenen-Atlas wird genutzt (an Ort und Stelle auf Unity umgestellt, die von Unity vergebene guid bleibt), ebenso das einfache PNG eines Dokuments mit einer Ebene und einem Skin.
+- Ein in der Animation verschobener Pivot erzeugt keine Kopie mehr: Das Objekt behält das Quell-Sprite, und sein SpriteRenderer sitzt auf einem Sprite-Kindobjekt, um den Unterschied verschoben.
+- Fehlt etwas, zeigt ein Fenster, was mit jeder Quelldatei geschieht (erneut exportieren, auf Unity umstellen, Ebenen und Skins ergänzen oder nur dann neu erstellen, wenn nichts nutzbar ist) und welche Objekte in den eigenen Atlas der Animation kämen; In Quellen exportieren ist hervorgehoben.
+
+### Koreanische Dateinamen unter macOS
+- Dateien, die Chickxel unter macOS speichert und exportiert, haben jetzt zusammengesetzte koreanische Namen, sodass Unity und andere Werkzeuge die Buchstaben nicht mehr zerlegt anzeigen.
+- Erneutes Speichern einer älteren Datei korrigiert auch ihren Namen und ihre .meta.
+
+### Animationsnamen und Exportzeilen
+- Eine neue Animation heißt wie das Quelldokument statt „Ebene 1“, im Speicherfenster wie bei den Exportnamen; Exportzeilen mit dem Standardnamen folgen beim Speichern dem Dateinamen.
+- Neue Zeilen in den Exportlisten von Zeichnen und Animation beginnen mit aktiviertem „auch beim Speichern erstellen“.
+
 ## v1.14.167 (2026-12-07)
 
 ### Unity-Export nutzt die Sprites der Quelldateien

@@ -9245,10 +9245,29 @@ Esc·바깥 누르기: 닫기</value></data>
   <data name="Anim_ExportInBetween" xml:space="preserve"><value>키 사이 이어 그리기</value></data>
   <data name="Anim_ExportInBetweenTip" xml:space="preserve"><value>무대 재생의 '부드럽게'처럼 장면 프레임 사이에 프레임을 더 넣어 초당 약 50장으로 매끄럽게 움직이게 그립니다(GIF·APNG·PNG·MP4·새 탭). 끄면 장면 프레임마다 한 장.</value></data>
   <data name="Anim_FileExportLook" xml:space="preserve"><value>그림</value></data>
-  <data name="Anim_UnitySourceAsk" xml:space="preserve"><value>Unity로 내보낼 때 그림은 원본 파일이 내보낸 스프라이트를 가져다 씁니다. 원본 파일({0})에 Unity 내보내기를 추가(이미 있으면 다시 내보내기)하시겠습니까?
-
-예: 원본 파일마다 레이어 스프라이트(모든 스킨 포함)를 이 폴더로 내보내고 그 내보내기를 원본 파일에 저장합니다.
-아니요: 원본에서 찾은 스프라이트만 쓰고, 나머지는 애니메이션 쪽에 그림을 모아 내보냅니다.</value></data>
+  <data name="Anim_UnitySourceIntro" xml:space="preserve"><value>Unity로 내보낼 때 그림은 원본 파일이 내보낸 스프라이트를 가리킵니다. 원본에서 아직 찾지 못한 그림이 있습니다. 원본 파일에 내보낼지, 애니메이션 쪽에 모을지 고르세요.</value></data>
+  <data name="Anim_UnitySourceExportGroup" xml:space="preserve"><value>원본에 내보내기를 고르면</value></data>
+  <data name="Anim_UnitySourceGatherGroup" xml:space="preserve"><value>여기에 모으기를 고르면</value></data>
+  <data name="Anim_UnitySourceReusedGroup" xml:space="preserve"><value>원본 그대로 쓰는 파일</value></data>
+  <data name="Anim_UnitySourceExport" xml:space="preserve"><value>원본에 내보내기</value></data>
+  <data name="Anim_UnitySourceGather" xml:space="preserve"><value>여기에 모으기</value></data>
+  <data name="Anim_UnitySourceRefresh" xml:space="preserve"><value>다시 내보냄</value></data>
+  <data name="Anim_UnitySourceRefreshText" xml:space="preserve"><value>{0} — 지금 원본 그림으로 같은 파일에 다시 씁니다.</value></data>
+  <data name="Anim_UnitySourceConvert" xml:space="preserve"><value>Unity로 바꿈</value></data>
+  <data name="Anim_UnitySourceConvertText" xml:space="preserve"><value>{0} — 그림 파일은 그대로 두고, 이 내보내기의 엔진을 Unity로 바꿔 옆에 .meta를 씁니다(Unity가 붙인 guid는 그대로).</value></data>
+  <data name="Anim_UnitySourceWiden" xml:space="preserve"><value>레이어·스킨 더함</value></data>
+  <data name="Anim_UnitySourceWidenText" xml:space="preserve"><value>{0} — 이 레이어 아틀라스에 빠진 레이어·스킨을 모두 넣어 다시 씁니다.</value></data>
+  <data name="Anim_UnitySourceCreate" xml:space="preserve"><value>새로 만듦</value></data>
+  <data name="Anim_UnitySourceCreateText" xml:space="preserve"><value>{0} — 쓸 수 있는 내보내기가 없어 레이어 아틀라스를 새로 만들고, 원본의 내보내기 목록에 줄을 더합니다.</value></data>
+  <data name="Anim_UnitySourceDiffers" xml:space="preserve"><value>원본과 다름</value></data>
+  <data name="Anim_UnitySourceDiffersText" xml:space="preserve"><value>{0} — 원본 파일의 그림과 달라서(원본이나 애니메이션에서 고침) 원본에서 찾을 수 없습니다.</value></data>
+  <data name="Anim_UnitySourceSave" xml:space="preserve"><value>원본 파일</value></data>
+  <data name="Anim_UnitySourceSaveFile" xml:space="preserve"><value>바꾼 내보내기를 원본 파일에 저장합니다.</value></data>
+  <data name="Anim_UnitySourceSaveOpen" xml:space="preserve"><value>열려 있는 문서라 고친 상태로 둡니다. 저장은 직접 하세요.</value></data>
+  <data name="Anim_UnitySourceGatherKeep" xml:space="preserve"><value>원본 파일은 바꾸지 않습니다.</value></data>
+  <data name="Anim_UnitySourceAtlas" xml:space="preserve"><value>애니메이션 쪽 그림</value></data>
+  <data name="Anim_UnitySourceAtlasNone" xml:space="preserve"><value>{0} 파일은 만들지 않습니다.</value></data>
+  <data name="Anim_UnitySourceAtlasSome" xml:space="preserve"><value>{0}에 모읍니다: {1}</value></data>
   <data name="Anim_Rename" xml:space="preserve"><value>이름 바꾸기</value></data>
   <data name="Anim_Unparent" xml:space="preserve"><value>부모에서 빼기</value></data>
   <data name="Anim_Visible" xml:space="preserve"><value>보이기</value></data>

@@ -2,6 +2,21 @@
 
 File ini adalah terjemahan dari CHANGELOG.md (teks asli berbahasa Inggris) yang menggunakan judul versi yang sama.
 
+## v1.14.168 (2026-12-07)
+
+### Ekspor Unity memakai ulang yang sudah diekspor file sumber
+- Mengekspor animasi ke Unity tidak lagi mengemas salinan kedua dari gambar yang sudah diekspor file .chickxel sumber: atlas layer PNG tanpa mesin juga dipakai (diubah ke Unity di tempat, guid dari Unity tetap), begitu pula PNG biasa dari dokumen dengan satu layer dan satu skin.
+- Memindahkan pivot di animasi tidak lagi membuat salinan: objek tetap memakai sprite sumber dan SpriteRenderer-nya dipasang pada anak Sprite yang digeser sebesar selisihnya.
+- Jika ada yang kurang, sebuah jendela menunjukkan apa yang dilakukan pada tiap file sumber (ekspor ulang, ubah ke Unity, tambah layer dan skin, atau buat baru hanya bila tidak ada yang bisa dipakai) dan objek mana yang masuk ke atlas animasi sendiri, dengan Export to sources disorot.
+
+### Nama file Korea di macOS
+- File yang disimpan dan diekspor Chickxel di macOS kini memakai nama Korea tergabung, sehingga Unity dan alat lain tidak lagi menampilkan hurufnya terpisah.
+- Menyimpan ulang file lama juga memperbaiki nama dan .meta-nya.
+
+### Nama animasi dan baris ekspor
+- Animasi baru diberi nama dokumen sumbernya, bukan "Layer 1", di jendela simpan maupun nama ekspor; baris ekspor yang masih memakai nama bawaan mengikuti nama file saat disimpan.
+- Baris baru di daftar ekspor Gambar dan Animasi dimulai dengan "buat juga saat menyimpan" aktif.
+
 ## v1.14.167 (2026-12-07)
 
 ### Ekspor Unity memakai sprite dari file sumber

@@ -563,13 +563,29 @@ UiStrings.Anim_PreviewScaleTip,"倍率：クリックで合わせる → 1× →
 UiStrings.Anim_ExportInBetween,キーの間もつなげて描く,"Draw between keys"
 UiStrings.Anim_ExportInBetweenTip,"ステージの「なめらか」再生のように、シーンのフレームの間にフレームを足して毎秒約 50 枚でなめらかに動くように描きます（GIF・APNG・PNG・MP4・新しいタブ）。オフ：シーンのフレームごとに 1 枚。","Like Smooth playback on the stage, adds frames between scene frames so the result moves smoothly at about 50 frames per second (GIF, APNG, PNG, MP4, new tab). Off: one picture per scene frame."
 UiStrings.Anim_FileExportLook,絵,Picture
-UiStrings.Anim_UnitySourceAsk,"Unity に書き出すとき、絵は元のファイルが書き出したスプライトを使います。元のファイル（{0}）に Unity 書き出しを追加しますか（すでにあれば書き出し直し）？
-
-はい：元のファイルごとにレイヤーのスプライト（すべてのスキン）をこのフォルダーに書き出し、その書き出しを元のファイルに保存します。
-いいえ：元のファイルで見つかったスプライトだけを使い、残りはアニメーション側のアトラスにまとめて書き出します。","When exporting to Unity, the pictures come from the sprites the source files export. Add a Unity export to the source files ({0}) (or export again if they already have one)?
-
-Yes: each source file exports its layer sprites (all skins included) to this folder, and the export is saved in the source file.
-No: only sprites found in the sources are used; the rest are gathered into the animation's own atlas."
+UiStrings.Anim_UnitySourceIntro,Unity に書き出すとき、絵は元のファイルが書き出したスプライトを指します。元のファイルでまだ見つからない絵があります。元のファイルに書き出すか、アニメーション側にまとめるかを選んでください。,"When exporting to Unity, the pictures point at the sprites the source files export. Some pictures are not found in the sources yet. Choose whether to export them from the source files or gather them on the animation's side."
+UiStrings.Anim_UnitySourceExportGroup,「元のファイルに書き出す」を選ぶと,If you choose Export to sources
+UiStrings.Anim_UnitySourceGatherGroup,「ここにまとめる」を選ぶと,If you choose Gather here
+UiStrings.Anim_UnitySourceReusedGroup,そのまま使う元のファイル,Source files used as they are
+UiStrings.Anim_UnitySourceExport,元のファイルに書き出す,Export to sources
+UiStrings.Anim_UnitySourceGather,ここにまとめる,Gather here
+UiStrings.Anim_UnitySourceRefresh,書き出し直し,Export again
+UiStrings.Anim_UnitySourceRefreshText,{0} — 今の元の絵で同じファイルに書き直します。,"{0} — written again from the current source picture, same file."
+UiStrings.Anim_UnitySourceConvert,Unity に切り替え,Switch to Unity
+UiStrings.Anim_UnitySourceConvertText,{0} — 画像ファイルはそのままで、この書き出しのエンジンを Unity にして横に .meta を書きます（Unity が付けた guid はそのまま）。,{0} — the image file stays; this export's engine becomes Unity and a .meta is written next to it (the guid Unity gave it is kept).
+UiStrings.Anim_UnitySourceWiden,レイヤー・スキンを追加,Add layers and skins
+UiStrings.Anim_UnitySourceWidenText,{0} — このレイヤーアトラスに入っていないレイヤー・スキンをすべて入れて書き直します。,"{0} — every layer and skin this layer atlas left out is added, and it is written again."
+UiStrings.Anim_UnitySourceCreate,新規作成,Create
+UiStrings.Anim_UnitySourceCreateText,{0} — 使える書き出しがないため、レイヤーアトラスを新しく作り、元のファイルの書き出しリストに行を追加します。,"{0} — there is no export to use, so a new layer atlas is made and a line is added to the source's export list."
+UiStrings.Anim_UnitySourceDiffers,元と異なる,Differs from source
+UiStrings.Anim_UnitySourceDiffersText,{0} — 元のファイルの絵と違うため（元かアニメーションで編集）、元のファイルでは見つかりません。,"{0} — the picture differs from the source file (the source or the animation was edited), so it cannot be found there."
+UiStrings.Anim_UnitySourceSave,元のファイル,Source file
+UiStrings.Anim_UnitySourceSaveFile,変更した書き出しを元のファイルに保存します。,The changed export is saved in the source file.
+UiStrings.Anim_UnitySourceSaveOpen,開いている書類なので変更したままにします。保存はご自身でどうぞ。,"The document is open, so it is left modified. Save it yourself."
+UiStrings.Anim_UnitySourceGatherKeep,元のファイルは変更しません。,The source files are not changed.
+UiStrings.Anim_UnitySourceAtlas,アニメーション側の絵,Animation's atlas
+UiStrings.Anim_UnitySourceAtlasNone,{0} は作りません。,{0} is not created.
+UiStrings.Anim_UnitySourceAtlasSome,{0} にまとめます：{1},Gathered into {0}: {1}
 UiStrings.Anim_Rename,名前の変更,Rename
 UiStrings.Anim_Save,保存…,Save…
 UiStrings.Anim_SaveAs,名前を付けて保存…,Save as…

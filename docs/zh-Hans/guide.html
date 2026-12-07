@@ -4670,7 +4670,7 @@
 <p>列表中每一行对应此项目导出的一项内容。第一行是项目的精灵表；你可以添加更多相同格式、但名称或文件夹不同的行（例如每个<a class="term" href="#screen-tags">标签</a>一个 GIF）。</p>
 <ul class="marks">
 <li>① <strong>导出列表</strong>：点击某行，可在中间栏和右侧栏中显示该行。每行显示其文件名和类型。</li>
-<li>② <strong>添加</strong>：将所选行复制到列表末尾，并在名称后加上 <code>_2</code>、<code>_3</code>…（④ 为关闭）。可在 ⑥ 中更改其格式。</li>
+<li>② <strong>添加</strong>：将所选行复制到列表末尾，并在名称后加上 <code>_2</code>、<code>_3</code>…（④ 为开启）。可在 ⑥ 中更改其格式。</li>
 <li>③ <strong>列表<a class="term" href="#screen-effect-recipes">预设</a></strong>：将整个列表以某个名称保存，以便在其他项目中加载。</li>
 <li>④ <strong><a class="term" href="#files-save">保存时导出</a></strong>复选框：开启后，每次保存都会重新生成该行。新项目的精灵表行默认开启此项。</li>
 <li>⑤ 红色<strong>垃圾桶</strong>按钮：移除该行。如果该行已生成文件，会询问是否将其移到<a class="term" href="#screen-file-browser">应用回收站</a>；选择<strong>取消</strong>则保留文件。</li>
@@ -5335,7 +5335,7 @@
 </ul>
 <figure class="shot"><img src="../assets/guide/animation-export-2.png" alt="导出动画窗口：左侧导出列表中有勾选了保存时生成的 wolf.gif — GIF 行（已选中）和 wolf — Unity 行，中间是格式组（GIF、名称 wolf .gif、文件夹、更改位置…、将生成的文件 wolf@attack.gif）和动画组（所有动画 关闭、attack 开启、walk 关闭），其下是图像组（倍率 1、平滑边缘 关闭、在关键帧之间补帧 开启），右侧是狼耳冒险者的播放预览，底部是蓝色的导出按钮和关闭按钮" width="1180" height="672" loading="lazy"><figcaption>④ 导出列表 · ⑤ 格式 · ⑥ 动画 · ⑦ 预览 · ⑧ 导出 · ⑨ <span class="nolink">图像</span></figcaption></figure>
 <ul class="marks">
-<li>④ <strong><span class="nolink">导出列表</span></strong>：此动画要导出的内容（一起保存在动画文件中）。每行前面有勾选框（保存时一并生成）、名称和格式以及垃圾桶（移除）；<strong><span class="nolink">添加</span></strong> 会把所选行以另一个名称复制。同一种格式也可以用不同名称或位置放多行，第一次打开时会生成一个 GIF 行。对列表的修改可以撤销。</li>
+<li>④ <strong><span class="nolink">导出列表</span></strong>：此动画要导出的内容（一起保存在动画文件中）。每行前面有勾选框（保存时一并生成）、名称和格式以及垃圾桶（移除）；<strong><span class="nolink">添加</span></strong> 会把所选行以另一个名称复制。同一种格式也可以用不同名称或位置放多行，第一次打开时会生成一个 GIF 行。对列表的修改可以撤销。新建的行默认勾选前面的勾选框。</li>
 <li>⑤ <strong><span class="nolink">格式</span></strong>：所选行的格式（见下表）、<strong><span class="nolink">名称</span></strong>（文件名的前半部分，初始为动画文件名）、<strong><span class="nolink">文件夹</span></strong>（初始在动画文件旁边，用 <strong><span class="nolink">更改位置…</span></strong> 选择，以动画文件所在文件夹为基准保存），下方显示将要生成的文件名。</li>
 <li>⑥ <strong><span class="nolink">动画</span></strong>：<span class="nolink">所有动画</span>（包括之后添加的），或关闭后只导出勾选的动画。游戏引擎格式总是把所有动画导出为剪辑，因此会隐藏此组。</li>
 <li>⑦ 预览：播放所选行导出的第一个动画，按 ⑨ 的设置绘制。</li>
@@ -5372,14 +5372,26 @@
 </tbody>
 </table></div>
 <p>表中没有的形状所在的区间（弹性和弹跳，Godot 还包括回拉缓入和回弹缓出）会展开为逐帧关键帧，因此动作相同。引擎单位使用场景设置中的 <strong><span class="nolink">每单位像素数</span></strong>。</p>
-<p>导出到 Unity 时，会在添加对象时所用的源 <code>.chickxel</code> 文件为 Unity（<code>.meta</code>）导出的图层图集中，查找图像和轴心相同的精灵，预制体和剪辑会引用这些精灵。如果所有帧都找到了，就不使用动画这边的 <code>{名称}.png</code> 图集，游戏项目中不会出现两份相同的图像。</p>
-<p>如果有找不到的帧（源文件没有 Unity 图层图集导出，或修改源文件后没有重新导出），每次作业会询问一次。</p>
-<ul>
-<li><strong>是</strong>：为每个源文件添加 Unity 图层图集行（仅图层图集、所有皮肤、有皮肤时含 <a class="term" href="#parts-sprite-library">Sprite Library</a>、位置 = 此 Unity 导出文件夹、保存时也生成），或用已有的行导出，并保存源文件。已打开的源文件保持已修改状态，由你自己保存。</li>
-<li><strong>否</strong>：只使用找到的精灵，其余帧放进动画图集。</li>
-<li><strong>取消</strong>：不导出。</li>
+<p>导出到 Unity 时，会在添加对象时所用的源 <code>.chickxel</code> 文件为 Unity（<code>.meta</code>）导出的图像中查找图像相同的精灵，预制体和剪辑会引用这些精灵。查找的是图层图集；只有一个<a class="term" href="#screen-timeline">图层</a>、一个皮肤的文档也会使用直接导出的<a class="term" href="#screen-export">帧表</a>。在动画中移动过轴心的对象也使用该精灵，并把 SpriteRenderer 放在 <code>Sprite</code> 子对象上，按轴心差移动。与导出动画的 Unity 项目不同的项目中的图像不会使用。如果所有帧都找到了，就不使用动画这边的 <code>{名称}.png</code> 图集，游戏项目中不会出现两份相同的图像。</p>
+<p>如果有找不到的图像（源文件没有 Unity 导出，或修改源文件后没有重新导出），每次作业会打开一次窗口，显示对每个源文件要做什么。</p>
+<figure class="shot"><img src="../assets/guide/animation-export-3.png" alt="Unity 源精灵窗口：“导出到源文件”组（wolf.chickxel — 把 wolf_parts.png 改为 Unity，Weapon 与源文件不同，已打开需自行保存 · shield.chickxel — 新建 shield_parts.png，保存到源文件 · 动画这边的图像 wolf.png 放入 Weapon）、“集中到这里”组（源文件不变，wolf.png 放入 Legs、Body、Head、Weapon、Shield）、按原样使用的源文件组（hat.chickxel — hat_parts.png），底部是蓝色的“导出到源文件”以及“集中到这里”和取消按钮" width="760" height="632" loading="lazy"><figcaption>⑩ <strong><span class="nolink">导出到源文件</span></strong> · ⑪ <strong><span class="nolink">集中到这里</span></strong> · ⑫ <span class="nolink">按原样使用的源文件</span> · ⑬ <strong><span class="nolink">导出到源文件</span></strong></figcaption></figure>
+<ul class="marks">
+<li>⑩ 选择 <strong><span class="nolink">导出到源文件</span></strong> 时对每个源文件要做的事，按行显示（见下表）。只有在没有可用导出时才新建文件；与源文件图像不同而找不到的对象，以及因此放进动画这边图像的对象也会列出。</li>
+<li>⑪ 选择 <strong><span class="nolink">集中到这里</span></strong> 时不修改源文件，把源文件中找不到的图像全部放进动画这边的 <code>{名称}.png</code>，并列出会放进去的对象。</li>
+<li>⑫ 所有图像都已找到的源文件，以及直接引用的精灵图像。无论选择哪一项，这些源文件都不会修改。</li>
+<li>⑬ <strong><span class="nolink">导出到源文件</span></strong>：按 ⑩ 修改源文件的导出并导出，保存到源文件（源文件已打开时保持修改状态，请自行保存），然后引用这些精灵。这是推荐的选择，所以是蓝色按钮。<strong><span class="nolink">集中到这里</span></strong> 按 ⑪ 处理，<strong>取消</strong>则不导出。</li>
 </ul>
-<p>图层图集不包含树外的普通<a class="term" href="#screen-timeline">图层</a>，因此从这类图层添加的对象总是放进动画图集。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>操作</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td>重新导出</td><td>把已经为 Unity 导出的图像用当前源图像重写到同一个文件。</td></tr>
+<tr><td>改为 Unity</td><td>把引擎为“无”的 PNG 导出（图层图集，或只有一个图层、一个皮肤的文档的帧表）改为 Unity。图像文件保持不变，在旁边写入 <code>.meta</code>，保留 Unity 分配的 guid。</td></tr>
+<tr><td>加入图层和皮肤</td><td>把图层图集未选中而漏掉的图层和皮肤全部加入后重写。</td></tr>
+<tr><td>新建</td><td>仅在没有可用导出时，在此 Unity 导出文件夹中新建图层图集 <code>{文档名}_parts.png</code>（所有皮肤，有皮肤时还有 <a class="term" href="#parts-sprite-library">Sprite Library</a>），并在源文件的导出列表中添加一行（保存时也生成）。</td></tr>
+<tr><td>与源文件不同</td><td>图像与源文件不同（源文件或动画被修改过），即使导出源文件也找不到的对象。无论选择哪一项，都会放进动画这边的图像。</td></tr>
+</tbody>
+</table></div>
+<p>图层图集不包含树外的普通图层，因此从这类图层添加的对象总是放进动画图集。</p>
 <h4>渲染为图像</h4>
 <ul class="marks">
 <li>③ <strong><span class="nolink">渲染为图像</span></strong>：把所选动画的所有帧绘制成图像（有多个动画时，新<a class="term" href="#screen-tags">标签</a>页名称中会带上动画名称）。框中会显示帧数和 FPS。</li>

@@ -25,9 +25,10 @@ public static class AnimFileExport
         _ => "",
     };
 
-    /// <summary>애니메이션마다 파일 이름(확장자 없이 — 목록 차례, 이름이 겹치면 숫자).</summary>
+    /// <summary>애니메이션마다 파일 이름(확장자 없이 — 목록 차례, 이름이 겹치면 숫자, NFC — <see cref="FileNames.Stem"/>).</summary>
     public static IReadOnlyList<string> OutputNames(AnimScene scene, string baseName)
     {
+        baseName = baseName.Normalize();
         if (scene.Actions.Count <= 1) return [baseName];
         var used = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         return [.. scene.Actions.Select((a, i) => ProjectExport.Unique(used,

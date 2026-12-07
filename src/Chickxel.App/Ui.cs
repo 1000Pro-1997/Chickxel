@@ -600,7 +600,8 @@ public static class Ui
             SuggestedStartLocation = Folder(sp, initialDir),
             ShowOverwritePrompt = true,
         }));
-        var path = file?.TryGetLocalPath();
+        // macOS는 NFD(한글 자모가 풀린 이름)로 주므로 새 파일 이름은 NFC로 — Unity 등에서 글자가 흩어져 보이지 않게
+        var path = file?.TryGetLocalPath() is { } local ? Chickxel.Core.IO.FileNames.Nfc(local) : null;
         if (path is not null && Path.GetExtension(path).Length == 0 && defaultExtension.Length > 0)
             path += "." + defaultExtension.TrimStart('.');
         return path;

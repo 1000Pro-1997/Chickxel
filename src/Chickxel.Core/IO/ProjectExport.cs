@@ -116,8 +116,8 @@ public static partial class ProjectExport
     public static string GetExportImagePath(ExportSettings export, string projectPath)
     {
         var name = string.IsNullOrWhiteSpace(export.FileName)
-            ? Path.GetFileNameWithoutExtension(projectPath)
-            : export.FileName.Trim();
+            ? FileNames.Stem(projectPath)
+            : export.FileName.Trim().Normalize();
         return Path.Combine(GetExportFolder(export, projectPath), name + export.ImageFormat.Extension());
     }
 
@@ -130,7 +130,7 @@ public static partial class ProjectExport
     {
         var name = string.IsNullOrWhiteSpace(export.PartsFileName)
             ? Path.GetFileNameWithoutExtension(GetExportImagePath(export, projectPath)) + "_parts"
-            : export.PartsFileName.Trim();
+            : export.PartsFileName.Trim().Normalize();
         return Path.Combine(GetExportFolder(export, projectPath), name + export.ImageFormat.Extension());
     }
 
@@ -1169,7 +1169,8 @@ public static partial class ProjectExport
         }
         foreach (var old in project.ExportedFiles ?? [])
         {
-            var full = Path.GetFullPath(old);
+            // 예전 기록은 NFD 이름일 수 있음(macOS) — 결과 이름은 이제 NFC라 같은 파일을 옛 결과로 지우지 않게 맞춤
+            var full = FileNames.Nfc(Path.GetFullPath(old));
             Add(full);
             if (!keep.Contains(full))
                 foreach (var companion in DocumentIO.GetCompanionPaths(full)) Add(companion);
@@ -1248,6 +1249,7 @@ public static partial class ProjectExport
             var written = AnimationExportWriter.Export(project, a, plan.ProjectPath);
             if (written.Count > 0) animations.Add(new ExportResult(written[0], false, written.Count));
         }
+        FileNames.FixStored(plan.Record); // 내용이 같아 다시 쓰지 않은 결과·.meta가 옛 NFD 이름이면 NFC로
         return result with { AnimationOutputs = animations };
     }
 
