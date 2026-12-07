@@ -66,6 +66,7 @@
 
 - 사용자는 Windows와 macOS 두 기기에서 번갈아 작업합니다. 작업을 시작할 때 `git pull --rebase --autostash origin main`으로 다른 기기에서 올린 커밋을 먼저 받습니다.
 - 푸시하기 전에도 같은 명령으로 받은 뒤 푸시합니다. 받기가 실패하면(충돌 등) 푸시하지 말고 멈춰서 알립니다.
+- 기기마다 한 번 `git config core.hooksPath .githooks`로 푸시 전 검사(`.githooks/pre-push`: `build-docs.py --check`·`check-changelogs.py`)를 켭니다. 검사가 실패하면 고쳐서 커밋한 뒤 푸시하고, `--no-verify`로 건너뛰지 않습니다.
 - 경로는 `Path.Combine`·`/`로 만들고 `\`를 코드에 박지 않습니다. 파일 이름은 대소문자만 다른 이름을 만들지 않습니다(CI의 Linux는 대소문자를 가림).
 - 줄 끝은 `.gitattributes`(`* text=auto`)가 맞추므로 손으로 바꾸지 않습니다. 셸 스크립트는 LF이고, 새 스크립트는 `git update-index --chmod=+x`로 실행 권한을 줍니다(Windows는 권한을 기록하지 않음).
 - GitHub Actions의 macOS 작업이 러너를 받지 못해 취소되면 `rerun unacquired jobs` 워크플로가 자동으로 다시 돌립니다(세 번째 시도까지). 코드 문제가 아니므로 고치지 않습니다.

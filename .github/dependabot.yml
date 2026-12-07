@@ -10,6 +10,11 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    # 메이저 버전(Avalonia 11→12, SkiaSharp 2→4, .NET 10→11 패키지 등)은 API가 바뀌어 빌드·테스트가 깨지므로 PR을 만들지 않는다.
+    # 올릴 때는 따로 작업으로 코드를 함께 고친다.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       avalonia:
         patterns: ["Avalonia*"]

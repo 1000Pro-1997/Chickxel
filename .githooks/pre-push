@@ -1,0 +1,27 @@
+#!/bin/sh
+# 푸시하기 전에 CI의 generated 작업이 하는 검사 가운데 빠른 것(몇 초)을 먼저 돌려, 실패할 푸시를 막는다.
+# - 홈페이지·앱 도움말이 원본(docs/i18n·앱 문구)으로 만든 그대로인지, 가이드가 없는 앱 문구 키를 쓰지 않는지
+# - 맨 위 버전 절이 업데이트 내역 14개 언어에 다 있는지
+# 켜기(기기마다 한 번): git config core.hooksPath .githooks
+# 급할 때 건너뛰기: git push --no-verify
+set -e
+cd "$(git rev-parse --show-toplevel)"
+
+py=
+for p in python3 python; do
+  if "$p" -c "" >/dev/null 2>&1; then py=$p; break; fi
+done
+if [ -z "$py" ]; then
+  echo "pre-push: Python을 찾지 못해 문서 검사를 건너뜁니다." >&2
+  exit 0
+fi
+
+if ! "$py" tools/build-docs.py --check; then
+  echo "pre-push: 홈페이지·도움말 검사가 실패했습니다. python tools/build-docs.py를 돌려 결과를 커밋한 뒤 다시 푸시하세요." >&2
+  echo "          (가이드가 새 앱 문구 키를 쓰면 그 키를 더한 앱 문구도 같이 커밋해야 합니다.)" >&2
+  exit 1
+fi
+if ! "$py" tools/check-changelogs.py; then
+  echo "pre-push: 업데이트 내역 검사가 실패했습니다." >&2
+  exit 1
+fi
