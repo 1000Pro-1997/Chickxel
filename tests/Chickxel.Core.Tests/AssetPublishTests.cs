@@ -1,5 +1,6 @@
 using Chickxel.Core.Assets;
 using Chickxel.Core.IO;
+using Chickxel.Core.Model;
 using Chickxel.Core.Scripting;
 
 namespace Chickxel.Core.Tests;
@@ -373,6 +374,45 @@ public class AssetPublishTests
         var customPackage = Read(withCustom.Package!);
         Assert.Equal(custom, customPackage.Files[Assert.Single(customPackage.Manifest.Assets).Preview!]);
         Assert.DoesNotContain(customPackage.Files.Keys, path => path.EndsWith(".original.png", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void BlankListPreview_IsAnError_UntilOneFrameShowsSomething()
+    {
+        using var dir = new TempDir();
+        var store = PersonalStore(dir);
+        static byte[] Png(params PixelImage[] frames)
+        {
+            using var buffer = new MemoryStream();
+            if (frames.Length == 1) PngIO.Save(frames[0], buffer);
+            else PngIO.SaveAnimated([.. frames.Select(f => new PngFrame(f, 100))], buffer);
+            return buffer.ToArray();
+        }
+        var empty = new PixelImage(8, 8);
+        var white = new PixelImage(8, 8);
+        white.Clear(Color32.White);
+        var dot = new PixelImage(8, 8);
+        dot[3, 4] = Color32.Black;
+
+        foreach (var blank in new[] { Png(empty), Png(white), Png(empty, white) })
+        {
+            var result = Check(Request(store) with { CustomPreview = blank });
+            Assert.False(result.Ok);
+            Assert.Contains(result.Issues, issue => issue.Code == PublishIssueCode.BlankPreview);
+        }
+        // 움직이는 미리보기는 한 프레임만 보여도 된다(나타나기 효과처럼 처음이 빈 것).
+        foreach (var shown in new[] { Png(dot), Png(empty, dot) })
+            Assert.DoesNotContain(Check(Request(store) with { CustomPreview = shown }).Issues, issue => issue.Code == PublishIssueCode.BlankPreview);
+    }
+
+    [Fact]
+    public void IsBlank_IgnoresTheColorOfTransparentPixels()
+    {
+        var image = new PixelImage(4, 4);
+        image[1, 1] = new Color32(255, 0, 0, 0);
+        Assert.True(image.IsBlank());
+        image[2, 2] = new Color32(255, 0, 0, 1);
+        Assert.False(image.IsBlank());
     }
 
     // ───────────── 태그·패키지 ID ─────────────

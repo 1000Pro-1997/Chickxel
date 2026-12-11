@@ -1690,6 +1690,7 @@ UiStrings.Gallery_Menu,Galeriye Yükle…,Upload to Gallery…
 UiStrings.Gallery_MoveDown,Aşağı taşı (daha sonra gösterilir),Move down (shown later)
 UiStrings.Gallery_MoveUp,Yukarı taşı (daha önce gösterilir),Move up (shown earlier)
 UiStrings.Gallery_NoFrames,Yüklenecek kare yok. Aralığı yeniden seçin.,There are no frames to upload. Choose the range again.
+UiStrings.Gallery_Blank,Resim boş (tüm pikseller saydam ya da tek renk). Yüklemeden önce bir şey çizin.,The picture is empty (every pixel is transparent or one color). Draw something before uploading.
 UiStrings.Gallery_OpenGallery,Galeriyi Görüntüle,View Gallery
 UiStrings.Gallery_OpenGalleryTip,chickxel.com galerisini tarayıcınızda açar.,Opens the chickxel.com gallery in your browser.
 UiStrings.Gallery_Options,Tüm resimler,All pictures
@@ -7128,6 +7129,7 @@ DomainStrings.Publish_LayerReferenceTag,Diğer katmanları okuyan efektlerde lay
 DomainStrings.Publish_LayerReferenceTagFull,"Diğer katmanları okuyan efektler layer-reference etiketine ihtiyaç duyar, ancak zaten 8 etiket var. Bir etiketi kaldırın.","Effects that read other layers need the layer-reference tag, but there are already 8 tags. Remove a tag."
 DomainStrings.Publish_Name,1–100 karakterlik bir paket adı girin.,Enter a package name of 1–100 characters.
 DomainStrings.Publish_NoTags,Etiket olmadan paket Mağaza'da zor bulunur.,Without tags the package is hard to find in the Store.
+DomainStrings.Publish_BlankPreview,Liste önizlemesi boş (tüm pikseller saydam ya da tek renk). Efekti gösteren bir resim kullanın.,The list preview is empty (every pixel is transparent or one color). Use a picture that shows the effect.
 DomainStrings.Publish_PackageId,"Paket kimliği ""author-id.name"" biçiminde olmalıdır (küçük harf, rakam ve tirelerden oluşan, noktayla ayrılmış iki veya daha fazla bölüm, en fazla 100 karakter).","The package ID must look like ""author-id.name"" (two or more dot-separated parts of lowercase letters, digits and hyphens, up to 100 characters)."
 DomainStrings.Publish_PivotMoveTag,Çizimi ne kadar taşıdığını bildiren (pivotu taşıyan) efektlerde pivot-move etiketi olmalıdır.,Effects that report how far they move the drawing (move the pivot) must have the pivot-move tag.
 DomainStrings.Publish_PivotMoveTagFull,"Pivotu taşıyan efektler pivot-move etiketine ihtiyaç duyar, ancak bu 8'den fazla etiket demek olur. Bir etiketi kaldırın.","Effects that move the pivot need the pivot-move tag, but that would make more than 8 tags. Remove a tag."

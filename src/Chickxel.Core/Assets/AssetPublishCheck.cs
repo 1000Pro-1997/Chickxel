@@ -3,6 +3,7 @@ using System.Security.Cryptography;
 using System.Text;
 using Chickxel.Core.IO;
 using Chickxel.Core.Localization;
+using Chickxel.Core.Model;
 
 namespace Chickxel.Core.Assets;
 
@@ -47,6 +48,8 @@ public enum PublishIssueCode
     Model3DTag,
     /// <summary>3D 전용 기능을 쓰는 스크립트인데 꼭 달 태그를 모두 더하면 태그가 <see cref="RemoteCatalogFormat.MaxTags"/>개를 넘음.</summary>
     Model3DTagFull,
+    /// <summary>목록 미리보기(에셋 미리보기나 직접 고른 PNG)가 빈 그림(<see cref="PixelImage.IsBlank"/> — 움직이면 모든 프레임)임.</summary>
+    BlankPreview,
 }
 
 /// <summary>
@@ -320,6 +323,9 @@ public static class AssetPublishCheck
             if (missPivot) Error(++count > RemoteCatalogFormat.MaxTags ? PublishIssueCode.PivotMoveTagFull : PublishIssueCode.PivotMoveTag);
             if (miss3D) Error(++count > RemoteCatalogFormat.MaxTags ? PublishIssueCode.Model3DTagFull : PublishIssueCode.Model3DTag);
         }
+        // 직접 고른 PNG는 효과 없는 원본·장면 레이어를 숨긴 그림과 짝이 맞지 않으므로 그것들 없이 넣는다(서버는 첫 에셋의 미리보기를 목록 미리보기로 씀).
+        var preview = request.CustomPreview is { Length: > 0 } custom ? new PackagePreview(custom, null) : request.Asset.Preview;
+        if (preview is not null && IsBlankPng(preview.Png)) Error(PublishIssueCode.BlankPreview);
         if (issues.Any(issue => issue.IsError)) return new PublishResult(issues, null, null);
 
         var translations = new Dictionary<string, AssetTranslation>(StringComparer.OrdinalIgnoreCase);
@@ -336,8 +342,6 @@ public static class AssetPublishCheck
             License = License,
             MinAppVersion = request.MinAppVersion,
         });
-        // 직접 고른 PNG는 효과 없는 원본·장면 레이어를 숨긴 그림과 짝이 맞지 않으므로 그것들 없이 넣는다(서버는 첫 에셋의 미리보기를 목록 미리보기로 씀).
-        var preview = request.CustomPreview is { Length: > 0 } custom ? new PackagePreview(custom, null) : request.Asset.Preview;
         builder.Add(request.Asset.Kind, request.Asset.Data, preview, segment: request.AssetSegment);
         builder.AddDocument(LicenseFileName, LicenseText);
         byte[] bytes;
@@ -371,5 +375,19 @@ public static class AssetPublishCheck
         if (catalog.FirstOrDefault(entry => entry.Id != manifest.Id && string.Equals(entry.Name.Trim(), manifest.Name, StringComparison.OrdinalIgnoreCase)) is { } same)
             issues.Add(PublishIssue.Catalog(new CatalogBuildIssue(CatalogBuildIssueCode.Duplicate, where, same.Id)));
         return new PublishResult(issues, bytes, manifest) { Tags = request.Tags };
+    }
+
+    /// <summary>PNG(움직이는 PNG면 모든 프레임)가 빈 그림인지(<see cref="PixelImage.IsBlank"/>). 읽지 못하면 false — 형식은 패키지 검사가 본다.</summary>
+    public static bool IsBlankPng(byte[] png)
+    {
+        try
+        {
+            if (ApngReader.Read(new MemoryStream(png, writable: false)) is { } animation) return animation.Images.All(image => image.IsBlank());
+            return PngIO.Load(new MemoryStream(png, writable: false)).IsBlank();
+        }
+        catch (InvalidDataException)
+        {
+            return false;
+        }
     }
 }

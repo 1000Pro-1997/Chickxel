@@ -190,6 +190,25 @@ public sealed class PixelImage
         return (x, y);
     }
 
+    /// <summary>
+    /// 빈 그림인지: 모든 픽셀이 투명이거나(투명 픽셀의 RGB는 보지 않음) 모두 같은 색 — 새 캔버스를 그대로 둔 그림. 갤러리·효과 게시가 거른다.
+    /// </summary>
+    public bool IsBlank()
+    {
+        var px = Pixels;
+        if (px.Length == 0) return true;
+        var first = px[0];
+        if (first.A == 0)
+        {
+            foreach (var p in px)
+                if (p.A != 0) return false;
+            return true;
+        }
+        foreach (var p in px)
+            if (p.Argb != first.Argb) return false;
+        return true;
+    }
+
     /// <summary>영역 안 픽셀이 모두 투명이면 true(이미지 밖은 투명 취급).</summary>
     public bool IsRegionEmpty(Rectangle rect)
     {

@@ -1713,6 +1713,7 @@ UiStrings.Gallery_Menu,Subir a la galería…,Upload to Gallery…
 UiStrings.Gallery_MoveDown,Bajar (se muestra después),Move down (shown later)
 UiStrings.Gallery_MoveUp,Subir (se muestra antes),Move up (shown earlier)
 UiStrings.Gallery_NoFrames,No hay fotogramas para subir. Vuelve a elegir el rango.,There are no frames to upload. Choose the range again.
+UiStrings.Gallery_Blank,La imagen está vacía (todos los píxeles son transparentes o de un solo color). Dibuja algo antes de subirla.,The picture is empty (every pixel is transparent or one color). Draw something before uploading.
 UiStrings.Gallery_OpenGallery,Ver galería,View Gallery
 UiStrings.Gallery_OpenGalleryTip,Abre la galería de chickxel.com en el navegador.,Opens the chickxel.com gallery in your browser.
 UiStrings.Gallery_Options,Todas las imágenes,All pictures
@@ -7128,6 +7129,7 @@ DomainStrings.Publish_LayerReferenceTag,Los efectos que leen otras capas deben t
 DomainStrings.Publish_LayerReferenceTagFull,"Los efectos que leen otras capas necesitan la etiqueta layer-reference, pero ya hay 8 etiquetas. Quita una etiqueta.","Effects that read other layers need the layer-reference tag, but there are already 8 tags. Remove a tag."
 DomainStrings.Publish_Name,Escribe un nombre de paquete de 1 a 100 caracteres.,Enter a package name of 1–100 characters.
 DomainStrings.Publish_NoTags,"Sin etiquetas, el paquete es difícil de encontrar en la Tienda.",Without tags the package is hard to find in the Store.
+DomainStrings.Publish_BlankPreview,La vista previa de la lista está vacía (todos los píxeles son transparentes o de un solo color). Usa una imagen que muestre el efecto.,The list preview is empty (every pixel is transparent or one color). Use a picture that shows the effect.
 DomainStrings.Publish_PackageId,"El ID del paquete debe tener la forma ""id-autor.nombre"" (dos o más partes separadas por puntos con letras minúsculas, dígitos y guiones, hasta 100 caracteres).","The package ID must look like ""author-id.name"" (two or more dot-separated parts of lowercase letters, digits and hyphens, up to 100 characters)."
 DomainStrings.Publish_PivotMoveTag,Los efectos que informan cuánto desplazan el dibujo (mueven el pivot) deben tener la etiqueta pivot-move.,Effects that report how far they move the drawing (move the pivot) must have the pivot-move tag.
 DomainStrings.Publish_PivotMoveTagFull,"Los efectos que mueven el pivot necesitan la etiqueta pivot-move, pero así habría más de 8 etiquetas. Quita una etiqueta.","Effects that move the pivot need the pivot-move tag, but that would make more than 8 tags. Remove a tag."

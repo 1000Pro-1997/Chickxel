@@ -1690,6 +1690,7 @@ UiStrings.Gallery_Menu,上傳至圖庫…,Upload to Gallery…
 UiStrings.Gallery_MoveDown,下移（較後顯示）,Move down (shown later)
 UiStrings.Gallery_MoveUp,上移（較前顯示）,Move up (shown earlier)
 UiStrings.Gallery_NoFrames,沒有可上傳的影格。請重新選擇範圍。,There are no frames to upload. Choose the range again.
+UiStrings.Gallery_Blank,圖片是空的（所有像素都是透明的或同一種顏色）。請先畫點什麼再上傳。,The picture is empty (every pixel is transparent or one color). Draw something before uploading.
 UiStrings.Gallery_OpenGallery,檢視圖庫,View Gallery
 UiStrings.Gallery_OpenGalleryTip,在瀏覽器中開啟 chickxel.com 圖庫。,Opens the chickxel.com gallery in your browser.
 UiStrings.Gallery_Options,所有圖片,All pictures
@@ -7128,6 +7129,7 @@ DomainStrings.Publish_LayerReferenceTag,讀取其他圖層的效果必須有 lay
 DomainStrings.Publish_LayerReferenceTagFull,讀取其他圖層的效果需要 layer-reference 標籤，但標籤已有 8 個。請移除一個標籤。,"Effects that read other layers need the layer-reference tag, but there are already 8 tags. Remove a tag."
 DomainStrings.Publish_Name,請輸入 1–100 個字元的套件名稱。,Enter a package name of 1–100 characters.
 DomainStrings.Publish_NoTags,沒有標籤的套件很難在商店中找到。,Without tags the package is hard to find in the Store.
+DomainStrings.Publish_BlankPreview,列表預覽圖是空的（所有像素都是透明的或同一種顏色）。請換成看得出效果的圖片。,The list preview is empty (every pixel is transparent or one color). Use a picture that shows the effect.
 DomainStrings.Publish_PackageId,套件 ID 必須為「作者ID.名稱」格式（以點分隔的兩段以上小寫字母、數字及連字號，最多 100 個字元）。,"The package ID must look like ""author-id.name"" (two or more dot-separated parts of lowercase letters, digits and hyphens, up to 100 characters)."
 DomainStrings.Publish_PivotMoveTag,會回報圖畫移動距離（移動樞紐點）的效果必須有 pivot-move 標籤。,Effects that report how far they move the drawing (move the pivot) must have the pivot-move tag.
 DomainStrings.Publish_PivotMoveTagFull,移動樞紐點的效果需要 pivot-move 標籤，但這樣標籤會超過 8 個。請移除一個標籤。,"Effects that move the pivot need the pivot-move tag, but that would make more than 8 tags. Remove a tag."

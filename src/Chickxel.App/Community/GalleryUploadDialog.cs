@@ -644,7 +644,7 @@ public sealed class GalleryUploadDialog : DialogBase
         byte[]? projectFile;
         try
         {
-            (images, projectFile) = Encode([.. unique.Select(i => _sources[i])]);
+            (images, projectFile) = Encode(unique);
         }
         catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or IOException)
         {
@@ -728,16 +728,18 @@ public sealed class GalleryUploadDialog : DialogBase
     }
 
     /// <summary>
-    /// 올릴 그림 <paramref name="sources"/>를 고른 배율(·GIF 속도)로 파일 바이트로, 공유를 골랐으면 편집용 <c>.chickxel</c> 바이트도 한 번 만든다
+    /// 올릴 줄 <paramref name="items"/>의 그림을 고른 배율(·GIF 속도)로 파일 바이트로, 공유를 골랐으면 편집용 <c>.chickxel</c> 바이트도 한 번 만든다
     /// (작업 스레드, 오래 걸리면 덮개 — 그동안 프로젝트를 아무도 고치지 않으므로 모든 파일이 같은 상태를 담는다). 여러 그림이 쓰는 프레임은 한 번만 합성한다.
-    /// <c>.chickxel</c>이 한도를 넘으면 그림은 만들지 않고 알린다.
+    /// <c>.chickxel</c>이 한도를 넘거나 빈 그림(모든 프레임이 <see cref="PixelImage.IsBlank"/> — 새 캔버스를 그대로 올리려 함)이 있으면 그림은 만들지 않고 알린다.
     /// </summary>
-    private (List<ArtUploadImage> Images, byte[]? Project) Encode(IReadOnlyList<GalleryImageSource> sources)
+    private (List<ArtUploadImage> Images, byte[]? Project) Encode(IReadOnlyList<int> items)
     {
         var project = _project;
         int scale = Scale;
         bool share = ShareProject;
         var timing = _timing.Timing;
+        var sources = items.Select(i => _sources[i]).ToList();
+        bool single = _items.Count == 1;
         return WorkOverlay.Run(this, UiStrings.Gallery_Encoding, progress =>
         {
             byte[]? projectFile = null;
@@ -764,6 +766,11 @@ public sealed class GalleryUploadDialog : DialogBase
                     composed[frame] = ProjectExport.CompositeFrame(project, frame, effects);
                     stage.Step(1);
                 }
+            for (int k = 0; k < sources.Count; k++)
+            {
+                if (!sources[k].Frames.All(f => composed[f].IsBlank())) continue;
+                throw new InvalidOperationException(single ? UiStrings.Gallery_Blank : F(UiStrings.Gallery_ItemProblem, items[k] + 1, UiStrings.Gallery_Blank));
+            }
             var images = new List<ArtUploadImage>(sources.Count);
             foreach (var source in sources)
             {

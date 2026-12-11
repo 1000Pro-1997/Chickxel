@@ -395,6 +395,7 @@
   <data name="Publish_Summary" xml:space="preserve"><value>Enter a short description of 1–200 characters (no line breaks).</value></data>
   <data name="Publish_Tags" xml:space="preserve"><value>Up to 8 tags, each up to 32 lowercase letters, digits and hyphens.</value></data>
   <data name="Publish_NoTags" xml:space="preserve"><value>Without tags the package is hard to find in the Store.</value></data>
+  <data name="Publish_BlankPreview" xml:space="preserve"><value>The list preview is empty (every pixel is transparent or one color). Use a picture that shows the effect.</value></data>
   <data name="Publish_VersionNotNewer" xml:space="preserve"><value>Enter a version higher than {detail}, which is already published. Published versions can't change, so the same or a lower version can't be uploaded.</value></data>
   <data name="Publish_RecipeNotPublishable" xml:space="preserve"><value>Effect presets (several effects saved with their values) can't be published. Only script effects are published as effects.</value></data>
   <data name="Publish_LayerReferenceTag" xml:space="preserve"><value>Effects that read other layers must have the layer-reference tag.</value></data>

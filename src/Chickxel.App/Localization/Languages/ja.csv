@@ -1690,6 +1690,7 @@ UiStrings.Gallery_Menu,ギャラリーにアップロード…,Upload to Gallery
 UiStrings.Gallery_MoveDown,下へ移動（後に表示）,Move down (shown later)
 UiStrings.Gallery_MoveUp,上へ移動（先に表示）,Move up (shown earlier)
 UiStrings.Gallery_NoFrames,アップロードするフレームがありません。範囲を選び直してください。,There are no frames to upload. Choose the range again.
+UiStrings.Gallery_Blank,画像が空です（すべてのピクセルが透明か一色）。何か描いてからアップロードしてください。,The picture is empty (every pixel is transparent or one color). Draw something before uploading.
 UiStrings.Gallery_OpenGallery,ギャラリーを見る,View Gallery
 UiStrings.Gallery_OpenGalleryTip,chickxel.com のギャラリーをブラウザーで開きます。,Opens the chickxel.com gallery in your browser.
 UiStrings.Gallery_Options,すべての画像,All pictures
@@ -7128,6 +7129,7 @@ DomainStrings.Publish_LayerReferenceTag,他のレイヤーを読むエフェク�
 DomainStrings.Publish_LayerReferenceTagFull,他のレイヤーを読むエフェクトには layer-reference タグが必要ですが、タグがすでに8個あります。タグを削除してください。,"Effects that read other layers need the layer-reference tag, but there are already 8 tags. Remove a tag."
 DomainStrings.Publish_Name,パッケージ名を1～100文字で入力してください。,Enter a package name of 1–100 characters.
 DomainStrings.Publish_NoTags,タグがないとストアで見つけにくくなります。,Without tags the package is hard to find in the Store.
+DomainStrings.Publish_BlankPreview,一覧のプレビュー画像が空です（すべてのピクセルが透明か一色）。エフェクトがわかる画像にしてください。,The list preview is empty (every pixel is transparent or one color). Use a picture that shows the effect.
 DomainStrings.Publish_PackageId,パッケージIDは「author-id.name」の形式にしてください（小文字・数字・ハイフンからなる部分をドットで2つ以上区切り、100文字以内）。,"The package ID must look like ""author-id.name"" (two or more dot-separated parts of lowercase letters, digits and hyphens, up to 100 characters)."
 DomainStrings.Publish_PivotMoveTag,描画の移動量を報告する（ピボットを動かす）エフェクトには pivot-move タグが必要です。,Effects that report how far they move the drawing (move the pivot) must have the pivot-move tag.
 DomainStrings.Publish_PivotMoveTagFull,ピボットを動かすエフェクトには pivot-move タグが必要ですが、タグが8個を超えてしまいます。タグを削除してください。,"Effects that move the pivot need the pivot-move tag, but that would make more than 8 tags. Remove a tag."

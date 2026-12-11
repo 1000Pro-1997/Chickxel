@@ -1690,6 +1690,7 @@ UiStrings.Gallery_Menu,Загрузить в галерею…,Upload to Gallery
 UiStrings.Gallery_MoveDown,Вниз (показывать позже),Move down (shown later)
 UiStrings.Gallery_MoveUp,Вверх (показывать раньше),Move up (shown earlier)
 UiStrings.Gallery_NoFrames,Нет кадров для загрузки. Выберите диапазон заново.,There are no frames to upload. Choose the range again.
+UiStrings.Gallery_Blank,Изображение пустое (все пиксели прозрачные или одного цвета). Нарисуйте что-нибудь перед загрузкой.,The picture is empty (every pixel is transparent or one color). Draw something before uploading.
 UiStrings.Gallery_OpenGallery,Открыть галерею,View Gallery
 UiStrings.Gallery_OpenGalleryTip,Открывает галерею chickxel.com в браузере.,Opens the chickxel.com gallery in your browser.
 UiStrings.Gallery_Options,Все изображения,All pictures
@@ -7128,6 +7129,7 @@ DomainStrings.Publish_LayerReferenceTag,"Эффекты, читающие дру
 DomainStrings.Publish_LayerReferenceTagFull,"Эффектам, читающим другие слои, нужен тег layer-reference, но тегов уже 8. Удалите тег.","Effects that read other layers need the layer-reference tag, but there are already 8 tags. Remove a tag."
 DomainStrings.Publish_Name,Введите имя пакета (1–100 символов).,Enter a package name of 1–100 characters.
 DomainStrings.Publish_NoTags,Без тегов пакет трудно найти в магазине.,Without tags the package is hard to find in the Store.
+DomainStrings.Publish_BlankPreview,"Превью в списке пустое (все пиксели прозрачные или одного цвета). Выберите изображение, на котором виден эффект.",The list preview is empty (every pixel is transparent or one color). Use a picture that shows the effect.
 DomainStrings.Publish_PackageId,"ID пакета должен иметь вид ""id-автора.имя"" (две или более частей через точку из строчных букв, цифр и дефисов, до 100 символов).","The package ID must look like ""author-id.name"" (two or more dot-separated parts of lowercase letters, digits and hyphens, up to 100 characters)."
 DomainStrings.Publish_PivotMoveTag,"Эффекты, сообщающие, насколько они сдвигают рисунок (сдвигают пивот), должны иметь тег pivot-move.",Effects that report how far they move the drawing (move the pivot) must have the pivot-move tag.
 DomainStrings.Publish_PivotMoveTagFull,"Эффектам, сдвигающим пивот, нужен тег pivot-move, но тогда тегов станет больше 8. Удалите тег.","Effects that move the pivot need the pivot-move tag, but that would make more than 8 tags. Remove a tag."

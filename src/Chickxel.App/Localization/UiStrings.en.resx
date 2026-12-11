@@ -3620,6 +3620,7 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="Gallery_RangeSelected" xml:space="preserve"><value>Frames selected in the timeline ({0})</value></data>
   <data name="Gallery_RangeTip" xml:space="preserve"><value>Upload only part of the animation as the GIF. A tag plays in its own direction (reverse, ping-pong); a frame range counts from 1 and plays backwards when the start is greater than the end. Select two or more frames in the timeline before opening this window to upload just those frames.</value></data>
   <data name="Gallery_NoFrames" xml:space="preserve"><value>There are no frames to upload. Choose the range again.</value></data>
+  <data name="Gallery_Blank" xml:space="preserve"><value>The picture is empty (every pixel is transparent or one color). Draw something before uploading.</value></data>
   <data name="Gallery_OpenGallery" xml:space="preserve"><value>View Gallery</value></data>
   <data name="Gallery_OpenGalleryTip" xml:space="preserve"><value>Opens the chickxel.com gallery in your browser.</value></data>
   <data name="Gallery_XpGained" xml:space="preserve"><value>+{0} XP · Lv {1}</value></data>

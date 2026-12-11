@@ -1690,6 +1690,7 @@ UiStrings.Gallery_Menu,上传到图库…,Upload to Gallery…
 UiStrings.Gallery_MoveDown,下移（靠后显示）,Move down (shown later)
 UiStrings.Gallery_MoveUp,上移（靠前显示）,Move up (shown earlier)
 UiStrings.Gallery_NoFrames,没有可上传的帧。请重新选择范围。,There are no frames to upload. Choose the range again.
+UiStrings.Gallery_Blank,图片是空的（所有像素都是透明的或同一种颜色）。请先画点什么再上传。,The picture is empty (every pixel is transparent or one color). Draw something before uploading.
 UiStrings.Gallery_OpenGallery,查看图库,View Gallery
 UiStrings.Gallery_OpenGalleryTip,在浏览器中打开 chickxel.com 图库。,Opens the chickxel.com gallery in your browser.
 UiStrings.Gallery_Options,所有图片,All pictures
@@ -7128,6 +7129,7 @@ DomainStrings.Publish_LayerReferenceTag,读取其他图层的效果必须带有 
 DomainStrings.Publish_LayerReferenceTagFull,读取其他图层的效果需要 layer-reference 标签，但已有 8 个标签。请删除一个标签。,"Effects that read other layers need the layer-reference tag, but there are already 8 tags. Remove a tag."
 DomainStrings.Publish_Name,请输入 1–100 个字符的包名称。,Enter a package name of 1–100 characters.
 DomainStrings.Publish_NoTags,没有标签的包在商店中很难被找到。,Without tags the package is hard to find in the Store.
+DomainStrings.Publish_BlankPreview,列表预览图是空的（所有像素都是透明的或同一种颜色）。请换成能看出效果的图片。,The list preview is empty (every pixel is transparent or one color). Use a picture that shows the effect.
 DomainStrings.Publish_PackageId,包 ID 必须形如“author-id.name”（由点分隔的两段或以上，每段为小写字母、数字和连字符，最多 100 个字符）。,"The package ID must look like ""author-id.name"" (two or more dot-separated parts of lowercase letters, digits and hyphens, up to 100 characters)."
 DomainStrings.Publish_PivotMoveTag,报告绘图移动距离（移动枢轴）的效果必须带有 pivot-move 标签。,Effects that report how far they move the drawing (move the pivot) must have the pivot-move tag.
 DomainStrings.Publish_PivotMoveTagFull,移动枢轴的效果需要 pivot-move 标签，但这样标签会超过 8 个。请删除一个标签。,"Effects that move the pivot need the pivot-move tag, but that would make more than 8 tags. Remove a tag."
