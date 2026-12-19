@@ -213,7 +213,7 @@
     if (code === 'dead' || code === 'no_fire') refresh();
     return say({ storage_full: 'play.full', no_coins: 'play.noCoins', no_items: 'play.noItems', guest_build: 'play.guestBuild', lot_only: 'play.lotOnly',
       not_supporter: 'play.lotOnly', not_your_lot: 'play.notYourLot', not_yours: 'play.notYourLot', no_lot: 'play.noLot', blocked: 'play.blocked',
-      occupied: 'play.blocked', not_plot: 'play.blocked', sold_today: 'play.soldToday', rate_limited: 'play.wait', offline: 'play.offline',
+      occupied: 'play.blocked', not_plot: 'play.blocked', rate_limited: 'play.wait', offline: 'play.offline',
       dead: 'play.dead', no_fire: 'play.noFire', not_food: 'play.notFood', not_cook: 'play.notCook', potion_full: 'dungeon.potionFull', floor_locked: 'dungeon.floorLocked',
       no_pickaxe: 'mine.noPickaxe', not_anvil: 'craft.notAnvil' }[code] || 'play.offline');
   }
@@ -1777,13 +1777,12 @@
       if (picked) body.appendChild(slotInfo(picked));
       var sell = el('button', 'play-primary', say('play.sell'));
       sell.type = 'button';
-      sell.disabled = S.me.sold_today || !S.me.slots.some(Boolean);
+      sell.disabled = !S.me.slots.some(Boolean);
       sell.addEventListener('click', async function () {
         try { var r = await api('/api/village/sell', {}); applyMe(r.me); toast(say('play.sold', r.earned)); } catch (e) { toast(errorText(e)); }
       });
       body.appendChild(sell);
       body.appendChild(el('p', 'play-note', say('play.keepTools')));
-      if (S.me.sold_today) body.appendChild(el('p', 'play-note', say('play.soldToday')));
       // 후원 인증·꾸미기(예전 "내 병아리" 창)
       var support = el('button', 'play-support', panel.dataset.support || '');
       support.type = 'button';
