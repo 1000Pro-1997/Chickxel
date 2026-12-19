@@ -161,10 +161,10 @@ public static class HelpPicker
     }
 
     /// <summary><paramref name="window"/>에서 고르는 중인가.</summary>
-    public static bool IsActive(TopLevel window) => _session is { } s && ReferenceEquals(s.Window, window);
+    public static bool IsActive(WindowRoot window) => _session is { } s && ReferenceEquals(s.Window, window);
 
     /// <summary><paramref name="window"/>에서 고르기를 켜고, 이미 그 창에서 고르는 중이면 끈다(다른 창의 고르기는 먼저 끝남).</summary>
-    public static void Toggle(TopLevel window)
+    public static void Toggle(WindowRoot window)
     {
         // 키보드 초점이 다른 창(예: 메인 캔버스)에 남은 채 키가 오면 지금 앞에 있는 창에서 고른다.
         window = ActiveOr(window);
@@ -174,7 +174,7 @@ public static class HelpPicker
     }
 
     /// <summary>마지막으로 활성화된 창이 아직 활성이면 그 창, 아니면 <paramref name="fallback"/>.</summary>
-    private static TopLevel ActiveOr(TopLevel fallback)
+    private static WindowRoot ActiveOr(WindowRoot fallback)
         => s_lastActivated is { IsActive: true } last ? last : fallback;
 
     /// <summary>고르기를 끝낸다(고르는 중이 아니면 아무것도 안 함).</summary>
@@ -210,7 +210,7 @@ public static class HelpPicker
         Toggle(window);
     }
 
-    private static void Start(TopLevel window)
+    private static void Start(WindowRoot window)
     {
         if (OverlayLayer.GetOverlayLayer(window) is not { } layer) return;
         CloseMenus(window);
@@ -225,7 +225,7 @@ public static class HelpPicker
     }
 
     /// <summary>창에 열린 메뉴·드롭다운·Flyout을 닫는다(겹판이 덮지 못하는 따로 된 팝업 창).</summary>
-    private static void CloseMenus(TopLevel window)
+    private static void CloseMenus(WindowRoot window)
     {
         PopupMenus.CloseAll();
         foreach (var v in window.GetVisualDescendants())
@@ -236,11 +236,11 @@ public static class HelpPicker
     }
 
     /// <summary>가이드 창의 주인: 맨 위 주인 창(대화상자를 닫아도 가이드가 남고, 모달 대화상자 뒤에서도 쓸 수 있게).</summary>
-    private static Window? GuideOwner(TopLevel window)
+    private static Window? GuideOwner(WindowRoot window)
     {
         var w = window as Window;
         while (w?.Owner is Window owner) w = owner;
-        return w ?? (Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.MainWindow;
+        return w ?? Ui.MainWindow;
     }
 
     /// <summary>
@@ -249,7 +249,7 @@ public static class HelpPicker
     /// (가장 가까운 것부터, 자신 포함)가 자리를 주면 그것, (2) 아니면 그 컨트롤에 붙인 자리(<see cref="HelpTargets.Of"/> — 고른 항목·짝 포함)를 쓴다(가장 안쪽 대상이 이김).
     /// 아무것도 없고 창에도 쪽이 없으면(메시지·입력·진행 같은 공용 대화상자) 주인 창을 따라 올라가 처음 만나는 창 쪽을 쓴다(상자는 창 전체).
     /// </summary>
-    internal static (HelpTarget Target, Rect Bounds)? TargetAt(TopLevel window, Visual surface, Avalonia.Point at)
+    internal static (HelpTarget Target, Rect Bounds)? TargetAt(WindowRoot window, Visual surface, Avalonia.Point at)
     {
         var path = new List<Control>();
         for (var v = window.GetVisualAt(at, x => !ReferenceEquals(x, surface)); v is not null; v = v.GetVisualParent())
@@ -274,7 +274,7 @@ public static class HelpPicker
     }
 
     /// <summary>주인 창을 따라 올라가며 처음 만나는 창 쪽(창에 붙인 <see cref="HelpTargets.Target"/>). 없으면 null.</summary>
-    private static HelpTarget? OwnerTarget(TopLevel window)
+    private static HelpTarget? OwnerTarget(WindowRoot window)
     {
         for (var w = (window as Window)?.Owner as Window; w is not null; w = w.Owner as Window)
             if (HelpTargets.Get(w) is { } target) return target;
@@ -282,7 +282,7 @@ public static class HelpPicker
     }
 
     /// <summary><paramref name="area"/>(<paramref name="visual"/> 좌표)를 <paramref name="surface"/> 좌표로 옮기고, 잘라 그리는 부모(스크롤 등) 밖은 뺀다.</summary>
-    private static Rect? Clip(Visual visual, Rect area, TopLevel window, Visual surface)
+    private static Rect? Clip(Visual visual, Rect area, WindowRoot window, Visual surface)
     {
         if (visual.TranslatePoint(area.Position, surface) is not { } at) return null;
         var rect = new Rect(at, area.Size);
@@ -297,7 +297,7 @@ public static class HelpPicker
     /// <summary>한 창에서 고르는 동안의 겹판(투명 판 + 노란 상자 + 안내 띠)과 그 창의 처리기.</summary>
     private sealed class Session
     {
-        public readonly TopLevel Window;
+        public readonly WindowRoot Window;
         private readonly OverlayLayer _layer;
         private readonly Border _root;
         private readonly Border _box = new()
@@ -314,7 +314,7 @@ public static class HelpPicker
         private HelpTarget? _picked;
         private bool _clickPending;
 
-        public Session(TopLevel window, OverlayLayer layer)
+        public Session(WindowRoot window, OverlayLayer layer)
         {
             Window = window;
             _layer = layer;
@@ -361,8 +361,11 @@ public static class HelpPicker
             Fit();
             _layer.PropertyChanged += OnLayerChanged;
             _layer.Children.Add(_root);
-            if (window is WindowBase w) w.Deactivated += OnDeactivated;
-            if (window is Window closable) closable.Closed += OnDeactivated;
+            if (window is Window w)
+            {
+                w.Deactivated += OnDeactivated;
+                w.Closed += OnDeactivated;
+            }
             _previousFocus = window.FocusManager?.GetFocusedElement();
             _root.Focus();
             (window as IHelpPickerHost)?.HelpPickerStarted();
@@ -372,8 +375,11 @@ public static class HelpPicker
         {
             _layer.PropertyChanged -= OnLayerChanged;
             _layer.Children.Remove(_root);
-            if (Window is WindowBase w) w.Deactivated -= OnDeactivated;
-            if (Window is Window closable) closable.Closed -= OnDeactivated;
+            if (Window is Window w)
+            {
+                w.Deactivated -= OnDeactivated;
+                w.Closed -= OnDeactivated;
+            }
             if (_previousFocus is InputElement focus && TopLevel.GetTopLevel(focus) is not null) focus.Focus();
             (Window as IHelpPickerHost)?.HelpPickerStopped(noTarget);
         }

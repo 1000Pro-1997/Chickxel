@@ -50,10 +50,13 @@ public static class AppTheme
     public static readonly IImmutableSolidColorBrush ModelRowBrush = new ImmutableSolidColorBrush(ModelRowColor);
     public static readonly IImmutableSolidColorBrush ModelIconBrush = new ImmutableSolidColorBrush(ModelIconColor);
 
-    /// <summary>한글이 고르게 보이는 OS 기본 글꼴(Windows: 맑은 고딕, macOS: Apple SD 산돌고딕 Neo).</summary>
+    /// <summary>한글이 고르게 보이는 OS 기본 글꼴(Windows: 맑은 고딕, macOS: Apple SD 산돌고딕 Neo, Android: 시스템 Noto Sans CJK를 굵은 글씨까지 — <see cref="MobileFonts"/>).</summary>
     public static readonly FontFamily FontFamily = new(
         OperatingSystem.IsWindows() ? "Malgun Gothic" :
         OperatingSystem.IsMacOS() ? "Apple SD Gothic Neo" :
+#if MOBILE
+        OperatingSystem.IsAndroid() ? MobileFonts.FamilyUri + ", " + FontFamily.DefaultFontFamilyName :
+#endif
         FontFamily.DefaultFontFamilyName);
 
     public const double FontSize = 12;

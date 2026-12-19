@@ -11,27 +11,27 @@ namespace Chickxel.App;
 /// </summary>
 public static class TextFocusRelease
 {
-    private static readonly ConditionalWeakTable<TopLevel, Func<IInputElement?>> Fallbacks = new();
-    private static readonly ConditionalWeakTable<TopLevel, object> Hooked = new();
+    private static readonly ConditionalWeakTable<WindowRoot, Func<IInputElement?>> Fallbacks = new();
+    private static readonly ConditionalWeakTable<WindowRoot, object> Hooked = new();
 
     /// <summary>앱 시작 때 한 번.</summary>
     public static void Install() => Window.WindowOpenedEvent.AddClassHandler<Window>((w, _) => Hook(w));
 
     /// <summary>이 창에서 입력란 밖을 눌렀을 때 포커스를 줄 곳(기본: 포커스 비우기).</summary>
-    public static void SetFallback(TopLevel top, Func<IInputElement?> fallback)
+    public static void SetFallback(WindowRoot top, Func<IInputElement?> fallback)
     {
         Fallbacks.AddOrUpdate(top, fallback);
         Hook(top);
     }
 
-    private static void Hook(TopLevel top)
+    private static void Hook(WindowRoot top)
     {
         if (Hooked.TryGetValue(top, out _)) return;
         Hooked.Add(top, new object());
         top.AddHandler(InputElement.PointerPressedEvent, (_, e) => OnPressed(top, e), RoutingStrategies.Tunnel, handledEventsToo: true);
     }
 
-    private static void OnPressed(TopLevel top, PointerPressedEventArgs e)
+    private static void OnPressed(WindowRoot top, PointerPressedEventArgs e)
     {
         if (top.FocusManager?.GetFocusedElement() is not TextBox box) return;
         Control owner = box.FindAncestorOfType<NumericUpDown>() is { } num ? num : box;

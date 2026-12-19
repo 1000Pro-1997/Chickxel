@@ -433,14 +433,14 @@ public sealed partial class PixelCanvas : Control
     }
 
     /// <summary>키·창 비활성 처리기를 단 창(캔버스를 다른 칸으로 옮기면 떼었다 다시 단다 — 탭 묶음 나누기).</summary>
-    private TopLevel? _keyTop;
+    private WindowRoot? _keyTop;
 
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnAttachedToVisualTree(e);
         _antsTimer.Start();
         // Alt를 누르고 떼면(캔버스에 포커스가 없어도) 커서를 스포이드로 바꾸거나 되돌린다. Ctrl(⌘)은 누르는 동안 임시 이동 도구.
-        if (TopLevel.GetTopLevel(this) is { } top)
+        if (Ui.RootOf(this) is { } top)
         {
             _keyTop = top;
             top.AddHandler(KeyDownEvent, OnWindowKey, RoutingStrategies.Tunnel, handledEventsToo: true);
@@ -2341,7 +2341,7 @@ public sealed partial class PixelCanvas : Control
     {
         base.OnPointerPressed(e);
         Focus();
-        if (!_ctx.HasProject) return;
+        if (!_ctx.HasProject || TouchPressed(e)) return;
         var pt = e.GetCurrentPoint(this);
         if (_drag != DragMode.None)
         {
@@ -2550,6 +2550,7 @@ public sealed partial class PixelCanvas : Control
     protected override void OnPointerMoved(PointerEventArgs e)
     {
         base.OnPointerMoved(e);
+        if (TouchMoved(e)) return;
         // 다른 버튼을 누른 채 또 누르면(화음) 플랫폼에 따라 이동 이벤트로 온다.
         if (TryCancelByOtherButton(e.GetCurrentPoint(this), e.Pointer)) return;
         var loc = ToInt(e.GetPosition(this));
@@ -2721,6 +2722,7 @@ public sealed partial class PixelCanvas : Control
     protected override void OnPointerReleased(PointerReleasedEventArgs e)
     {
         base.OnPointerReleased(e);
+        if (TouchReleased(e)) return;
         if (_drag == DragMode.None || e.InitialPressMouseButton != _dragButton) return;
         e.Handled = true;
         EndDrag(ToInt(e.GetPosition(this)));

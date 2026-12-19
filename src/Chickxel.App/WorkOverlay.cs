@@ -136,13 +136,12 @@ internal static class WorkOverlay
             host.AddHandler(InputElement.KeyUpEvent, Swallow, RoutingStrategies.Tunnel, handledEventsToo: true);
             host.AddHandler(InputElement.TextInputEvent, Swallow, RoutingStrategies.Tunnel, handledEventsToo: true);
             host.Closing += OnClosing;
-            if (Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime lifetime)
-                foreach (var w in lifetime.Windows)
-                    if (!ReferenceEquals(w, host) && w.IsEnabled)
-                    {
-                        w.IsEnabled = false;
-                        _disabled.Add(w);
-                    }
+            foreach (var w in Ui.Windows)
+                if (!ReferenceEquals(w, host) && w.IsEnabled)
+                {
+                    w.IsEnabled = false;
+                    _disabled.Add(w);
+                }
             _focus = host.FocusManager?.GetFocusedElement();
             _root.Focus();
             _timer.Start();

@@ -1,7 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\Chickxel.Core\Chickxel.Core.csproj" />
+    <!-- Core는 모바일 빌드에서도 같은 것(ChickxelMobile을 넘기지 않아 데스크톱 빌드와 같은 출력을 씀) -->
+    <ProjectReference Include="..\Chickxel.Core\Chickxel.Core.csproj" GlobalPropertiesToRemove="ChickxelMobile" />
   </ItemGroup>
 
   <PropertyGroup>
@@ -22,6 +23,17 @@
     <!-- 배포(publish)는 미리 컴파일(ReadyToRun): 켤 때 JIT를 줄여 첫 화면이 약 0.35초 빨라짐(풀린 크기 +약 36MB). 빌드·dotnet run에는 상관없음. -->
     <PublishReadyToRun>true</PublishReadyToRun>
   </PropertyGroup>
+
+  <!-- 모바일 빌드(src/Chickxel.Android가 ChickxelMobile=true로 참조): 실행 파일이 아닌 라이브러리로, 데스크톱 창 대신 Mobile/의 한 화면 틀을 쓴다(MOBILE). -->
+  <PropertyGroup Condition="'$(ChickxelMobile)' == 'true'">
+    <OutputType>Library</OutputType>
+    <ApplicationIcon></ApplicationIcon>
+    <PublishReadyToRun>false</PublishReadyToRun>
+    <DefineConstants>$(DefineConstants);MOBILE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(ChickxelMobile)' != 'true'">
+    <Compile Remove="Mobile\**" />
+  </ItemGroup>
 
   <ItemGroup>
     <!-- 도구 아이콘(32×32 PNG)과 창 아이콘 -->
@@ -56,7 +68,8 @@
 
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="11.3.22" />
-    <PackageReference Include="Avalonia.Desktop" Version="11.3.22" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.22" Condition="'$(ChickxelMobile)' != 'true'" />
+    <PackageReference Include="Avalonia.Skia" Version="11.3.22" Condition="'$(ChickxelMobile)' == 'true'" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.22" />
     <PackageReference Include="Avalonia.Controls.ColorPicker" Version="11.3.22" />
     <!-- 효과 만들기의 스크립트 코드 편집기(문법 색칠·자동 완성 창). 순수 .NET이라 exe·.app에 그대로 묶인다. -->

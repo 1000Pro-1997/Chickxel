@@ -470,7 +470,7 @@ internal static class ScreenColorPicker
         {
             base.OnPointerMoved(e);
             // 여러 화면이면 커서가 있는 화면의 창이 키(Esc)를 받게 한다.
-            if (TopLevel.GetTopLevel(this) is Window { IsActive: false } window) window.Activate();
+            if (Ui.WindowOf(this) is Window { IsActive: false } window) window.Activate();
             _pointer = e.GetPosition(this);
             var (x, y) = PixelAt(_pointer);
             if (x != _x || y != _y)

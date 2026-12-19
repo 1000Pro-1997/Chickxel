@@ -16,3 +16,9 @@ global using Rectangle = System.Drawing.Rectangle;
 global using Color = Avalonia.Media.Color;
 // 그라데이션 색 정지점은 Core 형식(Avalonia.Media.GradientStop과 이름이 같다).
 global using GradientStop = Chickxel.Core.Edit.GradientStop;
+#if MOBILE
+// 모바일 빌드는 창(Window)이 TopLevel이 아니라 한 화면 안의 컨트롤이다(Mobile/Window.cs). 창 뿌리를 받는 곳은 이 이름을 쓴다.
+global using WindowRoot = Chickxel.App.Window;
+#else
+global using WindowRoot = Avalonia.Controls.TopLevel;
+#endif

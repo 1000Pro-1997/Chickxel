@@ -1,0 +1,12 @@
+<Project>
+  <!-- 모바일 실행 프로젝트(src/Chickxel.Android)가 이 프로젝트를 ChickxelMobile=true로 참조하면 라이브러리로 따로 빌드한다.
+       데스크톱 빌드(obj/·bin/)와 섞이지 않게 중간·출력 폴더를 나눈다. SDK를 읽기 전에 정해야 해서 여기에 둔다. -->
+  <PropertyGroup Condition="'$(ChickxelMobile)' == 'true'">
+    <BaseIntermediateOutputPath>obj-mobile\</BaseIntermediateOutputPath>
+    <BaseOutputPath>bin-mobile\</BaseOutputPath>
+  </PropertyGroup>
+  <PropertyGroup>
+    <!-- 두 빌드 모두 다른 쪽 출력 폴더의 생성 코드를 소스로 줍지 않게 -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);obj\**;bin\**;obj-mobile\**;bin-mobile\**</DefaultItemExcludes>
+  </PropertyGroup>
+</Project>

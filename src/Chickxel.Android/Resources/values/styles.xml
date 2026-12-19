@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- 제목 줄 없는 전체 화면(앱이 직접 그림). 켜질 때 바탕은 앱 바탕색. -->
+  <style name="ChickxelTheme" parent="Theme.AppCompat.NoActionBar">
+    <item name="android:windowBackground">@color/chickxel_back</item>
+    <item name="android:statusBarColor">@color/chickxel_back</item>
+    <item name="android:navigationBarColor">@color/chickxel_back</item>
+  </style>
+  <color name="chickxel_back">#FF1E1E21</color>
+</resources>

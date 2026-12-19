@@ -404,9 +404,9 @@ public static class TutorialSpotlight
                 target = step.Target?.Invoke();
                 area = target is null ? default : new Rect(target.Bounds.Size);
             }
-            var top = target is not null && target.IsEffectivelyVisible && TopLevel.GetTopLevel(target) is { IsVisible: true } t ? t : null;
+            var top = target is not null && target.IsEffectivelyVisible && Ui.RootOf(target) is { IsVisible: true } t ? t : null;
             if (top is null) target = null;
-            else if (top is Window window && !ReferenceEquals(window, _home)) _stepWindow = window;
+            else if (Ui.WindowOf(target) is { } window && !ReferenceEquals(window, _home)) _stepWindow = window;
             var host = top ?? _home;
             Attach(host);
             DimOthers(host);
@@ -420,11 +420,11 @@ public static class TutorialSpotlight
                 ? new Rect(at, area.Size).Inflate(HolePad).Intersect(new Rect(size))
                 : null;
             Rect? drop = target is not null && step.DropTarget?.Invoke() is { } d && d.Owner.IsEffectivelyVisible
-                         && ReferenceEquals(TopLevel.GetTopLevel(d.Owner), host) && d.Owner.TranslatePoint(d.Area.Position, _root) is { } dropAt
+                         && ReferenceEquals(Ui.RootOf(d.Owner), host) && d.Owner.TranslatePoint(d.Area.Position, _root) is { } dropAt
                 ? new Rect(dropAt, d.Area.Size).Inflate(HolePad).Intersect(new Rect(size))
                 : null;
             Rect? clear = target is not null && step.KeepClear?.Invoke() is { } kc && kc.Owner.IsEffectivelyVisible
-                          && ReferenceEquals(TopLevel.GetTopLevel(kc.Owner), host) && kc.Owner.TranslatePoint(kc.Area.Position, _root) is { } clearAt
+                          && ReferenceEquals(Ui.RootOf(kc.Owner), host) && kc.Owner.TranslatePoint(kc.Area.Position, _root) is { } clearAt
                 ? new Rect(clearAt, kc.Area.Size).Inflate(HolePad).Intersect(new Rect(size))
                 : null;
             _shade.Set(hole, step.PassThrough, target is not null, pulse: _hint.IsVisible, drop: drop, dragAcross: step.DragAcross);
@@ -441,7 +441,7 @@ public static class TutorialSpotlight
         /// 말풍선이 없는 앱 창(메인 창과 그 위에 뜬 창 중 <paramref name="host"/>가 아닌 것)을 통째로 어둡게 덮는다(누르기·휠은 막고, 누르면 말풍선이 번쩍임).
         /// 닫히거나 숨은 창과 이제 말풍선이 뜬 창에서는 걷는다.
         /// </summary>
-        private void DimOthers(TopLevel host)
+        private void DimOthers(WindowRoot host)
         {
             var windows = new List<Window> { _home };
             windows.AddRange(_home.OwnedWindows);
@@ -653,7 +653,7 @@ public static class TutorialSpotlight
         private void BlockMenuRelease(object? sender, PointerReleasedEventArgs e) => e.Handled = true;
 
         /// <summary>덮개를 <paramref name="top"/>의 덮개 층으로 옮긴다(이미 거기면 그대로).</summary>
-        private void Attach(TopLevel top)
+        private void Attach(WindowRoot top)
         {
             var layer = OverlayLayer.GetOverlayLayer(top);
             if (ReferenceEquals(layer, _layer)) return;

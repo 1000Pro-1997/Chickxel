@@ -71,6 +71,9 @@ public sealed class App : Application
         {
             Source = new Uri("avares://AvaloniaEdit/Themes/Fluent/AvaloniaEdit.xaml"),
         });
+#if MOBILE
+        MobileFonts.Install();
+#endif
         AppTheme.Install(this);
         PopupMenus.Install();
         TextFocusRelease.Install();
@@ -78,11 +81,25 @@ public sealed class App : Application
         HelpPicker.Install();
     }
 
+#if !MOBILE
     /// <summary>SIGTERM을 창 닫기로 바꾸는 등록(살아 있는 동안만 유효해 필드에 둔다).</summary>
     private System.Runtime.InteropServices.PosixSignalRegistration? _sigterm;
+#endif
 
     public override void OnFrameworkInitializationCompleted()
     {
+#if MOBILE
+        if (ApplicationLifetime is ISingleViewApplicationLifetime single)
+        {
+            AppAssets.Preload();
+            var shell = new MobileShell();
+            single.MainView = shell;
+            shell.SetMain(new MainForm(Args, Settings));
+            // 모바일 OS는 배경으로 간 앱을 묻지 않고 끌 수 있다: 배경으로 갈 때 밀린 설정·대화를 쓴다.
+            if (TryGetFeature(typeof(IActivatableLifetime)) is IActivatableLifetime activatable)
+                activatable.Deactivated += (_, _) => FlushPending();
+        }
+#else
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             desktop.ShutdownMode = ShutdownMode.OnMainWindowClose;
@@ -106,6 +123,7 @@ public sealed class App : Application
             AppActivation.Start(this);
             if (Args.Activation is { } activation) AppActivation.Deliver(activation);
         }
+#endif
         base.OnFrameworkInitializationCompleted();
     }
 
@@ -115,10 +133,26 @@ public sealed class App : Application
         AppSettings.Flush(TimeSpan.FromSeconds(3));
         Chickxel.Core.IO.ChatSaveQueue.FlushAll(TimeSpan.FromSeconds(3));
     }
+
+#if MOBILE
+    /// <summary>
+    /// 모바일 시작 준비(데스크톱 Main이 창을 띄우기 전에 하는 일): 예전 폴더 옮기기, 설정·화면 언어 읽기, 지난번 임시 파일 지우기.
+    /// 처음 켜면(지난번 폴더가 없으면) 파일 탐색기를 앱 문서 폴더로 연다. 실행 프로젝트가 앱을 만들기 전에 부른다.
+    /// </summary>
+    public static void PrepareMobile()
+    {
+        Platform.MigrateLegacyFolders();
+        Program.ApplyLanguage();
+        MobileFiles.CleanUp();
+        if (Settings.LastFolder is not { } folder || !Directory.Exists(folder))
+            Args = Args with { OpenFolder = MobileFiles.DocumentsFolder };
+    }
+#endif
 }
 
 static class Program
 {
+#if !MOBILE
     /// <summary>앱 진입점. 처리하지 못한 예외는 <see cref="CrashGuard"/>가 로그를 남기고 알린 뒤 앱을 계속 돌린다.</summary>
     [STAThread]
     static int Main(string[] args)
@@ -141,12 +175,13 @@ static class Program
         if (App.RestartOnExit) Relaunch();
         return exitCode;
     }
+#endif
 
     /// <summary>
     /// 문구를 읽기 전에(창·정적 필드보다 먼저) 설정을 읽고 화면 언어를 정한다. 처음 켤 때(또는 고른 언어의 CSV를 지웠으면) 컴퓨터 언어로 고른다.
     /// 설정을 읽는 동안 만드는 문구(예전 형식을 옮길 때의 이름)도 한국어 기본 리소스로 떨어지지 않게, 읽기 전에 컴퓨터 언어로 먼저 정해 둔다.
     /// </summary>
-    private static void ApplyLanguage()
+    internal static void ApplyLanguage()
     {
         var languages = Localization.UiLanguage.Available();
         var detected = Localization.UiLanguage.Detect(Localization.UiLanguage.SystemCulture, languages);
@@ -158,6 +193,7 @@ static class Program
             Localization.UiLanguage.Apply(App.Settings.Language);
     }
 
+#if !MOBILE
     /// <summary>같은 실행 파일로 새로 띄운다(빌드 출력을 <c>dotnet Chickxel.App.dll</c>로 돌렸으면 dll을 인수로).</summary>
     private static void Relaunch()
     {
@@ -177,4 +213,5 @@ static class Program
 
     public static AppBuilder BuildAvaloniaApp()
         => AppBuilder.Configure<App>().UsePlatformDetect().LogToTrace();
+#endif
 }

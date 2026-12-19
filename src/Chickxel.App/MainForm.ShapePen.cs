@@ -56,7 +56,7 @@ public sealed partial class MainForm
 
     /// <summary>앱의 메인 창(없으면 null — 에셋 관리자·효과 만들기처럼 메인 창 밖에서 세트 모음에 닿을 때).</summary>
     internal static MainForm? Current
-        => Application.Current?.ApplicationLifetime is Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime { MainWindow: MainForm main }
+        => Ui.MainWindow is MainForm main
             ? main
             : null;
 

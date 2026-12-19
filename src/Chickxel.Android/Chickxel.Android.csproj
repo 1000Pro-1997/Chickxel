@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Android 앱(태블릿 기준). 앱 코드는 Chickxel.App을 모바일 빌드(ChickxelMobile=true — 창 대신 한 화면 틀)로 가져다 쓴다.
+       APK: dotnet publish src/Chickxel.Android -c Release -o dist/android → dist/android/com.chickxel.editor-Signed.apk
+       (서명 키를 주지 않으면 디버그 키로 서명 — 직접 설치용. 스토어용은 AndroidSigningKeyStore 등을 넘김) -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>26</SupportedOSPlatformVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Chickxel.Android</RootNamespace>
+    <ApplicationId>com.chickxel.editor</ApplicationId>
+    <ApplicationTitle>Chickxel</ApplicationTitle>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+    <!-- 태블릿(arm64)과 PC 에뮬레이터(x64) -->
+    <RuntimeIdentifiers>android-arm64;android-x64</RuntimeIdentifiers>
+    <!-- 앱 코드가 리플렉션으로 읽는 것(스크립트 효과 Jint, 설정 JSON, 글꼴 API)이 많아 트리밍하지 않는다.
+         미리 컴파일(AOT)은 트리밍이 있어야 해서 함께 끈다(JIT로 돎 — 켜는 시간이 더 걸림). -->
+    <PublishTrimmed>false</PublishTrimmed>
+    <AndroidLinkMode>None</AndroidLinkMode>
+    <RunAOTCompilation>false</RunAOTCompilation>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Chickxel.App\Chickxel.App.csproj" AdditionalProperties="ChickxelMobile=true" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Android" Version="11.3.22" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 모달 대화상자용 중첩 메시지 고리(NestedLoop.java) -->
+    <AndroidJavaSource Include="Java\**\*.java" />
+    <ProguardConfiguration Include="proguard.cfg" />
+  </ItemGroup>
+
+</Project>

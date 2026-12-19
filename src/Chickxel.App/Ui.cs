@@ -455,8 +455,39 @@ public static class Ui
 
     // ───────────── 창 찾기 ─────────────
 
+    /// <summary>본 창(앱 창 — 모바일은 한 화면 틀의 본 창).</summary>
     public static Window? MainWindow
+#if MOBILE
+        => MobileShell.Current?.Main;
+#else
         => (Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.MainWindow;
+#endif
+
+    /// <summary>떠 있는 창 전부(본 창 포함).</summary>
+    public static IEnumerable<Window> Windows
+#if MOBILE
+        => MobileShell.Current?.Windows ?? [];
+#else
+        => (Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.Windows ?? [];
+#endif
+
+    /// <summary>컨트롤이 들어 있는 창(창 자신 포함, 없으면 null). 모바일은 창이 TopLevel이 아니라 조상(팝업 안이면 논리 조상)에서 찾는다.</summary>
+    public static Window? WindowOf(Visual? visual)
+#if MOBILE
+        => visual is null ? null
+            : Avalonia.VisualTree.VisualExtensions.FindAncestorOfType<Window>(visual, includeSelf: true)
+              ?? Avalonia.LogicalTree.LogicalExtensions.FindLogicalAncestorOfType<Window>(visual, includeSelf: true);
+#else
+        => visual is null ? null : TopLevel.GetTopLevel(visual) as Window;
+#endif
+
+    /// <summary>창 단위 키·포인터 처리기를 달 뿌리(데스크톱 = TopLevel, 모바일 = 들어 있는 창).</summary>
+    public static WindowRoot? RootOf(Visual? visual)
+#if MOBILE
+        => WindowOf(visual);
+#else
+        => visual is null ? null : TopLevel.GetTopLevel(visual);
+#endif
 
     /// <summary>컨트롤이 들어 있는 창(없으면 활성 창, 그다음 메인 창).</summary>
     public static Window? Owner(Visual? visual)
@@ -464,9 +495,8 @@ public static class Ui
         // 본 창 작업 화면 탭 안에 넣은 대화상자(창은 숨어 있음)면 본 창
         if (visual is DialogBase { DockHost: { } host }) return host;
         if (visual is Window w) return w;
-        if (visual is not null && TopLevel.GetTopLevel(visual) is Window top) return top;
-        var lifetime = Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime;
-        return lifetime?.Windows.FirstOrDefault(x => x.IsActive) ?? lifetime?.MainWindow;
+        if (WindowOf(visual) is { } top) return top;
+        return Windows.FirstOrDefault(x => x.IsActive) ?? MainWindow;
     }
 
     // ───────────── 동기 대기(모달) ─────────────
@@ -479,11 +509,16 @@ public static class Ui
     {
         while (!task.IsCompleted)
         {
-            var frame = new DispatcherFrame();
-            task.ContinueWith(_ => Dispatcher.UIThread.Post(() => frame.Continue = false), TaskScheduler.Default);
             try
             {
+#if MOBILE
+                // 모바일: Avalonia 디스패처가 중첩 프레임을 돌리지 못해 플랫폼 메시지 고리를 직접 중첩해 돌린다(실행 프로젝트가 넣어 줌).
+                (MobileShell.RunNestedLoop ?? throw new PlatformNotSupportedException("No nested message loop."))(task);
+#else
+                var frame = new DispatcherFrame();
+                task.ContinueWith(_ => Dispatcher.UIThread.Post(() => frame.Continue = false), TaskScheduler.Default);
                 Dispatcher.UIThread.PushFrame(frame);
+#endif
                 break;
             }
             catch (Exception e) when (CrashGuard.Recover(e, UiStrings.S_Ui_Wait_69BB057E0C))
@@ -553,7 +588,20 @@ public static class Ui
     private static IStorageProvider? Storage(Visual? owner) => Owner(owner)?.StorageProvider;
 
     private static IStorageFolder? Folder(IStorageProvider sp, string? dir)
+#if MOBILE
+        // 모바일 고르기 창은 앱 안 경로에서 열 수 없다(OS 문서 고르기가 지난번 자리를 기억함).
+        => null;
+#else
         => string.IsNullOrEmpty(dir) || !Directory.Exists(dir) ? null : Wait(sp.TryGetFolderFromPathAsync(dir));
+#endif
+
+    /// <summary>고른 파일의 경로(모바일은 OS 문서 저장소의 파일을 앱 안으로 복사한 경로 — <see cref="MobileFiles.Import"/>).</summary>
+    private static string? LocalPath(IStorageFile file)
+#if MOBILE
+        => MobileFiles.Import(file);
+#else
+        => file.TryGetLocalPath();
+#endif
 
     private static List<FilePickerFileType> Types(FileFilter[] filters)
         => filters.Select(f => new FilePickerFileType(f.Name) { Patterns = f.Patterns }).ToList();
@@ -569,7 +617,7 @@ public static class Ui
             FileTypeFilter = filters.Length > 0 ? Types(filters) : null,
             SuggestedStartLocation = Folder(sp, initialDir),
         }));
-        return files.Count > 0 ? files[0].TryGetLocalPath() : null;
+        return files.Count > 0 ? LocalPath(files[0]) : null;
     }
 
     /// <summary>파일 여러 개 열기. 취소하면 빈 목록.</summary>
@@ -583,7 +631,7 @@ public static class Ui
             FileTypeFilter = filters.Length > 0 ? Types(filters) : null,
             SuggestedStartLocation = Folder(sp, initialDir),
         }));
-        return [.. files.Select(f => f.TryGetLocalPath()).OfType<string>()];
+        return [.. files.Select(LocalPath).OfType<string>()];
     }
 
     /// <summary>저장할 파일 고르기(덮어쓰기 확인은 OS 대화상자가 함). 취소하면 null.</summary>
@@ -601,7 +649,12 @@ public static class Ui
             ShowOverwritePrompt = true,
         }));
         // macOS는 NFD(한글 자모가 풀린 이름)로 주므로 새 파일 이름은 NFC로 — Unity 등에서 글자가 흩어져 보이지 않게
+#if MOBILE
+        // 모바일: 앱 안 임시 파일에 쓰게 하고, 다 써지면 고른 곳으로 복사한다.
+        var path = file is null ? null : MobileFiles.Export(file, defaultExtension);
+#else
         var path = file?.TryGetLocalPath() is { } local ? Chickxel.Core.IO.FileNames.Nfc(local) : null;
+#endif
         if (path is not null && Path.GetExtension(path).Length == 0 && defaultExtension.Length > 0)
             path += "." + defaultExtension.TrimStart('.');
         return path;
@@ -617,7 +670,11 @@ public static class Ui
             AllowMultiple = false,
             SuggestedStartLocation = Folder(sp, initialDir),
         }));
+#if MOBILE
+        return folders.Count > 0 ? MobileFiles.FolderPath(folders[0]) : null;
+#else
         return folders.Count > 0 ? folders[0].TryGetLocalPath() : null;
+#endif
     }
 
     /// <summary>색 고르기 대화상자(알파 포함). 취소하면 null. 미리보기 콜백은 색을 고르는 동안에도 호출된다.</summary>

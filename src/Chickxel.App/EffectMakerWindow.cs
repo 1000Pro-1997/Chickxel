@@ -185,7 +185,7 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
     /// <summary>메인 창에 딸린 효과 만들기를 연다(효과 창 커스텀 탭·에셋 관리자처럼 메인 창 밖에서).</summary>
     public static void OpenFromAnywhere(string? assetId)
     {
-        if (Application.Current?.ApplicationLifetime is Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime { MainWindow: MainForm main })
+        if (Ui.MainWindow is MainForm main)
             Open(main, ((Ai.IAiHost)main).Context, assetId);
     }
 
@@ -249,7 +249,7 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
     }
 
     private static MainForm? MainWindow()
-        => (Application.Current?.ApplicationLifetime as Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime)?.MainWindow as MainForm;
+        => Ui.MainWindow as MainForm;
 
     /// <summary>본 창의 '효과 만들기' 탭 안에 들어가 있는지(창은 숨김).</summary>
     internal bool IsDocked => _dock is not null;

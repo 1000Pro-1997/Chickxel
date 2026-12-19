@@ -29,7 +29,7 @@ public static class ImeRefresh
         InputElement.GotFocusEvent.AddClassHandler<InputElement>((element, e) =>
         {
             // 입력란만 본다(단추 등도 입력기 사용이 기본으로 켜져 있어, 보면 누르는 중인 단추의 포커스를 뺏어 눌림이 풀림).
-            if (element is not TextBox || !ReferenceEquals(element, e.Source) || TopLevel.GetTopLevel(element) is not Window window) return;
+            if (element is not TextBox || !ReferenceEquals(element, e.Source) || Ui.WindowOf(element) is not Window window) return;
             // 다른 칸으로 옮겨 가면 다시 붙여 볼 수 있다(같은 칸이 다시 받은 포커스는 아래에서 되살리며 준 것)
             if (_tried is not null && (!_tried.TryGetTarget(out var tried) || !ReferenceEquals(tried, element))) _tried = null;
             Dispatcher.UIThread.Post(() => Refresh(window), DispatcherPriority.Background);

@@ -1180,6 +1180,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         _canvas.ZoomChanged += (_, _) => { _settings.Zoom = _canvas.Zoom; UpdateStatus(); };
         _canvas.HoverChanged += (_, p) => UpdateHover(p);
         _canvas.Message += (_, m) => ShowMessage(m);
+        _canvas.UndoGesture += (_, _) => Undo();
         _timeline.Message += (_, m) => ShowMessage(m);
         _timeline.CanvasSizeRequested += (_, _) => BeginCanvasResize();
         // 캔버스 칩의 글자: 피벗 도구로 캔버스 피벗을 고친다(레이어 행을 누르면 다시 레이어 피벗).
@@ -1498,7 +1499,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
     private void HandleActivation(Activation activation)
     {
         if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
-        var owner = (Application.Current?.ApplicationLifetime as Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime)?.Windows.LastOrDefault(w => w.IsVisible) ?? this;
+        var owner = Ui.Windows.LastOrDefault(w => w.IsVisible) ?? this;
         owner.Activate();
         switch (activation)
         {

@@ -119,7 +119,7 @@ public sealed class FileInfoExports
         var settings = Ui.Button(UiStrings.ExportList_Settings, (_, _) =>
         {
             // 상세 정보 창을 닫고(모달 위에 모달을 띄우지 않게) 프로젝트를 열어 내보내기 창의 그 줄로
-            (TopLevel.GetTopLevel(_panel) as Window)?.Close();
+            Ui.WindowOf(_panel)?.Close();
             Dispatcher.UIThread.Post(() => _host.OpenExportSettings(_path, entry));
         });
         settings.Margin = new Thickness(8, 0, 0, 0);

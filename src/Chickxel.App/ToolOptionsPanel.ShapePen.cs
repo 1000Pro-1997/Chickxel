@@ -63,7 +63,7 @@ public sealed partial class ToolOptionsPanel
         var restore = Ui.IconButton(VectorIcon.Undo2, UiStrings.ShapePen_RestoreDefaultsTip, size: 13);
         restore.Click += async (_, _) =>
         {
-            if (TopLevel.GetTopLevel(this) is Window owner)
+            if (Ui.WindowOf(this) is Window owner)
                 await AppAssets.RestoreDefaultsAsync(owner, Chickxel.Core.Assets.AssetKinds.ShapeSet, UiStrings.ShapePen_RestoreDefaultsTip, restore);
         };
         _shapePenManage = Ui.Button(VectorIcon.Package, UiStrings.ShapePen_ManageSets, (_, _) => ManageShapeSets()).Tip(UiStrings.ShapePen_ManageSetsTip);
@@ -301,7 +301,7 @@ public sealed partial class ToolOptionsPanel
     /// <summary>세트 관리: 에셋 관리자를 설치됨 탭의 모양 펜 거르기로 열고 고른 세트(내 세트·받은 세트)를 고른다.</summary>
     private void ManageShapeSets()
     {
-        if (TopLevel.GetTopLevel(this) is Window owner) AssetManagerWindow.OpenShapeSets(owner, _ctx.ShapePenSet?.Id);
+        if (Ui.WindowOf(this) is Window owner) AssetManagerWindow.OpenShapeSets(owner, _ctx.ShapePenSet?.Id);
     }
 
     /// <summary>대상 도움말(F1): 모양 펜 묶음 안의 컨트롤이면 가이드 자리, 아니면 null.</summary>

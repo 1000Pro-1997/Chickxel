@@ -237,7 +237,7 @@ public sealed class EffectListPanel : UserControl
         };
         favorite.Click += (_, _) => Dispatcher.UIThread.Post(() => ToggleFavorite(tile));
         var items = new List<object> { favorite };
-        if (tile.Entry is { } entry && TopLevel.GetTopLevel(this) is Window owner)
+        if (tile.Entry is { } entry && Ui.WindowOf(this) is Window owner)
         {
             items.Add(new Separator());
             items.AddRange(EffectTileCatalog.Menu(owner, entry));

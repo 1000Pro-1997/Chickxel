@@ -137,7 +137,7 @@ internal sealed partial class AnimationEditor
         }
         var frames = ProgressDialog<AnimFrames>.Run(this, UiStrings.Anim_Export, UiStrings.Anim_ExportProgress, AnimFileExport.FrameCount(scene, scene.ActiveAction),
             (progress, token) => AnimFileExport.Render(scene, scene.ActiveAction, progress.Report, token)!);
-        if (frames is null || TopLevel.GetTopLevel(this) is not Window owner) return;
+        if (frames is null || Ui.WindowOf(this) is not Window owner) return;
         var name = ExportBaseName() + (scene.Actions.Count > 1 ? " — " + ActionName(scene.Action) : "");
         var project = SpriteProject.FromFrames(frames.Images, [.. Enumerable.Repeat(frames.FrameMs, frames.Images.Count)], name);
         GalleryUploadDialog.Run(project, Math.Clamp(Frame, 0, frames.Images.Count - 1), owner);
