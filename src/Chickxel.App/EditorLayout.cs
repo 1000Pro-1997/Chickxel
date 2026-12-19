@@ -135,7 +135,8 @@ internal sealed class EditorLayout
     }
 
     /// <summary>
-    /// 왼쪽 끝 세로 도구 막대 틀(점 그림 도구 아이콘 32px 한 줄): 도구 칸(<paramref name="tools"/>)만 스크롤되고 <paramref name="bottom"/>(저장·되돌리기 등)은 아래 끝에 붙는다.
+    /// 왼쪽 끝 세로 도구 막대 틀(점 그림 도구 아이콘 32px): <paramref name="tools"/> 아래 끝에 <paramref name="bottom"/>(저장·되돌리기 등)이 붙는다.
+    /// 도구 칸이 <see cref="ToolColumns"/>면 높이가 모자랄 때 두 줄(열)로 늘어놓고, 아니면 도구 칸만 스크롤된다.
     /// </summary>
     public static Border ToolBar(Control tools, Control? bottom = null)
     {
@@ -145,15 +146,15 @@ internal sealed class EditorLayout
             DockPanel.SetDock(bottom, Dock.Bottom);
             bar.Children.Add(bottom);
         }
-        // 32px 아이콘 칸이 창보다 길면 스크롤된다.
-        bar.Children.Add(new ScrollViewer { Content = tools, VerticalScrollBarVisibility = ScrollBarVisibility.Hidden, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled });
+        bar.Children.Add(tools is ToolColumns ? tools
+            : new ScrollViewer { Content = tools, VerticalScrollBarVisibility = ScrollBarVisibility.Hidden, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled });
         return new Border
         {
             Background = AppTheme.PanelBrush,
             BorderBrush = AppTheme.BorderBrush,
             BorderThickness = new Thickness(0, 0, 1, 0),
             Padding = new Thickness(2, 4, 2, 4),
-            Width = Icons.Size + 14,
+            MinWidth = Icons.Size + 14,
             Child = bar,
         };
     }

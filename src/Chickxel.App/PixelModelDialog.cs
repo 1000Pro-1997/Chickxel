@@ -283,7 +283,7 @@ public sealed partial class PixelModelDialog : DialogBase, IWorkspaceUndo
             StopShapeTool();
             SyncTools();
         };
-        var toolStack = new StackPanel { Orientation = Orientation.Vertical, Spacing = 1 };
+        var toolStack = new ToolColumns { Spacing = 1 };
         // 맨 위: 왼쪽 칸·팔레트 칸 접기·펴기(그리기 화면의 파일 단추처럼)
         toolStack.Children.Add(BuildFoldButtons());
         foreach (var slotTools in MainForm.ToolSlotTools(ToolAllowed))

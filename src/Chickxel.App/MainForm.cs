@@ -426,7 +426,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
     /// <summary>왼쪽 끝 세로 도구 막대(점 그림 아이콘, 도움말에 단축키). 아래 끝에는 저장·되돌리기 단추가 붙어 있고 도구 칸만 스크롤된다.</summary>
     private Control BuildToolBar()
     {
-        var stack = new StackPanel { Orientation = Orientation.Vertical, Spacing = 1 };
+        var stack = new ToolColumns { Spacing = 1 };
         _tbFiles = ToolBarButton(Icons.Folder, MainStrings.Ui_036);
         _tbFiles.Margin = new Thickness(1);
         _tbFiles.Click += (_, _) => SetFilesVisible(!_filesShown, animate: true);

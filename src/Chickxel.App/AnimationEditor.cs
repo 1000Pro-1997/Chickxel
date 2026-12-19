@@ -615,7 +615,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
 
     private Control BuildToolBar()
     {
-        var stack = new StackPanel { Orientation = Orientation.Vertical, Spacing = 1 };
+        var stack = new ToolColumns { Spacing = 1 };
         _filesButton.Tip(Localization.MainStrings.Ui_241);
         _filesButton.Click += (_, _) => SetLeftPanes(_filesButton.On(), _effectsButton.On(), animate: true);
         stack.Children.Add(_filesButton);
