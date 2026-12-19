@@ -6655,7 +6655,13 @@ StartStrings.HubFolderMissing,"プロジェクトフォルダーが見つかり�
 {path}"
 StartStrings.HubInfo,Unity Hub・Godot プロジェクトマネージャー・Unreal エディター・Asepriteで最近開いたプロジェクトです。開くフォルダーは、それぞれでアートの置き場所に最適なフォルダーです(Unity: Assets、Godot: プロジェクトフォルダー、Unreal: Content — 中に Sprites・Art・Textures などのフォルダーがあればそのフォルダー)。,"Projects recently opened in Unity Hub, the Godot project manager, the Unreal editor and Aseprite. The folder to open is the one best suited for art in each (Unity: Assets, Godot: the project folder, Unreal: Content — or a Sprites · Art · Textures folder inside if there is one)."
 StartStrings.HubProjects,ゲームエンジンのプロジェクト(ダブルクリックでアートフォルダーを開く),Game engine projects (double-click to open the art folder)
+StartStrings.MyPictures,マイ画像(タップで開く),My pictures (tap to open)
+StartStrings.MyPicturesEmpty,まだ画像がありません。「新規プロジェクト…」で作るか、「ファイルを開く…」で取り込んでください。,"No pictures yet. Make one with ""New project…"" or bring one in with ""Open file…""."
+StartStrings.MyPicturesInfo,"アプリの文書フォルダーにある画像(プロジェクト・画像・アニメーション)を、最近変更した順に表示します。端末をUSBでPCにつなぐと、このフォルダーでファイルをやり取りできます。
+{path}","Pictures (projects, images, animations) in the app's documents folder, most recently changed first. Connect the device to a PC over USB to copy files in and out of this folder.
+{path}"
 StartStrings.NewProject,新規プロジェクト…,New project…
+StartStrings.OpenFile,ファイルを開く…,Open file…
 StartStrings.OpenFolder,フォルダーを開く…,Open folder…
 StartStrings.PathMissing,"このパスは存在しません(移動または削除された可能性があります)。一覧から削除します:
 {path}","This path no longer exists (it may have been moved or deleted). Removing it from the list:
@@ -6663,7 +6669,9 @@ StartStrings.PathMissing,"このパスは存在しません(移動または削�
 StartStrings.RecentFiles,最近のファイル(ダブルクリック),Recent files (double-click)
 StartStrings.RecentFolders,最近のフォルダー(ダブルクリック),Recent folders (double-click)
 StartStrings.RefreshHub,プロジェクト一覧を更新,Refresh project list
+StartStrings.RefreshPictures,更新,Refresh
 StartStrings.Subtitle,ゲーム向けピクセルアートエディター — フォルダーかゲームエンジンのプロジェクトを選んでください。,Pixel art editor for games — choose a folder or a game engine project.
+StartStrings.SubtitleMobile,ゲーム向けピクセルアートエディター — 画像を選ぶか、新しく作ってください。,Pixel art editor for games — pick a picture or start a new one.
 CoreStrings.AnimImport_NoAnimations,選択したファイルにアニメーションがありません。,The selected file contains no animation.
 CoreStrings.AnimImport_NoMatchingBones,アニメーションのボーン名がキャラクターのボーンと1つも一致しません。キャラクターとアニメーションは同じスケルトンを使う必要があります(例: どちらも Mixamo からダウンロードしたもの)。,"None of the animation's bone names match the character's bones. The character and the animation must use the same skeleton (for example, both downloaded from Mixamo)."
 CoreStrings.AnimImport_Warning_DuplicateBone,同じ名前のボーンが複数あるため、アニメーションは1つにだけ適用されます: {bone},"Several bones share the same name; the animation is attached to only one of them: {bone}"

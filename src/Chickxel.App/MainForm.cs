@@ -1238,6 +1238,9 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         _start.FolderChosen += (_, folder) => OpenStartEntry(new StartPanel.StartEntry(folder, false));
         _start.FileChosen += (_, file) => OpenStartEntry(new StartPanel.StartEntry(file, true));
         _start.OpenFolderRequested += (_, _) => OpenFolder();
+#if MOBILE
+        _start.OpenFileRequested += (_, _) => OpenFileDialogCmd();
+#endif
         _start.NewImageRequested += (_, _) => NewProject(null);
         _start.FavoriteToggled += (_, entry) => ToggleFavorite(entry);
 
@@ -1453,7 +1456,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
     /// <summary>켤 때 불러오는 것: 첫 화면을 그린 뒤 한 번(<see cref="OnShown"/>).</summary>
     private void LoadStartupContent()
     {
-        _start.LoadHub();
+        _start.Refresh();
         var folder = _args.OpenFolder ?? _settings.LastFolder;
         if (folder is not null && Directory.Exists(folder)) SetRootFolder(folder);
         else if (_args.OpenFolder is not null) Ui.Error(this, MainStrings.FormatMessage_337(openFolder: _args.OpenFolder));
@@ -2367,7 +2370,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
     {
         bool hadTabs = !_tabs.IsEmpty;
         if (!CloseAllTabs()) return;
-        if (!hadTabs) _start.LoadHub();
+        if (!hadTabs) _start.Refresh();
     }
 
     private void ShowShortcuts()

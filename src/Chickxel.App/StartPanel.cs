@@ -7,6 +7,7 @@ namespace Chickxel.App;
 /// <summary>
 /// 시작 화면: 왼쪽에 즐겨찾기 폴더 · 최근 폴더(줄 왼쪽 별을 누르면 즐겨찾기에 넣고 뺌) · 최근 파일,
 /// 오른쪽에 게임 엔진 프로젝트 표(Unity · Godot · Unreal · Aseprite에서 최근에 연 것 — <see cref="EngineProjects"/>, 더블클릭하면 그림 폴더를 엶).
+/// 모바일은 게임 엔진이 없어서 오른쪽에 앱 문서 폴더의 "내 그림"(썸네일, 누르면 엶)을 두고, 폴더 열기 대신 파일 열기(OS 문서 고르기)를 둔다.
 /// </summary>
 public sealed class StartPanel : UserControl
 {
@@ -27,6 +28,10 @@ public sealed class StartPanel : UserControl
     public event EventHandler<string>? FolderChosen;
     public event EventHandler<string>? FileChosen;
     public event EventHandler? OpenFolderRequested;
+#if MOBILE
+    /// <summary>파일 열기(모바일 시작 화면 — OS 문서 고르기).</summary>
+    public event EventHandler? OpenFileRequested;
+#endif
     public event EventHandler? NewImageRequested;
     /// <summary>폴더·파일 줄의 별을 누름(즐겨찾기에 넣거나 빼기 — 부르는 쪽이 설정을 고치고 <see cref="SetRecent"/>로 다시 그림).</summary>
     public event EventHandler<StartEntry>? FavoriteToggled;
@@ -45,12 +50,22 @@ public sealed class StartPanel : UserControl
             Foreground = AppTheme.TextBrush,
             Margin = new Thickness(3, 0, 3, 0),
         };
+#if MOBILE
+        var subtitle = Ui.Label(StartStrings.SubtitleMobile);
+#else
         var subtitle = Ui.Label(StartStrings.Subtitle);
+#endif
         subtitle.Foreground = AppTheme.DimTextBrush;
         var actions = Ui.Row(
+#if MOBILE
+            Ui.Button(StartStrings.OpenFile, (_, _) => OpenFileRequested?.Invoke(this, EventArgs.Empty)),
+            Ui.Button(StartStrings.NewProject, (_, _) => NewImageRequested?.Invoke(this, EventArgs.Empty)),
+            Ui.Button(StartStrings.RefreshPictures, (_, _) => Refresh()));
+#else
             Ui.Button(StartStrings.OpenFolder, (_, _) => OpenFolderRequested?.Invoke(this, EventArgs.Empty)),
             Ui.Button(StartStrings.NewProject, (_, _) => NewImageRequested?.Invoke(this, EventArgs.Empty)),
-            Ui.Button(StartStrings.RefreshHub, (_, _) => LoadHub()));
+            Ui.Button(StartStrings.RefreshHub, (_, _) => Refresh()));
+#endif
         actions.Margin = new Thickness(0, 4);
 
         _favorites = PathList();
@@ -83,8 +98,15 @@ public sealed class StartPanel : UserControl
         Place(layout, Section(StartStrings.Favorites, _favorites, _favoritesEmpty), 3, 0);
         Place(layout, Section(StartStrings.RecentFolders, _recentFolders), 4, 0);
         Place(layout, Section(StartStrings.RecentFiles, _recentFiles), 5, 0);
+#if MOBILE
+        _pictures.FileChosen += (_, path) => FileChosen?.Invoke(this, path);
+        var picturesTitle = Ui.Row(Ui.Label(StartStrings.MyPictures, bold: true),
+            Ui.InfoBadge(StartStrings.FormatMyPicturesInfo(path: MobileFiles.DocumentsFolder)));
+        Place(layout, Section(picturesTitle, _pictures), 3, 1, rowSpan: 3);
+#else
         var projectsTitle = Ui.Row(Ui.Label(StartStrings.HubProjects, bold: true), Ui.InfoBadge(StartStrings.HubInfo));
         Place(layout, Section(projectsTitle, ProjectTable(), _projectsMessage), 3, 1, rowSpan: 3);
+#endif
         Content = layout;
     }
 
@@ -261,8 +283,15 @@ public sealed class StartPanel : UserControl
         _projectsMessage.IsVisible = projects.Count == 0;
     }
 
-    /// <summary>엔진 프로젝트 목록을 다시 읽는다(Unity Hub · Godot · Unreal · Aseprite).</summary>
-    public void LoadHub() => Fill(EngineProjects.Load());
+    /// <summary>오른쪽 목록을 다시 읽는다: 엔진 프로젝트(Unity Hub · Godot · Unreal · Aseprite), 모바일은 내 그림.</summary>
+    public void Refresh()
+#if MOBILE
+        => _pictures.Refresh();
+
+    private readonly PictureGallery _pictures = new();
+#else
+        => Fill(EngineProjects.Load());
+#endif
 
     private void ChooseProject()
     {

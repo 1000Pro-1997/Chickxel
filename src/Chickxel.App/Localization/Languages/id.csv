@@ -6639,7 +6639,13 @@ StartStrings.HubFolderMissing,"Folder proyek tidak ditemukan:
 {path}"
 StartStrings.HubInfo,"Proyek yang baru-baru ini dibuka di Unity Hub, manajer proyek Godot, editor Unreal, dan Aseprite. Folder yang dibuka adalah yang paling cocok untuk karya seni di masing-masing (Unity: Assets, Godot: folder proyek, Unreal: Content — atau folder Sprites · Art · Textures di dalamnya jika ada).","Projects recently opened in Unity Hub, the Godot project manager, the Unreal editor and Aseprite. The folder to open is the one best suited for art in each (Unity: Assets, Godot: the project folder, Unreal: Content — or a Sprites · Art · Textures folder inside if there is one)."
 StartStrings.HubProjects,Proyek game engine (klik ganda untuk membuka folder seni),Game engine projects (double-click to open the art folder)
+StartStrings.MyPictures,Gambar saya (ketuk untuk membuka),My pictures (tap to open)
+StartStrings.MyPicturesEmpty,"Belum ada gambar. Buat dengan ""Proyek baru…"" atau bawa masuk dengan ""Buka file…"".","No pictures yet. Make one with ""New project…"" or bring one in with ""Open file…""."
+StartStrings.MyPicturesInfo,"Gambar (proyek, gambar, animasi) di folder dokumen aplikasi, yang terakhir diubah lebih dulu. Hubungkan perangkat ke PC lewat USB untuk menyalin file ke dan dari folder ini.
+{path}","Pictures (projects, images, animations) in the app's documents folder, most recently changed first. Connect the device to a PC over USB to copy files in and out of this folder.
+{path}"
 StartStrings.NewProject,Proyek baru…,New project…
+StartStrings.OpenFile,Buka file…,Open file…
 StartStrings.OpenFolder,Buka folder…,Open folder…
 StartStrings.PathMissing,"Path ini sudah tidak ada (mungkin telah dipindahkan atau dihapus). Menghapusnya dari daftar:
 {path}","This path no longer exists (it may have been moved or deleted). Removing it from the list:
@@ -6647,7 +6653,9 @@ StartStrings.PathMissing,"Path ini sudah tidak ada (mungkin telah dipindahkan at
 StartStrings.RecentFiles,File terbaru (klik ganda),Recent files (double-click)
 StartStrings.RecentFolders,Folder terbaru (klik ganda),Recent folders (double-click)
 StartStrings.RefreshHub,Segarkan daftar proyek,Refresh project list
+StartStrings.RefreshPictures,Segarkan,Refresh
 StartStrings.Subtitle,Editor pixel art untuk game — pilih folder atau proyek game engine.,Pixel art editor for games — choose a folder or a game engine project.
+StartStrings.SubtitleMobile,Editor pixel art untuk game — pilih gambar atau mulai yang baru.,Pixel art editor for games — pick a picture or start a new one.
 CoreStrings.AnimImport_NoAnimations,File yang dipilih tidak berisi animasi.,The selected file contains no animation.
 CoreStrings.AnimImport_NoMatchingBones,"Tidak ada nama tulang animasi yang cocok dengan tulang karakter. Karakter dan animasi harus menggunakan kerangka yang sama (misalnya, keduanya diunduh dari Mixamo).","None of the animation's bone names match the character's bones. The character and the animation must use the same skeleton (for example, both downloaded from Mixamo)."
 CoreStrings.AnimImport_Warning_DuplicateBone,Beberapa tulang memiliki nama yang sama; animasi hanya dipasang ke salah satunya: {bone},Several bones share the same name; the animation is attached to only one of them: {bone}

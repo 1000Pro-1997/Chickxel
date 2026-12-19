@@ -6639,7 +6639,13 @@ StartStrings.HubFolderMissing,"Không tìm thấy thư mục dự án:
 {path}"
 StartStrings.HubInfo,"Các dự án mở gần đây trong Unity Hub, trình quản lý dự án Godot, trình soạn thảo Unreal và Aseprite. Thư mục được mở là thư mục phù hợp nhất cho đồ họa trong từng engine (Unity: Assets, Godot: thư mục dự án, Unreal: Content — hoặc thư mục Sprites · Art · Textures bên trong nếu có).","Projects recently opened in Unity Hub, the Godot project manager, the Unreal editor and Aseprite. The folder to open is the one best suited for art in each (Unity: Assets, Godot: the project folder, Unreal: Content — or a Sprites · Art · Textures folder inside if there is one)."
 StartStrings.HubProjects,Dự án game engine (nhấp đúp để mở thư mục đồ họa),Game engine projects (double-click to open the art folder)
+StartStrings.MyPictures,Tranh của tôi (chạm để mở),My pictures (tap to open)
+StartStrings.MyPicturesEmpty,"Chưa có tranh nào. Tạo bằng ""Dự án mới…"" hoặc đưa vào bằng ""Mở tệp…"".","No pictures yet. Make one with ""New project…"" or bring one in with ""Open file…""."
+StartStrings.MyPicturesInfo,"Tranh (dự án, ảnh, hoạt hình) trong thư mục tài liệu của ứng dụng, mới sửa gần đây trước. Nối thiết bị với PC qua USB để chép tệp vào và ra khỏi thư mục này.
+{path}","Pictures (projects, images, animations) in the app's documents folder, most recently changed first. Connect the device to a PC over USB to copy files in and out of this folder.
+{path}"
 StartStrings.NewProject,Dự án mới…,New project…
+StartStrings.OpenFile,Mở tệp…,Open file…
 StartStrings.OpenFolder,Mở thư mục…,Open folder…
 StartStrings.PathMissing,"Đường dẫn này không còn tồn tại (có thể đã bị di chuyển hoặc xóa). Đang xóa khỏi danh sách:
 {path}","This path no longer exists (it may have been moved or deleted). Removing it from the list:
@@ -6647,7 +6653,9 @@ StartStrings.PathMissing,"Đường dẫn này không còn tồn tại (có th�
 StartStrings.RecentFiles,Tệp gần đây (nhấp đúp),Recent files (double-click)
 StartStrings.RecentFolders,Thư mục gần đây (nhấp đúp),Recent folders (double-click)
 StartStrings.RefreshHub,Làm mới danh sách dự án,Refresh project list
+StartStrings.RefreshPictures,Làm mới,Refresh
 StartStrings.Subtitle,Trình chỉnh sửa pixel art cho game — chọn một thư mục hoặc dự án game engine.,Pixel art editor for games — choose a folder or a game engine project.
+StartStrings.SubtitleMobile,Trình vẽ pixel art cho game — chọn một bức tranh hoặc bắt đầu tranh mới.,Pixel art editor for games — pick a picture or start a new one.
 CoreStrings.AnimImport_NoAnimations,Tệp đã chọn không chứa hoạt ảnh nào.,The selected file contains no animation.
 CoreStrings.AnimImport_NoMatchingBones,Không có tên xương nào của hoạt ảnh khớp với xương của nhân vật. Nhân vật và hoạt ảnh phải dùng cùng một khung xương (ví dụ: cả hai đều tải từ Mixamo).,"None of the animation's bone names match the character's bones. The character and the animation must use the same skeleton (for example, both downloaded from Mixamo)."
 CoreStrings.AnimImport_Warning_DuplicateBone,Nhiều xương có cùng tên; hoạt ảnh chỉ được gắn vào một trong số đó: {bone},Several bones share the same name; the animation is attached to only one of them: {bone}

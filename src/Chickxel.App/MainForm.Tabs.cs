@@ -264,7 +264,7 @@ public sealed partial class MainForm
             {
                 // 마지막 탭을 닫음: 문서 없음 → 시작 화면(앱을 처음 켤 때와 같음, Unity 프로젝트 목록도 새로).
                 if (_ctx.Project is not null) _ctx.SetProject(null);
-                _start.LoadHub();
+                _start.Refresh();
             }
             else LoadTab(target);
             _browser.SelectFile(CurrentTilePath);

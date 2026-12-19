@@ -6655,7 +6655,13 @@ StartStrings.HubFolderMissing,"找不到项目文件夹：
 {path}"
 StartStrings.HubInfo,最近在 Unity Hub、Godot 项目管理器、Unreal 编辑器和 Aseprite 中打开的项目。打开的文件夹是各项目中最适合存放美术资源的文件夹（Unity：Assets；Godot：项目文件夹；Unreal：Content，如其中有 Sprites · Art · Textures 等文件夹则打开该文件夹）。,"Projects recently opened in Unity Hub, the Godot project manager, the Unreal editor and Aseprite. The folder to open is the one best suited for art in each (Unity: Assets, Godot: the project folder, Unreal: Content — or a Sprites · Art · Textures folder inside if there is one)."
 StartStrings.HubProjects,游戏引擎项目（双击打开美术文件夹）,Game engine projects (double-click to open the art folder)
+StartStrings.MyPictures,我的图片（点按打开）,My pictures (tap to open)
+StartStrings.MyPicturesEmpty,还没有图片。用“新建项目…”新建，或用“打开文件…”导入。,"No pictures yet. Make one with ""New project…"" or bring one in with ""Open file…""."
+StartStrings.MyPicturesInfo,"按最近修改的顺序显示应用文档文件夹中的图片（项目、图像、动画）。用 USB 把设备连到电脑，就能通过这个文件夹传输文件。
+{path}","Pictures (projects, images, animations) in the app's documents folder, most recently changed first. Connect the device to a PC over USB to copy files in and out of this folder.
+{path}"
 StartStrings.NewProject,新建项目…,New project…
+StartStrings.OpenFile,打开文件…,Open file…
 StartStrings.OpenFolder,打开文件夹…,Open folder…
 StartStrings.PathMissing,"此路径已不存在（可能已被移动或删除），将从列表中移除：
 {path}","This path no longer exists (it may have been moved or deleted). Removing it from the list:
@@ -6663,7 +6669,9 @@ StartStrings.PathMissing,"此路径已不存在（可能已被移动或删除）
 StartStrings.RecentFiles,最近文件（双击）,Recent files (double-click)
 StartStrings.RecentFolders,最近文件夹（双击）,Recent folders (double-click)
 StartStrings.RefreshHub,刷新项目列表,Refresh project list
+StartStrings.RefreshPictures,刷新,Refresh
 StartStrings.Subtitle,面向游戏的像素画编辑器 — 请选择文件夹或游戏引擎项目。,Pixel art editor for games — choose a folder or a game engine project.
+StartStrings.SubtitleMobile,游戏像素画编辑器 — 选择一张图片或新建一张。,Pixel art editor for games — pick a picture or start a new one.
 CoreStrings.AnimImport_NoAnimations,所选文件不包含动画。,The selected file contains no animation.
 CoreStrings.AnimImport_NoMatchingBones,动画的骨骼名称与角色的骨骼均不匹配。角色和动画必须使用相同的骨架（例如都从 Mixamo 下载）。,"None of the animation's bone names match the character's bones. The character and the animation must use the same skeleton (for example, both downloaded from Mixamo)."
 CoreStrings.AnimImport_Warning_DuplicateBone,多个骨骼同名，动画仅应用于其中一个：{bone},"Several bones share the same name; the animation is attached to only one of them: {bone}"

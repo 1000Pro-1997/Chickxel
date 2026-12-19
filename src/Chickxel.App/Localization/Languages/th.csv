@@ -6639,7 +6639,13 @@ StartStrings.HubFolderMissing,"ไม่พบโฟลเดอร์โปร�
 {path}"
 StartStrings.HubInfo,"โปรเจกต์ที่เปิดล่าสุดใน Unity Hub, ตัวจัดการโปรเจกต์ Godot, ตัวแก้ไข Unreal และ Aseprite โฟลเดอร์ที่จะเปิดคือโฟลเดอร์ที่เหมาะกับงานศิลป์ที่สุดในแต่ละโปรเจกต์ (Unity: Assets, Godot: โฟลเดอร์โปรเจกต์, Unreal: Content — หรือโฟลเดอร์ Sprites · Art · Textures ภายในหากมี)","Projects recently opened in Unity Hub, the Godot project manager, the Unreal editor and Aseprite. The folder to open is the one best suited for art in each (Unity: Assets, Godot: the project folder, Unreal: Content — or a Sprites · Art · Textures folder inside if there is one)."
 StartStrings.HubProjects,โปรเจกต์เกมเอนจิน (ดับเบิลคลิกเพื่อเปิดโฟลเดอร์งานศิลป์),Game engine projects (double-click to open the art folder)
+StartStrings.MyPictures,รูปของฉัน (แตะเพื่อเปิด),My pictures (tap to open)
+StartStrings.MyPicturesEmpty,"ยังไม่มีรูป สร้างด้วย ""โปรเจกต์ใหม่…"" หรือนำเข้าด้วย ""เปิดไฟล์…""","No pictures yet. Make one with ""New project…"" or bring one in with ""Open file…""."
+StartStrings.MyPicturesInfo,"รูป (โปรเจกต์ ภาพ แอนิเมชัน) ในโฟลเดอร์เอกสารของแอป เรียงจากที่แก้ไขล่าสุด เชื่อมต่ออุปกรณ์กับพีซีผ่าน USB เพื่อคัดลอกไฟล์เข้าและออกจากโฟลเดอร์นี้
+{path}","Pictures (projects, images, animations) in the app's documents folder, most recently changed first. Connect the device to a PC over USB to copy files in and out of this folder.
+{path}"
 StartStrings.NewProject,โปรเจกต์ใหม่…,New project…
+StartStrings.OpenFile,เปิดไฟล์…,Open file…
 StartStrings.OpenFolder,เปิดโฟลเดอร์…,Open folder…
 StartStrings.PathMissing,"พาธนี้ไม่มีอยู่แล้ว (อาจถูกย้ายหรือลบ) กำลังนำออกจากรายการ:
 {path}","This path no longer exists (it may have been moved or deleted). Removing it from the list:
@@ -6647,7 +6653,9 @@ StartStrings.PathMissing,"พาธนี้ไม่มีอยู่แล้
 StartStrings.RecentFiles,ไฟล์ล่าสุด (ดับเบิลคลิก),Recent files (double-click)
 StartStrings.RecentFolders,โฟลเดอร์ล่าสุด (ดับเบิลคลิก),Recent folders (double-click)
 StartStrings.RefreshHub,รีเฟรชรายการโปรเจกต์,Refresh project list
+StartStrings.RefreshPictures,รีเฟรช,Refresh
 StartStrings.Subtitle,โปรแกรมแก้ไขพิกเซลอาร์ตสำหรับเกม — เลือกโฟลเดอร์หรือโปรเจกต์เกมเอนจิน,Pixel art editor for games — choose a folder or a game engine project.
+StartStrings.SubtitleMobile,โปรแกรมวาดพิกเซลอาร์ตสำหรับเกม — เลือกรูปหรือเริ่มรูปใหม่,Pixel art editor for games — pick a picture or start a new one.
 CoreStrings.AnimImport_NoAnimations,ไฟล์ที่เลือกไม่มีแอนิเมชัน,The selected file contains no animation.
 CoreStrings.AnimImport_NoMatchingBones,ไม่มีชื่อกระดูกในแอนิเมชันที่ตรงกับกระดูกของตัวละคร ตัวละครและแอนิเมชันต้องใช้โครงกระดูกเดียวกัน (เช่น ดาวน์โหลดทั้งคู่จาก Mixamo),"None of the animation's bone names match the character's bones. The character and the animation must use the same skeleton (for example, both downloaded from Mixamo)."
 CoreStrings.AnimImport_Warning_DuplicateBone,มีกระดูกหลายชิ้นใช้ชื่อเดียวกัน แอนิเมชันจะผูกกับกระดูกเพียงชิ้นเดียว: {bone},Several bones share the same name; the animation is attached to only one of them: {bone}

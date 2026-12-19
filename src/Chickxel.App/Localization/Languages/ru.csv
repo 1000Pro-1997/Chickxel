@@ -6655,7 +6655,13 @@ StartStrings.HubFolderMissing,"Папка проекта не найдена:
 {path}"
 StartStrings.HubInfo,"Проекты, недавно открытые в Unity Hub, менеджере проектов Godot, редакторе Unreal и Aseprite. Открывается папка, лучше всего подходящая для графики (Unity: Assets, Godot: папка проекта, Unreal: Content — или вложенная папка Sprites · Art · Textures, если она есть).","Projects recently opened in Unity Hub, the Godot project manager, the Unreal editor and Aseprite. The folder to open is the one best suited for art in each (Unity: Assets, Godot: the project folder, Unreal: Content — or a Sprites · Art · Textures folder inside if there is one)."
 StartStrings.HubProjects,Проекты игровых движков (двойной щелчок открывает папку с графикой),Game engine projects (double-click to open the art folder)
+StartStrings.MyPictures,"Мои рисунки (нажмите, чтобы открыть)",My pictures (tap to open)
+StartStrings.MyPicturesEmpty,Рисунков пока нет. Создайте рисунок кнопкой «Новый проект…» или добавьте кнопкой «Открыть файл…».,"No pictures yet. Make one with ""New project…"" or bring one in with ""Open file…""."
+StartStrings.MyPicturesInfo,"Рисунки (проекты, изображения, анимации) из папки документов приложения, сначала недавно изменённые. Подключите устройство к ПК по USB, чтобы копировать файлы в эту папку и из неё.
+{path}","Pictures (projects, images, animations) in the app's documents folder, most recently changed first. Connect the device to a PC over USB to copy files in and out of this folder.
+{path}"
 StartStrings.NewProject,Новый проект…,New project…
+StartStrings.OpenFile,Открыть файл…,Open file…
 StartStrings.OpenFolder,Открыть папку…,Open folder…
 StartStrings.PathMissing,"Этот путь больше не существует (возможно, он перемещён или удалён). Он будет удалён из списка:
 {path}","This path no longer exists (it may have been moved or deleted). Removing it from the list:
@@ -6663,7 +6669,9 @@ StartStrings.PathMissing,"Этот путь больше не существуе
 StartStrings.RecentFiles,Недавние файлы (двойной щелчок),Recent files (double-click)
 StartStrings.RecentFolders,Недавние папки (двойной щелчок),Recent folders (double-click)
 StartStrings.RefreshHub,Обновить список проектов,Refresh project list
+StartStrings.RefreshPictures,Обновить,Refresh
 StartStrings.Subtitle,Редактор пиксель-арта для игр — выберите папку или проект игрового движка.,Pixel art editor for games — choose a folder or a game engine project.
+StartStrings.SubtitleMobile,Редактор пиксель-арта для игр — выберите рисунок или начните новый.,Pixel art editor for games — pick a picture or start a new one.
 CoreStrings.AnimImport_NoAnimations,В выбранном файле нет анимации.,The selected file contains no animation.
 CoreStrings.AnimImport_NoMatchingBones,"Ни одно имя кости в анимации не совпадает с костями персонажа. Персонаж и анимация должны использовать один скелет (например, оба загружены с Mixamo).","None of the animation's bone names match the character's bones. The character and the animation must use the same skeleton (for example, both downloaded from Mixamo)."
 CoreStrings.AnimImport_Warning_DuplicateBone,"Несколько костей имеют одинаковое имя; анимация привязана только к одной из них: {bone}","Several bones share the same name; the animation is attached to only one of them: {bone}"

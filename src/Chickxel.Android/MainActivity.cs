@@ -32,7 +32,10 @@ public sealed class MainActivity : AvaloniaMainActivity<App.App>
             MobileFiles.DocumentsFolder = Path.Combine(documents, "Chickxel");
         App.App.PrepareMobile();
         MobileShell.RunNestedLoop = NestedLoopRunner.Run;
-        return base.CustomizeAppBuilder(builder).LogToTrace();
+        // 화면은 CPU로 그린다: GPU(EGL)로 그리면 앱이 만든 비트맵(캔버스 그림·썸네일·움짤 — BGRA WriteableBitmap)이 GL 텍스처로
+        // 올라가지 못해 빈칸으로 보였다(에뮬레이터에서 확인, glTexImage2D 형식 오류). 다른 GPU 경로를 확인하기 전까지 CPU 그리기만 쓴다.
+        return base.CustomizeAppBuilder(builder).LogToTrace()
+            .With(new AndroidPlatformOptions { RenderingMode = [AndroidRenderingMode.Software] });
     }
 
     protected override void OnCreate(Bundle? savedInstanceState)

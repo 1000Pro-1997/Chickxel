@@ -6655,7 +6655,13 @@ StartStrings.HubFolderMissing,"No se encontró la carpeta del proyecto:
 {path}"
 StartStrings.HubInfo,"Proyectos abiertos recientemente en Unity Hub, el gestor de proyectos de Godot, el editor de Unreal y Aseprite. La carpeta que se abre es la más adecuada para el arte en cada uno (Unity: Assets, Godot: la carpeta del proyecto, Unreal: Content, o una carpeta Sprites · Art · Textures dentro si existe).","Projects recently opened in Unity Hub, the Godot project manager, the Unreal editor and Aseprite. The folder to open is the one best suited for art in each (Unity: Assets, Godot: the project folder, Unreal: Content — or a Sprites · Art · Textures folder inside if there is one)."
 StartStrings.HubProjects,Proyectos de motores de juego (doble clic para abrir la carpeta de arte),Game engine projects (double-click to open the art folder)
+StartStrings.MyPictures,Mis imágenes (toca para abrir),My pictures (tap to open)
+StartStrings.MyPicturesEmpty,Aún no hay imágenes. Crea una con «Nuevo proyecto…» o trae una con «Abrir archivo…».,"No pictures yet. Make one with ""New project…"" or bring one in with ""Open file…""."
+StartStrings.MyPicturesInfo,"Imágenes (proyectos, imágenes, animaciones) de la carpeta de documentos de la app, de la más reciente a la más antigua. Conecta el dispositivo a un PC por USB para copiar archivos a esta carpeta o desde ella.
+{path}","Pictures (projects, images, animations) in the app's documents folder, most recently changed first. Connect the device to a PC over USB to copy files in and out of this folder.
+{path}"
 StartStrings.NewProject,Nuevo proyecto…,New project…
+StartStrings.OpenFile,Abrir archivo…,Open file…
 StartStrings.OpenFolder,Abrir carpeta…,Open folder…
 StartStrings.PathMissing,"Esta ruta ya no existe (puede haberse movido o eliminado). Se quitará de la lista:
 {path}","This path no longer exists (it may have been moved or deleted). Removing it from the list:
@@ -6663,7 +6669,9 @@ StartStrings.PathMissing,"Esta ruta ya no existe (puede haberse movido o elimina
 StartStrings.RecentFiles,Archivos recientes (doble clic),Recent files (double-click)
 StartStrings.RecentFolders,Carpetas recientes (doble clic),Recent folders (double-click)
 StartStrings.RefreshHub,Actualizar lista de proyectos,Refresh project list
+StartStrings.RefreshPictures,Actualizar,Refresh
 StartStrings.Subtitle,Editor de pixel art para juegos: elige una carpeta o un proyecto de motor de juego.,Pixel art editor for games — choose a folder or a game engine project.
+StartStrings.SubtitleMobile,Editor de pixel art para juegos — elige una imagen o empieza una nueva.,Pixel art editor for games — pick a picture or start a new one.
 CoreStrings.AnimImport_NoAnimations,El archivo seleccionado no contiene animación.,The selected file contains no animation.
 CoreStrings.AnimImport_NoMatchingBones,"Ningún nombre de hueso de la animación coincide con los huesos del personaje. El personaje y la animación deben usar el mismo esqueleto (por ejemplo, ambos descargados de Mixamo).","None of the animation's bone names match the character's bones. The character and the animation must use the same skeleton (for example, both downloaded from Mixamo)."
 CoreStrings.AnimImport_Warning_DuplicateBone,"Varios huesos comparten el mismo nombre; la animación se aplica solo a uno de ellos: {bone}","Several bones share the same name; the animation is attached to only one of them: {bone}"

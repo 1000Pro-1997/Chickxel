@@ -6655,7 +6655,13 @@ StartStrings.HubFolderMissing,"Proje klasörü bulunamadı:
 {path}"
 StartStrings.HubInfo,"Unity Hub, Godot proje yöneticisi, Unreal düzenleyicisi ve Aseprite'ta son açılan projeler. Açılacak klasör, her birinde çizim için en uygun olandır (Unity: Assets, Godot: proje klasörü, Unreal: Content — veya içinde varsa bir Sprites · Art · Textures klasörü).","Projects recently opened in Unity Hub, the Godot project manager, the Unreal editor and Aseprite. The folder to open is the one best suited for art in each (Unity: Assets, Godot: the project folder, Unreal: Content — or a Sprites · Art · Textures folder inside if there is one)."
 StartStrings.HubProjects,Oyun motoru projeleri (çizim klasörünü açmak için çift tıklayın),Game engine projects (double-click to open the art folder)
+StartStrings.MyPictures,Resimlerim (açmak için dokunun),My pictures (tap to open)
+StartStrings.MyPicturesEmpty,"Henüz resim yok. ""Yeni proje…"" ile oluşturun ya da ""Dosya aç…"" ile getirin.","No pictures yet. Make one with ""New project…"" or bring one in with ""Open file…""."
+StartStrings.MyPicturesInfo,"Uygulamanın belgeler klasöründeki resimler (projeler, görseller, animasyonlar), en son değiştirilen önce. Bu klasöre dosya aktarmak için cihazı USB ile bir PC'ye bağlayın.
+{path}","Pictures (projects, images, animations) in the app's documents folder, most recently changed first. Connect the device to a PC over USB to copy files in and out of this folder.
+{path}"
 StartStrings.NewProject,Yeni proje…,New project…
+StartStrings.OpenFile,Dosya aç…,Open file…
 StartStrings.OpenFolder,Klasör aç…,Open folder…
 StartStrings.PathMissing,"Bu yol artık yok (taşınmış veya silinmiş olabilir). Listeden kaldırılıyor:
 {path}","This path no longer exists (it may have been moved or deleted). Removing it from the list:
@@ -6663,7 +6669,9 @@ StartStrings.PathMissing,"Bu yol artık yok (taşınmış veya silinmiş olabili
 StartStrings.RecentFiles,Son dosyalar (çift tık),Recent files (double-click)
 StartStrings.RecentFolders,Son klasörler (çift tık),Recent folders (double-click)
 StartStrings.RefreshHub,Proje listesini yenile,Refresh project list
+StartStrings.RefreshPictures,Yenile,Refresh
 StartStrings.Subtitle,Oyunlar için piksel sanatı düzenleyicisi — bir klasör veya oyun motoru projesi seçin.,Pixel art editor for games — choose a folder or a game engine project.
+StartStrings.SubtitleMobile,Oyunlar için piksel sanat düzenleyicisi — bir resim seçin ya da yenisine başlayın.,Pixel art editor for games — pick a picture or start a new one.
 CoreStrings.AnimImport_NoAnimations,Seçilen dosya animasyon içermiyor.,The selected file contains no animation.
 CoreStrings.AnimImport_NoMatchingBones,Animasyonun kemik adlarından hiçbiri karakterin kemikleriyle eşleşmiyor. Karakter ve animasyon aynı iskeleti kullanmalıdır (örneğin ikisi de Mixamo'dan indirilmiş olmalı).,"None of the animation's bone names match the character's bones. The character and the animation must use the same skeleton (for example, both downloaded from Mixamo)."
 CoreStrings.AnimImport_Warning_DuplicateBone,"Birkaç kemik aynı adı paylaşıyor; animasyon yalnızca birine bağlandı: {bone}","Several bones share the same name; the animation is attached to only one of them: {bone}"

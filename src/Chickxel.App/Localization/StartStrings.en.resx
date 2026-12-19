@@ -25,4 +25,11 @@
   <data name="HubEmpty" xml:space="preserve"><value>No projects opened in Unity, Godot, Unreal or Aseprite. Use "Open folder" to choose one yourself.</value></data>
   <data name="HubFolderMissing" xml:space="preserve"><value>Project folder not found:
 {path}</value></data>
+  <data name="SubtitleMobile" xml:space="preserve"><value>Pixel art editor for games — pick a picture or start a new one.</value></data>
+  <data name="OpenFile" xml:space="preserve"><value>Open file…</value></data>
+  <data name="RefreshPictures" xml:space="preserve"><value>Refresh</value></data>
+  <data name="MyPictures" xml:space="preserve"><value>My pictures (tap to open)</value></data>
+  <data name="MyPicturesEmpty" xml:space="preserve"><value>No pictures yet. Make one with "New project…" or bring one in with "Open file…".</value></data>
+  <data name="MyPicturesInfo" xml:space="preserve"><value>Pictures (projects, images, animations) in the app's documents folder, most recently changed first. Connect the device to a PC over USB to copy files in and out of this folder.
+{path}</value></data>
 </root>
