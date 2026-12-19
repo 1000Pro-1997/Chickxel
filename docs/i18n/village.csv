@@ -122,7 +122,6 @@ play.missed,놓쳤다…,It got away…,逃げられた…,让它跑了……,�
 play.storage,창고,Storage,倉庫,仓库,倉庫,Almacén,Réserve,Lager,Depósito,Склад,Depo,Gudang,Kho đồ,คลัง
 play.coins,코인,Coins,コイン,金币,金幣,Monedas,Pièces,Münzen,Moedas,Монеты,Para,Koin,Xu,เหรียญ
 play.sell,모두 팔기,Sell everything,全部売る,全部卖掉,全部賣出,Vender todo,Tout vendre,Alles verkaufen,Vender tudo,Продать всё,Her şeyi sat,Jual semua,Bán hết,ขายทั้งหมด
-play.soldToday,오늘은 이미 팔았어요. 내일 다시 팔 수 있어요.,You already sold today. You can sell again tomorrow.,今日はもう売りました。また明日売れます。,今天已经卖过了，明天再来卖吧。,今天已經賣過了，明天才能再賣。,Ya vendiste hoy. Podrás volver a vender mañana.,Vous avez déjà vendu aujourd'hui. Revenez demain.,Du hast heute schon verkauft. Morgen kannst du wieder verkaufen.,Você já vendeu hoje. Pode vender de novo amanhã.,Сегодня вы уже продавали. Снова можно будет завтра.,Bugün zaten satış yaptınız. Yarın yeniden satabilirsiniz.,Anda sudah menjual hari ini. Anda bisa menjual lagi besok.,Hôm nay bạn đã bán rồi. Ngày mai có thể bán tiếp.,วันนี้ขายไปแล้ว พรุ่งนี้ขายได้อีก
 play.sold,{item}코인을 벌었어요,You earned {item} coins,{item}コインを手に入れました,赚到了 {item} 金币,獲得 {item} 金幣,Ganaste monedas: {item},Gain : {item} pièces,Verdient: {item} Münzen,Você ganhou {item} moedas,Получено монет: {item},{item} para kazandınız,Anda mendapat {item} koin,Bạn kiếm được {item} xu,ได้รับ {item} เหรียญ
 play.shop,상점,Shop,ショップ,商店,商店,Tienda,Boutique,Laden,Loja,Магазин,Dükkân,Toko,Cửa hàng,ร้านค้า
 play.build,짓기,Build,建てる,建造,建造,Construir,Construire,Bauen,Construir,Строить,İnşa et,Bangun,Xây,สร้าง
