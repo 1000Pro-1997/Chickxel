@@ -2,6 +2,26 @@
 
 When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This English file is the original; write the same section in Korean in `CHANGELOG.ko.md` with the same heading (`## vX.Y.Z (date)`). Optional `CHANGELOG.<language>.md` files use the same headings. Inside a section, give each change a one-line summary subheading (`### Subheading`) followed directly by two to five short bullet points (`- Sentence`). The release notes and the app's update window read these version sections, preferring the selected UI language and falling back to English.
 
+## v1.14.169 (2026-12-19)
+
+### Shape points and handles in the animation graph
+- In the graph view, small hollow circles (shape points) sit on the curve between keys. Drag one to reshape that span directly; hold Shift to move it one way only.
+- Click a key or shape point to show its handles, and drag a handle end to change slope and length, as in Unity's curve editor or Blender. Shift keeps the length, Alt moves only that side.
+- Handles can be free, aligned, mirrored or (for shape points) auto. The key menu's **Handles** submenu also smooths, flattens or straightens them.
+- Right-click the curve for **Add shape point here**; right-click a shape point to remove it or reset the shaped span. Unity export keeps the shape, and Godot export bakes it into a key per frame.
+
+### More curve shapes and timeline scrolling
+- The key menu's shapes moved into a **Curve** submenu, with six new ones: cubic ease in, out and in-out, overshoot both ways, elastic start and bouncing start.
+- The mouse wheel over the keys now scrolls sideways; Shift+wheel scrolls up and down, Ctrl (Cmd)+wheel zooms the frames and Alt+wheel zooms the graph's values.
+- Dragging with the middle button pans the timeline.
+
+### Empty pictures are not uploaded
+- **Upload to Gallery** stops with a message when a picture is empty (every pixel transparent or one color, in every frame for a GIF), so an untouched new canvas isn't posted by mistake.
+- **Publish Online** shows an error when the list preview is empty. An animated preview passes when any frame shows something.
+
+### Indonesian, Vietnamese and Thai text
+- The Indonesian, Vietnamese and Thai screens show their translations; before, they fell back to English.
+
 ## v1.14.168 (2026-12-07)
 
 ### Unity export reuses what the source files already export

@@ -2,6 +2,26 @@
 
 Bu dosya, CHANGELOG.md dosyasının (İngilizce asıl metin) aynı sürüm başlıklarını kullanan çevirisidir.
 
+## v1.14.169 (2026-12-19)
+
+### Animasyon grafiğinde şekil noktaları ve tutamaçlar
+- Grafik görünümünde anahtarların arasındaki eğri üzerinde küçük içi boş daireler (şekil noktaları) görünür. Birini sürükleyerek o aralığın şeklini doğrudan ayarlayın; Shift ile yalnızca bir yönde hareket eder.
+- Bir anahtara veya şekil noktasına tıklayınca tutamaçları çıkar; ucunu sürükleyerek eğimi ve uzunluğu değiştirin (Unity eğri düzenleyicisi ve Blender'daki gibi). Shift uzunluğu korur, Alt yalnızca o tarafı hareket ettirir.
+- Tutamaçlar serbest, hizalı, simetrik veya (şekil noktalarında) otomatik olabilir. Anahtarın **Tutamaçlar** alt menüsü onları yumuşatır, düzleştirir veya düz çizgi yapar.
+- Eğriye sağ tıklayıp **Buraya şekil noktası ekle**yi seçin; şekil noktasına sağ tıklayarak onu silin ya da ayarlanan aralığı sıfırlayın. Unity dışa aktarımı şekli korur, Godot dışa aktarımı her kareye bir anahtar koyar.
+
+### Daha fazla eğri şekli ve zaman çizelgesinde kaydırma
+- Anahtar menüsündeki şekiller **Eğri** alt menüsüne taşındı ve altı yenisi eklendi: kübik hızlanma, yavaşlama ve hızlanıp yavaşlama, geri çekilip aşma, esnek başlangıç ve zıplayarak başlangıç.
+- Anahtarların üzerinde fare tekerleği artık yatay kaydırır; Shift+tekerlek dikey kaydırır, Ctrl (Cmd)+tekerlek kareleri, Alt+tekerlek grafiğin değerlerini yakınlaştırır.
+- Orta tuşla sürüklemek zaman çizelgesini kaydırır.
+
+### Boş resimler yüklenmez
+- **Galeriye Yükle**, resim boşsa (tüm pikseller saydam ya da tek renk, GIF'te tüm karelerde) bir mesajla durur; böylece el sürülmemiş yeni bir tuval yanlışlıkla paylaşılmaz.
+- **Çevrimiçi Yayımla**, liste önizlemesi boşsa hata gösterir. Hareketli önizleme herhangi bir karede bir şey görünüyorsa geçer.
+
+### Endonezce, Vietnamca ve Tayca metinler
+- Endonezce, Vietnamca ve Tayca arayüz artık çevirilerini gösteriyor; önceden İngilizce görünüyordu.
+
 ## v1.14.168 (2026-12-07)
 
 ### Unity dışa aktarma, kaynak dosyaların zaten aktardıklarını kullanır

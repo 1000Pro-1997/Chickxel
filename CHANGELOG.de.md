@@ -2,6 +2,26 @@
 
 Dies ist eine Übersetzung von CHANGELOG.md (englisches Original) mit denselben Versionsüberschriften.
 
+## v1.14.169 (2026-12-19)
+
+### Formpunkte und Anfasser im Animationsgraphen
+- In der Graphansicht liegen zwischen den Keys kleine hohle Kreise (Formpunkte) auf der Kurve. Zieh einen, um diesen Abschnitt direkt zu formen; mit Shift bewegt er sich nur in eine Richtung.
+- Klick auf einen Key oder Formpunkt zeigt seine Anfasser; zieh ein Ende, um Steigung und Länge zu ändern, wie im Kurveneditor von Unity oder in Blender. Shift behält die Länge, Alt bewegt nur diese Seite.
+- Anfasser können frei, ausgerichtet, gespiegelt oder (bei Formpunkten) automatisch sein. Das Untermenü **Anfasser** des Keys glättet, ebnet oder begradigt sie auch.
+- Rechtsklick auf die Kurve für **Formpunkt hier hinzufügen**, Rechtsklick auf einen Formpunkt zum Entfernen oder Zurücksetzen des Abschnitts. Der Unity-Export behält die Form, der Godot-Export setzt einen Key pro Frame.
+
+### Mehr Kurvenformen und Scrollen in der Zeitleiste
+- Die Formen im Key-Menü liegen jetzt im Untermenü **Kurve**, mit sechs neuen: kubisches Ein-, Aus- und Ein-/Ausblenden, Zurückziehen und Überschwingen, elastischer Start und hüpfender Start.
+- Das Mausrad über den Keys scrollt jetzt seitwärts; Shift+Rad scrollt auf und ab, Strg (Cmd)+Rad zoomt die Frames und Alt+Rad die Werte des Graphen.
+- Ziehen mit der mittleren Taste verschiebt die Zeitleiste.
+
+### Leere Bilder werden nicht hochgeladen
+- **In Galerie hochladen** bricht mit einem Hinweis ab, wenn ein Bild leer ist (alle Pixel transparent oder einfarbig, bei einem GIF in allen Frames), damit keine unberührte neue Leinwand aus Versehen gepostet wird.
+- **Online veröffentlichen** zeigt einen Fehler, wenn die Listenvorschau leer ist. Eine animierte Vorschau gilt, sobald ein Frame etwas zeigt.
+
+### Indonesische, vietnamesische und thailändische Texte
+- Die Oberfläche auf Indonesisch, Vietnamesisch und Thailändisch zeigt ihre Übersetzungen; vorher erschien sie auf Englisch.
+
 ## v1.14.168 (2026-12-07)
 
 ### Unity-Export nutzt, was die Quelldateien schon exportieren

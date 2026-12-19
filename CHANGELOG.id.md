@@ -2,6 +2,26 @@
 
 File ini adalah terjemahan dari CHANGELOG.md (teks asli berbahasa Inggris) yang menggunakan judul versi yang sama.
 
+## v1.14.169 (2026-12-19)
+
+### Titik bentuk dan pegangan di grafik animasi
+- Di tampilan grafik, lingkaran kecil berlubang (titik bentuk) muncul di kurva di antara kunci. Seret untuk membentuk ruas itu secara langsung; tahan Shift untuk bergerak ke satu arah saja.
+- Klik kunci atau titik bentuk untuk menampilkan pegangannya, lalu seret ujungnya untuk mengubah kemiringan dan panjang, seperti di editor kurva Unity atau Blender. Shift mempertahankan panjang, Alt hanya menggerakkan sisi itu.
+- Pegangan bisa bebas, sejajar, simetris, atau (untuk titik bentuk) otomatis. Submenu **Pegangan** pada kunci juga menghaluskan, mendatarkan, atau meluruskannya.
+- Klik kanan kurva untuk **Tambah titik bentuk di sini**, klik kanan titik bentuk untuk menghapusnya atau mengembalikan ruasnya. Ekspor Unity mempertahankan bentuknya, ekspor Godot memecahnya menjadi kunci per frame.
+
+### Bentuk kurva baru dan gulir linimasa
+- Bentuk di menu kunci dipindahkan ke submenu **Kurva**, dengan enam bentuk baru: kubik masuk, keluar, dan masuk-keluar, tarik lalu lewati, mulai elastis, dan mulai memantul.
+- Roda mouse di atas kunci kini menggulir ke samping; Shift+roda menggulir ke atas-bawah, Ctrl (Cmd)+roda memperbesar frame, dan Alt+roda memperbesar nilai grafik.
+- Menyeret dengan tombol tengah menggeser linimasa.
+
+### Gambar kosong tidak diunggah
+- **Unggah ke Galeri** berhenti dengan pesan jika gambar kosong (semua piksel transparan atau satu warna, di semua frame untuk GIF), agar kanvas baru yang belum disentuh tidak terunggah tanpa sengaja.
+- **Terbitkan Online** menampilkan galat jika pratinjau daftar kosong. Pratinjau animasi lolos jika ada satu frame yang menampilkan sesuatu.
+
+### Teks bahasa Indonesia, Vietnam, dan Thai
+- Tampilan bahasa Indonesia, Vietnam, dan Thai kini menampilkan terjemahannya; sebelumnya muncul dalam bahasa Inggris.
+
 ## v1.14.168 (2026-12-07)
 
 ### Ekspor Unity memakai ulang yang sudah diekspor file sumber

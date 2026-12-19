@@ -2,6 +2,26 @@
 
 Esta é uma tradução do CHANGELOG.md (original em inglês) com os mesmos títulos de versão.
 
+## v1.14.169 (2026-12-19)
+
+### Pontos de forma e alças no gráfico de animação
+- Na visualização de gráfico, pequenos círculos vazados (pontos de forma) aparecem na curva entre as chaves. Arraste um para moldar aquele trecho; segure Shift para mover só em uma direção.
+- Clique em uma chave ou ponto de forma para ver suas alças e arraste a ponta para mudar inclinação e comprimento, como no editor de curvas do Unity ou no Blender. Shift mantém o comprimento e Alt move só aquele lado.
+- As alças podem ser livres, alinhadas, espelhadas ou (nos pontos de forma) automáticas. O submenu **Alças** da chave também as suaviza, achata ou endireita.
+- Clique com o botão direito na curva para **Adicionar ponto de forma aqui** e em um ponto de forma para removê-lo ou redefinir o trecho. A exportação para Unity mantém a forma e a do Godot a converte em uma chave por frame.
+
+### Mais formas de curva e rolagem da linha do tempo
+- As formas do menu da chave foram para o submenu **Curva**, com seis novas: entrada, saída e entrada-saída cúbicas, recuo e ultrapassagem, início elástico e início quicando.
+- A roda sobre as chaves agora rola na horizontal; Shift+roda rola na vertical, Ctrl (Cmd)+roda amplia os frames e Alt+roda amplia os valores do gráfico.
+- Arrastar com o botão do meio move a linha do tempo.
+
+### Imagens vazias não são enviadas
+- **Enviar à galeria** para com um aviso quando uma imagem está vazia (todos os pixels transparentes ou de uma só cor, em todos os frames de um GIF), para não publicar por engano uma tela nova intocada.
+- **Publicar online** mostra um erro quando a prévia da lista está vazia. Uma prévia animada passa se algum frame mostrar algo.
+
+### Textos em indonésio, vietnamita e tailandês
+- As telas em indonésio, vietnamita e tailandês mostram suas traduções; antes apareciam em inglês.
+
 ## v1.14.168 (2026-12-07)
 
 ### A exportação para Unity reutiliza o que os arquivos de origem já exportam

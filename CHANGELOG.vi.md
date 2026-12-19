@@ -2,6 +2,26 @@
 
 Tệp này là bản dịch của CHANGELOG.md (bản gốc tiếng Anh) và dùng cùng các tiêu đề phiên bản.
 
+## v1.14.169 (2026-12-19)
+
+### Điểm hình dạng và tay cầm trong đồ thị hoạt ảnh
+- Ở chế độ đồ thị, các vòng tròn rỗng nhỏ (điểm hình dạng) nằm trên đường cong giữa các khóa. Kéo một điểm để chỉnh trực tiếp hình dạng đoạn đó; giữ Shift để chỉ di chuyển theo một hướng.
+- Bấm vào khóa hoặc điểm hình dạng để hiện tay cầm, rồi kéo đầu tay cầm để đổi độ dốc và độ dài, giống trình chỉnh đường cong của Unity hay Blender. Shift giữ nguyên độ dài, Alt chỉ di chuyển phía đó.
+- Tay cầm có thể là tự do, thẳng hàng, đối xứng hoặc (với điểm hình dạng) tự động. Menu con **Tay cầm** của khóa cũng làm mượt, làm phẳng hoặc làm thẳng chúng.
+- Bấm chuột phải vào đường cong để chọn **Thêm điểm hình dạng tại đây**, bấm chuột phải vào điểm hình dạng để xóa hoặc khôi phục đoạn đã chỉnh. Xuất sang Unity giữ nguyên hình dạng, xuất sang Godot trải thành một khóa mỗi khung hình.
+
+### Thêm hình dạng đường cong và cuộn dòng thời gian
+- Các hình dạng trong menu khóa được chuyển vào menu con **Đường cong**, thêm sáu loại mới: vào, ra và vào-ra bậc ba, lùi rồi vượt, khởi đầu đàn hồi và khởi đầu nảy.
+- Con lăn chuột trên vùng khóa giờ cuộn ngang; Shift+con lăn cuộn dọc, Ctrl (Cmd)+con lăn phóng to khung hình, Alt+con lăn phóng to giá trị đồ thị.
+- Kéo bằng nút giữa để di chuyển dòng thời gian.
+
+### Không tải lên hình trống
+- **Tải lên Thư viện** dừng và báo khi hình trống (mọi điểm ảnh trong suốt hoặc cùng một màu, ở mọi khung hình với GIF), để không vô tình đăng một canvas mới chưa vẽ gì.
+- **Xuất bản trực tuyến** báo lỗi khi ảnh xem trước trong danh sách trống. Ảnh xem trước động được chấp nhận nếu có một khung hình hiện nội dung.
+
+### Văn bản tiếng Indonesia, tiếng Việt và tiếng Thái
+- Giao diện tiếng Indonesia, tiếng Việt và tiếng Thái giờ hiện đúng bản dịch; trước đây hiện bằng tiếng Anh.
+
 ## v1.14.168 (2026-12-07)
 
 ### Xuất Unity dùng lại những gì tệp nguồn đã xuất

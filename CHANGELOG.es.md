@@ -2,6 +2,26 @@
 
 Esta es una traducción de CHANGELOG.md (original en inglés) con los mismos encabezados de versión.
 
+## v1.14.169 (2026-12-19)
+
+### Puntos de forma y manejadores en el gráfico de animación
+- En la vista de gráfico, entre las claves aparecen pequeños círculos huecos (puntos de forma) sobre la curva. Arrástralos para dar forma a ese tramo; con Shift se mueven solo en una dirección.
+- Haz clic en una clave o un punto de forma para ver sus manejadores y arrastra un extremo para cambiar la pendiente y la longitud, como en el editor de curvas de Unity o en Blender. Shift mantiene la longitud y Alt mueve solo ese lado.
+- Los manejadores pueden ser libres, alineados, simétricos o (en puntos de forma) automáticos. El submenú **Manejadores** de la clave también los suaviza, aplana o endereza.
+- Haz clic derecho en la curva para **Añadir punto de forma aquí** y en un punto de forma para eliminarlo o restablecer el tramo. La exportación a Unity conserva la forma y la de Godot la convierte en una clave por fotograma.
+
+### Más formas de curva y desplazamiento de la línea de tiempo
+- Las formas del menú de la clave pasaron al submenú **Curva**, con seis nuevas: entrada, salida y entrada-salida cúbicas, retroceso y rebase, inicio elástico e inicio con rebote.
+- La rueda sobre las claves ahora desplaza en horizontal; Shift+rueda desplaza en vertical, Ctrl (Cmd)+rueda amplía los fotogramas y Alt+rueda amplía los valores del gráfico.
+- Arrastrar con el botón central mueve la línea de tiempo.
+
+### No se suben imágenes vacías
+- **Subir a la galería** se detiene con un aviso si una imagen está vacía (todos los píxeles transparentes o de un solo color, en todos los fotogramas de un GIF), para no publicar por error un lienzo nuevo sin tocar.
+- **Publicar en línea** muestra un error si la vista previa de la lista está vacía. Una vista previa animada pasa si algún fotograma muestra algo.
+
+### Textos en indonesio, vietnamita y tailandés
+- Las pantallas en indonesio, vietnamita y tailandés muestran sus traducciones; antes aparecían en inglés.
+
 ## v1.14.168 (2026-12-07)
 
 ### La exportación a Unity reutiliza lo que ya exportan los archivos de origen

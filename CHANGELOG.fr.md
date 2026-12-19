@@ -2,6 +2,26 @@
 
 Ceci est une traduction de CHANGELOG.md (original en anglais) avec les mêmes titres de version.
 
+## v1.14.169 (2026-12-19)
+
+### Points de forme et poignées dans le graphe d'animation
+- Dans la vue graphe, de petits cercles creux (points de forme) apparaissent sur la courbe entre les clés. Faites-en glisser un pour façonner ce segment ; avec Maj, il ne bouge que dans une direction.
+- Cliquez sur une clé ou un point de forme pour afficher ses poignées, puis faites glisser une extrémité pour changer la pente et la longueur, comme dans l'éditeur de courbes d'Unity ou Blender. Maj garde la longueur, Alt ne bouge que ce côté.
+- Les poignées peuvent être libres, alignées, symétriques ou (pour les points de forme) automatiques. Le sous-menu **Poignées** de la clé les lisse, les aplatit ou les redresse aussi.
+- Clic droit sur la courbe pour **Ajouter un point de forme ici**, clic droit sur un point de forme pour le supprimer ou réinitialiser le segment. L'export Unity garde la forme, l'export Godot la convertit en une clé par frame.
+
+### Plus de formes de courbe et défilement de la timeline
+- Les formes du menu de la clé sont passées dans le sous-menu **Courbe**, avec six nouvelles : entrée, sortie et entrée-sortie cubiques, recul et dépassement, départ élastique et départ rebondissant.
+- La molette sur les clés fait maintenant défiler horizontalement ; Maj+molette fait défiler verticalement, Ctrl (Cmd)+molette zoome les frames et Alt+molette les valeurs du graphe.
+- Glisser avec le bouton du milieu déplace la timeline.
+
+### Les images vides ne sont pas publiées
+- **Publier dans la galerie** s'arrête avec un message si une image est vide (tous les pixels transparents ou d'une seule couleur, dans toutes les frames d'un GIF), pour ne pas publier par erreur un canevas neuf.
+- **Publier en ligne** affiche une erreur si l'aperçu de la liste est vide. Un aperçu animé passe dès qu'une frame montre quelque chose.
+
+### Textes en indonésien, vietnamien et thaï
+- L'interface en indonésien, vietnamien et thaï affiche ses traductions ; avant, elle apparaissait en anglais.
+
 ## v1.14.168 (2026-12-07)
 
 ### L'export Unity réutilise ce que les fichiers source exportent déjà
