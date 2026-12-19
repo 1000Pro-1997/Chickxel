@@ -408,11 +408,29 @@ UiStrings.Anim_ClipToLabel,Bis,To
 UiStrings.Anim_CreateEmpty,Leeres Objekt erstellen,Create empty
 UiStrings.Anim_DeleteAllKeys,Alle Keys löschen,Delete all keys
 UiStrings.Anim_DeleteKey,Key löschen,Delete key
+UiStrings.Anim_ShapeAddPoint,Formpunkt hier hinzufügen,Add shape point here
+UiStrings.Anim_ShapeRemovePoint,Formpunkt entfernen,Remove shape point
+UiStrings.Anim_ShapeReset,Angepasste Form zurücksetzen,Reset shaped curve
+UiStrings.Anim_HandleMenu,Anfasser,Handles
+UiStrings.Anim_HandleFree,Frei (links und rechts getrennt),Free (left and right separately)
+UiStrings.Anim_HandleAligned,"Ausgerichtet (gleiche Richtung, eigene Längen)","Aligned (same direction, separate lengths)"
+UiStrings.Anim_HandleMirrored,Gespiegelt (gleiche Richtung und Länge),Mirrored (same direction and length)
+UiStrings.Anim_HandleAuto,Automatisch (glatt durch Nachbarn),Auto (smooth through neighbors)
+UiStrings.Anim_HandleSmooth,Glätten (Steigung durch Nachbarschlüssel),Smooth (slope through neighbor keys)
+UiStrings.Anim_HandleFlat,Flach,Flat
+UiStrings.Anim_HandleLinear,Linear (zu Nachbarschlüsseln),Linear (point at neighbor keys)
 UiStrings.Anim_DeleteKeyAt,Key in Frame {0} löschen,Delete key at frame {0}
 UiStrings.Anim_Duplicate,Duplizieren (Ctrl+D),Duplicate (Ctrl+D)
 UiStrings.Anim_EaseBackIn,"Back In (ausholen, dann los)","Back in (pull back, then go)"
 UiStrings.Anim_EaseBackOut,"Back Out (überschießen, dann zurück)","Back out (overshoot, then settle)"
 UiStrings.Anim_EaseBounceOut,Bounce Out,Bounce out
+UiStrings.Anim_EaseMenu,Kurve,Curve
+UiStrings.Anim_EaseCubicIn,Starkes Ease In,Strong ease in
+UiStrings.Anim_EaseCubicOut,Starkes Ease Out,Strong ease out
+UiStrings.Anim_EaseCubicInOut,Starkes Ease In und Out,Strong ease in and out
+UiStrings.Anim_EaseBackInOut,"Back In und Out (ausholen, überschießen, zurück)","Back in and out (pull back, overshoot, settle)"
+UiStrings.Anim_EaseElasticIn,"Elastic In (schwingen, dann los)","Elastic in (wobble, then go)"
+UiStrings.Anim_EaseBounceIn,"Bounce In (hüpfen, dann los)","Bounce in (bounce, then go)"
 UiStrings.Anim_EaseElasticOut,Elastic Out (auspendeln),Elastic out (wobble to a stop)
 UiStrings.Anim_EaseIn,Ease In,Ease in
 UiStrings.Anim_EaseInOut,Ease In und Out,Ease in and out

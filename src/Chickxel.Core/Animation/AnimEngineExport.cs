@@ -144,10 +144,11 @@ public static partial class AnimEngineExport
     }
 
     /// <summary>
-    /// 값이 바뀌는 트랙(키가 없거나 모두 같은 값이면 null — 고정 값). 엔진이 따라 할 수 없는 모양(<paramref name="exact"/>가 아님)의 구간은 프레임마다 키로 푼다.
+    /// 값이 바뀌는 트랙(키가 없거나 모두 같은 값이면 null — 고정 값). 엔진이 따라 할 수 없는 모양(<paramref name="exact"/>가 아님)의 구간과,
+    /// <paramref name="shapes"/>가 아니면 직접 다듬은 모양의 구간도 프레임마다 키로 푼다.
     /// </summary>
-    private static AnimTrack? Moving(AnimObject o, AnimProperty p, Func<AnimEase, bool> exact)
-        => o.TrackOf(p) is { } t && !AnimCurves.IsConstant(t) ? t.Baked(exact) : null;
+    private static AnimTrack? Moving(AnimObject o, AnimProperty p, Func<AnimEase, bool> exact, bool shapes)
+        => o.TrackOf(p) is { } t && !AnimCurves.IsConstant(t) ? t.Baked(exact, shapes) : null;
 
     /// <summary>장면 프레임에 보이는 그림 프레임 번호(그림 애니메이션 키대로 — 같은 그림이 여러 번 있으면 처음 것, 내용이 같아 결과도 같음).</summary>
     private static int FrameIndexAt(AnimScene scene, AnimObject o, int frame)
@@ -175,7 +176,7 @@ public static partial class AnimEngineExport
     /// 아니면 프레임마다 자른 값을 쓴다.
     /// </summary>
     private static bool OpacityInRange(AnimTrack track)
-        => track.Keys.All(k => k.Value is >= 0 and <= 1) && track.Keys.SkipLast(1).All(k => !AnimTrack.Overshoots(k.Ease));
+        => track.Keys.All(k => k.Value is >= 0 and <= 1) && track.Keys.SkipLast(1).All(k => !AnimTrack.Overshoots(k));
 
     private static double Opacity(AnimObject o, double frame) => Math.Clamp(o.Evaluate(AnimProperty.Opacity, frame), 0, 1);
 

@@ -149,6 +149,8 @@ public static class AnimSceneFile
                 ["v"] = k.Value,
                 ["e"] = k.Ease == AnimEase.Linear ? null : k.Ease.ToString(),
                 ["c"] = k.Clip is { } c ? ClipJson(c) : null,
+                ["s"] = k.Shape is { } s ? ShapeJson(s) : null,
+                ["h"] = k.Handle == AnimHandleMode.Free ? null : k.Handle.ToString(),
             })]);
         }
         return tracks;
@@ -165,10 +167,55 @@ public static class AnimSceneFile
             foreach (var k in list)
                 if (k is not null && (int?)k["f"] is { } frame && (float?)k["v"] is { } value)
                     track.Set(new AnimKey(Math.Max(0, frame), value, Enum.TryParse<AnimEase>((string?)k["e"], out var ease) ? ease : AnimEase.Linear,
-                        p == AnimProperty.Clip ? ParseClip(k["c"]) : null));
+                        p == AnimProperty.Clip ? ParseClip(k["c"]) : null, p == AnimProperty.Clip ? null : ParseShape(k["s"]),
+                        Enum.TryParse<AnimHandleMode>((string?)k["h"], out var handle) && handle != AnimHandleMode.Auto ? handle : AnimHandleMode.Free));
             if (track.Keys.Count > 0) result[p] = track;
         }
         return result;
+    }
+
+    /// <summary>
+    /// 다듬은 모양: <c>p</c> = 모양점 {t, p, m(핸들 묶음 — 없으면 자동), i·o(들어오는·나가는 기울기), iw·ow(핸들 길이 — 기본 1/3이면 없음)},
+    /// <c>a</c>·<c>b</c> = 끝 기울기(자동이면 없음), <c>aw</c>·<c>bw</c> = 끝 핸들 길이(기본이면 없음).
+    /// </summary>
+    private static JsonObject ShapeJson(AnimShape s)
+    {
+        static JsonNode Number(double v) => JsonValue.Create(Math.Round(v, 6))!;
+        static JsonNode? Weight(double w) => Math.Abs(w - AnimShape.DefaultWeight) < 1e-9 ? null : Number(w);
+        JsonNode Point(AnimShapePoint x)
+        {
+            var o = new JsonObject { ["t"] = Number(x.T), ["p"] = Number(x.P) };
+            if (x.Mode == AnimHandleMode.Auto) return o;
+            o["m"] = x.Mode.ToString();
+            o["i"] = Number(x.In);
+            o["o"] = Number(x.Out);
+            o["iw"] = Weight(x.InWeight);
+            o["ow"] = Weight(x.OutWeight);
+            return o;
+        }
+        return new JsonObject
+        {
+            ["p"] = new JsonArray([.. s.Points.Select(Point)]),
+            ["a"] = double.IsNaN(s.Start) ? null : Number(s.Start),
+            ["b"] = double.IsNaN(s.End) ? null : Number(s.End),
+            ["aw"] = Weight(s.StartWeight),
+            ["bw"] = Weight(s.EndWeight),
+        };
+    }
+
+    private static AnimShape? ParseShape(JsonNode? node)
+    {
+        if (node is not JsonObject n || n["p"] is not JsonArray list) return null;
+        var points = new List<AnimShapePoint>();
+        foreach (var item in list)
+        {
+            if (item is not JsonObject x || (double?)x["t"] is not { } t || (double?)x["p"] is not { } p) continue;
+            var mode = Enum.TryParse<AnimHandleMode>((string?)x["m"], out var m) ? m : AnimHandleMode.Auto;
+            points.Add(new AnimShapePoint(t, p, (double?)x["i"] ?? 0, (double?)x["o"] ?? 0,
+                (double?)x["iw"] ?? AnimShape.DefaultWeight, (double?)x["ow"] ?? AnimShape.DefaultWeight, mode));
+        }
+        return new AnimShape(points, (double?)n["a"] ?? double.NaN, (double?)n["b"] ?? double.NaN,
+            (double?)n["aw"] ?? AnimShape.DefaultWeight, (double?)n["bw"] ?? AnimShape.DefaultWeight);
     }
 
     public static AnimScene FromJson(JsonNode root)

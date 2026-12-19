@@ -2571,6 +2571,8 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         }
         folder = Path.GetFullPath(folder);
         _browser.SetRoot(folder);
+        // 애니메이션 탭의 파일 브라우저도 같은 폴더를 본다(열 때 한 번 맞춘 뒤로 따로 놀지 않게)
+        if (WorkspaceTool(Workspace.Animation) is AnimationEditor anim) anim.Browser.SetRoot(folder);
         if (!_filesShown) SetFilesVisible(true, animate: true);
         _settings.LastFolder = folder;
         AppSettings.PushRecent(_settings.RecentFolders, folder);

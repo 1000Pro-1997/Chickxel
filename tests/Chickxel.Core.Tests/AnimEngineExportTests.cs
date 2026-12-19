@@ -33,6 +33,8 @@ public class AnimEngineExportTests
     [InlineData(AnimEase.Step)]
     [InlineData(AnimEase.BackIn)]
     [InlineData(AnimEase.BackOut)]
+    [InlineData(AnimEase.CubicIn)]
+    [InlineData(AnimEase.CubicOut)]
     public void Hermite_ReproducesEveryEaseExactly_EvenWithSplitKeys(AnimEase ease)
     {
         const double fps = 24;
@@ -71,6 +73,10 @@ public class AnimEngineExportTests
     [Theory]
     [InlineData(AnimEase.ElasticOut)]
     [InlineData(AnimEase.BounceOut)]
+    [InlineData(AnimEase.ElasticIn)]
+    [InlineData(AnimEase.BounceIn)]
+    [InlineData(AnimEase.CubicInOut)]
+    [InlineData(AnimEase.BackInOut)]
     public void Hermite_FollowsSpringAndBounceBetweenFramesToo(AnimEase ease)
     {
         const double fps = 24;

@@ -45,6 +45,8 @@ public sealed partial class PixelTools
     [
         ("linear", AnimEase.Linear), ("ease_in", AnimEase.EaseIn), ("ease_out", AnimEase.EaseOut), ("ease_in_out", AnimEase.EaseInOut), ("step", AnimEase.Step),
         ("back_in", AnimEase.BackIn), ("back_out", AnimEase.BackOut), ("elastic_out", AnimEase.ElasticOut), ("bounce_out", AnimEase.BounceOut),
+        ("cubic_in", AnimEase.CubicIn), ("cubic_out", AnimEase.CubicOut), ("cubic_in_out", AnimEase.CubicInOut), ("back_in_out", AnimEase.BackInOut),
+        ("elastic_in", AnimEase.ElasticIn), ("bounce_in", AnimEase.BounceIn),
     ];
 
     private const string AnimSpace =
@@ -596,7 +598,7 @@ public sealed partial class PixelTools
                 foreach (var (p, v) in values)
                 {
                     o.Set(p, v, frame);
-                    if (ease is { } e) o.Tracks[p].Set(o.Tracks[p].At(frame)!.Value with { Ease = e });
+                    if (ease is { } e) o.Tracks[p].Set(o.Tracks[p].At(frame)!.Value with { Ease = e, Shape = null });
                     set++;
                 }
                 if (clipKey is not null)

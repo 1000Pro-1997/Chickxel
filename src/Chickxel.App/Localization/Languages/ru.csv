@@ -408,11 +408,29 @@ UiStrings.Anim_ClipToLabel,До,To
 UiStrings.Anim_CreateEmpty,Создать пустой,Create empty
 UiStrings.Anim_DeleteAllKeys,Удалить все ключи,Delete all keys
 UiStrings.Anim_DeleteKey,Удалить ключ,Delete key
+UiStrings.Anim_ShapeAddPoint,Добавить точку формы здесь,Add shape point here
+UiStrings.Anim_ShapeRemovePoint,Удалить точку формы,Remove shape point
+UiStrings.Anim_ShapeReset,Сбросить изменённую форму,Reset shaped curve
+UiStrings.Anim_HandleMenu,Маркеры,Handles
+UiStrings.Anim_HandleFree,Свободно (левый и правый отдельно),Free (left and right separately)
+UiStrings.Anim_HandleAligned,"Выровнено (одно направление, длины отдельно)","Aligned (same direction, separate lengths)"
+UiStrings.Anim_HandleMirrored,Симметрично (одно направление и длина),Mirrored (same direction and length)
+UiStrings.Anim_HandleAuto,Авто (плавно через соседей),Auto (smooth through neighbors)
+UiStrings.Anim_HandleSmooth,Сгладить (наклон через соседние ключи),Smooth (slope through neighbor keys)
+UiStrings.Anim_HandleFlat,Горизонтально,Flat
+UiStrings.Anim_HandleLinear,Линейно (к соседним ключам),Linear (point at neighbor keys)
 UiStrings.Anim_DeleteKeyAt,Удалить ключ в кадре {0},Delete key at frame {0}
 UiStrings.Anim_Duplicate,Дублировать (Ctrl+D),Duplicate (Ctrl+D)
 UiStrings.Anim_EaseBackIn,Back in (отвести назад и пойти),"Back in (pull back, then go)"
 UiStrings.Anim_EaseBackOut,Back out (проскочить и вернуться),"Back out (overshoot, then settle)"
 UiStrings.Anim_EaseBounceOut,Отскок в конце,Bounce out
+UiStrings.Anim_EaseMenu,Кривая,Curve
+UiStrings.Anim_EaseCubicIn,Сильное ускорение в начале,Strong ease in
+UiStrings.Anim_EaseCubicOut,Сильное замедление в конце,Strong ease out
+UiStrings.Anim_EaseCubicInOut,Сильное ускорение и замедление,Strong ease in and out
+UiStrings.Anim_EaseBackInOut,"Back in и out (отвести назад, проскочить, вернуться)","Back in and out (pull back, overshoot, settle)"
+UiStrings.Anim_EaseElasticIn,Упругий старт (покачаться и рвануть),"Elastic in (wobble, then go)"
+UiStrings.Anim_EaseBounceIn,Отскок в начале,"Bounce in (bounce, then go)"
 UiStrings.Anim_EaseElasticOut,Elastic out (покачаться и остановиться),Elastic out (wobble to a stop)
 UiStrings.Anim_EaseIn,Плавный старт,Ease in
 UiStrings.Anim_EaseInOut,Плавный старт и остановка,Ease in and out

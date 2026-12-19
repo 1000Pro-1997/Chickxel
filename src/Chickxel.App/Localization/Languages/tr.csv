@@ -408,11 +408,29 @@ UiStrings.Anim_ClipToLabel,Bitiş,To
 UiStrings.Anim_CreateEmpty,Boş oluştur,Create empty
 UiStrings.Anim_DeleteAllKeys,Tüm anahtarları sil,Delete all keys
 UiStrings.Anim_DeleteKey,Anahtarı sil,Delete key
+UiStrings.Anim_ShapeAddPoint,Buraya şekil noktası ekle,Add shape point here
+UiStrings.Anim_ShapeRemovePoint,Şekil noktasını sil,Remove shape point
+UiStrings.Anim_ShapeReset,Ayarlanan şekli sıfırla,Reset shaped curve
+UiStrings.Anim_HandleMenu,Tutamaçlar,Handles
+UiStrings.Anim_HandleFree,Serbest (sol ve sağ ayrı),Free (left and right separately)
+UiStrings.Anim_HandleAligned,"Hizalı (aynı yön, ayrı uzunluk)","Aligned (same direction, separate lengths)"
+UiStrings.Anim_HandleMirrored,Simetrik (aynı yön ve uzunluk),Mirrored (same direction and length)
+UiStrings.Anim_HandleAuto,Otomatik (komşular arasında yumuşak),Auto (smooth through neighbors)
+UiStrings.Anim_HandleSmooth,Yumuşat (komşu anahtarlar arası eğim),Smooth (slope through neighbor keys)
+UiStrings.Anim_HandleFlat,Düz,Flat
+UiStrings.Anim_HandleLinear,Doğrusal (komşu anahtarlara doğru),Linear (point at neighbor keys)
 UiStrings.Anim_DeleteKeyAt,{0}. karedeki anahtarı sil,Delete key at frame {0}
 UiStrings.Anim_Duplicate,Çoğalt (Ctrl+D),Duplicate (Ctrl+D)
 UiStrings.Anim_EaseBackIn,"Geri başlangıç (geri çekil, sonra git)","Back in (pull back, then go)"
 UiStrings.Anim_EaseBackOut,"Geri bitiş (aş, sonra otur)","Back out (overshoot, then settle)"
 UiStrings.Anim_EaseBounceOut,Sekerek bitiş,Bounce out
+UiStrings.Anim_EaseMenu,Eğri,Curve
+UiStrings.Anim_EaseCubicIn,Güçlü yavaş başlangıç,Strong ease in
+UiStrings.Anim_EaseCubicOut,Güçlü yavaş bitiş,Strong ease out
+UiStrings.Anim_EaseCubicInOut,Güçlü yavaş başlangıç ve bitiş,Strong ease in and out
+UiStrings.Anim_EaseBackInOut,"Geri başlangıç ve bitiş (geri çek, aş, otur)","Back in and out (pull back, overshoot, settle)"
+UiStrings.Anim_EaseElasticIn,"Esnek başlangıç (salın, sonra git)","Elastic in (wobble, then go)"
+UiStrings.Anim_EaseBounceIn,Sekerek başlangıç,"Bounce in (bounce, then go)"
 UiStrings.Anim_EaseElasticOut,Esnek bitiş (sallanarak dur),Elastic out (wobble to a stop)
 UiStrings.Anim_EaseIn,Yavaş başla,Ease in
 UiStrings.Anim_EaseInOut,Yavaş başla ve bitir,Ease in and out

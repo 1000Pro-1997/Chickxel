@@ -4072,10 +4072,28 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="Anim_EaseInOut" xml:space="preserve"><value>Ease in and out</value></data>
   <data name="Anim_EaseStep" xml:space="preserve"><value>Step (jump at the next key)</value></data>
   <data name="Anim_DeleteKey" xml:space="preserve"><value>Delete key</value></data>
+  <data name="Anim_ShapeAddPoint" xml:space="preserve"><value>Add shape point here</value></data>
+  <data name="Anim_ShapeRemovePoint" xml:space="preserve"><value>Remove shape point</value></data>
+  <data name="Anim_ShapeReset" xml:space="preserve"><value>Reset shaped curve</value></data>
+  <data name="Anim_HandleMenu" xml:space="preserve"><value>Handles</value></data>
+  <data name="Anim_HandleFree" xml:space="preserve"><value>Free (left and right separately)</value></data>
+  <data name="Anim_HandleAligned" xml:space="preserve"><value>Aligned (same direction, separate lengths)</value></data>
+  <data name="Anim_HandleMirrored" xml:space="preserve"><value>Mirrored (same direction and length)</value></data>
+  <data name="Anim_HandleAuto" xml:space="preserve"><value>Auto (smooth through neighbors)</value></data>
+  <data name="Anim_HandleSmooth" xml:space="preserve"><value>Smooth (slope through neighbor keys)</value></data>
+  <data name="Anim_HandleFlat" xml:space="preserve"><value>Flat</value></data>
+  <data name="Anim_HandleLinear" xml:space="preserve"><value>Linear (point at neighbor keys)</value></data>
   <data name="Anim_EaseBackIn" xml:space="preserve"><value>Back in (pull back, then go)</value></data>
   <data name="Anim_EaseBackOut" xml:space="preserve"><value>Back out (overshoot, then settle)</value></data>
   <data name="Anim_EaseElasticOut" xml:space="preserve"><value>Elastic out (wobble to a stop)</value></data>
   <data name="Anim_EaseBounceOut" xml:space="preserve"><value>Bounce out</value></data>
+  <data name="Anim_EaseMenu" xml:space="preserve"><value>Curve</value></data>
+  <data name="Anim_EaseCubicIn" xml:space="preserve"><value>Strong ease in</value></data>
+  <data name="Anim_EaseCubicOut" xml:space="preserve"><value>Strong ease out</value></data>
+  <data name="Anim_EaseCubicInOut" xml:space="preserve"><value>Strong ease in and out</value></data>
+  <data name="Anim_EaseBackInOut" xml:space="preserve"><value>Back in and out (pull back, overshoot, settle)</value></data>
+  <data name="Anim_EaseElasticIn" xml:space="preserve"><value>Elastic in (wobble, then go)</value></data>
+  <data name="Anim_EaseBounceIn" xml:space="preserve"><value>Bounce in (bounce, then go)</value></data>
   <data name="Anim_ShowGraph" xml:space="preserve"><value>Show graph</value></data>
   <data name="Anim_SelectAllKeys" xml:space="preserve"><value>Select all keys</value></data>
   <data name="Anim_DeleteKeyAt" xml:space="preserve"><value>Delete key at frame {0}</value></data>

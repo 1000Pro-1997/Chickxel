@@ -13,8 +13,12 @@ internal readonly record struct KeyRef(string ObjectId, AnimProperty Property, i
 /// 그래프(<see cref="GraphMode"/>): 오른쪽에 고른 값들이 시간에 따라 바뀌는 곡선과 키 — 이름 칸의 줄을 누르면 그 값(오브젝트 줄이면 그 오브젝트 값 모두)을, Ctrl(⌘)+누르기 = 더하기·빼기.
 /// 눈금 누르기·끌기 = 프레임 옮기기, 키 누르기 = 고르기(Ctrl(⌘)·Shift = 더하기·빼기), 빈 곳 끌기 = 네모 안 키 고르기(Ctrl(⌘)·Shift = 더하기, 끌지 않고 누르면 그 프레임으로),
 /// 키 끌기 = 고른 키 옮기기(그래프에서는 값도 — Shift = 한 방향만),
-/// 키 우클릭 = 바뀌는 모양·지우기(그래프에서는 곡선 우클릭도 그 구간 모양), 그래프 곡선 두 번 누르기 = 그 프레임에 키, 이름 우클릭 = 그래프 보기·키 모두 고르기·지우기,
-/// 휠 = 위아래, Shift+휠 = 옆으로, Ctrl(⌘)+휠 = 프레임 칸 넓이.
+/// 키 우클릭 = 바뀌는 모양·지우기(그래프에서는 곡선 우클릭도 그 구간 모양·모양점 넣기), 그래프 곡선 두 번 누르기 = 그 프레임에 키, 이름 우클릭 = 그래프 보기·키 모두 고르기·지우기,
+/// 그래프의 모양점(고른 오브젝트 곡선의 키 사이 작은 원 — 키가 아님) 누르기 = 고르기, 끌기 = 옮기기(핸들은 그대로, Shift = 한 방향만), 우클릭 = 핸들 묶음·평평하게·지우기·되돌리기,
+/// 고른 키·모양점의 핸들(유니티 곡선 편집기의 탄젠트처럼 양쪽으로 뻗은 선) 끝 끌기 = 기울기와 길이(Shift = 길이 그대로, Alt = 이쪽만 — 따로),
+/// 키 우클릭 '핸들' = 따로·맞춤·대칭과 부드럽게·평평하게·직선으로, 가운데 단추 끌기 = 화면 옮기기,
+/// 휠: 이름 칸 = 위아래, 오른쪽 칸 = 옆으로(Shift = 위아래 — 그래프면 값 쪽으로 옮기기), Ctrl(⌘)+휠 = 프레임 칸 넓이(옆으로 확대),
+/// Alt+휠 = 그래프 세로 확대(마우스 아래 값이 그 자리에 남음 — 보이는 곡선을 바꾸면 다시 곡선에 맞춤).
 /// </summary>
 internal sealed class AnimationTimeline : Control
 {
@@ -49,11 +53,15 @@ internal sealed class AnimationTimeline : Control
         [AnimProperty.Opacity] = new SolidColorBrush(Color.FromRgb(201, 209, 217)),
     };
 
-    /// <summary>키 우클릭 메뉴의 모양(대표 그래프) 차례.</summary>
-    private static readonly AnimEase[] EaseChoices =
+    /// <summary>키 우클릭 '곡선' 하위 메뉴의 모양(대표 그래프) — 묶음마다 구분선.</summary>
+    private static readonly AnimEase[][] EaseGroups =
     [
-        AnimEase.Linear, AnimEase.EaseIn, AnimEase.EaseOut, AnimEase.EaseInOut, AnimEase.Step,
-        AnimEase.BackIn, AnimEase.BackOut, AnimEase.ElasticOut, AnimEase.BounceOut,
+        [AnimEase.Linear, AnimEase.Step],
+        [AnimEase.EaseIn, AnimEase.EaseOut, AnimEase.EaseInOut],
+        [AnimEase.CubicIn, AnimEase.CubicOut, AnimEase.CubicInOut],
+        [AnimEase.BackIn, AnimEase.BackOut, AnimEase.BackInOut],
+        [AnimEase.ElasticIn, AnimEase.ElasticOut],
+        [AnimEase.BounceIn, AnimEase.BounceOut],
     ];
 
     private readonly AnimationEditor _ed;
@@ -66,10 +74,12 @@ internal sealed class AnimationTimeline : Control
     /// <summary>그래프에 보이는 값(오브젝트 id, 값).</summary>
     private readonly HashSet<(string ObjectId, AnimProperty Property)> _graphed = new();
     private double _frameWidth = 14, _scrollX, _scrollY;
-    /// <summary>그래프 세로 범위(값 — 그릴 때마다 곡선에 맞춤, 키를 끄는 동안은 그대로).</summary>
+    /// <summary>그래프 세로 범위(값 — 그릴 때마다 곡선에 맞춘 범위에 세로 확대·옮기기를 얹음, 키를 끄는 동안은 그대로).</summary>
     private (double Min, double Max) _range = (0, 1);
+    /// <summary>그래프 세로 확대(보이는 값 폭 ÷ 곡선에 맞춘 폭 — 1 = 맞춤)와 옮기기(가운데를 맞춘 폭의 몇 배만큼 옮겼는지).</summary>
+    private double _valueZoom = 1, _valueShift;
 
-    private enum Drag { None, Scrub, Key, GraphKey, Box, Effect }
+    private enum Drag { None, Scrub, Key, GraphKey, Box, Effect, ShapePoint, Handle, Pan }
     private Drag _drag;
     /// <summary>끌기 시작한 점과 누른 키 프레임.</summary>
     private Avalonia.Point _dragStart;
@@ -94,6 +104,16 @@ internal sealed class AnimationTimeline : Control
     private static readonly IBrush FxBarBrush = new SolidColorBrush(Color.FromArgb(150, 150, 110, 230));
     private static readonly IBrush FxTailBrush = new SolidColorBrush(Color.FromArgb(60, 150, 110, 230));
     private static readonly IBrush FxDropBrush = new SolidColorBrush(Color.FromArgb(60, 150, 110, 230));
+    /// <summary>끄는 모양점: 오브젝트 id, 값, 구간 앞 키 프레임, 점 번호, 누를 때 점 자리. 처음 움직일 때 실행 취소 사본을 남겼는지.</summary>
+    private (string ObjectId, AnimProperty Property, int Frame, int Index, AnimShapePoint Start)? _dragShape;
+    private bool _shapeMoved;
+    /// <summary>그래프에서 고른 모양점(핸들이 보임 — 키를 고르면 풂).</summary>
+    private PointRef? _selectedPoint;
+    /// <summary>끄는 핸들과 처음 움직일 때 실행 취소 사본을 남겼는지.</summary>
+    private HandleRef? _dragHandle;
+    private bool _handleMoved;
+    /// <summary>가운데 단추로 끌어 화면을 옮기기 시작할 때의 옆·위아래 스크롤과 그래프 세로 범위.</summary>
+    private (double X, double Y, (double Min, double Max) Range) _panStart;
 
     public AnimationTimeline(AnimationEditor editor)
     {
@@ -101,6 +121,41 @@ internal sealed class AnimationTimeline : Control
         Focusable = true;
         ClipToBounds = true;
         MinHeight = 80;
+    }
+
+    /// <summary>Alt+휠로 세로 확대를 했는지(Alt를 뗄 때 창의 단축 글자 처리가 연 메뉴를 닫음)와 그 처리를 단 창.</summary>
+    private bool _altUsed;
+    private TopLevel? _keyTop;
+
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        if (TopLevel.GetTopLevel(this) is not { } top) return;
+        _keyTop = top;
+        top.AddHandler(KeyUpEvent, OnWindowKeyUp, RoutingStrategies.Tunnel, handledEventsToo: true);
+    }
+
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnDetachedFromVisualTree(e);
+        _keyTop?.RemoveHandler(KeyUpEvent, OnWindowKeyUp);
+        _keyTop = null;
+    }
+
+    /// <summary>
+    /// Alt+휠 뒤에 Alt를 떼면 창의 단축 글자 처리가 메뉴를 열어(다음 Enter가 메뉴를 고름) — 그 처리가 먼저 돌 수 있어 막을 수 없으므로 바로 닫고 타임라인으로 돌아온다(캔버스 Alt와 같음).
+    /// </summary>
+    private void OnWindowKeyUp(object? sender, KeyEventArgs e)
+    {
+        if (e.Key is not (Key.LeftAlt or Key.RightAlt) || !_altUsed) return;
+        _altUsed = false;
+        Dispatcher.UIThread.Post(() =>
+        {
+            if (TopLevel.GetTopLevel(this) is not { } top) return;
+            foreach (var menu in Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(top).OfType<Menu>())
+                if (menu.IsOpen) menu.Close();
+            Focus();
+        });
     }
 
     /// <summary>오른쪽 칸이 그래프인지(아니면 도프 시트).</summary>
@@ -119,6 +174,7 @@ internal sealed class AnimationTimeline : Control
             {
                 _graphed.Clear();
                 _graphed.UnionWith(Animated(o, property));
+                ResetValueView();
             }
             else if (_graphed.Count == 0 && _ed.Selected is { } selected) _graphed.UnionWith(Animated(selected, null));
         }
@@ -220,6 +276,12 @@ internal sealed class AnimationTimeline : Control
         AnimEase.BackOut => UiStrings.Anim_EaseBackOut,
         AnimEase.ElasticOut => UiStrings.Anim_EaseElasticOut,
         AnimEase.BounceOut => UiStrings.Anim_EaseBounceOut,
+        AnimEase.CubicIn => UiStrings.Anim_EaseCubicIn,
+        AnimEase.CubicOut => UiStrings.Anim_EaseCubicOut,
+        AnimEase.CubicInOut => UiStrings.Anim_EaseCubicInOut,
+        AnimEase.BackInOut => UiStrings.Anim_EaseBackInOut,
+        AnimEase.ElasticIn => UiStrings.Anim_EaseElasticIn,
+        AnimEase.BounceIn => UiStrings.Anim_EaseBounceIn,
         _ => UiStrings.Anim_EaseLinear,
     };
 
@@ -438,7 +500,7 @@ internal sealed class AnimationTimeline : Control
         var area = GraphArea;
         if (area.Width < 1 || area.Height < 1) return;
         var tracks = GraphTracks();
-        if (_drag != Drag.GraphKey) _range = FitRange(tracks);
+        if (_drag is not (Drag.GraphKey or Drag.ShapePoint or Drag.Handle)) _range = ValueView(FitRange(tracks));
         using var clip = g.PushClip(area);
         double end = FrameX(_ed.Scene.Length);
         if (end < area.Right) g.FillRectangle(PastEnd, new Rect(Math.Max(area.Left, end), area.Top, area.Right - Math.Max(area.Left, end), area.Height));
@@ -475,6 +537,7 @@ internal sealed class AnimationTimeline : Control
                 ctx.EndFigure(false);
             }
             g.DrawGeometry(null, new Pen(brush, o == _ed.Selected ? 2 : 1.25), geometry);
+            if (o == _ed.Selected) DrawShapePoints(g, o, p, t, brush);
             foreach (var k in t.Keys)
             {
                 double cx = KeyX(k.Frame), cy = ValueY(k.Value);
@@ -483,6 +546,129 @@ internal sealed class AnimationTimeline : Control
                 DrawKey(g, cx, cy, 10, brush, selected);
             }
         }
+        // 고른 키·모양점의 핸들(유니티 곡선 편집기처럼 — 끝을 끌면 기울기와 길이)
+        foreach (var (handle, knot, tip) in VisibleHandles())
+        {
+            g.DrawLine(HandlePen, knot, tip);
+            g.DrawEllipse(_dragHandle == handle ? SelectedKeyBrush : HandleBrush, null, tip, 3.5, 3.5);
+        }
+    }
+
+    /// <summary>그래프의 모양점 하나: 오브젝트, 값, 구간 앞 키 프레임, 점 번호.</summary>
+    private readonly record struct PointRef(string ObjectId, AnimProperty Property, int Frame, int Index);
+
+    /// <summary>그래프의 핸들 하나: 오브젝트, 값, 구간 앞 키 프레임, 그 구간 모양의 점 번호(<see cref="AnimShape.Knots"/> — 0 = 앞 키, 마지막 = 뒤 키), 나가는(오른쪽) 쪽인지.</summary>
+    private readonly record struct HandleRef(string ObjectId, AnimProperty Property, int Frame, int Knot, bool OutSide);
+
+    private static readonly IPen HandlePen = new Pen(new SolidColorBrush(Color.FromArgb(200, 235, 235, 235)), 1);
+    private static readonly IBrush HandleBrush = new SolidColorBrush(Color.FromRgb(235, 235, 235));
+
+    /// <summary>구간 A→B 안의 시간 비율·진행의 화면 자리.</summary>
+    private Avalonia.Point SegmentXY(AnimKey a, AnimKey b, double t, double progress)
+        => new(KeyX(a.Frame + t * (b.Frame - a.Frame)), ValueY(a.Value + (b.Value - a.Value) * progress));
+
+    /// <summary>화면 세로 자리의 값.</summary>
+    private double ValueAt(double y)
+    {
+        var a = GraphArea;
+        return _range.Min + (a.Bottom - GraphPad - y) / Math.Max(1, a.Height - 2 * GraphPad) * (_range.Max - _range.Min);
+    }
+
+    /// <summary>모양점: 키가 아닌 임시 점이라 늘 속이 빈 원(다듬어도 그대로), 고른 점은 노랑 테두리로 조금 크게.</summary>
+    private void DrawShapePoints(DrawingContext g, AnimObject o, AnimProperty property, AnimTrack t, IBrush brush)
+    {
+        var pen = new Pen(brush, 1.5);
+        var selectedPen = new Pen(SelectedKeyBrush, 2);
+        var keys = t.Keys;
+        for (int i = 0; i + 1 < keys.Count; i++)
+        {
+            if (AnimTrack.EditableShape(keys[i], keys[i + 1]) is not { } shape) continue;
+            for (int j = 0; j < shape.Points.Count; j++)
+            {
+                var x = shape.Points[j];
+                bool selected = _selectedPoint == new PointRef(o.Id, property, keys[i].Frame, j);
+                double r = selected ? 4.5 : 3.5;
+                g.DrawEllipse(AppTheme.PanelBrush, selected ? selectedPen : pen, SegmentXY(keys[i], keys[i + 1], x.T, x.P), r, r);
+            }
+        }
+    }
+
+    /// <summary>점에 있는 모양점(고른 오브젝트 곡선 — 가장 가까운 것)과 그 트랙.</summary>
+    private (PointRef Ref, AnimTrack Track)? ShapePointAt(Avalonia.Point p)
+    {
+        (PointRef, AnimTrack)? best = null;
+        double bestDistance = Hit + 1;
+        foreach (var (o, prop, t) in GraphTracks())
+        {
+            if (o != _ed.Selected) continue;
+            var keys = t.Keys;
+            for (int i = 0; i + 1 < keys.Count; i++)
+            {
+                if (AnimTrack.EditableShape(keys[i], keys[i + 1]) is not { } shape) continue;
+                for (int j = 0; j < shape.Points.Count; j++)
+                {
+                    var c = SegmentXY(keys[i], keys[i + 1], shape.Points[j].T, shape.Points[j].P);
+                    double d = Math.Max(Math.Abs(c.X - p.X), Math.Abs(c.Y - p.Y));
+                    if (d >= bestDistance) continue;
+                    bestDistance = d;
+                    best = (new PointRef(o.Id, prop, keys[i].Frame, j), t);
+                }
+            }
+        }
+        return best;
+    }
+
+    /// <summary>
+    /// 보이는 핸들(고른 키의 양쪽, 고른 모양점의 양쪽 — 그쪽 구간을 다듬을 수 있을 때만)과 그 점·핸들 끝의 화면 자리.
+    /// 핸들 끝 = 그 점에서 옆 점 쪽으로 (길이 × 옆 점까지 시간)만큼, 기울기 방향(베지어 조절점).
+    /// </summary>
+    private List<(HandleRef Ref, Avalonia.Point Knot, Avalonia.Point End)> VisibleHandles()
+    {
+        var result = new List<(HandleRef, Avalonia.Point, Avalonia.Point)>();
+        foreach (var (o, prop, t) in GraphTracks())
+        {
+            var keys = t.Keys;
+            void Add(int segment, int knot, bool outSide)
+            {
+                if (segment < 0 || segment + 1 >= keys.Count || AnimTrack.EditableShape(keys[segment], keys[segment + 1]) is not { } shape) return;
+                var knots = shape.Knots;
+                if (knot < 0) knot = knots.Count - 1;
+                if (knot >= knots.Count || (outSide ? knot == knots.Count - 1 : knot == 0)) return;
+                var k = knots[knot];
+                var next = knots[outSide ? knot + 1 : knot - 1];
+                double h = Math.Abs(next.T - k.T), w = outSide ? k.OutWeight : k.InWeight, s = outSide ? k.Out : k.In;
+                double ct = outSide ? k.T + w * h : k.T - w * h, cp = outSide ? k.P + s * w * h : k.P - s * w * h;
+                var (a, b) = (keys[segment], keys[segment + 1]);
+                result.Add((new HandleRef(o.Id, prop, a.Frame, knot, outSide), SegmentXY(a, b, k.T, k.P), SegmentXY(a, b, ct, cp)));
+            }
+            foreach (var key in _ed.SelectedKeys)
+            {
+                if (key.ObjectId != o.Id || key.Property != prop || t.IndexOf(key.Frame) is not (>= 0 and var index)) continue;
+                Add(index - 1, -1, false);
+                Add(index, 0, true);
+            }
+            if (_selectedPoint is { } point && point.ObjectId == o.Id && point.Property == prop && t.IndexOf(point.Frame) is >= 0 and var at)
+            {
+                Add(at, point.Index + 1, false);
+                Add(at, point.Index + 1, true);
+            }
+        }
+        return result;
+    }
+
+    /// <summary>점에 있는 핸들 끝(가장 가까운 것 — 그 점에 거의 겹친 핸들은 점을 잡게 뺌).</summary>
+    private HandleRef? HandleAt(Avalonia.Point p)
+    {
+        HandleRef? best = null;
+        double bestDistance = Hit + 1;
+        foreach (var (handle, knot, end) in VisibleHandles())
+        {
+            double d = Math.Max(Math.Abs(end.X - p.X), Math.Abs(end.Y - p.Y));
+            if (d >= bestDistance || Math.Max(Math.Abs(end.X - knot.X), Math.Abs(end.Y - knot.Y)) < 5) continue;
+            bestDistance = d;
+            best = handle;
+        }
+        return best;
     }
 
     /// <summary>키 마름모 하나: 고른 키는 3px 크게 노랑으로 채우고 흰 테두리.</summary>
@@ -546,6 +732,17 @@ internal sealed class AnimationTimeline : Control
         var p = point.Position;
         bool left = point.Properties.IsLeftButtonPressed, right = point.Properties.IsRightButtonPressed;
         bool add = Ui.HasCommand(e.KeyModifiers) || e.KeyModifiers.HasFlag(KeyModifiers.Shift);
+        if (point.Properties.IsMiddleButtonPressed)
+        {
+            // 가운데 단추 끌기 = 화면 옮기기(오른쪽 칸은 옆·위아래 — 그래프면 값 쪽, 이름 칸은 위아래만)
+            _drag = Drag.Pan;
+            _dragStart = p;
+            _panStart = (_scrollX, _scrollY, _range);
+            Cursor = new Cursor(StandardCursorType.SizeAll);
+            e.Pointer.Capture(this);
+            e.Handled = true;
+            return;
+        }
         if (p.Y < RulerHeight && p.X >= NameWidth)
         {
             if (!left) return;
@@ -585,6 +782,7 @@ internal sealed class AnimationTimeline : Control
                 {
                     _graphed.Clear();
                     foreach (var x in _ed.Scene.Objects) _graphed.UnionWith(Animated(x, null));
+                    ResetValueView();
                 }
                 SelectOnly(RowKeys(o, null, null));
                 return;
@@ -610,6 +808,7 @@ internal sealed class AnimationTimeline : Control
                     rows.Clear();
                 }
                 _graphed.UnionWith(rows);
+                ResetValueView();
             }
             _ed.Select(o);
             InvalidateVisual();
@@ -653,6 +852,17 @@ internal sealed class AnimationTimeline : Control
     {
         e.Handled = true;
         var scene = _ed.Scene;
+        // 핸들 끝이 키·모양점보다 먼저(유니티처럼 — 고른 키의 핸들이 옆 키에 겹쳐도 잡힘)
+        if (left && HandleAt(p) is { } handle)
+        {
+            _dragHandle = handle;
+            _handleMoved = false;
+            _drag = Drag.Handle;
+            _dragStart = p;
+            e.Pointer.Capture(this);
+            InvalidateVisual();
+            return;
+        }
         if (GraphKeyAt(p) is { } hit && scene.Find(hit.ObjectId) is { } owner)
         {
             if (owner != _ed.Selected) _ed.Select(owner);
@@ -669,14 +879,25 @@ internal sealed class AnimationTimeline : Control
                 return;
             }
             if (!_ed.SelectedKeys.Contains(hit)) SelectOnly([hit]);
+            _selectedPoint = null;
             _ed.SetFrame(hit.Frame);
             BeginKeyDrag(e, Drag.GraphKey, p, hit.Frame);
+            return;
+        }
+        if (ShapePointAt(p) is { } point)
+        {
+            // 모양점 누르기 = 고르기(핸들이 보임 — 키 고르기는 풂), 끌기 = 옮기기, 우클릭 = 핸들 방식·지우기
+            _ed.SelectedKeys.Clear();
+            _selectedPoint = point.Ref;
+            InvalidateVisual();
+            if (right) ShowShapePointMenu(point.Track, point.Ref);
+            else if (left) BeginShapeDrag(e, p, point.Track, point.Ref);
             return;
         }
         var curve = GraphCurveAt(p);
         if (right)
         {
-            // 곡선 우클릭 = 그 구간(앞 키)의 모양
+            // 곡선 우클릭 = 그 구간(앞 키)의 모양, 다듬을 수 있는 구간이면 그 자리에 모양점 넣기도
             if (curve is not { } hitCurve) return;
             var (owner2, prop2, track2) = hitCurve;
             double time = TimeAt(p.X);
@@ -684,37 +905,136 @@ internal sealed class AnimationTimeline : Control
             if (before.Count == 0 || before[^1].Frame == track2.Keys[^1].Frame) return;
             if (owner2 != _ed.Selected) _ed.Select(owner2);
             SelectOnly([new KeyRef(owner2.Id, prop2, before[^1].Frame)]);
-            ShowKeyMenu();
+            var a = before[^1];
+            Action? addPoint = null;
+            if (track2.IndexOf(a.Frame) is var ai && ai + 1 < track2.Keys.Count && AnimTrack.EditableShape(a, track2.Keys[ai + 1]) is { } shape
+                && shape.Insert((time - a.Frame) / (track2.Keys[ai + 1].Frame - a.Frame)) is { } inserted)
+                addPoint = () => _ed.Change(null, () =>
+                {
+                    track2.Set(a with { Shape = inserted.Shape });
+                    _selectedPoint = new PointRef(owner2.Id, prop2, a.Frame, inserted.Index);
+                });
+            ShowKeyMenu(addPoint);
             return;
         }
         if (!left) return;
         int frame = Math.Max(0, (int)Math.Round(TimeAt(p.X)));
         if (e.ClickCount == 2 && curve is { } target)
         {
-            // 곡선 두 번 누르기 = 그 프레임에 키(곡선 위 값, 앞 키의 모양을 이어 씀)
+            // 곡선 두 번 누르기 = 그 프레임에 키(곡선 위 값, 앞 키의 모양을 이어 씀 — 다듬은 모양은 나눠 그대로)
             var (o, prop, track) = target;
             if (track.At(frame) is null)
             {
                 float value = MathF.Round(track.Evaluate(frame) ?? 0, 3);
-                var ease = PreviousEase(track, frame);
-                _ed.Change(null, () => track.Set(new AnimKey(frame, value, ease)));
+                _ed.Change(null, () => track.Insert(frame, value));
             }
             SelectOnly([new KeyRef(o.Id, prop, frame)]);
             _ed.SetFrame(frame);
             return;
         }
         if (!add) _ed.SelectedKeys.Clear();
+        _selectedPoint = null;
         BeginBox(e, p, add);
     }
 
-    /// <summary><paramref name="frame"/> 앞 키의 모양(앞 키가 없으면 고르게).</summary>
-    private static AnimEase PreviousEase(AnimTrack track, int frame)
+    /// <summary>모양점 끌기를 시작한다(처음 움직일 때 실행 취소 사본을 남김).</summary>
+    private void BeginShapeDrag(PointerPressedEventArgs e, Avalonia.Point start, AnimTrack track, PointRef point)
     {
-        var ease = AnimEase.Linear;
-        foreach (var k in track.Keys)
-            if (k.Frame < frame) ease = k.Ease;
-        return ease;
+        int s = track.IndexOf(point.Frame);
+        if (s < 0 || s + 1 >= track.Keys.Count || AnimTrack.EditableShape(track.Keys[s], track.Keys[s + 1]) is not { } shape) return;
+        _dragShape = (point.ObjectId, point.Property, point.Frame, point.Index, shape.Points[point.Index]);
+        _shapeMoved = false;
+        _drag = Drag.ShapePoint;
+        _dragStart = start;
+        e.Pointer.Capture(this);
     }
+
+    /// <summary>모양점을 끈다: 누른 곳에서 옮긴 만큼 점을 옮기고(Shift = 많이 움직인 쪽만 — 핸들은 그대로), 그 구간 모양을 다듬은 모양으로 바꾼다.</summary>
+    private void DragShapePoint(Avalonia.Point p, bool oneAxis)
+    {
+        if (_dragShape is not { } ds || _ed.Scene.Find(ds.ObjectId)?.TrackOf(ds.Property) is not { } track || track.IndexOf(ds.Frame) is not (>= 0 and var s)
+            || s + 1 >= track.Keys.Count) return;
+        var (a, b) = (track.Keys[s], track.Keys[s + 1]);
+        if (AnimTrack.EditableShape(a, b) is not { } shape || ds.Index >= shape.Points.Count) return;
+        double dx = p.X - _dragStart.X, dy = p.Y - _dragStart.Y;
+        if (oneAxis)
+        {
+            if (Math.Abs(dx) >= Math.Abs(dy)) dy = 0;
+            else dx = 0;
+        }
+        double t = ds.Start.T + dx / _frameWidth / (b.Frame - a.Frame);
+        double progress = ds.Start.P - dy * ValuePerDip / (b.Value - a.Value);
+        if (!_shapeMoved) _ed.PushUndo();
+        _shapeMoved = true;
+        track.Set(a with { Shape = shape.Move(ds.Index, t, progress) });
+        _ed.EditedLive();
+        InvalidateVisual();
+    }
+
+    /// <summary>
+    /// 핸들을 끈다: 끝이 마우스를 따라가 기울기와 길이가 바뀜. 키 핸들이면 키의 묶음(맞춤·대칭)대로 반대쪽도(그 구간을 다듬을 수 있을 때),
+    /// 모양점이면 그 점의 묶음대로. Shift = 길이는 그대로(방향만), Alt = 이쪽만(묶음을 따로로).
+    /// </summary>
+    private void DragHandle(Avalonia.Point p, bool keepLength, bool breakPair)
+    {
+        if (_dragHandle is not { } h || _ed.Scene.Find(h.ObjectId)?.TrackOf(h.Property) is not { } track || track.IndexOf(h.Frame) is not (>= 0 and var s)
+            || s + 1 >= track.Keys.Count) return;
+        var (a, b) = (track.Keys[s], track.Keys[s + 1]);
+        if (AnimTrack.EditableShape(a, b) is not { } shape || h.Knot >= shape.Knots.Count) return;
+        double df = b.Frame - a.Frame, dv = b.Value - a.Value;
+        double tm = (TimeAt(p.X) - a.Frame) / df, pm = (ValueAt(p.Y) - a.Value) / dv;
+        var knots = shape.Knots;
+        var k = knots[h.Knot];
+        double span = Math.Abs(knots[h.OutSide ? h.Knot + 1 : h.Knot - 1].T - k.T);
+        double dx = h.OutSide ? tm - k.T : k.T - tm, run = Math.Max(dx, AnimShape.MinWeight * span);
+        double weight = keepLength ? (h.OutSide ? k.OutWeight : k.InWeight) : Math.Clamp(dx / span, AnimShape.MinWeight, AnimShape.MaxWeight);
+        double slope = h.OutSide ? (pm - k.P) / run : (k.P - pm) / run;
+        if (!_handleMoved) _ed.PushUndo();
+        _handleMoved = true;
+        if (h.Knot == 0 || h.Knot == knots.Count - 1)
+            track.SetKeyHandle(h.Knot == 0 ? s : s + 1, h.OutSide, slope * dv / df, weight * span * df, breakPair);
+        else track.Set(a with { Shape = shape.WithHandle(h.Knot, h.OutSide, slope, weight, breakPair) });
+        _ed.EditedLive();
+        InvalidateVisual();
+    }
+
+    /// <summary>모양점 우클릭: 핸들 묶음(자동·따로·맞춤·대칭), 평평하게, 그 점 지우기, 구간을 정해진 모양으로 되돌리기(다듬은 구간만).</summary>
+    private void ShowShapePointMenu(AnimTrack track, PointRef point)
+    {
+        int s = track.IndexOf(point.Frame);
+        if (s < 0 || s + 1 >= track.Keys.Count || AnimTrack.EditableShape(track.Keys[s], track.Keys[s + 1]) is not { } shape) return;
+        var key = track.Keys[s];
+        var items = new List<object>();
+        foreach (var mode in (AnimHandleMode[])[AnimHandleMode.Auto, AnimHandleMode.Free, AnimHandleMode.Aligned, AnimHandleMode.Mirrored])
+        {
+            var item = new MenuItem { Header = HandleModeName(mode), ToggleType = MenuItemToggleType.Radio, IsChecked = shape.Points[point.Index].Mode == mode };
+            item.Click += (_, _) => _ed.Change(null, () => track.Set(key with { Shape = shape.WithMode(point.Index, mode) }));
+            items.Add(item);
+        }
+        var flat = new MenuItem { Header = UiStrings.Anim_HandleFlat, Icon = Ui.Icon(VectorIcon.MoveHorizontal, 14) };
+        flat.Click += (_, _) => _ed.Change(null, () => track.Set(key with { Shape = shape.Flat(point.Index) }));
+        items.Add(flat);
+        items.Add(new Separator());
+        var remove = new MenuItem { Header = UiStrings.Anim_ShapeRemovePoint, Icon = Ui.Icon(VectorIcon.Trash, 14) };
+        remove.Click += (_, _) => _ed.Change(null, () =>
+        {
+            track.Set(key with { Shape = shape.Remove(point.Index) });
+            _selectedPoint = null;
+        });
+        items.Add(remove);
+        var reset = new MenuItem { Header = UiStrings.Anim_ShapeReset, Icon = Ui.Icon(VectorIcon.Undo2, 14), IsEnabled = key.Shape is not null };
+        reset.Click += (_, _) => _ed.Change(null, () => track.Set(key with { Shape = null }));
+        items.Add(reset);
+        PopupMenus.Show(this, items);
+    }
+
+    private static string HandleModeName(AnimHandleMode mode) => mode switch
+    {
+        AnimHandleMode.Auto => UiStrings.Anim_HandleAuto,
+        AnimHandleMode.Aligned => UiStrings.Anim_HandleAligned,
+        AnimHandleMode.Mirrored => UiStrings.Anim_HandleMirrored,
+        _ => UiStrings.Anim_HandleFree,
+    };
 
     private void BeginScrub(PointerPressedEventArgs e, int frame)
     {
@@ -762,6 +1082,7 @@ internal sealed class AnimationTimeline : Control
     {
         _ed.SelectedKeys.Clear();
         _ed.SelectedKeys.UnionWith(keys);
+        _selectedPoint = null;
         InvalidateVisual();
     }
 
@@ -793,6 +1114,38 @@ internal sealed class AnimationTimeline : Control
         base.OnPointerMoved(e);
         if (_drag == Drag.None) return;
         var p = e.GetPosition(this);
+        if (_drag == Drag.ShapePoint)
+        {
+            DragShapePoint(p, e.KeyModifiers.HasFlag(KeyModifiers.Shift));
+            return;
+        }
+        if (_drag == Drag.Handle)
+        {
+            bool alt = e.KeyModifiers.HasFlag(KeyModifiers.Alt);
+            // Alt를 떼면 창이 메뉴를 열 수 있어 닫게(Alt+휠과 같음)
+            if (alt) _altUsed = true;
+            DragHandle(p, keepLength: e.KeyModifiers.HasFlag(KeyModifiers.Shift), breakPair: alt);
+            return;
+        }
+        if (_drag == Drag.Pan)
+        {
+            double dx = p.X - _dragStart.X, dy = p.Y - _dragStart.Y;
+            var (x0, y0, range) = _panStart;
+            if (_dragStart.X >= NameWidth)
+            {
+                _scrollX = x0 - dx;
+                if (GraphMode)
+                {
+                    double shift = dy * (range.Max - range.Min) / Math.Max(1, GraphArea.Height - 2 * GraphPad);
+                    SetValueView((range.Min + shift, range.Max + shift));
+                }
+                else _scrollY = y0 - dy;
+            }
+            else _scrollY = y0 - dy;
+            ClampScroll();
+            InvalidateVisual();
+            return;
+        }
         if (_drag == Drag.Scrub)
         {
             _ed.SetFrame(Math.Max(0, GraphMode && p.Y >= RulerHeight ? (int)Math.Round(TimeAt(p.X)) : FrameAt(p.X)));
@@ -852,7 +1205,10 @@ internal sealed class AnimationTimeline : Control
     protected override void OnPointerReleased(PointerReleasedEventArgs e)
     {
         base.OnPointerReleased(e);
-        bool graph = _drag == Drag.GraphKey;
+        bool graph = _drag is Drag.GraphKey or Drag.ShapePoint or Drag.Handle;
+        _dragShape = null;
+        _dragHandle = null;
+        if (_drag == Drag.Pan) Cursor = null;
         if (_drag == Drag.Effect)
         {
             // 끌지 않고 뗐으면 누른 프레임으로
@@ -876,20 +1232,77 @@ internal sealed class AnimationTimeline : Control
     protected override void OnPointerWheelChanged(PointerWheelEventArgs e)
     {
         base.OnPointerWheelChanged(e);
-        if (Ui.HasCommand(e.KeyModifiers))
+        e.Handled = true;
+        var p = e.GetPosition(this);
+        // 트랙패드 옆 밀기는 X, 마우스 휠은 Y
+        double delta = Math.Abs(e.Delta.X) > Math.Abs(e.Delta.Y) ? e.Delta.X : e.Delta.Y;
+        if (p.X < NameWidth)
+        {
+            // 이름 칸: 목록 위아래
+            _scrollY -= e.Delta.Y * RowHeight * 2;
+        }
+        else if (Ui.HasCommand(e.KeyModifiers))
         {
             double old = _frameWidth;
-            _frameWidth = Math.Clamp(_frameWidth * (e.Delta.Y > 0 ? 1.2 : 1 / 1.2), 4, 48);
+            _frameWidth = Math.Clamp(_frameWidth * (delta > 0 ? 1.2 : 1 / 1.2), 4, 48);
             // 마우스 아래 프레임이 그 자리에 남게
-            double x = e.GetPosition(this).X - NameWidth;
+            double x = p.X - NameWidth;
             _scrollX = (_scrollX + x) * (_frameWidth / old) - x;
         }
-        else if (e.KeyModifiers.HasFlag(KeyModifiers.Shift) || Math.Abs(e.Delta.X) > Math.Abs(e.Delta.Y))
-            _scrollX -= (Math.Abs(e.Delta.X) > Math.Abs(e.Delta.Y) ? e.Delta.X : e.Delta.Y) * _frameWidth * 3;
-        else _scrollY -= e.Delta.Y * RowHeight * 2;
+        else if (e.KeyModifiers.HasFlag(KeyModifiers.Alt))
+        {
+            _altUsed = true;
+            if (!GraphMode) return;
+            ZoomValues(delta > 0 ? 1 / 1.2 : 1.2, p.Y);
+        }
+        else if (e.KeyModifiers.HasFlag(KeyModifiers.Shift))
+        {
+            if (GraphMode) PanValues(delta);
+            else _scrollY -= delta * RowHeight * 2;
+        }
+        else _scrollX -= delta * _frameWidth * 3;
         ClampScroll();
         InvalidateVisual();
-        e.Handled = true;
+    }
+
+    /// <summary>곡선에 맞춘 범위에 세로 확대·옮기기를 얹은 범위.</summary>
+    private (double Min, double Max) ValueView((double Min, double Max) fit)
+    {
+        double span = fit.Max - fit.Min, center = (fit.Min + fit.Max) / 2 + _valueShift * span, half = span * _valueZoom / 2;
+        return (center - half, center + half);
+    }
+
+    /// <summary>보이는 범위를 <paramref name="view"/>로: 곡선에 맞춘 범위에 대한 확대·옮기기로 바꿔 둔다(곡선이 바뀌어도 같은 비율).</summary>
+    private void SetValueView((double Min, double Max) view)
+    {
+        var fit = FitRange(GraphTracks());
+        double span = fit.Max - fit.Min;
+        _valueZoom = Math.Clamp((view.Max - view.Min) / span, 0.02, 50);
+        _valueShift = ((view.Min + view.Max) / 2 - (fit.Min + fit.Max) / 2) / span;
+    }
+
+    /// <summary>그래프 세로 확대(<paramref name="factor"/> &lt; 1 = 크게): 세로 <paramref name="y"/>의 값이 그 자리에 남게.</summary>
+    private void ZoomValues(double factor, double y)
+    {
+        var a = GraphArea;
+        double span = _range.Max - _range.Min, height = Math.Max(1, a.Height - 2 * GraphPad);
+        double v = _range.Min + (a.Bottom - GraphPad - y) / height * span;
+        double min = v - (v - _range.Min) * factor;
+        SetValueView((min, min + span * factor));
+    }
+
+    /// <summary>그래프를 값 쪽(위아래)으로 옮긴다(휠 한 칸 = 보이는 폭의 10%).</summary>
+    private void PanValues(double delta)
+    {
+        double step = (_range.Max - _range.Min) * 0.1 * delta;
+        SetValueView((_range.Min + step, _range.Max + step));
+    }
+
+    /// <summary>그래프 세로를 다시 곡선에 맞춘다(보이는 곡선을 바꿀 때).</summary>
+    private void ResetValueView()
+    {
+        _valueZoom = 1;
+        _valueShift = 0;
     }
 
     protected override void OnSizeChanged(SizeChangedEventArgs e)
@@ -968,25 +1381,83 @@ internal sealed class AnimationTimeline : Control
         InvalidateVisual();
     }
 
-    /// <summary>키 우클릭: 고른 키들의 모양(대표 그래프 — 곡선 그림과 이름)과 지우기.</summary>
-    private void ShowKeyMenu()
+    /// <summary>
+    /// 키 우클릭: 고른 키들의 모양(대표 그래프 — 곡선 그림과 이름)과 지우기. <paramref name="addShapePoint"/>가 있으면(그래프 곡선 우클릭) 맨 위에 모양점 넣기.
+    /// 직접 다듬은 모양이 있는 키면 어느 모양도 고른 표시가 없다(하나를 고르면 다듬은 모양은 없어짐).
+    /// </summary>
+    private void ShowKeyMenu(Action? addShapePoint = null)
     {
         var keys = _ed.SelectedKeys.ToList();
         if (keys.Count == 0) return;
         var scene = _ed.Scene;
         // 그림 애니메이션 키는 모양이 없다(다음 키에서 딱 바뀜) — 값 키가 있을 때만 모양 고르기
         var valueKeys = keys.Where(k => k.Property != AnimProperty.Clip).ToList();
-        var eases = valueKeys.Select(k => scene.Find(k.ObjectId)?.TrackOf(k.Property)?.At(k.Frame)?.Ease).Distinct().ToList();
-        var current = eases.Count == 1 ? eases[0] : null;
+        var found = valueKeys.Select(k => scene.Find(k.ObjectId)?.TrackOf(k.Property)?.At(k.Frame)).ToList();
+        var eases = found.Select(k => k?.Ease).Distinct().ToList();
+        var current = eases.Count == 1 && !found.Any(k => k?.Shape is not null) ? eases[0] : null;
         var items = new List<object>();
-        foreach (var ease in valueKeys.Count > 0 ? EaseChoices : [])
+        if (addShapePoint is not null)
         {
-            var header = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { new EaseGlyph(ease), new TextBlock { Text = EaseName(ease), VerticalAlignment = VerticalAlignment.Center } } };
-            var item = new MenuItem { Header = header, ToggleType = MenuItemToggleType.Radio, IsChecked = current == ease };
-            item.Click += (_, _) => _ed.SetEase(valueKeys, ease);
-            items.Add(item);
+            var add = new MenuItem { Header = UiStrings.Anim_ShapeAddPoint, Icon = Ui.Icon(VectorIcon.Plus, 14) };
+            add.Click += (_, _) => addShapePoint();
+            items.Add(add);
+            items.Add(new Separator());
         }
-        if (items.Count > 0) items.Add(new Separator());
+        if (valueKeys.Count > 0)
+        {
+            // 모양 고르기는 '곡선' 하위 메뉴로(머리에 지금 모양 이름)
+            var curve = new MenuItem
+            {
+                Header = current is { } now ? UiStrings.Anim_EaseMenu + " · " + EaseName(now) : UiStrings.Anim_EaseMenu,
+                Icon = Ui.Icon(VectorIcon.ChartSpline, 14),
+            };
+            foreach (var group in EaseGroups)
+            {
+                if (curve.Items.Count > 0) curve.Items.Add(new Separator());
+                foreach (var ease in group)
+                {
+                    var header = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { new EaseGlyph(ease), new TextBlock { Text = EaseName(ease), VerticalAlignment = VerticalAlignment.Center } } };
+                    var item = new MenuItem { Header = header, ToggleType = MenuItemToggleType.Radio, IsChecked = current == ease };
+                    item.Click += (_, _) => _ed.SetEase(valueKeys, ease);
+                    curve.Items.Add(item);
+                }
+            }
+            items.Add(curve);
+            items.Add(HandleMenu(valueKeys, found));
+            items.Add(new Separator());
+        }
+
+        // 핸들 하위 메뉴: 묶음(따로·맞춤·대칭)과 한 번에 맞추기(부드럽게·평평하게·직선으로) — 고른 키 모두에
+        MenuItem HandleMenu(List<KeyRef> targets, List<AnimKey?> current)
+        {
+            void ForEach(Action<AnimTrack, int> action) => _ed.Change(null, () =>
+            {
+                foreach (var k in targets)
+                    if (scene.Find(k.ObjectId)?.TrackOf(k.Property) is { } t && t.IndexOf(k.Frame) is >= 0 and var i) action(t, i);
+            });
+            var modes = current.Select(k => k?.Handle).Distinct().ToList();
+            var menu = new MenuItem { Header = UiStrings.Anim_HandleMenu, Icon = Ui.Icon(VectorIcon.Curve, 14) };
+            foreach (var mode in (AnimHandleMode[])[AnimHandleMode.Free, AnimHandleMode.Aligned, AnimHandleMode.Mirrored])
+            {
+                var item = new MenuItem { Header = HandleModeName(mode), ToggleType = MenuItemToggleType.Radio, IsChecked = modes is [var only] && only == mode };
+                item.Click += (_, _) => ForEach((t, i) => t.SetKeyMode(i, mode));
+                menu.Items.Add(item);
+            }
+            menu.Items.Add(new Separator());
+            (string Header, Action<AnimTrack, int> Action)[] actions =
+            [
+                (UiStrings.Anim_HandleSmooth, (t, i) => t.SmoothKey(i)),
+                (UiStrings.Anim_HandleFlat, (t, i) => t.FlatKey(i)),
+                (UiStrings.Anim_HandleLinear, (t, i) => t.LinearKey(i)),
+            ];
+            foreach (var (header, action) in actions)
+            {
+                var item = new MenuItem { Header = header };
+                item.Click += (_, _) => ForEach(action);
+                menu.Items.Add(item);
+            }
+            return menu;
+        }
         var copy = new MenuItem { Header = MainStrings.Menu_Edit_Copy_095 + " (Ctrl+C)", Icon = Ui.Icon(VectorIcon.Copy, 14) };
         copy.Click += (_, _) => _ed.CopyKeys();
         items.Add(copy);

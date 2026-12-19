@@ -66,10 +66,27 @@ public enum AnimEase
     ElasticOut,
     /// <summary>끝에서 공처럼 통통 튀다 멈춤.</summary>
     BounceOut,
+    /// <summary>천천히 시작해 더 크게 빨라짐(3차).</summary>
+    CubicIn,
+    /// <summary>아주 빠르게 시작해 더 길게 천천히 멈춤(3차).</summary>
+    CubicOut,
+    /// <summary>더 천천히 시작해 더 천천히 멈춤(앞뒤 반씩 3차).</summary>
+    CubicInOut,
+    /// <summary>뒤로 당겼다가 나가서 지나쳤다 돌아옴.</summary>
+    BackInOut,
+    /// <summary>제자리에서 출렁이다가 크게 튀어 나감(출렁이며 멈춤을 거꾸로).</summary>
+    ElasticIn,
+    /// <summary>처음에 통통 튀다가 나감(통통 튀며 멈춤을 거꾸로).</summary>
+    BounceIn,
 }
 
-/// <summary>키 하나: 프레임 번호, 값, 다음 키까지 바뀌는 모양. 그림 애니메이션(<see cref="AnimProperty.Clip"/>) 키는 값 대신 <see cref="Clip"/>.</summary>
-public readonly record struct AnimKey(int Frame, float Value, AnimEase Ease = AnimEase.Linear, AnimClip? Clip = null);
+/// <summary>
+/// 키 하나: 프레임 번호, 값, 다음 키까지 바뀌는 모양. 그림 애니메이션(<see cref="AnimProperty.Clip"/>) 키는 값 대신 <see cref="Clip"/>.
+/// <see cref="Shape"/>가 있으면 다음 키까지는 <see cref="Ease"/> 대신 직접 다듬은 모양(모양을 다시 고르면 없어짐).
+/// <see cref="Handle"/> = 그래프에서 이 키의 왼쪽(앞 구간 끝)·오른쪽(이 구간 시작) 핸들을 묶는 방식(자동은 쓰지 않음 — 따로·맞춤·대칭).
+/// </summary>
+public readonly record struct AnimKey(int Frame, float Value, AnimEase Ease = AnimEase.Linear, AnimClip? Clip = null, AnimShape? Shape = null,
+    AnimHandleMode Handle = AnimHandleMode.Free);
 
 /// <summary>한 값의 키 목록(프레임 차례, 같은 프레임에 키는 하나).</summary>
 public sealed class AnimTrack
@@ -94,7 +111,33 @@ public sealed class AnimTrack
     public AnimKey? At(int frame) => _keys.FindIndex(k => k.Frame == frame) is var i and >= 0 ? _keys[i] : null;
 
     /// <summary>
-    /// 그 시점(<paramref name="frame"/>, 소수 가능)의 값: 첫 키 앞은 첫 키 값, 마지막 키 뒤는 마지막 키 값, 그 사이는 앞 키의 모양(<see cref="AnimEase"/>)으로 잇는다.
+    /// 이 트랙 곡선 위의 <paramref name="frame"/>에 값 <paramref name="value"/>로 키를 넣는다(이미 키가 있으면 그대로). 새 키는 앞 키의 모양을 이어 쓰고,
+    /// 앞 키가 다듬은 모양(<see cref="AnimKey.Shape"/>)이면 그 모양을 그 자리에서 둘로 나눠 곡선이 그대로다.
+    /// </summary>
+    public void Insert(int frame, float value)
+    {
+        if (At(frame) is not null) return;
+        int next = _keys.FindIndex(k => k.Frame > frame);
+        int prev = (next < 0 ? _keys.Count : next) - 1;
+        if (prev < 0)
+        {
+            Set(new AnimKey(frame, value));
+            return;
+        }
+        var a = _keys[prev];
+        if (next < 0 || a.Shape is not { } shape)
+        {
+            Set(new AnimKey(frame, value, a.Ease));
+            return;
+        }
+        var (left, right) = shape.Split((frame - a.Frame) / (double)(_keys[next].Frame - a.Frame));
+        _keys[prev] = a with { Shape = left };
+        // 나눈 곳은 곡선이 매끈하게 이어짐 — 핸들 맞춤
+        Set(new AnimKey(frame, value, a.Ease, Shape: right, Handle: AnimHandleMode.Aligned));
+    }
+
+    /// <summary>
+    /// 그 시점(<paramref name="frame"/>, 소수 가능)의 값: 첫 키 앞은 첫 키 값, 마지막 키 뒤는 마지막 키 값, 그 사이는 앞 키의 모양(<see cref="Progress"/>)으로 잇는다.
     /// 키가 없으면 null.
     /// </summary>
     public float? Evaluate(double frame)
@@ -107,10 +150,13 @@ public sealed class AnimTrack
             if (frame > b.Frame) continue;
             var a = _keys[i - 1];
             double t = (frame - a.Frame) / (b.Frame - a.Frame);
-            return (float)(a.Value + (b.Value - a.Value) * Ease(a.Ease, t));
+            return (float)(a.Value + (b.Value - a.Value) * Progress(a, t));
         }
         return _keys[^1].Value;
     }
+
+    /// <summary>키 <paramref name="a"/>에서 다음 키까지 0~1 시간 비율의 진행(직접 다듬은 모양이 있으면 그것, 아니면 <see cref="Ease(AnimEase, double)"/>).</summary>
+    public static double Progress(AnimKey a, double t) => a.Shape is { } shape ? shape.Evaluate(t) : Ease(a.Ease, t);
 
     /// <summary>0~1 진행을 모양에 맞춰 바꾼다(지나치는 모양은 0~1 밖으로 나감).</summary>
     public static double Ease(AnimEase ease, double t) => ease switch
@@ -121,13 +167,24 @@ public sealed class AnimTrack
         AnimEase.Step => t >= 1 ? 1 : 0,
         AnimEase.BackIn => BackC3 * t * t * t - BackC1 * t * t,
         AnimEase.BackOut => 1 + BackC3 * (t - 1) * (t - 1) * (t - 1) + BackC1 * (t - 1) * (t - 1),
-        AnimEase.ElasticOut => t <= 0 ? 0 : t >= 1 ? 1 : Math.Pow(2, -10 * t) * Math.Sin((t * 10 - 0.75) * (2 * Math.PI / 3)) + 1,
+        AnimEase.ElasticOut => ElasticOut(t),
         AnimEase.BounceOut => Bounce(t),
+        AnimEase.CubicIn => t * t * t,
+        AnimEase.CubicOut => 1 - (1 - t) * (1 - t) * (1 - t),
+        AnimEase.CubicInOut => t < 0.5 ? 4 * t * t * t : 1 - 4 * (1 - t) * (1 - t) * (1 - t),
+        AnimEase.BackInOut => t < 0.5 ? BackIn2(2 * t) / 2 : 1 - BackIn2(2 - 2 * t) / 2,
+        AnimEase.ElasticIn => 1 - ElasticOut(1 - t),
+        AnimEase.BounceIn => 1 - Bounce(1 - t),
         _ => t,
     };
 
+    private static double ElasticOut(double t) => t <= 0 ? 0 : t >= 1 ? 1 : Math.Pow(2, -10 * t) * Math.Sin((t * 10 - 0.75) * (2 * Math.PI / 3)) + 1;
+
+    /// <summary>앞뒤 당김(<see cref="AnimEase.BackInOut"/>)의 반쪽: 당김 세기 <see cref="BackC2"/>의 당겼다 출발(easings.net — 반쪽마다 약 10% 넘침).</summary>
+    private static double BackIn2(double u) => u * u * ((BackC2 + 1) * u - BackC2);
+
     /// <summary>Back 모양의 당김 세기(easings.net 값 — 약 10% 지나침)와 그 + 1.</summary>
-    internal const double BackC1 = 1.70158, BackC3 = BackC1 + 1;
+    internal const double BackC1 = 1.70158, BackC3 = BackC1 + 1, BackC2 = BackC1 * 1.525;
 
     private static double Bounce(double t)
     {
@@ -139,27 +196,31 @@ public sealed class AnimTrack
     }
 
     /// <summary>모양이 두 키 값 밖으로 나가는지(지나치거나 당김).</summary>
-    public static bool Overshoots(AnimEase ease) => ease is AnimEase.BackIn or AnimEase.BackOut or AnimEase.ElasticOut;
+    public static bool Overshoots(AnimEase ease) => ease is AnimEase.BackIn or AnimEase.BackOut or AnimEase.ElasticOut or AnimEase.BackInOut or AnimEase.ElasticIn;
+
+    /// <summary>그 키에서 다음 키까지 두 키 값 밖으로 나가는지(직접 다듬은 모양 포함).</summary>
+    public static bool Overshoots(AnimKey key) => key.Shape is { } shape ? shape.Overshoots() : Overshoots(key.Ease);
 
     /// <summary>
-    /// <paramref name="keep"/>가 아닌 모양의 구간을 프레임마다 키(고르게)로 푼 사본(엔진이 그 모양을 따라 할 수 없을 때 — 프레임마다 값은 같음).
-    /// 풀 구간이 없으면 자기 자신.
+    /// <paramref name="keep"/>가 아닌 모양의 구간(<paramref name="shapes"/>가 아니면 직접 다듬은 모양도)을 프레임마다 키(고르게)로 푼 사본
+    /// (엔진이 그 모양을 따라 할 수 없을 때 — 프레임마다 값은 같음). 풀 구간이 없으면 자기 자신.
     /// </summary>
-    public AnimTrack Baked(Func<AnimEase, bool> keep)
+    public AnimTrack Baked(Func<AnimEase, bool> keep, bool shapes = false)
     {
+        bool Keep(AnimKey k) => k.Shape is null ? keep(k.Ease) : shapes;
         bool any = false;
-        for (int i = 0; i < _keys.Count - 1; i++) any |= !keep(_keys[i].Ease);
+        for (int i = 0; i < _keys.Count - 1; i++) any |= !Keep(_keys[i]);
         if (!any) return this;
         var baked = new AnimTrack();
         for (int i = 0; i < _keys.Count; i++)
         {
             var k = _keys[i];
-            if (i == _keys.Count - 1 || keep(k.Ease))
+            if (i == _keys.Count - 1 || Keep(k))
             {
                 baked._keys.Add(k);
                 continue;
             }
-            baked._keys.Add(k with { Ease = AnimEase.Linear });
+            baked._keys.Add(k with { Ease = AnimEase.Linear, Shape = null });
             for (int f = k.Frame + 1; f < _keys[i + 1].Frame; f++) baked._keys.Add(new AnimKey(f, Evaluate(f)!.Value));
         }
         return baked;
@@ -174,6 +235,121 @@ public sealed class AnimTrack
         Remove(from);
         Set(key with { Frame = Math.Max(0, to) });
         return true;
+    }
+
+    /// <summary>그 프레임 키의 번호(없으면 −1).</summary>
+    public int IndexOf(int frame) => _keys.FindIndex(k => k.Frame == frame);
+
+    // ───────────── 그래프 핸들(키 양쪽 — 유니티 곡선 편집기의 키 탄젠트처럼) ─────────────
+
+    /// <summary>
+    /// 구간 A→B에서 다듬을 모양(다듬지 않았으면 정해진 모양과 같은 모양점): 값이 바뀌지 않는 구간·계단은 null(값 차의 비율로 나타낼 수 없음).
+    /// </summary>
+    public static AnimShape? EditableShape(AnimKey a, AnimKey b)
+        => Math.Abs(b.Value - a.Value) < 1e-6 ? null : a.Shape ?? AnimShape.FromEase(a.Ease);
+
+    /// <summary>
+    /// <paramref name="index"/>번 키의 한쪽 핸들(<paramref name="outSide"/> = 오른쪽 — 다음 구간 시작, 아니면 왼쪽 — 앞 구간 끝):
+    /// 기울기(값 ÷ 프레임)와 길이(프레임). 그쪽 구간이 없거나 다듬을 수 없으면 null.
+    /// </summary>
+    public (double Slope, double Length)? KeyHandle(int index, bool outSide)
+    {
+        if (Side(index, outSide) is not { } side) return null;
+        var knots = side.Shape.Knots;
+        var (a, b) = (_keys[side.A], _keys[side.A + 1]);
+        double dv = b.Value - a.Value, df = b.Frame - a.Frame;
+        return outSide
+            ? (knots[0].Out * dv / df, knots[0].OutWeight * knots[1].T * df)
+            : (knots[^1].In * dv / df, knots[^1].InWeight * (1 - knots[^2].T) * df);
+    }
+
+    /// <summary>그 키 한쪽의 구간(앞 키 번호)과 그 모양 — 없거나 다듬을 수 없으면 null.</summary>
+    private (int A, AnimShape Shape)? Side(int index, bool outSide)
+    {
+        int a = outSide ? index : index - 1;
+        if (a < 0 || a + 1 >= _keys.Count || EditableShape(_keys[a], _keys[a + 1]) is not { } shape) return null;
+        return (a, shape);
+    }
+
+    /// <summary>한쪽 핸들을 기울기(값 ÷ 프레임)·길이(프레임)로 그 구간 모양에 바로 쓴다(짝은 건드리지 않음). 그쪽을 다듬을 수 없으면 그대로.</summary>
+    private void WriteSide(int index, bool outSide, double slope, double length)
+    {
+        if (Side(index, outSide) is not { } side) return;
+        var (a, b) = (_keys[side.A], _keys[side.A + 1]);
+        double dv = b.Value - a.Value, df = b.Frame - a.Frame;
+        var knots = side.Shape.Knots;
+        double span = (outSide ? knots[1].T : 1 - knots[^2].T) * df;
+        int knot = outSide ? 0 : knots.Count - 1;
+        _keys[side.A] = a with { Shape = side.Shape.WithHandle(knot, outSide, slope * df / dv, length / span) };
+    }
+
+    /// <summary>
+    /// <paramref name="index"/>번 키의 한쪽 핸들을 기울기(값 ÷ 프레임)·길이(프레임)로. 그 키가 맞춤·대칭이면 반대쪽도 같은 기울기(대칭은 같은 길이도),
+    /// <paramref name="breakPair"/>면 키를 따로로 바꾸고 이쪽만.
+    /// </summary>
+    public void SetKeyHandle(int index, bool outSide, double slope, double length, bool breakPair = false)
+    {
+        if (breakPair && _keys[index].Handle != AnimHandleMode.Free) _keys[index] = _keys[index] with { Handle = AnimHandleMode.Free };
+        WriteSide(index, outSide, slope, length);
+        var mode = _keys[index].Handle;
+        if (mode == AnimHandleMode.Free || KeyHandle(index, !outSide) is not { } other) return;
+        WriteSide(index, !outSide, slope, mode == AnimHandleMode.Mirrored ? length : other.Length);
+    }
+
+    /// <summary>
+    /// <paramref name="index"/>번 키의 핸들 묶음: 맞춤 = 두 기울기의 가운데로 같은 방향, 대칭 = 그에 더해 길이를 같게(평균), 따로 = 그대로.
+    /// </summary>
+    public void SetKeyMode(int index, AnimHandleMode mode)
+    {
+        if (mode == AnimHandleMode.Auto)
+        {
+            SmoothKey(index);
+            return;
+        }
+        _keys[index] = _keys[index] with { Handle = mode };
+        if (mode == AnimHandleMode.Free || KeyHandle(index, false) is not { } left || KeyHandle(index, true) is not { } right) return;
+        double slope = (left.Slope + right.Slope) / 2;
+        double length = (left.Length + right.Length) / 2;
+        WriteSide(index, false, slope, mode == AnimHandleMode.Mirrored ? length : left.Length);
+        WriteSide(index, true, slope, mode == AnimHandleMode.Mirrored ? length : right.Length);
+    }
+
+    /// <summary>양쪽 핸들을 같은 기울기(값 ÷ 프레임)로(길이는 그대로) — 맞춤이 됨.</summary>
+    private void SetKeySlope(int index, double slope)
+    {
+        foreach (bool outSide in (bool[])[false, true])
+            if (KeyHandle(index, outSide) is { } h) WriteSide(index, outSide, slope, h.Length);
+        if (_keys[index].Handle == AnimHandleMode.Free) _keys[index] = _keys[index] with { Handle = AnimHandleMode.Aligned };
+    }
+
+    /// <summary>양쪽 핸들을 수평으로(기울기 0 — 멈춘 듯 머무름).</summary>
+    public void FlatKey(int index) => SetKeySlope(index, 0);
+
+    /// <summary>
+    /// 양쪽 핸들을 앞뒤 키를 잇는 기울기로(유니티 Clamped Auto·Blender Auto Clamped처럼 — 앞뒤 키보다 높거나 낮은 꼭대기·바닥과 처음·끝 키는 평평해 넘치지 않음).
+    /// </summary>
+    public void SmoothKey(int index)
+    {
+        double slope = 0;
+        if (index > 0 && index < _keys.Count - 1)
+        {
+            var (p, k, n) = (_keys[index - 1], _keys[index], _keys[index + 1]);
+            bool extreme = (k.Value - p.Value) * (n.Value - k.Value) <= 0;
+            if (!extreme) slope = (n.Value - p.Value) / (double)(n.Frame - p.Frame);
+        }
+        SetKeySlope(index, slope);
+    }
+
+    /// <summary>양쪽 핸들이 앞뒤 키를 곧게 향하게(그 구간 직선 방향 — 핸들은 따로가 됨).</summary>
+    public void LinearKey(int index)
+    {
+        _keys[index] = _keys[index] with { Handle = AnimHandleMode.Free };
+        foreach (bool outSide in (bool[])[false, true])
+        {
+            if (KeyHandle(index, outSide) is not { } h) continue;
+            var (a, b) = outSide ? (_keys[index], _keys[index + 1]) : (_keys[index - 1], _keys[index]);
+            WriteSide(index, outSide, (b.Value - a.Value) / (double)(b.Frame - a.Frame), h.Length);
+        }
     }
 
     /// <summary>사본.</summary>
@@ -291,7 +467,9 @@ public sealed class AnimObject
             track = Tracks[p] = new AnimTrack();
             if (frame != 0) track.Set(new AnimKey(0, BaseValue(p)));
         }
-        track.Set(new AnimKey(frame, value, p == AnimProperty.Active ? AnimEase.Step : track.At(frame)?.Ease ?? AnimEase.Linear));
+        // 그 프레임 키가 있으면 값만 바꿈(모양·다듬은 모양은 그대로)
+        var ease = p == AnimProperty.Active ? AnimEase.Step : AnimEase.Linear;
+        track.Set(track.At(frame) is { } old ? old with { Value = value, Ease = p == AnimProperty.Active ? ease : old.Ease } : new AnimKey(frame, value, ease));
     }
 
     /// <summary>장면 시점(<paramref name="frame"/>, 소수 가능)에 보이는 그림 프레임.</summary>

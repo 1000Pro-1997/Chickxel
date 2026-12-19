@@ -1665,6 +1665,9 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
     // ───────────── 가져오기 칸(파일 · 열린 문서) ─────────────
 
     private readonly FileBrowserPanel _browser;
+
+    /// <summary>가져오기 칸의 파일 브라우저(메인 창이 폴더를 바꾸면 같이 바꾼다).</summary>
+    internal FileBrowserPanel Browser => _browser;
     private readonly ListBox _docList = new() { Margin = new Thickness(2), Background = AppTheme.InputBrush };
 
     /// <summary>
@@ -2007,7 +2010,8 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
                     o.Values[p] = now;
                 }
             }
-            else track.Set(new AnimKey(Frame, o.Evaluate(p, Frame), p == AnimProperty.Active ? AnimEase.Step : AnimEase.Linear));
+            else if (p != AnimProperty.Active) track.Insert(Frame, o.Evaluate(p, Frame));
+            else track.Set(new AnimKey(Frame, o.Evaluate(p, Frame), AnimEase.Step));
         });
     }
 
@@ -2025,7 +2029,9 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
                 if (p == AnimProperty.Active && o.TrackOf(p) is null) continue;
                 float v = o.Evaluate(p, Frame);
                 var track = o.Tracks.TryGetValue(p, out var t) ? t : o.Tracks[p] = new AnimTrack();
-                track.Set(new AnimKey(Frame, v, track.At(Frame)?.Ease ?? AnimEase.Linear));
+                // 있던 키는 값만(모양 그대로), 새 키는 곡선 위에(앞 키의 모양을 이어 씀)
+                if (track.At(Frame) is { } old) track.Set(old with { Value = v });
+                else track.Insert(Frame, v);
             }
         });
     }
@@ -2075,12 +2081,12 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
         _timeline.InvalidateVisual();
     }
 
-    /// <summary>키들의 모양(다음 키까지 바뀌는 모양)을 바꾼다.</summary>
+    /// <summary>키들의 모양(다음 키까지 바뀌는 모양)을 바꾼다. 직접 다듬은 모양은 없어진다.</summary>
     internal void SetEase(IReadOnlyCollection<KeyRef> keys, AnimEase ease)
         => Change(null, () =>
         {
             foreach (var k in keys)
-                if (k.Property != AnimProperty.Clip && _scene.Find(k.ObjectId)?.TrackOf(k.Property) is { } t && t.At(k.Frame) is { } key) t.Set(key with { Ease = ease });
+                if (k.Property != AnimProperty.Clip && _scene.Find(k.ObjectId)?.TrackOf(k.Property) is { } t && t.At(k.Frame) is { } key) t.Set(key with { Ease = ease, Shape = null });
         });
 
     /// <summary>

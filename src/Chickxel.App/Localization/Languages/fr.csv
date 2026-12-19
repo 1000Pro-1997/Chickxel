@@ -408,11 +408,29 @@ UiStrings.Anim_ClipToLabel,Jusqu'à,To
 UiStrings.Anim_CreateEmpty,Créer un objet vide,Create empty
 UiStrings.Anim_DeleteAllKeys,Supprimer toutes les clés,Delete all keys
 UiStrings.Anim_DeleteKey,Supprimer la clé,Delete key
+UiStrings.Anim_ShapeAddPoint,Ajouter un point de forme ici,Add shape point here
+UiStrings.Anim_ShapeRemovePoint,Supprimer le point de forme,Remove shape point
+UiStrings.Anim_ShapeReset,Réinitialiser la forme ajustée,Reset shaped curve
+UiStrings.Anim_HandleMenu,Poignées,Handles
+UiStrings.Anim_HandleFree,Libre (gauche et droite séparément),Free (left and right separately)
+UiStrings.Anim_HandleAligned,"Aligné (même direction, longueurs séparées)","Aligned (same direction, separate lengths)"
+UiStrings.Anim_HandleMirrored,Symétrique (même direction et longueur),Mirrored (same direction and length)
+UiStrings.Anim_HandleAuto,Auto (lisse entre les voisins),Auto (smooth through neighbors)
+UiStrings.Anim_HandleSmooth,Lisser (pente entre les clés voisines),Smooth (slope through neighbor keys)
+UiStrings.Anim_HandleFlat,Plat,Flat
+UiStrings.Anim_HandleLinear,Linéaire (vers les clés voisines),Linear (point at neighbor keys)
 UiStrings.Anim_DeleteKeyAt,Supprimer la clé à la frame {0},Delete key at frame {0}
 UiStrings.Anim_Duplicate,Dupliquer (Ctrl+D),Duplicate (Ctrl+D)
 UiStrings.Anim_EaseBackIn,"Recul (recule, puis part)","Back in (pull back, then go)"
 UiStrings.Anim_EaseBackOut,"Dépassement (dépasse, puis se stabilise)","Back out (overshoot, then settle)"
 UiStrings.Anim_EaseBounceOut,Rebond à l'arrivée,Bounce out
+UiStrings.Anim_EaseMenu,Courbe,Curve
+UiStrings.Anim_EaseCubicIn,Accélération forte,Strong ease in
+UiStrings.Anim_EaseCubicOut,Décélération forte,Strong ease out
+UiStrings.Anim_EaseCubicInOut,Accélération et décélération fortes,Strong ease in and out
+UiStrings.Anim_EaseBackInOut,"Recul et dépassement (recule, dépasse, se stabilise)","Back in and out (pull back, overshoot, settle)"
+UiStrings.Anim_EaseElasticIn,"Élastique au départ (oscille, puis part)","Elastic in (wobble, then go)"
+UiStrings.Anim_EaseBounceIn,Rebond au départ,"Bounce in (bounce, then go)"
 UiStrings.Anim_EaseElasticOut,Élastique (oscille jusqu'à l'arrêt),Elastic out (wobble to a stop)
 UiStrings.Anim_EaseIn,Accélération,Ease in
 UiStrings.Anim_EaseInOut,Accélération et décélération,Ease in and out

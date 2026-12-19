@@ -139,13 +139,13 @@ public static partial class AnimEngineExport
             var o = item.Object;
             // 값 트랙: 키 그대로(모양 = transition — Godot ease(x, c)), 바뀌지 않는 값은 트랙 없음
             foreach (var (property, path, scale) in GodotProperties)
-                if (Moving(o, property, GodotExact) is { } track)
+                if (Moving(o, property, GodotExact, shapes: false) is { } track)
                     Track(item.Path + ":" + path, 0, track.Keys.Select(k => (k.Frame / fps, Transition(k.Ease), Num(k.Value * scale))).ToList());
             // 켜짐: visible을 키마다 끊어 바꿈
             if (ActiveKeys(o) is { } active)
                 Track(item.Path + ":visible", 1, active.Select(k => (k.Frame / fps, 1.0, k.On ? "true" : "false")).ToList());
             // 불투명도: Godot modulate도 부모를 따라 곱해져 자기 값만. 0~1 밖 키가 있으면 프레임마다 자른 값을 직선으로
-            if (Moving(o, AnimProperty.Opacity, GodotExact) is { } opacity)
+            if (Moving(o, AnimProperty.Opacity, GodotExact, shapes: false) is { } opacity)
             {
                 if (OpacityInRange(opacity))
                     Track(item.Path + ":modulate:a", 0, opacity.Keys.Select(k => (k.Frame / fps, Transition(k.Ease), Num(k.Value))).ToList());
@@ -179,7 +179,8 @@ public static partial class AnimEngineExport
     private static string AtlasId(int sprite) => "AtlasTexture_" + sprite.ToString(CultureInfo.InvariantCulture);
 
     /// <summary>
-    /// 키 모양 → Godot transition(<c>ease(x, c)</c>): Linear 1, EaseIn 2(x², 정확), EaseOut 0.5(1 − (1 − x)², 정확), Step 0(다음 키까지 그대로).
+    /// 키 모양 → Godot transition(<c>ease(x, c)</c>): Linear 1, EaseIn 2(x², 정확), EaseOut 0.5(1 − (1 − x)², 정확), CubicIn 3(x³, 정확),
+    /// CubicOut 1/3(1 − (1 − x)³, 정확), CubicInOut −3(앞뒤 반씩 3차, 정확), Step 0(다음 키까지 그대로).
     /// EaseInOut은 −2(앞뒤 반씩 2차 — 우리 3차 smoothstep과 진행 1/3·2/3에서 가장 달라 값 차의 약 3.7%, Godot transition으로는 정확히 나타낼 수 없음).
     /// 그 밖의 모양(<see cref="GodotExact"/>가 아님)은 프레임마다 키로 풀어 오므로 여기 오지 않는다.
     /// </summary>
@@ -188,12 +189,16 @@ public static partial class AnimEngineExport
         AnimEase.EaseIn => 2,
         AnimEase.EaseOut => 0.5,
         AnimEase.EaseInOut => -2,
+        AnimEase.CubicIn => 3,
+        AnimEase.CubicOut => 1.0 / 3,
+        AnimEase.CubicInOut => -3,
         AnimEase.Step => 0,
         _ => 1,
     };
 
     /// <summary>Godot transition으로 나타내는 모양(나머지는 프레임마다 키로 풂).</summary>
-    private static bool GodotExact(AnimEase ease) => ease is AnimEase.Linear or AnimEase.EaseIn or AnimEase.EaseOut or AnimEase.EaseInOut or AnimEase.Step;
+    private static bool GodotExact(AnimEase ease) => ease is AnimEase.Linear or AnimEase.EaseIn or AnimEase.EaseOut or AnimEase.EaseInOut or AnimEase.Step
+        or AnimEase.CubicIn or AnimEase.CubicOut or AnimEase.CubicInOut;
 
     /// <summary>Godot 노드 이름: 쓸 수 없는 문자(<c>. : @ / " %</c>, 제어 문자)는 <c>_</c>, 비면 "Node".</summary>
     private static string GodotName(string name)

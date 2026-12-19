@@ -408,11 +408,29 @@ UiStrings.Anim_ClipToLabel,至,To
 UiStrings.Anim_CreateEmpty,建立空物件,Create empty
 UiStrings.Anim_DeleteAllKeys,刪除所有關鍵影格,Delete all keys
 UiStrings.Anim_DeleteKey,刪除關鍵影格,Delete key
+UiStrings.Anim_ShapeAddPoint,在此新增形狀點,Add shape point here
+UiStrings.Anim_ShapeRemovePoint,刪除形狀點,Remove shape point
+UiStrings.Anim_ShapeReset,還原調整過的形狀,Reset shaped curve
+UiStrings.Anim_HandleMenu,控制桿,Handles
+UiStrings.Anim_HandleFree,自由（左右分別調整）,Free (left and right separately)
+UiStrings.Anim_HandleAligned,對齊（同方向，長度各自）,"Aligned (same direction, separate lengths)"
+UiStrings.Anim_HandleMirrored,對稱（同方向、同長度）,Mirrored (same direction and length)
+UiStrings.Anim_HandleAuto,自動（平滑穿過前後點）,Auto (smooth through neighbors)
+UiStrings.Anim_HandleSmooth,平滑（連接前後關鍵影格的斜率）,Smooth (slope through neighbor keys)
+UiStrings.Anim_HandleFlat,水平,Flat
+UiStrings.Anim_HandleLinear,線性（指向相鄰關鍵影格）,Linear (point at neighbor keys)
 UiStrings.Anim_DeleteKeyAt,刪除影格 {0} 的關鍵影格,Delete key at frame {0}
 UiStrings.Anim_Duplicate,複製 (Ctrl+D),Duplicate (Ctrl+D)
 UiStrings.Anim_EaseBackIn,回拉進入（先後拉再出發）,"Back in (pull back, then go)"
 UiStrings.Anim_EaseBackOut,回彈結束（衝過頭再回穩）,"Back out (overshoot, then settle)"
 UiStrings.Anim_EaseBounceOut,彈跳結束,Bounce out
+UiStrings.Anim_EaseMenu,曲線,Curve
+UiStrings.Anim_EaseCubicIn,強漸入,Strong ease in
+UiStrings.Anim_EaseCubicOut,強漸出,Strong ease out
+UiStrings.Anim_EaseCubicInOut,強漸入漸出,Strong ease in and out
+UiStrings.Anim_EaseBackInOut,回彈開始與結束（先後拉，衝過頭再回穩）,"Back in and out (pull back, overshoot, settle)"
+UiStrings.Anim_EaseElasticIn,彈性開始（先晃動再出發）,"Elastic in (wobble, then go)"
+UiStrings.Anim_EaseBounceIn,彈跳開始（先彈跳再出發）,"Bounce in (bounce, then go)"
 UiStrings.Anim_EaseElasticOut,彈性結束（晃動後停止）,Elastic out (wobble to a stop)
 UiStrings.Anim_EaseIn,緩入,Ease in
 UiStrings.Anim_EaseInOut,緩入緩出,Ease in and out

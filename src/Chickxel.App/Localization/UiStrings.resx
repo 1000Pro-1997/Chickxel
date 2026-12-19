@@ -9376,10 +9376,28 @@ Esc·바깥 누르기: 닫기</value></data>
   <data name="Anim_EaseInOut" xml:space="preserve"><value>천천히 시작·멈춤</value></data>
   <data name="Anim_EaseStep" xml:space="preserve"><value>계단(다음 키에서 한 번에)</value></data>
   <data name="Anim_DeleteKey" xml:space="preserve"><value>키 지우기</value></data>
+  <data name="Anim_ShapeAddPoint" xml:space="preserve"><value>여기에 모양점 넣기</value></data>
+  <data name="Anim_ShapeRemovePoint" xml:space="preserve"><value>모양점 지우기</value></data>
+  <data name="Anim_ShapeReset" xml:space="preserve"><value>다듬은 모양 되돌리기</value></data>
+  <data name="Anim_HandleMenu" xml:space="preserve"><value>핸들</value></data>
+  <data name="Anim_HandleFree" xml:space="preserve"><value>따로 (왼쪽·오른쪽 각각)</value></data>
+  <data name="Anim_HandleAligned" xml:space="preserve"><value>맞춤 (같은 방향, 길이 따로)</value></data>
+  <data name="Anim_HandleMirrored" xml:space="preserve"><value>대칭 (같은 방향·같은 길이)</value></data>
+  <data name="Anim_HandleAuto" xml:space="preserve"><value>자동 (앞뒤 점을 부드럽게)</value></data>
+  <data name="Anim_HandleSmooth" xml:space="preserve"><value>부드럽게 (앞뒤 키를 잇는 기울기)</value></data>
+  <data name="Anim_HandleFlat" xml:space="preserve"><value>평평하게</value></data>
+  <data name="Anim_HandleLinear" xml:space="preserve"><value>직선으로 (옆 키를 향함)</value></data>
   <data name="Anim_EaseBackIn" xml:space="preserve"><value>당겼다 출발</value></data>
   <data name="Anim_EaseBackOut" xml:space="preserve"><value>지나쳤다 돌아옴</value></data>
   <data name="Anim_EaseElasticOut" xml:space="preserve"><value>출렁이며 멈춤</value></data>
   <data name="Anim_EaseBounceOut" xml:space="preserve"><value>통통 튀며 멈춤</value></data>
+  <data name="Anim_EaseMenu" xml:space="preserve"><value>곡선</value></data>
+  <data name="Anim_EaseCubicIn" xml:space="preserve"><value>더 천천히 시작</value></data>
+  <data name="Anim_EaseCubicOut" xml:space="preserve"><value>더 천천히 멈춤</value></data>
+  <data name="Anim_EaseCubicInOut" xml:space="preserve"><value>더 천천히 시작·멈춤</value></data>
+  <data name="Anim_EaseBackInOut" xml:space="preserve"><value>당겼다 지나쳐 돌아옴</value></data>
+  <data name="Anim_EaseElasticIn" xml:space="preserve"><value>출렁이다 출발</value></data>
+  <data name="Anim_EaseBounceIn" xml:space="preserve"><value>통통 튀다 출발</value></data>
   <data name="Anim_ShowGraph" xml:space="preserve"><value>그래프 보기</value></data>
   <data name="Anim_SelectAllKeys" xml:space="preserve"><value>키 모두 고르기</value></data>
   <data name="Anim_DeleteKeyAt" xml:space="preserve"><value>{0} 프레임 키 지우기</value></data>

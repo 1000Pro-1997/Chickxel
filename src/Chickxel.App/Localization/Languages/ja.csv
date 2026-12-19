@@ -408,11 +408,29 @@ UiStrings.Anim_ClipToLabel,終了,To
 UiStrings.Anim_CreateEmpty,空オブジェクトを作成,Create empty
 UiStrings.Anim_DeleteAllKeys,すべてのキーを削除,Delete all keys
 UiStrings.Anim_DeleteKey,キーを削除,Delete key
+UiStrings.Anim_ShapeAddPoint,ここに形状ポイントを追加,Add shape point here
+UiStrings.Anim_ShapeRemovePoint,形状ポイントを削除,Remove shape point
+UiStrings.Anim_ShapeReset,調整した形状を元に戻す,Reset shaped curve
+UiStrings.Anim_HandleMenu,ハンドル,Handles
+UiStrings.Anim_HandleFree,フリー (左右を別々に),Free (left and right separately)
+UiStrings.Anim_HandleAligned,整列 (同じ向き、長さは別々),"Aligned (same direction, separate lengths)"
+UiStrings.Anim_HandleMirrored,対称 (同じ向き・同じ長さ),Mirrored (same direction and length)
+UiStrings.Anim_HandleAuto,自動 (前後の点をなめらかに),Auto (smooth through neighbors)
+UiStrings.Anim_HandleSmooth,なめらか (前後のキーを結ぶ傾き),Smooth (slope through neighbor keys)
+UiStrings.Anim_HandleFlat,フラット,Flat
+UiStrings.Anim_HandleLinear,直線 (隣のキーを向く),Linear (point at neighbor keys)
 UiStrings.Anim_DeleteKeyAt,フレーム {0} のキーを削除,Delete key at frame {0}
 UiStrings.Anim_Duplicate,複製 (Ctrl+D),Duplicate (Ctrl+D)
 UiStrings.Anim_EaseBackIn,バックイン (引いてから進む),"Back in (pull back, then go)"
 UiStrings.Anim_EaseBackOut,バックアウト (行き過ぎて戻る),"Back out (overshoot, then settle)"
 UiStrings.Anim_EaseBounceOut,バウンスアウト,Bounce out
+UiStrings.Anim_EaseMenu,カーブ,Curve
+UiStrings.Anim_EaseCubicIn,強いイーズイン,Strong ease in
+UiStrings.Anim_EaseCubicOut,強いイーズアウト,Strong ease out
+UiStrings.Anim_EaseCubicInOut,強いイーズインアウト,Strong ease in and out
+UiStrings.Anim_EaseBackInOut,バックインアウト (引いてから進み、行き過ぎて戻る),"Back in and out (pull back, overshoot, settle)"
+UiStrings.Anim_EaseElasticIn,エラスティックイン (揺れてから進む),"Elastic in (wobble, then go)"
+UiStrings.Anim_EaseBounceIn,バウンスイン (弾んでから進む),"Bounce in (bounce, then go)"
 UiStrings.Anim_EaseElasticOut,エラスティックアウト (揺れて止まる),Elastic out (wobble to a stop)
 UiStrings.Anim_EaseIn,イーズイン,Ease in
 UiStrings.Anim_EaseInOut,イーズインアウト,Ease in and out
