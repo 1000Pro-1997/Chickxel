@@ -5437,13 +5437,15 @@ UiStrings.SkinSettings_SkinTip,"Áp dụng ""{1}"" cho ""{0}"" · Ctrl/⌘+nhấ
 UiStrings.SkinSettings_Title,Cài đặt skin,Skin settings
 UiStrings.SkinSettings_Unpick,Bỏ chọn,Unpick
 UiStrings.Smudge_Group,Làm nhòe,Smudge
-UiStrings.Smudge_Info,"Làm nhòe tác động nơi bạn kéo, với hình dạng và kích thước từ cài đặt cọ. Đẩy điểm ảnh không tạo màu mới, hợp để nắn lại pixel art (như liquify); Trộn làm các màu loang vào nhau. Tuân theo đối xứng, vùng chọn và hình ngoài canvas. Vì kết quả phụ thuộc vào hình nên không áp dụng cho khung khác.","Smudge works where you drag, using the shape and size from the brush settings. Push pixels never makes colors that aren't already there, so it's good for reshaping pixel art (like liquify); Blend smears colors together. It follows symmetry, the selection and art outside the canvas. Because the result depends on the picture, it doesn't apply to other frames."
+UiStrings.Smudge_Info,"Làm nhòe hoạt động như công cụ Smudge của Photoshop: lấy màu tại chỗ nhấn và kéo theo, vừa kéo vừa trộn. Mức độ và kích thước càng lớn thì nhòe càng xa, phần giữa mạnh hơn viền. Lực bút làm giảm mức độ. Đẩy điểm ảnh di chuyển điểm ảnh mà không tạo màu mới, để nắn lại pixel art (như liquify). Tuân theo đối xứng, vùng chọn và hình ngoài canvas. Vì kết quả phụ thuộc vào hình nên không áp dụng cho khung khác.","Smudge works like Photoshop's smudge tool: it picks up the color where you press and drags it along, blending as it goes. Higher strength and larger sizes smear farther, and the center is stronger than the edge. Pen pressure lowers the strength. Push pixels moves pixels without making new colors, for reshaping pixel art (like liquify). It follows symmetry, the selection and art outside the canvas. Because the result depends on the picture, it doesn't apply to other frames."
 UiStrings.Smudge_Mode,Chế độ,Mode
 UiStrings.Smudge_ModeBlend,Trộn,Blend
 UiStrings.Smudge_ModePush,Đẩy điểm ảnh,Push pixels
 UiStrings.Smudge_ModeTip,Đẩy điểm ảnh: dời nguyên các điểm ảnh dưới đầu cọ theo hướng kéo (không có màu mới) · Trộn: kéo dài màu dính trên cọ (tạo màu trung gian),Push pixels: moves the pixels under the tip along the drag as they are (no new colors) · Blend: spreads the color picked up by the brush (makes in-between colors)
 UiStrings.Smudge_Strength,Mức độ,Strength
 UiStrings.Smudge_StrengthTip,Màu dính trên cọ được kéo đậm và xa đến mức nào khi trộn (%),How strongly and far the picked-up color spreads when blending (%)
+UiStrings.Smudge_SizeTip,"Kích thước cọ làm nhòe (px, tròn; lưu riêng với cọ bút chì)",Smudge brush size in px (round; kept separately from the pencil brush)
+MainStrings.Tool_Smudge_Hint,"Kéo màu theo hướng để làm nhòe hoặc đẩy điểm ảnh (chế độ, kích thước và mức độ trong cài đặt công cụ) · Lực bút thay đổi mức độ","Drag colors along to smear them, or push pixels (mode, size and strength in tool settings) · Pen pressure changes the strength"
 UiStrings.Stabilizer_Group,Chống rung,Stabilizer
 UiStrings.Stabilizer_Info,"Nét đuổi theo con trỏ một cách mượt mà thay vì bám sát, giúp giảm rung tay. Khi con trỏ dừng, nét vẫn bắt kịp; khi nhả, phần còn lại được vẽ để nét kết thúc tại chỗ nhả. Dùng chung cho Bút chì, Cọ, Bút chì dải màu, Bút hình, Tẩy, Làm sáng/tối, Dither, Cọ thay màu và Làm nhòe.","The stroke trails the pointer smoothly instead of following it exactly, which evens out hand shake. When the pointer stops, the line still catches up to it, and when you let go the rest is drawn so the stroke ends where you released. Shared by Pencil, Brush, Gradient Pencil, Shape Pen, Eraser, Dodge/Burn, Dither, Replace Color Brush and Smudge."
 UiStrings.Stabilizer_Strength,Mức độ,Strength
@@ -6665,7 +6667,6 @@ MainStrings.Tool_ShapePen_Hint,Đóng dấu hình dạng đã chọn tại nơi 
 MainStrings.Tool_ShapePen_Name,Bút hình dạng,Shape Pen
 MainStrings.Tool_Shape_Hint,Shift: giữ tỷ lệ · U: viền/tô đặc · chọn hình dạng trong Tùy chọn công cụ,Shift: keep proportions · U: outline/filled · pick the shape in Tool options
 MainStrings.Tool_Shape_Name,Hình dạng,Shape
-MainStrings.Tool_Smudge_Hint,Đẩy điểm ảnh theo hướng kéo hoặc trộn màu (chế độ trong cài đặt công cụ) · Kích thước và hình dạng từ cài đặt cọ,Push pixels along the drag or blend colors (mode in tool settings) · Size and shape from the brush settings
 MainStrings.Tool_Smudge_Name,Làm nhòe,Smudge
 MainStrings.Tool_Text_Hint,"Kéo: hộp văn bản · Nhấp: văn bản một dòng · Nhấp vào văn bản: chỉnh sửa · Enter: xuống dòng · Esc / Ctrl+Enter / nhấp bên ngoài: xong · kích thước, in đậm, phông chữ trong Tùy chọn công cụ","Drag: text box · Click: one-line text · Click on text: edit it · Enter: new line · Esc / Ctrl+Enter / click outside: done · size, bold, fonts in Tool options"
 MainStrings.Tool_Text_Name,Văn bản,Text

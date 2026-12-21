@@ -429,5 +429,5 @@ Open all frames, or only the first {limit}?</value></data>
   <data name="Tool_LassoFill_Name" xml:space="preserve"><value>Lasso Fill</value></data>
   <data name="Tool_LassoFill_Hint" xml:space="preserve"><value>Drag a shape to fill its inside · Left: primary color · Right: secondary color (or eraser)</value></data>
   <data name="Tool_Smudge_Name" xml:space="preserve"><value>Smudge</value></data>
-  <data name="Tool_Smudge_Hint" xml:space="preserve"><value>Push pixels along the drag or blend colors (mode in tool settings) · Size and shape from the brush settings</value></data>
+  <data name="Tool_Smudge_Hint" xml:space="preserve"><value>Drag colors along to smear them, or push pixels (mode, size and strength in tool settings) · Pen pressure changes the strength</value></data>
 </root>

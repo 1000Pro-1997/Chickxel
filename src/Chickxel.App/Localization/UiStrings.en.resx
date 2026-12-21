@@ -5933,9 +5933,10 @@ A canvas you leave empty (auto), or an empty row, follows another side face draw
   <data name="Smudge_ModeTip" xml:space="preserve"><value>Push pixels: moves the pixels under the tip along the drag as they are (no new colors) · Blend: spreads the color picked up by the brush (makes in-between colors)</value></data>
   <data name="Smudge_Strength" xml:space="preserve"><value>Strength</value></data>
   <data name="Smudge_StrengthTip" xml:space="preserve"><value>How strongly and far the picked-up color spreads when blending (%)</value></data>
-  <data name="Smudge_Info" xml:space="preserve"><value>Smudge works where you drag, using the shape and size from the brush settings. Push pixels never makes colors that aren't already there, so it's good for reshaping pixel art (like liquify); Blend smears colors together. It follows symmetry, the selection and art outside the canvas. Because the result depends on the picture, it doesn't apply to other frames.</value></data>
+  <data name="Smudge_Info" xml:space="preserve"><value>Smudge works like Photoshop's smudge tool: it picks up the color where you press and drags it along, blending as it goes. Higher strength and larger sizes smear farther, and the center is stronger than the edge. Pen pressure lowers the strength. Push pixels moves pixels without making new colors, for reshaping pixel art (like liquify). It follows symmetry, the selection and art outside the canvas. Because the result depends on the picture, it doesn't apply to other frames.</value></data>
   <data name="LassoFill_Info" xml:space="preserve"><value>Drag a closed shape; when you let go its inside is filled (the start and end are joined for you). Left = primary color, right = secondary color (or erase, if the right button is set to erase). It follows symmetry, the selection and the frame range. Press the other button while dragging to cancel.</value></data>
   <data name="Assets_FilterBrushes" xml:space="preserve"><value>Brushes</value></data>
   <data name="Assets_KindBrush" xml:space="preserve"><value>Brush</value></data>
   <data name="Assets_ContentsBrushes" xml:space="preserve"><value>Brushes: {0}</value></data>
+  <data name="Smudge_SizeTip" xml:space="preserve"><value>Smudge brush size in px (round; kept separately from the pencil brush)</value></data>
 </root>

@@ -11237,9 +11237,10 @@ Enter나 다른 도구·레이어·프레임으로 바꾸면 기본색(오른쪽
   <data name="Smudge_ModeTip" xml:space="preserve"><value>픽셀 밀기: 도장 안 픽셀을 끄는 방향으로 그대로 옮깁니다(새 색이 생기지 않음) · 섞어 문지르기: 붓에 묻은 색을 펴 바릅니다(중간 색이 생김)</value></data>
   <data name="Smudge_Strength" xml:space="preserve"><value>세기</value></data>
   <data name="Smudge_StrengthTip" xml:space="preserve"><value>섞어 문지르기에서 붓에 묻은 색을 얼마나 진하게·멀리 바를지(%)</value></data>
-  <data name="Smudge_Info" xml:space="preserve"><value>문지르기는 브러시 설정의 모양·크기로 끄는 곳을 문지릅니다. 픽셀 밀기는 팔레트에 없는 새 색을 만들지 않아 픽셀 아트의 모양을 다듬기(리퀴파이처럼) 좋고, 섞어 문지르기는 색을 번지게 합니다. 대칭·선택 영역·캔버스 밖 그림을 따르고, 그림에 따라 결과가 달라 적용 프레임은 쓰지 않습니다.</value></data>
+  <data name="Smudge_Info" xml:space="preserve"><value>문지르기는 포토샵 손가락 도구처럼 누른 곳의 색을 붓에 묻혀 끄는 방향으로 끌고 가며 섞습니다. 세기가 클수록, 붓이 클수록 멀리 번지고 가운데가 가장자리보다 셉니다. 펜 필압이 세기를 줄입니다. 픽셀 밀기는 새 색을 만들지 않고 픽셀을 옮겨 픽셀 아트의 모양을 다듬을 때(리퀴파이처럼) 씁니다. 대칭·선택 영역·캔버스 밖 그림을 따르고, 그림에 따라 결과가 달라 적용 프레임은 쓰지 않습니다.</value></data>
   <data name="LassoFill_Info" xml:space="preserve"><value>끌어서 닫힌 모양을 그리면 손을 뗄 때 그 안을 칠합니다(시작점과 끝점은 자동으로 이어짐). 왼쪽 = 기본색, 오른쪽 = 보조색(오른쪽 버튼 = 지우개 설정이면 지움). 대칭·선택 영역·적용 프레임을 따릅니다. 그리는 중 반대쪽 버튼을 누르면 취소합니다.</value></data>
   <data name="Assets_FilterBrushes" xml:space="preserve"><value>브러시</value></data>
   <data name="Assets_KindBrush" xml:space="preserve"><value>브러시</value></data>
   <data name="Assets_ContentsBrushes" xml:space="preserve"><value>브러시 {0}개</value></data>
+  <data name="Smudge_SizeTip" xml:space="preserve"><value>문지르기 붓 크기(px, 둥근 붓 — 연필 브러시와 따로 기억)</value></data>
 </root>

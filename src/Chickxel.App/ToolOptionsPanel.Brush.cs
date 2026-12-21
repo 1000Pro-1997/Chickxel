@@ -35,7 +35,7 @@ public sealed partial class ToolOptionsPanel
     private ComboBox _brushTexture = null!, _brushColorSource = null!;
     private CheckBox _brushTaperOpacity = null!;
     private Control _brushDensityRow = null!, _brushColorPeriodRow = null!;
-    private NumericUpDown _stabilizer = null!, _smudgeStrength = null!;
+    private NumericUpDown _stabilizer = null!, _smudgeStrength = null!, _smudgeSize = null!;
     private ComboBox _smudgeMode = null!;
     private Control _smudgeStrengthRow = null!;
 
@@ -161,7 +161,7 @@ public sealed partial class ToolOptionsPanel
 
         // ── 문지르기
         // 순서 = SmudgeMode 값
-        _smudgeMode = Ui.Combo(170, UiStrings.Smudge_ModePush, UiStrings.Smudge_ModeBlend);
+        _smudgeMode = Ui.Combo(150, UiStrings.Smudge_ModeBlend, UiStrings.Smudge_ModePush);
         _smudgeMode.Tip(UiStrings.Smudge_ModeTip);
         _smudgeMode.SelectionChanged += (_, _) =>
         {
@@ -170,7 +170,12 @@ public sealed partial class ToolOptionsPanel
         _smudgeStrength = NumBox(1, 100, v => _ctx.SmudgeStrength = v).Presets(10, 25, 33, 50, 66, 75, 90, 100).Unit("%").RecentKey("smudge.strength");
         _smudgeStrength.Tip(UiStrings.Smudge_StrengthTip);
         _smudgeStrengthRow = FormRow(UiStrings.Smudge_Strength, _smudgeStrength, "%");
-        _smudgeBox = InfoGroup(UiStrings.Smudge_Group, UiStrings.Smudge_Info, Ui.Stack(FormRow(UiStrings.Smudge_Mode, _smudgeMode), _smudgeStrengthRow));
+        _smudgeSize = NumBox(1, BrushFootprint.MaxSize, v => _ctx.SmudgeSize = v).Presets(2, 3, 4, 6, 8, 12, 16, 24, 32).RecentKey("smudge.size");
+        _smudgeSize.Tip(UiStrings.Smudge_SizeTip);
+        _smudgeBox = InfoGroup(UiStrings.Smudge_Group, UiStrings.Smudge_Info, Ui.Stack(
+            FormRow(UiStrings.Smudge_Mode, _smudgeMode),
+            FormRow(UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_CAF69A1BB7, _smudgeSize, "px"),
+            _smudgeStrengthRow));
 
         _ctx.BrushesChanged += (_, _) => RefreshBrushList();
         RefreshBrushList();
@@ -267,6 +272,7 @@ public sealed partial class ToolOptionsPanel
             _stabilizer.Value = _ctx.Stabilizer;
             _smudgeMode.SelectedIndex = (int)_ctx.SmudgeMode;
             _smudgeStrength.Value = _ctx.SmudgeStrength;
+            _smudgeSize.Value = _ctx.SmudgeSize;
             _smudgeStrengthRow.IsVisible = _ctx.SmudgeMode == SmudgeMode.Blend;
         }
         finally { _updating = wasUpdating; }
