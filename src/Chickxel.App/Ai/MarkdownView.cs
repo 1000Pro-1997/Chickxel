@@ -34,6 +34,9 @@ internal sealed class MarkdownView : StackPanel
     /// <summary>맨 처음이 아닌 제목 위에 더 띄울 높이(<c>#</c>·<c>##</c>는 두 배). 업데이트 창이 버전·소제목 덩어리를 나눠 보이게 쓴다.</summary>
     public double HeadingGap { get; init; }
 
+    /// <summary>그림 블록(<c>![설명](주소)</c>)을 보일 컨트롤(주소, 설명). 없으면(AI 답) 설명을 누르면 여는 링크로 보인다.</summary>
+    public Func<string, string, Control>? ImageView { get; init; }
+
     public void SetText(string text)
     {
         if (text == _text) return;
@@ -102,6 +105,9 @@ internal sealed class MarkdownView : StackPanel
                 return Table(block, foreground);
             case MdBlockKind.Rule:
                 return new Border { Height = 1, Background = AppTheme.BorderBrush, Margin = new Thickness(0, 4) };
+            case MdBlockKind.Image:
+                string alt = string.Concat(block.Spans.Select(s => s.Text));
+                return ImageView?.Invoke(block.Url, alt) ?? Text([new MdSpan(alt, Url: block.Url)], foreground);
             default:
                 return Text(block.Spans, foreground);
         }

@@ -74,6 +74,7 @@
 ## 업데이트 내역은 14개 언어로
 
 - 새 버전 절은 영어 `CHANGELOG.md`(원본)·한국어 `CHANGELOG.ko.md`에 쓰고, 같은 절을 `CHANGELOG.zh-Hans.md`·`CHANGELOG.zh-Hant.md`·`CHANGELOG.ja.md`·`CHANGELOG.es.md`·`CHANGELOG.pt-BR.md`·`CHANGELOG.de.md`·`CHANGELOG.fr.md`·`CHANGELOG.ru.md`·`CHANGELOG.tr.md`·`CHANGELOG.id.md`·`CHANGELOG.vi.md`·`CHANGELOG.th.md` 맨 위(설명 문장 아래)에도 번역해 더합니다. 버전 머리 `## vX.Y.Z (날짜)`와 `###`·`-` 형식은 그대로, 메뉴·단추 이름은 그 언어의 앱 번역(`src/Chickxel.App/Localization/Languages/<코드>.csv`)과 같은 글자로 씁니다.
+- 새 기능 움짤을 업데이트 내역에 넣으라고 하면 GuideShots 움짤(`ClipShots`)을 GIF로 `docs/assets/changelog/<이름>.gif`에 찍고, 그 기능 소제목의 세부 목록 아래(빈 줄 뒤)에 `![설명](https://1000pro-1997.github.io/Chickxel/assets/changelog/<이름>.gif)` 한 줄을 넣습니다. 14개 언어 모두 같은 주소로 넣고 설명만 그 언어로 씁니다(`check-changelogs.py`가 주소·파일을 봄). 릴리스 설명·앱 업데이트 창·디스코드 공지가 그 움짤을 보여 줍니다.
 
 ## 측정 결과 정리
 

@@ -53,7 +53,7 @@ public sealed class UpdateDialog : DialogBase
         });
         Body.Children.Add(Ui.Label(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_UpdateDialog_UpdateDialog_7B9D65167A,release.Version,AppInfo.VersionText,published)).HelpAt(page, anchor: "Versions"));
         string pageUrl = release.PageUrl.ToString();
-        var notes = new MarkdownView(MonoFont, url => Updater.OpenUrl(this, url)) { ListIndent = 10, HeadingGap = 6, Margin = new Thickness(10, 8, 10, 10) };
+        var notes = new MarkdownView(MonoFont, url => Updater.OpenUrl(this, url)) { ListIndent = 10, HeadingGap = 6, Margin = new Thickness(10, 8, 10, 10), ImageView = NoteImage };
         notes.SetText(release.Notes.Trim().Length > 0
             ? release.Notes.Trim()
             : string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_UpdateDialog_UpdateDialog_BC1BC0ABAE,release.Version,pageUrl));
@@ -145,6 +145,26 @@ public sealed class UpdateDialog : DialogBase
 
     /// <summary>내려받아 검증·압축 해제까지 마친 새 버전(<see cref="UpdateChoice.Install"/>일 때).</summary>
     public StagedUpdate? Staged { get; private set; }
+
+    /// <summary>업데이트 내역의 움짤: 받는 동안은 설명 글, 받으면 되풀이 재생(못 받으면 설명 글 그대로).</summary>
+    private static Control NoteImage(string url, string alt)
+    {
+        var holder = new Border
+        {
+            HorizontalAlignment = HorizontalAlignment.Left,
+            Margin = new Thickness(26, 2, 0, 2),
+            Child = new TextBlock { Text = alt, Foreground = AppTheme.DimTextBrush, FontSize = AppTheme.SmallFontSize, TextWrapping = TextWrapping.Wrap },
+        };
+        ToolTip.SetTip(holder, alt);
+        _ = Load();
+        return holder;
+
+        async Task Load()
+        {
+            if (await Updater.FetchNoteImageAsync(url) is { } bytes && AnimatedImage.TryCreate(() => new MemoryStream(bytes)) is { } image)
+                holder.Child = image;
+        }
+    }
 
     private void ShowNote(string text, bool warning)
     {

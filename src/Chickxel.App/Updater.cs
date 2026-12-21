@@ -580,6 +580,29 @@ public sealed class Updater
         }
     }
 
+    // ───────────── 업데이트 내역 움짤 ─────────────
+
+    /// <summary>업데이트 내역에 넣은 움짤 하나의 최대 크기(바이트).</summary>
+    private const int MaxNoteImageBytes = 12 * 1024 * 1024;
+
+    /// <summary>업데이트 내역 그림(https만)을 받는다. 못 받거나 너무 크면 null.</summary>
+    public static async Task<byte[]?> FetchNoteImageAsync(string url)
+    {
+        if (!Uri.TryCreate(url, UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttps) return null;
+        try
+        {
+            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(20));
+            using var response = await SharedHttp.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead, timeout.Token);
+            if (!response.IsSuccessStatusCode || response.Content.Headers.ContentLength > MaxNoteImageBytes) return null;
+            var bytes = await response.Content.ReadAsByteArrayAsync(timeout.Token);
+            return bytes.Length <= MaxNoteImageBytes ? bytes : null;
+        }
+        catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException or IOException)
+        {
+            return null;
+        }
+    }
+
     // ───────────── 링크 ─────────────
 
     /// <summary>주소를 기본 브라우저로 연다. 실패하면 오류 상자.</summary>

@@ -26,14 +26,14 @@ internal static class ClipShots
     /// <summary>
     /// <paramref name="art"/>를 PNG로 열어 12배로 키운 메인 창과, 그림 가운데 <paramref name="w"/>×<paramref name="h"/>를 찍는 녹화기(십자 커서 — 앱의 그리기 도구 커서).
     /// </summary>
-    private static (MainForm M, ClipRecorder Rec) CanvasClip(ShotKit k, PixelImage art, int w = 378, int h = 185)
+    private static (MainForm M, ClipRecorder Rec) CanvasClip(ShotKit k, PixelImage art, int w = 378, int h = 185, int zoom = Zoom)
     {
         var path = Path.Combine(k.WorkDir, "clip.png");
         PngIO.Save(art, path);
         // 그림만 보이게 피벗 표시는 끈다(도구 설명 움짤).
         App.Settings.ShowPivot = false;
         var m = k.Main(path);
-        ToolFileHelp.Canvas(m).SetZoom(Zoom);
+        ToolFileHelp.Canvas(m).SetZoom(zoom);
         k.Settle(300);
         var s = ToolFileHelp.SpriteRect(m);
         var crop = new Rect(Math.Round(s.Center.X - w / 2.0), Math.Round(s.Center.Y - h / 2.0), w, h);
@@ -1164,5 +1164,123 @@ internal static class ClipShots
                 rec.Hold(83);
             }
         rec.Save("docs/assets/guide/animation-3d", ClipFormat.WebP);
+    }
+
+    // ───────────── 브러시·문지르기·올가미 채우기(업데이트 내역 GIF + 가이드 WebP) ─────────────
+
+    /// <summary>움짤을 업데이트 내역용 GIF(<c>docs/assets/changelog/</c>)와 가이드용 WebP(<c>docs/assets/guide/tools-…</c>)로 저장한다.</summary>
+    private static void SaveToolClip(ClipRecorder rec, string name)
+    {
+        rec.Save("docs/assets/changelog/" + name, ClipFormat.Gif);
+        rec.Save("docs/assets/guide/tools-" + name, ClipFormat.WebP);
+    }
+
+    /// <summary>문지르기: 네 색 세로 줄무늬를 가로지르며 물결로 문질러 색이 끌려 섞이는 모습(기본 섞기, 둥근 8px).</summary>
+    [Shot("clip-tools-smudge")]
+    public static void Smudge(ShotKit k)
+    {
+        Color32[] stripes = [new(230, 72, 72), new(250, 204, 64), new(46, 160, 96), new(64, 120, 230)];
+        var (m, rec) = CanvasClip(k, Fill(32, 16, (x, _) => stripes[x / 8]));
+        using (rec)
+        {
+            var ctx = ToolFileHelp.Ctx(m);
+            ctx.Tool = ToolKind.Smudge;
+            ctx.SmudgeMode = SmudgeMode.Blend;
+            k.Settle(150);
+            var top = Wave(m, 1, 30, 4.5, 1.5, 1, 0.3);
+            rec.Place(top[0] + new Vector(-30, 24));
+            rec.Hold(500);
+            rec.Move(top[0], 450);
+            rec.Down();
+            rec.Trace(top, 2000);
+            rec.Up();
+            rec.Hold(350);
+            var bottom = Wave(m, 30, 1, 11, 1.5, 1, 2.2);
+            rec.Move(bottom[0], 500);
+            rec.Down();
+            rec.Trace(bottom, 2000);
+            rec.Up();
+            rec.Hold(250);
+            rec.Move(bottom[^1] + new Vector(14, 22), 400);
+            rec.Hold(1500);
+            SaveToolClip(rec, "smudge");
+        }
+    }
+
+    /// <summary>올가미 채우기: 왼쪽 버튼으로 둘레를 그리면 손을 뗄 때 안쪽이 기본색(초록)으로, 오른쪽 버튼으로는 보조색(보라)으로 칠해진다.</summary>
+    [Shot("clip-tools-lasso-fill")]
+    public static void LassoFill(ShotKit k)
+    {
+        var (m, rec) = CanvasClip(k, new PixelImage(32, 16));
+        using (rec)
+        {
+            var ctx = ToolFileHelp.Ctx(m);
+            ctx.Primary = Green;
+            ctx.Secondary = Purple;
+            ctx.Tool = ToolKind.LassoFill;
+            k.Settle(150);
+            List<Point> Blob(double cx, double cy, double rx, double ry, double wobble)
+            {
+                var list = new List<Point>();
+                for (int i = 0; i <= 48; i++)
+                {
+                    double t = i / 48.0 * 2 * Math.PI, r = 1 + wobble * Math.Sin(3 * t);
+                    list.Add(P(m, cx + rx * r * Math.Cos(t), cy + ry * r * Math.Sin(t)));
+                }
+                return list;
+            }
+            var first = Blob(10, 8, 7, 5.5, 0.18);
+            rec.Place(first[0] + new Vector(30, 30));
+            rec.Hold(500);
+            rec.Move(first[0], 450);
+            rec.Down();
+            rec.Trace(first, 1800);
+            rec.Up();
+            rec.Hold(500);
+            var second = Blob(21, 8, 8, 5, -0.15);
+            rec.Move(second[0], 500);
+            rec.Down(MouseButton.Right);
+            rec.Trace(second, 1800);
+            rec.Up();
+            rec.Hold(250);
+            rec.Move(second[0] + new Vector(14, 22), 400);
+            rec.Hold(1500);
+            SaveToolClip(rec, "lasso-fill");
+        }
+    }
+
+    /// <summary>브러시: 기본 브러시 여섯 가지(둥근 브러시·가늘어지는 펜·스프레이·질감 붓·부드러운 붓·색 흩뿌리기)를 바꿔 가며 한 획씩 긋는다.</summary>
+    [Shot("clip-tools-brushes")]
+    public static void Brushes(ShotKit k)
+    {
+        var (m, rec) = CanvasClip(k, new PixelImage(64, 36), 512, 288, zoom: 8);
+        using (rec)
+        {
+            var ctx = ToolFileHelp.Ctx(m);
+            ctx.Primary = Green;
+            ctx.Secondary = Purple;
+            ctx.Stabilizer = 0;
+            ctx.Tool = ToolKind.Brush;
+            k.Settle(150);
+            string[] names = [UiStrings.Brush_DefaultRound, UiStrings.Brush_DefaultTaper, UiStrings.Brush_DefaultSpray,
+                UiStrings.Brush_DefaultTexture, UiStrings.Brush_DefaultSoft, UiStrings.Brush_DefaultScatter];
+            rec.Place(P(m, 2, 6) + new Vector(-30, 24));
+            rec.Hold(400);
+            for (int i = 0; i < names.Length; i++)
+            {
+                ctx.BrushPresetId = ctx.AllBrushes.First(p => p.Name == names[i]).Id;
+                ctx.Primary = i == 5 ? new Color32(240, 120, 60) : Green;
+                double x0 = i % 2 == 0 ? 3 : 35, y = 6 + i / 2 * 12;
+                var stroke = Wave(m, x0, x0 + 26, y, 2, 1, i * 0.7);
+                rec.Move(stroke[0], 420);
+                rec.Down();
+                rec.Trace(stroke, 1100);
+                rec.Up();
+                rec.Hold(300);
+            }
+            rec.Move(P(m, 60, 34) + new Vector(14, 22), 400);
+            rec.Hold(1500);
+            SaveToolClip(rec, "brushes");
+        }
     }
 }

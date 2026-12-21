@@ -7,12 +7,19 @@ When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This 
 ### Brush tool with custom brushes
 - A new **Brush** tool (in the Pencil slot) paints with brushes you set up: tip shape, size, spacing and texture (random spray dots or a fixed Bayer pattern), opacity and soft edge.
 - Brushes can taper at the start and end of a stroke, change size and opacity with pen pressure and size with speed, and jitter position, size, hue, saturation and brightness. Color can be the primary, the secondary, a random pick of the two, or change along the stroke.
-- Six starter brushes are included. Make, duplicate, rename, import and export brushes (`.chickxel-brush`), and share them with **Publish Online**; brushes from the website show up under a new Brushes filter in the Asset Manager.
+- Six starter brushes are included. **Manage brushes…** opens the Asset Manager's new Brushes filter, where you make, duplicate, rename, import and export brushes (`.chickxel-brush`) and share them with **Publish Online**.
+- The website's asset store has a Brushes tab with 26 official brushes (the six starters plus ink liner, marker, chalk, charcoal, airbrush, dithers, scatter brushes and more), each with a stroke preview and a short description.
+
+![Painting strokes with the six starter brushes](https://1000pro-1997.github.io/Chickxel/assets/changelog/brushes.gif)
 
 ### Stabilizer, Lasso Fill and Smudge
 - **Stabilizer** (0–10) smooths strokes for the Pencil, Brush, Eraser and other drag tools; the line catches up when you stop and ends where you let go.
 - **Lasso Fill** (in the Fill slot) fills the inside of a shape you drag.
 - **Smudge** (in the Dodge/Burn slot) works like Photoshop's: it picks up color and drags it along, farther with higher strength and bigger sizes, and pen pressure lowers the strength. **Push pixels** moves pixels without making new colors, like liquify.
+
+![Smudging across four color stripes](https://1000pro-1997.github.io/Chickxel/assets/changelog/smudge.gif)
+
+![Lasso Fill with the left and right mouse buttons](https://1000pro-1997.github.io/Chickxel/assets/changelog/lasso-fill.gif)
 
 ## v1.14.169 (2026-12-19)
 
