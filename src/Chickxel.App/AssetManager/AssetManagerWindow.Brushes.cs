@@ -12,7 +12,7 @@ namespace Chickxel.App;
 /// </summary>
 public sealed partial class AssetManagerWindow
 {
-    private readonly Button _restoreBrushes;
+    private readonly Button _newBrush, _restoreBrushes;
 
     /// <summary>목록 한 줄의 고를 키(내 브러시).</summary>
     private static string BrushKey(string id) => "brush:" + id;

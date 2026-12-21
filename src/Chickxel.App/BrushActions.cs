@@ -94,8 +94,6 @@ internal static class BrushActions
         return imported;
     }
 
-    public static string ImportedText(IEnumerable<BrushPreset> imported) => UiStrings.FormatBrush_Imported(names: string.Join(", ", imported.Select(p => p.Name)));
-
     /// <summary>브러시를 브러시 파일 하나로 내보낸다(처음 파일 이름 = 브러시 이름). 저장한 경로, 취소·실패면 null(실패는 알림).</summary>
     public static string? Export(Window owner, BrushPreset preset)
     {
