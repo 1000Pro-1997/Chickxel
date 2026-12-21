@@ -260,4 +260,21 @@ public class MiniMarkdownTests
         // 구분 줄이 덜 왔으면 머리 줄은 문단으로 남는다.
         Assert.Equal(MdBlockKind.Paragraph, MiniMarkdown.Parse(full[..full.IndexOf("|---")])[^1].Kind);
     }
+
+    [Fact]
+    public void Image_line_is_its_own_block_and_ends_a_paragraph()
+    {
+        var blocks = MiniMarkdown.Parse("### Smudge\n- Drags color.\nMore text\n![Smudging stripes](https://example.com/a/smudge.gif)\n");
+        Assert.Equal([MdBlockKind.Heading, MdBlockKind.ListItem, MdBlockKind.Paragraph, MdBlockKind.Image], blocks.Select(b => b.Kind));
+        Assert.Equal("https://example.com/a/smudge.gif", blocks[3].Url);
+        Assert.Equal([S("Smudging stripes")], blocks[3].Spans);
+    }
+
+    [Theory]
+    [InlineData("![](https://example.com/a.gif)")]
+    [InlineData("![alt](javascript:alert(1))")]
+    [InlineData("see ![alt](https://example.com/a.gif)")]
+    [InlineData("![alt](https://example.com/a.gif) and more")]
+    public void Not_an_image_line_stays_text(string line)
+        => Assert.DoesNotContain(MiniMarkdown.Parse(line), b => b.Kind == MdBlockKind.Image);
 }

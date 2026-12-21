@@ -132,8 +132,12 @@ jobs:
               sentence = re.split(r"(?<=[.!?])\s|(?<=[。！？])", text, maxsplit=1)[0].rstrip(".。")
               return sentence if len(sentence) <= 110 else sentence[:107].rstrip() + "…"
 
+          # 업데이트 내역 움짤: 한 줄을 다 차지한 ![설명](https://….gif) — 첫 글에 네 장까지 모아 보이고(같은 url의 embed는 한 묶음), 남는 것은 따로.
+          IMAGE_LINE = re.compile(r"^\s{0,3}!\[[^\]]+\]\((https://[^)\s]+)\)\s*$")
+          all_images = {}
+
           def section_headings():
-              """언어 코드 → 소제목 목록(고친 것 절은 맨 뒤에 그 항목들로)."""
+              """언어 코드 → 소제목 목록(고친 것 절은 맨 뒤에 그 항목들로). 언어마다 움짤 주소는 all_images에."""
               headings, fixes = {}, {}
               fence = None
               lang = "en"
@@ -148,6 +152,11 @@ jobs:
                           fence = None
                       continue
                   if fence:
+                      continue
+                  image = IMAGE_LINE.match(line)
+                  if image:
+                      if image.group(1) not in all_images.setdefault(lang, []):
+                          all_images[lang].append(image.group(1))
                       continue
                   heading = re.match(r"^ {0,3}(#{2,6})\s+(.+?)\s*$", line)
                   if not heading:
@@ -238,9 +247,18 @@ jobs:
                        "fields": [{"name": t["downloads"], "value": " · ".join(downloads) or "[" + t["release_page"] + "](" + url + ")"},
                                   {"name": t["notes"], "value": "[" + t["view"] + "](" + url + ")"}],
                        "footer": {"text": t["footer"]}}
+              embeds = [embed]
+              images = all_images.get(lang) or all_images.get("en", [])  # no images in this language: English ones
+              for i, image in enumerate(images[:10]):
+                  if i == 0:
+                      embed["image"] = {"url": image}
+                  elif i < 4:
+                      embeds.append({"url": url, "image": {"url": image}})  # same url as the first embed: one gallery
+                  else:
+                      embeds.append({"url": url + "#image-" + str(i), "image": {"url": image}, "color": 0x37CDBE})
               # avatar_url은 보내지 않는다: 그림은 Discord 웹후크 설정에서 언어마다 정한 것(국기 든 병아리)을 쓴다.
               return {"username": "Chickxel Updates",
-                      "allowed_mentions": {"parse": []}, "embeds": [embed]}
+                      "allowed_mentions": {"parse": []}, "embeds": embeds[:10]}
 
           # (언어, 웹훅 시크릿, 꼭 있어야 하는지)
           hooks = [("en", "DISCORD_RELEASE_WEBHOOK", True), ("ko", "DISCORD_RELEASE_WEBHOOK_KR", False),

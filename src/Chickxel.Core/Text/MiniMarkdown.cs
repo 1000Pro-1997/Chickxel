@@ -34,6 +34,8 @@ public enum MdBlockKind
     Table,
     /// <summary>가로줄(<c>---</c>·<c>***</c>·<c>___</c>).</summary>
     Rule,
+    /// <summary>한 줄을 다 차지한 그림(<c>![설명](https://…)</c>): 주소는 <see cref="MdBlock.Url"/>, 설명은 <see cref="MdBlock.Spans"/>.</summary>
+    Image,
 }
 
 /// <summary>마크다운 블록 하나.</summary>
@@ -56,6 +58,8 @@ public sealed class MdBlock
     public IReadOnlyList<IReadOnlyList<IReadOnlyList<MdSpan>>> Rows { get; init; } = [];
     /// <summary>이 블록을 만든 원문 줄. 스트리밍 중 앞쪽 블록이 그대로인지 알아보는 데 쓴다.</summary>
     public string Source { get; init; } = "";
+    /// <summary>그림(<see cref="MdBlockKind.Image"/>)의 주소(http·https).</summary>
+    public string Url { get; init; } = "";
 }
 
 /// <summary>
@@ -152,6 +156,14 @@ public static class MiniMarkdown
                 continue;
             }
 
+            if (IsImage(rest, out string alt, out string imageUrl))
+            {
+                blocks.Add(new MdBlock { Kind = MdBlockKind.Image, Spans = [new MdSpan(alt)], Url = imageUrl, Source = line });
+                listIndents.Clear();
+                i++;
+                continue;
+            }
+
             if (IsListItem(rest, out string? number, out string itemText))
             {
                 while (listIndents.Count > 0 && listIndents[^1] > indent) listIndents.RemoveAt(listIndents.Count - 1);
@@ -238,9 +250,17 @@ public static class MiniMarkdown
     /// <summary>그 줄만 보고 새 블록을 여는지(표 빼고). 밑줄 제목은 없으니 문단 아래 <c>---</c>도 가로줄.</summary>
     private static bool StartsLine(string rest, bool inParagraph)
     {
-        if (IsFenceOpen(rest, out _, out _) || IsHeading(rest, out _, out _) || rest.StartsWith('>') || IsRule(rest)) return true;
+        if (IsFenceOpen(rest, out _, out _) || IsHeading(rest, out _, out _) || rest.StartsWith('>') || IsRule(rest) || IsImage(rest, out _, out _)) return true;
         if (!IsListItem(rest, out string? number, out _)) return false;
         return !inParagraph || number is null or "1." or "1)";
+    }
+
+    /// <summary>줄 전체가 <c>![설명](http(s)://주소)</c>인지(설명이 비었거나 주소가 웹 주소가 아니면 아님).</summary>
+    private static bool IsImage(string rest, out string alt, out string url)
+    {
+        var line = rest.TrimEnd();
+        alt = url = "";
+        return line.StartsWith("![", StringComparison.Ordinal) && TryLink(line, 1, out int end, out alt, out url) && end == line.Length;
     }
 
     /// <summary>같은 글자(<c>-</c>·<c>*</c>·<c>_</c>) 셋 이상만 있는 줄(사이 공백 허용). 목록(<c>- - -</c>)보다 먼저 본다.</summary>
