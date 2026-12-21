@@ -56,7 +56,7 @@ public sealed partial class AssetManagerWindow
         _restoreEffects.IsVisible = !shapes && !gradients && !IsBrushFilter;
         _restoreGradients.IsVisible = gradients;
         _restoreSets.IsVisible = shapes;
-        _restoreBrushes.IsVisible = IsBrushFilter && _shapeCtx is not null;
+        _newBrush.IsVisible = _restoreBrushes.IsVisible = IsBrushFilter && _shapeCtx is not null;
         _newSetFromCanvas.IsVisible = shapes && _shapeCtx is not null;
     }
 

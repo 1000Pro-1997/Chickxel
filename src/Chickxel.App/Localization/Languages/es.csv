@@ -555,18 +555,15 @@ UiStrings.Brush_DeleteConfirm,¿Eliminar el pincel «{name}»?,Delete the brush 
 UiStrings.Brush_DeleteTip,Eliminar pincel,Delete brush
 UiStrings.Brush_Density,Densidad,Density
 UiStrings.Brush_DensityTip,Porcentaje de píxeles de la punta que pinta la textura (%),Share of the tip's pixels the texture paints (%)
-UiStrings.Brush_DuplicateTip,Duplicar pincel (también copia un pincel recibido a tus pinceles para editarlo),Duplicate brush (also copies a received brush into your brushes so you can edit it)
 UiStrings.Brush_DynamicsGroup,Dinámica,Dynamics
 UiStrings.Brush_DynamicsInfo,"Afinado inicial y final: a lo largo de esta distancia al inicio y al final del trazo la punta se estrecha hasta el tamaño mínimo (desvanecimiento). El final se repinta al soltar, cuando se conoce la longitud del trazo. La presión solo se lee de tabletas; el ratón cuenta siempre como presión máxima. Una velocidad positiva engrosa los trazos rápidos; negativa, los adelgaza.","Start and end taper: over this length at the start and end of a stroke the tip narrows down to the minimum size (force fade). The end is repainted when you let go, once the stroke length is known. Pressure is read from pen tablets only; a mouse always counts as full pressure. Speed above zero makes fast strokes thicker, below zero thinner."
 UiStrings.Brush_EndTaper,Afinado final,End taper
 UiStrings.Brush_EndTaperTip,El trazo se estrecha en esta longitud en px al final (0 = desactivado; se repinta al soltar),The stroke narrows over this length in px at its end (0 = off; repainted when you let go)
 UiStrings.Brush_ExportFailed,No se pudo exportar el pincel: {error},Couldn't export the brush: {error}
 UiStrings.Brush_ExportTip,Exportar el pincel a un archivo,Export the brush to a file
-UiStrings.Brush_Exported,Pincel exportado: {path},Exported the brush: {path}
 UiStrings.Brush_FileType,Pincel de Chickxel,Chickxel brush
 UiStrings.Brush_Group,Pincel,Brush
 UiStrings.Brush_ImportFailed,No se pudieron leer como archivos de pincel: {names},Couldn't read as brush files: {names}
-UiStrings.Brush_ImportTip,Importar archivos de pincel,Import brush files
 UiStrings.Brush_Duplicate,Duplicar,Duplicate
 UiStrings.Brush_Export,Exportar a archivo…,Export to file…
 UiStrings.Brush_Manage,Gestionar pinceles…,Manage brushes…
@@ -578,8 +575,7 @@ UiStrings.Assets_UseBrushTip,Cambia a la herramienta Pincel con este pincel y ci
 UiStrings.Assets_CopyToMyBrushes,Copiar a mis pinceles,Copy to my brushes
 UiStrings.Assets_CopyToMyBrushesTip,"Conserva el original recibido y crea una copia editable en tus pinceles, seleccionada en la herramienta Pincel.","Keeps the received original and makes an editable copy in your brushes, selected in the Brush tool."
 UiStrings.Assets_ImportBrushFileType,"Paquetes de recursos, pinceles","Asset packages, brushes"
-UiStrings.Brush_Imported,Pinceles importados: {names},Imported brushes: {names}
-UiStrings.Brush_Info,"Un pincel pinta estampando su punta a lo largo del trazo con el espaciado elegido. Abajo se ajustan forma, tamaño y textura de la punta, el afinado al inicio y al final (el final se repinta al soltar), tamaño y opacidad según la presión y la velocidad, la variación de posición, tamaño y color, y el origen del color, la opacidad y el borde suave. Los cambios se guardan al momento en el pincel elegido. Superponer dentro de un trazo no oscurece. Comparte pinceles con Publicar en línea; duplica un pincel del sitio web para editarlo.","A brush paints by stamping its tip along the stroke at the set spacing. The boxes below set the tip shape, size and texture, tapering at the start and end (the end is repainted when you let go), size and opacity from pen pressure and speed, position, size and color jitter, and color source, opacity and soft edge. Changes are saved to the chosen brush right away. Overlapping within one stroke doesn't build up. Share brushes with Publish Online; duplicate a brush from the website to edit it."
+UiStrings.Brush_Info,"Un pincel pinta estampando su punta a lo largo del trazo con el espaciado elegido. Abajo se ajustan forma, tamaño y textura de la punta, el afinado al inicio y al final (el final se repinta al soltar), tamaño y opacidad según la presión y la velocidad, la variación de posición, tamaño y color, y el origen del color, la opacidad y el borde suave. Los cambios se guardan al momento en el pincel elegido. Superponer dentro de un trazo no oscurece. Crea, duplica, renombra, elimina, importa, exporta y publica pinceles en Gestionar pinceles….","A brush paints by stamping its tip along the stroke at the set spacing. The boxes below set the tip shape, size and texture, tapering at the start and end (the end is repainted when you let go), size and opacity from pen pressure and speed, position, size and color jitter, and color source, opacity and soft edge. Changes are saved to the chosen brush right away. Overlapping within one stroke doesn't build up. Make, duplicate, rename, delete, import, export and publish brushes in Manage brushes…."
 UiStrings.Brush_JitterBrightness,Brillo,Brightness
 UiStrings.Brush_JitterBrightnessTip,Cambia el brillo de cada estampa al azar hasta estos puntos,Changes each stamp's brightness randomly by up to this many points
 UiStrings.Brush_JitterGroup,Variación,Jitter
@@ -605,7 +601,7 @@ UiStrings.Brush_PressureSizeTip,Cuánto afecta la presión al tamaño (%; 100 = 
 UiStrings.Brush_PreviewTip,Vista previa del trazo (un trazo ondulado de presión suave a firme a suave),Stroke preview (a wavy stroke going from light to firm to light pressure)
 UiStrings.Brush_Publish,Publicar en línea,Publish Online
 UiStrings.Brush_PublishTip,Comparte el pincel elegido en la tienda de recursos del sitio web (requiere iniciar sesión). Volver a publicar tras cambios crea una versión nueva.,Share the chosen brush on the website's asset store (sign-in needed). Publishing again after changes makes a new version.
-UiStrings.Brush_ReadOnlyNote,Los pinceles recibidos no se pueden editar. Duplícalo para editarlo como tuyo.,Received brushes can't be edited. Duplicate one to edit it as your own.
+UiStrings.Brush_ReadOnlyNote,Los pinceles recibidos no se pueden editar. Cópialo a tus pinceles en Gestionar pinceles… para editarlo.,Received brushes can't be edited. Copy one to your brushes in Manage brushes… to edit it.
 UiStrings.Brush_RenameTip,Cambiar nombre del pincel,Rename brush
 UiStrings.Brush_RestoreNothing,Ya están todos los pinceles predeterminados.,All default brushes are already there.
 UiStrings.Brush_RestoreTip,Restaurar pinceles predeterminados (vuelve a añadir los eliminados),Restore default brushes (adds back deleted default brushes)

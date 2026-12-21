@@ -121,6 +121,10 @@ public sealed partial class AssetManagerWindow : DialogBase
             async (sender, _) => await RestoreDefaults((Control)sender!, AssetKinds.Gradient, UiStrings.Assets_RestoreGradients)).Tip(UiStrings.Assets_RestoreGradientsTip);
         _restoreSets = Ui.Button(VectorIcon.Undo2, UiStrings.ShapePen_RestoreDefaultsTip,
             async (sender, _) => await RestoreDefaults((Control)sender!, AssetKinds.ShapeSet, UiStrings.ShapePen_RestoreDefaultsTip)).Tip(UiStrings.Assets_RestoreSetsTip);
+        _newBrush = Ui.Button(VectorIcon.Plus, UiStrings.Brush_NewTip, (_, _) =>
+        {
+            if (_shapeCtx is { } brushCtx && BrushActions.New(this, brushCtx) is { } added) SelectBrush(added);
+        });
         _restoreBrushes = Ui.Button(VectorIcon.Undo2, UiStrings.Assets_RestoreBrushes, (_, _) =>
         {
             if (_shapeCtx is { } brushCtx) Ui.Info(this, BrushActions.RestoreDefaults(brushCtx), UiStrings.Assets_RestoreBrushes);
@@ -133,7 +137,7 @@ public sealed partial class AssetManagerWindow : DialogBase
             publish.HelpAt(HelpPage, anchor: "Import from File"), _restoreEffects.HelpAt(HelpPage, anchor: "Import from File"),
             _restoreGradients.HelpAt(HelpPage, anchor: "Import from File"),
             _newSetFromCanvas.HelpAt("screen-asset-manager-shapes", anchor: "New set from canvas"), _restoreSets.HelpAt("screen-asset-manager-shapes", anchor: "New set from canvas"),
-            _restoreBrushes,
+            _newBrush, _restoreBrushes,
         ]);
         ShowToolbarFor();
         foreach (var child in toolbar.Children) child.Margin = new Thickness(0, 0, 8, 0);

@@ -23,7 +23,6 @@ public sealed partial class ToolOptionsPanel
     private readonly ToolOptionsPanel.StampView _brushPreviewView = new() { Width = 256, Height = 96, Margin = new Thickness(3) };
     private PixelImage? _brushPreviewImage;
     private (BrushPreset Preset, Color32 Primary, Color32 Secondary)? _brushPreviewShown;
-    private Button[] _brushMineOnly = [];
     private TextBlock _brushReadOnly = null!;
     /// <summary>받은 브러시를 고르면 꺼지는 값 묶음.</summary>
     private Control[] _brushValueBoxes = [];
@@ -42,38 +41,20 @@ public sealed partial class ToolOptionsPanel
     /// <summary>브러시·손떨림 보정·문지르기 묶음을 만든다(생성자에서 한 번).</summary>
     private void BuildBrushTool()
     {
-        // ── 브러시 고르기와 모음 동작
+        // ── 브러시 고르기(만들기·복제·이름·지우기·가져오기·내보내기·올리기는 에셋 관리자의 브러시 칸 — "브러시 관리…")
         _brushList.ItemTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<BrushPreset>((p, _) => p is null ? null : BrushItem(p));
         _brushList.Tip(UiStrings.Brush_ListTip);
         _brushList.SelectionChanged += (_, _) =>
         {
             if (!_updating && _brushList.SelectedItem is BrushPreset p) _ctx.BrushPresetId = p.Id;
         };
-        Button Icon(VectorIcon icon, string tip, Action action)
-        {
-            var b = Ui.IconButton(icon, tip, (_, _) => action(), size: 13);
-            b.Focusable = false;
-            return b;
-        }
-        var newBrush = Icon(VectorIcon.Plus, UiStrings.Brush_NewTip, () => { if (Owner is { } o) BrushActions.New(o, _ctx); });
-        var duplicate = Icon(VectorIcon.Copy, UiStrings.Brush_DuplicateTip, () => BrushActions.Add(_ctx, _ctx.BrushPreset));
-        var rename = Icon(VectorIcon.Pencil, UiStrings.Brush_RenameTip, () => { if (Owner is { } o) BrushActions.Rename(o, _ctx, _ctx.BrushPreset); });
-        var delete = Danger(Icon(VectorIcon.Trash, UiStrings.Brush_DeleteTip, () => { if (Owner is { } o) BrushActions.Delete(o, _ctx, _ctx.BrushPreset); }));
-        var import = Icon(VectorIcon.Download, UiStrings.Brush_ImportTip, ImportBrushes);
-        var export = Icon(VectorIcon.Upload, UiStrings.Brush_ExportTip, ExportBrush);
-        var restore = Icon(VectorIcon.Undo2, UiStrings.Brush_RestoreTip, () => ShowStatus(BrushActions.RestoreDefaults(_ctx)));
-        var publish = Ui.Button(VectorIcon.Globe, UiStrings.Brush_Publish, async (_, _) =>
-        {
-            if (Owner is { } o) await BrushActions.PublishAsync(o, _ctx, _ctx.BrushPreset);
-        }).Tip(UiStrings.Brush_PublishTip);
         var manage = Ui.Button(VectorIcon.Package, UiStrings.Brush_Manage, (_, _) =>
         {
             if (Owner is { } o) AssetManagerWindow.OpenBrushes(o, _ctx.BrushPresetId);
         }).Tip(UiStrings.Brush_ManageTip);
-        publish.Focusable = manage.Focusable = false;
-        _brushMineOnly = [rename, delete, publish];
-        var buttons = new WrapPanel { Orientation = Orientation.Horizontal, ItemSpacing = 2, LineSpacing = 2 };
-        buttons.Children.AddRange([newBrush, duplicate, rename, delete, import, export, restore, publish, manage]);
+        manage.Focusable = false;
+        manage.Margin = new Thickness(3, 0, 3, 2);
+        manage.HorizontalAlignment = HorizontalAlignment.Left;
         _brushReadOnly = new TextBlock
         {
             Text = UiStrings.Brush_ReadOnlyNote, TextWrapping = TextWrapping.Wrap, Foreground = AppTheme.DimTextBrush, FontSize = AppTheme.SmallFontSize,
@@ -81,7 +62,7 @@ public sealed partial class ToolOptionsPanel
         };
         _brushPreviewView.Tip(UiStrings.Brush_PreviewTip);
         _brushPresetBox = InfoGroup(UiStrings.Brush_Group, UiStrings.Brush_Info, Ui.Stack(
-            Ui.Row(Ui.Label(UiStrings.Brush_List), _brushList), buttons, _brushReadOnly, _brushPreviewView));
+            Ui.Row(Ui.Label(UiStrings.Brush_List), _brushList), manage, _brushReadOnly, _brushPreviewView));
 
         // ── 도장
         foreach (var s in BrushShapes)
@@ -281,7 +262,6 @@ public sealed partial class ToolOptionsPanel
             _smudgeStrengthRow.IsVisible = _ctx.SmudgeMode == SmudgeMode.Blend;
         }
         finally { _updating = wasUpdating; }
-        foreach (var b in _brushMineOnly) b.IsEnabled = !installed;
         foreach (var box in _brushValueBoxes) box.IsEnabled = !installed;
         _brushReadOnly.IsVisible = installed;
         RefreshBrushPreview(p);
@@ -303,21 +283,7 @@ public sealed partial class ToolOptionsPanel
         _brushPreviewView.InvalidateVisual();
     }
 
-    // ───────────── 모음 동작 ─────────────
-
     private Window? Owner => Ui.WindowOf(this) as Window;
-
-    private void ImportBrushes()
-    {
-        if (Owner is not { } owner) return;
-        if (BrushActions.Import(owner, _ctx, Ui.OpenFiles(owner, UiStrings.Brush_ImportTip, null, BrushActions.FileFilter)) is { Count: > 0 } imported)
-            ShowStatus(BrushActions.ImportedText(imported));
-    }
-
-    private void ExportBrush()
-    {
-        if (Owner is { } owner && BrushActions.Export(owner, _ctx.BrushPreset) is { } path) ShowStatus(UiStrings.FormatBrush_Exported(path: path));
-    }
 
     /// <summary>브러시·보정·문지르기 묶음 안 컨트롤의 가이드 자리(아니면 null).</summary>
     private HelpTarget? BrushHelpTarget(Control c)
