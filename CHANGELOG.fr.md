@@ -2,6 +2,25 @@
 
 Ceci est une traduction de CHANGELOG.md (original en anglais) avec les mêmes titres de version.
 
+## v1.14.170 (2026-12-22)
+
+### Outil Pinceau avec pinceaux personnalisés
+- Le nouvel outil **Pinceau** (dans l'emplacement du Crayon) peint avec les pinceaux que vous réglez : forme de la pointe, taille, espacement et texture (points de bombe aléatoires ou motif Bayer fixe), opacité et bord doux.
+- Les pinceaux peuvent s'effiler au début et à la fin du trait, changer de taille et d'opacité avec la pression du stylet et de taille avec la vitesse, et varier position, taille, teinte, saturation et luminosité. La couleur peut être la principale, la secondaire, l'une des deux au hasard ou changer le long du trait.
+- Six pinceaux de départ sont fournis. **Gérer les pinceaux…** ouvre le nouveau filtre Pinceaux du Gestionnaire d'assets, où vous créez, dupliquez, renommez, importez et exportez des pinceaux (`.chickxel-brush`) et les partagez avec **Publier en ligne**.
+- La boutique d'assets du site a un onglet Pinceaux avec 26 pinceaux officiels (les six de départ plus feutre fin, marqueur, craie, fusain, aérographe, tramages, pinceaux de dispersion et d'autres), chacun avec un aperçu du trait et une courte description.
+
+![Traits avec les six pinceaux de départ](https://1000pro-1997.github.io/Chickxel/assets/changelog/brushes.gif)
+
+### Stabilisateur, Remplissage au lasso et Doigt
+- Le **Stabilisateur** (0–10) lisse les traits du Crayon, du Pinceau, de la Gomme et des autres outils de glissement ; la ligne rattrape le pointeur à l'arrêt et finit là où vous relâchez.
+- **Remplissage au lasso** (dans l'emplacement Remplissage) remplit l'intérieur de la forme que vous tracez.
+- **Doigt** (dans l'emplacement Éclaircir/assombrir) fonctionne comme dans Photoshop : il prend la couleur et l'entraîne, plus loin avec plus de force et de taille, et la pression du stylet réduit la force. **Pousser les pixels** déplace les pixels sans créer de nouvelles couleurs, comme Fluidité.
+
+![Doigt sur quatre bandes de couleur](https://1000pro-1997.github.io/Chickxel/assets/changelog/smudge.gif)
+
+![Remplissage au lasso avec les boutons gauche et droit](https://1000pro-1997.github.io/Chickxel/assets/changelog/lasso-fill.gif)
+
 ## v1.14.169 (2026-12-19)
 
 ### Points de forme et poignées dans le graphe d'animation

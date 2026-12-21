@@ -2,6 +2,25 @@
 
 Tệp này là bản dịch của CHANGELOG.md (bản gốc tiếng Anh) và dùng cùng các tiêu đề phiên bản.
 
+## v1.14.170 (2026-12-22)
+
+### Công cụ Cọ với cọ tự tạo
+- Công cụ **Cọ** mới (ở ô Bút chì) vẽ bằng cọ bạn thiết lập: hình đầu cọ, kích thước, khoảng cách và vân (chấm xịt ngẫu nhiên hoặc mẫu Bayer cố định), độ mờ đục và viền mềm.
+- Cọ có thể thon ở đầu và cuối nét, đổi kích thước và độ mờ đục theo lực nhấn bút, đổi kích thước theo tốc độ, và làm rung vị trí, kích thước, sắc độ, độ bão hòa, độ sáng. Màu có thể là màu chính, màu phụ, ngẫu nhiên một trong hai hoặc đổi dọc theo nét.
+- Có sẵn sáu cọ khởi đầu. **Quản lý cọ…** mở bộ lọc Cọ mới trong Trình quản lý tài nguyên, nơi bạn tạo, nhân bản, đổi tên, nhập và xuất cọ (`.chickxel-brush`) và chia sẻ bằng **Xuất bản trực tuyến**.
+- Cửa hàng tài nguyên trên trang web có thẻ Cọ với 26 cọ chính thức (sáu cọ khởi đầu cùng bút kim, bút dạ, phấn, than chì, cọ phun, dither, cọ rải và nhiều nữa), mỗi cọ có ảnh xem trước nét và mô tả ngắn.
+
+![Vẽ nét bằng sáu cọ khởi đầu](https://1000pro-1997.github.io/Chickxel/assets/changelog/brushes.gif)
+
+### Chống rung, Tô bằng lasso và Làm nhòe
+- **Chống rung** (0–10) làm mượt nét của Bút chì, Cọ, Tẩy và các công cụ kéo khác; khi dừng, nét đuổi theo và kết thúc ở chỗ bạn thả tay.
+- **Tô bằng lasso** (ở ô Tô màu) tô kín bên trong hình bạn kéo.
+- **Làm nhòe** (ở ô Làm sáng/tối) hoạt động như trong Photoshop: lấy màu và kéo theo, càng xa khi cường độ và kích thước lớn, lực nhấn bút làm giảm cường độ. **Đẩy điểm ảnh** di chuyển điểm ảnh mà không tạo màu mới, như liquify.
+
+![Làm nhòe ngang qua bốn sọc màu](https://1000pro-1997.github.io/Chickxel/assets/changelog/smudge.gif)
+
+![Tô bằng lasso với nút trái và nút phải](https://1000pro-1997.github.io/Chickxel/assets/changelog/lasso-fill.gif)
+
 ## v1.14.169 (2026-12-19)
 
 ### Điểm hình dạng và tay cầm trong đồ thị hoạt ảnh

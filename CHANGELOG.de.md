@@ -2,6 +2,25 @@
 
 Dies ist eine Übersetzung von CHANGELOG.md (englisches Original) mit denselben Versionsüberschriften.
 
+## v1.14.170 (2026-12-22)
+
+### Pinsel-Werkzeug mit eigenen Pinseln
+- Das neue Werkzeug **Pinsel** (im Stift-Platz) malt mit selbst eingerichteten Pinseln: Spitzenform, Größe, Abstand und Textur (zufällige Sprühpunkte oder ein festes Bayer-Muster), Deckkraft und weicher Rand.
+- Pinsel können am Anfang und Ende eines Strichs spitz zulaufen, Größe und Deckkraft mit dem Stiftdruck und die Größe mit der Geschwindigkeit ändern sowie Position, Größe, Farbton, Sättigung und Helligkeit streuen. Die Farbe kann Primär-, Sekundär-, zufällig eine der beiden oder entlang des Strichs wechselnd sein.
+- Sechs Startpinsel sind dabei. **Pinsel verwalten…** öffnet den neuen Filter Pinsel im Asset-Manager; dort erstellen, duplizieren, umbenennen, importieren und exportieren Sie Pinsel (`.chickxel-brush`) und teilen sie mit **Online veröffentlichen**.
+- Der Asset-Store der Website hat einen Pinsel-Tab mit 26 offiziellen Pinseln (die sechs Startpinsel plus Fineliner, Marker, Kreide, Kohle, Airbrush, Dithering, Streupinsel und mehr), jeweils mit Strichvorschau und kurzer Beschreibung.
+
+![Striche mit den sechs Startpinseln](https://1000pro-1997.github.io/Chickxel/assets/changelog/brushes.gif)
+
+### Stabilisierung, Lasso-Füllung und Wischfinger
+- **Stabilisierung** (0–10) glättet die Striche von Stift, Pinsel, Radierer und anderen Ziehwerkzeugen; die Linie holt auf, wenn Sie anhalten, und endet dort, wo Sie loslassen.
+- **Lasso-Füllung** (im Füllen-Platz) füllt das Innere einer gezogenen Form.
+- **Wischfinger** (im Platz Abwedeln/Nachbelichten) arbeitet wie in Photoshop: Er nimmt Farbe auf und zieht sie mit, weiter bei mehr Stärke und Größe; der Stiftdruck senkt die Stärke. **Pixel schieben** verschiebt Pixel ohne neue Farben, wie Verflüssigen.
+
+![Wischen über vier Farbstreifen](https://1000pro-1997.github.io/Chickxel/assets/changelog/smudge.gif)
+
+![Lasso-Füllung mit linker und rechter Maustaste](https://1000pro-1997.github.io/Chickxel/assets/changelog/lasso-fill.gif)
+
 ## v1.14.169 (2026-12-19)
 
 ### Formpunkte und Anfasser im Animationsgraphen

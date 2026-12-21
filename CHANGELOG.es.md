@@ -2,6 +2,25 @@
 
 Esta es una traducción de CHANGELOG.md (original en inglés) con los mismos encabezados de versión.
 
+## v1.14.170 (2026-12-22)
+
+### Herramienta Pincel con pinceles personalizados
+- La nueva herramienta **Pincel** (en el hueco del Lápiz) pinta con pinceles que configuras: forma de la punta, tamaño, espaciado y textura (puntos de aerosol aleatorios o un patrón Bayer fijo), opacidad y borde suave.
+- Los pinceles pueden afinarse al inicio y al final del trazo, cambiar tamaño y opacidad con la presión del lápiz y tamaño con la velocidad, y variar posición, tamaño, tono, saturación y brillo. El color puede ser el principal, el secundario, uno de los dos al azar o cambiar a lo largo del trazo.
+- Incluye seis pinceles iniciales. **Gestionar pinceles…** abre el nuevo filtro Pinceles del Gestor de recursos, donde creas, duplicas, renombras, importas y exportas pinceles (`.chickxel-brush`) y los compartes con **Publicar en línea**.
+- La tienda de recursos del sitio web tiene una pestaña Pinceles con 26 pinceles oficiales (los seis iniciales más rotulador fino, marcador, tiza, carboncillo, aerógrafo, tramados, pinceles de dispersión y más), cada uno con vista previa del trazo y una breve descripción.
+
+![Trazos con los seis pinceles iniciales](https://1000pro-1997.github.io/Chickxel/assets/changelog/brushes.gif)
+
+### Estabilizador, Relleno con lazo y Difuminar
+- El **Estabilizador** (0–10) suaviza los trazos del Lápiz, el Pincel, el Borrador y otras herramientas de arrastre; la línea te alcanza al detenerte y termina donde sueltas.
+- **Relleno con lazo** (en el hueco de Relleno) rellena el interior de la forma que arrastras.
+- **Difuminar** (en el hueco de Aclarar/oscurecer) funciona como en Photoshop: recoge el color y lo arrastra; llega más lejos con más intensidad y tamaño, y la presión del lápiz baja la intensidad. **Empujar píxeles** mueve píxeles sin crear colores nuevos, como licuar.
+
+![Difuminando sobre cuatro franjas de color](https://1000pro-1997.github.io/Chickxel/assets/changelog/smudge.gif)
+
+![Relleno con lazo con los botones izquierdo y derecho](https://1000pro-1997.github.io/Chickxel/assets/changelog/lasso-fill.gif)
+
 ## v1.14.169 (2026-12-19)
 
 ### Puntos de forma y manejadores en el gráfico de animación
