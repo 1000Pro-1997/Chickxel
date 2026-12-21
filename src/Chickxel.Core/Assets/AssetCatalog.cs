@@ -179,6 +179,9 @@ public sealed record AssetEntry(string Id, string Kind, IAssetData Data)
 
     /// <summary>모양 펜 세트 값(고치지 않는 사본 — 고칠 때는 <see cref="ShapeSetAssetFormat.Copy"/>).</summary>
     public StampSet? ShapeSet => Data is ShapeSetAsset s ? s.Set : null;
+
+    /// <summary>브러시 값(이름표 = 에셋 ID).</summary>
+    public Edit.BrushPreset? Brush => Data is BrushAsset b ? b.Preset : null;
 }
 
 /// <summary>
@@ -231,6 +234,8 @@ public sealed class AssetCatalog
     public IReadOnlyList<AssetEntry> Gradients => Available(AssetKinds.Gradient);
 
     public IReadOnlyList<AssetEntry> ShapeSets => Available(AssetKinds.ShapeSet);
+
+    public IReadOnlyList<AssetEntry> Brushes => Available(AssetKinds.Brush);
 
     public AssetEntry? Find(string id) => All.FirstOrDefault(entry => entry.Id == id);
 

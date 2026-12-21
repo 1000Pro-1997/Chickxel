@@ -283,6 +283,9 @@ UiStrings.AiTree_MoveLayer_Result,"{tool}: memindahkan layer ""{name}"" beserta 
 UiStrings.AiTree_NoLayerNamed,"parent: tidak ada layer bernama ""{name}"" — periksa nama layer dengan get_document","parent: no layer named ""{name}"" — check layer names with get_document"
 UiStrings.AiTree_TopLevel,tingkat teratas (tanpa induk),the top level (no parent)
 UiStrings.Ai_Asset_Saved,"Disimpan sebagai efek skrip pribadi ""{name}"" ({id}) dan dibuka di Effect Maker. Pengguna menerbitkannya secara online dengan Unggah di jendela tersebut.","Saved as personal script effect ""{name}"" ({id}) and opened it in the Effect Maker. The user publishes it online with Upload in that window."
+UiStrings.Assets_ContentsBrushes,Kuas: {0},Brushes: {0}
+UiStrings.Assets_FilterBrushes,Kuas,Brushes
+UiStrings.Assets_KindBrush,Kuas,Brush
 UiStrings.BetaName,{0} (beta),{0} (beta)
 UiStrings.Ai_Effect_Added,"{tool}: menambahkan {effects} ke layer {layer} ""{name}"" sebagai efek {indices}","{tool}: added {effects} to layer {layer} ""{name}"" as effect {indices}"
 UiStrings.Ai_Effect_Changed,"{tool}: mengubah efek {effect} ({type}) pada layer {layer} ""{name}""","{tool}: changed effect {effect} ({type}) of layer {layer} ""{name}"""
@@ -528,6 +531,91 @@ UiStrings.Anim_FormatMp4,Video MP4,MP4 video
 UiStrings.Anim_FormatMp4Info,"MP4 dibuat dengan ffmpeg (atur jalurnya di Preferensi atau pasang). Area transparan diisi latar adegan (putih jika tidak ada), dan gambar kecil diperbesar per piksel.","MP4 is made with ffmpeg (set its path in Preferences or install it). Transparent areas are filled with the scene background (white if none), and small pictures are enlarged pixel by pixel."
 UiStrings.Anim_FileExportFailed,Tidak dapat mengekspor: {0},Couldn't export: {0}
 UiStrings.Anim_FileExportSkipped,Animasi yang dilewati karena tidak ada yang digambar atau terlalu besar: {0},Skipped animations with nothing to draw or too large: {0}
+UiStrings.Brush_Color,Warna,Color
+UiStrings.Brush_ColorAlong,Berubah di sepanjang goresan,Changes along the stroke
+UiStrings.Brush_ColorGroup,Warna dan opasitas,Color and opacity
+UiStrings.Brush_ColorPeriod,Panjang perubahan,Change length
+UiStrings.Brush_ColorPeriodTip,Panjang goresan (px) dari satu warna ke warna lain,Stroke length (px) to go from one color to the other
+UiStrings.Brush_ColorPrimary,Warna utama,Primary color
+UiStrings.Brush_ColorRandom,Acak dari keduanya,Random of the two
+UiStrings.Brush_ColorSecondary,Warna sekunder,Secondary color
+UiStrings.Brush_ColorTip,Cara setiap cap memilih warna (menggambar dengan tombol kanan menukar kedua warna),How each stamp picks its color (drawing with the right button swaps the two colors)
+UiStrings.Brush_DefaultRound,Bulat,Round
+UiStrings.Brush_DefaultScatter,Sebaran warna,Color scatter
+UiStrings.Brush_DefaultSoft,Lembut,Soft
+UiStrings.Brush_DefaultSpray,Semprot,Spray
+UiStrings.Brush_DefaultTaper,Pena runcing,Tapered pen
+UiStrings.Brush_DefaultTexture,Bertekstur,Textured
+UiStrings.Brush_Delete,Hapus,Delete
+UiStrings.Brush_DeleteConfirm,Hapus kuas '{name}'?,Delete the brush '{name}'?
+UiStrings.Brush_DeleteTip,Hapus kuas,Delete brush
+UiStrings.Brush_Density,Kepadatan,Density
+UiStrings.Brush_DensityTip,Porsi piksel ujung yang dilukis tekstur (%),Share of the tip's pixels the texture paints (%)
+UiStrings.Brush_DuplicateTip,Gandakan kuas (juga menyalin kuas yang diterima ke kuas Anda agar bisa diedit),Duplicate brush (also copies a received brush into your brushes so you can edit it)
+UiStrings.Brush_DynamicsGroup,Dinamika,Dynamics
+UiStrings.Brush_DynamicsInfo,"Penipisan awal dan akhir: sepanjang jarak ini di awal dan akhir goresan, ujung menyempit hingga ukuran minimum (force fade). Akhir dilukis ulang saat dilepas setelah panjang goresan diketahui. Tekanan hanya dibaca dari tablet pena; mouse selalu dianggap tekanan penuh. Kecepatan positif menebalkan goresan cepat, negatif menipiskannya.","Start and end taper: over this length at the start and end of a stroke the tip narrows down to the minimum size (force fade). The end is repainted when you let go, once the stroke length is known. Pressure is read from pen tablets only; a mouse always counts as full pressure. Speed above zero makes fast strokes thicker, below zero thinner."
+UiStrings.Brush_EndTaper,Tipis akhir,End taper
+UiStrings.Brush_EndTaperTip,Goresan menyempit sepanjang ini (px) di ujungnya (0 = mati; dilukis ulang saat dilepas),The stroke narrows over this length in px at its end (0 = off; repainted when you let go)
+UiStrings.Brush_ExportFailed,Gagal mengekspor kuas: {error},Couldn't export the brush: {error}
+UiStrings.Brush_ExportTip,Ekspor kuas ke berkas,Export the brush to a file
+UiStrings.Brush_Exported,Kuas diekspor: {path},Exported the brush: {path}
+UiStrings.Brush_FileType,Kuas Chickxel,Chickxel brush
+UiStrings.Brush_Group,Kuas,Brush
+UiStrings.Brush_ImportFailed,Tidak bisa dibaca sebagai berkas kuas: {names},Couldn't read as brush files: {names}
+UiStrings.Brush_ImportTip,Impor berkas kuas,Import brush files
+UiStrings.Brush_Imported,Kuas diimpor: {names},Imported brushes: {names}
+UiStrings.Brush_Info,"Kuas melukis dengan mencap ujungnya di sepanjang goresan pada jarak yang diatur. Kotak di bawah mengatur bentuk, ukuran, dan tekstur ujung, penipisan di awal dan akhir (akhir dilukis ulang saat dilepas), ukuran dan opasitas dari tekanan pena dan kecepatan, variasi posisi, ukuran, dan warna, serta sumber warna, opasitas, dan tepi lembut. Perubahan langsung disimpan ke kuas yang dipilih. Tumpang tindih dalam satu goresan tidak menebal. Bagikan kuas dengan Terbitkan Online; gandakan kuas dari situs web untuk mengeditnya.","A brush paints by stamping its tip along the stroke at the set spacing. The boxes below set the tip shape, size and texture, tapering at the start and end (the end is repainted when you let go), size and opacity from pen pressure and speed, position, size and color jitter, and color source, opacity and soft edge. Changes are saved to the chosen brush right away. Overlapping within one stroke doesn't build up. Share brushes with Publish Online; duplicate a brush from the website to edit it."
+UiStrings.Brush_JitterBrightness,Kecerahan,Brightness
+UiStrings.Brush_JitterBrightnessTip,Mengubah kecerahan setiap cap secara acak hingga sekian poin,Changes each stamp's brightness randomly by up to this many points
+UiStrings.Brush_JitterGroup,Variasi,Jitter
+UiStrings.Brush_JitterHue,Rona,Hue
+UiStrings.Brush_JitterHueTip,Menggeser rona setiap cap secara acak hingga sekian derajat,Shifts each stamp's hue randomly by up to this many degrees
+UiStrings.Brush_JitterPosition,Posisi,Position
+UiStrings.Brush_JitterPositionTip,Menggeser setiap cap secara acak hingga sejauh ini (px),Moves each stamp randomly by up to this many px
+UiStrings.Brush_JitterSaturation,Saturasi,Saturation
+UiStrings.Brush_JitterSaturationTip,Mengubah saturasi setiap cap secara acak hingga sekian poin,Changes each stamp's saturation randomly by up to this many points
+UiStrings.Brush_JitterSize,Ukuran,Size
+UiStrings.Brush_JitterSizeTip,Mengecilkan setiap cap secara acak hingga persentase ini,Shrinks each stamp randomly by up to this %
+UiStrings.Brush_List,Kuas,Brush
+UiStrings.Brush_ListTip,"Kuas untuk melukis (kuas Anda, lalu kuas dari situs web atau berkas)","Brush to paint with (your brushes, then brushes from the website or files)"
+UiStrings.Brush_NamePrompt,Nama kuas:,Brush name:
+UiStrings.Brush_NewName,Kuas {number},Brush {number}
+UiStrings.Brush_NewTip,Kuas baru,New brush
+UiStrings.Brush_Opacity,Opasitas,Opacity
+UiStrings.Brush_OpacityTip,Opasitas goresan (%); tumpang tindih dalam satu goresan tidak menebal,Stroke opacity (%); overlapping within one stroke doesn't build up
+UiStrings.Brush_PressureOpacity,Tekanan → opasitas,Pressure → opacity
+UiStrings.Brush_PressureOpacityTip,Seberapa besar tekanan pena memengaruhi opasitas (%),How much pen pressure affects opacity (%)
+UiStrings.Brush_PressureSize,Tekanan → ukuran,Pressure → size
+UiStrings.Brush_PressureSizeTip,Seberapa besar tekanan pena memengaruhi ukuran (%; 100 = sentuhan ringan sangat tipis),How much pen pressure affects size (%; 100 = a light touch is very thin)
+UiStrings.Brush_PreviewTip,Pratinjau goresan (goresan bergelombang dari tekanan ringan ke kuat lalu ringan),Stroke preview (a wavy stroke going from light to firm to light pressure)
+UiStrings.Brush_Publish,Terbitkan Online,Publish Online
+UiStrings.Brush_PublishTip,Bagikan kuas yang dipilih di toko aset situs web (perlu masuk). Menerbitkan lagi setelah diubah membuat versi baru.,Share the chosen brush on the website's asset store (sign-in needed). Publishing again after changes makes a new version.
+UiStrings.Brush_ReadOnlyNote,Kuas yang diterima tidak bisa diedit. Gandakan untuk mengeditnya sebagai milik Anda.,Received brushes can't be edited. Duplicate one to edit it as your own.
+UiStrings.Brush_RenameTip,Ganti nama kuas,Rename brush
+UiStrings.Brush_RestoreNothing,Semua kuas bawaan sudah ada.,All default brushes are already there.
+UiStrings.Brush_RestoreTip,Pulihkan kuas bawaan (menambahkan kembali kuas bawaan yang dihapus),Restore default brushes (adds back deleted default brushes)
+UiStrings.Brush_Restored,{count} kuas bawaan ditambahkan kembali.,Added back {count} default brushes.
+UiStrings.Brush_SaveFailed,Gagal menyimpan kuas: {error},Couldn't save brushes: {error}
+UiStrings.Brush_Shape,Bentuk,Shape
+UiStrings.Brush_SizeTip,"Ukuran ujung dalam px; penipisan, tekanan, kecepatan, dan variasi berskala dari sini","Tip size in px; tapering, pressure, speed and jitter scale from this"
+UiStrings.Brush_Softness,Tepi lembut,Soft edge
+UiStrings.Brush_SoftnessTip,"Memudar ke arah tepi ujung (%; 0 = tajam, ukuran 3 ke atas)","Fades toward the tip's edge (%; 0 = crisp, size 3 and up)"
+UiStrings.Brush_Spacing,Jarak,Spacing
+UiStrings.Brush_SpacingTip,Jarak antar cap dalam px (1 = garis bersambung),Distance between stamps in px (1 = continuous line)
+UiStrings.Brush_SpeedSize,Kecepatan → ukuran,Speed → size
+UiStrings.Brush_SpeedSizeTip,"Perubahan ukuran untuk goresan cepat (%; positif = lebih tebal, negatif = lebih tipis)","Size change for fast strokes (%; above zero = thicker, below zero = thinner)"
+UiStrings.Brush_StartTaper,Tipis awal,Start taper
+UiStrings.Brush_StartTaperTip,Goresan mulai tipis dan melebar sepanjang ini dalam px (0 = mati),The stroke starts thin and widens over this length in px (0 = off)
+UiStrings.Brush_TaperMin,Ukuran minimum,Minimum size
+UiStrings.Brush_TaperMinTip,"Ukuran di ujung tertipis, dalam % ukuran","Size at the thinnest end, as a % of the size"
+UiStrings.Brush_TaperOpacity,Pudarkan opasitas juga,Fade opacity too
+UiStrings.Brush_TaperOpacityTip,"Di bagian yang menipis, opasitas ikut memudar","Where the stroke tapers, its opacity fades too"
+UiStrings.Brush_Texture,Tekstur,Texture
+UiStrings.Brush_TextureNoise,Titik acak (semprot),Random dots (spray)
+UiStrings.Brush_TextureNone,Tidak ada (penuh),None (solid)
+UiStrings.Brush_TextureOrdered,Pola tetap (Bayer),Fixed pattern (Bayer)
+UiStrings.Brush_TextureTip,Hanya melukis sebagian ujung sesuai kepadatan. Titik acak berubah setiap cap; pola tetap terkunci ke piksel kanvas sehingga tumpang tindih mengenai piksel yang sama.,"Paints only part of the tip, set by density. Random dots change with every stamp; the fixed pattern is locked to canvas pixels, so overlapping paints the same pixels."
+UiStrings.Brush_TipGroup,Ujung,Tip
 UiStrings.FileBrowser_AnimationBadge,File animasi — dibuka di tab Animasi,Animation file — opens in the Animation tab
 UiStrings.Anim_EditInDraw,Edit di Gambar,Edit in Draw
 UiStrings.Anim_FormatUnity,Unity (prefab dan klip animasi),Unity (prefab and animation clips)
@@ -576,6 +664,7 @@ UiStrings.Anim_PreviewSceneFps,"0 (FPS adegan)","0 (scene FPS)"
 UiStrings.Anim_PreviewFpsTip,"FPS pratinjau (0 = FPS adegan). Pratinjau selalu diputar.","Preview FPS (0 = scene FPS). The preview always plays."
 UiStrings.Anim_PreviewDockTip,"Tampilkan pratinjau di samping panggung, membaginya dua / kembalikan ke atas inspektor","Show the preview beside the stage, splitting it in half / put it back above the inspector"
 UiStrings.Anim_PreviewEmpty,"Tidak ada yang ditampilkan","Nothing to show"
+UiStrings.LassoFill_Info,"Seret bentuk tertutup; saat dilepas bagian dalamnya diisi (awal dan akhir disambung otomatis). Kiri = warna utama, kanan = warna sekunder (atau hapus jika tombol kanan diatur menghapus). Mengikuti simetri, seleksi, dan rentang frame. Tekan tombol lainnya saat menyeret untuk membatalkan.","Drag a closed shape; when you let go its inside is filled (the start and end are joined for you). Left = primary color, right = secondary color (or erase, if the right button is set to erase). It follows symmetry, the selection and the frame range. Press the other button while dragging to cancel."
 UiStrings.Preview_ScaleManual,Manual,Manual
 UiStrings.Anim_PreviewScaleTip,"Zoom: klik untuk berganti Pas → 1× → 2× → 4×, klik kanan untuk daftar. Di atas pratinjau, roda = zoom dan seret = geser (tampil Manual; memilih Pas atau kelipatan lagi akan memusatkan).","Zoom: click to step through Fit → 1× → 2× → 4×, right-click for the list. Over the preview, wheel = zoom and drag = pan (shown as Manual; choosing Fit or a multiple again re-centers)."
 UiStrings.Anim_ExportInBetween,"Gambar di antara key","Draw between keys"
@@ -5347,6 +5436,18 @@ UiStrings.SkinSettings_SavePresetTitle,Simpan preset skin,Save skin preset
 UiStrings.SkinSettings_SkinTip,"Terapkan ""{1}"" ke ""{0}"" · Ctrl/⌘+klik = pilih untuk preset · seret untuk mengurutkan ulang (pertama = default) · klik kanan = menu","Apply ""{1}"" to ""{0}"" · Ctrl/⌘+click = pick for a preset · drag to reorder (first = default) · right-click = menu"
 UiStrings.SkinSettings_Title,Pengaturan skin,Skin settings
 UiStrings.SkinSettings_Unpick,Batalkan pilihan,Unpick
+UiStrings.Smudge_Group,Gosok,Smudge
+UiStrings.Smudge_Info,"Gosok bekerja di tempat Anda menyeret, dengan bentuk dan ukuran dari pengaturan kuas. Dorong piksel tidak pernah membuat warna baru, cocok untuk membentuk ulang pixel art (seperti liquify); Campur membaurkan warna. Mengikuti simetri, seleksi, dan gambar di luar kanvas. Karena hasilnya bergantung pada gambar, tidak diterapkan ke frame lain.","Smudge works where you drag, using the shape and size from the brush settings. Push pixels never makes colors that aren't already there, so it's good for reshaping pixel art (like liquify); Blend smears colors together. It follows symmetry, the selection and art outside the canvas. Because the result depends on the picture, it doesn't apply to other frames."
+UiStrings.Smudge_Mode,Mode,Mode
+UiStrings.Smudge_ModeBlend,Campur,Blend
+UiStrings.Smudge_ModePush,Dorong piksel,Push pixels
+UiStrings.Smudge_ModeTip,Dorong piksel: memindahkan piksel di bawah ujung apa adanya searah seretan (tanpa warna baru) · Campur: meratakan warna yang terbawa kuas (membuat warna antara),Push pixels: moves the pixels under the tip along the drag as they are (no new colors) · Blend: spreads the color picked up by the brush (makes in-between colors)
+UiStrings.Smudge_Strength,Kekuatan,Strength
+UiStrings.Smudge_StrengthTip,Seberapa kuat dan jauh warna yang terbawa diratakan saat mencampur (%),How strongly and far the picked-up color spreads when blending (%)
+UiStrings.Stabilizer_Group,Penstabil,Stabilizer
+UiStrings.Stabilizer_Info,"Goresan mengikuti penunjuk dengan halus alih-alih persis, sehingga getaran tangan berkurang. Saat penunjuk berhenti, garis tetap menyusul, dan saat dilepas sisanya digambar agar goresan berakhir di tempat Anda melepas. Dipakai bersama oleh Pensil, Kuas, Pensil Gradien, Pena Bentuk, Penghapus, Terangkan/Gelapkan, Dither, Kuas Ganti Warna, dan Gosok.","The stroke trails the pointer smoothly instead of following it exactly, which evens out hand shake. When the pointer stops, the line still catches up to it, and when you let go the rest is drawn so the stroke ends where you released. Shared by Pencil, Brush, Gradient Pencil, Shape Pen, Eraser, Dodge/Burn, Dither, Replace Color Brush and Smudge."
+UiStrings.Stabilizer_Strength,Kekuatan,Strength
+UiStrings.Stabilizer_Tip,0 = mati. Nilai lebih tinggi membuat goresan mengikuti penunjuk lebih lambat dan halus,0 = off. Higher values make the stroke follow the pointer more slowly and smoothly
 UiStrings.StarPrompt_Body,Bintang di GitHub membantu lebih banyak orang menemukan Chickxel dan menjaga pengembangan tetap berjalan.,A star on GitHub helps more people find Chickxel and keeps development going.
 UiStrings.StarPrompt_Button,Beri bintang di GitHub,Star on GitHub
 UiStrings.StarPrompt_Heading,Menikmati Chickxel?,Enjoying Chickxel?
@@ -6522,6 +6623,8 @@ MainStrings.Tabs_TempTitle,Judul sementara…,Temporary title…
 MainStrings.Tabs_TempTitle_DialogTitle,Judul sementara,Temporary title
 MainStrings.Tabs_TempTitle_Prompt,"Ditampilkan di tab hingga Anda menyimpan, dan disarankan sebagai nama file saat pertama kali menyimpan (kosongkan untuk menghapus).","Shown on the tab until you save, and suggested as the file name the first time you save (leave empty to clear)."
 MainStrings.Tabs_UnsavedTip,Perubahan belum disimpan,Unsaved changes
+MainStrings.Tool_Brush_Hint,Melukis dengan kuas kustom yang dipilih · Kanan: warna sekunder (atau penghapus) · Shift+klik: garis dari titik terakhir · Alt+klik: ambil warna,Paint with the chosen custom brush · Right: secondary color (or eraser) · Shift+click: line from last point · Alt+click: pick color
+MainStrings.Tool_Brush_Name,Kuas,Brush
 MainStrings.Tool_CurvePen_Hint,"Titik: klik = titik sudut, seret = titik halus · Bebas: goresan yang diseret disesuaikan menjadi kurva · seret titik dan handle untuk menyesuaikan · Enter mengonfirmasi, Esc membatalkan · Alt+klik: ambil warna (pada anchor: alihkan sudut)","Points: click = corner point, drag = smooth point · Freehand: a dragged stroke is fitted into a curve · drag points and handles to adjust · Enter confirms, Esc cancels · Alt+click: pick color (on an anchor: toggle corner)"
 MainStrings.Tool_CurvePen_Name,Pena Kurva,Curve Pen
 MainStrings.Tool_Dither_Hint,"Melukis dengan mencampur warna utama dan sekunder dalam pola (kotak-kotak, 25%, 75%)","Paints by mixing primary and secondary colors in a pattern (checker, 25%, 75%)"
@@ -6539,6 +6642,8 @@ MainStrings.Tool_GradientPencil_Hint,Menggambar seperti pensil dengan warna dari
 MainStrings.Tool_GradientPencil_Name,Pensil Gradien,Gradient Pencil
 MainStrings.Tool_Gradient_Hint,"Seret untuk melukis dari titik awal ke titik akhir (hanya di dalam seleksi, jika ada) · Shift: langkah 45° · Titik warna, interpolasi, dan dithering ada di pengaturan alat","Drag to paint from start point to end point (only inside the selection, if any) · Shift: 45° steps · Color stops, interpolation, and dithering are in tool settings"
 MainStrings.Tool_Gradient_Name,Gradien,Gradient
+MainStrings.Tool_LassoFill_Hint,Seret bentuk untuk mengisi bagian dalamnya · Kiri: warna utama · Kanan: warna sekunder (atau penghapus),Drag a shape to fill its inside · Left: primary color · Right: secondary color (or eraser)
+MainStrings.Tool_LassoFill_Name,Isi Laso,Lasso Fill
 MainStrings.Tool_Lasso_Hint,"Seret untuk menggambar garis luar; akan tertutup menjadi seleksi saat dilepas. Seret di dalam untuk memindahkan · Tahan saat menekan Shift: tambah, Alt: kurangi, Shift+Alt: irisan · Enter: lepas","Drag to draw an outline; it closes into a selection on release. Drag inside to move · Hold when pressing Shift: add, Alt: subtract, Shift+Alt: intersect · Enter: drop"
 MainStrings.Tool_Lasso_Name,Seleksi laso,Lasso select
 MainStrings.Tool_MagicWand_Hint,"Memilih area yang mirip dengan warna yang diklik (toleransi, bersebelahan, dan sampling menggunakan pengaturan yang sama dengan Isi) · Shift: tambah, Alt: kurangi, Shift+Alt: irisan · Pindah: V/tombol panah","Selects areas similar to the clicked color (tolerance, contiguous, and sampling use the same settings as Fill) · Shift: add, Alt: subtract, Shift+Alt: intersect · Move: V/arrow keys"
@@ -6560,6 +6665,8 @@ MainStrings.Tool_ShapePen_Hint,Mencap bentuk yang dipilih di tempat Anda mengkli
 MainStrings.Tool_ShapePen_Name,Pena Bentuk,Shape Pen
 MainStrings.Tool_Shape_Hint,Shift: jaga proporsi · U: garis luar/terisi · pilih bentuk di Opsi alat,Shift: keep proportions · U: outline/filled · pick the shape in Tool options
 MainStrings.Tool_Shape_Name,Bentuk,Shape
+MainStrings.Tool_Smudge_Hint,Dorong piksel searah seretan atau campur warna (mode di pengaturan alat) · Ukuran dan bentuk dari pengaturan kuas,Push pixels along the drag or blend colors (mode in tool settings) · Size and shape from the brush settings
+MainStrings.Tool_Smudge_Name,Gosok,Smudge
 MainStrings.Tool_Text_Hint,"Seret: kotak teks · Klik: teks satu baris · Klik pada teks: edit · Enter: baris baru · Esc / Ctrl+Enter / klik di luar: selesai · ukuran, tebal, font di Opsi alat","Drag: text box · Click: one-line text · Click on text: edit it · Enter: new line · Esc / Ctrl+Enter / click outside: done · size, bold, fonts in Tool options"
 MainStrings.Tool_Text_Name,Teks,Text
 MainStrings.Ui_035,Seret garis hijau untuk mengatur batas yang tidak meregang (Unity Sprite Border) — untuk tombol dan panel UI,Drag the green lines to set borders that don't stretch (Unity Sprite Border) — for UI buttons and panels

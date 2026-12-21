@@ -28,6 +28,10 @@ public sealed partial class PixelCanvas
         BlendOver,
         /// <summary>모양 펜 지우기: <see cref="PixelOp.Color"/>의 불투명도만큼 지움.</summary>
         StampErase,
+        /// <summary>브러시: <see cref="PixelOp.Color"/>(불투명도 포함)를 위에 합성(앞 일을 갈아 끼움 — 한 칸에 가장 진한 한 번만).</summary>
+        BrushOver,
+        /// <summary>브러시 지우기: <see cref="PixelOp.Color"/>의 불투명도만큼 지움(앞 일을 갈아 끼움).</summary>
+        BrushErase,
     }
 
     private readonly record struct PixelOp(PixelOpKind Kind, Color32 Color = default);
@@ -55,6 +59,8 @@ public sealed partial class PixelCanvas
     {
         EndFrameRecord();
         if (_ctx.Project is null || _ctx.IsArrangeParentSelected) return;
+        // 문지르기는 그 셀의 그림에 따라 결과가 달라 다른 셀에 같은 일을 다시 할 수 없다.
+        if (_strokeTool == ToolKind.Smudge) return;
         var frames = _ctx.StrokeFrameTargets();
         var layers = _strokeTool == ToolKind.Eraser ? _ctx.StrokeLayerTargets() : [];
         if (frames.Count == 0 && layers.Count == 0) return;
@@ -97,6 +103,8 @@ public sealed partial class PixelCanvas
         PixelOpKind.Replace => Color32.SameVisible(c, _replaceTarget) ? op.Color : c,
         PixelOpKind.BlendOver => Color32.BlendOver(c, op.Color),
         PixelOpKind.StampErase => ShapeStamp.Erase(c, op.Color.A),
+        PixelOpKind.BrushOver => Color32.BlendOver(c, op.Color),
+        PixelOpKind.BrushErase => ShapeStamp.Erase(c, op.Color.A),
         _ => c,
     };
 

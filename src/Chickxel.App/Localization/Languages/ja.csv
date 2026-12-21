@@ -283,6 +283,9 @@ UiStrings.AiTree_MoveLayer_Result,"{tool}: レイヤー ""{name}"" を子孫 {de
 UiStrings.AiTree_NoLayerNamed,"parent: ""{name}"" という名前のレイヤーはありません — get_document でレイヤー名を確認してください","parent: no layer named ""{name}"" — check layer names with get_document"
 UiStrings.AiTree_TopLevel,最上位(親なし),the top level (no parent)
 UiStrings.Ai_Asset_Saved,"個人用スクリプトエフェクト ""{name}"" ({id}) として保存し、Effect Makerで開きました。オンラインへの公開は、ユーザーがそのウィンドウのアップロードで行います。","Saved as personal script effect ""{name}"" ({id}) and opened it in the Effect Maker. The user publishes it online with Upload in that window."
+UiStrings.Assets_ContentsBrushes,ブラシ: {0},Brushes: {0}
+UiStrings.Assets_FilterBrushes,ブラシ,Brushes
+UiStrings.Assets_KindBrush,ブラシ,Brush
 UiStrings.BetaName,{0} (ベータ),{0} (beta)
 UiStrings.Ai_Effect_Added,{tool}: レイヤー {layer}「{name}」に {effects} を追加しました(エフェクト番号 {indices}),"{tool}: added {effects} to layer {layer} ""{name}"" as effect {indices}"
 UiStrings.Ai_Effect_Changed,{tool}: レイヤー {layer}「{name}」のエフェクト {effect}({type})を変更しました,"{tool}: changed effect {effect} ({type}) of layer {layer} ""{name}"""
@@ -528,6 +531,91 @@ UiStrings.Anim_FormatMp4,MP4 動画,MP4 video
 UiStrings.Anim_FormatMp4Info,MP4 は ffmpeg で作ります（環境設定でパスを指定するかインストールしてください）。透明部分はシーンの背景色（なければ白）で塗り、小さい絵はピクセルのまま拡大します。,"MP4 is made with ffmpeg (set its path in Preferences or install it). Transparent areas are filled with the scene background (white if none), and small pictures are enlarged pixel by pixel."
 UiStrings.Anim_FileExportFailed,書き出せませんでした: {0},Couldn't export: {0}
 UiStrings.Anim_FileExportSkipped,描くものがないか大きすぎてスキップしたアニメーション: {0},Skipped animations with nothing to draw or too large: {0}
+UiStrings.Brush_Color,色,Color
+UiStrings.Brush_ColorAlong,ストロークに沿って変化,Changes along the stroke
+UiStrings.Brush_ColorGroup,色と不透明度,Color and opacity
+UiStrings.Brush_ColorPeriod,変化の長さ,Change length
+UiStrings.Brush_ColorPeriodTip,一方の色からもう一方の色に移るストロークの長さ(px),Stroke length (px) to go from one color to the other
+UiStrings.Brush_ColorPrimary,メインカラー,Primary color
+UiStrings.Brush_ColorRandom,2 色からランダム,Random of the two
+UiStrings.Brush_ColorSecondary,サブカラー,Secondary color
+UiStrings.Brush_ColorTip,スタンプの色の選び方(右ボタンで描くと 2 色が入れ替わります),How each stamp picks its color (drawing with the right button swaps the two colors)
+UiStrings.Brush_DefaultRound,丸ブラシ,Round
+UiStrings.Brush_DefaultScatter,カラー散布,Color scatter
+UiStrings.Brush_DefaultSoft,ソフト,Soft
+UiStrings.Brush_DefaultSpray,スプレー,Spray
+UiStrings.Brush_DefaultTaper,入り抜きペン,Tapered pen
+UiStrings.Brush_DefaultTexture,テクスチャ,Textured
+UiStrings.Brush_Delete,削除,Delete
+UiStrings.Brush_DeleteConfirm,ブラシ「{name}」を削除しますか?,Delete the brush '{name}'?
+UiStrings.Brush_DeleteTip,ブラシを削除,Delete brush
+UiStrings.Brush_Density,密度,Density
+UiStrings.Brush_DensityTip,テクスチャが塗る先端ピクセルの割合(%),Share of the tip's pixels the texture paints (%)
+UiStrings.Brush_DuplicateTip,ブラシを複製(受け取ったブラシも自分のブラシにコピーして編集できます),Duplicate brush (also copies a received brush into your brushes so you can edit it)
+UiStrings.Brush_DynamicsGroup,ダイナミクス,Dynamics
+UiStrings.Brush_DynamicsInfo,入り・抜き: ストロークの始めと終わりのこの長さで、先端が最小サイズまで細くなります(フォースフェード)。抜きは手を離してストロークの長さが分かったときに塗り直します。筆圧はペンタブレットからのみ読み取り、マウスは常に最大筆圧として扱います。速度はプラスなら速いほど太く、マイナスなら細くなります。,"Start and end taper: over this length at the start and end of a stroke the tip narrows down to the minimum size (force fade). The end is repainted when you let go, once the stroke length is known. Pressure is read from pen tablets only; a mouse always counts as full pressure. Speed above zero makes fast strokes thicker, below zero thinner."
+UiStrings.Brush_EndTaper,抜き,End taper
+UiStrings.Brush_EndTaperTip,ストロークの終わりのこの長さ(px)で細くなります(0 = オフ、手を離すと塗り直し),The stroke narrows over this length in px at its end (0 = off; repainted when you let go)
+UiStrings.Brush_ExportFailed,ブラシを書き出せませんでした: {error},Couldn't export the brush: {error}
+UiStrings.Brush_ExportTip,ブラシをファイルに書き出す,Export the brush to a file
+UiStrings.Brush_Exported,ブラシを書き出しました: {path},Exported the brush: {path}
+UiStrings.Brush_FileType,Chickxel ブラシ,Chickxel brush
+UiStrings.Brush_Group,ブラシ,Brush
+UiStrings.Brush_ImportFailed,ブラシファイルとして読み込めません: {names},Couldn't read as brush files: {names}
+UiStrings.Brush_ImportTip,ブラシファイルを読み込む,Import brush files
+UiStrings.Brush_Imported,ブラシを読み込みました: {names},Imported brushes: {names}
+UiStrings.Brush_Info,ブラシはストロークに沿って設定した間隔で先端をスタンプして塗ります。下の枠で先端の形・サイズ・テクスチャ、入り抜き(抜きは手を離したあと塗り直し)、筆圧と速度によるサイズ・不透明度、位置・サイズ・色のゆらぎ、色の選び方・不透明度・ぼかしを設定します。変更は選んだブラシにすぐ保存されます。1 回のストロークで重ねても濃くなりません。オンラインに公開でほかの人と共有し、ホームページから受け取ったブラシは複製して編集します。,"A brush paints by stamping its tip along the stroke at the set spacing. The boxes below set the tip shape, size and texture, tapering at the start and end (the end is repainted when you let go), size and opacity from pen pressure and speed, position, size and color jitter, and color source, opacity and soft edge. Changes are saved to the chosen brush right away. Overlapping within one stroke doesn't build up. Share brushes with Publish Online; duplicate a brush from the website to edit it."
+UiStrings.Brush_JitterBrightness,明度,Brightness
+UiStrings.Brush_JitterBrightnessTip,スタンプごとに明度をこのポイントまでランダムに変えます,Changes each stamp's brightness randomly by up to this many points
+UiStrings.Brush_JitterGroup,ゆらぎ,Jitter
+UiStrings.Brush_JitterHue,色相,Hue
+UiStrings.Brush_JitterHueTip,スタンプごとに色相をこの角度までランダムに変えます,Shifts each stamp's hue randomly by up to this many degrees
+UiStrings.Brush_JitterPosition,位置,Position
+UiStrings.Brush_JitterPositionTip,スタンプごとに位置をこのpxまでランダムにずらします,Moves each stamp randomly by up to this many px
+UiStrings.Brush_JitterSaturation,彩度,Saturation
+UiStrings.Brush_JitterSaturationTip,スタンプごとに彩度をこのポイントまでランダムに変えます,Changes each stamp's saturation randomly by up to this many points
+UiStrings.Brush_JitterSize,サイズ,Size
+UiStrings.Brush_JitterSizeTip,スタンプごとにサイズをこの%までランダムに小さくします,Shrinks each stamp randomly by up to this %
+UiStrings.Brush_List,ブラシ,Brush
+UiStrings.Brush_ListTip,塗るブラシ(自分のブラシ、次にホームページやファイルから受け取ったブラシ),"Brush to paint with (your brushes, then brushes from the website or files)"
+UiStrings.Brush_NamePrompt,ブラシ名:,Brush name:
+UiStrings.Brush_NewName,ブラシ {number},Brush {number}
+UiStrings.Brush_NewTip,新しいブラシ,New brush
+UiStrings.Brush_Opacity,不透明度,Opacity
+UiStrings.Brush_OpacityTip,ストロークの不透明度(%)。1 回のストロークで重ねても濃くなりません,Stroke opacity (%); overlapping within one stroke doesn't build up
+UiStrings.Brush_PressureOpacity,筆圧 → 不透明度,Pressure → opacity
+UiStrings.Brush_PressureOpacityTip,筆圧が不透明度に与える影響(%),How much pen pressure affects opacity (%)
+UiStrings.Brush_PressureSize,筆圧 → サイズ,Pressure → size
+UiStrings.Brush_PressureSizeTip,筆圧がサイズに与える影響(%、100 = 軽く押すととても細い),How much pen pressure affects size (%; 100 = a light touch is very thin)
+UiStrings.Brush_PreviewTip,ストロークのプレビュー(筆圧が弱→強→弱になる波線),Stroke preview (a wavy stroke going from light to firm to light pressure)
+UiStrings.Brush_Publish,オンラインに公開,Publish Online
+UiStrings.Brush_PublishTip,選んだブラシをホームページのアセットストアで共有します(ログインが必要)。変更後にもう一度公開すると新しいバージョンになります。,Share the chosen brush on the website's asset store (sign-in needed). Publishing again after changes makes a new version.
+UiStrings.Brush_ReadOnlyNote,受け取ったブラシは編集できません。複製すると自分のブラシとして編集できます。,Received brushes can't be edited. Duplicate one to edit it as your own.
+UiStrings.Brush_RenameTip,ブラシの名前を変更,Rename brush
+UiStrings.Brush_RestoreNothing,既定のブラシはすべてあります。,All default brushes are already there.
+UiStrings.Brush_RestoreTip,既定のブラシを戻す(削除した既定のブラシを再び追加),Restore default brushes (adds back deleted default brushes)
+UiStrings.Brush_Restored,既定のブラシを {count} 個追加し直しました。,Added back {count} default brushes.
+UiStrings.Brush_SaveFailed,ブラシを保存できませんでした: {error},Couldn't save brushes: {error}
+UiStrings.Brush_Shape,形,Shape
+UiStrings.Brush_SizeTip,先端のサイズ(px)。入り抜き・筆圧・速度・ゆらぎはここから増減します,"Tip size in px; tapering, pressure, speed and jitter scale from this"
+UiStrings.Brush_Softness,ぼかし,Soft edge
+UiStrings.Brush_SoftnessTip,先端の縁に向かって薄く(%、0 = くっきり、サイズ 3 以上),"Fades toward the tip's edge (%; 0 = crisp, size 3 and up)"
+UiStrings.Brush_Spacing,間隔,Spacing
+UiStrings.Brush_SpacingTip,スタンプの間隔(px、1 = つながった線),Distance between stamps in px (1 = continuous line)
+UiStrings.Brush_SpeedSize,速度 → サイズ,Speed → size
+UiStrings.Brush_SpeedSizeTip,速く描いたときのサイズ変化(%、プラス = 太く、マイナス = 細く),"Size change for fast strokes (%; above zero = thicker, below zero = thinner)"
+UiStrings.Brush_StartTaper,入り,Start taper
+UiStrings.Brush_StartTaperTip,ストロークの始めのこの長さ(px)で細い状態から太くなります(0 = オフ),The stroke starts thin and widens over this length in px (0 = off)
+UiStrings.Brush_TaperMin,最小サイズ,Minimum size
+UiStrings.Brush_TaperMinTip,いちばん細い端のサイズ(サイズの%),"Size at the thinnest end, as a % of the size"
+UiStrings.Brush_TaperOpacity,不透明度も薄く,Fade opacity too
+UiStrings.Brush_TaperOpacityTip,細くなる部分は不透明度も薄くなります,"Where the stroke tapers, its opacity fades too"
+UiStrings.Brush_Texture,テクスチャ,Texture
+UiStrings.Brush_TextureNoise,ランダムな点(スプレー),Random dots (spray)
+UiStrings.Brush_TextureNone,なし(べた塗り),None (solid)
+UiStrings.Brush_TextureOrdered,固定パターン(Bayer),Fixed pattern (Bayer)
+UiStrings.Brush_TextureTip,先端の一部だけを密度に応じて塗ります。ランダムな点はスタンプごとに変わり、固定パターンはキャンバスのピクセルに固定されるので重ねても同じピクセルです。,"Paints only part of the tip, set by density. Random dots change with every stamp; the fixed pattern is locked to canvas pixels, so overlapping paints the same pixels."
+UiStrings.Brush_TipGroup,先端,Tip
 UiStrings.FileBrowser_AnimationBadge,アニメーションファイル — アニメーションタブで開きます,Animation file — opens in the Animation tab
 UiStrings.Anim_EditInDraw,描画で編集,Edit in Draw
 UiStrings.Anim_FormatUnity,Unity（プレハブ・アニメーションクリップ）,Unity (prefab and animation clips)
@@ -576,6 +664,7 @@ UiStrings.Anim_PreviewSceneFps,"0（シーンの FPS）","0 (scene FPS)"
 UiStrings.Anim_PreviewFpsTip,"プレビューの FPS（0 = シーンの FPS）。プレビューは常に再生します。","Preview FPS (0 = scene FPS). The preview always plays."
 UiStrings.Anim_PreviewDockTip,"プレビューをステージの横に半分ずつ並べて表示 / インスペクターの上に戻す","Show the preview beside the stage, splitting it in half / put it back above the inspector"
 UiStrings.Anim_PreviewEmpty,表示する絵がありません,"Nothing to show"
+UiStrings.LassoFill_Info,ドラッグで閉じた形を描くと、手を離したときに内側を塗ります(始点と終点は自動でつながります)。左 = メインカラー、右 = サブカラー(右ボタンが消しゴム設定なら消去)。対称・選択範囲・適用フレームに従います。描画中に反対のボタンを押すとキャンセルします。,"Drag a closed shape; when you let go its inside is filled (the start and end are joined for you). Left = primary color, right = secondary color (or erase, if the right button is set to erase). It follows symmetry, the selection and the frame range. Press the other button while dragging to cancel."
 UiStrings.Preview_ScaleManual,手動,Manual
 UiStrings.Anim_PreviewScaleTip,"倍率：クリックで合わせる → 1× → 2× → 4× の順、右クリックで一覧。プレビュー上でホイール = 拡大・縮小、ドラッグ = 移動（すると「手動」。合わせる・倍数を選び直すと中央に戻ります）。","Zoom: click to step through Fit → 1× → 2× → 4×, right-click for the list. Over the preview, wheel = zoom and drag = pan (shown as Manual; choosing Fit or a multiple again re-centers)."
 UiStrings.Anim_ExportInBetween,キーの間もつなげて描く,"Draw between keys"
@@ -5385,6 +5474,18 @@ UiStrings.SkinSettings_SavePresetTitle,スキンプリセットを保存,Save sk
 UiStrings.SkinSettings_SkinTip,「{0}」に「{1}」を適用 · Ctrl/⌘+クリック = プリセット用に選択 · ドラッグで並べ替え（先頭 = デフォルト） · 右クリック = メニュー,"Apply ""{1}"" to ""{0}"" · Ctrl/⌘+click = pick for a preset · drag to reorder (first = default) · right-click = menu"
 UiStrings.SkinSettings_Title,スキン設定,Skin settings
 UiStrings.SkinSettings_Unpick,選択解除,Unpick
+UiStrings.Smudge_Group,指先,Smudge
+UiStrings.Smudge_Info,指先はブラシ設定の形とサイズでドラッグした場所に効きます。ピクセルを押し出すは新しい色を作らないのでピクセルアートの形を整える(ゆがみのような)のに向き、混ぜるは色をにじませます。対称・選択範囲・キャンバス外の絵に従います。結果が絵によって変わるため、適用フレームは使いません。,"Smudge works where you drag, using the shape and size from the brush settings. Push pixels never makes colors that aren't already there, so it's good for reshaping pixel art (like liquify); Blend smears colors together. It follows symmetry, the selection and art outside the canvas. Because the result depends on the picture, it doesn't apply to other frames."
+UiStrings.Smudge_Mode,方式,Mode
+UiStrings.Smudge_ModeBlend,混ぜる,Blend
+UiStrings.Smudge_ModePush,ピクセルを押し出す,Push pixels
+UiStrings.Smudge_ModeTip,ピクセルを押し出す: 先端の下のピクセルをそのままドラッグ方向へ動かします(新しい色は出ません) · 混ぜる: ブラシに付いた色を伸ばします(中間色ができます),Push pixels: moves the pixels under the tip along the drag as they are (no new colors) · Blend: spreads the color picked up by the brush (makes in-between colors)
+UiStrings.Smudge_Strength,強さ,Strength
+UiStrings.Smudge_StrengthTip,混ぜるとき、ブラシに付いた色をどれだけ濃く遠くまで伸ばすか(%),How strongly and far the picked-up color spreads when blending (%)
+UiStrings.Stabilizer_Group,手ブレ補正,Stabilizer
+UiStrings.Stabilizer_Info,線がポインターをそのまま追わず、なめらかに後から追うので手ブレが減ります。ポインターを止めても線は追いつき、手を離すと残りを描いて離した位置で終わります。鉛筆・ブラシ・グラデーション鉛筆・シェイプペン・消しゴム・覆い焼き/焼き込み・ディザ・色置換ブラシ・指先で共通です。,"The stroke trails the pointer smoothly instead of following it exactly, which evens out hand shake. When the pointer stops, the line still catches up to it, and when you let go the rest is drawn so the stroke ends where you released. Shared by Pencil, Brush, Gradient Pencil, Shape Pen, Eraser, Dodge/Burn, Dither, Replace Color Brush and Smudge."
+UiStrings.Stabilizer_Strength,強さ,Strength
+UiStrings.Stabilizer_Tip,0 = オフ。大きいほど線がポインターをゆっくり追い、なめらかになります,0 = off. Higher values make the stroke follow the pointer more slowly and smoothly
 UiStrings.StarPrompt_Body,GitHub でスターを付けていただくと、より多くの人が Chickxel を知ることができ、開発を続ける力になります。,A star on GitHub helps more people find Chickxel and keeps development going.
 UiStrings.StarPrompt_Button,GitHub でスターを付ける,Star on GitHub
 UiStrings.StarPrompt_Heading,Chickxel を気に入っていただけましたか？,Enjoying Chickxel?
@@ -6538,6 +6639,8 @@ MainStrings.Tabs_TempTitle,仮タイトル…,Temporary title…
 MainStrings.Tabs_TempTitle_DialogTitle,仮タイトル,Temporary title
 MainStrings.Tabs_TempTitle_Prompt,保存するまでタブに表示され、初回保存時にファイル名として提案されます(空にすると消去)。,"Shown on the tab until you save, and suggested as the file name the first time you save (leave empty to clear)."
 MainStrings.Tabs_UnsavedTip,未保存の変更あり,Unsaved changes
+MainStrings.Tool_Brush_Hint,選んだカスタムブラシで塗る · 右: サブカラー(または消しゴム) · Shift+クリック: 最後の点から直線 · Alt+クリック: 色を拾う,Paint with the chosen custom brush · Right: secondary color (or eraser) · Shift+click: line from last point · Alt+click: pick color
+MainStrings.Tool_Brush_Name,ブラシ,Brush
 MainStrings.Tool_CurvePen_Hint,点打ち: クリック = コーナー点、ドラッグ = スムーズ点 · フリーハンド: ドラッグした線を曲線に近似 · 点とハンドルをドラッグして調整 · Enter で確定、Esc でキャンセル · Alt+クリック: 色を拾う(アンカー上ではコーナー切り替え),"Points: click = corner point, drag = smooth point · Freehand: a dragged stroke is fitted into a curve · drag points and handles to adjust · Enter confirms, Esc cancels · Alt+click: pick color (on an anchor: toggle corner)"
 MainStrings.Tool_CurvePen_Name,曲線ペン,Curve Pen
 MainStrings.Tool_Dither_Hint,パターン(チェッカー・25%・75%)でメインカラーとサブカラーを混ぜて塗ります,"Paints by mixing primary and secondary colors in a pattern (checker, 25%, 75%)"
@@ -6555,6 +6658,8 @@ MainStrings.Tool_GradientPencil_Hint,鉛筆のように描き、色はグラデ�
 MainStrings.Tool_GradientPencil_Name,グラデーション鉛筆,Gradient Pencil
 MainStrings.Tool_Gradient_Hint,ドラッグで始点から終点へ塗ります(選択範囲があればその内側のみ) · Shift: 45°刻み · カラーストップ・補間・ディザリングはツール設定で,"Drag to paint from start point to end point (only inside the selection, if any) · Shift: 45° steps · Color stops, interpolation, and dithering are in tool settings"
 MainStrings.Tool_Gradient_Name,グラデーション,Gradient
+MainStrings.Tool_LassoFill_Hint,ドラッグで描いた形の内側を塗る · 左: メインカラー · 右: サブカラー(または消しゴム),Drag a shape to fill its inside · Left: primary color · Right: secondary color (or eraser)
+MainStrings.Tool_LassoFill_Name,なげなわ塗りつぶし,Lasso Fill
 MainStrings.Tool_Lasso_Hint,ドラッグで輪郭を描き、離すと閉じて選択範囲になります。内側をドラッグで移動 · 押し始めに Shift: 追加、Alt: 除外、Shift+Alt: 交差 · Enter: 確定,"Drag to draw an outline; it closes into a selection on release. Drag inside to move · Hold when pressing Shift: add, Alt: subtract, Shift+Alt: intersect · Enter: drop"
 MainStrings.Tool_Lasso_Name,なげなわ選択,Lasso select
 MainStrings.Tool_MagicWand_Hint,クリックした色に近い領域を選択(許容値・隣接・サンプリングは塗りつぶしと同じ設定) · Shift: 追加、Alt: 除外、Shift+Alt: 交差 · 移動: V/矢印キー,"Selects areas similar to the clicked color (tolerance, contiguous, and sampling use the same settings as Fill) · Shift: add, Alt: subtract, Shift+Alt: intersect · Move: V/arrow keys"
@@ -6576,6 +6681,8 @@ MainStrings.Tool_ShapePen_Hint,選んだ形をクリック位置にスタンプ�
 MainStrings.Tool_ShapePen_Name,シェイプペン,Shape Pen
 MainStrings.Tool_Shape_Hint,Shift：比率固定 · U：輪郭/塗り · 形はツール設定で選択,Shift: keep proportions · U: outline/filled · pick the shape in Tool options
 MainStrings.Tool_Shape_Name,図形,Shape
+MainStrings.Tool_Smudge_Hint,ドラッグ方向にピクセルを押し出すか色を混ぜて伸ばす(方式はツール設定) · サイズと形はブラシ設定,Push pixels along the drag or blend colors (mode in tool settings) · Size and shape from the brush settings
+MainStrings.Tool_Smudge_Name,指先,Smudge
 MainStrings.Tool_Text_Hint,ドラッグ：テキストボックス · クリック：1行テキスト · テキスト上をクリック：編集 · Enter：改行 · Esc / Ctrl+Enter / 外側をクリック：完了 · サイズ・太字・フォントはツール設定で,"Drag: text box · Click: one-line text · Click on text: edit it · Enter: new line · Esc / Ctrl+Enter / click outside: done · size, bold, fonts in Tool options"
 MainStrings.Tool_Text_Name,テキスト,Text
 MainStrings.Ui_035,緑の線をドラッグして、伸ばしても伸びない境界（Unity Sprite Border）を設定 — UIボタン・パネル用,Drag the green lines to set borders that don't stretch (Unity Sprite Border) — for UI buttons and panels

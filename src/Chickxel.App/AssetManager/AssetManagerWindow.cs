@@ -99,7 +99,8 @@ public sealed partial class AssetManagerWindow : DialogBase
         MinHeight = 460;
         _selectKey = selectAssetId is null ? null : AssetKey(selectAssetId);
 
-        _filter = new TabStrip(TabStripKind.Segmented, UiStrings.Assets_FilterEffects, UiStrings.Assets_FilterGradients, UiStrings.Assets_FilterShapeSets)
+        _filter = new TabStrip(TabStripKind.Segmented, UiStrings.Assets_FilterEffects, UiStrings.Assets_FilterGradients, UiStrings.Assets_FilterShapeSets,
+            UiStrings.Assets_FilterBrushes)
         {
             // 처음 종류: 준 종류, 없으면 고를 에셋의 종류, 그것도 없으면 효과.
             SelectedIndex = FilterIndex(kind ?? (selectAssetId is null ? null : AppAssets.Catalog.Find(selectAssetId)?.Kind)),
@@ -190,11 +191,12 @@ public sealed partial class AssetManagerWindow : DialogBase
 
     private AssetEntry? Selected => (_list.SelectedItem as ListBoxItem)?.Tag as AssetEntry;
 
-    /// <summary>종류 거르기 칸 번호의 에셋 종류: 0 = 효과(효과 레시피와 스크립트 효과), 1 = 그라데이션, 2 = 모양 펜 세트. 상점 탭도 같은 칸을 쓴다.</summary>
+    /// <summary>종류 거르기 칸 번호의 에셋 종류: 0 = 효과(효과 레시피와 스크립트 효과), 1 = 그라데이션, 2 = 모양 펜 세트, 3 = 브러시. 상점 탭도 같은 칸을 쓴다.</summary>
     private static string[] FilterKinds(int index) => index switch
     {
         1 => [AssetKinds.Gradient],
         2 => [AssetKinds.ShapeSet],
+        3 => [AssetKinds.Brush],
         _ => [AssetKinds.EffectRecipe, AssetKinds.EffectScript],
     };
 
@@ -203,12 +205,14 @@ public sealed partial class AssetManagerWindow : DialogBase
     {
         AssetKinds.Gradient => 1,
         AssetKinds.ShapeSet => 2,
+        AssetKinds.Brush => 3,
         _ => 0,
     };
 
     /// <summary>패키지가 보이는 종류 거르기 칸 번호(처음 나오는 효과·그라데이션·모양 펜 세트 에셋 기준).</summary>
     private static int FilterIndex(IEnumerable<string> kinds)
-        => FilterIndex(kinds.FirstOrDefault(k => k is AssetKinds.Gradient or AssetKinds.EffectRecipe or AssetKinds.EffectScript or AssetKinds.ShapeSet));
+        => FilterIndex(kinds.FirstOrDefault(k => k is AssetKinds.Gradient or AssetKinds.EffectRecipe or AssetKinds.EffectScript or AssetKinds.ShapeSet
+            or AssetKinds.Brush));
 
     private string[] KindFilter => FilterKinds(_filter.SelectedIndex);
 
@@ -311,6 +315,7 @@ public sealed partial class AssetManagerWindow : DialogBase
         AssetKinds.Gradient => VectorIcon.SlidersHorizontal,
         AssetKinds.EffectScript => VectorIcon.Code,
         AssetKinds.ShapeSet => VectorIcon.Diamond,
+        AssetKinds.Brush => VectorIcon.Brush,
         _ => VectorIcon.Sparkles,
     };
 }

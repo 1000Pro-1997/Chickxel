@@ -78,6 +78,12 @@ public enum ToolKind
     Slice,
     /// <summary>글씨: 캔버스를 눌러 글을 쓰면 글씨 효과(<see cref="Chickxel.Core.Model.TextEffect"/>)가 붙은 빈 레이어를 만든다(글씨 레이어 위를 누르면 그 글을 고침).</summary>
     Text,
+    /// <summary>브러시: 고른 사용자 브러시(<see cref="Chickxel.Core.Edit.BrushPreset"/> — 간격·무늬·불투명도·가늘게·필압·속도·흔들림)로 칠한다.</summary>
+    Brush,
+    /// <summary>올가미 채우기: 끌어 그린 닫힌 모양 안을 칠한다.</summary>
+    LassoFill,
+    /// <summary>문지르기: 픽셀을 끄는 방향으로 밀거나(새 색 없음) 색을 섞어 펴 바른다.</summary>
+    Smudge,
 }
 
 /// <summary>
@@ -198,7 +204,7 @@ public sealed partial class EditorContext : IDisposable
     /// <summary>픽셀을 칠하거나 지우는 도구 — 자식만 있는 빈 부모를 골라도 자식 배치 대신 그 부모 레이어에 그린다.</summary>
     public static bool IsPaintTool(ToolKind t)
         => t is ToolKind.Pencil or ToolKind.GradientPencil or ToolKind.ShapePen or ToolKind.CurvePen or ToolKind.Eraser or ToolKind.Fill or ToolKind.Gradient or ToolKind.Shape
-            or ToolKind.Dodge or ToolKind.Dither or ToolKind.ReplaceBrush;
+            or ToolKind.Dodge or ToolKind.Dither or ToolKind.ReplaceBrush or ToolKind.Brush or ToolKind.LassoFill or ToolKind.Smudge;
 
     public Color32 Primary
     {

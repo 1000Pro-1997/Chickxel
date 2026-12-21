@@ -554,6 +554,16 @@ public sealed partial class AssetStore
     }
 
     /// <summary>
+    /// 브러시를 저장한다(<paramref name="id"/>가 브러시 에셋이면 그 자리의 값을 바꾸고 — 작성자·상점 연결은 그대로 — 아니면 새로 더함).
+    /// 에셋으로 쓸 수 없는 브러시(<see cref="BrushAssetFormat.Validate"/>)면 <see cref="InvalidDataException"/>.
+    /// </summary>
+    public AssetEntry SaveBrush(string? id, Edit.BrushPreset preset)
+    {
+        BrushAssetFormat.Validate(preset);
+        return SaveData(AssetKinds.Brush, BrushAsset.From(preset, id ?? ""), favorite: null, scene: null, sceneChanges: false);
+    }
+
+    /// <summary>
     /// 스크립트 원문을 스크립트 에셋으로 저장한다(이름·작성자는 원문의 선언). 패키지 가져오기와 같은 검사(<see cref="ScriptAssetFormat.Check"/>)를
     /// 통과하지 못하면 <see cref="AssetPackageException"/>. <paramref name="id"/>가 스크립트 에셋이면 그 자리의 원문과 미리보기 장면을 바꾸고
     /// (<paramref name="scene"/>이 null이면 장면을 지움), 아니면 이 컴퓨터에서 만든(작성자·상점 연결 없는) 같은 원문의 스크립트가 있을 때 새로 더하지 않고
@@ -810,6 +820,7 @@ public sealed partial class AssetStore
         GradientAsset gradient => gradient with { Id = id },
         ScriptAsset script => script with { Id = id },
         ShapeSetAsset shapes => new ShapeSetAsset(id, ShapeSetAssetFormat.Copy(shapes.Set, id)),
+        BrushAsset brush => BrushAsset.From(brush.Preset, id),
         _ => data,
     };
 

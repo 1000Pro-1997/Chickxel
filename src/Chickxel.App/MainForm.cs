@@ -30,11 +30,13 @@ public sealed partial class MainForm : Window, Ai.IAiHost
     private static readonly (ToolKind Tool, string Id, string Name, string Key, string Hint)[] ToolDefs =
     [
         (ToolKind.Pencil, "연필", MainStrings.Tool_Pencil_Name, "B", MainStrings.Tool_Pencil_Hint),
+        (ToolKind.Brush, "브러시", MainStrings.Tool_Brush_Name, "", MainStrings.Tool_Brush_Hint),
         (ToolKind.GradientPencil, "그라데이션 연필", MainStrings.Tool_GradientPencil_Name, "Shift+B", MainStrings.Tool_GradientPencil_Hint),
         (ToolKind.ShapePen, "모양 펜", MainStrings.Tool_ShapePen_Name, "", MainStrings.Tool_ShapePen_Hint),
         (ToolKind.CurvePen, "곡선 펜", MainStrings.Tool_CurvePen_Name, "Shift+L", MainStrings.Tool_CurvePen_Hint),
         (ToolKind.Eraser, "지우개", MainStrings.Tool_Eraser_Name, "E", MainStrings.Tool_Eraser_Hint),
         (ToolKind.Fill, "채우기", MainStrings.Tool_Fill_Name, "G", MainStrings.Tool_Fill_Hint),
+        (ToolKind.LassoFill, "올가미 채우기", MainStrings.Tool_LassoFill_Name, "", MainStrings.Tool_LassoFill_Hint),
         (ToolKind.Gradient, "그라데이션", MainStrings.Tool_Gradient_Name, "F", MainStrings.Tool_Gradient_Hint),
         (ToolKind.Picker, "스포이드", MainStrings.Tool_Picker_Name, "I", MainStrings.Tool_Picker_Hint),
         (ToolKind.Shape, "도형", MainStrings.Tool_Shape_Name, "R", MainStrings.Tool_Shape_Hint),
@@ -45,6 +47,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         (ToolKind.MagicWand, "스마트 선택", MainStrings.Tool_MagicWand_Name, "W", MainStrings.Tool_MagicWand_Hint),
         (ToolKind.Move, "이동", MainStrings.Tool_Move_Name, "V", MainStrings.Tool_Move_Hint),
         (ToolKind.Dodge, "밝게/어둡게", MainStrings.Tool_Dodge_Name, "D", MainStrings.Tool_Dodge_Hint),
+        (ToolKind.Smudge, "문지르기", MainStrings.Tool_Smudge_Name, "", MainStrings.Tool_Smudge_Hint),
         (ToolKind.Dither, "디더링", MainStrings.Tool_Dither_Name, "", MainStrings.Tool_Dither_Hint),
         (ToolKind.ReplaceBrush, "색 바꾸기 브러시", MainStrings.Tool_ReplaceBrush_Name, "C", MainStrings.Tool_ReplaceBrush_Hint),
         (ToolKind.Pivot, "피벗", MainStrings.Tool_Pivot_Name, "K", MainStrings.Tool_Pivot_Hint),
@@ -52,15 +55,15 @@ public sealed partial class MainForm : Window, Ai.IAiHost
     ];
 
     /// <summary>
-    /// 도구 막대 칸(위에서부터). 한 칸의 도구는 서로 바꿔 쓰는 변형이다: 연필(연필·그라데이션 연필·모양 펜·곡선 펜), 채우기(채우기·그라데이션), 선택(사각·원·자유·스마트).
+    /// 도구 막대 칸(위에서부터). 한 칸의 도구는 서로 바꿔 쓰는 변형이다: 연필(연필·브러시·그라데이션 연필·모양 펜·곡선 펜), 채우기(채우기·올가미 채우기·그라데이션), 선택(사각·원·자유·스마트), 밝게/어둡게(밝게/어둡게·문지르기).
     /// 칸은 마지막으로 고른 도구를 보이고, 길게 누르거나 오른쪽 클릭하면 옆에 펼쳐 바꾼다(<see cref="ToolSlotButton"/>).
     /// </summary>
     private static readonly ToolKind[][] ToolSlots =
     [
-        [ToolKind.Pencil, ToolKind.GradientPencil, ToolKind.ShapePen, ToolKind.CurvePen], [ToolKind.Eraser], [ToolKind.Fill, ToolKind.Gradient], [ToolKind.Picker],
+        [ToolKind.Pencil, ToolKind.Brush, ToolKind.GradientPencil, ToolKind.ShapePen, ToolKind.CurvePen], [ToolKind.Eraser], [ToolKind.Fill, ToolKind.LassoFill, ToolKind.Gradient], [ToolKind.Picker],
         [ToolKind.Shape], [ToolKind.Text],
         [ToolKind.Select, ToolKind.EllipseSelect, ToolKind.Lasso, ToolKind.MagicWand],
-        [ToolKind.Move], [ToolKind.Dodge], [ToolKind.Dither], [ToolKind.ReplaceBrush], [ToolKind.Pivot], [ToolKind.Slice],
+        [ToolKind.Move], [ToolKind.Dodge, ToolKind.Smudge], [ToolKind.Dither], [ToolKind.ReplaceBrush], [ToolKind.Pivot], [ToolKind.Slice],
     ];
 
     /// <summary>도구 막대 칸(<see cref="ToolSlots"/>)에서 <paramref name="keep"/>인 도구만 남긴 칸들(빈 칸은 뺌) — 다른 창의 작은 도구 막대가 쓴다.</summary>
@@ -223,6 +226,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         MinHeight = 600;
 
         LoadShapeSets();
+        LoadBrushes();
 
         // ── 패널
         _canvas = new PixelCanvas(_ctx);
@@ -1397,6 +1401,10 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         _ctx.CurvePenTolerance = s.CurvePenTolerance;
         _ctx.CurvePenCornerAngle = s.CurvePenCornerAngle;
         _ctx.CurvePenPixelPerfect = s.CurvePenPixelPerfect;
+        _ctx.BrushPresetId = s.BrushPreset;
+        _ctx.Stabilizer = s.Stabilizer;
+        _ctx.SmudgeMode = s.SmudgeMode;
+        _ctx.SmudgeStrength = s.SmudgeStrength;
         _ctx.MirrorAtPivot = s.MirrorAtPivot;
         _ctx.Primary = ColorParse.ParseOr(s.PrimaryColor, Color32.Black);
         _ctx.Secondary = ColorParse.ParseOr(s.SecondaryColor, Color32.Transparent);
@@ -1647,6 +1655,10 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         s.CurvePenTolerance = _ctx.CurvePenTolerance;
         s.CurvePenCornerAngle = _ctx.CurvePenCornerAngle;
         s.CurvePenPixelPerfect = _ctx.CurvePenPixelPerfect;
+        s.BrushPreset = _ctx.BrushPresetId;
+        s.Stabilizer = _ctx.Stabilizer;
+        s.SmudgeMode = _ctx.SmudgeMode;
+        s.SmudgeStrength = _ctx.SmudgeStrength;
         s.MirrorAtPivot = _ctx.MirrorAtPivot;
         s.PrimaryColor = _ctx.Primary.ToHex();
         s.SecondaryColor = _ctx.Secondary.ToHex();

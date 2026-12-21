@@ -16,7 +16,8 @@ public sealed partial class AssetManagerWindow
 {
     private readonly ListBox _remoteList = NewList();
     private readonly StackPanel _remoteDetail = new() { Spacing = 6 };
-    private readonly TabStrip _remoteFilter = new(TabStripKind.Segmented, UiStrings.Assets_FilterEffects, UiStrings.Assets_FilterGradients, UiStrings.Assets_FilterShapeSets);
+    private readonly TabStrip _remoteFilter = new(TabStripKind.Segmented, UiStrings.Assets_FilterEffects, UiStrings.Assets_FilterGradients, UiStrings.Assets_FilterShapeSets,
+        UiStrings.Assets_FilterBrushes);
     private readonly TextBox _remoteSearch = new() { Width = 180, Watermark = UiStrings.Assets_Search };
     private readonly ComboBox _tagFilter = new() { MinWidth = 130 };
     private readonly TextBlock _remoteStatus = StatusText(), _updatesStatus = StatusText();
@@ -108,6 +109,7 @@ public sealed partial class AssetManagerWindow
     {
         1 => "gradient",
         2 => AssetKinds.ShapeSet,
+        3 => AssetKinds.Brush,
         _ => "effect",
     });
 
@@ -294,6 +296,7 @@ public sealed partial class AssetManagerWindow
                 AssetKinds.Gradient => F(UiStrings.Assets_ContentsGradients, pair.Value),
                 AssetKinds.EffectScript => F(UiStrings.Assets_ContentsScripts, pair.Value),
                 AssetKinds.ShapeSet => F(UiStrings.Assets_ContentsShapeSets, pair.Value),
+                AssetKinds.Brush => F(UiStrings.Assets_ContentsBrushes, pair.Value),
                 _ => F(UiStrings.Assets_ContentsOther, pair.Key, pair.Value),
             }));
 

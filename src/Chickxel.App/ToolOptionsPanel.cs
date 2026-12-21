@@ -597,7 +597,9 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
 
         BuildTileOptions();
         BuildModelOptions();
-        Control[] boxes = [_canvasResize.Box, _transform.Box, _tileBox, _tileFloorBox, _modelBox, _shapeBox, _brushBox, _pencilGradientBox, _shapePenBox, _curvePenBox, _fillBox, _gradientBox, _pickerBox, _dodgeBox, _eraserBox, _ditherBox, _textBox, _optionsBox, _mirrorBox, _frameRangeBox, _layerRangeBox, _pivotBox, _sliceBox];
+        BuildBrushTool();
+        Control[] boxes = [_canvasResize.Box, _transform.Box, _tileBox, _tileFloorBox, _modelBox, _shapeBox, _brushPresetBox, _brushTipBox, _brushDynamicsBox, _brushJitterBox,
+            _brushColorBox, _brushBox, _smudgeBox, _stabilizerBox, _pencilGradientBox, _shapePenBox, _curvePenBox, _fillBox, _gradientBox, _pickerBox, _dodgeBox, _eraserBox, _ditherBox, _textBox, _optionsBox, _mirrorBox, _frameRangeBox, _layerRangeBox, _pivotBox, _sliceBox];
         foreach (var box in boxes) Ui.Foldable((GroupBox)box);
         var header = Ui.Header(UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_E39101186F);
         _title = (TextBlock)header.Child!;
@@ -605,7 +607,10 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
         var headerRow = Ui.Row(_title, _hint);
         headerRow.VerticalAlignment = VerticalAlignment.Center;
         header.Child = headerRow;
-        var toolBody = Ui.FoldableHeader(header, Ui.Stack(boxes));
+        var toolStack = Ui.Stack(boxes);
+        // 브러시·보정·문지르기 묶음의 "이름 | 값" 줄은 상자들에 걸쳐 이름 칸 폭을 맞춘다.
+        Grid.SetIsSharedSizeScope(toolStack, true);
+        var toolBody = Ui.FoldableHeader(header, toolStack);
         var root = new DockPanel();
         root.Children.Add(header);
         root.Children.Add(Ui.ScrollHost(new StackPanel { Children = { _effect.Section, toolBody } }));
@@ -613,6 +618,7 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
 
         ctx.ToolChanged += (_, _) => Refresh();
         ctx.ToolOptionsChanged += (_, _) => Refresh();
+        ctx.ColorsChanged += (_, _) => { if (_brushPresetBox.IsVisible) RefreshBrushPreview(_ctx.BrushPreset); };
         ctx.TransformChanged += (_, _) =>
         {
             // 들어가고 나올 때는 보이는 묶음을 바꾸고, 그 밖(끄는 중 등)은 숫자만 맞춘다.
@@ -732,8 +738,9 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
     {
         var tool = _ctx.Tool;
         bool shape = tool == ToolKind.Shape;
-        bool brush = shape || tool is ToolKind.Pencil or ToolKind.GradientPencil or ToolKind.Eraser or ToolKind.Dodge or ToolKind.Dither or ToolKind.ReplaceBrush;
-        bool paint = brush || tool is ToolKind.Fill or ToolKind.ShapePen or ToolKind.CurvePen;
+        bool brush = shape || tool is ToolKind.Pencil or ToolKind.GradientPencil or ToolKind.Eraser or ToolKind.Dodge or ToolKind.Dither or ToolKind.ReplaceBrush
+            or ToolKind.Smudge;
+        bool paint = brush || tool is ToolKind.Fill or ToolKind.ShapePen or ToolKind.CurvePen or ToolKind.Brush or ToolKind.LassoFill;
 
         _title.Text = string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_ToolOptionsPanel_Refresh_2AA5BFEE57,MainForm.ToolName(tool));
         _shapeBox.IsVisible = tool == ToolKind.Shape;
@@ -751,15 +758,20 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
         _pencilGradientBox.IsVisible = tool == ToolKind.GradientPencil;
         _shapePenBox.IsVisible = tool == ToolKind.ShapePen;
         _curvePenBox.IsVisible = tool == ToolKind.CurvePen;
+        foreach (var box in new Control[] { _brushPresetBox, _brushTipBox, _brushDynamicsBox, _brushJitterBox, _brushColorBox }) box.IsVisible = tool == ToolKind.Brush;
+        _smudgeBox.IsVisible = tool == ToolKind.Smudge;
+        _stabilizerBox.IsVisible = PixelCanvas.UsesStabilizer(tool);
         _pixelPerfect.IsVisible = tool is ToolKind.Pencil or ToolKind.GradientPencil or ToolKind.Eraser;
         _pencilStepsRow.IsVisible = _pixelPerfect.IsVisible;
         _shapeFilled.IsVisible = tool == ToolKind.Shape && Shapes.CanFill(_ctx.ShapeKind);
-        _rightErase.IsVisible = tool is ToolKind.Pencil or ToolKind.GradientPencil or ToolKind.ShapePen or ToolKind.CurvePen or ToolKind.Shape or ToolKind.Fill;
+        _rightErase.IsVisible = tool is ToolKind.Pencil or ToolKind.Brush or ToolKind.GradientPencil or ToolKind.ShapePen or ToolKind.CurvePen or ToolKind.Shape or ToolKind.Fill
+            or ToolKind.LassoFill;
         _wrap.IsVisible = tool == ToolKind.Move;
         _optionsBox.IsVisible = _pixelPerfect.IsVisible || _shapeFilled.IsVisible || _rightErase.IsVisible || _wrap.IsVisible;
         _mirrorBox.IsVisible = paint;
         // 적용 프레임: 셀 그림을 칠하는 도구(그라데이션 포함)
-        _frameRangeBox.IsVisible = paint || tool == ToolKind.Gradient;
+        // 문지르기는 셀 그림에 따라 결과가 달라 다른 프레임에 다시 할 수 없다.
+        _frameRangeBox.IsVisible = (paint || tool == ToolKind.Gradient) && tool != ToolKind.Smudge;
         _layerRangeBox.IsVisible = tool == ToolKind.Eraser;
         _pivotBox.IsVisible = tool == ToolKind.Pivot;
         _sliceBox.IsVisible = tool == ToolKind.Slice;
@@ -772,6 +784,7 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
             ToolKind.Move => UiStrings.S_ToolOptionsPanel_Refresh_00F0C73AC7,
             ToolKind.Gradient => UiStrings.S_ToolOptionsPanel_Refresh_FB6D406AF9,
             ToolKind.Text => UiStrings.TextTool_Info,
+            ToolKind.LassoFill => UiStrings.LassoFill_Info,
             _ => "",
         };
         _hint.Tip = hint;
@@ -788,7 +801,8 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
             _title.Text = !_ctx.IsTransforming ? UiStrings.S_ToolOptionsPanel_Refresh_6281D2CC20
                 : layer ? UiStrings.LayerTransform_PanelTitle : UiStrings.S_ToolOptionsPanel_Refresh_DD7EA3035B;
             _transform.RefreshTitle();
-            foreach (var box in new Control[] { _shapeBox, _brushBox, _pencilGradientBox, _shapePenBox, _curvePenBox, _fillBox, _gradientBox, _pickerBox, _dodgeBox, _eraserBox, _ditherBox, _textBox, _optionsBox, _mirrorBox, _frameRangeBox, _layerRangeBox, _pivotBox, _sliceBox, _hint })
+            foreach (var box in new Control[] { _shapeBox, _brushBox, _brushPresetBox, _brushTipBox, _brushDynamicsBox, _brushJitterBox, _brushColorBox, _smudgeBox,
+                         _stabilizerBox, _pencilGradientBox, _shapePenBox, _curvePenBox, _fillBox, _gradientBox, _pickerBox, _dodgeBox, _eraserBox, _ditherBox, _textBox, _optionsBox, _mirrorBox, _frameRangeBox, _layerRangeBox, _pivotBox, _sliceBox, _hint })
                 box.IsVisible = false;
         }
 
@@ -842,6 +856,7 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
             RefreshShape();
             RefreshShapePen();
             RefreshCurvePen();
+            RefreshBrush();
             if (!_gradientSyncing)
                 _gradientEditor.Load(_ctx.GradientStops, _ctx.GradientAlphaStops,
                     _ctx.GradientInterpolation, _ctx.GradientDither, colorSpace: _ctx.GradientColorSpace);
@@ -1093,6 +1108,7 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
         // 모양 펜
         if (ShapePenHelpTarget(c) is { } shapePen) return shapePen;
         if (CurvePenHelpTarget(c) is { } curvePen) return curvePen;
+        if (BrushHelpTarget(c) is { } brushTool) return brushTool;
 
         // 피벗·9-slice
         if (Array.IndexOf(_presetButtons, c) >= 0 || ReferenceEquals(c, _presetButtons[0].Parent)) return At("tools-pivot", "The 5×5 buttons");

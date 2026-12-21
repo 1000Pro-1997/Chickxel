@@ -283,6 +283,9 @@ UiStrings.AiTree_MoveLayer_Result,"{tool}: слой ""{name}"" перемещё�
 UiStrings.AiTree_NoLayerNamed,"parent: нет слоя с именем ""{name}"" — проверьте имена слоёв через get_document","parent: no layer named ""{name}"" — check layer names with get_document"
 UiStrings.AiTree_TopLevel,верхний уровень (без родителя),the top level (no parent)
 UiStrings.Ai_Asset_Saved,"Сохранено как личный скриптовый эффект ""{name}"" ({id}) и открыто в Effect Maker. Пользователь публикует его кнопкой «Загрузить» в этом окне.","Saved as personal script effect ""{name}"" ({id}) and opened it in the Effect Maker. The user publishes it online with Upload in that window."
+UiStrings.Assets_ContentsBrushes,Кисти: {0},Brushes: {0}
+UiStrings.Assets_FilterBrushes,Кисти,Brushes
+UiStrings.Assets_KindBrush,Кисть,Brush
 UiStrings.BetaName,{0} (бета),{0} (beta)
 UiStrings.Ai_Effect_Added,{tool}: к слою {layer} «{name}» добавлено: {effects} (номер эффекта: {indices}),"{tool}: added {effects} to layer {layer} ""{name}"" as effect {indices}"
 UiStrings.Ai_Effect_Changed,{tool}: изменён эффект {effect} ({type}) слоя {layer} «{name}»,"{tool}: changed effect {effect} ({type}) of layer {layer} ""{name}"""
@@ -528,6 +531,91 @@ UiStrings.Anim_FormatMp4,Видео MP4,MP4 video
 UiStrings.Anim_FormatMp4Info,"MP4 создаётся с помощью ffmpeg (укажите путь в настройках или установите его). Прозрачные области заливаются фоном сцены (белым, если его нет), маленькие изображения увеличиваются попиксельно.","MP4 is made with ffmpeg (set its path in Preferences or install it). Transparent areas are filled with the scene background (white if none), and small pictures are enlarged pixel by pixel."
 UiStrings.Anim_FileExportFailed,Не удалось экспортировать: {0},Couldn't export: {0}
 UiStrings.Anim_FileExportSkipped,"Пропущены анимации, в которых нечего рисовать или которые слишком велики: {0}",Skipped animations with nothing to draw or too large: {0}
+UiStrings.Brush_Color,Цвет,Color
+UiStrings.Brush_ColorAlong,Меняется вдоль штриха,Changes along the stroke
+UiStrings.Brush_ColorGroup,Цвет и непрозрачность,Color and opacity
+UiStrings.Brush_ColorPeriod,Длина перехода,Change length
+UiStrings.Brush_ColorPeriodTip,Длина штриха (пикс.) для перехода от одного цвета к другому,Stroke length (px) to go from one color to the other
+UiStrings.Brush_ColorPrimary,Основной цвет,Primary color
+UiStrings.Brush_ColorRandom,Случайно из двух,Random of the two
+UiStrings.Brush_ColorSecondary,Дополнительный цвет,Secondary color
+UiStrings.Brush_ColorTip,Как каждый отпечаток выбирает цвет (при рисовании правой кнопкой цвета меняются местами),How each stamp picks its color (drawing with the right button swaps the two colors)
+UiStrings.Brush_DefaultRound,Круглая,Round
+UiStrings.Brush_DefaultScatter,Цветной разброс,Color scatter
+UiStrings.Brush_DefaultSoft,Мягкая,Soft
+UiStrings.Brush_DefaultSpray,Распылитель,Spray
+UiStrings.Brush_DefaultTaper,Сужающееся перо,Tapered pen
+UiStrings.Brush_DefaultTexture,Фактурная,Textured
+UiStrings.Brush_Delete,Удалить,Delete
+UiStrings.Brush_DeleteConfirm,Удалить кисть «{name}»?,Delete the brush '{name}'?
+UiStrings.Brush_DeleteTip,Удалить кисть,Delete brush
+UiStrings.Brush_Density,Плотность,Density
+UiStrings.Brush_DensityTip,"Доля пикселей кончика, которые закрашивает текстура (%)",Share of the tip's pixels the texture paints (%)
+UiStrings.Brush_DuplicateTip,Дублировать кисть (полученную кисть можно так скопировать к своим и изменить),Duplicate brush (also copies a received brush into your brushes so you can edit it)
+UiStrings.Brush_DynamicsGroup,Динамика,Dynamics
+UiStrings.Brush_DynamicsInfo,"Сужение в начале и конце: на этой длине в начале и конце штриха кончик сужается до минимального размера (затухание). Конец перерисовывается после отпускания, когда известна длина штриха. Нажим читается только с графических планшетов; мышь всегда считается полным нажимом. Положительная скорость утолщает быстрые штрихи, отрицательная — утончает.","Start and end taper: over this length at the start and end of a stroke the tip narrows down to the minimum size (force fade). The end is repainted when you let go, once the stroke length is known. Pressure is read from pen tablets only; a mouse always counts as full pressure. Speed above zero makes fast strokes thicker, below zero thinner."
+UiStrings.Brush_EndTaper,Сужение конца,End taper
+UiStrings.Brush_EndTaperTip,Штрих сужается на этой длине в пикселях в конце (0 = выкл.; перерисовывается после отпускания),The stroke narrows over this length in px at its end (0 = off; repainted when you let go)
+UiStrings.Brush_ExportFailed,Не удалось экспортировать кисть: {error},Couldn't export the brush: {error}
+UiStrings.Brush_ExportTip,Экспортировать кисть в файл,Export the brush to a file
+UiStrings.Brush_Exported,Кисть экспортирована: {path},Exported the brush: {path}
+UiStrings.Brush_FileType,Кисть Chickxel,Chickxel brush
+UiStrings.Brush_Group,Кисть,Brush
+UiStrings.Brush_ImportFailed,Не удалось прочитать как файлы кистей: {names},Couldn't read as brush files: {names}
+UiStrings.Brush_ImportTip,Импортировать файлы кистей,Import brush files
+UiStrings.Brush_Imported,Импортированы кисти: {names},Imported brushes: {names}
+UiStrings.Brush_Info,"Кисть рисует, ставя отпечатки кончика вдоль штриха с заданным шагом. Ниже задаются форма, размер и текстура кончика, сужение в начале и конце (конец перерисовывается после отпускания), размер и непрозрачность от нажима и скорости, разброс положения, размера и цвета, а также источник цвета, непрозрачность и мягкий край. Изменения сразу сохраняются в выбранную кисть. Наложение в одном штрихе не усиливает цвет. Делитесь кистями через «Опубликовать онлайн»; кисть с сайта сначала продублируйте, чтобы изменить.","A brush paints by stamping its tip along the stroke at the set spacing. The boxes below set the tip shape, size and texture, tapering at the start and end (the end is repainted when you let go), size and opacity from pen pressure and speed, position, size and color jitter, and color source, opacity and soft edge. Changes are saved to the chosen brush right away. Overlapping within one stroke doesn't build up. Share brushes with Publish Online; duplicate a brush from the website to edit it."
+UiStrings.Brush_JitterBrightness,Яркость,Brightness
+UiStrings.Brush_JitterBrightnessTip,Случайно меняет яркость каждого отпечатка не более чем на столько пунктов,Changes each stamp's brightness randomly by up to this many points
+UiStrings.Brush_JitterGroup,Разброс,Jitter
+UiStrings.Brush_JitterHue,Оттенок,Hue
+UiStrings.Brush_JitterHueTip,Случайно сдвигает оттенок каждого отпечатка не более чем на столько градусов,Shifts each stamp's hue randomly by up to this many degrees
+UiStrings.Brush_JitterPosition,Положение,Position
+UiStrings.Brush_JitterPositionTip,Случайно смещает каждый отпечаток не более чем на столько пикселей,Moves each stamp randomly by up to this many px
+UiStrings.Brush_JitterSaturation,Насыщенность,Saturation
+UiStrings.Brush_JitterSaturationTip,Случайно меняет насыщенность каждого отпечатка не более чем на столько пунктов,Changes each stamp's saturation randomly by up to this many points
+UiStrings.Brush_JitterSize,Размер,Size
+UiStrings.Brush_JitterSizeTip,Случайно уменьшает каждый отпечаток не более чем на столько %,Shrinks each stamp randomly by up to this %
+UiStrings.Brush_List,Кисть,Brush
+UiStrings.Brush_ListTip,"Кисть для рисования (ваши кисти, затем кисти с сайта или из файлов)","Brush to paint with (your brushes, then brushes from the website or files)"
+UiStrings.Brush_NamePrompt,Имя кисти:,Brush name:
+UiStrings.Brush_NewName,Кисть {number},Brush {number}
+UiStrings.Brush_NewTip,Новая кисть,New brush
+UiStrings.Brush_Opacity,Непрозрачность,Opacity
+UiStrings.Brush_OpacityTip,Непрозрачность штриха (%); наложение в одном штрихе не усиливает цвет,Stroke opacity (%); overlapping within one stroke doesn't build up
+UiStrings.Brush_PressureOpacity,Нажим → непрозрачность,Pressure → opacity
+UiStrings.Brush_PressureOpacityTip,Насколько нажим влияет на непрозрачность (%),How much pen pressure affects opacity (%)
+UiStrings.Brush_PressureSize,Нажим → размер,Pressure → size
+UiStrings.Brush_PressureSizeTip,Насколько нажим влияет на размер (%; 100 = лёгкое касание даёт очень тонкий штрих),How much pen pressure affects size (%; 100 = a light touch is very thin)
+UiStrings.Brush_PreviewTip,"Предпросмотр штриха (волнистый штрих: слабый, сильный, затем слабый нажим)",Stroke preview (a wavy stroke going from light to firm to light pressure)
+UiStrings.Brush_Publish,Опубликовать онлайн,Publish Online
+UiStrings.Brush_PublishTip,Поделиться выбранной кистью в магазине ресурсов на сайте (нужен вход). Повторная публикация после изменений создаёт новую версию.,Share the chosen brush on the website's asset store (sign-in needed). Publishing again after changes makes a new version.
+UiStrings.Brush_ReadOnlyNote,"Полученные кисти нельзя изменить. Продублируйте кисть, чтобы править её как свою.",Received brushes can't be edited. Duplicate one to edit it as your own.
+UiStrings.Brush_RenameTip,Переименовать кисть,Rename brush
+UiStrings.Brush_RestoreNothing,Все стандартные кисти уже есть.,All default brushes are already there.
+UiStrings.Brush_RestoreTip,Восстановить стандартные кисти (возвращает удалённые),Restore default brushes (adds back deleted default brushes)
+UiStrings.Brush_Restored,Возвращено стандартных кистей: {count}.,Added back {count} default brushes.
+UiStrings.Brush_SaveFailed,Не удалось сохранить кисти: {error},Couldn't save brushes: {error}
+UiStrings.Brush_Shape,Форма,Shape
+UiStrings.Brush_SizeTip,"Размер кончика в пикселях; сужение, нажим, скорость и разброс считаются от него","Tip size in px; tapering, pressure, speed and jitter scale from this"
+UiStrings.Brush_Softness,Мягкий край,Soft edge
+UiStrings.Brush_SoftnessTip,"Ослабевает к краю кончика (%; 0 = чёткий, при размере от 3)","Fades toward the tip's edge (%; 0 = crisp, size 3 and up)"
+UiStrings.Brush_Spacing,Интервал,Spacing
+UiStrings.Brush_SpacingTip,Расстояние между отпечатками в пикселях (1 = сплошная линия),Distance between stamps in px (1 = continuous line)
+UiStrings.Brush_SpeedSize,Скорость → размер,Speed → size
+UiStrings.Brush_SpeedSizeTip,"Изменение размера при быстрых штрихах (%; плюс = толще, минус = тоньше)","Size change for fast strokes (%; above zero = thicker, below zero = thinner)"
+UiStrings.Brush_StartTaper,Сужение начала,Start taper
+UiStrings.Brush_StartTaperTip,Штрих начинается тонким и расширяется на этой длине в пикселях (0 = выкл.),The stroke starts thin and widens over this length in px (0 = off)
+UiStrings.Brush_TaperMin,Мин. размер,Minimum size
+UiStrings.Brush_TaperMinTip,"Размер на самом тонком конце, в % от размера","Size at the thinnest end, as a % of the size"
+UiStrings.Brush_TaperOpacity,Ослаблять и непрозрачность,Fade opacity too
+UiStrings.Brush_TaperOpacityTip,"Там, где штрих сужается, падает и непрозрачность","Where the stroke tapers, its opacity fades too"
+UiStrings.Brush_Texture,Текстура,Texture
+UiStrings.Brush_TextureNoise,Случайные точки (распылитель),Random dots (spray)
+UiStrings.Brush_TextureNone,Нет (сплошная),None (solid)
+UiStrings.Brush_TextureOrdered,Фиксированный узор (Bayer),Fixed pattern (Bayer)
+UiStrings.Brush_TextureTip,"Закрашивает только часть кончика в зависимости от плотности. Случайные точки меняются с каждым отпечатком; фиксированный узор привязан к пикселям холста, поэтому наложение попадает в те же пиксели.","Paints only part of the tip, set by density. Random dots change with every stamp; the fixed pattern is locked to canvas pixels, so overlapping paints the same pixels."
+UiStrings.Brush_TipGroup,Кончик,Tip
 UiStrings.FileBrowser_AnimationBadge,Файл анимации — открывается на вкладке «Анимация»,Animation file — opens in the Animation tab
 UiStrings.Anim_EditInDraw,Изменить в рисовании,Edit in Draw
 UiStrings.Anim_FormatUnity,Unity (префаб и клипы анимации),Unity (prefab and animation clips)
@@ -576,6 +664,7 @@ UiStrings.Anim_PreviewSceneFps,"0 (FPS сцены)","0 (scene FPS)"
 UiStrings.Anim_PreviewFpsTip,"FPS предпросмотра (0 = FPS сцены). Предпросмотр воспроизводится всегда.","Preview FPS (0 = scene FPS). The preview always plays."
 UiStrings.Anim_PreviewDockTip,"Показать предпросмотр рядом со сценой, разделив её пополам / вернуть над инспектором","Show the preview beside the stage, splitting it in half / put it back above the inspector"
 UiStrings.Anim_PreviewEmpty,"Нечего показать","Nothing to show"
+UiStrings.LassoFill_Info,"Обведите замкнутую форму; после отпускания её внутренность заливается (начало и конец соединяются сами). Левая = основной цвет, правая = дополнительный (или стирание, если правая кнопка стирает). Учитывает симметрию, выделение и диапазон кадров. Нажмите другую кнопку во время обводки для отмены.","Drag a closed shape; when you let go its inside is filled (the start and end are joined for you). Left = primary color, right = secondary color (or erase, if the right button is set to erase). It follows symmetry, the selection and the frame range. Press the other button while dragging to cancel."
 UiStrings.Preview_ScaleManual,Вручную,Manual
 UiStrings.Anim_PreviewScaleTip,"Масштаб: щелчок переключает Вписать → 1× → 2× → 4×, правый щелчок — список. Над предпросмотром колесо = масштаб, перетаскивание = сдвиг (появится «Вручную»; выбор «Вписать» или кратного масштаба снова центрирует).","Zoom: click to step through Fit → 1× → 2× → 4×, right-click for the list. Over the preview, wheel = zoom and drag = pan (shown as Manual; choosing Fit or a multiple again re-centers)."
 UiStrings.Anim_ExportInBetween,"Рисовать между ключами","Draw between keys"
@@ -5385,6 +5474,18 @@ UiStrings.SkinSettings_SavePresetTitle,Сохранить пресет скин�
 UiStrings.SkinSettings_SkinTip,Применить «{1}» к «{0}» · Ctrl/⌘+щелчок = выбрать для пресета · перетаскивание = порядок (первый = по умолчанию) · правый щелчок = меню,"Apply ""{1}"" to ""{0}"" · Ctrl/⌘+click = pick for a preset · drag to reorder (first = default) · right-click = menu"
 UiStrings.SkinSettings_Title,Настройки скина,Skin settings
 UiStrings.SkinSettings_Unpick,Снять выбор,Unpick
+UiStrings.Smudge_Group,Палец,Smudge
+UiStrings.Smudge_Info,"Палец действует там, где вы ведёте, с формой и размером из настроек кисти. Сдвиг пикселей не создаёт новых цветов и подходит для правки формы пиксель-арта (как пластика); смешивание размазывает цвета. Учитывает симметрию, выделение и рисунок за холстом. Так как результат зависит от изображения, на другие кадры не применяется.","Smudge works where you drag, using the shape and size from the brush settings. Push pixels never makes colors that aren't already there, so it's good for reshaping pixel art (like liquify); Blend smears colors together. It follows symmetry, the selection and art outside the canvas. Because the result depends on the picture, it doesn't apply to other frames."
+UiStrings.Smudge_Mode,Режим,Mode
+UiStrings.Smudge_ModeBlend,Смешивание,Blend
+UiStrings.Smudge_ModePush,Сдвиг пикселей,Push pixels
+UiStrings.Smudge_ModeTip,Сдвиг пикселей: переносит пиксели под кончиком как есть по направлению (без новых цветов) · Смешивание: растягивает набранный цвет (появляются промежуточные цвета),Push pixels: moves the pixels under the tip along the drag as they are (no new colors) · Blend: spreads the color picked up by the brush (makes in-between colors)
+UiStrings.Smudge_Strength,Сила,Strength
+UiStrings.Smudge_StrengthTip,Насколько сильно и далеко растягивается набранный цвет при смешивании (%),How strongly and far the picked-up color spreads when blending (%)
+UiStrings.Stabilizer_Group,Стабилизатор,Stabilizer
+UiStrings.Stabilizer_Info,"Штрих плавно догоняет указатель, а не повторяет его точно, сглаживая дрожание руки. Когда указатель останавливается, линия всё равно подтягивается к нему, а после отпускания остаток дорисовывается, и штрих заканчивается там, где вы отпустили. Общий для карандаша, кисти, градиентного карандаша, фигурного пера, ластика, осветления/затемнения, дизеринга, кисти замены цвета и пальца.","The stroke trails the pointer smoothly instead of following it exactly, which evens out hand shake. When the pointer stops, the line still catches up to it, and when you let go the rest is drawn so the stroke ends where you released. Shared by Pencil, Brush, Gradient Pencil, Shape Pen, Eraser, Dodge/Burn, Dither, Replace Color Brush and Smudge."
+UiStrings.Stabilizer_Strength,Сила,Strength
+UiStrings.Stabilizer_Tip,"0 = выкл. Чем больше, тем медленнее и плавнее штрих следует за указателем",0 = off. Higher values make the stroke follow the pointer more slowly and smoothly
 UiStrings.StarPrompt_Body,Звезда на GitHub помогает большему числу людей найти Chickxel и поддерживает разработку.,A star on GitHub helps more people find Chickxel and keeps development going.
 UiStrings.StarPrompt_Button,Звезда на GitHub,Star on GitHub
 UiStrings.StarPrompt_Heading,Нравится Chickxel?,Enjoying Chickxel?
@@ -6538,6 +6639,8 @@ MainStrings.Tabs_TempTitle,Временное название…,Temporary titl
 MainStrings.Tabs_TempTitle_DialogTitle,Временное название,Temporary title
 MainStrings.Tabs_TempTitle_Prompt,"Отображается на вкладке до сохранения и предлагается как имя файла при первом сохранении (оставьте пустым, чтобы сбросить).","Shown on the tab until you save, and suggested as the file name the first time you save (leave empty to clear)."
 MainStrings.Tabs_UnsavedTip,Есть несохранённые изменения,Unsaved changes
+MainStrings.Tool_Brush_Hint,Рисовать выбранной пользовательской кистью · Правая: дополнительный цвет (или ластик) · Shift+щелчок: линия от последней точки · Alt+щелчок: взять цвет,Paint with the chosen custom brush · Right: secondary color (or eraser) · Shift+click: line from last point · Alt+click: pick color
+MainStrings.Tool_Brush_Name,Кисть,Brush
 MainStrings.Tool_CurvePen_Hint,"Точки: щелчок = угловая точка, перетаскивание = гладкая точка · От руки: нарисованный штрих преобразуется в кривую · перетаскивайте точки и маркеры для правки · Enter — подтвердить, Esc — отмена · Alt+щелчок: взять цвет (на опорной точке: переключить угол)","Points: click = corner point, drag = smooth point · Freehand: a dragged stroke is fitted into a curve · drag points and handles to adjust · Enter confirms, Esc cancels · Alt+click: pick color (on an anchor: toggle corner)"
 MainStrings.Tool_CurvePen_Name,Кривая,Curve Pen
 MainStrings.Tool_Dither_Hint,"Рисует, смешивая основной и дополнительный цвета по узору (шахматы, 25%, 75%)","Paints by mixing primary and secondary colors in a pattern (checker, 25%, 75%)"
@@ -6555,6 +6658,8 @@ MainStrings.Tool_GradientPencil_Hint,Рисует как карандаш цве
 MainStrings.Tool_GradientPencil_Name,Градиентный карандаш,Gradient Pencil
 MainStrings.Tool_Gradient_Hint,"Перетащите, чтобы закрасить от начальной точки к конечной (только внутри выделения, если оно есть) · Shift: шаг 45° · Опорные цвета, интерполяция и дизеринг — в настройках инструмента","Drag to paint from start point to end point (only inside the selection, if any) · Shift: 45° steps · Color stops, interpolation, and dithering are in tool settings"
 MainStrings.Tool_Gradient_Name,Градиент,Gradient
+MainStrings.Tool_LassoFill_Hint,"Обведите форму, чтобы залить её · Левая: основной цвет · Правая: дополнительный цвет (или ластик)",Drag a shape to fill its inside · Left: primary color · Right: secondary color (or eraser)
+MainStrings.Tool_LassoFill_Name,Заливка лассо,Lasso Fill
 MainStrings.Tool_Lasso_Hint,"Перетащите, чтобы нарисовать контур; при отпускании он замыкается в выделение. Перетаскивание внутри — перемещение · Удерживайте при нажатии Shift: добавить, Alt: вычесть, Shift+Alt: пересечение · Enter: отпустить","Drag to draw an outline; it closes into a selection on release. Drag inside to move · Hold when pressing Shift: add, Alt: subtract, Shift+Alt: intersect · Enter: drop"
 MainStrings.Tool_Lasso_Name,Лассо,Lasso select
 MainStrings.Tool_MagicWand_Hint,"Выделяет области, похожие на цвет под курсором (допуск, смежность и образец — как у заливки) · Shift: добавить, Alt: вычесть, Shift+Alt: пересечение · Перемещение: V/стрелки","Selects areas similar to the clicked color (tolerance, contiguous, and sampling use the same settings as Fill) · Shift: add, Alt: subtract, Shift+Alt: intersect · Move: V/arrow keys"
@@ -6576,6 +6681,8 @@ MainStrings.Tool_ShapePen_Hint,"Ставит выбранную форму в м
 MainStrings.Tool_ShapePen_Name,Перо форм,Shape Pen
 MainStrings.Tool_Shape_Hint,Shift: сохранять пропорции · U: контур/заливка · фигура выбирается в настройках инструмента,Shift: keep proportions · U: outline/filled · pick the shape in Tool options
 MainStrings.Tool_Shape_Name,Фигура,Shape
+MainStrings.Tool_Smudge_Hint,Сдвигать пиксели по направлению или смешивать цвета (режим в настройках инструмента) · Размер и форма из настроек кисти,Push pixels along the drag or blend colors (mode in tool settings) · Size and shape from the brush settings
+MainStrings.Tool_Smudge_Name,Палец,Smudge
 MainStrings.Tool_Text_Hint,"Перетаскивание: текстовое поле · Щелчок: текст в одну строку · Щелчок по тексту: изменить · Enter: новая строка · Esc / Ctrl+Enter / щелчок снаружи: готово · размер, жирный, шрифты — в настройках инструмента","Drag: text box · Click: one-line text · Click on text: edit it · Enter: new line · Esc / Ctrl+Enter / click outside: done · size, bold, fonts in Tool options"
 MainStrings.Tool_Text_Name,Текст,Text
 MainStrings.Ui_035,"Перетащите зелёные линии, чтобы задать нерастягиваемые границы (Unity Sprite Border) — для кнопок и панелей UI",Drag the green lines to set borders that don't stretch (Unity Sprite Border) — for UI buttons and panels

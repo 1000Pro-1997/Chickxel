@@ -467,7 +467,14 @@ public sealed partial class PixelModelDialog : DialogBase, IWorkspaceUndo
         left.Children.Add(lookBoxes);
         SyncLook();
 
-        // 미리보기 아래: 메인 창과 같은 도구 설정(지금 도구의 브러시 크기·도형·채우기 등)
+        // 미리보기 아래: 메인 창과 같은 도구 설정(지금 도구의 브러시 크기·도형·채우기 등). 브러시 도구의 브러시 모음은 메인 창과 같이 쓴다(고치면 메인 창이 저장).
+        if (MainForm.Current?.ShapeSetContext is { } main)
+        {
+            _ctx.Brushes = main.Brushes;
+            _ctx.InstalledBrushes = main.InstalledBrushes;
+            _ctx.BrushPresetId = main.BrushPresetId;
+            _ctx.BrushesChanged += (_, _) => main.NotifyBrushesEdited();
+        }
         _toolOptions = new ToolOptionsPanel(_ctx);
         var toolOptions = new Grid
         {

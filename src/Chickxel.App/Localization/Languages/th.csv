@@ -283,6 +283,9 @@ UiStrings.AiTree_MoveLayer_Result,"{tool}: ย้ายเลเยอร์ ""{
 UiStrings.AiTree_NoLayerNamed,"parent: ไม่มีเลเยอร์ชื่อ ""{name}"" — ตรวจสอบชื่อเลเยอร์ด้วย get_document","parent: no layer named ""{name}"" — check layer names with get_document"
 UiStrings.AiTree_TopLevel,ระดับบนสุด (ไม่มีพาเรนต์),the top level (no parent)
 UiStrings.Ai_Asset_Saved,"บันทึกเป็นเอฟเฟกต์สคริปต์ส่วนตัว ""{name}"" ({id}) และเปิดใน Effect Maker แล้ว ผู้ใช้เผยแพร่ทางออนไลน์ได้ด้วยปุ่มอัปโหลดในหน้าต่างนั้น","Saved as personal script effect ""{name}"" ({id}) and opened it in the Effect Maker. The user publishes it online with Upload in that window."
+UiStrings.Assets_ContentsBrushes,แปรง: {0},Brushes: {0}
+UiStrings.Assets_FilterBrushes,แปรง,Brushes
+UiStrings.Assets_KindBrush,แปรง,Brush
 UiStrings.BetaName,{0} (เบต้า),{0} (beta)
 UiStrings.Ai_Effect_Added,"{tool}: เพิ่ม {effects} ให้เลเยอร์ {layer} ""{name}"" เป็นเอฟเฟกต์ {indices}","{tool}: added {effects} to layer {layer} ""{name}"" as effect {indices}"
 UiStrings.Ai_Effect_Changed,"{tool}: เปลี่ยนเอฟเฟกต์ {effect} ({type}) ของเลเยอร์ {layer} ""{name}"" แล้ว","{tool}: changed effect {effect} ({type}) of layer {layer} ""{name}"""
@@ -528,6 +531,91 @@ UiStrings.Anim_FormatMp4,วิดีโอ MP4,MP4 video
 UiStrings.Anim_FormatMp4Info,MP4 สร้างด้วย ffmpeg (กำหนดเส้นทางในการตั้งค่าหรือติดตั้ง) ส่วนโปร่งใสจะเติมด้วยพื้นหลังของฉาก (ถ้าไม่มีใช้สีขาว) และภาพเล็กจะขยายแบบพิกเซลตรง,"MP4 is made with ffmpeg (set its path in Preferences or install it). Transparent areas are filled with the scene background (white if none), and small pictures are enlarged pixel by pixel."
 UiStrings.Anim_FileExportFailed,ส่งออกไม่ได้: {0},Couldn't export: {0}
 UiStrings.Anim_FileExportSkipped,ข้ามแอนิเมชันที่ไม่มีอะไรให้วาดหรือใหญ่เกินไป: {0},Skipped animations with nothing to draw or too large: {0}
+UiStrings.Brush_Color,สี,Color
+UiStrings.Brush_ColorAlong,เปลี่ยนตามเส้น,Changes along the stroke
+UiStrings.Brush_ColorGroup,สีและความทึบ,Color and opacity
+UiStrings.Brush_ColorPeriod,ระยะเปลี่ยนสี,Change length
+UiStrings.Brush_ColorPeriodTip,ความยาวเส้น (px) ที่เปลี่ยนจากสีหนึ่งไปอีกสี,Stroke length (px) to go from one color to the other
+UiStrings.Brush_ColorPrimary,สีหลัก,Primary color
+UiStrings.Brush_ColorRandom,สุ่มจากสองสี,Random of the two
+UiStrings.Brush_ColorSecondary,สีรอง,Secondary color
+UiStrings.Brush_ColorTip,วิธีเลือกสีของแต่ละรอยประทับ (วาดด้วยปุ่มขวาจะสลับสองสี),How each stamp picks its color (drawing with the right button swaps the two colors)
+UiStrings.Brush_DefaultRound,กลม,Round
+UiStrings.Brush_DefaultScatter,กระจายสี,Color scatter
+UiStrings.Brush_DefaultSoft,นุ่ม,Soft
+UiStrings.Brush_DefaultSpray,สเปรย์,Spray
+UiStrings.Brush_DefaultTaper,ปากกาหัวเรียว,Tapered pen
+UiStrings.Brush_DefaultTexture,มีพื้นผิว,Textured
+UiStrings.Brush_Delete,ลบ,Delete
+UiStrings.Brush_DeleteConfirm,ลบแปรง '{name}' หรือไม่,Delete the brush '{name}'?
+UiStrings.Brush_DeleteTip,ลบแปรง,Delete brush
+UiStrings.Brush_Density,ความหนาแน่น,Density
+UiStrings.Brush_DensityTip,สัดส่วนพิกเซลของปลายแปรงที่พื้นผิวระบาย (%),Share of the tip's pixels the texture paints (%)
+UiStrings.Brush_DuplicateTip,ทำสำเนาแปรง (คัดลอกแปรงที่ได้รับมาเป็นแปรงของคุณเพื่อแก้ไขได้ด้วย),Duplicate brush (also copies a received brush into your brushes so you can edit it)
+UiStrings.Brush_DynamicsGroup,ไดนามิก,Dynamics
+UiStrings.Brush_DynamicsInfo,เรียวต้นและปลาย: ตลอดระยะนี้ที่ต้นและปลายเส้น ปลายแปรงจะเรียวลงจนถึงขนาดเล็กสุด (force fade) ปลายเส้นจะระบายใหม่เมื่อปล่อยและรู้ความยาวเส้นแล้ว แรงกดอ่านจากเมาส์ปากกาเท่านั้น เมาส์นับเป็นแรงกดเต็มเสมอ ความเร็วค่าบวกทำให้เส้นที่ลากเร็วหนาขึ้น ค่าลบทำให้บางลง,"Start and end taper: over this length at the start and end of a stroke the tip narrows down to the minimum size (force fade). The end is repainted when you let go, once the stroke length is known. Pressure is read from pen tablets only; a mouse always counts as full pressure. Speed above zero makes fast strokes thicker, below zero thinner."
+UiStrings.Brush_EndTaper,เรียวปลายเส้น,End taper
+UiStrings.Brush_EndTaperTip,"เส้นเรียวลงตลอดระยะนี้ที่ปลาย (px, 0 = ปิด; ระบายใหม่เมื่อปล่อย)",The stroke narrows over this length in px at its end (0 = off; repainted when you let go)
+UiStrings.Brush_ExportFailed,ส่งออกแปรงไม่ได้: {error},Couldn't export the brush: {error}
+UiStrings.Brush_ExportTip,ส่งออกแปรงเป็นไฟล์,Export the brush to a file
+UiStrings.Brush_Exported,ส่งออกแปรงแล้ว: {path},Exported the brush: {path}
+UiStrings.Brush_FileType,แปรง Chickxel,Chickxel brush
+UiStrings.Brush_Group,แปรง,Brush
+UiStrings.Brush_ImportFailed,อ่านเป็นไฟล์แปรงไม่ได้: {names},Couldn't read as brush files: {names}
+UiStrings.Brush_ImportTip,นำเข้าไฟล์แปรง,Import brush files
+UiStrings.Brush_Imported,นำเข้าแปรงแล้ว: {names},Imported brushes: {names}
+UiStrings.Brush_Info,แปรงระบายโดยประทับปลายแปรงตามเส้นทุกระยะที่กำหนด กล่องด้านล่างใช้ตั้งรูปทรง ขนาด และพื้นผิวของปลาย การเรียวที่ต้นและปลายเส้น (ปลายเส้นจะระบายใหม่เมื่อปล่อย) ขนาดและความทึบตามแรงกดปากกาและความเร็ว การสั่นของตำแหน่ง ขนาด และสี รวมถึงแหล่งสี ความทึบ และขอบนุ่ม การเปลี่ยนแปลงจะบันทึกลงแปรงที่เลือกทันที การทับกันในเส้นเดียวจะไม่เข้มขึ้น แบ่งปันแปรงด้วย เผยแพร่ออนไลน์ และทำสำเนาแปรงจากเว็บไซต์ก่อนแก้ไข,"A brush paints by stamping its tip along the stroke at the set spacing. The boxes below set the tip shape, size and texture, tapering at the start and end (the end is repainted when you let go), size and opacity from pen pressure and speed, position, size and color jitter, and color source, opacity and soft edge. Changes are saved to the chosen brush right away. Overlapping within one stroke doesn't build up. Share brushes with Publish Online; duplicate a brush from the website to edit it."
+UiStrings.Brush_JitterBrightness,ความสว่าง,Brightness
+UiStrings.Brush_JitterBrightnessTip,เปลี่ยนความสว่างของแต่ละรอยประทับแบบสุ่มได้สูงสุดเท่านี้ (จุด),Changes each stamp's brightness randomly by up to this many points
+UiStrings.Brush_JitterGroup,การสั่น,Jitter
+UiStrings.Brush_JitterHue,ฮิว,Hue
+UiStrings.Brush_JitterHueTip,เปลี่ยนฮิวของแต่ละรอยประทับแบบสุ่มได้สูงสุดเท่านี้ (องศา),Shifts each stamp's hue randomly by up to this many degrees
+UiStrings.Brush_JitterPosition,ตำแหน่ง,Position
+UiStrings.Brush_JitterPositionTip,เลื่อนแต่ละรอยประทับแบบสุ่มได้สูงสุดเท่านี้ (px),Moves each stamp randomly by up to this many px
+UiStrings.Brush_JitterSaturation,ความอิ่มสี,Saturation
+UiStrings.Brush_JitterSaturationTip,เปลี่ยนความอิ่มสีของแต่ละรอยประทับแบบสุ่มได้สูงสุดเท่านี้ (จุด),Changes each stamp's saturation randomly by up to this many points
+UiStrings.Brush_JitterSize,ขนาด,Size
+UiStrings.Brush_JitterSizeTip,ย่อแต่ละรอยประทับแบบสุ่มได้สูงสุดเท่านี้ (%),Shrinks each stamp randomly by up to this %
+UiStrings.Brush_List,แปรง,Brush
+UiStrings.Brush_ListTip,แปรงที่ใช้ระบาย (แปรงของคุณ แล้วตามด้วยแปรงจากเว็บไซต์หรือไฟล์),"Brush to paint with (your brushes, then brushes from the website or files)"
+UiStrings.Brush_NamePrompt,ชื่อแปรง:,Brush name:
+UiStrings.Brush_NewName,แปรง {number},Brush {number}
+UiStrings.Brush_NewTip,แปรงใหม่,New brush
+UiStrings.Brush_Opacity,ความทึบ,Opacity
+UiStrings.Brush_OpacityTip,ความทึบของเส้น (%) ทับกันในเส้นเดียวจะไม่เข้มขึ้น,Stroke opacity (%); overlapping within one stroke doesn't build up
+UiStrings.Brush_PressureOpacity,แรงกด → ความทึบ,Pressure → opacity
+UiStrings.Brush_PressureOpacityTip,แรงกดปากกามีผลต่อความทึบเท่าใด (%),How much pen pressure affects opacity (%)
+UiStrings.Brush_PressureSize,แรงกด → ขนาด,Pressure → size
+UiStrings.Brush_PressureSizeTip,"แรงกดปากกามีผลต่อขนาดเท่าใด (%, 100 = กดเบาจะบางมาก)",How much pen pressure affects size (%; 100 = a light touch is very thin)
+UiStrings.Brush_PreviewTip,ตัวอย่างเส้น (เส้นคลื่นที่แรงกดจากเบาไปหนักแล้วเบา),Stroke preview (a wavy stroke going from light to firm to light pressure)
+UiStrings.Brush_Publish,เผยแพร่ออนไลน์,Publish Online
+UiStrings.Brush_PublishTip,แบ่งปันแปรงที่เลือกในร้านค้าแอสเซ็ตของเว็บไซต์ (ต้องเข้าสู่ระบบ) เผยแพร่อีกครั้งหลังแก้ไขจะเป็นเวอร์ชันใหม่,Share the chosen brush on the website's asset store (sign-in needed). Publishing again after changes makes a new version.
+UiStrings.Brush_ReadOnlyNote,แปรงที่ได้รับมาแก้ไขไม่ได้ ทำสำเนาเพื่อแก้ไขเป็นแปรงของคุณ,Received brushes can't be edited. Duplicate one to edit it as your own.
+UiStrings.Brush_RenameTip,เปลี่ยนชื่อแปรง,Rename brush
+UiStrings.Brush_RestoreNothing,มีแปรงเริ่มต้นครบแล้ว,All default brushes are already there.
+UiStrings.Brush_RestoreTip,คืนค่าแปรงเริ่มต้น (เพิ่มแปรงเริ่มต้นที่ลบไปกลับมา),Restore default brushes (adds back deleted default brushes)
+UiStrings.Brush_Restored,เพิ่มแปรงเริ่มต้นกลับมา {count} อัน,Added back {count} default brushes.
+UiStrings.Brush_SaveFailed,บันทึกแปรงไม่ได้: {error},Couldn't save brushes: {error}
+UiStrings.Brush_Shape,รูปทรง,Shape
+UiStrings.Brush_SizeTip,ขนาดปลายแปรง (px) การเรียว แรงกด ความเร็ว และการสั่นจะปรับจากค่านี้,"Tip size in px; tapering, pressure, speed and jitter scale from this"
+UiStrings.Brush_Softness,ขอบนุ่ม,Soft edge
+UiStrings.Brush_SoftnessTip,"จางลงไปทางขอบปลายแปรง (%, 0 = คม, ขนาด 3 ขึ้นไป)","Fades toward the tip's edge (%; 0 = crisp, size 3 and up)"
+UiStrings.Brush_Spacing,ระยะห่าง,Spacing
+UiStrings.Brush_SpacingTip,"ระยะระหว่างรอยประทับ (px, 1 = เส้นต่อเนื่อง)",Distance between stamps in px (1 = continuous line)
+UiStrings.Brush_SpeedSize,ความเร็ว → ขนาด,Speed → size
+UiStrings.Brush_SpeedSizeTip,"ขนาดที่เปลี่ยนเมื่อลากเร็ว (%, บวก = หนาขึ้น, ลบ = บางลง)","Size change for fast strokes (%; above zero = thicker, below zero = thinner)"
+UiStrings.Brush_StartTaper,เรียวต้นเส้น,Start taper
+UiStrings.Brush_StartTaperTip,"เส้นเริ่มบางแล้วหนาขึ้นตลอดระยะนี้ (px, 0 = ปิด)",The stroke starts thin and widens over this length in px (0 = off)
+UiStrings.Brush_TaperMin,ขนาดเล็กสุด,Minimum size
+UiStrings.Brush_TaperMinTip,ขนาดที่ปลายบางสุด (% ของขนาด),"Size at the thinnest end, as a % of the size"
+UiStrings.Brush_TaperOpacity,จางความทึบด้วย,Fade opacity too
+UiStrings.Brush_TaperOpacityTip,ส่วนที่เรียวลงจะจางความทึบลงด้วย,"Where the stroke tapers, its opacity fades too"
+UiStrings.Brush_Texture,พื้นผิว,Texture
+UiStrings.Brush_TextureNoise,จุดสุ่ม (สเปรย์),Random dots (spray)
+UiStrings.Brush_TextureNone,ไม่มี (ทึบ),None (solid)
+UiStrings.Brush_TextureOrdered,ลายคงที่ (Bayer),Fixed pattern (Bayer)
+UiStrings.Brush_TextureTip,ระบายเพียงบางส่วนของปลายแปรงตามความหนาแน่น จุดสุ่มจะเปลี่ยนทุกรอยประทับ ส่วนลายคงที่ยึดกับพิกเซลของผืนผ้าใบ ทับกันก็ได้พิกเซลเดิม,"Paints only part of the tip, set by density. Random dots change with every stamp; the fixed pattern is locked to canvas pixels, so overlapping paints the same pixels."
+UiStrings.Brush_TipGroup,ปลายแปรง,Tip
 UiStrings.FileBrowser_AnimationBadge,ไฟล์แอนิเมชัน — เปิดในแท็บแอนิเมชัน,Animation file — opens in the Animation tab
 UiStrings.Anim_EditInDraw,แก้ไขในหน้าวาด,Edit in Draw
 UiStrings.Anim_FormatUnity,Unity (พรีแฟบและคลิปแอนิเมชัน),Unity (prefab and animation clips)
@@ -576,6 +664,7 @@ UiStrings.Anim_PreviewSceneFps,"0 (FPS ของฉาก)","0 (scene FPS)"
 UiStrings.Anim_PreviewFpsTip,"FPS ของตัวอย่าง (0 = FPS ของฉาก) ตัวอย่างจะเล่นตลอด","Preview FPS (0 = scene FPS). The preview always plays."
 UiStrings.Anim_PreviewDockTip,"แสดงตัวอย่างข้างเวที แบ่งครึ่ง / ย้ายกลับไปไว้เหนือตัวตรวจสอบ","Show the preview beside the stage, splitting it in half / put it back above the inspector"
 UiStrings.Anim_PreviewEmpty,ไม่มีภาพให้แสดง,"Nothing to show"
+UiStrings.LassoFill_Info,ลากเป็นรูปปิด เมื่อปล่อยจะเติมสีด้านใน (จุดเริ่มและจุดจบเชื่อมกันเอง) ซ้าย = สีหลัก ขวา = สีรอง (หรือลบ ถ้าตั้งปุ่มขวาเป็นยางลบ) ทำตามสมมาตร พื้นที่เลือก และช่วงเฟรม กดปุ่มอีกข้างขณะลากเพื่อยกเลิก,"Drag a closed shape; when you let go its inside is filled (the start and end are joined for you). Left = primary color, right = secondary color (or erase, if the right button is set to erase). It follows symmetry, the selection and the frame range. Press the other button while dragging to cancel."
 UiStrings.Preview_ScaleManual,กำหนดเอง,Manual
 UiStrings.Anim_PreviewScaleTip,"ขนาด: คลิกเพื่อสลับ พอดี → 1× → 2× → 4× คลิกขวาเพื่อดูรายการ บนตัวอย่าง ล้อเมาส์ = ซูม ลาก = เลื่อน (จะแสดงว่ากำหนดเอง เลือกพอดีหรือตัวคูณอีกครั้งจะกลับมาตรงกลาง)","Zoom: click to step through Fit → 1× → 2× → 4×, right-click for the list. Over the preview, wheel = zoom and drag = pan (shown as Manual; choosing Fit or a multiple again re-centers)."
 UiStrings.Anim_ExportInBetween,วาดระหว่างคีย์,"Draw between keys"
@@ -5347,6 +5436,18 @@ UiStrings.SkinSettings_SavePresetTitle,บันทึกพรีเซ็ต�
 UiStrings.SkinSettings_SkinTip,"ใช้ ""{1}"" กับ ""{0}"" · Ctrl/⌘+คลิก = เลือกสำหรับพรีเซ็ต · ลากเพื่อจัดลำดับ (ตัวแรก = ค่าเริ่มต้น) · คลิกขวา = เมนู","Apply ""{1}"" to ""{0}"" · Ctrl/⌘+click = pick for a preset · drag to reorder (first = default) · right-click = menu"
 UiStrings.SkinSettings_Title,การตั้งค่าสกิน,Skin settings
 UiStrings.SkinSettings_Unpick,ยกเลิกการเลือก,Unpick
+UiStrings.Smudge_Group,นิ้วป้าย,Smudge
+UiStrings.Smudge_Info,นิ้วป้ายทำงานตรงที่ลาก โดยใช้รูปทรงและขนาดจากการตั้งค่าแปรง ดันพิกเซลไม่สร้างสีใหม่ เหมาะกับการปรับรูปพิกเซลอาร์ต (คล้าย liquify) ส่วนผสมจะเกลี่ยสีให้กลืนกัน ทำตามสมมาตร พื้นที่เลือก และภาพนอกผืนผ้าใบ เนื่องจากผลขึ้นกับภาพจึงไม่ใช้กับเฟรมอื่น,"Smudge works where you drag, using the shape and size from the brush settings. Push pixels never makes colors that aren't already there, so it's good for reshaping pixel art (like liquify); Blend smears colors together. It follows symmetry, the selection and art outside the canvas. Because the result depends on the picture, it doesn't apply to other frames."
+UiStrings.Smudge_Mode,โหมด,Mode
+UiStrings.Smudge_ModeBlend,ผสม,Blend
+UiStrings.Smudge_ModePush,ดันพิกเซล,Push pixels
+UiStrings.Smudge_ModeTip,ดันพิกเซล: ย้ายพิกเซลใต้ปลายแปรงไปตามทิศที่ลากตามเดิม (ไม่มีสีใหม่) · ผสม: เกลี่ยสีที่ติดแปรงไป (เกิดสีกลาง),Push pixels: moves the pixels under the tip along the drag as they are (no new colors) · Blend: spreads the color picked up by the brush (makes in-between colors)
+UiStrings.Smudge_Strength,ความแรง,Strength
+UiStrings.Smudge_StrengthTip,สีที่ติดแปรงจะเกลี่ยแรงและไกลแค่ไหนเมื่อผสม (%),How strongly and far the picked-up color spreads when blending (%)
+UiStrings.Stabilizer_Group,ลดการสั่นของมือ,Stabilizer
+UiStrings.Stabilizer_Info,เส้นจะตามตัวชี้อย่างนุ่มนวลแทนการตามตรงๆ ช่วยลดมือสั่น เมื่อตัวชี้หยุดเส้นก็ยังตามไปถึง และเมื่อปล่อยจะวาดส่วนที่เหลือให้เส้นจบตรงที่ปล่อย ใช้ร่วมกันกับดินสอ แปรง ดินสอไล่ระดับสี ปากการูปทรง ยางลบ เพิ่ม/ลดความสว่าง ดิทเทอร์ แปรงเปลี่ยนสี และนิ้วป้าย,"The stroke trails the pointer smoothly instead of following it exactly, which evens out hand shake. When the pointer stops, the line still catches up to it, and when you let go the rest is drawn so the stroke ends where you released. Shared by Pencil, Brush, Gradient Pencil, Shape Pen, Eraser, Dodge/Burn, Dither, Replace Color Brush and Smudge."
+UiStrings.Stabilizer_Strength,ความแรง,Strength
+UiStrings.Stabilizer_Tip,0 = ปิด ยิ่งมากเส้นจะตามตัวชี้ช้าลงและเรียบขึ้น,0 = off. Higher values make the stroke follow the pointer more slowly and smoothly
 UiStrings.StarPrompt_Body,การกดดาวบน GitHub ช่วยให้คนมากขึ้นได้รู้จัก Chickxel และช่วยให้การพัฒนาดำเนินต่อไป,A star on GitHub helps more people find Chickxel and keeps development going.
 UiStrings.StarPrompt_Button,กดดาวบน GitHub,Star on GitHub
 UiStrings.StarPrompt_Heading,ชอบ Chickxel ไหม?,Enjoying Chickxel?
@@ -6522,6 +6623,8 @@ MainStrings.Tabs_TempTitle,ชื่อชั่วคราว…,Temporary tit
 MainStrings.Tabs_TempTitle_DialogTitle,ชื่อชั่วคราว,Temporary title
 MainStrings.Tabs_TempTitle_Prompt,แสดงบนแท็บจนกว่าคุณจะบันทึก และใช้เป็นชื่อไฟล์ที่แนะนำเมื่อบันทึกครั้งแรก (เว้นว่างไว้เพื่อล้าง),"Shown on the tab until you save, and suggested as the file name the first time you save (leave empty to clear)."
 MainStrings.Tabs_UnsavedTip,การเปลี่ยนแปลงที่ยังไม่บันทึก,Unsaved changes
+MainStrings.Tool_Brush_Hint,ระบายด้วยแปรงที่กำหนดเองที่เลือก · ขวา: สีรอง (หรือยางลบ) · Shift+คลิก: เส้นตรงจากจุดสุดท้าย · Alt+คลิก: ดูดสี,Paint with the chosen custom brush · Right: secondary color (or eraser) · Shift+click: line from last point · Alt+click: pick color
+MainStrings.Tool_Brush_Name,แปรง,Brush
 MainStrings.Tool_CurvePen_Hint,"จุด: คลิก = จุดมุม, ลาก = จุดโค้งเรียบ · วาดอิสระ: เส้นที่ลากจะถูกปรับให้เป็นเส้นโค้ง · ลากจุดและจุดจับเพื่อปรับ · Enter ยืนยัน, Esc ยกเลิก · Alt+คลิก: ดูดสี (บนจุดยึด: สลับจุดมุม)","Points: click = corner point, drag = smooth point · Freehand: a dragged stroke is fitted into a curve · drag points and handles to adjust · Enter confirms, Esc cancels · Alt+click: pick color (on an anchor: toggle corner)"
 MainStrings.Tool_CurvePen_Name,ปากกาเส้นโค้ง,Curve Pen
 MainStrings.Tool_Dither_Hint,"ระบายสีโดยผสมสีหลักและสีรองเป็นลวดลาย (ตารางหมากรุก, 25%, 75%)","Paints by mixing primary and secondary colors in a pattern (checker, 25%, 75%)"
@@ -6539,6 +6642,8 @@ MainStrings.Tool_GradientPencil_Hint,วาดเหมือนดินสอ�
 MainStrings.Tool_GradientPencil_Name,ดินสอไล่ระดับสี,Gradient Pencil
 MainStrings.Tool_Gradient_Hint,ลากเพื่อระบายจากจุดเริ่มต้นไปยังจุดสิ้นสุด (เฉพาะภายในส่วนที่เลือก หากมี) · Shift: ทีละ 45° · จุดสี การประมาณค่า และการดิเธอร์อยู่ในการตั้งค่าเครื่องมือ,"Drag to paint from start point to end point (only inside the selection, if any) · Shift: 45° steps · Color stops, interpolation, and dithering are in tool settings"
 MainStrings.Tool_Gradient_Name,ไล่ระดับสี,Gradient
+MainStrings.Tool_LassoFill_Hint,ลากรูปทรงเพื่อเติมสีด้านใน · ซ้าย: สีหลัก · ขวา: สีรอง (หรือยางลบ),Drag a shape to fill its inside · Left: primary color · Right: secondary color (or eraser)
+MainStrings.Tool_LassoFill_Name,เติมสีด้วยบ่วงบาศ,Lasso Fill
 MainStrings.Tool_Lasso_Hint,"ลากเพื่อวาดเส้นรอบ เมื่อปล่อยจะปิดเป็นส่วนที่เลือก ลากด้านในเพื่อย้าย · กดค้างขณะเริ่ม Shift: เพิ่ม, Alt: ลบออก, Shift+Alt: ส่วนที่ตัดกัน · Enter: วางลง","Drag to draw an outline; it closes into a selection on release. Drag inside to move · Hold when pressing Shift: add, Alt: subtract, Shift+Alt: intersect · Enter: drop"
 MainStrings.Tool_Lasso_Name,เลือกแบบบ่วงบาศ,Lasso select
 MainStrings.Tool_MagicWand_Hint,"เลือกพื้นที่ที่คล้ายกับสีที่คลิก (ค่าความคลาดเคลื่อน ต่อเนื่อง และการสุ่มตัวอย่างใช้การตั้งค่าเดียวกับเติมสี) · Shift: เพิ่ม, Alt: ลบออก, Shift+Alt: ส่วนที่ตัดกัน · ย้าย: V/ปุ่มลูกศร","Selects areas similar to the clicked color (tolerance, contiguous, and sampling use the same settings as Fill) · Shift: add, Alt: subtract, Shift+Alt: intersect · Move: V/arrow keys"
@@ -6560,6 +6665,8 @@ MainStrings.Tool_ShapePen_Hint,ประทับรูปทรงที่เ�
 MainStrings.Tool_ShapePen_Name,ปากการูปทรง,Shape Pen
 MainStrings.Tool_Shape_Hint,Shift: คงสัดส่วน · U: เส้นขอบ/เติมทึบ · เลือกรูปทรงในตัวเลือกเครื่องมือ,Shift: keep proportions · U: outline/filled · pick the shape in Tool options
 MainStrings.Tool_Shape_Name,รูปทรง,Shape
+MainStrings.Tool_Smudge_Hint,ดันพิกเซลตามทิศที่ลากหรือผสมสี (โหมดในการตั้งค่าเครื่องมือ) · ขนาดและรูปทรงจากการตั้งค่าแปรง,Push pixels along the drag or blend colors (mode in tool settings) · Size and shape from the brush settings
+MainStrings.Tool_Smudge_Name,นิ้วป้าย,Smudge
 MainStrings.Tool_Text_Hint,ลาก: กล่องข้อความ · คลิก: ข้อความบรรทัดเดียว · คลิกบนข้อความ: แก้ไข · Enter: บรรทัดใหม่ · Esc / Ctrl+Enter / คลิกด้านนอก: เสร็จสิ้น · ขนาด ตัวหนา ฟอนต์อยู่ในตัวเลือกเครื่องมือ,"Drag: text box · Click: one-line text · Click on text: edit it · Enter: new line · Esc / Ctrl+Enter / click outside: done · size, bold, fonts in Tool options"
 MainStrings.Tool_Text_Name,ข้อความ,Text
 MainStrings.Ui_035,ลากเส้นสีเขียวเพื่อกำหนดขอบที่ไม่ยืด (Unity Sprite Border) — สำหรับปุ่มและแผง UI,Drag the green lines to set borders that don't stretch (Unity Sprite Border) — for UI buttons and panels

@@ -2,6 +2,18 @@
 
 When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This English file is the original; write the same section in Korean in `CHANGELOG.ko.md` with the same heading (`## vX.Y.Z (date)`). Optional `CHANGELOG.<language>.md` files use the same headings. Inside a section, give each change a one-line summary subheading (`### Subheading`) followed directly by two to five short bullet points (`- Sentence`). The release notes and the app's update window read these version sections, preferring the selected UI language and falling back to English.
 
+## 미배포
+
+### Brush tool with custom brushes
+- A new **Brush** tool (in the Pencil slot) paints with brushes you set up: tip shape, size, spacing and texture (random spray dots or a fixed Bayer pattern), opacity and soft edge.
+- Brushes can taper at the start and end of a stroke, change size and opacity with pen pressure and size with speed, and jitter position, size, hue, saturation and brightness. Color can be the primary, the secondary, a random pick of the two, or change along the stroke.
+- Six starter brushes are included. Make, duplicate, rename, import and export brushes (`.chickxel-brush`), and share them with **Publish Online**; brushes from the website show up under a new Brushes filter in the Asset Manager.
+
+### Stabilizer, Lasso Fill and Smudge
+- **Stabilizer** (0–10) smooths strokes for the Pencil, Brush, Eraser and other drag tools; the line catches up when you stop and ends where you let go.
+- **Lasso Fill** (in the Fill slot) fills the inside of a shape you drag.
+- **Smudge** (in the Dodge/Burn slot) pushes pixels along the drag without making new colors, or blends colors with a set strength.
+
 ## v1.14.169 (2026-12-19)
 
 ### Shape points and handles in the animation graph
