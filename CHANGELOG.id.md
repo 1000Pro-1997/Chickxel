@@ -2,6 +2,25 @@
 
 File ini adalah terjemahan dari CHANGELOG.md (teks asli berbahasa Inggris) yang menggunakan judul versi yang sama.
 
+## v1.14.170 (2026-12-22)
+
+### Alat Kuas dengan kuas buatan sendiri
+- Alat **Kuas** baru (di slot Pensil) melukis dengan kuas yang Anda atur: bentuk ujung, ukuran, jarak, dan tekstur (titik semprot acak atau pola Bayer tetap), opasitas, dan tepi lembut.
+- Kuas bisa meruncing di awal dan akhir goresan, mengubah ukuran dan opasitas menurut tekanan pena serta ukuran menurut kecepatan, dan mengacak posisi, ukuran, rona, saturasi, serta kecerahan. Warna bisa warna utama, sekunder, salah satu secara acak, atau berganti di sepanjang goresan.
+- Tersedia enam kuas awal. **Kelola kuas…** membuka filter Kuas baru di Manajer Aset; di sana Anda membuat, menggandakan, mengganti nama, mengimpor, dan mengekspor kuas (`.chickxel-brush`) serta membagikannya dengan **Terbitkan Online**.
+- Toko aset di situs web kini punya tab Kuas dengan 26 kuas resmi (enam kuas awal ditambah pena tinta, spidol, kapur, arang, airbrush, dither, kuas tabur, dan lainnya), masing-masing dengan pratinjau goresan dan deskripsi singkat.
+
+![Goresan dengan enam kuas awal](https://1000pro-1997.github.io/Chickxel/assets/changelog/brushes.gif)
+
+### Penstabil, Isi Laso, dan Gosok
+- **Penstabil** (0–10) menghaluskan goresan Pensil, Kuas, Penghapus, dan alat seret lainnya; garis menyusul saat Anda berhenti dan berakhir di tempat Anda melepas.
+- **Isi Laso** (di slot Isi) mengisi bagian dalam bentuk yang Anda seret.
+- **Gosok** (di slot Terangkan/gelapkan) bekerja seperti di Photoshop: mengambil warna dan menyeretnya, makin jauh dengan kekuatan dan ukuran lebih besar, dan tekanan pena menurunkan kekuatan. **Dorong piksel** memindahkan piksel tanpa membuat warna baru, seperti liquify.
+
+![Menggosok melintasi empat garis warna](https://1000pro-1997.github.io/Chickxel/assets/changelog/smudge.gif)
+
+![Isi Laso dengan tombol kiri dan kanan](https://1000pro-1997.github.io/Chickxel/assets/changelog/lasso-fill.gif)
+
 ## v1.14.169 (2026-12-19)
 
 ### Titik bentuk dan pegangan di grafik animasi

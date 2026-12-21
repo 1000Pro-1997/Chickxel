@@ -2,6 +2,25 @@
 
 Bu dosya, CHANGELOG.md dosyasının (İngilizce asıl metin) aynı sürüm başlıklarını kullanan çevirisidir.
 
+## v1.14.170 (2026-12-22)
+
+### Özel fırçalarla Fırça aracı
+- Yeni **Fırça** aracı (Kalem yuvasında) ayarladığınız fırçalarla boyar: uç şekli, boyut, aralık ve doku (rastgele sprey noktaları ya da sabit Bayer deseni), opaklık ve yumuşak kenar.
+- Fırçalar çizginin başında ve sonunda incelebilir, kalem basıncıyla boyut ve opaklığı, hızla boyutu değiştirebilir; konum, boyut, ton, doygunluk ve parlaklığı oynatabilir. Renk ana renk, ikincil renk, ikisinden rastgele biri ya da çizgi boyunca değişen olabilir.
+- Altı başlangıç fırçası gelir. **Fırçaları yönet…** Varlık Yöneticisi'nin yeni Fırçalar süzgecini açar; orada fırça oluşturur, çoğaltır, yeniden adlandırır, içe ve dışa aktarır (`.chickxel-brush`) ve **Çevrimiçi yayınla** ile paylaşırsınız.
+- Web sitesinin varlık mağazasında 26 resmi fırçalı bir Fırçalar sekmesi var (altı başlangıç fırçası ile çizim kalemi, keçeli kalem, tebeşir, kömür kalem, hava fırçası, dither, saçma fırçaları ve daha fazlası); her birinde çizgi önizlemesi ve kısa açıklama bulunur.
+
+![Altı başlangıç fırçasıyla çizgiler](https://1000pro-1997.github.io/Chickxel/assets/changelog/brushes.gif)
+
+### Sabitleyici, Kement Dolgusu ve Parmak
+- **Sabitleyici** (0–10) Kalem, Fırça, Silgi ve diğer sürükleme araçlarının çizgilerini yumuşatır; durduğunuzda çizgi yetişir ve bıraktığınız yerde biter.
+- **Kement Dolgusu** (Dolgu yuvasında) sürüklediğiniz şeklin içini doldurur.
+- **Parmak** (Aydınlat/karart yuvasında) Photoshop'taki gibi çalışır: rengi alıp sürükler; güç ve boyut arttıkça daha uzağa taşır, kalem basıncı gücü düşürür. **Pikselleri it** yeni renk üretmeden pikselleri sıvılaştır gibi taşır.
+
+![Dört renk şerit üzerinde parmakla yayma](https://1000pro-1997.github.io/Chickxel/assets/changelog/smudge.gif)
+
+![Sol ve sağ tuşla Kement Dolgusu](https://1000pro-1997.github.io/Chickxel/assets/changelog/lasso-fill.gif)
+
 ## v1.14.169 (2026-12-19)
 
 ### Animasyon grafiğinde şekil noktaları ve tutamaçlar

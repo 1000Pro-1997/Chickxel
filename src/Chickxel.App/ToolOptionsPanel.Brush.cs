@@ -283,7 +283,7 @@ public sealed partial class ToolOptionsPanel
         _brushPreviewView.InvalidateVisual();
     }
 
-    private Window? Owner => Ui.WindowOf(this) as Window;
+    private Window? Owner => TopLevel.GetTopLevel(this) as Window;
 
     /// <summary>브러시·보정·문지르기 묶음 안 컨트롤의 가이드 자리(아니면 null).</summary>
     private HelpTarget? BrushHelpTarget(Control c)

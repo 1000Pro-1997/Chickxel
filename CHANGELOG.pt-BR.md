@@ -2,6 +2,25 @@
 
 Esta é uma tradução do CHANGELOG.md (original em inglês) com os mesmos títulos de versão.
 
+## v1.14.170 (2026-12-22)
+
+### Ferramenta Pincel com pincéis personalizados
+- A nova ferramenta **Pincel** (no espaço do Lápis) pinta com pincéis que você configura: formato da ponta, tamanho, espaçamento e textura (pontos de spray aleatórios ou um padrão Bayer fixo), opacidade e borda suave.
+- Os pincéis podem afinar no início e no fim do traço, mudar tamanho e opacidade com a pressão da caneta e tamanho com a velocidade, e variar posição, tamanho, matiz, saturação e brilho. A cor pode ser a primária, a secundária, uma das duas ao acaso ou mudar ao longo do traço.
+- Seis pincéis iniciais vêm incluídos. **Gerenciar pincéis…** abre o novo filtro Pincéis do Gerenciador de assets, onde você cria, duplica, renomeia, importa e exporta pincéis (`.chickxel-brush`) e os compartilha com **Publicar online**.
+- A loja de assets do site ganhou uma aba Pincéis com 26 pincéis oficiais (os seis iniciais mais caneta nanquim, marcador, giz, carvão, aerógrafo, pontilhados, pincéis de dispersão e outros), cada um com prévia do traço e uma descrição curta.
+
+![Traços com os seis pincéis iniciais](https://1000pro-1997.github.io/Chickxel/assets/changelog/brushes.gif)
+
+### Estabilizador, Preenchimento com laço e Esfumar
+- O **Estabilizador** (0–10) suaviza os traços do Lápis, do Pincel, da Borracha e de outras ferramentas de arrastar; a linha alcança quando você para e termina onde você solta.
+- **Preenchimento com laço** (no espaço de Preencher) preenche o interior da forma que você arrasta.
+- **Esfumar** (no espaço de Clarear/escurecer) funciona como no Photoshop: pega a cor e a arrasta; vai mais longe com mais intensidade e tamanho, e a pressão da caneta reduz a intensidade. **Empurrar pixels** move pixels sem criar cores novas, como liquefazer.
+
+![Esfumando sobre quatro faixas de cor](https://1000pro-1997.github.io/Chickxel/assets/changelog/smudge.gif)
+
+![Preenchimento com laço com os botões esquerdo e direito](https://1000pro-1997.github.io/Chickxel/assets/changelog/lasso-fill.gif)
+
 ## v1.14.169 (2026-12-19)
 
 ### Pontos de forma e alças no gráfico de animação
