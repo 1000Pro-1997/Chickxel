@@ -283,6 +283,9 @@ UiStrings.AiTree_MoveLayer_Result,"{tool}: ""{name}"" katmanı {descendants} alt
 UiStrings.AiTree_NoLayerNamed,"parent: ""{name}"" adlı katman yok — katman adlarını get_document ile kontrol edin","parent: no layer named ""{name}"" — check layer names with get_document"
 UiStrings.AiTree_TopLevel,en üst düzey (üst öğe yok),the top level (no parent)
 UiStrings.Ai_Asset_Saved,"""{name}"" ({id}) kişisel betik efekti olarak kaydedildi ve Efekt Oluşturucu'da açıldı. Kullanıcı onu o penceredeki Yükle ile çevrimiçi yayımlar.","Saved as personal script effect ""{name}"" ({id}) and opened it in the Effect Maker. The user publishes it online with Upload in that window."
+UiStrings.Assets_ContentsBrushes,Fırçalar: {0},Brushes: {0}
+UiStrings.Assets_FilterBrushes,Fırçalar,Brushes
+UiStrings.Assets_KindBrush,Fırça,Brush
 UiStrings.BetaName,{0} (beta),{0} (beta)
 UiStrings.Ai_Effect_Added,"{tool}: {effects}, katman {layer} ""{name}"" öğesine efekt {indices} olarak eklendi","{tool}: added {effects} to layer {layer} ""{name}"" as effect {indices}"
 UiStrings.Ai_Effect_Changed,"{tool}: katman {layer} ""{name}"" öğesinin efekt {effect} ({type}) değiştirildi","{tool}: changed effect {effect} ({type}) of layer {layer} ""{name}"""
@@ -528,6 +531,91 @@ UiStrings.Anim_FormatMp4,MP4 video,MP4 video
 UiStrings.Anim_FormatMp4Info,"MP4 ffmpeg ile oluşturulur (yolunu Tercihler'de belirleyin veya kurun). Saydam alanlar sahne arka planıyla (yoksa beyaz) doldurulur, küçük resimler piksel piksel büyütülür.","MP4 is made with ffmpeg (set its path in Preferences or install it). Transparent areas are filled with the scene background (white if none), and small pictures are enlarged pixel by pixel."
 UiStrings.Anim_FileExportFailed,Dışa aktarılamadı: {0},Couldn't export: {0}
 UiStrings.Anim_FileExportSkipped,Çizilecek bir şey olmadığı veya çok büyük olduğu için atlanan animasyonlar: {0},Skipped animations with nothing to draw or too large: {0}
+UiStrings.Brush_Color,Renk,Color
+UiStrings.Brush_ColorAlong,Çizgi boyunca değişir,Changes along the stroke
+UiStrings.Brush_ColorGroup,Renk ve opaklık,Color and opacity
+UiStrings.Brush_ColorPeriod,Değişim uzunluğu,Change length
+UiStrings.Brush_ColorPeriodTip,Bir renkten diğerine geçmek için çizgi uzunluğu (px),Stroke length (px) to go from one color to the other
+UiStrings.Brush_ColorPrimary,Birincil renk,Primary color
+UiStrings.Brush_ColorRandom,İkisinden rastgele,Random of the two
+UiStrings.Brush_ColorSecondary,İkincil renk,Secondary color
+UiStrings.Brush_ColorTip,Her damganın rengini nasıl seçtiği (sağ tuşla çizmek iki rengi değiştirir),How each stamp picks its color (drawing with the right button swaps the two colors)
+UiStrings.Brush_DefaultRound,Yuvarlak,Round
+UiStrings.Brush_DefaultScatter,Renk saçma,Color scatter
+UiStrings.Brush_DefaultSoft,Yumuşak,Soft
+UiStrings.Brush_DefaultSpray,Sprey,Spray
+UiStrings.Brush_DefaultTaper,İncelen kalem,Tapered pen
+UiStrings.Brush_DefaultTexture,Dokulu,Textured
+UiStrings.Brush_Delete,Sil,Delete
+UiStrings.Brush_DeleteConfirm,'{name}' fırçası silinsin mi?,Delete the brush '{name}'?
+UiStrings.Brush_DeleteTip,Fırçayı sil,Delete brush
+UiStrings.Brush_Density,Yoğunluk,Density
+UiStrings.Brush_DensityTip,Dokunun boyadığı uç piksellerinin oranı (%),Share of the tip's pixels the texture paints (%)
+UiStrings.Brush_DuplicateTip,Fırçayı çoğalt (alınan bir fırçayı da düzenlemek için fırçalarınıza kopyalar),Duplicate brush (also copies a received brush into your brushes so you can edit it)
+UiStrings.Brush_DynamicsGroup,Dinamik,Dynamics
+UiStrings.Brush_DynamicsInfo,"Baş ve son incelmesi: çizginin başında ve sonunda bu uzunluk boyunca uç en küçük boyuta kadar incelir (force fade). Son, bıraktığınızda çizgi uzunluğu bilinince yeniden boyanır. Basınç yalnızca kalem tabletlerinden okunur; fare her zaman tam basınç sayılır. Pozitif hız hızlı çizgileri kalınlaştırır, negatif inceltir.","Start and end taper: over this length at the start and end of a stroke the tip narrows down to the minimum size (force fade). The end is repainted when you let go, once the stroke length is known. Pressure is read from pen tablets only; a mouse always counts as full pressure. Speed above zero makes fast strokes thicker, below zero thinner."
+UiStrings.Brush_EndTaper,Son incelmesi,End taper
+UiStrings.Brush_EndTaperTip,Çizgi sonunda bu uzunlukta (px) incelir (0 = kapalı; bırakınca yeniden boyanır),The stroke narrows over this length in px at its end (0 = off; repainted when you let go)
+UiStrings.Brush_ExportFailed,Fırça dışa aktarılamadı: {error},Couldn't export the brush: {error}
+UiStrings.Brush_ExportTip,Fırçayı dosyaya aktar,Export the brush to a file
+UiStrings.Brush_Exported,Fırça dışa aktarıldı: {path},Exported the brush: {path}
+UiStrings.Brush_FileType,Chickxel fırçası,Chickxel brush
+UiStrings.Brush_Group,Fırça,Brush
+UiStrings.Brush_ImportFailed,Fırça dosyası olarak okunamadı: {names},Couldn't read as brush files: {names}
+UiStrings.Brush_ImportTip,Fırça dosyalarını içe aktar,Import brush files
+UiStrings.Brush_Imported,İçe aktarılan fırçalar: {names},Imported brushes: {names}
+UiStrings.Brush_Info,"Fırça, ucunu ayarlanan aralıkla çizgi boyunca damgalayarak boyar. Aşağıdaki kutular ucun şeklini, boyutunu ve dokusunu, baştaki ve sondaki incelmeyi (son, bıraktığınızda yeniden boyanır), kalem basıncı ve hıza göre boyut ve opaklığı, konum, boyut ve renk titremesini, renk kaynağını, opaklığı ve yumuşak kenarı ayarlar. Değişiklikler seçili fırçaya hemen kaydedilir. Tek çizgide üst üste gelmek koyulaştırmaz. Fırçaları Çevrimiçi yayınla ile paylaşın; web sitesinden gelen fırçayı düzenlemek için çoğaltın.","A brush paints by stamping its tip along the stroke at the set spacing. The boxes below set the tip shape, size and texture, tapering at the start and end (the end is repainted when you let go), size and opacity from pen pressure and speed, position, size and color jitter, and color source, opacity and soft edge. Changes are saved to the chosen brush right away. Overlapping within one stroke doesn't build up. Share brushes with Publish Online; duplicate a brush from the website to edit it."
+UiStrings.Brush_JitterBrightness,Parlaklık,Brightness
+UiStrings.Brush_JitterBrightnessTip,Her damganın parlaklığını rastgele bu kadar puana kadar değiştirir,Changes each stamp's brightness randomly by up to this many points
+UiStrings.Brush_JitterGroup,Titreme,Jitter
+UiStrings.Brush_JitterHue,Ton,Hue
+UiStrings.Brush_JitterHueTip,Her damganın tonunu rastgele bu kadar dereceye kadar kaydırır,Shifts each stamp's hue randomly by up to this many degrees
+UiStrings.Brush_JitterPosition,Konum,Position
+UiStrings.Brush_JitterPositionTip,Her damgayı rastgele bu kadar px'e kadar kaydırır,Moves each stamp randomly by up to this many px
+UiStrings.Brush_JitterSaturation,Doygunluk,Saturation
+UiStrings.Brush_JitterSaturationTip,Her damganın doygunluğunu rastgele bu kadar puana kadar değiştirir,Changes each stamp's saturation randomly by up to this many points
+UiStrings.Brush_JitterSize,Boyut,Size
+UiStrings.Brush_JitterSizeTip,Her damgayı rastgele bu %'ye kadar küçültür,Shrinks each stamp randomly by up to this %
+UiStrings.Brush_List,Fırça,Brush
+UiStrings.Brush_ListTip,"Boyanacak fırça (fırçalarınız, sonra web sitesinden veya dosyalardan gelenler)","Brush to paint with (your brushes, then brushes from the website or files)"
+UiStrings.Brush_NamePrompt,Fırça adı:,Brush name:
+UiStrings.Brush_NewName,Fırça {number},Brush {number}
+UiStrings.Brush_NewTip,Yeni fırça,New brush
+UiStrings.Brush_Opacity,Opaklık,Opacity
+UiStrings.Brush_OpacityTip,Çizgi opaklığı (%); tek çizgide üst üste gelmek koyulaştırmaz,Stroke opacity (%); overlapping within one stroke doesn't build up
+UiStrings.Brush_PressureOpacity,Basınç → opaklık,Pressure → opacity
+UiStrings.Brush_PressureOpacityTip,Kalem basıncının opaklığı ne kadar etkilediği (%),How much pen pressure affects opacity (%)
+UiStrings.Brush_PressureSize,Basınç → boyut,Pressure → size
+UiStrings.Brush_PressureSizeTip,Kalem basıncının boyutu ne kadar etkilediği (%; 100 = hafif dokunuş çok ince),How much pen pressure affects size (%; 100 = a light touch is very thin)
+UiStrings.Brush_PreviewTip,"Çizgi önizlemesi (hafif, sert, sonra hafif basınçlı dalgalı çizgi)",Stroke preview (a wavy stroke going from light to firm to light pressure)
+UiStrings.Brush_Publish,Çevrimiçi yayınla,Publish Online
+UiStrings.Brush_PublishTip,Seçili fırçayı web sitesinin varlık mağazasında paylaşın (giriş gerekir). Değişiklikten sonra yeniden yayınlamak yeni sürüm oluşturur.,Share the chosen brush on the website's asset store (sign-in needed). Publishing again after changes makes a new version.
+UiStrings.Brush_ReadOnlyNote,Alınan fırçalar düzenlenemez. Kendi fırçanız olarak düzenlemek için çoğaltın.,Received brushes can't be edited. Duplicate one to edit it as your own.
+UiStrings.Brush_RenameTip,Fırçayı yeniden adlandır,Rename brush
+UiStrings.Brush_RestoreNothing,Tüm varsayılan fırçalar zaten var.,All default brushes are already there.
+UiStrings.Brush_RestoreTip,Varsayılan fırçaları geri yükle (silinen varsayılanları geri ekler),Restore default brushes (adds back deleted default brushes)
+UiStrings.Brush_Restored,{count} varsayılan fırça geri eklendi.,Added back {count} default brushes.
+UiStrings.Brush_SaveFailed,Fırçalar kaydedilemedi: {error},Couldn't save brushes: {error}
+UiStrings.Brush_Shape,Şekil,Shape
+UiStrings.Brush_SizeTip,"Uç boyutu (px); incelme, basınç, hız ve titreme buna göre ölçeklenir","Tip size in px; tapering, pressure, speed and jitter scale from this"
+UiStrings.Brush_Softness,Yumuşak kenar,Soft edge
+UiStrings.Brush_SoftnessTip,"Ucun kenarına doğru solar (%; 0 = keskin, boyut 3 ve üstü)","Fades toward the tip's edge (%; 0 = crisp, size 3 and up)"
+UiStrings.Brush_Spacing,Aralık,Spacing
+UiStrings.Brush_SpacingTip,"Damgalar arası mesafe (px, 1 = kesintisiz çizgi)",Distance between stamps in px (1 = continuous line)
+UiStrings.Brush_SpeedSize,Hız → boyut,Speed → size
+UiStrings.Brush_SpeedSizeTip,"Hızlı çizgilerde boyut değişimi (%; pozitif = kalın, negatif = ince)","Size change for fast strokes (%; above zero = thicker, below zero = thinner)"
+UiStrings.Brush_StartTaper,Baş incelmesi,Start taper
+UiStrings.Brush_StartTaperTip,Çizgi ince başlar ve bu uzunlukta (px) genişler (0 = kapalı),The stroke starts thin and widens over this length in px (0 = off)
+UiStrings.Brush_TaperMin,En küçük boyut,Minimum size
+UiStrings.Brush_TaperMinTip,En ince uçtaki boyut (boyutun %'si),"Size at the thinnest end, as a % of the size"
+UiStrings.Brush_TaperOpacity,Opaklığı da soldur,Fade opacity too
+UiStrings.Brush_TaperOpacityTip,Çizginin inceldiği yerde opaklık da azalır,"Where the stroke tapers, its opacity fades too"
+UiStrings.Brush_Texture,Doku,Texture
+UiStrings.Brush_TextureNoise,Rastgele noktalar (sprey),Random dots (spray)
+UiStrings.Brush_TextureNone,Yok (dolu),None (solid)
+UiStrings.Brush_TextureOrdered,Sabit desen (Bayer),Fixed pattern (Bayer)
+UiStrings.Brush_TextureTip,"Ucun yalnızca yoğunluk kadar kısmını boyar. Rastgele noktalar her damgada değişir; sabit desen tuval piksellerine bağlıdır, üst üste boyamak aynı pikselleri boyar.","Paints only part of the tip, set by density. Random dots change with every stamp; the fixed pattern is locked to canvas pixels, so overlapping paints the same pixels."
+UiStrings.Brush_TipGroup,Uç,Tip
 UiStrings.FileBrowser_AnimationBadge,Animasyon dosyası — Animasyon sekmesinde açılır,Animation file — opens in the Animation tab
 UiStrings.Anim_EditInDraw,Çizimde düzenle,Edit in Draw
 UiStrings.Anim_FormatUnity,Unity (prefab ve animasyon klipleri),Unity (prefab and animation clips)
@@ -576,6 +664,7 @@ UiStrings.Anim_PreviewSceneFps,"0 (sahne FPS'i)","0 (scene FPS)"
 UiStrings.Anim_PreviewFpsTip,"Önizleme FPS'i (0 = sahne FPS'i). Önizleme her zaman oynar.","Preview FPS (0 = scene FPS). The preview always plays."
 UiStrings.Anim_PreviewDockTip,"Önizlemeyi sahnenin yanında, onu ikiye bölerek göster / denetçinin üstüne geri koy","Show the preview beside the stage, splitting it in half / put it back above the inspector"
 UiStrings.Anim_PreviewEmpty,"Gösterilecek bir şey yok","Nothing to show"
+UiStrings.LassoFill_Info,"Kapalı bir şekil sürükleyin; bıraktığınızda içi doldurulur (başlangıç ve bitiş kendiliğinden birleşir). Sol = birincil renk, sağ = ikincil renk (sağ tuş silgiye ayarlıysa siler). Simetriye, seçime ve kare aralığına uyar. Sürüklerken diğer tuşa basmak iptal eder.","Drag a closed shape; when you let go its inside is filled (the start and end are joined for you). Left = primary color, right = secondary color (or erase, if the right button is set to erase). It follows symmetry, the selection and the frame range. Press the other button while dragging to cancel."
 UiStrings.Preview_ScaleManual,Elle,Manual
 UiStrings.Anim_PreviewScaleTip,"Yakınlaştırma: tıklayınca Sığdır → 1× → 2× → 4× sırasıyla, sağ tık listeyi açar. Önizleme üzerinde tekerlek = yakınlaştır, sürükle = kaydır (Elle görünür; Sığdır veya bir katı yeniden seçmek ortalar).","Zoom: click to step through Fit → 1× → 2× → 4×, right-click for the list. Over the preview, wheel = zoom and drag = pan (shown as Manual; choosing Fit or a multiple again re-centers)."
 UiStrings.Anim_ExportInBetween,"Anahtarlar arasını çiz","Draw between keys"
@@ -5363,6 +5452,18 @@ UiStrings.SkinSettings_SavePresetTitle,Kaplama hazır ayarını kaydet,Save skin
 UiStrings.SkinSettings_SkinTip,"""{1}"" kaplamasını ""{0}"" katmanına uygula · Ctrl/⌘+tık = hazır ayar için seç · yeniden sıralamak için sürükleyin (ilk = varsayılan) · sağ tık = menü","Apply ""{1}"" to ""{0}"" · Ctrl/⌘+click = pick for a preset · drag to reorder (first = default) · right-click = menu"
 UiStrings.SkinSettings_Title,Kaplama ayarları,Skin settings
 UiStrings.SkinSettings_Unpick,Seçimi kaldır,Unpick
+UiStrings.Smudge_Group,Parmak,Smudge
+UiStrings.Smudge_Info,"Parmak, fırça ayarlarındaki şekil ve boyutla sürüklediğiniz yerde çalışır. Pikselleri it hiçbir zaman yeni renk üretmez, piksel sanatını yeniden şekillendirmek için iyidir (sıvılaştır gibi); Karıştır renkleri birbirine yayar. Simetriye, seçime ve tuval dışındaki çizime uyar. Sonuç resme bağlı olduğundan diğer karelere uygulanmaz.","Smudge works where you drag, using the shape and size from the brush settings. Push pixels never makes colors that aren't already there, so it's good for reshaping pixel art (like liquify); Blend smears colors together. It follows symmetry, the selection and art outside the canvas. Because the result depends on the picture, it doesn't apply to other frames."
+UiStrings.Smudge_Mode,Mod,Mode
+UiStrings.Smudge_ModeBlend,Karıştır,Blend
+UiStrings.Smudge_ModePush,Pikselleri it,Push pixels
+UiStrings.Smudge_ModeTip,Pikselleri it: ucun altındaki pikselleri olduğu gibi sürükleme yönünde taşır (yeni renk yok) · Karıştır: fırçanın aldığı rengi yayar (ara renkler oluşur),Push pixels: moves the pixels under the tip along the drag as they are (no new colors) · Blend: spreads the color picked up by the brush (makes in-between colors)
+UiStrings.Smudge_Strength,Güç,Strength
+UiStrings.Smudge_StrengthTip,Karıştırırken alınan rengin ne kadar güçlü ve uzağa yayılacağı (%),How strongly and far the picked-up color spreads when blending (%)
+UiStrings.Stabilizer_Group,Sabitleyici,Stabilizer
+UiStrings.Stabilizer_Info,"Çizgi imleci birebir değil yumuşakça takip eder, bu da el titremesini azaltır. İmleç durunca çizgi yine de ona yetişir; bıraktığınızda kalan kısım çizilir ve çizgi bıraktığınız yerde biter. Kalem, Fırça, Gradyan kalem, Şekil kalemi, Silgi, Açma/Yakma, Dither, Renk değiştirme fırçası ve Parmak ile ortaktır.","The stroke trails the pointer smoothly instead of following it exactly, which evens out hand shake. When the pointer stops, the line still catches up to it, and when you let go the rest is drawn so the stroke ends where you released. Shared by Pencil, Brush, Gradient Pencil, Shape Pen, Eraser, Dodge/Burn, Dither, Replace Color Brush and Smudge."
+UiStrings.Stabilizer_Strength,Güç,Strength
+UiStrings.Stabilizer_Tip,0 = kapalı. Yüksek değerler çizginin imleci daha yavaş ve pürüzsüz izlemesini sağlar,0 = off. Higher values make the stroke follow the pointer more slowly and smoothly
 UiStrings.StarPrompt_Body,"GitHub'da verilen bir yıldız, Chickxel'i daha fazla kişinin bulmasına yardım eder ve geliştirmenin sürmesini sağlar.",A star on GitHub helps more people find Chickxel and keeps development going.
 UiStrings.StarPrompt_Button,GitHub'da yıldız ver,Star on GitHub
 UiStrings.StarPrompt_Heading,Chickxel'i beğendiniz mi?,Enjoying Chickxel?
@@ -6538,6 +6639,8 @@ MainStrings.Tabs_TempTitle,Geçici başlık…,Temporary title…
 MainStrings.Tabs_TempTitle_DialogTitle,Geçici başlık,Temporary title
 MainStrings.Tabs_TempTitle_Prompt,Kaydedene kadar sekmede gösterilir ve ilk kayıtta dosya adı olarak önerilir (temizlemek için boş bırakın).,"Shown on the tab until you save, and suggested as the file name the first time you save (leave empty to clear)."
 MainStrings.Tabs_UnsavedTip,Kaydedilmemiş değişiklikler,Unsaved changes
+MainStrings.Tool_Brush_Hint,Seçili özel fırçayla boya · Sağ: ikincil renk (veya silgi) · Shift+tık: son noktadan çizgi · Alt+tık: renk al,Paint with the chosen custom brush · Right: secondary color (or eraser) · Shift+click: line from last point · Alt+click: pick color
+MainStrings.Tool_Brush_Name,Fırça,Brush
 MainStrings.Tool_CurvePen_Hint,"Noktalar: tık = köşe noktası, sürükleme = yumuşak nokta · Serbest el: sürüklenen çizgi bir eğriye oturtulur · ayarlamak için noktaları ve tutamaçları sürükleyin · Enter onaylar, Esc iptal eder · Alt+tık: renk al (bir bağlantı noktasında: köşeyi aç/kapat)","Points: click = corner point, drag = smooth point · Freehand: a dragged stroke is fitted into a curve · drag points and handles to adjust · Enter confirms, Esc cancels · Alt+click: pick color (on an anchor: toggle corner)"
 MainStrings.Tool_CurvePen_Name,Eğri Kalem,Curve Pen
 MainStrings.Tool_Dither_Hint,"Birincil ve ikincil renkleri bir desende karıştırarak boyar (dama, %25, %75)","Paints by mixing primary and secondary colors in a pattern (checker, 25%, 75%)"
@@ -6555,6 +6658,8 @@ MainStrings.Tool_GradientPencil_Hint,"Kalem gibi, bir gradyanın renkleriyle çi
 MainStrings.Tool_GradientPencil_Name,Gradyan Kalem,Gradient Pencil
 MainStrings.Tool_Gradient_Hint,"Başlangıç noktasından bitiş noktasına boyamak için sürükleyin (seçim varsa yalnızca içinde) · Shift: 45° adımlar · Renk durakları, ara değerleme ve dither araç ayarlarındadır","Drag to paint from start point to end point (only inside the selection, if any) · Shift: 45° steps · Color stops, interpolation, and dithering are in tool settings"
 MainStrings.Tool_Gradient_Name,Gradyan,Gradient
+MainStrings.Tool_LassoFill_Hint,İçini doldurmak için bir şekil sürükleyin · Sol: birincil renk · Sağ: ikincil renk (veya silgi),Drag a shape to fill its inside · Left: primary color · Right: secondary color (or eraser)
+MainStrings.Tool_LassoFill_Name,Kement Dolgusu,Lasso Fill
 MainStrings.Tool_Lasso_Hint,"Dış hat çizmek için sürükleyin; bırakınca seçime kapanır. Taşımak için içeride sürükleyin · Basarken basılı tutun Shift: ekle, Alt: çıkar, Shift+Alt: kesiştir · Enter: bırak","Drag to draw an outline; it closes into a selection on release. Drag inside to move · Hold when pressing Shift: add, Alt: subtract, Shift+Alt: intersect · Enter: drop"
 MainStrings.Tool_Lasso_Name,Kement seçim,Lasso select
 MainStrings.Tool_MagicWand_Hint,"Tıklanan renge benzer alanları seçer (tolerans, bitişik ve örnekleme Dolgu ile aynı ayarları kullanır) · Shift: ekle, Alt: çıkar, Shift+Alt: kesiştir · Taşı: V/ok tuşları","Selects areas similar to the clicked color (tolerance, contiguous, and sampling use the same settings as Fill) · Shift: add, Alt: subtract, Shift+Alt: intersect · Move: V/arrow keys"
@@ -6576,6 +6681,8 @@ MainStrings.Tool_ShapePen_Hint,"Seçilen şekli tıkladığınız yere damgalar 
 MainStrings.Tool_ShapePen_Name,Şekil Kalemi,Shape Pen
 MainStrings.Tool_Shape_Hint,Shift: oranları koru · U: dış çizgi/dolu · şekli Araç seçeneklerinde seçin,Shift: keep proportions · U: outline/filled · pick the shape in Tool options
 MainStrings.Tool_Shape_Name,Şekil,Shape
+MainStrings.Tool_Smudge_Hint,Pikselleri sürükleme yönünde it veya renkleri karıştır (mod araç ayarlarında) · Boyut ve şekil fırça ayarlarından,Push pixels along the drag or blend colors (mode in tool settings) · Size and shape from the brush settings
+MainStrings.Tool_Smudge_Name,Parmak,Smudge
 MainStrings.Tool_Text_Hint,"Sürükle: metin kutusu · Tık: tek satırlık metin · Metne tık: düzenle · Enter: yeni satır · Esc / Ctrl+Enter / dışarı tık: bitti · boyut, kalın, yazı tipleri Araç seçeneklerinde","Drag: text box · Click: one-line text · Click on text: edit it · Enter: new line · Esc / Ctrl+Enter / click outside: done · size, bold, fonts in Tool options"
 MainStrings.Tool_Text_Name,Metin,Text
 MainStrings.Ui_035,Gerilmeyen kenarlıkları ayarlamak için yeşil çizgileri sürükleyin (Unity Sprite Border) — UI düğmeleri ve panelleri için,Drag the green lines to set borders that don't stretch (Unity Sprite Border) — for UI buttons and panels

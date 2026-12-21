@@ -226,6 +226,13 @@ public sealed class AppSettings
     public double CurvePenCornerAngle { get; set; } = EditorContext.DefaultCurvePenCornerAngle;
     /// <summary>곡선 펜 픽셀 퍼펙트(L자 겹 칸 빼기, 기본 켬).</summary>
     public bool CurvePenPixelPerfect { get; set; } = true;
+    /// <summary>브러시 도구: 고른 브러시 id(null = 첫 브러시). 내 브러시 모음 자체는 Brushes/brushes.json.</summary>
+    public string? BrushPreset { get; set; }
+    /// <summary>손떨림 보정 세기(0 = 끔, 끌어 그리는 도구 공통).</summary>
+    public int Stabilizer { get; set; }
+    /// <summary>문지르기 방식과 섞어 문지르기 세기(%).</summary>
+    public SmudgeMode SmudgeMode { get; set; }
+    public int SmudgeStrength { get; set; } = Smudge.DefaultStrength;
     /// <summary>대칭 그리기 축을 피벗에 둔다(좌우·상하 대칭 켜기 자체는 저장하지 않음).</summary>
     public bool MirrorAtPivot { get; set; }
     public string PrimaryColor { get; set; } = "#000000";

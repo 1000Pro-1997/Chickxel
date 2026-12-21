@@ -328,7 +328,7 @@ public sealed partial class ToolOptionsPanel
         /// <summary>모양마다 한 번 만든 비트맵(모양 그림은 더한 뒤 바뀌지 않는다).</summary>
         private static readonly ConditionalWeakTable<PixelImage, WriteableBitmap> Bitmaps = new();
 
-        public PixelImage? Image { get; init; }
+        public PixelImage? Image { get; set; }
 
         public override void Render(DrawingContext g)
         {

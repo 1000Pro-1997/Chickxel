@@ -283,6 +283,9 @@ UiStrings.AiTree_MoveLayer_Result,"{tool}：已将图层“{name}”连同其 {d
 UiStrings.AiTree_NoLayerNamed,parent：没有名为“{name}”的图层——请用 get_document 检查图层名称,"parent: no layer named ""{name}"" — check layer names with get_document"
 UiStrings.AiTree_TopLevel,顶层（无父级）,the top level (no parent)
 UiStrings.Ai_Asset_Saved,已保存为个人脚本效果“{name}”（{id}），并在效果制作器中打开。用户可通过该窗口中的“上传”将其发布到网上。,"Saved as personal script effect ""{name}"" ({id}) and opened it in the Effect Maker. The user publishes it online with Upload in that window."
+UiStrings.Assets_ContentsBrushes,画笔：{0},Brushes: {0}
+UiStrings.Assets_FilterBrushes,画笔,Brushes
+UiStrings.Assets_KindBrush,画笔,Brush
 UiStrings.BetaName,{0}（测试版）,{0} (beta)
 UiStrings.Ai_Effect_Added,"{tool}：已将 {effects} 添加到图层 {layer} ""{name}""（效果编号 {indices}）","{tool}: added {effects} to layer {layer} ""{name}"" as effect {indices}"
 UiStrings.Ai_Effect_Changed,"{tool}：已更改图层 {layer} ""{name}"" 的效果 {effect}（{type}）","{tool}: changed effect {effect} ({type}) of layer {layer} ""{name}"""
@@ -528,6 +531,91 @@ UiStrings.Anim_FormatMp4,MP4 视频,MP4 video
 UiStrings.Anim_FormatMp4Info,MP4 由 ffmpeg 生成（请在偏好设置中指定路径或安装）。透明处用场景背景色（没有则为白色）填充，小图按像素放大。,"MP4 is made with ffmpeg (set its path in Preferences or install it). Transparent areas are filled with the scene background (white if none), and small pictures are enlarged pixel by pixel."
 UiStrings.Anim_FileExportFailed,无法导出：{0},Couldn't export: {0}
 UiStrings.Anim_FileExportSkipped,因无内容或过大而跳过的动画：{0},Skipped animations with nothing to draw or too large: {0}
+UiStrings.Brush_Color,颜色,Color
+UiStrings.Brush_ColorAlong,沿笔画变化,Changes along the stroke
+UiStrings.Brush_ColorGroup,颜色与不透明度,Color and opacity
+UiStrings.Brush_ColorPeriod,变化长度,Change length
+UiStrings.Brush_ColorPeriodTip,从一种颜色过渡到另一种颜色的笔画长度（像素）,Stroke length (px) to go from one color to the other
+UiStrings.Brush_ColorPrimary,主色,Primary color
+UiStrings.Brush_ColorRandom,两色随机,Random of the two
+UiStrings.Brush_ColorSecondary,辅助色,Secondary color
+UiStrings.Brush_ColorTip,每个印章选择颜色的方式（用右键绘制时两种颜色互换）,How each stamp picks its color (drawing with the right button swaps the two colors)
+UiStrings.Brush_DefaultRound,圆头,Round
+UiStrings.Brush_DefaultScatter,彩色散布,Color scatter
+UiStrings.Brush_DefaultSoft,柔边,Soft
+UiStrings.Brush_DefaultSpray,喷枪,Spray
+UiStrings.Brush_DefaultTaper,渐细笔,Tapered pen
+UiStrings.Brush_DefaultTexture,纹理,Textured
+UiStrings.Brush_Delete,删除,Delete
+UiStrings.Brush_DeleteConfirm,删除画笔“{name}”？,Delete the brush '{name}'?
+UiStrings.Brush_DeleteTip,删除画笔,Delete brush
+UiStrings.Brush_Density,密度,Density
+UiStrings.Brush_DensityTip,纹理绘制的笔尖像素比例（%）,Share of the tip's pixels the texture paints (%)
+UiStrings.Brush_DuplicateTip,复制画笔（也可把收到的画笔复制到你的画笔中再编辑）,Duplicate brush (also copies a received brush into your brushes so you can edit it)
+UiStrings.Brush_DynamicsGroup,动态,Dynamics
+UiStrings.Brush_DynamicsInfo,起笔/收笔渐细：在笔画开头和结尾的这段长度内，笔尖逐渐收窄到最小大小（力度渐隐）。收笔在松开、得知笔画长度后重新绘制。笔压只从数位板读取；鼠标始终视为满压力。速度为正时快速笔画更粗，为负时更细。,"Start and end taper: over this length at the start and end of a stroke the tip narrows down to the minimum size (force fade). The end is repainted when you let go, once the stroke length is known. Pressure is read from pen tablets only; a mouse always counts as full pressure. Speed above zero makes fast strokes thicker, below zero thinner."
+UiStrings.Brush_EndTaper,收笔渐细,End taper
+UiStrings.Brush_EndTaperTip,笔画结尾在这段长度（像素）内变细（0 = 关闭；松开时重新绘制）,The stroke narrows over this length in px at its end (0 = off; repainted when you let go)
+UiStrings.Brush_ExportFailed,无法导出画笔：{error},Couldn't export the brush: {error}
+UiStrings.Brush_ExportTip,将画笔导出为文件,Export the brush to a file
+UiStrings.Brush_Exported,已导出画笔：{path},Exported the brush: {path}
+UiStrings.Brush_FileType,Chickxel 画笔,Chickxel brush
+UiStrings.Brush_Group,画笔,Brush
+UiStrings.Brush_ImportFailed,无法作为画笔文件读取：{names},Couldn't read as brush files: {names}
+UiStrings.Brush_ImportTip,导入画笔文件,Import brush files
+UiStrings.Brush_Imported,已导入画笔：{names},Imported brushes: {names}
+UiStrings.Brush_Info,画笔沿笔画按设定间距盖印笔尖来绘制。下方的框设置笔尖形状、大小和纹理，起笔和收笔渐细（收笔在松开后重新绘制），按笔压和速度变化的大小与不透明度，位置、大小和颜色抖动，以及颜色来源、不透明度和柔边。更改会立即保存到所选画笔。同一笔画内重叠不会加深。用“在线发布”与他人分享画笔；来自网站的画笔需先复制再编辑。,"A brush paints by stamping its tip along the stroke at the set spacing. The boxes below set the tip shape, size and texture, tapering at the start and end (the end is repainted when you let go), size and opacity from pen pressure and speed, position, size and color jitter, and color source, opacity and soft edge. Changes are saved to the chosen brush right away. Overlapping within one stroke doesn't build up. Share brushes with Publish Online; duplicate a brush from the website to edit it."
+UiStrings.Brush_JitterBrightness,明度,Brightness
+UiStrings.Brush_JitterBrightnessTip,每个印章的明度随机改变最多这么多个百分点,Changes each stamp's brightness randomly by up to this many points
+UiStrings.Brush_JitterGroup,抖动,Jitter
+UiStrings.Brush_JitterHue,色相,Hue
+UiStrings.Brush_JitterHueTip,每个印章的色相随机偏移最多这么多度,Shifts each stamp's hue randomly by up to this many degrees
+UiStrings.Brush_JitterPosition,位置,Position
+UiStrings.Brush_JitterPositionTip,每个印章随机移动最多这么多像素,Moves each stamp randomly by up to this many px
+UiStrings.Brush_JitterSaturation,饱和度,Saturation
+UiStrings.Brush_JitterSaturationTip,每个印章的饱和度随机改变最多这么多个百分点,Changes each stamp's saturation randomly by up to this many points
+UiStrings.Brush_JitterSize,大小,Size
+UiStrings.Brush_JitterSizeTip,每个印章随机缩小最多这个百分比,Shrinks each stamp randomly by up to this %
+UiStrings.Brush_List,画笔,Brush
+UiStrings.Brush_ListTip,用于绘制的画笔（你的画笔，其后是来自网站或文件的画笔）,"Brush to paint with (your brushes, then brushes from the website or files)"
+UiStrings.Brush_NamePrompt,画笔名称：,Brush name:
+UiStrings.Brush_NewName,画笔 {number},Brush {number}
+UiStrings.Brush_NewTip,新建画笔,New brush
+UiStrings.Brush_Opacity,不透明度,Opacity
+UiStrings.Brush_OpacityTip,笔画不透明度（%）；同一笔画内重叠不会加深,Stroke opacity (%); overlapping within one stroke doesn't build up
+UiStrings.Brush_PressureOpacity,笔压 → 不透明度,Pressure → opacity
+UiStrings.Brush_PressureOpacityTip,笔压对不透明度的影响（%）,How much pen pressure affects opacity (%)
+UiStrings.Brush_PressureSize,笔压 → 大小,Pressure → size
+UiStrings.Brush_PressureSizeTip,笔压对大小的影响（%；100 = 轻按时非常细）,How much pen pressure affects size (%; 100 = a light touch is very thin)
+UiStrings.Brush_PreviewTip,笔画预览（笔压由轻到重再到轻的波浪笔画）,Stroke preview (a wavy stroke going from light to firm to light pressure)
+UiStrings.Brush_Publish,在线发布,Publish Online
+UiStrings.Brush_PublishTip,在网站的素材商店分享所选画笔（需要登录）。修改后再次发布会成为新版本。,Share the chosen brush on the website's asset store (sign-in needed). Publishing again after changes makes a new version.
+UiStrings.Brush_ReadOnlyNote,收到的画笔无法编辑。复制后即可作为你的画笔编辑。,Received brushes can't be edited. Duplicate one to edit it as your own.
+UiStrings.Brush_RenameTip,重命名画笔,Rename brush
+UiStrings.Brush_RestoreNothing,默认画笔都已存在。,All default brushes are already there.
+UiStrings.Brush_RestoreTip,恢复默认画笔（重新添加已删除的默认画笔）,Restore default brushes (adds back deleted default brushes)
+UiStrings.Brush_Restored,已重新添加 {count} 个默认画笔。,Added back {count} default brushes.
+UiStrings.Brush_SaveFailed,无法保存画笔：{error},Couldn't save brushes: {error}
+UiStrings.Brush_Shape,形状,Shape
+UiStrings.Brush_SizeTip,笔尖大小（像素）；渐细、笔压、速度和抖动都以此缩放,"Tip size in px; tapering, pressure, speed and jitter scale from this"
+UiStrings.Brush_Softness,柔边,Soft edge
+UiStrings.Brush_SoftnessTip,越靠近笔尖边缘越淡（%；0 = 清晰，大小 3 及以上）,"Fades toward the tip's edge (%; 0 = crisp, size 3 and up)"
+UiStrings.Brush_Spacing,间距,Spacing
+UiStrings.Brush_SpacingTip,印章之间的距离（像素，1 = 连续线条）,Distance between stamps in px (1 = continuous line)
+UiStrings.Brush_SpeedSize,速度 → 大小,Speed → size
+UiStrings.Brush_SpeedSizeTip,快速笔画时的大小变化（%；正 = 更粗，负 = 更细）,"Size change for fast strokes (%; above zero = thicker, below zero = thinner)"
+UiStrings.Brush_StartTaper,起笔渐细,Start taper
+UiStrings.Brush_StartTaperTip,笔画开头在这段长度（像素）内由细变粗（0 = 关闭）,The stroke starts thin and widens over this length in px (0 = off)
+UiStrings.Brush_TaperMin,最小大小,Minimum size
+UiStrings.Brush_TaperMinTip,最细端的大小（大小的百分比）,"Size at the thinnest end, as a % of the size"
+UiStrings.Brush_TaperOpacity,同时淡化不透明度,Fade opacity too
+UiStrings.Brush_TaperOpacityTip,笔画变细处不透明度也随之降低,"Where the stroke tapers, its opacity fades too"
+UiStrings.Brush_Texture,纹理,Texture
+UiStrings.Brush_TextureNoise,随机点（喷枪）,Random dots (spray)
+UiStrings.Brush_TextureNone,无（实心）,None (solid)
+UiStrings.Brush_TextureOrdered,固定图案（Bayer）,Fixed pattern (Bayer)
+UiStrings.Brush_TextureTip,按密度只绘制笔尖的一部分。随机点每次盖印都不同；固定图案锁定在画布像素上，重叠绘制仍是相同像素。,"Paints only part of the tip, set by density. Random dots change with every stamp; the fixed pattern is locked to canvas pixels, so overlapping paints the same pixels."
+UiStrings.Brush_TipGroup,笔尖,Tip
 UiStrings.FileBrowser_AnimationBadge,动画文件 — 在动画标签页中打开,Animation file — opens in the Animation tab
 UiStrings.Anim_EditInDraw,在绘图中编辑,Edit in Draw
 UiStrings.Anim_FormatUnity,Unity（预制体和动画剪辑）,Unity (prefab and animation clips)
@@ -576,6 +664,7 @@ UiStrings.Anim_PreviewSceneFps,"0（场景 FPS）","0 (scene FPS)"
 UiStrings.Anim_PreviewFpsTip,"预览 FPS（0 = 场景 FPS）。预览始终播放。","Preview FPS (0 = scene FPS). The preview always plays."
 UiStrings.Anim_PreviewDockTip,"在舞台旁边分成两半显示预览 / 放回检查器上方","Show the preview beside the stage, splitting it in half / put it back above the inspector"
 UiStrings.Anim_PreviewEmpty,没有可显示的图,"Nothing to show"
+UiStrings.LassoFill_Info,拖出一个闭合形状，松开时填充其内部（起点和终点会自动连接）。左键 = 主色，右键 = 辅助色（若右键设为橡皮擦则擦除）。遵循对称、选区和应用帧范围。拖动时按另一个键可取消。,"Drag a closed shape; when you let go its inside is filled (the start and end are joined for you). Left = primary color, right = secondary color (or erase, if the right button is set to erase). It follows symmetry, the selection and the frame range. Press the other button while dragging to cancel."
 UiStrings.Preview_ScaleManual,手动,Manual
 UiStrings.Anim_PreviewScaleTip,"缩放：点击依次切换 适合 → 1× → 2× → 4×，右键打开列表。在预览上滚轮 = 缩放，拖动 = 平移（显示为手动；重新选择适合或倍数会回到中心）。","Zoom: click to step through Fit → 1× → 2× → 4×, right-click for the list. Over the preview, wheel = zoom and drag = pan (shown as Manual; choosing Fit or a multiple again re-centers)."
 UiStrings.Anim_ExportInBetween,在关键帧之间补帧,"Draw between keys"
@@ -5385,6 +5474,18 @@ UiStrings.SkinSettings_SavePresetTitle,保存皮肤预设,Save skin preset
 UiStrings.SkinSettings_SkinTip,将“{1}”应用到“{0}” · Ctrl/⌘+单击 = 选入预设 · 拖动可调整顺序（第一个 = 默认） · 右键 = 菜单,"Apply ""{1}"" to ""{0}"" · Ctrl/⌘+click = pick for a preset · drag to reorder (first = default) · right-click = menu"
 UiStrings.SkinSettings_Title,皮肤设置,Skin settings
 UiStrings.SkinSettings_Unpick,取消选择,Unpick
+UiStrings.Smudge_Group,涂抹,Smudge
+UiStrings.Smudge_Info,涂抹使用画笔设置的形状和大小作用于拖动处。推动像素不会产生新颜色，适合调整像素画的形状（类似液化）；混合会让颜色晕开。遵循对称、选区和画布外的图像。由于结果取决于画面，不会应用到其他帧。,"Smudge works where you drag, using the shape and size from the brush settings. Push pixels never makes colors that aren't already there, so it's good for reshaping pixel art (like liquify); Blend smears colors together. It follows symmetry, the selection and art outside the canvas. Because the result depends on the picture, it doesn't apply to other frames."
+UiStrings.Smudge_Mode,方式,Mode
+UiStrings.Smudge_ModeBlend,混合,Blend
+UiStrings.Smudge_ModePush,推动像素,Push pixels
+UiStrings.Smudge_ModeTip,推动像素：把笔尖下的像素原样沿拖动方向移动（不产生新颜色） · 混合：推开画笔沾到的颜色（产生中间色）,Push pixels: moves the pixels under the tip along the drag as they are (no new colors) · Blend: spreads the color picked up by the brush (makes in-between colors)
+UiStrings.Smudge_Strength,强度,Strength
+UiStrings.Smudge_StrengthTip,混合时画笔沾到的颜色推开的浓度和距离（%）,How strongly and far the picked-up color spreads when blending (%)
+UiStrings.Stabilizer_Group,防抖,Stabilizer
+UiStrings.Stabilizer_Info,笔画平滑地追随指针而非完全贴合，从而减轻手抖。指针停下时线条仍会追上；松开时会补画剩余部分，使笔画结束在松开的位置。铅笔、画笔、渐变铅笔、形状笔、橡皮擦、减淡/加深、抖动、替换颜色画笔和涂抹共用此设置。,"The stroke trails the pointer smoothly instead of following it exactly, which evens out hand shake. When the pointer stops, the line still catches up to it, and when you let go the rest is drawn so the stroke ends where you released. Shared by Pencil, Brush, Gradient Pencil, Shape Pen, Eraser, Dodge/Burn, Dither, Replace Color Brush and Smudge."
+UiStrings.Stabilizer_Strength,强度,Strength
+UiStrings.Stabilizer_Tip,0 = 关闭。数值越大，笔画跟随指针越慢越平滑,0 = off. Higher values make the stroke follow the pointer more slowly and smoothly
 UiStrings.StarPrompt_Body,在 GitHub 上点个 Star，能让更多人发现 Chickxel，也能支持开发持续进行。,A star on GitHub helps more people find Chickxel and keeps development going.
 UiStrings.StarPrompt_Button,在 GitHub 上点 Star,Star on GitHub
 UiStrings.StarPrompt_Heading,喜欢 Chickxel 吗？,Enjoying Chickxel?
@@ -6538,6 +6639,8 @@ MainStrings.Tabs_TempTitle,临时标题…,Temporary title…
 MainStrings.Tabs_TempTitle_DialogTitle,临时标题,Temporary title
 MainStrings.Tabs_TempTitle_Prompt,保存前显示在标签页上，首次保存时作为建议文件名（留空则清除）。,"Shown on the tab until you save, and suggested as the file name the first time you save (leave empty to clear)."
 MainStrings.Tabs_UnsavedTip,有未保存的更改,Unsaved changes
+MainStrings.Tool_Brush_Hint,用所选自定义画笔绘制 · 右键：辅助色（或橡皮擦） · Shift+单击：从上一点画直线 · Alt+单击：吸取颜色,Paint with the chosen custom brush · Right: secondary color (or eraser) · Shift+click: line from last point · Alt+click: pick color
+MainStrings.Tool_Brush_Name,画笔,Brush
 MainStrings.Tool_CurvePen_Hint,点选：单击 = 角点，拖动 = 平滑点 · 手绘：拖出的笔画拟合为曲线 · 拖动点和手柄进行调整 · Enter 确认，Esc 取消 · Alt+单击：吸取颜色（在锚点上：切换角点）,"Points: click = corner point, drag = smooth point · Freehand: a dragged stroke is fitted into a curve · drag points and handles to adjust · Enter confirms, Esc cancels · Alt+click: pick color (on an anchor: toggle corner)"
 MainStrings.Tool_CurvePen_Name,曲线笔,Curve Pen
 MainStrings.Tool_Dither_Hint,按图案（棋盘格、25%、75%）混合主色和副色进行绘制,"Paints by mixing primary and secondary colors in a pattern (checker, 25%, 75%)"
@@ -6555,6 +6658,8 @@ MainStrings.Tool_GradientPencil_Hint,像铅笔一样绘制，颜色取自渐变�
 MainStrings.Tool_GradientPencil_Name,渐变铅笔,Gradient Pencil
 MainStrings.Tool_Gradient_Hint,拖动以从起点向终点绘制（有选区时仅在选区内） · Shift：45° 步进 · 色标、插值和抖动在工具设置中,"Drag to paint from start point to end point (only inside the selection, if any) · Shift: 45° steps · Color stops, interpolation, and dithering are in tool settings"
 MainStrings.Tool_Gradient_Name,渐变,Gradient
+MainStrings.Tool_LassoFill_Hint,拖出形状以填充其内部 · 左键：主色 · 右键：辅助色（或橡皮擦）,Drag a shape to fill its inside · Left: primary color · Right: secondary color (or eraser)
+MainStrings.Tool_LassoFill_Name,套索填充,Lasso Fill
 MainStrings.Tool_Lasso_Hint,拖动绘制轮廓，松开时闭合为选区。在内部拖动以移动 · 按下时按住 Shift：添加，Alt：减去，Shift+Alt：交集 · Enter：放下,"Drag to draw an outline; it closes into a selection on release. Drag inside to move · Hold when pressing Shift: add, Alt: subtract, Shift+Alt: intersect · Enter: drop"
 MainStrings.Tool_Lasso_Name,套索选择,Lasso select
 MainStrings.Tool_MagicWand_Hint,选择与所点击颜色相似的区域（容差、连续和取样与填充使用相同设置） · Shift：添加，Alt：减去，Shift+Alt：交集 · 移动：V/方向键,"Selects areas similar to the clicked color (tolerance, contiguous, and sampling use the same settings as Fill) · Shift: add, Alt: subtract, Shift+Alt: intersect · Move: V/arrow keys"
@@ -6576,6 +6681,8 @@ MainStrings.Tool_ShapePen_Hint,在点击处盖印所选形状（拖动时按间�
 MainStrings.Tool_ShapePen_Name,形状笔,Shape Pen
 MainStrings.Tool_Shape_Hint,Shift：保持比例 · U：轮廓/填充 · 在工具设置中选择形状,Shift: keep proportions · U: outline/filled · pick the shape in Tool options
 MainStrings.Tool_Shape_Name,形状,Shape
+MainStrings.Tool_Smudge_Hint,沿拖动方向推动像素或混合颜色（方式在工具设置中） · 大小和形状取自画笔设置,Push pixels along the drag or blend colors (mode in tool settings) · Size and shape from the brush settings
+MainStrings.Tool_Smudge_Name,涂抹,Smudge
 MainStrings.Tool_Text_Hint,拖动：文本框 · 点击：单行文字 · 点击文字：编辑 · Enter：换行 · Esc / Ctrl+Enter / 点击外部：完成 · 字号、粗体、字体在工具设置中,"Drag: text box · Click: one-line text · Click on text: edit it · Enter: new line · Esc / Ctrl+Enter / click outside: done · size, bold, fonts in Tool options"
 MainStrings.Tool_Text_Name,文字,Text
 MainStrings.Ui_035,拖动绿线设置不拉伸的边框（Unity Sprite Border）— 用于 UI 按钮和面板,Drag the green lines to set borders that don't stretch (Unity Sprite Border) — for UI buttons and panels

@@ -283,6 +283,9 @@ UiStrings.AiTree_MoveLayer_Result,"{tool}: Ebene ""{name}"" samt Unterebenen (An
 UiStrings.AiTree_NoLayerNamed,"parent: Keine Ebene namens ""{name}"" – prüfe die Ebenennamen mit get_document","parent: no layer named ""{name}"" — check layer names with get_document"
 UiStrings.AiTree_TopLevel,der obersten Ebene (kein Elternelement),the top level (no parent)
 UiStrings.Ai_Asset_Saved,"Als persönlicher Skript-Effekt ""{name}"" ({id}) gespeichert und im Effect Maker geöffnet. Der Benutzer veröffentlicht ihn online über „Hochladen“ in diesem Fenster.","Saved as personal script effect ""{name}"" ({id}) and opened it in the Effect Maker. The user publishes it online with Upload in that window."
+UiStrings.Assets_ContentsBrushes,Pinsel: {0},Brushes: {0}
+UiStrings.Assets_FilterBrushes,Pinsel,Brushes
+UiStrings.Assets_KindBrush,Pinsel,Brush
 UiStrings.BetaName,{0} (Beta),{0} (beta)
 UiStrings.Ai_Effect_Added,{tool}: {effects} zu Ebene {layer} „{name}“ als Effekt {indices} hinzugefügt,"{tool}: added {effects} to layer {layer} ""{name}"" as effect {indices}"
 UiStrings.Ai_Effect_Changed,{tool}: Effekt {effect} ({type}) von Ebene {layer} „{name}“ geändert,"{tool}: changed effect {effect} ({type}) of layer {layer} ""{name}"""
@@ -532,6 +535,91 @@ UiStrings.Anim_FormatMp4,MP4-Video,MP4 video
 UiStrings.Anim_FormatMp4Info,"MP4 wird mit ffmpeg erstellt (Pfad in den Einstellungen festlegen oder installieren). Transparente Bereiche werden mit dem Szenenhintergrund gefüllt (sonst Weiß), kleine Bilder werden pixelgenau vergrößert.","MP4 is made with ffmpeg (set its path in Preferences or install it). Transparent areas are filled with the scene background (white if none), and small pictures are enlarged pixel by pixel."
 UiStrings.Anim_FileExportFailed,Export fehlgeschlagen: {0},Couldn't export: {0}
 UiStrings.Anim_FileExportSkipped,Übersprungene Animationen (nichts zu zeichnen oder zu groß): {0},Skipped animations with nothing to draw or too large: {0}
+UiStrings.Brush_Color,Farbe,Color
+UiStrings.Brush_ColorAlong,Wechselt entlang des Strichs,Changes along the stroke
+UiStrings.Brush_ColorGroup,Farbe und Deckkraft,Color and opacity
+UiStrings.Brush_ColorPeriod,Wechsellänge,Change length
+UiStrings.Brush_ColorPeriodTip,Strichlänge (px) von einer Farbe zur anderen,Stroke length (px) to go from one color to the other
+UiStrings.Brush_ColorPrimary,Hauptfarbe,Primary color
+UiStrings.Brush_ColorRandom,Zufällig aus beiden,Random of the two
+UiStrings.Brush_ColorSecondary,Zweitfarbe,Secondary color
+UiStrings.Brush_ColorTip,Wie jeder Stempel seine Farbe wählt (mit rechter Taste werden beide Farben getauscht),How each stamp picks its color (drawing with the right button swaps the two colors)
+UiStrings.Brush_DefaultRound,Rund,Round
+UiStrings.Brush_DefaultScatter,Farbstreuung,Color scatter
+UiStrings.Brush_DefaultSoft,Weich,Soft
+UiStrings.Brush_DefaultSpray,Sprühdose,Spray
+UiStrings.Brush_DefaultTaper,Spitz zulaufender Stift,Tapered pen
+UiStrings.Brush_DefaultTexture,Strukturiert,Textured
+UiStrings.Brush_Delete,Löschen,Delete
+UiStrings.Brush_DeleteConfirm,Pinsel „{name}“ löschen?,Delete the brush '{name}'?
+UiStrings.Brush_DeleteTip,Pinsel löschen,Delete brush
+UiStrings.Brush_Density,Dichte,Density
+UiStrings.Brush_DensityTip,"Anteil der Spitzenpixel, den die Struktur malt (%)",Share of the tip's pixels the texture paints (%)
+UiStrings.Brush_DuplicateTip,"Pinsel duplizieren (kopiert auch einen erhaltenen Pinsel zu Ihren Pinseln, damit Sie ihn bearbeiten können)",Duplicate brush (also copies a received brush into your brushes so you can edit it)
+UiStrings.Brush_DynamicsGroup,Dynamik,Dynamics
+UiStrings.Brush_DynamicsInfo,"Ausdünnen am Anfang und Ende: Auf dieser Länge am Strichanfang und -ende wird die Spitze bis zur Mindestgröße schmaler (Force Fade). Das Ende wird beim Loslassen neu gemalt, sobald die Strichlänge bekannt ist. Druck wird nur von Stifttabletts gelesen; eine Maus gilt immer als voller Druck. Tempo über null macht schnelle Striche dicker, unter null dünner.","Start and end taper: over this length at the start and end of a stroke the tip narrows down to the minimum size (force fade). The end is repainted when you let go, once the stroke length is known. Pressure is read from pen tablets only; a mouse always counts as full pressure. Speed above zero makes fast strokes thicker, below zero thinner."
+UiStrings.Brush_EndTaper,Ende ausdünnen,End taper
+UiStrings.Brush_EndTaperTip,Der Strich wird auf dieser Länge in px am Ende schmaler (0 = aus; beim Loslassen neu gemalt),The stroke narrows over this length in px at its end (0 = off; repainted when you let go)
+UiStrings.Brush_ExportFailed,Pinsel konnte nicht exportiert werden: {error},Couldn't export the brush: {error}
+UiStrings.Brush_ExportTip,Pinsel als Datei exportieren,Export the brush to a file
+UiStrings.Brush_Exported,Pinsel exportiert: {path},Exported the brush: {path}
+UiStrings.Brush_FileType,Chickxel-Pinsel,Chickxel brush
+UiStrings.Brush_Group,Pinsel,Brush
+UiStrings.Brush_ImportFailed,Nicht als Pinseldateien lesbar: {names},Couldn't read as brush files: {names}
+UiStrings.Brush_ImportTip,Pinseldateien importieren,Import brush files
+UiStrings.Brush_Imported,Pinsel importiert: {names},Imported brushes: {names}
+UiStrings.Brush_Info,"Ein Pinsel malt, indem er seine Spitze im eingestellten Abstand entlang des Strichs stempelt. Unten legen Sie Form, Größe und Struktur der Spitze fest, das Ausdünnen am Anfang und Ende (das Ende wird beim Loslassen neu gemalt), Größe und Deckkraft nach Stiftdruck und Tempo, Streuung von Position, Größe und Farbe sowie Farbquelle, Deckkraft und weiche Kante. Änderungen werden sofort im gewählten Pinsel gespeichert. Überlappungen in einem Strich werden nicht dunkler. Mit Online veröffentlichen teilen Sie Pinsel; Pinsel von der Website duplizieren Sie zum Bearbeiten.","A brush paints by stamping its tip along the stroke at the set spacing. The boxes below set the tip shape, size and texture, tapering at the start and end (the end is repainted when you let go), size and opacity from pen pressure and speed, position, size and color jitter, and color source, opacity and soft edge. Changes are saved to the chosen brush right away. Overlapping within one stroke doesn't build up. Share brushes with Publish Online; duplicate a brush from the website to edit it."
+UiStrings.Brush_JitterBrightness,Helligkeit,Brightness
+UiStrings.Brush_JitterBrightnessTip,Ändert die Helligkeit jedes Stempels zufällig um bis zu so viele Punkte,Changes each stamp's brightness randomly by up to this many points
+UiStrings.Brush_JitterGroup,Streuung,Jitter
+UiStrings.Brush_JitterHue,Farbton,Hue
+UiStrings.Brush_JitterHueTip,Verschiebt den Farbton jedes Stempels zufällig um bis zu so viele Grad,Shifts each stamp's hue randomly by up to this many degrees
+UiStrings.Brush_JitterPosition,Position,Position
+UiStrings.Brush_JitterPositionTip,Verschiebt jeden Stempel zufällig um bis zu so viele px,Moves each stamp randomly by up to this many px
+UiStrings.Brush_JitterSaturation,Sättigung,Saturation
+UiStrings.Brush_JitterSaturationTip,Ändert die Sättigung jedes Stempels zufällig um bis zu so viele Punkte,Changes each stamp's saturation randomly by up to this many points
+UiStrings.Brush_JitterSize,Größe,Size
+UiStrings.Brush_JitterSizeTip,Verkleinert jeden Stempel zufällig um bis zu so viel %,Shrinks each stamp randomly by up to this %
+UiStrings.Brush_List,Pinsel,Brush
+UiStrings.Brush_ListTip,"Pinsel zum Malen (eigene Pinsel, dann Pinsel von der Website oder aus Dateien)","Brush to paint with (your brushes, then brushes from the website or files)"
+UiStrings.Brush_NamePrompt,Pinselname:,Brush name:
+UiStrings.Brush_NewName,Pinsel {number},Brush {number}
+UiStrings.Brush_NewTip,Neuer Pinsel,New brush
+UiStrings.Brush_Opacity,Deckkraft,Opacity
+UiStrings.Brush_OpacityTip,Deckkraft des Strichs (%); Überlappen in einem Strich wird nicht dunkler,Stroke opacity (%); overlapping within one stroke doesn't build up
+UiStrings.Brush_PressureOpacity,Druck → Deckkraft,Pressure → opacity
+UiStrings.Brush_PressureOpacityTip,Wie stark der Stiftdruck die Deckkraft beeinflusst (%),How much pen pressure affects opacity (%)
+UiStrings.Brush_PressureSize,Druck → Größe,Pressure → size
+UiStrings.Brush_PressureSizeTip,Wie stark der Stiftdruck die Größe beeinflusst (%; 100 = leichter Druck ist sehr dünn),How much pen pressure affects size (%; 100 = a light touch is very thin)
+UiStrings.Brush_PreviewTip,"Strichvorschau (Wellenstrich mit leichtem, festem, dann leichtem Druck)",Stroke preview (a wavy stroke going from light to firm to light pressure)
+UiStrings.Brush_Publish,Online veröffentlichen,Publish Online
+UiStrings.Brush_PublishTip,Den gewählten Pinsel im Asset-Store der Website teilen (Anmeldung nötig). Erneutes Veröffentlichen nach Änderungen erstellt eine neue Version.,Share the chosen brush on the website's asset store (sign-in needed). Publishing again after changes makes a new version.
+UiStrings.Brush_ReadOnlyNote,"Erhaltene Pinsel lassen sich nicht bearbeiten. Duplizieren Sie einen, um ihn als eigenen zu bearbeiten.",Received brushes can't be edited. Duplicate one to edit it as your own.
+UiStrings.Brush_RenameTip,Pinsel umbenennen,Rename brush
+UiStrings.Brush_RestoreNothing,Alle Standardpinsel sind bereits vorhanden.,All default brushes are already there.
+UiStrings.Brush_RestoreTip,Standardpinsel wiederherstellen (fügt gelöschte Standardpinsel wieder hinzu),Restore default brushes (adds back deleted default brushes)
+UiStrings.Brush_Restored,{count} Standardpinsel wieder hinzugefügt.,Added back {count} default brushes.
+UiStrings.Brush_SaveFailed,Pinsel konnten nicht gespeichert werden: {error},Couldn't save brushes: {error}
+UiStrings.Brush_Shape,Form,Shape
+UiStrings.Brush_SizeTip,"Spitzengröße in px; Ausdünnen, Druck, Tempo und Streuung skalieren davon","Tip size in px; tapering, pressure, speed and jitter scale from this"
+UiStrings.Brush_Softness,Weiche Kante,Soft edge
+UiStrings.Brush_SoftnessTip,"Zur Kante der Spitze hin blasser (%; 0 = scharf, ab Größe 3)","Fades toward the tip's edge (%; 0 = crisp, size 3 and up)"
+UiStrings.Brush_Spacing,Abstand,Spacing
+UiStrings.Brush_SpacingTip,Abstand zwischen Stempeln in px (1 = durchgehende Linie),Distance between stamps in px (1 = continuous line)
+UiStrings.Brush_SpeedSize,Tempo → Größe,Speed → size
+UiStrings.Brush_SpeedSizeTip,"Größenänderung bei schnellen Strichen (%; über null = dicker, unter null = dünner)","Size change for fast strokes (%; above zero = thicker, below zero = thinner)"
+UiStrings.Brush_StartTaper,Anfang ausdünnen,Start taper
+UiStrings.Brush_StartTaperTip,Der Strich beginnt dünn und wird auf dieser Länge in px breiter (0 = aus),The stroke starts thin and widens over this length in px (0 = off)
+UiStrings.Brush_TaperMin,Mindestgröße,Minimum size
+UiStrings.Brush_TaperMinTip,Größe am dünnsten Ende in % der Größe,"Size at the thinnest end, as a % of the size"
+UiStrings.Brush_TaperOpacity,Auch Deckkraft ausblenden,Fade opacity too
+UiStrings.Brush_TaperOpacityTip,"Wo der Strich dünner wird, nimmt auch die Deckkraft ab","Where the stroke tapers, its opacity fades too"
+UiStrings.Brush_Texture,Struktur,Texture
+UiStrings.Brush_TextureNoise,Zufällige Punkte (Sprühen),Random dots (spray)
+UiStrings.Brush_TextureNone,Keine (voll),None (solid)
+UiStrings.Brush_TextureOrdered,Festes Muster (Bayer),Fixed pattern (Bayer)
+UiStrings.Brush_TextureTip,"Malt nur einen Teil der Spitze, je nach Dichte. Zufällige Punkte ändern sich mit jedem Stempel; das feste Muster ist an Leinwandpixel gebunden, Überlappen trifft dieselben Pixel.","Paints only part of the tip, set by density. Random dots change with every stamp; the fixed pattern is locked to canvas pixels, so overlapping paints the same pixels."
+UiStrings.Brush_TipGroup,Spitze,Tip
 UiStrings.FileBrowser_AnimationBadge,Animationsdatei – öffnet sich im Animation-Tab,Animation file — opens in the Animation tab
 UiStrings.Anim_EditInDraw,Im Zeichnen bearbeiten,Edit in Draw
 UiStrings.Anim_FormatUnity,Unity (Prefab und Animationsclips),Unity (prefab and animation clips)
@@ -580,6 +668,7 @@ UiStrings.Anim_PreviewSceneFps,"0 (Szenen-FPS)","0 (scene FPS)"
 UiStrings.Anim_PreviewFpsTip,"Vorschau-FPS (0 = Szenen-FPS). Die Vorschau spielt immer.","Preview FPS (0 = scene FPS). The preview always plays."
 UiStrings.Anim_PreviewDockTip,"Vorschau neben der Bühne anzeigen (halbiert sie) / zurück über den Inspektor","Show the preview beside the stage, splitting it in half / put it back above the inspector"
 UiStrings.Anim_PreviewEmpty,"Nichts zu zeigen","Nothing to show"
+UiStrings.LassoFill_Info,"Ziehen Sie eine geschlossene Form; beim Loslassen wird ihr Inneres gefüllt (Anfang und Ende werden verbunden). Links = Hauptfarbe, rechts = Zweitfarbe (oder radieren, wenn die rechte Taste radiert). Beachtet Symmetrie, Auswahl und Frame-Bereich. Die andere Taste während des Ziehens bricht ab.","Drag a closed shape; when you let go its inside is filled (the start and end are joined for you). Left = primary color, right = secondary color (or erase, if the right button is set to erase). It follows symmetry, the selection and the frame range. Press the other button while dragging to cancel."
 UiStrings.Preview_ScaleManual,Manuell,Manual
 UiStrings.Anim_PreviewScaleTip,"Zoom: Klicken wechselt Einpassen → 1× → 2× → 4×, Rechtsklick öffnet die Liste. In der Vorschau: Mausrad = zoomen, Ziehen = verschieben (dann Manuell; Einpassen oder ein Vielfaches zentriert wieder).","Zoom: click to step through Fit → 1× → 2× → 4×, right-click for the list. Over the preview, wheel = zoom and drag = pan (shown as Manual; choosing Fit or a multiple again re-centers)."
 UiStrings.Anim_ExportInBetween,"Zwischen Keys zeichnen","Draw between keys"
@@ -5431,6 +5520,18 @@ UiStrings.SkinSettings_SavePresetTitle,Skin-Preset speichern,Save skin preset
 UiStrings.SkinSettings_SkinTip,„{1}“ auf „{0}“ anwenden · Strg/⌘+Klick = für ein Preset auswählen · ziehen zum Umsortieren (erster = Standard) · Rechtsklick = Menü,"Apply ""{1}"" to ""{0}"" · Ctrl/⌘+click = pick for a preset · drag to reorder (first = default) · right-click = menu"
 UiStrings.SkinSettings_Title,Skin-Einstellungen,Skin settings
 UiStrings.SkinSettings_Unpick,Auswahl aufheben,Unpick
+UiStrings.Smudge_Group,Wischfinger,Smudge
+UiStrings.Smudge_Info,"Der Wischfinger wirkt, wo Sie ziehen, mit Form und Größe aus den Pinseleinstellungen. Pixel schieben erzeugt keine neuen Farben und eignet sich zum Umformen von Pixel-Art (wie Verflüssigen); Vermischen verschmiert Farben. Er beachtet Symmetrie, Auswahl und Bildteile außerhalb der Leinwand. Da das Ergebnis vom Bild abhängt, wirkt er nicht auf andere Frames.","Smudge works where you drag, using the shape and size from the brush settings. Push pixels never makes colors that aren't already there, so it's good for reshaping pixel art (like liquify); Blend smears colors together. It follows symmetry, the selection and art outside the canvas. Because the result depends on the picture, it doesn't apply to other frames."
+UiStrings.Smudge_Mode,Modus,Mode
+UiStrings.Smudge_ModeBlend,Vermischen,Blend
+UiStrings.Smudge_ModePush,Pixel schieben,Push pixels
+UiStrings.Smudge_ModeTip,Pixel schieben: verschiebt die Pixel unter der Spitze unverändert in Zugrichtung (keine neuen Farben) · Vermischen: verteilt die aufgenommene Farbe (erzeugt Zwischenfarben),Push pixels: moves the pixels under the tip along the drag as they are (no new colors) · Blend: spreads the color picked up by the brush (makes in-between colors)
+UiStrings.Smudge_Strength,Stärke,Strength
+UiStrings.Smudge_StrengthTip,Wie stark und weit die aufgenommene Farbe beim Vermischen verteilt wird (%),How strongly and far the picked-up color spreads when blending (%)
+UiStrings.Stabilizer_Group,Stabilisierung,Stabilizer
+UiStrings.Stabilizer_Info,"Der Strich folgt dem Zeiger weich statt genau und gleicht so Handzittern aus. Hält der Zeiger an, holt die Linie trotzdem auf, und beim Loslassen wird der Rest gezeichnet, sodass der Strich dort endet, wo Sie losgelassen haben. Gilt für Bleistift, Pinsel, Verlaufsstift, Formstift, Radierer, Abwedeln/Nachbelichten, Dithering, Farbersetzungspinsel und Wischfinger.","The stroke trails the pointer smoothly instead of following it exactly, which evens out hand shake. When the pointer stops, the line still catches up to it, and when you let go the rest is drawn so the stroke ends where you released. Shared by Pencil, Brush, Gradient Pencil, Shape Pen, Eraser, Dodge/Burn, Dither, Replace Color Brush and Smudge."
+UiStrings.Stabilizer_Strength,Stärke,Strength
+UiStrings.Stabilizer_Tip,0 = aus. Höhere Werte lassen den Strich dem Zeiger langsamer und glatter folgen,0 = off. Higher values make the stroke follow the pointer more slowly and smoothly
 UiStrings.StarPrompt_Body,"Ein Stern auf GitHub hilft mehr Menschen, Chickxel zu finden, und hält die Entwicklung am Laufen.",A star on GitHub helps more people find Chickxel and keeps development going.
 UiStrings.StarPrompt_Button,Stern auf GitHub,Star on GitHub
 UiStrings.StarPrompt_Heading,Gefällt dir Chickxel?,Enjoying Chickxel?
@@ -6538,6 +6639,8 @@ MainStrings.Tabs_TempTitle,Vorläufiger Titel…,Temporary title…
 MainStrings.Tabs_TempTitle_DialogTitle,Vorläufiger Titel,Temporary title
 MainStrings.Tabs_TempTitle_Prompt,Wird bis zum Speichern im Tab angezeigt und beim ersten Speichern als Dateiname vorgeschlagen (leer lassen zum Entfernen).,"Shown on the tab until you save, and suggested as the file name the first time you save (leave empty to clear)."
 MainStrings.Tabs_UnsavedTip,Ungespeicherte Änderungen,Unsaved changes
+MainStrings.Tool_Brush_Hint,Mit dem gewählten eigenen Pinsel malen · Rechts: Zweitfarbe (oder Radierer) · Umschalt+Klick: Linie vom letzten Punkt · Alt+Klick: Farbe aufnehmen,Paint with the chosen custom brush · Right: secondary color (or eraser) · Shift+click: line from last point · Alt+click: pick color
+MainStrings.Tool_Brush_Name,Pinsel,Brush
 MainStrings.Tool_CurvePen_Hint,"Punkte: Klick = Eckpunkt, Ziehen = glatter Punkt · Freihand: ein gezogener Strich wird in eine Kurve umgewandelt · Punkte und Griffe zum Anpassen ziehen · Enter bestätigt, Esc bricht ab · Alt+Klick: Farbe aufnehmen (auf Ankerpunkt: Ecke umschalten)","Points: click = corner point, drag = smooth point · Freehand: a dragged stroke is fitted into a curve · drag points and handles to adjust · Enter confirms, Esc cancels · Alt+click: pick color (on an anchor: toggle corner)"
 MainStrings.Tool_CurvePen_Name,Kurvenstift,Curve Pen
 MainStrings.Tool_Dither_Hint,"Malt durch Mischen von Primär- und Sekundärfarbe in einem Muster (Schachbrett, 25 %, 75 %)","Paints by mixing primary and secondary colors in a pattern (checker, 25%, 75%)"
@@ -6555,6 +6658,8 @@ MainStrings.Tool_GradientPencil_Hint,Zeichnet wie der Stift mit Farben aus einem
 MainStrings.Tool_GradientPencil_Name,Verlaufsstift,Gradient Pencil
 MainStrings.Tool_Gradient_Hint,"Ziehen, um vom Start- zum Endpunkt zu malen (nur innerhalb der Auswahl, falls vorhanden) · Shift: 45°-Schritte · Farbstopps, Interpolation und Dithering in den Werkzeugeinstellungen","Drag to paint from start point to end point (only inside the selection, if any) · Shift: 45° steps · Color stops, interpolation, and dithering are in tool settings"
 MainStrings.Tool_Gradient_Name,Verlauf,Gradient
+MainStrings.Tool_LassoFill_Hint,"Form ziehen, um ihr Inneres zu füllen · Links: Hauptfarbe · Rechts: Zweitfarbe (oder Radierer)",Drag a shape to fill its inside · Left: primary color · Right: secondary color (or eraser)
+MainStrings.Tool_LassoFill_Name,Lasso-Füllung,Lasso Fill
 MainStrings.Tool_Lasso_Hint,"Ziehen, um einen Umriss zu zeichnen; beim Loslassen wird er zur Auswahl geschlossen. Innen ziehen zum Verschieben · Beim Drücken halten: Shift: hinzufügen, Alt: abziehen, Shift+Alt: Schnittmenge · Enter: ablegen","Drag to draw an outline; it closes into a selection on release. Drag inside to move · Hold when pressing Shift: add, Alt: subtract, Shift+Alt: intersect · Enter: drop"
 MainStrings.Tool_Lasso_Name,Lasso-Auswahl,Lasso select
 MainStrings.Tool_MagicWand_Hint,"Wählt Bereiche ähnlich der angeklickten Farbe aus (Toleranz, zusammenhängend und Abtastung wie bei Füllen) · Shift: hinzufügen, Alt: abziehen, Shift+Alt: Schnittmenge · Verschieben: V/Pfeiltasten","Selects areas similar to the clicked color (tolerance, contiguous, and sampling use the same settings as Fill) · Shift: add, Alt: subtract, Shift+Alt: intersect · Move: V/arrow keys"
@@ -6576,6 +6681,8 @@ MainStrings.Tool_ShapePen_Hint,"Stempelt die gewählte Form an die Klickstelle (
 MainStrings.Tool_ShapePen_Name,Formstift,Shape Pen
 MainStrings.Tool_Shape_Hint,Shift: Proportionen beibehalten · U: Kontur/gefüllt · Form in den Werkzeugoptionen wählen,Shift: keep proportions · U: outline/filled · pick the shape in Tool options
 MainStrings.Tool_Shape_Name,Form,Shape
+MainStrings.Tool_Smudge_Hint,Pixel in Zugrichtung schieben oder Farben vermischen (Modus in den Werkzeugeinstellungen) · Größe und Form aus den Pinseleinstellungen,Push pixels along the drag or blend colors (mode in tool settings) · Size and shape from the brush settings
+MainStrings.Tool_Smudge_Name,Wischfinger,Smudge
 MainStrings.Tool_Text_Hint,"Ziehen: Textfeld · Klick: einzeiliger Text · Klick auf Text: bearbeiten · Enter: neue Zeile · Esc / Ctrl+Enter / Klick außerhalb: fertig · Größe, Fett, Schriften in den Werkzeugoptionen","Drag: text box · Click: one-line text · Click on text: edit it · Enter: new line · Esc / Ctrl+Enter / click outside: done · size, bold, fonts in Tool options"
 MainStrings.Tool_Text_Name,Text,Text
 MainStrings.Ui_035,"Grüne Linien ziehen, um nicht dehnbare Ränder festzulegen (Unity Sprite Border) — für UI-Buttons und -Panels",Drag the green lines to set borders that don't stretch (Unity Sprite Border) — for UI buttons and panels

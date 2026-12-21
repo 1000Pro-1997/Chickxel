@@ -33,6 +33,9 @@ public static class Icons
         [ToolKind.Pivot] = "pivot",
         [ToolKind.Slice] = "slice",
         [ToolKind.Text] = "text",
+        [ToolKind.Brush] = "brush",
+        [ToolKind.LassoFill] = "lasso_fill",
+        [ToolKind.Smudge] = "smudge",
     };
 
     private static readonly Dictionary<string, Bitmap> Cache = new();

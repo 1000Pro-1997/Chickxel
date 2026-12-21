@@ -274,6 +274,7 @@ public static class AssetPreview
             script.PreviewMotion, script.PreviewPlacement),
         GradientAsset gradient => new PackagePreview(Encode([new PngFrame(RenderGradient(gradient.Gradient, PngMaxSize, 16), PackageFrameMs)]), null),
         ShapeSetAsset shapes => new PackagePreview(Encode([new PngFrame(RenderShapeSet(shapes.Set.Shapes), PackageFrameMs)]), null),
+        BrushAsset brush => new PackagePreview(Encode([new PngFrame(BrushPreview.Render(brush.Preset, PngMaxSize, PngMaxSize / 2), PackageFrameMs)]), null),
         _ => null,
     };
 

@@ -30,7 +30,7 @@ public sealed partial class PixelCanvas : Control
 {
     public static readonly int[] ZoomLevels = [1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 64];
 
-    private enum DragMode { None, Pan, Stroke, Shape, Gradient, Fill, Picker, Marquee, Lasso, MoveSelection, MoveLayer, MoveText, Pivot, Arrange, Slice,
+    private enum DragMode { None, Pan, Stroke, Shape, Gradient, Fill, Picker, Marquee, Lasso, LassoFill, MoveSelection, MoveLayer, MoveText, Pivot, Arrange, Slice,
         TransformMove, TransformScale, TransformMargin, TransformImageMove, TransformRotate, TransformPivot, TransformGizmo, CanvasResizeEdge, CanvasResizeMove,
         TextCreate, TextSelect, TextResize, TextMoveBox, Tile, CurvePen, CurvePenHandle, Box, Model3D }
 
@@ -1214,7 +1214,7 @@ public sealed partial class PixelCanvas : Control
         if (_ctx.IsModelSelected && !_ctx.IsTransforming && !_peekPrevious) DrawModelGizmo(g);
         if (!_peekPrevious) DrawMoveGizmo(g);
         DrawWandPreview(g);
-        if (_drag == DragMode.Lasso) DrawLasso(g);
+        if (_drag is DragMode.Lasso or DragMode.LassoFill) DrawLasso(g);
         if (_drag == DragMode.Gradient) DrawGradientGuide(g);
         if (_drag == DragMode.Box) DrawBoxPick(g);
         if (CellDragCenter?.Invoke(_drag == DragMode.Box ? _startPx : null, _drag == DragMode.Box ? _boxEnd : null) is { } center)
@@ -2071,12 +2071,12 @@ public sealed partial class PixelCanvas : Control
     }
 
     private static bool UsesBrush(ToolKind t)
-        => t is ToolKind.Pencil or ToolKind.GradientPencil or ToolKind.Eraser or ToolKind.Shape
-            or ToolKind.Dodge or ToolKind.Dither or ToolKind.ReplaceBrush;
+        => t is ToolKind.Pencil or ToolKind.Brush or ToolKind.GradientPencil or ToolKind.Eraser or ToolKind.Shape
+            or ToolKind.Dodge or ToolKind.Dither or ToolKind.ReplaceBrush or ToolKind.Smudge;
 
-    /// <summary>Shift+클릭이 마지막 점에서 직선을 긋는 브러시 도구(연필·그라데이션 연필·지우개·밝게/어둡게·디더링·색 바꾸기).</summary>
+    /// <summary>Shift+클릭이 마지막 점에서 직선을 긋는 브러시 도구(연필·브러시·그라데이션 연필·지우개·밝게/어둡게·디더링·색 바꾸기).</summary>
     private static bool IsStrokeTool(ToolKind t)
-        => t is ToolKind.Pencil or ToolKind.GradientPencil or ToolKind.Eraser or ToolKind.Dodge or ToolKind.Dither or ToolKind.ReplaceBrush;
+        => t is ToolKind.Pencil or ToolKind.Brush or ToolKind.GradientPencil or ToolKind.Eraser or ToolKind.Dodge or ToolKind.Dither or ToolKind.ReplaceBrush;
 
     /// <summary>이 도구의 획을 ㄱ자 4방향 선으로 잇는지: 연필·그라데이션 연필·지우개이고 픽셀 잇기가 ㄱ자이며 픽셀 퍼펙트가 꺼졌을 때(켜면 대각선으로 이음).</summary>
     private bool OrthogonalStroke(ToolKind t) => _ctx.PencilOrthogonal && !_ctx.PixelPerfect && t is ToolKind.Pencil or ToolKind.GradientPencil or ToolKind.Eraser;
@@ -2095,9 +2095,10 @@ public sealed partial class PixelCanvas : Control
             || _ctx.IsArrangeParentSelected || _ctx.IsTransforming || _ctx.IsCanvasResizing || !_ctx.CanEdit) return;
         var to = ScreenToPixel(_mouseScreen);
         var cells = new HashSet<Point>();
+        var brush = CursorBrush;
         foreach (var p in StrokeLine(from, to, OrthogonalStroke(_ctx.Tool)))
-            cells.UnionWith(Raster.Brush(p.X, p.Y, _ctx.BrushSize, _ctx.BrushShape));
-        var c = _ctx.Tool == ToolKind.Pencil && _ctx.Primary.A != 0 ? _ctx.Primary : Color32.White;
+            cells.UnionWith(Raster.Brush(p.X, p.Y, brush.Size, brush.Shape));
+        var c = _ctx.Tool is ToolKind.Pencil or ToolKind.Brush && _ctx.Primary.A != 0 ? _ctx.Primary : Color32.White;
         FillCells(g, Targets(cells), new SolidColorBrush(Color.FromArgb(150, c.R, c.G, c.B)));
     }
 
@@ -2144,7 +2145,7 @@ public sealed partial class PixelCanvas : Control
     private void DrawBrushCursor(DrawingContext g)
     {
         if (_cursorPx is not { } p || _drag == DragMode.Pan || DragTakenOver || !UsesBrush(_ctx.Tool) || _ctx.IsArrangeParentSelected || _ctx.IsTilemapSelected || _ctx.IsModelSelected || _ctx.IsTransforming) return;
-        var brush = _ctx.Brush;
+        var brush = CursorBrush;
         if (_ctx.MirrorX || _ctx.MirrorY) DrawMirrorGhosts(g, new HashSet<Point>(brush.Offsets.Select(o => new Point(p.X + o.X, p.Y + o.Y))));
         int size = brush.Size, start = brush.Start;
         if (brush.Shape == BrushShape.Square || size <= 2)
@@ -2448,6 +2449,8 @@ public sealed partial class PixelCanvas : Control
             return;
         }
         e.Pointer.Capture(this);
+        TrackPointer(pt, e.Pointer, reset: true);
+        var imageAt = new Avalonia.Point((pt.Position.X - _offset.X) / _zoom, (pt.Position.Y - _offset.Y) / _zoom);
         switch (tool)
         {
             case ToolKind.Pencil:
@@ -2465,7 +2468,31 @@ public sealed partial class PixelCanvas : Control
                 if (strokeFrom != px && tool is ToolKind.Pencil or ToolKind.GradientPencil)
                     _shapeVector = (strokeFrom, px, [.. StrokeLine(strokeFrom, px, _strokeOrthogonal).SelectMany(p => Raster.Brush(p.X, p.Y, _ctx.BrushSize, _ctx.BrushShape))]);
                 _ctx.NotifyPixels();
+                BeginStrokeTracking(px, imageAt);
                 _drag = DragMode.Stroke;
+                break;
+            case ToolKind.Brush:
+            {
+                BeginPixelStroke(tool, button, Wrap(px));
+                // Shift+클릭: 마지막 점(칸 가운데)에서 직선
+                var brushFrom = (mods & KeyModifiers.Shift) != 0 && _lastStrokeEnd is { } last ? new Avalonia.Point(last.X + 0.5, last.Y + 0.5) : imageAt;
+                BeginBrushStroke(button, brushFrom, imageAt);
+                BeginStrokeTracking(_strokePx, imageAt);
+                _drag = DragMode.Stroke;
+                break;
+            }
+            case ToolKind.Smudge:
+                BeginPixelStroke(tool, button, Wrap(px));
+                BeginSmudge(px);
+                BeginStrokeTracking(px, imageAt);
+                _drag = DragMode.Stroke;
+                break;
+            case ToolKind.LassoFill:
+                BeginPixelStroke(tool, button, px);
+                _lassoPath.Clear();
+                _lassoPreview = null;
+                _lassoPath.Add(px);
+                _drag = DragMode.LassoFill;
                 break;
             case ToolKind.CurvePen:
                 BeginCurvePen(button, loc, e.ClickCount);
@@ -2473,6 +2500,7 @@ public sealed partial class PixelCanvas : Control
             case ToolKind.ShapePen:
                 if (!BeginShapeStamps(button, px)) break;
                 _ctx.NotifyPixels();
+                BeginStrokeTracking(px, imageAt);
                 _drag = DragMode.Stroke;
                 break;
             case ToolKind.Shape:
@@ -2610,11 +2638,12 @@ public sealed partial class PixelCanvas : Control
                 InvalidateVisual();
                 return;
             case DragMode.Stroke:
-                if (px == _lastPx) return;
-                if (_stampTrail is not null) foreach (var p in _stampTrail.MoveTo(px, _stampDue!)) StampShapeAt(p);
-                else if (_gradientStroke is not null) ContinueGradientStroke(px);
-                else foreach (var p in StrokeLine(_lastPx, px, _strokeOrthogonal).Skip(1)) StampAt(p);
-                _ctx.NotifyPixels();
+                // 펜이 보낸 사이 점도 모두(빠른 획의 필압·모양을 살림). 손떨림 보정을 켰으면 보정한 점까지 잇는다.
+                foreach (var ip in e.GetIntermediatePoints(this))
+                {
+                    TrackPointer(ip, e.Pointer, reset: false);
+                    ContinueStroke(new Avalonia.Point((ip.Position.X - _offset.X) / _zoom, (ip.Position.Y - _offset.Y) / _zoom));
+                }
                 break;
             case DragMode.Shape:
                 if (px == _lastPx) return;
@@ -2644,6 +2673,7 @@ public sealed partial class PixelCanvas : Control
                 }
                 break;
             case DragMode.Lasso:
+            case DragMode.LassoFill:
                 if (px == _lastPx) return;
                 // 빠르게 끌어도 빈틈없이 이어진 점들로.
                 foreach (var p in Raster.Line(_lassoPath[^1], px).Skip(1)) _lassoPath.Add(p);
@@ -2748,7 +2778,8 @@ public sealed partial class PixelCanvas : Control
                 EndModelDrag();
                 break;
             case DragMode.Stroke:
-                _lastStrokeEnd = Wrap(_lastPx);
+                FinishStrokeTracking();
+                _lastStrokeEnd = Wrap(_strokePx);
                 NotifyShapeVector();
                 _shapeVector = null;
                 EndPixelStroke();
@@ -2826,6 +2857,9 @@ public sealed partial class PixelCanvas : Control
                 _lassoPath.Clear();
                 _lassoPreview = null;
                 InvalidateVisual();
+                break;
+            case DragMode.LassoFill:
+                EndLassoFill();
                 break;
             case DragMode.Pivot:
                 _ctx.CommitPivot(_pivotBefore);
@@ -2911,7 +2945,8 @@ public sealed partial class PixelCanvas : Control
         _strokeColor = tool switch
         {
             ToolKind.Eraser => Color32.Transparent,
-            _ when right && _ctx.RightButtonErases && tool is ToolKind.Pencil or ToolKind.GradientPencil or ToolKind.CurvePen or ToolKind.Shape or ToolKind.Fill
+            _ when right && _ctx.RightButtonErases && tool is ToolKind.Pencil or ToolKind.Brush or ToolKind.GradientPencil or ToolKind.CurvePen or ToolKind.Shape or ToolKind.Fill
+                or ToolKind.LassoFill
                 => Color32.Transparent,
             _ => right ? _ctx.Secondary : _ctx.Primary,
         };
@@ -2950,14 +2985,18 @@ public sealed partial class PixelCanvas : Control
             ToolKind.Dodge when _ctx.DodgeMode == DodgeMode.Saturation => _strokeLighten ? UiStrings.DodgeMode_SaturateUndo : UiStrings.DodgeMode_DesaturateUndo,
             ToolKind.Dodge => _strokeLighten ? UiStrings.S_PixelCanvas_EndPixelStroke_57BA62C92E : UiStrings.S_PixelCanvas_EndPixelStroke_D019BA28D7,
             ToolKind.Dither => UiStrings.S_PixelCanvas_EndPixelStroke_1C14189718,
+            ToolKind.Brush => MainStrings.Tool_Brush_Name,
+            ToolKind.LassoFill => MainStrings.Tool_LassoFill_Name,
+            ToolKind.Smudge => MainStrings.Tool_Smudge_Name,
             _ => UiStrings.S_PixelCanvas_EndPixelStroke_E40CB15E95,
         };
         CommitStrokeWithFrames(label);
-        if (_strokeTool is not (ToolKind.Eraser or ToolKind.Dodge or ToolKind.Gradient or ToolKind.GradientPencil or ToolKind.ShapePen) && _strokeColor.A != 0) _ctx.PushRecentColor(_strokeColor);
+        if (_strokeTool is not (ToolKind.Eraser or ToolKind.Dodge or ToolKind.Gradient or ToolKind.GradientPencil or ToolKind.ShapePen or ToolKind.Smudge) && _strokeColor.A != 0) _ctx.PushRecentColor(_strokeColor);
         _strokeBase = null;
         _ppStroke = null;
         _gradientStroke = null;
         EndShapeStamps();
+        ResetStrokeTracking();
         _visited = null;
         _strokeOutside = Rectangle.Empty;
         EndFrameRecord();
@@ -2981,7 +3020,7 @@ public sealed partial class PixelCanvas : Control
             InvalidateVisual();
             return true;
         }
-        if (_drag is not (DragMode.Shape or DragMode.Stroke or DragMode.Gradient or DragMode.Tile or DragMode.CurvePen or DragMode.CurvePenHandle)) return false;
+        if (_drag is not (DragMode.Shape or DragMode.Stroke or DragMode.Gradient or DragMode.Tile or DragMode.CurvePen or DragMode.CurvePenHandle or DragMode.LassoFill)) return false;
         var kind = pt.Properties.PointerUpdateKind;
         bool other = (_dragButton == MouseButton.Left && kind == PointerUpdateKind.RightButtonPressed)
                      || (_dragButton == MouseButton.Right && kind == PointerUpdateKind.LeftButtonPressed);
@@ -3001,6 +3040,9 @@ public sealed partial class PixelCanvas : Control
         _ppStroke = null;
         _gradientStroke = null;
         EndShapeStamps();
+        ResetStrokeTracking();
+        _lassoPath.Clear();
+        _lassoPreview = null;
         _visited = null;
         _strokeOutside = Rectangle.Empty;
         EndFrameRecord();

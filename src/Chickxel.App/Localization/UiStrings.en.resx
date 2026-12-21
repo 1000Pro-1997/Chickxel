@@ -5837,4 +5837,105 @@ A canvas you leave empty (auto), or an empty row, follows another side face draw
   <data name="AiKey_Remove" xml:space="preserve"><value>Remove key</value></data>
   <data name="AiKey_StatusIntro" xml:space="preserve"><value>These AIs are called through their APIs directly, without a CLI (beta). Enter a key by choosing the AI in the AI chat window.</value></data>
   <data name="AiKey_StatusGroup" xml:space="preserve"><value>API connections (beta)</value></data>
+  <data name="Brush_DefaultRound" xml:space="preserve"><value>Round</value></data>
+  <data name="Brush_DefaultTaper" xml:space="preserve"><value>Tapered pen</value></data>
+  <data name="Brush_DefaultSpray" xml:space="preserve"><value>Spray</value></data>
+  <data name="Brush_DefaultTexture" xml:space="preserve"><value>Textured</value></data>
+  <data name="Brush_DefaultSoft" xml:space="preserve"><value>Soft</value></data>
+  <data name="Brush_DefaultScatter" xml:space="preserve"><value>Color scatter</value></data>
+  <data name="Brush_FileType" xml:space="preserve"><value>Chickxel brush</value></data>
+  <data name="Brush_Group" xml:space="preserve"><value>Brush</value></data>
+  <data name="Brush_List" xml:space="preserve"><value>Brush</value></data>
+  <data name="Brush_ListTip" xml:space="preserve"><value>Brush to paint with (your brushes, then brushes from the website or files)</value></data>
+  <data name="Brush_Info" xml:space="preserve"><value>A brush paints by stamping its tip along the stroke at the set spacing. The boxes below set the tip shape, size and texture, tapering at the start and end (the end is repainted when you let go), size and opacity from pen pressure and speed, position, size and color jitter, and color source, opacity and soft edge. Changes are saved to the chosen brush right away. Overlapping within one stroke doesn't build up. Share brushes with Publish Online; duplicate a brush from the website to edit it.</value></data>
+  <data name="Brush_NewTip" xml:space="preserve"><value>New brush</value></data>
+  <data name="Brush_DuplicateTip" xml:space="preserve"><value>Duplicate brush (also copies a received brush into your brushes so you can edit it)</value></data>
+  <data name="Brush_RenameTip" xml:space="preserve"><value>Rename brush</value></data>
+  <data name="Brush_DeleteTip" xml:space="preserve"><value>Delete brush</value></data>
+  <data name="Brush_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Brush_DeleteConfirm" xml:space="preserve"><value>Delete the brush '{name}'?</value></data>
+  <data name="Brush_ImportTip" xml:space="preserve"><value>Import brush files</value></data>
+  <data name="Brush_ExportTip" xml:space="preserve"><value>Export the brush to a file</value></data>
+  <data name="Brush_RestoreTip" xml:space="preserve"><value>Restore default brushes (adds back deleted default brushes)</value></data>
+  <data name="Brush_RestoreNothing" xml:space="preserve"><value>All default brushes are already there.</value></data>
+  <data name="Brush_Restored" xml:space="preserve"><value>Added back {count} default brushes.</value></data>
+  <data name="Brush_Publish" xml:space="preserve"><value>Publish Online</value></data>
+  <data name="Brush_PublishTip" xml:space="preserve"><value>Share the chosen brush on the website's asset store (sign-in needed). Publishing again after changes makes a new version.</value></data>
+  <data name="Brush_ReadOnlyNote" xml:space="preserve"><value>Received brushes can't be edited. Duplicate one to edit it as your own.</value></data>
+  <data name="Brush_PreviewTip" xml:space="preserve"><value>Stroke preview (a wavy stroke going from light to firm to light pressure)</value></data>
+  <data name="Brush_NamePrompt" xml:space="preserve"><value>Brush name:</value></data>
+  <data name="Brush_NewName" xml:space="preserve"><value>Brush {number}</value></data>
+  <data name="Brush_Imported" xml:space="preserve"><value>Imported brushes: {names}</value></data>
+  <data name="Brush_ImportFailed" xml:space="preserve"><value>Couldn't read as brush files: {names}</value></data>
+  <data name="Brush_Exported" xml:space="preserve"><value>Exported the brush: {path}</value></data>
+  <data name="Brush_ExportFailed" xml:space="preserve"><value>Couldn't export the brush: {error}</value></data>
+  <data name="Brush_SaveFailed" xml:space="preserve"><value>Couldn't save brushes: {error}</value></data>
+  <data name="Brush_TipGroup" xml:space="preserve"><value>Tip</value></data>
+  <data name="Brush_Shape" xml:space="preserve"><value>Shape</value></data>
+  <data name="Brush_SizeTip" xml:space="preserve"><value>Tip size in px; tapering, pressure, speed and jitter scale from this</value></data>
+  <data name="Brush_Spacing" xml:space="preserve"><value>Spacing</value></data>
+  <data name="Brush_SpacingTip" xml:space="preserve"><value>Distance between stamps in px (1 = continuous line)</value></data>
+  <data name="Brush_Texture" xml:space="preserve"><value>Texture</value></data>
+  <data name="Brush_TextureNone" xml:space="preserve"><value>None (solid)</value></data>
+  <data name="Brush_TextureNoise" xml:space="preserve"><value>Random dots (spray)</value></data>
+  <data name="Brush_TextureOrdered" xml:space="preserve"><value>Fixed pattern (Bayer)</value></data>
+  <data name="Brush_TextureTip" xml:space="preserve"><value>Paints only part of the tip, set by density. Random dots change with every stamp; the fixed pattern is locked to canvas pixels, so overlapping paints the same pixels.</value></data>
+  <data name="Brush_Density" xml:space="preserve"><value>Density</value></data>
+  <data name="Brush_DensityTip" xml:space="preserve"><value>Share of the tip's pixels the texture paints (%)</value></data>
+  <data name="Brush_DynamicsGroup" xml:space="preserve"><value>Dynamics</value></data>
+  <data name="Brush_DynamicsInfo" xml:space="preserve"><value>Start and end taper: over this length at the start and end of a stroke the tip narrows down to the minimum size (force fade). The end is repainted when you let go, once the stroke length is known. Pressure is read from pen tablets only; a mouse always counts as full pressure. Speed above zero makes fast strokes thicker, below zero thinner.</value></data>
+  <data name="Brush_StartTaper" xml:space="preserve"><value>Start taper</value></data>
+  <data name="Brush_StartTaperTip" xml:space="preserve"><value>The stroke starts thin and widens over this length in px (0 = off)</value></data>
+  <data name="Brush_EndTaper" xml:space="preserve"><value>End taper</value></data>
+  <data name="Brush_EndTaperTip" xml:space="preserve"><value>The stroke narrows over this length in px at its end (0 = off; repainted when you let go)</value></data>
+  <data name="Brush_TaperMin" xml:space="preserve"><value>Minimum size</value></data>
+  <data name="Brush_TaperMinTip" xml:space="preserve"><value>Size at the thinnest end, as a % of the size</value></data>
+  <data name="Brush_TaperOpacity" xml:space="preserve"><value>Fade opacity too</value></data>
+  <data name="Brush_TaperOpacityTip" xml:space="preserve"><value>Where the stroke tapers, its opacity fades too</value></data>
+  <data name="Brush_PressureSize" xml:space="preserve"><value>Pressure → size</value></data>
+  <data name="Brush_PressureSizeTip" xml:space="preserve"><value>How much pen pressure affects size (%; 100 = a light touch is very thin)</value></data>
+  <data name="Brush_PressureOpacity" xml:space="preserve"><value>Pressure → opacity</value></data>
+  <data name="Brush_PressureOpacityTip" xml:space="preserve"><value>How much pen pressure affects opacity (%)</value></data>
+  <data name="Brush_SpeedSize" xml:space="preserve"><value>Speed → size</value></data>
+  <data name="Brush_SpeedSizeTip" xml:space="preserve"><value>Size change for fast strokes (%; above zero = thicker, below zero = thinner)</value></data>
+  <data name="Brush_JitterGroup" xml:space="preserve"><value>Jitter</value></data>
+  <data name="Brush_JitterPosition" xml:space="preserve"><value>Position</value></data>
+  <data name="Brush_JitterPositionTip" xml:space="preserve"><value>Moves each stamp randomly by up to this many px</value></data>
+  <data name="Brush_JitterSize" xml:space="preserve"><value>Size</value></data>
+  <data name="Brush_JitterSizeTip" xml:space="preserve"><value>Shrinks each stamp randomly by up to this %</value></data>
+  <data name="Brush_JitterHue" xml:space="preserve"><value>Hue</value></data>
+  <data name="Brush_JitterHueTip" xml:space="preserve"><value>Shifts each stamp's hue randomly by up to this many degrees</value></data>
+  <data name="Brush_JitterSaturation" xml:space="preserve"><value>Saturation</value></data>
+  <data name="Brush_JitterSaturationTip" xml:space="preserve"><value>Changes each stamp's saturation randomly by up to this many points</value></data>
+  <data name="Brush_JitterBrightness" xml:space="preserve"><value>Brightness</value></data>
+  <data name="Brush_JitterBrightnessTip" xml:space="preserve"><value>Changes each stamp's brightness randomly by up to this many points</value></data>
+  <data name="Brush_ColorGroup" xml:space="preserve"><value>Color and opacity</value></data>
+  <data name="Brush_Color" xml:space="preserve"><value>Color</value></data>
+  <data name="Brush_ColorTip" xml:space="preserve"><value>How each stamp picks its color (drawing with the right button swaps the two colors)</value></data>
+  <data name="Brush_ColorPrimary" xml:space="preserve"><value>Primary color</value></data>
+  <data name="Brush_ColorSecondary" xml:space="preserve"><value>Secondary color</value></data>
+  <data name="Brush_ColorRandom" xml:space="preserve"><value>Random of the two</value></data>
+  <data name="Brush_ColorAlong" xml:space="preserve"><value>Changes along the stroke</value></data>
+  <data name="Brush_ColorPeriod" xml:space="preserve"><value>Change length</value></data>
+  <data name="Brush_ColorPeriodTip" xml:space="preserve"><value>Stroke length (px) to go from one color to the other</value></data>
+  <data name="Brush_Opacity" xml:space="preserve"><value>Opacity</value></data>
+  <data name="Brush_OpacityTip" xml:space="preserve"><value>Stroke opacity (%); overlapping within one stroke doesn't build up</value></data>
+  <data name="Brush_Softness" xml:space="preserve"><value>Soft edge</value></data>
+  <data name="Brush_SoftnessTip" xml:space="preserve"><value>Fades toward the tip's edge (%; 0 = crisp, size 3 and up)</value></data>
+  <data name="Stabilizer_Group" xml:space="preserve"><value>Stabilizer</value></data>
+  <data name="Stabilizer_Strength" xml:space="preserve"><value>Strength</value></data>
+  <data name="Stabilizer_Tip" xml:space="preserve"><value>0 = off. Higher values make the stroke follow the pointer more slowly and smoothly</value></data>
+  <data name="Stabilizer_Info" xml:space="preserve"><value>The stroke trails the pointer smoothly instead of following it exactly, which evens out hand shake. When the pointer stops, the line still catches up to it, and when you let go the rest is drawn so the stroke ends where you released. Shared by Pencil, Brush, Gradient Pencil, Shape Pen, Eraser, Dodge/Burn, Dither, Replace Color Brush and Smudge.</value></data>
+  <data name="Smudge_Group" xml:space="preserve"><value>Smudge</value></data>
+  <data name="Smudge_Mode" xml:space="preserve"><value>Mode</value></data>
+  <data name="Smudge_ModePush" xml:space="preserve"><value>Push pixels</value></data>
+  <data name="Smudge_ModeBlend" xml:space="preserve"><value>Blend</value></data>
+  <data name="Smudge_ModeTip" xml:space="preserve"><value>Push pixels: moves the pixels under the tip along the drag as they are (no new colors) · Blend: spreads the color picked up by the brush (makes in-between colors)</value></data>
+  <data name="Smudge_Strength" xml:space="preserve"><value>Strength</value></data>
+  <data name="Smudge_StrengthTip" xml:space="preserve"><value>How strongly and far the picked-up color spreads when blending (%)</value></data>
+  <data name="Smudge_Info" xml:space="preserve"><value>Smudge works where you drag, using the shape and size from the brush settings. Push pixels never makes colors that aren't already there, so it's good for reshaping pixel art (like liquify); Blend smears colors together. It follows symmetry, the selection and art outside the canvas. Because the result depends on the picture, it doesn't apply to other frames.</value></data>
+  <data name="LassoFill_Info" xml:space="preserve"><value>Drag a closed shape; when you let go its inside is filled (the start and end are joined for you). Left = primary color, right = secondary color (or erase, if the right button is set to erase). It follows symmetry, the selection and the frame range. Press the other button while dragging to cancel.</value></data>
+  <data name="Assets_FilterBrushes" xml:space="preserve"><value>Brushes</value></data>
+  <data name="Assets_KindBrush" xml:space="preserve"><value>Brush</value></data>
+  <data name="Assets_ContentsBrushes" xml:space="preserve"><value>Brushes: {0}</value></data>
 </root>

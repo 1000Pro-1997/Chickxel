@@ -283,6 +283,9 @@ UiStrings.AiTree_MoveLayer_Result,"{tool}: đã di chuyển lớp ""{name}"" cù
 UiStrings.AiTree_NoLayerNamed,"parent: không có lớp nào tên ""{name}"" — hãy kiểm tra tên lớp bằng get_document","parent: no layer named ""{name}"" — check layer names with get_document"
 UiStrings.AiTree_TopLevel,cấp cao nhất (không có cha),the top level (no parent)
 UiStrings.Ai_Asset_Saved,"Đã lưu thành hiệu ứng script cá nhân ""{name}"" ({id}) và mở trong Effect Maker. Người dùng xuất bản trực tuyến bằng nút Tải lên trong cửa sổ đó.","Saved as personal script effect ""{name}"" ({id}) and opened it in the Effect Maker. The user publishes it online with Upload in that window."
+UiStrings.Assets_ContentsBrushes,Cọ: {0},Brushes: {0}
+UiStrings.Assets_FilterBrushes,Cọ,Brushes
+UiStrings.Assets_KindBrush,Cọ,Brush
 UiStrings.BetaName,{0} (beta),{0} (beta)
 UiStrings.Ai_Effect_Added,"{tool}: đã thêm {effects} vào lớp {layer} ""{name}"" làm hiệu ứng {indices}","{tool}: added {effects} to layer {layer} ""{name}"" as effect {indices}"
 UiStrings.Ai_Effect_Changed,"{tool}: đã thay đổi hiệu ứng {effect} ({type}) của lớp {layer} ""{name}""","{tool}: changed effect {effect} ({type}) of layer {layer} ""{name}"""
@@ -528,6 +531,91 @@ UiStrings.Anim_FormatMp4,Video MP4,MP4 video
 UiStrings.Anim_FormatMp4Info,"MP4 được tạo bằng ffmpeg (đặt đường dẫn trong Tùy chọn hoặc cài đặt). Vùng trong suốt được tô bằng nền cảnh (trắng nếu không có), ảnh nhỏ được phóng to theo từng điểm ảnh.","MP4 is made with ffmpeg (set its path in Preferences or install it). Transparent areas are filled with the scene background (white if none), and small pictures are enlarged pixel by pixel."
 UiStrings.Anim_FileExportFailed,Không thể xuất: {0},Couldn't export: {0}
 UiStrings.Anim_FileExportSkipped,Đã bỏ qua hoạt ảnh không có gì để vẽ hoặc quá lớn: {0},Skipped animations with nothing to draw or too large: {0}
+UiStrings.Brush_Color,Màu,Color
+UiStrings.Brush_ColorAlong,Đổi dọc theo nét,Changes along the stroke
+UiStrings.Brush_ColorGroup,Màu và độ mờ đục,Color and opacity
+UiStrings.Brush_ColorPeriod,Độ dài chuyển,Change length
+UiStrings.Brush_ColorPeriodTip,Độ dài nét (px) để chuyển từ màu này sang màu kia,Stroke length (px) to go from one color to the other
+UiStrings.Brush_ColorPrimary,Màu chính,Primary color
+UiStrings.Brush_ColorRandom,Ngẫu nhiên giữa hai màu,Random of the two
+UiStrings.Brush_ColorSecondary,Màu phụ,Secondary color
+UiStrings.Brush_ColorTip,Cách mỗi dấu chọn màu (vẽ bằng nút phải sẽ đổi hai màu),How each stamp picks its color (drawing with the right button swaps the two colors)
+UiStrings.Brush_DefaultRound,Tròn,Round
+UiStrings.Brush_DefaultScatter,Rải màu,Color scatter
+UiStrings.Brush_DefaultSoft,Mềm,Soft
+UiStrings.Brush_DefaultSpray,Phun sơn,Spray
+UiStrings.Brush_DefaultTaper,Bút thon,Tapered pen
+UiStrings.Brush_DefaultTexture,Có vân,Textured
+UiStrings.Brush_Delete,Xóa,Delete
+UiStrings.Brush_DeleteConfirm,Xóa cọ '{name}'?,Delete the brush '{name}'?
+UiStrings.Brush_DeleteTip,Xóa cọ,Delete brush
+UiStrings.Brush_Density,Mật độ,Density
+UiStrings.Brush_DensityTip,Tỉ lệ điểm ảnh của đầu cọ được vân tô (%),Share of the tip's pixels the texture paints (%)
+UiStrings.Brush_DuplicateTip,Nhân bản cọ (cũng sao chép cọ đã nhận vào cọ của bạn để chỉnh sửa),Duplicate brush (also copies a received brush into your brushes so you can edit it)
+UiStrings.Brush_DynamicsGroup,Biến thiên,Dynamics
+UiStrings.Brush_DynamicsInfo,"Thon đầu và cuối: trên đoạn dài này ở đầu và cuối nét, đầu cọ thu nhỏ dần đến kích thước nhỏ nhất (force fade). Phần cuối được vẽ lại khi nhả, lúc đã biết độ dài nét. Lực bút chỉ đọc từ bảng vẽ; chuột luôn được tính là lực tối đa. Tốc độ dương làm nét nhanh dày hơn, âm làm mảnh hơn.","Start and end taper: over this length at the start and end of a stroke the tip narrows down to the minimum size (force fade). The end is repainted when you let go, once the stroke length is known. Pressure is read from pen tablets only; a mouse always counts as full pressure. Speed above zero makes fast strokes thicker, below zero thinner."
+UiStrings.Brush_EndTaper,Thon cuối,End taper
+UiStrings.Brush_EndTaperTip,"Nét thon dần trên đoạn này ở cuối (px, 0 = tắt; vẽ lại khi nhả)",The stroke narrows over this length in px at its end (0 = off; repainted when you let go)
+UiStrings.Brush_ExportFailed,Không xuất được cọ: {error},Couldn't export the brush: {error}
+UiStrings.Brush_ExportTip,Xuất cọ ra tệp,Export the brush to a file
+UiStrings.Brush_Exported,Đã xuất cọ: {path},Exported the brush: {path}
+UiStrings.Brush_FileType,Cọ Chickxel,Chickxel brush
+UiStrings.Brush_Group,Cọ,Brush
+UiStrings.Brush_ImportFailed,Không đọc được dưới dạng tệp cọ: {names},Couldn't read as brush files: {names}
+UiStrings.Brush_ImportTip,Nhập tệp cọ,Import brush files
+UiStrings.Brush_Imported,Đã nhập cọ: {names},Imported brushes: {names}
+UiStrings.Brush_Info,"Cọ vẽ bằng cách đóng dấu đầu cọ dọc theo nét với khoảng cách đã đặt. Các hộp bên dưới đặt hình dạng, kích thước và vân của đầu cọ, độ thon ở đầu và cuối (phần cuối được vẽ lại khi nhả), kích thước và độ mờ đục theo lực bút và tốc độ, độ rung vị trí, kích thước và màu, cùng nguồn màu, độ mờ đục và viền mềm. Thay đổi được lưu ngay vào cọ đã chọn. Chồng nét trong cùng một nét không đậm thêm. Chia sẻ cọ bằng Xuất bản trực tuyến; nhân bản cọ từ trang web để chỉnh sửa.","A brush paints by stamping its tip along the stroke at the set spacing. The boxes below set the tip shape, size and texture, tapering at the start and end (the end is repainted when you let go), size and opacity from pen pressure and speed, position, size and color jitter, and color source, opacity and soft edge. Changes are saved to the chosen brush right away. Overlapping within one stroke doesn't build up. Share brushes with Publish Online; duplicate a brush from the website to edit it."
+UiStrings.Brush_JitterBrightness,Độ sáng,Brightness
+UiStrings.Brush_JitterBrightnessTip,Đổi độ sáng của mỗi dấu ngẫu nhiên tối đa bấy nhiêu điểm,Changes each stamp's brightness randomly by up to this many points
+UiStrings.Brush_JitterGroup,Độ rung,Jitter
+UiStrings.Brush_JitterHue,Sắc độ,Hue
+UiStrings.Brush_JitterHueTip,Đổi sắc độ của mỗi dấu ngẫu nhiên tối đa bấy nhiêu độ,Shifts each stamp's hue randomly by up to this many degrees
+UiStrings.Brush_JitterPosition,Vị trí,Position
+UiStrings.Brush_JitterPositionTip,Dời mỗi dấu ngẫu nhiên tối đa bấy nhiêu px,Moves each stamp randomly by up to this many px
+UiStrings.Brush_JitterSaturation,Độ bão hòa,Saturation
+UiStrings.Brush_JitterSaturationTip,Đổi độ bão hòa của mỗi dấu ngẫu nhiên tối đa bấy nhiêu điểm,Changes each stamp's saturation randomly by up to this many points
+UiStrings.Brush_JitterSize,Kích thước,Size
+UiStrings.Brush_JitterSizeTip,Thu nhỏ mỗi dấu ngẫu nhiên tối đa bấy nhiêu %,Shrinks each stamp randomly by up to this %
+UiStrings.Brush_List,Cọ,Brush
+UiStrings.Brush_ListTip,"Cọ để vẽ (cọ của bạn, sau đó là cọ từ trang web hoặc tệp)","Brush to paint with (your brushes, then brushes from the website or files)"
+UiStrings.Brush_NamePrompt,Tên cọ:,Brush name:
+UiStrings.Brush_NewName,Cọ {number},Brush {number}
+UiStrings.Brush_NewTip,Cọ mới,New brush
+UiStrings.Brush_Opacity,Độ mờ đục,Opacity
+UiStrings.Brush_OpacityTip,Độ mờ đục của nét (%); chồng trong cùng nét không đậm thêm,Stroke opacity (%); overlapping within one stroke doesn't build up
+UiStrings.Brush_PressureOpacity,Lực bút → độ mờ đục,Pressure → opacity
+UiStrings.Brush_PressureOpacityTip,Mức lực bút ảnh hưởng đến độ mờ đục (%),How much pen pressure affects opacity (%)
+UiStrings.Brush_PressureSize,Lực bút → kích thước,Pressure → size
+UiStrings.Brush_PressureSizeTip,Mức lực bút ảnh hưởng đến kích thước (%; 100 = chạm nhẹ rất mảnh),How much pen pressure affects size (%; 100 = a light touch is very thin)
+UiStrings.Brush_PreviewTip,"Xem trước nét (nét lượn sóng với lực nhẹ, mạnh rồi nhẹ)",Stroke preview (a wavy stroke going from light to firm to light pressure)
+UiStrings.Brush_Publish,Xuất bản trực tuyến,Publish Online
+UiStrings.Brush_PublishTip,Chia sẻ cọ đã chọn trên cửa hàng tài nguyên của trang web (cần đăng nhập). Xuất bản lại sau khi sửa sẽ tạo phiên bản mới.,Share the chosen brush on the website's asset store (sign-in needed). Publishing again after changes makes a new version.
+UiStrings.Brush_ReadOnlyNote,Không thể sửa cọ đã nhận. Hãy nhân bản để sửa như cọ của bạn.,Received brushes can't be edited. Duplicate one to edit it as your own.
+UiStrings.Brush_RenameTip,Đổi tên cọ,Rename brush
+UiStrings.Brush_RestoreNothing,Đã có đủ cọ mặc định.,All default brushes are already there.
+UiStrings.Brush_RestoreTip,Khôi phục cọ mặc định (thêm lại cọ mặc định đã xóa),Restore default brushes (adds back deleted default brushes)
+UiStrings.Brush_Restored,Đã thêm lại {count} cọ mặc định.,Added back {count} default brushes.
+UiStrings.Brush_SaveFailed,Không lưu được cọ: {error},Couldn't save brushes: {error}
+UiStrings.Brush_Shape,Hình dạng,Shape
+UiStrings.Brush_SizeTip,"Kích thước đầu cọ (px); độ thon, lực bút, tốc độ và độ rung tính từ đây","Tip size in px; tapering, pressure, speed and jitter scale from this"
+UiStrings.Brush_Softness,Viền mềm,Soft edge
+UiStrings.Brush_SoftnessTip,"Mờ dần về viền đầu cọ (%; 0 = sắc nét, kích thước từ 3)","Fades toward the tip's edge (%; 0 = crisp, size 3 and up)"
+UiStrings.Brush_Spacing,Khoảng cách,Spacing
+UiStrings.Brush_SpacingTip,"Khoảng cách giữa các dấu (px, 1 = nét liền)",Distance between stamps in px (1 = continuous line)
+UiStrings.Brush_SpeedSize,Tốc độ → kích thước,Speed → size
+UiStrings.Brush_SpeedSizeTip,"Thay đổi kích thước khi vẽ nhanh (%; dương = dày hơn, âm = mảnh hơn)","Size change for fast strokes (%; above zero = thicker, below zero = thinner)"
+UiStrings.Brush_StartTaper,Thon đầu,Start taper
+UiStrings.Brush_StartTaperTip,"Nét bắt đầu mảnh và dày dần trên đoạn này (px, 0 = tắt)",The stroke starts thin and widens over this length in px (0 = off)
+UiStrings.Brush_TaperMin,Kích thước nhỏ nhất,Minimum size
+UiStrings.Brush_TaperMinTip,Kích thước ở đầu mảnh nhất (% của kích thước),"Size at the thinnest end, as a % of the size"
+UiStrings.Brush_TaperOpacity,Làm mờ cả độ mờ đục,Fade opacity too
+UiStrings.Brush_TaperOpacityTip,Chỗ nét thon lại thì độ mờ đục cũng giảm,"Where the stroke tapers, its opacity fades too"
+UiStrings.Brush_Texture,Vân,Texture
+UiStrings.Brush_TextureNoise,Chấm ngẫu nhiên (phun),Random dots (spray)
+UiStrings.Brush_TextureNone,Không (đặc),None (solid)
+UiStrings.Brush_TextureOrdered,Mẫu cố định (Bayer),Fixed pattern (Bayer)
+UiStrings.Brush_TextureTip,Chỉ tô một phần đầu cọ theo mật độ. Chấm ngẫu nhiên thay đổi theo từng dấu; mẫu cố định gắn với điểm ảnh của canvas nên chồng nét vẫn tô cùng điểm ảnh.,"Paints only part of the tip, set by density. Random dots change with every stamp; the fixed pattern is locked to canvas pixels, so overlapping paints the same pixels."
+UiStrings.Brush_TipGroup,Đầu cọ,Tip
 UiStrings.FileBrowser_AnimationBadge,Tệp hoạt ảnh — mở trong thẻ Hoạt ảnh,Animation file — opens in the Animation tab
 UiStrings.Anim_EditInDraw,Sửa trong Vẽ,Edit in Draw
 UiStrings.Anim_FormatUnity,Unity (prefab và clip hoạt ảnh),Unity (prefab and animation clips)
@@ -576,6 +664,7 @@ UiStrings.Anim_PreviewSceneFps,"0 (FPS của cảnh)","0 (scene FPS)"
 UiStrings.Anim_PreviewFpsTip,"FPS xem trước (0 = FPS của cảnh). Xem trước luôn phát.","Preview FPS (0 = scene FPS). The preview always plays."
 UiStrings.Anim_PreviewDockTip,"Hiện xem trước cạnh sân khấu, chia đôi / đưa về phía trên trình kiểm tra","Show the preview beside the stage, splitting it in half / put it back above the inspector"
 UiStrings.Anim_PreviewEmpty,"Không có gì để hiện","Nothing to show"
+UiStrings.LassoFill_Info,"Kéo một hình khép kín; khi nhả, bên trong sẽ được tô (điểm đầu và cuối tự nối). Trái = màu chính, phải = màu phụ (hoặc xóa nếu nút phải đặt là tẩy). Tuân theo đối xứng, vùng chọn và phạm vi khung. Nhấn nút còn lại khi đang kéo để hủy.","Drag a closed shape; when you let go its inside is filled (the start and end are joined for you). Left = primary color, right = secondary color (or erase, if the right button is set to erase). It follows symmetry, the selection and the frame range. Press the other button while dragging to cancel."
 UiStrings.Preview_ScaleManual,"Thủ công",Manual
 UiStrings.Anim_PreviewScaleTip,"Thu phóng: bấm để đổi Vừa khít → 1× → 2× → 4×, chuột phải để xem danh sách. Trên xem trước, con lăn = thu phóng, kéo = di chuyển (hiện Thủ công; chọn lại Vừa khít hoặc bội số sẽ căn giữa).","Zoom: click to step through Fit → 1× → 2× → 4×, right-click for the list. Over the preview, wheel = zoom and drag = pan (shown as Manual; choosing Fit or a multiple again re-centers)."
 UiStrings.Anim_ExportInBetween,"Vẽ giữa các khóa","Draw between keys"
@@ -5347,6 +5436,18 @@ UiStrings.SkinSettings_SavePresetTitle,Lưu thiết lập sẵn skin,Save skin p
 UiStrings.SkinSettings_SkinTip,"Áp dụng ""{1}"" cho ""{0}"" · Ctrl/⌘+nhấp = chọn cho thiết lập sẵn · kéo để sắp xếp lại (đầu tiên = mặc định) · nhấp chuột phải = menu","Apply ""{1}"" to ""{0}"" · Ctrl/⌘+click = pick for a preset · drag to reorder (first = default) · right-click = menu"
 UiStrings.SkinSettings_Title,Cài đặt skin,Skin settings
 UiStrings.SkinSettings_Unpick,Bỏ chọn,Unpick
+UiStrings.Smudge_Group,Làm nhòe,Smudge
+UiStrings.Smudge_Info,"Làm nhòe tác động nơi bạn kéo, với hình dạng và kích thước từ cài đặt cọ. Đẩy điểm ảnh không tạo màu mới, hợp để nắn lại pixel art (như liquify); Trộn làm các màu loang vào nhau. Tuân theo đối xứng, vùng chọn và hình ngoài canvas. Vì kết quả phụ thuộc vào hình nên không áp dụng cho khung khác.","Smudge works where you drag, using the shape and size from the brush settings. Push pixels never makes colors that aren't already there, so it's good for reshaping pixel art (like liquify); Blend smears colors together. It follows symmetry, the selection and art outside the canvas. Because the result depends on the picture, it doesn't apply to other frames."
+UiStrings.Smudge_Mode,Chế độ,Mode
+UiStrings.Smudge_ModeBlend,Trộn,Blend
+UiStrings.Smudge_ModePush,Đẩy điểm ảnh,Push pixels
+UiStrings.Smudge_ModeTip,Đẩy điểm ảnh: dời nguyên các điểm ảnh dưới đầu cọ theo hướng kéo (không có màu mới) · Trộn: kéo dài màu dính trên cọ (tạo màu trung gian),Push pixels: moves the pixels under the tip along the drag as they are (no new colors) · Blend: spreads the color picked up by the brush (makes in-between colors)
+UiStrings.Smudge_Strength,Mức độ,Strength
+UiStrings.Smudge_StrengthTip,Màu dính trên cọ được kéo đậm và xa đến mức nào khi trộn (%),How strongly and far the picked-up color spreads when blending (%)
+UiStrings.Stabilizer_Group,Chống rung,Stabilizer
+UiStrings.Stabilizer_Info,"Nét đuổi theo con trỏ một cách mượt mà thay vì bám sát, giúp giảm rung tay. Khi con trỏ dừng, nét vẫn bắt kịp; khi nhả, phần còn lại được vẽ để nét kết thúc tại chỗ nhả. Dùng chung cho Bút chì, Cọ, Bút chì dải màu, Bút hình, Tẩy, Làm sáng/tối, Dither, Cọ thay màu và Làm nhòe.","The stroke trails the pointer smoothly instead of following it exactly, which evens out hand shake. When the pointer stops, the line still catches up to it, and when you let go the rest is drawn so the stroke ends where you released. Shared by Pencil, Brush, Gradient Pencil, Shape Pen, Eraser, Dodge/Burn, Dither, Replace Color Brush and Smudge."
+UiStrings.Stabilizer_Strength,Mức độ,Strength
+UiStrings.Stabilizer_Tip,0 = tắt. Giá trị cao hơn khiến nét theo con trỏ chậm và mượt hơn,0 = off. Higher values make the stroke follow the pointer more slowly and smoothly
 UiStrings.StarPrompt_Body,Một ngôi sao trên GitHub giúp nhiều người tìm thấy Chickxel hơn và giúp duy trì việc phát triển.,A star on GitHub helps more people find Chickxel and keeps development going.
 UiStrings.StarPrompt_Button,Gắn sao trên GitHub,Star on GitHub
 UiStrings.StarPrompt_Heading,Bạn thích Chickxel chứ?,Enjoying Chickxel?
@@ -6522,6 +6623,8 @@ MainStrings.Tabs_TempTitle,Tiêu đề tạm thời…,Temporary title…
 MainStrings.Tabs_TempTitle_DialogTitle,Tiêu đề tạm thời,Temporary title
 MainStrings.Tabs_TempTitle_Prompt,"Hiển thị trên thẻ cho đến khi bạn lưu, và được đề xuất làm tên tệp khi lưu lần đầu (để trống để xóa).","Shown on the tab until you save, and suggested as the file name the first time you save (leave empty to clear)."
 MainStrings.Tabs_UnsavedTip,Thay đổi chưa lưu,Unsaved changes
+MainStrings.Tool_Brush_Hint,Vẽ bằng cọ tùy chỉnh đã chọn · Phải: màu phụ (hoặc tẩy) · Shift+nhấp: đường thẳng từ điểm cuối · Alt+nhấp: lấy màu,Paint with the chosen custom brush · Right: secondary color (or eraser) · Shift+click: line from last point · Alt+click: pick color
+MainStrings.Tool_Brush_Name,Cọ,Brush
 MainStrings.Tool_CurvePen_Hint,"Điểm: nhấp = điểm góc, kéo = điểm mượt · Vẽ tự do: nét kéo sẽ được khớp thành đường cong · kéo điểm và tay nắm để điều chỉnh · Enter xác nhận, Esc hủy · Alt+nhấp: lấy màu (trên điểm neo: chuyển điểm góc)","Points: click = corner point, drag = smooth point · Freehand: a dragged stroke is fitted into a curve · drag points and handles to adjust · Enter confirms, Esc cancels · Alt+click: pick color (on an anchor: toggle corner)"
 MainStrings.Tool_CurvePen_Name,Bút đường cong,Curve Pen
 MainStrings.Tool_Dither_Hint,"Tô bằng cách trộn màu chính và màu phụ theo mẫu (ô cờ, 25%, 75%)","Paints by mixing primary and secondary colors in a pattern (checker, 25%, 75%)"
@@ -6539,6 +6642,8 @@ MainStrings.Tool_GradientPencil_Hint,Vẽ như bút chì với màu từ dải m
 MainStrings.Tool_GradientPencil_Name,Bút chì dải màu,Gradient Pencil
 MainStrings.Tool_Gradient_Hint,"Kéo để tô từ điểm đầu đến điểm cuối (chỉ trong vùng chọn nếu có) · Shift: bước 45° · Điểm dừng màu, nội suy và dithering nằm trong cài đặt công cụ","Drag to paint from start point to end point (only inside the selection, if any) · Shift: 45° steps · Color stops, interpolation, and dithering are in tool settings"
 MainStrings.Tool_Gradient_Name,Dải màu,Gradient
+MainStrings.Tool_LassoFill_Hint,Kéo một hình để tô bên trong · Trái: màu chính · Phải: màu phụ (hoặc tẩy),Drag a shape to fill its inside · Left: primary color · Right: secondary color (or eraser)
+MainStrings.Tool_LassoFill_Name,Tô bằng lasso,Lasso Fill
 MainStrings.Tool_Lasso_Hint,"Kéo để vẽ đường bao; thả chuột sẽ khép thành vùng chọn. Kéo bên trong để di chuyển · Giữ khi nhấn Shift: thêm, Alt: trừ, Shift+Alt: giao · Enter: thả","Drag to draw an outline; it closes into a selection on release. Drag inside to move · Hold when pressing Shift: add, Alt: subtract, Shift+Alt: intersect · Enter: drop"
 MainStrings.Tool_Lasso_Name,Chọn lasso,Lasso select
 MainStrings.Tool_MagicWand_Hint,"Chọn vùng tương tự màu đã nhấp (dung sai, liền kề và lấy mẫu dùng chung cài đặt với Tô màu) · Shift: thêm, Alt: trừ, Shift+Alt: giao · Di chuyển: V/phím mũi tên","Selects areas similar to the clicked color (tolerance, contiguous, and sampling use the same settings as Fill) · Shift: add, Alt: subtract, Shift+Alt: intersect · Move: V/arrow keys"
@@ -6560,6 +6665,8 @@ MainStrings.Tool_ShapePen_Hint,Đóng dấu hình dạng đã chọn tại nơi 
 MainStrings.Tool_ShapePen_Name,Bút hình dạng,Shape Pen
 MainStrings.Tool_Shape_Hint,Shift: giữ tỷ lệ · U: viền/tô đặc · chọn hình dạng trong Tùy chọn công cụ,Shift: keep proportions · U: outline/filled · pick the shape in Tool options
 MainStrings.Tool_Shape_Name,Hình dạng,Shape
+MainStrings.Tool_Smudge_Hint,Đẩy điểm ảnh theo hướng kéo hoặc trộn màu (chế độ trong cài đặt công cụ) · Kích thước và hình dạng từ cài đặt cọ,Push pixels along the drag or blend colors (mode in tool settings) · Size and shape from the brush settings
+MainStrings.Tool_Smudge_Name,Làm nhòe,Smudge
 MainStrings.Tool_Text_Hint,"Kéo: hộp văn bản · Nhấp: văn bản một dòng · Nhấp vào văn bản: chỉnh sửa · Enter: xuống dòng · Esc / Ctrl+Enter / nhấp bên ngoài: xong · kích thước, in đậm, phông chữ trong Tùy chọn công cụ","Drag: text box · Click: one-line text · Click on text: edit it · Enter: new line · Esc / Ctrl+Enter / click outside: done · size, bold, fonts in Tool options"
 MainStrings.Tool_Text_Name,Văn bản,Text
 MainStrings.Ui_035,Kéo các đường xanh lá để đặt viền không bị kéo giãn (Unity Sprite Border) — cho nút và bảng giao diện,Drag the green lines to set borders that don't stretch (Unity Sprite Border) — for UI buttons and panels

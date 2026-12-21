@@ -68,7 +68,8 @@ public sealed partial class AssetManagerWindow
         AssetKinds.Gradient => 1,
         AssetKinds.EffectScript => 2,
         AssetKinds.ShapeSet => 3,
-        _ => 4,
+        AssetKinds.Brush => 4,
+        _ => 5,
     };
 
     internal static string KindText(string kind) => kind switch
@@ -76,6 +77,7 @@ public sealed partial class AssetManagerWindow
         AssetKinds.Gradient => UiStrings.Assets_KindGradient,
         AssetKinds.EffectScript => UiStrings.Assets_KindScript,
         AssetKinds.ShapeSet => UiStrings.Assets_KindShapeSet,
+        AssetKinds.Brush => UiStrings.Assets_KindBrush,
         _ => UiStrings.Assets_KindEffect,
     };
 

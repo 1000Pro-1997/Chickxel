@@ -67,6 +67,11 @@ public static class AssetKinds
 
     /// <summary>모양 펜 세트를 처음 읽는 앱 버전.</summary>
     public const string ShapeSetMinAppVersion = "1.14.120";
+    /// <summary>브러시 도구의 사용자 브러시 하나(<c>assets/brushes/*.json</c>, <see cref="BrushAssetFormat"/>). 앱 1.14.170부터 읽는다.</summary>
+    public const string Brush = "brush";
+
+    /// <summary>브러시를 처음 읽는 앱 버전.</summary>
+    public const string BrushMinAppVersion = "1.14.170";
 
     public static IReadOnlyList<AssetKindDefinition> All { get; } =
     [
@@ -88,6 +93,10 @@ public static class AssetKinds
             ShapeSetAssetFormat.Read,
             (value, _) => ShapeSetAssetFormat.Write(((ShapeSetAsset)value).Set),
             minAppVersion: ShapeSetMinAppVersion),
+        new(Brush, "assets/brushes/", [".json"],
+            BrushAssetFormat.Read,
+            (value, id) => BrushAssetFormat.Write(((BrushAsset)value).Preset with { Id = id }),
+            minAppVersion: BrushMinAppVersion),
     ];
 
     public static AssetKindDefinition? Find(string? kind) => All.FirstOrDefault(definition => definition.Kind == kind);
