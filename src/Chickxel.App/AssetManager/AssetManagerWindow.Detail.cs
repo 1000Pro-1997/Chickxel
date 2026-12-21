@@ -16,6 +16,7 @@ public sealed partial class AssetManagerWindow
         _detail.Children.Clear();
         if (Selected is { } entry) AssetDetail(entry);
         else if (SelectedSet is { } set && _shapeCtx is not null) ShapeSetDetail(set);
+        else if (SelectedBrush is { } brush && _shapeCtx is not null) BrushDetail(brush);
         else _detail.Children.Add(Dim(UiStrings.Assets_SelectHint));
     }
 
@@ -123,6 +124,10 @@ public sealed partial class AssetManagerWindow
                                          : "")));
         if (entry.ShapeSet is { } shapeSet)
             _detail.Children.Add(Dim(F(UiStrings.Assets_ShapeCount, shapeSet.Shapes.Count)));
+        if (entry.Brush is { } brushPreset) BrushEntryPreview(brushPreset, stroke: entry.PreviewPath is null);
+        var useBrush = entry.Brush is not null && _shapeCtx is not null
+            ? Ui.Button(VectorIcon.Brush, UiStrings.Assets_UseBrush, (_, _) => UseBrush(entry.Id)).Tip(UiStrings.Assets_UseBrushTip)
+            : null;
 
         if (entry.Recipe is { } recipe)
         {
@@ -148,6 +153,7 @@ public sealed partial class AssetManagerWindow
             bool listed = AssetPublishCheck.IsOwnListed(entry, handle);
             Actions(
                 favorite,
+                entry.Source == AssetSources.Local ? null : useBrush,
                 entry.Kind == AssetKinds.EffectScript
                     ? Ui.Button(VectorIcon.Sparkles, UiStrings.EffectMaker_EditIn, (_, _) =>
                     {
@@ -171,8 +177,11 @@ public sealed partial class AssetManagerWindow
         else
             Actions(
                 favorite,
-                Ui.Button(VectorIcon.Copy, entry.ShapeSet is null ? UiStrings.Assets_CopyToPersonal : UiStrings.Assets_CopyToMySets, (_, _) => CopyAsMine(entry))
-                    .Tip(entry.ShapeSet is null ? UiStrings.Assets_CopyToPersonalTip : UiStrings.Assets_CopyToMySetsTip),
+                useBrush,
+                Ui.Button(VectorIcon.Copy,
+                        entry.ShapeSet is not null ? UiStrings.Assets_CopyToMySets : entry.Brush is not null ? UiStrings.Assets_CopyToMyBrushes : UiStrings.Assets_CopyToPersonal,
+                        (_, _) => CopyAsMine(entry))
+                    .Tip(entry.ShapeSet is not null ? UiStrings.Assets_CopyToMySetsTip : entry.Brush is not null ? UiStrings.Assets_CopyToMyBrushesTip : UiStrings.Assets_CopyToPersonalTip),
                 entry.ShapeSet is { } received && _shapeCtx is not null
                     ? Ui.Button(VectorIcon.Image, UiStrings.Assets_EditOnCanvas, (_, _) => EditCopyOnCanvas(received)).Tip(UiStrings.Assets_EditCopyOnCanvasTip)
                     : null,
@@ -195,6 +204,17 @@ public sealed partial class AssetManagerWindow
     /// </summary>
     private void Import()
     {
+        if (IsBrushFilter && _shapeCtx is not null)
+        {
+            var picked = Ui.OpenFiles(this, UiStrings.Assets_ImportTitle, null,
+                new FileFilter(UiStrings.Assets_ImportBrushFileType, "*" + AssetPackage.Extension, "*" + AssetPackage.LegacyExtension, "*" + BrushLibrary.FileExtension),
+                new FileFilter(UiStrings.Assets_FileType, "*" + AssetPackage.Extension, "*" + AssetPackage.LegacyExtension),
+                BrushActions.FileFilter);
+            var brushFiles = picked.Where(BrushActions.IsBrushFile).ToList();
+            if (brushFiles.Count > 0) ImportBrushFiles(brushFiles);
+            foreach (var package in picked.Where(p => !BrushActions.IsBrushFile(p))) InstallFile(package);
+            return;
+        }
         if (IsShapeSetFilter && _shapeCtx is not null)
         {
             var paths = Ui.OpenFiles(this, UiStrings.Assets_ImportTitle, null,
@@ -297,6 +317,11 @@ public sealed partial class AssetManagerWindow
             await ShapeSetActions.PublishAsync(this, _shapeCtx, set);
             return;
         }
+        if (SelectedBrush is { } brush && _shapeCtx is not null)
+        {
+            await BrushActions.PublishAsync(this, _shapeCtx, brush);
+            return;
+        }
         string? handle = AppAssets.MyHandle;
         if (Selected is { } selected && !IsMineEntry(selected, handle))
         {
@@ -360,6 +385,7 @@ public sealed partial class AssetManagerWindow
                 renamed.Name = name;
                 AppAssets.Store.SaveShapeSet(entry.Id, renamed);
             }
+            else if (entry.Brush is { } brush) AppAssets.Store.SaveBrush(entry.Id, brush with { Name = name });
         });
     }
 
@@ -369,6 +395,11 @@ public sealed partial class AssetManagerWindow
     /// </summary>
     private void CopyAsMine(AssetEntry entry)
     {
+        if (entry.Brush is { } brush)
+        {
+            if (_shapeCtx is not null) SelectBrush(BrushActions.CopyToMine(_shapeCtx, brush with { Name = entry.DisplayName }));
+            return;
+        }
         if (entry.ShapeSet is { } set)
         {
             if (_shapeCtx is null) return;

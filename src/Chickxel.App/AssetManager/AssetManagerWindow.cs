@@ -121,6 +121,10 @@ public sealed partial class AssetManagerWindow : DialogBase
             async (sender, _) => await RestoreDefaults((Control)sender!, AssetKinds.Gradient, UiStrings.Assets_RestoreGradients)).Tip(UiStrings.Assets_RestoreGradientsTip);
         _restoreSets = Ui.Button(VectorIcon.Undo2, UiStrings.ShapePen_RestoreDefaultsTip,
             async (sender, _) => await RestoreDefaults((Control)sender!, AssetKinds.ShapeSet, UiStrings.ShapePen_RestoreDefaultsTip)).Tip(UiStrings.Assets_RestoreSetsTip);
+        _restoreBrushes = Ui.Button(VectorIcon.Undo2, UiStrings.Assets_RestoreBrushes, (_, _) =>
+        {
+            if (_shapeCtx is { } brushCtx) Ui.Info(this, BrushActions.RestoreDefaults(brushCtx), UiStrings.Assets_RestoreBrushes);
+        }).Tip(UiStrings.Brush_RestoreTip);
         _newSetFromCanvas = Ui.Button(VectorIcon.Film, UiStrings.Assets_NewSetFromCanvas, (_, _) => NewShapeSetFromCanvas()).Tip(UiStrings.Assets_NewSetFromCanvasTip);
         var toolbar = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 8, 0, 6) };
         toolbar.Children.AddRange([
@@ -129,6 +133,7 @@ public sealed partial class AssetManagerWindow : DialogBase
             publish.HelpAt(HelpPage, anchor: "Import from File"), _restoreEffects.HelpAt(HelpPage, anchor: "Import from File"),
             _restoreGradients.HelpAt(HelpPage, anchor: "Import from File"),
             _newSetFromCanvas.HelpAt("screen-asset-manager-shapes", anchor: "New set from canvas"), _restoreSets.HelpAt("screen-asset-manager-shapes", anchor: "New set from canvas"),
+            _restoreBrushes,
         ]);
         ShowToolbarFor();
         foreach (var child in toolbar.Children) child.Margin = new Thickness(0, 0, 8, 0);
@@ -136,7 +141,8 @@ public sealed partial class AssetManagerWindow : DialogBase
         _list.SelectionChanged += (_, _) =>
         {
             if (_refreshing) return;
-            _selectKey = Selected is { } entry ? AssetKey(entry.Id) : SelectedSet is { } set ? ShapeSetKey(set.Id) : null;
+            _selectKey = Selected is { } entry ? AssetKey(entry.Id) : SelectedSet is { } set ? ShapeSetKey(set.Id)
+                : SelectedBrush is { } brush ? BrushKey(brush.Id) : null;
             ShowDetail();
         };
         _list.HelpAt(HelpPage, anchor: "The list shows My assets");
@@ -171,11 +177,19 @@ public sealed partial class AssetManagerWindow : DialogBase
         });
         AppAssets.Changed += _onChanged;
         EventHandler onShapeSetsChanged = (_, _) => Dispatcher.UIThread.Post(Refresh);
-        if (_shapeCtx is not null) _shapeCtx.ShapeSetsChanged += onShapeSetsChanged;
+        if (_shapeCtx is not null)
+        {
+            _shapeCtx.ShapeSetsChanged += onShapeSetsChanged;
+            _shapeCtx.BrushesChanged += onShapeSetsChanged;
+        }
         Closed += (_, _) =>
         {
             AppAssets.Changed -= _onChanged;
-            if (_shapeCtx is not null) _shapeCtx.ShapeSetsChanged -= onShapeSetsChanged;
+            if (_shapeCtx is not null)
+            {
+                _shapeCtx.ShapeSetsChanged -= onShapeSetsChanged;
+                _shapeCtx.BrushesChanged -= onShapeSetsChanged;
+            }
             _closing.Cancel();
             if (s_current == this) s_current = null;
         };
@@ -243,6 +257,7 @@ public sealed partial class AssetManagerWindow : DialogBase
             _list.Items.Clear();
             var shown = Shown();
             if (IsShapeSetFilter) AddShapeSetRows(shown);
+            else if (IsBrushFilter) AddBrushRows(shown);
             else
                 // 내 것·받은 것을 나누지 않는다(내 것이 먼저) — 기본으로 넣은 공식 에셋도 받아 둔 에셋일 뿐
                 foreach (var entry in shown.Where(entry => entry.IsOwnedBy(handle)).Concat(shown.Where(entry => !entry.IsOwnedBy(handle))))
@@ -250,7 +265,7 @@ public sealed partial class AssetManagerWindow : DialogBase
             if (_list.Items.Count == 0)
                 _list.Items.Add(new ListBoxItem { Content = Ui.Label(UiStrings.Assets_EmptyInstalled), IsEnabled = false });
 
-            var rows = _list.Items.OfType<ListBoxItem>().Where(item => item.Tag is AssetEntry or StampSet).ToList();
+            var rows = _list.Items.OfType<ListBoxItem>().Where(item => item.Tag is AssetEntry or StampSet or Chickxel.Core.Edit.BrushPreset).ToList();
             var target = rows.FirstOrDefault(item => RowKey(item) == _selectKey) ?? rows.FirstOrDefault();
             _list.SelectedItem = target;
             _selectKey = target is null ? null : RowKey(target);
@@ -265,6 +280,7 @@ public sealed partial class AssetManagerWindow : DialogBase
     {
         AssetEntry entry => AssetKey(entry.Id),
         StampSet set => ShapeSetKey(set.Id),
+        Chickxel.Core.Edit.BrushPreset brush => BrushKey(brush.Id),
         _ => null,
     };
 
