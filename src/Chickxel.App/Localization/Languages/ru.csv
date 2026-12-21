@@ -563,6 +563,17 @@ UiStrings.Brush_FileType,Кисть Chickxel,Chickxel brush
 UiStrings.Brush_Group,Кисть,Brush
 UiStrings.Brush_ImportFailed,Не удалось прочитать как файлы кистей: {names},Couldn't read as brush files: {names}
 UiStrings.Brush_ImportTip,Импортировать файлы кистей,Import brush files
+UiStrings.Brush_Duplicate,Дублировать,Duplicate
+UiStrings.Brush_Export,Экспорт в файл…,Export to file…
+UiStrings.Brush_Manage,Управление кистями…,Manage brushes…
+UiStrings.Brush_ManageTip,"Открывает Менеджер ассетов › Установленные › Кисти с выбранной кистью. Свои и полученные кисти: использовать, переименовать, дублировать, экспортировать, импортировать, опубликовать онлайн или удалить.","Opens Asset Manager › Installed › Brushes with the selected brush. See your brushes and received brushes; use, rename, duplicate, export, import, publish online or delete them."
+UiStrings.Assets_RestoreBrushes,Восстановить стандартные кисти,Restore default brushes
+UiStrings.Assets_SourceMyBrushes,Мои кисти (инструмент «Кисть»),My brushes (Brush tool)
+UiStrings.Assets_UseBrush,Рисовать этой кистью,Paint with this brush
+UiStrings.Assets_UseBrushTip,Переключает на инструмент «Кисть» с этой кистью и закрывает окно.,Switches to the Brush tool with this brush and closes the window.
+UiStrings.Assets_CopyToMyBrushes,Копировать в мои кисти,Copy to my brushes
+UiStrings.Assets_CopyToMyBrushesTip,"Сохраняет полученный оригинал и создаёт редактируемую копию в ваших кистях, выбранную в инструменте «Кисть».","Keeps the received original and makes an editable copy in your brushes, selected in the Brush tool."
+UiStrings.Assets_ImportBrushFileType,"Пакеты ассетов, кисти","Asset packages, brushes"
 UiStrings.Brush_Imported,Импортированы кисти: {names},Imported brushes: {names}
 UiStrings.Brush_Info,"Кисть рисует, ставя отпечатки кончика вдоль штриха с заданным шагом. Ниже задаются форма, размер и текстура кончика, сужение в начале и конце (конец перерисовывается после отпускания), размер и непрозрачность от нажима и скорости, разброс положения, размера и цвета, а также источник цвета, непрозрачность и мягкий край. Изменения сразу сохраняются в выбранную кисть. Наложение в одном штрихе не усиливает цвет. Делитесь кистями через «Опубликовать онлайн»; кисть с сайта сначала продублируйте, чтобы изменить.","A brush paints by stamping its tip along the stroke at the set spacing. The boxes below set the tip shape, size and texture, tapering at the start and end (the end is repainted when you let go), size and opacity from pen pressure and speed, position, size and color jitter, and color source, opacity and soft edge. Changes are saved to the chosen brush right away. Overlapping within one stroke doesn't build up. Share brushes with Publish Online; duplicate a brush from the website to edit it."
 UiStrings.Brush_JitterBrightness,Яркость,Brightness

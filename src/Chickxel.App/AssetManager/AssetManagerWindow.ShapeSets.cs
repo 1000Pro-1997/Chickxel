@@ -53,9 +53,10 @@ public sealed partial class AssetManagerWindow
     private void ShowToolbarFor()
     {
         bool shapes = IsShapeSetFilter, gradients = _filter.SelectedIndex == FilterIndex(AssetKinds.Gradient);
-        _restoreEffects.IsVisible = !shapes && !gradients;
+        _restoreEffects.IsVisible = !shapes && !gradients && !IsBrushFilter;
         _restoreGradients.IsVisible = gradients;
         _restoreSets.IsVisible = shapes;
+        _restoreBrushes.IsVisible = IsBrushFilter && _shapeCtx is not null;
         _newSetFromCanvas.IsVisible = shapes && _shapeCtx is not null;
     }
 
@@ -163,6 +164,11 @@ public sealed partial class AssetManagerWindow
     /// </summary>
     private void ExportShown()
     {
+        if (IsBrushFilter && _shapeCtx is not null)
+        {
+            ExportShownBrushes();
+            return;
+        }
         if (!IsShapeSetFilter || _shapeCtx is null)
         {
             Export(Shown());

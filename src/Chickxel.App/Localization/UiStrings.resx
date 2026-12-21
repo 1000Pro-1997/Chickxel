@@ -11243,4 +11243,15 @@ Enter나 다른 도구·레이어·프레임으로 바꾸면 기본색(오른쪽
   <data name="Assets_KindBrush" xml:space="preserve"><value>브러시</value></data>
   <data name="Assets_ContentsBrushes" xml:space="preserve"><value>브러시 {0}개</value></data>
   <data name="Smudge_SizeTip" xml:space="preserve"><value>문지르기 붓 크기(px, 둥근 붓 — 연필 브러시와 따로 기억)</value></data>
+  <data name="Brush_Manage" xml:space="preserve"><value>브러시 관리…</value></data>
+  <data name="Brush_ManageTip" xml:space="preserve"><value>에셋 관리자의 설치됨 › 브러시를 열어 고른 브러시를 보입니다. 내 브러시와 받은 브러시를 보고, 쓰기·이름 바꾸기·복제·내보내기·가져오기·홈페이지에 올리기·지우기를 합니다.</value></data>
+  <data name="Assets_RestoreBrushes" xml:space="preserve"><value>기본 브러시 되돌리기</value></data>
+  <data name="Assets_SourceMyBrushes" xml:space="preserve"><value>내 브러시(브러시 도구)</value></data>
+  <data name="Assets_UseBrush" xml:space="preserve"><value>이 브러시로 그리기</value></data>
+  <data name="Assets_UseBrushTip" xml:space="preserve"><value>브러시 도구로 바꾸고 이 브러시를 고른 뒤 창을 닫습니다.</value></data>
+  <data name="Assets_CopyToMyBrushes" xml:space="preserve"><value>내 브러시로 복사</value></data>
+  <data name="Assets_CopyToMyBrushesTip" xml:space="preserve"><value>받은 원본은 그대로 두고 고칠 수 있는 내 브러시로 복사해 브러시 도구에서 고릅니다.</value></data>
+  <data name="Assets_ImportBrushFileType" xml:space="preserve"><value>에셋 패키지·브러시</value></data>
+  <data name="Brush_Duplicate" xml:space="preserve"><value>복제</value></data>
+  <data name="Brush_Export" xml:space="preserve"><value>파일로 내보내기…</value></data>
 </root>

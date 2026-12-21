@@ -5939,4 +5939,15 @@ A canvas you leave empty (auto), or an empty row, follows another side face draw
   <data name="Assets_KindBrush" xml:space="preserve"><value>Brush</value></data>
   <data name="Assets_ContentsBrushes" xml:space="preserve"><value>Brushes: {0}</value></data>
   <data name="Smudge_SizeTip" xml:space="preserve"><value>Smudge brush size in px (round; kept separately from the pencil brush)</value></data>
+  <data name="Brush_Manage" xml:space="preserve"><value>Manage brushes…</value></data>
+  <data name="Brush_ManageTip" xml:space="preserve"><value>Opens Asset Manager › Installed › Brushes with the selected brush. See your brushes and received brushes; use, rename, duplicate, export, import, publish online or delete them.</value></data>
+  <data name="Assets_RestoreBrushes" xml:space="preserve"><value>Restore default brushes</value></data>
+  <data name="Assets_SourceMyBrushes" xml:space="preserve"><value>My brushes (Brush tool)</value></data>
+  <data name="Assets_UseBrush" xml:space="preserve"><value>Paint with this brush</value></data>
+  <data name="Assets_UseBrushTip" xml:space="preserve"><value>Switches to the Brush tool with this brush and closes the window.</value></data>
+  <data name="Assets_CopyToMyBrushes" xml:space="preserve"><value>Copy to my brushes</value></data>
+  <data name="Assets_CopyToMyBrushesTip" xml:space="preserve"><value>Keeps the received original and makes an editable copy in your brushes, selected in the Brush tool.</value></data>
+  <data name="Assets_ImportBrushFileType" xml:space="preserve"><value>Asset packages, brushes</value></data>
+  <data name="Brush_Duplicate" xml:space="preserve"><value>Duplicate</value></data>
+  <data name="Brush_Export" xml:space="preserve"><value>Export to file…</value></data>
 </root>

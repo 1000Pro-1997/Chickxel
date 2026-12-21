@@ -39,8 +39,6 @@ public sealed partial class ToolOptionsPanel
     private ComboBox _smudgeMode = null!;
     private Control _smudgeStrengthRow = null!;
 
-    private static FileFilter BrushFileFilter => new(UiStrings.Brush_FileType, "*" + BrushLibrary.FileExtension);
-
     /// <summary>브러시·손떨림 보정·문지르기 묶음을 만든다(생성자에서 한 번).</summary>
     private void BuildBrushTool()
     {
@@ -57,18 +55,25 @@ public sealed partial class ToolOptionsPanel
             b.Focusable = false;
             return b;
         }
-        var newBrush = Icon(VectorIcon.Plus, UiStrings.Brush_NewTip, NewBrush);
-        var duplicate = Icon(VectorIcon.Copy, UiStrings.Brush_DuplicateTip, DuplicateBrush);
-        var rename = Icon(VectorIcon.Pencil, UiStrings.Brush_RenameTip, RenameBrush);
-        var delete = Danger(Icon(VectorIcon.Trash, UiStrings.Brush_DeleteTip, DeleteBrush));
+        var newBrush = Icon(VectorIcon.Plus, UiStrings.Brush_NewTip, () => { if (Owner is { } o) BrushActions.New(o, _ctx); });
+        var duplicate = Icon(VectorIcon.Copy, UiStrings.Brush_DuplicateTip, () => BrushActions.Add(_ctx, _ctx.BrushPreset));
+        var rename = Icon(VectorIcon.Pencil, UiStrings.Brush_RenameTip, () => { if (Owner is { } o) BrushActions.Rename(o, _ctx, _ctx.BrushPreset); });
+        var delete = Danger(Icon(VectorIcon.Trash, UiStrings.Brush_DeleteTip, () => { if (Owner is { } o) BrushActions.Delete(o, _ctx, _ctx.BrushPreset); }));
         var import = Icon(VectorIcon.Download, UiStrings.Brush_ImportTip, ImportBrushes);
         var export = Icon(VectorIcon.Upload, UiStrings.Brush_ExportTip, ExportBrush);
-        var restore = Icon(VectorIcon.Undo2, UiStrings.Brush_RestoreTip, RestoreDefaultBrushes);
-        var publish = Ui.Button(VectorIcon.Globe, UiStrings.Brush_Publish, async (_, _) => await PublishBrushAsync()).Tip(UiStrings.Brush_PublishTip);
-        publish.Focusable = false;
+        var restore = Icon(VectorIcon.Undo2, UiStrings.Brush_RestoreTip, () => ShowStatus(BrushActions.RestoreDefaults(_ctx)));
+        var publish = Ui.Button(VectorIcon.Globe, UiStrings.Brush_Publish, async (_, _) =>
+        {
+            if (Owner is { } o) await BrushActions.PublishAsync(o, _ctx, _ctx.BrushPreset);
+        }).Tip(UiStrings.Brush_PublishTip);
+        var manage = Ui.Button(VectorIcon.Package, UiStrings.Brush_Manage, (_, _) =>
+        {
+            if (Owner is { } o) AssetManagerWindow.OpenBrushes(o, _ctx.BrushPresetId);
+        }).Tip(UiStrings.Brush_ManageTip);
+        publish.Focusable = manage.Focusable = false;
         _brushMineOnly = [rename, delete, publish];
         var buttons = new WrapPanel { Orientation = Orientation.Horizontal, ItemSpacing = 2, LineSpacing = 2 };
-        buttons.Children.AddRange([newBrush, duplicate, rename, delete, import, export, restore, publish]);
+        buttons.Children.AddRange([newBrush, duplicate, rename, delete, import, export, restore, publish, manage]);
         _brushReadOnly = new TextBlock
         {
             Text = UiStrings.Brush_ReadOnlyNote, TextWrapping = TextWrapping.Wrap, Foreground = AppTheme.DimTextBrush, FontSize = AppTheme.SmallFontSize,
@@ -302,133 +307,16 @@ public sealed partial class ToolOptionsPanel
 
     private Window? Owner => Ui.WindowOf(this) as Window;
 
-    /// <summary>모음에 더하고 고른다(이름이 겹치면 " (2)" …).</summary>
-    private void AddBrush(BrushPreset preset)
-    {
-        var library = _ctx.Brushes;
-        var added = preset.Normalized() with { Id = Guid.NewGuid().ToString("N"), Name = library.UniqueName(preset.Name) };
-        library.Presets.Add(added);
-        _ctx.BrushPresetId = added.Id;
-        _ctx.NotifyBrushesEdited();
-    }
-
-    private void NewBrush()
-    {
-        if (Owner is not { } owner) return;
-        var names = _ctx.Brushes.Presets.Select(p => p.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        int n = 1;
-        while (names.Contains(UiStrings.FormatBrush_NewName(number: n))) n++;
-        if (InputDialog.Ask(owner, UiStrings.Brush_NewTip, UiStrings.Brush_NamePrompt, UiStrings.FormatBrush_NewName(number: n)) is not { } name) return;
-        AddBrush(EditorContext.DefaultBrushes()[0] with { Name = name });
-    }
-
-    private void DuplicateBrush() => AddBrush(_ctx.BrushPreset);
-
-    private void RenameBrush()
-    {
-        var p = _ctx.BrushPreset;
-        if (Owner is not { } owner || _ctx.IsInstalledBrush(p)) return;
-        if (InputDialog.Ask(owner, UiStrings.Brush_RenameTip, UiStrings.Brush_NamePrompt, p.Name) is not { } name || name == p.Name) return;
-        _ctx.EditBrushPreset(b => b with { Name = _ctx.Brushes.UniqueName(name, b.Id) });
-    }
-
-    private void DeleteBrush()
-    {
-        var p = _ctx.BrushPreset;
-        var library = _ctx.Brushes;
-        int at = library.Presets.FindIndex(b => b.Id == p.Id);
-        if (Owner is not { } owner || at < 0) return;
-        if (Ui.Ask(owner, UiStrings.FormatBrush_DeleteConfirm(name: p.Name), UiStrings.Brush_DeleteTip, MessageButtons.OKCancel, MessageIcon.Warning,
-                okText: UiStrings.Brush_Delete) != DialogResult.OK) return;
-        library.Presets.RemoveAt(at);
-        _ctx.BrushPresetId = library.Presets.Count > 0 ? library.Presets[Math.Min(at, library.Presets.Count - 1)].Id : null;
-        _ctx.NotifyBrushesEdited();
-    }
-
-    /// <summary>기본 브러시 되돌리기: 기본 브러시 중 같은 이름이 없는 것을 끝에 다시 더한다(고친 브러시는 그대로).</summary>
-    private void RestoreDefaultBrushes()
-    {
-        var library = _ctx.Brushes;
-        var names = library.Presets.Select(p => p.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        var missing = EditorContext.DefaultBrushes().Where(p => !names.Contains(p.Name)).ToList();
-        if (missing.Count == 0)
-        {
-            ShowStatus(UiStrings.Brush_RestoreNothing);
-            return;
-        }
-        library.Presets.AddRange(missing);
-        _ctx.NotifyBrushesEdited();
-        ShowStatus(UiStrings.FormatBrush_Restored(count: missing.Count));
-    }
-
     private void ImportBrushes()
     {
         if (Owner is not { } owner) return;
-        var paths = Ui.OpenFiles(owner, UiStrings.Brush_ImportTip, null, BrushFileFilter);
-        ImportBrushFiles(owner, _ctx, paths, ShowStatus);
-    }
-
-    /// <summary>브러시 파일들을 새 브러시로 더하고 마지막 것을 고른다(읽을 수 없는 파일은 모아 알림) — 캔버스에 파일을 끌어 놓을 때도 쓴다.</summary>
-    internal static void ImportBrushFiles(Window owner, EditorContext ctx, IReadOnlyList<string> paths, Action<string> status)
-    {
-        if (paths.Count == 0) return;
-        var failed = new List<string>();
-        var imported = new List<string>();
-        foreach (var path in paths)
-        {
-            BrushPreset? preset = null;
-            try { preset = BrushFormat.ParseFile(File.ReadAllText(path), Path.GetFileNameWithoutExtension(path)); }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
-            if (preset is null)
-            {
-                failed.Add(Path.GetFileName(path));
-                continue;
-            }
-            var added = preset with { Id = Guid.NewGuid().ToString("N"), Name = ctx.Brushes.UniqueName(preset.Name) };
-            ctx.Brushes.Presets.Add(added);
-            ctx.BrushPresetId = added.Id;
-            imported.Add(added.Name);
-        }
-        if (imported.Count > 0)
-        {
-            ctx.NotifyBrushesEdited();
-            status(UiStrings.FormatBrush_Imported(names: string.Join(", ", imported)));
-        }
-        if (failed.Count > 0) Ui.Error(owner, UiStrings.FormatBrush_ImportFailed(names: string.Join(", ", failed)));
+        if (BrushActions.Import(owner, _ctx, Ui.OpenFiles(owner, UiStrings.Brush_ImportTip, null, BrushActions.FileFilter)) is { Count: > 0 } imported)
+            ShowStatus(BrushActions.ImportedText(imported));
     }
 
     private void ExportBrush()
     {
-        var p = _ctx.BrushPreset;
-        if (Owner is not { } owner) return;
-        var suggested = ProjectFileName.BaseNameFor(p.Name) + BrushLibrary.FileExtension;
-        if (Ui.SaveFile(owner, UiStrings.Brush_ExportTip, null, suggested, BrushLibrary.FileExtension, BrushFileFilter) is not { } path) return;
-        try
-        {
-            AtomicFile.WriteText(path, BrushFormat.SerializeFile(p));
-            ShowStatus(UiStrings.FormatBrush_Exported(path: path));
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-        {
-            Ui.Error(owner, UiStrings.FormatBrush_ExportFailed(error: ex.Message));
-        }
-    }
-
-    /// <summary>
-    /// 고른 내 브러시를 홈페이지(상점)에 올린다: 지금 값을 내 에셋으로 떠 두고(같은 이름으로 떠 둔 것이 있으면 그 자리 — 다시 올리면 새 버전) 게시 창을 연다(로그인 필요).
-    /// </summary>
-    private async Task PublishBrushAsync()
-    {
-        var p = _ctx.BrushPreset;
-        if (Owner is not { } owner || _ctx.IsInstalledBrush(p)) return;
-        string? handle = AppAssets.MyHandle;
-        var existing = AppAssets.Catalog.Brushes.FirstOrDefault(entry => entry.Source == AssetSources.Local && entry.IsOwnedBy(handle)
-                                                                         && string.Equals(entry.Name, p.Name, StringComparison.OrdinalIgnoreCase));
-        AssetEntry? saved = null;
-        if (!AppAssets.Try(owner, () => saved = existing is not null && existing.Brush is { } stored && stored with { Id = p.Id } == p
-                ? existing
-                : AppAssets.Store.SaveBrush(existing?.Id, p), UiStrings.Assets_ActionError) || saved is null) return;
-        await AssetPublishDialog.RunAsync(owner, saved.Id);
+        if (Owner is { } owner && BrushActions.Export(owner, _ctx.BrushPreset) is { } path) ShowStatus(UiStrings.FormatBrush_Exported(path: path));
     }
 
     /// <summary>브러시·보정·문지르기 묶음 안 컨트롤의 가이드 자리(아니면 null).</summary>
