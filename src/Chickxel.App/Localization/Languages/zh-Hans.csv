@@ -5475,13 +5475,15 @@ UiStrings.SkinSettings_SkinTip,将“{1}”应用到“{0}” · Ctrl/⌘+单击
 UiStrings.SkinSettings_Title,皮肤设置,Skin settings
 UiStrings.SkinSettings_Unpick,取消选择,Unpick
 UiStrings.Smudge_Group,涂抹,Smudge
-UiStrings.Smudge_Info,涂抹使用画笔设置的形状和大小作用于拖动处。推动像素不会产生新颜色，适合调整像素画的形状（类似液化）；混合会让颜色晕开。遵循对称、选区和画布外的图像。由于结果取决于画面，不会应用到其他帧。,"Smudge works where you drag, using the shape and size from the brush settings. Push pixels never makes colors that aren't already there, so it's good for reshaping pixel art (like liquify); Blend smears colors together. It follows symmetry, the selection and art outside the canvas. Because the result depends on the picture, it doesn't apply to other frames."
+UiStrings.Smudge_Info,涂抹的效果类似 Photoshop 的涂抹工具：沾取按下处的颜色，沿拖动方向一边拖动一边混合。强度和大小越大，涂抹得越远，中心比边缘更强。笔压会降低强度。推动像素会在不产生新颜色的情况下移动像素，用于调整像素画的形状（类似液化）。遵循对称、选区和画布外的图像。由于结果取决于画面，不会应用到其他帧。,"Smudge works like Photoshop's smudge tool: it picks up the color where you press and drags it along, blending as it goes. Higher strength and larger sizes smear farther, and the center is stronger than the edge. Pen pressure lowers the strength. Push pixels moves pixels without making new colors, for reshaping pixel art (like liquify). It follows symmetry, the selection and art outside the canvas. Because the result depends on the picture, it doesn't apply to other frames."
 UiStrings.Smudge_Mode,方式,Mode
 UiStrings.Smudge_ModeBlend,混合,Blend
 UiStrings.Smudge_ModePush,推动像素,Push pixels
 UiStrings.Smudge_ModeTip,推动像素：把笔尖下的像素原样沿拖动方向移动（不产生新颜色） · 混合：推开画笔沾到的颜色（产生中间色）,Push pixels: moves the pixels under the tip along the drag as they are (no new colors) · Blend: spreads the color picked up by the brush (makes in-between colors)
 UiStrings.Smudge_Strength,强度,Strength
 UiStrings.Smudge_StrengthTip,混合时画笔沾到的颜色推开的浓度和距离（%）,How strongly and far the picked-up color spreads when blending (%)
+UiStrings.Smudge_SizeTip,涂抹笔刷大小（像素，圆形 — 与铅笔笔刷分开记忆）,Smudge brush size in px (round; kept separately from the pencil brush)
+MainStrings.Tool_Smudge_Hint,沿拖动方向拖开颜色以涂抹，或推动像素（方式、大小和强度在工具设置中） · 笔压会改变强度,"Drag colors along to smear them, or push pixels (mode, size and strength in tool settings) · Pen pressure changes the strength"
 UiStrings.Stabilizer_Group,防抖,Stabilizer
 UiStrings.Stabilizer_Info,笔画平滑地追随指针而非完全贴合，从而减轻手抖。指针停下时线条仍会追上；松开时会补画剩余部分，使笔画结束在松开的位置。铅笔、画笔、渐变铅笔、形状笔、橡皮擦、减淡/加深、抖动、替换颜色画笔和涂抹共用此设置。,"The stroke trails the pointer smoothly instead of following it exactly, which evens out hand shake. When the pointer stops, the line still catches up to it, and when you let go the rest is drawn so the stroke ends where you released. Shared by Pencil, Brush, Gradient Pencil, Shape Pen, Eraser, Dodge/Burn, Dither, Replace Color Brush and Smudge."
 UiStrings.Stabilizer_Strength,强度,Strength
@@ -6681,7 +6683,6 @@ MainStrings.Tool_ShapePen_Hint,在点击处盖印所选形状（拖动时按间�
 MainStrings.Tool_ShapePen_Name,形状笔,Shape Pen
 MainStrings.Tool_Shape_Hint,Shift：保持比例 · U：轮廓/填充 · 在工具设置中选择形状,Shift: keep proportions · U: outline/filled · pick the shape in Tool options
 MainStrings.Tool_Shape_Name,形状,Shape
-MainStrings.Tool_Smudge_Hint,沿拖动方向推动像素或混合颜色（方式在工具设置中） · 大小和形状取自画笔设置,Push pixels along the drag or blend colors (mode in tool settings) · Size and shape from the brush settings
 MainStrings.Tool_Smudge_Name,涂抹,Smudge
 MainStrings.Tool_Text_Hint,拖动：文本框 · 点击：单行文字 · 点击文字：编辑 · Enter：换行 · Esc / Ctrl+Enter / 点击外部：完成 · 字号、粗体、字体在工具设置中,"Drag: text box · Click: one-line text · Click on text: edit it · Enter: new line · Esc / Ctrl+Enter / click outside: done · size, bold, fonts in Tool options"
 MainStrings.Tool_Text_Name,文字,Text

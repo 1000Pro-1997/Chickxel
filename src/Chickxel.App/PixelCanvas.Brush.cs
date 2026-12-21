@@ -48,7 +48,12 @@ public sealed partial class PixelCanvas
 
     /// <summary>커서·Shift 직선 미리보기에 쓸 도장(브러시 도구 = 고른 브러시의 모양·크기).</summary>
     private BrushFootprint CursorBrush
-        => _ctx.Tool == ToolKind.Brush && _ctx.BrushPreset is var preset ? BrushFootprint.Get(preset.Shape, preset.Size) : _ctx.Brush;
+        => _ctx.Tool switch
+        {
+            ToolKind.Brush => BrushFootprint.Get(_ctx.BrushPreset.Shape, _ctx.BrushPreset.Size),
+            ToolKind.Smudge => _ctx.SmudgeBrush,
+            _ => _ctx.Brush,
+        };
 
     /// <summary>펜이면 필압(0~1), 그 밖은 1.</summary>
     private static float PressureOf(PointerPoint pt, IPointer pointer)
@@ -254,22 +259,25 @@ public sealed partial class PixelCanvas
         var variants = MirrorVariants();
         _smudgeCarry = new Dictionary<(int, Point), Color32>();
         for (int v = 0; v < variants.Count; v++)
-            foreach (var o in _ctx.Brush.Offsets)
+            foreach (var o in _ctx.SmudgeBrush.Offsets)
                 _smudgeCarry[(v, o)] = PixelAt(img, Wrap(axes.Flip(new Point(at.X + o.X, at.Y + o.Y), variants[v].X, variants[v].Y)));
     }
 
     /// <summary>
-    /// 문지르기 한 걸음(<paramref name="from"/> → 이웃 칸 <paramref name="to"/>): 픽셀 밀기는 도장 안 픽셀을 그대로 한 칸 옮기고,
-    /// 섞어 문지르기는 붓에 묻은 색을 세기만큼 섞어 바른 뒤 붓 색을 바른 색으로 바꾼다. 대칭 자리는 뒤집어 같은 일을 한다.
+    /// 문지르기 한 걸음(<paramref name="from"/> → 이웃 칸 <paramref name="to"/>): 문지르기는 붓에 묻은 색을 세기(필압 반영, 가장자리로 갈수록 약하게)만큼
+    /// 섞어 바른 뒤 붓 색을 바른 색으로 바꾸고(포토샵 손가락 도구처럼 끄는 방향으로 색이 끌려감), 픽셀 밀기는 도장 안 픽셀을 그대로 한 칸 옮긴다.
+    /// 대칭 자리는 뒤집어 같은 일을 한다.
     /// </summary>
     private void SmudgeStep(Point from, Point to)
     {
         var img = _ctx.EditImage!;
         var clip = _ctx.Selection.Clip;
         var axes = _ctx.MirrorAxes;
-        var offsets = _ctx.Brush.Offsets;
+        var brush = _ctx.SmudgeBrush;
+        var offsets = brush.Offsets;
         var variants = MirrorVariants();
-        float amount = _ctx.SmudgeStrength / 100f;
+        float amount = Smudge.StepAmount(_ctx.SmudgeStrength, brush.Size, _pressure);
+        double center = (brush.Size - 1) / 2.0 - brush.Start;
         var moved = new Color32[offsets.Count];
         for (int v = 0; v < variants.Count; v++)
         {
@@ -283,7 +291,8 @@ public sealed partial class PixelCanvas
                     var m = At(to, offsets[i]);
                     if (!Writable(m)) continue;
                     var key = (v, offsets[i]);
-                    var mixed = Smudge.Mix(PixelAt(img, m), carry.TryGetValue(key, out var held) ? held : PixelAt(img, m), amount);
+                    float a = amount * Smudge.Falloff(offsets[i].X - center, offsets[i].Y - center, brush.Size);
+                    var mixed = Smudge.Mix(PixelAt(img, m), carry.TryGetValue(key, out var held) ? held : PixelAt(img, m), a);
                     Put(img, m, mixed);
                     carry[key] = mixed;
                 }

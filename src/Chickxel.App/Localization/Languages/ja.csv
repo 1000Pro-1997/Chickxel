@@ -5475,13 +5475,15 @@ UiStrings.SkinSettings_SkinTip,「{0}」に「{1}」を適用 · Ctrl/⌘+クリ
 UiStrings.SkinSettings_Title,スキン設定,Skin settings
 UiStrings.SkinSettings_Unpick,選択解除,Unpick
 UiStrings.Smudge_Group,指先,Smudge
-UiStrings.Smudge_Info,指先はブラシ設定の形とサイズでドラッグした場所に効きます。ピクセルを押し出すは新しい色を作らないのでピクセルアートの形を整える(ゆがみのような)のに向き、混ぜるは色をにじませます。対称・選択範囲・キャンバス外の絵に従います。結果が絵によって変わるため、適用フレームは使いません。,"Smudge works where you drag, using the shape and size from the brush settings. Push pixels never makes colors that aren't already there, so it's good for reshaping pixel art (like liquify); Blend smears colors together. It follows symmetry, the selection and art outside the canvas. Because the result depends on the picture, it doesn't apply to other frames."
+UiStrings.Smudge_Info,指先は Photoshop の指先ツールのように、押した場所の色をブラシに取ってドラッグ方向へ引きのばしながら混ぜます。強さとサイズが大きいほど遠くまでのび、中心は縁より強く効きます。筆圧で強さが弱まります。ピクセルを押し出すは新しい色を作らずにピクセルを動かし、ピクセルアートの形を整える(ゆがみのような)ときに使います。対称・選択範囲・キャンバス外の絵に従い、結果が絵によって変わるため適用フレームは使いません。,"Smudge works like Photoshop's smudge tool: it picks up the color where you press and drags it along, blending as it goes. Higher strength and larger sizes smear farther, and the center is stronger than the edge. Pen pressure lowers the strength. Push pixels moves pixels without making new colors, for reshaping pixel art (like liquify). It follows symmetry, the selection and art outside the canvas. Because the result depends on the picture, it doesn't apply to other frames."
 UiStrings.Smudge_Mode,方式,Mode
 UiStrings.Smudge_ModeBlend,混ぜる,Blend
 UiStrings.Smudge_ModePush,ピクセルを押し出す,Push pixels
 UiStrings.Smudge_ModeTip,ピクセルを押し出す: 先端の下のピクセルをそのままドラッグ方向へ動かします(新しい色は出ません) · 混ぜる: ブラシに付いた色を伸ばします(中間色ができます),Push pixels: moves the pixels under the tip along the drag as they are (no new colors) · Blend: spreads the color picked up by the brush (makes in-between colors)
 UiStrings.Smudge_Strength,強さ,Strength
 UiStrings.Smudge_StrengthTip,混ぜるとき、ブラシに付いた色をどれだけ濃く遠くまで伸ばすか(%),How strongly and far the picked-up color spreads when blending (%)
+UiStrings.Smudge_SizeTip,指先ブラシのサイズ(px、丸ブラシ — 鉛筆のブラシとは別に記憶),Smudge brush size in px (round; kept separately from the pencil brush)
+MainStrings.Tool_Smudge_Hint,ドラッグ方向に色を引きのばしてにじませるか、ピクセルを押し出す(方式・サイズ・強さはツール設定) · 筆圧で強さが変わります,"Drag colors along to smear them, or push pixels (mode, size and strength in tool settings) · Pen pressure changes the strength"
 UiStrings.Stabilizer_Group,手ブレ補正,Stabilizer
 UiStrings.Stabilizer_Info,線がポインターをそのまま追わず、なめらかに後から追うので手ブレが減ります。ポインターを止めても線は追いつき、手を離すと残りを描いて離した位置で終わります。鉛筆・ブラシ・グラデーション鉛筆・シェイプペン・消しゴム・覆い焼き/焼き込み・ディザ・色置換ブラシ・指先で共通です。,"The stroke trails the pointer smoothly instead of following it exactly, which evens out hand shake. When the pointer stops, the line still catches up to it, and when you let go the rest is drawn so the stroke ends where you released. Shared by Pencil, Brush, Gradient Pencil, Shape Pen, Eraser, Dodge/Burn, Dither, Replace Color Brush and Smudge."
 UiStrings.Stabilizer_Strength,強さ,Strength
@@ -6681,7 +6683,6 @@ MainStrings.Tool_ShapePen_Hint,選んだ形をクリック位置にスタンプ�
 MainStrings.Tool_ShapePen_Name,シェイプペン,Shape Pen
 MainStrings.Tool_Shape_Hint,Shift：比率固定 · U：輪郭/塗り · 形はツール設定で選択,Shift: keep proportions · U: outline/filled · pick the shape in Tool options
 MainStrings.Tool_Shape_Name,図形,Shape
-MainStrings.Tool_Smudge_Hint,ドラッグ方向にピクセルを押し出すか色を混ぜて伸ばす(方式はツール設定) · サイズと形はブラシ設定,Push pixels along the drag or blend colors (mode in tool settings) · Size and shape from the brush settings
 MainStrings.Tool_Smudge_Name,指先,Smudge
 MainStrings.Tool_Text_Hint,ドラッグ：テキストボックス · クリック：1行テキスト · テキスト上をクリック：編集 · Enter：改行 · Esc / Ctrl+Enter / 外側をクリック：完了 · サイズ・太字・フォントはツール設定で,"Drag: text box · Click: one-line text · Click on text: edit it · Enter: new line · Esc / Ctrl+Enter / click outside: done · size, bold, fonts in Tool options"
 MainStrings.Tool_Text_Name,テキスト,Text

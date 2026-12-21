@@ -14,8 +14,9 @@ public sealed partial class EditorContext
     private IReadOnlyList<BrushPreset> _installedBrushes = [];
     private string? _brushPresetId;
     private int _stabilizer;
-    private SmudgeMode _smudgeMode;
+    private SmudgeMode _smudgeMode = SmudgeMode.Blend;
     private int _smudgeStrength = Smudge.DefaultStrength;
+    private int _smudgeSize = Smudge.DefaultSize;
 
     /// <summary>내 브러시 모음이 바뀜(더하기·지우기·이름·값) — 메인 창이 파일에 저장한다.</summary>
     public event EventHandler? BrushesChanged;
@@ -101,8 +102,18 @@ public sealed partial class EditorContext
     public SmudgeMode SmudgeMode
     {
         get => _smudgeMode;
-        set { if (!Enum.IsDefined(value)) value = SmudgeMode.Push; if (_smudgeMode == value) return; _smudgeMode = value; OptionsChanged(); }
+        set { if (!Enum.IsDefined(value)) value = SmudgeMode.Blend; if (_smudgeMode == value) return; _smudgeMode = value; OptionsChanged(); }
     }
+
+    /// <summary>문지르기 붓 크기(px, 둥근 붓 — 연필·지우개 브러시와 따로 기억).</summary>
+    public int SmudgeSize
+    {
+        get => _smudgeSize;
+        set { value = Math.Clamp(value, 1, BrushFootprint.MaxSize); if (_smudgeSize == value) return; _smudgeSize = value; OptionsChanged(); }
+    }
+
+    /// <summary>문지르기 붓 도장(둥근 모양).</summary>
+    public BrushFootprint SmudgeBrush => BrushFootprint.Get(BrushShape.Circle, _smudgeSize);
 
     /// <summary>섞어 문지르기 세기(%, 1~100 — 클수록 붓에 묻은 색이 멀리 번짐).</summary>
     public int SmudgeStrength

@@ -192,6 +192,24 @@ public class SmudgeTests
         Assert.InRange((int)mixed.A, 127, 128);
         Assert.Equal(new Color32(200, 100, 50), Smudge.Mix(Color32.Black, new Color32(200, 100, 50), 1f));
     }
+
+    [Fact]
+    public void Bigger_brushes_carry_color_farther_and_pressure_weakens_it()
+    {
+        Assert.Equal(0.5f, Smudge.StepAmount(50, 4), 3);
+        float big = Smudge.StepAmount(50, 16);
+        Assert.Equal(0.5, Math.Pow(big, 4), 3);
+        Assert.True(Smudge.StepAmount(50, 16, pressure: 0.5f) < big);
+        Assert.Equal(1f, Smudge.StepAmount(100, 8), 3);
+    }
+
+    [Fact]
+    public void Falloff_is_full_in_the_center_and_soft_at_the_edge()
+    {
+        Assert.Equal(1f, Smudge.Falloff(0, 0, 9));
+        Assert.True(Smudge.Falloff(4, 0, 9) < Smudge.Falloff(2, 0, 9));
+        Assert.Equal(1f, Smudge.Falloff(1, 1, 2));
+    }
 }
 
 public class BrushFormatTests

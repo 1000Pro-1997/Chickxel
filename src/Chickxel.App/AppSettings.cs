@@ -231,8 +231,10 @@ public sealed class AppSettings
     /// <summary>손떨림 보정 세기(0 = 끔, 끌어 그리는 도구 공통).</summary>
     public int Stabilizer { get; set; }
     /// <summary>문지르기 방식과 섞어 문지르기 세기(%).</summary>
-    public SmudgeMode SmudgeMode { get; set; }
+    public SmudgeMode SmudgeMode { get; set; } = SmudgeMode.Blend;
     public int SmudgeStrength { get; set; } = Smudge.DefaultStrength;
+    /// <summary>문지르기 붓 크기(px).</summary>
+    public int SmudgeSize { get; set; } = Smudge.DefaultSize;
     /// <summary>대칭 그리기 축을 피벗에 둔다(좌우·상하 대칭 켜기 자체는 저장하지 않음).</summary>
     public bool MirrorAtPivot { get; set; }
     public string PrimaryColor { get; set; } = "#000000";

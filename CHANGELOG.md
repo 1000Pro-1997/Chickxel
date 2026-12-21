@@ -12,7 +12,7 @@ When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This 
 ### Stabilizer, Lasso Fill and Smudge
 - **Stabilizer** (0–10) smooths strokes for the Pencil, Brush, Eraser and other drag tools; the line catches up when you stop and ends where you let go.
 - **Lasso Fill** (in the Fill slot) fills the inside of a shape you drag.
-- **Smudge** (in the Dodge/Burn slot) pushes pixels along the drag without making new colors, or blends colors with a set strength.
+- **Smudge** (in the Dodge/Burn slot) works like Photoshop's: it picks up color and drags it along, farther with higher strength and bigger sizes, and pen pressure lowers the strength. **Push pixels** moves pixels without making new colors, like liquify.
 
 ## v1.14.169 (2026-12-19)
 

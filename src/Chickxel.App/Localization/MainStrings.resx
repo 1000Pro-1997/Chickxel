@@ -1150,5 +1150,5 @@
   <data name="Tool_LassoFill_Name" xml:space="preserve"><value>올가미 채우기</value></data>
   <data name="Tool_LassoFill_Hint" xml:space="preserve"><value>끌어 그린 모양 안을 칠하기 · 왼쪽: 기본색 · 오른쪽: 보조색(또는 지우개)</value></data>
   <data name="Tool_Smudge_Name" xml:space="preserve"><value>문지르기</value></data>
-  <data name="Tool_Smudge_Hint" xml:space="preserve"><value>끄는 방향으로 픽셀을 밀거나 색을 섞어 펴 바르기(방식은 도구 설정) · 크기·모양은 브러시 설정</value></data>
+  <data name="Tool_Smudge_Hint" xml:space="preserve"><value>끄는 방향으로 색을 끌어 번지게 하거나 픽셀을 밀기(방식·크기·세기는 도구 설정) · 펜 필압이 세기를 바꿈</value></data>
 </root>

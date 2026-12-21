@@ -738,9 +738,8 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
     {
         var tool = _ctx.Tool;
         bool shape = tool == ToolKind.Shape;
-        bool brush = shape || tool is ToolKind.Pencil or ToolKind.GradientPencil or ToolKind.Eraser or ToolKind.Dodge or ToolKind.Dither or ToolKind.ReplaceBrush
-            or ToolKind.Smudge;
-        bool paint = brush || tool is ToolKind.Fill or ToolKind.ShapePen or ToolKind.CurvePen or ToolKind.Brush or ToolKind.LassoFill;
+        bool brush = shape || tool is ToolKind.Pencil or ToolKind.GradientPencil or ToolKind.Eraser or ToolKind.Dodge or ToolKind.Dither or ToolKind.ReplaceBrush;
+        bool paint = brush || tool is ToolKind.Fill or ToolKind.ShapePen or ToolKind.CurvePen or ToolKind.Brush or ToolKind.LassoFill or ToolKind.Smudge;
 
         _title.Text = string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_ToolOptionsPanel_Refresh_2AA5BFEE57,MainForm.ToolName(tool));
         _shapeBox.IsVisible = tool == ToolKind.Shape;
