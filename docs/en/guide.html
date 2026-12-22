@@ -487,7 +487,7 @@
 <li>A required step has no <strong>Next</strong>; do what the bubble says and it moves on by itself.</li>
 <li>An optional step moves on with <strong>Next</strong>.</li>
 <li>Windows without a bubble (such as the AI status check or the account window) stay usable during a tutorial.</li>
-<li>Tutorials for the big tools (<a class="term" href="#pixelate">Pixelate</a>, 3D model, <a class="term" href="#model-pixel3d">Pixel to 3D</a>, Maker) start by asking you to click that tool's <a href="#screen-workspaces">workspace tab</a> instead of a menu. Tutorials done in the Draw workspace start by asking you to click the <strong>Draw</strong> tab.</li>
+<li>Tutorials for the big tools (<a class="term" href="#pixelate">Pixelate</a>, 3D model, <a class="term" href="#model-pixel3d">Pixel to 3D</a>, <a class="term" href="#screen-effect-maker">AI Maker</a>) start by asking you to click that tool's <a href="#screen-workspaces">workspace tab</a> instead of a menu. Tutorials done in the Draw workspace start by asking you to click the <strong>Draw</strong> tab.</li>
 </ul>
 <h4>The tutorials</h4>
 <div class="table-wrap"><table>
@@ -760,7 +760,7 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Page</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><a href="#screen-workspaces">Workspace tabs</a></td><td>Switch between Draw, Animation, <a class="term" href="#model-pixel3d">Pixel to 3D</a>, 3D model, <a class="term" href="#pixelate">Pixelate</a> and Maker; pop tools out into windows</td></tr>
+<tr><td><a href="#screen-workspaces">Workspace tabs</a></td><td>Switch between Draw, Animation, <a class="term" href="#model-pixel3d">Pixel to 3D</a>, 3D model, <a class="term" href="#pixelate">Pixelate</a> and <a class="term" href="#screen-effect-maker">AI Maker</a>; pop tools out into windows</td></tr>
 <tr><td><a href="#screen-common-controls">Number fields and menus</a></td><td>Changing <a class="term" href="#screen-common-controls">number fields</a>, expressions, right-click value lists, menus, size fields</td></tr>
 <tr><td><a href="#screen-top-bar-view">View options</a></td><td>Turning grids, <a class="term" href="#screen-top-bar-view">tiled mode</a>, pivots, <a class="term" href="#screen-top-bar">onion skin</a> and effects on or off, and their settings</td></tr>
 <tr><td><a href="#screen-outside-canvas">Outside-canvas view</a></td><td>Show artwork beyond the <a class="term" href="#screen-canvas">canvas</a> opaque or translucent, or hide it</td></tr>
@@ -824,7 +824,7 @@
 </ul>
 
 <h3 id="screen-workspaces">Workspace tabs</h3>
-<figure class="shot"><img src="../assets/guide/screen-workspaces.png" alt="The workspace tabs on the left of the top bar: the Draw tab with a light background and blue underline, dim Animation, Pixel to 3D and 3D model tabs, the Pixelate tab with bright text, and the Maker tab with a window icon after its name" width="1144" height="112" loading="lazy"><figcaption>① Current tab · ② Tab with an open tool · ③ Tab used in its own window (window icon)</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/screen-workspaces.png" alt="The workspace tabs on the left of the top bar: the Draw tab with a light background and blue underline, dim Animation, Pixel to 3D and 3D model tabs, the Pixelate tab with bright text, and the AI Maker tab with a window icon after its name" width="1144" height="112" loading="lazy"><figcaption>① Current tab · ② Tab with an open tool · ③ Tab used in its own window (window icon)</figcaption></figure>
 <p>Click the tabs on the left of the <a class="term" href="#screen-top-bar">top bar</a> to use the big tools inside the main window instead of separate windows. Like the Layout and Modeling tabs in Blender, the menus, top bar and <a class="term" href="#screen-status-bar">status bar</a> stay, and everything between them changes.</p>
 <ul class="marks">
 <li>① The tab you are looking at has a light background, bold text and a blue line underneath.</li>
@@ -840,7 +840,7 @@
 <tr><td><a class="term" href="#model-pixel3d">Pixel to 3D</a><br>(cube)</td><td>Draw a front view and build a 3D model from it (<a href="#model-pixel3d">Pixel to 3D</a>)</td></tr>
 <tr><td>3D model<br>(sphere)</td><td>Import a 3D model file as pixel art (<a href="#model-import">3D model import</a>)</td></tr>
 <tr><td><a class="term" href="#pixelate">Pixelate</a><br>(grid)</td><td>Clean up an AI image into pixel art (<a href="#pixelate-open">Pixelate AI image</a>)</td></tr>
-<tr><td>Maker<br>(sparkles)</td><td>Write and edit <a class="term" href="#screen-script-effects">script effects</a> (the Effects page, see <a href="#screen-effect-maker">Effect Maker</a>) and brush shapes for the <a class="term" href="#tools-pencil">Pencil</a> and Brush (the <a href="#screen-brush-tip-maker">Brush shapes</a> page)</td></tr>
+<tr><td><a class="term" href="#screen-effect-maker">AI Maker</a><br>(sparkles)</td><td>Write and edit <a class="term" href="#screen-script-effects">script effects</a> (the Effects page, see <a href="#screen-effect-maker">Effect Maker</a>) and brush shapes for the <a class="term" href="#tools-pencil">Pencil</a> and Brush (the <a href="#screen-brush-tip-maker">Brush shapes</a> page)</td></tr>
 </tbody>
 </table></div>
 <h4>Opening a tool</h4>
@@ -854,14 +854,14 @@
 <p>Right-click the tab of an open tool for its menu (closed tools have none).</p>
 <ul class="marks">
 <li>④ <strong>Pop out</strong>: moves the tool into its own window. The window is not modal, so you can keep using the Draw workspace. While the tool is in a window, <strong>Dock in main window</strong> appears here instead and puts it back into its tab.</li>
-<li>⑤ <strong>Reset tool</strong>: turns the tool off; next time it starts fresh. Pixelate discards the source, candidates and any running optimization, and Maker asks whether to discard your edits.</li>
+<li>⑤ <strong>Reset tool</strong>: turns the tool off; next time it starts fresh. Pixelate discards the source, candidates and any running optimization, and AI Maker asks whether to discard your edits.</li>
 </ul>
 <p>The tools themselves have no Pop out, Dock, Close, Cancel or Done buttons. Close a separate window with its window close button.</p>
 <h4>While another tab is shown</h4>
 <ul>
-<li>Tools in hidden tabs stay alive, so running work continues (Pixelate's cleanup and optimization, Maker preview and so on).</li>
+<li>Tools in hidden tabs stay alive, so running work continues (Pixelate's cleanup and optimization, AI Maker preview and so on).</li>
 <li>Outside Draw, the view buttons and zoom on the top bar and the tool hint in the status bar are hidden.</li>
-<li>Shortcuts of the Draw workspace (tool keys, <span class="key" data-cmd="파일/저장(+ 시트 내보내기)"><kbd>Ctrl</kbd>+<kbd>S</kbd></span> and so on) don't run; only the tool's own keys do. In Maker <span class="key" data-cmd="파일/저장(+ 시트 내보내기)"><kbd>Ctrl</kbd>+<kbd>S</kbd></span> saves the effect, and Pixel to 3D uses its own tool keys and undo.</li>
+<li>Shortcuts of the Draw workspace (tool keys, <span class="key" data-cmd="파일/저장(+ 시트 내보내기)"><kbd>Ctrl</kbd>+<kbd>S</kbd></span> and so on) don't run; only the tool's own keys do. In AI Maker <span class="key" data-cmd="파일/저장(+ 시트 내보내기)"><kbd>Ctrl</kbd>+<kbd>S</kbd></span> saves the effect, and Pixel to 3D uses its own tool keys and undo.</li>
 <li>Dropping a file on another workspace doesn't open it as a document: the 3D model workspace replaces the model, and Pixelate loads it as the source.</li>
 </ul>
 <h4>Handing results to Draw</h4>
@@ -871,7 +871,7 @@
 <tr><td>Pixel to 3D</td><td>Opens on a blank canvas (16×16, depth 16) the first time, or on the model you were building in the current document. <strong>Detailed 3D settings…</strong> moves on to the 3D model tab; importing there opens a new <a class="term" href="#screen-tabs">document tab</a> and returns to Draw. The model stays in its tab so you can keep editing it. <strong>Import picture from the Draw tab</strong> at the bottom shows the pictures open in Draw tabs as cards (picture and tab name) and replaces the front view with the one you pick (the <a class="term" href="#screen-timeline">frame</a> shown in that tab, with empty borders trimmed). Empty or too-large pictures are dimmed cards whose tooltip says why.</td></tr>
 <tr><td>3D model</td><td><strong>Import</strong> opens the result in a new document tab and closes the tool.</td></tr>
 <tr><td>Pixelate</td><td><strong>Apply</strong> and <strong>Add to new tab</strong> return to Draw. The tool is only hidden, so clicking its tab again shows the source, candidates and optimization as you left them. Only <strong>Reset tool</strong> in the tab's right-click menu discards them.</td></tr>
-<tr><td>Maker</td><td>Inside its tab, <strong>Edit in main editor</strong> on a <a class="term" href="#screen-effect-maker-scene">preview scene</a> switches to Draw instead of opening a small preview window. Close the scene tab or click the Maker tab to come back. If you quit with unsaved edits, you are asked first.</td></tr>
+<tr><td>AI Maker</td><td>Inside its tab, <strong>Edit in main editor</strong> on a <a class="term" href="#screen-effect-maker-scene">preview scene</a> switches to Draw instead of opening a small preview window. Close the scene tab or click the AI Maker tab to come back. If you quit with unsaved edits, you are asked first.</td></tr>
 </tbody>
 </table></div>
 <h4>What Pixel to 3D shares with Draw</h4>
@@ -2593,8 +2593,8 @@
 
 <h3 id="screen-effect-maker">Effect Maker</h3>
 <p>Use the Effect Maker when you want to make a new <a class="term" href="#screen-script-effects">script effect</a> or change one of yours. Open it with <strong>AI &gt; Effect Maker…</strong>, preview it on sample chicks, then publish it to <a class="term" href="#screen-asset-manager-store">the Store</a> if you like.</p>
-<p>You can also open it with the <strong>Effect Maker</strong> button at the bottom of the effect list or <strong>Edit in Effect Maker</strong> on your script effect. Opened without an effect, it starts on a new script with the AI panel open. By default it opens inside the <strong>Maker</strong> <a href="#screen-workspaces">workspace tab</a> on the <a class="term" href="#screen-top-bar">top bar</a>; right-click the tab to pop it out into its own window (the pictures below show it popped out).</p>
-<p>The page tabs at the top of the <strong>Maker</strong> tab switch between <strong>Effects</strong> (the Effect Maker covered here) and <strong>Brush shapes</strong> (the <a href="#screen-brush-tip-maker">brush shape maker</a>). The separate window has the same page tabs, and its title is <strong>Effect Maker</strong>.</p>
+<p>You can also open it with the <strong>Effect Maker</strong> button at the bottom of the effect list or <strong>Edit in Effect Maker</strong> on your script effect. Opened without an effect, it starts on a new script with the AI panel open. By default it opens inside the <strong>AI Maker</strong> <a href="#screen-workspaces">workspace tab</a> on the <a class="term" href="#screen-top-bar">top bar</a>; right-click the tab to pop it out into its own window (the pictures below show it popped out).</p>
+<p>The page tabs at the top of the <strong>AI Maker</strong> tab switch between <strong>Effects</strong> (the Effect Maker covered here) and <strong>Brush shapes</strong> (the <a href="#screen-brush-tip-maker">brush shape maker</a>). The separate window has the same page tabs, and its title is <strong>Effect Maker</strong>.</p>
 <p>The title, description, <a class="term" href="#screen-tags">tags</a> and preview chick are written into the effect's code too, so one code file is one effect. <a href="#screen-effect-recipes">Effect presets</a> (bundles of effects) aren't made here.</p>
 <h4>Basic workflow</h4>
 <ol>
@@ -2747,7 +2747,7 @@
 <li>What you draw reaches the preview shortly after. The scene is saved together with the effect.</li>
 </ol>
 <figure class="shot"><img src="../assets/guide/screen-effect-maker-6.png" alt="The Effect Maker shrunk to the top-right corner of the main editor while the scene is edited: preview and expand button" width="1600" height="932" loading="lazy"><figcaption>㉒ Small preview window</figcaption></figure>
-<p>㉒ While you edit the scene, the <a class="term" href="#screen-effect-maker">Effect Maker</a> becomes a small preview window in the top-right corner of the main editor. Click the preview or the expand button, or close the scene tab, to restore it. Inside its tab, it <a href="#screen-workspaces">switches to the Draw workspace</a> instead of a small window; close the scene tab or click the <strong>Maker</strong> tab to come back.</p>
+<p>㉒ While you edit the scene, the <a class="term" href="#screen-effect-maker">Effect Maker</a> becomes a small preview window in the top-right corner of the main editor. Click the preview or the expand button, or close the scene tab, to restore it. Inside its tab, it <a href="#screen-workspaces">switches to the Draw workspace</a> instead of a small window; close the scene tab or click the <strong><a class="term" href="#screen-effect-maker">AI Maker</a></strong> tab to come back.</p>
 <h4>Good to know</h4>
 <ul>
 <li>Default scene: a <a class="term" href="#screen-canvas">canvas</a> of chick width × 3 and height × 2 (48–256 px), an empty <code>ground</code> layer, 1 <a class="term" href="#screen-timeline">frame</a>. The tab is named "Preview scene - effect name".</li>
@@ -2833,7 +2833,7 @@
 </ul>
 
 <h3 id="screen-brush-tip-maker">Brush shape maker</h3>
-<p>Use it when you want to draw a custom <a class="term" href="#tools-brush">brush shape</a> for the <a class="term" href="#tools-pencil">Pencil</a> and Brush pixel by pixel, or have the AI make one. Open it with the <strong>Brush shapes</strong> page tab at the top of the <strong>Maker</strong> tab (the same in the separate <strong><a class="term" href="#screen-effect-maker">Effect Maker</a></strong> window). Saved shapes appear in the <a href="#tools-brush">brush</a>'s <a class="term" href="#tools-brush">custom shape</a> list and in the <a class="term" href="#screen-asset-manager">Asset Manager</a>.</p>
+<p>Use it when you want to draw a custom <a class="term" href="#tools-brush">brush shape</a> for the <a class="term" href="#tools-pencil">Pencil</a> and Brush pixel by pixel, or have the AI make one. Open it with the <strong>Brush shapes</strong> page tab at the top of the <strong><a class="term" href="#screen-effect-maker">AI Maker</a></strong> tab (the same in the separate <strong><a class="term" href="#screen-effect-maker">Effect Maker</a></strong> window). Saved shapes appear in the <a href="#tools-brush">brush</a>'s <a class="term" href="#tools-brush">custom shape</a> list and in the <a class="term" href="#screen-asset-manager">Asset Manager</a>.</p>
 <h4>Layout</h4>
 <figure class="shot"><img src="../assets/guide/screen-brush-tip-maker.png" alt="Brush shapes page: the brush shape list with New shape, From drawing and Manage shapes on the left, the drawing grid with a maple leaf and Size, Opacity, Undo and Clear in the middle, the sample stroke preview with Name, Save, Use on Pencil and Publish on the right" width="1240" height="812" loading="lazy"><figcaption>① Page tabs · ② Brush shape list · ③ New shape, From drawing, Manage shapes · ④ Drawing grid · ⑤ Size, Opacity, Undo, Clear · ⑥ Preview · ⑦ Save · ⑧ AI</figcaption></figure>
 <ul class="marks">
@@ -2906,7 +2906,7 @@
 <h4>Other ways to open</h4>
 <ul>
 <li><strong>Asset Manager</strong> in the gradient <strong>Presets</strong> window opens it filtered to gradients.</li>
-<li><strong>Show in Asset Manager</strong> in the right-click menu of an <a class="term" href="#screen-effect-timeline">effect box</a> or the <strong>Maker › Effects</strong> list opens it with that asset selected.</li>
+<li><strong>Show in Asset Manager</strong> in the right-click menu of an <a class="term" href="#screen-effect-timeline">effect box</a> or the <strong><a class="term" href="#screen-effect-maker">AI Maker</a> › Effects</strong> list opens it with that asset selected.</li>
 <li><strong>Manage sets…</strong> in the Shape pen tool options opens the <strong>Shape pen</strong> filter with the current set selected.</li>
 <li><strong>Manage brushes…</strong> in the Brush tool options opens the <strong>Brushes</strong> filter with the current brush selected.</li>
 <li><strong>Get more</strong> at the bottom of the Effects tab opens the website store in your browser instead.</li>
@@ -8219,7 +8219,7 @@
 <p>There are three ways to open the <a class="term" href="#ai">AI chat</a> window. If it is already open, the same command brings it to the front.</p>
 <figure class="shot"><img src="../assets/guide/ai-open.png" alt="The menu bar and top bar with the AI menu open: the AI button at the far right of the top bar, the AI menu and the AI chat (Ctrl+L) item" width="1600" height="140" loading="lazy"><figcaption>① AI button at the far right of the top bar · ② AI menu · ③ AI chat (Ctrl+L)</figcaption></figure>
 <ul>
-<li>① The <strong>AI</strong> button (robot face) at the far right of the <a class="term" href="#screen-top-bar">top bar</a> below the menu. It is shown in every <a class="term" href="#screen-workspaces">workspace tab</a>. While <a href="#screen-effect-maker">Maker</a> or <a href="#model-import">3D model</a> is shown inside its tab, it opens that tool's AI pane instead.</li>
+<li>① The <strong>AI</strong> button (robot face) at the far right of the <a class="term" href="#screen-top-bar">top bar</a> below the menu. It is shown in every <a class="term" href="#screen-workspaces">workspace tab</a>. While <a href="#screen-effect-maker">AI Maker</a> or <a href="#model-import">3D model</a> is shown inside its tab, it opens that tool's AI pane instead.</li>
 <li>Menu ② <strong>AI</strong> &gt; ③ <strong>AI chat</strong></li>
 <li><span class="key" data-cmd="AI/AI 채팅"><kbd>Ctrl</kbd>+<kbd>L</kbd></span> (shown next to ③)</li>
 </ul>
