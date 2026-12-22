@@ -8,6 +8,10 @@ When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This 
 - The Brush tool's Dynamics box has a **Taper start and end** check box. Turn it off and stroke width follows only pen pressure and speed, so lifting while pressing hard keeps the end thick.
 - Turning it back on restores the last taper lengths.
 
+### Received assets can't be exported unchanged
+- Effects, gradients, shape sets and brushes you got from the website or a package file can no longer be exported as they are, and neither can copies you only renamed. Once you change one, you can export it as yours.
+- Exporting several assets leaves the unchanged received ones out and says how many.
+
 ## v1.14.170 (2026-12-22)
 
 ### Brush tool with custom brushes

@@ -794,6 +794,8 @@ UiStrings.Assets_EditOwnSetOnCanvasTip,"Modifie ce set sur place dans un onglet 
 UiStrings.Assets_EffectCount,Effets : {0},{0} effects
 UiStrings.Assets_EmptyInstalled,Aucune ressource à afficher.,No assets to show.
 UiStrings.Assets_ExportEmpty,La liste ne contient aucune ressource à exporter.,There are no assets in the list to export.
+UiStrings.Assets_ExportReceivedAsIs,"Les assets reçus ne peuvent pas être exportés tels quels. Renvoyez les autres vers le site ; après modification, vous pouvez l'exporter comme le vôtre.","Assets you received can't be exported as they are. Point others to the website to get them; once you change one, you can export it as yours."
+UiStrings.Assets_ExportSkippedReceived,{count} asset(s) reçu(s) tel(s) quel(s) seront omis (créés par quelqu'un d'autre et non modifiés).,{count} asset(s) received as they are will be left out (made by someone else and not changed).
 UiStrings.Assets_ExportNamePrompt,Nom du paquet,Package name
 UiStrings.Assets_ExportSetFile,Fichier de set (.chickxel-shapes)…,Set file (.chickxel-shapes)…
 UiStrings.Assets_ExportSetMenu,Exporter,Export

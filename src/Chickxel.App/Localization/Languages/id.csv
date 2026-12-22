@@ -755,6 +755,8 @@ UiStrings.Assets_EditOwnSetOnCanvasTip,"Mengedit set ini secara langsung sebagai
 UiStrings.Assets_EffectCount,{0} efek,{0} effects
 UiStrings.Assets_EmptyInstalled,Tidak ada aset untuk ditampilkan.,No assets to show.
 UiStrings.Assets_ExportEmpty,Tidak ada aset di daftar untuk diekspor.,There are no assets in the list to export.
+UiStrings.Assets_ExportReceivedAsIs,"Aset yang diterima tidak bisa diekspor apa adanya. Arahkan orang lain ke situs web; setelah Anda mengubahnya, Anda bisa mengekspornya sebagai milik Anda.","Assets you received can't be exported as they are. Point others to the website to get them; once you change one, you can export it as yours."
+UiStrings.Assets_ExportSkippedReceived,{count} aset yang diterima apa adanya akan dilewati (buatan orang lain dan tidak diubah).,{count} asset(s) received as they are will be left out (made by someone else and not changed).
 UiStrings.Assets_ExportNamePrompt,Nama paket,Package name
 UiStrings.Assets_ExportSetFile,File set (.chickxel-shapes)…,Set file (.chickxel-shapes)…
 UiStrings.Assets_ExportSetMenu,Ekspor,Export

@@ -246,8 +246,8 @@ public sealed partial class AssetManagerWindow
     }
 
     /// <summary>
-    /// 에셋을 패키지 파일 하나로 내보낸다(백업·전달용, 온라인 목록에는 올릴 수 없음 — <see cref="AssetStore.Export"/>). 고치지 않은 받은 에셋 하나면 그 상점 패키지
-    /// 그대로 쓰고, 그 밖에는 패키지 이름만 묻고 개인 묶음(ID <c>personal.이름</c>, 버전 1.0.0, 라이선스 <c>LicenseRef-Personal</c>, 작성자 개인
+    /// 에셋을 패키지 파일 하나로 내보낸다(백업·전달용, 온라인 목록에는 올릴 수 없음 — <see cref="AssetStore.Export"/>). 받은 그대로인 에셋(고치지 않은 받은 에셋과
+    /// 그것을 복사만 한 것 — <see cref="AssetCatalog.IsReceivedAsIs"/>)은 빼고(다 빠지면 알리고 멈춤), 패키지 이름만 묻고 개인 묶음(ID <c>personal.이름</c>, 버전 1.0.0, 라이선스 <c>LicenseRef-Personal</c>, 작성자 개인
     /// <c>personal</c> + 계정 표시 이름) 아래에 에셋마다 작성자·라이선스·상점 연결을 적는다 — 이 컴퓨터에서 만든 에셋의 작성자는 내 계정(<see cref="LocalAuthor"/>).
     /// 공개 게시는 <see cref="PublishSelected"/>.
     /// </summary>
@@ -258,19 +258,17 @@ public sealed partial class AssetManagerWindow
             Ui.Info(this, UiStrings.Assets_ExportEmpty, UiStrings.Assets_ExportTitle);
             return;
         }
-        string suggested, name;
-        if (entries is [{ Store: { } store, Author: not null, License: not null, Modified: false }])
+        string? handle = AppAssets.MyHandle;
+        int asIs = entries.Count(entry => AppAssets.Catalog.IsReceivedAsIs(entry, handle));
+        if (asIs > 0)
         {
-            suggested = $"{store.PackageId}-{store.Version}";
-            name = store.Name;
+            entries = entries.Where(entry => !AppAssets.Catalog.IsReceivedAsIs(entry, handle)).ToList();
+            Ui.Info(this, entries.Count == 0 ? UiStrings.Assets_ExportReceivedAsIs : UiStrings.FormatAssets_ExportSkippedReceived(count: asIs), UiStrings.Assets_ExportTitle);
+            if (entries.Count == 0) return;
         }
-        else
-        {
-            if (InputDialog.Ask(this, UiStrings.Assets_ExportTitle, UiStrings.Assets_ExportNamePrompt,
-                    entries.Count == 1 ? entries[0].Name : UiStrings.Assets_DefaultPackageName) is not { } asked) return;
-            name = asked;
-            suggested = AssetPackageBuilder.Slug(name, "assets");
-        }
+        if (InputDialog.Ask(this, UiStrings.Assets_ExportTitle, UiStrings.Assets_ExportNamePrompt,
+                entries.Count == 1 ? entries[0].Name : UiStrings.Assets_DefaultPackageName) is not { } name) return;
+        string suggested = AssetPackageBuilder.Slug(name, "assets");
         if (Ui.SaveFile(this, UiStrings.Assets_ExportTitle, null, suggested + AssetPackage.Extension, AssetPackage.Extension, PackageFilter) is not { } path) return;
         string profile = AccountName() ?? App.Settings.AssetPublish.AuthorName;
         string user = AssetManifest.IsValidName(profile) ? profile.Trim()

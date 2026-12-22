@@ -771,6 +771,8 @@ UiStrings.Assets_EditOwnSetOnCanvasTip,以暫存文件分頁（每個形狀一�
 UiStrings.Assets_EffectCount,效果：{0},{0} effects
 UiStrings.Assets_EmptyInstalled,沒有可顯示的資源。,No assets to show.
 UiStrings.Assets_ExportEmpty,清單中沒有可匯出的資源。,There are no assets in the list to export.
+UiStrings.Assets_ExportReceivedAsIs,收到後未修改的資源不能匯出。請讓他人從網站取得；修改後即可作為你自己的資源匯出。,"Assets you received can't be exported as they are. Point others to the website to get them; once you change one, you can export it as yours."
+UiStrings.Assets_ExportSkippedReceived,將略過 {count} 個收到後未修改的資源（他人製作且未修改）。,{count} asset(s) received as they are will be left out (made by someone else and not changed).
 UiStrings.Assets_ExportNamePrompt,套件名稱,Package name
 UiStrings.Assets_ExportSetFile,組合檔案 (.chickxel-shapes)…,Set file (.chickxel-shapes)…
 UiStrings.Assets_ExportSetMenu,匯出,Export

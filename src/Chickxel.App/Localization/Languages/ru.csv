@@ -771,6 +771,8 @@ UiStrings.Assets_EditOwnSetOnCanvasTip,"Редактирует этот набо
 UiStrings.Assets_EffectCount,Эффектов: {0},{0} effects
 UiStrings.Assets_EmptyInstalled,Нет ассетов для показа.,No assets to show.
 UiStrings.Assets_ExportEmpty,В списке нет ассетов для экспорта.,There are no assets in the list to export.
+UiStrings.Assets_ExportReceivedAsIs,Полученные ассеты нельзя экспортировать без изменений. Направьте других на сайт; изменённый ассет можно экспортировать как свой.,"Assets you received can't be exported as they are. Point others to the website to get them; once you change one, you can export it as yours."
+UiStrings.Assets_ExportSkippedReceived,{count} полученных без изменений ассетов будут пропущены (созданы другими и не изменены).,{count} asset(s) received as they are will be left out (made by someone else and not changed).
 UiStrings.Assets_ExportNamePrompt,Имя пакета,Package name
 UiStrings.Assets_ExportSetFile,Файл набора (.chickxel-shapes)…,Set file (.chickxel-shapes)…
 UiStrings.Assets_ExportSetMenu,Экспорт,Export
