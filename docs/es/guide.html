@@ -487,7 +487,7 @@
 <li>Un paso obligatorio no tiene <strong>Siguiente</strong>; haz lo que indica la burbuja y avanzará solo.</li>
 <li>Un paso opcional avanza con <strong>Siguiente</strong>.</li>
 <li>Las ventanas sin burbuja (como la comprobación del estado de la IA o la ventana de la cuenta) siguen disponibles durante un tutorial.</li>
-<li>Los tutoriales de las herramientas grandes (<a class="term" href="#pixelate">Pixelate</a>, Modelo 3D, <a class="term" href="#model-pixel3d">Pixel to 3D</a>, Taller) empiezan pidiéndote que pulses la <a href="#screen-workspaces">pestaña de espacio de trabajo</a> de esa herramienta en lugar de un menú. Los tutoriales que se hacen en el espacio de dibujo empiezan pidiéndote que pulses la pestaña <strong>Dibujar</strong>.</li>
+<li>Los tutoriales de las herramientas grandes (<a class="term" href="#pixelate">Pixelate</a>, Modelo 3D, <a class="term" href="#model-pixel3d">Pixel to 3D</a>, <a class="term" href="#screen-effect-maker">Creador IA</a>) empiezan pidiéndote que pulses la <a href="#screen-workspaces">pestaña de espacio de trabajo</a> de esa herramienta en lugar de un menú. Los tutoriales que se hacen en el espacio de dibujo empiezan pidiéndote que pulses la pestaña <strong>Dibujar</strong>.</li>
 </ul>
 <h4>Los tutoriales</h4>
 <div class="table-wrap"><table>
@@ -760,7 +760,7 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Página</th><th>Función</th></tr></thead>
 <tbody>
-<tr><td><a href="#screen-workspaces">Pestañas de espacio de trabajo</a></td><td>Cambiar entre Dibujar, Animación, <a class="term" href="#model-pixel3d">Pixel to 3D</a>, Modelo 3D, <a class="term" href="#pixelate">Pixelate</a> y Taller; desacoplar herramientas en ventanas</td></tr>
+<tr><td><a href="#screen-workspaces">Pestañas de espacio de trabajo</a></td><td>Cambiar entre Dibujar, Animación, <a class="term" href="#model-pixel3d">Pixel to 3D</a>, Modelo 3D, <a class="term" href="#pixelate">Pixelate</a> y <a class="term" href="#screen-effect-maker">Creador IA</a>; desacoplar herramientas en ventanas</td></tr>
 <tr><td><a href="#screen-common-controls">Campos numéricos y menús</a></td><td>Cambiar <a class="term" href="#screen-common-controls">campos numéricos</a>, expresiones, listas de valores con clic derecho, menús, campos de tamaño</td></tr>
 <tr><td><a href="#screen-top-bar-view">Opciones de vista</a></td><td>Activar o desactivar la cuadrícula, el <a class="term" href="#screen-top-bar-view">modo mosaico</a>, los pivotes, el <a class="term" href="#screen-top-bar">onion skin</a> y los efectos, y sus ajustes</td></tr>
 <tr><td><a href="#screen-outside-canvas">Vista fuera del lienzo</a></td><td>Mostrar el dibujo que sale del <a class="term" href="#screen-canvas">lienzo</a> opaco o translúcido, u ocultarlo</td></tr>
@@ -824,7 +824,7 @@
 </ul>
 
 <h3 id="screen-workspaces">Pestañas de espacio de trabajo</h3>
-<figure class="shot"><img src="../assets/guide/screen-workspaces.png" alt="Las pestañas de espacio de trabajo a la izquierda de la barra superior: Dibujar con fondo claro y subrayado azul, Animación, Píxeles a 3D y Modelo 3D atenuadas, Pixelar con texto brillante y Taller con un icono de ventana tras el nombre" width="1144" height="112" loading="lazy"><figcaption>① Pestaña actual · ② Pestaña con la herramienta abierta · ③ Pestaña usada en su propia ventana (icono de ventana)</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/screen-workspaces.png" alt="Las pestañas de espacio de trabajo a la izquierda de la barra superior: Dibujar con fondo claro y subrayado azul, Animación, Píxeles a 3D y Modelo 3D atenuadas, Pixelar con texto brillante y Creador IA con un icono de ventana tras el nombre" width="1144" height="112" loading="lazy"><figcaption>① Pestaña actual · ② Pestaña con la herramienta abierta · ③ Pestaña usada en su propia ventana (icono de ventana)</figcaption></figure>
 <p>Haz clic en las <a class="term" href="#screen-tabs">pestañas</a> a la izquierda de la <a class="term" href="#screen-top-bar">barra superior</a> para usar las herramientas grandes dentro de la ventana principal en lugar de ventanas aparte. Como las pestañas Layout y Modeling de Blender, los menús, la barra superior y la <a class="term" href="#screen-status-bar">barra de estado</a> se quedan, y cambia todo lo que hay entre ellos.</p>
 <ul class="marks">
 <li>① La pestaña que estás viendo tiene fondo claro, texto en negrita y una línea azul debajo.</li>
@@ -840,7 +840,7 @@
 <tr><td><a class="term" href="#model-pixel3d">Pixel to 3D</a><br>(cubo)</td><td>Dibuja una vista frontal y crea un modelo 3D a partir de ella (<a href="#model-pixel3d">Píxeles a 3D</a>)</td></tr>
 <tr><td>Modelo 3D<br>(esfera)</td><td>Importa un archivo de modelo 3D como pixel art (<a href="#model-import">Importar modelo 3D</a>)</td></tr>
 <tr><td><a class="term" href="#pixelate">Pixelate</a><br>(cuadrícula)</td><td>Convierte una imagen de IA en pixel art limpio (<a href="#pixelate-open">Pixelar imagen de IA</a>)</td></tr>
-<tr><td>Taller<br>(destellos)</td><td>Crear y editar <a class="term" href="#screen-script-effects">efectos de script</a> (página Efectos, ver <a href="#screen-effect-maker">Effect Maker</a>) y <a class="term" href="#tools-shape">formas</a> de pincel para <a class="term" href="#tools-pencil">Lápiz</a> y Pincel (página <a href="#screen-brush-tip-maker">Formas de pincel</a>)</td></tr>
+<tr><td><a class="term" href="#screen-effect-maker">Creador IA</a><br>(destellos)</td><td>Crear y editar <a class="term" href="#screen-script-effects">efectos de script</a> (página Efectos, ver <a href="#screen-effect-maker">Effect Maker</a>) y <a class="term" href="#tools-shape">formas</a> de pincel para <a class="term" href="#tools-pencil">Lápiz</a> y Pincel (página <a href="#screen-brush-tip-maker">Formas de pincel</a>)</td></tr>
 </tbody>
 </table></div>
 <h4>Abrir una herramienta</h4>
@@ -854,14 +854,14 @@
 <p>Haz clic derecho en la pestaña de una herramienta abierta para ver su menú (las herramientas cerradas no tienen).</p>
 <ul class="marks">
 <li>④ <strong>Desacoplar</strong>: lleva la herramienta a su propia ventana. La ventana no es modal, así que puedes seguir usando el espacio de dibujo. Mientras la herramienta está en una ventana, aquí aparece <strong>Acoplar en la ventana principal</strong>, que la devuelve a su pestaña.</li>
-<li>⑤ <strong>Restablecer herramienta</strong>: apaga la herramienta; la próxima vez empieza de cero. Pixelar descarta la imagen original, los candidatos y la optimización en curso, y Taller pregunta si descartar tus cambios.</li>
+<li>⑤ <strong>Restablecer herramienta</strong>: apaga la herramienta; la próxima vez empieza de cero. Pixelar descarta la imagen original, los candidatos y la optimización en curso, y Creador IA pregunta si descartar tus cambios.</li>
 </ul>
 <p>Las herramientas no tienen botones de desacoplar, acoplar, cerrar, cancelar ni terminar. Una ventana aparte se cierra con su botón de cerrar.</p>
 <h4>Mientras ves otra pestaña</h4>
 <ul>
-<li>Las herramientas de las pestañas ocultas siguen activas, así que el trabajo en curso continúa (limpieza y optimización de Pixelar, <a class="term" href="#screen-tabs">vista previa</a> de Taller, etc.).</li>
+<li>Las herramientas de las pestañas ocultas siguen activas, así que el trabajo en curso continúa (limpieza y optimización de Pixelar, <a class="term" href="#screen-tabs">vista previa</a> de Creador IA, etc.).</li>
 <li>Fuera de Dibujar, se ocultan los botones de vista y el <a class="term" href="#screen-top-bar">zoom</a> de la barra superior y la indicación de la herramienta en la barra de estado.</li>
-<li>Los <a class="term" href="#shortcuts-customize">atajos</a> del espacio de dibujo (teclas de herramienta, <span class="key" data-cmd="파일/저장(+ 시트 내보내기)"><kbd>Ctrl</kbd>+<kbd>S</kbd></span>, etc.) no funcionan; solo las teclas de la propia herramienta. En Taller <span class="key" data-cmd="파일/저장(+ 시트 내보내기)"><kbd>Ctrl</kbd>+<kbd>S</kbd></span> guarda el efecto, y Píxeles a 3D usa sus propias teclas de herramienta y deshacer.</li>
+<li>Los <a class="term" href="#shortcuts-customize">atajos</a> del espacio de dibujo (teclas de herramienta, <span class="key" data-cmd="파일/저장(+ 시트 내보내기)"><kbd>Ctrl</kbd>+<kbd>S</kbd></span>, etc.) no funcionan; solo las teclas de la propia herramienta. En Creador IA <span class="key" data-cmd="파일/저장(+ 시트 내보내기)"><kbd>Ctrl</kbd>+<kbd>S</kbd></span> guarda el efecto, y Píxeles a 3D usa sus propias teclas de herramienta y deshacer.</li>
 <li>Soltar un archivo en otro espacio no lo abre como documento: el espacio de Modelo 3D sustituye el modelo y Pixelar lo carga como imagen original.</li>
 </ul>
 <h4>Pasar el resultado a Dibujar</h4>
@@ -871,7 +871,7 @@
 <tr><td>Pixel to 3D</td><td>La primera vez empieza con un lienzo vacío (16×16, profundidad 16), o con el modelo que estabas creando en el documento actual. <strong>Ajustes 3D detallados…</strong> pasa a la pestaña Modelo 3D; al importar allí se abre una nueva pestaña de documento y vuelves a Dibujar. El modelo queda en su pestaña para seguir editándolo. <strong>Importar imagen de la pestaña Dibujar</strong>, abajo, muestra como tarjetas (imagen y nombre de la pestaña) las imágenes abiertas en las pestañas de dibujo y sustituye la vista frontal por la que elijas (el fotograma visible en esa pestaña, con los bordes vacíos recortados). Las imágenes vacías o demasiado grandes aparecen atenuadas y su tooltip explica el motivo.</td></tr>
 <tr><td>Modelo 3D</td><td><strong>Importar</strong> abre el resultado en una nueva pestaña de documento y cierra la herramienta.</td></tr>
 <tr><td>Pixelate</td><td><strong>Aplicar</strong> y <strong>Añadir en nueva pestaña</strong> vuelven a Dibujar. La herramienta solo se oculta, así que al pulsar de nuevo su pestaña la imagen original, los candidatos y la optimización siguen igual. Solo <strong>Restablecer herramienta</strong>, en el menú contextual de la pestaña, los descarta.</td></tr>
-<tr><td>Taller</td><td>Dentro de su pestaña, <strong>Editar en el editor principal</strong> de una <a class="term" href="#screen-effect-maker-scene">escena de vista previa</a> cambia a Dibujar en lugar de abrir una ventana pequeña. Cierra la pestaña de la escena o pulsa la pestaña Taller para volver. Si sales con cambios sin guardar, primero se te pregunta.</td></tr>
+<tr><td>Creador IA</td><td>Dentro de su pestaña, <strong>Editar en el editor principal</strong> de una <a class="term" href="#screen-effect-maker-scene">escena de vista previa</a> cambia a Dibujar en lugar de abrir una ventana pequeña. Cierra la pestaña de la escena o pulsa la pestaña Creador IA para volver. Si sales con cambios sin guardar, primero se te pregunta.</td></tr>
 </tbody>
 </table></div>
 <h4>Lo que Pixel to 3D comparte con Dibujar</h4>
@@ -2593,8 +2593,8 @@
 
 <h3 id="screen-effect-maker">Effect Maker</h3>
 <p>Usa el Effect Maker cuando quieras crear un nuevo <a class="term" href="#screen-script-effects">efecto de script</a> o modificar uno tuyo. Ábrelo con <strong>AI &gt; Effect Maker…</strong>, obtén una <a class="term" href="#screen-tabs">vista previa</a> con pollitos de muestra y, si quieres, publícalo en <a class="term" href="#screen-asset-manager-store">la Tienda</a>.</p>
-<p>También puedes abrirlo con el botón <strong>Creador de efectos</strong> al final de la lista de efectos o con <strong>Editar en Effect Maker</strong> en tu efecto de script. Si lo abres sin un efecto, empieza con un script nuevo y el panel de IA abierto. Por defecto se abre dentro de la <a href="#screen-workspaces">pestaña de espacio de trabajo</a> <strong>Taller</strong> de la <a class="term" href="#screen-top-bar">barra superior</a>; haz clic derecho en la pestaña para desacoplarlo en su propia ventana (las imágenes de abajo lo muestran desacoplado).</p>
-<p>Las <a class="term" href="#screen-tabs">pestañas</a> de página de la parte superior de la pestaña <strong>Taller</strong> cambian entre <strong>Efectos</strong> (el Effect Maker que se explica aquí) y <strong><a class="term" href="#tools-shape">Formas</a> de <a class="term" href="#tools-brush">pincel</a></strong> (el <a href="#screen-brush-tip-maker">creador de formas de pincel</a>). La ventana separada tiene las mismas pestañas de página y su título es <strong>Creador de efectos</strong>.</p>
+<p>También puedes abrirlo con el botón <strong>Creador de efectos</strong> al final de la lista de efectos o con <strong>Editar en Effect Maker</strong> en tu efecto de script. Si lo abres sin un efecto, empieza con un script nuevo y el panel de IA abierto. Por defecto se abre dentro de la <a href="#screen-workspaces">pestaña de espacio de trabajo</a> <strong>Creador IA</strong> de la <a class="term" href="#screen-top-bar">barra superior</a>; haz clic derecho en la pestaña para desacoplarlo en su propia ventana (las imágenes de abajo lo muestran desacoplado).</p>
+<p>Las <a class="term" href="#screen-tabs">pestañas</a> de página de la parte superior de la pestaña <strong>Creador IA</strong> cambian entre <strong>Efectos</strong> (el Effect Maker que se explica aquí) y <strong><a class="term" href="#tools-shape">Formas</a> de <a class="term" href="#tools-brush">pincel</a></strong> (el <a href="#screen-brush-tip-maker">creador de formas de pincel</a>). La ventana separada tiene las mismas pestañas de página y su título es <strong>Creador de efectos</strong>.</p>
 <p>El título, la descripción, las <a class="term" href="#screen-tags">etiquetas</a> y el pollito de vista previa también se escriben en el código del efecto, así que un archivo de código es un efecto. Los <a href="#screen-effect-recipes">ajustes preestablecidos de efectos</a> (conjuntos de efectos) no se crean aquí.</p>
 <h4>Flujo de trabajo básico</h4>
 <ol>
@@ -2747,7 +2747,7 @@
 <li>Lo que dibujas aparece en la vista previa poco después. La escena se guarda junto con el efecto.</li>
 </ol>
 <figure class="shot"><img src="../assets/guide/screen-effect-maker-6.png" alt="Effect Maker reducido en la esquina superior derecha del editor principal mientras se edita la escena: vista previa y botón para expandir" width="1600" height="932" loading="lazy"><figcaption>㉒ Ventana de vista previa pequeña</figcaption></figure>
-<p>㉒ Mientras editas la escena, <a class="term" href="#screen-effect-maker">Effect Maker</a> se convierte en una pequeña ventana de vista previa en la esquina superior derecha del editor principal. Haz clic en la vista previa o en el botón para expandir, o cierra la pestaña de la escena, para restaurarlo. Dentro de su pestaña, en lugar de una ventana pequeña <a href="#screen-workspaces">cambia al espacio Dibujar</a>; cierra la pestaña de la escena o pulsa la pestaña <strong>Taller</strong> para volver.</p>
+<p>㉒ Mientras editas la escena, <a class="term" href="#screen-effect-maker">Effect Maker</a> se convierte en una pequeña ventana de vista previa en la esquina superior derecha del editor principal. Haz clic en la vista previa o en el botón para expandir, o cierra la pestaña de la escena, para restaurarlo. Dentro de su pestaña, en lugar de una ventana pequeña <a href="#screen-workspaces">cambia al espacio Dibujar</a>; cierra la pestaña de la escena o pulsa la pestaña <strong><a class="term" href="#screen-effect-maker">Creador IA</a></strong> para volver.</p>
 <h4>Para tener en cuenta</h4>
 <ul>
 <li>Escena predeterminada: un <a class="term" href="#screen-canvas">canvas</a> del ancho del pollito × 3 y su alto × 2 (48–256 px), una capa <code>ground</code> vacía y 1 <a class="term" href="#screen-timeline">frame</a>. La pestaña se llama "Escena de vista previa - nombre del efecto".</li>
@@ -2833,7 +2833,7 @@
 </ul>
 
 <h3 id="screen-brush-tip-maker">Creador de formas de pincel</h3>
-<p>Úsalo cuando quieras dibujar píxel a píxel una forma de <a class="term" href="#tools-brush">pincel</a> personalizada para el <a class="term" href="#tools-pencil">Lápiz</a> y el Pincel, o pedir a la IA que la haga. Ábrelo con la pestaña de página <strong><a class="term" href="#tools-shape">Formas</a> de pincel</strong> de la parte superior de la pestaña <strong>Taller</strong> (igual en la ventana separada <strong><a class="term" href="#screen-effect-maker">Creador de efectos</a></strong>). Las formas guardadas aparecen en la lista de <a class="term" href="#tools-brush">formas personalizadas</a> del <a href="#tools-brush">pincel</a> y en el <a class="term" href="#screen-asset-manager">Administrador de recursos</a>.</p>
+<p>Úsalo cuando quieras dibujar píxel a píxel una forma de <a class="term" href="#tools-brush">pincel</a> personalizada para el <a class="term" href="#tools-pencil">Lápiz</a> y el Pincel, o pedir a la IA que la haga. Ábrelo con la pestaña de página <strong><a class="term" href="#tools-shape">Formas</a> de pincel</strong> de la parte superior de la pestaña <strong><a class="term" href="#screen-effect-maker">Creador IA</a></strong> (igual en la ventana separada <strong><a class="term" href="#screen-effect-maker">Creador de efectos</a></strong>). Las formas guardadas aparecen en la lista de <a class="term" href="#tools-brush">formas personalizadas</a> del <a href="#tools-brush">pincel</a> y en el <a class="term" href="#screen-asset-manager">Administrador de recursos</a>.</p>
 <h4>Disposición</h4>
 <figure class="shot"><img src="../assets/guide/screen-brush-tip-maker.png" alt="Página Formas de pincel: a la izquierda, la lista de formas con Nueva forma, Desde el dibujo y Administrar formas; en el centro, la cuadrícula de dibujo con una hoja de arce y Tamaño, Opacidad, Deshacer y Borrar; a la derecha, la vista previa del trazo de muestra con Nombre, Guardar, Usar en el Lápiz y Publicar" width="1240" height="812" loading="lazy"><figcaption>① Pestañas de página · ② Lista de formas de pincel · ③ Nueva forma, Desde el dibujo, Administrar formas · ④ Cuadrícula de dibujo · ⑤ Tamaño, Opacidad, Deshacer, Borrar · ⑥ Vista previa · ⑦ Guardar · ⑧ AI</figcaption></figure>
 <ul class="marks">
@@ -2906,7 +2906,7 @@
 <h4>Otras formas de abrirlo</h4>
 <ul>
 <li><strong>Administrador de recursos</strong> en la ventana <strong>Presets</strong> de degradados lo abre filtrado por degradados.</li>
-<li><strong>Mostrar en el Gestor de recursos</strong> en el menú contextual de un <a class="term" href="#screen-effect-timeline">cuadro de efecto</a> o de la lista de <strong>Taller › Efectos</strong> lo abre con ese recurso seleccionado.</li>
+<li><strong>Mostrar en el Gestor de recursos</strong> en el menú contextual de un <a class="term" href="#screen-effect-timeline">cuadro de efecto</a> o de la lista de <strong><a class="term" href="#screen-effect-maker">Creador IA</a> › Efectos</strong> lo abre con ese recurso seleccionado.</li>
 <li><strong>Gestionar sets…</strong> en las opciones de herramienta de Pluma de formas abre el filtro <strong>Pluma de formas</strong> con el conjunto actual seleccionado.</li>
 <li><strong>Gestionar pinceles…</strong> en las opciones de la herramienta Pincel lo abre en el filtro <strong>Pinceles</strong> con el pincel actual seleccionado.</li>
 <li><strong>Obtener más</strong>, al final de la pestaña Efectos, abre en cambio la tienda del sitio web en tu navegador.</li>
@@ -8219,7 +8219,7 @@
 <p>Hay tres <a class="term" href="#tools-shape">formas</a> de abrir la ventana del <a class="term" href="#ai">chat de IA</a>. Si ya está abierta, el mismo comando la trae al frente.</p>
 <figure class="shot"><img src="../assets/guide/ai-open.png" alt="La barra de menús y la barra superior con el menú IA abierto: el botón de IA en el extremo derecho de la barra superior, el menú IA y el elemento Chat de IA (Ctrl+L)" width="1600" height="140" loading="lazy"><figcaption>① Botón de IA en el extremo derecho de la barra superior · ② Menú IA · ③ Chat de IA (Ctrl+L)</figcaption></figure>
 <ul>
-<li>① El botón <strong>AI</strong> (cara de robot) en el extremo derecho de la <a class="term" href="#screen-top-bar">barra superior</a>, debajo del menú. Aparece en todas las <a class="term" href="#screen-workspaces">pestañas de espacio de trabajo</a>. Mientras ves <a href="#screen-effect-maker">Taller</a> o <a href="#model-import">Modelo 3D</a> dentro de su pestaña, abre en su lugar el panel de IA de esa herramienta.</li>
+<li>① El botón <strong>AI</strong> (cara de robot) en el extremo derecho de la <a class="term" href="#screen-top-bar">barra superior</a>, debajo del menú. Aparece en todas las <a class="term" href="#screen-workspaces">pestañas de espacio de trabajo</a>. Mientras ves <a href="#screen-effect-maker">Creador IA</a> o <a href="#model-import">Modelo 3D</a> dentro de su pestaña, abre en su lugar el panel de IA de esa herramienta.</li>
 <li>Menú ② <strong>AI</strong> &gt; ③ <strong>Chat de IA</strong></li>
 <li><span class="key" data-cmd="AI/AI 채팅"><kbd>Ctrl</kbd>+<kbd>L</kbd></span> (se muestra junto a ③)</li>
 </ul>

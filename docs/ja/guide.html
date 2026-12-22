@@ -487,7 +487,7 @@
 <li>必須のステップには <strong>次へ</strong> がありません。吹き出しの指示どおりに操作すると、自動で次に進みます。</li>
 <li>任意のステップは <strong>次へ</strong> で次に進みます。</li>
 <li>吹き出しのないウィンドウ（AI の状態チェックや<a class="term" href="#start-account">アカウント</a>ウィンドウなど）は、チュートリアル中もそのまま使えます。</li>
-<li>大きなツール（<a class="term" href="#pixelate">ピクセル化</a>・3Dモデル・ピク<a class="term" href="#screen-timeline">セル</a>から3D・機能制作）のチュートリアルは、最初の手順でメニューの代わりにそのツールの<a href="#screen-workspaces">ワークスペースタブ</a>をクリックさせます。描画画面で行うチュートリアルは、最初の手順で <strong>描画</strong> タブをクリックさせます。</li>
+<li>大きなツール（<a class="term" href="#pixelate">ピクセル化</a>・3Dモデル・ピク<a class="term" href="#screen-timeline">セル</a>から3D・<a class="term" href="#screen-effect-maker">AI機能制作</a>）のチュートリアルは、最初の手順でメニューの代わりにそのツールの<a href="#screen-workspaces">ワークスペースタブ</a>をクリックさせます。描画画面で行うチュートリアルは、最初の手順で <strong>描画</strong> タブをクリックさせます。</li>
 </ul>
 <h4>チュートリアル一覧</h4>
 <div class="table-wrap"><table>
@@ -760,7 +760,7 @@
 <div class="table-wrap"><table>
 <thead><tr><th>ページ</th><th>役割</th></tr></thead>
 <tbody>
-<tr><td><a href="#screen-workspaces">ワークスペースタブ</a></td><td>描画・アニメーション・ピクセルから3D・3Dモデル・<a class="term" href="#pixelate">ピクセル化</a>・機能制作の画面の切り替え、別ウィンドウへの切り離し</td></tr>
+<tr><td><a href="#screen-workspaces">ワークスペースタブ</a></td><td>描画・アニメーション・ピクセルから3D・3Dモデル・<a class="term" href="#pixelate">ピクセル化</a>・<a class="term" href="#screen-effect-maker">AI機能制作</a>の画面の切り替え、別ウィンドウへの切り離し</td></tr>
 <tr><td><a href="#screen-common-controls">数値欄とメニュー</a></td><td><a class="term" href="#screen-common-controls">数値欄</a>の変更、計算式、右クリックの値リスト、メニュー、サイズ入力</td></tr>
 <tr><td><a href="#screen-top-bar-view">表示オプション</a></td><td>グリッド・<a class="term" href="#screen-top-bar-view">タイルモード</a>・<a class="term" href="#tools-pivot">ピボット</a>・<a class="term" href="#screen-top-bar">オニオンスキン</a>・<a class="term" href="#screen-top-bar-view">エフェクト表示</a>のオン/オフと設定</td></tr>
 <tr><td><a href="#screen-outside-canvas">キャンバス外の表示</a></td><td><a class="term" href="#screen-canvas">キャンバス</a>の外にはみ出した絵を不透明・半透明で表示、または非表示にする</td></tr>
@@ -824,7 +824,7 @@
 </ul>
 
 <h3 id="screen-workspaces">ワークスペースタブ</h3>
-<figure class="shot"><img src="../assets/guide/screen-workspaces.png" alt="上部バー左側のワークスペースタブ：明るい背景と青い下線の描画タブ、薄いアニメーション・ピクセルから3D・3D モデルのタブ、文字が明るいピクセル化タブ、名前の後ろにウィンドウアイコンが付いた機能制作 タブ" width="1144" height="112" loading="lazy"><figcaption>① 表示中のタブ · ② ツールが開いているタブ · ③ 別ウィンドウで使っているタブ（ウィンドウアイコン）</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/screen-workspaces.png" alt="上部バー左側のワークスペースタブ：明るい背景と青い下線の描画タブ、薄いアニメーション・ピクセルから3D・3D モデルのタブ、文字が明るいピクセル化タブ、名前の後ろにウィンドウアイコンが付いたAI機能制作 タブ" width="1144" height="112" loading="lazy"><figcaption>① 表示中のタブ · ② ツールが開いているタブ · ③ 別ウィンドウで使っているタブ（ウィンドウアイコン）</figcaption></figure>
 <p>大きなツールを別ウィンドウではなく<a class="term" href="#screen-palette">メイン</a>ウィンドウの中で使いたいときは、<a class="term" href="#screen-top-bar">上部バー</a>左側のタブをクリックします。Blender の Layout・Modeling タブのように、メニュー・上部バー・<a class="term" href="#screen-status-bar">ステータスバー</a>はそのままで、その間の内容全体が切り替わります。</p>
 <ul class="marks">
 <li>① 表示中のタブは明るい背景に太字で、下に青い線があります。</li>
@@ -840,7 +840,7 @@
 <tr><td>ピク<a class="term" href="#screen-timeline">セル</a>から3D<br>(立方体)</td><td>正面を描いて3Dモデルを作る（<a href="#model-pixel3d">ピクセルから3D</a>）</td></tr>
 <tr><td>3Dモデル<br>(球)</td><td>3D モデルファイルをピクセルアートとして取り込む（<a href="#model-import">3D モデルの取り込み</a>）</td></tr>
 <tr><td><a class="term" href="#pixelate">ピクセル化</a><br>(格子)</td><td>AI 画像をピクセルアートに整える（<a href="#pixelate-open">AI 画像をピクセル化</a>）</td></tr>
-<tr><td>機能制作<br>(きらめき)</td><td><a class="term" href="#screen-script-effects">スクリプトエフェクト</a>（<a class="term" href="#screen-layer-effects">エフェクト</a> ページ — <a href="#screen-effect-maker">エフェクトメーカー</a>）と、<a class="term" href="#tools-pencil">鉛筆</a>・ブラシの<a class="term" href="#tools-brush">ブラシ形状</a>（<a href="#screen-brush-tip-maker">ブラシの形</a> ページ）を作成・編集する</td></tr>
+<tr><td><a class="term" href="#screen-effect-maker">AI機能制作</a><br>(きらめき)</td><td><a class="term" href="#screen-script-effects">スクリプトエフェクト</a>（<a class="term" href="#screen-layer-effects">エフェクト</a> ページ — <a href="#screen-effect-maker">エフェクトメーカー</a>）と、<a class="term" href="#tools-pencil">鉛筆</a>・ブラシの<a class="term" href="#tools-brush">ブラシ形状</a>（<a href="#screen-brush-tip-maker">ブラシの形</a> ページ）を作成・編集する</td></tr>
 </tbody>
 </table></div>
 <h4>ツールを開く</h4>
@@ -854,14 +854,14 @@
 <p>開いているツールのタブを右クリックするとメニューが出ます（閉じているツールのタブにはありません）。</p>
 <ul class="marks">
 <li>④ <strong>別ウィンドウで開く</strong>：ツールを別ウィンドウに切り離します。このウィンドウはモーダルではないので、描画画面と一緒に使えます。ウィンドウで使っている間は、ここに<strong>メインウィンドウに戻す</strong>が表示され、タブ内に戻せます。</li>
-<li>⑤ <strong>ツールをリセット</strong>：ツールを終了します。次に開くと最初から始まります。ピクセル化は元画像・<a class="term" href="#pixelate-candidates">候補</a>・実行中の最適化まで破棄し、機能制作 は編集内容を破棄するか確認します。</li>
+<li>⑤ <strong>ツールをリセット</strong>：ツールを終了します。次に開くと最初から始まります。ピクセル化は元画像・<a class="term" href="#pixelate-candidates">候補</a>・実行中の最適化まで破棄し、AI機能制作 は編集内容を破棄するか確認します。</li>
 </ul>
 <p>ツール内には、別ウィンドウで開く・メインウィンドウに戻す・閉じる・キャンセル・終了のボタンはありません。別ウィンドウはウィンドウの閉じるボタンで閉じます。</p>
 <h4>ほかのタブを表示している間</h4>
 <ul>
-<li>隠れたタブのツールも動き続け、実行中の処理はそのまま進みます（ピクセル化の整理・最適化、機能制作 のプレビューなど）。</li>
+<li>隠れたタブのツールも動き続け、実行中の処理はそのまま進みます（ピクセル化の整理・最適化、AI機能制作 のプレビューなど）。</li>
 <li>描画以外の画面では、上部バーの表示ボタン・<a class="term" href="#screen-top-bar">ズーム</a>と、ステータスバーのツールの使い方が隠れます。</li>
-<li>描画画面の<a class="term" href="#shortcuts-customize">ショートカット</a>（ツールキー、<span class="key" data-cmd="파일/저장(+ 시트 내보내기)"><kbd>Ctrl</kbd>+<kbd>S</kbd></span> など）は効かず、そのツールのキーだけが使えます。機能制作 の <span class="key" data-cmd="파일/저장(+ 시트 내보내기)"><kbd>Ctrl</kbd>+<kbd>S</kbd></span> はエフェクトの保存、ピクセルから3D は独自のツールキーと元に戻すを使います。</li>
+<li>描画画面の<a class="term" href="#shortcuts-customize">ショートカット</a>（ツールキー、<span class="key" data-cmd="파일/저장(+ 시트 내보내기)"><kbd>Ctrl</kbd>+<kbd>S</kbd></span> など）は効かず、そのツールのキーだけが使えます。AI機能制作 の <span class="key" data-cmd="파일/저장(+ 시트 내보내기)"><kbd>Ctrl</kbd>+<kbd>S</kbd></span> はエフェクトの保存、ピクセルから3D は独自のツールキーと元に戻すを使います。</li>
 <li>ほかの画面にファイルをドロップしても、ドキュメントとしては開きません。3D モデル画面ではモデルを差し替え、ピクセル化画面では元画像として読み込みます。</li>
 </ul>
 <h4>結果を描画に渡す</h4>
@@ -871,7 +871,7 @@
 <tr><td>ピクセルから3D</td><td>最初に開くと空のキャンバス（16×16、奥行き 16）から始まります。現在のドキュメントで作っていたモデルがあれば、それを開きます。<strong>3D 詳細設定…</strong>は 3D モデルタブに移り、そこで取り込むと新しい<a class="term" href="#screen-tabs">ドキュメントタブ</a>で開いて描画画面に戻ります。作っていたモデルはタブに残り、続けて編集できます。 下の<strong>描画タブから画像を読み込む</strong>は、描画タブで開いている絵をカード（絵とタブ名）で表示し、選んだ絵（そのタブで表示中のフレーム、空の周囲は切り取り）で正面を置き換えます。空の絵や大きすぎる絵は薄いカードになり、吹き出しに理由が表示されます。</td></tr>
 <tr><td>3Dモデル</td><td><strong>読み込み</strong>を押すと結果を新しいドキュメントタブで開き、ツールを閉じます。</td></tr>
 <tr><td>ピクセル化</td><td><strong>適用</strong>・<strong>新しいタブに追加</strong>を押すと描画画面に戻ります。ツールは隠れるだけなので、タブをもう一度クリックすると元画像・候補・最適化がそのまま残っています。これらを破棄するのはタブの右クリックの<strong>ツールをリセット</strong>だけです。</td></tr>
-<tr><td>機能制作</td><td>タブ内で<a class="term" href="#screen-effect-maker-scene">プレビューシーン</a>の<strong>メインエディターで編集</strong>を押すと、小さなプレビューウィンドウの代わりに描画画面に切り替わります。シーンのタブを閉じるか、機能制作 のタブをクリックすると戻ります。編集内容があるままアプリを閉じると、先に確認されます。</td></tr>
+<tr><td>AI機能制作</td><td>タブ内で<a class="term" href="#screen-effect-maker-scene">プレビューシーン</a>の<strong>メインエディターで編集</strong>を押すと、小さなプレビューウィンドウの代わりに描画画面に切り替わります。シーンのタブを閉じるか、AI機能制作 のタブをクリックすると戻ります。編集内容があるままアプリを閉じると、先に確認されます。</td></tr>
 </tbody>
 </table></div>
 <h4>ピクセルから3Dと描画画面で共有するもの</h4>
@@ -2593,8 +2593,8 @@
 
 <h3 id="screen-effect-maker">エフェクトメーカー</h3>
 <p>新しい<a class="term" href="#screen-script-effects">スクリプトエフェクト</a>を作成したり、自作の<a class="term" href="#screen-layer-effects">エフェクト</a>を変更したりするときはエフェクトメーカーを使います。<strong>AI &gt; エフェクトメーカー…</strong> で開き、サンプルのひよこでプレビューしてから、必要に応じて<a class="term" href="#screen-asset-manager-store">ストア</a>に公開できます。</p>
-<p>エフェクト一覧の最下部にある <strong>エフェクトメーカー</strong> ボタンや、自作スクリプトエフェクトの <strong>エフェクトメーカーで編集</strong> からも開けます。エフェクトを選ばずに開くと、新規スクリプトと AI パネルが開いた状態で始まります。 既定では<a class="term" href="#screen-top-bar">上部バー</a>の <strong>機能制作</strong> <a href="#screen-workspaces">ワークスペースタブ</a>内に開き、タブの右クリックで別ウィンドウに切り離せます（下の図は切り離した状態）。</p>
-<p><strong>機能制作</strong> タブ上部のページタブで、<strong>エフェクト</strong>（このページで扱うエフェクトメーカー）と <strong>ブラシの形</strong>（<a href="#screen-brush-tip-maker">ブラシの形メーカー</a>）を切り替えます。別ウィンドウにも同じページタブがあり、ウィンドウのタイトルは <strong>エフェクトメーカー</strong> です。</p>
+<p>エフェクト一覧の最下部にある <strong>エフェクトメーカー</strong> ボタンや、自作スクリプトエフェクトの <strong>エフェクトメーカーで編集</strong> からも開けます。エフェクトを選ばずに開くと、新規スクリプトと AI パネルが開いた状態で始まります。 既定では<a class="term" href="#screen-top-bar">上部バー</a>の <strong>AI機能制作</strong> <a href="#screen-workspaces">ワークスペースタブ</a>内に開き、タブの右クリックで別ウィンドウに切り離せます（下の図は切り離した状態）。</p>
+<p><strong>AI機能制作</strong> タブ上部のページタブで、<strong>エフェクト</strong>（このページで扱うエフェクトメーカー）と <strong>ブラシの形</strong>（<a href="#screen-brush-tip-maker">ブラシの形メーカー</a>）を切り替えます。別ウィンドウにも同じページタブがあり、ウィンドウのタイトルは <strong>エフェクトメーカー</strong> です。</p>
 <p>タイトル・説明・<a class="term" href="#screen-tags">タグ</a>・プレビュー用ひよこもエフェクトのコード内に書き込まれるため、1 つのコードファイルが 1 つのエフェクトになります。<a href="#screen-effect-recipes">エフェクトプリセット</a>（複数のエフェクトのまとめ）はここでは作成しません。</p>
 <h4>基本的な流れ</h4>
 <ol>
@@ -2747,7 +2747,7 @@
 <li>描いた内容は少し後にプレビューに反映されます。シーンはエフェクトと一緒に保存されます。</li>
 </ol>
 <figure class="shot"><img src="../assets/guide/screen-effect-maker-6.png" alt="シーン編集中、メインエディターの右上隅に縮小表示されたエフェクトメーカー：プレビューと拡大ボタン" width="1600" height="932" loading="lazy"><figcaption>㉒ 小さなプレビューウィンドウ</figcaption></figure>
-<p>㉒ シーンの編集中、<a class="term" href="#screen-effect-maker">エフェクトメーカー</a>はメインエディターの右上に小さなプレビューウィンドウとして表示されます。プレビューか拡大ボタンをクリックするか、シーンタブを閉じると元のサイズに戻ります。 タブ内で使っているときは、小さなウィンドウの代わりに<a href="#screen-workspaces">描画画面に切り替わり</a>、シーンタブを閉じるか<strong>機能制作</strong> タブをクリックすると戻ります。</p>
+<p>㉒ シーンの編集中、<a class="term" href="#screen-effect-maker">エフェクトメーカー</a>はメインエディターの右上に小さなプレビューウィンドウとして表示されます。プレビューか拡大ボタンをクリックするか、シーンタブを閉じると元のサイズに戻ります。 タブ内で使っているときは、小さなウィンドウの代わりに<a href="#screen-workspaces">描画画面に切り替わり</a>、シーンタブを閉じるか<strong><a class="term" href="#screen-effect-maker">AI機能制作</a></strong> タブをクリックすると戻ります。</p>
 <h4>知っておくと便利なこと</h4>
 <ul>
 <li>既定のシーン：ひよこの幅 × 3、高さ × 2 の<a class="term" href="#screen-canvas">キャンバス</a>（48～256 px）、空の <code>ground</code> レイヤー、1 <a class="term" href="#screen-timeline">フレーム</a>。タブ名は「プレビューシーン - エフェクト名」になります。</li>
@@ -2833,7 +2833,7 @@
 </ul>
 
 <h3 id="screen-brush-tip-maker">ブラシの形メーカー</h3>
-<p><a class="term" href="#tools-pencil">鉛筆</a>・ブラシ用のカスタムのブラシの形を 1 ピク<a class="term" href="#screen-timeline">セル</a>ずつ描いたり、AI に頼んで作ったりしたいときに使います。<strong>機能制作</strong> タブ（別ウィンドウの <strong><a class="term" href="#screen-effect-maker">エフェクトメーカー</a></strong> も同じ）上部の <strong>ブラシの形</strong> ページタブで開きます。保存した形は<a href="#tools-brush">ブラシ</a>の<a class="term" href="#tools-brush">カスタム形状</a>一覧と<a class="term" href="#screen-asset-manager">アセットマネージャー</a>に表示されます。</p>
+<p><a class="term" href="#tools-pencil">鉛筆</a>・ブラシ用のカスタムのブラシの形を 1 ピク<a class="term" href="#screen-timeline">セル</a>ずつ描いたり、AI に頼んで作ったりしたいときに使います。<strong><a class="term" href="#screen-effect-maker">AI機能制作</a></strong> タブ（別ウィンドウの <strong><a class="term" href="#screen-effect-maker">エフェクトメーカー</a></strong> も同じ）上部の <strong>ブラシの形</strong> ページタブで開きます。保存した形は<a href="#tools-brush">ブラシ</a>の<a class="term" href="#tools-brush">カスタム形状</a>一覧と<a class="term" href="#screen-asset-manager">アセットマネージャー</a>に表示されます。</p>
 <h4>画面構成</h4>
 <figure class="shot"><img src="../assets/guide/screen-brush-tip-maker.png" alt="ブラシの形ページ：左にブラシの形一覧と新しい形・絵から・形の管理ボタン、中央にもみじを描いた描画グリッドとサイズ・濃さ・元に戻す・すべて消去、右に見本ストロークのプレビューと名前・保存・鉛筆に使う・公開" width="1240" height="812" loading="lazy"><figcaption>① ページタブ · ② ブラシの形一覧 · ③ 新しい形・絵から・形の管理 · ④ 描画グリッド · ⑤ サイズ・濃さ・元に戻す・すべて消去 · ⑥ プレビュー · ⑦ 保存 · ⑧ AI</figcaption></figure>
 <ul class="marks">
@@ -2841,7 +2841,7 @@
 <li>② <strong>ブラシの形</strong>：受け取った形と自作の形です（公式のブラシの形は最初から入っています）。選ぶと描画グリッドに開いて編集できます。受け取った形はそのまま残り、編集して保存すると「… のコピー」という自分の形が新しくできます。</li>
 <li>③ <strong>新しい形</strong> は空の 16×16 グリッドから始めます。<strong>絵から</strong> は開いている絵の現在のセル（<a class="term" href="#tools-select">選択範囲</a>があればその中）を取り込み、透明な周囲を切り取り、一辺が 64px を超えると縮小します。<strong>形を管理…</strong> はアセットマネージャーのブラシ欄を開きます（ホームページから形を追加で受け取ったり、自分の形を公開したりします）。</li>
 <li>④ 描画グリッド：左ボタンでクリックかドラッグすると塗り（ドラッグはマスの間もつなげて塗る）、右ボタンで消します。白いマスが形で、薄いマスは鉛筆の「透明度を使う」をオンにすると薄く塗られます。</li>
-<li>⑤ <strong>サイズ</strong>：幅×高さ（一辺 64 まで。左上を基準に広げたり切ったりします）。<strong>不透明度</strong>：左ボタンで塗るマスの不透明度（%）。<strong>元に戻す</strong>（Ctrl+Z）は最後のストロークや変更を元に戻し、<strong>全部消す</strong> はグリッドを空にします。</li>
+<li>⑤ <strong>サイズ</strong>：幅×高さ（一辺 64 まで。左上を基準に広げたり切ったりします）。<strong>濃さ</strong>：左ボタンで塗るマスの不透明度（%）。<strong>元に戻す</strong>（Ctrl+Z）は最後のストロークや変更を元に戻し、<strong>全部消す</strong> はグリッドを空にします。</li>
 <li>⑥ <strong>プレビュー</strong>：この形で引いた見本ストロークと実寸の形です。グリッドを変えるたびに描き直されます。</li>
 <li>⑦ <strong>保存</strong>：<strong>名前</strong>を決めて <strong>保存</strong> で自分のブラシの形として保存します（透明な周囲は切り取ります）。<strong>鉛筆で使う</strong> は保存しなくても今の形を鉛筆側のブラシのカスタム形状に入れます。<strong>公開…</strong> は先に保存してから<a href="#screen-asset-publish">アセット公開</a>ウィンドウを開きます。</li>
 <li>⑧ <strong>AI</strong>：下で説明する <strong>ブラシの形AI</strong> パネルを開閉します。別ウィンドウでのみ表示され、<a class="term" href="#screen-palette">メイン</a>ウィンドウのタブ内では<a class="term" href="#screen-top-bar">上部バー</a>右端の <strong>AI</strong> ボタンで開きます。</li>
@@ -2906,7 +2906,7 @@
 <h4>その他の開き方</h4>
 <ul>
 <li>グラデーションの<strong>プリセット</strong>ウィンドウの<strong>アセットマネージャー</strong>：グラデーションに絞り込んだ状態で開きます。</li>
-<li><a class="term" href="#screen-effect-timeline">エフェクトボックス</a>または<strong>機能制作 › エフェクト</strong>一覧の右クリックメニューの<strong>アセットマネージャーで表示</strong>：そのアセットを選択した状態で開きます。</li>
+<li><a class="term" href="#screen-effect-timeline">エフェクトボックス</a>または<strong><a class="term" href="#screen-effect-maker">AI機能制作</a> › エフェクト</strong>一覧の右クリックメニューの<strong>アセットマネージャーで表示</strong>：そのアセットを選択した状態で開きます。</li>
 <li>シェイプペンのツール設定の<strong>セットを管理…</strong>：<strong>シェイプペン</strong>フィルターで現在のセットを選択した状態で開きます。</li>
 <li>ブラシツールオプションの<strong>ブラシを管理…</strong>：<strong>ブラシ</strong>フィルターで現在のブラシを選択した状態で開きます。</li>
 <li>エフェクトタブ下部の<strong>さらに入手</strong>：代わりにウェブサイトのストアをブラウザーで開きます。</li>
@@ -8219,7 +8219,7 @@
 <p><a class="term" href="#ai">AI チャット</a>ウィンドウを開く方法は3つあります。すでに開いている場合は、同じ操作でウィンドウが前面に出ます。</p>
 <figure class="shot"><img src="../assets/guide/ai-open.png" alt="AI メニューを開いたメニューバーと上部バー：上部バー右端の AI ボタン、AI メニュー、AI チャット（Ctrl+L）項目" width="1600" height="140" loading="lazy"><figcaption>① 上部バー右端の AI ボタン · ② AI メニュー · ③ AI チャット（Ctrl+L）</figcaption></figure>
 <ul>
-<li>① メニュー下の<a class="term" href="#screen-top-bar">上部バー</a>右端にある <strong>AI</strong> ボタン（ロボットの顔）。すべての<a class="term" href="#screen-workspaces">ワークスペースタブ</a>で表示されます。<a href="#screen-effect-maker">機能制作</a>や<a href="#model-import">3Dモデル</a>をタブ内で表示しているときは、そのツールの AI パネルを開きます。</li>
+<li>① メニュー下の<a class="term" href="#screen-top-bar">上部バー</a>右端にある <strong>AI</strong> ボタン（ロボットの顔）。すべての<a class="term" href="#screen-workspaces">ワークスペースタブ</a>で表示されます。<a href="#screen-effect-maker">AI機能制作</a>や<a href="#model-import">3Dモデル</a>をタブ内で表示しているときは、そのツールの AI パネルを開きます。</li>
 <li>メニュー ② <strong>AI</strong> &gt; ③ <strong>AI チャット</strong></li>
 <li><span class="key" data-cmd="AI/AI 채팅"><kbd>Ctrl</kbd>+<kbd>L</kbd></span>（③の横に表示）</li>
 </ul>

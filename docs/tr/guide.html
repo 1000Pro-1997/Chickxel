@@ -487,7 +487,7 @@
 <li>Zorunlu bir adımda <strong>İleri</strong> düğmesi yoktur; balonun söylediğini yapın, adım kendiliğinden ilerler.</li>
 <li>İsteğe bağlı bir adım <strong>İleri</strong> düğmesiyle ilerler.</li>
 <li>Balonu olmayan pencereler (AI durum denetimi veya hesap penceresi gibi) öğretici sırasında kullanılabilir kalır.</li>
-<li>Büyük araçların öğreticileri (<a class="term" href="#pixelate">Piksele Dönüştür</a>, 3D model, Pikselden 3D&#x27;ye, Atölye) bir menü yerine o aracın <a href="#screen-workspaces">çalışma alanı sekmesine</a> tıklamanızı isteyerek başlar. Çizim çalışma alanında yapılan öğreticiler <strong>Çiz</strong> sekmesine tıklamanızı isteyerek başlar.</li>
+<li>Büyük araçların öğreticileri (<a class="term" href="#pixelate">Piksele Dönüştür</a>, 3D model, Pikselden 3D&#x27;ye, <a class="term" href="#screen-effect-maker">AI Atölyesi</a>) bir menü yerine o aracın <a href="#screen-workspaces">çalışma alanı sekmesine</a> tıklamanızı isteyerek başlar. Çizim çalışma alanında yapılan öğreticiler <strong>Çiz</strong> sekmesine tıklamanızı isteyerek başlar.</li>
 </ul>
 <h4>Öğreticiler</h4>
 <div class="table-wrap"><table>
@@ -760,7 +760,7 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Sayfa</th><th>Ne işe yarar</th></tr></thead>
 <tbody>
-<tr><td><a href="#screen-workspaces">Çalışma alanı sekmeleri</a></td><td>Çiz, Animasyon, Pikselden 3D&#x27;ye, 3D model, <a class="term" href="#pixelate">Piksele Dönüştür</a> ve Atölye arasında geçiş; araçları ayrı pencerelere çıkarma</td></tr>
+<tr><td><a href="#screen-workspaces">Çalışma alanı sekmeleri</a></td><td>Çiz, Animasyon, Pikselden 3D&#x27;ye, 3D model, <a class="term" href="#pixelate">Piksele Dönüştür</a> ve <a class="term" href="#screen-effect-maker">AI Atölyesi</a> arasında geçiş; araçları ayrı pencerelere çıkarma</td></tr>
 <tr><td><a href="#screen-common-controls">Sayı alanları ve menüler</a></td><td>Sayı alanlarını değiştirme, ifadeler, sağ tıklama değer listeleri, menüler, boyut alanları</td></tr>
 <tr><td><a href="#screen-top-bar-view">Görünüm seçenekleri</a></td><td>Izgaraları, <a class="term" href="#screen-top-bar-view">döşeme modunu</a>, pivotları, <a class="term" href="#screen-top-bar">soğan kabuğunu</a> ve efektleri açıp kapatma ve ayarları</td></tr>
 <tr><td><a href="#screen-outside-canvas">Tuval dışı görünüm</a></td><td><a class="term" href="#screen-canvas">Tuvalin</a> dışındaki çizimi opak veya yarı saydam gösterme ya da gizleme</td></tr>
@@ -824,7 +824,7 @@
 </ul>
 
 <h3 id="screen-workspaces">Çalışma alanı sekmeleri</h3>
-<figure class="shot"><img src="../assets/guide/screen-workspaces.png" alt="Üst çubuğun solundaki çalışma alanı sekmeleri: açık arka planlı ve mavi alt çizgili Çiz sekmesi, soluk Animasyon, Pikselden 3D'ye ve 3D model sekmeleri, parlak yazılı Piksele Dönüştür sekmesi ve adının ardında pencere simgesi olan Atölye sekmesi" width="1144" height="112" loading="lazy"><figcaption>① Geçerli sekme · ② Aracı açık sekme · ③ Kendi penceresinde kullanılan sekme (pencere simgesi)</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/screen-workspaces.png" alt="Üst çubuğun solundaki çalışma alanı sekmeleri: açık arka planlı ve mavi alt çizgili Çiz sekmesi, soluk Animasyon, Pikselden 3D'ye ve 3D model sekmeleri, parlak yazılı Piksele Dönüştür sekmesi ve adının ardında pencere simgesi olan AI Atölyesi sekmesi" width="1144" height="112" loading="lazy"><figcaption>① Geçerli sekme · ② Aracı açık sekme · ③ Kendi penceresinde kullanılan sekme (pencere simgesi)</figcaption></figure>
 <p>Büyük araçları ayrı pencereler yerine ana pencerenin içinde kullanmak için üst çubuğun solundaki sekmelere tıklayın. Blender'daki Layout ve Modeling sekmeleri gibi menüler, <a class="term" href="#screen-top-bar">üst çubuk</a> ve <a class="term" href="#screen-status-bar">durum çubuğu</a> yerinde kalır, aradaki her şey değişir.</p>
 <ul class="marks">
 <li>① Baktığınız sekmenin arka planı açık, yazısı kalındır ve altında mavi bir çizgi vardır.</li>
@@ -840,7 +840,7 @@
 <tr><td>Pikselden 3D&#x27;ye<br>(küp)</td><td>Bir önden görünüm çizip ondan 3D model oluşturma (<a href="#model-pixel3d">Pikselden 3D'ye</a>)</td></tr>
 <tr><td>3D model<br>(küre)</td><td>Bir 3D model dosyasını piksel sanatı olarak içe aktarma (<a href="#model-import">3D model içe aktarma</a>)</td></tr>
 <tr><td><a class="term" href="#pixelate">Piksele Dönüştür</a><br>(ızgara)</td><td>Bir AI görselini temizleyip piksel sanatına dönüştürme (<a href="#pixelate-open">AI görselini piksele dönüştürme</a>)</td></tr>
-<tr><td>Atölye<br>(ışıltılar)</td><td><a class="term" href="#screen-script-effects">Betik efektleri</a> (Efektler sayfası, bkz. <a href="#screen-effect-maker">Efekt Oluşturucu</a>) ve <a class="term" href="#tools-pencil">Kalem</a> ile Fırça için fırça şekilleri (<a href="#screen-brush-tip-maker">Fırça şekilleri</a> sayfası) oluşturup düzenleme</td></tr>
+<tr><td><a class="term" href="#screen-effect-maker">AI Atölyesi</a><br>(ışıltılar)</td><td><a class="term" href="#screen-script-effects">Betik efektleri</a> (Efektler sayfası, bkz. <a href="#screen-effect-maker">Efekt Oluşturucu</a>) ve <a class="term" href="#tools-pencil">Kalem</a> ile Fırça için fırça şekilleri (<a href="#screen-brush-tip-maker">Fırça şekilleri</a> sayfası) oluşturup düzenleme</td></tr>
 </tbody>
 </table></div>
 <h4>Bir aracı açma</h4>
@@ -854,14 +854,14 @@
 <p>Menüsünü açmak için açık bir aracın sekmesine sağ tıklayın (kapalı araçların menüsü yoktur).</p>
 <ul class="marks">
 <li>④ <strong>Ayır</strong>: aracı kendi penceresine taşır. Pencere kalıcı (modal) değildir, bu yüzden Çiz çalışma alanını kullanmaya devam edebilirsiniz. Araç bir penceredeyken burada onun yerine <strong>Ana pencereye yerleştir</strong> görünür ve aracı sekmesine geri koyar.</li>
-<li>⑤ <strong>Aracı sıfırla</strong>: aracı kapatır; bir dahaki sefere sıfırdan başlar. Piksele Dönüştür kaynağı, adayları ve çalışan optimizasyonu atar; Atölye ise düzenlemelerinizi atıp atmayacağınızı sorar.</li>
+<li>⑤ <strong>Aracı sıfırla</strong>: aracı kapatır; bir dahaki sefere sıfırdan başlar. Piksele Dönüştür kaynağı, adayları ve çalışan optimizasyonu atar; AI Atölyesi ise düzenlemelerinizi atıp atmayacağınızı sorar.</li>
 </ul>
 <p>Araçların kendilerinde Ayrı pencereye al, Yerleştir, Kapat, İptal veya Bitti düğmeleri yoktur. Ayrı bir pencereyi kendi pencere kapatma düğmesiyle kapatın.</p>
 <h4>Başka bir sekme gösterilirken</h4>
 <ul>
-<li>Gizli sekmelerdeki araçlar çalışmaya devam eder, bu yüzden süren işler kesilmez (Piksele Dönüştür'ün temizleme ve optimizasyonu, Atölye önizlemesi vb.).</li>
+<li>Gizli sekmelerdeki araçlar çalışmaya devam eder, bu yüzden süren işler kesilmez (Piksele Dönüştür'ün temizleme ve optimizasyonu, AI Atölyesi önizlemesi vb.).</li>
 <li>Çiz çalışma alanı dışında, üst çubuktaki görünüm düğmeleri ve yakınlaştırma ile durum çubuğundaki araç ipucu gizlenir.</li>
-<li>Çiz çalışma alanının kısayolları (araç tuşları, <span class="key" data-cmd="파일/저장(+ 시트 내보내기)"><kbd>Ctrl</kbd>+<kbd>S</kbd></span> vb.) çalışmaz; yalnızca aracın kendi tuşları çalışır. Atölye sekmesinde <span class="key" data-cmd="파일/저장(+ 시트 내보내기)"><kbd>Ctrl</kbd>+<kbd>S</kbd></span> efekti kaydeder; <a class="term" href="#model-pixel3d">Pikselden 3D'ye</a> ise kendi araç tuşlarını ve geri alma işlevini kullanır.</li>
+<li>Çiz çalışma alanının kısayolları (araç tuşları, <span class="key" data-cmd="파일/저장(+ 시트 내보내기)"><kbd>Ctrl</kbd>+<kbd>S</kbd></span> vb.) çalışmaz; yalnızca aracın kendi tuşları çalışır. AI Atölyesi sekmesinde <span class="key" data-cmd="파일/저장(+ 시트 내보내기)"><kbd>Ctrl</kbd>+<kbd>S</kbd></span> efekti kaydeder; <a class="term" href="#model-pixel3d">Pikselden 3D'ye</a> ise kendi araç tuşlarını ve geri alma işlevini kullanır.</li>
 <li>Başka bir çalışma alanına bırakılan dosya belge olarak açılmaz: 3D model çalışma alanı modeli değiştirir, Piksele Dönüştür ise dosyayı kaynak olarak yükler.</li>
 </ul>
 <h4>Sonuçları Çiz alanına aktarma</h4>
@@ -871,7 +871,7 @@
 <tr><td>Pikselden 3D&#x27;ye</td><td>İlk seferde boş bir tuvalde (16×16, derinlik 16) veya geçerli belgede oluşturduğunuz modelle açılır. <strong>Ayrıntılı 3D ayarları…</strong> 3D model sekmesine geçer; orada içe aktarmak yeni bir <a class="term" href="#screen-tabs">belge sekmesi</a> açar ve Çiz alanına döner. Model sekmesinde kalır, böylece düzenlemeye devam edebilirsiniz. Alttaki <strong>Çiz sekmesinden resim içe aktar</strong>, Çiz sekmelerinde açık resimleri kartlar halinde (resim ve sekme adı) gösterir ve önden görünümü seçtiğinizle değiştirir (o sekmede gösterilen <a class="term" href="#screen-timeline">kare</a>, boş kenarları kırpılmış olarak). Boş veya çok büyük resimler, nedenini ipucunda belirten soluk kartlardır.</td></tr>
 <tr><td>3D model</td><td><strong>İçe aktar</strong> sonucu yeni bir belge sekmesinde açar ve aracı kapatır.</td></tr>
 <tr><td>Piksele Dönüştür</td><td><strong>Uygula</strong> ve <strong>Yeni sekmeye ekle</strong> Çiz alanına döner. Araç yalnızca gizlenir; sekmesine yeniden tıkladığınızda kaynak, adaylar ve optimizasyon bıraktığınız gibi görünür. Bunları yalnızca sekmenin sağ tıklama menüsündeki <strong>Aracı sıfırla</strong> atar.</td></tr>
-<tr><td>Atölye</td><td>Sekmesi içindeyken bir <a class="term" href="#screen-effect-maker-scene">önizleme sahnesinde</a> <strong>Ana düzenleyicide düzenle</strong>, küçük bir önizleme penceresi açmak yerine Çiz alanına geçer. Geri dönmek için sahne sekmesini kapatın veya Atölye sekmesine tıklayın. Kaydedilmemiş düzenlemelerle çıkarsanız önce size sorulur.</td></tr>
+<tr><td>AI Atölyesi</td><td>Sekmesi içindeyken bir <a class="term" href="#screen-effect-maker-scene">önizleme sahnesinde</a> <strong>Ana düzenleyicide düzenle</strong>, küçük bir önizleme penceresi açmak yerine Çiz alanına geçer. Geri dönmek için sahne sekmesini kapatın veya AI Atölyesi sekmesine tıklayın. Kaydedilmemiş düzenlemelerle çıkarsanız önce size sorulur.</td></tr>
 </tbody>
 </table></div>
 <h4>Pikselden 3D&#x27;ye alanının Çiz ile paylaştıkları</h4>
@@ -2593,8 +2593,8 @@
 
 <h3 id="screen-effect-maker">Efekt Oluşturucu</h3>
 <p>Yeni bir <a class="term" href="#screen-script-effects">betik efekti</a> oluşturmak veya kendi efektlerinizden birini değiştirmek istediğinizde Efekt Oluşturucu'yu kullanın. <strong>AI &gt; Efekt Oluşturucu…</strong> ile açın, örnek civcivler üzerinde önizleyin, ardından isterseniz <a class="term" href="#screen-asset-manager-store">Mağaza'da</a> yayımlayın.</p>
-<p>Efekt listesinin altındaki <strong>Efekt Oluşturucu</strong> düğmesiyle veya betik efektinizdeki <strong>Efekt Oluşturucu&#x27;da düzenle</strong> seçeneğiyle de açabilirsiniz. Bir efekt olmadan açıldığında, AI paneli açık olarak yeni bir betikle başlar. Varsayılan olarak <a class="term" href="#screen-top-bar">üst çubuktaki</a> <strong>Atölye</strong> <a href="#screen-workspaces">çalışma alanı sekmesinin</a> içinde açılır; kendi penceresine ayırmak için sekmeye sağ tıklayın (aşağıdaki resimler ayrılmış hâlini gösterir).</p>
-<p><strong>Atölye</strong> sekmesinin üstündeki sayfa sekmeleri <strong>Efektler</strong> (burada anlatılan Efekt Oluşturucu) ile <strong>Fırça şekilleri</strong> (<a href="#screen-brush-tip-maker">fırça şekli oluşturucu</a>) arasında geçiş yapar. Ayrı pencerede de aynı sayfa sekmeleri vardır ve pencere başlığı <strong>Efekt Oluşturucu</strong> olur.</p>
+<p>Efekt listesinin altındaki <strong>Efekt Oluşturucu</strong> düğmesiyle veya betik efektinizdeki <strong>Efekt Oluşturucu&#x27;da düzenle</strong> seçeneğiyle de açabilirsiniz. Bir efekt olmadan açıldığında, AI paneli açık olarak yeni bir betikle başlar. Varsayılan olarak <a class="term" href="#screen-top-bar">üst çubuktaki</a> <strong>AI Atölyesi</strong> <a href="#screen-workspaces">çalışma alanı sekmesinin</a> içinde açılır; kendi penceresine ayırmak için sekmeye sağ tıklayın (aşağıdaki resimler ayrılmış hâlini gösterir).</p>
+<p><strong>AI Atölyesi</strong> sekmesinin üstündeki sayfa sekmeleri <strong>Efektler</strong> (burada anlatılan Efekt Oluşturucu) ile <strong>Fırça şekilleri</strong> (<a href="#screen-brush-tip-maker">fırça şekli oluşturucu</a>) arasında geçiş yapar. Ayrı pencerede de aynı sayfa sekmeleri vardır ve pencere başlığı <strong>Efekt Oluşturucu</strong> olur.</p>
 <p>Başlık, açıklama, <a class="term" href="#screen-tags">etiketler</a> ve önizleme civcivi de efektin koduna yazılır; böylece bir kod dosyası bir efekte karşılık gelir. <a href="#screen-effect-recipes">Efekt hazır ayarları</a> (efekt paketleri) burada oluşturulmaz.</p>
 <h4>Temel iş akışı</h4>
 <ol>
@@ -2747,7 +2747,7 @@
 <li>Çizdikleriniz kısa süre sonra önizlemeye yansır. Sahne efektle birlikte kaydedilir.</li>
 </ol>
 <figure class="shot"><img src="../assets/guide/screen-effect-maker-6.png" alt="Sahne düzenlenirken ana düzenleyicinin sağ üst köşesine küçülmüş Efekt Oluşturucu: önizleme ve genişletme düğmesi" width="1600" height="932" loading="lazy"><figcaption>㉒ Küçük önizleme penceresi</figcaption></figure>
-<p>㉒ Sahneyi düzenlerken <a class="term" href="#screen-effect-maker">Efekt Oluşturucu</a>, ana düzenleyicinin sağ üst köşesinde küçük bir önizleme penceresine dönüşür. Geri getirmek için önizlemeye veya genişletme düğmesine tıklayın ya da sahne sekmesini kapatın. Kendi sekmesinde açıksa küçük pencere yerine <a href="#screen-workspaces">Çiz çalışma alanına geçer</a>; geri dönmek için sahne sekmesini kapatın veya <strong>Atölye</strong> sekmesine tıklayın.</p>
+<p>㉒ Sahneyi düzenlerken <a class="term" href="#screen-effect-maker">Efekt Oluşturucu</a>, ana düzenleyicinin sağ üst köşesinde küçük bir önizleme penceresine dönüşür. Geri getirmek için önizlemeye veya genişletme düğmesine tıklayın ya da sahne sekmesini kapatın. Kendi sekmesinde açıksa küçük pencere yerine <a href="#screen-workspaces">Çiz çalışma alanına geçer</a>; geri dönmek için sahne sekmesini kapatın veya <strong><a class="term" href="#screen-effect-maker">AI Atölyesi</a></strong> sekmesine tıklayın.</p>
 <h4>Bilmekte fayda var</h4>
 <ul>
 <li>Varsayılan sahne: civciv genişliği × 3 ve yüksekliği × 2 boyutunda bir <a class="term" href="#screen-canvas">tuval</a> (48–256 px), boş bir <code>ground</code> katmanı, 1 <a class="term" href="#screen-timeline">kare</a>. Sekmenin adı "Önizleme sahnesi - efekt adı" olur.</li>
@@ -2833,7 +2833,7 @@
 </ul>
 
 <h3 id="screen-brush-tip-maker">Fırça şekli oluşturucu</h3>
-<p><a class="term" href="#tools-pencil">Kalem</a> ve Fırça için özel bir <a class="term" href="#tools-brush">fırça şeklini</a> piksel piksel çizmek ya da AI'ya yaptırmak istediğinizde kullanın. <strong>Atölye</strong> sekmesinin (ayrı <strong><a class="term" href="#screen-effect-maker">Efekt Oluşturucu</a></strong> penceresinde de aynı) üstündeki <strong>Fırça şekilleri</strong> sayfa sekmesiyle açın. Kaydedilen şekiller <a href="#tools-brush">fırçanın</a> <a class="term" href="#tools-brush">özel şekil</a> listesinde ve <a class="term" href="#screen-asset-manager">Varlık Yöneticisi</a>'nde görünür.</p>
+<p><a class="term" href="#tools-pencil">Kalem</a> ve Fırça için özel bir <a class="term" href="#tools-brush">fırça şeklini</a> piksel piksel çizmek ya da AI'ya yaptırmak istediğinizde kullanın. <strong><a class="term" href="#screen-effect-maker">AI Atölyesi</a></strong> sekmesinin (ayrı <strong><a class="term" href="#screen-effect-maker">Efekt Oluşturucu</a></strong> penceresinde de aynı) üstündeki <strong>Fırça şekilleri</strong> sayfa sekmesiyle açın. Kaydedilen şekiller <a href="#tools-brush">fırçanın</a> <a class="term" href="#tools-brush">özel şekil</a> listesinde ve <a class="term" href="#screen-asset-manager">Varlık Yöneticisi</a>'nde görünür.</p>
 <h4>Düzen</h4>
 <figure class="shot"><img src="../assets/guide/screen-brush-tip-maker.png" alt="Fırça şekilleri sayfası: solda Yeni şekil, Çizimden ve Şekilleri yönet düğmeleriyle fırça şekli listesi, ortada akçaağaç yaprağı çizilmiş çizim ızgarası ile Boyut, Opaklık, Geri al ve Temizle, sağda örnek fırça darbesi önizlemesi ile Ad, Kaydet, Kalemde kullan ve Yayımla" width="1240" height="812" loading="lazy"><figcaption>① Sayfa sekmeleri · ② Fırça şekli listesi · ③ Yeni şekil, Çizimden, Şekilleri yönet · ④ Çizim ızgarası · ⑤ Boyut, Opaklık, Geri al, Temizle · ⑥ Önizleme · ⑦ Kaydet · ⑧ AI</figcaption></figure>
 <ul class="marks">
@@ -2906,7 +2906,7 @@
 <h4>Diğer açma yolları</h4>
 <ul>
 <li>Gradyan <strong>Hazır ayarlar</strong> penceresindeki <strong>Varlık Yöneticisi</strong> düğmesi, yöneticiyi gradyanlara göre filtrelenmiş olarak açar.</li>
-<li>Bir efekt kutusunun veya <strong>Atölye › Efektler</strong> listesinin sağ tık menüsündeki <strong>Varlık Yöneticisi&#x27;nde göster</strong> komutu, yöneticiyi o varlık seçili olarak açar.</li>
+<li>Bir efekt kutusunun veya <strong><a class="term" href="#screen-effect-maker">AI Atölyesi</a> › Efektler</strong> listesinin sağ tık menüsündeki <strong>Varlık Yöneticisi&#x27;nde göster</strong> komutu, yöneticiyi o varlık seçili olarak açar.</li>
 <li>Şekil kalemi araç seçeneklerindeki <strong>Setleri yönet…</strong> komutu, geçerli set seçili olarak <strong>Şekil kalemi</strong> filtresini açar.</li>
 <li>Fırça aracı seçeneklerindeki <strong>Fırçaları yönet…</strong>, yöneticiyi <strong>Fırçalar</strong> filtresinde geçerli fırça seçili olarak açar.</li>
 <li>Efektler sekmesinin altındaki <strong>Daha fazla al</strong> ise web sitesi mağazasını tarayıcınızda açar.</li>
@@ -8219,7 +8219,7 @@
 <p><a class="term" href="#ai">AI sohbet</a> penceresini açmanın üç yolu vardır. Pencere zaten açıksa aynı komut onu öne getirir.</p>
 <figure class="shot"><img src="../assets/guide/ai-open.png" alt="AI menüsü açıkken menü çubuğu ve üst çubuk: üst çubuğun en sağındaki AI düğmesi, AI menüsü ve AI sohbeti (Ctrl+L) öğesi" width="1600" height="140" loading="lazy"><figcaption>① Üst çubuğun en sağındaki AI düğmesi · ② AI menüsü · ③ AI sohbeti (Ctrl+L)</figcaption></figure>
 <ul>
-<li>① Menünün altındaki üst çubuğun en sağındaki <strong>AI</strong> düğmesi (robot yüzü). Her <a class="term" href="#screen-workspaces">çalışma alanı sekmesinde</a> gösterilir. <a href="#screen-effect-maker">Atölye</a> veya <a href="#model-import">3D model</a> kendi sekmesinde gösterilirken bunun yerine o aracın AI bölmesini açar.</li>
+<li>① Menünün altındaki üst çubuğun en sağındaki <strong>AI</strong> düğmesi (robot yüzü). Her <a class="term" href="#screen-workspaces">çalışma alanı sekmesinde</a> gösterilir. <a href="#screen-effect-maker">AI Atölyesi</a> veya <a href="#model-import">3D model</a> kendi sekmesinde gösterilirken bunun yerine o aracın AI bölmesini açar.</li>
 <li>Menü ② <strong>AI</strong> &gt; ③ <strong>AI sohbeti</strong></li>
 <li><span class="key" data-cmd="AI/AI 채팅"><kbd>Ctrl</kbd>+<kbd>L</kbd></span> (③ yanında gösterilir)</li>
 </ul>
