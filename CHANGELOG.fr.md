@@ -4,8 +4,15 @@ Ceci est une traduction de CHANGELOG.md (original en anglais) avec les mêmes ti
 
 ## v1.14.172 (2026-12-22)
 
+### Atelier : pinceaux, jeux de stylo à formes et dégradés
+- L'onglet **Atelier IA** devient **Atelier**, avec les pages **Effets**, **Formes de pinceau**, **Pinceaux**, **Stylo à formes** et **Dégradés**.
+- **Pinceaux** : choisissez et modifiez un pinceau, essayez-le sur une zone de test (pression et vitesse comptent). Renommer, exporter et publier se font aussi ici ; les changements sont enregistrés aussitôt.
+- **Stylo à formes** : créez un jeu depuis le canevas, une sélection, une cellule ou des PNG, réordonnez ou supprimez les formes, voyez l'aperçu du trait, utilisez-le dans l'outil ou publiez-le.
+- **Dégradés** : modifiez les points de couleur et d'opacité, l'interpolation, l'espace colorimétrique et le tramage avec une bande et des échantillons en pixels, puis enregistrez, utilisez-le dans l'outil Dégradé ou publiez-le.
+- Au premier enregistrement d'un nouvel élément, le bouton Publier de la page brille une fois pour le suggérer. L'outil Pinceau a **Créer un pinceau…** et la ligne de forme personnalisée **Créer une forme de pinceau…**, qui ouvrent l'Atelier.
+
 ### Autres corrections et améliorations
-- Correction de bugs mineurs.
+- Si le système ne peut pas ouvrir la fenêtre de choix de fichier, la raison est désormais affichée au lieu que rien ne se passe (sous Linux, avec une indication sur le portail de bureau).
 
 ## v1.14.171 (2026-12-22)
 

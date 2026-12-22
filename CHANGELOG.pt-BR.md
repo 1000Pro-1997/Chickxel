@@ -4,8 +4,15 @@ Esta é uma tradução do CHANGELOG.md (original em inglês) com os mesmos títu
 
 ## v1.14.172 (2026-12-22)
 
+### Oficina: pincéis, conjuntos de caneta de formas e degradês
+- A aba **Criador IA** agora é **Oficina**, com as páginas **Efeitos**, **Formas de pincel**, **Pincéis**, **Caneta de formas** e **Degradês**.
+- **Pincéis**: escolha e edite um pincel e teste-o numa área de teste (pressão e velocidade contam). Também é possível renomear, exportar e publicar; as mudanças são salvas na hora.
+- **Caneta de formas**: crie um conjunto a partir da tela, de uma seleção, de uma célula ou de PNGs, reordene ou apague formas, veja a prévia do traço e use na ferramenta ou publique.
+- **Degradês**: edite paradas de cor e opacidade, interpolação, espaço de cor e pontilhado vendo uma faixa e amostras de pixel; depois salve, use na ferramenta Gradiente ou publique.
+- Ao salvar pela primeira vez algo novo, o botão de publicar daquela página brilha uma vez sugerindo publicar. A ferramenta Pincel ganhou **Criar pincel…** e a linha de forma personalizada **Criar forma de pincel…**, que abrem a Oficina.
+
 ### Outras correções e melhorias
-- Correção de pequenos erros.
+- Quando o sistema não consegue abrir a janela de arquivos, o motivo agora é informado em vez de nada acontecer (no Linux, com uma dica sobre o portal da área de trabalho).
 
 ## v1.14.171 (2026-12-22)
 

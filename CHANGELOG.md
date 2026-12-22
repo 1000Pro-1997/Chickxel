@@ -4,8 +4,15 @@ When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This 
 
 ## v1.14.172 (2026-12-22)
 
+### Maker: brushes, shape pen sets and gradients
+- The **AI Maker** workspace tab is now **Maker**, with **Effects**, **Brush shapes**, **Brushes**, **Shape pen** and **Gradients** pages.
+- **Brushes**: pick, edit and try a brush on a test pad (pen pressure and speed count), rename, export and publish it. Changes save as you go.
+- **Shape pen**: make a set from the canvas, a selection, a cel or PNG files, reorder and delete shapes, preview a stroke, use it in the tool and publish it.
+- **Gradients**: edit color and opacity stops, interpolation, color space and dithering with a strip and pixel samples, then save, use it in the Gradient tool or publish it.
+- Newly made assets: after the first save, the page's publish button glows once to suggest publishing. The Brush tool has a **Make brush…** button and the custom shape row a **Make brush shape…** button that open the Maker.
+
 ### Other fixes and improvements
-- Fixed minor bugs.
+- When the system can't open a file dialog, an error now explains why (on Linux, with a hint about the desktop portal) instead of nothing happening.
 
 ## v1.14.171 (2026-12-22)
 

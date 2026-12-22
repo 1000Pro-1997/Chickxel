@@ -4,8 +4,15 @@ Dies ist eine Übersetzung von CHANGELOG.md (englisches Original) mit denselben 
 
 ## v1.14.172 (2026-12-22)
 
+### Werkstatt: Pinsel, Formstift-Sets und Verläufe
+- Der Tab **KI-Werkstatt** heißt jetzt **Werkstatt**, mit den Seiten **Effekte**, **Pinselformen**, **Pinsel**, **Formstift** und **Verläufe**.
+- **Pinsel**: Pinsel auswählen, bearbeiten und auf einer Testfläche ausprobieren (Druck und Tempo zählen). Umbenennen, Exportieren und Veröffentlichen geht auch hier; Änderungen werden sofort gespeichert.
+- **Formstift**: Sets aus der Leinwand, einer Auswahl, einer Zelle oder PNGs erstellen, Formen umsortieren oder löschen, Strichvorschau ansehen und im Werkzeug verwenden oder veröffentlichen.
+- **Verläufe**: Farb- und Deckkraftpunkte, Interpolation, Farbraum und Dithering mit Streifen und Pixelproben bearbeiten, dann speichern, im Verlaufswerkzeug verwenden oder veröffentlichen.
+- Beim ersten Speichern von etwas Neuem leuchtet der Veröffentlichen-Knopf der Seite einmal auf. Das Pinsel-Werkzeug hat **Pinsel erstellen…** und die Zeile für eigene Formen **Pinselform erstellen…**, die die Werkstatt öffnen.
+
 ### Weitere Korrekturen und Verbesserungen
-- Kleinere Fehler behoben.
+- Wenn das System den Dateidialog nicht öffnen kann, wird jetzt der Grund angezeigt, statt dass nichts passiert (unter Linux mit einem Hinweis zum Desktop-Portal).
 
 ## v1.14.171 (2026-12-22)
 

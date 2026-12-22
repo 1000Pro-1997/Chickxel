@@ -4,8 +4,15 @@ Bu dosya, CHANGELOG.md dosyasının (İngilizce asıl metin) aynı sürüm başl
 
 ## v1.14.172 (2026-12-22)
 
+### Atölye: fırçalar, şekil kalemi setleri ve gradyanlar
+- **AI Atölyesi** sekmesi artık **Atölye**; içinde **Efektler**, **Fırça şekilleri**, **Fırçalar**, **Şekil kalemi** ve **Gradyanlar** sayfaları var.
+- **Fırçalar**: fırça seçip düzenleyin ve deneme alanında deneyin (baskı ve hız sayılır). Yeniden adlandırma, dışa aktarma ve yayımlama da burada; değişiklikler hemen kaydedilir.
+- **Şekil kalemi**: tuvalden, seçimden, hücreden veya PNG'lerden set yapın, şekillerin sırasını değiştirin ya da silin, çizgi önizlemesine bakın, araçta kullanın veya yayımlayın.
+- **Gradyanlar**: renk ve opaklık duraklarını, enterpolasyonu, renk uzayını ve titrekliği şerit ve piksel örneklerine bakarak düzenleyin; sonra kaydedin, Gradyan aracında kullanın veya yayımlayın.
+- Yeni bir şeyi ilk kez kaydedince o sayfanın yayımla düğmesi bir kez parlayarak yayımlamayı önerir. Fırça aracında **Fırça yap…**, özel şekil satırında **Fırça şekli yap…** düğmesi Atölye'yi açar.
+
 ### Diğer düzeltmeler ve iyileştirmeler
-- Küçük hatalar düzeltildi.
+- Sistem dosya seçme penceresini açamazsa artık hiçbir şey olmaması yerine nedeni gösterilir (Linux'ta masaüstü portalı ipucuyla birlikte).
 
 ## v1.14.171 (2026-12-22)
 

@@ -4,8 +4,15 @@ Esta es una traducción de CHANGELOG.md (original en inglés) con los mismos enc
 
 ## v1.14.172 (2026-12-22)
 
+### Taller: pinceles, sets de pluma de formas y degradados
+- La pestaña **Creador IA** ahora es **Taller**, con las páginas **Efectos**, **Formas de pincel**, **Pinceles**, **Pluma de formas** y **Degradados**.
+- **Pinceles**: elige y edita un pincel y pruébalo en una zona de prueba (cuentan presión y velocidad). También puedes renombrar, exportar y publicar; los cambios se guardan al momento.
+- **Pluma de formas**: crea un set desde el lienzo, una selección, una celda o PNG, reordena o borra formas, mira la vista previa del trazo y úsalo en la herramienta o publícalo.
+- **Degradados**: edita paradas de color y opacidad, interpolación, espacio de color y tramado viendo una franja y muestras de píxeles; luego guarda, úsalo en la herramienta Degradado o publícalo.
+- Al guardar por primera vez algo nuevo, el botón de publicar de esa página brilla una vez para sugerirlo. La herramienta Pincel tiene **Crear pincel…** y la fila de forma personalizada **Crear forma de pincel…**, que abren el Taller.
+
 ### Otras correcciones y mejoras
-- Se corrigieron errores menores.
+- Si el sistema no puede abrir el diálogo de archivos, ahora se explica el motivo en lugar de no pasar nada (en Linux, con un aviso sobre el portal de escritorio).
 
 ## v1.14.171 (2026-12-22)
 
