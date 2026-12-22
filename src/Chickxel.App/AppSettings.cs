@@ -444,6 +444,10 @@ public sealed class AppSettings
     /// Discord 활동 상태(Rich Presence, "Chickxel 하는 중"): 이 컴퓨터에서 실행 중인 Discord 앱에만 로컬로 알린다(<see cref="Chickxel.App.DiscordPresence"/>).
     /// </summary>
     public bool DiscordPresence { get; set; } = true;
+    /// <summary>익명 사용 통계 보내기(<see cref="UsageStats"/> — 설치 ID·버전·OS·언어·쓴 시간).</summary>
+    public bool UsageStats { get; set; } = true;
+    /// <summary>익명 사용 통계의 무작위 설치 ID(32자리 16진수, 처음 보낼 때 만듦).</summary>
+    public string? UsageInstallId { get; set; }
 
     // 알림
     /// <summary>AI가 작업을 끝내거나 질문하면 알림 창과 소리로 알린다(<see cref="AppNotifications"/>).</summary>
