@@ -4,8 +4,15 @@ Tệp này là bản dịch của CHANGELOG.md (bản gốc tiếng Anh) và dù
 
 ## v1.14.172 (2026-12-22)
 
+### Xưởng chế tạo: cọ, bộ bút hình và dải màu
+- Thẻ **Tạo bằng AI** nay là **Xưởng chế tạo**, gồm các trang **Hiệu ứng**, **Hình đầu cọ**, **Cọ**, **Bút hình** và **Dải màu**.
+- **Cọ**: chọn và sửa cọ rồi thử trên ô thử (tính cả lực nhấn và tốc độ). Đổi tên, xuất và đăng cũng làm ở đây; thay đổi được lưu ngay.
+- **Bút hình**: tạo bộ từ khung vẽ, vùng chọn, ô hoặc PNG, đổi thứ tự hay xóa hình, xem trước nét, dùng trong công cụ hoặc đăng.
+- **Dải màu**: sửa điểm dừng màu và độ mờ đục, nội suy, không gian màu và hòa sắc trong khi xem dải và mẫu điểm ảnh, rồi lưu, dùng trong công cụ Dải màu hoặc đăng.
+- Khi lưu lần đầu một thứ mới, nút đăng của trang đó sáng lên một lần để gợi ý đăng. Công cụ Cọ có nút **Tạo cọ…** và hàng hình tùy chỉnh có **Tạo hình đầu cọ…** để mở Xưởng chế tạo.
+
 ### Các sửa lỗi và cải tiến khác
-- Sửa một số lỗi nhỏ.
+- Khi hệ thống không mở được hộp chọn tệp, giờ sẽ báo lý do thay vì không có gì xảy ra (trên Linux kèm gợi ý về cổng desktop).
 
 ## v1.14.171 (2026-12-22)
 

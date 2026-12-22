@@ -4,8 +4,15 @@ File ini adalah terjemahan dari CHANGELOG.md (teks asli berbahasa Inggris) yang 
 
 ## v1.14.172 (2026-12-22)
 
+### Bengkel: kuas, set pena bentuk, dan gradien
+- Tab **Pembuat AI** kini menjadi **Bengkel**, dengan halaman **Efek**, **Bentuk kuas**, **Kuas**, **Pena bentuk**, dan **Gradien**.
+- **Kuas**: pilih dan ubah kuas lalu coba di area uji (tekanan dan kecepatan dihitung). Ganti nama, ekspor, dan terbitkan juga di sini; perubahan langsung tersimpan.
+- **Pena bentuk**: buat set dari kanvas, seleksi, cel, atau PNG, ubah urutan atau hapus bentuk, lihat pratinjau goresan, lalu pakai di alat atau terbitkan.
+- **Gradien**: ubah titik warna dan opasitas, interpolasi, ruang warna, dan dither sambil melihat pita dan contoh piksel, lalu simpan, pakai di alat Gradasi, atau terbitkan.
+- Saat sesuatu yang baru pertama kali disimpan, tombol terbitkan di halaman itu berkilau sekali untuk menyarankan penerbitan. Alat Kuas punya tombol **Buat kuas…** dan baris bentuk khusus punya **Buat bentuk kuas…** yang membuka Bengkel.
+
 ### Perbaikan dan peningkatan lainnya
-- Memperbaiki bug kecil.
+- Jika sistem tidak bisa membuka jendela pemilih file, alasannya kini ditampilkan alih-alih tidak terjadi apa-apa (di Linux, dengan petunjuk tentang portal desktop).
 
 ## v1.14.171 (2026-12-22)
 
