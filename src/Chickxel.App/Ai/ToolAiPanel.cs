@@ -231,7 +231,7 @@ internal sealed class ToolAiPanel : Border
         => new(new ToolAiPanelSpec
         {
             ChatFolder = "TipMakerChats",
-            HelpPage = "tools-brush",
+            HelpPage = "screen-brush-tip-maker",
             HelpAnchors = false,
             Title = UiStrings.TipMakerAi_Title,
             Intro = UiStrings.TipMakerAi_Intro,

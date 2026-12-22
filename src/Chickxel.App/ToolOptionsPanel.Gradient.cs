@@ -121,7 +121,16 @@ public sealed partial class ToolOptionsPanel
 
     private Control[] GradientFillBoxes => [_gradientShapeBox, _gradientBandsBox, _gradientDirtBox, _gradientAreaBox];
 
-    /// <summary>칠하기 효과 묶음 안 컨트롤의 가이드 자리(아니면 null).</summary>
+    /// <summary>칠하기 효과 묶음 안 컨트롤의 가이드 자리: 그라데이션 효과 쪽의 그 묶음 절(아니면 null).</summary>
     private HelpTarget? GradientFillHelpTarget(Control c)
-        => GradientFillBoxes.Any(box => c == box || c.FindAncestorOfType<GroupBox>() == box) ? new(HelpTarget.ToolPage(ToolKind.Gradient)) : null;
+    {
+        (Control Box, string Anchor)[] boxes =
+        [
+            (_gradientShapeBox, UiStrings.GradientFill_ShapeGroup), (_gradientBandsBox, UiStrings.GradientFill_BandsGroup),
+            (_gradientDirtBox, UiStrings.GradientFill_DirtGroup), (_gradientAreaBox, UiStrings.GradientFill_AreaGroup),
+        ];
+        foreach (var (box, anchor) in boxes)
+            if (c == box || c.FindAncestorOfType<GroupBox>() == box) return new("tools-gradient-effects", Anchor: anchor);
+        return null;
+    }
 }

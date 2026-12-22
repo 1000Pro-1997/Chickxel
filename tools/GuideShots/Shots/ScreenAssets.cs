@@ -6,6 +6,7 @@ using Avalonia.VisualTree;
 using Chickxel.App;
 using Chickxel.App.Localization;
 using Chickxel.Core.Assets;
+using Chickxel.Core.Edit;
 using Chickxel.Core.IO;
 using Chickxel.Core.Model;
 
@@ -46,7 +47,7 @@ internal static class ScreenAssetShots
         AppAssets.Store.SaveRecipe(EffectRecipe.Capture("", "Hurt", [new HitFlashEffect { Color = new Color32(255, 80, 80, 255) }, new ShakeEffect()]));
         ScreenTimelineShots.InstallCatalogPackage("chickxel.effects.shiny-pickup-1.0.1.chickxel-asset");
         ScreenTimelineShots.InstallCatalogPackage("chickxel.effects.hit-reaction-1.0.1.chickxel-asset");
-        ScreenTimelineShots.InstallCatalogPackage("chickxel.gradients.sunset-1.0.0.chickxel-asset");
+        ScreenTimelineShots.InstallCatalogPackage("chickxel.gradients.sunset-1.0.2.chickxel-asset");
     }
 
     private static Rect Union(Window w, params Control[] controls)
@@ -57,7 +58,8 @@ internal static class ScreenAssetShots
     /// <summary>
     /// 1 = 설치됨 탭(① 탭 ② 거르기·검색 ③ 가져오기·내보내기·올리기 ④ 목록 ⑤ 상세), 2 = 상점 탭(⑥ 거르기·검색·태그·새로 고침·홈페이지에서 보기 ⑦ 목록 ⑧ 상세),
     /// 4 = 설치됨 탭 모양 펜 칸에서 내 세트를 고르고 내보내기 메뉴를 연 모습(⑨ 캔버스에서 새 세트·기본 세트 되돌리기 ⑩ 내 세트 줄 ⑪ 기본 세트 줄 ⑫ 상세 ⑬ 단추 ⑭ 내보내기 메뉴),
-    /// 5 = 기본 세트(꽃 1)를 고른 모습(⑮ 상세 ⑯ 단추),
+    /// 5 = 기본 세트(꽃 1)를 고른 모습(⑮ 상세 ⑯ 단추), 6 = 브러시 칸 내 브러시(⑰ 새 브러시·기본 브러시 되돌리기 ⑱ 내 브러시 줄 ⑲ 상세 ⑳ 단추),
+    /// 7 = 브러시 칸 공식 브러시 모양 별(㉑ 상세 ㉒ 단추),
     /// 3 = 온라인에 올리기 창(⑨ 작성자 ⑩ 패키지 ⑪ 라이선스 ⑫ 올릴 에셋 ⑬ 목록 미리보기 ⑭ 올리기 전 검사 — 따로 된 쪽 screen-asset-publish).
     /// </summary>
     [Shot("screen-asset-manager")]
@@ -163,6 +165,34 @@ internal static class ScreenAssetShots
                 Union(w, [.. detailPanel.Children.Take(detailPanel.Children.Count - 1)]),
                 receivedActions,
             ], firstNumber: 15);
+
+            // 6: 설치됨 탭 브러시 칸 — 기본 브러시(내 브러시) 하나를 고른 모습
+            ShotKit.Get<TabStrip>(w, "_filter").SelectedIndex = 3;
+            ShotKit.Pump(400);
+            var brush = shapeCtx.Brushes.Presets[0];
+            ShotKit.Set(w, "_selectKey", "brush:" + brush.Id);
+            ShotKit.Call(w, "Refresh");
+            ShotKit.Pump(800);
+            var brushRows = listBox.Items.OfType<ListBoxItem>().Where(r => r.Tag is BrushPreset && r.IsEffectivelyVisible && r.Bounds.Height > 0)
+                .Select(r => ShotKit.Bounds(r, w)).Aggregate((a, b) => a.Union(b)).Intersect(listRect.Deflate(2));
+            var brushActions = (Control)detailPanel.Children[^1];
+            k.Save(w, "screen-asset-manager-6", marks:
+            [
+                Union(w, ShotKit.Get<Control>(w, "_newBrush"), ShotKit.Get<Control>(w, "_restoreBrushes")),
+                PadLeft(brushRows, 4),
+                Union(w, [.. detailPanel.Children.Take(detailPanel.Children.Count - 1)]),
+                brushActions,
+            ], firstNumber: 17);
+
+            // 7: 같은 칸의 공식 브러시 모양(별) — 앱이 기본으로 설치한 받은 모양의 상세와 단추
+            ShotKit.Set(w, "_selectKey", "asset:" + AppAssets.Catalog.FromPackage(OfficialBrushTips.Prefix + "star")[0].Id);
+            ShotKit.Call(w, "Refresh");
+            ShotKit.Pump(800);
+            k.Save(w, "screen-asset-manager-7", marks:
+            [
+                Union(w, [.. detailPanel.Children.Take(detailPanel.Children.Count - 1)]),
+                (Control)detailPanel.Children[^1],
+            ], firstNumber: 21);
         }, settleMs: 700);
 
         // 3: 온라인에 올리기 창 — 로그인한 계정(가짜 서버)으로 내 스크립트 효과 하나를 연다

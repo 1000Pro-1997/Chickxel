@@ -314,13 +314,18 @@ public sealed partial class ToolOptionsPanel
 
     private Window? Owner => Ui.WindowOf(this) as Window;
 
-    /// <summary>브러시·보정·문지르기 묶음 안 컨트롤의 가이드 자리(아니면 null).</summary>
+    /// <summary>브러시·보정·문지르기 묶음 안 컨트롤의 가이드 자리(아니면 null). 브러시 묶음은 브러시 도구 쪽의 그 묶음 절, 커스텀 모양 줄은 그 절.</summary>
     private HelpTarget? BrushHelpTarget(Control c)
     {
         bool Inside(Control box) => c == box || c.FindAncestorOfType<GroupBox>() == box;
-        if (Inside(_brushPresetBox) || Inside(_brushTipBox) || Inside(_brushDynamicsBox) || Inside(_brushJitterBox) || Inside(_brushColorBox))
-            return new(HelpTarget.ToolPage(ToolKind.Brush));
-        if (Inside(_stabilizerBox)) return new("tools-pencil");
+        var page = HelpTarget.ToolPage(ToolKind.Brush);
+        if (c == _brushTipRow || c.FindAncestorOfType<BrushTipPicker>() == _brushTipRow) return new(page, Anchor: "Custom shapes");
+        if (Inside(_brushPresetBox)) return new(page, Anchor: UiStrings.Brush_List);
+        if (Inside(_brushTipBox)) return new(page, Anchor: UiStrings.Brush_TipGroup);
+        if (Inside(_brushDynamicsBox)) return new(page, Anchor: UiStrings.Brush_DynamicsGroup);
+        if (Inside(_brushJitterBox)) return new(page, Anchor: UiStrings.Brush_JitterGroup);
+        if (Inside(_brushColorBox)) return new(page, Anchor: UiStrings.Brush_ColorGroup);
+        if (Inside(_stabilizerBox)) return new(HelpTarget.ToolPage(ToolKind.Pencil), Anchor: UiStrings.Stabilizer_Group);
         if (Inside(_smudgeBox)) return new(HelpTarget.ToolPage(ToolKind.Smudge));
         return null;
     }

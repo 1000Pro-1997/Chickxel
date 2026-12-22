@@ -281,6 +281,101 @@ internal static class GuidePaintToolsCompareShots
         ], gap: 8);
     }
 
+    /// <summary>
+    /// 그라데이션 칠하기 효과: 같은 세 정지점(남색 → 하늘색 → 크림, OKLCH)을 40×40 칸마다 다른 효과로 칠한다. 직선은 왼쪽 끝 → 오른쪽 끝,
+    /// 나머지 모양은 가운데를 눌러 오른쪽 끝까지 끈 것(끈 길이 = 반지름). 줄마다 왼쪽부터 —
+    /// 1: 직선 · 띠 5 · 칸 4 · 더티 알갱이, 2: 더티 구름 · 더티 긁힘 · 원형 · 마름모 + 띠 4, 3: 네모 · 각도 · 원형 거울 반복 3 · 직선 띠 6 + 칸 3 + 구름.
+    /// </summary>
+    [Shot("tools-gradient-effects-compare")]
+    public static void GradientEffectsCompare(ShotKit k)
+    {
+        GradientStop[] stops = [new(0, Ink), new(0.5, new Color32(41, 173, 255)), new(1, new Color32(255, 241, 232))];
+        const int n = 40;
+        PixelImage Tile(GradientFillOptions o)
+        {
+            var img = new PixelImage(n, n);
+            bool linear = o.Shape == GradientShape.Linear;
+            var start = linear ? new System.Drawing.Point(0, n / 2) : new System.Drawing.Point(n / 2, n / 2);
+            var end = new System.Drawing.Point(n - 1, n / 2);
+            GradientFill.Apply(img, start, end, stops, GradientInterpolation.Smooth, GradientDither.None, null, null, GradientColorSpace.OkLch, o);
+            return img;
+        }
+        var d = GradientFillOptions.Default;
+        var dirt = d with { DirtStrength = 40, DirtSize = 2, DirtSeed = 3 };
+        Save(k, "tools-gradient-effects-compare", 3,
+        [
+            [Tile(d), Tile(d with { Bands = 5 }), Tile(d with { BlockSize = 4 }), Tile(dirt with { DirtStyle = GradientDirtStyle.Grain })],
+            [Tile(dirt with { DirtStyle = GradientDirtStyle.Cloud, DirtSize = 3 }), Tile(dirt with { DirtStyle = GradientDirtStyle.Scratch }),
+                Tile(d with { Shape = GradientShape.Radial }), Tile(d with { Shape = GradientShape.Diamond, Bands = 4 })],
+            [Tile(d with { Shape = GradientShape.Square }), Tile(d with { Shape = GradientShape.Angle }),
+                Tile(d with { Shape = GradientShape.Radial, Repeat = 3, Mirror = true }),
+                Tile(d with { Bands = 6, BlockSize = 3, DirtStrength = 30, DirtSize = 3, DirtStyle = GradientDirtStyle.Cloud, DirtSeed = 5 })],
+        ], gap: 12);
+    }
+
+    /// <summary>
+    /// 브러시 도구 굵기 변화: 같은 물결 획(마우스 — 필압 늘 꽉)을 크기 5 둥근 브러시로 시작·끝 가늘게 끔(왼쪽)과 켬(오른쪽 — 시작 16px · 끝 20px)으로 칠한다.
+    /// </summary>
+    [Shot("tools-brush-tool-compare")]
+    public static void BrushTaperCompare(ShotKit k)
+    {
+        var round = new BrushPreset { Shape = BrushShape.Circle, Size = 5 };
+        Save(k, "tools-brush-tool-compare", 6,
+            [[BrushWave(round), BrushWave(round with { StartTaper = 16, EndTaper = 20 })]]);
+    }
+
+    /// <summary>브러시 도구 무늬: 같은 물결 획을 크기 9 둥근 브러시로 왼쪽부터 무늬 없음 · 무작위 점(밀도 30%) · 고정 무늬 Bayer(밀도 50%)로 칠한다.</summary>
+    [Shot("tools-brush-tool-compare-2")]
+    public static void BrushTextureCompare(ShotKit k)
+    {
+        var round = new BrushPreset { Shape = BrushShape.Circle, Size = 9 };
+        Save(k, "tools-brush-tool-compare-2", 5,
+        [[
+            BrushWave(round, 40),
+            BrushWave(round with { Texture = BrushTexture.Noise, Density = 30 }, 40),
+            BrushWave(round with { Texture = BrushTexture.Ordered, Density = 50 }, 40),
+        ]]);
+    }
+
+    /// <summary>종이 바탕에 왼쪽에서 오른쪽으로 한 번 물결치는 브러시 획 하나(필압 1, 같은 씨앗 — 앱의 마우스 획과 같은 칠하기).</summary>
+    private static PixelImage BrushWave(BrushPreset preset, int w = 56, int h = 22)
+    {
+        var img = Blank(w, h, Paper);
+        var stroke = new BrushStroke(preset, seed: 12345);
+        double margin = preset.Size / 2.0 + 2, amp = h / 2.0 - margin - 1;
+        for (double x = margin; x <= w - margin; x += 0.5)
+            stroke.MoveTo(new BrushInput(x, h / 2.0 - amp * Math.Sin((x - margin) / (w - 2 * margin) * 2 * Math.PI)));
+        BrushPaint.Paint(img, stroke, Ink, Ink);
+        return img;
+    }
+
+    /// <summary>
+    /// 손떨림 보정: 같은 떨리는 손 경로(물결 + 무작위 흔들림, 8ms마다 한 점)를 크기 1 연필로 보정 0(왼쪽)과 6(오른쪽)으로 그린다.
+    /// 보정은 <see cref="StrokeStabilizer"/>가 점을 뒤쫓게 하고, 손을 떼면 남은 길을 이어 놓은 자리에서 끝낸다.
+    /// </summary>
+    [Shot("tools-pencil-compare-stabilizer")]
+    public static void StabilizerCompare(ShotKit k)
+    {
+        var rng = new Random(7);
+        var hand = new List<(double X, double Y)>();
+        for (int i = 0; i <= 150; i++)
+        {
+            double t = i / 150.0;
+            hand.Add((3 + 48 * t + (rng.NextDouble() - 0.5) * 2.2, 12 - 7 * Math.Sin(t * 2 * Math.PI) + (rng.NextDouble() - 0.5) * 2.6));
+        }
+        PixelImage Draw(int strength)
+        {
+            var img = Blank(55, 25, Paper);
+            var s = new StrokeStabilizer(strength, hand[0].X, hand[0].Y, 0);
+            var points = hand.Select((p, i) => s.Update(p.X, p.Y, i * 8.0)).Concat(s.CatchUp(hand[^1].X, hand[^1].Y))
+                .Select(p => new System.Drawing.Point((int)Math.Floor(p.X), (int)Math.Floor(p.Y))).ToList();
+            for (int i = 1; i < points.Count; i++)
+                foreach (var p in Raster.Line4(points[i - 1], points[i])) img.Set(p.X, p.Y, Ink);
+            return img;
+        }
+        Save(k, "tools-pencil-compare-stabilizer", 8, [[Draw(0), Draw(6)]]);
+    }
+
     /// <summary>도형의 픽셀 잇기: 같은 선 두 개와 곡선 하나를 왼쪽 = 대각선(기본), 오른쪽 = ㄱ자로 그린다(<see cref="Shapes.Connect"/>·<see cref="Shapes.Curve"/>).</summary>
     [Shot("tools-shape-compare")]
     public static void LineSteps(ShotKit k)

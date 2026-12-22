@@ -1043,6 +1043,7 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
         // 브러시
         if (Is(_shapes) || Is(_brushPreview)) return At("tools-brush", "Pick the shape");
         if (InRow(_sizeNum)) return At("tools-brush", UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_CAF69A1BB7);
+        if (Is(_pencilTipRow)) return At("tools-brush", "Custom shapes");
         if (Is(_brushBox)) return tool switch
         {
             ToolKind.Pencil => At("tools-pencil", UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_244D56A524),

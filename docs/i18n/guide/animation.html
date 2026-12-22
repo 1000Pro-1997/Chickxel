@@ -294,23 +294,34 @@
 <tr><td>{{animation-timeline.a-drag}}</td><td>{{animation-timeline.r-drag}}</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>A</kbd></td><td>{{animation-timeline.r-all}}</td></tr>
 <tr><td><kbd>Delete</kbd></td><td>{{animation-timeline.r-delete}}</td></tr>
+<tr><td>{{animation-timeline.a-wheel-name}}</td><td>{{animation-timeline.r-wheel-name}}</td></tr>
 <tr><td>{{animation-timeline.a-wheel}}</td><td>{{animation-timeline.r-wheel}}</td></tr>
+<tr><td>{{animation-timeline.a-wheel-shift}}</td><td>{{animation-timeline.r-wheel-shift}}</td></tr>
+<tr><td>{{animation-timeline.a-wheel-ctrl}}</td><td>{{animation-timeline.r-wheel-ctrl}}</td></tr>
+<tr><td>{{animation-timeline.a-wheel-alt}}</td><td>{{animation-timeline.r-wheel-alt}}</td></tr>
+<tr><td>{{animation-timeline.a-middle}}</td><td>{{animation-timeline.r-middle}}</td></tr>
 </tbody>
 </table></div>
 <h4>{{animation-timeline.h-ease}}</h4>
-<figure class="shot"><img src="{{root}}assets/guide/animation-timeline-2.png" alt="{{animation-timeline.alt2}}" width="994" height="376" loading="lazy"><figcaption>{{animation-timeline.caption2}}</figcaption></figure>
+<figure class="shot"><img src="{{root}}assets/guide/animation-timeline-2.png" alt="{{animation-timeline.alt2}}" width="1007" height="601" loading="lazy"><figcaption>{{animation-timeline.caption2}}</figcaption></figure>
 <p>{{animation-timeline.ease}}</p>
 <div class="table-wrap"><table>
 <thead><tr><th>{{animation-timeline.th-ease}}</th><th>{{animation-timeline.th-moves}}</th></tr></thead>
 <tbody>
 <tr><td class="nolink">{{UiStrings.Anim_EaseLinear}}</td><td>{{animation-timeline.e-linear}}</td></tr>
+<tr><td class="nolink">{{UiStrings.Anim_EaseStep}}</td><td>{{animation-timeline.e-step}}</td></tr>
 <tr><td class="nolink">{{UiStrings.Anim_EaseIn}}</td><td>{{animation-timeline.e-in}}</td></tr>
 <tr><td class="nolink">{{UiStrings.Anim_EaseOut}}</td><td>{{animation-timeline.e-out}}</td></tr>
 <tr><td class="nolink">{{UiStrings.Anim_EaseInOut}}</td><td>{{animation-timeline.e-inout}}</td></tr>
-<tr><td class="nolink">{{UiStrings.Anim_EaseStep}}</td><td>{{animation-timeline.e-step}}</td></tr>
+<tr><td class="nolink">{{UiStrings.Anim_EaseCubicIn}}</td><td>{{animation-timeline.e-cubicin}}</td></tr>
+<tr><td class="nolink">{{UiStrings.Anim_EaseCubicOut}}</td><td>{{animation-timeline.e-cubicout}}</td></tr>
+<tr><td class="nolink">{{UiStrings.Anim_EaseCubicInOut}}</td><td>{{animation-timeline.e-cubicinout}}</td></tr>
 <tr><td class="nolink">{{UiStrings.Anim_EaseBackIn}}</td><td>{{animation-timeline.e-backin}}</td></tr>
 <tr><td class="nolink">{{UiStrings.Anim_EaseBackOut}}</td><td>{{animation-timeline.e-backout}}</td></tr>
+<tr><td class="nolink">{{UiStrings.Anim_EaseBackInOut}}</td><td>{{animation-timeline.e-backinout}}</td></tr>
+<tr><td class="nolink">{{UiStrings.Anim_EaseElasticIn}}</td><td>{{animation-timeline.e-elasticin}}</td></tr>
 <tr><td class="nolink">{{UiStrings.Anim_EaseElasticOut}}</td><td>{{animation-timeline.e-elastic}}</td></tr>
+<tr><td class="nolink">{{UiStrings.Anim_EaseBounceIn}}</td><td>{{animation-timeline.e-bouncein}}</td></tr>
 <tr><td class="nolink">{{UiStrings.Anim_EaseBounceOut}}</td><td>{{animation-timeline.e-bounce}}</td></tr>
 </tbody>
 </table></div>
@@ -350,6 +361,40 @@
 <tr><td>{{animation-graph.a-empty}}</td><td>{{animation-graph.r-empty}}</td></tr>
 </tbody>
 </table></div>
+<h4>{{animation-graph.h-shape}}</h4>
+<figure class="shot"><img src="{{root}}assets/guide/animation-graph-2.png" alt="{{animation-graph.alt2}}" width="994" height="280" loading="lazy"><figcaption>{{animation-graph.caption2}}</figcaption></figure>
+<p>{{animation-graph.shape}}</p>
+<figure class="shot"><img src="{{root}}assets/guide/animation-graph-3.png" alt="{{animation-graph.alt3}}" width="994" height="280" loading="lazy"><figcaption>{{animation-graph.caption3}}</figcaption></figure>
+<p>{{animation-graph.shape-drag}}</p>
+<p>{{animation-graph.shape-handle}}</p>
+<div class="table-wrap"><table>
+<thead><tr><th>{{animation-timeline.th-do}}</th><th>{{animation-timeline.th-result}}</th></tr></thead>
+<tbody>
+<tr><td>{{animation-graph.a-handle}}</td><td>{{animation-graph.r-handle}}</td></tr>
+<tr><td>{{animation-graph.a-handle-shift}}</td><td>{{animation-graph.r-handle-shift}}</td></tr>
+<tr><td>{{animation-graph.a-handle-alt}}</td><td>{{animation-graph.r-handle-alt}}</td></tr>
+</tbody>
+</table></div>
+<p>{{animation-graph.modes}}</p>
+<div class="table-wrap"><table>
+<thead><tr><th>{{animation-graph.th-mode}}</th><th>{{animation-graph.th-mode-use}}</th></tr></thead>
+<tbody>
+<tr><td class="nolink">{{UiStrings.Anim_HandleFree}}</td><td>{{animation-graph.mode-free}}</td></tr>
+<tr><td class="nolink">{{UiStrings.Anim_HandleAligned}}</td><td>{{animation-graph.mode-aligned}}</td></tr>
+<tr><td class="nolink">{{UiStrings.Anim_HandleMirrored}}</td><td>{{animation-graph.mode-mirrored}}</td></tr>
+<tr><td class="nolink">{{UiStrings.Anim_HandleAuto}}</td><td>{{animation-graph.mode-auto}}</td></tr>
+</tbody>
+</table></div>
+<figure class="shot"><img src="{{root}}assets/guide/animation-graph-4.png" alt="{{animation-graph.alt4}}" width="994" height="280" loading="lazy"><figcaption>{{animation-graph.caption4}}</figcaption></figure>
+<p>{{animation-graph.menu}}</p>
+<div class="table-wrap"><table>
+<thead><tr><th>{{animation-graph.th-where}}</th><th>{{animation-graph.th-items}}</th></tr></thead>
+<tbody>
+<tr><td>{{animation-graph.w-key}}</td><td class="nolink">{{UiStrings.Anim_HandleFree}} · {{UiStrings.Anim_HandleAligned}} · {{UiStrings.Anim_HandleMirrored}} · {{UiStrings.Anim_HandleSmooth}} · {{UiStrings.Anim_HandleFlat}} · {{UiStrings.Anim_HandleLinear}}</td></tr>
+<tr><td>{{animation-graph.w-point}}</td><td class="nolink">{{UiStrings.Anim_HandleAuto}} · {{UiStrings.Anim_HandleFree}} · {{UiStrings.Anim_HandleAligned}} · {{UiStrings.Anim_HandleMirrored}} · {{UiStrings.Anim_HandleFlat}} · {{UiStrings.Anim_ShapeRemovePoint}} · {{UiStrings.Anim_ShapeReset}}</td></tr>
+</tbody>
+</table></div>
+<p>{{animation-graph.rules}}</p>
 
 <h3 id="animation-playback">{{animation-playback.1}}</h3>
 <p>{{animation-playback.intro}}</p>

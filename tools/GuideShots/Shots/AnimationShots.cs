@@ -536,22 +536,34 @@ internal static class AnimationShots
             keysRect,
             new Rect(endX + 2, t.Y + 24, Math.Min(90, t.Right - endX - 4), t.Height - 28),
         ]);
-        // 키 우클릭 메뉴는 마우스 자리에 뜬다
+        // 키 우클릭 메뉴는 마우스 자리에 뜬다 — 모양 목록은 '곡선' 하위 메뉴(펼쳐 찍음)
         k.Hover(main, new Point(KeyX(8), keysRect.Center.Y));
-        ShotKit.Call(timeline, "ShowKeyMenu");
+        ShotKit.Call(timeline, "ShowKeyMenu", (Action?)null);
         k.Settle(300);
-        var menu = ShotKit.OpenPopups.LastOrDefault()?.Child as Control;
         var crop = bottom;
         var marks = new List<Mark>();
-        if (menu is not null)
+        if (ShotKit.OpenPopups.LastOrDefault()?.Child is Control menu)
         {
-            crop = crop.Union(ShotKit.Bounds(menu, main).Inflate(6));
-            marks.Add(ShotKit.Bounds(menu, main));
+            var curveItem = ShotKit.All<MenuItem>(menu).First(m => m.Header is string s && s.StartsWith(UiStrings.Anim_EaseMenu, StringComparison.Ordinal));
+            curveItem.IsSubMenuOpen = true;
+            k.Settle(300);
+            var menuRect = ShotKit.Bounds(menu, main);
+            crop = crop.Union(menuRect.Inflate(6));
+            marks.Add(menuRect);
+            if (ShotKit.OpenPopups.LastOrDefault()?.Child is Control sub && sub != menu)
+            {
+                var subRect = ShotKit.Bounds(sub, main);
+                crop = crop.Union(subRect.Inflate(6));
+                marks.Add(subRect);
+            }
         }
         k.Save(main, "animation-timeline-2", crop: crop, marks: marks, firstNumber: 5);
     }
 
-    /// <summary>그래프 보기: Character 위치 X·Y와 Weapon 회전 Z 곡선. ① 그래프 단추 ② 값 이름(색 막대) ③ 곡선.</summary>
+    /// <summary>
+    /// 그래프 보기: Character 위치 X·Y와 Weapon 회전 Z 곡선. ① 그래프 단추 ② 값 이름(색 막대) ③ 곡선.
+    /// 둘째 그림 = Weapon 회전 Z만, 다듬기 전 ④ 모양점. 셋째 = 모양점 하나를 끌어 다듬고 고른 뒤 ⑤ 다듬은 구간 ⑥ 핸들. 넷째 = 곡선 우클릭 ⑦ 메뉴.
+    /// </summary>
     [Shot("animation-graph")]
     public static void Graph(ShotKit k)
     {
@@ -571,6 +583,70 @@ internal static class AnimationShots
             new Rect(t.X + 1, t.Y + 43, 168, t.Height - 44),
             new Rect(t.X + 200, t.Y + 23, t.Width - 201, t.Height - 24),
         ]);
+
+        // Weapon 회전 Z만(모양점은 고른 오브젝트 곡선에만 보임) — 8→16 구간(지나쳤다 돌아옴)의 모양점
+        var weapon = Obj(scene, "Weapon");
+        ShotKit.Call(ed, "Select", weapon);
+        ShotKit.Call(timeline, "ShowGraph", true, weapon, AnimProperty.RotationZ);
+        k.Settle(300);
+        var track = weapon.Tracks[AnimProperty.RotationZ];
+        int s = track.IndexOf(8);
+        Point Screen(AnimKey a, AnimKey b, double time, double progress)
+        {
+            var local = (Point)ShotKit.Call(timeline, "SegmentXY", a, b, time, progress)!;
+            return new Point(t.X + local.X, t.Y + local.Y);
+        }
+        Rect PointsRect()
+        {
+            var (a, b) = (track.Keys[s], track.Keys[s + 1]);
+            var shape = AnimTrack.EditableShape(a, b)!;
+            var r = shape.Points.Select(x => Screen(a, b, x.T, x.P)).Select(c => new Rect(c.X - 9, c.Y - 9, 18, 18)).Aggregate((x, y) => x.Union(y));
+            return r;
+        }
+        k.Save(main, "animation-graph-2", crop: bottom, marks: [PointsRect()], firstNumber: 4);
+
+        // 다듬은 뒤: 첫 모양점을 위로 끌어 올리고 골라 핸들을 보임
+        {
+            var (a, b) = (track.Keys[s], track.Keys[s + 1]);
+            var shape = AnimTrack.EditableShape(a, b)!;
+            var first = shape.Points[0];
+            track.Set(a with { Shape = shape.Move(0, first.T + 0.05, first.P + 0.2) });
+            var pointRef = AppAssembly.GetType("Chickxel.App.AnimationTimeline+PointRef", throwOnError: true)!;
+            ShotKit.Set(timeline, "_selectedPoint", Activator.CreateInstance(pointRef, weapon.Id, AnimProperty.RotationZ, a.Frame, 0));
+            ShotKit.Call(ed, "RefreshAll");
+            timeline.InvalidateVisual();
+            k.Settle(300);
+        }
+        var segment = new Rect(t.X + (double)ShotKit.Call(timeline, "KeyX", 8.0)! - 6, t.Y + 23, (double)ShotKit.Call(timeline, "KeyX", 16.0)! - (double)ShotKit.Call(timeline, "KeyX", 8.0)! + 12, t.Height - 24);
+        Rect? handles = null;
+        foreach (System.Runtime.CompilerServices.ITuple h in (System.Collections.IEnumerable)ShotKit.Call(timeline, "VisibleHandles")!)
+        {
+            var (knot, end) = ((Point)h[1]!, (Point)h[2]!);
+            var r = new Rect(t.X + Math.Min(knot.X, end.X), t.Y + Math.Min(knot.Y, end.Y), Math.Abs(knot.X - end.X), Math.Abs(knot.Y - end.Y)).Inflate(7);
+            handles = handles is { } u ? u.Union(r) : r;
+        }
+        var shapedMarks = new List<Mark> { segment };
+        if (handles is { } hr) shapedMarks.Add(hr);
+        k.Save(main, "animation-graph-3", crop: bottom, marks: shapedMarks, firstNumber: 5);
+
+        // 곡선 우클릭(다듬은 구간 가운데쯤): 맨 위 '여기에 모양점 넣기' 와 곡선·핸들 하위 메뉴
+        ShotKit.Set(timeline, "_selectedPoint", null);
+        {
+            var (a, b) = (track.Keys[s], track.Keys[s + 1]);
+            var shape = AnimTrack.EditableShape(a, b)!;
+            double time = 0.2;
+            var at = Screen(a, b, time, shape.Evaluate(time));
+            k.Click(main, at, MouseButton.Right, settleMs: 400);
+        }
+        var crop = bottom;
+        var menuMarks = new List<Mark>();
+        if (ShotKit.OpenPopups.LastOrDefault()?.Child is Control menu)
+        {
+            var menuRect = ShotKit.Bounds(menu, main);
+            crop = crop.Union(menuRect.Inflate(6));
+            menuMarks.Add(menuRect);
+        }
+        k.Save(main, "animation-graph-4", crop: crop, marks: menuMarks, firstNumber: 7);
     }
 
     // ───────────── 재생 줄 ─────────────
