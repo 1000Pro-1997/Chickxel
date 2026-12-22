@@ -331,7 +331,7 @@ internal static class ToolsShots
 
     /// <summary>
     /// 브러시 설정(연필 쪽 브러시 묶음): 1 = 원 크기 7(① 모양 칸 넷 ② 미리보기 ③ 크기), 4 = 커스텀 모양(공식 별 모양 — ④ 모양 목록 ⑤ 투명도 쓰기
-    /// ⑥ 모양 만들기 ⑦ 모양 관리), 2 = 도형 도구(⑧ 선 두께·펜 모양), 3 = 대칭 그리기(⑨ 좌우·상하 ⑩ 피벗 기준).
+    /// ⑥ 모양 만들기 ⑦ 붓 모양 제작 ⑧ 모양 관리), 2 = 도형 도구(⑨ 선 두께·펜 모양), 3 = 대칭 그리기(⑩ 좌우·상하 ⑪ 피벗 기준).
     /// </summary>
     [Shot("tools-brush")]
     public static void Brush(ShotKit k)
@@ -357,6 +357,7 @@ internal static class ToolsShots
             Lead(Row(m, ShotKit.Get<Control>(tipRow, "_list")), 4, 2),
             Lead(Fit(m, ShotKit.Get<Control>(tipRow, "_alpha")), 4, 2),
             Lead(m, TipButton(UiStrings.BrushTip_Make), 4, 2),
+            Lead(m, TipButton(UiStrings.BrushTip_OpenMaker), 4, 2),
             Lead(m, TipButton(UiStrings.BrushTip_Manage), 4, 2),
         ], firstNumber: 4);
         ctx.PencilTip = null;
@@ -365,7 +366,7 @@ internal static class ToolsShots
 
         // 2: 도형 도구 — 선 두께·펜 모양(같은 브러시 칸).
         ToolFileHelp.Tool(k, "도형");
-        k.Save(m, "tools-brush-2", crop: OptionsUpTo(m, brushBox), marks: [brushBox], firstNumber: 8);
+        k.Save(m, "tools-brush-2", crop: OptionsUpTo(m, brushBox), marks: [brushBox], firstNumber: 9);
 
         // 3: 연필 — 대칭 그리기(좌우·상하·피벗 기준).
         ToolFileHelp.Tool(k, "연필");
@@ -377,7 +378,7 @@ internal static class ToolsShots
         k.Save(m, "tools-brush-3", crop: R(m, mirror).Inflate(new Thickness(30, 8, 8, 8)), marks:
         [
             Lead(R(m, mx).Union(R(m, my)), 4, 0), Lead(m, Opt<Control>(m, "_mirrorAtPivot"), 4, 0),
-        ], firstNumber: 9);
+        ], firstNumber: 10);
     }
 
     /// <summary>받은 공식 브러시 모양 중 별(없으면 첫 모양) — 앱이 처음 실행에 넣는 모양.</summary>
@@ -415,8 +416,8 @@ internal static class ToolsShots
     }
 
     /// <summary>
-    /// 브러시 도구 설정(가늘어지는 펜 — 시작·끝 가늘게 줄이 보임): ① 브러시 목록 ② 브러시 관리 ③ 획 미리보기 ④ 도장 ⑤ 굵기 변화 ⑥ 흔들림 ⑦ 색·불투명도.
-    /// 2 = 도장 묶음에서 커스텀 모양을 고른 모습(⑧ 모양 칸 ⑨ 모양 줄).
+    /// 브러시 도구 설정(가늘어지는 펜 — 시작·끝 가늘게 줄이 보임): ① 브러시 목록 ② 브러시 관리 ③ 브러시 제작 ④ 획 미리보기 ⑤ 도장 ⑥ 굵기 변화 ⑦ 흔들림 ⑧ 색·불투명도.
+    /// 2 = 도장 묶음에서 커스텀 모양을 고른 모습(⑨ 모양 칸 ⑩ 모양 줄 ⑪ 붓 모양 제작).
     /// </summary>
     [Shot("tools-brush-tool")]
     public static void BrushTool(ShotKit k)
@@ -430,11 +431,13 @@ internal static class ToolsShots
         var list = Opt<Control>(m, "_brushList");
         var presetBox = Opt<Control>(m, "_brushPresetBox");
         var manage = ShotKit.All<Button>(presetBox).First(b => ShotKit.All<TextBlock>(b).Any(t => t.Text == UiStrings.Brush_Manage));
+        var make = ShotKit.All<Button>(presetBox).First(b => ShotKit.All<TextBlock>(b).Any(t => t.Text == UiStrings.Brush_Make));
         var colorBox = Opt<Control>(m, "_brushColorBox");
         k.Save(m, crop: ToolFileHelp.Clamp(OptionsUpTo(m, colorBox), m), marks:
         [
             Lead(Row(m, list), 4, 2),
             Lead(Fit(m, manage), 4, 2),
+            Lead(Fit(m, make), 4, 2),
             Lead(m, Opt<Control>(m, "_brushPreviewView"), 4, 2),
             Opt<Control>(m, "_brushTipBox"),
             Opt<Control>(m, "_brushDynamicsBox"),
@@ -450,7 +453,8 @@ internal static class ToolsShots
         [
             Lead(m, Opt<Control>(m, "_brushShape"), 4, 2),
             Lead(m, Opt<Control>(m, "_brushTipRow"), 4, 2),
-        ], firstNumber: 8);
+            Lead(m, ShotKit.All<Button>(Opt<Control>(m, "_brushTipRow")).First(b => ShotKit.All<TextBlock>(b).Any(t => t.Text == UiStrings.BrushTip_OpenMaker)), 4, 2),
+        ], firstNumber: 9);
     }
 
     /// <summary>문지르기 설정: ① 방식 ② 크기 ③ 세기(섞어 문지르기에서만).</summary>
