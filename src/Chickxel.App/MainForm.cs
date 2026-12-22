@@ -116,6 +116,10 @@ public sealed partial class MainForm : Window, Ai.IAiHost
     private readonly GalleryButton _galleryButton;
     /// <summary>로그인한 채 켜 둔 시간 경험치(10분마다 세고 한 시간마다 서버에 알림).</summary>
     private readonly UptimeXp _uptimeXp;
+    private readonly UsageStats _usage;
+    /// <summary>마지막 입력 시각(<see cref="_running"/> 기준 — 익명 사용 통계의 "쓰는 중").</summary>
+    private TimeSpan _lastInput;
+    private readonly System.Diagnostics.Stopwatch _running = System.Diagnostics.Stopwatch.StartNew();
     /// <summary>Discord 활동 상태("Chickxel 하는 중", 켜 둔 시간은 앱을 켠 때부터 — <see cref="UpdateDiscord"/>).</summary>
     private readonly DiscordPresence _discord = new();
     private readonly DateTimeOffset _discordStart = DateTimeOffset.UtcNow;
@@ -360,9 +364,14 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         Opened += (_, _) => OnShown();
         Closing += OnWindowClosing;
         _uptimeXp = new UptimeXp(ShowMessage);
+        // 익명 사용 통계: 앱 창이 앞에 있고 최근 5분 안에 입력이 있었으면(이 창 밖 — 대화상자·떼어 낸 창 — 을 쓰는 중이면 입력과 관계없이) 쓰는 중
+        AddHandler(PointerMovedEvent, (_, _) => _lastInput = _running.Elapsed, RoutingStrategies.Tunnel, handledEventsToo: true);
+        AddHandler(KeyDownEvent, (_, _) => _lastInput = _running.Elapsed, RoutingStrategies.Tunnel, handledEventsToo: true);
+        _usage = new UsageStats(_settings, () => IsActive ? _running.Elapsed - _lastInput < TimeSpan.FromMinutes(5) : OwnedWindows.Any(w => w.IsActive));
         Closed += (_, _) =>
         {
             _uptimeXp.Stop();
+            _usage.Stop();
             CloseWorkspaceTools();
             _discord.Dispose();
         };
@@ -2285,7 +2294,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
     private async void ShowPreferences()
     {
         var dlg = new PreferencesDialog(_settings.Language ?? UiLanguage.Current, _settings.UndoSteps, _settings.UndoHistoryEnabled, _settings.UndoHistoryPolicy, _history,
-            _settings.AutoSave, _settings.AutoSaveIdleSeconds, _settings.TrashPolicy, _settings.UpdateCheck, _settings.DiscordPresence,
+            _settings.AutoSave, _settings.AutoSaveIdleSeconds, _settings.TrashPolicy, _settings.UpdateCheck, _settings.DiscordPresence, _settings.UsageStats,
             _commands.Select(c => c.Info).ToList(), _commands.ToDictionary(c => c.Info.Id, c => c.Keys.ToList()),
             _settings.ReferencesFolder, _settings.ReferencesShowExamples, _settings.FfmpegPath, OpenAiStatus,
             _settings.NotifyEnabled, _settings.NotifySound, _settings.NotifyWhenActive);
@@ -2312,6 +2321,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         _settings.TrashPolicy = dlg.TrashPolicy;
         _settings.UpdateCheck = dlg.UpdateCheck;
         _settings.DiscordPresence = dlg.DiscordPresence;
+        _settings.UsageStats = dlg.UsageStats;
         _settings.NotifyEnabled = dlg.Notify;
         _settings.NotifySound = dlg.NotifySound;
         _settings.NotifyWhenActive = dlg.NotifyWhenActive;

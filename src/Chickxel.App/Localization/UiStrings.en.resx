@@ -3666,6 +3666,9 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="Prefs_Discord_Title" xml:space="preserve"><value>Discord</value></data>
   <data name="Prefs_Discord_Show" xml:space="preserve"><value>Show activity on Discord ("Playing Chickxel")</value></data>
   <data name="Prefs_Discord_Info" xml:space="preserve"><value>While the Discord app is running on this computer, your profile shows "Playing Chickxel" and how long you've been at it. Nothing about your documents is shown. The app only tells the Discord app on this computer and sends nothing over the internet itself. Nothing shows if "Share your detected activities" is off in Discord's Activity Privacy settings.</value></data>
+  <data name="Prefs_Usage_Title" xml:space="preserve"><value>Usage statistics</value></data>
+  <data name="Prefs_Usage_Send" xml:space="preserve"><value>Send anonymous usage statistics</value></data>
+  <data name="Prefs_Usage_Info" xml:space="preserve"><value>When on, the app sends chickxel.com every few minutes a random install ID made on first launch, the app version, OS type, UI language and the minutes the app was actually used. It shows how many people use Chickxel and how much, to improve the app. If you are signed in, the install is linked to your Chickxel account. No drawings, file names or document contents are sent. Turn it off to stop sending.</value></data>
   <data name="EffectMaker_Menu" xml:space="preserve"><value>Effect Maker…</value></data>
   <data name="EffectMaker_Title" xml:space="preserve"><value>Effect Maker</value></data>
   <data name="EffectMaker_TitleWith" xml:space="preserve"><value>Effect Maker - {0}</value></data>

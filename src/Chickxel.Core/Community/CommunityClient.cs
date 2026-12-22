@@ -238,6 +238,16 @@ public sealed class CommunityClient
         => CommunityUptime.Read(await PostLevelGrantAsync("api/me/uptime", cancellationToken).ConfigureAwait(false));
 
     /// <summary>
+    /// <c>POST /api/app/ping</c>: 익명 사용 통계 하나(<see cref="UsageClock"/>) — 무작위 설치 ID(32자리 16진수), 앱 버전, OS, 화면 언어, 지난 신호 뒤 쓴 분.
+    /// 로그인했으면 지금 계정 토큰을 같이 보내 그 설치를 계정과 잇는다(서버는 틀린 토큰도 비로그인으로 받음). 예전 서버면 <see cref="CommunityErrorCode.NotFound"/>.
+    /// </summary>
+    public async Task ReportUsageAsync(string installId, string version, string os, string language, int minutes, CancellationToken cancellationToken = default)
+    {
+        var body = new JsonObject { ["install"] = installId, ["version"] = version, ["os"] = os, ["lang"] = language, ["minutes"] = minutes };
+        await SendAsync(HttpMethod.Post, "api/app/ping", Json(body), auth: Token is not null, _options.RequestTimeout, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// <c>POST /api/me/checkin</c>(지금 계정): 하루 출석(+10 XP, 서버의 UTC 하루에 한 번 — 이미 했으면 <see cref="CommunityCheckIn.Granted"/>가 false).
     /// 받은 레벨·경험치는 내 정보와 저장한 계정에도 적는다. 로그인하지 않았으면 <see cref="CommunityErrorCode.Unauthorized"/>, 예전 서버면
     /// <see cref="CommunityErrorCode.NotFound"/>.

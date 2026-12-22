@@ -23,7 +23,7 @@ public sealed class PreferencesDialog : DialogBase
     private readonly CheckBox _autoSave;
     private readonly NumericUpDown _autoSaveDelay;
     private readonly CheckBox _updateCheck;
-    private readonly CheckBox _discord;
+    private readonly CheckBox _discord, _usageStats;
     private readonly CheckBox _notify, _notifyWhenActive;
     private readonly ComboBox _notifySound;
     /// <summary>소리 칸의 차례(<see cref="ComboBox"/> 항목 순서) — 맨 앞은 소리 없음.</summary>
@@ -45,7 +45,7 @@ public sealed class PreferencesDialog : DialogBase
     /// <param name="history">남긴 실행취소 기록(지금 용량 표시·모두 지우기).</param>
     /// <param name="language">지금 화면 언어 코드.</param>
     public PreferencesDialog(string language, int undoSteps, bool historyEnabled, UndoHistoryPolicy historyPolicy, UndoHistoryKeeper history,
-        bool autoSave, int autoSaveDelay, TrashPolicy trashPolicy, bool updateCheck, bool discordPresence,
+        bool autoSave, int autoSaveDelay, TrashPolicy trashPolicy, bool updateCheck, bool discordPresence, bool usageStats,
         IReadOnlyList<ShortcutCommand> commands, IReadOnlyDictionary<string, List<KeyChord>> keys,
         string? referencesFolder, bool showReferenceExamples, string? ffmpegPath, Action<Window> showAiStatus,
         bool notify, string notifySound, bool notifyWhenActive)
@@ -107,6 +107,7 @@ public sealed class PreferencesDialog : DialogBase
         Wrap(updateNote, ColumnText);
         updateNote.Foreground = AppTheme.DimTextBrush;
         _discord = Ui.Check(UiStrings.Prefs_Discord_Show, discordPresence);
+        _usageStats = Ui.Check(UiStrings.Prefs_Usage_Send, usageStats);
         const string languagePage = "language-change", makePage = "language-make";
         // 묶음 상자: 위는 언어, 아래 왼쪽은 편집 기록(실행취소·기록), 오른쪽은 저장(자동 저장·휴지통)과 앱(업데이트·Discord·초기화).
         var languageGroup = Ui.Group(UiStrings.Language_Title, Ui.Stack(
@@ -148,8 +149,9 @@ public sealed class PreferencesDialog : DialogBase
         var resetGroup = Ui.Group(UiStrings.Prefs_ResetSettings_Title,
             Ui.Row(Ui.Button(VectorIcon.Undo2, UiStrings.Prefs_ResetSettings_Button, (_, _) => RequestReset()),
                 Ui.InfoBadge(UiStrings.Prefs_ResetSettings_Info)).HelpAt(page, anchor: "Reset settings")).HelpAt(page, anchor: "Reset settings");
+        var usageGroup = Ui.Group(UiStrings.Prefs_Usage_Title, Ui.Row(_usageStats, Ui.InfoBadge(UiStrings.Prefs_Usage_Info)).HelpAt(page)).HelpAt(page);
         var leftColumn = Ui.Stack(undoGroup, historyGroup, discordGroup, resetGroup);
-        var rightColumn = Ui.Stack(autoSaveGroup, trashGroup, updateGroup);
+        var rightColumn = Ui.Stack(autoSaveGroup, trashGroup, updateGroup, usageGroup);
         var columns = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,Auto") };
         Grid.SetColumn(rightColumn, 1);
         columns.Children.Add(leftColumn);
@@ -412,6 +414,7 @@ public sealed class PreferencesDialog : DialogBase
     public TrashPolicy TrashPolicy => _trash.Policy;
     public bool UpdateCheck => _updateCheck.On();
     public bool DiscordPresence => _discord.On();
+    public bool UsageStats => _usageStats.On();
     public bool Notify => _notify.On();
     /// <summary>고른 알림 소리 id(<see cref="NotificationSounds.None"/> = 소리 없음).</summary>
     public string NotifySound => NotifySoundIds[Math.Clamp(_notifySound.SelectedIndex, 0, NotifySoundIds.Length - 1)];
