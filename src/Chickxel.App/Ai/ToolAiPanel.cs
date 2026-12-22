@@ -221,6 +221,33 @@ internal sealed class ToolAiPanel : Border
             ],
         }, mcp, settings, openChat, close);
 
+    /// <summary>
+    /// AI 기능 제작의 붓 모양 AI 칸: 사용자가 부탁한 브러시 모양을 AI가 칸마다 불투명도로 그려 넣고(<c>set_brush_tip_maker</c>) 견본 획을 보며 고친다
+    /// (시스템 프롬프트 <see cref="AiCli.TipMakerSystemPrompt"/>). 범위 <see cref="McpScope.TipMaker"/>: 열린 그림은 보기만 하고 그리는 모양만 바꾼다.
+    /// </summary>
+    /// <param name="canvasImage">열린 문서의 지금 프레임 합성(없으면 null) — "캔버스 첨부".</param>
+    /// <param name="tipImage">그리는 모양(다 투명하면 null) — "모양 첨부".</param>
+    public static ToolAiPanel ForTipMaker(McpServer mcp, AppSettings settings, Action openChat, Action close, Func<PixelImage?> canvasImage, Func<PixelImage?> tipImage)
+        => new(new ToolAiPanelSpec
+        {
+            ChatFolder = "TipMakerChats",
+            HelpPage = "tools-brush",
+            HelpAnchors = false,
+            Title = UiStrings.TipMakerAi_Title,
+            Intro = UiStrings.TipMakerAi_Intro,
+            Watermark = UiStrings.TipMakerAi_Watermark,
+            NewChatTip = UiStrings.EffectMakerAi_NewChatTip,
+            Scope = McpScope.TipMaker,
+            SystemPrompt = () => AiCli.TipMakerSystemPrompt,
+            GuidePrefix = null,
+            LastOpen = s => s.TipMakerChatLastOpen ??= new Dictionary<string, string>(),
+            Attachments =
+            [
+                new ToolAiAttachment(VectorIcon.Image, UiStrings.EffectMakerAi_AttachCanvasTip, canvasImage, UiStrings.S_ChatWindow_AttachCanvas_F7C294FC0C),
+                new ToolAiAttachment(VectorIcon.Brush, UiStrings.TipMakerAi_AttachTipTip, tipImage, UiStrings.TipMakerAi_NoTip),
+            ],
+        }, mcp, settings, openChat, close);
+
     /// <summary>대상 도움말(F1) 자리: 칸에 자리 글이 있으면(<see cref="ToolAiPanelSpec.HelpAnchors"/>) 그 글로, 없으면 칸의 쪽으로.</summary>
     private T Help<T>(T control, string anchor) where T : Control
         => control.HelpAt(_spec.HelpPage, anchor: _spec.HelpAnchors ? anchor : null);

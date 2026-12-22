@@ -652,6 +652,53 @@ UiStrings.BrushTip_AlphaTip,Вкл.: полупрозрачные части ф�
 UiStrings.BrushTip_Make,Создать форму,Make a shape
 UiStrings.BrushTip_MakeTip,"Создайте свою форму кисти из выделения, текущего кадра или PNG (с прозрачностью, до 64 px). Публикация — в «Управление формами».","Make your own brush shape from the selection, the current cel or a PNG file (transparency included, up to 64 px a side). Publish it online from Manage shapes."
 UiStrings.BrushTip_Manage,Управление формами…,Manage shapes…
+UiStrings.Workspace_AiMaker,ИИ-мастерская,AI Maker
+UiStrings.AiMaker_Effects,Эффекты,Effects
+UiStrings.AiMaker_EffectsTip,Пишите и правьте скриптовые эффекты (панель ИИ может написать их за вас).,Write and edit script effects (the AI panel can write them for you).
+UiStrings.AiMaker_BrushTips,Формы кисти,Brush shapes
+UiStrings.AiMaker_BrushTipsTip,Рисуйте свои формы кисти для Карандаша и Кисти по пикселю или попросите ИИ их сделать.,"Draw custom brush shapes for the Pencil and Brush pixel by pixel, or ask the AI to make them."
+UiStrings.TipMaker_ListTitle,Формы кисти,Brush shapes
+UiStrings.TipMaker_New,Новая форма,New shape
+UiStrings.TipMaker_NewTip,Начать новую форму на пустой сетке 16×16.,Start a new shape on an empty 16×16 grid.
+UiStrings.TipMaker_FromCel,Из рисунка,From drawing
+UiStrings.TipMaker_FromCelTip,"Взять текущую ячейку открытого рисунка (внутри выделения, если оно есть). Прозрачные края обрезаются, больше 64 px — уменьшается.",Take the current cel of the open drawing (inside the selection if there is one). The transparent border is trimmed and shapes larger than 64 px are scaled down.
+UiStrings.TipMaker_DrawTitle,Рисование,Draw
+UiStrings.TipMaker_Size,Размер,Size
+UiStrings.TipMaker_Strength,Плотность,Opacity
+UiStrings.TipMaker_StrengthTip,"Непрозрачность пикселей, которые вы рисуете левой кнопкой. Меньшие значения — Карандаш с «Использовать прозрачность» рисует их бледнее.",Opacity of the pixels you paint with the left button. Lower values make pixels the Pencil paints faintly with 'Use transparency'.
+UiStrings.TipMaker_Undo,Отменить,Undo
+UiStrings.TipMaker_UndoTip,Отменить последнее изменение (Ctrl+Z).,Undo the last change (Ctrl+Z).
+UiStrings.TipMaker_Clear,Очистить,Clear
+UiStrings.TipMaker_DrawInfo,"Тяните левой кнопкой, чтобы рисовать (с выбранной плотностью), правой — чтобы стирать. Белые пиксели — форма; бледные Карандаш рисует бледно при «Использовать прозрачность». Прозрачные края обрезаются при сохранении. Кисти ставят форму, масштабируя её к размеру кисти.",Drag with the left button to paint (at the set opacity) and with the right button to erase. White pixels are the shape; faint pixels are painted faintly when the Pencil's 'Use transparency' is on. The transparent border is trimmed when saving. Brushes stamp the shape scaled to the brush size.
+UiStrings.TipMaker_PreviewTitle,Предпросмотр,Preview
+UiStrings.TipMaker_ActualSize,Реальный размер,Actual size
+UiStrings.TipMaker_SaveTitle,Сохранение,Save
+UiStrings.TipMaker_Name,Имя,Name
+UiStrings.TipMaker_NameWatermark,Имя формы,Shape name
+UiStrings.TipMaker_Save,Сохранить,Save
+UiStrings.TipMaker_SaveTip,Сохранить как свою форму кисти. Она появится в списке своих форм Карандаша и Кисти и в Менеджере ресурсов.,Save as your own brush shape. It appears in the Pencil's and Brush's custom shape list and in the Asset Manager.
+UiStrings.TipMaker_UsePencil,Для Карандаша,Use on Pencil
+UiStrings.TipMaker_UsePencilTip,Использовать текущую форму как свою форму кисти Карандаша (сохранять не обязательно).,Use the current shape as the custom shape of the Pencil's brush (no need to save first).
+UiStrings.TipMaker_Publish,Опубликовать…,Publish…
+UiStrings.TipMaker_PublishTip,Сохранить и опубликовать в магазине ресурсов на сайте.,"Save, then publish it to the asset store on the website."
+UiStrings.TipMaker_CopyName,{name} копия,{name} copy
+UiStrings.TipMaker_ReceivedNote,Это полученная форма. После правок при сохранении создаётся новая своя форма.,This is a received shape. Saving after edits creates a new shape of your own.
+UiStrings.TipMaker_Saved,«{name}» сохранена как ваша форма кисти.,Saved '{name}' as your brush shape.
+UiStrings.TipMaker_UsedOnPencil,Кисть Карандаша теперь использует эту форму.,The Pencil's brush now uses this shape.
+UiStrings.TipMakerAi_Title,ИИ форм кисти,Brush Shape AI
+UiStrings.TipMakerAi_ButtonTip,"Открывает или закрывает панель ИИ справа. Опишите нужную форму кисти, и ИИ нарисует её по пикселю и доработает, глядя на пробный мазок (тот же вход Claude Code или Codex, что и в чате ИИ).",Opens or closes the AI panel on the right. Describe the brush shape you want and the AI draws it pixel by pixel and refines it while looking at a sample stroke (same Claude Code or Codex login as the AI chat).
+UiStrings.TipMakerAi_Intro,"Опишите нужную форму кисти (например: маленький кленовый лист, грубая меловая фактура, снежинка). ИИ задаёт плотность каждого пикселя в сетке и дорабатывает форму, глядя на пробный мазок. Можно прикрепить изображения (файл, вставка, открытый рисунок, текущая форма). Отмена возвращает прежнюю форму; сохранение, использование в Карандаше и публикацию вы делаете кнопками.","Describe the brush shape you want (for example: a small maple leaf, rough chalk grain, a snowflake). The AI sets each pixel's opacity in the drawing grid and refines it while looking at a sample stroke. You can attach images (file, paste, the open drawing, the current shape). Undo brings back the previous shape; saving, using it on the Pencil and publishing are done with the buttons."
+UiStrings.TipMakerAi_Watermark,"Например: маленький кленовый лист (Enter — отправить, Shift+Enter — новая строка)","For example: a small maple leaf (Enter to send, Shift+Enter for a new line)"
+UiStrings.TipMakerAi_AttachTipTip,Прикрепить рисуемую форму кисти.,Attach the brush shape being drawn.
+UiStrings.TipMakerAi_NoTip,Нечего прикрепить. Сначала нарисуйте пиксели.,There is no shape to attach. Paint some pixels first.
+UiStrings.Ai_TipMaker_Closed,Страница «Формы кисти» не открыта. Попросите пользователя открыть вкладку «ИИ-мастерская».,The Brush Shape page isn't open. Ask the user to open the AI Maker tab.
+UiStrings.Ai_TipMaker_Empty,Форма пуста. Хотя бы один пиксель должен быть непрозрачным.,The shape is empty. At least one pixel must be non-transparent.
+UiStrings.Ai_TipMaker_TooBig,Форма слишком большая: {width}×{height} (не более {max} по стороне).,The shape is too big: {width}×{height} (at most {max} per side).
+UiStrings.Ai_TipMaker_BadChar,"Строка {row}, столбец {column}: «{character}» недопустим (используйте '.' или шестнадцатеричную цифру 1-f).","Row {row}, column {column}: '{character}' is not allowed (use '.' or a hex digit 1-f)."
+UiStrings.Ai_TipMaker_Set,Форма заменена на {width}×{height} (пользователь может отменить и сам сохраняет).,Set the shape to {width}×{height} (the user can undo; the user saves it).
+UiStrings.Ai_TipMaker_Picture,"Изображение: слева — форма (белым по чёрному), справа — пробный мазок ею. {zoom}","Picture: left = the shape (white on black), right = a sample stroke drawn with it. {zoom}"
+UiStrings.Ai_Scope_TipMakerOnly,{tool}: недоступно в ИИ форм кисти. Он может только смотреть открытый рисунок и менять создаваемую форму.,{tool}: not available in the Brush Shape AI. It can only look at the open drawing and change the brush shape being made.
+UiStrings.Ai_Scope_TipMakerTool,{tool}: доступно только в панели ИИ форм кисти на вкладке «ИИ-мастерская».,{tool}: only available in the Brush Shape AI panel of the AI Maker tab.
 UiStrings.BrushTip_ManageTip,Менеджер ассетов › Кисти: больше форм с сайта и публикация своих,Asset Manager › Brushes: get more shapes from the website and publish yours
 UiStrings.BrushTip_Empty,Форм пока нет. Создайте или скачайте с сайта в «Управление формами».,"No shapes yet. Make one, or get shapes from the website in Manage shapes."
 UiStrings.BrushTip_InBrush,Форма этой кисти,This brush's shape
@@ -6239,7 +6286,7 @@ UiStrings.Workspace_CloseTool,Сбросить инструмент,Reset tool
 UiStrings.Workspace_DockIn,Вернуть в главное окно,Dock in main window
 UiStrings.Workspace_Draw,Рисование,Draw
 UiStrings.Workspace_DrawTip,Вернуться в основную рабочую область рисования,Back to the main drawing workspace
-UiStrings.Workspace_EffectMakerTip,"Перейти в рабочую область Effect Maker (если она открыта в отдельном окне, вернуть её сюда)",Switch to the Effect Maker workspace (brings it in if it is open as a separate window)
+UiStrings.Workspace_EffectMakerTip,"Перейти в «ИИ-мастерскую»: создавайте скриптовые эффекты и формы кисти сами или с ИИ (вернёт сюда, если открыто отдельным окном)",Switch to the AI Maker workspace: make script effects and brush shapes yourself or with AI (brings it in if it is open as a separate window)
 UiStrings.Workspace_InWindowTip,"В отдельном окне — щёлкните, чтобы вывести это окно на передний план (правый щелчок → Вернуть в главное окно)",In its own window — click to bring that window to the front (right-click → Dock in main window)
 UiStrings.Workspace_ModelImport,3D-модель,3D model
 UiStrings.Workspace_ModelImportTip,Перейти в рабочую область импорта 3D-модели (перетащите файл модели или выберите через «Открыть модель…»),Switch to the 3D model import workspace (drop a model file or pick one with Open model…)

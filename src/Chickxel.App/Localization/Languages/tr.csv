@@ -652,6 +652,53 @@ UiStrings.BrushTip_AlphaTip,Açık: şeklin yarı saydam kısımları daha açı
 UiStrings.BrushTip_Make,Şekil yap,Make a shape
 UiStrings.BrushTip_MakeTip,"Seçimden, geçerli hücreden veya PNG'den kendi fırça şeklinizi yapın (saydamlık dahil, kenar başına 64 px). Şekilleri yönet'ten yayınlayın.","Make your own brush shape from the selection, the current cel or a PNG file (transparency included, up to 64 px a side). Publish it online from Manage shapes."
 UiStrings.BrushTip_Manage,Şekilleri yönet…,Manage shapes…
+UiStrings.Workspace_AiMaker,AI Atölyesi,AI Maker
+UiStrings.AiMaker_Effects,Efektler,Effects
+UiStrings.AiMaker_EffectsTip,Betik efektleri yazın ve düzenleyin (AI paneli sizin yerinize yazabilir).,Write and edit script effects (the AI panel can write them for you).
+UiStrings.AiMaker_BrushTips,Fırça şekilleri,Brush shapes
+UiStrings.AiMaker_BrushTipsTip,Kalem ve Fırça için özel fırça şekillerini piksel piksel çizin ya da AI'dan yapmasını isteyin.,"Draw custom brush shapes for the Pencil and Brush pixel by pixel, or ask the AI to make them."
+UiStrings.TipMaker_ListTitle,Fırça şekilleri,Brush shapes
+UiStrings.TipMaker_New,Yeni şekil,New shape
+UiStrings.TipMaker_NewTip,Boş bir 16×16 ızgarada yeni bir şekil başlatın.,Start a new shape on an empty 16×16 grid.
+UiStrings.TipMaker_FromCel,Çizimden,From drawing
+UiStrings.TipMaker_FromCelTip,"Açık çizimin geçerli hücresini alın (seçim varsa onun içi). Saydam kenar kırpılır, 64 px'ten büyükse küçültülür.",Take the current cel of the open drawing (inside the selection if there is one). The transparent border is trimmed and shapes larger than 64 px are scaled down.
+UiStrings.TipMaker_DrawTitle,Çiz,Draw
+UiStrings.TipMaker_Size,Boyut,Size
+UiStrings.TipMaker_Strength,Opaklık,Opacity
+UiStrings.TipMaker_StrengthTip,Sol tuşla boyadığınız piksellerin opaklığı. Düşük değerler Kalem'in 'Saydamlığı kullan' ile soluk boyadığı pikseller olur.,Opacity of the pixels you paint with the left button. Lower values make pixels the Pencil paints faintly with 'Use transparency'.
+UiStrings.TipMaker_Undo,Geri al,Undo
+UiStrings.TipMaker_UndoTip,Son değişikliği geri alın (Ctrl+Z).,Undo the last change (Ctrl+Z).
+UiStrings.TipMaker_Clear,Temizle,Clear
+UiStrings.TipMaker_DrawInfo,"Sol tuşla sürükleyerek boyayın (ayarlı opaklıkta), sağ tuşla silin. Beyaz pikseller şekildir; soluk pikseller Kalem'de 'Saydamlığı kullan' açıksa soluk boyanır. Kaydederken saydam kenar kırpılır. Fırçalar şekli fırça boyutuna ölçekleyerek basar.",Drag with the left button to paint (at the set opacity) and with the right button to erase. White pixels are the shape; faint pixels are painted faintly when the Pencil's 'Use transparency' is on. The transparent border is trimmed when saving. Brushes stamp the shape scaled to the brush size.
+UiStrings.TipMaker_PreviewTitle,Önizleme,Preview
+UiStrings.TipMaker_ActualSize,Gerçek boyut,Actual size
+UiStrings.TipMaker_SaveTitle,Kaydet,Save
+UiStrings.TipMaker_Name,Ad,Name
+UiStrings.TipMaker_NameWatermark,Şekil adı,Shape name
+UiStrings.TipMaker_Save,Kaydet,Save
+UiStrings.TipMaker_SaveTip,Kendi fırça şekliniz olarak kaydedin. Kalem ve Fırça'nın özel şekil listesinde ve Varlık Yöneticisi'nde görünür.,Save as your own brush shape. It appears in the Pencil's and Brush's custom shape list and in the Asset Manager.
+UiStrings.TipMaker_UsePencil,Kalemde kullan,Use on Pencil
+UiStrings.TipMaker_UsePencilTip,Geçerli şekli Kalem fırçasının özel şekli yapın (önce kaydetmek gerekmez).,Use the current shape as the custom shape of the Pencil's brush (no need to save first).
+UiStrings.TipMaker_Publish,Yayımla…,Publish…
+UiStrings.TipMaker_PublishTip,Kaydedip web sitesindeki varlık mağazasında yayımlayın.,"Save, then publish it to the asset store on the website."
+UiStrings.TipMaker_CopyName,{name} kopya,{name} copy
+UiStrings.TipMaker_ReceivedNote,Bu alınmış bir şekil. Düzenleyip kaydetmek size ait yeni bir şekil oluşturur.,This is a received shape. Saving after edits creates a new shape of your own.
+UiStrings.TipMaker_Saved,'{name}' fırça şekliniz olarak kaydedildi.,Saved '{name}' as your brush shape.
+UiStrings.TipMaker_UsedOnPencil,Kalem fırçası artık bu şekli kullanıyor.,The Pencil's brush now uses this shape.
+UiStrings.TipMakerAi_Title,Fırça Şekli AI,Brush Shape AI
+UiStrings.TipMakerAi_ButtonTip,"Sağdaki AI panelini açar veya kapatır. İstediğiniz fırça şeklini anlatın, AI piksel piksel çizer ve örnek bir çizgiye bakarak düzeltir (AI sohbetiyle aynı Claude Code veya Codex girişi).",Opens or closes the AI panel on the right. Describe the brush shape you want and the AI draws it pixel by pixel and refines it while looking at a sample stroke (same Claude Code or Codex login as the AI chat).
+UiStrings.TipMakerAi_Intro,"İstediğiniz fırça şeklini yazın (örneğin: küçük bir akçaağaç yaprağı, kaba tebeşir dokusu, bir kar tanesi). AI çizim ızgarasında her pikselin opaklığını belirler ve örnek bir çizgiye bakarak düzeltir. Görsel ekleyebilirsiniz (dosya, yapıştırma, açık çizim, geçerli şekil). Geri al önceki şekli getirir; kaydetme, Kalemde kullanma ve yayımlama düğmelerle yapılır.","Describe the brush shape you want (for example: a small maple leaf, rough chalk grain, a snowflake). The AI sets each pixel's opacity in the drawing grid and refines it while looking at a sample stroke. You can attach images (file, paste, the open drawing, the current shape). Undo brings back the previous shape; saving, using it on the Pencil and publishing are done with the buttons."
+UiStrings.TipMakerAi_Watermark,"Örneğin: küçük bir akçaağaç yaprağı (Enter gönderir, Shift+Enter yeni satır)","For example: a small maple leaf (Enter to send, Shift+Enter for a new line)"
+UiStrings.TipMakerAi_AttachTipTip,Çizilen fırça şeklini ekleyin.,Attach the brush shape being drawn.
+UiStrings.TipMakerAi_NoTip,Eklenecek şekil yok. Önce birkaç piksel boyayın.,There is no shape to attach. Paint some pixels first.
+UiStrings.Ai_TipMaker_Closed,Fırça şekilleri sayfası açık değil. Kullanıcıdan AI Atölyesi sekmesini açmasını isteyin.,The Brush Shape page isn't open. Ask the user to open the AI Maker tab.
+UiStrings.Ai_TipMaker_Empty,Şekil boş. En az bir piksel saydam olmamalı.,The shape is empty. At least one pixel must be non-transparent.
+UiStrings.Ai_TipMaker_TooBig,Şekil çok büyük: {width}×{height} (kenar başına en fazla {max}).,The shape is too big: {width}×{height} (at most {max} per side).
+UiStrings.Ai_TipMaker_BadChar,"Satır {row}, sütun {column}: '{character}' kullanılamaz ('.' veya 1-f onaltılık rakam).","Row {row}, column {column}: '{character}' is not allowed (use '.' or a hex digit 1-f)."
+UiStrings.Ai_TipMaker_Set,Şekil {width}×{height} yapıldı (kullanıcı geri alabilir; kaydeden kullanıcıdır).,Set the shape to {width}×{height} (the user can undo; the user saves it).
+UiStrings.Ai_TipMaker_Picture,"Görsel: sol = şekil (siyah üstüne beyaz), sağ = onunla çizilmiş örnek çizgi. {zoom}","Picture: left = the shape (white on black), right = a sample stroke drawn with it. {zoom}"
+UiStrings.Ai_Scope_TipMakerOnly,{tool}: Fırça Şekli AI'da kullanılamaz. Yalnızca açık çizime bakabilir ve yapılan fırça şeklini değiştirebilir.,{tool}: not available in the Brush Shape AI. It can only look at the open drawing and change the brush shape being made.
+UiStrings.Ai_Scope_TipMakerTool,{tool}: yalnızca AI Atölyesi sekmesindeki Fırça Şekli AI panelinde kullanılabilir.,{tool}: only available in the Brush Shape AI panel of the AI Maker tab.
 UiStrings.BrushTip_ManageTip,Varlık Yöneticisi › Fırçalar: web sitesinden daha fazla şekil alın ve kendinizinkini yayınlayın,Asset Manager › Brushes: get more shapes from the website and publish yours
 UiStrings.BrushTip_Empty,Henüz şekil yok. Bir tane yapın ya da Şekilleri yönet'ten web sitesinden alın.,"No shapes yet. Make one, or get shapes from the website in Manage shapes."
 UiStrings.BrushTip_InBrush,Bu fırçanın şekli,This brush's shape
@@ -6217,7 +6264,7 @@ UiStrings.Workspace_CloseTool,Aracı sıfırla,Reset tool
 UiStrings.Workspace_DockIn,Ana pencereye yerleştir,Dock in main window
 UiStrings.Workspace_Draw,Çiz,Draw
 UiStrings.Workspace_DrawTip,Ana çizim çalışma alanına dön,Back to the main drawing workspace
-UiStrings.Workspace_EffectMakerTip,Efekt Oluşturucu çalışma alanına geç (ayrı pencerede açıksa içeri alır),Switch to the Effect Maker workspace (brings it in if it is open as a separate window)
+UiStrings.Workspace_EffectMakerTip,AI Atölyesi alanına geçin: betik efektlerini ve fırça şekillerini kendiniz ya da AI ile yapın (ayrı pencerede açıksa içeri alır),Switch to the AI Maker workspace: make script effects and brush shapes yourself or with AI (brings it in if it is open as a separate window)
 UiStrings.Workspace_InWindowTip,Kendi penceresinde — o pencereyi öne getirmek için tıklayın (sağ tık → Ana pencereye yerleştir),In its own window — click to bring that window to the front (right-click → Dock in main window)
 UiStrings.Workspace_ModelImport,3D model,3D model
 UiStrings.Workspace_ModelImportTip,3D model içe aktarma çalışma alanına geç (bir model dosyası bırakın veya Model aç… ile seçin),Switch to the 3D model import workspace (drop a model file or pick one with Open model…)

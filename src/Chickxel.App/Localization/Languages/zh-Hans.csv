@@ -652,6 +652,53 @@ UiStrings.BrushTip_AlphaTip,开启：形状的半透明部分画得更淡。关�
 UiStrings.BrushTip_Make,制作形状,Make a shape
 UiStrings.BrushTip_MakeTip,用选区、当前单元格或 PNG 文件制作自己的画笔形状（含透明度，每边最多 64px）。可在“管理形状”中在线发布。,"Make your own brush shape from the selection, the current cel or a PNG file (transparency included, up to 64 px a side). Publish it online from Manage shapes."
 UiStrings.BrushTip_Manage,管理形状…,Manage shapes…
+UiStrings.Workspace_AiMaker,AI 功能制作,AI Maker
+UiStrings.AiMaker_Effects,效果,Effects
+UiStrings.AiMaker_EffectsTip,编写和修改脚本效果（AI 面板可以代你编写）。,Write and edit script effects (the AI panel can write them for you).
+UiStrings.AiMaker_BrushTips,笔刷形状,Brush shapes
+UiStrings.AiMaker_BrushTipsTip,逐像素绘制铅笔和笔刷用的自定义笔刷形状，或让 AI 来做。,"Draw custom brush shapes for the Pencil and Brush pixel by pixel, or ask the AI to make them."
+UiStrings.TipMaker_ListTitle,笔刷形状,Brush shapes
+UiStrings.TipMaker_New,新形状,New shape
+UiStrings.TipMaker_NewTip,在空白的 16×16 网格上开始新形状。,Start a new shape on an empty 16×16 grid.
+UiStrings.TipMaker_FromCel,从画面,From drawing
+UiStrings.TipMaker_FromCelTip,取用打开画面的当前单元格（有选区则取选区内）。裁掉透明边缘，边长超过 64px 时缩小。,Take the current cel of the open drawing (inside the selection if there is one). The transparent border is trimmed and shapes larger than 64 px are scaled down.
+UiStrings.TipMaker_DrawTitle,绘制,Draw
+UiStrings.TipMaker_Size,大小,Size
+UiStrings.TipMaker_Strength,浓度,Opacity
+UiStrings.TipMaker_StrengthTip,左键涂抹像素的不透明度。调低后，铅笔开启「使用透明度」时会把这些像素画得较淡。,Opacity of the pixels you paint with the left button. Lower values make pixels the Pencil paints faintly with 'Use transparency'.
+UiStrings.TipMaker_Undo,撤销,Undo
+UiStrings.TipMaker_UndoTip,撤销上一次更改（Ctrl+Z）。,Undo the last change (Ctrl+Z).
+UiStrings.TipMaker_Clear,全部清除,Clear
+UiStrings.TipMaker_DrawInfo,用左键拖动绘制（按浓度），用右键拖动擦除。白色像素就是形状，较淡的像素在铅笔开启「使用透明度」时会画得较淡。保存时会裁掉透明边缘。笔刷会按笔刷大小缩放后盖印这个形状。,Drag with the left button to paint (at the set opacity) and with the right button to erase. White pixels are the shape; faint pixels are painted faintly when the Pencil's 'Use transparency' is on. The transparent border is trimmed when saving. Brushes stamp the shape scaled to the brush size.
+UiStrings.TipMaker_PreviewTitle,预览,Preview
+UiStrings.TipMaker_ActualSize,实际大小,Actual size
+UiStrings.TipMaker_SaveTitle,保存,Save
+UiStrings.TipMaker_Name,名称,Name
+UiStrings.TipMaker_NameWatermark,形状名称,Shape name
+UiStrings.TipMaker_Save,保存,Save
+UiStrings.TipMaker_SaveTip,保存为我的笔刷形状。会出现在铅笔和笔刷的自定义形状列表以及资源管理器中。,Save as your own brush shape. It appears in the Pencil's and Brush's custom shape list and in the Asset Manager.
+UiStrings.TipMaker_UsePencil,用于铅笔,Use on Pencil
+UiStrings.TipMaker_UsePencilTip,把当前形状设为铅笔笔刷的自定义形状（无需先保存）。,Use the current shape as the custom shape of the Pencil's brush (no need to save first).
+UiStrings.TipMaker_Publish,发布…,Publish…
+UiStrings.TipMaker_PublishTip,保存后发布到官网的资源商店。,"Save, then publish it to the asset store on the website."
+UiStrings.TipMaker_CopyName,{name} 副本,{name} copy
+UiStrings.TipMaker_ReceivedNote,这是收到的形状。修改后保存会新建为我的形状。,This is a received shape. Saving after edits creates a new shape of your own.
+UiStrings.TipMaker_Saved,已将「{name}」保存为我的笔刷形状。,Saved '{name}' as your brush shape.
+UiStrings.TipMaker_UsedOnPencil,铅笔笔刷现在使用这个形状。,The Pencil's brush now uses this shape.
+UiStrings.TipMakerAi_Title,笔刷形状 AI,Brush Shape AI
+UiStrings.TipMakerAi_ButtonTip,打开或关闭右侧的 AI 面板。用文字描述想要的笔刷形状，AI 会逐像素绘制，并看着示例笔画进行调整（与 AI 聊天相同的 Claude Code 或 Codex 登录）。,Opens or closes the AI panel on the right. Describe the brush shape you want and the AI draws it pixel by pixel and refines it while looking at a sample stroke (same Claude Code or Codex login as the AI chat).
+UiStrings.TipMakerAi_Intro,写下想要的笔刷形状（例如：小枫叶、粗糙的粉笔颗粒、雪花）。AI 会为每个像素定好浓度放进绘制网格，并看着示例笔画调整。也可以附上图片（文件、粘贴、打开的画面、当前形状）。改动可用撤销恢复，保存、用于铅笔和发布请用下方按钮自己操作。,"Describe the brush shape you want (for example: a small maple leaf, rough chalk grain, a snowflake). The AI sets each pixel's opacity in the drawing grid and refines it while looking at a sample stroke. You can attach images (file, paste, the open drawing, the current shape). Undo brings back the previous shape; saving, using it on the Pencil and publishing are done with the buttons."
+UiStrings.TipMakerAi_Watermark,例如：小枫叶形状（Enter 发送，Shift+Enter 换行）,"For example: a small maple leaf (Enter to send, Shift+Enter for a new line)"
+UiStrings.TipMakerAi_AttachTipTip,附上正在绘制的笔刷形状。,Attach the brush shape being drawn.
+UiStrings.TipMakerAi_NoTip,没有可附加的形状。请先涂几个像素。,There is no shape to attach. Paint some pixels first.
+UiStrings.Ai_TipMaker_Closed,笔刷形状页面没有打开。请让用户打开 AI 功能制作标签。,The Brush Shape page isn't open. Ask the user to open the AI Maker tab.
+UiStrings.Ai_TipMaker_Empty,形状为空。至少要有一个不透明像素。,The shape is empty. At least one pixel must be non-transparent.
+UiStrings.Ai_TipMaker_TooBig,形状太大：{width}×{height}（每边最多 {max}）。,The shape is too big: {width}×{height} (at most {max} per side).
+UiStrings.Ai_TipMaker_BadChar,第 {row} 行第 {column} 列的「{character}」不能使用（用 '.' 或十六进制 1~f）。,"Row {row}, column {column}: '{character}' is not allowed (use '.' or a hex digit 1-f)."
+UiStrings.Ai_TipMaker_Set,已将形状改为 {width}×{height}（用户可撤销，由用户保存）。,Set the shape to {width}×{height} (the user can undo; the user saves it).
+UiStrings.Ai_TipMaker_Picture,图片：左 = 形状（黑底白色），右 = 用它画的示例笔画。{zoom},"Picture: left = the shape (white on black), right = a sample stroke drawn with it. {zoom}"
+UiStrings.Ai_Scope_TipMakerOnly,{tool}：笔刷形状 AI 不能使用此工具。它只能查看打开的画面并修改正在制作的笔刷形状。,{tool}: not available in the Brush Shape AI. It can only look at the open drawing and change the brush shape being made.
+UiStrings.Ai_Scope_TipMakerTool,{tool}：仅可在 AI 功能制作标签的笔刷形状 AI 面板中使用。,{tool}: only available in the Brush Shape AI panel of the AI Maker tab.
 UiStrings.BrushTip_ManageTip,资源管理器 › 画笔：从网站获取更多形状并发布你的形状,Asset Manager › Brushes: get more shapes from the website and publish yours
 UiStrings.BrushTip_Empty,还没有形状。制作一个，或在“管理形状”中从网站获取。,"No shapes yet. Make one, or get shapes from the website in Manage shapes."
 UiStrings.BrushTip_InBrush,此画笔的形状,This brush's shape
@@ -6239,7 +6286,7 @@ UiStrings.Workspace_CloseTool,重置工具,Reset tool
 UiStrings.Workspace_DockIn,停靠到主窗口,Dock in main window
 UiStrings.Workspace_Draw,绘图,Draw
 UiStrings.Workspace_DrawTip,返回主绘图工作区,Back to the main drawing workspace
-UiStrings.Workspace_EffectMakerTip,切换到效果制作器工作区（如果它以独立窗口打开，则将其收回到此窗口）,Switch to the Effect Maker workspace (brings it in if it is open as a separate window)
+UiStrings.Workspace_EffectMakerTip,切换到 AI 功能制作：自己或用 AI 制作脚本效果和笔刷形状（若在单独窗口中打开则移回此处）,Switch to the AI Maker workspace: make script effects and brush shapes yourself or with AI (brings it in if it is open as a separate window)
 UiStrings.Workspace_InWindowTip,正在独立窗口中使用 — 点击将该窗口置于前台（右键 → 停靠到主窗口）,In its own window — click to bring that window to the front (right-click → Dock in main window)
 UiStrings.Workspace_ModelImport,3D 模型,3D model
 UiStrings.Workspace_ModelImportTip,切换到 3D 模型导入工作区（拖入模型文件或通过“打开模型…”选择）,Switch to the 3D model import workspace (drop a model file or pick one with Open model…)

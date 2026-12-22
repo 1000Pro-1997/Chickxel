@@ -28,6 +28,12 @@ When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This 
 - **Make a shape** turns the selection, the current cel or a PNG file into your own shape (up to 64 px a side); publish it from **Manage shapes…** (Asset Manager › Brushes) like other assets.
 - The website has a new Brush tips tab with 12 official shapes (star, heart, leaf, grass, splatter, cloud, sparkle, bristles, chalk, ring, raindrop, snowflake). A brush that uses a custom shape carries the shape with it when shared.
 
+### AI Maker: brush shapes
+- The **Effect Maker** workspace tab is now **AI Maker**, with **Effects** and **Brush shapes** pages.
+- On **Brush shapes**, draw a custom brush shape pixel by pixel (left button paints, right button erases, Opacity for semi-transparent pixels, up to 64 px per side). Start from the open drawing's cel or pick a received or saved shape to edit.
+- Ask the AI panel for something like "a small maple leaf" and the AI draws the shape and refines it while looking at a sample stroke. Undo brings back the previous shape.
+- **Save** adds it to the Pencil's and Brush's custom shape list; **Use on Pencil** applies it right away and **Publish…** uploads it to the website.
+
 ## v1.14.170 (2026-12-22)
 
 ### Brush tool with custom brushes

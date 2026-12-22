@@ -656,6 +656,53 @@ UiStrings.BrushTip_AlphaTip,An: halbtransparente Teile malen heller. Aus: jedes 
 UiStrings.BrushTip_Make,Form erstellen,Make a shape
 UiStrings.BrushTip_MakeTip,"Eigene Pinselform aus Auswahl, aktueller Zelle oder PNG erstellen (mit Transparenz, bis 64 px je Seite). Über Formen verwalten online veröffentlichen.","Make your own brush shape from the selection, the current cel or a PNG file (transparency included, up to 64 px a side). Publish it online from Manage shapes."
 UiStrings.BrushTip_Manage,Formen verwalten…,Manage shapes…
+UiStrings.Workspace_AiMaker,KI-Werkstatt,AI Maker
+UiStrings.AiMaker_Effects,Effekte,Effects
+UiStrings.AiMaker_EffectsTip,Skripteffekte schreiben und bearbeiten (das KI-Feld kann sie für dich schreiben).,Write and edit script effects (the AI panel can write them for you).
+UiStrings.AiMaker_BrushTips,Pinselformen,Brush shapes
+UiStrings.AiMaker_BrushTipsTip,Eigene Pinselformen für Stift und Pinsel Pixel für Pixel zeichnen oder von der KI erstellen lassen.,"Draw custom brush shapes for the Pencil and Brush pixel by pixel, or ask the AI to make them."
+UiStrings.TipMaker_ListTitle,Pinselformen,Brush shapes
+UiStrings.TipMaker_New,Neue Form,New shape
+UiStrings.TipMaker_NewTip,Eine neue Form auf einem leeren 16×16-Raster beginnen.,Start a new shape on an empty 16×16 grid.
+UiStrings.TipMaker_FromCel,Aus Bild,From drawing
+UiStrings.TipMaker_FromCelTip,"Die aktuelle Zelle des offenen Bildes übernehmen (bei Auswahl nur deren Inhalt). Der transparente Rand wird abgeschnitten, über 64 px wird verkleinert.",Take the current cel of the open drawing (inside the selection if there is one). The transparent border is trimmed and shapes larger than 64 px are scaled down.
+UiStrings.TipMaker_DrawTitle,Zeichnen,Draw
+UiStrings.TipMaker_Size,Größe,Size
+UiStrings.TipMaker_Strength,Deckkraft,Opacity
+UiStrings.TipMaker_StrengthTip,"Deckkraft der Pixel, die du mit der linken Taste malst. Niedrigere Werte ergeben Pixel, die der Stift mit „Transparenz verwenden“ blass malt.",Opacity of the pixels you paint with the left button. Lower values make pixels the Pencil paints faintly with 'Use transparency'.
+UiStrings.TipMaker_Undo,Rückgängig,Undo
+UiStrings.TipMaker_UndoTip,Letzte Änderung rückgängig machen (Strg+Z).,Undo the last change (Ctrl+Z).
+UiStrings.TipMaker_Clear,Leeren,Clear
+UiStrings.TipMaker_DrawInfo,"Mit der linken Taste ziehen malt (mit der eingestellten Deckkraft), mit der rechten radiert. Weiße Pixel sind die Form; blasse Pixel malt der Stift blass, wenn „Transparenz verwenden“ an ist. Beim Speichern wird der transparente Rand abgeschnitten. Pinsel stempeln die Form auf die Pinselgröße skaliert.",Drag with the left button to paint (at the set opacity) and with the right button to erase. White pixels are the shape; faint pixels are painted faintly when the Pencil's 'Use transparency' is on. The transparent border is trimmed when saving. Brushes stamp the shape scaled to the brush size.
+UiStrings.TipMaker_PreviewTitle,Vorschau,Preview
+UiStrings.TipMaker_ActualSize,Originalgröße,Actual size
+UiStrings.TipMaker_SaveTitle,Speichern,Save
+UiStrings.TipMaker_Name,Name,Name
+UiStrings.TipMaker_NameWatermark,Name der Form,Shape name
+UiStrings.TipMaker_Save,Speichern,Save
+UiStrings.TipMaker_SaveTip,Als eigene Pinselform speichern. Sie erscheint in der Liste eigener Formen von Stift und Pinsel und im Asset-Manager.,Save as your own brush shape. It appears in the Pencil's and Brush's custom shape list and in the Asset Manager.
+UiStrings.TipMaker_UsePencil,Für Stift verwenden,Use on Pencil
+UiStrings.TipMaker_UsePencilTip,Die aktuelle Form als eigene Form des Stiftpinsels verwenden (Speichern nicht nötig).,Use the current shape as the custom shape of the Pencil's brush (no need to save first).
+UiStrings.TipMaker_Publish,Veröffentlichen…,Publish…
+UiStrings.TipMaker_PublishTip,Speichern und dann im Asset-Store der Website veröffentlichen.,"Save, then publish it to the asset store on the website."
+UiStrings.TipMaker_CopyName,{name} Kopie,{name} copy
+UiStrings.TipMaker_ReceivedNote,Das ist eine erhaltene Form. Nach Änderungen wird beim Speichern eine eigene neue Form angelegt.,This is a received shape. Saving after edits creates a new shape of your own.
+UiStrings.TipMaker_Saved,„{name}“ als eigene Pinselform gespeichert.,Saved '{name}' as your brush shape.
+UiStrings.TipMaker_UsedOnPencil,Der Stiftpinsel verwendet jetzt diese Form.,The Pencil's brush now uses this shape.
+UiStrings.TipMakerAi_Title,Pinselform-KI,Brush Shape AI
+UiStrings.TipMakerAi_ButtonTip,"Öffnet oder schließt das KI-Feld rechts. Beschreibe die gewünschte Pinselform, und die KI zeichnet sie Pixel für Pixel und verfeinert sie anhand eines Probestrichs (gleiche Claude-Code- oder Codex-Anmeldung wie der KI-Chat).",Opens or closes the AI panel on the right. Describe the brush shape you want and the AI draws it pixel by pixel and refines it while looking at a sample stroke (same Claude Code or Codex login as the AI chat).
+UiStrings.TipMakerAi_Intro,"Beschreibe die gewünschte Pinselform (z. B. ein kleines Ahornblatt, grobe Kreidekörnung, eine Schneeflocke). Die KI setzt die Deckkraft jedes Pixels im Zeichenraster und verfeinert sie anhand eines Probestrichs. Du kannst Bilder anhängen (Datei, Einfügen, offenes Bild, aktuelle Form). Rückgängig holt die vorige Form zurück; Speichern, Für Stift verwenden und Veröffentlichen machst du mit den Schaltflächen.","Describe the brush shape you want (for example: a small maple leaf, rough chalk grain, a snowflake). The AI sets each pixel's opacity in the drawing grid and refines it while looking at a sample stroke. You can attach images (file, paste, the open drawing, the current shape). Undo brings back the previous shape; saving, using it on the Pencil and publishing are done with the buttons."
+UiStrings.TipMakerAi_Watermark,"Zum Beispiel: ein kleines Ahornblatt (Enter senden, Umschalt+Enter neue Zeile)","For example: a small maple leaf (Enter to send, Shift+Enter for a new line)"
+UiStrings.TipMakerAi_AttachTipTip,Die gerade gezeichnete Pinselform anhängen.,Attach the brush shape being drawn.
+UiStrings.TipMakerAi_NoTip,Keine Form zum Anhängen. Male zuerst Pixel.,There is no shape to attach. Paint some pixels first.
+UiStrings.Ai_TipMaker_Closed,"Die Seite Pinselformen ist nicht offen. Bitte den Nutzer, den Tab KI-Werkstatt zu öffnen.",The Brush Shape page isn't open. Ask the user to open the AI Maker tab.
+UiStrings.Ai_TipMaker_Empty,Die Form ist leer. Mindestens ein Pixel muss sichtbar sein.,The shape is empty. At least one pixel must be non-transparent.
+UiStrings.Ai_TipMaker_TooBig,Die Form ist zu groß: {width}×{height} (höchstens {max} pro Seite).,The shape is too big: {width}×{height} (at most {max} per side).
+UiStrings.Ai_TipMaker_BadChar,"Zeile {row}, Spalte {column}: „{character}“ ist nicht erlaubt ('.' oder Hex-Ziffer 1-f).","Row {row}, column {column}: '{character}' is not allowed (use '.' or a hex digit 1-f)."
+UiStrings.Ai_TipMaker_Set,Form auf {width}×{height} gesetzt (rückgängig möglich; der Nutzer speichert).,Set the shape to {width}×{height} (the user can undo; the user saves it).
+UiStrings.Ai_TipMaker_Picture,"Bild: links = die Form (weiß auf schwarz), rechts = ein Probestrich damit. {zoom}","Picture: left = the shape (white on black), right = a sample stroke drawn with it. {zoom}"
+UiStrings.Ai_Scope_TipMakerOnly,{tool}: in der Pinselform-KI nicht verfügbar. Sie kann nur das offene Bild ansehen und die entstehende Pinselform ändern.,{tool}: not available in the Brush Shape AI. It can only look at the open drawing and change the brush shape being made.
+UiStrings.Ai_Scope_TipMakerTool,{tool}: nur im Pinselform-KI-Feld des Tabs KI-Werkstatt verfügbar.,{tool}: only available in the Brush Shape AI panel of the AI Maker tab.
 UiStrings.BrushTip_ManageTip,Asset-Manager › Pinsel: weitere Formen von der Website holen und eigene veröffentlichen,Asset Manager › Brushes: get more shapes from the website and publish yours
 UiStrings.BrushTip_Empty,Noch keine Formen. Erstellen Sie eine oder holen Sie welche über Formen verwalten.,"No shapes yet. Make one, or get shapes from the website in Manage shapes."
 UiStrings.BrushTip_InBrush,Form dieses Pinsels,This brush's shape
@@ -6285,7 +6332,7 @@ UiStrings.Workspace_CloseTool,Werkzeug zurücksetzen,Reset tool
 UiStrings.Workspace_DockIn,Im Hauptfenster andocken,Dock in main window
 UiStrings.Workspace_Draw,Zeichnen,Draw
 UiStrings.Workspace_DrawTip,Zurück zum Hauptarbeitsbereich zum Zeichnen,Back to the main drawing workspace
-UiStrings.Workspace_EffectMakerTip,"Zum Arbeitsbereich Effekt-Maker wechseln (holt ihn herein, falls er als separates Fenster geöffnet ist)",Switch to the Effect Maker workspace (brings it in if it is open as a separate window)
+UiStrings.Workspace_EffectMakerTip,"Zum Arbeitsbereich KI-Werkstatt wechseln: Skripteffekte und Pinselformen selbst oder mit KI erstellen (holt es herein, wenn es als eigenes Fenster offen ist)",Switch to the AI Maker workspace: make script effects and brush shapes yourself or with AI (brings it in if it is open as a separate window)
 UiStrings.Workspace_InWindowTip,"In eigenem Fenster — klicken, um dieses Fenster nach vorne zu holen (Rechtsklick → Im Hauptfenster andocken)",In its own window — click to bring that window to the front (right-click → Dock in main window)
 UiStrings.Workspace_ModelImport,3D-Modell,3D model
 UiStrings.Workspace_ModelImportTip,Zum Arbeitsbereich für 3D-Modell-Import wechseln (Modelldatei ablegen oder mit „Modell öffnen…“ auswählen),Switch to the 3D model import workspace (drop a model file or pick one with Open model…)

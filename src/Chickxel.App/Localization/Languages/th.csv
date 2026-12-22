@@ -652,6 +652,53 @@ UiStrings.BrushTip_AlphaTip,เปิด: ส่วนโปร่งแสง�
 UiStrings.BrushTip_Make,สร้างรูปทรง,Make a shape
 UiStrings.BrushTip_MakeTip,สร้างรูปทรงแปรงจากส่วนที่เลือก เซลล์ปัจจุบัน หรือไฟล์ PNG (รวมความโปร่งใส ไม่เกิน 64px ต่อด้าน) เผยแพร่ได้จาก จัดการรูปทรง,"Make your own brush shape from the selection, the current cel or a PNG file (transparency included, up to 64 px a side). Publish it online from Manage shapes."
 UiStrings.BrushTip_Manage,จัดการรูปทรง…,Manage shapes…
+UiStrings.Workspace_AiMaker,สร้างด้วย AI,AI Maker
+UiStrings.AiMaker_Effects,เอฟเฟกต์,Effects
+UiStrings.AiMaker_EffectsTip,เขียนและแก้เอฟเฟกต์สคริปต์ (ให้แผง AI เขียนแทนได้),Write and edit script effects (the AI panel can write them for you).
+UiStrings.AiMaker_BrushTips,รูปหัวแปรง,Brush shapes
+UiStrings.AiMaker_BrushTipsTip,วาดรูปหัวแปรงเองทีละพิกเซลสำหรับดินสอและแปรง หรือขอให้ AI สร้างให้,"Draw custom brush shapes for the Pencil and Brush pixel by pixel, or ask the AI to make them."
+UiStrings.TipMaker_ListTitle,รูปหัวแปรง,Brush shapes
+UiStrings.TipMaker_New,รูปใหม่,New shape
+UiStrings.TipMaker_NewTip,เริ่มรูปใหม่บนตาราง 16×16 ว่าง,Start a new shape on an empty 16×16 grid.
+UiStrings.TipMaker_FromCel,จากภาพ,From drawing
+UiStrings.TipMaker_FromCelTip,นำเซลปัจจุบันของภาพที่เปิดอยู่ (เฉพาะในส่วนที่เลือกถ้ามี) ตัดขอบโปร่งใสออก และย่อถ้าด้านใดเกิน 64 px,Take the current cel of the open drawing (inside the selection if there is one). The transparent border is trimmed and shapes larger than 64 px are scaled down.
+UiStrings.TipMaker_DrawTitle,วาด,Draw
+UiStrings.TipMaker_Size,ขนาด,Size
+UiStrings.TipMaker_Strength,ความเข้ม,Opacity
+UiStrings.TipMaker_StrengthTip,ความทึบของพิกเซลที่ระบายด้วยปุ่มซ้าย ค่าต่ำจะเป็นพิกเซลที่ดินสอระบายจาง ๆ เมื่อเปิด 'ใช้ความโปร่งใส',Opacity of the pixels you paint with the left button. Lower values make pixels the Pencil paints faintly with 'Use transparency'.
+UiStrings.TipMaker_Undo,เลิกทำ,Undo
+UiStrings.TipMaker_UndoTip,เลิกทำการเปลี่ยนแปลงล่าสุด (Ctrl+Z),Undo the last change (Ctrl+Z).
+UiStrings.TipMaker_Clear,ล้างทั้งหมด,Clear
+UiStrings.TipMaker_DrawInfo,ลากด้วยปุ่มซ้ายเพื่อระบาย (ตามความเข้ม) และปุ่มขวาเพื่อลบ พิกเซลขาวคือรูปทรง พิกเซลจางจะถูกระบายจาง ๆ เมื่อดินสอเปิด 'ใช้ความโปร่งใส' ขอบโปร่งใสจะถูกตัดออกเมื่อบันทึก แปรงจะประทับรูปนี้โดยปรับตามขนาดแปรง,Drag with the left button to paint (at the set opacity) and with the right button to erase. White pixels are the shape; faint pixels are painted faintly when the Pencil's 'Use transparency' is on. The transparent border is trimmed when saving. Brushes stamp the shape scaled to the brush size.
+UiStrings.TipMaker_PreviewTitle,ตัวอย่าง,Preview
+UiStrings.TipMaker_ActualSize,ขนาดจริง,Actual size
+UiStrings.TipMaker_SaveTitle,บันทึก,Save
+UiStrings.TipMaker_Name,ชื่อ,Name
+UiStrings.TipMaker_NameWatermark,ชื่อรูป,Shape name
+UiStrings.TipMaker_Save,บันทึก,Save
+UiStrings.TipMaker_SaveTip,บันทึกเป็นรูปหัวแปรงของฉัน จะแสดงในรายการรูปกำหนดเองของดินสอและแปรง และในตัวจัดการแอสเซ็ต,Save as your own brush shape. It appears in the Pencil's and Brush's custom shape list and in the Asset Manager.
+UiStrings.TipMaker_UsePencil,ใช้กับดินสอ,Use on Pencil
+UiStrings.TipMaker_UsePencilTip,ใช้รูปนี้เป็นรูปกำหนดเองของแปรงดินสอ (ไม่ต้องบันทึกก่อน),Use the current shape as the custom shape of the Pencil's brush (no need to save first).
+UiStrings.TipMaker_Publish,เผยแพร่…,Publish…
+UiStrings.TipMaker_PublishTip,บันทึกแล้วเผยแพร่ไปยังร้านแอสเซ็ตบนเว็บไซต์,"Save, then publish it to the asset store on the website."
+UiStrings.TipMaker_CopyName,{name} สำเนา,{name} copy
+UiStrings.TipMaker_ReceivedNote,นี่เป็นรูปที่ได้รับมา แก้แล้วบันทึกจะสร้างเป็นรูปใหม่ของฉัน,This is a received shape. Saving after edits creates a new shape of your own.
+UiStrings.TipMaker_Saved,บันทึก '{name}' เป็นรูปหัวแปรงของฉันแล้ว,Saved '{name}' as your brush shape.
+UiStrings.TipMaker_UsedOnPencil,แปรงของดินสอใช้รูปนี้แล้ว,The Pencil's brush now uses this shape.
+UiStrings.TipMakerAi_Title,AI รูปหัวแปรง,Brush Shape AI
+UiStrings.TipMakerAi_ButtonTip,เปิดหรือปิดแผง AI ทางขวา บอกรูปหัวแปรงที่ต้องการ แล้ว AI จะวาดทีละพิกเซลและปรับโดยดูเส้นตัวอย่าง (ล็อกอิน Claude Code หรือ Codex เดียวกับแชต AI),Opens or closes the AI panel on the right. Describe the brush shape you want and the AI draws it pixel by pixel and refines it while looking at a sample stroke (same Claude Code or Codex login as the AI chat).
+UiStrings.TipMakerAi_Intro,พิมพ์บอกรูปหัวแปรงที่ต้องการ (เช่น ใบเมเปิลเล็ก ๆ เนื้อชอล์กหยาบ เกล็ดหิมะ) AI จะกำหนดความเข้มของแต่ละพิกเซลในตารางวาดและปรับโดยดูเส้นตัวอย่าง แนบภาพได้ (ไฟล์ วาง ภาพที่เปิดอยู่ รูปปัจจุบัน) เลิกทำจะคืนรูปเดิม ส่วนบันทึก ใช้กับดินสอ และเผยแพร่ให้กดปุ่มเอง,"Describe the brush shape you want (for example: a small maple leaf, rough chalk grain, a snowflake). The AI sets each pixel's opacity in the drawing grid and refines it while looking at a sample stroke. You can attach images (file, paste, the open drawing, the current shape). Undo brings back the previous shape; saving, using it on the Pencil and publishing are done with the buttons."
+UiStrings.TipMakerAi_Watermark,"เช่น ใบเมเปิลเล็ก ๆ (Enter ส่ง, Shift+Enter ขึ้นบรรทัดใหม่)","For example: a small maple leaf (Enter to send, Shift+Enter for a new line)"
+UiStrings.TipMakerAi_AttachTipTip,แนบรูปหัวแปรงที่กำลังวาด,Attach the brush shape being drawn.
+UiStrings.TipMakerAi_NoTip,ไม่มีรูปให้แนบ ระบายพิกเซลก่อน,There is no shape to attach. Paint some pixels first.
+UiStrings.Ai_TipMaker_Closed,หน้ารูปหัวแปรงไม่ได้เปิดอยู่ ขอให้ผู้ใช้เปิดแท็บสร้างด้วย AI,The Brush Shape page isn't open. Ask the user to open the AI Maker tab.
+UiStrings.Ai_TipMaker_Empty,รูปว่างเปล่า ต้องมีพิกเซลที่ไม่โปร่งใสอย่างน้อยหนึ่งจุด,The shape is empty. At least one pixel must be non-transparent.
+UiStrings.Ai_TipMaker_TooBig,รูปใหญ่เกินไป: {width}×{height} (ด้านละไม่เกิน {max}),The shape is too big: {width}×{height} (at most {max} per side).
+UiStrings.Ai_TipMaker_BadChar,แถว {row} คอลัมน์ {column}: ใช้ '{character}' ไม่ได้ (ใช้ '.' หรือเลขฐานสิบหก 1-f),"Row {row}, column {column}: '{character}' is not allowed (use '.' or a hex digit 1-f)."
+UiStrings.Ai_TipMaker_Set,เปลี่ยนรูปเป็น {width}×{height} แล้ว (ผู้ใช้เลิกทำได้ และเป็นผู้บันทึก),Set the shape to {width}×{height} (the user can undo; the user saves it).
+UiStrings.Ai_TipMaker_Picture,ภาพ: ซ้าย = รูป (ขาวบนดำ) ขวา = เส้นตัวอย่างที่วาดด้วยรูปนี้ {zoom},"Picture: left = the shape (white on black), right = a sample stroke drawn with it. {zoom}"
+UiStrings.Ai_Scope_TipMakerOnly,{tool}: ใช้ไม่ได้ใน AI รูปหัวแปรง ซึ่งดูภาพที่เปิดอยู่ได้อย่างเดียวและเปลี่ยนได้แค่รูปหัวแปรงที่กำลังสร้าง,{tool}: not available in the Brush Shape AI. It can only look at the open drawing and change the brush shape being made.
+UiStrings.Ai_Scope_TipMakerTool,{tool}: ใช้ได้เฉพาะในแผง AI รูปหัวแปรงของแท็บสร้างด้วย AI,{tool}: only available in the Brush Shape AI panel of the AI Maker tab.
 UiStrings.BrushTip_ManageTip,ตัวจัดการแอสเซท › แปรง: รับรูปทรงเพิ่มจากเว็บไซต์และเผยแพร่ของคุณ,Asset Manager › Brushes: get more shapes from the website and publish yours
 UiStrings.BrushTip_Empty,ยังไม่มีรูปทรง สร้างเอง หรือรับจากเว็บไซต์ใน จัดการรูปทรง,"No shapes yet. Make one, or get shapes from the website in Manage shapes."
 UiStrings.BrushTip_InBrush,รูปทรงของแปรงนี้,This brush's shape
@@ -6201,7 +6248,7 @@ UiStrings.Workspace_CloseTool,รีเซ็ตเครื่องมือ,R
 UiStrings.Workspace_DockIn,เชื่อมเข้าหน้าต่างหลัก,Dock in main window
 UiStrings.Workspace_Draw,วาด,Draw
 UiStrings.Workspace_DrawTip,กลับไปยังพื้นที่ทำงานวาดหลัก,Back to the main drawing workspace
-UiStrings.Workspace_EffectMakerTip,สลับไปยังพื้นที่ทำงาน Effect Maker (นำกลับเข้ามาหากเปิดเป็นหน้าต่างแยก),Switch to the Effect Maker workspace (brings it in if it is open as a separate window)
+UiStrings.Workspace_EffectMakerTip,สลับไปหน้าสร้างด้วย AI: สร้างเอฟเฟกต์สคริปต์และรูปหัวแปรงเองหรือด้วย AI (ดึงกลับเข้ามาถ้าเปิดเป็นหน้าต่างแยก),Switch to the AI Maker workspace: make script effects and brush shapes yourself or with AI (brings it in if it is open as a separate window)
 UiStrings.Workspace_InWindowTip,อยู่ในหน้าต่างของตัวเอง — คลิกเพื่อนำหน้าต่างนั้นมาไว้ด้านหน้า (คลิกขวา → เชื่อมเข้าหน้าต่างหลัก),In its own window — click to bring that window to the front (right-click → Dock in main window)
 UiStrings.Workspace_ModelImport,โมเดล 3D,3D model
 UiStrings.Workspace_ModelImportTip,สลับไปยังพื้นที่ทำงานนำเข้าโมเดล 3D (วางไฟล์โมเดลหรือเลือกด้วย เปิดโมเดล…),Switch to the 3D model import workspace (drop a model file or pick one with Open model…)

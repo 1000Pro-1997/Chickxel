@@ -652,6 +652,53 @@ UiStrings.BrushTip_AlphaTip,Aktif: bagian semitransparan mewarnai lebih tipis. N
 UiStrings.BrushTip_Make,Buat bentuk,Make a shape
 UiStrings.BrushTip_MakeTip,"Buat bentuk kuas dari seleksi, sel saat ini, atau PNG (dengan transparansi, hingga 64 px per sisi). Terbitkan dari Kelola bentuk.","Make your own brush shape from the selection, the current cel or a PNG file (transparency included, up to 64 px a side). Publish it online from Manage shapes."
 UiStrings.BrushTip_Manage,Kelola bentuk…,Manage shapes…
+UiStrings.Workspace_AiMaker,Pembuat AI,AI Maker
+UiStrings.AiMaker_Effects,Efek,Effects
+UiStrings.AiMaker_EffectsTip,Tulis dan ubah efek skrip (panel AI bisa menuliskannya untukmu).,Write and edit script effects (the AI panel can write them for you).
+UiStrings.AiMaker_BrushTips,Bentuk kuas,Brush shapes
+UiStrings.AiMaker_BrushTipsTip,"Gambar bentuk kuas khusus untuk Pensil dan Kuas piksel demi piksel, atau minta AI membuatnya.","Draw custom brush shapes for the Pencil and Brush pixel by pixel, or ask the AI to make them."
+UiStrings.TipMaker_ListTitle,Bentuk kuas,Brush shapes
+UiStrings.TipMaker_New,Bentuk baru,New shape
+UiStrings.TipMaker_NewTip,Mulai bentuk baru di kisi kosong 16×16.,Start a new shape on an empty 16×16 grid.
+UiStrings.TipMaker_FromCel,Dari gambar,From drawing
+UiStrings.TipMaker_FromCelTip,Ambil cel saat ini dari gambar yang terbuka (di dalam seleksi jika ada). Tepi transparan dipotong dan diperkecil jika lebih dari 64 px.,Take the current cel of the open drawing (inside the selection if there is one). The transparent border is trimmed and shapes larger than 64 px are scaled down.
+UiStrings.TipMaker_DrawTitle,Gambar,Draw
+UiStrings.TipMaker_Size,Ukuran,Size
+UiStrings.TipMaker_Strength,Opasitas,Opacity
+UiStrings.TipMaker_StrengthTip,Opasitas piksel yang kamu cat dengan tombol kiri. Nilai rendah membuat piksel yang dicat tipis oleh Pensil dengan 'Gunakan transparansi'.,Opacity of the pixels you paint with the left button. Lower values make pixels the Pencil paints faintly with 'Use transparency'.
+UiStrings.TipMaker_Undo,Urungkan,Undo
+UiStrings.TipMaker_UndoTip,Urungkan perubahan terakhir (Ctrl+Z).,Undo the last change (Ctrl+Z).
+UiStrings.TipMaker_Clear,Hapus semua,Clear
+UiStrings.TipMaker_DrawInfo,Seret dengan tombol kiri untuk mengecat (dengan opasitas yang dipilih) dan tombol kanan untuk menghapus. Piksel putih adalah bentuknya; piksel tipis dicat tipis jika 'Gunakan transparansi' Pensil aktif. Tepi transparan dipotong saat disimpan. Kuas mencap bentuk ini sesuai ukuran kuas.,Drag with the left button to paint (at the set opacity) and with the right button to erase. White pixels are the shape; faint pixels are painted faintly when the Pencil's 'Use transparency' is on. The transparent border is trimmed when saving. Brushes stamp the shape scaled to the brush size.
+UiStrings.TipMaker_PreviewTitle,Pratinjau,Preview
+UiStrings.TipMaker_ActualSize,Ukuran asli,Actual size
+UiStrings.TipMaker_SaveTitle,Simpan,Save
+UiStrings.TipMaker_Name,Nama,Name
+UiStrings.TipMaker_NameWatermark,Nama bentuk,Shape name
+UiStrings.TipMaker_Save,Simpan,Save
+UiStrings.TipMaker_SaveTip,Simpan sebagai bentuk kuas milikmu. Muncul di daftar bentuk khusus Pensil dan Kuas serta di Pengelola Aset.,Save as your own brush shape. It appears in the Pencil's and Brush's custom shape list and in the Asset Manager.
+UiStrings.TipMaker_UsePencil,Pakai di Pensil,Use on Pencil
+UiStrings.TipMaker_UsePencilTip,Pakai bentuk ini sebagai bentuk khusus kuas Pensil (tidak perlu disimpan dulu).,Use the current shape as the custom shape of the Pencil's brush (no need to save first).
+UiStrings.TipMaker_Publish,Terbitkan…,Publish…
+UiStrings.TipMaker_PublishTip,Simpan lalu terbitkan ke toko aset di situs web.,"Save, then publish it to the asset store on the website."
+UiStrings.TipMaker_CopyName,{name} salinan,{name} copy
+UiStrings.TipMaker_ReceivedNote,Ini bentuk yang diterima. Menyimpan setelah diubah membuat bentuk baru milikmu.,This is a received shape. Saving after edits creates a new shape of your own.
+UiStrings.TipMaker_Saved,'{name}' disimpan sebagai bentuk kuasmu.,Saved '{name}' as your brush shape.
+UiStrings.TipMaker_UsedOnPencil,Kuas Pensil sekarang memakai bentuk ini.,The Pencil's brush now uses this shape.
+UiStrings.TipMakerAi_Title,AI bentuk kuas,Brush Shape AI
+UiStrings.TipMakerAi_ButtonTip,Membuka atau menutup panel AI di kanan. Jelaskan bentuk kuas yang kamu mau dan AI menggambarnya piksel demi piksel lalu merapikannya sambil melihat goresan contoh (login Claude Code atau Codex sama dengan obrolan AI).,Opens or closes the AI panel on the right. Describe the brush shape you want and the AI draws it pixel by pixel and refines it while looking at a sample stroke (same Claude Code or Codex login as the AI chat).
+UiStrings.TipMakerAi_Intro,"Jelaskan bentuk kuas yang kamu mau (misalnya: daun maple kecil, butiran kapur kasar, kepingan salju). AI mengatur opasitas tiap piksel di kisi gambar dan merapikannya sambil melihat goresan contoh. Kamu bisa melampirkan gambar (file, tempel, gambar terbuka, bentuk saat ini). Urungkan mengembalikan bentuk sebelumnya; simpan, pakai di Pensil, dan terbitkan dilakukan dengan tombol.","Describe the brush shape you want (for example: a small maple leaf, rough chalk grain, a snowflake). The AI sets each pixel's opacity in the drawing grid and refines it while looking at a sample stroke. You can attach images (file, paste, the open drawing, the current shape). Undo brings back the previous shape; saving, using it on the Pencil and publishing are done with the buttons."
+UiStrings.TipMakerAi_Watermark,"Contoh: daun maple kecil (Enter kirim, Shift+Enter baris baru)","For example: a small maple leaf (Enter to send, Shift+Enter for a new line)"
+UiStrings.TipMakerAi_AttachTipTip,Lampirkan bentuk kuas yang sedang digambar.,Attach the brush shape being drawn.
+UiStrings.TipMakerAi_NoTip,Tidak ada bentuk untuk dilampirkan. Cat beberapa piksel dulu.,There is no shape to attach. Paint some pixels first.
+UiStrings.Ai_TipMaker_Closed,Halaman Bentuk kuas tidak terbuka. Minta pengguna membuka tab Pembuat AI.,The Brush Shape page isn't open. Ask the user to open the AI Maker tab.
+UiStrings.Ai_TipMaker_Empty,Bentuk kosong. Minimal satu piksel harus tidak transparan.,The shape is empty. At least one pixel must be non-transparent.
+UiStrings.Ai_TipMaker_TooBig,Bentuk terlalu besar: {width}×{height} (maksimal {max} per sisi).,The shape is too big: {width}×{height} (at most {max} per side).
+UiStrings.Ai_TipMaker_BadChar,"Baris {row}, kolom {column}: '{character}' tidak diizinkan (pakai '.' atau digit heksa 1-f).","Row {row}, column {column}: '{character}' is not allowed (use '.' or a hex digit 1-f)."
+UiStrings.Ai_TipMaker_Set,Bentuk diubah menjadi {width}×{height} (pengguna bisa mengurungkan; pengguna yang menyimpan).,Set the shape to {width}×{height} (the user can undo; the user saves it).
+UiStrings.Ai_TipMaker_Picture,"Gambar: kiri = bentuk (putih di atas hitam), kanan = goresan contoh dengannya. {zoom}","Picture: left = the shape (white on black), right = a sample stroke drawn with it. {zoom}"
+UiStrings.Ai_Scope_TipMakerOnly,{tool}: tidak tersedia di AI bentuk kuas. AI ini hanya bisa melihat gambar terbuka dan mengubah bentuk kuas yang dibuat.,{tool}: not available in the Brush Shape AI. It can only look at the open drawing and change the brush shape being made.
+UiStrings.Ai_Scope_TipMakerTool,{tool}: hanya tersedia di panel AI bentuk kuas pada tab Pembuat AI.,{tool}: only available in the Brush Shape AI panel of the AI Maker tab.
 UiStrings.BrushTip_ManageTip,Manajer Aset › Kuas: ambil bentuk lain dari situs web dan terbitkan milik Anda,Asset Manager › Brushes: get more shapes from the website and publish yours
 UiStrings.BrushTip_Empty,Belum ada bentuk. Buat satu atau ambil dari situs web di Kelola bentuk.,"No shapes yet. Make one, or get shapes from the website in Manage shapes."
 UiStrings.BrushTip_InBrush,Bentuk kuas ini,This brush's shape
@@ -6201,7 +6248,7 @@ UiStrings.Workspace_CloseTool,Atur ulang alat,Reset tool
 UiStrings.Workspace_DockIn,Tambatkan di jendela utama,Dock in main window
 UiStrings.Workspace_Draw,Gambar,Draw
 UiStrings.Workspace_DrawTip,Kembali ke ruang kerja menggambar utama,Back to the main drawing workspace
-UiStrings.Workspace_EffectMakerTip,Beralih ke ruang kerja Effect Maker (membawanya masuk jika terbuka sebagai jendela terpisah),Switch to the Effect Maker workspace (brings it in if it is open as a separate window)
+UiStrings.Workspace_EffectMakerTip,Beralih ke ruang Pembuat AI: buat efek skrip dan bentuk kuas sendiri atau dengan AI (dibawa masuk jika terbuka sebagai jendela terpisah),Switch to the AI Maker workspace: make script effects and brush shapes yourself or with AI (brings it in if it is open as a separate window)
 UiStrings.Workspace_InWindowTip,Di jendela sendiri — klik untuk membawa jendela itu ke depan (klik kanan → Tambatkan di jendela utama),In its own window — click to bring that window to the front (right-click → Dock in main window)
 UiStrings.Workspace_ModelImport,Model 3D,3D model
 UiStrings.Workspace_ModelImportTip,Beralih ke ruang kerja impor model 3D (lepas file model atau pilih dengan Buka model…),Switch to the 3D model import workspace (drop a model file or pick one with Open model…)
