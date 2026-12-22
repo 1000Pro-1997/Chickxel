@@ -11,8 +11,8 @@ namespace Chickxel.Core.Assets;
 public static class OfficialBrushTips
 {
     public const string Prefix = "chickxel.brush-tips.";
-    /// <summary>모양 패키지 버전(올리면 고치지 않은 설치본이 업데이트된다). 1.0.1: 미리보기가 모양 하나 + 쭉 그은 획.</summary>
-    public const string Version = "1.0.1";
+    /// <summary>모양 패키지 버전(올리면 고치지 않은 설치본이 업데이트된다). 1.0.2: 미리보기가 모양 하나 + 가로·물결·세로로 쭉 그은 획 셋.</summary>
+    public const string Version = "1.0.2";
 
     private static readonly string[] Languages = ["ko", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de", "pt-BR", "ru", "tr", "id", "vi", "th"];
 
