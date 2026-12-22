@@ -259,7 +259,7 @@ UiStrings.AiTools_Frames,"Khung hình, tag và cel liên kết","Frames, tags an
 UiStrings.AiTools_Frames_Tip,"Thêm, xóa và đặt thời lượng khung hình, thêm tag hoạt ảnh và liên kết cel.","Add, delete and time frames, add animation tags and link cels."
 UiStrings.AiTools_Generate,"Tạo ảnh (bằng Codex của bạn, dùng hạn mức Codex của bạn)","Image generation (with your Codex, uses your Codex quota)"
 UiStrings.AiTools_Generate_Tip,Tạo ảnh bằng tài khoản Codex của chính bạn và chuyển thành pixel art. Dùng hạn mức Codex của bạn.,Generate a picture with your own Codex login and convert it to pixel art. Uses your Codex quota.
-UiStrings.AiTools_StoreAssets,ค้นหาแอสเซทบนเว็บไซต์,Find assets on the website
+UiStrings.AiTools_StoreAssets,Tìm tài nguyên trên trang web,Find assets on the website
 UiStrings.AiTools_StoreAssets_Tip,"Nếu hiệu ứng hoặc cọ trên trang web hợp với hình, AI sẽ tìm và hỏi có tải về không. Nếu đồng ý, AI vẽ bằng nó và sau đó bạn có thể thích (tính một lượt tải và một lượt xem).","When an effect or brush on the website fits the drawing, the AI finds it and asks whether to download it. If you do, it draws with it, and afterwards you can like it (downloading counts a download and a view)."
 UiStrings.AiStore_OfferTitle,"Trang web có {kind} ""{name}"" hợp với hình này. Tải về và dùng nhé?","The website has a {kind}, ""{name}"", that fits this drawing. Download it and use it?"
 UiStrings.AiStore_KindEffect,hiệu ứng,effect

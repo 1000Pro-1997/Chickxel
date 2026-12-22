@@ -2,6 +2,39 @@
 
 Esta é uma tradução do CHANGELOG.md (original em inglês) com os mesmos títulos de versão.
 
+## v1.14.171 (2026-12-22)
+
+### Afinar início e fim pode ser desligado
+- O grupo Dinâmica da ferramenta Pincel tem a caixa **Afinar início e fim**. Desligada, a espessura segue só a pressão e a velocidade, então soltar apertando forte deixa o fim grosso.
+- Ligar de novo restaura os últimos comprimentos de afinamento.
+
+### Assets recebidos não podem ser exportados sem mudanças
+- Efeitos, gradientes, conjuntos de carimbos e pincéis recebidos do site ou de um arquivo de pacote não podem ser exportados sem alterações, nem cópias apenas renomeadas. Depois de alterar, você pode exportá-los como seus.
+- Ao exportar vários, os recebidos sem mudanças ficam de fora e é informado quantos.
+
+### O chat de IA encontra e usa efeitos e pincéis do site
+- Com **Buscar assets no site** ligado (ferramentas disponíveis das configurações de desenho com IA, ligado por padrão), a IA procura um efeito ou pincel do site que combine com o pedido e mostra um cartão acima do campo de texto: prévia, por que combina, **Baixar** / **Não, obrigado** e **Ver no site**.
+- Se você baixar, a IA desenha com ele (adiciona o efeito ou pinta traços com o pincel). Esses downloads também contam como downloads e visualizações do asset.
+- Ao terminar, aparece o cartão **Gostou do asset?**; **Curtir** curte o asset no site (precisa entrar).
+- A IA agora também pinta com seus pincéis (o mesmo motor da ferramenta Pincel).
+
+### Formas, faixas, blocos e gradientes sujos na ferramenta Gradiente
+- A ferramenta Gradiente tem novos grupos: **Forma** (linear, refletido, radial, losango, quadrado, ângulo; repetir, repetir espelhado, inverter cores), **Faixas e blocos** (degraus de cor nítidos; uma cor por bloco quadrado), **Sujo** (força, tamanho da mancha, estilo grão/nuvem/arranhão, semente com botão de novo padrão) e **Onde pintar**.
+- **Onde pintar** permite pintar só dentro do retângulo arrastado, manter áreas transparentes (pintar só sobre o desenho e manter sua opacidade) e misturar sobre o desenho em vez de substituí-lo.
+- **Desligar todos os efeitos** volta a um gradiente linear simples.
+
+### Formas de pincel personalizadas
+- O grupo Pincel do Lápis (usado também pelo lápis gradiente, clarear/escurecer, pontilhado, pincel de substituir cor e contornos de formas; não pela Borracha) e o grupo Ponta da ferramenta Pincel têm uma quarta forma, **Personalizado**: escolha uma forma de imagem abaixo e o pincel carimba essa forma no tamanho do pincel. **Usar transparência** decide se as partes semitransparentes pintam mais claro ou por completo.
+- **Criar forma** transforma a seleção, a célula atual ou um arquivo PNG em uma forma sua (até 64 px por lado); publique em **Gerenciar formas…** (Gerenciador de recursos › Pincéis) como qualquer asset.
+- O site tem uma nova aba de formas de pincel com 12 formas oficiais. Um pincel que usa uma forma personalizada leva a forma junto ao ser compartilhado.
+- Vêm 12 formas padrão: estrela, coração, folha, tufo de grama, respingo, nuvem fofa, brilho, cerdas, grão de giz, anel, gota de chuva e floco de neve. A prévia mostra a forma ao lado de traços contínuos horizontal, ondulado e vertical feitos com ela.
+
+### Criador IA: formas de pincel
+- A aba **Criador de Efeitos** agora é **Criador IA**, com as páginas **Efeitos** e **Formas de pincel**.
+- Em **Formas de pincel**, desenhe uma forma pixel a pixel (botão esquerdo pinta, direito apaga, Opacidade para pixels semitransparentes, até 64 px por lado). Comece pela célula do desenho aberto ou escolha uma forma recebida ou salva para editar.
+- Peça ao painel de IA algo como "uma pequena folha de bordo" e a IA desenha a forma e a ajusta olhando um traço de exemplo. Desfazer traz a forma anterior.
+- **Salvar** a coloca na lista de formas personalizadas do Lápis e do Pincel; **Usar no Lápis** aplica na hora e **Publicar…** envia ao site.
+
 ## v1.14.170 (2026-12-22)
 
 ### Ferramenta Pincel com pincéis personalizados

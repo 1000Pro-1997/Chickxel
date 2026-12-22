@@ -2,6 +2,39 @@
 
 Esta es una traducción de CHANGELOG.md (original en inglés) con los mismos encabezados de versión.
 
+## v1.14.171 (2026-12-22)
+
+### Se puede desactivar afinar inicio y final
+- El grupo Dinámica de la herramienta Pincel tiene la casilla **Afinar inicio y final**. Desactivada, el grosor solo sigue la presión y la velocidad, así que al levantar apretando fuerte el final queda grueso.
+- Al activarla de nuevo vuelven las últimas longitudes de afinado.
+
+### Los recursos recibidos no se pueden exportar sin cambios
+- Los efectos, degradados, sets de sellos y pinceles recibidos del sitio web o de un archivo de paquete no se pueden exportar si no los cambiaste, ni tampoco las copias solo renombradas. Una vez cambiados, puedes exportarlos como tuyos.
+- Al exportar varios, se omiten los recibidos sin cambios y se indica cuántos.
+
+### El chat de IA busca y usa efectos y pinceles del sitio web
+- Con **Buscar recursos en el sitio web** activado (herramientas disponibles de la configuración de dibujo con IA, activado por defecto), la IA busca un efecto o pincel del sitio que encaje con lo que pediste y muestra una tarjeta sobre el campo de texto: vista previa, por qué encaja, **Descargar** / **No, gracias** y **Ver en el sitio web**.
+- Si lo descargas, la IA dibuja con él (añade el efecto o pinta trazos con el pincel). Estas descargas también cuentan como descargas y vistas del recurso.
+- Al terminar aparece la tarjeta **¿Te gustó el recurso?**; **Me gusta** le da me gusta en el sitio (requiere iniciar sesión).
+- La IA ahora también puede pintar con tus pinceles (el mismo motor que la herramienta Pincel).
+
+### Formas, bandas, bloques y degradados sucios en la herramienta Degradado
+- La herramienta Degradado tiene grupos nuevos: **Forma** (lineal, reflejado, radial, diamante, cuadrado, ángulo; repetir, repetir en espejo, invertir colores), **Bandas y bloques** (pasos de color nítidos; un color por bloque cuadrado), **Sucio** (fuerza, tamaño de mancha, estilo grano/nube/rayado, semilla con botón de nuevo patrón) y **Dónde pintar**.
+- **Dónde pintar** permite pintar solo dentro del rectángulo arrastrado, conservar las zonas transparentes (pintar solo sobre el dibujo y mantener su opacidad) y mezclar sobre el dibujo en vez de reemplazarlo.
+- **Quitar todos los efectos** vuelve a un degradado lineal simple.
+
+### Formas de pincel personalizadas
+- El grupo Pincel del Lápiz (también usado por el lápiz degradado, sobreexponer/subexponer, tramado, pincel de reemplazar color y contornos de formas; no por el Borrador) y el grupo Punta de la herramienta Pincel tienen una cuarta forma, **Personalizado**: elige una forma de imagen debajo y el pincel estampa esa forma al tamaño del pincel. **Usar transparencia** decide si las partes semitransparentes pintan más claro o por completo.
+- **Crear forma** convierte la selección, la celda actual o un archivo PNG en tu propia forma (hasta 64 px por lado); publícala desde **Gestionar formas…** (Gestor de recursos › Pinceles) como cualquier recurso.
+- El sitio web tiene una nueva pestaña de formas de pincel con 12 formas oficiales. Un pincel que usa una forma personalizada la lleva consigo al compartirse.
+- Vienen 12 formas predeterminadas: estrella, corazón, hoja, mata de hierba, salpicadura, nube suave, destello, cerdas, grano de tiza, anillo, gota de lluvia y copo de nieve. La vista previa muestra la forma junto a trazos continuos horizontal, ondulado y vertical hechos con ella.
+
+### Creador IA: formas de pincel
+- La pestaña **Creador de efectos** ahora es **Creador IA**, con las páginas **Efectos** y **Formas de pincel**.
+- En **Formas de pincel**, dibuja una forma píxel a píxel (botón izquierdo pinta, derecho borra, Opacidad para píxeles semitransparentes, hasta 64 px por lado). Empieza desde la celda del dibujo abierto o elige una forma recibida o guardada para editarla.
+- Pide al panel de IA algo como «una hoja de arce pequeña» y la IA dibuja la forma y la ajusta mirando un trazo de muestra. Deshacer recupera la forma anterior.
+- **Guardar** la añade a la lista de formas personalizadas del Lápiz y el Pincel; **Usar en el Lápiz** la aplica al momento y **Publicar…** la sube al sitio web.
+
 ## v1.14.170 (2026-12-22)
 
 ### Herramienta Pincel con pinceles personalizados
