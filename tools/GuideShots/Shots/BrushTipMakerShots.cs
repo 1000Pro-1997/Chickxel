@@ -6,6 +6,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.VisualTree;
 using Chickxel.App;
+using Chickxel.App.Localization;
 using Chickxel.App.Ai;
 using Chickxel.Core.Model;
 using static GuideShots.ScreenDemo;
@@ -14,7 +15,7 @@ using static GuideShots.ScreenTimelineShots;
 namespace GuideShots;
 
 /// <summary>
-/// AI 기능 제작의 붓 모양 쪽(따로 뜬 효과 만들기 창 안): 1 = 쪽 전체(①~⑧), 2 = 붓 모양 AI 칸(⑨ 대화·입력 ⑩ 첨부 단추 ⑪ AI가 그린 모양).
+/// 기능 제작의 붓 모양 쪽(따로 뜬 효과 만들기 창 안): 1 = 쪽 전체(①~⑧), 2 = 붓 모양 AI 칸(⑨ 대화·입력 ⑩ 첨부 단추 ⑪ AI가 그린 모양).
 /// 형식이 internal이라 붓 모양 칸(<c>BrushTipMakerView</c>)과 AI 칸(<c>ToolAiPanel</c>)은 리플렉션으로 다룬다.
 /// </summary>
 internal static class BrushTipMakerShots
@@ -83,11 +84,12 @@ internal static class BrushTipMakerShots
         var listButtons = ((DockPanel)list.Parent!).Children[0];
         var canvas = ShotKit.Get<Control>(tip, "_canvas");
         var tools = (Control)ShotKit.Get<Control>(tip, "_size").Parent!;
-        // 쪽 탭 줄은 창 너비만큼 넓다 — 테두리는 탭 두 개까지만
+        // 쪽 탭 줄은 창 너비만큼 넓다 — 테두리는 마지막 탭(그라데이션)까지만
         var pagesRow = InWindow(maker, pages);
+        double tabsEnd = InWindow(maker, ShotKit.FindText(pages, UiStrings.AiMaker_Gradients)).Right + 16;
         k.Save(maker, marks:
         [
-            pagesRow.WithWidth(225),
+            pagesRow.WithWidth(tabsEnd - pagesRow.X),
             Group(list),
             listButtons,
             canvas,

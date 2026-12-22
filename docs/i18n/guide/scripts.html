@@ -19,6 +19,9 @@
 <tr><td><a href="#screen-effect-maker-check">{{screen-effect-maker-check.1}}</a></td><td>{{scripts.p-effect-maker-check}}</td></tr>
 <tr><td><a href="#screen-effect-maker-ai">{{screen-effect-maker-ai.1}}</a></td><td>{{scripts.p-effect-maker-ai}}</td></tr>
 <tr><td><a href="#screen-brush-tip-maker">{{screen-brush-tip-maker.1}}</a></td><td>{{scripts.p-brush-tip-maker}}</td></tr>
+<tr><td><a href="#screen-brush-maker">{{screen-brush-maker.1}}</a></td><td>{{scripts.p-brush-maker}}</td></tr>
+<tr><td><a href="#screen-shape-set-maker">{{screen-shape-set-maker.1}}</a></td><td>{{scripts.p-shape-set-maker}}</td></tr>
+<tr><td><a href="#screen-gradient-maker">{{screen-gradient-maker.1}}</a></td><td>{{scripts.p-gradient-maker}}</td></tr>
 </tbody>
 </table></div>
 
@@ -375,6 +378,7 @@
 <ul>
 <li>{{screen-effect-maker.autosave}}</li>
 <li>{{screen-effect-maker.ctrls}}</li>
+<li>{{screen-effect-maker.nudge}}</li>
 <li>{{screen-effect-maker.errors}}</li>
 <li>{{screen-effect-maker.newsave}}</li>
 <li>{{screen-effect-maker.undo}}</li>
@@ -580,13 +584,13 @@
 <h4>{{screen-brush-tip-maker.layout}}</h4>
 <figure class="shot"><img src="{{root}}assets/guide/screen-brush-tip-maker.png" alt="{{screen-brush-tip-maker.alt}}" width="1240" height="812" loading="lazy"><figcaption>{{screen-brush-tip-maker.cap}}</figcaption></figure>
 <ul class="marks">
-<li>{{screen-brush-tip-maker.m1}}</li>
+<li>{{screen-brush-tip-maker.m1}} {{screen-brush-tip-maker.m1-more}}</li>
 <li>{{screen-brush-tip-maker.m2}}</li>
 <li>{{screen-brush-tip-maker.m3}}</li>
 <li>{{screen-brush-tip-maker.m4}}</li>
-<li>{{screen-brush-tip-maker.m5}}</li>
-<li>{{screen-brush-tip-maker.m6}}</li>
-<li>{{screen-brush-tip-maker.m7}}</li>
+<li>{{screen-brush-tip-maker.m5}} {{screen-brush-tip-maker.m5-presets}}</li>
+<li>{{screen-brush-tip-maker.m6}} {{screen-brush-tip-maker.m6-size}}</li>
+<li>{{screen-brush-tip-maker.m7}} {{screen-brush-tip-maker.m7-nudge}}</li>
 <li>{{screen-brush-tip-maker.m8}}</li>
 </ul>
 <h4>{{screen-brush-tip-maker.ai}}</h4>
@@ -598,4 +602,66 @@
 <li>{{screen-brush-tip-maker.m11}}</li>
 </ul>
 <p>{{screen-brush-tip-maker.ai-limits}}</p>
+
+<h3 id="screen-brush-maker">{{screen-brush-maker.1}}</h3>
+<p>{{screen-brush-maker.lead}}</p>
+<h4>{{screen-brush-tip-maker.layout}}</h4>
+<figure class="shot"><img src="{{root}}assets/guide/screen-brush-maker.png" alt="{{screen-brush-maker.alt}}" width="1240" height="812" loading="lazy"><figcaption>{{screen-brush-maker.cap}}</figcaption></figure>
+<ul class="marks">
+<li>{{screen-brush-maker.m1}}</li>
+<li>{{screen-brush-maker.m2}}</li>
+<li>{{screen-brush-maker.m3}}</li>
+<li>{{screen-brush-maker.m4}}</li>
+<li>{{screen-brush-maker.m5}}</li>
+<li>{{screen-brush-maker.m6}}</li>
+</ul>
+<p>{{screen-brush-maker.nudge}}</p>
+
+<h3 id="screen-shape-set-maker">{{screen-shape-set-maker.1}}</h3>
+<p>{{screen-shape-set-maker.lead}}</p>
+<h4>{{screen-brush-tip-maker.layout}}</h4>
+<figure class="shot"><img src="{{root}}assets/guide/screen-shape-set-maker.png" alt="{{screen-shape-set-maker.alt}}" width="1240" height="812" loading="lazy"><figcaption>{{screen-shape-set-maker.cap}}</figcaption></figure>
+<ul class="marks">
+<li>{{screen-shape-set-maker.m1}}</li>
+<li>{{screen-shape-set-maker.m2}}</li>
+<li>{{screen-shape-set-maker.m3}}</li>
+<li>{{screen-shape-set-maker.m4}}</li>
+<li>{{screen-shape-set-maker.m5}}</li>
+<li>{{screen-shape-set-maker.m6}}</li>
+</ul>
+<h4>{{screen-shape-set-maker.h-buttons}}</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>{{screen-shape-set-maker.th-button}}</th><th>{{screen-shape-set-maker.th-does}}</th></tr></thead>
+<tbody>
+<tr><td>{{UiStrings.ShapeMaker_NewSet}}</td><td>{{screen-shape-set-maker.b-new}}</td></tr>
+<tr><td>{{UiStrings.ShapeMaker_FromCanvas}}</td><td>{{screen-shape-set-maker.b-canvas}}</td></tr>
+<tr><td>{{UiStrings.ShapeMaker_Import}}</td><td>{{screen-shape-set-maker.b-import}}</td></tr>
+<tr><td>{{UiStrings.ShapeMaker_Manage}}</td><td>{{screen-shape-set-maker.b-manage}}</td></tr>
+<tr><td>{{UiStrings.ShapeMaker_AddShape}}</td><td>{{screen-shape-set-maker.b-add}}</td></tr>
+<tr><td>{{UiStrings.ShapeMaker_DeleteShape}}</td><td>{{screen-shape-set-maker.b-delete}}</td></tr>
+<tr><td>{{UiStrings.ShapeMaker_MoveEarlier}} · {{UiStrings.ShapeMaker_MoveLater}}</td><td>{{screen-shape-set-maker.b-move}}</td></tr>
+<tr><td>{{UiStrings.ShapeMaker_EditOnCanvas}}</td><td>{{screen-shape-set-maker.b-edit}}</td></tr>
+<tr><td>{{UiStrings.ShapeMaker_CopyToMine}}</td><td>{{screen-shape-set-maker.b-copy}}</td></tr>
+<tr><td>{{UiStrings.ShapeMaker_Save}}</td><td>{{screen-shape-set-maker.b-save}}</td></tr>
+<tr><td>{{UiStrings.ShapeMaker_UseInTool}}</td><td>{{screen-shape-set-maker.b-use}}</td></tr>
+<tr><td>{{UiStrings.ShapeMaker_Publish}}</td><td>{{screen-shape-set-maker.b-publish}}</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="screen-gradient-maker">{{screen-gradient-maker.1}}</h3>
+<p>{{screen-gradient-maker.lead}}</p>
+<h4>{{screen-brush-tip-maker.layout}}</h4>
+<figure class="shot"><img src="{{root}}assets/guide/screen-gradient-maker.png" alt="{{screen-gradient-maker.alt}}" width="1240" height="812" loading="lazy"><figcaption>{{screen-gradient-maker.cap}}</figcaption></figure>
+<ul class="marks">
+<li>{{screen-gradient-maker.m1}}</li>
+<li>{{screen-gradient-maker.m2}}</li>
+<li>{{screen-gradient-maker.m3}}</li>
+<li>{{screen-gradient-maker.m4}}</li>
+<li>{{screen-gradient-maker.m5}}</li>
+</ul>
+<h4>{{screen-gradient-maker.h-switch}}</h4>
+<ul>
+<li>{{screen-gradient-maker.received}}</li>
+<li>{{screen-gradient-maker.ask}}</li>
+</ul>
 </section>
