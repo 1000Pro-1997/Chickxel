@@ -222,7 +222,7 @@ internal sealed class ToolAiPanel : Border
         }, mcp, settings, openChat, close);
 
     /// <summary>
-    /// AI 기능 제작의 붓 모양 AI 칸: 사용자가 부탁한 브러시 모양을 AI가 칸마다 불투명도로 그려 넣고(<c>set_brush_tip_maker</c>) 견본 획을 보며 고친다
+    /// 기능 제작의 붓 모양 AI 칸: 사용자가 부탁한 브러시 모양을 AI가 칸마다 불투명도로 그려 넣고(<c>set_brush_tip_maker</c>) 견본 획을 보며 고친다
     /// (시스템 프롬프트 <see cref="AiCli.TipMakerSystemPrompt"/>). 범위 <see cref="McpScope.TipMaker"/>: 열린 그림은 보기만 하고 그리는 모양만 바꾼다.
     /// </summary>
     /// <param name="canvasImage">열린 문서의 지금 프레임 합성(없으면 null) — "캔버스 첨부".</param>

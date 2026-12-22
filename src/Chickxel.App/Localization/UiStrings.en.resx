@@ -3794,7 +3794,7 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="EffectMaker_ExpandTip" xml:space="preserve"><value>Make the Effect Maker large again</value></data>
   <data name="Workspace_Draw" xml:space="preserve"><value>Draw</value></data>
   <data name="Workspace_DrawTip" xml:space="preserve"><value>Back to the main drawing workspace</value></data>
-  <data name="Workspace_EffectMakerTip" xml:space="preserve"><value>Switch to the AI Maker workspace: make script effects and brush shapes yourself or with AI (brings it in if it is open as a separate window)</value></data>
+  <data name="Workspace_EffectMakerTip" xml:space="preserve"><value>Switch to the Maker workspace: make and upload script effects, brush shapes, brushes, shape pen sets and gradients yourself or with AI (brings it in if it is open as a separate window)</value></data>
   <data name="Workspace_PixelModel" xml:space="preserve"><value>Pixel to 3D</value></data>
   <data name="Workspace_PixelModelTip" xml:space="preserve"><value>Switch to the Pixel to 3D workspace (opens it with the current document's picture if it is closed)</value></data>
   <data name="Workspace_ModelImport" xml:space="preserve"><value>3D model</value></data>
@@ -5928,7 +5928,7 @@ A canvas you leave empty (auto), or an empty row, follows another side face draw
   <data name="BrushTip_Make" xml:space="preserve"><value>Make a shape</value></data>
   <data name="BrushTip_MakeTip" xml:space="preserve"><value>Make your own brush shape from the selection, the current cel or a PNG file (transparency included, up to 64 px a side). Publish it online from Manage shapes.</value></data>
   <data name="BrushTip_Manage" xml:space="preserve"><value>Manage shapes…</value></data>
-  <data name="Workspace_AiMaker" xml:space="preserve"><value>AI Maker</value></data>
+  <data name="Workspace_AiMaker" xml:space="preserve"><value>Maker</value></data>
   <data name="AiMaker_Effects" xml:space="preserve"><value>Effects</value></data>
   <data name="AiMaker_EffectsTip" xml:space="preserve"><value>Write and edit script effects (the AI panel can write them for you).</value></data>
   <data name="AiMaker_BrushTips" xml:space="preserve"><value>Brush shapes</value></data>
@@ -5961,20 +5961,49 @@ A canvas you leave empty (auto), or an empty row, follows another side face draw
   <data name="TipMaker_ReceivedNote" xml:space="preserve"><value>This is a received shape. Saving after edits creates a new shape of your own.</value></data>
   <data name="TipMaker_Saved" xml:space="preserve"><value>Saved '{name}' as your brush shape.</value></data>
   <data name="TipMaker_UsedOnPencil" xml:space="preserve"><value>The Pencil's brush now uses this shape.</value></data>
+  <data name="TipMaker_ActualSizeOf" xml:space="preserve"><value>Actual size · {width}×{height}</value></data>
+  <data name="Maker_PublishNudgeTip" xml:space="preserve"><value>You saved something new. Press Upload to share it on the homepage store.</value></data>
+  <data name="AiMaker_Brushes" xml:space="preserve"><value>Brushes</value></data>
+  <data name="AiMaker_BrushesTip" xml:space="preserve"><value>Pick and edit Brush tool brushes (stamp, dynamics, jitter, color) and try them on the test pad.</value></data>
+  <data name="AiMaker_ShapeSets" xml:space="preserve"><value>Shape pen</value></data>
+  <data name="AiMaker_ShapeSetsTip" xml:space="preserve"><value>Add and edit the shapes of a shape pen set and preview them scattered.</value></data>
+  <data name="AiMaker_Gradients" xml:space="preserve"><value>Gradients</value></data>
+  <data name="AiMaker_GradientsTip" xml:space="preserve"><value>Make, edit, save and upload gradient presets.</value></data>
+  <data name="Brush_Make" xml:space="preserve"><value>Make brush…</value></data>
+  <data name="Brush_MakeTip" xml:space="preserve"><value>Opens the Brushes page of the Maker tab: brush list, settings, test pad and upload on one screen.</value></data>
+  <data name="BrushTip_OpenMaker" xml:space="preserve"><value>Make brush shape…</value></data>
+  <data name="BrushTip_OpenMakerTip" xml:space="preserve"><value>Opens the Brush Shapes page of the Maker tab: draw a shape pixel by pixel with opacity, or ask the AI.</value></data>
+  <data name="BrushMaker_ListTitle" xml:space="preserve"><value>Brushes</value></data>
+  <data name="BrushMaker_New" xml:space="preserve"><value>New brush</value></data>
+  <data name="BrushMaker_Duplicate" xml:space="preserve"><value>Duplicate</value></data>
+  <data name="BrushMaker_DuplicateTip" xml:space="preserve"><value>Duplicates the selected brush as "name copy" into your brushes (received brushes too).</value></data>
+  <data name="BrushMaker_Import" xml:space="preserve"><value>Import…</value></data>
+  <data name="BrushMaker_ImportTip" xml:space="preserve"><value>Import brush files as your brushes</value></data>
+  <data name="BrushMaker_PadTitle" xml:space="preserve"><value>Test pad</value></data>
+  <data name="BrushMaker_PadInfo" xml:space="preserve"><value>Drag to try the selected brush (nothing is added to your picture). Left button = primary color, right button = primary and secondary swapped. With a pen, pressure is used, and fast strokes pass speed to the brush.</value></data>
+  <data name="BrushMaker_SettingsTitle" xml:space="preserve"><value>Brush settings</value></data>
+  <data name="BrushMaker_ShareTitle" xml:space="preserve"><value>Name, file and upload</value></data>
+  <data name="BrushMaker_ReadOnlyNote" xml:space="preserve"><value>Received brushes can't be edited. Copy it to your brushes to edit it.</value></data>
+  <data name="BrushMaker_CopyToMine" xml:space="preserve"><value>Copy to my brushes</value></data>
+  <data name="BrushMaker_CopyToMineTip" xml:space="preserve"><value>Copies the received brush into your editable brushes (the original stays as is).</value></data>
+  <data name="BrushMaker_Rename" xml:space="preserve"><value>Rename…</value></data>
+  <data name="BrushMaker_Export" xml:space="preserve"><value>Export…</value></data>
+  <data name="BrushMaker_Exported" xml:space="preserve"><value>Exported to {path}.</value></data>
+  <data name="BrushMaker_Made" xml:space="preserve"><value>Made the brush '{name}'. Edits are saved automatically.</value></data>
   <data name="TipMakerAi_Title" xml:space="preserve"><value>Brush Shape AI</value></data>
   <data name="TipMakerAi_ButtonTip" xml:space="preserve"><value>Opens or closes the AI panel on the right. Describe the brush shape you want and the AI draws it pixel by pixel and refines it while looking at a sample stroke (same Claude Code or Codex login as the AI chat).</value></data>
   <data name="TipMakerAi_Intro" xml:space="preserve"><value>Describe the brush shape you want (for example: a small maple leaf, rough chalk grain, a snowflake). The AI sets each pixel's opacity in the drawing grid and refines it while looking at a sample stroke. You can attach images (file, paste, the open drawing, the current shape). Undo brings back the previous shape; saving, using it on the Pencil and publishing are done with the buttons.</value></data>
   <data name="TipMakerAi_Watermark" xml:space="preserve"><value>For example: a small maple leaf (Enter to send, Shift+Enter for a new line)</value></data>
   <data name="TipMakerAi_AttachTipTip" xml:space="preserve"><value>Attach the brush shape being drawn.</value></data>
   <data name="TipMakerAi_NoTip" xml:space="preserve"><value>There is no shape to attach. Paint some pixels first.</value></data>
-  <data name="Ai_TipMaker_Closed" xml:space="preserve"><value>The Brush Shape page isn't open. Ask the user to open the AI Maker tab.</value></data>
+  <data name="Ai_TipMaker_Closed" xml:space="preserve"><value>The Brush Shape page isn't open. Ask the user to open the Maker tab.</value></data>
   <data name="Ai_TipMaker_Empty" xml:space="preserve"><value>The shape is empty. At least one pixel must be non-transparent.</value></data>
   <data name="Ai_TipMaker_TooBig" xml:space="preserve"><value>The shape is too big: {width}×{height} (at most {max} per side).</value></data>
   <data name="Ai_TipMaker_BadChar" xml:space="preserve"><value>Row {row}, column {column}: '{character}' is not allowed (use '.' or a hex digit 1-f).</value></data>
   <data name="Ai_TipMaker_Set" xml:space="preserve"><value>Set the shape to {width}×{height} (the user can undo; the user saves it).</value></data>
   <data name="Ai_TipMaker_Picture" xml:space="preserve"><value>Picture: left = the shape (white on black), right = a sample stroke drawn with it. {zoom}</value></data>
   <data name="Ai_Scope_TipMakerOnly" xml:space="preserve"><value>{tool}: not available in the Brush Shape AI. It can only look at the open drawing and change the brush shape being made.</value></data>
-  <data name="Ai_Scope_TipMakerTool" xml:space="preserve"><value>{tool}: only available in the Brush Shape AI panel of the AI Maker tab.</value></data>
+  <data name="Ai_Scope_TipMakerTool" xml:space="preserve"><value>{tool}: only available in the Brush Shape AI panel of the Maker tab.</value></data>
   <data name="BrushTip_ManageTip" xml:space="preserve"><value>Asset Manager › Brushes: get more shapes from the website and publish yours</value></data>
   <data name="BrushTip_Empty" xml:space="preserve"><value>No shapes yet. Make one, or get shapes from the website in Manage shapes.</value></data>
   <data name="BrushTip_InBrush" xml:space="preserve"><value>This brush's shape</value></data>
@@ -6093,4 +6122,82 @@ A canvas you leave empty (auto), or an empty row, follows another side face draw
   <data name="Assets_ImportBrushFileType" xml:space="preserve"><value>Asset packages, brushes</value></data>
   <data name="Brush_Duplicate" xml:space="preserve"><value>Duplicate</value></data>
   <data name="Brush_Export" xml:space="preserve"><value>Export to file…</value></data>
+  <data name="GradientMaker_ListTitle" xml:space="preserve"><value>Gradients</value></data>
+  <data name="GradientMaker_New" xml:space="preserve"><value>New gradient</value></data>
+  <data name="GradientMaker_NewTip" xml:space="preserve"><value>Starts a new black-to-white gradient.</value></data>
+  <data name="GradientMaker_Duplicate" xml:space="preserve"><value>Duplicate</value></data>
+  <data name="GradientMaker_DuplicateTip" xml:space="preserve"><value>Turns the current gradient into a copy. Saving it makes a new gradient of yours.</value></data>
+  <data name="GradientMaker_Manage" xml:space="preserve"><value>Manage gradients…</value></data>
+  <data name="GradientMaker_ManageTip" xml:space="preserve"><value>Shows gradients in the Asset Manager (favorites, rename, delete, export).</value></data>
+  <data name="GradientMaker_EditTitle" xml:space="preserve"><value>Edit</value></data>
+  <data name="GradientMaker_EditInfo" xml:space="preserve"><value>Boxes below the bar are color stops; boxes above are opacity stops. Click an empty spot to add a stop, drag to move it, press Delete to remove it. Interpolation, color space and dithering also apply to the Gradient tool; shape, direction, cycles, angle and speed only apply when a layer effect uses this gradient.</value></data>
+  <data name="GradientMaker_PreviewTitle" xml:space="preserve"><value>Preview</value></data>
+  <data name="GradientMaker_PixelSample" xml:space="preserve"><value>Pixel sample (64×32, 4×)</value></data>
+  <data name="GradientMaker_PreviewInfo" xml:space="preserve"><value>The strip shows the whole gradient; the samples below show it painted with the Gradient tool onto a small picture (interpolation and dithering included). The right sample follows the shape set in Edit (radial for linear or uniform).</value></data>
+  <data name="GradientMaker_SaveTitle" xml:space="preserve"><value>Save</value></data>
+  <data name="GradientMaker_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="GradientMaker_NameWatermark" xml:space="preserve"><value>Gradient name</value></data>
+  <data name="GradientMaker_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="GradientMaker_SaveTip" xml:space="preserve"><value>Saves as your gradient. It appears in the gradient preset menu and the Asset Manager.</value></data>
+  <data name="GradientMaker_UseTool" xml:space="preserve"><value>Use in Gradient tool</value></data>
+  <data name="GradientMaker_UseToolTip" xml:space="preserve"><value>Puts the current colors, opacity, interpolation, color space and dithering into the Gradient tool settings (no need to save).</value></data>
+  <data name="GradientMaker_Publish" xml:space="preserve"><value>Publish…</value></data>
+  <data name="GradientMaker_PublishTip" xml:space="preserve"><value>Saves, then publishes to the website asset store.</value></data>
+  <data name="GradientMaker_NewName" xml:space="preserve"><value>Gradient {number}</value></data>
+  <data name="GradientMaker_CopyName" xml:space="preserve"><value>{name} copy</value></data>
+  <data name="GradientMaker_ReceivedNote" xml:space="preserve"><value>This is a received gradient. Saving your edits keeps the original and creates a new gradient of yours.</value></data>
+  <data name="GradientMaker_Duplicated" xml:space="preserve"><value>Made a copy. Save to keep it as a new gradient.</value></data>
+  <data name="GradientMaker_Saved" xml:space="preserve"><value>Saved '{name}' as your gradient.</value></data>
+  <data name="GradientMaker_UsedOnTool" xml:space="preserve"><value>Put this gradient into the Gradient tool.</value></data>
+  <data name="GradientMaker_SaveChangesTitle" xml:space="preserve"><value>Save changes</value></data>
+  <data name="GradientMaker_SaveChangesQuestion" xml:space="preserve"><value>'{name}' has unsaved changes. Save them?</value></data>
+  <data name="ShapeMaker_ListTitle" xml:space="preserve"><value>Shape pen sets</value></data>
+  <data name="ShapeMaker_NewSet" xml:space="preserve"><value>New set</value></data>
+  <data name="ShapeMaker_NewSetTip" xml:space="preserve"><value>Asks for a name and creates an empty set of your own. Add shapes with 'Add shape'.</value></data>
+  <data name="ShapeMaker_FromCanvas" xml:space="preserve"><value>New set from canvas…</value></data>
+  <data name="ShapeMaker_FromCanvasTip" xml:space="preserve"><value>Creates a new set of your own from the current document: each frame's visible layers merged become one shape (transparent edges are trimmed, empty frames are skipped).</value></data>
+  <data name="ShapeMaker_Import" xml:space="preserve"><value>Import set file…</value></data>
+  <data name="ShapeMaker_ImportTip" xml:space="preserve"><value>Pick set files (.chickxel-shapes) or PNGs and import each file as a new set of your own (one PNG = one shape).</value></data>
+  <data name="ShapeMaker_ImportTitle" xml:space="preserve"><value>Shape pen sets to import</value></data>
+  <data name="ShapeMaker_ImportFileType" xml:space="preserve"><value>Set files and PNG</value></data>
+  <data name="ShapeMaker_Manage" xml:space="preserve"><value>Manage sets…</value></data>
+  <data name="ShapeMaker_ManageTip" xml:space="preserve"><value>Opens Installed › Shape pen in the Asset Manager with the selected set (rename, export, delete).</value></data>
+  <data name="ShapeMaker_ShapesTitle" xml:space="preserve"><value>Shapes in the set</value></data>
+  <data name="ShapeMaker_AddShape" xml:space="preserve"><value>Add shape</value></data>
+  <data name="ShapeMaker_AddShapeTip" xml:space="preserve"><value>Adds the selection, the current cel, or PNG files to the end of the set as shapes (transparent edges are trimmed, up to 256 px per side).</value></data>
+  <data name="ShapeMaker_AddFromSelection" xml:space="preserve"><value>From selection</value></data>
+  <data name="ShapeMaker_AddFromCel" xml:space="preserve"><value>From current cel</value></data>
+  <data name="ShapeMaker_AddFromPng" xml:space="preserve"><value>From PNG files…</value></data>
+  <data name="ShapeMaker_DeleteShape" xml:space="preserve"><value>Delete</value></data>
+  <data name="ShapeMaker_DeleteShapeTip" xml:space="preserve"><value>Removes the selected shape from the set.</value></data>
+  <data name="ShapeMaker_MoveEarlier" xml:space="preserve"><value>Earlier</value></data>
+  <data name="ShapeMaker_MoveEarlierTip" xml:space="preserve"><value>Moves the selected shape one place earlier in the set (the order used when stamping in sequence).</value></data>
+  <data name="ShapeMaker_MoveLater" xml:space="preserve"><value>Later</value></data>
+  <data name="ShapeMaker_MoveLaterTip" xml:space="preserve"><value>Moves the selected shape one place later in the set (the order used when stamping in sequence).</value></data>
+  <data name="ShapeMaker_EditOnCanvas" xml:space="preserve"><value>Edit on canvas</value></data>
+  <data name="ShapeMaker_EditOnCanvasTip" xml:space="preserve"><value>Opens the set as a new document tab (one frame per shape). After editing, press 'Save to set' in the bar under the tab to write it back. A received set is copied to your sets first.</value></data>
+  <data name="ShapeMaker_CopyToMine" xml:space="preserve"><value>Copy to my sets</value></data>
+  <data name="ShapeMaker_CopyToMineTip" xml:space="preserve"><value>Keeps the received original and makes an editable copy among your sets.</value></data>
+  <data name="ShapeMaker_ReadOnlyNote" xml:space="preserve"><value>This is a received set (read-only). Press 'Copy to my sets' to edit it.</value></data>
+  <data name="ShapeMaker_ShapesInfo" xml:space="preserve"><value>Click a tile to select that shape. Each shape's opacity shows over the checkerboard, and the shape pen stamps it with that same opacity. Adding, deleting, or moving shapes saves right away.</value></data>
+  <data name="ShapeMaker_NoSet" xml:space="preserve"><value>No sets yet — create one with 'New set' or 'New set from canvas…'.</value></data>
+  <data name="ShapeMaker_EmptySet" xml:space="preserve"><value>No shapes yet — add some with 'Add shape'.</value></data>
+  <data name="ShapeMaker_ShapeTip" xml:space="preserve"><value>Shape {number} · {width}×{height}</value></data>
+  <data name="ShapeMaker_PreviewTitle" xml:space="preserve"><value>Preview</value></data>
+  <data name="ShapeMaker_PreviewNote" xml:space="preserve"><value>A wavy shape pen stroke (optimized spacing, in the set's order)</value></data>
+  <data name="ShapeMaker_Summary" xml:space="preserve"><value>{count} shapes · up to {width}×{height}</value></data>
+  <data name="ShapeMaker_SaveTitle" xml:space="preserve"><value>Save</value></data>
+  <data name="ShapeMaker_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="ShapeMaker_NameWatermark" xml:space="preserve"><value>Set name</value></data>
+  <data name="ShapeMaker_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="ShapeMaker_SaveTip" xml:space="preserve"><value>Writes the name field as the set's name (shapes are already saved whenever you change them). A received set is copied to your sets under this name.</value></data>
+  <data name="ShapeMaker_UseInTool" xml:space="preserve"><value>Use in tool</value></data>
+  <data name="ShapeMaker_UseInToolTip" xml:space="preserve"><value>Selects this set for the shape pen in the tool options.</value></data>
+  <data name="ShapeMaker_Publish" xml:space="preserve"><value>Publish…</value></data>
+  <data name="ShapeMaker_PublishTip" xml:space="preserve"><value>Publishes the set to the Shape pen tab of the website store (sign-in required, 1–64 shapes — the same name becomes a new version). Received sets can't be published.</value></data>
+  <data name="ShapeMaker_Created" xml:space="preserve"><value>Created the set '{name}' ({count} shapes)</value></data>
+  <data name="ShapeMaker_Copied" xml:space="preserve"><value>Copied to your sets as '{name}'</value></data>
+  <data name="ShapeMaker_ShapeDeleted" xml:space="preserve"><value>Deleted the shape ({count} left)</value></data>
+  <data name="ShapeMaker_Saved" xml:space="preserve"><value>Saved the set '{name}'</value></data>
+  <data name="ShapeMaker_Used" xml:space="preserve"><value>Selected the set '{name}' for the shape pen in the tool options</value></data>
 </root>

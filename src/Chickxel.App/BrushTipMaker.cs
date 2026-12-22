@@ -9,7 +9,7 @@ using Chickxel.Core.Model;
 namespace Chickxel.App;
 
 /// <summary>
-/// AI 기능 제작의 "붓 모양" 쪽: 브러시 모양(커스텀 도장 — <see cref="BrushTip"/>)을 칸마다 그리거나 AI 칸(<see cref="Ai.ToolAiPanel.ForTipMaker"/>)에 부탁해 만든다.
+/// 기능 제작의 "붓 모양" 쪽: 브러시 모양(커스텀 도장 — <see cref="BrushTip"/>)을 칸마다 그리거나 AI 칸(<see cref="Ai.ToolAiPanel.ForTipMaker"/>)에 부탁해 만든다.
 /// 왼쪽 = 받은·만든 모양 목록(고르면 그 모양을 고쳐 씀 — 받은 모양은 저장하면 내 모양으로 새로), 가운데 = 그리기 칸(왼쪽 단추 칠하기, 오른쪽 단추 지우기,
 /// 진하기 = 칠하는 칸의 불투명도), 오른쪽 = 획 미리보기와 저장·연필에 쓰기·올리기. AI는 <c>get_brush_tip_maker</c>·<c>set_brush_tip_maker</c>로 이 칸만 읽고 바꾼다.
 /// </summary>
@@ -29,6 +29,8 @@ internal sealed class BrushTipMakerView : UserControl
     private readonly ToolOptionsPanel.StampView _stroke = new() { Width = 288, Height = 144, HorizontalAlignment = HorizontalAlignment.Left };
     private readonly ToolOptionsPanel.StampView _actual = new() { Width = 64, Height = 64, HorizontalAlignment = HorizontalAlignment.Left };
     private readonly TextBlock _status = new() { TextWrapping = TextWrapping.Wrap, MaxWidth = 280, Foreground = AppTheme.DimTextBrush, FontSize = AppTheme.SmallFontSize };
+    private readonly TextBlock _actualSize;
+    private readonly PublishNudge _nudge;
     private readonly Button _undo;
     private readonly SlidePanel _aiHost = new() { PanelWidth = AiPanelWidth, Padding = new Thickness(8, 0, 0, 0) };
     private Ai.ToolAiPanel? _aiPanel;
@@ -82,7 +84,7 @@ internal sealed class BrushTipMakerView : UserControl
         // ── 가운데: 그리기 칸과 크기·진하기·되돌리기
         _size = new SizeField(1, BrushTip.MaxSide, DefaultSide, DefaultSide, link: false);
         _size.Changed += (_, _) => Resize(_size.Size);
-        _strength = Ui.Num(1, 100, 100, 64).Unit("%").Tip(UiStrings.TipMaker_StrengthTip);
+        _strength = Ui.Num(1, 100, 100, 64).Presets(10, 25, 33, 50, 66, 75, 100).Unit("%").Tip(UiStrings.TipMaker_StrengthTip);
         _undo = Ui.Button(VectorIcon.Undo2, UiStrings.TipMaker_Undo, (_, _) => Undo()).Tip(UiStrings.TipMaker_UndoTip);
         var clear = Ui.Button(VectorIcon.Eraser, UiStrings.TipMaker_Clear, (_, _) =>
         {
@@ -103,15 +105,14 @@ internal sealed class BrushTipMakerView : UserControl
         center.Margin = new Thickness(8, 0);
 
         // ── 오른쪽: 미리보기, 저장
-        var preview = Ui.Group(UiStrings.TipMaker_PreviewTitle, Ui.Stack(_stroke, Ui.Row(_actual, new TextBlock
-        {
-            Text = UiStrings.TipMaker_ActualSize, VerticalAlignment = VerticalAlignment.Center, Foreground = AppTheme.DimTextBrush, FontSize = AppTheme.SmallFontSize,
-        })));
+        _actualSize = new TextBlock { VerticalAlignment = VerticalAlignment.Center, Foreground = AppTheme.DimTextBrush, FontSize = AppTheme.SmallFontSize };
+        var preview = Ui.Group(UiStrings.TipMaker_PreviewTitle, Ui.Stack(_stroke, Ui.Row(_actual, _actualSize)));
         _name = new TextBox { Width = 200, Watermark = UiStrings.TipMaker_NameWatermark };
         _name.TextChanged += (_, _) => { if (!_updating) Dirty = true; };
         var save = Ui.Button(VectorIcon.Save, UiStrings.TipMaker_Save, (_, _) => Save()).Tip(UiStrings.TipMaker_SaveTip);
         var usePencil = Ui.Button(VectorIcon.Pencil, UiStrings.TipMaker_UsePencil, (_, _) => UseOnPencil()).Tip(UiStrings.TipMaker_UsePencilTip);
         var publish = Ui.Button(VectorIcon.Upload, UiStrings.TipMaker_Publish, async (_, _) => await PublishAsync()).Tip(UiStrings.TipMaker_PublishTip);
+        _nudge = new PublishNudge(publish, UiStrings.TipMaker_PublishTip);
         var saveBox = Ui.Group(UiStrings.TipMaker_SaveTitle, Ui.Stack(Ui.Row(Ui.Label(UiStrings.TipMaker_Name), _name),
             new WrapPanel { Orientation = Orientation.Horizontal, Children = { save, usePencil, publish } }, _status));
         var right = new StackPanel { Width = 310, Spacing = 8, Children = { preview, saveBox } };
@@ -147,8 +148,8 @@ internal sealed class BrushTipMakerView : UserControl
         Updated();
     }
 
-    /// <summary>묶음 상자(<see cref="Ui.Group"/>)인데 내용이 남은 높이를 다 채운다(목록·그리기 칸).</summary>
-    private static GroupBox FillGroup(string title, Control content)
+    /// <summary>묶음 상자(<see cref="Ui.Group"/>)인데 내용이 남은 높이를 다 채운다(목록·그리기 칸 — 기능 제작의 다른 쪽들도 씀).</summary>
+    internal static GroupBox FillGroup(string title, Control content)
     {
         var group = Ui.Group(title, new Panel());
         var stack = (StackPanel)group.Child!;
@@ -274,6 +275,7 @@ internal sealed class BrushTipMakerView : UserControl
         var tip = BrushTip.FromImage(Image);
         _stroke.Image = tip is null ? null : BrushPreview.Render(BrushPreview.TipSample(tip), 144, 72);
         _actual.Image = tip?.Image;
+        _actualSize.Text = tip is null ? UiStrings.TipMaker_ActualSize : UiStrings.FormatTipMaker_ActualSizeOf(width: tip.Image.Width, height: tip.Image.Height);
         _stroke.InvalidateVisual();
         _actual.InvalidateVisual();
     }
@@ -295,6 +297,7 @@ internal sealed class BrushTipMakerView : UserControl
             return false;
         }
         string name = TipName.Length > 0 ? TipName : UiStrings.FormatBrushTip_NewName(number: AppAssets.Catalog.BrushTips.Count + 1);
+        bool first = AssetId is null;
         AssetEntry? saved = null;
         if (!AppAssets.Try(_owner(), () => saved = AppAssets.Store.SaveBrushTip(AssetId, name, tip), UiStrings.Assets_ActionError) || saved is null) return false;
         AssetId = saved.Id;
@@ -302,6 +305,7 @@ internal sealed class BrushTipMakerView : UserControl
         Dirty = false;
         RefreshList();
         ShowStatus(UiStrings.FormatTipMaker_Saved(name: name));
+        if (first) _nudge.Saved(saved.Id, published: saved.Store is not null);
         return true;
     }
 

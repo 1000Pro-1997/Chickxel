@@ -230,15 +230,7 @@ public sealed partial class ToolOptionsPanel
     /// <summary>PNG 파일(여러 개)을 모양으로 더한다(알파 포함, 투명한 둘레는 잘라 냄).</summary>
     private void AddShapesFromPng()
     {
-        var images = new List<PixelImage?>();
-        foreach (var path in Ui.OpenFiles(this, UiStrings.ShapePen_PngTitle, null, new FileFilter(UiStrings.ShapePen_PngFilter, "*.png")))
-        {
-            try { images.Add(PngIO.Load(path)); }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or ArgumentException)
-            {
-                StatusMessage?.Invoke(this, UiStrings.FormatShapePen_PngFailed(name: Path.GetFileName(path), error: ex.Message));
-            }
-        }
+        var images = ShapeSetActions.PickPngs(this, text => StatusMessage?.Invoke(this, text));
         if (images.Count > 0) AddShapes(images);
     }
 
@@ -248,15 +240,7 @@ public sealed partial class ToolOptionsPanel
     /// </summary>
     private void AddShapes(IEnumerable<PixelImage?> images)
     {
-        var shapes = new List<PixelImage>();
-        string? problem = null;
-        foreach (var image in images)
-        {
-            if (image is null || StampLibrary.Trim(image) is not { } shape) problem = UiStrings.ShapePen_EmptyContent;
-            else if (StampLibrary.TooBig(shape))
-                problem = UiStrings.FormatShapePen_TooBig(width: shape.Width, height: shape.Height, max: StampLibrary.MaxShapeSize);
-            else shapes.Add(shape);
-        }
+        var shapes = ShapeSetActions.ToShapes(images, out var problem);
         if (shapes.Count > 0)
         {
             if (_ctx.ShapePenSet is not { } set || _ctx.IsInstalledShapeSet(set))

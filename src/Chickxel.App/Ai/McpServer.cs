@@ -17,7 +17,7 @@ public enum McpScope
     EffectMaker,
     /// <summary>3D 모델 탭의 AI 칸: 열린 그림 보기와 3D 모델 탭 도구만(<see cref="PixelTools.ModelMakerScopeTools"/>).</summary>
     ModelMaker,
-    /// <summary>AI 기능 제작의 붓 모양 AI 칸: 열린 그림 보기와 붓 모양 도구만(<see cref="PixelTools.TipMakerScopeTools"/>).</summary>
+    /// <summary>기능 제작의 붓 모양 AI 칸: 열린 그림 보기와 붓 모양 도구만(<see cref="PixelTools.TipMakerScopeTools"/>).</summary>
     TipMaker,
     /// <summary>
     /// 외부 AI 연결(<c>Chickxel --mcp</c> 다리로 들어온 다른 AI 앱): 사용자에게 묻기를 뺀 도구 중 사용자가 외부 연결에 켠 묶음만

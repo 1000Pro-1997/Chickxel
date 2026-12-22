@@ -656,7 +656,7 @@ UiStrings.BrushTip_AlphaTip,Activé : les parties translucides peignent plus cla
 UiStrings.BrushTip_Make,Créer une forme,Make a shape
 UiStrings.BrushTip_MakeTip,"Créez votre forme de pinceau depuis la sélection, la cellule actuelle ou un PNG (transparence comprise, 64 px max par côté). Publiez-la via Gérer les formes.","Make your own brush shape from the selection, the current cel or a PNG file (transparency included, up to 64 px a side). Publish it online from Manage shapes."
 UiStrings.BrushTip_Manage,Gérer les formes…,Manage shapes…
-UiStrings.Workspace_AiMaker,Atelier IA,AI Maker
+UiStrings.Workspace_AiMaker,Atelier,Maker
 UiStrings.AiMaker_Effects,Effets,Effects
 UiStrings.AiMaker_EffectsTip,Écrire et modifier des effets script (le panneau IA peut les écrire pour vous).,Write and edit script effects (the AI panel can write them for you).
 UiStrings.AiMaker_BrushTips,Formes de pinceau,Brush shapes
@@ -695,14 +695,14 @@ UiStrings.TipMakerAi_Intro,"Décrivez la forme de pinceau voulue (par ex. une pe
 UiStrings.TipMakerAi_Watermark,"Par exemple : une petite feuille d'érable (Entrée envoie, Maj+Entrée nouvelle ligne)","For example: a small maple leaf (Enter to send, Shift+Enter for a new line)"
 UiStrings.TipMakerAi_AttachTipTip,Joindre la forme de pinceau en cours.,Attach the brush shape being drawn.
 UiStrings.TipMakerAi_NoTip,Aucune forme à joindre. Peignez d'abord des pixels.,There is no shape to attach. Paint some pixels first.
-UiStrings.Ai_TipMaker_Closed,La page Formes de pinceau n'est pas ouverte. Demandez à l'utilisateur d'ouvrir l'onglet Atelier IA.,The Brush Shape page isn't open. Ask the user to open the AI Maker tab.
+UiStrings.Ai_TipMaker_Closed,La page Formes de pinceau n'est pas ouverte. Demandez à l'utilisateur d'ouvrir l'onglet Atelier.,The Brush Shape page isn't open. Ask the user to open the Maker tab.
 UiStrings.Ai_TipMaker_Empty,La forme est vide. Au moins un pixel doit être non transparent.,The shape is empty. At least one pixel must be non-transparent.
 UiStrings.Ai_TipMaker_TooBig,La forme est trop grande : {width}×{height} (au plus {max} par côté).,The shape is too big: {width}×{height} (at most {max} per side).
 UiStrings.Ai_TipMaker_BadChar,"Ligne {row}, colonne {column} : « {character} » n'est pas autorisé ('.' ou chiffre hexa 1-f).","Row {row}, column {column}: '{character}' is not allowed (use '.' or a hex digit 1-f)."
 UiStrings.Ai_TipMaker_Set,Forme définie en {width}×{height} (l'utilisateur peut annuler ; il l'enregistre).,Set the shape to {width}×{height} (the user can undo; the user saves it).
 UiStrings.Ai_TipMaker_Picture,"Image : à gauche la forme (blanc sur noir), à droite un trait d'essai avec elle. {zoom}","Picture: left = the shape (white on black), right = a sample stroke drawn with it. {zoom}"
 UiStrings.Ai_Scope_TipMakerOnly,{tool} : indisponible dans l'IA de formes de pinceau. Elle peut seulement voir le dessin ouvert et modifier la forme en cours.,{tool}: not available in the Brush Shape AI. It can only look at the open drawing and change the brush shape being made.
-UiStrings.Ai_Scope_TipMakerTool,{tool} : disponible uniquement dans le panneau IA de formes de pinceau de l'onglet Atelier IA.,{tool}: only available in the Brush Shape AI panel of the AI Maker tab.
+UiStrings.Ai_Scope_TipMakerTool,{tool} : disponible uniquement dans le panneau IA de formes de pinceau de l'onglet Atelier.,{tool}: only available in the Brush Shape AI panel of the Maker tab.
 UiStrings.BrushTip_ManageTip,Gestionnaire d'assets › Pinceaux : obtenir d'autres formes du site et publier les vôtres,Asset Manager › Brushes: get more shapes from the website and publish yours
 UiStrings.BrushTip_Empty,Aucune forme pour l'instant. Créez-en une ou obtenez-en via Gérer les formes.,"No shapes yet. Make one, or get shapes from the website in Manage shapes."
 UiStrings.BrushTip_InBrush,Forme de ce pinceau,This brush's shape
@@ -6335,7 +6335,7 @@ UiStrings.Workspace_CloseTool,Réinitialiser l'outil,Reset tool
 UiStrings.Workspace_DockIn,Ancrer dans la fenêtre principale,Dock in main window
 UiStrings.Workspace_Draw,Dessin,Draw
 UiStrings.Workspace_DrawTip,Revenir à l'espace de travail de dessin principal,Back to the main drawing workspace
-UiStrings.Workspace_EffectMakerTip,Passer à l'espace Atelier IA : créez des effets script et des formes de pinceau vous-même ou avec l'IA (le ramène s'il est ouvert dans une fenêtre séparée),Switch to the AI Maker workspace: make script effects and brush shapes yourself or with AI (brings it in if it is open as a separate window)
+UiStrings.Workspace_EffectMakerTip,"Passer à l'espace Atelier : créer et publier effets de script, formes de pinceau, pinceaux, jeux du stylo à formes et dégradés vous-même ou avec l'IA (le ramène ici s'il est ouvert dans une fenêtre séparée)","Switch to the Maker workspace: make and upload script effects, brush shapes, brushes, shape pen sets and gradients yourself or with AI (brings it in if it is open as a separate window)"
 UiStrings.Workspace_InWindowTip,Dans sa propre fenêtre — cliquez pour l'amener au premier plan (clic droit → Ancrer dans la fenêtre principale),In its own window — click to bring that window to the front (right-click → Dock in main window)
 UiStrings.Workspace_ModelImport,Modèle 3D,3D model
 UiStrings.Workspace_ModelImportTip,Passer à l'espace de travail d'import de modèle 3D (déposez un fichier de modèle ou choisissez-en un via Ouvrir un modèle…),Switch to the 3D model import workspace (drop a model file or pick one with Open model…)
@@ -7839,3 +7839,110 @@ ScriptGuideStrings.Guide_SourceHeading,Source actuelle,Current source
 ScriptGuideStrings.Guide_SourceNote,"La source que l'utilisateur modifie dans l'Effect Maker. Si une modification est demandée, partir de cette source.","The source the user is editing in the Effect Maker. If asked for a change, start from this source."
 ScriptGuideStrings.Guide_Title,Règles d'écriture d'un effet script Chickxel,Rules for writing a Chickxel script effect
 ScriptGuideStrings.Guide_RuleTransform,"Pour modifier la rotation, l'échelle ou la position d'un calque d'objet 3D, déclarez `transform(t, ctx, s)` et modifiez `x`, `y`, `z` de `t.rotation`, `t.scale` et `t.position` (rotation en degrés, position en unités du monde) en ajoutant aux valeurs de l'image ou en les multipliant (ex. `t.rotation.y += 360 * ctx.progress`). Sur un calque 3D, le modèle est redessiné avec cette transformation avant tout autre effet ; sur les autres calques, l'image est traitée comme une carte plate et seules l'échelle X/Y et la rotation sont appliquées autour du pivot (la position et l'échelle Z sont ignorées — distinguez-les avec `ctx.is3d`). Omettez `render` si l'effet ne modifie pas l'image autrement. Tourner ou agrandir fait sortir des pixels de l'original : prévoyez assez de `padding`. Ces effets reçoivent automatiquement l'étiquette `3d` à la publication.","To change a 3D object layer's rotation, scale or position, declare `transform(t, ctx, s)` and change `x`, `y`, `z` of `t.rotation`, `t.scale` and `t.position` (rotation in degrees, position in world units) by adding to or multiplying the frame's values (e.g. `t.rotation.y += 360 * ctx.progress`). On a 3D layer the model is redrawn with that transform before any other effect; on other layers the picture is treated as a flat card and only scale X/Y and rotation are applied around the pivot (position and scale Z are ignored — tell them apart with `ctx.is3d`). Leave out `render` if the effect doesn't change the picture otherwise. Rotating or growing moves pixels outside the source, so give it enough `padding`. Such effects get the `3d` tag automatically when published."
+UiStrings.GradientMaker_ListTitle,Dégradés,Gradients
+UiStrings.GradientMaker_New,Nouveau dégradé,New gradient
+UiStrings.GradientMaker_NewTip,Commence un nouveau dégradé du noir au blanc.,Starts a new black-to-white gradient.
+UiStrings.GradientMaker_Duplicate,Dupliquer,Duplicate
+UiStrings.GradientMaker_DuplicateTip,Transforme le dégradé actuel en copie. L'enregistrer crée un nouveau dégradé à vous.,Turns the current gradient into a copy. Saving it makes a new gradient of yours.
+UiStrings.GradientMaker_Manage,Gérer les dégradés…,Manage gradients…
+UiStrings.GradientMaker_ManageTip,"Affiche les dégradés dans le gestionnaire de ressources (favoris, renommer, supprimer, exporter).","Shows gradients in the Asset Manager (favorites, rename, delete, export)."
+UiStrings.GradientMaker_EditTitle,Modifier,Edit
+UiStrings.GradientMaker_EditInfo,"Les cases sous la barre sont les points de couleur, celles du dessus les points d'opacité. Cliquez sur un espace vide pour ajouter un point, faites-le glisser pour le déplacer, Suppr pour le retirer. L'interpolation, l'espace colorimétrique et le tramage servent aussi à l'outil Dégradé ; forme, direction, cycles, angle et vitesse ne servent que lorsqu'un effet de calque utilise ce dégradé.","Boxes below the bar are color stops; boxes above are opacity stops. Click an empty spot to add a stop, drag to move it, press Delete to remove it. Interpolation, color space and dithering also apply to the Gradient tool; shape, direction, cycles, angle and speed only apply when a layer effect uses this gradient."
+UiStrings.GradientMaker_PreviewTitle,Aperçu,Preview
+UiStrings.GradientMaker_PixelSample,"Échantillon pixel (64×32, 4×)","Pixel sample (64×32, 4×)"
+UiStrings.GradientMaker_PreviewInfo,"La bande montre tout le dégradé ; les échantillons dessous le montrent peint avec l'outil Dégradé sur une petite image (interpolation et tramage compris). L'échantillon de droite suit la forme choisie dans Modifier (radial si linéaire ou uniforme).","The strip shows the whole gradient; the samples below show it painted with the Gradient tool onto a small picture (interpolation and dithering included). The right sample follows the shape set in Edit (radial for linear or uniform)."
+UiStrings.GradientMaker_SaveTitle,Enregistrer,Save
+UiStrings.GradientMaker_Name,Nom,Name
+UiStrings.GradientMaker_NameWatermark,Nom du dégradé,Gradient name
+UiStrings.GradientMaker_Save,Enregistrer,Save
+UiStrings.GradientMaker_SaveTip,Enregistre comme votre dégradé. Il apparaît dans le menu des préréglages de dégradé et le gestionnaire de ressources.,Saves as your gradient. It appears in the gradient preset menu and the Asset Manager.
+UiStrings.GradientMaker_UseTool,Utiliser dans l'outil Dégradé,Use in Gradient tool
+UiStrings.GradientMaker_UseToolTip,"Place les couleurs, l'opacité, l'interpolation, l'espace colorimétrique et le tramage actuels dans les réglages de l'outil Dégradé (inutile d'enregistrer).","Puts the current colors, opacity, interpolation, color space and dithering into the Gradient tool settings (no need to save)."
+UiStrings.GradientMaker_Publish,Publier…,Publish…
+UiStrings.GradientMaker_PublishTip,Enregistre puis publie dans la boutique de ressources du site.,"Saves, then publishes to the website asset store."
+UiStrings.GradientMaker_NewName,Dégradé {number},Gradient {number}
+UiStrings.GradientMaker_CopyName,{name} copie,{name} copy
+UiStrings.GradientMaker_ReceivedNote,C'est un dégradé reçu. Enregistrer vos modifications conserve l'original et crée un nouveau dégradé à vous.,This is a received gradient. Saving your edits keeps the original and creates a new gradient of yours.
+UiStrings.GradientMaker_Duplicated,Copie créée. Enregistrez-la pour la garder comme nouveau dégradé.,Made a copy. Save to keep it as a new gradient.
+UiStrings.GradientMaker_Saved,« {name} » enregistré comme votre dégradé.,Saved '{name}' as your gradient.
+UiStrings.GradientMaker_UsedOnTool,Ce dégradé a été placé dans l'outil Dégradé.,Put this gradient into the Gradient tool.
+UiStrings.GradientMaker_SaveChangesTitle,Enregistrer les modifications,Save changes
+UiStrings.GradientMaker_SaveChangesQuestion,« {name} » a des modifications non enregistrées. Les enregistrer ?,'{name}' has unsaved changes. Save them?
+UiStrings.ShapeMaker_ListTitle,Ensembles du stylo à formes,Shape pen sets
+UiStrings.ShapeMaker_NewSet,Nouvel ensemble,New set
+UiStrings.ShapeMaker_NewSetTip,Demande un nom et crée un ensemble personnel vide. Ajoutez des formes avec « Ajouter une forme ».,Asks for a name and creates an empty set of your own. Add shapes with 'Add shape'.
+UiStrings.ShapeMaker_FromCanvas,Nouvel ensemble depuis le canevas…,New set from canvas…
+UiStrings.ShapeMaker_FromCanvasTip,"Crée un ensemble personnel à partir du document actuel : les calques visibles fusionnés de chaque image forment une forme (bords transparents rognés, images vides ignorées).","Creates a new set of your own from the current document: each frame's visible layers merged become one shape (transparent edges are trimmed, empty frames are skipped)."
+UiStrings.ShapeMaker_Import,Importer un fichier d'ensemble…,Import set file…
+UiStrings.ShapeMaker_ImportTip,Choisissez des fichiers d'ensemble (.chickxel-shapes) ou des PNG et importez chaque fichier comme nouvel ensemble personnel (un PNG = une forme).,Pick set files (.chickxel-shapes) or PNGs and import each file as a new set of your own (one PNG = one shape).
+UiStrings.ShapeMaker_ImportTitle,Ensembles du stylo à formes à importer,Shape pen sets to import
+UiStrings.ShapeMaker_ImportFileType,Fichiers d'ensemble et PNG,Set files and PNG
+UiStrings.ShapeMaker_Manage,Gérer les ensembles…,Manage sets…
+UiStrings.ShapeMaker_ManageTip,"Ouvre Installés › Stylo à formes dans le gestionnaire de ressources avec l'ensemble choisi (renommer, exporter, supprimer).","Opens Installed › Shape pen in the Asset Manager with the selected set (rename, export, delete)."
+UiStrings.ShapeMaker_ShapesTitle,Formes de l'ensemble,Shapes in the set
+UiStrings.ShapeMaker_AddShape,Ajouter une forme,Add shape
+UiStrings.ShapeMaker_AddShapeTip,"Ajoute la sélection, la cellule actuelle ou des fichiers PNG à la fin de l'ensemble comme formes (bords transparents rognés, jusqu'à 256 px de côté).","Adds the selection, the current cel, or PNG files to the end of the set as shapes (transparent edges are trimmed, up to 256 px per side)."
+UiStrings.ShapeMaker_AddFromSelection,Depuis la sélection,From selection
+UiStrings.ShapeMaker_AddFromCel,Depuis la cellule actuelle,From current cel
+UiStrings.ShapeMaker_AddFromPng,Depuis des fichiers PNG…,From PNG files…
+UiStrings.ShapeMaker_DeleteShape,Supprimer,Delete
+UiStrings.ShapeMaker_DeleteShapeTip,Retire la forme choisie de l'ensemble.,Removes the selected shape from the set.
+UiStrings.ShapeMaker_MoveEarlier,Avant,Earlier
+UiStrings.ShapeMaker_MoveEarlierTip,Déplace la forme choisie d'une place plus tôt dans l'ensemble (l'ordre utilisé en tamponnant dans l'ordre).,Moves the selected shape one place earlier in the set (the order used when stamping in sequence).
+UiStrings.ShapeMaker_MoveLater,Après,Later
+UiStrings.ShapeMaker_MoveLaterTip,Déplace la forme choisie d'une place plus tard dans l'ensemble (l'ordre utilisé en tamponnant dans l'ordre).,Moves the selected shape one place later in the set (the order used when stamping in sequence).
+UiStrings.ShapeMaker_EditOnCanvas,Modifier sur le canevas,Edit on canvas
+UiStrings.ShapeMaker_EditOnCanvasTip,"Ouvre l'ensemble dans un nouvel onglet de document (une image par forme). Après modification, appuyez sur « Enregistrer dans l'ensemble » dans la barre sous l'onglet. Un ensemble reçu est d'abord copié dans vos ensembles.","Opens the set as a new document tab (one frame per shape). After editing, press 'Save to set' in the bar under the tab to write it back. A received set is copied to your sets first."
+UiStrings.ShapeMaker_CopyToMine,Copier dans mes ensembles,Copy to my sets
+UiStrings.ShapeMaker_CopyToMineTip,Conserve l'original reçu et crée une copie modifiable parmi vos ensembles.,Keeps the received original and makes an editable copy among your sets.
+UiStrings.ShapeMaker_ReadOnlyNote,C'est un ensemble reçu (lecture seule). Appuyez sur « Copier dans mes ensembles » pour le modifier.,This is a received set (read-only). Press 'Copy to my sets' to edit it.
+UiStrings.ShapeMaker_ShapesInfo,"Cliquez sur une case pour choisir cette forme. L'opacité de chaque forme apparaît sur le damier, et le stylo à formes la tamponne avec cette même opacité. Ajouter, supprimer ou déplacer des formes enregistre aussitôt.","Click a tile to select that shape. Each shape's opacity shows over the checkerboard, and the shape pen stamps it with that same opacity. Adding, deleting, or moving shapes saves right away."
+UiStrings.ShapeMaker_NoSet,Aucun ensemble : créez-en un avec « Nouvel ensemble » ou « Nouvel ensemble depuis le canevas… ».,No sets yet — create one with 'New set' or 'New set from canvas…'.
+UiStrings.ShapeMaker_EmptySet,Aucune forme : ajoutez-en avec « Ajouter une forme ».,No shapes yet — add some with 'Add shape'.
+UiStrings.ShapeMaker_ShapeTip,Forme {number} · {width}×{height},Shape {number} · {width}×{height}
+UiStrings.ShapeMaker_PreviewTitle,Aperçu,Preview
+UiStrings.ShapeMaker_PreviewNote,"Un trait ondulé au stylo à formes (espacement optimisé, dans l'ordre de l'ensemble)","A wavy shape pen stroke (optimized spacing, in the set's order)"
+UiStrings.ShapeMaker_Summary,{count} formes · jusqu'à {width}×{height},{count} shapes · up to {width}×{height}
+UiStrings.ShapeMaker_SaveTitle,Enregistrer,Save
+UiStrings.ShapeMaker_Name,Nom,Name
+UiStrings.ShapeMaker_NameWatermark,Nom de l'ensemble,Set name
+UiStrings.ShapeMaker_Save,Enregistrer,Save
+UiStrings.ShapeMaker_SaveTip,Écrit le champ de nom comme nom de l'ensemble (les formes sont déjà enregistrées à chaque modification). Un ensemble reçu est copié dans vos ensembles sous ce nom.,Writes the name field as the set's name (shapes are already saved whenever you change them). A received set is copied to your sets under this name.
+UiStrings.ShapeMaker_UseInTool,Utiliser dans l'outil,Use in tool
+UiStrings.ShapeMaker_UseInToolTip,Choisit cet ensemble pour le stylo à formes dans les options d'outil.,Selects this set for the shape pen in the tool options.
+UiStrings.ShapeMaker_Publish,Publier…,Publish…
+UiStrings.ShapeMaker_PublishTip,"Publie l'ensemble dans l'onglet Stylo à formes de la boutique du site (connexion requise, 1 à 64 formes — le même nom devient une nouvelle version). Les ensembles reçus ne peuvent pas être publiés.","Publishes the set to the Shape pen tab of the website store (sign-in required, 1–64 shapes — the same name becomes a new version). Received sets can't be published."
+UiStrings.ShapeMaker_Created,Ensemble « {name} » créé ({count} formes),Created the set '{name}' ({count} shapes)
+UiStrings.ShapeMaker_Copied,Copié dans vos ensembles sous « {name} »,Copied to your sets as '{name}'
+UiStrings.ShapeMaker_ShapeDeleted,Forme supprimée ({count} restantes),Deleted the shape ({count} left)
+UiStrings.ShapeMaker_Saved,Ensemble « {name} » enregistré,Saved the set '{name}'
+UiStrings.ShapeMaker_Used,Ensemble « {name} » choisi pour le stylo à formes dans les options d'outil,Selected the set '{name}' for the shape pen in the tool options
+UiStrings.TipMaker_ActualSizeOf,Taille réelle · {width}×{height},Actual size · {width}×{height}
+UiStrings.Maker_PublishNudgeTip,Vous avez enregistré une nouveauté. Cliquez sur Publier pour la partager dans la boutique du site.,You saved something new. Press Upload to share it on the homepage store.
+UiStrings.AiMaker_Brushes,Pinceaux,Brushes
+UiStrings.AiMaker_BrushesTip,"Choisissez et modifiez les pinceaux de l'outil Pinceau (tampon, dynamique, variation, couleur) et essayez-les sur la zone d'essai.","Pick and edit Brush tool brushes (stamp, dynamics, jitter, color) and try them on the test pad."
+UiStrings.AiMaker_ShapeSets,Stylo à formes,Shape pen
+UiStrings.AiMaker_ShapeSetsTip,Ajoutez et modifiez les formes d'un jeu du stylo à formes et prévisualisez-les dispersées.,Add and edit the shapes of a shape pen set and preview them scattered.
+UiStrings.AiMaker_Gradients,Dégradés,Gradients
+UiStrings.AiMaker_GradientsTip,"Créez, modifiez, enregistrez et publiez des préréglages de dégradé.","Make, edit, save and upload gradient presets."
+UiStrings.Brush_Make,Créer un pinceau…,Make brush…
+UiStrings.Brush_MakeTip,"Ouvre la page Pinceaux de l'onglet Atelier : liste, réglages, zone d'essai et publication sur un seul écran.","Opens the Brushes page of the Maker tab: brush list, settings, test pad and upload on one screen."
+UiStrings.BrushTip_OpenMaker,Créer une forme de pinceau…,Make brush shape…
+UiStrings.BrushTip_OpenMakerTip,Ouvre la page Formes de pinceau de l'onglet Atelier : dessinez la forme pixel par pixel avec opacité ou demandez-la à l'IA.,"Opens the Brush Shapes page of the Maker tab: draw a shape pixel by pixel with opacity, or ask the AI."
+UiStrings.BrushMaker_ListTitle,Pinceaux,Brushes
+UiStrings.BrushMaker_New,Nouveau pinceau,New brush
+UiStrings.BrushMaker_Duplicate,Dupliquer,Duplicate
+UiStrings.BrushMaker_DuplicateTip,Duplique le pinceau choisi en « nom copie » dans vos pinceaux (pinceaux reçus aussi).,"Duplicates the selected brush as ""name copy"" into your brushes (received brushes too)."
+UiStrings.BrushMaker_Import,Importer…,Import…
+UiStrings.BrushMaker_ImportTip,Importer des fichiers de pinceau dans vos pinceaux,Import brush files as your brushes
+UiStrings.BrushMaker_PadTitle,Zone d'essai,Test pad
+UiStrings.BrushMaker_PadInfo,"Faites glisser pour essayer le pinceau choisi (rien n'est ajouté à votre image). Bouton gauche = couleur principale, droit = principale et secondaire échangées. Avec un stylet, la pression est utilisée, et les traits rapides transmettent la vitesse.","Drag to try the selected brush (nothing is added to your picture). Left button = primary color, right button = primary and secondary swapped. With a pen, pressure is used, and fast strokes pass speed to the brush."
+UiStrings.BrushMaker_SettingsTitle,Réglages du pinceau,Brush settings
+UiStrings.BrushMaker_ShareTitle,"Nom, fichier et publication","Name, file and upload"
+UiStrings.BrushMaker_ReadOnlyNote,Les pinceaux reçus ne sont pas modifiables. Copiez-le dans vos pinceaux pour le modifier.,Received brushes can't be edited. Copy it to your brushes to edit it.
+UiStrings.BrushMaker_CopyToMine,Copier dans mes pinceaux,Copy to my brushes
+UiStrings.BrushMaker_CopyToMineTip,Copie le pinceau reçu dans vos pinceaux modifiables (l'original reste tel quel).,Copies the received brush into your editable brushes (the original stays as is).
+UiStrings.BrushMaker_Rename,Renommer…,Rename…
+UiStrings.BrushMaker_Export,Exporter…,Export…
+UiStrings.BrushMaker_Exported,Exporté vers {path}.,Exported to {path}.
+UiStrings.BrushMaker_Made,Pinceau « {name} » créé. Les modifications sont enregistrées automatiquement.,Made the brush '{name}'. Edits are saved automatically.

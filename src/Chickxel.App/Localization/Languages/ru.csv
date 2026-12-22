@@ -652,7 +652,7 @@ UiStrings.BrushTip_AlphaTip,Вкл.: полупрозрачные части ф�
 UiStrings.BrushTip_Make,Создать форму,Make a shape
 UiStrings.BrushTip_MakeTip,"Создайте свою форму кисти из выделения, текущего кадра или PNG (с прозрачностью, до 64 px). Публикация — в «Управление формами».","Make your own brush shape from the selection, the current cel or a PNG file (transparency included, up to 64 px a side). Publish it online from Manage shapes."
 UiStrings.BrushTip_Manage,Управление формами…,Manage shapes…
-UiStrings.Workspace_AiMaker,ИИ-мастерская,AI Maker
+UiStrings.Workspace_AiMaker,Мастерская,Maker
 UiStrings.AiMaker_Effects,Эффекты,Effects
 UiStrings.AiMaker_EffectsTip,Пишите и правьте скриптовые эффекты (панель ИИ может написать их за вас).,Write and edit script effects (the AI panel can write them for you).
 UiStrings.AiMaker_BrushTips,Формы кисти,Brush shapes
@@ -664,7 +664,7 @@ UiStrings.TipMaker_FromCel,Из рисунка,From drawing
 UiStrings.TipMaker_FromCelTip,"Взять текущую ячейку открытого рисунка (внутри выделения, если оно есть). Прозрачные края обрезаются, больше 64 px — уменьшается.",Take the current cel of the open drawing (inside the selection if there is one). The transparent border is trimmed and shapes larger than 64 px are scaled down.
 UiStrings.TipMaker_DrawTitle,Рисование,Draw
 UiStrings.TipMaker_Size,Размер,Size
-UiStrings.TipMaker_Strength,Плотность,Opacity
+UiStrings.TipMaker_Strength,Непрозрачность,Opacity
 UiStrings.TipMaker_StrengthTip,"Непрозрачность пикселей, которые вы рисуете левой кнопкой. Меньшие значения — Карандаш с «Использовать прозрачность» рисует их бледнее.",Opacity of the pixels you paint with the left button. Lower values make pixels the Pencil paints faintly with 'Use transparency'.
 UiStrings.TipMaker_Undo,Отменить,Undo
 UiStrings.TipMaker_UndoTip,Отменить последнее изменение (Ctrl+Z).,Undo the last change (Ctrl+Z).
@@ -691,14 +691,14 @@ UiStrings.TipMakerAi_Intro,"Опишите нужную форму кисти (�
 UiStrings.TipMakerAi_Watermark,"Например: маленький кленовый лист (Enter — отправить, Shift+Enter — новая строка)","For example: a small maple leaf (Enter to send, Shift+Enter for a new line)"
 UiStrings.TipMakerAi_AttachTipTip,Прикрепить рисуемую форму кисти.,Attach the brush shape being drawn.
 UiStrings.TipMakerAi_NoTip,Нечего прикрепить. Сначала нарисуйте пиксели.,There is no shape to attach. Paint some pixels first.
-UiStrings.Ai_TipMaker_Closed,Страница «Формы кисти» не открыта. Попросите пользователя открыть вкладку «ИИ-мастерская».,The Brush Shape page isn't open. Ask the user to open the AI Maker tab.
+UiStrings.Ai_TipMaker_Closed,Страница «Формы кисти» не открыта. Попросите пользователя открыть вкладку «Мастерская».,The Brush Shape page isn't open. Ask the user to open the Maker tab.
 UiStrings.Ai_TipMaker_Empty,Форма пуста. Хотя бы один пиксель должен быть непрозрачным.,The shape is empty. At least one pixel must be non-transparent.
 UiStrings.Ai_TipMaker_TooBig,Форма слишком большая: {width}×{height} (не более {max} по стороне).,The shape is too big: {width}×{height} (at most {max} per side).
 UiStrings.Ai_TipMaker_BadChar,"Строка {row}, столбец {column}: «{character}» недопустим (используйте '.' или шестнадцатеричную цифру 1-f).","Row {row}, column {column}: '{character}' is not allowed (use '.' or a hex digit 1-f)."
 UiStrings.Ai_TipMaker_Set,Форма заменена на {width}×{height} (пользователь может отменить и сам сохраняет).,Set the shape to {width}×{height} (the user can undo; the user saves it).
 UiStrings.Ai_TipMaker_Picture,"Изображение: слева — форма (белым по чёрному), справа — пробный мазок ею. {zoom}","Picture: left = the shape (white on black), right = a sample stroke drawn with it. {zoom}"
 UiStrings.Ai_Scope_TipMakerOnly,{tool}: недоступно в ИИ форм кисти. Он может только смотреть открытый рисунок и менять создаваемую форму.,{tool}: not available in the Brush Shape AI. It can only look at the open drawing and change the brush shape being made.
-UiStrings.Ai_Scope_TipMakerTool,{tool}: доступно только в панели ИИ форм кисти на вкладке «ИИ-мастерская».,{tool}: only available in the Brush Shape AI panel of the AI Maker tab.
+UiStrings.Ai_Scope_TipMakerTool,{tool}: доступно только в панели ИИ форм кисти на вкладке «Мастерская».,{tool}: only available in the Brush Shape AI panel of the Maker tab.
 UiStrings.BrushTip_ManageTip,Менеджер ассетов › Кисти: больше форм с сайта и публикация своих,Asset Manager › Brushes: get more shapes from the website and publish yours
 UiStrings.BrushTip_Empty,Форм пока нет. Создайте или скачайте с сайта в «Управление формами».,"No shapes yet. Make one, or get shapes from the website in Manage shapes."
 UiStrings.BrushTip_InBrush,Форма этой кисти,This brush's shape
@@ -6289,7 +6289,7 @@ UiStrings.Workspace_CloseTool,Сбросить инструмент,Reset tool
 UiStrings.Workspace_DockIn,Вернуть в главное окно,Dock in main window
 UiStrings.Workspace_Draw,Рисование,Draw
 UiStrings.Workspace_DrawTip,Вернуться в основную рабочую область рисования,Back to the main drawing workspace
-UiStrings.Workspace_EffectMakerTip,"Перейти в «ИИ-мастерскую»: создавайте скриптовые эффекты и формы кисти сами или с ИИ (вернёт сюда, если открыто отдельным окном)",Switch to the AI Maker workspace: make script effects and brush shapes yourself or with AI (brings it in if it is open as a separate window)
+UiStrings.Workspace_EffectMakerTip,"Перейти в рабочую область «Мастерская»: создавайте и публикуйте скриптовые эффекты, формы кисти, кисти, наборы пера фигур и градиенты сами или с ИИ (вернёт сюда, если открыто отдельным окном)","Switch to the Maker workspace: make and upload script effects, brush shapes, brushes, shape pen sets and gradients yourself or with AI (brings it in if it is open as a separate window)"
 UiStrings.Workspace_InWindowTip,"В отдельном окне — щёлкните, чтобы вывести это окно на передний план (правый щелчок → Вернуть в главное окно)",In its own window — click to bring that window to the front (right-click → Dock in main window)
 UiStrings.Workspace_ModelImport,3D-модель,3D model
 UiStrings.Workspace_ModelImportTip,Перейти в рабочую область импорта 3D-модели (перетащите файл модели или выберите через «Открыть модель…»),Switch to the 3D model import workspace (drop a model file or pick one with Open model…)
@@ -7839,3 +7839,110 @@ ScriptGuideStrings.Guide_SourceHeading,Текущий исходный код,Cu
 ScriptGuideStrings.Guide_SourceNote,"Исходный код, который пользователь редактирует в Effect Maker. Если просят внести изменения, начинайте с этого кода.","The source the user is editing in the Effect Maker. If asked for a change, start from this source."
 ScriptGuideStrings.Guide_Title,Правила написания скриптового эффекта Chickxel,Rules for writing a Chickxel script effect
 ScriptGuideStrings.Guide_RuleTransform,"Чтобы менять поворот, масштаб или позицию слоя 3D-объекта, объявите `transform(t, ctx, s)` и меняйте `x`, `y`, `z` у `t.rotation`, `t.scale` и `t.position` (поворот в градусах, позиция в мировых единицах), прибавляя к значениям кадра или умножая их (например, `t.rotation.y += 360 * ctx.progress`). На 3D-слое модель перерисовывается с этой трансформацией раньше всех остальных эффектов; на других слоях изображение считается плоской карточкой и применяются только масштаб X/Y и поворот вокруг пивота (позиция и масштаб Z игнорируются — различайте через `ctx.is3d`). Не пишите `render`, если эффект больше ничего не меняет в изображении. Поворот и увеличение выводят пиксели за пределы исходника, поэтому задайте достаточный `padding`. Такие эффекты при публикации автоматически получают тег `3d`.","To change a 3D object layer's rotation, scale or position, declare `transform(t, ctx, s)` and change `x`, `y`, `z` of `t.rotation`, `t.scale` and `t.position` (rotation in degrees, position in world units) by adding to or multiplying the frame's values (e.g. `t.rotation.y += 360 * ctx.progress`). On a 3D layer the model is redrawn with that transform before any other effect; on other layers the picture is treated as a flat card and only scale X/Y and rotation are applied around the pivot (position and scale Z are ignored — tell them apart with `ctx.is3d`). Leave out `render` if the effect doesn't change the picture otherwise. Rotating or growing moves pixels outside the source, so give it enough `padding`. Such effects get the `3d` tag automatically when published."
+UiStrings.GradientMaker_ListTitle,Градиенты,Gradients
+UiStrings.GradientMaker_New,Новый градиент,New gradient
+UiStrings.GradientMaker_NewTip,Начинает новый градиент от чёрного к белому.,Starts a new black-to-white gradient.
+UiStrings.GradientMaker_Duplicate,Дублировать,Duplicate
+UiStrings.GradientMaker_DuplicateTip,Делает текущий градиент копией. При сохранении появится ваш новый градиент.,Turns the current gradient into a copy. Saving it makes a new gradient of yours.
+UiStrings.GradientMaker_Manage,Управление градиентами…,Manage gradients…
+UiStrings.GradientMaker_ManageTip,"Показывает градиенты в менеджере ресурсов (избранное, переименование, удаление, экспорт).","Shows gradients in the Asset Manager (favorites, rename, delete, export)."
+UiStrings.GradientMaker_EditTitle,Правка,Edit
+UiStrings.GradientMaker_EditInfo,"Квадратики под полосой — точки цвета, над ней — точки непрозрачности. Щёлкните по пустому месту, чтобы добавить точку, перетащите, чтобы сдвинуть, нажмите Delete, чтобы удалить. Интерполяция, цветовое пространство и дизеринг действуют и для инструмента «Градиент»; форма, направление, повторы, угол и скорость действуют только когда этот градиент использует эффект слоя.","Boxes below the bar are color stops; boxes above are opacity stops. Click an empty spot to add a stop, drag to move it, press Delete to remove it. Interpolation, color space and dithering also apply to the Gradient tool; shape, direction, cycles, angle and speed only apply when a layer effect uses this gradient."
+UiStrings.GradientMaker_PreviewTitle,Предпросмотр,Preview
+UiStrings.GradientMaker_PixelSample,"Пиксельный образец (64×32, 4×)","Pixel sample (64×32, 4×)"
+UiStrings.GradientMaker_PreviewInfo,"Полоса показывает весь градиент; образцы ниже — как его нарисует инструмент «Градиент» на маленькой картинке (с интерполяцией и дизерингом). Правый образец следует форме из «Правки» (радиальный для линейного или равномерного).","The strip shows the whole gradient; the samples below show it painted with the Gradient tool onto a small picture (interpolation and dithering included). The right sample follows the shape set in Edit (radial for linear or uniform)."
+UiStrings.GradientMaker_SaveTitle,Сохранение,Save
+UiStrings.GradientMaker_Name,Имя,Name
+UiStrings.GradientMaker_NameWatermark,Имя градиента,Gradient name
+UiStrings.GradientMaker_Save,Сохранить,Save
+UiStrings.GradientMaker_SaveTip,Сохраняет как ваш градиент. Он появится в меню наборов градиентов и в менеджере ресурсов.,Saves as your gradient. It appears in the gradient preset menu and the Asset Manager.
+UiStrings.GradientMaker_UseTool,Использовать в инструменте «Градиент»,Use in Gradient tool
+UiStrings.GradientMaker_UseToolTip,"Переносит текущие цвета, непрозрачность, интерполяцию, цветовое пространство и дизеринг в настройки инструмента «Градиент» (сохранять не нужно).","Puts the current colors, opacity, interpolation, color space and dithering into the Gradient tool settings (no need to save)."
+UiStrings.GradientMaker_Publish,Опубликовать…,Publish…
+UiStrings.GradientMaker_PublishTip,Сохраняет и публикует в магазине ресурсов на сайте.,"Saves, then publishes to the website asset store."
+UiStrings.GradientMaker_NewName,Градиент {number},Gradient {number}
+UiStrings.GradientMaker_CopyName,{name} копия,{name} copy
+UiStrings.GradientMaker_ReceivedNote,"Это полученный градиент. При сохранении правок оригинал останется, а будет создан ваш новый градиент.",This is a received gradient. Saving your edits keeps the original and creates a new gradient of yours.
+UiStrings.GradientMaker_Duplicated,"Копия создана. Сохраните её, чтобы оставить как новый градиент.",Made a copy. Save to keep it as a new gradient.
+UiStrings.GradientMaker_Saved,«{name}» сохранён как ваш градиент.,Saved '{name}' as your gradient.
+UiStrings.GradientMaker_UsedOnTool,Этот градиент передан инструменту «Градиент».,Put this gradient into the Gradient tool.
+UiStrings.GradientMaker_SaveChangesTitle,Сохранить изменения,Save changes
+UiStrings.GradientMaker_SaveChangesQuestion,В «{name}» есть несохранённые изменения. Сохранить?,'{name}' has unsaved changes. Save them?
+UiStrings.ShapeMaker_ListTitle,Наборы пера фигур,Shape pen sets
+UiStrings.ShapeMaker_NewSet,Новый набор,New set
+UiStrings.ShapeMaker_NewSetTip,Запрашивает имя и создаёт пустой собственный набор. Добавляйте фигуры кнопкой «Добавить фигуру».,Asks for a name and creates an empty set of your own. Add shapes with 'Add shape'.
+UiStrings.ShapeMaker_FromCanvas,Новый набор с холста…,New set from canvas…
+UiStrings.ShapeMaker_FromCanvasTip,"Создаёт новый собственный набор из текущего документа: объединённые видимые слои каждого кадра становятся одной фигурой (прозрачные края обрезаются, пустые кадры пропускаются).","Creates a new set of your own from the current document: each frame's visible layers merged become one shape (transparent edges are trimmed, empty frames are skipped)."
+UiStrings.ShapeMaker_Import,Импорт файла набора…,Import set file…
+UiStrings.ShapeMaker_ImportTip,Выберите файлы наборов (.chickxel-shapes) или PNG и импортируйте каждый файл как новый собственный набор (один PNG = одна фигура).,Pick set files (.chickxel-shapes) or PNGs and import each file as a new set of your own (one PNG = one shape).
+UiStrings.ShapeMaker_ImportTitle,Наборы пера фигур для импорта,Shape pen sets to import
+UiStrings.ShapeMaker_ImportFileType,Файлы наборов и PNG,Set files and PNG
+UiStrings.ShapeMaker_Manage,Управление наборами…,Manage sets…
+UiStrings.ShapeMaker_ManageTip,"Открывает «Установлено › Перо фигур» в менеджере ресурсов с выбранным набором (переименование, экспорт, удаление).","Opens Installed › Shape pen in the Asset Manager with the selected set (rename, export, delete)."
+UiStrings.ShapeMaker_ShapesTitle,Фигуры набора,Shapes in the set
+UiStrings.ShapeMaker_AddShape,Добавить фигуру,Add shape
+UiStrings.ShapeMaker_AddShapeTip,"Добавляет выделение, текущую ячейку или PNG-файлы в конец набора как фигуры (прозрачные края обрезаются, до 256 px по стороне).","Adds the selection, the current cel, or PNG files to the end of the set as shapes (transparent edges are trimmed, up to 256 px per side)."
+UiStrings.ShapeMaker_AddFromSelection,Из выделения,From selection
+UiStrings.ShapeMaker_AddFromCel,Из текущей ячейки,From current cel
+UiStrings.ShapeMaker_AddFromPng,Из PNG-файлов…,From PNG files…
+UiStrings.ShapeMaker_DeleteShape,Удалить,Delete
+UiStrings.ShapeMaker_DeleteShapeTip,Удаляет выбранную фигуру из набора.,Removes the selected shape from the set.
+UiStrings.ShapeMaker_MoveEarlier,Раньше,Earlier
+UiStrings.ShapeMaker_MoveEarlierTip,Перемещает выбранную фигуру на одну позицию раньше в наборе (порядок при штамповке по очереди).,Moves the selected shape one place earlier in the set (the order used when stamping in sequence).
+UiStrings.ShapeMaker_MoveLater,Позже,Later
+UiStrings.ShapeMaker_MoveLaterTip,Перемещает выбранную фигуру на одну позицию позже в наборе (порядок при штамповке по очереди).,Moves the selected shape one place later in the set (the order used when stamping in sequence).
+UiStrings.ShapeMaker_EditOnCanvas,Редактировать на холсте,Edit on canvas
+UiStrings.ShapeMaker_EditOnCanvasTip,Открывает набор в новой вкладке документа (один кадр на фигуру). После правки нажмите «Сохранить в набор» на панели под вкладкой. Полученный набор сначала копируется в ваши наборы.,"Opens the set as a new document tab (one frame per shape). After editing, press 'Save to set' in the bar under the tab to write it back. A received set is copied to your sets first."
+UiStrings.ShapeMaker_CopyToMine,Копировать в мои наборы,Copy to my sets
+UiStrings.ShapeMaker_CopyToMineTip,Оставляет полученный оригинал и создаёт редактируемую копию среди ваших наборов.,Keeps the received original and makes an editable copy among your sets.
+UiStrings.ShapeMaker_ReadOnlyNote,"Это полученный набор (только чтение). Нажмите «Копировать в мои наборы», чтобы его изменить.",This is a received set (read-only). Press 'Copy to my sets' to edit it.
+UiStrings.ShapeMaker_ShapesInfo,"Щёлкните плитку, чтобы выбрать фигуру. Непрозрачность каждой фигуры видна на шахматном фоне, и перо фигур штампует её с той же непрозрачностью. Добавление, удаление и перемещение фигур сохраняются сразу.","Click a tile to select that shape. Each shape's opacity shows over the checkerboard, and the shape pen stamps it with that same opacity. Adding, deleting, or moving shapes saves right away."
+UiStrings.ShapeMaker_NoSet,Наборов пока нет — создайте их кнопкой «Новый набор» или «Новый набор с холста…».,No sets yet — create one with 'New set' or 'New set from canvas…'.
+UiStrings.ShapeMaker_EmptySet,Фигур пока нет — добавьте их кнопкой «Добавить фигуру».,No shapes yet — add some with 'Add shape'.
+UiStrings.ShapeMaker_ShapeTip,Фигура {number} · {width}×{height},Shape {number} · {width}×{height}
+UiStrings.ShapeMaker_PreviewTitle,Предпросмотр,Preview
+UiStrings.ShapeMaker_PreviewNote,"Волнистый штрих пером фигур (оптимальный интервал, в порядке набора)","A wavy shape pen stroke (optimized spacing, in the set's order)"
+UiStrings.ShapeMaker_Summary,Фигур: {count} · до {width}×{height},{count} shapes · up to {width}×{height}
+UiStrings.ShapeMaker_SaveTitle,Сохранение,Save
+UiStrings.ShapeMaker_Name,Имя,Name
+UiStrings.ShapeMaker_NameWatermark,Имя набора,Set name
+UiStrings.ShapeMaker_Save,Сохранить,Save
+UiStrings.ShapeMaker_SaveTip,Записывает поле имени как имя набора (фигуры сохраняются при каждом изменении). Полученный набор копируется в ваши наборы под этим именем.,Writes the name field as the set's name (shapes are already saved whenever you change them). A received set is copied to your sets under this name.
+UiStrings.ShapeMaker_UseInTool,Использовать в инструменте,Use in tool
+UiStrings.ShapeMaker_UseInToolTip,Выбирает этот набор для пера фигур в параметрах инструмента.,Selects this set for the shape pen in the tool options.
+UiStrings.ShapeMaker_Publish,Опубликовать…,Publish…
+UiStrings.ShapeMaker_PublishTip,"Публикует набор во вкладке «Перо фигур» магазина на сайте (нужен вход, 1–64 фигуры — то же имя становится новой версией). Полученные наборы опубликовать нельзя.","Publishes the set to the Shape pen tab of the website store (sign-in required, 1–64 shapes — the same name becomes a new version). Received sets can't be published."
+UiStrings.ShapeMaker_Created,Создан набор «{name}» (фигур: {count}),Created the set '{name}' ({count} shapes)
+UiStrings.ShapeMaker_Copied,Скопировано в ваши наборы как «{name}»,Copied to your sets as '{name}'
+UiStrings.ShapeMaker_ShapeDeleted,Фигура удалена (осталось: {count}),Deleted the shape ({count} left)
+UiStrings.ShapeMaker_Saved,Набор «{name}» сохранён,Saved the set '{name}'
+UiStrings.ShapeMaker_Used,Набор «{name}» выбран для пера фигур в параметрах инструмента,Selected the set '{name}' for the shape pen in the tool options
+UiStrings.TipMaker_ActualSizeOf,Реальный размер · {width}×{height},Actual size · {width}×{height}
+UiStrings.Maker_PublishNudgeTip,"Вы сохранили что-то новое. Нажмите «Опубликовать», чтобы поделиться в магазине сайта.",You saved something new. Press Upload to share it on the homepage store.
+UiStrings.AiMaker_Brushes,Кисти,Brushes
+UiStrings.AiMaker_BrushesTip,"Выбирайте и настраивайте кисти инструмента «Кисть» (штамп, динамика, разброс, цвет) и пробуйте их на тестовой области.","Pick and edit Brush tool brushes (stamp, dynamics, jitter, color) and try them on the test pad."
+UiStrings.AiMaker_ShapeSets,Перо фигур,Shape pen
+UiStrings.AiMaker_ShapeSetsTip,Добавляйте и редактируйте фигуры набора пера фигур и смотрите их разбросанными в предпросмотре.,Add and edit the shapes of a shape pen set and preview them scattered.
+UiStrings.AiMaker_Gradients,Градиенты,Gradients
+UiStrings.AiMaker_GradientsTip,"Создавайте, редактируйте, сохраняйте и публикуйте наборы градиентов.","Make, edit, save and upload gradient presets."
+UiStrings.Brush_Make,Создать кисть…,Make brush…
+UiStrings.Brush_MakeTip,"Открывает страницу «Кисти» вкладки «Мастерская»: список, настройки, тестовая область и публикация на одном экране.","Opens the Brushes page of the Maker tab: brush list, settings, test pad and upload on one screen."
+UiStrings.BrushTip_OpenMaker,Создать форму кисти…,Make brush shape…
+UiStrings.BrushTip_OpenMakerTip,Открывает страницу «Формы кисти» вкладки «Мастерская»: рисуйте форму попиксельно с непрозрачностью или попросите ИИ.,"Opens the Brush Shapes page of the Maker tab: draw a shape pixel by pixel with opacity, or ask the AI."
+UiStrings.BrushMaker_ListTitle,Кисти,Brushes
+UiStrings.BrushMaker_New,Новая кисть,New brush
+UiStrings.BrushMaker_Duplicate,Дублировать,Duplicate
+UiStrings.BrushMaker_DuplicateTip,Дублирует выбранную кисть как «имя копия» в ваши кисти (и полученные тоже).,"Duplicates the selected brush as ""name copy"" into your brushes (received brushes too)."
+UiStrings.BrushMaker_Import,Импорт…,Import…
+UiStrings.BrushMaker_ImportTip,Импортировать файлы кистей в ваши кисти,Import brush files as your brushes
+UiStrings.BrushMaker_PadTitle,Тестовая область,Test pad
+UiStrings.BrushMaker_PadInfo,"Проводите, чтобы опробовать выбранную кисть (в рисунок ничего не попадает). Левая кнопка — основной цвет, правая — основной и дополнительный меняются местами. С пером учитывается нажим, а быстрые штрихи передают скорость.","Drag to try the selected brush (nothing is added to your picture). Left button = primary color, right button = primary and secondary swapped. With a pen, pressure is used, and fast strokes pass speed to the brush."
+UiStrings.BrushMaker_SettingsTitle,Настройки кисти,Brush settings
+UiStrings.BrushMaker_ShareTitle,"Имя, файл и публикация","Name, file and upload"
+UiStrings.BrushMaker_ReadOnlyNote,"Полученные кисти нельзя изменить. Скопируйте кисть к себе, чтобы изменить её.",Received brushes can't be edited. Copy it to your brushes to edit it.
+UiStrings.BrushMaker_CopyToMine,Копировать в мои кисти,Copy to my brushes
+UiStrings.BrushMaker_CopyToMineTip,Копирует полученную кисть в ваши редактируемые кисти (оригинал не меняется).,Copies the received brush into your editable brushes (the original stays as is).
+UiStrings.BrushMaker_Rename,Переименовать…,Rename…
+UiStrings.BrushMaker_Export,Экспорт…,Export…
+UiStrings.BrushMaker_Exported,Экспортировано в {path}.,Exported to {path}.
+UiStrings.BrushMaker_Made,Кисть «{name}» создана. Изменения сохраняются автоматически.,Made the brush '{name}'. Edits are saved automatically.

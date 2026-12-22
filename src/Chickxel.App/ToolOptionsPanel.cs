@@ -63,6 +63,10 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
     internal static string ShapeName(ShapeKind kind) => ShapeDefs.First(d => d.Kind == kind).Name;
 
     private readonly EditorContext _ctx;
+    /// <summary>기능 제작의 브러시 쪽에 넣은 칸(<see cref="BrushMakerView"/>): 도구와 상관없이 브러시 값 묶음만 보인다.</summary>
+    private readonly bool _brushMaker;
+    /// <summary>도구마다 보이고 숨기는 묶음 상자 모두(위에서 아래 차례).</summary>
+    private readonly Control[] _boxes;
     private readonly TextBlock _title;
     private bool _updating;
     private bool _gradientSyncing, _pencilGradientSyncing;
@@ -179,9 +183,11 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
     /// <summary>"효과 창에서 열기": 그 레이어의 효과 창을 그 효과(번호)를 고른 채 열어 달라는 요청.</summary>
     public event Action<Layer, int>? EffectDialogRequested;
 
-    public ToolOptionsPanel(EditorContext ctx)
+    /// <param name="brushMaker">기능 제작의 브러시 쪽에 넣는 칸이면 true(<see cref="_brushMaker"/>).</param>
+    public ToolOptionsPanel(EditorContext ctx, bool brushMaker = false)
     {
         _ctx = ctx;
+        _brushMaker = brushMaker;
         Background = AppTheme.PanelBrush;
 
         // ── 브러시: 모양 단추 + 크기(슬라이더·숫자) + 미리보기
@@ -611,16 +617,16 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
         BuildModelOptions();
         BuildBrushTool();
         BuildGradientFill();
-        Control[] boxes = [_canvasResize.Box, _transform.Box, _tileBox, _tileFloorBox, _modelBox, _shapeBox, _brushPresetBox, _brushTipBox, _brushDynamicsBox, _brushJitterBox,
+        _boxes = [_canvasResize.Box, _transform.Box, _tileBox, _tileFloorBox, _modelBox, _shapeBox, _brushPresetBox, _brushTipBox, _brushDynamicsBox, _brushJitterBox,
             _brushColorBox, _brushBox, _smudgeBox, _stabilizerBox, _pencilGradientBox, _shapePenBox, _curvePenBox, _fillBox, _gradientBox, _gradientShapeBox, _gradientBandsBox, _gradientDirtBox, _gradientAreaBox, _pickerBox, _dodgeBox, _eraserBox, _ditherBox, _textBox, _optionsBox, _mirrorBox, _frameRangeBox, _layerRangeBox, _pivotBox, _sliceBox];
-        foreach (var box in boxes) Ui.Foldable((GroupBox)box);
+        foreach (var box in _boxes) Ui.Foldable((GroupBox)box);
         var header = Ui.Header(UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_E39101186F);
         _title = (TextBlock)header.Child!;
         header.Child = null;
         var headerRow = Ui.Row(_title, _hint);
         headerRow.VerticalAlignment = VerticalAlignment.Center;
         header.Child = headerRow;
-        var toolStack = Ui.Stack(boxes);
+        var toolStack = Ui.Stack(_boxes);
         // 브러시·보정·문지르기 묶음의 "이름 | 값" 줄은 상자들에 걸쳐 이름 칸 폭을 맞춘다.
         Grid.SetIsSharedSizeScope(toolStack, true);
         var toolBody = Ui.FoldableHeader(header, toolStack);
@@ -817,6 +823,15 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
             foreach (var box in new Control[] { _shapeBox, _brushBox, _brushPresetBox, _brushTipBox, _brushDynamicsBox, _brushJitterBox, _brushColorBox, _smudgeBox,
                          _stabilizerBox, _pencilGradientBox, _shapePenBox, _curvePenBox, _fillBox, _gradientBox, _gradientShapeBox, _gradientBandsBox, _gradientDirtBox, _gradientAreaBox, _pickerBox, _dodgeBox, _eraserBox, _ditherBox, _textBox, _optionsBox, _mirrorBox, _frameRangeBox, _layerRangeBox, _pivotBox, _sliceBox, _hint })
                 box.IsVisible = false;
+        }
+        if (_brushMaker)
+        {
+            // 기능 제작의 브러시 쪽: 도구와 상관없이 브러시 값 묶음만(브러시 고르기는 그 쪽 목록이 함)
+            _title.Text = UiStrings.BrushMaker_SettingsTitle;
+            foreach (var box in _boxes) box.IsVisible = false;
+            foreach (var box in _brushValueBoxes) box.IsVisible = true;
+            _hint.IsVisible = false;
+            _effect.Section.IsVisible = false;
         }
 
         _updating = true;
