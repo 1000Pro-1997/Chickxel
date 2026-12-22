@@ -210,6 +210,13 @@ internal static class ToolsShots
         return new Rect(b.X, b.Y, Math.Min(b.Width, t.DesiredSize.Width), b.Height);
     }
 
+    /// <summary>줄 끝까지 늘어난 컨트롤을 내용 폭(원하는 크기)에 맞춘 사각형.</summary>
+    private static Rect Fit(MainForm m, Control c)
+    {
+        var b = R(m, c);
+        return new Rect(b.X, b.Y, Math.Min(b.Width, c.DesiredSize.Width), b.Height);
+    }
+
     /// <summary>캔버스 픽셀 사각형의 창 좌표.</summary>
     private static Rect Px(MainForm m, double x, double y, double w, double h)
         => new(ToolFileHelp.At(m, x, y), ToolFileHelp.At(m, x + w, y + h));
@@ -322,6 +329,10 @@ internal static class ToolsShots
         ToolTip.SetIsOpen(lasso, false);
     }
 
+    /// <summary>
+    /// 브러시 설정(연필 쪽 브러시 묶음): 1 = 원 크기 7(① 모양 칸 넷 ② 미리보기 ③ 크기), 4 = 커스텀 모양(공식 별 모양 — ④ 모양 목록 ⑤ 투명도 쓰기
+    /// ⑥ 모양 만들기 ⑦ 모양 관리), 2 = 도형 도구(⑧ 선 두께·펜 모양), 3 = 대칭 그리기(⑨ 좌우·상하 ⑩ 피벗 기준).
+    /// </summary>
     [Shot("tools-brush")]
     public static void Brush(ShotKit k)
     {
@@ -335,9 +346,26 @@ internal static class ToolsShots
         k.Save(m, crop: OptionsUpTo(m, brushBox),
             marks: [Lead(m, Opt<Control>(m, "_shapes"), 4, 0), Opt<Control>(m, "_brushPreview"), Lead(Row(m, Opt<Control>(m, "_sizeNum")), 4, 0)]);
 
+        // 4: 커스텀 모양(받은 공식 모양 중 별) — 모양 줄.
+        ctx.PencilTip = StarTip();
+        ctx.BrushSize = 12;
+        k.Settle(300);
+        var tipRow = Opt<Control>(m, "_pencilTipRow");
+        Control TipButton(string text) => ShotKit.All<Button>(tipRow).First(b => ShotKit.All<TextBlock>(b).Any(t => t.Text == text));
+        k.Save(m, "tools-brush-4", crop: OptionsUpTo(m, brushBox), marks:
+        [
+            Lead(Row(m, ShotKit.Get<Control>(tipRow, "_list")), 4, 2),
+            Lead(Fit(m, ShotKit.Get<Control>(tipRow, "_alpha")), 4, 2),
+            Lead(m, TipButton(UiStrings.BrushTip_Make), 4, 2),
+            Lead(m, TipButton(UiStrings.BrushTip_Manage), 4, 2),
+        ], firstNumber: 4);
+        ctx.PencilTip = null;
+        ctx.BrushSize = 7;
+        k.Settle(200);
+
         // 2: 도형 도구 — 선 두께·펜 모양(같은 브러시 칸).
         ToolFileHelp.Tool(k, "도형");
-        k.Save(m, "tools-brush-2", crop: OptionsUpTo(m, brushBox), marks: [brushBox], firstNumber: 4);
+        k.Save(m, "tools-brush-2", crop: OptionsUpTo(m, brushBox), marks: [brushBox], firstNumber: 8);
 
         // 3: 연필 — 대칭 그리기(좌우·상하·피벗 기준).
         ToolFileHelp.Tool(k, "연필");
@@ -349,7 +377,112 @@ internal static class ToolsShots
         k.Save(m, "tools-brush-3", crop: R(m, mirror).Inflate(new Thickness(30, 8, 8, 8)), marks:
         [
             Lead(R(m, mx).Union(R(m, my)), 4, 0), Lead(m, Opt<Control>(m, "_mirrorAtPivot"), 4, 0),
-        ], firstNumber: 5);
+        ], firstNumber: 9);
+    }
+
+    /// <summary>받은 공식 브러시 모양 중 별(없으면 첫 모양) — 앱이 처음 실행에 넣는 모양.</summary>
+    private static BrushTip StarTip()
+    {
+        var tips = AppAssets.Catalog.BrushTips.Where(e => e.BrushTip is not null).ToList();
+        var entry = tips.FirstOrDefault(e => e.Id.Contains("star", StringComparison.OrdinalIgnoreCase)) ?? tips.FirstOrDefault()
+            ?? throw new InvalidOperationException("no brush tips installed");
+        return entry.BrushTip!;
+    }
+
+    /// <summary>연필 쪽 브러시 묶음(번호 없음 — 연필 쪽): 원 크기 3.</summary>
+    [Shot("tools-pencil-brush")]
+    public static void PencilBrush(ShotKit k)
+    {
+        var m = Open(k, ToolFileHelp.Sample(k));
+        ToolFileHelp.Tool(k, "연필");
+        var ctx = ToolFileHelp.Ctx(m);
+        ctx.BrushShape = BrushShape.Circle;
+        ctx.BrushSize = 3;
+        k.Settle(200);
+        k.Save(m, crop: R(m, Opt<Control>(m, "_brushBox")).Inflate(new Thickness(16, 8, 8, 8)));
+    }
+
+    /// <summary>손떨림 보정 묶음(연필): ③ 세기.</summary>
+    [Shot("tools-pencil-stabilizer")]
+    public static void PencilStabilizer(ShotKit k)
+    {
+        var m = Open(k, ToolFileHelp.Sample(k));
+        ToolFileHelp.Tool(k, "연필");
+        ToolFileHelp.Ctx(m).Stabilizer = 4;
+        k.Settle(200);
+        var box = Opt<Control>(m, "_stabilizerBox");
+        k.Save(m, crop: R(m, box).Inflate(new Thickness(30, 8, 8, 8)), marks: [Lead(Row(m, Opt<Control>(m, "_stabilizer")), 14, 0)], firstNumber: 3);
+    }
+
+    /// <summary>
+    /// 브러시 도구 설정(가늘어지는 펜 — 시작·끝 가늘게 줄이 보임): ① 브러시 목록 ② 브러시 관리 ③ 획 미리보기 ④ 도장 ⑤ 굵기 변화 ⑥ 흔들림 ⑦ 색·불투명도.
+    /// 2 = 도장 묶음에서 커스텀 모양을 고른 모습(⑧ 모양 칸 ⑨ 모양 줄).
+    /// </summary>
+    [Shot("tools-brush-tool")]
+    public static void BrushTool(ShotKit k)
+    {
+        App.Settings.RightWidth = 330;
+        var m = k.Main(ToolFileHelp.Sample(k), height: 1500);
+        var ctx = ToolFileHelp.Ctx(m);
+        ctx.Tool = ToolKind.Brush;
+        ctx.BrushPresetId = ctx.AllBrushes.First(p => p.Name == UiStrings.Brush_DefaultTaper).Id;
+        k.Settle(400);
+        var list = Opt<Control>(m, "_brushList");
+        var presetBox = Opt<Control>(m, "_brushPresetBox");
+        var manage = ShotKit.All<Button>(presetBox).First(b => ShotKit.All<TextBlock>(b).Any(t => t.Text == UiStrings.Brush_Manage));
+        var colorBox = Opt<Control>(m, "_brushColorBox");
+        k.Save(m, crop: ToolFileHelp.Clamp(OptionsUpTo(m, colorBox), m), marks:
+        [
+            Lead(Row(m, list), 4, 2),
+            Lead(Fit(m, manage), 4, 2),
+            Lead(m, Opt<Control>(m, "_brushPreviewView"), 4, 2),
+            Opt<Control>(m, "_brushTipBox"),
+            Opt<Control>(m, "_brushDynamicsBox"),
+            Opt<Control>(m, "_brushJitterBox"),
+            colorBox,
+        ]);
+
+        // 2: 도장 묶음 — 커스텀 모양(별).
+        ctx.EditBrushPreset(p => p with { Tip = StarTip(), Size = 10, Spacing = 6 });
+        k.Settle(400);
+        var tipBox = Opt<Control>(m, "_brushTipBox");
+        k.Save(m, "tools-brush-tool-2", crop: R(m, tipBox).Inflate(new Thickness(30, 8, 8, 8)), marks:
+        [
+            Lead(m, Opt<Control>(m, "_brushShape"), 4, 2),
+            Lead(m, Opt<Control>(m, "_brushTipRow"), 4, 2),
+        ], firstNumber: 8);
+    }
+
+    /// <summary>문지르기 설정: ① 방식 ② 크기 ③ 세기(섞어 문지르기에서만).</summary>
+    [Shot("tools-smudge")]
+    public static void Smudge(ShotKit k)
+    {
+        var m = Open(k, ToolFileHelp.Sample(k));
+        var ctx = ToolFileHelp.Ctx(m);
+        ctx.Tool = ToolKind.Smudge;
+        ctx.SmudgeMode = SmudgeMode.Blend;
+        k.Settle(300);
+        k.Save(m, crop: OptionsUpTo(m, Opt<Control>(m, "_smudgeBox")), marks:
+        [
+            Lead(Row(m, Opt<Control>(m, "_smudgeMode")), 4, 2),
+            Lead(m, (Control)Opt<Control>(m, "_smudgeSize").Parent!.Parent!, 4, 2),
+            Lead(m, Opt<Control>(m, "_smudgeStrengthRow"), 4, 2),
+        ]);
+    }
+
+    /// <summary>그라데이션 칠하기 효과 묶음(반복 2·더티 30%라 거울 반복·얼룩 줄이 보임): ① 모양 ② 띠·칸 ③ 더티 ④ 칠할 곳.</summary>
+    [Shot("tools-gradient-effects")]
+    public static void GradientEffects(ShotKit k)
+    {
+        App.Settings.RightWidth = 330;
+        var m = k.Main(ToolFileHelp.Sample(k), height: 1500);
+        var ctx = ToolFileHelp.Ctx(m);
+        ToolFileHelp.Tool(k, "그라데이션");
+        ctx.GradientFill = GradientFillOptions.Default with { Shape = GradientShape.Radial, Repeat = 2, Bands = 5, DirtStrength = 30, DirtStyle = GradientDirtStyle.Cloud };
+        k.Settle(400);
+        Control[] boxes = [Opt<Control>(m, "_gradientShapeBox"), Opt<Control>(m, "_gradientBandsBox"), Opt<Control>(m, "_gradientDirtBox"), Opt<Control>(m, "_gradientAreaBox")];
+        var area = Union([.. boxes.Select(b => R(m, b))]).Inflate(new Thickness(18, 12, 8, 8));
+        k.Save(m, crop: ToolFileHelp.Clamp(area, m), marks: boxes.Select(b => (Mark)b));
     }
 
     /// <summary>연필 옵션: ① 픽셀 퍼펙트(끔 — 켜면 픽셀 잇기가 흐려짐) ② 픽셀 잇기(ㄱ자, 기본).</summary>

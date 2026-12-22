@@ -913,6 +913,73 @@ internal static class AiShots
         k.Settle(300);
     }
 
+    [Shot("ai-store")]
+    public static void Store(ShotKit k)
+    {
+        var main = k.Main(Sample(k));
+        var chat = AiChat.Open(k, main, Codex, 470, 640);
+        var w = chat.Window;
+        var tab = chat.Tab(Codex);
+        chat.Send(Codex, "Add a soft chalky texture to her cloak", new Script()
+            .Think(300)
+            .ToolLine("search_store_assets", new JsonObject { ["query"] = "chalk brush" })
+            .ToolLine("offer_store_asset", new JsonObject { ["id"] = "chalk-brush" })
+            .Pause());
+        // 홈페이지 브러시를 권하는 카드: 미리보기는 분필 획 세 줄.
+        var art = new PixelImage(48, 16);
+        var chalk = new Color32(0xFFE8E2D0);
+        for (int x = 2; x < 46; x++)
+            for (int row = 0; row < 3; row++)
+            {
+                int y = 2 + row * 5 + (x / 7 + row) % 2;
+                if ((x * 7 + row * 3) % 5 != 0) art[x, y] = chalk;
+                if ((x * 3 + row) % 4 == 0) art[x, y + 1] = chalk;
+            }
+        using var png = new MemoryStream();
+        PngIO.Save(art, png);
+        var entry = new Chickxel.Core.Assets.RemoteCatalogEntry
+        {
+            Id = "chalk-brush", Name = "Chalk Brush", Summary = "Dry chalk strokes with broken edges.",
+            Kinds = new Dictionary<string, int> { [Chickxel.Core.Assets.AssetKinds.Brush] = 1 },
+        };
+        using var cts = new CancellationTokenSource();
+        _ = ShotKit.Call(tab, "OfferStoreAssetAsync", new StoreAssetOffer(entry, png.ToArray(), "Its broken edges give the cloak a soft chalk texture."), cts.Token);
+        chat.FakeElapsed(Codex, TimeSpan.FromSeconds(41), TimeSpan.FromSeconds(2));
+        k.Settle(500);
+        var offer = (Control)chat.Field<Panel>(Codex, "_questionHost").Children[0];
+        var texts = ShotKit.All<TextBlock>(offer).ToList();
+        var image = ShotKit.All<Image>(offer).First();
+        // ① 묻는 글 · ② 까닭 · ③ 미리보기 · ④ 받기·안 받기 · ⑤ 홈페이지에서 보기.
+        k.Save(w, marks:
+        [
+            Room(texts[0], w, left: 14, up: 0),
+            Room(texts[1], w, left: 14, up: 0),
+            Room(image, w, left: 14, up: 0),
+            Union(w, 1, VisibleButton(offer, UiStrings.AiStore_Download), VisibleButton(offer, UiStrings.AiStore_NoThanks)),
+            VisibleButton(offer, UiStrings.AiStore_WebPage),
+        ]);
+        cts.Cancel();
+        k.Settle(300);
+
+        // 차례가 끝난 뒤 받은 에셋을 묻는 카드(좋아요 · 닫기).
+        var host = chat.Field<Panel>(Codex, "_feedbackHost");
+        var type = typeof(StoreAssetOffer).Assembly.GetType("Chickxel.App.Ai.StoreFeedbackPanel")!;
+        IReadOnlyList<(string, string)> downloads = [("chalk-brush", "Chalk Brush")];
+        Action close = () => { };
+        var feedback = (Control)Activator.CreateInstance(type, BindingFlags.NonPublic | BindingFlags.Instance, null, [w, downloads, close], null)!;
+        host.Children.Add(feedback);
+        k.Settle(400);
+        // ① 묻는 글 · ② 받은 에셋 · ③ 좋아요·닫기. 아래쪽 카드·입력란만 자른다.
+        var lines = ShotKit.All<TextBlock>(feedback).ToList();
+        var card = ShotKit.Bounds(feedback, w);
+        k.Save(w, "ai-store-2", crop: new Rect(0, card.Y - 24, w.Bounds.Width, w.Bounds.Height - card.Y + 24), marks:
+        [
+            Room(lines[0], w, left: 14, up: 0),
+            Room(lines[1], w, left: 14, up: 0),
+            Union(w, 1, VisibleButton(feedback, UiStrings.AiStore_Like), VisibleButton(feedback, UiStrings.AiStore_Close)),
+        ]);
+    }
+
     // ───────────── 지금 그림만 · 잠긴 레이어 · 진행 ─────────────
 
     [Shot("ai-file-only")]

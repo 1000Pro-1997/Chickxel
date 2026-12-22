@@ -131,6 +131,7 @@ internal sealed class BrushTipMakerView : UserControl
         DockPanel.SetDock(right, Dock.Right);
         columns.Children.AddRange([left, _aiHost, right, center]);
         Content = new Border { Padding = new Thickness(10), Child = columns };
+        this.HelpAt("screen-brush-tip-maker");
         Focusable = true;
         KeyDown += (_, e) =>
         {
