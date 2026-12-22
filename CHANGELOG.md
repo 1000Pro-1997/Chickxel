@@ -12,6 +12,12 @@ When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This 
 - Effects, gradients, shape sets and brushes you got from the website or a package file can no longer be exported as they are, and neither can copies you only renamed. Once you change one, you can export it as yours.
 - Exporting several assets leaves the unchanged received ones out and says how many.
 
+### The AI chat can find effects and brushes on the website
+- With **Find assets on the website** on (the AI drawing settings' tool list, on by default), the AI looks for a website effect or brush that fits what you asked for and shows a card above the chat input: a preview, why it fits, **Download** / **No thanks** and **View on the website**.
+- If you download it, the AI draws with it (adding the effect, or painting strokes with the brush). Downloads made this way count toward the asset's downloads and views.
+- When the AI is done, a card asks **Did you like the asset?** with **Like** and **Close**; Like likes it on the website (sign-in needed).
+- The AI can now paint with your brushes too (the same engine as the Brush tool).
+
 ## v1.14.170 (2026-12-22)
 
 ### Brush tool with custom brushes

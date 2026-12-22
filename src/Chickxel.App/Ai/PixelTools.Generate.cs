@@ -52,7 +52,7 @@ public sealed partial class PixelTools
     public event Action<AiDrawOutcome>? AiDrawCompleted;
 
     /// <summary>오래 걸리는 도구(MCP 서버가 SSE로 답하며 기다림). 효과 만들기 검증은 느린 원문이면 병아리·칸마다 몇 초씩, 3D 모델 그려 보기는 큰 모델이면 몇 초 걸릴 수 있다.</summary>
-    public static bool IsLongRunning(string name) => name is GenerateTool or AskTool or CheckMakerTool or RenderModelTool;
+    public static bool IsLongRunning(string name) => name is GenerateTool or AskTool or CheckMakerTool or RenderModelTool or SearchStoreTool or OfferStoreTool;
 
     /// <summary>도는 그림 생성을 멈춘다(채팅의 멈춤).</summary>
     public void CancelAiDraw() => _aiDrawCts?.Cancel();
@@ -65,7 +65,8 @@ public sealed partial class PixelTools
     /// </summary>
     public async Task<JsonObject> CallAsync(string name, JsonObject? arguments, Action<string>? progress, CancellationToken ct, bool external = false)
     {
-        if (name is not (GenerateTool or AskTool or CheckMakerTool or RenderModelTool or ListFolderTool or GetFolderImageTool)) return Call(name, arguments, external);
+        if (name is not (GenerateTool or AskTool or CheckMakerTool or RenderModelTool or ListFolderTool or GetFolderImageTool or SearchStoreTool or OfferStoreTool))
+            return Call(name, arguments, external);
         try
         {
             return name switch
@@ -75,6 +76,8 @@ public sealed partial class PixelTools
                 RenderModelTool => await RenderModelMakerPreviewAsync(arguments),
                 ListFolderTool => await ListFolderImagesAsync(arguments),
                 GetFolderImageTool => await GetFolderImageAsync(arguments),
+                SearchStoreTool => await SearchStoreAsync(arguments, ct),
+                OfferStoreTool => await OfferStoreAsync(arguments, ct),
                 _ => await GeneratePixelArtAsync(arguments, progress, ct, external),
             };
         }

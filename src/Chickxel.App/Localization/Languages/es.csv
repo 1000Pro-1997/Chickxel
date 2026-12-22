@@ -259,6 +259,30 @@ UiStrings.AiTools_Frames,"Fotogramas, etiquetas y cels vinculados","Frames, tags
 UiStrings.AiTools_Frames_Tip,"Añade, elimina y ajusta la duración de fotogramas, añade etiquetas de animación y vincula cels.","Add, delete and time frames, add animation tags and link cels."
 UiStrings.AiTools_Generate,"Generación de imágenes (con tu Codex, usa tu cuota de Codex)","Image generation (with your Codex, uses your Codex quota)"
 UiStrings.AiTools_Generate_Tip,Genera una imagen con tu propia sesión de Codex y la convierte en pixel art. Usa tu cuota de Codex.,Generate a picture with your own Codex login and convert it to pixel art. Uses your Codex quota.
+UiStrings.AiTools_StoreAssets,Buscar recursos en el sitio web,Find assets on the website
+UiStrings.AiTools_StoreAssets_Tip,"Si un efecto o pincel del sitio web encaja con el dibujo, la IA lo encuentra y pregunta si descargarlo. Si aceptas, dibuja con él y después puedes darle me gusta (cuenta una descarga y una visita).","When an effect or brush on the website fits the drawing, the AI finds it and asks whether to download it. If you do, it draws with it, and afterwards you can like it (downloading counts a download and a view)."
+UiStrings.AiStore_OfferTitle,"El sitio web tiene un {kind}, «{name}», que encaja con este dibujo. ¿Lo descargo y lo uso?","The website has a {kind}, ""{name}"", that fits this drawing. Download it and use it?"
+UiStrings.AiStore_KindEffect,efecto,effect
+UiStrings.AiStore_KindBrush,pincel,brush
+UiStrings.AiStore_Download,Descargar,Download
+UiStrings.AiStore_NoThanks,"No, gracias",No thanks
+UiStrings.AiStore_WebPage,Ver en el sitio web,View on the website
+UiStrings.AiStore_FeedbackTitle,¿Te gustó el recurso?,Did you like the asset?
+UiStrings.AiStore_Like,Me gusta,Like
+UiStrings.AiStore_Close,Cerrar,Close
+UiStrings.AiStore_Liked,Te gusta. ¡Gracias!,Liked. Thank you!
+UiStrings.AiStore_LikeSignIn,Inicia sesión con tu cuenta de Chickxel para darle me gusta.,Sign in with your Chickxel account to like the asset.
+UiStrings.AiStore_LikeFailed,No se pudo dar me gusta: {error},Couldn't like it: {error}
+UiStrings.AiStore_Downloading,Descargando y usando «{name}».,"Downloading and using ""{name}""."
+UiStrings.AiStore_DeclinedLine,No se descargó «{name}».,"Didn't download ""{name}""."
+UiStrings.AiStore_Offline,Couldn't get the website's asset list: {error},Couldn't get the website's asset list: {error}
+UiStrings.AiStore_NotFound,"The website has no package ""{id}"". Use an id from search_store_assets.","The website has no package ""{id}"". Use an id from search_store_assets."
+UiStrings.AiStore_AlreadyInstalled,"""{name}"" is already installed; use it directly without asking.","""{name}"" is already installed; use it directly without asking."
+UiStrings.AiStore_Declined,"The user declined ""{name}"". Continue without it and don't offer it again.","The user declined ""{name}"". Continue without it and don't offer it again."
+UiStrings.AiStore_InstallFailed,"Couldn't install ""{name}"". Continue without it.","Couldn't install ""{name}"". Continue without it."
+UiStrings.AiStore_Installed,"Installed ""{name}"". Draw with it:","Installed ""{name}"". Draw with it:"
+UiStrings.AiBrush_NotFound,"There is no brush ""{brush}"". Use an id or name from list_brushes.","There is no brush ""{brush}"". Use an id or name from list_brushes."
+UiStrings.AiBrush_BadPoints,"points must be 1–2000 [x, y] number pairs.","points must be 1–2000 [x, y] number pairs."
 UiStrings.AiTools_Layers,Capas,Layers
 UiStrings.AiTools_Layers_Tip,"Añade capas, cambia su nombre, visibilidad, opacidad y pivote, y crea y mueve capas vacías y capas hijas.","Add layers, change their name, visibility, opacity and pivot, and create and move empty layers and child layers."
 UiStrings.AiTools_OpenFile,Abrir archivos (abre imágenes y proyectos por ruta),Open files (opens images and projects by path)

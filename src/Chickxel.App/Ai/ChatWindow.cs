@@ -284,6 +284,14 @@ public sealed partial class ChatWindow : Window
         return tab.AskQuestionAsync(question, options, ct);
     }
 
+    /// <summary>도는 AI 차례에서 상점 에셋을 권하는 카드를 띄우고 답을 기다린다. 다른 탭에 있으면 그 탭으로 전환한다.</summary>
+    internal Task<bool?> OfferStoreAssetAsync(StoreAssetOffer offer, CancellationToken ct)
+    {
+        if (_shutdown || RunningTab is not { } tab) return Task.FromResult<bool?>(null);
+        SelectProvider(tab.Provider.Id);
+        return tab.OfferStoreAssetAsync(offer, ct);
+    }
+
 
     /// <summary>AI 프로세스를 모두 끝낸다(앱을 닫을 때 메인 창이 부름). 진행 중인 차례는 멈춘다.</summary>
     public void Shutdown()

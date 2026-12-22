@@ -379,6 +379,7 @@ public sealed partial class PixelTools
         .. ReferenceToolDefinitions(),
         .. GenerateToolDefinitions(),
         .. FolderToolDefinitions(),
+        .. StoreToolDefinitions(),
         .. PivotToolDefinitions(),
         .. TilemapToolDefinitions()]);
 

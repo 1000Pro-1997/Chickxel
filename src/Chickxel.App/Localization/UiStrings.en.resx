@@ -4953,6 +4953,30 @@ Same compositing as the frame sheet (layer effects, current skins; hidden and ex
   <data name="AiTools_OpenFile_Tip" xml:space="preserve"><value>Open an image, project or video by path in a new tab. Any file on this computer can be opened.</value></data>
   <data name="AiTools_Generate" xml:space="preserve"><value>Image generation (with your Codex, uses your Codex quota)</value></data>
   <data name="AiTools_Generate_Tip" xml:space="preserve"><value>Generate a picture with your own Codex login and convert it to pixel art. Uses your Codex quota.</value></data>
+  <data name="AiTools_StoreAssets" xml:space="preserve"><value>Find assets on the website</value></data>
+  <data name="AiTools_StoreAssets_Tip" xml:space="preserve"><value>When an effect or brush on the website fits the drawing, the AI finds it and asks whether to download it. If you do, it draws with it, and afterwards you can like it (downloading counts a download and a view).</value></data>
+  <data name="AiStore_OfferTitle" xml:space="preserve"><value>The website has a {kind}, "{name}", that fits this drawing. Download it and use it?</value></data>
+  <data name="AiStore_KindEffect" xml:space="preserve"><value>effect</value></data>
+  <data name="AiStore_KindBrush" xml:space="preserve"><value>brush</value></data>
+  <data name="AiStore_Download" xml:space="preserve"><value>Download</value></data>
+  <data name="AiStore_NoThanks" xml:space="preserve"><value>No thanks</value></data>
+  <data name="AiStore_WebPage" xml:space="preserve"><value>View on the website</value></data>
+  <data name="AiStore_FeedbackTitle" xml:space="preserve"><value>Did you like the asset?</value></data>
+  <data name="AiStore_Like" xml:space="preserve"><value>Like</value></data>
+  <data name="AiStore_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="AiStore_Liked" xml:space="preserve"><value>Liked. Thank you!</value></data>
+  <data name="AiStore_LikeSignIn" xml:space="preserve"><value>Sign in with your Chickxel account to like the asset.</value></data>
+  <data name="AiStore_LikeFailed" xml:space="preserve"><value>Couldn't like it: {error}</value></data>
+  <data name="AiStore_Downloading" xml:space="preserve"><value>Downloading and using "{name}".</value></data>
+  <data name="AiStore_DeclinedLine" xml:space="preserve"><value>Didn't download "{name}".</value></data>
+  <data name="AiStore_Offline" xml:space="preserve"><value>Couldn't get the website's asset list: {error}</value></data>
+  <data name="AiStore_NotFound" xml:space="preserve"><value>The website has no package "{id}". Use an id from search_store_assets.</value></data>
+  <data name="AiStore_AlreadyInstalled" xml:space="preserve"><value>"{name}" is already installed; use it directly without asking.</value></data>
+  <data name="AiStore_Declined" xml:space="preserve"><value>The user declined "{name}". Continue without it and don't offer it again.</value></data>
+  <data name="AiStore_InstallFailed" xml:space="preserve"><value>Couldn't install "{name}". Continue without it.</value></data>
+  <data name="AiStore_Installed" xml:space="preserve"><value>Installed "{name}". Draw with it:</value></data>
+  <data name="AiBrush_NotFound" xml:space="preserve"><value>There is no brush "{brush}". Use an id or name from list_brushes.</value></data>
+  <data name="AiBrush_BadPoints" xml:space="preserve"><value>points must be 1–2000 [x, y] number pairs.</value></data>
   <data name="AiTools_Ask" xml:space="preserve"><value>Ask the user</value></data>
   <data name="AiTools_Ask_Tip" xml:space="preserve"><value>Show choices above the chat input when a choice is ambiguous. When off, the AI decides or asks in its reply.</value></data>
   <data name="AiGuide_Title" xml:space="preserve"><value>AI drawing tips</value></data>

@@ -86,6 +86,8 @@ public sealed partial class ChatWindow
         private readonly PendingMessages _pending;
         private readonly ToggleButton _scopeToggle;
         private readonly StackPanel _questionHost;
+        /// <summary>차례 끝의 상점 에셋 좋아요 카드(닫을 때까지 남음 — 질문 칸과 따로).</summary>
+        private readonly StackPanel _feedbackHost = new();
         private TaskCompletionSource<string?>? _questionCompletion;
 
         /// <summary>"지금 그림만" 단추를 설정 값에 맞춘다(다른 탭에서 바꿨을 때).</summary>
@@ -217,7 +219,7 @@ public sealed partial class ChatWindow
                 BorderBrush = AppTheme.BorderBrush,
                 BorderThickness = new Thickness(0, 1, 0, 0),
                 Padding = new Thickness(8, 6),
-                Child = new StackPanel { Children = { _updateHost, _questionHost, _pending, _imageInput, buttons } },
+                Child = new StackPanel { Children = { _updateHost, _feedbackHost, _questionHost, _pending, _imageInput, buttons } },
             };
             DockPanel.SetDock(inputArea, Dock.Bottom);
             _list = new StackPanel { Spacing = 4, Margin = new Thickness(10, 8) };
@@ -302,6 +304,42 @@ public sealed partial class ChatWindow
             }
         }
 
+        /// <summary>AI가 권하는 상점 에셋 카드를 입력란 위에 띄우고 답을 기다린다(받기 true · 안 받기 false · 취소 null).</summary>
+        public async Task<bool?> OfferStoreAssetAsync(StoreAssetOffer offer, CancellationToken ct)
+        {
+            if (_questionCompletion is not null) throw new InvalidOperationException("A question is already open.");
+            var pending = new TaskCompletionSource<string?>(TaskCreationOptions.RunContinuationsAsynchronously);
+            _questionCompletion = pending;
+            _questionHost.Children.Add(new StoreOfferPanel(offer, accepted => pending.TrySetResult(accepted is { } a ? (a ? "yes" : "no") : null)));
+            AppNotifications.Show(_w, UiStrings.AiNotify_Question, offer.Entry.DisplayName);
+            using var cancellation = ct.Register(() => Dispatcher.UIThread.Post(() => pending.TrySetResult(null)));
+            try
+            {
+                var answer = await pending.Task;
+                ct.ThrowIfCancellationRequested();
+                if (answer is null) return null;
+                bool yes = answer == "yes";
+                AddSystemLine(yes ? UiStrings.FormatAiStore_Downloading(name: offer.Entry.DisplayName) : UiStrings.FormatAiStore_DeclinedLine(name: offer.Entry.DisplayName), error: false);
+                return yes;
+            }
+            finally
+            {
+                _questionHost.Children.Clear();
+                _questionCompletion = null;
+            }
+        }
+
+        /// <summary>이번 차례에 받은 상점 에셋이 있으면 입력란 위에 "마음에 드셨나요?"(좋아요·닫기) 카드를 띄운다(닫을 때까지 남음).</summary>
+        private void ShowStoreFeedback()
+        {
+            var downloads = _w._mcp.Tools.TurnDownloads;
+            if (downloads.Count == 0) return;
+            var list = downloads.ToList();
+            downloads.Clear();
+            StoreFeedbackPanel? panel = null;
+            panel = new StoreFeedbackPanel(_w, list, () => _feedbackHost.Children.Remove(panel!));
+            _feedbackHost.Children.Add(panel);
+        }
 
         private void FocusInput() => Dispatcher.UIThread.Post(() => _input.Focus(), DispatcherPriority.Background);
 
@@ -1011,6 +1049,7 @@ public sealed partial class ChatWindow
 
             if (error is not null) AddSystemLine(error, error: true);
             if (group is not null && project is not null) AddSnapshot(project, group);
+            ShowStoreFeedback();
         }
 
         /// <summary>차례가 끝나 저장함: 끝 줄(비용·시간)을 붙이고 알린다.</summary>
