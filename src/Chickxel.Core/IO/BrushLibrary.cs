@@ -43,7 +43,7 @@ public static class BrushFormat
         new("colorPeriod", BrushPreset.MinColorPeriod, BrushPreset.MaxColorPeriod, p => p.ColorPeriod, (p, v) => p with { ColorPeriod = v }),
     ];
 
-    private static readonly HashSet<string> Keys = [.. Ints.Select(f => f.Key), "name", "shape", "texture", "taperOpacity", "colorSource"];
+    private static readonly HashSet<string> Keys = [.. Ints.Select(f => f.Key), "name", "shape", "texture", "taperOpacity", "colorSource", "tip", "tipAlpha"];
 
     /// <summary>브러시 값의 JSON(이름표는 넣지 않음).</summary>
     public static JsonObject Write(BrushPreset preset)
@@ -58,6 +58,12 @@ public static class BrushFormat
             ["colorSource"] = EnumName(p.ColorSource),
         };
         foreach (var f in Ints) o[f.Key] = f.Get(p);
+        // 커스텀 모양은 있을 때만 쓴다(1.14.170 앱은 모르는 키를 받지 않음 — 그런 브러시는 1.14.171부터).
+        if (p.Tip is { } tip)
+        {
+            o["tip"] = Convert.ToBase64String(tip.Png);
+            o["tipAlpha"] = p.TipAlpha;
+        }
         return o;
     }
 
@@ -82,6 +88,16 @@ public static class BrushFormat
             Texture = ReadEnum(o["texture"], BrushTexture.None, prefix + "texture", context),
             ColorSource = ReadEnum(o["colorSource"], BrushColorSource.Primary, prefix + "colorSource", context),
         };
+        if (o["tip"] is { } tipNode)
+        {
+            if (ReadTip(tipNode) is { } tip) preset = preset with { Tip = tip };
+            else if (strict) context.Bad(prefix + "tip");
+        }
+        if (o["tipAlpha"] is { } tipAlpha)
+        {
+            if (AssetJson.TryBool(tipAlpha, out bool value)) preset = preset with { TipAlpha = value };
+            else if (strict) context.Bad(prefix + "tipAlpha");
+        }
         if (o["taperOpacity"] is { } taperOpacity)
         {
             if (AssetJson.TryBool(taperOpacity, out bool value)) preset = preset with { TaperOpacity = value };
@@ -94,6 +110,14 @@ public static class BrushFormat
             else if (strict) context.Bad(prefix + f.Key);
         }
         return context.Issues.Count > before ? null : preset.Normalized();
+    }
+
+    /// <summary>base64 PNG 모양(<see cref="BrushTip.FromPng"/>). 아니면 null.</summary>
+    internal static BrushTip? ReadTip(JsonNode node)
+    {
+        if (AssetJson.String(node) is not { Length: > 0 } text || text.Length > BrushTip.MaxPngBytes * 4 / 3 + 8) return null;
+        try { return BrushTip.FromPng(Convert.FromBase64String(text)); }
+        catch (FormatException) { return null; }
     }
 
     private static T ReadEnum<T>(JsonNode? node, T fallback, string field, AssetReadContext context) where T : struct, Enum

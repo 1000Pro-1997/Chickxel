@@ -11,6 +11,9 @@ public static class BrushPreview
     /// <summary>미리보기 기본 색(기본색 · 보조색 자리) — 밝은 바탕·어두운 바탕 모두에서 보이는 색.</summary>
     public static readonly Color32 DefaultPrimary = new(70, 150, 255), DefaultSecondary = new(255, 110, 80);
 
+    /// <summary>모양 미리보기에 쓰는 브러시: 이 모양으로 띄엄띄엄 찍는 16px 도장(필압으로 크기가 조금 바뀜).</summary>
+    public static BrushPreset TipSample(BrushTip tip) => new() { Tip = tip, Size = 16, Spacing = 10, PressureSize = 40 };
+
     public static PixelImage Render(BrushPreset preset, int width, int height, Color32? primary = null, Color32? secondary = null)
     {
         var image = new PixelImage(width, height);

@@ -643,6 +643,26 @@ UiStrings.Brush_TaperOpacity,Opaklığı da soldur,Fade opacity too
 UiStrings.Brush_TaperOpacityTip,Çizginin inceldiği yerde opaklık da azalır,"Where the stroke tapers, its opacity fades too"
 UiStrings.Brush_Taper,Başı ve sonu incelt,Taper start and end
 UiStrings.Brush_TaperTip,Açık: her çizginin başı ve sonu basınçtan bağımsız olarak ayarlanan uzunlukta incelir. Kapalı: kalınlık yalnızca basınç ve hızla değişir.,"On: the start and end of each stroke thin out over the set lengths, whatever the pressure. Off: width changes only with pressure and speed (lift while pressing hard and the end stays thick)."
+UiStrings.BrushTip_Custom,Özel,Custom
+UiStrings.BrushTip_CustomTip,İndirilen ya da yapılan bir resim şekliyle damgala (aşağıdan seç),Stamp a picture shape you downloaded or made (choose it below)
+UiStrings.BrushTip_List,Şekil,Shape
+UiStrings.BrushTip_ListTip,İndirilen ve yaptığınız şekiller,Shapes you downloaded and shapes you made
+UiStrings.BrushTip_Alpha,Saydamlığı kullan,Use transparency
+UiStrings.BrushTip_AlphaTip,Açık: şeklin yarı saydam kısımları daha açık boyar. Kapalı: şeklin her pikseli tam boyar.,On: semi-transparent parts of the shape paint lighter. Off: every pixel of the shape paints fully.
+UiStrings.BrushTip_Make,Şekil yap,Make a shape
+UiStrings.BrushTip_MakeTip,"Seçimden, geçerli hücreden veya PNG'den kendi fırça şeklinizi yapın (saydamlık dahil, kenar başına 64 px). Şekilleri yönet'ten yayınlayın.","Make your own brush shape from the selection, the current cel or a PNG file (transparency included, up to 64 px a side). Publish it online from Manage shapes."
+UiStrings.BrushTip_Manage,Şekilleri yönet…,Manage shapes…
+UiStrings.BrushTip_ManageTip,Varlık Yöneticisi › Fırçalar: web sitesinden daha fazla şekil alın ve kendinizinkini yayınlayın,Asset Manager › Brushes: get more shapes from the website and publish yours
+UiStrings.BrushTip_Empty,Henüz şekil yok. Bir tane yapın ya da Şekilleri yönet'ten web sitesinden alın.,"No shapes yet. Make one, or get shapes from the website in Manage shapes."
+UiStrings.BrushTip_InBrush,Bu fırçanın şekli,This brush's shape
+UiStrings.BrushTip_MakeTitle,Fırça şekli yap,Make a brush shape
+UiStrings.BrushTip_NamePrompt,Şekil adı:,Shape name:
+UiStrings.BrushTip_NewName,Şeklim {number},My shape {number}
+UiStrings.BrushTip_Made,"""{name}"" şekli yapıldı ve bu fırçada kullanıldı ({width}×{height} px).","Made the shape ""{name}"" and used it on this brush ({width}×{height} px)."
+UiStrings.BrushTip_Use,Bu şekille boya,Paint with this shape
+UiStrings.BrushTip_UseTip,Geçerli fırçayı bu şekle çevirir (alınan fırça için kendi kopyanız yapılır),Switches the Brush tool's current brush to this shape (a received brush gets a copy of your own)
+UiStrings.Assets_KindBrushTip,Fırça şekli,Brush shape
+UiStrings.Assets_ContentsBrushTips,{0} fırça şekli,Brush shapes: {0}
 UiStrings.GradientFill_ShapeGroup,Şekil,Shape
 UiStrings.GradientFill_ShapeInfo,"Rengin sürükleme boyunca nasıl değişeceğini seçin. Yansıma, dairesel, eşkenar dörtgen, kare ve açı bastığınız yerde ortalanır; uzunluk yarıçaptır. Tekrar geçişi birkaç kez uygular; ayna gidip gelir.","Choose how color changes along your drag. Reflected, radial, diamond, square and angle are centered where you press, and the drag length is the radius. Repeat runs the gradient several times within that length; mirror repeat goes back and forth so the seams join."
 UiStrings.GradientFill_Shape,Şekil,Shape

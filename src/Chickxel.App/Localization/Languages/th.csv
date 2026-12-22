@@ -643,6 +643,26 @@ UiStrings.Brush_TaperOpacity,จางความทึบด้วย,Fade opa
 UiStrings.Brush_TaperOpacityTip,ส่วนที่เรียวลงจะจางความทึบลงด้วย,"Where the stroke tapers, its opacity fades too"
 UiStrings.Brush_Taper,เรียวต้นและปลาย,Taper start and end
 UiStrings.Brush_TaperTip,เปิด: ต้นและปลายเส้นเรียวลงตามความยาวที่ตั้งไว้ ไม่ว่าแรงกดเท่าไร ปิด: ความหนาเปลี่ยนตามแรงกดและความเร็วเท่านั้น,"On: the start and end of each stroke thin out over the set lengths, whatever the pressure. Off: width changes only with pressure and speed (lift while pressing hard and the end stays thick)."
+UiStrings.BrushTip_Custom,กำหนดเอง,Custom
+UiStrings.BrushTip_CustomTip,ประทับด้วยรูปทรงภาพที่ดาวน์โหลดหรือสร้างเอง (เลือกด้านล่าง),Stamp a picture shape you downloaded or made (choose it below)
+UiStrings.BrushTip_List,รูปทรง,Shape
+UiStrings.BrushTip_ListTip,รูปทรงที่ดาวน์โหลดและที่สร้างเอง,Shapes you downloaded and shapes you made
+UiStrings.BrushTip_Alpha,ใช้ความโปร่งใส,Use transparency
+UiStrings.BrushTip_AlphaTip,เปิด: ส่วนโปร่งแสงของรูปทรงลงจางลง ปิด: ทุกพิกเซลของรูปทรงลงเต็ม,On: semi-transparent parts of the shape paint lighter. Off: every pixel of the shape paints fully.
+UiStrings.BrushTip_Make,สร้างรูปทรง,Make a shape
+UiStrings.BrushTip_MakeTip,สร้างรูปทรงแปรงจากส่วนที่เลือก เซลล์ปัจจุบัน หรือไฟล์ PNG (รวมความโปร่งใส ไม่เกิน 64px ต่อด้าน) เผยแพร่ได้จาก จัดการรูปทรง,"Make your own brush shape from the selection, the current cel or a PNG file (transparency included, up to 64 px a side). Publish it online from Manage shapes."
+UiStrings.BrushTip_Manage,จัดการรูปทรง…,Manage shapes…
+UiStrings.BrushTip_ManageTip,ตัวจัดการแอสเซท › แปรง: รับรูปทรงเพิ่มจากเว็บไซต์และเผยแพร่ของคุณ,Asset Manager › Brushes: get more shapes from the website and publish yours
+UiStrings.BrushTip_Empty,ยังไม่มีรูปทรง สร้างเอง หรือรับจากเว็บไซต์ใน จัดการรูปทรง,"No shapes yet. Make one, or get shapes from the website in Manage shapes."
+UiStrings.BrushTip_InBrush,รูปทรงของแปรงนี้,This brush's shape
+UiStrings.BrushTip_MakeTitle,สร้างรูปทรงแปรง,Make a brush shape
+UiStrings.BrushTip_NamePrompt,ชื่อรูปทรง:,Shape name:
+UiStrings.BrushTip_NewName,รูปทรงของฉัน {number},My shape {number}
+UiStrings.BrushTip_Made,"สร้างรูปทรง ""{name}"" และใช้กับแปรงนี้แล้ว ({width}×{height}px)","Made the shape ""{name}"" and used it on this brush ({width}×{height} px)."
+UiStrings.BrushTip_Use,วาดด้วยรูปทรงนี้,Paint with this shape
+UiStrings.BrushTip_UseTip,เปลี่ยนแปรงปัจจุบันเป็นรูปทรงนี้ (แปรงที่ได้รับจะสร้างสำเนาของคุณ),Switches the Brush tool's current brush to this shape (a received brush gets a copy of your own)
+UiStrings.Assets_KindBrushTip,รูปทรงแปรง,Brush shape
+UiStrings.Assets_ContentsBrushTips,รูปทรงแปรง {0} รายการ,Brush shapes: {0}
 UiStrings.GradientFill_ShapeGroup,รูปทรง,Shape
 UiStrings.GradientFill_ShapeInfo,เลือกว่าสีเปลี่ยนตามการลากอย่างไร แบบสะท้อน วงกลม ข้าวหลามตัด สี่เหลี่ยม และมุม มีศูนย์กลางที่จุดกด ความยาวที่ลากคือรัศมี การทำซ้ำจะวนไล่สีหลายรอบ แบบกระจกจะไปกลับ,"Choose how color changes along your drag. Reflected, radial, diamond, square and angle are centered where you press, and the drag length is the radius. Repeat runs the gradient several times within that length; mirror repeat goes back and forth so the seams join."
 UiStrings.GradientFill_Shape,รูปทรง,Shape

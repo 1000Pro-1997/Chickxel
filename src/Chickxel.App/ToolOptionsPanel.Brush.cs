@@ -71,10 +71,22 @@ public sealed partial class ToolOptionsPanel
         // ── 도장
         foreach (var s in BrushShapes)
             _brushShape.Add(s.Text, (g, r, b) => VectorIcons.Draw(g, s.Icon, r, 10, b, filled: true), s.Tip);
+        // 넷째 칸 = 커스텀 모양(받은·만든 브러시 모양 — 아래 줄에서 고름).
+        _brushShape.Add(UiStrings.BrushTip_Custom, (g, r, b) => VectorIcons.Draw(g, VectorIcon.Image, r, 10, b), UiStrings.BrushTip_CustomTip);
+        // 칸이 넷이라 도구 설정 폭에 들어가게 글만 보인다(모양은 풍선 도움말과 획 미리보기로).
+        for (int i = 0; i < _brushShape.Count; i++) _brushShape.SetIconVisible(i, false);
         _brushShape.SelectionChanged += (_, _) =>
         {
-            if (!_updating && _brushShape.SelectedIndex >= 0) EditBrush(p => p with { Shape = BrushShapes[_brushShape.SelectedIndex].Shape });
+            if (_updating || _brushShape.SelectedIndex < 0) return;
+            if (_brushShape.SelectedIndex < BrushShapes.Length)
+            {
+                _customTipPending = false;
+                EditBrush(p => p with { Shape = BrushShapes[_brushShape.SelectedIndex].Shape, Tip = null });
+                RefreshBrush();
+            }
+            else ChooseCustomTip();
         };
+        BuildBrushTipRow();
         _brushSize = BrushNum(1, BrushFootprint.MaxSize, "brush.size", UiStrings.Brush_SizeTip, (p, v) => p with { Size = v }, 1, 2, 3, 4, 6, 8, 12, 16, 24, 32);
         _brushSpacing = BrushNum(1, BrushPreset.MaxSpacing, "brush.preset.spacing", UiStrings.Brush_SpacingTip, (p, v) => p with { Spacing = v }, 1, 2, 3, 4, 6, 8, 12, 16);
         _brushTexture = Ui.Combo(150, UiStrings.Brush_TextureNone, UiStrings.Brush_TextureNoise, UiStrings.Brush_TextureOrdered);
@@ -89,6 +101,7 @@ public sealed partial class ToolOptionsPanel
         _brushShape.Tip(UiStrings.Brush_Shape);
         _brushTipBox = Ui.Group(UiStrings.Brush_TipGroup, Ui.Stack(
             _brushShape,
+            _brushTipRow,
             FormRow(UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_CAF69A1BB7, _brushSize, "px"),
             FormRow(UiStrings.Brush_Spacing, _brushSpacing, "px"),
             FormRow(UiStrings.Brush_Texture, _brushTexture),
@@ -243,7 +256,8 @@ public sealed partial class ToolOptionsPanel
             if (!ReferenceEquals(_brushList.ItemsSource, null) && _brushList.Items.OfType<BrushPreset>().FirstOrDefault(i => i.Id == p.Id) is { } shown && shown != p)
                 RefreshBrushListItems();
             _brushList.SelectedItem = _brushList.Items.OfType<BrushPreset>().FirstOrDefault(i => i.Id == p.Id);
-            _brushShape.SelectedIndex = Array.FindIndex(BrushShapes, s => s.Shape == p.Shape);
+            _brushShape.SelectedIndex = p.Tip is not null || _customTipPending ? BrushShapes.Length : Array.FindIndex(BrushShapes, s => s.Shape == p.Shape);
+            RefreshBrushTipRow(p);
             _brushSize.Value = p.Size;
             _brushSpacing.Value = p.Spacing;
             _brushTexture.SelectedIndex = (int)p.Texture;

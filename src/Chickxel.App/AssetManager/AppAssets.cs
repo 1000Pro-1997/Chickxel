@@ -401,6 +401,7 @@ public static class AppAssets
             { Recipe: { } recipe } => Store.SaveRecipe(recipe with { Id = "" }),
             { Gradient: { } gradient } => Store.SaveGradient(null, gradient with { Favorite = false }),
             { Script: { } script } => Store.SaveScript(script.Source, null, script.Scene),
+            { BrushTip: { } tip } => Store.SaveBrushTip(null, entry.DisplayName, tip),
             _ => null,
         }, UiStrings.Assets_ActionError) ? saved : null;
     }

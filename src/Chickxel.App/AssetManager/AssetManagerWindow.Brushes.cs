@@ -43,7 +43,7 @@ public sealed partial class AssetManagerWindow
         var ownNames = own.Select(p => p.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
         foreach (var preset in own.Where(p => query.Length == 0 || p.Name.Contains(query, StringComparison.CurrentCultureIgnoreCase)))
             _list.Items.Add(new ListBoxItem { Content = BrushRow(preset), Tag = preset, HorizontalContentAlignment = HorizontalAlignment.Stretch });
-        foreach (var entry in shown.Where(entry => entry.Source == AssetSources.Local && !ownNames.Contains(entry.Name)))
+        foreach (var entry in shown.Where(entry => entry.Source == AssetSources.Local && (entry.Kind == AssetKinds.BrushTip || !ownNames.Contains(entry.Name))))
             AddRow(entry, AssetRow(entry, mine: true));
         string? handle = AppAssets.MyHandle;
         foreach (var entry in shown.Where(entry => entry.Source != AssetSources.Local))
@@ -127,6 +127,19 @@ public sealed partial class AssetManagerWindow
     {
         if (stroke) _detail.Children.Add(BrushStroke(preset, 384, 144, 128, 48));
         _detail.Children.Add(Dim(BrushSummary(preset)));
+    }
+
+    /// <summary>
+    /// 브러시 도구로 바꾸고 지금 브러시를 이 모양으로 그리게 한 뒤 창을 닫는다. 지금 브러시가 받은 브러시(고칠 수 없음)면 이 모양을 쓴 내 브러시 사본을 만들어 고른다.
+    /// </summary>
+    private void UseBrushTip(BrushTip tip)
+    {
+        if (_shapeCtx is not { } ctx) return;
+        var current = ctx.BrushPreset;
+        if (ctx.IsInstalledBrush(current)) ctx.BrushPresetId = BrushActions.Add(ctx, current with { Tip = tip }).Id;
+        else ctx.EditBrushPreset(p => p with { Tip = tip });
+        ctx.Tool = ToolKind.Brush;
+        Close();
     }
 
     /// <summary>목록에서 내 브러시 <paramref name="preset"/>을 고른다(검색어를 비움).</summary>

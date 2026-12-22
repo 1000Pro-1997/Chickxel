@@ -643,6 +643,26 @@ UiStrings.Brush_TaperOpacity,不透明度も薄く,Fade opacity too
 UiStrings.Brush_TaperOpacityTip,細くなる部分は不透明度も薄くなります,"Where the stroke tapers, its opacity fades too"
 UiStrings.Brush_Taper,入り抜き,Taper start and end
 UiStrings.Brush_TaperTip,オン: 筆圧に関係なく、ストロークの始めと終わりを設定した長さだけ細くします。オフ: 太さは筆圧と速度だけで変わります(強く押したまま離すと最後まで太いまま)。,"On: the start and end of each stroke thin out over the set lengths, whatever the pressure. Off: width changes only with pressure and speed (lift while pressing hard and the end stays thick)."
+UiStrings.BrushTip_Custom,カスタム,Custom
+UiStrings.BrushTip_CustomTip,受け取った・作った絵の形で押します(下で形を選ぶ),Stamp a picture shape you downloaded or made (choose it below)
+UiStrings.BrushTip_List,形,Shape
+UiStrings.BrushTip_ListTip,受け取った形と自分で作った形,Shapes you downloaded and shapes you made
+UiStrings.BrushTip_Alpha,透明度を使う,Use transparency
+UiStrings.BrushTip_AlphaTip,オン: 形の半透明な所は薄く塗ります。オフ: 形がある所はすべてしっかり塗ります。,On: semi-transparent parts of the shape paint lighter. Off: every pixel of the shape paints fully.
+UiStrings.BrushTip_Make,形を作る,Make a shape
+UiStrings.BrushTip_MakeTip,選択範囲・今のセル・PNG ファイルから自分のブラシの形を作ります(透明度込み、1 辺 64px まで)。形の管理からオンラインに公開できます。,"Make your own brush shape from the selection, the current cel or a PNG file (transparency included, up to 64 px a side). Publish it online from Manage shapes."
+UiStrings.BrushTip_Manage,形を管理…,Manage shapes…
+UiStrings.BrushTip_ManageTip,アセットマネージャーのブラシ: ホームページから形を受け取り、自分の形を公開します,Asset Manager › Brushes: get more shapes from the website and publish yours
+UiStrings.BrushTip_Empty,まだ形がありません。形を作るか、形の管理でホームページから受け取ってください。,"No shapes yet. Make one, or get shapes from the website in Manage shapes."
+UiStrings.BrushTip_InBrush,このブラシの形,This brush's shape
+UiStrings.BrushTip_MakeTitle,ブラシの形を作る,Make a brush shape
+UiStrings.BrushTip_NamePrompt,形の名前:,Shape name:
+UiStrings.BrushTip_NewName,マイ形 {number},My shape {number}
+UiStrings.BrushTip_Made,形「{name}」を作り、このブラシに使いました({width}×{height}px)。,"Made the shape ""{name}"" and used it on this brush ({width}×{height} px)."
+UiStrings.BrushTip_Use,この形で描く,Paint with this shape
+UiStrings.BrushTip_UseTip,ブラシツールの今のブラシをこの形にします(受け取ったブラシなら自分用の複製を作る),Switches the Brush tool's current brush to this shape (a received brush gets a copy of your own)
+UiStrings.Assets_KindBrushTip,ブラシの形,Brush shape
+UiStrings.Assets_ContentsBrushTips,ブラシの形 {0} 個,Brush shapes: {0}
 UiStrings.GradientFill_ShapeGroup,形,Shape
 UiStrings.GradientFill_ShapeInfo,ドラッグに沿った色の変わり方を選びます。反射・円形・ひし形・四角・角度は押した所が中心で、ドラッグの長さが半径です。繰り返しはその長さの中で何度も、ミラーは行き来してつなげます。,"Choose how color changes along your drag. Reflected, radial, diamond, square and angle are centered where you press, and the drag length is the radius. Repeat runs the gradient several times within that length; mirror repeat goes back and forth so the seams join."
 UiStrings.GradientFill_Shape,形,Shape

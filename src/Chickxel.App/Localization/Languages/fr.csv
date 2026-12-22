@@ -647,6 +647,26 @@ UiStrings.Brush_TaperOpacity,Estomper aussi l'opacité,Fade opacity too
 UiStrings.Brush_TaperOpacityTip,"Là où le trait s'affine, son opacité diminue aussi","Where the stroke tapers, its opacity fades too"
 UiStrings.Brush_Taper,Effiler début et fin,Taper start and end
 UiStrings.Brush_TaperTip,"Activé : le début et la fin de chaque trait s'affinent sur les longueurs réglées, quelle que soit la pression. Désactivé : l'épaisseur ne change qu'avec la pression et la vitesse.","On: the start and end of each stroke thin out over the set lengths, whatever the pressure. Off: width changes only with pressure and speed (lift while pressing hard and the end stays thick)."
+UiStrings.BrushTip_Custom,Personnalisé,Custom
+UiStrings.BrushTip_CustomTip,Tamponner une forme d'image téléchargée ou créée (choisir ci-dessous),Stamp a picture shape you downloaded or made (choose it below)
+UiStrings.BrushTip_List,Forme,Shape
+UiStrings.BrushTip_ListTip,Formes téléchargées et vos formes,Shapes you downloaded and shapes you made
+UiStrings.BrushTip_Alpha,Utiliser la transparence,Use transparency
+UiStrings.BrushTip_AlphaTip,Activé : les parties translucides peignent plus clair. Désactivé : chaque pixel peint plein.,On: semi-transparent parts of the shape paint lighter. Off: every pixel of the shape paints fully.
+UiStrings.BrushTip_Make,Créer une forme,Make a shape
+UiStrings.BrushTip_MakeTip,"Créez votre forme de pinceau depuis la sélection, la cellule actuelle ou un PNG (transparence comprise, 64 px max par côté). Publiez-la via Gérer les formes.","Make your own brush shape from the selection, the current cel or a PNG file (transparency included, up to 64 px a side). Publish it online from Manage shapes."
+UiStrings.BrushTip_Manage,Gérer les formes…,Manage shapes…
+UiStrings.BrushTip_ManageTip,Gestionnaire d'assets › Pinceaux : obtenir d'autres formes du site et publier les vôtres,Asset Manager › Brushes: get more shapes from the website and publish yours
+UiStrings.BrushTip_Empty,Aucune forme pour l'instant. Créez-en une ou obtenez-en via Gérer les formes.,"No shapes yet. Make one, or get shapes from the website in Manage shapes."
+UiStrings.BrushTip_InBrush,Forme de ce pinceau,This brush's shape
+UiStrings.BrushTip_MakeTitle,Créer une forme de pinceau,Make a brush shape
+UiStrings.BrushTip_NamePrompt,Nom de la forme :,Shape name:
+UiStrings.BrushTip_NewName,Ma forme {number},My shape {number}
+UiStrings.BrushTip_Made,Forme « {name} » créée et utilisée sur ce pinceau ({width}×{height} px).,"Made the shape ""{name}"" and used it on this brush ({width}×{height} px)."
+UiStrings.BrushTip_Use,Peindre avec cette forme,Paint with this shape
+UiStrings.BrushTip_UseTip,Passe le pinceau actuel à cette forme (un pinceau reçu crée votre copie),Switches the Brush tool's current brush to this shape (a received brush gets a copy of your own)
+UiStrings.Assets_KindBrushTip,Forme de pinceau,Brush shape
+UiStrings.Assets_ContentsBrushTips,{0} forme(s) de pinceau,Brush shapes: {0}
 UiStrings.GradientFill_ShapeGroup,Forme,Shape
 UiStrings.GradientFill_ShapeInfo,"Choisissez comment la couleur change le long du glissé. Réfléchi, radial, losange, carré et angle sont centrés au point de départ ; la longueur est le rayon. Répéter enchaîne le dégradé plusieurs fois ; en miroir, aller-retour.","Choose how color changes along your drag. Reflected, radial, diamond, square and angle are centered where you press, and the drag length is the radius. Repeat runs the gradient several times within that length; mirror repeat goes back and forth so the seams join."
 UiStrings.GradientFill_Shape,Forme,Shape

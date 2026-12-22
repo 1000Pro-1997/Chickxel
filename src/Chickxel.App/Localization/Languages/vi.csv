@@ -643,6 +643,26 @@ UiStrings.Brush_TaperOpacity,Làm mờ cả độ mờ đục,Fade opacity too
 UiStrings.Brush_TaperOpacityTip,Chỗ nét thon lại thì độ mờ đục cũng giảm,"Where the stroke tapers, its opacity fades too"
 UiStrings.Brush_Taper,Thon đầu và cuối nét,Taper start and end
 UiStrings.Brush_TaperTip,"Bật: đầu và cuối mỗi nét thon lại theo độ dài đã đặt, bất kể lực nhấn. Tắt: độ dày chỉ đổi theo lực nhấn và tốc độ.","On: the start and end of each stroke thin out over the set lengths, whatever the pressure. Off: width changes only with pressure and speed (lift while pressing hard and the end stays thick)."
+UiStrings.BrushTip_Custom,Tùy chỉnh,Custom
+UiStrings.BrushTip_CustomTip,Đóng dấu bằng hình đã tải hoặc tự tạo (chọn bên dưới),Stamp a picture shape you downloaded or made (choose it below)
+UiStrings.BrushTip_List,Hình,Shape
+UiStrings.BrushTip_ListTip,Hình đã tải và hình tự tạo,Shapes you downloaded and shapes you made
+UiStrings.BrushTip_Alpha,Dùng độ trong suốt,Use transparency
+UiStrings.BrushTip_AlphaTip,Bật: phần bán trong suốt tô nhạt hơn. Tắt: mọi điểm ảnh của hình tô đầy.,On: semi-transparent parts of the shape paint lighter. Off: every pixel of the shape paints fully.
+UiStrings.BrushTip_Make,Tạo hình,Make a shape
+UiStrings.BrushTip_MakeTip,"Tạo hình cọ từ vùng chọn, ô hiện tại hoặc tệp PNG (gồm độ trong suốt, tối đa 64 px mỗi cạnh). Xuất bản trong Quản lý hình.","Make your own brush shape from the selection, the current cel or a PNG file (transparency included, up to 64 px a side). Publish it online from Manage shapes."
+UiStrings.BrushTip_Manage,Quản lý hình…,Manage shapes…
+UiStrings.BrushTip_ManageTip,Trình quản lý tài nguyên › Cọ: tải thêm hình từ trang web và xuất bản hình của bạn,Asset Manager › Brushes: get more shapes from the website and publish yours
+UiStrings.BrushTip_Empty,Chưa có hình. Hãy tạo hoặc tải từ trang web trong Quản lý hình.,"No shapes yet. Make one, or get shapes from the website in Manage shapes."
+UiStrings.BrushTip_InBrush,Hình của cọ này,This brush's shape
+UiStrings.BrushTip_MakeTitle,Tạo hình cọ,Make a brush shape
+UiStrings.BrushTip_NamePrompt,Tên hình:,Shape name:
+UiStrings.BrushTip_NewName,Hình của tôi {number},My shape {number}
+UiStrings.BrushTip_Made,"Đã tạo hình ""{name}"" và dùng cho cọ này ({width}×{height} px).","Made the shape ""{name}"" and used it on this brush ({width}×{height} px)."
+UiStrings.BrushTip_Use,Vẽ bằng hình này,Paint with this shape
+UiStrings.BrushTip_UseTip,Đổi cọ hiện tại sang hình này (cọ đã nhận sẽ tạo bản sao của bạn),Switches the Brush tool's current brush to this shape (a received brush gets a copy of your own)
+UiStrings.Assets_KindBrushTip,Hình cọ,Brush shape
+UiStrings.Assets_ContentsBrushTips,{0} hình cọ,Brush shapes: {0}
 UiStrings.GradientFill_ShapeGroup,Hình dạng,Shape
 UiStrings.GradientFill_ShapeInfo,"Chọn cách màu đổi theo hướng kéo. Phản chiếu, tròn, thoi, vuông và góc lấy chỗ nhấn làm tâm, độ dài kéo là bán kính. Lặp lại chạy dải màu nhiều lần; lặp gương đi rồi về.","Choose how color changes along your drag. Reflected, radial, diamond, square and angle are centered where you press, and the drag length is the radius. Repeat runs the gradient several times within that length; mirror repeat goes back and forth so the seams join."
 UiStrings.GradientFill_Shape,Hình,Shape

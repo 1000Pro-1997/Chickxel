@@ -42,6 +42,10 @@ public sealed record BrushPreset
     public string Name { get; init; } = "";
 
     public BrushShape Shape { get; init; } = BrushShape.Circle;
+    /// <summary>커스텀 모양(null = <see cref="Shape"/>의 사각·원·마름모). 있으면 이 그림을 도장 크기에 맞춰 찍는다(가장자리 흐림은 쓰지 않음).</summary>
+    public BrushTip? Tip { get; init; }
+    /// <summary>커스텀 모양의 불투명도를 덮는 정도로 쓸지(끄면 칸이 있으면 꽉 칠함).</summary>
+    public bool TipAlpha { get; init; } = true;
     /// <summary>도장 한 변(px, 1~<see cref="BrushFootprint.MaxSize"/>) — 가늘게·필압·속도·흔들림은 여기서 줄이거나 늘린다.</summary>
     public int Size { get; init; } = 3;
     /// <summary>도장 사이 거리(px, 1 = 이어진 선).</summary>

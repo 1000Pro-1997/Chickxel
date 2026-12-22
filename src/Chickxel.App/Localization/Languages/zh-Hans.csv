@@ -643,6 +643,26 @@ UiStrings.Brush_TaperOpacity,同时淡化不透明度,Fade opacity too
 UiStrings.Brush_TaperOpacityTip,笔画变细处不透明度也随之降低,"Where the stroke tapers, its opacity fades too"
 UiStrings.Brush_Taper,首尾渐细,Taper start and end
 UiStrings.Brush_TaperTip,开启：无论笔压如何，笔画首尾都按设定长度变细。关闭：粗细只随笔压和速度变化（用力按住时抬笔，末端仍然粗）。,"On: the start and end of each stroke thin out over the set lengths, whatever the pressure. Off: width changes only with pressure and speed (lift while pressing hard and the end stays thick)."
+UiStrings.BrushTip_Custom,自定义,Custom
+UiStrings.BrushTip_CustomTip,用下载或自制的图片形状盖印（在下方选择）,Stamp a picture shape you downloaded or made (choose it below)
+UiStrings.BrushTip_List,形状,Shape
+UiStrings.BrushTip_ListTip,下载的形状和自制的形状,Shapes you downloaded and shapes you made
+UiStrings.BrushTip_Alpha,使用透明度,Use transparency
+UiStrings.BrushTip_AlphaTip,开启：形状的半透明部分画得更淡。关闭：形状的每个像素都画满。,On: semi-transparent parts of the shape paint lighter. Off: every pixel of the shape paints fully.
+UiStrings.BrushTip_Make,制作形状,Make a shape
+UiStrings.BrushTip_MakeTip,用选区、当前单元格或 PNG 文件制作自己的画笔形状（含透明度，每边最多 64px）。可在“管理形状”中在线发布。,"Make your own brush shape from the selection, the current cel or a PNG file (transparency included, up to 64 px a side). Publish it online from Manage shapes."
+UiStrings.BrushTip_Manage,管理形状…,Manage shapes…
+UiStrings.BrushTip_ManageTip,资源管理器 › 画笔：从网站获取更多形状并发布你的形状,Asset Manager › Brushes: get more shapes from the website and publish yours
+UiStrings.BrushTip_Empty,还没有形状。制作一个，或在“管理形状”中从网站获取。,"No shapes yet. Make one, or get shapes from the website in Manage shapes."
+UiStrings.BrushTip_InBrush,此画笔的形状,This brush's shape
+UiStrings.BrushTip_MakeTitle,制作画笔形状,Make a brush shape
+UiStrings.BrushTip_NamePrompt,形状名称：,Shape name:
+UiStrings.BrushTip_NewName,我的形状 {number},My shape {number}
+UiStrings.BrushTip_Made,已制作形状“{name}”并用于此画笔（{width}×{height}px）。,"Made the shape ""{name}"" and used it on this brush ({width}×{height} px)."
+UiStrings.BrushTip_Use,用此形状绘制,Paint with this shape
+UiStrings.BrushTip_UseTip,把画笔工具的当前画笔换成此形状（收到的画笔会生成你的副本）,Switches the Brush tool's current brush to this shape (a received brush gets a copy of your own)
+UiStrings.Assets_KindBrushTip,画笔形状,Brush shape
+UiStrings.Assets_ContentsBrushTips,{0} 个画笔形状,Brush shapes: {0}
 UiStrings.GradientFill_ShapeGroup,形状,Shape
 UiStrings.GradientFill_ShapeInfo,选择颜色沿拖动方向如何变化。对称、径向、菱形、方形和角度以按下处为中心，拖动长度为半径。重复在该长度内多次重复渐变，镜像重复来回衔接。,"Choose how color changes along your drag. Reflected, radial, diamond, square and angle are centered where you press, and the drag length is the radius. Repeat runs the gradient several times within that length; mirror repeat goes back and forth so the seams join."
 UiStrings.GradientFill_Shape,形状,Shape

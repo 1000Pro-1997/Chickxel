@@ -11220,6 +11220,26 @@ Enter나 다른 도구·레이어·프레임으로 바꾸면 기본색(오른쪽
   <data name="Brush_TaperOpacityTip" xml:space="preserve"><value>가늘어지는 곳은 불투명도도 같이 옅어집니다</value></data>
   <data name="Brush_Taper" xml:space="preserve"><value>시작·끝 가늘게</value></data>
   <data name="Brush_TaperTip" xml:space="preserve"><value>켜면 필압과 상관없이 획의 처음과 끝을 정한 길이만큼 가늘게 합니다. 끄면 굵기는 필압·속도로만 바뀝니다(세게 누른 채 떼면 끝까지 굵음).</value></data>
+  <data name="BrushTip_Custom" xml:space="preserve"><value>커스텀</value></data>
+  <data name="BrushTip_CustomTip" xml:space="preserve"><value>받거나 만든 그림 모양으로 찍습니다(아래에서 모양을 고름)</value></data>
+  <data name="BrushTip_List" xml:space="preserve"><value>모양</value></data>
+  <data name="BrushTip_ListTip" xml:space="preserve"><value>받은 모양과 내가 만든 모양</value></data>
+  <data name="BrushTip_Alpha" xml:space="preserve"><value>투명도 쓰기</value></data>
+  <data name="BrushTip_AlphaTip" xml:space="preserve"><value>켜면 모양의 반투명한 칸은 옅게 칠합니다. 끄면 모양이 있는 칸은 모두 꽉 칠합니다.</value></data>
+  <data name="BrushTip_Make" xml:space="preserve"><value>모양 만들기</value></data>
+  <data name="BrushTip_MakeTip" xml:space="preserve"><value>선택 영역·지금 셀·PNG 파일로 내 브러시 모양을 만듭니다(투명도 포함, 한 변 64px까지). 만든 모양은 브러시 관리에서 홈페이지에 올릴 수 있습니다.</value></data>
+  <data name="BrushTip_Manage" xml:space="preserve"><value>모양 관리…</value></data>
+  <data name="BrushTip_ManageTip" xml:space="preserve"><value>에셋 관리자의 브러시 칸: 홈페이지에서 모양을 더 받고, 내가 만든 모양을 올립니다</value></data>
+  <data name="BrushTip_Empty" xml:space="preserve"><value>아직 모양이 없습니다. 모양 만들기로 만들거나 모양 관리에서 홈페이지 모양을 받으세요.</value></data>
+  <data name="BrushTip_InBrush" xml:space="preserve"><value>이 브러시의 모양</value></data>
+  <data name="BrushTip_MakeTitle" xml:space="preserve"><value>브러시 모양 만들기</value></data>
+  <data name="BrushTip_NamePrompt" xml:space="preserve"><value>모양 이름:</value></data>
+  <data name="BrushTip_NewName" xml:space="preserve"><value>내 모양 {number}</value></data>
+  <data name="BrushTip_Made" xml:space="preserve"><value>"{name}" 모양을 만들어 지금 브러시에 썼습니다({width}×{height}px).</value></data>
+  <data name="BrushTip_Use" xml:space="preserve"><value>이 모양으로 그리기</value></data>
+  <data name="BrushTip_UseTip" xml:space="preserve"><value>브러시 도구의 지금 브러시를 이 모양으로 바꿉니다(받은 브러시면 내 사본을 만듦)</value></data>
+  <data name="Assets_KindBrushTip" xml:space="preserve"><value>브러시 모양</value></data>
+  <data name="Assets_ContentsBrushTips" xml:space="preserve"><value>브러시 모양 {0}개</value></data>
   <data name="GradientFill_ShapeGroup" xml:space="preserve"><value>모양</value></data>
   <data name="GradientFill_ShapeInfo" xml:space="preserve"><value>끈 방향으로 색이 바뀌는 모양을 고릅니다. 반사·원형·마름모·네모·각도는 누른 곳이 가운데이고, 끈 길이가 반지름입니다. 반복은 그 길이 안에서 그라데이션을 여러 번 되풀이하고, 거울 반복은 갔다 오며 이어 붙입니다.</value></data>
   <data name="GradientFill_Shape" xml:space="preserve"><value>모양</value></data>

@@ -23,6 +23,11 @@ When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This 
 - **Where to paint** can limit the fill to the rectangle you drag, keep transparent areas (paint only over existing art and keep its opacity) and blend over the art instead of replacing it.
 - **Turn all effects off** goes back to a plain linear gradient.
 
+### Custom brush shapes
+- The Brush tool's Tip box has a fourth choice, **Custom**: pick a picture shape below it, and the brush stamps that shape at the brush size. **Use transparency** decides whether semi-transparent parts paint lighter or fully.
+- **Make a shape** turns the selection, the current cel or a PNG file into your own shape (up to 64 px a side); publish it from **Manage shapes…** (Asset Manager › Brushes) like other assets.
+- The website has a new Brush tips tab with 12 official shapes (star, heart, leaf, grass, splatter, cloud, sparkle, bristles, chalk, ring, raindrop, snowflake). A brush that uses a custom shape carries the shape with it when shared.
+
 ## v1.14.170 (2026-12-22)
 
 ### Brush tool with custom brushes

@@ -275,6 +275,7 @@ public static class AssetPreview
         GradientAsset gradient => new PackagePreview(Encode([new PngFrame(RenderGradient(gradient.Gradient, PngMaxSize, 16), PackageFrameMs)]), null),
         ShapeSetAsset shapes => new PackagePreview(Encode([new PngFrame(RenderShapeSet(shapes.Set.Shapes), PackageFrameMs)]), null),
         BrushAsset brush => new PackagePreview(Encode([new PngFrame(BrushPreview.Render(brush.Preset, PngMaxSize, PngMaxSize / 2), PackageFrameMs)]), null),
+        BrushTipAsset tip => new PackagePreview(Encode([new PngFrame(BrushPreview.Render(BrushPreview.TipSample(tip.Tip), PngMaxSize, PngMaxSize / 2), PackageFrameMs)]), null),
         _ => null,
     };
 
