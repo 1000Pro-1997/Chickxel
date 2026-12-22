@@ -193,7 +193,7 @@ public sealed partial class PixelTools
             list.Add(new JsonObject
             {
                 ["id"] = p.Id, ["name"] = p.Name, ["source"] = mine ? "mine" : "received",
-                ["shape"] = p.Shape.ToString().ToLowerInvariant(), ["size"] = p.Size, ["spacing"] = p.Spacing,
+                ["shape"] = p.Tip is not null ? "custom" : p.Shape.ToString().ToLowerInvariant(), ["size"] = p.Size, ["spacing"] = p.Spacing,
                 ["texture"] = p.Texture == BrushTexture.None ? "none" : $"{p.Texture.ToString().ToLowerInvariant()} {p.Density}%",
                 ["opacity"] = p.Opacity, ["softness"] = p.Softness,
                 ["taper"] = p.StartTaper > 0 || p.EndTaper > 0 ? $"start {p.StartTaper}px, end {p.EndTaper}px" : "none",

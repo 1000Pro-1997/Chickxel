@@ -214,7 +214,7 @@ public sealed partial class AssetManagerWindow : DialogBase
     {
         1 => [AssetKinds.Gradient],
         2 => [AssetKinds.ShapeSet],
-        3 => [AssetKinds.Brush],
+        3 => [AssetKinds.Brush, AssetKinds.BrushTip],
         _ => [AssetKinds.EffectRecipe, AssetKinds.EffectScript],
     };
 
@@ -223,14 +223,14 @@ public sealed partial class AssetManagerWindow : DialogBase
     {
         AssetKinds.Gradient => 1,
         AssetKinds.ShapeSet => 2,
-        AssetKinds.Brush => 3,
+        AssetKinds.Brush or AssetKinds.BrushTip => 3,
         _ => 0,
     };
 
     /// <summary>패키지가 보이는 종류 거르기 칸 번호(처음 나오는 효과·그라데이션·모양 펜 세트 에셋 기준).</summary>
     private static int FilterIndex(IEnumerable<string> kinds)
         => FilterIndex(kinds.FirstOrDefault(k => k is AssetKinds.Gradient or AssetKinds.EffectRecipe or AssetKinds.EffectScript or AssetKinds.ShapeSet
-            or AssetKinds.Brush));
+            or AssetKinds.Brush or AssetKinds.BrushTip));
 
     private string[] KindFilter => FilterKinds(_filter.SelectedIndex);
 
@@ -309,7 +309,9 @@ public sealed partial class AssetManagerWindow : DialogBase
         if (entry.Favorite) icons.Children.Add(Ui.Icon(VectorIcon.Star, 12, filled: true));
         icons.Children.Add(entry.ShapeSet is { } shapeSet
             ? new ToolOptionsPanel.StampView { Image = shapeSet.Shapes.FirstOrDefault(), Width = 16, Height = 16 }
-            : Ui.Icon(KindIcon(entry.Kind), 13));
+            : entry.BrushTip is { } tip
+                ? new ToolOptionsPanel.StampView { Image = tip.Image, Width = 16, Height = 16 }
+                : Ui.Icon(KindIcon(entry.Kind), 13));
         var name = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,6,*") };
         name.Children.Add(icons);
         var title = new TextBlock { Text = entry.DisplayName, Foreground = AppTheme.TextBrush, TextTrimming = TextTrimming.CharacterEllipsis };
@@ -336,6 +338,7 @@ public sealed partial class AssetManagerWindow : DialogBase
         AssetKinds.EffectScript => VectorIcon.Code,
         AssetKinds.ShapeSet => VectorIcon.Diamond,
         AssetKinds.Brush => VectorIcon.Brush,
+        AssetKinds.BrushTip => VectorIcon.Image,
         _ => VectorIcon.Sparkles,
     };
 }

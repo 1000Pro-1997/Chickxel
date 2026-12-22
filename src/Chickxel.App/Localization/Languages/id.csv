@@ -643,6 +643,26 @@ UiStrings.Brush_TaperOpacity,Pudarkan opasitas juga,Fade opacity too
 UiStrings.Brush_TaperOpacityTip,"Di bagian yang menipis, opasitas ikut memudar","Where the stroke tapers, its opacity fades too"
 UiStrings.Brush_Taper,Runcingkan awal dan akhir,Taper start and end
 UiStrings.Brush_TaperTip,"Aktif: awal dan akhir setiap goresan menipis sepanjang panjang yang diatur, apa pun tekanannya. Nonaktif: tebal hanya berubah menurut tekanan dan kecepatan.","On: the start and end of each stroke thin out over the set lengths, whatever the pressure. Off: width changes only with pressure and speed (lift while pressing hard and the end stays thick)."
+UiStrings.BrushTip_Custom,Kustom,Custom
+UiStrings.BrushTip_CustomTip,Cap bentuk gambar yang diunduh atau dibuat (pilih di bawah),Stamp a picture shape you downloaded or made (choose it below)
+UiStrings.BrushTip_List,Bentuk,Shape
+UiStrings.BrushTip_ListTip,Bentuk yang diunduh dan buatan Anda,Shapes you downloaded and shapes you made
+UiStrings.BrushTip_Alpha,Pakai transparansi,Use transparency
+UiStrings.BrushTip_AlphaTip,Aktif: bagian semitransparan mewarnai lebih tipis. Nonaktif: setiap piksel mewarnai penuh.,On: semi-transparent parts of the shape paint lighter. Off: every pixel of the shape paints fully.
+UiStrings.BrushTip_Make,Buat bentuk,Make a shape
+UiStrings.BrushTip_MakeTip,"Buat bentuk kuas dari seleksi, sel saat ini, atau PNG (dengan transparansi, hingga 64 px per sisi). Terbitkan dari Kelola bentuk.","Make your own brush shape from the selection, the current cel or a PNG file (transparency included, up to 64 px a side). Publish it online from Manage shapes."
+UiStrings.BrushTip_Manage,Kelola bentuk…,Manage shapes…
+UiStrings.BrushTip_ManageTip,Manajer Aset › Kuas: ambil bentuk lain dari situs web dan terbitkan milik Anda,Asset Manager › Brushes: get more shapes from the website and publish yours
+UiStrings.BrushTip_Empty,Belum ada bentuk. Buat satu atau ambil dari situs web di Kelola bentuk.,"No shapes yet. Make one, or get shapes from the website in Manage shapes."
+UiStrings.BrushTip_InBrush,Bentuk kuas ini,This brush's shape
+UiStrings.BrushTip_MakeTitle,Buat bentuk kuas,Make a brush shape
+UiStrings.BrushTip_NamePrompt,Nama bentuk:,Shape name:
+UiStrings.BrushTip_NewName,Bentuk saya {number},My shape {number}
+UiStrings.BrushTip_Made,"Bentuk ""{name}"" dibuat dan dipakai pada kuas ini ({width}×{height} px).","Made the shape ""{name}"" and used it on this brush ({width}×{height} px)."
+UiStrings.BrushTip_Use,Lukis dengan bentuk ini,Paint with this shape
+UiStrings.BrushTip_UseTip,Mengganti kuas saat ini ke bentuk ini (kuas yang diterima dibuatkan salinan Anda),Switches the Brush tool's current brush to this shape (a received brush gets a copy of your own)
+UiStrings.Assets_KindBrushTip,Bentuk kuas,Brush shape
+UiStrings.Assets_ContentsBrushTips,{0} bentuk kuas,Brush shapes: {0}
 UiStrings.GradientFill_ShapeGroup,Bentuk,Shape
 UiStrings.GradientFill_ShapeInfo,"Pilih cara warna berubah sepanjang seretan. Pantul, radial, belah ketupat, persegi, dan sudut berpusat di titik tekan; panjang seretan adalah jari-jari. Ulangi menjalankan gradasi beberapa kali; cermin bolak-balik.","Choose how color changes along your drag. Reflected, radial, diamond, square and angle are centered where you press, and the drag length is the radius. Repeat runs the gradient several times within that length; mirror repeat goes back and forth so the seams join."
 UiStrings.GradientFill_Shape,Bentuk,Shape

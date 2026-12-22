@@ -125,6 +125,7 @@ public static class AssetContent
     public static string FingerprintOf(string kind, IAssetData data) => FingerprintCache.GetValue(data, value => Hash(kind, value switch
     {
         BrushAsset brush => new BrushAsset("", brush.Preset with { Id = "", Name = "" }),
+        BrushTipAsset tip => tip with { Id = "", Name = "" },
         GradientAsset gradient => new GradientAsset("", gradient.Gradient with { Name = "", Favorite = false }),
         EffectRecipe recipe => recipe with { Id = "", Name = "", Description = null },
         ShapeSetAsset shapes => new ShapeSetAsset("", Unnamed(shapes.Set)),
@@ -204,6 +205,9 @@ public sealed record AssetEntry(string Id, string Kind, IAssetData Data)
 
     /// <summary>브러시 값(이름표 = 에셋 ID).</summary>
     public Edit.BrushPreset? Brush => Data is BrushAsset b ? b.Preset : null;
+
+    /// <summary>브러시 모양 에셋의 모양(아니면 null).</summary>
+    public Edit.BrushTip? BrushTip => Data is BrushTipAsset t ? t.Tip : null;
 }
 
 /// <summary>
@@ -277,6 +281,9 @@ public sealed class AssetCatalog
     public IReadOnlyList<AssetEntry> ShapeSets => Available(AssetKinds.ShapeSet);
 
     public IReadOnlyList<AssetEntry> Brushes => Available(AssetKinds.Brush);
+
+    /// <summary>브러시 모양 에셋(받은 것·내가 만든 것, 저장소 순서).</summary>
+    public IReadOnlyList<AssetEntry> BrushTips => Available(AssetKinds.BrushTip);
 
     public AssetEntry? Find(string id) => All.FirstOrDefault(entry => entry.Id == id);
 

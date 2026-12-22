@@ -643,6 +643,26 @@ UiStrings.Brush_TaperOpacity,Ослаблять и непрозрачность,
 UiStrings.Brush_TaperOpacityTip,"Там, где штрих сужается, падает и непрозрачность","Where the stroke tapers, its opacity fades too"
 UiStrings.Brush_Taper,Сужать начало и конец,Taper start and end
 UiStrings.Brush_TaperTip,Вкл.: начало и конец штриха сужаются на заданную длину независимо от нажима. Выкл.: толщина меняется только от нажима и скорости.,"On: the start and end of each stroke thin out over the set lengths, whatever the pressure. Off: width changes only with pressure and speed (lift while pressing hard and the end stays thick)."
+UiStrings.BrushTip_Custom,Своя,Custom
+UiStrings.BrushTip_CustomTip,Штамп формой-картинкой — скачанной или своей (выбор ниже),Stamp a picture shape you downloaded or made (choose it below)
+UiStrings.BrushTip_List,Форма,Shape
+UiStrings.BrushTip_ListTip,Скачанные и свои формы,Shapes you downloaded and shapes you made
+UiStrings.BrushTip_Alpha,Учитывать прозрачность,Use transparency
+UiStrings.BrushTip_AlphaTip,Вкл.: полупрозрачные части формы рисуют слабее. Выкл.: каждый пиксель формы рисует полностью.,On: semi-transparent parts of the shape paint lighter. Off: every pixel of the shape paints fully.
+UiStrings.BrushTip_Make,Создать форму,Make a shape
+UiStrings.BrushTip_MakeTip,"Создайте свою форму кисти из выделения, текущего кадра или PNG (с прозрачностью, до 64 px). Публикация — в «Управление формами».","Make your own brush shape from the selection, the current cel or a PNG file (transparency included, up to 64 px a side). Publish it online from Manage shapes."
+UiStrings.BrushTip_Manage,Управление формами…,Manage shapes…
+UiStrings.BrushTip_ManageTip,Менеджер ассетов › Кисти: больше форм с сайта и публикация своих,Asset Manager › Brushes: get more shapes from the website and publish yours
+UiStrings.BrushTip_Empty,Форм пока нет. Создайте или скачайте с сайта в «Управление формами».,"No shapes yet. Make one, or get shapes from the website in Manage shapes."
+UiStrings.BrushTip_InBrush,Форма этой кисти,This brush's shape
+UiStrings.BrushTip_MakeTitle,Создать форму кисти,Make a brush shape
+UiStrings.BrushTip_NamePrompt,Название формы:,Shape name:
+UiStrings.BrushTip_NewName,Моя форма {number},My shape {number}
+UiStrings.BrushTip_Made,Форма «{name}» создана и применена к этой кисти ({width}×{height} px).,"Made the shape ""{name}"" and used it on this brush ({width}×{height} px)."
+UiStrings.BrushTip_Use,Рисовать этой формой,Paint with this shape
+UiStrings.BrushTip_UseTip,Переключает текущую кисть на эту форму (для полученной кисти создаётся своя копия),Switches the Brush tool's current brush to this shape (a received brush gets a copy of your own)
+UiStrings.Assets_KindBrushTip,Форма кисти,Brush shape
+UiStrings.Assets_ContentsBrushTips,Форм кисти: {0},Brush shapes: {0}
 UiStrings.GradientFill_ShapeGroup,Форма,Shape
 UiStrings.GradientFill_ShapeInfo,"Выберите, как меняется цвет вдоль перетаскивания. Отражённый, радиальный, ромб, квадрат и угол строятся от точки нажатия; длина — радиус. Повтор прогоняет градиент несколько раз, зеркально — туда и обратно.","Choose how color changes along your drag. Reflected, radial, diamond, square and angle are centered where you press, and the drag length is the radius. Repeat runs the gradient several times within that length; mirror repeat goes back and forth so the seams join."
 UiStrings.GradientFill_Shape,Форма,Shape

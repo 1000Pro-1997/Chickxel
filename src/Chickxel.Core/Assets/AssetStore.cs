@@ -563,6 +563,14 @@ public sealed partial class AssetStore
         return SaveData(AssetKinds.Brush, BrushAsset.From(preset, id ?? ""), favorite: null, scene: null, sceneChanges: false);
     }
 
+    /// <summary>브러시 모양을 내 에셋으로 저장한다(<paramref name="id"/>가 있으면 그 자리를 바꿈). 이름이 틀리면 <see cref="InvalidDataException"/>.</summary>
+    public AssetEntry SaveBrushTip(string? id, string name, Edit.BrushTip tip)
+    {
+        var asset = new BrushTipAsset(id ?? "", name.Trim(), tip);
+        BrushTipFormat.Validate(asset);
+        return SaveData(AssetKinds.BrushTip, asset, favorite: null, scene: null, sceneChanges: false);
+    }
+
     /// <summary>
     /// 스크립트 원문을 스크립트 에셋으로 저장한다(이름·작성자는 원문의 선언). 패키지 가져오기와 같은 검사(<see cref="ScriptAssetFormat.Check"/>)를
     /// 통과하지 못하면 <see cref="AssetPackageException"/>. <paramref name="id"/>가 스크립트 에셋이면 그 자리의 원문과 미리보기 장면을 바꾸고
@@ -821,6 +829,7 @@ public sealed partial class AssetStore
         ScriptAsset script => script with { Id = id },
         ShapeSetAsset shapes => new ShapeSetAsset(id, ShapeSetAssetFormat.Copy(shapes.Set, id)),
         BrushAsset brush => BrushAsset.From(brush.Preset, id),
+        BrushTipAsset tip => tip with { Id = id },
         _ => data,
     };
 

@@ -72,6 +72,11 @@ public static class AssetKinds
 
     /// <summary>브러시를 처음 읽는 앱 버전.</summary>
     public const string BrushMinAppVersion = "1.14.170";
+    /// <summary>브러시 모양(커스텀 도장) 하나(<c>assets/brush-tips/*.json</c>, <see cref="BrushTipFormat"/>). 앱 1.14.171부터 읽는다(커스텀 모양이 든 브러시도).</summary>
+    public const string BrushTip = "brush-tip";
+
+    /// <summary>브러시 모양과 커스텀 모양이 든 브러시를 처음 읽는 앱 버전.</summary>
+    public const string BrushTipMinAppVersion = "1.14.171";
 
     public static IReadOnlyList<AssetKindDefinition> All { get; } =
     [
@@ -97,6 +102,10 @@ public static class AssetKinds
             BrushAssetFormat.Read,
             (value, id) => BrushAssetFormat.Write(((BrushAsset)value).Preset with { Id = id }),
             minAppVersion: BrushMinAppVersion),
+        new(BrushTip, "assets/brush-tips/", [".json"],
+            BrushTipFormat.Read,
+            (value, _) => BrushTipFormat.Write((BrushTipAsset)value),
+            minAppVersion: BrushTipMinAppVersion),
     ];
 
     public static AssetKindDefinition? Find(string? kind) => All.FirstOrDefault(definition => definition.Kind == kind);

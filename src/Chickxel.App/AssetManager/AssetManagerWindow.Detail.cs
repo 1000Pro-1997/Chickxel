@@ -70,7 +70,8 @@ public sealed partial class AssetManagerWindow
         AssetKinds.EffectScript => 2,
         AssetKinds.ShapeSet => 3,
         AssetKinds.Brush => 4,
-        _ => 5,
+        AssetKinds.BrushTip => 5,
+        _ => 6,
     };
 
     internal static string KindText(string kind) => kind switch
@@ -79,6 +80,7 @@ public sealed partial class AssetManagerWindow
         AssetKinds.EffectScript => UiStrings.Assets_KindScript,
         AssetKinds.ShapeSet => UiStrings.Assets_KindShapeSet,
         AssetKinds.Brush => UiStrings.Assets_KindBrush,
+        AssetKinds.BrushTip => UiStrings.Assets_KindBrushTip,
         _ => UiStrings.Assets_KindEffect,
     };
 
@@ -125,9 +127,12 @@ public sealed partial class AssetManagerWindow
         if (entry.ShapeSet is { } shapeSet)
             _detail.Children.Add(Dim(F(UiStrings.Assets_ShapeCount, shapeSet.Shapes.Count)));
         if (entry.Brush is { } brushPreset) BrushEntryPreview(brushPreset, stroke: entry.PreviewPath is null);
+        if (entry.BrushTip is { } brushTip && entry.PreviewPath is null) _detail.Children.Add(BrushStroke(Chickxel.Core.Edit.BrushPreview.TipSample(brushTip), 384, 192, 128, 64));
         var useBrush = entry.Brush is not null && _shapeCtx is not null
             ? Ui.Button(VectorIcon.Brush, UiStrings.Assets_UseBrush, (_, _) => UseBrush(entry.Id)).Tip(UiStrings.Assets_UseBrushTip)
-            : null;
+            : entry.BrushTip is { } useTip && _shapeCtx is not null
+                ? Ui.Button(VectorIcon.Brush, UiStrings.BrushTip_Use, (_, _) => UseBrushTip(useTip)).Tip(UiStrings.BrushTip_UseTip)
+                : null;
 
         if (entry.Recipe is { } recipe)
         {

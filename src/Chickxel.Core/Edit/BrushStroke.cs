@@ -125,15 +125,24 @@ public sealed class BrushStroke
         into.Clear();
         if (dab.Alpha <= 0) return;
         var p = Preset;
+        if (p.Tip is { } tip)
+        {
+            foreach (var (o, tipCoverage) in tip.Mask(dab.Size, p.TipAlpha))
+            {
+                var cell = new Point(dab.Center.X + o.X, dab.Center.Y + o.Y);
+                if (Textured(p, dab, cell)) continue;
+                float a = tipCoverage * dab.Alpha;
+                if (a > 0) into.Add((cell, a));
+            }
+            return;
+        }
         var fp = BrushFootprint.Get(p.Shape, dab.Size);
         double c = (dab.Size - 1) / 2.0 - fp.Start, radius = dab.Size / 2.0;
         double soft = p.Softness / 100.0;
-        double density = p.Density / 100.0;
         foreach (var o in fp.Offsets)
         {
             var cell = new Point(dab.Center.X + o.X, dab.Center.Y + o.Y);
-            if (p.Texture == BrushTexture.Noise && Unit(Hash(dab.Seed, (uint)cell.X * 73856093u ^ (uint)cell.Y * 19349663u), 0) >= density) continue;
-            if (p.Texture == BrushTexture.Ordered && (Bayer4[(cell.Y & 3) * 4 + (cell.X & 3)] + 0.5) / 16 >= density) continue;
+            if (Textured(p, dab, cell)) continue;
             double coverage = 1;
             if (soft > 0 && dab.Size > 2)
             {
@@ -150,6 +159,18 @@ public sealed class BrushStroke
             float a = (float)(coverage * dab.Alpha);
             if (a > 0) into.Add((cell, a));
         }
+    }
+
+    /// <summary>무늬가 이 칸을 빼는지(무작위 = 도장마다, 고정 = 캔버스 칸마다 — 밀도만큼 남김).</summary>
+    private static bool Textured(BrushPreset p, ResolvedDab dab, Point cell)
+    {
+        double density = p.Density / 100.0;
+        return p.Texture switch
+        {
+            BrushTexture.Noise => Unit(Hash(dab.Seed, (uint)cell.X * 73856093u ^ (uint)cell.Y * 19349663u), 0) >= density,
+            BrushTexture.Ordered => (Bayer4[(cell.Y & 3) * 4 + (cell.X & 3)] + 0.5) / 16 >= density,
+            _ => false,
+        };
     }
 
     /// <summary>0, 1, 2 … 를 0 → 1 → 0 → 1 … 로 오가는 삼각파.</summary>

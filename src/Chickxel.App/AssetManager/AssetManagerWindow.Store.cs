@@ -297,6 +297,7 @@ public sealed partial class AssetManagerWindow
                 AssetKinds.EffectScript => F(UiStrings.Assets_ContentsScripts, pair.Value),
                 AssetKinds.ShapeSet => F(UiStrings.Assets_ContentsShapeSets, pair.Value),
                 AssetKinds.Brush => F(UiStrings.Assets_ContentsBrushes, pair.Value),
+                AssetKinds.BrushTip => F(UiStrings.Assets_ContentsBrushTips, pair.Value),
                 _ => F(UiStrings.Assets_ContentsOther, pair.Key, pair.Value),
             }));
 

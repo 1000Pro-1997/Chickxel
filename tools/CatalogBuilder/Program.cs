@@ -10,16 +10,18 @@ namespace CatalogBuilder;
 /// <c>--shape-sets &lt;폴더&gt;</c>는 카탈로그를 건드리지 않고 앱에 넣지 않는 모양 펜 세트의 로컬 패키지·세트 파일만 쓴다(<see cref="LocalShapeSets"/>).
 /// <c>--gradients &lt;폴더&gt;</c>는 같은 방식으로 앱에 넣지 않는 공식 그라데이션 패키지만 쓴다(<see cref="LocalGradients"/>).
 /// <c>--brushes &lt;폴더&gt;</c>는 같은 방식으로 공식 브러시 패키지(기본 브러시 여섯 가지 포함)만 쓴다(<see cref="LocalBrushes"/>).
+/// <c>--brush-tips &lt;폴더&gt;</c>는 같은 방식으로 공식 브러시 모양 패키지만 쓴다(<see cref="LocalBrushTips"/>).
 /// </summary>
 public static class Program
 {
-    private const string Usage = "usage: dotnet run --project tools/CatalogBuilder -- [--check | --shape-sets <output folder> | --gradients <output folder> | --brushes <output folder>]";
+    private const string Usage = "usage: dotnet run --project tools/CatalogBuilder -- [--check | --shape-sets <output folder> | --gradients <output folder> | --brushes <output folder> | --brush-tips <output folder>]";
 
     public static int Main(string[] args)
     {
         if (args is ["--shape-sets", var folder]) return LocalShapeSets.Write(Path.GetFullPath(folder));
         if (args is ["--gradients", var gradients]) return LocalGradients.Write(Path.GetFullPath(gradients));
         if (args is ["--brushes", var brushes]) return LocalBrushes.Write(Path.GetFullPath(brushes));
+        if (args is ["--brush-tips", var tips]) return LocalBrushTips.Write(Path.GetFullPath(tips));
         bool check = args.Contains("--check");
         if (args.Any(arg => arg != "--check"))
         {
