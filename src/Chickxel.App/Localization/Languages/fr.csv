@@ -621,6 +621,8 @@ UiStrings.Brush_TaperMin,Taille minimale,Minimum size
 UiStrings.Brush_TaperMinTip,"Taille à l'extrémité la plus fine, en % de la taille","Size at the thinnest end, as a % of the size"
 UiStrings.Brush_TaperOpacity,Estomper aussi l'opacité,Fade opacity too
 UiStrings.Brush_TaperOpacityTip,"Là où le trait s'affine, son opacité diminue aussi","Where the stroke tapers, its opacity fades too"
+UiStrings.Brush_Taper,Effiler début et fin,Taper start and end
+UiStrings.Brush_TaperTip,"Activé : le début et la fin de chaque trait s'affinent sur les longueurs réglées, quelle que soit la pression. Désactivé : l'épaisseur ne change qu'avec la pression et la vitesse.","On: the start and end of each stroke thin out over the set lengths, whatever the pressure. Off: width changes only with pressure and speed (lift while pressing hard and the end stays thick)."
 UiStrings.Brush_Texture,Texture,Texture
 UiStrings.Brush_TextureNoise,Points aléatoires (aérographe),Random dots (spray)
 UiStrings.Brush_TextureNone,Aucune (plein),None (solid)

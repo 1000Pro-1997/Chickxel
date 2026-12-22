@@ -11192,6 +11192,8 @@ Enter나 다른 도구·레이어·프레임으로 바꾸면 기본색(오른쪽
   <data name="Brush_TaperMinTip" xml:space="preserve"><value>가늘어진 끝의 크기(크기의 %)</value></data>
   <data name="Brush_TaperOpacity" xml:space="preserve"><value>불투명도도 옅게</value></data>
   <data name="Brush_TaperOpacityTip" xml:space="preserve"><value>가늘어지는 곳은 불투명도도 같이 옅어집니다</value></data>
+  <data name="Brush_Taper" xml:space="preserve"><value>시작·끝 가늘게</value></data>
+  <data name="Brush_TaperTip" xml:space="preserve"><value>켜면 필압과 상관없이 획의 처음과 끝을 정한 길이만큼 가늘게 합니다. 끄면 굵기는 필압·속도로만 바뀝니다(세게 누른 채 떼면 끝까지 굵음).</value></data>
   <data name="Brush_PressureSize" xml:space="preserve"><value>필압 → 크기</value></data>
   <data name="Brush_PressureSizeTip" xml:space="preserve"><value>펜 필압이 크기에 주는 영향(%, 100 = 살짝 누르면 아주 가늘게)</value></data>
   <data name="Brush_PressureOpacity" xml:space="preserve"><value>필압 → 불투명도</value></data>

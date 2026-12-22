@@ -617,6 +617,8 @@ UiStrings.Brush_TaperMin,Мин. размер,Minimum size
 UiStrings.Brush_TaperMinTip,"Размер на самом тонком конце, в % от размера","Size at the thinnest end, as a % of the size"
 UiStrings.Brush_TaperOpacity,Ослаблять и непрозрачность,Fade opacity too
 UiStrings.Brush_TaperOpacityTip,"Там, где штрих сужается, падает и непрозрачность","Where the stroke tapers, its opacity fades too"
+UiStrings.Brush_Taper,Сужать начало и конец,Taper start and end
+UiStrings.Brush_TaperTip,Вкл.: начало и конец штриха сужаются на заданную длину независимо от нажима. Выкл.: толщина меняется только от нажима и скорости.,"On: the start and end of each stroke thin out over the set lengths, whatever the pressure. Off: width changes only with pressure and speed (lift while pressing hard and the end stays thick)."
 UiStrings.Brush_Texture,Текстура,Texture
 UiStrings.Brush_TextureNoise,Случайные точки (распылитель),Random dots (spray)
 UiStrings.Brush_TextureNone,Нет (сплошная),None (solid)
