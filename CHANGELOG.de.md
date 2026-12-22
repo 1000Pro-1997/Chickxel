@@ -2,6 +2,11 @@
 
 Dies ist eine Übersetzung von CHANGELOG.md (englisches Original) mit denselben Versionsüberschriften.
 
+## v1.14.172 (2026-12-22)
+
+### Weitere Korrekturen und Verbesserungen
+- Kleinere Fehler behoben.
+
 ## v1.14.171 (2026-12-22)
 
 ### Anfang und Ende verjüngen lässt sich ausschalten

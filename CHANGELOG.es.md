@@ -2,6 +2,11 @@
 
 Esta es una traducción de CHANGELOG.md (original en inglés) con los mismos encabezados de versión.
 
+## v1.14.172 (2026-12-22)
+
+### Otras correcciones y mejoras
+- Se corrigieron errores menores.
+
 ## v1.14.171 (2026-12-22)
 
 ### Se puede desactivar afinar inicio y final

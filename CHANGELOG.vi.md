@@ -2,6 +2,11 @@
 
 Tệp này là bản dịch của CHANGELOG.md (bản gốc tiếng Anh) và dùng cùng các tiêu đề phiên bản.
 
+## v1.14.172 (2026-12-22)
+
+### Các sửa lỗi và cải tiến khác
+- Sửa một số lỗi nhỏ.
+
 ## v1.14.171 (2026-12-22)
 
 ### Có thể tắt thon đầu và cuối nét
