@@ -67,11 +67,12 @@ public sealed partial class PixelTools
         "get_document", "get_image", "get_pixels", "list_skins", "list_skin_presets", "list_effect_types", "get_effects",
         "get_script_api", "preview_effects", "get_effect_maker_source", "check_effect_maker", "list_script_effects", "get_script_effect_source",
         "search_references", "get_reference", "get_style_rules", "get_tilemap", "get_tile_image", "get_tile_pixels", GetModelLayerTool,
+        ListBrushesTool, SearchStoreTool,
     ];
     /// <summary>문서 밖(참고 자료 보관소·개인 에셋·효과 만들기 편집기·3D 모델 탭)에만 쓰는 도구(문서를 고치지 않으므로 "지금 그림만"이어도 됨).</summary>
     private static readonly HashSet<string> LibraryTools =
     [
-        "add_reference", "set_reference_info", "save_script_effect", "set_effect_maker_source", "set_effect_maker_preview",
+        "add_reference", "set_reference_info", "save_script_effect", "set_effect_maker_source", "set_effect_maker_preview", OfferStoreTool,
         GetModelStateTool, SetModelTool, RenderModelTool, SetModelViewTool,
         // 애니메이션 탭(문서와 따로인 장면 — 새 탭으로 만들기는 빼고)
         GetAnimationTool, AddAnimObjectTool, SetAnimObjectTool, RemoveAnimObjectTool, SetAnimKeysTool, SetAnimSceneTool, SetAnimActionTool, RenderAnimationTool,
@@ -136,6 +137,8 @@ public sealed partial class PixelTools
                 "draw_pixels" => DrawPixels(name, a),
                 "set_pixels" => SetPixels(name, a),
                 "draw_shape" => DrawShape(name, a),
+                BrushStrokeTool => PaintBrushStroke(name, a),
+                ListBrushesTool => ListBrushes(),
                 "fill" => Fill(name, a),
                 "clear" => Clear(name, a),
                 "replace_color" => ReplaceColor(name, a),

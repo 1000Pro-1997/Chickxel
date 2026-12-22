@@ -113,6 +113,9 @@ public sealed partial class MainForm : IPixelateHost
     Task<string?> Ai.IAiHost.AskUserAsync(string question, IReadOnlyList<string> options, CancellationToken ct)
         => _chat?.AskUserAsync(question, options, ct) ?? Task.FromResult<string?>(null);
 
+    Task<bool?> Ai.IAiHost.OfferStoreAssetAsync(Ai.StoreAssetOffer offer, CancellationToken ct)
+        => _chat?.OfferStoreAssetAsync(offer, ct) ?? Task.FromResult<bool?>(null);
+
     string? IPixelateHost.BrowseFolder => _browser.CurrentFolder ?? _settings.LastFolder;
 
     PixelateInput? IPixelateHost.LoadPixelateSource(Visual owner, string path) => LoadPixelateSource(owner, path);

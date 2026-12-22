@@ -150,6 +150,10 @@ internal sealed class AiEditorCommands(IAiHost host)
         return Stroke(tool, t, img => Raster.Plot(img, points, color));
     }
 
+    /// <summary>다 그은 브러시 획을 셀에 칠한다(브러시 도구와 같은 엔진 — <see cref="BrushPaint"/>).</summary>
+    public int PaintBrush(string tool, CelTarget t, BrushStroke stroke, Color32 primary, Color32 secondary)
+        => Stroke(tool, t, img => BrushPaint.Paint(img, stroke, primary, secondary));
+
     public int Fill(string tool, CelTarget t, int x, int y, Color32 color, bool contiguous)
         => Stroke(tool, t, img => Raster.FloodFill(img, x, y, color, contiguous));
 

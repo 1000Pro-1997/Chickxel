@@ -259,6 +259,30 @@ UiStrings.AiTools_Frames,フレーム・タグ・リンクセル,"Frames, tags a
 UiStrings.AiTools_Frames_Tip,フレームの追加・削除・長さ変更、アニメーションタグの追加、セルのリンクを行います。,"Add, delete and time frames, add animation tags and link cels."
 UiStrings.AiTools_Generate,画像生成(自分のCodexを使用、Codexの使用量を消費),"Image generation (with your Codex, uses your Codex quota)"
 UiStrings.AiTools_Generate_Tip,自分のCodexログインで画像を生成し、ピクセルアートに変換します。Codexの使用量を消費します。,Generate a picture with your own Codex login and convert it to pixel art. Uses your Codex quota.
+UiStrings.AiTools_StoreAssets,ホームページのアセットを探して使う,Find assets on the website
+UiStrings.AiTools_StoreAssets_Tip,絵にぴったりの効果やブラシがホームページにあれば、AI が見つけてダウンロードしてよいか尋ねます。受け取るとそのアセットで描き、描き終えたらいいねできます(ダウンロード数と閲覧数が増えます)。,"When an effect or brush on the website fits the drawing, the AI finds it and asks whether to download it. If you do, it draws with it, and afterwards you can like it (downloading counts a download and a view)."
+UiStrings.AiStore_OfferTitle,この絵にぴったりの{kind}「{name}」がホームページにあります。ダウンロードして使ってもいいですか?,"The website has a {kind}, ""{name}"", that fits this drawing. Download it and use it?"
+UiStrings.AiStore_KindEffect,効果,effect
+UiStrings.AiStore_KindBrush,ブラシ,brush
+UiStrings.AiStore_Download,ダウンロード,Download
+UiStrings.AiStore_NoThanks,使わない,No thanks
+UiStrings.AiStore_WebPage,ホームページで見る,View on the website
+UiStrings.AiStore_FeedbackTitle,アセットは気に入りましたか?,Did you like the asset?
+UiStrings.AiStore_Like,いいね,Like
+UiStrings.AiStore_Close,閉じる,Close
+UiStrings.AiStore_Liked,いいねしました。ありがとう!,Liked. Thank you!
+UiStrings.AiStore_LikeSignIn,アセットにいいねするには Chickxel アカウントでログインしてください。,Sign in with your Chickxel account to like the asset.
+UiStrings.AiStore_LikeFailed,いいねできませんでした: {error},Couldn't like it: {error}
+UiStrings.AiStore_Downloading,「{name}」をダウンロードして使います。,"Downloading and using ""{name}""."
+UiStrings.AiStore_DeclinedLine,「{name}」はダウンロードしませんでした。,"Didn't download ""{name}""."
+UiStrings.AiStore_Offline,Couldn't get the website's asset list: {error},Couldn't get the website's asset list: {error}
+UiStrings.AiStore_NotFound,"The website has no package ""{id}"". Use an id from search_store_assets.","The website has no package ""{id}"". Use an id from search_store_assets."
+UiStrings.AiStore_AlreadyInstalled,"""{name}"" is already installed; use it directly without asking.","""{name}"" is already installed; use it directly without asking."
+UiStrings.AiStore_Declined,"The user declined ""{name}"". Continue without it and don't offer it again.","The user declined ""{name}"". Continue without it and don't offer it again."
+UiStrings.AiStore_InstallFailed,"Couldn't install ""{name}"". Continue without it.","Couldn't install ""{name}"". Continue without it."
+UiStrings.AiStore_Installed,"Installed ""{name}"". Draw with it:","Installed ""{name}"". Draw with it:"
+UiStrings.AiBrush_NotFound,"There is no brush ""{brush}"". Use an id or name from list_brushes.","There is no brush ""{brush}"". Use an id or name from list_brushes."
+UiStrings.AiBrush_BadPoints,"points must be 1–2000 [x, y] number pairs.","points must be 1–2000 [x, y] number pairs."
 UiStrings.AiTools_Layers,レイヤー,Layers
 UiStrings.AiTools_Layers_Tip,レイヤーの追加や名前・表示・不透明度・ピボットの変更、空のレイヤーや子レイヤーの作成と移動を行います。,"Add layers, change their name, visibility, opacity and pivot, and create and move empty layers and child layers."
 UiStrings.AiTools_OpenFile,ファイルを開く(パスで画像・プロジェクトを開く),Open files (opens images and projects by path)

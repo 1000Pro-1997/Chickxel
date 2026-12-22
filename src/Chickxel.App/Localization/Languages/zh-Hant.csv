@@ -259,6 +259,30 @@ UiStrings.AiTools_Frames,影格、標籤與連結儲存格,"Frames, tags and lin
 UiStrings.AiTools_Frames_Tip,新增、刪除影格及設定影格時間、新增動畫標籤並連結儲存格。,"Add, delete and time frames, add animation tags and link cels."
 UiStrings.AiTools_Generate,圖片生成（使用你的 Codex，消耗 Codex 額度）,"Image generation (with your Codex, uses your Codex quota)"
 UiStrings.AiTools_Generate_Tip,使用你自己的 Codex 登入生成圖片並轉換為像素藝術。會消耗你的 Codex 額度。,Generate a picture with your own Codex login and convert it to pixel art. Uses your Codex quota.
+UiStrings.AiTools_StoreAssets,在網站上尋找資源,Find assets on the website
+UiStrings.AiTools_StoreAssets_Tip,如果網站上有與畫面完全契合的效果或筆刷，AI 會找到並詢問是否下載。下載後用它繪製，畫完後可以按讚（會計入下載數和瀏覽數）。,"When an effect or brush on the website fits the drawing, the AI finds it and asks whether to download it. If you do, it draws with it, and afterwards you can like it (downloading counts a download and a view)."
+UiStrings.AiStore_OfferTitle,網站上有一個適合這幅畫的{kind}「{name}」。要下載使用嗎？,"The website has a {kind}, ""{name}"", that fits this drawing. Download it and use it?"
+UiStrings.AiStore_KindEffect,效果,effect
+UiStrings.AiStore_KindBrush,筆刷,brush
+UiStrings.AiStore_Download,下載,Download
+UiStrings.AiStore_NoThanks,不用了,No thanks
+UiStrings.AiStore_WebPage,在網站上查看,View on the website
+UiStrings.AiStore_FeedbackTitle,喜歡這個資源嗎？,Did you like the asset?
+UiStrings.AiStore_Like,按讚,Like
+UiStrings.AiStore_Close,關閉,Close
+UiStrings.AiStore_Liked,已按讚，謝謝！,Liked. Thank you!
+UiStrings.AiStore_LikeSignIn,請登入 Chickxel 帳號後再按讚。,Sign in with your Chickxel account to like the asset.
+UiStrings.AiStore_LikeFailed,按讚失敗：{error},Couldn't like it: {error}
+UiStrings.AiStore_Downloading,正在下載並使用「{name}」。,"Downloading and using ""{name}""."
+UiStrings.AiStore_DeclinedLine,未下載「{name}」。,"Didn't download ""{name}""."
+UiStrings.AiStore_Offline,Couldn't get the website's asset list: {error},Couldn't get the website's asset list: {error}
+UiStrings.AiStore_NotFound,"The website has no package ""{id}"". Use an id from search_store_assets.","The website has no package ""{id}"". Use an id from search_store_assets."
+UiStrings.AiStore_AlreadyInstalled,"""{name}"" is already installed; use it directly without asking.","""{name}"" is already installed; use it directly without asking."
+UiStrings.AiStore_Declined,"The user declined ""{name}"". Continue without it and don't offer it again.","The user declined ""{name}"". Continue without it and don't offer it again."
+UiStrings.AiStore_InstallFailed,"Couldn't install ""{name}"". Continue without it.","Couldn't install ""{name}"". Continue without it."
+UiStrings.AiStore_Installed,"Installed ""{name}"". Draw with it:","Installed ""{name}"". Draw with it:"
+UiStrings.AiBrush_NotFound,"There is no brush ""{brush}"". Use an id or name from list_brushes.","There is no brush ""{brush}"". Use an id or name from list_brushes."
+UiStrings.AiBrush_BadPoints,"points must be 1–2000 [x, y] number pairs.","points must be 1–2000 [x, y] number pairs."
 UiStrings.AiTools_Layers,圖層,Layers
 UiStrings.AiTools_Layers_Tip,新增圖層，變更其名稱、可見性、不透明度與樞紐點，並建立及移動空圖層與子圖層。,"Add layers, change their name, visibility, opacity and pivot, and create and move empty layers and child layers."
 UiStrings.AiTools_OpenFile,開啟檔案（依路徑開啟圖片與專案）,Open files (opens images and projects by path)

@@ -259,6 +259,30 @@ UiStrings.AiTools_Frames,"Кадры, теги и связанные сели","
 UiStrings.AiTools_Frames_Tip,"Добавление и удаление кадров, их длительность, теги анимации и связывание селей.","Add, delete and time frames, add animation tags and link cels."
 UiStrings.AiTools_Generate,"Генерация изображений (через ваш Codex, расходует лимит Codex)","Image generation (with your Codex, uses your Codex quota)"
 UiStrings.AiTools_Generate_Tip,Генерация изображения через ваш вход в Codex и преобразование в пиксель-арт. Расходует ваш лимит Codex.,Generate a picture with your own Codex login and convert it to pixel art. Uses your Codex quota.
+UiStrings.AiTools_StoreAssets,Искать ассеты на сайте,Find assets on the website
+UiStrings.AiTools_StoreAssets_Tip,"Если эффект или кисть с сайта подходит к рисунку, ИИ находит их и спрашивает, скачать ли. Если да, рисует ими, а потом можно поставить лайк (засчитываются загрузка и просмотр).","When an effect or brush on the website fits the drawing, the AI finds it and asks whether to download it. If you do, it draws with it, and afterwards you can like it (downloading counts a download and a view)."
+UiStrings.AiStore_OfferTitle,"На сайте есть {kind} «{name}», который подходит к этому рисунку. Скачать и использовать?","The website has a {kind}, ""{name}"", that fits this drawing. Download it and use it?"
+UiStrings.AiStore_KindEffect,эффект,effect
+UiStrings.AiStore_KindBrush,кисть,brush
+UiStrings.AiStore_Download,Скачать,Download
+UiStrings.AiStore_NoThanks,"Нет, спасибо",No thanks
+UiStrings.AiStore_WebPage,Открыть на сайте,View on the website
+UiStrings.AiStore_FeedbackTitle,Понравился ассет?,Did you like the asset?
+UiStrings.AiStore_Like,Нравится,Like
+UiStrings.AiStore_Close,Закрыть,Close
+UiStrings.AiStore_Liked,Лайк поставлен. Спасибо!,Liked. Thank you!
+UiStrings.AiStore_LikeSignIn,"Войдите в аккаунт Chickxel, чтобы поставить лайк.",Sign in with your Chickxel account to like the asset.
+UiStrings.AiStore_LikeFailed,Не удалось поставить лайк: {error},Couldn't like it: {error}
+UiStrings.AiStore_Downloading,Скачиваю и использую «{name}».,"Downloading and using ""{name}""."
+UiStrings.AiStore_DeclinedLine,«{name}» не скачан.,"Didn't download ""{name}""."
+UiStrings.AiStore_Offline,Couldn't get the website's asset list: {error},Couldn't get the website's asset list: {error}
+UiStrings.AiStore_NotFound,"The website has no package ""{id}"". Use an id from search_store_assets.","The website has no package ""{id}"". Use an id from search_store_assets."
+UiStrings.AiStore_AlreadyInstalled,"""{name}"" is already installed; use it directly without asking.","""{name}"" is already installed; use it directly without asking."
+UiStrings.AiStore_Declined,"The user declined ""{name}"". Continue without it and don't offer it again.","The user declined ""{name}"". Continue without it and don't offer it again."
+UiStrings.AiStore_InstallFailed,"Couldn't install ""{name}"". Continue without it.","Couldn't install ""{name}"". Continue without it."
+UiStrings.AiStore_Installed,"Installed ""{name}"". Draw with it:","Installed ""{name}"". Draw with it:"
+UiStrings.AiBrush_NotFound,"There is no brush ""{brush}"". Use an id or name from list_brushes.","There is no brush ""{brush}"". Use an id or name from list_brushes."
+UiStrings.AiBrush_BadPoints,"points must be 1–2000 [x, y] number pairs.","points must be 1–2000 [x, y] number pairs."
 UiStrings.AiTools_Layers,Слои,Layers
 UiStrings.AiTools_Layers_Tip,"Добавление слоёв, изменение их имени, видимости, непрозрачности и пивота, создание и перемещение пустых и дочерних слоёв.","Add layers, change their name, visibility, opacity and pivot, and create and move empty layers and child layers."
 UiStrings.AiTools_OpenFile,Открытие файлов (изображения и проекты по пути),Open files (opens images and projects by path)

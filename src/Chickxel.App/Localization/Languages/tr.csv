@@ -259,6 +259,30 @@ UiStrings.AiTools_Frames,"Kareler, etiketler ve bağlı hücreler","Frames, tags
 UiStrings.AiTools_Frames_Tip,"Kare ekle, sil ve zamanla; animasyon etiketleri ekle ve hücreleri bağla.","Add, delete and time frames, add animation tags and link cels."
 UiStrings.AiTools_Generate,"Resim üretimi (kendi Codex'inizle, Codex kotanızı kullanır)","Image generation (with your Codex, uses your Codex quota)"
 UiStrings.AiTools_Generate_Tip,Kendi Codex oturumunuzla bir resim üretip piksel sanatına dönüştürün. Codex kotanızı kullanır.,Generate a picture with your own Codex login and convert it to pixel art. Uses your Codex quota.
+UiStrings.AiTools_StoreAssets,Tìm tài nguyên trên trang web,Find assets on the website
+UiStrings.AiTools_StoreAssets_Tip,"Web sitesindeki bir efekt ya da fırça çizime uyuyorsa yapay zekâ onu bulur ve indirmek isteyip istemediğinizi sorar. Kabul ederseniz onunla çizer, sonra beğenebilirsiniz (indirme ve görüntülenme sayılır).","When an effect or brush on the website fits the drawing, the AI finds it and asks whether to download it. If you do, it draws with it, and afterwards you can like it (downloading counts a download and a view)."
+UiStrings.AiStore_OfferTitle,"Web sitesinde bu çizime uyan bir {kind} var: ""{name}"". İndirip kullanayım mı?","The website has a {kind}, ""{name}"", that fits this drawing. Download it and use it?"
+UiStrings.AiStore_KindEffect,efekt,effect
+UiStrings.AiStore_KindBrush,fırça,brush
+UiStrings.AiStore_Download,İndir,Download
+UiStrings.AiStore_NoThanks,"Hayır, teşekkürler",No thanks
+UiStrings.AiStore_WebPage,Web sitesinde gör,View on the website
+UiStrings.AiStore_FeedbackTitle,Varlığı beğendiniz mi?,Did you like the asset?
+UiStrings.AiStore_Like,Beğen,Like
+UiStrings.AiStore_Close,Kapat,Close
+UiStrings.AiStore_Liked,Beğenildi. Teşekkürler!,Liked. Thank you!
+UiStrings.AiStore_LikeSignIn,Varlığı beğenmek için Chickxel hesabınızla giriş yapın.,Sign in with your Chickxel account to like the asset.
+UiStrings.AiStore_LikeFailed,Beğenilemedi: {error},Couldn't like it: {error}
+UiStrings.AiStore_Downloading,"""{name}"" indirilip kullanılıyor.","Downloading and using ""{name}""."
+UiStrings.AiStore_DeclinedLine,"""{name}"" indirilmedi.","Didn't download ""{name}""."
+UiStrings.AiStore_Offline,Couldn't get the website's asset list: {error},Couldn't get the website's asset list: {error}
+UiStrings.AiStore_NotFound,"The website has no package ""{id}"". Use an id from search_store_assets.","The website has no package ""{id}"". Use an id from search_store_assets."
+UiStrings.AiStore_AlreadyInstalled,"""{name}"" is already installed; use it directly without asking.","""{name}"" is already installed; use it directly without asking."
+UiStrings.AiStore_Declined,"The user declined ""{name}"". Continue without it and don't offer it again.","The user declined ""{name}"". Continue without it and don't offer it again."
+UiStrings.AiStore_InstallFailed,"Couldn't install ""{name}"". Continue without it.","Couldn't install ""{name}"". Continue without it."
+UiStrings.AiStore_Installed,"Installed ""{name}"". Draw with it:","Installed ""{name}"". Draw with it:"
+UiStrings.AiBrush_NotFound,"There is no brush ""{brush}"". Use an id or name from list_brushes.","There is no brush ""{brush}"". Use an id or name from list_brushes."
+UiStrings.AiBrush_BadPoints,"points must be 1–2000 [x, y] number pairs.","points must be 1–2000 [x, y] number pairs."
 UiStrings.AiTools_Layers,Katmanlar,Layers
 UiStrings.AiTools_Layers_Tip,"Katman ekle; adını, görünürlüğünü, opaklığını ve pivotunu değiştir; boş katmanlar ve alt katmanlar oluştur ve taşı.","Add layers, change their name, visibility, opacity and pivot, and create and move empty layers and child layers."
 UiStrings.AiTools_OpenFile,Dosyaları aç (resimleri ve projeleri yoldan açar),Open files (opens images and projects by path)

@@ -49,6 +49,11 @@ public interface IAiHost
     /// <summary>모호한 선택을 채팅 입력란 위에서 사용자에게 묻는다. 취소·창 닫기는 null.</summary>
     Task<string?> AskUserAsync(string question, IReadOnlyList<string> options, CancellationToken ct);
 
+    /// <summary>
+    /// AI가 권하는 상점 에셋을 채팅 입력란 위 카드로 보이고 답을 기다린다: 받기 = true, 안 받기 = false, 취소·창 닫기 = null.
+    /// </summary>
+    Task<bool?> OfferStoreAssetAsync(StoreAssetOffer offer, CancellationToken ct);
+
     /// <summary>AI 그림 픽셀로 정리 창을 이 원본으로 연다(메뉴로 여는 것과 같이 기억한 설정·프리셋으로 — 사용자가 변환해 넣음).</summary>
     void ShowPixelate(PixelateInput input);
 

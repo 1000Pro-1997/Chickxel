@@ -25,6 +25,7 @@ public enum AiToolGroup
     OpenFile,
     Generate,
     Ask,
+    StoreAssets,
 }
 
 /// <summary>도구 묶음의 도구·이름·적용 범위.</summary>
@@ -63,6 +64,7 @@ public static class AiToolGroups
         AiToolGroup.Documents => ["new_project", "save_project", "set_document_title"],
         AiToolGroup.OpenFile => ["open_file"],
         AiToolGroup.Generate => ["generate_pixel_art"],
+        AiToolGroup.StoreAssets => PixelTools.StoreTools,
         _ => ["ask_user"],
     };
 
@@ -74,7 +76,7 @@ public static class AiToolGroups
     /// </summary>
     public static bool AppliesTo(AiToolGroup g, McpScope scope) => scope switch
     {
-        McpScope.External => g != AiToolGroup.Ask,
+        McpScope.External => g is not (AiToolGroup.Ask or AiToolGroup.StoreAssets),
         _ => g != AiToolGroup.Generate,
     };
 
@@ -95,6 +97,7 @@ public static class AiToolGroups
         AiToolGroup.Documents => UiStrings.AiTools_Documents,
         AiToolGroup.OpenFile => UiStrings.AiTools_OpenFile,
         AiToolGroup.Generate => UiStrings.AiTools_Generate,
+        AiToolGroup.StoreAssets => UiStrings.AiTools_StoreAssets,
         _ => UiStrings.AiTools_Ask,
     };
 
@@ -118,6 +121,7 @@ public static class AiToolGroups
             AiToolGroup.Documents => UiStrings.AiTools_Documents_Tip,
             AiToolGroup.OpenFile => UiStrings.AiTools_OpenFile_Tip,
             AiToolGroup.Generate => UiStrings.AiTools_Generate_Tip,
+            AiToolGroup.StoreAssets => UiStrings.AiTools_StoreAssets_Tip,
             _ => UiStrings.AiTools_Ask_Tip,
         };
         return text + "\n" + UiStrings.FormatAiTools_ToolList(tools: string.Join(", ", ToolsOf(g)));
@@ -141,6 +145,7 @@ public static class AiToolGroups
         AiToolGroup.Documents => "new documents, saving and titles",
         AiToolGroup.OpenFile => "opening files",
         AiToolGroup.Generate => "image generation",
+        AiToolGroup.StoreAssets => "finding and downloading effects and brushes from the Chickxel store",
         _ => "asking the user",
     };
 }
@@ -270,6 +275,14 @@ public static class AiGuides
     public static string Text(AiGuide g, IReadOnlyDictionary<string, string> custom)
         => custom.TryGetValue(g.ToString(), out var text) && !string.IsNullOrWhiteSpace(text) ? text : DefaultText(g);
 
+    /// <summary>홈페이지 에셋 찾기를 켰을 때 채팅 시스템 프롬프트에 붙이는 안내(모델이 읽으므로 영어).</summary>
+    private const string StoreAssetsGuide =
+        "Chickxel store assets (the user allows it): when a request could use a ready-made layer effect or Brush-tool brush (glow, outline, shine, sparkles, shake, " +
+        "dissolve, spray, chalk, dithered shading, scattered leaves or grass, tapered ink lines, ...), first check what the user already has (list_effect_types, list_brushes); " +
+        "if nothing fits, call search_store_assets. When one package fits the request exactly, call offer_store_asset with a short reason in the user's language " +
+        "and wait for the answer. If the user downloads it, draw with it (add_effect with the returned effect id, or paint_brush_stroke with the returned brush id) " +
+        "and mention in your reply which asset you used. If they decline or nothing fits, draw as usual. Don't search for small edits or pure pixel touch-ups.";
+
     /// <summary>
     /// 시스템 프롬프트에 붙일 부분: 끈 도구 묶음 안내와 켠 그리기 프롬프트(쓸 도구가 꺼진 것은 뺌). 모두 켜져 있고 프롬프트가 없으면 빈 문자열.
     /// </summary>
@@ -281,6 +294,11 @@ public static class AiGuides
             sb.Append("- The user turned off these tools in Chickxel: ")
               .Append(string.Join("; ", off.Select(g => AiToolGroups.ModelName(g) + " (" + string.Join(", ", AiToolGroups.ToolsOf(g)) + ")")))
               .AppendLine(". Calls to them are refused; do not plan around them, and tell the user briefly if the request needs one.");
+        if (scope == McpScope.Full && settings.ToolOn(AiToolGroup.StoreAssets))
+        {
+            if (sb.Length > 0) sb.AppendLine();
+            sb.AppendLine(StoreAssetsGuide);
+        }
         var guides = All.Where(g => settings.GuideOn(g) && (NeedsTools(g) is not { } need || settings.ToolOn(need))).ToList();
         if (guides.Count == 0) return sb.ToString().TrimEnd();
         if (sb.Length > 0) sb.AppendLine();

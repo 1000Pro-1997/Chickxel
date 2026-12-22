@@ -259,6 +259,30 @@ UiStrings.AiTools_Frames,"Frame, tag, dan cel tertaut","Frames, tags and linked 
 UiStrings.AiTools_Frames_Tip,"Tambah, hapus, dan atur waktu frame, tambahkan tag animasi, dan tautkan cel.","Add, delete and time frames, add animation tags and link cels."
 UiStrings.AiTools_Generate,"Pembuatan gambar (dengan Codex Anda, memakai kuota Codex Anda)","Image generation (with your Codex, uses your Codex quota)"
 UiStrings.AiTools_Generate_Tip,Buat gambar dengan login Codex Anda sendiri dan konversikan menjadi pixel art. Memakai kuota Codex Anda.,Generate a picture with your own Codex login and convert it to pixel art. Uses your Codex quota.
+UiStrings.AiTools_StoreAssets,Cari aset di situs web,Find assets on the website
+UiStrings.AiTools_StoreAssets_Tip,"Jika efek atau kuas di situs web cocok dengan gambar, AI menemukannya dan bertanya apakah ingin diunduh. Jika ya, AI menggambar dengannya, lalu Anda bisa menyukainya (unduhan dan tayangan dihitung).","When an effect or brush on the website fits the drawing, the AI finds it and asks whether to download it. If you do, it draws with it, and afterwards you can like it (downloading counts a download and a view)."
+UiStrings.AiStore_OfferTitle,"Situs web punya {kind} ""{name}"" yang cocok untuk gambar ini. Unduh dan gunakan?","The website has a {kind}, ""{name}"", that fits this drawing. Download it and use it?"
+UiStrings.AiStore_KindEffect,efek,effect
+UiStrings.AiStore_KindBrush,kuas,brush
+UiStrings.AiStore_Download,Unduh,Download
+UiStrings.AiStore_NoThanks,Tidak,No thanks
+UiStrings.AiStore_WebPage,Lihat di situs web,View on the website
+UiStrings.AiStore_FeedbackTitle,Apakah Anda menyukai asetnya?,Did you like the asset?
+UiStrings.AiStore_Like,Suka,Like
+UiStrings.AiStore_Close,Tutup,Close
+UiStrings.AiStore_Liked,Disukai. Terima kasih!,Liked. Thank you!
+UiStrings.AiStore_LikeSignIn,Masuk dengan akun Chickxel untuk menyukai aset.,Sign in with your Chickxel account to like the asset.
+UiStrings.AiStore_LikeFailed,Gagal menyukai: {error},Couldn't like it: {error}
+UiStrings.AiStore_Downloading,"Mengunduh dan memakai ""{name}"".","Downloading and using ""{name}""."
+UiStrings.AiStore_DeclinedLine,"""{name}"" tidak diunduh.","Didn't download ""{name}""."
+UiStrings.AiStore_Offline,Couldn't get the website's asset list: {error},Couldn't get the website's asset list: {error}
+UiStrings.AiStore_NotFound,"The website has no package ""{id}"". Use an id from search_store_assets.","The website has no package ""{id}"". Use an id from search_store_assets."
+UiStrings.AiStore_AlreadyInstalled,"""{name}"" is already installed; use it directly without asking.","""{name}"" is already installed; use it directly without asking."
+UiStrings.AiStore_Declined,"The user declined ""{name}"". Continue without it and don't offer it again.","The user declined ""{name}"". Continue without it and don't offer it again."
+UiStrings.AiStore_InstallFailed,"Couldn't install ""{name}"". Continue without it.","Couldn't install ""{name}"". Continue without it."
+UiStrings.AiStore_Installed,"Installed ""{name}"". Draw with it:","Installed ""{name}"". Draw with it:"
+UiStrings.AiBrush_NotFound,"There is no brush ""{brush}"". Use an id or name from list_brushes.","There is no brush ""{brush}"". Use an id or name from list_brushes."
+UiStrings.AiBrush_BadPoints,"points must be 1–2000 [x, y] number pairs.","points must be 1–2000 [x, y] number pairs."
 UiStrings.AiTools_Layers,Layer,Layers
 UiStrings.AiTools_Layers_Tip,"Tambahkan layer, ubah nama, visibilitas, opasitas, dan pivotnya, serta buat dan pindahkan layer kosong dan layer anak.","Add layers, change their name, visibility, opacity and pivot, and create and move empty layers and child layers."
 UiStrings.AiTools_OpenFile,Buka file (membuka gambar dan proyek berdasarkan path),Open files (opens images and projects by path)

@@ -385,6 +385,25 @@ public sealed class CommunityClient
     }
 
     /// <summary>
+    /// <c>POST /api/assets/{id}/view</c>: 패키지를 한 번 봤다고 알린다(서버는 올린 사람 자신의 것은 세지 않음 — 로그인했으면 토큰을 붙여 알아보게).
+    /// 지금 조회 수. 연결 실패 등은 <see cref="CommunityException"/>.
+    /// </summary>
+    public async Task<int> ViewAssetAsync(string id, CancellationToken cancellationToken = default)
+    {
+        var json = await SendAsync(HttpMethod.Post, "api/assets/" + Uri.EscapeDataString(id) + "/view", null, auth: IsSignedIn, _options.RequestTimeout, cancellationToken)
+            .ConfigureAwait(false);
+        return json?["views"]?.GetValue<int>() ?? 0;
+    }
+
+    /// <summary><c>PUT /api/assets/{id}/vote</c> <c>{ value: 1 | 0 }</c>: 패키지에 좋아요를 누르거나 거둔다(로그인 필요) → 지금 좋아요 수.</summary>
+    public async Task<int> LikeAssetAsync(string id, bool like, CancellationToken cancellationToken = default)
+    {
+        var json = await SendAsync(HttpMethod.Put, "api/assets/" + Uri.EscapeDataString(id) + "/vote", Json(new JsonObject { ["value"] = like ? 1 : 0 }), auth: true,
+            _options.RequestTimeout, cancellationToken).ConfigureAwait(false);
+        return json?["likes"]?.GetValue<int>() ?? 0;
+    }
+
+    /// <summary>
     /// <c>GET /api/supporters</c>: 개발자에게 커피를 사 주고 공개를 고른 사람(최근 순). 공개 조회라 토큰을 붙이지 않는다. 연결 실패 등은 <see cref="CommunityException"/>.
     /// </summary>
     public async Task<IReadOnlyList<CommunitySupporter>> GetSupportersAsync(CancellationToken cancellationToken = default)

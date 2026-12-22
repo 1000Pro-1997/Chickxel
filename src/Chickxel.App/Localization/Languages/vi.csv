@@ -259,6 +259,30 @@ UiStrings.AiTools_Frames,"Khung hình, tag và cel liên kết","Frames, tags an
 UiStrings.AiTools_Frames_Tip,"Thêm, xóa và đặt thời lượng khung hình, thêm tag hoạt ảnh và liên kết cel.","Add, delete and time frames, add animation tags and link cels."
 UiStrings.AiTools_Generate,"Tạo ảnh (bằng Codex của bạn, dùng hạn mức Codex của bạn)","Image generation (with your Codex, uses your Codex quota)"
 UiStrings.AiTools_Generate_Tip,Tạo ảnh bằng tài khoản Codex của chính bạn và chuyển thành pixel art. Dùng hạn mức Codex của bạn.,Generate a picture with your own Codex login and convert it to pixel art. Uses your Codex quota.
+UiStrings.AiTools_StoreAssets,ค้นหาแอสเซทบนเว็บไซต์,Find assets on the website
+UiStrings.AiTools_StoreAssets_Tip,"Nếu hiệu ứng hoặc cọ trên trang web hợp với hình, AI sẽ tìm và hỏi có tải về không. Nếu đồng ý, AI vẽ bằng nó và sau đó bạn có thể thích (tính một lượt tải và một lượt xem).","When an effect or brush on the website fits the drawing, the AI finds it and asks whether to download it. If you do, it draws with it, and afterwards you can like it (downloading counts a download and a view)."
+UiStrings.AiStore_OfferTitle,"Trang web có {kind} ""{name}"" hợp với hình này. Tải về và dùng nhé?","The website has a {kind}, ""{name}"", that fits this drawing. Download it and use it?"
+UiStrings.AiStore_KindEffect,hiệu ứng,effect
+UiStrings.AiStore_KindBrush,cọ,brush
+UiStrings.AiStore_Download,Tải về,Download
+UiStrings.AiStore_NoThanks,"Không, cảm ơn",No thanks
+UiStrings.AiStore_WebPage,Xem trên trang web,View on the website
+UiStrings.AiStore_FeedbackTitle,Bạn có thích tài nguyên này không?,Did you like the asset?
+UiStrings.AiStore_Like,Thích,Like
+UiStrings.AiStore_Close,Đóng,Close
+UiStrings.AiStore_Liked,Đã thích. Cảm ơn!,Liked. Thank you!
+UiStrings.AiStore_LikeSignIn,Đăng nhập tài khoản Chickxel để thích tài nguyên.,Sign in with your Chickxel account to like the asset.
+UiStrings.AiStore_LikeFailed,Không thể thích: {error},Couldn't like it: {error}
+UiStrings.AiStore_Downloading,"Đang tải và dùng ""{name}"".","Downloading and using ""{name}""."
+UiStrings.AiStore_DeclinedLine,"Không tải ""{name}"".","Didn't download ""{name}""."
+UiStrings.AiStore_Offline,Couldn't get the website's asset list: {error},Couldn't get the website's asset list: {error}
+UiStrings.AiStore_NotFound,"The website has no package ""{id}"". Use an id from search_store_assets.","The website has no package ""{id}"". Use an id from search_store_assets."
+UiStrings.AiStore_AlreadyInstalled,"""{name}"" is already installed; use it directly without asking.","""{name}"" is already installed; use it directly without asking."
+UiStrings.AiStore_Declined,"The user declined ""{name}"". Continue without it and don't offer it again.","The user declined ""{name}"". Continue without it and don't offer it again."
+UiStrings.AiStore_InstallFailed,"Couldn't install ""{name}"". Continue without it.","Couldn't install ""{name}"". Continue without it."
+UiStrings.AiStore_Installed,"Installed ""{name}"". Draw with it:","Installed ""{name}"". Draw with it:"
+UiStrings.AiBrush_NotFound,"There is no brush ""{brush}"". Use an id or name from list_brushes.","There is no brush ""{brush}"". Use an id or name from list_brushes."
+UiStrings.AiBrush_BadPoints,"points must be 1–2000 [x, y] number pairs.","points must be 1–2000 [x, y] number pairs."
 UiStrings.AiTools_Layers,Lớp,Layers
 UiStrings.AiTools_Layers_Tip,"Thêm lớp, đổi tên, hiển thị, độ mờ đục và điểm xoay, đồng thời tạo và di chuyển lớp trống và lớp con.","Add layers, change their name, visibility, opacity and pivot, and create and move empty layers and child layers."
 UiStrings.AiTools_OpenFile,Mở tệp (mở ảnh và dự án theo đường dẫn),Open files (opens images and projects by path)
