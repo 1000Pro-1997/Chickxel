@@ -110,4 +110,21 @@ public class BrushTipTests
         Assert.Null(tip.Footprint(4, alpha: false).Coverages);
         Assert.Same(withAlpha, tip.Footprint(4, alpha: true));
     }
+
+    [Fact]
+    public void Official_tips_are_installed_by_default_and_a_deleted_one_stays_deleted()
+    {
+        using var dir = new TempDir();
+        var store = AssetStore.Open(Path.Combine(dir.Path, "Assets"));
+
+        Assert.Empty(BundledPackages.Sync(store).Errors);
+
+        var tips = store.Catalog.BrushTips;
+        Assert.Equal(OfficialBrushTips.Items.Select(OfficialBrushTips.PackageId), tips.Select(e => e.Store!.PackageId));
+        Assert.All(tips, e => Assert.Equal(AssetSources.Bundled, e.Source));
+        Assert.All(tips, e => Assert.NotNull(e.BrushTip));
+        store.Remove(tips[0].Id);
+        Assert.False(BundledPackages.Sync(store).Changed);
+        Assert.Equal(OfficialBrushTips.Items.Count - 1, store.Catalog.BrushTips.Count);
+    }
 }
