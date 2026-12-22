@@ -32,7 +32,11 @@ public sealed partial class ToolOptionsPanel
     private NumericUpDown _brushJitterPos = null!, _brushJitterSize = null!, _brushJitterHue = null!, _brushJitterSat = null!, _brushJitterBright = null!;
     private NumericUpDown _brushColorPeriod = null!;
     private ComboBox _brushTexture = null!, _brushColorSource = null!;
-    private CheckBox _brushTaperOpacity = null!;
+    private CheckBox _brushTaperOpacity = null!, _brushTaper = null!;
+    /// <summary>시작·끝 가늘게 줄들(체크를 끄면 숨김).</summary>
+    private Control _brushTaperRows = null!;
+    /// <summary>시작·끝 가늘게를 다시 켤 때 되살릴 길이(마지막으로 켜져 있던 값, 처음은 가늘어지는 펜 값).</summary>
+    private (int Start, int End) _lastTaper = (12, 16);
     private Control _brushDensityRow = null!, _brushColorPeriodRow = null!;
     private NumericUpDown _stabilizer = null!, _smudgeStrength = null!, _smudgeSize = null!;
     private ComboBox _smudgeMode = null!;
@@ -91,6 +95,9 @@ public sealed partial class ToolOptionsPanel
             _brushDensityRow));
 
         // ── 굵기 변화
+        _brushTaper = Check(UiStrings.Brush_Taper, UiStrings.Brush_TaperTip, on => EditBrush(p => on
+            ? p with { StartTaper = _lastTaper.Start, EndTaper = _lastTaper.End }
+            : p with { StartTaper = 0, EndTaper = 0 }));
         _brushStartTaper = BrushNum(0, BrushPreset.MaxTaper, "brush.preset.taper", UiStrings.Brush_StartTaperTip, (p, v) => p with { StartTaper = v }, 0, 4, 8, 12, 16, 24, 32, 64);
         _brushEndTaper = BrushNum(0, BrushPreset.MaxTaper, "brush.preset.taper", UiStrings.Brush_EndTaperTip, (p, v) => p with { EndTaper = v }, 0, 4, 8, 12, 16, 24, 32, 64);
         _brushTaperMin = BrushNum(0, 100, "brush.preset.taperMin", UiStrings.Brush_TaperMinTip, (p, v) => p with { TaperMinSize = v }, 0, 10, 25, 33, 50, 75);
@@ -98,11 +105,15 @@ public sealed partial class ToolOptionsPanel
         _brushPressureSize = BrushNum(0, 100, "brush.preset.pressure", UiStrings.Brush_PressureSizeTip, (p, v) => p with { PressureSize = v }, 0, 25, 50, 75, 100);
         _brushPressureOpacity = BrushNum(0, 100, "brush.preset.pressure", UiStrings.Brush_PressureOpacityTip, (p, v) => p with { PressureOpacity = v }, 0, 25, 50, 75, 100);
         _brushSpeedSize = BrushNum(-100, 100, "brush.preset.speed", UiStrings.Brush_SpeedSizeTip, (p, v) => p with { SpeedSize = v }, -100, -50, -25, 0, 25, 50, 100);
+        _brushTaperRows = new StackPanel
+        {
+            Spacing = 2,
+            Children = { FormRow(UiStrings.Brush_StartTaper, _brushStartTaper, "px"), FormRow(UiStrings.Brush_EndTaper, _brushEndTaper, "px"),
+                FormRow(UiStrings.Brush_TaperMin, _brushTaperMin, "%"), _brushTaperOpacity },
+        };
         _brushDynamicsBox = InfoGroup(UiStrings.Brush_DynamicsGroup, UiStrings.Brush_DynamicsInfo, Ui.Stack(
-            FormRow(UiStrings.Brush_StartTaper, _brushStartTaper, "px"),
-            FormRow(UiStrings.Brush_EndTaper, _brushEndTaper, "px"),
-            FormRow(UiStrings.Brush_TaperMin, _brushTaperMin, "%"),
-            _brushTaperOpacity,
+            _brushTaper,
+            _brushTaperRows,
             FormRow(UiStrings.Brush_PressureSize, _brushPressureSize, "%"),
             FormRow(UiStrings.Brush_PressureOpacity, _brushPressureOpacity, "%"),
             FormRow(UiStrings.Brush_SpeedSize, _brushSpeedSize, "%")));
@@ -238,6 +249,10 @@ public sealed partial class ToolOptionsPanel
             _brushTexture.SelectedIndex = (int)p.Texture;
             _brushDensity.Value = p.Density;
             _brushDensityRow.IsVisible = p.Texture != BrushTexture.None;
+            bool tapered = p.StartTaper > 0 || p.EndTaper > 0;
+            if (tapered) _lastTaper = (p.StartTaper, p.EndTaper);
+            _brushTaper.IsChecked = tapered;
+            _brushTaperRows.IsVisible = tapered;
             _brushStartTaper.Value = p.StartTaper;
             _brushEndTaper.Value = p.EndTaper;
             _brushTaperMin.Value = p.TaperMinSize;

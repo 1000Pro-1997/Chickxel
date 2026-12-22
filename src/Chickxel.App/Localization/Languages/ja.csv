@@ -617,6 +617,8 @@ UiStrings.Brush_TaperMin,最小サイズ,Minimum size
 UiStrings.Brush_TaperMinTip,いちばん細い端のサイズ(サイズの%),"Size at the thinnest end, as a % of the size"
 UiStrings.Brush_TaperOpacity,不透明度も薄く,Fade opacity too
 UiStrings.Brush_TaperOpacityTip,細くなる部分は不透明度も薄くなります,"Where the stroke tapers, its opacity fades too"
+UiStrings.Brush_Taper,入り抜き,Taper start and end
+UiStrings.Brush_TaperTip,オン: 筆圧に関係なく、ストロークの始めと終わりを設定した長さだけ細くします。オフ: 太さは筆圧と速度だけで変わります(強く押したまま離すと最後まで太いまま)。,"On: the start and end of each stroke thin out over the set lengths, whatever the pressure. Off: width changes only with pressure and speed (lift while pressing hard and the end stays thick)."
 UiStrings.Brush_Texture,テクスチャ,Texture
 UiStrings.Brush_TextureNoise,ランダムな点(スプレー),Random dots (spray)
 UiStrings.Brush_TextureNone,なし(べた塗り),None (solid)

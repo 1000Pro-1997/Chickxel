@@ -617,6 +617,8 @@ UiStrings.Brush_TaperMin,Ukuran minimum,Minimum size
 UiStrings.Brush_TaperMinTip,"Ukuran di ujung tertipis, dalam % ukuran","Size at the thinnest end, as a % of the size"
 UiStrings.Brush_TaperOpacity,Pudarkan opasitas juga,Fade opacity too
 UiStrings.Brush_TaperOpacityTip,"Di bagian yang menipis, opasitas ikut memudar","Where the stroke tapers, its opacity fades too"
+UiStrings.Brush_Taper,Runcingkan awal dan akhir,Taper start and end
+UiStrings.Brush_TaperTip,"Aktif: awal dan akhir setiap goresan menipis sepanjang panjang yang diatur, apa pun tekanannya. Nonaktif: tebal hanya berubah menurut tekanan dan kecepatan.","On: the start and end of each stroke thin out over the set lengths, whatever the pressure. Off: width changes only with pressure and speed (lift while pressing hard and the end stays thick)."
 UiStrings.Brush_Texture,Tekstur,Texture
 UiStrings.Brush_TextureNoise,Titik acak (semprot),Random dots (spray)
 UiStrings.Brush_TextureNone,Tidak ada (penuh),None (solid)

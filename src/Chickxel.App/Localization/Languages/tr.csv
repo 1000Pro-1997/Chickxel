@@ -617,6 +617,8 @@ UiStrings.Brush_TaperMin,En küçük boyut,Minimum size
 UiStrings.Brush_TaperMinTip,En ince uçtaki boyut (boyutun %'si),"Size at the thinnest end, as a % of the size"
 UiStrings.Brush_TaperOpacity,Opaklığı da soldur,Fade opacity too
 UiStrings.Brush_TaperOpacityTip,Çizginin inceldiği yerde opaklık da azalır,"Where the stroke tapers, its opacity fades too"
+UiStrings.Brush_Taper,Başı ve sonu incelt,Taper start and end
+UiStrings.Brush_TaperTip,Açık: her çizginin başı ve sonu basınçtan bağımsız olarak ayarlanan uzunlukta incelir. Kapalı: kalınlık yalnızca basınç ve hızla değişir.,"On: the start and end of each stroke thin out over the set lengths, whatever the pressure. Off: width changes only with pressure and speed (lift while pressing hard and the end stays thick)."
 UiStrings.Brush_Texture,Doku,Texture
 UiStrings.Brush_TextureNoise,Rastgele noktalar (sprey),Random dots (spray)
 UiStrings.Brush_TextureNone,Yok (dolu),None (solid)

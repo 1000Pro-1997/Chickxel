@@ -617,6 +617,8 @@ UiStrings.Brush_TaperMin,Kích thước nhỏ nhất,Minimum size
 UiStrings.Brush_TaperMinTip,Kích thước ở đầu mảnh nhất (% của kích thước),"Size at the thinnest end, as a % of the size"
 UiStrings.Brush_TaperOpacity,Làm mờ cả độ mờ đục,Fade opacity too
 UiStrings.Brush_TaperOpacityTip,Chỗ nét thon lại thì độ mờ đục cũng giảm,"Where the stroke tapers, its opacity fades too"
+UiStrings.Brush_Taper,Thon đầu và cuối nét,Taper start and end
+UiStrings.Brush_TaperTip,"Bật: đầu và cuối mỗi nét thon lại theo độ dài đã đặt, bất kể lực nhấn. Tắt: độ dày chỉ đổi theo lực nhấn và tốc độ.","On: the start and end of each stroke thin out over the set lengths, whatever the pressure. Off: width changes only with pressure and speed (lift while pressing hard and the end stays thick)."
 UiStrings.Brush_Texture,Vân,Texture
 UiStrings.Brush_TextureNoise,Chấm ngẫu nhiên (phun),Random dots (spray)
 UiStrings.Brush_TextureNone,Không (đặc),None (solid)

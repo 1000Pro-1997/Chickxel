@@ -5888,6 +5888,8 @@ A canvas you leave empty (auto), or an empty row, follows another side face draw
   <data name="Brush_TaperMinTip" xml:space="preserve"><value>Size at the thinnest end, as a % of the size</value></data>
   <data name="Brush_TaperOpacity" xml:space="preserve"><value>Fade opacity too</value></data>
   <data name="Brush_TaperOpacityTip" xml:space="preserve"><value>Where the stroke tapers, its opacity fades too</value></data>
+  <data name="Brush_Taper" xml:space="preserve"><value>Taper start and end</value></data>
+  <data name="Brush_TaperTip" xml:space="preserve"><value>On: the start and end of each stroke thin out over the set lengths, whatever the pressure. Off: width changes only with pressure and speed (lift while pressing hard and the end stays thick).</value></data>
   <data name="Brush_PressureSize" xml:space="preserve"><value>Pressure → size</value></data>
   <data name="Brush_PressureSizeTip" xml:space="preserve"><value>How much pen pressure affects size (%; 100 = a light touch is very thin)</value></data>
   <data name="Brush_PressureOpacity" xml:space="preserve"><value>Pressure → opacity</value></data>

@@ -2,6 +2,12 @@
 
 When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This English file is the original; write the same section in Korean in `CHANGELOG.ko.md` with the same heading (`## vX.Y.Z (date)`). Optional `CHANGELOG.<language>.md` files use the same headings. Inside a section, give each change a one-line summary subheading (`### Subheading`) followed directly by two to five short bullet points (`- Sentence`). The release notes and the app's update window read these version sections, preferring the selected UI language and falling back to English.
 
+## 미배포
+
+### Taper start and end can be turned off
+- The Brush tool's Dynamics box has a **Taper start and end** check box. Turn it off and stroke width follows only pen pressure and speed, so lifting while pressing hard keeps the end thick.
+- Turning it back on restores the last taper lengths.
+
 ## v1.14.170 (2026-12-22)
 
 ### Brush tool with custom brushes

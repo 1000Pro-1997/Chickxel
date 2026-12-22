@@ -617,6 +617,8 @@ UiStrings.Brush_TaperMin,ขนาดเล็กสุด,Minimum size
 UiStrings.Brush_TaperMinTip,ขนาดที่ปลายบางสุด (% ของขนาด),"Size at the thinnest end, as a % of the size"
 UiStrings.Brush_TaperOpacity,จางความทึบด้วย,Fade opacity too
 UiStrings.Brush_TaperOpacityTip,ส่วนที่เรียวลงจะจางความทึบลงด้วย,"Where the stroke tapers, its opacity fades too"
+UiStrings.Brush_Taper,เรียวต้นและปลาย,Taper start and end
+UiStrings.Brush_TaperTip,เปิด: ต้นและปลายเส้นเรียวลงตามความยาวที่ตั้งไว้ ไม่ว่าแรงกดเท่าไร ปิด: ความหนาเปลี่ยนตามแรงกดและความเร็วเท่านั้น,"On: the start and end of each stroke thin out over the set lengths, whatever the pressure. Off: width changes only with pressure and speed (lift while pressing hard and the end stays thick)."
 UiStrings.Brush_Texture,พื้นผิว,Texture
 UiStrings.Brush_TextureNoise,จุดสุ่ม (สเปรย์),Random dots (spray)
 UiStrings.Brush_TextureNone,ไม่มี (ทึบ),None (solid)

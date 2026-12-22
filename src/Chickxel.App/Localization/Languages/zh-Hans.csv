@@ -617,6 +617,8 @@ UiStrings.Brush_TaperMin,最小大小,Minimum size
 UiStrings.Brush_TaperMinTip,最细端的大小（大小的百分比）,"Size at the thinnest end, as a % of the size"
 UiStrings.Brush_TaperOpacity,同时淡化不透明度,Fade opacity too
 UiStrings.Brush_TaperOpacityTip,笔画变细处不透明度也随之降低,"Where the stroke tapers, its opacity fades too"
+UiStrings.Brush_Taper,首尾渐细,Taper start and end
+UiStrings.Brush_TaperTip,开启：无论笔压如何，笔画首尾都按设定长度变细。关闭：粗细只随笔压和速度变化（用力按住时抬笔，末端仍然粗）。,"On: the start and end of each stroke thin out over the set lengths, whatever the pressure. Off: width changes only with pressure and speed (lift while pressing hard and the end stays thick)."
 UiStrings.Brush_Texture,纹理,Texture
 UiStrings.Brush_TextureNoise,随机点（喷枪）,Random dots (spray)
 UiStrings.Brush_TextureNone,无（实心）,None (solid)

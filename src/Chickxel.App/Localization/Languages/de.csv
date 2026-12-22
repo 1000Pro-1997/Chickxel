@@ -621,6 +621,8 @@ UiStrings.Brush_TaperMin,Mindestgröße,Minimum size
 UiStrings.Brush_TaperMinTip,Größe am dünnsten Ende in % der Größe,"Size at the thinnest end, as a % of the size"
 UiStrings.Brush_TaperOpacity,Auch Deckkraft ausblenden,Fade opacity too
 UiStrings.Brush_TaperOpacityTip,"Wo der Strich dünner wird, nimmt auch die Deckkraft ab","Where the stroke tapers, its opacity fades too"
+UiStrings.Brush_Taper,Anfang und Ende verjüngen,Taper start and end
+UiStrings.Brush_TaperTip,"An: Anfang und Ende jedes Strichs werden über die eingestellten Längen dünner, unabhängig vom Druck. Aus: Die Breite ändert sich nur mit Druck und Geschwindigkeit.","On: the start and end of each stroke thin out over the set lengths, whatever the pressure. Off: width changes only with pressure and speed (lift while pressing hard and the end stays thick)."
 UiStrings.Brush_Texture,Struktur,Texture
 UiStrings.Brush_TextureNoise,Zufällige Punkte (Sprühen),Random dots (spray)
 UiStrings.Brush_TextureNone,Keine (voll),None (solid)
