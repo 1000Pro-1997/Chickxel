@@ -127,7 +127,7 @@ public sealed partial class AssetManagerWindow
         if (entry.ShapeSet is { } shapeSet)
             _detail.Children.Add(Dim(F(UiStrings.Assets_ShapeCount, shapeSet.Shapes.Count)));
         if (entry.Brush is { } brushPreset) BrushEntryPreview(brushPreset, stroke: entry.PreviewPath is null);
-        if (entry.BrushTip is { } brushTip && entry.PreviewPath is null) _detail.Children.Add(BrushStroke(Chickxel.Core.Edit.BrushPreview.TipSample(brushTip), 384, 192, 128, 64));
+        if (entry.BrushTip is { } brushTip && entry.PreviewPath is null) _detail.Children.Add(new ToolOptionsPanel.StampView { Image = Chickxel.Core.Edit.BrushPreview.TipCard(brushTip, 128, 64), Width = 384, Height = 192, HorizontalAlignment = HorizontalAlignment.Left });
         var useBrush = entry.Brush is not null && _shapeCtx is not null
             ? Ui.Button(VectorIcon.Brush, UiStrings.Assets_UseBrush, (_, _) => UseBrush(entry.Id)).Tip(UiStrings.Assets_UseBrushTip)
             : entry.BrushTip is { } useTip && _shapeCtx is not null
