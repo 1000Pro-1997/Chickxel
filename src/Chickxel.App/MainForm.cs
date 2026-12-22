@@ -1354,6 +1354,8 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         _canvas.FocusOpacity = s.FocusLayerOpacity;
         _ctx.PencilBrush = (s.BrushSize, s.BrushShape);
         _ctx.EraserBrush = (s.EraserBrushSize, s.EraserBrushShape);
+        _ctx.PencilTip = s.PencilTip is { Length: > 0 } tipPng ? Chickxel.Core.IO.BrushFormat.ParseTip(tipPng) : null;
+        _ctx.PencilTipAlpha = s.PencilTipAlpha;
         _ctx.FillTolerance = s.FillTolerance;
         _ctx.FillColorMode = s.FillColorMode;
         _ctx.FillDiagonal = s.FillDiagonal;
@@ -1612,6 +1614,8 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         s.FocusLayerOpacity = _canvas.FocusOpacity;
         (s.BrushSize, s.BrushShape) = _ctx.PencilBrush;
         (s.EraserBrushSize, s.EraserBrushShape) = _ctx.EraserBrush;
+        s.PencilTip = _ctx.PencilTip is { } pencilTip ? Convert.ToBase64String(pencilTip.Png) : null;
+        s.PencilTipAlpha = _ctx.PencilTipAlpha;
         s.FillTolerance = _ctx.FillTolerance;
         s.FillColorMode = _ctx.FillColorMode;
         s.FillDiagonal = _ctx.FillDiagonal;

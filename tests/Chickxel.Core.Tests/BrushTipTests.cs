@@ -97,4 +97,17 @@ public class BrushTipTests
         Assert.Equal(tip, entry.BrushTip);
         Assert.Throws<InvalidDataException>(() => store.SaveBrushTip(null, " ", tip));
     }
+
+    [Fact]
+    public void Pencil_footprint_from_a_tip_keeps_cells_and_coverage()
+    {
+        var tip = BrushTip.FromImage(Art())!;
+        var withAlpha = tip.Footprint(4, alpha: true);
+        Assert.True(withAlpha.IsCustom);
+        Assert.Equal(8, withAlpha.Offsets.Count);
+        Assert.NotNull(withAlpha.Coverages);
+        Assert.All(withAlpha.Offsets, o => Assert.True(withAlpha.Contains(o.X, o.Y)));
+        Assert.Null(tip.Footprint(4, alpha: false).Coverages);
+        Assert.Same(withAlpha, tip.Footprint(4, alpha: true));
+    }
 }

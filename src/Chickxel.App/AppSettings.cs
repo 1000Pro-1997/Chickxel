@@ -147,6 +147,10 @@ public sealed class AppSettings
     /// <summary>지우개 브러시(연필 쪽과 따로 기억).</summary>
     public int EraserBrushSize { get; set; } = 1;
     public BrushShape EraserBrushShape { get; set; } = BrushShape.Square;
+    /// <summary>연필 쪽 브러시의 커스텀 모양(base64 PNG, null = 사각·원·마름모).</summary>
+    public string? PencilTip { get; set; }
+    /// <summary>연필 쪽 커스텀 모양의 투명도 쓰기.</summary>
+    public bool PencilTipAlpha { get; set; } = true;
     /// <summary>채우기 허용 오차(0~100%).</summary>
     public int FillTolerance { get; set; }
     /// <summary>채우기·스마트 선택 색 비교 방식(없던 설정은 기본 = 채널 차이 최댓값).</summary>

@@ -293,8 +293,28 @@ public sealed partial class EditorContext : IDisposable
         set { if (!Enum.IsDefined(value)) value = BrushShape.Square; if (_brushShape == value) return; _brushShape = value; OptionsChanged(); }
     }
 
-    /// <summary>현재 브러시 도장(모양·크기).</summary>
-    public BrushFootprint Brush => BrushFootprint.Get(_brushShape, _brushSize);
+    private BrushTip? _pencilTip;
+    private bool _pencilTipAlpha = true;
+
+    /// <summary>연필 쪽 브러시의 커스텀 모양(null = <see cref="BrushShape"/>). 지우개는 쓰지 않는다(<see cref="UsesPencilTip"/>).</summary>
+    public BrushTip? PencilTip
+    {
+        get => _pencilTip;
+        set { if (Equals(_pencilTip, value)) return; _pencilTip = value; OptionsChanged(); }
+    }
+
+    /// <summary>연필 쪽 커스텀 모양의 불투명도를 쓸지(끄면 모양이 있는 칸은 꽉 칠함).</summary>
+    public bool PencilTipAlpha
+    {
+        get => _pencilTipAlpha;
+        set { if (_pencilTipAlpha == value) return; _pencilTipAlpha = value; OptionsChanged(); }
+    }
+
+    /// <summary>지금 도구가 연필 쪽 브러시(커스텀 모양을 쓸 수 있음)인지 — 지우개는 따로.</summary>
+    public bool UsesPencilTip => !UsesEraserBrush(_tool);
+
+    /// <summary>현재 브러시 도장(모양·크기 — 연필 쪽에 커스텀 모양이 있으면 그 모양).</summary>
+    public BrushFootprint Brush => _pencilTip is { } tip && UsesPencilTip ? tip.Footprint(_brushSize, _pencilTipAlpha) : BrushFootprint.Get(_brushShape, _brushSize);
 
     public bool PixelPerfect { get => _pixelPerfect; set { _pixelPerfect = value; OptionsChanged(); } }
     private bool _pencilOrthogonal = true;

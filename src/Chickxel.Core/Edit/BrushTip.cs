@@ -101,6 +101,12 @@ public sealed class BrushTip : IEquatable<BrushTip>
         return [.. cells];
     });
 
+    private readonly ConcurrentDictionary<(int Size, bool Alpha), BrushFootprint> _footprints = new();
+
+    /// <summary>한 변 <paramref name="size"/>px 도장으로 쓰는 도장 모양(연필 쪽 도구 — <see cref="Mask"/>와 같은 칸). 크기마다 한 번 만든다.</summary>
+    public BrushFootprint Footprint(int size, bool alpha)
+        => _footprints.GetOrAdd((Math.Clamp(size, 1, BrushFootprint.MaxSize), alpha), key => new BrushFootprint(Mask(key.Size, key.Alpha)));
+
     public bool Equals(BrushTip? other) => other is not null && (ReferenceEquals(this, other) || Hash == other.Hash);
 
     public override bool Equals(object? obj) => Equals(obj as BrushTip);

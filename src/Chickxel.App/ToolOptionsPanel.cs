@@ -187,22 +187,34 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
         // ── 브러시: 모양 단추 + 크기(슬라이더·숫자) + 미리보기
         foreach (var s in BrushShapes)
             _shapes.Add(s.Text, (g, r, b) => VectorIcons.Draw(g, s.Icon, r, 10, b, filled: true), s.Tip);
+        // 넷째 칸 = 커스텀 모양(받은·만든 브러시 모양 — 아래 줄에서 고름). 칸이 넷이라 글만 보인다.
+        _shapes.Add(UiStrings.BrushTip_Custom, (g, r, b) => VectorIcons.Draw(g, VectorIcon.Image, r, 10, b), UiStrings.BrushTip_CustomTip);
+        for (int i = 0; i < _shapes.Count; i++) _shapes.SetIconVisible(i, false);
         _shapes.SelectionChanged += (_, _) =>
         {
             if (_updating || _shapes.SelectedIndex < 0) return;
-            _ctx.BrushShape = BrushShapes[_shapes.SelectedIndex].Shape;
+            if (_shapes.SelectedIndex < BrushShapes.Length)
+            {
+                _pencilTipPending = false;
+                _ctx.BrushShape = BrushShapes[_shapes.SelectedIndex].Shape;
+                if (_ctx.UsesPencilTip) _ctx.PencilTip = null;
+            }
+            else ChoosePencilTip();
             Refresh();
         };
         _sizeNum = NumBox(1, BrushFootprint.MaxSize, v => _ctx.BrushSize = v)
             .Presets(1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 24, 32).Unit("px").RecentKey("brush.size");
         _sizeNum.Tip(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_041B00982B,BrushFootprint.MaxSize));
-        var brushRight = new StackPanel { Spacing = 4, Children = { _shapes, Ui.Row(Ui.Label(UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_CAF69A1BB7), _sizeNum) } };
+        // 모양 칸(넷)은 한 줄을 다 쓰고, 그 아래 미리보기 옆에 크기.
+        var brushRight = new StackPanel { Spacing = 4, VerticalAlignment = VerticalAlignment.Center, Children = { Ui.Row(Ui.Label(UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_CAF69A1BB7), _sizeNum) } };
         _brushPreview.Margin = new Thickness(0, 0, 6, 0);
         _brushPreview.VerticalAlignment = VerticalAlignment.Top;
         _brushPreview.Tip(UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_FC317FE6C0);
         Grid.SetColumn(brushRight, 1);
         var brushGrid = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), Children = { _brushPreview, brushRight } };
-        _brushBox = Ui.Group(UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_244D56A524, Ui.Stack(brushGrid));
+        _pencilTipRow = BuildPencilTipRow();
+        _shapes.HorizontalAlignment = HorizontalAlignment.Left;
+        _brushBox = Ui.Group(UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_244D56A524, Ui.Stack(_shapes, brushGrid, _pencilTipRow));
         _brushTitle = GroupTitle(_brushBox);
 
         // ── 도형: 모양 단추 + 모양별 개수(정다각형 꼭짓점·별 뿔·나선 감은 수)
@@ -810,7 +822,10 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
         _updating = true;
         try
         {
-            _shapes.SelectedIndex = Array.FindIndex(BrushShapes, s => s.Shape == _ctx.BrushShape);
+            _shapes.SelectedIndex = _ctx.UsesPencilTip && (_ctx.PencilTip is not null || _pencilTipPending)
+                ? BrushShapes.Length : Array.FindIndex(BrushShapes, s => s.Shape == _ctx.BrushShape);
+            _shapes.SetTabVisible(BrushShapes.Length, _ctx.UsesPencilTip);
+            RefreshPencilTipRow();
             _sizeNum.Value = _ctx.BrushSize;
             _brushPreview.Footprint = _ctx.Brush;
             _tolNum.Value = _ctx.FillTolerance;
