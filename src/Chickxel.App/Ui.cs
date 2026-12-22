@@ -606,17 +606,35 @@ public static class Ui
     private static List<FilePickerFileType> Types(FileFilter[] filters)
         => filters.Select(f => new FilePickerFileType(f.Name) { Patterns = f.Patterns }).ToList();
 
+    /// <summary>
+    /// 파일 고르기 창을 띄우고 결과를 기다린다. OS가 창을 열지 못하면(리눅스: 데스크톱 포털 백엔드가 없거나 데스크톱 환경을 바꾼 뒤 꼬임)
+    /// 오류 문구와 확인할 것을 알리고 <paramref name="cancelled"/>를 돌려준다(취소처럼).
+    /// </summary>
+    private static T Pick<T>(Visual? owner, Task<T> picker, T cancelled)
+    {
+        try
+        {
+            return Wait(picker);
+        }
+        catch (Exception e) when (e is not OperationCanceledException)
+        {
+            var message = UiStrings.FormatUi_FilePickerFailed(message: e.Message);
+            Error(owner, OperatingSystem.IsLinux() ? message + "\n\n" + UiStrings.Ui_FilePickerFailedLinux : message);
+            return cancelled;
+        }
+    }
+
     /// <summary>파일 하나 열기. 취소하면 null.</summary>
     public static string? OpenFile(Visual? owner, string title, string? initialDir, params FileFilter[] filters)
     {
         if (Storage(owner) is not { } sp) return null;
-        var files = Wait(sp.OpenFilePickerAsync(new FilePickerOpenOptions
+        var files = Pick(owner, sp.OpenFilePickerAsync(new FilePickerOpenOptions
         {
             Title = title,
             AllowMultiple = false,
             FileTypeFilter = filters.Length > 0 ? Types(filters) : null,
             SuggestedStartLocation = Folder(sp, initialDir),
-        }));
+        }), []);
         return files.Count > 0 ? LocalPath(files[0]) : null;
     }
 
@@ -624,13 +642,13 @@ public static class Ui
     public static IReadOnlyList<string> OpenFiles(Visual? owner, string title, string? initialDir, params FileFilter[] filters)
     {
         if (Storage(owner) is not { } sp) return [];
-        var files = Wait(sp.OpenFilePickerAsync(new FilePickerOpenOptions
+        var files = Pick(owner, sp.OpenFilePickerAsync(new FilePickerOpenOptions
         {
             Title = title,
             AllowMultiple = true,
             FileTypeFilter = filters.Length > 0 ? Types(filters) : null,
             SuggestedStartLocation = Folder(sp, initialDir),
-        }));
+        }), []);
         return [.. files.Select(LocalPath).OfType<string>()];
     }
 
@@ -639,7 +657,7 @@ public static class Ui
         params FileFilter[] filters)
     {
         if (Storage(owner) is not { } sp) return null;
-        var file = Wait(sp.SaveFilePickerAsync(new FilePickerSaveOptions
+        var file = Pick(owner, sp.SaveFilePickerAsync(new FilePickerSaveOptions
         {
             Title = title,
             SuggestedFileName = suggestedName,
@@ -647,7 +665,7 @@ public static class Ui
             FileTypeChoices = filters.Length > 0 ? Types(filters) : null,
             SuggestedStartLocation = Folder(sp, initialDir),
             ShowOverwritePrompt = true,
-        }));
+        }), null);
         // macOS는 NFD(한글 자모가 풀린 이름)로 주므로 새 파일 이름은 NFC로 — Unity 등에서 글자가 흩어져 보이지 않게
 #if MOBILE
         // 모바일: 앱 안 임시 파일에 쓰게 하고, 다 써지면 고른 곳으로 복사한다.
@@ -664,12 +682,12 @@ public static class Ui
     public static string? PickFolder(Visual? owner, string title, string? initialDir = null)
     {
         if (Storage(owner) is not { } sp) return null;
-        var folders = Wait(sp.OpenFolderPickerAsync(new FolderPickerOpenOptions
+        var folders = Pick(owner, sp.OpenFolderPickerAsync(new FolderPickerOpenOptions
         {
             Title = title,
             AllowMultiple = false,
             SuggestedStartLocation = Folder(sp, initialDir),
-        }));
+        }), []);
 #if MOBILE
         return folders.Count > 0 ? MobileFiles.FolderPath(folders[0]) : null;
 #else

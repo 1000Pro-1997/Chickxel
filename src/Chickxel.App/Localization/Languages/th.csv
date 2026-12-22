@@ -6205,6 +6205,10 @@ UiStrings.Tutorial_Tm_Create,ภาพตัวอย่างว่างเป
 UiStrings.Tutorial_Tm_Paint,[[คลิก]] แคนวาสเพื่อวางไทล์ที่เลือกลงในช่อง ลากเพื่อวางไทล์ต่อเนื่อง,[[Click]] the canvas to lay the selected tile in a cell. Drag to keep laying tiles.
 UiStrings.Tutorial_Tm_Tileset,เมื่อเลือกเลเยอร์ไทล์แมป ชุดไทล์จะปรากฏทางซ้าย ซึ่งเป็นชุดไทล์ที่ตัดไว้ขนาดเท่ากัน [[คลิก]] ไทล์หรือลากคลุมหลายไทล์เพื่อโหลดลงในแปรง คุณสามารถเพิ่มชุดไทล์และวาดเองได้,"With a tilemap layer selected, the tileset appears on the left: a set of tiles cut to the same size. [[Click]] a tile, or drag across several, to load it onto the brush. You can add more tilesets and draw your own."
 UiStrings.Tutorial_Tm_Tools,ขณะเลือกไทล์แมปอยู่ แถบเครื่องมือจะเปลี่ยนเป็นเครื่องมือไทล์: แปรงไทล์ ไทล์อัตโนมัติ ยางลบ สี่เหลี่ยม เติมสี ตัวเลือกไทล์ และเลือก,"While a tilemap is selected, the toolbar switches to tile tools: tile brush, auto-tile, eraser, rectangle, fill, tile picker, and select."
+UiStrings.Ui_FilePickerFailed,"เปิดหน้าต่างเลือกไฟล์ไม่ได้
+{message}","Couldn't open the file picker.
+{message}"
+UiStrings.Ui_FilePickerFailedLinux,"บน Linux ให้ตรวจสอบว่าได้ติดตั้ง xdg-desktop-portal และแบ็กเอนด์สำหรับเดสก์ท็อปที่ใช้อยู่ (GNOME: xdg-desktop-portal-gnome, KDE: xdg-desktop-portal-kde) แล้ว หากเพิ่งเปลี่ยนสภาพแวดล้อมเดสก์ท็อป การออกจากระบบแล้วเข้าใหม่หรือรีสตาร์ตคอมพิวเตอร์อาจช่วยแก้ได้","On Linux, check that xdg-desktop-portal and the backend for your desktop (GNOME: xdg-desktop-portal-gnome, KDE: xdg-desktop-portal-kde) are installed. If you recently switched desktop environments, logging out and back in or restarting the computer may fix it."
 UiStrings.Updater_Downloading,กำลังดาวน์โหลด…,Downloading…
 UiStrings.Updater_InstallFailedAlert,ไม่สามารถติดตั้งอัปเดต Chickxel ได้ ยังคงใช้เวอร์ชันก่อนหน้า ดูรายละเอียดใน chickxel-update.log ในโฟลเดอร์ temp,Could not install the Chickxel update. The previous version was kept. See chickxel-update.log in the temp folder for details.
 UiStrings.Updater_ManualInstall,"

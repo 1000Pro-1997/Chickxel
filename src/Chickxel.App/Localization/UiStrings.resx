@@ -11170,6 +11170,9 @@ Enter나 다른 도구·레이어·프레임으로 바꾸면 기본색(오른쪽
   <data name="AiKey_Remove" xml:space="preserve"><value>키 지우기</value></data>
   <data name="AiKey_StatusIntro" xml:space="preserve"><value>CLI 없이 API로 직접 부르는 AI입니다(베타). 키는 AI 채팅 창에서 그 AI를 고르면 넣을 수 있습니다.</value></data>
   <data name="AiKey_StatusGroup" xml:space="preserve"><value>API 연결 (베타)</value></data>
+  <data name="Ui_FilePickerFailed" xml:space="preserve"><value>파일 선택 창을 열지 못했습니다.
+{message}</value></data>
+  <data name="Ui_FilePickerFailedLinux" xml:space="preserve"><value>리눅스라면 xdg-desktop-portal과 지금 쓰는 데스크톱용 백엔드(GNOME: xdg-desktop-portal-gnome, KDE: xdg-desktop-portal-kde)가 설치되어 있는지 확인하세요. 최근에 데스크톱 환경을 바꿨다면 다시 로그인하거나 컴퓨터를 다시 시작하면 풀릴 수 있습니다.</value></data>
   <data name="Brush_DefaultRound" xml:space="preserve"><value>둥근 브러시</value></data>
   <data name="Brush_DefaultTaper" xml:space="preserve"><value>가늘어지는 펜</value></data>
   <data name="Brush_DefaultSpray" xml:space="preserve"><value>스프레이</value></data>

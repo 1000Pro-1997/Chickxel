@@ -5866,6 +5866,9 @@ A canvas you leave empty (auto), or an empty row, follows another side face draw
   <data name="AiKey_Remove" xml:space="preserve"><value>Remove key</value></data>
   <data name="AiKey_StatusIntro" xml:space="preserve"><value>These AIs are called through their APIs directly, without a CLI (beta). Enter a key by choosing the AI in the AI chat window.</value></data>
   <data name="AiKey_StatusGroup" xml:space="preserve"><value>API connections (beta)</value></data>
+  <data name="Ui_FilePickerFailed" xml:space="preserve"><value>Couldn't open the file picker.
+{message}</value></data>
+  <data name="Ui_FilePickerFailedLinux" xml:space="preserve"><value>On Linux, check that xdg-desktop-portal and the backend for your desktop (GNOME: xdg-desktop-portal-gnome, KDE: xdg-desktop-portal-kde) are installed. If you recently switched desktop environments, logging out and back in or restarting the computer may fix it.</value></data>
   <data name="Brush_DefaultRound" xml:space="preserve"><value>Round</value></data>
   <data name="Brush_DefaultTaper" xml:space="preserve"><value>Tapered pen</value></data>
   <data name="Brush_DefaultSpray" xml:space="preserve"><value>Spray</value></data>

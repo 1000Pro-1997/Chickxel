@@ -6243,6 +6243,10 @@ UiStrings.Tutorial_Tm_Create,已在新分頁開啟空白範例圖片。圖塊地
 UiStrings.Tutorial_Tm_Paint,[[點按]]畫布，將選取的圖塊鋪在格子中。拖曳可連續鋪設。,[[Click]] the canvas to lay the selected tile in a cell. Drag to keep laying tiles.
 UiStrings.Tutorial_Tm_Tileset,選取圖塊地圖圖層後，左側會出現圖塊集：一組切成相同大小的圖塊。[[點按]]一個圖塊，或拖曳選取多個，即可載入筆刷。你可以新增更多圖塊集，也能自行繪製。,"With a tilemap layer selected, the tileset appears on the left: a set of tiles cut to the same size. [[Click]] a tile, or drag across several, to load it onto the brush. You can add more tilesets and draw your own."
 UiStrings.Tutorial_Tm_Tools,選取圖塊地圖時，工具列會切換為圖塊工具：圖塊筆刷、自動圖塊、橡皮擦、矩形、填滿、圖塊吸取與選取。,"While a tilemap is selected, the toolbar switches to tile tools: tile brush, auto-tile, eraser, rectangle, fill, tile picker, and select."
+UiStrings.Ui_FilePickerFailed,"無法開啟檔案選擇視窗。
+{message}","Couldn't open the file picker.
+{message}"
+UiStrings.Ui_FilePickerFailedLinux,在 Linux 上，請確認已安裝 xdg-desktop-portal 以及目前桌面對應的後端（GNOME：xdg-desktop-portal-gnome，KDE：xdg-desktop-portal-kde）。如果最近切換過桌面環境，登出後重新登入或重新啟動電腦可能會解決問題。,"On Linux, check that xdg-desktop-portal and the backend for your desktop (GNOME: xdg-desktop-portal-gnome, KDE: xdg-desktop-portal-kde) are installed. If you recently switched desktop environments, logging out and back in or restarting the computer may fix it."
 UiStrings.Updater_Downloading,下載中…,Downloading…
 UiStrings.Updater_InstallFailedAlert,無法安裝 Chickxel 更新，已保留先前版本。詳細資訊請參閱暫存資料夾中的 chickxel-update.log。,Could not install the Chickxel update. The previous version was kept. See chickxel-update.log in the temp folder for details.
 UiStrings.Updater_ManualInstall,"

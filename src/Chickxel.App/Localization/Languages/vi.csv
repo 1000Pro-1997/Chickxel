@@ -6205,6 +6205,10 @@ UiStrings.Tutorial_Tm_Create,Một ảnh mẫu trống đã được mở trong 
 UiStrings.Tutorial_Tm_Paint,[[Nhấp]] vào canvas để đặt ô đã chọn vào một ô lưới. Kéo để tiếp tục đặt ô.,[[Click]] the canvas to lay the selected tile in a cell. Drag to keep laying tiles.
 UiStrings.Tutorial_Tm_Tileset,"Khi chọn một lớp tilemap, tileset hiển thị ở bên trái: một bộ ô được cắt cùng kích thước. [[Nhấp]] vào một ô, hoặc kéo qua nhiều ô, để nạp vào cọ. Bạn có thể thêm tileset khác và tự vẽ tileset của mình.","With a tilemap layer selected, the tileset appears on the left: a set of tiles cut to the same size. [[Click]] a tile, or drag across several, to load it onto the brush. You can add more tilesets and draw your own."
 UiStrings.Tutorial_Tm_Tools,"Khi chọn tilemap, thanh công cụ chuyển sang các công cụ ô: cọ ô, ô tự động, tẩy, hình chữ nhật, tô màu, chọn ô và vùng chọn.","While a tilemap is selected, the toolbar switches to tile tools: tile brush, auto-tile, eraser, rectangle, fill, tile picker, and select."
+UiStrings.Ui_FilePickerFailed,"Không mở được hộp chọn tệp.
+{message}","Couldn't open the file picker.
+{message}"
+UiStrings.Ui_FilePickerFailedLinux,"Trên Linux, hãy kiểm tra xem xdg-desktop-portal và backend cho màn hình nền của bạn (GNOME: xdg-desktop-portal-gnome, KDE: xdg-desktop-portal-kde) đã được cài đặt chưa. Nếu bạn vừa đổi môi trường màn hình nền, đăng xuất rồi đăng nhập lại hoặc khởi động lại máy có thể khắc phục được.","On Linux, check that xdg-desktop-portal and the backend for your desktop (GNOME: xdg-desktop-portal-gnome, KDE: xdg-desktop-portal-kde) are installed. If you recently switched desktop environments, logging out and back in or restarting the computer may fix it."
 UiStrings.Updater_Downloading,Đang tải xuống…,Downloading…
 UiStrings.Updater_InstallFailedAlert,Không thể cài đặt bản cập nhật Chickxel. Phiên bản trước đã được giữ lại. Xem chickxel-update.log trong thư mục tạm để biết chi tiết.,Could not install the Chickxel update. The previous version was kept. See chickxel-update.log in the temp folder for details.
 UiStrings.Updater_ManualInstall,"
