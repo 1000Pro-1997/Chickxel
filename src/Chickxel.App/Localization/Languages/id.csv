@@ -652,7 +652,7 @@ UiStrings.BrushTip_AlphaTip,Aktif: bagian semitransparan mewarnai lebih tipis. N
 UiStrings.BrushTip_Make,Buat bentuk,Make a shape
 UiStrings.BrushTip_MakeTip,"Buat bentuk kuas dari seleksi, sel saat ini, atau PNG (dengan transparansi, hingga 64 px per sisi). Terbitkan dari Kelola bentuk.","Make your own brush shape from the selection, the current cel or a PNG file (transparency included, up to 64 px a side). Publish it online from Manage shapes."
 UiStrings.BrushTip_Manage,Kelola bentuk…,Manage shapes…
-UiStrings.Workspace_AiMaker,Pembuat AI,AI Maker
+UiStrings.Workspace_AiMaker,Bengkel,Maker
 UiStrings.AiMaker_Effects,Efek,Effects
 UiStrings.AiMaker_EffectsTip,Tulis dan ubah efek skrip (panel AI bisa menuliskannya untukmu).,Write and edit script effects (the AI panel can write them for you).
 UiStrings.AiMaker_BrushTips,Bentuk kuas,Brush shapes
@@ -691,14 +691,14 @@ UiStrings.TipMakerAi_Intro,"Jelaskan bentuk kuas yang kamu mau (misalnya: daun m
 UiStrings.TipMakerAi_Watermark,"Contoh: daun maple kecil (Enter kirim, Shift+Enter baris baru)","For example: a small maple leaf (Enter to send, Shift+Enter for a new line)"
 UiStrings.TipMakerAi_AttachTipTip,Lampirkan bentuk kuas yang sedang digambar.,Attach the brush shape being drawn.
 UiStrings.TipMakerAi_NoTip,Tidak ada bentuk untuk dilampirkan. Cat beberapa piksel dulu.,There is no shape to attach. Paint some pixels first.
-UiStrings.Ai_TipMaker_Closed,Halaman Bentuk kuas tidak terbuka. Minta pengguna membuka tab Pembuat AI.,The Brush Shape page isn't open. Ask the user to open the AI Maker tab.
+UiStrings.Ai_TipMaker_Closed,Halaman Bentuk kuas tidak terbuka. Minta pengguna membuka tab Bengkel.,The Brush Shape page isn't open. Ask the user to open the Maker tab.
 UiStrings.Ai_TipMaker_Empty,Bentuk kosong. Minimal satu piksel harus tidak transparan.,The shape is empty. At least one pixel must be non-transparent.
 UiStrings.Ai_TipMaker_TooBig,Bentuk terlalu besar: {width}×{height} (maksimal {max} per sisi).,The shape is too big: {width}×{height} (at most {max} per side).
 UiStrings.Ai_TipMaker_BadChar,"Baris {row}, kolom {column}: '{character}' tidak diizinkan (pakai '.' atau digit heksa 1-f).","Row {row}, column {column}: '{character}' is not allowed (use '.' or a hex digit 1-f)."
 UiStrings.Ai_TipMaker_Set,Bentuk diubah menjadi {width}×{height} (pengguna bisa mengurungkan; pengguna yang menyimpan).,Set the shape to {width}×{height} (the user can undo; the user saves it).
 UiStrings.Ai_TipMaker_Picture,"Gambar: kiri = bentuk (putih di atas hitam), kanan = goresan contoh dengannya. {zoom}","Picture: left = the shape (white on black), right = a sample stroke drawn with it. {zoom}"
 UiStrings.Ai_Scope_TipMakerOnly,{tool}: tidak tersedia di AI bentuk kuas. AI ini hanya bisa melihat gambar terbuka dan mengubah bentuk kuas yang dibuat.,{tool}: not available in the Brush Shape AI. It can only look at the open drawing and change the brush shape being made.
-UiStrings.Ai_Scope_TipMakerTool,{tool}: hanya tersedia di panel AI bentuk kuas pada tab Pembuat AI.,{tool}: only available in the Brush Shape AI panel of the AI Maker tab.
+UiStrings.Ai_Scope_TipMakerTool,{tool}: hanya tersedia di panel AI bentuk kuas pada tab Bengkel.,{tool}: only available in the Brush Shape AI panel of the Maker tab.
 UiStrings.BrushTip_ManageTip,Manajer Aset › Kuas: ambil bentuk lain dari situs web dan terbitkan milik Anda,Asset Manager › Brushes: get more shapes from the website and publish yours
 UiStrings.BrushTip_Empty,Belum ada bentuk. Buat satu atau ambil dari situs web di Kelola bentuk.,"No shapes yet. Make one, or get shapes from the website in Manage shapes."
 UiStrings.BrushTip_InBrush,Bentuk kuas ini,This brush's shape
@@ -6251,7 +6251,7 @@ UiStrings.Workspace_CloseTool,Atur ulang alat,Reset tool
 UiStrings.Workspace_DockIn,Tambatkan di jendela utama,Dock in main window
 UiStrings.Workspace_Draw,Gambar,Draw
 UiStrings.Workspace_DrawTip,Kembali ke ruang kerja menggambar utama,Back to the main drawing workspace
-UiStrings.Workspace_EffectMakerTip,Beralih ke ruang Pembuat AI: buat efek skrip dan bentuk kuas sendiri atau dengan AI (dibawa masuk jika terbuka sebagai jendela terpisah),Switch to the AI Maker workspace: make script effects and brush shapes yourself or with AI (brings it in if it is open as a separate window)
+UiStrings.Workspace_EffectMakerTip,"Beralih ke ruang Bengkel: buat dan unggah efek skrip, bentuk kuas, kuas, set pena bentuk, dan gradien sendiri atau dengan AI (dibawa ke sini jika terbuka sebagai jendela terpisah)","Switch to the Maker workspace: make and upload script effects, brush shapes, brushes, shape pen sets and gradients yourself or with AI (brings it in if it is open as a separate window)"
 UiStrings.Workspace_InWindowTip,Di jendela sendiri — klik untuk membawa jendela itu ke depan (klik kanan → Tambatkan di jendela utama),In its own window — click to bring that window to the front (right-click → Dock in main window)
 UiStrings.Workspace_ModelImport,Model 3D,3D model
 UiStrings.Workspace_ModelImportTip,Beralih ke ruang kerja impor model 3D (lepas file model atau pilih dengan Buka model…),Switch to the 3D model import workspace (drop a model file or pick one with Open model…)
@@ -7815,3 +7815,110 @@ ScriptGuideStrings.Guide_SourceHeading,Sumber saat ini,Current source
 ScriptGuideStrings.Guide_SourceNote,"Sumber yang sedang diedit pengguna di Effect Maker. Jika diminta perubahan, mulailah dari sumber ini.","The source the user is editing in the Effect Maker. If asked for a change, start from this source."
 ScriptGuideStrings.Guide_Title,Aturan menulis efek skrip Chickxel,Rules for writing a Chickxel script effect
 ScriptGuideStrings.Guide_RuleTransform,"Untuk mengubah rotasi, skala, atau posisi layer objek 3D, deklarasikan `transform(t, ctx, s)` dan ubah `x`, `y`, `z` dari `t.rotation`, `t.scale` dan `t.position` (rotasi dalam derajat, posisi dalam satuan dunia) dengan menambah atau mengalikan nilai frame (mis. `t.rotation.y += 360 * ctx.progress`). Pada layer 3D, model digambar ulang dengan transformasi itu sebelum efek lain; pada layer lain, gambar diperlakukan sebagai kartu datar dan hanya skala X/Y serta rotasi yang diterapkan di sekitar pivot (posisi dan skala Z diabaikan — bedakan dengan `ctx.is3d`). Hilangkan `render` jika efek tidak mengubah gambar dengan cara lain. Memutar atau membesarkan memindahkan piksel ke luar sumber, jadi beri `padding` yang cukup. Efek seperti ini otomatis mendapat tag `3d` saat diterbitkan.","To change a 3D object layer's rotation, scale or position, declare `transform(t, ctx, s)` and change `x`, `y`, `z` of `t.rotation`, `t.scale` and `t.position` (rotation in degrees, position in world units) by adding to or multiplying the frame's values (e.g. `t.rotation.y += 360 * ctx.progress`). On a 3D layer the model is redrawn with that transform before any other effect; on other layers the picture is treated as a flat card and only scale X/Y and rotation are applied around the pivot (position and scale Z are ignored — tell them apart with `ctx.is3d`). Leave out `render` if the effect doesn't change the picture otherwise. Rotating or growing moves pixels outside the source, so give it enough `padding`. Such effects get the `3d` tag automatically when published."
+UiStrings.GradientMaker_ListTitle,Gradien,Gradients
+UiStrings.GradientMaker_New,Gradien baru,New gradient
+UiStrings.GradientMaker_NewTip,Memulai gradien baru dari hitam ke putih.,Starts a new black-to-white gradient.
+UiStrings.GradientMaker_Duplicate,Duplikat,Duplicate
+UiStrings.GradientMaker_DuplicateTip,Menjadikan gradien saat ini sebagai salinan. Menyimpannya membuat gradien baru milik Anda.,Turns the current gradient into a copy. Saving it makes a new gradient of yours.
+UiStrings.GradientMaker_Manage,Kelola gradien…,Manage gradients…
+UiStrings.GradientMaker_ManageTip,"Menampilkan gradien di Pengelola Aset (favorit, ganti nama, hapus, ekspor).","Shows gradients in the Asset Manager (favorites, rename, delete, export)."
+UiStrings.GradientMaker_EditTitle,Edit,Edit
+UiStrings.GradientMaker_EditInfo,"Kotak di bawah bilah adalah titik henti warna; yang di atas adalah titik henti opasitas. Klik tempat kosong untuk menambah titik henti, seret untuk memindahkan, tekan Delete untuk menghapus. Interpolasi, ruang warna, dan dithering juga dipakai alat Gradien; bentuk, arah, pengulangan, sudut, dan kecepatan hanya dipakai saat efek lapisan memakai gradien ini.","Boxes below the bar are color stops; boxes above are opacity stops. Click an empty spot to add a stop, drag to move it, press Delete to remove it. Interpolation, color space and dithering also apply to the Gradient tool; shape, direction, cycles, angle and speed only apply when a layer effect uses this gradient."
+UiStrings.GradientMaker_PreviewTitle,Pratinjau,Preview
+UiStrings.GradientMaker_PixelSample,"Contoh piksel (64×32, 4×)","Pixel sample (64×32, 4×)"
+UiStrings.GradientMaker_PreviewInfo,"Strip menampilkan seluruh gradien; contoh di bawahnya menampilkan hasil alat Gradien pada gambar kecil (termasuk interpolasi dan dithering). Contoh kanan mengikuti bentuk di Edit (radial bila linear atau seragam).","The strip shows the whole gradient; the samples below show it painted with the Gradient tool onto a small picture (interpolation and dithering included). The right sample follows the shape set in Edit (radial for linear or uniform)."
+UiStrings.GradientMaker_SaveTitle,Simpan,Save
+UiStrings.GradientMaker_Name,Nama,Name
+UiStrings.GradientMaker_NameWatermark,Nama gradien,Gradient name
+UiStrings.GradientMaker_Save,Simpan,Save
+UiStrings.GradientMaker_SaveTip,Menyimpan sebagai gradien Anda. Muncul di menu preset gradien dan Pengelola Aset.,Saves as your gradient. It appears in the gradient preset menu and the Asset Manager.
+UiStrings.GradientMaker_UseTool,Pakai di alat Gradien,Use in Gradient tool
+UiStrings.GradientMaker_UseToolTip,"Memasukkan warna, opasitas, interpolasi, ruang warna, dan dithering saat ini ke pengaturan alat Gradien (tidak perlu disimpan).","Puts the current colors, opacity, interpolation, color space and dithering into the Gradient tool settings (no need to save)."
+UiStrings.GradientMaker_Publish,Terbitkan…,Publish…
+UiStrings.GradientMaker_PublishTip,"Menyimpan, lalu menerbitkan ke toko aset situs web.","Saves, then publishes to the website asset store."
+UiStrings.GradientMaker_NewName,Gradien {number},Gradient {number}
+UiStrings.GradientMaker_CopyName,{name} salinan,{name} copy
+UiStrings.GradientMaker_ReceivedNote,Ini gradien yang diterima. Menyimpan suntingan Anda mempertahankan aslinya dan membuat gradien baru milik Anda.,This is a received gradient. Saving your edits keeps the original and creates a new gradient of yours.
+UiStrings.GradientMaker_Duplicated,Salinan dibuat. Simpan untuk menjadikannya gradien baru.,Made a copy. Save to keep it as a new gradient.
+UiStrings.GradientMaker_Saved,'{name}' disimpan sebagai gradien Anda.,Saved '{name}' as your gradient.
+UiStrings.GradientMaker_UsedOnTool,Gradien ini dimasukkan ke alat Gradien.,Put this gradient into the Gradient tool.
+UiStrings.GradientMaker_SaveChangesTitle,Simpan perubahan,Save changes
+UiStrings.GradientMaker_SaveChangesQuestion,'{name}' memiliki perubahan yang belum disimpan. Simpan?,'{name}' has unsaved changes. Save them?
+UiStrings.ShapeMaker_ListTitle,Set Pena Bentuk,Shape pen sets
+UiStrings.ShapeMaker_NewSet,Set baru,New set
+UiStrings.ShapeMaker_NewSetTip,Menanyakan nama lalu membuat set milik Anda yang kosong. Tambahkan bentuk dengan 'Tambah bentuk'.,Asks for a name and creates an empty set of your own. Add shapes with 'Add shape'.
+UiStrings.ShapeMaker_FromCanvas,Set baru dari kanvas…,New set from canvas…
+UiStrings.ShapeMaker_FromCanvasTip,"Membuat set milik Anda dari dokumen saat ini: layer terlihat tiap frame yang digabung menjadi satu bentuk (tepi transparan dipotong, frame kosong dilewati).","Creates a new set of your own from the current document: each frame's visible layers merged become one shape (transparent edges are trimmed, empty frames are skipped)."
+UiStrings.ShapeMaker_Import,Impor file set…,Import set file…
+UiStrings.ShapeMaker_ImportTip,Pilih file set (.chickxel-shapes) atau PNG lalu impor tiap file sebagai set baru milik Anda (satu PNG = satu bentuk).,Pick set files (.chickxel-shapes) or PNGs and import each file as a new set of your own (one PNG = one shape).
+UiStrings.ShapeMaker_ImportTitle,Set Pena Bentuk yang akan diimpor,Shape pen sets to import
+UiStrings.ShapeMaker_ImportFileType,File set dan PNG,Set files and PNG
+UiStrings.ShapeMaker_Manage,Kelola set…,Manage sets…
+UiStrings.ShapeMaker_ManageTip,"Membuka Terpasang › Pena Bentuk di Pengelola aset dengan set yang dipilih (ganti nama, ekspor, hapus).","Opens Installed › Shape pen in the Asset Manager with the selected set (rename, export, delete)."
+UiStrings.ShapeMaker_ShapesTitle,Bentuk dalam set,Shapes in the set
+UiStrings.ShapeMaker_AddShape,Tambah bentuk,Add shape
+UiStrings.ShapeMaker_AddShapeTip,"Menambahkan seleksi, sel saat ini, atau file PNG ke akhir set sebagai bentuk (tepi transparan dipotong, maks. 256 px per sisi).","Adds the selection, the current cel, or PNG files to the end of the set as shapes (transparent edges are trimmed, up to 256 px per side)."
+UiStrings.ShapeMaker_AddFromSelection,Dari seleksi,From selection
+UiStrings.ShapeMaker_AddFromCel,Dari sel saat ini,From current cel
+UiStrings.ShapeMaker_AddFromPng,Dari file PNG…,From PNG files…
+UiStrings.ShapeMaker_DeleteShape,Hapus,Delete
+UiStrings.ShapeMaker_DeleteShapeTip,Menghapus bentuk yang dipilih dari set.,Removes the selected shape from the set.
+UiStrings.ShapeMaker_MoveEarlier,Lebih awal,Earlier
+UiStrings.ShapeMaker_MoveEarlierTip,Memindahkan bentuk yang dipilih satu posisi lebih awal dalam set (urutan saat mencap berurutan).,Moves the selected shape one place earlier in the set (the order used when stamping in sequence).
+UiStrings.ShapeMaker_MoveLater,Lebih akhir,Later
+UiStrings.ShapeMaker_MoveLaterTip,Memindahkan bentuk yang dipilih satu posisi lebih akhir dalam set (urutan saat mencap berurutan).,Moves the selected shape one place later in the set (the order used when stamping in sequence).
+UiStrings.ShapeMaker_EditOnCanvas,Edit di kanvas,Edit on canvas
+UiStrings.ShapeMaker_EditOnCanvasTip,"Membuka set sebagai tab dokumen baru (satu frame per bentuk). Setelah mengedit, tekan 'Simpan ke set' di bilah bawah tab untuk menulis kembali. Set yang diterima disalin dulu ke set Anda.","Opens the set as a new document tab (one frame per shape). After editing, press 'Save to set' in the bar under the tab to write it back. A received set is copied to your sets first."
+UiStrings.ShapeMaker_CopyToMine,Salin ke set saya,Copy to my sets
+UiStrings.ShapeMaker_CopyToMineTip,Mempertahankan aslinya dan membuat salinan yang bisa diedit di set Anda.,Keeps the received original and makes an editable copy among your sets.
+UiStrings.ShapeMaker_ReadOnlyNote,Ini set yang diterima (hanya baca). Tekan 'Salin ke set saya' untuk mengeditnya.,This is a received set (read-only). Press 'Copy to my sets' to edit it.
+UiStrings.ShapeMaker_ShapesInfo,"Klik kotak untuk memilih bentuk itu. Opasitas tiap bentuk terlihat di atas latar kotak-kotak, dan Pena Bentuk mencapnya dengan opasitas yang sama. Menambah, menghapus, atau memindah bentuk langsung disimpan.","Click a tile to select that shape. Each shape's opacity shows over the checkerboard, and the shape pen stamps it with that same opacity. Adding, deleting, or moving shapes saves right away."
+UiStrings.ShapeMaker_NoSet,Belum ada set — buat dengan 'Set baru' atau 'Set baru dari kanvas…'.,No sets yet — create one with 'New set' or 'New set from canvas…'.
+UiStrings.ShapeMaker_EmptySet,Belum ada bentuk — tambahkan dengan 'Tambah bentuk'.,No shapes yet — add some with 'Add shape'.
+UiStrings.ShapeMaker_ShapeTip,Bentuk {number} · {width}×{height},Shape {number} · {width}×{height}
+UiStrings.ShapeMaker_PreviewTitle,Pratinjau,Preview
+UiStrings.ShapeMaker_PreviewNote,"Goresan bergelombang Pena Bentuk (jarak teroptimasi, sesuai urutan set)","A wavy shape pen stroke (optimized spacing, in the set's order)"
+UiStrings.ShapeMaker_Summary,{count} bentuk · maks. {width}×{height},{count} shapes · up to {width}×{height}
+UiStrings.ShapeMaker_SaveTitle,Simpan,Save
+UiStrings.ShapeMaker_Name,Nama,Name
+UiStrings.ShapeMaker_NameWatermark,Nama set,Set name
+UiStrings.ShapeMaker_Save,Simpan,Save
+UiStrings.ShapeMaker_SaveTip,Menulis kolom nama sebagai nama set (bentuk sudah disimpan setiap kali diubah). Set yang diterima disalin ke set Anda dengan nama ini.,Writes the name field as the set's name (shapes are already saved whenever you change them). A received set is copied to your sets under this name.
+UiStrings.ShapeMaker_UseInTool,Pakai di alat,Use in tool
+UiStrings.ShapeMaker_UseInToolTip,Memilih set ini untuk Pena Bentuk di opsi alat.,Selects this set for the shape pen in the tool options.
+UiStrings.ShapeMaker_Publish,Unggah…,Publish…
+UiStrings.ShapeMaker_PublishTip,"Mengunggah set ke tab Pena Bentuk di toko situs (perlu masuk, 1–64 bentuk — nama sama menjadi versi baru). Set yang diterima tidak bisa diunggah.","Publishes the set to the Shape pen tab of the website store (sign-in required, 1–64 shapes — the same name becomes a new version). Received sets can't be published."
+UiStrings.ShapeMaker_Created,Set '{name}' dibuat ({count} bentuk),Created the set '{name}' ({count} shapes)
+UiStrings.ShapeMaker_Copied,Disalin ke set Anda sebagai '{name}',Copied to your sets as '{name}'
+UiStrings.ShapeMaker_ShapeDeleted,Bentuk dihapus (tersisa {count}),Deleted the shape ({count} left)
+UiStrings.ShapeMaker_Saved,Set '{name}' disimpan,Saved the set '{name}'
+UiStrings.ShapeMaker_Used,Set '{name}' dipilih untuk Pena Bentuk di opsi alat,Selected the set '{name}' for the shape pen in the tool options
+UiStrings.TipMaker_ActualSizeOf,Ukuran asli · {width}×{height},Actual size · {width}×{height}
+UiStrings.Maker_PublishNudgeTip,Kamu menyimpan sesuatu yang baru. Tekan Unggah untuk membagikannya di toko situs.,You saved something new. Press Upload to share it on the homepage store.
+UiStrings.AiMaker_Brushes,Kuas,Brushes
+UiStrings.AiMaker_BrushesTip,"Pilih dan ubah kuas alat Kuas (cap, dinamika, getaran, warna) lalu coba di area uji.","Pick and edit Brush tool brushes (stamp, dynamics, jitter, color) and try them on the test pad."
+UiStrings.AiMaker_ShapeSets,Pena bentuk,Shape pen
+UiStrings.AiMaker_ShapeSetsTip,"Tambah dan ubah bentuk dalam set pena bentuk, lalu pratinjau saat ditebar.",Add and edit the shapes of a shape pen set and preview them scattered.
+UiStrings.AiMaker_Gradients,Gradien,Gradients
+UiStrings.AiMaker_GradientsTip,"Buat, ubah, simpan, dan unggah preset gradien.","Make, edit, save and upload gradient presets."
+UiStrings.Brush_Make,Buat kuas…,Make brush…
+UiStrings.Brush_MakeTip,"Membuka halaman Kuas di tab Bengkel: daftar kuas, pengaturan, area uji, dan unggah dalam satu layar.","Opens the Brushes page of the Maker tab: brush list, settings, test pad and upload on one screen."
+UiStrings.BrushTip_OpenMaker,Buat bentuk kuas…,Make brush shape…
+UiStrings.BrushTip_OpenMakerTip,Membuka halaman Bentuk kuas di tab Bengkel: gambar bentuk per piksel dengan opasitas atau minta AI.,"Opens the Brush Shapes page of the Maker tab: draw a shape pixel by pixel with opacity, or ask the AI."
+UiStrings.BrushMaker_ListTitle,Kuas,Brushes
+UiStrings.BrushMaker_New,Kuas baru,New brush
+UiStrings.BrushMaker_Duplicate,Duplikat,Duplicate
+UiStrings.BrushMaker_DuplicateTip,"Menduplikasi kuas terpilih sebagai ""nama salinan"" ke kuasmu (kuas yang diterima juga bisa).","Duplicates the selected brush as ""name copy"" into your brushes (received brushes too)."
+UiStrings.BrushMaker_Import,Impor…,Import…
+UiStrings.BrushMaker_ImportTip,Impor file kuas sebagai kuasmu,Import brush files as your brushes
+UiStrings.BrushMaker_PadTitle,Area uji,Test pad
+UiStrings.BrushMaker_PadInfo,"Seret untuk mencoba kuas terpilih (tidak ditambahkan ke gambar). Tombol kiri = warna utama, kanan = warna utama dan sekunder ditukar. Dengan pena, tekanan dipakai, dan goresan cepat meneruskan kecepatan ke kuas.","Drag to try the selected brush (nothing is added to your picture). Left button = primary color, right button = primary and secondary swapped. With a pen, pressure is used, and fast strokes pass speed to the brush."
+UiStrings.BrushMaker_SettingsTitle,Pengaturan kuas,Brush settings
+UiStrings.BrushMaker_ShareTitle,"Nama, file, dan unggah","Name, file and upload"
+UiStrings.BrushMaker_ReadOnlyNote,Kuas yang diterima tidak bisa diubah. Salin ke kuasmu untuk mengubahnya.,Received brushes can't be edited. Copy it to your brushes to edit it.
+UiStrings.BrushMaker_CopyToMine,Salin ke kuasku,Copy to my brushes
+UiStrings.BrushMaker_CopyToMineTip,Menyalin kuas yang diterima ke kuasmu yang bisa diubah (aslinya tetap).,Copies the received brush into your editable brushes (the original stays as is).
+UiStrings.BrushMaker_Rename,Ganti nama…,Rename…
+UiStrings.BrushMaker_Export,Ekspor…,Export…
+UiStrings.BrushMaker_Exported,Diekspor ke {path}.,Exported to {path}.
+UiStrings.BrushMaker_Made,Kuas '{name}' dibuat. Perubahan disimpan otomatis.,Made the brush '{name}'. Edits are saved automatically.

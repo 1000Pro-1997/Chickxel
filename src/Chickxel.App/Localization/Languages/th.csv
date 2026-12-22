@@ -652,7 +652,7 @@ UiStrings.BrushTip_AlphaTip,เปิด: ส่วนโปร่งแสง�
 UiStrings.BrushTip_Make,สร้างรูปทรง,Make a shape
 UiStrings.BrushTip_MakeTip,สร้างรูปทรงแปรงจากส่วนที่เลือก เซลล์ปัจจุบัน หรือไฟล์ PNG (รวมความโปร่งใส ไม่เกิน 64px ต่อด้าน) เผยแพร่ได้จาก จัดการรูปทรง,"Make your own brush shape from the selection, the current cel or a PNG file (transparency included, up to 64 px a side). Publish it online from Manage shapes."
 UiStrings.BrushTip_Manage,จัดการรูปทรง…,Manage shapes…
-UiStrings.Workspace_AiMaker,สร้างด้วย AI,AI Maker
+UiStrings.Workspace_AiMaker,เวิร์กช็อป,Maker
 UiStrings.AiMaker_Effects,เอฟเฟกต์,Effects
 UiStrings.AiMaker_EffectsTip,เขียนและแก้เอฟเฟกต์สคริปต์ (ให้แผง AI เขียนแทนได้),Write and edit script effects (the AI panel can write them for you).
 UiStrings.AiMaker_BrushTips,รูปหัวแปรง,Brush shapes
@@ -664,7 +664,7 @@ UiStrings.TipMaker_FromCel,จากภาพ,From drawing
 UiStrings.TipMaker_FromCelTip,นำเซลปัจจุบันของภาพที่เปิดอยู่ (เฉพาะในส่วนที่เลือกถ้ามี) ตัดขอบโปร่งใสออก และย่อถ้าด้านใดเกิน 64 px,Take the current cel of the open drawing (inside the selection if there is one). The transparent border is trimmed and shapes larger than 64 px are scaled down.
 UiStrings.TipMaker_DrawTitle,วาด,Draw
 UiStrings.TipMaker_Size,ขนาด,Size
-UiStrings.TipMaker_Strength,ความเข้ม,Opacity
+UiStrings.TipMaker_Strength,ความทึบ,Opacity
 UiStrings.TipMaker_StrengthTip,ความทึบของพิกเซลที่ระบายด้วยปุ่มซ้าย ค่าต่ำจะเป็นพิกเซลที่ดินสอระบายจาง ๆ เมื่อเปิด 'ใช้ความโปร่งใส',Opacity of the pixels you paint with the left button. Lower values make pixels the Pencil paints faintly with 'Use transparency'.
 UiStrings.TipMaker_Undo,เลิกทำ,Undo
 UiStrings.TipMaker_UndoTip,เลิกทำการเปลี่ยนแปลงล่าสุด (Ctrl+Z),Undo the last change (Ctrl+Z).
@@ -691,14 +691,14 @@ UiStrings.TipMakerAi_Intro,พิมพ์บอกรูปหัวแปร�
 UiStrings.TipMakerAi_Watermark,"เช่น ใบเมเปิลเล็ก ๆ (Enter ส่ง, Shift+Enter ขึ้นบรรทัดใหม่)","For example: a small maple leaf (Enter to send, Shift+Enter for a new line)"
 UiStrings.TipMakerAi_AttachTipTip,แนบรูปหัวแปรงที่กำลังวาด,Attach the brush shape being drawn.
 UiStrings.TipMakerAi_NoTip,ไม่มีรูปให้แนบ ระบายพิกเซลก่อน,There is no shape to attach. Paint some pixels first.
-UiStrings.Ai_TipMaker_Closed,หน้ารูปหัวแปรงไม่ได้เปิดอยู่ ขอให้ผู้ใช้เปิดแท็บสร้างด้วย AI,The Brush Shape page isn't open. Ask the user to open the AI Maker tab.
+UiStrings.Ai_TipMaker_Closed,หน้ารูปหัวแปรงไม่ได้เปิดอยู่ ขอให้ผู้ใช้เปิดแท็บเวิร์กช็อป,The Brush Shape page isn't open. Ask the user to open the Maker tab.
 UiStrings.Ai_TipMaker_Empty,รูปว่างเปล่า ต้องมีพิกเซลที่ไม่โปร่งใสอย่างน้อยหนึ่งจุด,The shape is empty. At least one pixel must be non-transparent.
 UiStrings.Ai_TipMaker_TooBig,รูปใหญ่เกินไป: {width}×{height} (ด้านละไม่เกิน {max}),The shape is too big: {width}×{height} (at most {max} per side).
 UiStrings.Ai_TipMaker_BadChar,แถว {row} คอลัมน์ {column}: ใช้ '{character}' ไม่ได้ (ใช้ '.' หรือเลขฐานสิบหก 1-f),"Row {row}, column {column}: '{character}' is not allowed (use '.' or a hex digit 1-f)."
 UiStrings.Ai_TipMaker_Set,เปลี่ยนรูปเป็น {width}×{height} แล้ว (ผู้ใช้เลิกทำได้ และเป็นผู้บันทึก),Set the shape to {width}×{height} (the user can undo; the user saves it).
 UiStrings.Ai_TipMaker_Picture,ภาพ: ซ้าย = รูป (ขาวบนดำ) ขวา = เส้นตัวอย่างที่วาดด้วยรูปนี้ {zoom},"Picture: left = the shape (white on black), right = a sample stroke drawn with it. {zoom}"
 UiStrings.Ai_Scope_TipMakerOnly,{tool}: ใช้ไม่ได้ใน AI รูปหัวแปรง ซึ่งดูภาพที่เปิดอยู่ได้อย่างเดียวและเปลี่ยนได้แค่รูปหัวแปรงที่กำลังสร้าง,{tool}: not available in the Brush Shape AI. It can only look at the open drawing and change the brush shape being made.
-UiStrings.Ai_Scope_TipMakerTool,{tool}: ใช้ได้เฉพาะในแผง AI รูปหัวแปรงของแท็บสร้างด้วย AI,{tool}: only available in the Brush Shape AI panel of the AI Maker tab.
+UiStrings.Ai_Scope_TipMakerTool,{tool}: ใช้ได้เฉพาะในแผง AI รูปหัวแปรงของแท็บเวิร์กช็อป,{tool}: only available in the Brush Shape AI panel of the Maker tab.
 UiStrings.BrushTip_ManageTip,ตัวจัดการแอสเซท › แปรง: รับรูปทรงเพิ่มจากเว็บไซต์และเผยแพร่ของคุณ,Asset Manager › Brushes: get more shapes from the website and publish yours
 UiStrings.BrushTip_Empty,ยังไม่มีรูปทรง สร้างเอง หรือรับจากเว็บไซต์ใน จัดการรูปทรง,"No shapes yet. Make one, or get shapes from the website in Manage shapes."
 UiStrings.BrushTip_InBrush,รูปทรงของแปรงนี้,This brush's shape
@@ -6251,7 +6251,7 @@ UiStrings.Workspace_CloseTool,รีเซ็ตเครื่องมือ,R
 UiStrings.Workspace_DockIn,เชื่อมเข้าหน้าต่างหลัก,Dock in main window
 UiStrings.Workspace_Draw,วาด,Draw
 UiStrings.Workspace_DrawTip,กลับไปยังพื้นที่ทำงานวาดหลัก,Back to the main drawing workspace
-UiStrings.Workspace_EffectMakerTip,สลับไปหน้าสร้างด้วย AI: สร้างเอฟเฟกต์สคริปต์และรูปหัวแปรงเองหรือด้วย AI (ดึงกลับเข้ามาถ้าเปิดเป็นหน้าต่างแยก),Switch to the AI Maker workspace: make script effects and brush shapes yourself or with AI (brings it in if it is open as a separate window)
+UiStrings.Workspace_EffectMakerTip,สลับไปที่พื้นที่เวิร์กช็อป: สร้างและอัปโหลดเอฟเฟกต์สคริปต์ รูปหัวแปรง แปรง ชุดปากการูปทรง และไล่สีด้วยตัวเองหรือด้วย AI (ดึงกลับมาที่นี่หากเปิดเป็นหน้าต่างแยก),"Switch to the Maker workspace: make and upload script effects, brush shapes, brushes, shape pen sets and gradients yourself or with AI (brings it in if it is open as a separate window)"
 UiStrings.Workspace_InWindowTip,อยู่ในหน้าต่างของตัวเอง — คลิกเพื่อนำหน้าต่างนั้นมาไว้ด้านหน้า (คลิกขวา → เชื่อมเข้าหน้าต่างหลัก),In its own window — click to bring that window to the front (right-click → Dock in main window)
 UiStrings.Workspace_ModelImport,โมเดล 3D,3D model
 UiStrings.Workspace_ModelImportTip,สลับไปยังพื้นที่ทำงานนำเข้าโมเดล 3D (วางไฟล์โมเดลหรือเลือกด้วย เปิดโมเดล…),Switch to the 3D model import workspace (drop a model file or pick one with Open model…)
@@ -7815,3 +7815,110 @@ ScriptGuideStrings.Guide_SourceHeading,ซอร์สปัจจุบัน,C
 ScriptGuideStrings.Guide_SourceNote,ซอร์สที่ผู้ใช้กำลังแก้ไขใน Effect Maker หากถูกขอให้เปลี่ยนแปลง ให้เริ่มจากซอร์สนี้,"The source the user is editing in the Effect Maker. If asked for a change, start from this source."
 ScriptGuideStrings.Guide_Title,กฎการเขียนเอฟเฟกต์สคริปต์ของ Chickxel,Rules for writing a Chickxel script effect
 ScriptGuideStrings.Guide_RuleTransform,"หากต้องการเปลี่ยนการหมุน ขนาด หรือตำแหน่งของเลเยอร์วัตถุ 3D ให้ประกาศ `transform(t, ctx, s)` และเปลี่ยน `x`, `y`, `z` ของ `t.rotation`, `t.scale` และ `t.position` (การหมุนเป็นองศา ตำแหน่งเป็นหน่วยโลก) โดยบวกหรือคูณกับค่าของเฟรม (เช่น `t.rotation.y += 360 * ctx.progress`) บนเลเยอร์ 3D โมเดลจะถูกวาดใหม่ด้วยการแปลงนั้นก่อนเอฟเฟกต์อื่นใด บนเลเยอร์อื่น ภาพจะถูกมองเป็นการ์ดแบน และจะใช้เฉพาะขนาด X/Y และการหมุนรอบจุดหมุน (ตำแหน่งและขนาด Z จะถูกละเว้น — แยกแยะด้วย `ctx.is3d`) ละ `render` ไว้หากเอฟเฟกต์ไม่ได้เปลี่ยนภาพในแบบอื่น การหมุนหรือขยายจะทำให้พิกเซลออกนอกซอร์ส จึงต้องให้ `padding` เพียงพอ เอฟเฟกต์ลักษณะนี้จะได้แท็ก `3d` อัตโนมัติเมื่อเผยแพร่","To change a 3D object layer's rotation, scale or position, declare `transform(t, ctx, s)` and change `x`, `y`, `z` of `t.rotation`, `t.scale` and `t.position` (rotation in degrees, position in world units) by adding to or multiplying the frame's values (e.g. `t.rotation.y += 360 * ctx.progress`). On a 3D layer the model is redrawn with that transform before any other effect; on other layers the picture is treated as a flat card and only scale X/Y and rotation are applied around the pivot (position and scale Z are ignored — tell them apart with `ctx.is3d`). Leave out `render` if the effect doesn't change the picture otherwise. Rotating or growing moves pixels outside the source, so give it enough `padding`. Such effects get the `3d` tag automatically when published."
+UiStrings.GradientMaker_ListTitle,ไล่ระดับสี,Gradients
+UiStrings.GradientMaker_New,ไล่ระดับสีใหม่,New gradient
+UiStrings.GradientMaker_NewTip,เริ่มไล่ระดับสีใหม่จากดำไปขาว,Starts a new black-to-white gradient.
+UiStrings.GradientMaker_Duplicate,ทำสำเนา,Duplicate
+UiStrings.GradientMaker_DuplicateTip,ทำให้ไล่ระดับสีปัจจุบันเป็นสำเนา เมื่อบันทึกจะกลายเป็นไล่ระดับสีใหม่ของคุณ,Turns the current gradient into a copy. Saving it makes a new gradient of yours.
+UiStrings.GradientMaker_Manage,จัดการไล่ระดับสี…,Manage gradients…
+UiStrings.GradientMaker_ManageTip,แสดงไล่ระดับสีในตัวจัดการแอสเซต (รายการโปรด เปลี่ยนชื่อ ลบ ส่งออก),"Shows gradients in the Asset Manager (favorites, rename, delete, export)."
+UiStrings.GradientMaker_EditTitle,แก้ไข,Edit
+UiStrings.GradientMaker_EditInfo,กล่องใต้แถบคือจุดสี กล่องด้านบนคือจุดความทึบ คลิกที่ว่างเพื่อเพิ่มจุด ลากเพื่อย้าย กด Delete เพื่อลบ การประมาณค่า ปริภูมิสี และดิเทอร์ใช้กับเครื่องมือไล่ระดับสีด้วย ส่วนรูปทรง ทิศทาง จำนวนรอบ มุม และความเร็วใช้เฉพาะเมื่อเอฟเฟกต์เลเยอร์ใช้ไล่ระดับสีนี้,"Boxes below the bar are color stops; boxes above are opacity stops. Click an empty spot to add a stop, drag to move it, press Delete to remove it. Interpolation, color space and dithering also apply to the Gradient tool; shape, direction, cycles, angle and speed only apply when a layer effect uses this gradient."
+UiStrings.GradientMaker_PreviewTitle,ตัวอย่าง,Preview
+UiStrings.GradientMaker_PixelSample,"ตัวอย่างพิกเซล (64×32, 4×)","Pixel sample (64×32, 4×)"
+UiStrings.GradientMaker_PreviewInfo,แถบด้านบนแสดงไล่ระดับสีทั้งหมด ตัวอย่างด้านล่างแสดงผลเมื่อระบายด้วยเครื่องมือไล่ระดับสีบนภาพเล็ก (รวมการประมาณค่าและดิเทอร์) ตัวอย่างด้านขวาเป็นไปตามรูปทรงในแก้ไข (เป็นวงกลมถ้าเป็นเส้นตรงหรือสม่ำเสมอ),"The strip shows the whole gradient; the samples below show it painted with the Gradient tool onto a small picture (interpolation and dithering included). The right sample follows the shape set in Edit (radial for linear or uniform)."
+UiStrings.GradientMaker_SaveTitle,บันทึก,Save
+UiStrings.GradientMaker_Name,ชื่อ,Name
+UiStrings.GradientMaker_NameWatermark,ชื่อไล่ระดับสี,Gradient name
+UiStrings.GradientMaker_Save,บันทึก,Save
+UiStrings.GradientMaker_SaveTip,บันทึกเป็นไล่ระดับสีของคุณ จะแสดงในเมนูพรีเซ็ตไล่ระดับสีและตัวจัดการแอสเซต,Saves as your gradient. It appears in the gradient preset menu and the Asset Manager.
+UiStrings.GradientMaker_UseTool,ใช้กับเครื่องมือไล่ระดับสี,Use in Gradient tool
+UiStrings.GradientMaker_UseToolTip,ใส่สี ความทึบ การประมาณค่า ปริภูมิสี และดิเทอร์ปัจจุบันลงในการตั้งค่าเครื่องมือไล่ระดับสี (ไม่ต้องบันทึก),"Puts the current colors, opacity, interpolation, color space and dithering into the Gradient tool settings (no need to save)."
+UiStrings.GradientMaker_Publish,เผยแพร่…,Publish…
+UiStrings.GradientMaker_PublishTip,บันทึกแล้วเผยแพร่ไปยังร้านแอสเซตบนเว็บไซต์,"Saves, then publishes to the website asset store."
+UiStrings.GradientMaker_NewName,ไล่ระดับสี {number},Gradient {number}
+UiStrings.GradientMaker_CopyName,{name} สำเนา,{name} copy
+UiStrings.GradientMaker_ReceivedNote,นี่คือไล่ระดับสีที่ได้รับมา การบันทึกการแก้ไขจะเก็บต้นฉบับไว้และสร้างไล่ระดับสีใหม่ของคุณ,This is a received gradient. Saving your edits keeps the original and creates a new gradient of yours.
+UiStrings.GradientMaker_Duplicated,สร้างสำเนาแล้ว บันทึกเพื่อเก็บเป็นไล่ระดับสีใหม่,Made a copy. Save to keep it as a new gradient.
+UiStrings.GradientMaker_Saved,บันทึก '{name}' เป็นไล่ระดับสีของคุณแล้ว,Saved '{name}' as your gradient.
+UiStrings.GradientMaker_UsedOnTool,ใส่ไล่ระดับสีนี้ลงในเครื่องมือไล่ระดับสีแล้ว,Put this gradient into the Gradient tool.
+UiStrings.GradientMaker_SaveChangesTitle,บันทึกการเปลี่ยนแปลง,Save changes
+UiStrings.GradientMaker_SaveChangesQuestion,'{name}' มีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก บันทึกหรือไม่,'{name}' has unsaved changes. Save them?
+UiStrings.ShapeMaker_ListTitle,ชุดปากการูปทรง,Shape pen sets
+UiStrings.ShapeMaker_NewSet,ชุดใหม่,New set
+UiStrings.ShapeMaker_NewSetTip,ถามชื่อแล้วสร้างชุดของฉันที่ว่างเปล่า เพิ่มรูปทรงด้วย 'เพิ่มรูปทรง',Asks for a name and creates an empty set of your own. Add shapes with 'Add shape'.
+UiStrings.ShapeMaker_FromCanvas,ชุดใหม่จากผืนผ้าใบ…,New set from canvas…
+UiStrings.ShapeMaker_FromCanvasTip,สร้างชุดของฉันใหม่จากเอกสารปัจจุบัน: เลเยอร์ที่มองเห็นของแต่ละเฟรมรวมกันเป็นรูปทรงหนึ่ง (ตัดขอบโปร่งใส ข้ามเฟรมว่าง),"Creates a new set of your own from the current document: each frame's visible layers merged become one shape (transparent edges are trimmed, empty frames are skipped)."
+UiStrings.ShapeMaker_Import,นำเข้าไฟล์ชุด…,Import set file…
+UiStrings.ShapeMaker_ImportTip,เลือกไฟล์ชุด (.chickxel-shapes) หรือ PNG แล้วนำเข้าแต่ละไฟล์เป็นชุดของฉันใหม่ (PNG หนึ่งภาพ = รูปทรงหนึ่ง),Pick set files (.chickxel-shapes) or PNGs and import each file as a new set of your own (one PNG = one shape).
+UiStrings.ShapeMaker_ImportTitle,ชุดปากการูปทรงที่จะนำเข้า,Shape pen sets to import
+UiStrings.ShapeMaker_ImportFileType,ไฟล์ชุดและ PNG,Set files and PNG
+UiStrings.ShapeMaker_Manage,จัดการชุด…,Manage sets…
+UiStrings.ShapeMaker_ManageTip,เปิด ติดตั้งแล้ว › ปากการูปทรง ในตัวจัดการแอสเซ็ตพร้อมชุดที่เลือก (เปลี่ยนชื่อ ส่งออก ลบ),"Opens Installed › Shape pen in the Asset Manager with the selected set (rename, export, delete)."
+UiStrings.ShapeMaker_ShapesTitle,รูปทรงในชุด,Shapes in the set
+UiStrings.ShapeMaker_AddShape,เพิ่มรูปทรง,Add shape
+UiStrings.ShapeMaker_AddShapeTip,เพิ่มส่วนที่เลือก เซลล์ปัจจุบัน หรือไฟล์ PNG ต่อท้ายชุดเป็นรูปทรง (ตัดขอบโปร่งใส ด้านละไม่เกิน 256px),"Adds the selection, the current cel, or PNG files to the end of the set as shapes (transparent edges are trimmed, up to 256 px per side)."
+UiStrings.ShapeMaker_AddFromSelection,จากส่วนที่เลือก,From selection
+UiStrings.ShapeMaker_AddFromCel,จากเซลล์ปัจจุบัน,From current cel
+UiStrings.ShapeMaker_AddFromPng,จากไฟล์ PNG…,From PNG files…
+UiStrings.ShapeMaker_DeleteShape,ลบ,Delete
+UiStrings.ShapeMaker_DeleteShapeTip,ลบรูปทรงที่เลือกออกจากชุด,Removes the selected shape from the set.
+UiStrings.ShapeMaker_MoveEarlier,ก่อนหน้า,Earlier
+UiStrings.ShapeMaker_MoveEarlierTip,ย้ายรูปทรงที่เลือกไปก่อนหน้าหนึ่งตำแหน่งในชุด (ลำดับเมื่อประทับตามลำดับ),Moves the selected shape one place earlier in the set (the order used when stamping in sequence).
+UiStrings.ShapeMaker_MoveLater,ถัดไป,Later
+UiStrings.ShapeMaker_MoveLaterTip,ย้ายรูปทรงที่เลือกไปถัดไปหนึ่งตำแหน่งในชุด (ลำดับเมื่อประทับตามลำดับ),Moves the selected shape one place later in the set (the order used when stamping in sequence).
+UiStrings.ShapeMaker_EditOnCanvas,แก้ไขบนผืนผ้าใบ,Edit on canvas
+UiStrings.ShapeMaker_EditOnCanvasTip,เปิดชุดเป็นแท็บเอกสารใหม่ (หนึ่งเฟรมต่อรูปทรง) หลังแก้ไข กด 'บันทึกลงชุด' ที่แถบใต้แท็บเพื่อเขียนกลับ ชุดที่ได้รับจะถูกคัดลอกเป็นชุดของฉันก่อน,"Opens the set as a new document tab (one frame per shape). After editing, press 'Save to set' in the bar under the tab to write it back. A received set is copied to your sets first."
+UiStrings.ShapeMaker_CopyToMine,คัดลอกไปยังชุดของฉัน,Copy to my sets
+UiStrings.ShapeMaker_CopyToMineTip,เก็บต้นฉบับที่ได้รับไว้ และคัดลอกเป็นชุดของฉันที่แก้ไขได้,Keeps the received original and makes an editable copy among your sets.
+UiStrings.ShapeMaker_ReadOnlyNote,นี่คือชุดที่ได้รับ (อ่านอย่างเดียว) กด 'คัดลอกไปยังชุดของฉัน' เพื่อแก้ไข,This is a received set (read-only). Press 'Copy to my sets' to edit it.
+UiStrings.ShapeMaker_ShapesInfo,คลิกช่องเพื่อเลือกรูปทรงนั้น ความทึบของแต่ละรูปทรงจะแสดงบนพื้นลายตาราง และปากการูปทรงจะประทับด้วยความทึบเดียวกันนั้น การเพิ่ม ลบ หรือย้ายรูปทรงจะบันทึกทันที,"Click a tile to select that shape. Each shape's opacity shows over the checkerboard, and the shape pen stamps it with that same opacity. Adding, deleting, or moving shapes saves right away."
+UiStrings.ShapeMaker_NoSet,ยังไม่มีชุด — สร้างด้วย 'ชุดใหม่' หรือ 'ชุดใหม่จากผืนผ้าใบ…',No sets yet — create one with 'New set' or 'New set from canvas…'.
+UiStrings.ShapeMaker_EmptySet,ยังไม่มีรูปทรง — เพิ่มด้วย 'เพิ่มรูปทรง',No shapes yet — add some with 'Add shape'.
+UiStrings.ShapeMaker_ShapeTip,รูปทรงที่ {number} · {width}×{height},Shape {number} · {width}×{height}
+UiStrings.ShapeMaker_PreviewTitle,ตัวอย่าง,Preview
+UiStrings.ShapeMaker_PreviewNote,เส้นคลื่นที่ลากด้วยปากการูปทรง (ระยะห่างแบบเหมาะสม ตามลำดับในชุด),"A wavy shape pen stroke (optimized spacing, in the set's order)"
+UiStrings.ShapeMaker_Summary,{count} รูปทรง · สูงสุด {width}×{height},{count} shapes · up to {width}×{height}
+UiStrings.ShapeMaker_SaveTitle,บันทึก,Save
+UiStrings.ShapeMaker_Name,ชื่อ,Name
+UiStrings.ShapeMaker_NameWatermark,ชื่อชุด,Set name
+UiStrings.ShapeMaker_Save,บันทึก,Save
+UiStrings.ShapeMaker_SaveTip,เขียนช่องชื่อเป็นชื่อชุด (รูปทรงถูกบันทึกแล้วทุกครั้งที่แก้) ชุดที่ได้รับจะถูกคัดลอกเป็นชุดของฉันด้วยชื่อนี้,Writes the name field as the set's name (shapes are already saved whenever you change them). A received set is copied to your sets under this name.
+UiStrings.ShapeMaker_UseInTool,ใช้ในเครื่องมือ,Use in tool
+UiStrings.ShapeMaker_UseInToolTip,เลือกชุดนี้ให้ปากการูปทรงในตัวเลือกเครื่องมือ,Selects this set for the shape pen in the tool options.
+UiStrings.ShapeMaker_Publish,อัปโหลด…,Publish…
+UiStrings.ShapeMaker_PublishTip,อัปโหลดชุดไปยังแท็บปากการูปทรงของร้านค้าบนเว็บไซต์ (ต้องเข้าสู่ระบบ 1–64 รูปทรง — ชื่อเดิมจะเป็นเวอร์ชันใหม่) ชุดที่ได้รับอัปโหลดไม่ได้,"Publishes the set to the Shape pen tab of the website store (sign-in required, 1–64 shapes — the same name becomes a new version). Received sets can't be published."
+UiStrings.ShapeMaker_Created,สร้างชุด '{name}' แล้ว ({count} รูปทรง),Created the set '{name}' ({count} shapes)
+UiStrings.ShapeMaker_Copied,คัดลอกไปยังชุดของฉันเป็น '{name}' แล้ว,Copied to your sets as '{name}'
+UiStrings.ShapeMaker_ShapeDeleted,ลบรูปทรงแล้ว (เหลือ {count}),Deleted the shape ({count} left)
+UiStrings.ShapeMaker_Saved,บันทึกชุด '{name}' แล้ว,Saved the set '{name}'
+UiStrings.ShapeMaker_Used,เลือกชุด '{name}' ให้ปากการูปทรงในตัวเลือกเครื่องมือแล้ว,Selected the set '{name}' for the shape pen in the tool options
+UiStrings.TipMaker_ActualSizeOf,ขนาดจริง · {width}×{height},Actual size · {width}×{height}
+UiStrings.Maker_PublishNudgeTip,บันทึกของใหม่แล้ว กดอัปโหลดเพื่อแชร์ในร้านค้าบนเว็บไซต์,You saved something new. Press Upload to share it on the homepage store.
+UiStrings.AiMaker_Brushes,แปรง,Brushes
+UiStrings.AiMaker_BrushesTip,เลือกและแก้ไขแปรงของเครื่องมือแปรง (ตรา การเปลี่ยนความหนา การสั่น สี) แล้วลองในช่องทดลอง,"Pick and edit Brush tool brushes (stamp, dynamics, jitter, color) and try them on the test pad."
+UiStrings.AiMaker_ShapeSets,ปากการูปทรง,Shape pen
+UiStrings.AiMaker_ShapeSetsTip,เพิ่มและแก้ไขรูปทรงของชุดปากการูปทรง แล้วดูตัวอย่างแบบโปรย,Add and edit the shapes of a shape pen set and preview them scattered.
+UiStrings.AiMaker_Gradients,ไล่สี,Gradients
+UiStrings.AiMaker_GradientsTip,สร้าง แก้ไข บันทึก และอัปโหลดพรีเซ็ตไล่สี,"Make, edit, save and upload gradient presets."
+UiStrings.Brush_Make,สร้างแปรง…,Make brush…
+UiStrings.Brush_MakeTip,เปิดหน้าแปรงของแท็บเวิร์กช็อป: รายการแปรง การตั้งค่า ช่องทดลอง และอัปโหลดในหน้าจอเดียว,"Opens the Brushes page of the Maker tab: brush list, settings, test pad and upload on one screen."
+UiStrings.BrushTip_OpenMaker,สร้างรูปหัวแปรง…,Make brush shape…
+UiStrings.BrushTip_OpenMakerTip,เปิดหน้ารูปหัวแปรงของแท็บเวิร์กช็อป: วาดทีละช่องพร้อมความทึบ หรือขอให้ AI สร้าง,"Opens the Brush Shapes page of the Maker tab: draw a shape pixel by pixel with opacity, or ask the AI."
+UiStrings.BrushMaker_ListTitle,แปรง,Brushes
+UiStrings.BrushMaker_New,แปรงใหม่,New brush
+UiStrings.BrushMaker_Duplicate,ทำสำเนา,Duplicate
+UiStrings.BrushMaker_DuplicateTip,"ทำสำเนาแปรงที่เลือกเป็น ""ชื่อ สำเนา"" ลงในแปรงของฉัน (แปรงที่ได้รับก็ได้)","Duplicates the selected brush as ""name copy"" into your brushes (received brushes too)."
+UiStrings.BrushMaker_Import,นำเข้า…,Import…
+UiStrings.BrushMaker_ImportTip,นำเข้าไฟล์แปรงเป็นแปรงของฉัน,Import brush files as your brushes
+UiStrings.BrushMaker_PadTitle,ช่องทดลอง,Test pad
+UiStrings.BrushMaker_PadInfo,ลากเพื่อลองแปรงที่เลือก (ไม่ใส่ลงในภาพ) ปุ่มซ้าย = สีหลัก ปุ่มขวา = สลับสีหลักกับสีรอง ใช้ปากกาจะใช้แรงกด และลากเร็วจะส่งความเร็วให้แปรงด้วย,"Drag to try the selected brush (nothing is added to your picture). Left button = primary color, right button = primary and secondary swapped. With a pen, pressure is used, and fast strokes pass speed to the brush."
+UiStrings.BrushMaker_SettingsTitle,การตั้งค่าแปรง,Brush settings
+UiStrings.BrushMaker_ShareTitle,ชื่อ ไฟล์ และอัปโหลด,"Name, file and upload"
+UiStrings.BrushMaker_ReadOnlyNote,แปรงที่ได้รับแก้ไขไม่ได้ คัดลอกไปเป็นแปรงของฉันเพื่อแก้ไข,Received brushes can't be edited. Copy it to your brushes to edit it.
+UiStrings.BrushMaker_CopyToMine,คัดลอกไปที่แปรงของฉัน,Copy to my brushes
+UiStrings.BrushMaker_CopyToMineTip,คัดลอกแปรงที่ได้รับเป็นแปรงของฉันที่แก้ไขได้ (ต้นฉบับคงเดิม),Copies the received brush into your editable brushes (the original stays as is).
+UiStrings.BrushMaker_Rename,เปลี่ยนชื่อ…,Rename…
+UiStrings.BrushMaker_Export,ส่งออก…,Export…
+UiStrings.BrushMaker_Exported,ส่งออกไปที่ {path} แล้ว,Exported to {path}.
+UiStrings.BrushMaker_Made,สร้างแปรง '{name}' แล้ว การแก้ไขจะบันทึกอัตโนมัติ,Made the brush '{name}'. Edits are saved automatically.

@@ -652,7 +652,7 @@ UiStrings.BrushTip_AlphaTip,开启：形状的半透明部分画得更淡。关�
 UiStrings.BrushTip_Make,制作形状,Make a shape
 UiStrings.BrushTip_MakeTip,用选区、当前单元格或 PNG 文件制作自己的画笔形状（含透明度，每边最多 64px）。可在“管理形状”中在线发布。,"Make your own brush shape from the selection, the current cel or a PNG file (transparency included, up to 64 px a side). Publish it online from Manage shapes."
 UiStrings.BrushTip_Manage,管理形状…,Manage shapes…
-UiStrings.Workspace_AiMaker,AI 功能制作,AI Maker
+UiStrings.Workspace_AiMaker,功能制作,Maker
 UiStrings.AiMaker_Effects,效果,Effects
 UiStrings.AiMaker_EffectsTip,编写和修改脚本效果（AI 面板可以代你编写）。,Write and edit script effects (the AI panel can write them for you).
 UiStrings.AiMaker_BrushTips,笔刷形状,Brush shapes
@@ -664,7 +664,7 @@ UiStrings.TipMaker_FromCel,从画面,From drawing
 UiStrings.TipMaker_FromCelTip,取用打开画面的当前单元格（有选区则取选区内）。裁掉透明边缘，边长超过 64px 时缩小。,Take the current cel of the open drawing (inside the selection if there is one). The transparent border is trimmed and shapes larger than 64 px are scaled down.
 UiStrings.TipMaker_DrawTitle,绘制,Draw
 UiStrings.TipMaker_Size,大小,Size
-UiStrings.TipMaker_Strength,浓度,Opacity
+UiStrings.TipMaker_Strength,不透明度,Opacity
 UiStrings.TipMaker_StrengthTip,左键涂抹像素的不透明度。调低后，铅笔开启「使用透明度」时会把这些像素画得较淡。,Opacity of the pixels you paint with the left button. Lower values make pixels the Pencil paints faintly with 'Use transparency'.
 UiStrings.TipMaker_Undo,撤销,Undo
 UiStrings.TipMaker_UndoTip,撤销上一次更改（Ctrl+Z）。,Undo the last change (Ctrl+Z).
@@ -691,14 +691,14 @@ UiStrings.TipMakerAi_Intro,写下想要的笔刷形状（例如：小枫叶、�
 UiStrings.TipMakerAi_Watermark,例如：小枫叶形状（Enter 发送，Shift+Enter 换行）,"For example: a small maple leaf (Enter to send, Shift+Enter for a new line)"
 UiStrings.TipMakerAi_AttachTipTip,附上正在绘制的笔刷形状。,Attach the brush shape being drawn.
 UiStrings.TipMakerAi_NoTip,没有可附加的形状。请先涂几个像素。,There is no shape to attach. Paint some pixels first.
-UiStrings.Ai_TipMaker_Closed,笔刷形状页面没有打开。请让用户打开 AI 功能制作标签。,The Brush Shape page isn't open. Ask the user to open the AI Maker tab.
+UiStrings.Ai_TipMaker_Closed,笔刷形状页面没有打开。请让用户打开 功能制作标签。,The Brush Shape page isn't open. Ask the user to open the Maker tab.
 UiStrings.Ai_TipMaker_Empty,形状为空。至少要有一个不透明像素。,The shape is empty. At least one pixel must be non-transparent.
 UiStrings.Ai_TipMaker_TooBig,形状太大：{width}×{height}（每边最多 {max}）。,The shape is too big: {width}×{height} (at most {max} per side).
 UiStrings.Ai_TipMaker_BadChar,第 {row} 行第 {column} 列的「{character}」不能使用（用 '.' 或十六进制 1~f）。,"Row {row}, column {column}: '{character}' is not allowed (use '.' or a hex digit 1-f)."
 UiStrings.Ai_TipMaker_Set,已将形状改为 {width}×{height}（用户可撤销，由用户保存）。,Set the shape to {width}×{height} (the user can undo; the user saves it).
 UiStrings.Ai_TipMaker_Picture,图片：左 = 形状（黑底白色），右 = 用它画的示例笔画。{zoom},"Picture: left = the shape (white on black), right = a sample stroke drawn with it. {zoom}"
 UiStrings.Ai_Scope_TipMakerOnly,{tool}：笔刷形状 AI 不能使用此工具。它只能查看打开的画面并修改正在制作的笔刷形状。,{tool}: not available in the Brush Shape AI. It can only look at the open drawing and change the brush shape being made.
-UiStrings.Ai_Scope_TipMakerTool,{tool}：仅可在 AI 功能制作标签的笔刷形状 AI 面板中使用。,{tool}: only available in the Brush Shape AI panel of the AI Maker tab.
+UiStrings.Ai_Scope_TipMakerTool,{tool}：仅可在 功能制作标签的笔刷形状 AI 面板中使用。,{tool}: only available in the Brush Shape AI panel of the Maker tab.
 UiStrings.BrushTip_ManageTip,资源管理器 › 画笔：从网站获取更多形状并发布你的形状,Asset Manager › Brushes: get more shapes from the website and publish yours
 UiStrings.BrushTip_Empty,还没有形状。制作一个，或在“管理形状”中从网站获取。,"No shapes yet. Make one, or get shapes from the website in Manage shapes."
 UiStrings.BrushTip_InBrush,此画笔的形状,This brush's shape
@@ -6289,7 +6289,7 @@ UiStrings.Workspace_CloseTool,重置工具,Reset tool
 UiStrings.Workspace_DockIn,停靠到主窗口,Dock in main window
 UiStrings.Workspace_Draw,绘图,Draw
 UiStrings.Workspace_DrawTip,返回主绘图工作区,Back to the main drawing workspace
-UiStrings.Workspace_EffectMakerTip,切换到 AI 功能制作：自己或用 AI 制作脚本效果和笔刷形状（若在单独窗口中打开则移回此处）,Switch to the AI Maker workspace: make script effects and brush shapes yourself or with AI (brings it in if it is open as a separate window)
+UiStrings.Workspace_EffectMakerTip,切换到功能制作界面：亲手或借助 AI 制作并上传脚本效果、笔刷形状、笔刷、形状笔套组和渐变（如果正作为独立窗口使用，会移回此窗口）,"Switch to the Maker workspace: make and upload script effects, brush shapes, brushes, shape pen sets and gradients yourself or with AI (brings it in if it is open as a separate window)"
 UiStrings.Workspace_InWindowTip,正在独立窗口中使用 — 点击将该窗口置于前台（右键 → 停靠到主窗口）,In its own window — click to bring that window to the front (right-click → Dock in main window)
 UiStrings.Workspace_ModelImport,3D 模型,3D model
 UiStrings.Workspace_ModelImportTip,切换到 3D 模型导入工作区（拖入模型文件或通过“打开模型…”选择）,Switch to the 3D model import workspace (drop a model file or pick one with Open model…)
@@ -7831,3 +7831,110 @@ ScriptGuideStrings.Guide_SourceHeading,当前源代码,Current source
 ScriptGuideStrings.Guide_SourceNote,用户正在效果制作器中编辑的源代码。如果用户要求修改，请以此源代码为基础。,"The source the user is editing in the Effect Maker. If asked for a change, start from this source."
 ScriptGuideStrings.Guide_Title,编写 Chickxel 脚本效果的规则,Rules for writing a Chickxel script effect
 ScriptGuideStrings.Guide_RuleTransform,"要修改 3D 对象图层的旋转、缩放或位置，请声明 `transform(t, ctx, s)`，并在该帧的值上加减或相乘来修改 `t.rotation`、`t.scale`、`t.position` 的 `x`、`y`、`z`（旋转为度，位置为世界单位），例如 `t.rotation.y += 360 * ctx.progress`。在 3D 图层上，会在所有其他效果之前用该变换重新绘制模型；在其他图层上，图像被视为平板，只围绕轴心应用缩放 X/Y 和旋转（忽略位置和缩放 Z——用 `ctx.is3d` 区分）。如果效果不再改动图像，可以省略 `render`。旋转或放大会让像素超出原图，请留足 `padding`。此类效果发布时会自动加上 `3d` 标签。","To change a 3D object layer's rotation, scale or position, declare `transform(t, ctx, s)` and change `x`, `y`, `z` of `t.rotation`, `t.scale` and `t.position` (rotation in degrees, position in world units) by adding to or multiplying the frame's values (e.g. `t.rotation.y += 360 * ctx.progress`). On a 3D layer the model is redrawn with that transform before any other effect; on other layers the picture is treated as a flat card and only scale X/Y and rotation are applied around the pivot (position and scale Z are ignored — tell them apart with `ctx.is3d`). Leave out `render` if the effect doesn't change the picture otherwise. Rotating or growing moves pixels outside the source, so give it enough `padding`. Such effects get the `3d` tag automatically when published."
+UiStrings.GradientMaker_ListTitle,渐变,Gradients
+UiStrings.GradientMaker_New,新建渐变,New gradient
+UiStrings.GradientMaker_NewTip,从黑到白开始一个新渐变。,Starts a new black-to-white gradient.
+UiStrings.GradientMaker_Duplicate,复制,Duplicate
+UiStrings.GradientMaker_DuplicateTip,把当前渐变变为副本。保存后成为你的新渐变。,Turns the current gradient into a copy. Saving it makes a new gradient of yours.
+UiStrings.GradientMaker_Manage,管理渐变…,Manage gradients…
+UiStrings.GradientMaker_ManageTip,在资源管理器中查看渐变（收藏、重命名、删除、导出）。,"Shows gradients in the Asset Manager (favorites, rename, delete, export)."
+UiStrings.GradientMaker_EditTitle,编辑,Edit
+UiStrings.GradientMaker_EditInfo,渐变条下方的方块是颜色色标，上方的是不透明度色标。点击空白处添加色标，拖动可移动，按 Delete 删除。插值、色彩空间和抖动也用于渐变工具；形状、方向、循环、角度和速度仅在图层效果使用此渐变时生效。,"Boxes below the bar are color stops; boxes above are opacity stops. Click an empty spot to add a stop, drag to move it, press Delete to remove it. Interpolation, color space and dithering also apply to the Gradient tool; shape, direction, cycles, angle and speed only apply when a layer effect uses this gradient."
+UiStrings.GradientMaker_PreviewTitle,预览,Preview
+UiStrings.GradientMaker_PixelSample,像素样例（64×32，4 倍）,"Pixel sample (64×32, 4×)"
+UiStrings.GradientMaker_PreviewInfo,上方色带显示整个渐变，下方样例显示用渐变工具涂在小图上的效果（含插值和抖动）。右侧样例跟随编辑中的形状（线性或均匀时为径向）。,"The strip shows the whole gradient; the samples below show it painted with the Gradient tool onto a small picture (interpolation and dithering included). The right sample follows the shape set in Edit (radial for linear or uniform)."
+UiStrings.GradientMaker_SaveTitle,保存,Save
+UiStrings.GradientMaker_Name,名称,Name
+UiStrings.GradientMaker_NameWatermark,渐变名称,Gradient name
+UiStrings.GradientMaker_Save,保存,Save
+UiStrings.GradientMaker_SaveTip,保存为你的渐变。它会出现在渐变预设菜单和资源管理器中。,Saves as your gradient. It appears in the gradient preset menu and the Asset Manager.
+UiStrings.GradientMaker_UseTool,用于渐变工具,Use in Gradient tool
+UiStrings.GradientMaker_UseToolTip,将当前颜色、不透明度、插值、色彩空间和抖动放入渐变工具设置（无需保存）。,"Puts the current colors, opacity, interpolation, color space and dithering into the Gradient tool settings (no need to save)."
+UiStrings.GradientMaker_Publish,发布…,Publish…
+UiStrings.GradientMaker_PublishTip,保存后发布到网站资源商店。,"Saves, then publishes to the website asset store."
+UiStrings.GradientMaker_NewName,渐变 {number},Gradient {number}
+UiStrings.GradientMaker_CopyName,{name} 副本,{name} copy
+UiStrings.GradientMaker_ReceivedNote,这是收到的渐变。编辑后保存会保留原件，并新建为你的渐变。,This is a received gradient. Saving your edits keeps the original and creates a new gradient of yours.
+UiStrings.GradientMaker_Duplicated,已创建副本。保存后成为新渐变。,Made a copy. Save to keep it as a new gradient.
+UiStrings.GradientMaker_Saved,已将“{name}”保存为你的渐变。,Saved '{name}' as your gradient.
+UiStrings.GradientMaker_UsedOnTool,已将此渐变放入渐变工具。,Put this gradient into the Gradient tool.
+UiStrings.GradientMaker_SaveChangesTitle,保存更改,Save changes
+UiStrings.GradientMaker_SaveChangesQuestion,“{name}”有未保存的更改。要保存吗？,'{name}' has unsaved changes. Save them?
+UiStrings.ShapeMaker_ListTitle,形状笔集合,Shape pen sets
+UiStrings.ShapeMaker_NewSet,新建集合,New set
+UiStrings.ShapeMaker_NewSetTip,询问名称并创建一个空的我的集合。请用“添加形状”放入形状。,Asks for a name and creates an empty set of your own. Add shapes with 'Add shape'.
+UiStrings.ShapeMaker_FromCanvas,从画布新建集合…,New set from canvas…
+UiStrings.ShapeMaker_FromCanvasTip,用当前文档创建新的我的集合：每一帧可见图层合并后的图像成为一个形状（裁掉透明边缘，跳过空帧）。,"Creates a new set of your own from the current document: each frame's visible layers merged become one shape (transparent edges are trimmed, empty frames are skipped)."
+UiStrings.ShapeMaker_Import,导入集合文件…,Import set file…
+UiStrings.ShapeMaker_ImportTip,选择集合文件（.chickxel-shapes）或 PNG，每个文件导入为一个新的我的集合（一张 PNG = 一个形状）。,Pick set files (.chickxel-shapes) or PNGs and import each file as a new set of your own (one PNG = one shape).
+UiStrings.ShapeMaker_ImportTitle,要导入的形状笔集合,Shape pen sets to import
+UiStrings.ShapeMaker_ImportFileType,集合文件·PNG,Set files and PNG
+UiStrings.ShapeMaker_Manage,管理集合…,Manage sets…
+UiStrings.ShapeMaker_ManageTip,打开资源管理器的“已安装 › 形状笔”并显示所选集合（重命名·导出·删除）。,"Opens Installed › Shape pen in the Asset Manager with the selected set (rename, export, delete)."
+UiStrings.ShapeMaker_ShapesTitle,集合中的形状,Shapes in the set
+UiStrings.ShapeMaker_AddShape,添加形状,Add shape
+UiStrings.ShapeMaker_AddShapeTip,将选区、当前单元或 PNG 文件的图像作为形状添加到集合末尾（裁掉透明边缘，每边最多 256px）。,"Adds the selection, the current cel, or PNG files to the end of the set as shapes (transparent edges are trimmed, up to 256 px per side)."
+UiStrings.ShapeMaker_AddFromSelection,从选区,From selection
+UiStrings.ShapeMaker_AddFromCel,从当前单元,From current cel
+UiStrings.ShapeMaker_AddFromPng,从 PNG 文件…,From PNG files…
+UiStrings.ShapeMaker_DeleteShape,删除,Delete
+UiStrings.ShapeMaker_DeleteShapeTip,从集合中删除所选形状。,Removes the selected shape from the set.
+UiStrings.ShapeMaker_MoveEarlier,前移,Earlier
+UiStrings.ShapeMaker_MoveEarlierTip,将所选形状在集合顺序中前移一位（按顺序盖印时的次序）。,Moves the selected shape one place earlier in the set (the order used when stamping in sequence).
+UiStrings.ShapeMaker_MoveLater,后移,Later
+UiStrings.ShapeMaker_MoveLaterTip,将所选形状在集合顺序中后移一位（按顺序盖印时的次序）。,Moves the selected shape one place later in the set (the order used when stamping in sequence).
+UiStrings.ShapeMaker_EditOnCanvas,在画布上编辑,Edit on canvas
+UiStrings.ShapeMaker_EditOnCanvasTip,将集合作为新文档标签页打开（每个形状一帧）。编辑后按标签页下方栏中的“保存到集合”即可写回集合。收到的集合会先复制为我的集合。,"Opens the set as a new document tab (one frame per shape). After editing, press 'Save to set' in the bar under the tab to write it back. A received set is copied to your sets first."
+UiStrings.ShapeMaker_CopyToMine,复制到我的集合,Copy to my sets
+UiStrings.ShapeMaker_CopyToMineTip,保留收到的原件，复制为可编辑的我的集合。,Keeps the received original and makes an editable copy among your sets.
+UiStrings.ShapeMaker_ReadOnlyNote,这是收到的集合（只读）。要编辑请按“复制到我的集合”。,This is a received set (read-only). Press 'Copy to my sets' to edit it.
+UiStrings.ShapeMaker_ShapesInfo,点击格子即可选择该形状。棋盘格背景上会照原样显示每个形状的不透明度，形状笔也按此不透明度盖印。添加、删除或移动形状会立即保存。,"Click a tile to select that shape. Each shape's opacity shows over the checkerboard, and the shape pen stamps it with that same opacity. Adding, deleting, or moving shapes saves right away."
+UiStrings.ShapeMaker_NoSet,没有集合 — 请用“新建集合”或“从画布新建集合…”创建。,No sets yet — create one with 'New set' or 'New set from canvas…'.
+UiStrings.ShapeMaker_EmptySet,还没有形状 — 请用“添加形状”放入。,No shapes yet — add some with 'Add shape'.
+UiStrings.ShapeMaker_ShapeTip,第 {number} 个形状 · {width}×{height},Shape {number} · {width}×{height}
+UiStrings.ShapeMaker_PreviewTitle,预览,Preview
+UiStrings.ShapeMaker_PreviewNote,用形状笔画出波浪线的样子（优化间距，按集合顺序）,"A wavy shape pen stroke (optimized spacing, in the set's order)"
+UiStrings.ShapeMaker_Summary,{count} 个 · 最大 {width}×{height},{count} shapes · up to {width}×{height}
+UiStrings.ShapeMaker_SaveTitle,保存,Save
+UiStrings.ShapeMaker_Name,名称,Name
+UiStrings.ShapeMaker_NameWatermark,集合名称,Set name
+UiStrings.ShapeMaker_Save,保存,Save
+UiStrings.ShapeMaker_SaveTip,将名称栏写为集合名称（形状每次修改时已保存）。收到的集合会以此名称复制为我的集合。,Writes the name field as the set's name (shapes are already saved whenever you change them). A received set is copied to your sets under this name.
+UiStrings.ShapeMaker_UseInTool,在工具中使用,Use in tool
+UiStrings.ShapeMaker_UseInToolTip,在工具选项的形状笔中选择此集合。,Selects this set for the shape pen in the tool options.
+UiStrings.ShapeMaker_Publish,上传…,Publish…
+UiStrings.ShapeMaker_PublishTip,将集合上传到网站商店的形状笔标签页（需要登录，形状 1~64 个 — 同名即为新版本）。收到的集合无法上传。,"Publishes the set to the Shape pen tab of the website store (sign-in required, 1–64 shapes — the same name becomes a new version). Received sets can't be published."
+UiStrings.ShapeMaker_Created,已创建集合“{name}”（{count} 个形状）,Created the set '{name}' ({count} shapes)
+UiStrings.ShapeMaker_Copied,已作为“{name}”复制到我的集合,Copied to your sets as '{name}'
+UiStrings.ShapeMaker_ShapeDeleted,已删除形状（剩余 {count} 个）,Deleted the shape ({count} left)
+UiStrings.ShapeMaker_Saved,已保存集合“{name}”,Saved the set '{name}'
+UiStrings.ShapeMaker_Used,已在工具选项的形状笔中选择集合“{name}”,Selected the set '{name}' for the shape pen in the tool options
+UiStrings.TipMaker_ActualSizeOf,实际大小 · {width}×{height},Actual size · {width}×{height}
+UiStrings.Maker_PublishNudgeTip,已保存新作品。点击“上传”分享到主页商店吧。,You saved something new. Press Upload to share it on the homepage store.
+UiStrings.AiMaker_Brushes,笔刷,Brushes
+UiStrings.AiMaker_BrushesTip,选择并编辑笔刷工具的笔刷（印章、粗细变化、抖动、颜色），在试画区试一试。,"Pick and edit Brush tool brushes (stamp, dynamics, jitter, color) and try them on the test pad."
+UiStrings.AiMaker_ShapeSets,形状笔,Shape pen
+UiStrings.AiMaker_ShapeSetsTip,为形状笔套组添加和编辑形状，并预览散布效果。,Add and edit the shapes of a shape pen set and preview them scattered.
+UiStrings.AiMaker_Gradients,渐变,Gradients
+UiStrings.AiMaker_GradientsTip,制作、编辑、保存并上传渐变预设。,"Make, edit, save and upload gradient presets."
+UiStrings.Brush_Make,制作笔刷…,Make brush…
+UiStrings.Brush_MakeTip,打开功能制作标签页的笔刷页：笔刷列表、设置、试画区和上传都在一个界面。,"Opens the Brushes page of the Maker tab: brush list, settings, test pad and upload on one screen."
+UiStrings.BrushTip_OpenMaker,制作笔刷形状…,Make brush shape…
+UiStrings.BrushTip_OpenMakerTip,打开功能制作标签页的笔刷形状页：逐格用不透明度绘制，或请 AI 制作形状。,"Opens the Brush Shapes page of the Maker tab: draw a shape pixel by pixel with opacity, or ask the AI."
+UiStrings.BrushMaker_ListTitle,笔刷,Brushes
+UiStrings.BrushMaker_New,新建笔刷,New brush
+UiStrings.BrushMaker_Duplicate,复制,Duplicate
+UiStrings.BrushMaker_DuplicateTip,将选中的笔刷复制为“名称 副本”并加入我的笔刷（收到的笔刷也可以）。,"Duplicates the selected brush as ""name copy"" into your brushes (received brushes too)."
+UiStrings.BrushMaker_Import,导入…,Import…
+UiStrings.BrushMaker_ImportTip,将笔刷文件导入为我的笔刷,Import brush files as your brushes
+UiStrings.BrushMaker_PadTitle,试画区,Test pad
+UiStrings.BrushMaker_PadInfo,拖动用选中的笔刷试画（不会留在画上）。左键 = 主色，右键 = 交换主色和辅助色来画。使用数位笔时会用到压感，画得快时速度也会传给笔刷。,"Drag to try the selected brush (nothing is added to your picture). Left button = primary color, right button = primary and secondary swapped. With a pen, pressure is used, and fast strokes pass speed to the brush."
+UiStrings.BrushMaker_SettingsTitle,笔刷设置,Brush settings
+UiStrings.BrushMaker_ShareTitle,名称・文件・上传,"Name, file and upload"
+UiStrings.BrushMaker_ReadOnlyNote,收到的笔刷不能编辑。复制到我的笔刷后即可编辑。,Received brushes can't be edited. Copy it to your brushes to edit it.
+UiStrings.BrushMaker_CopyToMine,复制到我的笔刷,Copy to my brushes
+UiStrings.BrushMaker_CopyToMineTip,将收到的笔刷复制为可编辑的我的笔刷（原件不变）。,Copies the received brush into your editable brushes (the original stays as is).
+UiStrings.BrushMaker_Rename,重命名…,Rename…
+UiStrings.BrushMaker_Export,导出…,Export…
+UiStrings.BrushMaker_Exported,已导出到 {path}。,Exported to {path}.
+UiStrings.BrushMaker_Made,已创建笔刷“{name}”。编辑会自动保存。,Made the brush '{name}'. Edits are saved automatically.

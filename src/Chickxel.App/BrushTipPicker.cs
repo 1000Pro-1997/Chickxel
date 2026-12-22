@@ -47,12 +47,14 @@ internal sealed class BrushTipPicker : StackPanel
             if (_owner() is { } o) AssetManagerWindow.OpenBrushes(o, null);
         }).Tip(UiStrings.BrushTip_ManageTip);
         manage.Focusable = false;
+        var maker = Ui.Button(VectorIcon.Sparkles, UiStrings.BrushTip_OpenMaker, (_, _) => EffectMakerWindow.OpenPage(MakerPage.BrushTips)).Tip(UiStrings.BrushTip_OpenMakerTip);
+        maker.Focusable = false;
         _empty = new TextBlock
         {
             Text = UiStrings.BrushTip_Empty, TextWrapping = TextWrapping.Wrap, Foreground = AppTheme.DimTextBrush, FontSize = AppTheme.SmallFontSize,
             Margin = new Thickness(3, 0, 3, 2), MaxWidth = 300, HorizontalAlignment = HorizontalAlignment.Left,
         };
-        Children.AddRange([row(UiStrings.BrushTip_List, _list), _empty, _alpha, new WrapPanel { Orientation = Orientation.Horizontal, Children = { make, manage } }]);
+        Children.AddRange([row(UiStrings.BrushTip_List, _list), _empty, _alpha, new WrapPanel { Orientation = Orientation.Horizontal, Children = { make, maker, manage } }]);
     }
 
     /// <summary>받은·만든 모양 중 첫 것(커스텀 칸을 처음 누를 때 쓸 모양). 없으면 null.</summary>

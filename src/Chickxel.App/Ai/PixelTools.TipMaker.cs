@@ -7,7 +7,7 @@ using Chickxel.Core.Model;
 namespace Chickxel.App.Ai;
 
 /// <summary>
-/// 붓 모양 만들기 도구(AI 기능 제작의 "붓 모양" 쪽 AI 칸 — <see cref="McpScope.TipMaker"/> — 에서만 보임): 그리는 모양 읽기와 바꾸기.
+/// 붓 모양 만들기 도구(기능 제작의 "붓 모양" 쪽 AI 칸 — <see cref="McpScope.TipMaker"/> — 에서만 보임): 그리는 모양 읽기와 바꾸기.
 /// 모양은 칸마다 불투명도(16단계 16진수 한 글자, <c>.</c> = 투명)를 적은 줄들로 주고받는다. 저장·올리기는 사람이 단추로 한다.
 /// </summary>
 public sealed partial class PixelTools

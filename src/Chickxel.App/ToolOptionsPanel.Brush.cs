@@ -57,8 +57,9 @@ public sealed partial class ToolOptionsPanel
             if (Owner is { } o) AssetManagerWindow.OpenBrushes(o, _ctx.BrushPresetId);
         }).Tip(UiStrings.Brush_ManageTip);
         manage.Focusable = false;
-        manage.Margin = new Thickness(3, 0, 3, 2);
-        manage.HorizontalAlignment = HorizontalAlignment.Left;
+        var make = Ui.Button(VectorIcon.Sparkles, UiStrings.Brush_Make, (_, _) => EffectMakerWindow.OpenPage(MakerPage.Brushes)).Tip(UiStrings.Brush_MakeTip);
+        make.Focusable = false;
+        var brushButtons = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(3, 0, 3, 2), Children = { manage, make } };
         _brushReadOnly = new TextBlock
         {
             Text = UiStrings.Brush_ReadOnlyNote, TextWrapping = TextWrapping.Wrap, Foreground = AppTheme.DimTextBrush, FontSize = AppTheme.SmallFontSize,
@@ -66,7 +67,7 @@ public sealed partial class ToolOptionsPanel
         };
         _brushPreviewView.Tip(UiStrings.Brush_PreviewTip);
         _brushPresetBox = InfoGroup(UiStrings.Brush_Group, UiStrings.Brush_Info, Ui.Stack(
-            Ui.Row(Ui.Label(UiStrings.Brush_List), _brushList), manage, _brushReadOnly, _brushPreviewView));
+            Ui.Row(Ui.Label(UiStrings.Brush_List), _brushList), brushButtons, _brushReadOnly, _brushPreviewView));
 
         // ── 도장
         foreach (var s in BrushShapes)

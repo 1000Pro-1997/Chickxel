@@ -652,7 +652,7 @@ UiStrings.BrushTip_AlphaTip,Bật: phần bán trong suốt tô nhạt hơn. T�
 UiStrings.BrushTip_Make,Tạo hình,Make a shape
 UiStrings.BrushTip_MakeTip,"Tạo hình cọ từ vùng chọn, ô hiện tại hoặc tệp PNG (gồm độ trong suốt, tối đa 64 px mỗi cạnh). Xuất bản trong Quản lý hình.","Make your own brush shape from the selection, the current cel or a PNG file (transparency included, up to 64 px a side). Publish it online from Manage shapes."
 UiStrings.BrushTip_Manage,Quản lý hình…,Manage shapes…
-UiStrings.Workspace_AiMaker,Tạo bằng AI,AI Maker
+UiStrings.Workspace_AiMaker,Xưởng chế tạo,Maker
 UiStrings.AiMaker_Effects,Hiệu ứng,Effects
 UiStrings.AiMaker_EffectsTip,Viết và sửa hiệu ứng script (bảng AI có thể viết giúp bạn).,Write and edit script effects (the AI panel can write them for you).
 UiStrings.AiMaker_BrushTips,Hình đầu cọ,Brush shapes
@@ -664,7 +664,7 @@ UiStrings.TipMaker_FromCel,Từ hình vẽ,From drawing
 UiStrings.TipMaker_FromCelTip,"Lấy ô hiện tại của hình đang mở (trong vùng chọn nếu có). Viền trong suốt được cắt, lớn hơn 64 px thì thu nhỏ.",Take the current cel of the open drawing (inside the selection if there is one). The transparent border is trimmed and shapes larger than 64 px are scaled down.
 UiStrings.TipMaker_DrawTitle,Vẽ,Draw
 UiStrings.TipMaker_Size,Kích thước,Size
-UiStrings.TipMaker_Strength,Độ đậm,Opacity
+UiStrings.TipMaker_Strength,Độ đục,Opacity
 UiStrings.TipMaker_StrengthTip,Độ mờ đục của điểm ảnh tô bằng nút trái. Giá trị thấp thành điểm ảnh mà Bút chì tô nhạt khi bật 'Dùng độ trong suốt'.,Opacity of the pixels you paint with the left button. Lower values make pixels the Pencil paints faintly with 'Use transparency'.
 UiStrings.TipMaker_Undo,Hoàn tác,Undo
 UiStrings.TipMaker_UndoTip,Hoàn tác thay đổi cuối (Ctrl+Z).,Undo the last change (Ctrl+Z).
@@ -691,14 +691,14 @@ UiStrings.TipMakerAi_Intro,"Mô tả hình đầu cọ bạn muốn (ví dụ: c
 UiStrings.TipMakerAi_Watermark,"Ví dụ: chiếc lá phong nhỏ (Enter gửi, Shift+Enter xuống dòng)","For example: a small maple leaf (Enter to send, Shift+Enter for a new line)"
 UiStrings.TipMakerAi_AttachTipTip,Đính kèm hình đầu cọ đang vẽ.,Attach the brush shape being drawn.
 UiStrings.TipMakerAi_NoTip,Chưa có hình để đính kèm. Hãy tô vài điểm ảnh trước.,There is no shape to attach. Paint some pixels first.
-UiStrings.Ai_TipMaker_Closed,Trang Hình đầu cọ chưa mở. Hãy nhờ người dùng mở thẻ Tạo bằng AI.,The Brush Shape page isn't open. Ask the user to open the AI Maker tab.
+UiStrings.Ai_TipMaker_Closed,Trang Hình đầu cọ chưa mở. Hãy nhờ người dùng mở thẻ Xưởng chế tạo.,The Brush Shape page isn't open. Ask the user to open the Maker tab.
 UiStrings.Ai_TipMaker_Empty,Hình trống. Cần ít nhất một điểm ảnh không trong suốt.,The shape is empty. At least one pixel must be non-transparent.
 UiStrings.Ai_TipMaker_TooBig,Hình quá lớn: {width}×{height} (mỗi cạnh tối đa {max}).,The shape is too big: {width}×{height} (at most {max} per side).
 UiStrings.Ai_TipMaker_BadChar,"Hàng {row}, cột {column}: không dùng được '{character}' (dùng '.' hoặc chữ số hex 1-f).","Row {row}, column {column}: '{character}' is not allowed (use '.' or a hex digit 1-f)."
 UiStrings.Ai_TipMaker_Set,Đã đổi hình thành {width}×{height} (người dùng có thể hoàn tác; người dùng tự lưu).,Set the shape to {width}×{height} (the user can undo; the user saves it).
 UiStrings.Ai_TipMaker_Picture,"Hình: trái = hình đầu cọ (trắng trên đen), phải = nét mẫu vẽ bằng nó. {zoom}","Picture: left = the shape (white on black), right = a sample stroke drawn with it. {zoom}"
 UiStrings.Ai_Scope_TipMakerOnly,{tool}: không dùng được trong AI hình đầu cọ. AI này chỉ xem hình đang mở và đổi hình đầu cọ đang làm.,{tool}: not available in the Brush Shape AI. It can only look at the open drawing and change the brush shape being made.
-UiStrings.Ai_Scope_TipMakerTool,{tool}: chỉ dùng được trong bảng AI hình đầu cọ của thẻ Tạo bằng AI.,{tool}: only available in the Brush Shape AI panel of the AI Maker tab.
+UiStrings.Ai_Scope_TipMakerTool,{tool}: chỉ dùng được trong bảng AI hình đầu cọ của thẻ Xưởng chế tạo.,{tool}: only available in the Brush Shape AI panel of the Maker tab.
 UiStrings.BrushTip_ManageTip,Trình quản lý tài nguyên › Cọ: tải thêm hình từ trang web và xuất bản hình của bạn,Asset Manager › Brushes: get more shapes from the website and publish yours
 UiStrings.BrushTip_Empty,Chưa có hình. Hãy tạo hoặc tải từ trang web trong Quản lý hình.,"No shapes yet. Make one, or get shapes from the website in Manage shapes."
 UiStrings.BrushTip_InBrush,Hình của cọ này,This brush's shape
@@ -6251,7 +6251,7 @@ UiStrings.Workspace_CloseTool,Đặt lại công cụ,Reset tool
 UiStrings.Workspace_DockIn,Gắn vào cửa sổ chính,Dock in main window
 UiStrings.Workspace_Draw,Vẽ,Draw
 UiStrings.Workspace_DrawTip,Quay lại không gian làm việc vẽ chính,Back to the main drawing workspace
-UiStrings.Workspace_EffectMakerTip,Chuyển sang khu Tạo bằng AI: tự làm hoặc nhờ AI làm hiệu ứng script và hình đầu cọ (đưa vào đây nếu đang mở ở cửa sổ riêng),Switch to the AI Maker workspace: make script effects and brush shapes yourself or with AI (brings it in if it is open as a separate window)
+UiStrings.Workspace_EffectMakerTip,"Chuyển sang không gian Xưởng chế tạo: tự làm hoặc nhờ AI làm rồi tải lên hiệu ứng script, hình đầu cọ, cọ, bộ bút hình và dải chuyển màu (đưa vào đây nếu đang mở ở cửa sổ riêng)","Switch to the Maker workspace: make and upload script effects, brush shapes, brushes, shape pen sets and gradients yourself or with AI (brings it in if it is open as a separate window)"
 UiStrings.Workspace_InWindowTip,Đang ở cửa sổ riêng — nhấp để đưa cửa sổ đó lên trước (nhấp chuột phải → Gắn vào cửa sổ chính),In its own window — click to bring that window to the front (right-click → Dock in main window)
 UiStrings.Workspace_ModelImport,Mô hình 3D,3D model
 UiStrings.Workspace_ModelImportTip,Chuyển sang không gian làm việc nhập mô hình 3D (thả tệp mô hình hoặc chọn bằng Mở mô hình…),Switch to the 3D model import workspace (drop a model file or pick one with Open model…)
@@ -7815,3 +7815,110 @@ ScriptGuideStrings.Guide_SourceHeading,Mã nguồn hiện tại,Current source
 ScriptGuideStrings.Guide_SourceNote,"Mã nguồn người dùng đang chỉnh sửa trong Effect Maker. Nếu được yêu cầu thay đổi, hãy bắt đầu từ mã nguồn này.","The source the user is editing in the Effect Maker. If asked for a change, start from this source."
 ScriptGuideStrings.Guide_Title,Quy tắc viết hiệu ứng script cho Chickxel,Rules for writing a Chickxel script effect
 ScriptGuideStrings.Guide_RuleTransform,"Để thay đổi góc xoay, tỷ lệ hoặc vị trí của lớp đối tượng 3D, hãy khai báo `transform(t, ctx, s)` và thay đổi `x`, `y`, `z` của `t.rotation`, `t.scale` và `t.position` (góc xoay tính bằng độ, vị trí tính bằng đơn vị thế giới) bằng cách cộng thêm hoặc nhân với giá trị của khung hình (ví dụ `t.rotation.y += 360 * ctx.progress`). Trên lớp 3D, mô hình được vẽ lại với phép biến đổi đó trước mọi hiệu ứng khác; trên các lớp khác, hình ảnh được xem như một tấm thẻ phẳng và chỉ áp dụng tỷ lệ X/Y và góc xoay quanh điểm xoay (vị trí và tỷ lệ Z bị bỏ qua — phân biệt bằng `ctx.is3d`). Bỏ `render` nếu hiệu ứng không thay đổi hình ảnh theo cách khác. Xoay hoặc phóng to sẽ đẩy pixel ra ngoài nguồn, nên hãy cho đủ `padding`. Các hiệu ứng như vậy tự động nhận thẻ `3d` khi xuất bản.","To change a 3D object layer's rotation, scale or position, declare `transform(t, ctx, s)` and change `x`, `y`, `z` of `t.rotation`, `t.scale` and `t.position` (rotation in degrees, position in world units) by adding to or multiplying the frame's values (e.g. `t.rotation.y += 360 * ctx.progress`). On a 3D layer the model is redrawn with that transform before any other effect; on other layers the picture is treated as a flat card and only scale X/Y and rotation are applied around the pivot (position and scale Z are ignored — tell them apart with `ctx.is3d`). Leave out `render` if the effect doesn't change the picture otherwise. Rotating or growing moves pixels outside the source, so give it enough `padding`. Such effects get the `3d` tag automatically when published."
+UiStrings.GradientMaker_ListTitle,Dải màu,Gradients
+UiStrings.GradientMaker_New,Dải màu mới,New gradient
+UiStrings.GradientMaker_NewTip,Bắt đầu dải màu mới từ đen sang trắng.,Starts a new black-to-white gradient.
+UiStrings.GradientMaker_Duplicate,Nhân bản,Duplicate
+UiStrings.GradientMaker_DuplicateTip,Biến dải màu hiện tại thành bản sao. Lưu lại sẽ tạo dải màu mới của bạn.,Turns the current gradient into a copy. Saving it makes a new gradient of yours.
+UiStrings.GradientMaker_Manage,Quản lý dải màu…,Manage gradients…
+UiStrings.GradientMaker_ManageTip,"Hiển thị dải màu trong Trình quản lý tài nguyên (yêu thích, đổi tên, xóa, xuất).","Shows gradients in the Asset Manager (favorites, rename, delete, export)."
+UiStrings.GradientMaker_EditTitle,Chỉnh sửa,Edit
+UiStrings.GradientMaker_EditInfo,"Các ô bên dưới thanh là điểm dừng màu; các ô bên trên là điểm dừng độ mờ đục. Nhấp vào chỗ trống để thêm điểm dừng, kéo để di chuyển, nhấn Delete để xóa. Nội suy, không gian màu và dithering cũng dùng cho công cụ Dải màu; hình dạng, hướng, số vòng, góc và tốc độ chỉ dùng khi hiệu ứng lớp dùng dải màu này.","Boxes below the bar are color stops; boxes above are opacity stops. Click an empty spot to add a stop, drag to move it, press Delete to remove it. Interpolation, color space and dithering also apply to the Gradient tool; shape, direction, cycles, angle and speed only apply when a layer effect uses this gradient."
+UiStrings.GradientMaker_PreviewTitle,Xem trước,Preview
+UiStrings.GradientMaker_PixelSample,"Mẫu điểm ảnh (64×32, 4×)","Pixel sample (64×32, 4×)"
+UiStrings.GradientMaker_PreviewInfo,"Dải trên hiện toàn bộ dải màu; các mẫu bên dưới hiện kết quả tô bằng công cụ Dải màu lên một hình nhỏ (gồm nội suy và dithering). Mẫu bên phải theo hình dạng trong Chỉnh sửa (tỏa tròn nếu là tuyến tính hoặc đồng nhất).","The strip shows the whole gradient; the samples below show it painted with the Gradient tool onto a small picture (interpolation and dithering included). The right sample follows the shape set in Edit (radial for linear or uniform)."
+UiStrings.GradientMaker_SaveTitle,Lưu,Save
+UiStrings.GradientMaker_Name,Tên,Name
+UiStrings.GradientMaker_NameWatermark,Tên dải màu,Gradient name
+UiStrings.GradientMaker_Save,Lưu,Save
+UiStrings.GradientMaker_SaveTip,Lưu thành dải màu của bạn. Nó sẽ xuất hiện trong menu cài đặt sẵn dải màu và Trình quản lý tài nguyên.,Saves as your gradient. It appears in the gradient preset menu and the Asset Manager.
+UiStrings.GradientMaker_UseTool,Dùng cho công cụ Dải màu,Use in Gradient tool
+UiStrings.GradientMaker_UseToolTip,"Đưa màu, độ mờ đục, nội suy, không gian màu và dithering hiện tại vào cài đặt công cụ Dải màu (không cần lưu).","Puts the current colors, opacity, interpolation, color space and dithering into the Gradient tool settings (no need to save)."
+UiStrings.GradientMaker_Publish,Đăng…,Publish…
+UiStrings.GradientMaker_PublishTip,Lưu rồi đăng lên cửa hàng tài nguyên trên trang web.,"Saves, then publishes to the website asset store."
+UiStrings.GradientMaker_NewName,Dải màu {number},Gradient {number}
+UiStrings.GradientMaker_CopyName,{name} bản sao,{name} copy
+UiStrings.GradientMaker_ReceivedNote,Đây là dải màu nhận được. Lưu chỉnh sửa sẽ giữ nguyên bản gốc và tạo dải màu mới của bạn.,This is a received gradient. Saving your edits keeps the original and creates a new gradient of yours.
+UiStrings.GradientMaker_Duplicated,Đã tạo bản sao. Lưu để giữ thành dải màu mới.,Made a copy. Save to keep it as a new gradient.
+UiStrings.GradientMaker_Saved,Đã lưu '{name}' thành dải màu của bạn.,Saved '{name}' as your gradient.
+UiStrings.GradientMaker_UsedOnTool,Đã đưa dải màu này vào công cụ Dải màu.,Put this gradient into the Gradient tool.
+UiStrings.GradientMaker_SaveChangesTitle,Lưu thay đổi,Save changes
+UiStrings.GradientMaker_SaveChangesQuestion,'{name}' có thay đổi chưa lưu. Lưu lại?,'{name}' has unsaved changes. Save them?
+UiStrings.ShapeMaker_ListTitle,Bộ bút hình dạng,Shape pen sets
+UiStrings.ShapeMaker_NewSet,Bộ mới,New set
+UiStrings.ShapeMaker_NewSetTip,Hỏi tên rồi tạo một bộ của bạn còn trống. Thêm hình bằng 'Thêm hình'.,Asks for a name and creates an empty set of your own. Add shapes with 'Add shape'.
+UiStrings.ShapeMaker_FromCanvas,Bộ mới từ khung vẽ…,New set from canvas…
+UiStrings.ShapeMaker_FromCanvasTip,"Tạo bộ mới của bạn từ tài liệu hiện tại: các lớp hiển thị của mỗi khung gộp lại thành một hình (cắt viền trong suốt, bỏ qua khung trống).","Creates a new set of your own from the current document: each frame's visible layers merged become one shape (transparent edges are trimmed, empty frames are skipped)."
+UiStrings.ShapeMaker_Import,Nhập tệp bộ…,Import set file…
+UiStrings.ShapeMaker_ImportTip,Chọn tệp bộ (.chickxel-shapes) hoặc PNG và nhập mỗi tệp thành một bộ mới của bạn (một PNG = một hình).,Pick set files (.chickxel-shapes) or PNGs and import each file as a new set of your own (one PNG = one shape).
+UiStrings.ShapeMaker_ImportTitle,Bộ bút hình dạng cần nhập,Shape pen sets to import
+UiStrings.ShapeMaker_ImportFileType,Tệp bộ và PNG,Set files and PNG
+UiStrings.ShapeMaker_Manage,Quản lý bộ…,Manage sets…
+UiStrings.ShapeMaker_ManageTip,"Mở Đã cài › Bút hình dạng trong Trình quản lý tài nguyên với bộ đã chọn (đổi tên, xuất, xóa).","Opens Installed › Shape pen in the Asset Manager with the selected set (rename, export, delete)."
+UiStrings.ShapeMaker_ShapesTitle,Các hình trong bộ,Shapes in the set
+UiStrings.ShapeMaker_AddShape,Thêm hình,Add shape
+UiStrings.ShapeMaker_AddShapeTip,"Thêm vùng chọn, ô hiện tại hoặc tệp PNG vào cuối bộ làm hình (cắt viền trong suốt, tối đa 256 px mỗi cạnh).","Adds the selection, the current cel, or PNG files to the end of the set as shapes (transparent edges are trimmed, up to 256 px per side)."
+UiStrings.ShapeMaker_AddFromSelection,Từ vùng chọn,From selection
+UiStrings.ShapeMaker_AddFromCel,Từ ô hiện tại,From current cel
+UiStrings.ShapeMaker_AddFromPng,Từ tệp PNG…,From PNG files…
+UiStrings.ShapeMaker_DeleteShape,Xóa,Delete
+UiStrings.ShapeMaker_DeleteShapeTip,Xóa hình đã chọn khỏi bộ.,Removes the selected shape from the set.
+UiStrings.ShapeMaker_MoveEarlier,Lên trước,Earlier
+UiStrings.ShapeMaker_MoveEarlierTip,Dời hình đã chọn lên trước một vị trí trong bộ (thứ tự khi đóng dấu lần lượt).,Moves the selected shape one place earlier in the set (the order used when stamping in sequence).
+UiStrings.ShapeMaker_MoveLater,Ra sau,Later
+UiStrings.ShapeMaker_MoveLaterTip,Dời hình đã chọn ra sau một vị trí trong bộ (thứ tự khi đóng dấu lần lượt).,Moves the selected shape one place later in the set (the order used when stamping in sequence).
+UiStrings.ShapeMaker_EditOnCanvas,Sửa trên khung vẽ,Edit on canvas
+UiStrings.ShapeMaker_EditOnCanvasTip,"Mở bộ thành một thẻ tài liệu mới (mỗi hình một khung). Sau khi sửa, nhấn 'Lưu vào bộ' ở thanh dưới thẻ để ghi lại. Bộ đã nhận sẽ được sao chép vào bộ của bạn trước.","Opens the set as a new document tab (one frame per shape). After editing, press 'Save to set' in the bar under the tab to write it back. A received set is copied to your sets first."
+UiStrings.ShapeMaker_CopyToMine,Sao chép vào bộ của tôi,Copy to my sets
+UiStrings.ShapeMaker_CopyToMineTip,Giữ nguyên bản đã nhận và tạo một bản sao có thể sửa trong bộ của bạn.,Keeps the received original and makes an editable copy among your sets.
+UiStrings.ShapeMaker_ReadOnlyNote,Đây là bộ đã nhận (chỉ đọc). Nhấn 'Sao chép vào bộ của tôi' để sửa.,This is a received set (read-only). Press 'Copy to my sets' to edit it.
+UiStrings.ShapeMaker_ShapesInfo,"Nhấn vào ô để chọn hình đó. Độ mờ đục của mỗi hình hiện trên nền ô caro, và bút hình dạng đóng dấu đúng độ mờ đục đó. Thêm, xóa hoặc di chuyển hình được lưu ngay.","Click a tile to select that shape. Each shape's opacity shows over the checkerboard, and the shape pen stamps it with that same opacity. Adding, deleting, or moving shapes saves right away."
+UiStrings.ShapeMaker_NoSet,Chưa có bộ nào — tạo bằng 'Bộ mới' hoặc 'Bộ mới từ khung vẽ…'.,No sets yet — create one with 'New set' or 'New set from canvas…'.
+UiStrings.ShapeMaker_EmptySet,Chưa có hình nào — thêm bằng 'Thêm hình'.,No shapes yet — add some with 'Add shape'.
+UiStrings.ShapeMaker_ShapeTip,Hình {number} · {width}×{height},Shape {number} · {width}×{height}
+UiStrings.ShapeMaker_PreviewTitle,Xem trước,Preview
+UiStrings.ShapeMaker_PreviewNote,"Một nét lượn sóng bằng bút hình dạng (khoảng cách tối ưu, theo thứ tự bộ)","A wavy shape pen stroke (optimized spacing, in the set's order)"
+UiStrings.ShapeMaker_Summary,{count} hình · tối đa {width}×{height},{count} shapes · up to {width}×{height}
+UiStrings.ShapeMaker_SaveTitle,Lưu,Save
+UiStrings.ShapeMaker_Name,Tên,Name
+UiStrings.ShapeMaker_NameWatermark,Tên bộ,Set name
+UiStrings.ShapeMaker_Save,Lưu,Save
+UiStrings.ShapeMaker_SaveTip,Ghi ô tên làm tên bộ (các hình đã được lưu mỗi khi thay đổi). Bộ đã nhận sẽ được sao chép vào bộ của bạn với tên này.,Writes the name field as the set's name (shapes are already saved whenever you change them). A received set is copied to your sets under this name.
+UiStrings.ShapeMaker_UseInTool,Dùng trong công cụ,Use in tool
+UiStrings.ShapeMaker_UseInToolTip,Chọn bộ này cho bút hình dạng trong tùy chọn công cụ.,Selects this set for the shape pen in the tool options.
+UiStrings.ShapeMaker_Publish,Đăng lên…,Publish…
+UiStrings.ShapeMaker_PublishTip,"Đăng bộ lên thẻ Bút hình dạng của cửa hàng trên trang web (cần đăng nhập, 1–64 hình — cùng tên sẽ thành phiên bản mới). Không thể đăng bộ đã nhận.","Publishes the set to the Shape pen tab of the website store (sign-in required, 1–64 shapes — the same name becomes a new version). Received sets can't be published."
+UiStrings.ShapeMaker_Created,Đã tạo bộ '{name}' ({count} hình),Created the set '{name}' ({count} shapes)
+UiStrings.ShapeMaker_Copied,Đã sao chép vào bộ của bạn với tên '{name}',Copied to your sets as '{name}'
+UiStrings.ShapeMaker_ShapeDeleted,Đã xóa hình (còn {count}),Deleted the shape ({count} left)
+UiStrings.ShapeMaker_Saved,Đã lưu bộ '{name}',Saved the set '{name}'
+UiStrings.ShapeMaker_Used,Đã chọn bộ '{name}' cho bút hình dạng trong tùy chọn công cụ,Selected the set '{name}' for the shape pen in the tool options
+UiStrings.TipMaker_ActualSizeOf,Kích thước thật · {width}×{height},Actual size · {width}×{height}
+UiStrings.Maker_PublishNudgeTip,Bạn vừa lưu thứ mới. Bấm Tải lên để chia sẻ trên cửa hàng của trang chủ.,You saved something new. Press Upload to share it on the homepage store.
+UiStrings.AiMaker_Brushes,Cọ,Brushes
+UiStrings.AiMaker_BrushesTip,"Chọn và chỉnh cọ của công cụ Cọ (dấu, biến đổi độ dày, rung, màu) rồi thử trên ô thử.","Pick and edit Brush tool brushes (stamp, dynamics, jitter, color) and try them on the test pad."
+UiStrings.AiMaker_ShapeSets,Bút hình,Shape pen
+UiStrings.AiMaker_ShapeSetsTip,Thêm và chỉnh các hình của bộ bút hình và xem trước khi rải.,Add and edit the shapes of a shape pen set and preview them scattered.
+UiStrings.AiMaker_Gradients,Dải màu,Gradients
+UiStrings.AiMaker_GradientsTip,"Tạo, chỉnh, lưu và tải lên mẫu dải màu.","Make, edit, save and upload gradient presets."
+UiStrings.Brush_Make,Tạo cọ…,Make brush…
+UiStrings.Brush_MakeTip,"Mở trang Cọ của thẻ Xưởng chế tạo: danh sách cọ, thiết lập, ô thử và tải lên trên một màn hình.","Opens the Brushes page of the Maker tab: brush list, settings, test pad and upload on one screen."
+UiStrings.BrushTip_OpenMaker,Tạo hình đầu cọ…,Make brush shape…
+UiStrings.BrushTip_OpenMakerTip,Mở trang Hình đầu cọ của thẻ Xưởng chế tạo: vẽ từng ô với độ đục hoặc nhờ AI làm hình.,"Opens the Brush Shapes page of the Maker tab: draw a shape pixel by pixel with opacity, or ask the AI."
+UiStrings.BrushMaker_ListTitle,Cọ,Brushes
+UiStrings.BrushMaker_New,Cọ mới,New brush
+UiStrings.BrushMaker_Duplicate,Nhân bản,Duplicate
+UiStrings.BrushMaker_DuplicateTip,"Nhân bản cọ đã chọn thành ""tên bản sao"" vào cọ của bạn (cọ đã nhận cũng được).","Duplicates the selected brush as ""name copy"" into your brushes (received brushes too)."
+UiStrings.BrushMaker_Import,Nhập…,Import…
+UiStrings.BrushMaker_ImportTip,Nhập tệp cọ thành cọ của bạn,Import brush files as your brushes
+UiStrings.BrushMaker_PadTitle,Ô thử,Test pad
+UiStrings.BrushMaker_PadInfo,"Kéo để thử cọ đã chọn (không thêm vào hình). Nút trái = màu chính, nút phải = đổi chỗ màu chính và màu phụ. Dùng bút thì có lực nhấn, vẽ nhanh thì tốc độ cũng vào cọ.","Drag to try the selected brush (nothing is added to your picture). Left button = primary color, right button = primary and secondary swapped. With a pen, pressure is used, and fast strokes pass speed to the brush."
+UiStrings.BrushMaker_SettingsTitle,Thiết lập cọ,Brush settings
+UiStrings.BrushMaker_ShareTitle,"Tên, tệp và tải lên","Name, file and upload"
+UiStrings.BrushMaker_ReadOnlyNote,Không sửa được cọ đã nhận. Sao chép vào cọ của bạn để sửa.,Received brushes can't be edited. Copy it to your brushes to edit it.
+UiStrings.BrushMaker_CopyToMine,Sao chép vào cọ của tôi,Copy to my brushes
+UiStrings.BrushMaker_CopyToMineTip,Sao chép cọ đã nhận vào cọ sửa được của bạn (bản gốc giữ nguyên).,Copies the received brush into your editable brushes (the original stays as is).
+UiStrings.BrushMaker_Rename,Đổi tên…,Rename…
+UiStrings.BrushMaker_Export,Xuất…,Export…
+UiStrings.BrushMaker_Exported,Đã xuất ra {path}.,Exported to {path}.
+UiStrings.BrushMaker_Made,Đã tạo cọ '{name}'. Chỉnh sửa được lưu tự động.,Made the brush '{name}'. Edits are saved automatically.

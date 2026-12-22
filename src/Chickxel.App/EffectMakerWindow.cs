@@ -8,6 +8,21 @@ using Chickxel.Core.Scripting;
 
 namespace Chickxel.App;
 
+/// <summary>기능 제작의 쪽(탭 차례).</summary>
+public enum MakerPage
+{
+    /// <summary>스크립트 효과.</summary>
+    Effects,
+    /// <summary>붓 모양(브러시 모양 그리기).</summary>
+    BrushTips,
+    /// <summary>브러시 도구의 브러시.</summary>
+    Brushes,
+    /// <summary>모양 펜 세트.</summary>
+    ShapeSets,
+    /// <summary>그라데이션 프리셋.</summary>
+    Gradients,
+}
+
 /// <summary>
 /// 효과 만들기(설계 <c>효과-만들기-설계.md</c>): 스크립트 효과(JS)를 만들고, 올릴 때 굽는 것과 같은 미리보기(<see cref="AssetPreview.Render"/>,
 /// 병아리 견본, 선언의 <c>previewFrames</c>칸 — 미리보기 아래 칸 띠에서 칸마다 볼 수 있음)로 확인하고, 내 스크립트 에셋으로 저장·지금 레이어에 넣기·검증·올리기(게시 창으로 이어짐)를 한다.
@@ -109,30 +124,41 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
     private readonly ToggleButton _aiToggle;
     private readonly SlidePanel _aiHost;
     private Ai.ToolAiPanel? _aiPanel;
-    /// <summary>쪽 탭(효과 · 붓 모양).</summary>
+    /// <summary>쪽 탭(차례 = <see cref="MakerPage"/>)과 쪽마다의 내용.</summary>
     private readonly TabStrip _pages = new(TabStripKind.Page);
     private readonly BrushTipMakerView _tipMaker;
+    private readonly BrushMakerView _brushMaker;
+    private readonly ShapeSetMakerView _shapeMaker;
+    private readonly GradientMakerView _gradientMaker;
     private Control _effectsPage = null!;
+    private Control[] _pageViews = [];
+    /// <summary>효과 쪽 올리기 단추의 반짝임(새로 만든 효과를 손으로 저장하면 올리기를 권함).</summary>
+    private readonly PublishNudge _uploadNudge;
+    /// <summary>이번 실행에서 이 창이 새로 만든 효과(처음 저장한 에셋 ID).</summary>
+    private readonly HashSet<string> _madeHere = new(StringComparer.Ordinal);
+
+    /// <summary>효과 쪽을 보고 있는지.</summary>
+    private bool OnEffectsPage => _pages.SelectedIndex == (int)MakerPage.Effects;
 
     /// <summary>붓 모양 쪽을 보고 있는지.</summary>
-    private bool OnTipPage => _pages.SelectedIndex == 1;
+    private bool OnTipPage => _pages.SelectedIndex == (int)MakerPage.BrushTips;
 
-    /// <summary>쪽을 바꾼다(0 = 효과, 1 = 붓 모양): 보이는 내용과 위 막대 AI 단추를 맞춘다.</summary>
+    /// <summary>쪽을 바꾼다(<see cref="MakerPage"/> 차례): 보이는 내용과 위 막대 AI 단추를 맞춘다.</summary>
     private void ShowPage(int index)
     {
         if (_pages.SelectedIndex != index) _pages.SelectedIndex = index;
-        _effectsPage.IsVisible = index == 0;
-        _tipMaker.IsVisible = index == 1;
-        if (index == 1) _tipMaker.Focus();
+        for (int i = 0; i < _pageViews.Length; i++) _pageViews[i].IsVisible = i == index;
+        if (index > 0 && index < _pageViews.Length) _pageViews[index].Focus();
         _dock?.UpdateAiButton();
     }
 
     /// <summary>붓 모양 쪽을 보이고 그 칸을 돌려준다(AI 도구가 부름).</summary>
     internal BrushTipMakerView ShowTipMaker()
     {
-        if (!OnTipPage) ShowPage(1);
+        if (!OnTipPage) ShowPage((int)MakerPage.BrushTips);
         return _tipMaker;
     }
+
     /// <summary>AI 칸을 열며 창을 넓힌 너비(닫을 때 그만큼 줄임, 최대화 중이면 0).</summary>
     private double _aiGrowth;
     /// <summary>창을 처음 띄울 때 AI 칸 너비를 미리 넣어 두었음(<see cref="ShowAiPanel"/>가 다시 넓히지 않음).</summary>
@@ -211,6 +237,14 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
     {
         if (Application.Current?.ApplicationLifetime is Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime { MainWindow: MainForm main })
             Open(main, ((Ai.IAiHost)main).Context, assetId);
+    }
+
+    /// <summary>메인 창에 딸린 기능 제작을 <paramref name="page"/> 쪽으로 연다(도구 설정의 "브러시 제작…"·"붓 모양 제작…" 등).</summary>
+    public static void OpenPage(MakerPage page)
+    {
+        if (Ui.MainWindow is not MainForm main) return;
+        Open(main, ((Ai.IAiHost)main).Context);
+        s_window?.ShowPage((int)page);
     }
 
     /// <summary>
@@ -332,15 +366,16 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
         main.SetWorkspaceInWindow(MainForm.Workspace.EffectMaker, true);
     }
 
-    /// <summary>AI 칸을 열 수 있는지(고칠 수 있는 효과가 열려 있음 — 위 막대 AI 단추가 이 칸을 열지 정함).</summary>
-    bool IWorkspaceAi.AiAvailable => OnTipPage || _aiToggle.IsEnabled;
+    /// <summary>AI 칸을 열 수 있는지(효과 쪽에서 고칠 수 있는 효과가 열려 있거나 붓 모양 쪽 — 위 막대 AI 단추가 이 칸을 열지 정함). 다른 쪽에는 AI 칸이 없다.</summary>
+    bool IWorkspaceAi.AiAvailable => OnTipPage || OnEffectsPage && _aiToggle.IsEnabled;
 
     /// <summary>AI 칸이 열려 있는지.</summary>
-    bool IWorkspaceAi.AiOpen => OnTipPage ? _tipMaker.AiToggle.On() : _aiToggle.On();
+    bool IWorkspaceAi.AiOpen => OnTipPage ? _tipMaker.AiToggle.On() : OnEffectsPage && _aiToggle.On();
 
     /// <summary>AI 칸을 열고 닫는다(탭 안에 넣었을 때 위 막대 AI 단추).</summary>
     void IWorkspaceAi.ToggleAi()
     {
+        if (!OnTipPage && !OnEffectsPage) return;
         var toggle = OnTipPage ? _tipMaker.AiToggle : _aiToggle;
         toggle.IsChecked = !toggle.On();
     }
@@ -557,6 +592,7 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
         _upload = Ui.Button(VectorIcon.Upload, UiStrings.EffectMaker_Upload, (_, _) => Upload()).Tip(UiStrings.EffectMaker_UploadTip).HelpAt("screen-effect-maker-check", anchor: "Upload…: saves");
         _upload.Background = AppTheme.AccentBrush;
         _upload.Foreground = Brushes.White;
+        _uploadNudge = new PublishNudge(_upload, UiStrings.EffectMaker_UploadTip);
         // 상태 단추: 누르면 자세한 상태(상태 글과 오류·실행 경로·안내 줄)를 띄운다
         _statusButton = new Button
         {
@@ -595,19 +631,26 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
         // 본 창 탭 안에서도 대상 도움말(F1)이 이 화면 쪽을 찾게 창과 같은 쪽을 내용에도 붙인다. 탭으로 바꿀 때 포커스를 받아 키(Ctrl+S)가 여기로 온다.
         root.Focusable = true;
         root.HelpAt(HelpPage);
-        // AI 기능 제작: 위 쪽 탭 = 효과(이 창의 원래 내용) · 붓 모양(브러시 모양 만들기)
+        // 기능 제작: 위 쪽 탭 = 효과(이 창의 원래 내용) · 붓 모양 · 브러시 · 모양 펜 세트 · 그라데이션(차례 = MakerPage)
         _tipMaker = new BrushTipMakerView(ctx, () => DialogOwner, MainEditor);
         _tipMaker.AiChanged += () => _dock?.UpdateAiButton();
-        _tipMaker.IsVisible = false;
+        _brushMaker = new BrushMakerView(ctx, () => DialogOwner);
+        _shapeMaker = new ShapeSetMakerView(ctx, () => DialogOwner, MainEditor);
+        _gradientMaker = new GradientMakerView(ctx, () => DialogOwner, MainEditor);
         _pages.Add(UiStrings.AiMaker_Effects, (g, r, b) => VectorIcons.Draw(g, VectorIcon.Sparkles, r, 14, b), UiStrings.AiMaker_EffectsTip);
-        _pages.Add(UiStrings.AiMaker_BrushTips, (g, r, b) => VectorIcons.Draw(g, VectorIcon.Brush, r, 14, b), UiStrings.AiMaker_BrushTipsTip);
+        _pages.Add(UiStrings.AiMaker_BrushTips, (g, r, b) => VectorIcons.Draw(g, VectorIcon.Grid3x3, r, 14, b), UiStrings.AiMaker_BrushTipsTip);
+        _pages.Add(UiStrings.AiMaker_Brushes, (g, r, b) => VectorIcons.Draw(g, VectorIcon.Brush, r, 14, b), UiStrings.AiMaker_BrushesTip);
+        _pages.Add(UiStrings.AiMaker_ShapeSets, (g, r, b) => VectorIcons.Draw(g, VectorIcon.Star, r, 14, b), UiStrings.AiMaker_ShapeSetsTip);
+        _pages.Add(UiStrings.AiMaker_Gradients, (g, r, b) => VectorIcons.Draw(g, VectorIcon.Palette, r, 14, b), UiStrings.AiMaker_GradientsTip);
         _pages.SelectedIndex = 0;
         _pages.SelectionChanged += (_, _) => ShowPage(_pages.SelectedIndex);
         var pages = new DockPanel();
         DockPanel.SetDock(_pages, Dock.Top);
         pages.Children.Add(_pages);
-        pages.Children.Add(new Panel { Children = { root, _tipMaker } });
         _effectsPage = root;
+        _pageViews = [root, _tipMaker, _brushMaker, _shapeMaker, _gradientMaker];
+        foreach (var page in _pageViews) page.IsVisible = page == root;
+        pages.Children.Add(new Panel { Children = { root, _tipMaker, _brushMaker, _shapeMaker, _gradientMaker } });
         Content = _fullContent = pages;
 
         // ── 작게 보기(메인 편집기에서 장면을 고치는 동안): 미리보기와 크게 보기 단추만. 미리보기를 누르거나 단추를 누르면 원래 크기로
@@ -636,7 +679,9 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
             if (e.Key == Key.S && e.KeyModifiers.HasFlag(KeyModifiers.Control))
             {
                 e.Handled = true;
-                Save();
+                // 새로 만든 효과를 손으로 저장하면(자동 저장은 아님) 올리기를 권한다
+                if (Save() && _entryId is { } id && _madeHere.Contains(id) && AppAssets.Catalog.Find(id) is { } saved)
+                    _uploadNudge.Saved(id, published: saved.Store is not null);
             }
         };
         _onAssetsChanged = () => Dispatcher.UIThread.Post(() =>
@@ -686,6 +731,9 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
         DetachScene(closeTab: true);
         _aiPanel?.Shutdown();
         _tipMaker.Shutdown();
+        _brushMaker.Shutdown();
+        _shapeMaker.Shutdown();
+        _gradientMaker.Shutdown();
         _rules?.Close();
         s_window = null;
         _workspaceHost?.ToolClosed(MainForm.Workspace.EffectMaker, this);
@@ -2213,6 +2261,7 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
         AssetEntry? saved = null;
         if (!AppAssets.Try(DialogOwner, () => saved = AppAssets.Store.SaveScript(_source, _entryId, scene), UiStrings.EffectMaker_SaveError) || saved is null)
             return false;
+        if (_entryId is null) _madeHere.Add(saved.Id);
         _entryId = _shownId = saved.Id;
         _savedSource = _source;
         _savedScene = scene;

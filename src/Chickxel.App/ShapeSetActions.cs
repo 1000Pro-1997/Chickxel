@@ -147,6 +147,39 @@ internal static class ShapeSetActions
         }
     }
 
+    /// <summary>모양으로 더할 PNG 파일(여러 개)을 골라 읽는다(알파 포함). 읽지 못한 파일은 <paramref name="report"/>로 알린다. 취소하면 빈 목록.</summary>
+    public static List<PixelImage?> PickPngs(Visual owner, Action<string> report)
+    {
+        var images = new List<PixelImage?>();
+        foreach (var path in Ui.OpenFiles(owner, UiStrings.ShapePen_PngTitle, null, new FileFilter(UiStrings.ShapePen_PngFilter, "*.png")))
+        {
+            try { images.Add(PngIO.Load(path)); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or ArgumentException)
+            {
+                report(UiStrings.FormatShapePen_PngFailed(name: Path.GetFileName(path), error: ex.Message));
+            }
+        }
+        return images;
+    }
+
+    /// <summary>
+    /// 그림들을 세트에 더할 모양으로 바꾼다(투명한 둘레를 잘라 냄 — 도구 설정과 기능 제작의 "모양 더하기"). 투명뿐이거나 한 변이
+    /// <see cref="StampLibrary.MaxShapeSize"/>를 넘으면 건너뛰고 그 까닭을 <paramref name="problem"/>에 적는다(없으면 null).
+    /// </summary>
+    public static List<PixelImage> ToShapes(IEnumerable<PixelImage?> images, out string? problem)
+    {
+        var shapes = new List<PixelImage>();
+        problem = null;
+        foreach (var image in images)
+        {
+            if (image is null || StampLibrary.Trim(image) is not { } shape) problem = UiStrings.ShapePen_EmptyContent;
+            else if (StampLibrary.TooBig(shape))
+                problem = UiStrings.FormatShapePen_TooBig(width: shape.Width, height: shape.Height, max: StampLibrary.MaxShapeSize);
+            else shapes.Add(shape);
+        }
+        return shapes;
+    }
+
     /// <summary>
     /// 내 세트를 올리거나 패키지로 내보낼 때 떠 둔 내 에셋(<c>shape-set</c>, 이 컴퓨터에서 만든 것): 같은 이름(대소문자 무시)의 것. 없으면 null.
     /// 그 에셋의 상점 연결이 곧 이 세트를 올린 기록이다.
