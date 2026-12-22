@@ -109,6 +109,30 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
     private readonly ToggleButton _aiToggle;
     private readonly SlidePanel _aiHost;
     private Ai.ToolAiPanel? _aiPanel;
+    /// <summary>쪽 탭(효과 · 붓 모양).</summary>
+    private readonly TabStrip _pages = new(TabStripKind.Page);
+    private readonly BrushTipMakerView _tipMaker;
+    private Control _effectsPage = null!;
+
+    /// <summary>붓 모양 쪽을 보고 있는지.</summary>
+    private bool OnTipPage => _pages.SelectedIndex == 1;
+
+    /// <summary>쪽을 바꾼다(0 = 효과, 1 = 붓 모양): 보이는 내용과 위 막대 AI 단추를 맞춘다.</summary>
+    private void ShowPage(int index)
+    {
+        if (_pages.SelectedIndex != index) _pages.SelectedIndex = index;
+        _effectsPage.IsVisible = index == 0;
+        _tipMaker.IsVisible = index == 1;
+        if (index == 1) _tipMaker.Focus();
+        _dock?.UpdateAiButton();
+    }
+
+    /// <summary>붓 모양 쪽을 보이고 그 칸을 돌려준다(AI 도구가 부름).</summary>
+    internal BrushTipMakerView ShowTipMaker()
+    {
+        if (!OnTipPage) ShowPage(1);
+        return _tipMaker;
+    }
     /// <summary>AI 칸을 열며 창을 넓힌 너비(닫을 때 그만큼 줄임, 최대화 중이면 0).</summary>
     private double _aiGrowth;
     /// <summary>창을 처음 띄울 때 AI 칸 너비를 미리 넣어 두었음(<see cref="ShowAiPanel"/>가 다시 넓히지 않음).</summary>
@@ -269,6 +293,7 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
         _dock = main;
         // 탭 안에서는 위 막대의 AI 단추가 이 AI 칸을 연다(제목 줄의 AI 단추는 숨김)
         _aiToggle.IsVisible = false;
+        _tipMaker.AiToggle.IsVisible = false;
         _awayForScene = false;
         Content = null;
         // 떼어 낸 내용의 배치 대기를 이 창에서 먼저 비운다(다른 창에 붙인 뒤 이 창의 배치가 돌면 "wrong LayoutManager"로 멈춤).
@@ -288,6 +313,7 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
         main.UpdateLayout();
         _dock = null;
         _aiToggle.IsVisible = true;
+        _tipMaker.AiToggle.IsVisible = true;
         main.UpdateAiButton();
         _awayForScene = false;
         Content = _fullContent;
@@ -307,15 +333,19 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
     }
 
     /// <summary>AI 칸을 열 수 있는지(고칠 수 있는 효과가 열려 있음 — 위 막대 AI 단추가 이 칸을 열지 정함).</summary>
-    bool IWorkspaceAi.AiAvailable => _aiToggle.IsEnabled;
+    bool IWorkspaceAi.AiAvailable => OnTipPage || _aiToggle.IsEnabled;
 
     /// <summary>AI 칸이 열려 있는지.</summary>
-    bool IWorkspaceAi.AiOpen => _aiToggle.On();
+    bool IWorkspaceAi.AiOpen => OnTipPage ? _tipMaker.AiToggle.On() : _aiToggle.On();
 
     /// <summary>AI 칸을 열고 닫는다(탭 안에 넣었을 때 위 막대 AI 단추).</summary>
-    void IWorkspaceAi.ToggleAi() => _aiToggle.IsChecked = !_aiToggle.On();
+    void IWorkspaceAi.ToggleAi()
+    {
+        var toggle = OnTipPage ? _tipMaker.AiToggle : _aiToggle;
+        toggle.IsChecked = !toggle.On();
+    }
 
-    string IWorkspaceAi.AiButtonTip => UiStrings.EffectMakerAi_ButtonTip;
+    string IWorkspaceAi.AiButtonTip => OnTipPage ? UiStrings.TipMakerAi_ButtonTip : UiStrings.EffectMakerAi_ButtonTip;
 
     /// <summary>끄기(작업 화면 탭 우클릭 '도구 초기화'): 고친 것을 버릴지 물은 뒤 닫는다(창이면 창 닫기와 같음).</summary>
     private void RequestClose()
@@ -564,7 +594,21 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
         root.Children.Add(columns);
         // 본 창 탭 안에서도 대상 도움말(F1)이 이 화면 쪽을 찾게 창과 같은 쪽을 내용에도 붙인다. 탭으로 바꿀 때 포커스를 받아 키(Ctrl+S)가 여기로 온다.
         root.Focusable = true;
-        Content = _fullContent = root.HelpAt(HelpPage);
+        root.HelpAt(HelpPage);
+        // AI 기능 제작: 위 쪽 탭 = 효과(이 창의 원래 내용) · 붓 모양(브러시 모양 만들기)
+        _tipMaker = new BrushTipMakerView(ctx, () => DialogOwner, MainEditor);
+        _tipMaker.AiChanged += () => _dock?.UpdateAiButton();
+        _tipMaker.IsVisible = false;
+        _pages.Add(UiStrings.AiMaker_Effects, (g, r, b) => VectorIcons.Draw(g, VectorIcon.Sparkles, r, 14, b), UiStrings.AiMaker_EffectsTip);
+        _pages.Add(UiStrings.AiMaker_BrushTips, (g, r, b) => VectorIcons.Draw(g, VectorIcon.Brush, r, 14, b), UiStrings.AiMaker_BrushTipsTip);
+        _pages.SelectedIndex = 0;
+        _pages.SelectionChanged += (_, _) => ShowPage(_pages.SelectedIndex);
+        var pages = new DockPanel();
+        DockPanel.SetDock(_pages, Dock.Top);
+        pages.Children.Add(_pages);
+        pages.Children.Add(new Panel { Children = { root, _tipMaker } });
+        _effectsPage = root;
+        Content = _fullContent = pages;
 
         // ── 작게 보기(메인 편집기에서 장면을 고치는 동안): 미리보기와 크게 보기 단추만. 미리보기를 누르거나 단추를 누르면 원래 크기로
         var expand = Ui.IconButton(VectorIcon.Maximize2, UiStrings.EffectMaker_ExpandTip, (_, _) => Expand());
@@ -641,6 +685,7 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
         _autosave.Cancel();
         DetachScene(closeTab: true);
         _aiPanel?.Shutdown();
+        _tipMaker.Shutdown();
         _rules?.Close();
         s_window = null;
         _workspaceHost?.ToolClosed(MainForm.Workspace.EffectMaker, this);

@@ -3791,7 +3791,7 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="EffectMaker_ExpandTip" xml:space="preserve"><value>Make the Effect Maker large again</value></data>
   <data name="Workspace_Draw" xml:space="preserve"><value>Draw</value></data>
   <data name="Workspace_DrawTip" xml:space="preserve"><value>Back to the main drawing workspace</value></data>
-  <data name="Workspace_EffectMakerTip" xml:space="preserve"><value>Switch to the Effect Maker workspace (brings it in if it is open as a separate window)</value></data>
+  <data name="Workspace_EffectMakerTip" xml:space="preserve"><value>Switch to the AI Maker workspace: make script effects and brush shapes yourself or with AI (brings it in if it is open as a separate window)</value></data>
   <data name="Workspace_PixelModel" xml:space="preserve"><value>Pixel to 3D</value></data>
   <data name="Workspace_PixelModelTip" xml:space="preserve"><value>Switch to the Pixel to 3D workspace (opens it with the current document's picture if it is closed)</value></data>
   <data name="Workspace_ModelImport" xml:space="preserve"><value>3D model</value></data>
@@ -5925,6 +5925,53 @@ A canvas you leave empty (auto), or an empty row, follows another side face draw
   <data name="BrushTip_Make" xml:space="preserve"><value>Make a shape</value></data>
   <data name="BrushTip_MakeTip" xml:space="preserve"><value>Make your own brush shape from the selection, the current cel or a PNG file (transparency included, up to 64 px a side). Publish it online from Manage shapes.</value></data>
   <data name="BrushTip_Manage" xml:space="preserve"><value>Manage shapes…</value></data>
+  <data name="Workspace_AiMaker" xml:space="preserve"><value>AI Maker</value></data>
+  <data name="AiMaker_Effects" xml:space="preserve"><value>Effects</value></data>
+  <data name="AiMaker_EffectsTip" xml:space="preserve"><value>Write and edit script effects (the AI panel can write them for you).</value></data>
+  <data name="AiMaker_BrushTips" xml:space="preserve"><value>Brush shapes</value></data>
+  <data name="AiMaker_BrushTipsTip" xml:space="preserve"><value>Draw custom brush shapes for the Pencil and Brush pixel by pixel, or ask the AI to make them.</value></data>
+  <data name="TipMaker_ListTitle" xml:space="preserve"><value>Brush shapes</value></data>
+  <data name="TipMaker_New" xml:space="preserve"><value>New shape</value></data>
+  <data name="TipMaker_NewTip" xml:space="preserve"><value>Start a new shape on an empty 16×16 grid.</value></data>
+  <data name="TipMaker_FromCel" xml:space="preserve"><value>From drawing</value></data>
+  <data name="TipMaker_FromCelTip" xml:space="preserve"><value>Take the current cel of the open drawing (inside the selection if there is one). The transparent border is trimmed and shapes larger than 64 px are scaled down.</value></data>
+  <data name="TipMaker_DrawTitle" xml:space="preserve"><value>Draw</value></data>
+  <data name="TipMaker_Size" xml:space="preserve"><value>Size</value></data>
+  <data name="TipMaker_Strength" xml:space="preserve"><value>Opacity</value></data>
+  <data name="TipMaker_StrengthTip" xml:space="preserve"><value>Opacity of the pixels you paint with the left button. Lower values make pixels the Pencil paints faintly with 'Use transparency'.</value></data>
+  <data name="TipMaker_Undo" xml:space="preserve"><value>Undo</value></data>
+  <data name="TipMaker_UndoTip" xml:space="preserve"><value>Undo the last change (Ctrl+Z).</value></data>
+  <data name="TipMaker_Clear" xml:space="preserve"><value>Clear</value></data>
+  <data name="TipMaker_DrawInfo" xml:space="preserve"><value>Drag with the left button to paint (at the set opacity) and with the right button to erase. White pixels are the shape; faint pixels are painted faintly when the Pencil's 'Use transparency' is on. The transparent border is trimmed when saving. Brushes stamp the shape scaled to the brush size.</value></data>
+  <data name="TipMaker_PreviewTitle" xml:space="preserve"><value>Preview</value></data>
+  <data name="TipMaker_ActualSize" xml:space="preserve"><value>Actual size</value></data>
+  <data name="TipMaker_SaveTitle" xml:space="preserve"><value>Save</value></data>
+  <data name="TipMaker_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="TipMaker_NameWatermark" xml:space="preserve"><value>Shape name</value></data>
+  <data name="TipMaker_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="TipMaker_SaveTip" xml:space="preserve"><value>Save as your own brush shape. It appears in the Pencil's and Brush's custom shape list and in the Asset Manager.</value></data>
+  <data name="TipMaker_UsePencil" xml:space="preserve"><value>Use on Pencil</value></data>
+  <data name="TipMaker_UsePencilTip" xml:space="preserve"><value>Use the current shape as the custom shape of the Pencil's brush (no need to save first).</value></data>
+  <data name="TipMaker_Publish" xml:space="preserve"><value>Publish…</value></data>
+  <data name="TipMaker_PublishTip" xml:space="preserve"><value>Save, then publish it to the asset store on the website.</value></data>
+  <data name="TipMaker_CopyName" xml:space="preserve"><value>{name} copy</value></data>
+  <data name="TipMaker_ReceivedNote" xml:space="preserve"><value>This is a received shape. Saving after edits creates a new shape of your own.</value></data>
+  <data name="TipMaker_Saved" xml:space="preserve"><value>Saved '{name}' as your brush shape.</value></data>
+  <data name="TipMaker_UsedOnPencil" xml:space="preserve"><value>The Pencil's brush now uses this shape.</value></data>
+  <data name="TipMakerAi_Title" xml:space="preserve"><value>Brush Shape AI</value></data>
+  <data name="TipMakerAi_ButtonTip" xml:space="preserve"><value>Opens or closes the AI panel on the right. Describe the brush shape you want and the AI draws it pixel by pixel and refines it while looking at a sample stroke (same Claude Code or Codex login as the AI chat).</value></data>
+  <data name="TipMakerAi_Intro" xml:space="preserve"><value>Describe the brush shape you want (for example: a small maple leaf, rough chalk grain, a snowflake). The AI sets each pixel's opacity in the drawing grid and refines it while looking at a sample stroke. You can attach images (file, paste, the open drawing, the current shape). Undo brings back the previous shape; saving, using it on the Pencil and publishing are done with the buttons.</value></data>
+  <data name="TipMakerAi_Watermark" xml:space="preserve"><value>For example: a small maple leaf (Enter to send, Shift+Enter for a new line)</value></data>
+  <data name="TipMakerAi_AttachTipTip" xml:space="preserve"><value>Attach the brush shape being drawn.</value></data>
+  <data name="TipMakerAi_NoTip" xml:space="preserve"><value>There is no shape to attach. Paint some pixels first.</value></data>
+  <data name="Ai_TipMaker_Closed" xml:space="preserve"><value>The Brush Shape page isn't open. Ask the user to open the AI Maker tab.</value></data>
+  <data name="Ai_TipMaker_Empty" xml:space="preserve"><value>The shape is empty. At least one pixel must be non-transparent.</value></data>
+  <data name="Ai_TipMaker_TooBig" xml:space="preserve"><value>The shape is too big: {width}×{height} (at most {max} per side).</value></data>
+  <data name="Ai_TipMaker_BadChar" xml:space="preserve"><value>Row {row}, column {column}: '{character}' is not allowed (use '.' or a hex digit 1-f).</value></data>
+  <data name="Ai_TipMaker_Set" xml:space="preserve"><value>Set the shape to {width}×{height} (the user can undo; the user saves it).</value></data>
+  <data name="Ai_TipMaker_Picture" xml:space="preserve"><value>Picture: left = the shape (white on black), right = a sample stroke drawn with it. {zoom}</value></data>
+  <data name="Ai_Scope_TipMakerOnly" xml:space="preserve"><value>{tool}: not available in the Brush Shape AI. It can only look at the open drawing and change the brush shape being made.</value></data>
+  <data name="Ai_Scope_TipMakerTool" xml:space="preserve"><value>{tool}: only available in the Brush Shape AI panel of the AI Maker tab.</value></data>
   <data name="BrushTip_ManageTip" xml:space="preserve"><value>Asset Manager › Brushes: get more shapes from the website and publish yours</value></data>
   <data name="BrushTip_Empty" xml:space="preserve"><value>No shapes yet. Make one, or get shapes from the website in Manage shapes.</value></data>
   <data name="BrushTip_InBrush" xml:space="preserve"><value>This brush's shape</value></data>

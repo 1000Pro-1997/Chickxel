@@ -53,7 +53,7 @@ public sealed partial class MainForm
         Add(Workspace.PixelModel, VectorIcon.Cube, UiStrings.Workspace_PixelModel, UiStrings.Workspace_PixelModelTip, () => OpenWorkspace(Workspace.PixelModel));
         Add(Workspace.ModelImport, VectorIcon.Sphere, UiStrings.Workspace_ModelImport, UiStrings.Workspace_ModelImportTip, () => OpenWorkspace(Workspace.ModelImport));
         Add(Workspace.Pixelate, VectorIcon.Grid3x3, UiStrings.Workspace_Pixelate, UiStrings.Workspace_PixelateTip, () => OpenWorkspace(Workspace.Pixelate));
-        Add(Workspace.EffectMaker, VectorIcon.Sparkles, UiStrings.EffectMaker_Title, UiStrings.Workspace_EffectMakerTip, () => OpenWorkspace(Workspace.EffectMaker));
+        Add(Workspace.EffectMaker, VectorIcon.Sparkles, UiStrings.Workspace_AiMaker, UiStrings.Workspace_EffectMakerTip, () => OpenWorkspace(Workspace.EffectMaker));
         // 애니메이션은 그리기 바로 옆(그린 그림을 움직이는 곳). 아직 시험 중이라 탭 이름에 베타 꼬리표
         var animation = new WorkspaceTab(VectorIcon.Film, UiStrings.Anim_Tab, UiStrings.Anim_TabTip);
         animation.Click += () => OpenWorkspace(Workspace.Animation);

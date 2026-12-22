@@ -652,6 +652,53 @@ UiStrings.BrushTip_AlphaTip,開啟：形狀的半透明部分畫得更淡。關�
 UiStrings.BrushTip_Make,製作形狀,Make a shape
 UiStrings.BrushTip_MakeTip,用選取範圍、目前儲存格或 PNG 檔製作自己的筆刷形狀（含透明度，每邊最多 64px）。可在「管理形狀」中線上發布。,"Make your own brush shape from the selection, the current cel or a PNG file (transparency included, up to 64 px a side). Publish it online from Manage shapes."
 UiStrings.BrushTip_Manage,管理形狀…,Manage shapes…
+UiStrings.Workspace_AiMaker,AI 功能製作,AI Maker
+UiStrings.AiMaker_Effects,效果,Effects
+UiStrings.AiMaker_EffectsTip,撰寫和修改腳本效果（AI 面板可以代你撰寫）。,Write and edit script effects (the AI panel can write them for you).
+UiStrings.AiMaker_BrushTips,筆刷形狀,Brush shapes
+UiStrings.AiMaker_BrushTipsTip,逐像素繪製鉛筆和筆刷用的自訂筆刷形狀，或讓 AI 來做。,"Draw custom brush shapes for the Pencil and Brush pixel by pixel, or ask the AI to make them."
+UiStrings.TipMaker_ListTitle,筆刷形狀,Brush shapes
+UiStrings.TipMaker_New,新形狀,New shape
+UiStrings.TipMaker_NewTip,在空白的 16×16 網格上開始新形狀。,Start a new shape on an empty 16×16 grid.
+UiStrings.TipMaker_FromCel,從畫面,From drawing
+UiStrings.TipMaker_FromCelTip,取用開啟畫面的目前儲存格（有選取範圍則取範圍內）。裁掉透明邊緣，邊長超過 64px 時縮小。,Take the current cel of the open drawing (inside the selection if there is one). The transparent border is trimmed and shapes larger than 64 px are scaled down.
+UiStrings.TipMaker_DrawTitle,繪製,Draw
+UiStrings.TipMaker_Size,大小,Size
+UiStrings.TipMaker_Strength,濃度,Opacity
+UiStrings.TipMaker_StrengthTip,左鍵塗抹像素的不透明度。調低後，鉛筆開啟「使用透明度」時會把這些像素畫得較淡。,Opacity of the pixels you paint with the left button. Lower values make pixels the Pencil paints faintly with 'Use transparency'.
+UiStrings.TipMaker_Undo,復原,Undo
+UiStrings.TipMaker_UndoTip,復原上一次變更（Ctrl+Z）。,Undo the last change (Ctrl+Z).
+UiStrings.TipMaker_Clear,全部清除,Clear
+UiStrings.TipMaker_DrawInfo,用左鍵拖曳繪製（按濃度），用右鍵拖曳擦除。白色像素就是形狀，較淡的像素在鉛筆開啟「使用透明度」時會畫得較淡。儲存時會裁掉透明邊緣。筆刷會按筆刷大小縮放後蓋印這個形狀。,Drag with the left button to paint (at the set opacity) and with the right button to erase. White pixels are the shape; faint pixels are painted faintly when the Pencil's 'Use transparency' is on. The transparent border is trimmed when saving. Brushes stamp the shape scaled to the brush size.
+UiStrings.TipMaker_PreviewTitle,預覽,Preview
+UiStrings.TipMaker_ActualSize,實際大小,Actual size
+UiStrings.TipMaker_SaveTitle,儲存,Save
+UiStrings.TipMaker_Name,名稱,Name
+UiStrings.TipMaker_NameWatermark,形狀名稱,Shape name
+UiStrings.TipMaker_Save,儲存,Save
+UiStrings.TipMaker_SaveTip,儲存為我的筆刷形狀。會出現在鉛筆和筆刷的自訂形狀列表以及資源管理器中。,Save as your own brush shape. It appears in the Pencil's and Brush's custom shape list and in the Asset Manager.
+UiStrings.TipMaker_UsePencil,用於鉛筆,Use on Pencil
+UiStrings.TipMaker_UsePencilTip,把目前形狀設為鉛筆筆刷的自訂形狀（無需先儲存）。,Use the current shape as the custom shape of the Pencil's brush (no need to save first).
+UiStrings.TipMaker_Publish,發布…,Publish…
+UiStrings.TipMaker_PublishTip,儲存後發布到官網的資源商店。,"Save, then publish it to the asset store on the website."
+UiStrings.TipMaker_CopyName,{name} 副本,{name} copy
+UiStrings.TipMaker_ReceivedNote,這是收到的形狀。修改後儲存會新建為我的形狀。,This is a received shape. Saving after edits creates a new shape of your own.
+UiStrings.TipMaker_Saved,已將「{name}」儲存為我的筆刷形狀。,Saved '{name}' as your brush shape.
+UiStrings.TipMaker_UsedOnPencil,鉛筆筆刷現在使用這個形狀。,The Pencil's brush now uses this shape.
+UiStrings.TipMakerAi_Title,筆刷形狀 AI,Brush Shape AI
+UiStrings.TipMakerAi_ButtonTip,開啟或關閉右側的 AI 面板。用文字描述想要的筆刷形狀，AI 會逐像素繪製，並看著範例筆畫進行調整（與 AI 聊天相同的 Claude Code 或 Codex 登入）。,Opens or closes the AI panel on the right. Describe the brush shape you want and the AI draws it pixel by pixel and refines it while looking at a sample stroke (same Claude Code or Codex login as the AI chat).
+UiStrings.TipMakerAi_Intro,寫下想要的筆刷形狀（例如：小楓葉、粗糙的粉筆顆粒、雪花）。AI 會為每個像素定好濃度放進繪製網格，並看著範例筆畫調整。也可以附上圖片（檔案、貼上、開啟的畫面、目前形狀）。改動可用復原恢復，儲存、用於鉛筆和發布請用下方按鈕自己操作。,"Describe the brush shape you want (for example: a small maple leaf, rough chalk grain, a snowflake). The AI sets each pixel's opacity in the drawing grid and refines it while looking at a sample stroke. You can attach images (file, paste, the open drawing, the current shape). Undo brings back the previous shape; saving, using it on the Pencil and publishing are done with the buttons."
+UiStrings.TipMakerAi_Watermark,例如：小楓葉形狀（Enter 傳送，Shift+Enter 換行）,"For example: a small maple leaf (Enter to send, Shift+Enter for a new line)"
+UiStrings.TipMakerAi_AttachTipTip,附上正在繪製的筆刷形狀。,Attach the brush shape being drawn.
+UiStrings.TipMakerAi_NoTip,沒有可附加的形狀。請先塗幾個像素。,There is no shape to attach. Paint some pixels first.
+UiStrings.Ai_TipMaker_Closed,筆刷形狀頁面沒有開啟。請讓使用者開啟 AI 功能製作分頁。,The Brush Shape page isn't open. Ask the user to open the AI Maker tab.
+UiStrings.Ai_TipMaker_Empty,形狀為空。至少要有一個不透明像素。,The shape is empty. At least one pixel must be non-transparent.
+UiStrings.Ai_TipMaker_TooBig,形狀太大：{width}×{height}（每邊最多 {max}）。,The shape is too big: {width}×{height} (at most {max} per side).
+UiStrings.Ai_TipMaker_BadChar,第 {row} 行第 {column} 列的「{character}」不能使用（用 '.' 或十六進位 1~f）。,"Row {row}, column {column}: '{character}' is not allowed (use '.' or a hex digit 1-f)."
+UiStrings.Ai_TipMaker_Set,已將形狀改為 {width}×{height}（使用者可復原，由使用者儲存）。,Set the shape to {width}×{height} (the user can undo; the user saves it).
+UiStrings.Ai_TipMaker_Picture,圖片：左 = 形狀（黑底白色），右 = 用它畫的範例筆畫。{zoom},"Picture: left = the shape (white on black), right = a sample stroke drawn with it. {zoom}"
+UiStrings.Ai_Scope_TipMakerOnly,{tool}：筆刷形狀 AI 不能使用此工具。它只能檢視開啟的畫面並修改正在製作的筆刷形狀。,{tool}: not available in the Brush Shape AI. It can only look at the open drawing and change the brush shape being made.
+UiStrings.Ai_Scope_TipMakerTool,{tool}：僅可在 AI 功能製作分頁的筆刷形狀 AI 面板中使用。,{tool}: only available in the Brush Shape AI panel of the AI Maker tab.
 UiStrings.BrushTip_ManageTip,資源管理員 › 筆刷：從網站取得更多形狀並發布你的形狀,Asset Manager › Brushes: get more shapes from the website and publish yours
 UiStrings.BrushTip_Empty,還沒有形狀。製作一個，或在「管理形狀」中從網站取得。,"No shapes yet. Make one, or get shapes from the website in Manage shapes."
 UiStrings.BrushTip_InBrush,此筆刷的形狀,This brush's shape
@@ -6239,7 +6286,7 @@ UiStrings.Workspace_CloseTool,重設工具,Reset tool
 UiStrings.Workspace_DockIn,停靠到主視窗,Dock in main window
 UiStrings.Workspace_Draw,繪圖,Draw
 UiStrings.Workspace_DrawTip,返回主要繪圖工作區,Back to the main drawing workspace
-UiStrings.Workspace_EffectMakerTip,切換到 Effect Maker 工作區（若以獨立視窗開啟，會將其移入此視窗）,Switch to the Effect Maker workspace (brings it in if it is open as a separate window)
+UiStrings.Workspace_EffectMakerTip,切換到 AI 功能製作：自己或用 AI 製作腳本效果和筆刷形狀（若在獨立視窗中開啟則移回此處）,Switch to the AI Maker workspace: make script effects and brush shapes yourself or with AI (brings it in if it is open as a separate window)
 UiStrings.Workspace_InWindowTip,在獨立視窗中 — 點擊將該視窗移到最前（右鍵 → 停靠到主視窗）,In its own window — click to bring that window to the front (right-click → Dock in main window)
 UiStrings.Workspace_ModelImport,3D 模型,3D model
 UiStrings.Workspace_ModelImportTip,切換到 3D 模型匯入工作區（拖放模型檔案，或用「開啟模型…」選擇）,Switch to the 3D model import workspace (drop a model file or pick one with Open model…)

@@ -652,6 +652,53 @@ UiStrings.BrushTip_AlphaTip,Bật: phần bán trong suốt tô nhạt hơn. T�
 UiStrings.BrushTip_Make,Tạo hình,Make a shape
 UiStrings.BrushTip_MakeTip,"Tạo hình cọ từ vùng chọn, ô hiện tại hoặc tệp PNG (gồm độ trong suốt, tối đa 64 px mỗi cạnh). Xuất bản trong Quản lý hình.","Make your own brush shape from the selection, the current cel or a PNG file (transparency included, up to 64 px a side). Publish it online from Manage shapes."
 UiStrings.BrushTip_Manage,Quản lý hình…,Manage shapes…
+UiStrings.Workspace_AiMaker,Tạo bằng AI,AI Maker
+UiStrings.AiMaker_Effects,Hiệu ứng,Effects
+UiStrings.AiMaker_EffectsTip,Viết và sửa hiệu ứng script (bảng AI có thể viết giúp bạn).,Write and edit script effects (the AI panel can write them for you).
+UiStrings.AiMaker_BrushTips,Hình đầu cọ,Brush shapes
+UiStrings.AiMaker_BrushTipsTip,"Vẽ hình đầu cọ riêng cho Bút chì và Cọ từng điểm ảnh, hoặc nhờ AI tạo.","Draw custom brush shapes for the Pencil and Brush pixel by pixel, or ask the AI to make them."
+UiStrings.TipMaker_ListTitle,Hình đầu cọ,Brush shapes
+UiStrings.TipMaker_New,Hình mới,New shape
+UiStrings.TipMaker_NewTip,Bắt đầu hình mới trên lưới 16×16 trống.,Start a new shape on an empty 16×16 grid.
+UiStrings.TipMaker_FromCel,Từ hình vẽ,From drawing
+UiStrings.TipMaker_FromCelTip,"Lấy ô hiện tại của hình đang mở (trong vùng chọn nếu có). Viền trong suốt được cắt, lớn hơn 64 px thì thu nhỏ.",Take the current cel of the open drawing (inside the selection if there is one). The transparent border is trimmed and shapes larger than 64 px are scaled down.
+UiStrings.TipMaker_DrawTitle,Vẽ,Draw
+UiStrings.TipMaker_Size,Kích thước,Size
+UiStrings.TipMaker_Strength,Độ đậm,Opacity
+UiStrings.TipMaker_StrengthTip,Độ mờ đục của điểm ảnh tô bằng nút trái. Giá trị thấp thành điểm ảnh mà Bút chì tô nhạt khi bật 'Dùng độ trong suốt'.,Opacity of the pixels you paint with the left button. Lower values make pixels the Pencil paints faintly with 'Use transparency'.
+UiStrings.TipMaker_Undo,Hoàn tác,Undo
+UiStrings.TipMaker_UndoTip,Hoàn tác thay đổi cuối (Ctrl+Z).,Undo the last change (Ctrl+Z).
+UiStrings.TipMaker_Clear,Xóa hết,Clear
+UiStrings.TipMaker_DrawInfo,Kéo bằng nút trái để tô (theo độ đậm) và nút phải để xóa. Điểm ảnh trắng là hình; điểm ảnh nhạt được tô nhạt khi Bút chì bật 'Dùng độ trong suốt'. Viền trong suốt được cắt khi lưu. Cọ đóng dấu hình này theo kích thước cọ.,Drag with the left button to paint (at the set opacity) and with the right button to erase. White pixels are the shape; faint pixels are painted faintly when the Pencil's 'Use transparency' is on. The transparent border is trimmed when saving. Brushes stamp the shape scaled to the brush size.
+UiStrings.TipMaker_PreviewTitle,Xem trước,Preview
+UiStrings.TipMaker_ActualSize,Kích thước thật,Actual size
+UiStrings.TipMaker_SaveTitle,Lưu,Save
+UiStrings.TipMaker_Name,Tên,Name
+UiStrings.TipMaker_NameWatermark,Tên hình,Shape name
+UiStrings.TipMaker_Save,Lưu,Save
+UiStrings.TipMaker_SaveTip,Lưu thành hình đầu cọ của bạn. Hiện trong danh sách hình tùy chỉnh của Bút chì và Cọ và trong Quản lý tài nguyên.,Save as your own brush shape. It appears in the Pencil's and Brush's custom shape list and in the Asset Manager.
+UiStrings.TipMaker_UsePencil,Dùng cho Bút chì,Use on Pencil
+UiStrings.TipMaker_UsePencilTip,Dùng hình hiện tại làm hình tùy chỉnh cho cọ của Bút chì (không cần lưu trước).,Use the current shape as the custom shape of the Pencil's brush (no need to save first).
+UiStrings.TipMaker_Publish,Đăng…,Publish…
+UiStrings.TipMaker_PublishTip,Lưu rồi đăng lên cửa hàng tài nguyên trên trang web.,"Save, then publish it to the asset store on the website."
+UiStrings.TipMaker_CopyName,{name} bản sao,{name} copy
+UiStrings.TipMaker_ReceivedNote,Đây là hình nhận được. Sửa rồi lưu sẽ tạo hình mới của bạn.,This is a received shape. Saving after edits creates a new shape of your own.
+UiStrings.TipMaker_Saved,Đã lưu '{name}' làm hình đầu cọ của bạn.,Saved '{name}' as your brush shape.
+UiStrings.TipMaker_UsedOnPencil,Cọ của Bút chì giờ dùng hình này.,The Pencil's brush now uses this shape.
+UiStrings.TipMakerAi_Title,AI hình đầu cọ,Brush Shape AI
+UiStrings.TipMakerAi_ButtonTip,"Mở hoặc đóng bảng AI bên phải. Mô tả hình đầu cọ bạn muốn, AI sẽ vẽ từng điểm ảnh và chỉnh sửa khi xem nét mẫu (cùng đăng nhập Claude Code hoặc Codex với trò chuyện AI).",Opens or closes the AI panel on the right. Describe the brush shape you want and the AI draws it pixel by pixel and refines it while looking at a sample stroke (same Claude Code or Codex login as the AI chat).
+UiStrings.TipMakerAi_Intro,"Mô tả hình đầu cọ bạn muốn (ví dụ: chiếc lá phong nhỏ, vân phấn thô, bông tuyết). AI đặt độ đậm cho từng điểm ảnh trong lưới vẽ và chỉnh sửa khi xem nét mẫu. Bạn có thể đính kèm hình (tệp, dán, hình đang mở, hình hiện tại). Hoàn tác trả lại hình trước; lưu, dùng cho Bút chì và đăng thì bạn bấm nút.","Describe the brush shape you want (for example: a small maple leaf, rough chalk grain, a snowflake). The AI sets each pixel's opacity in the drawing grid and refines it while looking at a sample stroke. You can attach images (file, paste, the open drawing, the current shape). Undo brings back the previous shape; saving, using it on the Pencil and publishing are done with the buttons."
+UiStrings.TipMakerAi_Watermark,"Ví dụ: chiếc lá phong nhỏ (Enter gửi, Shift+Enter xuống dòng)","For example: a small maple leaf (Enter to send, Shift+Enter for a new line)"
+UiStrings.TipMakerAi_AttachTipTip,Đính kèm hình đầu cọ đang vẽ.,Attach the brush shape being drawn.
+UiStrings.TipMakerAi_NoTip,Chưa có hình để đính kèm. Hãy tô vài điểm ảnh trước.,There is no shape to attach. Paint some pixels first.
+UiStrings.Ai_TipMaker_Closed,Trang Hình đầu cọ chưa mở. Hãy nhờ người dùng mở thẻ Tạo bằng AI.,The Brush Shape page isn't open. Ask the user to open the AI Maker tab.
+UiStrings.Ai_TipMaker_Empty,Hình trống. Cần ít nhất một điểm ảnh không trong suốt.,The shape is empty. At least one pixel must be non-transparent.
+UiStrings.Ai_TipMaker_TooBig,Hình quá lớn: {width}×{height} (mỗi cạnh tối đa {max}).,The shape is too big: {width}×{height} (at most {max} per side).
+UiStrings.Ai_TipMaker_BadChar,"Hàng {row}, cột {column}: không dùng được '{character}' (dùng '.' hoặc chữ số hex 1-f).","Row {row}, column {column}: '{character}' is not allowed (use '.' or a hex digit 1-f)."
+UiStrings.Ai_TipMaker_Set,Đã đổi hình thành {width}×{height} (người dùng có thể hoàn tác; người dùng tự lưu).,Set the shape to {width}×{height} (the user can undo; the user saves it).
+UiStrings.Ai_TipMaker_Picture,"Hình: trái = hình đầu cọ (trắng trên đen), phải = nét mẫu vẽ bằng nó. {zoom}","Picture: left = the shape (white on black), right = a sample stroke drawn with it. {zoom}"
+UiStrings.Ai_Scope_TipMakerOnly,{tool}: không dùng được trong AI hình đầu cọ. AI này chỉ xem hình đang mở và đổi hình đầu cọ đang làm.,{tool}: not available in the Brush Shape AI. It can only look at the open drawing and change the brush shape being made.
+UiStrings.Ai_Scope_TipMakerTool,{tool}: chỉ dùng được trong bảng AI hình đầu cọ của thẻ Tạo bằng AI.,{tool}: only available in the Brush Shape AI panel of the AI Maker tab.
 UiStrings.BrushTip_ManageTip,Trình quản lý tài nguyên › Cọ: tải thêm hình từ trang web và xuất bản hình của bạn,Asset Manager › Brushes: get more shapes from the website and publish yours
 UiStrings.BrushTip_Empty,Chưa có hình. Hãy tạo hoặc tải từ trang web trong Quản lý hình.,"No shapes yet. Make one, or get shapes from the website in Manage shapes."
 UiStrings.BrushTip_InBrush,Hình của cọ này,This brush's shape
@@ -6201,7 +6248,7 @@ UiStrings.Workspace_CloseTool,Đặt lại công cụ,Reset tool
 UiStrings.Workspace_DockIn,Gắn vào cửa sổ chính,Dock in main window
 UiStrings.Workspace_Draw,Vẽ,Draw
 UiStrings.Workspace_DrawTip,Quay lại không gian làm việc vẽ chính,Back to the main drawing workspace
-UiStrings.Workspace_EffectMakerTip,Chuyển sang không gian làm việc Effect Maker (đưa vào nếu đang mở ở cửa sổ riêng),Switch to the Effect Maker workspace (brings it in if it is open as a separate window)
+UiStrings.Workspace_EffectMakerTip,Chuyển sang khu Tạo bằng AI: tự làm hoặc nhờ AI làm hiệu ứng script và hình đầu cọ (đưa vào đây nếu đang mở ở cửa sổ riêng),Switch to the AI Maker workspace: make script effects and brush shapes yourself or with AI (brings it in if it is open as a separate window)
 UiStrings.Workspace_InWindowTip,Đang ở cửa sổ riêng — nhấp để đưa cửa sổ đó lên trước (nhấp chuột phải → Gắn vào cửa sổ chính),In its own window — click to bring that window to the front (right-click → Dock in main window)
 UiStrings.Workspace_ModelImport,Mô hình 3D,3D model
 UiStrings.Workspace_ModelImportTip,Chuyển sang không gian làm việc nhập mô hình 3D (thả tệp mô hình hoặc chọn bằng Mở mô hình…),Switch to the 3D model import workspace (drop a model file or pick one with Open model…)

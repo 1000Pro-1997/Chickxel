@@ -297,6 +297,8 @@ public sealed class AppSettings
     public Dictionary<string, string>? EffectMakerChatLastOpen { get; set; }
     /// <summary>3D 모델 탭 AI 칸에서 마지막으로 보던 저장된 대화: AI id → 대화 id(<c>ModelMakerChats</c> 보관소). 없으면 새 대화.</summary>
     public Dictionary<string, string>? ModelMakerChatLastOpen { get; set; }
+    /// <summary>붓 모양 AI 칸에서 마지막으로 보던 저장된 대화: AI id → 대화 id(<c>TipMakerChats</c> 보관소). 없으면 새 대화.</summary>
+    public Dictionary<string, string>? TipMakerChatLastOpen { get; set; }
     /// <summary>Claude 모델 별칭(null = Claude Code 기본값, "opus"/"sonnet"/"haiku").</summary>
     public string? AiModel { get; set; }
     /// <summary>claude 실행 파일 경로를 직접 정함(null = 자동으로 찾음).</summary>
@@ -676,7 +678,7 @@ public sealed class AppSettings
         nameof(ChatX), nameof(ChatY), nameof(ChatWidth), nameof(ChatHeight), nameof(ChatOpen),
         nameof(ExportX), nameof(ExportY), nameof(ExportWidth), nameof(ExportHeight), nameof(ExportSplit), nameof(ExportCollapsed),
         nameof(Palettes), nameof(RecentColors), nameof(Pixelate), nameof(PixelateSettings), nameof(AssetPublish),
-        nameof(ChatLastOpen), nameof(EffectMakerChatLastOpen), nameof(ModelMakerChatLastOpen), nameof(ClaudeResolvedModels), nameof(RewardsSeenLevel),
+        nameof(ChatLastOpen), nameof(EffectMakerChatLastOpen), nameof(ModelMakerChatLastOpen), nameof(TipMakerChatLastOpen), nameof(ClaudeResolvedModels), nameof(RewardsSeenLevel),
     ];
 
     /// <summary>

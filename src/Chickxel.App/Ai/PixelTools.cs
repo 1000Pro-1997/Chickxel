@@ -73,7 +73,7 @@ public sealed partial class PixelTools
     private static readonly HashSet<string> LibraryTools =
     [
         "add_reference", "set_reference_info", "save_script_effect", "set_effect_maker_source", "set_effect_maker_preview", OfferStoreTool,
-        GetModelStateTool, SetModelTool, RenderModelTool, SetModelViewTool,
+        GetModelStateTool, SetModelTool, RenderModelTool, SetModelViewTool, GetTipMakerTool, SetTipMakerTool,
         // 애니메이션 탭(문서와 따로인 장면 — 새 탭으로 만들기는 빼고)
         GetAnimationTool, AddAnimObjectTool, SetAnimObjectTool, RemoveAnimObjectTool, SetAnimKeysTool, SetAnimSceneTool, SetAnimActionTool, RenderAnimationTool,
     ];
@@ -193,6 +193,8 @@ public sealed partial class PixelTools
                 "list_script_effects" => ListScriptEffects(),
                 "get_script_effect_source" => GetScriptEffectSource(a),
                 GetModelStateTool => GetModelMakerState(),
+                GetTipMakerTool => GetTipMaker(),
+                SetTipMakerTool => SetTipMaker(a),
                 SetModelTool => SetModelMakerModel(a),
                 SetModelViewTool => SetModelMakerView(a),
                 ImportSkinTool => ImportImageAsSkin(name, a),

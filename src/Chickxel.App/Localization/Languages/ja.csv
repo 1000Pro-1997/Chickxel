@@ -652,6 +652,53 @@ UiStrings.BrushTip_AlphaTip,オン: 形の半透明な所は薄く塗ります�
 UiStrings.BrushTip_Make,形を作る,Make a shape
 UiStrings.BrushTip_MakeTip,選択範囲・今のセル・PNG ファイルから自分のブラシの形を作ります(透明度込み、1 辺 64px まで)。形の管理からオンラインに公開できます。,"Make your own brush shape from the selection, the current cel or a PNG file (transparency included, up to 64 px a side). Publish it online from Manage shapes."
 UiStrings.BrushTip_Manage,形を管理…,Manage shapes…
+UiStrings.Workspace_AiMaker,AI機能制作,AI Maker
+UiStrings.AiMaker_Effects,エフェクト,Effects
+UiStrings.AiMaker_EffectsTip,スクリプトエフェクトを書いて直します（AIパネルに頼むと代わりに書きます）。,Write and edit script effects (the AI panel can write them for you).
+UiStrings.AiMaker_BrushTips,ブラシの形,Brush shapes
+UiStrings.AiMaker_BrushTipsTip,鉛筆・ブラシで使うカスタムのブラシの形を1マスずつ描くか、AIに頼んで作ります。,"Draw custom brush shapes for the Pencil and Brush pixel by pixel, or ask the AI to make them."
+UiStrings.TipMaker_ListTitle,ブラシの形,Brush shapes
+UiStrings.TipMaker_New,新しい形,New shape
+UiStrings.TipMaker_NewTip,空の16×16マスで新しい形を始めます。,Start a new shape on an empty 16×16 grid.
+UiStrings.TipMaker_FromCel,絵から,From drawing
+UiStrings.TipMaker_FromCelTip,開いている絵の今のセル（選択範囲があればその中）を取り込みます。透明な周りは切り取り、一辺が64pxを超えると縮めます。,Take the current cel of the open drawing (inside the selection if there is one). The transparent border is trimmed and shapes larger than 64 px are scaled down.
+UiStrings.TipMaker_DrawTitle,描く,Draw
+UiStrings.TipMaker_Size,サイズ,Size
+UiStrings.TipMaker_Strength,濃さ,Opacity
+UiStrings.TipMaker_StrengthTip,左ボタンで塗るマスの不透明度。下げると鉛筆の「透明度を使う」で薄く塗られるマスになります。,Opacity of the pixels you paint with the left button. Lower values make pixels the Pencil paints faintly with 'Use transparency'.
+UiStrings.TipMaker_Undo,元に戻す,Undo
+UiStrings.TipMaker_UndoTip,最後の変更を元に戻します（Ctrl+Z）。,Undo the last change (Ctrl+Z).
+UiStrings.TipMaker_Clear,全部消す,Clear
+UiStrings.TipMaker_DrawInfo,左ボタンでドラッグすると（濃さのとおり）塗り、右ボタンでドラッグすると消します。白いマスが形で、薄いマスは鉛筆の「透明度を使う」をオンにすると薄く塗られます。保存するとき透明な周りは切り取ります。ブラシはこの形をブラシサイズに合わせて拡大・縮小して押します。,Drag with the left button to paint (at the set opacity) and with the right button to erase. White pixels are the shape; faint pixels are painted faintly when the Pencil's 'Use transparency' is on. The transparent border is trimmed when saving. Brushes stamp the shape scaled to the brush size.
+UiStrings.TipMaker_PreviewTitle,プレビュー,Preview
+UiStrings.TipMaker_ActualSize,実際のサイズ,Actual size
+UiStrings.TipMaker_SaveTitle,保存,Save
+UiStrings.TipMaker_Name,名前,Name
+UiStrings.TipMaker_NameWatermark,形の名前,Shape name
+UiStrings.TipMaker_Save,保存,Save
+UiStrings.TipMaker_SaveTip,自分のブラシの形として保存します。鉛筆・ブラシのカスタム形リストとアセット管理に出ます。,Save as your own brush shape. It appears in the Pencil's and Brush's custom shape list and in the Asset Manager.
+UiStrings.TipMaker_UsePencil,鉛筆で使う,Use on Pencil
+UiStrings.TipMaker_UsePencilTip,今の形を鉛筆側ブラシのカスタム形にします（保存しなくてもかまいません）。,Use the current shape as the custom shape of the Pencil's brush (no need to save first).
+UiStrings.TipMaker_Publish,公開…,Publish…
+UiStrings.TipMaker_PublishTip,保存してからホームページのアセットストアに公開します。,"Save, then publish it to the asset store on the website."
+UiStrings.TipMaker_CopyName,{name} のコピー,{name} copy
+UiStrings.TipMaker_ReceivedNote,受け取った形です。直して保存すると自分の形として新しく作られます。,This is a received shape. Saving after edits creates a new shape of your own.
+UiStrings.TipMaker_Saved,「{name}」を自分のブラシの形として保存しました。,Saved '{name}' as your brush shape.
+UiStrings.TipMaker_UsedOnPencil,鉛筆側のブラシにこの形を入れました。,The Pencil's brush now uses this shape.
+UiStrings.TipMakerAi_Title,ブラシの形AI,Brush Shape AI
+UiStrings.TipMakerAi_ButtonTip,右側のAIパネルを開閉します。作りたいブラシの形を言葉で頼むと、AIが1マスずつ描き、見本の線を見ながら整えます（AIチャットと同じClaude Code・Codexのログイン）。,Opens or closes the AI panel on the right. Describe the brush shape you want and the AI draws it pixel by pixel and refines it while looking at a sample stroke (same Claude Code or Codex login as the AI chat).
+UiStrings.TipMakerAi_Intro,作りたいブラシの形を書いて送ってください（例：小さなもみじ、ざらざらのチョーク、雪の結晶）。AIがマスごとに濃さを決めて描画マスに入れ、見本の線を見ながら整えます。絵（ファイル・貼り付け・開いている絵・今の形）を添付して見せることもできます。変えた形は元に戻すで戻り、保存・鉛筆で使う・公開は下のボタンで自分で行います。,"Describe the brush shape you want (for example: a small maple leaf, rough chalk grain, a snowflake). The AI sets each pixel's opacity in the drawing grid and refines it while looking at a sample stroke. You can attach images (file, paste, the open drawing, the current shape). Undo brings back the previous shape; saving, using it on the Pencil and publishing are done with the buttons."
+UiStrings.TipMakerAi_Watermark,例：小さなもみじの形（Enterで送信、Shift+Enterで改行）,"For example: a small maple leaf (Enter to send, Shift+Enter for a new line)"
+UiStrings.TipMakerAi_AttachTipTip,今描いているブラシの形を添付します。,Attach the brush shape being drawn.
+UiStrings.TipMakerAi_NoTip,添付する形がありません。先にマスを塗ってください。,There is no shape to attach. Paint some pixels first.
+UiStrings.Ai_TipMaker_Closed,ブラシの形ページが開いていません。ユーザーにAI機能制作タブを開いてもらってください。,The Brush Shape page isn't open. Ask the user to open the AI Maker tab.
+UiStrings.Ai_TipMaker_Empty,形が空です。透明でないマスが1つ以上必要です。,The shape is empty. At least one pixel must be non-transparent.
+UiStrings.Ai_TipMaker_TooBig,形が大きすぎます：{width}×{height}（一辺最大 {max}）。,The shape is too big: {width}×{height} (at most {max} per side).
+UiStrings.Ai_TipMaker_BadChar,{row}行目 {column}列目の「{character}」は使えない文字です（'.' または16進数 1〜f）。,"Row {row}, column {column}: '{character}' is not allowed (use '.' or a hex digit 1-f)."
+UiStrings.Ai_TipMaker_Set,形を {width}×{height} にしました（ユーザーが元に戻せます。保存はユーザーが行います）。,Set the shape to {width}×{height} (the user can undo; the user saves it).
+UiStrings.Ai_TipMaker_Picture,画像：左＝形（黒地に白）、右＝その形で引いた見本の線。{zoom},"Picture: left = the shape (white on black), right = a sample stroke drawn with it. {zoom}"
+UiStrings.Ai_Scope_TipMakerOnly,{tool}：ブラシの形AIでは使えないツールです。ブラシの形AIは開いている絵を見るだけで、作っているブラシの形だけを変えられます。,{tool}: not available in the Brush Shape AI. It can only look at the open drawing and change the brush shape being made.
+UiStrings.Ai_Scope_TipMakerTool,{tool}：AI機能制作タブのブラシの形AIパネルでだけ使えるツールです。,{tool}: only available in the Brush Shape AI panel of the AI Maker tab.
 UiStrings.BrushTip_ManageTip,アセットマネージャーのブラシ: ホームページから形を受け取り、自分の形を公開します,Asset Manager › Brushes: get more shapes from the website and publish yours
 UiStrings.BrushTip_Empty,まだ形がありません。形を作るか、形の管理でホームページから受け取ってください。,"No shapes yet. Make one, or get shapes from the website in Manage shapes."
 UiStrings.BrushTip_InBrush,このブラシの形,This brush's shape
@@ -6239,7 +6286,7 @@ UiStrings.Workspace_CloseTool,ツールをリセット,Reset tool
 UiStrings.Workspace_DockIn,メインウィンドウに戻す,Dock in main window
 UiStrings.Workspace_Draw,描画,Draw
 UiStrings.Workspace_DrawTip,メインの描画ワークスペースに戻ります,Back to the main drawing workspace
-UiStrings.Workspace_EffectMakerTip,エフェクトメーカーのワークスペースに切り替えます（別ウィンドウで開いている場合はこのウィンドウに取り込みます）,Switch to the Effect Maker workspace (brings it in if it is open as a separate window)
+UiStrings.Workspace_EffectMakerTip,AI機能制作の画面に切り替えます：スクリプトエフェクトとブラシの形を自分で、またはAIで作ります（別ウィンドウで使っていたらこの中に戻します）,Switch to the AI Maker workspace: make script effects and brush shapes yourself or with AI (brings it in if it is open as a separate window)
 UiStrings.Workspace_InWindowTip,別ウィンドウで使用中 — クリックでそのウィンドウを前面に表示（右クリック → メインウィンドウに戻す）,In its own window — click to bring that window to the front (right-click → Dock in main window)
 UiStrings.Workspace_ModelImport,3Dモデル,3D model
 UiStrings.Workspace_ModelImportTip,3Dモデル読み込みワークスペースに切り替えます（モデルファイルをドロップするか「モデルを開く…」で選択）,Switch to the 3D model import workspace (drop a model file or pick one with Open model…)

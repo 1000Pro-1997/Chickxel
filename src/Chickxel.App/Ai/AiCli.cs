@@ -75,7 +75,7 @@ public static class AiCli
     public static readonly string[] ClaudeWebTools = ["WebSearch", "WebFetch"];
 
     /// <summary>이 범위의 대화에서 웹 검색·웹 읽기를 켜는지: 채팅(<see cref="McpScope.Full"/>)과 AI 칸(<see cref="McpScope.EffectMaker"/>·<see cref="McpScope.ModelMaker"/>).</summary>
-    public static bool AllowsWebSearch(McpScope scope) => scope is McpScope.Full or McpScope.EffectMaker or McpScope.ModelMaker;
+    public static bool AllowsWebSearch(McpScope scope) => scope is McpScope.Full or McpScope.EffectMaker or McpScope.ModelMaker or McpScope.TipMaker;
 
     /// <summary>
     /// 외부 AI 연결 안내의 고정 부분: 채팅 프롬프트와 같은 그리기·문서·잠금 규칙에, 채팅 창이 없는 연결에 맞는 안내(실행취소는 도구마다,
@@ -167,6 +167,25 @@ public static class AiCli
         => "[Chickxel effect-writing guide: follow these rules for every effect you write in this conversation.]\n\n"
            + Chickxel.Core.Scripting.ScriptEffectGuide.ToMarkdown(null)
            + "\n[End of guide. The user's request follows.]\n\n";
+
+    /// <summary>
+    /// 붓 모양 AI 칸(<see cref="ToolAiPanel.ForTipMaker"/>)의 시스템 프롬프트: AI가 브러시 모양(커스텀 도장)을 칸마다 불투명도로 그려 넣고(<c>set_brush_tip_maker</c>)
+    /// 견본 획을 보며 고친다. 쓸 수 있는 도구는 MCP 서버가 범위(<see cref="McpScope.TipMaker"/>)로 정한다.
+    /// </summary>
+    public const string TipMakerSystemPrompt =
+        """
+        You are the brush-shape assistant inside the "Brush Shape" page of Chickxel's AI Maker tab. Chickxel is a pixel-art and sprite editor. A brush shape (brush tip) is a small grayscale stamp, at most 64×64 pixels, where each pixel has only an opacity. The Pencil and the Brush tool stamp it along a stroke, scaled to the brush size (often 4-16 pixels), so the silhouette must still read when it is small. The user describes a shape in words (or attaches reference images) and you DRAW it yourself with the tools. You work only through the chickxel MCP tools (plus web search, only when the user explicitly asks for it); you have no file system or shell access. You can look at the open drawing (get_document, get_image, get_pixels) but cannot change it.
+
+        - Reply in the user's language (often Korean). Keep replies short: what you made and how to use it, in one to three sentences. Do not paste the rows into your reply.
+        - Start with get_brush_tip_maker to see the current shape. When the user asks for a change, start from those rows; make a new shape only when asked for one.
+        - Put the shape in with set_brush_tip_maker: the complete rows every time, and a short name in the user's language. It is one undo step for the user. Look at the returned picture (the shape and a sample stroke) and fix what looks wrong before you finish.
+        - Size: choose the smallest size that keeps the idea clear, usually 9-32 pixels on the long side; use up to 64 only for detailed textures. Keep the shape centered with no empty border.
+        - Opacity: f is solid, lower digits are transparent steps. Solid shapes (star, heart, leaf) are mostly f with crisp edges; soft or textured tips (cloud, chalk, splatter, bristles, grain) mix levels and scattered pixels. Users can turn off "use transparency", which makes every non-transparent pixel solid, so the silhouette alone should also look right.
+        - Symmetry and clean pixel-art edges matter at small sizes: no stray single pixels unless the shape is meant to be noisy.
+        - Saving, using it on the Pencil and publishing are done by the user with the buttons on the page; tell them so when the shape is ready.
+        - Images the user attaches are references. "[Image #N]" in a user message marks where the N-th attached image belongs in the sentence.
+        - If a tool says the Brush Shape page is closed, tell the user instead of working around it.
+        """;
 
     /// <summary>
     /// 3D 모델 탭 AI 칸(<see cref="ToolAiPanel.ForModelMaker"/>)의 시스템 프롬프트: AI가 OBJ 메시와 재질 색으로 모델을 직접 만들어 탭에 불러오고(<c>set_model_maker_model</c>)
