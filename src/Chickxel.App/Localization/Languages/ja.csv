@@ -643,6 +643,55 @@ UiStrings.Brush_TaperOpacity,不透明度も薄く,Fade opacity too
 UiStrings.Brush_TaperOpacityTip,細くなる部分は不透明度も薄くなります,"Where the stroke tapers, its opacity fades too"
 UiStrings.Brush_Taper,入り抜き,Taper start and end
 UiStrings.Brush_TaperTip,オン: 筆圧に関係なく、ストロークの始めと終わりを設定した長さだけ細くします。オフ: 太さは筆圧と速度だけで変わります(強く押したまま離すと最後まで太いまま)。,"On: the start and end of each stroke thin out over the set lengths, whatever the pressure. Off: width changes only with pressure and speed (lift while pressing hard and the end stays thick)."
+UiStrings.GradientFill_ShapeGroup,形,Shape
+UiStrings.GradientFill_ShapeInfo,ドラッグに沿った色の変わり方を選びます。反射・円形・ひし形・四角・角度は押した所が中心で、ドラッグの長さが半径です。繰り返しはその長さの中で何度も、ミラーは行き来してつなげます。,"Choose how color changes along your drag. Reflected, radial, diamond, square and angle are centered where you press, and the drag length is the radius. Repeat runs the gradient several times within that length; mirror repeat goes back and forth so the seams join."
+UiStrings.GradientFill_Shape,形,Shape
+UiStrings.GradientFill_ShapeTip,ドラッグ方向の位置の測り方,How position is measured along the drag
+UiStrings.GradientFill_ShapeLinear,線形,Linear
+UiStrings.GradientFill_ShapeReflected,反射,Reflected
+UiStrings.GradientFill_ShapeRadial,円形,Radial
+UiStrings.GradientFill_ShapeDiamond,ひし形,Diamond
+UiStrings.GradientFill_ShapeSquare,四角,Square
+UiStrings.GradientFill_ShapeAngle,角度,Angle
+UiStrings.GradientFill_Repeat,繰り返し,Repeat
+UiStrings.GradientFill_RepeatTip,ドラッグの長さの中で何回繰り返すか(1 = 1 回),How many times the gradient runs within the drag length (1 = once)
+UiStrings.GradientFill_Times,回,×
+UiStrings.GradientFill_Mirror,ミラー繰り返し,Mirror repeat
+UiStrings.GradientFill_MirrorTip,繰り返すとき行き来して継ぎ目をなくします,"Goes back and forth when repeating, so the seams join"
+UiStrings.GradientFill_Reverse,色順を逆に,Reverse colors
+UiStrings.GradientFill_ReverseTip,最後の色から最初の色へ塗ります,Paints from the last color to the first
+UiStrings.GradientFill_Reset,効果をすべてオフ,Turn all effects off
+UiStrings.GradientFill_ResetTip,初期値に戻す: 線形・1 回・帯と汚れなし・全体,"Back to the defaults: linear, once, no bands or dirt, everywhere"
+UiStrings.GradientFill_BandsGroup,帯・ブロック,Bands and blocks
+UiStrings.GradientFill_BandsInfo,帯の数を決めると、グラデーションをその数のくっきりした段に分け、段ごとに 1 色で塗ります。ブロックを大きくすると四角いブロックごとに 1 色で、大きなピクセルのモザイクのようになります。,"With a band count, the gradient is cut into that many hard steps, one color each (colors between stops included). A larger block size paints one color per square block, like a chunky pixel mosaic."
+UiStrings.GradientFill_Bands,帯の数,Bands
+UiStrings.GradientFill_BandsTip,0 = オフ、2 以上でその数の段にくっきり分けます,0 = off; 2 or more cuts the gradient into that many hard steps
+UiStrings.GradientFill_Block,ブロックの大きさ,Block size
+UiStrings.GradientFill_BlockTip,この大きさの四角ブロックごとに 1 色(1 = ピクセルごと),One color per square block of this size (1 = per pixel)
+UiStrings.GradientFill_DirtGroup,ダーティ,Dirty
+UiStrings.GradientFill_DirtInfo,ダーティグラデーション: 色の境目をノイズ模様で揺らし、ざらついた使い込んだ感じにします。強さは揺れの量、大きさはしみ 1 つの大きさ、模様は粒(マスごと)・雲(やわらかなにじみ)・ひっかき(ドラッグ方向の長い筋)、シードを変えると同じ設定で別の模様になります。,"Dirty gradient: the boundaries between colors are shaken by a noise pattern for a rough, worn look. Strength sets how much, size the size of one speck, style grain (each cell on its own), cloud (soft blotches) or scratch (long streaks along the drag), and a new seed gives a different pattern with the same settings."
+UiStrings.GradientFill_Dirt,強さ,Strength
+UiStrings.GradientFill_DirtTip,0 = オフ、100 でグラデーションの半分まで揺らします,0 = off; 100 shakes positions by up to half the gradient
+UiStrings.GradientFill_DirtSize,しみの大きさ,Speck size
+UiStrings.GradientFill_DirtSizeTip,しみ 1 つの大きさ,Size of one speck
+UiStrings.GradientFill_DirtStyle,模様,Style
+UiStrings.GradientFill_DirtStyleTip,粒: マスごと · 雲: やわらかなにじみ · ひっかき: ドラッグ方向の長い筋,Grain: each cell on its own · Cloud: soft blotches · Scratch: long streaks along the drag
+UiStrings.GradientFill_DirtGrain,粒,Grain
+UiStrings.GradientFill_DirtCloud,雲,Cloud
+UiStrings.GradientFill_DirtScratch,ひっかき,Scratch
+UiStrings.GradientFill_Seed,シード,Seed
+UiStrings.GradientFill_SeedTip,同じ値なら同じ模様,The same value gives the same pattern
+UiStrings.GradientFill_NewSeedTip,新しい模様(シードをランダムに),New pattern (random seed)
+UiStrings.GradientFill_AreaGroup,塗る場所,Where to paint
+UiStrings.GradientFill_AreaInfo,全体はキャンバス全体(選択範囲があればその中)を、ドラッグ四角は押した所と離した所を角とする四角の中だけを塗ります。透明部分を残すをオンにすると絵がある所だけ塗り、その不透明度を保ちます。下の絵に重ねるをオンにすると置き換えずに半透明の色を重ねます。,Everywhere paints the whole canvas (or the selection); drag box paints only inside the rectangle between where you press and release. Keep transparent areas paints only where there is art and keeps its opacity. Blend over the art layers semi-transparent colors over what is below instead of replacing it.
+UiStrings.GradientFill_Area,範囲,Area
+UiStrings.GradientFill_AreaTip,全体: キャンバス・選択範囲全体 · ドラッグ四角: 押した所と離した所の間の四角だけ,Everywhere: the whole canvas or selection · Drag box: only the rectangle between press and release
+UiStrings.GradientFill_AreaEverywhere,全体,Everywhere
+UiStrings.GradientFill_AreaDragBox,ドラッグ四角だけ,Drag box only
+UiStrings.GradientFill_OpaqueOnly,透明部分を残す,Keep transparent areas
+UiStrings.GradientFill_OpaqueOnlyTip,絵がある所だけ塗り、不透明度を保ちます(アルファロック),Paints only where there is art and keeps its opacity (alpha lock)
+UiStrings.GradientFill_BlendOver,下の絵に重ねる,Blend over the art
+UiStrings.GradientFill_BlendOverTip,置き換えずに半透明の色を重ねます(透明な点で下を消さない),Layers semi-transparent colors over what is below instead of replacing it (transparent stops don't erase)
 UiStrings.Brush_Texture,テクスチャ,Texture
 UiStrings.Brush_TextureNoise,ランダムな点(スプレー),Random dots (spray)
 UiStrings.Brush_TextureNone,なし(べた塗り),None (solid)

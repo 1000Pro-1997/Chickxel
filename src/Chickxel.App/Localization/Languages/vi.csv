@@ -643,6 +643,55 @@ UiStrings.Brush_TaperOpacity,Làm mờ cả độ mờ đục,Fade opacity too
 UiStrings.Brush_TaperOpacityTip,Chỗ nét thon lại thì độ mờ đục cũng giảm,"Where the stroke tapers, its opacity fades too"
 UiStrings.Brush_Taper,Thon đầu và cuối nét,Taper start and end
 UiStrings.Brush_TaperTip,"Bật: đầu và cuối mỗi nét thon lại theo độ dài đã đặt, bất kể lực nhấn. Tắt: độ dày chỉ đổi theo lực nhấn và tốc độ.","On: the start and end of each stroke thin out over the set lengths, whatever the pressure. Off: width changes only with pressure and speed (lift while pressing hard and the end stays thick)."
+UiStrings.GradientFill_ShapeGroup,Hình dạng,Shape
+UiStrings.GradientFill_ShapeInfo,"Chọn cách màu đổi theo hướng kéo. Phản chiếu, tròn, thoi, vuông và góc lấy chỗ nhấn làm tâm, độ dài kéo là bán kính. Lặp lại chạy dải màu nhiều lần; lặp gương đi rồi về.","Choose how color changes along your drag. Reflected, radial, diamond, square and angle are centered where you press, and the drag length is the radius. Repeat runs the gradient several times within that length; mirror repeat goes back and forth so the seams join."
+UiStrings.GradientFill_Shape,Hình,Shape
+UiStrings.GradientFill_ShapeTip,Cách đo vị trí theo hướng kéo,How position is measured along the drag
+UiStrings.GradientFill_ShapeLinear,Tuyến tính,Linear
+UiStrings.GradientFill_ShapeReflected,Phản chiếu,Reflected
+UiStrings.GradientFill_ShapeRadial,Tròn,Radial
+UiStrings.GradientFill_ShapeDiamond,Thoi,Diamond
+UiStrings.GradientFill_ShapeSquare,Vuông,Square
+UiStrings.GradientFill_ShapeAngle,Góc,Angle
+UiStrings.GradientFill_Repeat,Lặp lại,Repeat
+UiStrings.GradientFill_RepeatTip,Dải màu lặp bao nhiêu lần trong độ dài kéo (1 = một lần),How many times the gradient runs within the drag length (1 = once)
+UiStrings.GradientFill_Times,lần,×
+UiStrings.GradientFill_Mirror,Lặp gương,Mirror repeat
+UiStrings.GradientFill_MirrorTip,Đi rồi về khi lặp để không có đường nối,"Goes back and forth when repeating, so the seams join"
+UiStrings.GradientFill_Reverse,Đảo màu,Reverse colors
+UiStrings.GradientFill_ReverseTip,Tô từ màu cuối về màu đầu,Paints from the last color to the first
+UiStrings.GradientFill_Reset,Tắt mọi hiệu ứng,Turn all effects off
+UiStrings.GradientFill_ResetTip,"Về mặc định: tuyến tính, một lần, không dải và bẩn, toàn bộ","Back to the defaults: linear, once, no bands or dirt, everywhere"
+UiStrings.GradientFill_BandsGroup,Dải và khối,Bands and blocks
+UiStrings.GradientFill_BandsInfo,"Khi đặt số dải, dải màu được cắt thành bấy nhiêu bậc rõ, mỗi bậc một màu. Khối lớn hơn tô một màu cho mỗi khối vuông, như khảm điểm ảnh to.","With a band count, the gradient is cut into that many hard steps, one color each (colors between stops included). A larger block size paints one color per square block, like a chunky pixel mosaic."
+UiStrings.GradientFill_Bands,Số dải,Bands
+UiStrings.GradientFill_BandsTip,0 = tắt; từ 2 trở lên cắt thành bậc rõ,0 = off; 2 or more cuts the gradient into that many hard steps
+UiStrings.GradientFill_Block,Cỡ khối,Block size
+UiStrings.GradientFill_BlockTip,Mỗi khối vuông cỡ này một màu (1 = từng điểm ảnh),One color per square block of this size (1 = per pixel)
+UiStrings.GradientFill_DirtGroup,Bẩn,Dirty
+UiStrings.GradientFill_DirtInfo,"Dải màu bẩn: ranh giới giữa các màu bị lay bằng mẫu nhiễu, trông thô và cũ. Cường độ = bao nhiêu, cỡ = cỡ một vết, kiểu hạt, mây hoặc vết xước (vệt dài theo hướng kéo); hạt giống mới cho mẫu khác.","Dirty gradient: the boundaries between colors are shaken by a noise pattern for a rough, worn look. Strength sets how much, size the size of one speck, style grain (each cell on its own), cloud (soft blotches) or scratch (long streaks along the drag), and a new seed gives a different pattern with the same settings."
+UiStrings.GradientFill_Dirt,Cường độ,Strength
+UiStrings.GradientFill_DirtTip,0 = tắt; 100 lay tới nửa dải màu,0 = off; 100 shakes positions by up to half the gradient
+UiStrings.GradientFill_DirtSize,Cỡ vết,Speck size
+UiStrings.GradientFill_DirtSizeTip,Cỡ một vết,Size of one speck
+UiStrings.GradientFill_DirtStyle,Kiểu,Style
+UiStrings.GradientFill_DirtStyleTip,Hạt: từng ô riêng · Mây: vết mềm · Xước: vệt dài theo hướng kéo,Grain: each cell on its own · Cloud: soft blotches · Scratch: long streaks along the drag
+UiStrings.GradientFill_DirtGrain,Hạt,Grain
+UiStrings.GradientFill_DirtCloud,Mây,Cloud
+UiStrings.GradientFill_DirtScratch,Xước,Scratch
+UiStrings.GradientFill_Seed,Hạt giống,Seed
+UiStrings.GradientFill_SeedTip,Cùng giá trị cho cùng mẫu,The same value gives the same pattern
+UiStrings.GradientFill_NewSeedTip,Mẫu mới (hạt giống ngẫu nhiên),New pattern (random seed)
+UiStrings.GradientFill_AreaGroup,Nơi tô,Where to paint
+UiStrings.GradientFill_AreaInfo,Toàn bộ tô cả khung vẽ (hoặc vùng chọn); khung kéo chỉ tô trong hình chữ nhật giữa chỗ nhấn và thả. Giữ vùng trong suốt chỉ tô nơi đã có hình và giữ độ mờ đục. Trộn lên trên phủ màu bán trong suốt thay vì thay thế.,Everywhere paints the whole canvas (or the selection); drag box paints only inside the rectangle between where you press and release. Keep transparent areas paints only where there is art and keeps its opacity. Blend over the art layers semi-transparent colors over what is below instead of replacing it.
+UiStrings.GradientFill_Area,Vùng,Area
+UiStrings.GradientFill_AreaTip,Toàn bộ: cả khung vẽ hoặc vùng chọn · Khung kéo: chỉ hình chữ nhật giữa nhấn và thả,Everywhere: the whole canvas or selection · Drag box: only the rectangle between press and release
+UiStrings.GradientFill_AreaEverywhere,Toàn bộ,Everywhere
+UiStrings.GradientFill_AreaDragBox,Chỉ khung kéo,Drag box only
+UiStrings.GradientFill_OpaqueOnly,Giữ vùng trong suốt,Keep transparent areas
+UiStrings.GradientFill_OpaqueOnlyTip,Chỉ tô nơi có hình và giữ độ mờ đục (khóa alpha),Paints only where there is art and keeps its opacity (alpha lock)
+UiStrings.GradientFill_BlendOver,Trộn lên trên hình,Blend over the art
+UiStrings.GradientFill_BlendOverTip,Phủ màu bán trong suốt thay vì thay thế (điểm trong suốt không xóa),Layers semi-transparent colors over what is below instead of replacing it (transparent stops don't erase)
 UiStrings.Brush_Texture,Vân,Texture
 UiStrings.Brush_TextureNoise,Chấm ngẫu nhiên (phun),Random dots (spray)
 UiStrings.Brush_TextureNone,Không (đặc),None (solid)

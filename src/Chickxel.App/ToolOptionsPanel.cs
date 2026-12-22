@@ -598,8 +598,9 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
         BuildTileOptions();
         BuildModelOptions();
         BuildBrushTool();
+        BuildGradientFill();
         Control[] boxes = [_canvasResize.Box, _transform.Box, _tileBox, _tileFloorBox, _modelBox, _shapeBox, _brushPresetBox, _brushTipBox, _brushDynamicsBox, _brushJitterBox,
-            _brushColorBox, _brushBox, _smudgeBox, _stabilizerBox, _pencilGradientBox, _shapePenBox, _curvePenBox, _fillBox, _gradientBox, _pickerBox, _dodgeBox, _eraserBox, _ditherBox, _textBox, _optionsBox, _mirrorBox, _frameRangeBox, _layerRangeBox, _pivotBox, _sliceBox];
+            _brushColorBox, _brushBox, _smudgeBox, _stabilizerBox, _pencilGradientBox, _shapePenBox, _curvePenBox, _fillBox, _gradientBox, _gradientShapeBox, _gradientBandsBox, _gradientDirtBox, _gradientAreaBox, _pickerBox, _dodgeBox, _eraserBox, _ditherBox, _textBox, _optionsBox, _mirrorBox, _frameRangeBox, _layerRangeBox, _pivotBox, _sliceBox];
         foreach (var box in boxes) Ui.Foldable((GroupBox)box);
         var header = Ui.Header(UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_E39101186F);
         _title = (TextBlock)header.Child!;
@@ -754,6 +755,7 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
         _ditherBox.IsVisible = tool == ToolKind.Dither;
         _textBox.IsVisible = tool == ToolKind.Text;
         _gradientBox.IsVisible = tool == ToolKind.Gradient;
+        foreach (var box in GradientFillBoxes) box.IsVisible = tool == ToolKind.Gradient;
         _pencilGradientBox.IsVisible = tool == ToolKind.GradientPencil;
         _shapePenBox.IsVisible = tool == ToolKind.ShapePen;
         _curvePenBox.IsVisible = tool == ToolKind.CurvePen;
@@ -801,7 +803,7 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
                 : layer ? UiStrings.LayerTransform_PanelTitle : UiStrings.S_ToolOptionsPanel_Refresh_DD7EA3035B;
             _transform.RefreshTitle();
             foreach (var box in new Control[] { _shapeBox, _brushBox, _brushPresetBox, _brushTipBox, _brushDynamicsBox, _brushJitterBox, _brushColorBox, _smudgeBox,
-                         _stabilizerBox, _pencilGradientBox, _shapePenBox, _curvePenBox, _fillBox, _gradientBox, _pickerBox, _dodgeBox, _eraserBox, _ditherBox, _textBox, _optionsBox, _mirrorBox, _frameRangeBox, _layerRangeBox, _pivotBox, _sliceBox, _hint })
+                         _stabilizerBox, _pencilGradientBox, _shapePenBox, _curvePenBox, _fillBox, _gradientBox, _gradientShapeBox, _gradientBandsBox, _gradientDirtBox, _gradientAreaBox, _pickerBox, _dodgeBox, _eraserBox, _ditherBox, _textBox, _optionsBox, _mirrorBox, _frameRangeBox, _layerRangeBox, _pivotBox, _sliceBox, _hint })
                 box.IsVisible = false;
         }
 
@@ -856,6 +858,7 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
             RefreshShapePen();
             RefreshCurvePen();
             RefreshBrush();
+            RefreshGradientFill();
             if (!_gradientSyncing)
                 _gradientEditor.Load(_ctx.GradientStops, _ctx.GradientAlphaStops,
                     _ctx.GradientInterpolation, _ctx.GradientDither, colorSpace: _ctx.GradientColorSpace);
@@ -1108,6 +1111,7 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
         if (ShapePenHelpTarget(c) is { } shapePen) return shapePen;
         if (CurvePenHelpTarget(c) is { } curvePen) return curvePen;
         if (BrushHelpTarget(c) is { } brushTool) return brushTool;
+        if (GradientFillHelpTarget(c) is { } gradientFill) return gradientFill;
 
         // 피벗·9-slice
         if (Array.IndexOf(_presetButtons, c) >= 0 || ReferenceEquals(c, _presetButtons[0].Parent)) return At("tools-pivot", "The 5×5 buttons");

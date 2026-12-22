@@ -11220,6 +11220,55 @@ Enter나 다른 도구·레이어·프레임으로 바꾸면 기본색(오른쪽
   <data name="Brush_TaperOpacityTip" xml:space="preserve"><value>가늘어지는 곳은 불투명도도 같이 옅어집니다</value></data>
   <data name="Brush_Taper" xml:space="preserve"><value>시작·끝 가늘게</value></data>
   <data name="Brush_TaperTip" xml:space="preserve"><value>켜면 필압과 상관없이 획의 처음과 끝을 정한 길이만큼 가늘게 합니다. 끄면 굵기는 필압·속도로만 바뀝니다(세게 누른 채 떼면 끝까지 굵음).</value></data>
+  <data name="GradientFill_ShapeGroup" xml:space="preserve"><value>모양</value></data>
+  <data name="GradientFill_ShapeInfo" xml:space="preserve"><value>끈 방향으로 색이 바뀌는 모양을 고릅니다. 반사·원형·마름모·네모·각도는 누른 곳이 가운데이고, 끈 길이가 반지름입니다. 반복은 그 길이 안에서 그라데이션을 여러 번 되풀이하고, 거울 반복은 갔다 오며 이어 붙입니다.</value></data>
+  <data name="GradientFill_Shape" xml:space="preserve"><value>모양</value></data>
+  <data name="GradientFill_ShapeTip" xml:space="preserve"><value>끈 방향으로 위치를 재는 방법</value></data>
+  <data name="GradientFill_ShapeLinear" xml:space="preserve"><value>직선</value></data>
+  <data name="GradientFill_ShapeReflected" xml:space="preserve"><value>반사(양쪽)</value></data>
+  <data name="GradientFill_ShapeRadial" xml:space="preserve"><value>원형</value></data>
+  <data name="GradientFill_ShapeDiamond" xml:space="preserve"><value>마름모</value></data>
+  <data name="GradientFill_ShapeSquare" xml:space="preserve"><value>네모</value></data>
+  <data name="GradientFill_ShapeAngle" xml:space="preserve"><value>각도(한 바퀴)</value></data>
+  <data name="GradientFill_Repeat" xml:space="preserve"><value>반복</value></data>
+  <data name="GradientFill_RepeatTip" xml:space="preserve"><value>끈 길이 안에서 그라데이션을 몇 번 되풀이할지(1 = 한 번)</value></data>
+  <data name="GradientFill_Times" xml:space="preserve"><value>번</value></data>
+  <data name="GradientFill_Mirror" xml:space="preserve"><value>거울 반복</value></data>
+  <data name="GradientFill_MirrorTip" xml:space="preserve"><value>되풀이할 때 갔다 오며 이어 붙입니다(이음매가 끊기지 않음)</value></data>
+  <data name="GradientFill_Reverse" xml:space="preserve"><value>색 차례 거꾸로</value></data>
+  <data name="GradientFill_ReverseTip" xml:space="preserve"><value>끝 색에서 시작해 처음 색으로 칠합니다</value></data>
+  <data name="GradientFill_Reset" xml:space="preserve"><value>효과 모두 끄기</value></data>
+  <data name="GradientFill_ResetTip" xml:space="preserve"><value>모양·띠·칸·더티·칠할 곳을 처음 값(직선, 한 번, 끔, 전체)으로</value></data>
+  <data name="GradientFill_BandsGroup" xml:space="preserve"><value>띠·칸</value></data>
+  <data name="GradientFill_BandsInfo" xml:space="preserve"><value>띠 수를 정하면 그라데이션을 그만큼의 칸으로 딱딱 끊어 칸마다 한 색으로 칠합니다(정지점 사이 색도 씀). 칸 크기를 키우면 그 크기의 네모 블록마다 한 색이라 큰 픽셀 모자이크처럼 보입니다.</value></data>
+  <data name="GradientFill_Bands" xml:space="preserve"><value>띠 수</value></data>
+  <data name="GradientFill_BandsTip" xml:space="preserve"><value>0 = 끔, 2 이상이면 그만큼의 칸으로 딱딱 끊습니다</value></data>
+  <data name="GradientFill_Block" xml:space="preserve"><value>칸 크기</value></data>
+  <data name="GradientFill_BlockTip" xml:space="preserve"><value>이만한 네모 블록마다 한 색(1 = 픽셀마다)</value></data>
+  <data name="GradientFill_DirtGroup" xml:space="preserve"><value>더티</value></data>
+  <data name="GradientFill_DirtInfo" xml:space="preserve"><value>더티 그라데이션: 색이 바뀌는 경계를 얼룩 무늬로 흔들어 거칠고 낡은 느낌을 냅니다. 세기는 흔드는 정도, 크기는 얼룩 하나의 크기, 무늬는 알갱이(칸마다 따로)·구름(부드럽게 번짐)·긁힘(끈 방향으로 긴 줄), 씨앗을 바꾸면 같은 설정으로 다른 무늬가 나옵니다.</value></data>
+  <data name="GradientFill_Dirt" xml:space="preserve"><value>세기</value></data>
+  <data name="GradientFill_DirtTip" xml:space="preserve"><value>0 = 끔, 100 = 그라데이션 길이의 절반까지 흔듦</value></data>
+  <data name="GradientFill_DirtSize" xml:space="preserve"><value>얼룩 크기</value></data>
+  <data name="GradientFill_DirtSizeTip" xml:space="preserve"><value>얼룩 하나의 크기</value></data>
+  <data name="GradientFill_DirtStyle" xml:space="preserve"><value>무늬</value></data>
+  <data name="GradientFill_DirtStyleTip" xml:space="preserve"><value>알갱이: 칸마다 따로 · 구름: 부드럽게 번짐 · 긁힘: 끈 방향으로 긴 줄</value></data>
+  <data name="GradientFill_DirtGrain" xml:space="preserve"><value>알갱이</value></data>
+  <data name="GradientFill_DirtCloud" xml:space="preserve"><value>구름</value></data>
+  <data name="GradientFill_DirtScratch" xml:space="preserve"><value>긁힘</value></data>
+  <data name="GradientFill_Seed" xml:space="preserve"><value>씨앗</value></data>
+  <data name="GradientFill_SeedTip" xml:space="preserve"><value>같은 값이면 같은 무늬</value></data>
+  <data name="GradientFill_NewSeedTip" xml:space="preserve"><value>새 무늬(씨앗을 무작위로)</value></data>
+  <data name="GradientFill_AreaGroup" xml:space="preserve"><value>칠할 곳</value></data>
+  <data name="GradientFill_AreaInfo" xml:space="preserve"><value>전체는 캔버스(선택 영역이 있으면 그 안) 전체를 칠하고, 끈 사각형은 누른 곳과 놓은 곳을 모서리로 한 사각형 안만 칠합니다. 투명한 곳은 두기를 켜면 그림이 있는 칸에만 칠하고 그 불투명도를 지킵니다. 아래 그림 위에 섞기를 켜면 바꿔 넣지 않고 반투명 색을 아래 그림 위에 겹칩니다.</value></data>
+  <data name="GradientFill_Area" xml:space="preserve"><value>범위</value></data>
+  <data name="GradientFill_AreaTip" xml:space="preserve"><value>전체: 캔버스·선택 영역 전체 · 끈 사각형: 누른 곳과 놓은 곳 사이 사각형만</value></data>
+  <data name="GradientFill_AreaEverywhere" xml:space="preserve"><value>전체</value></data>
+  <data name="GradientFill_AreaDragBox" xml:space="preserve"><value>끈 사각형만</value></data>
+  <data name="GradientFill_OpaqueOnly" xml:space="preserve"><value>투명한 곳은 두기</value></data>
+  <data name="GradientFill_OpaqueOnlyTip" xml:space="preserve"><value>그림이 있는 칸에만 칠하고 그 불투명도를 지킵니다(알파 잠금)</value></data>
+  <data name="GradientFill_BlendOver" xml:space="preserve"><value>아래 그림 위에 섞기</value></data>
+  <data name="GradientFill_BlendOverTip" xml:space="preserve"><value>바꿔 넣지 않고 반투명 색을 아래 그림 위에 겹칩니다(투명 정지점이 아래를 지우지 않음)</value></data>
   <data name="Brush_PressureSize" xml:space="preserve"><value>필압 → 크기</value></data>
   <data name="Brush_PressureSizeTip" xml:space="preserve"><value>펜 필압이 크기에 주는 영향(%, 100 = 살짝 누르면 아주 가늘게)</value></data>
   <data name="Brush_PressureOpacity" xml:space="preserve"><value>필압 → 불투명도</value></data>

@@ -18,6 +18,11 @@ When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This 
 - When the AI is done, a card asks **Did you like the asset?** with **Like** and **Close**; Like likes it on the website (sign-in needed).
 - The AI can now paint with your brushes too (the same engine as the Brush tool).
 
+### Gradient tool shapes, bands, blocks and dirty gradients
+- The Gradient tool has new boxes: **Shape** (linear, reflected, radial, diamond, square, angle; repeat, mirror repeat, reverse colors), **Bands and blocks** (cut into hard color steps; one color per square block), **Dirty** (strength, speck size, grain / cloud / scratch style, seed with a new-pattern button) and **Where to paint**.
+- **Where to paint** can limit the fill to the rectangle you drag, keep transparent areas (paint only over existing art and keep its opacity) and blend over the art instead of replacing it.
+- **Turn all effects off** goes back to a plain linear gradient.
+
 ## v1.14.170 (2026-12-22)
 
 ### Brush tool with custom brushes

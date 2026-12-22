@@ -643,6 +643,55 @@ UiStrings.Brush_TaperOpacity,Pudarkan opasitas juga,Fade opacity too
 UiStrings.Brush_TaperOpacityTip,"Di bagian yang menipis, opasitas ikut memudar","Where the stroke tapers, its opacity fades too"
 UiStrings.Brush_Taper,Runcingkan awal dan akhir,Taper start and end
 UiStrings.Brush_TaperTip,"Aktif: awal dan akhir setiap goresan menipis sepanjang panjang yang diatur, apa pun tekanannya. Nonaktif: tebal hanya berubah menurut tekanan dan kecepatan.","On: the start and end of each stroke thin out over the set lengths, whatever the pressure. Off: width changes only with pressure and speed (lift while pressing hard and the end stays thick)."
+UiStrings.GradientFill_ShapeGroup,Bentuk,Shape
+UiStrings.GradientFill_ShapeInfo,"Pilih cara warna berubah sepanjang seretan. Pantul, radial, belah ketupat, persegi, dan sudut berpusat di titik tekan; panjang seretan adalah jari-jari. Ulangi menjalankan gradasi beberapa kali; cermin bolak-balik.","Choose how color changes along your drag. Reflected, radial, diamond, square and angle are centered where you press, and the drag length is the radius. Repeat runs the gradient several times within that length; mirror repeat goes back and forth so the seams join."
+UiStrings.GradientFill_Shape,Bentuk,Shape
+UiStrings.GradientFill_ShapeTip,Cara mengukur posisi sepanjang seretan,How position is measured along the drag
+UiStrings.GradientFill_ShapeLinear,Linear,Linear
+UiStrings.GradientFill_ShapeReflected,Pantul,Reflected
+UiStrings.GradientFill_ShapeRadial,Radial,Radial
+UiStrings.GradientFill_ShapeDiamond,Belah ketupat,Diamond
+UiStrings.GradientFill_ShapeSquare,Persegi,Square
+UiStrings.GradientFill_ShapeAngle,Sudut,Angle
+UiStrings.GradientFill_Repeat,Ulangi,Repeat
+UiStrings.GradientFill_RepeatTip,Berapa kali gradasi berulang dalam panjang seretan (1 = sekali),How many times the gradient runs within the drag length (1 = once)
+UiStrings.GradientFill_Times,×,×
+UiStrings.GradientFill_Mirror,Ulangi cermin,Mirror repeat
+UiStrings.GradientFill_MirrorTip,Bolak-balik saat mengulang agar sambungan menyatu,"Goes back and forth when repeating, so the seams join"
+UiStrings.GradientFill_Reverse,Balik warna,Reverse colors
+UiStrings.GradientFill_ReverseTip,Mewarnai dari warna terakhir ke pertama,Paints from the last color to the first
+UiStrings.GradientFill_Reset,Matikan semua efek,Turn all effects off
+UiStrings.GradientFill_ResetTip,"Kembali ke bawaan: linear, sekali, tanpa pita atau kotor, di mana saja","Back to the defaults: linear, once, no bands or dirt, everywhere"
+UiStrings.GradientFill_BandsGroup,Pita dan blok,Bands and blocks
+UiStrings.GradientFill_BandsInfo,"Dengan jumlah pita, gradasi dipotong menjadi sejumlah anak tangga tegas berwarna satu. Ukuran blok lebih besar mewarnai satu warna per blok persegi, seperti mosaik piksel.","With a band count, the gradient is cut into that many hard steps, one color each (colors between stops included). A larger block size paints one color per square block, like a chunky pixel mosaic."
+UiStrings.GradientFill_Bands,Pita,Bands
+UiStrings.GradientFill_BandsTip,0 = mati; 2 atau lebih memotong jadi anak tangga tegas,0 = off; 2 or more cuts the gradient into that many hard steps
+UiStrings.GradientFill_Block,Ukuran blok,Block size
+UiStrings.GradientFill_BlockTip,Satu warna per blok persegi seukuran ini (1 = per piksel),One color per square block of this size (1 = per pixel)
+UiStrings.GradientFill_DirtGroup,Kotor,Dirty
+UiStrings.GradientFill_DirtInfo,"Gradasi kotor: batas antarwarna diguncang pola derau agar terlihat kasar dan usang. Kekuatan = seberapa banyak, ukuran = ukuran satu bintik, gaya butir, awan, atau goresan (garis panjang searah seretan); seed baru memberi pola lain.","Dirty gradient: the boundaries between colors are shaken by a noise pattern for a rough, worn look. Strength sets how much, size the size of one speck, style grain (each cell on its own), cloud (soft blotches) or scratch (long streaks along the drag), and a new seed gives a different pattern with the same settings."
+UiStrings.GradientFill_Dirt,Kekuatan,Strength
+UiStrings.GradientFill_DirtTip,0 = mati; 100 menggeser hingga separuh gradasi,0 = off; 100 shakes positions by up to half the gradient
+UiStrings.GradientFill_DirtSize,Ukuran bintik,Speck size
+UiStrings.GradientFill_DirtSizeTip,Ukuran satu bintik,Size of one speck
+UiStrings.GradientFill_DirtStyle,Gaya,Style
+UiStrings.GradientFill_DirtStyleTip,Butir: tiap sel sendiri · Awan: bercak lembut · Goresan: garis panjang searah seretan,Grain: each cell on its own · Cloud: soft blotches · Scratch: long streaks along the drag
+UiStrings.GradientFill_DirtGrain,Butir,Grain
+UiStrings.GradientFill_DirtCloud,Awan,Cloud
+UiStrings.GradientFill_DirtScratch,Goresan,Scratch
+UiStrings.GradientFill_Seed,Seed,Seed
+UiStrings.GradientFill_SeedTip,Nilai sama memberi pola sama,The same value gives the same pattern
+UiStrings.GradientFill_NewSeedTip,Pola baru (seed acak),New pattern (random seed)
+UiStrings.GradientFill_AreaGroup,Tempat mewarnai,Where to paint
+UiStrings.GradientFill_AreaInfo,Di mana saja mewarnai seluruh kanvas (atau seleksi); kotak seretan hanya di dalam persegi antara tekan dan lepas. Biarkan area transparan hanya mewarnai yang sudah ada gambar dan menjaga opasitasnya. Campur di atas menumpuk warna semitransparan alih-alih mengganti.,Everywhere paints the whole canvas (or the selection); drag box paints only inside the rectangle between where you press and release. Keep transparent areas paints only where there is art and keeps its opacity. Blend over the art layers semi-transparent colors over what is below instead of replacing it.
+UiStrings.GradientFill_Area,Area,Area
+UiStrings.GradientFill_AreaTip,Di mana saja: seluruh kanvas atau seleksi · Kotak seretan: hanya persegi antara tekan dan lepas,Everywhere: the whole canvas or selection · Drag box: only the rectangle between press and release
+UiStrings.GradientFill_AreaEverywhere,Di mana saja,Everywhere
+UiStrings.GradientFill_AreaDragBox,Hanya kotak seretan,Drag box only
+UiStrings.GradientFill_OpaqueOnly,Biarkan area transparan,Keep transparent areas
+UiStrings.GradientFill_OpaqueOnlyTip,Mewarnai hanya yang ada gambar dan menjaga opasitas (kunci alfa),Paints only where there is art and keeps its opacity (alpha lock)
+UiStrings.GradientFill_BlendOver,Campur di atas gambar,Blend over the art
+UiStrings.GradientFill_BlendOverTip,Menumpuk warna semitransparan alih-alih mengganti (titik transparan tidak menghapus),Layers semi-transparent colors over what is below instead of replacing it (transparent stops don't erase)
 UiStrings.Brush_Texture,Tekstur,Texture
 UiStrings.Brush_TextureNoise,Titik acak (semprot),Random dots (spray)
 UiStrings.Brush_TextureNone,Tidak ada (penuh),None (solid)

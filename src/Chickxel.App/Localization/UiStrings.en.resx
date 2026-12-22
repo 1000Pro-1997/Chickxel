@@ -5916,6 +5916,55 @@ A canvas you leave empty (auto), or an empty row, follows another side face draw
   <data name="Brush_TaperOpacityTip" xml:space="preserve"><value>Where the stroke tapers, its opacity fades too</value></data>
   <data name="Brush_Taper" xml:space="preserve"><value>Taper start and end</value></data>
   <data name="Brush_TaperTip" xml:space="preserve"><value>On: the start and end of each stroke thin out over the set lengths, whatever the pressure. Off: width changes only with pressure and speed (lift while pressing hard and the end stays thick).</value></data>
+  <data name="GradientFill_ShapeGroup" xml:space="preserve"><value>Shape</value></data>
+  <data name="GradientFill_ShapeInfo" xml:space="preserve"><value>Choose how color changes along your drag. Reflected, radial, diamond, square and angle are centered where you press, and the drag length is the radius. Repeat runs the gradient several times within that length; mirror repeat goes back and forth so the seams join.</value></data>
+  <data name="GradientFill_Shape" xml:space="preserve"><value>Shape</value></data>
+  <data name="GradientFill_ShapeTip" xml:space="preserve"><value>How position is measured along the drag</value></data>
+  <data name="GradientFill_ShapeLinear" xml:space="preserve"><value>Linear</value></data>
+  <data name="GradientFill_ShapeReflected" xml:space="preserve"><value>Reflected</value></data>
+  <data name="GradientFill_ShapeRadial" xml:space="preserve"><value>Radial</value></data>
+  <data name="GradientFill_ShapeDiamond" xml:space="preserve"><value>Diamond</value></data>
+  <data name="GradientFill_ShapeSquare" xml:space="preserve"><value>Square</value></data>
+  <data name="GradientFill_ShapeAngle" xml:space="preserve"><value>Angle</value></data>
+  <data name="GradientFill_Repeat" xml:space="preserve"><value>Repeat</value></data>
+  <data name="GradientFill_RepeatTip" xml:space="preserve"><value>How many times the gradient runs within the drag length (1 = once)</value></data>
+  <data name="GradientFill_Times" xml:space="preserve"><value>×</value></data>
+  <data name="GradientFill_Mirror" xml:space="preserve"><value>Mirror repeat</value></data>
+  <data name="GradientFill_MirrorTip" xml:space="preserve"><value>Goes back and forth when repeating, so the seams join</value></data>
+  <data name="GradientFill_Reverse" xml:space="preserve"><value>Reverse colors</value></data>
+  <data name="GradientFill_ReverseTip" xml:space="preserve"><value>Paints from the last color to the first</value></data>
+  <data name="GradientFill_Reset" xml:space="preserve"><value>Turn all effects off</value></data>
+  <data name="GradientFill_ResetTip" xml:space="preserve"><value>Back to the defaults: linear, once, no bands or dirt, everywhere</value></data>
+  <data name="GradientFill_BandsGroup" xml:space="preserve"><value>Bands and blocks</value></data>
+  <data name="GradientFill_BandsInfo" xml:space="preserve"><value>With a band count, the gradient is cut into that many hard steps, one color each (colors between stops included). A larger block size paints one color per square block, like a chunky pixel mosaic.</value></data>
+  <data name="GradientFill_Bands" xml:space="preserve"><value>Bands</value></data>
+  <data name="GradientFill_BandsTip" xml:space="preserve"><value>0 = off; 2 or more cuts the gradient into that many hard steps</value></data>
+  <data name="GradientFill_Block" xml:space="preserve"><value>Block size</value></data>
+  <data name="GradientFill_BlockTip" xml:space="preserve"><value>One color per square block of this size (1 = per pixel)</value></data>
+  <data name="GradientFill_DirtGroup" xml:space="preserve"><value>Dirty</value></data>
+  <data name="GradientFill_DirtInfo" xml:space="preserve"><value>Dirty gradient: the boundaries between colors are shaken by a noise pattern for a rough, worn look. Strength sets how much, size the size of one speck, style grain (each cell on its own), cloud (soft blotches) or scratch (long streaks along the drag), and a new seed gives a different pattern with the same settings.</value></data>
+  <data name="GradientFill_Dirt" xml:space="preserve"><value>Strength</value></data>
+  <data name="GradientFill_DirtTip" xml:space="preserve"><value>0 = off; 100 shakes positions by up to half the gradient</value></data>
+  <data name="GradientFill_DirtSize" xml:space="preserve"><value>Speck size</value></data>
+  <data name="GradientFill_DirtSizeTip" xml:space="preserve"><value>Size of one speck</value></data>
+  <data name="GradientFill_DirtStyle" xml:space="preserve"><value>Style</value></data>
+  <data name="GradientFill_DirtStyleTip" xml:space="preserve"><value>Grain: each cell on its own · Cloud: soft blotches · Scratch: long streaks along the drag</value></data>
+  <data name="GradientFill_DirtGrain" xml:space="preserve"><value>Grain</value></data>
+  <data name="GradientFill_DirtCloud" xml:space="preserve"><value>Cloud</value></data>
+  <data name="GradientFill_DirtScratch" xml:space="preserve"><value>Scratch</value></data>
+  <data name="GradientFill_Seed" xml:space="preserve"><value>Seed</value></data>
+  <data name="GradientFill_SeedTip" xml:space="preserve"><value>The same value gives the same pattern</value></data>
+  <data name="GradientFill_NewSeedTip" xml:space="preserve"><value>New pattern (random seed)</value></data>
+  <data name="GradientFill_AreaGroup" xml:space="preserve"><value>Where to paint</value></data>
+  <data name="GradientFill_AreaInfo" xml:space="preserve"><value>Everywhere paints the whole canvas (or the selection); drag box paints only inside the rectangle between where you press and release. Keep transparent areas paints only where there is art and keeps its opacity. Blend over the art layers semi-transparent colors over what is below instead of replacing it.</value></data>
+  <data name="GradientFill_Area" xml:space="preserve"><value>Area</value></data>
+  <data name="GradientFill_AreaTip" xml:space="preserve"><value>Everywhere: the whole canvas or selection · Drag box: only the rectangle between press and release</value></data>
+  <data name="GradientFill_AreaEverywhere" xml:space="preserve"><value>Everywhere</value></data>
+  <data name="GradientFill_AreaDragBox" xml:space="preserve"><value>Drag box only</value></data>
+  <data name="GradientFill_OpaqueOnly" xml:space="preserve"><value>Keep transparent areas</value></data>
+  <data name="GradientFill_OpaqueOnlyTip" xml:space="preserve"><value>Paints only where there is art and keeps its opacity (alpha lock)</value></data>
+  <data name="GradientFill_BlendOver" xml:space="preserve"><value>Blend over the art</value></data>
+  <data name="GradientFill_BlendOverTip" xml:space="preserve"><value>Layers semi-transparent colors over what is below instead of replacing it (transparent stops don't erase)</value></data>
   <data name="Brush_PressureSize" xml:space="preserve"><value>Pressure → size</value></data>
   <data name="Brush_PressureSizeTip" xml:space="preserve"><value>How much pen pressure affects size (%; 100 = a light touch is very thin)</value></data>
   <data name="Brush_PressureOpacity" xml:space="preserve"><value>Pressure → opacity</value></data>

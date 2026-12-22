@@ -3302,7 +3302,8 @@ public sealed partial class PixelCanvas : Control
         _gradientEnd = end;
         var img = _ctx.EditImage!;
         img.CopyFrom(_strokeBase!);
-        Gradient.Apply(img, _startPx, end, _ctx.GradientStops, _ctx.GradientInterpolation, _ctx.GradientDither, _ctx.Selection.Clip, _ctx.GradientAlphaStops, _ctx.GradientColorSpace);
+        GradientFill.Apply(img, _startPx, end, _ctx.GradientStops, _ctx.GradientInterpolation, _ctx.GradientDither, _ctx.Selection.Clip, _ctx.GradientAlphaStops,
+            _ctx.GradientColorSpace, _ctx.GradientFill);
         _ctx.NotifyPixels();
         InvalidateVisual();
     }
@@ -3361,6 +3362,13 @@ public sealed partial class PixelCanvas : Control
     {
         var a = ImageToScreen(_startPx.X + 0.5, _startPx.Y + 0.5);
         var b = ImageToScreen(_gradientEnd.X + 0.5, _gradientEnd.Y + 0.5);
+        if (_ctx.GradientFill.Area == GradientArea.DragBox)
+        {
+            // 칠할 곳 = 끈 사각형: 그 테두리를 점선으로.
+            var box = new Rect(ImageToScreen(Math.Min(_startPx.X, _gradientEnd.X), Math.Min(_startPx.Y, _gradientEnd.Y)),
+                ImageToScreen(Math.Max(_startPx.X, _gradientEnd.X) + 1, Math.Max(_startPx.Y, _gradientEnd.Y) + 1));
+            g.DrawRectangle(null, BoxPreviewPen, box);
+        }
         g.DrawLine(CursorOutlineBackPen, a, b);
         g.DrawLine(CursorOutlineFrontPen, a, b);
         const double r = 3.5;
