@@ -2,6 +2,11 @@
 
 Bu dosya, CHANGELOG.md dosyasının (İngilizce asıl metin) aynı sürüm başlıklarını kullanan çevirisidir.
 
+## v1.14.172 (2026-12-22)
+
+### Diğer düzeltmeler ve iyileştirmeler
+- Küçük hatalar düzeltildi.
+
 ## v1.14.171 (2026-12-22)
 
 ### Başı ve sonu inceltme kapatılabilir

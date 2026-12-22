@@ -2,6 +2,11 @@
 
 This is a translation of CHANGELOG.md (English original) with the same version headings.
 
+## v1.14.172 (2026-12-22)
+
+### 其他修复与改进
+- 修复了一些小问题。
+
 ## v1.14.171 (2026-12-22)
 
 ### 可以关闭首尾渐细

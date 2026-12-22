@@ -2,6 +2,11 @@
 
 Ceci est une traduction de CHANGELOG.md (original en anglais) avec les mêmes titres de version.
 
+## v1.14.172 (2026-12-22)
+
+### Autres corrections et améliorations
+- Correction de bugs mineurs.
+
 ## v1.14.171 (2026-12-22)
 
 ### L'effilage du début et de la fin peut être désactivé

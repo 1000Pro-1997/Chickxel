@@ -2,6 +2,11 @@
 
 File ini adalah terjemahan dari CHANGELOG.md (teks asli berbahasa Inggris) yang menggunakan judul versi yang sama.
 
+## v1.14.172 (2026-12-22)
+
+### Perbaikan dan peningkatan lainnya
+- Memperbaiki bug kecil.
+
 ## v1.14.171 (2026-12-22)
 
 ### Runcingkan awal dan akhir bisa dimatikan

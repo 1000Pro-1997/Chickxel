@@ -2,12 +2,10 @@
 
 When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This English file is the original; write the same section in Korean in `CHANGELOG.ko.md` with the same heading (`## vX.Y.Z (date)`). Optional `CHANGELOG.<language>.md` files use the same headings. Inside a section, give each change a one-line summary subheading (`### Subheading`) followed directly by two to five short bullet points (`- Sentence`). The release notes and the app's update window read these version sections, preferring the selected UI language and falling back to English.
 
-## 미배포
+## v1.14.172 (2026-12-22)
 
-### Anonymous usage statistics
-- Every few minutes the app sends chickxel.com a random install ID, the app version, OS type, UI language and the time the app was actually used, to show how many people use Chickxel and how much.
-- When you are signed in, the install is linked to your account. No drawings, file names or document contents are sent.
-- Turn it off with **Send anonymous usage statistics** in **Preferences › General › Usage statistics**.
+### Other fixes and improvements
+- Fixed minor bugs.
 
 ## v1.14.171 (2026-12-22)
 
