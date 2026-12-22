@@ -755,6 +755,8 @@ UiStrings.Assets_EditOwnSetOnCanvasTip,แก้ไขชุดนี้โด�
 UiStrings.Assets_EffectCount,{0} เอฟเฟกต์,{0} effects
 UiStrings.Assets_EmptyInstalled,ไม่มีแอสเซทให้แสดง,No assets to show.
 UiStrings.Assets_ExportEmpty,ไม่มีแอสเซทในรายการให้ส่งออก,There are no assets in the list to export.
+UiStrings.Assets_ExportReceivedAsIs,ส่งออกแอสเซทที่ได้รับมาโดยไม่แก้ไขไม่ได้ ให้คนอื่นไปรับจากเว็บไซต์ เมื่อแก้ไขแล้วจึงส่งออกเป็นของคุณได้,"Assets you received can't be exported as they are. Point others to the website to get them; once you change one, you can export it as yours."
+UiStrings.Assets_ExportSkippedReceived,จะข้ามแอสเซทที่ได้รับมาโดยไม่แก้ไข {count} รายการ (คนอื่นสร้างและยังไม่ได้แก้ไข),{count} asset(s) received as they are will be left out (made by someone else and not changed).
 UiStrings.Assets_ExportNamePrompt,ชื่อแพ็กเกจ,Package name
 UiStrings.Assets_ExportSetFile,ไฟล์ชุด (.chickxel-shapes)…,Set file (.chickxel-shapes)…
 UiStrings.Assets_ExportSetMenu,ส่งออก,Export

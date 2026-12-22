@@ -755,6 +755,8 @@ UiStrings.Assets_EditOwnSetOnCanvasTip,"Chỉnh sửa trực tiếp bộ này d�
 UiStrings.Assets_EffectCount,{0} hiệu ứng,{0} effects
 UiStrings.Assets_EmptyInstalled,Không có tài nguyên nào để hiển thị.,No assets to show.
 UiStrings.Assets_ExportEmpty,Không có tài nguyên nào trong danh sách để xuất.,There are no assets in the list to export.
+UiStrings.Assets_ExportReceivedAsIs,"Không thể xuất nguyên trạng tài nguyên đã nhận. Hãy để người khác tải từ trang web; sau khi sửa, bạn có thể xuất như của mình.","Assets you received can't be exported as they are. Point others to the website to get them; once you change one, you can export it as yours."
+UiStrings.Assets_ExportSkippedReceived,Sẽ bỏ qua {count} tài nguyên đã nhận nguyên trạng (do người khác tạo và chưa sửa).,{count} asset(s) received as they are will be left out (made by someone else and not changed).
 UiStrings.Assets_ExportNamePrompt,Tên gói,Package name
 UiStrings.Assets_ExportSetFile,Tệp bộ (.chickxel-shapes)…,Set file (.chickxel-shapes)…
 UiStrings.Assets_ExportSetMenu,Xuất,Export

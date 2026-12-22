@@ -771,6 +771,8 @@ UiStrings.Assets_EditOwnSetOnCanvasTip,"Bu seti geçici bir belge sekmesinde yer
 UiStrings.Assets_EffectCount,{0} efekt,{0} effects
 UiStrings.Assets_EmptyInstalled,Gösterilecek varlık yok.,No assets to show.
 UiStrings.Assets_ExportEmpty,Listede dışa aktarılacak varlık yok.,There are no assets in the list to export.
+UiStrings.Assets_ExportReceivedAsIs,Alınan varlıklar olduğu gibi dışa aktarılamaz. Başkalarını web sitesine yönlendirin; değiştirdiğiniz varlığı kendinizinki olarak dışa aktarabilirsiniz.,"Assets you received can't be exported as they are. Point others to the website to get them; once you change one, you can export it as yours."
+UiStrings.Assets_ExportSkippedReceived,Olduğu gibi alınan {count} varlık dışarıda bırakılacak (başkası yaptı ve değiştirilmedi).,{count} asset(s) received as they are will be left out (made by someone else and not changed).
 UiStrings.Assets_ExportNamePrompt,Paket adı,Package name
 UiStrings.Assets_ExportSetFile,Set dosyası (.chickxel-shapes)…,Set file (.chickxel-shapes)…
 UiStrings.Assets_ExportSetMenu,Dışa aktar,Export

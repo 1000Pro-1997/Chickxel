@@ -794,6 +794,8 @@ UiStrings.Assets_EditOwnSetOnCanvasTip,"Bearbeitet dieses Set direkt als tempor�
 UiStrings.Assets_EffectCount,Effekte: {0},{0} effects
 UiStrings.Assets_EmptyInstalled,Keine Assets vorhanden.,No assets to show.
 UiStrings.Assets_ExportEmpty,Die Liste enthält keine Assets zum Exportieren.,There are no assets in the list to export.
+UiStrings.Assets_ExportReceivedAsIs,Erhaltene Assets lassen sich unverändert nicht exportieren. Verweisen Sie andere auf die Website; nach einer Änderung können Sie es als Ihres exportieren.,"Assets you received can't be exported as they are. Point others to the website to get them; once you change one, you can export it as yours."
+UiStrings.Assets_ExportSkippedReceived,{count} unverändert erhaltene Asset(s) werden ausgelassen (von anderen erstellt und nicht geändert).,{count} asset(s) received as they are will be left out (made by someone else and not changed).
 UiStrings.Assets_ExportNamePrompt,Paketname,Package name
 UiStrings.Assets_ExportSetFile,Set-Datei (.chickxel-shapes)…,Set file (.chickxel-shapes)…
 UiStrings.Assets_ExportSetMenu,Exportieren,Export

@@ -72,9 +72,18 @@ internal static class ShapeSetActions
         return copy;
     }
 
+    /// <summary>내 세트가 받은 세트를 복사만 하고 고치지 않은 것인지(이름 빼고 같음 — 내보낼 수 없음).</summary>
+    public static bool IsReceivedCopy(StampSet set)
+        => AppAssets.Catalog.IsCopyOfReceived(AssetKinds.ShapeSet, new ShapeSetAsset("", set), AppAssets.MyHandle);
+
     /// <summary>세트를 세트 파일 하나(<see cref="StampLibrary.SetFileExtension"/>)로 내보낸다(처음 파일 이름 = 보이는 이름). 저장한 경로, 취소·실패면 null(실패는 알림).</summary>
     public static string? ExportFile(Visual owner, StampSet set)
     {
+        if (IsReceivedCopy(set))
+        {
+            Ui.Info(owner, UiStrings.Assets_ExportReceivedAsIs, UiStrings.Assets_ExportTitle);
+            return null;
+        }
         var suggested = ProjectFileName.BaseNameFor(set.DisplayName) + StampLibrary.SetFileExtension;
         if (Ui.SaveFile(owner, UiStrings.ShapePen_ExportSet, null, suggested, StampLibrary.SetFileExtension, SetFileFilter) is not { } path) return null;
         try

@@ -97,6 +97,11 @@ internal static class BrushActions
     /// <summary>브러시를 브러시 파일 하나로 내보낸다(처음 파일 이름 = 브러시 이름). 저장한 경로, 취소·실패면 null(실패는 알림).</summary>
     public static string? Export(Window owner, BrushPreset preset)
     {
+        if (IsReceivedCopy(preset))
+        {
+            Ui.Info(owner, UiStrings.Assets_ExportReceivedAsIs, UiStrings.Assets_ExportTitle);
+            return null;
+        }
         var suggested = ProjectFileName.BaseNameFor(preset.Name) + BrushLibrary.FileExtension;
         if (Ui.SaveFile(owner, UiStrings.Brush_ExportTip, null, suggested, BrushLibrary.FileExtension, FileFilter) is not { } path) return null;
         try
@@ -110,6 +115,10 @@ internal static class BrushActions
             return null;
         }
     }
+
+    /// <summary>내 브러시가 받은 브러시를 복사만 하고 고치지 않은 것인지(이름 빼고 같음 — 내보낼 수 없음).</summary>
+    public static bool IsReceivedCopy(BrushPreset preset)
+        => AppAssets.Catalog.IsCopyOfReceived(AssetKinds.Brush, BrushAsset.From(preset), AppAssets.MyHandle);
 
     /// <summary>받은 브러시(상점·패키지 파일)를 고칠 수 있는 내 브러시로 복사해 고른다(받은 원본은 그대로).</summary>
     public static BrushPreset CopyToMine(EditorContext ctx, BrushPreset received) => Add(ctx, received);

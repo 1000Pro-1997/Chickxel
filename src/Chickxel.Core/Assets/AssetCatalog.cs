@@ -116,6 +116,28 @@ public static class AssetContent
     /// <summary><see cref="Hash"/>를 값 객체마다 한 번만 계산한다(값은 바뀌지 않는 객체).</summary>
     public static string HashOf(string kind, IAssetData data) => Cache.GetValue(data, value => Hash(kind, value));
 
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<IAssetData, string> FingerprintCache = new();
+
+    /// <summary>
+    /// 이름·설명을 뺀 내용 해시(값 객체마다 한 번만 계산): 받은 에셋을 이름만 바꿔 복사해도 같은 값이라, 받은 그대로인 사본을 알아본다
+    /// (스크립트는 원문 그대로 — 이름이 원문 선언에 있어 복사본은 원문이 같다).
+    /// </summary>
+    public static string FingerprintOf(string kind, IAssetData data) => FingerprintCache.GetValue(data, value => Hash(kind, value switch
+    {
+        BrushAsset brush => new BrushAsset("", brush.Preset with { Id = "", Name = "" }),
+        GradientAsset gradient => new GradientAsset("", gradient.Gradient with { Name = "", Favorite = false }),
+        EffectRecipe recipe => recipe with { Id = "", Name = "", Description = null },
+        ShapeSetAsset shapes => new ShapeSetAsset("", Unnamed(shapes.Set)),
+        _ => value,
+    }));
+
+    private static StampSet Unnamed(StampSet set)
+    {
+        var copy = new StampSet { Id = "set", Name = "", Order = set.Order };
+        copy.Shapes.AddRange(set.Shapes);
+        return copy;
+    }
+
     /// <summary>소문자 16진수 64자인지.</summary>
     public static bool IsHash(string? text) => text is { Length: 64 } && text.All(c => c is >= '0' and <= '9' or >= 'a' and <= 'f');
 }
@@ -196,6 +218,25 @@ public sealed class AssetCatalog
 
     /// <summary>모든 에셋(저장소 순서 — 들어온 차례).</summary>
     public IReadOnlyList<AssetEntry> All { get; }
+
+    /// <summary>
+    /// 받은 그대로라 내보낼 수 없는지: 남이 만든 받은 에셋(<see cref="IsReceived"/>)을 고치지 않았거나, 내 에셋인데 내용(이름 빼고)이 고치지 않은
+    /// 받은 에셋과 같은 사본(<see cref="IsCopyOfReceived"/>).
+    /// </summary>
+    public bool IsReceivedAsIs(AssetEntry entry, string? handle)
+        => IsReceived(entry, handle) ? !entry.Modified : IsCopyOfReceived(entry.Kind, entry.Data, handle);
+
+    /// <summary>이 내용(이름 빼고 — <see cref="AssetContent.FingerprintOf"/>)이 고치지 않은 받은 에셋과 같은지(받은 것을 복사만 한 내 에셋·내 브러시·내 세트).</summary>
+    public bool IsCopyOfReceived(string kind, IAssetData data, string? handle)
+    {
+        string fingerprint = AssetContent.FingerprintOf(kind, data);
+        return All.Any(entry => entry.Kind == kind && IsReceived(entry, handle) && !entry.Modified
+                                && AssetContent.FingerprintOf(entry.Kind, entry.Data) == fingerprint);
+    }
+
+    /// <summary>남이 만들어 받은 에셋인지(상점·패키지 파일·앱 기본 설치 — 작성자가 내 계정이나 개인 내보내기면 내 것).</summary>
+    public static bool IsReceived(AssetEntry entry, string? handle)
+        => !entry.IsOwnedBy(handle) && entry.Author!.Id != AssetStore.PersonalAuthorId;
 
     /// <summary><paramref name="kind"/> 에셋(저장소 순서).</summary>
     public IReadOnlyList<AssetEntry> Available(string kind) => All.Where(entry => entry.Kind == kind).ToArray();

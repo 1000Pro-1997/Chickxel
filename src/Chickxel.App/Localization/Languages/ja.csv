@@ -771,6 +771,8 @@ UiStrings.Assets_EditOwnSetOnCanvasTip,このセットを一時ドキュメン�
 UiStrings.Assets_EffectCount,エフェクト: {0},{0} effects
 UiStrings.Assets_EmptyInstalled,表示するアセットがありません。,No assets to show.
 UiStrings.Assets_ExportEmpty,リストにエクスポートするアセットがありません。,There are no assets in the list to export.
+UiStrings.Assets_ExportReceivedAsIs,受け取ったままのアセットは書き出せません。ほかの人にはホームページから受け取ってもらい、変更したものは自分のアセットとして書き出せます。,"Assets you received can't be exported as they are. Point others to the website to get them; once you change one, you can export it as yours."
+UiStrings.Assets_ExportSkippedReceived,受け取ったままのアセット {count} 個は除いて書き出します(ほかの人が作り、変更していないもの)。,{count} asset(s) received as they are will be left out (made by someone else and not changed).
 UiStrings.Assets_ExportNamePrompt,パッケージ名,Package name
 UiStrings.Assets_ExportSetFile,セットファイル (.chickxel-shapes)…,Set file (.chickxel-shapes)…
 UiStrings.Assets_ExportSetMenu,エクスポート,Export

@@ -9571,6 +9571,8 @@ TOML(Codex CLI·ChatGPT 데스크톱 앱):
   <data name="Assets_ExportShown" xml:space="preserve"><value>내보내기…</value></data>
   <data name="Assets_ExportShownTip" xml:space="preserve"><value>목록에 보이는 에셋을 .chickxel-asset 파일 하나로 묶습니다(백업·전달용). 받은 에셋은 작성자·라이선스·상점 정보를 그대로 담습니다.</value></data>
   <data name="Assets_ExportEmpty" xml:space="preserve"><value>목록에 내보낼 에셋이 없습니다.</value></data>
+  <data name="Assets_ExportReceivedAsIs" xml:space="preserve"><value>받은 그대로인 에셋은 내보낼 수 없습니다. 다른 사람이 만든 에셋은 홈페이지에서 받게 하고, 고친 뒤에는 내 에셋으로 내보낼 수 있습니다.</value></data>
+  <data name="Assets_ExportSkippedReceived" xml:space="preserve"><value>받은 그대로인 에셋 {count}개는 빼고 내보냅니다(다른 사람이 만든 것을 고치지 않은 것).</value></data>
   <data name="Assets_DeleteAssetQuestion" xml:space="preserve"><value>'{0}'을(를) 삭제할까요? 이미 프로젝트에 넣은 효과와 그라데이션은 바뀌지 않습니다.</value></data>
   <data name="AssetImport_Title" xml:space="preserve"><value>에셋 가져오기</value></data>
   <data name="AssetImport_Question" xml:space="preserve"><value>'{0}'과(와) 겹치는 에셋이 이미 있습니다. 어떻게 할까요?</value></data>
