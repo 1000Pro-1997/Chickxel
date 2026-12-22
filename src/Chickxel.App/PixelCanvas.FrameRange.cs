@@ -190,8 +190,8 @@ public sealed partial class PixelCanvas
         switch (_strokeTool)
         {
             case ToolKind.Gradient:
-                Gradient.Apply(work, _startPx, _gradientEnd, _ctx.GradientStops, _ctx.GradientInterpolation, _ctx.GradientDither, clip,
-                    _ctx.GradientAlphaStops, _ctx.GradientColorSpace);
+                GradientFill.Apply(work, _startPx, _gradientEnd, _ctx.GradientStops, _ctx.GradientInterpolation, _ctx.GradientDither, clip,
+                    _ctx.GradientAlphaStops, _ctx.GradientColorSpace, _ctx.GradientFill);
                 break;
             case ToolKind.Fill:
             {

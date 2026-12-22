@@ -643,6 +643,55 @@ UiStrings.Brush_TaperOpacity,Ослаблять и непрозрачность,
 UiStrings.Brush_TaperOpacityTip,"Там, где штрих сужается, падает и непрозрачность","Where the stroke tapers, its opacity fades too"
 UiStrings.Brush_Taper,Сужать начало и конец,Taper start and end
 UiStrings.Brush_TaperTip,Вкл.: начало и конец штриха сужаются на заданную длину независимо от нажима. Выкл.: толщина меняется только от нажима и скорости.,"On: the start and end of each stroke thin out over the set lengths, whatever the pressure. Off: width changes only with pressure and speed (lift while pressing hard and the end stays thick)."
+UiStrings.GradientFill_ShapeGroup,Форма,Shape
+UiStrings.GradientFill_ShapeInfo,"Выберите, как меняется цвет вдоль перетаскивания. Отражённый, радиальный, ромб, квадрат и угол строятся от точки нажатия; длина — радиус. Повтор прогоняет градиент несколько раз, зеркально — туда и обратно.","Choose how color changes along your drag. Reflected, radial, diamond, square and angle are centered where you press, and the drag length is the radius. Repeat runs the gradient several times within that length; mirror repeat goes back and forth so the seams join."
+UiStrings.GradientFill_Shape,Форма,Shape
+UiStrings.GradientFill_ShapeTip,Как измеряется положение вдоль перетаскивания,How position is measured along the drag
+UiStrings.GradientFill_ShapeLinear,Линейный,Linear
+UiStrings.GradientFill_ShapeReflected,Отражённый,Reflected
+UiStrings.GradientFill_ShapeRadial,Радиальный,Radial
+UiStrings.GradientFill_ShapeDiamond,Ромб,Diamond
+UiStrings.GradientFill_ShapeSquare,Квадрат,Square
+UiStrings.GradientFill_ShapeAngle,Угловой,Angle
+UiStrings.GradientFill_Repeat,Повтор,Repeat
+UiStrings.GradientFill_RepeatTip,Сколько раз градиент повторяется на длине (1 = один),How many times the gradient runs within the drag length (1 = once)
+UiStrings.GradientFill_Times,×,×
+UiStrings.GradientFill_Mirror,Зеркальный повтор,Mirror repeat
+UiStrings.GradientFill_MirrorTip,"При повторе идёт туда и обратно, без швов","Goes back and forth when repeating, so the seams join"
+UiStrings.GradientFill_Reverse,Обратить цвета,Reverse colors
+UiStrings.GradientFill_ReverseTip,Рисует от последнего цвета к первому,Paints from the last color to the first
+UiStrings.GradientFill_Reset,Выключить все эффекты,Turn all effects off
+UiStrings.GradientFill_ResetTip,"Сброс: линейный, один раз, без полос и грязи, везде","Back to the defaults: linear, once, no bands or dirt, everywhere"
+UiStrings.GradientFill_BandsGroup,Полосы и блоки,Bands and blocks
+UiStrings.GradientFill_BandsInfo,"С числом полос градиент делится на столько чётких ступеней по одному цвету. Больший блок красит одним цветом каждый квадрат, как крупная мозаика.","With a band count, the gradient is cut into that many hard steps, one color each (colors between stops included). A larger block size paints one color per square block, like a chunky pixel mosaic."
+UiStrings.GradientFill_Bands,Полосы,Bands
+UiStrings.GradientFill_BandsTip,0 = выкл.; от 2 — столько чётких ступеней,0 = off; 2 or more cuts the gradient into that many hard steps
+UiStrings.GradientFill_Block,Размер блока,Block size
+UiStrings.GradientFill_BlockTip,Один цвет на квадратный блок такого размера (1 = на пиксель),One color per square block of this size (1 = per pixel)
+UiStrings.GradientFill_DirtGroup,Грязь,Dirty
+UiStrings.GradientFill_DirtInfo,"Грязный градиент: границы цветов дрожат по шумовому узору — грубый, потёртый вид. Сила — насколько, размер — размер пятна, узор зерно, облака или царапины (длинные полосы вдоль перетаскивания); другое зерно даёт другой узор.","Dirty gradient: the boundaries between colors are shaken by a noise pattern for a rough, worn look. Strength sets how much, size the size of one speck, style grain (each cell on its own), cloud (soft blotches) or scratch (long streaks along the drag), and a new seed gives a different pattern with the same settings."
+UiStrings.GradientFill_Dirt,Сила,Strength
+UiStrings.GradientFill_DirtTip,0 = выкл.; 100 — сдвиг до половины градиента,0 = off; 100 shakes positions by up to half the gradient
+UiStrings.GradientFill_DirtSize,Размер пятна,Speck size
+UiStrings.GradientFill_DirtSizeTip,Размер одного пятна,Size of one speck
+UiStrings.GradientFill_DirtStyle,Узор,Style
+UiStrings.GradientFill_DirtStyleTip,Зерно: каждая клетка сама · Облака: мягкие пятна · Царапины: полосы вдоль перетаскивания,Grain: each cell on its own · Cloud: soft blotches · Scratch: long streaks along the drag
+UiStrings.GradientFill_DirtGrain,Зерно,Grain
+UiStrings.GradientFill_DirtCloud,Облака,Cloud
+UiStrings.GradientFill_DirtScratch,Царапины,Scratch
+UiStrings.GradientFill_Seed,Зерно случайности,Seed
+UiStrings.GradientFill_SeedTip,Одинаковое значение — одинаковый узор,The same value gives the same pattern
+UiStrings.GradientFill_NewSeedTip,Новый узор (случайное зерно),New pattern (random seed)
+UiStrings.GradientFill_AreaGroup,Где рисовать,Where to paint
+UiStrings.GradientFill_AreaInfo,"Везде — весь холст (или выделение); прямоугольник перетаскивания — только между точками нажатия и отпускания. Не трогать прозрачное — рисует только там, где есть рисунок, сохраняя непрозрачность. Смешивать поверх — накладывает полупрозрачные цвета вместо замены.",Everywhere paints the whole canvas (or the selection); drag box paints only inside the rectangle between where you press and release. Keep transparent areas paints only where there is art and keeps its opacity. Blend over the art layers semi-transparent colors over what is below instead of replacing it.
+UiStrings.GradientFill_Area,Область,Area
+UiStrings.GradientFill_AreaTip,Везде: весь холст или выделение · Прямоугольник: только между нажатием и отпусканием,Everywhere: the whole canvas or selection · Drag box: only the rectangle between press and release
+UiStrings.GradientFill_AreaEverywhere,Везде,Everywhere
+UiStrings.GradientFill_AreaDragBox,Только прямоугольник,Drag box only
+UiStrings.GradientFill_OpaqueOnly,Не трогать прозрачное,Keep transparent areas
+UiStrings.GradientFill_OpaqueOnlyTip,Рисует только по рисунку и сохраняет непрозрачность (блок альфы),Paints only where there is art and keeps its opacity (alpha lock)
+UiStrings.GradientFill_BlendOver,Смешивать поверх,Blend over the art
+UiStrings.GradientFill_BlendOverTip,Накладывает полупрозрачные цвета вместо замены (прозрачные точки не стирают),Layers semi-transparent colors over what is below instead of replacing it (transparent stops don't erase)
 UiStrings.Brush_Texture,Текстура,Texture
 UiStrings.Brush_TextureNoise,Случайные точки (распылитель),Random dots (spray)
 UiStrings.Brush_TextureNone,Нет (сплошная),None (solid)

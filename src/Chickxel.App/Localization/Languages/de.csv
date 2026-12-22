@@ -647,6 +647,55 @@ UiStrings.Brush_TaperOpacity,Auch Deckkraft ausblenden,Fade opacity too
 UiStrings.Brush_TaperOpacityTip,"Wo der Strich dünner wird, nimmt auch die Deckkraft ab","Where the stroke tapers, its opacity fades too"
 UiStrings.Brush_Taper,Anfang und Ende verjüngen,Taper start and end
 UiStrings.Brush_TaperTip,"An: Anfang und Ende jedes Strichs werden über die eingestellten Längen dünner, unabhängig vom Druck. Aus: Die Breite ändert sich nur mit Druck und Geschwindigkeit.","On: the start and end of each stroke thin out over the set lengths, whatever the pressure. Off: width changes only with pressure and speed (lift while pressing hard and the end stays thick)."
+UiStrings.GradientFill_ShapeGroup,Form,Shape
+UiStrings.GradientFill_ShapeInfo,"Wählen Sie, wie sich die Farbe entlang des Ziehens ändert. Gespiegelt, radial, Raute, Quadrat und Winkel sind am Startpunkt zentriert; die Ziehlänge ist der Radius. Wiederholen lässt den Verlauf mehrmals laufen, gespiegelt hin und zurück.","Choose how color changes along your drag. Reflected, radial, diamond, square and angle are centered where you press, and the drag length is the radius. Repeat runs the gradient several times within that length; mirror repeat goes back and forth so the seams join."
+UiStrings.GradientFill_Shape,Form,Shape
+UiStrings.GradientFill_ShapeTip,Wie die Position entlang des Ziehens gemessen wird,How position is measured along the drag
+UiStrings.GradientFill_ShapeLinear,Linear,Linear
+UiStrings.GradientFill_ShapeReflected,Gespiegelt,Reflected
+UiStrings.GradientFill_ShapeRadial,Radial,Radial
+UiStrings.GradientFill_ShapeDiamond,Raute,Diamond
+UiStrings.GradientFill_ShapeSquare,Quadrat,Square
+UiStrings.GradientFill_ShapeAngle,Winkel,Angle
+UiStrings.GradientFill_Repeat,Wiederholen,Repeat
+UiStrings.GradientFill_RepeatTip,Wie oft der Verlauf innerhalb der Ziehlänge läuft (1 = einmal),How many times the gradient runs within the drag length (1 = once)
+UiStrings.GradientFill_Times,×,×
+UiStrings.GradientFill_Mirror,Gespiegelt wiederholen,Mirror repeat
+UiStrings.GradientFill_MirrorTip,"Beim Wiederholen hin und zurück, damit Übergänge nahtlos sind","Goes back and forth when repeating, so the seams join"
+UiStrings.GradientFill_Reverse,Farben umkehren,Reverse colors
+UiStrings.GradientFill_ReverseTip,Malt von der letzten zur ersten Farbe,Paints from the last color to the first
+UiStrings.GradientFill_Reset,Alle Effekte aus,Turn all effects off
+UiStrings.GradientFill_ResetTip,"Zurück zu den Standards: linear, einmal, ohne Bänder und Schmutz, überall","Back to the defaults: linear, once, no bands or dirt, everywhere"
+UiStrings.GradientFill_BandsGroup,Bänder und Blöcke,Bands and blocks
+UiStrings.GradientFill_BandsInfo,"Mit einer Bänderzahl wird der Verlauf in so viele harte Stufen mit je einer Farbe geteilt. Eine größere Blockgröße malt je Quadratblock eine Farbe, wie ein grobes Pixelmosaik.","With a band count, the gradient is cut into that many hard steps, one color each (colors between stops included). A larger block size paints one color per square block, like a chunky pixel mosaic."
+UiStrings.GradientFill_Bands,Bänder,Bands
+UiStrings.GradientFill_BandsTip,0 = aus; ab 2 in so viele harte Stufen,0 = off; 2 or more cuts the gradient into that many hard steps
+UiStrings.GradientFill_Block,Blockgröße,Block size
+UiStrings.GradientFill_BlockTip,Eine Farbe je Quadratblock dieser Größe (1 = je Pixel),One color per square block of this size (1 = per pixel)
+UiStrings.GradientFill_DirtGroup,Schmutz,Dirty
+UiStrings.GradientFill_DirtInfo,"Schmutziger Verlauf: Die Farbgrenzen werden durch ein Rauschmuster verwackelt, für einen rauen, abgenutzten Look. Stärke = wie viel, Größe = Größe eines Flecks, Stil Körnung, Wolke oder Kratzer (lange Streifen in Ziehrichtung); ein neuer Startwert gibt ein anderes Muster.","Dirty gradient: the boundaries between colors are shaken by a noise pattern for a rough, worn look. Strength sets how much, size the size of one speck, style grain (each cell on its own), cloud (soft blotches) or scratch (long streaks along the drag), and a new seed gives a different pattern with the same settings."
+UiStrings.GradientFill_Dirt,Stärke,Strength
+UiStrings.GradientFill_DirtTip,0 = aus; 100 verschiebt bis zur Hälfte des Verlaufs,0 = off; 100 shakes positions by up to half the gradient
+UiStrings.GradientFill_DirtSize,Fleckgröße,Speck size
+UiStrings.GradientFill_DirtSizeTip,Größe eines Flecks,Size of one speck
+UiStrings.GradientFill_DirtStyle,Stil,Style
+UiStrings.GradientFill_DirtStyleTip,Körnung: jede Zelle einzeln · Wolke: weiche Flecken · Kratzer: lange Streifen in Ziehrichtung,Grain: each cell on its own · Cloud: soft blotches · Scratch: long streaks along the drag
+UiStrings.GradientFill_DirtGrain,Körnung,Grain
+UiStrings.GradientFill_DirtCloud,Wolke,Cloud
+UiStrings.GradientFill_DirtScratch,Kratzer,Scratch
+UiStrings.GradientFill_Seed,Startwert,Seed
+UiStrings.GradientFill_SeedTip,"Gleicher Wert, gleiches Muster",The same value gives the same pattern
+UiStrings.GradientFill_NewSeedTip,Neues Muster (zufälliger Startwert),New pattern (random seed)
+UiStrings.GradientFill_AreaGroup,Wo malen,Where to paint
+UiStrings.GradientFill_AreaInfo,"Überall malt die ganze Leinwand (oder Auswahl); Ziehrechteck nur das Rechteck zwischen Drücken und Loslassen. Transparentes behalten malt nur dort, wo schon etwas ist, und behält die Deckkraft. Über das Bild mischen legt halbtransparente Farben darüber statt zu ersetzen.",Everywhere paints the whole canvas (or the selection); drag box paints only inside the rectangle between where you press and release. Keep transparent areas paints only where there is art and keeps its opacity. Blend over the art layers semi-transparent colors over what is below instead of replacing it.
+UiStrings.GradientFill_Area,Bereich,Area
+UiStrings.GradientFill_AreaTip,Überall: ganze Leinwand oder Auswahl · Ziehrechteck: nur das Rechteck zwischen Drücken und Loslassen,Everywhere: the whole canvas or selection · Drag box: only the rectangle between press and release
+UiStrings.GradientFill_AreaEverywhere,Überall,Everywhere
+UiStrings.GradientFill_AreaDragBox,Nur Ziehrechteck,Drag box only
+UiStrings.GradientFill_OpaqueOnly,Transparentes behalten,Keep transparent areas
+UiStrings.GradientFill_OpaqueOnlyTip,"Malt nur, wo schon etwas ist, und behält die Deckkraft (Alpha sperren)",Paints only where there is art and keeps its opacity (alpha lock)
+UiStrings.GradientFill_BlendOver,Über das Bild mischen,Blend over the art
+UiStrings.GradientFill_BlendOverTip,Legt halbtransparente Farben darüber statt zu ersetzen (transparente Punkte löschen nicht),Layers semi-transparent colors over what is below instead of replacing it (transparent stops don't erase)
 UiStrings.Brush_Texture,Struktur,Texture
 UiStrings.Brush_TextureNoise,Zufällige Punkte (Sprühen),Random dots (spray)
 UiStrings.Brush_TextureNone,Keine (voll),None (solid)

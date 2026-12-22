@@ -1405,6 +1405,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         _ctx.Stabilizer = s.Stabilizer;
         _ctx.SmudgeMode = s.SmudgeMode;
         _ctx.SmudgeStrength = s.SmudgeStrength;
+        _ctx.GradientFill = s.GradientFill ?? GradientFillOptions.Default;
         _ctx.SmudgeSize = s.SmudgeSize;
         _ctx.MirrorAtPivot = s.MirrorAtPivot;
         _ctx.Primary = ColorParse.ParseOr(s.PrimaryColor, Color32.Black);
@@ -1660,6 +1661,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         s.Stabilizer = _ctx.Stabilizer;
         s.SmudgeMode = _ctx.SmudgeMode;
         s.SmudgeStrength = _ctx.SmudgeStrength;
+        s.GradientFill = _ctx.GradientFill;
         s.SmudgeSize = _ctx.SmudgeSize;
         s.MirrorAtPivot = _ctx.MirrorAtPivot;
         s.PrimaryColor = _ctx.Primary.ToHex();

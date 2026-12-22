@@ -232,6 +232,8 @@ public sealed class AppSettings
     public int Stabilizer { get; set; }
     /// <summary>문지르기 방식과 섞어 문지르기 세기(%).</summary>
     public SmudgeMode SmudgeMode { get; set; } = SmudgeMode.Blend;
+    /// <summary>그라데이션 도구의 칠하기 효과(모양·반복·띠·칸·더티·칠할 곳). null = 기본.</summary>
+    public Chickxel.Core.Edit.GradientFillOptions? GradientFill { get; set; }
     public int SmudgeStrength { get; set; } = Smudge.DefaultStrength;
     /// <summary>문지르기 붓 크기(px).</summary>
     public int SmudgeSize { get; set; } = Smudge.DefaultSize;

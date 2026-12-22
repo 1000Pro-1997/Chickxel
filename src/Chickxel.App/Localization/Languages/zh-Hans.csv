@@ -643,6 +643,55 @@ UiStrings.Brush_TaperOpacity,同时淡化不透明度,Fade opacity too
 UiStrings.Brush_TaperOpacityTip,笔画变细处不透明度也随之降低,"Where the stroke tapers, its opacity fades too"
 UiStrings.Brush_Taper,首尾渐细,Taper start and end
 UiStrings.Brush_TaperTip,开启：无论笔压如何，笔画首尾都按设定长度变细。关闭：粗细只随笔压和速度变化（用力按住时抬笔，末端仍然粗）。,"On: the start and end of each stroke thin out over the set lengths, whatever the pressure. Off: width changes only with pressure and speed (lift while pressing hard and the end stays thick)."
+UiStrings.GradientFill_ShapeGroup,形状,Shape
+UiStrings.GradientFill_ShapeInfo,选择颜色沿拖动方向如何变化。对称、径向、菱形、方形和角度以按下处为中心，拖动长度为半径。重复在该长度内多次重复渐变，镜像重复来回衔接。,"Choose how color changes along your drag. Reflected, radial, diamond, square and angle are centered where you press, and the drag length is the radius. Repeat runs the gradient several times within that length; mirror repeat goes back and forth so the seams join."
+UiStrings.GradientFill_Shape,形状,Shape
+UiStrings.GradientFill_ShapeTip,沿拖动方向测量位置的方式,How position is measured along the drag
+UiStrings.GradientFill_ShapeLinear,线性,Linear
+UiStrings.GradientFill_ShapeReflected,对称,Reflected
+UiStrings.GradientFill_ShapeRadial,径向,Radial
+UiStrings.GradientFill_ShapeDiamond,菱形,Diamond
+UiStrings.GradientFill_ShapeSquare,方形,Square
+UiStrings.GradientFill_ShapeAngle,角度,Angle
+UiStrings.GradientFill_Repeat,重复,Repeat
+UiStrings.GradientFill_RepeatTip,渐变在拖动长度内重复几次（1 = 一次）,How many times the gradient runs within the drag length (1 = once)
+UiStrings.GradientFill_Times,次,×
+UiStrings.GradientFill_Mirror,镜像重复,Mirror repeat
+UiStrings.GradientFill_MirrorTip,重复时来回衔接，无接缝,"Goes back and forth when repeating, so the seams join"
+UiStrings.GradientFill_Reverse,颜色反向,Reverse colors
+UiStrings.GradientFill_ReverseTip,从最后一个颜色画到第一个,Paints from the last color to the first
+UiStrings.GradientFill_Reset,关闭所有效果,Turn all effects off
+UiStrings.GradientFill_ResetTip,恢复默认：线性、一次、无色带和脏污、全部,"Back to the defaults: linear, once, no bands or dirt, everywhere"
+UiStrings.GradientFill_BandsGroup,色带与色块,Bands and blocks
+UiStrings.GradientFill_BandsInfo,设置色带数后，渐变会被切成那么多个硬边台阶，每级一种颜色。加大色块尺寸则每个方块一种颜色，像粗像素马赛克。,"With a band count, the gradient is cut into that many hard steps, one color each (colors between stops included). A larger block size paints one color per square block, like a chunky pixel mosaic."
+UiStrings.GradientFill_Bands,色带数,Bands
+UiStrings.GradientFill_BandsTip,0 = 关闭；2 及以上切成硬边台阶,0 = off; 2 or more cuts the gradient into that many hard steps
+UiStrings.GradientFill_Block,色块尺寸,Block size
+UiStrings.GradientFill_BlockTip,每个此尺寸的方块一种颜色（1 = 逐像素）,One color per square block of this size (1 = per pixel)
+UiStrings.GradientFill_DirtGroup,脏污,Dirty
+UiStrings.GradientFill_DirtInfo,脏污渐变：用噪点图案扰动颜色交界，呈现粗糙、陈旧的感觉。强度 = 扰动多少，大小 = 单个斑点的大小，样式为颗粒、云雾或划痕（沿拖动方向的长条），换种子会得到不同图案。,"Dirty gradient: the boundaries between colors are shaken by a noise pattern for a rough, worn look. Strength sets how much, size the size of one speck, style grain (each cell on its own), cloud (soft blotches) or scratch (long streaks along the drag), and a new seed gives a different pattern with the same settings."
+UiStrings.GradientFill_Dirt,强度,Strength
+UiStrings.GradientFill_DirtTip,0 = 关闭；100 最多扰动半个渐变,0 = off; 100 shakes positions by up to half the gradient
+UiStrings.GradientFill_DirtSize,斑点大小,Speck size
+UiStrings.GradientFill_DirtSizeTip,单个斑点的大小,Size of one speck
+UiStrings.GradientFill_DirtStyle,样式,Style
+UiStrings.GradientFill_DirtStyleTip,颗粒：逐格独立 · 云雾：柔和斑块 · 划痕：沿拖动方向的长条,Grain: each cell on its own · Cloud: soft blotches · Scratch: long streaks along the drag
+UiStrings.GradientFill_DirtGrain,颗粒,Grain
+UiStrings.GradientFill_DirtCloud,云雾,Cloud
+UiStrings.GradientFill_DirtScratch,划痕,Scratch
+UiStrings.GradientFill_Seed,种子,Seed
+UiStrings.GradientFill_SeedTip,相同的值得到相同的图案,The same value gives the same pattern
+UiStrings.GradientFill_NewSeedTip,新图案（随机种子）,New pattern (random seed)
+UiStrings.GradientFill_AreaGroup,绘制范围,Where to paint
+UiStrings.GradientFill_AreaInfo,全部会绘制整个画布（有选区则在选区内）；拖动矩形只绘制按下与松开之间的矩形。保留透明区域只在已有图像处绘制并保持其不透明度。叠加到下方会把半透明颜色叠在下方图像上，而不是替换。,Everywhere paints the whole canvas (or the selection); drag box paints only inside the rectangle between where you press and release. Keep transparent areas paints only where there is art and keeps its opacity. Blend over the art layers semi-transparent colors over what is below instead of replacing it.
+UiStrings.GradientFill_Area,范围,Area
+UiStrings.GradientFill_AreaTip,全部：整个画布或选区 · 拖动矩形：仅按下与松开之间的矩形,Everywhere: the whole canvas or selection · Drag box: only the rectangle between press and release
+UiStrings.GradientFill_AreaEverywhere,全部,Everywhere
+UiStrings.GradientFill_AreaDragBox,仅拖动矩形,Drag box only
+UiStrings.GradientFill_OpaqueOnly,保留透明区域,Keep transparent areas
+UiStrings.GradientFill_OpaqueOnlyTip,只在已有图像处绘制并保持不透明度（锁定透明度）,Paints only where there is art and keeps its opacity (alpha lock)
+UiStrings.GradientFill_BlendOver,叠加到下方图像,Blend over the art
+UiStrings.GradientFill_BlendOverTip,把半透明颜色叠在下方而不是替换（透明色标不会擦除）,Layers semi-transparent colors over what is below instead of replacing it (transparent stops don't erase)
 UiStrings.Brush_Texture,纹理,Texture
 UiStrings.Brush_TextureNoise,随机点（喷枪）,Random dots (spray)
 UiStrings.Brush_TextureNone,无（实心）,None (solid)

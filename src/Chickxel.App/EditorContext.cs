@@ -652,6 +652,14 @@ public sealed partial class EditorContext : IDisposable
         set { if (!Enum.IsDefined(value)) value = GradientDither.None; if (_gradientDither == value) return; _gradientDither = value; OptionsChanged(); }
     }
 
+    private GradientFillOptions _gradientFill = GradientFillOptions.Default;
+    /// <summary>그라데이션 도구의 칠하기 효과(모양·반복·띠·칸·더티·칠할 곳).</summary>
+    public GradientFillOptions GradientFill
+    {
+        get => _gradientFill;
+        set { value = (value ?? GradientFillOptions.Default).Normalized(); if (_gradientFill == value) return; _gradientFill = value; OptionsChanged(); }
+    }
+
     private void OptionsChanged() => ToolOptionsChanged?.Invoke(this, EventArgs.Empty);
 
     public bool OnionSkin

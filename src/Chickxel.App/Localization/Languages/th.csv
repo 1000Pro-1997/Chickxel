@@ -643,6 +643,55 @@ UiStrings.Brush_TaperOpacity,จางความทึบด้วย,Fade opa
 UiStrings.Brush_TaperOpacityTip,ส่วนที่เรียวลงจะจางความทึบลงด้วย,"Where the stroke tapers, its opacity fades too"
 UiStrings.Brush_Taper,เรียวต้นและปลาย,Taper start and end
 UiStrings.Brush_TaperTip,เปิด: ต้นและปลายเส้นเรียวลงตามความยาวที่ตั้งไว้ ไม่ว่าแรงกดเท่าไร ปิด: ความหนาเปลี่ยนตามแรงกดและความเร็วเท่านั้น,"On: the start and end of each stroke thin out over the set lengths, whatever the pressure. Off: width changes only with pressure and speed (lift while pressing hard and the end stays thick)."
+UiStrings.GradientFill_ShapeGroup,รูปทรง,Shape
+UiStrings.GradientFill_ShapeInfo,เลือกว่าสีเปลี่ยนตามการลากอย่างไร แบบสะท้อน วงกลม ข้าวหลามตัด สี่เหลี่ยม และมุม มีศูนย์กลางที่จุดกด ความยาวที่ลากคือรัศมี การทำซ้ำจะวนไล่สีหลายรอบ แบบกระจกจะไปกลับ,"Choose how color changes along your drag. Reflected, radial, diamond, square and angle are centered where you press, and the drag length is the radius. Repeat runs the gradient several times within that length; mirror repeat goes back and forth so the seams join."
+UiStrings.GradientFill_Shape,รูปทรง,Shape
+UiStrings.GradientFill_ShapeTip,วิธีวัดตำแหน่งตามการลาก,How position is measured along the drag
+UiStrings.GradientFill_ShapeLinear,เส้นตรง,Linear
+UiStrings.GradientFill_ShapeReflected,สะท้อน,Reflected
+UiStrings.GradientFill_ShapeRadial,วงกลม,Radial
+UiStrings.GradientFill_ShapeDiamond,ข้าวหลามตัด,Diamond
+UiStrings.GradientFill_ShapeSquare,สี่เหลี่ยม,Square
+UiStrings.GradientFill_ShapeAngle,มุม,Angle
+UiStrings.GradientFill_Repeat,ทำซ้ำ,Repeat
+UiStrings.GradientFill_RepeatTip,ไล่สีซ้ำกี่รอบในความยาวที่ลาก (1 = ครั้งเดียว),How many times the gradient runs within the drag length (1 = once)
+UiStrings.GradientFill_Times,รอบ,×
+UiStrings.GradientFill_Mirror,ทำซ้ำแบบกระจก,Mirror repeat
+UiStrings.GradientFill_MirrorTip,ไปกลับเมื่อทำซ้ำ รอยต่อจึงไม่ขาด,"Goes back and forth when repeating, so the seams join"
+UiStrings.GradientFill_Reverse,กลับลำดับสี,Reverse colors
+UiStrings.GradientFill_ReverseTip,ไล่จากสีสุดท้ายไปสีแรก,Paints from the last color to the first
+UiStrings.GradientFill_Reset,ปิดเอฟเฟกต์ทั้งหมด,Turn all effects off
+UiStrings.GradientFill_ResetTip,กลับค่าเริ่มต้น: เส้นตรง ครั้งเดียว ไม่มีแถบและคราบ ทั้งหมด,"Back to the defaults: linear, once, no bands or dirt, everywhere"
+UiStrings.GradientFill_BandsGroup,แถบและบล็อก,Bands and blocks
+UiStrings.GradientFill_BandsInfo,เมื่อกำหนดจำนวนแถบ การไล่สีจะถูกตัดเป็นขั้นชัด ขั้นละหนึ่งสี ขนาดบล็อกที่ใหญ่ขึ้นจะลงหนึ่งสีต่อบล็อกสี่เหลี่ยม เหมือนโมเสกพิกเซล,"With a band count, the gradient is cut into that many hard steps, one color each (colors between stops included). A larger block size paints one color per square block, like a chunky pixel mosaic."
+UiStrings.GradientFill_Bands,จำนวนแถบ,Bands
+UiStrings.GradientFill_BandsTip,0 = ปิด 2 ขึ้นไปจะตัดเป็นขั้นชัด,0 = off; 2 or more cuts the gradient into that many hard steps
+UiStrings.GradientFill_Block,ขนาดบล็อก,Block size
+UiStrings.GradientFill_BlockTip,หนึ่งสีต่อบล็อกสี่เหลี่ยมขนาดนี้ (1 = ทุกพิกเซล),One color per square block of this size (1 = per pixel)
+UiStrings.GradientFill_DirtGroup,เดอร์ตี้,Dirty
+UiStrings.GradientFill_DirtInfo,ไล่สีแบบเดอร์ตี้: เขย่าขอบระหว่างสีด้วยลายสุ่ม ให้ดูหยาบและเก่า ความแรง = มากแค่ไหน ขนาด = ขนาดของคราบหนึ่งจุด ลาย เม็ด เมฆ หรือรอยขีด (เส้นยาวตามทิศลาก) เปลี่ยนค่าสุ่มจะได้ลายใหม่,"Dirty gradient: the boundaries between colors are shaken by a noise pattern for a rough, worn look. Strength sets how much, size the size of one speck, style grain (each cell on its own), cloud (soft blotches) or scratch (long streaks along the drag), and a new seed gives a different pattern with the same settings."
+UiStrings.GradientFill_Dirt,ความแรง,Strength
+UiStrings.GradientFill_DirtTip,0 = ปิด 100 = เขย่าได้ถึงครึ่งหนึ่งของการไล่สี,0 = off; 100 shakes positions by up to half the gradient
+UiStrings.GradientFill_DirtSize,ขนาดคราบ,Speck size
+UiStrings.GradientFill_DirtSizeTip,ขนาดของคราบหนึ่งจุด,Size of one speck
+UiStrings.GradientFill_DirtStyle,ลาย,Style
+UiStrings.GradientFill_DirtStyleTip,เม็ด: ทีละช่อง · เมฆ: คราบนุ่ม · รอยขีด: เส้นยาวตามทิศลาก,Grain: each cell on its own · Cloud: soft blotches · Scratch: long streaks along the drag
+UiStrings.GradientFill_DirtGrain,เม็ด,Grain
+UiStrings.GradientFill_DirtCloud,เมฆ,Cloud
+UiStrings.GradientFill_DirtScratch,รอยขีด,Scratch
+UiStrings.GradientFill_Seed,ค่าสุ่ม,Seed
+UiStrings.GradientFill_SeedTip,ค่าเดียวกันได้ลายเดียวกัน,The same value gives the same pattern
+UiStrings.GradientFill_NewSeedTip,ลายใหม่ (สุ่มค่า),New pattern (random seed)
+UiStrings.GradientFill_AreaGroup,ที่จะลงสี,Where to paint
+UiStrings.GradientFill_AreaInfo,ทั้งหมดลงสีทั้งแคนวาส (หรือในส่วนที่เลือก) กรอบที่ลากลงเฉพาะในสี่เหลี่ยมระหว่างจุดกดกับจุดปล่อย คงพื้นที่โปร่งใสจะลงเฉพาะที่มีภาพและคงความทึบเดิม ผสมทับภาพด้านล่างจะซ้อนสีโปร่งแสงแทนการแทนที่,Everywhere paints the whole canvas (or the selection); drag box paints only inside the rectangle between where you press and release. Keep transparent areas paints only where there is art and keeps its opacity. Blend over the art layers semi-transparent colors over what is below instead of replacing it.
+UiStrings.GradientFill_Area,ขอบเขต,Area
+UiStrings.GradientFill_AreaTip,ทั้งหมด: ทั้งแคนวาสหรือส่วนที่เลือก · กรอบที่ลาก: เฉพาะสี่เหลี่ยมระหว่างกดกับปล่อย,Everywhere: the whole canvas or selection · Drag box: only the rectangle between press and release
+UiStrings.GradientFill_AreaEverywhere,ทั้งหมด,Everywhere
+UiStrings.GradientFill_AreaDragBox,เฉพาะกรอบที่ลาก,Drag box only
+UiStrings.GradientFill_OpaqueOnly,คงพื้นที่โปร่งใส,Keep transparent areas
+UiStrings.GradientFill_OpaqueOnlyTip,ลงเฉพาะที่มีภาพและคงความทึบ (ล็อกอัลฟา),Paints only where there is art and keeps its opacity (alpha lock)
+UiStrings.GradientFill_BlendOver,ผสมทับภาพด้านล่าง,Blend over the art
+UiStrings.GradientFill_BlendOverTip,ซ้อนสีโปร่งแสงแทนการแทนที่ (จุดโปร่งใสไม่ลบภาพด้านล่าง),Layers semi-transparent colors over what is below instead of replacing it (transparent stops don't erase)
 UiStrings.Brush_Texture,พื้นผิว,Texture
 UiStrings.Brush_TextureNoise,จุดสุ่ม (สเปรย์),Random dots (spray)
 UiStrings.Brush_TextureNone,ไม่มี (ทึบ),None (solid)
