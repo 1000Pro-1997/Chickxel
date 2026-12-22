@@ -11,17 +11,52 @@ public static class BrushPreview
     /// <summary>미리보기 기본 색(기본색 · 보조색 자리) — 밝은 바탕·어두운 바탕 모두에서 보이는 색.</summary>
     public static readonly Color32 DefaultPrimary = new(70, 150, 255), DefaultSecondary = new(255, 110, 80);
 
-    /// <summary>모양 미리보기에 쓰는 브러시: 이 모양으로 띄엄띄엄 찍는 16px 도장(필압으로 크기가 조금 바뀜).</summary>
-    public static BrushPreset TipSample(BrushTip tip) => new() { Tip = tip, Size = 16, Spacing = 10, PressureSize = 40 };
+    /// <summary>모양 미리보기에 쓰는 브러시: 이 모양 14px 도장을 1px마다 찍는 끊기지 않은 획(쭉 그었을 때 모습).</summary>
+    public static BrushPreset TipSample(BrushTip tip) => new() { Tip = tip, Size = 14, Spacing = 1 };
 
-    public static PixelImage Render(BrushPreset preset, int width, int height, Color32? primary = null, Color32? secondary = null)
+    /// <summary>
+    /// 모양 카드(상점·에셋 관리자 미리보기): 왼쪽 정사각 칸에 모양 하나를 정수 배율로 크게, 오른쪽에 그 모양으로 쭉 그은 획(<see cref="TipSample"/>).
+    /// 투명한 바탕, <paramref name="color"/>(기본 <see cref="DefaultPrimary"/>)로 칠하고 모양의 불투명도를 그대로 쓴다.
+    /// </summary>
+    public static PixelImage TipCard(BrushTip tip, int width, int height, Color32? color = null)
+    {
+        var ink = color ?? DefaultPrimary;
+        var card = new PixelImage(width, height);
+        // 왼쪽: 모양 하나(둘레 4px 남기고 칸에 맞는 정수 배율)
+        int box = Math.Min(height, width / 2);
+        var img = tip.Image;
+        int scale = Math.Max(1, (box - 8) / Math.Max(img.Width, img.Height));
+        int ox = (box - img.Width * scale) / 2, oy = (height - img.Height * scale) / 2;
+        for (int y = 0; y < img.Height * scale; y++)
+            for (int x = 0; x < img.Width * scale; x++)
+            {
+                byte a = img.Pixels[y / scale * img.Width + x / scale].A;
+                if (a > 0 && card.Contains(ox + x, oy + y)) card.Set(ox + x, oy + y, ink.WithAlpha(a));
+            }
+        // 오른쪽: 쭉 그은 획
+        int strokeWidth = width - box;
+        if (strokeWidth > 8)
+        {
+            var stroke = Render(TipSample(tip), strokeWidth, height, ink, ink, wave: 0.35);
+            for (int y = 0; y < height; y++)
+                for (int x = 0; x < strokeWidth; x++)
+                {
+                    var c = stroke.Pixels[y * strokeWidth + x];
+                    if (c.A > 0) card.Set(box + x, y, c);
+                }
+        }
+        return card;
+    }
+
+    /// <param name="wave">물결 높이(위아래로 쓸 수 있는 높이에 대한 비율).</param>
+    public static PixelImage Render(BrushPreset preset, int width, int height, Color32? primary = null, Color32? secondary = null, double wave = 0.8)
     {
         var image = new PixelImage(width, height);
         var stroke = new BrushStroke(preset, seed: 12345);
         var p = stroke.Preset;
         // 브러시가 그림 밖으로 나가지 않게 둘레를 남긴다(크기·위치 흔들림만큼).
         double margin = Math.Min(Math.Min(width, height) / 2.0 - 1, p.Size / 2.0 + p.PositionJitter + 1);
-        double x0 = margin, x1 = width - margin, mid = height / 2.0, amp = Math.Max(0, height / 2.0 - margin) * 0.8;
+        double x0 = margin, x1 = width - margin, mid = height / 2.0, amp = Math.Max(0, height / 2.0 - margin) * wave;
         int steps = Math.Max(2, (int)Math.Ceiling((x1 - x0) * 2));
         for (int i = 0; i <= steps; i++)
         {
