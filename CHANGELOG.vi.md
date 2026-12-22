@@ -2,6 +2,39 @@
 
 Tệp này là bản dịch của CHANGELOG.md (bản gốc tiếng Anh) và dùng cùng các tiêu đề phiên bản.
 
+## v1.14.171 (2026-12-22)
+
+### Có thể tắt thon đầu và cuối nét
+- Nhóm Biến thiên của công cụ Cọ có ô **Thon đầu và cuối nét**. Khi tắt, độ dày chỉ theo lực nhấn và tốc độ, nên nhấc bút khi đang ấn mạnh thì cuối nét vẫn dày.
+- Bật lại sẽ trả về độ dài thon lần cuối.
+
+### Tài nguyên nhận được không thể xuất nguyên dạng
+- Hiệu ứng, dải màu, bộ bút đóng dấu và cọ nhận từ trang web hoặc tệp gói không thể xuất khi chưa sửa, bản sao chỉ đổi tên cũng vậy. Sau khi sửa, bạn có thể xuất như của mình.
+- Khi xuất nhiều tài nguyên, các tài nguyên nhận được chưa sửa sẽ bị bỏ ra và có thông báo số lượng.
+
+### Trò chuyện AI tìm và dùng hiệu ứng, cọ trên trang web
+- Khi bật **Tìm tài nguyên trên trang web** (công cụ dùng được trong cài đặt vẽ bằng AI, mặc định bật), AI tìm hiệu ứng hoặc cọ trên trang web hợp với yêu cầu và hiện thẻ phía trên ô nhập: xem trước, lý do phù hợp, **Tải về** / **Không, cảm ơn** và **Xem trên trang web**.
+- Nếu tải về, AI vẽ bằng nó (thêm hiệu ứng hoặc tô nét bằng cọ). Lượt tải kiểu này cũng được tính vào lượt tải và lượt xem của tài nguyên.
+- Vẽ xong sẽ hiện thẻ **Bạn có thích tài nguyên này không?**; **Thích** sẽ thích tài nguyên đó trên trang web (cần đăng nhập).
+- AI giờ cũng có thể tô bằng cọ của bạn (cùng bộ máy với công cụ Cọ).
+
+### Công cụ Dải màu có hình dạng, dải, khối và dải màu bẩn
+- Công cụ Dải màu có các nhóm mới: **Hình dạng** (tuyến tính, phản chiếu, tỏa tròn, hình thoi, vuông, góc; lặp, lặp đối xứng, đảo thứ tự màu), **Dải và khối** (bậc màu rõ; mỗi khối vuông một màu), **Bẩn** (độ mạnh, kích thước vết, kiểu hạt/mây/vết xước, hạt giống với nút mẫu mới) và **Nơi tô**.
+- **Nơi tô** cho phép chỉ tô trong hình chữ nhật vừa kéo, giữ chỗ trong suốt (chỉ tô lên hình có sẵn và giữ độ mờ đục) và trộn lên trên hình thay vì thay thế.
+- **Tắt mọi hiệu ứng** trở về dải màu tuyến tính đơn giản.
+
+### Hình đầu cọ tùy chỉnh
+- Nhóm Cọ của Bút chì (bút chì dải màu, làm sáng/làm tối, hòa sắc, cọ thay màu và viền hình cũng dùng chung; trừ Tẩy) và nhóm Đầu cọ của công cụ Cọ có hình thứ tư, **Tùy chỉnh**: chọn một hình ảnh bên dưới, cọ sẽ đóng dấu hình đó theo kích thước cọ. **Dùng độ trong suốt** quyết định phần bán trong suốt được tô nhạt hơn hay tô đầy.
+- **Tạo hình** biến vùng chọn, ô hiện tại hoặc tệp PNG thành hình của bạn (tối đa 64 px mỗi cạnh); đăng từ **Quản lý hình…** (Quản lý tài nguyên › Cọ) như các tài nguyên khác.
+- Trang web có thẻ hình đầu cọ mới với 12 hình chính thức. Cọ dùng hình tùy chỉnh sẽ mang theo hình khi chia sẻ.
+- Có sẵn 12 hình mặc định: ngôi sao, trái tim, lá, khóm cỏ, vết bắn, cụm mây, lấp lánh, lông cọ, hạt phấn, vòng, giọt mưa và bông tuyết. Bản xem trước hiện hình đó cạnh các nét liền ngang, gợn sóng và dọc vẽ bằng nó.
+
+### Tạo bằng AI: hình đầu cọ
+- Thẻ **Trình tạo hiệu ứng** nay là **Tạo bằng AI**, gồm các trang **Hiệu ứng** và **Hình đầu cọ**.
+- Ở **Hình đầu cọ**, vẽ hình tùy chỉnh từng điểm ảnh (nút trái tô, nút phải xóa, Độ đậm cho điểm ảnh bán trong suốt, tối đa 64 px mỗi cạnh). Có thể bắt đầu từ ô của hình đang mở hoặc chọn hình đã nhận hay đã lưu để sửa.
+- Nhờ bảng AI kiểu "chiếc lá phong nhỏ", AI sẽ vẽ hình và chỉnh khi xem nét mẫu. Hoàn tác trả lại hình trước.
+- **Lưu** thêm hình vào danh sách hình tùy chỉnh của Bút chì và Cọ; **Dùng cho Bút chì** áp dụng ngay và **Đăng…** tải lên trang web.
+
 ## v1.14.170 (2026-12-22)
 
 ### Công cụ Cọ với cọ tự tạo

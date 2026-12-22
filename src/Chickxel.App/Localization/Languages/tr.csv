@@ -259,7 +259,7 @@ UiStrings.AiTools_Frames,"Kareler, etiketler ve bağlı hücreler","Frames, tags
 UiStrings.AiTools_Frames_Tip,"Kare ekle, sil ve zamanla; animasyon etiketleri ekle ve hücreleri bağla.","Add, delete and time frames, add animation tags and link cels."
 UiStrings.AiTools_Generate,"Resim üretimi (kendi Codex'inizle, Codex kotanızı kullanır)","Image generation (with your Codex, uses your Codex quota)"
 UiStrings.AiTools_Generate_Tip,Kendi Codex oturumunuzla bir resim üretip piksel sanatına dönüştürün. Codex kotanızı kullanır.,Generate a picture with your own Codex login and convert it to pixel art. Uses your Codex quota.
-UiStrings.AiTools_StoreAssets,Tìm tài nguyên trên trang web,Find assets on the website
+UiStrings.AiTools_StoreAssets,Web sitesinde varlık bul,Find assets on the website
 UiStrings.AiTools_StoreAssets_Tip,"Web sitesindeki bir efekt ya da fırça çizime uyuyorsa yapay zekâ onu bulur ve indirmek isteyip istemediğinizi sorar. Kabul ederseniz onunla çizer, sonra beğenebilirsiniz (indirme ve görüntülenme sayılır).","When an effect or brush on the website fits the drawing, the AI finds it and asks whether to download it. If you do, it draws with it, and afterwards you can like it (downloading counts a download and a view)."
 UiStrings.AiStore_OfferTitle,"Web sitesinde bu çizime uyan bir {kind} var: ""{name}"". İndirip kullanayım mı?","The website has a {kind}, ""{name}"", that fits this drawing. Download it and use it?"
 UiStrings.AiStore_KindEffect,efekt,effect

@@ -2,6 +2,39 @@
 
 Ceci est une traduction de CHANGELOG.md (original en anglais) avec les mêmes titres de version.
 
+## v1.14.171 (2026-12-22)
+
+### L'effilage du début et de la fin peut être désactivé
+- Le groupe Dynamique de l'outil Pinceau a une case **Effiler début et fin**. Désactivée, l'épaisseur ne suit que la pression et la vitesse : en relâchant en appuyant fort, la fin reste épaisse.
+- La réactiver rétablit les dernières longueurs d'effilage.
+
+### Les assets reçus ne peuvent pas être exportés tels quels
+- Les effets, dégradés, jeux de tampons et pinceaux reçus du site ou d'un fichier paquet ne peuvent plus être exportés sans modification, ni leurs copies seulement renommées. Une fois modifiés, vous pouvez les exporter comme les vôtres.
+- Lors d'un export multiple, les assets reçus non modifiés sont exclus et leur nombre est indiqué.
+
+### Le chat IA trouve et utilise des effets et pinceaux du site
+- Avec **Chercher des assets sur le site** activé (outils disponibles des réglages de dessin IA, activé par défaut), l'IA cherche un effet ou un pinceau du site adapté à la demande et affiche une carte au-dessus du champ de saisie : aperçu, pourquoi il convient, **Télécharger** / **Non merci** et **Voir sur le site**.
+- Une fois téléchargé, l'IA dessine avec (ajoute l'effet ou peint des traits au pinceau). Ces téléchargements comptent dans les téléchargements et les vues de l'asset.
+- À la fin, une carte demande **L'asset vous a plu ?** ; **J'aime** l'aime sur le site (connexion requise).
+- L'IA peut aussi peindre avec vos pinceaux (le même moteur que l'outil Pinceau).
+
+### Formes, bandes, blocs et dégradés sales pour l'outil Dégradé
+- L'outil Dégradé a de nouveaux groupes : **Forme** (linéaire, réfléchi, radial, losange, carré, angle ; répéter, répéter en miroir, inverser les couleurs), **Bandes et blocs** (paliers de couleur nets ; une couleur par bloc carré), **Sale** (force, taille des taches, style grain/nuage/rayure, graine avec bouton de nouveau motif) et **Où peindre**.
+- **Où peindre** limite le remplissage au rectangle tracé, garde les zones transparentes (peindre seulement sur le dessin existant en gardant son opacité) et mélange par-dessus au lieu de remplacer.
+- **Désactiver tous les effets** revient à un dégradé linéaire simple.
+
+### Formes de pinceau personnalisées
+- Le groupe Pinceau du Crayon (utilisé aussi par le crayon dégradé, éclaircir/assombrir, tramage, pinceau de remplacement de couleur et contours de formes ; pas par la Gomme) et le groupe Pointe de l'outil Pinceau ont une quatrième forme, **Personnalisé** : choisissez une forme d'image dessous et le pinceau tamponne cette forme à la taille du pinceau. **Utiliser la transparence** décide si les parties semi-transparentes peignent plus clair ou pleinement.
+- **Créer une forme** transforme la sélection, la cellule actuelle ou un fichier PNG en forme personnelle (64 px de côté au plus) ; publiez-la depuis **Gérer les formes…** (Gestionnaire de ressources › Pinceaux) comme les autres assets.
+- Le site a un nouvel onglet de formes de pinceau avec 12 formes officielles. Un pinceau qui utilise une forme personnalisée l'emporte avec lui quand il est partagé.
+- 12 formes par défaut sont fournies : étoile, cœur, feuille, touffe d'herbe, éclaboussure, nuage doux, scintillement, poils, grain de craie, anneau, goutte de pluie et flocon. L'aperçu montre la forme à côté de traits continus horizontal, ondulé et vertical tracés avec elle.
+
+### Atelier IA : formes de pinceau
+- L'onglet **Effect Maker** devient **Atelier IA**, avec les pages **Effets** et **Formes de pinceau**.
+- Dans **Formes de pinceau**, dessinez une forme pixel par pixel (bouton gauche pour peindre, droit pour effacer, Opacité pour les pixels semi-transparents, 64 px de côté au plus). Partez de la cellule du dessin ouvert ou choisissez une forme reçue ou enregistrée à modifier.
+- Demandez au panneau IA par exemple « une petite feuille d'érable » : l'IA dessine la forme et l'affine en regardant un trait d'essai. Annuler rétablit la forme précédente.
+- **Enregistrer** l'ajoute à la liste des formes du Crayon et du Pinceau ; **Utiliser sur le Crayon** l'applique tout de suite et **Publier…** l'envoie sur le site.
+
 ## v1.14.170 (2026-12-22)
 
 ### Outil Pinceau avec pinceaux personnalisés

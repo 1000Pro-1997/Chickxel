@@ -2,6 +2,39 @@
 
 Bu dosya, CHANGELOG.md dosyasının (İngilizce asıl metin) aynı sürüm başlıklarını kullanan çevirisidir.
 
+## v1.14.171 (2026-12-22)
+
+### Başı ve sonu inceltme kapatılabilir
+- Fırça aracının Dinamik grubunda **Başı ve sonu incelt** kutusu var. Kapatınca kalınlık yalnızca baskı ve hıza göre değişir; sert bastırarak kaldırınca uç kalın kalır.
+- Yeniden açınca son inceltme uzunlukları geri gelir.
+
+### Alınan varlıklar değiştirilmeden dışa aktarılamaz
+- Web sitesinden ya da paket dosyasından alınan efektler, gradyanlar, damga kalemi setleri ve fırçalar değiştirilmeden dışa aktarılamaz; yalnızca adı değiştirilmiş kopyalar da öyle. Değiştirdikten sonra kendinizinki olarak dışa aktarabilirsiniz.
+- Birden çok varlık dışa aktarılırken değiştirilmemiş alınanlar dışarıda bırakılır ve kaç tane olduğu bildirilir.
+
+### AI sohbeti web sitesindeki efekt ve fırçaları bulup kullanır
+- **Web sitesinde varlık bul** açıkken (AI çizim ayarlarındaki kullanılabilir araçlar, varsayılan olarak açık), AI isteğe uyan bir site efekti ya da fırçası arar ve giriş alanının üstünde bir kart gösterir: önizleme, neden uyduğu, **İndir** / **Hayır, teşekkürler** ve **Web sitesinde gör**.
+- İndirirseniz AI onunla çizer (efekti ekler ya da fırçayla çizgi boyar). Bu indirmeler de varlığın indirme ve görüntülenme sayısına eklenir.
+- Bitince **Varlığı beğendiniz mi?** kartı çıkar; **Beğen** sitedeki varlığı beğenir (giriş gerekir).
+- AI artık sizin fırçalarınızla da boyayabilir (Fırça aracıyla aynı motor).
+
+### Gradyan aracında şekiller, bantlar, bloklar ve kirli gradyanlar
+- Gradyan aracının yeni grupları var: **Şekil** (doğrusal, yansıtılmış, radyal, elmas, kare, açı; tekrar, aynalı tekrar, renkleri ters çevir), **Bantlar ve bloklar** (keskin renk basamakları; kare blok başına bir renk), **Kirli** (güç, leke boyutu, tanecik/bulut/çizik stili, yeni desen düğmeli tohum) ve **Nereye boyanacak**.
+- **Nereye boyanacak** dolguyu sürüklenen dikdörtgenle sınırlar, saydam alanları korur (yalnızca var olan çizimin üstüne boyar, opaklığını korur) ve çizimin yerine geçmek yerine üstüne karıştırır.
+- **Tüm efektleri kapat** düz doğrusal gradyana döner.
+
+### Özel fırça şekilleri
+- Kalem'in Fırça grubu (gradyan kalemi, açma/yakma, titreklik, renk değiştirme fırçası ve şekil dış hatları da kullanır; Silgi hariç) ve Fırça aracının Uç grubu dördüncü bir şekil aldı: **Özel**. Altından bir resim şekli seçin, fırça o şekli fırça boyutunda basar. **Saydamlığı kullan** yarı saydam kısımların daha açık mı yoksa tam mı boyanacağını belirler.
+- **Şekil yap** seçimi, geçerli hücreyi ya da bir PNG dosyasını kendi şeklinize çevirir (kenar başına en fazla 64 px); diğer varlıklar gibi **Şekilleri yönet…** (Varlık Yöneticisi › Fırçalar) üzerinden yayımlayın.
+- Web sitesinde 12 resmî şekille yeni bir fırça şekilleri sekmesi var. Özel şekil kullanan bir fırça paylaşılınca şekli de yanında götürür.
+- 12 varsayılan şekil hazır gelir: yıldız, kalp, yaprak, ot öbeği, sıçrama, yumuşak bulut, pırıltı, kıllar, tebeşir tanesi, halka, yağmur damlası ve kar tanesi. Önizleme şeklin yanında onunla çizilmiş kesintisiz yatay, dalgalı ve dikey çizgileri gösterir.
+
+### AI Atölyesi: fırça şekilleri
+- **Efekt Oluşturucu** sekmesi artık **AI Atölyesi**; içinde **Efektler** ve **Fırça şekilleri** sayfaları var.
+- **Fırça şekilleri** sayfasında piksel piksel özel şekil çizin (sol tuş boyar, sağ tuş siler, yarı saydam pikseller için Opaklık, kenar başına en fazla 64 px). Açık çizimin hücresinden başlayın ya da düzenlemek için alınmış veya kaydedilmiş bir şekil seçin.
+- AI paneline "küçük bir akçaağaç yaprağı" gibi bir şey isteyin; AI şekli çizer ve örnek bir çizgiye bakarak düzeltir. Geri al önceki şekli getirir.
+- **Kaydet** şekli Kalem ve Fırça'nın özel şekil listesine ekler; **Kalemde kullan** hemen uygular, **Yayımla…** web sitesine yükler.
+
 ## v1.14.170 (2026-12-22)
 
 ### Özel fırçalarla Fırça aracı

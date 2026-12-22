@@ -2,6 +2,39 @@
 
 File ini adalah terjemahan dari CHANGELOG.md (teks asli berbahasa Inggris) yang menggunakan judul versi yang sama.
 
+## v1.14.171 (2026-12-22)
+
+### Runcingkan awal dan akhir bisa dimatikan
+- Grup Dinamika pada alat Kuas punya kotak centang **Runcingkan awal dan akhir**. Jika dimatikan, ketebalan hanya mengikuti tekanan dan kecepatan, jadi ujung tetap tebal saat diangkat sambil menekan kuat.
+- Menyalakannya lagi mengembalikan panjang peruncingan terakhir.
+
+### Aset yang diterima tidak bisa diekspor tanpa diubah
+- Efek, gradasi, set pena cap, dan kuas yang diterima dari situs web atau file paket tidak bisa diekspor jika belum diubah, begitu pula salinan yang hanya diganti nama. Setelah diubah, kamu bisa mengekspornya sebagai milikmu.
+- Saat mengekspor banyak aset, aset terima yang belum diubah dilewati dan jumlahnya diberitahukan.
+
+### Obrolan AI menemukan dan memakai efek dan kuas dari situs web
+- Dengan **Cari aset di situs web** aktif (alat yang tersedia di pengaturan menggambar AI, aktif secara bawaan), AI mencari efek atau kuas di situs yang cocok dengan permintaan dan menampilkan kartu di atas kolom input: pratinjau, alasan cocok, **Unduh** / **Tidak**, dan **Lihat di situs web**.
+- Jika diunduh, AI menggambar dengannya (menambahkan efek atau mewarnai goresan dengan kuas). Unduhan seperti ini juga dihitung ke jumlah unduhan dan tayangan aset.
+- Setelah selesai, kartu **Apakah Anda menyukai asetnya?** muncul; **Suka** menyukai aset itu di situs web (perlu masuk).
+- AI kini juga bisa mewarnai dengan kuasmu (mesin yang sama dengan alat Kuas).
+
+### Bentuk, pita, blok, dan gradasi kotor pada alat Gradasi
+- Alat Gradasi punya grup baru: **Bentuk** (linear, pantul, radial, belah ketupat, persegi, sudut; ulang, ulang cermin, balik urutan warna), **Pita dan blok** (tingkat warna tegas; satu warna per blok persegi), **Kotor** (kekuatan, ukuran noda, gaya butir/awan/goresan, seed dengan tombol pola baru), dan **Tempat mewarnai**.
+- **Tempat mewarnai** bisa membatasi isian ke persegi yang diseret, mempertahankan area transparan (hanya mewarnai di atas gambar dan menjaga opasitasnya), dan mencampur di atas gambar alih-alih menggantinya.
+- **Matikan semua efek** kembali ke gradasi linear biasa.
+
+### Bentuk kuas khusus
+- Grup Kuas pada Pensil (juga dipakai pensil gradasi, terangkan/gelapkan, dither, kuas ganti warna, dan garis tepi bentuk; bukan Penghapus) dan grup Ujung pada alat Kuas punya bentuk keempat, **Kustom**: pilih bentuk gambar di bawahnya, dan kuas mencap bentuk itu sesuai ukuran kuas. **Pakai transparansi** menentukan apakah bagian semi-transparan dicat lebih tipis atau penuh.
+- **Buat bentuk** mengubah seleksi, cel saat ini, atau file PNG menjadi bentuk milikmu (sampai 64 px per sisi); terbitkan dari **Kelola bentuk…** (Pengelola Aset › Kuas) seperti aset lain.
+- Situs web punya tab bentuk kuas baru dengan 12 bentuk resmi. Kuas yang memakai bentuk khusus membawa bentuknya saat dibagikan.
+- 12 bentuk bawaan sudah tersedia: bintang, hati, daun, rumpun rumput, cipratan, gumpalan awan, kilauan, bulu kuas, butiran kapur, cincin, tetes hujan, dan kepingan salju. Pratinjau menampilkan bentuknya di samping goresan menerus horizontal, bergelombang, dan vertikal dengannya.
+
+### Pembuat AI: bentuk kuas
+- Tab **Pembuat Efek** kini menjadi **Pembuat AI**, dengan halaman **Efek** dan **Bentuk kuas**.
+- Di **Bentuk kuas**, gambar bentuk khusus piksel demi piksel (tombol kiri mewarnai, kanan menghapus, Opasitas untuk piksel semi-transparan, sampai 64 px per sisi). Mulai dari cel gambar yang terbuka atau pilih bentuk yang diterima atau disimpan untuk diubah.
+- Minta panel AI sesuatu seperti "daun maple kecil", dan AI menggambar bentuknya lalu merapikannya sambil melihat goresan contoh. Urungkan mengembalikan bentuk sebelumnya.
+- **Simpan** menambahkannya ke daftar bentuk khusus Pensil dan Kuas; **Pakai di Pensil** langsung memakainya dan **Terbitkan…** mengunggahnya ke situs web.
+
 ## v1.14.170 (2026-12-22)
 
 ### Alat Kuas dengan kuas buatan sendiri

@@ -2,6 +2,39 @@
 
 Dies ist eine Übersetzung von CHANGELOG.md (englisches Original) mit denselben Versionsüberschriften.
 
+## v1.14.171 (2026-12-22)
+
+### Anfang und Ende verjüngen lässt sich ausschalten
+- Die Gruppe Dynamik des Pinsel-Werkzeugs hat das Kästchen **Anfang und Ende verjüngen**. Ausgeschaltet folgt die Strichbreite nur Druck und Tempo, sodass das Ende dick bleibt, wenn du mit starkem Druck absetzt.
+- Wieder eingeschaltet kommen die letzten Verjüngungslängen zurück.
+
+### Erhaltene Assets lassen sich nicht unverändert exportieren
+- Effekte, Verläufe, Stempelstift-Sets und Pinsel von der Website oder aus einer Paketdatei lassen sich unverändert nicht mehr exportieren, auch nicht nur umbenannte Kopien. Sobald du eines änderst, kannst du es als deines exportieren.
+- Beim Export mehrerer Assets bleiben die unveränderten erhaltenen weg, und es wird angezeigt, wie viele.
+
+### Der KI-Chat findet und nutzt Effekte und Pinsel der Website
+- Mit **Assets auf der Website suchen** (verfügbare Werkzeuge in den KI-Zeicheneinstellungen, standardmäßig an) sucht die KI einen passenden Effekt oder Pinsel auf der Website und zeigt über dem Eingabefeld eine Karte: Vorschau, warum er passt, **Herunterladen** / **Nein danke** und **Auf der Website ansehen**.
+- Nach dem Herunterladen zeichnet die KI damit (fügt den Effekt hinzu oder malt Striche mit dem Pinsel). Solche Downloads zählen zu den Downloads und Aufrufen des Assets.
+- Am Ende fragt eine Karte **Hat Ihnen das Asset gefallen?**; **Gefällt mir** vergibt ein Like auf der Website (Anmeldung nötig).
+- Die KI kann jetzt auch mit deinen Pinseln malen (dieselbe Engine wie das Pinsel-Werkzeug).
+
+### Verlaufswerkzeug mit Formen, Bändern, Blöcken und schmutzigen Verläufen
+- Das Verlaufswerkzeug hat neue Gruppen: **Form** (linear, gespiegelt, radial, Raute, Quadrat, Winkel; wiederholen, gespiegelt wiederholen, Farben umkehren), **Bänder und Blöcke** (harte Farbstufen; eine Farbe pro quadratischem Block), **Schmutz** (Stärke, Fleckgröße, Stil Körnung/Wolke/Kratzer, Seed mit Knopf für neues Muster) und **Wo malen**.
+- **Wo malen** beschränkt die Füllung auf das gezogene Rechteck, lässt transparente Bereiche frei (nur über vorhandene Pixel malen, Deckkraft behalten) und mischt über das Bild statt es zu ersetzen.
+- **Alle Effekte aus** kehrt zu einem einfachen linearen Verlauf zurück.
+
+### Eigene Pinselformen
+- Die Pinsel-Gruppe des Stifts (auch für Verlaufsstift, Abwedeln/Nachbelichten, Dithern, Farbe-ersetzen-Pinsel und Formumrisse; nicht für den Radierer) und die Gruppe Spitze des Pinsel-Werkzeugs haben eine vierte Form, **Eigene**: Wähle darunter eine Bildform, und der Pinsel stempelt diese Form in Pinselgröße. **Transparenz nutzen** bestimmt, ob halbtransparente Teile heller oder voll malen.
+- **Form erstellen** macht aus der Auswahl, der aktuellen Zelle oder einer PNG-Datei deine eigene Form (bis 64 px pro Seite); veröffentliche sie unter **Formen verwalten…** (Asset-Manager › Pinsel) wie andere Assets.
+- Die Website hat einen neuen Tab für Pinselformen mit 12 offiziellen Formen. Ein Pinsel mit eigener Form nimmt die Form beim Teilen mit.
+- 12 Standardformen sind dabei: Stern, Herz, Blatt, Grasbüschel, Spritzer, Wolkenbausch, Funkeln, Borsten, Kreidekörnung, Ring, Regentropfen und Schneeflocke. Die Vorschau zeigt die Form neben durchgehenden waagerechten, welligen und senkrechten Strichen damit.
+
+### KI-Werkstatt: Pinselformen
+- Der Tab **Effect Maker** heißt jetzt **KI-Werkstatt**, mit den Seiten **Effekte** und **Pinselformen**.
+- Unter **Pinselformen** zeichnest du eine eigene Form Pixel für Pixel (linke Taste malt, rechte radiert, Deckkraft für halbtransparente Pixel, bis 64 px pro Seite). Beginne mit der Zelle des offenen Bildes oder wähle eine erhaltene oder gespeicherte Form zum Bearbeiten.
+- Bitte das KI-Feld um etwas wie „ein kleines Ahornblatt“, und die KI zeichnet die Form und verfeinert sie anhand eines Probestrichs. Rückgängig holt die vorige Form zurück.
+- **Speichern** fügt sie der Liste eigener Formen von Stift und Pinsel hinzu; **Für Stift verwenden** setzt sie sofort ein, **Veröffentlichen…** lädt sie auf die Website.
+
 ## v1.14.170 (2026-12-22)
 
 ### Pinsel-Werkzeug mit eigenen Pinseln
