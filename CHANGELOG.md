@@ -27,6 +27,7 @@ When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This 
 - The Pencil's Brush box (also used by Gradient Pencil, Dodge/Burn, Dither, Replace Color brush and shape outlines; not the Eraser) and the Brush tool's Tip box have a fourth shape, **Custom**: pick a picture shape below it, and the brush stamps that shape at the brush size. **Use transparency** decides whether semi-transparent parts paint lighter or fully.
 - **Make a shape** turns the selection, the current cel or a PNG file into your own shape (up to 64 px a side); publish it from **Manage shapes…** (Asset Manager › Brushes) like other assets.
 - The website has a new Brush tips tab with 12 official shapes (star, heart, leaf, grass, splatter, cloud, sparkle, bristles, chalk, ring, raindrop, snowflake). A brush that uses a custom shape carries the shape with it when shared.
+- Twelve default shapes come built in: star, heart, leaf, grass tuft, splatter, cloud puff, sparkle, bristles, chalk grain, ring, raindrop and snowflake.
 
 ### AI Maker: brush shapes
 - The **Effect Maker** workspace tab is now **AI Maker**, with **Effects** and **Brush shapes** pages.
