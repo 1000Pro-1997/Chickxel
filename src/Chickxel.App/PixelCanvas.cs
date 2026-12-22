@@ -2097,7 +2097,7 @@ public sealed partial class PixelCanvas : Control
         var cells = new HashSet<Point>();
         var brush = CursorBrush;
         foreach (var p in StrokeLine(from, to, OrthogonalStroke(_ctx.Tool)))
-            cells.UnionWith(Raster.Brush(p.X, p.Y, brush.Size, brush.Shape));
+            foreach (var o in brush.Offsets) cells.Add(new Point(p.X + o.X, p.Y + o.Y));
         var c = _ctx.Tool is ToolKind.Pencil or ToolKind.Brush && _ctx.Primary.A != 0 ? _ctx.Primary : Color32.White;
         FillCells(g, Targets(cells), new SolidColorBrush(Color.FromArgb(150, c.R, c.G, c.B)));
     }
@@ -2148,7 +2148,7 @@ public sealed partial class PixelCanvas : Control
         var brush = CursorBrush;
         if (_ctx.MirrorX || _ctx.MirrorY) DrawMirrorGhosts(g, new HashSet<Point>(brush.Offsets.Select(o => new Point(p.X + o.X, p.Y + o.Y))));
         int size = brush.Size, start = brush.Start;
-        if (brush.Shape == BrushShape.Square || size <= 2)
+        if (!brush.IsCustom && (brush.Shape == BrushShape.Square || size <= 2))
         {
             var r = ImageToScreen(new Rectangle(p.X - start, p.Y - start, size, size));
             g.DrawRectangle(null, CursorBlackPen, new Rect(r.X - 0.5, r.Y - 0.5, r.Width + 1, r.Height + 1));
@@ -2466,7 +2466,7 @@ public sealed partial class PixelCanvas : Control
                 else foreach (var p in StrokeLine(strokeFrom, px, _strokeOrthogonal)) StampAt(p);
                 // Shift+클릭 직선은 선 도형과 같이 곧은 선으로(픽셀로 3D 만들기)
                 if (strokeFrom != px && tool is ToolKind.Pencil or ToolKind.GradientPencil)
-                    _shapeVector = (strokeFrom, px, [.. StrokeLine(strokeFrom, px, _strokeOrthogonal).SelectMany(p => Raster.Brush(p.X, p.Y, _ctx.BrushSize, _ctx.BrushShape))]);
+                    _shapeVector = (strokeFrom, px, [.. StrokeLine(strokeFrom, px, _strokeOrthogonal).SelectMany(p => BrushCells(p))]);
                 _ctx.NotifyPixels();
                 BeginStrokeTracking(px, imageAt);
                 _drag = DragMode.Stroke;
@@ -2934,6 +2934,7 @@ public sealed partial class PixelCanvas : Control
 
     private void BeginPixelStroke(ToolKind tool, MouseButton button, Point start)
     {
+        _tipApplied.Clear();
         var img = _ctx.BeginCelEdit()!;
         _shapeVector = null;
         _strokeBase = img.Clone();
@@ -3075,6 +3076,38 @@ public sealed partial class PixelCanvas : Control
     }
 
     /// <summary>점들을 칠한다(<see cref="Raster.Plot"/> + 캔버스 밖 칸, 선택 영역 밖은 무시). 적용 프레임 기록에는 색 넣기로 남긴다.</summary>
+    /// <summary>연필 쪽 도장(커스텀 모양이면 그 모양)이 <paramref name="p"/>에 덮는 칸.</summary>
+    private List<Point> BrushCells(Point p)
+    {
+        var offsets = _ctx.Brush.Offsets;
+        var cells = new List<Point>(offsets.Count);
+        foreach (var o in offsets) cells.Add(new Point(p.X + o.X, p.Y + o.Y));
+        return cells;
+    }
+
+    /// <summary>획 안에서 칸마다 칠한 가장 진한 덮음(투명도를 쓰는 커스텀 모양 연필 — 겹쳐도 더 진해지지 않게).</summary>
+    private readonly Dictionary<Point, byte> _tipApplied = [];
+
+    /// <summary>투명도를 쓰는 커스텀 모양 연필 도장: 칸마다 덮는 정도만큼 획 시작 때 색 위에 섞는다(브러시 도구와 같은 규칙).</summary>
+    private void BlendTip(PixelImage img, Point p, IReadOnlyList<float> coverages, PixelMask? clip)
+    {
+        var offsets = _ctx.Brush.Offsets;
+        for (int i = 0; i < offsets.Count; i++)
+        {
+            byte a = BrushComposite.ToByte(coverages[i]);
+            if (a == 0) continue;
+            foreach (var m in Targets([new Point(p.X + offsets[i].X, p.Y + offsets[i].Y)]))
+            {
+                if (clip is { } c && !c.Contains(m) || !CanPaint(img, m)) continue;
+                if (_tipApplied.TryGetValue(m, out var previous) && previous >= a) continue;
+                _tipApplied[m] = a;
+                Put(img, m, BrushComposite.Apply(BaseAt(m), _strokeColor, a));
+                RecordOp(img, m, a == 255 ? new PixelOp(PixelOpKind.Set, _strokeColor)
+                    : new PixelOp(PixelOpKind.BrushOver, _strokeColor.WithAlpha((byte)((_strokeColor.A * a + 127) / 255))));
+            }
+        }
+    }
+
     private void Plot(PixelImage img, IEnumerable<Point> points, Color32 color, PixelMask? clip)
     {
         if (_frameOps is not null)
@@ -3128,7 +3161,7 @@ public sealed partial class PixelCanvas : Control
             if (draw is { } d) stroke.Record(Targets([d]).Where(Inside), distance);
             return;
         }
-        stroke.Record(Targets(Raster.Brush(p.X, p.Y, _ctx.BrushSize, _ctx.BrushShape)).Where(Inside), distance);
+        stroke.Record(Targets(BrushCells(p)).Where(Inside), distance);
     }
 
     private void StampAt(Point p)
@@ -3138,7 +3171,7 @@ public sealed partial class PixelCanvas : Control
         switch (_strokeTool)
         {
             case ToolKind.Dither:
-                foreach (var m in Targets(Raster.Brush(p.X, p.Y, _ctx.BrushSize, _ctx.BrushShape)))
+                foreach (var m in Targets(BrushCells(p)))
                     if (clip is null || clip.Value.Contains(m))
                     {
                         var color = Raster.DitherUsesPrimary(m.X, m.Y, _ctx.DitherPattern) ? _strokeColor : _strokeColor2;
@@ -3150,7 +3183,7 @@ public sealed partial class PixelCanvas : Control
             {
                 float amount = _ctx.DodgeStrength / 100f;
                 var mode = _ctx.DodgeMode;
-                foreach (var m in Targets(Raster.Brush(p.X, p.Y, _ctx.BrushSize, _ctx.BrushShape)))
+                foreach (var m in Targets(BrushCells(p)))
                     if ((clip is null || clip.Value.Contains(m)) && CanPaint(img, m) && _visited!.Add(m))
                     {
                         Put(img, m, DodgeBurn.Apply(PixelAt(img, m), _strokeLighten, amount, mode));
@@ -3160,7 +3193,7 @@ public sealed partial class PixelCanvas : Control
             }
             case ToolKind.ReplaceBrush:
                 // 다른 프레임에서는 같은 자리의 그 프레임 색이 획을 시작한 색과 같을 때 바꾸므로, 덮은 칸은 모두 기록한다.
-                foreach (var m in Targets(Raster.Brush(p.X, p.Y, _ctx.BrushSize, _ctx.BrushShape)))
+                foreach (var m in Targets(BrushCells(p)))
                     if ((clip is null || clip.Value.Contains(m)) && CanPaint(img, m))
                     {
                         RecordOp(img, m, new PixelOp(PixelOpKind.Replace, _strokeColor));
@@ -3184,7 +3217,7 @@ public sealed partial class PixelCanvas : Control
                 if (draw is { } d) EraseCells(Targets([d]));
                 return;
             }
-            EraseCells(Targets(Raster.Brush(p.X, p.Y, _ctx.BrushSize, _ctx.BrushShape)));
+            EraseCells(Targets(BrushCells(p)));
             return;
         }
         if (_ppStroke is not null)
@@ -3200,7 +3233,12 @@ public sealed partial class PixelCanvas : Control
             if (draw is { } d) Plot(img, Targets([d]), _strokeColor, clip);
             return;
         }
-        Plot(img, Targets(Raster.Brush(p.X, p.Y, _ctx.BrushSize, _ctx.BrushShape)), _strokeColor, clip);
+        if (_ctx.Brush.Coverages is { } coverages && _strokeTool == ToolKind.Pencil)
+        {
+            BlendTip(img, p, coverages, clip);
+            return;
+        }
+        Plot(img, Targets(BrushCells(p)), _strokeColor, clip);
 
         // 강도·채널 지우기: 획 시작 때 색에서 한 번만 줄인다(한 획 안에서 겹쳐 문질러도 더 줄지 않음)
         void EraseCells(IEnumerable<Point> cells)
@@ -3288,7 +3326,7 @@ public sealed partial class PixelCanvas : Control
         var set = new HashSet<Point>();
         var list = new List<Point>();
         foreach (var p in pts)
-            foreach (var b in Raster.Brush(p.X, p.Y, _ctx.BrushSize, _ctx.BrushShape))
+            foreach (var b in BrushCells(p))
                 if (set.Add(b)) list.Add(b);
         return list;
     }

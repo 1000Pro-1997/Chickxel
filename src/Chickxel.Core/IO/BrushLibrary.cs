@@ -113,10 +113,13 @@ public static class BrushFormat
     }
 
     /// <summary>base64 PNG 모양(<see cref="BrushTip.FromPng"/>). 아니면 null.</summary>
-    internal static BrushTip? ReadTip(JsonNode node)
+    internal static BrushTip? ReadTip(JsonNode node) => AssetJson.String(node) is { Length: > 0 } text ? ParseTip(text) : null;
+
+    /// <summary>base64 PNG 글을 모양으로(<see cref="BrushTip.FromPng"/>). 아니면 null.</summary>
+    public static BrushTip? ParseTip(string base64)
     {
-        if (AssetJson.String(node) is not { Length: > 0 } text || text.Length > BrushTip.MaxPngBytes * 4 / 3 + 8) return null;
-        try { return BrushTip.FromPng(Convert.FromBase64String(text)); }
+        if (base64.Length > BrushTip.MaxPngBytes * 4 / 3 + 8) return null;
+        try { return BrushTip.FromPng(Convert.FromBase64String(base64)); }
         catch (FormatException) { return null; }
     }
 

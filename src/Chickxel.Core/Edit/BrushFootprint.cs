@@ -34,6 +34,10 @@ public sealed class BrushFootprint
     public int Start => (Size - 1) / 2;
     /// <summary>중심 기준 오프셋(위에서 아래, 왼쪽에서 오른쪽 순).</summary>
     public IReadOnlyList<Point> Offsets { get; }
+    /// <summary>커스텀 모양(<see cref="BrushTip"/>)으로 만든 도장인지(사각·원·마름모가 아님).</summary>
+    public bool IsCustom { get; }
+    /// <summary>칸마다 덮는 정도(0~1, <see cref="Offsets"/>와 같은 차례). 모두 꽉 칠하면 null(투명도를 쓰는 커스텀 모양만 있음).</summary>
+    public IReadOnlyList<float>? Coverages { get; }
 
     private BrushFootprint(BrushShape shape, int size)
     {
@@ -50,6 +54,19 @@ public sealed class BrushFootprint
                 offsets.Add(new Point(x - start, y - start));
             }
         Offsets = offsets;
+    }
+
+    /// <summary>커스텀 모양의 칸들(중심 기준 오프셋, 덮는 정도)로 만든 도장. 한 변 = 칸들을 담는 가장 긴 변.</summary>
+    internal BrushFootprint(IReadOnlyList<(Point Offset, float Coverage)> cells)
+    {
+        IsCustom = true;
+        Shape = BrushShape.Square;
+        int reach = cells.Count == 0 ? 0 : cells.Max(c => Math.Max(Math.Max(-c.Offset.X, c.Offset.X), Math.Max(-c.Offset.Y, c.Offset.Y)));
+        Size = Math.Max(1, reach * 2 + 1);
+        _mask = new bool[Size * Size];
+        Offsets = cells.Select(c => c.Offset).ToArray();
+        foreach (var o in Offsets) _mask[(o.Y + Start) * Size + o.X + Start] = true;
+        Coverages = cells.Any(c => c.Coverage < 1) ? cells.Select(c => c.Coverage).ToArray() : null;
     }
 
     /// <summary>(모양, 크기)의 도장. 크기는 1~<see cref="MaxSize"/>로 맞춘다.</summary>
