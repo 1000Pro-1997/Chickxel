@@ -421,6 +421,29 @@ public sealed class AppSettings
         get => new(Math.Max(0, UndoHistoryKeepDays), Math.Max(0, UndoHistoryMaxMegabytes));
         set { UndoHistoryKeepDays = value.Days; UndoHistoryMaxMegabytes = value.MaxMegabytes; }
     }
+
+    // 성능(환경 설정 › 성능 — Chickxel.Core.Edit.RenderTuning에 넣는다)
+    /// <summary>스크립트 효과의 큰 배열을 다시 쓰고, 계산이 멈추면 남은 메모리를 운영체제에 돌려준다.</summary>
+    public bool RenderReleaseMemory { get; set; } = true;
+    /// <summary>동시에 계산할 작업 수(0 = 자동: 코어 절반과 메모리 2GB마다 하나 중 작은 것).</summary>
+    public int RenderWorkers { get; set; }
+    /// <summary>메모리에서 밀려난 프레임 결과를 임시 폴더에 두고 다시 쓴다.</summary>
+    public bool RenderDiskCache { get; set; } = true;
+    /// <summary>디스크 캐시 용량 상한(MB).</summary>
+    public int RenderDiskCacheMegabytes { get; set; } = Chickxel.Core.Edit.RenderTuning.DefaultDiskCacheMegabytes;
+
+    /// <summary>성능 설정을 계산하는 쪽(<see cref="Chickxel.Core.Edit.RenderTuning"/>)에 넣는다(시작할 때·설정 창을 닫을 때).</summary>
+    public void ApplyRenderTuning()
+    {
+        Chickxel.Core.Edit.RenderTuning.ReuseArrays = RenderReleaseMemory;
+        Chickxel.Core.Edit.RenderTuning.ReleaseMemory = RenderReleaseMemory;
+        Chickxel.Core.Edit.RenderTuning.WorkerSetting = Math.Clamp(RenderWorkers, 0, Chickxel.Core.Edit.RenderTuning.MaxWorkers);
+        Chickxel.Core.Edit.RenderTuning.DiskCache = RenderDiskCache;
+        Chickxel.Core.Edit.RenderTuning.DiskCacheMegabytes = Math.Clamp(RenderDiskCacheMegabytes,
+            Chickxel.Core.Edit.RenderTuning.MinDiskCacheMegabytes, Chickxel.Core.Edit.RenderTuning.MaxDiskCacheMegabytes);
+        Chickxel.Core.Edit.RenderTuning.NotifyChanged();
+    }
+
     /// <summary>사용자 단축키: 명령 Id("분류/이름") → 키 표기 목록(빈 목록 = 단축키 없음). 기본값과 다른 명령만 담는다.</summary>
     public Dictionary<string, List<string>>? Shortcuts { get; set; }
 

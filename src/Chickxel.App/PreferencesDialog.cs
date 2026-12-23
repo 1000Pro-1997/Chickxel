@@ -7,7 +7,8 @@ namespace Chickxel.App;
 
 /// <summary>
 /// 환경 설정: 일반(화면 언어·번역 CSV 내보내기/언어 추가, 실행취소 횟수, 실행취소 기록 남기기·보관 기간·용량, 자동 저장, 앱 휴지통 보관 기간·용량, 업데이트 자동 확인, 설정 초기화) + 단축키(명령마다 바꾸기·추가·없음·기본값, 모두 기본값, JSON 내보내기·불러오기)
-/// + AI(상태 창 열기) + AI 참고 자료(폴더 위치·열기, 기본 예시 보이기) + 프리셋(지운 기본 프리셋 되돌리기 — 자동 최적화·그라데이션) + 영상(ffmpeg 위치 — 영상·AVIF·HEIC 열기).
+/// + AI(상태 창 열기) + AI 참고 자료(폴더 위치·열기, 기본 예시 보이기) + 프리셋(지운 기본 프리셋 되돌리기 — 자동 최적화·그라데이션) + 영상(ffmpeg 위치 — 영상·AVIF·HEIC 열기)
+/// + 성능(큰 배열 다시 쓰기·남은 메모리 돌려주기, 동시 계산 작업 수, 디스크 캐시 — <see cref="RenderTuning"/>).
 /// 외부 AI 연결은 AI 메뉴의 따로 창(<see cref="Ai.ExternalAiDialog"/>)에 있다.
 /// 단축키는 키 또는 마우스 4·5번 단추(+ 수정자)이고, 서로 겹치지 않게 한다(이미 쓰는 키를 지정하면 그 명령에서 빼도 되는지 묻는다).
 /// </summary>
@@ -38,6 +39,8 @@ public sealed class PreferencesDialog : DialogBase
     /// <summary>고른 참고 자료 폴더(null = 기본 폴더).</summary>
     private string? _refsFolder;
     private readonly TextBox _ffmpegBox;
+    private readonly CheckBox _releaseMemory, _workersAuto, _diskCache;
+    private readonly NumericUpDown _workers, _diskMb;
     /// <summary>키를 기다리는 명령과 방식(true = 바꾸기, false = 추가). 없으면 null.</summary>
     private (string Id, bool Replace)? _capture;
 
@@ -311,6 +314,43 @@ public sealed class PreferencesDialog : DialogBase
                 .Tip(UiStrings.Assets_RestoreGradientsTip),
             presetsStatus))).HelpAt(page, anchor: "Presets");
 
+        // 성능: 메모리 돌려주기 · 동시 계산 · 디스크 캐시(어느 값이든 결과 그림은 같음 — RenderTuning)
+        var perf = App.Settings;
+        _releaseMemory = Ui.Check(UiStrings.Prefs_Perf_Release, perf.RenderReleaseMemory);
+        var memoryGroup = Ui.Group(UiStrings.Prefs_Perf_MemoryTitle, Ui.Row(_releaseMemory, Ui.InfoBadge(UiStrings.Prefs_Perf_ReleaseInfo)));
+        int autoWorkers = RenderTuning.AutoWorkers(Environment.ProcessorCount, RenderTuning.MachineMemory);
+        _workersAuto = Ui.Check(UiStrings.Prefs_Perf_WorkersAuto, perf.RenderWorkers <= 0);
+        _workers = Ui.Num(1, RenderTuning.MaxWorkers, perf.RenderWorkers > 0 ? Math.Min(perf.RenderWorkers, RenderTuning.MaxWorkers) : autoWorkers, 70)
+            .RecentKey("render.workers");
+        void SyncWorkers() => _workers.IsEnabled = !_workersAuto.On();
+        _workersAuto.IsCheckedChanged += (_, _) => SyncWorkers();
+        SyncWorkers();
+        var autoNote = Ui.Label(UiStrings.FormatPrefs_Perf_WorkersAutoNote(count: autoWorkers));
+        autoNote.Foreground = AppTheme.DimTextBrush;
+        var workersGroup = Ui.Group(UiStrings.Prefs_Perf_WorkersTitle,
+            Ui.Row(Ui.Label(UiStrings.Prefs_Perf_WorkersCount), _workers, _workersAuto, autoNote, Ui.InfoBadge(UiStrings.Prefs_Perf_WorkersInfo)));
+        _diskCache = Ui.Check(UiStrings.Prefs_Perf_DiskUse, perf.RenderDiskCache);
+        _diskMb = Ui.Num(RenderTuning.MinDiskCacheMegabytes, RenderTuning.MaxDiskCacheMegabytes,
+                Math.Clamp(perf.RenderDiskCacheMegabytes, RenderTuning.MinDiskCacheMegabytes, RenderTuning.MaxDiskCacheMegabytes), 90)
+            .Presets(256, 512, 1024, 2048, 4096, 8192, 16384).Unit("MB").RecentKey("render.diskcache.mb");
+        void SyncDisk() => _diskMb.IsEnabled = _diskCache.On();
+        _diskCache.IsCheckedChanged += (_, _) => SyncDisk();
+        SyncDisk();
+        var diskUsage = Ui.Label("");
+        diskUsage.Foreground = AppTheme.DimTextBrush;
+        void ShowDiskUsage() => diskUsage.Text = UiStrings.FormatPrefs_Perf_DiskUsage(size: AppTrash.FormatSize(Chickxel.Core.Edit.RenderDiskCache.Shared.Bytes));
+        ShowDiskUsage();
+        var diskClear = Ui.ActionButton(VectorIcon.Trash, UiStrings.Prefs_Perf_DiskClear, (_, _) =>
+        {
+            Chickxel.Core.Edit.RenderDiskCache.Shared.Clear();
+            ShowDiskUsage();
+        }).Tip(UiStrings.Prefs_Perf_DiskClearTip);
+        var diskGroup = Ui.Group(UiStrings.Prefs_Perf_DiskTitle, Ui.Stack(
+            Ui.Row(_diskCache, Ui.InfoBadge(UiStrings.Prefs_Perf_DiskInfo)),
+            Ui.Row(Ui.Label(UiStrings.Prefs_Perf_DiskLimit), _diskMb),
+            Ui.Row(diskUsage, diskClear)));
+        var performance = Ui.Stack(memoryGroup, workersGroup, diskGroup).HelpAt(page);
+
         var tabs = new TabView();
         tabs.AddPage(UiStrings.S_PreferencesDialog_PreferencesDialog_2626F2C3C7, general.HelpAt(page, anchor: "General tab"));
         tabs.AddPage(UiStrings.S_PreferencesDialog_PreferencesDialog_DA9395C360, shortcuts.HelpAt(keysPage, anchor: "Shortcuts tab"));
@@ -318,10 +358,11 @@ public sealed class PreferencesDialog : DialogBase
         tabs.AddPage(UiStrings.Refs_Prefs_Tab, references);
         tabs.AddPage(UiStrings.Presets_Prefs_Tab, presets);
         tabs.AddPage(UiStrings.Ffmpeg_Prefs_Tab, video);
+        tabs.AddPage(UiStrings.Prefs_Perf_Tab, performance);
         tabs.Strip.HelpAt(0, page, anchor: "General tab").HelpAt(1, keysPage, anchor: "Shortcuts tab").HelpAt(2, page, anchor: "AI Status")
-            .HelpAt(3, page, anchor: "AI references").HelpAt(4, page, anchor: "Presets").HelpAt(5, page, anchor: "Video (ffmpeg)");
+            .HelpAt(3, page, anchor: "AI references").HelpAt(4, page, anchor: "Presets").HelpAt(5, page, anchor: "Video (ffmpeg)").HelpAt(6, page);
         // 탭 안의 빈 곳(줄 사이)도 그 탭의 자리로 가게 바탕을 칠한다(투명).
-        foreach (var content in new Panel[] { general, shortcuts, ai, references, presets, video }) content.Background = Brushes.Transparent;
+        foreach (var content in new Panel[] { general, shortcuts, ai, references, presets, video, performance }) content.Background = Brushes.Transparent;
         Body.Children.Add(tabs);
         RebuildRows();
         // 키를 기다리는 중이면 어떤 키든(Enter·Tab 포함) 단축키로 받는다. 마우스는 옆 단추(4·5번)만 받고 다른 단추·휠은 평소대로 둔다.
@@ -421,6 +462,12 @@ public sealed class PreferencesDialog : DialogBase
     public bool NotifyWhenActive => _notifyWhenActive.On();
     /// <summary>명령 Id → 정한 단축키(모든 명령).</summary>
     public IReadOnlyDictionary<string, List<KeyChord>> Keys => _keys;
+    /// <summary>큰 배열 다시 쓰기·남은 메모리 돌려주기(성능 탭).</summary>
+    public bool RenderReleaseMemory => _releaseMemory.On();
+    /// <summary>동시 계산 작업 수(0 = 자동).</summary>
+    public int RenderWorkers => _workersAuto.On() ? 0 : (int)_workers.NumValue();
+    public bool RenderDiskCache => _diskCache.On();
+    public int RenderDiskCacheMegabytes => (int)_diskMb.NumValue();
 
     /// <summary>일반 탭 두 칸(왼쪽·오른쪽) 안 설명 글의 최대 폭 — 창이 1000px 남짓을 넘지 않게.</summary>
     private const double ColumnText = 430;

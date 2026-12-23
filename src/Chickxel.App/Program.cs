@@ -49,8 +49,16 @@ public sealed class App : Application
     /// <summary>시작할 때 읽은 설정(화면 언어를 정하려고 창보다 먼저 읽음 — <see cref="LoadSettings"/>). 메인 창이 그대로 쓴다.</summary>
     public static AppSettings Settings { get; private set; } = new();
 
-    /// <summary>설정 파일을 읽어 <see cref="Settings"/>로 둔다. 창을 만들기 전 시작할 때만 부른다(앱·가이드 샷).</summary>
-    public static void LoadSettings() => Settings = AppSettings.Load();
+    /// <summary>
+    /// 설정 파일을 읽어 <see cref="Settings"/>로 둔다. 창을 만들기 전 시작할 때만 부른다(앱·가이드 샷). 성능 설정을 계산 쪽에 넣고,
+    /// 갑자기 꺼진 앞 실행이 남긴 디스크 캐시는 작업 스레드에서 지운다.
+    /// </summary>
+    public static void LoadSettings()
+    {
+        Settings = AppSettings.Load();
+        Settings.ApplyRenderTuning();
+        Task.Run(Chickxel.Core.Edit.RenderDiskCache.DeleteStale);
+    }
 
     /// <summary>창이 닫힌 뒤 앱을 새로 띄울지(화면 언어를 바꾸고 "지금 다시 시작"). 닫기를 취소하면 다시 false.</summary>
     public static bool RestartOnExit { get; set; }
@@ -172,6 +180,7 @@ static class Program
         int exitCode = CrashGuard.Run(BuildAvaloniaApp(), args);
         // 백그라운드에서 쓰던 설정이 끝나기를 기다린다(다시 띄울 새 앱이 마지막 설정을 읽게).
         AppSettings.Flush();
+        Chickxel.Core.Edit.RenderDiskCache.Shared.DeleteFolder();
         if (App.RestartOnExit) Relaunch();
         return exitCode;
     }

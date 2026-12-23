@@ -2327,6 +2327,11 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         _settings.NotifyWhenActive = dlg.NotifyWhenActive;
         UpdateDiscord();
         _settings.FfmpegPath = dlg.FfmpegPath;
+        _settings.RenderReleaseMemory = dlg.RenderReleaseMemory;
+        _settings.RenderWorkers = dlg.RenderWorkers;
+        _settings.RenderDiskCache = dlg.RenderDiskCache;
+        _settings.RenderDiskCacheMegabytes = dlg.RenderDiskCacheMegabytes;
+        _settings.ApplyRenderTuning();
         // 끄면 기다리던 자동 저장도 바로 멈춘다. 바꾼 시간은 다음 편집부터.
         _settings.AutoSave = dlg.AutoSave;
         _settings.AutoSaveIdleSeconds = dlg.AutoSaveIdleSeconds;
@@ -2382,6 +2387,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
             _refsWindow?.Reload();
         }
         ApplyEditorSettings();
+        _settings.ApplyRenderTuning();
         await ApplyExternalMcpAsync();
         _mcp?.SetChatTools(Ai.McpToolAccess.From(_settings.AiChatAssist));
         ApplyShortcuts();

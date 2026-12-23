@@ -338,10 +338,11 @@ public sealed class ScriptEffectProgram
     /// <paramref name="source"/>는 여백을 넣은 그림 안의 원본 자리(<c>ctx.source</c>). 실패하면 그림은 그대로 두고
     /// <see cref="ScriptEffectException"/>을, 취소되면 <see cref="OperationCanceledException"/>을 던진다.
     /// 빠른 경로가 JS와 결과가 갈릴 자리에 닿으면 그 호출만 Jint로 다시 그린다. 한도는 그림 크기에 비례한다(<see cref="ScriptLimits.ForPixels"/> — 두 길이 같은 값).
+    /// <paramref name="patient"/>면 문장 한도가 <see cref="ScriptLimits.PatientFactor"/>배(<see cref="ScriptLimits.Patient"/>) — 취소할 수 있는 작업 스레드 계산에서만.
     /// 돌려주는 값은 render가 <c>ctx.movePivot(dx, dy)</c>로 알린 이번 프레임의 이동 합(px, 부르지 않았으면 0).
     /// </summary>
     public PointF Render(PixelImage image, Rectangle source, ScriptFrameContext context, IReadOnlyDictionary<string, object>? settings = null,
-        CancellationToken cancel = default)
+        CancellationToken cancel = default, bool patient = false)
     {
         var values = NormalizeSettings(settings);
         // 3D 오브젝트 레이어의 변형은 모델을 다시 그려 효과 앞에서 입혔다(LayerEffects) — 그 밖의 그림은 평평한 판으로 보고 여기서
@@ -349,8 +350,8 @@ public sealed class ScriptEffectProgram
             FlatTransform.Apply(image, Transform(ModelTransform.Identity, context, values, is3d: false, cancel), LayerEffects.PivotIn(context.Pivot, source));
         if (!HasRender) return PointF.Empty;
         // 빠른 경로는 그림 크기에 제한이 없다(메모리가 허락하는 만큼 — 기본 효과와 같음). Jint는 JS 배열 한도(MaxArrayLength) 안의 그림만
-        if (!t_jintOnly && Fast is { } fast && fast.WithLimits(CallLimits(image)).TryRender(image, source, context, values, cancel, out var moved)) return moved;
-        return RenderOnJint(image, source, context, values, cancel);
+        if (!t_jintOnly && Fast is { } fast && fast.WithLimits(CallLimits(image, patient)).TryRender(image, source, context, values, cancel, out var moved)) return moved;
+        return RenderOnJint(image, source, context, values, cancel, patient);
     }
 
     /// <summary>
@@ -378,10 +379,10 @@ public sealed class ScriptEffectProgram
 
     [ThreadStatic] private static TimeSpan? t_timeout;
 
-    // render 한 번의 한도: 그림 크기 비례(ScriptLimits.ForPixels), 시험이 시간 한도를 바꿨으면 그 값
-    private ScriptLimits CallLimits(PixelImage image)
+    // render 한 번의 한도: 그림 크기 비례(ScriptLimits.ForPixels), 취소할 수 있는 계산이면 문장 몫을 넉넉히(ScriptLimits.Patient), 시험이 시간 한도를 바꿨으면 그 값
+    private ScriptLimits CallLimits(PixelImage image, bool patient)
     {
-        var limits = Limits.ForPixels((long)image.Width * image.Height);
+        var limits = (patient ? Limits.Patient() : Limits).ForPixels((long)image.Width * image.Height);
         return t_timeout is { } timeout ? limits with { Timeout = timeout } : limits;
     }
 
@@ -416,12 +417,12 @@ public sealed class ScriptEffectProgram
 
     /// <summary>Jint로 render(<paramref name="values"/>는 <see cref="NormalizeSettings"/>를 거친 값). <c>ctx.movePivot</c>으로 알린 이동 합(px)을 돌려준다.</summary>
     internal PointF RenderOnJint(PixelImage image, Rectangle source, ScriptFrameContext context, IReadOnlyDictionary<string, object> values,
-        CancellationToken cancel)
+        CancellationToken cancel, bool patient = false)
     {
         if ((long)image.Width * image.Height * 4 > Limits.MaxArrayLength)
             throw new ScriptEffectException(new(ScriptErrorKind.Memory,
                 DomainStrings.FormatScript_ImageTooLarge(width: image.Width, height: image.Height), 0, 0));
-        return ScriptSandbox.Run(Limits, CallLimits(image), cancel, sandbox =>
+        return ScriptSandbox.Run(Limits, CallLimits(image, patient), cancel, sandbox =>
         {
             var declaration = sandbox.Declare(_script);
             var s = ScriptHostApi.CreateSettings(sandbox.Engine, Settings, values);

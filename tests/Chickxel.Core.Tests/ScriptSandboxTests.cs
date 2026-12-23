@@ -224,6 +224,24 @@ public class ScriptSandboxTests
         Assert.Equal(ScriptErrorKind.Statements, RenderFails(program).Kind);
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void Cancellable_render_allows_more_statements_but_still_stops_an_infinite_loop(bool jintOnly)
+    {
+        using var path = jintOnly ? ScriptEffectProgram.UseJintOnly() : null;
+        // 약 500만 문장: 기본 한도(200만)는 넘고 넉넉한 한도(10배)에는 든다
+        var heavy = Program(WithRender("let n = 0;\nfor (let i = 0; i < 5000000; i++) { n++; }\nimg.data[0] = 99;"));
+        Assert.Equal(ScriptErrorKind.Statements, RenderFails(heavy).Kind);
+        var image = Filled(4, 4, new Color32(10, 20, 30));
+        heavy.Render(image, image.Bounds, ScriptFrameContext.Still, null, CancellationToken.None, patient: true);
+        Assert.Equal(99, image[0, 0].R);
+        var loop = Program(WithRender("for (;;) {}"));
+        var error = Assert.Throws<ScriptEffectException>(()
+            => loop.Render(image, image.Bounds, ScriptFrameContext.Still, null, CancellationToken.None, patient: true));
+        Assert.Equal(ScriptErrorKind.Statements, error.Kind);
+    }
+
     [Fact]
     public void Limit_while_reading_the_declaration_is_a_parse_error()
     {

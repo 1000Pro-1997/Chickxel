@@ -9,6 +9,13 @@ When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This 
 - While a frame is being computed, that frame's part of the effect bar in the timeline is dark and fills up from the left as it progresses.
 - The saving and exporting overlay has a **Cancel** button (or Esc). A cancelled save leaves the previous file as it was and keeps the document marked as modified.
 - Saving reuses the first frame the editor has already computed as the file thumbnail, so heavy effects are not computed a second time while saving.
+- A script effect that is heavy but finishes (such as Swirl Lines on a large, fully filled canvas) is no longer stopped halfway for running too many statements: canvas, save and export computations, which show progress and can be cancelled, allow 10 times as many statements.
+
+### Performance settings: memory, parallel rendering and disk cache
+- Preferences has a new **Performance** tab. Every option leaves the resulting images exactly the same.
+- **Reuse large arrays and give back unused memory**: script effects reuse their large number arrays instead of allocating new ones every frame, and once rendering has been idle for 2 seconds the app gives unused memory back to the system.
+- **Parallel rendering** sets how many frames and thumbnails are computed at once. Automatic now also looks at memory (one job per 2 GB), so computers with little memory compute fewer frames at a time instead of running out.
+- **Disk cache** keeps frames that no longer fit in the memory budget in the temporary folder and reads them back instead of recomputing them. It has a size limit and a button to clear it, and is deleted when the app closes.
 
 ### Other fixes and improvements
 - On Windows installs from the old Gpixel days, the browser asked to open "Gpixel" for Chickxel links; it now says Chickxel.
