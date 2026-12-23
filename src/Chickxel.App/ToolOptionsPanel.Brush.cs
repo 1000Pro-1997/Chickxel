@@ -1,3 +1,4 @@
+using System.Globalization;
 using Avalonia.VisualTree;
 using Chickxel.App.Localization;
 using Chickxel.Core.Assets;
@@ -8,10 +9,12 @@ using Chickxel.Core.Model;
 namespace Chickxel.App;
 
 /// <summary>
-/// 도구 설정의 브러시 도구 묶음: 브러시 고르기(내 브러시, 그다음 받은 브러시)·새로·복제·이름 바꾸기·지우기·가져오기·내보내기·홈페이지에 올리기·기본 브러시 되돌리기와
-/// 획 미리보기, 도장(모양·크기·간격·무늬·밀도), 굵기 변화(시작·끝 가늘게·가장 가는 크기·불투명도도·필압·속도), 흔들림(위치·크기·색조·채도·명도),
-/// 색·불투명도(색 고르기·바뀌는 길이·불투명도·가장자리 흐림). 받은 브러시는 읽기 전용이라 값 칸이 꺼지고 복제 안내가 보인다.
+/// 도구 설정의 브러시 도구 묶음: 브러시 고르기(내 브러시, 그다음 받은 브러시)·관리·제작과 획 미리보기, 도장(모양·크기·간격·둥글기·각도·획 방향 따라 돌기·개수·무늬·밀도),
+/// 굵기 변화(시작·끝 가늘게·가장 가는 크기·불투명도도·필압·속도), 흔들림(위치·크기·각도·불투명도·뒤집기·색조·채도·명도), 색·불투명도(색 고르기·바뀌는 길이·불투명도·가장자리 흐림).
+/// 값 줄마다 정보박스(설명 + 그 값만 바꿔 가며 그은 움직이는 예시 — <see cref="BrushSettingDemo"/>)가 붙는다. 받은 브러시도 고칠 수 있다 — 처음 고칠 때 원본은 그대로 두고
+/// "이름 사본" 내 브러시로 복사해 고친다(<see cref="EditorContext.EditBrushPreset"/>, 위에 안내 글).
 /// 손떨림 보정(끌어 그리는 도구 공통)과 문지르기(방식·세기) 묶음도 여기서 만든다. 줄 이름 칸은 묶음 상자들에 걸쳐 같은 폭이다.
+/// 엔진·추가 모양·무늬 변형·이중 브러시·섞기·겹쳐 칠하기·입력 연결은 <c>ToolOptionsPanel.BrushMore.cs</c>.
 /// </summary>
 public sealed partial class ToolOptionsPanel
 {
@@ -24,20 +27,22 @@ public sealed partial class ToolOptionsPanel
     private PixelImage? _brushPreviewImage;
     private (BrushPreset Preset, Color32 Primary, Color32 Secondary)? _brushPreviewShown;
     private TextBlock _brushReadOnly = null!;
-    /// <summary>받은 브러시를 고르면 꺼지는 값 묶음.</summary>
+    /// <summary>브러시 값 묶음(기능 제작의 브러시 쪽에서는 이것만 보임).</summary>
     private Control[] _brushValueBoxes = [];
     private readonly TabStrip _brushShape = new(TabStripKind.Segmented) { Focusable = false, IsTabStop = false, Margin = default };
     private NumericUpDown _brushSize = null!, _brushSpacing = null!, _brushDensity = null!, _brushOpacity = null!, _brushSoftness = null!;
+    private NumericUpDown _brushAngle = null!, _brushRoundness = null!, _brushCount = null!;
     private NumericUpDown _brushStartTaper = null!, _brushEndTaper = null!, _brushTaperMin = null!, _brushPressureSize = null!, _brushPressureOpacity = null!, _brushSpeedSize = null!;
     private NumericUpDown _brushJitterPos = null!, _brushJitterSize = null!, _brushJitterHue = null!, _brushJitterSat = null!, _brushJitterBright = null!;
-    private NumericUpDown _brushColorPeriod = null!;
-    private ComboBox _brushTexture = null!, _brushColorSource = null!;
-    private CheckBox _brushTaperOpacity = null!, _brushTaper = null!;
+    private NumericUpDown _brushJitterAngle = null!, _brushJitterOpacity = null!;
+    private NumericUpDown _brushColorPeriod = null!, _brushSecondaryOpacity = null!;
+    private ComboBox _brushTexture = null!, _brushColorSource = null!, _brushColorCurve = null!, _brushSoftEdge = null!;
+    private CheckBox _brushTaperOpacity = null!, _brushTaper = null!, _brushFollowStroke = null!, _brushFlipJitter = null!;
     /// <summary>시작·끝 가늘게 줄들(체크를 끄면 숨김).</summary>
     private Control _brushTaperRows = null!;
     /// <summary>시작·끝 가늘게를 다시 켤 때 되살릴 길이(마지막으로 켜져 있던 값, 처음은 가늘어지는 펜 값).</summary>
     private (int Start, int End) _lastTaper = (12, 16);
-    private Control _brushDensityRow = null!, _brushColorPeriodRow = null!;
+    private Control _brushDensityRow = null!, _brushColorPeriodRow = null!, _brushColorCurveRow = null!, _brushSecondaryOpacityRow = null!, _brushSoftEdgeRow = null!;
     private NumericUpDown _stabilizer = null!, _smudgeStrength = null!, _smudgeSize = null!;
     private ComboBox _smudgeMode = null!;
     private Control _smudgeStrengthRow = null!;
@@ -45,6 +50,9 @@ public sealed partial class ToolOptionsPanel
     /// <summary>브러시·손떨림 보정·문지르기 묶음을 만든다(생성자에서 한 번).</summary>
     private void BuildBrushTool()
     {
+        // ── 엔진
+        BuildBrushEngineBox();
+
         // ── 브러시 고르기(만들기·복제·이름·지우기·가져오기·내보내기·올리기는 에셋 관리자의 브러시 칸 — "브러시 관리…")
         _brushList.ItemTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<BrushPreset>((p, _) => p is null ? null : BrushItem(p));
         _brushList.Tip(UiStrings.Brush_ListTip);
@@ -90,23 +98,53 @@ public sealed partial class ToolOptionsPanel
         BuildBrushTipRow();
         _brushSize = BrushNum(1, BrushFootprint.MaxSize, "brush.size", UiStrings.Brush_SizeTip, (p, v) => p with { Size = v }, 1, 2, 3, 4, 6, 8, 12, 16, 24, 32);
         _brushSpacing = BrushNum(1, BrushPreset.MaxSpacing, "brush.preset.spacing", UiStrings.Brush_SpacingTip, (p, v) => p with { Spacing = v }, 1, 2, 3, 4, 6, 8, 12, 16);
-        _brushTexture = Ui.Combo(150, UiStrings.Brush_TextureNone, UiStrings.Brush_TextureNoise, UiStrings.Brush_TextureOrdered);
+        _brushTexture = Ui.Combo(150, TextureNames);
         _brushTexture.Tip(UiStrings.Brush_TextureTip);
         _brushTexture.SelectionChanged += (_, _) =>
         {
-            if (!_updating && _brushTexture.SelectedIndex >= 0) EditBrush(p => p with { Texture = (BrushTexture)_brushTexture.SelectedIndex });
+            if (_updating || _brushTexture.SelectedIndex < 0) return;
+            var texture = (BrushTexture)_brushTexture.SelectedIndex;
+            // 그림 무늬를 처음 고르면 첫 모양을 무늬 그림으로
+            EditBrush(p => p with { Texture = texture, TextureImage = texture == BrushTexture.Image ? p.TextureImage ?? BrushTipPicker.First : p.TextureImage });
         };
         _brushDensity = BrushNum(1, 100, "brush.preset.density", UiStrings.Brush_DensityTip, (p, v) => p with { Density = v }, 10, 20, 25, 33, 50, 66, 75, 100);
-        _brushDensityRow = FormRow(UiStrings.Brush_Density, _brushDensity, "%");
+        _brushDensityRow = FormRow(UiStrings.Brush_Density, _brushDensity, "%",
+            Demo(UiStrings.Brush_DensityTip, UiStrings.Brush_Density, (p, v) => p with { Density = v }, [10, 30, 60, 100], Pct,
+                p => p.Texture == BrushTexture.None ? p with { Texture = BrushTexture.Noise } : p, UiStrings.Brush_TextureNoise));
+        _brushAngle = BrushNum(0, BrushPreset.MaxAngle, "brush.preset.angle", UiStrings.Brush_AngleTip, (p, v) => p with { Angle = v }, 0, 15, 30, 45, 60, 90, 135);
+        _brushFollowStroke = Check(UiStrings.Brush_FollowStroke, UiStrings.Brush_FollowStrokeTip, v => EditBrush(p => p with { FollowStroke = v }));
+        _brushRoundness = BrushNum(BrushPreset.MinRoundness, 100, "brush.preset.roundness", UiStrings.Brush_RoundnessTip, (p, v) => p with { Roundness = v }, 10, 20, 30, 50, 75, 100);
+        _brushCount = BrushNum(1, BrushPreset.MaxCount, "brush.preset.count", UiStrings.Brush_CountTip, (p, v) => p with { Count = v }, 1, 2, 3, 4, 6, 8, 12, 16);
         // 모양 단추는 글이 길어 이름 칸 없이 한 줄을 다 쓴다(브러시 설정의 모양 단추와 같음).
         _brushShape.Tip(UiStrings.Brush_Shape);
         _brushTipBox = Ui.Group(UiStrings.Brush_TipGroup, Ui.Stack(
-            _brushShape,
+            Ui.Row(_brushShape, Demo(UiStrings.Brush_Shape, UiStrings.Brush_Shape, (p, v) => p with { Shape = BrushShapes[v].Shape, Tip = null },
+                [.. Enumerable.Range(0, BrushShapes.Length)], v => BrushShapes[v].Text, p => p with { Size = Math.Max(p.Size, 8) }, Also(SizeText(8)))),
             _brushTipRow,
-            FormRow(UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_CAF69A1BB7, _brushSize, "px"),
-            FormRow(UiStrings.Brush_Spacing, _brushSpacing, "px"),
-            FormRow(UiStrings.Brush_Texture, _brushTexture),
-            _brushDensityRow));
+            BuildBrushExtraTipRows(),
+            FormRow(UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_CAF69A1BB7, _brushSize, "px",
+                Demo(UiStrings.Brush_SizeTip, UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_CAF69A1BB7, (p, v) => p with { Size = v }, [1, 3, 6, 10, 16], Px)),
+            FormRow(UiStrings.Brush_Spacing, _brushSpacing, "px",
+                Demo(UiStrings.Brush_SpacingTip, UiStrings.Brush_Spacing, (p, v) => p with { Spacing = v }, [1, 3, 6, 12], Px)),
+            FormRow(UiStrings.Brush_Roundness, _brushRoundness, "%",
+                Demo(UiStrings.Brush_RoundnessTip, UiStrings.Brush_Roundness, (p, v) => p with { Roundness = v }, [100, 60, 30, 10], Pct,
+                    p => p with { Size = Math.Max(p.Size, 9), Angle = p.Angle == 0 && !p.FollowStroke ? 45 : p.Angle }, Also(SizeText(9), AngleText(45)))),
+            FormRow(UiStrings.Brush_Angle, _brushAngle, "°",
+                Demo(UiStrings.Brush_AngleTip, UiStrings.Brush_Angle, (p, v) => p with { Angle = v }, [0, 45, 90, 135], Deg, Flat, Also(RoundText(30)))),
+            Ui.Row(_brushFollowStroke, Demo(UiStrings.Brush_FollowStrokeTip, UiStrings.Brush_FollowStroke, (p, v) => p with { FollowStroke = v != 0 }, [0, 1], OnOff,
+                Flat, Also(RoundText(30)))),
+            FormRow(UiStrings.Brush_Count, _brushCount, null,
+                Demo(UiStrings.Brush_CountTip, UiStrings.Brush_Count, (p, v) => p with { Count = v }, [1, 3, 6], v => v.ToString(CultureInfo.CurrentCulture),
+                    p => p with { PositionJitter = Math.Max(p.PositionJitter, 4), Spacing = Math.Max(p.Spacing, 4) },
+                    Also(UiStrings.Brush_JitterPosition + " 4px", UiStrings.Brush_Spacing + " 4px"))),
+            FormRow(UiStrings.Brush_Texture, _brushTexture, null,
+                Demo(UiStrings.Brush_TextureTip, UiStrings.Brush_Texture, (p, v) => p with { Texture = (BrushTexture)v },
+                    // 그림 무늬는 무늬 그림이 있어야 보여 예시에서 뺀다
+                    [.. Enumerable.Range(0, TextureNames.Length).Where(v => v != (int)BrushTexture.Image)], v => TextureNames[v],
+                    p => p with { Size = Math.Max(p.Size, 10), Density = p.Density == 100 ? 40 : p.Density }, Also(SizeText(10), UiStrings.Brush_Density + " 40%"))),
+            _brushDensityRow,
+            _brushTextureRows = BuildBrushTextureRows()));
+        BuildBrushDualBox();
 
         // ── 굵기 변화
         _brushTaper = Check(UiStrings.Brush_Taper, UiStrings.Brush_TaperTip, on => EditBrush(p => on
@@ -119,35 +157,69 @@ public sealed partial class ToolOptionsPanel
         _brushPressureSize = BrushNum(0, 100, "brush.preset.pressure", UiStrings.Brush_PressureSizeTip, (p, v) => p with { PressureSize = v }, 0, 25, 50, 75, 100);
         _brushPressureOpacity = BrushNum(0, 100, "brush.preset.pressure", UiStrings.Brush_PressureOpacityTip, (p, v) => p with { PressureOpacity = v }, 0, 25, 50, 75, 100);
         _brushSpeedSize = BrushNum(-100, 100, "brush.preset.speed", UiStrings.Brush_SpeedSizeTip, (p, v) => p with { SpeedSize = v }, -100, -50, -25, 0, 25, 50, 100);
+        // 가늘게 줄의 예시는 가늘게를 켠 채로(꺼져 있으면 시작 12px·끝 16px)
+        static BrushPreset Tapered(BrushPreset p) => p.StartTaper > 0 || p.EndTaper > 0 ? p with { Size = Math.Max(p.Size, 6) } : p with { StartTaper = 12, EndTaper = 16, Size = Math.Max(p.Size, 6) };
+        string taperAlso = Also(UiStrings.Brush_Taper, SizeText(6));
         _brushTaperRows = new StackPanel
         {
             Spacing = 2,
-            Children = { FormRow(UiStrings.Brush_StartTaper, _brushStartTaper, "px"), FormRow(UiStrings.Brush_EndTaper, _brushEndTaper, "px"),
-                FormRow(UiStrings.Brush_TaperMin, _brushTaperMin, "%"), _brushTaperOpacity },
+            Children =
+            {
+                FormRow(UiStrings.Brush_StartTaper, _brushStartTaper, "px",
+                    Demo(UiStrings.Brush_StartTaperTip, UiStrings.Brush_StartTaper, (p, v) => p with { StartTaper = v }, [0, 10, 30, 60], Px, Tapered, taperAlso)),
+                FormRow(UiStrings.Brush_EndTaper, _brushEndTaper, "px",
+                    Demo(UiStrings.Brush_EndTaperTip, UiStrings.Brush_EndTaper, (p, v) => p with { EndTaper = v }, [0, 10, 30, 60], Px, Tapered, taperAlso)),
+                FormRow(UiStrings.Brush_TaperMin, _brushTaperMin, "%",
+                    Demo(UiStrings.Brush_TaperMinTip, UiStrings.Brush_TaperMin, (p, v) => p with { TaperMinSize = v }, [0, 25, 50, 75], Pct, Tapered, taperAlso)),
+                Ui.Row(_brushTaperOpacity, Demo(UiStrings.Brush_TaperOpacityTip, UiStrings.Brush_TaperOpacity, (p, v) => p with { TaperOpacity = v != 0 }, [0, 1], OnOff,
+                    Tapered, taperAlso)),
+            },
         };
         _brushDynamicsBox = InfoGroup(UiStrings.Brush_DynamicsGroup, UiStrings.Brush_DynamicsInfo, Ui.Stack(
-            _brushTaper,
+            Ui.Row(_brushTaper, Demo(UiStrings.Brush_TaperTip, UiStrings.Brush_Taper,
+                (p, v) => v != 0 ? p with { StartTaper = Math.Max(p.StartTaper, 12), EndTaper = Math.Max(p.EndTaper, 16) } : p with { StartTaper = 0, EndTaper = 0 }, [0, 1], OnOff,
+                p => p with { Size = Math.Max(p.Size, 6) }, Also(SizeText(6)))),
             _brushTaperRows,
-            FormRow(UiStrings.Brush_PressureSize, _brushPressureSize, "%"),
-            FormRow(UiStrings.Brush_PressureOpacity, _brushPressureOpacity, "%"),
-            FormRow(UiStrings.Brush_SpeedSize, _brushSpeedSize, "%")));
+            FormRow(UiStrings.Brush_PressureSize, _brushPressureSize, "%",
+                Demo(UiStrings.Brush_PressureSizeTip, UiStrings.Brush_PressureSize, (p, v) => p with { PressureSize = v }, [0, 50, 100], Pct, Bigger(6), Also(SizeText(6)))),
+            FormRow(UiStrings.Brush_PressureOpacity, _brushPressureOpacity, "%",
+                Demo(UiStrings.Brush_PressureOpacityTip, UiStrings.Brush_PressureOpacity, (p, v) => p with { PressureOpacity = v }, [0, 50, 100], Pct, Bigger(6), Also(SizeText(6)))),
+            FormRow(UiStrings.Brush_SpeedSize, _brushSpeedSize, "%",
+                Demo(UiStrings.Brush_SpeedSizeTip, UiStrings.Brush_SpeedSize, (p, v) => p with { SpeedSize = v }, [-100, 0, 100], Pct, Bigger(6), Also(SizeText(6))))));
 
         // ── 흔들림
         _brushJitterPos = BrushNum(0, BrushPreset.MaxPositionJitter, "brush.preset.jitterPos", UiStrings.Brush_JitterPositionTip, (p, v) => p with { PositionJitter = v }, 0, 1, 2, 3, 4, 6, 8);
         _brushJitterSize = BrushNum(0, 100, "brush.preset.jitter", UiStrings.Brush_JitterSizeTip, (p, v) => p with { SizeJitter = v }, 0, 10, 25, 50, 75, 100);
+        _brushJitterAngle = BrushNum(0, 180, "brush.preset.jitterAngle", UiStrings.Brush_JitterAngleTip, (p, v) => p with { AngleJitter = v }, 0, 10, 20, 45, 90, 180);
+        _brushJitterOpacity = BrushNum(0, 100, "brush.preset.jitter", UiStrings.Brush_JitterOpacityTip, (p, v) => p with { OpacityJitter = v }, 0, 10, 25, 50, 75, 100);
+        _brushFlipJitter = Check(UiStrings.Brush_FlipJitter, UiStrings.Brush_FlipJitterTip, v => EditBrush(p => p with { FlipJitter = v }));
         _brushJitterHue = BrushNum(0, BrushPreset.MaxHueJitter, "brush.preset.jitterHue", UiStrings.Brush_JitterHueTip, (p, v) => p with { HueJitter = v }, 0, 5, 10, 20, 30, 60, 180);
         _brushJitterSat = BrushNum(0, 100, "brush.preset.jitter", UiStrings.Brush_JitterSaturationTip, (p, v) => p with { SaturationJitter = v }, 0, 5, 10, 20, 30, 50);
         _brushJitterBright = BrushNum(0, 100, "brush.preset.jitter", UiStrings.Brush_JitterBrightnessTip, (p, v) => p with { BrightnessJitter = v }, 0, 5, 10, 20, 30, 50);
+        static BrushPreset Spaced(BrushPreset p) => p with { Spacing = Math.Max(p.Spacing, 4), Size = Math.Max(p.Size, 5) };
+        string spacedAlso = Also(UiStrings.Brush_Spacing + " 4px", SizeText(5));
         _brushJitterBox = Ui.Group(UiStrings.Brush_JitterGroup, Ui.Stack(
-            FormRow(UiStrings.Brush_JitterPosition, _brushJitterPos, "px"),
-            FormRow(UiStrings.Brush_JitterSize, _brushJitterSize, "%"),
-            FormRow(UiStrings.Brush_JitterHue, _brushJitterHue, "°"),
-            FormRow(UiStrings.Brush_JitterSaturation, _brushJitterSat, "%"),
-            FormRow(UiStrings.Brush_JitterBrightness, _brushJitterBright, "%")));
+            FormRow(UiStrings.Brush_JitterPosition, _brushJitterPos, "px",
+                Demo(UiStrings.Brush_JitterPositionTip, UiStrings.Brush_JitterPosition, (p, v) => p with { PositionJitter = v }, [0, 2, 4, 8], Px, Spaced, spacedAlso)),
+            FormRow(UiStrings.Brush_JitterSize, _brushJitterSize, "%",
+                Demo(UiStrings.Brush_JitterSizeTip, UiStrings.Brush_JitterSize, (p, v) => p with { SizeJitter = v }, [0, 30, 60, 100], Pct, Spaced, spacedAlso)),
+            FormRow(UiStrings.Brush_JitterAngle, _brushJitterAngle, "°",
+                Demo(UiStrings.Brush_JitterAngleTip, UiStrings.Brush_JitterAngle, (p, v) => p with { AngleJitter = v }, [0, 30, 90, 180], Deg,
+                    p => Flat(Spaced(p)), Also(RoundText(30), UiStrings.Brush_Spacing + " 4px"))),
+            FormRow(UiStrings.Brush_JitterOpacity, _brushJitterOpacity, "%",
+                Demo(UiStrings.Brush_JitterOpacityTip, UiStrings.Brush_JitterOpacity, (p, v) => p with { OpacityJitter = v }, [0, 50, 100], Pct, Spaced, spacedAlso)),
+            Ui.Row(_brushFlipJitter, Demo(UiStrings.Brush_FlipJitterTip, UiStrings.Brush_FlipJitter, (p, v) => p with { FlipJitter = v != 0 }, [0, 1], OnOff,
+                p => Flat(Spaced(p)) with { Angle = p.Angle == 0 ? 30 : p.Angle }, Also(RoundText(30), AngleText(30), UiStrings.Brush_Spacing + " 4px"))),
+            FormRow(UiStrings.Brush_JitterHue, _brushJitterHue, "°",
+                Demo(UiStrings.Brush_JitterHueTip, UiStrings.Brush_JitterHue, (p, v) => p with { HueJitter = v }, [0, 20, 60, 180], Deg, Spaced, spacedAlso)),
+            FormRow(UiStrings.Brush_JitterSaturation, _brushJitterSat, "%",
+                Demo(UiStrings.Brush_JitterSaturationTip, UiStrings.Brush_JitterSaturation, (p, v) => p with { SaturationJitter = v }, [0, 25, 50], Pct, Spaced, spacedAlso)),
+            FormRow(UiStrings.Brush_JitterBrightness, _brushJitterBright, "%",
+                Demo(UiStrings.Brush_JitterBrightnessTip, UiStrings.Brush_JitterBrightness, (p, v) => p with { BrightnessJitter = v }, [0, 25, 50], Pct, Spaced, spacedAlso))));
 
         // ── 색·불투명도
         // 순서 = BrushColorSource 값
-        _brushColorSource = Ui.Combo(150, UiStrings.Brush_ColorPrimary, UiStrings.Brush_ColorSecondary, UiStrings.Brush_ColorRandom, UiStrings.Brush_ColorAlong);
+        _brushColorSource = Ui.Combo(150, ColorSourceNames);
         _brushColorSource.Tip(UiStrings.Brush_ColorTip);
         _brushColorSource.SelectionChanged += (_, _) =>
         {
@@ -155,15 +227,60 @@ public sealed partial class ToolOptionsPanel
         };
         _brushColorPeriod = BrushNum(BrushPreset.MinColorPeriod, BrushPreset.MaxColorPeriod, "brush.preset.period", UiStrings.Brush_ColorPeriodTip,
             (p, v) => p with { ColorPeriod = v }, 8, 16, 32, 64, 128);
-        _brushColorPeriodRow = FormRow(UiStrings.Brush_ColorPeriod, _brushColorPeriod, "px");
+        _brushColorPeriodRow = FormRow(UiStrings.Brush_ColorPeriod, _brushColorPeriod, "px",
+            Demo(UiStrings.Brush_ColorPeriodTip, UiStrings.Brush_ColorPeriod, (p, v) => p with { ColorPeriod = v }, [8, 32, 128], Px,
+                p => (Along(p.ColorSource) || p.ColorSource == BrushColorSource.Rainbow ? p : p with { ColorSource = BrushColorSource.AlongStroke })
+                    with { Size = Math.Max(p.Size, 6) }, Also(SizeText(6))));
+        // 바뀌는 모양(획 따라 바뀜·한 번 바뀜), 순서 = BrushColorCurve 값
+        _brushColorCurve = Ui.Combo(150, ColorCurveNames);
+        _brushColorCurve.Tip(UiStrings.Brush_ColorCurveTip);
+        _brushColorCurve.SelectionChanged += (_, _) =>
+        {
+            if (!_updating && _brushColorCurve.SelectedIndex >= 0) EditBrush(p => p with { ColorCurve = (BrushColorCurve)_brushColorCurve.SelectedIndex });
+        };
+        _brushColorCurveRow = FormRow(UiStrings.Brush_ColorCurve, _brushColorCurve, null,
+            Demo(UiStrings.Brush_ColorCurveTip, UiStrings.Brush_ColorCurve, (p, v) => p with { ColorCurve = (BrushColorCurve)v }, [.. Enumerable.Range(0, ColorCurveNames.Length)],
+                v => ColorCurveNames[v],
+                p => (Along(p.ColorSource) ? p : p with { ColorSource = BrushColorSource.AlongStroke }) with { Size = Math.Max(p.Size, 6), ColorPeriod = Math.Min(p.ColorPeriod, 32) },
+                Also(SizeText(6))));
         _brushOpacity = BrushNum(1, 100, "brush.preset.opacity", UiStrings.Brush_OpacityTip, (p, v) => p with { Opacity = v }, 10, 25, 33, 50, 66, 75, 100);
+        _brushSecondaryOpacity = BrushNum(1, 100, "brush.preset.secondaryOpacity", UiStrings.Brush_SecondaryOpacityTip, (p, v) => p with { SecondaryOpacity = v },
+            10, 25, 33, 50, 66, 75, 100);
+        _brushSecondaryOpacityRow = FormRow(UiStrings.Brush_SecondaryOpacity, _brushSecondaryOpacity, "%",
+            Demo(UiStrings.Brush_SecondaryOpacityTip, UiStrings.Brush_SecondaryOpacity, (p, v) => p with { SecondaryOpacity = v }, [100, 50, 10], Pct,
+                p => (TwoColors(p.ColorSource) ? p : p with { ColorSource = BrushColorSource.AlongStroke }) with { Size = Math.Max(p.Size, 6) }, Also(SizeText(6))));
         _brushSoftness = BrushNum(0, 100, "brush.preset.softness", UiStrings.Brush_SoftnessTip, (p, v) => p with { Softness = v }, 0, 25, 50, 75, 100);
+        // 흐림 모양, 순서 = BrushSoftEdge 값
+        _brushSoftEdge = Ui.Combo(150, SoftEdgeNames);
+        _brushSoftEdge.Tip(UiStrings.Brush_SoftEdgeTip);
+        _brushSoftEdge.SelectionChanged += (_, _) =>
+        {
+            if (!_updating && _brushSoftEdge.SelectedIndex >= 0) EditBrush(p => p with { SoftEdge = (BrushSoftEdge)_brushSoftEdge.SelectedIndex });
+        };
+        _brushSoftEdgeRow = FormRow(UiStrings.Brush_SoftEdge, _brushSoftEdge, null,
+            Demo(UiStrings.Brush_SoftEdgeTip, UiStrings.Brush_SoftEdge, (p, v) => p with { SoftEdge = (BrushSoftEdge)v }, [.. Enumerable.Range(0, SoftEdgeNames.Length)],
+                v => SoftEdgeNames[v], p => p with { Size = Math.Max(p.Size, 14), Softness = Math.Max(p.Softness, 80) },
+                Also(SizeText(14), UiStrings.Brush_Softness + " 80%")));
+        var (blendRow, mixRow) = BuildBrushBlendRows();
         _brushColorBox = Ui.Group(UiStrings.Brush_ColorGroup, Ui.Stack(
-            FormRow(UiStrings.Brush_Color, _brushColorSource),
+            FormRow(UiStrings.Brush_Color, _brushColorSource, null,
+                Demo(UiStrings.Brush_ColorTip, UiStrings.Brush_Color, (p, v) => p with { ColorSource = (BrushColorSource)v }, [.. Enumerable.Range(0, ColorSourceNames.Length)],
+                    v => ColorSourceNames[v], p => p with { Size = Math.Max(p.Size, 6), Spacing = Math.Max(p.Spacing, 2), ColorPeriod = Math.Min(p.ColorPeriod, 48) },
+                    Also(SizeText(6)))),
             _brushColorPeriodRow,
-            FormRow(UiStrings.Brush_Opacity, _brushOpacity, "%"),
-            FormRow(UiStrings.Brush_Softness, _brushSoftness, "%")));
-        _brushValueBoxes = [_brushTipBox, _brushDynamicsBox, _brushJitterBox, _brushColorBox];
+            _brushColorCurveRow,
+            FormRow(UiStrings.Brush_Opacity, _brushOpacity, "%",
+                Demo(UiStrings.Brush_OpacityTip, UiStrings.Brush_Opacity, (p, v) => p with { Opacity = v }, [100, 60, 30], Pct, Bigger(6), Also(SizeText(6)))),
+            _brushSecondaryOpacityRow,
+            blendRow,
+            mixRow,
+            FormRow(UiStrings.Brush_Softness, _brushSoftness, "%",
+                Demo(UiStrings.Brush_SoftnessTip, UiStrings.Brush_Softness, (p, v) => p with { Softness = v }, [0, 50, 100], Pct, Bigger(12), Also(SizeText(12)))),
+            _brushSoftEdgeRow));
+        BuildBrushBuildUpBox();
+        BuildBrushLinkBox();
+        // 차례 = 도구 설정에 보이는 차례
+        _brushValueBoxes = [_brushEngineBox, _brushTipBox, _brushDualBox, _brushDynamicsBox, _brushJitterBox, _brushColorBox, _brushBuildUpBox, _brushLinkBox];
 
         // ── 손떨림 보정(끌어 그리는 도구 공통)
         _stabilizer = NumBox(0, StrokeStabilizer.MaxStrength, v => _ctx.Stabilizer = v).Presets(0, 1, 2, 3, 4, 5, 6, 8, 10).RecentKey("stroke.stabilizer");
@@ -189,11 +306,12 @@ public sealed partial class ToolOptionsPanel
             _smudgeStrengthRow));
 
         _ctx.BrushesChanged += (_, _) => RefreshBrushList();
+        _ctx.ReceivedBrushCopied += copy => ShowStatus(UiStrings.FormatBrush_ReceivedCopied(name: copy.Name));
         RefreshBrushList();
     }
 
-    /// <summary>"이름 | 값 [단위]" 줄: 이름 칸은 브러시·보정·문지르기 묶음에 걸쳐 같은 폭.</summary>
-    private static Grid FormRow(string label, Control content, string? unit = null)
+    /// <summary>"이름 | 값 [단위] [정보박스]" 줄: 이름 칸은 브러시·보정·문지르기 묶음에 걸쳐 같은 폭.</summary>
+    private static Grid FormRow(string label, Control content, string? unit = null, Control? info = null)
     {
         var grid = new Grid
         {
@@ -203,12 +321,69 @@ public sealed partial class ToolOptionsPanel
         var l = Ui.Label(label);
         l.VerticalAlignment = VerticalAlignment.Center;
         l.Margin = new Thickness(3, 0, 6, 0);
-        Control value = unit is null ? content : Ui.Row(content, Ui.Label(unit));
+        var value = Ui.Row(content);
+        if (unit is not null) value.Children.Add(Ui.Label(unit));
+        if (info is not null) value.Children.Add(info);
         Grid.SetColumn(value, 1);
         grid.Children.Add(l);
         grid.Children.Add(value);
         return grid;
     }
+
+    // ───────────── 설정마다의 움직이는 예시(정보박스) ─────────────
+
+    /// <summary>
+    /// 설정 줄의 정보박스: 설명 글(<paramref name="tip"/>)과 그 아래 움직이는 예시(<see cref="BrushSettingDemo"/> — 지금 브러시에서 이 값만 <paramref name="values"/>로 바꿔 가며 그은 획).
+    /// <paramref name="prepare"/>는 값이 잘 보이게 먼저 바꿀 것, <paramref name="also"/>는 그것을 적은 글.
+    /// </summary>
+    private InfoBadge Demo(string tip, string name, Func<BrushPreset, int, BrushPreset> apply, int[] values, Func<int, string> text,
+        Func<BrushPreset, BrushPreset>? prepare = null, string? also = null, Func<BrushPreset, PixelImage>? render = null)
+        => Ui.InfoBadge(tip, () => new BrushSettingDemo(name, () => _ctx.BrushPreset, apply, values, text, prepare, also, render));
+
+    /// <summary>예시에서 함께 바꾼 값들을 한 줄로.</summary>
+    private static string Also(params string[] values) => string.Join(" · ", values);
+
+    private static string Px(int v) => v.ToString(CultureInfo.CurrentCulture) + "px";
+    private static string Pct(int v) => v.ToString(CultureInfo.CurrentCulture) + "%";
+    private static string Deg(int v) => v.ToString(CultureInfo.CurrentCulture) + "°";
+    private static string OnOff(int v) => v != 0 ? UiStrings.Brush_DemoOn : UiStrings.Brush_DemoOff;
+    private static string SizeText(int v) => UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_CAF69A1BB7 + " " + Px(v);
+    private static string RoundText(int v) => UiStrings.Brush_Roundness + " " + Pct(v);
+    private static string AngleText(int v) => UiStrings.Brush_Angle + " " + Deg(v);
+
+    /// <summary>예시용: 크기를 적어도 <paramref name="size"/>px로(작은 브러시는 차이가 안 보임).</summary>
+    private static Func<BrushPreset, BrushPreset> Bigger(int size) => p => p with { Size = Math.Max(p.Size, size) };
+
+    /// <summary>예시용: 각도가 보이게 납작하게(둥글기 30% 이하, 크기 9px 이상).</summary>
+    private static BrushPreset Flat(BrushPreset p) => p with { Roundness = Math.Min(p.Roundness, 30), Size = Math.Max(p.Size, 9) };
+
+    /// <summary>무늬 칸의 글(차례 = <see cref="BrushTexture"/>).</summary>
+    private static string[] TextureNames =>
+    [
+        UiStrings.Brush_TextureNone, UiStrings.Brush_TextureNoise, UiStrings.Brush_TextureOrdered, UiStrings.Brush_TextureHLines, UiStrings.Brush_TextureVLines,
+        UiStrings.Brush_TextureDiagonal, UiStrings.Brush_TextureGrid, UiStrings.Brush_TextureHalftone, UiStrings.Brush_TextureGrain, UiStrings.Brush_TextureImage,
+    ];
+
+    /// <summary>색 칸의 글(차례 = <see cref="BrushColorSource"/>).</summary>
+    private static string[] ColorSourceNames =>
+    [
+        UiStrings.Brush_ColorPrimary, UiStrings.Brush_ColorSecondary, UiStrings.Brush_ColorRandom, UiStrings.Brush_ColorAlong,
+        UiStrings.Brush_ColorRandomBlend, UiStrings.Brush_ColorRainbow, UiStrings.Brush_ColorAlongOnce,
+    ];
+
+    /// <summary>바뀌는 모양 칸의 글(차례 = <see cref="BrushColorCurve"/>).</summary>
+    private static string[] ColorCurveNames =>
+        [UiStrings.Brush_CurvePingPong, UiStrings.Brush_CurveSmooth, UiStrings.Brush_CurveRepeat, UiStrings.Brush_CurveStep];
+
+    /// <summary>흐림 모양 칸의 글(차례 = <see cref="BrushSoftEdge"/>).</summary>
+    private static string[] SoftEdgeNames =>
+        [UiStrings.Brush_SoftLinear, UiStrings.Brush_SoftSmooth, UiStrings.Brush_SoftEdgeOnly, UiStrings.Brush_SoftDither];
+
+    /// <summary>획 길이를 따라 두 색이 바뀌는 방법(바뀌는 모양을 씀).</summary>
+    private static bool Along(BrushColorSource s) => s is BrushColorSource.AlongStroke or BrushColorSource.AlongOnce;
+
+    /// <summary>보조색을 쓰는 방법(보조색 쪽 불투명도를 씀).</summary>
+    private static bool TwoColors(BrushColorSource s) => s is not (BrushColorSource.Primary or BrushColorSource.Rainbow);
 
     /// <summary>고른 브러시의 정수 값 칸(바꾸면 바로 브러시에 — 받은 브러시는 바뀌지 않음).</summary>
     private NumericUpDown BrushNum(int min, int max, string recentKey, string tip, Func<BrushPreset, int, BrushPreset> set, params decimal[] presets)
@@ -259,8 +434,13 @@ public sealed partial class ToolOptionsPanel
             _brushList.SelectedItem = _brushList.Items.OfType<BrushPreset>().FirstOrDefault(i => i.Id == p.Id);
             _brushShape.SelectedIndex = p.Tip is not null || _customTipPending ? BrushShapes.Length : Array.FindIndex(BrushShapes, s => s.Shape == p.Shape);
             RefreshBrushTipRow(p);
+            RefreshBrushMore(p);
             _brushSize.Value = p.Size;
             _brushSpacing.Value = p.Spacing;
+            _brushAngle.Value = p.Angle;
+            _brushFollowStroke.IsChecked = p.FollowStroke;
+            _brushRoundness.Value = p.Roundness;
+            _brushCount.Value = p.Count;
             _brushTexture.SelectedIndex = (int)p.Texture;
             _brushDensity.Value = p.Density;
             _brushDensityRow.IsVisible = p.Texture != BrushTexture.None;
@@ -280,11 +460,20 @@ public sealed partial class ToolOptionsPanel
             _brushJitterHue.Value = p.HueJitter;
             _brushJitterSat.Value = p.SaturationJitter;
             _brushJitterBright.Value = p.BrightnessJitter;
+            _brushJitterAngle.Value = p.AngleJitter;
+            _brushJitterOpacity.Value = p.OpacityJitter;
+            _brushFlipJitter.IsChecked = p.FlipJitter;
             _brushColorSource.SelectedIndex = (int)p.ColorSource;
             _brushColorPeriod.Value = p.ColorPeriod;
-            _brushColorPeriodRow.IsVisible = p.ColorSource == BrushColorSource.AlongStroke;
+            _brushColorPeriodRow.IsVisible = Along(p.ColorSource) || p.ColorSource == BrushColorSource.Rainbow;
+            _brushColorCurve.SelectedIndex = (int)p.ColorCurve;
+            _brushColorCurveRow.IsVisible = Along(p.ColorSource);
             _brushOpacity.Value = p.Opacity;
+            _brushSecondaryOpacity.Value = p.SecondaryOpacity;
+            _brushSecondaryOpacityRow.IsVisible = TwoColors(p.ColorSource);
             _brushSoftness.Value = p.Softness;
+            _brushSoftEdge.SelectedIndex = (int)p.SoftEdge;
+            _brushSoftEdgeRow.IsVisible = p.Softness > 0;
             _stabilizer.Value = _ctx.Stabilizer;
             _smudgeMode.SelectedIndex = (int)_ctx.SmudgeMode;
             _smudgeStrength.Value = _ctx.SmudgeStrength;
@@ -292,7 +481,6 @@ public sealed partial class ToolOptionsPanel
             _smudgeStrengthRow.IsVisible = _ctx.SmudgeMode == SmudgeMode.Blend;
         }
         finally { _updating = wasUpdating; }
-        foreach (var box in _brushValueBoxes) box.IsEnabled = !installed;
         _brushReadOnly.IsVisible = installed;
         RefreshBrushPreview(p);
     }
@@ -326,6 +514,7 @@ public sealed partial class ToolOptionsPanel
         if (Inside(_brushDynamicsBox)) return new(page, Anchor: UiStrings.Brush_DynamicsGroup);
         if (Inside(_brushJitterBox)) return new(page, Anchor: UiStrings.Brush_JitterGroup);
         if (Inside(_brushColorBox)) return new(page, Anchor: UiStrings.Brush_ColorGroup);
+        if (Inside(_brushEngineBox) || Inside(_brushDualBox) || Inside(_brushBuildUpBox) || Inside(_brushLinkBox)) return new(page);
         if (Inside(_stabilizerBox)) return new(HelpTarget.ToolPage(ToolKind.Pencil), Anchor: UiStrings.Stabilizer_Group);
         if (Inside(_smudgeBox)) return new(HelpTarget.ToolPage(ToolKind.Smudge));
         return null;

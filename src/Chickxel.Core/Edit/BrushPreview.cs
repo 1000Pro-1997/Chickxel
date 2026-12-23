@@ -83,38 +83,49 @@ public static class BrushPreview
     }
 }
 
-/// <summary>다 그은 획(<see cref="BrushStroke"/>)을 그림에 한 번에 칠한다(미리보기·AI 브러시 획이 같이 씀).</summary>
+/// <summary>다 그은 획(<see cref="BrushStroke"/>)을 그림에 한 번에 칠한다(미리보기·AI 브러시 획·브러시 만들기 연습 칸이 같이 씀).</summary>
 public static class BrushPaint
 {
     /// <summary>
-    /// 획의 도장을 차례로 칠한다: 칸마다 가장 진한 덮음만 남기고(한 획 안에서 겹쳐도 더 진해지지 않음) 획 시작 때의 색 위에 섞는다. 끝 가늘게는 획 길이로 정한다.
+    /// 획의 도장을 차례로 칠한다: 칸마다 획 시작 때의 색 위에 섞기 모드로 — 보통은 가장 진한 덮음만 남기고(한 획 안에서 겹쳐도 더 진해지지 않음),
+    /// 겹쳐 진해지기면 도장마다 쌓는다(<see cref="BrushComposite.Combine"/>). 끝 가늘게는 획 길이로 정하고, 물감 섞기는 칠하는 그림의 색을 묻힌다.
     /// 바뀐 칸 수를 돌려준다.
     /// </summary>
     public static int Paint(PixelImage image, BrushStroke stroke, Color32 primary, Color32 secondary)
     {
+        var p = stroke.Preset;
         var applied = new Dictionary<System.Drawing.Point, (byte Alpha, Color32 Below)>();
         var cells = new List<(System.Drawing.Point Cell, float Coverage)>();
         double total = stroke.Length;
+        // 물감 섞기는 획 시작 때의 색(이번 획이 덮기 전)을 묻힌다
+        stroke.Sampler = p.Mix > 0
+            ? cell => applied.TryGetValue(cell, out var under) ? under.Below : image.Contains(cell.X, cell.Y) ? image.Get(cell.X, cell.Y) : Color32.Transparent
+            : null;
+        stroke.ResetMix();
         foreach (var dab in stroke.Dabs)
         {
             var resolved = stroke.Resolve(dab, primary, secondary, total);
             stroke.Cells(resolved, cells);
+            byte cap = BrushComposite.ToByte(resolved.Cap);
             foreach (var (cell, coverage) in cells)
             {
                 if (!image.Contains(cell.X, cell.Y)) continue;
                 byte a = BrushComposite.ToByte(coverage);
                 if (a == 0) continue;
+                byte? had = null;
                 Color32 below;
                 if (applied.TryGetValue(cell, out var previous))
                 {
-                    if (previous.Alpha > a) continue;
+                    had = previous.Alpha;
                     below = previous.Below;
                 }
                 else below = image.Get(cell.X, cell.Y);
-                applied[cell] = (a, below);
-                image.Set(cell.X, cell.Y, BrushComposite.Apply(below, resolved.Color, a));
+                if (BrushComposite.Combine(p, had, a, cap) is not { } alpha) continue;
+                applied[cell] = (alpha, below);
+                image.Set(cell.X, cell.Y, BrushComposite.Apply(below, resolved.Color, alpha, p.Blend));
             }
         }
+        stroke.Sampler = null;
         return applied.Count(pair => image.Get(pair.Key.X, pair.Key.Y) != pair.Value.Below);
     }
 }

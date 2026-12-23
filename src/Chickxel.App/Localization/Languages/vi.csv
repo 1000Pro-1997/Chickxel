@@ -559,7 +559,7 @@ UiStrings.Brush_Color,Màu,Color
 UiStrings.Brush_ColorAlong,Đổi dọc theo nét,Changes along the stroke
 UiStrings.Brush_ColorGroup,Màu và độ mờ đục,Color and opacity
 UiStrings.Brush_ColorPeriod,Độ dài chuyển,Change length
-UiStrings.Brush_ColorPeriodTip,Độ dài nét (px) để chuyển từ màu này sang màu kia,Stroke length (px) to go from one color to the other
+UiStrings.Brush_ColorPeriodTip,"Độ dài nét (px) để đi từ màu này sang màu kia, hoặc để cầu vồng xoay hết một vòng sắc độ","Stroke length (px) to go from one color to the other, or for the rainbow to go once around the hues"
 UiStrings.Brush_ColorPrimary,Màu chính,Primary color
 UiStrings.Brush_ColorRandom,Ngẫu nhiên giữa hai màu,Random of the two
 UiStrings.Brush_ColorSecondary,Màu phụ,Secondary color
@@ -613,7 +613,7 @@ UiStrings.Brush_NamePrompt,Tên cọ:,Brush name:
 UiStrings.Brush_NewName,Cọ {number},Brush {number}
 UiStrings.Brush_NewTip,Cọ mới,New brush
 UiStrings.Brush_Opacity,Độ mờ đục,Opacity
-UiStrings.Brush_OpacityTip,Độ mờ đục của nét (%); chồng trong cùng nét không đậm thêm,Stroke opacity (%); overlapping within one stroke doesn't build up
+UiStrings.Brush_OpacityTip,"Độ mờ đục của nét (%); tô chồng trong một nét không đậm hơn (bật Tích dần thì chồng đến giá trị này)","Stroke opacity (%); overlapping within one stroke doesn't build up (with Build up on, overlaps build up to this value)"
 UiStrings.Brush_PressureOpacity,Lực bút → độ mờ đục,Pressure → opacity
 UiStrings.Brush_PressureOpacityTip,Mức lực bút ảnh hưởng đến độ mờ đục (%),How much pen pressure affects opacity (%)
 UiStrings.Brush_PressureSize,Lực bút → kích thước,Pressure → size
@@ -621,11 +621,8 @@ UiStrings.Brush_PressureSizeTip,Mức lực bút ảnh hưởng đến kích th�
 UiStrings.Brush_PreviewTip,"Xem trước nét (nét lượn sóng với lực nhẹ, mạnh rồi nhẹ)",Stroke preview (a wavy stroke going from light to firm to light pressure)
 UiStrings.Brush_Publish,Xuất bản trực tuyến,Publish Online
 UiStrings.Brush_PublishTip,Chia sẻ cọ đã chọn trên cửa hàng tài nguyên của trang web (cần đăng nhập). Xuất bản lại sau khi sửa sẽ tạo phiên bản mới.,Share the chosen brush on the website's asset store (sign-in needed). Publishing again after changes makes a new version.
-UiStrings.Brush_ReadOnlyNote,Không thể sửa cọ đã nhận. Sao chép vào cọ của bạn trong Quản lý cọ… để chỉnh sửa.,Received brushes can't be edited. Copy one to your brushes in Manage brushes… to edit it.
+UiStrings.Brush_ReadOnlyNote,"Đây là cọ đã nhận. Khi đổi giá trị, bản gốc giữ nguyên và bản sao (""tên bản sao"") trong cọ của bạn sẽ được sửa.","This is a received brush. Changing a value keeps the original and edits a copy among your brushes (""name copy"")."
 UiStrings.Brush_RenameTip,Đổi tên cọ,Rename brush
-UiStrings.Brush_RestoreNothing,Đã có đủ cọ mặc định.,All default brushes are already there.
-UiStrings.Brush_RestoreTip,Khôi phục cọ mặc định (thêm lại cọ mặc định đã xóa),Restore default brushes (adds back deleted default brushes)
-UiStrings.Brush_Restored,Đã thêm lại {count} cọ mặc định.,Added back {count} default brushes.
 UiStrings.Brush_SaveFailed,Không lưu được cọ: {error},Couldn't save brushes: {error}
 UiStrings.Brush_Shape,Hình dạng,Shape
 UiStrings.Brush_SizeTip,"Kích thước đầu cọ (px); độ thon, lực bút, tốc độ và độ rung tính từ đây","Tip size in px; tapering, pressure, speed and jitter scale from this"
@@ -763,7 +760,7 @@ UiStrings.Brush_Texture,Vân,Texture
 UiStrings.Brush_TextureNoise,Chấm ngẫu nhiên (phun),Random dots (spray)
 UiStrings.Brush_TextureNone,Không (đặc),None (solid)
 UiStrings.Brush_TextureOrdered,Mẫu cố định (Bayer),Fixed pattern (Bayer)
-UiStrings.Brush_TextureTip,Chỉ tô một phần đầu cọ theo mật độ. Chấm ngẫu nhiên thay đổi theo từng dấu; mẫu cố định gắn với điểm ảnh của canvas nên chồng nét vẫn tô cùng điểm ảnh.,"Paints only part of the tip, set by density. Random dots change with every stamp; the fixed pattern is locked to canvas pixels, so overlapping paints the same pixels."
+UiStrings.Brush_TextureTip,"Chỉ tô một phần đầu cọ theo mật độ. Chấm ngẫu nhiên đổi theo mỗi lần đóng dấu; các kiểu khác (mẫu cố định, sọc, gạch chéo, lưới, chấm lưới, vân giấy, mẫu hình ảnh) gắn với điểm ảnh canvas. Sọc ở 25% là mỗi 4 hàng, 50% là cách một hàng. Mẫu hình ảnh tô chỗ ảnh sáng và đục.","Paints only part of the tip, set by density. Random dots change with every stamp; the others (fixed pattern, lines, hatch, grid, halftone, paper grain, image pattern) are locked to canvas pixels, so overlapping paints the same pixels. Lines at 25% density are every 4th row, at 50% every other row. An image pattern paints where the chosen picture is bright and opaque."
 UiStrings.Brush_TipGroup,Đầu cọ,Tip
 UiStrings.FileBrowser_AnimationBadge,Tệp hoạt ảnh — mở trong thẻ Hoạt ảnh,Animation file — opens in the Animation tab
 UiStrings.Anim_EditInDraw,Sửa trong Vẽ,Edit in Draw
@@ -5607,7 +5604,7 @@ UiStrings.Stabilizer_Tip,0 = tắt. Giá trị cao hơn khiến nét theo con tr
 UiStrings.StarPrompt_Body,Một ngôi sao trên GitHub giúp nhiều người tìm thấy Chickxel hơn và giúp duy trì việc phát triển.,A star on GitHub helps more people find Chickxel and keeps development going.
 UiStrings.StarPrompt_Button,Gắn sao trên GitHub,Star on GitHub
 UiStrings.StarPrompt_Heading,Bạn thích Chickxel chứ?,Enjoying Chickxel?
-UiStrings.StarPrompt_OpenedPage,Đã mở kho GitHub trong trình duyệt. Vui lòng nhấn Star ở góc trên bên phải.,Opened the GitHub repository in your browser. Please press Star at the top right.
+UiStrings.StarPrompt_OpenedPage,Đã mở kho GitHub trong trình duyệt. Bấm Star ở góc trên bên phải như hình dưới.,Opened the GitHub repository in your browser. Press Star at the top right as shown below.
 UiStrings.StarPrompt_ThankButton,Cảm ơn bạn!,Thank you!
 UiStrings.StarPrompt_Thanks,Đã gắn sao trên GitHub.,Starred on GitHub.
 UiStrings.StarPrompt_Title,Gắn sao cho Chickxel,Star Chickxel
@@ -7872,10 +7869,8 @@ UiStrings.ShapeMaker_MoveEarlierTip,Dời hình đã chọn lên trước một 
 UiStrings.ShapeMaker_MoveLater,Ra sau,Later
 UiStrings.ShapeMaker_MoveLaterTip,Dời hình đã chọn ra sau một vị trí trong bộ (thứ tự khi đóng dấu lần lượt).,Moves the selected shape one place later in the set (the order used when stamping in sequence).
 UiStrings.ShapeMaker_EditOnCanvas,Sửa trên khung vẽ,Edit on canvas
-UiStrings.ShapeMaker_EditOnCanvasTip,"Mở bộ thành một thẻ tài liệu mới (mỗi hình một khung). Sau khi sửa, nhấn 'Lưu vào bộ' ở thanh dưới thẻ để ghi lại. Bộ đã nhận sẽ được sao chép vào bộ của bạn trước.","Opens the set as a new document tab (one frame per shape). After editing, press 'Save to set' in the bar under the tab to write it back. A received set is copied to your sets first."
-UiStrings.ShapeMaker_CopyToMine,Sao chép vào bộ của tôi,Copy to my sets
-UiStrings.ShapeMaker_CopyToMineTip,Giữ nguyên bản đã nhận và tạo một bản sao có thể sửa trong bộ của bạn.,Keeps the received original and makes an editable copy among your sets.
-UiStrings.ShapeMaker_ReadOnlyNote,Đây là bộ đã nhận (chỉ đọc). Nhấn 'Sao chép vào bộ của tôi' để sửa.,This is a received set (read-only). Press 'Copy to my sets' to edit it.
+UiStrings.ShapeMaker_EditOnCanvasTip,"Mở bộ thành thẻ tài liệu mới trong màn hình Vẽ (mỗi hình một khung). Ô bên trái hiện danh sách bộ để chọn bộ khác. Sửa xong, bấm ""Lưu vào bộ"" trên thanh dưới thẻ. Bộ đã nhận sẽ được sao chép vào bộ của bạn (bản sao) khi lưu.","Opens the set as a new document tab in the Draw workspace (one frame per shape). The left pane shows the set list so you can pick other sets to edit. After editing, press 'Save to set' in the bar under the tab to write it back. A received set is copied to your sets (as a copy) when you save."
+UiStrings.ShapeMaker_ReadOnlyNote,"Đây là bộ đã nhận. Khi thêm, xóa hoặc di chuyển hình, bản gốc giữ nguyên và bản sao trong bộ của bạn sẽ được sửa.","This is a received set. Adding, deleting or moving shapes keeps the original and edits a copy among your sets."
 UiStrings.ShapeMaker_ShapesInfo,"Nhấn vào ô để chọn hình đó. Độ mờ đục của mỗi hình hiện trên nền ô caro, và bút hình dạng đóng dấu đúng độ mờ đục đó. Thêm, xóa hoặc di chuyển hình được lưu ngay.","Click a tile to select that shape. Each shape's opacity shows over the checkerboard, and the shape pen stamps it with that same opacity. Adding, deleting, or moving shapes saves right away."
 UiStrings.ShapeMaker_NoSet,Chưa có bộ nào — tạo bằng 'Bộ mới' hoặc 'Bộ mới từ khung vẽ…'.,No sets yet — create one with 'New set' or 'New set from canvas…'.
 UiStrings.ShapeMaker_EmptySet,Chưa có hình nào — thêm bằng 'Thêm hình'.,No shapes yet — add some with 'Add shape'.
@@ -7919,10 +7914,199 @@ UiStrings.BrushMaker_PadTitle,Ô thử,Test pad
 UiStrings.BrushMaker_PadInfo,"Kéo để thử cọ đã chọn (không thêm vào hình). Nút trái = màu chính, nút phải = đổi chỗ màu chính và màu phụ. Dùng bút thì có lực nhấn, vẽ nhanh thì tốc độ cũng vào cọ.","Drag to try the selected brush (nothing is added to your picture). Left button = primary color, right button = primary and secondary swapped. With a pen, pressure is used, and fast strokes pass speed to the brush."
 UiStrings.BrushMaker_SettingsTitle,Thiết lập cọ,Brush settings
 UiStrings.BrushMaker_ShareTitle,"Tên, tệp và tải lên","Name, file and upload"
-UiStrings.BrushMaker_ReadOnlyNote,Không sửa được cọ đã nhận. Sao chép vào cọ của bạn để sửa.,Received brushes can't be edited. Copy it to your brushes to edit it.
-UiStrings.BrushMaker_CopyToMine,Sao chép vào cọ của tôi,Copy to my brushes
-UiStrings.BrushMaker_CopyToMineTip,Sao chép cọ đã nhận vào cọ sửa được của bạn (bản gốc giữ nguyên).,Copies the received brush into your editable brushes (the original stays as is).
+UiStrings.BrushMaker_ReadOnlyNote,"Đây là cọ đã nhận. Khi đổi giá trị, bản gốc giữ nguyên và bản sao (""tên bản sao"") trong cọ của bạn sẽ được sửa; đổi tên, xuất và tải lên làm trên bản sao.","This is a received brush. Changing a value keeps the original and edits a copy among your brushes (""name copy""); rename, export and upload work on the copy."
 UiStrings.BrushMaker_Rename,Đổi tên…,Rename…
 UiStrings.BrushMaker_Export,Xuất…,Export…
 UiStrings.BrushMaker_Exported,Đã xuất ra {path}.,Exported to {path}.
 UiStrings.BrushMaker_Made,Đã tạo cọ '{name}'. Chỉnh sửa được lưu tự động.,Made the brush '{name}'. Edits are saved automatically.
+UiStrings.StarPrompt_GuideTitle,Tự gắn sao trên GitHub,Star it on GitHub yourself
+UiStrings.StarPrompt_GuideStep1,"① Đăng nhập GitHub (Sign in ở góc trên bên phải). Chưa có tài khoản thì đăng ký miễn phí bằng email ở Sign up. Nút ""Đăng nhập"" và ""Đăng ký miễn phí"" bên dưới sẽ đưa bạn về kho Chickxel khi xong.","① Sign in to GitHub (Sign in at the top right). No account? Sign up for free with an email. ""Sign in"" and ""Sign up free"" below bring you back to the Chickxel repository when you're done."
+UiStrings.StarPrompt_GuideStep2,"② Bấm Star bên phải tên kho. Khi ngôi sao chuyển vàng và chữ thành Starred là xong (bấm lần nữa sẽ bỏ sao, nên chỉ một lần).","② Press Star to the right of the repository name. When the star turns yellow and the label reads Starred, you're done (pressing again removes it, so once is enough)."
+UiStrings.StarPrompt_GuideCli,"Cài GitHub CLI (gh) và đăng nhập bằng ""gh auth login"" trong terminal, lần sau nút này sẽ gắn sao ngay mà không cần trình duyệt.","Install GitHub CLI (gh) and sign in with ""gh auth login"" in a terminal, and next time this button stars it right away without a browser."
+UiStrings.StarPrompt_OpenRepo,Mở kho,Open repository
+UiStrings.StarPrompt_SignIn,Đăng nhập,Sign in
+UiStrings.StarPrompt_SignUp,Đăng ký miễn phí,Sign up free
+UiStrings.StarPrompt_CopyLink,Sao chép liên kết,Copy link
+UiStrings.StarPrompt_Copied,Đã sao chép liên kết kho. Dán vào thanh địa chỉ của trình duyệt.,Copied the repository link. Paste it into your browser's address bar.
+UiStrings.Brush_Angle,Góc,Angle
+UiStrings.Brush_AngleTip,"Xoay dấu theo chiều kim đồng hồ bấy nhiêu độ. Với dấu tròn, chỉ thấy khác khi làm dẹt bằng Độ tròn (đầu cọ, ngòi bút).","Turns the tip clockwise by this many degrees. On a round tip you see it once Roundness makes it flat (brush tip, pen nib)."
+UiStrings.Brush_FollowStroke,Xoay theo hướng nét,Follow stroke direction
+UiStrings.Brush_FollowStrokeTip,"Khi bật, dấu xoay theo hướng vẽ (Góc xoay thêm từ hướng đó). Với dấu dẹt, độ dày đổi theo hướng như dải ruy băng hay thư pháp.","When on, the tip turns with the direction you draw (Angle turns it further). With a flat tip the line gets thicker or thinner by direction, like a ribbon or calligraphy."
+UiStrings.Brush_Roundness,Độ tròn,Roundness
+UiStrings.Brush_RoundnessTip,"Dấu giữ tròn theo chiều dọc bao nhiêu (%; 100 = giữ nguyên, thấp hơn = dẹt hơn). Kết hợp với Góc sẽ thành bút thư pháp.","How round the tip stays vertically (%; 100 = as is, lower = flatter). With Angle it becomes a calligraphy pen."
+UiStrings.Brush_Count,Số lượng,Count
+UiStrings.Brush_CountTip,"Số dấu ở mỗi chỗ (1–16). Kết hợp rung vị trí sẽ rải như cỏ, sao hay tuyết.","Stamps placed at each spot (1–16). With position jitter it scatters, like grass, stars or snow."
+UiStrings.Brush_JitterAngle,Góc,Angle
+UiStrings.Brush_JitterAngleTip,Xoay ngẫu nhiên mỗi dấu tối đa bấy nhiêu độ (thấy rõ với dấu dẹt hoặc hình tùy chỉnh),Turns each stamp by up to this many degrees at random (visible on flat or custom tips)
+UiStrings.Brush_JitterOpacity,Độ đục,Opacity
+UiStrings.Brush_JitterOpacityTip,Giảm ngẫu nhiên độ đục của mỗi dấu tối đa bấy nhiêu (%),Lowers each stamp's opacity by up to this much (%) at random
+UiStrings.Brush_FlipJitter,Lật trái phải ngẫu nhiên,Flip left/right at random
+UiStrings.Brush_FlipJitterTip,Lật trái phải khoảng một nửa số dấu (thấy rõ với hình tùy chỉnh và dấu dẹt đã xoay — trộn các hình lệch một bên như lá hay lông),Mirrors about half the stamps left to right (visible on custom tips and turned flat tips — mixes one-sided shapes like leaves or fur)
+UiStrings.Brush_DefaultFlat,Bút dẹt,Flat pen
+UiStrings.Brush_DemoOn,bật,on
+UiStrings.Brush_DemoOff,tắt,off
+UiStrings.Brush_DemoAlso,Vẽ với {values} để thấy rõ khác biệt. Nét lượn sóng có lực nhấn nhẹ → mạnh → nhẹ và nhanh nhất ở giữa.,"Drawn with {values} so the difference shows. The wavy stroke goes light, hard, light in pen pressure and is fastest in the middle."
+UiStrings.Brush_ReceivedCopied,Đã sao chép cọ đã nhận vào cọ của bạn thành '{name}' kèm thay đổi (bản gốc giữ nguyên). Giờ bạn đang sửa bản sao này.,Edited the received brush as '{name}' among your brushes (the original stays as is). You are now editing this copy.
+UiStrings.ShapeSide_Title,Bộ bút hình,Shape pen sets
+UiStrings.ShapeSide_Hint,"Bấm một bộ để sửa trên canvas (mỗi hình một khung). Sửa xong, bấm ""Lưu vào bộ"" trên thanh dưới thẻ. Bộ đã nhận sẽ được sao chép vào bộ của bạn (bản sao) khi lưu.","Click a set to edit it on the canvas (one frame per shape). When done, press 'Save to set' in the bar under the tab. Received sets are copied to your sets (as a copy) when you save."
+UiStrings.ShapeSide_NewSet,Bộ mới,New set
+UiStrings.ShapeSide_OpenMaker,Xem trong Xưởng chế tạo,Open in Maker
+UiStrings.ShapeSide_OpenMakerTip,"Mở trang Bút hình của thẻ Xưởng chế tạo (các hình trong bộ, xem trước khi rải và tải lên).","Opens the Shape pen page of the Maker tab (the set's shape tiles, scattered preview and upload)."
+UiStrings.TipMaker_StrengthGaugeTip,"Bấm hoặc kéo để đặt độ mờ đục tại điểm đó. Con lăn đổi 5% (Shift: 1%); trong vùng vẽ, phím số 1–9 và 0 đặt 10–90% và 100%.","Click or drag to set the opacity at that point. The wheel changes it by 5% (Shift: 1%); in the drawing area, number keys 1–9 and 0 set 10–90% and 100%."
+UiStrings.Brush_TextureHLines,Sọc ngang,Horizontal lines
+UiStrings.Brush_TextureVLines,Sọc dọc,Vertical lines
+UiStrings.Brush_TextureDiagonal,Gạch chéo,Diagonal hatch
+UiStrings.Brush_TextureGrid,Lưới,Grid
+UiStrings.Brush_TextureHalftone,Chấm lưới (screentone),Halftone dots
+UiStrings.Brush_TextureGrain,Vân giấy (chấm cố định),Paper grain (fixed dots)
+UiStrings.Brush_ColorRandomBlend,Pha ngẫu nhiên hai màu,Random mix of both
+UiStrings.Brush_ColorRainbow,Cầu vồng theo nét,Rainbow along stroke
+UiStrings.Brush_ColorAlongOnce,Đổi một lần theo nét,Changes once along stroke
+UiStrings.Brush_ColorCurve,Kiểu chuyển,Change shape
+UiStrings.Brush_ColorCurveTip,"Cách hai màu đổi theo nét: qua lại đều, mượt (chậm ở hai đầu), lặp một chiều (bắt đầu lại từ màu chính) hoặc theo bậc (dải hai màu không pha — sọc)","How the two colors change along the stroke: back and forth evenly, smoothly (slow at both ends), repeating one way (restarts at the primary color), or in steps (unmixed bands of the two colors — stripes)"
+UiStrings.Brush_CurvePingPong,Qua lại,Back and forth
+UiStrings.Brush_CurveSmooth,Sóng mượt,Smooth wave
+UiStrings.Brush_CurveRepeat,Lặp một chiều,Repeat one way
+UiStrings.Brush_CurveStep,Theo bậc (sọc),Steps (stripes)
+UiStrings.Brush_SecondaryOpacity,Độ mờ đục phía màu phụ,Secondary-side opacity
+UiStrings.Brush_SecondaryOpacityTip,"Độ mờ đục nơi dùng màu phụ (%, nhân với độ mờ đục). Ở chỗ hai màu pha nhau, dấu càng gần màu phụ càng nhạt đến giá trị này. 100 thì hai màu như nhau.","Opacity where the secondary color is used (%, multiplied by Opacity). Where the colors blend (along the stroke, random mix), stamps fade toward this value the closer they are to the secondary color. 100 keeps both colors the same."
+UiStrings.Brush_SoftEdge,Kiểu viền mềm,Soft edge shape
+UiStrings.Brush_SoftEdgeTip,"Cách viền mềm nhạt dần: đều, mượt (chậm ở hai đầu), chỉ ở viền (giữa đậm) hoặc bằng chấm (chấm cố định thưa dần thay cho bán trong suốt — pixel art)","How the soft edge fades: evenly, smoothly (slow at both ends), only at the edge (solid center), or as dots (sparser fixed dots instead of semi-transparency — pixel art)"
+UiStrings.Brush_SoftLinear,Đều,Even
+UiStrings.Brush_SoftSmooth,Mượt,Smooth
+UiStrings.Brush_SoftEdgeOnly,Chỉ viền,Edge only
+UiStrings.Brush_SoftDither,Chấm (dither),Dots (dither)
+UiStrings.BrushMakerAi_Title,AI cọ,Brush AI
+UiStrings.BrushMakerAi_ButtonTip,"Mở hoặc đóng bảng AI bên phải. Mô tả cọ bạn muốn, AI sẽ đặt các giá trị của cọ đang chọn và tinh chỉnh khi xem nét mẫu (cùng đăng nhập Claude Code hoặc Codex như trò chuyện AI).",Opens or closes the AI panel on the right. Describe the brush you want and the AI sets the selected brush's settings and refines them while looking at sample strokes (same Claude Code or Codex login as the AI chat).
+UiStrings.BrushMakerAi_Intro,"Mô tả cọ bạn muốn (ví dụ: lá rơi rải rác, phấn thô, bút mực đầu nhọn). AI sẽ đặt các giá trị của cọ đang chọn (kích thước, khoảng cách, họa tiết, dao động, cách chọn màu và hơn nữa) và tinh chỉnh khi xem nét mẫu. Thay đổi được lưu ngay vào cọ của bạn; cọ đã nhận sẽ được sao chép trước. Đổi tên, xuất và đăng tải được thực hiện bằng các nút.","Describe the brush you want (for example: scattered leaves, rough chalk, an ink pen with thin ends). The AI sets the selected brush's settings (size, spacing, texture, jitter, color picking and more) and refines them while looking at sample strokes. Changes are saved to your brushes right away; a received brush is copied first. Renaming, exporting and publishing are done with the buttons."
+UiStrings.BrushMakerAi_Watermark,"Ví dụ: cọ rải lá (Enter để gửi, Shift+Enter để xuống dòng)","For example: a brush that scatters leaves (Enter to send, Shift+Enter for a new line)"
+UiStrings.BrushMakerAi_AttachBrushTip,Đính kèm nét mẫu vẽ bằng cọ đang chọn.,Attach sample strokes drawn with the selected brush.
+UiStrings.BrushMakerAi_NoBrush,Không có cọ để đính kèm.,There is no brush to attach.
+UiStrings.Ai_BrushMaker_Closed,Trang Cọ chưa mở. Hãy nhờ người dùng mở thẻ Tạo.,The Brush page isn't open. Ask the user to open the Maker tab.
+UiStrings.Ai_BrushMaker_BadFields,Giá trị cọ không hợp lệ (khóa không xác định hoặc ngoài phạm vi): {fields}. Không có gì thay đổi.,Invalid brush settings (unknown key or out of range): {fields}. Nothing was changed.
+UiStrings.Ai_BrushMaker_Set,"Đã thay đổi giá trị của cọ ""{name}"" (đã lưu vào cọ của người dùng).","Changed the settings of the brush ""{name}"" (saved to the user's brushes)."
+UiStrings.Ai_BrushMaker_Picture,"Hình: nét mẫu vẽ bằng cọ này (nền tối, màu chính xanh dương, màu phụ cam). {zoom}","Picture: sample strokes drawn with this brush (dark background, blue primary and orange secondary color). {zoom}"
+UiStrings.Ai_Scope_BrushMakerOnly,{tool}: không khả dụng trong AI cọ. Nó chỉ có thể xem bản vẽ đang mở và thay đổi giá trị của cọ đang chọn.,{tool}: not available in the Brush AI. It can only look at the open drawing and change the selected brush's settings.
+UiStrings.Ai_Scope_BrushMakerTool,{tool}: chỉ khả dụng trong bảng AI cọ của thẻ Tạo.,{tool}: only available in the Brush AI panel of the Maker tab.
+UiStrings.Brush_EngineGroup,Cơ chế vẽ,Engine
+UiStrings.Brush_EngineInfo,"Cách cọ vẽ một nét. Đóng dấu đặt con dấu ở mỗi bước khoảng cách (mặc định). Cọ lông vẽ nhiều sợi lông trải theo bề rộng con dấu, mỗi sợi có độ đậm và độ dài khô riêng. Dải ruy băng nối các điểm dày đặc theo góc con dấu thành một dải dẹt (thư pháp). Phác thảo kẻ các đường mảnh từ vị trí hiện tại đến các vị trí trước đó gần bên, như phác thảo bút chì. Hạt bay ra từ mỗi con dấu theo hướng nét và để lại vệt (tia lửa, bụi). Bên dưới chỉ hiện các thiết lập mà cơ chế đã chọn dùng.","How the brush draws a stroke. Stamp places the stamp at every spacing step (default). Bristle draws many hairs spread across the stamp width, each with its own strength and dry-out length. Ribbon joins densely packed points along the stamp angle into a flat band (calligraphy). Sketch draws thin lines from the current spot to nearby earlier spots, like a pencil sketch. Particles fly from each stamp along the stroke and leave trails (sparks, dust). Only the settings the chosen engine uses are shown below."
+UiStrings.Brush_Engine,Cơ chế vẽ,Engine
+UiStrings.Brush_EngineTip,"Cách vẽ nét: đóng dấu, cọ lông, dải ruy băng, phác thảo hoặc hạt","How strokes are drawn: stamp, bristle, ribbon, sketch or particles"
+UiStrings.Brush_EngineStamp,Đóng dấu,Stamp
+UiStrings.Brush_EngineBristle,Cọ lông,Bristle brush
+UiStrings.Brush_EngineRibbon,Dải ruy băng (thư pháp),Ribbon (calligraphy)
+UiStrings.Brush_EngineSketch,Phác thảo,Sketch
+UiStrings.Brush_EngineParticle,"Hạt (tia lửa, bụi)","Particles (sparks, dust)"
+UiStrings.Brush_Hairs,Số sợi lông,Hairs
+UiStrings.Brush_RibbonDensity,Độ dày dải,Ribbon density
+UiStrings.Brush_Particles,Số hạt,Particles
+UiStrings.Brush_HairsTip,Cọ lông: số sợi lông. Dải ruy băng: độ dày của dải. Hạt: số hạt mỗi con dấu (2–48),Bristle: number of hairs. Ribbon: how densely the band is filled. Particles: particles per stamp (2–48)
+UiStrings.Brush_InkLength,Độ dài khô,Dry-out length
+UiStrings.Brush_InkLengthTip,"Độ dài nét mà sau đó lông cọ hết màu (px, 0 = không bao giờ). Mỗi sợi khô ở đâu đó giữa một nửa và toàn bộ độ dài này.","Stroke length after which bristle hairs run out of paint (px, 0 = never). Each hair dries somewhere between half and all of this length."
+UiStrings.Brush_SketchReach,Tầm nối nét,Line reach
+UiStrings.Brush_ParticleReach,Khoảng bay,Flight distance
+UiStrings.Brush_ReachTip,Phác thảo: khoảng cách nối nét về các vị trí trước. Hạt: hạt bay xa bao nhiêu (px),Sketch: how far back lines connect to earlier spots. Particles: how far particles fly (px)
+UiStrings.Brush_SketchDensity,Mật độ nét,Line density
+UiStrings.Brush_SketchDensityTip,Tỉ lệ các vị trí trước gần bên được kẻ nét (%) — càng cao càng nhiều nét và càng đậm,Share of nearby earlier spots that get a sketch line (%) — higher draws more lines and looks darker
+UiStrings.Brush_ExtraTips,Hình thêm,Extra shapes
+UiStrings.Brush_ExtraTipsTip,"Các hình được đóng luân phiên sau hình tùy chỉnh (tối đa 8). Bấm vào một ô để chọn; nút bỏ sẽ bỏ hình đã chọn.","Shapes stamped in turn after the custom shape (up to 8). Click a tile to select it; the remove button removes the selected shape."
+UiStrings.Brush_ExtraTipAdd,Thêm hình,Add shape
+UiStrings.Brush_ExtraTipAddTip,Chọn một hình đã tải hoặc tự làm để thêm làm hình phụ (tối đa 8),Pick a downloaded or self-made shape to add as an extra shape (up to 8)
+UiStrings.Brush_ExtraTipRemove,Bỏ hình,Remove shape
+UiStrings.Brush_ExtraTipRemoveTip,Bỏ hình thêm đã chọn,Removes the selected extra shape
+UiStrings.Brush_TipOrder,Thứ tự hình,Shape order
+UiStrings.Brush_TipOrderTip,Hình mỗi con dấu dùng khi có nhiều hình: lần lượt hoặc ngẫu nhiên mỗi con dấu,"Which shape each stamp uses when there are several: in turn, or random per stamp"
+UiStrings.Brush_TipOrderSequence,Lần lượt,In order
+UiStrings.Brush_TipOrderRandom,Ngẫu nhiên,Random
+UiStrings.Brush_TextureImage,Họa tiết ảnh,Image pattern
+UiStrings.Brush_TextureImagePick,Ảnh họa tiết,Pattern image
+UiStrings.Brush_TextureScale,Tỉ lệ họa tiết,Pattern scale
+UiStrings.Brush_TextureScaleTip,Phóng to họa tiết theo hệ số này (1–8),Enlarges the pattern by this factor (1–8)
+UiStrings.Brush_TextureAngle,Góc họa tiết,Pattern angle
+UiStrings.Brush_TextureAngleTip,Xoay họa tiết bấy nhiêu độ — xoay đường ngang sẽ thành nét gạch,Rotates the pattern by this many degrees — rotated horizontal lines make hatching
+UiStrings.Brush_TextureInvert,Đảo họa tiết,Invert pattern
+UiStrings.Brush_TextureInvertTip,Đổi chỗ điểm ảnh được tô và bị bỏ qua,Swaps painted and skipped pixels
+UiStrings.Brush_DualGroup,Cọ kép,Dual brush
+UiStrings.Brush_DualInfo,"Khoét con dấu chính bằng các con dấu phụ nhỏ hơn để có mép thô, màu đứt quãng và cảm giác cọ khô. 'Chỉ tô chỗ chồng nhau' chỉ giữ phần con dấu phụ chạm tới; 'Khoét chỗ con dấu phụ' làm trống các chỗ đó. Với mỗi con dấu, số con dấu phụ đã đặt được rải ngẫu nhiên trong khoảng rải.","Carves the main stamp with smaller second stamps for rough edges, broken paint and dry-brush looks. 'Only where they overlap' keeps only what the second stamps touch; 'Cut out second stamps' clears those spots. For every stamp, the given count of second stamps is placed randomly within the scatter distance."
+UiStrings.Brush_DualMode,Chế độ,Mode
+UiStrings.Brush_DualModeTip,Cách con dấu phụ khoét con dấu chính (Tắt = không dùng cọ kép),How the second stamp carves the main stamp (Off = no dual brush)
+UiStrings.Brush_DualOff,Tắt,Off
+UiStrings.Brush_DualIntersect,Chỉ tô chỗ chồng nhau,Only where they overlap
+UiStrings.Brush_DualSubtract,Khoét chỗ con dấu phụ,Cut out second stamps
+UiStrings.Brush_DualShapeTip,Hình của con dấu phụ,Shape of the second stamp
+UiStrings.Brush_DualSize,Kích thước,Size
+UiStrings.Brush_DualSizeTip,"Cạnh của con dấu phụ (px, 1–32)","Width of the second stamp (px, 1–32)"
+UiStrings.Brush_Scatter,Rải,Scatter
+UiStrings.Brush_DualScatterTip,Dời ngẫu nhiên con dấu phụ tối đa chừng này (px) khỏi tâm con dấu,Moves second stamps randomly up to this far (px) from the stamp center
+UiStrings.Brush_DualCountTip,Số con dấu phụ mỗi con dấu (1–8),Second stamps per stamp (1–8)
+UiStrings.Brush_Blend,Chế độ hòa trộn,Blend mode
+UiStrings.Brush_BlendTip,"Cách màu tô kết hợp với điểm ảnh bên dưới: nhân (bóng), màn hình (sáng), phủ, cộng (phát sáng), chỉ làm tối, chỉ làm sáng, phía sau (chỉ tô chỗ trong suốt), đổi màu (giữ độ mờ đục của chỗ đã tô)","How the paint combines with the pixels below: multiply (shadows), screen (light), overlay, add (glow), darken only, lighten only, behind (fills only transparent pixels), recolor (keeps the opacity of painted pixels)"
+UiStrings.Brush_BlendNormal,Bình thường,Normal
+UiStrings.Brush_BlendMultiply,Nhân,Multiply
+UiStrings.Brush_BlendScreen,Màn hình,Screen
+UiStrings.Brush_BlendOverlay,Phủ,Overlay
+UiStrings.Brush_BlendAdd,Cộng (phát sáng),Add (glow)
+UiStrings.Brush_BlendDarken,Chỉ làm tối,Darken only
+UiStrings.Brush_BlendLighten,Chỉ làm sáng,Lighten only
+UiStrings.Brush_BlendBehind,Phía sau,Behind
+UiStrings.Brush_BlendRecolor,Đổi màu,Recolor
+UiStrings.Brush_Mix,Trộn màu,Paint mixing
+UiStrings.Brush_MixTip,"Lấy màu của canvas khi tô (%, 0 = tắt). Càng cao càng trộn nhiều màu bên dưới và kéo đi xa hơn.","Picks up canvas color while painting (%, 0 = off). Higher values mix in more of the color below and drag it further."
+UiStrings.Brush_BuildUpGroup,Tô chồng,Build-up
+UiStrings.Brush_BuildUpInfo,"Bình thường một nét không đậm hơn ở chỗ tự chồng lên nhau (mỗi điểm ảnh chỉ giữ lần đóng đậm nhất — độ mờ đục là độ đậm của nét). Khi bật 'Chồng lên thì đậm hơn', mỗi con dấu cộng thêm lưu lượng cho đến khi đạt độ mờ đục (màu nước, bút dạ). Cọ phun vẫn phun khi bút đứng yên; dùng cùng tô chồng thì giữ càng lâu càng đậm.","Normally a stroke never gets darker where it overlaps itself (each pixel keeps only its strongest stamp — Opacity is the stroke's strength). With 'Build up when overlapping', every stamp adds Flow until Opacity is reached (watercolor, markers). Airbrush keeps spraying while the pen is held still; together with build-up, holding longer makes it darker."
+UiStrings.Brush_BuildUp,Chồng lên thì đậm hơn,Build up when overlapping
+UiStrings.Brush_BuildUpTip,"Khi bật, chỗ chồng nhau trong một nét cộng dồn theo lưu lượng đến độ mờ đục. Khi tắt, chồng lên không đậm hơn.","When on, overlapping parts of a stroke add up by Flow until Opacity is reached. When off, overlapping never gets darker."
+UiStrings.Brush_Flow,Lưu lượng,Flow
+UiStrings.Brush_FlowTip,Mỗi con dấu thêm bao nhiêu khi tô chồng (%) — càng thấp càng dồn chậm,How much each stamp adds with build-up (%) — lower builds up more slowly
+UiStrings.Brush_Airbrush,Cọ phun (phun cả khi đứng yên),Airbrush (sprays while still)
+UiStrings.Brush_AirbrushTip,"Khi bật, vẫn phun tại chỗ khi bút được nhấn mà không di chuyển","When on, keeps spraying at the spot while the pen is held down without moving"
+UiStrings.Brush_AirbrushRate,Tốc độ phun,Spray rate
+UiStrings.Brush_AirbrushRateTip,Số lần phun mỗi giây khi đứng yên (1–60),Sprays per second while holding still (1–60)
+UiStrings.Brush_PerSecond,lần/giây,/s
+UiStrings.Brush_DemoHold,dừng 1 giây giữa nét,a 1-second pause mid-stroke
+UiStrings.Brush_LinkGroup,Liên kết đầu vào,Input links
+UiStrings.Brush_LinkInfo,"Nối một đầu vào với một giá trị của cọ (giống cảm biến của Krita). Đầu vào: lực nhấn, tốc độ, quãng đường (lặp lại mỗi Độ dài), mờ dần (từ 0 đến 1 trong Độ dài từ đầu nét), hướng nét, ngẫu nhiên (mỗi con dấu), độ nghiêng bút (dựng thẳng → nằm), hướng nghiêng (phía bút ngả), xoay bút (bút có báo xoay). Giá trị: kích thước, độ mờ đục, lưu lượng và độ tròn nhân theo % (100 = giữ nguyên), góc và sắc độ cộng thêm độ, rải tính bằng px, độ bão hòa và độ sáng cộng điểm phần trăm, 'về phía màu phụ' trộn % màu phụ. Đầu vào (0–1) đi qua đường cong để chọn giá trị giữa Tối thiểu và Tối đa: trái đường cong = đầu vào 0, phải = 1, dưới = Tối thiểu, trên = Tối đa. Tối đa 8 liên kết.","Links one input to one brush value (like Krita sensors). Inputs: pressure, speed, distance (repeats every Length), fade (0 to 1 over Length from the stroke start), stroke direction, random (per stamp), pen tilt (upright → flat), tilt direction (where the pen leans), pen twist (pens that report rotation). Values: size, opacity, flow and roundness multiply in % (100 = unchanged), angle and hue add degrees, scatter is in px, saturation and brightness add percentage points, 'toward secondary color' mixes in % of the secondary color. The input (0–1) goes through the curve to pick a value between Min and Max: left of the curve = input 0, right = input 1, bottom = Min, top = Max. Up to 8 links."
+UiStrings.Brush_LinkDemo,Liên kết mẫu,Sample link
+UiStrings.Brush_LinkEmpty,Chưa có liên kết. Dùng nút thêm để nối một đầu vào với một giá trị.,No links yet. Use the add button to link an input to a value.
+UiStrings.Brush_LinkAdd,Thêm liên kết,Add link
+UiStrings.Brush_LinkAddTip,"Thêm một liên kết lực nhấn → kích thước (đổi được đầu vào và giá trị, tối đa 8)","Adds a pressure → size link (input and value can be changed, up to 8)"
+UiStrings.Brush_LinkRemove,Bỏ liên kết,Remove link
+UiStrings.Brush_LinkRemoveTip,Bỏ liên kết này,Removes this link
+UiStrings.Brush_LinkInput,Đầu vào,Input
+UiStrings.Brush_LinkInputTip,"Thứ điều khiển giá trị: lực nhấn, tốc độ, quãng đường, mờ dần, hướng, ngẫu nhiên, độ nghiêng, hướng nghiêng, xoay","What drives the value: pressure, speed, distance, fade, direction, random, tilt, tilt direction, twist"
+UiStrings.Brush_LinkTarget,Giá trị,Value
+UiStrings.Brush_LinkTargetTip,Giá trị cọ mà đầu vào điều khiển (đổi sẽ đặt lại Tối thiểu và Tối đa phù hợp),The brush value the input drives (changing it resets Min and Max to suitable values)
+UiStrings.Brush_LinkMin,Tối thiểu,Min
+UiStrings.Brush_LinkMinTip,Giá trị ở đáy đường cong,Value at the bottom of the curve
+UiStrings.Brush_LinkMax,Tối đa,Max
+UiStrings.Brush_LinkMaxTip,Giá trị ở đỉnh đường cong,Value at the top of the curve
+UiStrings.Brush_LinkLength,Độ dài,Length
+UiStrings.Brush_LinkLengthTip,"Quãng đường lặp 0 đến 1 mỗi chừng này px; mờ dần đạt 1 sau chừng này px từ đầu nét","Distance repeats 0 to 1 every this many px; fade reaches 1 after this many px from the stroke start"
+UiStrings.Brush_LinkCurveTip,"Giá trị (dưới Tối thiểu → trên Tối đa) theo đầu vào (trái 0 → phải 1). Kéo điểm để di chuyển, bấm đúp chỗ trống để thêm điểm, bấm chuột phải vào điểm để bỏ (hai điểm đầu cuối giữ nguyên).","Value (bottom Min → top Max) for the input (left 0 → right 1). Drag points to move them, double-click an empty spot to add one, right-click a point to remove it (the end points stay)."
+UiStrings.Brush_LinkCurvePresets,Mẫu đường cong,Curve presets
+UiStrings.Brush_LinkCurvePresetsTip,Thay đường cong bằng một hình có sẵn,Replaces the curve with a preset shape
+UiStrings.Brush_LinkCurveLinear,Thẳng,Linear
+UiStrings.Brush_LinkCurveEaseIn,Chậm lúc đầu,Slow start
+UiStrings.Brush_LinkCurveEaseOut,Chậm lúc cuối,Slow end
+UiStrings.Brush_LinkCurveS,Hình chữ S,S-curve
+UiStrings.Brush_LinkCurveReverse,Đảo ngược,Reversed
+UiStrings.Brush_LinkCurveHill,Hình núi,Hill
+UiStrings.Brush_LinkCurveSteps,Bậc thang,Steps
+UiStrings.Brush_InputPressure,Lực nhấn,Pressure
+UiStrings.Brush_InputSpeed,Tốc độ,Speed
+UiStrings.Brush_InputDistance,Quãng đường (lặp lại),Distance (repeating)
+UiStrings.Brush_InputFade,Mờ dần,Fade
+UiStrings.Brush_InputDirection,Hướng nét,Stroke direction
+UiStrings.Brush_InputRandom,Ngẫu nhiên,Random
+UiStrings.Brush_InputTilt,Độ nghiêng bút,Pen tilt
+UiStrings.Brush_InputTiltDirection,Hướng nghiêng,Tilt direction
+UiStrings.Brush_InputTwist,Xoay bút,Pen twist
+UiStrings.Brush_TargetColorMix,Về phía màu phụ,Toward secondary color
+UiStrings.Brush_LinkCurveOpenTip,Bấm để mở đường cong cỡ lớn và kéo các điểm của nó.,Click to open the curve large and drag its points.
+UiStrings.Brush_RestoreTip,Khôi phục cọ mặc định (cài lại cọ đã xóa và cập nhật bản cũ lên bản trong ứng dụng),Restore default brushes (reinstalls deleted default brushes and updates old versions to the app's)
+UiStrings.Brush_DeleteOfficialNote,"Đây là cọ mặc định do ứng dụng cài. Khi xóa sẽ không tự cài lại; lấy lại bằng ""Khôi phục cọ mặc định"" trong trình quản lý tài nguyên.","This is a default brush the app installs. Once deleted it is not installed again; bring it back with ""Restore default brushes"" in the Asset Manager."
+UiStrings.AssetMenu_UpdateTitle,Cập nhật,Update
+UiStrings.AssetMenu_UpdateTo,Cập nhật lên bản mới nhất ({version}),Update to the latest version ({version})
+UiStrings.AssetMenu_UpToDate,Đã là bản mới nhất ({version}),Up to date ({version})
+UiStrings.AssetMenu_Updating,Đang tải bản mới nhất của '{name}'…,Downloading the latest '{name}'…
+UiStrings.AssetMenu_Updated,Đã cập nhật '{name}' lên {version}.,Updated '{name}' to {version}.

@@ -270,6 +270,7 @@ public sealed partial class MainForm
             _browser.SelectFile(CurrentTilePath);
         }
         RefreshPanes();
+        SyncShapeSetSide();
         UpdateAll();
         SyncUnsaved();
     }

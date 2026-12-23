@@ -186,7 +186,7 @@ public sealed partial class ModelImportDialog : DialogBase
         _preset = new ComboBox { Width = 230, Margin = new Thickness(3), PlaceholderText = UiStrings.Model_PresetPick };
         _preset.Tip(UiStrings.Model_PresetTip);
         var savePreset = Ui.Button(UiStrings.Model_PresetSave, (_, _) => Dispatcher.UIThread.Post(SavePreset)).Tip(UiStrings.Model_PresetSaveTip);
-        _deletePreset = Ui.Button(UiStrings.Model_PresetDelete, (_, _) => DeletePreset()).Tip(UiStrings.Model_PresetDeleteTip);
+        _deletePreset = Ui.Button(VectorIcon.Trash, UiStrings.Model_PresetDelete, (_, _) => DeletePreset()).Tip(UiStrings.Model_PresetDeleteTip);
 
         _preview = new ModelPreview { Width = 664, Height = 330 };
         _dropHint = new Border

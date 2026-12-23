@@ -559,7 +559,7 @@ UiStrings.Brush_Color,Warna,Color
 UiStrings.Brush_ColorAlong,Berubah di sepanjang goresan,Changes along the stroke
 UiStrings.Brush_ColorGroup,Warna dan opasitas,Color and opacity
 UiStrings.Brush_ColorPeriod,Panjang perubahan,Change length
-UiStrings.Brush_ColorPeriodTip,Panjang goresan (px) dari satu warna ke warna lain,Stroke length (px) to go from one color to the other
+UiStrings.Brush_ColorPeriodTip,"Panjang goresan (px) dari satu warna ke warna lain, atau satu putaran rona untuk pelangi","Stroke length (px) to go from one color to the other, or for the rainbow to go once around the hues"
 UiStrings.Brush_ColorPrimary,Warna utama,Primary color
 UiStrings.Brush_ColorRandom,Acak dari keduanya,Random of the two
 UiStrings.Brush_ColorSecondary,Warna sekunder,Secondary color
@@ -613,7 +613,7 @@ UiStrings.Brush_NamePrompt,Nama kuas:,Brush name:
 UiStrings.Brush_NewName,Kuas {number},Brush {number}
 UiStrings.Brush_NewTip,Kuas baru,New brush
 UiStrings.Brush_Opacity,Opasitas,Opacity
-UiStrings.Brush_OpacityTip,Opasitas goresan (%); tumpang tindih dalam satu goresan tidak menebal,Stroke opacity (%); overlapping within one stroke doesn't build up
+UiStrings.Brush_OpacityTip,"Opasitas goresan (%); tumpang tindih dalam satu goresan tidak menebal (dengan Menumpuk aktif, menumpuk hingga nilai ini)","Stroke opacity (%); overlapping within one stroke doesn't build up (with Build up on, overlaps build up to this value)"
 UiStrings.Brush_PressureOpacity,Tekanan → opasitas,Pressure → opacity
 UiStrings.Brush_PressureOpacityTip,Seberapa besar tekanan pena memengaruhi opasitas (%),How much pen pressure affects opacity (%)
 UiStrings.Brush_PressureSize,Tekanan → ukuran,Pressure → size
@@ -621,11 +621,8 @@ UiStrings.Brush_PressureSizeTip,Seberapa besar tekanan pena memengaruhi ukuran (
 UiStrings.Brush_PreviewTip,Pratinjau goresan (goresan bergelombang dari tekanan ringan ke kuat lalu ringan),Stroke preview (a wavy stroke going from light to firm to light pressure)
 UiStrings.Brush_Publish,Terbitkan Online,Publish Online
 UiStrings.Brush_PublishTip,Bagikan kuas yang dipilih di toko aset situs web (perlu masuk). Menerbitkan lagi setelah diubah membuat versi baru.,Share the chosen brush on the website's asset store (sign-in needed). Publishing again after changes makes a new version.
-UiStrings.Brush_ReadOnlyNote,Kuas yang diterima tidak bisa diedit. Salin ke kuas Anda di Kelola kuas… untuk mengeditnya.,Received brushes can't be edited. Copy one to your brushes in Manage brushes… to edit it.
+UiStrings.Brush_ReadOnlyNote,"Ini kuas yang diterima. Mengubah nilai membiarkan aslinya dan mengubah salinan di kuasmu (""nama salinan"").","This is a received brush. Changing a value keeps the original and edits a copy among your brushes (""name copy"")."
 UiStrings.Brush_RenameTip,Ganti nama kuas,Rename brush
-UiStrings.Brush_RestoreNothing,Semua kuas bawaan sudah ada.,All default brushes are already there.
-UiStrings.Brush_RestoreTip,Pulihkan kuas bawaan (menambahkan kembali kuas bawaan yang dihapus),Restore default brushes (adds back deleted default brushes)
-UiStrings.Brush_Restored,{count} kuas bawaan ditambahkan kembali.,Added back {count} default brushes.
 UiStrings.Brush_SaveFailed,Gagal menyimpan kuas: {error},Couldn't save brushes: {error}
 UiStrings.Brush_Shape,Bentuk,Shape
 UiStrings.Brush_SizeTip,"Ukuran ujung dalam px; penipisan, tekanan, kecepatan, dan variasi berskala dari sini","Tip size in px; tapering, pressure, speed and jitter scale from this"
@@ -763,7 +760,7 @@ UiStrings.Brush_Texture,Tekstur,Texture
 UiStrings.Brush_TextureNoise,Titik acak (semprot),Random dots (spray)
 UiStrings.Brush_TextureNone,Tidak ada (penuh),None (solid)
 UiStrings.Brush_TextureOrdered,Pola tetap (Bayer),Fixed pattern (Bayer)
-UiStrings.Brush_TextureTip,Hanya melukis sebagian ujung sesuai kepadatan. Titik acak berubah setiap cap; pola tetap terkunci ke piksel kanvas sehingga tumpang tindih mengenai piksel yang sama.,"Paints only part of the tip, set by density. Random dots change with every stamp; the fixed pattern is locked to canvas pixels, so overlapping paints the same pixels."
+UiStrings.Brush_TextureTip,"Hanya mewarnai sebagian ujung sesuai kepadatan. Titik acak berubah tiap cap; yang lain (pola tetap, garis, arsiran, kisi, halftone, serat kertas, pola gambar) terkunci ke piksel kanvas. Garis pada 25% tiap 4 baris, 50% selang-seling. Pola gambar mewarnai bagian gambar yang terang dan pekat.","Paints only part of the tip, set by density. Random dots change with every stamp; the others (fixed pattern, lines, hatch, grid, halftone, paper grain, image pattern) are locked to canvas pixels, so overlapping paints the same pixels. Lines at 25% density are every 4th row, at 50% every other row. An image pattern paints where the chosen picture is bright and opaque."
 UiStrings.Brush_TipGroup,Ujung,Tip
 UiStrings.FileBrowser_AnimationBadge,File animasi — dibuka di tab Animasi,Animation file — opens in the Animation tab
 UiStrings.Anim_EditInDraw,Edit di Gambar,Edit in Draw
@@ -5607,7 +5604,7 @@ UiStrings.Stabilizer_Tip,0 = mati. Nilai lebih tinggi membuat goresan mengikuti 
 UiStrings.StarPrompt_Body,Bintang di GitHub membantu lebih banyak orang menemukan Chickxel dan menjaga pengembangan tetap berjalan.,A star on GitHub helps more people find Chickxel and keeps development going.
 UiStrings.StarPrompt_Button,Beri bintang di GitHub,Star on GitHub
 UiStrings.StarPrompt_Heading,Menikmati Chickxel?,Enjoying Chickxel?
-UiStrings.StarPrompt_OpenedPage,Repositori GitHub telah dibuka di browser Anda. Silakan tekan Star di kanan atas.,Opened the GitHub repository in your browser. Please press Star at the top right.
+UiStrings.StarPrompt_OpenedPage,Repositori GitHub dibuka di peramban. Tekan Star di kanan atas seperti di bawah.,Opened the GitHub repository in your browser. Press Star at the top right as shown below.
 UiStrings.StarPrompt_ThankButton,Terima kasih!,Thank you!
 UiStrings.StarPrompt_Thanks,Sudah diberi bintang di GitHub.,Starred on GitHub.
 UiStrings.StarPrompt_Title,Beri bintang Chickxel,Star Chickxel
@@ -7872,10 +7869,8 @@ UiStrings.ShapeMaker_MoveEarlierTip,Memindahkan bentuk yang dipilih satu posisi 
 UiStrings.ShapeMaker_MoveLater,Lebih akhir,Later
 UiStrings.ShapeMaker_MoveLaterTip,Memindahkan bentuk yang dipilih satu posisi lebih akhir dalam set (urutan saat mencap berurutan).,Moves the selected shape one place later in the set (the order used when stamping in sequence).
 UiStrings.ShapeMaker_EditOnCanvas,Edit di kanvas,Edit on canvas
-UiStrings.ShapeMaker_EditOnCanvasTip,"Membuka set sebagai tab dokumen baru (satu frame per bentuk). Setelah mengedit, tekan 'Simpan ke set' di bilah bawah tab untuk menulis kembali. Set yang diterima disalin dulu ke set Anda.","Opens the set as a new document tab (one frame per shape). After editing, press 'Save to set' in the bar under the tab to write it back. A received set is copied to your sets first."
-UiStrings.ShapeMaker_CopyToMine,Salin ke set saya,Copy to my sets
-UiStrings.ShapeMaker_CopyToMineTip,Mempertahankan aslinya dan membuat salinan yang bisa diedit di set Anda.,Keeps the received original and makes an editable copy among your sets.
-UiStrings.ShapeMaker_ReadOnlyNote,Ini set yang diterima (hanya baca). Tekan 'Salin ke set saya' untuk mengeditnya.,This is a received set (read-only). Press 'Copy to my sets' to edit it.
+UiStrings.ShapeMaker_EditOnCanvasTip,"Membuka set sebagai tab dokumen baru di layar Gambar (satu frame per bentuk). Panel kiri menampilkan daftar set agar bisa memilih set lain. Setelah mengubah, tekan ""Simpan ke set"" di bilah bawah tab. Set yang diterima disalin ke set-mu (sebagai salinan) saat disimpan.","Opens the set as a new document tab in the Draw workspace (one frame per shape). The left pane shows the set list so you can pick other sets to edit. After editing, press 'Save to set' in the bar under the tab to write it back. A received set is copied to your sets (as a copy) when you save."
+UiStrings.ShapeMaker_ReadOnlyNote,"Ini set yang diterima. Menambah, menghapus, atau memindah bentuk membiarkan aslinya dan mengubah salinan di set-mu.","This is a received set. Adding, deleting or moving shapes keeps the original and edits a copy among your sets."
 UiStrings.ShapeMaker_ShapesInfo,"Klik kotak untuk memilih bentuk itu. Opasitas tiap bentuk terlihat di atas latar kotak-kotak, dan Pena Bentuk mencapnya dengan opasitas yang sama. Menambah, menghapus, atau memindah bentuk langsung disimpan.","Click a tile to select that shape. Each shape's opacity shows over the checkerboard, and the shape pen stamps it with that same opacity. Adding, deleting, or moving shapes saves right away."
 UiStrings.ShapeMaker_NoSet,Belum ada set — buat dengan 'Set baru' atau 'Set baru dari kanvas…'.,No sets yet — create one with 'New set' or 'New set from canvas…'.
 UiStrings.ShapeMaker_EmptySet,Belum ada bentuk — tambahkan dengan 'Tambah bentuk'.,No shapes yet — add some with 'Add shape'.
@@ -7919,10 +7914,199 @@ UiStrings.BrushMaker_PadTitle,Area uji,Test pad
 UiStrings.BrushMaker_PadInfo,"Seret untuk mencoba kuas terpilih (tidak ditambahkan ke gambar). Tombol kiri = warna utama, kanan = warna utama dan sekunder ditukar. Dengan pena, tekanan dipakai, dan goresan cepat meneruskan kecepatan ke kuas.","Drag to try the selected brush (nothing is added to your picture). Left button = primary color, right button = primary and secondary swapped. With a pen, pressure is used, and fast strokes pass speed to the brush."
 UiStrings.BrushMaker_SettingsTitle,Pengaturan kuas,Brush settings
 UiStrings.BrushMaker_ShareTitle,"Nama, file, dan unggah","Name, file and upload"
-UiStrings.BrushMaker_ReadOnlyNote,Kuas yang diterima tidak bisa diubah. Salin ke kuasmu untuk mengubahnya.,Received brushes can't be edited. Copy it to your brushes to edit it.
-UiStrings.BrushMaker_CopyToMine,Salin ke kuasku,Copy to my brushes
-UiStrings.BrushMaker_CopyToMineTip,Menyalin kuas yang diterima ke kuasmu yang bisa diubah (aslinya tetap).,Copies the received brush into your editable brushes (the original stays as is).
+UiStrings.BrushMaker_ReadOnlyNote,"Ini kuas yang diterima. Mengubah nilai membiarkan aslinya dan mengubah salinan di kuasmu (""nama salinan""); ganti nama, ekspor, dan unggah dilakukan pada salinan.","This is a received brush. Changing a value keeps the original and edits a copy among your brushes (""name copy""); rename, export and upload work on the copy."
 UiStrings.BrushMaker_Rename,Ganti nama…,Rename…
 UiStrings.BrushMaker_Export,Ekspor…,Export…
 UiStrings.BrushMaker_Exported,Diekspor ke {path}.,Exported to {path}.
 UiStrings.BrushMaker_Made,Kuas '{name}' dibuat. Perubahan disimpan otomatis.,Made the brush '{name}'. Edits are saved automatically.
+UiStrings.StarPrompt_GuideTitle,Beri bintang sendiri di GitHub,Star it on GitHub yourself
+UiStrings.StarPrompt_GuideStep1,"① Masuk ke GitHub (Sign in di kanan atas). Belum punya akun? Daftar gratis dengan email di Sign up. ""Masuk"" dan ""Daftar gratis"" di bawah akan membawamu kembali ke repositori Chickxel setelah selesai.","① Sign in to GitHub (Sign in at the top right). No account? Sign up for free with an email. ""Sign in"" and ""Sign up free"" below bring you back to the Chickxel repository when you're done."
+UiStrings.StarPrompt_GuideStep2,"② Tekan Star di kanan nama repositori. Jika bintang menjadi kuning dan tulisannya Starred, selesai (menekan lagi akan membatalkan, jadi cukup sekali).","② Press Star to the right of the repository name. When the star turns yellow and the label reads Starred, you're done (pressing again removes it, so once is enough)."
+UiStrings.StarPrompt_GuideCli,"Pasang GitHub CLI (gh) dan masuk dengan ""gh auth login"" di terminal, maka lain kali tombol ini langsung memberi bintang tanpa peramban.","Install GitHub CLI (gh) and sign in with ""gh auth login"" in a terminal, and next time this button stars it right away without a browser."
+UiStrings.StarPrompt_OpenRepo,Buka repositori,Open repository
+UiStrings.StarPrompt_SignIn,Masuk,Sign in
+UiStrings.StarPrompt_SignUp,Daftar gratis,Sign up free
+UiStrings.StarPrompt_CopyLink,Salin tautan,Copy link
+UiStrings.StarPrompt_Copied,Tautan repositori disalin. Tempel di bilah alamat peramban.,Copied the repository link. Paste it into your browser's address bar.
+UiStrings.Brush_Angle,Sudut,Angle
+UiStrings.Brush_AngleTip,"Memutar cap searah jarum jam sebanyak derajat ini. Pada cap bulat, bedanya terlihat setelah dipipihkan dengan Kebulatan (ujung kuas, mata pena).","Turns the tip clockwise by this many degrees. On a round tip you see it once Roundness makes it flat (brush tip, pen nib)."
+UiStrings.Brush_FollowStroke,Ikuti arah goresan,Follow stroke direction
+UiStrings.Brush_FollowStrokeTip,"Jika aktif, cap berputar mengikuti arah goresan (Sudut memutarnya lagi). Dengan cap pipih, ketebalan berubah menurut arah, seperti pita atau kaligrafi.","When on, the tip turns with the direction you draw (Angle turns it further). With a flat tip the line gets thicker or thinner by direction, like a ribbon or calligraphy."
+UiStrings.Brush_Roundness,Kebulatan,Roundness
+UiStrings.Brush_RoundnessTip,"Seberapa bulat cap secara vertikal (%; 100 = apa adanya, lebih rendah = lebih pipih). Dengan Sudut menjadi pena kaligrafi.","How round the tip stays vertically (%; 100 = as is, lower = flatter). With Angle it becomes a calligraphy pen."
+UiStrings.Brush_Count,Jumlah,Count
+UiStrings.Brush_CountTip,"Cap per titik (1–16). Dengan getaran posisi, tersebar seperti rumput, bintang, atau salju.","Stamps placed at each spot (1–16). With position jitter it scatters, like grass, stars or snow."
+UiStrings.Brush_JitterAngle,Sudut,Angle
+UiStrings.Brush_JitterAngleTip,Memutar tiap cap secara acak hingga derajat ini (terlihat pada cap pipih atau bentuk khusus),Turns each stamp by up to this many degrees at random (visible on flat or custom tips)
+UiStrings.Brush_JitterOpacity,Opasitas,Opacity
+UiStrings.Brush_JitterOpacityTip,Menurunkan opasitas tiap cap secara acak hingga persentase ini,Lowers each stamp's opacity by up to this much (%) at random
+UiStrings.Brush_FlipJitter,Balik acak kiri-kanan,Flip left/right at random
+UiStrings.Brush_FlipJitterTip,"Membalik sekitar separuh cap kiri-kanan (terlihat pada bentuk khusus dan cap pipih yang diputar; mencampur bentuk berat sebelah seperti daun atau bulu)",Mirrors about half the stamps left to right (visible on custom tips and turned flat tips — mixes one-sided shapes like leaves or fur)
+UiStrings.Brush_DefaultFlat,Pena pipih,Flat pen
+UiStrings.Brush_DemoOn,aktif,on
+UiStrings.Brush_DemoOff,nonaktif,off
+UiStrings.Brush_DemoAlso,Digambar dengan {values} agar bedanya terlihat. Goresan bergelombang bertekanan ringan → kuat → ringan dan paling cepat di tengah.,"Drawn with {values} so the difference shows. The wavy stroke goes light, hard, light in pen pressure and is fastest in the middle."
+UiStrings.Brush_ReceivedCopied,Kuas yang diterima disalin ke kuasmu sebagai '{name}' dengan perubahan (aslinya tetap). Sekarang kamu mengubah salinan itu.,Edited the received brush as '{name}' among your brushes (the original stays as is). You are now editing this copy.
+UiStrings.ShapeSide_Title,Set pena bentuk,Shape pen sets
+UiStrings.ShapeSide_Hint,"Klik set untuk mengubahnya di kanvas (satu frame per bentuk). Setelah selesai, tekan ""Simpan ke set"" di bilah bawah tab. Set yang diterima disalin ke set-mu (sebagai salinan) saat disimpan.","Click a set to edit it on the canvas (one frame per shape). When done, press 'Save to set' in the bar under the tab. Received sets are copied to your sets (as a copy) when you save."
+UiStrings.ShapeSide_NewSet,Set baru,New set
+UiStrings.ShapeSide_OpenMaker,Lihat di Bengkel,Open in Maker
+UiStrings.ShapeSide_OpenMakerTip,"Membuka halaman Pena bentuk di tab Bengkel (bentuk dalam set, pratinjau tersebar, dan unggah).","Opens the Shape pen page of the Maker tab (the set's shape tiles, scattered preview and upload)."
+UiStrings.TipMaker_StrengthGaugeTip,"Klik atau seret untuk mengatur opasitas di titik itu. Roda mengubah 5% (Shift: 1%); di area gambar, tombol angka 1–9 dan 0 mengatur 10–90% dan 100%.","Click or drag to set the opacity at that point. The wheel changes it by 5% (Shift: 1%); in the drawing area, number keys 1–9 and 0 set 10–90% and 100%."
+UiStrings.Brush_TextureHLines,Garis horizontal,Horizontal lines
+UiStrings.Brush_TextureVLines,Garis vertikal,Vertical lines
+UiStrings.Brush_TextureDiagonal,Arsiran miring,Diagonal hatch
+UiStrings.Brush_TextureGrid,Kisi-kisi,Grid
+UiStrings.Brush_TextureHalftone,Titik halftone,Halftone dots
+UiStrings.Brush_TextureGrain,Serat kertas (titik tetap),Paper grain (fixed dots)
+UiStrings.Brush_ColorRandomBlend,Campuran acak keduanya,Random mix of both
+UiStrings.Brush_ColorRainbow,Pelangi sepanjang goresan,Rainbow along stroke
+UiStrings.Brush_ColorAlongOnce,Berubah sekali sepanjang goresan,Changes once along stroke
+UiStrings.Brush_ColorCurve,Bentuk perubahan,Change shape
+UiStrings.Brush_ColorCurveTip,"Cara dua warna berubah sepanjang goresan: bolak-balik rata, halus (lambat di kedua ujung), berulang satu arah (mulai lagi dari warna utama), atau bertingkat (pita dua warna tanpa campuran — belang)","How the two colors change along the stroke: back and forth evenly, smoothly (slow at both ends), repeating one way (restarts at the primary color), or in steps (unmixed bands of the two colors — stripes)"
+UiStrings.Brush_CurvePingPong,Bolak-balik,Back and forth
+UiStrings.Brush_CurveSmooth,Gelombang halus,Smooth wave
+UiStrings.Brush_CurveRepeat,Ulang satu arah,Repeat one way
+UiStrings.Brush_CurveStep,Bertingkat (belang),Steps (stripes)
+UiStrings.Brush_SecondaryOpacity,Opasitas sisi sekunder,Secondary-side opacity
+UiStrings.Brush_SecondaryOpacityTip,"Opasitas di tempat warna sekunder dipakai (%, dikalikan opasitas). Di tempat warna bercampur, cap memudar hingga nilai ini makin dekat ke warna sekunder. 100 membuat keduanya sama.","Opacity where the secondary color is used (%, multiplied by Opacity). Where the colors blend (along the stroke, random mix), stamps fade toward this value the closer they are to the secondary color. 100 keeps both colors the same."
+UiStrings.Brush_SoftEdge,Bentuk tepi lembut,Soft edge shape
+UiStrings.Brush_SoftEdgeTip,"Cara tepi lembut memudar: rata, halus (lambat di kedua ujung), hanya di tepi (tengah pekat), atau titik-titik (titik tetap yang makin jarang, bukan semi-transparan — pixel art)","How the soft edge fades: evenly, smoothly (slow at both ends), only at the edge (solid center), or as dots (sparser fixed dots instead of semi-transparency — pixel art)"
+UiStrings.Brush_SoftLinear,Rata,Even
+UiStrings.Brush_SoftSmooth,Halus,Smooth
+UiStrings.Brush_SoftEdgeOnly,Hanya tepi,Edge only
+UiStrings.Brush_SoftDither,Titik (dither),Dots (dither)
+UiStrings.BrushMakerAi_Title,AI Kuas,Brush AI
+UiStrings.BrushMakerAi_ButtonTip,"Membuka atau menutup panel AI di kanan. Jelaskan kuas yang Anda inginkan, AI akan mengatur nilai kuas terpilih dan menyempurnakannya sambil melihat goresan contoh (login Claude Code atau Codex yang sama dengan obrolan AI).",Opens or closes the AI panel on the right. Describe the brush you want and the AI sets the selected brush's settings and refines them while looking at sample strokes (same Claude Code or Codex login as the AI chat).
+UiStrings.BrushMakerAi_Intro,"Jelaskan kuas yang Anda inginkan (misalnya: daun bertebaran, kapur kasar, pena tinta dengan ujung tipis). AI mengatur nilai kuas terpilih (ukuran, jarak, tekstur, getaran, pemilihan warna, dan lainnya) dan menyempurnakannya sambil melihat goresan contoh. Perubahan langsung disimpan ke kuas Anda; kuas yang diterima disalin terlebih dahulu. Mengganti nama, mengekspor, dan menerbitkan dilakukan dengan tombol.","Describe the brush you want (for example: scattered leaves, rough chalk, an ink pen with thin ends). The AI sets the selected brush's settings (size, spacing, texture, jitter, color picking and more) and refines them while looking at sample strokes. Changes are saved to your brushes right away; a received brush is copied first. Renaming, exporting and publishing are done with the buttons."
+UiStrings.BrushMakerAi_Watermark,"Contoh: kuas yang menebar daun (Enter untuk mengirim, Shift+Enter untuk baris baru)","For example: a brush that scatters leaves (Enter to send, Shift+Enter for a new line)"
+UiStrings.BrushMakerAi_AttachBrushTip,Lampirkan goresan contoh yang dibuat dengan kuas terpilih.,Attach sample strokes drawn with the selected brush.
+UiStrings.BrushMakerAi_NoBrush,Tidak ada kuas untuk dilampirkan.,There is no brush to attach.
+UiStrings.Ai_BrushMaker_Closed,Halaman Kuas tidak terbuka. Minta pengguna membuka tab Pembuat.,The Brush page isn't open. Ask the user to open the Maker tab.
+UiStrings.Ai_BrushMaker_BadFields,Nilai kuas tidak valid (kunci tidak dikenal atau di luar rentang): {fields}. Tidak ada yang diubah.,Invalid brush settings (unknown key or out of range): {fields}. Nothing was changed.
+UiStrings.Ai_BrushMaker_Set,"Nilai kuas ""{name}"" diubah (disimpan ke kuas pengguna).","Changed the settings of the brush ""{name}"" (saved to the user's brushes)."
+UiStrings.Ai_BrushMaker_Picture,"Gambar: goresan contoh dengan kuas ini (latar gelap, warna utama biru dan sekunder oranye). {zoom}","Picture: sample strokes drawn with this brush (dark background, blue primary and orange secondary color). {zoom}"
+UiStrings.Ai_Scope_BrushMakerOnly,{tool}: tidak tersedia di AI Kuas. AI ini hanya dapat melihat gambar yang terbuka dan mengubah nilai kuas terpilih.,{tool}: not available in the Brush AI. It can only look at the open drawing and change the selected brush's settings.
+UiStrings.Ai_Scope_BrushMakerTool,{tool}: hanya tersedia di panel AI Kuas pada tab Pembuat.,{tool}: only available in the Brush AI panel of the Maker tab.
+UiStrings.Brush_EngineGroup,Mesin,Engine
+UiStrings.Brush_EngineInfo,"Cara kuas menggambar goresan. Stempel menaruh stempel di setiap langkah jarak (bawaan). Bulu menggambar banyak helai di sepanjang lebar stempel, masing-masing dengan kekuatan dan panjang kering sendiri. Pita menyambung titik-titik rapat sepanjang sudut stempel menjadi pita datar (kaligrafi). Sketsa menarik garis tipis dari titik sekarang ke titik-titik sebelumnya yang dekat, seperti sketsa pensil. Partikel terbang dari tiap stempel searah goresan dan meninggalkan jejak (percikan, debu). Di bawah hanya tampil pengaturan yang dipakai mesin terpilih.","How the brush draws a stroke. Stamp places the stamp at every spacing step (default). Bristle draws many hairs spread across the stamp width, each with its own strength and dry-out length. Ribbon joins densely packed points along the stamp angle into a flat band (calligraphy). Sketch draws thin lines from the current spot to nearby earlier spots, like a pencil sketch. Particles fly from each stamp along the stroke and leave trails (sparks, dust). Only the settings the chosen engine uses are shown below."
+UiStrings.Brush_Engine,Mesin,Engine
+UiStrings.Brush_EngineTip,"Cara goresan digambar: stempel, bulu, pita, sketsa, atau partikel","How strokes are drawn: stamp, bristle, ribbon, sketch or particles"
+UiStrings.Brush_EngineStamp,Stempel,Stamp
+UiStrings.Brush_EngineBristle,Bulu,Bristle brush
+UiStrings.Brush_EngineRibbon,Pita (kaligrafi),Ribbon (calligraphy)
+UiStrings.Brush_EngineSketch,Sketsa,Sketch
+UiStrings.Brush_EngineParticle,"Partikel (percikan, debu)","Particles (sparks, dust)"
+UiStrings.Brush_Hairs,Jumlah bulu,Hairs
+UiStrings.Brush_RibbonDensity,Kerapatan pita,Ribbon density
+UiStrings.Brush_Particles,Jumlah partikel,Particles
+UiStrings.Brush_HairsTip,Bulu: jumlah helai. Pita: kerapatan pita. Partikel: partikel per stempel (2–48),Bristle: number of hairs. Ribbon: how densely the band is filled. Particles: particles per stamp (2–48)
+UiStrings.Brush_InkLength,Panjang kering,Dry-out length
+UiStrings.Brush_InkLengthTip,"Panjang goresan sampai helai bulu kehabisan cat (px, 0 = tidak pernah). Tiap helai mengering di antara setengah hingga seluruh panjang ini.","Stroke length after which bristle hairs run out of paint (px, 0 = never). Each hair dries somewhere between half and all of this length."
+UiStrings.Brush_SketchReach,Jangkauan garis,Line reach
+UiStrings.Brush_ParticleReach,Jarak terbang,Flight distance
+UiStrings.Brush_ReachTip,Sketsa: seberapa jauh garis tersambung ke titik sebelumnya. Partikel: seberapa jauh terbang (px),Sketch: how far back lines connect to earlier spots. Particles: how far particles fly (px)
+UiStrings.Brush_SketchDensity,Kerapatan garis,Line density
+UiStrings.Brush_SketchDensityTip,Porsi titik sebelumnya yang dekat yang diberi garis (%) — makin tinggi makin banyak garis dan makin gelap,Share of nearby earlier spots that get a sketch line (%) — higher draws more lines and looks darker
+UiStrings.Brush_ExtraTips,Bentuk tambahan,Extra shapes
+UiStrings.Brush_ExtraTipsTip,"Bentuk yang distempel bergantian setelah bentuk kustom (hingga 8). Klik kotak untuk memilihnya; tombol hapus menghapus bentuk terpilih.","Shapes stamped in turn after the custom shape (up to 8). Click a tile to select it; the remove button removes the selected shape."
+UiStrings.Brush_ExtraTipAdd,Tambah bentuk,Add shape
+UiStrings.Brush_ExtraTipAddTip,Pilih bentuk unduhan atau buatan sendiri untuk ditambahkan (hingga 8),Pick a downloaded or self-made shape to add as an extra shape (up to 8)
+UiStrings.Brush_ExtraTipRemove,Hapus bentuk,Remove shape
+UiStrings.Brush_ExtraTipRemoveTip,Menghapus bentuk tambahan terpilih,Removes the selected extra shape
+UiStrings.Brush_TipOrder,Urutan bentuk,Shape order
+UiStrings.Brush_TipOrderTip,Bentuk yang dipakai tiap stempel bila ada beberapa: bergiliran atau acak per stempel,"Which shape each stamp uses when there are several: in turn, or random per stamp"
+UiStrings.Brush_TipOrderSequence,Berurutan,In order
+UiStrings.Brush_TipOrderRandom,Acak,Random
+UiStrings.Brush_TextureImage,Pola gambar,Image pattern
+UiStrings.Brush_TextureImagePick,Gambar pola,Pattern image
+UiStrings.Brush_TextureScale,Skala pola,Pattern scale
+UiStrings.Brush_TextureScaleTip,Memperbesar pola sebesar faktor ini (1–8),Enlarges the pattern by this factor (1–8)
+UiStrings.Brush_TextureAngle,Sudut pola,Pattern angle
+UiStrings.Brush_TextureAngleTip,Memutar pola sebanyak derajat ini — garis horizontal yang diputar menjadi arsiran,Rotates the pattern by this many degrees — rotated horizontal lines make hatching
+UiStrings.Brush_TextureInvert,Balik pola,Invert pattern
+UiStrings.Brush_TextureInvertTip,Menukar piksel yang dicat dan yang dilewati,Swaps painted and skipped pixels
+UiStrings.Brush_DualGroup,Kuas ganda,Dual brush
+UiStrings.Brush_DualInfo,"Memahat stempel utama dengan stempel kedua yang lebih kecil untuk tepi kasar, cat terputus, dan kesan kuas kering. 'Hanya di bagian tumpang tindih' hanya menyisakan yang disentuh stempel kedua; 'Potong stempel kedua' mengosongkan titik itu. Untuk tiap stempel, stempel kedua sebanyak jumlahnya ditaruh acak dalam jarak sebaran.","Carves the main stamp with smaller second stamps for rough edges, broken paint and dry-brush looks. 'Only where they overlap' keeps only what the second stamps touch; 'Cut out second stamps' clears those spots. For every stamp, the given count of second stamps is placed randomly within the scatter distance."
+UiStrings.Brush_DualMode,Mode,Mode
+UiStrings.Brush_DualModeTip,Cara stempel kedua memahat stempel utama (Mati = tanpa kuas ganda),How the second stamp carves the main stamp (Off = no dual brush)
+UiStrings.Brush_DualOff,Mati,Off
+UiStrings.Brush_DualIntersect,Hanya di bagian tumpang tindih,Only where they overlap
+UiStrings.Brush_DualSubtract,Potong stempel kedua,Cut out second stamps
+UiStrings.Brush_DualShapeTip,Bentuk stempel kedua,Shape of the second stamp
+UiStrings.Brush_DualSize,Ukuran,Size
+UiStrings.Brush_DualSizeTip,"Lebar stempel kedua (px, 1–32)","Width of the second stamp (px, 1–32)"
+UiStrings.Brush_Scatter,Sebaran,Scatter
+UiStrings.Brush_DualScatterTip,Memindahkan stempel kedua secara acak hingga sejauh ini (px) dari pusat stempel,Moves second stamps randomly up to this far (px) from the stamp center
+UiStrings.Brush_DualCountTip,Stempel kedua per stempel (1–8),Second stamps per stamp (1–8)
+UiStrings.Brush_Blend,Mode campur,Blend mode
+UiStrings.Brush_BlendTip,"Cara cat digabung dengan piksel di bawahnya: kali (bayangan), layar (cahaya), tumpang, tambah (berpendar), hanya gelapkan, hanya terangkan, di belakang (hanya mengisi piksel transparan), warnai ulang (opasitas piksel tercat tetap)","How the paint combines with the pixels below: multiply (shadows), screen (light), overlay, add (glow), darken only, lighten only, behind (fills only transparent pixels), recolor (keeps the opacity of painted pixels)"
+UiStrings.Brush_BlendNormal,Normal,Normal
+UiStrings.Brush_BlendMultiply,Kali,Multiply
+UiStrings.Brush_BlendScreen,Layar,Screen
+UiStrings.Brush_BlendOverlay,Tumpang,Overlay
+UiStrings.Brush_BlendAdd,Tambah (berpendar),Add (glow)
+UiStrings.Brush_BlendDarken,Hanya gelapkan,Darken only
+UiStrings.Brush_BlendLighten,Hanya terangkan,Lighten only
+UiStrings.Brush_BlendBehind,Di belakang,Behind
+UiStrings.Brush_BlendRecolor,Warnai ulang,Recolor
+UiStrings.Brush_Mix,Campur cat,Paint mixing
+UiStrings.Brush_MixTip,"Mengambil warna kanvas sambil melukis (%, 0 = mati). Makin tinggi makin banyak warna bawah tercampur dan terseret lebih jauh.","Picks up canvas color while painting (%, 0 = off). Higher values mix in more of the color below and drag it further."
+UiStrings.Brush_BuildUpGroup,Penumpukan,Build-up
+UiStrings.Brush_BuildUpInfo,"Biasanya goresan tidak makin gelap di bagian yang menumpuk dirinya sendiri (tiap piksel hanya menyimpan stempel terkuat — opasitas adalah kekuatan goresan). Dengan 'Menumpuk saat bertumpang', tiap stempel menambah aliran sampai opasitas tercapai (cat air, spidol). Airbrush terus menyemprot saat pena diam; bersama penumpukan, makin lama ditahan makin gelap.","Normally a stroke never gets darker where it overlaps itself (each pixel keeps only its strongest stamp — Opacity is the stroke's strength). With 'Build up when overlapping', every stamp adds Flow until Opacity is reached (watercolor, markers). Airbrush keeps spraying while the pen is held still; together with build-up, holding longer makes it darker."
+UiStrings.Brush_BuildUp,Menumpuk saat bertumpang,Build up when overlapping
+UiStrings.Brush_BuildUpTip,"Saat aktif, bagian goresan yang bertumpang menumpuk sebesar aliran hingga opasitas. Saat mati, tumpang tindih tidak menggelapkan.","When on, overlapping parts of a stroke add up by Flow until Opacity is reached. When off, overlapping never gets darker."
+UiStrings.Brush_Flow,Aliran,Flow
+UiStrings.Brush_FlowTip,Seberapa banyak tiap stempel menambah saat menumpuk (%) — makin rendah makin lambat,How much each stamp adds with build-up (%) — lower builds up more slowly
+UiStrings.Brush_Airbrush,Airbrush (menyemprot saat diam),Airbrush (sprays while still)
+UiStrings.Brush_AirbrushTip,"Saat aktif, terus menyemprot di tempat selama pena ditekan tanpa bergerak","When on, keeps spraying at the spot while the pen is held down without moving"
+UiStrings.Brush_AirbrushRate,Laju semprot,Spray rate
+UiStrings.Brush_AirbrushRateTip,Semprotan per detik saat diam (1–60),Sprays per second while holding still (1–60)
+UiStrings.Brush_PerSecond,/dtk,/s
+UiStrings.Brush_DemoHold,jeda 1 detik di tengah goresan,a 1-second pause mid-stroke
+UiStrings.Brush_LinkGroup,Tautan input,Input links
+UiStrings.Brush_LinkInfo,"Menautkan satu input ke satu nilai kuas (seperti sensor Krita). Input: tekanan, kecepatan, jarak (berulang tiap Panjang), memudar (0 ke 1 sepanjang Panjang dari awal goresan), arah goresan, acak (per stempel), kemiringan pena (tegak → rebah), arah miring (ke mana pena condong), putaran pena (pena yang melaporkannya). Nilai: ukuran, opasitas, aliran, dan kebulatan dikalikan dalam % (100 = tetap), sudut dan rona ditambah derajat, sebaran dalam px, saturasi dan kecerahan ditambah poin persen, 'menuju warna sekunder' mencampur % warna sekunder. Input (0–1) melewati kurva untuk memilih nilai antara Min dan Maks: kiri kurva = input 0, kanan = 1, bawah = Min, atas = Maks. Hingga 8 tautan.","Links one input to one brush value (like Krita sensors). Inputs: pressure, speed, distance (repeats every Length), fade (0 to 1 over Length from the stroke start), stroke direction, random (per stamp), pen tilt (upright → flat), tilt direction (where the pen leans), pen twist (pens that report rotation). Values: size, opacity, flow and roundness multiply in % (100 = unchanged), angle and hue add degrees, scatter is in px, saturation and brightness add percentage points, 'toward secondary color' mixes in % of the secondary color. The input (0–1) goes through the curve to pick a value between Min and Max: left of the curve = input 0, right = input 1, bottom = Min, top = Max. Up to 8 links."
+UiStrings.Brush_LinkDemo,Contoh tautan,Sample link
+UiStrings.Brush_LinkEmpty,Belum ada tautan. Pakai tombol tambah untuk menautkan input ke nilai.,No links yet. Use the add button to link an input to a value.
+UiStrings.Brush_LinkAdd,Tambah tautan,Add link
+UiStrings.Brush_LinkAddTip,"Menambah tautan tekanan → ukuran (input dan nilai bisa diubah, hingga 8)","Adds a pressure → size link (input and value can be changed, up to 8)"
+UiStrings.Brush_LinkRemove,Hapus tautan,Remove link
+UiStrings.Brush_LinkRemoveTip,Menghapus tautan ini,Removes this link
+UiStrings.Brush_LinkInput,Input,Input
+UiStrings.Brush_LinkInputTip,"Penggerak nilai: tekanan, kecepatan, jarak, memudar, arah, acak, kemiringan, arah miring, putaran","What drives the value: pressure, speed, distance, fade, direction, random, tilt, tilt direction, twist"
+UiStrings.Brush_LinkTarget,Nilai,Value
+UiStrings.Brush_LinkTargetTip,"Nilai kuas yang digerakkan input (bila diubah, Min dan Maks kembali ke nilai yang sesuai)",The brush value the input drives (changing it resets Min and Max to suitable values)
+UiStrings.Brush_LinkMin,Min,Min
+UiStrings.Brush_LinkMinTip,Nilai di bagian bawah kurva,Value at the bottom of the curve
+UiStrings.Brush_LinkMax,Maks,Max
+UiStrings.Brush_LinkMaxTip,Nilai di bagian atas kurva,Value at the top of the curve
+UiStrings.Brush_LinkLength,Panjang,Length
+UiStrings.Brush_LinkLengthTip,"Jarak mengulang 0 ke 1 tiap sekian px; memudar mencapai 1 setelah sekian px dari awal","Distance repeats 0 to 1 every this many px; fade reaches 1 after this many px from the stroke start"
+UiStrings.Brush_LinkCurveTip,"Nilai (bawah Min → atas Maks) menurut input (kiri 0 → kanan 1). Seret titik untuk memindahkan, klik ganda tempat kosong untuk menambah, klik kanan titik untuk menghapus (titik ujung tetap).","Value (bottom Min → top Max) for the input (left 0 → right 1). Drag points to move them, double-click an empty spot to add one, right-click a point to remove it (the end points stay)."
+UiStrings.Brush_LinkCurvePresets,Preset kurva,Curve presets
+UiStrings.Brush_LinkCurvePresetsTip,Mengganti kurva dengan bentuk preset,Replaces the curve with a preset shape
+UiStrings.Brush_LinkCurveLinear,Linear,Linear
+UiStrings.Brush_LinkCurveEaseIn,Awal lambat,Slow start
+UiStrings.Brush_LinkCurveEaseOut,Akhir lambat,Slow end
+UiStrings.Brush_LinkCurveS,Kurva S,S-curve
+UiStrings.Brush_LinkCurveReverse,Terbalik,Reversed
+UiStrings.Brush_LinkCurveHill,Bukit,Hill
+UiStrings.Brush_LinkCurveSteps,Anak tangga,Steps
+UiStrings.Brush_InputPressure,Tekanan,Pressure
+UiStrings.Brush_InputSpeed,Kecepatan,Speed
+UiStrings.Brush_InputDistance,Jarak (berulang),Distance (repeating)
+UiStrings.Brush_InputFade,Memudar,Fade
+UiStrings.Brush_InputDirection,Arah goresan,Stroke direction
+UiStrings.Brush_InputRandom,Acak,Random
+UiStrings.Brush_InputTilt,Kemiringan pena,Pen tilt
+UiStrings.Brush_InputTiltDirection,Arah miring,Tilt direction
+UiStrings.Brush_InputTwist,Putaran pena,Pen twist
+UiStrings.Brush_TargetColorMix,Menuju warna sekunder,Toward secondary color
+UiStrings.Brush_LinkCurveOpenTip,Klik untuk membuka kurva besar dan menyeret titiknya.,Click to open the curve large and drag its points.
+UiStrings.Brush_RestoreTip,Pulihkan kuas bawaan (memasang ulang yang dihapus dan memperbarui versi lama ke versi aplikasi),Restore default brushes (reinstalls deleted default brushes and updates old versions to the app's)
+UiStrings.Brush_DeleteOfficialNote,"Ini kuas bawaan yang dipasang aplikasi. Setelah dihapus tidak dipasang lagi; kembalikan dengan ""Pulihkan kuas bawaan"" di pengelola aset.","This is a default brush the app installs. Once deleted it is not installed again; bring it back with ""Restore default brushes"" in the Asset Manager."
+UiStrings.AssetMenu_UpdateTitle,Perbarui,Update
+UiStrings.AssetMenu_UpdateTo,Perbarui ke versi terbaru ({version}),Update to the latest version ({version})
+UiStrings.AssetMenu_UpToDate,Sudah terbaru ({version}),Up to date ({version})
+UiStrings.AssetMenu_Updating,Mengunduh versi terbaru '{name}'…,Downloading the latest '{name}'…
+UiStrings.AssetMenu_Updated,'{name}' diperbarui ke {version}.,Updated '{name}' to {version}.

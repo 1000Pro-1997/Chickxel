@@ -132,11 +132,11 @@ public sealed partial class AssetManagerWindow
         bool listed = store is not null;
         Actions(
             Ui.Button(VectorIcon.Image, UiStrings.Assets_EditOnCanvas, (_, _) => EditOnCanvas(set.Id)).Tip(UiStrings.Assets_EditOnCanvasTip),
-            Ui.Button(VectorIcon.Pencil, UiStrings.Assets_Rename, (_, _) => ShapeSetActions.Rename(this, ctx, set)),
+            Ui.ActionButton(VectorIcon.Pencil, UiStrings.Assets_Rename, (_, _) => ShapeSetActions.Rename(this, ctx, set)),
             export,
-            Ui.Button(VectorIcon.Globe, listed ? UiStrings.Assets_PublishNewVersion : UiStrings.Assets_Publish, async (_, _) => await ShapeSetActions.PublishAsync(this, ctx, set))
+            Ui.ActionButton(VectorIcon.Globe, listed ? UiStrings.Assets_PublishNewVersion : UiStrings.Assets_Publish, async (_, _) => await ShapeSetActions.PublishAsync(this, ctx, set))
                 .Tip(listed ? UiStrings.Assets_PublishNewVersionTip : UiStrings.Assets_PublishEntryTip),
-            Ui.Button(VectorIcon.Trash, UiStrings.Assets_Delete, (_, _) => ShapeSetActions.Delete(this, ctx, set)));
+            Ui.ActionButton(VectorIcon.Trash, UiStrings.Assets_Delete, (_, _) => ShapeSetActions.Delete(this, ctx, set)));
         _detail.Children[^1].HelpAt("screen-asset-manager-shapes", anchor: "Buttons for your set");
     }
 

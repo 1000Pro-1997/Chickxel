@@ -143,6 +143,12 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
     /// <summary>붓 모양 쪽을 보고 있는지.</summary>
     private bool OnTipPage => _pages.SelectedIndex == (int)MakerPage.BrushTips;
 
+    /// <summary>브러시 쪽을 보고 있는지.</summary>
+    private bool OnBrushPage => _pages.SelectedIndex == (int)MakerPage.Brushes;
+
+    /// <summary>지금 쪽의 AI 칸 단추(효과 쪽이 아니고 AI 칸이 있는 쪽 — 붓 모양·브러시, 없으면 null).</summary>
+    private ToggleButton? PageAiToggle => OnTipPage ? _tipMaker.AiToggle : OnBrushPage ? _brushMaker.AiToggle : null;
+
     /// <summary>쪽을 바꾼다(<see cref="MakerPage"/> 차례): 보이는 내용과 위 막대 AI 단추를 맞춘다.</summary>
     private void ShowPage(int index)
     {
@@ -157,6 +163,13 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
     {
         if (!OnTipPage) ShowPage((int)MakerPage.BrushTips);
         return _tipMaker;
+    }
+
+    /// <summary>브러시 쪽을 보이고 그 칸을 돌려준다(AI 도구가 부름).</summary>
+    internal BrushMakerView ShowBrushMaker()
+    {
+        if (!OnBrushPage) ShowPage((int)MakerPage.Brushes);
+        return _brushMaker;
     }
 
     /// <summary>AI 칸을 열며 창을 넓힌 너비(닫을 때 그만큼 줄임, 최대화 중이면 0).</summary>
@@ -328,6 +341,7 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
         // 탭 안에서는 위 막대의 AI 단추가 이 AI 칸을 연다(제목 줄의 AI 단추는 숨김)
         _aiToggle.IsVisible = false;
         _tipMaker.AiToggle.IsVisible = false;
+        _brushMaker.AiToggle.IsVisible = false;
         _awayForScene = false;
         Content = null;
         // 떼어 낸 내용의 배치 대기를 이 창에서 먼저 비운다(다른 창에 붙인 뒤 이 창의 배치가 돌면 "wrong LayoutManager"로 멈춤).
@@ -348,6 +362,7 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
         _dock = null;
         _aiToggle.IsVisible = true;
         _tipMaker.AiToggle.IsVisible = true;
+        _brushMaker.AiToggle.IsVisible = true;
         main.UpdateAiButton();
         _awayForScene = false;
         Content = _fullContent;
@@ -366,21 +381,21 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
         main.SetWorkspaceInWindow(MainForm.Workspace.EffectMaker, true);
     }
 
-    /// <summary>AI 칸을 열 수 있는지(효과 쪽에서 고칠 수 있는 효과가 열려 있거나 붓 모양 쪽 — 위 막대 AI 단추가 이 칸을 열지 정함). 다른 쪽에는 AI 칸이 없다.</summary>
-    bool IWorkspaceAi.AiAvailable => OnTipPage || OnEffectsPage && _aiToggle.IsEnabled;
+    /// <summary>AI 칸을 열 수 있는지(효과 쪽에서 고칠 수 있는 효과가 열려 있거나 붓 모양·브러시 쪽 — 위 막대 AI 단추가 이 칸을 열지 정함). 다른 쪽에는 AI 칸이 없다.</summary>
+    bool IWorkspaceAi.AiAvailable => PageAiToggle is not null || OnEffectsPage && _aiToggle.IsEnabled;
 
     /// <summary>AI 칸이 열려 있는지.</summary>
-    bool IWorkspaceAi.AiOpen => OnTipPage ? _tipMaker.AiToggle.On() : OnEffectsPage && _aiToggle.On();
+    bool IWorkspaceAi.AiOpen => PageAiToggle is { } page ? page.On() : OnEffectsPage && _aiToggle.On();
 
     /// <summary>AI 칸을 열고 닫는다(탭 안에 넣었을 때 위 막대 AI 단추).</summary>
     void IWorkspaceAi.ToggleAi()
     {
-        if (!OnTipPage && !OnEffectsPage) return;
-        var toggle = OnTipPage ? _tipMaker.AiToggle : _aiToggle;
+        if (PageAiToggle is null && !OnEffectsPage) return;
+        var toggle = PageAiToggle ?? _aiToggle;
         toggle.IsChecked = !toggle.On();
     }
 
-    string IWorkspaceAi.AiButtonTip => OnTipPage ? UiStrings.TipMakerAi_ButtonTip : UiStrings.EffectMakerAi_ButtonTip;
+    string IWorkspaceAi.AiButtonTip => OnTipPage ? UiStrings.TipMakerAi_ButtonTip : OnBrushPage ? UiStrings.BrushMakerAi_ButtonTip : UiStrings.EffectMakerAi_ButtonTip;
 
     /// <summary>끄기(작업 화면 탭 우클릭 '도구 초기화'): 고친 것을 버릴지 물은 뒤 닫는다(창이면 창 닫기와 같음).</summary>
     private void RequestClose()
@@ -589,7 +604,7 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
         _insert = Ui.Button(VectorIcon.Plus, UiStrings.EffectMaker_Insert, (_, _) => InsertIntoLayer()).Tip(UiStrings.EffectMaker_InsertTip).HelpAt(HelpPage, anchor: "steps back through source edits");
         _validate = Ui.Button(VectorIcon.Check, UiStrings.EffectMaker_Validate, async (_, _) => await ValidateAsync()).Tip(UiStrings.EffectMaker_ValidateTip)
             .HelpAt("screen-effect-maker-check", anchor: "Check: runs the install-time");
-        _upload = Ui.Button(VectorIcon.Upload, UiStrings.EffectMaker_Upload, (_, _) => Upload()).Tip(UiStrings.EffectMaker_UploadTip).HelpAt("screen-effect-maker-check", anchor: "Upload…: saves");
+        _upload = Ui.Button(VectorIcon.Globe, UiStrings.EffectMaker_Upload, (_, _) => Upload()).Tip(UiStrings.EffectMaker_UploadTip).HelpAt("screen-effect-maker-check", anchor: "Upload…: saves");
         _upload.Background = AppTheme.AccentBrush;
         _upload.Foreground = Brushes.White;
         _uploadNudge = new PublishNudge(_upload, UiStrings.EffectMaker_UploadTip);
@@ -634,7 +649,8 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
         // 기능 제작: 위 쪽 탭 = 효과(이 창의 원래 내용) · 붓 모양 · 브러시 · 모양 펜 세트 · 그라데이션(차례 = MakerPage)
         _tipMaker = new BrushTipMakerView(ctx, () => DialogOwner, MainEditor);
         _tipMaker.AiChanged += () => _dock?.UpdateAiButton();
-        _brushMaker = new BrushMakerView(ctx, () => DialogOwner);
+        _brushMaker = new BrushMakerView(ctx, () => DialogOwner, MainEditor);
+        _brushMaker.AiChanged += () => _dock?.UpdateAiButton();
         _shapeMaker = new ShapeSetMakerView(ctx, () => DialogOwner, MainEditor);
         _gradientMaker = new GradientMakerView(ctx, () => DialogOwner, MainEditor);
         _pages.Add(UiStrings.AiMaker_Effects, (g, r, b) => VectorIcons.Draw(g, VectorIcon.Sparkles, r, 14, b), UiStrings.AiMaker_EffectsTip);

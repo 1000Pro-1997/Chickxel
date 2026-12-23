@@ -6,119 +6,26 @@ using Chickxel.Core.IO;
 namespace CatalogBuilder;
 
 /// <summary>
-/// 상점에 올리는 공식 브러시(<c>--brushes &lt;폴더&gt;</c>): 앱의 기본 브러시 여섯 가지(<see cref="BrushPreset.Defaults"/>와 같은 값)와 앱에 넣지 않는 브러시.
+/// 상점에 올리는 공식 브러시(<c>--brushes &lt;폴더&gt;</c>): 앱에 든 기본 브러시(<see cref="OfficialBrushes"/> — 같은 바이트)와 앱에 넣지 않는 브러시.
 /// 브러시마다 패키지(<c>chickxel.brushes.&lt;ID&gt;-&lt;버전&gt;.chickxel-asset</c> — 획 미리보기, 앱의 모든 언어로 이름·요약)와, 서버의 공식 패키지 올리기
 /// (<c>chick up --catalog &lt;폴더&gt;</c>)가 읽는 목록 <c>index.json</c>을 쓴다. 쓴 뒤 앱의 패키지 검사(엄격)로 다시 읽어 같은 브러시인지 본다.
 /// </summary>
 internal static class LocalBrushes
 {
-    private const string Prefix = "chickxel.brushes.";
+    private const string Prefix = OfficialBrushes.Prefix;
     private const string Version = "1.0.0";
 
-    private static readonly string[] Languages = ["ko", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de", "pt-BR", "ru", "tr", "id", "vi", "th"];
+    private static string[] Languages => OfficialBrushes.Languages;
 
-    /// <summary>브러시 하나: ID, 영어 이름·설명, 언어마다 (이름, 요약)(<see cref="Languages"/> 차례), 꼬리표, 브러시 값(이름은 영어 이름으로 채움).</summary>
-    private sealed record Item(string Id, string Name, string Description, (string Name, string Summary)[] Translations, string[] Tags, BrushPreset Brush);
+    private static (string Name, string Summary)[] T(params string[] items) => OfficialBrushes.T(items);
 
-    /// <summary>언어마다 "이름|요약"(<see cref="Languages"/> 차례).</summary>
-    private static (string Name, string Summary)[] T(params string[] items)
-        => [.. items.Select(item => item.IndexOf('|') is var bar and > 0 ? (item[..bar], item[(bar + 1)..]) : throw new ArgumentException(item))];
+    /// <summary>공식 브러시 모양(<see cref="OfficialBrushTips"/>)의 그림.</summary>
+    private static BrushTip OfficialTip(string id) => BrushTip.FromImage(OfficialBrushTips.Items.First(i => i.Id == id).Draw())!;
 
-    private static readonly IReadOnlyList<BrushPreset> Defaults = BrushPreset.Defaults(["", "", "", "", "", ""]);
-
-    private static IReadOnlyList<Item> Items { get; } =
+    private static IReadOnlyList<OfficialBrushes.Item> Items { get; } =
     [
-        // ── 앱의 기본 브러시 여섯 가지(값은 BrushPreset.Defaults 그대로)
-        new("round", "Round Brush", "A plain solid round brush, 3 px. The starting point for your own brushes.", T(
-            "둥근 브러시|3px 꽉 찬 둥근 브러시 — 내 브러시를 만드는 출발점.",
-            "丸ブラシ|3px の塗りつぶしの丸いブラシ。自分のブラシ作りの出発点に。",
-            "圆形画笔|3px 实心圆形画笔，自制画笔的起点。",
-            "圓形筆刷|3px 實心圓形筆刷，自製筆刷的起點。",
-            "Pincel redondo|Pincel redondo sólido de 3 px; punto de partida para tus pinceles.",
-            "Pinceau rond|Pinceau rond plein de 3 px, point de départ de vos pinceaux.",
-            "Runder Pinsel|Voller runder Pinsel mit 3 px – Ausgangspunkt für eigene Pinsel.",
-            "Pincel redondo|Pincel redondo sólido de 3 px, ponto de partida para seus pincéis.",
-            "Круглая кисть|Сплошная круглая кисть 3 px — основа для своих кистей.",
-            "Yuvarlak Fırça|3 px dolu yuvarlak fırça; kendi fırçalarınız için başlangıç.",
-            "Kuas Bulat|Kuas bulat padat 3 px, titik awal untuk kuas Anda.",
-            "Cọ tròn|Cọ tròn đặc 3 px, điểm khởi đầu cho cọ của bạn.",
-            "แปรงกลม|แปรงกลมทึบ 3px จุดเริ่มต้นสำหรับแปรงของคุณ"),
-            ["basic", "round"], Defaults[0]),
-        new("tapered-pen", "Tapered Pen", "Thin at the start and end of each stroke; pen pressure sets the width.", T(
-            "가늘어지는 펜|획의 처음과 끝이 가늘어지고, 펜 필압으로 굵기가 바뀝니다.",
-            "入り抜きペン|ストロークの始めと終わりが細くなり、筆圧で太さが変わります。",
-            "渐细钢笔|笔画首尾渐细，笔压控制粗细。",
-            "漸細鋼筆|筆畫首尾漸細，筆壓控制粗細。",
-            "Pluma afilada|Fina al inicio y al final del trazo; la presión fija el grosor.",
-            "Plume effilée|Fine au début et à la fin du trait ; la pression règle l'épaisseur.",
-            "Spitz zulaufender Stift|Am Anfang und Ende dünn; der Stiftdruck bestimmt die Breite.",
-            "Caneta afilada|Fina no início e no fim do traço; a pressão define a largura.",
-            "Сужающееся перо|Тонкое в начале и конце штриха; нажим задаёт толщину.",
-            "İncelen Kalem|Çizginin başı ve sonu incelir; kalem basıncı kalınlığı belirler.",
-            "Pena Runcing|Tipis di awal dan akhir goresan; tekanan pena mengatur tebal.",
-            "Bút thon|Mảnh ở đầu và cuối nét; lực nhấn bút quyết định độ dày.",
-            "ปากกาเรียว|เส้นเรียวที่ต้นและปลาย แรงกดปากกากำหนดความหนา"),
-            ["pen", "lineart", "pressure"], Defaults[1]),
-        new("spray", "Spray", "Random speckles in a 9 px circle, like a spray can.", T(
-            "스프레이|9px 원 안에 무작위 점을 뿌리는 스프레이.",
-            "スプレー|9px の円の中にランダムな点を吹き付けます。",
-            "喷枪|在 9px 圆内喷洒随机斑点。",
-            "噴槍|在 9px 圓內噴灑隨機斑點。",
-            "Aerosol|Motas aleatorias en un círculo de 9 px, como un aerosol.",
-            "Bombe|Points aléatoires dans un cercle de 9 px, comme une bombe de peinture.",
-            "Sprühdose|Zufällige Sprenkel in einem 9-px-Kreis wie aus der Sprühdose.",
-            "Spray|Pontinhos aleatórios em um círculo de 9 px, como spray.",
-            "Баллончик|Случайные крапинки в круге 9 px, как из баллончика.",
-            "Sprey|9 px'lik daire içinde rastgele benekler.",
-            "Semprot|Bintik acak dalam lingkaran 9 px seperti cat semprot.",
-            "Bình xịt|Chấm ngẫu nhiên trong vòng tròn 9 px như bình sơn xịt.",
-            "สเปรย์|จุดสุ่มในวงกลม 9px เหมือนกระป๋องสเปรย์"),
-            ["spray", "texture"], Defaults[2]),
-        new("textured", "Textured Brush", "Square brush with a fixed 50% checker dither for pixel-art shading.", T(
-            "질감 붓|50% 고정 바둑판 디더로 칠하는 사각 붓 — 픽셀 아트 명암에.",
-            "テクスチャブラシ|50% 固定の市松ディザで塗る四角ブラシ。ドット絵の陰影に。",
-            "纹理画笔|以固定 50% 棋盘抖动绘制的方形画笔，用于像素画明暗。",
-            "紋理筆刷|以固定 50% 棋盤抖動繪製的方形筆刷，用於像素畫明暗。",
-            "Pincel texturizado|Pincel cuadrado con tramado de damero fijo al 50 % para sombrear.",
-            "Pinceau texturé|Pinceau carré à tramage en damier fixe de 50 % pour ombrer.",
-            "Strukturpinsel|Eckiger Pinsel mit festem 50-%-Schachbrett-Dithering zum Schattieren.",
-            "Pincel texturizado|Pincel quadrado com pontilhado xadrez fixo de 50% para sombrear.",
-            "Текстурная кисть|Квадратная кисть с фиксированным шахматным дизерингом 50 % для теней.",
-            "Dokulu Fırça|Gölgelendirme için sabit %50 dama desenli kare fırça.",
-            "Kuas Tekstur|Kuas kotak dengan dither papan catur 50% tetap untuk bayangan.",
-            "Cọ vân|Cọ vuông với dither ô bàn cờ cố định 50% để đổ bóng.",
-            "แปรงพื้นผิว|แปรงสี่เหลี่ยมที่ลงดิเธอร์ตารางหมากรุก 50% คงที่ สำหรับลงเงา"),
-            ["dither", "shading", "texture"], Defaults[3]),
-        new("soft", "Soft Brush", "Soft-edged 8 px brush at 70% opacity; lighter with less pen pressure.", T(
-            "부드러운 붓|가장자리가 흐린 8px 붓(불투명도 70%), 살살 누르면 더 옅게.",
-            "やわらかブラシ|縁がぼけた 8px ブラシ(不透明度 70%)、軽く押すと薄く。",
-            "柔边画笔|8px 柔边画笔，不透明度 70%，轻压更淡。",
-            "柔邊筆刷|8px 柔邊筆刷，不透明度 70%，輕壓更淡。",
-            "Pincel suave|Pincel de 8 px con borde suave al 70 %; más claro con menos presión.",
-            "Pinceau doux|Pinceau de 8 px à bord doux, opacité 70 % ; plus léger en appuyant moins.",
-            "Weicher Pinsel|Weicher 8-px-Pinsel mit 70 % Deckkraft; heller bei weniger Druck.",
-            "Pincel suave|Pincel de 8 px com borda suave a 70%; mais claro com menos pressão.",
-            "Мягкая кисть|Кисть 8 px с мягким краем, непрозрачность 70 %; светлее при слабом нажиме.",
-            "Yumuşak Fırça|%70 opaklıkta yumuşak kenarlı 8 px fırça; az basınçta daha açık.",
-            "Kuas Lembut|Kuas 8 px bertepi lembut, opasitas 70%; lebih tipis bila ditekan ringan.",
-            "Cọ mềm|Cọ 8 px viền mềm, độ mờ đục 70%; nhạt hơn khi nhấn nhẹ.",
-            "แปรงนุ่ม|แปรง 8px ขอบนุ่ม ความทึบ 70% กดเบาจะจางลง"),
-            ["soft", "blend", "pressure"], Defaults[4]),
-        new("color-scatter", "Color Scatter", "Scatters small diamonds with random size, hue and brightness along the stroke.", T(
-            "색 흩뿌리기|크기·색조·밝기가 제각각인 작은 마름모를 획을 따라 흩뿌립니다.",
-            "カラー散布|大きさ・色相・明るさがばらばらの小さなひし形をストロークに沿って散らします。",
-            "彩色散布|沿笔画散布大小、色相和亮度各异的小菱形。",
-            "彩色散布|沿筆畫散布大小、色相和亮度各異的小菱形。",
-            "Dispersión de color|Esparce rombos con tamaño, tono y brillo aleatorios a lo largo del trazo.",
-            "Dispersion de couleurs|Disperse de petits losanges de taille, teinte et luminosité aléatoires.",
-            "Farbstreuung|Streut kleine Rauten mit zufälliger Größe, Farbton und Helligkeit.",
-            "Dispersão de cor|Espalha losangos com tamanho, matiz e brilho aleatórios ao longo do traço.",
-            "Цветной разброс|Разбрасывает ромбики случайного размера, оттенка и яркости.",
-            "Renk Saçma|Çizgi boyunca rastgele boyut, ton ve parlaklıkta küçük eşkenar dörtgenler saçar.",
-            "Tabur Warna|Menabur belah ketupat kecil dengan ukuran, rona, dan kecerahan acak.",
-            "Rải màu|Rải các hình thoi nhỏ với kích thước, sắc độ và độ sáng ngẫu nhiên.",
-            "โปรยสี|โปรยข้าวหลามตัดเล็กขนาด สี และความสว่างสุ่มไปตามเส้น"),
-            ["scatter", "color", "jitter"], Defaults[5]),
+        // ── 앱의 기본 브러시(앱에 든 것 그대로)
+        .. OfficialBrushes.Items,
 
         // ── 앱에 넣지 않는 브러시
         new("ink-liner", "Ink Liner", "Fine 2 px line-art pen: strong pressure response, tapered ends, thinner when you move fast.", T(
@@ -441,6 +348,362 @@ internal static class LocalBrushes
             "ขนฟู|จุด 1–2px สั่นรอบเส้นและความสว่างต่างกัน สำหรับขนและผม"),
             ["fur", "hair", "texture"],
             new() { Shape = BrushShape.Square, Size = 2, Spacing = 1, PositionJitter = 2, SizeJitter = 50, BrightnessJitter = 14 }),
+
+        // ── 1.14.173 브러시 엔진(털·리본·스케치·입자, 겹쳐 칠하기·섞기 모드·물감 섞기·무늬 변형·이중 브러시·입력 연결·모양 여럿)을 쓰는 브러시
+        new("dry-bristle", "Dry Bristle", "Ten uneven hairs that each draw their own line and run dry at different lengths, like a dry brush.", T(
+            "마른 털붓|들쭉날쭉한 털 열 가닥이 저마다 선을 긋고 서로 다른 길이에서 말라 갑니다 — 마른 붓 느낌.",
+            "かすれ毛筆|不ぞろいな 10 本の毛がそれぞれ線を引き、別々の長さでかすれていきます。",
+            "干毛笔|十根参差的毛各自画线，并在不同长度处变干，像干笔。",
+            "乾毛筆|十根參差的毛各自畫線，並在不同長度處變乾，像乾筆。",
+            "Cerda seca|Diez pelos irregulares que trazan su propia línea y se secan a distintas longitudes.",
+            "Poils secs|Dix poils inégaux tracent chacun leur ligne et s'assèchent à des longueurs différentes.",
+            "Trockene Borsten|Zehn ungleiche Haare ziehen eigene Linien und laufen verschieden schnell trocken.",
+            "Cerda seca|Dez pelos irregulares traçam a própria linha e secam em comprimentos diferentes.",
+            "Сухая щетина|Десять неровных волосков рисуют свои линии и пересыхают на разной длине.",
+            "Kuru Kıl|On düzensiz kıl kendi çizgisini çizer ve farklı uzunluklarda kurur.",
+            "Bulu Kering|Sepuluh bulu tak rata menggambar garis sendiri dan mengering di panjang berbeda.",
+            "Lông khô|Mười sợi lông không đều tự kẻ nét riêng và khô dần ở độ dài khác nhau.",
+            "ขนแปรงแห้ง|ขนไม่เท่ากันสิบเส้นลากเส้นของตัวเองและแห้งที่ความยาวต่างกัน"),
+            ["bristle", "dry", "paint"],
+            new() { Engine = BrushEngine.Bristle, Size = 9, Hairs = 10, InkLength = 140, Spacing = 2, PressureSize = 30 }),
+        new("ink-ribbon", "Ink Ribbon", "A flat 45° nib drawn as one continuous ribbon: thick one way, hairline the other.", T(
+            "잉크 리본|45° 납작 펜촉이 끊김 없는 리본으로 — 한쪽은 굵고 반대쪽은 머리카락처럼 가늘게.",
+            "インクリボン|45° の平らなペン先が途切れないリボンに。一方は太く、反対は細く。",
+            "墨水缎带|45° 扁平笔尖画出连续的缎带：一个方向粗，另一个方向极细。",
+            "墨水緞帶|45° 扁平筆尖畫出連續的緞帶：一個方向粗，另一個方向極細。",
+            "Cinta de tinta|Plumilla plana a 45° trazada como una cinta continua: gruesa en un sentido, fina en el otro.",
+            "Ruban d'encre|Bec plat à 45° tracé comme un ruban continu : épais dans un sens, fin dans l'autre.",
+            "Tintenband|Flache 45°-Feder als durchgehendes Band: in eine Richtung dick, in die andere haarfein.",
+            "Fita de tinta|Pena chata a 45° traçada como fita contínua: grossa num sentido, fina no outro.",
+            "Чернильная лента|Плоское перо 45° сплошной лентой: толсто в одну сторону, тонко в другую.",
+            "Mürekkep Şerit|45° yassı uç tek parça şerit gibi: bir yönde kalın, öbür yönde kıl inceliğinde.",
+            "Pita Tinta|Mata pena pipih 45° sebagai pita utuh: tebal ke satu arah, tipis ke arah lain.",
+            "Dải mực|Ngòi dẹt 45° vẽ thành dải liền: đậm một chiều, mảnh như tóc chiều kia.",
+            "ริบบิ้นหมึก|ปลายปากกาแบน 45° เป็นริบบิ้นต่อเนื่อง หนาทางหนึ่ง บางอีกทางหนึ่ง"),
+            ["calligraphy", "pen", "lettering"],
+            new() { Engine = BrushEngine.Ribbon, Size = 8, Angle = 45, Hairs = 16 }),
+        new("sketchy-pencil", "Sketchy Pencil", "A 1 px pencil that adds faint lines to nearby earlier points, like a quick construction sketch.", T(
+            "스케치 연필|가까운 앞 자리로 옅은 선을 더 긋는 1px 연필 — 빠른 밑그림처럼.",
+            "スケッチ鉛筆|近くの前の点へ薄い線を足す 1px 鉛筆。素早い下描きのように。",
+            "素描铅笔|向附近先前的点补出淡线的 1px 铅笔，像快速草图。",
+            "素描鉛筆|向附近先前的點補出淡線的 1px 鉛筆，像快速草圖。",
+            "Lápiz de boceto|Lápiz de 1 px que añade líneas tenues a puntos cercanos, como un boceto rápido.",
+            "Crayon d'esquisse|Crayon de 1 px qui ajoute des traits légers vers les points proches, comme un croquis.",
+            "Skizzenstift|1-px-Stift, der feine Linien zu nahen früheren Punkten zieht – wie eine schnelle Skizze.",
+            "Lápis de esboço|Lápis de 1 px que adiciona linhas leves a pontos próximos, como um esboço rápido.",
+            "Набросочный карандаш|Карандаш 1 px дорисовывает бледные линии к ближним точкам, как быстрый набросок.",
+            "Eskiz Kalemi|Yakındaki önceki noktalara silik çizgiler ekleyen 1 px kalem; hızlı bir taslak gibi.",
+            "Pensil Sketsa|Pensil 1 px yang menambah garis samar ke titik terdekat, seperti sketsa cepat.",
+            "Bút chì phác|Bút chì 1 px thêm nét mờ tới các điểm gần trước đó, như bản phác nhanh.",
+            "ดินสอสเก็ตช์|ดินสอ 1px ที่เพิ่มเส้นจางไปยังจุดก่อนหน้าใกล้ ๆ เหมือนร่างเร็ว"),
+            ["sketch", "pencil", "line"],
+            new() { Engine = BrushEngine.Sketch, Size = 1, Spacing = 2, Reach = 14, SketchDensity = 25, Opacity = 85 }),
+        new("sparks", "Sparks", "Glowing sparks fly back from the stroke and fall, brightening what is below (Add blend).", T(
+            "불꽃 튀김|빛나는 불똥이 획 뒤로 날아가 떨어지며 아래를 밝게 합니다(더하기 섞기).",
+            "火花|光る火花がストロークの後ろへ飛んで落ち、下を明るくします(加算)。",
+            "火花|发光的火花从笔画后方飞出并落下，使下方变亮（相加混合）。",
+            "火花|發光的火花從筆畫後方飛出並落下，使下方變亮（相加混合）。",
+            "Chispas|Chispas brillantes saltan tras el trazo y caen, aclarando lo de abajo (mezcla Suma).",
+            "Étincelles|Des étincelles volent derrière le trait et retombent en éclaircissant le dessous (Addition).",
+            "Funken|Leuchtende Funken fliegen hinter dem Strich weg und fallen, hellen das Darunter auf (Addieren).",
+            "Faíscas|Faíscas brilhantes voam atrás do traço e caem, clareando o que está embaixo (Adição).",
+            "Искры|Светящиеся искры летят назад от штриха и падают, осветляя низ (сложение).",
+            "Kıvılcımlar|Parlak kıvılcımlar çizginin ardından uçup düşer, alttakini aydınlatır (Toplama).",
+            "Percikan|Percikan bercahaya terbang ke belakang goresan lalu jatuh, mencerahkan bawahnya (Tambah).",
+            "Tia lửa|Tia lửa sáng bay ra sau nét rồi rơi, làm sáng phần bên dưới (Cộng).",
+            "ประกายไฟ|ประกายเรืองแสงพุ่งออกด้านหลังเส้นแล้วตก ทำให้ข้างใต้สว่างขึ้น (บวก)"),
+            ["fire", "magic", "effect"],
+            new() { Engine = BrushEngine.Particle, Size = 3, Spacing = 6, Hairs = 5, Reach = 14, Blend = BrushBlend.Add, ColorSource = BrushColorSource.RandomBlend, BrightnessJitter = 15 }),
+        new("watercolor-wash", "Watercolor Wash", "Soft wet strokes that build up slowly, pick up the colors below and show paper grain.", T(
+            "수채 번짐|천천히 쌓이고 밑색을 묻혀 가며 종이 결이 비치는 부드러운 젖은 획.",
+            "水彩にじみ|ゆっくり重なり、下の色を拾い、紙の目が見えるやわらかな濡れたストローク。",
+            "水彩晕染|缓慢叠加、带起下方颜色并透出纸纹的柔和湿笔画。",
+            "水彩暈染|緩慢疊加、帶起下方顏色並透出紙紋的柔和濕筆畫。",
+            "Aguada|Trazos húmedos y suaves que se acumulan despacio, recogen el color de abajo y muestran el grano.",
+            "Lavis aquarelle|Traits humides et doux qui s'accumulent lentement, reprennent les couleurs et montrent le grain.",
+            "Aquarell-Lasur|Weiche nasse Striche, die sich langsam aufbauen, Farbe aufnehmen und Papierkorn zeigen.",
+            "Aguada|Traços úmidos e suaves que se acumulam devagar, pegam a cor de baixo e mostram o granulado.",
+            "Акварельная заливка|Мягкие мокрые штрихи медленно накапливаются, берут нижний цвет и показывают зерно.",
+            "Suluboya Yıkama|Yavaşça birikip alttaki rengi alan, kâğıt dokusunu gösteren yumuşak ıslak çizgiler.",
+            "Sapuan Cat Air|Goresan basah lembut yang menumpuk pelan, mengambil warna bawah dan memperlihatkan serat kertas.",
+            "Màu nước loang|Nét ướt mềm tích dần, cuốn màu bên dưới và lộ vân giấy.",
+            "สีน้ำซึม|เส้นเปียกนุ่มที่ทับซ้อนช้า ๆ ดึงสีข้างใต้ และเห็นเนื้อกระดาษ"),
+            ["watercolor", "paint", "soft"],
+            new() { Size = 12, Spacing = 2, BuildUp = true, Flow = 12, Opacity = 75, Softness = 60, SoftEdge = BrushSoftEdge.Smooth, Mix = 40, Texture = BrushTexture.Grain, Density = 85 }),
+        new("buildup-airbrush", "Build-up Airbrush", "Soft round spray that keeps building while you hold still; low flow for gentle shading.", T(
+            "쌓이는 에어브러시|멈춰 있어도 계속 쌓이는 부드러운 둥근 분사 — 흐름이 낮아 은은한 음영에.",
+            "重ねエアブラシ|止まっていても重なり続けるやわらかな丸い噴射。流量が低くやさしい陰影に。",
+            "叠加喷枪|停住时也会继续叠加的柔和圆形喷雾，低流量适合柔和阴影。",
+            "疊加噴槍|停住時也會繼續疊加的柔和圓形噴霧，低流量適合柔和陰影。",
+            "Aerógrafo acumulativo|Spray redondo y suave que sigue acumulando al quedarte quieto; flujo bajo para sombreado suave.",
+            "Aérographe cumulatif|Pulvérisation ronde et douce qui continue de s'accumuler à l'arrêt ; flux faible pour ombrer.",
+            "Aufbau-Airbrush|Weicher runder Sprühstrahl, der sich auch im Stillstand aufbaut; wenig Fluss für sanfte Schatten.",
+            "Aerógrafo acumulativo|Spray redondo e suave que continua acumulando parado; fluxo baixo para sombras suaves.",
+            "Накопительный аэрограф|Мягкий круглый распыл, накапливается и без движения; малый поток для мягких теней.",
+            "Biriken Hava Fırçası|Dururken de birikmeye devam eden yumuşak yuvarlak sprey; düşük akışla hafif gölge.",
+            "Airbrush Menumpuk|Semprotan bulat lembut yang terus menumpuk saat diam; aliran rendah untuk bayangan halus.",
+            "Súng phun tích dần|Phun tròn mềm, đứng yên vẫn tích dần; lưu lượng thấp cho bóng đổ nhẹ.",
+            "แอร์บรัชสะสม|สเปรย์กลมนุ่มที่สะสมต่อแม้หยุดนิ่ง การไหลต่ำสำหรับแรเงาอ่อน ๆ"),
+            ["airbrush", "shading", "soft"],
+            new() { Size = 14, Spacing = 2, BuildUp = true, Flow = 10, Softness = 100, SoftEdge = BrushSoftEdge.Smooth, Airbrush = true, AirbrushRate = 30 }),
+        new("dither-spray", "Dither Spray", "A pixel-art airbrush: the soft edge becomes fixed dither dots, so every painted pixel stays opaque.", T(
+            "디더 분사|픽셀 아트용 에어브러시 — 흐린 가장자리가 고정된 디더 점이 되어 칠한 칸은 늘 불투명.",
+            "ディザスプレー|ピクセルアート用エアブラシ。ぼかしが固定ディザの点になり、塗った画素は常に不透明。",
+            "抖动喷雾|像素画喷枪：柔边变成固定的抖动点，画出的像素始终不透明。",
+            "抖動噴霧|像素畫噴槍：柔邊變成固定的抖動點，畫出的像素始終不透明。",
+            "Spray tramado|Aerógrafo para pixel art: el borde suave se vuelve puntos de tramado fijos y cada píxel queda opaco.",
+            "Spray tramé|Aérographe pixel art : le bord doux devient des points de tramage fixes, chaque pixel reste opaque.",
+            "Dither-Spray|Pixel-Art-Airbrush: die weiche Kante wird zu festen Dither-Punkten, jedes Pixel bleibt deckend.",
+            "Spray pontilhado|Aerógrafo pixel art: a borda suave vira pontos fixos de dithering e cada pixel fica opaco.",
+            "Дизер-спрей|Аэрограф для пиксель-арта: мягкий край — фиксированные точки дизеринга, пиксели непрозрачны.",
+            "Dither Spreyi|Piksel sanatı hava fırçası: yumuşak kenar sabit dither noktalarına döner, her piksel opak kalır.",
+            "Semprot Dither|Airbrush pixel art: tepi lembut jadi titik dither tetap, tiap piksel tetap pekat.",
+            "Phun dither|Súng phun pixel art: viền mềm thành chấm dither cố định, mọi điểm ảnh vẫn đục.",
+            "สเปรย์ดิเธอร์|แอร์บรัชพิกเซลอาร์ต ขอบนุ่มกลายเป็นจุดดิเธอร์คงที่ ทุกพิกเซลยังทึบ"),
+            ["dither", "pixel", "shading"],
+            new() { Size = 14, Spacing = 2, Softness = 100, SoftEdge = BrushSoftEdge.Dither, Airbrush = true, AirbrushRate = 20 }),
+        new("shadow-glaze", "Shadow Glaze", "Multiplies your color over the art for quick shading that keeps the colors below.", T(
+            "그림자 덧칠|색을 그림 위에 곱해 밑색을 살린 채 빠르게 그늘을 넣습니다.",
+            "影グレーズ|色を絵の上に乗算し、下の色を生かしたまま手早く影を付けます。",
+            "阴影罩染|将颜色正片叠底到画面上，保留下方颜色快速加阴影。",
+            "陰影罩染|將顏色色彩增值到畫面上，保留下方顏色快速加陰影。",
+            "Veladura de sombra|Multiplica tu color sobre el dibujo para sombrear rápido conservando los colores.",
+            "Glacis d'ombre|Multiplie votre couleur sur le dessin pour ombrer vite en gardant les couleurs.",
+            "Schattenlasur|Multipliziert die Farbe über das Bild – schnelle Schatten, die Farben bleiben.",
+            "Veladura de sombra|Multiplica a cor sobre a arte para sombrear rápido mantendo as cores.",
+            "Теневая лессировка|Умножает цвет поверх рисунка — быстрые тени с сохранением цветов.",
+            "Gölge Sırrı|Rengi resmin üzerine çarparak alttaki renkleri koruyup hızlı gölge verir.",
+            "Glasir Bayangan|Mengalikan warna di atas gambar untuk bayangan cepat yang menjaga warna bawah.",
+            "Phủ bóng|Nhân màu lên tranh để đổ bóng nhanh mà giữ màu bên dưới.",
+            "เคลือบเงา|คูณสีลงบนภาพเพื่อแรเงาเร็วโดยคงสีข้างใต้"),
+            ["shading", "shadow", "blend"],
+            new() { Size = 6, Opacity = 70, Blend = BrushBlend.Multiply }),
+        new("light-glow", "Light Glow", "A soft screen-blend glow for highlights, magic and light sources.", T(
+            "빛 번짐|하이라이트·마법·광원에 쓰는 부드러운 스크린 빛.",
+            "光のにじみ|ハイライトや魔法、光源に使うやわらかなスクリーンの光。",
+            "光晕|用于高光、魔法和光源的柔和滤色光。",
+            "光暈|用於高光、魔法和光源的柔和濾色光。",
+            "Resplandor|Brillo suave en modo Trama para luces, magia y fuentes de luz.",
+            "Halo lumineux|Lueur douce en mode Écran pour reflets, magie et sources de lumière.",
+            "Lichtschein|Weiches Negativ-multiplizieren-Leuchten für Glanzlichter, Magie und Lichtquellen.",
+            "Brilho de luz|Brilho suave em Tela para realces, magia e fontes de luz.",
+            "Свечение|Мягкое свечение «Экран» для бликов, магии и источников света.",
+            "Işık Parıltısı|Vurgular, büyü ve ışık kaynakları için yumuşak Ekran parıltısı.",
+            "Pendar Cahaya|Pendar lembut mode Screen untuk sorotan, sihir, dan sumber cahaya.",
+            "Quầng sáng|Ánh sáng mềm chế độ Screen cho điểm sáng, phép thuật và nguồn sáng.",
+            "แสงเรือง|แสงนุ่มโหมดสกรีนสำหรับไฮไลต์ เวทมนตร์ และแหล่งแสง"),
+            ["light", "glow", "blend"],
+            new() { Size = 10, Opacity = 80, Softness = 80, SoftEdge = BrushSoftEdge.Smooth, Blend = BrushBlend.Screen }),
+        new("hatching", "Hatching", "Diagonal hatch lines fixed to the canvas — overlapping strokes keep the same neat lines.", T(
+            "해칭|캔버스에 고정된 빗금 — 겹쳐 그어도 같은 깔끔한 선.",
+            "ハッチング|キャンバスに固定された斜線。重ねても同じきれいな線。",
+            "排线|固定在画布上的斜向排线，重叠绘制也是同样整齐的线。",
+            "排線|固定在畫布上的斜向排線，重疊繪製也是同樣整齊的線。",
+            "Rayado|Líneas diagonales fijas al lienzo: al superponer siguen siendo las mismas líneas limpias.",
+            "Hachures|Hachures diagonales fixées au canevas : en repassant, les mêmes lignes nettes.",
+            "Schraffur|Diagonale Schraffur fest auf der Leinwand – Übermalen ergibt dieselben sauberen Linien.",
+            "Hachura|Linhas diagonais fixas na tela: sobrepor mantém as mesmas linhas limpas.",
+            "Штриховка|Диагональные линии привязаны к холсту — при наложении те же ровные линии.",
+            "Tarama|Tuvale sabit çapraz çizgiler; üst üste çizince aynı düzgün çizgiler.",
+            "Arsiran|Garis arsir miring terkunci ke kanvas; ditumpuk tetap garis rapi yang sama.",
+            "Gạch chéo|Nét gạch chéo cố định trên canvas — tô chồng vẫn là những nét gọn như cũ.",
+            "เส้นแรเงา|เส้นทแยงยึดกับผืนผ้าใบ ลากทับก็ยังเป็นเส้นเรียบร้อยเดิม"),
+            ["hatching", "shading", "texture"],
+            new() { Shape = BrushShape.Square, Size = 10, Texture = BrushTexture.HorizontalLines, Density = 25, TextureAngle = 45 }),
+        new("cross-hatch", "Cross Hatch", "Rotated grid lines for darker cross-hatched shading.", T(
+            "크로스 해칭|돌린 격자 선 — 더 진한 교차 빗금 음영.",
+            "クロスハッチング|回転した格子線で、より濃い交差線の陰影に。",
+            "交叉排线|旋转的网格线，用于更深的交叉排线阴影。",
+            "交叉排線|旋轉的格線，用於更深的交叉排線陰影。",
+            "Trama cruzada|Cuadrícula girada para sombreado cruzado más oscuro.",
+            "Hachures croisées|Grille pivotée pour un ombrage croisé plus sombre.",
+            "Kreuzschraffur|Gedrehtes Raster für dunklere Kreuzschraffur.",
+            "Hachura cruzada|Grade girada para sombreamento cruzado mais escuro.",
+            "Перекрёстная штриховка|Повёрнутая сетка для более тёмной перекрёстной штриховки.",
+            "Çapraz Tarama|Daha koyu çapraz tarama gölgesi için döndürülmüş ızgara.",
+            "Arsiran Silang|Garis kisi diputar untuk bayangan arsir silang yang lebih gelap.",
+            "Gạch chéo kép|Lưới xoay cho bóng gạch chéo đậm hơn.",
+            "แรเงาไขว้|เส้นตารางหมุนสำหรับแรเงาไขว้ที่เข้มขึ้น"),
+            ["hatching", "shading", "texture"],
+            new() { Shape = BrushShape.Square, Size = 10, Texture = BrushTexture.Grid, Density = 25, TextureAngle = 30 }),
+        new("comic-tone", "Comic Tone", "Big halftone dots like printed manga screentone.", T(
+            "만화 톤|인쇄된 만화 스크린톤 같은 큰 망점.",
+            "マンガトーン|印刷されたマンガのスクリーントーンのような大きな網点。",
+            "漫画网点|像印刷漫画网点纸的大网点。",
+            "漫畫網點|像印刷漫畫網點紙的大網點。",
+            "Trama cómic|Puntos de trama grandes como la trama impresa del manga.",
+            "Trame manga|Gros points de trame comme une trame imprimée de manga.",
+            "Comic-Raster|Große Rasterpunkte wie gedruckte Manga-Rasterfolie.",
+            "Retícula de mangá|Pontos grandes de retícula como screentone impresso de mangá.",
+            "Комикс-тон|Крупные растровые точки, как печатный скринтон манги.",
+            "Çizgi Roman Tonu|Basılı manga tramı gibi büyük yarım ton noktaları.",
+            "Tone Komik|Titik halftone besar seperti screentone manga cetak.",
+            "Tone truyện tranh|Chấm lưới lớn như screentone manga in.",
+            "สกรีนโทนการ์ตูน|จุดฮาล์ฟโทนใหญ่เหมือนสกรีนโทนมังงะที่พิมพ์"),
+            ["comic", "halftone", "shading"],
+            new() { Shape = BrushShape.Square, Size = 14, Texture = BrushTexture.Halftone, Density = 35, TextureScale = 2 }),
+        new("rainbow-pulse", "Rainbow Pulse", "A rainbow line that swells and thins every 24 px.", T(
+            "무지개 맥박|24px마다 부풀었다 가늘어지는 무지개 선.",
+            "虹のパルス|24px ごとにふくらんで細くなる虹色の線。",
+            "彩虹脉冲|每 24px 膨胀又变细的彩虹线。",
+            "彩虹脈衝|每 24px 膨脹又變細的彩虹線。",
+            "Pulso arcoíris|Línea arcoíris que se ensancha y adelgaza cada 24 px.",
+            "Pulsation arc-en-ciel|Ligne arc-en-ciel qui gonfle et s'amincit tous les 24 px.",
+            "Regenbogenpuls|Regenbogenlinie, die alle 24 px an- und abschwillt.",
+            "Pulso arco-íris|Linha arco-íris que engrossa e afina a cada 24 px.",
+            "Радужный пульс|Радужная линия, утолщающаяся и сужающаяся каждые 24 px.",
+            "Gökkuşağı Nabzı|Her 24 px'de kalınlaşıp incelen gökkuşağı çizgisi.",
+            "Denyut Pelangi|Garis pelangi yang menebal dan menipis tiap 24 px.",
+            "Nhịp cầu vồng|Đường cầu vồng phình rồi thon lại mỗi 24 px.",
+            "ชีพจรสีรุ้ง|เส้นสีรุ้งที่พองแล้วบางลงทุก 24px"),
+            ["rainbow", "color", "fun"],
+            new()
+            {
+                Size = 7, ColorSource = BrushColorSource.Rainbow, ColorPeriod = 96,
+                Dynamics = new([new BrushDynamic { Input = BrushInputKind.Distance, Target = BrushTarget.Size, Min = 25, Max = 100, Curve = BrushCurve.From([(0, 0), (50, 100), (100, 0)]), Length = 24 }]),
+            }),
+        new("compass-ink", "Compass Ink", "The color turns with the stroke direction: every way you draw has its own hue.", T(
+            "나침반 잉크|획 방향에 따라 색이 돕니다 — 긋는 방향마다 다른 색조.",
+            "コンパスインク|ストロークの向きで色が回ります。描く方向ごとに違う色相。",
+            "罗盘墨水|颜色随笔画方向旋转：每个方向都有自己的色相。",
+            "羅盤墨水|顏色隨筆畫方向旋轉：每個方向都有自己的色相。",
+            "Tinta brújula|El color gira con la dirección del trazo: cada sentido tiene su tono.",
+            "Encre boussole|La couleur tourne avec la direction du trait : chaque sens a sa teinte.",
+            "Kompasstinte|Die Farbe dreht mit der Strichrichtung – jede Richtung hat ihren Farbton.",
+            "Tinta bússola|A cor gira com a direção do traço: cada sentido tem seu matiz.",
+            "Чернила-компас|Цвет поворачивается с направлением штриха — у каждого свой оттенок.",
+            "Pusula Mürekkebi|Renk çizgi yönüyle döner; her yönün kendi tonu var.",
+            "Tinta Kompas|Warna berputar mengikuti arah goresan: tiap arah punya rona sendiri.",
+            "Mực la bàn|Màu xoay theo hướng nét: mỗi hướng một sắc độ.",
+            "หมึกเข็มทิศ|สีหมุนตามทิศทางเส้น ทุกทิศมีเฉดของตัวเอง"),
+            ["color", "direction", "fun"],
+            new()
+            {
+                Size = 3,
+                Dynamics = new([new BrushDynamic { Input = BrushInputKind.Direction, Target = BrushTarget.Hue, Min = -180, Max = 180 }]),
+            }),
+        new("falling-leaves", "Falling Leaves", "Leaf stamps tumbling at random angles, scattered and mixed between your two colors.", T(
+            "떨어지는 잎|무작위 각도로 굴러떨어지는 잎 도장 — 흩어지며 두 색 사이로 섞입니다.",
+            "舞い落ちる葉|ランダムな角度で舞う葉のスタンプ。散らばり、2 色の間で混ざります。",
+            "飘落的叶子|以随机角度翻落的叶子印章，散开并在两色之间混合。",
+            "飄落的葉子|以隨機角度翻落的葉子印章，散開並在兩色之間混合。",
+            "Hojas que caen|Sellos de hoja girando al azar, dispersos y mezclados entre tus dos colores.",
+            "Feuilles qui tombent|Feuilles tournoyant au hasard, dispersées et mêlées entre vos deux couleurs.",
+            "Fallende Blätter|Blattstempel in zufälligen Winkeln, verstreut und zwischen beiden Farben gemischt.",
+            "Folhas caindo|Carimbos de folha girando ao acaso, espalhados e misturados entre suas duas cores.",
+            "Падающие листья|Листья под случайными углами, разбросаны и смешаны между двумя цветами.",
+            "Düşen Yapraklar|Rastgele açılarla dönen, saçılan ve iki rengin arasında karışan yaprak damgaları.",
+            "Daun Berguguran|Cap daun berputar acak, tersebar dan bercampur di antara dua warna.",
+            "Lá rơi|Dấu lá xoay góc ngẫu nhiên, rải ra và pha giữa hai màu của bạn.",
+            "ใบไม้ร่วง|ตราใบไม้หมุนมุมสุ่ม กระจายและผสมระหว่างสองสี"),
+            ["leaf", "nature", "scatter"],
+            new()
+            {
+                Tip = OfficialTip("leaf"), Size = 8, Spacing = 7, AngleJitter = 180, FlipJitter = true,
+                Dynamics = new([
+                    new BrushDynamic { Input = BrushInputKind.Random, Target = BrushTarget.Scatter, Min = 0, Max = 8 },
+                    new BrushDynamic { Input = BrushInputKind.Random, Target = BrushTarget.ColorMix, Min = 0, Max = 100 },
+                ]),
+            }),
+        new("meadow", "Meadow", "Grass tufts, leaves and little stars stamped in random order — paint a meadow in one stroke.", T(
+            "풀밭|풀 포기·잎·작은 별을 무작위 차례로 찍습니다 — 한 획으로 풀밭을.",
+            "草原|草むら・葉・小さな星をランダムな順に押します。ひと筆で草原を。",
+            "草地|以随机顺序盖上草丛、叶子和小星星，一笔画出草地。",
+            "草地|以隨機順序蓋上草叢、葉子和小星星，一筆畫出草地。",
+            "Pradera|Matas de hierba, hojas y estrellitas en orden aleatorio: una pradera de un trazo.",
+            "Prairie|Touffes d'herbe, feuilles et petites étoiles dans un ordre aléatoire : une prairie d'un trait.",
+            "Wiese|Grasbüschel, Blätter und kleine Sterne in zufälliger Folge – eine Wiese in einem Strich.",
+            "Campo|Tufos de grama, folhas e estrelinhas em ordem aleatória: um campo num traço.",
+            "Луг|Пучки травы, листья и звёздочки в случайном порядке — луг одним штрихом.",
+            "Çayır|Rastgele sırayla ot öbekleri, yapraklar ve küçük yıldızlar; tek çizgide çayır.",
+            "Padang Rumput|Rumpun rumput, daun, dan bintang kecil acak — padang rumput dalam satu goresan.",
+            "Đồng cỏ|Bụi cỏ, lá và ngôi sao nhỏ đóng theo thứ tự ngẫu nhiên — vẽ đồng cỏ một nét.",
+            "ทุ่งหญ้า|ประทับกอหญ้า ใบไม้ และดาวเล็กแบบสุ่ม วาดทุ่งหญ้าในเส้นเดียว"),
+            ["grass", "nature", "stamp"],
+            new()
+            {
+                Tip = OfficialTip("grass"), ExtraTips = new([OfficialTip("leaf"), OfficialTip("star")]), TipOrder = BrushTipOrder.Random,
+                Size = 9, Spacing = 7, PositionJitter = 3, SizeJitter = 30, HueJitter = 12, BrightnessJitter = 10,
+            }),
+        new("rough-chalk", "Rough Chalk", "Rough chalk: paper grain cut by scattered second stamps, slightly uneven in brightness.", T(
+            "거친 분필|거친 분필 — 종이 결을 흩어진 두 번째 도장이 깎고 밝기도 조금씩 다릅니다.",
+            "ざらざらチョーク|ざらついたチョーク。紙の目を散らした 2 つ目のスタンプが削り、明るさも少し揺れます。",
+            "粗糙粉笔|粗糙的粉笔：纸纹被散开的第二笔印切割，亮度略有变化。",
+            "粗糙粉筆|粗糙的粉筆：紙紋被散開的第二筆印切割，亮度略有變化。",
+            "Tiza áspera|Tiza áspera: grano de papel recortado por sellos secundarios dispersos, brillo algo irregular.",
+            "Craie rugueuse|Craie rugueuse : grain du papier découpé par des tampons secondaires, luminosité un peu inégale.",
+            "Raue Kreide|Raue Kreide: Papierkorn, von verstreuten Zweitstempeln zerschnitten, leicht ungleich hell.",
+            "Giz áspero|Giz áspero: granulado cortado por carimbos secundários espalhados, brilho um pouco irregular.",
+            "Шершавый мел|Шершавый мел: зерно бумаги прорезано вторыми оттисками, яркость слегка неровная.",
+            "Pürüzlü Tebeşir|Pürüzlü tebeşir: kâğıt dokusunu saçılmış ikinci damgalar keser, parlaklık hafif değişir.",
+            "Kapur Kasar|Kapur kasar: serat kertas dipotong cap kedua yang tersebar, kecerahan sedikit tak rata.",
+            "Phấn nhám|Phấn nhám: vân giấy bị các dấu phụ rải rác cắt, độ sáng hơi không đều.",
+            "ชอล์กหยาบ|ชอล์กหยาบ เนื้อกระดาษถูกตัดด้วยตราที่สองที่กระจาย ความสว่างไม่เท่ากันเล็กน้อย"),
+            ["chalk", "texture", "rough"],
+            new()
+            {
+                Shape = BrushShape.Square, Size = 5, Texture = BrushTexture.Grain, Density = 60, BrightnessJitter = 8,
+                DualMode = BrushDualMode.Intersect, DualShape = BrushShape.Circle, DualSize = 3, DualScatter = 3, DualCount = 4,
+            }),
+        new("wet-blender", "Wet Blender", "Picks up the colors under it and drags them along to blend edges like wet paint.", T(
+            "젖은 섞기 붓|밑색을 묻혀 끌고 가며 젖은 물감처럼 경계를 섞습니다.",
+            "濡れブレンダー|下の色を拾って引きずり、濡れた絵の具のように境目を混ぜます。",
+            "湿润混色笔|带起下方颜色一起拖动，像湿颜料一样混合边缘。",
+            "濕潤混色筆|帶起下方顏色一起拖動，像濕顏料一樣混合邊緣。",
+            "Mezclador húmedo|Recoge los colores de abajo y los arrastra para fundir bordes como pintura húmeda.",
+            "Mélangeur humide|Reprend les couleurs dessous et les entraîne pour fondre les bords comme de la peinture fraîche.",
+            "Nassmischer|Nimmt die Farben darunter auf und zieht sie mit – verblendet Kanten wie nasse Farbe.",
+            "Misturador úmido|Pega as cores de baixo e as arrasta para fundir bordas como tinta molhada.",
+            "Мокрый смешиватель|Берёт нижние цвета и тянет их, смешивая края как мокрая краска.",
+            "Islak Karıştırıcı|Alttaki renkleri alıp sürükler, kenarları ıslak boya gibi karıştırır.",
+            "Pencampur Basah|Mengambil warna di bawahnya dan menyeretnya untuk membaurkan tepi seperti cat basah.",
+            "Cọ trộn ướt|Cuốn màu bên dưới và kéo đi để hòa viền như sơn ướt.",
+            "แปรงผสมเปียก|ดึงสีข้างใต้แล้วลากไปผสมขอบเหมือนสีเปียก"),
+            ["blend", "paint", "smudge"],
+            new() { Size = 6, Opacity = 85, Softness = 40, SoftEdge = BrushSoftEdge.Smooth, Mix = 85 }),
+        new("fading-ink", "Fading Ink", "A pen that runs out of ink: full strength at first, fading over 160 px.", T(
+            "바래는 잉크|잉크가 떨어지는 펜 — 처음엔 진하다가 160px에 걸쳐 옅어집니다.",
+            "かすれインク|インク切れのペン。最初は濃く、160px かけて薄くなります。",
+            "褪色墨水|墨水用尽的笔：起初浓重，在 160px 内逐渐变淡。",
+            "褪色墨水|墨水用盡的筆：起初濃重，在 160px 內逐漸變淡。",
+            "Tinta que se agota|Pluma que se queda sin tinta: intensa al inicio, se desvanece en 160 px.",
+            "Encre qui s'épuise|Stylo qui manque d'encre : plein au début, s'estompe sur 160 px.",
+            "Versiegende Tinte|Stift, dem die Tinte ausgeht: erst kräftig, verblasst über 160 px.",
+            "Tinta acabando|Caneta ficando sem tinta: forte no início, esmaece em 160 px.",
+            "Кончающиеся чернила|Перо без чернил: сначала насыщенно, бледнеет за 160 px.",
+            "Biten Mürekkep|Mürekkebi biten kalem: başta güçlü, 160 px boyunca solar.",
+            "Tinta Habis|Pena yang kehabisan tinta: pekat di awal, memudar dalam 160 px.",
+            "Mực cạn|Bút hết mực: đầu nét đậm, nhạt dần trong 160 px.",
+            "หมึกจาง|ปากกาหมึกใกล้หมด เข้มตอนแรกแล้วจางลงใน 160px"),
+            ["pen", "ink", "fade"],
+            new()
+            {
+                Size = 3, Softness = 30,
+                Dynamics = new([new BrushDynamic { Input = BrushInputKind.Fade, Target = BrushTarget.Opacity, Min = 100, Max = 12, Curve = BrushCurve.From([(0, 0), (60, 30), (100, 100)]), Length = 160 }]),
+            }),
+        new("tilt-shader", "Tilt Shader", "For pens: stand it up for a thin line, lay it down to shade wide and light.", T(
+            "기울기 음영|펜 전용 — 세우면 가는 선, 눕히면 넓고 옅게 칠합니다.",
+            "傾きシェーダー|ペン用。立てると細い線、寝かせると広く薄く塗れます。",
+            "倾斜阴影|用于数位笔：竖直画细线，放倒则宽而淡地上色。",
+            "傾斜陰影|用於數位筆：豎直畫細線，放倒則寬而淡地上色。",
+            "Sombreado por inclinación|Para lápices: vertical da línea fina, inclinado sombrea ancho y suave.",
+            "Ombrage par inclinaison|Pour stylets : droit pour un trait fin, couché pour ombrer large et léger.",
+            "Neigungsschattierer|Für Stifte: aufrecht feine Linie, schräg breit und hell schattieren.",
+            "Sombreado por inclinação|Para canetas: em pé faz linha fina, deitada sombreia largo e leve.",
+            "Наклонная тушёвка|Для пера: прямо — тонкая линия, наклон — широкая светлая тушёвка.",
+            "Eğim Gölgelendirici|Kalemler için: dik tutunca ince çizgi, yatırınca geniş ve açık gölge.",
+            "Peneduh Kemiringan|Untuk pena: tegak garis tipis, dimiringkan mewarnai lebar dan tipis.",
+            "Tô bóng theo nghiêng|Cho bút: dựng đứng nét mảnh, nghiêng để tô rộng và nhạt.",
+            "แรเงาตามเอียง|สำหรับปากกา ตั้งตรงได้เส้นบาง เอียงลงระบายกว้างและจาง"),
+            ["pen", "tilt", "shading"],
+            new()
+            {
+                Size = 12, Softness = 50, SoftEdge = BrushSoftEdge.Dither,
+                Dynamics = new([
+                    new BrushDynamic { Input = BrushInputKind.Tilt, Target = BrushTarget.Size, Min = 15, Max = 100 },
+                    new BrushDynamic { Input = BrushInputKind.Tilt, Target = BrushTarget.Opacity, Min = 100, Max = 45 },
+                ]),
+            }),
     ];
 
     /// <summary><paramref name="directory"/>에 브러시마다 패키지와 올리기 목록(<c>index.json</c>)을 쓰고 다시 읽어 본다. 문제가 있으면 문제마다 한 줄을 남기고 1.</summary>
@@ -458,28 +721,21 @@ internal static class LocalBrushes
                 problems++;
                 continue;
             }
-            if (item.Translations.Length != Languages.Length)
+            // 앱에 든 기본 브러시는 그 버전(같은 바이트), 나머지는 이 목록의 버전
+            string version = OfficialBrushes.Items.Contains(item) ? OfficialBrushes.Version : Version;
+            byte[] bytes;
+            try { bytes = OfficialBrushes.Build(item, version); }
+            catch (InvalidDataException ex)
             {
-                Console.Error.WriteLine($"{packageId}: {item.Translations.Length} translations, expected {Languages.Length}");
+                Console.Error.WriteLine(ex.Message);
                 problems++;
                 continue;
             }
-            var brush = (item.Brush with { Id = "", Name = item.Name }).Normalized();
-            var translations = new Dictionary<string, AssetTranslation>(StringComparer.OrdinalIgnoreCase);
-            for (int i = 0; i < Languages.Length; i++) translations[Languages[i]] = new AssetTranslation(item.Translations[i].Name, item.Translations[i].Summary);
-            var builder = new AssetPackageBuilder(new AssetManifest
-            {
-                Id = packageId, Version = Version, Name = item.Name, Description = item.Description, Translations = translations,
-                Author = OfficialEffectPackages.Author, License = OfficialEffectPackages.License, MinAppVersion = AssetKinds.BrushMinAppVersion,
-            });
-            var asset = new BrushAsset("", brush);
-            builder.Add(AssetKinds.Brush, asset, AssetPreview.Package(asset), segment: item.Id);
-            builder.AddDocument("LICENSE.txt", OfficialEffectPackages.LicenseText);
-            builder.AddDocument("README.md", $"# {item.Name}\n\n{item.Description} Official Chickxel brush for the Brush tool.\n");
-            string packageFile = $"{packageId}-{Version}{AssetPackage.Extension}";
+            var brush = OfficialBrushes.PackagedBrush(item);
+            string packageFile = $"{packageId}-{version}{AssetPackage.Extension}";
             string packagePath = Path.Combine(directory, packageFile);
-            using (var output = File.Create(packagePath)) builder.Write(output);
-            if (Check(packageId, item, brush, packagePath) is { } problem)
+            File.WriteAllBytes(packagePath, bytes);
+            if (Check(packageId, version, item, brush, packagePath) is { } problem)
             {
                 Console.Error.WriteLine($"{packageId}: {problem}");
                 problems++;
@@ -487,7 +743,7 @@ internal static class LocalBrushes
             }
             listed.Add(new JsonObject
             {
-                ["id"] = packageId, ["version"] = Version, ["name"] = item.Name, ["summary"] = item.Description,
+                ["id"] = packageId, ["version"] = version, ["name"] = item.Name, ["summary"] = item.Description,
                 ["tags"] = new JsonArray([.. item.Tags.Append("brush").Append("official").Take(8).Select(tag => (JsonNode)JsonValue.Create(tag)!)]),
                 ["kinds"] = new JsonObject { [AssetKinds.Brush] = 1 },
                 ["package"] = new JsonObject { ["url"] = packageFile },
@@ -504,12 +760,12 @@ internal static class LocalBrushes
     }
 
     // 쓴 파일을 앱처럼 읽어 같은 브러시인지(다르면 까닭)
-    private static string? Check(string packageId, Item item, BrushPreset brush, string packagePath)
+    private static string? Check(string packageId, string version, OfficialBrushes.Item item, BrushPreset brush, string packagePath)
     {
         AssetPackage read;
         try { read = AssetPackageValidator.Read(packagePath); }
         catch (AssetPackageException ex) { return "package rejected: " + string.Join("; ", ex.Issues.Select(issue => issue.Message)); }
-        if (read.Manifest.Id != packageId || read.Manifest.Version != Version || read.Manifest.Translations.Count != Languages.Length) return "unexpected manifest";
+        if (read.Manifest.Id != packageId || read.Manifest.Version != version || read.Manifest.Translations.Count != Languages.Length) return "unexpected manifest";
         if (read.Items is not [{ Data: BrushAsset asset }]) return "unexpected assets";
         if (asset.Preset with { Id = brush.Id } != brush) return "package brush differs";
         if (item.Description.Length > 200 || item.Translations.Any(t => t.Summary.Length > 200)) return "summary longer than 200 characters";

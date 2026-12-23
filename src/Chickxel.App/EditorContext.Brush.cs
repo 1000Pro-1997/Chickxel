@@ -21,11 +21,11 @@ public sealed partial class EditorContext
     /// <summary>내 브러시 모음이 바뀜(더하기·지우기·이름·값) — 메인 창이 파일에 저장한다.</summary>
     public event EventHandler? BrushesChanged;
 
-    /// <summary>처음 쓰는 사람의 기본 브러시(지금 언어 이름).</summary>
+    /// <summary>기본 브러시 값(지금 언어 이름 — 공식 기본 브러시 <see cref="Chickxel.Core.Assets.OfficialBrushes"/>와 같은 값·차례). 새 브러시의 처음 값과 예전 모음의 기본 브러시 알아보기에 쓴다.</summary>
     public static IReadOnlyList<BrushPreset> DefaultBrushes() => BrushPreset.Defaults(
     [
         UiStrings.Brush_DefaultRound, UiStrings.Brush_DefaultTaper, UiStrings.Brush_DefaultSpray,
-        UiStrings.Brush_DefaultTexture, UiStrings.Brush_DefaultSoft, UiStrings.Brush_DefaultScatter,
+        UiStrings.Brush_DefaultTexture, UiStrings.Brush_DefaultSoft, UiStrings.Brush_DefaultScatter, UiStrings.Brush_DefaultFlat,
     ]);
 
     /// <summary>내 브러시 모음(메인 창이 파일에서 읽어 넣음).</summary>
@@ -73,16 +73,30 @@ public sealed partial class EditorContext
         }
     }
 
-    /// <summary>고른 브러시의 값을 바꾼다(내 브러시만 — 받은 브러시는 읽기 전용). 바꿨으면 저장을 알린다.</summary>
+    /// <summary>
+    /// 고른 브러시의 값을 바꾼다. 받은 브러시(상점·패키지 파일 — 읽기 전용)를 고치면 원본은 그대로 두고 바꾼 값을 "이름 사본" 내 브러시로 더해 고르고
+    /// <see cref="ReceivedBrushCopied"/>로 알린다(그 뒤 고침은 사본에). 바꿨으면 저장을 알린다.
+    /// </summary>
     public void EditBrushPreset(Func<BrushPreset, BrushPreset> change)
     {
         var current = BrushPreset;
-        if (_brushes.Find(current.Id) is null) return;
+        bool mine = _brushes.Find(current.Id) is not null;
+        if (!mine && !IsInstalledBrush(current)) return;
         var next = change(current).Normalized();
         if (next == current) return;
-        _brushes.Replace(next);
+        if (mine) _brushes.Replace(next);
+        else
+        {
+            next = next with { Id = Guid.NewGuid().ToString("N"), Name = _brushes.UniqueName(UiStrings.FormatTipMaker_CopyName(name: current.Name)) };
+            _brushes.Presets.Add(next);
+            _brushPresetId = next.Id;
+        }
         NotifyBrushesEdited();
+        if (!mine) ReceivedBrushCopied?.Invoke(next);
     }
+
+    /// <summary>받은 브러시를 고쳐 내 브러시 사본(인자)을 만들었다(도구 설정·기능 제작이 상태 줄에 알림).</summary>
+    public event Action<BrushPreset>? ReceivedBrushCopied;
 
     /// <summary>브러시 모음을 고친 뒤 부른다(저장·화면).</summary>
     public void NotifyBrushesEdited()

@@ -21,7 +21,7 @@ public sealed partial class ToolOptionsPanel
         }, v => EditBrush(p => p with { TipAlpha = v }), ShowStatus);
         AppAssets.Changed += () => Dispatcher.UIThread.Post(() =>
         {
-            if (_brushTipRow.IsVisible || _pencilTipRow.IsVisible) Refresh();
+            if (_brushTipRow.IsVisible || _pencilTipRow.IsVisible || _brushTextureImageRow.IsVisible) Refresh();
         });
     }
 

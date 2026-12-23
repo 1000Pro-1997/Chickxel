@@ -559,7 +559,7 @@ UiStrings.Brush_Color,Renk,Color
 UiStrings.Brush_ColorAlong,Çizgi boyunca değişir,Changes along the stroke
 UiStrings.Brush_ColorGroup,Renk ve opaklık,Color and opacity
 UiStrings.Brush_ColorPeriod,Değişim uzunluğu,Change length
-UiStrings.Brush_ColorPeriodTip,Bir renkten diğerine geçmek için çizgi uzunluğu (px),Stroke length (px) to go from one color to the other
+UiStrings.Brush_ColorPeriodTip,"Bir renkten diğerine geçen çizgi uzunluğu (px), gökkuşağında tonların bir tur dönmesi","Stroke length (px) to go from one color to the other, or for the rainbow to go once around the hues"
 UiStrings.Brush_ColorPrimary,Birincil renk,Primary color
 UiStrings.Brush_ColorRandom,İkisinden rastgele,Random of the two
 UiStrings.Brush_ColorSecondary,İkincil renk,Secondary color
@@ -613,7 +613,7 @@ UiStrings.Brush_NamePrompt,Fırça adı:,Brush name:
 UiStrings.Brush_NewName,Fırça {number},Brush {number}
 UiStrings.Brush_NewTip,Yeni fırça,New brush
 UiStrings.Brush_Opacity,Opaklık,Opacity
-UiStrings.Brush_OpacityTip,Çizgi opaklığı (%); tek çizgide üst üste gelmek koyulaştırmaz,Stroke opacity (%); overlapping within one stroke doesn't build up
+UiStrings.Brush_OpacityTip,"Çizgi opaklığı (%); aynı çizgide üst üste gelmek koyulaştırmaz (Biriktir açıksa bu değere kadar birikir)","Stroke opacity (%); overlapping within one stroke doesn't build up (with Build up on, overlaps build up to this value)"
 UiStrings.Brush_PressureOpacity,Basınç → opaklık,Pressure → opacity
 UiStrings.Brush_PressureOpacityTip,Kalem basıncının opaklığı ne kadar etkilediği (%),How much pen pressure affects opacity (%)
 UiStrings.Brush_PressureSize,Basınç → boyut,Pressure → size
@@ -621,11 +621,8 @@ UiStrings.Brush_PressureSizeTip,Kalem basıncının boyutu ne kadar etkilediği 
 UiStrings.Brush_PreviewTip,"Çizgi önizlemesi (hafif, sert, sonra hafif basınçlı dalgalı çizgi)",Stroke preview (a wavy stroke going from light to firm to light pressure)
 UiStrings.Brush_Publish,Çevrimiçi yayınla,Publish Online
 UiStrings.Brush_PublishTip,Seçili fırçayı web sitesinin varlık mağazasında paylaşın (giriş gerekir). Değişiklikten sonra yeniden yayınlamak yeni sürüm oluşturur.,Share the chosen brush on the website's asset store (sign-in needed). Publishing again after changes makes a new version.
-UiStrings.Brush_ReadOnlyNote,Alınan fırçalar düzenlenemez. Düzenlemek için Fırçaları yönet… içinde fırçalarınıza kopyalayın.,Received brushes can't be edited. Copy one to your brushes in Manage brushes… to edit it.
+UiStrings.Brush_ReadOnlyNote,"Bu alınan bir fırça. Bir değeri değiştirince asıl olduğu gibi kalır, fırçalarında bir kopya (""ad kopya"") düzenlenir.","This is a received brush. Changing a value keeps the original and edits a copy among your brushes (""name copy"")."
 UiStrings.Brush_RenameTip,Fırçayı yeniden adlandır,Rename brush
-UiStrings.Brush_RestoreNothing,Tüm varsayılan fırçalar zaten var.,All default brushes are already there.
-UiStrings.Brush_RestoreTip,Varsayılan fırçaları geri yükle (silinen varsayılanları geri ekler),Restore default brushes (adds back deleted default brushes)
-UiStrings.Brush_Restored,{count} varsayılan fırça geri eklendi.,Added back {count} default brushes.
 UiStrings.Brush_SaveFailed,Fırçalar kaydedilemedi: {error},Couldn't save brushes: {error}
 UiStrings.Brush_Shape,Şekil,Shape
 UiStrings.Brush_SizeTip,"Uç boyutu (px); incelme, basınç, hız ve titreme buna göre ölçeklenir","Tip size in px; tapering, pressure, speed and jitter scale from this"
@@ -763,7 +760,7 @@ UiStrings.Brush_Texture,Doku,Texture
 UiStrings.Brush_TextureNoise,Rastgele noktalar (sprey),Random dots (spray)
 UiStrings.Brush_TextureNone,Yok (dolu),None (solid)
 UiStrings.Brush_TextureOrdered,Sabit desen (Bayer),Fixed pattern (Bayer)
-UiStrings.Brush_TextureTip,"Ucun yalnızca yoğunluk kadar kısmını boyar. Rastgele noktalar her damgada değişir; sabit desen tuval piksellerine bağlıdır, üst üste boyamak aynı pikselleri boyar.","Paints only part of the tip, set by density. Random dots change with every stamp; the fixed pattern is locked to canvas pixels, so overlapping paints the same pixels."
+UiStrings.Brush_TextureTip,"Ucun bir kısmını yoğunluğa göre boyar. Rastgele noktalar her damgada değişir; diğerleri (sabit desen, çizgiler, tarama, ızgara, yarım ton, kâğıt dokusu, resim deseni) tuval piksellerine sabittir. Çizgiler %25 yoğunlukta her 4 satırda bir, %50 de bir atlayarak. Resim deseni resmin açık ve opak yerlerini boyar.","Paints only part of the tip, set by density. Random dots change with every stamp; the others (fixed pattern, lines, hatch, grid, halftone, paper grain, image pattern) are locked to canvas pixels, so overlapping paints the same pixels. Lines at 25% density are every 4th row, at 50% every other row. An image pattern paints where the chosen picture is bright and opaque."
 UiStrings.Brush_TipGroup,Uç,Tip
 UiStrings.FileBrowser_AnimationBadge,Animasyon dosyası — Animasyon sekmesinde açılır,Animation file — opens in the Animation tab
 UiStrings.Anim_EditInDraw,Çizimde düzenle,Edit in Draw
@@ -5623,7 +5620,7 @@ UiStrings.Stabilizer_Tip,0 = kapalı. Yüksek değerler çizginin imleci daha ya
 UiStrings.StarPrompt_Body,"GitHub'da verilen bir yıldız, Chickxel'i daha fazla kişinin bulmasına yardım eder ve geliştirmenin sürmesini sağlar.",A star on GitHub helps more people find Chickxel and keeps development going.
 UiStrings.StarPrompt_Button,GitHub'da yıldız ver,Star on GitHub
 UiStrings.StarPrompt_Heading,Chickxel'i beğendiniz mi?,Enjoying Chickxel?
-UiStrings.StarPrompt_OpenedPage,GitHub deposu tarayıcınızda açıldı. Lütfen sağ üstteki Star düğmesine basın.,Opened the GitHub repository in your browser. Please press Star at the top right.
+UiStrings.StarPrompt_OpenedPage,GitHub deposu tarayıcıda açıldı. Aşağıdaki gibi sağ üstteki Star'a bas.,Opened the GitHub repository in your browser. Press Star at the top right as shown below.
 UiStrings.StarPrompt_ThankButton,Teşekkürler!,Thank you!
 UiStrings.StarPrompt_Thanks,GitHub'da yıldız verildi.,Starred on GitHub.
 UiStrings.StarPrompt_Title,Chickxel'e yıldız ver,Star Chickxel
@@ -7888,10 +7885,8 @@ UiStrings.ShapeMaker_MoveEarlierTip,Seçili şekli sette bir sıra öne taşır 
 UiStrings.ShapeMaker_MoveLater,Arkaya,Later
 UiStrings.ShapeMaker_MoveLaterTip,Seçili şekli sette bir sıra arkaya taşır (sırayla damgalarken kullanılan sıra).,Moves the selected shape one place later in the set (the order used when stamping in sequence).
 UiStrings.ShapeMaker_EditOnCanvas,Tuvalde düzenle,Edit on canvas
-UiStrings.ShapeMaker_EditOnCanvasTip,Seti yeni bir belge sekmesi olarak açar (şekil başına bir kare). Düzenledikten sonra sekmenin altındaki çubukta 'Sete kaydet'e basarak geri yazın. Alınan set önce setlerinize kopyalanır.,"Opens the set as a new document tab (one frame per shape). After editing, press 'Save to set' in the bar under the tab to write it back. A received set is copied to your sets first."
-UiStrings.ShapeMaker_CopyToMine,Setlerime kopyala,Copy to my sets
-UiStrings.ShapeMaker_CopyToMineTip,Alınan aslını korur ve setleriniz arasında düzenlenebilir bir kopya oluşturur.,Keeps the received original and makes an editable copy among your sets.
-UiStrings.ShapeMaker_ReadOnlyNote,Bu alınmış bir set (salt okunur). Düzenlemek için 'Setlerime kopyala'ya basın.,This is a received set (read-only). Press 'Copy to my sets' to edit it.
+UiStrings.ShapeMaker_EditOnCanvasTip,"Seti Çizim ekranında yeni bir belge sekmesinde açar (her şekil bir kare). Sol bölmede set listesi görünür, başka setleri de seçebilirsin. Düzenledikten sonra sekmenin altındaki çubukta ""Sete kaydet""e bas. Alınan set kaydederken setlerine kopya olarak eklenir.","Opens the set as a new document tab in the Draw workspace (one frame per shape). The left pane shows the set list so you can pick other sets to edit. After editing, press 'Save to set' in the bar under the tab to write it back. A received set is copied to your sets (as a copy) when you save."
+UiStrings.ShapeMaker_ReadOnlyNote,"Bu alınan bir set. Şekil ekleyince, silince ya da taşıyınca asıl olduğu gibi kalır, setlerinde bir kopya düzenlenir.","This is a received set. Adding, deleting or moving shapes keeps the original and edits a copy among your sets."
 UiStrings.ShapeMaker_ShapesInfo,"Bir kutuya tıklayarak o şekli seçin. Her şeklin opaklığı dama arka planı üzerinde görünür ve şekil kalemi onu aynı opaklıkla damgalar. Şekil eklemek, silmek veya taşımak hemen kaydedilir.","Click a tile to select that shape. Each shape's opacity shows over the checkerboard, and the shape pen stamps it with that same opacity. Adding, deleting, or moving shapes saves right away."
 UiStrings.ShapeMaker_NoSet,Henüz set yok — 'Yeni set' veya 'Tuvalden yeni set…' ile oluşturun.,No sets yet — create one with 'New set' or 'New set from canvas…'.
 UiStrings.ShapeMaker_EmptySet,Henüz şekil yok — 'Şekil ekle' ile ekleyin.,No shapes yet — add some with 'Add shape'.
@@ -7935,10 +7930,199 @@ UiStrings.BrushMaker_PadTitle,Deneme alanı,Test pad
 UiStrings.BrushMaker_PadInfo,"Seçili fırçayı denemek için sürükle (resme bir şey eklenmez). Sol tuş = ana renk, sağ tuş = ana ve ikincil renk yer değiştirir. Kalemle baskı kullanılır, hızlı çizgiler hızı da fırçaya verir.","Drag to try the selected brush (nothing is added to your picture). Left button = primary color, right button = primary and secondary swapped. With a pen, pressure is used, and fast strokes pass speed to the brush."
 UiStrings.BrushMaker_SettingsTitle,Fırça ayarları,Brush settings
 UiStrings.BrushMaker_ShareTitle,"Ad, dosya ve yükleme","Name, file and upload"
-UiStrings.BrushMaker_ReadOnlyNote,Alınan fırçalar düzenlenemez. Düzenlemek için fırçalarına kopyala.,Received brushes can't be edited. Copy it to your brushes to edit it.
-UiStrings.BrushMaker_CopyToMine,Fırçalarıma kopyala,Copy to my brushes
-UiStrings.BrushMaker_CopyToMineTip,Alınan fırçayı düzenlenebilir fırçalarına kopyalar (asıl olduğu gibi kalır).,Copies the received brush into your editable brushes (the original stays as is).
+UiStrings.BrushMaker_ReadOnlyNote,"Bu alınan bir fırça. Bir değeri değiştirince asıl olduğu gibi kalır, fırçalarında bir kopya (""ad kopya"") düzenlenir; yeniden adlandırma, dışa aktarma ve yükleme kopyada yapılır.","This is a received brush. Changing a value keeps the original and edits a copy among your brushes (""name copy""); rename, export and upload work on the copy."
 UiStrings.BrushMaker_Rename,Yeniden adlandır…,Rename…
 UiStrings.BrushMaker_Export,Dışa aktar…,Export…
 UiStrings.BrushMaker_Exported,{path} konumuna aktarıldı.,Exported to {path}.
 UiStrings.BrushMaker_Made,'{name}' fırçası yapıldı. Düzenlemeler kendiliğinden kaydedilir.,Made the brush '{name}'. Edits are saved automatically.
+UiStrings.StarPrompt_GuideTitle,GitHub'da kendin yıldız ver,Star it on GitHub yourself
+UiStrings.StarPrompt_GuideStep1,"① GitHub'a giriş yap (sağ üstte Sign in). Hesabın yoksa Sign up'tan e-postayla ücretsiz kaydol. Aşağıdaki ""Giriş yap"" ve ""Ücretsiz kaydol"" bitince seni Chickxel deposuna geri getirir.","① Sign in to GitHub (Sign in at the top right). No account? Sign up for free with an email. ""Sign in"" and ""Sign up free"" below bring you back to the Chickxel repository when you're done."
+UiStrings.StarPrompt_GuideStep2,"② Depo adının sağındaki Star'a bas. Yıldız sarı olup yazı Starred'a dönünce tamam (tekrar basınca geri alınır, bir kez yeter).","② Press Star to the right of the repository name. When the star turns yellow and the label reads Starred, you're done (pressing again removes it, so once is enough)."
+UiStrings.StarPrompt_GuideCli,"GitHub CLI'yi (gh) kurup terminalde ""gh auth login"" ile giriş yaparsan, bir dahaki sefere bu düğme tarayıcısız hemen yıldız verir.","Install GitHub CLI (gh) and sign in with ""gh auth login"" in a terminal, and next time this button stars it right away without a browser."
+UiStrings.StarPrompt_OpenRepo,Depoyu aç,Open repository
+UiStrings.StarPrompt_SignIn,Giriş yap,Sign in
+UiStrings.StarPrompt_SignUp,Ücretsiz kaydol,Sign up free
+UiStrings.StarPrompt_CopyLink,Bağlantıyı kopyala,Copy link
+UiStrings.StarPrompt_Copied,Depo bağlantısı kopyalandı. Tarayıcının adres çubuğuna yapıştır.,Copied the repository link. Paste it into your browser's address bar.
+UiStrings.Brush_Angle,Açı,Angle
+UiStrings.Brush_AngleTip,"Damgayı saat yönünde bu kadar derece döndürür. Yuvarlak damgada fark, Yuvarlaklık ile yassılaştırınca görünür (fırça ucu, kalem ucu).","Turns the tip clockwise by this many degrees. On a round tip you see it once Roundness makes it flat (brush tip, pen nib)."
+UiStrings.Brush_FollowStroke,Çizgi yönünü izle,Follow stroke direction
+UiStrings.Brush_FollowStrokeTip,"Açıkken damga çizdiğin yöne göre döner (Açı onu ayrıca döndürür). Yassı damgayla kalınlık yöne göre değişir, kurdele ya da hat sanatı gibi.","When on, the tip turns with the direction you draw (Angle turns it further). With a flat tip the line gets thicker or thinner by direction, like a ribbon or calligraphy."
+UiStrings.Brush_Roundness,Yuvarlaklık,Roundness
+UiStrings.Brush_RoundnessTip,"Damganın dikeyde ne kadar yuvarlak kalacağı (%; 100 = olduğu gibi, düşük = daha yassı). Açıyla birlikte hat kalemi olur.","How round the tip stays vertically (%; 100 = as is, lower = flatter). With Angle it becomes a calligraphy pen."
+UiStrings.Brush_Count,Adet,Count
+UiStrings.Brush_CountTip,"Her noktaya basılan damga sayısı (1–16). Konum titreşimiyle çimen, yıldız ya da kar gibi saçılır.","Stamps placed at each spot (1–16). With position jitter it scatters, like grass, stars or snow."
+UiStrings.Brush_JitterAngle,Açı,Angle
+UiStrings.Brush_JitterAngleTip,Her damgayı rastgele bu kadar dereceye kadar döndürür (yassı ya da özel şekillerde görünür),Turns each stamp by up to this many degrees at random (visible on flat or custom tips)
+UiStrings.Brush_JitterOpacity,Opaklık,Opacity
+UiStrings.Brush_JitterOpacityTip,Her damganın opaklığını rastgele bu kadar (%) düşürür,Lowers each stamp's opacity by up to this much (%) at random
+UiStrings.Brush_FlipJitter,Rastgele yatay çevir,Flip left/right at random
+UiStrings.Brush_FlipJitterTip,"Damgaların yaklaşık yarısını yatay çevirir (özel şekillerde ve döndürülmüş yassı damgalarda görünür; yaprak, tüy gibi tek yana yatık şekilleri karıştırır)",Mirrors about half the stamps left to right (visible on custom tips and turned flat tips — mixes one-sided shapes like leaves or fur)
+UiStrings.Brush_DefaultFlat,Yassı kalem,Flat pen
+UiStrings.Brush_DemoOn,açık,on
+UiStrings.Brush_DemoOff,kapalı,off
+UiStrings.Brush_DemoAlso,"Fark görünsün diye {values} ile çizildi. Dalgalı çizgide baskı hafif → güçlü → hafif değişir, en hızlı yer ortasıdır.","Drawn with {values} so the difference shows. The wavy stroke goes light, hard, light in pen pressure and is fastest in the middle."
+UiStrings.Brush_ReceivedCopied,Alınan fırça değişiklikle '{name}' olarak fırçalarına kopyalandı (asıl olduğu gibi kaldı). Artık bu kopyayı düzenliyorsun.,Edited the received brush as '{name}' among your brushes (the original stays as is). You are now editing this copy.
+UiStrings.ShapeSide_Title,Şekil kalemi setleri,Shape pen sets
+UiStrings.ShapeSide_Hint,"Bir sete tıklayınca tuvalde düzenlenir (her şekil bir kare). Bitince sekmenin altındaki çubukta ""Sete kaydet""e bas. Alınan setler kaydederken setlerine kopya olarak eklenir.","Click a set to edit it on the canvas (one frame per shape). When done, press 'Save to set' in the bar under the tab. Received sets are copied to your sets (as a copy) when you save."
+UiStrings.ShapeSide_NewSet,Yeni set,New set
+UiStrings.ShapeSide_OpenMaker,Atölyede aç,Open in Maker
+UiStrings.ShapeSide_OpenMakerTip,"Atölye sekmesinin Şekil kalemi sayfasını açar (setin şekilleri, dağıtılmış önizleme ve yükleme).","Opens the Shape pen page of the Maker tab (the set's shape tiles, scattered preview and upload)."
+UiStrings.TipMaker_StrengthGaugeTip,"Tıklayınca veya sürükleyince o noktadaki opaklığa ayarlanır. Tekerlek %5 değiştirir (Shift: %1); çizim alanında 1–9 ve 0 tuşları %10–90 ve %100 yapar.","Click or drag to set the opacity at that point. The wheel changes it by 5% (Shift: 1%); in the drawing area, number keys 1–9 and 0 set 10–90% and 100%."
+UiStrings.Brush_TextureHLines,Yatay çizgiler,Horizontal lines
+UiStrings.Brush_TextureVLines,Dikey çizgiler,Vertical lines
+UiStrings.Brush_TextureDiagonal,Çapraz tarama,Diagonal hatch
+UiStrings.Brush_TextureGrid,Izgara,Grid
+UiStrings.Brush_TextureHalftone,Yarım ton noktaları,Halftone dots
+UiStrings.Brush_TextureGrain,Kâğıt dokusu (sabit noktalar),Paper grain (fixed dots)
+UiStrings.Brush_ColorRandomBlend,İkisinin rastgele karışımı,Random mix of both
+UiStrings.Brush_ColorRainbow,Çizgi boyunca gökkuşağı,Rainbow along stroke
+UiStrings.Brush_ColorAlongOnce,Çizgi boyunca bir kez değişir,Changes once along stroke
+UiStrings.Brush_ColorCurve,Değişim biçimi,Change shape
+UiStrings.Brush_ColorCurveTip,"İki rengin çizgi boyunca değişimi: düzgün gidip gelme, yumuşak (uçlarda yavaş), tek yönde tekrar (birincil renkten yeniden başlar) veya basamaklı (karışmayan şeritler — çizgili)","How the two colors change along the stroke: back and forth evenly, smoothly (slow at both ends), repeating one way (restarts at the primary color), or in steps (unmixed bands of the two colors — stripes)"
+UiStrings.Brush_CurvePingPong,Gidip gelme,Back and forth
+UiStrings.Brush_CurveSmooth,Yumuşak dalga,Smooth wave
+UiStrings.Brush_CurveRepeat,Tek yönde tekrar,Repeat one way
+UiStrings.Brush_CurveStep,Basamak (çizgili),Steps (stripes)
+UiStrings.Brush_SecondaryOpacity,İkincil taraf opaklığı,Secondary-side opacity
+UiStrings.Brush_SecondaryOpacityTip,"İkincil rengin kullanıldığı yerin opaklığı (%, opaklıkla çarpılır). Renklerin karıştığı yerlerde ikincil renge yaklaştıkça bu değere kadar soluklaşır. 100 ikisini aynı tutar.","Opacity where the secondary color is used (%, multiplied by Opacity). Where the colors blend (along the stroke, random mix), stamps fade toward this value the closer they are to the secondary color. 100 keeps both colors the same."
+UiStrings.Brush_SoftEdge,Yumuşak kenar biçimi,Soft edge shape
+UiStrings.Brush_SoftEdgeTip,"Yumuşak kenarın soluşu: düzgün, yumuşak (uçlarda yavaş), yalnız kenarda (dolu merkez) veya noktalarla (yarı saydamlık yerine seyrelen sabit noktalar — piksel sanatı)","How the soft edge fades: evenly, smoothly (slow at both ends), only at the edge (solid center), or as dots (sparser fixed dots instead of semi-transparency — pixel art)"
+UiStrings.Brush_SoftLinear,Düzgün,Even
+UiStrings.Brush_SoftSmooth,Yumuşak,Smooth
+UiStrings.Brush_SoftEdgeOnly,Yalnız kenar,Edge only
+UiStrings.Brush_SoftDither,Noktalar (dither),Dots (dither)
+UiStrings.BrushMakerAi_Title,Fırça YZ,Brush AI
+UiStrings.BrushMakerAi_ButtonTip,"Sağdaki YZ panelini açar veya kapatır. İstediğiniz fırçayı anlatın; YZ seçili fırçanın ayarlarını belirler ve örnek çizgilere bakarak iyileştirir (YZ sohbetiyle aynı Claude Code veya Codex girişi).",Opens or closes the AI panel on the right. Describe the brush you want and the AI sets the selected brush's settings and refines them while looking at sample strokes (same Claude Code or Codex login as the AI chat).
+UiStrings.BrushMakerAi_Intro,"İstediğiniz fırçayı yazın (örneğin: saçılan yapraklar, pürüzlü tebeşir, uçları ince bir mürekkep kalemi). YZ seçili fırçanın ayarlarını (boyut, aralık, doku, titreşim, renk seçimi ve daha fazlası) belirler ve örnek çizgilere bakarak iyileştirir. Değişiklikler fırçalarınıza hemen kaydedilir; alınan fırça önce kopyalanır. Yeniden adlandırma, dışa aktarma ve yayımlama düğmelerle yapılır.","Describe the brush you want (for example: scattered leaves, rough chalk, an ink pen with thin ends). The AI sets the selected brush's settings (size, spacing, texture, jitter, color picking and more) and refines them while looking at sample strokes. Changes are saved to your brushes right away; a received brush is copied first. Renaming, exporting and publishing are done with the buttons."
+UiStrings.BrushMakerAi_Watermark,"Örneğin: yaprak saçan bir fırça (göndermek için Enter, yeni satır için Shift+Enter)","For example: a brush that scatters leaves (Enter to send, Shift+Enter for a new line)"
+UiStrings.BrushMakerAi_AttachBrushTip,Seçili fırçayla çizilmiş örnek çizgileri ekler.,Attach sample strokes drawn with the selected brush.
+UiStrings.BrushMakerAi_NoBrush,Eklenecek fırça yok.,There is no brush to attach.
+UiStrings.Ai_BrushMaker_Closed,Fırça sayfası açık değil. Kullanıcıdan Oluşturucu sekmesini açmasını isteyin.,The Brush page isn't open. Ask the user to open the Maker tab.
+UiStrings.Ai_BrushMaker_BadFields,Geçersiz fırça ayarları (bilinmeyen anahtar veya aralık dışı): {fields}. Hiçbir şey değiştirilmedi.,Invalid brush settings (unknown key or out of range): {fields}. Nothing was changed.
+UiStrings.Ai_BrushMaker_Set,"""{name}"" fırçasının ayarları değiştirildi (kullanıcının fırçalarına kaydedildi).","Changed the settings of the brush ""{name}"" (saved to the user's brushes)."
+UiStrings.Ai_BrushMaker_Picture,"Resim: bu fırçayla çizilmiş örnek çizgiler (koyu arka plan, birincil renk mavi, ikincil renk turuncu). {zoom}","Picture: sample strokes drawn with this brush (dark background, blue primary and orange secondary color). {zoom}"
+UiStrings.Ai_Scope_BrushMakerOnly,{tool}: Fırça YZ'de kullanılamaz. Yalnızca açık çizime bakabilir ve seçili fırçanın ayarlarını değiştirebilir.,{tool}: not available in the Brush AI. It can only look at the open drawing and change the selected brush's settings.
+UiStrings.Ai_Scope_BrushMakerTool,{tool}: yalnızca Oluşturucu sekmesinin Fırça YZ panelinde kullanılabilir.,{tool}: only available in the Brush AI panel of the Maker tab.
+UiStrings.Brush_EngineGroup,Motor,Engine
+UiStrings.Brush_EngineInfo,"Fırçanın bir çizgiyi nasıl çizdiği. Damga, her aralık adımında damgayı basar (varsayılan). Kıl fırça, damga genişliğine yayılmış çok sayıda kıl çizer; her kılın kendi gücü ve kuruma uzunluğu vardır. Şerit, damga açısı boyunca sık dizilmiş noktaları düz bir banda birleştirir (kaligrafi). Eskiz, mevcut noktadan yakındaki önceki noktalara ince çizgiler çeker, kurşun kalem eskizi gibi. Parçacıklar her damgadan çizgi yönünde uçar ve iz bırakır (kıvılcım, toz). Aşağıda yalnızca seçili motorun kullandığı ayarlar görünür.","How the brush draws a stroke. Stamp places the stamp at every spacing step (default). Bristle draws many hairs spread across the stamp width, each with its own strength and dry-out length. Ribbon joins densely packed points along the stamp angle into a flat band (calligraphy). Sketch draws thin lines from the current spot to nearby earlier spots, like a pencil sketch. Particles fly from each stamp along the stroke and leave trails (sparks, dust). Only the settings the chosen engine uses are shown below."
+UiStrings.Brush_Engine,Motor,Engine
+UiStrings.Brush_EngineTip,"Çizgilerin çizilme biçimi: damga, kıl fırça, şerit, eskiz veya parçacık","How strokes are drawn: stamp, bristle, ribbon, sketch or particles"
+UiStrings.Brush_EngineStamp,Damga,Stamp
+UiStrings.Brush_EngineBristle,Kıl fırça,Bristle brush
+UiStrings.Brush_EngineRibbon,Şerit (kaligrafi),Ribbon (calligraphy)
+UiStrings.Brush_EngineSketch,Eskiz,Sketch
+UiStrings.Brush_EngineParticle,"Parçacık (kıvılcım, toz)","Particles (sparks, dust)"
+UiStrings.Brush_Hairs,Kıl sayısı,Hairs
+UiStrings.Brush_RibbonDensity,Şerit yoğunluğu,Ribbon density
+UiStrings.Brush_Particles,Parçacık sayısı,Particles
+UiStrings.Brush_HairsTip,Kıl fırça: kıl sayısı. Şerit: bandın yoğunluğu. Parçacık: damga başına parçacık (2–48),Bristle: number of hairs. Ribbon: how densely the band is filled. Particles: particles per stamp (2–48)
+UiStrings.Brush_InkLength,Kuruma uzunluğu,Dry-out length
+UiStrings.Brush_InkLengthTip,"Kılların boyasının bittiği çizgi uzunluğu (px, 0 = hiç). Her kıl bu uzunluğun yarısı ile tamamı arasında bir yerde kurur.","Stroke length after which bristle hairs run out of paint (px, 0 = never). Each hair dries somewhere between half and all of this length."
+UiStrings.Brush_SketchReach,Çizgi erimi,Line reach
+UiStrings.Brush_ParticleReach,Uçuş mesafesi,Flight distance
+UiStrings.Brush_ReachTip,Eskiz: çizgilerin önceki noktalara ne kadar geriden bağlandığı. Parçacık: ne kadar uçtukları (px),Sketch: how far back lines connect to earlier spots. Particles: how far particles fly (px)
+UiStrings.Brush_SketchDensity,Çizgi yoğunluğu,Line density
+UiStrings.Brush_SketchDensityTip,Yakındaki önceki noktalardan çizgi alanların oranı (%) — yüksek değer daha çok çizgi ve daha koyu,Share of nearby earlier spots that get a sketch line (%) — higher draws more lines and looks darker
+UiStrings.Brush_ExtraTips,Ek şekiller,Extra shapes
+UiStrings.Brush_ExtraTipsTip,"Özel şekilden sonra sırayla basılan şekiller (en fazla 8). Seçmek için bir kutuya tıklayın; kaldır düğmesi seçili şekli kaldırır.","Shapes stamped in turn after the custom shape (up to 8). Click a tile to select it; the remove button removes the selected shape."
+UiStrings.Brush_ExtraTipAdd,Şekil ekle,Add shape
+UiStrings.Brush_ExtraTipAddTip,Ek şekil olarak indirilmiş ya da kendi yaptığınız bir şekli seçin (en fazla 8),Pick a downloaded or self-made shape to add as an extra shape (up to 8)
+UiStrings.Brush_ExtraTipRemove,Şekli kaldır,Remove shape
+UiStrings.Brush_ExtraTipRemoveTip,Seçili ek şekli kaldırır,Removes the selected extra shape
+UiStrings.Brush_TipOrder,Şekil sırası,Shape order
+UiStrings.Brush_TipOrderTip,Birden çok şekil varken her damganın kullandığı: sırayla veya damga başına rastgele,"Which shape each stamp uses when there are several: in turn, or random per stamp"
+UiStrings.Brush_TipOrderSequence,Sırayla,In order
+UiStrings.Brush_TipOrderRandom,Rastgele,Random
+UiStrings.Brush_TextureImage,Resim deseni,Image pattern
+UiStrings.Brush_TextureImagePick,Desen resmi,Pattern image
+UiStrings.Brush_TextureScale,Desen ölçeği,Pattern scale
+UiStrings.Brush_TextureScaleTip,Deseni bu kat büyütür (1–8),Enlarges the pattern by this factor (1–8)
+UiStrings.Brush_TextureAngle,Desen açısı,Pattern angle
+UiStrings.Brush_TextureAngleTip,Deseni bu kadar derece döndürür — döndürülmüş yatay çizgiler tarama olur,Rotates the pattern by this many degrees — rotated horizontal lines make hatching
+UiStrings.Brush_TextureInvert,Deseni ters çevir,Invert pattern
+UiStrings.Brush_TextureInvertTip,Boyanan ve atlanan pikselleri yer değiştirir,Swaps painted and skipped pixels
+UiStrings.Brush_DualGroup,Çift fırça,Dual brush
+UiStrings.Brush_DualInfo,"Ana damgayı daha küçük ikinci damgalarla oyarak pürüzlü kenar, kesik boya ve kuru fırça görünümü verir. 'Yalnızca çakıştıkları yer' sadece ikinci damgaların değdiği yeri bırakır; 'İkinci damgaları çıkar' o yerleri boşaltır. Her damga için belirtilen sayıda ikinci damga saçılma mesafesi içinde rastgele konur.","Carves the main stamp with smaller second stamps for rough edges, broken paint and dry-brush looks. 'Only where they overlap' keeps only what the second stamps touch; 'Cut out second stamps' clears those spots. For every stamp, the given count of second stamps is placed randomly within the scatter distance."
+UiStrings.Brush_DualMode,Mod,Mode
+UiStrings.Brush_DualModeTip,İkinci damganın ana damgayı nasıl oyduğu (Kapalı = çift fırça yok),How the second stamp carves the main stamp (Off = no dual brush)
+UiStrings.Brush_DualOff,Kapalı,Off
+UiStrings.Brush_DualIntersect,Yalnızca çakıştıkları yer,Only where they overlap
+UiStrings.Brush_DualSubtract,İkinci damgaları çıkar,Cut out second stamps
+UiStrings.Brush_DualShapeTip,İkinci damganın şekli,Shape of the second stamp
+UiStrings.Brush_DualSize,Boyut,Size
+UiStrings.Brush_DualSizeTip,"İkinci damganın genişliği (px, 1–32)","Width of the second stamp (px, 1–32)"
+UiStrings.Brush_Scatter,Saçılma,Scatter
+UiStrings.Brush_DualScatterTip,İkinci damgaları damga merkezinden en fazla bu kadar (px) rastgele kaydırır,Moves second stamps randomly up to this far (px) from the stamp center
+UiStrings.Brush_DualCountTip,Damga başına ikinci damga (1–8),Second stamps per stamp (1–8)
+UiStrings.Brush_Blend,Karışım modu,Blend mode
+UiStrings.Brush_BlendTip,"Boyanın alttaki piksellerle nasıl birleştiği: çarp (gölge), ekran (ışık), bindirme, ekle (parıltı), yalnızca koyulaştır, yalnızca açıklaştır, arkaya (yalnızca saydam yerleri doldurur), yeniden renklendir (boyalı piksellerin opaklığını korur)","How the paint combines with the pixels below: multiply (shadows), screen (light), overlay, add (glow), darken only, lighten only, behind (fills only transparent pixels), recolor (keeps the opacity of painted pixels)"
+UiStrings.Brush_BlendNormal,Normal,Normal
+UiStrings.Brush_BlendMultiply,Çarp,Multiply
+UiStrings.Brush_BlendScreen,Ekran,Screen
+UiStrings.Brush_BlendOverlay,Bindirme,Overlay
+UiStrings.Brush_BlendAdd,Ekle (parıltı),Add (glow)
+UiStrings.Brush_BlendDarken,Yalnızca koyulaştır,Darken only
+UiStrings.Brush_BlendLighten,Yalnızca açıklaştır,Lighten only
+UiStrings.Brush_BlendBehind,Arkaya,Behind
+UiStrings.Brush_BlendRecolor,Yeniden renklendir,Recolor
+UiStrings.Brush_Mix,Boya karıştırma,Paint mixing
+UiStrings.Brush_MixTip,"Boyarken tuvalin rengini alır (%, 0 = kapalı). Yüksek değer alttaki rengi daha çok karıştırır ve daha uzağa sürükler.","Picks up canvas color while painting (%, 0 = off). Higher values mix in more of the color below and drag it further."
+UiStrings.Brush_BuildUpGroup,Biriktirme,Build-up
+UiStrings.Brush_BuildUpInfo,"Normalde bir çizgi kendi üzerine bindiği yerde koyulaşmaz (her piksel yalnızca en güçlü damgasını tutar — opaklık çizginin gücüdür). 'Üst üste binince koyulaş' açıkken her damga opaklığa ulaşana dek akış kadar ekler (suluboya, marker). Hava fırçası kalem hareketsizken de püskürtmeye devam eder; biriktirmeyle birlikte ne kadar uzun tutarsanız o kadar koyulaşır.","Normally a stroke never gets darker where it overlaps itself (each pixel keeps only its strongest stamp — Opacity is the stroke's strength). With 'Build up when overlapping', every stamp adds Flow until Opacity is reached (watercolor, markers). Airbrush keeps spraying while the pen is held still; together with build-up, holding longer makes it darker."
+UiStrings.Brush_BuildUp,Üst üste binince koyulaş,Build up when overlapping
+UiStrings.Brush_BuildUpTip,Açıkken çizginin üst üste binen yerleri opaklığa ulaşana dek akış kadar birikir. Kapalıyken üst üste binmek koyulaştırmaz.,"When on, overlapping parts of a stroke add up by Flow until Opacity is reached. When off, overlapping never gets darker."
+UiStrings.Brush_Flow,Akış,Flow
+UiStrings.Brush_FlowTip,Biriktirmede her damganın eklediği miktar (%) — düşük değer daha yavaş birikir,How much each stamp adds with build-up (%) — lower builds up more slowly
+UiStrings.Brush_Airbrush,Hava fırçası (dururken de püskürtür),Airbrush (sprays while still)
+UiStrings.Brush_AirbrushTip,Açıkken kalem basılı ve hareketsizken yerinde püskürtmeye devam eder,"When on, keeps spraying at the spot while the pen is held down without moving"
+UiStrings.Brush_AirbrushRate,Püskürtme hızı,Spray rate
+UiStrings.Brush_AirbrushRateTip,Dururken saniyedeki püskürtme sayısı (1–60),Sprays per second while holding still (1–60)
+UiStrings.Brush_PerSecond,/sn,/s
+UiStrings.Brush_DemoHold,çizginin ortasında 1 saniye duraklama,a 1-second pause mid-stroke
+UiStrings.Brush_LinkGroup,Girdi bağlantıları,Input links
+UiStrings.Brush_LinkInfo,"Bir girdiyi bir fırça değerine bağlar (Krita sensörleri gibi). Girdiler: basınç, hız, mesafe (her Uzunlukta baştan tekrarlar), solma (çizgi başından Uzunluk boyunca 0'dan 1'e), çizgi yönü, rastgele (damga başına), kalem eğimi (dik → yatık), eğim yönü (kalemin eğildiği yön), kalem dönüşü (dönüşü bildiren kalemler). Değerler: boyut, opaklık, akış ve yuvarlaklık % ile çarpılır (100 = değişmez), açı ve ton derece ekler, saçılma px'tir, doygunluk ve parlaklık yüzde puan ekler, 'ikincil renge doğru' ikincil rengi % olarak karıştırır. Girdi (0–1) eğriden geçip Min ile Maks arasında bir değer seçer: eğrinin solu = girdi 0, sağı = 1, altı = Min, üstü = Maks. En fazla 8 bağlantı.","Links one input to one brush value (like Krita sensors). Inputs: pressure, speed, distance (repeats every Length), fade (0 to 1 over Length from the stroke start), stroke direction, random (per stamp), pen tilt (upright → flat), tilt direction (where the pen leans), pen twist (pens that report rotation). Values: size, opacity, flow and roundness multiply in % (100 = unchanged), angle and hue add degrees, scatter is in px, saturation and brightness add percentage points, 'toward secondary color' mixes in % of the secondary color. The input (0–1) goes through the curve to pick a value between Min and Max: left of the curve = input 0, right = input 1, bottom = Min, top = Max. Up to 8 links."
+UiStrings.Brush_LinkDemo,Örnek bağlantı,Sample link
+UiStrings.Brush_LinkEmpty,Henüz bağlantı yok. Bir girdiyi bir değere bağlamak için ekle düğmesini kullanın.,No links yet. Use the add button to link an input to a value.
+UiStrings.Brush_LinkAdd,Bağlantı ekle,Add link
+UiStrings.Brush_LinkAddTip,"Basınç → boyut bağlantısı ekler (girdi ve değer değiştirilebilir, en fazla 8)","Adds a pressure → size link (input and value can be changed, up to 8)"
+UiStrings.Brush_LinkRemove,Bağlantıyı kaldır,Remove link
+UiStrings.Brush_LinkRemoveTip,Bu bağlantıyı kaldırır,Removes this link
+UiStrings.Brush_LinkInput,Girdi,Input
+UiStrings.Brush_LinkInputTip,"Değeri süren: basınç, hız, mesafe, solma, yön, rastgele, eğim, eğim yönü, dönüş","What drives the value: pressure, speed, distance, fade, direction, random, tilt, tilt direction, twist"
+UiStrings.Brush_LinkTarget,Değer,Value
+UiStrings.Brush_LinkTargetTip,Girdinin sürdüğü fırça değeri (değiştirince Min ve Maks uygun değerlere döner),The brush value the input drives (changing it resets Min and Max to suitable values)
+UiStrings.Brush_LinkMin,Min,Min
+UiStrings.Brush_LinkMinTip,Eğrinin en altındaki değer,Value at the bottom of the curve
+UiStrings.Brush_LinkMax,Maks,Max
+UiStrings.Brush_LinkMaxTip,Eğrinin en üstündeki değer,Value at the top of the curve
+UiStrings.Brush_LinkLength,Uzunluk,Length
+UiStrings.Brush_LinkLengthTip,"Mesafe her bu kadar px'te 0'dan 1'e tekrarlar; solma çizgi başından bu kadar px sonra 1 olur","Distance repeats 0 to 1 every this many px; fade reaches 1 after this many px from the stroke start"
+UiStrings.Brush_LinkCurveTip,"Girdiye (sol 0 → sağ 1) göre değer (alt Min → üst Maks). Noktaları sürükleyerek taşıyın, boş bir yere çift tıklayarak ekleyin, bir noktaya sağ tıklayarak kaldırın (uç noktalar kalır).","Value (bottom Min → top Max) for the input (left 0 → right 1). Drag points to move them, double-click an empty spot to add one, right-click a point to remove it (the end points stay)."
+UiStrings.Brush_LinkCurvePresets,Eğri hazır ayarları,Curve presets
+UiStrings.Brush_LinkCurvePresetsTip,Eğriyi hazır bir şekille değiştirir,Replaces the curve with a preset shape
+UiStrings.Brush_LinkCurveLinear,Doğrusal,Linear
+UiStrings.Brush_LinkCurveEaseIn,Yavaş başlangıç,Slow start
+UiStrings.Brush_LinkCurveEaseOut,Yavaş bitiş,Slow end
+UiStrings.Brush_LinkCurveS,S eğrisi,S-curve
+UiStrings.Brush_LinkCurveReverse,Ters,Reversed
+UiStrings.Brush_LinkCurveHill,Tepe,Hill
+UiStrings.Brush_LinkCurveSteps,Basamaklar,Steps
+UiStrings.Brush_InputPressure,Basınç,Pressure
+UiStrings.Brush_InputSpeed,Hız,Speed
+UiStrings.Brush_InputDistance,Mesafe (tekrarlı),Distance (repeating)
+UiStrings.Brush_InputFade,Solma,Fade
+UiStrings.Brush_InputDirection,Çizgi yönü,Stroke direction
+UiStrings.Brush_InputRandom,Rastgele,Random
+UiStrings.Brush_InputTilt,Kalem eğimi,Pen tilt
+UiStrings.Brush_InputTiltDirection,Eğim yönü,Tilt direction
+UiStrings.Brush_InputTwist,Kalem dönüşü,Pen twist
+UiStrings.Brush_TargetColorMix,İkincil renge doğru,Toward secondary color
+UiStrings.Brush_LinkCurveOpenTip,Eğriyi büyük açıp noktalarını sürüklemek için tıklayın.,Click to open the curve large and drag its points.
+UiStrings.Brush_RestoreTip,"Varsayılan fırçaları geri yükle (silinenleri yeniden kurar, eski sürümleri uygulamadakine günceller)",Restore default brushes (reinstalls deleted default brushes and updates old versions to the app's)
+UiStrings.Brush_DeleteOfficialNote,"Bu, uygulamanın varsayılan olarak kurduğu bir fırçadır. Silinirse yeniden kurulmaz; varlık yöneticisindeki ""Varsayılan fırçaları geri yükle"" ile geri getirebilirsiniz.","This is a default brush the app installs. Once deleted it is not installed again; bring it back with ""Restore default brushes"" in the Asset Manager."
+UiStrings.AssetMenu_UpdateTitle,Güncelle,Update
+UiStrings.AssetMenu_UpdateTo,En son sürüme güncelle ({version}),Update to the latest version ({version})
+UiStrings.AssetMenu_UpToDate,Güncel ({version}),Up to date ({version})
+UiStrings.AssetMenu_Updating,'{name}' için en son sürüm indiriliyor…,Downloading the latest '{name}'…
+UiStrings.AssetMenu_Updated,"'{name}', {version} sürümüne güncellendi.",Updated '{name}' to {version}.

@@ -559,7 +559,7 @@ UiStrings.Brush_Color,สี,Color
 UiStrings.Brush_ColorAlong,เปลี่ยนตามเส้น,Changes along the stroke
 UiStrings.Brush_ColorGroup,สีและความทึบ,Color and opacity
 UiStrings.Brush_ColorPeriod,ระยะเปลี่ยนสี,Change length
-UiStrings.Brush_ColorPeriodTip,ความยาวเส้น (px) ที่เปลี่ยนจากสีหนึ่งไปอีกสี,Stroke length (px) to go from one color to the other
+UiStrings.Brush_ColorPeriodTip,ความยาวเส้น (px) จากสีหนึ่งไปอีกสี หรือหนึ่งรอบเฉดสีสำหรับสีรุ้ง,"Stroke length (px) to go from one color to the other, or for the rainbow to go once around the hues"
 UiStrings.Brush_ColorPrimary,สีหลัก,Primary color
 UiStrings.Brush_ColorRandom,สุ่มจากสองสี,Random of the two
 UiStrings.Brush_ColorSecondary,สีรอง,Secondary color
@@ -613,7 +613,7 @@ UiStrings.Brush_NamePrompt,ชื่อแปรง:,Brush name:
 UiStrings.Brush_NewName,แปรง {number},Brush {number}
 UiStrings.Brush_NewTip,แปรงใหม่,New brush
 UiStrings.Brush_Opacity,ความทึบ,Opacity
-UiStrings.Brush_OpacityTip,ความทึบของเส้น (%) ทับกันในเส้นเดียวจะไม่เข้มขึ้น,Stroke opacity (%); overlapping within one stroke doesn't build up
+UiStrings.Brush_OpacityTip,ความทึบของเส้น (%) ทับกันในเส้นเดียวไม่เข้มขึ้น (เปิดการสะสมจะสะสมถึงค่านี้),"Stroke opacity (%); overlapping within one stroke doesn't build up (with Build up on, overlaps build up to this value)"
 UiStrings.Brush_PressureOpacity,แรงกด → ความทึบ,Pressure → opacity
 UiStrings.Brush_PressureOpacityTip,แรงกดปากกามีผลต่อความทึบเท่าใด (%),How much pen pressure affects opacity (%)
 UiStrings.Brush_PressureSize,แรงกด → ขนาด,Pressure → size
@@ -621,11 +621,8 @@ UiStrings.Brush_PressureSizeTip,"แรงกดปากกามีผลต�
 UiStrings.Brush_PreviewTip,ตัวอย่างเส้น (เส้นคลื่นที่แรงกดจากเบาไปหนักแล้วเบา),Stroke preview (a wavy stroke going from light to firm to light pressure)
 UiStrings.Brush_Publish,เผยแพร่ออนไลน์,Publish Online
 UiStrings.Brush_PublishTip,แบ่งปันแปรงที่เลือกในร้านค้าแอสเซ็ตของเว็บไซต์ (ต้องเข้าสู่ระบบ) เผยแพร่อีกครั้งหลังแก้ไขจะเป็นเวอร์ชันใหม่,Share the chosen brush on the website's asset store (sign-in needed). Publishing again after changes makes a new version.
-UiStrings.Brush_ReadOnlyNote,แปรงที่ได้รับมาแก้ไขไม่ได้ คัดลอกไปยังแปรงของคุณใน จัดการแปรง… เพื่อแก้ไข,Received brushes can't be edited. Copy one to your brushes in Manage brushes… to edit it.
+UiStrings.Brush_ReadOnlyNote,"นี่คือแปรงที่ได้รับ เมื่อเปลี่ยนค่า ต้นฉบับจะคงเดิมและจะแก้สำเนาในแปรงของฉัน (""ชื่อ สำเนา"")","This is a received brush. Changing a value keeps the original and edits a copy among your brushes (""name copy"")."
 UiStrings.Brush_RenameTip,เปลี่ยนชื่อแปรง,Rename brush
-UiStrings.Brush_RestoreNothing,มีแปรงเริ่มต้นครบแล้ว,All default brushes are already there.
-UiStrings.Brush_RestoreTip,คืนค่าแปรงเริ่มต้น (เพิ่มแปรงเริ่มต้นที่ลบไปกลับมา),Restore default brushes (adds back deleted default brushes)
-UiStrings.Brush_Restored,เพิ่มแปรงเริ่มต้นกลับมา {count} อัน,Added back {count} default brushes.
 UiStrings.Brush_SaveFailed,บันทึกแปรงไม่ได้: {error},Couldn't save brushes: {error}
 UiStrings.Brush_Shape,รูปทรง,Shape
 UiStrings.Brush_SizeTip,ขนาดปลายแปรง (px) การเรียว แรงกด ความเร็ว และการสั่นจะปรับจากค่านี้,"Tip size in px; tapering, pressure, speed and jitter scale from this"
@@ -763,7 +760,7 @@ UiStrings.Brush_Texture,พื้นผิว,Texture
 UiStrings.Brush_TextureNoise,จุดสุ่ม (สเปรย์),Random dots (spray)
 UiStrings.Brush_TextureNone,ไม่มี (ทึบ),None (solid)
 UiStrings.Brush_TextureOrdered,ลายคงที่ (Bayer),Fixed pattern (Bayer)
-UiStrings.Brush_TextureTip,ระบายเพียงบางส่วนของปลายแปรงตามความหนาแน่น จุดสุ่มจะเปลี่ยนทุกรอยประทับ ส่วนลายคงที่ยึดกับพิกเซลของผืนผ้าใบ ทับกันก็ได้พิกเซลเดิม,"Paints only part of the tip, set by density. Random dots change with every stamp; the fixed pattern is locked to canvas pixels, so overlapping paints the same pixels."
+UiStrings.Brush_TextureTip,ระบายเพียงบางส่วนของหัวแปรงตามความหนาแน่น จุดสุ่มเปลี่ยนทุกครั้งที่ประทับ ส่วนแบบอื่น (ลายคงที่ เส้น เส้นทแยง ตาราง ฮาล์ฟโทน เนื้อกระดาษ ลายภาพ) ยึดกับพิกเซลผืนผ้าใบ เส้นที่ 25% ทุก 4 แถว 50% เว้นแถว ลายภาพระบายตรงที่ภาพสว่างและทึบ,"Paints only part of the tip, set by density. Random dots change with every stamp; the others (fixed pattern, lines, hatch, grid, halftone, paper grain, image pattern) are locked to canvas pixels, so overlapping paints the same pixels. Lines at 25% density are every 4th row, at 50% every other row. An image pattern paints where the chosen picture is bright and opaque."
 UiStrings.Brush_TipGroup,ปลายแปรง,Tip
 UiStrings.FileBrowser_AnimationBadge,ไฟล์แอนิเมชัน — เปิดในแท็บแอนิเมชัน,Animation file — opens in the Animation tab
 UiStrings.Anim_EditInDraw,แก้ไขในหน้าวาด,Edit in Draw
@@ -5607,7 +5604,7 @@ UiStrings.Stabilizer_Tip,0 = ปิด ยิ่งมากเส้นจะ�
 UiStrings.StarPrompt_Body,การกดดาวบน GitHub ช่วยให้คนมากขึ้นได้รู้จัก Chickxel และช่วยให้การพัฒนาดำเนินต่อไป,A star on GitHub helps more people find Chickxel and keeps development going.
 UiStrings.StarPrompt_Button,กดดาวบน GitHub,Star on GitHub
 UiStrings.StarPrompt_Heading,ชอบ Chickxel ไหม?,Enjoying Chickxel?
-UiStrings.StarPrompt_OpenedPage,เปิดที่เก็บ GitHub ในเบราว์เซอร์แล้ว โปรดกด Star ที่มุมขวาบน,Opened the GitHub repository in your browser. Please press Star at the top right.
+UiStrings.StarPrompt_OpenedPage,เปิดหน้าคลัง GitHub ในเบราว์เซอร์แล้ว กด Star ที่มุมขวาบนตามภาพด้านล่าง,Opened the GitHub repository in your browser. Press Star at the top right as shown below.
 UiStrings.StarPrompt_ThankButton,ขอบคุณ!,Thank you!
 UiStrings.StarPrompt_Thanks,กดดาวบน GitHub แล้ว,Starred on GitHub.
 UiStrings.StarPrompt_Title,กดดาวให้ Chickxel,Star Chickxel
@@ -7872,10 +7869,8 @@ UiStrings.ShapeMaker_MoveEarlierTip,ย้ายรูปทรงที่เ�
 UiStrings.ShapeMaker_MoveLater,ถัดไป,Later
 UiStrings.ShapeMaker_MoveLaterTip,ย้ายรูปทรงที่เลือกไปถัดไปหนึ่งตำแหน่งในชุด (ลำดับเมื่อประทับตามลำดับ),Moves the selected shape one place later in the set (the order used when stamping in sequence).
 UiStrings.ShapeMaker_EditOnCanvas,แก้ไขบนผืนผ้าใบ,Edit on canvas
-UiStrings.ShapeMaker_EditOnCanvasTip,เปิดชุดเป็นแท็บเอกสารใหม่ (หนึ่งเฟรมต่อรูปทรง) หลังแก้ไข กด 'บันทึกลงชุด' ที่แถบใต้แท็บเพื่อเขียนกลับ ชุดที่ได้รับจะถูกคัดลอกเป็นชุดของฉันก่อน,"Opens the set as a new document tab (one frame per shape). After editing, press 'Save to set' in the bar under the tab to write it back. A received set is copied to your sets first."
-UiStrings.ShapeMaker_CopyToMine,คัดลอกไปยังชุดของฉัน,Copy to my sets
-UiStrings.ShapeMaker_CopyToMineTip,เก็บต้นฉบับที่ได้รับไว้ และคัดลอกเป็นชุดของฉันที่แก้ไขได้,Keeps the received original and makes an editable copy among your sets.
-UiStrings.ShapeMaker_ReadOnlyNote,นี่คือชุดที่ได้รับ (อ่านอย่างเดียว) กด 'คัดลอกไปยังชุดของฉัน' เพื่อแก้ไข,This is a received set (read-only). Press 'Copy to my sets' to edit it.
+UiStrings.ShapeMaker_EditOnCanvasTip,"เปิดชุดเป็นแท็บเอกสารใหม่ในหน้าวาด (หนึ่งเฟรมต่อรูปทรง) ช่องซ้ายจะแสดงรายการชุดให้เลือกชุดอื่นได้ แก้ไขแล้วกด ""บันทึกลงชุด"" ที่แถบใต้แท็บ ชุดที่ได้รับจะถูกคัดลอกเป็นชุดของฉัน (สำเนา) เมื่อบันทึก","Opens the set as a new document tab in the Draw workspace (one frame per shape). The left pane shows the set list so you can pick other sets to edit. After editing, press 'Save to set' in the bar under the tab to write it back. A received set is copied to your sets (as a copy) when you save."
+UiStrings.ShapeMaker_ReadOnlyNote,นี่คือชุดที่ได้รับ เมื่อเพิ่ม ลบ หรือย้ายรูปทรง ต้นฉบับจะคงเดิมและจะแก้สำเนาในชุดของฉัน,"This is a received set. Adding, deleting or moving shapes keeps the original and edits a copy among your sets."
 UiStrings.ShapeMaker_ShapesInfo,คลิกช่องเพื่อเลือกรูปทรงนั้น ความทึบของแต่ละรูปทรงจะแสดงบนพื้นลายตาราง และปากการูปทรงจะประทับด้วยความทึบเดียวกันนั้น การเพิ่ม ลบ หรือย้ายรูปทรงจะบันทึกทันที,"Click a tile to select that shape. Each shape's opacity shows over the checkerboard, and the shape pen stamps it with that same opacity. Adding, deleting, or moving shapes saves right away."
 UiStrings.ShapeMaker_NoSet,ยังไม่มีชุด — สร้างด้วย 'ชุดใหม่' หรือ 'ชุดใหม่จากผืนผ้าใบ…',No sets yet — create one with 'New set' or 'New set from canvas…'.
 UiStrings.ShapeMaker_EmptySet,ยังไม่มีรูปทรง — เพิ่มด้วย 'เพิ่มรูปทรง',No shapes yet — add some with 'Add shape'.
@@ -7919,10 +7914,199 @@ UiStrings.BrushMaker_PadTitle,ช่องทดลอง,Test pad
 UiStrings.BrushMaker_PadInfo,ลากเพื่อลองแปรงที่เลือก (ไม่ใส่ลงในภาพ) ปุ่มซ้าย = สีหลัก ปุ่มขวา = สลับสีหลักกับสีรอง ใช้ปากกาจะใช้แรงกด และลากเร็วจะส่งความเร็วให้แปรงด้วย,"Drag to try the selected brush (nothing is added to your picture). Left button = primary color, right button = primary and secondary swapped. With a pen, pressure is used, and fast strokes pass speed to the brush."
 UiStrings.BrushMaker_SettingsTitle,การตั้งค่าแปรง,Brush settings
 UiStrings.BrushMaker_ShareTitle,ชื่อ ไฟล์ และอัปโหลด,"Name, file and upload"
-UiStrings.BrushMaker_ReadOnlyNote,แปรงที่ได้รับแก้ไขไม่ได้ คัดลอกไปเป็นแปรงของฉันเพื่อแก้ไข,Received brushes can't be edited. Copy it to your brushes to edit it.
-UiStrings.BrushMaker_CopyToMine,คัดลอกไปที่แปรงของฉัน,Copy to my brushes
-UiStrings.BrushMaker_CopyToMineTip,คัดลอกแปรงที่ได้รับเป็นแปรงของฉันที่แก้ไขได้ (ต้นฉบับคงเดิม),Copies the received brush into your editable brushes (the original stays as is).
+UiStrings.BrushMaker_ReadOnlyNote,"นี่คือแปรงที่ได้รับ เมื่อเปลี่ยนค่า ต้นฉบับจะคงเดิมและจะแก้สำเนาในแปรงของฉัน (""ชื่อ สำเนา"") การเปลี่ยนชื่อ ส่งออก และอัปโหลดทำกับสำเนา","This is a received brush. Changing a value keeps the original and edits a copy among your brushes (""name copy""); rename, export and upload work on the copy."
 UiStrings.BrushMaker_Rename,เปลี่ยนชื่อ…,Rename…
 UiStrings.BrushMaker_Export,ส่งออก…,Export…
 UiStrings.BrushMaker_Exported,ส่งออกไปที่ {path} แล้ว,Exported to {path}.
 UiStrings.BrushMaker_Made,สร้างแปรง '{name}' แล้ว การแก้ไขจะบันทึกอัตโนมัติ,Made the brush '{name}'. Edits are saved automatically.
+UiStrings.StarPrompt_GuideTitle,กดดาวเองบน GitHub,Star it on GitHub yourself
+UiStrings.StarPrompt_GuideStep1,"① ลงชื่อเข้าใช้ GitHub (Sign in มุมขวาบน) ถ้ายังไม่มีบัญชี สมัครฟรีด้วยอีเมลที่ Sign up ปุ่ม ""ลงชื่อเข้าใช้"" และ ""สมัครฟรี"" ด้านล่างจะพากลับมาที่คลัง Chickxel เมื่อเสร็จ","① Sign in to GitHub (Sign in at the top right). No account? Sign up for free with an email. ""Sign in"" and ""Sign up free"" below bring you back to the Chickxel repository when you're done."
+UiStrings.StarPrompt_GuideStep2,② กด Star ทางขวาของชื่อคลัง เมื่อดาวเป็นสีเหลืองและข้อความเป็น Starred ก็เสร็จแล้ว (กดซ้ำจะยกเลิก กดครั้งเดียวพอ),"② Press Star to the right of the repository name. When the star turns yellow and the label reads Starred, you're done (pressing again removes it, so once is enough)."
+UiStrings.StarPrompt_GuideCli,"ติดตั้ง GitHub CLI (gh) และลงชื่อเข้าใช้ด้วย ""gh auth login"" ในเทอร์มินัล ครั้งหน้าปุ่มนี้จะกดดาวให้ทันทีโดยไม่ต้องใช้เบราว์เซอร์","Install GitHub CLI (gh) and sign in with ""gh auth login"" in a terminal, and next time this button stars it right away without a browser."
+UiStrings.StarPrompt_OpenRepo,เปิดคลัง,Open repository
+UiStrings.StarPrompt_SignIn,ลงชื่อเข้าใช้,Sign in
+UiStrings.StarPrompt_SignUp,สมัครฟรี,Sign up free
+UiStrings.StarPrompt_CopyLink,คัดลอกลิงก์,Copy link
+UiStrings.StarPrompt_Copied,คัดลอกลิงก์คลังแล้ว วางในช่องที่อยู่ของเบราว์เซอร์,Copied the repository link. Paste it into your browser's address bar.
+UiStrings.Brush_Angle,มุม,Angle
+UiStrings.Brush_AngleTip,"หมุนตราตามเข็มนาฬิกาเท่านี้องศา ตรากลมจะเห็นความต่างเมื่อทำให้แบนด้วย ""ความกลม"" (ปลายพู่กัน ปลายปากกา)","Turns the tip clockwise by this many degrees. On a round tip you see it once Roundness makes it flat (brush tip, pen nib)."
+UiStrings.Brush_FollowStroke,หมุนตามทิศทางเส้น,Follow stroke direction
+UiStrings.Brush_FollowStrokeTip,เมื่อเปิด ตราจะหมุนตามทิศที่ลาก (มุมคือหมุนเพิ่มจากทิศนั้น) ถ้าตราแบน เส้นจะหนาบางตามทิศเหมือนริบบิ้นหรือการเขียนพู่กัน,"When on, the tip turns with the direction you draw (Angle turns it further). With a flat tip the line gets thicker or thinner by direction, like a ribbon or calligraphy."
+UiStrings.Brush_Roundness,ความกลม,Roundness
+UiStrings.Brush_RoundnessTip,"ตราคงความกลมแนวตั้งเท่าใด (%; 100 = เหมือนเดิม ยิ่งน้อยยิ่งแบน) ใช้กับมุมจะเป็นปากกาคัดลายมือ","How round the tip stays vertically (%; 100 = as is, lower = flatter). With Angle it becomes a calligraphy pen."
+UiStrings.Brush_Count,จำนวน,Count
+UiStrings.Brush_CountTip,จำนวนตราต่อจุด (1–16) ใช้กับการสั่นตำแหน่งจะโปรยเหมือนหญ้า ดาว หรือหิมะ,"Stamps placed at each spot (1–16). With position jitter it scatters, like grass, stars or snow."
+UiStrings.Brush_JitterAngle,มุม,Angle
+UiStrings.Brush_JitterAngleTip,หมุนแต่ละตราแบบสุ่มได้ถึงเท่านี้องศา (เห็นเมื่อเป็นตราแบนหรือรูปทรงกำหนดเอง),Turns each stamp by up to this many degrees at random (visible on flat or custom tips)
+UiStrings.Brush_JitterOpacity,ความทึบ,Opacity
+UiStrings.Brush_JitterOpacityTip,ลดความทึบของแต่ละตราแบบสุ่มได้ถึงเท่านี้ (%),Lowers each stamp's opacity by up to this much (%) at random
+UiStrings.Brush_FlipJitter,พลิกซ้ายขวาแบบสุ่ม,Flip left/right at random
+UiStrings.Brush_FlipJitterTip,พลิกซ้ายขวาราวครึ่งหนึ่งของตรา (เห็นในรูปทรงกำหนดเองและตราแบนที่หมุน ใช้ผสมรูปทรงที่เอียงข้างเดียว เช่น ใบไม้หรือขน),Mirrors about half the stamps left to right (visible on custom tips and turned flat tips — mixes one-sided shapes like leaves or fur)
+UiStrings.Brush_DefaultFlat,ปากกาหัวแบน,Flat pen
+UiStrings.Brush_DemoOn,เปิด,on
+UiStrings.Brush_DemoOff,ปิด,off
+UiStrings.Brush_DemoAlso,วาดด้วย {values} เพื่อให้เห็นความต่าง เส้นคลื่นมีแรงกดเบา → แรง → เบา และเร็วที่สุดตรงกลาง,"Drawn with {values} so the difference shows. The wavy stroke goes light, hard, light in pen pressure and is fastest in the middle."
+UiStrings.Brush_ReceivedCopied,คัดลอกแปรงที่ได้รับพร้อมการแก้ไขเป็น '{name}' ในแปรงของฉันแล้ว (ต้นฉบับคงเดิม) ตอนนี้กำลังแก้สำเนานี้,Edited the received brush as '{name}' among your brushes (the original stays as is). You are now editing this copy.
+UiStrings.ShapeSide_Title,ชุดปากการูปทรง,Shape pen sets
+UiStrings.ShapeSide_Hint,"คลิกชุดเพื่อแก้ไขบนผืนผ้าใบ (หนึ่งเฟรมต่อรูปทรง) เสร็จแล้วกด ""บันทึกลงชุด"" ที่แถบใต้แท็บ ชุดที่ได้รับจะถูกคัดลอกเป็นชุดของฉัน (สำเนา) เมื่อบันทึก","Click a set to edit it on the canvas (one frame per shape). When done, press 'Save to set' in the bar under the tab. Received sets are copied to your sets (as a copy) when you save."
+UiStrings.ShapeSide_NewSet,ชุดใหม่,New set
+UiStrings.ShapeSide_OpenMaker,ดูในเวิร์กช็อป,Open in Maker
+UiStrings.ShapeSide_OpenMakerTip,เปิดหน้าปากการูปทรงของแท็บเวิร์กช็อป (รูปทรงในชุด ตัวอย่างแบบโปรย และอัปโหลด),"Opens the Shape pen page of the Maker tab (the set's shape tiles, scattered preview and upload)."
+UiStrings.TipMaker_StrengthGaugeTip,คลิกหรือลากเพื่อตั้งความทึบ ณ จุดนั้น ล้อเมาส์เปลี่ยนทีละ 5% (Shift: 1%) ในช่องวาด ปุ่มตัวเลข 1–9 และ 0 ตั้งเป็น 10–90% และ 100%,"Click or drag to set the opacity at that point. The wheel changes it by 5% (Shift: 1%); in the drawing area, number keys 1–9 and 0 set 10–90% and 100%."
+UiStrings.Brush_TextureHLines,เส้นแนวนอน,Horizontal lines
+UiStrings.Brush_TextureVLines,เส้นแนวตั้ง,Vertical lines
+UiStrings.Brush_TextureDiagonal,เส้นทแยง,Diagonal hatch
+UiStrings.Brush_TextureGrid,ตาราง,Grid
+UiStrings.Brush_TextureHalftone,จุดฮาล์ฟโทน,Halftone dots
+UiStrings.Brush_TextureGrain,เนื้อกระดาษ (จุดคงที่),Paper grain (fixed dots)
+UiStrings.Brush_ColorRandomBlend,สุ่มผสมสองสี,Random mix of both
+UiStrings.Brush_ColorRainbow,สีรุ้งตามเส้น,Rainbow along stroke
+UiStrings.Brush_ColorAlongOnce,เปลี่ยนครั้งเดียวตามเส้น,Changes once along stroke
+UiStrings.Brush_ColorCurve,รูปแบบการเปลี่ยน,Change shape
+UiStrings.Brush_ColorCurveTip,วิธีที่สองสีเปลี่ยนตามเส้น: ไปกลับสม่ำเสมอ ไปกลับนุ่มนวล (ช้าที่ปลาย) วนทางเดียว (เริ่มใหม่ที่สีหลัก) หรือเป็นขั้น (แถบสองสีไม่ผสม — ลายทาง),"How the two colors change along the stroke: back and forth evenly, smoothly (slow at both ends), repeating one way (restarts at the primary color), or in steps (unmixed bands of the two colors — stripes)"
+UiStrings.Brush_CurvePingPong,ไปกลับ,Back and forth
+UiStrings.Brush_CurveSmooth,คลื่นนุ่มนวล,Smooth wave
+UiStrings.Brush_CurveRepeat,วนทางเดียว,Repeat one way
+UiStrings.Brush_CurveStep,เป็นขั้น (ลายทาง),Steps (stripes)
+UiStrings.Brush_SecondaryOpacity,ความทึบฝั่งสีรอง,Secondary-side opacity
+UiStrings.Brush_SecondaryOpacityTip,"ความทึบตรงที่ใช้สีรอง (%, คูณกับความทึบ) ตรงที่สีผสมกัน ยิ่งใกล้สีรองยิ่งจางลงถึงค่านี้ 100 คือเท่ากันทั้งสองสี","Opacity where the secondary color is used (%, multiplied by Opacity). Where the colors blend (along the stroke, random mix), stamps fade toward this value the closer they are to the secondary color. 100 keeps both colors the same."
+UiStrings.Brush_SoftEdge,รูปแบบขอบนุ่ม,Soft edge shape
+UiStrings.Brush_SoftEdgeTip,วิธีที่ขอบนุ่มจางลง: สม่ำเสมอ นุ่มนวล (ช้าที่ปลาย) เฉพาะขอบ (กลางเข้ม) หรือเป็นจุด (จุดคงที่ห่างขึ้นแทนความโปร่งแสง — พิกเซลอาร์ต),"How the soft edge fades: evenly, smoothly (slow at both ends), only at the edge (solid center), or as dots (sparser fixed dots instead of semi-transparency — pixel art)"
+UiStrings.Brush_SoftLinear,สม่ำเสมอ,Even
+UiStrings.Brush_SoftSmooth,นุ่มนวล,Smooth
+UiStrings.Brush_SoftEdgeOnly,เฉพาะขอบ,Edge only
+UiStrings.Brush_SoftDither,จุด (ดิเธอร์),Dots (dither)
+UiStrings.BrushMakerAi_Title,AI แปรง,Brush AI
+UiStrings.BrushMakerAi_ButtonTip,เปิดหรือปิดแผง AI ด้านขวา อธิบายแปรงที่ต้องการ แล้ว AI จะตั้งค่าของแปรงที่เลือกและปรับแต่งโดยดูจากเส้นตัวอย่าง (ใช้การเข้าสู่ระบบ Claude Code หรือ Codex เดียวกับแชท AI),Opens or closes the AI panel on the right. Describe the brush you want and the AI sets the selected brush's settings and refines them while looking at sample strokes (same Claude Code or Codex login as the AI chat).
+UiStrings.BrushMakerAi_Intro,อธิบายแปรงที่ต้องการ (เช่น ใบไม้กระจาย ชอล์กหยาบ ปากกาหมึกปลายเรียว) AI จะตั้งค่าของแปรงที่เลือก (ขนาด ระยะห่าง ลวดลาย การสั่น การเลือกสี และอื่นๆ) และปรับแต่งโดยดูจากเส้นตัวอย่าง การเปลี่ยนแปลงจะบันทึกลงแปรงของคุณทันที แปรงที่ได้รับจะถูกคัดลอกก่อน การเปลี่ยนชื่อ ส่งออก และเผยแพร่ทำได้ด้วยปุ่ม,"Describe the brush you want (for example: scattered leaves, rough chalk, an ink pen with thin ends). The AI sets the selected brush's settings (size, spacing, texture, jitter, color picking and more) and refines them while looking at sample strokes. Changes are saved to your brushes right away; a received brush is copied first. Renaming, exporting and publishing are done with the buttons."
+UiStrings.BrushMakerAi_Watermark,"เช่น แปรงที่โปรยใบไม้ (Enter เพื่อส่ง, Shift+Enter เพื่อขึ้นบรรทัดใหม่)","For example: a brush that scatters leaves (Enter to send, Shift+Enter for a new line)"
+UiStrings.BrushMakerAi_AttachBrushTip,แนบเส้นตัวอย่างที่วาดด้วยแปรงที่เลือก,Attach sample strokes drawn with the selected brush.
+UiStrings.BrushMakerAi_NoBrush,ไม่มีแปรงให้แนบ,There is no brush to attach.
+UiStrings.Ai_BrushMaker_Closed,หน้าแปรงไม่ได้เปิดอยู่ ขอให้ผู้ใช้เปิดแท็บสร้าง,The Brush page isn't open. Ask the user to open the Maker tab.
+UiStrings.Ai_BrushMaker_BadFields,ค่าแปรงไม่ถูกต้อง (คีย์ที่ไม่รู้จักหรือเกินช่วง): {fields} ไม่มีการเปลี่ยนแปลง,Invalid brush settings (unknown key or out of range): {fields}. Nothing was changed.
+UiStrings.Ai_BrushMaker_Set,"เปลี่ยนค่าของแปรง ""{name}"" แล้ว (บันทึกลงแปรงของผู้ใช้แล้ว)","Changed the settings of the brush ""{name}"" (saved to the user's brushes)."
+UiStrings.Ai_BrushMaker_Picture,ภาพ: เส้นตัวอย่างที่วาดด้วยแปรงนี้ (พื้นหลังมืด สีหลักน้ำเงิน สีรองส้ม) {zoom},"Picture: sample strokes drawn with this brush (dark background, blue primary and orange secondary color). {zoom}"
+UiStrings.Ai_Scope_BrushMakerOnly,{tool}: ใช้ไม่ได้ใน AI แปรง ทำได้เพียงดูภาพที่เปิดอยู่และเปลี่ยนค่าของแปรงที่เลือก,{tool}: not available in the Brush AI. It can only look at the open drawing and change the selected brush's settings.
+UiStrings.Ai_Scope_BrushMakerTool,{tool}: ใช้ได้เฉพาะในแผง AI แปรงของแท็บสร้าง,{tool}: only available in the Brush AI panel of the Maker tab.
+UiStrings.Brush_EngineGroup,เอนจิน,Engine
+UiStrings.Brush_EngineInfo,วิธีที่แปรงวาดเส้น ประทับจะประทับตามระยะห่างทุกช่วง (ค่าเริ่มต้น) ขนแปรงจะวาดขนหลายเส้นเรียงตามความกว้างของตราประทับ แต่ละเส้นมีความเข้มและระยะแห้งต่างกัน ริบบอนจะเชื่อมจุดที่เรียงชิดกันตามมุมของตราประทับเป็นแถบแบน (คัลลิกราฟี) สเก็ตช์จะลากเส้นบางจากตำแหน่งปัจจุบันไปยังตำแหน่งก่อนหน้าที่อยู่ใกล้ ดูเหมือนสเก็ตช์ดินสอ อนุภาคจะพุ่งออกจากตราประทับตามทิศของเส้นและทิ้งหาง (ประกายไฟ ฝุ่น) ด้านล่างแสดงเฉพาะค่าที่เอนจินที่เลือกใช้,"How the brush draws a stroke. Stamp places the stamp at every spacing step (default). Bristle draws many hairs spread across the stamp width, each with its own strength and dry-out length. Ribbon joins densely packed points along the stamp angle into a flat band (calligraphy). Sketch draws thin lines from the current spot to nearby earlier spots, like a pencil sketch. Particles fly from each stamp along the stroke and leave trails (sparks, dust). Only the settings the chosen engine uses are shown below."
+UiStrings.Brush_Engine,เอนจิน,Engine
+UiStrings.Brush_EngineTip,วิธีวาดเส้น: ประทับ ขนแปรง ริบบอน สเก็ตช์ หรืออนุภาค,"How strokes are drawn: stamp, bristle, ribbon, sketch or particles"
+UiStrings.Brush_EngineStamp,ประทับ,Stamp
+UiStrings.Brush_EngineBristle,ขนแปรง,Bristle brush
+UiStrings.Brush_EngineRibbon,ริบบอน (คัลลิกราฟี),Ribbon (calligraphy)
+UiStrings.Brush_EngineSketch,สเก็ตช์,Sketch
+UiStrings.Brush_EngineParticle,อนุภาค (ประกายไฟ ฝุ่น),"Particles (sparks, dust)"
+UiStrings.Brush_Hairs,จำนวนขน,Hairs
+UiStrings.Brush_RibbonDensity,ความหนาแน่นริบบอน,Ribbon density
+UiStrings.Brush_Particles,จำนวนอนุภาค,Particles
+UiStrings.Brush_HairsTip,ขนแปรง: จำนวนเส้นขน ริบบอน: ความหนาแน่นของแถบ อนุภาค: จำนวนอนุภาคต่อการประทับ (2–48),Bristle: number of hairs. Ribbon: how densely the band is filled. Particles: particles per stamp (2–48)
+UiStrings.Brush_InkLength,ระยะหมึกแห้ง,Dry-out length
+UiStrings.Brush_InkLengthTip,"ความยาวเส้นที่ขนแปรงหมดสี (px, 0 = ไม่แห้ง) ขนแต่ละเส้นจะแห้งในช่วงครึ่งหนึ่งถึงเต็มความยาวนี้","Stroke length after which bristle hairs run out of paint (px, 0 = never). Each hair dries somewhere between half and all of this length."
+UiStrings.Brush_SketchReach,ระยะเส้น,Line reach
+UiStrings.Brush_ParticleReach,ระยะพุ่ง,Flight distance
+UiStrings.Brush_ReachTip,สเก็ตช์: ระยะที่เส้นเชื่อมไปยังตำแหน่งก่อนหน้า อนุภาค: ระยะที่อนุภาคพุ่งไป (px),Sketch: how far back lines connect to earlier spots. Particles: how far particles fly (px)
+UiStrings.Brush_SketchDensity,ความหนาแน่นเส้น,Line density
+UiStrings.Brush_SketchDensityTip,สัดส่วนของตำแหน่งก่อนหน้าที่อยู่ใกล้ซึ่งจะถูกลากเส้น (%) ยิ่งสูงยิ่งมีเส้นมากและเข้มขึ้น,Share of nearby earlier spots that get a sketch line (%) — higher draws more lines and looks darker
+UiStrings.Brush_ExtraTips,รูปทรงเพิ่มเติม,Extra shapes
+UiStrings.Brush_ExtraTipsTip,รูปทรงที่ประทับสลับกันต่อจากรูปทรงกำหนดเอง (สูงสุด 8) คลิกช่องเพื่อเลือก ปุ่มลบจะเอารูปทรงที่เลือกออก,"Shapes stamped in turn after the custom shape (up to 8). Click a tile to select it; the remove button removes the selected shape."
+UiStrings.Brush_ExtraTipAdd,เพิ่มรูปทรง,Add shape
+UiStrings.Brush_ExtraTipAddTip,เลือกรูปทรงที่ดาวน์โหลดหรือสร้างเองเพื่อเพิ่ม (สูงสุด 8),Pick a downloaded or self-made shape to add as an extra shape (up to 8)
+UiStrings.Brush_ExtraTipRemove,เอารูปทรงออก,Remove shape
+UiStrings.Brush_ExtraTipRemoveTip,เอารูปทรงเพิ่มเติมที่เลือกออก,Removes the selected extra shape
+UiStrings.Brush_TipOrder,ลำดับรูปทรง,Shape order
+UiStrings.Brush_TipOrderTip,รูปทรงที่แต่ละการประทับใช้เมื่อมีหลายรูป: ตามลำดับ หรือสุ่มทุกครั้ง,"Which shape each stamp uses when there are several: in turn, or random per stamp"
+UiStrings.Brush_TipOrderSequence,ตามลำดับ,In order
+UiStrings.Brush_TipOrderRandom,สุ่ม,Random
+UiStrings.Brush_TextureImage,ลายจากภาพ,Image pattern
+UiStrings.Brush_TextureImagePick,ภาพลาย,Pattern image
+UiStrings.Brush_TextureScale,ขนาดลาย,Pattern scale
+UiStrings.Brush_TextureScaleTip,ขยายลายตามตัวคูณนี้ (1–8),Enlarges the pattern by this factor (1–8)
+UiStrings.Brush_TextureAngle,มุมลาย,Pattern angle
+UiStrings.Brush_TextureAngleTip,หมุนลายตามองศานี้ — หมุนเส้นแนวนอนจะได้ลายแรเงาเส้น,Rotates the pattern by this many degrees — rotated horizontal lines make hatching
+UiStrings.Brush_TextureInvert,กลับลาย,Invert pattern
+UiStrings.Brush_TextureInvertTip,สลับพิกเซลที่ระบายกับที่เว้นไว้,Swaps painted and skipped pixels
+UiStrings.Brush_DualGroup,แปรงคู่,Dual brush
+UiStrings.Brush_DualInfo,ใช้ตราประทับที่สองขนาดเล็กกว่ามาตัดตราประทับหลัก ให้ขอบหยาบ สีขาดเป็นช่วง และดูเหมือนพู่กันแห้ง 'ระบายเฉพาะที่ซ้อนกัน' จะเหลือเฉพาะส่วนที่ตราประทับที่สองแตะ 'ตัดตำแหน่งตราประทับที่สอง' จะเว้นตำแหน่งนั้นว่าง ทุกการประทับจะวางตราประทับที่สองตามจำนวนที่กำหนดแบบสุ่มภายในระยะกระจาย,"Carves the main stamp with smaller second stamps for rough edges, broken paint and dry-brush looks. 'Only where they overlap' keeps only what the second stamps touch; 'Cut out second stamps' clears those spots. For every stamp, the given count of second stamps is placed randomly within the scatter distance."
+UiStrings.Brush_DualMode,โหมด,Mode
+UiStrings.Brush_DualModeTip,วิธีที่ตราประทับที่สองตัดตราประทับหลัก (ปิด = ไม่ใช้แปรงคู่),How the second stamp carves the main stamp (Off = no dual brush)
+UiStrings.Brush_DualOff,ปิด,Off
+UiStrings.Brush_DualIntersect,ระบายเฉพาะที่ซ้อนกัน,Only where they overlap
+UiStrings.Brush_DualSubtract,ตัดตำแหน่งตราประทับที่สอง,Cut out second stamps
+UiStrings.Brush_DualShapeTip,รูปทรงของตราประทับที่สอง,Shape of the second stamp
+UiStrings.Brush_DualSize,ขนาด,Size
+UiStrings.Brush_DualSizeTip,"ความกว้างของตราประทับที่สอง (px, 1–32)","Width of the second stamp (px, 1–32)"
+UiStrings.Brush_Scatter,กระจาย,Scatter
+UiStrings.Brush_DualScatterTip,ย้ายตราประทับที่สองแบบสุ่มห่างจากกึ่งกลางได้สูงสุดเท่านี้ (px),Moves second stamps randomly up to this far (px) from the stamp center
+UiStrings.Brush_DualCountTip,จำนวนตราประทับที่สองต่อการประทับ (1–8),Second stamps per stamp (1–8)
+UiStrings.Brush_Blend,โหมดผสม,Blend mode
+UiStrings.Brush_BlendTip,วิธีผสมสีที่ระบายกับพิกเซลด้านล่าง: คูณ (เงา) สกรีน (แสง) โอเวอร์เลย์ บวก (เรืองแสง) เฉพาะสีเข้ม เฉพาะสีสว่าง ด้านหลัง (เติมเฉพาะที่โปร่งใส) เปลี่ยนสีอย่างเดียว (คงความทึบของที่ระบายแล้ว),"How the paint combines with the pixels below: multiply (shadows), screen (light), overlay, add (glow), darken only, lighten only, behind (fills only transparent pixels), recolor (keeps the opacity of painted pixels)"
+UiStrings.Brush_BlendNormal,ปกติ,Normal
+UiStrings.Brush_BlendMultiply,คูณ,Multiply
+UiStrings.Brush_BlendScreen,สกรีน,Screen
+UiStrings.Brush_BlendOverlay,โอเวอร์เลย์,Overlay
+UiStrings.Brush_BlendAdd,บวก (เรืองแสง),Add (glow)
+UiStrings.Brush_BlendDarken,เฉพาะสีเข้ม,Darken only
+UiStrings.Brush_BlendLighten,เฉพาะสีสว่าง,Lighten only
+UiStrings.Brush_BlendBehind,ด้านหลัง,Behind
+UiStrings.Brush_BlendRecolor,เปลี่ยนสีอย่างเดียว,Recolor
+UiStrings.Brush_Mix,ผสมสี,Paint mixing
+UiStrings.Brush_MixTip,"ดึงสีจากผืนผ้าใบขณะระบาย (%, 0 = ปิด) ยิ่งสูงยิ่งผสมสีด้านล่างมากและลากไปไกลขึ้น","Picks up canvas color while painting (%, 0 = off). Higher values mix in more of the color below and drag it further."
+UiStrings.Brush_BuildUpGroup,การระบายซ้อน,Build-up
+UiStrings.Brush_BuildUpInfo,ปกติเส้นจะไม่เข้มขึ้นตรงที่ทับตัวเอง (แต่ละพิกเซลเก็บเฉพาะการประทับที่เข้มที่สุด — ความทึบคือความเข้มของเส้น) เมื่อเปิด 'ซ้อนแล้วเข้มขึ้น' การประทับแต่ละครั้งจะเพิ่มตามค่าโฟลว์จนถึงความทึบ (สีน้ำ ปากกามาร์กเกอร์) แอร์บรัชจะพ่นต่อแม้ปากกาหยุดนิ่ง ใช้ร่วมกับการซ้อนแล้วยิ่งกดค้างนานยิ่งเข้ม,"Normally a stroke never gets darker where it overlaps itself (each pixel keeps only its strongest stamp — Opacity is the stroke's strength). With 'Build up when overlapping', every stamp adds Flow until Opacity is reached (watercolor, markers). Airbrush keeps spraying while the pen is held still; together with build-up, holding longer makes it darker."
+UiStrings.Brush_BuildUp,ซ้อนแล้วเข้มขึ้น,Build up when overlapping
+UiStrings.Brush_BuildUpTip,เมื่อเปิด ส่วนที่ซ้อนกันในเส้นเดียวจะเพิ่มตามโฟลว์จนถึงความทึบ เมื่อปิด การซ้อนจะไม่ทำให้เข้มขึ้น,"When on, overlapping parts of a stroke add up by Flow until Opacity is reached. When off, overlapping never gets darker."
+UiStrings.Brush_Flow,โฟลว์,Flow
+UiStrings.Brush_FlowTip,ปริมาณที่แต่ละการประทับเพิ่มเมื่อซ้อน (%) ยิ่งต่ำยิ่งเข้มขึ้นช้า,How much each stamp adds with build-up (%) — lower builds up more slowly
+UiStrings.Brush_Airbrush,แอร์บรัช (พ่นแม้หยุดนิ่ง),Airbrush (sprays while still)
+UiStrings.Brush_AirbrushTip,เมื่อเปิด จะพ่นต่อที่ตำแหน่งเดิมขณะกดปากกาค้างไว้โดยไม่ขยับ,"When on, keeps spraying at the spot while the pen is held down without moving"
+UiStrings.Brush_AirbrushRate,อัตราพ่น,Spray rate
+UiStrings.Brush_AirbrushRateTip,จำนวนครั้งที่พ่นต่อวินาทีขณะหยุดนิ่ง (1–60),Sprays per second while holding still (1–60)
+UiStrings.Brush_PerSecond,ครั้ง/วินาที,/s
+UiStrings.Brush_DemoHold,หยุด 1 วินาทีกลางเส้น,a 1-second pause mid-stroke
+UiStrings.Brush_LinkGroup,การเชื่อมอินพุต,Input links
+UiStrings.Brush_LinkInfo,เชื่อมอินพุตหนึ่งตัวกับค่าแปรงหนึ่งค่า (เหมือนเซนเซอร์ของ Krita) อินพุต: แรงกด ความเร็ว ระยะทาง (วนซ้ำทุกความยาว) ค่อยๆ (จาก 0 ถึง 1 ภายในความยาวนับจากต้นเส้น) ทิศของเส้น สุ่ม (ทุกการประทับ) ความเอียงปากกา (ตั้งตรง → เอนราบ) ทิศที่เอียง (ด้านที่ปากกาเอน) การหมุนปากกา (เฉพาะปากกาที่รายงานได้) ค่า: ขนาด ความทึบ โฟลว์ และความกลมคูณเป็น % (100 = เท่าเดิม) มุมและเฉดสีบวกเป็นองศา การกระจายเป็น px ความอิ่มตัวและความสว่างบวกเป็นจุดเปอร์เซ็นต์ 'ไปทางสีรอง' ผสมสีรองเป็น % อินพุต (0–1) ผ่านเส้นโค้งเพื่อเลือกค่าระหว่างต่ำสุดและสูงสุด: ซ้ายของเส้นโค้ง = อินพุต 0 ขวา = 1 ล่าง = ต่ำสุด บน = สูงสุด เชื่อมได้สูงสุด 8 รายการ,"Links one input to one brush value (like Krita sensors). Inputs: pressure, speed, distance (repeats every Length), fade (0 to 1 over Length from the stroke start), stroke direction, random (per stamp), pen tilt (upright → flat), tilt direction (where the pen leans), pen twist (pens that report rotation). Values: size, opacity, flow and roundness multiply in % (100 = unchanged), angle and hue add degrees, scatter is in px, saturation and brightness add percentage points, 'toward secondary color' mixes in % of the secondary color. The input (0–1) goes through the curve to pick a value between Min and Max: left of the curve = input 0, right = input 1, bottom = Min, top = Max. Up to 8 links."
+UiStrings.Brush_LinkDemo,ตัวอย่างการเชื่อม,Sample link
+UiStrings.Brush_LinkEmpty,ยังไม่มีการเชื่อม ใช้ปุ่มเพิ่มเพื่อเชื่อมอินพุตกับค่า,No links yet. Use the add button to link an input to a value.
+UiStrings.Brush_LinkAdd,เพิ่มการเชื่อม,Add link
+UiStrings.Brush_LinkAddTip,เพิ่มการเชื่อมแรงกด → ขนาด (เปลี่ยนอินพุตและค่าได้ สูงสุด 8),"Adds a pressure → size link (input and value can be changed, up to 8)"
+UiStrings.Brush_LinkRemove,เอาการเชื่อมออก,Remove link
+UiStrings.Brush_LinkRemoveTip,เอาการเชื่อมนี้ออก,Removes this link
+UiStrings.Brush_LinkInput,อินพุต,Input
+UiStrings.Brush_LinkInputTip,สิ่งที่ขับค่า: แรงกด ความเร็ว ระยะทาง ค่อยๆ ทิศ สุ่ม ความเอียง ทิศที่เอียง การหมุน,"What drives the value: pressure, speed, distance, fade, direction, random, tilt, tilt direction, twist"
+UiStrings.Brush_LinkTarget,ค่า,Value
+UiStrings.Brush_LinkTargetTip,ค่าของแปรงที่อินพุตขับ (เมื่อเปลี่ยน ค่าต่ำสุดและสูงสุดจะรีเซ็ตเป็นค่าที่เหมาะสม),The brush value the input drives (changing it resets Min and Max to suitable values)
+UiStrings.Brush_LinkMin,ต่ำสุด,Min
+UiStrings.Brush_LinkMinTip,ค่าที่ด้านล่างสุดของเส้นโค้ง,Value at the bottom of the curve
+UiStrings.Brush_LinkMax,สูงสุด,Max
+UiStrings.Brush_LinkMaxTip,ค่าที่ด้านบนสุดของเส้นโค้ง,Value at the top of the curve
+UiStrings.Brush_LinkLength,ความยาว,Length
+UiStrings.Brush_LinkLengthTip,ระยะทางวนจาก 0 ถึง 1 ทุกเท่านี้ px ค่อยๆ จะถึง 1 หลังเท่านี้ px จากต้นเส้น,"Distance repeats 0 to 1 every this many px; fade reaches 1 after this many px from the stroke start"
+UiStrings.Brush_LinkCurveTip,ค่า (ล่าง ต่ำสุด → บน สูงสุด) ตามอินพุต (ซ้าย 0 → ขวา 1) ลากจุดเพื่อย้าย ดับเบิลคลิกที่ว่างเพื่อเพิ่มจุด คลิกขวาที่จุดเพื่อลบ (จุดปลายทั้งสองคงอยู่),"Value (bottom Min → top Max) for the input (left 0 → right 1). Drag points to move them, double-click an empty spot to add one, right-click a point to remove it (the end points stay)."
+UiStrings.Brush_LinkCurvePresets,รูปแบบเส้นโค้ง,Curve presets
+UiStrings.Brush_LinkCurvePresetsTip,แทนที่เส้นโค้งด้วยรูปแบบสำเร็จรูป,Replaces the curve with a preset shape
+UiStrings.Brush_LinkCurveLinear,เส้นตรง,Linear
+UiStrings.Brush_LinkCurveEaseIn,ช้าตอนต้น,Slow start
+UiStrings.Brush_LinkCurveEaseOut,ช้าตอนท้าย,Slow end
+UiStrings.Brush_LinkCurveS,รูปตัว S,S-curve
+UiStrings.Brush_LinkCurveReverse,กลับด้าน,Reversed
+UiStrings.Brush_LinkCurveHill,รูปภูเขา,Hill
+UiStrings.Brush_LinkCurveSteps,ขั้นบันได,Steps
+UiStrings.Brush_InputPressure,แรงกด,Pressure
+UiStrings.Brush_InputSpeed,ความเร็ว,Speed
+UiStrings.Brush_InputDistance,ระยะทาง (วนซ้ำ),Distance (repeating)
+UiStrings.Brush_InputFade,ค่อยๆ,Fade
+UiStrings.Brush_InputDirection,ทิศของเส้น,Stroke direction
+UiStrings.Brush_InputRandom,สุ่ม,Random
+UiStrings.Brush_InputTilt,ความเอียงปากกา,Pen tilt
+UiStrings.Brush_InputTiltDirection,ทิศที่เอียง,Tilt direction
+UiStrings.Brush_InputTwist,การหมุนปากกา,Pen twist
+UiStrings.Brush_TargetColorMix,ไปทางสีรอง,Toward secondary color
+UiStrings.Brush_LinkCurveOpenTip,คลิกเพื่อเปิดเส้นโค้งขนาดใหญ่และลากจุดของมัน,Click to open the curve large and drag its points.
+UiStrings.Brush_RestoreTip,คืนค่าแปรงเริ่มต้น (ติดตั้งแปรงที่ลบกลับมาและอัปเดตรุ่นเก่าเป็นรุ่นในแอป),Restore default brushes (reinstalls deleted default brushes and updates old versions to the app's)
+UiStrings.Brush_DeleteOfficialNote,"นี่คือแปรงเริ่มต้นที่แอปติดตั้งให้ เมื่อลบแล้วจะไม่ติดตั้งให้อีก นำกลับมาได้ด้วย ""คืนค่าแปรงเริ่มต้น"" ในตัวจัดการแอสเซท","This is a default brush the app installs. Once deleted it is not installed again; bring it back with ""Restore default brushes"" in the Asset Manager."
+UiStrings.AssetMenu_UpdateTitle,อัปเดต,Update
+UiStrings.AssetMenu_UpdateTo,อัปเดตเป็นรุ่นล่าสุด ({version}),Update to the latest version ({version})
+UiStrings.AssetMenu_UpToDate,เป็นรุ่นล่าสุดแล้ว ({version}),Up to date ({version})
+UiStrings.AssetMenu_Updating,กำลังดาวน์โหลดรุ่นล่าสุดของ '{name}'…,Downloading the latest '{name}'…
+UiStrings.AssetMenu_Updated,อัปเดต '{name}' เป็น {version} แล้ว,Updated '{name}' to {version}.

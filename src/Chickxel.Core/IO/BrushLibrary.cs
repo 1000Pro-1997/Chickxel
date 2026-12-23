@@ -12,6 +12,9 @@ namespace Chickxel.Core.IO;
 /// <code>{ "name": "…", "shape": "circle", "size": 3, "spacing": 1, "texture": "none", "density": 100, "opacity": 100, "softness": 0,
 ///   "startTaper": 0, "endTaper": 0, "taperMinSize": 0, "taperOpacity": false, "pressureSize": 0, "pressureOpacity": 0, "speedSize": 0,
 ///   "positionJitter": 0, "sizeJitter": 0, "hueJitter": 0, "saturationJitter": 0, "brightnessJitter": 0, "colorSource": "primary", "colorPeriod": 32 }</code>
+/// 도장 각도·둥글기·개수·흔들림 값(<c>angle</c>·<c>followStroke</c>·<c>roundness</c>·<c>count</c>·<c>angleJitter</c>·<c>opacityJitter</c>·<c>flipJitter</c>)과
+/// 흐림 모양·색 바뀌는 모양·보조색 쪽 불투명도(<c>softEdge</c>·<c>colorCurve</c>·<c>secondaryOpacity</c>)는
+/// 기본값이 아닐 때만 쓴다(1.14.172 이하 앱은 모르는 키를 받지 않음 — 올리기·패키지 내보내기는 지금 앱 버전을 최소 앱 버전으로 적으므로 예전 앱에는 설치되지 않음).
 /// 없는 키는 기본값. 엄격하게 읽으면(상점 에셋) 모르는 키·범위 밖 값·틀린 이름을 문제로 남기고, 느슨하게 읽으면(내 브러시) 범위 안으로 맞춘다.
 /// </summary>
 public static class BrushFormat
@@ -20,7 +23,7 @@ public static class BrushFormat
     public const string FileFormat = "chickxel-brush";
     public const int FileVersion = 1;
 
-    private sealed record IntField(string Key, int Min, int Max, Func<BrushPreset, int> Get, Func<BrushPreset, int, BrushPreset> Set);
+    private sealed record IntField(string Key, int Min, int Max, Func<BrushPreset, int> Get, Func<BrushPreset, int, BrushPreset> Set, int? WriteUnless = null);
 
     private static readonly IntField[] Ints =
     [
@@ -41,9 +44,65 @@ public static class BrushFormat
         new("saturationJitter", 0, 100, p => p.SaturationJitter, (p, v) => p with { SaturationJitter = v }),
         new("brightnessJitter", 0, 100, p => p.BrightnessJitter, (p, v) => p with { BrightnessJitter = v }),
         new("colorPeriod", BrushPreset.MinColorPeriod, BrushPreset.MaxColorPeriod, p => p.ColorPeriod, (p, v) => p with { ColorPeriod = v }),
+        // 아래는 기본값이면 쓰지 않는다(예전 앱이 읽을 수 있게)
+        new("angle", 0, BrushPreset.MaxAngle, p => p.Angle, (p, v) => p with { Angle = v }, 0),
+        new("roundness", BrushPreset.MinRoundness, 100, p => p.Roundness, (p, v) => p with { Roundness = v }, 100),
+        new("count", 1, BrushPreset.MaxCount, p => p.Count, (p, v) => p with { Count = v }, 1),
+        new("angleJitter", 0, 180, p => p.AngleJitter, (p, v) => p with { AngleJitter = v }, 0),
+        new("opacityJitter", 0, 100, p => p.OpacityJitter, (p, v) => p with { OpacityJitter = v }, 0),
+        new("secondaryOpacity", 1, 100, p => p.SecondaryOpacity, (p, v) => p with { SecondaryOpacity = v }, 100),
+        new("flow", 1, 100, p => p.Flow, (p, v) => p with { Flow = v }, 100),
+        new("airbrushRate", 1, 60, p => p.AirbrushRate, (p, v) => p with { AirbrushRate = v }, 20),
+        new("mix", 0, 100, p => p.Mix, (p, v) => p with { Mix = v }, 0),
+        new("textureScale", 1, BrushPreset.MaxTextureScale, p => p.TextureScale, (p, v) => p with { TextureScale = v }, 1),
+        new("textureAngle", 0, 179, p => p.TextureAngle, (p, v) => p with { TextureAngle = v }, 0),
+        new("dualSize", 1, BrushFootprint.MaxSize, p => p.DualSize, (p, v) => p with { DualSize = v }, 4),
+        new("dualScatter", 0, BrushPreset.MaxPositionJitter, p => p.DualScatter, (p, v) => p with { DualScatter = v }, 3),
+        new("dualCount", 1, BrushPreset.MaxDualCount, p => p.DualCount, (p, v) => p with { DualCount = v }, 3),
+        new("hairs", 2, BrushPreset.MaxHairs, p => p.Hairs, (p, v) => p with { Hairs = v }, 12),
+        new("inkLength", 0, BrushPreset.MaxInkLength, p => p.InkLength, (p, v) => p with { InkLength = v }, 0),
+        new("reach", 2, BrushPreset.MaxReach, p => p.Reach, (p, v) => p with { Reach = v }, 24),
+        new("sketchDensity", 1, 100, p => p.SketchDensity, (p, v) => p with { SketchDensity = v }, 30),
     ];
 
-    private static readonly HashSet<string> Keys = [.. Ints.Select(f => f.Key), "name", "shape", "texture", "taperOpacity", "colorSource", "tip", "tipAlpha"];
+    private static readonly HashSet<string> Keys =
+    [
+        .. Ints.Select(f => f.Key), "name", "shape", "texture", "taperOpacity", "colorSource", "tip", "tipAlpha", "followStroke", "flipJitter", "colorCurve", "softEdge",
+        "buildUp", "airbrush", "textureInvert", "blend", "tipOrder", "dualMode", "dualShape", "engine", "textureImage", "extraTips", "dynamics",
+    ];
+
+    /// <summary>켜졌을 때만 쓰는 켜기/끄기 값(1.14.173부터).</summary>
+    private static readonly (string Key, Func<BrushPreset, bool> Get, Func<BrushPreset, bool, BrushPreset> Set)[] Flags =
+    [
+        ("followStroke", p => p.FollowStroke, (p, v) => p with { FollowStroke = v }),
+        ("flipJitter", p => p.FlipJitter, (p, v) => p with { FlipJitter = v }),
+        ("buildUp", p => p.BuildUp, (p, v) => p with { BuildUp = v }),
+        ("airbrush", p => p.Airbrush, (p, v) => p with { Airbrush = v }),
+        ("textureInvert", p => p.TextureInvert, (p, v) => p with { TextureInvert = v }),
+    ];
+
+    private static readonly HashSet<string> DynamicKeys = ["input", "target", "min", "max", "curve", "length"];
+
+    /// <summary>1.14.172 이하 앱이 모르는 키(기본값이 아닐 때만 써짐).</summary>
+    private static readonly string[] KeysSince173 =
+    [
+        "angle", "roundness", "count", "angleJitter", "opacityJitter", "followStroke", "flipJitter", "secondaryOpacity", "colorCurve", "softEdge",
+        "flow", "buildUp", "airbrush", "airbrushRate", "blend", "mix", "textureScale", "textureAngle", "textureInvert", "textureImage",
+        "extraTips", "tipOrder", "dualMode", "dualShape", "dualSize", "dualScatter", "dualCount", "dynamics", "engine", "hairs", "inkLength", "reach", "sketchDensity",
+    ];
+
+    /// <summary>
+    /// 이 브러시를 읽을 수 있는 가장 낮은 앱 버전: 1.14.173부터 생긴 값(<see cref="KeysSince173"/>·새 무늬·새 색 방법)을 쓰면 그 버전, 커스텀 모양이 있으면 1.14.171,
+    /// 아니면 1.14.170(공식 브러시 패키지의 최소 앱 버전 — 서버도 같은 규칙으로 막는다).
+    /// </summary>
+    public static string RequiredAppVersion(BrushPreset preset)
+    {
+        var p = preset.Normalized();
+        var o = Write(p);
+        if (KeysSince173.Any(o.ContainsKey) || p.Texture > BrushTexture.Ordered || p.ColorSource > BrushColorSource.AlongStroke)
+            return Assets.AssetKinds.BrushEngineMinAppVersion;
+        return p.Tip is null ? Assets.AssetKinds.BrushMinAppVersion : Assets.AssetKinds.BrushTipMinAppVersion;
+    }
 
     /// <summary>브러시 값의 JSON(이름표는 넣지 않음).</summary>
     public static JsonObject Write(BrushPreset preset)
@@ -57,13 +116,35 @@ public static class BrushFormat
             ["taperOpacity"] = p.TaperOpacity,
             ["colorSource"] = EnumName(p.ColorSource),
         };
-        foreach (var f in Ints) o[f.Key] = f.Get(p);
+        foreach (var f in Ints)
+            if (f.WriteUnless is not { } skip || f.Get(p) != skip) o[f.Key] = f.Get(p);
+        foreach (var (key, get, _) in Flags)
+            if (get(p)) o[key] = true;
+        if (p.ColorCurve != BrushColorCurve.PingPong) o["colorCurve"] = EnumName(p.ColorCurve);
+        if (p.SoftEdge != BrushSoftEdge.Linear) o["softEdge"] = EnumName(p.SoftEdge);
+        if (p.Blend != BrushBlend.Normal) o["blend"] = EnumName(p.Blend);
+        if (p.TipOrder != BrushTipOrder.Sequence) o["tipOrder"] = EnumName(p.TipOrder);
+        if (p.DualMode != BrushDualMode.Off) o["dualMode"] = EnumName(p.DualMode);
+        if (p.DualShape != BrushShape.Circle) o["dualShape"] = EnumName(p.DualShape);
+        if (p.Engine != BrushEngine.Stamp) o["engine"] = EnumName(p.Engine);
         // 커스텀 모양은 있을 때만 쓴다(1.14.170 앱은 모르는 키를 받지 않음 — 그런 브러시는 1.14.171부터).
         if (p.Tip is { } tip)
         {
             o["tip"] = Convert.ToBase64String(tip.Png);
             o["tipAlpha"] = p.TipAlpha;
         }
+        if (p.TextureImage is { } texture) o["textureImage"] = Convert.ToBase64String(texture.Png);
+        if (p.ExtraTips.Count > 0) o["extraTips"] = new JsonArray([.. p.ExtraTips.Select(t => (JsonNode)Convert.ToBase64String(t.Png))]);
+        if (p.Dynamics.Count > 0)
+            o["dynamics"] = new JsonArray([.. p.Dynamics.Select(d => (JsonNode)new JsonObject
+            {
+                ["input"] = EnumName(d.Input),
+                ["target"] = EnumName(d.Target),
+                ["min"] = d.Min,
+                ["max"] = d.Max,
+                ["curve"] = d.Curve.ToString(),
+                ["length"] = d.Length,
+            })]);
         return o;
     }
 
@@ -87,6 +168,13 @@ public static class BrushFormat
             Shape = ReadEnum(o["shape"], BrushShape.Circle, prefix + "shape", context),
             Texture = ReadEnum(o["texture"], BrushTexture.None, prefix + "texture", context),
             ColorSource = ReadEnum(o["colorSource"], BrushColorSource.Primary, prefix + "colorSource", context),
+            ColorCurve = ReadEnum(o["colorCurve"], BrushColorCurve.PingPong, prefix + "colorCurve", context),
+            SoftEdge = ReadEnum(o["softEdge"], BrushSoftEdge.Linear, prefix + "softEdge", context),
+            Blend = ReadEnum(o["blend"], BrushBlend.Normal, prefix + "blend", context),
+            TipOrder = ReadEnum(o["tipOrder"], BrushTipOrder.Sequence, prefix + "tipOrder", context),
+            DualMode = ReadEnum(o["dualMode"], BrushDualMode.Off, prefix + "dualMode", context),
+            DualShape = ReadEnum(o["dualShape"], BrushShape.Circle, prefix + "dualShape", context),
+            Engine = ReadEnum(o["engine"], BrushEngine.Stamp, prefix + "engine", context),
         };
         if (o["tip"] is { } tipNode)
         {
@@ -103,6 +191,41 @@ public static class BrushFormat
             if (AssetJson.TryBool(taperOpacity, out bool value)) preset = preset with { TaperOpacity = value };
             else if (strict) context.Bad(prefix + "taperOpacity");
         }
+        foreach (var (key, _, set) in Flags)
+        {
+            if (o[key] is not { } flag) continue;
+            if (AssetJson.TryBool(flag, out bool value)) preset = set(preset, value);
+            else if (strict) context.Bad(prefix + key);
+        }
+        if (o["textureImage"] is { } textureNode)
+        {
+            if (ReadTip(textureNode) is { } texture) preset = preset with { TextureImage = texture };
+            else if (strict) context.Bad(prefix + "textureImage");
+        }
+        if (o["extraTips"] is { } extraNode)
+        {
+            var tips = new List<BrushTip>();
+            if (extraNode is JsonArray array && array.Count <= BrushPreset.MaxExtraTips)
+                foreach (var item in array)
+                {
+                    if (item is not null && ReadTip(item) is { } extra) tips.Add(extra);
+                    else if (strict) context.Bad(prefix + "extraTips");
+                }
+            else if (strict) context.Bad(prefix + "extraTips");
+            preset = preset with { ExtraTips = new BrushList<BrushTip>(tips) };
+        }
+        if (o["dynamics"] is { } dynamicsNode)
+        {
+            var list = new List<BrushDynamic>();
+            if (dynamicsNode is JsonArray array && array.Count <= BrushPreset.MaxDynamics)
+                foreach (var item in array)
+                {
+                    if (ReadDynamic(item, strict) is { } dynamic) list.Add(dynamic);
+                    else if (strict) context.Bad(prefix + "dynamics");
+                }
+            else if (strict) context.Bad(prefix + "dynamics");
+            preset = preset with { Dynamics = new BrushList<BrushDynamic>(list) };
+        }
         foreach (var f in Ints)
         {
             if (o[f.Key] is not { } node) continue;
@@ -110,6 +233,34 @@ public static class BrushFormat
             else if (strict) context.Bad(prefix + f.Key);
         }
         return context.Issues.Count > before ? null : preset.Normalized();
+    }
+
+    /// <summary>입력 → 값 연결 하나(<c>{ "input", "target", "min", "max", "curve": "x,y …", "length" }</c>). 엄격하면 모르는 키·틀린 값은 null.</summary>
+    private static BrushDynamic? ReadDynamic(JsonNode? node, bool strict)
+    {
+        if (node is not JsonObject o) return null;
+        if (strict && o.Any(pair => !DynamicKeys.Contains(pair.Key))) return null;
+        var context = new AssetReadContext("dynamic", strict);
+        var input = ReadEnum(o["input"], BrushInputKind.Pressure, "input", context);
+        var target = ReadEnum(o["target"], BrushTarget.Size, "target", context);
+        if (strict && (o["input"] is null || o["target"] is null)) return null;
+        var (lo, hi) = BrushDynamic.Range(target);
+        int Int(string key, int fallback, int min, int max)
+        {
+            if (o[key] is not { } n) return fallback;
+            if (AssetJson.TryInt(n, out int v) && (!strict || v >= min && v <= max)) return v;
+            if (strict) context.Bad(key);
+            return fallback;
+        }
+        int lowValue = Int("min", 0, lo, hi), highValue = Int("max", 100, lo, hi), length = Int("length", 64, BrushDynamic.MinLength, BrushDynamic.MaxLength);
+        var curve = BrushCurve.Linear;
+        if (o["curve"] is { } curveNode)
+        {
+            if (BrushCurve.Parse(AssetJson.String(curveNode)) is { } parsed) curve = parsed;
+            else if (strict) context.Bad("curve");
+        }
+        if (context.Issues.Count > 0) return null;
+        return new BrushDynamic { Input = input, Target = target, Min = lowValue, Max = highValue, Curve = curve, Length = length }.Normalized();
     }
 
     /// <summary>base64 PNG 모양(<see cref="BrushTip.FromPng"/>). 아니면 null.</summary>

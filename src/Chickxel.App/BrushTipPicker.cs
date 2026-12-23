@@ -23,7 +23,10 @@ internal sealed class BrushTipPicker : StackPanel
     private readonly TextBlock _empty;
     private bool _updating;
 
-    public BrushTipPicker(EditorContext ctx, Func<Window?> owner, Func<string, Control, Control> row, Action<BrushTip> use, Action<bool> setAlpha, Action<string> status)
+    /// <param name="setAlpha">투명도 쓰기를 넣는 동작. null이면 투명도 쓰기 칸을 두지 않는다(그림 무늬처럼 투명도가 뜻 없는 곳).</param>
+    /// <param name="label">고르기 줄 이름(null = "모양").</param>
+    public BrushTipPicker(EditorContext ctx, Func<Window?> owner, Func<string, Control, Control> row, Action<BrushTip> use, Action<bool>? setAlpha, Action<string> status,
+        string? label = null)
     {
         _ctx = ctx;
         _owner = owner;
@@ -38,7 +41,7 @@ internal sealed class BrushTipPicker : StackPanel
         };
         _alpha = Ui.Check(UiStrings.BrushTip_Alpha).Tip(UiStrings.BrushTip_AlphaTip);
         _alpha.Focusable = false;
-        _alpha.IsCheckedChanged += (_, _) => { if (!_updating) setAlpha(_alpha.On()); };
+        _alpha.IsCheckedChanged += (_, _) => { if (!_updating) setAlpha?.Invoke(_alpha.On()); };
         var make = Ui.Button(VectorIcon.ChevronDown, UiStrings.BrushTip_Make, iconAfter: true).Tip(UiStrings.BrushTip_MakeTip);
         make.Focusable = false;
         make.Click += (_, _) => PopupMenus.Show(make, MakeMenu(), Avalonia.Controls.PlacementMode.BottomEdgeAlignedLeft);
@@ -54,7 +57,10 @@ internal sealed class BrushTipPicker : StackPanel
             Text = UiStrings.BrushTip_Empty, TextWrapping = TextWrapping.Wrap, Foreground = AppTheme.DimTextBrush, FontSize = AppTheme.SmallFontSize,
             Margin = new Thickness(3, 0, 3, 2), MaxWidth = 300, HorizontalAlignment = HorizontalAlignment.Left,
         };
-        Children.AddRange([row(UiStrings.BrushTip_List, _list), _empty, _alpha, new WrapPanel { Orientation = Orientation.Horizontal, Children = { make, maker, manage } }]);
+        Children.Add(row(label ?? UiStrings.BrushTip_List, _list));
+        Children.Add(_empty);
+        if (setAlpha is not null) Children.Add(_alpha);
+        Children.Add(new WrapPanel { Orientation = Orientation.Horizontal, Children = { make, maker, manage } });
     }
 
     /// <summary>받은·만든 모양 중 첫 것(커스텀 칸을 처음 누를 때 쓸 모양). 없으면 null.</summary>

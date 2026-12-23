@@ -77,6 +77,11 @@ public static class AssetKinds
 
     /// <summary>브러시 모양과 커스텀 모양이 든 브러시를 처음 읽는 앱 버전.</summary>
     public const string BrushTipMinAppVersion = "1.14.171";
+    /// <summary>
+    /// 브러시의 새 설정(도장 각도·둥글기·개수·새 흔들림·새 무늬·새 색 방법·겹쳐 칠하기·섞기 모드·물감 섞기·이중 브러시·입력 연결·엔진 등 —
+    /// <see cref="IO.BrushFormat.RequiredAppVersion"/>)을 처음 읽는 앱 버전.
+    /// </summary>
+    public const string BrushEngineMinAppVersion = "1.14.173";
 
     public static IReadOnlyList<AssetKindDefinition> All { get; } =
     [
