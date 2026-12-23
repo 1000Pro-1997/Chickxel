@@ -29,13 +29,13 @@ internal sealed class ShapeSetSidePanel : UserControl
             // 고르기 처리 중에 탭을 바꾸면 목록이 다시 채워지므로 다음 차례에
             Dispatcher.UIThread.Post(() => _edit(set.Id));
         };
-        AssetMenu.Attach<StampSet>(_list, set => Ui.WindowOf(this) is Window owner
+        AssetMenu.Attach<StampSet>(_list, set => TopLevel.GetTopLevel(this) is Window owner
             ? ShapeSetActions.Menu(() => owner, _ctx, set, s => Dispatcher.UIThread.Post(() => _edit(s.Id)))
             : []);
         AppAssets.WarmLatest();
         var newSet = Ui.ActionButton(VectorIcon.Plus, UiStrings.ShapeSide_NewSet, (_, _) =>
         {
-            if (Ui.WindowOf(this) is Window owner && ShapeSetActions.New(owner, _ctx) is { } set) _edit(set.Id);
+            if (TopLevel.GetTopLevel(this) is Window owner && ShapeSetActions.New(owner, _ctx) is { } set) _edit(set.Id);
         }).Tip(UiStrings.ShapePen_NewSetTip);
         var maker = Ui.Button(VectorIcon.Sparkles, UiStrings.ShapeSide_OpenMaker, (_, _) => EffectMakerWindow.OpenPage(MakerPage.ShapeSets))
             .Tip(UiStrings.ShapeSide_OpenMakerTip);
