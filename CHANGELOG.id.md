@@ -2,6 +2,25 @@
 
 File ini adalah terjemahan dari CHANGELOG.md (teks asli berbahasa Inggris) yang menggunakan judul versi yang sama.
 
+## v1.14.173 (2026-12-24)
+
+### Mesin kuas, penumpukan, mode campur, dan kurva input
+- Kuas kini punya **Mesin**: Cap, Bulu (bulu yang mengering), Pita (mata pena pipih yang tak putus), Sketsa (garis tambahan ke titik terdekat), dan Partikel (percikan yang terbang lalu jatuh).
+- **Penumpukan** menggelapkan bagian yang bertumpuk sesuai aliran, dan **Airbrush** terus menyemprot saat pena diam. Tiap kuas bisa memakai mode campur (Kalikan, Layar, Tindih, Tambah, Gelapkan, Terangkan, Di belakang, Warna), dan **Campur cat** menyeret warna di bawahnya.
+- Pola bisa diskalakan, diputar, dan dibalik (garis yang diputar jadi arsiran) atau diambil dari gambar. Kuas bisa mengecap beberapa bentuk berurutan atau acak, dan **Kuas ganda** hanya melukis di tempat cap kedua bertumpuk, atau melubanginya.
+- **Tautan input** menghubungkan tekanan, kecepatan, jarak, pudar, arah goresan, acak, kemiringan pena, atau putaran pena ke ukuran, opasitas, aliran, sudut, kebulatan, sebaran, rona, saturasi, kecerahan, atau warna sekunder melalui kurva. Klik kurva kecil untuk mengeditnya dalam ukuran besar.
+- Paket kuas yang memakai pengaturan ini memerlukan aplikasi 1.14.173 atau lebih baru.
+
+### AI kuas dan kuas bawaan yang dianggap diterima dari situs
+- Bengkel › **Kuas** punya panel **AI**: jelaskan kuas yang Anda mau, lalu AI mengatur nilainya dan menyempurnakannya sambil melihat goresan contoh.
+- Tujuh kuas bawaan kini kuas resmi yang diterima (ikon bola dunia) seperti dari situs, sehingga bisa diperbarui. Kuas bawaan yang belum diubah dari versi lama diganti olehnya; **Pulihkan kuas bawaan** di pengelola aset mengembalikan yang dihapus.
+- 21 kuas resmi baru di situs memakai mesin baru: bulu kering, pita tinta, pensil sketsa, percikan api, sapuan cat air, daun berguguran, padang rumput, arsiran, raster komik, dan lainnya.
+
+### Menu klik kanan di daftar Bengkel
+- Daftar kuas, bentuk kuas, set pena bentuk, dan gradien di Bengkel, serta daftar set di samping kanvas saat mengedit set, punya menu klik kanan.
+- Pakai di alat, ganti nama, duplikat, ekspor, terbitkan, salin ke aset Anda, **Perbarui ke versi terbaru** untuk aset dari situs, tampilkan di pengelola aset, dan hapus.
+- Berpindah gradien, bentuk kuas, atau set di Bengkel tidak lagi menanyakan penyimpanan perubahan yang tidak Anda buat.
+
 ## v1.14.172 (2026-12-22)
 
 ### Bengkel: kuas, set pena bentuk, dan gradien

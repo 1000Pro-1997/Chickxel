@@ -2,6 +2,25 @@
 
 Esta es una traducción de CHANGELOG.md (original en inglés) con los mismos encabezados de versión.
 
+## v1.14.173 (2026-12-24)
+
+### Motores de pincel, acumulación, modos de fusión y curvas de entrada
+- Los pinceles tienen un **Motor**: Sello, Cerdas (pelos que se secan), Cinta (una plumilla plana continua), Boceto (líneas extra a puntos cercanos) y Partículas (chispas que saltan y caen).
+- **Acumulación** oscurece las zonas superpuestas según el flujo, y **Aerógrafo** sigue rociando aunque no muevas el lápiz. Cada pincel puede usar un modo de fusión (Multiplicar, Trama, Superponer, Sumar, Oscurecer, Aclarar, Detrás, Color) y **Mezcla de pintura** arrastra el color de debajo.
+- Las texturas se pueden escalar, girar e invertir (líneas giradas = sombreado de trazos) o salir de una imagen. Un pincel puede estampar varias formas en orden o al azar, y el **Pincel doble** pinta solo donde se superpone un segundo sello, o lo recorta.
+- Los **Vínculos de entrada** unen presión, velocidad, distancia, desvanecimiento, dirección del trazo, azar, inclinación o giro del lápiz con tamaño, opacidad, flujo, ángulo, redondez, dispersión, tono, saturación, brillo o color secundario mediante una curva. Haz clic en la curva pequeña para editarla en grande.
+- Los paquetes de pinceles que usan estos ajustes necesitan la app 1.14.173 o posterior.
+
+### IA de pinceles y pinceles predeterminados como recibidos del sitio web
+- Taller › **Pinceles** tiene un panel de **IA**: describe un pincel y la IA ajusta sus valores y los refina mirando trazos de muestra.
+- Los siete pinceles predeterminados ahora son pinceles oficiales recibidos (icono de globo), como los del sitio web, y pueden actualizarse. Los predeterminados sin cambios de versiones anteriores se sustituyen por ellos; **Restaurar pinceles predeterminados** en el gestor de recursos devuelve los eliminados.
+- 21 pinceles oficiales nuevos en el sitio web usan los motores nuevos: cerdas secas, cinta de tinta, lápiz de boceto, chispas, aguada, hojas que caen, prado, sombreado de trazos, trama de cómic y más.
+
+### Menús contextuales en las listas del Taller
+- Las listas de pinceles, formas de pincel, sets de pluma de formas y degradados del Taller, y la lista de sets junto al lienzo al editar un set, tienen menú contextual.
+- Usar en la herramienta, renombrar, duplicar, exportar, publicar, copiar a tus recursos, **Actualizar a la última versión** para recursos del sitio web, mostrar en el gestor de recursos y eliminar.
+- Cambiar de degradado, forma de pincel o set en el Taller ya no pide guardar cambios que no hiciste.
+
 ## v1.14.172 (2026-12-22)
 
 ### Taller: pinceles, sets de pluma de formas y degradados

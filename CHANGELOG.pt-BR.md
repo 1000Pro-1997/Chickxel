@@ -2,6 +2,25 @@
 
 Esta é uma tradução do CHANGELOG.md (original em inglês) com os mesmos títulos de versão.
 
+## v1.14.173 (2026-12-24)
+
+### Motores de pincel, acúmulo, modos de mesclagem e curvas de entrada
+- Os pincéis têm um **Motor**: Carimbo, Cerdas (pelos que secam), Fita (uma pena chata contínua), Esboço (linhas extras até pontos próximos) e Partículas (faíscas que voam e caem).
+- **Acúmulo** escurece as sobreposições conforme o fluxo, e **Aerógrafo** continua borrifando com a caneta parada. Cada pincel pode usar um modo de mesclagem (Multiplicar, Tela, Sobrepor, Adicionar, Escurecer, Clarear, Atrás, Cor) e **Mistura de tinta** arrasta a cor de baixo.
+- Texturas podem ser escaladas, giradas e invertidas (linhas giradas viram hachura) ou vir de uma imagem. Um pincel pode carimbar várias formas em ordem ou ao acaso, e o **Pincel duplo** pinta só onde um segundo carimbo se sobrepõe, ou recorta essa área.
+- Os **Vínculos de entrada** ligam pressão, velocidade, distância, esmaecimento, direção do traço, aleatório, inclinação ou giro da caneta a tamanho, opacidade, fluxo, ângulo, redondeza, dispersão, matiz, saturação, brilho ou cor secundária por uma curva. Clique na curva pequena para editá-la grande.
+- Pacotes de pincéis que usam esses ajustes exigem o app 1.14.173 ou mais recente.
+
+### IA de pincéis e pincéis padrão como recebidos do site
+- Oficina › **Pincéis** tem um painel de **IA**: descreva um pincel e a IA define os valores e os refina olhando traços de exemplo.
+- Os sete pincéis padrão agora são pincéis oficiais recebidos (ícone de globo), como os do site, e podem ser atualizados. Pincéis padrão sem alterações de versões anteriores são substituídos por eles; **Restaurar pincéis padrão** no gerenciador de recursos traz de volta os excluídos.
+- 21 novos pincéis oficiais no site usam os novos motores: cerdas secas, fita de tinta, lápis de esboço, faíscas, aguada, folhas caindo, campo, hachura, retícula de quadrinhos e mais.
+
+### Menus de clique direito nas listas da Oficina
+- As listas de pincéis, formas de pincel, conjuntos de caneta de formas e degradês da Oficina, e a lista de conjuntos ao lado da tela ao editar um conjunto, têm menu de clique direito.
+- Usar na ferramenta, renomear, duplicar, exportar, publicar, copiar para seus recursos, **Atualizar para a versão mais recente** em recursos do site, mostrar no gerenciador de recursos e excluir.
+- Trocar de degradê, forma de pincel ou conjunto na Oficina não pede mais para salvar mudanças que você não fez.
+
 ## v1.14.172 (2026-12-22)
 
 ### Oficina: pincéis, conjuntos de caneta de formas e degradês

@@ -2,6 +2,25 @@
 
 Bu dosya, CHANGELOG.md dosyasının (İngilizce asıl metin) aynı sürüm başlıklarını kullanan çevirisidir.
 
+## v1.14.173 (2026-12-24)
+
+### Fırça motorları, birikme, karışım modları ve giriş eğrileri
+- Fırçaların artık bir **Motor**'u var: Damga, Kıl (kuruyan kıllar), Şerit (kesintisiz yassı uç), Eskiz (yakın noktalara ek çizgiler) ve Parçacık (sıçrayıp düşen kıvılcımlar).
+- **Birikme** üst üste gelen yerleri akış miktarınca koyulaştırır, **Airbrush** kalem dururken de püskürtmeye devam eder. Her fırça bir karışım modu (Çarp, Ekran, Bindirme, Ekle, Koyulaştır, Açıklaştır, Arkaya, Renk) kullanabilir ve **Boya karıştırma** alttaki rengi sürükler.
+- Desenler ölçeklenebilir, döndürülebilir ve tersine çevrilebilir (döndürülmüş çizgiler tarama olur) ya da bir resimden gelebilir. Bir fırça birkaç şekli sırayla veya rastgele basabilir; **Çift fırça** yalnızca ikinci damganın çakıştığı yere boyar ya da orayı keser.
+- **Giriş bağlantıları** basınç, hız, mesafe, solma, çizgi yönü, rastgele, kalem eğimi veya kalem dönüşünü bir eğriyle boyut, opaklık, akış, açı, yuvarlaklık, saçılma, ton, doygunluk, parlaklık veya ikincil renge bağlar. Büyük düzenlemek için küçük eğriye tıklayın.
+- Bu ayarları kullanan fırça paketleri uygulamanın 1.14.173 veya sonraki sürümünü ister.
+
+### Fırça yapay zekası ve web sitesinden alınmış sayılan varsayılan fırçalar
+- Atölye › **Fırçalar** sayfasında bir **AI** paneli var: istediğiniz fırçayı anlatın, yapay zeka değerlerini ayarlayıp örnek çizgilere bakarak inceltir.
+- Yedi varsayılan fırça artık web sitesinden alınanlar gibi resmi alınmış fırçalardır (küre simgesi) ve güncellenebilir. Önceki sürümlerden kalan değiştirilmemiş varsayılan fırçaların yerini alırlar; varlık yöneticisindeki **Varsayılan fırçaları geri yükle** silinenleri geri getirir.
+- Web sitesinde yeni motorları kullanan 21 yeni resmi fırça var: kuru kıl, mürekkep şeridi, eskiz kalemi, kıvılcımlar, suluboya yıkama, düşen yapraklar, çayır, tarama, çizgi roman tramı ve daha fazlası.
+
+### Atölye listelerinde sağ tık menüleri
+- Atölye'deki fırça, fırça şekli, şekil kalemi seti ve gradyan listelerinde ve bir seti tuvalde düzenlerken yandaki set listesinde sağ tık menüsü var.
+- Araçta kullan, yeniden adlandır, çoğalt, dışa aktar, yayımla, varlıklarıma kopyala, web sitesi varlıkları için **En son sürüme güncelle**, varlık yöneticisinde göster ve sil.
+- Atölye'de gradyan, fırça şekli veya set değiştirirken artık yapmadığınız değişiklikleri kaydetmek isteyip istemediğiniz sorulmuyor.
+
 ## v1.14.172 (2026-12-22)
 
 ### Atölye: fırçalar, şekil kalemi setleri ve gradyanlar

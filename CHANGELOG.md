@@ -2,6 +2,25 @@
 
 When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This English file is the original; write the same section in Korean in `CHANGELOG.ko.md` with the same heading (`## vX.Y.Z (date)`). Optional `CHANGELOG.<language>.md` files use the same headings. Inside a section, give each change a one-line summary subheading (`### Subheading`) followed directly by two to five short bullet points (`- Sentence`). The release notes and the app's update window read these version sections, preferring the selected UI language and falling back to English.
 
+## v1.14.173 (2026-12-24)
+
+### Brush engines, build-up, blend modes and input curves
+- Brushes have an **Engine**: Stamp, Bristle (hairs that run dry), Ribbon (one continuous flat nib), Sketch (extra lines to nearby points) and Particle (sparks that fly and fall).
+- **Build-up** makes overlaps darker with a flow amount, and **Airbrush** keeps spraying while you hold still. Each brush can use a blend mode (Multiply, Screen, Overlay, Add, Darken, Lighten, Behind, Color) and **Paint mixing** drags the color underneath along.
+- Patterns can be scaled, rotated and inverted (rotated lines make hatching) or come from a picture. A brush can stamp several shapes in order or at random, and a **Dual brush** paints only where a second stamp overlaps, or cuts it out.
+- **Input links** tie pressure, speed, distance, fade, stroke direction, random, pen tilt or pen twist to size, opacity, flow, angle, roundness, scatter, hue, saturation, brightness or secondary color through a curve. Click the small curve to edit it large.
+- Brush packages that use these settings need app 1.14.173 or later.
+
+### Brush AI and default brushes from the website
+- Maker › **Brushes** has an **AI** panel: describe a brush and the AI sets its values and refines them while looking at sample strokes.
+- The seven default brushes are now official received brushes (globe icon) like the ones from the website, so they can be updated. Unchanged default brushes from earlier versions are replaced by them; **Restore default brushes** in the Asset Manager puts deleted ones back.
+- 21 new official brushes on the website use the new engines: dry bristle, ink ribbon, sketchy pencil, sparks, watercolor wash, falling leaves, meadow, hatching, comic tone and more.
+
+### Right-click menus in Maker lists
+- The brush, brush shape, shape pen set and gradient lists in the Maker, and the set list beside the canvas while editing a shape pen set, have right-click menus.
+- Use it in the tool, rename, duplicate, export, publish, copy to your assets, **Update to the latest version** for website assets, show in the Asset Manager and delete.
+- Switching gradients, brush shapes or sets in the Maker no longer asks to save changes you didn't make.
+
 ## v1.14.172 (2026-12-22)
 
 ### Maker: brushes, shape pen sets and gradients
