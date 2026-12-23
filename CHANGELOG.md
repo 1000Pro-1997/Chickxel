@@ -4,6 +4,10 @@ When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This 
 
 ## 미배포
 
+### Heavy effects no longer freeze the app
+- Adding a slow effect (such as a script effect) or changing its values no longer makes the app stop responding; the file list thumbnail of an unsaved document is now made on a worker thread.
+- While a frame is being computed, that frame's part of the effect bar in the timeline is dark and fills up from the left as it progresses.
+
 ### Other fixes and improvements
 - On Windows installs from the old Gpixel days, the browser asked to open "Gpixel" for Chickxel links; it now says Chickxel.
 

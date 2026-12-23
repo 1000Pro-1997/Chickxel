@@ -206,6 +206,9 @@ internal sealed class RenderService : IDisposable
     /// <summary>지금 가진 결과 그림(최신이 아닐 수 있음, 없으면 null) — 상태 표시줄처럼 늦어도 되는 곳.</summary>
     public PixelImage? ShownImage(RenderKey key) => _entries.TryGetValue(key, out var e) ? e.Image : null;
 
+    /// <summary>지금 계산 중(작업에 맡김)이면 그 진행(0~1), 아니면 null(계산을 새로 시작하지 않음).</summary>
+    public double? RunningProgress(RenderKey key) => _entries.TryGetValue(key, out var e) && e.Job is { } job ? job.Progress : null;
+
     /// <summary>계산 중이거나 다시 계산해야 하는지(결과가 최신이 아님).</summary>
     public bool IsPending(RenderKey key) => _entries.TryGetValue(key, out var e) && !e.Fresh;
 

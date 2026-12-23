@@ -2492,8 +2492,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
             _thumbRefresh.Restart();
             return;
         }
-        doc.Thumbnail = project.Flatten(0);
-        SyncUnsaved();
+        doc.RefreshThumbnail(_ctx.EffectCache, SyncUnsaved);
     }
 
     /// <summary>파일 목록의 빨간 점(저장 안 한 변경)과 메모리 썸네일, 도구 막대의 저장·되돌리기 단추를 맞춘다.</summary>

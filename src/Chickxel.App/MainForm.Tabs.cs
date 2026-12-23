@@ -284,7 +284,7 @@ public sealed partial class MainForm
         tab.View = new DocumentView(_ctx.CurrentLayer, _ctx.CurrentFrame, _canvas.View);
         tab.Selection = _ctx.Selection.HasSelection ? _ctx.Selection.Save() : null;
         // 저장 안 한 문서는 파일 목록에 메모리 속 그림을 보인다.
-        if (doc.Project.IsDirty) doc.Thumbnail = doc.Project.Flatten(0);
+        if (doc.Project.IsDirty) doc.RefreshThumbnail(_ctx.EffectCache, SyncUnsaved);
     }
 
     private static readonly SelectionState NoSelection = new(Rectangle.Empty, null, null);
