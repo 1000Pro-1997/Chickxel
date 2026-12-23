@@ -6391,4 +6391,20 @@ A canvas you leave empty (auto), or an empty row, follows another side face draw
   <data name="Brush_InputTiltDirection" xml:space="preserve"><value>Tilt direction</value></data>
   <data name="Brush_InputTwist" xml:space="preserve"><value>Pen twist</value></data>
   <data name="Brush_TargetColorMix" xml:space="preserve"><value>Toward secondary color</value></data>
+  <data name="Prefs_Perf_Tab" xml:space="preserve"><value>Performance</value></data>
+  <data name="Prefs_Perf_MemoryTitle" xml:space="preserve"><value>Memory</value></data>
+  <data name="Prefs_Perf_Release" xml:space="preserve"><value>Reuse large arrays and give back unused memory</value></data>
+  <data name="Prefs_Perf_ReleaseInfo" xml:space="preserve"><value>When on, script effects reuse the large number arrays they used to allocate for every frame, and when rendering has stopped for 2 seconds and the app holds more than 512 MB, unused memory is given back to the system (at most once every 10 seconds). The app may pause very briefly while it does this. The resulting images are the same either way.</value></data>
+  <data name="Prefs_Perf_WorkersTitle" xml:space="preserve"><value>Parallel rendering</value></data>
+  <data name="Prefs_Perf_WorkersAuto" xml:space="preserve"><value>Automatic</value></data>
+  <data name="Prefs_Perf_WorkersCount" xml:space="preserve"><value>Jobs</value></data>
+  <data name="Prefs_Perf_WorkersAutoNote" xml:space="preserve"><value>Automatic: {count}</value></data>
+  <data name="Prefs_Perf_WorkersInfo" xml:space="preserve"><value>Sets how many frames and timeline thumbnails are computed at the same time. Automatic uses the smaller of half the CPU cores and one per 2 GB of memory. More jobs are faster, but each job uses its own memory (hundreds of MB per job for heavy effects on large images). Lower it if memory is short. The resulting images are the same.</value></data>
+  <data name="Prefs_Perf_DiskTitle" xml:space="preserve"><value>Disk cache</value></data>
+  <data name="Prefs_Perf_DiskUse" xml:space="preserve"><value>Keep frames pushed out of memory on disk</value></data>
+  <data name="Prefs_Perf_DiskLimit" xml:space="preserve"><value>Maximum size</value></data>
+  <data name="Prefs_Perf_DiskUsage" xml:space="preserve"><value>Using {size} now</value></data>
+  <data name="Prefs_Perf_DiskClear" xml:space="preserve"><value>Clear disk cache</value></data>
+  <data name="Prefs_Perf_DiskClearTip" xml:space="preserve"><value>Deletes all frames kept in the temporary folder. They are computed again when needed.</value></data>
+  <data name="Prefs_Perf_DiskInfo" xml:space="preserve"><value>When computed frames are pushed out of the memory budget (a quarter of RAM, up to 2 GB), they are kept in the temporary folder instead of being discarded and read back instead of recomputed when you see them again. Recomputing a frame with heavy effects takes hundreds of ms; reading it takes about 1 ms. Over the size limit the oldest are deleted first, and everything is deleted when the app closes. The resulting images are the same.</value></data>
 </root>

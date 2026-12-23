@@ -8122,3 +8122,19 @@ UiStrings.BrushMaker_CopyToMine,Salin ke kuasku,Copy to my brushes
 UiStrings.BrushMaker_CopyToMineTip,Menyalin kuas yang diterima ke kuasmu yang bisa diubah (aslinya tetap).,Copies the received brush into your editable brushes (the original stays as is).
 UiStrings.ShapeMaker_CopyToMine,Salin ke set saya,Copy to my sets
 UiStrings.ShapeMaker_CopyToMineTip,Mempertahankan aslinya dan membuat salinan yang bisa diedit di set Anda.,Keeps the received original and makes an editable copy among your sets.
+UiStrings.Prefs_Perf_Tab,Performa,Performance
+UiStrings.Prefs_Perf_MemoryTitle,Memori,Memory
+UiStrings.Prefs_Perf_Release,Pakai ulang array besar dan kembalikan memori yang tak terpakai,Reuse large arrays and give back unused memory
+UiStrings.Prefs_Perf_ReleaseInfo,"Jika aktif, efek skrip memakai ulang array angka besar yang sebelumnya dibuat setiap bingkai, dan saat perhitungan berhenti selama 2 detik dan aplikasi memakai lebih dari 512 MB, memori yang tak terpakai dikembalikan ke sistem (paling sering sekali tiap 10 detik). Aplikasi bisa berhenti sesaat ketika melakukannya. Gambar hasilnya tetap sama.","When on, script effects reuse the large number arrays they used to allocate for every frame, and when rendering has stopped for 2 seconds and the app holds more than 512 MB, unused memory is given back to the system (at most once every 10 seconds). The app may pause very briefly while it does this. The resulting images are the same either way."
+UiStrings.Prefs_Perf_WorkersTitle,Perhitungan paralel,Parallel rendering
+UiStrings.Prefs_Perf_WorkersAuto,Otomatis,Automatic
+UiStrings.Prefs_Perf_WorkersCount,Jumlah tugas,Jobs
+UiStrings.Prefs_Perf_WorkersAutoNote,Otomatis: {count},Automatic: {count}
+UiStrings.Prefs_Perf_WorkersInfo,"Menentukan berapa banyak bingkai dan thumbnail linimasa yang dihitung bersamaan. Otomatis memakai nilai terkecil antara setengah jumlah inti CPU dan satu per 2 GB memori. Lebih banyak tugas lebih cepat, tetapi tiap tugas memakai memorinya sendiri (ratusan MB per tugas untuk efek berat pada gambar besar). Kurangi jika memori sedikit. Gambar hasilnya sama.","Sets how many frames and timeline thumbnails are computed at the same time. Automatic uses the smaller of half the CPU cores and one per 2 GB of memory. More jobs are faster, but each job uses its own memory (hundreds of MB per job for heavy effects on large images). Lower it if memory is short. The resulting images are the same."
+UiStrings.Prefs_Perf_DiskTitle,Cache disk,Disk cache
+UiStrings.Prefs_Perf_DiskUse,Simpan di disk bingkai yang terdorong keluar dari memori,Keep frames pushed out of memory on disk
+UiStrings.Prefs_Perf_DiskLimit,Ukuran maksimum,Maximum size
+UiStrings.Prefs_Perf_DiskUsage,Sedang memakai {size},Using {size} now
+UiStrings.Prefs_Perf_DiskClear,Kosongkan cache disk,Clear disk cache
+UiStrings.Prefs_Perf_DiskClearTip,Menghapus semua bingkai yang disimpan di folder sementara. Bingkai dihitung ulang saat diperlukan.,Deletes all frames kept in the temporary folder. They are computed again when needed.
+UiStrings.Prefs_Perf_DiskInfo,"Saat bingkai yang sudah dihitung terdorong keluar dari anggaran memori (seperempat RAM, maksimal 2 GB), bingkai disimpan di folder sementara alih-alih dibuang, lalu dibaca alih-alih dihitung ulang saat dilihat lagi. Menghitung ulang bingkai dengan efek berat butuh ratusan ms; membacanya sekitar 1 ms. Jika melebihi batas, yang terlama dihapus lebih dulu, dan semuanya dihapus saat aplikasi ditutup. Gambar hasilnya sama.","When computed frames are pushed out of the memory budget (a quarter of RAM, up to 2 GB), they are kept in the temporary folder instead of being discarded and read back instead of recomputed when you see them again. Recomputing a frame with heavy effects takes hundreds of ms; reading it takes about 1 ms. Over the size limit the oldest are deleted first, and everything is deleted when the app closes. The resulting images are the same."

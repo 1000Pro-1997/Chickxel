@@ -8138,3 +8138,19 @@ UiStrings.BrushMaker_CopyToMine,複製到我的筆刷,Copy to my brushes
 UiStrings.BrushMaker_CopyToMineTip,將收到的筆刷複製為可編輯的我的筆刷（原件不變）。,Copies the received brush into your editable brushes (the original stays as is).
 UiStrings.ShapeMaker_CopyToMine,複製到我的集合,Copy to my sets
 UiStrings.ShapeMaker_CopyToMineTip,保留收到的原件，複製為可編輯的我的集合。,Keeps the received original and makes an editable copy among your sets.
+UiStrings.Prefs_Perf_Tab,效能,Performance
+UiStrings.Prefs_Perf_MemoryTitle,記憶體,Memory
+UiStrings.Prefs_Perf_Release,重複使用大型陣列並歸還未使用的記憶體,Reuse large arrays and give back unused memory
+UiStrings.Prefs_Perf_ReleaseInfo,開啟後，腳本效果會在下一次計算中重複使用以前每格都新建的大型數字陣列；計算停止 2 秒後若應用程式占用超過 512 MB，就把未使用的記憶體還給系統（最多每 10 秒一次）。歸還時應用程式可能會極短暫地停頓。無論開啟與否，結果圖像都相同。,"When on, script effects reuse the large number arrays they used to allocate for every frame, and when rendering has stopped for 2 seconds and the app holds more than 512 MB, unused memory is given back to the system (at most once every 10 seconds). The app may pause very briefly while it does this. The resulting images are the same either way."
+UiStrings.Prefs_Perf_WorkersTitle,平行計算,Parallel rendering
+UiStrings.Prefs_Perf_WorkersAuto,自動,Automatic
+UiStrings.Prefs_Perf_WorkersCount,工作數,Jobs
+UiStrings.Prefs_Perf_WorkersAutoNote,自動：{count} 個,Automatic: {count}
+UiStrings.Prefs_Perf_WorkersInfo,設定最多同時計算多少個影格和時間軸縮圖。自動取 CPU 核心數的一半與每 2 GB 記憶體一個兩者中較小的值。越多越快，但每個工作各自占用記憶體（在大圖上用重效果時每個工作數百 MB）。記憶體不足時請調低。結果圖像相同。,"Sets how many frames and timeline thumbnails are computed at the same time. Automatic uses the smaller of half the CPU cores and one per 2 GB of memory. More jobs are faster, but each job uses its own memory (hundreds of MB per job for heavy effects on large images). Lower it if memory is short. The resulting images are the same."
+UiStrings.Prefs_Perf_DiskTitle,磁碟快取,Disk cache
+UiStrings.Prefs_Perf_DiskUse,把擠出記憶體的影格放到磁碟,Keep frames pushed out of memory on disk
+UiStrings.Prefs_Perf_DiskLimit,最大容量,Maximum size
+UiStrings.Prefs_Perf_DiskUsage,目前已用 {size},Using {size} now
+UiStrings.Prefs_Perf_DiskClear,清空磁碟快取,Clear disk cache
+UiStrings.Prefs_Perf_DiskClearTip,刪除暫存資料夾中保存的所有影格。需要時會重新計算。,Deletes all frames kept in the temporary folder. They are computed again when needed.
+UiStrings.Prefs_Perf_DiskInfo,計算好的影格被擠出記憶體預算（記憶體的 1/4，最多 2 GB）時，不丟棄而是放到暫存資料夾，再次檢視時直接讀取而不重新計算。帶重效果的影格重新計算要幾百毫秒，讀取約 1 毫秒。超過容量時先刪最舊的，關閉應用程式時全部刪除。結果圖像相同。,"When computed frames are pushed out of the memory budget (a quarter of RAM, up to 2 GB), they are kept in the temporary folder instead of being discarded and read back instead of recomputed when you see them again. Recomputing a frame with heavy effects takes hundreds of ms; reading it takes about 1 ms. Over the size limit the oldest are deleted first, and everything is deleted when the app closes. The resulting images are the same."

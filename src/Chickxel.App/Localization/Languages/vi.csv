@@ -8122,3 +8122,19 @@ UiStrings.BrushMaker_CopyToMine,Sao chép vào cọ của tôi,Copy to my brushe
 UiStrings.BrushMaker_CopyToMineTip,Sao chép cọ đã nhận vào cọ sửa được của bạn (bản gốc giữ nguyên).,Copies the received brush into your editable brushes (the original stays as is).
 UiStrings.ShapeMaker_CopyToMine,Sao chép vào bộ của tôi,Copy to my sets
 UiStrings.ShapeMaker_CopyToMineTip,Giữ nguyên bản đã nhận và tạo một bản sao có thể sửa trong bộ của bạn.,Keeps the received original and makes an editable copy among your sets.
+UiStrings.Prefs_Perf_Tab,Hiệu năng,Performance
+UiStrings.Prefs_Perf_MemoryTitle,Bộ nhớ,Memory
+UiStrings.Prefs_Perf_Release,Dùng lại mảng lớn và trả lại bộ nhớ không dùng,Reuse large arrays and give back unused memory
+UiStrings.Prefs_Perf_ReleaseInfo,"Khi bật, hiệu ứng script dùng lại các mảng số lớn trước đây phải tạo mới cho mỗi khung hình, và khi việc tính toán đã dừng 2 giây mà ứng dụng giữ hơn 512 MB thì bộ nhớ không dùng sẽ được trả lại cho hệ thống (tối đa 10 giây một lần). Lúc đó ứng dụng có thể khựng lại rất ngắn. Ảnh kết quả vẫn giống nhau dù bật hay tắt.","When on, script effects reuse the large number arrays they used to allocate for every frame, and when rendering has stopped for 2 seconds and the app holds more than 512 MB, unused memory is given back to the system (at most once every 10 seconds). The app may pause very briefly while it does this. The resulting images are the same either way."
+UiStrings.Prefs_Perf_WorkersTitle,Tính song song,Parallel rendering
+UiStrings.Prefs_Perf_WorkersAuto,Tự động,Automatic
+UiStrings.Prefs_Perf_WorkersCount,Số tác vụ,Jobs
+UiStrings.Prefs_Perf_WorkersAutoNote,Tự động: {count},Automatic: {count}
+UiStrings.Prefs_Perf_WorkersInfo,"Đặt số khung hình và ảnh thu nhỏ trên dòng thời gian được tính cùng lúc. Tự động dùng giá trị nhỏ hơn giữa một nửa số nhân CPU và một tác vụ cho mỗi 2 GB bộ nhớ. Càng nhiều càng nhanh, nhưng mỗi tác vụ dùng bộ nhớ riêng (hàng trăm MB mỗi tác vụ với hiệu ứng nặng trên ảnh lớn). Hãy giảm nếu thiếu bộ nhớ. Ảnh kết quả vẫn giống nhau.","Sets how many frames and timeline thumbnails are computed at the same time. Automatic uses the smaller of half the CPU cores and one per 2 GB of memory. More jobs are faster, but each job uses its own memory (hundreds of MB per job for heavy effects on large images). Lower it if memory is short. The resulting images are the same."
+UiStrings.Prefs_Perf_DiskTitle,Bộ nhớ đệm trên đĩa,Disk cache
+UiStrings.Prefs_Perf_DiskUse,Giữ trên đĩa các khung hình bị đẩy khỏi bộ nhớ,Keep frames pushed out of memory on disk
+UiStrings.Prefs_Perf_DiskLimit,Dung lượng tối đa,Maximum size
+UiStrings.Prefs_Perf_DiskUsage,Đang dùng {size},Using {size} now
+UiStrings.Prefs_Perf_DiskClear,Xóa bộ nhớ đệm trên đĩa,Clear disk cache
+UiStrings.Prefs_Perf_DiskClearTip,Xóa mọi khung hình được giữ trong thư mục tạm. Chúng sẽ được tính lại khi cần.,Deletes all frames kept in the temporary folder. They are computed again when needed.
+UiStrings.Prefs_Perf_DiskInfo,"Khi các khung hình đã tính bị đẩy ra khỏi ngân sách bộ nhớ (một phần tư RAM, tối đa 2 GB), chúng được giữ trong thư mục tạm thay vì bị bỏ, và khi xem lại sẽ được đọc lên thay vì tính lại. Tính lại một khung hình có hiệu ứng nặng mất hàng trăm ms; đọc lên chỉ khoảng 1 ms. Vượt quá giới hạn thì xóa cái cũ nhất trước, và xóa hết khi đóng ứng dụng. Ảnh kết quả vẫn giống nhau.","When computed frames are pushed out of the memory budget (a quarter of RAM, up to 2 GB), they are kept in the temporary folder instead of being discarded and read back instead of recomputed when you see them again. Recomputing a frame with heavy effects takes hundreds of ms; reading it takes about 1 ms. Over the size limit the oldest are deleted first, and everything is deleted when the app closes. The resulting images are the same."

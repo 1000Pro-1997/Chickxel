@@ -8138,3 +8138,19 @@ UiStrings.BrushMaker_CopyToMine,自分のブラシにコピー,Copy to my brushe
 UiStrings.BrushMaker_CopyToMineTip,受け取ったブラシを直せる自分のブラシにコピーします（元はそのまま）。,Copies the received brush into your editable brushes (the original stays as is).
 UiStrings.ShapeMaker_CopyToMine,自分のセットにコピー,Copy to my sets
 UiStrings.ShapeMaker_CopyToMineTip,受け取った元はそのままにして、編集できる自分のセットにコピーします。,Keeps the received original and makes an editable copy among your sets.
+UiStrings.Prefs_Perf_Tab,パフォーマンス,Performance
+UiStrings.Prefs_Perf_MemoryTitle,メモリ,Memory
+UiStrings.Prefs_Perf_Release,大きな配列を再利用し、使っていないメモリを返す,Reuse large arrays and give back unused memory
+UiStrings.Prefs_Perf_ReleaseInfo,オンにすると、スクリプトエフェクトがフレームごとに作っていた大きな数値配列を次の計算で再利用し、計算が止まって2秒たったときにアプリのメモリが 512 MB を超えていれば、使っていないメモリをシステムに返します（10秒に1回まで）。返す瞬間、アプリがごく短く止まることがあります。結果の画像はオンでもオフでも同じです。,"When on, script effects reuse the large number arrays they used to allocate for every frame, and when rendering has stopped for 2 seconds and the app holds more than 512 MB, unused memory is given back to the system (at most once every 10 seconds). The app may pause very briefly while it does this. The resulting images are the same either way."
+UiStrings.Prefs_Perf_WorkersTitle,同時計算,Parallel rendering
+UiStrings.Prefs_Perf_WorkersAuto,自動,Automatic
+UiStrings.Prefs_Perf_WorkersCount,作業数,Jobs
+UiStrings.Prefs_Perf_WorkersAutoNote,自動: {count} 個,Automatic: {count}
+UiStrings.Prefs_Perf_WorkersInfo,フレームとタイムラインのサムネイルをいくつまで同時に計算するかを決めます。自動は CPU コア数の半分と、メモリ 2 GB ごとに1つの小さいほうです。多いほど速くなりますが、作業ごとに別のメモリを使います（大きな画像に重いエフェクトなら作業あたり数百 MB）。メモリが少ないときは減らしてください。結果の画像は同じです。,"Sets how many frames and timeline thumbnails are computed at the same time. Automatic uses the smaller of half the CPU cores and one per 2 GB of memory. More jobs are faster, but each job uses its own memory (hundreds of MB per job for heavy effects on large images). Lower it if memory is short. The resulting images are the same."
+UiStrings.Prefs_Perf_DiskTitle,ディスクキャッシュ,Disk cache
+UiStrings.Prefs_Perf_DiskUse,メモリからあふれたフレームをディスクに置く,Keep frames pushed out of memory on disk
+UiStrings.Prefs_Perf_DiskLimit,最大容量,Maximum size
+UiStrings.Prefs_Perf_DiskUsage,現在 {size} 使用中,Using {size} now
+UiStrings.Prefs_Perf_DiskClear,ディスクキャッシュを空にする,Clear disk cache
+UiStrings.Prefs_Perf_DiskClearTip,一時フォルダーに置いたフレームをすべて消します。必要なときにまた計算します。,Deletes all frames kept in the temporary folder. They are computed again when needed.
+UiStrings.Prefs_Perf_DiskInfo,計算したフレームがメモリの予算（RAM の 1/4、最大 2 GB）からあふれると、捨てずに一時フォルダーに置き、もう一度見るときは計算し直さず読み込みます。重いエフェクトのフレームは計算し直すと数百 ms かかりますが、読み込みは約 1 ms です。容量を超えると古いものから消し、アプリを閉じるとすべて消します。結果の画像は同じです。,"When computed frames are pushed out of the memory budget (a quarter of RAM, up to 2 GB), they are kept in the temporary folder instead of being discarded and read back instead of recomputed when you see them again. Recomputing a frame with heavy effects takes hundreds of ms; reading it takes about 1 ms. Over the size limit the oldest are deleted first, and everything is deleted when the app closes. The resulting images are the same."
