@@ -8118,3 +8118,7 @@ UiStrings.AssetMenu_UpdateTo,Cập nhật lên bản mới nhất ({version}),Up
 UiStrings.AssetMenu_UpToDate,Đã là bản mới nhất ({version}),Up to date ({version})
 UiStrings.AssetMenu_Updating,Đang tải bản mới nhất của '{name}'…,Downloading the latest '{name}'…
 UiStrings.AssetMenu_Updated,Đã cập nhật '{name}' lên {version}.,Updated '{name}' to {version}.
+UiStrings.BrushMaker_CopyToMine,Sao chép vào cọ của tôi,Copy to my brushes
+UiStrings.BrushMaker_CopyToMineTip,Sao chép cọ đã nhận vào cọ sửa được của bạn (bản gốc giữ nguyên).,Copies the received brush into your editable brushes (the original stays as is).
+UiStrings.ShapeMaker_CopyToMine,Sao chép vào bộ của tôi,Copy to my sets
+UiStrings.ShapeMaker_CopyToMineTip,Giữ nguyên bản đã nhận và tạo một bản sao có thể sửa trong bộ của bạn.,Keeps the received original and makes an editable copy among your sets.

@@ -8134,3 +8134,7 @@ UiStrings.AssetMenu_UpdateTo,Обновить до последней верси
 UiStrings.AssetMenu_UpToDate,Последняя версия ({version}),Up to date ({version})
 UiStrings.AssetMenu_Updating,Загрузка последней версии «{name}»…,Downloading the latest '{name}'…
 UiStrings.AssetMenu_Updated,«{name}» обновлена до {version}.,Updated '{name}' to {version}.
+UiStrings.BrushMaker_CopyToMine,Копировать в мои кисти,Copy to my brushes
+UiStrings.BrushMaker_CopyToMineTip,Копирует полученную кисть в ваши редактируемые кисти (оригинал не меняется).,Copies the received brush into your editable brushes (the original stays as is).
+UiStrings.ShapeMaker_CopyToMine,Копировать в мои наборы,Copy to my sets
+UiStrings.ShapeMaker_CopyToMineTip,Оставляет полученный оригинал и создаёт редактируемую копию среди ваших наборов.,Keeps the received original and makes an editable copy among your sets.
