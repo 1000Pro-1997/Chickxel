@@ -54,8 +54,10 @@ internal sealed class GradientMakerView : UserControl
             if (!_updating && _list.SelectedItem is AssetEntry entry)
                 Dispatcher.UIThread.Post(() => { if (!_shutDown) Switch(() => OpenEntry(entry)); });
         };
-        var newGradient = Ui.Button(VectorIcon.Plus, UiStrings.GradientMaker_New, (_, _) => Switch(NewGradient)).Tip(UiStrings.GradientMaker_NewTip);
-        var duplicate = Ui.Button(VectorIcon.Copy, UiStrings.GradientMaker_Duplicate, (_, _) => Duplicate()).Tip(UiStrings.GradientMaker_DuplicateTip);
+        AssetMenu.Attach<AssetEntry>(_list, GradientMenu);
+        AppAssets.WarmLatest();
+        var newGradient = Ui.ActionButton(VectorIcon.Plus, UiStrings.GradientMaker_New, (_, _) => Switch(NewGradient)).Tip(UiStrings.GradientMaker_NewTip);
+        var duplicate = Ui.ActionButton(VectorIcon.Copy, UiStrings.GradientMaker_Duplicate, (_, _) => Duplicate()).Tip(UiStrings.GradientMaker_DuplicateTip);
         var manage = Ui.Button(VectorIcon.Package, UiStrings.GradientMaker_Manage, (_, _) => AssetManagerWindow.Open(_owner(), AssetKinds.Gradient, _shownId))
             .Tip(UiStrings.GradientMaker_ManageTip);
         var listButtons = new WrapPanel { Orientation = Orientation.Horizontal, Children = { newGradient, duplicate, manage } };
@@ -94,10 +96,11 @@ internal sealed class GradientMakerView : UserControl
 
         // ── 오른쪽: 저장
         _name = new TextBox { Width = 200, Watermark = UiStrings.GradientMaker_NameWatermark };
-        _name.TextChanged += (_, _) => { if (!_updating) Dirty = true; };
+        // TextChanged는 다음 차례에 오므로(_updating으로 못 거름) 넣어 둔 이름과 다를 때만 고침으로 본다
+        _name.TextChanged += (_, _) => { if (_name.Text != _loadedName) Dirty = true; };
         var save = Ui.Button(VectorIcon.Save, UiStrings.GradientMaker_Save, (_, _) => Save()).Tip(UiStrings.GradientMaker_SaveTip);
         var useTool = Ui.Button(VectorIcon.Palette, UiStrings.GradientMaker_UseTool, (_, _) => UseOnTool()).Tip(UiStrings.GradientMaker_UseToolTip);
-        var publish = Ui.Button(VectorIcon.Upload, UiStrings.GradientMaker_Publish, async (_, _) => await PublishAsync()).Tip(UiStrings.GradientMaker_PublishTip);
+        var publish = Ui.ActionButton(VectorIcon.Globe, UiStrings.GradientMaker_Publish, async (_, _) => await PublishAsync()).Tip(UiStrings.GradientMaker_PublishTip);
         _nudge = new PublishNudge(publish, UiStrings.GradientMaker_PublishTip);
         var saveBox = Ui.Group(UiStrings.GradientMaker_SaveTitle, Ui.Stack(Ui.Row(Ui.Label(UiStrings.GradientMaker_Name), _name),
             new WrapPanel { Orientation = Orientation.Horizontal, Children = { save, useTool, publish } }, _status));
@@ -174,6 +177,67 @@ internal sealed class GradientMakerView : UserControl
         ShowStatus(received ? UiStrings.GradientMaker_ReceivedNote : "");
     }
 
+    /// <summary>
+    /// 목록 줄의 오른쪽 버튼 메뉴: 그라데이션 도구에 쓰기·즐겨찾기, 내 것은 이름 바꾸기·복제·올리기, 받은 것은 내 에셋으로 복사·(상점에서 온 것이면) 최신 버전으로 업데이트,
+    /// 그리고 에셋 관리자에서 보기·삭제. 고치던 것을 지우면 새 그라데이션으로 시작한다.
+    /// </summary>
+    private List<object> GradientMenu(AssetEntry entry)
+    {
+        bool mine = AppAssets.IsMine(entry);
+        var items = new List<object>
+        {
+            AssetMenu.Item(VectorIcon.MousePointerClick, UiStrings.GradientMaker_UseTool, () =>
+            {
+                var g = entry.Gradient!;
+                _ctx.GradientStops = g.Stops;
+                _ctx.GradientAlphaStops = g.AlphaStops;
+                _ctx.GradientInterpolation = g.Interpolation;
+                _ctx.GradientDither = g.Dither;
+                _ctx.GradientColorSpace = g.ColorSpace;
+                ShowStatus(UiStrings.GradientMaker_UsedOnTool);
+            }),
+            AssetMenu.Favorite(_owner(), entry),
+            new Separator(),
+        };
+        if (mine)
+        {
+            items.Add(AssetMenu.Item(VectorIcon.Pencil, UiStrings.Assets_Rename, () => Rename(entry)));
+            items.Add(AssetMenu.Item(VectorIcon.Copy, UiStrings.GradientMaker_Duplicate, () => Switch(() =>
+            {
+                OpenEntry(entry);
+                Duplicate();
+            })));
+            items.Add(AssetMenu.Item(VectorIcon.Globe, UiStrings.Assets_Publish, async () => await AssetPublishDialog.RunAsync(_owner(), entry.Id)));
+        }
+        else
+        {
+            items.Add(AssetMenu.Item(VectorIcon.Copy, UiStrings.Assets_CopyToPersonal, () => AppAssets.CopyAsMine(_owner(), entry)));
+            if (AssetMenu.Update(_owner, entry, ShowStatus) is { } update) items.Add(update);
+        }
+        items.Add(new Separator());
+        items.Add(AssetMenu.Item(VectorIcon.Package, UiStrings.EffectPreset_ShowInManager, () => AssetManagerWindow.Open(_owner(), AssetKinds.Gradient, entry.Id)));
+        items.Add(AssetMenu.Item(VectorIcon.Trash, UiStrings.Assets_Delete, () =>
+        {
+            if (AssetMenu.Delete(_owner(), entry) && (AssetId == entry.Id || _shownId == entry.Id)) NewGradient();
+        }));
+        return items;
+    }
+
+    /// <summary>내 그라데이션의 이름을 바꾼다(같은 이름의 내 그라데이션이 있으면 알림). 고치던 것이면 이름 칸도 바꾼다.</summary>
+    private void Rename(AssetEntry entry)
+    {
+        var siblings = AppAssets.Catalog.Available(AssetKinds.Gradient).Where(e => e.Id != entry.Id && AppAssets.IsMine(e)).Select(e => e.Name).ToList();
+        string? name = InputDialog.Ask(_owner(), UiStrings.Assets_Rename, UiStrings.Assets_NamePrompt, entry.Name, siblings)?.Trim();
+        if (string.IsNullOrEmpty(name) || name == entry.Name) return;
+        if (siblings.Any(n => string.Equals(n, name, StringComparison.OrdinalIgnoreCase)))
+        {
+            Ui.Warn(_owner(), string.Format(System.Globalization.CultureInfo.CurrentCulture, UiStrings.Assets_DuplicateName, name), UiStrings.Assets_Rename);
+            return;
+        }
+        if (!AppAssets.Try(_owner(), () => AppAssets.Store.SaveGradient(entry.Id, entry.Gradient! with { Name = name }), UiStrings.Assets_ActionError)) return;
+        if (AssetId == entry.Id && GradientName == entry.Name) SetName(name);
+    }
+
     /// <summary>새 그라데이션(검정 → 흰색)을 시작한다.</summary>
     private void NewGradient()
     {
@@ -202,8 +266,12 @@ internal sealed class GradientMakerView : UserControl
 
     private static string NewName() => UiStrings.FormatGradientMaker_NewName(number: GradientPresetUi.Personal.Count + 1);
 
+    /// <summary>마지막으로 칸에 넣은 이름(<see cref="SetName"/>) — 이와 다를 때만 이름을 고친 것으로 본다.</summary>
+    private string _loadedName = "";
+
     private void SetName(string name)
     {
+        _loadedName = name;
         _updating = true;
         _name.Text = name;
         _updating = false;

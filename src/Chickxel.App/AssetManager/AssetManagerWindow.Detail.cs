@@ -149,10 +149,10 @@ public sealed partial class AssetManagerWindow
         }
 
         var favorite = entry.Kind == AssetKinds.Gradient
-            ? Ui.Button(VectorIcon.Star, entry.Favorite ? UiStrings.GradientPreset_RemoveFavorite : UiStrings.GradientPreset_AddFavorite,
+            ? Ui.ActionButton(VectorIcon.Star, entry.Favorite ? UiStrings.GradientPreset_RemoveFavorite : UiStrings.GradientPreset_AddFavorite,
                 (_, _) => Act(() => AppAssets.Store.SetFavorite(entry.Id, !entry.Favorite)))
             : null;
-        var delete = Ui.Button(VectorIcon.Trash, UiStrings.Assets_Delete, (_, _) => Delete(entry));
+        var delete = Ui.ActionButton(VectorIcon.Trash, UiStrings.Assets_Delete, (_, _) => Delete(entry));
         if (mine)
         {
             bool listed = AssetPublishCheck.IsOwnListed(entry, handle);
@@ -167,14 +167,14 @@ public sealed partial class AssetManagerWindow
                         EffectMakerWindow.OpenFromAnywhere(entry.Id);
                     })
                     : null,
-                entry.Script is not null ? null : Ui.Button(VectorIcon.Pencil, UiStrings.Assets_Rename, (_, _) => Rename(entry)),
+                entry.Script is not null ? null : Ui.ActionButton(VectorIcon.Pencil, UiStrings.Assets_Rename, (_, _) => Rename(entry)),
                 entry.ShapeSet is not null && _main is not null
                     ? Ui.Button(VectorIcon.Image, UiStrings.Assets_EditOnCanvas, (_, _) => EditOnCanvas(entry.Id)).Tip(UiStrings.Assets_EditOwnSetOnCanvasTip)
                     : null,
                 entry.Recipe is null ? null
                     : Ui.Button(VectorIcon.SlidersHorizontal, UiStrings.RecipeParams_Edit, (_, _) => RecipeParametersDialog.Edit(this, entry)).Tip(UiStrings.RecipeParams_EditTip),
                 entry.Kind == AssetKinds.EffectRecipe ? null
-                    : Ui.Button(VectorIcon.Globe, listed ? UiStrings.Assets_PublishNewVersion : UiStrings.Assets_Publish,
+                    : Ui.ActionButton(VectorIcon.Globe, listed ? UiStrings.Assets_PublishNewVersion : UiStrings.Assets_Publish,
                         async (_, _) => await AssetPublishDialog.RunAsync(this, entry.Id))
                         .Tip(listed ? UiStrings.Assets_PublishNewVersionTip : UiStrings.Assets_PublishEntryTip),
                 delete);
@@ -183,14 +183,14 @@ public sealed partial class AssetManagerWindow
             Actions(
                 favorite,
                 useBrush,
-                Ui.Button(VectorIcon.Copy,
+                Ui.ActionButton(VectorIcon.Copy,
                         entry.ShapeSet is not null ? UiStrings.Assets_CopyToMySets : entry.Brush is not null ? UiStrings.Assets_CopyToMyBrushes : UiStrings.Assets_CopyToPersonal,
                         (_, _) => CopyAsMine(entry))
                     .Tip(entry.ShapeSet is not null ? UiStrings.Assets_CopyToMySetsTip : entry.Brush is not null ? UiStrings.Assets_CopyToMyBrushesTip : UiStrings.Assets_CopyToPersonalTip),
                 entry.ShapeSet is { } received && _shapeCtx is not null
                     ? Ui.Button(VectorIcon.Image, UiStrings.Assets_EditOnCanvas, (_, _) => EditCopyOnCanvas(received)).Tip(UiStrings.Assets_EditCopyOnCanvasTip)
                     : null,
-                entry.Author?.Url is { } url ? Ui.Button(VectorIcon.ExternalLink, UiStrings.Assets_WebPage, (_, _) => Updater.OpenUrl(this, url)).Tip(url) : null,
+                entry.Author?.Url is { } url ? Ui.ActionButton(VectorIcon.ExternalLink, UiStrings.Assets_WebPage, (_, _) => Updater.OpenUrl(this, url)).Tip(url) : null,
                 entry.LicenseFilePath is { } license ? Ui.Button(VectorIcon.Info, UiStrings.Assets_ViewLicense, (_, _) => ShowLicense(entry, license)) : null,
                 delete);
         // 동작 단추 줄: 내 에셋·받은 에셋 표의 줄로.

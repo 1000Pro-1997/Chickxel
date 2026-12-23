@@ -374,6 +374,7 @@ public sealed partial class PixelTools
         .. EffectMakerToolDefinitions(),
         .. ModelMakerToolDefinitions(),
         .. TipMakerToolDefinitions(),
+        .. BrushMakerToolDefinitions(),
         .. Model3DToolDefinitions(),
         .. ImportSkinToolDefinitions(),
         .. AnimationToolDefinitions(),

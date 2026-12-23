@@ -70,7 +70,9 @@ internal sealed class BrushTipMakerView : UserControl
         {
             if (!_updating && _list.SelectedItem is AssetEntry entry) OpenEntry(entry);
         };
-        var newTip = Ui.Button(VectorIcon.Plus, UiStrings.TipMaker_New, (_, _) => NewTip()).Tip(UiStrings.TipMaker_NewTip);
+        AssetMenu.Attach<AssetEntry>(_list, TipMenu);
+        AppAssets.WarmLatest();
+        var newTip = Ui.ActionButton(VectorIcon.Plus, UiStrings.TipMaker_New, (_, _) => NewTip()).Tip(UiStrings.TipMaker_NewTip);
         var fromCel = Ui.Button(VectorIcon.Image, UiStrings.TipMaker_FromCel, (_, _) => FromCel()).Tip(UiStrings.TipMaker_FromCelTip);
         var manage = Ui.Button(VectorIcon.Package, UiStrings.BrushTip_Manage, (_, _) => AssetManagerWindow.OpenBrushes(_owner(), null)).Tip(UiStrings.BrushTip_ManageTip);
         var listButtons = new WrapPanel { Orientation = Orientation.Horizontal, Children = { newTip, fromCel, manage } };
@@ -85,21 +87,37 @@ internal sealed class BrushTipMakerView : UserControl
         _size = new SizeField(1, BrushTip.MaxSide, DefaultSide, DefaultSide, link: false);
         _size.Changed += (_, _) => Resize(_size.Size);
         _strength = Ui.Num(1, 100, 100, 64).Presets(10, 25, 33, 50, 66, 75, 100).Unit("%").Tip(UiStrings.TipMaker_StrengthTip);
-        _undo = Ui.Button(VectorIcon.Undo2, UiStrings.TipMaker_Undo, (_, _) => Undo()).Tip(UiStrings.TipMaker_UndoTip);
+        _undo = Ui.ActionButton(VectorIcon.Undo2, UiStrings.TipMaker_Undo, (_, _) => Undo()).Tip(UiStrings.TipMaker_UndoTip);
         var clear = Ui.Button(VectorIcon.Eraser, UiStrings.TipMaker_Clear, (_, _) =>
         {
             Remember();
             SetImage(new PixelImage(Image.Width, Image.Height));
         });
+        // 불투명도: 게이지(누르기·끌기·휠) + 숫자 칸 + 자주 쓰는 값 단추. 칸에 초점이 있을 때 숫자 키 1~9·0 = 10~90·100%.
+        var gauge = new OpacityGauge(_strength).Tip(UiStrings.TipMaker_StrengthGaugeTip);
+        var quick = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 2 };
+        foreach (int percent in (int[])[10, 25, 50, 75, 100])
+        {
+            var b = Ui.Button(percent + "%", (_, _) => _strength.Value = percent);
+            b.Padding = new Thickness(5, 1);
+            b.MinWidth = 0;
+            quick.Children.Add(b);
+        }
         var tools = new WrapPanel
         {
             Orientation = Orientation.Horizontal,
-            Children = { Ui.Label(UiStrings.TipMaker_Size), _size, Ui.Label(UiStrings.TipMaker_Strength), _strength, _undo, clear, Ui.InfoBadge(UiStrings.TipMaker_DrawInfo) },
+            Children = { Ui.Label(UiStrings.TipMaker_Size), _size, _undo, clear, Ui.InfoBadge(UiStrings.TipMaker_DrawInfo) },
         };
-        foreach (var c in tools.Children) c.VerticalAlignment = VerticalAlignment.Center;
+        var opacity = new WrapPanel
+        {
+            Orientation = Orientation.Horizontal,
+            Children = { Ui.Label(UiStrings.TipMaker_Strength), gauge, _strength, quick },
+        };
+        foreach (var c in tools.Children.Concat(opacity.Children)) c.VerticalAlignment = VerticalAlignment.Center;
+        var bottom = new StackPanel { Spacing = 4, Children = { opacity, tools } };
         var drawPanel = new DockPanel();
-        DockPanel.SetDock(tools, Dock.Bottom);
-        drawPanel.Children.Add(tools);
+        DockPanel.SetDock(bottom, Dock.Bottom);
+        drawPanel.Children.Add(bottom);
         drawPanel.Children.Add(_canvas);
         var center = FillGroup(UiStrings.TipMaker_DrawTitle, drawPanel);
         center.Margin = new Thickness(8, 0);
@@ -108,10 +126,11 @@ internal sealed class BrushTipMakerView : UserControl
         _actualSize = new TextBlock { VerticalAlignment = VerticalAlignment.Center, Foreground = AppTheme.DimTextBrush, FontSize = AppTheme.SmallFontSize };
         var preview = Ui.Group(UiStrings.TipMaker_PreviewTitle, Ui.Stack(_stroke, Ui.Row(_actual, _actualSize)));
         _name = new TextBox { Width = 200, Watermark = UiStrings.TipMaker_NameWatermark };
-        _name.TextChanged += (_, _) => { if (!_updating) Dirty = true; };
+        // TextChanged는 다음 차례에 오므로(_updating으로 못 거름) 넣어 둔 이름과 다를 때만 고침으로 본다
+        _name.TextChanged += (_, _) => { if (_name.Text != _loadedName) Dirty = true; };
         var save = Ui.Button(VectorIcon.Save, UiStrings.TipMaker_Save, (_, _) => Save()).Tip(UiStrings.TipMaker_SaveTip);
         var usePencil = Ui.Button(VectorIcon.Pencil, UiStrings.TipMaker_UsePencil, (_, _) => UseOnPencil()).Tip(UiStrings.TipMaker_UsePencilTip);
-        var publish = Ui.Button(VectorIcon.Upload, UiStrings.TipMaker_Publish, async (_, _) => await PublishAsync()).Tip(UiStrings.TipMaker_PublishTip);
+        var publish = Ui.ActionButton(VectorIcon.Globe, UiStrings.TipMaker_Publish, async (_, _) => await PublishAsync()).Tip(UiStrings.TipMaker_PublishTip);
         _nudge = new PublishNudge(publish, UiStrings.TipMaker_PublishTip);
         var saveBox = Ui.Group(UiStrings.TipMaker_SaveTitle, Ui.Stack(Ui.Row(Ui.Label(UiStrings.TipMaker_Name), _name),
             new WrapPanel { Orientation = Orientation.Horizontal, Children = { save, usePencil, publish } }, _status));
@@ -141,12 +160,25 @@ internal sealed class BrushTipMakerView : UserControl
                 e.Handled = true;
                 Undo();
             }
+            else if (e.KeyModifiers == KeyModifiers.None && e.Source is not TextBox && DigitOf(e.Key) is { } digit)
+            {
+                e.Handled = true;
+                _strength.Value = digit == 0 ? 100 : digit * 10;
+            }
         };
 
         AppAssets.Changed += OnAssetsChanged;
         RefreshList();
         Updated();
     }
+
+    /// <summary>숫자 키(위 줄·숫자 패드)의 숫자(아니면 null).</summary>
+    private static int? DigitOf(Key key) => key switch
+    {
+        >= Key.D0 and <= Key.D9 => key - Key.D0,
+        >= Key.NumPad0 and <= Key.NumPad9 => key - Key.NumPad0,
+        _ => null,
+    };
 
     /// <summary>묶음 상자(<see cref="Ui.Group"/>)인데 내용이 남은 높이를 다 채운다(목록·그리기 칸 — 기능 제작의 다른 쪽들도 씀).</summary>
     internal static GroupBox FillGroup(string title, Control content)
@@ -188,6 +220,36 @@ internal sealed class BrushTipMakerView : UserControl
         ShowStatus(AssetId is null ? UiStrings.TipMaker_ReceivedNote : "");
     }
 
+    /// <summary>
+    /// 목록 줄의 오른쪽 버튼 메뉴: 연필에 쓰기, 내 모양은 올리기, 받은 모양은 내 에셋으로 복사·(상점에서 온 것이면) 최신 버전으로 업데이트, 그리고 에셋 관리자에서 보기·삭제.
+    /// 고치던 내 모양을 지우면 새 모양으로 시작한다.
+    /// </summary>
+    private List<object> TipMenu(AssetEntry entry)
+    {
+        bool mine = AppAssets.IsMine(entry);
+        var items = new List<object>
+        {
+            AssetMenu.Item(VectorIcon.MousePointerClick, UiStrings.TipMaker_UsePencil, () =>
+            {
+                _ctx.PencilTip = entry.BrushTip;
+                ShowStatus(UiStrings.TipMaker_UsedOnPencil);
+            }),
+        };
+        if (mine) items.Add(AssetMenu.Item(VectorIcon.Globe, UiStrings.Assets_Publish, async () => await AssetPublishDialog.RunAsync(_owner(), entry.Id)));
+        else
+        {
+            items.Add(AssetMenu.Item(VectorIcon.Copy, UiStrings.Assets_CopyToPersonal, () => AppAssets.CopyAsMine(_owner(), entry)));
+            if (AssetMenu.Update(_owner, entry, ShowStatus) is { } update) items.Add(update);
+        }
+        items.Add(new Separator());
+        items.Add(AssetMenu.Item(VectorIcon.Package, UiStrings.EffectPreset_ShowInManager, () => AssetManagerWindow.OpenBrushes(_owner(), entry.Id)));
+        items.Add(AssetMenu.Item(VectorIcon.Trash, UiStrings.Assets_Delete, () =>
+        {
+            if (AssetMenu.Delete(_owner(), entry) && AssetId == entry.Id) NewTip();
+        }));
+        return items;
+    }
+
     private void NewTip()
     {
         Remember();
@@ -211,8 +273,12 @@ internal sealed class BrushTipMakerView : UserControl
         SetImage(tip.Image.Clone());
     }
 
+    /// <summary>마지막으로 칸에 넣은 이름(<see cref="SetName"/>) — 이와 다를 때만 이름을 고친 것으로 본다.</summary>
+    private string _loadedName = "";
+
     private void SetName(string name)
     {
+        _loadedName = name;
         _updating = true;
         _name.Text = name;
         _updating = false;
@@ -273,7 +339,7 @@ internal sealed class BrushTipMakerView : UserControl
         _canvas.InvalidateVisual();
         _undo.IsEnabled = _history.Count > 0;
         var tip = BrushTip.FromImage(Image);
-        _stroke.Image = tip is null ? null : BrushPreview.Render(BrushPreview.TipSample(tip), 144, 72);
+        _stroke.Image = tip is null ? null : BrushPreview.TipCard(tip, 144, 72);
         _actual.Image = tip?.Image;
         _actualSize.Text = tip is null ? UiStrings.TipMaker_ActualSize : UiStrings.FormatTipMaker_ActualSizeOf(width: tip.Image.Width, height: tip.Image.Height);
         _stroke.InvalidateVisual();

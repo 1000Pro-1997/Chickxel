@@ -617,8 +617,8 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
         BuildModelOptions();
         BuildBrushTool();
         BuildGradientFill();
-        _boxes = [_canvasResize.Box, _transform.Box, _tileBox, _tileFloorBox, _modelBox, _shapeBox, _brushPresetBox, _brushTipBox, _brushDynamicsBox, _brushJitterBox,
-            _brushColorBox, _brushBox, _smudgeBox, _stabilizerBox, _pencilGradientBox, _shapePenBox, _curvePenBox, _fillBox, _gradientBox, _gradientShapeBox, _gradientBandsBox, _gradientDirtBox, _gradientAreaBox, _pickerBox, _dodgeBox, _eraserBox, _ditherBox, _textBox, _optionsBox, _mirrorBox, _frameRangeBox, _layerRangeBox, _pivotBox, _sliceBox];
+        _boxes = [_canvasResize.Box, _transform.Box, _tileBox, _tileFloorBox, _modelBox, _shapeBox, _brushPresetBox, .. _brushValueBoxes,
+            _brushBox, _smudgeBox, _stabilizerBox, _pencilGradientBox, _shapePenBox, _curvePenBox, _fillBox, _gradientBox, _gradientShapeBox, _gradientBandsBox, _gradientDirtBox, _gradientAreaBox, _pickerBox, _dodgeBox, _eraserBox, _ditherBox, _textBox, _optionsBox, _mirrorBox, _frameRangeBox, _layerRangeBox, _pivotBox, _sliceBox];
         foreach (var box in _boxes) Ui.Foldable((GroupBox)box);
         var header = Ui.Header(UiStrings.S_ToolOptionsPanel_ToolOptionsPanel_E39101186F);
         _title = (TextBlock)header.Child!;
@@ -677,13 +677,16 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
     private static TextBlock GroupTitle(GroupBox group) => (TextBlock)((StackPanel)group.Child!).Children[0];
 
     /// <summary>제목 오른쪽에 긴 설명 "i"(마우스를 올리면 풍선)를 단 묶음 상자.</summary>
-    private static GroupBox InfoGroup(string title, string info, Control content)
+    private static GroupBox InfoGroup(string title, string info, Control content) => InfoGroup(title, Ui.InfoBadge(info), content);
+
+    /// <summary>제목 오른쪽에 정보박스 <paramref name="badge"/>(움직이는 예시가 붙은 것 등)를 단 묶음 상자.</summary>
+    private static GroupBox InfoGroup(string title, InfoBadge badge, Control content)
     {
         var box = Ui.Group(title, content);
         var stack = (StackPanel)box.Child!;
         var head = stack.Children[0];
         stack.Children.RemoveAt(0);
-        stack.Children.Insert(0, Ui.Row(head, Ui.InfoBadge(info)));
+        stack.Children.Insert(0, Ui.Row(head, badge));
         return box;
     }
 
@@ -777,7 +780,8 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
         _pencilGradientBox.IsVisible = tool == ToolKind.GradientPencil;
         _shapePenBox.IsVisible = tool == ToolKind.ShapePen;
         _curvePenBox.IsVisible = tool == ToolKind.CurvePen;
-        foreach (var box in new Control[] { _brushPresetBox, _brushTipBox, _brushDynamicsBox, _brushJitterBox, _brushColorBox }) box.IsVisible = tool == ToolKind.Brush;
+        _brushPresetBox.IsVisible = tool == ToolKind.Brush;
+        foreach (var box in _brushValueBoxes) box.IsVisible = tool == ToolKind.Brush;
         _smudgeBox.IsVisible = tool == ToolKind.Smudge;
         _stabilizerBox.IsVisible = PixelCanvas.UsesStabilizer(tool);
         _pixelPerfect.IsVisible = tool is ToolKind.Pencil or ToolKind.GradientPencil or ToolKind.Eraser;
@@ -820,9 +824,10 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
             _title.Text = !_ctx.IsTransforming ? UiStrings.S_ToolOptionsPanel_Refresh_6281D2CC20
                 : layer ? UiStrings.LayerTransform_PanelTitle : UiStrings.S_ToolOptionsPanel_Refresh_DD7EA3035B;
             _transform.RefreshTitle();
-            foreach (var box in new Control[] { _shapeBox, _brushBox, _brushPresetBox, _brushTipBox, _brushDynamicsBox, _brushJitterBox, _brushColorBox, _smudgeBox,
+            foreach (var box in new Control[] { _shapeBox, _brushBox, _brushPresetBox, _smudgeBox,
                          _stabilizerBox, _pencilGradientBox, _shapePenBox, _curvePenBox, _fillBox, _gradientBox, _gradientShapeBox, _gradientBandsBox, _gradientDirtBox, _gradientAreaBox, _pickerBox, _dodgeBox, _eraserBox, _ditherBox, _textBox, _optionsBox, _mirrorBox, _frameRangeBox, _layerRangeBox, _pivotBox, _sliceBox, _hint })
                 box.IsVisible = false;
+            foreach (var box in _brushValueBoxes) box.IsVisible = false;
         }
         if (_brushMaker)
         {

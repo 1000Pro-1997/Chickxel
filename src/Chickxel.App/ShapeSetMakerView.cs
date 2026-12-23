@@ -9,8 +9,9 @@ namespace Chickxel.App;
 
 /// <summary>
 /// 기능 제작의 "모양 펜 세트" 쪽: 모양 펜 세트(<see cref="StampSet"/>)를 고른다·만든다·고친다.
-/// 왼쪽 = 세트 목록(내 세트, 그다음 받은 세트 — 받은 세트는 들어온 길 아이콘, 읽기 전용)과 새 세트·캔버스에서 새 세트·세트 파일 가져오기·세트 관리,
-/// 가운데 = 고른 세트의 모양 격자(체커 바탕 위 불투명도 그대로, 누르면 고름)와 모양 더하기(선택 영역·지금 셀·PNG)·지우기·앞으로·뒤로·캔버스에서 편집(받은 세트는 내 세트로 복사),
+/// 왼쪽 = 세트 목록(내 세트, 그다음 받은 세트 — 받은 세트는 들어온 길 아이콘)과 새 세트·캔버스에서 새 세트·세트 파일 가져오기·세트 관리,
+/// 가운데 = 고른 세트의 모양 격자(체커 바탕 위 불투명도 그대로, 누르면 고름)와 모양 더하기(선택 영역·지금 셀·PNG)·지우기·앞으로·뒤로·캔버스에서 편집
+/// (받은 세트는 처음 고칠 때 원본은 그대로 두고 내 세트로 복사해 고침 — <see cref="Editable"/>),
 /// 오른쪽 = 물결 획 미리보기(모양 펜처럼 겹치지 않게 이어 찍음)와 모양 수·최대 크기, 저장(이름)·도구에서 쓰기·올리기.
 /// 모양을 고치면 곧바로 <see cref="EditorContext.NotifyShapeSetsEdited"/>로 알려 메인 창이 저장한다(세트 모음 동작은 <see cref="ShapeSetActions"/>).
 /// </summary>
@@ -36,9 +37,11 @@ internal sealed class ShapeSetMakerView : UserControl
     private readonly TextBlock _summary = new() { Foreground = AppTheme.DimTextBrush, FontSize = AppTheme.SmallFontSize };
     private readonly TextBlock _status = new() { TextWrapping = TextWrapping.Wrap, MaxWidth = 280, Foreground = AppTheme.DimTextBrush, FontSize = AppTheme.SmallFontSize };
     private readonly TextBox _name;
-    private readonly Button _add, _delete, _earlier, _later, _editOnCanvas, _copyToMine, _fromCanvas, _save, _use, _publish;
+    private readonly Button _add, _delete, _earlier, _later, _editOnCanvas, _fromCanvas, _save, _use, _publish;
     private readonly PublishNudge _nudge;
     private bool _updating, _shutDown;
+    /// <summary>받은 세트를 고치려고 방금 내 세트로 복사했다는 안내(다음 상태 글 앞에 붙임 — <see cref="ShowStatus"/>, 다른 세트를 고르면 버림).</summary>
+    private string? _copiedNote;
     /// <summary>이름 칸을 고친 뒤 아직 저장하지 않았는지(세트 모음이 바뀌어도 쓰던 이름을 덮지 않게).</summary>
     private bool _nameDirty;
     /// <summary>이름 칸이 보이는 세트의 이름표.</summary>
@@ -63,9 +66,14 @@ internal sealed class ShapeSetMakerView : UserControl
         {
             if (!_updating && _list.SelectedItem is StampSet set && set.Id != _setId) Select(set.Id);
         };
-        var newSet = Ui.Button(VectorIcon.Plus, UiStrings.ShapeMaker_NewSet, (_, _) => NewSet()).Tip(UiStrings.ShapeMaker_NewSetTip);
+        AssetMenu.Attach<StampSet>(_list, set => ShapeSetActions.Menu(_owner, _ctx, set, s =>
+        {
+            if (_main() is { } main) main.EditShapeSetOnCanvas(s.Id);
+        }, ShowStatus));
+        AppAssets.WarmLatest();
+        var newSet = Ui.ActionButton(VectorIcon.Plus, UiStrings.ShapeMaker_NewSet, (_, _) => NewSet()).Tip(UiStrings.ShapeMaker_NewSetTip);
         _fromCanvas = Ui.Button(VectorIcon.Film, UiStrings.ShapeMaker_FromCanvas, (_, _) => NewSetFromCanvas()).Tip(UiStrings.ShapeMaker_FromCanvasTip);
-        var import = Ui.Button(VectorIcon.Download, UiStrings.ShapeMaker_Import, (_, _) => ImportFiles()).Tip(UiStrings.ShapeMaker_ImportTip);
+        var import = Ui.ActionButton(VectorIcon.Download, UiStrings.ShapeMaker_Import, (_, _) => ImportFiles()).Tip(UiStrings.ShapeMaker_ImportTip);
         var manage = Ui.Button(VectorIcon.Package, UiStrings.ShapeMaker_Manage, (_, _) => AssetManagerWindow.OpenShapeSets(_owner(), _setId)).Tip(UiStrings.ShapeMaker_ManageTip);
         var listButtons = new WrapPanel { Orientation = Orientation.Horizontal, Children = { newSet, _fromCanvas, import, manage } };
         var listPanel = new DockPanel();
@@ -78,15 +86,14 @@ internal sealed class ShapeSetMakerView : UserControl
         // ── 가운데: 모양 격자와 모양 동작
         _add = Ui.Button(VectorIcon.ChevronDown, UiStrings.ShapeMaker_AddShape, iconAfter: true).Tip(UiStrings.ShapeMaker_AddShapeTip);
         _add.Click += (_, _) => PopupMenus.Show(_add, AddShapeMenu(), Avalonia.Controls.PlacementMode.BottomEdgeAlignedLeft);
-        _delete = Ui.Button(VectorIcon.Trash, UiStrings.ShapeMaker_DeleteShape, (_, _) => DeleteShape()).Tip(UiStrings.ShapeMaker_DeleteShapeTip);
-        _earlier = Ui.Button(VectorIcon.ArrowLeft, UiStrings.ShapeMaker_MoveEarlier, (_, _) => MoveShape(-1)).Tip(UiStrings.ShapeMaker_MoveEarlierTip);
-        _later = Ui.Button(VectorIcon.ArrowRight, UiStrings.ShapeMaker_MoveLater, (_, _) => MoveShape(1)).Tip(UiStrings.ShapeMaker_MoveLaterTip);
+        _delete = Ui.ActionButton(VectorIcon.Trash, UiStrings.ShapeMaker_DeleteShape, (_, _) => DeleteShape()).Tip(UiStrings.ShapeMaker_DeleteShapeTip);
+        _earlier = Ui.ActionButton(VectorIcon.ArrowLeft, UiStrings.ShapeMaker_MoveEarlier, (_, _) => MoveShape(-1)).Tip(UiStrings.ShapeMaker_MoveEarlierTip);
+        _later = Ui.ActionButton(VectorIcon.ArrowRight, UiStrings.ShapeMaker_MoveLater, (_, _) => MoveShape(1)).Tip(UiStrings.ShapeMaker_MoveLaterTip);
         _editOnCanvas = Ui.Button(VectorIcon.Image, UiStrings.ShapeMaker_EditOnCanvas, (_, _) => EditOnCanvas()).Tip(UiStrings.ShapeMaker_EditOnCanvasTip);
-        _copyToMine = Ui.Button(VectorIcon.Copy, UiStrings.ShapeMaker_CopyToMine, (_, _) => CopyToMine()).Tip(UiStrings.ShapeMaker_CopyToMineTip);
         var tools = new WrapPanel
         {
             Orientation = Orientation.Horizontal,
-            Children = { _add, _delete, _earlier, _later, _editOnCanvas, _copyToMine, _readOnly, Ui.InfoBadge(UiStrings.ShapeMaker_ShapesInfo) },
+            Children = { _add, _delete, _earlier, _later, _editOnCanvas, _readOnly, Ui.InfoBadge(UiStrings.ShapeMaker_ShapesInfo) },
         };
         foreach (var c in tools.Children) c.VerticalAlignment = VerticalAlignment.Center;
         var grid = new ScrollViewer
@@ -108,10 +115,11 @@ internal sealed class ShapeSetMakerView : UserControl
             Text = UiStrings.ShapeMaker_PreviewNote, TextWrapping = TextWrapping.Wrap, MaxWidth = 280, Foreground = AppTheme.DimTextBrush, FontSize = AppTheme.SmallFontSize,
         }));
         _name = new TextBox { Width = 200, Watermark = UiStrings.ShapeMaker_NameWatermark };
-        _name.TextChanged += (_, _) => { if (!_updating) _nameDirty = true; };
+        // TextChanged는 다음 차례에 오므로(_updating으로 못 거름) 넣어 둔 이름과 다를 때만 고침으로 본다
+        _name.TextChanged += (_, _) => { if (_name.Text != _loadedName) _nameDirty = true; };
         _save = Ui.Button(VectorIcon.Save, UiStrings.ShapeMaker_Save, (_, _) => Save()).Tip(UiStrings.ShapeMaker_SaveTip);
         _use = Ui.Button(VectorIcon.Pencil, UiStrings.ShapeMaker_UseInTool, (_, _) => UseInTool()).Tip(UiStrings.ShapeMaker_UseInToolTip);
-        _publish = Ui.Button(VectorIcon.Upload, UiStrings.ShapeMaker_Publish, async (_, _) => await PublishAsync());
+        _publish = Ui.ActionButton(VectorIcon.Globe, UiStrings.ShapeMaker_Publish, async (_, _) => await PublishAsync());
         _nudge = new PublishNudge(_publish, UiStrings.ShapeMaker_PublishTip);
         _publish.Tip(UiStrings.ShapeMaker_PublishTip);
         var saveBox = Ui.Group(UiStrings.ShapeMaker_SaveTitle, Ui.Stack(Ui.Row(Ui.Label(UiStrings.ShapeMaker_Name), _name),
@@ -160,6 +168,7 @@ internal sealed class ShapeSetMakerView : UserControl
     /// <summary>세트를 고른다(다른 세트로 바꾸면 반짝임을 멈추고 첫 모양부터, 이름 칸도 그 세트로).</summary>
     private void Select(string? id)
     {
+        _copiedNote = null;
         if (id != _setId)
         {
             _nudge.Stop();
@@ -199,8 +208,8 @@ internal sealed class ShapeSetMakerView : UserControl
         string empty = set is null ? UiStrings.ShapeMaker_NoSet : count == 0 ? UiStrings.ShapeMaker_EmptySet : "";
         _empty.Text = empty;
         _empty.IsVisible = empty.Length > 0;
-        _readOnly.IsVisible = _copyToMine.IsVisible = set is not null && !mine;
-        _add.IsEnabled = mine;
+        _readOnly.IsVisible = set is not null && !mine;
+        _add.IsEnabled = set is not null;
         bool hasMain = _main() is not null;
         _fromCanvas.IsEnabled = hasMain;
         _editOnCanvas.IsEnabled = hasMain && set is not null;
@@ -220,13 +229,12 @@ internal sealed class ShapeSetMakerView : UserControl
     private void ShowShapeSelection()
     {
         var set = Current;
-        bool mine = IsMine(set);
         int count = set?.Shapes.Count ?? 0;
         for (int i = 0; i < _tiles.Children.Count; i++)
             ((Button)_tiles.Children[i]).Background = i == _shape ? AppTheme.AccentBrush : AppTheme.InputBrush;
-        _delete.IsEnabled = mine && count > 0;
-        _earlier.IsEnabled = mine && _shape > 0;
-        _later.IsEnabled = mine && _shape < count - 1;
+        _delete.IsEnabled = count > 0;
+        _earlier.IsEnabled = _shape > 0;
+        _later.IsEnabled = _shape < count - 1;
         _stroke.Image = set is null ? null : StrokeSample(set, _shape);
         _stroke.InvalidateVisual();
     }
@@ -248,14 +256,23 @@ internal sealed class ShapeSetMakerView : UserControl
         return b.Tip(UiStrings.FormatShapeMaker_ShapeTip(number: index + 1, width: shape.Width, height: shape.Height));
     }
 
+    /// <summary>마지막으로 칸에 넣은 이름(<see cref="SetName"/>) — 이와 다를 때만 이름을 고친 것으로 본다.</summary>
+    private string _loadedName = "";
+
     private void SetName(string name)
     {
+        _loadedName = name;
         _updating = true;
         _name.Text = name;
         _updating = false;
     }
 
-    private void ShowStatus(string text) => _status.Text = text;
+    /// <summary>상태 줄 글. 받은 세트를 방금 복사했으면 그 안내(<see cref="_copiedNote"/>)를 앞에 붙이고 비운다.</summary>
+    private void ShowStatus(string text)
+    {
+        _status.Text = _copiedNote is { } note ? (note + " " + text).Trim() : text;
+        _copiedNote = null;
+    }
 
     /// <summary>내 세트를 저장했다: 모양이 있고 아직 올리지 않았으면 올리기 단추가 반짝여 올리기를 권한다(<see cref="PublishNudge"/>).</summary>
     private void Nudge(StampSet set)
@@ -296,14 +313,23 @@ internal sealed class ShapeSetMakerView : UserControl
         ShowStatus(ShapeSetActions.ImportedText(imported));
     }
 
-    /// <summary>받은 세트를 내 세트로 복사해 고른다(받은 원본은 그대로).</summary>
-    private void CopyToMine()
+    /// <summary>
+    /// 고칠 세트: 내 세트면 그대로, 받은 세트면 내 세트로 복사해 고르고 그 사본을 돌려준다(받은 원본은 그대로 — 모양 더하기·지우기·순서 바꾸기가 부름).
+    /// 고른 모양 번호는 사본에서도 같다.
+    /// </summary>
+    private StampSet? Editable()
     {
-        if (Current is not { } set || IsMine(set)) return;
+        if (Current is not { } set) return null;
+        if (IsMine(set)) return set;
+        int shape = _shape;
         var copy = ShapeSetActions.CopyToMine(_ctx, set);
+        copy.Name = _ctx.ShapeSets.UniqueName(UiStrings.FormatTipMaker_CopyName(name: set.DisplayName), except: copy);
+        _ctx.NotifyShapeSetsEdited();
         Select(copy.Id);
-        ShowStatus(UiStrings.FormatShapeMaker_Copied(name: copy.DisplayName));
-        Nudge(copy);
+        _shape = shape;
+        _copiedNote = UiStrings.FormatShapeMaker_Copied(name: copy.DisplayName);
+        _status.Text = _copiedNote;
+        return copy;
     }
 
     // ───────────── 모양 ─────────────
@@ -334,7 +360,7 @@ internal sealed class ShapeSetMakerView : UserControl
     /// <summary>그림들을 고른 내 세트 끝에 모양으로 더하고(투명한 둘레를 잘라 냄) 마지막 모양을 고른다. 투명뿐이거나 너무 크면 건너뛰고 알린다.</summary>
     private void AddShapes(IEnumerable<PixelImage?> images)
     {
-        if (Current is not { } set || !IsMine(set)) return;
+        if (Editable() is not { } set) return;
         var shapes = ShapeSetActions.ToShapes(images, out var problem);
         if (shapes.Count > 0)
         {
@@ -351,7 +377,7 @@ internal sealed class ShapeSetMakerView : UserControl
     /// <summary>고른 모양을 세트에서 지운다.</summary>
     private void DeleteShape()
     {
-        if (Current is not { } set || !IsMine(set) || (uint)_shape >= (uint)set.Shapes.Count) return;
+        if (Editable() is not { } set || (uint)_shape >= (uint)set.Shapes.Count) return;
         set.Shapes.RemoveAt(_shape);
         _shape = Math.Min(_shape, Math.Max(0, set.Shapes.Count - 1));
         _ctx.NotifyShapeSetsEdited();
@@ -361,7 +387,7 @@ internal sealed class ShapeSetMakerView : UserControl
     /// <summary>고른 모양을 세트 차례에서 <paramref name="step"/>칸(−1 = 앞으로, 1 = 뒤로) 옮긴다.</summary>
     private void MoveShape(int step)
     {
-        if (Current is not { } set || !IsMine(set)) return;
+        if (Editable() is not { } set) return;
         int to = _shape + step;
         if ((uint)_shape >= (uint)set.Shapes.Count || (uint)to >= (uint)set.Shapes.Count) return;
         (set.Shapes[_shape], set.Shapes[to]) = (set.Shapes[to], set.Shapes[_shape]);
@@ -370,18 +396,13 @@ internal sealed class ShapeSetMakerView : UserControl
     }
 
     /// <summary>
-    /// 캔버스에서 편집: 메인 창이 세트를 새 문서 탭으로 연다(모양마다 프레임 하나 — 탭 아래 막대의 "세트에 저장"으로 되돌려 씀).
-    /// 받은 세트는 메인 창이 먼저 내 세트로 복사해 그 사본을 연다 — 그러면 이 쪽도 사본을 고른다.
+    /// 캔버스에서 편집: 메인 창이 그리기 화면으로 가서 세트를 새 문서 탭으로 연다(모양마다 프레임 하나 — 탭 아래 막대의 "세트에 저장"으로 되돌려 씀,
+    /// 받은 세트는 그때 내 세트로 복사됨). 왼쪽 칸에 세트 목록이 떠서 다른 세트도 거기서 고를 수 있다.
     /// </summary>
     private void EditOnCanvas()
     {
         if (_main() is not { } main || Current is not { } set) return;
-        int before = _ctx.ShapeSets.Sets.Count;
         main.EditShapeSetOnCanvas(set.Id);
-        if (IsMine(set) || _ctx.ShapeSets.Sets.Count <= before) return;
-        var copy = _ctx.ShapeSets.Sets[^1];
-        Select(copy.Id);
-        Nudge(copy);
     }
 
     // ───────────── 저장 ─────────────

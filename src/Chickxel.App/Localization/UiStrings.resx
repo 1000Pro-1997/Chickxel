@@ -10867,7 +10867,16 @@ Enter나 다른 도구·레이어·프레임으로 바꾸면 기본색(오른쪽
   <data name="StarPrompt_Working" xml:space="preserve"><value>별을 찍는 중…</value></data>
   <data name="StarPrompt_Thanks" xml:space="preserve"><value>GitHub에 별을 찍었습니다.</value></data>
   <data name="StarPrompt_ThankButton" xml:space="preserve"><value>감사합니다!</value></data>
-  <data name="StarPrompt_OpenedPage" xml:space="preserve"><value>브라우저에 GitHub 저장소 페이지를 열었습니다. 오른쪽 위 Star를 눌러 주세요.</value></data>
+  <data name="StarPrompt_OpenedPage" xml:space="preserve"><value>브라우저에 GitHub 저장소 페이지를 열었습니다. 아래 그림처럼 오른쪽 위 Star를 눌러 주세요.</value></data>
+  <data name="StarPrompt_GuideTitle" xml:space="preserve"><value>GitHub에서 직접 별 주기</value></data>
+  <data name="StarPrompt_GuideStep1" xml:space="preserve"><value>① GitHub에 로그인합니다(오른쪽 위 Sign in). 계정이 없으면 Sign up에서 이메일로 무료 가입할 수 있습니다. 아래 "로그인"·"무료 가입"을 누르면 끝난 뒤 Chickxel 저장소로 돌아옵니다.</value></data>
+  <data name="StarPrompt_GuideStep2" xml:space="preserve"><value>② 저장소 이름 줄 오른쪽의 Star를 누릅니다. 별이 노랗게 채워지고 글자가 Starred로 바뀌면 끝입니다(다시 누르면 취소되니 한 번만).</value></data>
+  <data name="StarPrompt_GuideCli" xml:space="preserve"><value>GitHub CLI(gh)를 설치하고 터미널에서 "gh auth login"으로 로그인해 두면, 다음부터는 이 창의 단추 하나로 브라우저 없이 바로 별이 찍힙니다.</value></data>
+  <data name="StarPrompt_OpenRepo" xml:space="preserve"><value>저장소 열기</value></data>
+  <data name="StarPrompt_SignIn" xml:space="preserve"><value>로그인</value></data>
+  <data name="StarPrompt_SignUp" xml:space="preserve"><value>무료 가입</value></data>
+  <data name="StarPrompt_CopyLink" xml:space="preserve"><value>주소 복사</value></data>
+  <data name="StarPrompt_Copied" xml:space="preserve"><value>저장소 주소를 복사했습니다. 브라우저 주소 칸에 붙여 넣으세요.</value></data>
   <data name="StoreDownload_Menu" xml:space="preserve"><value>상점에서 받기</value><comment>타임라인 효과 줄 우클릭: 상점에서 온 효과인데 내 라이브러리에 없을 때 그 패키지의 최신 버전을 받음.</comment></data>
   <data name="StoreDownload_Working" xml:space="preserve"><value>상점에서 효과를 받는 중…</value></data>
   <data name="StoreDownload_Done" xml:space="preserve"><value>상점에서 받았습니다: {0} {1}. 효과 창 효과 목록에서 그 효과를 고르고 '업데이트'를 누르면 최신 원문으로 바뀝니다.</value><comment>{0} = 패키지 이름, {1} = 버전.</comment></data>
@@ -11190,12 +11199,11 @@ Enter나 다른 도구·레이어·프레임으로 바꾸면 기본색(오른쪽
   <data name="Brush_Delete" xml:space="preserve"><value>지우기</value></data>
   <data name="Brush_DeleteConfirm" xml:space="preserve"><value>'{name}' 브러시를 지울까요?</value></data>
   <data name="Brush_ExportTip" xml:space="preserve"><value>브러시를 파일로 내보내기</value></data>
-  <data name="Brush_RestoreTip" xml:space="preserve"><value>기본 브러시 되돌리기(지운 기본 브러시를 다시 더함)</value></data>
-  <data name="Brush_RestoreNothing" xml:space="preserve"><value>기본 브러시가 모두 있습니다.</value></data>
-  <data name="Brush_Restored" xml:space="preserve"><value>기본 브러시 {count}개를 다시 더했습니다.</value></data>
+  <data name="Brush_RestoreTip" xml:space="preserve"><value>기본 브러시 되돌리기(지운 기본 브러시를 다시 넣고, 예전 버전은 앱에 든 버전으로 올림)</value></data>
   <data name="Brush_Publish" xml:space="preserve"><value>홈페이지에 올리기</value></data>
   <data name="Brush_PublishTip" xml:space="preserve"><value>고른 브러시를 홈페이지 에셋 상점에 올려 다른 사람과 나눕니다(로그인 필요). 고친 뒤 다시 올리면 새 버전이 됩니다.</value></data>
-  <data name="Brush_ReadOnlyNote" xml:space="preserve"><value>받은 브러시는 고칠 수 없습니다. "브러시 관리…"에서 내 브러시로 복사하면 고칠 수 있습니다.</value></data>
+  <data name="Brush_ReadOnlyNote" xml:space="preserve"><value>받은 브러시입니다. 값을 바꾸면 원본은 그대로 두고 "이름 사본" 내 브러시로 복사해 고칩니다.</value></data>
+  <data name="Brush_ReceivedCopied" xml:space="preserve"><value>받은 브러시를 고쳐 '{name}'(으)로 내 브러시에 복사했습니다(원본은 그대로). 이제 이 사본을 고칩니다.</value></data>
   <data name="Brush_PreviewTip" xml:space="preserve"><value>획 미리보기(필압이 약하다가 강해졌다가 약해지는 물결 획)</value></data>
   <data name="Brush_NamePrompt" xml:space="preserve"><value>브러시 이름:</value></data>
   <data name="Brush_NewName" xml:space="preserve"><value>브러시 {number}</value></data>
@@ -11211,7 +11219,13 @@ Enter나 다른 도구·레이어·프레임으로 바꾸면 기본색(오른쪽
   <data name="Brush_TextureNone" xml:space="preserve"><value>없음(꽉 채움)</value></data>
   <data name="Brush_TextureNoise" xml:space="preserve"><value>무작위 점(스프레이)</value></data>
   <data name="Brush_TextureOrdered" xml:space="preserve"><value>고정 무늬(Bayer)</value></data>
-  <data name="Brush_TextureTip" xml:space="preserve"><value>도장 안을 다 칠하지 않고 밀도만큼 칠합니다. 무작위 점은 도장마다 달라지고, 고정 무늬는 캔버스 칸에 고정돼 겹쳐 칠해도 같은 칸입니다.</value></data>
+  <data name="Brush_TextureGrain" xml:space="preserve"><value>종이 결(고정 점)</value></data>
+  <data name="Brush_TextureHalftone" xml:space="preserve"><value>망점(만화 톤)</value></data>
+  <data name="Brush_TextureGrid" xml:space="preserve"><value>격자</value></data>
+  <data name="Brush_TextureDiagonal" xml:space="preserve"><value>빗금</value></data>
+  <data name="Brush_TextureVLines" xml:space="preserve"><value>세로 줄</value></data>
+  <data name="Brush_TextureHLines" xml:space="preserve"><value>가로 줄</value></data>
+  <data name="Brush_TextureTip" xml:space="preserve"><value>도장 안을 다 칠하지 않고 밀도만큼 칠합니다. 무작위 점은 도장마다 달라지고, 나머지(고정 무늬·가로 줄·세로 줄·빗금·격자·망점·종이 결·그림 무늬)는 캔버스 칸에 고정돼 겹쳐 칠해도 같은 칸입니다. 줄 무늬는 밀도 25%면 4줄마다, 50%면 한 줄 건너 한 줄입니다. 그림 무늬는 고른 그림의 밝고 진한 칸일수록 칠합니다.</value></data>
   <data name="Brush_Density" xml:space="preserve"><value>밀도</value></data>
   <data name="Brush_DensityTip" xml:space="preserve"><value>무늬로 칠하는 칸의 비율(%)</value></data>
   <data name="Brush_DynamicsGroup" xml:space="preserve"><value>굵기 변화</value></data>
@@ -11249,6 +11263,7 @@ Enter나 다른 도구·레이어·프레임으로 바꾸면 기본색(오른쪽
   <data name="TipMaker_Size" xml:space="preserve"><value>크기</value></data>
   <data name="TipMaker_Strength" xml:space="preserve"><value>불투명도</value></data>
   <data name="TipMaker_StrengthTip" xml:space="preserve"><value>왼쪽 단추로 칠하는 칸의 불투명도(%). 낮추면 반투명한 칸이 되어, 연필·브러시의 '투명도 쓰기'를 켜면 옅게 칠해집니다.</value></data>
+  <data name="TipMaker_StrengthGaugeTip" xml:space="preserve"><value>누르거나 끌면 그 자리 불투명도로 바꿉니다. 휠은 5%씩(Shift는 1%씩), 그리기 칸에서 숫자 키 1~9·0은 10~90·100%.</value></data>
   <data name="TipMaker_Undo" xml:space="preserve"><value>되돌리기</value></data>
   <data name="TipMaker_UndoTip" xml:space="preserve"><value>마지막으로 바꾼 것을 되돌립니다(Ctrl+Z).</value></data>
   <data name="TipMaker_Clear" xml:space="preserve"><value>다 지우기</value></data>
@@ -11290,12 +11305,16 @@ Enter나 다른 도구·레이어·프레임으로 바꾸면 기본색(오른쪽
   <data name="BrushMaker_PadInfo" xml:space="preserve"><value>고른 브러시로 끌어 그어 봅니다(그림에는 남지 않음). 왼쪽 단추 = 기본색, 오른쪽 단추 = 기본색과 보조색을 맞바꿔 칠합니다. 펜이면 필압, 빨리 그으면 속도도 브러시에 들어갑니다.</value></data>
   <data name="BrushMaker_SettingsTitle" xml:space="preserve"><value>브러시 설정</value></data>
   <data name="BrushMaker_ShareTitle" xml:space="preserve"><value>이름·파일·올리기</value></data>
-  <data name="BrushMaker_ReadOnlyNote" xml:space="preserve"><value>받은 브러시는 고칠 수 없습니다. 내 브러시로 복사하면 고칠 수 있습니다.</value></data>
-  <data name="BrushMaker_CopyToMine" xml:space="preserve"><value>내 브러시로 복사</value></data>
-  <data name="BrushMaker_CopyToMineTip" xml:space="preserve"><value>받은 브러시를 고칠 수 있는 내 브러시로 복사합니다(받은 원본은 그대로).</value></data>
+  <data name="BrushMaker_ReadOnlyNote" xml:space="preserve"><value>받은 브러시입니다. 값을 바꾸면 원본은 그대로 두고 "이름 사본" 내 브러시로 복사해 고칩니다(이름 바꾸기·내보내기·올리기는 사본에서).</value></data>
   <data name="BrushMaker_Rename" xml:space="preserve"><value>이름 바꾸기…</value></data>
   <data name="BrushMaker_Export" xml:space="preserve"><value>내보내기…</value></data>
   <data name="BrushMaker_Exported" xml:space="preserve"><value>{path}(으)로 내보냈습니다.</value></data>
+  <data name="AssetMenu_Updated" xml:space="preserve"><value>'{name}'을(를) {version}(으)로 업데이트했습니다.</value></data>
+  <data name="AssetMenu_Updating" xml:space="preserve"><value>'{name}' 최신 버전을 받는 중…</value></data>
+  <data name="AssetMenu_UpToDate" xml:space="preserve"><value>최신 버전입니다({version})</value></data>
+  <data name="AssetMenu_UpdateTo" xml:space="preserve"><value>최신 버전({version})으로 업데이트</value></data>
+  <data name="AssetMenu_UpdateTitle" xml:space="preserve"><value>업데이트</value></data>
+  <data name="Brush_DeleteOfficialNote" xml:space="preserve"><value>앱이 기본으로 넣은 브러시입니다. 지우면 다시 넣지 않으며, 에셋 관리자의 "기본 브러시 되돌리기"로 다시 넣을 수 있습니다.</value></data>
   <data name="BrushMaker_Made" xml:space="preserve"><value>'{name}' 브러시를 만들었습니다. 고치면 저절로 저장됩니다.</value></data>
   <data name="TipMakerAi_Title" xml:space="preserve"><value>붓 모양 AI</value></data>
   <data name="TipMakerAi_ButtonTip" xml:space="preserve"><value>오른쪽에 AI 칸을 열고 닫습니다. 만들고 싶은 붓 모양을 말로 부탁하면 AI가 칸마다 그려 넣고 견본 획을 보며 다듬습니다(AI 채팅과 같은 Claude Code·Codex 로그인).</value></data>
@@ -11311,6 +11330,18 @@ Enter나 다른 도구·레이어·프레임으로 바꾸면 기본색(오른쪽
   <data name="Ai_TipMaker_Picture" xml:space="preserve"><value>그림: 왼쪽 = 모양(검정 바탕 위 흰색), 오른쪽 = 그 모양으로 그은 견본 획. {zoom}</value></data>
   <data name="Ai_Scope_TipMakerOnly" xml:space="preserve"><value>{tool}: 붓 모양 AI에서는 쓸 수 없는 도구입니다. 붓 모양 AI는 열린 그림을 보기만 하고 그리는 붓 모양만 바꿀 수 있습니다.</value></data>
   <data name="Ai_Scope_TipMakerTool" xml:space="preserve"><value>{tool}: 기능 제작 탭의 붓 모양 AI 칸에서만 쓸 수 있는 도구입니다.</value></data>
+  <data name="BrushMakerAi_Title" xml:space="preserve"><value>브러시 AI</value></data>
+  <data name="BrushMakerAi_ButtonTip" xml:space="preserve"><value>오른쪽에 AI 칸을 열고 닫습니다. 만들고 싶은 브러시를 말로 부탁하면 AI가 고른 브러시의 값을 정하고 견본 획을 보며 다듬습니다(AI 채팅과 같은 Claude Code·Codex 로그인).</value></data>
+  <data name="BrushMakerAi_Intro" xml:space="preserve"><value>만들고 싶은 브러시를 적어 보내세요(예: 나뭇잎 흩뿌리기, 거친 분필, 끝이 가는 잉크 펜). AI가 고른 브러시의 값(크기·간격·무늬·흔들림·색 고르기 등)을 정하고 견본 획을 보며 다듬습니다. 바꾼 값은 내 브러시에 바로 저장되고, 받은 브러시는 사본으로 복사해 고칩니다. 이름 바꾸기·내보내기·올리기는 아래 단추로 직접 합니다.</value></data>
+  <data name="BrushMakerAi_Watermark" xml:space="preserve"><value>예: 나뭇잎을 흩뿌리는 브러시 (Enter 보내기, Shift+Enter 줄바꿈)</value></data>
+  <data name="BrushMakerAi_AttachBrushTip" xml:space="preserve"><value>고른 브러시로 그은 견본 획을 첨부합니다.</value></data>
+  <data name="BrushMakerAi_NoBrush" xml:space="preserve"><value>첨부할 브러시가 없습니다.</value></data>
+  <data name="Ai_BrushMaker_Closed" xml:space="preserve"><value>브러시 쪽이 열려 있지 않습니다. 사용자에게 기능 제작 탭을 열어 달라고 하세요.</value></data>
+  <data name="Ai_BrushMaker_BadFields" xml:space="preserve"><value>브러시 값이 틀렸습니다(없는 키이거나 범위 밖): {fields}. 바꾼 것은 없습니다.</value></data>
+  <data name="Ai_BrushMaker_Set" xml:space="preserve"><value>브러시 "{name}"의 값을 바꿨습니다(내 브러시에 저장됨).</value></data>
+  <data name="Ai_BrushMaker_Picture" xml:space="preserve"><value>그림: 이 브러시로 그은 견본 획(어두운 바탕, 기본색 파랑·보조색 주황). {zoom}</value></data>
+  <data name="Ai_Scope_BrushMakerOnly" xml:space="preserve"><value>{tool}: 브러시 AI에서는 쓸 수 없는 도구입니다. 브러시 AI는 열린 그림을 보기만 하고 고른 브러시의 값만 바꿀 수 있습니다.</value></data>
+  <data name="Ai_Scope_BrushMakerTool" xml:space="preserve"><value>{tool}: 기능 제작 탭의 브러시 AI 칸에서만 쓸 수 있는 도구입니다.</value></data>
   <data name="BrushTip_ManageTip" xml:space="preserve"><value>에셋 관리자의 브러시 칸: 홈페이지에서 모양을 더 받고, 내가 만든 모양을 올립니다</value></data>
   <data name="BrushTip_Empty" xml:space="preserve"><value>아직 모양이 없습니다. 모양 만들기로 만들거나 모양 관리에서 홈페이지 모양을 받으세요.</value></data>
   <data name="BrushTip_InBrush" xml:space="preserve"><value>이 브러시의 모양</value></data>
@@ -11395,12 +11426,47 @@ Enter나 다른 도구·레이어·프레임으로 바꾸면 기본색(오른쪽
   <data name="Brush_ColorSecondary" xml:space="preserve"><value>보조색</value></data>
   <data name="Brush_ColorRandom" xml:space="preserve"><value>두 색 중 무작위</value></data>
   <data name="Brush_ColorAlong" xml:space="preserve"><value>획 따라 바뀜</value></data>
+  <data name="Brush_ColorCurve" xml:space="preserve"><value>바뀌는 모양</value></data>
+  <data name="Brush_ColorCurveTip" xml:space="preserve"><value>획 따라 두 색이 바뀌는 모양: 고르게 오감, 부드럽게 오감(양 끝에서 천천히), 한쪽으로 되풀이(보조색 다음 기본색에서 다시 시작), 딱딱 바뀜(섞지 않은 두 색 띠 — 줄무늬)</value></data>
+  <data name="Brush_CurvePingPong" xml:space="preserve"><value>고르게 오감</value></data>
+  <data name="Brush_CurveSmooth" xml:space="preserve"><value>부드럽게 오감</value></data>
+  <data name="Brush_CurveRepeat" xml:space="preserve"><value>한쪽으로 되풀이</value></data>
+  <data name="Brush_CurveStep" xml:space="preserve"><value>딱딱 바뀜(줄무늬)</value></data>
+  <data name="Brush_SecondaryOpacity" xml:space="preserve"><value>보조색 쪽 불투명도</value></data>
+  <data name="Brush_SecondaryOpacityTip" xml:space="preserve"><value>보조색을 쓰는 곳의 불투명도(%, 불투명도에 곱함). 획 따라 바뀜·두 색 사이처럼 섞이는 곳은 보조색에 가까울수록 이만큼까지 옅어집니다. 100이면 두 색 모두 같습니다.</value></data>
+  <data name="Brush_SoftEdge" xml:space="preserve"><value>흐림 모양</value></data>
+  <data name="Brush_SoftEdgeTip" xml:space="preserve"><value>가장자리 흐림이 옅어지는 모양: 고르게, 부드럽게(양 끝에서 천천히), 가장자리만(가운데는 진하게), 점으로(반투명 대신 고정된 점으로 성글어짐 — 픽셀 아트)</value></data>
+  <data name="Brush_SoftLinear" xml:space="preserve"><value>고르게</value></data>
+  <data name="Brush_SoftSmooth" xml:space="preserve"><value>부드럽게</value></data>
+  <data name="Brush_SoftEdgeOnly" xml:space="preserve"><value>가장자리만</value></data>
+  <data name="Brush_SoftDither" xml:space="preserve"><value>점으로(디더)</value></data>
+  <data name="Brush_ColorAlongOnce" xml:space="preserve"><value>획 따라 한 번 바뀜</value></data>
+  <data name="Brush_ColorRainbow" xml:space="preserve"><value>획 따라 무지개</value></data>
+  <data name="Brush_ColorRandomBlend" xml:space="preserve"><value>두 색 사이 무작위</value></data>
   <data name="Brush_ColorPeriod" xml:space="preserve"><value>바뀌는 길이</value></data>
-  <data name="Brush_ColorPeriodTip" xml:space="preserve"><value>한 색에서 다른 색까지 가는 획 길이(px)</value></data>
+  <data name="Brush_ColorPeriodTip" xml:space="preserve"><value>획 따라 바뀜·한 번 바뀜은 한 색에서 다른 색까지 가는 획 길이, 무지개는 색조가 한 바퀴 도는 획 길이(px)</value></data>
   <data name="Brush_Opacity" xml:space="preserve"><value>불투명도</value></data>
-  <data name="Brush_OpacityTip" xml:space="preserve"><value>획의 불투명도(%) — 한 획 안에서 겹쳐 칠해도 더 진해지지 않습니다</value></data>
+  <data name="Brush_OpacityTip" xml:space="preserve"><value>획의 불투명도(%) — 한 획 안에서 겹쳐 칠해도 더 진해지지 않습니다(겹쳐 진해지기를 켜면 겹칠수록 이 값까지 쌓임)</value></data>
   <data name="Brush_Softness" xml:space="preserve"><value>가장자리 흐림</value></data>
   <data name="Brush_SoftnessTip" xml:space="preserve"><value>도장 가장자리로 갈수록 옅게(%, 0 = 또렷, 크기 3 이상)</value></data>
+  <data name="Brush_Angle" xml:space="preserve"><value>각도</value></data>
+  <data name="Brush_AngleTip" xml:space="preserve"><value>도장을 이만큼(°) 시계 방향으로 돌려 찍습니다. 둥근 도장은 둥글기를 낮춰 납작하게 했을 때 차이가 보입니다(붓끝·펜촉).</value></data>
+  <data name="Brush_FollowStroke" xml:space="preserve"><value>획 방향 따라 돌기</value></data>
+  <data name="Brush_FollowStrokeTip" xml:space="preserve"><value>켜면 도장이 긋는 방향을 따라 돕니다(각도는 그 방향에서 더 돌리는 값). 납작한 도장이면 리본·붓글씨처럼 방향마다 굵기가 달라집니다.</value></data>
+  <data name="Brush_Roundness" xml:space="preserve"><value>둥글기</value></data>
+  <data name="Brush_RoundnessTip" xml:space="preserve"><value>도장을 세로로 얼마나 둥글게 둘지(%, 100 = 그대로, 낮을수록 납작). 각도와 함께 쓰면 캘리그래피 펜이 됩니다.</value></data>
+  <data name="Brush_Count" xml:space="preserve"><value>개수</value></data>
+  <data name="Brush_CountTip" xml:space="preserve"><value>한 자리에 찍는 도장 수(1~16). 위치 흔들림과 함께 쓰면 풀·별·눈처럼 흩뿌립니다.</value></data>
+  <data name="Brush_JitterAngle" xml:space="preserve"><value>각도</value></data>
+  <data name="Brush_JitterAngleTip" xml:space="preserve"><value>도장마다 각도를 이만큼(°)까지 무작위로 돌립니다(납작하거나 커스텀 모양일 때 보임)</value></data>
+  <data name="Brush_JitterOpacity" xml:space="preserve"><value>불투명도</value></data>
+  <data name="Brush_JitterOpacityTip" xml:space="preserve"><value>도장마다 불투명도를 이만큼(%)까지 무작위로 낮춥니다</value></data>
+  <data name="Brush_FlipJitter" xml:space="preserve"><value>무작위로 좌우 뒤집기</value></data>
+  <data name="Brush_FlipJitterTip" xml:space="preserve"><value>도장마다 반씩 좌우로 뒤집어 찍습니다(커스텀 모양·돌린 납작한 도장에서 보임 — 잎·털처럼 한쪽으로 쏠린 모양을 섞을 때)</value></data>
+  <data name="Brush_DefaultFlat" xml:space="preserve"><value>납작 펜</value></data>
+  <data name="Brush_DemoOn" xml:space="preserve"><value>켬</value></data>
+  <data name="Brush_DemoOff" xml:space="preserve"><value>끔</value></data>
+  <data name="Brush_DemoAlso" xml:space="preserve"><value>예시는 차이가 잘 보이게 {values}(으)로 그렸습니다. 물결 획은 필압이 약했다 강했다 약해지고 가운데가 빠릅니다.</value></data>
   <data name="Stabilizer_Group" xml:space="preserve"><value>손떨림 보정</value></data>
   <data name="Stabilizer_Strength" xml:space="preserve"><value>세기</value></data>
   <data name="Stabilizer_Tip" xml:space="preserve"><value>0 = 끔. 클수록 획이 포인터를 천천히 따라가 매끈해집니다</value></data>
@@ -11482,10 +11548,13 @@ Enter나 다른 도구·레이어·프레임으로 바꾸면 기본색(오른쪽
   <data name="ShapeMaker_MoveLater" xml:space="preserve"><value>뒤로</value></data>
   <data name="ShapeMaker_MoveLaterTip" xml:space="preserve"><value>고른 모양을 세트 차례에서 한 칸 뒤로 옮깁니다(차례로 찍을 때의 순서).</value></data>
   <data name="ShapeMaker_EditOnCanvas" xml:space="preserve"><value>캔버스에서 편집</value></data>
-  <data name="ShapeMaker_EditOnCanvasTip" xml:space="preserve"><value>세트를 새 문서 탭으로 엽니다(모양마다 프레임 하나). 고친 뒤 탭 아래 막대의 '세트에 저장'을 누르면 세트에 씁니다. 받은 세트는 먼저 내 세트로 복사합니다.</value></data>
-  <data name="ShapeMaker_CopyToMine" xml:space="preserve"><value>내 세트로 복사</value></data>
-  <data name="ShapeMaker_CopyToMineTip" xml:space="preserve"><value>받은 원본은 그대로 두고 고칠 수 있는 내 세트로 복사합니다.</value></data>
-  <data name="ShapeMaker_ReadOnlyNote" xml:space="preserve"><value>받은 세트입니다(읽기 전용). 고치려면 '내 세트로 복사'를 누르세요.</value></data>
+  <data name="ShapeMaker_EditOnCanvasTip" xml:space="preserve"><value>그리기 화면에서 세트를 새 문서 탭으로 엽니다(모양마다 프레임 하나). 왼쪽 칸에 세트 목록이 떠서 다른 세트도 골라 고칠 수 있습니다. 고친 뒤 탭 아래 막대의 '세트에 저장'을 누르면 세트에 씁니다. 받은 세트는 저장할 때 내 세트(사본)로 복사합니다.</value></data>
+  <data name="ShapeMaker_ReadOnlyNote" xml:space="preserve"><value>받은 세트입니다. 모양을 더하거나 지우거나 옮기면 원본은 그대로 두고 내 세트로 복사해 고칩니다.</value></data>
+  <data name="ShapeSide_Title" xml:space="preserve"><value>모양 펜 세트</value></data>
+  <data name="ShapeSide_Hint" xml:space="preserve"><value>세트를 누르면 그 세트를 캔버스에서 고칩니다(모양마다 프레임 하나). 고친 뒤 탭 아래 막대의 '세트에 저장'을 누르세요. 받은 세트는 저장할 때 내 세트(사본)로 복사합니다.</value></data>
+  <data name="ShapeSide_NewSet" xml:space="preserve"><value>새 세트</value></data>
+  <data name="ShapeSide_OpenMaker" xml:space="preserve"><value>기능 제작에서 보기</value></data>
+  <data name="ShapeSide_OpenMakerTip" xml:space="preserve"><value>기능 제작 탭의 모양 펜 쪽을 엽니다(세트의 모양 칸·흩뿌린 미리보기·올리기).</value></data>
   <data name="ShapeMaker_ShapesInfo" xml:space="preserve"><value>칸을 누르면 그 모양을 고릅니다. 체커 바탕 위에 모양의 불투명도가 그대로 보이고, 모양 펜도 이 불투명도 그대로 찍습니다. 모양을 더하거나 지우거나 옮기면 곧바로 저장됩니다.</value></data>
   <data name="ShapeMaker_NoSet" xml:space="preserve"><value>세트가 없습니다 — '새 세트'나 '캔버스에서 새 세트…'로 만드세요.</value></data>
   <data name="ShapeMaker_EmptySet" xml:space="preserve"><value>아직 모양이 없습니다 — '모양 더하기'로 넣으세요.</value></data>
@@ -11507,4 +11576,119 @@ Enter나 다른 도구·레이어·프레임으로 바꾸면 기본색(오른쪽
   <data name="ShapeMaker_ShapeDeleted" xml:space="preserve"><value>모양을 지웠습니다(남은 모양 {count}개)</value></data>
   <data name="ShapeMaker_Saved" xml:space="preserve"><value>'{name}' 세트를 저장했습니다</value></data>
   <data name="ShapeMaker_Used" xml:space="preserve"><value>도구 설정의 모양 펜에서 '{name}' 세트를 골랐습니다</value></data>
+  <data name="Brush_EngineGroup" xml:space="preserve"><value>엔진</value></data>
+  <data name="Brush_EngineInfo" xml:space="preserve"><value>브러시가 획을 그리는 방법입니다. 도장 찍기는 도장을 간격마다 찍습니다(기본). 털 붓은 도장 폭에 늘어선 털 여러 가닥이 저마다 선을 긋고, 털마다 진하기와 마르는 길이가 다릅니다. 리본은 도장 각도 쪽으로 촘촘히 놓인 점들이 이어져 납작한 띠가 됩니다(캘리그래피). 스케치는 지금 자리에서 가까운 앞 자리들로 가는 선을 그어 연필 스케치처럼 보입니다. 입자는 도장 자리에서 작은 입자들이 획 방향으로 날아가며 꼬리를 남깁니다(불꽃·먼지). 고른 엔진이 쓰는 값만 아래에 보입니다.</value></data>
+  <data name="Brush_Engine" xml:space="preserve"><value>엔진</value></data>
+  <data name="Brush_EngineTip" xml:space="preserve"><value>획을 그리는 방법: 도장 찍기·털 붓·리본·스케치·입자</value></data>
+  <data name="Brush_EngineStamp" xml:space="preserve"><value>도장 찍기</value></data>
+  <data name="Brush_EngineBristle" xml:space="preserve"><value>털 붓</value></data>
+  <data name="Brush_EngineRibbon" xml:space="preserve"><value>리본(캘리그래피)</value></data>
+  <data name="Brush_EngineSketch" xml:space="preserve"><value>스케치</value></data>
+  <data name="Brush_EngineParticle" xml:space="preserve"><value>입자(불꽃·먼지)</value></data>
+  <data name="Brush_Hairs" xml:space="preserve"><value>털 수</value></data>
+  <data name="Brush_RibbonDensity" xml:space="preserve"><value>리본 촘촘함</value></data>
+  <data name="Brush_Particles" xml:space="preserve"><value>입자 수</value></data>
+  <data name="Brush_HairsTip" xml:space="preserve"><value>털 붓은 털 가닥 수, 리본은 띠를 이루는 점의 촘촘함, 입자는 도장마다 날리는 입자 수(2~48)</value></data>
+  <data name="Brush_InkLength" xml:space="preserve"><value>마르는 길이</value></data>
+  <data name="Brush_InkLengthTip" xml:space="preserve"><value>털 붓의 털이 물감이 떨어져 끊기는 획 길이(px, 0 = 마르지 않음). 털마다 이 길이의 절반에서 전부 사이에서 마릅니다.</value></data>
+  <data name="Brush_SketchReach" xml:space="preserve"><value>선 닿는 거리</value></data>
+  <data name="Brush_ParticleReach" xml:space="preserve"><value>날아가는 거리</value></data>
+  <data name="Brush_ReachTip" xml:space="preserve"><value>스케치는 선을 이을 앞 자리까지의 거리, 입자는 입자가 날아가는 거리(px)</value></data>
+  <data name="Brush_SketchDensity" xml:space="preserve"><value>선 밀도</value></data>
+  <data name="Brush_SketchDensityTip" xml:space="preserve"><value>스케치에서 가까운 앞 자리 중 선을 긋는 비율(%) — 높을수록 선이 많아 진해집니다</value></data>
+  <data name="Brush_ExtraTips" xml:space="preserve"><value>추가 모양</value></data>
+  <data name="Brush_ExtraTipsTip" xml:space="preserve"><value>커스텀 모양 뒤에 번갈아 찍을 모양(8개까지). 칸을 누르면 골라지고, 빼기 단추로 고른 모양을 뺍니다.</value></data>
+  <data name="Brush_ExtraTipAdd" xml:space="preserve"><value>모양 더하기</value></data>
+  <data name="Brush_ExtraTipAddTip" xml:space="preserve"><value>받은 모양·만든 모양 중 하나를 골라 추가 모양으로 더합니다(8개까지)</value></data>
+  <data name="Brush_ExtraTipRemove" xml:space="preserve"><value>모양 빼기</value></data>
+  <data name="Brush_ExtraTipRemoveTip" xml:space="preserve"><value>고른 추가 모양을 뺍니다</value></data>
+  <data name="Brush_TipOrder" xml:space="preserve"><value>모양 순서</value></data>
+  <data name="Brush_TipOrderTip" xml:space="preserve"><value>모양이 여럿일 때 도장마다 고르는 차례: 차례대로 돌아가며, 또는 도장마다 무작위</value></data>
+  <data name="Brush_TipOrderSequence" xml:space="preserve"><value>차례대로</value></data>
+  <data name="Brush_TipOrderRandom" xml:space="preserve"><value>무작위</value></data>
+  <data name="Brush_TextureImage" xml:space="preserve"><value>그림 무늬</value></data>
+  <data name="Brush_TextureImagePick" xml:space="preserve"><value>무늬 그림</value></data>
+  <data name="Brush_TextureScale" xml:space="preserve"><value>무늬 크기</value></data>
+  <data name="Brush_TextureScaleTip" xml:space="preserve"><value>무늬를 이만큼 크게 늘립니다(배율 1~8)</value></data>
+  <data name="Brush_TextureAngle" xml:space="preserve"><value>무늬 각도</value></data>
+  <data name="Brush_TextureAngleTip" xml:space="preserve"><value>무늬를 이만큼(°) 돌립니다 — 가로 줄을 돌리면 빗금 해칭이 됩니다</value></data>
+  <data name="Brush_TextureInvert" xml:space="preserve"><value>무늬 뒤집기</value></data>
+  <data name="Brush_TextureInvertTip" xml:space="preserve"><value>칠하던 칸과 비우던 칸을 맞바꿉니다</value></data>
+  <data name="Brush_DualGroup" xml:space="preserve"><value>이중 브러시</value></data>
+  <data name="Brush_DualInfo" xml:space="preserve"><value>두 번째 작은 도장들로 첫 도장을 깎아 거친 가장자리·물감 끊김·마른 붓 느낌을 냅니다. 겹친 곳만 칠함은 두 번째 도장이 닿은 곳만 남기고, 두 번째 도장 자리 빼기는 그 자리를 비웁니다. 두 번째 도장은 도장 하나마다 개수만큼 흩뿌림 거리 안에 무작위로 놓입니다.</value></data>
+  <data name="Brush_DualMode" xml:space="preserve"><value>방식</value></data>
+  <data name="Brush_DualModeTip" xml:space="preserve"><value>두 번째 도장으로 첫 도장을 깎는 방법(끄면 이중 브러시를 쓰지 않음)</value></data>
+  <data name="Brush_DualOff" xml:space="preserve"><value>끔</value></data>
+  <data name="Brush_DualIntersect" xml:space="preserve"><value>겹친 곳만 칠함</value></data>
+  <data name="Brush_DualSubtract" xml:space="preserve"><value>두 번째 도장 자리 빼기</value></data>
+  <data name="Brush_DualShapeTip" xml:space="preserve"><value>두 번째 도장의 모양</value></data>
+  <data name="Brush_DualSize" xml:space="preserve"><value>크기</value></data>
+  <data name="Brush_DualSizeTip" xml:space="preserve"><value>두 번째 도장 한 변(px, 1~32)</value></data>
+  <data name="Brush_Scatter" xml:space="preserve"><value>흩뿌림</value></data>
+  <data name="Brush_DualScatterTip" xml:space="preserve"><value>두 번째 도장을 도장 가운데에서 이만큼(px)까지 무작위로 옮깁니다</value></data>
+  <data name="Brush_DualCountTip" xml:space="preserve"><value>도장 하나마다 놓는 두 번째 도장 수(1~8)</value></data>
+  <data name="Brush_Blend" xml:space="preserve"><value>섞기 모드</value></data>
+  <data name="Brush_BlendTip" xml:space="preserve"><value>칠하는 색을 밑 칸 색과 합치는 방법: 곱하기(그림자)·스크린(빛)·오버레이·더하기(빛나게)·어두운 색만·밝은 색만·뒤에 칠하기(투명한 곳만 채움)·색만 바꾸기(칠한 칸의 불투명도는 그대로)</value></data>
+  <data name="Brush_BlendNormal" xml:space="preserve"><value>보통</value></data>
+  <data name="Brush_BlendMultiply" xml:space="preserve"><value>곱하기</value></data>
+  <data name="Brush_BlendScreen" xml:space="preserve"><value>스크린</value></data>
+  <data name="Brush_BlendOverlay" xml:space="preserve"><value>오버레이</value></data>
+  <data name="Brush_BlendAdd" xml:space="preserve"><value>더하기(빛나게)</value></data>
+  <data name="Brush_BlendDarken" xml:space="preserve"><value>어두운 색만</value></data>
+  <data name="Brush_BlendLighten" xml:space="preserve"><value>밝은 색만</value></data>
+  <data name="Brush_BlendBehind" xml:space="preserve"><value>뒤에 칠하기</value></data>
+  <data name="Brush_BlendRecolor" xml:space="preserve"><value>색만 바꾸기</value></data>
+  <data name="Brush_Mix" xml:space="preserve"><value>물감 섞기</value></data>
+  <data name="Brush_MixTip" xml:space="preserve"><value>캔버스의 색을 묻혀 가며 칠합니다(%, 0 = 끔). 높을수록 밑색이 많이 섞이고 오래 끌립니다.</value></data>
+  <data name="Brush_BuildUpGroup" xml:space="preserve"><value>겹쳐 칠하기</value></data>
+  <data name="Brush_BuildUpInfo" xml:space="preserve"><value>보통은 한 획 안에서 같은 곳을 여러 번 지나도 더 진해지지 않습니다(칸마다 가장 진한 한 번만 — 불투명도가 획의 진하기). 겹치면 진해지기를 켜면 도장마다 흐름만큼 쌓여 불투명도까지 진해집니다(수채·마커). 에어브러시는 펜을 누르고 멈춰 있어도 그 자리에 계속 뿌립니다 — 겹치면 진해지기와 함께 쓰면 오래 누를수록 진해집니다.</value></data>
+  <data name="Brush_BuildUp" xml:space="preserve"><value>겹치면 진해지기</value></data>
+  <data name="Brush_BuildUpTip" xml:space="preserve"><value>켜면 한 획 안에서 겹쳐 칠한 곳이 흐름만큼씩 쌓여 불투명도까지 진해집니다. 끄면 겹쳐도 더 진해지지 않습니다.</value></data>
+  <data name="Brush_Flow" xml:space="preserve"><value>흐름</value></data>
+  <data name="Brush_FlowTip" xml:space="preserve"><value>겹치면 진해지기에서 도장 하나가 칠하는 진하기(%) — 낮을수록 천천히 쌓입니다</value></data>
+  <data name="Brush_Airbrush" xml:space="preserve"><value>에어브러시(멈춰도 뿌림)</value></data>
+  <data name="Brush_AirbrushTip" xml:space="preserve"><value>켜면 펜을 누르고 움직이지 않아도 그 자리에 계속 뿌립니다</value></data>
+  <data name="Brush_AirbrushRate" xml:space="preserve"><value>뿌리는 빠르기</value></data>
+  <data name="Brush_AirbrushRateTip" xml:space="preserve"><value>멈춰 있을 때 1초에 뿌리는 횟수(1~60)</value></data>
+  <data name="Brush_PerSecond" xml:space="preserve"><value>번/초</value></data>
+  <data name="Brush_DemoHold" xml:space="preserve"><value>획 가운데에서 1초 멈춤</value></data>
+  <data name="Brush_LinkGroup" xml:space="preserve"><value>입력 연결</value></data>
+  <data name="Brush_LinkInfo" xml:space="preserve"><value>입력 하나가 브러시 값 하나를 움직이게 잇습니다(Krita의 센서처럼). 입력: 필압, 속도, 거리(길이마다 처음부터 되풀이), 점점(획 처음부터 길이만큼 0에서 1로), 획 방향, 무작위(도장마다), 펜 기울기(곧게 세움 → 많이 눕힘), 기운 쪽(펜이 기운 방향), 펜 돌림(돌림을 읽는 펜만). 값: 크기·불투명도·흐름·둥글기는 곱하는 %(100 = 그대로), 각도·색조는 더하는 °, 흩뿌림은 px, 채도·명도는 더하는 %p, 보조색 쪽으로는 보조색과 섞는 %. 입력(0~1)을 곡선에 넣은 값으로 최소와 최대 사이를 고릅니다: 곡선의 왼쪽 = 입력 0, 오른쪽 = 입력 1, 아래 = 최소, 위 = 최대. 연결은 8개까지입니다.</value></data>
+  <data name="Brush_LinkDemo" xml:space="preserve"><value>예시 연결</value></data>
+  <data name="Brush_LinkEmpty" xml:space="preserve"><value>아직 연결이 없습니다. 더하기 단추로 입력과 값을 이어 보세요.</value></data>
+  <data name="Brush_LinkAdd" xml:space="preserve"><value>연결 더하기</value></data>
+  <data name="Brush_LinkAddTip" xml:space="preserve"><value>필압 → 크기 연결을 하나 더합니다(입력과 값은 바꿀 수 있음, 8개까지)</value></data>
+  <data name="Brush_LinkRemove" xml:space="preserve"><value>연결 빼기</value></data>
+  <data name="Brush_LinkRemoveTip" xml:space="preserve"><value>이 연결을 뺍니다</value></data>
+  <data name="Brush_LinkInput" xml:space="preserve"><value>입력</value></data>
+  <data name="Brush_LinkInputTip" xml:space="preserve"><value>값을 움직이는 것: 필압·속도·거리·점점·획 방향·무작위·펜 기울기·기운 쪽·펜 돌림</value></data>
+  <data name="Brush_LinkTarget" xml:space="preserve"><value>값</value></data>
+  <data name="Brush_LinkTargetTip" xml:space="preserve"><value>입력이 움직이는 브러시 값(바꾸면 최소·최대가 그 값에 맞는 처음 값으로)</value></data>
+  <data name="Brush_LinkMin" xml:space="preserve"><value>최소</value></data>
+  <data name="Brush_LinkMinTip" xml:space="preserve"><value>곡선이 맨 아래일 때의 값</value></data>
+  <data name="Brush_LinkMax" xml:space="preserve"><value>최대</value></data>
+  <data name="Brush_LinkMaxTip" xml:space="preserve"><value>곡선이 맨 위일 때의 값</value></data>
+  <data name="Brush_LinkLength" xml:space="preserve"><value>길이</value></data>
+  <data name="Brush_LinkLengthTip" xml:space="preserve"><value>거리는 이 길이(px)마다 0에서 1로 되풀이하고, 점점은 획 처음부터 이 길이에 1이 됩니다</value></data>
+  <data name="Brush_LinkCurveTip" xml:space="preserve"><value>입력(왼쪽 0 → 오른쪽 1)에 따른 값(아래 최소 → 위 최대). 점을 끌어 옮기고, 빈 곳을 두 번 눌러 점을 더하고, 점을 오른쪽 버튼으로 눌러 뺍니다(양 끝 점은 남음).</value></data>
+  <data name="Brush_LinkCurveOpenTip" xml:space="preserve"><value>누르면 곡선을 크게 열어 점을 끌어 고칩니다.</value></data>
+  <data name="Brush_LinkCurvePresets" xml:space="preserve"><value>곡선 모양</value></data>
+  <data name="Brush_LinkCurvePresetsTip" xml:space="preserve"><value>곡선을 미리 만든 모양으로 바꿉니다</value></data>
+  <data name="Brush_LinkCurveLinear" xml:space="preserve"><value>직선</value></data>
+  <data name="Brush_LinkCurveEaseIn" xml:space="preserve"><value>처음 천천히</value></data>
+  <data name="Brush_LinkCurveEaseOut" xml:space="preserve"><value>나중에 천천히</value></data>
+  <data name="Brush_LinkCurveS" xml:space="preserve"><value>S자</value></data>
+  <data name="Brush_LinkCurveReverse" xml:space="preserve"><value>거꾸로</value></data>
+  <data name="Brush_LinkCurveHill" xml:space="preserve"><value>산 모양</value></data>
+  <data name="Brush_LinkCurveSteps" xml:space="preserve"><value>계단</value></data>
+  <data name="Brush_InputPressure" xml:space="preserve"><value>필압</value></data>
+  <data name="Brush_InputSpeed" xml:space="preserve"><value>속도</value></data>
+  <data name="Brush_InputDistance" xml:space="preserve"><value>거리(되풀이)</value></data>
+  <data name="Brush_InputFade" xml:space="preserve"><value>점점</value></data>
+  <data name="Brush_InputDirection" xml:space="preserve"><value>획 방향</value></data>
+  <data name="Brush_InputRandom" xml:space="preserve"><value>무작위</value></data>
+  <data name="Brush_InputTilt" xml:space="preserve"><value>펜 기울기</value></data>
+  <data name="Brush_InputTiltDirection" xml:space="preserve"><value>기운 쪽</value></data>
+  <data name="Brush_InputTwist" xml:space="preserve"><value>펜 돌림</value></data>
+  <data name="Brush_TargetColorMix" xml:space="preserve"><value>보조색 쪽으로</value></data>
 </root>

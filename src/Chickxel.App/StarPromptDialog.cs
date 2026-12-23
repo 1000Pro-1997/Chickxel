@@ -6,13 +6,16 @@ namespace Chickxel.App;
 
 /// <summary>
 /// GitHub 별 부탁 창(한 번만 — <see cref="AppSettings.StarPromptShown"/>): 반짝이는 큰 별, 부탁 글, 노란 'GitHub에 별 주기' 단추와 닫기.
-/// 단추를 누르면 이 컴퓨터의 GitHub CLI(<c>gh</c>)가 로그인돼 있으면 그것으로 바로 별을 찍고(<see cref="GitHubStar"/>), 안 되면 저장소 페이지를 브라우저로 연다.
+/// 단추를 누르면 이 컴퓨터의 GitHub CLI(<c>gh</c>)가 로그인돼 있으면 그것으로 바로 별을 찍고(<see cref="GitHubStar"/>), 안 되면 저장소 페이지를 브라우저로 열고
+/// 창 아래에 직접 누르는 법(저장소 페이지 그림 · 단계 · 로그인·가입·저장소 바로가기 — <see cref="BuildGuide"/>)을 펼친다.
 /// 뜨는 조건은 <see cref="MainForm"/>이 정한다(AI 그림 픽셀로 정리 3번 또는 30분 넘게 쓴 뒤 직접 저장했을 때 — 닫으면서 저장할 때는 아님).
 /// </summary>
 public sealed class StarPromptDialog : DialogBase
 {
     private readonly Button _star;
     private readonly TextBlock _note;
+    /// <summary>GitHub CLI로 찍지 못했을 때 보이는 직접 별 주는 법(<see cref="BuildGuide"/>).</summary>
+    private readonly GroupBox _guide;
     private readonly DispatcherTimer _pulse = new() { Interval = TimeSpan.FromMilliseconds(40) };
     private readonly DateTime _start = DateTime.UtcNow;
     private readonly ScaleTransform _scale = new();
@@ -55,7 +58,8 @@ public sealed class StarPromptDialog : DialogBase
             Foreground = AppTheme.DimTextBrush, FontSize = AppTheme.SmallFontSize, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center,
             MaxWidth = 360, HorizontalAlignment = HorizontalAlignment.Center, IsVisible = false,
         };
-        Body.Children.Add(new StackPanel { Spacing = 10, Margin = new Thickness(10, 4, 10, 6), Children = { sparkle, heading, body, _star, _note } });
+        _guide = BuildGuide();
+        Body.Children.Add(new StackPanel { Spacing = 10, Margin = new Thickness(10, 4, 10, 6), Children = { sparkle, heading, body, _star, _note, _guide } });
         // 단추 테두리가 숨 쉬듯 희게 빛난다(누르고 싶게). 누른 뒤에는 한 번 크게 튀어 오른 뒤 좌우로 살랑인다.
         _pulse.Tick += (_, _) =>
         {
@@ -95,9 +99,51 @@ public sealed class StarPromptDialog : DialogBase
             _note.Foreground = AppTheme.SavedBrush;
             return;
         }
-        // gh가 없거나 로그인하지 않았으면 저장소 페이지에서 직접 누르게.
+        // gh가 없거나 로그인하지 않았으면 저장소 페이지를 열고, 창 안에 직접 누르는 법(그림·단계·바로가기)을 보인다.
         _note.Text = UiStrings.StarPrompt_OpenedPage;
+        _guide.IsVisible = true;
         Updater.OpenUrl(this, AppUpdate.RepoUrl);
+    }
+
+    /// <summary>
+    /// GitHub CLI 없이 별 주는 법: 저장소 페이지 위쪽 그림(① 로그인·가입 ② Star), 단계 글, 바로가기 단추(저장소 · 로그인 뒤 저장소로 · 무료 가입 · 주소 복사)와
+    /// 다음부터 단추 하나로 찍게 하는 GitHub CLI 안내(정보박스). 바로가기의 로그인·가입은 끝나면 저장소로 돌아오게 <c>return_to</c>를 붙인다.
+    /// </summary>
+    private GroupBox BuildGuide()
+    {
+        string back = "?return_to=" + Uri.EscapeDataString($"/{AppUpdate.Owner}/{AppUpdate.Repository}");
+        var picture = new Image { Width = 360, Stretch = Stretch.Uniform, HorizontalAlignment = HorizontalAlignment.Center };
+        using (var stream = typeof(StarPromptDialog).Assembly.GetManifestResourceStream("Chickxel.Star.github-star.png"))
+            if (stream is not null) picture.Source = new Avalonia.Media.Imaging.Bitmap(stream);
+        RenderOptions.SetBitmapInterpolationMode(picture, Avalonia.Media.Imaging.BitmapInterpolationMode.HighQuality);
+        var frame = new Border { Child = picture, BorderBrush = AppTheme.BorderBrush, BorderThickness = new Thickness(1), HorizontalAlignment = HorizontalAlignment.Center };
+        TextBlock Step(string text) => new() { Text = text, Foreground = AppTheme.TextBrush, TextWrapping = TextWrapping.Wrap, MaxWidth = 360 };
+        Button Link(VectorIcon icon, string text, string url) => Ui.Button(icon, text, (_, _) => Updater.OpenUrl(this, url)).Tip(url);
+        var copy = Ui.Button(VectorIcon.Copy, UiStrings.StarPrompt_CopyLink, async (_, _) =>
+        {
+            if (Clipboard is not { } clipboard) return;
+            await clipboard.SetTextAsync(AppUpdate.RepoUrl);
+            _note.Text = UiStrings.StarPrompt_Copied;
+        }).Tip(AppUpdate.RepoUrl);
+        var links = new WrapPanel
+        {
+            Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center, MaxWidth = 380,
+            Children =
+            {
+                Link(VectorIcon.ExternalLink, UiStrings.StarPrompt_OpenRepo, AppUpdate.RepoUrl),
+                Link(VectorIcon.LogIn, UiStrings.StarPrompt_SignIn, "https://github.com/login" + back),
+                Link(VectorIcon.UserPlus, UiStrings.StarPrompt_SignUp, "https://github.com/signup" + back),
+                copy,
+            },
+        };
+        var group = Ui.Group(UiStrings.StarPrompt_GuideTitle, Ui.Stack(frame, Step(UiStrings.StarPrompt_GuideStep1), Step(UiStrings.StarPrompt_GuideStep2), links));
+        // 제목 줄 오른쪽에 GitHub CLI 안내 정보박스
+        var stack = (StackPanel)group.Child!;
+        var head = stack.Children[0];
+        stack.Children.RemoveAt(0);
+        stack.Children.Insert(0, Ui.Row(head, Ui.InfoBadge(UiStrings.StarPrompt_GuideCli)));
+        group.IsVisible = false;
+        return group;
     }
 
     /// <summary>가운데 큰 노란 별(벡터)과 둘레에서 차례로 반짝이는 작은 네 갈래 빛.</summary>

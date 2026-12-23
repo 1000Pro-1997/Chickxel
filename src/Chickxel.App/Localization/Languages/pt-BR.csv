@@ -563,7 +563,7 @@ UiStrings.Brush_Color,Cor,Color
 UiStrings.Brush_ColorAlong,Muda ao longo do traço,Changes along the stroke
 UiStrings.Brush_ColorGroup,Cor e opacidade,Color and opacity
 UiStrings.Brush_ColorPeriod,Comprimento da mudança,Change length
-UiStrings.Brush_ColorPeriodTip,Comprimento do traço (px) para ir de uma cor à outra,Stroke length (px) to go from one color to the other
+UiStrings.Brush_ColorPeriodTip,"Comprimento do traço (px) para ir de uma cor à outra, ou para o arco-íris dar uma volta nos matizes","Stroke length (px) to go from one color to the other, or for the rainbow to go once around the hues"
 UiStrings.Brush_ColorPrimary,Cor principal,Primary color
 UiStrings.Brush_ColorRandom,Aleatória entre as duas,Random of the two
 UiStrings.Brush_ColorSecondary,Cor secundária,Secondary color
@@ -617,7 +617,7 @@ UiStrings.Brush_NamePrompt,Nome do pincel:,Brush name:
 UiStrings.Brush_NewName,Pincel {number},Brush {number}
 UiStrings.Brush_NewTip,Novo pincel,New brush
 UiStrings.Brush_Opacity,Opacidade,Opacity
-UiStrings.Brush_OpacityTip,Opacidade do traço (%); sobrepor no mesmo traço não escurece,Stroke opacity (%); overlapping within one stroke doesn't build up
+UiStrings.Brush_OpacityTip,"Opacidade do traço (%); sobrepor no mesmo traço não acumula (com Acumular ligado, acumula até este valor)","Stroke opacity (%); overlapping within one stroke doesn't build up (with Build up on, overlaps build up to this value)"
 UiStrings.Brush_PressureOpacity,Pressão → opacidade,Pressure → opacity
 UiStrings.Brush_PressureOpacityTip,Quanto a pressão da caneta afeta a opacidade (%),How much pen pressure affects opacity (%)
 UiStrings.Brush_PressureSize,Pressão → tamanho,Pressure → size
@@ -625,11 +625,8 @@ UiStrings.Brush_PressureSizeTip,Quanto a pressão da caneta afeta o tamanho (%; 
 UiStrings.Brush_PreviewTip,Prévia do traço (um traço ondulado de pressão leve a firme a leve),Stroke preview (a wavy stroke going from light to firm to light pressure)
 UiStrings.Brush_Publish,Publicar online,Publish Online
 UiStrings.Brush_PublishTip,Compartilhe o pincel escolhido na loja de recursos do site (requer login). Publicar de novo após mudanças cria uma nova versão.,Share the chosen brush on the website's asset store (sign-in needed). Publishing again after changes makes a new version.
-UiStrings.Brush_ReadOnlyNote,Pincéis recebidos não podem ser editados. Copie um para seus pincéis em Gerenciar pincéis… para editá-lo.,Received brushes can't be edited. Copy one to your brushes in Manage brushes… to edit it.
+UiStrings.Brush_ReadOnlyNote,"É um pincel recebido. Ao mudar um valor, o original fica como está e uma cópia é editada nos seus pincéis (""nome cópia"").","This is a received brush. Changing a value keeps the original and edits a copy among your brushes (""name copy"")."
 UiStrings.Brush_RenameTip,Renomear pincel,Rename brush
-UiStrings.Brush_RestoreNothing,Todos os pincéis padrão já estão lá.,All default brushes are already there.
-UiStrings.Brush_RestoreTip,Restaurar pincéis padrão (adiciona de volta os excluídos),Restore default brushes (adds back deleted default brushes)
-UiStrings.Brush_Restored,{count} pincéis padrão adicionados de volta.,Added back {count} default brushes.
 UiStrings.Brush_SaveFailed,Não foi possível salvar os pincéis: {error},Couldn't save brushes: {error}
 UiStrings.Brush_Shape,Forma,Shape
 UiStrings.Brush_SizeTip,"Tamanho da ponta em px; afinamento, pressão, velocidade e variação partem daqui","Tip size in px; tapering, pressure, speed and jitter scale from this"
@@ -767,7 +764,7 @@ UiStrings.Brush_Texture,Textura,Texture
 UiStrings.Brush_TextureNoise,Pontos aleatórios (spray),Random dots (spray)
 UiStrings.Brush_TextureNone,Nenhuma (sólido),None (solid)
 UiStrings.Brush_TextureOrdered,Padrão fixo (Bayer),Fixed pattern (Bayer)
-UiStrings.Brush_TextureTip,"Pinta só parte da ponta, conforme a densidade. Pontos aleatórios mudam a cada carimbo; o padrão fixo fica preso aos pixels da tela, então sobrepor pinta os mesmos pixels.","Paints only part of the tip, set by density. Random dots change with every stamp; the fixed pattern is locked to canvas pixels, so overlapping paints the same pixels."
+UiStrings.Brush_TextureTip,"Pinta só parte da ponta, conforme a densidade. Pontos aleatórios mudam a cada carimbo; os demais (padrão fixo, linhas, hachura, grade, retícula, granulado, imagem) ficam presos aos pixels da tela. Linhas a 25% a cada 4 fileiras, a 50% uma sim, uma não. O padrão de imagem pinta onde a imagem é clara e opaca.","Paints only part of the tip, set by density. Random dots change with every stamp; the others (fixed pattern, lines, hatch, grid, halftone, paper grain, image pattern) are locked to canvas pixels, so overlapping paints the same pixels. Lines at 25% density are every 4th row, at 50% every other row. An image pattern paints where the chosen picture is bright and opaque."
 UiStrings.Brush_TipGroup,Ponta,Tip
 UiStrings.FileBrowser_AnimationBadge,Arquivo de animação — abre na aba Animação,Animation file — opens in the Animation tab
 UiStrings.Anim_EditInDraw,Editar em Desenhar,Edit in Draw
@@ -5691,7 +5688,7 @@ UiStrings.Stabilizer_Tip,0 = desligado. Valores maiores fazem o traço seguir o 
 UiStrings.StarPrompt_Body,Uma estrela no GitHub ajuda mais pessoas a encontrar o Chickxel e mantém o desenvolvimento ativo.,A star on GitHub helps more people find Chickxel and keeps development going.
 UiStrings.StarPrompt_Button,Dar estrela no GitHub,Star on GitHub
 UiStrings.StarPrompt_Heading,Está gostando do Chickxel?,Enjoying Chickxel?
-UiStrings.StarPrompt_OpenedPage,O repositório do GitHub foi aberto no navegador. Clique em Star no canto superior direito.,Opened the GitHub repository in your browser. Please press Star at the top right.
+UiStrings.StarPrompt_OpenedPage,Abrimos o repositório do GitHub no navegador. Clique em Star no canto superior direito como mostrado abaixo.,Opened the GitHub repository in your browser. Press Star at the top right as shown below.
 UiStrings.StarPrompt_ThankButton,Obrigado!,Thank you!
 UiStrings.StarPrompt_Thanks,Estrela dada no GitHub.,Starred on GitHub.
 UiStrings.StarPrompt_Title,Dê uma estrela ao Chickxel,Star Chickxel
@@ -7896,10 +7893,8 @@ UiStrings.ShapeMaker_MoveEarlierTip,Move a forma selecionada uma posição antes
 UiStrings.ShapeMaker_MoveLater,Depois,Later
 UiStrings.ShapeMaker_MoveLaterTip,Move a forma selecionada uma posição depois no conjunto (a ordem usada ao carimbar em sequência).,Moves the selected shape one place later in the set (the order used when stamping in sequence).
 UiStrings.ShapeMaker_EditOnCanvas,Editar na tela,Edit on canvas
-UiStrings.ShapeMaker_EditOnCanvasTip,"Abre o conjunto como uma nova aba de documento (um quadro por forma). Depois de editar, clique em ""Salvar no conjunto"" na barra abaixo da aba para gravar. Um conjunto recebido é copiado primeiro para os seus conjuntos.","Opens the set as a new document tab (one frame per shape). After editing, press 'Save to set' in the bar under the tab to write it back. A received set is copied to your sets first."
-UiStrings.ShapeMaker_CopyToMine,Copiar para meus conjuntos,Copy to my sets
-UiStrings.ShapeMaker_CopyToMineTip,Mantém o original recebido e cria uma cópia editável entre os seus conjuntos.,Keeps the received original and makes an editable copy among your sets.
-UiStrings.ShapeMaker_ReadOnlyNote,"Este é um conjunto recebido (somente leitura). Clique em ""Copiar para meus conjuntos"" para editá-lo.",This is a received set (read-only). Press 'Copy to my sets' to edit it.
+UiStrings.ShapeMaker_EditOnCanvasTip,"Abre o conjunto como nova aba de documento em Desenhar (um quadro por forma). O painel esquerdo mostra a lista de conjuntos para escolher outros. Depois de editar, clique em ""Salvar no conjunto"" na barra abaixo da aba. Um conjunto recebido é copiado para os seus (como cópia) ao salvar.","Opens the set as a new document tab in the Draw workspace (one frame per shape). The left pane shows the set list so you can pick other sets to edit. After editing, press 'Save to set' in the bar under the tab to write it back. A received set is copied to your sets (as a copy) when you save."
+UiStrings.ShapeMaker_ReadOnlyNote,"É um conjunto recebido. Ao adicionar, apagar ou mover formas, o original fica como está e uma cópia é editada nos seus conjuntos.","This is a received set. Adding, deleting or moving shapes keeps the original and edits a copy among your sets."
 UiStrings.ShapeMaker_ShapesInfo,"Clique em um quadro para selecionar essa forma. A opacidade de cada forma aparece sobre o xadrez, e a caneta de formas a carimba com essa mesma opacidade. Adicionar, excluir ou mover formas salva na hora.","Click a tile to select that shape. Each shape's opacity shows over the checkerboard, and the shape pen stamps it with that same opacity. Adding, deleting, or moving shapes saves right away."
 UiStrings.ShapeMaker_NoSet,"Nenhum conjunto ainda — crie um com ""Novo conjunto"" ou ""Novo conjunto a partir da tela…"".",No sets yet — create one with 'New set' or 'New set from canvas…'.
 UiStrings.ShapeMaker_EmptySet,"Nenhuma forma ainda — adicione com ""Adicionar forma"".",No shapes yet — add some with 'Add shape'.
@@ -7943,10 +7938,199 @@ UiStrings.BrushMaker_PadTitle,Área de teste,Test pad
 UiStrings.BrushMaker_PadInfo,"Arraste para testar o pincel escolhido (nada fica no desenho). Botão esquerdo = cor principal, direito = principal e secundária trocadas. Com caneta, a pressão é usada, e traços rápidos passam a velocidade ao pincel.","Drag to try the selected brush (nothing is added to your picture). Left button = primary color, right button = primary and secondary swapped. With a pen, pressure is used, and fast strokes pass speed to the brush."
 UiStrings.BrushMaker_SettingsTitle,Ajustes do pincel,Brush settings
 UiStrings.BrushMaker_ShareTitle,"Nome, arquivo e envio","Name, file and upload"
-UiStrings.BrushMaker_ReadOnlyNote,Pincéis recebidos não podem ser editados. Copie para seus pincéis para editar.,Received brushes can't be edited. Copy it to your brushes to edit it.
-UiStrings.BrushMaker_CopyToMine,Copiar para meus pincéis,Copy to my brushes
-UiStrings.BrushMaker_CopyToMineTip,Copia o pincel recebido para seus pincéis editáveis (o original fica como está).,Copies the received brush into your editable brushes (the original stays as is).
+UiStrings.BrushMaker_ReadOnlyNote,"É um pincel recebido. Ao mudar um valor, o original fica como está e uma cópia é editada nos seus pincéis (""nome cópia""); renomear, exportar e enviar valem para a cópia.","This is a received brush. Changing a value keeps the original and edits a copy among your brushes (""name copy""); rename, export and upload work on the copy."
 UiStrings.BrushMaker_Rename,Renomear…,Rename…
 UiStrings.BrushMaker_Export,Exportar…,Export…
 UiStrings.BrushMaker_Exported,Exportado para {path}.,Exported to {path}.
 UiStrings.BrushMaker_Made,Pincel '{name}' criado. As edições são salvas automaticamente.,Made the brush '{name}'. Edits are saved automatically.
+UiStrings.StarPrompt_GuideTitle,Dê uma estrela você mesmo no GitHub,Star it on GitHub yourself
+UiStrings.StarPrompt_GuideStep1,"① Entre no GitHub (Sign in no canto superior direito). Sem conta? Cadastre-se grátis com um e-mail em Sign up. ""Entrar"" e ""Cadastro grátis"" abaixo trazem você de volta ao repositório do Chickxel ao terminar.","① Sign in to GitHub (Sign in at the top right). No account? Sign up for free with an email. ""Sign in"" and ""Sign up free"" below bring you back to the Chickxel repository when you're done."
+UiStrings.StarPrompt_GuideStep2,"② Clique em Star à direita do nome do repositório. Quando a estrela ficar amarela e aparecer Starred, pronto (clicar de novo remove, então uma vez basta).","② Press Star to the right of the repository name. When the star turns yellow and the label reads Starred, you're done (pressing again removes it, so once is enough)."
+UiStrings.StarPrompt_GuideCli,"Instale o GitHub CLI (gh) e entre com ""gh auth login"" no terminal; da próxima vez este botão dá a estrela na hora, sem navegador.","Install GitHub CLI (gh) and sign in with ""gh auth login"" in a terminal, and next time this button stars it right away without a browser."
+UiStrings.StarPrompt_OpenRepo,Abrir repositório,Open repository
+UiStrings.StarPrompt_SignIn,Entrar,Sign in
+UiStrings.StarPrompt_SignUp,Cadastro grátis,Sign up free
+UiStrings.StarPrompt_CopyLink,Copiar link,Copy link
+UiStrings.StarPrompt_Copied,Link do repositório copiado. Cole na barra de endereço do navegador.,Copied the repository link. Paste it into your browser's address bar.
+UiStrings.Brush_Angle,Ângulo,Angle
+UiStrings.Brush_AngleTip,"Gira o carimbo esse tanto de graus no sentido horário. Num carimbo redondo, a diferença aparece ao achatá-lo com Arredondamento (ponta de pincel, pena).","Turns the tip clockwise by this many degrees. On a round tip you see it once Roundness makes it flat (brush tip, pen nib)."
+UiStrings.Brush_FollowStroke,Seguir a direção do traço,Follow stroke direction
+UiStrings.Brush_FollowStrokeTip,"Ligado, o carimbo gira com a direção do traço (Ângulo gira ainda mais). Com carimbo achatado, a espessura muda conforme a direção, como fita ou caligrafia.","When on, the tip turns with the direction you draw (Angle turns it further). With a flat tip the line gets thicker or thinner by direction, like a ribbon or calligraphy."
+UiStrings.Brush_Roundness,Arredondamento,Roundness
+UiStrings.Brush_RoundnessTip,"Quanto o carimbo mantém de arredondamento vertical (%; 100 = igual, menos = mais achatado). Com Ângulo vira uma pena de caligrafia.","How round the tip stays vertically (%; 100 = as is, lower = flatter). With Angle it becomes a calligraphy pen."
+UiStrings.Brush_Count,Quantidade,Count
+UiStrings.Brush_CountTip,"Carimbos em cada ponto (1–16). Com variação de posição, espalham-se como grama, estrelas ou neve.","Stamps placed at each spot (1–16). With position jitter it scatters, like grass, stars or snow."
+UiStrings.Brush_JitterAngle,Ângulo,Angle
+UiStrings.Brush_JitterAngleTip,Gira cada carimbo ao acaso até esse tanto de graus (visível em carimbos achatados ou personalizados),Turns each stamp by up to this many degrees at random (visible on flat or custom tips)
+UiStrings.Brush_JitterOpacity,Opacidade,Opacity
+UiStrings.Brush_JitterOpacityTip,Reduz ao acaso a opacidade de cada carimbo até essa porcentagem,Lowers each stamp's opacity by up to this much (%) at random
+UiStrings.Brush_FlipJitter,Espelhar ao acaso,Flip left/right at random
+UiStrings.Brush_FlipJitterTip,"Espelha horizontalmente cerca de metade dos carimbos (visível em formas personalizadas e carimbos achatados girados; mistura formas assimétricas como folhas ou pelos)",Mirrors about half the stamps left to right (visible on custom tips and turned flat tips — mixes one-sided shapes like leaves or fur)
+UiStrings.Brush_DefaultFlat,Pena chata,Flat pen
+UiStrings.Brush_DemoOn,ligado,on
+UiStrings.Brush_DemoOff,desligado,off
+UiStrings.Brush_DemoAlso,Desenhado com {values} para a diferença aparecer. O traço ondulado vai de pressão leve a forte a leve e é mais rápido no meio.,"Drawn with {values} so the difference shows. The wavy stroke goes light, hard, light in pen pressure and is fastest in the middle."
+UiStrings.Brush_ReceivedCopied,O pincel recebido foi copiado para seus pincéis como '{name}' com a alteração (o original fica como está). Agora você edita essa cópia.,Edited the received brush as '{name}' among your brushes (the original stays as is). You are now editing this copy.
+UiStrings.ShapeSide_Title,Conjuntos da caneta de formas,Shape pen sets
+UiStrings.ShapeSide_Hint,"Clique num conjunto para editá-lo na tela (um quadro por forma). Ao terminar, clique em ""Salvar no conjunto"" na barra abaixo da aba. Conjuntos recebidos são copiados para os seus (como cópia) ao salvar.","Click a set to edit it on the canvas (one frame per shape). When done, press 'Save to set' in the bar under the tab. Received sets are copied to your sets (as a copy) when you save."
+UiStrings.ShapeSide_NewSet,Novo conjunto,New set
+UiStrings.ShapeSide_OpenMaker,Ver na Oficina,Open in Maker
+UiStrings.ShapeSide_OpenMakerTip,"Abre a página Caneta de formas da aba Oficina (formas do conjunto, prévia espalhada e envio).","Opens the Shape pen page of the Maker tab (the set's shape tiles, scattered preview and upload)."
+UiStrings.TipMaker_StrengthGaugeTip,"Clique ou arraste para definir a opacidade naquele ponto. A roda muda de 5% em 5% (Shift: 1%); na área de desenho, as teclas 1–9 e 0 definem 10–90% e 100%.","Click or drag to set the opacity at that point. The wheel changes it by 5% (Shift: 1%); in the drawing area, number keys 1–9 and 0 set 10–90% and 100%."
+UiStrings.Brush_TextureHLines,Linhas horizontais,Horizontal lines
+UiStrings.Brush_TextureVLines,Linhas verticais,Vertical lines
+UiStrings.Brush_TextureDiagonal,Hachura diagonal,Diagonal hatch
+UiStrings.Brush_TextureGrid,Grade,Grid
+UiStrings.Brush_TextureHalftone,Retícula de pontos,Halftone dots
+UiStrings.Brush_TextureGrain,Granulado de papel (pontos fixos),Paper grain (fixed dots)
+UiStrings.Brush_ColorRandomBlend,Mistura aleatória das duas,Random mix of both
+UiStrings.Brush_ColorRainbow,Arco-íris ao longo do traço,Rainbow along stroke
+UiStrings.Brush_ColorAlongOnce,Muda uma vez ao longo do traço,Changes once along stroke
+UiStrings.Brush_ColorCurve,Forma da mudança,Change shape
+UiStrings.Brush_ColorCurveTip,"Como as duas cores mudam ao longo do traço: vai e volta uniforme, suave (lento nas pontas), repetindo num sentido (recomeça na cor primária) ou em degraus (faixas sem mistura — listras)","How the two colors change along the stroke: back and forth evenly, smoothly (slow at both ends), repeating one way (restarts at the primary color), or in steps (unmixed bands of the two colors — stripes)"
+UiStrings.Brush_CurvePingPong,Vai e volta,Back and forth
+UiStrings.Brush_CurveSmooth,Onda suave,Smooth wave
+UiStrings.Brush_CurveRepeat,Repetir num sentido,Repeat one way
+UiStrings.Brush_CurveStep,Degraus (listras),Steps (stripes)
+UiStrings.Brush_SecondaryOpacity,Opacidade do lado secundário,Secondary-side opacity
+UiStrings.Brush_SecondaryOpacityTip,"Opacidade onde a cor secundária é usada (%, multiplicada pela opacidade). Onde as cores se misturam, os carimbos clareiam até este valor quanto mais perto da secundária. 100 mantém ambas iguais.","Opacity where the secondary color is used (%, multiplied by Opacity). Where the colors blend (along the stroke, random mix), stamps fade toward this value the closer they are to the secondary color. 100 keeps both colors the same."
+UiStrings.Brush_SoftEdge,Forma da borda suave,Soft edge shape
+UiStrings.Brush_SoftEdgeTip,"Como a borda some: uniforme, suave (lento nas pontas), só na borda (centro sólido) ou em pontos (pontos fixos mais esparsos em vez de semitransparência — pixel art)","How the soft edge fades: evenly, smoothly (slow at both ends), only at the edge (solid center), or as dots (sparser fixed dots instead of semi-transparency — pixel art)"
+UiStrings.Brush_SoftLinear,Uniforme,Even
+UiStrings.Brush_SoftSmooth,Suave,Smooth
+UiStrings.Brush_SoftEdgeOnly,Só a borda,Edge only
+UiStrings.Brush_SoftDither,Pontos (pontilhado),Dots (dither)
+UiStrings.BrushMakerAi_Title,IA de pincel,Brush AI
+UiStrings.BrushMakerAi_ButtonTip,Abre ou fecha o painel de IA à direita. Descreva o pincel que deseja e a IA define os valores do pincel selecionado e os refina olhando traços de exemplo (mesmo login do Claude Code ou Codex do chat de IA).,Opens or closes the AI panel on the right. Describe the brush you want and the AI sets the selected brush's settings and refines them while looking at sample strokes (same Claude Code or Codex login as the AI chat).
+UiStrings.BrushMakerAi_Intro,"Descreva o pincel que deseja (por exemplo: folhas espalhadas, giz áspero, uma caneta de tinta com pontas finas). A IA define os valores do pincel selecionado (tamanho, espaçamento, textura, variação, escolha de cor e mais) e os refina olhando traços de exemplo. As alterações são salvas imediatamente nos seus pincéis; um pincel recebido é copiado primeiro. Renomear, exportar e publicar são feitos pelos botões.","Describe the brush you want (for example: scattered leaves, rough chalk, an ink pen with thin ends). The AI sets the selected brush's settings (size, spacing, texture, jitter, color picking and more) and refines them while looking at sample strokes. Changes are saved to your brushes right away; a received brush is copied first. Renaming, exporting and publishing are done with the buttons."
+UiStrings.BrushMakerAi_Watermark,"Por exemplo: um pincel que espalha folhas (Enter para enviar, Shift+Enter para nova linha)","For example: a brush that scatters leaves (Enter to send, Shift+Enter for a new line)"
+UiStrings.BrushMakerAi_AttachBrushTip,Anexa traços de exemplo feitos com o pincel selecionado.,Attach sample strokes drawn with the selected brush.
+UiStrings.BrushMakerAi_NoBrush,Não há pincel para anexar.,There is no brush to attach.
+UiStrings.Ai_BrushMaker_Closed,A página Pincel não está aberta. Peça ao usuário para abrir a aba Criador.,The Brush page isn't open. Ask the user to open the Maker tab.
+UiStrings.Ai_BrushMaker_BadFields,Valores de pincel inválidos (chave desconhecida ou fora do intervalo): {fields}. Nada foi alterado.,Invalid brush settings (unknown key or out of range): {fields}. Nothing was changed.
+UiStrings.Ai_BrushMaker_Set,"Valores do pincel ""{name}"" alterados (salvo nos pincéis do usuário).","Changed the settings of the brush ""{name}"" (saved to the user's brushes)."
+UiStrings.Ai_BrushMaker_Picture,"Imagem: traços de exemplo feitos com este pincel (fundo escuro, cor primária azul e secundária laranja). {zoom}","Picture: sample strokes drawn with this brush (dark background, blue primary and orange secondary color). {zoom}"
+UiStrings.Ai_Scope_BrushMakerOnly,{tool}: não disponível na IA de pincel. Ela só pode ver o desenho aberto e alterar os valores do pincel selecionado.,{tool}: not available in the Brush AI. It can only look at the open drawing and change the selected brush's settings.
+UiStrings.Ai_Scope_BrushMakerTool,{tool}: disponível apenas no painel de IA de pincel da aba Criador.,{tool}: only available in the Brush AI panel of the Maker tab.
+UiStrings.Brush_EngineGroup,Motor,Engine
+UiStrings.Brush_EngineInfo,"Como o pincel desenha um traço. Carimbo coloca o carimbo a cada passo de espaçamento (padrão). Cerdas desenha vários fios espalhados pela largura do carimbo, cada um com sua intensidade e comprimento de secagem. Fita une pontos bem próximos ao longo do ângulo do carimbo numa faixa plana (caligrafia). Esboço traça linhas finas do ponto atual até pontos anteriores próximos, como um esboço a lápis. Partículas saem de cada carimbo na direção do traço e deixam rastros (faíscas, poeira). Abaixo aparecem só os ajustes que o motor escolhido usa.","How the brush draws a stroke. Stamp places the stamp at every spacing step (default). Bristle draws many hairs spread across the stamp width, each with its own strength and dry-out length. Ribbon joins densely packed points along the stamp angle into a flat band (calligraphy). Sketch draws thin lines from the current spot to nearby earlier spots, like a pencil sketch. Particles fly from each stamp along the stroke and leave trails (sparks, dust). Only the settings the chosen engine uses are shown below."
+UiStrings.Brush_Engine,Motor,Engine
+UiStrings.Brush_EngineTip,"Como os traços são desenhados: carimbo, cerdas, fita, esboço ou partículas","How strokes are drawn: stamp, bristle, ribbon, sketch or particles"
+UiStrings.Brush_EngineStamp,Carimbo,Stamp
+UiStrings.Brush_EngineBristle,Cerdas,Bristle brush
+UiStrings.Brush_EngineRibbon,Fita (caligrafia),Ribbon (calligraphy)
+UiStrings.Brush_EngineSketch,Esboço,Sketch
+UiStrings.Brush_EngineParticle,"Partículas (faíscas, poeira)","Particles (sparks, dust)"
+UiStrings.Brush_Hairs,Fios,Hairs
+UiStrings.Brush_RibbonDensity,Densidade da fita,Ribbon density
+UiStrings.Brush_Particles,Partículas,Particles
+UiStrings.Brush_HairsTip,Cerdas: número de fios. Fita: densidade da faixa. Partículas: partículas por carimbo (2–48),Bristle: number of hairs. Ribbon: how densely the band is filled. Particles: particles per stamp (2–48)
+UiStrings.Brush_InkLength,Comprimento de secagem,Dry-out length
+UiStrings.Brush_InkLengthTip,"Comprimento do traço após o qual os fios ficam sem tinta (px, 0 = nunca). Cada fio seca entre metade e todo esse comprimento.","Stroke length after which bristle hairs run out of paint (px, 0 = never). Each hair dries somewhere between half and all of this length."
+UiStrings.Brush_SketchReach,Alcance das linhas,Line reach
+UiStrings.Brush_ParticleReach,Distância de voo,Flight distance
+UiStrings.Brush_ReachTip,Esboço: até que distância as linhas ligam pontos anteriores. Partículas: quanto voam (px),Sketch: how far back lines connect to earlier spots. Particles: how far particles fly (px)
+UiStrings.Brush_SketchDensity,Densidade das linhas,Line density
+UiStrings.Brush_SketchDensityTip,Proporção de pontos anteriores próximos que recebem uma linha (%) — maior desenha mais linhas e fica mais escuro,Share of nearby earlier spots that get a sketch line (%) — higher draws more lines and looks darker
+UiStrings.Brush_ExtraTips,Formas extras,Extra shapes
+UiStrings.Brush_ExtraTipsTip,"Formas carimbadas em alternância após a forma personalizada (até 8). Clique num quadro para selecioná-lo; o botão remover tira a forma selecionada.","Shapes stamped in turn after the custom shape (up to 8). Click a tile to select it; the remove button removes the selected shape."
+UiStrings.Brush_ExtraTipAdd,Adicionar forma,Add shape
+UiStrings.Brush_ExtraTipAddTip,Escolha uma forma baixada ou criada por você para adicionar como extra (até 8),Pick a downloaded or self-made shape to add as an extra shape (up to 8)
+UiStrings.Brush_ExtraTipRemove,Remover forma,Remove shape
+UiStrings.Brush_ExtraTipRemoveTip,Remove a forma extra selecionada,Removes the selected extra shape
+UiStrings.Brush_TipOrder,Ordem das formas,Shape order
+UiStrings.Brush_TipOrderTip,Qual forma cada carimbo usa quando há várias: em sequência ou aleatória por carimbo,"Which shape each stamp uses when there are several: in turn, or random per stamp"
+UiStrings.Brush_TipOrderSequence,Em ordem,In order
+UiStrings.Brush_TipOrderRandom,Aleatório,Random
+UiStrings.Brush_TextureImage,Padrão de imagem,Image pattern
+UiStrings.Brush_TextureImagePick,Imagem do padrão,Pattern image
+UiStrings.Brush_TextureScale,Escala do padrão,Pattern scale
+UiStrings.Brush_TextureScaleTip,Amplia o padrão por este fator (1–8),Enlarges the pattern by this factor (1–8)
+UiStrings.Brush_TextureAngle,Ângulo do padrão,Pattern angle
+UiStrings.Brush_TextureAngleTip,Gira o padrão estes graus — linhas horizontais giradas criam hachura,Rotates the pattern by this many degrees — rotated horizontal lines make hatching
+UiStrings.Brush_TextureInvert,Inverter padrão,Invert pattern
+UiStrings.Brush_TextureInvertTip,Troca os pixels pintados pelos ignorados,Swaps painted and skipped pixels
+UiStrings.Brush_DualGroup,Pincel duplo,Dual brush
+UiStrings.Brush_DualInfo,"Recorta o carimbo principal com carimbos secundários menores para bordas ásperas, tinta falhada e efeito de pincel seco. 'Só onde se sobrepõem' mantém apenas o que os carimbos secundários tocam; 'Recortar carimbos secundários' esvazia esses pontos. Para cada carimbo, a quantidade indicada de carimbos secundários é posta ao acaso dentro da distância de dispersão.","Carves the main stamp with smaller second stamps for rough edges, broken paint and dry-brush looks. 'Only where they overlap' keeps only what the second stamps touch; 'Cut out second stamps' clears those spots. For every stamp, the given count of second stamps is placed randomly within the scatter distance."
+UiStrings.Brush_DualMode,Modo,Mode
+UiStrings.Brush_DualModeTip,Como o carimbo secundário recorta o principal (Desligado = sem pincel duplo),How the second stamp carves the main stamp (Off = no dual brush)
+UiStrings.Brush_DualOff,Desligado,Off
+UiStrings.Brush_DualIntersect,Só onde se sobrepõem,Only where they overlap
+UiStrings.Brush_DualSubtract,Recortar carimbos secundários,Cut out second stamps
+UiStrings.Brush_DualShapeTip,Forma do carimbo secundário,Shape of the second stamp
+UiStrings.Brush_DualSize,Tamanho,Size
+UiStrings.Brush_DualSizeTip,"Largura do carimbo secundário (px, 1–32)","Width of the second stamp (px, 1–32)"
+UiStrings.Brush_Scatter,Dispersão,Scatter
+UiStrings.Brush_DualScatterTip,Move os carimbos secundários ao acaso até esta distância (px) do centro,Moves second stamps randomly up to this far (px) from the stamp center
+UiStrings.Brush_DualCountTip,Carimbos secundários por carimbo (1–8),Second stamps per stamp (1–8)
+UiStrings.Brush_Blend,Modo de mesclagem,Blend mode
+UiStrings.Brush_BlendTip,"Como a tinta se combina com os pixels abaixo: multiplicar (sombras), tela (luz), sobrepor, somar (brilho), só escurecer, só clarear, atrás (preenche só pixels transparentes), recolorir (mantém a opacidade do que foi pintado)","How the paint combines with the pixels below: multiply (shadows), screen (light), overlay, add (glow), darken only, lighten only, behind (fills only transparent pixels), recolor (keeps the opacity of painted pixels)"
+UiStrings.Brush_BlendNormal,Normal,Normal
+UiStrings.Brush_BlendMultiply,Multiplicar,Multiply
+UiStrings.Brush_BlendScreen,Tela,Screen
+UiStrings.Brush_BlendOverlay,Sobrepor,Overlay
+UiStrings.Brush_BlendAdd,Somar (brilho),Add (glow)
+UiStrings.Brush_BlendDarken,Só escurecer,Darken only
+UiStrings.Brush_BlendLighten,Só clarear,Lighten only
+UiStrings.Brush_BlendBehind,Atrás,Behind
+UiStrings.Brush_BlendRecolor,Recolorir,Recolor
+UiStrings.Brush_Mix,Mistura de tinta,Paint mixing
+UiStrings.Brush_MixTip,"Pega a cor da tela ao pintar (%, 0 = desligado). Valores maiores misturam mais da cor de baixo e a arrastam mais longe.","Picks up canvas color while painting (%, 0 = off). Higher values mix in more of the color below and drag it further."
+UiStrings.Brush_BuildUpGroup,Acúmulo,Build-up
+UiStrings.Brush_BuildUpInfo,"Normalmente um traço nunca escurece onde se sobrepõe (cada pixel guarda só o carimbo mais forte — a opacidade é a intensidade do traço). Com 'Acumular ao sobrepor', cada carimbo soma o fluxo até atingir a opacidade (aquarela, marcadores). O aerógrafo continua borrifando com a caneta parada; junto com o acúmulo, quanto mais tempo, mais escuro.","Normally a stroke never gets darker where it overlaps itself (each pixel keeps only its strongest stamp — Opacity is the stroke's strength). With 'Build up when overlapping', every stamp adds Flow until Opacity is reached (watercolor, markers). Airbrush keeps spraying while the pen is held still; together with build-up, holding longer makes it darker."
+UiStrings.Brush_BuildUp,Acumular ao sobrepor,Build up when overlapping
+UiStrings.Brush_BuildUpTip,Ligado: partes sobrepostas do traço somam o fluxo até a opacidade. Desligado: sobrepor nunca escurece.,"When on, overlapping parts of a stroke add up by Flow until Opacity is reached. When off, overlapping never gets darker."
+UiStrings.Brush_Flow,Fluxo,Flow
+UiStrings.Brush_FlowTip,Quanto cada carimbo soma no acúmulo (%) — menor acumula mais devagar,How much each stamp adds with build-up (%) — lower builds up more slowly
+UiStrings.Brush_Airbrush,Aerógrafo (borrifa parado),Airbrush (sprays while still)
+UiStrings.Brush_AirbrushTip,Ligado: continua borrifando no lugar com a caneta pressionada e parada,"When on, keeps spraying at the spot while the pen is held down without moving"
+UiStrings.Brush_AirbrushRate,Taxa de borrifo,Spray rate
+UiStrings.Brush_AirbrushRateTip,Borrifos por segundo com a caneta parada (1–60),Sprays per second while holding still (1–60)
+UiStrings.Brush_PerSecond,/s,/s
+UiStrings.Brush_DemoHold,uma pausa de 1 segundo no meio do traço,a 1-second pause mid-stroke
+UiStrings.Brush_LinkGroup,Vínculos de entrada,Input links
+UiStrings.Brush_LinkInfo,"Liga uma entrada a um valor do pincel (como os sensores do Krita). Entradas: pressão, velocidade, distância (repete a cada Comprimento), esmaecer (de 0 a 1 ao longo do Comprimento desde o início), direção do traço, aleatório (por carimbo), inclinação da caneta (em pé → deitada), direção da inclinação (para onde pende), giro da caneta (canetas que o informam). Valores: tamanho, opacidade, fluxo e arredondamento multiplicam em % (100 = igual), ângulo e matiz somam graus, dispersão em px, saturação e brilho somam pontos percentuais, 'rumo à cor secundária' mistura um % da cor secundária. A entrada (0–1) passa pela curva para escolher um valor entre Mín. e Máx.: esquerda da curva = entrada 0, direita = 1, baixo = Mín., cima = Máx. Até 8 vínculos.","Links one input to one brush value (like Krita sensors). Inputs: pressure, speed, distance (repeats every Length), fade (0 to 1 over Length from the stroke start), stroke direction, random (per stamp), pen tilt (upright → flat), tilt direction (where the pen leans), pen twist (pens that report rotation). Values: size, opacity, flow and roundness multiply in % (100 = unchanged), angle and hue add degrees, scatter is in px, saturation and brightness add percentage points, 'toward secondary color' mixes in % of the secondary color. The input (0–1) goes through the curve to pick a value between Min and Max: left of the curve = input 0, right = input 1, bottom = Min, top = Max. Up to 8 links."
+UiStrings.Brush_LinkDemo,Vínculo de exemplo,Sample link
+UiStrings.Brush_LinkEmpty,Ainda não há vínculos. Use o botão de adicionar para ligar uma entrada a um valor.,No links yet. Use the add button to link an input to a value.
+UiStrings.Brush_LinkAdd,Adicionar vínculo,Add link
+UiStrings.Brush_LinkAddTip,"Adiciona um vínculo pressão → tamanho (entrada e valor podem mudar, até 8)","Adds a pressure → size link (input and value can be changed, up to 8)"
+UiStrings.Brush_LinkRemove,Remover vínculo,Remove link
+UiStrings.Brush_LinkRemoveTip,Remove este vínculo,Removes this link
+UiStrings.Brush_LinkInput,Entrada,Input
+UiStrings.Brush_LinkInputTip,"O que move o valor: pressão, velocidade, distância, esmaecer, direção, aleatório, inclinação, direção da inclinação, giro","What drives the value: pressure, speed, distance, fade, direction, random, tilt, tilt direction, twist"
+UiStrings.Brush_LinkTarget,Valor,Value
+UiStrings.Brush_LinkTargetTip,"O valor do pincel que a entrada move (ao mudar, Mín. e Máx. voltam a valores adequados)",The brush value the input drives (changing it resets Min and Max to suitable values)
+UiStrings.Brush_LinkMin,Mín.,Min
+UiStrings.Brush_LinkMinTip,Valor na base da curva,Value at the bottom of the curve
+UiStrings.Brush_LinkMax,Máx.,Max
+UiStrings.Brush_LinkMaxTip,Valor no topo da curva,Value at the top of the curve
+UiStrings.Brush_LinkLength,Comprimento,Length
+UiStrings.Brush_LinkLengthTip,"Distância repete de 0 a 1 a cada tantos px; esmaecer chega a 1 após tantos px desde o início","Distance repeats 0 to 1 every this many px; fade reaches 1 after this many px from the stroke start"
+UiStrings.Brush_LinkCurveTip,"Valor (baixo Mín. → cima Máx.) conforme a entrada (esquerda 0 → direita 1). Arraste pontos para movê-los, clique duas vezes num espaço vazio para adicionar, clique com o botão direito num ponto para removê-lo (as pontas ficam).","Value (bottom Min → top Max) for the input (left 0 → right 1). Drag points to move them, double-click an empty spot to add one, right-click a point to remove it (the end points stay)."
+UiStrings.Brush_LinkCurvePresets,Curvas predefinidas,Curve presets
+UiStrings.Brush_LinkCurvePresetsTip,Substitui a curva por uma forma predefinida,Replaces the curve with a preset shape
+UiStrings.Brush_LinkCurveLinear,Linear,Linear
+UiStrings.Brush_LinkCurveEaseIn,Início lento,Slow start
+UiStrings.Brush_LinkCurveEaseOut,Final lento,Slow end
+UiStrings.Brush_LinkCurveS,Curva em S,S-curve
+UiStrings.Brush_LinkCurveReverse,Invertida,Reversed
+UiStrings.Brush_LinkCurveHill,Colina,Hill
+UiStrings.Brush_LinkCurveSteps,Degraus,Steps
+UiStrings.Brush_InputPressure,Pressão,Pressure
+UiStrings.Brush_InputSpeed,Velocidade,Speed
+UiStrings.Brush_InputDistance,Distância (repete),Distance (repeating)
+UiStrings.Brush_InputFade,Esmaecer,Fade
+UiStrings.Brush_InputDirection,Direção do traço,Stroke direction
+UiStrings.Brush_InputRandom,Aleatório,Random
+UiStrings.Brush_InputTilt,Inclinação da caneta,Pen tilt
+UiStrings.Brush_InputTiltDirection,Direção da inclinação,Tilt direction
+UiStrings.Brush_InputTwist,Giro da caneta,Pen twist
+UiStrings.Brush_TargetColorMix,Rumo à cor secundária,Toward secondary color
+UiStrings.Brush_LinkCurveOpenTip,Clique para abrir a curva em tamanho grande e arrastar seus pontos.,Click to open the curve large and drag its points.
+UiStrings.Brush_RestoreTip,Restaurar pincéis padrão (reinstala os excluídos e atualiza versões antigas para a do app),Restore default brushes (reinstalls deleted default brushes and updates old versions to the app's)
+UiStrings.Brush_DeleteOfficialNote,"É um pincel que o app instala por padrão. Depois de excluído não é instalado de novo; traga-o de volta com ""Restaurar pincéis padrão"" no gerenciador de recursos.","This is a default brush the app installs. Once deleted it is not installed again; bring it back with ""Restore default brushes"" in the Asset Manager."
+UiStrings.AssetMenu_UpdateTitle,Atualizar,Update
+UiStrings.AssetMenu_UpdateTo,Atualizar para a versão mais recente ({version}),Update to the latest version ({version})
+UiStrings.AssetMenu_UpToDate,Atualizado ({version}),Up to date ({version})
+UiStrings.AssetMenu_Updating,Baixando a versão mais recente de '{name}'…,Downloading the latest '{name}'…
+UiStrings.AssetMenu_Updated,'{name}' atualizado para {version}.,Updated '{name}' to {version}.

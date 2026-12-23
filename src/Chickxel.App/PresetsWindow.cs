@@ -64,7 +64,7 @@ public sealed class PresetsWindow : DialogBase
         _list.SelectionChanged += (_, _) => OnSelectionChanged();
         _favorite = Ui.Button(VectorIcon.Star, UiStrings.GradientPreset_AddFavorite, (_, _) => ToggleFavorite());
         _rename = Ui.Button(UiStrings.GradientPreset_Rename, (_, _) => Rename());
-        _delete = Ui.Button(UiStrings.GradientPreset_Delete, (_, _) => Delete());
+        _delete = Ui.Button(VectorIcon.Trash, UiStrings.GradientPreset_Delete, (_, _) => Delete());
         var manager = Ui.Button(VectorIcon.Package, UiStrings.Assets_ManagerButton,
             (_, _) => AssetManagerWindow.Open(this, AssetKinds.Gradient, _loaded?.Id));
         ToolTip.SetTip(manager, UiStrings.Assets_ManagerTip);

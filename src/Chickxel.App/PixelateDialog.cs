@@ -3264,9 +3264,6 @@ public sealed partial class PixelateDialog : DialogBase
         {
             if (Selected() is { } p && DeletePreset(popup, p)) FillList();
         });
-        delete.Background = AppTheme.UnsavedBrush;
-        delete.Foreground = Brushes.White;
-        Ui.KeepFillOnHover(delete);
         foreach (var b in new[] { rename, copy, delete }) ToolTip.SetShowOnDisabled(b, true);
         void UpdatePresetButtons()
         {

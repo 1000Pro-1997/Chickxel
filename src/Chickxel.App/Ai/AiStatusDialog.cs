@@ -275,7 +275,7 @@ internal sealed class AiStatusDialog : DialogBase
             }
             if (provider.NeedsKey)
             {
-                remove = Ui.Button(UiStrings.AiKey_Remove, (_, _) =>
+                remove = Ui.Button(VectorIcon.Trash, UiStrings.AiKey_Remove, (_, _) =>
                 {
                     RemoveKey(provider);
                     Refresh();

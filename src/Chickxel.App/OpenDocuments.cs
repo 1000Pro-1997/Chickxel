@@ -30,7 +30,7 @@ internal sealed class OpenDocument(SpriteProject project, string? sourcePath)
     /// 저장하지 않는 문서(효과 만들기의 미리보기 장면 — 장면은 효과와 함께 저장됨)의 탭 제목. null이면 보통 문서.
     /// 이런 문서는 닫을 때·끝낼 때 저장을 묻지 않고, 탭에 수정됨 점을 보이지 않는다.
     /// </summary>
-    public string? DetachedTitle { get; init; }
+    public string? DetachedTitle { get; set; }
 
     /// <summary>저장하지 않는 문서인지(<see cref="DetachedTitle"/>).</summary>
     public bool IsDetached => DetachedTitle is not null;

@@ -559,7 +559,7 @@ UiStrings.Brush_Color,Цвет,Color
 UiStrings.Brush_ColorAlong,Меняется вдоль штриха,Changes along the stroke
 UiStrings.Brush_ColorGroup,Цвет и непрозрачность,Color and opacity
 UiStrings.Brush_ColorPeriod,Длина перехода,Change length
-UiStrings.Brush_ColorPeriodTip,Длина штриха (пикс.) для перехода от одного цвета к другому,Stroke length (px) to go from one color to the other
+UiStrings.Brush_ColorPeriodTip,Длина штриха (px) от одного цвета к другому или полный круг оттенков для радуги,"Stroke length (px) to go from one color to the other, or for the rainbow to go once around the hues"
 UiStrings.Brush_ColorPrimary,Основной цвет,Primary color
 UiStrings.Brush_ColorRandom,Случайно из двух,Random of the two
 UiStrings.Brush_ColorSecondary,Дополнительный цвет,Secondary color
@@ -613,7 +613,7 @@ UiStrings.Brush_NamePrompt,Имя кисти:,Brush name:
 UiStrings.Brush_NewName,Кисть {number},Brush {number}
 UiStrings.Brush_NewTip,Новая кисть,New brush
 UiStrings.Brush_Opacity,Непрозрачность,Opacity
-UiStrings.Brush_OpacityTip,Непрозрачность штриха (%); наложение в одном штрихе не усиливает цвет,Stroke opacity (%); overlapping within one stroke doesn't build up
+UiStrings.Brush_OpacityTip,"Непрозрачность штриха (%); наложение в одном штрихе не накапливается (с накоплением — до этого значения)","Stroke opacity (%); overlapping within one stroke doesn't build up (with Build up on, overlaps build up to this value)"
 UiStrings.Brush_PressureOpacity,Нажим → непрозрачность,Pressure → opacity
 UiStrings.Brush_PressureOpacityTip,Насколько нажим влияет на непрозрачность (%),How much pen pressure affects opacity (%)
 UiStrings.Brush_PressureSize,Нажим → размер,Pressure → size
@@ -621,11 +621,8 @@ UiStrings.Brush_PressureSizeTip,Насколько нажим влияет на 
 UiStrings.Brush_PreviewTip,"Предпросмотр штриха (волнистый штрих: слабый, сильный, затем слабый нажим)",Stroke preview (a wavy stroke going from light to firm to light pressure)
 UiStrings.Brush_Publish,Опубликовать онлайн,Publish Online
 UiStrings.Brush_PublishTip,Поделиться выбранной кистью в магазине ресурсов на сайте (нужен вход). Повторная публикация после изменений создаёт новую версию.,Share the chosen brush on the website's asset store (sign-in needed). Publishing again after changes makes a new version.
-UiStrings.Brush_ReadOnlyNote,"Полученные кисти нельзя изменить. Скопируйте кисть к своим в «Управление кистями…», чтобы править её.",Received brushes can't be edited. Copy one to your brushes in Manage brushes… to edit it.
+UiStrings.Brush_ReadOnlyNote,"Это полученная кисть. При изменении значения оригинал остаётся, а редактируется копия в ваших кистях («имя копия»).","This is a received brush. Changing a value keeps the original and edits a copy among your brushes (""name copy"")."
 UiStrings.Brush_RenameTip,Переименовать кисть,Rename brush
-UiStrings.Brush_RestoreNothing,Все стандартные кисти уже есть.,All default brushes are already there.
-UiStrings.Brush_RestoreTip,Восстановить стандартные кисти (возвращает удалённые),Restore default brushes (adds back deleted default brushes)
-UiStrings.Brush_Restored,Возвращено стандартных кистей: {count}.,Added back {count} default brushes.
 UiStrings.Brush_SaveFailed,Не удалось сохранить кисти: {error},Couldn't save brushes: {error}
 UiStrings.Brush_Shape,Форма,Shape
 UiStrings.Brush_SizeTip,"Размер кончика в пикселях; сужение, нажим, скорость и разброс считаются от него","Tip size in px; tapering, pressure, speed and jitter scale from this"
@@ -763,7 +760,7 @@ UiStrings.Brush_Texture,Текстура,Texture
 UiStrings.Brush_TextureNoise,Случайные точки (распылитель),Random dots (spray)
 UiStrings.Brush_TextureNone,Нет (сплошная),None (solid)
 UiStrings.Brush_TextureOrdered,Фиксированный узор (Bayer),Fixed pattern (Bayer)
-UiStrings.Brush_TextureTip,"Закрашивает только часть кончика в зависимости от плотности. Случайные точки меняются с каждым отпечатком; фиксированный узор привязан к пикселям холста, поэтому наложение попадает в те же пиксели.","Paints only part of the tip, set by density. Random dots change with every stamp; the fixed pattern is locked to canvas pixels, so overlapping paints the same pixels."
+UiStrings.Brush_TextureTip,"Закрашивает часть кончика по плотности. Случайные точки меняются с каждым оттиском; остальные (фикс. узор, линии, штриховка, сетка, растр, зерно, изображение) привязаны к пикселям холста. Линии при 25% — каждая 4-я строка, при 50% — через одну. Узор-изображение закрашивает светлые и непрозрачные места.","Paints only part of the tip, set by density. Random dots change with every stamp; the others (fixed pattern, lines, hatch, grid, halftone, paper grain, image pattern) are locked to canvas pixels, so overlapping paints the same pixels. Lines at 25% density are every 4th row, at 50% every other row. An image pattern paints where the chosen picture is bright and opaque."
 UiStrings.Brush_TipGroup,Кончик,Tip
 UiStrings.FileBrowser_AnimationBadge,Файл анимации — открывается на вкладке «Анимация»,Animation file — opens in the Animation tab
 UiStrings.Anim_EditInDraw,Изменить в рисовании,Edit in Draw
@@ -5645,7 +5642,7 @@ UiStrings.Stabilizer_Tip,"0 = выкл. Чем больше, тем медлен
 UiStrings.StarPrompt_Body,Звезда на GitHub помогает большему числу людей найти Chickxel и поддерживает разработку.,A star on GitHub helps more people find Chickxel and keeps development going.
 UiStrings.StarPrompt_Button,Звезда на GitHub,Star on GitHub
 UiStrings.StarPrompt_Heading,Нравится Chickxel?,Enjoying Chickxel?
-UiStrings.StarPrompt_OpenedPage,Репозиторий GitHub открыт в браузере. Нажмите Star в правом верхнем углу.,Opened the GitHub repository in your browser. Please press Star at the top right.
+UiStrings.StarPrompt_OpenedPage,"Репозиторий GitHub открыт в браузере. Нажмите Star справа вверху, как показано ниже.",Opened the GitHub repository in your browser. Press Star at the top right as shown below.
 UiStrings.StarPrompt_ThankButton,Спасибо!,Thank you!
 UiStrings.StarPrompt_Thanks,Звезда на GitHub поставлена.,Starred on GitHub.
 UiStrings.StarPrompt_Title,Поставить звезду Chickxel,Star Chickxel
@@ -7896,10 +7893,8 @@ UiStrings.ShapeMaker_MoveEarlierTip,Перемещает выбранную фи
 UiStrings.ShapeMaker_MoveLater,Позже,Later
 UiStrings.ShapeMaker_MoveLaterTip,Перемещает выбранную фигуру на одну позицию позже в наборе (порядок при штамповке по очереди).,Moves the selected shape one place later in the set (the order used when stamping in sequence).
 UiStrings.ShapeMaker_EditOnCanvas,Редактировать на холсте,Edit on canvas
-UiStrings.ShapeMaker_EditOnCanvasTip,Открывает набор в новой вкладке документа (один кадр на фигуру). После правки нажмите «Сохранить в набор» на панели под вкладкой. Полученный набор сначала копируется в ваши наборы.,"Opens the set as a new document tab (one frame per shape). After editing, press 'Save to set' in the bar under the tab to write it back. A received set is copied to your sets first."
-UiStrings.ShapeMaker_CopyToMine,Копировать в мои наборы,Copy to my sets
-UiStrings.ShapeMaker_CopyToMineTip,Оставляет полученный оригинал и создаёт редактируемую копию среди ваших наборов.,Keeps the received original and makes an editable copy among your sets.
-UiStrings.ShapeMaker_ReadOnlyNote,"Это полученный набор (только чтение). Нажмите «Копировать в мои наборы», чтобы его изменить.",This is a received set (read-only). Press 'Copy to my sets' to edit it.
+UiStrings.ShapeMaker_EditOnCanvasTip,"Открывает набор в новой вкладке документа в режиме «Рисование» (один кадр на фигуру). Слева показан список наборов, можно выбрать другие. После правки нажмите «Сохранить в набор» на панели под вкладкой. Полученный набор при сохранении копируется в ваши (как копия).","Opens the set as a new document tab in the Draw workspace (one frame per shape). The left pane shows the set list so you can pick other sets to edit. After editing, press 'Save to set' in the bar under the tab to write it back. A received set is copied to your sets (as a copy) when you save."
+UiStrings.ShapeMaker_ReadOnlyNote,"Это полученный набор. При добавлении, удалении или перемещении фигур оригинал остаётся, а редактируется копия в ваших наборах.","This is a received set. Adding, deleting or moving shapes keeps the original and edits a copy among your sets."
 UiStrings.ShapeMaker_ShapesInfo,"Щёлкните плитку, чтобы выбрать фигуру. Непрозрачность каждой фигуры видна на шахматном фоне, и перо фигур штампует её с той же непрозрачностью. Добавление, удаление и перемещение фигур сохраняются сразу.","Click a tile to select that shape. Each shape's opacity shows over the checkerboard, and the shape pen stamps it with that same opacity. Adding, deleting, or moving shapes saves right away."
 UiStrings.ShapeMaker_NoSet,Наборов пока нет — создайте их кнопкой «Новый набор» или «Новый набор с холста…».,No sets yet — create one with 'New set' or 'New set from canvas…'.
 UiStrings.ShapeMaker_EmptySet,Фигур пока нет — добавьте их кнопкой «Добавить фигуру».,No shapes yet — add some with 'Add shape'.
@@ -7943,10 +7938,199 @@ UiStrings.BrushMaker_PadTitle,Тестовая область,Test pad
 UiStrings.BrushMaker_PadInfo,"Проводите, чтобы опробовать выбранную кисть (в рисунок ничего не попадает). Левая кнопка — основной цвет, правая — основной и дополнительный меняются местами. С пером учитывается нажим, а быстрые штрихи передают скорость.","Drag to try the selected brush (nothing is added to your picture). Left button = primary color, right button = primary and secondary swapped. With a pen, pressure is used, and fast strokes pass speed to the brush."
 UiStrings.BrushMaker_SettingsTitle,Настройки кисти,Brush settings
 UiStrings.BrushMaker_ShareTitle,"Имя, файл и публикация","Name, file and upload"
-UiStrings.BrushMaker_ReadOnlyNote,"Полученные кисти нельзя изменить. Скопируйте кисть к себе, чтобы изменить её.",Received brushes can't be edited. Copy it to your brushes to edit it.
-UiStrings.BrushMaker_CopyToMine,Копировать в мои кисти,Copy to my brushes
-UiStrings.BrushMaker_CopyToMineTip,Копирует полученную кисть в ваши редактируемые кисти (оригинал не меняется).,Copies the received brush into your editable brushes (the original stays as is).
+UiStrings.BrushMaker_ReadOnlyNote,"Это полученная кисть. При изменении значения оригинал остаётся, а редактируется копия в ваших кистях («имя копия»); переименование, экспорт и публикация — у копии.","This is a received brush. Changing a value keeps the original and edits a copy among your brushes (""name copy""); rename, export and upload work on the copy."
 UiStrings.BrushMaker_Rename,Переименовать…,Rename…
 UiStrings.BrushMaker_Export,Экспорт…,Export…
 UiStrings.BrushMaker_Exported,Экспортировано в {path}.,Exported to {path}.
 UiStrings.BrushMaker_Made,Кисть «{name}» создана. Изменения сохраняются автоматически.,Made the brush '{name}'. Edits are saved automatically.
+UiStrings.StarPrompt_GuideTitle,Поставить звезду на GitHub самому,Star it on GitHub yourself
+UiStrings.StarPrompt_GuideStep1,① Войдите в GitHub (Sign in справа вверху). Нет аккаунта — бесплатно зарегистрируйтесь по почте через Sign up. Кнопки «Войти» и «Бесплатная регистрация» ниже вернут вас в репозиторий Chickxel.,"① Sign in to GitHub (Sign in at the top right). No account? Sign up for free with an email. ""Sign in"" and ""Sign up free"" below bring you back to the Chickxel repository when you're done."
+UiStrings.StarPrompt_GuideStep2,"② Нажмите Star справа от названия репозитория. Когда звезда станет жёлтой, а надпись — Starred, готово (повторное нажатие снимает звезду, хватит одного раза).","② Press Star to the right of the repository name. When the star turns yellow and the label reads Starred, you're done (pressing again removes it, so once is enough)."
+UiStrings.StarPrompt_GuideCli,"Установите GitHub CLI (gh) и войдите командой ""gh auth login"" в терминале — тогда в следующий раз эта кнопка сразу поставит звезду без браузера.","Install GitHub CLI (gh) and sign in with ""gh auth login"" in a terminal, and next time this button stars it right away without a browser."
+UiStrings.StarPrompt_OpenRepo,Открыть репозиторий,Open repository
+UiStrings.StarPrompt_SignIn,Войти,Sign in
+UiStrings.StarPrompt_SignUp,Бесплатная регистрация,Sign up free
+UiStrings.StarPrompt_CopyLink,Копировать ссылку,Copy link
+UiStrings.StarPrompt_Copied,Ссылка на репозиторий скопирована. Вставьте её в адресную строку браузера.,Copied the repository link. Paste it into your browser's address bar.
+UiStrings.Brush_Angle,Угол,Angle
+UiStrings.Brush_AngleTip,"Поворачивает штамп на столько градусов по часовой стрелке. У круглого штампа это видно, когда «Округлость» делает его плоским (кончик кисти, перо).","Turns the tip clockwise by this many degrees. On a round tip you see it once Roundness makes it flat (brush tip, pen nib)."
+UiStrings.Brush_FollowStroke,Поворачивать по направлению штриха,Follow stroke direction
+UiStrings.Brush_FollowStrokeTip,"Если включено, штамп поворачивается по направлению рисования («Угол» поворачивает дополнительно). С плоским штампом толщина меняется по направлению, как лента или каллиграфия.","When on, the tip turns with the direction you draw (Angle turns it further). With a flat tip the line gets thicker or thinner by direction, like a ribbon or calligraphy."
+UiStrings.Brush_Roundness,Округлость,Roundness
+UiStrings.Brush_RoundnessTip,"Насколько штамп остаётся круглым по вертикали (%; 100 — как есть, меньше — площе). Вместе с углом получается каллиграфическое перо.","How round the tip stays vertically (%; 100 = as is, lower = flatter). With Angle it becomes a calligraphy pen."
+UiStrings.Brush_Count,Количество,Count
+UiStrings.Brush_CountTip,"Штампов в каждой точке (1–16). Вместе с разбросом позиции рассыпаются, как трава, звёзды или снег.","Stamps placed at each spot (1–16). With position jitter it scatters, like grass, stars or snow."
+UiStrings.Brush_JitterAngle,Угол,Angle
+UiStrings.Brush_JitterAngleTip,Случайно поворачивает каждый штамп до стольких градусов (видно у плоских и своих форм),Turns each stamp by up to this many degrees at random (visible on flat or custom tips)
+UiStrings.Brush_JitterOpacity,Непрозрачность,Opacity
+UiStrings.Brush_JitterOpacityTip,Случайно снижает непрозрачность каждого штампа до стольких %,Lowers each stamp's opacity by up to this much (%) at random
+UiStrings.Brush_FlipJitter,Случайно отражать,Flip left/right at random
+UiStrings.Brush_FlipJitterTip,"Отражает примерно половину штампов слева направо (видно у своих форм и повёрнутых плоских штампов — смешивает односторонние формы, как листья или шерсть)",Mirrors about half the stamps left to right (visible on custom tips and turned flat tips — mixes one-sided shapes like leaves or fur)
+UiStrings.Brush_DefaultFlat,Плоское перо,Flat pen
+UiStrings.Brush_DemoOn,вкл.,on
+UiStrings.Brush_DemoOff,выкл.,off
+UiStrings.Brush_DemoAlso,"Нарисовано с {values}, чтобы была видна разница. Волнистый штрих идёт от слабого нажима к сильному и снова к слабому и быстрее всего в середине.","Drawn with {values} so the difference shows. The wavy stroke goes light, hard, light in pen pressure and is fastest in the middle."
+UiStrings.Brush_ReceivedCopied,Полученная кисть скопирована в ваши кисти как «{name}» с изменением (оригинал не тронут). Теперь вы редактируете эту копию.,Edited the received brush as '{name}' among your brushes (the original stays as is). You are now editing this copy.
+UiStrings.ShapeSide_Title,Наборы пера фигур,Shape pen sets
+UiStrings.ShapeSide_Hint,"Нажмите на набор, чтобы редактировать его на холсте (один кадр на фигуру). Затем нажмите «Сохранить в набор» на панели под вкладкой. Полученные наборы при сохранении копируются в ваши (как копия).","Click a set to edit it on the canvas (one frame per shape). When done, press 'Save to set' in the bar under the tab. Received sets are copied to your sets (as a copy) when you save."
+UiStrings.ShapeSide_NewSet,Новый набор,New set
+UiStrings.ShapeSide_OpenMaker,Открыть в Мастерской,Open in Maker
+UiStrings.ShapeSide_OpenMakerTip,"Открывает страницу «Перо фигур» во вкладке «Мастерская» (фигуры набора, разбросанный предпросмотр и публикация).","Opens the Shape pen page of the Maker tab (the set's shape tiles, scattered preview and upload)."
+UiStrings.TipMaker_StrengthGaugeTip,"Нажмите или перетащите, чтобы задать непрозрачность в этой точке. Колесо меняет на 5% (Shift — на 1%); в области рисования цифры 1–9 и 0 задают 10–90% и 100%.","Click or drag to set the opacity at that point. The wheel changes it by 5% (Shift: 1%); in the drawing area, number keys 1–9 and 0 set 10–90% and 100%."
+UiStrings.Brush_TextureHLines,Горизонтальные линии,Horizontal lines
+UiStrings.Brush_TextureVLines,Вертикальные линии,Vertical lines
+UiStrings.Brush_TextureDiagonal,Штриховка,Diagonal hatch
+UiStrings.Brush_TextureGrid,Сетка,Grid
+UiStrings.Brush_TextureHalftone,Растровые точки,Halftone dots
+UiStrings.Brush_TextureGrain,Зерно бумаги (фикс. точки),Paper grain (fixed dots)
+UiStrings.Brush_ColorRandomBlend,Случайное смешение двух,Random mix of both
+UiStrings.Brush_ColorRainbow,Радуга вдоль штриха,Rainbow along stroke
+UiStrings.Brush_ColorAlongOnce,Меняется один раз вдоль штриха,Changes once along stroke
+UiStrings.Brush_ColorCurve,Форма перехода,Change shape
+UiStrings.Brush_ColorCurveTip,"Как два цвета меняются вдоль штриха: равномерно туда-обратно, плавно (медленно у краёв), повтором в одну сторону (снова с основного) или ступенями (несмешанные полосы — полоски)","How the two colors change along the stroke: back and forth evenly, smoothly (slow at both ends), repeating one way (restarts at the primary color), or in steps (unmixed bands of the two colors — stripes)"
+UiStrings.Brush_CurvePingPong,Туда-обратно,Back and forth
+UiStrings.Brush_CurveSmooth,Плавная волна,Smooth wave
+UiStrings.Brush_CurveRepeat,Повтор в одну сторону,Repeat one way
+UiStrings.Brush_CurveStep,Ступени (полоски),Steps (stripes)
+UiStrings.Brush_SecondaryOpacity,Непрозрачность доп. цвета,Secondary-side opacity
+UiStrings.Brush_SecondaryOpacityTip,"Непрозрачность там, где используется дополнительный цвет (%, умножается на непрозрачность). Где цвета смешиваются, оттиски бледнеют до этого значения ближе к доп. цвету. 100 — оба одинаковы.","Opacity where the secondary color is used (%, multiplied by Opacity). Where the colors blend (along the stroke, random mix), stamps fade toward this value the closer they are to the secondary color. 100 keeps both colors the same."
+UiStrings.Brush_SoftEdge,Форма мягкого края,Soft edge shape
+UiStrings.Brush_SoftEdgeTip,"Как гаснет мягкий край: равномерно, плавно (медленно у краёв), только у края (плотный центр) или точками (редеющие фикс. точки вместо полупрозрачности — пиксель-арт)","How the soft edge fades: evenly, smoothly (slow at both ends), only at the edge (solid center), or as dots (sparser fixed dots instead of semi-transparency — pixel art)"
+UiStrings.Brush_SoftLinear,Равномерно,Even
+UiStrings.Brush_SoftSmooth,Плавно,Smooth
+UiStrings.Brush_SoftEdgeOnly,Только край,Edge only
+UiStrings.Brush_SoftDither,Точки (дизеринг),Dots (dither)
+UiStrings.BrushMakerAi_Title,ИИ кисти,Brush AI
+UiStrings.BrushMakerAi_ButtonTip,"Открывает или закрывает панель ИИ справа. Опишите нужную кисть, и ИИ настроит параметры выбранной кисти, уточняя их по пробным штрихам (тот же вход Claude Code или Codex, что и в чате ИИ).",Opens or closes the AI panel on the right. Describe the brush you want and the AI sets the selected brush's settings and refines them while looking at sample strokes (same Claude Code or Codex login as the AI chat).
+UiStrings.BrushMakerAi_Intro,"Опишите нужную кисть (например: разбросанные листья, грубый мел, перо с тонкими концами). ИИ настроит параметры выбранной кисти (размер, интервал, текстура, разброс, выбор цвета и другое) и уточнит их по пробным штрихам. Изменения сразу сохраняются в ваших кистях; полученная кисть сначала копируется. Переименование, экспорт и публикация — кнопками ниже.","Describe the brush you want (for example: scattered leaves, rough chalk, an ink pen with thin ends). The AI sets the selected brush's settings (size, spacing, texture, jitter, color picking and more) and refines them while looking at sample strokes. Changes are saved to your brushes right away; a received brush is copied first. Renaming, exporting and publishing are done with the buttons."
+UiStrings.BrushMakerAi_Watermark,"Например: кисть, разбрасывающая листья (Enter — отправить, Shift+Enter — новая строка)","For example: a brush that scatters leaves (Enter to send, Shift+Enter for a new line)"
+UiStrings.BrushMakerAi_AttachBrushTip,Прикрепляет пробные штрихи выбранной кистью.,Attach sample strokes drawn with the selected brush.
+UiStrings.BrushMakerAi_NoBrush,Нет кисти для прикрепления.,There is no brush to attach.
+UiStrings.Ai_BrushMaker_Closed,Страница кисти не открыта. Попросите пользователя открыть вкладку «Создание».,The Brush page isn't open. Ask the user to open the Maker tab.
+UiStrings.Ai_BrushMaker_BadFields,Недопустимые параметры кисти (неизвестный ключ или вне диапазона): {fields}. Ничего не изменено.,Invalid brush settings (unknown key or out of range): {fields}. Nothing was changed.
+UiStrings.Ai_BrushMaker_Set,Параметры кисти «{name}» изменены (сохранено в кистях пользователя).,"Changed the settings of the brush ""{name}"" (saved to the user's brushes)."
+UiStrings.Ai_BrushMaker_Picture,"Изображение: пробные штрихи этой кистью (тёмный фон, основной цвет синий, дополнительный оранжевый). {zoom}","Picture: sample strokes drawn with this brush (dark background, blue primary and orange secondary color). {zoom}"
+UiStrings.Ai_Scope_BrushMakerOnly,{tool}: недоступно в ИИ кисти. Он может только смотреть открытый рисунок и менять параметры выбранной кисти.,{tool}: not available in the Brush AI. It can only look at the open drawing and change the selected brush's settings.
+UiStrings.Ai_Scope_BrushMakerTool,{tool}: доступно только в панели ИИ кисти на вкладке «Создание».,{tool}: only available in the Brush AI panel of the Maker tab.
+UiStrings.Brush_EngineGroup,Движок,Engine
+UiStrings.Brush_EngineInfo,"Как кисть рисует штрих. Штамп ставит отпечаток на каждом шаге интервала (по умолчанию). Щетина рисует множество волосков по ширине штампа, у каждого своя сила и длина высыхания. Лента соединяет плотно расположенные точки вдоль угла штампа в плоскую полосу (каллиграфия). Набросок проводит тонкие линии от текущей точки к близким предыдущим, как карандашный набросок. Частицы вылетают из каждого штампа по направлению штриха и оставляют следы (искры, пыль). Ниже показаны только настройки выбранного движка.","How the brush draws a stroke. Stamp places the stamp at every spacing step (default). Bristle draws many hairs spread across the stamp width, each with its own strength and dry-out length. Ribbon joins densely packed points along the stamp angle into a flat band (calligraphy). Sketch draws thin lines from the current spot to nearby earlier spots, like a pencil sketch. Particles fly from each stamp along the stroke and leave trails (sparks, dust). Only the settings the chosen engine uses are shown below."
+UiStrings.Brush_Engine,Движок,Engine
+UiStrings.Brush_EngineTip,"Как рисуются штрихи: штамп, щетина, лента, набросок или частицы","How strokes are drawn: stamp, bristle, ribbon, sketch or particles"
+UiStrings.Brush_EngineStamp,Штамп,Stamp
+UiStrings.Brush_EngineBristle,Щетина,Bristle brush
+UiStrings.Brush_EngineRibbon,Лента (каллиграфия),Ribbon (calligraphy)
+UiStrings.Brush_EngineSketch,Набросок,Sketch
+UiStrings.Brush_EngineParticle,"Частицы (искры, пыль)","Particles (sparks, dust)"
+UiStrings.Brush_Hairs,Волоски,Hairs
+UiStrings.Brush_RibbonDensity,Плотность ленты,Ribbon density
+UiStrings.Brush_Particles,Частицы,Particles
+UiStrings.Brush_HairsTip,Щетина: число волосков. Лента: плотность полосы. Частицы: частиц на штамп (2–48),Bristle: number of hairs. Ribbon: how densely the band is filled. Particles: particles per stamp (2–48)
+UiStrings.Brush_InkLength,Длина высыхания,Dry-out length
+UiStrings.Brush_InkLengthTip,"Длина штриха, после которой у волосков кончается краска (px, 0 = никогда). Каждый волосок высыхает где-то между половиной и всей этой длиной.","Stroke length after which bristle hairs run out of paint (px, 0 = never). Each hair dries somewhere between half and all of this length."
+UiStrings.Brush_SketchReach,Дальность линий,Line reach
+UiStrings.Brush_ParticleReach,Дальность полёта,Flight distance
+UiStrings.Brush_ReachTip,Набросок: на каком расстоянии линии соединяются с прежними точками. Частицы: как далеко летят (px),Sketch: how far back lines connect to earlier spots. Particles: how far particles fly (px)
+UiStrings.Brush_SketchDensity,Плотность линий,Line density
+UiStrings.Brush_SketchDensityTip,"Доля близких прежних точек, к которым идёт линия (%) — больше = больше линий и темнее",Share of nearby earlier spots that get a sketch line (%) — higher draws more lines and looks darker
+UiStrings.Brush_ExtraTips,Доп. формы,Extra shapes
+UiStrings.Brush_ExtraTipsTip,"Формы, которые штампуются по очереди после своей формы (до 8). Щелчок по плитке выбирает её; кнопка удаления убирает выбранную форму.","Shapes stamped in turn after the custom shape (up to 8). Click a tile to select it; the remove button removes the selected shape."
+UiStrings.Brush_ExtraTipAdd,Добавить форму,Add shape
+UiStrings.Brush_ExtraTipAddTip,"Выберите загруженную или свою форму, чтобы добавить её (до 8)",Pick a downloaded or self-made shape to add as an extra shape (up to 8)
+UiStrings.Brush_ExtraTipRemove,Убрать форму,Remove shape
+UiStrings.Brush_ExtraTipRemoveTip,Убирает выбранную доп. форму,Removes the selected extra shape
+UiStrings.Brush_TipOrder,Порядок форм,Shape order
+UiStrings.Brush_TipOrderTip,"Какую форму берёт каждый штамп, если их несколько: по очереди или случайно","Which shape each stamp uses when there are several: in turn, or random per stamp"
+UiStrings.Brush_TipOrderSequence,По порядку,In order
+UiStrings.Brush_TipOrderRandom,Случайно,Random
+UiStrings.Brush_TextureImage,Узор-изображение,Image pattern
+UiStrings.Brush_TextureImagePick,Изображение узора,Pattern image
+UiStrings.Brush_TextureScale,Масштаб узора,Pattern scale
+UiStrings.Brush_TextureScaleTip,Увеличивает узор в столько раз (1–8),Enlarges the pattern by this factor (1–8)
+UiStrings.Brush_TextureAngle,Угол узора,Pattern angle
+UiStrings.Brush_TextureAngleTip,Поворачивает узор на столько градусов — повёрнутые горизонтальные линии дают штриховку,Rotates the pattern by this many degrees — rotated horizontal lines make hatching
+UiStrings.Brush_TextureInvert,Инвертировать узор,Invert pattern
+UiStrings.Brush_TextureInvertTip,Меняет местами закрашиваемые и пропускаемые пиксели,Swaps painted and skipped pixels
+UiStrings.Brush_DualGroup,Двойная кисть,Dual brush
+UiStrings.Brush_DualInfo,"Вырезает основной штамп меньшими вторыми штампами — рваные края, прерывистая краска, эффект сухой кисти. «Только в пересечении» оставляет лишь то, чего касаются вторые штампы; «Вырезать вторые штампы» очищает эти места. На каждый штамп случайно ставится заданное число вторых штампов в пределах разброса.","Carves the main stamp with smaller second stamps for rough edges, broken paint and dry-brush looks. 'Only where they overlap' keeps only what the second stamps touch; 'Cut out second stamps' clears those spots. For every stamp, the given count of second stamps is placed randomly within the scatter distance."
+UiStrings.Brush_DualMode,Режим,Mode
+UiStrings.Brush_DualModeTip,Как второй штамп вырезает основной (Выкл. = без двойной кисти),How the second stamp carves the main stamp (Off = no dual brush)
+UiStrings.Brush_DualOff,Выкл.,Off
+UiStrings.Brush_DualIntersect,Только в пересечении,Only where they overlap
+UiStrings.Brush_DualSubtract,Вырезать вторые штампы,Cut out second stamps
+UiStrings.Brush_DualShapeTip,Форма второго штампа,Shape of the second stamp
+UiStrings.Brush_DualSize,Размер,Size
+UiStrings.Brush_DualSizeTip,"Ширина второго штампа (px, 1–32)","Width of the second stamp (px, 1–32)"
+UiStrings.Brush_Scatter,Разброс,Scatter
+UiStrings.Brush_DualScatterTip,Случайно смещает вторые штампы от центра штампа не дальше этого (px),Moves second stamps randomly up to this far (px) from the stamp center
+UiStrings.Brush_DualCountTip,Вторых штампов на штамп (1–8),Second stamps per stamp (1–8)
+UiStrings.Brush_Blend,Режим наложения,Blend mode
+UiStrings.Brush_BlendTip,"Как краска смешивается с пикселями ниже: умножение (тени), экран (свет), перекрытие, сложение (свечение), только затемнение, только осветление, позади (заполняет только прозрачное), перекраска (сохраняет непрозрачность закрашенного)","How the paint combines with the pixels below: multiply (shadows), screen (light), overlay, add (glow), darken only, lighten only, behind (fills only transparent pixels), recolor (keeps the opacity of painted pixels)"
+UiStrings.Brush_BlendNormal,Обычный,Normal
+UiStrings.Brush_BlendMultiply,Умножение,Multiply
+UiStrings.Brush_BlendScreen,Экран,Screen
+UiStrings.Brush_BlendOverlay,Перекрытие,Overlay
+UiStrings.Brush_BlendAdd,Сложение (свечение),Add (glow)
+UiStrings.Brush_BlendDarken,Только затемнение,Darken only
+UiStrings.Brush_BlendLighten,Только осветление,Lighten only
+UiStrings.Brush_BlendBehind,Позади,Behind
+UiStrings.Brush_BlendRecolor,Перекраска,Recolor
+UiStrings.Brush_Mix,Смешивание краски,Paint mixing
+UiStrings.Brush_MixTip,"Подхватывает цвет холста при рисовании (%, 0 = выкл.). Чем выше, тем больше нижнего цвета смешивается и тянется дальше.","Picks up canvas color while painting (%, 0 = off). Higher values mix in more of the color below and drag it further."
+UiStrings.Brush_BuildUpGroup,Накопление,Build-up
+UiStrings.Brush_BuildUpInfo,"Обычно штрих не темнеет там, где перекрывает сам себя (каждый пиксель хранит только самый сильный отпечаток — непрозрачность задаёт силу штриха). С «Накапливать при наложении» каждый штамп добавляет поток, пока не достигнет непрозрачности (акварель, маркеры). Аэрограф продолжает распылять, пока перо стоит на месте; вместе с накоплением чем дольше держать, тем темнее.","Normally a stroke never gets darker where it overlaps itself (each pixel keeps only its strongest stamp — Opacity is the stroke's strength). With 'Build up when overlapping', every stamp adds Flow until Opacity is reached (watercolor, markers). Airbrush keeps spraying while the pen is held still; together with build-up, holding longer makes it darker."
+UiStrings.Brush_BuildUp,Накапливать при наложении,Build up when overlapping
+UiStrings.Brush_BuildUpTip,Вкл.: перекрывающиеся части штриха накапливаются на величину потока до непрозрачности. Выкл.: наложение не темнеет.,"When on, overlapping parts of a stroke add up by Flow until Opacity is reached. When off, overlapping never gets darker."
+UiStrings.Brush_Flow,Поток,Flow
+UiStrings.Brush_FlowTip,Сколько добавляет каждый штамп при накоплении (%) — меньше = медленнее,How much each stamp adds with build-up (%) — lower builds up more slowly
+UiStrings.Brush_Airbrush,Аэрограф (распыляет на месте),Airbrush (sprays while still)
+UiStrings.Brush_AirbrushTip,"Вкл.: продолжает распылять на месте, пока перо прижато и неподвижно","When on, keeps spraying at the spot while the pen is held down without moving"
+UiStrings.Brush_AirbrushRate,Частота распыления,Spray rate
+UiStrings.Brush_AirbrushRateTip,"Распылений в секунду, пока перо стоит (1–60)",Sprays per second while holding still (1–60)
+UiStrings.Brush_PerSecond,/с,/s
+UiStrings.Brush_DemoHold,паузой 1 с посередине штриха,a 1-second pause mid-stroke
+UiStrings.Brush_LinkGroup,Связи ввода,Input links
+UiStrings.Brush_LinkInfo,"Связывает один ввод с одним значением кисти (как сенсоры Krita). Вводы: нажим, скорость, расстояние (повторяется каждую длину), затухание (от 0 до 1 на длине от начала штриха), направление штриха, случайно (на штамп), наклон пера (прямо → плашмя), направление наклона (куда наклонено перо), поворот пера (у перьев, которые его передают). Значения: размер, непрозрачность, поток и округлость умножаются в % (100 = без изменений), угол и тон прибавляют градусы, разброс в px, насыщенность и яркость прибавляют п.п., «к доп. цвету» подмешивает % дополнительного цвета. Ввод (0–1) проходит через кривую и выбирает значение между мин. и макс.: слева кривой = ввод 0, справа = 1, внизу = мин., вверху = макс. До 8 связей.","Links one input to one brush value (like Krita sensors). Inputs: pressure, speed, distance (repeats every Length), fade (0 to 1 over Length from the stroke start), stroke direction, random (per stamp), pen tilt (upright → flat), tilt direction (where the pen leans), pen twist (pens that report rotation). Values: size, opacity, flow and roundness multiply in % (100 = unchanged), angle and hue add degrees, scatter is in px, saturation and brightness add percentage points, 'toward secondary color' mixes in % of the secondary color. The input (0–1) goes through the curve to pick a value between Min and Max: left of the curve = input 0, right = input 1, bottom = Min, top = Max. Up to 8 links."
+UiStrings.Brush_LinkDemo,Пример связи,Sample link
+UiStrings.Brush_LinkEmpty,"Связей пока нет. Нажмите кнопку добавления, чтобы связать ввод со значением.",No links yet. Use the add button to link an input to a value.
+UiStrings.Brush_LinkAdd,Добавить связь,Add link
+UiStrings.Brush_LinkAddTip,"Добавляет связь нажим → размер (ввод и значение можно изменить, до 8)","Adds a pressure → size link (input and value can be changed, up to 8)"
+UiStrings.Brush_LinkRemove,Убрать связь,Remove link
+UiStrings.Brush_LinkRemoveTip,Убирает эту связь,Removes this link
+UiStrings.Brush_LinkInput,Ввод,Input
+UiStrings.Brush_LinkInputTip,"Что управляет значением: нажим, скорость, расстояние, затухание, направление, случайно, наклон, направление наклона, поворот","What drives the value: pressure, speed, distance, fade, direction, random, tilt, tilt direction, twist"
+UiStrings.Brush_LinkTarget,Значение,Value
+UiStrings.Brush_LinkTargetTip,"Значение кисти, которым управляет ввод (при смене мин. и макс. сбрасываются на подходящие)",The brush value the input drives (changing it resets Min and Max to suitable values)
+UiStrings.Brush_LinkMin,Мин.,Min
+UiStrings.Brush_LinkMinTip,Значение внизу кривой,Value at the bottom of the curve
+UiStrings.Brush_LinkMax,Макс.,Max
+UiStrings.Brush_LinkMaxTip,Значение вверху кривой,Value at the top of the curve
+UiStrings.Brush_LinkLength,Длина,Length
+UiStrings.Brush_LinkLengthTip,"Расстояние повторяет 0→1 каждые столько px; затухание достигает 1 через столько px от начала","Distance repeats 0 to 1 every this many px; fade reaches 1 after this many px from the stroke start"
+UiStrings.Brush_LinkCurveTip,"Значение (внизу мин. → вверху макс.) в зависимости от ввода (слева 0 → справа 1). Перетаскивайте точки, двойной щелчок по пустому месту добавляет точку, правый щелчок по точке удаляет её (крайние остаются).","Value (bottom Min → top Max) for the input (left 0 → right 1). Drag points to move them, double-click an empty spot to add one, right-click a point to remove it (the end points stay)."
+UiStrings.Brush_LinkCurvePresets,Шаблоны кривой,Curve presets
+UiStrings.Brush_LinkCurvePresetsTip,Заменяет кривую готовой формой,Replaces the curve with a preset shape
+UiStrings.Brush_LinkCurveLinear,Линейная,Linear
+UiStrings.Brush_LinkCurveEaseIn,Медленное начало,Slow start
+UiStrings.Brush_LinkCurveEaseOut,Медленный конец,Slow end
+UiStrings.Brush_LinkCurveS,S-образная,S-curve
+UiStrings.Brush_LinkCurveReverse,Обратная,Reversed
+UiStrings.Brush_LinkCurveHill,Холм,Hill
+UiStrings.Brush_LinkCurveSteps,Ступени,Steps
+UiStrings.Brush_InputPressure,Нажим,Pressure
+UiStrings.Brush_InputSpeed,Скорость,Speed
+UiStrings.Brush_InputDistance,Расстояние (повтор),Distance (repeating)
+UiStrings.Brush_InputFade,Затухание,Fade
+UiStrings.Brush_InputDirection,Направление штриха,Stroke direction
+UiStrings.Brush_InputRandom,Случайно,Random
+UiStrings.Brush_InputTilt,Наклон пера,Pen tilt
+UiStrings.Brush_InputTiltDirection,Направление наклона,Tilt direction
+UiStrings.Brush_InputTwist,Поворот пера,Pen twist
+UiStrings.Brush_TargetColorMix,К доп. цвету,Toward secondary color
+UiStrings.Brush_LinkCurveOpenTip,"Нажмите, чтобы открыть кривую крупно и перетаскивать её точки.",Click to open the curve large and drag its points.
+UiStrings.Brush_RestoreTip,Восстановить стандартные кисти (переустанавливает удалённые и обновляет старые версии до версии приложения),Restore default brushes (reinstalls deleted default brushes and updates old versions to the app's)
+UiStrings.Brush_DeleteOfficialNote,Это стандартная кисть приложения. После удаления она не устанавливается снова; верните её кнопкой «Восстановить стандартные кисти» в менеджере ресурсов.,"This is a default brush the app installs. Once deleted it is not installed again; bring it back with ""Restore default brushes"" in the Asset Manager."
+UiStrings.AssetMenu_UpdateTitle,Обновить,Update
+UiStrings.AssetMenu_UpdateTo,Обновить до последней версии ({version}),Update to the latest version ({version})
+UiStrings.AssetMenu_UpToDate,Последняя версия ({version}),Up to date ({version})
+UiStrings.AssetMenu_Updating,Загрузка последней версии «{name}»…,Downloading the latest '{name}'…
+UiStrings.AssetMenu_Updated,«{name}» обновлена до {version}.,Updated '{name}' to {version}.

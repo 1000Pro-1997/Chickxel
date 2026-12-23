@@ -732,7 +732,6 @@ public sealed class ExportDialog : DialogBase
         var text = new TextBlock { Text = label, Foreground = AppTheme.TextBrush, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
         ToolTip.SetTip(text, label);
         var del = Ui.IconButton(VectorIcon.Trash, UiStrings.ExportList_Remove, (_, _) => Dispatcher.UIThread.Post(remove));
-        ((IconView)del.Content!).Foreground = AppTheme.UnsavedBrush;
         DockPanel.SetDock(check, Dock.Left);
         DockPanel.SetDock(del, Dock.Right);
         var row = new Border

@@ -114,12 +114,12 @@ public sealed partial class AssetManagerWindow
         bool listed = store is not null;
         Actions(
             Ui.Button(VectorIcon.Brush, UiStrings.Assets_UseBrush, (_, _) => UseBrush(preset.Id)).Tip(UiStrings.Assets_UseBrushTip),
-            Ui.Button(VectorIcon.Pencil, UiStrings.Assets_Rename, (_, _) => BrushActions.Rename(this, ctx, preset)),
-            Ui.Button(VectorIcon.Copy, UiStrings.Brush_Duplicate, (_, _) => SelectBrush(BrushActions.Add(ctx, preset))),
-            Ui.Button(VectorIcon.Upload, UiStrings.Brush_Export, (_, _) => BrushActions.Export(this, preset)),
-            Ui.Button(VectorIcon.Globe, listed ? UiStrings.Assets_PublishNewVersion : UiStrings.Brush_Publish, async (_, _) => await BrushActions.PublishAsync(this, ctx, preset))
+            Ui.ActionButton(VectorIcon.Pencil, UiStrings.Assets_Rename, (_, _) => BrushActions.Rename(this, ctx, preset)),
+            Ui.ActionButton(VectorIcon.Copy, UiStrings.Brush_Duplicate, (_, _) => SelectBrush(BrushActions.Add(ctx, preset))),
+            Ui.ActionButton(VectorIcon.Upload, UiStrings.Brush_Export, (_, _) => BrushActions.Export(this, preset)),
+            Ui.ActionButton(VectorIcon.Globe, listed ? UiStrings.Assets_PublishNewVersion : UiStrings.Brush_Publish, async (_, _) => await BrushActions.PublishAsync(this, ctx, preset))
                 .Tip(listed ? UiStrings.Assets_PublishNewVersionTip : UiStrings.Brush_PublishTip),
-            Ui.Button(VectorIcon.Trash, UiStrings.Assets_Delete, (_, _) => BrushActions.Delete(this, ctx, preset)));
+            Ui.ActionButton(VectorIcon.Trash, UiStrings.Assets_Delete, (_, _) => BrushActions.Delete(this, ctx, preset)));
     }
 
     /// <summary>받은·떠 둔 브러시 에셋 상세에 넣는 것: 획 미리보기(패키지 미리보기가 없을 때만)와 설정 요약.</summary>

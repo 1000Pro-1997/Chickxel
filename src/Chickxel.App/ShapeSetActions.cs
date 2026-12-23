@@ -219,4 +219,49 @@ internal static class ShapeSetActions
         if (ctx.IsInstalledShapeSet(set)) return;
         if (SaveSnapshot(owner, set, UiStrings.Publish_Title) is { } saved) await AssetPublishDialog.RunAsync(owner, saved.Id);
     }
+
+    /// <summary>
+    /// 세트 목록 줄의 오른쪽 버튼 메뉴(기능 제작의 모양 펜 쪽과 캔버스 편집 중 옆 칸이 같이 씀): 캔버스에서 편집·도구에서 쓰기,
+    /// 내 세트는 이름 바꾸기·복제·내보내기·올리기, 받은 세트는 내 세트로 복사·(상점에서 온 것이면) 최신 버전으로 업데이트, 그리고 에셋 관리자에서 보기·삭제.
+    /// </summary>
+    /// <param name="editOnCanvas">세트를 캔버스에서 고친다(받은 세트는 내 세트로 복사해서).</param>
+    /// <param name="status">상태 글을 보인다(없으면 알리지 않음).</param>
+    public static List<object> Menu(Func<Window> owner, EditorContext ctx, StampSet set, Action<StampSet> editOnCanvas, Action<string>? status = null)
+    {
+        bool received = ctx.IsInstalledShapeSet(set);
+        var entry = received ? AppAssets.Catalog.Find(set.Id) : null;
+        var items = new List<object>
+        {
+            AssetMenu.Item(VectorIcon.Image, UiStrings.ShapeMaker_EditOnCanvas, () => editOnCanvas(set)),
+            AssetMenu.Item(VectorIcon.MousePointerClick, UiStrings.ShapeMaker_UseInTool, () =>
+            {
+                ctx.ShapePenSetId = set.Id;
+                status?.Invoke(UiStrings.FormatShapeMaker_Used(name: set.DisplayName));
+            }),
+            new Separator(),
+        };
+        if (received)
+        {
+            items.Add(AssetMenu.Item(VectorIcon.Copy, UiStrings.Assets_CopyToMySets, () => CopyToMine(ctx, set)));
+            if (entry is not null && AssetMenu.Update(owner, entry, status) is { } update) items.Add(update);
+        }
+        else
+        {
+            items.Add(AssetMenu.Item(VectorIcon.Pencil, UiStrings.Assets_Rename, () => Rename(owner(), ctx, set)));
+            items.Add(AssetMenu.Item(VectorIcon.Copy, UiStrings.BrushMaker_Duplicate, () => CopyToMine(ctx, set)));
+            items.Add(AssetMenu.Item(VectorIcon.Upload, UiStrings.ShapePen_ExportSet, () =>
+            {
+                if (ExportFile(owner(), set) is { } path) status?.Invoke(UiStrings.FormatBrushMaker_Exported(path: path));
+            }));
+            items.Add(AssetMenu.Item(VectorIcon.Globe, UiStrings.Assets_Publish, async () => await PublishAsync(owner(), ctx, set)));
+        }
+        items.Add(new Separator());
+        items.Add(AssetMenu.Item(VectorIcon.Package, UiStrings.EffectPreset_ShowInManager, () => AssetManagerWindow.OpenShapeSets(owner(), set.Id)));
+        items.Add(AssetMenu.Item(VectorIcon.Trash, UiStrings.Assets_Delete, () =>
+        {
+            if (!received) Delete(owner(), ctx, set);
+            else if (entry is not null) AssetMenu.Delete(owner(), entry);
+        }));
+        return items;
+    }
 }

@@ -6,7 +6,7 @@ using Chickxel.Core.IO;
 namespace Chickxel.App;
 
 /// <summary>
-/// 내 브러시 모음을 고치는 동작(도구 설정의 브러시 줄과 에셋 관리자의 브러시 거르기가 같이 씀): 새로·복제·이름 바꾸기·지우기·기본 브러시 되돌리기·
+/// 내 브러시 모음을 고치는 동작(도구 설정의 브러시 줄과 에셋 관리자의 브러시 거르기·기능 제작의 브러시 목록이 같이 씀): 새로·복제·이름 바꾸기·지우기·
 /// 받은 브러시를 내 브러시로 복사·브러시 파일 가져오기·내보내기, 홈페이지에 올리기(내 에셋으로 떠 둔 사본). 고치면 <see cref="EditorContext.NotifyBrushesEdited"/>로 알려
 /// 메인 창이 저장하고 도구 설정과 에셋 관리자가 목록을 다시 그린다. 묻는 창·오류 상자는 <c>owner</c> 위에 뜬다.
 /// </summary>
@@ -61,18 +61,6 @@ internal static class BrushActions
         if (selected) ctx.BrushPresetId = library.Presets.Count > 0 ? library.Presets[Math.Min(at, library.Presets.Count - 1)].Id : null;
         ctx.NotifyBrushesEdited();
         return true;
-    }
-
-    /// <summary>기본 브러시 중 같은 이름이 없는 것을 끝에 다시 더한다(고친 브러시는 그대로). 상태 줄 글을 돌려준다.</summary>
-    public static string RestoreDefaults(EditorContext ctx)
-    {
-        var library = ctx.Brushes;
-        var names = library.Presets.Select(p => p.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        var missing = EditorContext.DefaultBrushes().Where(p => !names.Contains(p.Name)).ToList();
-        if (missing.Count == 0) return UiStrings.Brush_RestoreNothing;
-        library.Presets.AddRange(missing);
-        ctx.NotifyBrushesEdited();
-        return UiStrings.FormatBrush_Restored(count: missing.Count);
     }
 
     /// <summary>

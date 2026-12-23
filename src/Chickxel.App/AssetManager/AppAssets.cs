@@ -257,6 +257,46 @@ public static class AppAssets
     public static RemoteAssetClient Remote
         => _remote ??= new RemoteAssetClient(RemoteHttp, CatalogIndexUrl, Store.CacheDirectory, $"{AppUpdate.UserAgent}/{AppInfo.VersionText}");
 
+    private static IReadOnlyDictionary<string, RemoteCatalogEntry>? _latest;
+    private static Task? _latestFetch;
+
+    /// <summary>
+    /// 온라인 목록에서 <paramref name="packageId"/>의 최신 버전 줄(모르면 null) — 목록 메뉴의 "최신 버전으로 업데이트"에 쓴다.
+    /// 처음 부르면 받아 둔 목록(cache)을 읽고, 이 실행에서 한 번 새 목록을 백그라운드로 받는다(받으면 다음 부름부터 그 목록). UI 스레드에서 부른다.
+    /// </summary>
+    public static RemoteCatalogEntry? Latest(string packageId)
+    {
+        WarmLatest();
+        return _latest!.TryGetValue(packageId, out var entry) ? entry : null;
+    }
+
+    /// <summary>최신 버전 목록을 미리 준비한다(<see cref="Latest"/> — 목록 화면을 만들 때 불러 두면 첫 메뉴부터 새 목록을 볼 수 있음).</summary>
+    public static void WarmLatest()
+    {
+        _latest ??= LatestMap(Remote.LoadCache());
+        _latestFetch ??= FetchLatestAsync();
+    }
+
+    private static IReadOnlyDictionary<string, RemoteCatalogEntry> LatestMap(RemoteCatalogSnapshot? snapshot)
+    {
+        var map = new Dictionary<string, RemoteCatalogEntry>(StringComparer.Ordinal);
+        foreach (var entry in snapshot?.Packages ?? []) map[entry.Id] = entry;
+        return map;
+    }
+
+    private static async Task FetchLatestAsync()
+    {
+        try
+        {
+            var snapshot = await Remote.FetchCatalogAsync();
+            if (snapshot.Packages.Count > 0) _latest = LatestMap(snapshot);
+        }
+        catch (Exception ex) when (ex is OperationCanceledException or RemoteAssetException or HttpRequestException or IOException)
+        {
+            // 받지 못하면 받아 둔 목록 그대로
+        }
+    }
+
     private static event Action? s_changed;
 
     /// <summary>카탈로그가 바뀌었다(가져오기, 저장, 삭제, 즐겨찾기). 구독만으로는 저장소를 열지 않는다(열린 뒤의 변경부터 알림).</summary>

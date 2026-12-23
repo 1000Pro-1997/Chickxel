@@ -56,6 +56,8 @@
     <EmbeddedResource Include="Assets\Help\shots\*.webp" LogicalName="Chickxel.Help.shots.%(Filename)%(Extension)" WithCulture="false" />
     <!-- 튜토리얼 예시 파일(MainForm.ExtractTutorialFile가 앱 폴더 Tutorial로 꺼냄): 효과 쓰기의 예시 픽셀 그림, 픽셀 아트로의 AI 그림 흉내 JPG(GuideShots tutorial-assets로 다시 만듦). -->
     <EmbeddedResource Include="Assets\Tutorial\*" LogicalName="Chickxel.Tutorial.%(Filename)%(Extension)" WithCulture="false" />
+    <!-- GitHub 별 부탁 창의 직접 별 주는 법 그림(저장소 페이지 위쪽 — 로그인 전 화면, ① 로그인·가입 ② Star 빨간 표시, 2배 해상도). -->
+    <EmbeddedResource Include="Assets\Star\*.png" LogicalName="Chickxel.Star.%(Filename)%(Extension)" WithCulture="false" />
     <!-- 앱에 담아 내보내는 번역(UiLanguage.Bundled): 언어마다 번역 CSV 하나(언어 열 + 번역한 영어 원문 #source 열). -->
     <EmbeddedResource Include="Localization\Languages\*.csv" LogicalName="Chickxel.Languages.%(Filename)%(Extension)" WithCulture="false" />
   </ItemGroup>

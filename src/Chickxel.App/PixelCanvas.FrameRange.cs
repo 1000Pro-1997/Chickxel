@@ -32,9 +32,14 @@ public sealed partial class PixelCanvas
         BrushOver,
         /// <summary>브러시 지우기: <see cref="PixelOp.Color"/>의 불투명도만큼 지움(앞 일을 갈아 끼움).</summary>
         BrushErase,
+        /// <summary>섞기 모드 브러시: <see cref="PixelOp.Color"/>의 색을 그 불투명도로 <see cref="_frameBrushBlend"/> 모드로 합성(앞 일을 갈아 끼움).</summary>
+        BrushBlend,
     }
 
     private readonly record struct PixelOp(PixelOpKind Kind, Color32 Color = default);
+
+    /// <summary>이번 브러시 획의 섞기 모드(<see cref="PixelOpKind.BrushBlend"/>를 다른 프레임에 다시 할 때).</summary>
+    private BrushBlend _frameBrushBlend;
 
     /// <summary>한 픽셀에 한 일들: 보통 하나, 모양 펜처럼 겹쳐 찍으면 차례대로 더.</summary>
     private struct OpChain(PixelOp first)
@@ -105,6 +110,7 @@ public sealed partial class PixelCanvas
         PixelOpKind.StampErase => ShapeStamp.Erase(c, op.Color.A),
         PixelOpKind.BrushOver => Color32.BlendOver(c, op.Color),
         PixelOpKind.BrushErase => ShapeStamp.Erase(c, op.Color.A),
+        PixelOpKind.BrushBlend => BrushComposite.Apply(c, op.Color.WithAlpha(255), op.Color.A, _frameBrushBlend),
         _ => c,
     };
 

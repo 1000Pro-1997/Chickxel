@@ -112,23 +112,21 @@ public sealed partial class AssetManagerWindow : DialogBase
         };
         _search = new TextBox { Width = 180, Watermark = UiStrings.Assets_Search };
         _search.TextChanged += (_, _) => Refresh();
-        var import = Ui.Button(VectorIcon.Download, UiStrings.Assets_Import, (_, _) => Import()).Tip(UiStrings.Assets_ImportTip);
-        var export = Ui.Button(VectorIcon.Upload, UiStrings.Assets_ExportShown, (_, _) => ExportShown()).Tip(UiStrings.Assets_ExportShownTip);
-        var publish = Ui.Button(VectorIcon.Globe, UiStrings.Assets_Publish, (_, _) => PublishSelected()).Tip(UiStrings.Assets_PublishTip);
+        var import = Ui.ActionButton(VectorIcon.Download, UiStrings.Assets_Import, (_, _) => Import()).Tip(UiStrings.Assets_ImportTip);
+        var export = Ui.ActionButton(VectorIcon.Upload, UiStrings.Assets_ExportShown, (_, _) => ExportShown()).Tip(UiStrings.Assets_ExportShownTip);
+        var publish = Ui.ActionButton(VectorIcon.Globe, UiStrings.Assets_Publish, (_, _) => PublishSelected()).Tip(UiStrings.Assets_PublishTip);
         _restoreEffects = Ui.Button(VectorIcon.Undo2, UiStrings.Assets_RestoreOfficial,
             async (sender, _) => await RestoreDefaults((Control)sender!, AssetKinds.EffectScript, UiStrings.Assets_RestoreOfficial)).Tip(UiStrings.Assets_RestoreOfficialTip);
         _restoreGradients = Ui.Button(VectorIcon.Undo2, UiStrings.Assets_RestoreGradients,
             async (sender, _) => await RestoreDefaults((Control)sender!, AssetKinds.Gradient, UiStrings.Assets_RestoreGradients)).Tip(UiStrings.Assets_RestoreGradientsTip);
         _restoreSets = Ui.Button(VectorIcon.Undo2, UiStrings.ShapePen_RestoreDefaultsTip,
             async (sender, _) => await RestoreDefaults((Control)sender!, AssetKinds.ShapeSet, UiStrings.ShapePen_RestoreDefaultsTip)).Tip(UiStrings.Assets_RestoreSetsTip);
-        _newBrush = Ui.Button(VectorIcon.Plus, UiStrings.Brush_NewTip, (_, _) =>
+        _newBrush = Ui.ActionButton(VectorIcon.Plus, UiStrings.Brush_NewTip, (_, _) =>
         {
             if (_shapeCtx is { } brushCtx && BrushActions.New(this, brushCtx) is { } added) SelectBrush(added);
         });
-        _restoreBrushes = Ui.Button(VectorIcon.Undo2, UiStrings.Assets_RestoreBrushes, (_, _) =>
-        {
-            if (_shapeCtx is { } brushCtx) Ui.Info(this, BrushActions.RestoreDefaults(brushCtx), UiStrings.Assets_RestoreBrushes);
-        }).Tip(UiStrings.Brush_RestoreTip);
+        _restoreBrushes = Ui.Button(VectorIcon.Undo2, UiStrings.Assets_RestoreBrushes,
+            async (sender, _) => await RestoreDefaults((Control)sender!, AssetKinds.Brush, UiStrings.Assets_RestoreBrushes)).Tip(UiStrings.Brush_RestoreTip);
         _newSetFromCanvas = Ui.Button(VectorIcon.Film, UiStrings.Assets_NewSetFromCanvas, (_, _) => NewShapeSetFromCanvas()).Tip(UiStrings.Assets_NewSetFromCanvasTip);
         var toolbar = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 8, 0, 6) };
         toolbar.Children.AddRange([

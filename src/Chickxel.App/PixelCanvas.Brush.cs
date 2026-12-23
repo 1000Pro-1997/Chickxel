@@ -31,9 +31,9 @@ public sealed partial class PixelCanvas
     /// <summary>포인터 자리(이미지 좌표) — 보정된 점이 따라가는 곳.</summary>
     private (double X, double Y) _stabilizerTarget;
 
-    // 필압·속도
-    private float _pressure = 1f;
-    private double _speed;
+    // 필압·속도·펜 기울기·돌림
+    private float _pressure = 1f, _tilt;
+    private double _speed, _tiltDirection, _twist;
     private (Avalonia.Point Screen, double Ms)? _speedLast;
 
     // 문지르기: 섞어 문지르기의 붓에 묻은 색(대칭 자리마다 · 도장 칸마다)
@@ -59,10 +59,15 @@ public sealed partial class PixelCanvas
     private static float PressureOf(PointerPoint pt, IPointer pointer)
         => pointer.Type == PointerType.Pen ? Math.Clamp(pt.Properties.Pressure, 0f, 1f) : 1f;
 
-    /// <summary>포인터 속도(화면 px/ms, 부드럽게)와 필압을 갱신한다.</summary>
+    /// <summary>포인터 속도(화면 px/ms, 부드럽게)와 필압·펜 기울기(곧게 0 ~ 60° 이상 눕힘 1)·기운 쪽·돌림을 갱신한다(펜이 아니면 기울기·돌림 0).</summary>
     private void TrackPointer(PointerPoint pt, IPointer pointer, bool reset)
     {
         _pressure = PressureOf(pt, pointer);
+        bool pen = pointer.Type == PointerType.Pen;
+        double tx = pen ? pt.Properties.XTilt : 0, ty = pen ? pt.Properties.YTilt : 0;
+        _tilt = (float)Math.Min(1, Math.Sqrt(tx * tx + ty * ty) / 60);
+        _tiltDirection = Math.Atan2(ty, tx);
+        _twist = pen ? pt.Properties.Twist * Math.PI / 180 : 0;
         double now = NowMs;
         if (reset || _speedLast is not { } last)
         {
@@ -141,7 +146,7 @@ public sealed partial class PixelCanvas
     {
         if (_brushStroke is { } stroke)
         {
-            int added = stroke.MoveTo(new BrushInput(x, y, _pressure, _speed));
+            int added = stroke.MoveTo(new BrushInput(x, y, _pressure, _speed, _tilt, _tiltDirection, _twist));
             if (added == 0) return;
             for (int i = stroke.Dabs.Count - added; i < stroke.Dabs.Count; i++) PaintDab(stroke.Resolve(stroke.Dabs[i], _brushPrimary, _brushSecondary, null));
             _strokePx = stroke.Dabs[^1].Center;
@@ -168,6 +173,7 @@ public sealed partial class PixelCanvas
         StopStabilizer();
         _brushStroke = null;
         _brushApplied.Clear();
+        StopAirbrush();
         _smudgeCarry = null;
         _speedLast = null;
     }
@@ -185,6 +191,9 @@ public sealed partial class PixelCanvas
         _brushSecondary = erase ? Color32.Transparent : _strokeColor2;
         _brushApplied.Clear();
         _brushStroke = new BrushStroke(_ctx.BrushPreset, (uint)Random.Shared.Next());
+        _frameBrushBlend = _brushStroke.Preset.Blend;
+        // 물감 섞기: 획 시작 때 캔버스 색(이번 획이 덮기 전)을 묻힌다
+        if (_brushStroke.Preset.Mix > 0) _brushStroke.Sampler = BaseAt;
         StrokeTo(from.X, from.Y);
         if (from != at)
         {
@@ -193,16 +202,22 @@ public sealed partial class PixelCanvas
             StrokeTo(at.X, at.Y);
         }
         _ctx.NotifyPixels();
+        StartAirbrush();
     }
 
-    /// <summary>도장 하나를 칠한다: 칸마다(대칭 자리 포함) 획 시작 때 색 위에 그 칸의 가장 큰 불투명도로.</summary>
+    /// <summary>
+    /// 도장 하나를 칠한다: 칸마다(대칭 자리 포함) 획 시작 때 색 위에 섞기 모드로 — 보통은 그 칸의 가장 큰 불투명도로, 겹쳐 진해지기면 쌓아서
+    /// (<see cref="BrushComposite.Combine"/>).
+    /// </summary>
     private void PaintDab(ResolvedDab dab)
     {
-        _brushStroke!.Cells(dab, _brushCells);
+        var preset = _brushStroke!.Preset;
+        _brushStroke.Cells(dab, _brushCells);
         if (_brushCells.Count == 0) return;
         var img = _ctx.EditImage!;
         var clip = _ctx.Selection.Clip;
         bool simple = !_tiledMode && !_ctx.MirrorX && !_ctx.MirrorY;
+        byte cap = BrushComposite.ToByte(dab.Cap);
         foreach (var (cell, coverage) in _brushCells)
         {
             byte a = BrushComposite.ToByte(coverage);
@@ -213,12 +228,14 @@ public sealed partial class PixelCanvas
             void Paint(Point m)
             {
                 if (clip is { } c && !c.Contains(m) || !CanPaint(img, m)) return;
-                if (_brushApplied.TryGetValue(m, out var previous) && previous > a) return;
-                _brushApplied[m] = a;
-                Put(img, m, BrushComposite.Apply(BaseAt(m), dab.Color, a));
-                RecordOp(img, m, a == 255 ? new PixelOp(PixelOpKind.Set, dab.Color)
-                    : dab.Color.A == 0 ? new PixelOp(PixelOpKind.BrushErase, new Color32(0, 0, 0, a))
-                    : new PixelOp(PixelOpKind.BrushOver, dab.Color.WithAlpha((byte)((dab.Color.A * a + 127) / 255))));
+                byte? had = _brushApplied.TryGetValue(m, out var previous) ? previous : null;
+                if (BrushComposite.Combine(preset, had, a, cap) is not { } alpha) return;
+                _brushApplied[m] = alpha;
+                Put(img, m, BrushComposite.Apply(BaseAt(m), dab.Color, alpha, preset.Blend));
+                RecordOp(img, m, dab.Color.A == 0 ? new PixelOp(PixelOpKind.BrushErase, new Color32(0, 0, 0, alpha))
+                    : preset.Blend != BrushBlend.Normal ? new PixelOp(PixelOpKind.BrushBlend, dab.Color.WithAlpha((byte)((dab.Color.A * alpha + 127) / 255)))
+                    : alpha == 255 ? new PixelOp(PixelOpKind.Set, dab.Color)
+                    : new PixelOp(PixelOpKind.BrushOver, dab.Color.WithAlpha((byte)((dab.Color.A * alpha + 127) / 255))));
             }
         }
     }
@@ -226,14 +243,53 @@ public sealed partial class PixelCanvas
     /// <summary>획을 마칠 때: 끝 가늘게를 쓰는 브러시는 획 길이를 알았으니 처음부터 다시 칠한다(같은 무작위 값).</summary>
     private void FinishBrushStroke()
     {
+        StopAirbrush();
         var stroke = _brushStroke!;
         if (!stroke.Preset.NeedsFinish || stroke.Dabs.Count == 0) return;
         var img = _ctx.EditImage!;
         foreach (var m in _brushApplied.Keys) Put(img, m, BaseAt(m));
         _brushApplied.Clear();
         _frameOps?.Clear();
+        stroke.ResetMix();
         double total = stroke.Length;
         foreach (var dab in stroke.Dabs) PaintDab(stroke.Resolve(dab, _brushPrimary, _brushSecondary, total));
+        _ctx.NotifyPixels();
+    }
+
+    // ───────────── 에어브러시 ─────────────
+
+    private DispatcherTimer? _airbrushTimer;
+    private double _airbrushLast, _airbrushDue;
+
+    /// <summary>에어브러시 브러시면 누르고 있는 동안 멈춘 자리에도 계속 뿌리는 타이머를 켠다(초당 <see cref="BrushPreset.AirbrushRate"/>번).</summary>
+    private void StartAirbrush()
+    {
+        if (_brushStroke is not { Preset.Airbrush: true }) return;
+        _airbrushLast = NowMs;
+        _airbrushDue = 0;
+        _airbrushTimer ??= new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(16) };
+        _airbrushTimer.Tick -= OnAirbrushTick;
+        _airbrushTimer.Tick += OnAirbrushTick;
+        _airbrushTimer.Start();
+    }
+
+    private void StopAirbrush() => _airbrushTimer?.Stop();
+
+    private void OnAirbrushTick(object? sender, EventArgs e)
+    {
+        if (_brushStroke is not { } stroke || _drag != DragMode.Stroke)
+        {
+            StopAirbrush();
+            return;
+        }
+        double now = NowMs;
+        _airbrushDue += (now - _airbrushLast) * stroke.Preset.AirbrushRate / 1000;
+        _airbrushLast = now;
+        int places = (int)_airbrushDue;
+        if (places <= 0) return;
+        _airbrushDue -= places;
+        int added = stroke.Hold(Math.Min(places, 8));
+        for (int i = stroke.Dabs.Count - added; i < stroke.Dabs.Count; i++) PaintDab(stroke.Resolve(stroke.Dabs[i], _brushPrimary, _brushSecondary, null));
         _ctx.NotifyPixels();
     }
 

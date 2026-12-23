@@ -559,7 +559,7 @@ UiStrings.Brush_Color,颜色,Color
 UiStrings.Brush_ColorAlong,沿笔画变化,Changes along the stroke
 UiStrings.Brush_ColorGroup,颜色与不透明度,Color and opacity
 UiStrings.Brush_ColorPeriod,变化长度,Change length
-UiStrings.Brush_ColorPeriodTip,从一种颜色过渡到另一种颜色的笔画长度（像素）,Stroke length (px) to go from one color to the other
+UiStrings.Brush_ColorPeriodTip,从一种颜色到另一种颜色的笔画长度，彩虹为色相转一圈的长度(px),"Stroke length (px) to go from one color to the other, or for the rainbow to go once around the hues"
 UiStrings.Brush_ColorPrimary,主色,Primary color
 UiStrings.Brush_ColorRandom,两色随机,Random of the two
 UiStrings.Brush_ColorSecondary,辅助色,Secondary color
@@ -613,7 +613,7 @@ UiStrings.Brush_NamePrompt,画笔名称：,Brush name:
 UiStrings.Brush_NewName,画笔 {number},Brush {number}
 UiStrings.Brush_NewTip,新建画笔,New brush
 UiStrings.Brush_Opacity,不透明度,Opacity
-UiStrings.Brush_OpacityTip,笔画不透明度（%）；同一笔画内重叠不会加深,Stroke opacity (%); overlapping within one stroke doesn't build up
+UiStrings.Brush_OpacityTip,笔画不透明度（%）——同一笔画内重叠不会更深（开启叠加后，重叠会累积到此值）,"Stroke opacity (%); overlapping within one stroke doesn't build up (with Build up on, overlaps build up to this value)"
 UiStrings.Brush_PressureOpacity,笔压 → 不透明度,Pressure → opacity
 UiStrings.Brush_PressureOpacityTip,笔压对不透明度的影响（%）,How much pen pressure affects opacity (%)
 UiStrings.Brush_PressureSize,笔压 → 大小,Pressure → size
@@ -621,11 +621,8 @@ UiStrings.Brush_PressureSizeTip,笔压对大小的影响（%；100 = 轻按时�
 UiStrings.Brush_PreviewTip,笔画预览（笔压由轻到重再到轻的波浪笔画）,Stroke preview (a wavy stroke going from light to firm to light pressure)
 UiStrings.Brush_Publish,在线发布,Publish Online
 UiStrings.Brush_PublishTip,在网站的素材商店分享所选画笔（需要登录）。修改后再次发布会成为新版本。,Share the chosen brush on the website's asset store (sign-in needed). Publishing again after changes makes a new version.
-UiStrings.Brush_ReadOnlyNote,收到的画笔无法编辑。在“管理画笔…”中复制到你的画笔后即可编辑。,Received brushes can't be edited. Copy one to your brushes in Manage brushes… to edit it.
+UiStrings.Brush_ReadOnlyNote,这是收到的笔刷。更改数值时原件保持不变，会复制为“名称 副本”放入我的笔刷再修改。,"This is a received brush. Changing a value keeps the original and edits a copy among your brushes (""name copy"")."
 UiStrings.Brush_RenameTip,重命名画笔,Rename brush
-UiStrings.Brush_RestoreNothing,默认画笔都已存在。,All default brushes are already there.
-UiStrings.Brush_RestoreTip,恢复默认画笔（重新添加已删除的默认画笔）,Restore default brushes (adds back deleted default brushes)
-UiStrings.Brush_Restored,已重新添加 {count} 个默认画笔。,Added back {count} default brushes.
 UiStrings.Brush_SaveFailed,无法保存画笔：{error},Couldn't save brushes: {error}
 UiStrings.Brush_Shape,形状,Shape
 UiStrings.Brush_SizeTip,笔尖大小（像素）；渐细、笔压、速度和抖动都以此缩放,"Tip size in px; tapering, pressure, speed and jitter scale from this"
@@ -763,7 +760,7 @@ UiStrings.Brush_Texture,纹理,Texture
 UiStrings.Brush_TextureNoise,随机点（喷枪）,Random dots (spray)
 UiStrings.Brush_TextureNone,无（实心）,None (solid)
 UiStrings.Brush_TextureOrdered,固定图案（Bayer）,Fixed pattern (Bayer)
-UiStrings.Brush_TextureTip,按密度只绘制笔尖的一部分。随机点每次盖印都不同；固定图案锁定在画布像素上，重叠绘制仍是相同像素。,"Paints only part of the tip, set by density. Random dots change with every stamp; the fixed pattern is locked to canvas pixels, so overlapping paints the same pixels."
+UiStrings.Brush_TextureTip,只按密度绘制笔尖的一部分。随机点每次盖章都不同；其他（固定图案、横线、竖线、斜线、网格、网点、纸纹、图片图案）固定在画布像素上，重叠绘制也是同样的像素。线条在密度25%时每4行一条，50%时隔行一条。图片图案在所选图片越亮越不透明处越会绘制。,"Paints only part of the tip, set by density. Random dots change with every stamp; the others (fixed pattern, lines, hatch, grid, halftone, paper grain, image pattern) are locked to canvas pixels, so overlapping paints the same pixels. Lines at 25% density are every 4th row, at 50% every other row. An image pattern paints where the chosen picture is bright and opaque."
 UiStrings.Brush_TipGroup,笔尖,Tip
 UiStrings.FileBrowser_AnimationBadge,动画文件 — 在动画标签页中打开,Animation file — opens in the Animation tab
 UiStrings.Anim_EditInDraw,在绘图中编辑,Edit in Draw
@@ -5645,7 +5642,7 @@ UiStrings.Stabilizer_Tip,0 = 关闭。数值越大，笔画跟随指针越慢越
 UiStrings.StarPrompt_Body,在 GitHub 上点个 Star，能让更多人发现 Chickxel，也能支持开发持续进行。,A star on GitHub helps more people find Chickxel and keeps development going.
 UiStrings.StarPrompt_Button,在 GitHub 上点 Star,Star on GitHub
 UiStrings.StarPrompt_Heading,喜欢 Chickxel 吗？,Enjoying Chickxel?
-UiStrings.StarPrompt_OpenedPage,已在浏览器中打开 GitHub 仓库，请点击右上角的 Star。,Opened the GitHub repository in your browser. Please press Star at the top right.
+UiStrings.StarPrompt_OpenedPage,已在浏览器中打开 GitHub 仓库页面。请按下图点击右上角的 Star。,Opened the GitHub repository in your browser. Press Star at the top right as shown below.
 UiStrings.StarPrompt_ThankButton,谢谢！,Thank you!
 UiStrings.StarPrompt_Thanks,已在 GitHub 上点 Star。,Starred on GitHub.
 UiStrings.StarPrompt_Title,为 Chickxel 点 Star,Star Chickxel
@@ -7896,10 +7893,8 @@ UiStrings.ShapeMaker_MoveEarlierTip,将所选形状在集合顺序中前移一�
 UiStrings.ShapeMaker_MoveLater,后移,Later
 UiStrings.ShapeMaker_MoveLaterTip,将所选形状在集合顺序中后移一位（按顺序盖印时的次序）。,Moves the selected shape one place later in the set (the order used when stamping in sequence).
 UiStrings.ShapeMaker_EditOnCanvas,在画布上编辑,Edit on canvas
-UiStrings.ShapeMaker_EditOnCanvasTip,将集合作为新文档标签页打开（每个形状一帧）。编辑后按标签页下方栏中的“保存到集合”即可写回集合。收到的集合会先复制为我的集合。,"Opens the set as a new document tab (one frame per shape). After editing, press 'Save to set' in the bar under the tab to write it back. A received set is copied to your sets first."
-UiStrings.ShapeMaker_CopyToMine,复制到我的集合,Copy to my sets
-UiStrings.ShapeMaker_CopyToMineTip,保留收到的原件，复制为可编辑的我的集合。,Keeps the received original and makes an editable copy among your sets.
-UiStrings.ShapeMaker_ReadOnlyNote,这是收到的集合（只读）。要编辑请按“复制到我的集合”。,This is a received set (read-only). Press 'Copy to my sets' to edit it.
+UiStrings.ShapeMaker_EditOnCanvasTip,在绘图界面中将套组作为新文档标签页打开（每个形状一帧）。左侧栏会显示套组列表，可以选择其他套组来编辑。编辑后点击标签页下方栏中的“保存到套组”即可写回套组。收到的套组会在保存时复制为我的套组（副本）。,"Opens the set as a new document tab in the Draw workspace (one frame per shape). The left pane shows the set list so you can pick other sets to edit. After editing, press 'Save to set' in the bar under the tab to write it back. A received set is copied to your sets (as a copy) when you save."
+UiStrings.ShapeMaker_ReadOnlyNote,这是收到的套组。添加、删除或移动形状时原件保持不变，会复制到我的套组再修改。,"This is a received set. Adding, deleting or moving shapes keeps the original and edits a copy among your sets."
 UiStrings.ShapeMaker_ShapesInfo,点击格子即可选择该形状。棋盘格背景上会照原样显示每个形状的不透明度，形状笔也按此不透明度盖印。添加、删除或移动形状会立即保存。,"Click a tile to select that shape. Each shape's opacity shows over the checkerboard, and the shape pen stamps it with that same opacity. Adding, deleting, or moving shapes saves right away."
 UiStrings.ShapeMaker_NoSet,没有集合 — 请用“新建集合”或“从画布新建集合…”创建。,No sets yet — create one with 'New set' or 'New set from canvas…'.
 UiStrings.ShapeMaker_EmptySet,还没有形状 — 请用“添加形状”放入。,No shapes yet — add some with 'Add shape'.
@@ -7943,10 +7938,199 @@ UiStrings.BrushMaker_PadTitle,试画区,Test pad
 UiStrings.BrushMaker_PadInfo,拖动用选中的笔刷试画（不会留在画上）。左键 = 主色，右键 = 交换主色和辅助色来画。使用数位笔时会用到压感，画得快时速度也会传给笔刷。,"Drag to try the selected brush (nothing is added to your picture). Left button = primary color, right button = primary and secondary swapped. With a pen, pressure is used, and fast strokes pass speed to the brush."
 UiStrings.BrushMaker_SettingsTitle,笔刷设置,Brush settings
 UiStrings.BrushMaker_ShareTitle,名称・文件・上传,"Name, file and upload"
-UiStrings.BrushMaker_ReadOnlyNote,收到的笔刷不能编辑。复制到我的笔刷后即可编辑。,Received brushes can't be edited. Copy it to your brushes to edit it.
-UiStrings.BrushMaker_CopyToMine,复制到我的笔刷,Copy to my brushes
-UiStrings.BrushMaker_CopyToMineTip,将收到的笔刷复制为可编辑的我的笔刷（原件不变）。,Copies the received brush into your editable brushes (the original stays as is).
+UiStrings.BrushMaker_ReadOnlyNote,这是收到的笔刷。更改数值时原件保持不变，会复制为“名称 副本”放入我的笔刷再修改（重命名、导出、上传在副本上进行）。,"This is a received brush. Changing a value keeps the original and edits a copy among your brushes (""name copy""); rename, export and upload work on the copy."
 UiStrings.BrushMaker_Rename,重命名…,Rename…
 UiStrings.BrushMaker_Export,导出…,Export…
 UiStrings.BrushMaker_Exported,已导出到 {path}。,Exported to {path}.
 UiStrings.BrushMaker_Made,已创建笔刷“{name}”。编辑会自动保存。,Made the brush '{name}'. Edits are saved automatically.
+UiStrings.StarPrompt_GuideTitle,在 GitHub 上亲手点星,Star it on GitHub yourself
+UiStrings.StarPrompt_GuideStep1,① 登录 GitHub（右上角的 Sign in）。没有账号可以在 Sign up 用邮箱免费注册。点击下方的“登录”“免费注册”，完成后会回到 Chickxel 仓库。,"① Sign in to GitHub (Sign in at the top right). No account? Sign up for free with an email. ""Sign in"" and ""Sign up free"" below bring you back to the Chickxel repository when you're done."
+UiStrings.StarPrompt_GuideStep2,② 点击仓库名称右侧的 Star。星星变成黄色、文字变成 Starred 就完成了（再点一次会取消，点一次即可）。,"② Press Star to the right of the repository name. When the star turns yellow and the label reads Starred, you're done (pressing again removes it, so once is enough)."
+UiStrings.StarPrompt_GuideCli,"安装 GitHub CLI（gh）并在终端中用 ""gh auth login"" 登录后，下次点这个按钮即可直接点星，无需浏览器。","Install GitHub CLI (gh) and sign in with ""gh auth login"" in a terminal, and next time this button stars it right away without a browser."
+UiStrings.StarPrompt_OpenRepo,打开仓库,Open repository
+UiStrings.StarPrompt_SignIn,登录,Sign in
+UiStrings.StarPrompt_SignUp,免费注册,Sign up free
+UiStrings.StarPrompt_CopyLink,复制地址,Copy link
+UiStrings.StarPrompt_Copied,已复制仓库地址。请粘贴到浏览器地址栏。,Copied the repository link. Paste it into your browser's address bar.
+UiStrings.Brush_Angle,角度,Angle
+UiStrings.Brush_AngleTip,将笔刷印章顺时针旋转此角度（°）。圆形印章在用“圆度”压扁后才看得出差别（笔尖、钢笔尖）。,"Turns the tip clockwise by this many degrees. On a round tip you see it once Roundness makes it flat (brush tip, pen nib)."
+UiStrings.Brush_FollowStroke,随笔画方向旋转,Follow stroke direction
+UiStrings.Brush_FollowStrokeTip,开启后印章会随绘制方向旋转（角度是在此方向上再旋转的值）。扁平印章会像丝带、书法一样随方向改变粗细。,"When on, the tip turns with the direction you draw (Angle turns it further). With a flat tip the line gets thicker or thinner by direction, like a ribbon or calligraphy."
+UiStrings.Brush_Roundness,圆度,Roundness
+UiStrings.Brush_RoundnessTip,印章在纵向保持多圆（%，100 = 原样，越低越扁）。配合角度即可变成书法笔。,"How round the tip stays vertically (%; 100 = as is, lower = flatter). With Angle it becomes a calligraphy pen."
+UiStrings.Brush_Count,数量,Count
+UiStrings.Brush_CountTip,每处盖的印章数（1~16）。配合位置抖动可像草、星星、雪一样散布。,"Stamps placed at each spot (1–16). With position jitter it scatters, like grass, stars or snow."
+UiStrings.Brush_JitterAngle,角度,Angle
+UiStrings.Brush_JitterAngleTip,每个印章随机旋转最多此角度（°）（扁平或自定义形状时可见）,Turns each stamp by up to this many degrees at random (visible on flat or custom tips)
+UiStrings.Brush_JitterOpacity,不透明度,Opacity
+UiStrings.Brush_JitterOpacityTip,每个印章随机降低不透明度最多此值（%）,Lowers each stamp's opacity by up to this much (%) at random
+UiStrings.Brush_FlipJitter,随机左右翻转,Flip left/right at random
+UiStrings.Brush_FlipJitterTip,约一半的印章会左右翻转（自定义形状或旋转的扁平印章可见 —— 混合叶子、毛发等偏向一侧的形状时）,Mirrors about half the stamps left to right (visible on custom tips and turned flat tips — mixes one-sided shapes like leaves or fur)
+UiStrings.Brush_DefaultFlat,扁头笔,Flat pen
+UiStrings.Brush_DemoOn,开,on
+UiStrings.Brush_DemoOff,关,off
+UiStrings.Brush_DemoAlso,为了看清差别，示例以 {values} 绘制。波浪笔画的压感为弱→强→弱，中间最快。,"Drawn with {values} so the difference shows. The wavy stroke goes light, hard, light in pen pressure and is fastest in the middle."
+UiStrings.Brush_ReceivedCopied,已将修改后的收到笔刷复制为我的笔刷“{name}”（原件不变）。之后将修改这个副本。,Edited the received brush as '{name}' among your brushes (the original stays as is). You are now editing this copy.
+UiStrings.ShapeSide_Title,形状笔套组,Shape pen sets
+UiStrings.ShapeSide_Hint,点击套组即可在画布上编辑该套组（每个形状一帧）。改好后请点击标签页下方栏中的“保存到套组”。收到的套组会在保存时复制为我的套组（副本）。,"Click a set to edit it on the canvas (one frame per shape). When done, press 'Save to set' in the bar under the tab. Received sets are copied to your sets (as a copy) when you save."
+UiStrings.ShapeSide_NewSet,新建套组,New set
+UiStrings.ShapeSide_OpenMaker,在功能制作中查看,Open in Maker
+UiStrings.ShapeSide_OpenMakerTip,打开功能制作标签页的形状笔页（套组的形状格、散布预览、上传）。,"Opens the Shape pen page of the Maker tab (the set's shape tiles, scattered preview and upload)."
+UiStrings.TipMaker_StrengthGaugeTip,点击或拖动即可设为该位置的不透明度。滚轮每次5%（按Shift每次1%），在绘制区按数字键1~9、0可设为10~90%、100%。,"Click or drag to set the opacity at that point. The wheel changes it by 5% (Shift: 1%); in the drawing area, number keys 1–9 and 0 set 10–90% and 100%."
+UiStrings.Brush_TextureHLines,横线,Horizontal lines
+UiStrings.Brush_TextureVLines,竖线,Vertical lines
+UiStrings.Brush_TextureDiagonal,斜线,Diagonal hatch
+UiStrings.Brush_TextureGrid,网格,Grid
+UiStrings.Brush_TextureHalftone,网点(漫画网点),Halftone dots
+UiStrings.Brush_TextureGrain,纸纹(固定点),Paper grain (fixed dots)
+UiStrings.Brush_ColorRandomBlend,两色之间随机,Random mix of both
+UiStrings.Brush_ColorRainbow,沿笔画彩虹,Rainbow along stroke
+UiStrings.Brush_ColorAlongOnce,沿笔画变化一次,Changes once along stroke
+UiStrings.Brush_ColorCurve,变化方式,Change shape
+UiStrings.Brush_ColorCurveTip,两种颜色沿笔画变化的方式：均匀往返、平滑往返（两端放慢）、单向重复（辅色之后从主色重新开始）、阶梯（不混合的两色带——条纹）,"How the two colors change along the stroke: back and forth evenly, smoothly (slow at both ends), repeating one way (restarts at the primary color), or in steps (unmixed bands of the two colors — stripes)"
+UiStrings.Brush_CurvePingPong,均匀往返,Back and forth
+UiStrings.Brush_CurveSmooth,平滑往返,Smooth wave
+UiStrings.Brush_CurveRepeat,单向重复,Repeat one way
+UiStrings.Brush_CurveStep,阶梯（条纹）,Steps (stripes)
+UiStrings.Brush_SecondaryOpacity,辅色一侧不透明度,Secondary-side opacity
+UiStrings.Brush_SecondaryOpacityTip,使用辅色处的不透明度（%，乘以不透明度）。沿笔画变化、两色之间等混合处，越接近辅色越淡，直到此值。100表示两色相同。,"Opacity where the secondary color is used (%, multiplied by Opacity). Where the colors blend (along the stroke, random mix), stamps fade toward this value the closer they are to the secondary color. 100 keeps both colors the same."
+UiStrings.Brush_SoftEdge,柔边形状,Soft edge shape
+UiStrings.Brush_SoftEdgeTip,柔边变淡的方式：均匀、平滑（两端放慢）、仅边缘（中间保持浓）、点状（用固定的点变稀疏代替半透明——像素画）,"How the soft edge fades: evenly, smoothly (slow at both ends), only at the edge (solid center), or as dots (sparser fixed dots instead of semi-transparency — pixel art)"
+UiStrings.Brush_SoftLinear,均匀,Even
+UiStrings.Brush_SoftSmooth,平滑,Smooth
+UiStrings.Brush_SoftEdgeOnly,仅边缘,Edge only
+UiStrings.Brush_SoftDither,点状（抖动）,Dots (dither)
+UiStrings.BrushMakerAi_Title,画笔 AI,Brush AI
+UiStrings.BrushMakerAi_ButtonTip,打开或关闭右侧的 AI 面板。用文字描述想要的画笔，AI 会设置所选画笔的参数，并查看示例笔划进行调整（与 AI 聊天使用相同的 Claude Code / Codex 登录）。,Opens or closes the AI panel on the right. Describe the brush you want and the AI sets the selected brush's settings and refines them while looking at sample strokes (same Claude Code or Codex login as the AI chat).
+UiStrings.BrushMakerAi_Intro,写下想要的画笔并发送（例如：散落的树叶、粗糙的粉笔、笔尖细的墨水笔）。AI 会设置所选画笔的参数（大小、间距、纹理、抖动、取色方式等），并查看示例笔划进行调整。更改会立即保存到我的画笔；收到的画笔会先复制再修改。重命名、导出和发布请用下方按钮。,"Describe the brush you want (for example: scattered leaves, rough chalk, an ink pen with thin ends). The AI sets the selected brush's settings (size, spacing, texture, jitter, color picking and more) and refines them while looking at sample strokes. Changes are saved to your brushes right away; a received brush is copied first. Renaming, exporting and publishing are done with the buttons."
+UiStrings.BrushMakerAi_Watermark,例如：散落树叶的画笔（Enter 发送，Shift+Enter 换行）,"For example: a brush that scatters leaves (Enter to send, Shift+Enter for a new line)"
+UiStrings.BrushMakerAi_AttachBrushTip,附加用所选画笔绘制的示例笔划。,Attach sample strokes drawn with the selected brush.
+UiStrings.BrushMakerAi_NoBrush,没有可附加的画笔。,There is no brush to attach.
+UiStrings.Ai_BrushMaker_Closed,画笔页面未打开。请让用户打开制作标签页。,The Brush page isn't open. Ask the user to open the Maker tab.
+UiStrings.Ai_BrushMaker_BadFields,画笔参数无效（未知的键或超出范围）：{fields}。未做任何更改。,Invalid brush settings (unknown key or out of range): {fields}. Nothing was changed.
+UiStrings.Ai_BrushMaker_Set,已更改画笔“{name}”的参数（已保存到我的画笔）。,"Changed the settings of the brush ""{name}"" (saved to the user's brushes)."
+UiStrings.Ai_BrushMaker_Picture,图片：用此画笔绘制的示例笔划（深色背景，主色蓝色，副色橙色）。{zoom},"Picture: sample strokes drawn with this brush (dark background, blue primary and orange secondary color). {zoom}"
+UiStrings.Ai_Scope_BrushMakerOnly,{tool}：画笔 AI 中无法使用此工具。画笔 AI 只能查看打开的图像并更改所选画笔的参数。,{tool}: not available in the Brush AI. It can only look at the open drawing and change the selected brush's settings.
+UiStrings.Ai_Scope_BrushMakerTool,{tool}：仅可在制作标签页的画笔 AI 面板中使用。,{tool}: only available in the Brush AI panel of the Maker tab.
+UiStrings.Brush_EngineGroup,引擎,Engine
+UiStrings.Brush_EngineInfo,"画笔绘制笔画的方式。图章按间距逐个盖印(默认)。毛刷在图章宽度上排列多根毛,每根各自画线,浓淡和干涸长度各不相同。丝带沿图章角度密集排列的点连成扁平的带子(书法)。素描从当前位置向附近之前的位置画细线,像铅笔素描。粒子从图章位置沿笔画方向飞出小粒子并留下尾迹(火花、灰尘)。下方只显示所选引擎使用的设置。","How the brush draws a stroke. Stamp places the stamp at every spacing step (default). Bristle draws many hairs spread across the stamp width, each with its own strength and dry-out length. Ribbon joins densely packed points along the stamp angle into a flat band (calligraphy). Sketch draws thin lines from the current spot to nearby earlier spots, like a pencil sketch. Particles fly from each stamp along the stroke and leave trails (sparks, dust). Only the settings the chosen engine uses are shown below."
+UiStrings.Brush_Engine,引擎,Engine
+UiStrings.Brush_EngineTip,笔画绘制方式:图章、毛刷、丝带、素描、粒子,"How strokes are drawn: stamp, bristle, ribbon, sketch or particles"
+UiStrings.Brush_EngineStamp,图章,Stamp
+UiStrings.Brush_EngineBristle,毛刷,Bristle brush
+UiStrings.Brush_EngineRibbon,丝带(书法),Ribbon (calligraphy)
+UiStrings.Brush_EngineSketch,素描,Sketch
+UiStrings.Brush_EngineParticle,粒子(火花、灰尘),"Particles (sparks, dust)"
+UiStrings.Brush_Hairs,毛数,Hairs
+UiStrings.Brush_RibbonDensity,丝带密度,Ribbon density
+UiStrings.Brush_Particles,粒子数,Particles
+UiStrings.Brush_HairsTip,"毛刷为毛的根数,丝带为组成带子的点的密度,粒子为每个图章飞出的粒子数(2~48)",Bristle: number of hairs. Ribbon: how densely the band is filled. Particles: particles per stamp (2–48)
+UiStrings.Brush_InkLength,干涸长度,Dry-out length
+UiStrings.Brush_InkLengthTip,"毛刷的毛颜料用尽而断开的笔画长度(px,0 = 不干涸)。每根毛在此长度的一半到全部之间干涸。","Stroke length after which bristle hairs run out of paint (px, 0 = never). Each hair dries somewhere between half and all of this length."
+UiStrings.Brush_SketchReach,连线距离,Line reach
+UiStrings.Brush_ParticleReach,飞行距离,Flight distance
+UiStrings.Brush_ReachTip,"素描为连线到之前位置的距离,粒子为粒子飞行的距离(px)",Sketch: how far back lines connect to earlier spots. Particles: how far particles fly (px)
+UiStrings.Brush_SketchDensity,线条密度,Line density
+UiStrings.Brush_SketchDensityTip,素描中向附近之前位置画线的比例(%)— 越高线越多、越深,Share of nearby earlier spots that get a sketch line (%) — higher draws more lines and looks darker
+UiStrings.Brush_ExtraTips,额外形状,Extra shapes
+UiStrings.Brush_ExtraTipsTip,"在自定义形状之后轮流盖印的形状(最多 8 个)。点击格子选中,用移除按钮移除选中的形状。","Shapes stamped in turn after the custom shape (up to 8). Click a tile to select it; the remove button removes the selected shape."
+UiStrings.Brush_ExtraTipAdd,添加形状,Add shape
+UiStrings.Brush_ExtraTipAddTip,从下载或自制的形状中选择一个添加为额外形状(最多 8 个),Pick a downloaded or self-made shape to add as an extra shape (up to 8)
+UiStrings.Brush_ExtraTipRemove,移除形状,Remove shape
+UiStrings.Brush_ExtraTipRemoveTip,移除选中的额外形状,Removes the selected extra shape
+UiStrings.Brush_TipOrder,形状顺序,Shape order
+UiStrings.Brush_TipOrderTip,"有多个形状时每个图章使用的顺序:依次轮流,或每个图章随机","Which shape each stamp uses when there are several: in turn, or random per stamp"
+UiStrings.Brush_TipOrderSequence,依次,In order
+UiStrings.Brush_TipOrderRandom,随机,Random
+UiStrings.Brush_TextureImage,图片纹理,Image pattern
+UiStrings.Brush_TextureImagePick,纹理图片,Pattern image
+UiStrings.Brush_TextureScale,纹理缩放,Pattern scale
+UiStrings.Brush_TextureScaleTip,将纹理放大此倍数(1~8),Enlarges the pattern by this factor (1–8)
+UiStrings.Brush_TextureAngle,纹理角度,Pattern angle
+UiStrings.Brush_TextureAngleTip,将纹理旋转此角度(°)— 旋转横线即成排线,Rotates the pattern by this many degrees — rotated horizontal lines make hatching
+UiStrings.Brush_TextureInvert,反转纹理,Invert pattern
+UiStrings.Brush_TextureInvertTip,交换绘制与留空的像素,Swaps painted and skipped pixels
+UiStrings.Brush_DualGroup,双重画笔,Dual brush
+UiStrings.Brush_DualInfo,"用较小的第二个图章削减主图章,做出粗糙边缘、断续颜料和干笔效果。「仅重叠处绘制」只保留第二个图章触及之处,「扣除第二个图章处」则清空那些位置。每个图章会在散布距离内随机放置指定数量的第二个图章。","Carves the main stamp with smaller second stamps for rough edges, broken paint and dry-brush looks. 'Only where they overlap' keeps only what the second stamps touch; 'Cut out second stamps' clears those spots. For every stamp, the given count of second stamps is placed randomly within the scatter distance."
+UiStrings.Brush_DualMode,方式,Mode
+UiStrings.Brush_DualModeTip,第二个图章削减主图章的方式(关 = 不用双重画笔),How the second stamp carves the main stamp (Off = no dual brush)
+UiStrings.Brush_DualOff,关,Off
+UiStrings.Brush_DualIntersect,仅重叠处绘制,Only where they overlap
+UiStrings.Brush_DualSubtract,扣除第二个图章处,Cut out second stamps
+UiStrings.Brush_DualShapeTip,第二个图章的形状,Shape of the second stamp
+UiStrings.Brush_DualSize,大小,Size
+UiStrings.Brush_DualSizeTip,"第二个图章的边长(px,1~32)","Width of the second stamp (px, 1–32)"
+UiStrings.Brush_Scatter,散布,Scatter
+UiStrings.Brush_DualScatterTip,将第二个图章从图章中心随机移动至多此距离(px),Moves second stamps randomly up to this far (px) from the stamp center
+UiStrings.Brush_DualCountTip,每个图章放置的第二个图章数(1~8),Second stamps per stamp (1–8)
+UiStrings.Brush_Blend,混合模式,Blend mode
+UiStrings.Brush_BlendTip,绘制颜色与下方像素合并的方式:正片叠底(阴影)、滤色(光)、叠加、相加(发光)、仅变暗、仅变亮、背后绘制(只填透明处)、仅换颜色(保留已绘像素的不透明度),"How the paint combines with the pixels below: multiply (shadows), screen (light), overlay, add (glow), darken only, lighten only, behind (fills only transparent pixels), recolor (keeps the opacity of painted pixels)"
+UiStrings.Brush_BlendNormal,正常,Normal
+UiStrings.Brush_BlendMultiply,正片叠底,Multiply
+UiStrings.Brush_BlendScreen,滤色,Screen
+UiStrings.Brush_BlendOverlay,叠加,Overlay
+UiStrings.Brush_BlendAdd,相加(发光),Add (glow)
+UiStrings.Brush_BlendDarken,仅变暗,Darken only
+UiStrings.Brush_BlendLighten,仅变亮,Lighten only
+UiStrings.Brush_BlendBehind,背后绘制,Behind
+UiStrings.Brush_BlendRecolor,仅换颜色,Recolor
+UiStrings.Brush_Mix,颜料混合,Paint mixing
+UiStrings.Brush_MixTip,"边画边沾取画布颜色(%,0 = 关)。越高混入的底色越多,拖得越远。","Picks up canvas color while painting (%, 0 = off). Higher values mix in more of the color below and drag it further."
+UiStrings.Brush_BuildUpGroup,叠加绘制,Build-up
+UiStrings.Brush_BuildUpInfo,"通常一笔之内多次经过同一处也不会变深(每个像素只保留最深的一次 — 不透明度即笔画浓度)。开启「重叠变深」后,每个图章按流量叠加,直到不透明度为止(水彩、马克笔)。喷枪在按住笔不动时也会在原处持续喷涂 — 与「重叠变深」一起使用时按得越久越深。","Normally a stroke never gets darker where it overlaps itself (each pixel keeps only its strongest stamp — Opacity is the stroke's strength). With 'Build up when overlapping', every stamp adds Flow until Opacity is reached (watercolor, markers). Airbrush keeps spraying while the pen is held still; together with build-up, holding longer makes it darker."
+UiStrings.Brush_BuildUp,重叠变深,Build up when overlapping
+UiStrings.Brush_BuildUpTip,"开启后一笔中重叠处按流量叠加,直到不透明度。关闭时重叠也不会变深。","When on, overlapping parts of a stroke add up by Flow until Opacity is reached. When off, overlapping never gets darker."
+UiStrings.Brush_Flow,流量,Flow
+UiStrings.Brush_FlowTip,重叠变深时每个图章绘制的浓度(%)— 越低叠加越慢,How much each stamp adds with build-up (%) — lower builds up more slowly
+UiStrings.Brush_Airbrush,喷枪(静止也喷),Airbrush (sprays while still)
+UiStrings.Brush_AirbrushTip,开启后按住笔不动也会在原处持续喷涂,"When on, keeps spraying at the spot while the pen is held down without moving"
+UiStrings.Brush_AirbrushRate,喷涂速率,Spray rate
+UiStrings.Brush_AirbrushRateTip,静止时每秒喷涂次数(1~60),Sprays per second while holding still (1–60)
+UiStrings.Brush_PerSecond,次/秒,/s
+UiStrings.Brush_DemoHold,笔画中间停顿 1 秒,a 1-second pause mid-stroke
+UiStrings.Brush_LinkGroup,输入关联,Input links
+UiStrings.Brush_LinkInfo,"让一个输入驱动一个画笔数值(类似 Krita 的传感器)。输入:压感、速度、距离(每隔长度从头重复)、渐变(从笔画开始在长度内由 0 到 1)、笔画方向、随机(每个图章)、笔倾斜(竖直 → 放平)、倾斜方向(笔倾向的方向)、笔旋转(仅支持旋转的笔)。数值:大小、不透明度、流量、圆度为相乘的 %(100 = 不变),角度、色相为相加的 °,散布为 px,饱和度、明度为相加的百分点,「偏向辅助色」为与辅助色混合的 %。输入(0~1)经过曲线得到的值在最小与最大之间取值:曲线左 = 输入 0,右 = 输入 1,下 = 最小,上 = 最大。最多 8 个关联。","Links one input to one brush value (like Krita sensors). Inputs: pressure, speed, distance (repeats every Length), fade (0 to 1 over Length from the stroke start), stroke direction, random (per stamp), pen tilt (upright → flat), tilt direction (where the pen leans), pen twist (pens that report rotation). Values: size, opacity, flow and roundness multiply in % (100 = unchanged), angle and hue add degrees, scatter is in px, saturation and brightness add percentage points, 'toward secondary color' mixes in % of the secondary color. The input (0–1) goes through the curve to pick a value between Min and Max: left of the curve = input 0, right = input 1, bottom = Min, top = Max. Up to 8 links."
+UiStrings.Brush_LinkDemo,示例关联,Sample link
+UiStrings.Brush_LinkEmpty,还没有关联。用添加按钮把输入和数值连起来吧。,No links yet. Use the add button to link an input to a value.
+UiStrings.Brush_LinkAdd,添加关联,Add link
+UiStrings.Brush_LinkAddTip,"添加一个压感 → 大小的关联(输入和数值可更改,最多 8 个)","Adds a pressure → size link (input and value can be changed, up to 8)"
+UiStrings.Brush_LinkRemove,移除关联,Remove link
+UiStrings.Brush_LinkRemoveTip,移除此关联,Removes this link
+UiStrings.Brush_LinkInput,输入,Input
+UiStrings.Brush_LinkInputTip,驱动数值的输入:压感、速度、距离、渐变、笔画方向、随机、笔倾斜、倾斜方向、笔旋转,"What drives the value: pressure, speed, distance, fade, direction, random, tilt, tilt direction, twist"
+UiStrings.Brush_LinkTarget,数值,Value
+UiStrings.Brush_LinkTargetTip,输入驱动的画笔数值(更改后最小、最大重设为适合的初始值),The brush value the input drives (changing it resets Min and Max to suitable values)
+UiStrings.Brush_LinkMin,最小,Min
+UiStrings.Brush_LinkMinTip,曲线在最底部时的数值,Value at the bottom of the curve
+UiStrings.Brush_LinkMax,最大,Max
+UiStrings.Brush_LinkMaxTip,曲线在最顶部时的数值,Value at the top of the curve
+UiStrings.Brush_LinkLength,长度,Length
+UiStrings.Brush_LinkLengthTip,"距离每隔此长度(px)由 0 到 1 重复,渐变从笔画开始到此长度时达到 1","Distance repeats 0 to 1 every this many px; fade reaches 1 after this many px from the stroke start"
+UiStrings.Brush_LinkCurveTip,"随输入(左 0 → 右 1)变化的数值(下 最小 → 上 最大)。拖动点移动,双击空白处添加点,右键点击点将其删除(两端点保留)。","Value (bottom Min → top Max) for the input (left 0 → right 1). Drag points to move them, double-click an empty spot to add one, right-click a point to remove it (the end points stay)."
+UiStrings.Brush_LinkCurvePresets,曲线预设,Curve presets
+UiStrings.Brush_LinkCurvePresetsTip,将曲线替换为预设形状,Replaces the curve with a preset shape
+UiStrings.Brush_LinkCurveLinear,直线,Linear
+UiStrings.Brush_LinkCurveEaseIn,先慢,Slow start
+UiStrings.Brush_LinkCurveEaseOut,后慢,Slow end
+UiStrings.Brush_LinkCurveS,S 形,S-curve
+UiStrings.Brush_LinkCurveReverse,反向,Reversed
+UiStrings.Brush_LinkCurveHill,山形,Hill
+UiStrings.Brush_LinkCurveSteps,阶梯,Steps
+UiStrings.Brush_InputPressure,压感,Pressure
+UiStrings.Brush_InputSpeed,速度,Speed
+UiStrings.Brush_InputDistance,距离(重复),Distance (repeating)
+UiStrings.Brush_InputFade,渐变,Fade
+UiStrings.Brush_InputDirection,笔画方向,Stroke direction
+UiStrings.Brush_InputRandom,随机,Random
+UiStrings.Brush_InputTilt,笔倾斜,Pen tilt
+UiStrings.Brush_InputTiltDirection,倾斜方向,Tilt direction
+UiStrings.Brush_InputTwist,笔旋转,Pen twist
+UiStrings.Brush_TargetColorMix,偏向辅助色,Toward secondary color
+UiStrings.Brush_LinkCurveOpenTip,点击可放大曲线并拖动其点进行调整。,Click to open the curve large and drag its points.
+UiStrings.Brush_RestoreTip,恢复默认画笔（重新安装已删除的默认画笔，并把旧版本更新为应用内版本）,Restore default brushes (reinstalls deleted default brushes and updates old versions to the app's)
+UiStrings.Brush_DeleteOfficialNote,这是应用默认安装的画笔。删除后不会再自动安装，可在资源管理器中用“恢复默认画笔”重新安装。,"This is a default brush the app installs. Once deleted it is not installed again; bring it back with ""Restore default brushes"" in the Asset Manager."
+UiStrings.AssetMenu_UpdateTitle,更新,Update
+UiStrings.AssetMenu_UpdateTo,更新到最新版本（{version}）,Update to the latest version ({version})
+UiStrings.AssetMenu_UpToDate,已是最新版本（{version}）,Up to date ({version})
+UiStrings.AssetMenu_Updating,正在获取“{name}”的最新版本…,Downloading the latest '{name}'…
+UiStrings.AssetMenu_Updated,已将“{name}”更新到 {version}。,Updated '{name}' to {version}.

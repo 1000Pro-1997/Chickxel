@@ -183,12 +183,86 @@ public static class Ui
         return row;
     }
 
-    /// <summary>아이콘 + 글자 단추.</summary>
+    /// <summary>아이콘 + 글자 단추. 뜻이 있는 아이콘(삭제·온라인·즐겨찾기)이면 그 색으로 칠한다(<see cref="ToneOf"/>).</summary>
     public static Button Button(VectorIcon icon, string text, EventHandler<RoutedEventArgs>? onClick = null, int width = 0, bool iconAfter = false)
     {
         var b = Button(text, onClick, width);
         b.Content = IconLabel(icon, text, iconAfter: iconAfter);
-        return b;
+        return b.Tone(ToneOf(icon));
+    }
+
+    /// <summary>
+    /// 단추 색 뜻 — 앱의 모든 단추가 같은 규칙: 삭제·지우기·빼기(쓰레기통) = 빨강, 온라인(올리기·새 버전 올리기·웹에서 보기 — 지구·바깥 링크) = 청록,
+    /// 즐겨찾기(별) = 노랑, 새로 만들기·더하기(더하기·새 파일) = 초록. 아이콘 + 글자 단추(<c>Ui.Button</c>)·<see cref="ActionButton"/>·<see cref="IconButton"/>가 아이콘으로 정해 칠한다.
+    /// </summary>
+    public enum ButtonTone { None, Danger, Online, Favorite, Create }
+
+    public static ButtonTone ToneOf(VectorIcon icon) => icon switch
+    {
+        VectorIcon.Trash => ButtonTone.Danger,
+        VectorIcon.Globe or VectorIcon.ExternalLink => ButtonTone.Online,
+        VectorIcon.Star => ButtonTone.Favorite,
+        VectorIcon.Plus or VectorIcon.FilePlus => ButtonTone.Create,
+        _ => ButtonTone.None,
+    };
+
+    public static Color ToneColor(ButtonTone tone) => tone switch
+    {
+        ButtonTone.Danger => AppTheme.UnsavedColor,
+        ButtonTone.Online => Color.FromRgb(56, 196, 196),
+        ButtonTone.Favorite => AppTheme.FavoriteColor,
+        ButtonTone.Create => Color.FromRgb(96, 196, 110),
+        _ => AppTheme.TextColor,
+    };
+
+    /// <summary>
+    /// 기호만 있는 동작 단추(뜻이 아이콘으로 바로 보이는 것 — 새로 만들기·복제·이름 바꾸기·가져오기·내보내기·올리기·즐겨찾기·삭제 등).
+    /// 글자가 없어 언어마다 단추 폭이 바뀌지 않는다. 마우스를 올리면 풍선 맨 위에 <paramref name="name"/>을 파란 굵은 글씨로, 그 아래에
+    /// 설명(<see cref="Tip{T}"/>로 붙임)을 보통 글씨로 보인다. 색은 아이콘 뜻대로(<see cref="ToneOf"/>). 글자 단추와 높이가 같다.
+    /// </summary>
+    public static Button ActionButton(VectorIcon icon, string name, EventHandler<RoutedEventArgs>? onClick = null)
+    {
+        var b = Button("", onClick);
+        b.Content = Icon(icon, 15);
+        b.Padding = new Thickness(7, 4);
+        b.HorizontalContentAlignment = HorizontalAlignment.Center;
+        b.VerticalContentAlignment = VerticalAlignment.Center;
+        Avalonia.Automation.AutomationProperties.SetName(b, name);
+        TipTitles.AddOrUpdate(b, name);
+        return b.Tone(ToneOf(icon)).Tip(null);
+    }
+
+    /// <summary>기호만 있는 단추의 이름(<see cref="ActionButton"/> — 풍선 맨 위 굵은 줄).</summary>
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Control, string> TipTitles = new();
+
+    /// <summary>풍선 내용: 파란 굵은 이름 줄 + (있으면) 보통 글씨 설명.</summary>
+    private static Control TitledTip(string title, string? text)
+    {
+        var stack = new StackPanel { Spacing = 3, MaxWidth = 360 };
+        stack.Children.Add(new TextBlock { Text = title, FontWeight = FontWeight.Bold, Foreground = AppTheme.AccentBrush, TextWrapping = TextWrapping.Wrap });
+        if (!string.IsNullOrEmpty(text)) stack.Children.Add(new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap });
+        return stack;
+    }
+
+    /// <summary>
+    /// 단추를 뜻 색으로 칠한다: 아이콘은 그 색(나중에 내용을 바꿔도 따라감), <paramref name="fill"/>이면 옅은 바탕·테두리도(마우스를 올려도 유지, 꺼지면 테마의 꺼짐 색).
+    /// 글자는 읽기 쉽게 그대로 둔다.
+    /// </summary>
+    public static T Tone<T>(this T button, ButtonTone tone, bool fill = true) where T : Button
+    {
+        if (tone == ButtonTone.None) return button;
+        var c = ToneColor(tone);
+        // 꺼진 단추는 아이콘도 테마의 꺼짐 색을 따른다
+        button.Styles.Add(new Avalonia.Styling.Style(x => x.OfType<Button>().Not(y => y.Class(":disabled")).Descendant().OfType<IconView>())
+        {
+            Setters = { new Avalonia.Styling.Setter(IconView.ForegroundProperty, AppTheme.Brush(c)) },
+        });
+        if (!fill) return button;
+        button.Background = AppTheme.Brush(Color.FromArgb(46, c.R, c.G, c.B));
+        button.BorderBrush = AppTheme.Brush(Color.FromArgb(150, c.R, c.G, c.B));
+        button.BorderThickness = new Thickness(1);
+        KeepFillOnHover(button);
+        return button;
     }
 
     /// <summary>Discord 로고(브랜드색) + 글자 단추. 풍선 도움말은 초대 링크.</summary>
@@ -213,7 +287,7 @@ public static class Ui
         return b.Tip(AppInfo.VillageUrl);
     }
 
-    /// <summary>아이콘만 있는 단추(뜻은 풍선 <paramref name="tip"/>으로).</summary>
+    /// <summary>아이콘만 있는 단추(뜻은 풍선 <paramref name="tip"/>으로). 뜻이 있는 아이콘이면 아이콘만 그 색(<see cref="ToneOf"/>).</summary>
     public static Button IconButton(VectorIcon icon, string? tip, EventHandler<RoutedEventArgs>? onClick = null, int width = 0, double size = 14)
     {
         var b = Button("", onClick, width);
@@ -222,7 +296,7 @@ public static class Ui
         b.Content = iv;
         b.HorizontalContentAlignment = HorizontalAlignment.Center;
         b.VerticalContentAlignment = VerticalAlignment.Center;
-        return b.Tip(tip);
+        return b.Tone(ToneOf(icon), fill: false).Tip(tip);
     }
 
     /// <summary>
@@ -424,10 +498,11 @@ public static class Ui
         VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
     };
 
-    /// <summary>도움말 풍선.</summary>
+    /// <summary>도움말 풍선. 기호만 있는 단추(<see cref="ActionButton"/>)면 이름 줄(파란 굵은 글씨) 아래에 붙인다.</summary>
     public static T Tip<T>(this T control, string? tip) where T : Control
     {
-        ToolTip.SetTip(control, tip is null ? null : Shortcut(tip));
+        string? text = tip is null ? null : Shortcut(tip);
+        ToolTip.SetTip(control, TipTitles.TryGetValue(control, out var title) ? TitledTip(title, text) : text);
         return control;
     }
 
