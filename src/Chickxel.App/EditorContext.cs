@@ -2352,6 +2352,17 @@ public sealed partial class EditorContext : IDisposable
         return preview is null ? canvas : canvas is null ? preview : Math.Min(preview.Value, canvas.Value);
     }
 
+    /// <summary>
+    /// 프레임 <paramref name="frame"/>의 최신 합성(효과 포함, 캔버스 크기)을 이미 계산해 두었으면 그 사본, 아니면 null(계산하지 않음) — 저장 썸네일처럼
+    /// 작업 스레드에서 같은 그림을 다시 계산하지 않을 때(효과를 켠 캔버스도 층 보기가 꺼져 있으면 같은 결과를 쓴다).
+    /// </summary>
+    public PixelImage? ReadyFrameImage(int frame)
+    {
+        if (Project is not { } p || frame < 0 || frame >= p.Frames.Count) return null;
+        var key = new RenderKey(RenderKind.Composite, p.Frames[frame]);
+        return _renders.IsReady(key) ? _renders.ShownImage(key)?.Clone() : null;
+    }
+
     /// <summary>프레임 <paramref name="frame"/>의 최신 합성이 준비되었는지(재생이 기다릴지 정할 때).</summary>
     public bool IsFrameReady(int frame) => Project is { } p && frame >= 0 && frame < p.Frames.Count
         && _renders.IsReady(new RenderKey(RenderKind.Composite, p.Frames[frame]));

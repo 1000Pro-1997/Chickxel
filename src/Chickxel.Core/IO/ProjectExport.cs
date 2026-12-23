@@ -632,7 +632,7 @@ public static partial class ProjectExport
     private static SheetResult SingleSheet(SpriteProject project, string baseName, FrameVariant variant, WorkStage? stage, EffectRenderCache cache, int scale)
     {
         int fi = Math.Clamp(Sheet(project).SingleFrameIndex, 0, project.Frames.Count - 1);
-        var image = Enlarge(Composite(project, fi, Dress(project, variant), cache), scale);
+        var image = Enlarge(Composite(project, fi, Dress(project, variant), cache, stage?.Cancellation ?? default), scale);
         stage?.Step(CompositeUnits(project));
         var entry = new SheetEntry(fi, CleanSpriteName(baseName), image.Bounds, project.GetFramePivot(fi), null, Variant: variant);
         return new SheetResult(image, [entry], image.Size, scale);
@@ -661,8 +661,10 @@ public static partial class ProjectExport
     }
 
     /// <summary>프레임 하나를 스킨 표대로 입혀 합성(표에 없는 레이어는 지금 스킨, 내보내기에서 뺀 레이어는 자손째 제외).</summary>
-    private static PixelImage Composite(SpriteProject project, int frameIndex, IReadOnlyDictionary<Layer, Skin>? dress, EffectRenderCache? cache)
-        => project.FlattenDressed(frameIndex, dress, Sheet(project).Frames.ExcludedLayers, cache);
+    /// <param name="cancel">취소(<see cref="WorkStage.Cancellation"/> — 무거운 효과는 계산 도중에도 멈춘다).</param>
+    private static PixelImage Composite(SpriteProject project, int frameIndex, IReadOnlyDictionary<Layer, Skin>? dress, EffectRenderCache? cache,
+        CancellationToken cancel = default)
+        => project.FlattenDressed(frameIndex, dress, Sheet(project).Frames.ExcludedLayers, cache, cancel);
 
     /// <summary>
     /// 프레임 하나를 프레임 시트 칸과 똑같이(지금 스킨, 레이어 효과, 숨긴·내보내기에서 뺀 레이어 제외) 캔버스 크기 그대로 합성 — GIF 등 애니메이션 내보내기용.
@@ -729,7 +731,7 @@ public static partial class ProjectExport
         foreach (var (vi, fi, _, _, _) in cells)
             if (!content.ContainsKey((vi, fi)))
             {
-                var (img, pivot, _) = TrimCel(Composite(project, fi, dresses[vi], cache), project.GetFramePivot(fi), default, o.Trim);
+                var (img, pivot, _) = TrimCel(Composite(project, fi, dresses[vi], cache, stage?.Cancellation ?? default), project.GetFramePivot(fi), default, o.Trim);
                 stage?.Step(CompositeUnits(project));
                 content[(vi, fi)] = (Enlarge(img, scale), pivot);
             }

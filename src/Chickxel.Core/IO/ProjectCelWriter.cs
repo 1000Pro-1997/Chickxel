@@ -26,6 +26,7 @@ internal static class ProjectCelWriter
         var encoded = new ReadOnlyMemory<byte>?[Math.Min(batch, cels.Count)];
         for (int start = 0; start < cels.Count; start += batch)
         {
+            stage?.Cancellation.ThrowIfCancellationRequested();
             int count = Math.Min(batch, cels.Count - start), first = start;
             Parallel.For(0, count, i =>
             {

@@ -109,8 +109,9 @@ public sealed partial class SpriteProject
     /// <summary>
     /// 스킨을 바꿔 입혀 합성한 새 이미지(<see cref="PlanDressed"/>). <paramref name="cache"/>를 주면 잔상 원본 등을 이웃 프레임과 나눠 쓴다(결과는 같다).
     /// </summary>
-    public PixelImage FlattenDressed(int frameIndex, IReadOnlyDictionary<Layer, Skin>? skins, IReadOnlyCollection<Layer>? excluded = null, EffectRenderCache? cache = null)
-        => PlanDressed(frameIndex, skins, excluded).Render(cache is null ? null : new RenderPlanOptions { Cache = cache });
+    public PixelImage FlattenDressed(int frameIndex, IReadOnlyDictionary<Layer, Skin>? skins, IReadOnlyCollection<Layer>? excluded = null, EffectRenderCache? cache = null,
+        CancellationToken cancel = default)
+        => PlanDressed(frameIndex, skins, excluded).Render(new RenderPlanOptions { Cache = cache, Cancellation = cancel });
 
     /// <summary>스킨 프리셋을 지금 착장 위에 입혀 합성한 새 이미지(<paramref name="preset"/> null = 지금 착장, 프리셋에 없는 레이어는 지금 스킨 — <see cref="FlattenDressed"/>).</summary>
     public PixelImage FlattenSkinPreset(int frameIndex, SkinPreset? preset, IReadOnlyCollection<Layer>? excluded = null, EffectRenderCache? cache = null)

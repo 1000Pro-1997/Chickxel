@@ -733,6 +733,28 @@ public class ProjectTests
     }
 
     [Fact]
+    public void SaveJob_Cancelled_KeepsExistingFileAndDirty()
+    {
+        using var dir = new TempDir();
+        var path = dir.File("keep.chickxel");
+        var p = new SpriteProject(4, 4);
+        ProjectIO.Save(p, path, null);
+        var before = File.ReadAllBytes(path);
+        p.AddFrame();
+        Assert.True(p.IsDirty);
+
+        // 덮개에서 취소한 저장: 예전 파일은 그대로, 임시 파일 없음, 문서는 수정됨 그대로
+        var progress = new WorkProgress();
+        progress.Cancel();
+        var job = ProjectIO.BeginSave(p, null, path);
+        job.Run(progress);
+        Assert.Throws<OperationCanceledException>(() => job.Finish());
+        Assert.Equal(before, File.ReadAllBytes(path));
+        Assert.False(File.Exists(path + ".chickxel-tmp"));
+        Assert.True(p.IsDirty);
+    }
+
+    [Fact]
     public void Export_ImageFormat_WritesThatFormatWithMeta_PersistsAndRenames()
     {
         using var dir = new TempDir();
