@@ -1861,6 +1861,10 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
         /// <summary>행(모든 레이어, 위→아래)·열(프레임) 배치 애니메이션. 그리기와 클릭 위치 찾기가 함께 쓴다.</summary>
         private readonly Track _rowT = new(FullCellH), _colT = new(FullCellW);
         private readonly DispatcherTimer _animTimer = new() { Interval = TimeSpan.FromMilliseconds(16) };
+        /// <summary>효과 상자에 계산 게이지를 그렸으면 잠시 뒤 다시 그린다(진행이 차오르게 — 한 번 울리고 멈춤, 다음 그리기에서 아직 계산 중이면 다시 켬).</summary>
+        private DispatcherTimer? _gaugeTimer;
+        /// <summary>계산 게이지에서 아직 안 된 부분을 덮는 어두운 막.</summary>
+        private static readonly IBrush GaugeVeil = new SolidColorBrush(Color.FromArgb(150, 16, 16, 20));
 
         /// <summary>
         /// 한 축(행 또는 열) 칸들의 배치. 칸은 프로젝트의 레이어/프레임 객체(참조)로 알아본다. 칸마다 제 크기(px)가 있고(행은 효과 줄만큼 큼),
@@ -3287,6 +3291,31 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
                     var textArea = new Rect(textX, box.Y, Math.Max(0, textRight - textX), box.Height);
                     if (textArea.Width >= AppTheme.MeasureText(effect.DisplayName, AppTheme.SmallFontSize).Width)
                         Text(g, effect.DisplayName, textArea, ink, small: true);
+                }
+                // 계산 게이지: 이 효과가 걸린 프레임의 합성을 작업 스레드에서 계산 중이면 그 칸의 상자가 왼쪽부터 진행만큼 밝게 차오르고 나머지는 어둡다
+                if (effect.Enabled && !editing)
+                {
+                    var (from, to) = FxSpan(effect, frames);
+                    bool any = false;
+                    using var clip = g.PushClip(new RoundedRect(box, 3));
+                    for (int f = from; f <= to; f++)
+                    {
+                        if (Ctx.FrameRenderProgress(f) is not double done) continue;
+                        double fx0 = Math.Max(box.X, FrameX(f)), fx1 = Math.Min(box.Right, FrameX(f) + FrameW(f));
+                        if (fx1 <= fx0 || fx1 < cellsClip.Left || fx0 > cellsClip.Right) continue;
+                        double filled = fx0 + (fx1 - fx0) * done;
+                        g.FillRectangle(GaugeVeil, new Rect(filled, box.Y, fx1 - filled, box.Height));
+                        any = true;
+                    }
+                    if (any)
+                    {
+                        _gaugeTimer ??= new DispatcherTimer(TimeSpan.FromMilliseconds(120), DispatcherPriority.Background, (_, _) =>
+                        {
+                            _gaugeTimer!.Stop();
+                            InvalidateVisual();
+                        });
+                        if (!_gaugeTimer.IsEnabled) _gaugeTimer.Start();
+                    }
                 }
                 // 고른 효과: 상자 둘레에 파란 테두리
                 if (IsEffectSelected(layer, k)) g.DrawRectangle(null, AccentPen, box.Inflate(1.5), 4, 4);

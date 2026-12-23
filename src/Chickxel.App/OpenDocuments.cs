@@ -20,6 +20,28 @@ internal sealed class OpenDocument(SpriteProject project, string? sourcePath)
     /// <summary>파일 목록에 보일 메모리 속 그림(저장 안 한 문서를 다른 탭으로 바꿀 때의 첫 프레임 합성). 저장하면 버린다.</summary>
     public PixelImage? Thumbnail { get; set; }
 
+    private CancellationTokenSource? _thumbnailRender;
+
+    /// <summary>
+    /// 첫 프레임 합성을 작업 스레드에서 만들어 <see cref="Thumbnail"/>에 넣고 <paramref name="done"/>을 부른다(UI 스레드). 스크립트 효과처럼 오래 걸리는 효과가
+    /// 있어도 화면이 멈추지 않게 순서표만 UI 스레드에서 만든다. 끝나기 전에 다시 부르면 앞 계산은 버린다. UI 스레드에서만 부른다.
+    /// </summary>
+    public void RefreshThumbnail(EffectRenderCache? cache, Action done)
+    {
+        _thumbnailRender?.Cancel();
+        var cancel = new CancellationTokenSource();
+        _thumbnailRender = cancel;
+        var plan = Project.PlanFrame(0);
+        Task.Run(() => plan.Render(new RenderPlanOptions { Cache = cache, Cancellation = cancel.Token }), cancel.Token)
+            .ContinueWith(task =>
+            {
+                if (!ReferenceEquals(_thumbnailRender, cancel) || !task.IsCompletedSuccessfully) return;
+                _thumbnailRender = null;
+                Thumbnail = task.Result;
+                done();
+            }, TaskScheduler.FromCurrentSynchronizationContext());
+    }
+
     /// <summary>디스크 파일(<see cref="DiskPath"/>)의 마지막 수정 시각: 밖에서 바뀌었는지 알아볼 때 쓴다.</summary>
     public DateTime DiskStamp { get; set; }
 

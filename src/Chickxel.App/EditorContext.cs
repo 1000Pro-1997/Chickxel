@@ -2183,6 +2183,9 @@ public sealed partial class EditorContext : IDisposable
 
     // ───────────── 합성 결과(RenderService) ─────────────
 
+    /// <summary>화면 합성과 같이 쓰는 효과 계산 캐시(지금 문서의 편집에 맞춰 비워짐 — 작업 스레드에서 다른 그림을 만들 때도 씀).</summary>
+    public EffectRenderCache EffectCache => _renders.Effects;
+
     /// <summary>레이어 하나의 그리기에 영향을 주는 상태(이름·잠금 같은 것은 빠짐).</summary>
     private readonly record struct LayerRenderState(Layer Layer, LayerKind Kind, Layer? Parent, bool Visible, byte Opacity,
         IReadOnlyList<LayerEffect> Effects, Point Offset, Size PartSize, Skin? Shown)
@@ -2336,6 +2339,18 @@ public sealed partial class EditorContext : IDisposable
 
     /// <summary>프레임 전체 합성 비트맵(계산 중이면 이전 결과). 호출자는 Dispose하지 않는다.</summary>
     public WriteableBitmap? FrameBitmap(int frame, RenderPriority priority = RenderPriority.Background) => FrameView(frame, priority).Bitmap;
+
+    /// <summary>
+    /// 프레임 합성(미리보기·캔버스)을 지금 작업 스레드에서 계산 중이면 그 진행(0~1, 둘 다면 느린 쪽), 아니면 null — 타임라인 효과 상자의 계산 게이지.
+    /// 계산을 새로 시작하지 않는다.
+    /// </summary>
+    public double? FrameRenderProgress(int frame)
+    {
+        if (Project is not { } p || frame < 0 || frame >= p.Frames.Count) return null;
+        double? preview = _renders.RunningProgress(new RenderKey(RenderKind.Composite, p.Frames[frame]));
+        double? canvas = _renders.RunningProgress(CanvasFrameKey(p, frame));
+        return preview is null ? canvas : canvas is null ? preview : Math.Min(preview.Value, canvas.Value);
+    }
 
     /// <summary>프레임 <paramref name="frame"/>의 최신 합성이 준비되었는지(재생이 기다릴지 정할 때).</summary>
     public bool IsFrameReady(int frame) => Project is { } p && frame >= 0 && frame < p.Frames.Count
