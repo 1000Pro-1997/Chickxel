@@ -6005,6 +6005,10 @@ A canvas you leave empty (auto), or an empty row, follows another side face draw
   <data name="BrushMaker_Rename" xml:space="preserve"><value>Rename…</value></data>
   <data name="BrushMaker_Export" xml:space="preserve"><value>Export…</value></data>
   <data name="BrushMaker_Exported" xml:space="preserve"><value>Exported to {path}.</value></data>
+  <data name="ShapeMaker_CopyToMineTip" xml:space="preserve"><value>Keeps the received original and makes an editable copy among your sets.</value></data>
+  <data name="ShapeMaker_CopyToMine" xml:space="preserve"><value>Copy to my sets</value></data>
+  <data name="BrushMaker_CopyToMineTip" xml:space="preserve"><value>Copies the received brush into your editable brushes (the original stays as is).</value></data>
+  <data name="BrushMaker_CopyToMine" xml:space="preserve"><value>Copy to my brushes</value></data>
   <data name="AssetMenu_Updated" xml:space="preserve"><value>Updated '{name}' to {version}.</value></data>
   <data name="AssetMenu_Updating" xml:space="preserve"><value>Downloading the latest '{name}'…</value></data>
   <data name="AssetMenu_UpToDate" xml:space="preserve"><value>Up to date ({version})</value></data>

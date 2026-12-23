@@ -8110,3 +8110,7 @@ UiStrings.AssetMenu_UpdateTo,อัปเดตเป็นรุ่นล่า
 UiStrings.AssetMenu_UpToDate,เป็นรุ่นล่าสุดแล้ว ({version}),Up to date ({version})
 UiStrings.AssetMenu_Updating,กำลังดาวน์โหลดรุ่นล่าสุดของ '{name}'…,Downloading the latest '{name}'…
 UiStrings.AssetMenu_Updated,อัปเดต '{name}' เป็น {version} แล้ว,Updated '{name}' to {version}.
+UiStrings.BrushMaker_CopyToMine,คัดลอกไปที่แปรงของฉัน,Copy to my brushes
+UiStrings.BrushMaker_CopyToMineTip,คัดลอกแปรงที่ได้รับเป็นแปรงของฉันที่แก้ไขได้ (ต้นฉบับคงเดิม),Copies the received brush into your editable brushes (the original stays as is).
+UiStrings.ShapeMaker_CopyToMine,คัดลอกไปยังชุดของฉัน,Copy to my sets
+UiStrings.ShapeMaker_CopyToMineTip,เก็บต้นฉบับที่ได้รับไว้ และคัดลอกเป็นชุดของฉันที่แก้ไขได้,Keeps the received original and makes an editable copy among your sets.

@@ -8126,3 +8126,7 @@ UiStrings.AssetMenu_UpdateTo,Atualizar para a versão mais recente ({version}),U
 UiStrings.AssetMenu_UpToDate,Atualizado ({version}),Up to date ({version})
 UiStrings.AssetMenu_Updating,Baixando a versão mais recente de '{name}'…,Downloading the latest '{name}'…
 UiStrings.AssetMenu_Updated,'{name}' atualizado para {version}.,Updated '{name}' to {version}.
+UiStrings.BrushMaker_CopyToMine,Copiar para meus pincéis,Copy to my brushes
+UiStrings.BrushMaker_CopyToMineTip,Copia o pincel recebido para seus pincéis editáveis (o original fica como está).,Copies the received brush into your editable brushes (the original stays as is).
+UiStrings.ShapeMaker_CopyToMine,Copiar para meus conjuntos,Copy to my sets
+UiStrings.ShapeMaker_CopyToMineTip,Mantém o original recebido e cria uma cópia editável entre os seus conjuntos.,Keeps the received original and makes an editable copy among your sets.

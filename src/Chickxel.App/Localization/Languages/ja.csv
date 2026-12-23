@@ -8126,3 +8126,7 @@ UiStrings.AssetMenu_UpdateTo,最新版({version})に更新,Update to the latest 
 UiStrings.AssetMenu_UpToDate,最新版です({version}),Up to date ({version})
 UiStrings.AssetMenu_Updating,「{name}」の最新版を受け取り中…,Downloading the latest '{name}'…
 UiStrings.AssetMenu_Updated,「{name}」を {version} に更新しました。,Updated '{name}' to {version}.
+UiStrings.BrushMaker_CopyToMine,自分のブラシにコピー,Copy to my brushes
+UiStrings.BrushMaker_CopyToMineTip,受け取ったブラシを直せる自分のブラシにコピーします（元はそのまま）。,Copies the received brush into your editable brushes (the original stays as is).
+UiStrings.ShapeMaker_CopyToMine,自分のセットにコピー,Copy to my sets
+UiStrings.ShapeMaker_CopyToMineTip,受け取った元はそのままにして、編集できる自分のセットにコピーします。,Keeps the received original and makes an editable copy among your sets.

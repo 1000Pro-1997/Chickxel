@@ -8126,3 +8126,7 @@ UiStrings.AssetMenu_UpdateTo,En son sürüme güncelle ({version}),Update to the
 UiStrings.AssetMenu_UpToDate,Güncel ({version}),Up to date ({version})
 UiStrings.AssetMenu_Updating,'{name}' için en son sürüm indiriliyor…,Downloading the latest '{name}'…
 UiStrings.AssetMenu_Updated,"'{name}', {version} sürümüne güncellendi.",Updated '{name}' to {version}.
+UiStrings.BrushMaker_CopyToMine,Fırçalarıma kopyala,Copy to my brushes
+UiStrings.BrushMaker_CopyToMineTip,Alınan fırçayı düzenlenebilir fırçalarına kopyalar (asıl olduğu gibi kalır).,Copies the received brush into your editable brushes (the original stays as is).
+UiStrings.ShapeMaker_CopyToMine,Setlerime kopyala,Copy to my sets
+UiStrings.ShapeMaker_CopyToMineTip,Alınan aslını korur ve setleriniz arasında düzenlenebilir bir kopya oluşturur.,Keeps the received original and makes an editable copy among your sets.

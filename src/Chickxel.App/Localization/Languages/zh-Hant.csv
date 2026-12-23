@@ -8126,3 +8126,7 @@ UiStrings.AssetMenu_UpdateTo,更新到最新版本（{version}）,Update to the 
 UiStrings.AssetMenu_UpToDate,已是最新版本（{version}）,Up to date ({version})
 UiStrings.AssetMenu_Updating,正在取得「{name}」的最新版本…,Downloading the latest '{name}'…
 UiStrings.AssetMenu_Updated,已將「{name}」更新到 {version}。,Updated '{name}' to {version}.
+UiStrings.BrushMaker_CopyToMine,複製到我的筆刷,Copy to my brushes
+UiStrings.BrushMaker_CopyToMineTip,將收到的筆刷複製為可編輯的我的筆刷（原件不變）。,Copies the received brush into your editable brushes (the original stays as is).
+UiStrings.ShapeMaker_CopyToMine,複製到我的集合,Copy to my sets
+UiStrings.ShapeMaker_CopyToMineTip,保留收到的原件，複製為可編輯的我的集合。,Keeps the received original and makes an editable copy among your sets.

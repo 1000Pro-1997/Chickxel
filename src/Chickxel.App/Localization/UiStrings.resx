@@ -11309,6 +11309,10 @@ Enter나 다른 도구·레이어·프레임으로 바꾸면 기본색(오른쪽
   <data name="BrushMaker_Rename" xml:space="preserve"><value>이름 바꾸기…</value></data>
   <data name="BrushMaker_Export" xml:space="preserve"><value>내보내기…</value></data>
   <data name="BrushMaker_Exported" xml:space="preserve"><value>{path}(으)로 내보냈습니다.</value></data>
+  <data name="ShapeMaker_CopyToMineTip" xml:space="preserve"><value>받은 원본은 그대로 두고 고칠 수 있는 내 세트로 복사합니다.</value></data>
+  <data name="ShapeMaker_CopyToMine" xml:space="preserve"><value>내 세트로 복사</value></data>
+  <data name="BrushMaker_CopyToMineTip" xml:space="preserve"><value>받은 브러시를 고칠 수 있는 내 브러시로 복사합니다(받은 원본은 그대로).</value></data>
+  <data name="BrushMaker_CopyToMine" xml:space="preserve"><value>내 브러시로 복사</value></data>
   <data name="AssetMenu_Updated" xml:space="preserve"><value>'{name}'을(를) {version}(으)로 업데이트했습니다.</value></data>
   <data name="AssetMenu_Updating" xml:space="preserve"><value>'{name}' 최신 버전을 받는 중…</value></data>
   <data name="AssetMenu_UpToDate" xml:space="preserve"><value>최신 버전입니다({version})</value></data>

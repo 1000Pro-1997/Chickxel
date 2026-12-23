@@ -8110,3 +8110,7 @@ UiStrings.AssetMenu_UpdateTo,Perbarui ke versi terbaru ({version}),Update to the
 UiStrings.AssetMenu_UpToDate,Sudah terbaru ({version}),Up to date ({version})
 UiStrings.AssetMenu_Updating,Mengunduh versi terbaru '{name}'…,Downloading the latest '{name}'…
 UiStrings.AssetMenu_Updated,'{name}' diperbarui ke {version}.,Updated '{name}' to {version}.
+UiStrings.BrushMaker_CopyToMine,Salin ke kuasku,Copy to my brushes
+UiStrings.BrushMaker_CopyToMineTip,Menyalin kuas yang diterima ke kuasmu yang bisa diubah (aslinya tetap).,Copies the received brush into your editable brushes (the original stays as is).
+UiStrings.ShapeMaker_CopyToMine,Salin ke set saya,Copy to my sets
+UiStrings.ShapeMaker_CopyToMineTip,Mempertahankan aslinya dan membuat salinan yang bisa diedit di set Anda.,Keeps the received original and makes an editable copy among your sets.
