@@ -302,7 +302,7 @@ public static class ScriptApiCatalog
         md.AppendLine();
         md.AppendLine("Rules: strict mode; no eval/Function, no Date, no Math.random (use ctx.hash/ctx.random), typed arrays only as Float64Array/Int32Array/Uint8Array, no file or network access.");
         md.AppendLine(string.Create(CultureInfo.InvariantCulture,
-            $"Limits per call: {limits.MaxStatements:N0} statements, {limits.Timeout.TotalSeconds:0.#} s, {limits.MemoryBytes / (1024 * 1024)} MB of allocations, call depth {limits.MaxRecursion}; render() gets {limits.StatementsPerPixel:N0} more statements, {limits.TimePerPixel.TotalMicroseconds:0} µs and {limits.MemoryPerPixel / 1024} KB more per pixel of the (padded) image. Over a limit the effect is skipped for that frame."));
+            $"Limits per call: {limits.MaxStatements:N0} statements, {limits.Timeout.TotalSeconds:0.#} s, {limits.MemoryBytes / (1024 * 1024)} MB of allocations, call depth {limits.MaxRecursion}; render() gets {limits.StatementsPerPixel:N0} more statements, {limits.TimePerPixel.TotalMicroseconds:0} µs and {limits.MemoryPerPixel / 1024} KB more per pixel of the (padded) image. Over a limit the effect is skipped for that frame. Background canvas renders and exports allow {limits.PatientFactor}x the statements, but previews do not, so stay within the limits above."));
         md.AppendLine("Keep render() numeric (numbers, loops, Math, img.data indexing) for speed.");
         md.AppendLine();
         foreach (var group in All.GroupBy(member => member.Scope))

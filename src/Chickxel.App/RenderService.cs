@@ -84,7 +84,6 @@ internal sealed class RenderService : IDisposable
     private readonly List<Job> _queue = new();
     /// <summary>작업 스레드가 지금 계산 중인 것(<see cref="_queueLock"/>).</summary>
     private readonly List<Job> _running = new();
-    private readonly int _maxWorkers = Math.Max(1, Environment.ProcessorCount / 2);
     private readonly DispatcherTimer _overlayTimer = new() { Interval = TimeSpan.FromMilliseconds(50) };
     private int _workers;
     private long _sequence;
@@ -113,6 +112,7 @@ internal sealed class RenderService : IDisposable
         Effects = new EffectRenderCache(Math.Clamp(available / 8, 128L << 20, 1L << 30));
         _overlayTimer.Tick += (_, _) => OnOverlayTick();
         WorkOverlay.Idle += Kick;
+        RenderTuning.Changed += OnTuningChanged;
     }
 
     /// <summary>결과·중간 그림이 왔거나 회색 덮개가 생길 때(다시 그리기).</summary>
@@ -153,6 +153,8 @@ internal sealed class RenderService : IDisposable
         /// <summary>계산 중이 된 시각(Stopwatch 틱, 0 = 계산 중 아님). 편집이 이어지면(결과 전에 다시 무효) 그대로 둔다.</summary>
         public long PendingSince;
         public bool OverlayShown;
+        /// <summary>메모리 예산에서 밀려나 디스크에 둔 결과(<see cref="RenderDiskCache"/> 토큰, 없으면 null). 그때 <see cref="Image"/>·<see cref="Bitmap"/>은 null이다.</summary>
+        public string? DiskToken;
 
         public bool Fresh => ResultVersion == Version;
 
@@ -162,6 +164,14 @@ internal sealed class RenderService : IDisposable
         {
             Snapshot?.Dispose();
             Snapshot = null;
+        }
+
+        /// <summary>디스크에 둔 결과를 지운다(입력이 바뀌어 낡음, 새 결과가 옴, 버림).</summary>
+        public void DropDisk()
+        {
+            if (DiskToken is not { } token) return;
+            DiskToken = null;
+            RenderDiskCache.Shared.Remove(token);
         }
     }
 
@@ -176,6 +186,7 @@ internal sealed class RenderService : IDisposable
     public RenderView Get(RenderKey key, RenderPriority priority, Func<RenderPlan?> plan, bool live = false)
     {
         var entry = EntryOf(key);
+        Restore(entry);
         if (!entry.Fresh)
         {
             if (entry.Job is { } running) running.Raise(priority);
@@ -193,6 +204,7 @@ internal sealed class RenderService : IDisposable
     public PixelImage? GetImage(RenderKey key, Func<RenderPlan?> plan)
     {
         var entry = EntryOf(key);
+        Restore(entry);
         if (entry.Fresh && entry.Image is not null) return entry.Image;
         CancelJob(entry);
         using var scope = PlanScope?.Invoke(key);
@@ -252,6 +264,23 @@ internal sealed class RenderService : IDisposable
         return new RenderView(bitmap, pending, overlay, entry.Job?.Progress ?? (pending ? 0 : 1), entry.SourceWidth, entry.SourceHeight);
     }
 
+    /// <summary>디스크에 둔 결과를 다시 올린다. 지워졌거나 읽지 못하면 다시 계산하도록 결과를 낡은 것으로 친다.</summary>
+    private void Restore(Entry entry)
+    {
+        if (entry.DiskToken is not { } token) return;
+        entry.DiskToken = null;
+        if (entry.Fresh && RenderDiskCache.Shared.Take(token) is { } image)
+        {
+            entry.Image = image;
+            Trim();
+        }
+        else
+        {
+            RenderDiskCache.Shared.Remove(token);
+            entry.ResultVersion = -1;
+        }
+    }
+
     // ───────────── 계산 ─────────────
 
     private void Start(Entry entry, RenderPlan? plan, RenderPriority priority, bool live)
@@ -300,7 +329,7 @@ internal sealed class RenderService : IDisposable
     {
         lock (_queueLock)
         {
-            int want = Math.Min(_maxWorkers, _running.Count + _queue.Count);
+            int want = Math.Min(RenderTuning.Workers, _running.Count + _queue.Count);
             while (_workers < want)
             {
                 _workers++;
@@ -377,6 +406,7 @@ internal sealed class RenderService : IDisposable
 
     private void Store(Entry entry, Result result, int version, double ms)
     {
+        entry.DropDisk();
         entry.Image = result.Keep;
         Upload(entry, result.Upload);
         if (result.Spare is not null) GiveSpare(result.Spare);
@@ -493,7 +523,11 @@ internal sealed class RenderService : IDisposable
             Store(entry, result, job.Version, ms);
         else if ((result.Keep ?? result.Spare) is { } unused)
             GiveSpare(unused);
-        if (!Busy) _overlayTimer.Stop();
+        if (!Busy)
+        {
+            _overlayTimer.Stop();
+            RenderMemory.RequestRelease();
+        }
         Updated?.Invoke();
     }
 
@@ -539,6 +573,7 @@ internal sealed class RenderService : IDisposable
         {
             if (!match(entry.Key)) continue;
             entry.Version++;
+            entry.DropDisk();
             CancelJob(entry);
         }
     }
@@ -553,6 +588,7 @@ internal sealed class RenderService : IDisposable
         {
             CancelJob(entry);
             entry.Bitmap?.Dispose();
+            entry.DropDisk();
         }
         _entries.Clear();
         _spares.Clear();
@@ -565,11 +601,16 @@ internal sealed class RenderService : IDisposable
     {
         Reset();
         WorkOverlay.Idle -= Kick;
+        RenderTuning.Changed -= OnTuningChanged;
     }
+
+    // 작업 수를 늘렸으면 기다리던 계산에 스레드를 더 띄운다(줄였으면 도는 것이 끝나며 맞춰짐)
+    private void OnTuningChanged() => Kick();
 
     /// <summary>
     /// 예산을 넘으면 오래 안 쓴 결과부터 버린다: 먼저 다시 만들 수 있는 비트맵(그림이 있는 것), 그다음 결과 전체. 지금 화면이 쓰는 것(앞 그리기 차례부터 부른 것 —
-    /// <see cref="_activeFrom"/>)과 계산 중인 것만 남기고, 방금 썼어도 그 밖이면 버린다.
+    /// <see cref="_activeFrom"/>)과 계산 중인 것만 남기고, 방금 썼어도 그 밖이면 버린다. 디스크 캐시를 켰으면 버리는 최신 결과 그림을 디스크에 두고
+    /// 항목은 남긴다 — 다시 부르면 계산하지 않고 읽어 온다(<see cref="Restore"/>).
     /// </summary>
     private void Trim()
     {
@@ -590,10 +631,18 @@ internal sealed class RenderService : IDisposable
         foreach (var e in order)
         {
             if (total <= BudgetBytes) return;
-            if (e.Job is not null) continue;
+            if (e.Job is not null || e.Image is null && e.Bitmap is null && e.DiskToken is not null) continue;
             total -= e.Bytes;
             e.Bitmap?.Dispose();
+            e.Bitmap = null;
             e.DropSnapshot();
+            if (RenderTuning.DiskCache && e.Fresh && e.Image is { } image && RenderDiskCache.Shared.Put(image) is { } token)
+            {
+                e.Image = null;
+                e.DiskToken = token;
+                continue;
+            }
+            e.DropDisk();
             _entries.Remove(e.Key);
         }
     }

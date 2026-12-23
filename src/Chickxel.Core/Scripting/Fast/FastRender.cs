@@ -111,7 +111,14 @@ internal sealed class FastRender
     {
         cancel.ThrowIfCancellationRequested();
         var budget = new FastBudget(_limits, _sites, cancel, data.Length);
-        _render(data, Context(width, height, source, context), Settings(values), budget, colors);
+        try
+        {
+            _render(data, Context(width, height, source, context), Settings(values), budget, colors);
+        }
+        finally
+        {
+            budget.ReturnArrays();
+        }
         return budget.Statements;
     }
 

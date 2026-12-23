@@ -95,6 +95,26 @@ internal sealed class FastBudget
 
     /// <summary>숫자 배열 한 개의 길이 한도: <see cref="ScriptLimits.MaxArrayLength"/>와 이 그림 <c>img.data</c> 길이 중 큰 것.</summary>
     public long MaxArrayLength { get; }
+
+    private List<double[]>? _rented;
+
+    /// <summary>
+    /// 이 호출이 쓸 숫자 배열(<see cref="FastArrayPool"/>에서 빌림 — <paramref name="clear"/>면 0으로 채움). 호출이 끝나면 <see cref="ReturnArrays"/>가 돌려준다.
+    /// </summary>
+    public double[] Rent(int length, bool clear)
+    {
+        var array = FastArrayPool.Rent(length, clear);
+        if (length >= FastArrayPool.MinLength) (_rented ??= []).Add(array);
+        return array;
+    }
+
+    /// <summary>호출이 끝났다(성공·실패·Jint로 넘김 모두): 빌린 배열을 돌려준다. 그 배열은 render 지역 변수에만 있었으므로 더 읽지 않는다.</summary>
+    public void ReturnArrays()
+    {
+        if (_rented is not { } rented) return;
+        _rented = null;
+        FastArrayPool.Return(rented);
+    }
 }
 
 /// <summary>빠른 경로의 다른 그림(<c>img.blank</c>, <c>ctx.renderedFrameSource</c>의 image): RGBA 숫자 배열과 크기.</summary>
@@ -555,14 +575,15 @@ internal static class JsOps
     {
         if (!(length >= 0 && length <= budget.MaxArrayLength && length == Math.Floor(length))) throw new FastDeoptException();
         budget.Allocate((long)length * BytesPer(kind));
-        return new double[(int)length];
+        return budget.Rent((int)length, clear: true);
     }
 
     /// <summary><c>new Float64Array(배열)</c>·<c>img.data.slice()</c>: 칸마다 그 종류로 바꾼 사본.</summary>
     public static double[] CopyArray(FastBudget budget, double[] source, int kind)
     {
         budget.Allocate((long)source.Length * BytesPer(kind));
-        var copy = (double[])source.Clone();
+        var copy = budget.Rent(source.Length, clear: false);
+        Array.Copy(source, copy, source.Length);
         if (kind is ArrayInt32 or ArrayUint8)
             for (int i = 0; i < copy.Length; i++) copy[i] = Store(copy[i], kind);
         return copy;
@@ -588,7 +609,7 @@ internal static class JsOps
         if (w < 1 || h < 1 || w > Model.PixelImage.MaxSize || h > Model.PixelImage.MaxSize || (long)w * h * 4 > budget.MaxArrayLength)
             throw new FastDeoptException();
         budget.Allocate((long)w * h * 4 * 8);
-        return new FastImage(new double[w * h * 4], w, h);
+        return new FastImage(budget.Rent(w * h * 4, clear: true), w, h);
     }
 
     /// <summary>
@@ -630,7 +651,7 @@ internal static class JsOps
         var (picture, offsetX, offsetY) = frame.RenderedFrameSource?.Invoke(i, raw) ?? (raw, 0, 0);
         var px = picture.Pixels;
         budget.Allocate((long)px.Length * 4 * 8);
-        var data = new double[px.Length * 4];
+        var data = budget.Rent(px.Length * 4, clear: false);
         for (int p = 0, j = 0; p < px.Length; p++, j += 4)
         {
             var c = px[p];
@@ -651,7 +672,7 @@ internal static class JsOps
         if (host.Layer(key, withEffects) is not { } picture) return null;
         var px = picture.Pixels;
         budget.Allocate((long)px.Length * 4 * 8);
-        var data = new double[px.Length * 4];
+        var data = budget.Rent(px.Length * 4, clear: false);
         for (int p = 0, j = 0; p < px.Length; p++, j += 4)
         {
             var c = px[p];
@@ -675,7 +696,7 @@ internal static class JsOps
         if (host.Frame.FrameSource?.Invoke(ToInt32(index)) is not { } picture) return null;
         var px = picture.Pixels;
         budget.Allocate((long)px.Length * 4 * 8);
-        var data = new double[px.Length * 4];
+        var data = budget.Rent(px.Length * 4, clear: false);
         for (int p = 0, j = 0; p < px.Length; p++, j += 4)
         {
             var c = px[p];
@@ -695,7 +716,7 @@ internal static class JsOps
         long length = (long)pairs.Count * 4;
         if (length > budget.MaxArrayLength) throw new FastDeoptException();
         budget.Allocate(length * 8);
-        var data = new double[length];
+        var data = budget.Rent((int)length, clear: false);
         for (int k = 0, j = 0; k < pairs.Count; k++, j += 4)
         {
             var (ax, ay, bx, by) = pairs[k];

@@ -62,6 +62,24 @@ public sealed record ScriptLimits
     public long MemoryPerPixel { get; init; } = 6L << 10;
 
     /// <summary>
+    /// 취소할 수 있는 계산(작업 스레드의 화면 그리기·저장·내보내기 — <see cref="Patient"/>)에서 문장 한도에 곱하는 수. 빠른 경로는 Jint보다 수십 배 빨라서
+    /// 위 한도로는 1초 안에 끝날 계산(소용돌이 선 516²에서 약 5억 문장·0.8초)도 끊긴다(<c>측정/2026-12-24-소용돌이-선-스크립트-한도.md</c>).
+    /// 그런 자리는 기다리는 동안 이전 결과와 진행이 보이고 바꾸면 취소되므로 앱이 굳지 않는다. 무한 반복은 그래도 이 몫이나 시간 한도에서 멈춘다.
+    /// </summary>
+    public int PatientFactor { get; init; } = 10;
+
+    /// <summary>
+    /// 취소할 수 있는 계산의 한도: 문장 한도(바탕·픽셀당)를 <see cref="PatientFactor"/>배로. 시간·메모리는 그대로다.
+    /// 바탕 한도에만 부르고 그 뒤에 <see cref="ForPixels"/>를 부른다.
+    /// </summary>
+    public ScriptLimits Patient() => PatientFactor <= 1 ? this : this with
+    {
+        MaxStatements = MaxStatements * PatientFactor,
+        StatementsPerPixel = (int)Math.Min(int.MaxValue, (long)StatementsPerPixel * PatientFactor),
+        PatientFactor = 1,
+    };
+
+    /// <summary>
     /// <see cref="ForPixels"/>가 늘린 시간 한도의 상한(바탕 <see cref="Timeout"/>이 더 크면 바탕). 픽셀 몫만으로는 16384²에서 7시간이 넘어
     /// 호스트 함수(<c>ctx.frameSource</c> 등 문장으로 세지 않는 일)를 되풀이하는 스크립트가 그만큼 붙잡을 수 있다. 10분은 Jint가 받는 가장 큰 그림
     /// (<see cref="MaxArrayLength"/> = 2048², 약 7분)보다 커서 Jint 한도는 그대로이고, 빠른 경로는 16384²에서도 픽셀당 약 2.2µs를 받아
