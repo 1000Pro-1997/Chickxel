@@ -8114,3 +8114,19 @@ UiStrings.BrushMaker_CopyToMine,คัดลอกไปที่แปรงข
 UiStrings.BrushMaker_CopyToMineTip,คัดลอกแปรงที่ได้รับเป็นแปรงของฉันที่แก้ไขได้ (ต้นฉบับคงเดิม),Copies the received brush into your editable brushes (the original stays as is).
 UiStrings.ShapeMaker_CopyToMine,คัดลอกไปยังชุดของฉัน,Copy to my sets
 UiStrings.ShapeMaker_CopyToMineTip,เก็บต้นฉบับที่ได้รับไว้ และคัดลอกเป็นชุดของฉันที่แก้ไขได้,Keeps the received original and makes an editable copy among your sets.
+UiStrings.Prefs_Perf_Tab,ประสิทธิภาพ,Performance
+UiStrings.Prefs_Perf_MemoryTitle,หน่วยความจำ,Memory
+UiStrings.Prefs_Perf_Release,ใช้อาร์เรย์ขนาดใหญ่ซ้ำและคืนหน่วยความจำที่ไม่ได้ใช้,Reuse large arrays and give back unused memory
+UiStrings.Prefs_Perf_ReleaseInfo,เมื่อเปิดไว้ เอฟเฟกต์สคริปต์จะใช้อาร์เรย์ตัวเลขขนาดใหญ่ที่เคยสร้างใหม่ทุกเฟรมซ้ำในการคำนวณครั้งถัดไป และเมื่อการคำนวณหยุดไป 2 วินาทีแล้วแอปใช้หน่วยความจำเกิน 512 MB จะคืนหน่วยความจำที่ไม่ได้ใช้ให้ระบบ (ไม่บ่อยกว่าทุก 10 วินาที) ขณะคืนแอปอาจหยุดชั่วครู่ ภาพผลลัพธ์เหมือนเดิมไม่ว่าจะเปิดหรือปิด,"When on, script effects reuse the large number arrays they used to allocate for every frame, and when rendering has stopped for 2 seconds and the app holds more than 512 MB, unused memory is given back to the system (at most once every 10 seconds). The app may pause very briefly while it does this. The resulting images are the same either way."
+UiStrings.Prefs_Perf_WorkersTitle,การคำนวณพร้อมกัน,Parallel rendering
+UiStrings.Prefs_Perf_WorkersAuto,อัตโนมัติ,Automatic
+UiStrings.Prefs_Perf_WorkersCount,จำนวนงาน,Jobs
+UiStrings.Prefs_Perf_WorkersAutoNote,อัตโนมัติ: {count},Automatic: {count}
+UiStrings.Prefs_Perf_WorkersInfo,กำหนดว่าจะคำนวณเฟรมและภาพย่อในไทม์ไลน์พร้อมกันได้กี่รายการ อัตโนมัติจะใช้ค่าที่น้อยกว่าระหว่างครึ่งหนึ่งของจำนวนคอร์ CPU กับหนึ่งงานต่อหน่วยความจำ 2 GB ยิ่งมากยิ่งเร็ว แต่แต่ละงานใช้หน่วยความจำแยกกัน (หลายร้อย MB ต่องานเมื่อใช้เอฟเฟกต์หนักกับภาพใหญ่) ถ้าหน่วยความจำน้อยให้ลดลง ภาพผลลัพธ์เหมือนเดิม,"Sets how many frames and timeline thumbnails are computed at the same time. Automatic uses the smaller of half the CPU cores and one per 2 GB of memory. More jobs are faster, but each job uses its own memory (hundreds of MB per job for heavy effects on large images). Lower it if memory is short. The resulting images are the same."
+UiStrings.Prefs_Perf_DiskTitle,แคชบนดิสก์,Disk cache
+UiStrings.Prefs_Perf_DiskUse,เก็บเฟรมที่ถูกดันออกจากหน่วยความจำไว้บนดิสก์,Keep frames pushed out of memory on disk
+UiStrings.Prefs_Perf_DiskLimit,ขนาดสูงสุด,Maximum size
+UiStrings.Prefs_Perf_DiskUsage,ตอนนี้ใช้ {size},Using {size} now
+UiStrings.Prefs_Perf_DiskClear,ล้างแคชบนดิสก์,Clear disk cache
+UiStrings.Prefs_Perf_DiskClearTip,ลบเฟรมทั้งหมดที่เก็บไว้ในโฟลเดอร์ชั่วคราว จะคำนวณใหม่เมื่อต้องใช้,Deletes all frames kept in the temporary folder. They are computed again when needed.
+UiStrings.Prefs_Perf_DiskInfo,เมื่อเฟรมที่คำนวณแล้วถูกดันออกจากงบหน่วยความจำ (หนึ่งในสี่ของ RAM สูงสุด 2 GB) จะเก็บไว้ในโฟลเดอร์ชั่วคราวแทนการทิ้ง และเมื่อกลับมาดูอีกจะอ่านขึ้นมาแทนการคำนวณใหม่ การคำนวณเฟรมที่มีเอฟเฟกต์หนักใหม่ใช้เวลาหลายร้อย ms แต่การอ่านใช้ราว 1 ms หากเกินขนาดที่กำหนดจะลบรายการเก่าที่สุดก่อน และจะลบทั้งหมดเมื่อปิดแอป ภาพผลลัพธ์เหมือนเดิม,"When computed frames are pushed out of the memory budget (a quarter of RAM, up to 2 GB), they are kept in the temporary folder instead of being discarded and read back instead of recomputed when you see them again. Recomputing a frame with heavy effects takes hundreds of ms; reading it takes about 1 ms. Over the size limit the oldest are deleted first, and everything is deleted when the app closes. The resulting images are the same."

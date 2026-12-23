@@ -8130,3 +8130,19 @@ UiStrings.BrushMaker_CopyToMine,Копировать в мои кисти,Copy t
 UiStrings.BrushMaker_CopyToMineTip,Копирует полученную кисть в ваши редактируемые кисти (оригинал не меняется).,Copies the received brush into your editable brushes (the original stays as is).
 UiStrings.ShapeMaker_CopyToMine,Копировать в мои наборы,Copy to my sets
 UiStrings.ShapeMaker_CopyToMineTip,Оставляет полученный оригинал и создаёт редактируемую копию среди ваших наборов.,Keeps the received original and makes an editable copy among your sets.
+UiStrings.Prefs_Perf_Tab,Производительность,Performance
+UiStrings.Prefs_Perf_MemoryTitle,Память,Memory
+UiStrings.Prefs_Perf_Release,Повторно использовать большие массивы и возвращать неиспользуемую память,Reuse large arrays and give back unused memory
+UiStrings.Prefs_Perf_ReleaseInfo,"Если включено, скриптовые эффекты повторно используют большие числовые массивы, которые раньше создавали для каждого кадра, а когда вычисления стоят 2 секунды и приложение занимает больше 512 МБ, неиспользуемая память возвращается системе (не чаще раза в 10 секунд). В этот момент приложение может на мгновение замереть. Итоговые изображения одинаковы в обоих случаях.","When on, script effects reuse the large number arrays they used to allocate for every frame, and when rendering has stopped for 2 seconds and the app holds more than 512 MB, unused memory is given back to the system (at most once every 10 seconds). The app may pause very briefly while it does this. The resulting images are the same either way."
+UiStrings.Prefs_Perf_WorkersTitle,Параллельные вычисления,Parallel rendering
+UiStrings.Prefs_Perf_WorkersAuto,Автоматически,Automatic
+UiStrings.Prefs_Perf_WorkersCount,Задач,Jobs
+UiStrings.Prefs_Perf_WorkersAutoNote,Автоматически: {count},Automatic: {count}
+UiStrings.Prefs_Perf_WorkersInfo,"Задаёт, сколько кадров и миниатюр временной шкалы вычисляется одновременно. Автоматически берётся меньшее из половины ядер ЦП и одной задачи на каждые 2 ГБ памяти. Больше задач — быстрее, но каждая использует свою память (сотни МБ на задачу для тяжёлых эффектов на больших изображениях). Уменьшите, если памяти мало. Итоговые изображения не меняются.","Sets how many frames and timeline thumbnails are computed at the same time. Automatic uses the smaller of half the CPU cores and one per 2 GB of memory. More jobs are faster, but each job uses its own memory (hundreds of MB per job for heavy effects on large images). Lower it if memory is short. The resulting images are the same."
+UiStrings.Prefs_Perf_DiskTitle,Кэш на диске,Disk cache
+UiStrings.Prefs_Perf_DiskUse,"Хранить на диске кадры, вытесненные из памяти",Keep frames pushed out of memory on disk
+UiStrings.Prefs_Perf_DiskLimit,Максимальный размер,Maximum size
+UiStrings.Prefs_Perf_DiskUsage,Сейчас занято {size},Using {size} now
+UiStrings.Prefs_Perf_DiskClear,Очистить кэш на диске,Clear disk cache
+UiStrings.Prefs_Perf_DiskClearTip,Удаляет все кадры из временной папки. При необходимости они вычисляются заново.,Deletes all frames kept in the temporary folder. They are computed again when needed.
+UiStrings.Prefs_Perf_DiskInfo,"Когда вычисленные кадры вытесняются из бюджета памяти (четверть ОЗУ, до 2 ГБ), они не отбрасываются, а сохраняются во временной папке и при повторном просмотре читаются, а не вычисляются заново. Повторное вычисление кадра с тяжёлыми эффектами занимает сотни мс, чтение — около 1 мс. При превышении предела сначала удаляются самые старые, а при закрытии приложения — всё. Итоговые изображения не меняются.","When computed frames are pushed out of the memory budget (a quarter of RAM, up to 2 GB), they are kept in the temporary folder instead of being discarded and read back instead of recomputed when you see them again. Recomputing a frame with heavy effects takes hundreds of ms; reading it takes about 1 ms. Over the size limit the oldest are deleted first, and everything is deleted when the app closes. The resulting images are the same."

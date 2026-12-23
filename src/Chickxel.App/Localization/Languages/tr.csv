@@ -8130,3 +8130,19 @@ UiStrings.BrushMaker_CopyToMine,Fırçalarıma kopyala,Copy to my brushes
 UiStrings.BrushMaker_CopyToMineTip,Alınan fırçayı düzenlenebilir fırçalarına kopyalar (asıl olduğu gibi kalır).,Copies the received brush into your editable brushes (the original stays as is).
 UiStrings.ShapeMaker_CopyToMine,Setlerime kopyala,Copy to my sets
 UiStrings.ShapeMaker_CopyToMineTip,Alınan aslını korur ve setleriniz arasında düzenlenebilir bir kopya oluşturur.,Keeps the received original and makes an editable copy among your sets.
+UiStrings.Prefs_Perf_Tab,Performans,Performance
+UiStrings.Prefs_Perf_MemoryTitle,Bellek,Memory
+UiStrings.Prefs_Perf_Release,Büyük dizileri yeniden kullan ve kullanılmayan belleği geri ver,Reuse large arrays and give back unused memory
+UiStrings.Prefs_Perf_ReleaseInfo,Açıkken betik efektleri her karede yeniden ayırdıkları büyük sayı dizilerini sonraki hesapta yeniden kullanır; hesap 2 saniye durduğunda uygulama 512 MB'tan fazla bellek tutuyorsa kullanılmayan bellek sisteme geri verilir (en fazla 10 saniyede bir). Bu sırada uygulama çok kısa bir an duraklayabilir. Sonuç görüntüler her iki durumda da aynıdır.,"When on, script effects reuse the large number arrays they used to allocate for every frame, and when rendering has stopped for 2 seconds and the app holds more than 512 MB, unused memory is given back to the system (at most once every 10 seconds). The app may pause very briefly while it does this. The resulting images are the same either way."
+UiStrings.Prefs_Perf_WorkersTitle,Paralel hesaplama,Parallel rendering
+UiStrings.Prefs_Perf_WorkersAuto,Otomatik,Automatic
+UiStrings.Prefs_Perf_WorkersCount,İş sayısı,Jobs
+UiStrings.Prefs_Perf_WorkersAutoNote,Otomatik: {count},Automatic: {count}
+UiStrings.Prefs_Perf_WorkersInfo,"Aynı anda kaç kare ve zaman çizelgesi küçük resminin hesaplanacağını belirler. Otomatik, CPU çekirdeklerinin yarısı ile her 2 GB bellek için bir iş arasından küçük olanı kullanır. Daha fazla iş daha hızlıdır ama her iş kendi belleğini kullanır (büyük görüntülerde ağır efektlerle iş başına yüzlerce MB). Bellek azsa düşürün. Sonuç görüntüler aynıdır.","Sets how many frames and timeline thumbnails are computed at the same time. Automatic uses the smaller of half the CPU cores and one per 2 GB of memory. More jobs are faster, but each job uses its own memory (hundreds of MB per job for heavy effects on large images). Lower it if memory is short. The resulting images are the same."
+UiStrings.Prefs_Perf_DiskTitle,Disk önbelleği,Disk cache
+UiStrings.Prefs_Perf_DiskUse,Bellekten çıkarılan kareleri diskte tut,Keep frames pushed out of memory on disk
+UiStrings.Prefs_Perf_DiskLimit,En büyük boyut,Maximum size
+UiStrings.Prefs_Perf_DiskUsage,Şu an {size} kullanılıyor,Using {size} now
+UiStrings.Prefs_Perf_DiskClear,Disk önbelleğini temizle,Clear disk cache
+UiStrings.Prefs_Perf_DiskClearTip,Geçici klasörde tutulan tüm kareleri siler. Gerektiğinde yeniden hesaplanır.,Deletes all frames kept in the temporary folder. They are computed again when needed.
+UiStrings.Prefs_Perf_DiskInfo,"Hesaplanan kareler bellek bütçesinin (RAM'in dörtte biri, en fazla 2 GB) dışına itildiğinde atılmak yerine geçici klasörde tutulur ve yeniden görüntülendiğinde yeniden hesaplanmak yerine okunur. Ağır efektli bir kareyi yeniden hesaplamak yüzlerce ms sürer; okumak yaklaşık 1 ms. Sınır aşılırsa önce en eskiler silinir, uygulama kapanınca hepsi silinir. Sonuç görüntüler aynıdır.","When computed frames are pushed out of the memory budget (a quarter of RAM, up to 2 GB), they are kept in the temporary folder instead of being discarded and read back instead of recomputed when you see them again. Recomputing a frame with heavy effects takes hundreds of ms; reading it takes about 1 ms. Over the size limit the oldest are deleted first, and everything is deleted when the app closes. The resulting images are the same."
