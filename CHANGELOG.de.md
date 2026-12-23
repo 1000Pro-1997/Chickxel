@@ -2,6 +2,25 @@
 
 Dies ist eine Übersetzung von CHANGELOG.md (englisches Original) mit denselben Versionsüberschriften.
 
+## v1.14.173 (2026-12-24)
+
+### Pinsel-Engines, Aufbau, Mischmodi und Eingabekurven
+- Pinsel haben eine **Engine**: Stempel, Borsten (Haare, die austrocknen), Band (eine durchgehende flache Feder), Skizze (zusätzliche Linien zu nahen Punkten) und Partikel (Funken, die fliegen und fallen).
+- **Aufbau** dunkelt Überlappungen mit einer Flussmenge ab, und **Airbrush** sprüht weiter, während du stillhältst. Jeder Pinsel kann einen Mischmodus nutzen (Multiplizieren, Negativ multiplizieren, Ineinanderkopieren, Addieren, Abdunkeln, Aufhellen, Dahinter, Farbe), und **Farbe mischen** zieht die Farbe darunter mit.
+- Muster lassen sich skalieren, drehen und umkehren (gedrehte Linien ergeben Schraffur) oder aus einem Bild nehmen. Ein Pinsel kann mehrere Formen der Reihe nach oder zufällig stempeln, und der **Doppelpinsel** malt nur, wo ein zweiter Stempel überlappt, oder spart diese Stellen aus.
+- **Eingabe-Verknüpfungen** verbinden Druck, Tempo, Strecke, Ausblenden, Strichrichtung, Zufall, Stiftneigung oder Stiftdrehung über eine Kurve mit Größe, Deckkraft, Fluss, Winkel, Rundheit, Streuung, Farbton, Sättigung, Helligkeit oder Zweitfarbe. Klicke auf die kleine Kurve, um sie groß zu bearbeiten.
+- Pinselpakete mit diesen Einstellungen brauchen die App ab 1.14.173.
+
+### Pinsel-KI und Standardpinsel wie von der Website
+- Werkstatt › **Pinsel** hat ein **KI**-Feld: Beschreibe einen Pinsel, und die KI setzt seine Werte und verfeinert sie anhand von Probestrichen.
+- Die sieben Standardpinsel sind jetzt offizielle empfangene Pinsel (Globus-Symbol) wie die von der Website und lassen sich aktualisieren. Unveränderte Standardpinsel aus früheren Versionen werden durch sie ersetzt; **Standardpinsel wiederherstellen** in der Asset-Verwaltung holt gelöschte zurück.
+- 21 neue offizielle Pinsel auf der Website nutzen die neuen Engines: trockene Borsten, Tintenband, Skizzenstift, Funken, Aquarell, fallende Blätter, Wiese, Schraffur, Comic-Raster und mehr.
+
+### Rechtsklickmenüs in den Werkstatt-Listen
+- Die Listen für Pinsel, Pinselformen, Formstift-Sets und Verläufe in der Werkstatt sowie die Set-Liste neben der Leinwand beim Bearbeiten eines Sets haben ein Rechtsklickmenü.
+- Im Werkzeug verwenden, umbenennen, duplizieren, exportieren, veröffentlichen, in eigene Assets kopieren, **Auf die neueste Version aktualisieren** für Website-Assets, in der Asset-Verwaltung zeigen und löschen.
+- Beim Wechseln von Verläufen, Pinselformen oder Sets in der Werkstatt fragt die App nicht mehr nach dem Speichern von Änderungen, die du nicht gemacht hast.
+
 ## v1.14.172 (2026-12-22)
 
 ### Werkstatt: Pinsel, Formstift-Sets und Verläufe

@@ -2,6 +2,25 @@
 
 Tệp này là bản dịch của CHANGELOG.md (bản gốc tiếng Anh) và dùng cùng các tiêu đề phiên bản.
 
+## v1.14.173 (2026-12-24)
+
+### Bộ máy cọ, tích tụ, chế độ hòa trộn và đường cong đầu vào
+- Cọ có **Bộ máy**: Con dấu, Lông cọ (lông bị khô dần), Dải băng (ngòi dẹt liền mạch), Phác thảo (thêm nét tới các điểm gần) và Hạt (tia lửa bay rồi rơi).
+- **Tích tụ** làm chỗ chồng lên đậm hơn theo lưu lượng, còn **Airbrush** vẫn phun khi bạn giữ yên bút. Mỗi cọ có thể dùng một chế độ hòa trộn (Nhân, Màn hình, Phủ, Cộng, Tối hơn, Sáng hơn, Phía sau, Màu) và **Trộn sơn** kéo theo màu bên dưới.
+- Họa tiết có thể đổi tỷ lệ, xoay và đảo (đường kẻ xoay thành nét gạch) hoặc lấy từ ảnh. Cọ có thể đóng nhiều hình theo thứ tự hoặc ngẫu nhiên, và **Cọ kép** chỉ vẽ ở nơi con dấu thứ hai chồng lên, hoặc khoét bỏ nơi đó.
+- **Liên kết đầu vào** nối lực nhấn, tốc độ, quãng đường, mờ dần, hướng nét, ngẫu nhiên, độ nghiêng hoặc xoay bút với kích thước, độ mờ đục, lưu lượng, góc, độ tròn, độ rải, sắc độ, độ bão hòa, độ sáng hoặc màu phụ qua một đường cong. Bấm vào đường cong nhỏ để sửa ở cỡ lớn.
+- Gói cọ dùng các thiết lập này cần ứng dụng 1.14.173 trở lên.
+
+### AI cọ và cọ mặc định được xem như nhận từ trang web
+- Xưởng chế tạo › **Cọ** có ô **AI**: mô tả cọ bạn muốn, AI sẽ đặt giá trị và tinh chỉnh khi xem các nét mẫu.
+- Bảy cọ mặc định giờ là cọ chính thức đã nhận (biểu tượng quả địa cầu) giống cọ tải từ trang web, nên có thể cập nhật. Các cọ mặc định chưa sửa từ phiên bản cũ được thay bằng chúng; **Khôi phục cọ mặc định** trong trình quản lý tài nguyên đưa lại cọ đã xóa.
+- Trang web có 21 cọ chính thức mới dùng các bộ máy mới: lông khô, dải mực, bút chì phác thảo, tia lửa, loang màu nước, lá rơi, đồng cỏ, nét gạch, lưới truyện tranh và nhiều cọ khác.
+
+### Menu chuột phải trong danh sách Xưởng chế tạo
+- Danh sách cọ, hình đầu cọ, bộ bút hình và dải màu trong Xưởng chế tạo, cùng danh sách bộ bên cạnh khung vẽ khi sửa một bộ, có menu chuột phải.
+- Dùng trong công cụ, đổi tên, nhân bản, xuất, đăng, sao chép vào tài nguyên của bạn, **Cập nhật lên bản mới nhất** cho tài nguyên từ trang web, hiện trong trình quản lý tài nguyên và xóa.
+- Chuyển dải màu, hình đầu cọ hoặc bộ trong Xưởng chế tạo không còn hỏi lưu những thay đổi bạn không làm.
+
 ## v1.14.172 (2026-12-22)
 
 ### Xưởng chế tạo: cọ, bộ bút hình và dải màu

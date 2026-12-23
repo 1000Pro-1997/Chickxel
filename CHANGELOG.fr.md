@@ -2,6 +2,25 @@
 
 Ceci est une traduction de CHANGELOG.md (original en anglais) avec les mêmes titres de version.
 
+## v1.14.173 (2026-12-24)
+
+### Moteurs de pinceau, accumulation, modes de fusion et courbes d'entrée
+- Les pinceaux ont un **Moteur** : Tampon, Poils (qui s'assèchent), Ruban (un bec plat continu), Croquis (traits en plus vers les points proches) et Particules (étincelles qui volent et retombent).
+- **Accumulation** fonce les chevauchements selon le flux, et **Aérographe** continue de pulvériser quand vous restez immobile. Chaque pinceau peut utiliser un mode de fusion (Produit, Superposition claire, Incrustation, Addition, Obscurcir, Éclaircir, Derrière, Couleur) et **Mélange de peinture** entraîne la couleur en dessous.
+- Les motifs peuvent être mis à l'échelle, tournés et inversés (des lignes tournées font des hachures) ou venir d'une image. Un pinceau peut tamponner plusieurs formes dans l'ordre ou au hasard, et le **Pinceau double** ne peint que là où un second tampon chevauche, ou l'évide.
+- Les **Liaisons d'entrée** relient pression, vitesse, distance, fondu, direction du trait, aléatoire, inclinaison ou rotation du stylet à la taille, l'opacité, le flux, l'angle, la rondeur, la dispersion, la teinte, la saturation, la luminosité ou la couleur secondaire via une courbe. Cliquez sur la petite courbe pour l'éditer en grand.
+- Les paquets de pinceaux qui utilisent ces réglages demandent l'application 1.14.173 ou plus récente.
+
+### IA de pinceaux et pinceaux par défaut comme reçus du site
+- Atelier › **Pinceaux** a un panneau **IA** : décrivez un pinceau et l'IA règle ses valeurs puis les affine en regardant des traits d'essai.
+- Les sept pinceaux par défaut sont désormais des pinceaux officiels reçus (icône globe), comme ceux du site, et peuvent être mis à jour. Les pinceaux par défaut non modifiés des versions précédentes sont remplacés par eux ; **Restaurer les pinceaux par défaut** dans le gestionnaire de ressources ramène ceux supprimés.
+- 21 nouveaux pinceaux officiels sur le site utilisent les nouveaux moteurs : poils secs, ruban d'encre, crayon de croquis, étincelles, lavis, feuilles qui tombent, prairie, hachures, trame BD et plus.
+
+### Menus clic droit dans les listes de l'Atelier
+- Les listes de pinceaux, formes de pinceau, jeux de stylo à formes et dégradés de l'Atelier, ainsi que la liste des jeux à côté du canevas pendant l'édition d'un jeu, ont un menu clic droit.
+- Utiliser dans l'outil, renommer, dupliquer, exporter, publier, copier dans vos ressources, **Mettre à jour vers la dernière version** pour les ressources du site, afficher dans le gestionnaire de ressources et supprimer.
+- Changer de dégradé, de forme de pinceau ou de jeu dans l'Atelier ne demande plus d'enregistrer des modifications que vous n'avez pas faites.
+
 ## v1.14.172 (2026-12-22)
 
 ### Atelier : pinceaux, jeux de stylo à formes et dégradés
