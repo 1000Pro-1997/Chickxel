@@ -24,6 +24,8 @@ internal static class WindowsShellRegistration
     /// <summary>IThumbnailProvider: 확장자의 <c>ShellEx</c> 아래 이 이름의 키가 썸네일 처리기를 가리킨다.</summary>
     private const string ThumbnailHandlerKey = "{E357FCCD-A995-4576-B01F-234630154E96}";
     private const string ThumbnailResource = "Chickxel.ThumbnailProvider.dll";
+    /// <summary>OS가 "이 앱으로 열기"에 보이는 앱 이름(브라우저의 주소 열기 확인 창 등).</summary>
+    private const string AppName = "Chickxel";
 
     /// <summary>등록을 지금 실행 파일에 맞춘다(이미 맞으면 쓰지 않음). 실패해도 앱은 그대로 쓴다.</summary>
     public static void Update()
@@ -54,6 +56,7 @@ internal static class WindowsShellRegistration
                 }
             }
             changed |= WriteThumbnailProvider(classes);
+            changed |= WriteAppName(classes, exe);
             if (changed) SHChangeNotify(ShcneAssocChanged, 0, IntPtr.Zero, IntPtr.Zero);
         }
         catch (Exception ex) when (ex is UnauthorizedAccessException or IOException or System.Security.SecurityException)
@@ -66,9 +69,12 @@ internal static class WindowsShellRegistration
     private static bool Write(RegistryKey classes, string name, string description, string exe, string command, bool urlProtocol)
     {
         using var key = classes.CreateSubKey(name);
-        using var open = key.CreateSubKey(@"shell\open\command");
-        if (open.GetValue(null) as string == command && key.GetValue(null) as string == description) return false;
+        using var verb = key.CreateSubKey(@"shell\open");
+        using var open = verb.CreateSubKey("command");
+        if (open.GetValue(null) as string == command && key.GetValue(null) as string == description
+            && verb.GetValue("FriendlyAppName") as string == AppName) return false;
         key.SetValue(null, description);
+        verb.SetValue("FriendlyAppName", AppName);
         if (urlProtocol) key.SetValue("URL Protocol", "");
         using (var icon = key.CreateSubKey("DefaultIcon")) icon.SetValue(null, $"\"{exe}\",0");
         open.SetValue(null, command);
@@ -107,6 +113,20 @@ internal static class WindowsShellRegistration
         changed |= SetValue(classes, $@".chickxel\ShellEx\{ThumbnailHandlerKey}", null, ThumbnailClsid);
         changed |= SetValue(classes, ProjectProgId, "TypeOverlay", "");
         changed |= SetValue(classes, ProjectProgId, "Treatment", 0);
+        return changed;
+    }
+
+    /// <summary>
+    /// 앱 이름을 실행 파일에도 적는다: <c>Applications\&lt;exe 이름&gt;</c>의 <c>FriendlyAppName</c>과, Windows가 실행 파일마다 기억해 두는 이름
+    /// (<c>Shell\MuiCache</c>). 예전 이름(Gpixel) 때 설치한 폴더의 <c>Gpixel.exe</c>를 업데이트해 쓰는 경우 Windows가 옛 이름을 계속 보여 주므로
+    /// (브라우저의 "Gpixel을(를) 여시겠습니까?") 지금 이름으로 덮는다. 바뀐 값이 있으면 true.
+    /// </summary>
+    private static bool WriteAppName(RegistryKey classes, string exe)
+    {
+        bool changed = SetValue(classes, $@"Applications\{Path.GetFileName(exe)}", "FriendlyAppName", AppName);
+        const string cache = @"Local Settings\Software\Microsoft\Windows\Shell\MuiCache";
+        changed |= SetValue(classes, cache, exe + ".FriendlyAppName", AppName);
+        changed |= SetValue(classes, cache, exe + ".ApplicationCompany", AppName);
         return changed;
     }
 
