@@ -31,7 +31,9 @@ public static partial class ProjectIO
     /// </summary>
     /// <param name="stage">진행(단위: 셀 픽셀, 모두 <see cref="CelUnits"/>).</param>
     /// <param name="cipher">이 컴퓨터의 경로를 암호화할 암호. null이면 그대로.</param>
-    internal static void WriteFile(SpriteProject project, string full, WorkStage? stage, LocalPathCipher? cipher)
+    /// <param name="thumbnail">이미 만든 첫 프레임 합성(화면이 계산해 둔 것 — 효과가 무거우면 다시 계산하지 않게). null이면 여기서 합성한다.</param>
+    /// <exception cref="OperationCanceledException"><paramref name="stage"/>의 일을 취소했다(파일은 그대로).</exception>
+    internal static void WriteFile(SpriteProject project, string full, WorkStage? stage, LocalPathCipher? cipher, PixelImage? thumbnail = null)
     {
         var dir = Path.GetDirectoryName(full);
         if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
@@ -39,7 +41,7 @@ public static partial class ProjectIO
         try
         {
             using (var fs = new FileStream(temp, FileMode.Create, FileAccess.Write, FileShare.None))
-                Save(project, fs, full, stage, cipher);
+                Save(project, fs, full, stage, cipher, thumbnail: thumbnail);
             FileReplace.Commit(temp, full);
             FileNames.FixStored([full]); // 옛 NFD 이름으로 남은 .meta 등
         }
@@ -124,15 +126,18 @@ public static partial class ProjectIO
     /// <param name="cipher">이 컴퓨터의 경로를 암호화할 암호. null이면 그대로.</param>
     /// <param name="adjust">쓰기 전에 <c>project.json</c> 내용을 고친다(남에게 줄 파일). null이면 그대로.</param>
     /// <param name="celList">이미 모은 <see cref="CelsToWrite"/>. null이면 여기서 모은다.</param>
+    /// <param name="thumbnail">이미 만든 첫 프레임 합성. null이면 여기서 합성한다.</param>
     private static void Save(SpriteProject project, Stream stream, string? projectPath, WorkStage? stage, LocalPathCipher? cipher,
-        Action<ProjectDto>? adjust = null, List<(string Name, PixelImage Cel)>? celList = null)
+        Action<ProjectDto>? adjust = null, List<(string Name, PixelImage Cel)>? celList = null, PixelImage? thumbnail = null)
     {
         using var zip = new ZipArchive(stream, ZipArchiveMode.Create, leaveOpen: true);
         WriteProjectJson(zip, DtoToWrite(project, projectPath, cipher, adjust));
         WriteTiles(zip, project);
         WriteModels(zip, project);
         ProjectCelWriter.Write(zip, celList ?? CelsToWrite(project), stage);
-        WriteThumbnail(zip, project);
+        var cancel = stage?.Cancellation ?? CancellationToken.None;
+        cancel.ThrowIfCancellationRequested();
+        WriteThumbnail(zip, project, thumbnail, cancel);
     }
 
     /// <summary>
@@ -147,17 +152,21 @@ public static partial class ProjectIO
     }
 
     /// <summary>탐색기 미리보기(Windows 썸네일 처리기)가 셀을 합성하지 않고 바로 읽는 첫 프레임 그림. 압축 없이 넣어 ZIP에서 그대로 꺼낼 수 있게 한다.</summary>
-    private static void WriteThumbnail(ZipArchive zip, SpriteProject project)
+    private static void WriteThumbnail(ZipArchive zip, SpriteProject project, PixelImage? ready, CancellationToken cancel)
     {
+        var image = Thumbnail(project, ready, cancel);
         var thumbnail = zip.CreateEntry(ThumbnailEntryName, CompressionLevel.NoCompression);
         using var ts = thumbnail.Open();
-        PngIO.Save(Thumbnail(project), ts);
+        PngIO.Save(image, ts);
     }
 
-    /// <summary><see cref="ThumbnailEntryName"/>에 넣을 그림: 첫 프레임 합성(긴 변이 <see cref="ThumbnailMaxSize"/>보다 크면 최근접으로 줄임).</summary>
-    internal static PixelImage Thumbnail(SpriteProject project)
+    /// <summary>
+    /// <see cref="ThumbnailEntryName"/>에 넣을 그림: 첫 프레임 합성(긴 변이 <see cref="ThumbnailMaxSize"/>보다 크면 최근접으로 줄임).
+    /// <paramref name="ready"/>가 있으면 합성하지 않고 그것을 쓴다(캔버스 크기 첫 프레임 합성이어야 함).
+    /// </summary>
+    internal static PixelImage Thumbnail(SpriteProject project, PixelImage? ready = null, CancellationToken cancel = default)
     {
-        var image = project.Flatten(0);
+        var image = ready ?? project.PlanFrame(0).Render(new RenderPlanOptions { Cancellation = cancel });
         int longest = Math.Max(image.Width, image.Height);
         if (longest <= ThumbnailMaxSize) return image;
         return ImageTransform.ScaleNearest(image,
@@ -240,7 +249,7 @@ public static partial class ProjectIO
     /// true면 지금 상태의 사본(<see cref="SnapshotForSave"/>, 셀 픽셀 복사)을 만들어 그것을 쓴다 — <see cref="ProjectSaveJob.Run"/>이 도는 동안
     /// 원래 프로젝트를 계속 고쳐도 된다(자동 저장). 사본만큼 메모리를 잠시 더 쓴다(<see cref="CelBytes"/>).
     /// </param>
-    public static ProjectSaveJob BeginSave(SpriteProject project, LocalPathCipher? cipher, string? path = null, bool snapshot = false)
+    public static ProjectSaveJob BeginSave(SpriteProject project, LocalPathCipher? cipher, string? path = null, bool snapshot = false, PixelImage? thumbnail = null)
     {
         path ??= project.Path ?? throw new InvalidOperationException(Chickxel.Core.Localization.DomainStrings.Document_NoSavePath);
         var full = FileNames.Nfc(Path.GetFullPath(path));
@@ -262,7 +271,7 @@ public static partial class ProjectIO
             }
         }
         var source = snapshot ? SnapshotForSave(project, full, cipher) : project;
-        return new ProjectSaveJob(project, source, full, previous, plan, planError, cipher);
+        return new ProjectSaveJob(project, source, full, previous, plan, planError, cipher, thumbnail);
     }
 
     /// <summary>저장할 셀 픽셀의 바이트 수(<see cref="BeginSave"/>의 사본이 더 쓰는 메모리).</summary>

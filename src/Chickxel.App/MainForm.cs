@@ -3019,14 +3019,15 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         ProjectSaveJob job;
         try
         {
-            job = ProjectIO.BeginSave(p, App.PathCipher, path);
+            // 지금 문서면 화면이 계산해 둔 첫 프레임 합성을 썸네일로(무거운 효과를 다시 계산하지 않게)
+            job = ProjectIO.BeginSave(p, App.PathCipher, path, thumbnail: ReferenceEquals(p, _ctx.Project) ? _ctx.ReadyFrameImage(0) : null);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException
                                        or InvalidOperationException or System.Security.SecurityException)
         {
             return SaveFailed(p, path, stampBefore, ex, interactive, out message);
         }
-        WorkOverlay.Run(this, UiStrings.Busy_Saving, progress => job.Run(progress));
+        WorkOverlay.Run(this, UiStrings.Busy_Saving, progress => job.Run(progress), cancellable: true);
         return CompleteSave(p, path, job, stampBefore, interactive, out message);
     }
 
@@ -3042,6 +3043,12 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         try
         {
             result = job.Finish();
+        }
+        catch (OperationCanceledException)
+        {
+            // 덮개에서 취소: 파일은 그대로, 문서는 수정됨 그대로
+            message = "";
+            return false;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException
                                        or InvalidOperationException or System.Security.SecurityException)
@@ -3168,9 +3175,13 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         try
         {
             var plan = ProjectExport.BeginExport(p, entry);
-            var e = WorkOverlay.Run(this, UiStrings.Busy_Exporting, progress => ProjectExport.Write(p, plan, progress));
+            var e = WorkOverlay.Run(this, UiStrings.Busy_Exporting, progress => ProjectExport.Write(p, plan, progress), cancellable: true);
             ShowMessage(MainStrings.Message_304 + ExportSummary(e).TrimStart(' ', '→') + TrashStale(e));
             foreach (var r in e.All) _browser.RefreshFile(r.ImagePath);
+        }
+        catch (OperationCanceledException)
+        {
+            // 덮개에서 취소
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException
                                        or InvalidOperationException or System.Security.SecurityException)

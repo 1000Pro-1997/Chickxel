@@ -36,7 +36,8 @@ internal static class WorkOverlay
     /// </summary>
     /// <param name="owner">덮을 창(또는 그 안의 컨트롤). null이면 활성 창.</param>
     /// <param name="title">덮개 제목(예: "저장하는 중").</param>
-    public static T Run<T>(Visual? owner, string title, Func<WorkProgress, T> work)
+    /// <param name="cancellable">덮개에 취소 단추(와 Esc)를 둔다 — 누르면 <see cref="WorkProgress.Cancel"/>, 일은 <see cref="WorkProgress.Cancellation"/>을 보고 멈춘다.</param>
+    public static T Run<T>(Visual? owner, string title, Func<WorkProgress, T> work, bool cancellable = false)
     {
         Dispatcher.UIThread.VerifyAccess();
         if (_depth > 0) return work(new WorkProgress());
@@ -47,7 +48,7 @@ internal static class WorkOverlay
             var progress = new WorkProgress();
             var task = Task.Run(() => work(progress));
             if (Task.WaitAny([task], OverlayDelay) < 0 && Ui.Owner(owner) is { } host)
-                using (BusyView.Show(host, title, progress))
+                using (BusyView.Show(host, title, progress, cancellable))
                     Ui.Wait(task.ContinueWith(_ => 0, TaskScheduler.Default));
             return task.GetAwaiter().GetResult();
         }
@@ -64,11 +65,11 @@ internal static class WorkOverlay
     }
 
     /// <inheritdoc cref="Run{T}"/>
-    public static void Run(Visual? owner, string title, Action<WorkProgress> work) => Run(owner, title, p =>
+    public static void Run(Visual? owner, string title, Action<WorkProgress> work, bool cancellable = false) => Run(owner, title, p =>
     {
         work(p);
         return 0;
-    });
+    }, cancellable);
 
     /// <summary>도는 일이 끝나면 <paramref name="window"/>를 닫는다(닫기를 지금은 취소한 창). 도는 일이 없으면 아무것도 안 한다.</summary>
     public static void CloseWhenIdle(Window window)
@@ -88,8 +89,12 @@ internal static class WorkOverlay
         private readonly List<Window> _disabled = [];
         private readonly IInputElement? _focus;
 
-        private BusyView(Window host, string title, WorkProgress progress)
+        private readonly WorkProgress _progress;
+        private readonly Button? _cancel;
+
+        private BusyView(Window host, string title, WorkProgress progress, bool cancellable)
         {
+            _progress = progress;
             _host = host;
             var spinner = new Spinner { Width = 36, Height = 36, HorizontalAlignment = HorizontalAlignment.Center };
             var percent = new TextBlock { Text = "0%", HorizontalAlignment = HorizontalAlignment.Center, Foreground = AppTheme.TextBrush, FontSize = 13 };
@@ -116,6 +121,12 @@ internal static class WorkOverlay
                     },
                 },
             };
+            if (cancellable)
+            {
+                _cancel = new Button { Content = UiStrings.S_Ui_DialogBase_A9649D1FA1, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 4, 0, 0) };
+                _cancel.Click += (_, _) => RequestCancel();
+                ((StackPanel)box.Child).Children.Add(_cancel);
+            }
             _root = new Border { Background = Shade, Child = box, Focusable = true };
             _timer = new DispatcherTimer(RenderOverlay.FrameInterval, DispatcherPriority.Render, (_, _) =>
             {
@@ -147,7 +158,7 @@ internal static class WorkOverlay
             _timer.Start();
         }
 
-        public static BusyView Show(Window host, string title, WorkProgress progress) => new(host, title, progress);
+        public static BusyView Show(Window host, string title, WorkProgress progress, bool cancellable) => new(host, title, progress, cancellable);
 
         private void Fit()
         {
@@ -160,7 +171,18 @@ internal static class WorkOverlay
             if (e.Property == Visual.BoundsProperty) Fit();
         }
 
-        private static void Swallow(object? sender, RoutedEventArgs e) => e.Handled = true;
+        private void Swallow(object? sender, RoutedEventArgs e)
+        {
+            if (_cancel is not null && e is KeyEventArgs { Key: Key.Escape } key && key.RoutedEvent == InputElement.KeyDownEvent) RequestCancel();
+            e.Handled = true;
+        }
+
+        /// <summary>취소를 알리고 단추를 끈다(일이 멈출 때까지 덮개는 그대로).</summary>
+        private void RequestCancel()
+        {
+            _progress.Cancel();
+            if (_cancel is not null) _cancel.IsEnabled = false;
+        }
 
         private void OnClosing(object? sender, WindowClosingEventArgs e)
         {

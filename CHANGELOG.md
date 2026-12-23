@@ -7,6 +7,8 @@ When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This 
 ### Heavy effects no longer freeze the app
 - Adding a slow effect (such as a script effect) or changing its values no longer makes the app stop responding; the file list thumbnail of an unsaved document is now made on a worker thread.
 - While a frame is being computed, that frame's part of the effect bar in the timeline is dark and fills up from the left as it progresses.
+- The saving and exporting overlay has a **Cancel** button (or Esc). A cancelled save leaves the previous file as it was and keeps the document marked as modified.
+- Saving reuses the first frame the editor has already computed as the file thumbnail, so heavy effects are not computed a second time while saving.
 
 ### Other fixes and improvements
 - On Windows installs from the old Gpixel days, the browser asked to open "Gpixel" for Chickxel links; it now says Chickxel.

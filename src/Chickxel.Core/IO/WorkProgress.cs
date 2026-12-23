@@ -7,6 +7,13 @@ namespace Chickxel.Core.IO;
 public sealed class WorkProgress
 {
     private long _total, _done;
+    private readonly CancellationTokenSource _cancel = new();
+
+    /// <summary>사용자가 취소했는지(<see cref="Cancel"/>). 일하는 쪽은 틈틈이 확인하고 <see cref="OperationCanceledException"/>으로 멈춘다.</summary>
+    public CancellationToken Cancellation => _cancel.Token;
+
+    /// <summary>일을 취소해 달라고 알린다(아무 스레드에서나).</summary>
+    public void Cancel() => _cancel.Cancel();
 
     /// <summary>지금까지 한 몫(0~1). 아무 단계도 없으면 0.</summary>
     public double Fraction
@@ -49,6 +56,9 @@ public sealed class WorkStage : IDisposable
         _parent = parent;
         _units = Math.Max(1, units);
     }
+
+    /// <summary>전체 일의 취소(<see cref="WorkProgress.Cancellation"/>).</summary>
+    public CancellationToken Cancellation => _root.Cancellation;
 
     /// <summary>이 단계 몫 안의 하위 단계(<paramref name="units"/>만큼을 하위 단계가 채운다).</summary>
     public WorkStage Sub(long units) => new(_root, this, units);
