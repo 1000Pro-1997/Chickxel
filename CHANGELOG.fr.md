@@ -2,6 +2,24 @@
 
 Ceci est une traduction de CHANGELOG.md (original en anglais) avec les mêmes titres de version.
 
+## v1.14.174 (2026-12-24)
+
+### Les effets lourds ne figent plus l'app
+- Ajouter un effet lent (comme un effet de script) ou modifier ses valeurs ne fait plus ne plus répondre l'app ; la miniature d'un document non enregistré dans la liste des fichiers est créée sur un thread de travail.
+- Pendant le calcul d'une image, sa partie de la barre d'effets de la timeline est sombre et se remplit depuis la gauche au fil de la progression.
+- L'écran d'enregistrement et d'exportation a un bouton **Annuler** (ou Échap). Un enregistrement annulé laisse le fichier précédent tel quel et le document reste marqué comme modifié.
+- L'enregistrement réutilise comme miniature la première image déjà calculée par l'éditeur, pour ne pas recalculer les effets lourds une seconde fois.
+- Un effet de script lourd mais qui se termine (comme Lignes en tourbillon sur un grand canevas rempli) n'est plus arrêté en cours de route pour avoir exécuté trop d'instructions : les calculs du canevas, de l'enregistrement et de l'exportation, qui affichent leur progression et peuvent être annulés, autorisent 10 fois plus d'instructions.
+
+### Réglages de performances : mémoire, calcul en parallèle et cache disque
+- Les Préférences ont un nouvel onglet **Performances**. Aucune option ne change les images obtenues.
+- **Réutiliser les grands tableaux et rendre la mémoire inutilisée** : les effets de script réutilisent leurs grands tableaux de nombres au lieu d'en créer à chaque image, et après 2 secondes sans calcul l'app rend au système la mémoire qu'elle n'utilise pas.
+- **Calcul en parallèle** définit combien d'images et de miniatures sont calculées à la fois. Automatique tient maintenant compte de la mémoire (une tâche par 2 Go), si bien que les ordinateurs avec peu de mémoire calculent moins à la fois au lieu d'en manquer.
+- Le **cache disque** garde dans le dossier temporaire les images qui ne tiennent plus dans le budget mémoire et les relit au lieu de les recalculer. Il a une taille maximale et un bouton pour le vider, et il est supprimé à la fermeture de l'app.
+
+### Autres corrections et améliorations
+- Sur les installations Windows datant de Gpixel, le navigateur demandait d'ouvrir « Gpixel » pour les liens Chickxel ; il indique maintenant Chickxel.
+
 ## v1.14.173 (2026-12-24)
 
 ### Moteurs de pinceau, accumulation, modes de fusion et courbes d'entrée

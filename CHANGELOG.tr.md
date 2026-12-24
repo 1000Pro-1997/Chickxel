@@ -2,6 +2,24 @@
 
 Bu dosya, CHANGELOG.md dosyasının (İngilizce asıl metin) aynı sürüm başlıklarını kullanan çevirisidir.
 
+## v1.14.174 (2026-12-24)
+
+### Ağır efektler artık uygulamayı dondurmuyor
+- Yavaş bir efekt (ör. betik efekti) eklemek ya da değerlerini değiştirmek artık uygulamayı yanıt vermez hâle getirmiyor; kaydedilmemiş belgenin dosya listesindeki küçük resmi bir iş parçacığında oluşturuluyor.
+- Bir kare hesaplanırken zaman çizelgesindeki efekt çubuğunda o karenin bölümü kararır ve ilerledikçe soldan dolar.
+- Kaydetme ve dışa aktarma ekranında **İptal** düğmesi (veya Esc) var. İptal edilen kaydetme önceki dosyayı olduğu gibi bırakır ve belge değiştirilmiş olarak kalır.
+- Kaydederken düzenleyicinin zaten hesapladığı ilk kare dosya küçük resmi olarak kullanılır, böylece ağır efektler ikinci kez hesaplanmaz.
+- Ağır ama biten bir betik efekti (ör. büyük, tamamen dolu bir tuvalde Girdap çizgileri) artık çok fazla deyim çalıştırdığı için yarıda durdurulmuyor: ilerleme gösteren ve iptal edilebilen tuval, kaydetme ve dışa aktarma hesaplamaları 10 kat daha fazla deyime izin verir.
+
+### Performans ayarları: bellek, paralel hesaplama ve disk önbelleği
+- Tercihler'de yeni bir **Performans** sekmesi var. Hiçbir seçenek ortaya çıkan görüntüleri değiştirmez.
+- **Büyük dizileri yeniden kullan ve kullanılmayan belleği geri ver**: betik efektleri her karede yeni büyük sayı dizileri ayırmak yerine eskilerini yeniden kullanır ve hesaplama 2 saniye durduğunda uygulama kullanılmayan belleği sisteme geri verir.
+- **Paralel hesaplama** aynı anda kaç kare ve küçük resim hesaplanacağını belirler. Otomatik artık belleğe de bakar (her 2 GB için bir iş), böylece belleği az olan bilgisayarlar belleği tükenmek yerine aynı anda daha az hesaplar.
+- **Disk önbelleği**, bellek bütçesine artık sığmayan kareleri geçici klasörde tutar ve yeniden hesaplamak yerine geri okur. En büyük boyutu ve temizleme düğmesi vardır, uygulama kapanınca silinir.
+
+### Diğer düzeltmeler ve iyileştirmeler
+- Gpixel döneminden kalma Windows kurulumlarında tarayıcı, Chickxel bağlantıları için "Gpixel" açılsın mı diye soruyordu; artık Chickxel yazıyor.
+
 ## v1.14.173 (2026-12-24)
 
 ### Fırça motorları, birikme, karışım modları ve giriş eğrileri
