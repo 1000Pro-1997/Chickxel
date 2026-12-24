@@ -2,6 +2,24 @@
 
 Dies ist eine Übersetzung von CHANGELOG.md (englisches Original) mit denselben Versionsüberschriften.
 
+## v1.14.174 (2026-12-24)
+
+### Aufwendige Effekte frieren die App nicht mehr ein
+- Einen langsamen Effekt (etwa einen Skripteffekt) hinzuzufügen oder seine Werte zu ändern, lässt die App nicht mehr hängen; das Vorschaubild eines ungespeicherten Dokuments in der Dateiliste wird in einem Arbeitsthread erstellt.
+- Während ein Bild berechnet wird, ist sein Abschnitt in der Effektleiste der Zeitleiste dunkel und füllt sich mit dem Fortschritt von links.
+- Die Anzeige beim Speichern und Exportieren hat eine Schaltfläche **Abbrechen** (oder Esc). Ein abgebrochenes Speichern lässt die vorherige Datei unverändert, und das Dokument bleibt als geändert markiert.
+- Beim Speichern wird das erste Bild, das der Editor schon berechnet hat, als Vorschaubild verwendet, damit aufwendige Effekte nicht ein zweites Mal berechnet werden.
+- Ein aufwendiger, aber endender Skripteffekt (etwa Wirbellinien auf einer großen, gefüllten Leinwand) wird nicht mehr wegen zu vieler ausgeführter Anweisungen mittendrin gestoppt: Berechnungen für Leinwand, Speichern und Export, die Fortschritt zeigen und abgebrochen werden können, erlauben 10-mal so viele Anweisungen.
+
+### Leistungseinstellungen: Speicher, parallele Berechnung und Festplatten-Cache
+- Die Einstellungen haben einen neuen Tab **Leistung**. Keine Option verändert die erzeugten Bilder.
+- **Große Arrays wiederverwenden und ungenutzten Speicher freigeben**: Skripteffekte verwenden ihre großen Zahlen-Arrays wieder, statt für jedes Bild neue anzulegen, und nach 2 Sekunden ohne Berechnung gibt die App ungenutzten Speicher an das System zurück.
+- **Parallele Berechnung** legt fest, wie viele Bilder und Vorschaubilder gleichzeitig berechnet werden. Automatisch berücksichtigt jetzt auch den Speicher (ein Auftrag pro 2 GB), sodass Computer mit wenig Speicher weniger gleichzeitig berechnen, statt dass der Speicher ausgeht.
+- Der **Festplatten-Cache** legt Bilder, die nicht mehr ins Speicherbudget passen, im temporären Ordner ab und liest sie zurück, statt sie neu zu berechnen. Er hat eine Größenbegrenzung und eine Schaltfläche zum Leeren und wird beim Schließen der App gelöscht.
+
+### Weitere Korrekturen und Verbesserungen
+- Bei Windows-Installationen aus der Gpixel-Zeit fragte der Browser bei Chickxel-Links, ob „Gpixel“ geöffnet werden soll; jetzt steht dort Chickxel.
+
 ## v1.14.173 (2026-12-24)
 
 ### Pinsel-Engines, Aufbau, Mischmodi und Eingabekurven

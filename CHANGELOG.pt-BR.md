@@ -2,6 +2,24 @@
 
 Esta é uma tradução do CHANGELOG.md (original em inglês) com os mesmos títulos de versão.
 
+## v1.14.174 (2026-12-24)
+
+### Efeitos pesados não travam mais o app
+- Adicionar um efeito lento (como um efeito de script) ou mudar seus valores não deixa mais o app sem responder; a miniatura da lista de arquivos de um documento não salvo é criada em uma thread de trabalho.
+- Enquanto um quadro é calculado, a parte dele na barra de efeitos da linha do tempo fica escura e vai se enchendo a partir da esquerda conforme avança.
+- A tela de salvamento e exportação tem um botão **Cancelar** (ou Esc). Cancelar um salvamento deixa o arquivo anterior como estava e mantém o documento marcado como modificado.
+- Ao salvar, o primeiro quadro que o editor já calculou é usado como miniatura do arquivo, então efeitos pesados não são calculados de novo.
+- Um efeito de script pesado mas que termina (como Linhas em redemoinho em uma tela grande e preenchida) não para mais no meio por executar instruções demais: os cálculos da tela, do salvamento e da exportação, que mostram o progresso e podem ser cancelados, permitem 10 vezes mais instruções.
+
+### Configurações de desempenho: memória, cálculo em paralelo e cache em disco
+- Preferências tem uma nova aba **Desempenho**. Nenhuma opção muda as imagens resultantes.
+- **Reutilizar arrays grandes e devolver a memória sem uso**: efeitos de script reutilizam seus grandes arrays de números em vez de criar outros a cada quadro, e depois de 2 segundos sem calcular o app devolve ao sistema a memória que não usa.
+- **Cálculo em paralelo** define quantos quadros e miniaturas são calculados ao mesmo tempo. Automático agora também considera a memória (uma tarefa a cada 2 GB), então computadores com pouca memória calculam menos de cada vez em vez de ficar sem memória.
+- **Cache em disco** guarda na pasta temporária os quadros que não cabem mais no orçamento de memória e os lê de volta em vez de recalculá-los. Tem tamanho máximo e um botão para limpar, e é apagado quando o app fecha.
+
+### Outras correções e melhorias
+- Em instalações do Windows da época do Gpixel, o navegador perguntava se queria abrir "Gpixel" para links do Chickxel; agora diz Chickxel.
+
 ## v1.14.173 (2026-12-24)
 
 ### Motores de pincel, acúmulo, modos de mesclagem e curvas de entrada

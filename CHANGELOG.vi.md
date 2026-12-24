@@ -2,6 +2,24 @@
 
 Tệp này là bản dịch của CHANGELOG.md (bản gốc tiếng Anh) và dùng cùng các tiêu đề phiên bản.
 
+## v1.14.174 (2026-12-24)
+
+### Hiệu ứng nặng không còn làm treo ứng dụng
+- Thêm một hiệu ứng chậm (như hiệu ứng script) hoặc đổi giá trị của nó không còn làm ứng dụng không phản hồi; ảnh thu nhỏ trong danh sách tệp của tài liệu chưa lưu được tạo trên luồng làm việc.
+- Khi một khung hình đang được tính, phần của nó trên thanh hiệu ứng ở dòng thời gian tối lại và sáng dần từ trái theo tiến độ.
+- Màn hình lưu và xuất có nút **Hủy** (hoặc Esc). Hủy lưu sẽ giữ nguyên tệp cũ và tài liệu vẫn được đánh dấu là đã sửa.
+- Khi lưu, khung hình đầu tiên mà trình chỉnh sửa đã tính được dùng làm ảnh thu nhỏ của tệp, nên hiệu ứng nặng không phải tính lại lần nữa.
+- Hiệu ứng script nặng nhưng vẫn chạy xong (như Đường xoáy trên khung vẽ lớn được tô kín) không còn bị dừng giữa chừng vì chạy quá nhiều câu lệnh: các phép tính của khung vẽ, lưu và xuất, vốn hiện tiến độ và có thể hủy, cho phép gấp 10 lần số câu lệnh.
+
+### Cài đặt hiệu năng: bộ nhớ, tính song song và bộ nhớ đệm trên đĩa
+- Tùy chọn có thẻ mới **Hiệu năng**. Không tùy chọn nào làm thay đổi hình ảnh kết quả.
+- **Dùng lại mảng lớn và trả lại bộ nhớ không dùng**: hiệu ứng script dùng lại các mảng số lớn thay vì tạo mới ở mỗi khung hình, và sau 2 giây không tính toán, ứng dụng trả lại bộ nhớ không dùng cho hệ thống.
+- **Tính song song** đặt số khung hình và ảnh thu nhỏ được tính cùng lúc. Tự động giờ cũng xét bộ nhớ (một tác vụ cho mỗi 2 GB), nên máy ít bộ nhớ sẽ tính ít hơn mỗi lần thay vì hết bộ nhớ.
+- **Bộ nhớ đệm trên đĩa** giữ trong thư mục tạm các khung hình không còn vừa ngân sách bộ nhớ và đọc lại chúng thay vì tính lại. Nó có giới hạn dung lượng và nút xóa, và bị xóa khi đóng ứng dụng.
+
+### Các sửa lỗi và cải tiến khác
+- Trên bản cài Windows từ thời Gpixel, trình duyệt hỏi có mở "Gpixel" cho liên kết Chickxel không; giờ đã hiện Chickxel.
+
 ## v1.14.173 (2026-12-24)
 
 ### Bộ máy cọ, tích tụ, chế độ hòa trộn và đường cong đầu vào

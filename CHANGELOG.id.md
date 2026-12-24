@@ -2,6 +2,24 @@
 
 File ini adalah terjemahan dari CHANGELOG.md (teks asli berbahasa Inggris) yang menggunakan judul versi yang sama.
 
+## v1.14.174 (2026-12-24)
+
+### Efek berat tidak lagi membekukan aplikasi
+- Menambahkan efek yang lambat (seperti efek skrip) atau mengubah nilainya tidak lagi membuat aplikasi tidak merespons; thumbnail daftar file untuk dokumen yang belum disimpan dibuat di thread kerja.
+- Saat sebuah bingkai dihitung, bagiannya di bilah efek linimasa menjadi gelap dan terisi dari kiri sesuai kemajuan.
+- Layar penyimpanan dan ekspor punya tombol **Batal** (atau Esc). Penyimpanan yang dibatalkan membiarkan file sebelumnya apa adanya dan dokumen tetap ditandai berubah.
+- Saat menyimpan, bingkai pertama yang sudah dihitung editor dipakai sebagai thumbnail file, sehingga efek berat tidak dihitung dua kali.
+- Efek skrip yang berat tetapi selesai (seperti Garis pusaran di kanvas besar yang terisi penuh) tidak lagi dihentikan di tengah jalan karena menjalankan terlalu banyak pernyataan: perhitungan kanvas, penyimpanan, dan ekspor, yang menampilkan kemajuan dan bisa dibatalkan, mengizinkan pernyataan 10 kali lebih banyak.
+
+### Pengaturan performa: memori, perhitungan paralel, dan cache disk
+- Preferensi punya tab baru **Performa**. Tidak ada opsi yang mengubah gambar hasilnya.
+- **Pakai ulang array besar dan kembalikan memori yang tak terpakai**: efek skrip memakai ulang array angka besarnya alih-alih membuat yang baru di setiap bingkai, dan setelah 2 detik tanpa perhitungan aplikasi mengembalikan memori yang tak terpakai ke sistem.
+- **Perhitungan paralel** menentukan berapa banyak bingkai dan thumbnail yang dihitung bersamaan. Otomatis kini juga melihat memori (satu tugas per 2 GB), sehingga komputer bermemori kecil menghitung lebih sedikit sekaligus alih-alih kehabisan memori.
+- **Cache disk** menyimpan bingkai yang tidak lagi muat dalam anggaran memori di folder sementara dan membacanya kembali alih-alih menghitung ulang. Ada batas ukuran dan tombol untuk mengosongkannya, dan cache dihapus saat aplikasi ditutup.
+
+### Perbaikan dan peningkatan lainnya
+- Pada instalasi Windows dari masa Gpixel, peramban bertanya apakah ingin membuka "Gpixel" untuk tautan Chickxel; sekarang tertulis Chickxel.
+
 ## v1.14.173 (2026-12-24)
 
 ### Mesin kuas, penumpukan, mode campur, dan kurva input

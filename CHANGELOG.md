@@ -2,7 +2,7 @@
 
 When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This English file is the original; write the same section in Korean in `CHANGELOG.ko.md` with the same heading (`## vX.Y.Z (date)`). Optional `CHANGELOG.<language>.md` files use the same headings. Inside a section, give each change a one-line summary subheading (`### Subheading`) followed directly by two to five short bullet points (`- Sentence`). The release notes and the app's update window read these version sections, preferring the selected UI language and falling back to English.
 
-## 미배포
+## v1.14.174 (2026-12-24)
 
 ### Heavy effects no longer freeze the app
 - Adding a slow effect (such as a script effect) or changing its values no longer makes the app stop responding; the file list thumbnail of an unsaved document is now made on a worker thread.
