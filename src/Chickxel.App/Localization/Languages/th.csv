@@ -589,6 +589,8 @@ UiStrings.Brush_Export,ส่งออกเป็นไฟล์…,Export to f
 UiStrings.Brush_Manage,จัดการแปรง…,Manage brushes…
 UiStrings.Brush_ManageTip,เปิด ตัวจัดการแอสเซต › ติดตั้งแล้ว › แปรง พร้อมแปรงที่เลือก ดูแปรงของคุณและแปรงที่ได้รับ ใช้ เปลี่ยนชื่อ ทำสำเนา ส่งออก นำเข้า เผยแพร่ออนไลน์ หรือลบ,"Opens Asset Manager › Installed › Brushes with the selected brush. See your brushes and received brushes; use, rename, duplicate, export, import, publish online or delete them."
 UiStrings.Assets_RestoreBrushes,คืนค่าแปรงเริ่มต้น,Restore default brushes
+UiStrings.Assets_RestoreVfx,คืนค่า VFX เริ่มต้น,Restore default VFX
+UiStrings.Assets_RestoreVfxTip,คืนค่า VFX เริ่มต้น (ติดตั้ง VFX เริ่มต้นที่ลบไปใหม่ และอัปเดตเวอร์ชันเก่าเป็นเวอร์ชันของแอป),Restore default VFX (reinstalls deleted default VFX and updates old versions to the app's)
 UiStrings.Assets_SourceMyBrushes,แปรงของฉัน (เครื่องมือแปรง),My brushes (Brush tool)
 UiStrings.Assets_UseBrush,วาดด้วยแปรงนี้,Paint with this brush
 UiStrings.Assets_UseBrushTip,สลับไปใช้เครื่องมือแปรงด้วยแปรงนี้แล้วปิดหน้าต่าง,Switches to the Brush tool with this brush and closes the window.
@@ -780,28 +782,12 @@ UiStrings.Anim_NewTab,"แอนิเมชันใหม่ (แท็บใ�
 UiStrings.AnimFx_PaneTip,"เอฟเฟกต์แอนิเมชัน (ลากไปวางบนวัตถุในไทม์ไลน์หรือบนเวที)","Animation effects (drag onto an object in the timeline or on the stage)"
 UiStrings.AnimFx_Title,เอฟเฟกต์แอนิเมชัน,"Animation effects"
 UiStrings.AnimFx_Info,"เอฟเฟกต์ที่เกิดจากการเคลื่อนไหว ลากเอฟเฟกต์จากรายการไปวางบนแถววัตถุในไทม์ไลน์ (เริ่มที่เฟรมที่วาง) หรือบนวัตถุบนเวที (เริ่มที่เฟรมปัจจุบัน) ดับเบิลคลิกเพื่อใส่ให้วัตถุที่เลือกที่เฟรมปัจจุบัน ลากแถบเอฟเฟกต์ในไทม์ไลน์เพื่อย้าย หรือลากปลายเพื่อยืด แต่ละแอนิเมชันเก็บเอฟเฟกต์ของตัวเอง","Effects that come from movement. Drag an effect from the list onto an object row in the timeline (it starts at the frame you drop on) or onto an object on the stage (it starts at the current frame). Double-click adds it to the selected object at the current frame. Drag the effect bar in the timeline to move it, or drag its ends to lengthen it. Each animation keeps its own effects."
-UiStrings.AnimFx_Slash,รอยฟัน,"Slash trail"
-UiStrings.AnimFx_SlashTip,ทิ้งแถบรูปพระจันทร์เสี้ยวตามทางที่อาวุธฟันผ่าน,"Leaves a crescent band where the weapon swept"
-UiStrings.AnimFx_SlashInfo,"ถือว่าพิกเซลที่ไกลจากจุดหมุนที่สุดคือปลายอาวุธ แล้วระบายทางที่ปลายและจุดด้านในผ่านบนตารางพิกเซลของภาพ ส่วนใหม่สุดใช้สีขอบ ส่วนเก่าจะบางลงและจางหาย ใช้กับวัตถุที่จุดหมุนอยู่ที่ด้าม เช่น ดาบ","Takes the pixel farthest from the pivot as the weapon tip and paints where the tip and an inner point swept, on the picture-pixel grid. The newest part gets the edge color; older parts thin out and fade. Put it on an object whose pivot is at the handle, like a sword."
-UiStrings.AnimFx_Group,เอฟเฟกต์,Effect
 UiStrings.AnimFx_Enabled,เปิด,On
 UiStrings.AnimFx_Frames,เฟรม,Frames
-UiStrings.AnimFx_Color,สี,Color
-UiStrings.AnimFx_Edge,สีขอบ,"Edge color"
-UiStrings.AnimFx_Trail,ความยาวรอย,"Trail length"
-UiStrings.AnimFx_TrailTip,"รอยค้างอยู่นานเท่าไร (เฟรม)","How long the trail stays (frames)"
-UiStrings.AnimFx_Inner,จุดเริ่มแถบ,"Band start"
-UiStrings.AnimFx_InnerTip,"ตำแหน่งที่แถบเริ่มระหว่างจุดหมุนกับปลายอาวุธ (%) — ค่ามากจะวาดเฉพาะแถบบางใกล้ปลาย","Where the band starts between the pivot and the weapon tip (%) — higher draws only a thin band near the tip"
-UiStrings.AnimFx_Dither,ทำส่วนเก่าให้โปร่ง,"Dither the old part"
-UiStrings.AnimFx_DitherTip,วาดส่วนเก่าของรอยเว้นพิกเซลสลับกันเพื่อให้ดูจางหาย,"Draws the older part of the trail on every other pixel so it fades out"
 UiStrings.AnimFx_Front,หน้าวัตถุ,"In front of the object"
-UiStrings.AnimFx_FrontTip,"วาดรอยไว้หน้าภาพของวัตถุ (ปิด: หลังใบดาบ)","Draws the trail in front of the object's picture (off: behind the blade)"
 UiStrings.AnimFx_Remove,ลบเอฟเฟกต์,"Delete effect"
 UiStrings.AnimFx_Hint,ลากไปวางบนวัตถุในไทม์ไลน์หรือเวที,"Drag onto an object in the timeline or on the stage"
 UiStrings.AnimFx_NoMatch,ไม่พบเอฟเฟกต์ที่ตรงกัน,"No effect matches."
-UiStrings.AnimFx_Pixel,ระบายเป็นพิกเซลของภาพ,"Paint in picture pixels"
-UiStrings.AnimFx_PixelTip,"เปิด: ระบายรอยตามตารางพิกเซลของภาพ (พิกเซลอาร์ต) ปิด: วาดเนียนตามความละเอียดหน้าจอ สีไล่และจางลง","On: paints the trail on the picture-pixel grid (pixel art). Off: draws it smoothly at screen resolution, with colors blending and fading out."
-UiStrings.AnimFx_GradientInfo,"เลือกสีทึบหรือไล่สี เหมือนสีของเอฟเฟกต์ในหน้าวาด ไล่สีจะไล่จากหัวรอย (ที่ใบดาบอยู่ตอนนี้) ไปหาง (ส่วนเก่า) ถ้าตั้งไล่สีเป็นสีเดียวที่เปลี่ยนตามเวลา สีจะเปลี่ยนตั้งแต่เอฟเฟกต์เริ่มจนจางหาย สีขอบยังใช้กับขอบสว่างด้านบน","Pick a solid color or a gradient, like the colors of Draw effects. A gradient runs from the head of the trail (where the blade is now) to the tail (the older part). Set the gradient to one color that changes over time to change the color from when the effect starts until it fades. The edge color is still used for the bright rim on top."
 UiStrings.Ai_Animation_NoAction,"ไม่พบแอนิเมชัน ""{name}"" แอนิเมชันที่มี: {animations}","Animation ""{name}"" was not found. Animations: {animations}"
 UiStrings.Ai_Animation_ActionExists,"มีแอนิเมชัน ""{name}"" อยู่แล้ว เลือกอันนั้นหรือใช้ชื่ออื่น","An animation named ""{name}"" already exists. Select it or use another name."
 UiStrings.Anim_PreviewCurrent,แอนิเมชันปัจจุบัน,"Current animation"
@@ -862,12 +848,14 @@ UiStrings.Assets_ActionError,ไม่สามารถดำเนินกา
 UiStrings.Assets_AddedAt,เพิ่มเมื่อ,Added
 UiStrings.Assets_AllTags,แท็กทั้งหมด,All tags
 UiStrings.Assets_Author,ผู้สร้าง,Author
-UiStrings.Assets_BrowseNoMatch,ไม่มีแพ็กเกจที่ตรงกัน,No packages match.
-UiStrings.Assets_BrowseNothing,ไม่มีแพ็กเกจให้แสดง,No packages to show.
+UiStrings.Assets_AutoUpdate,อัปเดตอัตโนมัติ,Auto-update
+UiStrings.Assets_AutoUpdateTip,หลังการตรวจประจำวัน จะติดตั้งเวอร์ชันใหม่ของแอสเซทที่คุณไม่ได้แก้ไขให้เองและแจ้งว่าอัปเดตอะไรบ้าง แอสเซทที่คุณแก้ไขจะไม่ถูกแทนที่โดยอัตโนมัติ,"After the daily check, installs new versions of assets you haven't changed and tells you what was updated. Assets you changed are never replaced automatically."
+UiStrings.Assets_AutoUpdated,อัปเดตแอสเซทอัตโนมัติแล้ว: {0},Assets updated automatically: {0}
+UiStrings.Assets_BrowseStore,เลือกดูร้าน,Browse store
 UiStrings.Assets_BundledError,ไม่สามารถติดตั้งแอสเซททางการที่มาพร้อมแอปได้ (จะลองใหม่เมื่อเริ่มครั้งถัดไป): {0},Couldn't install the official assets that come with the app (retried on the next start): {0}
 UiStrings.Assets_CancelDownload,ยกเลิก,Cancel
-UiStrings.Assets_CannotInstall,ติดตั้งในเวอร์ชันนี้ไม่ได้,Can't be installed on this version
 UiStrings.Assets_CheckUpdates,ตรวจหาอัปเดต,Check for updates
+UiStrings.Assets_CheckUpdatesTip,ตรวจหาเวอร์ชันใหม่ในร้านตอนนี้ ถ้าไม่กด แอปจะตรวจเองไม่เกินวันละครั้ง,Checks the store for new versions now. Otherwise the app checks by itself at most once a day.
 UiStrings.Assets_Contents,เนื้อหา,Contents
 UiStrings.Assets_ContentsGradients,ไล่ระดับสี: {0},Gradients: {0}
 UiStrings.Assets_ContentsOther,{0}: {1},{0}: {1}
@@ -918,12 +906,12 @@ UiStrings.Assets_Incompatible,ติดตั้งไม่ได้: {0},Can't
 UiStrings.Assets_Install,ติดตั้ง,Install
 UiStrings.Assets_InstallRemoteError,ไม่สามารถติดตั้งแพ็กเกจที่ดาวน์โหลดได้: {0},Couldn't install the downloaded package: {0}
 UiStrings.Assets_InstalledColumn,เวอร์ชันที่ติดตั้ง,Installed version
-UiStrings.Assets_InstalledVersion,ติดตั้ง {0} แล้ว,Installed {0}
 UiStrings.Assets_Kind,ประเภท,Kind
 UiStrings.Assets_KindEffect,พรีเซ็ตเอฟเฟกต์,Effect preset
 UiStrings.Assets_KindGradient,ไล่ระดับสี,Gradient
 UiStrings.Assets_KindScript,เอฟเฟกต์สคริปต์,Script effect
 UiStrings.Assets_KindShapeSet,ชุดปากการูปทรง,Shape pen set
+UiStrings.Assets_LastChecked,ตรวจเมื่อ {0},checked {0}
 UiStrings.Assets_License,สัญญาอนุญาต,License
 UiStrings.Assets_LinkLoading,กำลังโหลดแพ็กเกจ '{0}' ที่เปิดจากเว็บไซต์…,Loading the package '{0}' opened from the website…
 UiStrings.Assets_LinkNotFound,แพ็กเกจ '{0}' ที่เปิดจากเว็บไซต์ไม่อยู่ในรายการออนไลน์ อาจถูกซ่อนหรือนำออกแล้ว หากดาวน์โหลดจากเว็บไซต์ ให้ติดตั้งด้วยนำเข้า,"The package '{0}' opened from the website isn't in the online list. It may have been hidden or removed. If you downloaded it from the website, install it with Import."
@@ -950,10 +938,6 @@ UiStrings.Assets_Published,เผยแพร่แล้ว,Published
 UiStrings.Assets_PublishedVersion,เผยแพร่ {0} แล้ว,Published {0}
 UiStrings.Assets_ReceivedGradientNote,ไล่ระดับสีที่ได้รับ ({0}) การบันทึกการแก้ไขจะคงต้นฉบับไว้ตามเดิมและเก็บสำเนาไว้ในแอสเซทของฉัน,A received gradient ({0}). Saving edits leaves the original as is and stores a copy in My Assets.
 UiStrings.Assets_Refresh,รีเฟรช,Refresh
-UiStrings.Assets_RemoteLoading,กำลังโหลดรายการออนไลน์…,Loading the online list…
-UiStrings.Assets_RemoteOffline,ไม่สามารถเข้าถึงรายการออนไลน์ได้ จึงแสดงรายการจาก {0} แอสเซทที่ติดตั้งยังใช้งานได้ ({1}),"Couldn't reach the online list, so this is the list from {0}. Installed assets keep working. ({1})"
-UiStrings.Assets_RemoteOfflineEmpty,ไม่สามารถเข้าถึงรายการออนไลน์ได้ แอสเซทที่ติดตั้งยังใช้งานได้ ({0}),Couldn't reach the online list. Installed assets keep working. ({0})
-UiStrings.Assets_RemoteStatus,{0} แอสเซท · รายการจาก {1},{0} assets · list from {1}
 UiStrings.Assets_Rename,เปลี่ยนชื่อ…,Rename…
 UiStrings.Assets_RestoreDefaultsDone,ติดตั้งแอสเซทเริ่มต้นใหม่ {0} รายการและอัปเดต {1} รายการแล้ว,Reinstalled {0} default assets and updated {1}.
 UiStrings.Assets_RestoreDefaultsError,ไม่สามารถคืนค่าแอสเซทเริ่มต้นได้: {0},Couldn't restore the default assets: {0}
@@ -993,14 +977,14 @@ UiStrings.Assets_StoreId,ID ร้าน,Store ID
 UiStrings.Assets_TabInstalled,ติดตั้งแล้ว,Installed
 UiStrings.Assets_TabStore,ร้าน,Store
 UiStrings.Assets_TabUpdates,อัปเดต,Updates
-UiStrings.Assets_TabUpdatesCount,อัปเดต ({0}),Updates ({0})
 UiStrings.Assets_Tags,แท็ก,Tags
 UiStrings.Assets_Title,ตัวจัดการแอสเซท,Asset Manager
 UiStrings.Assets_UpdateAvailable,เวอร์ชันใหม่ {0},New version {0}
+UiStrings.Assets_UpdateReplacesChanges,คุณแก้ไขแอสเซทนี้หลังจากได้รับมา การอัปเดตจะแทนที่สิ่งที่คุณแก้ไขด้วยเวอร์ชันใหม่,You changed this asset after getting it. Updating replaces your changes with the new version.
 UiStrings.Assets_UpdateRow,ติดตั้งอยู่ {0} → เวอร์ชันใหม่ {1},Installed {0} → new version {1}
+UiStrings.Assets_UpdateSkipsModified,ข้ามแอสเซทที่แก้ไขแล้ว {0} รายการ (อัปเดตทีละรายการ),{0} changed asset(s) are skipped — update them one by one.
 UiStrings.Assets_UpdateTo,อัปเดตเป็น {0},Update to {0}
 UiStrings.Assets_Updated,อัปเดตแล้ว,Updated
-UiStrings.Assets_UpdatesNote,เวอร์ชันใหม่จะติดตั้งเมื่อคุณคลิกเท่านั้น เอฟเฟกต์และไล่ระดับสีที่อยู่ในโปรเจกต์ของคุณแล้วจะไม่เปลี่ยน และจะถามคุณก่อนแทนที่แอสเซทที่คุณแก้ไข,"New versions are installed only when you click. Effects and gradients already in your projects don't change, and you're asked before an asset you changed is replaced."
 UiStrings.Assets_Version,เวอร์ชัน,Version
 UiStrings.Assets_ViewLicense,ดูสัญญาอนุญาต,View License
 UiStrings.Assets_WebPage,เปิดหน้าเว็บ,Open Web Page
@@ -1135,6 +1119,7 @@ UiStrings.Chat_Help_Example7,เพิ่มแสงเงาสองระด
 UiStrings.Chat_Help_Example8,ขยายแคนวาสเป็น 32×32 และย้ายตัวละครไปไว้ตรงกลาง,Enlarge the canvas to 32×32 and move the character to the center.
 UiStrings.Chat_Help_Example9,เพิ่มเส้นขอบสีดำ 1 px ให้ตัวละคร และแฟลชสีขาวเมื่อถูกโจมตีที่เฟรม 3–4,Add a 1 px black outline to the character and a white hit flash on frames 3–4.
 UiStrings.Chat_Help_ExampleEffectMaker,สร้างเอฟเฟกต์สคริปต์ที่กะพริบเป็นสีแดงและแตกกระจายเป็นชิ้นๆ เมื่อถูกโจมตี แล้วบันทึกไว้ในเอฟเฟกต์ของฉัน,"Make a script effect that flashes red and scatters into pieces when hit, and save it to my effects."
+UiStrings.Chat_Help_ExampleSkinSet,ทำสไปรต์การเติบโต 4 ระยะของหัวผักกาด มันฝรั่ง แครอท ข้าวสาลี และฟักทอง: ระยะการเติบโตเป็นเฟรม แยกสกินตามพืชแต่ละชนิด,"Make 4-stage growth sprites for turnip, potato, carrot, wheat and pumpkin: growth stages as frames, one skin per crop."
 UiStrings.Chat_Help_ExampleTip,ใส่ในช่องข้อความ,Put in the message box
 UiStrings.Chat_Help_ExamplesIntro,คลิกตัวอย่างเพื่อใส่ในช่องข้อความ จากนั้นแก้ไขและส่ง,"Click one to put it in the message box, then edit and send it."
 UiStrings.Chat_Help_ExamplesTitle,ตัวอย่างคำขอ,Example requests
@@ -1193,10 +1178,8 @@ UiStrings.Chat_History_Favorite,รายการโปรด (ปักหม�
 UiStrings.Chat_History_ImageTitle,(ภาพ),(image)
 UiStrings.Chat_History_ImagesMarker,({count} ภาพ),({count} images)
 UiStrings.Chat_History_Meta,{date} · {model},{date} · {model}
-UiStrings.Chat_History_NoSession,เปิดแชตเก่าแล้ว แต่ไม่มีเซสชันให้ทำต่อ ข้อความถัดไปจึงจะเริ่มบทสนทนาใหม่,"Opened a past chat, but it has no session to continue, so the next message starts a new conversation."
 UiStrings.Chat_History_Open,เปิดแชตนี้ (ข้อความที่คุณส่งจะต่อบทสนทนาเดิม),Open this chat (messages you send continue the same conversation)
 UiStrings.Chat_History_Opened,เปิดแชตเก่าแล้ว ข้อความที่คุณส่งจะต่อบทสนทนาเดิม (ปุ่มเลิกทำจากครั้งนั้นจะไม่ถูกกู้คืน),Opened a past chat. Messages you send continue the same conversation (undo buttons from back then aren't restored).
-UiStrings.Chat_History_Recap,เปิดแชตเก่าแล้ว ข้อความล่าสุดถูกลบไป ข้อความถัดไปจึงจะเริ่มเซสชันใหม่และรวมสรุปบทสนทนาที่เหลืออยู่,"Opened a past chat. Its last message was removed, so the next message starts a new session and includes a recap of the remaining conversation."
 UiStrings.Chat_History_SaveFailed,ไม่สามารถบันทึกแชตได้: {message},Couldn't save the chat: {message}
 UiStrings.Chat_History_StartHint,พิมพ์ข้อความด้านล่างเพื่อเริ่มแชตใหม่ หรือคลิกแชตเก่าเพื่อทำต่อ,"Type a message below to start a new chat, or click a past chat to continue it."
 UiStrings.Chat_History_Title,แชตเก่า,Past chats
@@ -1944,6 +1927,9 @@ UiStrings.Gallery_Remove,นำออกจากรายการ,Remove from 
 UiStrings.Gallery_Scale,สเกล,Scale
 UiStrings.Gallery_ShareProject,แชร์ไฟล์ .chickxel ที่แก้ไขได้ด้วย,Also share the editable .chickxel file
 UiStrings.Gallery_ShareProjectScripts,ซอร์สโค้ดของเอฟเฟกต์สคริปต์จะถูกอัปโหลดด้วย,The source code of script effects is uploaded too.
+UiStrings.Gallery_ShareAnimation,แชร์ไฟล์แอนิเมชันที่แก้ไขได้ (.chickxel-anim) ด้วย,Also share the editable animation file (.chickxel-anim)
+UiStrings.Gallery_ShareAnimationTip,อัปโหลดไฟล์แอนิเมชันนี้ (.chickxel-anim พร้อมแอนิเมชันทั้งหมด) พร้อมกับภาพ ทุกคนสามารถดาวน์โหลดได้จากหน้าของภาพ แล้วเปิดและแก้ไขในแท็บแอนิเมชันของ Chickxel เส้นทางโฟลเดอร์บนคอมพิวเตอร์เครื่องนี้ เช่น โฟลเดอร์ส่งออก จะถูกลบออก,"Uploads this animation file (.chickxel-anim, with all its animations) with the picture. Anyone can download it from the picture's page and open and edit it in Chickxel's Animation tab. Folder paths on this computer, such as the export folder, are removed."
+UiStrings.Gallery_AnimationTooLarge,ไฟล์แอนิเมชัน (.chickxel-anim) มีขนาด {0:0.##} MB เกินขีดจำกัด {1} MB ปิดการแชร์ไฟล์เพื่ออัปโหลดเฉพาะภาพ,"The animation file (.chickxel-anim) is {0:0.##} MB, over the {1} MB limit. Turn off sharing the file to upload only the picture."
 UiStrings.Gallery_ShareProjectTip,อัปโหลดไฟล์ .chickxel ของโปรเจกต์นี้พร้อมกับภาพ ทุกคนสามารถดาวน์โหลดได้จากหน้าของภาพ แล้วเปิดและแก้ไขใน Chickxel เส้นทางโฟลเดอร์บนคอมพิวเตอร์นี้ เช่น โฟลเดอร์ส่งออก จะถูกลบออก หากโปรเจกต์มีเอฟเฟกต์สคริปต์ ซอร์สโค้ดจะรวมอยู่ด้วย และผู้ใช้จะถูกถามก่อนที่สคริปต์จะทำงานเมื่อเปิดไฟล์,"Uploads this project's .chickxel file with the picture. Anyone can download it from the picture's page and open and edit it in Chickxel. Folder paths on this computer, such as the export folder, are removed. If the project has script effects, their source code is included, and people are asked before it runs when they open the file."
 UiStrings.Gallery_SignInLater,ยังไม่ได้ลงชื่อเข้าใช้ คุณจะลงชื่อเข้าใช้เมื่ออัปโหลด,Not signed in. You'll sign in when you upload.
 UiStrings.Gallery_SignedInUnknown,ลงชื่อเข้าใช้แล้ว บัญชีจะถูกตรวจสอบเมื่ออัปโหลด,Signed in. The account is checked when you upload.
@@ -3380,7 +3366,6 @@ UiStrings.S_ChatWindow_CheckAsync_F75B2590E0,กำลังตรวจสอ�
 UiStrings.S_ChatWindow_CommandBox_05C2558491,คัดลอก,Copy
 UiStrings.S_ChatWindow_EndTurn_7EEAC40074, วิ,s
 UiStrings.S_ChatWindow_EndTurn_D19A601695,หยุดแล้ว,Stopped
-UiStrings.S_ChatWindow_FillModels_B806D71CEE,โมเดล {0} (ค่าเริ่มต้น = การตั้งค่า {1}) การเปลี่ยนแปลงจะมีผลตั้งแต่ข้อความถัดไป,{0} model (default = {1} setting). Changes apply from the next message
 UiStrings.S_ChatWindow_HookSession_365CF8E859,ข้อผิดพลาดที่ไม่รู้จัก,Unknown error
 UiStrings.S_ChatWindow_HookSession_5674519D81,โปรเซส {0} สิ้นสุดแล้ว (รหัส {1}),{0} process exited (code {1}).
 UiStrings.S_ChatWindow_HookSession_E1F3DD4697,ข้อผิดพลาด: {0},Error: {0}
@@ -5484,7 +5469,7 @@ UiStrings.ShapePen_Group,ปากการูปทรง,Shape pen
 UiStrings.ShapePen_ImportFailed,ไฟล์เหล่านี้อ่านเป็นชุดปากการูปทรงไม่ได้: {names},These files couldn't be read as shape pen sets: {names}
 UiStrings.ShapePen_ImportSet,นำเข้าชุด…,Import sets…
 UiStrings.ShapePen_Imported,นำเข้าชุด '{name}' แล้ว ({count} รูปทรง),Imported the set '{name}' ({count} shapes)
-UiStrings.ShapePen_Info,"ประทับรูปทรงของชุดที่เลือกโดยให้กึ่งกลางอยู่ตรงจุดที่คลิก (ใช้สีและความทึบของรูปทรงเอง — พิกเซลโปร่งใสจะคงสิ่งที่อยู่ด้านล่างไว้ ส่วนพิกเซลกึ่งโปร่งใสจะผสมกัน) การลากจะประทับซ้ำทุกระยะห่าง (1 = เส้นต่อเนื่อง) เมื่อใช้ระยะห่างแบบเหมาะสม แต่ละครั้งจะประทับตรงจุดที่รูปทรงถัดไปแตะรูปก่อนหน้าโดยไม่ซ้อนทับ เมื่อชุดมีหลายรูปทรง ลำดับจะเป็นตัวเลือกรูป (สุ่ม, ตามลำดับ หรือรูปที่เลือก) สมมาตร (ประทับแบบพลิก), โหมดไทล์, ส่วนที่เลือก และการวาดนอกแคนวาสทำงานเหมือนดินสอ และหนึ่งเส้นคือหนึ่งขั้นของการเลิกทำ รูปทรงถัดไปจะแสดงใต้เคอร์เซอร์ คลิกไทล์รูปทรงเพื่อเลือกรูปถัดไป เพิ่มรูปทรงได้จากส่วนที่เลือก เซลปัจจุบัน หรือไฟล์ PNG (ตัดขอบโปร่งใสออก) ชุดจะถูกบันทึกในโฟลเดอร์การตั้งค่าของแอป","Stamps the selected set's shape centered where you click (the shape's own colors and opacity — transparent pixels leave what is below, semi-transparent ones blend). Dragging stamps again every spacing (1 = a continuous trail); with Optimized spacing each stamp lands where the next shape touches the previous one without overlapping. When the set has several shapes, the order picks them (random, in order, or the selected one). Symmetry (stamps flipped), tile mode, the selection and drawing outside the canvas work like the pencil, and one stroke is one undo step. The next shape shows under the cursor. Click a shape tile to choose the next shape; add shapes from the selection, the current cel or PNG files (the transparent border is trimmed). Sets are saved in the app settings folder."
+UiStrings.ShapePen_Info,"ประทับรูปทรงของชุดที่เลือกโดยให้กึ่งกลางอยู่ตรงจุดที่คลิก (ใช้สีและความทึบของรูปทรงเอง — พิกเซลโปร่งใสจะคงสิ่งที่อยู่ด้านล่างไว้ ส่วนพิกเซลกึ่งโปร่งใสจะผสมกัน) การลากจะประทับซ้ำทุกระยะห่าง (1 = เส้นต่อเนื่อง) เมื่อใช้ระยะห่างแบบเหมาะสม แต่ละครั้งจะประทับตรงจุดที่รูปทรงถัดไปแตะรูปก่อนหน้าโดยไม่ซ้อนทับ เมื่อชุดมีหลายรูปทรง แต่ละครั้งจะประทับรูปถัดไปจากรูปทรงที่เลือกไว้ (ค่าเริ่มต้นคือทั้งหมด — ไทล์สุ่มที่อยู่หน้าสุด) ตามลำดับที่กำหนด (สุ่ม หรือตามลำดับ) สมมาตร (ประทับแบบพลิก), โหมดไทล์, ส่วนที่เลือก และการวาดนอกแคนวาสทำงานเหมือนดินสอ และหนึ่งเส้นคือหนึ่งขั้นของการเลิกทำ รูปทรงถัดไปจะแสดงใต้เคอร์เซอร์ คลิกไทล์รูปทรงเพื่อใช้เฉพาะรูปนั้น หรือ Ctrl+คลิก (⌘) เพื่อเลือกหลายรูป เพิ่มรูปทรงได้จากส่วนที่เลือก เซลปัจจุบัน หรือไฟล์ PNG (ตัดขอบโปร่งใสออก) ชุดจะถูกบันทึกในโฟลเดอร์การตั้งค่าของแอป","Stamps the selected set's shape centered where you click (the shape's own colors and opacity — transparent pixels leave what is below, semi-transparent ones blend). Dragging stamps again every spacing (1 = a continuous trail); with Optimized spacing each stamp lands where the next shape touches the previous one without overlapping. When the set has several shapes, each stamp takes the next one from the picked shapes (all of them by default — the shuffle tile at the front) in the chosen order (random or in order). Symmetry (stamps flipped), tile mode, the selection and drawing outside the canvas work like the pencil, and one stroke is one undo step. The next shape shows under the cursor. Click a shape tile to use only that shape, or Ctrl+click (⌘) to pick several; add shapes from the selection, the current cel or PNG files (the transparent border is trimmed). Sets are saved in the app settings folder."
 UiStrings.ShapePen_ManageSets,จัดการชุด…,Manage sets…
 UiStrings.ShapePen_ManageSetsTip,จัดการชุด…: เปิด ตัวจัดการแอสเซท › ติดตั้งแล้ว › ปากการูปทรง พร้อมชุดที่เลือก ดูชุดของคุณและชุดที่ได้รับ เผยแพร่ไปยังร้าน ส่งออก นำเข้า คัดลอกไปยังชุดของฉัน แก้ไขบนแคนวาส หรือสร้างชุดใหม่จากแคนวาส,"Manage sets…: opens Asset Manager › Installed › Shape pen with the selected set. See your sets and received sets; publish to the store, export, import, copy to my sets, edit on canvas or make a new set from the canvas."
 UiStrings.ShapePen_NewSetHint,สร้างชุดใหม่แล้ว — เพิ่มรูปทรงด้วย เพิ่มรูปทรง,Created a new set — add shapes with Add shape
@@ -5494,11 +5479,11 @@ UiStrings.ShapePen_OptimizedSpacing,ระยะห่างแบบเหม�
 UiStrings.ShapePen_OptimizedSpacingTip,ขณะลาก จะประทับตรงจุดที่รูปทรงถัดไปไม่ซ้อนทับรอยประทับก่อนหน้าแล้ว ทำให้รอยประทับแตะกันตามแนวลากโดยไม่ซ้อนทับ วัดจากพิกเซลทึบของรูปทรง (ไม่นับขอบโปร่งใส) โดยใช้รูปทรงถัดไปจริง ขณะเปิดอยู่ จะไม่ใช้ช่องระยะห่าง,"While dragging, stamps where the next shape no longer overlaps the previous stamp, so stamps touch along the drag without overlapping. Measured on the shapes' opaque pixels (transparent borders don't count), using the actual next shape. While on, the spacing box is not used."
 UiStrings.ShapePen_Order,ลำดับ,Order
 UiStrings.ShapePen_OrderRandom,สุ่ม,Random
-UiStrings.ShapePen_OrderRandomTip,แต่ละครั้งจะเลือกรูปทรงใดก็ได้จากชุด (ไม่ซ้ำรูปเดิมติดกัน) จดจำแยกตามชุด,Each stamp picks any shape from the set (never the same one twice in a row). Remembered per set.
+UiStrings.ShapePen_OrderRandomTip,แต่ละครั้งจะเลือกรูปทรงใดก็ได้จากรูปทรงที่เลือกไว้ (ไม่ซ้ำรูปเดิมติดกัน),Each stamp picks any of the picked shapes (never the same one twice in a row).
 UiStrings.ShapePen_OrderSelected,ที่เลือก,Selected
 UiStrings.ShapePen_OrderSelectedTip,ประทับไทล์รูปทรงที่เลือก (ไฮไลต์) เสมอ จดจำแยกตามชุด,Always stamps the selected (highlighted) shape tile. Remembered per set.
 UiStrings.ShapePen_OrderSequential,ตามลำดับ,In order
-UiStrings.ShapePen_OrderSequentialTip,แต่ละครั้งจะใช้รูปทรงถัดไปของชุด (ต่อจากรูปสุดท้ายคือรูปแรก) จดจำแยกตามชุด,Each stamp uses the set's next shape (after the last comes the first). Remembered per set.
+UiStrings.ShapePen_OrderSequentialTip,แต่ละครั้งจะใช้รูปทรงที่เลือกไว้รูปถัดไปตามลำดับในชุด (ต่อจากรูปสุดท้ายคือรูปแรก),Each stamp uses the next picked shape in set order (after the last comes the first).
 UiStrings.ShapePen_PngFailed,{name}: อ่าน PNG ไม่ได้ — {error},{name}: couldn't read the PNG — {error}
 UiStrings.ShapePen_PngFilter,ภาพ PNG,PNG images
 UiStrings.ShapePen_PngTitle,ไฟล์ PNG ที่จะเพิ่มเป็นรูปทรง,PNG files to add as shapes
@@ -5512,7 +5497,7 @@ UiStrings.ShapePen_Set,ชุด,Set
 UiStrings.ShapePen_SetFileType,ชุดปากการูปทรง,Shape pen set
 UiStrings.ShapePen_SetNamePrompt,ชื่อชุด:,Set name:
 UiStrings.ShapePen_SetTip,เลือกชุดรูปทรงที่จะประทับ (ภาพคือรูปทรงแรกของชุด),Pick the shape set to stamp (the picture is the set's first shape)
-UiStrings.ShapePen_ShapeTip,คลิกเพื่อประทับรูปทรงนี้ถัดไป · คลิกขวา: ลบ,Click to stamp this shape next · Right-click: delete
+UiStrings.ShapePen_ShapeTip,คลิกเพื่อใช้เฉพาะรูปทรงนี้ · Ctrl+คลิก (⌘ บน Mac): เพิ่มเข้าหรือเอาออกจากรูปทรงที่เลือก · คลิกขวา: ลบ,Click to use only this shape · Ctrl+click (⌘ on Mac): add to or remove from the picked shapes · Right-click: delete
 UiStrings.ShapePen_Spacing,ระยะห่าง,Spacing
 UiStrings.ShapePen_SpacingTip,"ระยะห่างระหว่างรอยประทับขณะลาก (px, 1 ขึ้นไป) ค่า 1 จะประทับทุกพิกเซลที่ผ่าน ได้เส้นต่อเนื่อง ไม่ใช้ขณะเปิดระยะห่างแบบเหมาะสม","Distance between stamps while dragging (px, 1 or more). 1 stamps on every pixel passed, leaving a continuous trail. Not used while Optimized spacing is on."
 UiStrings.ShapePen_Tint,ย้อมด้วยสีปัจจุบัน,Tint with current color
@@ -8130,3 +8115,403 @@ UiStrings.Prefs_Perf_DiskUsage,ตอนนี้ใช้ {size},Using {size} n
 UiStrings.Prefs_Perf_DiskClear,ล้างแคชบนดิสก์,Clear disk cache
 UiStrings.Prefs_Perf_DiskClearTip,ลบเฟรมทั้งหมดที่เก็บไว้ในโฟลเดอร์ชั่วคราว จะคำนวณใหม่เมื่อต้องใช้,Deletes all frames kept in the temporary folder. They are computed again when needed.
 UiStrings.Prefs_Perf_DiskInfo,เมื่อเฟรมที่คำนวณแล้วถูกดันออกจากงบหน่วยความจำ (หนึ่งในสี่ของ RAM สูงสุด 2 GB) จะเก็บไว้ในโฟลเดอร์ชั่วคราวแทนการทิ้ง และเมื่อกลับมาดูอีกจะอ่านขึ้นมาแทนการคำนวณใหม่ การคำนวณเฟรมที่มีเอฟเฟกต์หนักใหม่ใช้เวลาหลายร้อย ms แต่การอ่านใช้ราว 1 ms หากเกินขนาดที่กำหนดจะลบรายการเก่าที่สุดก่อน และจะลบทั้งหมดเมื่อปิดแอป ภาพผลลัพธ์เหมือนเดิม,"When computed frames are pushed out of the memory budget (a quarter of RAM, up to 2 GB), they are kept in the temporary folder instead of being discarded and read back instead of recomputed when you see them again. Recomputing a frame with heavy effects takes hundreds of ms; reading it takes about 1 ms. Over the size limit the oldest are deleted first, and everything is deleted when the app closes. The resulting images are the same."
+UiStrings.Workspace_Vfx,VFX (เบต้า),VFX (Beta)
+UiStrings.Workspace_VfxTip,"สร้างเอฟเฟกต์อนุภาค (ประกายไฟ ระเบิด เวทมนตร์) สำหรับเกมเอนจิน แล้วส่งออกเป็น Unity, Godot หรือสไปรต์ชีต","Make particle effects (sparks, explosions, magic) for game engines and export them to Unity, Godot or a sprite sheet"
+UiStrings.Vfx_Title,VFX (เบต้า),VFX (Beta)
+UiStrings.Vfx_DefaultName,VFX ใหม่,New VFX
+UiStrings.Vfx_NewName,VFX {number},VFX {number}
+UiStrings.Vfx_CopyName,{name} สำเนา,{name} copy
+UiStrings.Vfx_DefaultEmitter,ประกายไฟ,Sparks
+UiStrings.Vfx_EmitterName,ตัวปล่อย,Emitter
+UiStrings.Vfx_ListTitle,รายการ VFX,VFX list
+UiStrings.Vfx_ListInfo,"VFX ของคุณและ VFX ที่ได้รับ การแก้ไขจะบันทึกอัตโนมัติหลังจากนั้นครู่หนึ่ง เมื่อแก้ไข VFX ที่ได้รับครั้งแรก ต้นฉบับจะคงเดิมและคุณจะแก้ไขสำเนาของคุณชื่อ ""ชื่อ สำเนา"" คลิกขวาที่แถวเพื่อเพิ่มรายการโปรด เปลี่ยนชื่อ แสดงในตัวจัดการแอสเซ็ต และอื่น ๆ","Your VFX and received VFX. Edits are saved automatically after a moment. When you first edit a received VFX, the original stays as it is and you edit a copy of yours named ""name copy"". Right-click a row for favorite, rename, show in asset manager and more."
+UiStrings.Vfx_New,VFX ใหม่,New VFX
+UiStrings.Vfx_NewTip,สร้าง VFX ใหม่ที่มีตัวปล่อยประกายไฟหนึ่งตัวและบันทึกไว้ในแอสเซ็ตของคุณ,Creates a new VFX with one spark emitter and saves it to your assets.
+UiStrings.Vfx_Duplicate,ทำสำเนา,Duplicate
+UiStrings.Vfx_DuplicateTip,"บันทึก VFX ปัจจุบันเป็น VFX ใหม่ชื่อ ""ชื่อ สำเนา"" แล้วแก้ไขอันนั้น","Saves the current VFX as a new VFX of yours named ""name copy"" and edits it."
+UiStrings.Vfx_Duplicated,สร้างสำเนาแล้ว ตอนนี้คุณกำลังแก้ไขสำเนา,Made a copy. You are now editing the copy.
+UiStrings.Vfx_Rename,เปลี่ยนชื่อ,Rename
+UiStrings.Vfx_RenameTip,เปลี่ยนชื่อ VFX ปัจจุบัน (จะเป็นชื่อไฟล์เริ่มต้นเมื่อส่งออก),Renames the current VFX (it becomes the default file name when exporting).
+UiStrings.Vfx_Import,นำเข้า,Import
+UiStrings.Vfx_ImportTip,นำเข้าไฟล์ VFX JSON (.json) หรือแพ็กเกจแอสเซ็ต (.chickxel-asset) แล้วเปิด,Imports a VFX JSON file (.json) or an asset package (.chickxel-asset) and opens it.
+UiStrings.Vfx_ImportTitle,นำเข้า VFX,Import VFX
+UiStrings.Vfx_ImportFilter,ไฟล์ VFX,VFX files
+UiStrings.Vfx_ImportNoVfx,ติดตั้งแพ็กเกจแล้ว แต่ไม่มี VFX อยู่ข้างใน,"The package was installed, but it contains no VFX."
+UiStrings.Vfx_ImportError,นำเข้า VFX ไม่ได้: {reason},Couldn't import the VFX: {reason}
+UiStrings.Vfx_ImportWarnings,นำเข้าแล้ว โดยปรับค่า {count} ค่าให้อยู่ในช่วงที่อนุญาต,Imported with {count} values adjusted to the allowed range.
+UiStrings.Vfx_Publish,เผยแพร่ออนไลน์,Publish online
+UiStrings.Vfx_PublishTip,บันทึก VFX ปัจจุบันและเปิดหน้าต่างเผยแพร่แอสเซ็ต (แบ่งปันในร้านค้าบนเว็บไซต์),Saves the current VFX and opens the asset publish window (share it on the website store).
+UiStrings.Vfx_Delete,ลบ,Delete
+UiStrings.Vfx_DeleteTip,ถามก่อนแล้วลบแอสเซ็ต VFX ปัจจุบัน,"Asks, then deletes the current VFX asset."
+UiStrings.Vfx_Open,เปิด,Open
+UiStrings.Vfx_ReceivedNote,นี่คือ VFX ที่ได้รับ การแก้ไขจะเก็บต้นฉบับไว้และแก้ไขสำเนาของคุณ,This is a received VFX. Editing it keeps the original and edits a copy of yours.
+UiStrings.Vfx_CopiedNote,คัดลอก VFX ที่ได้รับเป็น VFX ของคุณแล้ว ต้นฉบับไม่เปลี่ยน,Copied the received VFX to your VFX. The original is unchanged.
+UiStrings.Vfx_Saved,บันทึก '{name}' แล้ว,Saved '{name}'.
+UiStrings.Vfx_EmitterCount,ตัวปล่อย {count} ตัว,{count} emitters
+UiStrings.Vfx_EmittersTitle,ตัวปล่อย,Emitters
+UiStrings.Vfx_EmittersInfo,ตัวปล่อยหนึ่งตัวคืออนุภาคหนึ่งกลุ่ม (ส่งออกเป็น Particle System ลูกหนึ่งตัวใน Unity และโหนด GPUParticles2D หนึ่งโหนดใน Godot) วาดซ้อนจากบนลงล่าง (ดูค่าลำดับการวาดก่อน) ปุ่มรูปตาใช้เปิดปิด ดับเบิลคลิกเพื่อเปลี่ยนชื่อ,"Each emitter is one group of particles (exported as one child Particle System in Unity, one GPUParticles2D node in Godot). They are layered top to bottom (the draw order value comes first); the eye button turns one on or off. Double-click to rename."
+UiStrings.Vfx_EmitterAdd,เพิ่มตัวปล่อย,Add emitter
+UiStrings.Vfx_EmitterAddTip,เพิ่มตัวปล่อยเริ่มต้นต่อจากตัวที่เลือก (สูงสุด 16 ตัว),Adds a default emitter after the selected one (up to 16).
+UiStrings.Vfx_EmitterDuplicate,ทำสำเนาตัวปล่อย,Duplicate emitter
+UiStrings.Vfx_EmitterDuplicateTip,สร้างตัวปล่อยอีกตัวด้วยการตั้งค่าเดียวกับตัวที่เลือก,Makes another emitter with the same settings as the selected one.
+UiStrings.Vfx_EmitterRename,เปลี่ยนชื่อตัวปล่อย,Rename emitter
+UiStrings.Vfx_EmitterRenameTip,เปลี่ยนชื่อตัวปล่อยที่เลือก (จะเป็นชื่อวัตถุลูกหรือโหนดในเอนจิน),Renames the selected emitter (it becomes the child object or node name in the engine).
+UiStrings.Vfx_EmitterUp,ย้ายขึ้น,Move up
+UiStrings.Vfx_EmitterUpTip,ย้ายตัวปล่อยที่เลือกขึ้นหนึ่งตำแหน่งในรายการ,Moves the selected emitter one place up in the list.
+UiStrings.Vfx_EmitterDown,ย้ายลง,Move down
+UiStrings.Vfx_EmitterDownTip,ย้ายตัวปล่อยที่เลือกลงหนึ่งตำแหน่งในรายการ,Moves the selected emitter one place down in the list.
+UiStrings.Vfx_EmitterDelete,ลบตัวปล่อย,Delete emitter
+UiStrings.Vfx_EmitterDeleteTip,นำตัวปล่อยที่เลือกออก (เลิกทำด้วย Ctrl+Z),Removes the selected emitter (undo with Ctrl+Z).
+UiStrings.Vfx_EmitterEnabledTip,เปิดหรือปิดตัวปล่อยนี้ (ตัวที่ปิดจะไม่อยู่ในตัวอย่างและการส่งออก),Turns this emitter on or off (a disabled emitter is left out of the preview and exports).
+UiStrings.Vfx_SubTargetTag,ย่อย,sub
+UiStrings.Vfx_NoEmitter,ไม่มีตัวปล่อย เพิ่มด้วยปุ่มบวกที่ด้านล่างซ้าย,No emitters. Add one with the plus button at the bottom left.
+UiStrings.Vfx_PlayTip,เล่น (Space),Play (Space)
+UiStrings.Vfx_PauseTip,หยุดชั่วคราว (Space),Pause (Space)
+UiStrings.Vfx_RestartTip,เริ่มใหม่ตั้งแต่ต้น,Restart from the beginning
+UiStrings.Vfx_LoopViewTip,ดูวนซ้ำ: เอฟเฟกต์ที่เล่นครั้งเดียว (ปิดวนซ้ำ) ก็จะเล่นใหม่หลังหยุดสั้น ๆ เมื่อจบ,Loop view: one-shot effects (loop off) also replay after a short pause when they end.
+UiStrings.Vfx_ZoomTip,การซูมตัวอย่าง (ใช้ล้อเมาส์ได้ด้วย),Preview zoom (also with the mouse wheel)
+UiStrings.Vfx_BackDark,มืด,Dark
+UiStrings.Vfx_BackLight,สว่าง,Light
+UiStrings.Vfx_BackChecker,ตารางหมากรุก,Checker
+UiStrings.Vfx_BackgroundTip,พื้นหลังตัวอย่าง (ประกายไฟแบบบวกแสงเห็นชัดบนพื้นมืด),Preview background (additive sparks show best on dark)
+UiStrings.Vfx_GridTip,กริด: เส้นทุกระยะพิกเซลต่อหน่วย (หนึ่งหน่วยของเอนจิน) เส้นสีน้ำเงินคือจุดกำเนิด,"Grid: a line every pixels-per-unit (one engine unit); the blue lines are the origin"
+UiStrings.Vfx_ResetPositionTip,ย้ายเอฟเฟกต์และมุมมองกลับไปที่จุดกำเนิด (ยกเลิกการลาก),Moves the effect and the view back to the origin (undoes dragging).
+UiStrings.Vfx_ReferenceTip,ภาพอ้างอิง: วางเฟรมปัจจุบันของเอกสารในแท็บวาด (รวมเลเยอร์ที่มองเห็น) ไว้ที่ตำแหน่งเอฟเฟกต์ (เพื่อดูเอฟเฟกต์บนตัวละคร),Reference image: places the current frame of the Draw tab's document (visible layers merged) at the effect position (to see an effect on a character).
+UiStrings.Vfx_ReferenceXTip,ระยะเลื่อนแนวนอนของกึ่งกลางภาพอ้างอิงจากตำแหน่งเอฟเฟกต์ (px),Horizontal offset of the reference image center from the effect position (px)
+UiStrings.Vfx_ReferenceYTip,"ระยะเลื่อนแนวตั้งของกึ่งกลางภาพอ้างอิงจากตำแหน่งเอฟเฟกต์ (px, ขึ้นเป็น +)","Vertical offset of the reference image center from the effect position (px, up is +)"
+UiStrings.Vfx_PreviewInfo,ตัวอย่างวาด 1 px ของโลกเป็น 1 พิกเซลแล้วขยายเป็นจำนวนเต็มเท่า ลากด้วยปุ่มซ้ายเพื่อย้ายเอฟเฟกต์ (ตัวปล่อยแบบพื้นที่โลกจะทิ้งรอย) ลากปุ่มกลางหรือขวาเพื่อเลื่อนมุมมอง ล้อเมาส์เพื่อซูม การส่งออกมุ่งให้ในเอนจินดูเหมือนกัน: เวลา ทิศทาง สี ขนาดเหมือนกัน และการเคลื่อนไหวใกล้เคียงกัน,"The preview draws 1 world px as 1 pixel and scales it by a whole number. Left-drag moves the effect (world-space emitters leave a trail), middle- or right-drag pans the view, the wheel zooms. Exports aim to look the same in the engine: same timing, directions, colors and sizes, and nearly the same motion."
+UiStrings.Vfx_Readout,อนุภาค {count} · {time} วิ,{count} particles · {time} s
+UiStrings.Vfx_Export,ส่งออก…,Export…
+UiStrings.Vfx_ExportTip,"ส่งออกเป็น prefab ของ Unity, ซีนของ Godot หรือสไปรต์ชีต","Exports to a Unity prefab, a Godot scene or a sprite sheet."
+UiStrings.Vfx_GroupEffect,เอฟเฟกต์,Effect
+UiStrings.Vfx_Name,ชื่อ,Name
+UiStrings.Vfx_Duration,ความยาว,Duration
+UiStrings.Vfx_DurationTip,ความยาวหนึ่งรอบ (วินาที): ระยะเวลาที่ปล่อยต่อวินาที และเป็นฐานของเวลาปล่อยเป็นชุด,"Length of one cycle (seconds): how long rate emission runs, and the base for burst times"
+UiStrings.Vfx_Loop,วนซ้ำ,Loop
+UiStrings.Vfx_LoopTip,เปิดคือเล่นวนซ้ำ (ไฟ ออร่า สภาพอากาศ) ปิดคือเล่นครั้งเดียว (ระเบิด ฟัน โดนโจมตี),"On repeats (fire, aura, weather); off plays once (explosion, slash, hit)"
+UiStrings.Vfx_Ppu,พิกเซลต่อหน่วย,Pixels per unit
+UiStrings.Vfx_PpuTip,หนึ่งหน่วยของเอนจินเท่ากับกี่พิกเซล (ให้ตรงกับ Pixels Per Unit ของสไปรต์ใน Unity),How many pixels one engine unit is (match your Unity sprites' Pixels Per Unit)
+UiStrings.Vfx_PpuInfo,ค่าทั้งหมดเป็นพิกเซล (px) และ +y คือขึ้น เมื่อส่งออกไป Unity จะแปลงเป็นหน่วยด้วยค่านี้ ส่วน Godot ใช้พิกเซลตามเดิม กริดตัวอย่างก็ใช้ระยะนี้,"All values are in pixels (px) with +y up. Exporting to Unity converts them to units with this value; Godot uses pixels as they are. The preview grid uses this spacing too."
+UiStrings.Vfx_GroupEmitter,ตัวปล่อย,Emitter
+UiStrings.Vfx_Enabled,เปิดใช้,Enabled
+UiStrings.Vfx_Blend,การผสม,Blend
+UiStrings.Vfx_BlendAlpha,ปกติ,Normal
+UiStrings.Vfx_BlendAdditive,บวกแสง (เรืองแสง),Additive (glow)
+UiStrings.Vfx_BlendTip,ปกติคือทับด้วยอัลฟา บวกแสงคือเพิ่มความสว่างสำหรับประกายไฟและแสงวาบ,"Normal covers with alpha; additive brightens for glowing sparks and flashes"
+UiStrings.Vfx_Order,ลำดับการวาด,Draw order
+UiStrings.Vfx_OrderTip,"ค่ามากวาดอยู่ด้านบน (Unity Order in Layer, Godot z_index)","Higher draws on top (Unity Order in Layer, Godot z_index)."
+UiStrings.Vfx_SubTargetNote,นี่คือเป้าหมายตัวปล่อยย่อยของตัวปล่อยอื่น จึงไม่ปล่อยเอง จะออกมาเมื่ออนุภาคแม่สั่งเท่านั้น,"This is another emitter's sub-emitter target, so it doesn't emit on its own; it only appears when parent particles trigger it."
+UiStrings.Vfx_GroupEmission,การปล่อย,Emission
+UiStrings.Vfx_Rate,อัตราปล่อย,Rate
+UiStrings.Vfx_RateTip,จำนวนอนุภาคต่อวินาทีตลอดความยาวเอฟเฟกต์ (0 = ปล่อยเป็นชุดอย่างเดียว),Particles emitted per second during the effect duration (0 = bursts only)
+UiStrings.Vfx_Bursts,ปล่อยเป็นชุด,Bursts
+UiStrings.Vfx_BurstTimeTip,เวลาที่ปล่อยชุดในแต่ละรอบ (วินาที),When the burst fires within each cycle (seconds)
+UiStrings.Vfx_BurstCountTip,จำนวนที่ปล่อยพร้อมกัน,How many to emit at once
+UiStrings.Vfx_BurstRemoveTip,นำชุดนี้ออก,Remove this burst
+UiStrings.Vfx_BurstAdd,เพิ่มชุดปล่อย,Add burst
+UiStrings.Vfx_BurstAddTip,เพิ่มการปล่อยชุดที่ปล่อยอนุภาคจำนวนมากพร้อมกันตามเวลาที่กำหนด (สูงสุด 16),Adds a burst that emits many particles at once at a set time (up to 16).
+UiStrings.Vfx_Max,อนุภาคสูงสุด,Max particles
+UiStrings.Vfx_MaxTip,จำนวนอนุภาคสูงสุดที่มีชีวิตพร้อมกัน,Maximum number of particles alive at once
+UiStrings.Vfx_Delay,หน่วงเวลาเริ่ม,Start delay
+UiStrings.Vfx_DelayTip,เวลาตั้งแต่เอฟเฟกต์เริ่มจนตัวปล่อยนี้เริ่ม (วินาที ครั้งแรกเท่านั้นแม้จะวนซ้ำ),"Time from the effect start until this emitter starts (seconds; only once, even when looping)"
+UiStrings.Vfx_GroupLifetime,อายุและพื้นที่,Lifetime & space
+UiStrings.Vfx_Lifetime,อายุ,Lifetime
+UiStrings.Vfx_LifetimeTip,ระยะเวลาที่อนุภาคหนึ่งมีชีวิต (วินาที ถ้าเป็นช่วงจะสุ่มต่ออนุภาค),"How long one particle lives (seconds; a range picks a random value per particle)"
+UiStrings.Vfx_WorldSpace,พื้นที่โลก (ทิ้งรอย),World space (leaves a trail)
+UiStrings.Vfx_WorldSpaceInfo,เมื่อเปิด อนุภาคจะอยู่ที่จุดเกิด ย้ายเอฟเฟกต์แล้วจะทิ้งรอยไว้ข้างหลัง (ฝุ่นจากก้าวเดิน ควันขีปนาวุธ) เมื่อปิด อนุภาคจะเคลื่อนไปพร้อมเอฟเฟกต์ (ออร่า ไฟบนตัว) ลองลากเอฟเฟกต์ในตัวอย่างดู,"When on, particles stay where they were born, so moving the effect leaves them behind like a trail (footstep dust, missile smoke). When off, they move with the effect (auras, fire on a body). Try dragging the effect in the preview."
+UiStrings.Vfx_GroupShape,รูปร่าง,Shape
+UiStrings.Vfx_ShapeKind,รูปร่างจุดเกิด,Spawn shape
+UiStrings.Vfx_ShapePoint,จุด,Point
+UiStrings.Vfx_ShapeCircle,วงกลม,Circle
+UiStrings.Vfx_ShapeRing,วงแหวน,Ring
+UiStrings.Vfx_ShapeBox,กล่อง,Box
+UiStrings.Vfx_ShapeLine,เส้น,Line
+UiStrings.Vfx_Radius,รัศมี,Radius
+UiStrings.Vfx_Thickness,ความหนาแถบ,Band thickness
+UiStrings.Vfx_ThicknessTip,ความหนาแถบเทียบกับรัศมี (0% = ขอบอย่างเดียว 100% = ทั้งวง),"Band thickness relative to the radius (0% = edge only, 100% = whole disc)"
+UiStrings.Vfx_Arc,ส่วนโค้ง,Arc
+UiStrings.Vfx_ArcTip,ส่วนโค้งของวงกลมหรือวงแหวน (360° = หนึ่งรอบ ทวนเข็มนาฬิกาจากด้านขวา มุมเป็นจุดเริ่ม),"Arc of the circle or ring (360° = full turn, counterclockwise from the right; the angle sets the start)"
+UiStrings.Vfx_BoxSize,ขนาด,Size
+UiStrings.Vfx_LineLength,ความยาว,Length
+UiStrings.Vfx_ShapeAngle,มุม,Angle
+UiStrings.Vfx_ShapeAngleTip,มุมหมุนรูปร่าง (° ทวนเข็มนาฬิกาเป็น +) หมุนกล่องหรือเส้น ส่วนวงกลมหรือวงแหวนคือจุดเริ่มส่วนโค้ง,"Shape rotation (°, counterclockwise +): rotates a box or line; for a circle or ring it is where the arc starts"
+UiStrings.Vfx_Offset,ระยะเลื่อน,Offset
+UiStrings.Vfx_OffsetTip,"ระยะจากกึ่งกลางรูปร่างถึงจุดกำเนิดเอฟเฟกต์ (px, +y คือขึ้น)","Distance of the shape center from the effect origin (px, +y up)"
+UiStrings.Vfx_GroupVelocity,ความเร็ว,Velocity
+UiStrings.Vfx_Direction,ทิศทาง,Direction
+UiStrings.Vfx_DialTip,"คลิกหรือลากเพื่อตั้งทิศทาง (0° = ขวา, 90° = ขึ้น, Shift = ทีละ 15°) รูปพัดจาง ๆ คือการกระจาย","Click or drag to set the direction (0° = right, 90° = up, Shift = 15° steps). The faint wedge is the spread."
+UiStrings.Vfx_Spread,การกระจาย,Spread
+UiStrings.Vfx_SpreadTip,มุมกระจายไปแต่ละข้างของทิศทาง (180° = ทุกทิศ),Angle to each side of the direction (180° = all directions)
+UiStrings.Vfx_Speed,อัตราเร็ว,Speed
+UiStrings.Vfx_SpeedTip,อัตราเร็วเริ่มต้นตามทิศทาง,Initial speed along the direction
+UiStrings.Vfx_RadialSpeed,อัตราเร็วแนวรัศมี,Radial speed
+UiStrings.Vfx_RadialSpeedTip,อัตราเร็วเริ่มต้นออกจากกึ่งกลางรูปร่าง (ค่าลบ = เข้าใน ระเบิดออกนอก ดูดเข้าใน),"Initial speed outward from the shape center (negative = inward; explosions go out, suction goes in)"
+UiStrings.Vfx_GroupForces,แรง,Forces
+UiStrings.Vfx_Gravity,แรงโน้มถ่วง,Gravity
+UiStrings.Vfx_GravityTip,ความเร่งคงที่ (px/s²),Constant acceleration (px/s²)
+UiStrings.Vfx_GravityInfo,+y คือขึ้น จึงใช้ y ติดลบให้ตกลง (เช่น −200) y บวกทำให้ควันและไฟลอยขึ้น,"+y is up, so use a negative y to make things fall (for example −200). A positive y makes smoke and fire rise."
+UiStrings.Vfx_RadialAccel,ความเร่งแนวรัศมี,Radial accel
+UiStrings.Vfx_RadialAccelTip,ความเร่งออกจากศูนย์กลาง (ค่าลบ = ดึงเข้า),Acceleration away from the center (negative = pulls in)
+UiStrings.Vfx_TangentialAccel,ความเร่งแนวสัมผัส,Tangential accel
+UiStrings.Vfx_TangentialAccelTip,ความเร่งหมุนรอบศูนย์กลาง (+ = ทวนเข็มนาฬิกา วังวน พายุหมุน),"Acceleration around the center (+ = counterclockwise; swirls, vortexes)"
+UiStrings.Vfx_Drag,แรงต้าน,Drag
+UiStrings.Vfx_DragTip,"ความเร็วลดลง e^(−ค่า) เท่าทุกวินาที (0 = ไม่มี, 2–4 หยุดเร็ว)","Speed shrinks by e^(−value) every second (0 = none; 2–4 stops quickly)."
+UiStrings.Vfx_Noise,สั่นไหว,Noise
+UiStrings.Vfx_NoiseTip,"ความแรงของการสั่นไหว (px/s, 0 = ปิด หิ่งห้อย ฝุ่น ลูกไฟ)","Noise strength (px/s, 0 = off; fireflies, dust, embers)"
+UiStrings.Vfx_NoiseFrequency,ความถี่,Frequency
+UiStrings.Vfx_NoiseFrequencyTip,ความถี่การสั่นไหว (1/s ยิ่งสูงยิ่งสั่นละเอียด),"Noise frequency (1/s; higher jitters more finely)"
+UiStrings.Vfx_GroupRotationSize,การหมุนและขนาด,Rotation & size
+UiStrings.Vfx_StartRotation,การหมุนเริ่มต้น,Start rotation
+UiStrings.Vfx_Spin,ความเร็วหมุน,Spin
+UiStrings.Vfx_SpinTip,"ความเร็วหมุน (°/s, + = ทวนเข็มนาฬิกา)","Spin speed (°/s, + = counterclockwise)"
+UiStrings.Vfx_Align,หันตามทิศการเคลื่อนที่,Align to velocity
+UiStrings.Vfx_AlignTip,เมื่อเปิด ภาพจะหันไปทางที่เคลื่อนที่ (เส้นประกาย ฝน ลูกศร) แทนการหมุนเริ่มต้นและความเร็วหมุน ด้านขวาของภาพคือด้านหน้า,"When on, the image faces where it moves (streaks, rain, arrows), instead of start rotation and spin. The image's right side is its front."
+UiStrings.Vfx_StartSize,ขนาดเริ่มต้น,Start size
+UiStrings.Vfx_StartSizeTip,ตัวคูณขนาดพิกเซลเดิมของภาพ (1 = ตามเดิม),Multiplier of the image's own pixel size (1 = as is)
+UiStrings.Vfx_SizeOverLife,ขนาดตามอายุ,Size over life
+UiStrings.Vfx_CurveTop,ค่าบน,Top
+UiStrings.Vfx_CurveTopTip,ค่าที่ด้านบนของพื้นที่เส้นโค้ง (กี่เท่าของขนาดเริ่มต้น),Value at the top of the curve area (how many times the start size)
+UiStrings.Vfx_CurvePresets,รูปแบบ,Shapes
+UiStrings.Vfx_CurvePresetsTip,เปลี่ยนเส้นโค้งเป็นแบบที่ใช้บ่อย,Replaces the curve with a common one.
+UiStrings.Vfx_CurveConstant,คงที่,Constant
+UiStrings.Vfx_CurveShrink,หดลง,Shrink
+UiStrings.Vfx_CurveGrow,ขยายขึ้น,Grow
+UiStrings.Vfx_CurvePop,ผุดขึ้นแล้วหายไป,Pop and fade
+UiStrings.Vfx_CurvePulse,เต้นเป็นจังหวะ,Pulse
+UiStrings.Vfx_CurveInfo,แนวนอน = อายุ (ซ้ายเกิด → ขวาหายไป) แนวตั้ง = ตัวคูณขนาดเริ่มต้น ลากจุด ดับเบิลคลิกที่ว่างเพื่อเพิ่มจุด (สูงสุด 8) คลิกขวาที่จุดกลางเพื่อลบ จุดเชื่อมด้วยเส้นตรงและส่งออกไปยังเอนจินด้วยเส้นโค้งเดียวกัน,"Horizontal = lifetime (left born → right dies), vertical = multiplier of the start size. Drag points, double-click empty space to add one (up to 8), right-click a middle point to remove it. Points are joined by straight lines and exported to engines as the same curve."
+UiStrings.Vfx_GroupColor,สี,Color
+UiStrings.Vfx_StartColor,สีเริ่มต้น,Start color
+UiStrings.Vfx_StartColorInfo,เมื่ออนุภาคเกิด จะสุ่มสีจากตำแหน่งหนึ่งในไล่สีนี้ (ถ้าสีเดียวให้ทั้งสองจุดเป็นสีเดียวกัน) สีจะคูณกับภาพสีขาว,"When a particle is born it takes the color at a random point of this gradient (for a single color, give both stops the same color). It multiplies the white image."
+UiStrings.Vfx_ColorOverLife,สีตามอายุ,Color over life
+UiStrings.Vfx_ColorOverLifeInfo,สีที่คูณกับสีเริ่มต้นจากซ้าย (เกิด) ไปขวา (หายไป) ตั้งอัลฟาสุดท้ายเป็น 0 เพื่อให้ค่อย ๆ จางหาย,Color multiplied with the start color from left (born) to right (dies). Set the last alpha to 0 to fade out.
+UiStrings.Vfx_GradientInfo,คลิกเครื่องหมายใต้แถบเพื่อเลือกจุดนั้น ลากไปด้านข้างเพื่อย้าย ดับเบิลคลิกแถบเพื่อเพิ่มจุด (สูงสุด 8) คลิกขวาเพื่อลบ คลิกช่องสีเพื่อเปิดตัวแก้ไขสีรวมถึงอัลฟา,"Click a marker below the bar to select that stop, drag it sideways to move it. Double-click the bar to add a stop (up to 8), right-click to remove. Click the color box to open the color editor, alpha included."
+UiStrings.Vfx_GradientRemoveTip,ลบจุดที่เลือก (เหลืออย่างน้อยสองจุด),Remove the selected stop (two always remain)
+UiStrings.Vfx_RangeMinTip,ค่าต่ำสุด (ถ้าเป็นค่าเดียว ค่าสูงสุดจะเปลี่ยนตาม),"Minimum (when it's a single value, the maximum follows)"
+UiStrings.Vfx_RangeMaxTip,ค่าสูงสุด (แต่ละอนุภาคสุ่มค่าระหว่างต่ำสุดถึงสูงสุด),Maximum (each particle picks a random value between min and max)
+UiStrings.Vfx_GroupTexture,เท็กซ์เจอร์,Texture
+UiStrings.Vfx_Texture,ภาพ,Image
+UiStrings.Vfx_TexturePickTip,คลิกเพื่อเลือกจากภาพในตัวและภาพที่เพิ่มใน VFX นี้ (คลิกขวาที่ภาพที่เพิ่มเพื่อลบ),Click to choose from the built-in images and the images added to this VFX (right-click an added image to remove it).
+UiStrings.Vfx_TexturesBuiltin,ในตัว (สีขาว สีมาจากสีเริ่มต้น),"Built-in (white; color comes from the start color)"
+UiStrings.Vfx_TexturesOwn,ภาพใน VFX นี้,Images in this VFX
+UiStrings.Vfx_TexturesOwnEmpty,ยังไม่มี เพิ่มจากเอกสารวาดหรือ PNG ด้วยปุ่มด้านล่าง,None yet. Add one from the Draw document or a PNG with the buttons below.
+UiStrings.Vfx_TextureRemove,ลบภาพนี้,Remove this image
+UiStrings.Vfx_TextureFromLayer,เลเยอร์ปัจจุบัน,Current layer
+UiStrings.Vfx_TextureFromLayerTip,เพิ่มเลเยอร์ปัจจุบันที่เฟรมปัจจุบันของเอกสารในแท็บวาด (ตัดเฉพาะส่วนที่วาด) ลงใน VFX นี้และใช้กับตัวปล่อยนี้ วาดภาพอนุภาคเป็นสีขาวเพื่อให้สีเริ่มต้นย้อมได้,Adds the current layer at the current frame of the Draw tab's document (cropped to what's drawn) to this VFX and uses it for this emitter. Draw particle images in white so the start color can tint them.
+UiStrings.Vfx_TextureFromFrames,เฟรมของเอกสาร,Document frames
+UiStrings.Vfx_TextureFromFramesTip,เพิ่มทุกเฟรมของเอกสารในแท็บวาด (รวมเลเยอร์ที่มองเห็น) เป็นเฟรมแอนิเมชัน โดยตัดพื้นที่เดียวกันทุกเฟรมจึงไม่สั่น ตั้งการเล่นเฟรมได้ด้านล่าง,"Adds all frames of the Draw tab's document (visible layers merged) as animation frames, all cropped to the same area so they don't jitter. Set frame playback below."
+UiStrings.Vfx_TextureFromFile,เพิ่มภาพจาก PNG,Add image from PNG
+UiStrings.Vfx_TextureFromFileTip,เพิ่มไฟล์ PNG หนึ่งไฟล์ลงใน VFX นี้และใช้กับตัวปล่อยนี้,Adds one PNG file to this VFX and uses it for this emitter.
+UiStrings.Vfx_TextureNoDocument,ไม่มีเอกสารเปิดอยู่ในแท็บวาด,No document is open in the Draw tab.
+UiStrings.Vfx_TextureEmpty,ไม่มีพิกเซลที่วาดไว้,There are no drawn pixels.
+UiStrings.Vfx_TextureTooBig,แผ่นภาพใหญ่เกินไป (กว้างและสูงได้ถึง {max}px) วาดให้เล็กลงหรือลดจำนวนเฟรม,The image sheet is too large (up to {max}px wide and high). Draw smaller or use fewer frames.
+UiStrings.Vfx_TextureTooMany,VFX หนึ่งรายการมีภาพได้สูงสุด {max} ภาพ ลบภาพที่ไม่ใช้ออก,A VFX can hold up to {max} images. Remove unused ones.
+UiStrings.Vfx_TextureLoadError,อ่านภาพไม่ได้: {reason},Couldn't read the image: {reason}
+UiStrings.Vfx_FrameCount,{count} เฟรม,{count} frames
+UiStrings.Vfx_FrameMode,การเล่นเฟรม,Frame playback
+UiStrings.Vfx_FrameModeTip,วิธีเปลี่ยนเฟรมเมื่อภาพมีหลายเฟรม,How frames advance when the image has several
+UiStrings.Vfx_FrameOverLifetime,หนึ่งครั้งตลอดอายุ,Once over lifetime
+UiStrings.Vfx_FrameFps,วนซ้ำตามอัตราเฟรม,Loop at a frame rate
+UiStrings.Vfx_FrameRandom,เฟรมสุ่มหนึ่งเฟรม,One random frame
+UiStrings.Vfx_FrameRate,อัตราเฟรม,Frame rate
+UiStrings.Vfx_GroupTrail,หาง,Trail
+UiStrings.Vfx_TrailOn,วาดหาง,Draw a trail
+UiStrings.Vfx_TrailTip,วาดเส้นตามทางที่อนุภาคผ่านมา (ดาวตก วิถีดาบ) ใช้สีของอนุภาค,"Draws a line along where each particle has been (shooting stars, blade arcs). It uses the particle's color."
+UiStrings.Vfx_TrailLifetime,ความยาว,Length
+UiStrings.Vfx_TrailLifetimeTip,ความยาวหาง (วินาที: ย้อนไปถึงตำแหน่งเมื่อเวลานั้นก่อน),Trail length (seconds: back to where the particle was this long ago)
+UiStrings.Vfx_TrailWidth,ความกว้าง,Width
+UiStrings.Vfx_TrailWidthTip,ความกว้างหาง (px ที่หัว และเรียวลงไปถึงปลาย),"Trail width (px at the head; it tapers toward the end)"
+UiStrings.Vfx_GroupSub,ตัวปล่อยย่อย,Sub-emitter
+UiStrings.Vfx_SubTarget,ตัวปล่อยที่จะให้ปล่อย,Emitter to spawn
+UiStrings.Vfx_SubNone,ไม่มี,None
+UiStrings.Vfx_SubInfo,อนุภาคแต่ละตัวของตัวปล่อยนี้จะปล่อยอนุภาคของตัวปล่อยอื่น (พลุแตกเป็นประกายไฟ หยดฝนกระเซ็น) ตัวปล่อยเป้าหมายจะไม่ปล่อยเอง ออกมาจากที่นี่เท่านั้น ได้ชั้นเดียว (เป้าหมายต้องไม่มีตัวปล่อยย่อยของตัวเอง),"Each particle of this emitter spawns particles of another emitter (fireworks bursting into sparks, raindrops splashing). The target emitter doesn't emit on its own, only from here. Only one level is allowed (the target can't have its own sub-emitter)."
+UiStrings.Vfx_SubTrigger,เมื่อใด,When
+UiStrings.Vfx_SubDeath,เมื่อหายไป,On death
+UiStrings.Vfx_SubBirth,เมื่อเกิด,On birth
+UiStrings.Vfx_SubCount,จำนวน,Count
+UiStrings.Vfx_SubIsTargetNote,ตัวปล่อยนี้เป็นเป้าหมายของตัวปล่อยอื่น จึงมีตัวปล่อยย่อยไม่ได้,"This emitter is another emitter's target, so it can't have a sub-emitter."
+UiStrings.Vfx_UnitSeconds,วิ,s
+UiStrings.Vfx_UnitPerSecond,/วิ,/s
+UiStrings.Vfx_UnitSpeed,px/s,px/s
+UiStrings.Vfx_UnitAccel,px/s²,px/s²
+UiStrings.Vfx_UnitDegPerSecond,°/s,°/s
+UiStrings.Vfx_UnitFps,fps,fps
+UiStrings.Vfx_ExportTitle,ส่งออก VFX,Export VFX
+UiStrings.Vfx_ExportButton,ส่งออก,Export
+UiStrings.Vfx_ExportTarget,เป้าหมาย,Target
+UiStrings.Vfx_TargetUnity,Prefab ของ Unity,Unity prefab
+UiStrings.Vfx_TargetUnityInfo,เขียน prefab (.prefab) ที่มีวัตถุลูก Particle System หนึ่งตัวต่อตัวปล่อย พร้อมแมทีเรียลและเท็กซ์เจอร์ (ฟิลเตอร์ point ไม่บีบอัด) การส่งออกซ้ำจะใช้ GUID เดิม prefab ที่วางในซีนจึงยังเชื่อมอยู่ โฟลเดอร์ต้องอยู่ใน Assets ของโปรเจกต์ Unity,"Writes a prefab (.prefab) with one Particle System child object per emitter, plus materials and textures (point filter, no compression). Re-exporting keeps the same GUIDs, so prefabs placed in scenes stay linked. The folder must be inside a Unity project's Assets."
+UiStrings.Vfx_TargetGodot,ซีน Godot 4,Godot 4 scene
+UiStrings.Vfx_TargetGodotInfo,เขียนซีน (.tscn) ที่มีโหนด GPUParticles2D (ParticleProcessMaterial) หนึ่งโหนดต่อตัวปล่อย พร้อมเท็กซ์เจอร์ PNG ถ้าโฟลเดอร์อยู่ในโปรเจกต์ Godot (โฟลเดอร์ที่มี project.godot) การอ้างอิงจะใช้พาธ res://,"Writes a scene (.tscn) with one GPUParticles2D node (ParticleProcessMaterial) per emitter, plus PNG textures. If the folder is inside a Godot project (the folder with project.godot), references use res:// paths."
+UiStrings.Vfx_TargetSheet,สไปรต์ชีต,Sprite sheet
+UiStrings.Vfx_TargetSheetInfo,อบเอฟเฟกต์เป็นภาพเฟรม แล้วเขียน PNG ชีตหนึ่งไฟล์และ JSON (กรอบเฟรม ระยะเวลา จุดหมุน) ใช้เป็นแอนิเมชันในเอนจินหรือเครื่องมือที่ไม่มีระบบอนุภาค,"Bakes the effect into frame images and writes one sheet PNG plus a JSON (frame rectangles, durations, pivot). Use it as an animation in engines or tools without particle systems."
+UiStrings.Vfx_ExportLocation,ตำแหน่ง,Location
+UiStrings.Vfx_ExportFolder,โฟลเดอร์,Folder
+UiStrings.Vfx_ExportBrowse,เลือกโฟลเดอร์,Choose folder
+UiStrings.Vfx_UnityProject,โปรเจกต์ Unity…,Unity project…
+UiStrings.Vfx_UnityProjectTip,เลือกโปรเจกต์ที่ลงทะเบียนใน Unity Hub แล้วส่งออกไปยังโฟลเดอร์ Assets (หรือโฟลเดอร์ VFX ถ้ามี),Pick a project registered in Unity Hub and export into its Assets folder (or its VFX folder if there is one).
+UiStrings.Vfx_GodotProject,โปรเจกต์ Godot,Godot project
+UiStrings.Vfx_GodotProjectTip,เลือกจากโปรเจกต์ล่าสุดในตัวจัดการโปรเจกต์ Godot แล้วส่งออกไปยังโฟลเดอร์นั้น,Pick from the Godot project manager's recent projects and export into that folder.
+UiStrings.Vfx_GodotNoProjects,ไม่พบโปรเจกต์ Godot ล่าสุด,No recent Godot projects found
+UiStrings.Vfx_ExportName,ชื่อไฟล์,File name
+UiStrings.Vfx_ExportFps,อัตราเฟรม,Frame rate
+UiStrings.Vfx_ExportFpsInfo,จำนวนเฟรมต่อวินาทีที่จะอบ เอฟเฟกต์วนซ้ำจะอบหนึ่งรอบ เอฟเฟกต์ครั้งเดียวจะอบจนจบ (สูงสุด 10 วินาที),"Frames per second to bake. Looping effects bake one cycle; one-shot effects bake until they end (up to 10 s)."
+UiStrings.Vfx_ExportFiles,ไฟล์ที่จะเขียน,Files to write
+UiStrings.Vfx_ExportNoFolder,เลือกโฟลเดอร์ที่จะส่งออก,Choose a folder to export to.
+UiStrings.Vfx_ExportOverwrite,(เขียนทับ),(overwrite)
+UiStrings.Vfx_ExportNotUnity,โฟลเดอร์นี้ดูเหมือนไม่ได้อยู่ใน Assets ของโปรเจกต์ Unity ส่งออกไว้ใน Assets เพื่อให้ Unity อ่านไฟล์ได้,This folder doesn't seem to be inside a Unity project's Assets. Export inside Assets so Unity picks up the files.
+UiStrings.Vfx_ExportNotGodot,ไม่มี project.godot เหนือโฟลเดอร์นี้ เท็กซ์เจอร์จึงอ้างอิงด้วยพาธสัมพัทธ์ ส่งออกไว้ในโปรเจกต์ Godot เพื่อใช้พาธ res://,"There's no project.godot above this folder, so textures are linked with relative paths. Export inside a Godot project to use res:// paths."
+UiStrings.Vfx_ExportOpenFolder,เปิดโฟลเดอร์หลังส่งออก,Open the folder after exporting
+UiStrings.Vfx_ExportError,ส่งออกไม่ได้: {reason},Couldn't export: {reason}
+UiStrings.Vfx_ExportDone,ส่งออก {count} ไฟล์ไปที่ {folder} แล้ว,Exported {count} files to {folder}
+UiStrings.Vfx_AssetsFilter,VFX,VFX
+UiStrings.Vfx_AssetsKind,VFX,VFX
+UiStrings.Vfx_AssetsContents,VFX: {0},VFX: {0}
+UiStrings.Vfx_AssetsEmitterCount,ตัวปล่อย {0} ตัว,{0} emitters
+UiStrings.Vfx_AssetsOpen,เปิดใน VFX,Open in VFX
+UiStrings.Vfx_AssetsOpenTip,เปิดเอฟเฟกต์นี้ในหน้า VFX ของแท็บเวิร์กช็อป,Open this effect on the VFX page of the Maker tab
+UiStrings.VfxAi_Title,AI VFX,VFX AI
+UiStrings.VfxAi_ButtonTip,เปิดหรือปิดแผง AI ทางขวา อธิบายเอฟเฟกต์ที่ต้องการ แล้ว AI จะสร้างในแท็บนี้และปรับแต่งขณะดูตัวอย่าง (ใช้การเข้าสู่ระบบ Claude Code หรือ Codex เดียวกับแชต AI),Opens or closes the AI panel on the right. Describe the effect you want and the AI builds it in this tab and refines it while looking at the preview (same Claude Code or Codex login as the AI chat).
+UiStrings.VfxAi_Intro,"อธิบายเอฟเฟกต์อนุภาคที่ต้องการ (เช่น ระเบิดไฟสำหรับตัวละคร 32px, การโจมตีเวทสีฟ้า, หิมะที่ตกเบา ๆ) AI จะเริ่มจากพรีเซ็ตหรือเอฟเฟกต์ปัจจุบัน ตั้งค่าตัวปล่อย สี และพื้นผิว แล้วปรับแต่งขณะดูตัวอย่าง การเปลี่ยนแต่ละครั้งคือการเลิกทำหนึ่งขั้น การส่งออกไปยัง Unity, Godot หรือสไปรต์ชีตทำได้ด้วยปุ่มส่งออก","Describe the particle effect you want (for example: a fiery explosion for a 32px character, a blue magic hit, gently falling snow). The AI starts from a preset or the current effect, sets emitters, colors and textures, and refines them while looking at the preview. Each change is one undo step. Exporting to Unity, Godot or a sprite sheet is done with the Export button."
+UiStrings.VfxAi_Watermark,"ตัวอย่าง: เอฟเฟกต์ประกายไฟเมื่อโจมตีโดนขนาดเล็ก (Enter เพื่อส่ง, Shift+Enter เพื่อขึ้นบรรทัดใหม่)","For example: a small hit spark effect (Enter to send, Shift+Enter for a new line)"
+UiStrings.VfxAi_AttachPreviewTip,แนบหนึ่งเฟรมของตัวอย่างเอฟเฟกต์,Attach a frame of the effect preview.
+UiStrings.VfxAi_NoPreview,เอฟเฟกต์ยังไม่มีภาพให้แนบ,The effect shows nothing to attach yet.
+UiStrings.Ai_Vfx_Closed,แท็บ VFX ไม่ได้เปิดอยู่ ขอให้ผู้ใช้เปิดแท็บ VFX,The VFX tab isn't open. Ask the user to open the VFX tab.
+UiStrings.Ai_Scope_VfxOnly,{tool}: ใช้ไม่ได้ใน AI VFX ทำได้เพียงดูภาพที่เปิดอยู่และเปลี่ยนเอฟเฟกต์ในแท็บ VFX,{tool}: not available in the VFX AI. It can only look at the open drawing and change the effect in the VFX tab.
+UiStrings.Ai_Vfx_Applied,นำไปใช้ในแท็บ VFX แล้ว: {name} (เลิกทำได้หนึ่งขั้น),Applied to the VFX tab: {name} (one undo step).
+UiStrings.Ai_Vfx_Picture,"แถบตัวอย่าง: {frames} เฟรมที่ {times} วินาที จากซ้ายไปขวา เฟรมละ {width}×{height} px, {zoom}","Preview strip: {frames} frames at {times} s, left to right, each {width}×{height} px, {zoom}."
+UiStrings.Ai_Vfx_Warnings,ปรับแล้ว: {list},Adjusted: {list}
+UiStrings.Ai_Vfx_NoEmitter,"ไม่มีตัวปล่อยชื่อ ""{name}"" ตัวปล่อย: {names}","There is no emitter named ""{name}"". Emitters: {names}"
+UiStrings.Ai_Vfx_NoPreset,"ไม่มีพรีเซ็ต ""{id}"" ดู list_vfx_presets","There is no preset ""{id}"". See list_vfx_presets."
+UiStrings.Ai_Vfx_BadArgs,ค่าไม่ถูกต้อง: {detail},Wrong value: {detail}
+UiStrings.Ai_Vfx_TextureSet,"ตั้งพื้นผิว ""{id}"" แล้ว ({width}×{height} px, {frames} เฟรม), {zoom} ตั้ง texture ของตัวปล่อยเป็น id นี้เพื่อใช้งาน","Texture ""{id}"" set ({width}×{height} px, {frames} frames), {zoom}. Set an emitter's texture to this id to use it."
+UiStrings.Vfx_GroupRibbon,ริบบิ้น,Ribbon
+UiStrings.Vfx_Kind,ชนิด,Kind
+UiStrings.Vfx_KindParticles,อนุภาค,Particles
+UiStrings.Vfx_KindRibbon,ริบบิ้น,Ribbon
+UiStrings.Vfx_KindTip,ชนิดตัวปล่อย: กลุ่มอนุภาค หรือริบบิ้นที่วาดเส้นทางที่ตำแหน่งเอฟเฟกต์ผ่านมาเป็นแถบ (รอยฟันดาบ รอยการเคลื่อนที่),"Emitter kind: a swarm of particles, or a ribbon that draws the path the effect position travelled as a band (sword-swing trails, movement streaks)."
+UiStrings.Vfx_KindInfo,ริบบิ้นจะเห็นเฉพาะตอนที่เอฟเฟกต์เคลื่อนที่: เลือกการเคลื่อนไหว (ฟาด พุ่ง …) เหนือพรีวิว หรือลากในพรีวิว ในแท็บแอนิเมชันจะตามวัตถุที่ติดอยู่ ส่งออกเป็น Trail Renderer (Unity) หรือ Line2D (Godot),"A ribbon shows only while the effect moves: pick a motion (Swing, Dash …) above the preview or drag in the preview. In the Animation tab it follows the object it is attached to. Exported as a Trail Renderer (Unity) or a Line2D (Godot)."
+UiStrings.Vfx_RibbonLength,ความยาว,Length
+UiStrings.Vfx_RibbonLengthTip,ความยาวริบบิ้น (วินาที): แถบจะยาวย้อนไปถึงตำแหน่งที่เอฟเฟกต์อยู่เมื่อเวลานี้ก่อน,Ribbon length in seconds: the band reaches back to where the effect was this long ago.
+UiStrings.Vfx_RibbonWidth,ความกว้าง,Width
+UiStrings.Vfx_RibbonWidthTip,ความกว้างที่หัว (px) ค่อย ๆ เรียวลงเป็น 0 ที่หาง,"Width at the head (px), tapering to 0 at the tail."
+UiStrings.Vfx_RibbonOffsetTip,"จากตำแหน่งเอฟเฟกต์ไปยังจุดที่ริบบิ้นตาม (px, +y ขึ้น) หมุนไปพร้อมเอฟเฟกต์ เช่น ปลายดาบ","From the effect position to the point the ribbon follows (px, +y up). Rotates with the effect — e.g. the blade tip."
+UiStrings.Vfx_RibbonWorldInfo,เปิด: เส้นทางค้างอยู่ในโลกและกลายเป็นหาง (ปกติ) ปิด: แถบเคลื่อนไปพร้อมเอฟเฟกต์,On: the path stays in the world and forms a trail (usual). Off: the band moves along with the effect.
+UiStrings.Vfx_RibbonNote,สี = สีเริ่มต้น (คีย์แรก) × สีตามอายุ (หัว 0 → หาง 1),Colour = start colour (its first key) × colour over life (head 0 → tail 1).
+UiStrings.Vfx_RateOverDistance,อัตราตามระยะทาง,Rate over distance
+UiStrings.Vfx_RateOverDistanceTip,จำนวนอนุภาคที่ปล่อยต่อทุก 1px ที่ตำแหน่งเอฟเฟกต์เคลื่อนที่ (บวกกับอัตราต่อวินาที),Particles emitted per pixel the effect position moves (added to the rate per second).
+UiStrings.Vfx_RateOverDistanceInfo,ปล่อยเฉพาะตอนเคลื่อนที่ เช่น ฝุ่นตอนวิ่ง ภาพติดตาตอนพุ่ง อนุภาคจะกระจายเท่า ๆ กันตามเส้นทางแม้เคลื่อนที่เร็ว Godot ไม่มีความสามารถนี้และปล่อยตามเวลาเท่านั้น,"Emits only while moving — dust when running, dash afterimages. Particles are spread evenly along the path even at high speed. Godot has no equivalent and emits over time only."
+UiStrings.Vfx_UnitPerPixel,/px,/px
+UiStrings.Vfx_Pivot,จุดหมุน,Pivot
+UiStrings.Vfx_PivotCentre,กึ่งกลาง,Centre
+UiStrings.Vfx_PivotCentreTip,เปิด: จุดกึ่งกลางภาพเป็นจุดหมุน,On: the centre of the picture is the pivot.
+UiStrings.Vfx_PivotTip,"จุดหมุนของภาพ (px จากมุมซ้ายบน, +y ลง): จุดนี้วางที่ตำแหน่งอนุภาคและภาพหมุนรอบจุดนี้","Pivot of the picture (px from the top-left, +y down): this point sits on the particle position and the picture rotates around it."
+UiStrings.Vfx_TextureActor,ตัวละคร (ภาพติดตา),Actor (afterimage)
+UiStrings.Vfx_TextureActorTip,อนุภาคแต่ละตัวจะจับภาพปัจจุบันของสิ่งที่เอฟเฟกต์ติดอยู่ตอนเกิด — ภาพติดตา ในแท็บแอนิเมชันคือภาพของวัตถุ ที่นี่คือภาพอ้างอิง (หรือตัวละครแทน),"Each particle captures the current picture of whatever the effect is attached to when it is born — afterimages. In the Animation tab that is the object's picture; here the reference image (or a stand-in character)."
+UiStrings.Vfx_TextureActorNote,เอนจินไม่มีความสามารถเทียบเท่า ตัวปล่อยนี้จึงถูกข้ามเมื่อส่งออกไป Unity และ Godot ใช้คู่กับอัตราตามระยะทางเพื่อทิ้งภาพติดตาตอนเคลื่อนที่,"Engines have no equivalent, so this emitter is left out of Unity and Godot exports. Combine it with rate over distance to leave afterimages while moving."
+UiStrings.Vfx_MotionNone,ไม่เคลื่อนที่,No motion
+UiStrings.Vfx_MotionSwing,ฟาด,Swing
+UiStrings.Vfx_MotionDash,พุ่ง,Dash
+UiStrings.Vfx_MotionCircle,วงกลม,Circle
+UiStrings.Vfx_MotionWalk,เดิน,Walk
+UiStrings.Vfx_MotionTip,พรีวิวการเคลื่อนไหว: เลื่อนและหมุนตำแหน่งเอฟเฟกต์ตามเส้นทางที่กำหนด เพื่อดูริบบิ้น อัตราตามระยะทาง และภาพติดตาโดยไม่ต้องลาก ภาพอ้างอิง (หรือตัวละครแทน) ก็เคลื่อนที่ไปด้วย,"Motion preview: moves and turns the effect position along a set path so ribbons, rate over distance and afterimages show without dragging. The reference image (or a stand-in character) moves along."
+UiStrings.Vfx_ExportNotes,ความแตกต่าง,Differences
+UiStrings.Vfx_ExportNote_ActorSkipped,ตัวปล่อย '{emitter}' ใช้ภาพตัวละคร (ภาพติดตา) เอนจินไม่มีความสามารถเทียบเท่า จึงไม่ถูกส่งออก,"Emitter '{emitter}' uses the actor picture (afterimage); engines have no equivalent, so it is not exported."
+UiStrings.Vfx_ExportNote_DistanceIgnored,'{emitter}': Godot ไม่มีการปล่อยตามระยะทาง จึงปล่อยตามเวลาเท่านั้น,"'{emitter}': Godot has no emission by distance; it emits over time only."
+UiStrings.Vfx_ExportNote_DistanceForcesWorld,'{emitter}': Unity ปล่อยตามระยะทางได้เฉพาะในพื้นที่โลก ตัวปล่อยนี้จึงถูกเปลี่ยนเป็นพื้นที่โลก,"'{emitter}': Unity emits by distance only in world space, so this emitter was switched to world space."
+UiStrings.Vfx_ExportNote_RibbonScript,ริบบิ้น '{emitter}' เป็น Line2D ที่มีสคริปต์สั้น ๆ ในซีนคอยบันทึกเส้นทาง,Ribbon '{emitter}' is a Line2D with a small script inside the scene that records the path.
+UiStrings.Vfx_ExportNote_RibbonWorldOnly,ริบบิ้น '{emitter}': TrailRenderer ของ Unity จะทิ้งรอยไว้ในโลกเสมอ แม้ปิดพื้นที่โลกแล้ว,"Ribbon '{emitter}': Unity's TrailRenderer always leaves its path in the world, even with world space off."
+UiStrings.Vfx_ExportNote_BirthSubEmitterApprox,'{emitter}': Godot ไม่มีตัวปล่อยย่อยตอนเกิด จึงทำแบบประมาณ (อนุภาคลูกไม่รวมอยู่ที่อนุภาคแม่),"'{emitter}': Godot has no on-birth sub-emitter, so it is approximated (children don't gather on their parent particle)."
+UiStrings.Vfx_ExportNote_TrailNeedsForward,'{emitter}': หางอนุภาคแสดงเฉพาะในเรนเดอเรอร์ Forward+ หรือ Mobile และวาดเป็นแถบแทนภาพอนุภาค,'{emitter}': particle trails show only in the Forward+ or Mobile renderer and replace the particle sprite with a band.
+UiStrings.Vfx_ExportNote_AnimationPlayerStarts,การปล่อยเริ่มโดย AnimationPlayer (เล่นอัตโนมัติ) ในเอดิเตอร์ให้เล่น AnimationPlayer เพื่อดูตัวอย่าง,"Emission is started by the AnimationPlayer (autoplay). In the editor, play the AnimationPlayer to preview."
+UiStrings.Vfx_ExportNote_SheetActor,'{emitter}': ชีตถูกอบโดยไม่มีภาพตัวละคร ตัวปล่อยภาพติดตานี้จึงไม่แสดงอะไร,"'{emitter}': the sheet is baked without an actor picture, so this afterimage emitter shows nothing."
+UiStrings.Vfx_ExportNote_SheetStill,'{emitter}': ชีตอบเอฟเฟกต์ขณะอยู่กับที่ ริบบิ้นและอัตราตามระยะทางจึงไม่ปรากฏ (ใช้เอฟเฟกต์การเคลื่อนที่ในแท็บแอนิเมชัน),"'{emitter}': the sheet bakes the effect standing still, so ribbons and rate over distance do not appear (use moving effects in the Animation tab)."
+UiStrings.AnimFx_Vfx,VFX,VFX
+UiStrings.AnimFx_VfxTileTip,ลากไปวางบนวัตถุ: เอฟเฟกต์ · Alt+ลาก หรือวางในรายการวัตถุ: วัตถุลูก,Drag onto an object: effect · Alt+drag or drop on the object list: child object
+UiStrings.AnimFx_VfxEmpty,ยังไม่มี VFX — สร้างด้วยปุ่มสร้าง VFX ด้านบน,No VFX yet. Make one with the Make VFX button above.
+UiStrings.AnimFx_VfxOpenTab,สร้าง VFX,Make VFX
+UiStrings.AnimFx_VfxOpenTabTip,เปิดหน้า VFX ในแท็บเวิร์กช็อปเพื่อสร้างและแก้ไข VFX — VFX ที่บันทึกไว้จะแสดงที่นี่,Opens the VFX page in the Maker tab to make and edit VFX. Saved VFX appear here.
+UiStrings.AnimFx_VfxInfo,VFX ของคุณและ VFX ที่ได้รับ ลาก VFX ไปวางบนแถววัตถุในไทม์ไลน์ (เริ่มที่เฟรมที่วาง) หรือบนวัตถุบนเวที (เริ่มที่เฟรมปัจจุบัน) เพื่อเพิ่มเป็นเอฟเฟกต์ของวัตถุนั้น: จะตามวัตถุและเล่นตลอดเฟรมของแถบเอฟเฟกต์ กด Alt ค้างไว้ขณะวาง หรือวางบนแถวของรายการวัตถุ เพื่อเพิ่มเป็นวัตถุ VFX ลูกใต้วัตถุนั้นแทน: เป็นวัตถุแยกที่จุดหมุนของวัตถุ มีคีย์ของตัวเอง และใช้คีย์มองเห็นได้เพื่อเริ่มและหยุดการปล่อย วางบนที่ว่างบนเวทีเพื่อเพิ่มวัตถุ VFX ตรงนั้น ดับเบิลคลิกเพื่อเพิ่มให้วัตถุที่เลือก รอยดาบ (ตัวปล่อยแบบริบบิ้น) ฝุ่นขณะเคลื่อนที่ (อัตราตามระยะทาง) และภาพติดตา (เท็กซ์เจอร์ตัวละคร) ใช้ได้ทั้งสองแบบ,"Your VFX and received VFX. Drag one onto an object row in the timeline (starts at the frame you drop on) or onto an object on the stage (starts at the current frame) to add it as an effect of that object: it follows the object and plays over the frames of the effect bar. Hold Alt while dropping, or drop onto a row of the object list, to add it as a child VFX object under that object instead: a separate object at the object's pivot with its own keys, whose Visible keys start and stop emission. Drop on an empty spot of the stage to add a VFX object there. Double-click adds it to the selected object. Sword trails (Ribbon emitters), dust while moving (rate over distance) and afterimages (Actor texture) work either way."
+UiStrings.AnimVfx_Info,อนุภาคจากแอสเซ็ต VFX (สำเนาถูกบันทึกในไฟล์แอนิเมชัน) ปล่อยตลอดช่วงเฟรม หลังเฟรมสุดท้ายจะไม่มีอนุภาคใหม่ และที่เหลือจะค่อย ๆ จางไป (หางที่จางลงบนแถบไทม์ไลน์) ตัวปล่อยแบบริบบิ้นวาดรอยดาบ อัตราตามระยะทางทิ้งฝุ่นเมื่อวัตถุเคลื่อนที่ และตัวปล่อยที่ใช้เท็กซ์เจอร์ตัวละครทิ้งภาพติดตาของวัตถุ,"Particles from a VFX asset (a copy is saved in the animation file). Emission runs over the frame range; after the last frame no new particles appear and the rest fade out (the fading tail on the timeline bar). Ribbon emitters draw sword trails, rate over distance leaves dust while the object moves, and emitters using the Actor texture leave afterimages of the object."
+UiStrings.AnimVfx_ObjectGroup,วัตถุ VFX,VFX object
+UiStrings.AnimVfx_ObjectInfo,วัตถุ VFX ปล่อยอนุภาคที่ตำแหน่งและการหมุนของตัวเอง และตามวัตถุแม่ จะปล่อยเฉพาะตอนมองเห็นได้: ใช้คีย์มองเห็นได้เพื่อเริ่มและหยุดการปล่อย (อนุภาคที่ออกไปแล้วจะจางเอง) คลิกอนุภาคบนเวทีเพื่อเลือกไม่ได้ — ให้เลือกในรายการวัตถุหรือไทม์ไลน์ ตัวปล่อยที่ใช้เท็กซ์เจอร์ตัวละครทิ้งภาพติดตาของวัตถุแม่,A VFX object emits its particles at its own position and rotation and follows its parent. It emits only while it is visible: use Visible keys to start and stop emission (particles already out fade on their own). Its particles can't be clicked on the stage — select it in the object list or the timeline. Emitters using the Actor texture leave afterimages of the parent object.
+UiStrings.AnimVfx_Offset,จุดยึด,Attach point
+UiStrings.AnimVfx_OffsetTip,ตำแหน่งของ VFX วัดจากจุดหมุนของวัตถุเป็นพิกเซลภาพ (Y ลง) ลากที่จับสีส้มบนเวทีก็ได้,"Where the VFX sits, measured from the object's pivot in picture pixels (Y down). You can also drag the orange handle on the stage."
+UiStrings.AnimVfx_FollowRotation,หมุนตาม,Follow rotation
+UiStrings.AnimVfx_FollowRotationTip,หมุน VFX ไปพร้อมวัตถุ (ทิศทาง รูปร่าง และอนุภาคแบบโลคัล),"Turns the VFX with the object (directions, shapes and local particles)"
+UiStrings.AnimVfx_FrontTip,วาดอนุภาคไว้หน้าภาพของวัตถุ (ปิด: ด้านหลัง),Draws the particles in front of the object's picture (off: behind)
+UiStrings.AnimVfx_Seed,ซีด,Seed
+UiStrings.AnimVfx_SeedTip,เปลี่ยนรูปแบบสุ่มของอนุภาค,Changes the random pattern of the particles
+UiStrings.AnimVfx_Edit,แก้ไขในหน้า VFX,Edit on VFX page
+UiStrings.AnimVfx_EditTip,เปิดแอสเซ็ต VFX ต้นทาง บันทึกที่นั่นแล้วกด อัปเดตจากแอสเซ็ต,"Opens the VFX asset this came from. After saving it there, press Update from asset."
+UiStrings.AnimVfx_Update,อัปเดตจากแอสเซ็ต,Update from asset
+UiStrings.AnimVfx_UpdateTip,คัดลอกเวอร์ชันปัจจุบันของแอสเซ็ต VFX มาที่แอนิเมชันนี้อีกครั้ง,Copies the current version of the VFX asset into this animation again
+UiStrings.AnimVfx_NoAsset,ไม่มีแอสเซ็ต VFX ต้นทางแล้ว (สำเนาในแอนิเมชันนี้ยังใช้ได้),The source VFX asset is gone (the copy in this animation still works).
+UiStrings.AnimVfx_ToObject,ทำเป็นวัตถุลูก,Make child object
+UiStrings.AnimVfx_ToObjectTip,เปลี่ยนเอฟเฟกต์นี้เป็นวัตถุ VFX ใต้วัตถุ (มีคีย์ของตัวเอง ช่วงเฟรมกลายเป็นคีย์มองเห็นได้),"Turns this effect into a VFX object under the object (it gets its own keys; the frame range becomes Visible keys)"
+UiStrings.AnimVfx_ToEffect,ทำเป็นเอฟเฟกต์ของแม่,Make effect of parent
+UiStrings.AnimVfx_ToEffectTip,เปลี่ยนวัตถุ VFX นี้เป็นเอฟเฟกต์ของวัตถุแม่ (คีย์มองเห็นได้กลายเป็นช่วงเฟรม),Turns this VFX object into an effect of its parent object (the Visible keys become the frame range)
+UiStrings.Anim_AddVfxObject,เพิ่มวัตถุ VFX,Add VFX object
+UiStrings.AiPicker_Tip,เลือก AI และโมเดล การสลับระหว่างแชตจะยังคงบทสนทนาเดิมต่อไป,Choose the AI and model. Switching mid-chat keeps the same conversation.
+UiStrings.AiPicker_Search,ค้นหา AI และโมเดลทั้งหมด…,Search all AIs and models…
+UiStrings.AiPicker_NoMatch,ไม่มีโมเดลที่ตรงกัน,No matching models.
+UiStrings.AiPicker_Login,เข้าสู่ระบบ,Sign in
+UiStrings.AiPicker_Install,วิธีติดตั้ง,Install
+UiStrings.AiPicker_Connect,เชื่อมต่อ,Connect
+UiStrings.AiPicker_NeedLogin,เข้าสู่ระบบ {name} เพื่อเลือกโมเดลของ AI นี้,Sign in to {name} to choose its models.
+UiStrings.AiPicker_NeedCli,ยังไม่ได้ติดตั้ง {product},{product} isn't installed.
+UiStrings.AiPicker_NeedKey,เพิ่มคีย์ API ของ {name} หรือเชื่อมต่อกับเซิร์ฟเวอร์เพื่อใช้งาน,Add a {name} API key or connect to its server to use it.
+UiStrings.AiPicker_Effort,ระดับการคิด,Effort
+UiStrings.AiPicker_EffortTip,ยิ่งสูงยิ่งคิดนานและอาจตอบได้ดีขึ้น แต่จะช้าลงและใช้โควตามากขึ้น ค่าเริ่มต้น = ค่าที่ตั้งไว้ใน CLI,"Higher effort thinks longer and may answer better, but is slower and uses more of your quota. Default = the CLI's own setting."
+UiStrings.AiEffort_Default,ค่าเริ่มต้น,Default
+UiStrings.AiEffort_Low,ต่ำ,Low
+UiStrings.AiEffort_Medium,ปานกลาง,Medium
+UiStrings.AiEffort_High,สูง,High
+UiStrings.AiEffort_XHigh,สูงมาก,Extra high
+UiStrings.AiEffort_Max,สูงสุด,Max
+UiStrings.Chat_EffortChanged,ระดับการคิด: {level} — มีผลตั้งแต่ข้อความถัดไป,Effort: {level} — applies from the next message.
+UiStrings.Chat_ProviderSwitched,สลับเป็น {name} · {model} แล้ว ตั้งแต่ข้อความถัดไป AI นี้จะสานต่อบทสนทนาที่ผ่านมา,"Switched to {name} · {model}. From the next message, this AI continues the conversation so far."
+UiStrings.Chat_History_Handoff,เปิดแชตเก่าแล้ว {name} ยังไม่มีเซสชันสำหรับแชตนี้ ข้อความถัดไปจึงจะรวมสรุปบทสนทนาที่ผ่านมา,"Opened a past chat. {name} has no session for this chat yet, so the next message includes a recap of the conversation so far."
+UiStrings.Chat_BackToChat,กลับไปที่แชต,Back to chat
+UiStrings.Usage_Context,ใช้บริบทไปแล้ว {percent}% ({used} / {total} โทเค็น),Context {percent}% used ({used} / {total} tokens)
+UiStrings.Usage_ContextUnknown,การใช้บริบทจะแสดงหลังได้รับคำตอบแรกในแชทนี้,Context usage appears after the first reply in this chat.
+UiStrings.Usage_Limit,ใช้ขีดจำกัด {name} ไปแล้ว {percent}%,{name} limit {percent}% used
+UiStrings.Usage_LimitReset," — รีเซ็ตเวลา {time}"," — resets {time}"
+UiStrings.Usage_Hours,{hours} ชั่วโมง,{hours}-hour
+UiStrings.Usage_Weekly,รายสัปดาห์,Weekly
+UiStrings.Anim_VfxNote_HiddenWithOwner,'{name}': หากออบเจกต์หรือพาเรนต์ถูกปิดขณะที่เอฟเฟกต์ยังแสดงอยู่ เอนจินจะลบ VFX ทันทีรวมทั้งอนุภาค (Chickxel แค่หยุดปล่อยและปล่อยให้อนุภาคจางหายไป),"'{name}': if its object or a parent turns off while the effect is still showing, the engine removes the VFX at once, particles included (Chickxel only stops emission and lets the particles fade)."
+UiStrings.Anim_VfxNote_UnityPlayMode,VFX จะถูกใส่เป็นพรีแฟบซ้อนใต้ออบเจกต์ คลิปแอนิเมชันจะเปิดและหยุดการปล่อย อนุภาคจะเคลื่อนที่เฉพาะในโหมด Play (เลื่อนเวลาในหน้าต่าง Animation จะเห็นนิ่ง),VFX go in as nested prefabs under their objects; the animation clip turns them on and stops their emission. Particles move only in Play mode (scrubbing the Animation window shows them still).
+UiStrings.Anim_VfxNote_GodotMethodTracks,VFX จะถูกใส่เป็นอินสแตนซ์ของซีนใต้ออบเจกต์ แทร็กเมธอดของ AnimationPlayer จะเริ่มและหยุด แทร็กเมธอดทำงานเฉพาะตอนเล่นแอนิเมชัน ไม่ทำงานตอนเลื่อนเวลาในเอดิเตอร์,"VFX go in as scene instances under their objects; method tracks of the AnimationPlayer start and stop them. Method tracks run only while the animation plays, not when scrubbing in the editor."
+UiStrings.Anim_VfxNote_DistanceAsTime,'{name}' / '{emitter}': Godot ไม่มีการปล่อยตามระยะทาง จึงปล่อยตามเวลาด้วยอัตราจากความเร็วเฉลี่ยของการเคลื่อนที่ในแอนิเมชันนี้,"'{name}' / '{emitter}': Godot has no emission by distance, so it emits over time at the rate its average movement in this animation gives."
+UiStrings.Vfx_ExportPixelTitle,เวอร์ชันพิกเซล,Pixel version
+UiStrings.Vfx_ExportPixel,ส่งออกเวอร์ชันพิกเซลด้วย (สไปรต์ทีละเฟรม),Also export the pixel version (frame-by-frame sprites)
+UiStrings.Vfx_ExportPixelInfo,อนุภาคในเอนจินเคลื่อนไหวอย่างลื่นไหล เวอร์ชันพิกเซลคือเอฟเฟกต์ที่อบเป็นเฟรมพิกเซลเหมือนในตัวอย่าง: สไปรต์ชีตที่แบ่งแล้ว แอนิเมชัน และออบเจกต์ที่วางได้ทันที (Unity prefab · Godot scene) โดยชื่อลงท้ายด้วย _pixelart เหมาะกับเกมที่ต้องการพิกเซลตรงเป๊ะ อบตามอัตราเฟรมด้านล่าง,"Particles in the engine move smoothly. The pixel version is the effect baked into pixel frames just like the preview: a sliced sprite sheet, an animation and a ready-to-place object (Unity prefab · Godot scene), named with _pixelart at the end. Use it in pixel-perfect games. It is baked at the frame rate below."
+UiStrings.Vfx_PropNone,มือเปล่า,Empty hands
+UiStrings.Vfx_PropShortSword,ดาบสั้น,Short sword
+UiStrings.Vfx_PropSword,ดาบยาว,Long sword
+UiStrings.Vfx_PropKatana,คาตานะ,Katana
+UiStrings.Vfx_PropAxe,ขวาน,Axe
+UiStrings.Vfx_PropSpear,หอก,Spear
+UiStrings.Vfx_PropStaff,คทาเวทมนตร์,Magic staff
+UiStrings.Vfx_PropTip,สิ่งที่ลูกเจี๊ยบถือขณะเหวี่ยง: ตำแหน่งเอฟเฟกต์คือด้ามจับ และหมุนตามการหมุนของเอฟเฟกต์ ปลายดาบยาวเริ่มต้นอยู่ห่างจากด้าม 13px ตรงกับการเลื่อนริบบอนของพรีเซ็ตรอยดาบ ใช้เฉพาะพรีวิวและบันทึกไปพร้อมเอฟเฟกต์,"What the chick holds while swinging: the effect position is its grip and it turns with the effect rotation. The default long sword's tip is 13 px from the grip, matching the Sword Trail preset's ribbon offset. Only used for previews; saved with the effect."
+UiStrings.Vfx_MotionSpeedTip,ความเร็วการเคลื่อนไหว (0.25–3 เท่า): เปลี่ยนความเร็วของการเดิน การเหวี่ยง การพุ่ง และวงกลม ก้าวของลูกเจี๊ยบตามระยะทางที่เดิน เท้าจึงก้าวเข้าจังหวะ ใช้เฉพาะพรีวิวและบันทึกไปพร้อมเอฟเฟกต์,"Motion speed (0.25–3×): changes how fast the walk, swing, dash and circle go. The chick's steps follow the distance walked, so its feet stay in step. Only used for previews; saved with the effect."
+UiStrings.Anim_RecordOnTip,กำลังบันทึก: ค่าที่เปลี่ยนบนเวทีหรือในตัวตรวจสอบจะเป็นคีย์ที่เฟรมปัจจุบัน คลิกเพื่อหยุดบันทึกและตั้งท่าเริ่มต้นแทน,Recording: changes on the stage or in the inspector become keys at the current frame. Click to stop recording and set up the starting pose instead.
+UiStrings.Anim_RecordOffTip,ไม่บันทึก: ค่าที่เปลี่ยนจะเป็นท่าเริ่มต้นโดยไม่สร้างคีย์ (ค่าที่มีคีย์อยู่แล้วจะเลื่อนทั้งแอนิเมชันไปเท่ากัน) คลิกเพื่อบันทึก,Not recording: changes set the starting pose without making keys (a value that already has keys moves its whole animation by the same amount). Click to record.
+UiStrings.VfxLook_ChickxelTip,มุมมอง Chickxel: แสดงเอฟเฟกต์ตามที่คุณสร้าง,Chickxel look: shows the effect as you made it.
+UiStrings.VfxLook_UnityTip,"มุมมอง Unity: แสดงเอฟเฟกต์ตามที่ไฟล์ส่งออก Unity ปรากฏใน Unity (URP, ปริภูมิสีเชิงเส้น)","Unity look: shows the effect as the Unity export looks in Unity (URP, linear color space)."
+UiStrings.VfxLook_GodotTip,มุมมอง Godot: แสดงเอฟเฟกต์ตามที่ไฟล์ส่งออก Godot ปรากฏใน Godot 4,Godot look: shows the effect as the Godot export looks in Godot 4.
+UiStrings.VfxLook_Info,แต่ละเอนจินวาดเอฟเฟกต์เดียวกันต่างกันเล็กน้อย มุมมอง Unity และ Godot เลียนแบบว่าเอฟเฟกต์ที่ส่งออกปรากฏอย่างไรในเอนจินนั้น: วิธีที่ความกว้างของริบบอนกระจาย ฟีเจอร์ที่หายไป (ภาพติดตา การปล่อยตามระยะทางใน Godot) เฟรมที่การปล่อยแบบระเบิดปรากฏ วิธีที่รูปกล่องกระจาย และการผสมสีแบบเชิงเส้นของ Unity (ส่วนโปร่งแสงดูสว่างขึ้น) อนุภาคใช้ตัวเลขสุ่มต่างกันในแต่ละเอนจิน จึงตรงกันเพียงสไตล์ จังหวะ และรูปทรง ไม่ใช่ทุกอนุภาค ไม่มีผลต่อการส่งออกและสไปรต์ชีต,"Each engine draws the same effect a little differently. The Unity and Godot looks imitate how the exported effect shows in that engine: how ribbon width spreads, features that drop out (afterimages, distance emission in Godot), the frame a burst appears on, how box shapes spread, and Unity's linear color blending (translucent parts look lighter). Particles use different random numbers in each engine, so only the style, timing and shapes match, not each particle. Exports and sprite sheets are not affected."
+UiStrings.Pixelate_RunStop,หยุด,Stop
+UiStrings.Pixelate_RunStopTip,หยุดการจัดระเบียบและการปรับให้เหมาะที่กำลังทำงาน รวมถึงพรีเซ็ตที่เหลือ,"Stops the cleanup and optimizing that are running now, including the remaining presets."
+UiStrings.Anim_VfxModePixels,"เฟรมพิกเซล (เหมือนใน Chickxel)","Pixel frames (same as Chickxel)"
+UiStrings.Anim_VfxModeParticles,"อนุภาคของเอนจิน","Engine particles"
+UiStrings.Anim_VfxModeInfo,"เฟรมพิกเซล: อบ VFX แต่ละอันตามที่ Chickxel วาดทุกประการ หนึ่งสไปรต์ต่อหนึ่งเฟรมของฉาก เอนจินจึงแสดงพิกเซลเดียวกัน (รวมถึงตอนเลื่อนเวลาในหน้าต่าง Animation ของ Unity หรือในตัวแก้ไข Godot) เฟรมผูกกับแอนิเมชันนี้ จึงแก้ไข VFX ในเอนจินไม่ได้ อนุภาคของเอนจิน: แปลง VFX แต่ละอันเป็นระบบอนุภาคของเอนจิน (Particle System และ Trail Renderer ใน Unity, GPUParticles2D และ Line2D ใน Godot) แก้ไขในเอนจินได้และเคลื่อนไหวลื่นไหล แต่หน้าตาต่างจาก Chickxel และอนุภาคจะเคลื่อนไหวเฉพาะตอนเกมทำงาน","Pixel frames: bakes each VFX exactly as Chickxel draws it, one sprite per scene frame, so the engine shows the same pixels (also when scrubbing the Unity Animation window or the Godot editor). The frames are fixed to this animation, so the VFX can't be edited in the engine. Engine particles: turns each VFX into the engine's particle systems (Unity Particle System and Trail Renderer, Godot GPUParticles2D and Line2D). You can edit it in the engine and it moves smoothly, but it looks different from Chickxel and particles move only while the game plays."
+UiStrings.ShapePen_AllShapes,รูปทรงทั้งหมด,All shapes
+UiStrings.ShapePen_AllShapesTip,ใช้รูปทรงทุกรูปในชุด (ค่าเริ่มต้น) คลิกไทล์รูปทรงเพื่อใช้เฉพาะรูปนั้น หรือ Ctrl+คลิก (⌘ บน Mac) เพื่อเลือกหลายรูป แม้จะไม่อยู่ติดกันก็ได้ จากนั้นการประทับจะวนใช้รูปทรงที่เลือกไว้ตามลำดับที่กำหนด,"Uses every shape in the set (default). Click a shape tile to use only that shape, or Ctrl+click (⌘ on Mac) to pick several, even ones that are not next to each other; stamps then go through the picked shapes in the chosen order."
+UiStrings.AnimFx_Slash,รอยฟัน,"Slash trail"
+UiStrings.AnimFx_Group,เอฟเฟกต์,Effect
+UiStrings.AnimFx_Color,สี,Color
+UiStrings.AnimFx_Edge,สีขอบ,"Edge color"
+UiStrings.AnimFx_Trail,ความยาวรอย,"Trail length"
+UiStrings.AnimFx_Inner,จุดเริ่มแถบ,"Band start"
+UiStrings.AnimFx_Dither,ทำส่วนเก่าให้โปร่ง,"Dither the old part"
+UiStrings.AnimFx_Pixel,ระบายเป็นพิกเซลของภาพ,"Paint in picture pixels"

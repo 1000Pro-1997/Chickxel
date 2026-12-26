@@ -2212,6 +2212,8 @@ public sealed partial class EditorContext : IDisposable
     /// <summary>
     /// 스트로크가 아닌 변경: 캔버스 크기가 바뀌면 모두 버리고, 셀 픽셀·프레임·레이어 구조가 바뀌면 모두 무효로 한다(그림은 다시 계산될 때까지 보임).
     /// 레이어 속성만 바뀌었으면 바뀐 레이어(와 그 그룹)의 셀·썸네일과 프레임 합성만 무효로 하고, 효과 목록만 바뀌었으면 효과 결과 캐시도 그대로 쓴다.
+    /// 효과 목록만 바뀐 레이어는 결과가 달라질 수 있는 프레임만 무효로 한다(<see cref="LayerEffects.ChangedFrames"/> — 일부 프레임에만 넣은 효과는 그 프레임만,
+    /// 다른 프레임 모습을 보는 잔상 같은 효과가 있으면 순서에 따라 모든 프레임). 효과 없이 보는 그림(<see cref="RenderKey.Raw"/>)은 그대로 둔다.
     /// 이름·잠금처럼 그리기와 관계없는 변경은 아무것도 무효로 하지 않는다 — 다만 다른 레이어나 9-slice 테두리를 읽는 스크립트 효과가 있으면
     /// (<see cref="SpriteProject.UsesOtherLayers"/>) 어느 변경이든 모든 결과를 무효로 한다(이름·순서·이웃 효과·테두리가 다른 레이어 결과를 바꿈).
     /// </summary>
@@ -2237,14 +2239,32 @@ public sealed partial class EditorContext : IDisposable
             _renders.InvalidateAll();
             return;
         }
-        var changed = new HashSet<Layer>();
+        // 바뀐 레이어(와 그 조상) → 결과가 달라질 수 있는 프레임(null = 모든 프레임)
+        var changed = new Dictionary<Layer, HashSet<Frame>?>(ReferenceEqualityComparer.Instance);
+        void Mark(Layer layer, HashSet<Frame>? scope)
+        {
+            if (!changed.TryGetValue(layer, out var current)) changed[layer] = scope is null ? null : [.. scope];
+            else if (current is not null)
+            {
+                if (scope is null) changed[layer] = null;
+                else current.UnionWith(scope);
+            }
+        }
         bool effectsOnly = true;
         for (int i = 0; i < before.Length; i++)
         {
             if (before[i].SameRender(_layerStates[i])) continue;
-            changed.Add(before[i].Layer);
-            foreach (var ancestor in p.AncestorsOf(before[i].Layer)) changed.Add(ancestor);
-            effectsOnly &= before[i].SameExceptEffects(_layerStates[i]);
+            bool fx = before[i].SameExceptEffects(_layerStates[i]);
+            HashSet<Frame>? scope = null;
+            if (fx && LayerEffects.ChangedFrames(before[i].Effects, _layerStates[i].Effects, _frameOrder.Length) is { } indices)
+            {
+                // 어느 프레임의 그림도 달라지지 않음(그리지 않는 효과만 바뀜 등)
+                if (indices.Count == 0) continue;
+                scope = [.. indices.Select(f => _frameOrder[f])];
+            }
+            effectsOnly &= fx;
+            Mark(before[i].Layer, scope);
+            foreach (var ancestor in p.AncestorsOf(before[i].Layer)) Mark(ancestor, scope);
         }
         // 다른 레이어·9-slice 테두리를 읽는 스크립트 효과가 있으면 이름·순서·이웃의 효과·테두리만 바뀌어도 다른 레이어 결과가 바뀔 수 있다 — 결과를 모두 무효로 한다
         // (효과 결과 캐시는 그 내용을 열쇠에 담으므로 그대로 써도 된다 — ScriptLayerContext.Key)
@@ -2256,10 +2276,17 @@ public sealed partial class EditorContext : IDisposable
         }
         if (!effectsOnly) _renders.Effects.Clear();
         // 효과만 바뀐 레이어 하나(효과 창에서 값을 바꾸는 중): 지금 프레임 합성에서 효과 1~k 중간 결과를 담아 다음 변경 때 이어 그린다.
-        _renders.CheckpointLayer = effectsOnly ? changed.FirstOrDefault(l => before.Any(s => ReferenceEquals(s.Layer, l) && !ReferenceEquals(s.Effects, l.Effects))) : null;
-        // 자리 있는 레이어 화면의 효과 그림(RenderKind.Part)은 조상의 자식까지 효과도 입히므로 조상이 바뀌어도 무효
-        _renders.Invalidate(k => layered || k.Kind is RenderKind.Composite or RenderKind.Context or RenderKind.ContextBelow or RenderKind.ContextAbove || k.Layer is { } l && changed.Contains(l)
-                                 || k.Kind == RenderKind.Part && k.Layer is { } pl && p.Layers.Contains(pl) && p.AncestorsOf(pl).Any(changed.Contains));
+        _renders.CheckpointLayer = effectsOnly ? changed.Keys.FirstOrDefault(l => before.Any(s => ReferenceEquals(s.Layer, l) && !ReferenceEquals(s.Effects, l.Effects))) : null;
+        // 프레임 합성은 바뀐 레이어 중 하나라도 그 프레임이 달라졌으면
+        HashSet<Frame>? anyFrames = changed.Values.Any(s => s is null) ? null : [.. changed.Values.SelectMany(s => s!)];
+        static bool In(HashSet<Frame>? scope, Frame frame) => scope is null || scope.Contains(frame);
+        bool Changed(Layer layer, Frame frame) => changed.TryGetValue(layer, out var scope) && In(scope, frame);
+        _renders.Invalidate(k => layered
+            || !(effectsOnly && k.Raw)
+               && (k.Kind is RenderKind.Composite or RenderKind.Context or RenderKind.ContextBelow or RenderKind.ContextAbove && In(anyFrames, k.Frame)
+                   || k.Layer is { } l && Changed(l, k.Frame)
+                   // 자리 있는 레이어 화면의 효과 그림(RenderKind.Part)은 조상의 자식까지 효과도 입히므로 조상이 바뀌어도 무효
+                   || k.Kind == RenderKind.Part && k.Layer is { } pl && p.Layers.Contains(pl) && p.AncestorsOf(pl).Any(a => Changed(a, k.Frame))));
     }
 
     /// <summary>

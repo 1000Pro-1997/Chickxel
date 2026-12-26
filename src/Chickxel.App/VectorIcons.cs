@@ -245,6 +245,8 @@ public enum VectorIcon
     Rotate3d,
     /// <summary>모서리 두 점을 잇는 축(3D 오브젝트 크기 도구 — Lucide scale-3d).</summary>
     Scale3d,
+    /// <summary>불꽃(VFX 작업 화면 탭 — Lucide flame).</summary>
+    Flame,
 }
 
 public static class VectorIcons
@@ -641,6 +643,10 @@ public static class VectorIcons
         VectorIcon.Scale3d =>
         [
             "M5 7v11a1 1 0 0 0 1 1h11", "M5.293 18.707 11 13", Circle(19, 19, 2), Circle(5, 5, 2),
+        ],
+        VectorIcon.Flame =>
+        [
+            "M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z",
         ],
         _ => [],
     };

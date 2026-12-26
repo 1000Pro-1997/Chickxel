@@ -589,6 +589,8 @@ UiStrings.Brush_Export,Xuất ra tệp…,Export to file…
 UiStrings.Brush_Manage,Quản lý cọ…,Manage brushes…
 UiStrings.Brush_ManageTip,"Mở Trình quản lý tài nguyên › Đã cài › Cọ với cọ đang chọn. Xem cọ của bạn và cọ đã nhận; dùng, đổi tên, nhân bản, xuất, nhập, xuất bản trực tuyến hoặc xóa.","Opens Asset Manager › Installed › Brushes with the selected brush. See your brushes and received brushes; use, rename, duplicate, export, import, publish online or delete them."
 UiStrings.Assets_RestoreBrushes,Khôi phục cọ mặc định,Restore default brushes
+UiStrings.Assets_RestoreVfx,Khôi phục VFX mặc định,Restore default VFX
+UiStrings.Assets_RestoreVfxTip,Khôi phục VFX mặc định (cài lại VFX mặc định đã xóa và cập nhật phiên bản cũ lên phiên bản của ứng dụng),Restore default VFX (reinstalls deleted default VFX and updates old versions to the app's)
 UiStrings.Assets_SourceMyBrushes,Cọ của tôi (công cụ Cọ),My brushes (Brush tool)
 UiStrings.Assets_UseBrush,Vẽ bằng cọ này,Paint with this brush
 UiStrings.Assets_UseBrushTip,Chuyển sang công cụ Cọ với cọ này và đóng cửa sổ.,Switches to the Brush tool with this brush and closes the window.
@@ -780,28 +782,12 @@ UiStrings.Anim_NewTab,"Hoạt ảnh mới (tab mới)","New animation (new tab)"
 UiStrings.AnimFx_PaneTip,"Hiệu ứng hoạt ảnh (kéo vào đối tượng trên dòng thời gian hoặc sân khấu)","Animation effects (drag onto an object in the timeline or on the stage)"
 UiStrings.AnimFx_Title,"Hiệu ứng hoạt ảnh","Animation effects"
 UiStrings.AnimFx_Info,"Hiệu ứng sinh ra từ chuyển động. Kéo hiệu ứng từ danh sách vào hàng đối tượng trên dòng thời gian (bắt đầu từ khung hình nơi thả) hoặc vào đối tượng trên sân khấu (bắt đầu từ khung hình hiện tại). Nhấp đúp để thêm vào đối tượng đang chọn ở khung hình hiện tại. Kéo thanh hiệu ứng trên dòng thời gian để di chuyển, hoặc kéo hai đầu để kéo dài. Mỗi hoạt ảnh giữ hiệu ứng riêng.","Effects that come from movement. Drag an effect from the list onto an object row in the timeline (it starts at the frame you drop on) or onto an object on the stage (it starts at the current frame). Double-click adds it to the selected object at the current frame. Drag the effect bar in the timeline to move it, or drag its ends to lengthen it. Each animation keeps its own effects."
-UiStrings.AnimFx_Slash,"Vệt chém","Slash trail"
-UiStrings.AnimFx_SlashTip,"Để lại dải hình trăng khuyết nơi vũ khí lướt qua","Leaves a crescent band where the weapon swept"
-UiStrings.AnimFx_SlashInfo,"Coi điểm ảnh xa trục xoay nhất là mũi vũ khí và tô nơi mũi cùng một điểm bên trong đã quét qua trên lưới điểm ảnh của hình. Phần mới nhất dùng màu viền; phần cũ mảnh dần rồi mờ đi. Hãy gắn vào đối tượng có trục xoay ở chuôi, như thanh kiếm.","Takes the pixel farthest from the pivot as the weapon tip and paints where the tip and an inner point swept, on the picture-pixel grid. The newest part gets the edge color; older parts thin out and fade. Put it on an object whose pivot is at the handle, like a sword."
-UiStrings.AnimFx_Group,"Hiệu ứng",Effect
 UiStrings.AnimFx_Enabled,Bật,On
 UiStrings.AnimFx_Frames,"Khung hình",Frames
-UiStrings.AnimFx_Color,Màu,Color
-UiStrings.AnimFx_Edge,"Màu viền","Edge color"
-UiStrings.AnimFx_Trail,"Độ dài vệt","Trail length"
-UiStrings.AnimFx_TrailTip,"Vệt còn lại bao lâu (khung hình)","How long the trail stays (frames)"
-UiStrings.AnimFx_Inner,"Điểm bắt đầu dải","Band start"
-UiStrings.AnimFx_InnerTip,"Vị trí dải bắt đầu giữa trục xoay và mũi vũ khí (%) — càng cao chỉ vẽ dải mảnh gần mũi","Where the band starts between the pivot and the weapon tip (%) — higher draws only a thin band near the tip"
-UiStrings.AnimFx_Dither,"Làm thưa phần cũ","Dither the old part"
-UiStrings.AnimFx_DitherTip,"Vẽ phần cũ của vệt cách một điểm ảnh để trông như mờ dần","Draws the older part of the trail on every other pixel so it fades out"
 UiStrings.AnimFx_Front,"Trước đối tượng","In front of the object"
-UiStrings.AnimFx_FrontTip,"Vẽ vệt phía trước hình của đối tượng (tắt: phía sau lưỡi)","Draws the trail in front of the object's picture (off: behind the blade)"
 UiStrings.AnimFx_Remove,"Xóa hiệu ứng","Delete effect"
 UiStrings.AnimFx_Hint,"Kéo vào đối tượng trên dòng thời gian hoặc sân khấu","Drag onto an object in the timeline or on the stage"
 UiStrings.AnimFx_NoMatch,"Không có hiệu ứng phù hợp.","No effect matches."
-UiStrings.AnimFx_Pixel,"Tô theo điểm ảnh của hình","Paint in picture pixels"
-UiStrings.AnimFx_PixelTip,"Bật: tô vệt theo lưới điểm ảnh của hình (pixel art). Tắt: vẽ mượt theo độ phân giải màn hình, màu chuyển dần và mờ đi.","On: paints the trail on the picture-pixel grid (pixel art). Off: draws it smoothly at screen resolution, with colors blending and fading out."
-UiStrings.AnimFx_GradientInfo,"Chọn màu đơn hoặc dải màu, giống màu của hiệu ứng trong Vẽ. Dải màu chạy từ đầu vệt (nơi lưỡi đang ở) đến đuôi (phần cũ). Đặt dải màu thành một màu đổi theo thời gian để màu thay đổi từ lúc hiệu ứng bắt đầu đến khi mờ hẳn. Màu viền vẫn dùng cho viền sáng phía trên.","Pick a solid color or a gradient, like the colors of Draw effects. A gradient runs from the head of the trail (where the blade is now) to the tail (the older part). Set the gradient to one color that changes over time to change the color from when the effect starts until it fades. The edge color is still used for the bright rim on top."
 UiStrings.Ai_Animation_NoAction,"Không tìm thấy hoạt ảnh ""{name}"". Các hoạt ảnh: {animations}","Animation ""{name}"" was not found. Animations: {animations}"
 UiStrings.Ai_Animation_ActionExists,"Đã có hoạt ảnh ""{name}"". Hãy chọn nó hoặc dùng tên khác.","An animation named ""{name}"" already exists. Select it or use another name."
 UiStrings.Anim_PreviewCurrent,"Hoạt ảnh hiện tại","Current animation"
@@ -862,12 +848,14 @@ UiStrings.Assets_ActionError,Không thể hoàn tất thao tác tài nguyên: {0
 UiStrings.Assets_AddedAt,Ngày thêm,Added
 UiStrings.Assets_AllTags,Tất cả thẻ,All tags
 UiStrings.Assets_Author,Tác giả,Author
-UiStrings.Assets_BrowseNoMatch,Không có gói nào phù hợp.,No packages match.
-UiStrings.Assets_BrowseNothing,Không có gói nào để hiển thị.,No packages to show.
+UiStrings.Assets_AutoUpdate,Tự động cập nhật,Auto-update
+UiStrings.Assets_AutoUpdateTip,"Sau lần kiểm tra hằng ngày, tự cài phiên bản mới của các tài nguyên bạn chưa sửa và cho biết đã cập nhật những gì. Tài nguyên bạn đã sửa không bao giờ bị tự động thay thế.","After the daily check, installs new versions of assets you haven't changed and tells you what was updated. Assets you changed are never replaced automatically."
+UiStrings.Assets_AutoUpdated,Đã tự động cập nhật tài nguyên: {0},Assets updated automatically: {0}
+UiStrings.Assets_BrowseStore,Duyệt cửa hàng,Browse store
 UiStrings.Assets_BundledError,Không thể cài đặt tài nguyên chính thức đi kèm ứng dụng (sẽ thử lại ở lần khởi động sau): {0},Couldn't install the official assets that come with the app (retried on the next start): {0}
 UiStrings.Assets_CancelDownload,Hủy,Cancel
-UiStrings.Assets_CannotInstall,Không thể cài đặt trên phiên bản này,Can't be installed on this version
 UiStrings.Assets_CheckUpdates,Kiểm tra cập nhật,Check for updates
+UiStrings.Assets_CheckUpdatesTip,"Kiểm tra phiên bản mới trong cửa hàng ngay bây giờ. Nếu không bấm, ứng dụng tự kiểm tra tối đa một lần mỗi ngày.",Checks the store for new versions now. Otherwise the app checks by itself at most once a day.
 UiStrings.Assets_Contents,Nội dung,Contents
 UiStrings.Assets_ContentsGradients,Dải màu: {0},Gradients: {0}
 UiStrings.Assets_ContentsOther,{0}: {1},{0}: {1}
@@ -918,12 +906,12 @@ UiStrings.Assets_Incompatible,Không thể cài đặt: {0},Can't install: {0}
 UiStrings.Assets_Install,Cài đặt,Install
 UiStrings.Assets_InstallRemoteError,Không thể cài đặt gói đã tải xuống: {0},Couldn't install the downloaded package: {0}
 UiStrings.Assets_InstalledColumn,Phiên bản đã cài,Installed version
-UiStrings.Assets_InstalledVersion,Đã cài {0},Installed {0}
 UiStrings.Assets_Kind,Loại,Kind
 UiStrings.Assets_KindEffect,Thiết lập sẵn hiệu ứng,Effect preset
 UiStrings.Assets_KindGradient,Dải màu,Gradient
 UiStrings.Assets_KindScript,Hiệu ứng script,Script effect
 UiStrings.Assets_KindShapeSet,Bộ bút hình dạng,Shape pen set
+UiStrings.Assets_LastChecked,đã kiểm tra {0},checked {0}
 UiStrings.Assets_License,Giấy phép,License
 UiStrings.Assets_LinkLoading,Đang tải gói '{0}' được mở từ trang web…,Loading the package '{0}' opened from the website…
 UiStrings.Assets_LinkNotFound,"Gói '{0}' được mở từ trang web không có trong danh sách trực tuyến. Có thể nó đã bị ẩn hoặc gỡ bỏ. Nếu bạn đã tải xuống từ trang web, hãy cài đặt bằng Nhập.","The package '{0}' opened from the website isn't in the online list. It may have been hidden or removed. If you downloaded it from the website, install it with Import."
@@ -950,10 +938,6 @@ UiStrings.Assets_Published,Đã xuất bản,Published
 UiStrings.Assets_PublishedVersion,Đã xuất bản {0},Published {0}
 UiStrings.Assets_ReceivedGradientNote,Dải màu đã nhận ({0}). Lưu chỉnh sửa sẽ giữ nguyên bản gốc và lưu bản sao vào Tài nguyên của tôi.,A received gradient ({0}). Saving edits leaves the original as is and stores a copy in My Assets.
 UiStrings.Assets_Refresh,Làm mới,Refresh
-UiStrings.Assets_RemoteLoading,Đang tải danh sách trực tuyến…,Loading the online list…
-UiStrings.Assets_RemoteOffline,"Không thể kết nối danh sách trực tuyến, nên đây là danh sách từ {0}. Tài nguyên đã cài vẫn hoạt động. ({1})","Couldn't reach the online list, so this is the list from {0}. Installed assets keep working. ({1})"
-UiStrings.Assets_RemoteOfflineEmpty,Không thể kết nối danh sách trực tuyến. Tài nguyên đã cài vẫn hoạt động. ({0}),Couldn't reach the online list. Installed assets keep working. ({0})
-UiStrings.Assets_RemoteStatus,{0} tài nguyên · danh sách từ {1},{0} assets · list from {1}
 UiStrings.Assets_Rename,Đổi tên…,Rename…
 UiStrings.Assets_RestoreDefaultsDone,Đã cài lại {0} tài nguyên mặc định và cập nhật {1}.,Reinstalled {0} default assets and updated {1}.
 UiStrings.Assets_RestoreDefaultsError,Không thể khôi phục tài nguyên mặc định: {0},Couldn't restore the default assets: {0}
@@ -993,14 +977,14 @@ UiStrings.Assets_StoreId,ID cửa hàng,Store ID
 UiStrings.Assets_TabInstalled,Đã cài đặt,Installed
 UiStrings.Assets_TabStore,Cửa hàng,Store
 UiStrings.Assets_TabUpdates,Cập nhật,Updates
-UiStrings.Assets_TabUpdatesCount,Cập nhật ({0}),Updates ({0})
 UiStrings.Assets_Tags,Thẻ,Tags
 UiStrings.Assets_Title,Trình quản lý tài nguyên,Asset Manager
 UiStrings.Assets_UpdateAvailable,Phiên bản mới {0},New version {0}
+UiStrings.Assets_UpdateReplacesChanges,Bạn đã sửa tài nguyên này sau khi nhận. Cập nhật sẽ thay các thay đổi của bạn bằng phiên bản mới.,You changed this asset after getting it. Updating replaces your changes with the new version.
 UiStrings.Assets_UpdateRow,Đã cài {0} → phiên bản mới {1},Installed {0} → new version {1}
+UiStrings.Assets_UpdateSkipsModified,Bỏ qua {0} tài nguyên đã sửa — hãy cập nhật từng cái một.,{0} changed asset(s) are skipped — update them one by one.
 UiStrings.Assets_UpdateTo,Cập nhật lên {0},Update to {0}
 UiStrings.Assets_Updated,Đã cập nhật,Updated
-UiStrings.Assets_UpdatesNote,"Phiên bản mới chỉ được cài khi bạn nhấp. Hiệu ứng và dải màu đã có trong dự án của bạn không thay đổi, và bạn sẽ được hỏi trước khi một tài nguyên bạn đã sửa bị thay thế.","New versions are installed only when you click. Effects and gradients already in your projects don't change, and you're asked before an asset you changed is replaced."
 UiStrings.Assets_Version,Phiên bản,Version
 UiStrings.Assets_ViewLicense,Xem giấy phép,View License
 UiStrings.Assets_WebPage,Mở trang web,Open Web Page
@@ -1135,6 +1119,7 @@ UiStrings.Chat_Help_Example7,Thêm hai mức đổ bóng như thể ánh sáng c
 UiStrings.Chat_Help_Example8,Mở rộng canvas thành 32×32 và di chuyển nhân vật vào giữa.,Enlarge the canvas to 32×32 and move the character to the center.
 UiStrings.Chat_Help_Example9,Thêm viền đen 1 px cho nhân vật và hiệu ứng lóe trắng khi trúng đòn ở khung hình 3–4.,Add a 1 px black outline to the character and a white hit flash on frames 3–4.
 UiStrings.Chat_Help_ExampleEffectMaker,"Tạo một hiệu ứng script lóe đỏ và vỡ thành mảnh khi trúng đòn, rồi lưu vào hiệu ứng của tôi.","Make a script effect that flashes red and scatters into pieces when hit, and save it to my effects."
+UiStrings.Chat_Help_ExampleSkinSet,"Tạo sprite phát triển 4 giai đoạn cho củ cải, khoai tây, cà rốt, lúa mì và bí ngô: các giai đoạn là khung hình, mỗi loại cây một skin.","Make 4-stage growth sprites for turnip, potato, carrot, wheat and pumpkin: growth stages as frames, one skin per crop."
 UiStrings.Chat_Help_ExampleTip,Đặt vào ô tin nhắn,Put in the message box
 UiStrings.Chat_Help_ExamplesIntro,"Nhấp vào một ví dụ để đặt vào ô tin nhắn, rồi chỉnh sửa và gửi.","Click one to put it in the message box, then edit and send it."
 UiStrings.Chat_Help_ExamplesTitle,Yêu cầu mẫu,Example requests
@@ -1193,10 +1178,8 @@ UiStrings.Chat_History_Favorite,"Yêu thích (ghim lên đầu, không bao giờ
 UiStrings.Chat_History_ImageTitle,(hình ảnh),(image)
 UiStrings.Chat_History_ImagesMarker,({count} hình ảnh),({count} images)
 UiStrings.Chat_History_Meta,{date} · {model},{date} · {model}
-UiStrings.Chat_History_NoSession,"Đã mở một cuộc trò chuyện cũ, nhưng không có phiên để tiếp tục, nên tin nhắn tiếp theo sẽ bắt đầu cuộc trò chuyện mới.","Opened a past chat, but it has no session to continue, so the next message starts a new conversation."
 UiStrings.Chat_History_Open,Mở cuộc trò chuyện này (tin nhắn bạn gửi sẽ tiếp tục cùng cuộc trò chuyện),Open this chat (messages you send continue the same conversation)
 UiStrings.Chat_History_Opened,Đã mở một cuộc trò chuyện cũ. Tin nhắn bạn gửi sẽ tiếp tục cùng cuộc trò chuyện (các nút hoàn tác từ lúc đó không được khôi phục).,Opened a past chat. Messages you send continue the same conversation (undo buttons from back then aren't restored).
-UiStrings.Chat_History_Recap,"Đã mở một cuộc trò chuyện cũ. Tin nhắn cuối của nó đã bị xóa, nên tin nhắn tiếp theo sẽ bắt đầu phiên mới kèm bản tóm tắt phần trò chuyện còn lại.","Opened a past chat. Its last message was removed, so the next message starts a new session and includes a recap of the remaining conversation."
 UiStrings.Chat_History_SaveFailed,Không thể lưu cuộc trò chuyện: {message},Couldn't save the chat: {message}
 UiStrings.Chat_History_StartHint,"Nhập tin nhắn bên dưới để bắt đầu cuộc trò chuyện mới, hoặc nhấp vào một cuộc trò chuyện cũ để tiếp tục.","Type a message below to start a new chat, or click a past chat to continue it."
 UiStrings.Chat_History_Title,Cuộc trò chuyện cũ,Past chats
@@ -1944,6 +1927,9 @@ UiStrings.Gallery_Remove,Xóa khỏi danh sách,Remove from the list
 UiStrings.Gallery_Scale,Tỷ lệ,Scale
 UiStrings.Gallery_ShareProject,Chia sẻ kèm tệp .chickxel có thể chỉnh sửa,Also share the editable .chickxel file
 UiStrings.Gallery_ShareProjectScripts,Mã nguồn của các hiệu ứng script cũng được tải lên.,The source code of script effects is uploaded too.
+UiStrings.Gallery_ShareAnimation,Chia sẻ kèm tệp hoạt ảnh có thể chỉnh sửa (.chickxel-anim),Also share the editable animation file (.chickxel-anim)
+UiStrings.Gallery_ShareAnimationTip,"Tải tệp hoạt ảnh này (.chickxel-anim, gồm mọi hoạt ảnh) lên cùng với ảnh. Bất kỳ ai cũng có thể tải nó về từ trang của ảnh rồi mở và chỉnh sửa trong thẻ Hoạt ảnh của Chickxel. Đường dẫn thư mục trên máy tính này, chẳng hạn thư mục xuất, sẽ bị xóa.","Uploads this animation file (.chickxel-anim, with all its animations) with the picture. Anyone can download it from the picture's page and open and edit it in Chickxel's Animation tab. Folder paths on this computer, such as the export folder, are removed."
+UiStrings.Gallery_AnimationTooLarge,"Tệp hoạt ảnh (.chickxel-anim) có dung lượng {0:0.##} MB, vượt giới hạn {1} MB. Hãy tắt chia sẻ tệp để chỉ tải lên ảnh.","The animation file (.chickxel-anim) is {0:0.##} MB, over the {1} MB limit. Turn off sharing the file to upload only the picture."
 UiStrings.Gallery_ShareProjectTip,"Tải tệp .chickxel của dự án này lên cùng với ảnh. Bất kỳ ai cũng có thể tải nó về từ trang của ảnh rồi mở và chỉnh sửa trong Chickxel. Đường dẫn thư mục trên máy tính này, chẳng hạn thư mục xuất, sẽ bị xóa. Nếu dự án có hiệu ứng script, mã nguồn của chúng sẽ được đính kèm, và người dùng sẽ được hỏi trước khi chạy khi mở tệp.","Uploads this project's .chickxel file with the picture. Anyone can download it from the picture's page and open and edit it in Chickxel. Folder paths on this computer, such as the export folder, are removed. If the project has script effects, their source code is included, and people are asked before it runs when they open the file."
 UiStrings.Gallery_SignInLater,Chưa đăng nhập. Bạn sẽ đăng nhập khi tải lên.,Not signed in. You'll sign in when you upload.
 UiStrings.Gallery_SignedInUnknown,Đã đăng nhập. Tài khoản sẽ được kiểm tra khi bạn tải lên.,Signed in. The account is checked when you upload.
@@ -3380,7 +3366,6 @@ UiStrings.S_ChatWindow_CheckAsync_F75B2590E0,Đang kiểm tra…,Checking…
 UiStrings.S_ChatWindow_CommandBox_05C2558491,Sao chép,Copy
 UiStrings.S_ChatWindow_EndTurn_7EEAC40074,s,s
 UiStrings.S_ChatWindow_EndTurn_D19A601695,Đã dừng,Stopped
-UiStrings.S_ChatWindow_FillModels_B806D71CEE,Mô hình {0} (mặc định = cài đặt {1}). Thay đổi áp dụng từ tin nhắn tiếp theo,{0} model (default = {1} setting). Changes apply from the next message
 UiStrings.S_ChatWindow_HookSession_365CF8E859,Lỗi không xác định,Unknown error
 UiStrings.S_ChatWindow_HookSession_5674519D81,Tiến trình {0} đã thoát (mã {1}).,{0} process exited (code {1}).
 UiStrings.S_ChatWindow_HookSession_E1F3DD4697,Lỗi: {0},Error: {0}
@@ -5484,7 +5469,7 @@ UiStrings.ShapePen_Group,Bút hình dạng,Shape pen
 UiStrings.ShapePen_ImportFailed,Không thể đọc các tệp này dưới dạng bộ bút hình dạng: {names},These files couldn't be read as shape pen sets: {names}
 UiStrings.ShapePen_ImportSet,Nhập bộ…,Import sets…
 UiStrings.ShapePen_Imported,Đã nhập bộ '{name}' ({count} hình dạng),Imported the set '{name}' ({count} shapes)
-UiStrings.ShapePen_Info,"Đóng dấu hình dạng của bộ đã chọn, căn giữa tại nơi bạn nhấp (dùng màu và độ mờ đục riêng của hình dạng — pixel trong suốt giữ nguyên phần bên dưới, pixel bán trong suốt sẽ hòa trộn). Khi kéo, đóng dấu lại sau mỗi khoảng cách (1 = vệt liên tục); với Khoảng cách tối ưu, mỗi dấu được đặt tại nơi hình dạng tiếp theo chạm vào hình trước mà không chồng lên. Khi bộ có nhiều hình dạng, thứ tự sẽ chọn chúng (ngẫu nhiên, theo thứ tự, hoặc hình đã chọn). Đối xứng (dấu được lật), chế độ ô, vùng chọn và vẽ bên ngoài canvas hoạt động giống bút chì, và một nét vẽ là một bước hoàn tác. Hình dạng tiếp theo hiển thị dưới con trỏ. Nhấp vào một ô hình dạng để chọn hình tiếp theo; thêm hình dạng từ vùng chọn, cel hiện tại hoặc tệp PNG (viền trong suốt được cắt bỏ). Các bộ được lưu trong thư mục cài đặt của ứng dụng.","Stamps the selected set's shape centered where you click (the shape's own colors and opacity — transparent pixels leave what is below, semi-transparent ones blend). Dragging stamps again every spacing (1 = a continuous trail); with Optimized spacing each stamp lands where the next shape touches the previous one without overlapping. When the set has several shapes, the order picks them (random, in order, or the selected one). Symmetry (stamps flipped), tile mode, the selection and drawing outside the canvas work like the pencil, and one stroke is one undo step. The next shape shows under the cursor. Click a shape tile to choose the next shape; add shapes from the selection, the current cel or PNG files (the transparent border is trimmed). Sets are saved in the app settings folder."
+UiStrings.ShapePen_Info,"Đóng dấu hình dạng của bộ đã chọn, căn giữa tại nơi bạn nhấp (dùng màu và độ mờ đục riêng của hình dạng — pixel trong suốt giữ nguyên phần bên dưới, pixel bán trong suốt sẽ hòa trộn). Khi kéo, đóng dấu lại sau mỗi khoảng cách (1 = vệt liên tục); với Khoảng cách tối ưu, mỗi dấu được đặt tại nơi hình dạng tiếp theo chạm vào hình trước mà không chồng lên. Khi bộ có nhiều hình dạng, mỗi dấu lấy hình tiếp theo trong các hình đã chọn (mặc định là tất cả — ô trộn ở đầu) theo thứ tự đã định (ngẫu nhiên hoặc theo thứ tự). Đối xứng (dấu được lật), chế độ ô, vùng chọn và vẽ bên ngoài canvas hoạt động giống bút chì, và một nét vẽ là một bước hoàn tác. Hình dạng tiếp theo hiển thị dưới con trỏ. Nhấp vào một ô hình dạng để chỉ dùng hình đó, hoặc Ctrl+nhấp (⌘) để chọn nhiều hình; thêm hình dạng từ vùng chọn, cel hiện tại hoặc tệp PNG (viền trong suốt được cắt bỏ). Các bộ được lưu trong thư mục cài đặt của ứng dụng.","Stamps the selected set's shape centered where you click (the shape's own colors and opacity — transparent pixels leave what is below, semi-transparent ones blend). Dragging stamps again every spacing (1 = a continuous trail); with Optimized spacing each stamp lands where the next shape touches the previous one without overlapping. When the set has several shapes, each stamp takes the next one from the picked shapes (all of them by default — the shuffle tile at the front) in the chosen order (random or in order). Symmetry (stamps flipped), tile mode, the selection and drawing outside the canvas work like the pencil, and one stroke is one undo step. The next shape shows under the cursor. Click a shape tile to use only that shape, or Ctrl+click (⌘) to pick several; add shapes from the selection, the current cel or PNG files (the transparent border is trimmed). Sets are saved in the app settings folder."
 UiStrings.ShapePen_ManageSets,Quản lý bộ…,Manage sets…
 UiStrings.ShapePen_ManageSetsTip,"Quản lý bộ…: mở Trình quản lý tài nguyên › Đã cài đặt › Bút hình dạng với bộ đã chọn. Xem các bộ của bạn và bộ đã nhận; xuất bản lên cửa hàng, xuất, nhập, sao chép vào bộ của tôi, sửa trên canvas hoặc tạo bộ mới từ canvas.","Manage sets…: opens Asset Manager › Installed › Shape pen with the selected set. See your sets and received sets; publish to the store, export, import, copy to my sets, edit on canvas or make a new set from the canvas."
 UiStrings.ShapePen_NewSetHint,Đã tạo bộ mới — thêm hình dạng bằng Thêm hình dạng,Created a new set — add shapes with Add shape
@@ -5494,11 +5479,11 @@ UiStrings.ShapePen_OptimizedSpacing,Khoảng cách tối ưu,Optimized spacing
 UiStrings.ShapePen_OptimizedSpacingTip,"Khi kéo, đóng dấu tại nơi hình dạng tiếp theo không còn chồng lên dấu trước, để các dấu chạm nhau dọc theo đường kéo mà không chồng lên nhau. Đo trên các pixel không trong suốt của hình dạng (viền trong suốt không được tính), dùng chính hình dạng tiếp theo. Khi bật, ô khoảng cách không được sử dụng.","While dragging, stamps where the next shape no longer overlaps the previous stamp, so stamps touch along the drag without overlapping. Measured on the shapes' opaque pixels (transparent borders don't count), using the actual next shape. While on, the spacing box is not used."
 UiStrings.ShapePen_Order,Thứ tự,Order
 UiStrings.ShapePen_OrderRandom,Ngẫu nhiên,Random
-UiStrings.ShapePen_OrderRandomTip,Mỗi dấu chọn bất kỳ hình dạng nào trong bộ (không bao giờ trùng hình hai lần liên tiếp). Được ghi nhớ theo từng bộ.,Each stamp picks any shape from the set (never the same one twice in a row). Remembered per set.
+UiStrings.ShapePen_OrderRandomTip,Mỗi dấu chọn bất kỳ hình nào trong các hình đã chọn (không bao giờ trùng hình hai lần liên tiếp).,Each stamp picks any of the picked shapes (never the same one twice in a row).
 UiStrings.ShapePen_OrderSelected,Đã chọn,Selected
 UiStrings.ShapePen_OrderSelectedTip,Luôn đóng dấu ô hình dạng đã chọn (được tô sáng). Được ghi nhớ theo từng bộ.,Always stamps the selected (highlighted) shape tile. Remembered per set.
 UiStrings.ShapePen_OrderSequential,Theo thứ tự,In order
-UiStrings.ShapePen_OrderSequentialTip,Mỗi dấu dùng hình dạng tiếp theo của bộ (sau hình cuối là hình đầu tiên). Được ghi nhớ theo từng bộ.,Each stamp uses the set's next shape (after the last comes the first). Remembered per set.
+UiStrings.ShapePen_OrderSequentialTip,Mỗi dấu dùng hình đã chọn tiếp theo theo thứ tự của bộ (sau hình cuối là hình đầu tiên).,Each stamp uses the next picked shape in set order (after the last comes the first).
 UiStrings.ShapePen_PngFailed,{name}: không thể đọc PNG — {error},{name}: couldn't read the PNG — {error}
 UiStrings.ShapePen_PngFilter,Ảnh PNG,PNG images
 UiStrings.ShapePen_PngTitle,Tệp PNG để thêm làm hình dạng,PNG files to add as shapes
@@ -5512,7 +5497,7 @@ UiStrings.ShapePen_Set,Bộ,Set
 UiStrings.ShapePen_SetFileType,Bộ bút hình dạng,Shape pen set
 UiStrings.ShapePen_SetNamePrompt,Tên bộ:,Set name:
 UiStrings.ShapePen_SetTip,Chọn bộ hình dạng để đóng dấu (hình minh họa là hình dạng đầu tiên của bộ),Pick the shape set to stamp (the picture is the set's first shape)
-UiStrings.ShapePen_ShapeTip,Nhấp để đóng dấu hình dạng này tiếp theo · Nhấp chuột phải: xóa,Click to stamp this shape next · Right-click: delete
+UiStrings.ShapePen_ShapeTip,Nhấp để chỉ dùng hình dạng này · Ctrl+nhấp (⌘ trên Mac): thêm vào hoặc bỏ khỏi các hình đã chọn · Nhấp chuột phải: xóa,Click to use only this shape · Ctrl+click (⌘ on Mac): add to or remove from the picked shapes · Right-click: delete
 UiStrings.ShapePen_Spacing,Khoảng cách,Spacing
 UiStrings.ShapePen_SpacingTip,"Khoảng cách giữa các dấu khi kéo (px, từ 1 trở lên). 1 đóng dấu trên mọi pixel đi qua, tạo vệt liên tục. Không dùng khi Khoảng cách tối ưu đang bật.","Distance between stamps while dragging (px, 1 or more). 1 stamps on every pixel passed, leaving a continuous trail. Not used while Optimized spacing is on."
 UiStrings.ShapePen_Tint,Nhuộm bằng màu hiện tại,Tint with current color
@@ -8130,3 +8115,403 @@ UiStrings.Prefs_Perf_DiskUsage,Đang dùng {size},Using {size} now
 UiStrings.Prefs_Perf_DiskClear,Xóa bộ nhớ đệm trên đĩa,Clear disk cache
 UiStrings.Prefs_Perf_DiskClearTip,Xóa mọi khung hình được giữ trong thư mục tạm. Chúng sẽ được tính lại khi cần.,Deletes all frames kept in the temporary folder. They are computed again when needed.
 UiStrings.Prefs_Perf_DiskInfo,"Khi các khung hình đã tính bị đẩy ra khỏi ngân sách bộ nhớ (một phần tư RAM, tối đa 2 GB), chúng được giữ trong thư mục tạm thay vì bị bỏ, và khi xem lại sẽ được đọc lên thay vì tính lại. Tính lại một khung hình có hiệu ứng nặng mất hàng trăm ms; đọc lên chỉ khoảng 1 ms. Vượt quá giới hạn thì xóa cái cũ nhất trước, và xóa hết khi đóng ứng dụng. Ảnh kết quả vẫn giống nhau.","When computed frames are pushed out of the memory budget (a quarter of RAM, up to 2 GB), they are kept in the temporary folder instead of being discarded and read back instead of recomputed when you see them again. Recomputing a frame with heavy effects takes hundreds of ms; reading it takes about 1 ms. Over the size limit the oldest are deleted first, and everything is deleted when the app closes. The resulting images are the same."
+UiStrings.Workspace_Vfx,VFX (beta),VFX (Beta)
+UiStrings.Workspace_VfxTip,"Tạo hiệu ứng hạt (tia lửa, vụ nổ, phép thuật) cho game engine và xuất sang Unity, Godot hoặc sprite sheet","Make particle effects (sparks, explosions, magic) for game engines and export them to Unity, Godot or a sprite sheet"
+UiStrings.Vfx_Title,VFX (beta),VFX (Beta)
+UiStrings.Vfx_DefaultName,VFX mới,New VFX
+UiStrings.Vfx_NewName,VFX {number},VFX {number}
+UiStrings.Vfx_CopyName,{name} bản sao,{name} copy
+UiStrings.Vfx_DefaultEmitter,Tia lửa,Sparks
+UiStrings.Vfx_EmitterName,Bộ phát,Emitter
+UiStrings.Vfx_ListTitle,Danh sách VFX,VFX list
+UiStrings.Vfx_ListInfo,"VFX của bạn và VFX đã nhận. Thay đổi được tự động lưu sau giây lát. Lần đầu sửa một VFX đã nhận, bản gốc giữ nguyên và bạn sửa bản sao của mình tên ""tên bản sao"". Nhấp chuột phải vào một dòng để yêu thích, đổi tên, xem trong trình quản lý tài nguyên và hơn nữa.","Your VFX and received VFX. Edits are saved automatically after a moment. When you first edit a received VFX, the original stays as it is and you edit a copy of yours named ""name copy"". Right-click a row for favorite, rename, show in asset manager and more."
+UiStrings.Vfx_New,VFX mới,New VFX
+UiStrings.Vfx_NewTip,Tạo VFX mới có một bộ phát tia lửa và lưu vào tài nguyên của bạn.,Creates a new VFX with one spark emitter and saves it to your assets.
+UiStrings.Vfx_Duplicate,Nhân bản,Duplicate
+UiStrings.Vfx_DuplicateTip,"Lưu VFX hiện tại thành VFX mới tên ""tên bản sao"" và sửa nó.","Saves the current VFX as a new VFX of yours named ""name copy"" and edits it."
+UiStrings.Vfx_Duplicated,Đã tạo bản sao. Giờ bạn đang sửa bản sao.,Made a copy. You are now editing the copy.
+UiStrings.Vfx_Rename,Đổi tên,Rename
+UiStrings.Vfx_RenameTip,Đổi tên VFX hiện tại (thành tên tệp mặc định khi xuất).,Renames the current VFX (it becomes the default file name when exporting).
+UiStrings.Vfx_Import,Nhập,Import
+UiStrings.Vfx_ImportTip,Nhập tệp JSON VFX (.json) hoặc gói tài nguyên (.chickxel-asset) và mở nó.,Imports a VFX JSON file (.json) or an asset package (.chickxel-asset) and opens it.
+UiStrings.Vfx_ImportTitle,Nhập VFX,Import VFX
+UiStrings.Vfx_ImportFilter,Tệp VFX,VFX files
+UiStrings.Vfx_ImportNoVfx,Đã cài gói nhưng trong đó không có VFX.,"The package was installed, but it contains no VFX."
+UiStrings.Vfx_ImportError,Không thể nhập VFX: {reason},Couldn't import the VFX: {reason}
+UiStrings.Vfx_ImportWarnings,"Đã nhập, {count} giá trị được chỉnh về khoảng cho phép.",Imported with {count} values adjusted to the allowed range.
+UiStrings.Vfx_Publish,Đăng trực tuyến,Publish online
+UiStrings.Vfx_PublishTip,Lưu VFX hiện tại và mở cửa sổ đăng tài nguyên (chia sẻ trên cửa hàng của trang web).,Saves the current VFX and opens the asset publish window (share it on the website store).
+UiStrings.Vfx_Delete,Xóa,Delete
+UiStrings.Vfx_DeleteTip,Hỏi rồi xóa tài nguyên VFX hiện tại.,"Asks, then deletes the current VFX asset."
+UiStrings.Vfx_Open,Mở,Open
+UiStrings.Vfx_ReceivedNote,"Đây là VFX đã nhận. Khi sửa, bản gốc giữ nguyên và bạn sửa bản sao của mình.",This is a received VFX. Editing it keeps the original and edits a copy of yours.
+UiStrings.Vfx_CopiedNote,Đã sao chép VFX đã nhận thành VFX của bạn. Bản gốc không đổi.,Copied the received VFX to your VFX. The original is unchanged.
+UiStrings.Vfx_Saved,Đã lưu '{name}'.,Saved '{name}'.
+UiStrings.Vfx_EmitterCount,{count} bộ phát,{count} emitters
+UiStrings.Vfx_EmittersTitle,Bộ phát,Emitters
+UiStrings.Vfx_EmittersInfo,"Mỗi bộ phát là một nhóm hạt (xuất thành một Particle System con trong Unity, một nút GPUParticles2D trong Godot). Chúng được vẽ chồng từ trên xuống (giá trị thứ tự vẽ được xét trước); nút con mắt bật hoặc tắt. Nhấp đúp để đổi tên.","Each emitter is one group of particles (exported as one child Particle System in Unity, one GPUParticles2D node in Godot). They are layered top to bottom (the draw order value comes first); the eye button turns one on or off. Double-click to rename."
+UiStrings.Vfx_EmitterAdd,Thêm bộ phát,Add emitter
+UiStrings.Vfx_EmitterAddTip,Thêm bộ phát mặc định sau bộ đang chọn (tối đa 16).,Adds a default emitter after the selected one (up to 16).
+UiStrings.Vfx_EmitterDuplicate,Nhân bản bộ phát,Duplicate emitter
+UiStrings.Vfx_EmitterDuplicateTip,Tạo thêm một bộ phát có cùng cài đặt với bộ đang chọn.,Makes another emitter with the same settings as the selected one.
+UiStrings.Vfx_EmitterRename,Đổi tên bộ phát,Rename emitter
+UiStrings.Vfx_EmitterRenameTip,Đổi tên bộ phát đang chọn (thành tên đối tượng con hoặc nút trong engine).,Renames the selected emitter (it becomes the child object or node name in the engine).
+UiStrings.Vfx_EmitterUp,Lên trên,Move up
+UiStrings.Vfx_EmitterUpTip,Chuyển bộ phát đang chọn lên một vị trí trong danh sách.,Moves the selected emitter one place up in the list.
+UiStrings.Vfx_EmitterDown,Xuống dưới,Move down
+UiStrings.Vfx_EmitterDownTip,Chuyển bộ phát đang chọn xuống một vị trí trong danh sách.,Moves the selected emitter one place down in the list.
+UiStrings.Vfx_EmitterDelete,Xóa bộ phát,Delete emitter
+UiStrings.Vfx_EmitterDeleteTip,Bỏ bộ phát đang chọn (hoàn tác bằng Ctrl+Z).,Removes the selected emitter (undo with Ctrl+Z).
+UiStrings.Vfx_EmitterEnabledTip,Bật hoặc tắt bộ phát này (bộ phát tắt không có trong xem trước và khi xuất).,Turns this emitter on or off (a disabled emitter is left out of the preview and exports).
+UiStrings.Vfx_SubTargetTag,phụ,sub
+UiStrings.Vfx_NoEmitter,Không có bộ phát. Thêm bằng nút dấu cộng ở dưới bên trái.,No emitters. Add one with the plus button at the bottom left.
+UiStrings.Vfx_PlayTip,Phát (Space),Play (Space)
+UiStrings.Vfx_PauseTip,Tạm dừng (Space),Pause (Space)
+UiStrings.Vfx_RestartTip,Phát lại từ đầu,Restart from the beginning
+UiStrings.Vfx_LoopViewTip,Xem lặp: hiệu ứng một lần (tắt lặp) cũng phát lại sau một lúc nghỉ khi kết thúc.,Loop view: one-shot effects (loop off) also replay after a short pause when they end.
+UiStrings.Vfx_ZoomTip,Thu phóng xem trước (cũng bằng con lăn chuột),Preview zoom (also with the mouse wheel)
+UiStrings.Vfx_BackDark,Tối,Dark
+UiStrings.Vfx_BackLight,Sáng,Light
+UiStrings.Vfx_BackChecker,Ô caro,Checker
+UiStrings.Vfx_BackgroundTip,Nền xem trước (tia lửa cộng sáng dễ thấy trên nền tối),Preview background (additive sparks show best on dark)
+UiStrings.Vfx_GridTip,"Lưới: một đường mỗi số điểm ảnh/đơn vị (một đơn vị engine); đường xanh là gốc tọa độ","Grid: a line every pixels-per-unit (one engine unit); the blue lines are the origin"
+UiStrings.Vfx_ResetPositionTip,Đưa hiệu ứng và khung nhìn về gốc tọa độ (hoàn tác kéo).,Moves the effect and the view back to the origin (undoes dragging).
+UiStrings.Vfx_ReferenceTip,Ảnh tham chiếu: đặt khung hình hiện tại của tài liệu ở tab Vẽ (gộp các lớp đang hiện) tại vị trí hiệu ứng (để xem hiệu ứng trên nhân vật).,Reference image: places the current frame of the Draw tab's document (visible layers merged) at the effect position (to see an effect on a character).
+UiStrings.Vfx_ReferenceXTip,Độ lệch ngang của tâm ảnh tham chiếu so với vị trí hiệu ứng (px),Horizontal offset of the reference image center from the effect position (px)
+UiStrings.Vfx_ReferenceYTip,"Độ lệch dọc của tâm ảnh tham chiếu so với vị trí hiệu ứng (px, lên là +)","Vertical offset of the reference image center from the effect position (px, up is +)"
+UiStrings.Vfx_PreviewInfo,"Xem trước vẽ 1 px thế giới thành 1 điểm ảnh rồi phóng to theo số nguyên. Kéo trái để di chuyển hiệu ứng (bộ phát không gian thế giới để lại vệt), kéo giữa hoặc phải để dời khung nhìn, con lăn để thu phóng. Khi xuất sẽ cố trông giống trong engine: cùng thời gian, hướng, màu, kích thước và chuyển động gần như giống.","The preview draws 1 world px as 1 pixel and scales it by a whole number. Left-drag moves the effect (world-space emitters leave a trail), middle- or right-drag pans the view, the wheel zooms. Exports aim to look the same in the engine: same timing, directions, colors and sizes, and nearly the same motion."
+UiStrings.Vfx_Readout,{count} hạt · {time} giây,{count} particles · {time} s
+UiStrings.Vfx_Export,Xuất…,Export…
+UiStrings.Vfx_ExportTip,"Xuất thành prefab Unity, scene Godot hoặc sprite sheet.","Exports to a Unity prefab, a Godot scene or a sprite sheet."
+UiStrings.Vfx_GroupEffect,Hiệu ứng,Effect
+UiStrings.Vfx_Name,Tên,Name
+UiStrings.Vfx_Duration,Thời lượng,Duration
+UiStrings.Vfx_DurationTip,Độ dài một chu kỳ (giây): thời gian phát theo nhịp và mốc cho thời điểm phát loạt,"Length of one cycle (seconds): how long rate emission runs, and the base for burst times"
+UiStrings.Vfx_Loop,Lặp,Loop
+UiStrings.Vfx_LoopTip,"Bật thì lặp lại (lửa, hào quang, thời tiết); tắt thì phát một lần (nổ, chém, trúng đòn)","On repeats (fire, aura, weather); off plays once (explosion, slash, hit)"
+UiStrings.Vfx_Ppu,Điểm ảnh/đơn vị,Pixels per unit
+UiStrings.Vfx_PpuTip,Một đơn vị engine bằng bao nhiêu điểm ảnh (giống Pixels Per Unit của sprite Unity),How many pixels one engine unit is (match your Unity sprites' Pixels Per Unit)
+UiStrings.Vfx_PpuInfo,"Mọi giá trị tính bằng điểm ảnh (px), +y hướng lên. Khi xuất sang Unity sẽ đổi sang đơn vị theo giá trị này; Godot dùng nguyên điểm ảnh. Lưới xem trước cũng dùng khoảng này.","All values are in pixels (px) with +y up. Exporting to Unity converts them to units with this value; Godot uses pixels as they are. The preview grid uses this spacing too."
+UiStrings.Vfx_GroupEmitter,Bộ phát,Emitter
+UiStrings.Vfx_Enabled,Bật,Enabled
+UiStrings.Vfx_Blend,Hòa trộn,Blend
+UiStrings.Vfx_BlendAlpha,Thường,Normal
+UiStrings.Vfx_BlendAdditive,Cộng sáng,Additive (glow)
+UiStrings.Vfx_BlendTip,"Thường phủ theo alpha; cộng sáng làm sáng thêm cho tia lửa, chớp sáng","Normal covers with alpha; additive brightens for glowing sparks and flashes"
+UiStrings.Vfx_Order,Thứ tự vẽ,Draw order
+UiStrings.Vfx_OrderTip,"Càng lớn càng vẽ ở trên (Unity Order in Layer, Godot z_index).","Higher draws on top (Unity Order in Layer, Godot z_index)."
+UiStrings.Vfx_SubTargetNote,"Đây là đích bộ phát phụ của bộ phát khác nên không tự phát; chỉ xuất hiện khi hạt cha kích hoạt.","This is another emitter's sub-emitter target, so it doesn't emit on its own; it only appears when parent particles trigger it."
+UiStrings.Vfx_GroupEmission,Phát,Emission
+UiStrings.Vfx_Rate,Tốc độ phát,Rate
+UiStrings.Vfx_RateTip,Số hạt phát mỗi giây trong thời lượng hiệu ứng (0 = chỉ phát loạt),Particles emitted per second during the effect duration (0 = bursts only)
+UiStrings.Vfx_Bursts,Phát loạt,Bursts
+UiStrings.Vfx_BurstTimeTip,Thời điểm phát loạt trong mỗi chu kỳ (giây),When the burst fires within each cycle (seconds)
+UiStrings.Vfx_BurstCountTip,Số lượng phát một lần,How many to emit at once
+UiStrings.Vfx_BurstRemoveTip,Bỏ lần phát loạt này,Remove this burst
+UiStrings.Vfx_BurstAdd,Thêm phát loạt,Add burst
+UiStrings.Vfx_BurstAddTip,Thêm một lần phát loạt nhiều hạt cùng lúc vào thời điểm định sẵn (tối đa 16).,Adds a burst that emits many particles at once at a set time (up to 16).
+UiStrings.Vfx_Max,Số hạt tối đa,Max particles
+UiStrings.Vfx_MaxTip,Số hạt tối đa tồn tại cùng lúc,Maximum number of particles alive at once
+UiStrings.Vfx_Delay,Trễ bắt đầu,Start delay
+UiStrings.Vfx_DelayTip,"Thời gian từ lúc hiệu ứng bắt đầu đến khi bộ phát này bắt đầu (giây; chỉ lần đầu, kể cả khi lặp)","Time from the effect start until this emitter starts (seconds; only once, even when looping)"
+UiStrings.Vfx_GroupLifetime,Tuổi thọ và không gian,Lifetime & space
+UiStrings.Vfx_Lifetime,Tuổi thọ,Lifetime
+UiStrings.Vfx_LifetimeTip,"Thời gian một hạt tồn tại (giây; khoảng thì mỗi hạt chọn ngẫu nhiên)","How long one particle lives (seconds; a range picks a random value per particle)"
+UiStrings.Vfx_WorldSpace,Không gian thế giới (để lại vệt),World space (leaves a trail)
+UiStrings.Vfx_WorldSpaceInfo,"Khi bật, hạt ở lại nơi sinh ra nên di chuyển hiệu ứng sẽ để lại vệt phía sau (bụi bước chân, khói tên lửa). Khi tắt, hạt di chuyển cùng hiệu ứng (hào quang, lửa trên người). Hãy thử kéo hiệu ứng trong xem trước.","When on, particles stay where they were born, so moving the effect leaves them behind like a trail (footstep dust, missile smoke). When off, they move with the effect (auras, fire on a body). Try dragging the effect in the preview."
+UiStrings.Vfx_GroupShape,Hình dạng,Shape
+UiStrings.Vfx_ShapeKind,Hình sinh ra,Spawn shape
+UiStrings.Vfx_ShapePoint,Điểm,Point
+UiStrings.Vfx_ShapeCircle,Hình tròn,Circle
+UiStrings.Vfx_ShapeRing,Vòng,Ring
+UiStrings.Vfx_ShapeBox,Hộp,Box
+UiStrings.Vfx_ShapeLine,Đường,Line
+UiStrings.Vfx_Radius,Bán kính,Radius
+UiStrings.Vfx_Thickness,Độ dày dải,Band thickness
+UiStrings.Vfx_ThicknessTip,"Độ dày dải so với bán kính (0% = chỉ viền, 100% = cả đĩa)","Band thickness relative to the radius (0% = edge only, 100% = whole disc)"
+UiStrings.Vfx_Arc,Cung,Arc
+UiStrings.Vfx_ArcTip,"Cung của hình tròn hoặc vòng (360° = một vòng, ngược chiều kim đồng hồ từ bên phải; góc đặt điểm đầu)","Arc of the circle or ring (360° = full turn, counterclockwise from the right; the angle sets the start)"
+UiStrings.Vfx_BoxSize,Kích thước,Size
+UiStrings.Vfx_LineLength,Chiều dài,Length
+UiStrings.Vfx_ShapeAngle,Góc,Angle
+UiStrings.Vfx_ShapeAngleTip,"Góc xoay hình (°, ngược chiều kim đồng hồ +): xoay hộp hoặc đường; với hình tròn hoặc vòng là điểm bắt đầu cung","Shape rotation (°, counterclockwise +): rotates a box or line; for a circle or ring it is where the arc starts"
+UiStrings.Vfx_Offset,Độ lệch,Offset
+UiStrings.Vfx_OffsetTip,"Khoảng cách tâm hình tới gốc hiệu ứng (px, +y hướng lên)","Distance of the shape center from the effect origin (px, +y up)"
+UiStrings.Vfx_GroupVelocity,Vận tốc,Velocity
+UiStrings.Vfx_Direction,Hướng,Direction
+UiStrings.Vfx_DialTip,"Nhấp hoặc kéo để đặt hướng (0° = phải, 90° = lên, Shift = bước 15°). Hình quạt mờ là độ tỏa.","Click or drag to set the direction (0° = right, 90° = up, Shift = 15° steps). The faint wedge is the spread."
+UiStrings.Vfx_Spread,Độ tỏa,Spread
+UiStrings.Vfx_SpreadTip,Góc về mỗi bên của hướng (180° = mọi hướng),Angle to each side of the direction (180° = all directions)
+UiStrings.Vfx_Speed,Tốc độ,Speed
+UiStrings.Vfx_SpeedTip,Tốc độ ban đầu theo hướng,Initial speed along the direction
+UiStrings.Vfx_RadialSpeed,Tốc độ hướng tâm,Radial speed
+UiStrings.Vfx_RadialSpeedTip,"Tốc độ ban đầu hướng ra ngoài từ tâm hình (âm = vào trong; nổ thì ra, hút thì vào)","Initial speed outward from the shape center (negative = inward; explosions go out, suction goes in)"
+UiStrings.Vfx_GroupForces,Lực,Forces
+UiStrings.Vfx_Gravity,Trọng lực,Gravity
+UiStrings.Vfx_GravityTip,Gia tốc không đổi (px/s²),Constant acceleration (px/s²)
+UiStrings.Vfx_GravityInfo,+y hướng lên nên dùng y âm để rơi xuống (ví dụ −200). y dương làm khói và lửa bay lên.,"+y is up, so use a negative y to make things fall (for example −200). A positive y makes smoke and fire rise."
+UiStrings.Vfx_RadialAccel,Gia tốc hướng tâm,Radial accel
+UiStrings.Vfx_RadialAccelTip,Gia tốc ra xa tâm (âm = kéo vào),Acceleration away from the center (negative = pulls in)
+UiStrings.Vfx_TangentialAccel,Gia tốc tiếp tuyến,Tangential accel
+UiStrings.Vfx_TangentialAccelTip,"Gia tốc quay quanh tâm (+ = ngược chiều kim đồng hồ; xoáy, lốc)","Acceleration around the center (+ = counterclockwise; swirls, vortexes)"
+UiStrings.Vfx_Drag,Lực cản,Drag
+UiStrings.Vfx_DragTip,"Tốc độ giảm theo e^(−giá trị) mỗi giây (0 = không; 2–4 dừng nhanh).","Speed shrinks by e^(−value) every second (0 = none; 2–4 stops quickly)."
+UiStrings.Vfx_Noise,Nhiễu,Noise
+UiStrings.Vfx_NoiseTip,"Độ mạnh nhiễu (px/s, 0 = tắt; đom đóm, bụi, tàn lửa)","Noise strength (px/s, 0 = off; fireflies, dust, embers)"
+UiStrings.Vfx_NoiseFrequency,Tần số,Frequency
+UiStrings.Vfx_NoiseFrequencyTip,"Tần số nhiễu (1/s; càng cao rung càng nhỏ)","Noise frequency (1/s; higher jitters more finely)"
+UiStrings.Vfx_GroupRotationSize,Xoay và kích thước,Rotation & size
+UiStrings.Vfx_StartRotation,Góc xoay ban đầu,Start rotation
+UiStrings.Vfx_Spin,Tốc độ xoay,Spin
+UiStrings.Vfx_SpinTip,"Tốc độ xoay (°/s, + = ngược chiều kim đồng hồ)","Spin speed (°/s, + = counterclockwise)"
+UiStrings.Vfx_Align,Xoay theo hướng bay,Align to velocity
+UiStrings.Vfx_AlignTip,"Khi bật, ảnh quay theo hướng bay (vệt sáng, mưa, mũi tên) thay cho góc xoay ban đầu và tốc độ xoay. Bên phải ảnh là phía trước.","When on, the image faces where it moves (streaks, rain, arrows), instead of start rotation and spin. The image's right side is its front."
+UiStrings.Vfx_StartSize,Kích thước ban đầu,Start size
+UiStrings.Vfx_StartSizeTip,Hệ số nhân kích thước điểm ảnh gốc của ảnh (1 = giữ nguyên),Multiplier of the image's own pixel size (1 = as is)
+UiStrings.Vfx_SizeOverLife,Kích thước theo tuổi thọ,Size over life
+UiStrings.Vfx_CurveTop,Trên,Top
+UiStrings.Vfx_CurveTopTip,Giá trị ở đỉnh vùng đường cong (gấp mấy lần kích thước ban đầu),Value at the top of the curve area (how many times the start size)
+UiStrings.Vfx_CurvePresets,Kiểu,Shapes
+UiStrings.Vfx_CurvePresetsTip,Thay đường cong bằng một kiểu thường dùng.,Replaces the curve with a common one.
+UiStrings.Vfx_CurveConstant,Không đổi,Constant
+UiStrings.Vfx_CurveShrink,Thu nhỏ,Shrink
+UiStrings.Vfx_CurveGrow,Phóng to,Grow
+UiStrings.Vfx_CurvePop,Bật ra rồi biến mất,Pop and fade
+UiStrings.Vfx_CurvePulse,Nhịp đập,Pulse
+UiStrings.Vfx_CurveInfo,"Ngang = tuổi thọ (trái sinh ra → phải biến mất), dọc = hệ số nhân kích thước ban đầu. Kéo điểm, nhấp đúp chỗ trống để thêm điểm (tối đa 8), nhấp phải điểm giữa để bỏ. Các điểm nối bằng đường thẳng và xuất sang engine với cùng đường cong.","Horizontal = lifetime (left born → right dies), vertical = multiplier of the start size. Drag points, double-click empty space to add one (up to 8), right-click a middle point to remove it. Points are joined by straight lines and exported to engines as the same curve."
+UiStrings.Vfx_GroupColor,Màu,Color
+UiStrings.Vfx_StartColor,Màu ban đầu,Start color
+UiStrings.Vfx_StartColorInfo,"Khi sinh ra, hạt lấy màu tại một điểm ngẫu nhiên của dải màu này (một màu thì đặt hai điểm cùng màu). Màu nhân với ảnh trắng.","When a particle is born it takes the color at a random point of this gradient (for a single color, give both stops the same color). It multiplies the white image."
+UiStrings.Vfx_ColorOverLife,Màu theo tuổi thọ,Color over life
+UiStrings.Vfx_ColorOverLifeInfo,Màu nhân với màu ban đầu từ trái (sinh) sang phải (mất). Đặt alpha cuối là 0 để mờ dần.,Color multiplied with the start color from left (born) to right (dies). Set the last alpha to 0 to fade out.
+UiStrings.Vfx_GradientInfo,"Nhấp dấu dưới thanh để chọn điểm đó, kéo sang ngang để di chuyển. Nhấp đúp thanh để thêm điểm (tối đa 8), nhấp phải để bỏ. Nhấp ô màu để mở trình chỉnh màu, có cả alpha.","Click a marker below the bar to select that stop, drag it sideways to move it. Double-click the bar to add a stop (up to 8), right-click to remove. Click the color box to open the color editor, alpha included."
+UiStrings.Vfx_GradientRemoveTip,Bỏ điểm đang chọn (luôn còn hai điểm),Remove the selected stop (two always remain)
+UiStrings.Vfx_RangeMinTip,"Tối thiểu (khi là một giá trị, tối đa cũng đổi theo)","Minimum (when it's a single value, the maximum follows)"
+UiStrings.Vfx_RangeMaxTip,Tối đa (mỗi hạt chọn ngẫu nhiên giữa tối thiểu và tối đa),Maximum (each particle picks a random value between min and max)
+UiStrings.Vfx_GroupTexture,Họa tiết,Texture
+UiStrings.Vfx_Texture,Ảnh,Image
+UiStrings.Vfx_TexturePickTip,Nhấp để chọn trong các ảnh có sẵn và ảnh đã thêm vào VFX này (nhấp phải ảnh đã thêm để bỏ).,Click to choose from the built-in images and the images added to this VFX (right-click an added image to remove it).
+UiStrings.Vfx_TexturesBuiltin,"Có sẵn (trắng; màu lấy từ màu ban đầu)","Built-in (white; color comes from the start color)"
+UiStrings.Vfx_TexturesOwn,Ảnh trong VFX này,Images in this VFX
+UiStrings.Vfx_TexturesOwnEmpty,Chưa có. Thêm từ tài liệu Vẽ hoặc PNG bằng các nút bên dưới.,None yet. Add one from the Draw document or a PNG with the buttons below.
+UiStrings.Vfx_TextureRemove,Bỏ ảnh này,Remove this image
+UiStrings.Vfx_TextureFromLayer,Lớp hiện tại,Current layer
+UiStrings.Vfx_TextureFromLayerTip,Thêm lớp hiện tại ở khung hình hiện tại của tài liệu Vẽ (cắt theo phần đã vẽ) vào VFX này và dùng cho bộ phát này. Vẽ ảnh hạt màu trắng để màu ban đầu có thể nhuộm.,Adds the current layer at the current frame of the Draw tab's document (cropped to what's drawn) to this VFX and uses it for this emitter. Draw particle images in white so the start color can tint them.
+UiStrings.Vfx_TextureFromFrames,Khung hình tài liệu,Document frames
+UiStrings.Vfx_TextureFromFramesTip,"Thêm mọi khung hình của tài liệu Vẽ (gộp các lớp đang hiện) làm khung hình hoạt ảnh, cắt cùng một vùng để không bị rung. Đặt cách phát khung hình bên dưới.","Adds all frames of the Draw tab's document (visible layers merged) as animation frames, all cropped to the same area so they don't jitter. Set frame playback below."
+UiStrings.Vfx_TextureFromFile,Thêm ảnh từ PNG,Add image from PNG
+UiStrings.Vfx_TextureFromFileTip,Thêm một tệp PNG vào VFX này và dùng cho bộ phát này.,Adds one PNG file to this VFX and uses it for this emitter.
+UiStrings.Vfx_TextureNoDocument,Không có tài liệu nào mở ở tab Vẽ.,No document is open in the Draw tab.
+UiStrings.Vfx_TextureEmpty,Không có điểm ảnh nào được vẽ.,There are no drawn pixels.
+UiStrings.Vfx_TextureTooBig,Tấm ảnh quá lớn (rộng và cao tối đa {max}px). Hãy vẽ nhỏ hơn hoặc dùng ít khung hình hơn.,The image sheet is too large (up to {max}px wide and high). Draw smaller or use fewer frames.
+UiStrings.Vfx_TextureTooMany,Một VFX chứa tối đa {max} ảnh. Hãy bỏ ảnh không dùng.,A VFX can hold up to {max} images. Remove unused ones.
+UiStrings.Vfx_TextureLoadError,Không đọc được ảnh: {reason},Couldn't read the image: {reason}
+UiStrings.Vfx_FrameCount,{count} khung hình,{count} frames
+UiStrings.Vfx_FrameMode,Phát khung hình,Frame playback
+UiStrings.Vfx_FrameModeTip,Cách chuyển khung hình khi ảnh có nhiều khung,How frames advance when the image has several
+UiStrings.Vfx_FrameOverLifetime,Một lần trong tuổi thọ,Once over lifetime
+UiStrings.Vfx_FrameFps,Lặp theo tốc độ khung hình,Loop at a frame rate
+UiStrings.Vfx_FrameRandom,Một khung ngẫu nhiên,One random frame
+UiStrings.Vfx_FrameRate,Tốc độ khung hình,Frame rate
+UiStrings.Vfx_GroupTrail,Vệt,Trail
+UiStrings.Vfx_TrailOn,Vẽ vệt,Draw a trail
+UiStrings.Vfx_TrailTip,"Vẽ một đường theo nơi mỗi hạt đã đi qua (sao băng, vệt kiếm). Dùng màu của hạt.","Draws a line along where each particle has been (shooting stars, blade arcs). It uses the particle's color."
+UiStrings.Vfx_TrailLifetime,Chiều dài,Length
+UiStrings.Vfx_TrailLifetimeTip,Chiều dài vệt (giây: tới vị trí của hạt cách đây chừng ấy thời gian),Trail length (seconds: back to where the particle was this long ago)
+UiStrings.Vfx_TrailWidth,Độ dày,Width
+UiStrings.Vfx_TrailWidthTip,"Độ dày vệt (px ở đầu; nhỏ dần về cuối)","Trail width (px at the head; it tapers toward the end)"
+UiStrings.Vfx_GroupSub,Bộ phát phụ,Sub-emitter
+UiStrings.Vfx_SubTarget,Bộ phát cần kích hoạt,Emitter to spawn
+UiStrings.Vfx_SubNone,Không,None
+UiStrings.Vfx_SubInfo,"Mỗi hạt của bộ phát này sinh ra hạt của bộ phát khác (pháo hoa nổ thành tia lửa, giọt mưa bắn tung). Bộ phát đích không tự phát, chỉ xuất hiện từ đây. Chỉ một cấp (đích không được có bộ phát phụ riêng).","Each particle of this emitter spawns particles of another emitter (fireworks bursting into sparks, raindrops splashing). The target emitter doesn't emit on its own, only from here. Only one level is allowed (the target can't have its own sub-emitter)."
+UiStrings.Vfx_SubTrigger,Khi nào,When
+UiStrings.Vfx_SubDeath,Khi biến mất,On death
+UiStrings.Vfx_SubBirth,Khi sinh ra,On birth
+UiStrings.Vfx_SubCount,Số lượng,Count
+UiStrings.Vfx_SubIsTargetNote,Bộ phát này là đích của bộ phát khác nên không thể có bộ phát phụ.,"This emitter is another emitter's target, so it can't have a sub-emitter."
+UiStrings.Vfx_UnitSeconds,giây,s
+UiStrings.Vfx_UnitPerSecond,/giây,/s
+UiStrings.Vfx_UnitSpeed,px/s,px/s
+UiStrings.Vfx_UnitAccel,px/s²,px/s²
+UiStrings.Vfx_UnitDegPerSecond,°/s,°/s
+UiStrings.Vfx_UnitFps,fps,fps
+UiStrings.Vfx_ExportTitle,Xuất VFX,Export VFX
+UiStrings.Vfx_ExportButton,Xuất,Export
+UiStrings.Vfx_ExportTarget,Đích,Target
+UiStrings.Vfx_TargetUnity,Prefab Unity,Unity prefab
+UiStrings.Vfx_TargetUnityInfo,"Ghi một prefab (.prefab) với mỗi bộ phát là một đối tượng con Particle System, cùng vật liệu và họa tiết (bộ lọc point, không nén). Xuất lại giữ nguyên GUID nên prefab đặt trong scene vẫn liên kết. Thư mục phải nằm trong Assets của một dự án Unity.","Writes a prefab (.prefab) with one Particle System child object per emitter, plus materials and textures (point filter, no compression). Re-exporting keeps the same GUIDs, so prefabs placed in scenes stay linked. The folder must be inside a Unity project's Assets."
+UiStrings.Vfx_TargetGodot,Scene Godot 4,Godot 4 scene
+UiStrings.Vfx_TargetGodotInfo,"Ghi một scene (.tscn) với mỗi bộ phát là một nút GPUParticles2D (ParticleProcessMaterial), cùng họa tiết PNG. Nếu thư mục nằm trong dự án Godot (thư mục có project.godot), tham chiếu dùng đường dẫn res://.","Writes a scene (.tscn) with one GPUParticles2D node (ParticleProcessMaterial) per emitter, plus PNG textures. If the folder is inside a Godot project (the folder with project.godot), references use res:// paths."
+UiStrings.Vfx_TargetSheet,Sprite sheet,Sprite sheet
+UiStrings.Vfx_TargetSheetInfo,"Nung hiệu ứng thành các khung hình và ghi một tấm PNG cùng một JSON (khung, thời lượng, điểm neo). Dùng làm hoạt ảnh trong engine hoặc công cụ không có hệ thống hạt.","Bakes the effect into frame images and writes one sheet PNG plus a JSON (frame rectangles, durations, pivot). Use it as an animation in engines or tools without particle systems."
+UiStrings.Vfx_ExportLocation,Vị trí,Location
+UiStrings.Vfx_ExportFolder,Thư mục,Folder
+UiStrings.Vfx_ExportBrowse,Chọn thư mục,Choose folder
+UiStrings.Vfx_UnityProject,Dự án Unity…,Unity project…
+UiStrings.Vfx_UnityProjectTip,Chọn một dự án đã đăng ký trong Unity Hub và xuất vào thư mục Assets của nó (hoặc thư mục VFX nếu có).,Pick a project registered in Unity Hub and export into its Assets folder (or its VFX folder if there is one).
+UiStrings.Vfx_GodotProject,Dự án Godot,Godot project
+UiStrings.Vfx_GodotProjectTip,Chọn trong các dự án gần đây của trình quản lý dự án Godot và xuất vào thư mục đó.,Pick from the Godot project manager's recent projects and export into that folder.
+UiStrings.Vfx_GodotNoProjects,Không tìm thấy dự án Godot gần đây,No recent Godot projects found
+UiStrings.Vfx_ExportName,Tên tệp,File name
+UiStrings.Vfx_ExportFps,Tốc độ khung hình,Frame rate
+UiStrings.Vfx_ExportFpsInfo,"Số khung hình mỗi giây để nung. Hiệu ứng lặp nung một chu kỳ; hiệu ứng một lần nung đến khi kết thúc (tối đa 10 giây).","Frames per second to bake. Looping effects bake one cycle; one-shot effects bake until they end (up to 10 s)."
+UiStrings.Vfx_ExportFiles,Các tệp sẽ ghi,Files to write
+UiStrings.Vfx_ExportNoFolder,Hãy chọn thư mục để xuất.,Choose a folder to export to.
+UiStrings.Vfx_ExportOverwrite,(ghi đè),(overwrite)
+UiStrings.Vfx_ExportNotUnity,Thư mục này có vẻ không nằm trong Assets của dự án Unity. Hãy xuất vào trong Assets để Unity nhận tệp.,This folder doesn't seem to be inside a Unity project's Assets. Export inside Assets so Unity picks up the files.
+UiStrings.Vfx_ExportNotGodot,Không có project.godot phía trên thư mục này nên họa tiết được liên kết bằng đường dẫn tương đối. Xuất vào trong dự án Godot để dùng đường dẫn res://.,"There's no project.godot above this folder, so textures are linked with relative paths. Export inside a Godot project to use res:// paths."
+UiStrings.Vfx_ExportOpenFolder,Mở thư mục sau khi xuất,Open the folder after exporting
+UiStrings.Vfx_ExportError,Không xuất được: {reason},Couldn't export: {reason}
+UiStrings.Vfx_ExportDone,Đã xuất {count} tệp vào {folder},Exported {count} files to {folder}
+UiStrings.Vfx_AssetsFilter,VFX,VFX
+UiStrings.Vfx_AssetsKind,VFX,VFX
+UiStrings.Vfx_AssetsContents,VFX: {0},VFX: {0}
+UiStrings.Vfx_AssetsEmitterCount,{0} bộ phát,{0} emitters
+UiStrings.Vfx_AssetsOpen,Mở trong VFX,Open in VFX
+UiStrings.Vfx_AssetsOpenTip,Mở hiệu ứng này ở trang VFX của thẻ Xưởng chế tạo,Open this effect on the VFX page of the Maker tab
+UiStrings.VfxAi_Title,AI VFX,VFX AI
+UiStrings.VfxAi_ButtonTip,"Mở hoặc đóng bảng AI bên phải. Mô tả hiệu ứng bạn muốn, AI sẽ tạo nó trong thẻ này và tinh chỉnh khi xem bản xem trước (cùng đăng nhập Claude Code hoặc Codex như trò chuyện AI).",Opens or closes the AI panel on the right. Describe the effect you want and the AI builds it in this tab and refines it while looking at the preview (same Claude Code or Codex login as the AI chat).
+UiStrings.VfxAi_Intro,"Mô tả hiệu ứng hạt bạn muốn (ví dụ: vụ nổ lửa cho nhân vật 32px, đòn đánh phép màu xanh, tuyết rơi nhẹ). AI bắt đầu từ một mẫu có sẵn hoặc hiệu ứng hiện tại, đặt bộ phát, màu và kết cấu, rồi tinh chỉnh khi xem bản xem trước. Mỗi thay đổi là một bước hoàn tác. Xuất sang Unity, Godot hoặc sprite sheet bằng nút Xuất.","Describe the particle effect you want (for example: a fiery explosion for a 32px character, a blue magic hit, gently falling snow). The AI starts from a preset or the current effect, sets emitters, colors and textures, and refines them while looking at the preview. Each change is one undo step. Exporting to Unity, Godot or a sprite sheet is done with the Export button."
+UiStrings.VfxAi_Watermark,"Ví dụ: hiệu ứng tia lửa trúng đòn nhỏ (Enter để gửi, Shift+Enter để xuống dòng)","For example: a small hit spark effect (Enter to send, Shift+Enter for a new line)"
+UiStrings.VfxAi_AttachPreviewTip,Đính kèm một khung hình xem trước hiệu ứng.,Attach a frame of the effect preview.
+UiStrings.VfxAi_NoPreview,Hiệu ứng chưa hiển thị gì để đính kèm.,The effect shows nothing to attach yet.
+UiStrings.Ai_Vfx_Closed,Thẻ VFX chưa mở. Hãy nhờ người dùng mở thẻ VFX.,The VFX tab isn't open. Ask the user to open the VFX tab.
+UiStrings.Ai_Scope_VfxOnly,{tool}: không dùng được trong AI VFX. Nó chỉ có thể xem bản vẽ đang mở và thay đổi hiệu ứng trong thẻ VFX.,{tool}: not available in the VFX AI. It can only look at the open drawing and change the effect in the VFX tab.
+UiStrings.Ai_Vfx_Applied,Đã áp dụng vào thẻ VFX: {name} (một bước hoàn tác).,Applied to the VFX tab: {name} (one undo step).
+UiStrings.Ai_Vfx_Picture,"Dải xem trước: {frames} khung hình tại {times} giây, từ trái sang phải, mỗi khung {width}×{height} px, {zoom}.","Preview strip: {frames} frames at {times} s, left to right, each {width}×{height} px, {zoom}."
+UiStrings.Ai_Vfx_Warnings,Đã điều chỉnh: {list},Adjusted: {list}
+UiStrings.Ai_Vfx_NoEmitter,"Không có bộ phát tên ""{name}"". Bộ phát: {names}","There is no emitter named ""{name}"". Emitters: {names}"
+UiStrings.Ai_Vfx_NoPreset,"Không có mẫu ""{id}"". Xem list_vfx_presets.","There is no preset ""{id}"". See list_vfx_presets."
+UiStrings.Ai_Vfx_BadArgs,Giá trị sai: {detail},Wrong value: {detail}
+UiStrings.Ai_Vfx_TextureSet,"Đã đặt kết cấu ""{id}"" ({width}×{height} px, {frames} khung), {zoom}. Đặt texture của bộ phát thành id này để dùng.","Texture ""{id}"" set ({width}×{height} px, {frames} frames), {zoom}. Set an emitter's texture to this id to use it."
+UiStrings.Vfx_GroupRibbon,Dải,Ribbon
+UiStrings.Vfx_Kind,Loại,Kind
+UiStrings.Vfx_KindParticles,Hạt,Particles
+UiStrings.Vfx_KindRibbon,Dải,Ribbon
+UiStrings.Vfx_KindTip,"Loại bộ phát: một đám hạt, hoặc dải vẽ đường mà vị trí hiệu ứng đã đi qua thành một dải (vệt chém kiếm, vệt di chuyển).","Emitter kind: a swarm of particles, or a ribbon that draws the path the effect position travelled as a band (sword-swing trails, movement streaks)."
+UiStrings.Vfx_KindInfo,"Dải chỉ hiện khi hiệu ứng di chuyển: chọn một chuyển động (Vung, Lướt …) phía trên bản xem trước hoặc kéo trong bản xem trước. Trong thẻ Hoạt hình nó đi theo đối tượng được gắn vào. Xuất thành Trail Renderer (Unity) hoặc Line2D (Godot).","A ribbon shows only while the effect moves: pick a motion (Swing, Dash …) above the preview or drag in the preview. In the Animation tab it follows the object it is attached to. Exported as a Trail Renderer (Unity) or a Line2D (Godot)."
+UiStrings.Vfx_RibbonLength,Độ dài,Length
+UiStrings.Vfx_RibbonLengthTip,Độ dài dải tính bằng giây: dải kéo dài tới chỗ hiệu ứng đã ở cách đây chừng ấy thời gian.,Ribbon length in seconds: the band reaches back to where the effect was this long ago.
+UiStrings.Vfx_RibbonWidth,Độ rộng,Width
+UiStrings.Vfx_RibbonWidthTip,"Độ rộng ở đầu (px), thon dần về 0 ở đuôi.","Width at the head (px), tapering to 0 at the tail."
+UiStrings.Vfx_RibbonOffsetTip,"Từ vị trí hiệu ứng tới điểm mà dải đi theo (px, +y hướng lên). Xoay cùng hiệu ứng — ví dụ mũi kiếm.","From the effect position to the point the ribbon follows (px, +y up). Rotates with the effect — e.g. the blade tip."
+UiStrings.Vfx_RibbonWorldInfo,Bật: đường đi ở lại trong thế giới và tạo thành vệt (thường dùng). Tắt: dải di chuyển cùng hiệu ứng.,On: the path stays in the world and forms a trail (usual). Off: the band moves along with the effect.
+UiStrings.Vfx_RibbonNote,Màu = màu ban đầu (mốc đầu tiên) × màu theo vòng đời (đầu 0 → đuôi 1).,Colour = start colour (its first key) × colour over life (head 0 → tail 1).
+UiStrings.Vfx_RateOverDistance,Phát theo quãng đường,Rate over distance
+UiStrings.Vfx_RateOverDistanceTip,Số hạt phát ra cho mỗi pixel vị trí hiệu ứng di chuyển (cộng với tốc độ mỗi giây).,Particles emitted per pixel the effect position moves (added to the rate per second).
+UiStrings.Vfx_RateOverDistanceInfo,"Chỉ phát khi di chuyển — bụi khi chạy, bóng mờ khi lướt. Hạt được rải đều dọc đường đi kể cả khi đi nhanh. Godot không có tính năng này và chỉ phát theo thời gian.","Emits only while moving — dust when running, dash afterimages. Particles are spread evenly along the path even at high speed. Godot has no equivalent and emits over time only."
+UiStrings.Vfx_UnitPerPixel,/px,/px
+UiStrings.Vfx_Pivot,Tâm xoay,Pivot
+UiStrings.Vfx_PivotCentre,Giữa,Centre
+UiStrings.Vfx_PivotCentreTip,Bật: tâm xoay là chính giữa hình.,On: the centre of the picture is the pivot.
+UiStrings.Vfx_PivotTip,"Tâm xoay của hình (px tính từ góc trên trái, +y hướng xuống): điểm này nằm ở vị trí hạt và hình xoay quanh nó.","Pivot of the picture (px from the top-left, +y down): this point sits on the particle position and the picture rotates around it."
+UiStrings.Vfx_TextureActor,Đối tượng (bóng mờ),Actor (afterimage)
+UiStrings.Vfx_TextureActorTip,"Mỗi hạt khi sinh ra sẽ chụp hình hiện tại của thứ mà hiệu ứng gắn vào — bóng mờ. Trong thẻ Hoạt hình đó là hình của đối tượng; ở đây là ảnh tham chiếu (hoặc nhân vật thay thế).","Each particle captures the current picture of whatever the effect is attached to when it is born — afterimages. In the Animation tab that is the object's picture; here the reference image (or a stand-in character)."
+UiStrings.Vfx_TextureActorNote,Engine không có tính năng tương đương nên bộ phát này bị bỏ qua khi xuất sang Unity và Godot. Kết hợp với phát theo quãng đường để để lại bóng mờ khi di chuyển.,"Engines have no equivalent, so this emitter is left out of Unity and Godot exports. Combine it with rate over distance to leave afterimages while moving."
+UiStrings.Vfx_MotionNone,Không chuyển động,No motion
+UiStrings.Vfx_MotionSwing,Vung,Swing
+UiStrings.Vfx_MotionDash,Lướt,Dash
+UiStrings.Vfx_MotionCircle,Vòng tròn,Circle
+UiStrings.Vfx_MotionWalk,Đi bộ,Walk
+UiStrings.Vfx_MotionTip,"Xem trước chuyển động: di chuyển và xoay vị trí hiệu ứng theo một đường cố định để thấy dải, phát theo quãng đường và bóng mờ mà không cần kéo. Ảnh tham chiếu (hoặc nhân vật thay thế) cũng di chuyển theo.","Motion preview: moves and turns the effect position along a set path so ribbons, rate over distance and afterimages show without dragging. The reference image (or a stand-in character) moves along."
+UiStrings.Vfx_ExportNotes,Điểm khác biệt,Differences
+UiStrings.Vfx_ExportNote_ActorSkipped,"Bộ phát '{emitter}' dùng hình đối tượng (bóng mờ); engine không có tính năng tương đương nên không được xuất.","Emitter '{emitter}' uses the actor picture (afterimage); engines have no equivalent, so it is not exported."
+UiStrings.Vfx_ExportNote_DistanceIgnored,"'{emitter}': Godot không có phát theo quãng đường; chỉ phát theo thời gian.","'{emitter}': Godot has no emission by distance; it emits over time only."
+UiStrings.Vfx_ExportNote_DistanceForcesWorld,'{emitter}': Unity chỉ phát theo quãng đường trong không gian thế giới nên bộ phát này được chuyển sang không gian thế giới.,"'{emitter}': Unity emits by distance only in world space, so this emitter was switched to world space."
+UiStrings.Vfx_ExportNote_RibbonScript,Dải '{emitter}' là một Line2D có đoạn script nhỏ trong scene ghi lại đường đi.,Ribbon '{emitter}' is a Line2D with a small script inside the scene that records the path.
+UiStrings.Vfx_ExportNote_RibbonWorldOnly,"Dải '{emitter}': TrailRenderer của Unity luôn để lại vệt trong thế giới, kể cả khi tắt không gian thế giới.","Ribbon '{emitter}': Unity's TrailRenderer always leaves its path in the world, even with world space off."
+UiStrings.Vfx_ExportNote_BirthSubEmitterApprox,'{emitter}': Godot không có bộ phát con khi sinh nên đã xấp xỉ (hạt con không tụ ở hạt cha).,"'{emitter}': Godot has no on-birth sub-emitter, so it is approximated (children don't gather on their parent particle)."
+UiStrings.Vfx_ExportNote_TrailNeedsForward,'{emitter}': vệt hạt chỉ hiện ở trình kết xuất Forward+ hoặc Mobile và vẽ dải thay cho hình hạt.,'{emitter}': particle trails show only in the Forward+ or Mobile renderer and replace the particle sprite with a band.
+UiStrings.Vfx_ExportNote_AnimationPlayerStarts,"Việc phát được AnimationPlayer khởi động (tự phát). Trong trình chỉnh sửa, hãy phát AnimationPlayer để xem trước.","Emission is started by the AnimationPlayer (autoplay). In the editor, play the AnimationPlayer to preview."
+UiStrings.Vfx_ExportNote_SheetActor,'{emitter}': sheet được nướng không có hình đối tượng nên bộ phát bóng mờ này không hiện gì.,"'{emitter}': the sheet is baked without an actor picture, so this afterimage emitter shows nothing."
+UiStrings.Vfx_ExportNote_SheetStill,'{emitter}': sheet nướng hiệu ứng khi đứng yên nên dải và phát theo quãng đường không xuất hiện (hãy dùng hiệu ứng chuyển động trong thẻ Hoạt hình).,"'{emitter}': the sheet bakes the effect standing still, so ribbons and rate over distance do not appear (use moving effects in the Animation tab)."
+UiStrings.AnimFx_Vfx,VFX,VFX
+UiStrings.AnimFx_VfxTileTip,Kéo vào đối tượng: hiệu ứng · Alt+kéo hoặc thả vào danh sách đối tượng: đối tượng con,Drag onto an object: effect · Alt+drag or drop on the object list: child object
+UiStrings.AnimFx_VfxEmpty,Chưa có VFX. Tạo bằng nút Tạo VFX ở trên.,No VFX yet. Make one with the Make VFX button above.
+UiStrings.AnimFx_VfxOpenTab,Tạo VFX,Make VFX
+UiStrings.AnimFx_VfxOpenTabTip,Mở trang VFX trong thẻ Xưởng chế tạo để tạo và sửa VFX. VFX đã lưu sẽ hiện ở đây.,Opens the VFX page in the Maker tab to make and edit VFX. Saved VFX appear here.
+UiStrings.AnimFx_VfxInfo,"VFX của bạn và VFX đã nhận. Kéo một VFX vào hàng đối tượng trên dòng thời gian (bắt đầu từ khung bạn thả) hoặc vào đối tượng trên sân khấu (bắt đầu từ khung hiện tại) để thêm làm hiệu ứng của đối tượng đó: nó đi theo đối tượng và phát trong các khung của thanh hiệu ứng. Giữ Alt khi thả, hoặc thả vào một hàng của danh sách đối tượng, để thêm thành đối tượng VFX con dưới đối tượng đó: một đối tượng riêng đặt tại điểm xoay của đối tượng, có khóa riêng, dùng khóa Hiển thị để bắt đầu và dừng phát. Thả vào chỗ trống trên sân khấu để thêm đối tượng VFX tại đó. Nhấp đúp để thêm vào đối tượng đang chọn. Vệt kiếm (bộ phát dải), bụi khi di chuyển (phát theo quãng đường) và bóng mờ (họa tiết Đối tượng) đều dùng được theo cả hai cách.","Your VFX and received VFX. Drag one onto an object row in the timeline (starts at the frame you drop on) or onto an object on the stage (starts at the current frame) to add it as an effect of that object: it follows the object and plays over the frames of the effect bar. Hold Alt while dropping, or drop onto a row of the object list, to add it as a child VFX object under that object instead: a separate object at the object's pivot with its own keys, whose Visible keys start and stop emission. Drop on an empty spot of the stage to add a VFX object there. Double-click adds it to the selected object. Sword trails (Ribbon emitters), dust while moving (rate over distance) and afterimages (Actor texture) work either way."
+UiStrings.AnimVfx_Info,"Hạt từ một tài nguyên VFX (bản sao được lưu trong tệp hoạt hình). Phát trong khoảng khung; sau khung cuối không có hạt mới và các hạt còn lại mờ dần (đuôi mờ dần trên thanh dòng thời gian). Bộ phát dải vẽ vệt kiếm, phát theo quãng đường để lại bụi khi đối tượng di chuyển, và bộ phát dùng họa tiết Đối tượng để lại bóng mờ của đối tượng.","Particles from a VFX asset (a copy is saved in the animation file). Emission runs over the frame range; after the last frame no new particles appear and the rest fade out (the fading tail on the timeline bar). Ribbon emitters draw sword trails, rate over distance leaves dust while the object moves, and emitters using the Actor texture leave afterimages of the object."
+UiStrings.AnimVfx_ObjectGroup,Đối tượng VFX,VFX object
+UiStrings.AnimVfx_ObjectInfo,Đối tượng VFX phát hạt tại vị trí và góc xoay của chính nó và đi theo đối tượng cha. Nó chỉ phát khi đang hiển thị: dùng khóa Hiển thị để bắt đầu và dừng phát (hạt đã ra sẽ tự mờ đi). Không thể nhấp vào hạt trên sân khấu — hãy chọn nó trong danh sách đối tượng hoặc dòng thời gian. Bộ phát dùng họa tiết Đối tượng để lại bóng mờ của đối tượng cha.,A VFX object emits its particles at its own position and rotation and follows its parent. It emits only while it is visible: use Visible keys to start and stop emission (particles already out fade on their own). Its particles can't be clicked on the stage — select it in the object list or the timeline. Emitters using the Actor texture leave afterimages of the parent object.
+UiStrings.AnimVfx_Offset,Điểm gắn,Attach point
+UiStrings.AnimVfx_OffsetTip,"Vị trí của VFX, đo từ điểm xoay của đối tượng theo pixel ảnh (Y hướng xuống). Bạn cũng có thể kéo tay nắm màu cam trên sân khấu.","Where the VFX sits, measured from the object's pivot in picture pixels (Y down). You can also drag the orange handle on the stage."
+UiStrings.AnimVfx_FollowRotation,Xoay theo,Follow rotation
+UiStrings.AnimVfx_FollowRotationTip,"Xoay VFX cùng đối tượng (hướng, hình dạng và hạt cục bộ)","Turns the VFX with the object (directions, shapes and local particles)"
+UiStrings.AnimVfx_FrontTip,Vẽ hạt trước ảnh của đối tượng (tắt: phía sau),Draws the particles in front of the object's picture (off: behind)
+UiStrings.AnimVfx_Seed,Hạt giống,Seed
+UiStrings.AnimVfx_SeedTip,Thay đổi mẫu ngẫu nhiên của các hạt,Changes the random pattern of the particles
+UiStrings.AnimVfx_Edit,Sửa ở trang VFX,Edit on VFX page
+UiStrings.AnimVfx_EditTip,"Mở tài nguyên VFX gốc. Sau khi lưu ở đó, hãy nhấn Cập nhật từ tài nguyên.","Opens the VFX asset this came from. After saving it there, press Update from asset."
+UiStrings.AnimVfx_Update,Cập nhật từ tài nguyên,Update from asset
+UiStrings.AnimVfx_UpdateTip,Sao chép lại phiên bản hiện tại của tài nguyên VFX vào hoạt hình này,Copies the current version of the VFX asset into this animation again
+UiStrings.AnimVfx_NoAsset,Tài nguyên VFX gốc không còn nữa (bản sao trong hoạt hình này vẫn dùng được).,The source VFX asset is gone (the copy in this animation still works).
+UiStrings.AnimVfx_ToObject,Chuyển thành đối tượng con,Make child object
+UiStrings.AnimVfx_ToObjectTip,"Biến hiệu ứng này thành đối tượng VFX dưới đối tượng (có khóa riêng; khoảng khung thành khóa Hiển thị)","Turns this effect into a VFX object under the object (it gets its own keys; the frame range becomes Visible keys)"
+UiStrings.AnimVfx_ToEffect,Chuyển thành hiệu ứng của cha,Make effect of parent
+UiStrings.AnimVfx_ToEffectTip,Biến đối tượng VFX này thành hiệu ứng của đối tượng cha (khóa Hiển thị thành khoảng khung),Turns this VFX object into an effect of its parent object (the Visible keys become the frame range)
+UiStrings.Anim_AddVfxObject,Thêm đối tượng VFX,Add VFX object
+UiStrings.AiPicker_Tip,Chọn AI và mô hình. Chuyển đổi giữa chừng vẫn giữ nguyên cuộc trò chuyện.,Choose the AI and model. Switching mid-chat keeps the same conversation.
+UiStrings.AiPicker_Search,Tìm kiếm tất cả AI và mô hình…,Search all AIs and models…
+UiStrings.AiPicker_NoMatch,Không có mô hình phù hợp.,No matching models.
+UiStrings.AiPicker_Login,Đăng nhập,Sign in
+UiStrings.AiPicker_Install,Cài đặt,Install
+UiStrings.AiPicker_Connect,Kết nối,Connect
+UiStrings.AiPicker_NeedLogin,Đăng nhập vào {name} để chọn các mô hình của nó.,Sign in to {name} to choose its models.
+UiStrings.AiPicker_NeedCli,Chưa cài đặt {product}.,{product} isn't installed.
+UiStrings.AiPicker_NeedKey,Thêm khóa API {name} hoặc kết nối với máy chủ của nó để sử dụng.,Add a {name} API key or connect to its server to use it.
+UiStrings.AiPicker_Effort,Mức suy nghĩ,Effort
+UiStrings.AiPicker_EffortTip,"Mức cao hơn suy nghĩ lâu hơn và có thể trả lời tốt hơn, nhưng chậm hơn và dùng nhiều hạn mức hơn. Mặc định = cài đặt riêng của CLI.","Higher effort thinks longer and may answer better, but is slower and uses more of your quota. Default = the CLI's own setting."
+UiStrings.AiEffort_Default,Mặc định,Default
+UiStrings.AiEffort_Low,Thấp,Low
+UiStrings.AiEffort_Medium,Trung bình,Medium
+UiStrings.AiEffort_High,Cao,High
+UiStrings.AiEffort_XHigh,Rất cao,Extra high
+UiStrings.AiEffort_Max,Tối đa,Max
+UiStrings.Chat_EffortChanged,Mức suy nghĩ: {level} — áp dụng từ tin nhắn tiếp theo.,Effort: {level} — applies from the next message.
+UiStrings.Chat_ProviderSwitched,"Đã chuyển sang {name} · {model}. Từ tin nhắn tiếp theo, AI này sẽ tiếp tục cuộc trò chuyện đến giờ.","Switched to {name} · {model}. From the next message, this AI continues the conversation so far."
+UiStrings.Chat_History_Handoff,"Đã mở một cuộc trò chuyện cũ. {name} chưa có phiên cho cuộc trò chuyện này, nên tin nhắn tiếp theo sẽ kèm bản tóm tắt cuộc trò chuyện đến giờ.","Opened a past chat. {name} has no session for this chat yet, so the next message includes a recap of the conversation so far."
+UiStrings.Chat_BackToChat,Quay lại trò chuyện,Back to chat
+UiStrings.Usage_Context,Đã dùng {percent}% ngữ cảnh ({used} / {total} token),Context {percent}% used ({used} / {total} tokens)
+UiStrings.Usage_ContextUnknown,Mức dùng ngữ cảnh hiện sau câu trả lời đầu tiên trong cuộc trò chuyện này.,Context usage appears after the first reply in this chat.
+UiStrings.Usage_Limit,Đã dùng {percent}% giới hạn {name},{name} limit {percent}% used
+UiStrings.Usage_LimitReset," — đặt lại lúc {time}"," — resets {time}"
+UiStrings.Usage_Hours,{hours} giờ,{hours}-hour
+UiStrings.Usage_Weekly,Hằng tuần,Weekly
+UiStrings.Anim_VfxNote_HiddenWithOwner,"'{name}': nếu đối tượng hoặc cha bị tắt khi hiệu ứng vẫn đang hiện, engine sẽ xóa VFX ngay, kể cả hạt (Chickxel chỉ dừng phát và để các hạt mờ dần).","'{name}': if its object or a parent turns off while the effect is still showing, the engine removes the VFX at once, particles included (Chickxel only stops emission and lets the particles fade)."
+UiStrings.Anim_VfxNote_UnityPlayMode,VFX được thêm dưới dạng prefab lồng nhau bên dưới đối tượng; clip hoạt ảnh bật chúng và dừng phát. Hạt chỉ chuyển động ở chế độ Play (kéo thời gian trong cửa sổ Animation thì hạt đứng yên).,VFX go in as nested prefabs under their objects; the animation clip turns them on and stops their emission. Particles move only in Play mode (scrubbing the Animation window shows them still).
+UiStrings.Anim_VfxNote_GodotMethodTracks,"VFX được thêm dưới dạng instance scene bên dưới đối tượng; các track phương thức của AnimationPlayer bắt đầu và dừng chúng. Track phương thức chỉ chạy khi hoạt ảnh phát, không chạy khi kéo thời gian trong editor.","VFX go in as scene instances under their objects; method tracks of the AnimationPlayer start and stop them. Method tracks run only while the animation plays, not when scrubbing in the editor."
+UiStrings.Anim_VfxNote_DistanceAsTime,"'{name}' / '{emitter}': Godot không có phát theo quãng đường, nên phát theo thời gian với tốc độ tính từ chuyển động trung bình trong hoạt ảnh này.","'{name}' / '{emitter}': Godot has no emission by distance, so it emits over time at the rate its average movement in this animation gives."
+UiStrings.Vfx_ExportPixelTitle,Phiên bản pixel,Pixel version
+UiStrings.Vfx_ExportPixel,Xuất cả phiên bản pixel (sprite từng khung hình),Also export the pixel version (frame-by-frame sprites)
+UiStrings.Vfx_ExportPixelInfo,"Hạt trong engine chuyển động mượt mà. Phiên bản pixel là hiệu ứng được nướng thành các khung hình pixel giống bản xem trước: một sprite sheet đã cắt, một hoạt ảnh và một đối tượng đặt vào ngay được (prefab Unity · scene Godot), tên kết thúc bằng _pixelart. Dùng cho game pixel-perfect. Nướng theo tốc độ khung hình bên dưới.","Particles in the engine move smoothly. The pixel version is the effect baked into pixel frames just like the preview: a sliced sprite sheet, an animation and a ready-to-place object (Unity prefab · Godot scene), named with _pixelart at the end. Use it in pixel-perfect games. It is baked at the frame rate below."
+UiStrings.Vfx_PropNone,Tay không,Empty hands
+UiStrings.Vfx_PropShortSword,Kiếm ngắn,Short sword
+UiStrings.Vfx_PropSword,Kiếm dài,Long sword
+UiStrings.Vfx_PropKatana,Katana,Katana
+UiStrings.Vfx_PropAxe,Rìu,Axe
+UiStrings.Vfx_PropSpear,Giáo,Spear
+UiStrings.Vfx_PropStaff,Gậy phép,Magic staff
+UiStrings.Vfx_PropTip,"Thứ gà con cầm khi vung: vị trí hiệu ứng là chỗ cầm và nó xoay theo góc xoay của hiệu ứng. Mũi kiếm dài mặc định cách chỗ cầm 13 px, khớp với độ dời dải của mẫu Vệt kiếm. Chỉ dùng cho xem trước; được lưu cùng hiệu ứng.","What the chick holds while swinging: the effect position is its grip and it turns with the effect rotation. The default long sword's tip is 13 px from the grip, matching the Sword Trail preset's ribbon offset. Only used for previews; saved with the effect."
+UiStrings.Vfx_MotionSpeedTip,"Tốc độ chuyển động (0,25–3×): đổi tốc độ đi bộ, vung, lướt và vòng tròn. Bước chân gà con theo quãng đường đã đi nên luôn khớp nhịp. Chỉ dùng cho xem trước; được lưu cùng hiệu ứng.","Motion speed (0.25–3×): changes how fast the walk, swing, dash and circle go. The chick's steps follow the distance walked, so its feet stay in step. Only used for previews; saved with the effect."
+UiStrings.Anim_RecordOnTip,Đang ghi: thay đổi trên sân khấu hoặc trong bảng thuộc tính trở thành khóa ở khung hình hiện tại. Nhấn để dừng ghi và đặt tư thế ban đầu.,Recording: changes on the stage or in the inspector become keys at the current frame. Click to stop recording and set up the starting pose instead.
+UiStrings.Anim_RecordOffTip,Không ghi: thay đổi đặt tư thế ban đầu mà không tạo khóa (giá trị đã có khóa sẽ dời cả hoạt ảnh của nó một lượng như vậy). Nhấn để ghi.,Not recording: changes set the starting pose without making keys (a value that already has keys moves its whole animation by the same amount). Click to record.
+UiStrings.VfxLook_ChickxelTip,Giao diện Chickxel: hiển thị hiệu ứng đúng như bạn đã tạo.,Chickxel look: shows the effect as you made it.
+UiStrings.VfxLook_UnityTip,"Giao diện Unity: hiển thị hiệu ứng như bản xuất sang Unity trông trong Unity (URP, không gian màu tuyến tính).","Unity look: shows the effect as the Unity export looks in Unity (URP, linear color space)."
+UiStrings.VfxLook_GodotTip,Giao diện Godot: hiển thị hiệu ứng như bản xuất sang Godot trông trong Godot 4.,Godot look: shows the effect as the Godot export looks in Godot 4.
+UiStrings.VfxLook_Info,"Mỗi engine vẽ cùng một hiệu ứng hơi khác nhau. Giao diện Unity và Godot mô phỏng cách hiệu ứng đã xuất hiển thị trong engine đó: cách độ rộng dải trải ra, các tính năng bị mất (bóng mờ, phát theo quãng đường trong Godot), khung hình mà đợt phát xuất hiện, cách hình hộp trải ra và cách trộn màu tuyến tính của Unity (phần trong mờ trông sáng hơn). Hạt dùng số ngẫu nhiên khác nhau ở mỗi engine nên chỉ phong cách, thời điểm và hình dạng khớp nhau, không phải từng hạt. Không ảnh hưởng đến bản xuất và sprite sheet.","Each engine draws the same effect a little differently. The Unity and Godot looks imitate how the exported effect shows in that engine: how ribbon width spreads, features that drop out (afterimages, distance emission in Godot), the frame a burst appears on, how box shapes spread, and Unity's linear color blending (translucent parts look lighter). Particles use different random numbers in each engine, so only the style, timing and shapes match, not each particle. Exports and sprite sheets are not affected."
+UiStrings.Pixelate_RunStop,Dừng,Stop
+UiStrings.Pixelate_RunStopTip,"Dừng việc dọn và tối ưu đang chạy, kể cả các mẫu thiết lập còn lại.","Stops the cleanup and optimizing that are running now, including the remaining presets."
+UiStrings.Anim_VfxModePixels,"Khung hình pixel (giống Chickxel)","Pixel frames (same as Chickxel)"
+UiStrings.Anim_VfxModeParticles,"Hạt của engine","Engine particles"
+UiStrings.Anim_VfxModeInfo,"Khung hình pixel: nướng từng VFX đúng như Chickxel vẽ, mỗi khung của cảnh một sprite, nên engine hiển thị đúng các pixel đó (cả khi kéo thời gian trong cửa sổ Animation của Unity hay trình chỉnh sửa Godot). Các khung gắn với hoạt ảnh này nên không thể chỉnh VFX trong engine. Hạt của engine: chuyển từng VFX thành hệ thống hạt của engine (Particle System và Trail Renderer trong Unity, GPUParticles2D và Line2D trong Godot). Có thể chỉnh trong engine và chuyển động mượt, nhưng trông khác Chickxel và hạt chỉ chuyển động khi trò chơi đang chạy.","Pixel frames: bakes each VFX exactly as Chickxel draws it, one sprite per scene frame, so the engine shows the same pixels (also when scrubbing the Unity Animation window or the Godot editor). The frames are fixed to this animation, so the VFX can't be edited in the engine. Engine particles: turns each VFX into the engine's particle systems (Unity Particle System and Trail Renderer, Godot GPUParticles2D and Line2D). You can edit it in the engine and it moves smoothly, but it looks different from Chickxel and particles move only while the game plays."
+UiStrings.ShapePen_AllShapes,Tất cả hình dạng,All shapes
+UiStrings.ShapePen_AllShapesTip,"Dùng mọi hình dạng trong bộ (mặc định). Nhấp vào một ô hình dạng để chỉ dùng hình đó, hoặc Ctrl+nhấp (⌘ trên Mac) để chọn nhiều hình, kể cả những hình không nằm cạnh nhau; khi đó các dấu sẽ lần lượt dùng các hình đã chọn theo thứ tự đã định.","Uses every shape in the set (default). Click a shape tile to use only that shape, or Ctrl+click (⌘ on Mac) to pick several, even ones that are not next to each other; stamps then go through the picked shapes in the chosen order."
+UiStrings.AnimFx_Slash,"Vệt chém","Slash trail"
+UiStrings.AnimFx_Group,"Hiệu ứng",Effect
+UiStrings.AnimFx_Color,Màu,Color
+UiStrings.AnimFx_Edge,"Màu viền","Edge color"
+UiStrings.AnimFx_Trail,"Độ dài vệt","Trail length"
+UiStrings.AnimFx_Inner,"Điểm bắt đầu dải","Band start"
+UiStrings.AnimFx_Dither,"Làm thưa phần cũ","Dither the old part"
+UiStrings.AnimFx_Pixel,"Tô theo điểm ảnh của hình","Paint in picture pixels"

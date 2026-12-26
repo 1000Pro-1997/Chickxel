@@ -257,45 +257,21 @@ public static class AppAssets
     public static RemoteAssetClient Remote
         => _remote ??= new RemoteAssetClient(RemoteHttp, CatalogIndexUrl, Store.CacheDirectory, $"{AppUpdate.UserAgent}/{AppInfo.VersionText}");
 
-    private static IReadOnlyDictionary<string, RemoteCatalogEntry>? _latest;
-    private static Task? _latestFetch;
-
     /// <summary>
     /// 온라인 목록에서 <paramref name="packageId"/>의 최신 버전 줄(모르면 null) — 목록 메뉴의 "최신 버전으로 업데이트"에 쓴다.
-    /// 처음 부르면 받아 둔 목록(cache)을 읽고, 이 실행에서 한 번 새 목록을 백그라운드로 받는다(받으면 다음 부름부터 그 목록). UI 스레드에서 부른다.
+    /// 알고 있는 목록(<see cref="StoreUpdates.Snapshot"/> — 받아 둔 cache, 하루 한 번 확인하면 새 목록)에서 찾는다. UI 스레드에서 부른다.
     /// </summary>
     public static RemoteCatalogEntry? Latest(string packageId)
     {
         WarmLatest();
-        return _latest!.TryGetValue(packageId, out var entry) ? entry : null;
+        return StoreUpdates.Find(packageId);
     }
 
-    /// <summary>최신 버전 목록을 미리 준비한다(<see cref="Latest"/> — 목록 화면을 만들 때 불러 두면 첫 메뉴부터 새 목록을 볼 수 있음).</summary>
-    public static void WarmLatest()
-    {
-        _latest ??= LatestMap(Remote.LoadCache());
-        _latestFetch ??= FetchLatestAsync();
-    }
-
-    private static IReadOnlyDictionary<string, RemoteCatalogEntry> LatestMap(RemoteCatalogSnapshot? snapshot)
-    {
-        var map = new Dictionary<string, RemoteCatalogEntry>(StringComparer.Ordinal);
-        foreach (var entry in snapshot?.Packages ?? []) map[entry.Id] = entry;
-        return map;
-    }
-
-    private static async Task FetchLatestAsync()
-    {
-        try
-        {
-            var snapshot = await Remote.FetchCatalogAsync();
-            if (snapshot.Packages.Count > 0) _latest = LatestMap(snapshot);
-        }
-        catch (Exception ex) when (ex is OperationCanceledException or RemoteAssetException or HttpRequestException or IOException)
-        {
-            // 받지 못하면 받아 둔 목록 그대로
-        }
-    }
+    /// <summary>
+    /// 최신 버전 목록을 미리 준비한다(<see cref="Latest"/> — 목록 화면을 만들 때 부름): 받아 둔 목록을 쓰고, 마지막 확인에서 하루가 지났을 때만
+    /// 백그라운드로 새 목록을 받는다(<see cref="StoreUpdates.StartDaily"/>).
+    /// </summary>
+    public static void WarmLatest() => StoreUpdates.StartDaily();
 
     private static event Action? s_changed;
 
@@ -384,6 +360,33 @@ public static class AppAssets
     }
 
     /// <summary>
+    /// 자동 업데이트의 설치: 온라인 목록의 패키지를 내려받아(크기·SHA-256 확인) 묻거나 알리지 않고 넣는다 — 연결된 에셋은 새 버전으로 바꾸고,
+    /// 다른 에셋과 겹치는 것은 건너뛴다. 넣었으면 true, 실패하거나 취소하면 아무것도 바꾸지 않고 false. 받은 임시 파일은 지운다.
+    /// </summary>
+    public static async Task<bool> InstallRemoteQuietlyAsync(RemoteCatalogEntry entry, CancellationToken cancellationToken)
+    {
+        string? file = null;
+        try
+        {
+            file = await Remote.DownloadPackageAsync(entry, null, cancellationToken);
+            if (cancellationToken.IsCancellationRequested) return false;
+            Store.InstallRemote(file, entry.Id, entry.Version, _ => ImportChoice.Skip, cancellationToken);
+            return true;
+        }
+        catch (Exception ex) when (ex is OperationCanceledException or RemoteAssetException or AssetPackageException or IOException or UnauthorizedAccessException
+                                       or InvalidDataException or InvalidOperationException or ArgumentException)
+        {
+            return false;
+        }
+        finally
+        {
+            if (file is not null)
+                try { File.Delete(file); }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        }
+    }
+
+    /// <summary>
     /// 온라인 목록의 패키지를 내려받아(크기·SHA-256 확인) 받은 파일 경로로 <paramref name="install"/>을 부른다(UI 스레드). 받기 실패는 <see cref="UiStrings.Assets_DownloadError"/>로,
     /// 설치 실패는 <see cref="UiStrings.Assets_InstallRemoteError"/>로 <paramref name="owner"/>에 알리고 null, 취소하면 null. 받은 임시 파일은 지운다.
     /// </summary>
@@ -442,6 +445,7 @@ public static class AppAssets
             { Gradient: { } gradient } => Store.SaveGradient(null, gradient with { Favorite = false }),
             { Script: { } script } => Store.SaveScript(script.Source, null, script.Scene),
             { BrushTip: { } tip } => Store.SaveBrushTip(null, entry.DisplayName, tip),
+            { Vfx: { } vfx } => Store.SaveVfx(null, vfx),
             _ => null,
         }, UiStrings.Assets_ActionError) ? saved : null;
     }

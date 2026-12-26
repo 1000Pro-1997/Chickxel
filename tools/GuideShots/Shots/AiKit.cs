@@ -56,24 +56,32 @@ internal sealed class AiChat
             chat.Sessions[p.Id] = s;
             return s;
         }));
-        // 보낼 때·탭을 켤 때 CLI 경로가 바뀌었으면 다시 확인해 진짜 CLI 세션으로 바꾸므로(이 컴퓨터에 CLI가 깔려 있으면 대본 대신 실제 모델에 보냄),
-        // 탭이 아는 경로를 지금 찾아지는 경로로 맞춘다.
-        foreach (var id in new[] { Claude, Codex })
-            ShotKit.Set(ShotKit.Get<object>(chat.Tab(id), "_ai"), "CliPath", ShotKit.Get<AiProvider>(chat.Tab(id), "Provider").Locate(settings));
         ShotKit.Set(main, "_chat", window);
         window.Show(main);
         k.Settle(500);
-        // 머리줄 상태 글: 실제로는 로그인한 계정이 보인다(예시 계정).
+        // 머리줄 상태 글: 실제로는 로그인한 계정이 보인다(예시 계정 — AI마다의 연결이 알리는 글).
+        var ready = Enum.Parse(typeof(ChatWindow).Assembly.GetType("Chickxel.App.Ai.AiReadiness")!, "Ready");
         foreach (var id in new[] { Claude, Codex })
-            ShotKit.Call(chat.Tab(id), "SetHeader", id == Claude ? "you@example.com · Max" : "you@example.com · Plus", true);
+            ShotKit.Call(chat.Link(id), "Set", ready, id == Claude ? "you@example.com · Max" : "you@example.com · Plus");
         k.Settle(100);
         return chat;
     }
 
-    public object Tab(string provider) => ShotKit.Get<IList>(Window, "_tabs").Cast<object>()
-        .First(t => ShotKit.Get<AiProvider>(t, "Provider").Id == provider);
+    /// <summary>대화 칸(모든 AI가 같은 대화 하나 — <paramref name="provider"/>는 보지 않음).</summary>
+    public object Tab(string provider) => ShotKit.Get<object>(Window, "_conv");
+
+    /// <summary>AI 하나의 연결(로그인 화면·머리줄 상태 글).</summary>
+    public object Link(string provider) => ShotKit.Get<IDictionary>(Window, "_links")[AiProvider.FromId(provider)]!;
 
     public T Field<T>(string provider, string name) => ShotKit.Get<T>(Tab(provider), name);
+
+    /// <summary>AI 하나의 확인·로그인 화면을 그 연결의 화면 함수(<paramref name="method"/>)로 채워 몸통에 보인다.</summary>
+    public void ShowSetup(string provider, string method, params object?[] args)
+    {
+        ShotKit.Call(Link(provider), method, args);
+        ShotKit.Call(Window, "ShowSetup", AiProvider.FromId(provider));
+        _k.Settle(300);
+    }
 
     public TextBox Input(string provider) => Field<TextBox>(provider, "_input");
     public StackPanel Messages(string provider) => Field<StackPanel>(provider, "_messages");
@@ -84,9 +92,10 @@ internal sealed class AiChat
         _k.Settle(200);
     }
 
-    /// <summary>입력란에 글을 넣고 보낸 뒤 대본이 멈추거나 끝날 때까지 돌린다.</summary>
+    /// <summary>그 AI로 바꾸고 입력란에 글을 넣어 보낸 뒤 대본이 멈추거나 끝날 때까지 돌린다.</summary>
     public void Send(string provider, string text, Script script)
     {
+        Window.SelectProvider(provider);
         var tab = Tab(provider);
         Input(provider).Text = "";
         ShotKit.Call(tab, "Prefill", text);
@@ -121,7 +130,7 @@ internal sealed class AiChat
     /// <summary>도는 도구 호출 <paramref name="id"/>가 <paramref name="elapsed"/>만큼 걸린 것처럼 시작 시각을 당긴다(결과 줄 끝의 걸린 시간).</summary>
     public void FakeToolTime(string provider, string id, TimeSpan elapsed)
     {
-        var tools = ShotKit.Get<IDictionary>(ShotKit.Get<object>(Tab(provider), "_ai"), "_tools");
+        var tools = ShotKit.Get<IDictionary>(ShotKit.Get<object>(Window, "_ai"), "_tools");
         if (!tools.Contains(id)) return;
         ShotKit.Set(tools[id]!, "Started", System.Diagnostics.Stopwatch.GetTimestamp() - (long)(elapsed.TotalSeconds * System.Diagnostics.Stopwatch.Frequency));
     }

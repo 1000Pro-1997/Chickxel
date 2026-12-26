@@ -46,6 +46,10 @@
     <EmbeddedResource Include="Assets\OfficialPackageTranslations.json" LogicalName="Chickxel.Assets.OfficialPackageTranslations.json" WithCulture="false" />
     <!-- 게시 패키지의 고정 라이선스 원문(CC0 1.0 법률 문구 — AssetPublishCheck.LicenseText가 LICENSE.txt로 넣음). -->
     <EmbeddedResource Include="Assets\Licenses\*.txt" LogicalName="Chickxel.Licenses.%(Filename)%(Extension)" WithCulture="false" />
+    <!-- VFX Unity 내보내기 틀: Unity 6000.3이 저장한 기본 ParticleSystem·Renderer YAML(VfxUnityExport가 값을 채움). -->
+    <EmbeddedResource Include="Vfx\Templates\UnityParticleSystem.yaml" LogicalName="Chickxel.Vfx.UnityParticleSystem.yaml" WithCulture="false" />
+    <!-- VFX 미리보기 병아리: 치킥셀 마을의 기본 병아리 시트(16×14 칸 6×4 — VfxPreviewCharacter). -->
+    <EmbeddedResource Include="Vfx\Assets\village-chick.png" LogicalName="Chickxel.Vfx.village-chick.png" WithCulture="false" />
   </ItemGroup>
 
   <ItemGroup>

@@ -456,10 +456,10 @@ internal static class EffectMakerShots
         Func<PixelImage?> Source(string method) => typeof(EffectMakerWindow).GetMethod(method, Any)!.CreateDelegate<Func<PixelImage?>>(maker);
         var aiToggle = ShotKit.Get<ToggleButton>(maker, "_aiToggle");
         var panel = (Control)panelType.GetMethod("ForEffectMaker", Any)!.Invoke(null,
-            [mcp, App.Settings, (Action)(() => { }), (Action)(() => aiToggle.IsChecked = false), Source("CanvasImage"), Source("PreviewFrame")])!;
-        // 12에 보일 지난 대화: 이 AI(지금 고른 쪽)의 효과 만들기 대화 보관소에 미리 저장해 둔다(마지막으로 보던 대화 기억은 비움 — 새 대화 화면)
-        App.Settings.EffectMakerChatLastOpen = null;
-        var provider = ShotKit.Get<AiProvider>(panel, "_provider");
+            [mcp, App.Settings, (Action<AiProvider>)(_ => { }), (Action)(() => aiToggle.IsChecked = false), Source("CanvasImage"), Source("PreviewFrame")])!;
+        // 12에 보일 지난 대화: 효과 만들기 대화 보관소(모든 AI가 한 목록)에 미리 저장해 둔다(마지막으로 보던 대화 기억은 비움 — 새 대화 화면)
+        App.Settings.LastOpenChats?.Remove("EffectMakerChats");
+        var provider = ShotKit.Get<AiProvider>(ShotKit.Get<object>(panel, "_ai"), "Provider");
         var chats = new ChatHistoryStore(Path.Combine(Platform.AppFolder, "EffectMakerChats"));
         var now = DateTime.UtcNow;
         (string Title, double HoursAgo, bool Fav)[] rows =
@@ -473,11 +473,12 @@ internal static class EffectMakerShots
             var saved = new SavedChat
             {
                 Id = ChatHistoryStore.NewId(), Provider = provider.Id, Title = chatTitle,
-                CreatedUtc = now.AddHours(-ago - 1), UpdatedUtc = now.AddHours(-ago), SessionId = Guid.NewGuid().ToString("N"),
+                CreatedUtc = now.AddHours(-ago - 1), UpdatedUtc = now.AddHours(-ago),
+                Sessions = new() { [provider.Id] = new ChatProviderSession(Guid.NewGuid().ToString("N"), null, 1) },
                 Items = [new ChatItem { Kind = ChatItemKind.User, Text = chatTitle }],
             };
             chats.Save(saved);
-            if (fav) chats.SetFavorite(provider.Id, saved.Id, true);
+            if (fav) chats.SetFavorite(saved.Id, true);
         }
         ShotKit.Call(panel, "RefreshHistory");
         var session = new ScriptSession(mcp.Tools)
@@ -525,9 +526,9 @@ internal static class EffectMakerShots
         if (messages.Children.OfType<TextBlock>().LastOrDefault() is { } end) end.Text = "$0.041 · 23.8s";
         k.Settle(300);
 
-        var model = ShotKit.Get<Control>(panel, "_model");
-        var send = ShotKit.Get<Control>(panel, "_send");
-        // 입력란 아래 줄: 보내기·멈춤(오른쪽), 첨부 단추 셋(왼쪽), 모델 칸 차례로 든 DockPanel
+        // AI·모델 고르기는 머리줄에 있다(입력란 아래 줄에는 보내기·멈춤과 첨부 단추만)
+        var model = ShotKit.Get<Control>(panel, "_picker");
+        // 입력란 아래 줄: 보내기·멈춤(오른쪽), 첨부 단추 셋(왼쪽) 차례로 든 DockPanel
         var inputArea = (StackPanel)ShotKit.Get<Control>(panel, "_imageInput").Parent!;
         var attachRow = ((Panel)inputArea.Children[2]).Children[1];
         var scroll = ShotKit.Get<Control>(panel, "_scroll");
@@ -537,7 +538,7 @@ internal static class EffectMakerShots
         [
             Union(maker, scroll, input),
             attachRow,
-            Union(maker, model, send),
+            model,
         ], firstNumber: 26);
 
         // 12: 새 대화 — 방금 대화를 저장하고 안내 아래 지난 대화 목록(즐겨찾기 먼저, 그다음 최근 순). 줄의 날짜·시각은 영어 화면에 맞춰 en-US로

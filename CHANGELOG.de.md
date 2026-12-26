@@ -2,6 +2,15 @@
 
 Dies ist eine Übersetzung von CHANGELOG.md (englisches Original) mit denselben Versionsüberschriften.
 
+## v1.14.175 (2026-12-26)
+
+### VFX (Beta)
+- Erstelle Partikeleffekte in der Werkstatt und sieh sie in der Live-Vorschau.
+- Füge VFX zu Animationen hinzu und exportiere sie als Pixelframes oder Engine-Partikel nach Unity oder Godot.
+
+### Bekannte Fehler
+- Beim Exportieren von VFX kann ein Fehler auftreten.
+
 ## v1.14.174 (2026-12-24)
 
 ### Aufwendige Effekte frieren die App nicht mehr ein

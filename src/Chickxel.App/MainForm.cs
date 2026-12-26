@@ -1408,6 +1408,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         _ctx.ShapePenTint = s.ShapePenTint;
         _ctx.ShapePenSpacing = s.ShapePenSpacing;
         _ctx.ShapePenOptimizedSpacing = s.ShapePenOptimizedSpacing;
+        _ctx.ShapePenOrder = s.ShapePenOrder;
         _ctx.CurvePenMode = s.CurvePenMode;
         _ctx.CurvePenTolerance = s.CurvePenTolerance;
         _ctx.CurvePenCornerAngle = s.CurvePenCornerAngle;
@@ -1482,6 +1483,8 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         if (_args.OpenFile is not null) OpenFile(_args.OpenFile);
         // 에셋 저장소를 열어 첫 실행의 예전 프리셋 migration을 끝내고, 손상된 상태 파일이 있으면 한 번 알린다.
         Dispatcher.UIThread.Post(() => AppAssets.ShowProblems(this), DispatcherPriority.Background);
+        // 상점 업데이트 확인: 마지막 확인에서 하루가 지났을 때만 백그라운드로(자동 업데이트가 켜져 있으면 그 뒤 설치하고 알림 — StoreUpdates).
+        Dispatcher.UIThread.Post(StoreUpdates.StartDaily, DispatcherPriority.Background);
         // OS가 넘긴 주소·패키지·프로젝트 파일은 지난번 탭을 연 뒤에 처리한다(그 뒤에 온 것도 바로 — 그 파일이 앞 탭이 되게).
         Dispatcher.UIThread.Post(() => AppActivation.SetHandler(HandleActivation), DispatcherPriority.Background);
         // 튜토리얼 창은 지난번 탭을 다 연 뒤에(그 위에 뜨게).
@@ -1513,7 +1516,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
             : null);
 
     /// <summary>
-    /// OS가 넘긴 일: 창을 앞으로 가져오고, 홈페이지 링크·패키지는 에셋 관리자에서, 프로젝트는 문서 탭에서 연다.
+    /// OS가 넘긴 일: 창을 앞으로 가져오고, 홈페이지 링크(Chickxel에서 열기)는 상점 패키지 창에서, 패키지 파일은 에셋 관리자에서, 프로젝트는 문서 탭에서 연다.
     /// 다른 대화상자가 떠 있으면 패키지 창은 그 위에 연다.
     /// </summary>
     private void HandleActivation(Activation activation)
@@ -1524,7 +1527,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         switch (activation)
         {
             case Activation.OpenPackage open:
-                AssetManagerWindow.ShowRemotePackage(owner, open.Id);
+                StorePackageWindow.Show(owner, open.Id);
                 break;
             case Activation.InstallFile install:
                 AssetManagerWindow.InstallPackageFile(owner, install.Path);
@@ -1666,6 +1669,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         s.ShapePenTint = _ctx.ShapePenTint;
         s.ShapePenSpacing = _ctx.ShapePenSpacing;
         s.ShapePenOptimizedSpacing = _ctx.ShapePenOptimizedSpacing;
+        s.ShapePenOrder = _ctx.ShapePenOrder;
         s.CurvePenMode = _ctx.CurvePenMode;
         s.CurvePenTolerance = _ctx.CurvePenTolerance;
         s.CurvePenCornerAngle = _ctx.CurvePenCornerAngle;
@@ -2064,7 +2068,8 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         if (!UpdateTileToolUi()) UpdateModelToolUi();
     }
 
-    private void ShowMessage(string text) => _stMessage.Text = text;
+    /// <summary>상태 줄 왼쪽에 알릴 글을 보인다(다음 알림까지 남음).</summary>
+    internal void ShowMessage(string text) => _stMessage.Text = text;
 
     private void SetPixelGrid(bool on) { _canvas.ShowPixelGrid = on; UpdateToolUi(); }
     private void SetTileGrid(bool on) { _canvas.ShowTileGrid = on; UpdateToolUi(); }
@@ -2883,7 +2888,10 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         }, DispatcherPriority.Background);
     }
 
-    /// <summary>파일 > 갤러리에 올리기(메뉴 줄 갤러리 단추도): 타임라인에서 고른 프레임을 넘겨 창을 열고, 올렸으면 다음 저장 때 다시 권할 수 있게 한다.</summary>
+    /// <summary>
+    /// 파일 > 갤러리에 올리기(메뉴 줄 갤러리 단추도): 타임라인에서 고른 프레임을 넘겨 창을 열고, 올렸으면 다음 저장 때 다시 권할 수 있게 한다.
+    /// 애니메이션 탭이면 그 애니메이션을, 올릴 수 있는 도구 탭(VFX·기능 제작 — <see cref="IWorkspacePublish"/>)이면 그 도구의 올리기를 한다.
+    /// </summary>
     private void UploadToGallery()
     {
         // 애니메이션 탭: 고른 애니메이션을 그린 프레임을 올린다
@@ -2892,12 +2900,47 @@ public sealed partial class MainForm : Window, Ai.IAiHost
             animation.UploadToGallery();
             return;
         }
+        if (_workspace != Workspace.Draw)
+        {
+            if (DockedPublish?.PublishButton is { IsEffectivelyEnabled: true } publish) publish.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            return;
+        }
         if (_ctx.Project is not { } p) return;
         if (GalleryUploadDialog.Run(_ctx, this, _timeline.SelectedFrames())) _galleryButton.Uploaded(p);
     }
 
-    /// <summary>갤러리 단추: 열린 문서가 있거나 애니메이션 탭을 보고 있을 때.</summary>
-    private void UpdateGalleryButton() => _galleryButton.IsEnabled = _ctx.HasProject || _workspace == Workspace.Animation;
+    /// <summary>지금 보는 탭에 넣은 도구가 올리기를 두었으면 그 도구(따로 뜬 창이면 null — 본 창은 그리기 화면).</summary>
+    private IWorkspacePublish? DockedPublish => _workspace != Workspace.Draw && _slots[_workspace] is { Content: not null, Tool: IWorkspacePublish publish } ? publish : null;
+
+    /// <summary>갤러리 단추가 켜짐·꺼짐을 지켜보는 도구 올리기 단추.</summary>
+    private Button? _watchedPublish;
+
+    /// <summary>
+    /// 갤러리 단추: 그리기는 열린 문서가 있을 때, 애니메이션 탭은 늘, 올릴 수 있는 도구 탭은 그 도구의 올리기 단추가 켜져 있을 때(풍선도 그 올리기 설명), 다른 도구 탭은 꺼짐.
+    /// </summary>
+    internal void UpdateGalleryButton()
+    {
+        var tool = DockedPublish;
+        var publish = tool?.PublishButton;
+        if (!ReferenceEquals(publish, _watchedPublish))
+        {
+            if (_watchedPublish is { } old) old.PropertyChanged -= OnPublishChanged;
+            _watchedPublish = publish;
+            if (publish is not null) publish.PropertyChanged += OnPublishChanged;
+        }
+        _galleryButton.IsEnabled = _workspace switch
+        {
+            Workspace.Draw => _ctx.HasProject,
+            Workspace.Animation => true,
+            _ => publish is { IsEffectivelyEnabled: true },
+        };
+        _galleryButton.SetTip(tool?.PublishTip);
+    }
+
+    private void OnPublishChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
+    {
+        if (e.Property == IsEffectivelyEnabledProperty) UpdateGalleryButton();
+    }
 
     /// <summary>자동 저장 타이머를 처음부터 다시 잰다(편집할 때마다 — 편집이 멈춘 지 정한 시간이 지나야 저장). 꺼져 있으면 멈춘다.</summary>
     private void RestartAutoSave()
@@ -3938,8 +3981,11 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         return AdoptMcp(started, owner) ? _mcp : null;
     }
 
-    /// <summary>AI 채팅 창을 연다(효과 만들기 AI 칸에서 CLI 설치·로그인을 하러 갈 때).</summary>
-    internal void ShowAiChat() => ToggleChat();
+    /// <summary>AI 채팅 창을 그 AI의 확인·로그인 화면으로 연다(도구 AI 칸에서 CLI 설치·로그인을 하러 갈 때 — 로그인하면 그 AI로 대화).</summary>
+    internal async void ShowAiChat(Ai.AiProvider provider)
+    {
+        if (await OpenChatAsync() is { } chat) chat.ShowLogin(provider);
+    }
 
     /// <summary>AI 참고 자료 창을 연다(이미 열려 있으면 앞으로). 자료 폴더를 열 수 없으면 알린다.</summary>
     private void ShowReferences()

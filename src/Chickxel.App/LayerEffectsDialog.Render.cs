@@ -48,6 +48,10 @@ public sealed partial class LayerEffectsDialog
         public bool Held;
         /// <summary>다 그린 뒤 만든 재생용 전·후 그림(없으면 아직).</summary>
         public ShownFrames? Shown;
+        /// <summary>이 판의 효과 목록과 프레임마다의 피벗·태그(다음 판이 그림이 같은 프레임의 결과를 다시 쓸지 정할 때 — <see cref="Reusable"/>).</summary>
+        public IReadOnlyList<LayerEffect>? Effects;
+        public System.Drawing.PointF[] Pivots = [];
+        public string[] Tags = [];
 
         public int Count => Results.Length;
         public bool Complete => Volatile.Read(ref Remaining) == 0;
@@ -174,7 +178,8 @@ public sealed partial class LayerEffectsDialog
     }
 
     /// <summary>
-    /// 효과·프레임 늘리기가 바뀜: 지금 효과로 모든 프레임을 다시 그리기 시작한다(이전 계산은 취소, 이전 그림은 새 그림이 올 때까지 보임).
+    /// 효과·프레임 늘리기가 바뀜: 지금 효과로 프레임을 다시 그리기 시작한다(이전 계산은 취소, 이전 그림은 새 그림이 올 때까지 보임).
+    /// 그림이 달라지지 않는 프레임(일부 프레임에만 넣은 효과의 범위 밖 등 — <see cref="Reusable"/>)은 지난 판의 결과를 그대로 쓴다.
     /// 무거운 그림을 끄는 중이면 놓을 때까지 미룬다(<see cref="HoldRenders"/>).
     /// </summary>
     private void RestartRenders()
@@ -207,8 +212,9 @@ public sealed partial class LayerEffectsDialog
         for (int f = 0; f < count; f++)
             frameEffects[f] = HeldAt(all, f, i => (uint)i < (uint)count ? sources[i] : null, i => pivots[Math.Clamp(i, 0, count - 1)]);
         bool others = LayerEffects.UsesOtherFrames(all);
-        var job = new FrameRenders(count) { Sources = sources };
+        var job = new FrameRenders(count) { Sources = sources, Effects = all, Pivots = pivots, Tags = tags };
         for (int f = 0; f < count; f++) job.HasSource[f] = sources[f] is not null;
+        var reuse = Reusable(previous, job, layers);
         int start = Math.Clamp(_previewFrame, 0, Math.Max(0, count - 1));
         var token = job.Cts.Token;
         var cache = _effectCache;
@@ -221,7 +227,12 @@ public sealed partial class LayerEffectsDialog
                 {
                     token.ThrowIfCancellationRequested();
                     int f = (start + k) % count;
-                    if (sources[f] is { } source)
+                    if (reuse?[f] is { } old)
+                    {
+                        // 그림이 같은 프레임: 지난 판의 그림을 쓰고 썸네일만 새로(지난 판의 썸네일은 그 판과 함께 버려짐)
+                        Volatile.Write(ref job.Results[f], old with { Thumb = ImageUtil.ToBitmap(RenderService.Shrink(old.Image, StripThumbMax)) });
+                    }
+                    else if (sources[f] is { } source)
                     {
                         var effects = LayerEffects.WithFrameTag(LayerEffects.WithScriptLayers(LayerEffects.At(frameEffects[f], f, count, pivots[f],
                             others ? i => (uint)i < (uint)count ? sources[i] : null : null,
@@ -259,6 +270,26 @@ public sealed partial class LayerEffectsDialog
             catch (AggregateException) { }
         }
         ApplyRendered(job);
+    }
+
+    /// <summary>
+    /// 지난 판(<paramref name="previous"/>)에서 그림이 그대로인 프레임의 결과(프레임 번호 자리, 다시 그릴 프레임은 null). 다시 쓸 것이 없으면 null.
+    /// 프레임 수·원본·피벗·태그가 같고 그 프레임에 그릴 효과가 달라지지 않은 프레임만(<see cref="LayerEffects.ChangedFrames"/> — 잔상처럼 다른 프레임 모습을 보는 효과가 있으면
+    /// 순서에 따라 모두 다시 그림). 다른 레이어·테두리를 읽는 스크립트가 있으면 다시 쓰지 않는다(볼 것이 효과 목록에 따라 달라짐).
+    /// </summary>
+    private static FrameResult?[]? Reusable(FrameRenders? previous, FrameRenders job, ScriptLayerContext?[] layers)
+    {
+        if (previous is not { Held: false, Effects: { } before } || previous.Count != job.Count || job.Effects is not { } after || layers.Any(l => l is not null)
+            || LayerEffects.ChangedFrames(before, after, job.Count) is not { } changed)
+            return null;
+        FrameResult?[]? reuse = null;
+        for (int f = 0; f < job.Count; f++)
+        {
+            if (changed.Contains(f) || Volatile.Read(ref previous.Results[f]) is not { } old || !ReferenceEquals(previous.Sources[f], job.Sources[f])
+                || previous.Pivots[f] != job.Pivots[f] || previous.Tags[f] != job.Tags[f]) continue;
+            (reuse ??= new FrameResult?[job.Count])[f] = old;
+        }
+        return reuse;
     }
 
     /// <summary>지난 계산이 만든 썸네일 중 프레임 줄에 넘기지 않은 것과 재생용 그림을 버린다(계산이 아직 돌면 남은 것은 도착할 때 버린다).</summary>

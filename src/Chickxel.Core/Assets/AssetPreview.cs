@@ -276,6 +276,7 @@ public static class AssetPreview
         ShapeSetAsset shapes => new PackagePreview(Encode([new PngFrame(RenderShapeSet(shapes.Set.Shapes), PackageFrameMs)]), null),
         BrushAsset brush => new PackagePreview(Encode([new PngFrame(BrushPreview.Render(brush.Preset, PngMaxSize, PngMaxSize / 2), PackageFrameMs)]), null),
         BrushTipAsset tip => new PackagePreview(Encode([new PngFrame(BrushPreview.TipCard(tip.Tip, PngMaxSize, PngMaxSize / 2), PackageFrameMs)]), null),
+        Vfx.VfxAsset vfx => new PackagePreview(VfxAnimation(vfx.Effect), null),
         _ => null,
     };
 
@@ -320,6 +321,12 @@ public static class AssetPreview
                 frames[^1] = frames[^1] with { DurationMs = frames[^1].DurationMs + PackageFrameMs };
             else frames.Add(new PngFrame(image, PackageFrameMs));
         }
+        return Shrink(frames);
+    }
+
+    /// <summary>칸들을 APNG로(미리보기 크기 한도를 넘으면 두 칸씩 합쳐 — 앞 칸을 두 칸 시간만큼 — 한도 안에 들 때까지, 한 바퀴 시간은 그대로).</summary>
+    private static byte[] Shrink(List<PngFrame> frames)
+    {
         var png = Encode(frames);
         while (png.Length > AssetPackageLimits.Default.MaxPreviewBytes && frames.Count > 1)
         {
@@ -329,6 +336,23 @@ public static class AssetPreview
             png = Encode(frames);
         }
         return png;
+    }
+
+    /// <summary>
+    /// VFX 미리보기 APNG: 움짤 칸(<see cref="Vfx.VfxAssetFormat.Clip"/>)을 정수 배로 키워 칸 간격대로 — 앞 칸과 같은 칸은 시간에 더함.
+    /// 미리보기 크기 한도를 넘으면 <see cref="Animation"/>처럼 두 칸씩 합친다.
+    /// </summary>
+    private static byte[] VfxAnimation(Vfx.VfxEffect effect)
+    {
+        int ms = (int)Math.Round(Vfx.VfxAssetFormat.ClipStep * 1000);
+        var frames = new List<PngFrame>();
+        foreach (var clip in Vfx.VfxAssetFormat.Clip(effect))
+        {
+            var image = Upscale(clip, PngMaxSize);
+            if (frames.Count > 0 && frames[^1].Image.ContentEquals(image)) frames[^1] = frames[^1] with { DurationMs = frames[^1].DurationMs + ms };
+            else frames.Add(new PngFrame(image, ms));
+        }
+        return Shrink(frames);
     }
 
     /// <summary>효과 없는 원본 한 장(<see cref="Animation"/>과 같은 배율).</summary>

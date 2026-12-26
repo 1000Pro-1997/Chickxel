@@ -593,6 +593,8 @@ UiStrings.Brush_Export,Exporter dans un fichier…,Export to file…
 UiStrings.Brush_Manage,Gérer les pinceaux…,Manage brushes…
 UiStrings.Brush_ManageTip,"Ouvre Gestionnaire d'assets › Installés › Pinceaux sur le pinceau choisi. Voyez vos pinceaux et ceux reçus ; utilisez, renommez, dupliquez, exportez, importez, publiez en ligne ou supprimez-les.","Opens Asset Manager › Installed › Brushes with the selected brush. See your brushes and received brushes; use, rename, duplicate, export, import, publish online or delete them."
 UiStrings.Assets_RestoreBrushes,Restaurer les pinceaux par défaut,Restore default brushes
+UiStrings.Assets_RestoreVfx,Restaurer les VFX par défaut,Restore default VFX
+UiStrings.Assets_RestoreVfxTip,Restaurer les VFX par défaut (réinstalle les VFX par défaut supprimés et met à jour les anciennes versions vers celles de l'app),Restore default VFX (reinstalls deleted default VFX and updates old versions to the app's)
 UiStrings.Assets_SourceMyBrushes,Mes pinceaux (outil Pinceau),My brushes (Brush tool)
 UiStrings.Assets_UseBrush,Peindre avec ce pinceau,Paint with this brush
 UiStrings.Assets_UseBrushTip,Passe à l'outil Pinceau avec ce pinceau et ferme la fenêtre.,Switches to the Brush tool with this brush and closes the window.
@@ -784,28 +786,12 @@ UiStrings.Anim_NewTab,"Nouvelle animation (nouvel onglet)","New animation (new t
 UiStrings.AnimFx_PaneTip,"Effets d'animation (à glisser sur un objet de la chronologie ou de la scène)","Animation effects (drag onto an object in the timeline or on the stage)"
 UiStrings.AnimFx_Title,"Effets d'animation","Animation effects"
 UiStrings.AnimFx_Info,"Effets issus du mouvement. Glissez un effet de la liste sur la ligne d'un objet dans la chronologie (il commence à l'image où vous le déposez) ou sur un objet de la scène (il commence à l'image actuelle). Un double-clic l'ajoute à l'objet sélectionné à l'image actuelle. Faites glisser la barre de l'effet dans la chronologie pour la déplacer, ou ses extrémités pour l'allonger. Chaque animation garde ses propres effets.","Effects that come from movement. Drag an effect from the list onto an object row in the timeline (it starts at the frame you drop on) or onto an object on the stage (it starts at the current frame). Double-click adds it to the selected object at the current frame. Drag the effect bar in the timeline to move it, or drag its ends to lengthen it. Each animation keeps its own effects."
-UiStrings.AnimFx_Slash,"Traînée de coup","Slash trail"
-UiStrings.AnimFx_SlashTip,"Laisse une bande en croissant là où l'arme est passée","Leaves a crescent band where the weapon swept"
-UiStrings.AnimFx_SlashInfo,"Prend le pixel le plus éloigné du pivot comme pointe de l'arme et peint, sur la grille des pixels de l'image, là où la pointe et un point intérieur sont passés. La partie la plus récente prend la couleur de bord ; les plus anciennes s'amincissent et s'estompent. À placer sur un objet dont le pivot est à la poignée, comme une épée.","Takes the pixel farthest from the pivot as the weapon tip and paints where the tip and an inner point swept, on the picture-pixel grid. The newest part gets the edge color; older parts thin out and fade. Put it on an object whose pivot is at the handle, like a sword."
-UiStrings.AnimFx_Group,Effet,Effect
 UiStrings.AnimFx_Enabled,Activé,On
 UiStrings.AnimFx_Frames,Images,Frames
-UiStrings.AnimFx_Color,Couleur,Color
-UiStrings.AnimFx_Edge,"Couleur de bord","Edge color"
-UiStrings.AnimFx_Trail,"Longueur de traînée","Trail length"
-UiStrings.AnimFx_TrailTip,"Durée de la traînée (images)","How long the trail stays (frames)"
-UiStrings.AnimFx_Inner,"Début de la bande","Band start"
-UiStrings.AnimFx_InnerTip,"Où commence la bande entre le pivot et la pointe de l'arme (%) — plus haut ne dessine qu'une bande fine près de la pointe","Where the band starts between the pivot and the weapon tip (%) — higher draws only a thin band near the tip"
-UiStrings.AnimFx_Dither,"Tramer la partie ancienne","Dither the old part"
-UiStrings.AnimFx_DitherTip,"Dessine la partie ancienne de la traînée un pixel sur deux pour qu'elle s'estompe","Draws the older part of the trail on every other pixel so it fades out"
 UiStrings.AnimFx_Front,"Devant l'objet","In front of the object"
-UiStrings.AnimFx_FrontTip,"Dessine la traînée devant l'image de l'objet (désactivé : derrière la lame)","Draws the trail in front of the object's picture (off: behind the blade)"
 UiStrings.AnimFx_Remove,"Supprimer l'effet","Delete effect"
 UiStrings.AnimFx_Hint,"Glissez sur un objet de la chronologie ou de la scène","Drag onto an object in the timeline or on the stage"
 UiStrings.AnimFx_NoMatch,"Aucun effet ne correspond.","No effect matches."
-UiStrings.AnimFx_Pixel,"Peindre en pixels de l'image","Paint in picture pixels"
-UiStrings.AnimFx_PixelTip,"Activé : peint la traînée sur la grille des pixels de l'image (pixel art). Désactivé : la dessine lisse à la résolution de l'écran, avec des couleurs fondues qui s'estompent.","On: paints the trail on the picture-pixel grid (pixel art). Off: draws it smoothly at screen resolution, with colors blending and fading out."
-UiStrings.AnimFx_GradientInfo,"Choisissez une couleur unie ou un dégradé, comme pour les couleurs des effets de Dessin. Le dégradé va de la tête de la traînée (là où passe la lame) à la queue (la partie ancienne). Réglez le dégradé sur une couleur qui change avec le temps pour changer la couleur du début de l'effet jusqu'à sa disparition. La couleur de bord sert toujours au liseré clair par-dessus.","Pick a solid color or a gradient, like the colors of Draw effects. A gradient runs from the head of the trail (where the blade is now) to the tail (the older part). Set the gradient to one color that changes over time to change the color from when the effect starts until it fades. The edge color is still used for the bright rim on top."
 UiStrings.Ai_Animation_NoAction,"Animation « {name} » introuvable. Animations : {animations}","Animation ""{name}"" was not found. Animations: {animations}"
 UiStrings.Ai_Animation_ActionExists,"Une animation « {name} » existe déjà. Sélectionnez-la ou utilisez un autre nom.","An animation named ""{name}"" already exists. Select it or use another name."
 UiStrings.Anim_PreviewCurrent,"Animation actuelle","Current animation"
@@ -901,12 +887,14 @@ UiStrings.Assets_ActionError,Impossible de terminer l'action sur l'asset : {0},C
 UiStrings.Assets_AddedAt,Ajouté,Added
 UiStrings.Assets_AllTags,Tous les tags,All tags
 UiStrings.Assets_Author,Auteur,Author
-UiStrings.Assets_BrowseNoMatch,Aucun package ne correspond.,No packages match.
-UiStrings.Assets_BrowseNothing,Aucun package à afficher.,No packages to show.
+UiStrings.Assets_AutoUpdate,Mise à jour automatique,Auto-update
+UiStrings.Assets_AutoUpdateTip,"Après la vérification quotidienne, installe les nouvelles versions des assets que vous n'avez pas modifiés et vous indique ce qui a été mis à jour. Les assets que vous avez modifiés ne sont jamais remplacés automatiquement.","After the daily check, installs new versions of assets you haven't changed and tells you what was updated. Assets you changed are never replaced automatically."
+UiStrings.Assets_AutoUpdated,Assets mis à jour automatiquement : {0},Assets updated automatically: {0}
+UiStrings.Assets_BrowseStore,Parcourir la boutique,Browse store
 UiStrings.Assets_BundledError,Impossible d'installer les assets officiels fournis avec l'application (nouvel essai au prochain démarrage) : {0},Couldn't install the official assets that come with the app (retried on the next start): {0}
 UiStrings.Assets_CancelDownload,Annuler,Cancel
-UiStrings.Assets_CannotInstall,Installation impossible sur cette version,Can't be installed on this version
 UiStrings.Assets_CheckUpdates,Rechercher des mises à jour,Check for updates
+UiStrings.Assets_CheckUpdatesTip,"Recherche maintenant de nouvelles versions dans la boutique. Sinon, l'app vérifie d'elle-même au plus une fois par jour.",Checks the store for new versions now. Otherwise the app checks by itself at most once a day.
 UiStrings.Assets_Contents,Contenu,Contents
 UiStrings.Assets_ContentsGradients,Dégradés : {0},Gradients: {0}
 UiStrings.Assets_ContentsOther,{0} : {1},{0}: {1}
@@ -957,12 +945,12 @@ UiStrings.Assets_Incompatible,Installation impossible : {0},Can't install: {0}
 UiStrings.Assets_Install,Installer,Install
 UiStrings.Assets_InstallRemoteError,Impossible d'installer le paquet téléchargé : {0},Couldn't install the downloaded package: {0}
 UiStrings.Assets_InstalledColumn,Version installée,Installed version
-UiStrings.Assets_InstalledVersion,Installé le {0},Installed {0}
 UiStrings.Assets_Kind,Type,Kind
 UiStrings.Assets_KindEffect,Preset d'effet,Effect preset
 UiStrings.Assets_KindGradient,Dégradé,Gradient
 UiStrings.Assets_KindScript,Effet scripté,Script effect
 UiStrings.Assets_KindShapeSet,Jeu de formes de stylo,Shape pen set
+UiStrings.Assets_LastChecked,vérifié le {0},checked {0}
 UiStrings.Assets_License,Licence,License
 UiStrings.Assets_LinkLoading,Chargement du paquet « {0} » ouvert depuis le site web…,Loading the package '{0}' opened from the website…
 UiStrings.Assets_LinkNotFound,"Le paquet « {0} » ouvert depuis le site web ne figure pas dans la liste en ligne. Il a peut-être été masqué ou supprimé. Si vous l'avez téléchargé depuis le site, installez-le avec Importer.","The package '{0}' opened from the website isn't in the online list. It may have been hidden or removed. If you downloaded it from the website, install it with Import."
@@ -989,10 +977,6 @@ UiStrings.Assets_Published,Publié,Published
 UiStrings.Assets_PublishedVersion,Publié le {0},Published {0}
 UiStrings.Assets_ReceivedGradientNote,Dégradé reçu ({0}). Enregistrer les modifications conserve l'original et stocke une copie dans Mes assets.,A received gradient ({0}). Saving edits leaves the original as is and stores a copy in My Assets.
 UiStrings.Assets_Refresh,Actualiser,Refresh
-UiStrings.Assets_RemoteLoading,Chargement de la liste en ligne…,Loading the online list…
-UiStrings.Assets_RemoteOffline,Liste en ligne inaccessible : voici la liste du {0}. Les assets installés restent utilisables. ({1}),"Couldn't reach the online list, so this is the list from {0}. Installed assets keep working. ({1})"
-UiStrings.Assets_RemoteOfflineEmpty,Liste en ligne inaccessible. Les assets installés restent utilisables. ({0}),Couldn't reach the online list. Installed assets keep working. ({0})
-UiStrings.Assets_RemoteStatus,Assets : {0} · liste du {1},{0} assets · list from {1}
 UiStrings.Assets_Rename,Renommer…,Rename…
 UiStrings.Assets_RestoreDefaultsDone,"Assets par défaut réinstallés : {0} ; mis à jour : {1}.",Reinstalled {0} default assets and updated {1}.
 UiStrings.Assets_RestoreDefaultsError,Impossible de restaurer les assets par défaut : {0},Couldn't restore the default assets: {0}
@@ -1032,14 +1016,14 @@ UiStrings.Assets_StoreId,ID boutique,Store ID
 UiStrings.Assets_TabInstalled,Installés,Installed
 UiStrings.Assets_TabStore,Boutique,Store
 UiStrings.Assets_TabUpdates,Mises à jour,Updates
-UiStrings.Assets_TabUpdatesCount,Mises à jour ({0}),Updates ({0})
 UiStrings.Assets_Tags,Tags,Tags
 UiStrings.Assets_Title,Gestionnaire d'assets,Asset Manager
 UiStrings.Assets_UpdateAvailable,Nouvelle version {0},New version {0}
+UiStrings.Assets_UpdateReplacesChanges,Vous avez modifié cet asset après l'avoir reçu. La mise à jour remplace vos modifications par la nouvelle version.,You changed this asset after getting it. Updating replaces your changes with the new version.
 UiStrings.Assets_UpdateRow,Installée {0} → nouvelle version {1},Installed {0} → new version {1}
+UiStrings.Assets_UpdateSkipsModified,{0} asset(s) modifié(s) ignoré(s) — mettez-les à jour un par un.,{0} changed asset(s) are skipped — update them one by one.
 UiStrings.Assets_UpdateTo,Mettre à jour vers {0},Update to {0}
 UiStrings.Assets_Updated,Mis à jour,Updated
-UiStrings.Assets_UpdatesNote,"Les nouvelles versions ne sont installées que sur votre clic. Les effets et dégradés déjà présents dans vos projets ne changent pas, et une confirmation vous est demandée avant de remplacer une ressource que vous avez modifiée.","New versions are installed only when you click. Effects and gradients already in your projects don't change, and you're asked before an asset you changed is replaced."
 UiStrings.Assets_Version,Version,Version
 UiStrings.Assets_ViewLicense,Voir la licence,View License
 UiStrings.Assets_WebPage,Ouvrir la page web,Open Web Page
@@ -1174,6 +1158,7 @@ UiStrings.Chat_Help_Example7,Ajoute deux niveaux d'ombrage comme si la lumière 
 UiStrings.Chat_Help_Example8,Agrandis le canevas à 32×32 et centre le personnage.,Enlarge the canvas to 32×32 and move the character to the center.
 UiStrings.Chat_Help_Example9,Ajoute un contour noir de 1 px au personnage et un flash d'impact blanc sur les frames 3–4.,Add a 1 px black outline to the character and a white hit flash on frames 3–4.
 UiStrings.Chat_Help_ExampleEffectMaker,"Crée un effet script qui clignote en rouge et se disperse en morceaux à l'impact, et enregistre-le dans mes effets.","Make a script effect that flashes red and scatters into pieces when hit, and save it to my effects."
+UiStrings.Chat_Help_ExampleSkinSet,"Crée des sprites de croissance en 4 étapes pour le navet, la pomme de terre, la carotte, le blé et la citrouille : les étapes en frames, un skin par culture.","Make 4-stage growth sprites for turnip, potato, carrot, wheat and pumpkin: growth stages as frames, one skin per crop."
 UiStrings.Chat_Help_ExampleTip,Insérer dans le champ de message,Put in the message box
 UiStrings.Chat_Help_ExamplesIntro,"Cliquez sur une demande pour l'insérer dans le champ de message, puis modifiez-la et envoyez-la.","Click one to put it in the message box, then edit and send it."
 UiStrings.Chat_Help_ExamplesTitle,Exemples de demandes,Example requests
@@ -1232,10 +1217,8 @@ UiStrings.Chat_History_Favorite,"Favori (épinglé en haut, jamais supprimé aut
 UiStrings.Chat_History_ImageTitle,(image),(image)
 UiStrings.Chat_History_ImagesMarker,(images : {count}),({count} images)
 UiStrings.Chat_History_Meta,{date} · {model},{date} · {model}
-UiStrings.Chat_History_NoSession,"Discussion passée ouverte, mais sans session à poursuivre : le prochain message lancera une nouvelle conversation.","Opened a past chat, but it has no session to continue, so the next message starts a new conversation."
 UiStrings.Chat_History_Open,Ouvrir cette discussion (vos messages poursuivent la même conversation),Open this chat (messages you send continue the same conversation)
 UiStrings.Chat_History_Opened,Discussion passée ouverte. Vos messages poursuivent la même conversation (les boutons d'annulation de l'époque ne sont pas restaurés).,Opened a past chat. Messages you send continue the same conversation (undo buttons from back then aren't restored).
-UiStrings.Chat_History_Recap,Discussion passée ouverte. Son dernier message a été supprimé : le prochain message lance une nouvelle session avec un résumé de la conversation restante.,"Opened a past chat. Its last message was removed, so the next message starts a new session and includes a recap of the remaining conversation."
 UiStrings.Chat_History_SaveFailed,Impossible d'enregistrer la discussion : {message},Couldn't save the chat: {message}
 UiStrings.Chat_History_StartHint,"Tapez un message ci-dessous pour lancer une nouvelle discussion, ou cliquez sur une discussion passée pour la poursuivre.","Type a message below to start a new chat, or click a past chat to continue it."
 UiStrings.Chat_History_Title,Discussions passées,Past chats
@@ -1983,6 +1966,9 @@ UiStrings.Gallery_Remove,Retirer de la liste,Remove from the list
 UiStrings.Gallery_Scale,Échelle,Scale
 UiStrings.Gallery_ShareProject,Partager aussi le fichier .chickxel modifiable,Also share the editable .chickxel file
 UiStrings.Gallery_ShareProjectScripts,Le code source des effets script est aussi publié.,The source code of script effects is uploaded too.
+UiStrings.Gallery_ShareAnimation,Partager aussi le fichier d'animation modifiable (.chickxel-anim),Also share the editable animation file (.chickxel-anim)
+UiStrings.Gallery_ShareAnimationTip,"Publie ce fichier d'animation (.chickxel-anim, avec toutes ses animations) avec l'image. Tout le monde peut le télécharger depuis la page de l'image, puis l'ouvrir et le modifier dans l'onglet Animation de Chickxel. Les chemins de dossiers de cet ordinateur, comme le dossier d'exportation, sont supprimés.","Uploads this animation file (.chickxel-anim, with all its animations) with the picture. Anyone can download it from the picture's page and open and edit it in Chickxel's Animation tab. Folder paths on this computer, such as the export folder, are removed."
+UiStrings.Gallery_AnimationTooLarge,"Le fichier d'animation (.chickxel-anim) fait {0:0.##} Mo, au-delà de la limite de {1} Mo. Désactivez le partage du fichier pour ne publier que l'image.","The animation file (.chickxel-anim) is {0:0.##} MB, over the {1} MB limit. Turn off sharing the file to upload only the picture."
 UiStrings.Gallery_ShareProjectTip,"Publie le fichier .chickxel de ce projet avec l'image. Tout le monde peut le télécharger depuis la page de l'image, puis l'ouvrir et le modifier dans Chickxel. Les chemins de dossiers de cet ordinateur, comme le dossier d'exportation, sont supprimés. Si le projet contient des effets script, leur code source est inclus, et une confirmation est demandée avant son exécution à l'ouverture du fichier.","Uploads this project's .chickxel file with the picture. Anyone can download it from the picture's page and open and edit it in Chickxel. Folder paths on this computer, such as the export folder, are removed. If the project has script effects, their source code is included, and people are asked before it runs when they open the file."
 UiStrings.Gallery_SignInLater,Non connecté. Vous vous connecterez lors de la publication.,Not signed in. You'll sign in when you upload.
 UiStrings.Gallery_SignedInUnknown,Connecté. Le compte est vérifié lors de la publication.,Signed in. The account is checked when you upload.
@@ -3464,7 +3450,6 @@ UiStrings.S_ChatWindow_CheckAsync_F75B2590E0,Vérification…,Checking…
 UiStrings.S_ChatWindow_CommandBox_05C2558491,Copier,Copy
 UiStrings.S_ChatWindow_EndTurn_7EEAC40074,s,s
 UiStrings.S_ChatWindow_EndTurn_D19A601695,Arrêté,Stopped
-UiStrings.S_ChatWindow_FillModels_B806D71CEE,Modèle {0} (par défaut = réglage de {1}). Les changements s'appliquent dès le prochain message,{0} model (default = {1} setting). Changes apply from the next message
 UiStrings.S_ChatWindow_HookSession_365CF8E859,Erreur inconnue,Unknown error
 UiStrings.S_ChatWindow_HookSession_5674519D81,Le processus {0} s'est terminé (code {1}).,{0} process exited (code {1}).
 UiStrings.S_ChatWindow_HookSession_E1F3DD4697,Erreur : {0},Error: {0}
@@ -5568,7 +5553,7 @@ UiStrings.ShapePen_Group,Stylo à formes,Shape pen
 UiStrings.ShapePen_ImportFailed,Ces fichiers ne peuvent pas être lus comme jeux du stylo à formes : {names},These files couldn't be read as shape pen sets: {names}
 UiStrings.ShapePen_ImportSet,Importer des jeux…,Import sets…
 UiStrings.ShapePen_Imported,Jeu « {name} » importé (formes : {count}),Imported the set '{name}' ({count} shapes)
-UiStrings.ShapePen_Info,"Tamponne la forme du jeu sélectionné, centrée là où vous cliquez (avec ses propres couleurs et opacité — les pixels transparents laissent voir ce qui est dessous, les semi-transparents se mélangent). En faisant glisser, tamponne à nouveau à chaque espacement (1 = trait continu) ; avec l'espacement optimisé, chaque tampon se place là où la forme suivante touche la précédente sans la chevaucher. Si le jeu contient plusieurs formes, l'ordre les choisit (aléatoire, dans l'ordre ou la forme sélectionnée). La symétrie (tampons retournés), le mode tuile, la sélection et le dessin hors du canevas fonctionnent comme avec le crayon, et un trait correspond à une étape d'annulation. La forme suivante s'affiche sous le curseur. Cliquez sur une vignette pour choisir la forme suivante ; ajoutez des formes depuis la sélection, le cel actuel ou des fichiers PNG (la bordure transparente est rognée). Les jeux sont enregistrés dans le dossier des paramètres de l'application.","Stamps the selected set's shape centered where you click (the shape's own colors and opacity — transparent pixels leave what is below, semi-transparent ones blend). Dragging stamps again every spacing (1 = a continuous trail); with Optimized spacing each stamp lands where the next shape touches the previous one without overlapping. When the set has several shapes, the order picks them (random, in order, or the selected one). Symmetry (stamps flipped), tile mode, the selection and drawing outside the canvas work like the pencil, and one stroke is one undo step. The next shape shows under the cursor. Click a shape tile to choose the next shape; add shapes from the selection, the current cel or PNG files (the transparent border is trimmed). Sets are saved in the app settings folder."
+UiStrings.ShapePen_Info,"Tamponne la forme du jeu sélectionné, centrée là où vous cliquez (avec ses propres couleurs et opacité — les pixels transparents laissent voir ce qui est dessous, les semi-transparents se mélangent). En faisant glisser, tamponne à nouveau à chaque espacement (1 = trait continu) ; avec l'espacement optimisé, chaque tampon se place là où la forme suivante touche la précédente sans la chevaucher. Si le jeu contient plusieurs formes, chaque tampon prend la suivante parmi les formes choisies (toutes par défaut — la vignette de mélange en tête) selon l'ordre défini (aléatoire ou dans l'ordre). La symétrie (tampons retournés), le mode tuile, la sélection et le dessin hors du canevas fonctionnent comme avec le crayon, et un trait correspond à une étape d'annulation. La forme suivante s'affiche sous le curseur. Cliquez sur une vignette pour n'utiliser que cette forme, ou Ctrl+clic (⌘) pour en choisir plusieurs ; ajoutez des formes depuis la sélection, le cel actuel ou des fichiers PNG (la bordure transparente est rognée). Les jeux sont enregistrés dans le dossier des paramètres de l'application.","Stamps the selected set's shape centered where you click (the shape's own colors and opacity — transparent pixels leave what is below, semi-transparent ones blend). Dragging stamps again every spacing (1 = a continuous trail); with Optimized spacing each stamp lands where the next shape touches the previous one without overlapping. When the set has several shapes, each stamp takes the next one from the picked shapes (all of them by default — the shuffle tile at the front) in the chosen order (random or in order). Symmetry (stamps flipped), tile mode, the selection and drawing outside the canvas work like the pencil, and one stroke is one undo step. The next shape shows under the cursor. Click a shape tile to use only that shape, or Ctrl+click (⌘) to pick several; add shapes from the selection, the current cel or PNG files (the transparent border is trimmed). Sets are saved in the app settings folder."
 UiStrings.ShapePen_ManageSets,Gérer les jeux…,Manage sets…
 UiStrings.ShapePen_ManageSetsTip,"Gérer les jeux… : ouvre Gestionnaire de ressources › Installés › Stylo à formes avec le jeu sélectionné. Consultez vos jeux et ceux reçus ; publiez sur la boutique, exportez, importez, copiez dans mes jeux, modifiez sur le canevas ou créez un jeu à partir du canevas.","Manage sets…: opens Asset Manager › Installed › Shape pen with the selected set. See your sets and received sets; publish to the store, export, import, copy to my sets, edit on canvas or make a new set from the canvas."
 UiStrings.ShapePen_NewSetHint,Nouveau jeu créé — ajoutez des formes avec « Ajouter une forme »,Created a new set — add shapes with Add shape
@@ -5578,11 +5563,11 @@ UiStrings.ShapePen_OptimizedSpacing,Espacement optimisé,Optimized spacing
 UiStrings.ShapePen_OptimizedSpacingTip,"En faisant glisser, tamponne dès que la forme suivante ne chevauche plus le tampon précédent : les tampons se touchent le long du tracé sans se chevaucher. Mesuré sur les pixels opaques des formes (les bordures transparentes ne comptent pas), avec la forme suivante réelle. Quand cette option est activée, le champ d'espacement n'est pas utilisé.","While dragging, stamps where the next shape no longer overlaps the previous stamp, so stamps touch along the drag without overlapping. Measured on the shapes' opaque pixels (transparent borders don't count), using the actual next shape. While on, the spacing box is not used."
 UiStrings.ShapePen_Order,Ordre,Order
 UiStrings.ShapePen_OrderRandom,Aléatoire,Random
-UiStrings.ShapePen_OrderRandomTip,Chaque tampon choisit une forme quelconque du jeu (jamais deux fois la même d'affilée). Mémorisé par jeu.,Each stamp picks any shape from the set (never the same one twice in a row). Remembered per set.
+UiStrings.ShapePen_OrderRandomTip,Chaque tampon prend l'une quelconque des formes choisies (jamais deux fois la même d'affilée).,Each stamp picks any of the picked shapes (never the same one twice in a row).
 UiStrings.ShapePen_OrderSelected,Sélectionnée,Selected
 UiStrings.ShapePen_OrderSelectedTip,Tamponne toujours la vignette de forme sélectionnée (en surbrillance). Mémorisé par jeu.,Always stamps the selected (highlighted) shape tile. Remembered per set.
 UiStrings.ShapePen_OrderSequential,Dans l'ordre,In order
-UiStrings.ShapePen_OrderSequentialTip,Chaque tampon utilise la forme suivante du jeu (après la dernière vient la première). Mémorisé par jeu.,Each stamp uses the set's next shape (after the last comes the first). Remembered per set.
+UiStrings.ShapePen_OrderSequentialTip,Chaque tampon utilise la forme choisie suivante dans l'ordre du jeu (après la dernière vient la première).,Each stamp uses the next picked shape in set order (after the last comes the first).
 UiStrings.ShapePen_PngFailed,{name} : impossible de lire le PNG — {error},{name}: couldn't read the PNG — {error}
 UiStrings.ShapePen_PngFilter,Images PNG,PNG images
 UiStrings.ShapePen_PngTitle,Fichiers PNG à ajouter comme formes,PNG files to add as shapes
@@ -5596,7 +5581,7 @@ UiStrings.ShapePen_Set,Ensemble,Set
 UiStrings.ShapePen_SetFileType,Ensemble du stylo à formes,Shape pen set
 UiStrings.ShapePen_SetNamePrompt,Nom de l'ensemble :,Set name:
 UiStrings.ShapePen_SetTip,Choisir l'ensemble de formes à tamponner (l'image est la première forme de l'ensemble),Pick the shape set to stamp (the picture is the set's first shape)
-UiStrings.ShapePen_ShapeTip,Cliquer pour tamponner cette forme ensuite · Clic droit : supprimer,Click to stamp this shape next · Right-click: delete
+UiStrings.ShapePen_ShapeTip,Cliquer pour n'utiliser que cette forme · Ctrl+clic (⌘ sur Mac) : ajouter aux formes choisies ou en retirer · Clic droit : supprimer,Click to use only this shape · Ctrl+click (⌘ on Mac): add to or remove from the picked shapes · Right-click: delete
 UiStrings.ShapePen_Spacing,Espacement,Spacing
 UiStrings.ShapePen_SpacingTip,"Distance entre les tampons pendant le glissement (px, 1 ou plus). 1 tamponne chaque pixel traversé, pour une trace continue. Inutilisé si l'espacement optimisé est activé.","Distance between stamps while dragging (px, 1 or more). 1 stamps on every pixel passed, leaving a continuous trail. Not used while Optimized spacing is on."
 UiStrings.ShapePen_Tint,Teinter avec la couleur actuelle,Tint with current color
@@ -8146,3 +8131,403 @@ UiStrings.Prefs_Perf_DiskUsage,{size} utilisés actuellement,Using {size} now
 UiStrings.Prefs_Perf_DiskClear,Vider le cache disque,Clear disk cache
 UiStrings.Prefs_Perf_DiskClearTip,Supprime toutes les images gardées dans le dossier temporaire. Elles sont recalculées au besoin.,Deletes all frames kept in the temporary folder. They are computed again when needed.
 UiStrings.Prefs_Perf_DiskInfo,"Quand des images calculées sortent du budget mémoire (un quart de la RAM, 2 Go au plus), elles sont gardées dans le dossier temporaire au lieu d'être jetées, puis relues au lieu d'être recalculées quand vous les revoyez. Recalculer une image à effets lourds prend des centaines de ms ; la relire, environ 1 ms. Au-delà de la limite, les plus anciennes sont supprimées d'abord, et tout est supprimé à la fermeture de l'app. Les images obtenues sont identiques.","When computed frames are pushed out of the memory budget (a quarter of RAM, up to 2 GB), they are kept in the temporary folder instead of being discarded and read back instead of recomputed when you see them again. Recomputing a frame with heavy effects takes hundreds of ms; reading it takes about 1 ms. Over the size limit the oldest are deleted first, and everything is deleted when the app closes. The resulting images are the same."
+UiStrings.Workspace_Vfx,VFX (bêta),VFX (Beta)
+UiStrings.Workspace_VfxTip,"Créez des effets de particules (étincelles, explosions, magie) pour les moteurs de jeu et exportez-les vers Unity, Godot ou une feuille de sprites","Make particle effects (sparks, explosions, magic) for game engines and export them to Unity, Godot or a sprite sheet"
+UiStrings.Vfx_Title,VFX (bêta),VFX (Beta)
+UiStrings.Vfx_DefaultName,Nouveau VFX,New VFX
+UiStrings.Vfx_NewName,VFX {number},VFX {number}
+UiStrings.Vfx_CopyName,{name} copie,{name} copy
+UiStrings.Vfx_DefaultEmitter,Étincelles,Sparks
+UiStrings.Vfx_EmitterName,Émetteur,Emitter
+UiStrings.Vfx_ListTitle,Liste des VFX,VFX list
+UiStrings.Vfx_ListInfo,"Vos VFX et les VFX reçus. Les modifications sont enregistrées automatiquement après un instant. La première fois que vous modifiez un VFX reçu, l'original reste intact et vous modifiez une copie à vous nommée « nom copie ». Clic droit sur une ligne pour favori, renommer, afficher dans le gestionnaire de ressources, etc.","Your VFX and received VFX. Edits are saved automatically after a moment. When you first edit a received VFX, the original stays as it is and you edit a copy of yours named ""name copy"". Right-click a row for favorite, rename, show in asset manager and more."
+UiStrings.Vfx_New,Nouveau VFX,New VFX
+UiStrings.Vfx_NewTip,Crée un nouveau VFX avec un émetteur d'étincelles et l'enregistre dans vos ressources.,Creates a new VFX with one spark emitter and saves it to your assets.
+UiStrings.Vfx_Duplicate,Dupliquer,Duplicate
+UiStrings.Vfx_DuplicateTip,Enregistre le VFX actuel comme nouveau VFX à vous nommé « nom copie » et le modifie.,"Saves the current VFX as a new VFX of yours named ""name copy"" and edits it."
+UiStrings.Vfx_Duplicated,Copie créée. Vous modifiez maintenant la copie.,Made a copy. You are now editing the copy.
+UiStrings.Vfx_Rename,Renommer,Rename
+UiStrings.Vfx_RenameTip,Renomme le VFX actuel (il devient le nom de fichier par défaut à l'export).,Renames the current VFX (it becomes the default file name when exporting).
+UiStrings.Vfx_Import,Importer,Import
+UiStrings.Vfx_ImportTip,Importe un fichier JSON de VFX (.json) ou un paquet de ressources (.chickxel-asset) et l'ouvre.,Imports a VFX JSON file (.json) or an asset package (.chickxel-asset) and opens it.
+UiStrings.Vfx_ImportTitle,Importer un VFX,Import VFX
+UiStrings.Vfx_ImportFilter,Fichiers VFX,VFX files
+UiStrings.Vfx_ImportNoVfx,"Le paquet a été installé, mais il ne contient aucun VFX.","The package was installed, but it contains no VFX."
+UiStrings.Vfx_ImportError,Impossible d'importer le VFX : {reason},Couldn't import the VFX: {reason}
+UiStrings.Vfx_ImportWarnings,Importé avec {count} valeurs ajustées à la plage autorisée.,Imported with {count} values adjusted to the allowed range.
+UiStrings.Vfx_Publish,Publier en ligne,Publish online
+UiStrings.Vfx_PublishTip,Enregistre le VFX actuel et ouvre la fenêtre de publication (partagez-le sur la boutique du site).,Saves the current VFX and opens the asset publish window (share it on the website store).
+UiStrings.Vfx_Delete,Supprimer,Delete
+UiStrings.Vfx_DeleteTip,Demande confirmation puis supprime la ressource VFX actuelle.,"Asks, then deletes the current VFX asset."
+UiStrings.Vfx_Open,Ouvrir,Open
+UiStrings.Vfx_ReceivedNote,C'est un VFX reçu. Le modifier conserve l'original et modifie une copie à vous.,This is a received VFX. Editing it keeps the original and edits a copy of yours.
+UiStrings.Vfx_CopiedNote,Le VFX reçu a été copié dans vos VFX. L'original n'est pas modifié.,Copied the received VFX to your VFX. The original is unchanged.
+UiStrings.Vfx_Saved,« {name} » enregistré.,Saved '{name}'.
+UiStrings.Vfx_EmitterCount,{count} émetteurs,{count} emitters
+UiStrings.Vfx_EmittersTitle,Émetteurs,Emitters
+UiStrings.Vfx_EmittersInfo,"Chaque émetteur est un groupe de particules (exporté comme un Particle System enfant dans Unity, un nœud GPUParticles2D dans Godot). Ils se superposent de haut en bas (la valeur d'ordre de dessin compte d'abord) ; le bouton œil active ou désactive. Double-clic pour renommer.","Each emitter is one group of particles (exported as one child Particle System in Unity, one GPUParticles2D node in Godot). They are layered top to bottom (the draw order value comes first); the eye button turns one on or off. Double-click to rename."
+UiStrings.Vfx_EmitterAdd,Ajouter un émetteur,Add emitter
+UiStrings.Vfx_EmitterAddTip,Ajoute un émetteur par défaut après celui sélectionné (16 au maximum).,Adds a default emitter after the selected one (up to 16).
+UiStrings.Vfx_EmitterDuplicate,Dupliquer l'émetteur,Duplicate emitter
+UiStrings.Vfx_EmitterDuplicateTip,Crée un autre émetteur avec les mêmes réglages que celui sélectionné.,Makes another emitter with the same settings as the selected one.
+UiStrings.Vfx_EmitterRename,Renommer l'émetteur,Rename emitter
+UiStrings.Vfx_EmitterRenameTip,Renomme l'émetteur sélectionné (il devient le nom de l'objet enfant ou du nœud dans le moteur).,Renames the selected emitter (it becomes the child object or node name in the engine).
+UiStrings.Vfx_EmitterUp,Monter,Move up
+UiStrings.Vfx_EmitterUpTip,Monte l'émetteur sélectionné d'un cran dans la liste.,Moves the selected emitter one place up in the list.
+UiStrings.Vfx_EmitterDown,Descendre,Move down
+UiStrings.Vfx_EmitterDownTip,Descend l'émetteur sélectionné d'un cran dans la liste.,Moves the selected emitter one place down in the list.
+UiStrings.Vfx_EmitterDelete,Supprimer l'émetteur,Delete emitter
+UiStrings.Vfx_EmitterDeleteTip,Retire l'émetteur sélectionné (annuler avec Ctrl+Z).,Removes the selected emitter (undo with Ctrl+Z).
+UiStrings.Vfx_EmitterEnabledTip,Active ou désactive cet émetteur (un émetteur désactivé est exclu de l'aperçu et des exports).,Turns this emitter on or off (a disabled emitter is left out of the preview and exports).
+UiStrings.Vfx_SubTargetTag,sous,sub
+UiStrings.Vfx_NoEmitter,Aucun émetteur. Ajoutez-en un avec le bouton plus en bas à gauche.,No emitters. Add one with the plus button at the bottom left.
+UiStrings.Vfx_PlayTip,Lecture (Espace),Play (Space)
+UiStrings.Vfx_PauseTip,Pause (Espace),Pause (Space)
+UiStrings.Vfx_RestartTip,Recommencer depuis le début,Restart from the beginning
+UiStrings.Vfx_LoopViewTip,Voir en boucle : les effets ponctuels (boucle désactivée) rejouent aussi après une courte pause à la fin.,Loop view: one-shot effects (loop off) also replay after a short pause when they end.
+UiStrings.Vfx_ZoomTip,Zoom de l'aperçu (aussi avec la molette),Preview zoom (also with the mouse wheel)
+UiStrings.Vfx_BackDark,Sombre,Dark
+UiStrings.Vfx_BackLight,Clair,Light
+UiStrings.Vfx_BackChecker,Damier,Checker
+UiStrings.Vfx_BackgroundTip,Fond de l'aperçu (les étincelles additives ressortent mieux sur fond sombre),Preview background (additive sparks show best on dark)
+UiStrings.Vfx_GridTip,"Grille : une ligne tous les pixels par unité (une unité du moteur) ; les lignes bleues sont l'origine","Grid: a line every pixels-per-unit (one engine unit); the blue lines are the origin"
+UiStrings.Vfx_ResetPositionTip,Ramène l'effet et la vue à l'origine (annule le glissement).,Moves the effect and the view back to the origin (undoes dragging).
+UiStrings.Vfx_ReferenceTip,Image de référence : place l'image actuelle du document de l'onglet Dessin (calques visibles fusionnés) à la position de l'effet (pour voir un effet sur un personnage).,Reference image: places the current frame of the Draw tab's document (visible layers merged) at the effect position (to see an effect on a character).
+UiStrings.Vfx_ReferenceXTip,Décalage horizontal du centre de l'image de référence par rapport à l'effet (px),Horizontal offset of the reference image center from the effect position (px)
+UiStrings.Vfx_ReferenceYTip,"Décalage vertical du centre de l'image de référence par rapport à l'effet (px, vers le haut = +)","Vertical offset of the reference image center from the effect position (px, up is +)"
+UiStrings.Vfx_PreviewInfo,"L'aperçu dessine 1 px du monde comme 1 pixel et l'agrandit d'un nombre entier. Glisser avec le bouton gauche déplace l'effet (les émetteurs en espace monde laissent une traînée), avec le milieu ou le droit déplace la vue, la molette zoome. L'export vise le même rendu dans le moteur : même timing, mêmes directions, couleurs et tailles, mouvement presque identique.","The preview draws 1 world px as 1 pixel and scales it by a whole number. Left-drag moves the effect (world-space emitters leave a trail), middle- or right-drag pans the view, the wheel zooms. Exports aim to look the same in the engine: same timing, directions, colors and sizes, and nearly the same motion."
+UiStrings.Vfx_Readout,{count} particules · {time} s,{count} particles · {time} s
+UiStrings.Vfx_Export,Exporter…,Export…
+UiStrings.Vfx_ExportTip,"Exporte vers un prefab Unity, une scène Godot ou une feuille de sprites.","Exports to a Unity prefab, a Godot scene or a sprite sheet."
+UiStrings.Vfx_GroupEffect,Effet,Effect
+UiStrings.Vfx_Name,Nom,Name
+UiStrings.Vfx_Duration,Durée,Duration
+UiStrings.Vfx_DurationTip,Longueur d'un cycle (secondes) : durée de l'émission par seconde et base des instants de salve,"Length of one cycle (seconds): how long rate emission runs, and the base for burst times"
+UiStrings.Vfx_Loop,Boucle,Loop
+UiStrings.Vfx_LoopTip,"Activé répète (feu, aura, météo) ; désactivé joue une fois (explosion, entaille, impact)","On repeats (fire, aura, weather); off plays once (explosion, slash, hit)"
+UiStrings.Vfx_Ppu,Pixels par unité,Pixels per unit
+UiStrings.Vfx_PpuTip,Combien de pixels fait une unité du moteur (comme le Pixels Per Unit de vos sprites Unity),How many pixels one engine unit is (match your Unity sprites' Pixels Per Unit)
+UiStrings.Vfx_PpuInfo,"Toutes les valeurs sont en pixels (px), +y vers le haut. L'export Unity les convertit en unités avec cette valeur ; Godot utilise les pixels tels quels. La grille de l'aperçu utilise aussi cet espacement.","All values are in pixels (px) with +y up. Exporting to Unity converts them to units with this value; Godot uses pixels as they are. The preview grid uses this spacing too."
+UiStrings.Vfx_GroupEmitter,Émetteur,Emitter
+UiStrings.Vfx_Enabled,Activé,Enabled
+UiStrings.Vfx_Blend,Fusion,Blend
+UiStrings.Vfx_BlendAlpha,Normal,Normal
+UiStrings.Vfx_BlendAdditive,Additive (lueur),Additive (glow)
+UiStrings.Vfx_BlendTip,"Normal recouvre avec l'alpha ; additive éclaircit pour des étincelles et éclairs lumineux","Normal covers with alpha; additive brightens for glowing sparks and flashes"
+UiStrings.Vfx_Order,Ordre de dessin,Draw order
+UiStrings.Vfx_OrderTip,"Plus grand = dessiné au-dessus (Unity Order in Layer, Godot z_index).","Higher draws on top (Unity Order in Layer, Godot z_index)."
+UiStrings.Vfx_SubTargetNote,"C'est la cible de sous-émetteur d'un autre émetteur : il n'émet pas seul, il n'apparaît que lorsque les particules parentes le déclenchent.","This is another emitter's sub-emitter target, so it doesn't emit on its own; it only appears when parent particles trigger it."
+UiStrings.Vfx_GroupEmission,Émission,Emission
+UiStrings.Vfx_Rate,Débit,Rate
+UiStrings.Vfx_RateTip,Particules émises par seconde pendant l'effet (0 = salves uniquement),Particles emitted per second during the effect duration (0 = bursts only)
+UiStrings.Vfx_Bursts,Salves,Bursts
+UiStrings.Vfx_BurstTimeTip,Moment de la salve dans chaque cycle (secondes),When the burst fires within each cycle (seconds)
+UiStrings.Vfx_BurstCountTip,Combien émettre d'un coup,How many to emit at once
+UiStrings.Vfx_BurstRemoveTip,Retirer cette salve,Remove this burst
+UiStrings.Vfx_BurstAdd,Ajouter une salve,Add burst
+UiStrings.Vfx_BurstAddTip,Ajoute une salve qui émet de nombreuses particules d'un coup à un instant donné (16 au maximum).,Adds a burst that emits many particles at once at a set time (up to 16).
+UiStrings.Vfx_Max,Particules max.,Max particles
+UiStrings.Vfx_MaxTip,Nombre maximal de particules vivantes en même temps,Maximum number of particles alive at once
+UiStrings.Vfx_Delay,Délai de départ,Start delay
+UiStrings.Vfx_DelayTip,"Temps entre le début de l'effet et le départ de cet émetteur (secondes ; une seule fois, même en boucle)","Time from the effect start until this emitter starts (seconds; only once, even when looping)"
+UiStrings.Vfx_GroupLifetime,Durée de vie et espace,Lifetime & space
+UiStrings.Vfx_Lifetime,Durée de vie,Lifetime
+UiStrings.Vfx_LifetimeTip,"Durée de vie d'une particule (secondes ; une plage tire une valeur au hasard par particule)","How long one particle lives (seconds; a range picks a random value per particle)"
+UiStrings.Vfx_WorldSpace,Espace monde (laisse une traînée),World space (leaves a trail)
+UiStrings.Vfx_WorldSpaceInfo,"Activé, les particules restent là où elles sont nées : déplacer l'effet les laisse derrière comme une traînée (poussière de pas, fumée de missile). Désactivé, elles suivent l'effet (auras, feu sur un corps). Essayez de faire glisser l'effet dans l'aperçu.","When on, particles stay where they were born, so moving the effect leaves them behind like a trail (footstep dust, missile smoke). When off, they move with the effect (auras, fire on a body). Try dragging the effect in the preview."
+UiStrings.Vfx_GroupShape,Forme,Shape
+UiStrings.Vfx_ShapeKind,Forme d'émission,Spawn shape
+UiStrings.Vfx_ShapePoint,Point,Point
+UiStrings.Vfx_ShapeCircle,Cercle,Circle
+UiStrings.Vfx_ShapeRing,Anneau,Ring
+UiStrings.Vfx_ShapeBox,Boîte,Box
+UiStrings.Vfx_ShapeLine,Ligne,Line
+UiStrings.Vfx_Radius,Rayon,Radius
+UiStrings.Vfx_Thickness,Épaisseur de bande,Band thickness
+UiStrings.Vfx_ThicknessTip,"Épaisseur de bande par rapport au rayon (0 % = bord seul, 100 % = disque entier)","Band thickness relative to the radius (0% = edge only, 100% = whole disc)"
+UiStrings.Vfx_Arc,Arc,Arc
+UiStrings.Vfx_ArcTip,"Arc du cercle ou de l'anneau (360° = tour complet, sens antihoraire depuis la droite ; l'angle fixe le départ)","Arc of the circle or ring (360° = full turn, counterclockwise from the right; the angle sets the start)"
+UiStrings.Vfx_BoxSize,Taille,Size
+UiStrings.Vfx_LineLength,Longueur,Length
+UiStrings.Vfx_ShapeAngle,Angle,Angle
+UiStrings.Vfx_ShapeAngleTip,"Rotation de la forme (°, antihoraire +) : fait tourner la boîte ou la ligne ; pour un cercle ou un anneau, c'est le début de l'arc","Shape rotation (°, counterclockwise +): rotates a box or line; for a circle or ring it is where the arc starts"
+UiStrings.Vfx_Offset,Décalage,Offset
+UiStrings.Vfx_OffsetTip,"Distance du centre de la forme à l'origine de l'effet (px, +y vers le haut)","Distance of the shape center from the effect origin (px, +y up)"
+UiStrings.Vfx_GroupVelocity,Vitesse,Velocity
+UiStrings.Vfx_Direction,Direction,Direction
+UiStrings.Vfx_DialTip,"Cliquez ou faites glisser pour régler la direction (0° = droite, 90° = haut, Maj = pas de 15°). Le secteur pâle est la dispersion.","Click or drag to set the direction (0° = right, 90° = up, Shift = 15° steps). The faint wedge is the spread."
+UiStrings.Vfx_Spread,Dispersion,Spread
+UiStrings.Vfx_SpreadTip,Angle de chaque côté de la direction (180° = toutes les directions),Angle to each side of the direction (180° = all directions)
+UiStrings.Vfx_Speed,Vitesse,Speed
+UiStrings.Vfx_SpeedTip,Vitesse initiale dans la direction,Initial speed along the direction
+UiStrings.Vfx_RadialSpeed,Vitesse radiale,Radial speed
+UiStrings.Vfx_RadialSpeedTip,"Vitesse initiale vers l'extérieur depuis le centre de la forme (négative = vers l'intérieur ; explosions vers l'extérieur, aspiration vers l'intérieur)","Initial speed outward from the shape center (negative = inward; explosions go out, suction goes in)"
+UiStrings.Vfx_GroupForces,Forces,Forces
+UiStrings.Vfx_Gravity,Gravité,Gravity
+UiStrings.Vfx_GravityTip,Accélération constante (px/s²),Constant acceleration (px/s²)
+UiStrings.Vfx_GravityInfo,+y est vers le haut : utilisez un y négatif pour faire tomber (par exemple −200). Un y positif fait monter fumée et feu.,"+y is up, so use a negative y to make things fall (for example −200). A positive y makes smoke and fire rise."
+UiStrings.Vfx_RadialAccel,Accél. radiale,Radial accel
+UiStrings.Vfx_RadialAccelTip,Accélération qui éloigne du centre (négative = attire),Acceleration away from the center (negative = pulls in)
+UiStrings.Vfx_TangentialAccel,Accél. tangentielle,Tangential accel
+UiStrings.Vfx_TangentialAccelTip,"Accélération autour du centre (+ = antihoraire ; tourbillons, vortex)","Acceleration around the center (+ = counterclockwise; swirls, vortexes)"
+UiStrings.Vfx_Drag,Traînée,Drag
+UiStrings.Vfx_DragTip,"La vitesse est multipliée par e^(−valeur) chaque seconde (0 = aucune ; 2–4 arrête vite).","Speed shrinks by e^(−value) every second (0 = none; 2–4 stops quickly)."
+UiStrings.Vfx_Noise,Bruit,Noise
+UiStrings.Vfx_NoiseTip,"Force du bruit (px/s, 0 = désactivé ; lucioles, poussière, braises)","Noise strength (px/s, 0 = off; fireflies, dust, embers)"
+UiStrings.Vfx_NoiseFrequency,Fréquence,Frequency
+UiStrings.Vfx_NoiseFrequencyTip,"Fréquence du bruit (1/s ; plus élevée = tremblement plus fin)","Noise frequency (1/s; higher jitters more finely)"
+UiStrings.Vfx_GroupRotationSize,Rotation et taille,Rotation & size
+UiStrings.Vfx_StartRotation,Rotation initiale,Start rotation
+UiStrings.Vfx_Spin,Rotation,Spin
+UiStrings.Vfx_SpinTip,"Vitesse de rotation (°/s, + = antihoraire)","Spin speed (°/s, + = counterclockwise)"
+UiStrings.Vfx_Align,Aligner sur la vitesse,Align to velocity
+UiStrings.Vfx_AlignTip,"Activé, l'image s'oriente selon son déplacement (traînées, pluie, flèches) au lieu de la rotation initiale et de la rotation. Le côté droit de l'image est l'avant.","When on, the image faces where it moves (streaks, rain, arrows), instead of start rotation and spin. The image's right side is its front."
+UiStrings.Vfx_StartSize,Taille initiale,Start size
+UiStrings.Vfx_StartSizeTip,Multiplicateur de la taille en pixels de l'image (1 = telle quelle),Multiplier of the image's own pixel size (1 = as is)
+UiStrings.Vfx_SizeOverLife,Taille selon la vie,Size over life
+UiStrings.Vfx_CurveTop,Haut,Top
+UiStrings.Vfx_CurveTopTip,Valeur en haut de la zone de courbe (combien de fois la taille initiale),Value at the top of the curve area (how many times the start size)
+UiStrings.Vfx_CurvePresets,Formes,Shapes
+UiStrings.Vfx_CurvePresetsTip,Remplace la courbe par une courbe courante.,Replaces the curve with a common one.
+UiStrings.Vfx_CurveConstant,Constante,Constant
+UiStrings.Vfx_CurveShrink,Rétrécir,Shrink
+UiStrings.Vfx_CurveGrow,Grandir,Grow
+UiStrings.Vfx_CurvePop,Surgir puis disparaître,Pop and fade
+UiStrings.Vfx_CurvePulse,Pulsation,Pulse
+UiStrings.Vfx_CurveInfo,"Horizontal = vie (à gauche naissance → à droite disparition), vertical = multiplicateur de la taille initiale. Faites glisser les points, double-cliquez sur un espace vide pour en ajouter un (8 au maximum), clic droit sur un point intermédiaire pour le retirer. Les points sont reliés par des segments et exportés avec la même courbe.","Horizontal = lifetime (left born → right dies), vertical = multiplier of the start size. Drag points, double-click empty space to add one (up to 8), right-click a middle point to remove it. Points are joined by straight lines and exported to engines as the same curve."
+UiStrings.Vfx_GroupColor,Couleur,Color
+UiStrings.Vfx_StartColor,Couleur initiale,Start color
+UiStrings.Vfx_StartColorInfo,"À sa naissance, une particule prend la couleur d'un point aléatoire de ce dégradé (pour une seule couleur, mettez la même aux deux arrêts). Elle multiplie l'image blanche.","When a particle is born it takes the color at a random point of this gradient (for a single color, give both stops the same color). It multiplies the white image."
+UiStrings.Vfx_ColorOverLife,Couleur selon la vie,Color over life
+UiStrings.Vfx_ColorOverLifeInfo,Couleur multipliée par la couleur initiale de gauche (naissance) à droite (disparition). Mettez le dernier alpha à 0 pour un fondu.,Color multiplied with the start color from left (born) to right (dies). Set the last alpha to 0 to fade out.
+UiStrings.Vfx_GradientInfo,"Cliquez sur un repère sous la barre pour choisir cet arrêt, faites-le glisser sur le côté pour le déplacer. Double-cliquez sur la barre pour ajouter un arrêt (8 au maximum), clic droit pour le retirer. Cliquez sur la case de couleur pour ouvrir l'éditeur de couleur, alpha compris.","Click a marker below the bar to select that stop, drag it sideways to move it. Double-click the bar to add a stop (up to 8), right-click to remove. Click the color box to open the color editor, alpha included."
+UiStrings.Vfx_GradientRemoveTip,Retirer l'arrêt sélectionné (deux restent toujours),Remove the selected stop (two always remain)
+UiStrings.Vfx_RangeMinTip,"Minimum (s'il s'agit d'une seule valeur, le maximum suit)","Minimum (when it's a single value, the maximum follows)"
+UiStrings.Vfx_RangeMaxTip,Maximum (chaque particule tire une valeur entre min et max),Maximum (each particle picks a random value between min and max)
+UiStrings.Vfx_GroupTexture,Texture,Texture
+UiStrings.Vfx_Texture,Image,Image
+UiStrings.Vfx_TexturePickTip,Cliquez pour choisir parmi les images intégrées et celles ajoutées à ce VFX (clic droit sur une image ajoutée pour la retirer).,Click to choose from the built-in images and the images added to this VFX (right-click an added image to remove it).
+UiStrings.Vfx_TexturesBuiltin,"Intégrées (blanches ; la couleur vient de la couleur initiale)","Built-in (white; color comes from the start color)"
+UiStrings.Vfx_TexturesOwn,Images de ce VFX,Images in this VFX
+UiStrings.Vfx_TexturesOwnEmpty,Aucune pour l'instant. Ajoutez-en depuis le document Dessin ou un PNG avec les boutons ci-dessous.,None yet. Add one from the Draw document or a PNG with the buttons below.
+UiStrings.Vfx_TextureRemove,Retirer cette image,Remove this image
+UiStrings.Vfx_TextureFromLayer,Calque actuel,Current layer
+UiStrings.Vfx_TextureFromLayerTip,Ajoute le calque actuel à l'image actuelle du document Dessin (recadré sur le dessin) à ce VFX et l'utilise pour cet émetteur. Dessinez les images de particules en blanc pour que la couleur initiale puisse les teinter.,Adds the current layer at the current frame of the Draw tab's document (cropped to what's drawn) to this VFX and uses it for this emitter. Draw particle images in white so the start color can tint them.
+UiStrings.Vfx_TextureFromFrames,Images du document,Document frames
+UiStrings.Vfx_TextureFromFramesTip,"Ajoute toutes les images du document Dessin (calques visibles fusionnés) comme images d'animation, toutes recadrées sur la même zone pour éviter les tremblements. Réglez la lecture ci-dessous.","Adds all frames of the Draw tab's document (visible layers merged) as animation frames, all cropped to the same area so they don't jitter. Set frame playback below."
+UiStrings.Vfx_TextureFromFile,Ajouter une image depuis un PNG,Add image from PNG
+UiStrings.Vfx_TextureFromFileTip,Ajoute un fichier PNG à ce VFX et l'utilise pour cet émetteur.,Adds one PNG file to this VFX and uses it for this emitter.
+UiStrings.Vfx_TextureNoDocument,Aucun document n'est ouvert dans l'onglet Dessin.,No document is open in the Draw tab.
+UiStrings.Vfx_TextureEmpty,Il n'y a aucun pixel dessiné.,There are no drawn pixels.
+UiStrings.Vfx_TextureTooBig,La feuille d'image est trop grande (jusqu'à {max}px de large et de haut). Dessinez plus petit ou utilisez moins d'images.,The image sheet is too large (up to {max}px wide and high). Draw smaller or use fewer frames.
+UiStrings.Vfx_TextureTooMany,Un VFX peut contenir jusqu'à {max} images. Retirez celles qui ne servent pas.,A VFX can hold up to {max} images. Remove unused ones.
+UiStrings.Vfx_TextureLoadError,Impossible de lire l'image : {reason},Couldn't read the image: {reason}
+UiStrings.Vfx_FrameCount,{count} images,{count} frames
+UiStrings.Vfx_FrameMode,Lecture des images,Frame playback
+UiStrings.Vfx_FrameModeTip,Comment les images avancent quand l'image en contient plusieurs,How frames advance when the image has several
+UiStrings.Vfx_FrameOverLifetime,Une fois sur la durée de vie,Once over lifetime
+UiStrings.Vfx_FrameFps,En boucle à une cadence,Loop at a frame rate
+UiStrings.Vfx_FrameRandom,Une image au hasard,One random frame
+UiStrings.Vfx_FrameRate,Cadence,Frame rate
+UiStrings.Vfx_GroupTrail,Traînée,Trail
+UiStrings.Vfx_TrailOn,Dessiner une traînée,Draw a trail
+UiStrings.Vfx_TrailTip,"Dessine une ligne là où chaque particule est passée (étoiles filantes, arcs de lame). Elle prend la couleur de la particule.","Draws a line along where each particle has been (shooting stars, blade arcs). It uses the particle's color."
+UiStrings.Vfx_TrailLifetime,Longueur,Length
+UiStrings.Vfx_TrailLifetimeTip,Longueur de la traînée (secondes : jusqu'à la position d'il y a ce temps),Trail length (seconds: back to where the particle was this long ago)
+UiStrings.Vfx_TrailWidth,Largeur,Width
+UiStrings.Vfx_TrailWidthTip,"Largeur de la traînée (px en tête ; s'affine vers la fin)","Trail width (px at the head; it tapers toward the end)"
+UiStrings.Vfx_GroupSub,Sous-émetteur,Sub-emitter
+UiStrings.Vfx_SubTarget,Émetteur à déclencher,Emitter to spawn
+UiStrings.Vfx_SubNone,Aucun,None
+UiStrings.Vfx_SubInfo,"Chaque particule de cet émetteur déclenche des particules d'un autre émetteur (feux d'artifice qui éclatent en étincelles, gouttes qui éclaboussent). L'émetteur cible n'émet pas seul, seulement d'ici. Un seul niveau est permis (la cible ne peut pas avoir son propre sous-émetteur).","Each particle of this emitter spawns particles of another emitter (fireworks bursting into sparks, raindrops splashing). The target emitter doesn't emit on its own, only from here. Only one level is allowed (the target can't have its own sub-emitter)."
+UiStrings.Vfx_SubTrigger,Quand,When
+UiStrings.Vfx_SubDeath,À la mort,On death
+UiStrings.Vfx_SubBirth,À la naissance,On birth
+UiStrings.Vfx_SubCount,Nombre,Count
+UiStrings.Vfx_SubIsTargetNote,"Cet émetteur est la cible d'un autre, il ne peut donc pas avoir de sous-émetteur.","This emitter is another emitter's target, so it can't have a sub-emitter."
+UiStrings.Vfx_UnitSeconds,s,s
+UiStrings.Vfx_UnitPerSecond,/s,/s
+UiStrings.Vfx_UnitSpeed,px/s,px/s
+UiStrings.Vfx_UnitAccel,px/s²,px/s²
+UiStrings.Vfx_UnitDegPerSecond,°/s,°/s
+UiStrings.Vfx_UnitFps,fps,fps
+UiStrings.Vfx_ExportTitle,Exporter le VFX,Export VFX
+UiStrings.Vfx_ExportButton,Exporter,Export
+UiStrings.Vfx_ExportTarget,Cible,Target
+UiStrings.Vfx_TargetUnity,Prefab Unity,Unity prefab
+UiStrings.Vfx_TargetUnityInfo,"Écrit un prefab (.prefab) avec un objet enfant Particle System par émetteur, ainsi que les matériaux et textures (filtre point, sans compression). Réexporter conserve les mêmes GUID : les prefabs placés dans les scènes restent liés. Le dossier doit être dans Assets d'un projet Unity.","Writes a prefab (.prefab) with one Particle System child object per emitter, plus materials and textures (point filter, no compression). Re-exporting keeps the same GUIDs, so prefabs placed in scenes stay linked. The folder must be inside a Unity project's Assets."
+UiStrings.Vfx_TargetGodot,Scène Godot 4,Godot 4 scene
+UiStrings.Vfx_TargetGodotInfo,"Écrit une scène (.tscn) avec un nœud GPUParticles2D (ParticleProcessMaterial) par émetteur, ainsi que les textures PNG. Si le dossier est dans un projet Godot (le dossier contenant project.godot), les références utilisent des chemins res://.","Writes a scene (.tscn) with one GPUParticles2D node (ParticleProcessMaterial) per emitter, plus PNG textures. If the folder is inside a Godot project (the folder with project.godot), references use res:// paths."
+UiStrings.Vfx_TargetSheet,Feuille de sprites,Sprite sheet
+UiStrings.Vfx_TargetSheetInfo,"Pré-calcule l'effet en images et écrit une feuille PNG plus un JSON (rectangles, durées, pivot). À utiliser comme animation dans les moteurs ou outils sans système de particules.","Bakes the effect into frame images and writes one sheet PNG plus a JSON (frame rectangles, durations, pivot). Use it as an animation in engines or tools without particle systems."
+UiStrings.Vfx_ExportLocation,Emplacement,Location
+UiStrings.Vfx_ExportFolder,Dossier,Folder
+UiStrings.Vfx_ExportBrowse,Choisir un dossier,Choose folder
+UiStrings.Vfx_UnityProject,Projet Unity…,Unity project…
+UiStrings.Vfx_UnityProjectTip,Choisissez un projet enregistré dans Unity Hub et exportez dans son dossier Assets (ou son dossier VFX s'il existe).,Pick a project registered in Unity Hub and export into its Assets folder (or its VFX folder if there is one).
+UiStrings.Vfx_GodotProject,Projet Godot,Godot project
+UiStrings.Vfx_GodotProjectTip,Choisissez parmi les projets récents du gestionnaire de projets Godot et exportez dans ce dossier.,Pick from the Godot project manager's recent projects and export into that folder.
+UiStrings.Vfx_GodotNoProjects,Aucun projet Godot récent trouvé,No recent Godot projects found
+UiStrings.Vfx_ExportName,Nom de fichier,File name
+UiStrings.Vfx_ExportFps,Cadence,Frame rate
+UiStrings.Vfx_ExportFpsInfo,"Images par seconde à pré-calculer. Les effets en boucle donnent un cycle ; les effets ponctuels, jusqu'à leur fin (10 s max.).","Frames per second to bake. Looping effects bake one cycle; one-shot effects bake until they end (up to 10 s)."
+UiStrings.Vfx_ExportFiles,Fichiers à écrire,Files to write
+UiStrings.Vfx_ExportNoFolder,Choisissez un dossier de destination.,Choose a folder to export to.
+UiStrings.Vfx_ExportOverwrite,(écraser),(overwrite)
+UiStrings.Vfx_ExportNotUnity,Ce dossier ne semble pas être dans Assets d'un projet Unity. Exportez dans Assets pour qu'Unity prenne les fichiers en compte.,This folder doesn't seem to be inside a Unity project's Assets. Export inside Assets so Unity picks up the files.
+UiStrings.Vfx_ExportNotGodot,Il n'y a pas de project.godot au-dessus de ce dossier : les textures sont liées par des chemins relatifs. Exportez dans un projet Godot pour utiliser des chemins res://.,"There's no project.godot above this folder, so textures are linked with relative paths. Export inside a Godot project to use res:// paths."
+UiStrings.Vfx_ExportOpenFolder,Ouvrir le dossier après l'export,Open the folder after exporting
+UiStrings.Vfx_ExportError,Échec de l'export : {reason},Couldn't export: {reason}
+UiStrings.Vfx_ExportDone,{count} fichiers exportés vers {folder},Exported {count} files to {folder}
+UiStrings.Vfx_AssetsFilter,VFX,VFX
+UiStrings.Vfx_AssetsKind,VFX,VFX
+UiStrings.Vfx_AssetsContents,VFX : {0},VFX: {0}
+UiStrings.Vfx_AssetsEmitterCount,{0} émetteurs,{0} emitters
+UiStrings.Vfx_AssetsOpen,Ouvrir dans VFX,Open in VFX
+UiStrings.Vfx_AssetsOpenTip,Ouvre cet effet dans la page VFX de l’onglet Atelier,Open this effect on the VFX page of the Maker tab
+UiStrings.VfxAi_Title,IA VFX,VFX AI
+UiStrings.VfxAi_ButtonTip,Ouvre ou ferme le panneau IA à droite. Décrivez l'effet voulu : l'IA le crée dans cet onglet et l'affine en regardant l'aperçu (même connexion Claude Code ou Codex que le chat IA).,Opens or closes the AI panel on the right. Describe the effect you want and the AI builds it in this tab and refines it while looking at the preview (same Claude Code or Codex login as the AI chat).
+UiStrings.VfxAi_Intro,"Décrivez l'effet de particules voulu (par exemple : une explosion de feu pour un personnage de 32 px, un impact magique bleu, une neige qui tombe doucement). L'IA part d'un préréglage ou de l'effet actuel, règle les émetteurs, couleurs et textures, puis les affine en regardant l'aperçu. Chaque modification est une étape d'annulation. L'export vers Unity, Godot ou une planche de sprites se fait avec le bouton Exporter.","Describe the particle effect you want (for example: a fiery explosion for a 32px character, a blue magic hit, gently falling snow). The AI starts from a preset or the current effect, sets emitters, colors and textures, and refines them while looking at the preview. Each change is one undo step. Exporting to Unity, Godot or a sprite sheet is done with the Export button."
+UiStrings.VfxAi_Watermark,"Par exemple : un petit effet d'étincelles d'impact (Entrée pour envoyer, Maj+Entrée pour une nouvelle ligne)","For example: a small hit spark effect (Enter to send, Shift+Enter for a new line)"
+UiStrings.VfxAi_AttachPreviewTip,Joint une image de l'aperçu de l'effet.,Attach a frame of the effect preview.
+UiStrings.VfxAi_NoPreview,L'effet n'affiche encore rien à joindre.,The effect shows nothing to attach yet.
+UiStrings.Ai_Vfx_Closed,L'onglet VFX n'est pas ouvert. Demandez à l'utilisateur de l'ouvrir.,The VFX tab isn't open. Ask the user to open the VFX tab.
+UiStrings.Ai_Scope_VfxOnly,{tool} : indisponible dans l'IA VFX. Elle peut seulement regarder le dessin ouvert et modifier l'effet de l'onglet VFX.,{tool}: not available in the VFX AI. It can only look at the open drawing and change the effect in the VFX tab.
+UiStrings.Ai_Vfx_Applied,Appliqué à l'onglet VFX : {name} (une étape d'annulation).,Applied to the VFX tab: {name} (one undo step).
+UiStrings.Ai_Vfx_Picture,"Bande d'aperçu : {frames} images à {times} s, de gauche à droite, chacune {width}×{height} px, {zoom}.","Preview strip: {frames} frames at {times} s, left to right, each {width}×{height} px, {zoom}."
+UiStrings.Ai_Vfx_Warnings,Ajusté : {list},Adjusted: {list}
+UiStrings.Ai_Vfx_NoEmitter,Aucun émetteur nommé « {name} ». Émetteurs : {names},"There is no emitter named ""{name}"". Emitters: {names}"
+UiStrings.Ai_Vfx_NoPreset,Aucun préréglage « {id} ». Voir list_vfx_presets.,"There is no preset ""{id}"". See list_vfx_presets."
+UiStrings.Ai_Vfx_BadArgs,Valeur incorrecte : {detail},Wrong value: {detail}
+UiStrings.Ai_Vfx_TextureSet,"Texture « {id} » définie ({width}×{height} px, {frames} images), {zoom}. Mettez cet id dans la texture d'un émetteur pour l'utiliser.","Texture ""{id}"" set ({width}×{height} px, {frames} frames), {zoom}. Set an emitter's texture to this id to use it."
+UiStrings.Vfx_GroupRibbon,Ruban,Ribbon
+UiStrings.Vfx_Kind,Type,Kind
+UiStrings.Vfx_KindParticles,Particules,Particles
+UiStrings.Vfx_KindRibbon,Ruban,Ribbon
+UiStrings.Vfx_KindTip,"Type d'émetteur : un essaim de particules, ou un ruban qui dessine en bande le chemin parcouru par la position de l'effet (traînées d'épée, traces de mouvement).","Emitter kind: a swarm of particles, or a ribbon that draws the path the effect position travelled as a band (sword-swing trails, movement streaks)."
+UiStrings.Vfx_KindInfo,"Un ruban n'apparaît que lorsque l'effet bouge : choisissez un mouvement (Coup, Ruée…) au-dessus de l'aperçu ou faites glisser dans l'aperçu. Dans l'onglet Animation, il suit l'objet auquel il est attaché. Exporté en Trail Renderer (Unity) ou Line2D (Godot).","A ribbon shows only while the effect moves: pick a motion (Swing, Dash …) above the preview or drag in the preview. In the Animation tab it follows the object it is attached to. Exported as a Trail Renderer (Unity) or a Line2D (Godot)."
+UiStrings.Vfx_RibbonLength,Longueur,Length
+UiStrings.Vfx_RibbonLengthTip,Longueur du ruban en secondes : la bande remonte jusqu'à l'endroit où se trouvait l'effet il y a ce temps.,Ribbon length in seconds: the band reaches back to where the effect was this long ago.
+UiStrings.Vfx_RibbonWidth,Largeur,Width
+UiStrings.Vfx_RibbonWidthTip,"Largeur à la tête (px), s'amincit jusqu'à 0 à la queue.","Width at the head (px), tapering to 0 at the tail."
+UiStrings.Vfx_RibbonOffsetTip,"De la position de l'effet au point que suit le ruban (px, +y vers le haut). Tourne avec l'effet — p. ex. la pointe de la lame.","From the effect position to the point the ribbon follows (px, +y up). Rotates with the effect — e.g. the blade tip."
+UiStrings.Vfx_RibbonWorldInfo,Activé : le chemin reste dans le monde et forme une traînée (habituel). Désactivé : la bande se déplace avec l'effet.,On: the path stays in the world and forms a trail (usual). Off: the band moves along with the effect.
+UiStrings.Vfx_RibbonNote,Couleur = couleur de départ (sa première clé) × couleur sur la durée de vie (tête 0 → queue 1).,Colour = start colour (its first key) × colour over life (head 0 → tail 1).
+UiStrings.Vfx_RateOverDistance,Taux par distance,Rate over distance
+UiStrings.Vfx_RateOverDistanceTip,Particules émises par pixel parcouru par la position de l'effet (ajoutées au taux par seconde).,Particles emitted per pixel the effect position moves (added to the rate per second).
+UiStrings.Vfx_RateOverDistanceInfo,"N'émet qu'en mouvement — poussière en courant, images rémanentes en ruée. Les particules sont réparties régulièrement le long du chemin même à grande vitesse. Godot n'a pas d'équivalent et n'émet qu'au fil du temps.","Emits only while moving — dust when running, dash afterimages. Particles are spread evenly along the path even at high speed. Godot has no equivalent and emits over time only."
+UiStrings.Vfx_UnitPerPixel,/px,/px
+UiStrings.Vfx_Pivot,Pivot,Pivot
+UiStrings.Vfx_PivotCentre,Centre,Centre
+UiStrings.Vfx_PivotCentreTip,Activé : le centre de l'image est le pivot.,On: the centre of the picture is the pivot.
+UiStrings.Vfx_PivotTip,"Pivot de l'image (px depuis le coin supérieur gauche, +y vers le bas) : ce point se place sur la position de la particule et l'image tourne autour.","Pivot of the picture (px from the top-left, +y down): this point sits on the particle position and the picture rotates around it."
+UiStrings.Vfx_TextureActor,Acteur (image rémanente),Actor (afterimage)
+UiStrings.Vfx_TextureActorTip,"Chaque particule capture à sa naissance l'image actuelle de ce à quoi l'effet est attaché — images rémanentes. Dans l'onglet Animation, c'est l'image de l'objet ; ici, l'image de référence (ou un personnage de remplacement).","Each particle captures the current picture of whatever the effect is attached to when it is born — afterimages. In the Animation tab that is the object's picture; here the reference image (or a stand-in character)."
+UiStrings.Vfx_TextureActorNote,Les moteurs n'ont pas d'équivalent : cet émetteur est omis des exports Unity et Godot. Combinez-le au taux par distance pour laisser des images rémanentes en mouvement.,"Engines have no equivalent, so this emitter is left out of Unity and Godot exports. Combine it with rate over distance to leave afterimages while moving."
+UiStrings.Vfx_MotionNone,Aucun mouvement,No motion
+UiStrings.Vfx_MotionSwing,Coup,Swing
+UiStrings.Vfx_MotionDash,Ruée,Dash
+UiStrings.Vfx_MotionCircle,Cercle,Circle
+UiStrings.Vfx_MotionWalk,Marche,Walk
+UiStrings.Vfx_MotionTip,"Aperçu de mouvement : déplace et fait tourner la position de l'effet le long d'un trajet fixe pour voir rubans, taux par distance et images rémanentes sans glisser. L'image de référence (ou un personnage de remplacement) suit.","Motion preview: moves and turns the effect position along a set path so ribbons, rate over distance and afterimages show without dragging. The reference image (or a stand-in character) moves along."
+UiStrings.Vfx_ExportNotes,Différences,Differences
+UiStrings.Vfx_ExportNote_ActorSkipped,"L'émetteur « {emitter} » utilise l'image de l'acteur (image rémanente) ; les moteurs n'ont pas d'équivalent, il n'est donc pas exporté.","Emitter '{emitter}' uses the actor picture (afterimage); engines have no equivalent, so it is not exported."
+UiStrings.Vfx_ExportNote_DistanceIgnored,"« {emitter} » : Godot n'a pas d'émission par distance ; il n'émet qu'au fil du temps.","'{emitter}': Godot has no emission by distance; it emits over time only."
+UiStrings.Vfx_ExportNote_DistanceForcesWorld,"« {emitter} » : Unity n'émet par distance qu'en espace monde, cet émetteur est donc passé en espace monde.","'{emitter}': Unity emits by distance only in world space, so this emitter was switched to world space."
+UiStrings.Vfx_ExportNote_RibbonScript,Le ruban « {emitter} » est un Line2D avec un petit script dans la scène qui enregistre le chemin.,Ribbon '{emitter}' is a Line2D with a small script inside the scene that records the path.
+UiStrings.Vfx_ExportNote_RibbonWorldOnly,"Ruban « {emitter} » : le TrailRenderer d'Unity laisse toujours son chemin dans le monde, même espace monde désactivé.","Ribbon '{emitter}': Unity's TrailRenderer always leaves its path in the world, even with world space off."
+UiStrings.Vfx_ExportNote_BirthSubEmitterApprox,"« {emitter} » : Godot n'a pas de sous-émetteur à la naissance, c'est donc approché (les enfants ne se regroupent pas sur leur particule parente).","'{emitter}': Godot has no on-birth sub-emitter, so it is approximated (children don't gather on their parent particle)."
+UiStrings.Vfx_ExportNote_TrailNeedsForward,« {emitter} » : les traînées de particules n'apparaissent qu'avec le rendu Forward+ ou Mobile et remplacent le sprite par une bande.,'{emitter}': particle trails show only in the Forward+ or Mobile renderer and replace the particle sprite with a band.
+UiStrings.Vfx_ExportNote_AnimationPlayerStarts,"L'émission est lancée par l'AnimationPlayer (lecture auto). Dans l'éditeur, lisez l'AnimationPlayer pour prévisualiser.","Emission is started by the AnimationPlayer (autoplay). In the editor, play the AnimationPlayer to preview."
+UiStrings.Vfx_ExportNote_SheetActor,"« {emitter} » : la planche est générée sans image d'acteur, cet émetteur d'images rémanentes n'affiche donc rien.","'{emitter}': the sheet is baked without an actor picture, so this afterimage emitter shows nothing."
+UiStrings.Vfx_ExportNote_SheetStill,"« {emitter} » : la planche génère l'effet immobile, les rubans et le taux par distance n'apparaissent donc pas (utilisez les effets de mouvement dans l'onglet Animation).","'{emitter}': the sheet bakes the effect standing still, so ribbons and rate over distance do not appear (use moving effects in the Animation tab)."
+UiStrings.AnimFx_Vfx,VFX,VFX
+UiStrings.AnimFx_VfxTileTip,Glisser sur un objet : effet · Alt+glisser ou déposer sur la liste des objets : objet enfant,Drag onto an object: effect · Alt+drag or drop on the object list: child object
+UiStrings.AnimFx_VfxEmpty,Aucun VFX pour l’instant. Créez-en un avec le bouton Créer des VFX ci-dessus.,No VFX yet. Make one with the Make VFX button above.
+UiStrings.AnimFx_VfxOpenTab,Créer des VFX,Make VFX
+UiStrings.AnimFx_VfxOpenTabTip,Ouvre la page VFX de l’onglet Atelier pour créer et modifier des VFX. Les VFX enregistrés apparaissent ici.,Opens the VFX page in the Maker tab to make and edit VFX. Saved VFX appear here.
+UiStrings.AnimFx_VfxInfo,"Vos VFX et les VFX reçus. Glissez-en un sur la ligne d'un objet dans la timeline (il commence à l'image où vous le déposez) ou sur un objet de la scène (il commence à l'image actuelle) pour l'ajouter comme effet de cet objet : il suit l'objet et joue pendant les images de la barre d'effet. Maintenez Alt en le déposant, ou déposez-le sur une ligne de la liste des objets, pour l'ajouter plutôt comme objet VFX enfant de cet objet : un objet séparé au pivot de l'objet, avec ses propres clés, dont les clés Visible démarrent et arrêtent l'émission. Déposez-le sur un endroit vide de la scène pour y ajouter un objet VFX. Un double-clic l'ajoute à l'objet sélectionné. Les traînées d'épée (émetteurs ruban), la poussière en mouvement (taux par distance) et les images rémanentes (texture Acteur) fonctionnent dans les deux cas.","Your VFX and received VFX. Drag one onto an object row in the timeline (starts at the frame you drop on) or onto an object on the stage (starts at the current frame) to add it as an effect of that object: it follows the object and plays over the frames of the effect bar. Hold Alt while dropping, or drop onto a row of the object list, to add it as a child VFX object under that object instead: a separate object at the object's pivot with its own keys, whose Visible keys start and stop emission. Drop on an empty spot of the stage to add a VFX object there. Double-click adds it to the selected object. Sword trails (Ribbon emitters), dust while moving (rate over distance) and afterimages (Actor texture) work either way."
+UiStrings.AnimVfx_Info,"Particules d'un asset VFX (une copie est enregistrée dans le fichier d'animation). L'émission dure sur la plage d'images ; après la dernière image, aucune nouvelle particule n'apparaît et les autres s'estompent (la traîne qui s'estompe sur la barre de la timeline). Les émetteurs ruban dessinent des traînées d'épée, l'taux par distance laisse de la poussière quand l'objet bouge et les émetteurs qui utilisent la texture Acteur laissent des images rémanentes de l'objet.","Particles from a VFX asset (a copy is saved in the animation file). Emission runs over the frame range; after the last frame no new particles appear and the rest fade out (the fading tail on the timeline bar). Ribbon emitters draw sword trails, rate over distance leaves dust while the object moves, and emitters using the Actor texture leave afterimages of the object."
+UiStrings.AnimVfx_ObjectGroup,Objet VFX,VFX object
+UiStrings.AnimVfx_ObjectInfo,Un objet VFX émet ses particules à sa propre position et rotation et suit son parent. Il n'émet que lorsqu'il est visible : utilisez des clés Visible pour démarrer et arrêter l'émission (les particules déjà émises s'estompent d'elles-mêmes). On ne peut pas cliquer sur ses particules dans la scène : sélectionnez-le dans la liste des objets ou la timeline. Les émetteurs qui utilisent la texture Acteur laissent des images rémanentes de l'objet parent.,A VFX object emits its particles at its own position and rotation and follows its parent. It emits only while it is visible: use Visible keys to start and stop emission (particles already out fade on their own). Its particles can't be clicked on the stage — select it in the object list or the timeline. Emitters using the Actor texture leave afterimages of the parent object.
+UiStrings.AnimVfx_Offset,Point d'attache,Attach point
+UiStrings.AnimVfx_OffsetTip,"Position du VFX, mesurée depuis le pivot de l'objet en pixels d'image (Y vers le bas). Vous pouvez aussi faire glisser la poignée orange dans la scène.","Where the VFX sits, measured from the object's pivot in picture pixels (Y down). You can also drag the orange handle on the stage."
+UiStrings.AnimVfx_FollowRotation,Suivre la rotation,Follow rotation
+UiStrings.AnimVfx_FollowRotationTip,"Fait tourner le VFX avec l'objet (directions, formes et particules locales)","Turns the VFX with the object (directions, shapes and local particles)"
+UiStrings.AnimVfx_FrontTip,Dessine les particules devant l'image de l'objet (désactivé : derrière),Draws the particles in front of the object's picture (off: behind)
+UiStrings.AnimVfx_Seed,Graine,Seed
+UiStrings.AnimVfx_SeedTip,Change le motif aléatoire des particules,Changes the random pattern of the particles
+UiStrings.AnimVfx_Edit,Modifier dans la page VFX,Edit on VFX page
+UiStrings.AnimVfx_EditTip,"Ouvre l'asset VFX d'origine. Après l'avoir enregistré là-bas, cliquez sur Mettre à jour depuis l'asset.","Opens the VFX asset this came from. After saving it there, press Update from asset."
+UiStrings.AnimVfx_Update,Mettre à jour depuis l'asset,Update from asset
+UiStrings.AnimVfx_UpdateTip,Recopie dans cette animation la version actuelle de l'asset VFX,Copies the current version of the VFX asset into this animation again
+UiStrings.AnimVfx_NoAsset,L'asset VFX d'origine n'existe plus (la copie dans cette animation fonctionne toujours).,The source VFX asset is gone (the copy in this animation still works).
+UiStrings.AnimVfx_ToObject,En faire un objet enfant,Make child object
+UiStrings.AnimVfx_ToObjectTip,"Transforme cet effet en objet VFX sous l'objet (avec ses propres clés ; la plage d'images devient des clés Visible)","Turns this effect into a VFX object under the object (it gets its own keys; the frame range becomes Visible keys)"
+UiStrings.AnimVfx_ToEffect,En faire un effet du parent,Make effect of parent
+UiStrings.AnimVfx_ToEffectTip,Transforme cet objet VFX en effet de son objet parent (les clés Visible deviennent la plage d'images),Turns this VFX object into an effect of its parent object (the Visible keys become the frame range)
+UiStrings.Anim_AddVfxObject,Ajouter un objet VFX,Add VFX object
+UiStrings.AiPicker_Tip,Choisissez l'IA et le modèle. Changer en cours de discussion conserve la même conversation.,Choose the AI and model. Switching mid-chat keeps the same conversation.
+UiStrings.AiPicker_Search,Rechercher dans toutes les IA et modèles…,Search all AIs and models…
+UiStrings.AiPicker_NoMatch,Aucun modèle correspondant.,No matching models.
+UiStrings.AiPicker_Login,Se connecter,Sign in
+UiStrings.AiPicker_Install,Installer,Install
+UiStrings.AiPicker_Connect,Connecter,Connect
+UiStrings.AiPicker_NeedLogin,Connectez-vous à {name} pour choisir ses modèles.,Sign in to {name} to choose its models.
+UiStrings.AiPicker_NeedCli,{product} n'est pas installé.,{product} isn't installed.
+UiStrings.AiPicker_NeedKey,Ajoutez une clé API {name} ou connectez-vous à son serveur pour l'utiliser.,Add a {name} API key or connect to its server to use it.
+UiStrings.AiPicker_Effort,Effort,Effort
+UiStrings.AiPicker_EffortTip,"Un effort plus élevé réfléchit plus longtemps et peut mieux répondre, mais il est plus lent et consomme davantage de votre quota. Par défaut = le réglage propre de la CLI.","Higher effort thinks longer and may answer better, but is slower and uses more of your quota. Default = the CLI's own setting."
+UiStrings.AiEffort_Default,Par défaut,Default
+UiStrings.AiEffort_Low,Faible,Low
+UiStrings.AiEffort_Medium,Moyen,Medium
+UiStrings.AiEffort_High,Élevé,High
+UiStrings.AiEffort_XHigh,Très élevé,Extra high
+UiStrings.AiEffort_Max,Max,Max
+UiStrings.Chat_EffortChanged,Effort : {level} — s'applique à partir du prochain message.,Effort: {level} — applies from the next message.
+UiStrings.Chat_ProviderSwitched,"Passage à {name} · {model}. À partir du prochain message, cette IA reprend la conversation jusqu'ici.","Switched to {name} · {model}. From the next message, this AI continues the conversation so far."
+UiStrings.Chat_History_Handoff,Discussion passée ouverte. {name} n'a pas encore de session pour cette discussion : le prochain message inclut donc un résumé de la conversation jusqu'ici.,"Opened a past chat. {name} has no session for this chat yet, so the next message includes a recap of the conversation so far."
+UiStrings.Chat_BackToChat,Retour à la discussion,Back to chat
+UiStrings.Usage_Context,Contexte : {percent} % utilisé ({used} / {total} jetons),Context {percent}% used ({used} / {total} tokens)
+UiStrings.Usage_ContextUnknown,L'utilisation du contexte s'affiche après la première réponse de cette discussion.,Context usage appears after the first reply in this chat.
+UiStrings.Usage_Limit,Limite {name} : {percent} % utilisée,{name} limit {percent}% used
+UiStrings.Usage_LimitReset," — réinitialisée à {time}"," — resets {time}"
+UiStrings.Usage_Hours,{hours} h,{hours}-hour
+UiStrings.Usage_Weekly,Hebdomadaire,Weekly
+UiStrings.Anim_VfxNote_HiddenWithOwner,"« {name} » : si son objet ou un parent est désactivé pendant que l'effet est encore visible, le moteur retire le VFX aussitôt, particules comprises (Chickxel arrête seulement l'émission et laisse les particules disparaître).","'{name}': if its object or a parent turns off while the effect is still showing, the engine removes the VFX at once, particles included (Chickxel only stops emission and lets the particles fade)."
+UiStrings.Anim_VfxNote_UnityPlayMode,"Les VFX sont ajoutés comme préfabs imbriqués sous leurs objets ; le clip d'animation les active et arrête leur émission. Les particules ne bougent qu'en mode Play (en déplaçant le temps dans la fenêtre Animation, elles restent figées).",VFX go in as nested prefabs under their objects; the animation clip turns them on and stops their emission. Particles move only in Play mode (scrubbing the Animation window shows them still).
+UiStrings.Anim_VfxNote_GodotMethodTracks,"Les VFX sont ajoutés comme instances de scène sous leurs objets ; des pistes de méthode de l'AnimationPlayer les démarrent et les arrêtent. Ces pistes ne s'exécutent que pendant la lecture, pas en déplaçant le temps dans l'éditeur.","VFX go in as scene instances under their objects; method tracks of the AnimationPlayer start and stop them. Method tracks run only while the animation plays, not when scrubbing in the editor."
+UiStrings.Anim_VfxNote_DistanceAsTime,"« {name} » / « {emitter} » : Godot n'a pas d'émission par distance ; l'émission se fait donc dans le temps, au taux donné par le mouvement moyen dans cette animation.","'{name}' / '{emitter}': Godot has no emission by distance, so it emits over time at the rate its average movement in this animation gives."
+UiStrings.Vfx_ExportPixelTitle,Version pixel,Pixel version
+UiStrings.Vfx_ExportPixel,Exporter aussi la version pixel (sprites image par image),Also export the pixel version (frame-by-frame sprites)
+UiStrings.Vfx_ExportPixelInfo,"Les particules du moteur bougent de façon fluide. La version pixel est l'effet cuit en images pixel comme l'aperçu : une feuille de sprites découpée, une animation et un objet prêt à placer (prefab Unity · scène Godot), avec _pixelart à la fin du nom. Utilisez-la dans les jeux pixel perfect. Elle est cuite à la cadence ci-dessous.","Particles in the engine move smoothly. The pixel version is the effect baked into pixel frames just like the preview: a sliced sprite sheet, an animation and a ready-to-place object (Unity prefab · Godot scene), named with _pixelart at the end. Use it in pixel-perfect games. It is baked at the frame rate below."
+UiStrings.Vfx_PropNone,Mains vides,Empty hands
+UiStrings.Vfx_PropShortSword,Épée courte,Short sword
+UiStrings.Vfx_PropSword,Épée longue,Long sword
+UiStrings.Vfx_PropKatana,Katana,Katana
+UiStrings.Vfx_PropAxe,Hache,Axe
+UiStrings.Vfx_PropSpear,Lance,Spear
+UiStrings.Vfx_PropStaff,Bâton magique,Magic staff
+UiStrings.Vfx_PropTip,"Ce que le poussin tient en frappant : la position de l'effet est la poignée et l'objet tourne avec la rotation de l'effet. La pointe de l'épée longue par défaut est à 13 px de la poignée, comme le décalage du ruban du préréglage Traînée d'épée. Utilisé seulement pour l'aperçu ; enregistré avec l'effet.","What the chick holds while swinging: the effect position is its grip and it turns with the effect rotation. The default long sword's tip is 13 px from the grip, matching the Sword Trail preset's ribbon offset. Only used for previews; saved with the effect."
+UiStrings.Vfx_MotionSpeedTip,"Vitesse du mouvement (0,25–3×) : change la vitesse de la marche, de la frappe, de la ruée et du cercle. Les pas du poussin suivent la distance parcourue, ses pattes restent donc en rythme. Utilisé seulement pour l'aperçu ; enregistré avec l'effet.","Motion speed (0.25–3×): changes how fast the walk, swing, dash and circle go. The chick's steps follow the distance walked, so its feet stay in step. Only used for previews; saved with the effect."
+UiStrings.Anim_RecordOnTip,Enregistrement : les changements sur la scène ou dans l'inspecteur deviennent des clés à l'image actuelle. Cliquez pour arrêter et définir plutôt la pose de départ.,Recording: changes on the stage or in the inspector become keys at the current frame. Click to stop recording and set up the starting pose instead.
+UiStrings.Anim_RecordOffTip,Sans enregistrement : les changements définissent la pose de départ sans créer de clés (une valeur qui a déjà des clés décale toute son animation d'autant). Cliquez pour enregistrer.,Not recording: changes set the starting pose without making keys (a value that already has keys moves its whole animation by the same amount). Click to record.
+UiStrings.VfxLook_ChickxelTip,Aspect Chickxel : affiche l'effet tel que vous l'avez créé.,Chickxel look: shows the effect as you made it.
+UiStrings.VfxLook_UnityTip,"Aspect Unity : affiche l'effet tel que l'export Unity apparaît dans Unity (URP, espace colorimétrique linéaire).","Unity look: shows the effect as the Unity export looks in Unity (URP, linear color space)."
+UiStrings.VfxLook_GodotTip,Aspect Godot : affiche l'effet tel que l'export Godot apparaît dans Godot 4.,Godot look: shows the effect as the Godot export looks in Godot 4.
+UiStrings.VfxLook_Info,"Chaque moteur dessine le même effet un peu différemment. Les aspects Unity et Godot imitent le rendu de l'effet exporté dans ce moteur : la répartition de la largeur des rubans, les fonctions qui disparaissent (images rémanentes, émission par distance dans Godot), l'image où apparaît une salve, la répartition des formes en boîte et le mélange de couleurs linéaire d'Unity (le translucide paraît plus clair). Les particules utilisent des nombres aléatoires différents dans chaque moteur : seuls le style, le timing et les formes correspondent, pas chaque particule. Les exports et les feuilles de sprites ne sont pas concernés.","Each engine draws the same effect a little differently. The Unity and Godot looks imitate how the exported effect shows in that engine: how ribbon width spreads, features that drop out (afterimages, distance emission in Godot), the frame a burst appears on, how box shapes spread, and Unity's linear color blending (translucent parts look lighter). Particles use different random numbers in each engine, so only the style, timing and shapes match, not each particle. Exports and sprite sheets are not affected."
+UiStrings.Pixelate_RunStop,Arrêter,Stop
+UiStrings.Pixelate_RunStopTip,"Arrête le nettoyage et l'optimisation en cours, y compris les préréglages restants.","Stops the cleanup and optimizing that are running now, including the remaining presets."
+UiStrings.Anim_VfxModePixels,"Images en pixels (comme dans Chickxel)","Pixel frames (same as Chickxel)"
+UiStrings.Anim_VfxModeParticles,"Particules du moteur","Engine particles"
+UiStrings.Anim_VfxModeInfo,"Images en pixels : cuit chaque VFX exactement comme Chickxel le dessine, un sprite par image de la scène, pour que le moteur affiche les mêmes pixels (aussi en déplaçant le temps dans la fenêtre Animation d'Unity ou dans l'éditeur Godot). Les images sont liées à cette animation, le VFX ne peut donc pas être modifié dans le moteur. Particules du moteur : convertit chaque VFX en systèmes de particules du moteur (Particle System et Trail Renderer dans Unity, GPUParticles2D et Line2D dans Godot). Modifiable dans le moteur et fluide, mais l'aspect diffère de Chickxel et les particules ne bougent que pendant que le jeu tourne.","Pixel frames: bakes each VFX exactly as Chickxel draws it, one sprite per scene frame, so the engine shows the same pixels (also when scrubbing the Unity Animation window or the Godot editor). The frames are fixed to this animation, so the VFX can't be edited in the engine. Engine particles: turns each VFX into the engine's particle systems (Unity Particle System and Trail Renderer, Godot GPUParticles2D and Line2D). You can edit it in the engine and it moves smoothly, but it looks different from Chickxel and particles move only while the game plays."
+UiStrings.ShapePen_AllShapes,Toutes les formes,All shapes
+UiStrings.ShapePen_AllShapesTip,"Utilise toutes les formes du jeu (par défaut). Cliquez sur une vignette pour n'utiliser que cette forme, ou Ctrl+clic (⌘ sur Mac) pour en choisir plusieurs, même non adjacentes ; les tampons parcourent alors les formes choisies dans l'ordre défini.","Uses every shape in the set (default). Click a shape tile to use only that shape, or Ctrl+click (⌘ on Mac) to pick several, even ones that are not next to each other; stamps then go through the picked shapes in the chosen order."
+UiStrings.AnimFx_Slash,"Traînée de coup","Slash trail"
+UiStrings.AnimFx_Group,Effet,Effect
+UiStrings.AnimFx_Color,Couleur,Color
+UiStrings.AnimFx_Edge,"Couleur de bord","Edge color"
+UiStrings.AnimFx_Trail,"Longueur de traînée","Trail length"
+UiStrings.AnimFx_Inner,"Début de la bande","Band start"
+UiStrings.AnimFx_Dither,"Tramer la partie ancienne","Dither the old part"
+UiStrings.AnimFx_Pixel,"Peindre en pixels de l'image","Paint in picture pixels"

@@ -126,8 +126,8 @@ internal static class BrushTipMakerShots
         PixelImage? TipImage() => ShotKit.Get<object?>(tip, "CurrentTip") is { } t ? ShotKit.Get<PixelImage>(t, "Image") : null;
         var panelType = typeof(EffectMakerWindow).Assembly.GetType("Chickxel.App.Ai.ToolAiPanel")!;
         var panel = (Control)panelType.GetMethod("ForTipMaker", Any)!.Invoke(null,
-            [mcp, App.Settings, (Action)(() => { }), (Action)(() => aiToggle.IsChecked = false), Source("CanvasImage"), (Func<PixelImage?>)TipImage])!;
-        App.Settings.TipMakerChatLastOpen = null;
+            [mcp, App.Settings, (Action<AiProvider>)(_ => { }), (Action)(() => aiToggle.IsChecked = false), Source("CanvasImage"), (Func<PixelImage?>)TipImage])!;
+        App.Settings.LastOpenChats?.Remove("TipMakerChats");
         var session = new ScriptSession(mcp.Tools)
         {
             // 도구 줄 끝의 걸린 시간을 그럴듯하게(칸의 대화 진행이 도구 시작 시각을 적어 둠)

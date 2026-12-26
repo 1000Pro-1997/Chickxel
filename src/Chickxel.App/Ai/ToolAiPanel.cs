@@ -6,14 +6,15 @@ using Chickxel.Core.Model;
 namespace Chickxel.App.Ai;
 
 /// <summary>
-/// 도구 화면 오른쪽에 여는 AI 칸(효과 만들기 · 3D 모델): 사용자가 말로 부탁하면 AI가 그 도구의 MCP 도구로 도구 안의 것(효과 원문 · 3D 모델)을 만든다.
+/// 도구 화면 오른쪽에 여는 AI 칸(효과 만들기 · 3D 모델 · 붓 모양 · 브러시 · VFX): 사용자가 말로 부탁하면 AI가 그 도구의 MCP 도구로 도구 안의 것을 만든다.
 /// 무엇이 다른지(제목·안내 글·도구 범위·시스템 프롬프트·첫 메시지 앞 안내·첨부 단추·대화 보관 폴더)는 <see cref="ToolAiPanelSpec"/>이 정한다
-/// (<see cref="ForEffectMaker"/> · <see cref="ForModelMaker"/>).
-/// AI 채팅 창과 같은 AI CLI(Claude Code·Codex, <see cref="AiProvider"/>)·로그인·모델과 편집기 MCP 서버(<see cref="McpServer"/>)를 쓰되,
-/// 세션은 따로이고 AI는 그 칸의 MCP 범위(<see cref="McpScope.EffectMaker"/> · <see cref="McpScope.ModelMaker"/> — 서버가 나머지 도구를 막음)로만 일한다.
+/// (<see cref="ForEffectMaker"/> · <see cref="ForModelMaker"/> 등).
+/// AI 채팅 창과 같은 AI CLI·로그인·모델과 편집기 MCP 서버(<see cref="McpServer"/>)를 쓰되,
+/// 세션은 따로이고 AI는 그 칸의 MCP 범위(<see cref="McpScope.EffectMaker"/> 등 — 서버가 나머지 도구를 막음)로만 일한다.
+/// 머리줄의 AI·모델 고르기(<see cref="AiModelPicker"/>)로 대화 중에 AI를 바꿔도 같은 대화가 이어진다(새 AI는 규칙·API와 보지 못한 대화를 받음).
 /// 입력란은 AI 채팅 창과 같은 그림 칩 입력란(<see cref="ChatImageInput"/>): 그림 파일·붙여넣기·끌어 놓기와 칸마다 정한 첨부(캔버스·미리보기 등)를 붙인다.
-/// 대화는 차례가 끝날 때마다 AI별로 저장되고(<see cref="ChatHistoryStore"/> — AI 채팅과 따로, 칸마다 다른 폴더), 칸을 열면 마지막으로 보던 대화를 이어 가며,
-/// "새 대화" 화면은 안내 아래에 지난 대화 목록(누르면 이어 감)을 보인다. CLI 설치·로그인은 AI 채팅 창에 맡긴다(이 칸은 안내와 "AI 채팅 열기"·"다시 확인"만).
+/// 대화는 차례가 끝날 때마다 저장되고(<see cref="ChatHistoryStore"/> — AI 채팅과 따로, 칸마다 다른 폴더, 모든 AI가 한 목록), 칸을 열면 마지막으로 보던 대화를 이어 가며,
+/// "새 대화" 화면은 안내 아래에 지난 대화 목록(누르면 이어 감)을 보인다. CLI 설치·로그인은 AI 채팅 창에 맡긴다(고르기 칸의 로그인 단추·이 칸의 "AI 채팅 열기").
 /// 세션·차례·대화 저장은 <see cref="AiChatSession"/>이 맡고, 칸은 그 이벤트를 받아 그린다.
 /// </summary>
 internal sealed class ToolAiPanel : Border
@@ -27,12 +28,15 @@ internal sealed class ToolAiPanel : Border
     private readonly AiChatSession _ai;
     private readonly McpServer _mcp;
     private readonly AppSettings _settings;
-    private readonly Action _openChat;
-    private readonly ComboBox _providers;
-    /// <summary>모델 칸(보내기 왼쪽). AI 채팅 창과 같은 설정 값(<see cref="AiProvider.GetModel"/>)을 읽고 쓴다.</summary>
-    private readonly ComboBox _model;
-    /// <summary>모델 칸(<see cref="_model"/>)의 목록·고르기·설정 저장.</summary>
-    private readonly ChatModelSelector _models;
+    private readonly Action<AiProvider> _openChat;
+    /// <summary>AI·모델 고르기(머리줄). AI 채팅 창과 같은 설정 값(<see cref="AiProvider.GetModel"/>)을 읽고 쓴다.</summary>
+    private readonly AiModelPicker _picker;
+    /// <summary>고르기 단추 옆 사용량 원(지금 AI의 문맥·사용 한도).</summary>
+    private readonly UsageRing _usageRing = new();
+    /// <summary>AI마다 지금 쓸 수 있는지와 머리줄 상태 글(확인할 때 채움).</summary>
+    private readonly Dictionary<AiProvider, AiReadiness> _states = new();
+    private readonly Dictionary<AiProvider, string> _statusTexts = new();
+    private readonly HashSet<AiProvider> _checking = new();
     private readonly TextBlock _status;
     private readonly Button _newChat;
     private readonly Border _body = new();
@@ -48,27 +52,24 @@ internal sealed class ToolAiPanel : Border
     private readonly Button _send, _stop;
     private readonly DispatcherTimer _clock = new() { Interval = TimeSpan.FromMilliseconds(500) };
 
-    private AiProvider _provider;
-    /// <summary>이 대화에 규칙·API를 이미 보냈는지(새 대화·AI 바꾸기면 다시 붙임).</summary>
-    private bool _primed;
-    private bool _started, _checking, _shutdown, _renderPending;
+    /// <summary><see cref="_restored"/>: 마지막으로 보던 대화를 열었음(처음 쓸 수 있게 될 때 한 번).</summary>
+    private bool _started, _restored, _shutdown, _renderPending;
     /// <summary>스트리밍 중인 답 글 보기(Claude만 조각으로 옴 — 글은 <see cref="AiChatSession.StreamText"/>).</summary>
     private MarkdownView? _stream;
     /// <summary>도는 도구 호출 → 도구 줄.</summary>
     private readonly Dictionary<AiChatSession.ToolCall, TextBlock> _toolLines = new();
 
     /// <param name="spec">이 칸이 다른 칸과 다른 것(제목·안내 글·MCP 범위·프롬프트·첨부 단추·대화 보관 폴더).</param>
-    /// <param name="openChat">AI 채팅 창을 연다(CLI 설치·로그인 안내).</param>
+    /// <param name="openChat">AI 채팅 창을 그 AI의 확인·로그인 화면으로 연다(CLI 설치·로그인 안내).</param>
     /// <param name="close">칸을 닫는다(머리줄의 닫기 단추).</param>
-    public ToolAiPanel(ToolAiPanelSpec spec, McpServer mcp, AppSettings settings, Action openChat, Action close)
+    public ToolAiPanel(ToolAiPanelSpec spec, McpServer mcp, AppSettings settings, Action<AiProvider> openChat, Action close)
     {
         _spec = spec;
-        _ai = new AiChatSession(() => _provider, settings, new ChatSaveQueue(new ChatHistoryStore(Path.Combine(Platform.AppFolder, spec.ChatFolder))),
-            () => spec.LastOpen(settings), saveLastOpen: true, info => info.Name);
+        _ai = new AiChatSession(AiProvider.FromId(settings.ChatProvider), settings, new ChatSaveQueue(new ChatHistoryStore(Path.Combine(Platform.AppFolder, spec.ChatFolder))),
+            spec.ChatFolder, saveLastOpen: true, info => info.Name);
         _mcp = mcp;
         _settings = settings;
         _openChat = openChat;
-        _provider = AiProvider.FromId(settings.ChatProvider);
 
         Background = AppTheme.PanelBrush;
         BorderBrush = AppTheme.BorderBrush;
@@ -77,19 +78,25 @@ internal sealed class ToolAiPanel : Border
         // 자리 글이 없는 칸(3D 모델)은 모두 그 도구의 쪽으로
         Help(this, "AI panel");
 
-        // ── 머리줄: 제목 · AI 목록 · 새 대화 · 닫기, 아래 상태 글 (AI가 셋이라 나란한 단추는 제목을 가림 — 채팅 창처럼 목록으로)
-        _providers = Ui.Combo(110, [.. AiProvider.All.Select(p => p.DisplayName)]);
-        _providers.VerticalAlignment = VerticalAlignment.Center;
-        _providers.Margin = new Thickness(3, 0);
-        _providers.SelectedIndex = AiProvider.All.ToList().IndexOf(_provider);
-        _providers.SelectionChanged += (_, _) => OnProviderChanged();
+        // ── 머리줄: 제목 · AI·모델 고르기 · 새 대화 · 닫기, 아래 상태 글
+        _picker = new AiModelPicker(settings, AiProvider.All, _ai.Provider, p => _states.GetValueOrDefault(p), p => _ = CheckAsync(p), openChat)
+        {
+            MaxWidth = 200,
+            VerticalAlignment = VerticalAlignment.Center,
+        };
+        _picker.Picked += OnPicked;
+        _picker.EffortChanged += p => AddLine(UiStrings.FormatChat_EffortChanged(level: AiModelPicker.EffortName(p.GetEffort(settings))), error: false);
+        _ai.UsageChanged += p =>
+        {
+            if (ReferenceEquals(p, _ai.Provider)) _usageRing.Show(_ai.UsageOf(p));
+        };
         _newChat = Ui.Button(UiStrings.S_ChatWindow_ChatWindow_ACBC4AE706, (_, _) => NewConversation()).Tip(spec.NewChatTip);
         var closeButton = Ui.IconButton(VectorIcon.X, UiStrings.EffectMakerAi_CloseTip, (_, _) => close(), size: 12);
         var title = Ui.IconLabel(VectorIcon.Bot, spec.Title);
         title.Children.OfType<TextBlock>().First().FontWeight = FontWeight.Bold;
         title.VerticalAlignment = VerticalAlignment.Center;
         var headerRow = new DockPanel { LastChildFill = true };
-        var headerButtons = Ui.Row(_providers, _newChat, closeButton);
+        var headerButtons = Ui.Row(_picker, _usageRing, _newChat, closeButton);
         DockPanel.SetDock(headerButtons, Dock.Right);
         headerRow.Children.Add(headerButtons);
         headerRow.Children.Add(title);
@@ -128,25 +135,14 @@ internal sealed class ToolAiPanel : Border
         _send = Ui.Button(VectorIcon.ArrowUp, UiStrings.S_ChatWindow_ChatTab_CF5843D1B0, (_, _) => Send()).Tip("Enter");
         _stop = Ui.Button(VectorIcon.Square, UiStrings.S_ChatWindow_ChatTab_1CB431966C, (_, _) => StopTurn());
         _stop.IsVisible = false;
-        _model = new ComboBox
-        {
-            MaxWidth = 180,
-            VerticalAlignment = VerticalAlignment.Center,
-            // 좁으면 고른 모델 이름은 말줄임(보내기 단추가 밀려 잘리지 않게).
-            SelectionBoxItemTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<string>(
-                (label, _) => new TextBlock { Text = label, TextTrimming = TextTrimming.CharacterEllipsis }, supportsRecycling: false),
-        };
-        _models = new ChatModelSelector(_model, settings, () => _provider, OnModelChanged);
-        var sendButtons = Help(Ui.Row(_send, _stop), "The model list left of Send");
-        // 모델 칸은 남는 폭만 쓴다(좁으면 이름 말줄임 — 차례 중에 보내기·멈춤이 함께 보여도 단추가 밀리지 않게).
-        _model.HorizontalAlignment = HorizontalAlignment.Right;
-        Help(_model, "The model list left of Send");
+        var sendButtons = Ui.Row(_send, _stop);
+        Help(_picker, "The model list left of Send");
         var buttons = new DockPanel { Margin = new Thickness(0, 4, 0, 0) };
         DockPanel.SetDock(sendButtons, Dock.Right);
         DockPanel.SetDock(attachButtons, Dock.Left);
         buttons.Children.Add(sendButtons);
         buttons.Children.Add(attachButtons);
-        buttons.Children.Add(_model);
+        buttons.Children.Add(new Control());
         var inputArea = new Border
         {
             Background = AppTheme.BackBrush,
@@ -172,7 +168,7 @@ internal sealed class ToolAiPanel : Border
     /// </summary>
     /// <param name="canvasImage">열린 문서의 지금 프레임 합성(없으면 null) — "캔버스 첨부".</param>
     /// <param name="previewFrame">효과 만들기 미리보기에 보이는 칸(없으면 null) — "미리보기 첨부".</param>
-    public static ToolAiPanel ForEffectMaker(McpServer mcp, AppSettings settings, Action openChat, Action close, Func<PixelImage?> canvasImage, Func<PixelImage?> previewFrame)
+    public static ToolAiPanel ForEffectMaker(McpServer mcp, AppSettings settings, Action<AiProvider> openChat, Action close, Func<PixelImage?> canvasImage, Func<PixelImage?> previewFrame)
         => new(new ToolAiPanelSpec
         {
             ChatFolder = "EffectMakerChats",
@@ -185,7 +181,6 @@ internal sealed class ToolAiPanel : Border
             Scope = McpScope.EffectMaker,
             SystemPrompt = () => AiCli.EffectMakerSystemPrompt,
             GuidePrefix = AiCli.EffectMakerGuidePrefix,
-            LastOpen = s => s.EffectMakerChatLastOpen ??= new Dictionary<string, string>(),
             Attachments =
             [
                 new ToolAiAttachment(VectorIcon.Image, UiStrings.EffectMakerAi_AttachCanvasTip, canvasImage, UiStrings.S_ChatWindow_AttachCanvas_F7C294FC0C),
@@ -200,7 +195,7 @@ internal sealed class ToolAiPanel : Border
     /// </summary>
     /// <param name="canvasImage">열린 문서의 지금 프레임 합성(없으면 null) — "캔버스 첨부"(이 그림을 3D로 만들어 달라고 할 때).</param>
     /// <param name="pixelResult">3D 모델 탭의 픽셀 결과 칸에 보이는 그림(없으면 null) — "결과 첨부".</param>
-    public static ToolAiPanel ForModelMaker(McpServer mcp, AppSettings settings, Action openChat, Action close, Func<PixelImage?> canvasImage, Func<PixelImage?> pixelResult)
+    public static ToolAiPanel ForModelMaker(McpServer mcp, AppSettings settings, Action<AiProvider> openChat, Action close, Func<PixelImage?> canvasImage, Func<PixelImage?> pixelResult)
         => new(new ToolAiPanelSpec
         {
             ChatFolder = "ModelMakerChats",
@@ -213,7 +208,6 @@ internal sealed class ToolAiPanel : Border
             Scope = McpScope.ModelMaker,
             SystemPrompt = () => AiCli.ModelMakerSystemPrompt,
             GuidePrefix = null,
-            LastOpen = s => s.ModelMakerChatLastOpen ??= new Dictionary<string, string>(),
             Attachments =
             [
                 new ToolAiAttachment(VectorIcon.Image, UiStrings.EffectMakerAi_AttachCanvasTip, canvasImage, UiStrings.S_ChatWindow_AttachCanvas_F7C294FC0C),
@@ -227,7 +221,7 @@ internal sealed class ToolAiPanel : Border
     /// </summary>
     /// <param name="canvasImage">열린 문서의 지금 프레임 합성(없으면 null) — "캔버스 첨부".</param>
     /// <param name="tipImage">그리는 모양(다 투명하면 null) — "모양 첨부".</param>
-    public static ToolAiPanel ForTipMaker(McpServer mcp, AppSettings settings, Action openChat, Action close, Func<PixelImage?> canvasImage, Func<PixelImage?> tipImage)
+    public static ToolAiPanel ForTipMaker(McpServer mcp, AppSettings settings, Action<AiProvider> openChat, Action close, Func<PixelImage?> canvasImage, Func<PixelImage?> tipImage)
         => new(new ToolAiPanelSpec
         {
             ChatFolder = "TipMakerChats",
@@ -240,7 +234,6 @@ internal sealed class ToolAiPanel : Border
             Scope = McpScope.TipMaker,
             SystemPrompt = () => AiCli.TipMakerSystemPrompt,
             GuidePrefix = null,
-            LastOpen = s => s.TipMakerChatLastOpen ??= new Dictionary<string, string>(),
             Attachments =
             [
                 new ToolAiAttachment(VectorIcon.Image, UiStrings.EffectMakerAi_AttachCanvasTip, canvasImage, UiStrings.S_ChatWindow_AttachCanvas_F7C294FC0C),
@@ -254,7 +247,7 @@ internal sealed class ToolAiPanel : Border
     /// </summary>
     /// <param name="canvasImage">열린 문서의 지금 프레임 합성(없으면 null) — "캔버스 첨부".</param>
     /// <param name="brushImage">고른 브러시로 그은 견본 획 — "브러시 첨부".</param>
-    public static ToolAiPanel ForBrushMaker(McpServer mcp, AppSettings settings, Action openChat, Action close, Func<PixelImage?> canvasImage, Func<PixelImage?> brushImage)
+    public static ToolAiPanel ForBrushMaker(McpServer mcp, AppSettings settings, Action<AiProvider> openChat, Action close, Func<PixelImage?> canvasImage, Func<PixelImage?> brushImage)
         => new(new ToolAiPanelSpec
         {
             ChatFolder = "BrushMakerChats",
@@ -267,7 +260,6 @@ internal sealed class ToolAiPanel : Border
             Scope = McpScope.BrushMaker,
             SystemPrompt = () => AiCli.BrushMakerSystemPrompt,
             GuidePrefix = null,
-            LastOpen = s => s.BrushMakerChatLastOpen ??= new Dictionary<string, string>(),
             Attachments =
             [
                 new ToolAiAttachment(VectorIcon.Image, UiStrings.EffectMakerAi_AttachCanvasTip, canvasImage, UiStrings.S_ChatWindow_AttachCanvas_F7C294FC0C),
@@ -275,18 +267,44 @@ internal sealed class ToolAiPanel : Border
             ],
         }, mcp, settings, openChat, close);
 
+    /// <summary>
+    /// VFX 탭의 AI 칸: 사용자가 말한 파티클 효과를 AI가 VFX 도구로 탭의 효과에 만들고(<c>set_vfx</c> 등) 미리보기 띠를 보며 고친다
+    /// (시스템 프롬프트 <see cref="AiCli.VfxSystemPrompt"/>). 범위 <see cref="McpScope.Vfx"/>: 열린 그림은 보기만 하고 탭의 효과만 바꾼다.
+    /// </summary>
+    /// <param name="canvasImage">열린 문서의 지금 프레임 합성(없으면 null) — "캔버스 첨부".</param>
+    /// <param name="previewImage">효과 미리보기 한 장(없으면 null) — "미리보기 첨부".</param>
+    public static ToolAiPanel ForVfx(McpServer mcp, AppSettings settings, Action<AiProvider> openChat, Action close, Func<PixelImage?> canvasImage, Func<PixelImage?> previewImage)
+        => new(new ToolAiPanelSpec
+        {
+            ChatFolder = "VfxChats",
+            HelpPage = "vfx",
+            HelpAnchors = false,
+            Title = UiStrings.VfxAi_Title,
+            Intro = UiStrings.VfxAi_Intro,
+            Watermark = UiStrings.VfxAi_Watermark,
+            NewChatTip = UiStrings.EffectMakerAi_NewChatTip,
+            Scope = McpScope.Vfx,
+            SystemPrompt = () => AiCli.VfxSystemPrompt,
+            GuidePrefix = null,
+            Attachments =
+            [
+                new ToolAiAttachment(VectorIcon.Image, UiStrings.EffectMakerAi_AttachCanvasTip, canvasImage, UiStrings.S_ChatWindow_AttachCanvas_F7C294FC0C),
+                new ToolAiAttachment(VectorIcon.Film, UiStrings.VfxAi_AttachPreviewTip, previewImage, UiStrings.VfxAi_NoPreview),
+            ],
+        }, mcp, settings, openChat, close);
+
     /// <summary>대상 도움말(F1) 자리: 칸에 자리 글이 있으면(<see cref="ToolAiPanelSpec.HelpAnchors"/>) 그 글로, 없으면 칸의 쪽으로.</summary>
     private T Help<T>(T control, string anchor) where T : Control
         => control.HelpAt(_spec.HelpPage, anchor: _spec.HelpAnchors ? anchor : null);
 
-    /// <summary>칸이 보이게 됨: 처음이면 CLI·로그인 확인을 시작하고, 채팅 중이면 입력란에 포커스.</summary>
+    /// <summary>칸이 보이게 됨: 처음이면 지금 AI의 CLI·로그인 확인을 시작하고, 채팅 중이면 입력란에 포커스.</summary>
     public void Activate()
     {
         if (_shutdown) return;
         if (!_started)
         {
             _started = true;
-            _ = CheckAsync();
+            _ = CheckAsync(_ai.Provider);
         }
         else if (ReferenceEquals(_body.Child, _chatPanel)) FocusInput();
     }
@@ -301,69 +319,97 @@ internal sealed class ToolAiPanel : Border
         _ai.Close();
     }
 
-    /// <summary>시험용(화면 점검 하네스): CLI 확인·로그인 없이 주어진 세션으로 채팅 화면을 연다.</summary>
+    /// <summary>시험용(화면 점검 하네스): CLI 확인·로그인 없이 주어진 세션으로 지금 AI의 채팅 화면을 연다.</summary>
     internal void ShowChatWithoutCli(IChatSession session)
     {
-        _started = true;
-        AttachSession(session);
-        _status.Text = _provider.Name;
-        _body.Child = _chatPanel;
-        UpdateInputState();
+        _started = _restored = true;
+        var provider = _ai.Provider;
+        _ai.Attach(provider, session, provider.Locate(_settings));
+        _states[provider] = AiReadiness.Ready;
+        _statusTexts[provider] = provider.Name;
+        ShowCurrent();
     }
 
     // ───────────── 확인(설치 → 로그인 → 채팅) ─────────────
 
-    private async Task CheckAsync()
+    /// <summary>그 AI의 CLI·로그인을 확인하고(쓸 수 있으면 세션을 띄움) 고르기 칸을 고친다. 지금 AI면 칸 몸통도 맞춘다.</summary>
+    private async Task CheckAsync(AiProvider provider)
     {
-        if (_checking || _shutdown) return;
-        _checking = true;
+        if (_shutdown || !_checking.Add(provider)) return;
         try
         {
-            _status.Text = UiStrings.S_ChatWindow_CheckAsync_F75B2590E0;
-            _body.Child = CenterText(string.Format(CultureInfo.CurrentCulture, UiStrings.S_ChatWindow_CheckAsync_CA460A15B1, _provider.ProductName));
-            var provider = _provider;
+            SetState(provider, AiReadiness.Checking, UiStrings.S_ChatWindow_CheckAsync_F75B2590E0);
             var path = provider.Locate(_settings);
             if (path is null)
             {
-                DropSession();
-                ShowSetup(UiStrings.FormatEffectMakerAi_NoCli(product: provider.ProductName));
+                _ai.DropSession(provider);
+                SetState(provider, AiReadiness.NoCli, provider.ProductName);
                 return;
             }
             var status = await provider.GetAuthStatusAsync(path);
-            if (_shutdown || !ReferenceEquals(provider, _provider)) return;
+            if (_shutdown) return;
             if (!status.LoggedIn)
             {
-                ShowSetup(UiStrings.FormatEffectMakerAi_NeedLogin(product: provider.ProductName));
+                SetState(provider, AiReadiness.NeedsLogin, provider.ProductName);
                 return;
             }
-            if (_ai.CliPath != path) DropSession();
-            _ai.CliPath = path;
-            _models.Fill();
+            if (_ai.CliPathOf(provider) != path) _ai.DropSession(provider);
+            if (_ai.SessionOf(provider) is null) _ai.Attach(provider, provider.CreateSession(path, _mcp, _spec.SystemPrompt, _spec.Scope), path);
             var who = status.Describe();
-            _status.Text = who.Length > 0 ? $"{provider.Name} · {who}" : provider.Name;
-            if (_ai.Session is null)
-            {
-                AttachSession(provider.CreateSession(path, _mcp, _spec.SystemPrompt, _spec.Scope));
-                // 열어 둔 대화가 있으면 그 CLI 세션을 이어 가고, 없으면 이 AI에서 마지막으로 보던 대화를 연다
-                if (_ai.Chat is not null) ResumeChat();
-                else if (_ai.LoadLastOpen() is { } saved) OpenChat(saved);
-            }
-            _body.Child = _chatPanel;
-            UpdateInputState();
-            FocusInput();
+            SetState(provider, AiReadiness.Ready, who.Length > 0 ? $"{provider.Name} · {who}" : provider.Name);
         }
         finally
         {
-            _checking = false;
+            _checking.Remove(provider);
         }
+    }
+
+    private void SetState(AiProvider provider, AiReadiness state, string status)
+    {
+        _states[provider] = state;
+        _statusTexts[provider] = status;
+        _picker.Refresh();
+        if (ReferenceEquals(provider, _ai.Provider)) ShowCurrent();
+    }
+
+    /// <summary>
+    /// 칸 몸통을 지금 AI에 맞춘다: 쓸 수 있으면 대화(처음이면 마지막으로 보던 대화를 엶), 확인 중이면 그 글, 아니면 안내와 "AI 채팅 열기"·"다시 확인".
+    /// </summary>
+    private void ShowCurrent()
+    {
+        var provider = _ai.Provider;
+        _status.Text = _statusTexts.GetValueOrDefault(provider) ?? "";
+        switch (_states.GetValueOrDefault(provider))
+        {
+            case AiReadiness.Ready:
+                if (!_restored)
+                {
+                    _restored = true;
+                    if (_ai.Chat is null && _ai.LoadLastOpen() is { } saved) OpenChat(saved);
+                }
+                _body.Child = _chatPanel;
+                UpdateInputState();
+                FocusInput();
+                break;
+            case AiReadiness.NoCli:
+                ShowSetup(UiStrings.FormatEffectMakerAi_NoCli(product: provider.ProductName));
+                break;
+            case AiReadiness.NeedsLogin:
+                ShowSetup(UiStrings.FormatEffectMakerAi_NeedLogin(product: provider.ProductName));
+                break;
+            default:
+                _body.Child = CenterText(string.Format(CultureInfo.CurrentCulture, UiStrings.S_ChatWindow_CheckAsync_CA460A15B1, provider.ProductName));
+                break;
+        }
+        UpdateInputState();
     }
 
     /// <summary>CLI가 없거나 로그인이 필요함: 안내와 "AI 채팅 열기"(설치·로그인은 채팅 창에서)·"다시 확인".</summary>
     private void ShowSetup(string message)
     {
-        _status.Text = _provider.ProductName;
-        var open = Ui.Button(VectorIcon.Bot, UiStrings.EffectMakerAi_OpenChat, (_, _) => _openChat());
-        var recheck = Ui.Button(VectorIcon.Refresh, UiStrings.EffectMakerAi_Recheck, async (_, _) => await CheckAsync());
+        var provider = _ai.Provider;
+        var open = Ui.Button(VectorIcon.Bot, UiStrings.EffectMakerAi_OpenChat, (_, _) => _openChat(provider));
+        var recheck = Ui.Button(VectorIcon.Refresh, UiStrings.EffectMakerAi_Recheck, async (_, _) => await CheckAsync(provider));
         _body.Child = new StackPanel
         {
             Margin = new Thickness(12),
@@ -386,43 +432,25 @@ internal sealed class ToolAiPanel : Border
         Margin = new Thickness(12),
     };
 
-    /// <summary>Claude ↔ Codex: 도는 차례를 멈추고 세션을 버린 뒤 새 AI로 다시 확인한다(새 대화). 고른 AI는 설정에 바로 남긴다(다음에 열 때 그 AI).</summary>
-    private void OnProviderChanged()
+    /// <summary>
+    /// 고르기 칸에서 AI·모델을 고름(설정에는 이미 남음): AI를 바꿨으면 다음 메시지부터 그 AI가 같은 대화를 이어 받고(도는 차례는 그대로), 몸통을 그 AI에 맞춘다.
+    /// </summary>
+    private void OnPicked(AiProvider provider, bool providerChanged)
     {
-        if (_providers.SelectedIndex < 0 || _shutdown) return;
-        var provider = AiProvider.All[_providers.SelectedIndex];
-        if (ReferenceEquals(provider, _provider)) return;
-        StopTurn();
-        DropSession();
-        _provider = provider;
+        if (_shutdown) return;
+        var model = AiModelPicker.ModelLabel(_settings, provider, provider.GetModel(_settings));
+        if (!providerChanged)
+        {
+            AddLine(string.Format(CultureInfo.CurrentCulture, UiStrings.S_ChatWindow_OnModelChanged_C640BCC05A, model), error: false);
+            return;
+        }
+        _ai.Provider = provider;
+        _usageRing.Show(_ai.UsageOf(provider));
         _settings.ChatProvider = provider.Id;
         _settings.Save();
-        _models.Fill();
-        _ai.NewChat();
-        ClearTranscript();
-        _started = true;
-        _ = CheckAsync();
-    }
-
-    /// <summary>모델을 바꿈(설정에는 이미 남음): 세션이 있으면 같은 대화를 이어 다음 메시지부터 새 모델로 띄운다.</summary>
-    private void OnModelChanged(string? model, string notice)
-    {
-        if (_ai.ChangeModel(model)) AddLine(notice, error: false, record: false);
-    }
-
-    private void DropSession()
-    {
-        _ai.DropSession();
-        _primed = false;
-        UpdateInputState();
-    }
-
-    // ───────────── 세션 ─────────────
-
-    private void AttachSession(IChatSession s)
-    {
-        _ai.Attach(s, _models.Current);
-        _primed = false;
+        if (_ai.Chat is not null) AddLine(UiStrings.FormatChat_ProviderSwitched(name: provider.Name, model: model), error: false);
+        if (_states.GetValueOrDefault(provider) == AiReadiness.Unknown) _ = CheckAsync(provider);
+        else ShowCurrent();
     }
 
     /// <summary>세션·차례 이벤트를 받아 대화에 그린다(이벤트는 지금 세션 것만 옴).</summary>
@@ -479,8 +507,8 @@ internal sealed class ToolAiPanel : Border
         _ai.Problem += text => AddLine(text, error: true);
         _ai.Notice += text => AddLine(text, error: false);
         _ai.McpProblem += text => AddLine(text, error: true);
-        _ai.LoginLost += () => _ = CheckAsync();
-        _ai.ModelRemembered += () => _models.Fill();
+        _ai.LoginLost += provider => _ = CheckAsync(provider);
+        _ai.ModelRemembered += _ => _picker.Refresh();
         _ai.SaveFailed += message => AddLine(message, error: true, record: false);
     }
 
@@ -535,21 +563,21 @@ internal sealed class ToolAiPanel : Border
     {
         if (_ai.Session is not { } session) return false;
         // 설정에서 CLI 경로를 바꿨으면 다시 확인한다(보내지 않음 — AI 채팅처럼 알리고, 확인 뒤 다시 보냄).
-        if (_ai.CliPath is not null && _ai.CliPathChanged)
+        var provider = _ai.Provider;
+        if (_ai.CliPathOf(provider) is not null && _ai.CliPathChanged(provider))
         {
             AddLine(UiStrings.Chat_CliPathChanged, error: false);
-            _ = CheckAsync();
+            _ = CheckAsync(provider);
             return false;
         }
-        session.Model = _models.Current;
+        // 이 대화를 새 CLI 세션으로 시작하면(새 대화·처음 쓰는 AI) 규칙·API를 앞에 붙인다(보지 못한 대화 정리는 AiChatSession이 붙임).
         var modelText = ChatImageTokens.ToModel(text);
-        var message = _primed || _spec.GuidePrefix is not { } prefix ? modelText : prefix() + modelText;
+        var message = _ai.NextTurnIsFresh && _spec.GuidePrefix is { } prefix ? prefix() + modelText : modelText;
         if (_ai.StartTurn(message, attachments) is { } error)
         {
             AddLine(error, error: true);
             return false;
         }
-        _primed = true;
         _messages.Children.Remove(_history);
         _ai.RecordUser(text, attachments);
         AddItem(UserBubble(text, [.. attachments.Select(a => (Bitmap?)a.Thumb)]));
@@ -571,7 +599,6 @@ internal sealed class ToolAiPanel : Border
         _pending.ClearAll();
         StopTurn();
         _ai.NewChat();
-        _primed = false;
         _ai.RememberOpen(null);
         ClearTranscript();
         FocusInput();
@@ -580,8 +607,8 @@ internal sealed class ToolAiPanel : Border
     // ───────────── 저장한 대화 ─────────────
 
     /// <summary>
-    /// 저장한 대화를 연다: 줄을 다시 그리고, 모델을 그 대화 것으로 고르고, 세션이 있으면 그 CLI 세션을 같은 작업 폴더에서 이어 가게 한다
-    /// (세션 ID가 없으면 다음 메시지는 규칙·API를 붙인 새 대화).
+    /// 저장한 대화를 연다: 줄을 다시 그린다. 지금 고른 AI가 이어 받는다 — 그 AI가 이 대화에서 쓰던 세션이 있으면 이어 가고,
+    /// 없으면 다음 메시지에 규칙·API와 지금까지의 대화 정리를 붙여 새 세션으로 보낸다.
     /// </summary>
     private void OpenChat(SavedChat chat)
     {
@@ -593,19 +620,10 @@ internal sealed class ToolAiPanel : Border
         _messages.Children.Clear();
         AddIntro(history: false);
         foreach (var item in chat.Items) RenderSaved(item);
-        _models.Select(chat.Model);
-        ResumeChat();
-        AddLine(chat.SessionId is null ? UiStrings.Chat_History_NoSession : UiStrings.EffectMakerAi_HistoryOpened, error: false, record: false);
+        AddLine(_ai.NextTurnIsFresh && ChatRecap.HasTurns(chat.Items) ? UiStrings.FormatChat_History_Handoff(name: _ai.Provider.Name) : UiStrings.EffectMakerAi_HistoryOpened,
+            error: false, record: false);
         _ai.RememberOpen(chat.Id);
         FocusInput();
-    }
-
-    /// <summary>세션이 지금 대화의 CLI 세션을 이어 가게 한다(세션 ID가 없으면 새 대화 — 다음 메시지에 규칙·API를 붙임).</summary>
-    private void ResumeChat()
-    {
-        if (_ai.Session is null) return;
-        _ai.ResumeChat(_models.Current);
-        _primed = _ai.Chat?.SessionId is not null;
     }
 
     /// <summary>저장한 줄 하나를 그린다(이 칸이 남기는 종류만).</summary>
@@ -643,7 +661,7 @@ internal sealed class ToolAiPanel : Border
         if (chats.Count == 0) return;
         _history.Children.Add(new TextBlock { Text = UiStrings.Chat_History_Title, FontWeight = FontWeight.Bold, Foreground = AppTheme.TextBrush, Margin = new Thickness(2, 0, 0, 2) });
         foreach (var c in chats)
-            _history.Children.Add(ChatHistoryViews.Row(c, ModelLabel(c.Model), () => OpenSaved(c.Id), () => ToggleFavorite(c), () => DeleteSaved(c), helpPage: null));
+            _history.Children.Add(ChatHistoryViews.Row(c, AiModelPicker.ChatLabel(_settings, c), () => OpenSaved(c.Id), () => ToggleFavorite(c), () => DeleteSaved(c), helpPage: null));
     }
 
     private void OpenSaved(string id)
@@ -666,10 +684,6 @@ internal sealed class ToolAiPanel : Border
         _ai.Delete(c.Id);
         RefreshHistory();
     }
-
-    /// <summary>모델 값(null = 기본값)의 목록 이름.</summary>
-    private string ModelLabel(string? model)
-        => _models.Choices.FirstOrDefault(m => m.Value == model)?.Label ?? model ?? _models.Choices.FirstOrDefault()?.Label ?? "";
 
     private void UpdateInputState()
     {
@@ -779,7 +793,7 @@ internal sealed class ToolAiPanel : Border
 }
 
 /// <summary>
-/// AI 칸(<see cref="ToolAiPanel"/>) 하나가 다른 칸과 다른 것: 대화 보관 폴더, 대상 도움말 쪽, 보이는 글, MCP 범위, 시스템 프롬프트, 첫 메시지 앞 안내, 마지막으로 보던 대화 기억, 첨부 단추.
+/// AI 칸(<see cref="ToolAiPanel"/>) 하나가 다른 칸과 다른 것: 대화 보관 폴더, 대상 도움말 쪽, 보이는 글, MCP 범위, 시스템 프롬프트, 첫 메시지 앞 안내, 첨부 단추(대화 보관 폴더 이름은 마지막으로 보던 대화 기억의 칸 이름으로도 씀).
 /// </summary>
 internal sealed record ToolAiPanelSpec
 {
@@ -801,8 +815,6 @@ internal sealed record ToolAiPanelSpec
     public required Func<string> SystemPrompt { get; init; }
     /// <summary>대화의 첫 메시지 앞에 붙이는 안내(화면에는 보이지 않음, null = 붙이지 않음).</summary>
     public Func<string>? GuidePrefix { get; init; }
-    /// <summary>설정의 "AI id → 마지막으로 보던 대화 id" 표(없으면 만들어 돌려줌).</summary>
-    public required Func<AppSettings, Dictionary<string, string>> LastOpen { get; init; }
     /// <summary>입력란 아래 파일 첨부 단추 뒤에 놓는 첨부 단추들(차례대로).</summary>
     public IReadOnlyList<ToolAiAttachment> Attachments { get; init; } = [];
 }

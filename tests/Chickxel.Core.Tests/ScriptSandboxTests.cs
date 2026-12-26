@@ -230,13 +230,14 @@ public class ScriptSandboxTests
     public void Cancellable_render_allows_more_statements_but_still_stops_an_infinite_loop(bool jintOnly)
     {
         using var path = jintOnly ? ScriptEffectProgram.UseJintOnly() : null;
-        // 약 500만 문장: 기본 한도(200만)는 넘고 넉넉한 한도(10배)에는 든다
-        var heavy = Program(WithRender("let n = 0;\nfor (let i = 0; i < 5000000; i++) { n++; }\nimg.data[0] = 99;"));
+        // 약 500만 문장: 기본 한도(200만)는 넘고 넉넉한 한도(10배)에는 든다. 시간 한도는 넉넉히(시험을 한꺼번에 돌려 느려져도 문장 한도가 먼저)
+        var limits = Small with { Timeout = TimeSpan.FromMinutes(2) };
+        var heavy = Program(WithRender("let n = 0;\nfor (let i = 0; i < 5000000; i++) { n++; }\nimg.data[0] = 99;"), limits);
         Assert.Equal(ScriptErrorKind.Statements, RenderFails(heavy).Kind);
         var image = Filled(4, 4, new Color32(10, 20, 30));
         heavy.Render(image, image.Bounds, ScriptFrameContext.Still, null, CancellationToken.None, patient: true);
         Assert.Equal(99, image[0, 0].R);
-        var loop = Program(WithRender("for (;;) {}"));
+        var loop = Program(WithRender("for (;;) {}"), limits);
         var error = Assert.Throws<ScriptEffectException>(()
             => loop.Render(image, image.Bounds, ScriptFrameContext.Still, null, CancellationToken.None, patient: true));
         Assert.Equal(ScriptErrorKind.Statements, error.Kind);

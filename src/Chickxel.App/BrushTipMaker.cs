@@ -51,6 +51,8 @@ internal sealed class BrushTipMakerView : UserControl
 
     /// <summary>AI 칸 단추(따로 뜬 창일 때만 보임 — 본 창 탭 안에서는 위 막대 AI 단추가 엶).</summary>
     internal ToggleButton AiToggle { get; }
+    /// <summary>올리기 단추(메뉴 줄 갤러리 단추가 대신 누름).</summary>
+    internal Button PublishButton { get; }
 
     /// <summary>AI 칸이 열리고 닫힐 때(위 막대 AI 단추 색).</summary>
     internal event Action? AiChanged;
@@ -130,7 +132,7 @@ internal sealed class BrushTipMakerView : UserControl
         _name.TextChanged += (_, _) => { if (_name.Text != _loadedName) Dirty = true; };
         var save = Ui.Button(VectorIcon.Save, UiStrings.TipMaker_Save, (_, _) => Save()).Tip(UiStrings.TipMaker_SaveTip);
         var usePencil = Ui.Button(VectorIcon.Pencil, UiStrings.TipMaker_UsePencil, (_, _) => UseOnPencil()).Tip(UiStrings.TipMaker_UsePencilTip);
-        var publish = Ui.ActionButton(VectorIcon.Globe, UiStrings.TipMaker_Publish, async (_, _) => await PublishAsync()).Tip(UiStrings.TipMaker_PublishTip);
+        var publish = PublishButton = Ui.ActionButton(VectorIcon.Globe, UiStrings.TipMaker_Publish, async (_, _) => await PublishAsync()).Tip(UiStrings.TipMaker_PublishTip);
         _nudge = new PublishNudge(publish, UiStrings.TipMaker_PublishTip);
         var saveBox = Ui.Group(UiStrings.TipMaker_SaveTitle, Ui.Stack(Ui.Row(Ui.Label(UiStrings.TipMaker_Name), _name),
             new WrapPanel { Orientation = Orientation.Horizontal, Children = { save, usePencil, publish } }, _status));
@@ -143,6 +145,7 @@ internal sealed class BrushTipMakerView : UserControl
             ShowAiPanel(AiToggle.On());
             AiChanged?.Invoke();
         };
+        AiPanelMemory.Track(AiToggle, AiPanelMemory.TipMaker);
         right.Children.Insert(0, AiToggle);
 
         var columns = new DockPanel();
@@ -404,7 +407,7 @@ internal sealed class BrushTipMakerView : UserControl
         {
             if (_main() is not { } main)
             {
-                AiToggle.IsChecked = false;
+                AiPanelMemory.CloseQuietly(AiToggle);
                 return;
             }
             _aiHost.Child = new Border { Background = AppTheme.PanelBrush, BorderBrush = AppTheme.BorderBrush, BorderThickness = new Thickness(1), Child = BusySpinner.Busy(UiStrings.EffectMakerAi_Preparing) };
@@ -424,7 +427,7 @@ internal sealed class BrushTipMakerView : UserControl
         if (mcp is null)
         {
             _aiHost.Child = null;
-            AiToggle.IsChecked = false;
+            AiPanelMemory.CloseQuietly(AiToggle);
             return;
         }
         _aiPanel = Ai.ToolAiPanel.ForTipMaker(mcp, ((Ai.IAiHost)main).Settings, main.ShowAiChat, () => AiToggle.IsChecked = false, CanvasImage, () => CurrentTip?.Image);

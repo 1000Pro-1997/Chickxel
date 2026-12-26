@@ -32,11 +32,13 @@ public sealed partial class ChatWindow
     /// <summary>"생성 요청 다듬기"를 끈 Codex 그림 생성이라 AI 그리기 요령이 쓰이지 않는다는 안내.</summary>
     private TextBlock? _guidesUnused;
 
-    /// <summary>그림 생성 진행·결과는 차례가 도는 탭에 붙인다(차례가 없으면 버림 — 멈춘 뒤 늦게 온 것).</summary>
-    private void OnAiDrawProgress(string text) => RunningTab?.OnAiDrawProgress(text);
-    private void OnAiDrawPromptReady(string instruction, int index, int count) => RunningTab?.OnAiDrawPromptReady(instruction, index, count);
+    /// <summary>그림 생성 진행·결과는 도는 차례의 대화에 붙인다(차례가 없으면 버림 — 멈춘 뒤 늦게 온 것).</summary>
+    private Conversation? RunningConversation => _conv.IsRunning ? _conv : null;
 
-    private void OnAiDrawCompleted(AiDrawOutcome outcome) => RunningTab?.OnAiDrawCompleted(outcome);
+    private void OnAiDrawProgress(string text) => RunningConversation?.OnAiDrawProgress(text);
+    private void OnAiDrawPromptReady(string instruction, int index, int count) => RunningConversation?.OnAiDrawPromptReady(instruction, index, count);
+
+    private void OnAiDrawCompleted(AiDrawOutcome outcome) => RunningConversation?.OnAiDrawCompleted(outcome);
 
     /// <summary>도움말·설정 단추가 켜지고 꺼짐: 하나를 켜면 다른 하나를 끄고 칸 내용만 바꾼다(열려 있으면 그대로, 닫혀 있으면 연다). 켜진 단추를 끄면 닫는다.</summary>
     private void OnSidePanelToggled(ToggleButton source)
@@ -256,7 +258,7 @@ public sealed partial class ChatWindow
             _modeAuto.IsChecked = o.Mode == AiDrawMode.Auto;
             _modeGenerate!.IsChecked = o.Mode == AiDrawMode.Generate;
             _modeDirect!.IsChecked = o.Mode == AiDrawMode.Direct;
-            _modeWarning!.IsVisible = !AiDrawSettings.CanGenerate(_visible.Provider.Id);
+            _modeWarning!.IsVisible = !AiDrawSettings.CanGenerate(_ai.Provider.Id);
             _autoPrompt!.IsChecked = o.AutoPrompt;
             _paletteOnly!.IsChecked = o.PaletteOnly;
             _styleCombo!.SelectedIndex = (int)o.StyleReference;
@@ -312,7 +314,7 @@ public sealed partial class ChatWindow
         _animWarning!.IsVisible = mode == AiDrawMode.Generate && _animCombo.SelectedIndex == 1;
         bool autoPrompt = _autoPrompt!.On();
         foreach (var row in _autoPromptRows) row.IsEnabled = autoPrompt;
-        bool guidesUnused = mode == AiDrawMode.Generate && !autoPrompt && AiDrawSettings.CanGenerate(_visible.Provider.Id);
+        bool guidesUnused = mode == AiDrawMode.Generate && !autoPrompt && AiDrawSettings.CanGenerate(_ai.Provider.Id);
         _assistView!.Guides.IsEnabled = !guidesUnused;
         _guidesUnused!.IsVisible = guidesUnused;
     }
@@ -344,7 +346,7 @@ public sealed partial class ChatWindow
     private async Task CheckCodexAsync()
     {
         if (_codexStatus is null) return;
-        if (_visible.Provider == AiProvider.Gemini)
+        if (_ai.Provider == AiProvider.Gemini)
         {
             _codexStatus.Text = GeminiConfig.ApiKey() is null ? UiStrings.AiDraw_Gemini_NoKey : UiStrings.AiDraw_Gemini_Ready;
             return;
@@ -369,8 +371,8 @@ public sealed partial class ChatWindow
         {
             _codexChecking = false;
         }
-        // 확인하는 동안 Gemini 탭으로 바꿨으면 그 탭의 안내를 덮지 않는다.
-        if (!_shutdown && _visible.Provider != AiProvider.Gemini) _codexStatus.Text = text;
+        // 확인하는 동안 Gemini로 바꿨으면 그 안내를 덮지 않는다.
+        if (!_shutdown && _ai.Provider != AiProvider.Gemini) _codexStatus.Text = text;
     }
 
     /// <summary>

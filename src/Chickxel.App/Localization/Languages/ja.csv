@@ -589,6 +589,8 @@ UiStrings.Brush_Export,ファイルに書き出す…,Export to file…
 UiStrings.Brush_Manage,ブラシを管理…,Manage brushes…
 UiStrings.Brush_ManageTip,アセットマネージャーの インストール済み › ブラシ を開き、選んだブラシを表示します。自分のブラシと受け取ったブラシを見て、使用・名前の変更・複製・書き出し・読み込み・オンラインに公開・削除ができます。,"Opens Asset Manager › Installed › Brushes with the selected brush. See your brushes and received brushes; use, rename, duplicate, export, import, publish online or delete them."
 UiStrings.Assets_RestoreBrushes,既定のブラシを復元,Restore default brushes
+UiStrings.Assets_RestoreVfx,既定のVFXを復元,Restore default VFX
+UiStrings.Assets_RestoreVfxTip,既定のVFXを復元(削除した既定のVFXを入れ直し、古いバージョンをアプリのバージョンに更新),Restore default VFX (reinstalls deleted default VFX and updates old versions to the app's)
 UiStrings.Assets_SourceMyBrushes,マイブラシ（ブラシツール）,My brushes (Brush tool)
 UiStrings.Assets_UseBrush,このブラシで描く,Paint with this brush
 UiStrings.Assets_UseBrushTip,このブラシでブラシツールに切り替え、ウィンドウを閉じます。,Switches to the Brush tool with this brush and closes the window.
@@ -780,28 +782,12 @@ UiStrings.Anim_NewTab,新しいアニメーション（新しいタブ）,"New a
 UiStrings.AnimFx_PaneTip,アニメーション効果（タイムラインかステージのオブジェクトにドラッグ）,"Animation effects (drag onto an object in the timeline or on the stage)"
 UiStrings.AnimFx_Title,アニメーション効果,"Animation effects"
 UiStrings.AnimFx_Info,動きから生まれる効果です。一覧から効果をタイムラインのオブジェクト行（置いたフレームから）かステージのオブジェクト（現在のフレームから）にドラッグします。ダブルクリックで選択中のオブジェクトの現在のフレームに追加します。タイムラインの効果バーをドラッグして移動し、端をドラッグして伸ばします。効果はアニメーションごとに別々に残ります。,"Effects that come from movement. Drag an effect from the list onto an object row in the timeline (it starts at the frame you drop on) or onto an object on the stage (it starts at the current frame). Double-click adds it to the selected object at the current frame. Drag the effect bar in the timeline to move it, or drag its ends to lengthen it. Each animation keeps its own effects."
-UiStrings.AnimFx_Slash,斬撃の軌跡,"Slash trail"
-UiStrings.AnimFx_SlashTip,武器が通った跡を三日月形の帯で残します,"Leaves a crescent band where the weapon swept"
-UiStrings.AnimFx_SlashInfo,オブジェクトの絵でピボットから最も遠いピクセルを武器の先とみなし、先端と内側の点が通った場所を絵のピクセル単位で塗ります。最も新しい部分は縁の色、古い部分は細くなって消えます。剣のように柄にピボットを置いたオブジェクトに付けてください。,"Takes the pixel farthest from the pivot as the weapon tip and paints where the tip and an inner point swept, on the picture-pixel grid. The newest part gets the edge color; older parts thin out and fade. Put it on an object whose pivot is at the handle, like a sword."
-UiStrings.AnimFx_Group,効果,Effect
 UiStrings.AnimFx_Enabled,オン,On
 UiStrings.AnimFx_Frames,フレーム,Frames
-UiStrings.AnimFx_Color,色,Color
-UiStrings.AnimFx_Edge,縁の色,"Edge color"
-UiStrings.AnimFx_Trail,軌跡の長さ,"Trail length"
-UiStrings.AnimFx_TrailTip,軌跡が残る長さ（フレーム）,"How long the trail stays (frames)"
-UiStrings.AnimFx_Inner,帯の始まり,"Band start"
-UiStrings.AnimFx_InnerTip,"ピボットから武器の先までの間で帯が始まる位置（%）— 大きいと先端付近だけ細く","Where the band starts between the pivot and the weapon tip (%) — higher draws only a thin band near the tip"
-UiStrings.AnimFx_Dither,古い部分を間引く,"Dither the old part"
-UiStrings.AnimFx_DitherTip,軌跡の古い部分を市松模様に1ピクセルおきに描いて消えていく感じにします,"Draws the older part of the trail on every other pixel so it fades out"
 UiStrings.AnimFx_Front,オブジェクトの手前,"In front of the object"
-UiStrings.AnimFx_FrontTip,オンにすると軌跡をオブジェクトの絵の手前に描きます（オフ：刃の後ろ）,"Draws the trail in front of the object's picture (off: behind the blade)"
 UiStrings.AnimFx_Remove,効果を削除,"Delete effect"
 UiStrings.AnimFx_Hint,タイムラインやステージのオブジェクトへドラッグ,"Drag onto an object in the timeline or on the stage"
 UiStrings.AnimFx_NoMatch,一致する効果がありません。,"No effect matches."
-UiStrings.AnimFx_Pixel,絵のピクセルで塗る,"Paint in picture pixels"
-UiStrings.AnimFx_PixelTip,オン：軌跡を絵のピクセル単位で塗ります（ピクセルアート）。オフ：画面の解像度でなめらかに描き、色がつながって薄れていきます。,"On: paints the trail on the picture-pixel grid (pixel art). Off: draws it smoothly at screen resolution, with colors blending and fading out."
-UiStrings.AnimFx_GradientInfo,描画の効果の色と同じく、単色かグラデーションを選びます。グラデーションは軌跡の頭（いま刃が通る側）から尾（古い側）へ塗ります。グラデーションを時間で変わる一色にすると、効果の始まりから消えるまで色が変わります。縁の色はその上の明るい縁に使います。,"Pick a solid color or a gradient, like the colors of Draw effects. A gradient runs from the head of the trail (where the blade is now) to the tail (the older part). Set the gradient to one color that changes over time to change the color from when the effect starts until it fades. The edge color is still used for the bright rim on top."
 UiStrings.Ai_Animation_NoAction,"アニメーション「{name}」が見つかりません。あるアニメーション: {animations}","Animation ""{name}"" was not found. Animations: {animations}"
 UiStrings.Ai_Animation_ActionExists,アニメーション「{name}」はすでにあります。それを選ぶか別の名前にしてください。,"An animation named ""{name}"" already exists. Select it or use another name."
 UiStrings.Anim_PreviewCurrent,現在のアニメーション,"Current animation"
@@ -878,12 +864,14 @@ UiStrings.Assets_ActionError,アセット操作を完了できませんでした
 UiStrings.Assets_AddedAt,追加日時,Added
 UiStrings.Assets_AllTags,すべてのタグ,All tags
 UiStrings.Assets_Author,作成者,Author
-UiStrings.Assets_BrowseNoMatch,一致するパッケージがありません。,No packages match.
-UiStrings.Assets_BrowseNothing,表示するパッケージがありません。,No packages to show.
+UiStrings.Assets_AutoUpdate,自動アップデート,Auto-update
+UiStrings.Assets_AutoUpdateTip,1日1回の確認のあと、変更していないアセットの新しいバージョンを自動でインストールし、何を更新したかお知らせします。変更したアセットは自動で置き換えません。,"After the daily check, installs new versions of assets you haven't changed and tells you what was updated. Assets you changed are never replaced automatically."
+UiStrings.Assets_AutoUpdated,アセットを自動で更新しました: {0},Assets updated automatically: {0}
+UiStrings.Assets_BrowseStore,ストアを見る,Browse store
 UiStrings.Assets_BundledError,アプリ付属の公式アセットをインストールできませんでした（次回起動時に再試行）: {0},Couldn't install the official assets that come with the app (retried on the next start): {0}
 UiStrings.Assets_CancelDownload,キャンセル,Cancel
-UiStrings.Assets_CannotInstall,このバージョンにはインストールできません,Can't be installed on this version
 UiStrings.Assets_CheckUpdates,アップデートを確認,Check for updates
+UiStrings.Assets_CheckUpdatesTip,ストアに新しいバージョンがあるか今すぐ確認します。押さなくても、アプリは1日に1回まで自動で確認します。,Checks the store for new versions now. Otherwise the app checks by itself at most once a day.
 UiStrings.Assets_Contents,内容,Contents
 UiStrings.Assets_ContentsGradients,グラデーション: {0},Gradients: {0}
 UiStrings.Assets_ContentsOther,{0}: {1},{0}: {1}
@@ -934,12 +922,12 @@ UiStrings.Assets_Incompatible,インストールできません: {0},Can't insta
 UiStrings.Assets_Install,インストール,Install
 UiStrings.Assets_InstallRemoteError,ダウンロードしたパッケージをインストールできませんでした: {0},Couldn't install the downloaded package: {0}
 UiStrings.Assets_InstalledColumn,インストール済みのバージョン,Installed version
-UiStrings.Assets_InstalledVersion,インストール済み {0},Installed {0}
 UiStrings.Assets_Kind,種類,Kind
 UiStrings.Assets_KindEffect,エフェクトプリセット,Effect preset
 UiStrings.Assets_KindGradient,グラデーション,Gradient
 UiStrings.Assets_KindScript,スクリプトエフェクト,Script effect
 UiStrings.Assets_KindShapeSet,シェイプペンセット,Shape pen set
+UiStrings.Assets_LastChecked,{0}に確認,checked {0}
 UiStrings.Assets_License,ライセンス,License
 UiStrings.Assets_LinkLoading,Webサイトから開いたパッケージ「{0}」を読み込み中…,Loading the package '{0}' opened from the website…
 UiStrings.Assets_LinkNotFound,Webサイトから開いたパッケージ「{0}」がオンラインリストにありません。非表示または削除された可能性があります。Webサイトからダウンロードした場合は、インポートでインストールしてください。,"The package '{0}' opened from the website isn't in the online list. It may have been hidden or removed. If you downloaded it from the website, install it with Import."
@@ -966,10 +954,6 @@ UiStrings.Assets_Published,公開済み,Published
 UiStrings.Assets_PublishedVersion,公開 {0},Published {0}
 UiStrings.Assets_ReceivedGradientNote,受け取ったグラデーションです({0})。編集を保存すると、元はそのままでマイアセットにコピーが保存されます。,A received gradient ({0}). Saving edits leaves the original as is and stores a copy in My Assets.
 UiStrings.Assets_Refresh,更新,Refresh
-UiStrings.Assets_RemoteLoading,オンラインリストを読み込み中…,Loading the online list…
-UiStrings.Assets_RemoteOffline,オンラインリストに接続できないため、{0} 時点のリストを表示しています。インストール済みのアセットは引き続き使えます。({1}),"Couldn't reach the online list, so this is the list from {0}. Installed assets keep working. ({1})"
-UiStrings.Assets_RemoteOfflineEmpty,オンラインリストに接続できませんでした。インストール済みのアセットは引き続き使えます。({0}),Couldn't reach the online list. Installed assets keep working. ({0})
-UiStrings.Assets_RemoteStatus,アセット: {0} · {1} 時点のリスト,{0} assets · list from {1}
 UiStrings.Assets_Rename,名前を変更…,Rename…
 UiStrings.Assets_RestoreDefaultsDone,デフォルトアセットを {0} 件再インストールし、{1} 件更新しました。,Reinstalled {0} default assets and updated {1}.
 UiStrings.Assets_RestoreDefaultsError,デフォルトアセットを復元できませんでした: {0},Couldn't restore the default assets: {0}
@@ -1009,14 +993,14 @@ UiStrings.Assets_StoreId,ストアID,Store ID
 UiStrings.Assets_TabInstalled,インストール済み,Installed
 UiStrings.Assets_TabStore,ストア,Store
 UiStrings.Assets_TabUpdates,アップデート,Updates
-UiStrings.Assets_TabUpdatesCount,アップデート ({0}),Updates ({0})
 UiStrings.Assets_Tags,タグ,Tags
 UiStrings.Assets_Title,アセットマネージャー,Asset Manager
 UiStrings.Assets_UpdateAvailable,新バージョン {0},New version {0}
+UiStrings.Assets_UpdateReplacesChanges,受け取ったあとに変更したアセットです。更新すると変更内容が新しいバージョンに置き換わります。,You changed this asset after getting it. Updating replaces your changes with the new version.
 UiStrings.Assets_UpdateRow,インストール済み {0} → 新バージョン {1},Installed {0} → new version {1}
+UiStrings.Assets_UpdateSkipsModified,変更したアセット{0}個はスキップします(1つずつ更新してください)。,{0} changed asset(s) are skipped — update them one by one.
 UiStrings.Assets_UpdateTo,{0} に更新,Update to {0}
 UiStrings.Assets_Updated,更新済み,Updated
-UiStrings.Assets_UpdatesNote,新しいバージョンはクリックしたときだけインストールされます。プロジェクトに追加済みのエフェクトやグラデーションは変わらず、自分で変更したアセットは置き換える前に確認します。,"New versions are installed only when you click. Effects and gradients already in your projects don't change, and you're asked before an asset you changed is replaced."
 UiStrings.Assets_Version,バージョン,Version
 UiStrings.Assets_ViewLicense,ライセンスを表示,View License
 UiStrings.Assets_WebPage,Webページを開く,Open Web Page
@@ -1151,6 +1135,7 @@ UiStrings.Chat_Help_Example7,左上から光が当たっているように、陰
 UiStrings.Chat_Help_Example8,キャンバスを32×32に広げて、キャラクターを中央に移動して。,Enlarge the canvas to 32×32 and move the character to the center.
 UiStrings.Chat_Help_Example9,キャラクターに1pxの黒いアウトラインを付けて、フレーム3–4に白い被弾フラッシュを入れて。,Add a 1 px black outline to the character and a white hit flash on frames 3–4.
 UiStrings.Chat_Help_ExampleEffectMaker,被弾時に赤く光って破片に飛び散るスクリプトエフェクトを作って、マイエフェクトに保存して。,"Make a script effect that flashes red and scatters into pieces when hit, and save it to my effects."
+UiStrings.Chat_Help_ExampleSkinSet,カブ・ジャガイモ・ニンジン・小麦・カボチャの4段階の成長スプライトを作って。成長段階はフレーム、作物ごとにスキンで。,"Make 4-stage growth sprites for turnip, potato, carrot, wheat and pumpkin: growth stages as frames, one skin per crop."
 UiStrings.Chat_Help_ExampleTip,入力欄に入れる,Put in the message box
 UiStrings.Chat_Help_ExamplesIntro,クリックすると入力欄に入ります。編集して送信してください。,"Click one to put it in the message box, then edit and send it."
 UiStrings.Chat_Help_ExamplesTitle,リクエスト例,Example requests
@@ -1209,10 +1194,8 @@ UiStrings.Chat_History_Favorite,お気に入り（上部に固定、自動削除
 UiStrings.Chat_History_ImageTitle,（画像）,(image)
 UiStrings.Chat_History_ImagesMarker,（画像 {count}枚）,({count} images)
 UiStrings.Chat_History_Meta,{date} · {model},{date} · {model}
-UiStrings.Chat_History_NoSession,過去のチャットを開きましたが、続けるセッションがないため、次のメッセージは新しい会話として始まります。,"Opened a past chat, but it has no session to continue, so the next message starts a new conversation."
 UiStrings.Chat_History_Open,このチャットを開く（送信すると同じ会話の続きになります）,Open this chat (messages you send continue the same conversation)
 UiStrings.Chat_History_Opened,過去のチャットを開きました。送信すると同じ会話の続きになります（当時の取り消しボタンは復元されません）。,Opened a past chat. Messages you send continue the same conversation (undo buttons from back then aren't restored).
-UiStrings.Chat_History_Recap,過去のチャットを開きました。最後のメッセージが削除されているため、次のメッセージは新しいセッションで送信され、残りの会話の要約も含まれます。,"Opened a past chat. Its last message was removed, so the next message starts a new session and includes a recap of the remaining conversation."
 UiStrings.Chat_History_SaveFailed,チャットを保存できませんでした：{message},Couldn't save the chat: {message}
 UiStrings.Chat_History_StartHint,下にメッセージを入力すると新しいチャットが始まります。過去のチャットをクリックすると続きができます。,"Type a message below to start a new chat, or click a past chat to continue it."
 UiStrings.Chat_History_Title,過去のチャット,Past chats
@@ -1960,6 +1943,9 @@ UiStrings.Gallery_Remove,リストから削除,Remove from the list
 UiStrings.Gallery_Scale,拡大率,Scale
 UiStrings.Gallery_ShareProject,編集可能な .chickxel ファイルも共有,Also share the editable .chickxel file
 UiStrings.Gallery_ShareProjectScripts,スクリプトエフェクトのソースコードもアップロードされます。,The source code of script effects is uploaded too.
+UiStrings.Gallery_ShareAnimation,編集可能なアニメーションファイル (.chickxel-anim) も共有,Also share the editable animation file (.chickxel-anim)
+UiStrings.Gallery_ShareAnimationTip,このアニメーションファイル（.chickxel-anim、すべてのアニメーションを含む）を画像と一緒にアップロードします。誰でも画像のページからダウンロードし、Chickxel のアニメーションタブで開いて編集できます。書き出しフォルダーなど、このコンピューター上のフォルダーパスは削除されます。,"Uploads this animation file (.chickxel-anim, with all its animations) with the picture. Anyone can download it from the picture's page and open and edit it in Chickxel's Animation tab. Folder paths on this computer, such as the export folder, are removed."
+UiStrings.Gallery_AnimationTooLarge,アニメーションファイル (.chickxel-anim) が {0:0.##} MB で、上限の {1} MB を超えています。ファイルの共有をオフにして画像のみアップロードしてください。,"The animation file (.chickxel-anim) is {0:0.##} MB, over the {1} MB limit. Turn off sharing the file to upload only the picture."
 UiStrings.Gallery_ShareProjectTip,このプロジェクトの .chickxel ファイルを画像と一緒にアップロードします。誰でも画像のページからダウンロードし、Chickxel で開いて編集できます。書き出しフォルダーなど、このコンピューター上のフォルダーパスは削除されます。スクリプトエフェクトがある場合はそのソースコードも含まれ、ファイルを開いた人には実行前に確認が表示されます。,"Uploads this project's .chickxel file with the picture. Anyone can download it from the picture's page and open and edit it in Chickxel. Folder paths on this computer, such as the export folder, are removed. If the project has script effects, their source code is included, and people are asked before it runs when they open the file."
 UiStrings.Gallery_SignInLater,サインインしていません。アップロード時にサインインします。,Not signed in. You'll sign in when you upload.
 UiStrings.Gallery_SignedInUnknown,サインイン済みです。アップロード時にアカウントを確認します。,Signed in. The account is checked when you upload.
@@ -3418,7 +3404,6 @@ UiStrings.S_ChatWindow_CheckAsync_F75B2590E0,確認中…,Checking…
 UiStrings.S_ChatWindow_CommandBox_05C2558491,コピー,Copy
 UiStrings.S_ChatWindow_EndTurn_7EEAC40074,秒,s
 UiStrings.S_ChatWindow_EndTurn_D19A601695,停止しました,Stopped
-UiStrings.S_ChatWindow_FillModels_B806D71CEE,{0} モデル（既定 = {1} の設定）。変更は次のメッセージから適用,{0} model (default = {1} setting). Changes apply from the next message
 UiStrings.S_ChatWindow_HookSession_365CF8E859,不明なエラー,Unknown error
 UiStrings.S_ChatWindow_HookSession_5674519D81,{0} プロセスが終了しました（コード {1}）。,{0} process exited (code {1}).
 UiStrings.S_ChatWindow_HookSession_E1F3DD4697,エラー: {0},Error: {0}
@@ -5522,7 +5507,7 @@ UiStrings.ShapePen_Group,シェイプペン,Shape pen
 UiStrings.ShapePen_ImportFailed,次のファイルはシェイプペンのセットとして読み込めませんでした: {names},These files couldn't be read as shape pen sets: {names}
 UiStrings.ShapePen_ImportSet,セットをインポート…,Import sets…
 UiStrings.ShapePen_Imported,セット '{name}' をインポートしました（形状 {count} 個）,Imported the set '{name}' ({count} shapes)
-UiStrings.ShapePen_Info,選択中のセットの形状を、クリックした位置を中心にスタンプします（形状自体の色と不透明度を使用 — 透明なピクセルは下を残し、半透明なピクセルは合成）。ドラッグすると間隔ごとに再びスタンプします（1 = 連続した軌跡）。最適化間隔では、次の形状が前の形状と重ならずに接する位置にスタンプします。セットに複数の形状がある場合は、順序（ランダム・順番・選択中）に従って選ばれます。対称（反転してスタンプ）、タイルモード、選択範囲、キャンバス外への描画は鉛筆と同じで、1 ストロークが 1 回の取り消し単位です。カーソルの下に次の形状が表示されます。形状タイルをクリックして次の形状を選び、選択範囲・現在のセル・PNG ファイルから形状を追加します（透明な余白は切り取り）。セットはアプリ設定フォルダーに保存されます。,"Stamps the selected set's shape centered where you click (the shape's own colors and opacity — transparent pixels leave what is below, semi-transparent ones blend). Dragging stamps again every spacing (1 = a continuous trail); with Optimized spacing each stamp lands where the next shape touches the previous one without overlapping. When the set has several shapes, the order picks them (random, in order, or the selected one). Symmetry (stamps flipped), tile mode, the selection and drawing outside the canvas work like the pencil, and one stroke is one undo step. The next shape shows under the cursor. Click a shape tile to choose the next shape; add shapes from the selection, the current cel or PNG files (the transparent border is trimmed). Sets are saved in the app settings folder."
+UiStrings.ShapePen_Info,選択中のセットの形状を、クリックした位置を中心にスタンプします（形状自体の色と不透明度を使用 — 透明なピクセルは下を残し、半透明なピクセルは合成）。ドラッグすると間隔ごとに再びスタンプします（1 = 連続した軌跡）。最適化間隔では、次の形状が前の形状と重ならずに接する位置にスタンプします。セットに複数の形状がある場合は、スタンプごとに選んだ形状（既定ではすべて — 先頭のシャッフルタイル）から、指定した順序（ランダム・順番）で次の形状を使います。対称（反転してスタンプ）、タイルモード、選択範囲、キャンバス外への描画は鉛筆と同じで、1 ストロークが 1 回の取り消し単位です。カーソルの下に次の形状が表示されます。形状タイルをクリックするとその形状だけを使い、Ctrl+クリック（⌘）で複数を選べます。選択範囲・現在のセル・PNG ファイルから形状を追加します（透明な余白は切り取り）。セットはアプリ設定フォルダーに保存されます。,"Stamps the selected set's shape centered where you click (the shape's own colors and opacity — transparent pixels leave what is below, semi-transparent ones blend). Dragging stamps again every spacing (1 = a continuous trail); with Optimized spacing each stamp lands where the next shape touches the previous one without overlapping. When the set has several shapes, each stamp takes the next one from the picked shapes (all of them by default — the shuffle tile at the front) in the chosen order (random or in order). Symmetry (stamps flipped), tile mode, the selection and drawing outside the canvas work like the pencil, and one stroke is one undo step. The next shape shows under the cursor. Click a shape tile to use only that shape, or Ctrl+click (⌘) to pick several; add shapes from the selection, the current cel or PNG files (the transparent border is trimmed). Sets are saved in the app settings folder."
 UiStrings.ShapePen_ManageSets,セットを管理…,Manage sets…
 UiStrings.ShapePen_ManageSetsTip,セットを管理…: アセットマネージャーの インストール済み › シェイプペン を開き、選択中のセットを表示します。自分のセットと受け取ったセットを確認し、ストアへの公開、エクスポート、インポート、自分のセットへのコピー、キャンバスでの編集、キャンバスから新しいセットの作成ができます。,"Manage sets…: opens Asset Manager › Installed › Shape pen with the selected set. See your sets and received sets; publish to the store, export, import, copy to my sets, edit on canvas or make a new set from the canvas."
 UiStrings.ShapePen_NewSetHint,新しいセットを作成しました — 「形状を追加」で形状を追加してください,Created a new set — add shapes with Add shape
@@ -5532,11 +5517,11 @@ UiStrings.ShapePen_OptimizedSpacing,最適化間隔,Optimized spacing
 UiStrings.ShapePen_OptimizedSpacingTip,ドラッグ中、次の形状が前のスタンプと重ならなくなる位置でスタンプするため、スタンプが重ならずに接して並びます。形状の不透明なピクセルで計測し（透明な余白は含まない）、実際の次の形状を使用します。オンの間は間隔の欄は使用されません。,"While dragging, stamps where the next shape no longer overlaps the previous stamp, so stamps touch along the drag without overlapping. Measured on the shapes' opaque pixels (transparent borders don't count), using the actual next shape. While on, the spacing box is not used."
 UiStrings.ShapePen_Order,順序,Order
 UiStrings.ShapePen_OrderRandom,ランダム,Random
-UiStrings.ShapePen_OrderRandomTip,スタンプごとにセットから任意の形状を選びます（同じ形状が連続することはありません）。セットごとに記憶されます。,Each stamp picks any shape from the set (never the same one twice in a row). Remembered per set.
+UiStrings.ShapePen_OrderRandomTip,スタンプごとに選んだ形状の中から任意の形状を選びます（同じ形状が連続することはありません）。,Each stamp picks any of the picked shapes (never the same one twice in a row).
 UiStrings.ShapePen_OrderSelected,選択中,Selected
 UiStrings.ShapePen_OrderSelectedTip,常に選択中（強調表示）の形状タイルをスタンプします。セットごとに記憶されます。,Always stamps the selected (highlighted) shape tile. Remembered per set.
 UiStrings.ShapePen_OrderSequential,順番,In order
-UiStrings.ShapePen_OrderSequentialTip,スタンプごとにセットの次の形状を使います（最後の次は最初）。セットごとに記憶されます。,Each stamp uses the set's next shape (after the last comes the first). Remembered per set.
+UiStrings.ShapePen_OrderSequentialTip,スタンプごとに選んだ形状をセットの順に使います（最後の次は最初）。,Each stamp uses the next picked shape in set order (after the last comes the first).
 UiStrings.ShapePen_PngFailed,{name}: PNG を読み込めませんでした — {error},{name}: couldn't read the PNG — {error}
 UiStrings.ShapePen_PngFilter,PNG 画像,PNG images
 UiStrings.ShapePen_PngTitle,シェイプとして追加するPNGファイル,PNG files to add as shapes
@@ -5550,7 +5535,7 @@ UiStrings.ShapePen_Set,セット,Set
 UiStrings.ShapePen_SetFileType,シェイプペンセット,Shape pen set
 UiStrings.ShapePen_SetNamePrompt,セット名:,Set name:
 UiStrings.ShapePen_SetTip,スタンプするシェイプセットを選択（画像はセットの最初のシェイプ）,Pick the shape set to stamp (the picture is the set's first shape)
-UiStrings.ShapePen_ShapeTip,クリック: 次にこのシェイプをスタンプ · 右クリック: 削除,Click to stamp this shape next · Right-click: delete
+UiStrings.ShapePen_ShapeTip,クリック: この形状だけを使う · Ctrl+クリック（Mac では ⌘）: 選んだ形状に追加・除外 · 右クリック: 削除,Click to use only this shape · Ctrl+click (⌘ on Mac): add to or remove from the picked shapes · Right-click: delete
 UiStrings.ShapePen_Spacing,間隔,Spacing
 UiStrings.ShapePen_SpacingTip,ドラッグ中のスタンプ間の距離（px、1以上）。1の場合は通過したすべてのピクセルにスタンプし、途切れない軌跡になります。最適化間隔がオンのときは使用されません。,"Distance between stamps while dragging (px, 1 or more). 1 stamps on every pixel passed, leaving a continuous trail. Not used while Optimized spacing is on."
 UiStrings.ShapePen_Tint,現在の色で着色,Tint with current color
@@ -8146,3 +8131,403 @@ UiStrings.Prefs_Perf_DiskUsage,現在 {size} 使用中,Using {size} now
 UiStrings.Prefs_Perf_DiskClear,ディスクキャッシュを空にする,Clear disk cache
 UiStrings.Prefs_Perf_DiskClearTip,一時フォルダーに置いたフレームをすべて消します。必要なときにまた計算します。,Deletes all frames kept in the temporary folder. They are computed again when needed.
 UiStrings.Prefs_Perf_DiskInfo,計算したフレームがメモリの予算（RAM の 1/4、最大 2 GB）からあふれると、捨てずに一時フォルダーに置き、もう一度見るときは計算し直さず読み込みます。重いエフェクトのフレームは計算し直すと数百 ms かかりますが、読み込みは約 1 ms です。容量を超えると古いものから消し、アプリを閉じるとすべて消します。結果の画像は同じです。,"When computed frames are pushed out of the memory budget (a quarter of RAM, up to 2 GB), they are kept in the temporary folder instead of being discarded and read back instead of recomputed when you see them again. Recomputing a frame with heavy effects takes hundreds of ms; reading it takes about 1 ms. Over the size limit the oldest are deleted first, and everything is deleted when the app closes. The resulting images are the same."
+UiStrings.Workspace_Vfx,VFX（ベータ）,VFX (Beta)
+UiStrings.Workspace_VfxTip,ゲームエンジン用のパーティクル効果（火花・爆発・魔法）を作り、Unity・Godot・スプライトシートに書き出します,"Make particle effects (sparks, explosions, magic) for game engines and export them to Unity, Godot or a sprite sheet"
+UiStrings.Vfx_Title,VFX（ベータ）,VFX (Beta)
+UiStrings.Vfx_DefaultName,新しい VFX,New VFX
+UiStrings.Vfx_NewName,VFX {number},VFX {number}
+UiStrings.Vfx_CopyName,{name} のコピー,{name} copy
+UiStrings.Vfx_DefaultEmitter,火花,Sparks
+UiStrings.Vfx_EmitterName,エミッター,Emitter
+UiStrings.Vfx_ListTitle,VFX 一覧,VFX list
+UiStrings.Vfx_ListInfo,自分の VFX と受け取った VFX です。編集は少しすると自動で保存されます。受け取った VFX を初めて編集すると、元はそのままで「名前 のコピー」という自分の VFX にコピーして編集します。行を右クリックすると、お気に入り・名前の変更・アセットマネージャーで表示などがあります。,"Your VFX and received VFX. Edits are saved automatically after a moment. When you first edit a received VFX, the original stays as it is and you edit a copy of yours named ""name copy"". Right-click a row for favorite, rename, show in asset manager and more."
+UiStrings.Vfx_New,新しい VFX,New VFX
+UiStrings.Vfx_NewTip,火花エミッターを 1 つ入れた新しい VFX を作り、自分のアセットに保存します。,Creates a new VFX with one spark emitter and saves it to your assets.
+UiStrings.Vfx_Duplicate,複製,Duplicate
+UiStrings.Vfx_DuplicateTip,今の VFX を「名前 のコピー」という新しい自分の VFX として保存し、それを編集します。,"Saves the current VFX as a new VFX of yours named ""name copy"" and edits it."
+UiStrings.Vfx_Duplicated,コピーを作りました。これからはコピーを編集します。,Made a copy. You are now editing the copy.
+UiStrings.Vfx_Rename,名前の変更,Rename
+UiStrings.Vfx_RenameTip,今の VFX の名前を変えます（書き出し時の既定のファイル名になります）。,Renames the current VFX (it becomes the default file name when exporting).
+UiStrings.Vfx_Import,読み込み,Import
+UiStrings.Vfx_ImportTip,VFX JSON ファイル（.json）またはアセットパッケージ（.chickxel-asset）を読み込んで開きます。,Imports a VFX JSON file (.json) or an asset package (.chickxel-asset) and opens it.
+UiStrings.Vfx_ImportTitle,VFX の読み込み,Import VFX
+UiStrings.Vfx_ImportFilter,VFX ファイル,VFX files
+UiStrings.Vfx_ImportNoVfx,パッケージをインストールしましたが、VFX は入っていません。,"The package was installed, but it contains no VFX."
+UiStrings.Vfx_ImportError,VFX を読み込めませんでした: {reason},Couldn't import the VFX: {reason}
+UiStrings.Vfx_ImportWarnings,{count} 個の値を許容範囲に直して読み込みました。,Imported with {count} values adjusted to the allowed range.
+UiStrings.Vfx_Publish,オンラインに公開,Publish online
+UiStrings.Vfx_PublishTip,今の VFX を保存し、アセット公開ウィンドウを開きます（サイトのストアで共有）。,Saves the current VFX and opens the asset publish window (share it on the website store).
+UiStrings.Vfx_Delete,削除,Delete
+UiStrings.Vfx_DeleteTip,確認してから今の VFX アセットを削除します。,"Asks, then deletes the current VFX asset."
+UiStrings.Vfx_Open,開く,Open
+UiStrings.Vfx_ReceivedNote,受け取った VFX です。編集すると元はそのままで、自分の VFX にコピーして編集します。,This is a received VFX. Editing it keeps the original and edits a copy of yours.
+UiStrings.Vfx_CopiedNote,受け取った VFX を自分の VFX にコピーしました。元はそのままです。,Copied the received VFX to your VFX. The original is unchanged.
+UiStrings.Vfx_Saved,「{name}」を保存しました。,Saved '{name}'.
+UiStrings.Vfx_EmitterCount,エミッター {count} 個,{count} emitters
+UiStrings.Vfx_EmittersTitle,エミッター,Emitters
+UiStrings.Vfx_EmittersInfo,エミッター 1 つがパーティクルのまとまり 1 つです（Unity では子 Particle System、Godot では GPUParticles2D ノード 1 つとして書き出し）。上から下の順に重ねて描き（描画順の値が優先）、目のボタンでオン・オフします。ダブルクリックで名前の変更。,"Each emitter is one group of particles (exported as one child Particle System in Unity, one GPUParticles2D node in Godot). They are layered top to bottom (the draw order value comes first); the eye button turns one on or off. Double-click to rename."
+UiStrings.Vfx_EmitterAdd,エミッターを追加,Add emitter
+UiStrings.Vfx_EmitterAddTip,選んだエミッターの後ろに既定のエミッターを追加します（最大 16 個）。,Adds a default emitter after the selected one (up to 16).
+UiStrings.Vfx_EmitterDuplicate,エミッターを複製,Duplicate emitter
+UiStrings.Vfx_EmitterDuplicateTip,選んだエミッターと同じ設定のものをもう 1 つ作ります。,Makes another emitter with the same settings as the selected one.
+UiStrings.Vfx_EmitterRename,エミッター名の変更,Rename emitter
+UiStrings.Vfx_EmitterRenameTip,選んだエミッターの名前を変えます（エンジンで子オブジェクト・ノード名になります）。,Renames the selected emitter (it becomes the child object or node name in the engine).
+UiStrings.Vfx_EmitterUp,上へ,Move up
+UiStrings.Vfx_EmitterUpTip,選んだエミッターを一覧で 1 つ上に移動します。,Moves the selected emitter one place up in the list.
+UiStrings.Vfx_EmitterDown,下へ,Move down
+UiStrings.Vfx_EmitterDownTip,選んだエミッターを一覧で 1 つ下に移動します。,Moves the selected emitter one place down in the list.
+UiStrings.Vfx_EmitterDelete,エミッターを削除,Delete emitter
+UiStrings.Vfx_EmitterDeleteTip,選んだエミッターを削除します（Ctrl+Z で元に戻せます）。,Removes the selected emitter (undo with Ctrl+Z).
+UiStrings.Vfx_EmitterEnabledTip,このエミッターをオン・オフします（オフのものはプレビューと書き出しから外れます）。,Turns this emitter on or off (a disabled emitter is left out of the preview and exports).
+UiStrings.Vfx_SubTargetTag,サブ,sub
+UiStrings.Vfx_NoEmitter,エミッターがありません。左下のプラスボタンで追加してください。,No emitters. Add one with the plus button at the bottom left.
+UiStrings.Vfx_PlayTip,再生 (Space),Play (Space)
+UiStrings.Vfx_PauseTip,一時停止 (Space),Pause (Space)
+UiStrings.Vfx_RestartTip,最初から再生し直す,Restart from the beginning
+UiStrings.Vfx_LoopViewTip,繰り返し表示: 1 回だけの効果（ループ オフ）も終わると少し休んで再生し直します。,Loop view: one-shot effects (loop off) also replay after a short pause when they end.
+UiStrings.Vfx_ZoomTip,プレビューの倍率（ホイールでも変更）,Preview zoom (also with the mouse wheel)
+UiStrings.Vfx_BackDark,暗い,Dark
+UiStrings.Vfx_BackLight,明るい,Light
+UiStrings.Vfx_BackChecker,チェッカー,Checker
+UiStrings.Vfx_BackgroundTip,プレビューの背景（加算合成の火花は暗い背景でよく見えます）,Preview background (additive sparks show best on dark)
+UiStrings.Vfx_GridTip,グリッド: ピクセル/ユニットごと（エンジンの 1 ユニット）に線、青い線が原点,"Grid: a line every pixels-per-unit (one engine unit); the blue lines are the origin"
+UiStrings.Vfx_ResetPositionTip,効果と表示を原点に戻します（ドラッグで動かしたのを戻す）。,Moves the effect and the view back to the origin (undoes dragging).
+UiStrings.Vfx_ReferenceTip,参考画像: 描画タブの文書の今のフレーム（表示中のレイヤーを合成）を効果の位置に置きます（キャラクターに付けた効果を見るとき）。,Reference image: places the current frame of the Draw tab's document (visible layers merged) at the effect position (to see an effect on a character).
+UiStrings.Vfx_ReferenceXTip,参考画像の中心を効果の位置からずらす横の距離（px）,Horizontal offset of the reference image center from the effect position (px)
+UiStrings.Vfx_ReferenceYTip,参考画像の中心を効果の位置からずらす縦の距離（px、上が +）,"Vertical offset of the reference image center from the effect position (px, up is +)"
+UiStrings.Vfx_PreviewInfo,プレビューは 1 ワールド px を 1 ピクセルで描き、整数倍で拡大します。左ドラッグ = 効果を移動（ワールド空間のエミッターは尾のように残る）、中・右ドラッグ = 表示を移動、ホイール = 倍率。エンジンでも時間・方向・色・大きさが同じに見えるよう書き出します（動きはほぼ同じ）。,"The preview draws 1 world px as 1 pixel and scales it by a whole number. Left-drag moves the effect (world-space emitters leave a trail), middle- or right-drag pans the view, the wheel zooms. Exports aim to look the same in the engine: same timing, directions, colors and sizes, and nearly the same motion."
+UiStrings.Vfx_Readout,パーティクル {count} 個 · {time} 秒,{count} particles · {time} s
+UiStrings.Vfx_Export,書き出し…,Export…
+UiStrings.Vfx_ExportTip,Unity プレハブ・Godot シーン・スプライトシートに書き出します。,"Exports to a Unity prefab, a Godot scene or a sprite sheet."
+UiStrings.Vfx_GroupEffect,効果,Effect
+UiStrings.Vfx_Name,名前,Name
+UiStrings.Vfx_Duration,長さ,Duration
+UiStrings.Vfx_DurationTip,1 周の長さ（秒）: 毎秒の放出が続く時間で、バースト時刻の基準,"Length of one cycle (seconds): how long rate emission runs, and the base for burst times"
+UiStrings.Vfx_Loop,ループ,Loop
+UiStrings.Vfx_LoopTip,オンで繰り返し（炎・オーラ・天候）、オフで 1 回（爆発・斬撃・被弾）,"On repeats (fire, aura, weather); off plays once (explosion, slash, hit)"
+UiStrings.Vfx_Ppu,ピクセル/ユニット,Pixels per unit
+UiStrings.Vfx_PpuTip,エンジンの 1 ユニットが何ピクセルか（Unity スプライトの Pixels Per Unit と同じに）,How many pixels one engine unit is (match your Unity sprites' Pixels Per Unit)
+UiStrings.Vfx_PpuInfo,すべての値はピクセル（px）単位で、上が +y です。Unity に書き出すときこの値でユニットに変換し、Godot はピクセルのまま使います。プレビューのグリッド間隔もこの値です。,"All values are in pixels (px) with +y up. Exporting to Unity converts them to units with this value; Godot uses pixels as they are. The preview grid uses this spacing too."
+UiStrings.Vfx_GroupEmitter,エミッター,Emitter
+UiStrings.Vfx_Enabled,有効,Enabled
+UiStrings.Vfx_Blend,合成,Blend
+UiStrings.Vfx_BlendAlpha,通常,Normal
+UiStrings.Vfx_BlendAdditive,加算（光）,Additive (glow)
+UiStrings.Vfx_BlendTip,通常 = アルファで重ねる、加算 = 明るく足して光る火花・閃光,"Normal covers with alpha; additive brightens for glowing sparks and flashes"
+UiStrings.Vfx_Order,描画順,Draw order
+UiStrings.Vfx_OrderTip,大きいほど上に描きます（Unity Order in Layer・Godot z_index）。,"Higher draws on top (Unity Order in Layer, Godot z_index)."
+UiStrings.Vfx_SubTargetNote,他のエミッターのサブエミッター対象なので自分では放出せず、親パーティクルが発生させたときだけ出ます。,"This is another emitter's sub-emitter target, so it doesn't emit on its own; it only appears when parent particles trigger it."
+UiStrings.Vfx_GroupEmission,放出,Emission
+UiStrings.Vfx_Rate,毎秒の放出,Rate
+UiStrings.Vfx_RateTip,効果の長さの間、毎秒出すパーティクル数（0 = バーストのみ）,Particles emitted per second during the effect duration (0 = bursts only)
+UiStrings.Vfx_Bursts,バースト,Bursts
+UiStrings.Vfx_BurstTimeTip,各周の中で発生する時刻（秒）,When the burst fires within each cycle (seconds)
+UiStrings.Vfx_BurstCountTip,一度に出す数,How many to emit at once
+UiStrings.Vfx_BurstRemoveTip,このバーストを削除,Remove this burst
+UiStrings.Vfx_BurstAdd,バーストを追加,Add burst
+UiStrings.Vfx_BurstAddTip,決めた時刻に複数を一度に出すバーストを追加します（最大 16 個）。,Adds a burst that emits many particles at once at a set time (up to 16).
+UiStrings.Vfx_Max,最大数,Max particles
+UiStrings.Vfx_MaxTip,同時に存在できるパーティクルの最大数,Maximum number of particles alive at once
+UiStrings.Vfx_Delay,開始の遅延,Start delay
+UiStrings.Vfx_DelayTip,効果が始まってからこのエミッターが始まるまで（秒、ループしても最初の 1 回だけ）,"Time from the effect start until this emitter starts (seconds; only once, even when looping)"
+UiStrings.Vfx_GroupLifetime,寿命と空間,Lifetime & space
+UiStrings.Vfx_Lifetime,寿命,Lifetime
+UiStrings.Vfx_LifetimeTip,パーティクル 1 つが存在する時間（秒、範囲ならパーティクルごとにその間でランダム）,"How long one particle lives (seconds; a range picks a random value per particle)"
+UiStrings.Vfx_WorldSpace,ワールド空間（尾のように残る）,World space (leaves a trail)
+UiStrings.Vfx_WorldSpaceInfo,オンにするとパーティクルは生まれた場所に残り、効果を動かすと尾のように後ろに残ります（足元の土煙・ミサイルの煙）。オフにすると効果と一緒に動きます（オーラ・体に付いた炎）。プレビューで効果をドラッグしてみてください。,"When on, particles stay where they were born, so moving the effect leaves them behind like a trail (footstep dust, missile smoke). When off, they move with the effect (auras, fire on a body). Try dragging the effect in the preview."
+UiStrings.Vfx_GroupShape,形状,Shape
+UiStrings.Vfx_ShapeKind,発生位置,Spawn shape
+UiStrings.Vfx_ShapePoint,点,Point
+UiStrings.Vfx_ShapeCircle,円,Circle
+UiStrings.Vfx_ShapeRing,リング,Ring
+UiStrings.Vfx_ShapeBox,箱,Box
+UiStrings.Vfx_ShapeLine,線,Line
+UiStrings.Vfx_Radius,半径,Radius
+UiStrings.Vfx_Thickness,帯の太さ,Band thickness
+UiStrings.Vfx_ThicknessTip,半径に対する帯の太さ（0% = 縁の線のみ、100% = 円の中全体）,"Band thickness relative to the radius (0% = edge only, 100% = whole disc)"
+UiStrings.Vfx_Arc,弧,Arc
+UiStrings.Vfx_ArcTip,円・リングの弧（360° = 1 周、右から反時計回り — 開始は角度）,"Arc of the circle or ring (360° = full turn, counterclockwise from the right; the angle sets the start)"
+UiStrings.Vfx_BoxSize,大きさ,Size
+UiStrings.Vfx_LineLength,長さ,Length
+UiStrings.Vfx_ShapeAngle,角度,Angle
+UiStrings.Vfx_ShapeAngleTip,形状を回す角度（°、反時計回りが +）— 箱・線は回転、円・リングは弧の開始,"Shape rotation (°, counterclockwise +): rotates a box or line; for a circle or ring it is where the arc starts"
+UiStrings.Vfx_Offset,オフセット,Offset
+UiStrings.Vfx_OffsetTip,形状の中心を効果の原点からずらした距離（px、上が +y）,"Distance of the shape center from the effect origin (px, +y up)"
+UiStrings.Vfx_GroupVelocity,速度,Velocity
+UiStrings.Vfx_Direction,方向,Direction
+UiStrings.Vfx_DialTip,クリックまたはドラッグで方向を決めます（0° = 右、90° = 上、Shift = 15° 単位）。薄い扇形が広がりです。,"Click or drag to set the direction (0° = right, 90° = up, Shift = 15° steps). The faint wedge is the spread."
+UiStrings.Vfx_Spread,広がり,Spread
+UiStrings.Vfx_SpreadTip,方向から両側に広がる角度（180° = 全方向）,Angle to each side of the direction (180° = all directions)
+UiStrings.Vfx_Speed,速さ,Speed
+UiStrings.Vfx_SpeedTip,初速（方向に向かって）,Initial speed along the direction
+UiStrings.Vfx_RadialSpeed,外向きの速さ,Radial speed
+UiStrings.Vfx_RadialSpeedTip,形状の中心から外向きの初速（負 = 内向き — 爆発は外、吸い込みは内）,"Initial speed outward from the shape center (negative = inward; explosions go out, suction goes in)"
+UiStrings.Vfx_GroupForces,力,Forces
+UiStrings.Vfx_Gravity,重力,Gravity
+UiStrings.Vfx_GravityTip,常にかかる加速度（px/s²）,Constant acceleration (px/s²)
+UiStrings.Vfx_GravityInfo,上が +y なので、落とすには y を負にします（例: −200）。煙・炎は y を正にすると上がります。,"+y is up, so use a negative y to make things fall (for example −200). A positive y makes smoke and fire rise."
+UiStrings.Vfx_RadialAccel,外向きの加速,Radial accel
+UiStrings.Vfx_RadialAccelTip,中心から外向きの加速（負 = 引き寄せ）,Acceleration away from the center (negative = pulls in)
+UiStrings.Vfx_TangentialAccel,回転の加速,Tangential accel
+UiStrings.Vfx_TangentialAccelTip,中心を回る方向の加速（+ = 反時計回り — 渦・竜巻）,"Acceleration around the center (+ = counterclockwise; swirls, vortexes)"
+UiStrings.Vfx_Drag,空気抵抗,Drag
+UiStrings.Vfx_DragTip,毎秒速度が e^(−値) 倍に減ります（0 = なし、2〜4 ですぐ止まる）。,"Speed shrinks by e^(−value) every second (0 = none; 2–4 stops quickly)."
+UiStrings.Vfx_Noise,揺れ,Noise
+UiStrings.Vfx_NoiseTip,揺れの強さ（px/s、0 = オフ — 蛍・ほこり・火の粉）,"Noise strength (px/s, 0 = off; fireflies, dust, embers)"
+UiStrings.Vfx_NoiseFrequency,頻度,Frequency
+UiStrings.Vfx_NoiseFrequencyTip,揺れの頻度（1/s、大きいほど細かく揺れる）,"Noise frequency (1/s; higher jitters more finely)"
+UiStrings.Vfx_GroupRotationSize,回転と大きさ,Rotation & size
+UiStrings.Vfx_StartRotation,初期回転,Start rotation
+UiStrings.Vfx_Spin,回転速度,Spin
+UiStrings.Vfx_SpinTip,回転速度（°/s、+ = 反時計回り）,"Spin speed (°/s, + = counterclockwise)"
+UiStrings.Vfx_Align,進む方向に向ける,Align to velocity
+UiStrings.Vfx_AlignTip,オンにすると画像が進む方向を向きます（火花の筋・雨・矢 — 初期回転・回転速度の代わり）。画像の右が前です。,"When on, the image faces where it moves (streaks, rain, arrows), instead of start rotation and spin. The image's right side is its front."
+UiStrings.Vfx_StartSize,初期の大きさ,Start size
+UiStrings.Vfx_StartSizeTip,画像本来のピクセルサイズに掛ける倍率（1 = そのまま）,Multiplier of the image's own pixel size (1 = as is)
+UiStrings.Vfx_SizeOverLife,寿命による大きさ,Size over life
+UiStrings.Vfx_CurveTop,上限,Top
+UiStrings.Vfx_CurveTopTip,曲線の枠の一番上の値（初期の大きさの何倍まで）,Value at the top of the curve area (how many times the start size)
+UiStrings.Vfx_CurvePresets,形,Shapes
+UiStrings.Vfx_CurvePresetsTip,よく使う曲線に置き換えます。,Replaces the curve with a common one.
+UiStrings.Vfx_CurveConstant,そのまま,Constant
+UiStrings.Vfx_CurveShrink,縮む,Shrink
+UiStrings.Vfx_CurveGrow,大きくなる,Grow
+UiStrings.Vfx_CurvePop,ぽんと出て消える,Pop and fade
+UiStrings.Vfx_CurvePulse,脈打つ,Pulse
+UiStrings.Vfx_CurveInfo,横 = 寿命（左で生まれ → 右で消える）、縦 = 初期の大きさに掛ける値。点をドラッグ、空いた所をダブルクリックで点を追加（最大 8 個）、中間の点を右クリックで削除。点の間は直線でつなぎ、エンジンにも同じ曲線で書き出します。,"Horizontal = lifetime (left born → right dies), vertical = multiplier of the start size. Drag points, double-click empty space to add one (up to 8), right-click a middle point to remove it. Points are joined by straight lines and exported to engines as the same curve."
+UiStrings.Vfx_GroupColor,色,Color
+UiStrings.Vfx_StartColor,初期の色,Start color
+UiStrings.Vfx_StartColorInfo,パーティクルが生まれるとき、このグラデーションのランダムな位置の色を選びます（1 色なら 2 点を同じ色に）。白い画像に掛け合わされます。,"When a particle is born it takes the color at a random point of this gradient (for a single color, give both stops the same color). It multiplies the white image."
+UiStrings.Vfx_ColorOverLife,寿命による色,Color over life
+UiStrings.Vfx_ColorOverLifeInfo,左（誕生）→ 右（消滅）の間、初期の色に掛ける色です。最後のアルファを 0 にすると徐々に消えます。,Color multiplied with the start color from left (born) to right (dies). Set the last alpha to 0 to fade out.
+UiStrings.Vfx_GradientInfo,帯の下の印をクリックするとその点を選び、左右にドラッグすると位置を移します。帯をダブルクリックで点を追加（最大 8 個）、右クリックで削除。色の枠をクリックするとアルファまで選べる色エディターが開きます。,"Click a marker below the bar to select that stop, drag it sideways to move it. Double-click the bar to add a stop (up to 8), right-click to remove. Click the color box to open the color editor, alpha included."
+UiStrings.Vfx_GradientRemoveTip,選んだ点を削除（2 つは残ります）,Remove the selected stop (two always remain)
+UiStrings.Vfx_RangeMinTip,最小値（1 つの値のときは最大値も追従）,"Minimum (when it's a single value, the maximum follows)"
+UiStrings.Vfx_RangeMaxTip,最大値（パーティクルごとに最小〜最大の間でランダム）,Maximum (each particle picks a random value between min and max)
+UiStrings.Vfx_GroupTexture,画像,Texture
+UiStrings.Vfx_Texture,画像,Image
+UiStrings.Vfx_TexturePickTip,クリックすると、標準の画像とこの VFX に入れた画像から選びます（入れた画像は右クリックで削除）。,Click to choose from the built-in images and the images added to this VFX (right-click an added image to remove it).
+UiStrings.Vfx_TexturesBuiltin,標準（白 — 色は初期の色で）,"Built-in (white; color comes from the start color)"
+UiStrings.Vfx_TexturesOwn,この VFX の画像,Images in this VFX
+UiStrings.Vfx_TexturesOwnEmpty,まだありません。下のボタンで描画の文書か PNG から入れてください。,None yet. Add one from the Draw document or a PNG with the buttons below.
+UiStrings.Vfx_TextureRemove,この画像を削除,Remove this image
+UiStrings.Vfx_TextureFromLayer,今のレイヤー,Current layer
+UiStrings.Vfx_TextureFromLayerTip,描画タブの文書の今のレイヤー・今のフレームの画像（描いた部分だけ切り抜き）をこの VFX に入れ、このエミッターに使います。パーティクル画像を白で描くと初期の色で染められます。,Adds the current layer at the current frame of the Draw tab's document (cropped to what's drawn) to this VFX and uses it for this emitter. Draw particle images in white so the start color can tint them.
+UiStrings.Vfx_TextureFromFrames,文書のフレーム,Document frames
+UiStrings.Vfx_TextureFromFramesTip,描画タブの文書のすべてのフレーム（表示中のレイヤーを合成）をアニメーションのフレームとして入れます（すべて同じ範囲で切り抜くので揺れません）。フレームの送り方は下の欄で。,"Adds all frames of the Draw tab's document (visible layers merged) as animation frames, all cropped to the same area so they don't jitter. Set frame playback below."
+UiStrings.Vfx_TextureFromFile,PNG から画像を入れる,Add image from PNG
+UiStrings.Vfx_TextureFromFileTip,PNG ファイル 1 枚をこの VFX に入れ、このエミッターに使います。,Adds one PNG file to this VFX and uses it for this emitter.
+UiStrings.Vfx_TextureNoDocument,描画タブに開いている文書がありません。,No document is open in the Draw tab.
+UiStrings.Vfx_TextureEmpty,描かれたピクセルがありません。,There are no drawn pixels.
+UiStrings.Vfx_TextureTooBig,画像シートが大きすぎます（縦横 {max}px まで）。小さく描くかフレーム数を減らしてください。,The image sheet is too large (up to {max}px wide and high). Draw smaller or use fewer frames.
+UiStrings.Vfx_TextureTooMany,1 つの VFX に入れられる画像は {max} 枚までです。使わない画像を削除してください。,A VFX can hold up to {max} images. Remove unused ones.
+UiStrings.Vfx_TextureLoadError,画像を読み込めませんでした: {reason},Couldn't read the image: {reason}
+UiStrings.Vfx_FrameCount,{count} フレーム,{count} frames
+UiStrings.Vfx_FrameMode,フレームの送り,Frame playback
+UiStrings.Vfx_FrameModeTip,画像に複数のフレームがあるときの送り方,How frames advance when the image has several
+UiStrings.Vfx_FrameOverLifetime,寿命の間に 1 回,Once over lifetime
+UiStrings.Vfx_FrameFps,毎秒フレームで繰り返し,Loop at a frame rate
+UiStrings.Vfx_FrameRandom,ランダムな 1 フレーム,One random frame
+UiStrings.Vfx_FrameRate,毎秒フレーム,Frame rate
+UiStrings.Vfx_GroupTrail,尾,Trail
+UiStrings.Vfx_TrailOn,尾を描く,Draw a trail
+UiStrings.Vfx_TrailTip,パーティクルの後ろに通った跡を線で描きます（流れ星・剣の軌跡）。色はパーティクルの色に従います。,"Draws a line along where each particle has been (shooting stars, blade arcs). It uses the particle's color."
+UiStrings.Vfx_TrailLifetime,長さ,Length
+UiStrings.Vfx_TrailLifetimeTip,尾の長さ（秒 — これだけ前の位置まで）,Trail length (seconds: back to where the particle was this long ago)
+UiStrings.Vfx_TrailWidth,太さ,Width
+UiStrings.Vfx_TrailWidthTip,尾の太さ（px、先頭 — 末尾に向かって細くなる）,"Trail width (px at the head; it tapers toward the end)"
+UiStrings.Vfx_GroupSub,サブエミッター,Sub-emitter
+UiStrings.Vfx_SubTarget,発生させるエミッター,Emitter to spawn
+UiStrings.Vfx_SubNone,なし,None
+UiStrings.Vfx_SubInfo,このエミッターのパーティクルごとに別のエミッターのパーティクルを発生させます（花火がはじけて火花、雨粒のしぶき）。対象のエミッターは自分では放出せず、ここからだけ出ます。1 段階のみです（対象は自分のサブエミッターを持てません）。,"Each particle of this emitter spawns particles of another emitter (fireworks bursting into sparks, raindrops splashing). The target emitter doesn't emit on its own, only from here. Only one level is allowed (the target can't have its own sub-emitter)."
+UiStrings.Vfx_SubTrigger,タイミング,When
+UiStrings.Vfx_SubDeath,消えるとき,On death
+UiStrings.Vfx_SubBirth,生まれるとき,On birth
+UiStrings.Vfx_SubCount,個数,Count
+UiStrings.Vfx_SubIsTargetNote,このエミッターは他のエミッターの対象なので、サブエミッターを持てません。,"This emitter is another emitter's target, so it can't have a sub-emitter."
+UiStrings.Vfx_UnitSeconds,秒,s
+UiStrings.Vfx_UnitPerSecond,/秒,/s
+UiStrings.Vfx_UnitSpeed,px/s,px/s
+UiStrings.Vfx_UnitAccel,px/s²,px/s²
+UiStrings.Vfx_UnitDegPerSecond,°/s,°/s
+UiStrings.Vfx_UnitFps,fps,fps
+UiStrings.Vfx_ExportTitle,VFX の書き出し,Export VFX
+UiStrings.Vfx_ExportButton,書き出し,Export
+UiStrings.Vfx_ExportTarget,書き出し先,Target
+UiStrings.Vfx_TargetUnity,Unity プレハブ,Unity prefab
+UiStrings.Vfx_TargetUnityInfo,エミッターごとに Particle System の子オブジェクトを持つプレハブ（.prefab）と、マテリアル・画像（ポイントフィルター、圧縮なし）を書き出します。書き出し直しても GUID が同じなので、シーンに置いたプレハブのつながりは保たれます。フォルダーは Unity プロジェクトの Assets の中にしてください。,"Writes a prefab (.prefab) with one Particle System child object per emitter, plus materials and textures (point filter, no compression). Re-exporting keeps the same GUIDs, so prefabs placed in scenes stay linked. The folder must be inside a Unity project's Assets."
+UiStrings.Vfx_TargetGodot,Godot 4 シーン,Godot 4 scene
+UiStrings.Vfx_TargetGodotInfo,エミッターごとに GPUParticles2D ノード（ParticleProcessMaterial）を持つシーン（.tscn）と画像 PNG を書き出します。フォルダーが Godot プロジェクト（project.godot があるフォルダー）の中なら res:// パスでつなぎます。,"Writes a scene (.tscn) with one GPUParticles2D node (ParticleProcessMaterial) per emitter, plus PNG textures. If the folder is inside a Godot project (the folder with project.godot), references use res:// paths."
+UiStrings.Vfx_TargetSheet,スプライトシート,Sprite sheet
+UiStrings.Vfx_TargetSheetInfo,効果をフレーム画像に焼き込み、シート PNG 1 枚と JSON（フレームの位置・長さ・ピボット）で書き出します。パーティクルシステムのないエンジン・ツールでアニメーションとして使います。,"Bakes the effect into frame images and writes one sheet PNG plus a JSON (frame rectangles, durations, pivot). Use it as an animation in engines or tools without particle systems."
+UiStrings.Vfx_ExportLocation,場所,Location
+UiStrings.Vfx_ExportFolder,フォルダー,Folder
+UiStrings.Vfx_ExportBrowse,フォルダーを選ぶ,Choose folder
+UiStrings.Vfx_UnityProject,Unity プロジェクト…,Unity project…
+UiStrings.Vfx_UnityProjectTip,Unity Hub に登録されたプロジェクトを選び、その Assets フォルダー（中に VFX フォルダーがあればその中）に書き出します。,Pick a project registered in Unity Hub and export into its Assets folder (or its VFX folder if there is one).
+UiStrings.Vfx_GodotProject,Godot プロジェクト,Godot project
+UiStrings.Vfx_GodotProjectTip,Godot プロジェクトマネージャーの最近のプロジェクトから選び、そのフォルダーに書き出します。,Pick from the Godot project manager's recent projects and export into that folder.
+UiStrings.Vfx_GodotNoProjects,最近の Godot プロジェクトが見つかりません,No recent Godot projects found
+UiStrings.Vfx_ExportName,ファイル名,File name
+UiStrings.Vfx_ExportFps,毎秒フレーム,Frame rate
+UiStrings.Vfx_ExportFpsInfo,焼き込む毎秒フレーム数です。ループする効果は 1 周、1 回だけの効果は終わるまで（最大 10 秒）焼き込みます。,"Frames per second to bake. Looping effects bake one cycle; one-shot effects bake until they end (up to 10 s)."
+UiStrings.Vfx_ExportFiles,作るファイル,Files to write
+UiStrings.Vfx_ExportNoFolder,書き出すフォルダーを選んでください。,Choose a folder to export to.
+UiStrings.Vfx_ExportOverwrite,（上書き）,(overwrite)
+UiStrings.Vfx_ExportNotUnity,このフォルダーは Unity プロジェクトの Assets の中ではないようです。Unity がファイルを読むには Assets の中に書き出してください。,This folder doesn't seem to be inside a Unity project's Assets. Export inside Assets so Unity picks up the files.
+UiStrings.Vfx_ExportNotGodot,このフォルダーより上に project.godot がないため、画像は相対パスでつなぎます。Godot プロジェクトの中に書き出すと res:// パスでつなぎます。,"There's no project.godot above this folder, so textures are linked with relative paths. Export inside a Godot project to use res:// paths."
+UiStrings.Vfx_ExportOpenFolder,書き出し後にフォルダーを開く,Open the folder after exporting
+UiStrings.Vfx_ExportError,書き出せませんでした: {reason},Couldn't export: {reason}
+UiStrings.Vfx_ExportDone,{count} 個のファイルを書き出しました: {folder},Exported {count} files to {folder}
+UiStrings.Vfx_AssetsFilter,VFX,VFX
+UiStrings.Vfx_AssetsKind,VFX,VFX
+UiStrings.Vfx_AssetsContents,VFX {0} 個,VFX: {0}
+UiStrings.Vfx_AssetsEmitterCount,エミッター {0} 個,{0} emitters
+UiStrings.Vfx_AssetsOpen,VFX で開く,Open in VFX
+UiStrings.Vfx_AssetsOpenTip,この効果を 機能制作 タブの VFX ページで開きます,Open this effect on the VFX page of the Maker tab
+UiStrings.VfxAi_Title,VFX AI,VFX AI
+UiStrings.VfxAi_ButtonTip,右側のAIパネルを開閉します。作りたいエフェクトを言葉で頼むと、AIがこのタブにエフェクトを作り、プレビューを見ながら調整します（AIチャットと同じ Claude Code・Codex ログイン）。,Opens or closes the AI panel on the right. Describe the effect you want and the AI builds it in this tab and refines it while looking at the preview (same Claude Code or Codex login as the AI chat).
+UiStrings.VfxAi_Intro,作りたいパーティクルエフェクトを書いて送ってください（例：32pxキャラ用の炎の爆発、青い魔法のヒット、静かに降る雪）。AIがプリセットか今のエフェクトから始めて、エミッター・色・テクスチャを決め、プレビューを見ながら調整します。変更ごとに元に戻す1ステップです。Unity・Godot・スプライトシートへの書き出しは書き出しボタンで行います。,"Describe the particle effect you want (for example: a fiery explosion for a 32px character, a blue magic hit, gently falling snow). The AI starts from a preset or the current effect, sets emitters, colors and textures, and refines them while looking at the preview. Each change is one undo step. Exporting to Unity, Godot or a sprite sheet is done with the Export button."
+UiStrings.VfxAi_Watermark,例：小さなヒットの火花エフェクト（Enterで送信、Shift+Enterで改行）,"For example: a small hit spark effect (Enter to send, Shift+Enter for a new line)"
+UiStrings.VfxAi_AttachPreviewTip,エフェクトのプレビューを1枚添付します。,Attach a frame of the effect preview.
+UiStrings.VfxAi_NoPreview,まだ添付できるエフェクトの絵がありません。,The effect shows nothing to attach yet.
+UiStrings.Ai_Vfx_Closed,VFXタブが開いていません。ユーザーにVFXタブを開くよう頼んでください。,The VFX tab isn't open. Ask the user to open the VFX tab.
+UiStrings.Ai_Scope_VfxOnly,{tool}：VFX AIでは使えません。開いている絵を見ることと、VFXタブのエフェクトを変えることだけができます。,{tool}: not available in the VFX AI. It can only look at the open drawing and change the effect in the VFX tab.
+UiStrings.Ai_Vfx_Applied,VFXタブに適用しました：{name}（元に戻す1ステップ）。,Applied to the VFX tab: {name} (one undo step).
+UiStrings.Ai_Vfx_Picture,プレビュー帯：{frames}枚（{times}秒）、左から右へ、1枚 {width}×{height}px、{zoom}。,"Preview strip: {frames} frames at {times} s, left to right, each {width}×{height} px, {zoom}."
+UiStrings.Ai_Vfx_Warnings,調整した値：{list},Adjusted: {list}
+UiStrings.Ai_Vfx_NoEmitter,「{name}」というエミッターはありません。エミッター：{names},"There is no emitter named ""{name}"". Emitters: {names}"
+UiStrings.Ai_Vfx_NoPreset,「{id}」というプリセットはありません。list_vfx_presets を見てください。,"There is no preset ""{id}"". See list_vfx_presets."
+UiStrings.Ai_Vfx_BadArgs,値が正しくありません：{detail},Wrong value: {detail}
+UiStrings.Ai_Vfx_TextureSet,テクスチャ「{id}」を設定しました（{width}×{height}px、{frames}フレーム）、{zoom}。エミッターの texture をこの id にすると使われます。,"Texture ""{id}"" set ({width}×{height} px, {frames} frames), {zoom}. Set an emitter's texture to this id to use it."
+UiStrings.Vfx_GroupRibbon,リボン,Ribbon
+UiStrings.Vfx_Kind,種類,Kind
+UiStrings.Vfx_KindParticles,パーティクル,Particles
+UiStrings.Vfx_KindRibbon,リボン,Ribbon
+UiStrings.Vfx_KindTip,エミッターの種類：パーティクルの群れ、またはエフェクト位置が通った道を帯で描くリボン（剣の軌跡・移動の軌跡）。,"Emitter kind: a swarm of particles, or a ribbon that draws the path the effect position travelled as a band (sword-swing trails, movement streaks)."
+UiStrings.Vfx_KindInfo,リボンはエフェクトが動いているときだけ見えます。プレビュー上の動き（振り・ダッシュなど）を選ぶか、プレビューをドラッグしてください。アニメーションタブでは付けたオブジェクトに付いて動きます。Unity は Trail Renderer、Godot は Line2D として書き出します。,"A ribbon shows only while the effect moves: pick a motion (Swing, Dash …) above the preview or drag in the preview. In the Animation tab it follows the object it is attached to. Exported as a Trail Renderer (Unity) or a Line2D (Godot)."
+UiStrings.Vfx_RibbonLength,長さ,Length
+UiStrings.Vfx_RibbonLengthTip,リボンの長さ（秒）：この時間だけ前に通った位置まで帯が続きます。,Ribbon length in seconds: the band reaches back to where the effect was this long ago.
+UiStrings.Vfx_RibbonWidth,太さ,Width
+UiStrings.Vfx_RibbonWidthTip,先頭の太さ（px）。末尾に向かって 0 まで細くなります。,"Width at the head (px), tapering to 0 at the tail."
+UiStrings.Vfx_RibbonOffsetTip,エフェクト位置からリボンが通る点まで（px、y は上が +）。エフェクトと一緒に回ります — 剣先など。,"From the effect position to the point the ribbon follows (px, +y up). Rotates with the effect — e.g. the blade tip."
+UiStrings.Vfx_RibbonWorldInfo,オン：通った道がワールドに残って尾になります（通常）。オフ：帯がエフェクトと一緒に動きます。,On: the path stays in the world and forms a trail (usual). Off: the band moves along with the effect.
+UiStrings.Vfx_RibbonNote,色 = 開始色（最初の色）× 寿命による色（先頭 0 → 末尾 1）。,Colour = start colour (its first key) × colour over life (head 0 → tail 1).
+UiStrings.Vfx_RateOverDistance,距離あたり放出,Rate over distance
+UiStrings.Vfx_RateOverDistanceTip,エフェクト位置が 1px 動くごとに放出する数（毎秒の放出に加算）。,Particles emitted per pixel the effect position moves (added to the rate per second).
+UiStrings.Vfx_RateOverDistanceInfo,動いているときだけ放出します — 走るときの土ぼこり、ダッシュの残像。速く動いても通った道に均等に置かれます。Godot にはこの機能がなく、時間でのみ放出します。,"Emits only while moving — dust when running, dash afterimages. Particles are spread evenly along the path even at high speed. Godot has no equivalent and emits over time only."
+UiStrings.Vfx_UnitPerPixel,/px,/px
+UiStrings.Vfx_Pivot,ピボット,Pivot
+UiStrings.Vfx_PivotCentre,中央,Centre
+UiStrings.Vfx_PivotCentreTip,オン：画像の中央がピボットになります。,On: the centre of the picture is the pivot.
+UiStrings.Vfx_PivotTip,画像のピボット（左上から px、y は下が +）：この点がパーティクル位置に置かれ、この点を軸に回ります。,"Pivot of the picture (px from the top-left, +y down): this point sits on the particle position and the picture rotates around it."
+UiStrings.Vfx_TextureActor,対象の画像（残像）,Actor (afterimage)
+UiStrings.Vfx_TextureActorTip,各パーティクルが生まれるときに、エフェクトを付けた対象の今の画像を写し取って使います — 残像。アニメーションタブではオブジェクトの画像、ここでは参考画像（なければ仮のキャラクター）。,"Each particle captures the current picture of whatever the effect is attached to when it is born — afterimages. In the Animation tab that is the object's picture; here the reference image (or a stand-in character)."
+UiStrings.Vfx_TextureActorNote,エンジンに同じ機能がないため、Unity・Godot への書き出しではこのエミッターは除かれます。距離あたり放出と組み合わせると、動いたときに残像が残ります。,"Engines have no equivalent, so this emitter is left out of Unity and Godot exports. Combine it with rate over distance to leave afterimages while moving."
+UiStrings.Vfx_MotionNone,動きなし,No motion
+UiStrings.Vfx_MotionSwing,振り,Swing
+UiStrings.Vfx_MotionDash,ダッシュ,Dash
+UiStrings.Vfx_MotionCircle,円,Circle
+UiStrings.Vfx_MotionWalk,歩き,Walk
+UiStrings.Vfx_MotionTip,動きのプレビュー：エフェクト位置を決まった道に沿って動かし回して、ドラッグしなくてもリボン・距離あたり放出・残像を確認できます。参考画像（なければ仮のキャラクター）も一緒に動きます。,"Motion preview: moves and turns the effect position along a set path so ribbons, rate over distance and afterimages show without dragging. The reference image (or a stand-in character) moves along."
+UiStrings.Vfx_ExportNotes,異なる点,Differences
+UiStrings.Vfx_ExportNote_ActorSkipped,エミッター「{emitter}」は対象の画像（残像）を使うため、エンジンには書き出されません。,"Emitter '{emitter}' uses the actor picture (afterimage); engines have no equivalent, so it is not exported."
+UiStrings.Vfx_ExportNote_DistanceIgnored,「{emitter}」：Godot には距離による放出がないため、時間でのみ放出します。,"'{emitter}': Godot has no emission by distance; it emits over time only."
+UiStrings.Vfx_ExportNote_DistanceForcesWorld,「{emitter}」：Unity はワールド空間でのみ距離で放出するため、このエミッターをワールド空間にしました。,"'{emitter}': Unity emits by distance only in world space, so this emitter was switched to world space."
+UiStrings.Vfx_ExportNote_RibbonScript,リボン「{emitter}」は、通った位置を記録する短いスクリプト入りの Line2D として書き出します。,Ribbon '{emitter}' is a Line2D with a small script inside the scene that records the path.
+UiStrings.Vfx_ExportNote_RibbonWorldOnly,リボン「{emitter}」：Unity の TrailRenderer はワールド空間をオフにしても軌跡をワールドに残します。,"Ribbon '{emitter}': Unity's TrailRenderer always leaves its path in the world, even with world space off."
+UiStrings.Vfx_ExportNote_BirthSubEmitterApprox,「{emitter}」：Godot には誕生時のサブ放出がないため近似しました（親パーティクルの位置に集まりません）。,"'{emitter}': Godot has no on-birth sub-emitter, so it is approximated (children don't gather on their parent particle)."
+UiStrings.Vfx_ExportNote_TrailNeedsForward,「{emitter}」：パーティクルの尾は Forward+・Mobile レンダラーでのみ表示され、パーティクル画像の代わりに帯を描きます。,'{emitter}': particle trails show only in the Forward+ or Mobile renderer and replace the particle sprite with a band.
+UiStrings.Vfx_ExportNote_AnimationPlayerStarts,放出は AnimationPlayer が開始します（自動再生）。エディターでは AnimationPlayer を再生してプレビューしてください。,"Emission is started by the AnimationPlayer (autoplay). In the editor, play the AnimationPlayer to preview."
+UiStrings.Vfx_ExportNote_SheetActor,「{emitter}」：シートは対象の画像なしで焼くため、この残像エミッターは何も表示されません。,"'{emitter}': the sheet is baked without an actor picture, so this afterimage emitter shows nothing."
+UiStrings.Vfx_ExportNote_SheetStill,「{emitter}」：シートはエフェクトをその場で焼くため、リボン・距離あたり放出は現れません（動くエフェクトはアニメーションタブで使ってください）。,"'{emitter}': the sheet bakes the effect standing still, so ribbons and rate over distance do not appear (use moving effects in the Animation tab)."
+UiStrings.AnimFx_Vfx,VFX,VFX
+UiStrings.AnimFx_VfxTileTip,オブジェクトにドラッグ：効果 · Alt+ドラッグまたはオブジェクト一覧にドロップ：子オブジェクト,Drag onto an object: effect · Alt+drag or drop on the object list: child object
+UiStrings.AnimFx_VfxEmpty,VFX はまだありません。上の「VFX を作る」で作成してください。,No VFX yet. Make one with the Make VFX button above.
+UiStrings.AnimFx_VfxOpenTab,VFX を作る,Make VFX
+UiStrings.AnimFx_VfxOpenTabTip,機能制作 タブの VFX ページを開いて VFX を作成・編集します。保存した VFX がここに表示されます。,Opens the VFX page in the Maker tab to make and edit VFX. Saved VFX appear here.
+UiStrings.AnimFx_VfxInfo,自分の VFX と受け取った VFX です。タイムラインのオブジェクト行（ドロップしたフレームから）やステージ上のオブジェクト（現在のフレームから）にドラッグすると、そのオブジェクトの効果として追加されます。オブジェクトに付いて動き、効果バーのフレームの間再生されます。Alt を押しながらドロップするか、オブジェクト一覧の行にドロップすると、そのオブジェクトの下に子 VFX オブジェクトとして追加されます。オブジェクトのピボット位置に置かれる別のオブジェクトで、独自のキーを持ち、表示キーで放出を開始・停止します。ステージの空いた場所にドロップすると、そこに VFX オブジェクトを追加します。ダブルクリックで選択中のオブジェクトに追加します。剣の軌跡（リボンエミッター）、移動時の土ぼこり（距離あたり放出）、残像（対象の画像）はどちらの方法でも使えます。,"Your VFX and received VFX. Drag one onto an object row in the timeline (starts at the frame you drop on) or onto an object on the stage (starts at the current frame) to add it as an effect of that object: it follows the object and plays over the frames of the effect bar. Hold Alt while dropping, or drop onto a row of the object list, to add it as a child VFX object under that object instead: a separate object at the object's pivot with its own keys, whose Visible keys start and stop emission. Drop on an empty spot of the stage to add a VFX object there. Double-click adds it to the selected object. Sword trails (Ribbon emitters), dust while moving (rate over distance) and afterimages (Actor texture) work either way."
+UiStrings.AnimVfx_Info,VFX アセットのパーティクルです（コピーがアニメーションファイルに保存されます）。フレーム範囲の間放出し、最後のフレーム以降は新しいパーティクルを出さず、残りが消えていきます（タイムラインバーの薄くなる尾）。リボンエミッターは剣の軌跡を、距離あたり放出はオブジェクトが動くときの土ぼこりを、対象の画像を使うエミッターはオブジェクトの残像を残します。,"Particles from a VFX asset (a copy is saved in the animation file). Emission runs over the frame range; after the last frame no new particles appear and the rest fade out (the fading tail on the timeline bar). Ribbon emitters draw sword trails, rate over distance leaves dust while the object moves, and emitters using the Actor texture leave afterimages of the object."
+UiStrings.AnimVfx_ObjectGroup,VFX オブジェクト,VFX object
+UiStrings.AnimVfx_ObjectInfo,VFX オブジェクトは自身の位置と回転でパーティクルを出し、親に付いて動きます。表示中だけ放出するので、表示キーで放出を開始・停止します（出たパーティクルは自然に消えます）。ステージ上でパーティクルをクリックして選ぶことはできないので、オブジェクト一覧かタイムラインで選びます。対象の画像を使うエミッターは親オブジェクトの残像を残します。,A VFX object emits its particles at its own position and rotation and follows its parent. It emits only while it is visible: use Visible keys to start and stop emission (particles already out fade on their own). Its particles can't be clicked on the stage — select it in the object list or the timeline. Emitters using the Actor texture leave afterimages of the parent object.
+UiStrings.AnimVfx_Offset,取り付け位置,Attach point
+UiStrings.AnimVfx_OffsetTip,オブジェクトのピボットから見た VFX の位置（画像ピクセル、Y は下向き）。ステージのオレンジのハンドルをドラッグしても変えられます。,"Where the VFX sits, measured from the object's pivot in picture pixels (Y down). You can also drag the orange handle on the stage."
+UiStrings.AnimVfx_FollowRotation,回転に追従,Follow rotation
+UiStrings.AnimVfx_FollowRotationTip,オブジェクトが回転すると VFX も一緒に回転します（方向・形状・ローカルパーティクル）,"Turns the VFX with the object (directions, shapes and local particles)"
+UiStrings.AnimVfx_FrontTip,パーティクルをオブジェクトの画像の手前に描きます（オフ：奥）,Draws the particles in front of the object's picture (off: behind)
+UiStrings.AnimVfx_Seed,シード,Seed
+UiStrings.AnimVfx_SeedTip,パーティクルのランダムな模様を変えます,Changes the random pattern of the particles
+UiStrings.AnimVfx_Edit,VFX ページで編集,Edit on VFX page
+UiStrings.AnimVfx_EditTip,この VFX の元のアセットを開きます。そこで保存したら「アセットから更新」を押してください。,"Opens the VFX asset this came from. After saving it there, press Update from asset."
+UiStrings.AnimVfx_Update,アセットから更新,Update from asset
+UiStrings.AnimVfx_UpdateTip,VFX アセットの現在の内容をこのアニメーションにもう一度コピーします,Copies the current version of the VFX asset into this animation again
+UiStrings.AnimVfx_NoAsset,元の VFX アセットがありません（このアニメーション内のコピーはそのまま使えます）。,The source VFX asset is gone (the copy in this animation still works).
+UiStrings.AnimVfx_ToObject,子オブジェクトにする,Make child object
+UiStrings.AnimVfx_ToObjectTip,この効果をオブジェクトの下の VFX オブジェクトに変えます（独自のキーを持ち、フレーム範囲は表示キーになります）,"Turns this effect into a VFX object under the object (it gets its own keys; the frame range becomes Visible keys)"
+UiStrings.AnimVfx_ToEffect,親の効果にする,Make effect of parent
+UiStrings.AnimVfx_ToEffectTip,この VFX オブジェクトを親オブジェクトの効果に変えます（表示キーがフレーム範囲になります）,Turns this VFX object into an effect of its parent object (the Visible keys become the frame range)
+UiStrings.Anim_AddVfxObject,VFX オブジェクトを追加,Add VFX object
+UiStrings.AiPicker_Tip,AIとモデルを選びます。チャットの途中で切り替えても同じ会話が続きます。,Choose the AI and model. Switching mid-chat keeps the same conversation.
+UiStrings.AiPicker_Search,すべてのAI・モデルを検索…,Search all AIs and models…
+UiStrings.AiPicker_NoMatch,一致するモデルがありません。,No matching models.
+UiStrings.AiPicker_Login,ログイン,Sign in
+UiStrings.AiPicker_Install,インストール方法,Install
+UiStrings.AiPicker_Connect,接続,Connect
+UiStrings.AiPicker_NeedLogin,{name} にログインすると、このAIのモデルを選べます。,Sign in to {name} to choose its models.
+UiStrings.AiPicker_NeedCli,{product} がインストールされていません。,{product} isn't installed.
+UiStrings.AiPicker_NeedKey,{name} のAPIキーを入力するか、サーバーに接続すると使えます。,Add a {name} API key or connect to its server to use it.
+UiStrings.AiPicker_Effort,思考レベル,Effort
+UiStrings.AiPicker_EffortTip,高いほど長く考えて回答が良くなる場合がありますが、遅くなり使用量も増えます。既定 = CLIの設定値。,"Higher effort thinks longer and may answer better, but is slower and uses more of your quota. Default = the CLI's own setting."
+UiStrings.AiEffort_Default,既定,Default
+UiStrings.AiEffort_Low,低,Low
+UiStrings.AiEffort_Medium,中,Medium
+UiStrings.AiEffort_High,高,High
+UiStrings.AiEffort_XHigh,最高,Extra high
+UiStrings.AiEffort_Max,最大,Max
+UiStrings.Chat_EffortChanged,思考レベル: {level} — 次のメッセージから適用されます。,Effort: {level} — applies from the next message.
+UiStrings.Chat_ProviderSwitched,{name} · {model} に切り替えました。次のメッセージから、このAIがこれまでの会話を引き継ぎます。,"Switched to {name} · {model}. From the next message, this AI continues the conversation so far."
+UiStrings.Chat_History_Handoff,過去のチャットを開きました。{name} にはこのチャットを続けるセッションがないため、次のメッセージにこれまでの会話の要約を含めます。,"Opened a past chat. {name} has no session for this chat yet, so the next message includes a recap of the conversation so far."
+UiStrings.Chat_BackToChat,チャットに戻る,Back to chat
+UiStrings.Usage_Context,コンテキスト {percent}% 使用（{used} / {total} トークン）,Context {percent}% used ({used} / {total} tokens)
+UiStrings.Usage_ContextUnknown,コンテキストの使用量は、このチャットで最初の返信を受け取った後に表示されます。,Context usage appears after the first reply in this chat.
+UiStrings.Usage_Limit,{name}の上限 {percent}% 使用,{name} limit {percent}% used
+UiStrings.Usage_LimitReset,（{time} にリセット）," — resets {time}"
+UiStrings.Usage_Hours,{hours}時間,{hours}-hour
+UiStrings.Usage_Weekly,週間,Weekly
+UiStrings.Anim_VfxNote_HiddenWithOwner,「{name}」：エフェクトが残っている間にオブジェクトや親がオフになると、エンジンではパーティクルごとすぐに消えます（Chickxel は放出だけ止め、残ったパーティクルは消えていきます）。,"'{name}': if its object or a parent turns off while the effect is still showing, the engine removes the VFX at once, particles included (Chickxel only stops emission and lets the particles fade)."
+UiStrings.Anim_VfxNote_UnityPlayMode,VFX はオブジェクトの下にネストされたプレハブとして入り、アニメーションクリップがオンにして放出を止めます。パーティクルはプレイモードでのみ動きます（Animation ウィンドウで時間を動かすと止まった姿）。,VFX go in as nested prefabs under their objects; the animation clip turns them on and stops their emission. Particles move only in Play mode (scrubbing the Animation window shows them still).
+UiStrings.Anim_VfxNote_GodotMethodTracks,VFX はオブジェクトの下にシーンインスタンスとして入り、AnimationPlayer のメソッドトラックが開始・停止します。メソッドトラックはアニメーション再生中のみ動作し、エディターで時間を動かしたときは動きません。,"VFX go in as scene instances under their objects; method tracks of the AnimationPlayer start and stop them. Method tracks run only while the animation plays, not when scrubbing in the editor."
+UiStrings.Anim_VfxNote_DistanceAsTime,「{name}」/「{emitter}」：Godot には距離による放出がないため、このアニメーションでの平均の移動速度に合わせて時間で放出します。,"'{name}' / '{emitter}': Godot has no emission by distance, so it emits over time at the rate its average movement in this animation gives."
+UiStrings.Vfx_ExportPixelTitle,ピクセル版,Pixel version
+UiStrings.Vfx_ExportPixel,ピクセル版も書き出す（フレームごとのスプライト）,Also export the pixel version (frame-by-frame sprites)
+UiStrings.Vfx_ExportPixelInfo,エンジンのパーティクルはなめらかに動きます。ピクセル版はプレビューと同じように効果をピクセルのフレームに焼き込んだもので、分割したスプライトシート、アニメーション、そのまま置けるオブジェクト（Unity プレハブ · Godot シーン）を名前の末尾 _pixelart で書き出します。ピクセルがきっちり合う必要があるゲームに使ってください。下の毎秒フレームで焼き込みます。,"Particles in the engine move smoothly. The pixel version is the effect baked into pixel frames just like the preview: a sliced sprite sheet, an animation and a ready-to-place object (Unity prefab · Godot scene), named with _pixelart at the end. Use it in pixel-perfect games. It is baked at the frame rate below."
+UiStrings.Vfx_PropNone,素手,Empty hands
+UiStrings.Vfx_PropShortSword,ショートソード,Short sword
+UiStrings.Vfx_PropSword,ロングソード,Long sword
+UiStrings.Vfx_PropKatana,刀,Katana
+UiStrings.Vfx_PropAxe,斧,Axe
+UiStrings.Vfx_PropSpear,槍,Spear
+UiStrings.Vfx_PropStaff,魔法の杖,Magic staff
+UiStrings.Vfx_PropTip,振るときにひよこが持つもの：エフェクト位置が持ち手で、エフェクトの回転に合わせて回ります。既定のロングソードの切っ先は持ち手から13pxで、剣の軌跡プリセットのリボンのずらしと同じです。プレビュー専用で、エフェクトと一緒に保存されます。,"What the chick holds while swinging: the effect position is its grip and it turns with the effect rotation. The default long sword's tip is 13 px from the grip, matching the Sword Trail preset's ribbon offset. Only used for previews; saved with the effect."
+UiStrings.Vfx_MotionSpeedTip,動きの速さ（0.25～3倍）：歩き・振り・ダッシュ・円の速さを変えます。ひよこの歩みは歩いた距離に合わせるので足並みがそろいます。プレビュー専用で、エフェクトと一緒に保存されます。,"Motion speed (0.25–3×): changes how fast the walk, swing, dash and circle go. The chick's steps follow the distance walked, so its feet stay in step. Only used for previews; saved with the effect."
+UiStrings.Anim_RecordOnTip,録画中：ステージやインスペクターで変えた値が今のフレームのキーとして記録されます。押すと録画を止めて最初の状態を決めます。,Recording: changes on the stage or in the inspector become keys at the current frame. Click to stop recording and set up the starting pose instead.
+UiStrings.Anim_RecordOffTip,録画オフ：変えた値はキーを作らずに最初の状態になります（キーのある値はアニメーション全体が同じだけずれます）。押すと録画します。,Not recording: changes set the starting pose without making keys (a value that already has keys moves its whole animation by the same amount). Click to record.
+UiStrings.VfxLook_ChickxelTip,Chickxel 表示: 作ったとおりのエフェクトを表示します。,Chickxel look: shows the effect as you made it.
+UiStrings.VfxLook_UnityTip,Unity 表示: Unity に書き出したエフェクトが Unity(URP、リニア色空間)で見えるとおりに表示します。,"Unity look: shows the effect as the Unity export looks in Unity (URP, linear color space)."
+UiStrings.VfxLook_GodotTip,Godot 表示: Godot に書き出したエフェクトが Godot 4 で見えるとおりに表示します。,Godot look: shows the effect as the Godot export looks in Godot 4.
+UiStrings.VfxLook_Info,同じエフェクトでもエンジンごとに少しずつ描かれ方が違います。Unity・Godot 表示は書き出したエフェクトがそのエンジンで見えるとおりに再現します: リボンの太さの広がり方、抜け落ちる機能(残像、Godot の距離放出)、バーストが出るフレーム、ボックス形状の広がり、Unity のリニア色ブレンド(半透明が明るく見える)など。パーティクルの乱数はエンジンごとに違うため、粒の一つ一つではなく見た目・タイミング・形だけが一致します。書き出しとシートの焼き込みには影響しません。,"Each engine draws the same effect a little differently. The Unity and Godot looks imitate how the exported effect shows in that engine: how ribbon width spreads, features that drop out (afterimages, distance emission in Godot), the frame a burst appears on, how box shapes spread, and Unity's linear color blending (translucent parts look lighter). Particles use different random numbers in each engine, so only the style, timing and shapes match, not each particle. Exports and sprite sheets are not affected."
+UiStrings.Pixelate_RunStop,停止,Stop
+UiStrings.Pixelate_RunStopTip,実行中の整理・最適化を、残りのプリセットも含めてすべて止めます。,"Stops the cleanup and optimizing that are running now, including the remaining presets."
+UiStrings.Anim_VfxModePixels,"ピクセルフレーム（Chickxel と同じ）","Pixel frames (same as Chickxel)"
+UiStrings.Anim_VfxModeParticles,"エンジンのパーティクル","Engine particles"
+UiStrings.Anim_VfxModeInfo,"ピクセルフレーム：Chickxel が描く VFX をシーンのフレームごとに 1 枚のスプライトとしてそのまま焼き込むので、エンジンでも同じピクセルで見えます（Unity の Animation ウィンドウや Godot エディターで時間を動かしても）。このアニメーションに固定された絵なので、エンジンで VFX を編集することはできません。エンジンのパーティクル：VFX をエンジンのパーティクルシステム（Unity の Particle System・Trail Renderer、Godot の GPUParticles2D・Line2D）に変換します。エンジンで編集でき、なめらかに動きますが、見た目は Chickxel と異なり、パーティクルはゲームの実行中にだけ動きます。","Pixel frames: bakes each VFX exactly as Chickxel draws it, one sprite per scene frame, so the engine shows the same pixels (also when scrubbing the Unity Animation window or the Godot editor). The frames are fixed to this animation, so the VFX can't be edited in the engine. Engine particles: turns each VFX into the engine's particle systems (Unity Particle System and Trail Renderer, Godot GPUParticles2D and Line2D). You can edit it in the engine and it moves smoothly, but it looks different from Chickxel and particles move only while the game plays."
+UiStrings.ShapePen_AllShapes,すべての形状,All shapes
+UiStrings.ShapePen_AllShapesTip,セットのすべての形状を使います（既定）。形状タイルをクリックするとその形状だけを使い、Ctrl+クリック（Mac では ⌘）で離れたものも含めて複数を選べます。スタンプは選んだ形状の中から、指定した順序で使われます。,"Uses every shape in the set (default). Click a shape tile to use only that shape, or Ctrl+click (⌘ on Mac) to pick several, even ones that are not next to each other; stamps then go through the picked shapes in the chosen order."
+UiStrings.AnimFx_Slash,斬撃の軌跡,"Slash trail"
+UiStrings.AnimFx_Group,効果,Effect
+UiStrings.AnimFx_Color,色,Color
+UiStrings.AnimFx_Edge,縁の色,"Edge color"
+UiStrings.AnimFx_Trail,軌跡の長さ,"Trail length"
+UiStrings.AnimFx_Inner,帯の始まり,"Band start"
+UiStrings.AnimFx_Dither,古い部分を間引く,"Dither the old part"
+UiStrings.AnimFx_Pixel,絵のピクセルで塗る,"Paint in picture pixels"

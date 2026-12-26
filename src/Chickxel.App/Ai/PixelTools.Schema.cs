@@ -259,11 +259,12 @@ public sealed partial class PixelTools
             "layer"),
         Tool("list_skins",
             "List every layer that has more than one skin (top to bottom like the timeline). Every normal or part layer has its own skin list: " +
-            "alternative drawings of that layer (e.g. outfits, expressions). Only the active skin is visible and edited; the first skin is the base. " +
+            "alternative drawings of that layer (e.g. outfits, expressions, or variants of one kind such as crop species, items or monsters). Only the active skin is visible and edited; the first skin is the base. " +
             "Each skin shows only its own cels (nothing is borrowed from another skin). All reading and drawing tools work on the layer's active skin.",
             new JsonObject()),
         Tool("add_skin",
             "Add a skin to a layer; it becomes that layer's active skin, so following drawing on the layer goes to the new skin. " +
+            "A layer's skins share its frames: draw the new skin on the same frames, frame N being the same stage or moment as in the other skins (e.g. one skin per crop species over 4 growth-stage frames). " +
             "copy_active=true copies the active skin's drawings; otherwise it starts empty. " +
             "include_children=true adds a same-name skin to the layer and every descendant (all become active) and saves a skin preset of that name.",
             new JsonObject
@@ -378,6 +379,7 @@ public sealed partial class PixelTools
         .. Model3DToolDefinitions(),
         .. ImportSkinToolDefinitions(),
         .. AnimationToolDefinitions(),
+        .. VfxToolDefinitions(),
         .. ReferenceToolDefinitions(),
         .. GenerateToolDefinitions(),
         .. FolderToolDefinitions(),

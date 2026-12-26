@@ -350,8 +350,10 @@ public class CommunityClientTests
         var reports = new List<double>();
         var art = await client.UploadArtAsync(new ArtUpload([new ArtUploadImage(png, CommunityArtType.Png)], "Idle", "", [], project), new SyncProgress(reports.Add));
 
-        Assert.Equal(new CommunityArtProject("/files/projects/art2345art2345ab.chickxel", 300_000), art.Project);
+        Assert.Equal(new CommunityArtFile("/files/projects/art2345art2345ab.chickxel", 300_000), art.Project);
+        Assert.Null(art.Animation);
         var parts = Parts(Assert.Single(handler.Requests));
+        Assert.False(parts.ContainsKey("animation"));
         Assert.Equal(("art.png", "image/png"), (parts["file"].FileName, parts["file"].Type));
         Assert.Equal(png, parts["file"].Data);
         Assert.Equal(("project.chickxel", "application/zip"), (parts["project"].FileName, parts["project"].Type));
@@ -367,6 +369,35 @@ public class CommunityClientTests
         handler.Routes["POST /api/art"] = _ => Json(HttpStatusCode.Created,
             """{ "id": "art2345art2345ab", "title": "Idle", "image": { "url": "/a.png" }, "project": { "bytes": 5 } }""");
         Assert.Null((await client.UploadArtAsync(new ArtUpload([new ArtUploadImage(png, CommunityArtType.Png)], "Idle", "", []))).Project);
+    }
+
+    [Fact]
+    public async Task UploadArt_WithAnimation_SendsTheAnimationPart_AndReadsTheAnimationInfo()
+    {
+        var (client, handler, _) = Make();
+        handler.Routes["POST /api/art"] = _ => Json(HttpStatusCode.Created,
+            $$"""
+            { "id": "art2345art2345ab", "title": "Walk", "user": {{UserJson}},
+              "image": { "url": "/files/art/art2345art2345ab.gif", "width": 16, "height": 16, "frames": 40, "bytes": 900, "type": "gif" },
+              "project": null,
+              "animation": { "url": "/files/animations/art2345art2345ab.chickxel-anim", "bytes": 1234 } }
+            """);
+        byte[] gif = [7, 8, 9];
+        byte[] animation = Encoding.UTF8.GetBytes("""{"format":"chickxel-animation","version":1,"objects":[]}""");
+        var art = await client.UploadArtAsync(new ArtUpload([new ArtUploadImage(gif, CommunityArtType.Gif)], "Walk", "", [], Animation: animation));
+
+        Assert.Equal(new CommunityArtFile("/files/animations/art2345art2345ab.chickxel-anim", 1234), art.Animation);
+        Assert.Null(art.Project);
+        var parts = Parts(Assert.Single(handler.Requests));
+        Assert.Equal(("art.gif", "image/gif"), (parts["file"].FileName, parts["file"].Type));
+        Assert.Equal(("animation.chickxel-anim", "application/json"), (parts["animation"].FileName, parts["animation"].Type));
+        Assert.Equal(animation, parts["animation"].Data);
+        Assert.False(parts.ContainsKey("project"));
+
+        // 예전 서버(animation 칸 없음)나 주소가 없으면 없음
+        handler.Routes["POST /api/art"] = _ => Json(HttpStatusCode.Created,
+            """{ "id": "art2345art2345ab", "title": "Walk", "image": { "url": "/a.gif" }, "animation": { "bytes": 5 } }""");
+        Assert.Null((await client.UploadArtAsync(new ArtUpload([new ArtUploadImage(gif, CommunityArtType.Gif)], "Walk", "", [], Animation: animation))).Animation);
     }
 
     [Fact]

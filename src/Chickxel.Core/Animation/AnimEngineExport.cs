@@ -12,6 +12,15 @@ public enum AnimEngine
     Godot,
 }
 
+/// <summary>애니메이션 엔진 내보내기에서 VFX를 옮기는 방식.</summary>
+public enum AnimVfxMode
+{
+    /// <summary>픽셀 프레임: 치킥셀이 장면 프레임마다 그린 그림 그대로 스프라이트로 구워 넣음(이 애니메이션에 묶임 — 엔진에서 고칠 수 없음).</summary>
+    Pixels,
+    /// <summary>엔진 파티클: VFX를 엔진의 파티클 시스템으로 옮김(엔진에서 고칠 수 있고 매끄럽지만 모습이 다름).</summary>
+    Particles,
+}
+
 /// <summary>
 /// 애니메이션 장면 → 게임 엔진 네이티브 에셋. 그림은 한 장의 아틀라스(투명 가장자리 잘라 냄, 같은 그림은 하나), 움직임은 키를 늘리지 않은 곡선
 /// (우리 키 모양을 엔진 곡선으로 정확히 옮김 — <see cref="AnimCurves"/>), 계층은 장면 계층 그대로. 같은 장면을 다시 내보내면 내용이 같은 파일은 다시 쓰지 않는다.
@@ -22,23 +31,28 @@ public static partial class AnimEngineExport
 
     /// <summary>
     /// <paramref name="folder"/>에 <c>{name}.*</c>로 쓴다. 쓴 파일 경로(Unity는 <c>.meta</c>까지)를 <see cref="OutputPaths"/> 차례로 돌려준다.
-    /// 쓰지 못하면 <see cref="IOException"/>(권한 문제도 IOException으로 감쌈).
+    /// 다른 VFX 방식(<paramref name="vfx"/>가 아닌 것)으로 써 두었던 VFX 파일은 지운다. 쓰지 못하면 <see cref="IOException"/>(권한 문제도 IOException으로 감쌈).
     /// </summary>
     /// <param name="sources">Unity: 원본 문서가 내보낸 스프라이트 — 그림이 같은 프레임은 그것을 가리키고(피벗이 다르면 SpriteRenderer를 자식으로 옮겨 맞춤), 나머지만 <c>{name}.png</c> 아틀라스에 모은다(모두 찾으면 아틀라스를 쓰지 않음).</param>
-    public static IReadOnlyList<string> Export(AnimScene scene, string folder, string name, AnimEngine engine, AnimSourceSprites? sources = null)
+    /// <param name="vfx">VFX를 옮기는 방식(픽셀 프레임 — <see cref="WritePixelVfx"/>, 엔진 파티클 — <see cref="WriteUnityVfx"/>·<see cref="WriteGodotVfx"/>).</param>
+    public static IReadOnlyList<string> Export(AnimScene scene, string folder, string name, AnimEngine engine, AnimSourceSprites? sources = null,
+        AnimVfxMode vfx = AnimVfxMode.Pixels)
     {
         name = name.Normalize(); // 파일 이름은 NFC(FileNames.Stem)
         try
         {
             Directory.CreateDirectory(folder);
             var takes = Takes(scene, name);
+            var written = OutputPaths(scene, folder, name, engine, vfx);
             if (engine == AnimEngine.Unity)
             {
-                if (!ExportUnity(takes, folder, name, sources))
-                    return [.. OutputPaths(scene, folder, name, engine).Where(p => !p.StartsWith(Path.Combine(folder, name + PngExtension), StringComparison.OrdinalIgnoreCase))];
+                var parts = vfx == AnimVfxMode.Pixels ? WritePixelVfx(scene, takes, folder, name, engine) : WriteUnityVfx(scene, folder, name);
+                if (!ExportUnity(takes, folder, name, sources, parts))
+                    written = [.. written.Where(p => !p.StartsWith(Path.Combine(folder, name + PngExtension), StringComparison.OrdinalIgnoreCase))];
             }
-            else ExportGodot(takes, folder, name);
-            return OutputPaths(scene, folder, name, engine);
+            else ExportGodot(takes, folder, name, vfx == AnimVfxMode.Pixels ? WritePixelVfx(scene, takes, folder, name, engine) : WriteGodotVfx(scene, folder, name));
+            DeleteOtherVfxMode(scene, folder, name, engine, vfx, written);
+            return written;
         }
         catch (UnauthorizedAccessException ex)
         {
@@ -48,17 +62,17 @@ public static partial class AnimEngineExport
 
     /// <summary>
     /// <see cref="Export"/>가 쓸 파일 경로(덮어쓰기 확인용). Unity 클립은 애니메이션이 하나면 <c>{name}.anim</c>, 여럿이면 애니메이션마다
-    /// <c>{name}_{애니메이션 이름}.anim</c>(<see cref="ClipFileNames"/>).
+    /// <c>{name}_{애니메이션 이름}.anim</c>(<see cref="ClipFileNames"/>). VFX가 있으면 <c>{name}_VFX</c> 폴더의 VFX 파일까지(<paramref name="vfx"/> 방식대로).
     /// </summary>
-    public static IReadOnlyList<string> OutputPaths(AnimScene scene, string folder, string name, AnimEngine engine)
+    public static IReadOnlyList<string> OutputPaths(AnimScene scene, string folder, string name, AnimEngine engine, AnimVfxMode vfx = AnimVfxMode.Pixels)
     {
         name = name.Normalize();
         string P(string file) => Path.Combine(folder, file);
-        if (engine == AnimEngine.Godot) return [P(name + PngExtension), P(name + ProjectExport.GodotSceneExtension)];
+        if (engine == AnimEngine.Godot) return [P(name + PngExtension), P(name + ProjectExport.GodotSceneExtension), .. VfxOutputPaths(scene, folder, name, engine, vfx)];
         var files = new List<string> { name + PngExtension, name + ProjectExport.PrefabExtension };
         files.AddRange(ClipFileNames(scene, name).Select(c => c + ProjectExport.ClipExtension));
         files.Add(name + ProjectExport.ControllerExtension);
-        return files.SelectMany(f => new[] { P(f), UnityMeta.GetMetaPath(P(f)) }).ToList();
+        return [.. files.SelectMany(f => new[] { P(f), UnityMeta.GetMetaPath(P(f)) }), .. VfxOutputPaths(scene, folder, name, engine, vfx)];
     }
 
     /// <summary>애니메이션마다 엔진에서 쓸 이름(비면 "Animation", 겹치면 숫자 — 목록 차례).</summary>

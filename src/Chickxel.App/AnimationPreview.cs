@@ -443,7 +443,7 @@ internal sealed class AnimationPreview : DockPanel
                 using (ImageUtil.Pixelated(g))
                     g.DrawImage(BitmapOf(backdrop), new Rect(0, 0, backdrop.Width, backdrop.Height), new Rect(cx - w / 2, cy - h / 2, w, h));
             }
-            var quads = AnimRenderer.Layout(source, _owner._at, new AnimView(zoom, origin.X, origin.Y));
+            var quads = AnimRenderer.Layout(source, _owner._at, new AnimView(zoom, origin.X, origin.Y), look: VfxLookPicker.Current);
             AnimationStage.DrawQuads(g, quads, BitmapOf);
             foreach (var bmp in _owner._bitmaps.Values) bmp.Dispose();
             _owner._bitmaps = used;

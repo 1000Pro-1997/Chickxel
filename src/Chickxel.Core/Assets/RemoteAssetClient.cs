@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Globalization;
 using System.Net;
 using System.Text.Json.Nodes;
@@ -17,12 +18,16 @@ public sealed record RemoteClientOptions
     /// <summary>미리보기 디스크 cache 최대 바이트(넘으면 오래 안 쓴 것부터 지움).</summary>
     public long PreviewCacheBytes { get; init; } = 16 << 20;
     public AssetPackageLimits Limits { get; init; } = AssetPackageLimits.Default;
+    /// <summary>막 받은 목록을 다시 받지 않고 그대로 쓰는 시간(여러 화면이 잇달아 불러도 요청 한 번 — 서버도 그동안 같은 쪽을 낸다). 0이면 늘 받는다.</summary>
+    public TimeSpan CatalogReuse { get; init; } = TimeSpan.FromMinutes(5);
+    /// <summary>받아 둔 목록이 있어도 이만큼 지나면 모든 쪽을 다시 받는다(그 사이에는 새로 올라온 데까지만 받음 — 숨기거나 지운 패키지는 이때 빠진다).</summary>
+    public TimeSpan FullSyncEvery { get; init; } = TimeSpan.FromDays(7);
     public Func<TimeSpan, CancellationToken, Task> Delay { get; init; } = Task.Delay;
 }
 
 /// <summary>
-/// 원격 카탈로그 목록 하나: 패키지(모든 쪽을 합친 것), 받은 시각, cache에서 읽었는지, 받지 못한 까닭(받았으면 null).
-/// <see cref="Error"/>가 있으면 화면은 설치된 에셋과 이 (이전) 목록을 보이고 연결 문제를 알린다.
+/// 받아 둔 원격 카탈로그 목록 하나(업데이트 확인·에셋 찾기용 — <see cref="RemoteAssetClient.FetchCatalogAsync"/>): 패키지, 받은 시각, cache에서 읽었는지,
+/// 받지 못한 까닭(받았으면 null). <see cref="Error"/>가 있으면 화면은 설치된 에셋과 이 (이전) 목록을 보이고 연결 문제를 알린다.
 /// </summary>
 public sealed record RemoteCatalogSnapshot(IReadOnlyList<RemoteCatalogEntry> Packages, DateTime FetchedUtc, bool FromCache, RemoteAssetException? Error)
 {
@@ -38,7 +43,8 @@ public sealed record RemoteUpdate(AssetEntry Installed, RemoteCatalogEntry Remot
 /// 정적 원격 카탈로그 client(계획 9·10.2). 저장소(<see cref="AssetStore"/>)와 따로이고 <see cref="HttpClient"/>는 부르는 쪽이 준다(test는 가짜 handler).
 /// - 주소는 HTTPS만, 그리고 index와 같은 사이트(scheme + host + port)만 요청한다. 에셋 데이터 안의 주소는 요청하지 않는다.
 /// - 요청마다 시간 한도·최대 응답 크기가 있고, 연결 실패·시간 초과·5xx·408·429는 대기를 두 배씩 늘려 다시 시도한다. 취소는 바로 끝낸다.
-/// - 목록은 모든 쪽을 받은 뒤에만 쓰고 마지막 성공 목록을 <c>Cache/remote-catalog.json</c>에 둔다. 받지 못하면 cache 목록과 까닭을 돌려준다.
+/// - 서버가 거른 목록 쪽(<see cref="FetchPageAsync"/> — 종류·검색·태그·ID)은 한 쪽씩 받는다(앱은 패키지 하나 찾기 <see cref="FindPackageAsync"/>에 씀 — 상점 목록은 홈페이지에서 둘러봄).
+/// - 업데이트 확인용 목록(<see cref="FetchCatalogAsync"/>)은 <c>Cache/remote-catalog.json</c>에 두고 새로 올라온 데까지만 받아 합친다(없으면 모든 쪽). 받지 못하면 cache 목록과 까닭을 돌려준다.
 /// - 패키지는 index의 크기·SHA-256과 같을 때만 <c>Cache/downloads/</c>에 파일로 쓴다(설치는 부르는 쪽이 <see cref="AssetStore.Install"/>로).
 /// - 미리보기는 SHA-256 이름으로 <c>Cache/previews/</c>에 두고 <see cref="RemoteClientOptions.PreviewCacheBytes"/>를 넘으면 오래된 것부터 지운다.
 /// 통계나 식별 정보는 보내지 않는다(User-Agent에 앱 이름·버전만).
@@ -80,8 +86,18 @@ public sealed class RemoteAssetClient
 
     // ───────────── 목록 ─────────────
 
+    private readonly Lock _syncGate = new();
+    /// <summary>받는 중인 목록 맞추기(여러 화면이 함께 기다림).</summary>
+    private Task<RemoteCatalogSnapshot>? _sync;
+    /// <summary>이 실행에서 마지막으로 받은 목록과 그때(<see cref="Stopwatch.GetTimestamp"/>).</summary>
+    private RemoteCatalogSnapshot? _synced;
+    private long _syncedAt;
+
     /// <summary>마지막으로 받은 목록(cache). 없거나 손상됐거나 다른 index 주소의 것이면 null.</summary>
-    public RemoteCatalogSnapshot? LoadCache()
+    public RemoteCatalogSnapshot? LoadCache() => ReadCache()?.Snapshot;
+
+    /// <summary>cache 파일: 목록과 마지막으로 모든 쪽을 받은 때(예전 cache에는 없어 받은 때와 같게 본다).</summary>
+    private (RemoteCatalogSnapshot Snapshot, DateTime FullUtc)? ReadCache()
     {
         try
         {
@@ -90,8 +106,7 @@ public sealed class RemoteAssetClient
             if (AssetJson.Parse(File.ReadAllBytes(CachePath), CacheFileName, 16, 4096, issues) is not JsonObject o) return null;
             if (!AssetJson.TryInt(o["schemaVersion"], out int schema) || schema != CacheSchemaVersion) return null;
             if (AssetJson.String(o["indexUrl"]) != IndexUrl.AbsoluteUri) return null;
-            if (!DateTime.TryParse(AssetJson.String(o["fetchedAt"]), CultureInfo.InvariantCulture,
-                    DateTimeStyles.AdjustToUniversal | DateTimeStyles.AssumeUniversal, out var fetched)) return null;
+            if (!TryTime(o["fetchedAt"], out var fetched)) return null;
             var entries = new List<RemoteCatalogEntry>();
             foreach (var node in o["packages"] as JsonArray ?? [])
             {
@@ -101,7 +116,7 @@ public sealed class RemoteAssetClient
                 if (entry.Preview is { } preview) Resolve(IndexUrl, preview.Url);
                 entries.Add(entry);
             }
-            return new RemoteCatalogSnapshot(entries, fetched, FromCache: true, Error: null);
+            return (new RemoteCatalogSnapshot(entries, fetched, FromCache: true, Error: null), TryTime(o["fullAt"], out var full) ? full : fetched);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or RemoteAssetException)
         {
@@ -109,23 +124,104 @@ public sealed class RemoteAssetClient
         }
     }
 
+    private static bool TryTime(JsonNode? node, out DateTime utc)
+        => DateTime.TryParse(AssetJson.String(node), CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal | DateTimeStyles.AssumeUniversal, out utc);
+
     /// <summary>
-    /// 모든 index 쪽을 받아 목록을 만들고 cache에 쓴다. 받지 못하면(연결, 시간 초과, 틀린·미래 index) 예외 대신
-    /// cache 목록(없으면 빈 목록)과 <see cref="RemoteCatalogSnapshot.Error"/>를 돌려준다. 부르는 쪽의 취소만 예외다.
+    /// 받아 둔 목록을 온라인 목록에 맞춘다(업데이트 확인·에셋 찾기용 — 앱은 하루 한 번만 저절로 부른다. 패키지 하나는 <see cref="FindPackageAsync"/>).
+    /// 목록은 최근에 올린(업데이트한) 차례이므로, 받아 둔 목록이 있으면 첫 쪽부터 받다가 이미 같은 버전으로 아는 패키지를 만나면 멈추고 그때까지의 새 패키지·새 버전만
+    /// 합친다(보통 한 쪽). 받아 둔 목록이 없거나 <see cref="RemoteClientOptions.FullSyncEvery"/>가 지났으면 모든 쪽을 받는다(숨기거나 지운 패키지가 이때 빠짐).
+    /// 막 받은 목록(<see cref="RemoteClientOptions.CatalogReuse"/> 안)은 다시 받지 않고 그대로 돌려주고, 받는 중에 또 부르면 그 요청을 함께 기다린다.
+    /// 받지 못하면(연결, 시간 초과, 틀린·미래 index) 예외 대신 cache 목록(없으면 빈 목록)과 <see cref="RemoteCatalogSnapshot.Error"/>를 돌려준다.
+    /// 부르는 쪽의 취소만 예외다(받던 요청은 함께 기다리는 다른 화면을 위해 끝까지 간다).
     /// </summary>
-    public async Task<RemoteCatalogSnapshot> FetchCatalogAsync(CancellationToken cancellationToken = default)
+    public Task<RemoteCatalogSnapshot> FetchCatalogAsync(CancellationToken cancellationToken = default)
+    {
+        Task<RemoteCatalogSnapshot> task;
+        lock (_syncGate)
+        {
+            if (_synced is { } recent && Stopwatch.GetElapsedTime(_syncedAt) < _options.CatalogReuse) return Task.FromResult(recent);
+            // 다른 스레드에서: cache 파일 읽기와 JSON 풀기가 부른 쪽(UI 스레드)을 막지 않게
+            task = _sync ??= Task.Run(SyncAsync);
+        }
+        return task.WaitAsync(cancellationToken);
+    }
+
+    private async Task<RemoteCatalogSnapshot> SyncAsync()
     {
         try
         {
-            var entries = await FetchAllPagesAsync(cancellationToken).ConfigureAwait(false);
-            var snapshot = new RemoteCatalogSnapshot(entries, DateTime.UtcNow, FromCache: false, Error: null);
-            TrySaveCache(snapshot);
+            var snapshot = await SyncCoreAsync().ConfigureAwait(false);
+            lock (_syncGate)
+            {
+                if (snapshot.Error is null) (_synced, _syncedAt) = (snapshot, Stopwatch.GetTimestamp());
+            }
+            return snapshot;
+        }
+        finally
+        {
+            lock (_syncGate) _sync = null;
+        }
+    }
+
+    private async Task<RemoteCatalogSnapshot> SyncCoreAsync()
+    {
+        var cache = ReadCache();
+        try
+        {
+            var known = cache?.Snapshot.Packages ?? [];
+            bool full = known.Count == 0 || (DateTime.UtcNow - cache!.Value.FullUtc).Duration() >= _options.FullSyncEvery;
+            var entries = full
+                ? await FetchAllPagesAsync(CancellationToken.None).ConfigureAwait(false)
+                : await FetchChangedAsync(known, CancellationToken.None).ConfigureAwait(false);
+            var now = DateTime.UtcNow;
+            var snapshot = new RemoteCatalogSnapshot(entries, now, FromCache: false, Error: null);
+            TrySaveCache(snapshot, full ? now : cache!.Value.FullUtc);
             return snapshot;
         }
         catch (RemoteAssetException ex)
         {
-            return (LoadCache() ?? RemoteCatalogSnapshot.Empty(null)) with { Error = ex };
+            return (cache?.Snapshot ?? RemoteCatalogSnapshot.Empty(null)) with { Error = ex };
         }
+    }
+
+    /// <summary>
+    /// 목록 한 쪽(<paramref name="page"/>, 1부터)을 서버가 거른 조건(<paramref name="query"/>)으로 받는다(모든 쪽을 한꺼번에 받지 않음).
+    /// 패키지·미리보기 주소는 같은 사이트의 HTTPS 절대 주소로 바꿔 돌려주고, <see cref="RemoteCatalogPage.Next"/>가 null이면 마지막 쪽이다.
+    /// 받지 못하면 <see cref="RemoteAssetException"/>(cache는 쓰지 않음).
+    /// </summary>
+    public async Task<RemoteCatalogPage> FetchPageAsync(RemoteCatalogQuery query, int page, CancellationToken cancellationToken = default)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(page, 1);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(page, RemoteCatalogFormat.MaxPages);
+        var url = Resolve(IndexUrl, RemoteCatalogFormat.PageName(page) + query.ToQueryString());
+        return await ReadPageAsync(url, page, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// 패키지 하나를 ID로 찾는다(홈페이지 링크로 연 패키지, 프로젝트가 가리키는 상점 패키지 — 목록을 다 받지 않고 그 패키지만 물음).
+    /// 목록에 없으면(숨김·지움, 틀린 ID 포함) null, 받지 못하면 <see cref="RemoteAssetException"/>.
+    /// </summary>
+    public async Task<RemoteCatalogEntry?> FindPackageAsync(string id, CancellationToken cancellationToken = default)
+    {
+        if (!AssetManifest.IsValidId(id)) return null;
+        var page = await FetchPageAsync(new RemoteCatalogQuery { Ids = [id] }, 1, cancellationToken).ConfigureAwait(false);
+        return page.Packages.FirstOrDefault(entry => entry.Id == id);
+    }
+
+    /// <summary>쪽 하나를 받아 읽는다: 쪽 번호가 맞아야 하고(돌고 도는 next, 섞인 배포를 막음), 항목의 주소는 그 쪽 주소 기준으로 풀어 절대 주소로 바꾼다.</summary>
+    private async Task<RemoteCatalogPage> ReadPageAsync(Uri url, int expectedPage, CancellationToken cancellationToken)
+    {
+        byte[] data = await GetAsync(url, RemoteCatalogFormat.MaxPageBytes, null, _options.IndexTimeout, null, cancellationToken).ConfigureAwait(false);
+        var page = RemoteCatalogFormat.Read(data);
+        if (page.Page != expectedPage) throw new RemoteAssetException(RemoteIssueCode.InvalidIndex, "page");
+        var entries = new List<RemoteCatalogEntry>(page.Packages.Count);
+        foreach (var entry in page.Packages)
+        {
+            var preview = entry.Preview is { } p ? p with { Url = Resolve(url, p.Url).AbsoluteUri } : null;
+            entries.Add(entry with { Package = entry.Package with { Url = Resolve(url, entry.Package.Url).AbsoluteUri }, Preview = preview });
+        }
+        return page with { Packages = entries, Next = page.Next is { } next ? Resolve(url, next).AbsoluteUri : null };
     }
 
     private async Task<List<RemoteCatalogEntry>> FetchAllPagesAsync(CancellationToken cancellationToken)
@@ -136,26 +232,55 @@ public sealed class RemoteAssetClient
         int expectedPage = 1, pageCount = 0, total = 0;
         while (url is not null)
         {
-            byte[] data = await GetAsync(url, RemoteCatalogFormat.MaxPageBytes, null, _options.IndexTimeout, null, cancellationToken).ConfigureAwait(false);
-            var page = RemoteCatalogFormat.Read(data);
-            // 쪽 번호가 이어지고 쪽 수·전체 수가 첫 쪽과 같아야 한다(돌고 도는 next, 섞인 배포를 막음).
-            if (page.Page != expectedPage) throw new RemoteAssetException(RemoteIssueCode.InvalidIndex, "page");
+            var page = await ReadPageAsync(url, expectedPage, cancellationToken).ConfigureAwait(false);
+            // 쪽 수·전체 수가 첫 쪽과 같아야 한다(받는 사이 목록이 바뀜 — 다음에 다시 받는다).
             if (expectedPage == 1) (pageCount, total) = (page.PageCount, page.TotalCount);
             else if (page.PageCount != pageCount || page.TotalCount != total) throw new RemoteAssetException(RemoteIssueCode.InvalidIndex, "pageCount");
             foreach (var entry in page.Packages)
             {
                 if (!ids.Add(entry.Id)) throw new RemoteAssetException(RemoteIssueCode.InvalidIndex, entry.Id);
-                var preview = entry.Preview is { } p ? p with { Url = Resolve(url, p.Url).AbsoluteUri } : null;
-                entries.Add(entry with { Package = entry.Package with { Url = Resolve(url, entry.Package.Url).AbsoluteUri }, Preview = preview });
+                entries.Add(entry);
             }
-            url = page.Next is { } next ? Resolve(url, next) : null;
+            url = page.Next is { } next ? new Uri(next) : null;
             expectedPage++;
         }
         if (entries.Count != total) throw new RemoteAssetException(RemoteIssueCode.InvalidIndex, "totalCount");
         return entries;
     }
 
-    private void TrySaveCache(RemoteCatalogSnapshot snapshot)
+    /// <summary>
+    /// 받아 둔 목록(<paramref name="known"/>)이 있을 때: 첫 쪽부터 받다가 이미 같은 버전으로 아는 패키지를 만나면 멈춘다 — 목록이 최근에 올린 차례라 그 뒤는
+    /// 지난번에 받은 그대로다. 그때까지 본 새 패키지·새 버전을 앞에 두고 나머지 받아 둔 목록을 뒤에 잇는다(바뀐 것이 없으면 받아 둔 목록 그대로).
+    /// </summary>
+    private async Task<IReadOnlyList<RemoteCatalogEntry>> FetchChangedAsync(IReadOnlyList<RemoteCatalogEntry> known, CancellationToken cancellationToken)
+    {
+        var versions = new Dictionary<string, string>(known.Count, StringComparer.Ordinal);
+        foreach (var entry in known) versions.TryAdd(entry.Id, entry.Version);
+        var changed = new List<RemoteCatalogEntry>();
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        Uri? url = IndexUrl;
+        for (int number = 1; url is not null; number++)
+        {
+            var page = await ReadPageAsync(url, number, cancellationToken).ConfigureAwait(false);
+            foreach (var entry in page.Packages)
+            {
+                if (versions.TryGetValue(entry.Id, out string? version) && version == entry.Version) return Merged();
+                // 받는 사이 새로 올라온 것이 있으면 목록이 한 칸씩 밀려 같은 패키지가 두 쪽에 걸칠 수 있다
+                if (seen.Add(entry.Id)) changed.Add(entry);
+            }
+            url = page.Next is { } next ? new Uri(next) : null;
+        }
+        return Merged();
+
+        IReadOnlyList<RemoteCatalogEntry> Merged()
+        {
+            if (changed.Count == 0) return known;
+            changed.AddRange(known.Where(entry => !seen.Contains(entry.Id)));
+            return changed;
+        }
+    }
+
+    private void TrySaveCache(RemoteCatalogSnapshot snapshot, DateTime fullUtc)
     {
         try
         {
@@ -165,6 +290,7 @@ public sealed class RemoteAssetClient
                 ["schemaVersion"] = CacheSchemaVersion,
                 ["indexUrl"] = IndexUrl.AbsoluteUri,
                 ["fetchedAt"] = snapshot.FetchedUtc.ToString("O", CultureInfo.InvariantCulture),
+                ["fullAt"] = fullUtc.ToString("O", CultureInfo.InvariantCulture),
                 ["packages"] = new JsonArray(snapshot.Packages.Select(entry => (JsonNode)RemoteCatalogFormat.WriteEntry(entry)).ToArray()),
             }));
         }

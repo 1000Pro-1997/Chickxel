@@ -8,19 +8,28 @@ using Chickxel.Core.IO;
 namespace Chickxel.App.Ai;
 
 /// <summary>
-/// AI 대화 하나의 화면 없는 진행: CLI 세션과 그 경로, 지금 대화(<see cref="SavedChat"/>)와 저장할 줄, 차례(보내기 · 스트리밍 글 · 도구 호출 · 멈춤 · 끝 줄),
-/// 차례 끝 저장(<see cref="ChatSaveQueue"/>)과 마지막으로 보던 대화 기억을 맡는다. AI 채팅 창의 탭과 도구 AI 칸(<see cref="ToolAiPanel"/>)이 함께 쓴다.
-/// 세션 이벤트는 지금 세션 것만, 차례 이벤트는 차례가 도는 동안만 화면 쪽 이벤트로 넘기고, 화면은 그것을 받아 그린다(모두 UI 스레드).
+/// AI 대화 하나의 화면 없는 진행: AI마다의 CLI 세션과 그 경로, 지금 대화(<see cref="SavedChat"/>)와 저장할 줄, 차례(보내기 · 스트리밍 글 · 도구 호출 · 멈춤 · 끝 줄),
+/// 차례 끝 저장(<see cref="ChatSaveQueue"/>)과 마지막으로 보던 대화 기억을 맡는다. AI 채팅 창과 도구 AI 칸(<see cref="ToolAiPanel"/>)이 함께 쓴다.
+/// 한 대화를 여러 AI가 번갈아 이어 간다: 메시지는 지금 고른 AI(<see cref="Provider"/>)의 세션으로 보내고, 그 AI가 이 대화에서 쓰던 CLI 세션이 있으면 이어 가며
+/// (없으면 새 세션), 그 세션이 보지 못한 대화(다른 AI와 나눈 차례)는 정리해 앞에 붙인다(<see cref="ChatRecap.Prepare"/>). 모델·생각 정도는 보낼 때 맞춘다.
+/// 차례 이벤트는 차례를 도는 세션 것만, 차례가 도는 동안만 화면 쪽 이벤트로 넘기고, 화면은 그것을 받아 그린다(모두 UI 스레드).
 /// 저장할 줄은 여기서 넣는다: 답 글·도구 줄·끝 줄. 화면이 그리는 안내·오류·캔버스 모습 같은 줄은 화면이 <see cref="Record"/>로 넣는다.
 /// </summary>
 internal sealed class AiChatSession
 {
-    private readonly Func<AiProvider> _provider;
+    /// <summary>AI 하나의 CLI 세션과 그것을 띄운 실행 파일.</summary>
+    private sealed class Link
+    {
+        public IChatSession? Session;
+        public string? CliPath;
+    }
+
     private readonly AppSettings _settings;
     private readonly ChatSaveQueue _saves;
-    private readonly Func<Dictionary<string, string>> _lastOpen;
+    private readonly string _lastOpenKey;
     private readonly bool _saveLastOpen;
     private readonly Func<ToolUseInfo, string> _toolText;
+    private readonly Dictionary<AiProvider, Link> _links = new();
     private readonly Stopwatch _clock = new();
     /// <summary>스트리밍 중인 답 글(열린 블록이 있을 때만).</summary>
     private readonly StringBuilder _stream = new();
@@ -31,19 +40,21 @@ internal sealed class AiChatSession
     private bool _continued;
     /// <summary>이 차례에서 이어 보내기 전까지 쓴 비용.</summary>
     private double _earlierCostUsd;
+    /// <summary>도는(또는 마지막) 차례의 AI와 세션.</summary>
+    private AiProvider? _turnProvider;
+    private IChatSession? _turnSession;
 
-    /// <param name="provider">지금 AI(칸에서 바꿀 수 있음).</param>
+    /// <param name="provider">처음 고른 AI.</param>
     /// <param name="saves">대화 보관소와 밀린 저장 줄(창 하나가 여러 대화와 함께 쓸 수 있음).</param>
-    /// <param name="lastOpen">설정의 "AI id → 마지막으로 보던 대화 id" 표(없으면 만들어 돌려줌).</param>
+    /// <param name="lastOpenKey">설정의 "마지막으로 보던 대화" 표(<see cref="AppSettings.LastOpenChats"/>)에서 이 보관소의 칸 이름.</param>
     /// <param name="saveLastOpen">마지막으로 보던 대화를 바꿀 때 설정을 바로 저장한다.</param>
     /// <param name="toolText">도구 호출 줄의 글(저장할 줄에도 씀).</param>
-    public AiChatSession(Func<AiProvider> provider, AppSettings settings, ChatSaveQueue saves, Func<Dictionary<string, string>> lastOpen, bool saveLastOpen,
-        Func<ToolUseInfo, string> toolText)
+    public AiChatSession(AiProvider provider, AppSettings settings, ChatSaveQueue saves, string lastOpenKey, bool saveLastOpen, Func<ToolUseInfo, string> toolText)
     {
-        _provider = provider;
+        Provider = provider;
         _settings = settings;
         _saves = saves;
-        _lastOpen = lastOpen;
+        _lastOpenKey = lastOpenKey;
         _saveLastOpen = saveLastOpen;
         _toolText = toolText;
     }
@@ -57,21 +68,35 @@ internal sealed class AiChatSession
         public TimeSpan Elapsed => Stopwatch.GetElapsedTime(Started);
     }
 
-    public IChatSession? Session { get; private set; }
-    /// <summary>세션을 띄운 CLI 실행 파일(설정에서 바뀌면 다시 확인).</summary>
-    public string? CliPath { get; set; }
+    /// <summary>다음 메시지를 받을 AI(고르기 칸에서 바꿈 — 도는 차례는 그대로 이어지고 다음 메시지부터).</summary>
+    public AiProvider Provider { get; set; }
+    /// <summary>고른 AI의 세션(아직 띄우지 않았으면 null).</summary>
+    public IChatSession? Session => SessionOf(Provider);
+    /// <summary>고른 AI의 세션을 띄운 CLI 실행 파일.</summary>
+    public string? CliPath => CliPathOf(Provider);
     /// <summary>지금 대화(저장한 적이 있거나 첫 메시지를 보낸 대화). null = 아직 시작하지 않음.</summary>
     public SavedChat? Chat { get; private set; }
     /// <summary>지금 대화에 그린 줄(저장할 내용).</summary>
     public List<ChatItem> Items { get; private set; } = new();
     /// <summary>차례가 도는 중.</summary>
     public bool IsRunning { get; private set; }
+    /// <summary>도는(또는 마지막) 차례를 받은 AI.</summary>
+    public AiProvider? TurnProvider => _turnProvider;
     /// <summary>도는(또는 마지막) 차례가 시작된 뒤 걸린 시간.</summary>
     public TimeSpan TurnElapsed => _clock.Elapsed;
     /// <summary>열린 스트리밍 답 글(없으면 빈 글).</summary>
     public string StreamText => _stream.ToString();
-    /// <summary>CLI 경로가 세션을 띄운 뒤 바뀌었는지(설정에서 바꿈 — 다시 확인해야 함).</summary>
-    public bool CliPathChanged => CliPath != _provider().Locate(_settings);
+    /// <summary>고른 AI가 이 대화를 새 CLI 세션으로 시작하게 되는지(이 대화에서 그 AI의 세션이 없음 — 도구 AI 칸은 그때 규칙을 다시 붙임).</summary>
+    public bool NextTurnIsFresh => Chat?.Sessions?.ContainsKey(Provider.Id) != true;
+
+    /// <summary>그 AI의 세션(없으면 null).</summary>
+    public IChatSession? SessionOf(AiProvider provider) => _links.GetValueOrDefault(provider)?.Session;
+
+    /// <summary>그 AI의 세션을 띄운 CLI 실행 파일(없으면 null).</summary>
+    public string? CliPathOf(AiProvider provider) => _links.GetValueOrDefault(provider)?.CliPath;
+
+    /// <summary>그 AI의 CLI 경로가 세션을 띄운 뒤 바뀌었는지(설정에서 바꿈 — 다시 확인해야 함).</summary>
+    public bool CliPathChanged(AiProvider provider) => CliPathOf(provider) != provider.Locate(_settings);
 
     /// <summary>
     /// 차례가 오류 없이 끝날 때 같은 차례로 이어 보낼 메시지(글 + PNG). null이면 끝낸다. 만들거나 보내다 실패하면 그 글로 차례를 끝낸다.
@@ -106,36 +131,59 @@ internal sealed class AiChatSession
     public event Action<string>? Notice;
     /// <summary>CLI가 편집기 MCP에 연결하지 못함(글 끝에 세션의 CLI 경로).</summary>
     public event Action<string>? McpProblem;
-    /// <summary>로그인이 풀림(다시 확인).</summary>
-    public event Action? LoginLost;
-    /// <summary>CLI가 알려 준 실제 모델을 설정에 남김(모델 목록을 다시 채움).</summary>
-    public event Action? ModelRemembered;
+    /// <summary>그 AI의 로그인이 풀림(다시 확인).</summary>
+    public event Action<AiProvider>? LoginLost;
+    /// <summary>CLI가 알려 준 실제 모델을 설정에 남김(그 AI의 모델 목록을 다시 채움).</summary>
+    public event Action<AiProvider>? ModelRemembered;
+    /// <summary>그 AI의 사용량(문맥·사용 한도)이 바뀜(<see cref="UsageOf"/>).</summary>
+    public event Action<AiProvider>? UsageChanged;
+
+    /// <summary>AI마다 마지막으로 알게 된 사용량(문맥은 지금 대화의 것만 — 대화를 바꾸면 비움, 사용 한도는 계정 것이라 남김).</summary>
+    private readonly Dictionary<AiProvider, AiUsage> _usage = new();
+
+    /// <summary>그 AI의 사용량(모르면 null).</summary>
+    public AiUsage? UsageOf(AiProvider provider) => _usage.GetValueOrDefault(provider);
+
+    /// <summary>대화가 바뀜: 모든 AI의 문맥 사용량을 비운다(사용 한도는 남김).</summary>
+    private void ForgetContext()
+    {
+        foreach (var (provider, usage) in _usage.ToList())
+        {
+            if (usage.ContextTokens is null) continue;
+            _usage[provider] = usage with { ContextTokens = null };
+            UsageChanged?.Invoke(provider);
+        }
+    }
+
     /// <summary>대화를 저장하지 못함(그 글).</summary>
     public event Action<string>? SaveFailed;
 
     // ───────────── 세션 ─────────────
 
-    /// <summary>새 세션을 붙인다(앞 세션은 끝냄). 이벤트는 이 세션이 지금 세션인 동안만 넘긴다.</summary>
-    public void Attach(IChatSession s, string? model)
+    /// <summary>그 AI의 새 세션을 붙인다(앞 세션은 끝냄). <paramref name="cliPath"/>: 세션을 띄운 CLI 실행 파일.</summary>
+    public void Attach(AiProvider provider, IChatSession s, string? cliPath)
     {
-        Session?.Dispose();
-        Session = s;
-        s.Model = model;
-        var sessionPath = CliPath;
+        if (!_links.TryGetValue(provider, out var link)) _links[provider] = link = new Link();
+        if (ReferenceEquals(link.Session, _turnSession)) StopTurn();
+        link.Session?.Dispose();
+        link.Session = s;
+        link.CliPath = cliPath;
+        s.Model = provider.GetModel(_settings);
+        s.Effort = provider.GetEffort(_settings);
         s.TextStarted += () =>
         {
-            if (IsCurrent(s) && IsRunning) OpenStream();
+            if (InTurn(s)) OpenStream();
         };
         s.TextDelta += delta =>
         {
-            if (!IsCurrent(s) || !IsRunning) return;
+            if (!InTurn(s)) return;
             if (!_streamOpen) OpenStream();
             _stream.Append(delta);
             StreamChanged?.Invoke();
         };
         s.AssistantText += text =>
         {
-            if (!IsCurrent(s) || !IsRunning || text.Length == 0) return;
+            if (!InTurn(s) || text.Length == 0) return;
             _streamOpen = false;
             _stream.Clear();
             Answer?.Invoke(text);
@@ -143,7 +191,7 @@ internal sealed class AiChatSession
         };
         s.ToolUse += info =>
         {
-            if (!IsCurrent(s) || !IsRunning) return;
+            if (!InTurn(s)) return;
             CloseStream();
             var call = new ToolCall(info.Name, new ChatItem { Kind = ChatItemKind.Tool, Text = _toolText(info) }, Stopwatch.GetTimestamp());
             if (info.Id.Length > 0) _tools[info.Id] = call;
@@ -152,25 +200,25 @@ internal sealed class AiChatSession
         };
         s.BlockStarted += (kind, name) =>
         {
-            if (IsCurrent(s) && IsRunning) BlockStarted?.Invoke(kind, name);
+            if (InTurn(s)) BlockStarted?.Invoke(kind, name);
         };
         s.BlockProgress += chars =>
         {
-            if (IsCurrent(s)) BlockProgress?.Invoke(chars);
+            if (InTurn(s)) BlockProgress?.Invoke(chars);
         };
         s.ToolResult += info =>
         {
-            if (!IsCurrent(s) || !IsRunning) return;
+            if (!InTurn(s)) return;
             _tools.Remove(info.ToolUseId, out var call);
             ToolFinished?.Invoke(info, call);
         };
         s.TurnCompleted += r =>
         {
-            if (!IsCurrent(s)) return;
+            if (!IsAttached(s)) return;
             string? error = r.IsError
                 ? string.Format(CultureInfo.CurrentCulture, UiStrings.S_ChatWindow_HookSession_E1F3DD4697, string.IsNullOrWhiteSpace(r.Text) ? r.Subtype ?? UiStrings.S_ChatWindow_HookSession_365CF8E859 : r.Text)
                 : null;
-            if (IsRunning && error is null && FollowUp is { } followUp)
+            if (InTurn(s) && error is null && FollowUp is { } followUp)
             {
                 try
                 {
@@ -188,75 +236,96 @@ internal sealed class AiChatSession
                     error = ex.Message;
                 }
             }
-            if (IsRunning) EndTurn(error, r, cancelled: false);
+            if (InTurn(s)) EndTurn(error, r, cancelled: false);
             else if (error is not null) Problem?.Invoke(error);
-            if (r.NeedsLogin) LoginLost?.Invoke();
+            if (r.NeedsLogin) LoginLost?.Invoke(provider);
         };
         s.Exited += info =>
         {
-            if (!IsCurrent(s)) return;
-            var message = string.Format(CultureInfo.CurrentCulture, UiStrings.S_ChatWindow_HookSession_5674519D81, _provider().Name, info.ExitCode);
+            if (!IsAttached(s)) return;
+            var message = string.Format(CultureInfo.CurrentCulture, UiStrings.S_ChatWindow_HookSession_5674519D81, provider.Name, info.ExitCode);
             if (info.StderrTail.Length > 0) message += "\n" + info.StderrTail;
-            if (IsRunning) EndTurn(message, null, cancelled: false);
+            if (InTurn(s)) EndTurn(message, null, cancelled: false);
             else Problem?.Invoke(message);
         };
         s.Notice += text =>
         {
-            if (IsCurrent(s)) Notice?.Invoke(text);
+            if (IsAttached(s)) Notice?.Invoke(text);
         };
         s.McpProblem += text =>
         {
-            if (IsCurrent(s)) McpProblem?.Invoke(text + "\n" + UiStrings.FormatChat_McpCliPath(path: sessionPath ?? UiStrings.AiStatus_Unknown));
+            if (IsAttached(s)) McpProblem?.Invoke(text + "\n" + UiStrings.FormatChat_McpCliPath(path: cliPath ?? UiStrings.AiStatus_Unknown));
         };
         s.ModelResolved += model =>
         {
-            if (IsCurrent(s) && _provider().RememberResolved(_settings, s.Model, model)) ModelRemembered?.Invoke();
+            if (IsAttached(s) && provider.RememberResolved(_settings, s.Model, model)) ModelRemembered?.Invoke(provider);
+        };
+        s.UsageUpdated += usage =>
+        {
+            if (!IsAttached(s)) return;
+            _usage[provider] = usage;
+            UsageChanged?.Invoke(provider);
         };
     }
 
-    private bool IsCurrent(IChatSession s) => ReferenceEquals(s, Session);
+    /// <summary>세션이 아직 붙어 있는지(바꾸거나 버린 세션의 늦은 이벤트는 버림).</summary>
+    private bool IsAttached(IChatSession s) => _links.Values.Any(l => ReferenceEquals(l.Session, s));
 
-    /// <summary>세션을 버린다(도는 차례는 멈춤, CLI 경로도 잊음 — 다시 확인할 때 새로 띄움).</summary>
-    public void DropSession()
+    /// <summary>이 세션이 도는 차례의 세션인지.</summary>
+    private bool InTurn(IChatSession s) => IsRunning && ReferenceEquals(s, _turnSession);
+
+    /// <summary>그 AI의 세션을 버린다(그 세션의 차례는 멈춤, CLI 경로도 잊음 — 다시 확인할 때 새로 띄움).</summary>
+    public void DropSession(AiProvider provider)
     {
-        StopTurn();
-        Session?.Dispose();
-        Session = null;
-        CliPath = null;
+        if (!_links.Remove(provider, out var link)) return;
+        if (ReferenceEquals(link.Session, _turnSession)) StopTurn();
+        link.Session?.Dispose();
     }
 
-    /// <summary>창·칸을 닫을 때: 밀린 저장을 끝내고 세션을 끝낸다(차례는 먼저 <see cref="StopTurn"/>).</summary>
+    /// <summary>창·칸을 닫을 때: 밀린 저장을 끝내고 모든 세션을 끝낸다(차례는 먼저 <see cref="StopTurn"/>).</summary>
     public void Close()
     {
         _saves.Flush();
-        Session?.Dispose();
-        Session = null;
-    }
-
-    /// <summary>모델을 바꿈: 도는 차례를 멈추고 같은 대화를 이어 다음 메시지부터 새 모델로 띄운다. 세션이 없으면 false.</summary>
-    public bool ChangeModel(string? model)
-    {
-        if (Session is not { } s) return false;
-        StopTurn();
-        s.Model = model;
-        s.Restart();
-        return true;
+        foreach (var link in _links.Values) link.Session?.Dispose();
+        _links.Clear();
     }
 
     // ───────────── 차례 ─────────────
 
-    /// <summary>메시지(글 + 첨부 그림)를 세션에 보내고 차례를 연다. 보내지 못하면 그 오류 글(차례는 열지 않음).</summary>
+    /// <summary>
+    /// 메시지(글 + 첨부 그림)를 고른 AI의 세션에 보내고 차례를 연다. 보내기 전에 세션의 모델·생각 정도를 설정 값으로 맞추고(바뀌었으면 같은 대화를 이어 다시 띄움),
+    /// 이 대화에서 그 AI가 쓰던 CLI 세션을 이어 가게 하며(없으면 새 세션), 그 세션이 보지 못한 대화를 정리해 앞에 붙인다(<see cref="ChatRecap.Prepare"/>).
+    /// 보내지 못하면 그 오류 글(차례는 열지 않음).
+    /// </summary>
     public string? StartTurn(string message, IReadOnlyList<ChatAttachment> attachments)
     {
+        var provider = Provider;
         var s = Session ?? throw new InvalidOperationException("No chat session.");
+        var model = provider.GetModel(_settings);
+        var effort = provider.GetEffort(_settings);
+        if (s.Model != model || s.Effort != effort)
+        {
+            s.Model = model;
+            s.Effort = effort;
+            s.Restart();
+        }
+        var entry = Chat?.Sessions?.GetValueOrDefault(provider.Id);
+        if (entry is null)
+        {
+            if (s.SessionId is not null) s.Reset();
+        }
+        else if (s.SessionId != entry.Id) s.Resume(entry.Id, entry.Directory);
+        message = ChatRecap.Prepare(Items, entry, message);
         try
         {
             s.Send(message, attachments.Select(a => a.Png).ToList());
         }
         catch (Exception ex) when (ex is Win32Exception or IOException or InvalidOperationException or UnauthorizedAccessException)
         {
-            return string.Format(CultureInfo.CurrentCulture, UiStrings.S_ChatWindow_Send_E1ACACFBF7, _provider().Command, ex.Message);
+            return string.Format(CultureInfo.CurrentCulture, UiStrings.S_ChatWindow_Send_E1ACACFBF7, provider.Command, ex.Message);
         }
+        _turnProvider = provider;
+        _turnSession = s;
         IsRunning = true;
         _clock.Restart();
         _tools.Clear();
@@ -271,13 +340,13 @@ internal sealed class AiChatSession
     public void StopTurn()
     {
         if (!IsRunning) return;
-        Session?.Cancel();
+        _turnSession?.Cancel();
         EndTurn(null, null, cancelled: true);
     }
 
     /// <summary>
-    /// 차례를 마무리한다: 스트리밍 글을 닫고, 화면이 끝 줄 앞에 붙일 것을 붙이게 한 뒤(<see cref="TurnEnding"/>) 끝 줄(멈춤·비용·시간)을 넣고 대화를 저장한다.
-    /// 이어 보낸 차례면 시간은 전체 시간, 아니면 CLI가 알린 시간(없으면 전체 시간).
+    /// 차례를 마무리한다: 스트리밍 글을 닫고, 화면이 끝 줄 앞에 붙일 것을 붙이게 한 뒤(<see cref="TurnEnding"/>) 끝 줄(멈춤·비용·시간)을 넣고,
+    /// 이 대화에 그 AI의 세션(본 줄까지)을 적어 대화를 저장한다. 이어 보낸 차례면 시간은 전체 시간, 아니면 CLI가 알린 시간(없으면 전체 시간).
     /// </summary>
     public void EndTurn(string? error, TurnResult? result, bool cancelled)
     {
@@ -289,6 +358,13 @@ internal sealed class AiChatSession
         double ms = _continued ? _clock.Elapsed.TotalMilliseconds : result?.DurationMs ?? _clock.Elapsed.TotalMilliseconds;
         var footer = ChatTurnFooter.Text(cancelled, _earlierCostUsd + (result?.CostUsd ?? 0), ms / 1000);
         Record(new ChatItem { Kind = ChatItemKind.Footer, Text = footer });
+        if (Chat is { } chat && _turnProvider is { } provider && _turnSession is { } s)
+        {
+            chat.Provider = provider.Id;
+            chat.Model = s.Model;
+            if (s.SessionId is { } id) (chat.Sessions ??= new())[provider.Id] = new ChatProviderSession(id, s.SessionDirectory, Items.Count);
+            else chat.Sessions?.Remove(provider.Id);
+        }
         Save();
         TurnEnded?.Invoke(error, cancelled, footer);
     }
@@ -337,7 +413,7 @@ internal sealed class AiChatSession
             Chat = new SavedChat
             {
                 Id = ChatHistoryStore.NewId(),
-                Provider = _provider().Id,
+                Provider = Provider.Id,
                 Title = TitleFor(text),
                 CreatedUtc = now,
                 UpdatedUtc = now,
@@ -357,95 +433,74 @@ internal sealed class AiChatSession
         return item;
     }
 
-    /// <summary>
-    /// 지금 대화를 저장한다(세션 ID·작업 폴더·모델·고친 시각 포함 — 작업 스레드에서 앞 저장에 이어). 넘친 옛 대화는 보관소가 지운다.
-    /// 새 세션 ID를 얻었으면 남은 대화 정리는 더 붙이지 않는다(<see cref="SavedChat.NeedsRecap"/>).
-    /// </summary>
+    /// <summary>지금 대화를 저장한다(고친 시각 포함 — 작업 스레드에서 앞 저장에 이어). 넘친 옛 대화는 보관소가 지운다.</summary>
     public void Save()
     {
         if (Chat is not { } chat) return;
-        if (Session is { } s)
-        {
-            chat.Model = s.Model;
-            chat.SessionId = s.SessionId;
-            chat.SessionDirectory = s.SessionDirectory;
-        }
-        if (chat.SessionId is not null) chat.NeedsRecap = false;
         chat.UpdatedUtc = DateTime.UtcNow;
         chat.Items = Items;
         _saves.Save(chat, ex => Dispatcher.UIThread.Post(() => SaveFailed?.Invoke(UiStrings.FormatChat_History_SaveFailed(message: ex.Message))));
     }
 
-    /// <summary>새 대화: 세션의 대화를 잊고 지금 대화를 비운다(저장한 대화는 그대로).</summary>
+    /// <summary>새 대화: 지금 대화를 비운다(저장한 대화는 그대로 — 세션은 다음 메시지를 보낼 때 새로 시작).</summary>
     public void NewChat()
     {
-        Session?.Reset();
         Chat = null;
         Items = new List<ChatItem>();
+        ForgetContext();
     }
 
-    /// <summary>저장한 대화를 지금 대화로 삼는다(세션은 <see cref="ResumeChat"/>).</summary>
+    /// <summary>저장한 대화를 지금 대화로 삼는다(AI마다의 세션은 다음 메시지를 보낼 때 이어 감).</summary>
     public void OpenChat(SavedChat chat)
     {
         Chat = chat;
         Items = chat.Items;
-    }
-
-    /// <summary>세션이 지금 대화의 CLI 세션을 같은 작업 폴더에서 이어 가게 한다(세션 ID가 없으면 새 대화).</summary>
-    public void ResumeChat(string? model)
-    {
-        if (Session is not { } s) return;
-        s.Model = model;
-        if (Chat?.SessionId is { } id) s.Resume(id, Chat.SessionDirectory);
-        else s.Reset();
+        ForgetContext();
     }
 
     /// <summary>
-    /// 마지막 차례를 저장할 줄에서 빼고 세션을 버린다(CLI 세션 기록에서는 차례를 뺄 수 없음 — 다음 메시지는 새 세션 + 남은 대화 정리).
+    /// 마지막 차례를 저장할 줄에서 빼고 이 대화의 세션을 모두 버린다(CLI 세션 기록에서는 차례를 뺄 수 없음 — 다음 메시지는 새 세션 + 남은 대화 정리).
     /// 차례가 남았으면 저장하고, 하나도 남지 않으면 저장한 대화 파일을 지운다(다음 메시지가 같은 대화로 다시 저장). 차례가 남았으면 true.
     /// </summary>
     public bool RemoveLastTurn()
     {
         ChatRecap.RemoveLastTurn(Items);
-        Session?.Reset();
         bool hasTurns = ChatRecap.HasTurns(Items);
+        ForgetContext();
         if (Chat is { } chat)
         {
-            chat.SessionId = null;
-            chat.SessionDirectory = null;
-            chat.NeedsRecap = hasTurns;
+            chat.Sessions = null;
             if (hasTurns) Save();
             else
             {
                 chat.Items = Items;
-                Store.Delete(_provider().Id, chat.Id);
+                Store.Delete(chat.Id);
             }
         }
         return hasTurns;
     }
 
-    /// <summary>이 AI에서 마지막으로 보던 대화를 설정에 적는다(null = 목록·새 대화).</summary>
+    /// <summary>마지막으로 보던 대화를 설정에 적는다(null = 목록·새 대화).</summary>
     public void RememberOpen(string? id)
     {
-        var map = _lastOpen();
-        if (id is null) map.Remove(_provider().Id);
-        else map[_provider().Id] = id;
+        if (id is null) _settings.LastOpenChats?.Remove(_lastOpenKey);
+        else (_settings.LastOpenChats ??= new Dictionary<string, string>())[_lastOpenKey] = id;
         if (_saveLastOpen) _settings.Save();
     }
 
-    /// <summary>이 AI에서 마지막으로 보던 대화(없거나 지워졌으면 null).</summary>
+    /// <summary>마지막으로 보던 대화(없거나 지워졌으면 null).</summary>
     public SavedChat? LoadLastOpen()
-        => _lastOpen().GetValueOrDefault(_provider().Id) is { } id ? Load(id) : null;
+        => _settings.LastOpenChats?.GetValueOrDefault(_lastOpenKey) is { } id ? Load(id) : null;
 
-    /// <summary>이 AI의 저장한 대화 하나(없거나 깨졌으면 null).</summary>
-    public SavedChat? Load(string id) => Store.Load(_provider().Id, id);
+    /// <summary>저장한 대화 하나(없거나 깨졌으면 null).</summary>
+    public SavedChat? Load(string id) => Store.Load(id);
 
-    /// <summary>이 AI의 지난 대화 목록(즐겨찾기 먼저, 그다음 최근에 고친 순 — 읽지 못하면 빈 목록).</summary>
+    /// <summary>지난 대화 목록(즐겨찾기 먼저, 그다음 최근에 고친 순 — 읽지 못하면 빈 목록).</summary>
     public List<ChatSummary> ListChats()
     {
         try
         {
-            return Store.List(_provider().Id);
+            return Store.List();
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
@@ -458,7 +513,7 @@ internal sealed class AiChatSession
     {
         try
         {
-            Store.SetFavorite(_provider().Id, c.Id, !c.Favorite);
+            Store.SetFavorite(c.Id, !c.Favorite);
             return null;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -468,5 +523,5 @@ internal sealed class AiChatSession
     }
 
     /// <summary>저장한 대화를 지운다.</summary>
-    public void Delete(string id) => Store.Delete(_provider().Id, id);
+    public void Delete(string id) => Store.Delete(id);
 }

@@ -589,6 +589,8 @@ UiStrings.Brush_Export,Экспорт в файл…,Export to file…
 UiStrings.Brush_Manage,Управление кистями…,Manage brushes…
 UiStrings.Brush_ManageTip,"Открывает Менеджер ассетов › Установленные › Кисти с выбранной кистью. Свои и полученные кисти: использовать, переименовать, дублировать, экспортировать, импортировать, опубликовать онлайн или удалить.","Opens Asset Manager › Installed › Brushes with the selected brush. See your brushes and received brushes; use, rename, duplicate, export, import, publish online or delete them."
 UiStrings.Assets_RestoreBrushes,Восстановить стандартные кисти,Restore default brushes
+UiStrings.Assets_RestoreVfx,Восстановить стандартные VFX,Restore default VFX
+UiStrings.Assets_RestoreVfxTip,Восстановить стандартные VFX (заново устанавливает удалённые и обновляет старые версии до версий приложения),Restore default VFX (reinstalls deleted default VFX and updates old versions to the app's)
 UiStrings.Assets_SourceMyBrushes,Мои кисти (инструмент «Кисть»),My brushes (Brush tool)
 UiStrings.Assets_UseBrush,Рисовать этой кистью,Paint with this brush
 UiStrings.Assets_UseBrushTip,Переключает на инструмент «Кисть» с этой кистью и закрывает окно.,Switches to the Brush tool with this brush and closes the window.
@@ -780,28 +782,12 @@ UiStrings.Anim_NewTab,"Новая анимация (новая вкладка)",
 UiStrings.AnimFx_PaneTip,"Эффекты анимации (перетащите на объект на шкале времени или на сцене)","Animation effects (drag onto an object in the timeline or on the stage)"
 UiStrings.AnimFx_Title,"Эффекты анимации","Animation effects"
 UiStrings.AnimFx_Info,"Эффекты, которые возникают из движения. Перетащите эффект из списка на строку объекта на шкале времени (начнётся с кадра, куда вы его бросили) или на объект на сцене (начнётся с текущего кадра). Двойной щелчок добавляет его выбранному объекту на текущем кадре. Перетаскивайте полосу эффекта на шкале времени, чтобы сдвинуть её, или её края, чтобы удлинить. У каждой анимации свои эффекты.","Effects that come from movement. Drag an effect from the list onto an object row in the timeline (it starts at the frame you drop on) or onto an object on the stage (it starts at the current frame). Double-click adds it to the selected object at the current frame. Drag the effect bar in the timeline to move it, or drag its ends to lengthen it. Each animation keeps its own effects."
-UiStrings.AnimFx_Slash,"След удара","Slash trail"
-UiStrings.AnimFx_SlashTip,"Оставляет полосу-полумесяц там, где прошло оружие","Leaves a crescent band where the weapon swept"
-UiStrings.AnimFx_SlashInfo,"Считает самый дальний от опорной точки пиксель концом оружия и закрашивает по сетке пикселей рисунка путь конца и внутренней точки. Самая новая часть получает цвет кромки, старые сужаются и исчезают. Добавляйте к объекту с опорной точкой у рукояти, например к мечу.","Takes the pixel farthest from the pivot as the weapon tip and paints where the tip and an inner point swept, on the picture-pixel grid. The newest part gets the edge color; older parts thin out and fade. Put it on an object whose pivot is at the handle, like a sword."
-UiStrings.AnimFx_Group,Эффект,Effect
 UiStrings.AnimFx_Enabled,Вкл.,On
 UiStrings.AnimFx_Frames,Кадры,Frames
-UiStrings.AnimFx_Color,Цвет,Color
-UiStrings.AnimFx_Edge,"Цвет кромки","Edge color"
-UiStrings.AnimFx_Trail,"Длина следа","Trail length"
-UiStrings.AnimFx_TrailTip,"Сколько держится след (кадры)","How long the trail stays (frames)"
-UiStrings.AnimFx_Inner,"Начало полосы","Band start"
-UiStrings.AnimFx_InnerTip,"Где начинается полоса между опорной точкой и концом оружия (%) — чем больше, тем тоньше полоса у конца","Where the band starts between the pivot and the weapon tip (%) — higher draws only a thin band near the tip"
-UiStrings.AnimFx_Dither,"Растрировать старую часть","Dither the old part"
-UiStrings.AnimFx_DitherTip,"Рисует старую часть следа через пиксель, чтобы она таяла","Draws the older part of the trail on every other pixel so it fades out"
 UiStrings.AnimFx_Front,"Перед объектом","In front of the object"
-UiStrings.AnimFx_FrontTip,"Рисует след перед рисунком объекта (выкл.: за клинком)","Draws the trail in front of the object's picture (off: behind the blade)"
 UiStrings.AnimFx_Remove,"Удалить эффект","Delete effect"
 UiStrings.AnimFx_Hint,"Перетащите на объект на шкале времени или сцене","Drag onto an object in the timeline or on the stage"
 UiStrings.AnimFx_NoMatch,"Подходящих эффектов нет.","No effect matches."
-UiStrings.AnimFx_Pixel,"Рисовать пикселями рисунка","Paint in picture pixels"
-UiStrings.AnimFx_PixelTip,"Вкл.: рисует след по сетке пикселей рисунка (пиксель-арт). Выкл.: рисует плавно в разрешении экрана, цвета перетекают и тают.","On: paints the trail on the picture-pixel grid (pixel art). Off: draws it smoothly at screen resolution, with colors blending and fading out."
-UiStrings.AnimFx_GradientInfo,"Выберите сплошной цвет или градиент, как у цветов эффектов рисования. Градиент идёт от головы следа (где сейчас клинок) к хвосту (старой части). Если задать градиент как один цвет, меняющийся со временем, цвет будет меняться от начала эффекта до его исчезновения. Цвет кромки по-прежнему идёт на яркую кромку сверху.","Pick a solid color or a gradient, like the colors of Draw effects. A gradient runs from the head of the trail (where the blade is now) to the tail (the older part). Set the gradient to one color that changes over time to change the color from when the effect starts until it fades. The edge color is still used for the bright rim on top."
 UiStrings.Ai_Animation_NoAction,"Анимация «{name}» не найдена. Анимации: {animations}","Animation ""{name}"" was not found. Animations: {animations}"
 UiStrings.Ai_Animation_ActionExists,"Анимация «{name}» уже есть. Выберите её или задайте другое имя.","An animation named ""{name}"" already exists. Select it or use another name."
 UiStrings.Anim_PreviewCurrent,"Текущая анимация","Current animation"
@@ -878,12 +864,14 @@ UiStrings.Assets_ActionError,Не удалось выполнить действ
 UiStrings.Assets_AddedAt,Добавлено,Added
 UiStrings.Assets_AllTags,Все теги,All tags
 UiStrings.Assets_Author,Автор,Author
-UiStrings.Assets_BrowseNoMatch,Нет подходящих пакетов.,No packages match.
-UiStrings.Assets_BrowseNothing,Нет пакетов для показа.,No packages to show.
+UiStrings.Assets_AutoUpdate,Автообновление,Auto-update
+UiStrings.Assets_AutoUpdateTip,"После ежедневной проверки устанавливает новые версии ассетов, которые вы не изменяли, и сообщает, что обновлено. Изменённые вами ассеты никогда не заменяются автоматически.","After the daily check, installs new versions of assets you haven't changed and tells you what was updated. Assets you changed are never replaced automatically."
+UiStrings.Assets_AutoUpdated,Ассеты обновлены автоматически: {0},Assets updated automatically: {0}
+UiStrings.Assets_BrowseStore,Открыть магазин,Browse store
 UiStrings.Assets_BundledError,Не удалось установить официальные ассеты из комплекта приложения (повтор при следующем запуске): {0},Couldn't install the official assets that come with the app (retried on the next start): {0}
 UiStrings.Assets_CancelDownload,Отмена,Cancel
-UiStrings.Assets_CannotInstall,Нельзя установить в этой версии,Can't be installed on this version
 UiStrings.Assets_CheckUpdates,Проверить обновления,Check for updates
+UiStrings.Assets_CheckUpdatesTip,Проверить новые версии в магазине прямо сейчас. Иначе приложение само проверяет не чаще раза в день.,Checks the store for new versions now. Otherwise the app checks by itself at most once a day.
 UiStrings.Assets_Contents,Содержимое,Contents
 UiStrings.Assets_ContentsGradients,Градиенты: {0},Gradients: {0}
 UiStrings.Assets_ContentsOther,{0}: {1},{0}: {1}
@@ -934,12 +922,12 @@ UiStrings.Assets_Incompatible,Невозможно установить: {0},Can
 UiStrings.Assets_Install,Установить,Install
 UiStrings.Assets_InstallRemoteError,Не удалось установить загруженный пакет: {0},Couldn't install the downloaded package: {0}
 UiStrings.Assets_InstalledColumn,Установленная версия,Installed version
-UiStrings.Assets_InstalledVersion,Установлено {0},Installed {0}
 UiStrings.Assets_Kind,Тип,Kind
 UiStrings.Assets_KindEffect,Пресет эффекта,Effect preset
 UiStrings.Assets_KindGradient,Градиент,Gradient
 UiStrings.Assets_KindScript,Скриптовый эффект,Script effect
 UiStrings.Assets_KindShapeSet,Набор фигурных перьев,Shape pen set
+UiStrings.Assets_LastChecked,проверено {0},checked {0}
 UiStrings.Assets_License,Лицензия,License
 UiStrings.Assets_LinkLoading,"Загрузка пакета «{0}», открытого с сайта…",Loading the package '{0}' opened from the website…
 UiStrings.Assets_LinkNotFound,"Пакет «{0}», открытый с сайта, отсутствует в онлайн-списке. Возможно, он скрыт или удалён. Если вы скачали его с сайта, установите его через импорт.","The package '{0}' opened from the website isn't in the online list. It may have been hidden or removed. If you downloaded it from the website, install it with Import."
@@ -966,10 +954,6 @@ UiStrings.Assets_Published,Опубликовано,Published
 UiStrings.Assets_PublishedVersion,Опубликовано {0},Published {0}
 UiStrings.Assets_ReceivedGradientNote,"Полученный градиент ({0}). При сохранении изменений оригинал остаётся без изменений, а копия сохраняется в «Мои ассеты».",A received gradient ({0}). Saving edits leaves the original as is and stores a copy in My Assets.
 UiStrings.Assets_Refresh,Обновить,Refresh
-UiStrings.Assets_RemoteLoading,Загрузка онлайн-списка…,Loading the online list…
-UiStrings.Assets_RemoteOffline,"Не удалось получить онлайн-список, показан список от {0}. Установленные ассеты продолжают работать. ({1})","Couldn't reach the online list, so this is the list from {0}. Installed assets keep working. ({1})"
-UiStrings.Assets_RemoteOfflineEmpty,Не удалось получить онлайн-список. Установленные ассеты продолжают работать. ({0}),Couldn't reach the online list. Installed assets keep working. ({0})
-UiStrings.Assets_RemoteStatus,Ассетов: {0} · список от {1},{0} assets · list from {1}
 UiStrings.Assets_Rename,Переименовать…,Rename…
 UiStrings.Assets_RestoreDefaultsDone,"Переустановлено стандартных ассетов: {0}, обновлено: {1}.",Reinstalled {0} default assets and updated {1}.
 UiStrings.Assets_RestoreDefaultsError,Не удалось восстановить стандартные ассеты: {0},Couldn't restore the default assets: {0}
@@ -1009,14 +993,14 @@ UiStrings.Assets_StoreId,ID в магазине,Store ID
 UiStrings.Assets_TabInstalled,Установленные,Installed
 UiStrings.Assets_TabStore,Магазин,Store
 UiStrings.Assets_TabUpdates,Обновления,Updates
-UiStrings.Assets_TabUpdatesCount,Обновления ({0}),Updates ({0})
 UiStrings.Assets_Tags,Теги,Tags
 UiStrings.Assets_Title,Менеджер ассетов,Asset Manager
 UiStrings.Assets_UpdateAvailable,Новая версия {0},New version {0}
+UiStrings.Assets_UpdateReplacesChanges,Вы изменили этот ассет после получения. Обновление заменит ваши изменения новой версией.,You changed this asset after getting it. Updating replaces your changes with the new version.
 UiStrings.Assets_UpdateRow,Установлена {0} → новая версия {1},Installed {0} → new version {1}
+UiStrings.Assets_UpdateSkipsModified,Изменённых ассетов пропущено: {0} — обновите их по одному.,{0} changed asset(s) are skipped — update them one by one.
 UiStrings.Assets_UpdateTo,Обновить до {0},Update to {0}
 UiStrings.Assets_Updated,Изменено,Updated
-UiStrings.Assets_UpdatesNote,"Новые версии устанавливаются только по вашему нажатию. Эффекты и градиенты, уже добавленные в проекты, не меняются, а перед заменой изменённого вами ресурса появится запрос.","New versions are installed only when you click. Effects and gradients already in your projects don't change, and you're asked before an asset you changed is replaced."
 UiStrings.Assets_Version,Версия,Version
 UiStrings.Assets_ViewLicense,Открыть лицензию,View License
 UiStrings.Assets_WebPage,Открыть веб-страницу,Open Web Page
@@ -1151,6 +1135,7 @@ UiStrings.Chat_Help_Example7,"Добавь два уровня светотен�
 UiStrings.Chat_Help_Example8,Увеличь холст до 32×32 и перемести персонажа в центр.,Enlarge the canvas to 32×32 and move the character to the center.
 UiStrings.Chat_Help_Example9,Добавь персонажу чёрный контур 1 px и белую вспышку попадания на кадрах 3–4.,Add a 1 px black outline to the character and a white hit flash on frames 3–4.
 UiStrings.Chat_Help_ExampleEffectMaker,Сделай скриптовый эффект: при попадании вспышка красным и разлёт на осколки — и сохрани его в мои эффекты.,"Make a script effect that flashes red and scatters into pieces when hit, and save it to my effects."
+UiStrings.Chat_Help_ExampleSkinSet,"Сделай спрайты роста в 4 стадии для репы, картофеля, моркови, пшеницы и тыквы: стадии роста кадрами, по скину на каждую культуру.","Make 4-stage growth sprites for turnip, potato, carrot, wheat and pumpkin: growth stages as frames, one skin per crop."
 UiStrings.Chat_Help_ExampleTip,Вставить в поле сообщения,Put in the message box
 UiStrings.Chat_Help_ExamplesIntro,"Нажмите на пример, чтобы вставить его в поле сообщения, затем отредактируйте и отправьте.","Click one to put it in the message box, then edit and send it."
 UiStrings.Chat_Help_ExamplesTitle,Примеры запросов,Example requests
@@ -1209,10 +1194,8 @@ UiStrings.Chat_History_Favorite,"Избранное (закреплено све
 UiStrings.Chat_History_ImageTitle,(изображение),(image)
 UiStrings.Chat_History_ImagesMarker,(изображений: {count}),({count} images)
 UiStrings.Chat_History_Meta,{date} · {model},{date} · {model}
-UiStrings.Chat_History_NoSession,"Открыт прошлый чат, но для него нет сеанса, поэтому следующее сообщение начнёт новый разговор.","Opened a past chat, but it has no session to continue, so the next message starts a new conversation."
 UiStrings.Chat_History_Open,Открыть этот чат (новые сообщения продолжат тот же разговор),Open this chat (messages you send continue the same conversation)
 UiStrings.Chat_History_Opened,Открыт прошлый чат. Новые сообщения продолжат тот же разговор (прежние кнопки отмены не восстанавливаются).,Opened a past chat. Messages you send continue the same conversation (undo buttons from back then aren't restored).
-UiStrings.Chat_History_Recap,"Открыт прошлый чат. Его последнее сообщение было удалено, поэтому следующее сообщение начнёт новый сеанс и включит краткое содержание оставшегося разговора.","Opened a past chat. Its last message was removed, so the next message starts a new session and includes a recap of the remaining conversation."
 UiStrings.Chat_History_SaveFailed,Не удалось сохранить чат: {message},Couldn't save the chat: {message}
 UiStrings.Chat_History_StartHint,"Напишите сообщение ниже, чтобы начать новый чат, или выберите прошлый чат, чтобы продолжить его.","Type a message below to start a new chat, or click a past chat to continue it."
 UiStrings.Chat_History_Title,Прошлые чаты,Past chats
@@ -1960,6 +1943,9 @@ UiStrings.Gallery_Remove,Убрать из списка,Remove from the list
 UiStrings.Gallery_Scale,Масштаб,Scale
 UiStrings.Gallery_ShareProject,Также опубликовать редактируемый файл .chickxel,Also share the editable .chickxel file
 UiStrings.Gallery_ShareProjectScripts,Исходный код скриптовых эффектов тоже будет загружен.,The source code of script effects is uploaded too.
+UiStrings.Gallery_ShareAnimation,Также опубликовать редактируемый файл анимации (.chickxel-anim),Also share the editable animation file (.chickxel-anim)
+UiStrings.Gallery_ShareAnimationTip,"Загружает этот файл анимации (.chickxel-anim, со всеми анимациями) вместе с изображением. Любой сможет скачать его со страницы изображения, открыть и редактировать на вкладке «Анимация» в Chickxel. Пути к папкам на этом компьютере, например папка экспорта, удаляются.","Uploads this animation file (.chickxel-anim, with all its animations) with the picture. Anyone can download it from the picture's page and open and edit it in Chickxel's Animation tab. Folder paths on this computer, such as the export folder, are removed."
+UiStrings.Gallery_AnimationTooLarge,"Размер файла анимации (.chickxel-anim) — {0:0.##} МБ, это больше лимита {1} МБ. Отключите публикацию файла, чтобы загрузить только изображение.","The animation file (.chickxel-anim) is {0:0.##} MB, over the {1} MB limit. Turn off sharing the file to upload only the picture."
 UiStrings.Gallery_ShareProjectTip,"Загружает файл .chickxel этого проекта вместе с изображением. Любой сможет скачать его со страницы изображения, открыть и редактировать в Chickxel. Пути к папкам на этом компьютере, например папка экспорта, удаляются. Если в проекте есть скриптовые эффекты, их исходный код включается, а при открытии файла у пользователя спросят, запускать ли его.","Uploads this project's .chickxel file with the picture. Anyone can download it from the picture's page and open and edit it in Chickxel. Folder paths on this computer, such as the export folder, are removed. If the project has script effects, their source code is included, and people are asked before it runs when they open the file."
 UiStrings.Gallery_SignInLater,Вход не выполнен. Войти можно будет при загрузке.,Not signed in. You'll sign in when you upload.
 UiStrings.Gallery_SignedInUnknown,Вход выполнен. Аккаунт проверяется при загрузке.,Signed in. The account is checked when you upload.
@@ -3418,7 +3404,6 @@ UiStrings.S_ChatWindow_CheckAsync_F75B2590E0,Проверка…,Checking…
 UiStrings.S_ChatWindow_CommandBox_05C2558491,Копировать,Copy
 UiStrings.S_ChatWindow_EndTurn_7EEAC40074,с,s
 UiStrings.S_ChatWindow_EndTurn_D19A601695,Остановлено,Stopped
-UiStrings.S_ChatWindow_FillModels_B806D71CEE,Модель {0} (по умолчанию = настройка {1}). Изменения применяются со следующего сообщения,{0} model (default = {1} setting). Changes apply from the next message
 UiStrings.S_ChatWindow_HookSession_365CF8E859,Неизвестная ошибка,Unknown error
 UiStrings.S_ChatWindow_HookSession_5674519D81,Процесс {0} завершён (код {1}).,{0} process exited (code {1}).
 UiStrings.S_ChatWindow_HookSession_E1F3DD4697,Ошибка: {0},Error: {0}
@@ -5522,7 +5507,7 @@ UiStrings.ShapePen_Group,Перо фигур,Shape pen
 UiStrings.ShapePen_ImportFailed,Эти файлы не удалось прочитать как наборы пера фигур: {names},These files couldn't be read as shape pen sets: {names}
 UiStrings.ShapePen_ImportSet,Импорт наборов…,Import sets…
 UiStrings.ShapePen_Imported,Набор «{name}» импортирован (фигур: {count}),Imported the set '{name}' ({count} shapes)
-UiStrings.ShapePen_Info,"Ставит фигуру выбранного набора с центром в точке щелчка (с собственными цветами и непрозрачностью фигуры — прозрачные пиксели не закрывают нижнее, полупрозрачные смешиваются). При перетаскивании штамп ставится через каждый интервал (1 — сплошной след); с оптимизированным интервалом каждый штамп ставится там, где следующая фигура касается предыдущей без перекрытия. Если в наборе несколько фигур, их выбирает порядок (случайно, по порядку или выбранная). Симметрия (штампы отражаются), режим тайлов, выделение и рисование за пределами canvas работают как у карандаша; один штрих — один шаг отмены. Следующая фигура показывается под курсором. Щёлкните ячейку фигуры, чтобы выбрать следующую; добавляйте фигуры из выделения, текущего cel или файлов PNG (прозрачные края обрезаются). Наборы хранятся в папке настроек приложения.","Stamps the selected set's shape centered where you click (the shape's own colors and opacity — transparent pixels leave what is below, semi-transparent ones blend). Dragging stamps again every spacing (1 = a continuous trail); with Optimized spacing each stamp lands where the next shape touches the previous one without overlapping. When the set has several shapes, the order picks them (random, in order, or the selected one). Symmetry (stamps flipped), tile mode, the selection and drawing outside the canvas work like the pencil, and one stroke is one undo step. The next shape shows under the cursor. Click a shape tile to choose the next shape; add shapes from the selection, the current cel or PNG files (the transparent border is trimmed). Sets are saved in the app settings folder."
+UiStrings.ShapePen_Info,"Ставит фигуру выбранного набора с центром в точке щелчка (с собственными цветами и непрозрачностью фигуры — прозрачные пиксели не закрывают нижнее, полупрозрачные смешиваются). При перетаскивании штамп ставится через каждый интервал (1 — сплошной след); с оптимизированным интервалом каждый штамп ставится там, где следующая фигура касается предыдущей без перекрытия. Если в наборе несколько фигур, каждый штамп берёт следующую из выбранных фигур (по умолчанию все — ячейка перемешивания в начале) в заданном порядке (случайно или по порядку). Симметрия (штампы отражаются), режим тайлов, выделение и рисование за пределами canvas работают как у карандаша; один штрих — один шаг отмены. Следующая фигура показывается под курсором. Щёлкните ячейку фигуры, чтобы использовать только её, или Ctrl+щелчок (⌘), чтобы выбрать несколько; добавляйте фигуры из выделения, текущего cel или файлов PNG (прозрачные края обрезаются). Наборы хранятся в папке настроек приложения.","Stamps the selected set's shape centered where you click (the shape's own colors and opacity — transparent pixels leave what is below, semi-transparent ones blend). Dragging stamps again every spacing (1 = a continuous trail); with Optimized spacing each stamp lands where the next shape touches the previous one without overlapping. When the set has several shapes, each stamp takes the next one from the picked shapes (all of them by default — the shuffle tile at the front) in the chosen order (random or in order). Symmetry (stamps flipped), tile mode, the selection and drawing outside the canvas work like the pencil, and one stroke is one undo step. The next shape shows under the cursor. Click a shape tile to use only that shape, or Ctrl+click (⌘) to pick several; add shapes from the selection, the current cel or PNG files (the transparent border is trimmed). Sets are saved in the app settings folder."
 UiStrings.ShapePen_ManageSets,Управление наборами…,Manage sets…
 UiStrings.ShapePen_ManageSetsTip,"Управление наборами…: открывает Менеджер ассетов › Установленные › Перо фигур с выбранным набором. Просматривайте свои и полученные наборы; публикуйте в магазине, экспортируйте, импортируйте, копируйте в свои наборы, редактируйте на canvas или создавайте новый набор из canvas.","Manage sets…: opens Asset Manager › Installed › Shape pen with the selected set. See your sets and received sets; publish to the store, export, import, copy to my sets, edit on canvas or make a new set from the canvas."
 UiStrings.ShapePen_NewSetHint,Создан новый набор — добавьте фигуры кнопкой «Добавить фигуру»,Created a new set — add shapes with Add shape
@@ -5532,11 +5517,11 @@ UiStrings.ShapePen_OptimizedSpacing,Оптимальный интервал,Opti
 UiStrings.ShapePen_OptimizedSpacingTip,"При перетаскивании штамп ставится там, где следующая фигура перестаёт перекрывать предыдущий штамп, поэтому штампы касаются друг друга без перекрытия. Измеряется по непрозрачным пикселям фигур (прозрачные края не учитываются) с учётом фактической следующей фигуры. Когда включено, поле интервала не используется.","While dragging, stamps where the next shape no longer overlaps the previous stamp, so stamps touch along the drag without overlapping. Measured on the shapes' opaque pixels (transparent borders don't count), using the actual next shape. While on, the spacing box is not used."
 UiStrings.ShapePen_Order,Порядок,Order
 UiStrings.ShapePen_OrderRandom,Случайно,Random
-UiStrings.ShapePen_OrderRandomTip,Каждый штамп берёт любую фигуру из набора (одна и та же не повторяется подряд). Запоминается для каждого набора.,Each stamp picks any shape from the set (never the same one twice in a row). Remembered per set.
+UiStrings.ShapePen_OrderRandomTip,Каждый штамп берёт любую из выбранных фигур (одна и та же не повторяется подряд).,Each stamp picks any of the picked shapes (never the same one twice in a row).
 UiStrings.ShapePen_OrderSelected,Выбранная,Selected
 UiStrings.ShapePen_OrderSelectedTip,Всегда ставит выбранную (подсвеченную) фигуру. Запоминается для каждого набора.,Always stamps the selected (highlighted) shape tile. Remembered per set.
 UiStrings.ShapePen_OrderSequential,По порядку,In order
-UiStrings.ShapePen_OrderSequentialTip,Каждый штамп использует следующую фигуру набора (после последней — первая). Запоминается для каждого набора.,Each stamp uses the set's next shape (after the last comes the first). Remembered per set.
+UiStrings.ShapePen_OrderSequentialTip,Каждый штамп использует следующую выбранную фигуру в порядке набора (после последней — первая).,Each stamp uses the next picked shape in set order (after the last comes the first).
 UiStrings.ShapePen_PngFailed,{name}: не удалось прочитать PNG — {error},{name}: couldn't read the PNG — {error}
 UiStrings.ShapePen_PngFilter,Изображения PNG,PNG images
 UiStrings.ShapePen_PngTitle,PNG-файлы для добавления как фигуры,PNG files to add as shapes
@@ -5550,7 +5535,7 @@ UiStrings.ShapePen_Set,Набор,Set
 UiStrings.ShapePen_SetFileType,Набор пера фигур,Shape pen set
 UiStrings.ShapePen_SetNamePrompt,Имя набора:,Set name:
 UiStrings.ShapePen_SetTip,Выберите набор фигур для штампа (на картинке — первая фигура набора),Pick the shape set to stamp (the picture is the set's first shape)
-UiStrings.ShapePen_ShapeTip,Щелчок: следующим штампом будет эта фигура · Правый щелчок: удалить,Click to stamp this shape next · Right-click: delete
+UiStrings.ShapePen_ShapeTip,Щелчок: использовать только эту фигуру · Ctrl+щелчок (⌘ на Mac): добавить к выбранным фигурам или убрать из них · Правый щелчок: удалить,Click to use only this shape · Ctrl+click (⌘ on Mac): add to or remove from the picked shapes · Right-click: delete
 UiStrings.ShapePen_Spacing,Интервал,Spacing
 UiStrings.ShapePen_SpacingTip,"Расстояние между штампами при перетаскивании (px, от 1). При 1 штамп ставится на каждый пройденный пиксель, оставляя сплошной след. Не используется, когда включён оптимизированный интервал.","Distance between stamps while dragging (px, 1 or more). 1 stamps on every pixel passed, leaving a continuous trail. Not used while Optimized spacing is on."
 UiStrings.ShapePen_Tint,Тонировать текущим цветом,Tint with current color
@@ -8146,3 +8131,403 @@ UiStrings.Prefs_Perf_DiskUsage,Сейчас занято {size},Using {size} now
 UiStrings.Prefs_Perf_DiskClear,Очистить кэш на диске,Clear disk cache
 UiStrings.Prefs_Perf_DiskClearTip,Удаляет все кадры из временной папки. При необходимости они вычисляются заново.,Deletes all frames kept in the temporary folder. They are computed again when needed.
 UiStrings.Prefs_Perf_DiskInfo,"Когда вычисленные кадры вытесняются из бюджета памяти (четверть ОЗУ, до 2 ГБ), они не отбрасываются, а сохраняются во временной папке и при повторном просмотре читаются, а не вычисляются заново. Повторное вычисление кадра с тяжёлыми эффектами занимает сотни мс, чтение — около 1 мс. При превышении предела сначала удаляются самые старые, а при закрытии приложения — всё. Итоговые изображения не меняются.","When computed frames are pushed out of the memory budget (a quarter of RAM, up to 2 GB), they are kept in the temporary folder instead of being discarded and read back instead of recomputed when you see them again. Recomputing a frame with heavy effects takes hundreds of ms; reading it takes about 1 ms. Over the size limit the oldest are deleted first, and everything is deleted when the app closes. The resulting images are the same."
+UiStrings.Workspace_Vfx,VFX (бета),VFX (Beta)
+UiStrings.Workspace_VfxTip,"Создавайте эффекты частиц (искры, взрывы, магия) для игровых движков и экспортируйте их в Unity, Godot или спрайт-лист","Make particle effects (sparks, explosions, magic) for game engines and export them to Unity, Godot or a sprite sheet"
+UiStrings.Vfx_Title,VFX (бета),VFX (Beta)
+UiStrings.Vfx_DefaultName,Новый VFX,New VFX
+UiStrings.Vfx_NewName,VFX {number},VFX {number}
+UiStrings.Vfx_CopyName,{name} копия,{name} copy
+UiStrings.Vfx_DefaultEmitter,Искры,Sparks
+UiStrings.Vfx_EmitterName,Эмиттер,Emitter
+UiStrings.Vfx_ListTitle,Список VFX,VFX list
+UiStrings.Vfx_ListInfo,"Ваши VFX и полученные VFX. Изменения сохраняются автоматически через мгновение. При первом изменении полученного VFX оригинал остаётся как есть, а вы редактируете свою копию с именем «имя копия». Щёлкните строку правой кнопкой: избранное, переименование, показать в менеджере ассетов и другое.","Your VFX and received VFX. Edits are saved automatically after a moment. When you first edit a received VFX, the original stays as it is and you edit a copy of yours named ""name copy"". Right-click a row for favorite, rename, show in asset manager and more."
+UiStrings.Vfx_New,Новый VFX,New VFX
+UiStrings.Vfx_NewTip,Создаёт новый VFX с одним эмиттером искр и сохраняет его в ваши ассеты.,Creates a new VFX with one spark emitter and saves it to your assets.
+UiStrings.Vfx_Duplicate,Дублировать,Duplicate
+UiStrings.Vfx_DuplicateTip,Сохраняет текущий VFX как ваш новый VFX «имя копия» и открывает его.,"Saves the current VFX as a new VFX of yours named ""name copy"" and edits it."
+UiStrings.Vfx_Duplicated,Копия создана. Теперь вы редактируете копию.,Made a copy. You are now editing the copy.
+UiStrings.Vfx_Rename,Переименовать,Rename
+UiStrings.Vfx_RenameTip,Переименовывает текущий VFX (это имя файла по умолчанию при экспорте).,Renames the current VFX (it becomes the default file name when exporting).
+UiStrings.Vfx_Import,Импорт,Import
+UiStrings.Vfx_ImportTip,Импортирует файл VFX JSON (.json) или пакет ассетов (.chickxel-asset) и открывает его.,Imports a VFX JSON file (.json) or an asset package (.chickxel-asset) and opens it.
+UiStrings.Vfx_ImportTitle,Импорт VFX,Import VFX
+UiStrings.Vfx_ImportFilter,Файлы VFX,VFX files
+UiStrings.Vfx_ImportNoVfx,"Пакет установлен, но в нём нет VFX.","The package was installed, but it contains no VFX."
+UiStrings.Vfx_ImportError,Не удалось импортировать VFX: {reason},Couldn't import the VFX: {reason}
+UiStrings.Vfx_ImportWarnings,"Импортировано, {count} значений приведено к допустимому диапазону.",Imported with {count} values adjusted to the allowed range.
+UiStrings.Vfx_Publish,Опубликовать онлайн,Publish online
+UiStrings.Vfx_PublishTip,Сохраняет текущий VFX и открывает окно публикации ассета (поделиться в магазине на сайте).,Saves the current VFX and opens the asset publish window (share it on the website store).
+UiStrings.Vfx_Delete,Удалить,Delete
+UiStrings.Vfx_DeleteTip,Спрашивает и удаляет текущий ассет VFX.,"Asks, then deletes the current VFX asset."
+UiStrings.Vfx_Open,Открыть,Open
+UiStrings.Vfx_ReceivedNote,"Это полученный VFX. При изменении оригинал сохраняется, а вы редактируете свою копию.",This is a received VFX. Editing it keeps the original and edits a copy of yours.
+UiStrings.Vfx_CopiedNote,Полученный VFX скопирован в ваши VFX. Оригинал не изменён.,Copied the received VFX to your VFX. The original is unchanged.
+UiStrings.Vfx_Saved,«{name}» сохранён.,Saved '{name}'.
+UiStrings.Vfx_EmitterCount,Эмиттеров: {count},{count} emitters
+UiStrings.Vfx_EmittersTitle,Эмиттеры,Emitters
+UiStrings.Vfx_EmittersInfo,"Каждый эмиттер — одна группа частиц (экспортируется как дочерний Particle System в Unity и один узел GPUParticles2D в Godot). Они рисуются сверху вниз поверх друг друга (сначала учитывается порядок отрисовки); кнопка-глаз включает и выключает. Двойной щелчок — переименовать.","Each emitter is one group of particles (exported as one child Particle System in Unity, one GPUParticles2D node in Godot). They are layered top to bottom (the draw order value comes first); the eye button turns one on or off. Double-click to rename."
+UiStrings.Vfx_EmitterAdd,Добавить эмиттер,Add emitter
+UiStrings.Vfx_EmitterAddTip,Добавляет эмиттер по умолчанию после выбранного (до 16).,Adds a default emitter after the selected one (up to 16).
+UiStrings.Vfx_EmitterDuplicate,Дублировать эмиттер,Duplicate emitter
+UiStrings.Vfx_EmitterDuplicateTip,Создаёт ещё один эмиттер с теми же настройками.,Makes another emitter with the same settings as the selected one.
+UiStrings.Vfx_EmitterRename,Переименовать эмиттер,Rename emitter
+UiStrings.Vfx_EmitterRenameTip,Переименовывает выбранный эмиттер (это имя дочернего объекта или узла в движке).,Renames the selected emitter (it becomes the child object or node name in the engine).
+UiStrings.Vfx_EmitterUp,Вверх,Move up
+UiStrings.Vfx_EmitterUpTip,Перемещает выбранный эмиттер на одну позицию вверх.,Moves the selected emitter one place up in the list.
+UiStrings.Vfx_EmitterDown,Вниз,Move down
+UiStrings.Vfx_EmitterDownTip,Перемещает выбранный эмиттер на одну позицию вниз.,Moves the selected emitter one place down in the list.
+UiStrings.Vfx_EmitterDelete,Удалить эмиттер,Delete emitter
+UiStrings.Vfx_EmitterDeleteTip,Удаляет выбранный эмиттер (отмена — Ctrl+Z).,Removes the selected emitter (undo with Ctrl+Z).
+UiStrings.Vfx_EmitterEnabledTip,Включает или выключает эмиттер (выключенный не участвует в предпросмотре и экспорте).,Turns this emitter on or off (a disabled emitter is left out of the preview and exports).
+UiStrings.Vfx_SubTargetTag,под,sub
+UiStrings.Vfx_NoEmitter,Нет эмиттеров. Добавьте эмиттер кнопкой «плюс» слева внизу.,No emitters. Add one with the plus button at the bottom left.
+UiStrings.Vfx_PlayTip,Воспроизвести (Пробел),Play (Space)
+UiStrings.Vfx_PauseTip,Пауза (Пробел),Pause (Space)
+UiStrings.Vfx_RestartTip,Начать сначала,Restart from the beginning
+UiStrings.Vfx_LoopViewTip,Повтор просмотра: одноразовые эффекты (без цикла) тоже перезапускаются после короткой паузы.,Loop view: one-shot effects (loop off) also replay after a short pause when they end.
+UiStrings.Vfx_ZoomTip,Масштаб предпросмотра (также колёсиком),Preview zoom (also with the mouse wheel)
+UiStrings.Vfx_BackDark,Тёмный,Dark
+UiStrings.Vfx_BackLight,Светлый,Light
+UiStrings.Vfx_BackChecker,Шахматка,Checker
+UiStrings.Vfx_BackgroundTip,Фон предпросмотра (аддитивные искры лучше видны на тёмном),Preview background (additive sparks show best on dark)
+UiStrings.Vfx_GridTip,"Сетка: линия через каждые «пикселей на единицу» (одна единица движка); синие линии — начало координат","Grid: a line every pixels-per-unit (one engine unit); the blue lines are the origin"
+UiStrings.Vfx_ResetPositionTip,Возвращает эффект и вид в начало координат (отменяет перетаскивание).,Moves the effect and the view back to the origin (undoes dragging).
+UiStrings.Vfx_ReferenceTip,Опорное изображение: помещает текущий кадр документа вкладки «Рисование» (видимые слои вместе) в позицию эффекта (чтобы видеть эффект на персонаже).,Reference image: places the current frame of the Draw tab's document (visible layers merged) at the effect position (to see an effect on a character).
+UiStrings.Vfx_ReferenceXTip,Горизонтальное смещение центра опорного изображения от позиции эффекта (px),Horizontal offset of the reference image center from the effect position (px)
+UiStrings.Vfx_ReferenceYTip,"Вертикальное смещение центра опорного изображения от позиции эффекта (px, вверх — +)","Vertical offset of the reference image center from the effect position (px, up is +)"
+UiStrings.Vfx_PreviewInfo,"Предпросмотр рисует 1 мировой px как 1 пиксель и увеличивает в целое число раз. Левое перетаскивание двигает эффект (эмиттеры в мировом пространстве оставляют след), среднее или правое — сдвигает вид, колёсико — масштаб. Экспорт стремится выглядеть в движке так же: те же тайминги, направления, цвета и размеры, почти то же движение.","The preview draws 1 world px as 1 pixel and scales it by a whole number. Left-drag moves the effect (world-space emitters leave a trail), middle- or right-drag pans the view, the wheel zooms. Exports aim to look the same in the engine: same timing, directions, colors and sizes, and nearly the same motion."
+UiStrings.Vfx_Readout,Частиц: {count} · {time} с,{count} particles · {time} s
+UiStrings.Vfx_Export,Экспорт…,Export…
+UiStrings.Vfx_ExportTip,"Экспорт в префаб Unity, сцену Godot или спрайт-лист.","Exports to a Unity prefab, a Godot scene or a sprite sheet."
+UiStrings.Vfx_GroupEffect,Эффект,Effect
+UiStrings.Vfx_Name,Имя,Name
+UiStrings.Vfx_Duration,Длительность,Duration
+UiStrings.Vfx_DurationTip,Длина цикла (секунды): сколько длится поток частиц и от чего отсчитываются вспышки,"Length of one cycle (seconds): how long rate emission runs, and the base for burst times"
+UiStrings.Vfx_Loop,Цикл,Loop
+UiStrings.Vfx_LoopTip,"Вкл — повторяется (огонь, аура, погода), выкл — один раз (взрыв, удар, попадание)","On repeats (fire, aura, weather); off plays once (explosion, slash, hit)"
+UiStrings.Vfx_Ppu,Пикселей на единицу,Pixels per unit
+UiStrings.Vfx_PpuTip,Сколько пикселей в одной единице движка (как Pixels Per Unit у спрайтов Unity),How many pixels one engine unit is (match your Unity sprites' Pixels Per Unit)
+UiStrings.Vfx_PpuInfo,"Все значения в пикселях (px), +y — вверх. При экспорте в Unity они переводятся в единицы по этому значению, Godot использует пиксели как есть. С этим же шагом рисуется сетка предпросмотра.","All values are in pixels (px) with +y up. Exporting to Unity converts them to units with this value; Godot uses pixels as they are. The preview grid uses this spacing too."
+UiStrings.Vfx_GroupEmitter,Эмиттер,Emitter
+UiStrings.Vfx_Enabled,Включён,Enabled
+UiStrings.Vfx_Blend,Смешивание,Blend
+UiStrings.Vfx_BlendAlpha,Обычное,Normal
+UiStrings.Vfx_BlendAdditive,Сложение (свечение),Additive (glow)
+UiStrings.Vfx_BlendTip,"Обычное — перекрывает по альфе, сложение — осветляет для светящихся искр и вспышек","Normal covers with alpha; additive brightens for glowing sparks and flashes"
+UiStrings.Vfx_Order,Порядок отрисовки,Draw order
+UiStrings.Vfx_OrderTip,"Больше — рисуется выше (Unity Order in Layer, Godot z_index).","Higher draws on top (Unity Order in Layer, Godot z_index)."
+UiStrings.Vfx_SubTargetNote,"Это цель субэмиттера другого эмиттера: сам он не испускает частицы, они появляются только по сигналу родительских частиц.","This is another emitter's sub-emitter target, so it doesn't emit on its own; it only appears when parent particles trigger it."
+UiStrings.Vfx_GroupEmission,Испускание,Emission
+UiStrings.Vfx_Rate,Частота,Rate
+UiStrings.Vfx_RateTip,Частиц в секунду в течение эффекта (0 = только вспышки),Particles emitted per second during the effect duration (0 = bursts only)
+UiStrings.Vfx_Bursts,Вспышки,Bursts
+UiStrings.Vfx_BurstTimeTip,Момент вспышки в каждом цикле (секунды),When the burst fires within each cycle (seconds)
+UiStrings.Vfx_BurstCountTip,Сколько выпустить сразу,How many to emit at once
+UiStrings.Vfx_BurstRemoveTip,Удалить вспышку,Remove this burst
+UiStrings.Vfx_BurstAdd,Добавить вспышку,Add burst
+UiStrings.Vfx_BurstAddTip,Добавляет вспышку: много частиц сразу в заданный момент (до 16).,Adds a burst that emits many particles at once at a set time (up to 16).
+UiStrings.Vfx_Max,Макс. частиц,Max particles
+UiStrings.Vfx_MaxTip,Максимум одновременно живущих частиц,Maximum number of particles alive at once
+UiStrings.Vfx_Delay,Задержка запуска,Start delay
+UiStrings.Vfx_DelayTip,"Время от начала эффекта до запуска эмиттера (секунды; только один раз, даже в цикле)","Time from the effect start until this emitter starts (seconds; only once, even when looping)"
+UiStrings.Vfx_GroupLifetime,Время жизни и пространство,Lifetime & space
+UiStrings.Vfx_Lifetime,Время жизни,Lifetime
+UiStrings.Vfx_LifetimeTip,"Сколько живёт частица (секунды; диапазон — случайно для каждой частицы)","How long one particle lives (seconds; a range picks a random value per particle)"
+UiStrings.Vfx_WorldSpace,Мировое пространство (оставляет след),World space (leaves a trail)
+UiStrings.Vfx_WorldSpaceInfo,"Вкл — частицы остаются там, где родились, и при перемещении эффекта тянутся следом (пыль от шагов, дым ракеты). Выкл — движутся вместе с эффектом (ауры, огонь на теле). Попробуйте перетащить эффект в предпросмотре.","When on, particles stay where they were born, so moving the effect leaves them behind like a trail (footstep dust, missile smoke). When off, they move with the effect (auras, fire on a body). Try dragging the effect in the preview."
+UiStrings.Vfx_GroupShape,Форма,Shape
+UiStrings.Vfx_ShapeKind,Форма появления,Spawn shape
+UiStrings.Vfx_ShapePoint,Точка,Point
+UiStrings.Vfx_ShapeCircle,Круг,Circle
+UiStrings.Vfx_ShapeRing,Кольцо,Ring
+UiStrings.Vfx_ShapeBox,Прямоугольник,Box
+UiStrings.Vfx_ShapeLine,Линия,Line
+UiStrings.Vfx_Radius,Радиус,Radius
+UiStrings.Vfx_Thickness,Толщина кольца,Band thickness
+UiStrings.Vfx_ThicknessTip,"Толщина кольца относительно радиуса (0% — только край, 100% — весь круг)","Band thickness relative to the radius (0% = edge only, 100% = whole disc)"
+UiStrings.Vfx_Arc,Дуга,Arc
+UiStrings.Vfx_ArcTip,"Дуга круга или кольца (360° — полный оборот, против часовой стрелки справа; начало задаёт угол)","Arc of the circle or ring (360° = full turn, counterclockwise from the right; the angle sets the start)"
+UiStrings.Vfx_BoxSize,Размер,Size
+UiStrings.Vfx_LineLength,Длина,Length
+UiStrings.Vfx_ShapeAngle,Угол,Angle
+UiStrings.Vfx_ShapeAngleTip,"Поворот формы (°, против часовой +): поворачивает прямоугольник или линию; для круга и кольца — начало дуги","Shape rotation (°, counterclockwise +): rotates a box or line; for a circle or ring it is where the arc starts"
+UiStrings.Vfx_Offset,Смещение,Offset
+UiStrings.Vfx_OffsetTip,"Смещение центра формы от начала эффекта (px, +y вверх)","Distance of the shape center from the effect origin (px, +y up)"
+UiStrings.Vfx_GroupVelocity,Скорость,Velocity
+UiStrings.Vfx_Direction,Направление,Direction
+UiStrings.Vfx_DialTip,"Щёлкните или перетащите, чтобы задать направление (0° — вправо, 90° — вверх, Shift — шаг 15°). Бледный сектор — разброс.","Click or drag to set the direction (0° = right, 90° = up, Shift = 15° steps). The faint wedge is the spread."
+UiStrings.Vfx_Spread,Разброс,Spread
+UiStrings.Vfx_SpreadTip,Угол в каждую сторону от направления (180° — во все стороны),Angle to each side of the direction (180° = all directions)
+UiStrings.Vfx_Speed,Скорость,Speed
+UiStrings.Vfx_SpeedTip,Начальная скорость по направлению,Initial speed along the direction
+UiStrings.Vfx_RadialSpeed,Радиальная скорость,Radial speed
+UiStrings.Vfx_RadialSpeedTip,"Начальная скорость от центра формы наружу (отрицательная — внутрь; взрыв наружу, втягивание внутрь)","Initial speed outward from the shape center (negative = inward; explosions go out, suction goes in)"
+UiStrings.Vfx_GroupForces,Силы,Forces
+UiStrings.Vfx_Gravity,Гравитация,Gravity
+UiStrings.Vfx_GravityTip,Постоянное ускорение (px/s²),Constant acceleration (px/s²)
+UiStrings.Vfx_GravityInfo,"+y — вверх, поэтому для падения задайте отрицательный y (например −200). Положительный y поднимает дым и огонь.","+y is up, so use a negative y to make things fall (for example −200). A positive y makes smoke and fire rise."
+UiStrings.Vfx_RadialAccel,Радиальное ускорение,Radial accel
+UiStrings.Vfx_RadialAccelTip,Ускорение от центра (отрицательное — притягивает),Acceleration away from the center (negative = pulls in)
+UiStrings.Vfx_TangentialAccel,Касательное ускорение,Tangential accel
+UiStrings.Vfx_TangentialAccelTip,"Ускорение вокруг центра (+ — против часовой; вихри, воронки)","Acceleration around the center (+ = counterclockwise; swirls, vortexes)"
+UiStrings.Vfx_Drag,Сопротивление,Drag
+UiStrings.Vfx_DragTip,"Скорость каждую секунду умножается на e^(−значение) (0 — нет, 2–4 — быстро гаснет).","Speed shrinks by e^(−value) every second (0 = none; 2–4 stops quickly)."
+UiStrings.Vfx_Noise,Шум,Noise
+UiStrings.Vfx_NoiseTip,"Сила шума (px/s, 0 — выкл; светлячки, пыль, угольки)","Noise strength (px/s, 0 = off; fireflies, dust, embers)"
+UiStrings.Vfx_NoiseFrequency,Частота,Frequency
+UiStrings.Vfx_NoiseFrequencyTip,"Частота шума (1/s; чем выше, тем мельче дрожь)","Noise frequency (1/s; higher jitters more finely)"
+UiStrings.Vfx_GroupRotationSize,Вращение и размер,Rotation & size
+UiStrings.Vfx_StartRotation,Начальный поворот,Start rotation
+UiStrings.Vfx_Spin,Вращение,Spin
+UiStrings.Vfx_SpinTip,"Скорость вращения (°/s, + — против часовой)","Spin speed (°/s, + = counterclockwise)"
+UiStrings.Vfx_Align,По направлению движения,Align to velocity
+UiStrings.Vfx_AlignTip,"Вкл — изображение смотрит по направлению движения (полосы, дождь, стрелы) вместо начального поворота и вращения. Правая сторона изображения — перед.","When on, the image faces where it moves (streaks, rain, arrows), instead of start rotation and spin. The image's right side is its front."
+UiStrings.Vfx_StartSize,Начальный размер,Start size
+UiStrings.Vfx_StartSizeTip,Множитель собственного размера изображения в пикселях (1 — как есть),Multiplier of the image's own pixel size (1 = as is)
+UiStrings.Vfx_SizeOverLife,Размер за время жизни,Size over life
+UiStrings.Vfx_CurveTop,Верх,Top
+UiStrings.Vfx_CurveTopTip,Значение вверху области кривой (во сколько раз больше начального размера),Value at the top of the curve area (how many times the start size)
+UiStrings.Vfx_CurvePresets,Формы,Shapes
+UiStrings.Vfx_CurvePresetsTip,Заменяет кривую на распространённую.,Replaces the curve with a common one.
+UiStrings.Vfx_CurveConstant,Постоянно,Constant
+UiStrings.Vfx_CurveShrink,Уменьшение,Shrink
+UiStrings.Vfx_CurveGrow,Рост,Grow
+UiStrings.Vfx_CurvePop,Вспыхнуть и исчезнуть,Pop and fade
+UiStrings.Vfx_CurvePulse,Пульсация,Pulse
+UiStrings.Vfx_CurveInfo,"По горизонтали — время жизни (слева рождение → справа исчезновение), по вертикали — множитель начального размера. Перетаскивайте точки, двойной щелчок по пустому месту добавляет точку (до 8), правый щелчок по средней точке удаляет её. Точки соединяются прямыми и экспортируются той же кривой.","Horizontal = lifetime (left born → right dies), vertical = multiplier of the start size. Drag points, double-click empty space to add one (up to 8), right-click a middle point to remove it. Points are joined by straight lines and exported to engines as the same curve."
+UiStrings.Vfx_GroupColor,Цвет,Color
+UiStrings.Vfx_StartColor,Начальный цвет,Start color
+UiStrings.Vfx_StartColorInfo,При рождении частица берёт цвет из случайной точки этого градиента (для одного цвета задайте обеим точкам одинаковый). Он умножается на белое изображение.,"When a particle is born it takes the color at a random point of this gradient (for a single color, give both stops the same color). It multiplies the white image."
+UiStrings.Vfx_ColorOverLife,Цвет за время жизни,Color over life
+UiStrings.Vfx_ColorOverLifeInfo,"Цвет, на который умножается начальный цвет слева (рождение) направо (исчезновение). Последняя альфа 0 — плавное исчезновение.",Color multiplied with the start color from left (born) to right (dies). Set the last alpha to 0 to fade out.
+UiStrings.Vfx_GradientInfo,"Щёлкните метку под полосой, чтобы выбрать точку, и тяните в стороны, чтобы сдвинуть. Двойной щелчок по полосе добавляет точку (до 8), правый щелчок удаляет. Щелчок по квадрату цвета открывает редактор цвета с альфой.","Click a marker below the bar to select that stop, drag it sideways to move it. Double-click the bar to add a stop (up to 8), right-click to remove. Click the color box to open the color editor, alpha included."
+UiStrings.Vfx_GradientRemoveTip,Удалить выбранную точку (две остаются всегда),Remove the selected stop (two always remain)
+UiStrings.Vfx_RangeMinTip,"Минимум (если значение одно, максимум меняется вместе)","Minimum (when it's a single value, the maximum follows)"
+UiStrings.Vfx_RangeMaxTip,Максимум (каждая частица берёт случайное значение между мин. и макс.),Maximum (each particle picks a random value between min and max)
+UiStrings.Vfx_GroupTexture,Текстура,Texture
+UiStrings.Vfx_Texture,Изображение,Image
+UiStrings.Vfx_TexturePickTip,"Щёлкните, чтобы выбрать из встроенных изображений и добавленных в этот VFX (правый щелчок по добавленному удаляет его).",Click to choose from the built-in images and the images added to this VFX (right-click an added image to remove it).
+UiStrings.Vfx_TexturesBuiltin,"Встроенные (белые; цвет — из начального цвета)","Built-in (white; color comes from the start color)"
+UiStrings.Vfx_TexturesOwn,Изображения этого VFX,Images in this VFX
+UiStrings.Vfx_TexturesOwnEmpty,Пока нет. Добавьте из документа «Рисование» или PNG кнопками ниже.,None yet. Add one from the Draw document or a PNG with the buttons below.
+UiStrings.Vfx_TextureRemove,Удалить изображение,Remove this image
+UiStrings.Vfx_TextureFromLayer,Текущий слой,Current layer
+UiStrings.Vfx_TextureFromLayerTip,"Добавляет текущий слой текущего кадра документа «Рисование» (обрезанный по нарисованному) в этот VFX и назначает этому эмиттеру. Рисуйте частицы белым, чтобы начальный цвет мог их окрашивать.",Adds the current layer at the current frame of the Draw tab's document (cropped to what's drawn) to this VFX and uses it for this emitter. Draw particle images in white so the start color can tint them.
+UiStrings.Vfx_TextureFromFrames,Кадры документа,Document frames
+UiStrings.Vfx_TextureFromFramesTip,"Добавляет все кадры документа «Рисование» (видимые слои вместе) как кадры анимации, обрезанные по одной области, чтобы не дрожали. Воспроизведение кадров настраивается ниже.","Adds all frames of the Draw tab's document (visible layers merged) as animation frames, all cropped to the same area so they don't jitter. Set frame playback below."
+UiStrings.Vfx_TextureFromFile,Добавить изображение из PNG,Add image from PNG
+UiStrings.Vfx_TextureFromFileTip,Добавляет один PNG-файл в этот VFX и назначает этому эмиттеру.,Adds one PNG file to this VFX and uses it for this emitter.
+UiStrings.Vfx_TextureNoDocument,Во вкладке «Рисование» нет открытого документа.,No document is open in the Draw tab.
+UiStrings.Vfx_TextureEmpty,Нет нарисованных пикселей.,There are no drawn pixels.
+UiStrings.Vfx_TextureTooBig,Лист изображения слишком большой (до {max}px по ширине и высоте). Рисуйте меньше или уменьшите число кадров.,The image sheet is too large (up to {max}px wide and high). Draw smaller or use fewer frames.
+UiStrings.Vfx_TextureTooMany,В VFX может быть до {max} изображений. Удалите неиспользуемые.,A VFX can hold up to {max} images. Remove unused ones.
+UiStrings.Vfx_TextureLoadError,Не удалось прочитать изображение: {reason},Couldn't read the image: {reason}
+UiStrings.Vfx_FrameCount,Кадров: {count},{count} frames
+UiStrings.Vfx_FrameMode,Смена кадров,Frame playback
+UiStrings.Vfx_FrameModeTip,"Как сменяются кадры, если их несколько",How frames advance when the image has several
+UiStrings.Vfx_FrameOverLifetime,Один раз за жизнь,Once over lifetime
+UiStrings.Vfx_FrameFps,Цикл с частотой кадров,Loop at a frame rate
+UiStrings.Vfx_FrameRandom,Один случайный кадр,One random frame
+UiStrings.Vfx_FrameRate,Частота кадров,Frame rate
+UiStrings.Vfx_GroupTrail,След,Trail
+UiStrings.Vfx_TrailOn,Рисовать след,Draw a trail
+UiStrings.Vfx_TrailTip,"Рисует линию по пройденному пути частицы (падающие звёзды, след клинка). Цвет — как у частицы.","Draws a line along where each particle has been (shooting stars, blade arcs). It uses the particle's color."
+UiStrings.Vfx_TrailLifetime,Длина,Length
+UiStrings.Vfx_TrailLifetimeTip,"Длина следа (секунды: до места, где частица была столько времени назад)",Trail length (seconds: back to where the particle was this long ago)
+UiStrings.Vfx_TrailWidth,Ширина,Width
+UiStrings.Vfx_TrailWidthTip,"Ширина следа (px у головы; сужается к концу)","Trail width (px at the head; it tapers toward the end)"
+UiStrings.Vfx_GroupSub,Субэмиттер,Sub-emitter
+UiStrings.Vfx_SubTarget,Какой эмиттер запускать,Emitter to spawn
+UiStrings.Vfx_SubNone,Нет,None
+UiStrings.Vfx_SubInfo,"Каждая частица этого эмиттера порождает частицы другого эмиттера (фейерверк рассыпается искрами, брызги капель). Целевой эмиттер сам не испускает частицы, только отсюда. Допускается один уровень (у цели не может быть своего субэмиттера).","Each particle of this emitter spawns particles of another emitter (fireworks bursting into sparks, raindrops splashing). The target emitter doesn't emit on its own, only from here. Only one level is allowed (the target can't have its own sub-emitter)."
+UiStrings.Vfx_SubTrigger,Когда,When
+UiStrings.Vfx_SubDeath,При исчезновении,On death
+UiStrings.Vfx_SubBirth,При рождении,On birth
+UiStrings.Vfx_SubCount,Количество,Count
+UiStrings.Vfx_SubIsTargetNote,"Этот эмиттер — цель другого, поэтому у него не может быть субэмиттера.","This emitter is another emitter's target, so it can't have a sub-emitter."
+UiStrings.Vfx_UnitSeconds,с,s
+UiStrings.Vfx_UnitPerSecond,/с,/s
+UiStrings.Vfx_UnitSpeed,px/s,px/s
+UiStrings.Vfx_UnitAccel,px/s²,px/s²
+UiStrings.Vfx_UnitDegPerSecond,°/s,°/s
+UiStrings.Vfx_UnitFps,fps,fps
+UiStrings.Vfx_ExportTitle,Экспорт VFX,Export VFX
+UiStrings.Vfx_ExportButton,Экспорт,Export
+UiStrings.Vfx_ExportTarget,Цель,Target
+UiStrings.Vfx_TargetUnity,Префаб Unity,Unity prefab
+UiStrings.Vfx_TargetUnityInfo,"Записывает префаб (.prefab) с дочерним объектом Particle System на каждый эмиттер, а также материалы и текстуры (фильтр Point, без сжатия). При повторном экспорте GUID сохраняются, и размещённые в сценах префабы остаются связанными. Папка должна быть внутри Assets проекта Unity.","Writes a prefab (.prefab) with one Particle System child object per emitter, plus materials and textures (point filter, no compression). Re-exporting keeps the same GUIDs, so prefabs placed in scenes stay linked. The folder must be inside a Unity project's Assets."
+UiStrings.Vfx_TargetGodot,Сцена Godot 4,Godot 4 scene
+UiStrings.Vfx_TargetGodotInfo,"Записывает сцену (.tscn) с узлом GPUParticles2D (ParticleProcessMaterial) на каждый эмиттер и PNG-текстуры. Если папка внутри проекта Godot (папка с project.godot), ссылки используют пути res://.","Writes a scene (.tscn) with one GPUParticles2D node (ParticleProcessMaterial) per emitter, plus PNG textures. If the folder is inside a Godot project (the folder with project.godot), references use res:// paths."
+UiStrings.Vfx_TargetSheet,Спрайт-лист,Sprite sheet
+UiStrings.Vfx_TargetSheetInfo,"Запекает эффект в кадры и записывает один PNG-лист и JSON (прямоугольники кадров, длительности, опорная точка). Используйте как анимацию в движках и программах без системы частиц.","Bakes the effect into frame images and writes one sheet PNG plus a JSON (frame rectangles, durations, pivot). Use it as an animation in engines or tools without particle systems."
+UiStrings.Vfx_ExportLocation,Расположение,Location
+UiStrings.Vfx_ExportFolder,Папка,Folder
+UiStrings.Vfx_ExportBrowse,Выбрать папку,Choose folder
+UiStrings.Vfx_UnityProject,Проект Unity…,Unity project…
+UiStrings.Vfx_UnityProjectTip,"Выберите проект из Unity Hub и экспортируйте в его папку Assets (или в папку VFX, если она есть).",Pick a project registered in Unity Hub and export into its Assets folder (or its VFX folder if there is one).
+UiStrings.Vfx_GodotProject,Проект Godot,Godot project
+UiStrings.Vfx_GodotProjectTip,Выберите из недавних проектов менеджера проектов Godot и экспортируйте в эту папку.,Pick from the Godot project manager's recent projects and export into that folder.
+UiStrings.Vfx_GodotNoProjects,Недавние проекты Godot не найдены,No recent Godot projects found
+UiStrings.Vfx_ExportName,Имя файла,File name
+UiStrings.Vfx_ExportFps,Частота кадров,Frame rate
+UiStrings.Vfx_ExportFpsInfo,"Кадров в секунду для запекания. Циклические эффекты — один цикл, одноразовые — до конца (не более 10 с).","Frames per second to bake. Looping effects bake one cycle; one-shot effects bake until they end (up to 10 s)."
+UiStrings.Vfx_ExportFiles,Файлы для записи,Files to write
+UiStrings.Vfx_ExportNoFolder,Выберите папку для экспорта.,Choose a folder to export to.
+UiStrings.Vfx_ExportOverwrite,(перезапись),(overwrite)
+UiStrings.Vfx_ExportNotUnity,"Похоже, эта папка не внутри Assets проекта Unity. Экспортируйте внутрь Assets, чтобы Unity увидел файлы.",This folder doesn't seem to be inside a Unity project's Assets. Export inside Assets so Unity picks up the files.
+UiStrings.Vfx_ExportNotGodot,"Выше этой папки нет project.godot, поэтому текстуры связаны относительными путями. Экспортируйте внутрь проекта Godot, чтобы использовать пути res://.","There's no project.godot above this folder, so textures are linked with relative paths. Export inside a Godot project to use res:// paths."
+UiStrings.Vfx_ExportOpenFolder,Открыть папку после экспорта,Open the folder after exporting
+UiStrings.Vfx_ExportError,Не удалось экспортировать: {reason},Couldn't export: {reason}
+UiStrings.Vfx_ExportDone,Экспортировано файлов: {count} в {folder},Exported {count} files to {folder}
+UiStrings.Vfx_AssetsFilter,VFX,VFX
+UiStrings.Vfx_AssetsKind,VFX,VFX
+UiStrings.Vfx_AssetsContents,VFX: {0},VFX: {0}
+UiStrings.Vfx_AssetsEmitterCount,Эмиттеров: {0},{0} emitters
+UiStrings.Vfx_AssetsOpen,Открыть в VFX,Open in VFX
+UiStrings.Vfx_AssetsOpenTip,Открыть этот эффект на странице VFX вкладки «Мастерская»,Open this effect on the VFX page of the Maker tab
+UiStrings.VfxAi_Title,ИИ VFX,VFX AI
+UiStrings.VfxAi_ButtonTip,"Открывает или закрывает панель ИИ справа. Опишите нужный эффект, и ИИ создаст его на этой вкладке и доработает, глядя на предпросмотр (тот же вход Claude Code или Codex, что и в чате ИИ).",Opens or closes the AI panel on the right. Describe the effect you want and the AI builds it in this tab and refines it while looking at the preview (same Claude Code or Codex login as the AI chat).
+UiStrings.VfxAi_Intro,"Опишите нужный эффект частиц (например: огненный взрыв для персонажа 32 px, синий магический удар, тихо падающий снег). ИИ начинает с пресета или текущего эффекта, настраивает эмиттеры, цвета и текстуры и дорабатывает их, глядя на предпросмотр. Каждое изменение — один шаг отмены. Экспорт в Unity, Godot или лист спрайтов выполняется кнопкой «Экспорт».","Describe the particle effect you want (for example: a fiery explosion for a 32px character, a blue magic hit, gently falling snow). The AI starts from a preset or the current effect, sets emitters, colors and textures, and refines them while looking at the preview. Each change is one undo step. Exporting to Unity, Godot or a sprite sheet is done with the Export button."
+UiStrings.VfxAi_Watermark,"Например: небольшой эффект искр от удара (Enter — отправить, Shift+Enter — новая строка)","For example: a small hit spark effect (Enter to send, Shift+Enter for a new line)"
+UiStrings.VfxAi_AttachPreviewTip,Прикрепляет кадр предпросмотра эффекта.,Attach a frame of the effect preview.
+UiStrings.VfxAi_NoPreview,Эффект пока ничего не показывает для прикрепления.,The effect shows nothing to attach yet.
+UiStrings.Ai_Vfx_Closed,Вкладка VFX не открыта. Попросите пользователя открыть её.,The VFX tab isn't open. Ask the user to open the VFX tab.
+UiStrings.Ai_Scope_VfxOnly,{tool}: недоступно в ИИ VFX. Он может только смотреть открытый рисунок и менять эффект на вкладке VFX.,{tool}: not available in the VFX AI. It can only look at the open drawing and change the effect in the VFX tab.
+UiStrings.Ai_Vfx_Applied,Применено на вкладке VFX: {name} (один шаг отмены).,Applied to the VFX tab: {name} (one undo step).
+UiStrings.Ai_Vfx_Picture,"Полоса предпросмотра: {frames} кадров на {times} с, слева направо, каждый {width}×{height} px, {zoom}.","Preview strip: {frames} frames at {times} s, left to right, each {width}×{height} px, {zoom}."
+UiStrings.Ai_Vfx_Warnings,Исправлено: {list},Adjusted: {list}
+UiStrings.Ai_Vfx_NoEmitter,Нет эмиттера с именем «{name}». Эмиттеры: {names},"There is no emitter named ""{name}"". Emitters: {names}"
+UiStrings.Ai_Vfx_NoPreset,Пресета «{id}» нет. См. list_vfx_presets.,"There is no preset ""{id}"". See list_vfx_presets."
+UiStrings.Ai_Vfx_BadArgs,Неверное значение: {detail},Wrong value: {detail}
+UiStrings.Ai_Vfx_TextureSet,"Текстура «{id}» задана ({width}×{height} px, кадров: {frames}), {zoom}. Укажите этот id в texture эмиттера, чтобы использовать её.","Texture ""{id}"" set ({width}×{height} px, {frames} frames), {zoom}. Set an emitter's texture to this id to use it."
+UiStrings.Vfx_GroupRibbon,Лента,Ribbon
+UiStrings.Vfx_Kind,Тип,Kind
+UiStrings.Vfx_KindParticles,Частицы,Particles
+UiStrings.Vfx_KindRibbon,Лента,Ribbon
+UiStrings.Vfx_KindTip,"Тип эмиттера: рой частиц или лента, рисующая путь позиции эффекта полосой (след меча, след движения).","Emitter kind: a swarm of particles, or a ribbon that draws the path the effect position travelled as a band (sword-swing trails, movement streaks)."
+UiStrings.Vfx_KindInfo,"Лента видна только пока эффект движется: выберите движение (Взмах, Рывок…) над предпросмотром или потяните в предпросмотре. Во вкладке «Анимация» она следует за объектом, к которому прикреплена. Экспортируется как Trail Renderer (Unity) или Line2D (Godot).","A ribbon shows only while the effect moves: pick a motion (Swing, Dash …) above the preview or drag in the preview. In the Animation tab it follows the object it is attached to. Exported as a Trail Renderer (Unity) or a Line2D (Godot)."
+UiStrings.Vfx_RibbonLength,Длина,Length
+UiStrings.Vfx_RibbonLengthTip,"Длина ленты в секундах: полоса тянется до места, где эффект был столько времени назад.",Ribbon length in seconds: the band reaches back to where the effect was this long ago.
+UiStrings.Vfx_RibbonWidth,Ширина,Width
+UiStrings.Vfx_RibbonWidthTip,"Ширина у головы (px), сужается до 0 к хвосту.","Width at the head (px), tapering to 0 at the tail."
+UiStrings.Vfx_RibbonOffsetTip,"От позиции эффекта до точки, за которой идёт лента (px, +y вверх). Вращается вместе с эффектом — например, кончик клинка.","From the effect position to the point the ribbon follows (px, +y up). Rotates with the effect — e.g. the blade tip."
+UiStrings.Vfx_RibbonWorldInfo,Вкл.: путь остаётся в мире и образует след (обычно). Выкл.: полоса движется вместе с эффектом.,On: the path stays in the world and forms a trail (usual). Off: the band moves along with the effect.
+UiStrings.Vfx_RibbonNote,Цвет = начальный цвет (первый ключ) × цвет за время жизни (голова 0 → хвост 1).,Colour = start colour (its first key) × colour over life (head 0 → tail 1).
+UiStrings.Vfx_RateOverDistance,По расстоянию,Rate over distance
+UiStrings.Vfx_RateOverDistanceTip,Частиц на каждый пиксель перемещения позиции эффекта (добавляется к частоте в секунду).,Particles emitted per pixel the effect position moves (added to the rate per second).
+UiStrings.Vfx_RateOverDistanceInfo,"Испускает только при движении — пыль при беге, остаточные изображения при рывке. Даже на большой скорости частицы ложатся ровно вдоль пути. В Godot этого нет — там только по времени.","Emits only while moving — dust when running, dash afterimages. Particles are spread evenly along the path even at high speed. Godot has no equivalent and emits over time only."
+UiStrings.Vfx_UnitPerPixel,/px,/px
+UiStrings.Vfx_Pivot,Опорная точка,Pivot
+UiStrings.Vfx_PivotCentre,Центр,Centre
+UiStrings.Vfx_PivotCentreTip,Вкл.: опорная точка — центр картинки.,On: the centre of the picture is the pivot.
+UiStrings.Vfx_PivotTip,"Опорная точка картинки (px от левого верхнего угла, +y вниз): эта точка ставится в позицию частицы, картинка вращается вокруг неё.","Pivot of the picture (px from the top-left, +y down): this point sits on the particle position and the picture rotates around it."
+UiStrings.Vfx_TextureActor,Актёр (остаточное изображение),Actor (afterimage)
+UiStrings.Vfx_TextureActorTip,"Каждая частица при рождении копирует текущую картинку того, к чему прикреплён эффект, — остаточные изображения. Во вкладке «Анимация» это картинка объекта, здесь — эталонное изображение (или персонаж-заглушка).","Each particle captures the current picture of whatever the effect is attached to when it is born — afterimages. In the Animation tab that is the object's picture; here the reference image (or a stand-in character)."
+UiStrings.Vfx_TextureActorNote,"В движках нет аналога, поэтому при экспорте в Unity и Godot этот эмиттер пропускается. Вместе с испусканием по расстоянию оставляет остаточные изображения при движении.","Engines have no equivalent, so this emitter is left out of Unity and Godot exports. Combine it with rate over distance to leave afterimages while moving."
+UiStrings.Vfx_MotionNone,Без движения,No motion
+UiStrings.Vfx_MotionSwing,Взмах,Swing
+UiStrings.Vfx_MotionDash,Рывок,Dash
+UiStrings.Vfx_MotionCircle,Круг,Circle
+UiStrings.Vfx_MotionWalk,Ходьба,Walk
+UiStrings.Vfx_MotionTip,"Предпросмотр движения: позиция эффекта движется и поворачивается по заданному пути, чтобы ленты, испускание по расстоянию и остаточные изображения были видны без перетаскивания. Эталонное изображение (или персонаж-заглушка) движется вместе с ней.","Motion preview: moves and turns the effect position along a set path so ribbons, rate over distance and afterimages show without dragging. The reference image (or a stand-in character) moves along."
+UiStrings.Vfx_ExportNotes,Отличия,Differences
+UiStrings.Vfx_ExportNote_ActorSkipped,"Эмиттер «{emitter}» использует картинку актёра (остаточное изображение); в движках нет аналога, поэтому он не экспортируется.","Emitter '{emitter}' uses the actor picture (afterimage); engines have no equivalent, so it is not exported."
+UiStrings.Vfx_ExportNote_DistanceIgnored,"«{emitter}»: в Godot нет испускания по расстоянию, только по времени.","'{emitter}': Godot has no emission by distance; it emits over time only."
+UiStrings.Vfx_ExportNote_DistanceForcesWorld,"«{emitter}»: Unity испускает по расстоянию только в мировом пространстве, поэтому эмиттер переведён в мировое пространство.","'{emitter}': Unity emits by distance only in world space, so this emitter was switched to world space."
+UiStrings.Vfx_ExportNote_RibbonScript,"Лента «{emitter}» — это Line2D с небольшим скриптом в сцене, записывающим путь.",Ribbon '{emitter}' is a Line2D with a small script inside the scene that records the path.
+UiStrings.Vfx_ExportNote_RibbonWorldOnly,"Лента «{emitter}»: TrailRenderer в Unity всегда оставляет след в мире, даже при выключенном мировом пространстве.","Ribbon '{emitter}': Unity's TrailRenderer always leaves its path in the world, even with world space off."
+UiStrings.Vfx_ExportNote_BirthSubEmitterApprox,"«{emitter}»: в Godot нет подэмиттера при рождении, поэтому сделано приближённо (дочерние частицы не собираются у родительской).","'{emitter}': Godot has no on-birth sub-emitter, so it is approximated (children don't gather on their parent particle)."
+UiStrings.Vfx_ExportNote_TrailNeedsForward,«{emitter}»: следы частиц видны только в рендерере Forward+ или Mobile и заменяют спрайт частицы полосой.,'{emitter}': particle trails show only in the Forward+ or Mobile renderer and replace the particle sprite with a band.
+UiStrings.Vfx_ExportNote_AnimationPlayerStarts,Испускание запускает AnimationPlayer (автовоспроизведение). В редакторе запустите AnimationPlayer для предпросмотра.,"Emission is started by the AnimationPlayer (autoplay). In the editor, play the AnimationPlayer to preview."
+UiStrings.Vfx_ExportNote_SheetActor,"«{emitter}»: лист запекается без картинки актёра, поэтому этот эмиттер остаточных изображений ничего не показывает.","'{emitter}': the sheet is baked without an actor picture, so this afterimage emitter shows nothing."
+UiStrings.Vfx_ExportNote_SheetStill,"«{emitter}»: лист запекает эффект на месте, поэтому ленты и испускание по расстоянию не появляются (эффекты движения используйте во вкладке «Анимация»).","'{emitter}': the sheet bakes the effect standing still, so ribbons and rate over distance do not appear (use moving effects in the Animation tab)."
+UiStrings.AnimFx_Vfx,VFX,VFX
+UiStrings.AnimFx_VfxTileTip,Перетащите на объект: эффект · Alt+перетаскивание или на список объектов: дочерний объект,Drag onto an object: effect · Alt+drag or drop on the object list: child object
+UiStrings.AnimFx_VfxEmpty,VFX пока нет. Создайте его кнопкой «Создать VFX» выше.,No VFX yet. Make one with the Make VFX button above.
+UiStrings.AnimFx_VfxOpenTab,Создать VFX,Make VFX
+UiStrings.AnimFx_VfxOpenTabTip,"Открывает страницу VFX на вкладке «Мастерская», где создаются и редактируются VFX. Сохранённые VFX появляются здесь.",Opens the VFX page in the Maker tab to make and edit VFX. Saved VFX appear here.
+UiStrings.AnimFx_VfxInfo,"Ваши VFX и полученные VFX. Перетащите VFX на строку объекта в таймлайне (начнётся с кадра, куда вы его бросили) или на объект на сцене (начнётся с текущего кадра), чтобы добавить его как эффект этого объекта: он следует за объектом и играет в кадрах полосы эффекта. Удерживайте Alt при отпускании или бросьте на строку списка объектов, чтобы вместо этого добавить дочерний VFX-объект под этим объектом: отдельный объект в опорной точке объекта со своими ключами, ключи «Видимость» которого запускают и останавливают испускание. Бросьте на пустое место сцены, чтобы добавить туда VFX-объект. Двойной щелчок добавляет VFX к выбранному объекту. Следы меча (ленточные эмиттеры), пыль при движении (испускание «По расстоянию») и остаточные изображения (текстура «Актёр») работают в обоих вариантах.","Your VFX and received VFX. Drag one onto an object row in the timeline (starts at the frame you drop on) or onto an object on the stage (starts at the current frame) to add it as an effect of that object: it follows the object and plays over the frames of the effect bar. Hold Alt while dropping, or drop onto a row of the object list, to add it as a child VFX object under that object instead: a separate object at the object's pivot with its own keys, whose Visible keys start and stop emission. Drop on an empty spot of the stage to add a VFX object there. Double-click adds it to the selected object. Sword trails (Ribbon emitters), dust while moving (rate over distance) and afterimages (Actor texture) work either way."
+UiStrings.AnimVfx_Info,"Частицы из VFX-ассета (копия сохраняется в файле анимации). Испускание идёт в диапазоне кадров; после последнего кадра новые частицы не появляются, а оставшиеся гаснут (затухающий хвост на полосе таймлайна). Ленточные эмиттеры рисуют следы меча, испускание «По расстоянию» оставляет пыль при движении объекта, а эмиттеры с текстурой «Актёр» оставляют остаточные изображения объекта.","Particles from a VFX asset (a copy is saved in the animation file). Emission runs over the frame range; after the last frame no new particles appear and the rest fade out (the fading tail on the timeline bar). Ribbon emitters draw sword trails, rate over distance leaves dust while the object moves, and emitters using the Actor texture leave afterimages of the object."
+UiStrings.AnimVfx_ObjectGroup,VFX-объект,VFX object
+UiStrings.AnimVfx_ObjectInfo,"VFX-объект испускает частицы в своей позиции и со своим поворотом и следует за родителем. Он испускает, только пока видим: ключами «Видимость» запускайте и останавливайте испускание (уже выпущенные частицы гаснут сами). Частицы нельзя выбрать щелчком на сцене — выбирайте объект в списке объектов или в таймлайне. Эмиттеры с текстурой «Актёр» оставляют остаточные изображения родительского объекта.",A VFX object emits its particles at its own position and rotation and follows its parent. It emits only while it is visible: use Visible keys to start and stop emission (particles already out fade on their own). Its particles can't be clicked on the stage — select it in the object list or the timeline. Emitters using the Actor texture leave afterimages of the parent object.
+UiStrings.AnimVfx_Offset,Точка крепления,Attach point
+UiStrings.AnimVfx_OffsetTip,"Где находится VFX относительно опорной точки объекта, в пикселях изображения (Y вниз). Можно также перетащить оранжевый маркер на сцене.","Where the VFX sits, measured from the object's pivot in picture pixels (Y down). You can also drag the orange handle on the stage."
+UiStrings.AnimVfx_FollowRotation,Следовать повороту,Follow rotation
+UiStrings.AnimVfx_FollowRotationTip,"Поворачивает VFX вместе с объектом (направления, формы и локальные частицы)","Turns the VFX with the object (directions, shapes and local particles)"
+UiStrings.AnimVfx_FrontTip,Рисует частицы перед изображением объекта (выкл.: позади),Draws the particles in front of the object's picture (off: behind)
+UiStrings.AnimVfx_Seed,Сид,Seed
+UiStrings.AnimVfx_SeedTip,Меняет случайный узор частиц,Changes the random pattern of the particles
+UiStrings.AnimVfx_Edit,Изменить на странице VFX,Edit on VFX page
+UiStrings.AnimVfx_EditTip,"Открывает VFX-ассет, из которого взят этот эффект. Сохранив его там, нажмите «Обновить из ассета».","Opens the VFX asset this came from. After saving it there, press Update from asset."
+UiStrings.AnimVfx_Update,Обновить из ассета,Update from asset
+UiStrings.AnimVfx_UpdateTip,Снова копирует в эту анимацию текущую версию VFX-ассета,Copies the current version of the VFX asset into this animation again
+UiStrings.AnimVfx_NoAsset,Исходного VFX-ассета больше нет (копия в этой анимации продолжает работать).,The source VFX asset is gone (the copy in this animation still works).
+UiStrings.AnimVfx_ToObject,Сделать дочерним объектом,Make child object
+UiStrings.AnimVfx_ToObjectTip,"Превращает этот эффект в VFX-объект под объектом (со своими ключами; диапазон кадров становится ключами «Видимость»)","Turns this effect into a VFX object under the object (it gets its own keys; the frame range becomes Visible keys)"
+UiStrings.AnimVfx_ToEffect,Сделать эффектом родителя,Make effect of parent
+UiStrings.AnimVfx_ToEffectTip,Превращает этот VFX-объект в эффект его родительского объекта (ключи «Видимость» становятся диапазоном кадров),Turns this VFX object into an effect of its parent object (the Visible keys become the frame range)
+UiStrings.Anim_AddVfxObject,Добавить VFX-объект,Add VFX object
+UiStrings.AiPicker_Tip,Выберите ИИ и модель. При переключении посреди чата разговор продолжается.,Choose the AI and model. Switching mid-chat keeps the same conversation.
+UiStrings.AiPicker_Search,Поиск по всем ИИ и моделям…,Search all AIs and models…
+UiStrings.AiPicker_NoMatch,Подходящих моделей нет.,No matching models.
+UiStrings.AiPicker_Login,Войти,Sign in
+UiStrings.AiPicker_Install,Установка,Install
+UiStrings.AiPicker_Connect,Подключить,Connect
+UiStrings.AiPicker_NeedLogin,"Войдите в {name}, чтобы выбрать его модели.",Sign in to {name} to choose its models.
+UiStrings.AiPicker_NeedCli,{product} не установлен.,{product} isn't installed.
+UiStrings.AiPicker_NeedKey,"Добавьте API-ключ {name} или подключитесь к его серверу, чтобы использовать его.",Add a {name} API key or connect to its server to use it.
+UiStrings.AiPicker_Effort,Усилие,Effort
+UiStrings.AiPicker_EffortTip,"Чем выше усилие, тем дольше ИИ думает и может ответить лучше, но работает медленнее и расходует больше квоты. По умолчанию = собственная настройка CLI.","Higher effort thinks longer and may answer better, but is slower and uses more of your quota. Default = the CLI's own setting."
+UiStrings.AiEffort_Default,По умолчанию,Default
+UiStrings.AiEffort_Low,Низкое,Low
+UiStrings.AiEffort_Medium,Среднее,Medium
+UiStrings.AiEffort_High,Высокое,High
+UiStrings.AiEffort_XHigh,Очень высокое,Extra high
+UiStrings.AiEffort_Max,Максимум,Max
+UiStrings.Chat_EffortChanged,Усилие: {level} — применяется со следующего сообщения.,Effort: {level} — applies from the next message.
+UiStrings.Chat_ProviderSwitched,Переключено на {name} · {model}. Со следующего сообщения этот ИИ продолжит текущий разговор.,"Switched to {name} · {model}. From the next message, this AI continues the conversation so far."
+UiStrings.Chat_History_Handoff,"Открыт прошлый чат. У {name} ещё нет сессии для этого чата, поэтому следующее сообщение будет содержать сводку разговора.","Opened a past chat. {name} has no session for this chat yet, so the next message includes a recap of the conversation so far."
+UiStrings.Chat_BackToChat,Вернуться к чату,Back to chat
+UiStrings.Usage_Context,Контекст использован на {percent}% ({used} / {total} токенов),Context {percent}% used ({used} / {total} tokens)
+UiStrings.Usage_ContextUnknown,Использование контекста появится после первого ответа в этом чате.,Context usage appears after the first reply in this chat.
+UiStrings.Usage_Limit,Лимит «{name}» использован на {percent}%,{name} limit {percent}% used
+UiStrings.Usage_LimitReset," — сброс в {time}"," — resets {time}"
+UiStrings.Usage_Hours,{hours} ч,{hours}-hour
+UiStrings.Usage_Weekly,Недельный,Weekly
+UiStrings.Anim_VfxNote_HiddenWithOwner,"«{name}»: если объект или родитель выключается, пока эффект ещё виден, движок сразу убирает VFX вместе с частицами (Chickxel лишь останавливает испускание, и частицы угасают).","'{name}': if its object or a parent turns off while the effect is still showing, the engine removes the VFX at once, particles included (Chickxel only stops emission and lets the particles fade)."
+UiStrings.Anim_VfxNote_UnityPlayMode,VFX добавляются как вложенные префабы под своими объектами; анимационный клип включает их и останавливает испускание. Частицы движутся только в режиме Play (при перемотке в окне Animation они неподвижны).,VFX go in as nested prefabs under their objects; the animation clip turns them on and stops their emission. Particles move only in Play mode (scrubbing the Animation window shows them still).
+UiStrings.Anim_VfxNote_GodotMethodTracks,"VFX добавляются как экземпляры сцен под своими объектами; дорожки методов AnimationPlayer запускают и останавливают их. Дорожки методов работают только при воспроизведении анимации, а не при перемотке в редакторе.","VFX go in as scene instances under their objects; method tracks of the AnimationPlayer start and stop them. Method tracks run only while the animation plays, not when scrubbing in the editor."
+UiStrings.Anim_VfxNote_DistanceAsTime,"«{name}» / «{emitter}»: в Godot нет испускания по расстоянию, поэтому испускание идёт по времени с частотой, которую даёт средняя скорость движения в этой анимации.","'{name}' / '{emitter}': Godot has no emission by distance, so it emits over time at the rate its average movement in this animation gives."
+UiStrings.Vfx_ExportPixelTitle,Пиксельная версия,Pixel version
+UiStrings.Vfx_ExportPixel,Также экспортировать пиксельную версию (покадровые спрайты),Also export the pixel version (frame-by-frame sprites)
+UiStrings.Vfx_ExportPixelInfo,"Частицы в движке двигаются плавно. Пиксельная версия — это эффект, запечённый в пиксельные кадры, как в предпросмотре: нарезанный спрайт-лист, анимация и готовый к размещению объект (префаб Unity · сцена Godot), с _pixelart в конце имени. Подходит для пиксель-перфект игр. Запекается с частотой кадров ниже.","Particles in the engine move smoothly. The pixel version is the effect baked into pixel frames just like the preview: a sliced sprite sheet, an animation and a ready-to-place object (Unity prefab · Godot scene), named with _pixelart at the end. Use it in pixel-perfect games. It is baked at the frame rate below."
+UiStrings.Vfx_PropNone,Без оружия,Empty hands
+UiStrings.Vfx_PropShortSword,Короткий меч,Short sword
+UiStrings.Vfx_PropSword,Длинный меч,Long sword
+UiStrings.Vfx_PropKatana,Катана,Katana
+UiStrings.Vfx_PropAxe,Топор,Axe
+UiStrings.Vfx_PropSpear,Копьё,Spear
+UiStrings.Vfx_PropStaff,Магический посох,Magic staff
+UiStrings.Vfx_PropTip,"Что держит цыплёнок при взмахе: позиция эффекта — это рукоять, предмет поворачивается вместе с эффектом. Остриё длинного меча по умолчанию в 13 px от рукояти — как смещение ленты в пресете «След меча». Только для предпросмотра; сохраняется вместе с эффектом.","What the chick holds while swinging: the effect position is its grip and it turns with the effect rotation. The default long sword's tip is 13 px from the grip, matching the Sword Trail preset's ribbon offset. Only used for previews; saved with the effect."
+UiStrings.Vfx_MotionSpeedTip,"Скорость движения (0,25–3×): меняет скорость ходьбы, взмаха, рывка и круга. Шаги цыплёнка следуют пройденному пути, поэтому ноги идут в такт. Только для предпросмотра; сохраняется вместе с эффектом.","Motion speed (0.25–3×): changes how fast the walk, swing, dash and circle go. The chick's steps follow the distance walked, so its feet stay in step. Only used for previews; saved with the effect."
+UiStrings.Anim_RecordOnTip,"Запись: изменения на сцене или в инспекторе становятся ключами в текущем кадре. Нажмите, чтобы остановить запись и задать начальное состояние.",Recording: changes on the stage or in the inspector become keys at the current frame. Click to stop recording and set up the starting pose instead.
+UiStrings.Anim_RecordOffTip,"Без записи: изменения задают начальное состояние без ключей (значение с ключами сдвигает всю свою анимацию на ту же величину). Нажмите, чтобы записывать.",Not recording: changes set the starting pose without making keys (a value that already has keys moves its whole animation by the same amount). Click to record.
+UiStrings.VfxLook_ChickxelTip,"Вид Chickxel: эффект таким, каким вы его сделали.",Chickxel look: shows the effect as you made it.
+UiStrings.VfxLook_UnityTip,"Вид Unity: эффект таким, каким экспорт в Unity выглядит в Unity (URP, линейное цветовое пространство).","Unity look: shows the effect as the Unity export looks in Unity (URP, linear color space)."
+UiStrings.VfxLook_GodotTip,"Вид Godot: эффект таким, каким экспорт в Godot выглядит в Godot 4.",Godot look: shows the effect as the Godot export looks in Godot 4.
+UiStrings.VfxLook_Info,"Каждый движок рисует один и тот же эффект немного по-своему. Виды Unity и Godot повторяют то, как экспортированный эффект выглядит в этом движке: как распределяется ширина ленты, какие функции пропадают (остаточные изображения, излучение по расстоянию в Godot), на каком кадре появляется вспышка, как распределяются формы-прямоугольники и линейное смешивание цветов Unity (полупрозрачное выглядит светлее). Случайные числа частиц в каждом движке свои, поэтому совпадают только стиль, время и формы, а не каждая частица. На экспорт и запекание листов спрайтов это не влияет.","Each engine draws the same effect a little differently. The Unity and Godot looks imitate how the exported effect shows in that engine: how ribbon width spreads, features that drop out (afterimages, distance emission in Godot), the frame a burst appears on, how box shapes spread, and Unity's linear color blending (translucent parts look lighter). Particles use different random numbers in each engine, so only the style, timing and shapes match, not each particle. Exports and sprite sheets are not affected."
+UiStrings.Pixelate_RunStop,Остановить,Stop
+UiStrings.Pixelate_RunStopTip,"Останавливает текущую очистку и оптимизацию, включая оставшиеся пресеты.","Stops the cleanup and optimizing that are running now, including the remaining presets."
+UiStrings.Anim_VfxModePixels,"Пиксельные кадры (как в Chickxel)","Pixel frames (same as Chickxel)"
+UiStrings.Anim_VfxModeParticles,"Частицы движка","Engine particles"
+UiStrings.Anim_VfxModeInfo,"Пиксельные кадры: запекает каждый VFX точно так, как его рисует Chickxel, по одному спрайту на кадр сцены, поэтому движок показывает те же пиксели (и при перемотке времени в окне Animation в Unity или в редакторе Godot). Кадры привязаны к этой анимации, поэтому редактировать VFX в движке нельзя. Частицы движка: превращает каждый VFX в системы частиц движка (Particle System и Trail Renderer в Unity, GPUParticles2D и Line2D в Godot). Их можно редактировать в движке, и они двигаются плавно, но выглядят иначе, чем в Chickxel, а частицы двигаются только во время игры.","Pixel frames: bakes each VFX exactly as Chickxel draws it, one sprite per scene frame, so the engine shows the same pixels (also when scrubbing the Unity Animation window or the Godot editor). The frames are fixed to this animation, so the VFX can't be edited in the engine. Engine particles: turns each VFX into the engine's particle systems (Unity Particle System and Trail Renderer, Godot GPUParticles2D and Line2D). You can edit it in the engine and it moves smoothly, but it looks different from Chickxel and particles move only while the game plays."
+UiStrings.ShapePen_AllShapes,Все фигуры,All shapes
+UiStrings.ShapePen_AllShapesTip,"Используются все фигуры набора (по умолчанию). Щёлкните ячейку фигуры, чтобы использовать только её, или Ctrl+щелчок (⌘ на Mac), чтобы выбрать несколько, даже не соседние; затем штампы перебирают выбранные фигуры в заданном порядке.","Uses every shape in the set (default). Click a shape tile to use only that shape, or Ctrl+click (⌘ on Mac) to pick several, even ones that are not next to each other; stamps then go through the picked shapes in the chosen order."
+UiStrings.AnimFx_Slash,"След удара","Slash trail"
+UiStrings.AnimFx_Group,Эффект,Effect
+UiStrings.AnimFx_Color,Цвет,Color
+UiStrings.AnimFx_Edge,"Цвет кромки","Edge color"
+UiStrings.AnimFx_Trail,"Длина следа","Trail length"
+UiStrings.AnimFx_Inner,"Начало полосы","Band start"
+UiStrings.AnimFx_Dither,"Растрировать старую часть","Dither the old part"
+UiStrings.AnimFx_Pixel,"Рисовать пикселями рисунка","Paint in picture pixels"

@@ -16,6 +16,8 @@ public sealed record AssetPackageLimits
     public long MaxFileBytes { get; init; } = 2L * 1024 * 1024;
     /// <summary>JSON 파일 하나(manifest, 에셋).</summary>
     public long MaxJsonBytes { get; init; } = 1024 * 1024;
+    /// <summary>VFX 에셋 JSON 하나(<c>assets/vfx/*.json</c> — 파티클 그림 PNG가 base64로 들어 있음)와 그 안 그림 글 하나.</summary>
+    public int MaxVfxBytes { get; init; } = 8 * 1024 * 1024;
     /// <summary>
     /// 스크립트 원문 하나(UTF-8 바이트): 패키지의 <c>assets/scripts/*.js</c>와 레시피 <c>scripts</c>의 원문. 빛 지나가기 JS ≈ 2.9KB의 20배 남짓.
     /// 레시피 JSON 안 원문 글은 <see cref="MaxStringLength"/> 대신 이 한도를 쓴다.

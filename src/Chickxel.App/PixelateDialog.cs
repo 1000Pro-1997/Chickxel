@@ -352,7 +352,7 @@ public sealed partial class PixelateDialog : DialogBase
         ToolTip.SetShowOnDisabled(_presetSave, true);
         Ui.KeepFillOnHover(_presetSave, DirtyClass);
         _presetSettings = Ui.IconButton(VectorIcon.Settings, UiStrings.Pixelate_Preset_Settings, (_, _) => OpenOptimizeSettings());
-        _runButton = Ui.IconButton(VectorIcon.Play, UiStrings.Pixelate_Run, (_, _) => RunCurrent());
+        _runButton = Ui.IconButton(VectorIcon.Play, UiStrings.Pixelate_Run, (_, _) => { if (_runner.IsRunning) CancelAllOptimize(); else RunCurrent(); });
         AutomationProperties.SetName(_runButton, UiStrings.Pixelate_Run);
         _runButton.Background = AppTheme.SavedBrush;
         _runButton.Foreground = Brushes.White;
@@ -3401,9 +3401,15 @@ public sealed partial class PixelateDialog : DialogBase
         if (_optPresetList is not null) _optPresetList.IsEnabled = !running;
         if (_optResetButton is not null) _optResetButton.IsEnabled = !running;
         _optPresetButtonsUpdate?.Invoke();
-        _runButton.IsEnabled = _grPreview.IsEnabled = _input is not null && !running;
+        _grPreview.IsEnabled = _input is not null && !running;
+        // 정리하기 단추: 도는 동안은 빨간 '멈추기'(네모)로 바뀌어 눌러 모두 멈춘다
+        _runButton.IsEnabled = _input is not null;
+        if (_runButton.Content is IconView runIcon) runIcon.Icon = running ? VectorIcon.Square : VectorIcon.Play;
+        AutomationProperties.SetName(_runButton, running ? UiStrings.Pixelate_RunStop : UiStrings.Pixelate_Run);
         UpdateRunPulse();
-        _runButton.Tip(UiStrings.Pixelate_Run + "\n" + (_input is null ? UiStrings.Pixelate_RunNoSourceTip : UiStrings.Pixelate_RunTip));
+        _runButton.Background = running ? AppTheme.UnsavedBrush : AppTheme.SavedBrush;
+        _runButton.Tip(running ? UiStrings.Pixelate_RunStop + "\n" + UiStrings.Pixelate_RunStopTip
+            : UiStrings.Pixelate_Run + "\n" + (_input is null ? UiStrings.Pixelate_RunNoSourceTip : UiStrings.Pixelate_RunTip));
         _optAuto.IsEnabled = !running;
     }
 
@@ -3419,7 +3425,7 @@ public sealed partial class PixelateDialog : DialogBase
     /// </summary>
     private void UpdateRunPulse()
     {
-        bool want = _runPending && _runButton.IsEnabled;
+        bool want = _runPending && _runButton.IsEnabled && !_runner.IsRunning;
         if (want == (_runPulse is not null)) return;
         if (!want)
         {

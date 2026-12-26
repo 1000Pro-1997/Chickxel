@@ -237,9 +237,9 @@ internal static class AiShots
     {
         var chat = OutlineChat(k, 1280, 780, 430, 640);
         chat.Main.Title = MainTitle;
-        // ① 말로 한 부탁 ② 그 부탁으로 바뀐 캔버스 ③ Claude·Codex 탭.
+        // ① 말로 한 부탁 ② 그 부탁으로 바뀐 캔버스 ③ AI·모델 고르기 단추.
         Composite(k, "ai-overview", chat.Main, [(chat.Window, ChatAt)],
-            [LastBubble(chat, Claude), ImageRect(chat.Main), ShotKit.Get<Control>(chat.Window, "_providerToggle")]);
+            [LastBubble(chat, Claude), ImageRect(chat.Main), ShotKit.Get<Control>(chat.Window, "_picker")]);
     }
 
     [Shot("ai-open")]
@@ -277,10 +277,8 @@ internal static class AiShots
         w.Width = 520;
         k.Settle(300);
 
-        // ①~④ CLI를 못 찾은 화면.
-        var tab = chat.Tab(Claude);
-        ShotKit.Call(tab, "ShowNoCli");
-        k.Settle(300);
+        // ①~④ CLI를 못 찾은 화면(Claude 연결의 설치 안내를 몸통에).
+        chat.ShowSetup(Claude, "ShowNoCli");
         var install = VisibleButton(w, UiStrings.S_ChatWindow_ShowNoCli_ED06427F94);
         var copy = VisibleButton(w, UiStrings.S_ChatWindow_CommandBox_05C2558491);
         var pathTitle = (Control)ShotKit.FindText(w, string.Format(CultureInfo.CurrentCulture, UiStrings.S_ChatWindow_ShowNoCli_09620464D8, AiProvider.Claude.Command));
@@ -291,7 +289,7 @@ internal static class AiShots
         // ⑤⑥ 설치 단추를 누르면 실행할 명령을 묻는 창(가이드는 Windows 기준이라 Windows 명령으로 보인다).
         var macSteps = UiStrings.S_AiInstaller_Preview_91DCED206B;
         var windowsSteps = UiStrings.S_AiInstaller_Preview_A6B5B3079B;
-        k.Dialog(() => ShotKit.Call(tab, "StartInstall"), d =>
+        k.Dialog(() => ShotKit.Call(chat.Link(Claude), "StartInstall"), d =>
         {
             var message = ShotKit.All<TextBlock>(d).First(t => t.Text?.Contains(macSteps, StringComparison.Ordinal) == true
                 || t.Text?.Contains(windowsSteps, StringComparison.Ordinal) == true);
@@ -304,11 +302,9 @@ internal static class AiShots
         // ⑦~⑨ 첫 사용 때 먼저 뜨는 AI 상태 창(예시 결과: Claude Code 준비됨, Codex CLI 설치 안 됨).
         StatusDialog(k, main, chat.Mcp, "ai-setup-3", firstNumber: 7);
 
-        // ⑩⑪ 설치는 됐지만 로그인 전(Codex 탭).
+        // ⑩⑪ 설치는 됐지만 로그인 전(Codex).
         chat.Show(Codex);
-        var codex = chat.Tab(Codex);
-        ShotKit.Call(codex, "ShowLogin", new AuthStatus(false, null, null, null, null));
-        k.Settle(300);
+        chat.ShowSetup(Codex, "ShowLogin", AiProvider.Codex.Command, new AuthStatus(false, null, null, null, null));
         var login = VisibleButton(w, string.Format(CultureInfo.CurrentCulture, UiStrings.S_ChatWindow_ShowLogin_86A2C2515E, AiProvider.Codex.Name));
         var terminal = VisibleButton(w, UiStrings.S_ChatWindow_ShowLogin_F93C9FEC46);
         k.Save(w, "ai-setup-4", crop: new Rect(0, 0, 520, 200), marks: [login, terminal], firstNumber: 10);
@@ -321,8 +317,7 @@ internal static class AiShots
 
         // ⑯~⑱ API AI(베타) 연결 화면 — Ollama: 주소 칸과 저장하고 연결 · Ollama 받기 · 모델 받기 명령.
         chat.Show(ApiProvider.Ollama.Id);
-        ShotKit.Call(chat.Tab(ApiProvider.Ollama.Id), "ShowLogin", new AuthStatus(false, null, null, null, null));
-        k.Settle(300);
+        chat.ShowSetup(ApiProvider.Ollama.Id, "ShowLogin", "", new AuthStatus(false, null, null, null, null));
         var url = ShotKit.All<TextBox>(w).First(t => t.IsEffectivelyVisible && t.Watermark?.StartsWith("http", StringComparison.Ordinal) == true);
         var urlGroup = url.GetVisualAncestors().OfType<GroupBox>().First();
         var connect = VisibleButton(urlGroup, UiStrings.AiKey_Connect);
@@ -377,14 +372,13 @@ internal static class AiShots
         });
     }
 
-    // ───────────── 탭 · 대화하기 · 지난 대화 · 도움말 ─────────────
+    // ───────────── AI 고르기 · 대화하기 · 지난 대화 · 도움말 ─────────────
 
     [Shot("ai-tabs")]
     public static void Tabs(ShotKit k)
     {
         var chat = OutlineChat(k, chatWidth: 520, chatHeight: 640);
-        // Codex 탭에서 일을 맡겨 둔 채(도는 중) Claude 탭으로 돌아와 또 보내 본다 — 보낸 글은 입력란 위 대기 줄에 들어간다.
-        chat.Show(Codex);
+        // 대화는 하나: Codex에 일을 맡겨 둔 채(도는 중) AI를 Claude로 바꿔 또 보내 본다 — 보낸 글은 입력란 위 대기 줄에 들어간다.
         chat.Send(Codex, "Draw 4 walking frames", new Script().Think(800).Writing("draw_pixels", 2600).Pause());
         chat.Show(Claude);
         var tab = chat.Tab(Claude);
@@ -393,15 +387,16 @@ internal static class AiShots
         k.Settle(100);
         ShotKit.Call(tab, "Send");
         k.Settle(400);
-        var toggle = ShotKit.Get<ComboBox>(chat.Window, "_providerToggle");
+        var picker = ShotKit.Get<Control>(chat.Window, "_picker");
         WidenGutter(k, chat, Claude);
         var pending = chat.Field<Control>(Claude, "_pending");
-        // ④ AI 고르기 목록을 펼쳐 둔다(작업 중인 Codex 이름 뒤에 점).
-        toggle.IsDropDownOpen = true;
+        // ④ AI·모델 고르기 칸을 펼쳐 둔다(왼쪽 AI 목록, 오른쪽 고른 AI의 모델).
+        ShotKit.Call(picker, "Open");
         k.Settle(500);
-        var listRect = Enumerable.Range(0, toggle.ItemCount).Select(i => PopupRect((Control)toggle.ContainerFromIndex(i)!, chat.Window)).Aggregate((a, b) => a.Union(b));
-        k.Save(chat.Window, marks: [ShotKit.Bounds(toggle, chat.Window).Union(listRect), Room(pending, chat.Window)], firstNumber: 4);
-        toggle.IsDropDownOpen = false;
+        var flyout = ShotKit.Get<Flyout>(picker, "_flyout");
+        var listRect = PopupRect((Control)flyout.Content!, chat.Window);
+        k.Save(chat.Window, marks: [ShotKit.Bounds(picker, chat.Window).Union(listRect), Room(pending, chat.Window)], firstNumber: 4);
+        flyout.Hide();
         k.Settle(200);
     }
 
@@ -417,8 +412,8 @@ internal static class AiShots
         ShotKit.Call(tab, "Prefill", "Make one more frame with this face smiling");
         k.Settle(400);
 
-        // ①~⑦ 표의 차례: 보내기 · 이미지… · 캔버스 첨부 · 모델 · 새 대화 · 물음표 · 연필/휴지통.
-        var model = chat.Field<ComboBox>(Claude, "Model");
+        // ①~⑦ 표의 차례: 보내기 · 이미지… · 캔버스 첨부 · AI·모델 고르기 · 새 대화 · 물음표 · 연필/휴지통.
+        var model = ShotKit.Get<Control>(w, "_picker");
         k.Save(w, marks:
         [
             chat.Field<Button>(Claude, "_sendButton"),
@@ -430,14 +425,14 @@ internal static class AiShots
             LastActions(chat, Claude),
         ]);
 
-        // ⑨ 모델 목록(첫 칸 = 기본 · 실제 모델).
-        model.IsDropDownOpen = true;
+        // ⑨ 고르기 칸의 모델 목록(첫 줄 = 기본 · 실제 모델).
+        ShotKit.Call(model, "Open");
         k.Settle(500);
-        var first = (Control)model.ContainerFromIndex(0)!;
-        var last = (Control)model.ContainerFromIndex(model.ItemCount - 1)!;
-        var listRect = PopupRect(first, w).Union(PopupRect(last, w));
+        var pickerFly = ShotKit.Get<Flyout>(model, "_flyout");
+        var first = ShotKit.Get<StackPanel>(model, "_list").Children[0];
+        var listRect = PopupRect((Control)pickerFly.Content!, w);
         k.Save(w, "ai-chat-3", crop: new Rect(0, 0, w.Bounds.Width, Math.Max(listRect.Bottom + 12, 140)), marks: [PopupRect(first, w)], firstNumber: 9);
-        model.IsDropDownOpen = false;
+        pickerFly.Hide();
         k.Settle(300);
 
         // ⑩⑪ 입력란의 그림 칩과 마우스를 올린 미리보기.
@@ -633,11 +628,11 @@ internal static class AiShots
                     Model = model,
                     CreatedUtc = now.AddHours(-ago - 1),
                     UpdatedUtc = now.AddHours(-ago),
-                    SessionId = Guid.NewGuid().ToString("N"),
+                    Sessions = new() { [Claude] = new ChatProviderSession(Guid.NewGuid().ToString("N"), null, 1) },
                     Items = [new ChatItem { Kind = ChatItemKind.User, Text = title }],
                 };
                 store.Save(c);
-                if (fav) store.SetFavorite(Claude, c.Id, true);
+                if (fav) store.SetFavorite(c.Id, true);
             }
         });
         var w = chat.Window;

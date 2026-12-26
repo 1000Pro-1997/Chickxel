@@ -43,6 +43,9 @@ internal sealed class AnimationHierarchy : Control
     /// <summary>Shift 범위 고르기의 시작 줄 오브젝트.</summary>
     private AnimObject? _anchor;
     private (AnimObject? Parent, AnimObject? Before, int LineRow, int IntoRow)? _drop;
+    /// <summary>효과 칸에서 끄는 VFX가 자식 VFX 오브젝트로 들어갈 부모(그 줄에 테두리 — 없으면 null).</summary>
+    private AnimObject? _vfxDrop;
+    private static readonly IBrush VfxIconBrush = new SolidColorBrush(Color.FromRgb(240, 150, 70));
 
     public AnimationHierarchy(AnimationEditor editor)
     {
@@ -152,7 +155,7 @@ internal sealed class AnimationHierarchy : Control
                 if (o.IsModel) g.FillRectangle(AppTheme.ModelRowBrush, rowRect);
             }
             if (_sourceGroup.TryGetValue(o, out int group)) g.FillRectangle(SourceBrushes[group % SourceBrushes.Length], new Rect(0, y, 3, RowHeight));
-            if (_drop is { IntoRow: var into } && into == r) g.DrawRectangle(null, DropPen, rowRect.Deflate(1));
+            if (_drop is { IntoRow: var into } && into == r || _vfxDrop == o) g.DrawRectangle(null, DropPen, rowRect.Deflate(1));
 
             // 켜짐 체크(지금 프레임 — 유니티 게임 오브젝트 체크처럼). 꺼진 부모 아래면 이름이 흐림
             bool shown = _ed.Scene.IsShown(o, _ed.Frame);
@@ -165,6 +168,7 @@ internal sealed class AnimationHierarchy : Control
             x += 14;
             var icon = new Rect(x, y + 3, 16, 16);
             if (o.Frames.Count > 0) DrawThumb(g, o.Frames[0], icon);
+            else if (o.IsVfx) VectorIcons.Draw(g, VectorIcon.Flame, icon, 16, VfxIconBrush, 1.6);
             else VectorIcons.Draw(g, VectorIcon.Package, icon, 16, AppTheme.DimTextBrush, 1.6);
             x += 21;
             // 스킨이 있으면 오른쪽 끝에 지금 스킨 칩(누르면 스킨 고르기)
@@ -417,6 +421,21 @@ internal sealed class AnimationHierarchy : Control
 
     private AnimObject? NextSibling(AnimObject o) => _ed.NextSiblingOf(o);
 
+    /// <summary>점에 있는 줄의 오브젝트(빈 곳이면 null — VFX 끌어 놓기).</summary>
+    public AnimObject? ObjectAt(Avalonia.Point p)
+    {
+        int r = RowAt(p.Y);
+        return r >= 0 && r < _rows.Count ? _rows[r].Object : null;
+    }
+
+    /// <summary>VFX를 자식 오브젝트로 놓을 부모 줄 표시(null = 지움).</summary>
+    public void ShowVfxDrop(AnimObject? parent)
+    {
+        if (_vfxDrop == parent) return;
+        _vfxDrop = parent;
+        InvalidateVisual();
+    }
+
     protected override void OnPointerWheelChanged(PointerWheelEventArgs e)
     {
         base.OnPointerWheelChanged(e);
@@ -441,7 +460,7 @@ internal sealed class AnimationHierarchy : Control
             return item;
         }
         // 빈 오브젝트는 누른 줄의 자식으로(빈 곳이면 맨 위 단계)
-        var items = new List<object> { Item(UiStrings.Anim_CreateEmpty, VectorIcon.Package, () => _ed.AddEmpty(o)) };
+        var items = new List<object> { Item(UiStrings.Anim_CreateEmpty, VectorIcon.Package, () => _ed.AddEmpty(o)), _ed.VfxObjectMenu(o) };
         // 복사·잘라내기는 고른 것(자식까지), 붙여넣기는 고른 것 뒤에
         var paste = Item(MainStrings.Menu_Edit_Paste_097 + " (Ctrl+V)", null, _ed.PasteObjects);
         paste.IsEnabled = _ed.CanPaste;
