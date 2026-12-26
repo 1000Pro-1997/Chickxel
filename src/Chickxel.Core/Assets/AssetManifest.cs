@@ -255,8 +255,8 @@ public static class AssetJson
 
     /// <summary>
     /// UTF-8 JSON을 읽는다. 깊이가 <paramref name="maxDepth"/>를 넘거나 문자열(키 포함)이 <paramref name="maxString"/>자를 넘으면
-    /// 그 문제를 더하고 null. 앞의 BOM은 버린다. <paramref name="longStrings"/>가 있으면 맨 위 객체의 그 속성 객체 안 값 글(레시피 <c>scripts</c>의
-    /// 원문)은 글자 수 대신 UTF-8 <c>MaxBytes</c>로 잰다.
+    /// 그 문제를 더하고 null. 앞의 BOM은 버린다. <paramref name="longStrings"/>가 있으면 맨 위 객체의 그 속성 안 값 글(레시피 <c>scripts</c>의
+    /// 원문, VFX <c>textures</c>의 PNG base64)은 글자 수 대신 UTF-8 <c>MaxBytes</c>로 잰다.
     /// </summary>
     public static JsonNode? Parse(ReadOnlySpan<byte> utf8, string path, int maxDepth, int maxString, List<AssetIssue> issues,
         (string Property, int MaxBytes)? longStrings = null)
@@ -276,8 +276,8 @@ public static class AssetJson
                 }
                 if (reader.TokenType == JsonTokenType.PropertyName && reader.CurrentDepth == 1) topProperty = reader.GetString();
                 long raw = reader.HasValueSequence ? reader.ValueSequence.Length : reader.ValueSpan.Length;
-                // 긴 글 자리: 맨 위 longStrings.Property 객체(깊이 1) 바로 안의 값 글(깊이 2)
-                if (reader.TokenType == JsonTokenType.String && reader.CurrentDepth == 2 && longStrings is { } scripts && topProperty == scripts.Property)
+                // 긴 글 자리: 맨 위 longStrings.Property 값(깊이 1) 안의 값 글(깊이 2 이상)
+                if (reader.TokenType == JsonTokenType.String && reader.CurrentDepth >= 2 && longStrings is { } scripts && topProperty == scripts.Property)
                 {
                     if (raw > scripts.MaxBytes && System.Text.Encoding.UTF8.GetByteCount(reader.GetString()!) > scripts.MaxBytes)
                     {

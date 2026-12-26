@@ -38,6 +38,10 @@ internal sealed class AnimationExportDialog : DialogBase
     private readonly CheckBox _smoothEdges = Ui.Check(UiStrings.Anim_ExportSmooth, false).Tip(UiStrings.Anim_ExportSmoothTip);
     private readonly CheckBox _inBetween = Ui.Check(UiStrings.Anim_ExportInBetween, true).Tip(UiStrings.Anim_ExportInBetweenTip);
     private readonly Control _lookGroup;
+    /// <summary>엔진 줄의 VFX: 옮기는 방식(픽셀 프레임·엔진 파티클 — <see cref="AnimVfxMode"/> 차례)과 엔진 파티클로 옮기며 달라지는 점(VFX가 있는 엔진 줄만).</summary>
+    private readonly ComboBox _vfxMode = Ui.Combo(0, UiStrings.Anim_VfxModePixels, UiStrings.Anim_VfxModeParticles);
+    private readonly TextBlock _vfxNotes = new() { Foreground = AppTheme.DimTextBrush, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 0) };
+    private readonly Control _vfxGroup;
     private readonly TextBlock _result = new() { Foreground = AppTheme.DimTextBrush, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis, MaxWidth = 620 };
     private readonly FramePlayer _preview = new() { MinWidth = 320, MinHeight = 300 };
     private int _selected;
@@ -102,7 +106,18 @@ internal sealed class AnimationExportDialog : DialogBase
         _smoothEdges.IsCheckedChanged += (_, _) => { if (!_syncing) Edit(() => _editor.Scene.ExportSmooth = _smoothEdges.On()); };
         _inBetween.IsCheckedChanged += (_, _) => { if (!_syncing) Edit(() => _editor.Scene.ExportInBetween = _inBetween.On()); };
         _lookGroup = Ui.Group(UiStrings.Anim_FileExportLook, Ui.Stack(Line(UiStrings.Anim_ExportScale, _scale, new Control()), _smoothEdges, _inBetween));
-        var middle = Ui.ScrollHost(Ui.Stack(formatGroup, _actionsGroup, _lookGroup));
+        _vfxMode.Width = double.NaN;
+        _vfxMode.HorizontalAlignment = HorizontalAlignment.Stretch;
+        _vfxMode.SelectionChanged += (_, _) =>
+        {
+            if (_syncing || Entry is not { IsEngine: true } e || _vfxMode.SelectedIndex < 0 || (AnimVfxMode)_vfxMode.SelectedIndex == e.VfxMode) return;
+            var mode = (AnimVfxMode)_vfxMode.SelectedIndex;
+            Edit(() => e.VfxMode = mode);
+        };
+        _vfxGroup = Ui.Group(UiStrings.AnimFx_Vfx, Ui.Stack(
+            new DockPanel { Children = { Docked(Ui.InfoBadge(UiStrings.Anim_VfxModeInfo), Dock.Right), _vfxMode } },
+            _vfxNotes));
+        var middle = Ui.ScrollHost(Ui.Stack(formatGroup, _actionsGroup, _lookGroup, _vfxGroup));
 
         // ── 목록 | 가운데 | 나눔줄 | 미리보기 ──
         var columns = new Grid
@@ -313,6 +328,12 @@ internal sealed class AnimationExportDialog : DialogBase
         // 애니메이션: 엔진은 늘 모두라 숨김, 하나뿐이면 고를 것이 없음
         _actionsGroup.IsVisible = e is { IsEngine: false } && scene.Actions.Count > 1;
         _lookGroup.IsVisible = e is { IsEngine: false };
+        bool vfx = e is { IsEngine: true } && AnimEngineExport.HasVfx(scene);
+        _vfxGroup.IsVisible = vfx;
+        _vfxMode.SelectedIndex = e is null ? -1 : (int)e.VfxMode;
+        var notes = vfx ? VfxNoteLines(scene, e!.Engine, e.VfxMode) : [];
+        _vfxNotes.Text = string.Join("\n", notes);
+        _vfxNotes.IsVisible = notes.Count > 0;
         _scale.Value = scene.ExportScale;
         _smoothEdges.IsChecked = scene.ExportSmooth;
         _inBetween.IsChecked = scene.ExportInBetween;
@@ -342,6 +363,27 @@ internal sealed class AnimationExportDialog : DialogBase
         RenderPreview();
     }
 
+    /// <summary>VFX 안내 줄(같은 글은 한 번): VFX 내보내기 안내는 VFX 이름을 앞에.</summary>
+    private static List<string> VfxNoteLines(AnimScene scene, AnimEngine engine, AnimVfxMode mode)
+    {
+        var lines = new List<string>();
+        foreach (var n in AnimEngineExport.VfxNotes(scene, engine, mode))
+        {
+            string? text = n.Kind switch
+            {
+                AnimVfxExportNoteKind.Vfx when n.Vfx is { } v && UiStrings.GetResourceString("Vfx_ExportNote_" + v.Kind) is { } t
+                    => n.Name + ": " + t.Replace("{emitter}", v.Emitter, StringComparison.Ordinal),
+                AnimVfxExportNoteKind.HiddenWithOwner => UiStrings.FormatAnim_VfxNote_HiddenWithOwner(name: n.Name),
+                AnimVfxExportNoteKind.UnityPlayMode => UiStrings.Anim_VfxNote_UnityPlayMode,
+                AnimVfxExportNoteKind.GodotMethodTracks => UiStrings.Anim_VfxNote_GodotMethodTracks,
+                AnimVfxExportNoteKind.DistanceAsTime => UiStrings.FormatAnim_VfxNote_DistanceAsTime(name: n.Name, emitter: n.Vfx?.Emitter ?? ""),
+                _ => null,
+            };
+            if (text is not null && !lines.Contains(text)) lines.Add(text);
+        }
+        return lines;
+    }
+
     /// <summary>이름 칸을 고른 줄에 넣는다(파일 이름에 못 쓰는 글자는 _ — 비우면 그대로).</summary>
     private void CommitName()
     {
@@ -361,7 +403,11 @@ internal sealed class AnimationExportDialog : DialogBase
         if (copy.Folder != e.Folder) Edit(() => e.Folder = copy.Folder);
     }
 
-    /// <summary>미리보기: 고른 줄이 내보내는 첫 애니메이션(엔진은 지금 애니메이션)을 따로 그려 재생한다(줄이 바뀌면 그리던 것은 그만둠).</summary>
+    /// <summary>
+    /// 미리보기: 고른 줄이 내보내는 첫 애니메이션(엔진은 지금 애니메이션)을 따로 그려 재생한다(줄이 바뀌면 그리던 것은 그만둠).
+    /// 게임 엔진(Unity·Godot)은 그림을 픽셀 칸에 맞추지 않고 움직이므로 엔진에서 돌 모습 그대로 칸 크기 해상도로 반 픽셀 자리까지 부드럽게 그리고
+    /// (<see cref="AnimFileExport.RenderPreview"/>), 그림 파일(GIF·PNG 등)은 파일에 들어갈 장 그대로 보인다.
+    /// </summary>
     private void RenderPreview()
     {
         _render?.Cancel();
@@ -373,17 +419,25 @@ internal sealed class AnimationExportDialog : DialogBase
         }
         var token = (_render = new CancellationTokenSource()).Token;
         var scene = _editor.Scene.Clone();
-        Task.Run(() => AnimFileExport.Render(scene, action, null, token), token).ContinueWith(t =>
+        bool engine = e.IsEngine;
+        // 화면 픽셀 기준 칸 크기(배율 화면에서도 그림 한 픽셀이 화면 픽셀 정수 개가 되게)
+        double dpi = TopLevel.GetTopLevel(this)?.RenderScaling ?? 1;
+        var box = _preview.Bounds.Size is { Width: > 0 } size ? size : new Avalonia.Size(_preview.MinWidth, _preview.MinHeight);
+        int boxW = (int)(box.Width * dpi), boxH = (int)(box.Height * dpi);
+        Task.Run(() => engine ? AnimFileExport.RenderPreview(scene, action, boxW, boxH, PreviewBytes, token) : AnimFileExport.Render(scene, action, null, token), token).ContinueWith(t =>
         {
             if (token.IsCancellationRequested || !t.IsCompletedSuccessfully) return;
             var frames = t.Result;
             Dispatcher.UIThread.Post(() =>
             {
                 if (token.IsCancellationRequested) return;
-                _preview.SetFrames(frames is null ? [] : [.. frames.Images.Select(ImageUtil.ToBitmap)], frames?.FrameMs ?? 100);
+                _preview.SetFrames(frames is null ? [] : [.. frames.Images.Select(ImageUtil.ToBitmap)], frames?.FrameMs ?? 100, engine ? 1 / dpi : null);
             });
         }, TaskScheduler.Default);
     }
+
+    /// <summary>엔진 미리보기의 모든 장 크기 합 한도(넘으면 해상도를 낮춤).</summary>
+    private const long PreviewBytes = 160L * 1024 * 1024;
 
     /// <summary>파란 내보내기: 고른 줄을 쓰고 왼쪽 아래에 결과를 보인다.</summary>
     private void ExportSelected()
@@ -397,12 +451,14 @@ internal sealed class AnimationExportDialog : DialogBase
         ToolTip.SetTip(_result, text);
     }
 
-    /// <summary>재생 미리보기: 칸에 들어가는 가장 큰 정수 배율(작으면 맞춤)로 체커 위에 그린다.</summary>
+    /// <summary>재생 미리보기: 칸에 들어가는 가장 큰 정수 배율(작으면 맞춤)로, 또는 정한 크기(이미 칸 해상도로 그린 그림)로 체커 위에 그린다.</summary>
     private sealed class FramePlayer : Control
     {
         private IReadOnlyList<WriteableBitmap> _frames = [];
         private readonly DispatcherTimer _timer = new();
         private int _index;
+        /// <summary>그림 한 픽셀의 화면 크기(DIP, null = 칸에 맞춘 정수 배).</summary>
+        private double? _pixelSize;
 
         public FramePlayer()
         {
@@ -416,10 +472,11 @@ internal sealed class AnimationExportDialog : DialogBase
 
         public void Stop() => _timer.Stop();
 
-        public void SetFrames(IReadOnlyList<WriteableBitmap> frames, int frameMs)
+        public void SetFrames(IReadOnlyList<WriteableBitmap> frames, int frameMs, double? pixelSize = null)
         {
             foreach (var old in _frames) old.Dispose();
             _frames = frames;
+            _pixelSize = pixelSize;
             _index = 0;
             _timer.Stop();
             if (frames.Count > 1)
@@ -439,6 +496,8 @@ internal sealed class AnimationExportDialog : DialogBase
             int w = bmp.PixelSize.Width, h = bmp.PixelSize.Height;
             double s = Math.Floor(Math.Min(bounds.Width / w, bounds.Height / h));
             if (s < 1) s = Math.Min(bounds.Width / w, bounds.Height / h);
+            // 이미 칸 해상도로 그린 그림은 그 크기 그대로(칸보다 크면 맞춤)
+            if (_pixelSize is { } px) s = Math.Min(px, Math.Min(bounds.Width / w, bounds.Height / h));
             var dest = new Rect(Math.Floor((bounds.Width - w * s) / 2), Math.Floor((bounds.Height - h * s) / 2), w * s, h * s);
             AppTheme.DrawChecker(g, dest, 8);
             using (ImageUtil.Pixelated(g))

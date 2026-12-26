@@ -1,5 +1,6 @@
 using System.Numerics;
 using Chickxel.Core.Model;
+using Chickxel.Core.Vfx;
 
 namespace Chickxel.Core.Animation;
 
@@ -396,6 +397,17 @@ public sealed class AnimObject
     public AnimModel? Model { get; set; }
     /// <summary>3D 레이어에서 넣어 온 오브젝트인지.</summary>
     public bool IsModel => Model is not null;
+    /// <summary>
+    /// VFX 오브젝트의 효과(그림이 없어도 그 자리(피벗)에서 파티클을 그림 — 세계 회전·크기를 따름). 처음 보이는 프레임에 시작하고 켜짐(부모 포함)이 방출을 켜고 끈다.
+    /// 고칠 때는 새 객체로 바꿔 넣는다(사본끼리 나눠 씀). 아니면 null.
+    /// </summary>
+    public VfxEffect? Vfx { get; set; }
+    /// <summary>VFX를 가져온 에셋 id('에셋에서 다시 가져오기'용).</summary>
+    public string? VfxAssetId { get; set; }
+    /// <summary>VFX 무작위 시드.</summary>
+    public int VfxSeed { get; set; } = 1;
+    /// <summary>VFX 오브젝트인지.</summary>
+    public bool IsVfx => Vfx is not null;
     /// <summary>그림 프레임(크기가 같지 않아도 됨 — 피벗은 첫 프레임 기준 픽셀 자리). 비었으면 그림 없는 오브젝트(자식을 묶어 옮기는 손잡이 — 그리지 않음).</summary>
     public List<PixelImage> Frames { get; init; } = new();
     /// <summary>프레임마다 길이(ms). 프레임 수와 같다.</summary>
@@ -470,6 +482,42 @@ public sealed class AnimObject
         // 그 프레임 키가 있으면 값만 바꿈(모양·다듬은 모양은 그대로)
         var ease = p == AnimProperty.Active ? AnimEase.Step : AnimEase.Linear;
         track.Set(track.At(frame) is { } old ? old with { Value = value, Ease = p == AnimProperty.Active ? ease : old.Ease } : new AnimKey(frame, value, ease));
+    }
+
+    /// <summary>
+    /// 녹화를 끄고 바꿀 때(처음 상태 정하기 — 키를 만들지 않음): 키가 없으면 기본값을 바꾸고, 키가 있으면 모든 키와 기본값을 같은 만큼 옮겨
+    /// <paramref name="frame"/>에서 <paramref name="value"/>가 되게 한다(움직임 모양은 그대로). 켜짐은 그 시점에 쓰이는 키(첫 키 앞이면 첫 키) 값만 바꾼다.
+    /// 불투명도는 0~1로 자른다. 그림 애니메이션(<see cref="AnimProperty.Clip"/>)은 값이 아니라 키로만 정하므로 <see cref="Set"/>과 같다.
+    /// </summary>
+    public void SetUnrecorded(AnimProperty p, float value, int frame)
+    {
+        if (p == AnimProperty.Clip)
+        {
+            Set(p, value, frame);
+            return;
+        }
+        if (TrackOf(p) is not { } track)
+        {
+            Values[p] = value;
+            return;
+        }
+        if (p == AnimProperty.Active)
+        {
+            var keys = track.Keys;
+            var current = keys[0];
+            foreach (var k in keys)
+            {
+                if (k.Frame > frame) break;
+                current = k;
+            }
+            track.Set(current with { Value = value });
+            return;
+        }
+        float delta = value - Evaluate(p, frame);
+        if (delta == 0) return;
+        static float Fit(AnimProperty p, float v) => p == AnimProperty.Opacity ? Math.Clamp(v, 0, 1) : v;
+        Values[p] = Fit(p, BaseValue(p) + delta);
+        foreach (var k in track.Keys.ToList()) track.Set(k with { Value = Fit(p, k.Value + delta) });
     }
 
     /// <summary>장면 시점(<paramref name="frame"/>, 소수 가능)에 보이는 그림 프레임.</summary>
@@ -554,6 +602,9 @@ public sealed class AnimObject
         SourceLayer = SourceLayer,
         SourceOrigin = SourceOrigin,
         Model = Model,
+        Vfx = Vfx,
+        VfxAssetId = VfxAssetId,
+        VfxSeed = VfxSeed,
         Frames = [.. Frames],
         FrameDurations = [.. FrameDurations],
         Tags = [.. Tags],
@@ -655,9 +706,12 @@ public sealed class AnimScene
                     // 그림 애니메이션은 마지막 키가 고른 것을 한 번 다 틀 때까지
                     last = Math.Max(last, p == AnimProperty.Clip ? end.Frame + o.ClipFrames(end.Clip ?? AnimClip.Default, Fps) - 1 : end.Frame);
                 }
-            // 효과는 끝 프레임 뒤 궤적이 사라질 때까지
+            // 효과는 끝 프레임 뒤 남은 것(궤적·파티클)이 사라질 때까지
             foreach (var e in Action.Effects)
-                if (e.Enabled && Find(e.ObjectId) is not null) last = Math.Max(last, e.To + (int)Math.Ceiling(e.Trail));
+                if (e.Enabled && Find(e.ObjectId) is not null) last = Math.Max(last, e.To + (int)Math.Ceiling(e.TailFrames(Fps) - 1e-9));
+            // VFX 오브젝트는 방출이 끝난 뒤(한 번 효과의 길이 또는 꺼진 뒤) 파티클이 사라질 때까지
+            foreach (var o in Objects)
+                if (VfxSpan(o) is { End: var end } && double.IsFinite(end)) last = Math.Max(last, (int)Math.Ceiling(end - 1e-9) - 1);
             if (last >= 0) return last + 1;
             int cycle = 1;
             foreach (var o in Objects)
@@ -1052,6 +1106,45 @@ public sealed class AnimScene
         for (var p = o; p is not null && seen.Add(p.Id); p = Find(p.ParentId))
             if (!p.IsActiveAt(frame)) return false;
         return true;
+    }
+
+    /// <summary>
+    /// VFX 오브젝트의 시간: 시뮬레이션이 시작하는 프레임(처음 보이는 프레임 — 켜짐은 정수 키 프레임에서만 바뀜)과 파티클이 모두 사라지는 프레임
+    /// (한 번 효과면 방출 길이 뒤, 마지막 켜짐 키 뒤로 꺼져 있으면 그때부터 남은 것이 사라지는 시간 뒤 — 되풀이하며 계속 켜져 있으면 무한대).
+    /// VFX가 없거나 끝까지 보이지 않으면 null.
+    /// </summary>
+    public (int Start, double End)? VfxSpan(AnimObject o)
+    {
+        if (o.Vfx is not { } fx) return null;
+        // 켜짐은 키 프레임에서만 바뀌니 0과 키 프레임만 보면 됨
+        var frames = new List<int> { 0 };
+        var seen = new HashSet<string>();
+        for (var p = o; p is not null && seen.Add(p.Id); p = Find(p.ParentId))
+            if (p.TrackOf(AnimProperty.Active) is { } t)
+                foreach (var k in t.Keys)
+                    if (k.Frame > 0) frames.Add(k.Frame);
+        frames.Sort();
+        int start = -1, lastShown = -1;
+        for (int i = 0; i < frames.Count; i++)
+        {
+            if ((i > 0 && frames[i] == frames[i - 1]) || !IsShown(o, frames[i])) continue;
+            if (start < 0) start = frames[i];
+            lastShown = i;
+        }
+        if (start < 0) return null;
+        double tail = VfxSimulation.TailSeconds(fx) * Math.Max(1, Fps), end = double.PositiveInfinity;
+        if (!fx.Loop)
+        {
+            double emit = 0;
+            foreach (var e in fx.Emitters)
+                if (e.Enabled && !fx.IsSubEmitterTarget(e)) emit = Math.Max(emit, Math.Max(0, e.Delay) + Math.Max(0, fx.Duration));
+            end = start + emit * Math.Max(1, Fps) + tail;
+        }
+        // 마지막으로 보인 키 다음 키부터 끝까지 꺼져 있으면 그때부터 남은 것이 사라짐
+        int off = lastShown + 1;
+        while (off < frames.Count && frames[off] == frames[lastShown]) off++;
+        if (off < frames.Count) end = Math.Min(end, frames[off] + tail);
+        return (start, end);
     }
 
     /// <summary>

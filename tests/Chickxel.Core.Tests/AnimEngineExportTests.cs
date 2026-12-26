@@ -400,4 +400,140 @@ public class AnimEngineExportTests
         Assert.Contains("NodePath(\"Body:visible\")", tscn);
         Assert.Contains("\"values\": [true, false]", tscn);
     }
+
+    /// <summary>프리팹에서 그 이름의 오브젝트에 단 SpriteRenderer의 정렬 순서(이름 줄 뒤 첫 정렬 순서 — 형제만 있는 장면용).</summary>
+    private static int SortingOrderOf(string prefab, string name)
+    {
+        int at = prefab.IndexOf($"m_Name: {name}\n", StringComparison.Ordinal);
+        Assert.True(at >= 0, name);
+        const string Key = "m_SortingOrder: ";
+        int s = prefab.IndexOf(Key, at, StringComparison.Ordinal) + Key.Length;
+        return int.Parse(prefab[s..prefab.IndexOf('\n', s)], System.Globalization.CultureInfo.InvariantCulture);
+    }
+
+    /// <summary>계층 위(뒤)지만 카메라 쪽으로 나온 칼(위치 Z 1), 그 아래 몸, 맨 아래 머리 — 장면은 몸 · 머리 · 칼 차례로 그린다.</summary>
+    private static AnimScene DepthScene()
+    {
+        var red = new PixelImage(2, 2);
+        red.Clear(Red);
+        var sword = new AnimObject { Name = "Sword", Frames = [red], FrameDurations = [100] };
+        sword.Values[AnimProperty.PositionZ] = 1;
+        var body = new AnimObject { Name = "Body", Frames = [red], FrameDurations = [100] };
+        var head = new AnimObject { Name = "Head", Frames = [red], FrameDurations = [100] };
+        var scene = new AnimScene { Fps = 24, PixelsPerUnit = 16, Objects = [sword, body, head] };
+        Assert.Equal(["Body", "Head", "Sword"], AnimRenderer.Layout(scene, 0, new AnimView(1, 0, 0)).Select(q => q.Object.Name));
+        return scene;
+    }
+
+    /// <summary>
+    /// 그림 두 장(빨강·파랑)의 칼. 첫 애니메이션 Idle(엔진 노드 모습): 빨강 고정. 둘째 Hold: 파랑 고정, 한 키로 옮긴 자리(x 8) — Hold 안에서는 움직이지 않음.
+    /// </summary>
+    private static AnimScene StillScene()
+    {
+        var red = new PixelImage(3, 2);
+        red.Clear(Red);
+        var blue = new PixelImage(3, 2);
+        blue.Clear(Blue);
+        var sword = new AnimObject { Name = "Sword", Frames = [red, blue], FrameDurations = [100, 100] };
+        var scene = new AnimScene { Fps = 24, PixelsPerUnit = 16, Objects = [sword] };
+        scene.Action.Name = "Idle";
+        sword.Tracks[AnimProperty.Clip] = Track(new AnimKey(0, 0, Clip: new AnimClip(AnimClipKind.Frame, From: 0)));
+        scene.SelectAction(scene.AddAction("Hold"));
+        sword.Tracks[AnimProperty.Clip] = Track(new AnimKey(0, 0, Clip: new AnimClip(AnimClipKind.Frame, From: 1)));
+        sword.Tracks[AnimProperty.PositionX] = Track(new AnimKey(0, 8));
+        scene.SelectAction(0);
+        return scene;
+    }
+
+    [Fact]
+    public void Unity_SortingOrderFollowsDepthLikeTheScene_ThenHierarchy()
+    {
+        using var dir = new TempDir();
+        AnimEngineExport.Export(DepthScene(), dir.Path, "hero", AnimEngine.Unity);
+        var prefab = File.ReadAllText(dir.File("hero.prefab"));
+        string[] drawn = ["Body", "Head", "Sword"];
+        Assert.Equal(drawn, drawn.OrderBy(n => SortingOrderOf(prefab, n)));
+    }
+
+    [Fact]
+    public void Unity_ClipHoldsStillValuesThatDifferFromThePrefab()
+    {
+        using var dir = new TempDir();
+        AnimEngineExport.Export(StillScene(), dir.Path, "hero", AnimEngine.Unity);
+        var refs = ProjectExport.SpriteRefs(dir.File("hero.png"));
+        var idle = File.ReadAllText(dir.File("hero_Idle.anim"));
+        var hold = File.ReadAllText(dir.File("hero_Hold.anim"));
+        Assert.Contains("m_PPtrCurves: []", idle);
+        Assert.DoesNotContain("attribute: m_LocalPosition.x", idle);
+        // Animator는 클립에 없는 값을 프리팹 값으로 되돌리므로 둘째 클립이 파랑 그림·옮긴 자리를 쥐고 있어야 한다
+        Assert.Contains($"value: {{fileID: {refs["Sword_1"].FileId}, guid: {refs["Sword_1"].Guid}, type: 3}}", hold);
+        Assert.DoesNotContain($"fileID: {refs["Sword_0"].FileId},", hold);
+        int x = hold.IndexOf("attribute: m_LocalPosition.x", StringComparison.Ordinal);
+        Assert.True(x > 0);
+        Assert.Contains("value: 0.5\n", hold[..x]);
+    }
+
+    /// <summary>Godot 씬에서 그 애니메이션 리소스의 글.</summary>
+    private static string GodotAnimation(string tscn, string name)
+    {
+        int at = tscn.IndexOf($"resource_name = \"{name}\"", StringComparison.Ordinal);
+        Assert.True(at >= 0, name);
+        int end = tscn.IndexOf("[sub_resource", at, StringComparison.Ordinal);
+        return tscn[at..(end < 0 ? tscn.Length : end)];
+    }
+
+    /// <summary>애니메이션 글에서 그 경로 값 트랙의 값 목록(없으면 null).</summary>
+    private static string? GodotValues(string animation, string path)
+    {
+        int at = animation.IndexOf($"NodePath(\"{path}\")", StringComparison.Ordinal);
+        if (at < 0) return null;
+        const string Key = "\"values\": [";
+        int s = animation.IndexOf(Key, at, StringComparison.Ordinal) + Key.Length;
+        return animation[s..animation.IndexOf("]\n", s, StringComparison.Ordinal)];
+    }
+
+    [Fact]
+    public void Godot_ZIndexFollowsDepthLikeTheScene_KeyedWhenDepthChanges()
+    {
+        using var dir = new TempDir();
+        var scene = DepthScene();
+        // 둘째 애니메이션: 칼이 4프레임에 몸 뒤(위치 Z −1)로
+        var sword = scene.Objects[0];
+        scene.SelectAction(scene.AddAction("Tuck"));
+        sword.Tracks[AnimProperty.PositionZ] = Track(new AnimKey(0, 1, AnimEase.Step), new AnimKey(4, -1, AnimEase.Step), new AnimKey(8, -1));
+        scene.SelectAction(0);
+        AnimEngineExport.Export(scene, dir.Path, "hero", AnimEngine.Godot);
+        var tscn = File.ReadAllText(dir.File("hero.tscn"));
+        // 노드: 칼만 앞 칸(z_index 1), 모두 부모와 상관없는 z — 같은 칸 안은 계층 차례
+        Assert.Contains("[node name=\"Sword\" type=\"Sprite2D\" parent=\".\"]\nz_index = 1\nz_as_relative = false\n", tscn);
+        Assert.Contains("[node name=\"Body\" type=\"Sprite2D\" parent=\".\"]\nz_as_relative = false\n", tscn);
+        // Tuck은 4프레임에 칼을 몸 아래 칸으로(몸·머리가 한 칸 위로), 첫 애니메이션도 같은 트랙을 고정 값으로 둬 Tuck 뒤에 남지 않음
+        var tuck = GodotAnimation(tscn, "Tuck");
+        Assert.Equal("1, 0", GodotValues(tuck, "Sword:z_index"));
+        Assert.Equal("0, 1", GodotValues(tuck, "Body:z_index"));
+        Assert.Equal("1", GodotValues(GodotAnimation(tscn, "Animation"), "Sword:z_index"));
+    }
+
+    [Fact]
+    public void Godot_EveryAnimationHoldsValuesAnotherAnimationChanges()
+    {
+        using var dir = new TempDir();
+        AnimEngineExport.Export(StillScene(), dir.Path, "hero", AnimEngine.Godot);
+        var tscn = File.ReadAllText(dir.File("hero.tscn"));
+        int node = tscn.IndexOf("[node name=\"Sword\"", StringComparison.Ordinal);
+        var red = System.Text.RegularExpressions.Regex.Match(tscn[node..], "texture = (SubResource\\(\"AtlasTexture_\\d+\"\\))").Groups[1].Value;
+        Assert.NotEmpty(red);
+        var idle = GodotAnimation(tscn, "Idle");
+        var hold = GodotAnimation(tscn, "Hold");
+        // AnimationPlayer는 트랙이 없는 값을 앞 애니메이션이 남긴 대로 두므로 두 애니메이션 모두 그림·자리를 쥔다
+        var blue = GodotValues(hold, "Sword:texture");
+        Assert.NotNull(blue);
+        Assert.NotEqual(red, blue);
+        Assert.Equal("8.0", GodotValues(hold, "Sword:position:x"));
+        Assert.Equal(red, GodotValues(idle, "Sword:texture"));
+        Assert.Equal("0.0", GodotValues(idle, "Sword:position:x"));
+        // 어느 애니메이션에서도 바뀌지 않는 값은 트랙 없음
+        Assert.Null(GodotValues(hold, "Sword:rotation"));
+        Assert.DoesNotContain("z_index", tscn);
+    }
 }

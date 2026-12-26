@@ -22,13 +22,13 @@ public sealed partial class AssetManagerWindow
 
     private void AddTitle(string text) => _detail.Children.Add(TitleText(text));
 
-    private static TextBlock TitleText(string text)
+    internal static TextBlock TitleText(string text)
         => new() { Text = text, FontWeight = FontWeight.Bold, FontSize = 15, Foreground = AppTheme.TextBrush, TextWrapping = TextWrapping.Wrap };
 
     private void Facts(params (string Label, object? Value)[] facts) => _detail.Children.Add(FactsGrid(facts));
 
     /// <summary>이름: 값 표(값은 글이나 컨트롤 — 글이 비면 그 줄을 뺀다).</summary>
-    private static Grid FactsGrid(params (string Label, object? Value)[] facts)
+    internal static Grid FactsGrid(params (string Label, object? Value)[] facts)
     {
         var grid = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), Margin = new Thickness(0, 2, 0, 4) };
         int row = 0;
@@ -51,7 +51,7 @@ public sealed partial class AssetManagerWindow
 
     private void Actions(params Control?[] buttons) => _detail.Children.Add(ActionPanel(buttons));
 
-    private static WrapPanel ActionPanel(params Control?[] buttons)
+    internal static WrapPanel ActionPanel(params Control?[] buttons)
     {
         var panel = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 4, 0, 0) };
         foreach (var button in buttons.OfType<Control>())
@@ -63,7 +63,7 @@ public sealed partial class AssetManagerWindow
     }
 
     /// <summary>목록·내용 글의 종류 차례.</summary>
-    private static int KindOrder(string kind) => kind switch
+    internal static int KindOrder(string kind) => kind switch
     {
         AssetKinds.EffectRecipe => 0,
         AssetKinds.Gradient => 1,
@@ -71,7 +71,8 @@ public sealed partial class AssetManagerWindow
         AssetKinds.ShapeSet => 3,
         AssetKinds.Brush => 4,
         AssetKinds.BrushTip => 5,
-        _ => 6,
+        AssetKinds.Vfx => 6,
+        _ => 7,
     };
 
     internal static string KindText(string kind) => kind switch
@@ -81,6 +82,7 @@ public sealed partial class AssetManagerWindow
         AssetKinds.ShapeSet => UiStrings.Assets_KindShapeSet,
         AssetKinds.Brush => UiStrings.Assets_KindBrush,
         AssetKinds.BrushTip => UiStrings.Assets_KindBrushTip,
+        AssetKinds.Vfx => UiStrings.Vfx_AssetsKind,
         _ => UiStrings.Assets_KindEffect,
     };
 
@@ -88,7 +90,8 @@ public sealed partial class AssetManagerWindow
         => _detail.Children.Add(new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap, Foreground = AppTheme.TextBrush });
 
     /// <summary>
-    /// 에셋 상세: 미리보기, 설명, 정보 표(종류·작성자·라이선스·상점 ID·버전·고침·출처·들어온 시각·필요한 앱 버전·스크립트), 스크립트 설정·레시피 효과 목록, 동작.
+    /// 에셋 상세: 미리보기, 설명, 정보 표(종류·작성자·라이선스·상점 ID·버전·고침·출처·들어온 시각·필요한 앱 버전·스크립트), 스크립트 설정·레시피 효과 목록,
+    /// 상점에 새 버전이 있으면 업데이트 칸(<see cref="AddUpdateSection"/>), 동작.
     /// 내 에셋은 그 자리에서 고치고(이름, 매개변수, 효과 만들기) 올릴 수 있고, 받은 에셋은 내 에셋으로 복사해서 고친다(받은 모양 펜 세트는 복사본을 캔버스에서 편집할 수도 있음).
     /// 세트 모음의 내 모양 펜 세트는 <see cref="ShapeSetDetail"/>.
     /// </summary>
@@ -100,7 +103,7 @@ public sealed partial class AssetManagerWindow
         AddTitle(entry.DisplayName);
         if (entry.Gradient is { } gradient)
             _detail.Children.Add(new GradientSwatch { Preset = gradient, Height = 48 });
-        if (entry.EffectTemplate is not null || entry.PreviewPath is not null || entry.ShapeSet is not null)
+        if (entry.EffectTemplate is not null || entry.PreviewPath is not null || entry.ShapeSet is not null || entry.Vfx is not null)
             _detail.Children.Add(new AssetPreviewView(entry));
         string? description = entry.Script is { } described ? described.DescriptionFor(culture)
             : entry.Recipe is { } recipeText ? recipeText.Description
@@ -126,6 +129,8 @@ public sealed partial class AssetManagerWindow
                                          : "")));
         if (entry.ShapeSet is { } shapeSet)
             _detail.Children.Add(Dim(F(UiStrings.Assets_ShapeCount, shapeSet.Shapes.Count)));
+        if (entry.Vfx is { } vfxEffect)
+            _detail.Children.Add(Dim(F(UiStrings.Vfx_AssetsEmitterCount, vfxEffect.Emitters.Count)));
         if (entry.Brush is { } brushPreset) BrushEntryPreview(brushPreset, stroke: entry.PreviewPath is null);
         if (entry.BrushTip is { } brushTip && entry.PreviewPath is null) _detail.Children.Add(new ToolOptionsPanel.StampView { Image = Chickxel.Core.Edit.BrushPreview.TipCard(brushTip, 128, 64), Width = 384, Height = 192, HorizontalAlignment = HorizontalAlignment.Left });
         var useBrush = entry.Brush is not null && _shapeCtx is not null
@@ -147,7 +152,7 @@ public sealed partial class AssetManagerWindow
                     _detail.Children.Add(Dim("  " + parameter.Name + " · " + RecipeParametersDialog.KindText(parameter)));
             }
         }
-
+        AddUpdateSection(entry);
         var favorite = entry.Kind == AssetKinds.Gradient
             ? Ui.ActionButton(VectorIcon.Star, entry.Favorite ? UiStrings.GradientPreset_RemoveFavorite : UiStrings.GradientPreset_AddFavorite,
                 (_, _) => Act(() => AppAssets.Store.SetFavorite(entry.Id, !entry.Favorite)))
@@ -171,8 +176,12 @@ public sealed partial class AssetManagerWindow
                 entry.ShapeSet is not null && _main is not null
                     ? Ui.Button(VectorIcon.Image, UiStrings.Assets_EditOnCanvas, (_, _) => EditOnCanvas(entry.Id)).Tip(UiStrings.Assets_EditOwnSetOnCanvasTip)
                     : null,
+                entry.Vfx is not null && _main is not null
+                    ? Ui.Button(VectorIcon.Sparkles, UiStrings.Vfx_AssetsOpen, (_, _) => OpenVfx(entry.Id)).Tip(UiStrings.Vfx_AssetsOpenTip)
+                    : null,
                 entry.Recipe is null ? null
                     : Ui.Button(VectorIcon.SlidersHorizontal, UiStrings.RecipeParams_Edit, (_, _) => RecipeParametersDialog.Edit(this, entry)).Tip(UiStrings.RecipeParams_EditTip),
+                StoreWebButton(entry),
                 entry.Kind == AssetKinds.EffectRecipe ? null
                     : Ui.ActionButton(VectorIcon.Globe, listed ? UiStrings.Assets_PublishNewVersion : UiStrings.Assets_Publish,
                         async (_, _) => await AssetPublishDialog.RunAsync(this, entry.Id))
@@ -190,11 +199,40 @@ public sealed partial class AssetManagerWindow
                 entry.ShapeSet is { } received && _shapeCtx is not null
                     ? Ui.Button(VectorIcon.Image, UiStrings.Assets_EditOnCanvas, (_, _) => EditCopyOnCanvas(received)).Tip(UiStrings.Assets_EditCopyOnCanvasTip)
                     : null,
-                entry.Author?.Url is { } url ? Ui.ActionButton(VectorIcon.ExternalLink, UiStrings.Assets_WebPage, (_, _) => Updater.OpenUrl(this, url)).Tip(url) : null,
+                entry.Vfx is not null && _main is not null
+                    ? Ui.Button(VectorIcon.Sparkles, UiStrings.Vfx_AssetsOpen, (_, _) => OpenVfx(entry.Id)).Tip(UiStrings.Vfx_AssetsOpenTip)
+                    : null,
+                StoreWebButton(entry),
+                AuthorWebButton(entry),
                 entry.LicenseFilePath is { } license ? Ui.Button(VectorIcon.Info, UiStrings.Assets_ViewLicense, (_, _) => ShowLicense(entry, license)) : null,
                 delete);
         // 동작 단추 줄: 내 에셋·받은 에셋 표의 줄로.
         _detail.Children[^1].HelpAt(HelpPage, anchor: mine ? "My assets" : "Received assets");
+    }
+
+    /// <summary>상점에 있는 에셋(받은 것·내가 올린 것)이면 그 에셋의 chickxel.com 쪽을 여는 단추(없으면 null).</summary>
+    private Button? StoreWebButton(AssetEntry entry)
+    {
+        if (entry.Store is not { PackageId.Length: > 0 } store) return null;
+        var url = AppCommunity.Client.PackagePageUrl(store.PackageId);
+        return Ui.ActionButton(VectorIcon.ExternalLink, UiStrings.Assets_OpenWebsite, (_, _) => AppCommunity.Open(this, url)).Tip(url.AbsoluteUri);
+    }
+
+    /// <summary>
+    /// 작성자 웹 페이지 단추(없으면 null). 상점에 있는 에셋은 상점 쪽 단추(<see cref="StoreWebButton"/>)만 둔다 — 같은 모양 단추가 둘이 되고,
+    /// 그 쪽에 작성자가 나온다.
+    /// </summary>
+    private Button? AuthorWebButton(AssetEntry entry)
+        => entry.Author?.Url is { } url && entry.Store is not { PackageId.Length: > 0 }
+            ? Ui.ActionButton(VectorIcon.ExternalLink, UiStrings.Assets_WebPage, (_, _) => Updater.OpenUrl(this, url)).Tip(url)
+            : null;
+
+    /// <summary>VFX 에셋을 VFX 탭에서 연다(에셋 관리자는 모달이라 닫고 넘어간다).</summary>
+    private void OpenVfx(string assetId)
+    {
+        if (_main is not { } main) return;
+        Close();
+        main.OpenVfx(assetId);
     }
 
     // ───────────── 동작 ─────────────
@@ -236,11 +274,10 @@ public sealed partial class AssetManagerWindow
         InstallFile(path);
     }
 
-    /// <summary>패키지 파일 <paramref name="path"/>의 에셋을 가져오고(겹치면 묻고, 실패하면 알림) 설치됨 탭에서 처음 들어간 에셋을 고른다.</summary>
+    /// <summary>패키지 파일 <paramref name="path"/>의 에셋을 가져오고(겹치면 묻고, 실패하면 알림) 처음 들어간 에셋을 고른다.</summary>
     private void InstallFile(string path)
     {
         if (AppAssets.InstallFile(this, path) is not { } installed) return;
-        _tabs.SelectedIndex = (int)AssetManagerTab.Installed;
         if (installed.Count > 0)
         {
             _selectKey = AssetKey(installed[0].Id);
@@ -387,6 +424,12 @@ public sealed partial class AssetManagerWindow
                 var renamed = ShapeSetAssetFormat.Copy(set, set.Id);
                 renamed.Name = name;
                 AppAssets.Store.SaveShapeSet(entry.Id, renamed);
+            }
+            else if (entry.Vfx is { } vfx)
+            {
+                var renamed = vfx.Clone();
+                renamed.Name = name;
+                AppAssets.Store.SaveVfx(entry.Id, renamed);
             }
             else if (entry.Brush is { } brush) AppAssets.Store.SaveBrush(entry.Id, brush with { Name = name });
         });

@@ -36,6 +36,8 @@ public sealed partial class ClaudeProvider : AiProvider
     public override string Name => "Claude";
     public override string ProductName => "Claude Code";
     public override string Command => "claude";
+    /// <summary>Claude Code <c>--effort</c> 값.</summary>
+    public override IReadOnlyList<string> EffortLevels { get; } = ["low", "medium", "high", "xhigh", "max"];
     public override string NpmPackage => "@anthropic-ai/claude-code";
     public override string AccountText => UiStrings.S_ClaudeCli_AccountText_B2D662EB6E;
     public override IReadOnlyList<string> LoginArgs { get; } = ["auth", "login"];
@@ -289,6 +291,9 @@ public sealed class ClaudeSession : IChatSession
     /// <summary>모델 별칭(null = Claude Code 기본값). 다음에 프로세스를 띄울 때 적용된다.</summary>
     public string? Model { get; set; }
 
+    /// <summary>생각 정도(<c>--effort</c>, null = Claude Code 기본값). 다음에 프로세스를 띄울 때 적용된다.</summary>
+    public string? Effort { get; set; }
+
     /// <summary>새 대화를 시작할 때의 작업 폴더(없으면 홈). 이어 가는 대화는 처음 폴더를 그대로 쓴다(세션 기록 위치).</summary>
     public string? WorkingDirectory { get; set; }
 
@@ -316,6 +321,11 @@ public sealed class ClaudeSession : IChatSession
     public event Action<ToolResultInfo>? ToolResult;
     public event Action<TurnResult>? TurnCompleted;
     public event Action<string>? ModelResolved;
+    public event Action<AiUsage>? UsageUpdated;
+
+    /// <summary>마지막 응답에 들어간 토큰 수(문맥 크기)와 모델 문맥 창(차례 끝 result의 modelUsage), 사용 한도 창(rate_limit_event).</summary>
+    private long? _contextTokens, _contextWindow;
+    private readonly Dictionary<string, AiRateWindow> _limits = new();
     /// <summary>프로세스가 뜻밖에 끝남(차례 중이었으면 그 차례도 끝남).</summary>
     public event Action<ExitInfo>? Exited;
     /// <summary>사용자에게 알릴 짧은 안내(이어 가기 실패 등).</summary>
@@ -366,6 +376,7 @@ public sealed class ClaudeSession : IChatSession
         Cancel();
         SessionId = null;
         _sessionCwd = null;
+        _contextTokens = null;
     }
 
     public void Resume(string sessionId, string? directory)
@@ -373,6 +384,7 @@ public sealed class ClaudeSession : IChatSession
         Cancel();
         SessionId = sessionId;
         _sessionCwd = directory;
+        _contextTokens = null;
     }
 
     public void Dispose() => Cancel();
@@ -399,6 +411,7 @@ public sealed class ClaudeSession : IChatSession
             "--tools", AiCli.AllowsWebSearch(_scope) ? string.Join(",", AiCli.ClaudeWebTools) : "",
         };
         if (!string.IsNullOrEmpty(Model)) args.AddRange(["--model", Model]);
+        if (!string.IsNullOrEmpty(Effort)) args.AddRange(["--effort", Effort]);
         if (SessionId is not null) args.AddRange(["--resume", SessionId]);
 
         var psi = AiCli.CreateStartInfo(_claudePath, args, cwd, true);
@@ -546,6 +559,10 @@ public sealed class ClaudeSession : IChatSession
                 break;
             case "assistant":
                 if (o["parent_tool_use_id"] is JsonValue) break;
+                // 문맥 크기 = 이 요청에 들어간 토큰(새 입력 + 캐시에 쓴 것 + 캐시에서 읽은 것)
+                if (o["message"]?["usage"] is JsonObject usage)
+                    _contextTokens = (long)((AiCli.Num(usage["input_tokens"]) ?? 0) + (AiCli.Num(usage["cache_creation_input_tokens"]) ?? 0)
+                                            + (AiCli.Num(usage["cache_read_input_tokens"]) ?? 0));
                 if (o["message"]?["content"] is not JsonArray parts) break;
                 foreach (var part in parts.OfType<JsonObject>())
                 {
@@ -579,6 +596,9 @@ public sealed class ClaudeSession : IChatSession
                     ToolResult?.Invoke(new ToolResultInfo(resultId, AiCli.Bool(r["is_error"]) ?? false, ResultText(r["content"])));
                 }
                 break;
+            case "rate_limit_event":
+                ReadRateLimits(o["rate_limit_info"] as JsonObject);
+                break;
             case "result":
                 bool isError = AiCli.Bool(o["is_error"]) ?? false;
                 if (_resuming && !_sawInit && isError && _pendingLine is not null)
@@ -591,6 +611,10 @@ public sealed class ClaudeSession : IChatSession
                     _mcpChecked = true;
                     if (!_mcp.ToolsListedSince(_mcpSince)) McpProblem?.Invoke(_mcp.DescribeProblem(_mcpSince, _mcpStatus));
                 }
+                if (o["modelUsage"] is JsonObject models)
+                    foreach (var (_, m) in models)
+                        if (AiCli.Num(m?["contextWindow"]) is double w and > 0) _contextWindow = Math.Max(_contextWindow ?? 0, (long)w);
+                UsageUpdated?.Invoke(new AiUsage(_contextTokens, _contextWindow, [.. _limits.Values]));
                 SetSessionId(AiCli.Str(o["session_id"]));
                 IsTurnActive = false;
                 _pendingLine = null;
@@ -602,6 +626,21 @@ public sealed class ClaudeSession : IChatSession
                     AiCli.Num(o["total_cost_usd"]), AiCli.Num(o["duration_ms"]), needsLogin));
                 break;
         }
+    }
+
+    /// <summary>rate_limit_event의 한도 창들(<c>unifiedWindows</c>: 창 이름 → 쓴 비율·다시 차는 때, 없으면 그 이벤트의 창 하나)을 기억하고 알린다.</summary>
+    private void ReadRateLimits(JsonObject? info)
+    {
+        if (info is null) return;
+        static DateTimeOffset? Reset(JsonNode? n) => AiCli.Num(n) is { } s ? DateTimeOffset.FromUnixTimeSeconds((long)s) : null;
+        if (info["unifiedWindows"] is JsonObject windows)
+        {
+            foreach (var (key, w) in windows)
+                if (AiCli.Num(w?["utilization"]) is { } used) _limits[key] = new AiRateWindow(key, used, Reset(w?["resetsAt"]));
+        }
+        else if (AiCli.Str(info["rateLimitType"]) is { } type && AiCli.Num(info["utilization"]) is { } used)
+            _limits[type] = new AiRateWindow(type, used, Reset(info["resetsAt"]));
+        if (_limits.Count > 0) UsageUpdated?.Invoke(new AiUsage(_contextTokens, _contextWindow, [.. _limits.Values]));
     }
 
     /// <summary>init의 MCP 서버 목록에서 chickxel 상태를 읽는다. 확실히 실패했으면 바로 알리고, 연결 중이면 차례 끝에 다시 본다.</summary>

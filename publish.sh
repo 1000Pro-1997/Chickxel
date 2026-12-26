@@ -56,12 +56,13 @@ done
 
 # ── macOS: Chickxel.app 묶음(Apple Silicon / Intel)
 if [ "$(uname -s)" = "Darwin" ]; then
+  bundle_version="${VERSION%%-*}"
   for arch in arm64 x64; do
     publish "osx-$arch" "$WORK/osx-$arch"
     app="$WORK/mac-$arch/Chickxel.app"
     mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
     cp -R "$WORK/osx-$arch/." "$app/Contents/MacOS/"
-    sed "s/@VERSION@/$VERSION/g" packaging/macos/Info.plist > "$app/Contents/Info.plist"
+    sed "s/@VERSION@/$bundle_version/g" packaging/macos/Info.plist > "$app/Contents/Info.plist"
     cp src/Chickxel.App/Assets/AppIcon/Chickxel.icns "$app/Contents/Resources/Chickxel.icns"
     # Info.plist에 적은 언어마다 빈 .lproj: macOS 기본 창(열기·저장 창 등)이 그 언어로 뜬다.
     for lang in $(/usr/libexec/PlistBuddy -c "Print :CFBundleLocalizations" packaging/macos/Info.plist | sed '1d;$d'); do

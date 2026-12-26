@@ -2,6 +2,15 @@
 
 Ceci est une traduction de CHANGELOG.md (original en anglais) avec les mêmes titres de version.
 
+## v1.14.175-beta.1 (2026-12-26)
+
+### VFX (bêta)
+- Créez des effets de particules dans l’atelier et prévisualisez-les en temps réel.
+- Ajoutez des VFX aux animations et exportez-les vers Unity ou Godot sous forme d’images pixelisées ou de particules du moteur.
+
+### Bugs connus
+- Une erreur peut survenir lors de l’exportation des VFX.
+
 ## v1.14.174 (2026-12-24)
 
 ### Les effets lourds ne figent plus l'app

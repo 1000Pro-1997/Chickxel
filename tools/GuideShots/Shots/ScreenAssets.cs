@@ -12,30 +12,71 @@ using Chickxel.Core.Model;
 
 namespace GuideShots;
 
-/// <summary>화면 구성: 에셋 관리자(설치됨·상점 탭, 온라인에 올리기 창). 온라인 목록은 저장소의 <c>docs/catalog</c>를 가짜 HTTP로 내어 준다.</summary>
+/// <summary>화면 구성: 에셋 관리자(업데이트 줄·목록·상세, 상점 패키지 창, 온라인에 올리기 창). 온라인 목록은 저장소의 <c>docs/catalog</c>를 가짜 HTTP로 내어 준다.</summary>
 internal static class ScreenAssetShots
 {
     private const BindingFlags Any = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
 
-    /// <summary>요청 주소를 <c>docs/catalog</c> 아래 파일로 돌려준다(없으면 404).</summary>
+    /// <summary>
+    /// 요청 주소를 카탈로그 폴더(<c>docs/catalog</c>) 아래 파일로 돌려준다(없으면 404). 목록 쪽에 질의(종류·검색·태그·ID)가 붙으면 서버처럼 거른 쪽을 낸다 —
+    /// 상점 패키지 창은 ID로 거른 쪽을 받는다(<see cref="RemoteCatalogQuery"/>).
+    /// </summary>
     private sealed class CatalogFiles(string folder, Uri root) : HttpMessageHandler
     {
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
-            string relative = Uri.UnescapeDataString(root.MakeRelativeUri(request.RequestUri!).ToString());
+            var uri = request.RequestUri!;
+            string relative = Uri.UnescapeDataString(root.MakeRelativeUri(new Uri(uri.GetLeftPart(UriPartial.Path))).ToString());
             string path = Path.Combine(folder, relative.Replace('/', Path.DirectorySeparatorChar));
-            var response = File.Exists(path)
-                ? new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(File.ReadAllBytes(path)) }
+            byte[]? body = uri.Query.Length > 1 ? Filtered(relative, uri.Query) : File.Exists(path) ? File.ReadAllBytes(path) : null;
+            var response = body is not null
+                ? new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(body) }
                 : new HttpResponseMessage(HttpStatusCode.NotFound);
             return Task.FromResult(response);
+        }
+
+        /// <summary>질의에 맞는 패키지를 쪽 크기로 나눈 <paramref name="pageName"/> 쪽(없는 쪽이면 null). 종류로 거른 첫 쪽에는 그 종류의 태그를 많이 쓰인 차례로 싣는다.</summary>
+        private byte[]? Filtered(string pageName, string query)
+        {
+            var q = query.TrimStart('?').Split('&').Select(part => part.Split('=', 2)).ToDictionary(pair => pair[0], pair => Uri.UnescapeDataString(pair[1]));
+            string[] kinds = q.TryGetValue("kind", out string? kind) ? kind.Split(',') : [];
+            string[] ids = q.TryGetValue("ids", out string? idList) ? idList.Split(',') : [];
+            q.TryGetValue("q", out string? text);
+            q.TryGetValue("tag", out string? tag);
+            var all = new List<RemoteCatalogEntry>();
+            for (string? name = RemoteCatalogFormat.FirstPageName; name is not null;)
+            {
+                var read = RemoteCatalogFormat.Read(File.ReadAllBytes(Path.Combine(folder, name)));
+                all.AddRange(read.Packages);
+                name = read.Next;
+            }
+            var ofKind = all.Where(e => kinds.Length == 0 || kinds.Any(e.Kinds.ContainsKey)).ToList();
+            var found = ofKind.Where(e => (ids.Length == 0 || ids.Contains(e.Id)) && (tag is null || e.Tags.Contains(tag))
+                && (text is null || e.Name.Contains(text, StringComparison.OrdinalIgnoreCase) || e.Summary.Contains(text, StringComparison.OrdinalIgnoreCase)
+                    || e.Id.Contains(text, StringComparison.OrdinalIgnoreCase))).ToList();
+            int size = RemoteCatalogFormat.PageSize;
+            int pageCount = Math.Max(1, (found.Count + size - 1) / size);
+            int number = Enumerable.Range(1, pageCount).FirstOrDefault(n => RemoteCatalogFormat.PageName(n) == pageName);
+            if (number == 0) return null;
+            var page = new RemoteCatalogPage(number, pageCount, found.Count, number < pageCount ? RemoteCatalogFormat.PageName(number + 1) + query : null,
+                found.Skip((number - 1) * size).Take(size).ToList())
+            {
+                Tags = number == 1 && kinds.Length > 0 && ids.Length == 0
+                    ? ofKind.SelectMany(e => e.Tags).GroupBy(t => t).OrderByDescending(g => g.Count()).ThenBy(g => g.Key, StringComparer.Ordinal).Select(g => g.Key).ToList()
+                    : [],
+            };
+            return System.Text.Encoding.UTF8.GetBytes(RemoteCatalogFormat.Write(page).ToJsonString());
         }
     }
 
     /// <summary>앱의 온라인 카탈로그 client를 <c>docs/catalog</c>를 읽는 것으로 바꾼다.</summary>
-    private static void UseLocalCatalog()
+    private static void UseLocalCatalog() => UseCatalog(Path.Combine(ShotKit.Root, "docs", "catalog"));
+
+    /// <summary>앱의 온라인 카탈로그 client를 카탈로그 폴더 <paramref name="folder"/>(index 쪽들과 패키지·미리보기 파일)를 읽는 것으로 바꾼다.</summary>
+    internal static void UseCatalog(string folder)
     {
         var root = new Uri("https://catalog.guide.test/catalog/");
-        var http = new HttpClient(new CatalogFiles(Path.Combine(ShotKit.Root, "docs", "catalog"), root));
+        var http = new HttpClient(new CatalogFiles(folder, root));
         var client = new RemoteAssetClient(http, new Uri(root, RemoteCatalogFormat.FirstPageName), AppAssets.Store.CacheDirectory, "GuideShots");
         typeof(AppAssets).GetField("_remote", Any)!.SetValue(null, client);
     }
@@ -56,8 +97,9 @@ internal static class ScreenAssetShots
     private static Rect PadLeft(Rect r, double dx) => new(r.X - dx, r.Y, r.Width + dx, r.Height);
 
     /// <summary>
-    /// 1 = 설치됨 탭(① 탭 ② 거르기·검색 ③ 가져오기·내보내기·올리기 ④ 목록 ⑤ 상세), 2 = 상점 탭(⑥ 거르기·검색·태그·새로 고침·홈페이지에서 보기 ⑦ 목록 ⑧ 상세),
-    /// 4 = 설치됨 탭 모양 펜 칸에서 내 세트를 고르고 내보내기 메뉴를 연 모습(⑨ 캔버스에서 새 세트·기본 세트 되돌리기 ⑩ 내 세트 줄 ⑪ 기본 세트 줄 ⑫ 상세 ⑬ 단추 ⑭ 내보내기 메뉴),
+    /// 1 = 에셋 관리자(① 업데이트 줄 ② 거르기·검색 ③ 가져오기·내보내기·올리기·상점 둘러보기 ④ 목록 ⑤ 상세), 2 = 홈페이지 "Chickxel에서 열기"로 뜨는 상점 패키지 창
+    /// (⑥ 이름·미리보기·설명 ⑦ 정보 표 ⑧ 설치·홈페이지에서 보기),
+    /// 4 = 모양 펜 칸에서 내 세트를 고르고 내보내기 메뉴를 연 모습(⑨ 캔버스에서 새 세트·기본 세트 되돌리기 ⑩ 내 세트 줄 ⑪ 기본 세트 줄 ⑫ 상세 ⑬ 단추 ⑭ 내보내기 메뉴),
     /// 5 = 기본 세트(꽃 1)를 고른 모습(⑮ 상세 ⑯ 단추), 6 = 브러시 칸 내 브러시(⑰ 새 브러시·기본 브러시 되돌리기 ⑱ 내 브러시 줄 ⑲ 상세 ⑳ 단추),
     /// 7 = 브러시 칸 공식 브러시 모양 별(㉑ 상세 ㉒ 단추),
     /// 3 = 온라인에 올리기 창(⑨ 작성자 ⑩ 패키지 ⑪ 라이선스 ⑫ 올릴 에셋 ⑬ 목록 미리보기 ⑭ 올리기 전 검사 — 따로 된 쪽 screen-asset-publish).
@@ -84,7 +126,6 @@ internal static class ScreenAssetShots
             w.Width = 1120;
             w.Height = 760;
             ShotKit.Pump(500);
-            var tabs = ShotKit.Get<TabControl>(w, "_tabs");
             ShotKit.Set(w, "_selectKey", "asset:" + AppAssets.Catalog.FromPackage("chickxel.effects.shiny-pickup")[0].Id);
             ShotKit.Call(w, "Refresh");
             ShotKit.Pump(800);
@@ -94,37 +135,18 @@ internal static class ScreenAssetShots
             var buttons = toolbar.Children.Skip(2).Where(c => c.IsVisible).ToArray();
             var list = ShotKit.Get<Control>(w, "_list");
             var detail = (Control)ShotKit.Get<Control>(w, "_detail").Parent!;
-            var headers = tabs.Items.OfType<TabItem>().Select(t => ShotKit.Bounds(t, w)).Aggregate((a, b) => a.Union(b));
             k.Save(w, "screen-asset-manager", marks:
             [
-                PadLeft(headers, 10),
+                ShotKit.Get<Control>(w, "_updateBar"),
                 PadLeft(Union(w, filter, search), 10),
                 Union(w, buttons),
                 list,
                 detail,
             ]);
 
-            // 2: 상점 — 목록을 받은 뒤 설치하지 않은 프리셋 하나를 고른다
-            tabs.SelectedIndex = 1;
-            var remoteList = ShotKit.Get<ListBox>(w, "_remoteList");
-            ShotKit.Pump(200);
-            for (int i = 0; i < 150 && ShotKit.Get<bool>(w, "_remoteLoading"); i++) ShotKit.Pump(100);
-            ShotKit.Set(w, "_remoteSelectId", "chickxel.effects.outlined-drop-shadow");
-            ShotKit.Call(w, "RefreshRemote");
-            ShotKit.Pump(1500);
-            var remoteFilter = ShotKit.Get<Control>(w, "_remoteFilter");
-            var remoteDetail = (Control)ShotKit.Get<Control>(w, "_remoteDetail").Parent!;
-            k.Save(w, "screen-asset-manager-2", marks:
-            [
-                PadLeft(ShotKit.Bounds((Control)remoteFilter.Parent!, w), 10),
-                remoteList,
-                remoteDetail,
-            ], firstNumber: 6);
-
-            // 4: 설치됨 탭 모양 펜 칸 — 내 세트를 고르고 내보내기 메뉴를 연다
+            // 4: 모양 펜 칸 — 내 세트를 고르고 내보내기 메뉴를 연다
             // 모양 펜 칸은 도구 막대 단추가 둘 늘어 한 줄에 들도록 더 넓힌다.
             w.Width = 1300;
-            tabs.SelectedIndex = 0;
             ShotKit.Pump(300);
             ShotKit.Get<TabStrip>(w, "_filter").SelectedIndex = 2;
             ShotKit.Pump(400);
@@ -166,7 +188,7 @@ internal static class ScreenAssetShots
                 receivedActions,
             ], firstNumber: 15);
 
-            // 6: 설치됨 탭 브러시 칸 — 기본 브러시(내 브러시) 하나를 고른 모습
+            // 6: 브러시 칸 — 기본 브러시(내 브러시) 하나를 고른 모습
             ShotKit.Get<TabStrip>(w, "_filter").SelectedIndex = 3;
             ShotKit.Pump(400);
             var brush = shapeCtx.Brushes.Presets[0];
@@ -194,6 +216,22 @@ internal static class ScreenAssetShots
                 (Control)detailPanel.Children[^1],
             ], firstNumber: 21);
         }, settleMs: 700);
+
+        // 2: 홈페이지 "Chickxel에서 열기"로 뜨는 상점 패키지 창 — 설치하지 않은 효과 하나(그 패키지만 가짜 서버에 물음)
+        k.Dialog(() => StorePackageWindow.Show(main, "chickxel.effects.outlined-drop-shadow"), w =>
+        {
+            var body = ShotKit.Get<StackPanel>(w, "Body");
+            for (int i = 0; i < 150 && !body.Children.OfType<Grid>().Any(); i++) ShotKit.Pump(100);
+            ShotKit.Pump(1200);
+            var facts = body.Children.OfType<Grid>().First();
+            int at = body.Children.IndexOf(facts);
+            k.Save(w, "screen-asset-manager-2", marks:
+            [
+                Union(w, [.. body.Children.Take(at)]),
+                facts,
+                body.Children[^1],
+            ], firstNumber: 6);
+        }, settleMs: 300);
 
         // 3: 온라인에 올리기 창 — 로그인한 계정(가짜 서버)으로 내 스크립트 효과 하나를 연다
         CommunityShots.UseFakeAccount(signedIn: true);

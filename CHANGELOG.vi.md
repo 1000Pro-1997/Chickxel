@@ -2,6 +2,15 @@
 
 Tệp này là bản dịch của CHANGELOG.md (bản gốc tiếng Anh) và dùng cùng các tiêu đề phiên bản.
 
+## v1.14.175-beta.1 (2026-12-26)
+
+### VFX (beta)
+- Tạo hiệu ứng hạt trong trình chỉnh sửa và xem trước theo thời gian thực.
+- Thêm VFX vào hoạt ảnh và xuất sang Unity hoặc Godot dưới dạng khung hình pixel hoặc hạt của bộ máy.
+
+### Lỗi đã biết
+- Có thể xảy ra lỗi khi xuất VFX.
+
 ## v1.14.174 (2026-12-24)
 
 ### Hiệu ứng nặng không còn làm treo ứng dụng

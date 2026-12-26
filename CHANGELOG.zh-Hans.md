@@ -2,6 +2,15 @@
 
 This is a translation of CHANGELOG.md (English original) with the same version headings.
 
+## v1.14.175-beta.1 (2026-12-26)
+
+### VFX（测试版）
+- 在制作工具中创建粒子效果并实时预览。
+- 将 VFX 加入动画，并以像素帧或引擎粒子的形式导出到 Unity 或 Godot。
+
+### 已知问题
+- 导出 VFX 时可能发生错误。
+
 ## v1.14.174 (2026-12-24)
 
 ### 加入重效果也不会卡死

@@ -11,7 +11,7 @@ namespace Chickxel.App;
 // 숨긴 탭의 도구도 살아 있어 돌던 일(정리·최적화 등)은 이어진다.
 public sealed partial class MainForm
 {
-    internal enum Workspace { Draw, Animation, PixelModel, ModelImport, Pixelate, EffectMaker }
+    internal enum Workspace { Draw, Animation, PixelModel, ModelImport, Pixelate, EffectMaker, Vfx }
 
     /// <summary>탭 하나: 탭 단추, 본 창 안에 넣은 내용(없으면 null), 열려 있는 도구 창(탭 안이든 따로 뜬 창이든)과 그 닫기.</summary>
     private sealed class WorkspaceSlot(WorkspaceTab tab)
@@ -54,6 +54,8 @@ public sealed partial class MainForm
         Add(Workspace.ModelImport, VectorIcon.Sphere, UiStrings.Workspace_ModelImport, UiStrings.Workspace_ModelImportTip, () => OpenWorkspace(Workspace.ModelImport));
         Add(Workspace.Pixelate, VectorIcon.Grid3x3, UiStrings.Workspace_Pixelate, UiStrings.Workspace_PixelateTip, () => OpenWorkspace(Workspace.Pixelate));
         Add(Workspace.EffectMaker, VectorIcon.Sparkles, UiStrings.Workspace_AiMaker, UiStrings.Workspace_EffectMakerTip, () => OpenWorkspace(Workspace.EffectMaker));
+        // VFX는 따로 탭을 두지 않고 기능 제작의 'VFX' 쪽에 들어간다(DockWorkspace가 그 쪽으로 옮김) — 칸(도구 등록·닫기)만 둔다
+        _slots[Workspace.Vfx] = new WorkspaceSlot(new WorkspaceTab(VectorIcon.Flame, UiStrings.Workspace_Vfx, UiStrings.Workspace_VfxTip));
         // 애니메이션은 그리기 바로 옆(그린 그림을 움직이는 곳). 아직 시험 중이라 탭 이름에 베타 꼬리표
         var animation = new WorkspaceTab(VectorIcon.Film, UiStrings.Anim_Tab, UiStrings.Anim_TabTip);
         animation.Click += () => OpenWorkspace(Workspace.Animation);
@@ -80,6 +82,26 @@ public sealed partial class MainForm
     private void OpenWorkspace(Workspace kind)
     {
         bool? docked = InSeparateWindow(kind) ? null : true;
+        var slot = _slots[kind];
+        if (slot.Content is WorkspaceSkeleton) return; // 아직 만드는 중(여러 번 누름)
+        if (docked == true && NeedsBuild(kind))
+        {
+            // 처음 여는 도구는 만드는 데 한동안 걸린다(화면 구성 — UI 스레드에서만 가능): 그 탭의 뼈대 화면을 먼저 한 프레임 그려 보이고 그 뒤에 만든다.
+            // 만든 도구가 탭에 들어오면(DockWorkspace) 뼈대는 빠진다. 탭에 들어오지 못했으면(실패 등) 뼈대를 치운다.
+            var skeleton = new WorkspaceSkeleton();
+            DockWorkspace(kind, skeleton);
+            RequestAnimationFrame(_ => Dispatcher.UIThread.Post(() =>
+            {
+                try { OpenWorkspaceNow(kind, docked); }
+                finally { if (ReferenceEquals(slot.Content, skeleton)) UndockWorkspace(kind); }
+            }, DispatcherPriority.Background));
+            return;
+        }
+        OpenWorkspaceNow(kind, docked);
+    }
+
+    private void OpenWorkspaceNow(Workspace kind, bool? docked)
+    {
         switch (kind)
         {
             case Workspace.PixelModel: ShowPixelModel(docked); break;
@@ -87,6 +109,90 @@ public sealed partial class MainForm
             case Workspace.Pixelate: ShowPixelate(null, docked); break;
             case Workspace.EffectMaker: EffectMakerWindow.Open(this, _ctx, docked: docked); break;
             case Workspace.Animation: ShowAnimation(docked); break;
+            case Workspace.Vfx: OpenVfxWorkspace(); break;
+        }
+    }
+
+    /// <summary>그 탭을 누르면 도구를 새로 만들어야 하는지(닫혀 있음 — 픽셀로 정리는 숨겨 둔 것도 없음).</summary>
+    private bool NeedsBuild(Workspace kind) => kind switch
+    {
+        Workspace.Draw => false,
+        Workspace.Pixelate => _pixelate is null,
+        Workspace.EffectMaker => EffectMakerWindow.Current is null,
+        _ => WorkspaceTool(kind) is null,
+    };
+
+    /// <summary>
+    /// 처음 여는 도구를 만드는 동안 탭에 잠깐 보이는 뼈대 화면: 도구 막대 · 왼쪽 칸 · 가운데 미리보기 · 오른쪽 칸 자리를 흐린 둥근 네모로 그리고 천천히 깜빡인다.
+    /// </summary>
+    private sealed class WorkspaceSkeleton : Grid
+    {
+        private CancellationTokenSource? _pulse;
+
+        public WorkspaceSkeleton()
+        {
+            Background = AppTheme.BackBrush;
+            ColumnDefinitions = new ColumnDefinitions("220,*,260");
+            RowDefinitions = new RowDefinitions("40,*");
+            var toolbar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Margin = new Thickness(10, 8), VerticalAlignment = VerticalAlignment.Center };
+            foreach (var w in new double[] { 26, 26, 26, 90, 70, 26 }) toolbar.Children.Add(Bar(w, 22));
+            Grid.SetColumnSpan(toolbar, 3);
+            Children.Add(toolbar);
+            Add(Panel(new double[] { 120, 0, 180, 150, 170, 0, 100, 160, 140 }), 0);
+            var center = new Border { Background = AppTheme.PanelBrush, CornerRadius = new CornerRadius(6), Margin = new Thickness(4, 4, 4, 8) };
+            Add(center, 1);
+            Add(Panel(new double[] { 140, 0, 220, 200, 0, 90, 210, 180, 0, 120, 200 }), 2);
+        }
+
+        private void Add(Control c, int column)
+        {
+            Grid.SetRow(c, 1);
+            Grid.SetColumn(c, column);
+            Children.Add(c);
+        }
+
+        private static Border Bar(double width, double height) => new()
+        {
+            Width = width, Height = height, CornerRadius = new CornerRadius(4), Background = AppTheme.InputBrush, HorizontalAlignment = HorizontalAlignment.Left,
+        };
+
+        // 칸: 폭 0은 묶음 사이 틈, 첫 줄과 틈 다음 줄은 제목처럼 낮은 줄
+        private static Border Panel(double[] rows)
+        {
+            var stack = new StackPanel { Spacing = 8, Margin = new Thickness(12) };
+            bool title = true;
+            foreach (var w in rows)
+            {
+                if (w == 0) { stack.Children.Add(new Control { Height = 8 }); title = true; continue; }
+                stack.Children.Add(Bar(w, title ? 12 : 22));
+                title = false;
+            }
+            return new Border { Background = AppTheme.PanelBrush, CornerRadius = new CornerRadius(6), Margin = new Thickness(8, 4, 4, 8), Child = stack };
+        }
+
+        protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+        {
+            base.OnAttachedToVisualTree(e);
+            _pulse = new CancellationTokenSource();
+            var animation = new Avalonia.Animation.Animation
+            {
+                Duration = TimeSpan.FromSeconds(0.9),
+                IterationCount = Avalonia.Animation.IterationCount.Infinite,
+                PlaybackDirection = Avalonia.Animation.PlaybackDirection.Alternate,
+                Children =
+                {
+                    new Avalonia.Animation.KeyFrame { Cue = new Avalonia.Animation.Cue(0), Setters = { new Avalonia.Styling.Setter(OpacityProperty, 1.0) } },
+                    new Avalonia.Animation.KeyFrame { Cue = new Avalonia.Animation.Cue(1), Setters = { new Avalonia.Styling.Setter(OpacityProperty, 0.55) } },
+                },
+            };
+            _ = animation.RunAsync(this, _pulse.Token);
+        }
+
+        protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+        {
+            base.OnDetachedFromVisualTree(e);
+            _pulse?.Cancel();
+            _pulse = null;
         }
     }
 
@@ -99,6 +205,12 @@ public sealed partial class MainForm
     /// <summary>작업 화면을 바꾼다. 내용을 넣지 않은 화면이면 그리기로(그 도구가 따로 뜬 창이면 그 창을 앞으로).</summary>
     internal void ShowWorkspace(Workspace workspace)
     {
+        // VFX는 기능 제작의 'VFX' 쪽
+        if (workspace == Workspace.Vfx)
+        {
+            EffectMakerWindow.Current?.ShowVfxPage();
+            workspace = Workspace.EffectMaker;
+        }
         if (workspace != Workspace.Draw && _slots[workspace].Content is null)
         {
             _slots[workspace].Tool?.Activate();
@@ -108,7 +220,7 @@ public sealed partial class MainForm
         UpdateGalleryButton();
         bool draw = workspace == Workspace.Draw;
         foreach (var (kind, slot) in _slots)
-            if (slot.Content is { } content) content.IsVisible = kind == workspace;
+            if (kind != Workspace.Vfx && slot.Content is { } content) content.IsVisible = kind == workspace; // VFX는 기능 제작 쪽 안(그 쪽이 보이기를 정함)
         _workspaceHost.IsVisible = !draw;
         _splitFiles.IsVisible = draw;
         // 보기 단추·확대율과 상태 표시줄의 도구 사용법은 캔버스에만 쓰인다. 위 막대는 보기 단추가 숨어도 높이를 그대로 둔다(탭이 위아래로 움직이지 않게).
@@ -178,10 +290,18 @@ public sealed partial class MainForm
     /// <summary>작업 화면 탭이 바뀌거나 도구가 탭에 들어가고 빠짐(탭 안 도구가 딸린 작은 창을 숨기고 보일 때).</summary>
     internal event Action? WorkspaceChanged;
 
-    /// <summary>도구 내용을 본 창의 그 탭에 넣고 그 화면으로 바꾼다.</summary>
+    /// <summary>도구 내용을 본 창의 그 탭에 넣고 그 화면으로 바꾼다. VFX는 기능 제작의 'VFX' 쪽에 넣는다(기능 제작이 닫혀 있으면 연다).</summary>
     internal void DockWorkspace(Workspace kind, Control content)
     {
         var slot = _slots[kind];
+        if (kind == Workspace.Vfx)
+        {
+            slot.Content = content;
+            if (EffectMakerWindow.Current is null) EffectMakerWindow.Open(this, _ctx);
+            EffectMakerWindow.Current?.EmbedVfx(content);
+            ShowWorkspace(Workspace.EffectMaker);
+            return;
+        }
         if (slot.Content is { } old) _workspaceHost.Children.Remove(old);
         slot.Content = content;
         content.IsVisible = false;
@@ -194,12 +314,29 @@ public sealed partial class MainForm
     {
         var slot = _slots[kind];
         if (slot.Content is not { } content) return;
-        _workspaceHost.Children.Remove(content);
         slot.Content = null;
+        if (kind == Workspace.Vfx)
+        {
+            EffectMakerWindow.Current?.RemoveVfx(content);
+            UpdateWorkspaceTabs();
+            return;
+        }
+        _workspaceHost.Children.Remove(content);
         content.IsVisible = true;
         if (_workspace == kind) ShowWorkspace(Workspace.Draw);
         else UpdateWorkspaceTabs();
         UpdateWorkspaceBar();
+    }
+
+    /// <summary>탭 안 도구의 보이는 쪽이 바뀜(기능 제작의 쪽 탭 — 그 안 VFX가 화면에 보이는지 다시 보게 <see cref="WorkspaceChanged"/>를 알림).</summary>
+    internal void ToolPageChanged() => WorkspaceChanged?.Invoke();
+
+    /// <summary>VFX를 닫는다(기능 제작을 닫기 전 — 저장하지 않은 것을 물을 수 있음). 닫았거나 열려 있지 않으면 true, 사용자가 물리면 false.</summary>
+    internal bool CloseVfxTool()
+    {
+        if (_slots[Workspace.Vfx].Tool is not DialogBase vfx) return true;
+        vfx.CloseHosted();
+        return vfx.CloseAccepted;
     }
 
     /// <summary>위 막대 AI 단추 옆 자리: 탭 안에서 보고 있는 도구의 옵션 막대(<see cref="IWorkspaceBar"/>).</summary>
@@ -421,4 +558,17 @@ internal interface IWorkspaceAi
     void ToggleAi();
     /// <summary>그 탭을 보는 동안 위 막대 AI 단추의 풍선 글.</summary>
     string AiButtonTip { get; }
+}
+
+/// <summary>
+/// 만든 것을 상점에 올릴 수 있는 작업 화면 도구(VFX · 기능 제작). 본 창 탭에 넣어 보고 있으면 메뉴 줄 갤러리 단추(가게 아이콘)가 그 도구의 올리기 단추를 대신 누른다
+/// — 그 단추가 꺼져 있으면(올릴 것이 없음·받은 것) 갤러리 단추도 꺼진다. 올릴 수 없는 다른 도구 탭에서는 갤러리 단추가 꺼진다(<see cref="MainForm.UpdateGalleryButton"/>).
+/// 도구는 쪽을 바꾸는 등 올리기 단추가 바뀌면 <see cref="MainForm.UpdateGalleryButton"/>를 부른다(켜짐·꺼짐 바뀜은 본 창이 지켜봄).
+/// </summary>
+internal interface IWorkspacePublish
+{
+    /// <summary>지금 보이는 쪽의 올리기 단추(없으면 null — 갤러리 단추 꺼짐).</summary>
+    Button? PublishButton { get; }
+    /// <summary>그 단추를 대신 누를 때 갤러리 단추의 풍선 글.</summary>
+    string PublishTip { get; }
 }

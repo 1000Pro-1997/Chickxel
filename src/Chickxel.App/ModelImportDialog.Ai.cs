@@ -21,10 +21,8 @@ public sealed partial class ModelImportDialog : IWorkspaceAi
     private Ai.ToolAiPanel? _aiPanel;
     /// <summary>AI 칸이 준비 중(편집기 MCP 서버를 시작하는 중).</summary>
     private bool _aiLoading;
-    /// <summary>처음 화면에 보일 때 AI가 연결돼 있으면 칸을 저절로 여는 확인을 시작했음(한 번만).</summary>
+    /// <summary>처음 화면에 보일 때 AI 칸을 열었음(한 번만 — 사용자가 닫아 두었으면 열지 않음, <see cref="AiPanelMemory"/>).</summary>
     private bool _aiAutoOpenChecked;
-    /// <summary>AI 단추를 켜고 끈 횟수 — 저절로 열기 확인 중에 사용자가 직접 열고 닫았으면 건드리지 않게.</summary>
-    private int _aiToggleCount;
 
     /// <summary>
     /// AI 칸과 여는 단추를 만든다(생성자에서): <paramref name="openModel"/>('모델 열기…') 줄 오른쪽에 AI 단추를 둔 줄을 돌려주고, 칸은 창 오른쪽 끝에 붙인다.
@@ -41,10 +39,10 @@ public sealed partial class ModelImportDialog : IWorkspaceAi
         }.Tip(UiStrings.ModelAi_ButtonTip);
         _aiToggle.IsCheckedChanged += (_, _) =>
         {
-            _aiToggleCount++;
             ShowAiPanel(_aiToggle.On());
             HostMain?.UpdateAiButton();
         };
+        AiPanelMemory.Track(_aiToggle, AiPanelMemory.ModelMaker);
         // 높이는 받은 만큼만 채운다(내용에 맞춰 크기가 정해지는 따로 뜬 창에서 대화가 길어져도 창이 길어지지 않게)
         _aiColumn = new SlidePanel { PanelWidth = AiPanelWidth, Padding = new Thickness(12), FillHeightOnly = true };
         AddSidePanel(_aiColumn);
@@ -54,7 +52,7 @@ public sealed partial class ModelImportDialog : IWorkspaceAi
             if (IsHosted && IsOnScreen && !_aiAutoOpenChecked)
             {
                 _aiAutoOpenChecked = true;
-                _ = OpenAiIfConnectedAsync();
+                if (AiPanelMemory.ShouldOpen(AiPanelMemory.ModelMaker) && !_aiToggle.On()) _aiToggle.IsChecked = true;
             }
         };
         Closed += (_, _) => _aiPanel?.Shutdown();
@@ -76,21 +74,6 @@ public sealed partial class ModelImportDialog : IWorkspaceAi
     string IWorkspaceAi.AiButtonTip => UiStrings.ModelAi_ButtonTip;
 
     /// <summary>
-    /// 처음 화면에 보일 때: 고른 AI(AI 채팅 창과 같은 설정)의 CLI가 있고 로그인돼 있으면 AI 칸을 연다(효과 만들기가 AI 칸을 열고 시작하듯).
-    /// 로그인 확인은 CLI를 돌려 잠깐 걸리므로 기다리지 않고, 그 사이 사용자가 AI 단추를 켜거나 껐거나 창을 닫았으면 그대로 둔다. 연결돼 있지 않으면 아무것도 하지 않는다.
-    /// </summary>
-    private async Task OpenAiIfConnectedAsync()
-    {
-        if (HostMain is not Ai.IAiHost host) return;
-        int toggles = _aiToggleCount;
-        var provider = Ai.AiProvider.FromId(host.Settings.ChatProvider);
-        if (provider.Locate(host.Settings) is not { } path) return;
-        var status = await provider.GetAuthStatusAsync(path);
-        if (!status.LoggedIn || !IsHosted || toggles != _aiToggleCount || _aiToggle.On()) return;
-        _aiToggle.IsChecked = true;
-    }
-
-    /// <summary>
     /// AI 칸을 열거나 닫는다(미끄러지듯 — 옆 설정·미리보기가 그만큼 좁아짐). 칸은 처음 열 때 만든다 — 편집기 MCP 서버 시작(처음 한 번, 몇 초 걸릴 수 있음)은
     /// 백그라운드에서 하고 그동안 칸에 준비 중 표시(<see cref="LoadAiPanelAsync"/>). 시작하지 못하면 칸을 닫는다. 따로 뜬 창은 내용에 맞춰 크기가 정해지므로 칸만큼
     /// 저절로 넓어진다.
@@ -102,7 +85,7 @@ public sealed partial class ModelImportDialog : IWorkspaceAi
         {
             if (HostMain is not { } main)
             {
-                _aiToggle.IsChecked = false;
+                AiPanelMemory.CloseQuietly(_aiToggle);
                 return;
             }
             _aiColumn.Child = new Border { Background = AppTheme.PanelBrush, BorderBrush = AppTheme.BorderBrush, BorderThickness = new Thickness(1), Child = BusySpinner.Busy(UiStrings.EffectMakerAi_Preparing) };
@@ -129,7 +112,7 @@ public sealed partial class ModelImportDialog : IWorkspaceAi
         if (mcp is null)
         {
             _aiColumn.Child = null;
-            _aiToggle.IsChecked = false;
+            AiPanelMemory.CloseQuietly(_aiToggle);
             return;
         }
         var context = ((Ai.IAiHost)main).Context;

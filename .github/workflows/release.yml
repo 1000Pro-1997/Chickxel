@@ -25,8 +25,8 @@ jobs:
         with:
           version: 0.15.2
 
-      # 이 버전 절이 업데이트 내역 10개 언어에 다 있어야 올린다(AGENTS.md).
-      - name: Changelog in ten languages
+      # 이 버전 절이 업데이트 내역 14개 언어에 다 있어야 올린다(AGENTS.md).
+      - name: Changelog in fourteen languages
         run: python3 tools/check-changelogs.py
 
       - name: Test
@@ -90,11 +90,17 @@ jobs:
           LANGS
           if [ -n "${SKIPPED:-}" ]; then printf '\n---\n\nThe full notes in %s are in the attached CHANGELOG files.\n' "$SKIPPED" >> dist/RELEASE_NOTES.md; fi
           if [ -s dist/RELEASE_NOTES.md ]; then NOTES=(--notes-file dist/RELEASE_NOTES.md); else NOTES=(--generate-notes); fi
-          gh release create "$GITHUB_REF_NAME" dist/*.zip dist/SHA256SUMS.txt CHANGELOG.md CHANGELOG.*.md --title "Chickxel $GITHUB_REF_NAME" "${NOTES[@]}"
+          RELEASE_FLAGS=()
+          TITLE="Chickxel $GITHUB_REF_NAME"
+          if [[ "$GITHUB_REF_NAME" == *-beta.* ]]; then
+            RELEASE_FLAGS+=(--prerelease --latest=false)
+            TITLE="Chickxel $GITHUB_REF_NAME (VFX Beta)"
+          fi
+          gh release create "$GITHUB_REF_NAME" dist/*.zip dist/SHA256SUMS.txt CHANGELOG.md CHANGELOG.*.md --title "$TITLE" "${NOTES[@]}" "${RELEASE_FLAGS[@]}"
 
   announce:
     needs: build
-    if: github.ref_type == 'tag'
+    if: github.ref_type == 'tag' && !contains(github.ref_name, '-beta.')
     permissions:
       contents: read
     uses: ./.github/workflows/discord-release.yml

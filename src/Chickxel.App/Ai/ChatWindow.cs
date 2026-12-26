@@ -14,14 +14,14 @@ using Chickxel.App.Localization;
 namespace Chickxel.App.Ai;
 
 /// <summary>
-/// AI 채팅 창(메인 창에 딸린 도구 창). 사용자 컴퓨터의 AI CLI(Claude Code 또는 Codex, <see cref="AiProvider"/>)와 그 로그인을 쓰고,
+/// AI 채팅 창(메인 창에 딸린 도구 창). 사용자 컴퓨터의 AI CLI(Claude Code·Codex·Gemini CLI, API AI — <see cref="AiProvider"/>)와 그 로그인을 쓰고,
 /// AI는 편집기 안 MCP 서버(<see cref="McpServer"/>)의 도구로 열린 그림을 고친다.
-/// AI마다 탭(<see cref="ChatTab"/>)이 따로 있어 대화·세션·입력·모델이 섞이지 않고, 머리줄 전환 단추는 보이는 탭만 바꾼다
-/// (가려진 탭의 차례는 계속 돌고, 도는 동안 탭 이름에 표시). 한 캔버스를 함께 고치지 않도록 차례는 모든 탭을 통틀어 하나만 돈다.
-/// 탭을 처음 볼 때 CLI 찾기 → 로그인 → 채팅 순서로 화면이 바뀐다. AI의 한 차례(turn)는 실행취소 한 단계로 묶이고,
+/// 대화는 AI와 상관없이 하나(<see cref="Conversation"/>)이고, 머리줄의 AI·모델 고르기(<see cref="AiModelPicker"/>)로 대화 중에 AI를 바꿔도 같은 대화가 이어진다
+/// (새 AI는 보지 못한 대화를 정리해 받음 — <see cref="AiChatSession"/>). AI마다의 CLI 찾기 → 로그인은 연결(<see cref="ProviderLink"/>)이 맡고,
+/// 로그인하지 않은 AI는 고르기 칸에서 로그인 단추로 그 화면을 연다. AI의 한 차례(turn)는 실행취소 한 단계로 묶이고,
 /// 차례마다 캔버스 모습과 "이 단계 되돌리기/다시 적용" 단추가 붙는다.
-/// 대화는 차례가 끝날 때마다 AI별로 저장되고(<see cref="ChatHistoryStore"/>), "새 대화"는 지난 대화 목록을 보여 주며(누르면 이어 감,
-/// 입력란에 쓰면 새 대화), 탭마다 마지막으로 보던 대화(또는 목록)를 다시 열 때 되살린다. "?" 단추는 대화 오른쪽에 도움말 칸
+/// 대화는 차례가 끝날 때마다 저장되고(<see cref="ChatHistoryStore"/> — 모든 AI의 대화가 한 목록), "새 대화"는 지난 대화 목록을 보여 주며(누르면 이어 감,
+/// 입력란에 쓰면 새 대화), 마지막으로 보던 대화(또는 목록)를 다시 열 때 되살린다. "?" 단추는 대화 오른쪽에 도움말 칸
 /// (AI가 할 수 있는 일·예시·요령)을 연다 — 창이 그만큼 오른쪽으로 부드럽게 넓어지고(최대화면 대화 칸이 좁아짐) 대화는 그대로 쓸 수 있다.
 /// 그 옆 설정 단추는 같은 자리에 그리기 설정 칸(그리는 방식·생성 옵션 — <c>ChatWindow.DrawSettings.cs</c>)을 열며, 둘 중 하나만 열린다.
 /// 그림 생성 도구(<see cref="PixelTools.CallAsync"/>)의 진행은 진행 줄에, 결과는 결과 칸(원본 · "변환하기"·"이미지 수정" 단추)으로 붙는다.
@@ -36,9 +36,9 @@ public sealed partial class ChatWindow : Window
     private const int SavedSnapshotSide = 256;
     /// <summary>저장하는 AI 그리기 결과 그림(프레임을 나란히)의 긴 변 최대.</summary>
     private const int SavedAiDrawSide = 1024;
-    /// <summary>머리줄 모델 칸 너비: 자리가 넉넉하면 최대, 좁으면 최소까지 줄어든다(상태 글이 먼저 줄어듦).</summary>
-    private const int ModelMinWidth = 100, ModelMaxWidth = 190;
-    /// <summary>창 최소 너비: 머리줄(AI 탭·가장 좁은 모델 칸·새 대화·설정·?)이 어느 화면 언어에서도 잘리지 않는 너비.</summary>
+    /// <summary>머리줄 AI·모델 고르기 단추 너비: 자리가 넉넉하면 최대, 좁으면 최소까지 줄어든다(상태 글이 먼저 줄어듦).</summary>
+    private const int PickerMinWidth = 120, PickerMaxWidth = 260;
+    /// <summary>창 최소 너비: 머리줄(가장 좁은 고르기 단추·새 대화·설정·?)이 어느 화면 언어에서도 잘리지 않는 너비.</summary>
     private const int WindowMinWidth = 390;
     /// <summary>도움말 칸 너비(왼쪽 테두리 포함).</summary>
     private const double HelpPanelWidth = 340;
@@ -50,12 +50,10 @@ public sealed partial class ChatWindow : Window
     private readonly AppSettings _settings;
 
     private readonly TextBlock _status;
-    /// <summary>AI 고르기(Claude · Codex · Gemini 베타) 목록. 항목 이름 뒤 점 = 그 탭이 답을 쓰는 중.</summary>
-    private readonly ComboBox _providerToggle;
-    /// <summary>AI 목록 항목(<see cref="AiProvider.All"/> 순서).</summary>
-    private readonly List<ProviderChoice> _providerChoices;
-    /// <summary>보이는 탭의 모델 칸을 담는 자리.</summary>
-    private readonly Border _modelHost;
+    /// <summary>AI·모델 고르기(모든 AI의 모델을 한 칸에서 — 로그인하지 않은 AI는 로그인 단추).</summary>
+    private readonly AiModelPicker _picker;
+    /// <summary>고르기 단추 옆 사용량 원(지금 AI의 문맥·사용 한도).</summary>
+    private readonly UsageRing _usageRing = new();
     private readonly Button _newChat;
     /// <summary>"?" 단추: 눌려 있으면(켜짐) 도움말 칸이 열려 있다.</summary>
     private readonly ToggleButton _help;
@@ -66,8 +64,10 @@ public sealed partial class ChatWindow : Window
     private readonly Control _helpPanel, _drawPanel;
     /// <summary>한 단추를 켜며 다른 단추를 끄는 중(그 끔으로 칸을 닫지 않게).</summary>
     private bool _panelSyncing;
-    /// <summary>저장한 대화(<c>&lt;설정 폴더&gt;/Chickxel/Chats/&lt;AI id&gt;</c>)와 밀린 저장 줄 — 탭들이 함께 쓴다(<see cref="AiChatSession"/>).</summary>
-    private readonly ChatSaveQueue _saves = new(new ChatHistoryStore(Path.Combine(Platform.AppFolder, "Chats")));
+    /// <summary>저장한 대화(<c>&lt;설정 폴더&gt;/Chickxel/Chats</c> — 모든 AI가 한 목록)와 밀린 저장 줄.</summary>
+    private readonly ChatSaveQueue _saves = new(new ChatHistoryStore(Path.Combine(Platform.AppFolder, ChatFolder)));
+    /// <summary>대화 보관 폴더 이름(마지막으로 보던 대화 표의 칸 이름으로도 씀).</summary>
+    private const string ChatFolder = "Chats";
     private readonly Border _body;
 
     // ── 도움말 칸(창 오른쪽)
@@ -92,9 +92,14 @@ public sealed partial class ChatWindow : Window
     /// </summary>
     private int _helpShiftPx, _helpShiftNow, _helpClosedX;
 
-    /// <summary>AI마다 탭 하나(<see cref="AiProvider.All"/> 순서).</summary>
-    private readonly List<ChatTab> _tabs;
-    private ChatTab _visible;
+    /// <summary>대화의 화면 없는 진행: AI마다의 세션·차례·저장.</summary>
+    private readonly AiChatSession _ai;
+    /// <summary>AI마다의 연결(CLI 찾기·로그인·세션 띄우기 — <see cref="AiProvider.All"/> 순서).</summary>
+    private readonly Dictionary<AiProvider, ProviderLink> _links;
+    /// <summary>하나뿐인 대화 화면.</summary>
+    private readonly Conversation _conv;
+    /// <summary>몸통에 설치·로그인 화면을 보이고 있는 연결(대화 화면이면 null).</summary>
+    private ProviderLink? _setupShown;
     private bool _shutdown, _ready, _opened;
 
     public ChatWindow(EditorContext ctx, McpServer mcp, AppSettings settings)
@@ -118,7 +123,7 @@ public sealed partial class ChatWindow : Window
         }
         else WindowStartupLocation = WindowStartupLocation.CenterOwner;
 
-        // ── 머리줄: 로그인 상태 · AI(Claude/Codex/Gemini) 목록 · 모델 · 새 대화
+        // ── 머리줄: 로그인 상태 · AI·모델 고르기 · 새 대화
         _status = new TextBlock
         {
             Foreground = AppTheme.DimTextBrush,
@@ -126,20 +131,24 @@ public sealed partial class ChatWindow : Window
             TextTrimming = TextTrimming.CharacterEllipsis,
             Margin = new Thickness(4, 0),
         };
-        _tabs = [.. AiProvider.All.Select((p, i) => new ChatTab(this, p, i))];
-        _visible = _tabs[AiProvider.All.ToList().IndexOf(AiProvider.FromId(settings.ChatProvider))];
-        _providerChoices = [.. AiProvider.All.Select(p => new ProviderChoice(p))];
-        _providerToggle = new ComboBox
+        Title = MainStrings.Menu_Ai_ToggleChat_226;
+        _ai = new AiChatSession(AiProvider.FromId(settings.ChatProvider), settings, _saves, ChatFolder, saveLastOpen: false,
+            info => $"• {info.Name}" + (Summarize(info.Input) is { Length: > 0 } sum ? $" · {sum}" : ""));
+        _links = AiProvider.All.ToDictionary(p => p, p => new ProviderLink(this, p));
+        _conv = new Conversation(this);
+        _picker = new AiModelPicker(settings, AiProvider.All, _ai.Provider, p => _links[p].Readiness, CheckProvider, ShowSetup)
         {
+            // 글 길이만큼만(오른쪽 사용량 원·새 대화 단추 옆에 붙음), 칸보다 길면 모델 이름을 줄임
+            HorizontalAlignment = HorizontalAlignment.Right,
             VerticalAlignment = VerticalAlignment.Center,
-            Margin = new Thickness(3, 0),
-            ItemsSource = _providerChoices,
-            ItemTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<ProviderChoice>((c, _) => c is null ? null : ProviderChoiceView(c)),
-            SelectedIndex = _visible.Index,
         };
-        _providerToggle.SelectionChanged += (_, _) => OnProviderToggled();
-        _modelHost = new Border { VerticalAlignment = VerticalAlignment.Center };
-        _newChat = Ui.Button(UiStrings.S_ChatWindow_ChatWindow_ACBC4AE706, (_, _) => _visible.NewConversation());
+        _picker.Picked += OnPicked;
+        _picker.EffortChanged += p => _conv.AddNotice(UiStrings.FormatChat_EffortChanged(level: AiModelPicker.EffortName(p.GetEffort(settings))), error: false);
+        _ai.UsageChanged += p =>
+        {
+            if (ReferenceEquals(p, _ai.Provider)) _usageRing.Show(_ai.UsageOf(p));
+        };
+        _newChat = Ui.Button(UiStrings.S_ChatWindow_ChatWindow_ACBC4AE706, (_, _) => _conv.NewConversation());
         _newChat.Tip(UiStrings.Chat_NewChat_Tip);
         var helpIcon = Ui.Icon(VectorIcon.QuestionMark, 14);
         helpIcon.Margin = new Thickness(0, 1);
@@ -163,19 +172,19 @@ public sealed partial class ChatWindow : Window
             VerticalContentAlignment = VerticalAlignment.Center,
         }.Tip(UiStrings.AiDraw_Settings_Tip);
         _drawSettings.IsCheckedChanged += (_, _) => OnSidePanelToggled(_drawSettings);
-        // 모델 칸은 상태 글보다 훨씬 큰 몫의 별 너비라, 넉넉하면 최대 너비이고 좁아지면 최소 너비까지 줄어든다.
+        // 고르기 단추는 상태 글보다 훨씬 큰 몫의 별 너비라, 넉넉하면 최대 너비이고 좁아지면 최소 너비까지 줄어든다.
         var header = new Grid { Margin = new Thickness(4, 3) };
         header.ColumnDefinitions.Add(new ColumnDefinition(1, GridUnitType.Star));
+        header.ColumnDefinitions.Add(new ColumnDefinition(20, GridUnitType.Star) { MinWidth = PickerMinWidth + 6, MaxWidth = PickerMaxWidth + 6 });
         header.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
-        header.ColumnDefinitions.Add(new ColumnDefinition(20, GridUnitType.Star) { MinWidth = ModelMinWidth + 6, MaxWidth = ModelMaxWidth + 6 });
         header.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
         header.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
         header.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
         header.Children.Add(_status);
-        Grid.SetColumn(_providerToggle, 1);
-        header.Children.Add(_providerToggle);
-        Grid.SetColumn(_modelHost, 2);
-        header.Children.Add(_modelHost);
+        Grid.SetColumn(_picker, 1);
+        header.Children.Add(_picker);
+        Grid.SetColumn(_usageRing, 2);
+        header.Children.Add(_usageRing);
         Grid.SetColumn(_newChat, 3);
         header.Children.Add(_newChat);
         Grid.SetColumn(_drawSettings, 4);
@@ -193,10 +202,9 @@ public sealed partial class ChatWindow : Window
 
         _body = new Border { Background = AppTheme.PanelBrush };
         var chatColumn = new DockPanel { Children = { headerBorder, _body } };
-        // 대상 도움말(F1): 머리줄의 상태 글(로그인 계정)·AI 탭·모델·새 대화·그리기 설정·"?"는 그것을 설명하는 가이드 자리로.
+        // 대상 도움말(F1): 머리줄의 상태 글(로그인 계정)·AI·모델 고르기·새 대화·그리기 설정·"?"는 그것을 설명하는 가이드 자리로.
         _status.HelpAt("ai-setup", anchor: "Signing in");
-        _providerToggle.HelpAt("ai-open", anchor: "Choosing the AI: Claude, Codex, Gemini");
-        _modelHost.HelpAt("ai-chat", anchor: "Choosing a model");
+        _picker.HelpAt("ai-chat", anchor: "Choosing a model");
         _newChat.HelpAt("ai-history");
         _drawSettings.HelpAt("ai-generate-settings", anchor: "Drawing settings");
         _help.HelpAt("ai-help");
@@ -228,11 +236,13 @@ public sealed partial class ChatWindow : Window
         Opened += (_, _) =>
         {
             _opened = true;
-            _visible.Activate();
+            ShowCurrent();
             // 도움말 내용은 처음 그릴 때(글자 배치) 오래 걸려, 미리 만들어 두어야 처음 "?"를 눌렀을 때도 칸이 끊김 없이 열린다.
             Dispatcher.UIThread.Post(PrepareHelp, DispatcherPriority.Background);
         };
-        ShowTab(_visible);
+        _body.Child = CurrentLink.Root;
+        RefreshHeader();
+        RefreshDrawSettings(checkCodex: true);
         _ready = true;
     }
 
@@ -255,43 +265,45 @@ public sealed partial class ChatWindow : Window
     }
 
     /// <summary>
-    /// 시험용(화면 점검 하네스): CLI 찾기·로그인 없이 탭마다 <paramref name="createSession"/>이 만든 세션으로 채팅 화면을 연다.
+    /// 시험용(화면 점검 하네스): CLI 찾기·로그인 없이 AI마다 <paramref name="createSession"/>이 만든 세션으로 채팅 화면을 연다.
     /// 창을 띄우기 전에 불러야 한다(띄운 뒤에는 CLI 확인이 이미 시작됨).
     /// </summary>
     internal void ShowChatWithoutCli(Func<AiProvider, IChatSession> createSession)
     {
-        foreach (var t in _tabs) t.ShowChatWithoutCli(createSession(t.Provider));
-        RefreshHeader();
+        foreach (var link in _links.Values) link.ReadyWithoutCli(createSession(link.Provider));
+        ShowChat();
     }
 
-    /// <summary>보이는 탭의 입력란에 글을 넣는다(보내지 않음 — 사용자가 보내기를 눌러야 함). "AI로 설명 붙이기"가 부른다.</summary>
-    public void PrefillInput(string text) => _visible.Prefill(text);
+    /// <summary>입력란에 글을 넣는다(보내지 않음 — 사용자가 보내기를 눌러야 함). "AI로 설명 붙이기"가 부른다.</summary>
+    public void PrefillInput(string text) => _conv.Prefill(text);
 
-    /// <summary>보이는 탭을 그 AI(설정 이름 <c>claude</c>·<c>codex</c>)로 바꾼다.</summary>
+    /// <summary>다음 메시지를 받을 AI를 그 AI(설정 이름 <c>claude</c>·<c>codex</c> 등)로 바꾼다(쓸 수 없으면 그 확인·로그인 화면).</summary>
     public void SelectProvider(string providerId)
     {
-        int i = AiProvider.All.ToList().IndexOf(AiProvider.FromId(providerId));
-        if (i >= 0 && !ReferenceEquals(_tabs[i], _visible)) _providerToggle.SelectedIndex = i;
+        var provider = AiProvider.FromId(providerId);
+        if (ReferenceEquals(provider, _ai.Provider)) return;
+        UseProvider(provider);
+        if (_opened) ShowCurrent();
     }
 
-    /// <summary>보이는 탭에 그림을 첨부한다(보내지 않음). 픽셀 아트면 정수 배로 키워 보낸다.</summary>
-    public void AttachImage(PixelImage image, bool pixelArt) => _visible.AttachImage(image, pixelArt);
-    /// <summary>도는 AI 차례의 질문을 입력란 위에 띄우고 선택을 기다린다. 다른 탭에 있으면 질문이 있는 탭으로 전환한다.</summary>
+    /// <summary>입력란에 그림을 첨부한다(보내지 않음). 픽셀 아트면 정수 배로 키워 보낸다.</summary>
+    public void AttachImage(PixelImage image, bool pixelArt) => _conv.AttachImage(image, pixelArt);
+
+    /// <summary>도는 AI 차례의 질문을 입력란 위에 띄우고 선택을 기다린다(몸통이 로그인 화면이면 대화로 돌아감).</summary>
     internal Task<string?> AskUserAsync(string question, IReadOnlyList<string> options, CancellationToken ct)
     {
-        if (_shutdown || RunningTab is not { } tab) return Task.FromResult<string?>(null);
-        SelectProvider(tab.Provider.Id);
-        return tab.AskQuestionAsync(question, options, ct);
+        if (_shutdown || !_conv.IsRunning) return Task.FromResult<string?>(null);
+        ShowChat();
+        return _conv.AskQuestionAsync(question, options, ct);
     }
 
-    /// <summary>도는 AI 차례에서 상점 에셋을 권하는 카드를 띄우고 답을 기다린다. 다른 탭에 있으면 그 탭으로 전환한다.</summary>
+    /// <summary>도는 AI 차례에서 상점 에셋을 권하는 카드를 띄우고 답을 기다린다(몸통이 로그인 화면이면 대화로 돌아감).</summary>
     internal Task<bool?> OfferStoreAssetAsync(StoreAssetOffer offer, CancellationToken ct)
     {
-        if (_shutdown || RunningTab is not { } tab) return Task.FromResult<bool?>(null);
-        SelectProvider(tab.Provider.Id);
-        return tab.OfferStoreAssetAsync(offer, ct);
+        if (_shutdown || !_conv.IsRunning) return Task.FromResult<bool?>(null);
+        ShowChat();
+        return _conv.OfferStoreAssetAsync(offer, ct);
     }
-
 
     /// <summary>AI 프로세스를 모두 끝낸다(앱을 닫을 때 메인 창이 부름). 진행 중인 차례는 멈춘다.</summary>
     public void Shutdown()
@@ -299,10 +311,12 @@ public sealed partial class ChatWindow : Window
         if (_shutdown) return;
         SaveBounds();
         AppNotifications.Clear(this);
-        foreach (var t in _tabs) t.StopTurn();
+        _conv.StopTurn();
         _shutdown = true;
         _helpTimer.Stop();
-        foreach (var t in _tabs) t.Close();
+        foreach (var link in _links.Values) link.Close();
+        _conv.Close();
+        _ai.Close();
         _ctx.UndoChanged -= OnUndoChanged;
         _mcp.Tools.AiDrawProgress -= OnAiDrawProgress;
         _mcp.Tools.AiDrawPromptReady -= OnAiDrawPromptReady;
@@ -339,119 +353,155 @@ public sealed partial class ChatWindow : Window
         if (ClientSize.Height > 0) _settings.ChatHeight = (int)Math.Round(ClientSize.Height);
     }
 
-    // ───────────── 탭 ─────────────
+    // ───────────── AI 고르기·몸통 ─────────────
 
-    /// <summary>AI 목록에서 고름: 보이는 탭만 바꾼다(어느 탭의 세션·차례도 멈추지 않음). 고른 AI는 설정에 바로 남긴다.</summary>
-    private void OnProviderToggled()
-    {
-        if (_providerToggle.SelectedIndex < 0) return;
-        var tab = _tabs[_providerToggle.SelectedIndex];
-        if (ReferenceEquals(tab, _visible)) return;
-        ShowTab(tab);
-        _settings.Save();
-    }
+    /// <summary>지금 고른 AI의 연결.</summary>
+    private ProviderLink CurrentLink => _links[_ai.Provider];
 
-    /// <summary>탭을 보이게 한다: 몸통·모델 칸·머리줄 상태를 그 탭 것으로. 창이 열려 있으면 처음 볼 때 확인을 시작한다.</summary>
-    private void ShowTab(ChatTab tab)
+    /// <summary>로그인해 쓸 수 있는 AI가 하나라도 있는지.</summary>
+    private bool AnyReady => _links.Values.Any(l => l.Readiness == AiReadiness.Ready);
+
+    /// <summary>다음 메시지를 받을 AI를 바꾼다(고르기 단추·설정 — 도는 차례는 그대로 이어지고, 몸통은 부른 쪽이 맞춤).</summary>
+    private void UseProvider(AiProvider provider)
     {
-        _visible = tab;
-        _settings.ChatProvider = tab.Provider.Id;
-        Title = tab.Provider.Name;
-        _modelHost.Child = tab.Model;
-        _body.Child = tab.Root;
+        _ai.Provider = provider;
+        _settings.ChatProvider = provider.Id;
+        _picker.SetProvider(provider);
+        _usageRing.Show(_ai.UsageOf(provider));
         RefreshHeader();
         RefreshDrawSettings(checkCodex: true);
-        if (_opened) tab.Activate();
     }
 
-    /// <summary>AI 목록 항목 하나: 그 AI와, 그 탭이 답을 쓰는 중인지(목록 이름 뒤 점).</summary>
-    private sealed class ProviderChoice(AiProvider provider) : System.ComponentModel.INotifyPropertyChanged
+    /// <summary>
+    /// 고르기 칸에서 AI·모델을 고름(설정에는 이미 남음): AI를 바꿨으면 다음 메시지부터 그 AI가 같은 대화를 이어 받는다고, 모델만 바꿨으면 그 모델로 보낸다고 대화에 알린다.
+    /// </summary>
+    private void OnPicked(AiProvider provider, bool providerChanged)
     {
-        public AiProvider Provider { get; } = provider;
-
-        private bool _running;
-
-        public bool Running
+        var model = _picker.ModelLabel(provider, provider.GetModel(_settings));
+        if (providerChanged)
         {
-            get => _running;
-            set
-            {
-                if (_running == value) return;
-                _running = value;
-                PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(Running)));
-            }
+            UseProvider(provider);
+            _settings.Save();
+            if (_ai.Chat is not null) _conv.AddNotice(UiStrings.FormatChat_ProviderSwitched(name: provider.Name, model: model), error: false);
+            ShowCurrent();
         }
-
-        public event System.ComponentModel.PropertyChangedEventHandler? PropertyChanged;
+        else _conv.AddNotice(string.Format(System.Globalization.CultureInfo.CurrentCulture, UiStrings.S_ChatWindow_OnModelChanged_C640BCC05A, model), error: false);
     }
 
-    /// <summary>AI 목록 항목 모양: 이름(베타 꼬리표 포함) + 답을 쓰는 중이면 점. 풍선은 어떤 프로그램·계정으로 대화하는지.</summary>
-    private static Control ProviderChoiceView(ProviderChoice choice)
+    /// <summary>고르기 칸이 아직 확인하지 않은 AI를 봄: 확인을 시작한다.</summary>
+    private void CheckProvider(AiProvider provider)
     {
-        var dot = new IconView(VectorIcon.Dot, AppTheme.AccentBrush) { Filled = true, Width = 8, Height = 8, VerticalAlignment = VerticalAlignment.Center };
-        dot.Bind(IsVisibleProperty, new Avalonia.Data.Binding(nameof(ProviderChoice.Running)) { Source = choice });
-        return new StackPanel
-        {
-            Orientation = Orientation.Horizontal,
-            Spacing = 5,
-            Background = Brushes.Transparent,
-            Children = { new TextBlock { Text = choice.Provider.DisplayName, VerticalAlignment = VerticalAlignment.Center }, dot },
-        }.Tip(choice.Provider.ChooserTip);
+        var link = _links[provider];
+        if (link.Readiness == AiReadiness.Unknown && !_shutdown) link.Recheck();
     }
 
-    /// <summary>머리줄 상태 글·새 대화 단추를 보이는 탭에 맞춘다(도움말 칸은 탭과 상관없이 늘 열 수 있다).</summary>
+    /// <summary>고르기 칸의 로그인(설치 안내·연결) 단추: 그 AI의 확인·로그인 화면을 몸통에 보인다(로그인하면 그 AI로 바꾸고 대화로 돌아감).</summary>
+    private void ShowSetup(AiProvider provider)
+    {
+        var link = _links[provider];
+        _setupShown = link;
+        _body.Child = link.Root;
+        if (link.Readiness is AiReadiness.Unknown) link.Recheck();
+    }
+
+    /// <summary>도구 AI 칸의 로그인 단추·"AI 채팅 열기": 그 AI로 바꾸고, 쓸 수 있으면 대화, 아니면 그 확인·로그인 화면을 보인다(다시 확인함).</summary>
+    public void ShowLogin(AiProvider provider)
+    {
+        UseProvider(provider);
+        if (!_opened) return; // 창이 뜨면 ShowCurrent가 맞춤
+        var link = CurrentLink;
+        ShowCurrent();
+        if (link.Readiness is AiReadiness.NeedsLogin or AiReadiness.NoCli) link.Recheck();
+    }
+
+    /// <summary>몸통을 지금 AI에 맞춘다: 쓸 수 있으면 대화, 아니면 그 AI의 확인·로그인 화면(처음이면 확인을 시작).</summary>
+    private void ShowCurrent()
+    {
+        var link = CurrentLink;
+        if (link.Readiness == AiReadiness.Ready) ShowChat();
+        else
+        {
+            _setupShown = link;
+            _body.Child = link.Root;
+            if (link.Readiness == AiReadiness.Unknown) link.Recheck();
+        }
+    }
+
+    /// <summary>
+    /// 몸통에 대화를 보인다(로그인 화면의 "대화로 돌아가기"·질문이 올 때). 지금 AI를 쓸 수 없으면 쓸 수 있는 AI로 바꾼다(없으면 그대로 로그인 화면).
+    /// </summary>
+    private void ShowChat()
+    {
+        if (CurrentLink.Readiness != AiReadiness.Ready)
+        {
+            if (_links.Values.FirstOrDefault(l => l.Readiness == AiReadiness.Ready) is not { } ready) return;
+            UseProvider(ready.Provider);
+        }
+        _setupShown = null;
+        _body.Child = _conv.Root;
+        _conv.Enter();
+    }
+
+    /// <summary>
+    /// 연결 상태가 바뀜(확인·로그인·로그아웃): 고르기 단추·머리줄을 고치고, 몸통을 맞춘다 — 보고 있던 로그인 화면의 AI가 로그인되면 그 AI로 바꿔 대화로,
+    /// 지금 AI를 쓸 수 없게 되면 그 로그인 화면으로.
+    /// </summary>
+    private void OnLinkChanged(ProviderLink link)
+    {
+        if (_shutdown) return;
+        _picker.Refresh();
+        bool current = ReferenceEquals(link, CurrentLink);
+        if (link.Readiness == AiReadiness.Ready && ReferenceEquals(link, _setupShown))
+        {
+            if (!current)
+            {
+                UseProvider(link.Provider);
+                _settings.Save();
+                if (_ai.Chat is not null)
+                    _conv.AddNotice(UiStrings.FormatChat_ProviderSwitched(name: link.Provider.Name, model: _picker.ModelLabel(link.Provider, link.Provider.GetModel(_settings))), error: false);
+            }
+            if (_opened) ShowChat();
+        }
+        else if (current)
+        {
+            RefreshHeader();
+            if (_opened && link.Readiness != AiReadiness.Ready && ReferenceEquals(_body.Child, _conv.Root) && link.Readiness != AiReadiness.Checking) ShowCurrent();
+        }
+    }
+
+    /// <summary>머리줄 상태 글·새 대화 단추를 지금 AI에 맞춘다(도움말 칸은 AI와 상관없이 늘 열 수 있다).</summary>
     private void RefreshHeader()
     {
-        _status.Text = _visible.StatusText;
-        _newChat.IsEnabled = _visible.InChat;
+        _status.Text = CurrentLink.StatusText;
+        _newChat.IsEnabled = CurrentLink.Readiness == AiReadiness.Ready;
     }
 
-    /// <summary>차례가 도는 탭(없으면 null). 차례는 모든 탭을 통틀어 하나만 돈다.</summary>
-    private ChatTab? RunningTab => _tabs.FirstOrDefault(t => t.IsRunning);
+    /// <summary>AI 가운데 하나라도 로그인해 쓸 수 있는지(튜토리얼 'AI로 그리기'가 연결됨을 알림).</summary>
+    internal bool AnyProviderReady => AnyReady;
 
-    /// <summary>AI 가운데 하나라도 로그인해 채팅 화면인지(튜토리얼 'AI로 그리기'가 연결됨을 알림).</summary>
-    internal bool AnyProviderReady => _tabs.Any(t => t.InChat);
-
-    /// <summary>위쪽 AI 고르기 목록(튜토리얼 'AI로 그리기'가 비춤).</summary>
-    internal Control TutorialProviderToggle => _providerToggle;
+    /// <summary>위쪽 AI·모델 고르기 단추(튜토리얼 'AI로 그리기'가 비춤).</summary>
+    internal Control TutorialProviderToggle => _picker;
 
     /// <summary>위쪽 그리기 설정 단추(튜토리얼 'AI로 그리기'가 비춤).</summary>
     internal Control TutorialDrawSettings => _drawSettings;
 
-    /// <summary>보이는 탭의 메시지 입력란(그림 칩 자리 포함, 튜토리얼 'AI로 그리기'가 비춤 — 로그인 화면이면 보이지 않음).</summary>
-    internal Control TutorialInput => _visible.InputArea;
+    /// <summary>메시지 입력란(그림 칩 자리 포함, 튜토리얼 'AI로 그리기'가 비춤 — 로그인 화면이면 보이지 않음).</summary>
+    internal Control TutorialInput => _conv.InputArea;
 
-    /// <summary>"지금 그림만"(두 탭 공통 설정): 설정에 넣고 모든 탭의 단추를 맞춘다. 진행 중인 차례의 범위는 그대로(다음 메시지부터).</summary>
-    private void SetCurrentFileOnly(bool on)
-    {
-        if (_settings.AiCurrentFileOnly == on) return;
-        _settings.AiCurrentFileOnly = on;
-        foreach (var t in _tabs) t.SyncScopeToggle(on);
-    }
+    /// <summary>"지금 그림만": 설정에 넣는다. 진행 중인 차례의 범위는 그대로(다음 메시지부터).</summary>
+    private void SetCurrentFileOnly(bool on) => _settings.AiCurrentFileOnly = on;
 
-    /// <summary>어느 탭의 차례가 시작·끝남: 탭 이름의 작업 중 표시와 모든 탭의 보내기·되돌리기 단추를 고친다.</summary>
+    /// <summary>차례가 시작·끝남: 보내기·되돌리기 단추를 고치고, 차례가 끝났으면 기다리던 메시지를 보낸다(이 차례를 다 그린 뒤에).</summary>
     private void OnTurnsChanged()
     {
-        foreach (var t in _tabs)
-        {
-            _providerChoices[t.Index].Running = t.IsRunning;
-            t.UpdateInputState();
-            t.RefreshSteps();
-        }
-        // 차례가 모두 끝났으면 기다리던 메시지를 보낸다(보이는 탭 먼저, 이 차례를 다 그린 뒤에).
-        if (RunningTab is null && _tabs.OrderByDescending(t => ReferenceEquals(t, _visible)).FirstOrDefault(t => t.HasPending) is { } next)
-            Dispatcher.UIThread.Post(next.SendQueued);
+        _conv.UpdateInputState();
+        _conv.RefreshSteps();
+        if (!_conv.IsRunning && _conv.HasPending) Dispatcher.UIThread.Post(_conv.SendQueued);
     }
 
-    private void OnProjectReplaced(object? sender, EventArgs e)
-    {
-        foreach (var t in _tabs) t.OnProjectReplaced();
-    }
+    private void OnProjectReplaced(object? sender, EventArgs e) => _conv.OnProjectReplaced();
 
-    private void OnUndoChanged(object? sender, EventArgs e)
-    {
-        foreach (var t in _tabs) t.RefreshSteps();
-    }
+    private void OnUndoChanged(object? sender, EventArgs e) => _conv.RefreshSteps();
 
     private string? ProjectFolder()
         => _ctx.Project?.Path is { } file && Path.GetDirectoryName(file) is { Length: > 0 } dir ? dir : null;
@@ -526,11 +576,11 @@ public sealed partial class ChatWindow : Window
 
     /// <summary>대화 속 그림을 누르면: 그림에 그리기·댓글로 표시해 AI에게 고쳐 달라고 하는 창(보내면 보이는 탭의 대화로 — 차례가 돌면 대기 줄).</summary>
     private void OpenImageMarkup(Bitmap bmp)
-        => new ImageMarkupWindow(bmp, (text, attachments) => _visible.SendComposed(text, attachments)).Show(this);
+        => new ImageMarkupWindow(bmp, (text, attachments) => _conv.SendComposed(text, attachments)).Show(this);
 
     /// <summary>입력 줄의 "그림판": 흰 빈 그림(비율 고르기)에 그리기·댓글로 그려 보내는 창(보내면 보이는 탭의 대화로 — 차례가 돌면 대기 줄).</summary>
     private void OpenSketchPad()
-        => ImageMarkupWindow.Sketch((text, attachments) => _visible.SendComposed(text, attachments)).Show(this);
+        => ImageMarkupWindow.Sketch((text, attachments) => _conv.SendComposed(text, attachments)).Show(this);
 
     /// <summary>
     /// 대화 속 그림 아래 "새 레이어로 넣기": 그 그림을 지금 문서의 현재 프레임에 새 레이어로(열린 문서가 없으면 새 탭의 새 문서로) 다시 넣는다.
@@ -543,7 +593,7 @@ public sealed partial class ChatWindow : Window
         button.HorizontalAlignment = HorizontalAlignment.Left;
         button.Click += (_, _) =>
         {
-            string message = RunningTab is not null ? UiStrings.Chat_InsertImage_Busy
+            string message = _conv.IsRunning ? UiStrings.Chat_InsertImage_Busy
                 : ChatImages.ToPixelImage(bmp) is { } image ? _mcp.Tools.Host.InsertImage(UiStrings.Chat_InsertImage_LayerName, image)
                 : UiStrings.Chat_InsertImage_Unreadable;
             if (message.Length == 0) return;

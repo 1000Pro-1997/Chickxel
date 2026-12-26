@@ -4,6 +4,7 @@ using Chickxel.Core.Assets;
 using Chickxel.Core.Edit;
 using Chickxel.Core.IO;
 using Chickxel.Core.Model;
+using Chickxel.Core.Vfx;
 
 namespace Chickxel.App;
 
@@ -45,6 +46,20 @@ public sealed class AppSettings
     public List<string>? WorkspacesInWindow { get; set; }
     /// <summary>타임라인 스킨 칩 메뉴에서 스킨 목록을 이름 대신 그림 카드로 보이는지("미리보기로 보기").</summary>
     public bool SkinMenuPreview { get; set; }
+    /// <summary>VFX 작업 화면에서 마지막으로 연 VFX 에셋 ID(다음에 탭을 열면 그것).</summary>
+    public string? VfxLastAsset { get; set; }
+    /// <summary>VFX 미리보기 배율(1~12)·바탕(0 = 어두움, 1 = 밝음, 2 = 체커)·격자.</summary>
+    public int VfxPreviewZoom { get; set; } = 3;
+    public int VfxPreviewBackground { get; set; } = 2;
+    public bool VfxPreviewGrid { get; set; } = true;
+    /// <summary>VFX를 어느 모습으로 미리 보는지(VFX 탭·애니메이션 탭이 함께 씀 — 내보내기·시트 굽기와는 상관없음).</summary>
+    public VfxLook VfxLook { get; set; }
+    /// <summary>VFX 미리보기에 그리기 문서의 지금 프레임을 참고 그림으로 둘지와 효과 자리에서 옮긴 거리(px, y 위 +).</summary>
+    public bool VfxReference { get; set; }
+    public int VfxReferenceX { get; set; }
+    public int VfxReferenceY { get; set; }
+    /// <summary>VFX 내보내기 설정(VFX 에셋 ID마다 — 저장 전 새 VFX는 빈 ID).</summary>
+    public Dictionary<string, VfxExportSetting> VfxExports { get; set; } = new();
     /// <summary>애니메이션 작업 화면에서 재생할 때 프레임 사이도 이어 그리는지(끄면 초당 프레임대로 한 칸씩 — 그림으로 만든 결과와 같음).</summary>
     public bool AnimSmoothPlayback { get; set; } = true;
     /// <summary>애니메이션 작업 화면의 재생 줄·타임라인을 창 폭 전체로 넓혀 양옆 칸 아래까지 펼쳤는지.</summary>
@@ -224,6 +239,8 @@ public sealed class AppSettings
     public bool ShapePenTint { get; set; }
     public int ShapePenSpacing { get; set; } = 1;
     public bool ShapePenOptimizedSpacing { get; set; } = true;
+    /// <summary>모양 펜: 고른 모양 가운데 다음 고르기(무작위·차례로 — 모양 펜 하나의 설정).</summary>
+    public Chickxel.Core.Edit.StampOrder ShapePenOrder { get; set; } = Chickxel.Core.Edit.StampOrder.Random;
     /// <summary>곡선 펜: 그리기 방식, 맞춤 허용치(px)와 모서리 각도(도 — 손으로 그리기).</summary>
     public CurvePenMode CurvePenMode { get; set; }
     public double CurvePenTolerance { get; set; } = EditorContext.DefaultCurvePenTolerance;
@@ -291,16 +308,15 @@ public sealed class AppSettings
     public bool ReferencesShowExamples { get; set; }
     /// <summary>기본 예시 끄기를 예전 설정에도 한 번 적용했는지.</summary>
     public bool ReferencesExamplesOffApplied { get; set; }
-    /// <summary>탭마다 마지막으로 보던 저장된 대화: AI id("claude"/"codex") → 대화 id. 없으면 대화 목록을 보던 것.</summary>
-    public Dictionary<string, string>? ChatLastOpen { get; set; }
-    /// <summary>효과 만들기 AI 칸에서 마지막으로 보던 저장된 대화: AI id → 대화 id(AI 채팅과 따로 — <c>EffectMakerChats</c> 보관소). 없으면 새 대화.</summary>
-    public Dictionary<string, string>? EffectMakerChatLastOpen { get; set; }
-    /// <summary>3D 모델 탭 AI 칸에서 마지막으로 보던 저장된 대화: AI id → 대화 id(<c>ModelMakerChats</c> 보관소). 없으면 새 대화.</summary>
-    public Dictionary<string, string>? ModelMakerChatLastOpen { get; set; }
-    /// <summary>붓 모양 AI 칸에서 마지막으로 보던 저장된 대화: AI id → 대화 id(<c>TipMakerChats</c> 보관소). 없으면 새 대화.</summary>
-    public Dictionary<string, string>? TipMakerChatLastOpen { get; set; }
-    /// <summary>브러시 AI 칸에서 마지막으로 보던 저장된 대화: AI id → 대화 id(<c>BrushMakerChats</c> 보관소). 없으면 새 대화.</summary>
-    public Dictionary<string, string>? BrushMakerChatLastOpen { get; set; }
+    /// <summary>
+    /// 대화 보관소마다 마지막으로 보던 저장된 대화: 보관소 폴더 이름(AI 채팅 <c>Chats</c>, 도구 AI 칸 <c>EffectMakerChats</c>·<c>VfxChats</c> 등) → 대화 id.
+    /// 없으면 대화 목록(새 대화)을 보던 것. 한 대화를 여러 AI가 이어 가므로 AI마다 따로 두지 않는다.
+    /// </summary>
+    public Dictionary<string, string>? LastOpenChats { get; set; }
+    /// <summary>AI마다 고른 생각 정도: AI id → 값(<see cref="Ai.AiProvider.EffortLevels"/>, 없으면 CLI 기본값).</summary>
+    public Dictionary<string, string>? AiEffort { get; set; }
+    /// <summary>사용자가 닫아 둔 도구 AI 칸(<see cref="AiPanelMemory"/>의 이름 — 없으면 그 칸은 열린 채로 시작).</summary>
+    public List<string>? AiPanelsClosed { get; set; }
     /// <summary>Claude 모델 별칭(null = Claude Code 기본값, "opus"/"sonnet"/"haiku").</summary>
     public string? AiModel { get; set; }
     /// <summary>claude 실행 파일 경로를 직접 정함(null = 자동으로 찾음).</summary>
@@ -492,6 +508,15 @@ public sealed class AppSettings
     /// <summary>에셋 게시 창이 기억하는 계정 표시 이름과 이 컴퓨터에서 올린 패키지(<see cref="AssetPublishDialog"/>).</summary>
     public AssetPublishSettings AssetPublish { get; set; } = new();
 
+    // 상점 업데이트
+    /// <summary>
+    /// 상점 업데이트를 마지막으로 확인한(온라인 목록을 받은) 때. 저절로 하는 확인은 이때부터 하루가 지나야 다시 받는다(<see cref="StoreUpdates"/> —
+    /// <see cref="Chickxel.Core.Assets.AssetUpdateSchedule"/>). default = 아직 확인하지 않음.
+    /// </summary>
+    public DateTime AssetUpdateCheckUtc { get; set; }
+    /// <summary>자동 업데이트(기본 꺼짐, 에셋 관리자의 업데이트 줄): 하루 한 번 확인한 뒤 고치지 않은 에셋의 새 버전을 묻지 않고 설치하고 알린다.</summary>
+    public bool AssetAutoUpdate { get; set; }
+
     /// <summary>계정마다(계정 ID) 레벨 보상을 어느 레벨까지 봤는지 — 그보다 높으면 계정 단추·메뉴가 반짝여 새 보상을 알린다(<see cref="RewardNotice"/>). 없으면 1(아직 하나도 안 봄).</summary>
     public Dictionary<string, int> RewardsSeenLevel { get; set; } = new();
 
@@ -564,6 +589,7 @@ public sealed class AppSettings
         s.AiChatAssist ??= new();
         s.AiExternalAssist ??= Ai.AiAssistSettings.ExternalDefault();
         s.AiGuideTexts ??= new();
+        s.VfxExports ??= new();
         if (s.AiExternalOpenFile is { } openFile) s.AiExternalAssist.SetTool(Ai.AiToolGroup.OpenFile, openFile);
         if (s.AiExternalGenerate is { } generate) s.AiExternalAssist.SetTool(Ai.AiToolGroup.Generate, generate);
         s.AiExternalOpenFile = s.AiExternalGenerate = null;
@@ -707,7 +733,8 @@ public sealed class AppSettings
         nameof(ChatX), nameof(ChatY), nameof(ChatWidth), nameof(ChatHeight), nameof(ChatOpen),
         nameof(ExportX), nameof(ExportY), nameof(ExportWidth), nameof(ExportHeight), nameof(ExportSplit), nameof(ExportCollapsed),
         nameof(Palettes), nameof(RecentColors), nameof(Pixelate), nameof(PixelateSettings), nameof(AssetPublish),
-        nameof(ChatLastOpen), nameof(EffectMakerChatLastOpen), nameof(ModelMakerChatLastOpen), nameof(TipMakerChatLastOpen), nameof(BrushMakerChatLastOpen), nameof(ClaudeResolvedModels), nameof(RewardsSeenLevel),
+        nameof(LastOpenChats), nameof(ClaudeResolvedModels), nameof(RewardsSeenLevel),
+        nameof(VfxLastAsset), nameof(VfxExports),
     ];
 
     /// <summary>
@@ -759,6 +786,21 @@ public sealed class AssetPublishSettings
     public string AuthorName { get; set; } = "";
     public string LastHandle { get; set; } = "";
     public List<AssetPublishRecord> Saved { get; set; } = new();
+}
+
+/// <summary>VFX 하나의 내보내기 설정: 고른 대상, 대상마다 마지막 폴더, 이름, 시트 초당 프레임, 내보낸 뒤 폴더 열기.</summary>
+public sealed class VfxExportSetting
+{
+    /// <summary>"Unity" · "Godot" · "Sheet".</summary>
+    public string Target { get; set; } = "Unity";
+    public string? UnityFolder { get; set; }
+    public string? GodotFolder { get; set; }
+    public string? SheetFolder { get; set; }
+    public string? BaseName { get; set; }
+    public double SheetFps { get; set; } = 12;
+    /// <summary>Unity·Godot으로 낼 때 픽셀 버전(프레임마다 그린 스프라이트 — <see cref="Chickxel.Core.Vfx.VfxPixelExport"/>)도 함께 쓸지.</summary>
+    public bool PixelVersion { get; set; } = true;
+    public bool OpenFolder { get; set; } = true;
 }
 
 /// <summary>올린 패키지 하나: 패키지 정보(언어별 이름·짧은 설명 포함)와 올린 개인 에셋 ID, 패키지 SHA-256.</summary>

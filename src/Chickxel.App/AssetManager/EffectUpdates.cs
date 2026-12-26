@@ -6,25 +6,16 @@ namespace Chickxel.App;
 
 /// <summary>
 /// 효과 창의 효과 업데이트: 상점에서 받은 효과 에셋의 새 버전 찾기(<see cref="AssetUpdates"/>)와, 목록에 넣은 스크립트 효과가 어느 상점 스크립트 에셋에서 왔는지·
-/// 더 새 원문이 있는지 찾기(<see cref="For"/>). 온라인 목록은 마지막으로 받은 것(처음엔 저장소 cache)을 앱을 켜 둔 동안 기억한다(<see cref="FetchAsync"/>가 바꿈).
+/// 더 새 원문이 있는지 찾기(<see cref="For"/>). 온라인 목록은 앱이 함께 쓰는 상점 업데이트 목록(<see cref="StoreUpdates.Snapshot"/> — 하루 한 번 확인,
+/// 효과 창의 "모든 효과 업데이트 확인"은 바로 확인)이다.
 /// </summary>
 internal static class EffectUpdates
 {
-    private static RemoteCatalogSnapshot? s_snapshot;
-
     /// <summary>넣은 효과의 업데이트: 원본 에셋과, 그 에셋을 먼저 바꿀 온라인 새 버전(에셋이 이미 새 원문이면 null).</summary>
     public sealed record EffectUpdate(AssetEntry Asset, RemoteCatalogEntry? Remote);
 
-    /// <summary>알고 있는 온라인 목록(아직 받지 않았으면 저장소 cache, 그것도 없으면 빈 목록).</summary>
-    public static IReadOnlyList<RemoteCatalogEntry> Packages => (s_snapshot ??= AppAssets.Remote.LoadCache() ?? RemoteCatalogSnapshot.Empty(null)).Packages;
-
-    /// <summary>온라인 목록을 새로 받아 기억한다(받지 못하면 cache 목록과 <see cref="RemoteCatalogSnapshot.Error"/>). 부르는 쪽의 취소만 예외다.</summary>
-    public static async Task<RemoteCatalogSnapshot> FetchAsync(CancellationToken cancellationToken)
-    {
-        var snapshot = await AppAssets.Remote.FetchCatalogAsync(cancellationToken);
-        s_snapshot = snapshot;
-        return snapshot;
-    }
+    /// <summary>알고 있는 온라인 목록(<see cref="StoreUpdates.Snapshot"/>).</summary>
+    public static IReadOnlyList<RemoteCatalogEntry> Packages => StoreUpdates.Snapshot.Packages;
 
     /// <summary>상점에서 받은 효과 에셋(스크립트 효과·효과 프리셋) 중 온라인 목록에 더 새 버전이 있는 것, 상점 패키지마다 하나.</summary>
     public static IReadOnlyList<RemoteUpdate> AssetUpdates()
@@ -62,14 +53,21 @@ internal static class EffectUpdates
             : project.ScriptStores.GetValueOrDefault(hash);
 
     /// <summary>
-    /// 상점 패키지 <paramref name="packageId"/>의 최신 버전을 받아 라이브러리에 넣는다(온라인 목록을 새로 받음). 알릴 글을 돌려준다 —
+    /// 상점 패키지 <paramref name="packageId"/>의 최신 버전을 받아 라이브러리에 넣는다(그 패키지만 서버에 물음 — 목록을 다 받지 않음). 알릴 글을 돌려준다 —
     /// 설치 실패는 <see cref="AppAssets.InstallRemoteAsync"/>가 이미 알렸으므로 null.
     /// </summary>
     public static async Task<string?> DownloadAsync(Visual owner, string packageId)
     {
-        var snapshot = await FetchAsync(CancellationToken.None);
-        if (snapshot.Find(packageId) is not { } remote)
-            return snapshot.Error is { } error ? F(UiStrings.EffectUpdates_FetchFailed, error.Message) : UiStrings.StoreDownload_NotFound;
+        RemoteCatalogEntry? remote;
+        try
+        {
+            remote = await AppAssets.Remote.FindPackageAsync(packageId, CancellationToken.None);
+        }
+        catch (RemoteAssetException ex)
+        {
+            return F(UiStrings.EffectUpdates_FetchFailed, ex.Message);
+        }
+        if (remote is null) return UiStrings.StoreDownload_NotFound;
         if (remote.IncompatibleReason(AppAssets.Options.AppVersion) is { } reason) return reason;
         return await AppAssets.InstallRemoteAsync(owner, remote, null, CancellationToken.None) is not null
             ? F(UiStrings.StoreDownload_Done, remote.DisplayName, remote.Version)

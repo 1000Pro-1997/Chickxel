@@ -86,14 +86,10 @@ public sealed partial class ToolOptionsPanel
 
         _shapePenOrder.Add(UiStrings.ShapePen_OrderRandom, tip: UiStrings.ShapePen_OrderRandomTip);
         _shapePenOrder.Add(UiStrings.ShapePen_OrderSequential, tip: UiStrings.ShapePen_OrderSequentialTip);
-        _shapePenOrder.Add(UiStrings.ShapePen_OrderSelected, tip: UiStrings.ShapePen_OrderSelectedTip);
         _shapePenOrder.SelectionChanged += (_, _) =>
         {
-            if (_updating || _shapePenOrder.SelectedIndex < 0 || _ctx.ShapePenSet is not { } set || _ctx.IsInstalledShapeSet(set)) return;
-            var order = (StampOrder)_shapePenOrder.SelectedIndex;
-            if (set.Order == order) return;
-            set.Order = order;
-            _ctx.NotifyShapeSetsEdited();
+            if (_updating || _shapePenOrder.SelectedIndex < 0) return;
+            _ctx.ShapePenOrder = _shapePenOrder.SelectedIndex == 0 ? StampOrder.Random : StampOrder.Sequential;
         };
         _shapePenSpacing = NumBox(1, EditorContext.MaxShapePenSpacing, v => _ctx.ShapePenSpacing = v)
             .Presets(1, 2, 3, 4, 6, 8, 12, 16, 24, 32).Unit("px").RecentKey("shapepen.spacing");
@@ -162,8 +158,8 @@ public sealed partial class ToolOptionsPanel
         try
         {
             _shapePenSets.SelectedItem = set;
-            _shapePenOrder.SelectedIndex = (int)(set?.Order ?? StampOrder.Random);
-            _shapePenOrder.IsEnabled = set is { Shapes.Count: > 1 } && !_ctx.IsInstalledShapeSet(set);
+            _shapePenOrder.SelectedIndex = _ctx.ShapePenOrder == StampOrder.Random ? 0 : 1;
+            _shapePenOrder.IsEnabled = _ctx.ShapePenPool.Count > 1;
             _shapePenSpacing.Value = _ctx.ShapePenSpacing;
             _shapePenOptimized.IsChecked = _ctx.ShapePenOptimizedSpacing;
             _shapePenSpacingRow.IsEnabled = !_ctx.ShapePenOptimizedSpacing;
@@ -181,26 +177,56 @@ public sealed partial class ToolOptionsPanel
         {
             _shapeTilesShown = (set, shapes);
             _shapePenShapes.Children.Clear();
+            _shapePenShapes.Children.Add(AllShapesTile());
             for (int i = 0; i < shapes.Length; i++) _shapePenShapes.Children.Add(ShapeTileButton(shapes[i], i));
             _shapePenShapes.IsVisible = shapes.Length > 0;
         }
+        // 고른 칸 = 파란 바탕(무작위 칸이면 그 칸만), 다음에 찍을 모양 = 파란 테두리
+        if (_shapePenShapes.Children.Count == 0) return;
         int next = _ctx.ShapePenIndex;
-        for (int i = 0; i < _shapePenShapes.Children.Count; i++)
-            ((Button)_shapePenShapes.Children[i]).Background = i == next ? AppTheme.AccentBrush : AppTheme.InputBrush;
+        bool all = _ctx.ShapePenAllShapes;
+        ((Button)_shapePenShapes.Children[0]).Background = all ? AppTheme.AccentBrush : AppTheme.InputBrush;
+        for (int i = 1; i < _shapePenShapes.Children.Count; i++)
+        {
+            var tile = (Button)_shapePenShapes.Children[i];
+            tile.Background = !all && _ctx.IsShapePenSelected(i - 1) ? AppTheme.AccentBrush : AppTheme.InputBrush;
+            tile.BorderBrush = i - 1 == next && shapes.Length > 1 ? AppTheme.AccentBrush : AppTheme.BorderBrush;
+        }
     }
 
-    /// <summary>모양 칸 하나: 누르면 다음에 이 모양을 찍고, 우클릭하면 지우기 메뉴.</summary>
-    private Button ShapeTileButton(PixelImage shape, int index)
+    /// <summary>모양 칸을 누를 때 Ctrl(⌘)을 누르고 있었는지(눌림이 단추 Click보다 먼저 지나가는 길에서 받아 둠).</summary>
+    private bool _shapeTileToggle;
+
+    /// <summary>모양 칸 공통 모양(정사각 단추, 포커스 안 뺏음).</summary>
+    private static void ShapeTileLook(Button b)
     {
-        var b = Ui.Button("", (_, _) => _ctx.ShapePenIndex = index);
-        b.Content = new StampView { Image = shape, Width = ShapeTile - 6, Height = ShapeTile - 6 };
         b.Width = b.Height = ShapeTile;
         b.MinWidth = b.MinHeight = 0;
         b.Padding = new Thickness(2);
         b.Margin = new Thickness(1);
         b.Focusable = false;
+        b.BorderThickness = new Thickness(1);
         b.HorizontalContentAlignment = HorizontalAlignment.Center;
         b.VerticalContentAlignment = VerticalAlignment.Center;
+    }
+
+    /// <summary>맨 앞 무작위 칸: 누르면 세트의 모든 모양을 후보로(기본).</summary>
+    private Button AllShapesTile()
+    {
+        var b = Ui.Button("", (_, _) => _ctx.SelectAllShapePenShapes());
+        b.Content = Ui.Icon(VectorIcon.Shuffle, 16);
+        ShapeTileLook(b);
+        b.Tip(UiStrings.ShapePen_AllShapes + "\n" + UiStrings.ShapePen_AllShapesTip);
+        return b;
+    }
+
+    /// <summary>모양 칸 하나: 누르면 이 모양만, Ctrl(⌘)을 누르고 누르면 고른 것에 더하거나 뺀다. 우클릭하면 지우기 메뉴.</summary>
+    private Button ShapeTileButton(PixelImage shape, int index)
+    {
+        var b = Ui.Button("", (_, _) => _ctx.SelectShapePenShape(index, _shapeTileToggle));
+        b.AddHandler(PointerPressedEvent, (_, e) => _shapeTileToggle = Ui.HasCommand(e.KeyModifiers), Avalonia.Interactivity.RoutingStrategies.Tunnel);
+        b.Content = new StampView { Image = shape, Width = ShapeTile - 6, Height = ShapeTile - 6 };
+        ShapeTileLook(b);
         b.Tip(string.Format(global::System.Globalization.CultureInfo.CurrentCulture, "{0}×{1} · {2}", shape.Width, shape.Height, UiStrings.ShapePen_ShapeTip));
         PopupMenus.Attach(b, () => [MenuItemFor(UiStrings.ShapePen_DeleteShape, () => DeleteShape(index), enabled: !_ctx.IsInstalledShapeSet(_ctx.ShapePenSet))]);
         return b;
@@ -250,8 +276,9 @@ public sealed partial class ToolOptionsPanel
                 _ctx.ShapePenSetId = set.Id;
             }
             set.Shapes.AddRange(shapes);
-            _ctx.ShapePenIndex = set.Shapes.Count - 1;
             _ctx.NotifyShapeSetsEdited();
+            _ctx.SelectAllShapePenShapes();
+            _ctx.ShapePenIndex = set.Shapes.Count - 1;
             var last = shapes[^1];
             StatusMessage?.Invoke(this, UiStrings.FormatShapePen_Added(count: shapes.Count, width: last.Width, height: last.Height, set: set.DisplayName));
         }
@@ -263,8 +290,9 @@ public sealed partial class ToolOptionsPanel
     {
         if (_ctx.ShapePenSet is not { } set || _ctx.IsInstalledShapeSet(set) || (uint)index >= (uint)set.Shapes.Count) return;
         set.Shapes.RemoveAt(index);
-        _ctx.ShapePenIndex = Math.Min(index, Math.Max(0, set.Shapes.Count - 1));
         _ctx.NotifyShapeSetsEdited();
+        // 번호가 당겨지므로 고른 모양은 풀고 무작위 칸으로
+        _ctx.SelectAllShapePenShapes();
     }
 
     private void NewShapeSet()
@@ -282,7 +310,7 @@ public sealed partial class ToolOptionsPanel
         if (_ctx.ShapePenSet is { } set && !_ctx.IsInstalledShapeSet(set)) ShapeSetActions.Delete(this, _ctx, set);
     }
 
-    /// <summary>세트 관리: 에셋 관리자를 설치됨 탭의 모양 펜 거르기로 열고 고른 세트(내 세트·받은 세트)를 고른다.</summary>
+    /// <summary>세트 관리: 에셋 관리자를 모양 펜 거르기로 열고 고른 세트(내 세트·받은 세트)를 고른다.</summary>
     private void ManageShapeSets()
     {
         if (TopLevel.GetTopLevel(this) is Window owner) AssetManagerWindow.OpenShapeSets(owner, _ctx.ShapePenSet?.Id);

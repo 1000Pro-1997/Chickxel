@@ -13,8 +13,8 @@ using Chickxel.App.Localization;
 
 namespace Chickxel.App.Ai;
 
-// AI마다 하나인 탭(ChatTab)과 그 형식: 확인(설치 → 로그인 → 채팅) 화면, 대화 그리기, 보낼 메시지 규칙, 실행취소 단계.
-// 세션·차례·대화 저장은 AiChatSession이 맡고 탭은 그 이벤트를 받아 그린다.
+// 하나뿐인 대화 화면(Conversation)과 그 형식: 대화 그리기, 보낼 메시지 규칙, 실행취소 단계.
+// 세션·차례·대화 저장은 AiChatSession이, AI마다의 CLI 확인·로그인은 ProviderLink가 맡고, 대화 화면은 그 이벤트를 받아 그린다.
 public sealed partial class ChatWindow
 {
     // ───────────── 내부 형식 ─────────────
@@ -55,16 +55,15 @@ public sealed partial class ChatWindow
         public Dictionary<AiChatSession.ToolCall, TextBlock> ToolLines { get; } = new();
     }
 
-    /// <summary>탭 가운데에 보이는 것: 지금 대화 / 지난 대화 목록.</summary>
+    /// <summary>대화 화면 가운데에 보이는 것: 지금 대화 / 지난 대화 목록.</summary>
     private enum TabView { Chat, List }
 
     /// <summary>
-    /// AI 하나(Claude/Codex)의 탭: CLI 경로·로그인·세션·대화 글·입력란·첨부·모델 칸·실행취소 단계를 따로 가진다.
-    /// 가려져 있어도 세션은 살아 있어, 도는 차례의 글은 계속 이 탭에 붙는다. 머리줄 상태는 보일 때만 창에 반영된다.
-    /// 채팅 화면 가운데는 지금 대화 또는 지난 대화 목록이고 입력란은 늘 아래에 있다. 대화는 차례가 끝날 때마다 저장한다.
-    /// 세션·CLI 경로·차례·대화 저장은 <see cref="AiChatSession"/>이 맡고, 탭은 그 이벤트를 받아 그리며 편집 범위·MCP 차례 상태·실행취소 묶음·보낼 메시지 규칙을 정한다.
+    /// 대화 화면(AI와 상관없이 하나): 대화 글·입력란·첨부·실행취소 단계. 가운데는 지금 대화 또는 지난 대화 목록이고 입력란은 늘 아래에 있다.
+    /// 메시지는 머리줄에서 고른 AI(<see cref="AiChatSession.Provider"/>)로 보내고, 대화 중에 AI를 바꿔도 같은 대화가 이어진다. 대화는 차례가 끝날 때마다 저장한다.
+    /// 세션·차례·대화 저장은 <see cref="AiChatSession"/>이 맡고, 대화 화면은 그 이벤트를 받아 그리며 편집 범위·MCP 차례 상태·실행취소 묶음·보낼 메시지 규칙을 정한다.
     /// </summary>
-    private sealed partial class ChatTab
+    private sealed partial class Conversation
     {
         private readonly ChatWindow _w;
 
@@ -82,7 +81,7 @@ public sealed partial class ChatWindow
         /// <summary>메시지 입력란(튜토리얼이 비춤).</summary>
         public Control InputArea => _imageInput;
         private readonly Button _sendButton, _stopButton;
-        /// <summary>차례가 도는 동안(이 탭이든 다른 탭이든) 보낸 메시지의 대기 줄 — 어느 탭의 차례도 돌지 않게 되면 차례로 보낸다.</summary>
+        /// <summary>차례가 도는 동안 보낸 메시지의 대기 줄 — 차례가 끝나면 차례로 보낸다.</summary>
         private readonly PendingMessages _pending;
         private readonly ToggleButton _scopeToggle;
         private readonly StackPanel _questionHost;
@@ -90,17 +89,9 @@ public sealed partial class ChatWindow
         private readonly StackPanel _feedbackHost = new();
         private TaskCompletionSource<string?>? _questionCompletion;
 
-        /// <summary>"지금 그림만" 단추를 설정 값에 맞춘다(다른 탭에서 바꿨을 때).</summary>
-        public void SyncScopeToggle(bool on)
-        {
-            if (_scopeToggle.IsChecked != on) _scopeToggle.IsChecked = on;
-        }
-
         private readonly List<UndoStep> _steps = new();
         /// <summary>지금 대화의 사용자 메시지(차례) 순서대로. 마지막 것에만 고치기·지우기 단추가 보인다.</summary>
         private readonly List<UserTurn> _userTurns = new();
-        private readonly DispatcherTimer _terminalPoll = new() { Interval = TimeSpan.FromSeconds(2) };
-        private readonly DispatcherTimer _installPoll = new() { Interval = TimeSpan.FromSeconds(2) };
         /// <summary>차례 중 "생각 중…" 줄을 진행 상황(단계·받은 양·걸린 시간)으로 고쳐 쓴다.</summary>
         private readonly DispatcherTimer _progressTimer = new() { Interval = TimeSpan.FromMilliseconds(500) };
         private DateTime _turnStart, _phaseStart;
@@ -111,40 +102,23 @@ public sealed partial class ChatWindow
         /// <summary>그림 생성 도구가 알린 진행("프레임 2/6 생성 중") — 도구 실행 단계의 진행 줄에 보인다.</summary>
         private string? _aiDrawStatus;
 
-        /// <summary>세션·CLI 경로·차례·지금 대화와 저장(창이 함께 쓰는 보관소).</summary>
+        /// <summary>세션·CLI 경로·차례·지금 대화와 저장(창의 것).</summary>
         private readonly AiChatSession _ai;
-        private CliLogin? _login;
-        /// <summary>모델 칸(<see cref="Model"/>)의 목록·고르기·설정 저장.</summary>
-        private readonly ChatModelSelector _models;
         private Turn? _turn;
         /// <summary>스트리밍 중인 답 글 보기(글은 <see cref="AiChatSession.StreamText"/>)와, 곧 다시 그리도록 걸어 둠(100ms에 한 번).</summary>
         private MarkdownView? _streamHost;
         private bool _renderPending;
         /// <summary>가운데에 보이는 것.</summary>
         private TabView _view = TabView.List;
-        /// <summary><see cref="_started"/>: 처음 보일 때 확인을 시작했음(다시 볼 때는 확인하지 않음). <see cref="_restored"/>: 마지막으로 보던 대화를 되살렸음.</summary>
-        private bool _follow = true, _checking, _polling, _installChecking, _started, _restored;
-        /// <summary>지난번에 보낼 때의 시스템 프롬프트(그리기 프롬프트·끈 도구 포함) — 바뀌었으면 다음에 보낼 때 세션을 다시 띄운다.</summary>
-        private string? _sentPrompt;
+        /// <summary><see cref="_restored"/>: 마지막으로 보던 대화를 되살렸음(처음 대화 화면을 보일 때 한 번).</summary>
+        private bool _follow = true, _restored;
+        /// <summary>AI마다 지난번에 보낼 때의 시스템 프롬프트(그리기 프롬프트·끈 도구 포함) — 바뀌었으면 다음에 보낼 때 그 세션을 다시 띄운다.</summary>
+        private readonly Dictionary<AiProvider, string> _sentPrompt = new();
 
-        public ChatTab(ChatWindow w, AiProvider provider, int index)
+        public Conversation(ChatWindow w)
         {
             _w = w;
-            Provider = provider;
-            Index = index;
-
-            Model = new ComboBox
-            {
-                HorizontalAlignment = HorizontalAlignment.Stretch,
-                Margin = new Thickness(3),
-                VerticalAlignment = VerticalAlignment.Center,
-                // 좁아지면 고른 모델 이름은 말줄임(머리줄 단추가 밀려 잘리지 않게).
-                SelectionBoxItemTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<string>(
-                    (label, _) => new TextBlock { Text = label, TextTrimming = TextTrimming.CharacterEllipsis }, supportsRecycling: false),
-            };
-            _models = new ChatModelSelector(Model, w._settings, () => Provider, OnModelChanged);
-            _ai = new AiChatSession(() => Provider, w._settings, w._saves, () => w._settings.ChatLastOpen ??= new Dictionary<string, string>(), saveLastOpen: false,
-                info => $"• {info.Name}" + (Summarize(info.Input) is { Length: > 0 } sum ? $" · {sum}" : ""));
+            _ai = w._ai;
 
             // ── 채팅 화면
             _messages = new StackPanel { Spacing = 6, Margin = new Thickness(10, 8) };
@@ -163,10 +137,10 @@ public sealed partial class ChatWindow
             _input = _imageInput.Input;
             _input.AddHandler(InputElement.KeyDownEvent, OnInputKeyDown, RoutingStrategies.Tunnel);
             _pending = new PendingMessages(_imageInput);
-            // 지금 보내기: 도는 차례(어느 탭이든)를 멈추면 차례 끝에서 이 탭(보이는 탭)의 맨 앞 메시지가 나간다. 도는 차례가 없으면 바로.
+            // 지금 보내기: 도는 차례를 멈추면 차례 끝에서 맨 앞 메시지가 나간다. 도는 차례가 없으면 바로.
             _pending.SendNowRequested += () =>
             {
-                if (_w.RunningTab is { } running) running.StopTurn();
+                if (IsRunning) StopTurn();
                 else SendQueued();
             };
             // 아이콘 + 줄임표로 잘리는 이름(칸이 좁으면 왼쪽 단추들이 줄어듦 — 마우스를 올리면 풍선에 이름과 설명)
@@ -238,48 +212,29 @@ public sealed partial class ChatWindow
             _thinking.HelpAt("ai-questions", anchor: "Progress display");
             _listScroll.HelpAt("ai-history");
 
-            _terminalPoll.Tick += async (_, _) => await PollLoginAsync();
-            _installPoll.Tick += async (_, _) => await PollInstallAsync();
             _progressTimer.Tick += (_, _) => UpdateProgress();
-            SetHeader("", inChat: false);
             HookChat();
         }
 
-        public AiProvider Provider { get; }
-        /// <summary>전환 단추에서의 번호(<see cref="AiProvider.All"/> 순서).</summary>
-        public int Index { get; }
-        /// <summary>탭 몸통: 확인 중 / 설치 안내 / 로그인 / 채팅 화면 중 하나를 담는다.</summary>
-        public Border Root { get; } = new();
-        /// <summary>이 AI의 모델 칸(보이는 동안 머리줄에 놓인다).</summary>
-        public ComboBox Model { get; }
-        /// <summary>머리줄 상태 글(로그인 계정·확인 중 등).</summary>
-        public string StatusText { get; private set; } = "";
-        /// <summary>채팅 화면인지(모델·새 대화를 쓸 수 있음).</summary>
-        public bool InChat { get; private set; }
+        /// <summary>대화 화면(창이 몸통에 담음).</summary>
+        public Control Root => _chatPanel;
         public bool IsRunning => _ai.IsRunning;
 
-        private bool IsShown => ReferenceEquals(_w._visible, this);
-
-        /// <summary>탭이 보이게 됨: 처음이면 확인(설치 → 로그인 → 채팅)을 시작하고, 채팅 중이면 입력란에 포커스.</summary>
-        public void Activate()
+        /// <summary>몸통에 대화 화면을 보임: 처음이면 마지막으로 보던 대화(없거나 지워졌으면 목록)를 되살리고 입력란에 포커스.</summary>
+        public void Enter()
         {
-            if (!_started)
+            if (!_restored)
             {
-                _started = true;
-                Recheck();
+                _restored = true;
+                RestoreLastView();
             }
-            else if (!IsRunning && _ai.CliPathChanged) Recheck();
-            else if (ReferenceEquals(Root.Child, _chatPanel)) FocusInput();
+            UpdateInputState();
+            FocusInput();
         }
 
-        /// <summary>창을 닫을 때: 로그인·세션을 끝낸다(차례는 먼저 <see cref="StopTurn"/>).</summary>
-        public void Close()
-        {
-            _installPoll.Stop();
-            LeaveLogin();
-            _ai.Close();
-            _questionCompletion?.TrySetResult(null);
-        }
+        /// <summary>창을 닫을 때: 기다리던 질문을 끝낸다(차례는 먼저 <see cref="StopTurn"/>).</summary>
+        public void Close() => _questionCompletion?.TrySetResult(null);
+
         public async Task<string?> AskQuestionAsync(string question, IReadOnlyList<string> options, CancellationToken ct)
         {
             if (_questionCompletion is not null) throw new InvalidOperationException("A question is already open.");
@@ -343,379 +298,22 @@ public sealed partial class ChatWindow
 
         private void FocusInput() => Dispatcher.UIThread.Post(() => _input.Focus(), DispatcherPriority.Background);
 
-        // ───────────── 상태 확인(설치 → 로그인 → 채팅) ─────────────
-
-        private void SetHeader(string text, bool inChat)
-        {
-            StatusText = text;
-            InChat = inChat;
-            Model.IsEnabled = inChat;
-            if (IsShown) _w.RefreshHeader();
-        }
-
-        private void SetBody(Control content) => Root.Child = content;
-
-        private async Task CheckAsync()
-        {
-            if (_checking || _w._shutdown) return;
-            _checking = true;
-            try
-            {
-                LeaveLogin();
-                SetHeader(UiStrings.S_ChatWindow_CheckAsync_F75B2590E0, inChat: false);
-                SetBody(new TextBlock
-                {
-                    Text = string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_ChatWindow_CheckAsync_CA460A15B1,Provider.ProductName),
-                    Foreground = AppTheme.DimTextBrush,
-                    HorizontalAlignment = HorizontalAlignment.Center,
-                    VerticalAlignment = VerticalAlignment.Center,
-                }.HelpAt("ai-setup"));
-                var path = Provider.Locate(_w._settings);
-                if (path is null)
-                {
-                    StopTurn();
-                    _ai.DropSession();
-                    ShowNoCli();
-                    return;
-                }
-                if (_ai.CliPath != path)
-                {
-                    StopTurn();
-                    _ai.DropSession();
-                }
-                _ai.CliPath = path;
-                var status = await Provider.GetAuthStatusAsync(path);
-                if (_w._shutdown) return;
-                if (status.LoggedIn) ShowChat(status);
-                else ShowLogin(status);
-            }
-            finally
-            {
-                _checking = false;
-            }
-        }
-
-        private async void Recheck() => await CheckAsync();
-        private async Task PollInstallAsync()
-        {
-            if (_installChecking || _checking || _w._shutdown) return;
-            _installChecking = true;
-            try
-            {
-                var path = Provider.Locate(_w._settings);
-                if (path is null) return;
-                if (_ai.CliPath != path)
-                {
-                    await CheckAsync();
-                    return;
-                }
-                var status = await Provider.GetAuthStatusAsync(path);
-                if (!_w._shutdown && status.LoggedIn) ShowChat(status);
-            }
-            finally
-            {
-                _installChecking = false;
-            }
-        }
-
-        private void StartInstall()
-        {
-            var steps = AiInstaller.Preview(Provider);
-            if (Ui.Ask(_w, string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_ChatWindow_StartInstall_8776DA7BEF,Provider.ProductName,steps),
-                    UiStrings.S_ChatWindow_StartInstall_BD9FDFD3C7, MessageButtons.OKCancel, MessageIcon.Question) != DialogResult.OK) return;
-            if (!AiInstaller.OpenTerminal(Provider, out var error))
-            {
-                Ui.Error(_w, string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_ChatWindow_StartInstall_4B456B142A,error));
-                return;
-            }
-            _installPoll.Start();
-            ShowNoCli();
-        }
-
-
-        /// <summary>CLI가 없을 때: 설치 안내.</summary>
-        private void ShowNoCli()
-        {
-            var p = Provider;
-            SetHeader(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_ChatWindow_ShowNoCli_C0F440A767,p.ProductName), inChat: false);
-            const string failAnchor = "If installation fails";
-            var stack = new StackPanel { Spacing = 8, Margin = new Thickness(14, 12) }.HelpAt("ai-setup", anchor: "Installing a CLI");
-            stack.Children.Add(TitleText(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_ChatWindow_ShowNoCli_EB50F0AD30,p.ProductName)));
-            stack.Children.Add(WrapText(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_ChatWindow_ShowNoCli_A6A8288124,p.ProductName,p.Command,p.AccountText) +
-                                        UiStrings.S_ChatWindow_ShowNoCli_4D48263369));
-            var install = Ui.Button(UiStrings.S_ChatWindow_ShowNoCli_ED06427F94, (_, _) => StartInstall()).HelpAt("ai-setup", anchor: "If the CLI is missing");
-            install.HorizontalAlignment = HorizontalAlignment.Left;
-            stack.Children.Add(install);
-            if (_installPoll.IsEnabled) stack.Children.Add(WrapText(UiStrings.S_ChatWindow_ShowNoCli_37191A6276, dim: true));
-            else stack.Children.Add(WrapText(UiStrings.S_ChatWindow_ShowNoCli_3EA0647605, dim: true));
-            foreach (var (title, command) in p.InstallCommands) stack.Children.Add(_w.CommandBox(title, command).HelpAt("ai-setup", anchor: failAnchor));
-            var recheck = Ui.Button(UiStrings.S_ChatWindow_ShowNoCli_2736EF27CC, (_, _) => Recheck()).HelpAt("ai-setup", anchor: failAnchor);
-            recheck.HorizontalAlignment = HorizontalAlignment.Left;
-            stack.Children.Add(recheck);
-
-            var overridePath = p.GetPathOverride(_w._settings);
-            var pathBox = new TextBox { Text = overridePath ?? "", Watermark = p.PathExample, Margin = new Thickness(0, 2) };
-            var browse = Ui.Button(UiStrings.S_ChatWindow_ShowNoCli_F47FA9147B, (_, _) =>
-            {
-                if (Ui.OpenFile(_w, string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_ChatWindow_ShowNoCli_3F2EDB54CC,p.Command), null) is { } picked) pathBox.Text = picked;
-            });
-            var apply = Ui.Button(UiStrings.S_ChatWindow_ShowNoCli_306897216F, (_, _) =>
-            {
-                var text = (pathBox.Text ?? "").Trim();
-                p.SetPathOverride(_w._settings, text.Length == 0 ? null : text);
-                Recheck();
-            });
-            var pathRow = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto,Auto") };
-            pathRow.Children.Add(pathBox);
-            Grid.SetColumn(browse, 1);
-            pathRow.Children.Add(browse);
-            Grid.SetColumn(apply, 2);
-            pathRow.Children.Add(apply);
-            var pathStack = new StackPanel { Spacing = 4 };
-            pathStack.Children.Add(WrapText(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_ChatWindow_ShowNoCli_1CC476FE7A,p.Command,p.Command,p.Command), dim: true));
-            pathStack.Children.Add(pathRow);
-            if (!string.IsNullOrWhiteSpace(overridePath))
-                pathStack.Children.Add(WrapText(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_ChatWindow_ShowNoCli_F8C688F131,p.Command,overridePath), error: true));
-            stack.Children.Add(Ui.Group(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_ChatWindow_ShowNoCli_09620464D8,p.Command), pathStack).HelpAt("ai-setup", anchor: failAnchor));
-            SetBody(Ui.ScrollHost(stack));
-        }
-
-        /// <summary>로그인 안 됨: 숨은 로그인(주소 표시)·터미널 로그인·다시 확인.</summary>
-        private void ShowLogin(AuthStatus status)
-        {
-            var p = Provider;
-            if (p is ApiProvider api)
-            {
-                ShowApiLogin(api, status);
-                return;
-            }
-            SetHeader(UiStrings.S_ChatWindow_ShowLogin_3B08918AF3, inChat: false);
-            var stack = new StackPanel { Spacing = 8, Margin = new Thickness(14, 12) }.HelpAt("ai-setup", anchor: "Signing in");
-            stack.Children.Add(TitleText(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_ChatWindow_ShowLogin_9B4E400681,p.Name)));
-            stack.Children.Add(WrapText(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_ChatWindow_ShowLogin_4B41926EA7,p.AccountText,p.Name) +
-                                        string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_ChatWindow_ShowLogin_7211786FF1,p.ProductName)));
-            if (status.Error is { } err) stack.Children.Add(WrapText(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_ChatWindow_ShowLogin_BDF84EA2D9,err), error: true));
-            var info = new StackPanel { Spacing = 6 };
-            var login = Ui.Button(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_ChatWindow_ShowLogin_86A2C2515E,p.Name), (_, _) => StartLogin(info));
-            login.IsVisible = p.SupportsHiddenLogin;
-            var terminal = Ui.Button(UiStrings.S_ChatWindow_ShowLogin_F93C9FEC46, (_, _) => StartTerminalLogin(info)).Tip(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_ChatWindow_ShowLogin_B35819C965,p.Command,string.Join(' ', p.LoginArgs)));
-            var recheck = Ui.Button(UiStrings.S_ChatWindow_ShowLogin_E9BFEE873E, (_, _) => Recheck());
-            stack.Children.Add(new WrapPanel { Children = { login, terminal, recheck } });
-            stack.Children.Add(info);
-            if (p.ApiKeyVariable is { } variable) stack.Children.Add(ApiKeyGroup(UiStrings.FormatAiKey_CliHint(product: p.ProductName, variable: variable)));
-            SetBody(Ui.ScrollHost(stack));
-        }
-
-        /// <summary>API AI(베타)의 연결 화면: 키 넣는 칸(Ollama는 서버 주소와 모델 받기 안내)·다시 확인.</summary>
-        private void ShowApiLogin(ApiProvider api, AuthStatus status)
-        {
-            SetHeader(UiStrings.S_ChatWindow_ShowLogin_3B08918AF3, inChat: false);
-            var stack = new StackPanel { Spacing = 8, Margin = new Thickness(14, 12) };
-            stack.Children.Add(TitleText(UiStrings.FormatAiKey_ApiTitle(name: api.Name)));
-            stack.Children.Add(WrapText(api.NeedsKey ? UiStrings.FormatAiKey_ApiHint(name: api.Name) : UiStrings.AiKey_OllamaHint));
-            if (status.Error is { } err) stack.Children.Add(WrapText(err, error: true));
-            if (api.NeedsKey) stack.Children.Add(ApiKeyGroup(null));
-            else
-            {
-                var url = new TextBox { Text = _w._settings.OllamaUrl ?? OllamaProvider.DefaultUrl, Watermark = OllamaProvider.DefaultUrl, Margin = new Thickness(0, 2) };
-                var save = Ui.Button(UiStrings.AiKey_Connect, (_, _) =>
-                {
-                    var text = (url.Text ?? "").Trim().TrimEnd('/');
-                    _w._settings.OllamaUrl = text.Length == 0 || text == OllamaProvider.DefaultUrl ? null : text;
-                    Recheck();
-                });
-                var row = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto") };
-                row.Children.Add(url);
-                Grid.SetColumn(save, 1);
-                row.Children.Add(save);
-                var group = new StackPanel { Spacing = 6 };
-                group.Children.Add(row);
-                var download = Ui.Button(UiStrings.AiKey_OllamaDownload, (_, _) => AiCli.OpenUrl("https://ollama.com/download"));
-                download.HorizontalAlignment = HorizontalAlignment.Left;
-                group.Children.Add(download);
-                group.Children.Add(_w.CommandBox(UiStrings.AiKey_OllamaPull, "ollama pull qwen3"));
-                stack.Children.Add(Ui.Group(UiStrings.AiKey_OllamaUrl, group));
-            }
-            var recheck = Ui.Button(UiStrings.S_ChatWindow_ShowLogin_E9BFEE873E, (_, _) => Recheck());
-            recheck.HorizontalAlignment = HorizontalAlignment.Left;
-            stack.Children.Add(recheck);
-            SetBody(Ui.ScrollHost(stack));
-        }
-
-        /// <summary>API 키 넣는 묶음 상자: 안내(<paramref name="hint"/>, null이면 없음)·키 칸·저장하고 연결·키 받는 곳 열기.</summary>
-        private Control ApiKeyGroup(string? hint)
-        {
-            var p = Provider;
-            var group = new StackPanel { Spacing = 6 };
-            if (hint is not null) group.Children.Add(WrapText(hint, dim: true));
-            var key = new TextBox { PasswordChar = '*', Watermark = UiStrings.AiKey_Watermark, Margin = new Thickness(0, 2) };
-            var error = WrapText("", error: true);
-            error.IsVisible = false;
-            var save = Ui.Button(UiStrings.AiKey_Connect, (_, _) =>
-            {
-                var text = (key.Text ?? "").Trim();
-                if (text.Length == 0) return;
-                try
-                {
-                    AiKeys.Set(p.Id, text);
-                }
-                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-                {
-                    error.Text = ex.Message;
-                    error.IsVisible = true;
-                    return;
-                }
-                _ai.Session?.Restart();
-                Recheck();
-            });
-            var row = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto") };
-            row.Children.Add(key);
-            Grid.SetColumn(save, 1);
-            row.Children.Add(save);
-            group.Children.Add(row);
-            if (p.ApiKeyUrl is { } url)
-            {
-                var open = Ui.Button(UiStrings.AiKey_GetKey, (_, _) => AiCli.OpenUrl(url)).Tip(url);
-                open.HorizontalAlignment = HorizontalAlignment.Left;
-                group.Children.Add(open);
-            }
-            group.Children.Add(error);
-            return Ui.Group(UiStrings.AiKey_Title, group);
-        }
-
-        private void StartLogin(StackPanel info)
-        {
-            if (_ai.CliPath is not { } path) return;
-            LeaveLogin();
-            info.Children.Clear();
-            info.Children.Add(WrapText(UiStrings.S_ChatWindow_StartLogin_BDD2BF6309, dim: true));
-            var urls = new StackPanel { Spacing = 4 };
-            var output = WrapText("", dim: true);
-            var codeBox = new TextBox { Watermark = UiStrings.S_ChatWindow_StartLogin_B79F003D82, Margin = new Thickness(0, 2) };
-            var codeRow = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto") };
-            codeRow.Children.Add(codeBox);
-            var takesCode = Provider.LoginTakesCode;
-            var login = new CliLogin(Provider, path);
-            var sendCode = Ui.Button(UiStrings.S_ChatWindow_StartLogin_B3F1AA5FE7, (_, _) =>
-            {
-                if (string.IsNullOrWhiteSpace(codeBox.Text)) return;
-                login.SendCode(codeBox.Text);
-                codeBox.Text = "";
-            });
-            Grid.SetColumn(sendCode, 1);
-            codeRow.Children.Add(sendCode);
-            var codePanel = new StackPanel { Spacing = 2, IsVisible = false };
-            codePanel.Children.Add(WrapText(UiStrings.S_ChatWindow_StartLogin_1F1673FEF2, dim: true));
-            codePanel.Children.Add(codeRow);
-            info.Children.AddRange([urls, codePanel, output]);
-
-            login.UrlFound += url =>
-            {
-                urls.Children.Add(_w.LinkRow(url));
-                codePanel.IsVisible = takesCode;
-            };
-            login.OutputLine += line => output.Text = line;
-            login.Succeeded += st =>
-            {
-                if (!ReferenceEquals(_login, login)) return;
-                _login = null;
-                login.Dispose();
-                ShowChat(st);
-            };
-            login.Failed += message =>
-            {
-                if (!ReferenceEquals(_login, login)) return;
-                _login = null;
-                login.Dispose();
-                codePanel.IsVisible = false;
-                info.Children.Add(WrapText(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_ChatWindow_StartLogin_6D8D76D688,message), error: true));
-            };
-            try
-            {
-                login.Start();
-                _login = login;
-            }
-            catch (Exception ex) when (ex is Win32Exception or IOException or InvalidOperationException or UnauthorizedAccessException)
-            {
-                login.Dispose();
-                info.Children.Add(WrapText(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_ChatWindow_StartLogin_80640A2D7A,Provider.Command,ex.Message), error: true));
-            }
-        }
-
-        private void StartTerminalLogin(StackPanel info)
-        {
-            if (_ai.CliPath is not { } path) return;
-            LeaveLogin();
-            info.Children.Clear();
-            var command = $"{Provider.Command} {string.Join(' ', Provider.LoginArgs)}";
-            if (!AiCli.OpenLoginTerminal(path, Provider.LoginArgs, out var error))
-            {
-                info.Children.Add(WrapText(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_ChatWindow_StartTerminalLogin_B0C0F4D01D,error,command), error: true));
-                return;
-            }
-            info.Children.Add(WrapText(UiStrings.S_ChatWindow_StartTerminalLogin_067B1B838D, dim: true));
-            _terminalPoll.Start();
-        }
-
-        /// <summary>터미널 로그인 중: 2초마다 로그인 상태를 본다.</summary>
-        private async Task PollLoginAsync()
-        {
-            if (_polling || _ai.CliPath is not { } path) return;
-            _polling = true;
-            try
-            {
-                var status = await Provider.GetAuthStatusAsync(path);
-                if (_terminalPoll.IsEnabled && status.LoggedIn && !_w._shutdown)
-                {
-                    _terminalPoll.Stop();
-                    ShowChat(status);
-                }
-            }
-            finally
-            {
-                _polling = false;
-            }
-        }
-
-        /// <summary>로그인 화면을 떠남: 숨은 로그인 프로세스·상태 확인 타이머를 끝낸다.</summary>
-        private void LeaveLogin()
-        {
-            _terminalPoll.Stop();
-            _login?.Dispose();
-            _login = null;
-        }
-
-        private void ShowChat(AuthStatus status)
-        {
-            _installPoll.Stop();
-            LeaveLogin();
-            if (_ai.CliPath is not { } path) return;
-            var who = status.Describe();
-            // 모델 목록을 새로 읽는다(CLI가 받아 둔 목록이 바뀌었거나, API AI는 로그인 확인 때 새로 받음)
-            _models.Fill();
-            SetHeader(who.Length > 0 ? who : UiStrings.S_ChatWindow_ShowChat_B46AD2AE0A, inChat: true);
-            if (_ai.Session is null) AttachSession(Provider.CreateSession(path, _w._mcp, () => AiCli.ChatSystemPrompt(_w._settings), McpScope.Full));
-            EnterChat();
-            _ = ShowUpdateAsync(path);
-        }
+        // ───────────── 알림 ─────────────
 
         /// <summary>CLI 업데이트 알림 칸(입력란 위 — 대화를 바꿔도 남음).</summary>
         private readonly StackPanel _updateHost;
 
         /// <summary>
-        /// 이 CLI에 새 버전이 있으면 입력란 위에 알림 칸(설치된·최신 버전, 업데이트 단추, 닫기)을 보인다. 실행 파일마다 앱을 켜 둔 동안 한 번 확인한다.
+        /// 입력란 위에 CLI 업데이트 알림 칸(글, 업데이트 단추, 닫기)을 보인다(이미 하나 있으면 그대로). <paramref name="update"/>가 true를 돌려주면 칸을 닫는다.
         /// </summary>
-        private async Task ShowUpdateAsync(string path)
+        public void ShowUpdate(string text, Func<bool> update)
         {
-            if (Provider.IsApi || await AiUpdateCheck.CheckAsync(Provider, path) is not { } update || _w._shutdown || _ai.CliPath != path || _updateHost.Children.Count > 0) return;
-            var text = new TextBlock
+            if (_updateHost.Children.Count > 0) return;
+            var label = new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap, Foreground = AppTheme.TextBrush, VerticalAlignment = VerticalAlignment.Center };
+            var updateButton = Ui.Button(VectorIcon.Download, UiStrings.Chat_Update_Button, (_, _) =>
             {
-                Text = UiStrings.FormatChat_Update_Available(product: Provider.ProductName, installed: update.Installed, latest: update.Latest),
-                TextWrapping = TextWrapping.Wrap,
-                Foreground = AppTheme.TextBrush,
-                VerticalAlignment = VerticalAlignment.Center,
-            };
-            var updateButton = Ui.Button(VectorIcon.Download, UiStrings.Chat_Update_Button, (_, _) => StartUpdate(path)).Tip(UiStrings.Chat_Update_ButtonTip);
+                if (update()) _updateHost.Children.Clear();
+            }).Tip(UiStrings.Chat_Update_ButtonTip);
             var close = Ui.IconButton(VectorIcon.X, UiStrings.Chat_Update_Close, (_, _) => _updateHost.Children.Clear(), 24, 12);
             updateButton.VerticalAlignment = close.VerticalAlignment = VerticalAlignment.Center;
             DockPanel.SetDock(close, Dock.Right);
@@ -727,64 +325,14 @@ public sealed partial class ChatWindow
                 CornerRadius = new CornerRadius(4),
                 Padding = new Thickness(8, 4, 4, 4),
                 Margin = new Thickness(0, 0, 0, 6),
-                Child = new DockPanel { Children = { close, updateButton, text } },
+                Child = new DockPanel { Children = { close, updateButton, label } },
             });
         }
 
-        /// <summary>
-        /// 업데이트 단추: 차례가 돌면 끝난 뒤 하라고 알린다. 아니면 확인을 받고 대화 프로세스를 끝낸 뒤(실행 중인 파일은 바꿀 수 없음) 업데이트만 하는 터미널을 연다(로그인은 건너뜀).
-        /// 다음 메시지부터 새 버전으로 다시 띄운다.
-        /// </summary>
-        private void StartUpdate(string path)
-        {
-            if (IsRunning || _w.RunningTab is not null)
-            {
-                Ui.Info(_w, UiStrings.Chat_Update_Busy);
-                return;
-            }
-            if (Ui.Ask(_w, UiStrings.FormatChat_Update_Confirm(product: Provider.ProductName, steps: AiInstaller.Preview(Provider, login: false)), UiStrings.Chat_Update_Button,
-                    MessageButtons.OKCancel, MessageIcon.Question) != DialogResult.OK) return;
-            _ai.Session?.Restart();
-            if (!AiInstaller.OpenTerminal(Provider, out var error, login: false))
-            {
-                AddSystemLine(UiStrings.FormatAiStatus_ActionFailed(reason: error), error: true, record: false);
-                return;
-            }
-            AiUpdateCheck.Forget(Provider, path);
-            _updateHost.Children.Clear();
-            AddSystemLine(UiStrings.FormatChat_Update_Opened(product: Provider.ProductName), error: false, record: false);
-        }
+        /// <summary>대화에 안내·오류 한 줄을 붙인다(<paramref name="record"/>면 대화에도 저장 — AI·모델 바꿈 등).</summary>
+        public void AddNotice(string text, bool error, bool record = true) => AddSystemLine(text, error, record);
 
-        /// <summary>시험용(<see cref="ChatWindow.ShowChatWithoutCli"/>): CLI 확인·로그인 없이 주어진 세션으로 채팅 화면을 연다.</summary>
-        public void ShowChatWithoutCli(IChatSession session)
-        {
-            _started = true;
-            AttachSession(session);
-            SetHeader(Provider.Name, inChat: true);
-            EnterChat();
-        }
-
-        /// <summary>새 세션을 붙인다(앞 세션은 끝냄). 열어 둔 저장 대화가 있으면 그 세션을 이어 가게 한다(CLI 경로가 바뀌어 세션을 새로 만들 때 등).</summary>
-        private void AttachSession(IChatSession session)
-        {
-            _ai.Attach(session, _models.Current);
-            if (_ai.Chat?.SessionId is { } id) session.Resume(id, _ai.Chat.SessionDirectory);
-        }
-
-        /// <summary>채팅 화면을 보인다. 처음이면 마지막으로 보던 대화(없거나 지워졌으면 목록)를 되살린다.</summary>
-        private void EnterChat()
-        {
-            SetBody(_chatPanel);
-            if (!_restored)
-            {
-                _restored = true;
-                RestoreLastView();
-            }
-            UpdateInputState();
-            if (IsShown) FocusInput();
-        }
-
-        // ───────────── 대화 진행 이벤트(가려져 있어도 이 탭에 쓴다) ─────────────
+        // ───────────── 대화 진행 이벤트 ─────────────
 
         private static bool AffectsDrawing(string name) => name is
             "draw_pixels" or "set_pixels" or "draw_shape" or "fill" or "clear" or "replace_color" or
@@ -845,11 +393,11 @@ public sealed partial class ChatWindow
             _ai.TurnEnding += OnTurnEnding;
             _ai.TurnEnded += OnTurnEnded;
             _ai.Problem += text => AddSystemLine(text, error: true);
-            // 로그인이 풀렸으면 로그인 화면으로(대화 내용은 남아 있다가 다시 로그인하면 보인다).
-            _ai.LoginLost += Recheck;
+            // 로그인이 풀렸으면 그 AI를 다시 확인한다(지금 AI면 몸통이 로그인 화면으로 — 대화 내용은 남아 있다가 다시 로그인하면 보인다).
+            _ai.LoginLost += provider => _w._links[provider].Recheck();
             _ai.Notice += text => AddSystemLine(text, error: false);
             _ai.McpProblem += text => AddSystemLine(text, error: true).HelpAt("ai-troubleshoot", anchor: "When the AI can't reach the editor");
-            _ai.ModelRemembered += () => _models.Fill();
+            _ai.ModelRemembered += _ => _w._picker.Refresh();
             _ai.SaveFailed += message =>
             {
                 if (!_w._shutdown) AddSystemLine(message, error: true, record: false);
@@ -872,14 +420,6 @@ public sealed partial class ChatWindow
 
         // ───────────── 보내기·차례 ─────────────
 
-        /// <summary>모델을 바꿈(설정에는 이미 남음): 세션이 있으면 도는 차례를 멈추고 같은 대화를 이어 다음 메시지부터 새 모델로 띄운다.</summary>
-        private void OnModelChanged(string? model, string notice)
-        {
-            if (_ai.Session is null) return;
-            StopTurn();
-            _ai.ChangeModel(model);
-            AddSystemLine(notice, error: false);
-        }
 
         /// <summary>"새 대화" 단추: 도는 차례를 멈추고 세션을 잊은 뒤 지난 대화 목록을 보인다(입력란에 쓰면 새 대화가 시작됨).</summary>
         public void NewConversation()
@@ -892,14 +432,11 @@ public sealed partial class ChatWindow
             FocusInput();
         }
 
-        /// <summary>
-        /// 입력란의 메시지를 보낸다. 어느 탭의 차례가 돌고 있으면 대기 줄에 넣고, 차례가 모두 끝나면 보낸다
-        /// (실행취소 묶음은 하나만 열 수 있어 차례는 모든 탭을 통틀어 하나만 돈다).
-        /// </summary>
+        /// <summary>입력란의 메시지를 보낸다. 차례가 돌고 있으면 대기 줄에 넣고, 차례가 끝나면 보낸다(실행취소 묶음은 하나만 열 수 있어 차례는 하나만 돈다).</summary>
         private void Send()
         {
             if (_ai.Session is null || _w._shutdown) return;
-            if (IsRunning || _w.RunningTab is not null)
+            if (IsRunning)
             {
                 _pending.AddFromInput();
                 return;
@@ -911,7 +448,7 @@ public sealed partial class ChatWindow
         }
 
         /// <summary>
-        /// 그림 표시 창에서 보낸 메시지(글 + 첨부): 어느 탭의 차례가 돌면 대기 줄에, 아니면 바로 보낸다(입력란은 그대로).
+        /// 그림 표시 창에서 보낸 메시지(글 + 첨부): 차례가 돌면 대기 줄에, 아니면 바로 보낸다(입력란은 그대로).
         /// AI가 아직 준비되지 않았으면(설치·로그인 전) 알리고 false.
         /// </summary>
         public bool SendComposed(string text, IReadOnlyList<ChatAttachment> attachments)
@@ -921,7 +458,7 @@ public sealed partial class ChatWindow
                 Ui.Warn(_w, UiStrings.Chat_ImageMarkup_NotReady);
                 return false;
             }
-            if (IsRunning || _w.RunningTab is not null)
+            if (IsRunning)
             {
                 _pending.Add(text, attachments);
                 return true;
@@ -932,10 +469,10 @@ public sealed partial class ChatWindow
         /// <summary>대기 줄에 메시지가 있는지(차례가 끝나면 창이 <see cref="SendQueued"/>를 부름).</summary>
         public bool HasPending => _pending.Count > 0;
 
-        /// <summary>어느 탭의 차례도 돌지 않으면 대기 줄의 다음 메시지를 보낸다(보내지 못하면 입력란이 비어 있을 때 그리로 되돌림).</summary>
+        /// <summary>차례가 돌지 않으면 대기 줄의 다음 메시지를 보낸다(보내지 못하면 입력란이 비어 있을 때 그리로 되돌림).</summary>
         public void SendQueued()
         {
-            if (_ai.Session is null || _w._shutdown || IsRunning || _w.RunningTab is not null || _pending.TakeNext() is not { } next) return;
+            if (_ai.Session is null || _w._shutdown || IsRunning || _pending.TakeNext() is not { } next) return;
             if (!SendMessage(next.Text, next.Attachments) && _imageInput.StoredText().Length == 0 && _imageInput.Attachments.Count == 0)
                 _imageInput.Restore(next.Text, next.Attachments);
         }
@@ -944,10 +481,11 @@ public sealed partial class ChatWindow
         private bool SendMessage(string text, IReadOnlyList<ChatAttachment> attachments)
         {
             if (_ai.Session is not { } session) return false;
-            if (_ai.CliPathChanged)
+            var provider = _ai.Provider;
+            if (_ai.CliPathChanged(provider))
             {
                 AddSystemLine(UiStrings.Chat_CliPathChanged, error: false, record: false).HelpAt("ai-troubleshoot", anchor: "When the CLI path changes");
-                Recheck();
+                _w._links[provider].Recheck();
                 return false;
             }
             // 제목·차례 이름에 쓸 보이는 글.
@@ -960,33 +498,29 @@ public sealed partial class ChatWindow
                 ShowView(TabView.Chat);
             }
             session.WorkingDirectory = _w.ProjectFolder();
-            session.Model = _models.Current;
             // "지금 그림만": 보내는 순간 열린 문서로 편집 범위를 정하고(도구가 막음), AI에게도 알린다.
             var ctx = _w._ctx;
             var scope = _w._settings.AiCurrentFileOnly && ctx.Project is { } sp ? new EditScope(sp) : null;
             _w._mcp.Tools.Scope = scope;
-            _w._mcp.Tools.ImageProvider = Provider.Id;
-            // 마지막 차례를 지운 대화: CLI 세션에서는 차례를 뺄 수 없으므로 새 세션으로 보내고, 남은 대화 정리를 앞에 붙인다.
+            _w._mcp.Tools.ImageProvider = provider.Id;
             var modelText = ChatImageTokens.ToModel(text);
             var message = scope is null ? modelText : UiStrings.FormatChat_FileOnly_Prefix(name: scope.Project.DisplayName, text: modelText);
             // 그리는 방식: Claude는 직접 찍기. Codex 자동 모드는 "지금 그림만"이 켜졌으면 직접 찍고, 아니면 그림 생성을 먼저(안 되면 직접 찍기).
-            var drawingMode = _w._settings.AiDraw.EffectiveMode(Provider.Id, scope is not null);
+            var drawingMode = _w._settings.AiDraw.EffectiveMode(provider.Id, scope is not null);
             bool fallback = drawingMode == AiDrawMode.Generate && _w._settings.AiDraw.Mode == AiDrawMode.Auto;
-            message = AiCli.DrawingModeLine(drawingMode, AiDrawSettings.CanGenerate(Provider.Id), fallback) + "\n" + message;
+            message = AiCli.DrawingModeLine(drawingMode, AiDrawSettings.CanGenerate(provider.Id), fallback) + "\n" + message;
             // 애니메이션 탭을 보고 있으면 "애니메이션 만들어 줘"는 무대 키프레임(그림 생성이 아님)
             if (_w._mcp.Tools.Host.AnimationTabShown) message = AiCli.AnimationTabLine + "\n" + message;
+            // VFX 탭을 보고 있으면 "효과 만들어 줘"는 VFX 도구로 탭의 효과를 고치는 것
+            if (_w._mcp.Tools.Host.VfxTabShown) message = AiCli.VfxTabLine + "\n" + message;
             // "팔레트 색만 사용": 처음부터 팔레트 색으로 그리게 활성 팔레트 색을 알린다(도구도 다른 색은 가장 가까운 팔레트 색으로 바꿈).
             if (_w._settings.AiDraw.PaletteOnly && new PaletteLock(_w._mcp.Tools.Host.Palette) is { IsEmpty: false } palette)
                 message = AiCli.PaletteLine(palette) + "\n" + message;
-            if (_ai.Chat is { NeedsRecap: true })
-            {
-                session.Reset();
-                if (ChatRecap.Build(_ai.Items) is { } recap) message = ChatRecap.Compose(recap, message);
-            }
             // 그리기 프롬프트·도구 설정을 바꿨으면 같은 대화를 이어 새 시스템 프롬프트·도구 목록으로 다시 띄운다(Claude는 프로세스를 띄울 때만 읽음).
+            // 이 AI가 이 대화를 이어 가며 보지 못한 대화는 AiChatSession이 정리해 붙인다.
             var systemPrompt = AiCli.ChatSystemPrompt(_w._settings);
-            if (_sentPrompt is not null && _sentPrompt != systemPrompt) session.Restart();
-            _sentPrompt = systemPrompt;
+            if (_sentPrompt.TryGetValue(provider, out var sent) && sent != systemPrompt) session.Restart();
+            _sentPrompt[provider] = systemPrompt;
             _w._mcp.Tools.TurnImages = [.. attachments.Select(a => (a.Png, a.PixelArt))];
             _w._mcp.Tools.TurnMessage = modelText.Trim();
             if (_ai.StartTurn(message, attachments) is { } error)
@@ -1000,7 +534,7 @@ public sealed partial class ChatWindow
             AddUserBubble(userItem, [.. attachments.Select(a => (Bitmap?)a.Thumb)], attachments);
             if (scope is not null) AddSystemLine(UiStrings.FormatChat_FileOnly_Notice(name: scope.Project.DisplayName), error: false).HelpAt("ai-file-only", anchor: "The chat shows the scope");
 
-            var label = string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_ChatWindow_Send_9DB69B8394,Provider.Name,Shorten(plain.Length > 0 ? plain : UiStrings.S_ChatWindow_Send_A2D9AB8F67, 24));
+            var label = string.Format(global::System.Globalization.CultureInfo.CurrentCulture, UiStrings.S_ChatWindow_Send_9DB69B8394, provider.Name, Shorten(plain.Length > 0 ? plain : UiStrings.S_ChatWindow_Send_A2D9AB8F67, 24));
             var turn = new Turn(label) { DirectDrawing = drawingMode == AiDrawMode.Direct, DirectFallback = fallback };
             if (_w._ctx.Project is { } p)
             {
@@ -1057,7 +591,7 @@ public sealed partial class ChatWindow
         {
             AddItem(FooterLine(footer));
             // 대기 줄에 보낼 메시지가 남아 곧 다음 차례가 이어지면 알리지 않는다(마지막 차례에 한 번만). 오류는 늘 알린다.
-            if (!cancelled && (error is not null || !_w._tabs.Any(t => t.HasPending)))
+            if (!cancelled && (error is not null || !HasPending))
                 AppNotifications.Show(_w, error is null ? UiStrings.AiNotify_Done : UiStrings.AiNotify_Error,
                     UiStrings.AiNotify_DoneBody);
             _w.OnTurnsChanged();
@@ -1102,8 +636,8 @@ public sealed partial class ChatWindow
         }
 
         /// <summary>
-        /// 저장한 대화를 연다: 줄을 다시 그리고(그때의 되돌리기 단추는 없음), 모델을 그 대화 것으로 고르고,
-        /// 세션이 그 CLI 세션을 같은 작업 폴더에서 이어 가게 한다(세션 ID가 없으면 다음 메시지는 새 대화).
+        /// 저장한 대화를 연다: 줄을 다시 그린다(그때의 되돌리기 단추는 없음). 지금 고른 AI가 이어 받는다 — 그 AI가 이 대화에서 쓰던 세션이 있으면 이어 가고,
+        /// 없으면 다음 메시지에 지금까지의 대화 정리를 붙여 새 세션으로 보낸다(<see cref="AiChatSession.StartTurn"/>).
         /// </summary>
         private void OpenChat(SavedChat chat)
         {
@@ -1111,10 +645,8 @@ public sealed partial class ChatWindow
             ClearTranscript();
             _ai.OpenChat(chat);
             foreach (var item in chat.Items) RenderSaved(item);
-            _models.Select(chat.Model);
-            _ai.ResumeChat(_models.Current);
-            AddSystemLine(chat.NeedsRecap ? UiStrings.Chat_History_Recap
-                : chat.SessionId is null ? UiStrings.Chat_History_NoSession : UiStrings.Chat_History_Opened, error: false, record: false);
+            AddSystemLine(_ai.NextTurnIsFresh && ChatRecap.HasTurns(chat.Items) ? UiStrings.FormatChat_History_Handoff(name: _ai.Provider.Name) : UiStrings.Chat_History_Opened,
+                error: false, record: false);
             _ai.RememberOpen(chat.Id);
             ShowView(TabView.Chat);
             Dispatcher.UIThread.Post(() => _scroll.ScrollToEnd(), DispatcherPriority.Background);
@@ -1177,8 +709,8 @@ public sealed partial class ChatWindow
             foreach (var c in chats) _list.Children.Add(ListRow(c));
         }
 
-        /// <summary>목록 한 줄(<see cref="ChatHistoryViews.Row"/>): 즐겨찾기 별 · 제목(누르면 열기)과 날짜·모델 · 지우기.</summary>
-        private Control ListRow(ChatSummary c) => ChatHistoryViews.Row(c, ModelLabel(c.Model), () => OpenSaved(c.Id), () =>
+        /// <summary>목록 한 줄(<see cref="ChatHistoryViews.Row"/>): 즐겨찾기 별 · 제목(누르면 열기)과 날짜·마지막으로 답한 AI와 모델 · 지우기.</summary>
+        private Control ListRow(ChatSummary c) => ChatHistoryViews.Row(c, AiModelPicker.ChatLabel(_w._settings, c), () => OpenSaved(c.Id), () =>
         {
             if (_ai.ToggleFavorite(c) is { } error) Ui.Error(_w, error);
             RefreshList();
@@ -1192,10 +724,6 @@ public sealed partial class ChatWindow
             _ai.Delete(c.Id);
             RefreshList();
         }
-
-        /// <summary>모델 값(null = 기본값)의 목록 이름.</summary>
-        private string ModelLabel(string? model)
-            => _models.Choices.FirstOrDefault(m => m.Value == model)?.Label ?? model ?? _models.Choices.FirstOrDefault()?.Label ?? "";
 
         /// <summary>
         /// 입력란에 글을 넣고(보내지 않음) 입력란에 포커스. 이미 넣은 그림 칩은 앞에 그대로 둔다(정리 창이 그림을 붙인 뒤 부탁 글을 채움).
@@ -1227,7 +755,7 @@ public sealed partial class ChatWindow
         {
             // 차례가 도는 동안에도 보내기를 둔다(대기 줄에 넣음).
             _stopButton.IsVisible = IsRunning;
-            _sendButton.Tip(_w.RunningTab is null ? "Enter" : UiStrings.Chat_SendQueuesTip);
+            _sendButton.Tip(IsRunning ? UiStrings.Chat_SendQueuesTip : "Enter");
             RefreshTurnActions();
         }
 
@@ -1426,7 +954,7 @@ public sealed partial class ChatWindow
         /// <summary>수정·삭제 단추: 마지막 메시지에만 보이고, 어느 탭이든 차례가 도는 동안은 꺼진다(실행취소 묶음이 열려 있음).</summary>
         private void RefreshTurnActions()
         {
-            bool idle = _w.RunningTab is null;
+            bool idle = !IsRunning;
             for (int i = 0; i < _userTurns.Count; i++)
             {
                 var actions = _userTurns[i].Actions;
@@ -1438,12 +966,12 @@ public sealed partial class ChatWindow
         /// <summary>
         /// 마지막 메시지 삭제(<paramref name="edit"/>면 수정): 그 메시지부터 끝까지(답·도구 줄·캔버스 모습·끝 줄)를 화면과 저장한 대화에서 뺀다.
         /// 그 차례가 바꾼 그림을 아직 되돌릴 수 있으면 함께 되돌릴지 묻는다(취소하면 아무것도 하지 않음).
-        /// CLI 세션 기록에서는 차례를 뺄 수 없으므로 세션을 버리고, 다음 메시지는 새 세션 + 남은 대화 정리로 보낸다(<see cref="SavedChat.NeedsRecap"/>).
+        /// CLI 세션 기록에서는 차례를 뺄 수 없으므로 이 대화의 세션을 모두 버리고, 다음 메시지는 새 세션 + 남은 대화 정리로 보낸다(<see cref="AiChatSession.RemoveLastTurn"/>).
         /// 차례가 하나도 남지 않으면 저장한 대화 파일을 지운다(다음 메시지가 같은 대화로 다시 저장). 수정은 지운 글(과 이번 실행 중 보낸 첨부)을 입력란에 다시 넣는다.
         /// </summary>
         private void RemoveLastTurn(bool edit)
         {
-            if (IsRunning || _w.RunningTab is not null || _userTurns.Count == 0) return;
+            if (IsRunning || _userTurns.Count == 0) return;
             var last = _userTurns[^1];
             if (last.Step is { } step && ReferenceEquals(_w._ctx.Project, step.Project) && step.Project.History.UndoDepthOf(step.Command) > 0)
             {
@@ -1552,8 +1080,8 @@ public sealed partial class ChatWindow
 
         private void ToggleStep(UndoStep step)
         {
-            // 어느 탭이든 차례가 돌면 실행취소 묶음이 열려 있으므로 건드리지 않는다.
-            if (_w.RunningTab is not null || !ReferenceEquals(_w._ctx.Project, step.Project)) return;
+            // 차례가 돌면 실행취소 묶음이 열려 있으므로 건드리지 않는다.
+            if (IsRunning || !ReferenceEquals(_w._ctx.Project, step.Project)) return;
             var history = step.Project.History;
             if (history.UndoDepthOf(step.Command) > 0)
             {
@@ -1584,7 +1112,7 @@ public sealed partial class ChatWindow
         private void RefreshStep(UndoStep step)
         {
             bool same = ReferenceEquals(_w._ctx.Project, step.Project);
-            bool idle = _w.RunningTab is null;
+            bool idle = !IsRunning;
             var history = step.Project.History;
             int undo = same ? history.UndoDepthOf(step.Command) : -1;
             int redo = same ? history.RedoDepthOf(step.Command) : -1;

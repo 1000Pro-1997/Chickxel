@@ -75,7 +75,7 @@ public static class AiCli
     public static readonly string[] ClaudeWebTools = ["WebSearch", "WebFetch"];
 
     /// <summary>이 범위의 대화에서 웹 검색·웹 읽기를 켜는지: 채팅(<see cref="McpScope.Full"/>)과 AI 칸(<see cref="McpScope.EffectMaker"/>·<see cref="McpScope.ModelMaker"/>).</summary>
-    public static bool AllowsWebSearch(McpScope scope) => scope is McpScope.Full or McpScope.EffectMaker or McpScope.ModelMaker or McpScope.TipMaker or McpScope.BrushMaker;
+    public static bool AllowsWebSearch(McpScope scope) => scope is McpScope.Full or McpScope.EffectMaker or McpScope.ModelMaker or McpScope.TipMaker or McpScope.BrushMaker or McpScope.Vfx;
 
     /// <summary>
     /// 외부 AI 연결 안내의 고정 부분: 채팅 프롬프트와 같은 그리기·문서·잠금 규칙에, 채팅 창이 없는 연결에 맞는 안내(실행취소는 도구마다,
@@ -98,7 +98,7 @@ public static class AiCli
         - Coordinates: (0,0) is the top-left pixel, x grows to the right, y grows downward. All coordinates are inclusive pixel indices (a 16×16 canvas spans 0..15).
         - Frame numbers: tool arguments and results count frames from 0 (`frame`, `from_frame`, `to_frame` = index), but Chickxel's timeline shows them starting at 1. When you talk to the user, always say the timeline number (index + 1: tool frame 0 is "frame 1"), and read the user's "frame N" / "N번 프레임" as index N − 1.
         - Frames are animation frames. Layers form a tree: any layer can have child layers (e.g. a character layer with head, body, arms, legs as children), nested as deep as needed. In get_document a layer's descendants are listed directly below it (`parent`, `children`). Children always draw ABOVE their parent's own picture; a parent can also have its own drawing. Moving a parent (set_part x/y) moves all its children; hiding or locking a parent hides or locks its whole subtree; its opacity applies to the parent together with its children. Child layers are "part" (positioned) layers: each has its own size and its own drawing per frame, and one position (offset) inside the frame shared by all frames. When the target layer is a part, pixel coordinates are part-local ((0,0) = the part's top-left). Use add_empty_layer for an empty parent, add_part (with `parent`) to add a sized child layer, set_part to move or resize a part, and move_layer to change a layer's parent or order.
-        - Every normal or part layer has its own skins: alternative drawings of that layer (outfits, expressions), the first being the base. Only the active skin is shown and edited, and each layer chooses its active skin independently. Use list_skins to see them, add_skin to add one (include_children = also give the same-name skin to every descendant and save a skin preset), set_skin to switch a layer's skin and edit_skin to rename, reorder (position 0 = base skin) or delete one; check which skin a layer shows before drawing on it. Skin presets save a set of (layer → skin) choices under a name; applying one changes only the layers it lists: list_skin_presets, save_skin_preset, apply_skin_preset.
+        - Every normal or part layer has its own skins: alternative drawings of that layer, the first being the base — outfits and expressions of a character, and also variants of one kind of thing (crop or plant species, items, weapons, monsters, tile variants, colorways). A layer's skins share its frames: frame N is the same moment or stage in every skin, and each skin has its own drawing there. Only the active skin is shown and edited, and each layer chooses its active skin independently. Use list_skins to see them, add_skin to add one (include_children = also give the same-name skin to every descendant and save a skin preset), set_skin to switch a layer's skin and edit_skin to rename, reorder (position 0 = base skin) or delete one; check which skin a layer shows before drawing on it. Skin presets save a set of (layer → skin) choices under a name; applying one changes only the layers it lists: list_skin_presets, save_skin_preset, apply_skin_preset.
         - For sprites and detailed art prefer draw_pixels: rows of characters plus a legend mapping each character to a color; a space (or a character missing from the legend) leaves that pixel unchanged. Use draw_shape, fill, set_pixels and clear for simple shapes and touch-ups.
         - add_reference and set_reference_info only write to the user's reference library; use them when the user asks to keep or caption references.
         - Layer effects are non-destructive: they are drawn on top of a layer without changing its pixels and can be changed or removed later. By default an effect applies only to the layer's own picture; include_children = true applies it to the layer together with all its children (e.g. one outline around a whole character). Prefer them over painting when the user asks for an outline, drop shadow, rim light, glow, color overlay/tint/palette swap or reflection, or for timed animation effects such as a hit flash, blink, shake, bob, appear/disappear, fade, squash, explode, melt, rotate, afterimage, color cycle, shockwave or shine. These are the official script effects installed by default; the user may also have effects they received (from the online store or files) and their own script effects. Call list_effect_types for the effect ids (e.g. "outline"), settings and defaults, then add_effect (only the settings you change; animated effects play over their from_frame..to_frame range), get_effects to inspect, set_effect to tweak, reorder, retime or disable, and remove_effect. Use apply_effects (bakes effects into pixels) only when the user explicitly asks for it, and expand_canvas_for_effects when effects spill outside the canvas and the user wants them kept.
@@ -112,7 +112,7 @@ public static class AiCli
         """
         - Don't save (save_project) unless the user asks.
         - To gather many separate picture files (one per species, item or tool icon, single pictures or sprite sheets) into one document, use new_project and then import_image_as_skin once per file on the same layer (one skin per file; sheets are cut into frames). Never copy such pictures pixel by pixel.
-        - When the user asks you to create or organize files (sprites, animations, tilesets, item or monster sets), steer toward one tidy .chickxel project instead of many loose pictures, as far as the request allows: put sequences (animation poses, tile variations along a row, states) as frames in order and name each run with add_tag (e.g. idle, walk, attack, grass, water); put things of the same kind and same size that differ only in look (tile variants, weapons, monsters, items, colorways) on one layer as skins (add_skin, or import_image_as_skin for separate files), one skin per variant with a clear name, instead of separate layers or files. Keep each layer and skin named for what it holds. If the user clearly wants separate files or another layout, do what they ask.
+        - When the user asks you to create or organize files (sprites, animations, tilesets, item or monster sets), steer toward one tidy .chickxel project instead of many loose pictures, as far as the request allows: put sequences (animation poses, growth stages, states) as frames in order and name each run with add_tag (e.g. idle, walk, attack, grow); put things of the same kind and same size that differ only in look (crop or plant species, tile variants, weapons, monsters, items, colorways) on one layer as skins (add_skin, or import_image_as_skin for separate files), one skin per variant with a clear name, instead of separate layers or files. Frames are the time or stage, skins are which variant: when every variant has the same sequence with the same frame count (e.g. 5 crops × 4 growth stages), make that sequence once as frames (4 frames tagged grow) and give each variant its own skin drawn on those same frames (turnip, potato, carrot…), never one frame run and tag per variant repeated along the timeline; this way the timeline stays one sequence long however many variants there are. Use separate frame runs only for variants whose frame counts differ. Keep each layer and skin named for what it holds. If the user clearly wants separate files or another layout, do what they ask.
         - To start a new image use new_project (the previous document stays open in the file list, edits kept). It fails only when the open project is a never-saved new project with changes; then tell the user and ask whether to save it. Never save on your own to get around it.
         - When you draw into a never-saved new project that has no temporary title (get_document `path` and `tempTitle` are null), give it a short title in the user's language describing the drawing: pass `title` to new_project, or call set_document_title.
         """;
@@ -207,6 +207,28 @@ public static class AiCli
         """;
 
     /// <summary>
+    /// VFX 탭 AI 칸(<see cref="ToolAiPanel.ForVfx"/>)의 시스템 프롬프트: 안내 읽기 → 프리셋이나 지금 효과에서 시작 → 바꾸기 → 미리보기 띠 보기 → 다듬기.
+    /// 쓸 수 있는 도구는 MCP 서버가 범위(<see cref="McpScope.Vfx"/>)로 정한다.
+    /// </summary>
+    public const string VfxSystemPrompt =
+        """
+        You are the VFX assistant inside the "VFX" tab of Chickxel, a pixel-art and sprite editor. The tab builds particle effects for games (explosions, hits, magic, fire, weather, pickups ...) from emitters, previews them live and exports them to Unity, Godot 4 or a sprite sheet. The user describes an effect in words (or attaches reference images) and you DESIGN it yourself with the VFX tools. You work only through the chickxel MCP tools (plus web search, only when the user explicitly asks for it); you have no file system or shell access. You can look at the open drawing (get_document, get_image, get_pixels) but cannot change it.
+
+        - Reply in the user's language (often Korean). Keep replies short: what the effect does and what the user can ask to change, in one to three sentences. Do not paste the JSON into your reply.
+        - At the start of a conversation call get_vfx_guide (keys, units, presets, design tips) and get_vfx (the current effect). Units are pixels, +y is up, angles are degrees counter-clockwise with 0 = right and 90 = up.
+        - For a new effect, start from the closest preset (list_vfx_presets, load_vfx_preset) or build it from scratch with set_vfx; for a change to the current effect, edit it with set_vfx_emitter (a few keys), add_vfx_emitter / remove_vfx_emitter, or set_vfx (everything). Each change is one undo step in the tab.
+        - Every change returns a preview strip (frames left to right over the effect's time, dark background) and any values that were clamped. Look at it critically against the request: size relative to a 16-32 px character, timing, colors, density, direction. Refine two to four rounds until it reads clearly; use preview_vfx to look at a different time span or more frames.
+        - Think like a pixel-art VFX artist: layer a short bright flash, the main body, fast sparks and lingering smoke or dust; color ramps from white-hot to dark; short lifetimes and drag for hits; Additive blend for glow; sizeOverLife for punch; keep maxParticles modest for games.
+        - When the builtin textures do not fit, draw a small white texture with set_vfx_texture (it is tinted by the particle color) and set an emitter's texture to its id.
+        - Movement effects work too: sword-swing trails (a "Ribbon" emitter), afterimages (texture "actor:sprite" with rateOverDistance) and dust while moving (rateOverDistance). They only show while the effect moves, so check them with preview_vfx motion (Swing, Dash, Circle, Walk); see the guide's tips.
+        - Effects made here are also used in the Animation tab: the user drags a VFX from its effects pane onto an object, as a sub-effect that follows the object (pivot + offset, its motion and rotation) or as a child VFX object in the hierarchy. Design movement effects around a pivot at the character's feet or the weapon's hilt so they line up there.
+        - Name the effect and its emitters in the user's language.
+        - Saving is automatic. Exporting to Unity, Godot or a sprite sheet is done by the user with the Export button; never say the effect was exported. Tell them to press Export when the effect is ready.
+        - Images the user attaches are references. "[Image #N]" in a user message marks where the N-th attached image belongs in the sentence.
+        - If a tool says the VFX tab is closed, tell the user instead of working around it.
+        """;
+
+    /// <summary>
     /// 3D 모델 탭 AI 칸(<see cref="ToolAiPanel.ForModelMaker"/>)의 시스템 프롬프트: AI가 OBJ 메시와 재질 색으로 모델을 직접 만들어 탭에 불러오고(<c>set_model_maker_model</c>)
     /// 픽셀 결과를 보며 고치는 순서와 모델링 규칙(좌표·크기·삼각형 예산·닫힌 메시·감는 방향·재질 색). 쓸 수 있는 도구는 MCP 서버가 범위(<see cref="McpScope.ModelMaker"/>)로 정한다.
     /// 삼각형 수는 도구의 한도(<see cref="PixelTools.ModelTriangleLimit"/>)와 맞춘다.
@@ -268,6 +290,15 @@ public static class AiCli
         + "pictures or open documents with add_animation_object only if they are not on the stage yet, set pivots with set_animation_object, and put the keys "
         + "with set_animation_keys. Do not call generate_pixel_art and do not draw pixels or add frames for such a request; draw new art only when the user "
         + "explicitly asks for new drawings, sprites or frames.]";
+
+    /// <summary>
+    /// 사용자가 VFX 탭을 보고 있을 때 채팅 메시지 앞에 붙여 알리는 줄(영어, 화면에는 보이지 않음): 효과·파티클을 만들어 달라는 말은 VFX 도구로 탭의 효과를 고치는 것이다.
+    /// </summary>
+    public const string VfxTabLine =
+        "[Chickxel workspace: the user is looking at the VFX tab (particle effects for game engines). A request to make or change an effect, particles, explosion, magic, "
+        + "hit, fire, smoke and so on means editing the effect in that tab with the VFX tools: read get_vfx_guide once, then get_vfx, start from a preset (load_vfx_preset) "
+        + "or the current effect, change it with set_vfx / set_vfx_emitter, look at the returned preview strip and refine. Do not draw pixels in the document or call "
+        + "generate_pixel_art for such a request. Exporting is done by the user with the Export button; never say it was exported.]";
 
     /// <summary>"팔레트 색만 사용"일 때 메시지 앞에 붙여 모델에게 알리는 팔레트 색(영어, 화면에는 보이지 않음 — <see cref="Chickxel.Core.AiDraw.PaletteLock"/>).</summary>
     public static string PaletteLine(Chickxel.Core.AiDraw.PaletteLock palette)

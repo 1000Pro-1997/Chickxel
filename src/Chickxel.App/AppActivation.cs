@@ -10,7 +10,7 @@ namespace Chickxel.App;
 /// <summary>OS가 앱에 넘긴 일: 홈페이지 주소, 더블클릭한 에셋 패키지 또는 프로젝트 파일.</summary>
 public abstract record Activation
 {
-    /// <summary><c>chickxel://asset/ID</c>: 에셋 관리자 상점에서 패키지를 보인다(설치는 사용자가 누름).</summary>
+    /// <summary><c>chickxel://asset/ID</c>(홈페이지 "Chickxel에서 열기"): 그 패키지를 상점 패키지 창에서 보인다(<see cref="StorePackageWindow"/> — 설치는 사용자가 누름).</summary>
     public sealed record OpenPackage(string Id) : Activation
     {
         public override string Argument => AssetLinks.Url(Id);

@@ -2,6 +2,15 @@
 
 File ini adalah terjemahan dari CHANGELOG.md (teks asli berbahasa Inggris) yang menggunakan judul versi yang sama.
 
+## v1.14.175-beta.1 (2026-12-26)
+
+### VFX (beta)
+- Buat efek partikel di editor dan lihat pratinjaunya secara langsung.
+- Tambahkan VFX ke animasi dan ekspor ke Unity atau Godot sebagai bingkai piksel atau partikel mesin.
+
+### Bug yang diketahui
+- Kesalahan dapat terjadi saat mengekspor VFX.
+
 ## v1.14.174 (2026-12-24)
 
 ### Efek berat tidak lagi membekukan aplikasi

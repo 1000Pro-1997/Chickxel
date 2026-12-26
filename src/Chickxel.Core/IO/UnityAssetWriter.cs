@@ -27,7 +27,17 @@ public static class UnityAssetWriter
     /// 크기, SpriteRenderer 색의 알파.
     /// </summary>
     public sealed record Node(string Name, bool Active, float X, float Y, bool HasRenderer, SpriteLibraryAssetWriter.SpriteRef? Sprite, int SortingOrder, IReadOnlyList<Node> Children,
-        float Z = 0, Quaternion? Rotation = null, Vector3? EulerHint = null, float ScaleX = 1, float ScaleY = 1, float Alpha = 1);
+        float Z = 0, Quaternion? Rotation = null, Vector3? EulerHint = null, float ScaleX = 1, float ScaleY = 1, float Alpha = 1, IReadOnlyList<NestedPrefab>? Prefabs = null);
+
+    /// <summary>프리팹 인스턴스가 바꾸는 값 하나: 원본 프리팹 안 오브젝트(fileID), 속성 경로, 값.</summary>
+    public sealed record Modification(long Target, string Property, string Value);
+
+    /// <summary>
+    /// 자식으로 넣는 다른 프리팹(Nested Prefab — 원본 guid, 원본 맨 위 GameObject·Transform fileID): 이름, 부모 기준 위치(유닛)·z축 회전(도)·크기, 켜짐,
+    /// 그 밖에 바꾸는 값과 뺄 컴포넌트(원본 fileID). 자식들 가운데 맨 앞에 둔다.
+    /// </summary>
+    public sealed record NestedPrefab(string Name, string Guid, long SourceGameObject, long SourceTransform, Vector3 Position, float RotationZ, float Scale, bool Active,
+        IReadOnlyList<Modification> Modifications, IReadOnlyList<long> RemovedComponents);
 
     /// <summary>스프라이트 곡선: 오브젝트 경로(맨 위 기준, <c>부모/자식/…</c>, 맨 위면 빈 문자열)와 시각(초)마다 스프라이트(null = 비움).</summary>
     public sealed record SpriteCurve(string Path, IReadOnlyList<(float Time, SpriteLibraryAssetWriter.SpriteRef? Sprite)> Keys);
@@ -77,7 +87,8 @@ public static class UnityAssetWriter
     {
         void L(string s) => sb.Append(s).Append('\n');
         long go = Id("go", path), tr = Id("transform", path), sr = Id("renderer", path), an = Id("animator", path);
-        string ChildPath(Node c) => path.Length == 0 ? c.Name : path + "/" + c.Name;
+        string ChildPath(Node c) => Child(c.Name);
+        string Child(string name) => path.Length == 0 ? name : path + "/" + name;
         bool animator = father is null && controllerGuid is not null;
 
         L($"--- !u!1 &{N(go)}");
@@ -106,10 +117,14 @@ public static class UnityAssetWriter
         L($"  m_LocalPosition: {{x: {F(node.X)}, y: {F(node.Y)}, z: {F(node.Z)}}}");
         L($"  m_LocalScale: {{x: {F(node.ScaleX)}, y: {F(node.ScaleY)}, z: 1}}");
         L("  m_ConstrainProportionsScale: 0");
-        if (node.Children.Count == 0) L("  m_Children: []");
+        var prefabs = node.Prefabs ?? [];
+        // 넣은 프리팹의 Transform(stripped) fileID: Unity처럼 인스턴스 fileID ^ 원본 fileID
+        long PrefabTransform(NestedPrefab p) => Id("prefabinstance", Child(p.Name)) ^ p.SourceTransform;
+        if (node.Children.Count == 0 && prefabs.Count == 0) L("  m_Children: []");
         else
         {
             L("  m_Children:");
+            foreach (var p in prefabs) L($"  - {{fileID: {N(PrefabTransform(p))}}}");
             foreach (var c in node.Children) L($"  - {{fileID: {N(Id("transform", ChildPath(c)))}}}");
         }
         L($"  m_Father: {{fileID: {N(father ?? 0)}}}");
@@ -179,7 +194,65 @@ public static class UnityAssetWriter
             L("  m_WriteDefaultValuesOnDisable: 0");
         }
 
+        foreach (var p in prefabs) WriteNestedPrefab(sb, p, Id("prefabinstance", Child(p.Name)), tr, PrefabTransform(p));
         foreach (var c in node.Children) WriteNode(sb, c, ChildPath(c), tr, material, null);
+    }
+
+    /// <summary>넣은 프리팹: PrefabInstance(이름·자리·회전·크기·켜짐과 그 밖의 바꾼 값, 뺀 컴포넌트) + 부모가 가리키는 stripped Transform.</summary>
+    private static void WriteNestedPrefab(StringBuilder sb, NestedPrefab p, long instance, long father, long transform)
+    {
+        void L(string s) => sb.Append(s).Append('\n');
+        string Source(long id) => $"{{fileID: {N(id)}, guid: {p.Guid}, type: 3}}";
+        var mods = new List<Modification>
+        {
+            new(p.SourceGameObject, "m_Name", MiniYaml.QuoteIfNeeded(p.Name)),
+            new(p.SourceGameObject, "m_IsActive", p.Active ? "1" : "0"),
+            new(p.SourceTransform, "m_LocalPosition.x", F(p.Position.X)),
+            new(p.SourceTransform, "m_LocalPosition.y", F(p.Position.Y)),
+            new(p.SourceTransform, "m_LocalPosition.z", F(p.Position.Z)),
+        };
+        float half = p.RotationZ * MathF.PI / 360f;
+        mods.Add(new(p.SourceTransform, "m_LocalRotation.w", F(MathF.Cos(half))));
+        mods.Add(new(p.SourceTransform, "m_LocalRotation.x", "0"));
+        mods.Add(new(p.SourceTransform, "m_LocalRotation.y", "0"));
+        mods.Add(new(p.SourceTransform, "m_LocalRotation.z", F(MathF.Sin(half))));
+        mods.Add(new(p.SourceTransform, "m_LocalEulerAnglesHint.x", "0"));
+        mods.Add(new(p.SourceTransform, "m_LocalEulerAnglesHint.y", "0"));
+        mods.Add(new(p.SourceTransform, "m_LocalEulerAnglesHint.z", F(p.RotationZ)));
+        if (p.Scale != 1)
+            foreach (var axis in "xyz") mods.Add(new(p.SourceTransform, "m_LocalScale." + axis, F(p.Scale)));
+        mods.AddRange(p.Modifications);
+
+        L($"--- !u!1001 &{N(instance)}");
+        L("PrefabInstance:");
+        L("  m_ObjectHideFlags: 0");
+        L("  serializedVersion: 2");
+        L("  m_Modification:");
+        L("    serializedVersion: 3");
+        L($"    m_TransformParent: {{fileID: {N(father)}}}");
+        L("    m_Modifications:");
+        foreach (var m in mods)
+        {
+            L($"    - target: {Source(m.Target)}");
+            L($"      propertyPath: {m.Property}");
+            L($"      value: {m.Value}");
+            L("      objectReference: {fileID: 0}");
+        }
+        if (p.RemovedComponents.Count == 0) L("    m_RemovedComponents: []");
+        else
+        {
+            L("    m_RemovedComponents:");
+            foreach (var c in p.RemovedComponents) L($"    - {Source(c)}");
+        }
+        L("    m_RemovedGameObjects: []");
+        L("    m_AddedGameObjects: []");
+        L("    m_AddedComponents: []");
+        L($"  m_SourcePrefab: {{fileID: 100100000, guid: {p.Guid}, type: 3}}");
+        L($"--- !u!4 &{N(transform)} stripped");
+        L("Transform:");
+        L($"  m_CorrespondingSourceObject: {Source(p.SourceTransform)}");
+        L($"  m_PrefabInstance: {{fileID: {N(instance)}}}");
+        L("  m_PrefabAsset: {fileID: 0}");
     }
 
     private static void Header(Action<string> L)
@@ -235,7 +308,7 @@ public static class UnityAssetWriter
                 foreach (var (t, x, y) in c.Keys)
                 {
                     L("      - serializedVersion: 3");
-                    L($"        time: {F(t)}");
+                    L($"        time: {T(t)}");
                     L($"        value: {{x: {F(x)}, y: {F(y)}, z: 0}}");
                     L("        inSlope: {x: Infinity, y: Infinity, z: Infinity}");
                     L("        outSlope: {x: Infinity, y: Infinity, z: Infinity}");
@@ -268,7 +341,7 @@ public static class UnityAssetWriter
                 L("    curve:");
                 foreach (var (t, s) in c.Keys)
                 {
-                    L($"    - time: {F(t)}");
+                    L($"    - time: {T(t)}");
                     L($"      value: {Reference(s)}");
                 }
                 L("    attribute: m_Sprite");
@@ -320,7 +393,7 @@ public static class UnityAssetWriter
                     foreach (var k in c.Keys)
                     {
                         L("      - serializedVersion: 3");
-                        L($"        time: {F(k.Time)}");
+                        L($"        time: {T(k.Time)}");
                         L($"        value: {F(pick(k))}");
                         L("        inSlope: Infinity");
                         L("        outSlope: Infinity");
@@ -383,7 +456,7 @@ public static class UnityAssetWriter
             {
                 CurveKey x = c.X[i], y = c.Y[i], z = c.Z[i];
                 L("      - serializedVersion: 3");
-                L($"        time: {F(x.Time)}");
+                L($"        time: {T(x.Time)}");
                 L($"        value: {{x: {F(x.Value)}, y: {F(y.Value)}, z: {F(z.Value)}}}");
                 L($"        inSlope: {{x: {F(x.InSlope)}, y: {F(y.InSlope)}, z: {F(z.InSlope)}}}");
                 L($"        outSlope: {{x: {F(x.OutSlope)}, y: {F(y.OutSlope)}, z: {F(z.OutSlope)}}}");
@@ -413,7 +486,7 @@ public static class UnityAssetWriter
         {
             int mode = 1 | (float.IsInfinity(k.InSlope) ? 3 << 1 : 0) | (float.IsInfinity(k.OutSlope) ? 3 << 5 : 0);
             L("      - serializedVersion: 3");
-            L($"        time: {F(k.Time)}");
+            L($"        time: {T(k.Time)}");
             L($"        value: {F(k.Value)}");
             L($"        inSlope: {F(k.InSlope)}");
             L($"        outSlope: {F(k.OutSlope)}");
@@ -583,6 +656,12 @@ public static class UnityAssetWriter
         if (MathF.Abs(v) < 1e-7f) return "0";
         return v.ToString("0.#######", CultureInfo.InvariantCulture);
     }
+
+    /// <summary>
+    /// 키 시각(초): 읽으면 같은 float이 되는 가장 짧은 글자(프레임 시각 f / fps를 반올림해 늘리면 그 시각에 샘플한 Animation 창·SampleAnimation이
+    /// 계단 키(스프라이트·켜짐)를 앞 프레임 값으로 읽음).
+    /// </summary>
+    private static string T(float v) => MathF.Abs(v) < 1e-5f ? F(v) : v.ToString(CultureInfo.InvariantCulture);
 
     /// <summary>경로·종류에서 계산한 오브젝트 fileID(FNV-1a 64비트, 양수, 작은 예약 값 피함).</summary>
     private static long Id(string kind, string path)

@@ -18,6 +18,18 @@ public sealed record ExitInfo(int ExitCode, string StderrTail);
 /// <summary>모델 목록 한 칸: CLI에 넘길 값(null = CLI 기본값), 목록에 보일 이름, 도움말.</summary>
 public sealed record ModelChoice(string? Value, string Label, string? Tip);
 
+/// <summary>사용 한도 창 하나(예: 5시간·주간): 이름 열쇠(<c>five_hour</c>·<c>seven_day</c>·분 단위 길이 등), 쓴 비율(0~1), 다시 차는 때.</summary>
+public sealed record AiRateWindow(string Key, double Used, DateTimeOffset? ResetsAt, int? WindowMinutes = null);
+
+/// <summary>
+/// CLI가 알려 준 사용량: 지금 세션의 문맥(마지막 요청에 들어간 토큰 수 · 모델 문맥 창 크기, 모르면 null)과 계정의 사용 한도 창들.
+/// </summary>
+public sealed record AiUsage(long? ContextTokens, long? ContextWindow, IReadOnlyList<AiRateWindow> Limits)
+{
+    /// <summary>문맥을 쓴 비율(0~1, 모르면 null).</summary>
+    public double? ContextUsed => ContextTokens is { } t && ContextWindow is long w and > 0 ? Math.Clamp((double)t / w, 0, 1) : null;
+}
+
 /// <summary>
 /// 대화 하나(CLI 프로세스를 띄워 메시지를 보내고 답·도구 호출을 이벤트로 알림). 이벤트는 모두 UI 스레드에서 발생한다.
 /// <see cref="Cancel"/>·<see cref="Restart"/> 뒤의 <see cref="Send"/>는 같은 대화를 이어 가고, <see cref="Reset"/>은 대화를 잊는다.
@@ -26,6 +38,9 @@ public interface IChatSession : IDisposable
 {
     /// <summary>모델(null = CLI 기본값). 다음에 프로세스를 띄울 때 적용된다.</summary>
     string? Model { get; set; }
+
+    /// <summary>생각 정도(<see cref="AiProvider.EffortLevels"/>의 값, null = CLI 기본값). 다음에 프로세스를 띄울 때 적용된다. 고를 수 없는 CLI는 무시한다.</summary>
+    string? Effort { get => null; set { } }
 
     /// <summary>새 대화를 시작할 때의 작업 폴더(없으면 CLI마다 정한 곳).</summary>
     string? WorkingDirectory { get; set; }
@@ -60,6 +75,8 @@ public interface IChatSession : IDisposable
     event Action<string>? McpProblem;
     /// <summary>CLI가 알려 준 실제 모델 ID(기본값·별칭이 가리킨 것). 알려 주지 않는 CLI는 부르지 않는다.</summary>
     event Action<string>? ModelResolved;
+    /// <summary>사용량(문맥·사용 한도)을 새로 알게 됨. 알려 주지 않는 CLI는 부르지 않는다.</summary>
+    event Action<AiUsage>? UsageUpdated { add { } remove { } }
 
     /// <summary>메시지(글 + PNG 이미지)를 보낸다. 프로세스를 띄우지 못하면 예외(Win32Exception 등).</summary>
     void Send(string text, IReadOnlyList<byte[]> pngImages);
@@ -174,6 +191,20 @@ public abstract class AiProvider
 
     /// <summary>모델 목록(첫 칸 = CLI 기본값, 무엇을 가리키는지 알면 이름에 붙임).</summary>
     public abstract IReadOnlyList<ModelChoice> Models(AppSettings settings);
+
+    /// <summary>고를 수 있는 생각 정도(CLI에 넘기는 값, 낮은 것부터). 비었으면 이 AI는 생각 정도를 고를 수 없다(고르기 칸을 감춤).</summary>
+    public virtual IReadOnlyList<string> EffortLevels => [];
+
+    /// <summary>설정에 남은 생각 정도(null = CLI 기본값, 목록에 없는 값도 null).</summary>
+    public string? GetEffort(AppSettings settings)
+        => settings.AiEffort?.GetValueOrDefault(Id) is { } e && EffortLevels.Contains(e) ? e : null;
+
+    /// <summary>생각 정도를 설정에 남긴다(null = CLI 기본값).</summary>
+    public void SetEffort(AppSettings settings, string? effort)
+    {
+        if (effort is null) settings.AiEffort?.Remove(Id);
+        else (settings.AiEffort ??= new Dictionary<string, string>())[Id] = effort;
+    }
 
     /// <summary>세션이 알려 준 실제 모델을 기억한다(<paramref name="requested"/> = 보낸 값, null = 기본값). 목록 이름이 바뀌면 true.</summary>
     public virtual bool RememberResolved(AppSettings settings, string? requested, string actual) => false;

@@ -589,6 +589,8 @@ UiStrings.Brush_Export,匯出為檔案…,Export to file…
 UiStrings.Brush_Manage,管理筆刷…,Manage brushes…
 UiStrings.Brush_ManageTip,開啟資產管理員 › 已安裝 › 筆刷並顯示所選筆刷。查看你的筆刷和收到的筆刷；可使用、重新命名、複製、匯出、匯入、線上發布或刪除。,"Opens Asset Manager › Installed › Brushes with the selected brush. See your brushes and received brushes; use, rename, duplicate, export, import, publish online or delete them."
 UiStrings.Assets_RestoreBrushes,還原預設筆刷,Restore default brushes
+UiStrings.Assets_RestoreVfx,還原預設 VFX,Restore default VFX
+UiStrings.Assets_RestoreVfxTip,還原預設 VFX(重新安裝已刪除的預設 VFX，並把舊版本更新為應用程式內的版本),Restore default VFX (reinstalls deleted default VFX and updates old versions to the app's)
 UiStrings.Assets_SourceMyBrushes,我的筆刷（筆刷工具）,My brushes (Brush tool)
 UiStrings.Assets_UseBrush,用此筆刷繪製,Paint with this brush
 UiStrings.Assets_UseBrushTip,切換到筆刷工具並選取此筆刷，然後關閉視窗。,Switches to the Brush tool with this brush and closes the window.
@@ -780,28 +782,12 @@ UiStrings.Anim_NewTab,新動畫（新分頁）,"New animation (new tab)"
 UiStrings.AnimFx_PaneTip,動畫效果（拖到時間軸或舞台上的物件）,"Animation effects (drag onto an object in the timeline or on the stage)"
 UiStrings.AnimFx_Title,動畫效果,"Animation effects"
 UiStrings.AnimFx_Info,由動作產生的效果。從清單把效果拖到時間軸的物件列（從放下的影格開始）或舞台上的物件（從目前影格開始）。按兩下會加到所選物件的目前影格。在時間軸拖動效果條可移動它，拖動兩端可拉長。每個動畫各自保存效果。,"Effects that come from movement. Drag an effect from the list onto an object row in the timeline (it starts at the frame you drop on) or onto an object on the stage (it starts at the current frame). Double-click adds it to the selected object at the current frame. Drag the effect bar in the timeline to move it, or drag its ends to lengthen it. Each animation keeps its own effects."
-UiStrings.AnimFx_Slash,斬擊軌跡,"Slash trail"
-UiStrings.AnimFx_SlashTip,在武器揮過的地方留下月牙形的帶,"Leaves a crescent band where the weapon swept"
-UiStrings.AnimFx_SlashInfo,把物件圖中離樞軸最遠的像素當作武器尖端，在圖像像素格上塗出尖端和內側點掃過的地方。最新的部分用邊緣色，較舊的部分變細並消失。請加在樞軸位於握柄處的物件上，例如劍。,"Takes the pixel farthest from the pivot as the weapon tip and paints where the tip and an inner point swept, on the picture-pixel grid. The newest part gets the edge color; older parts thin out and fade. Put it on an object whose pivot is at the handle, like a sword."
-UiStrings.AnimFx_Group,效果,Effect
 UiStrings.AnimFx_Enabled,開啟,On
 UiStrings.AnimFx_Frames,影格,Frames
-UiStrings.AnimFx_Color,顏色,Color
-UiStrings.AnimFx_Edge,邊緣色,"Edge color"
-UiStrings.AnimFx_Trail,軌跡長度,"Trail length"
-UiStrings.AnimFx_TrailTip,軌跡保留多久（影格）,"How long the trail stays (frames)"
-UiStrings.AnimFx_Inner,帶起點,"Band start"
-UiStrings.AnimFx_InnerTip,帶在樞軸到武器尖端之間的起點（%）——越大只在尖端附近畫細帶,"Where the band starts between the pivot and the weapon tip (%) — higher draws only a thin band near the tip"
-UiStrings.AnimFx_Dither,舊的部分間隔繪製,"Dither the old part"
-UiStrings.AnimFx_DitherTip,軌跡較舊的部分隔一個像素畫一個，產生消散感,"Draws the older part of the trail on every other pixel so it fades out"
 UiStrings.AnimFx_Front,在物件前面,"In front of the object"
-UiStrings.AnimFx_FrontTip,開啟時把軌跡畫在物件圖的前面（關閉：刀刃後面）,"Draws the trail in front of the object's picture (off: behind the blade)"
 UiStrings.AnimFx_Remove,刪除效果,"Delete effect"
 UiStrings.AnimFx_Hint,拖到時間軸或舞台上的物件,"Drag onto an object in the timeline or on the stage"
 UiStrings.AnimFx_NoMatch,沒有符合的效果。,"No effect matches."
-UiStrings.AnimFx_Pixel,按圖像像素繪製,"Paint in picture pixels"
-UiStrings.AnimFx_PixelTip,開啟：按圖像像素格繪製軌跡（像素畫）。關閉：以螢幕解析度平滑繪製，顏色漸變並淡出。,"On: paints the trail on the picture-pixel grid (pixel art). Off: draws it smoothly at screen resolution, with colors blending and fading out."
-UiStrings.AnimFx_GradientInfo,像繪圖效果的顏色一樣選擇單色或漸層。漸層從軌跡頭部（刀刃此刻經過的一側）塗到尾部（較舊的一側）。把漸層設為隨時間變化的單一顏色，顏色會從效果開始到消失一直變化。邊緣色仍用於上面的亮邊。,"Pick a solid color or a gradient, like the colors of Draw effects. A gradient runs from the head of the trail (where the blade is now) to the tail (the older part). Set the gradient to one color that changes over time to change the color from when the effect starts until it fades. The edge color is still used for the bright rim on top."
 UiStrings.Ai_Animation_NoAction,找不到動畫「{name}」。現有動畫：{animations},"Animation ""{name}"" was not found. Animations: {animations}"
 UiStrings.Ai_Animation_ActionExists,已有名為「{name}」的動畫。請選擇它或換個名稱。,"An animation named ""{name}"" already exists. Select it or use another name."
 UiStrings.Anim_PreviewCurrent,目前動畫,"Current animation"
@@ -878,12 +864,14 @@ UiStrings.Assets_ActionError,無法完成資源操作：{0},Couldn't complete th
 UiStrings.Assets_AddedAt,加入時間,Added
 UiStrings.Assets_AllTags,所有標籤,All tags
 UiStrings.Assets_Author,作者,Author
-UiStrings.Assets_BrowseNoMatch,沒有符合條件的套件。,No packages match.
-UiStrings.Assets_BrowseNothing,沒有可顯示的套件。,No packages to show.
+UiStrings.Assets_AutoUpdate,自動更新,Auto-update
+UiStrings.Assets_AutoUpdateTip,每天檢查一次後，自動安裝未修改資產的新版本，並告訴你更新了哪些。你修改過的資產不會被自動取代。,"After the daily check, installs new versions of assets you haven't changed and tells you what was updated. Assets you changed are never replaced automatically."
+UiStrings.Assets_AutoUpdated,已自動更新資產：{0},Assets updated automatically: {0}
+UiStrings.Assets_BrowseStore,瀏覽商店,Browse store
 UiStrings.Assets_BundledError,無法安裝應用程式隨附的官方資源（將於下次啟動時重試）：{0},Couldn't install the official assets that come with the app (retried on the next start): {0}
 UiStrings.Assets_CancelDownload,取消,Cancel
-UiStrings.Assets_CannotInstall,無法安裝於此版本,Can't be installed on this version
 UiStrings.Assets_CheckUpdates,檢查更新,Check for updates
+UiStrings.Assets_CheckUpdatesTip,立即檢查商店是否有新版本。不按也沒關係，應用程式每天最多自動檢查一次。,Checks the store for new versions now. Otherwise the app checks by itself at most once a day.
 UiStrings.Assets_Contents,內容,Contents
 UiStrings.Assets_ContentsGradients,漸層：{0},Gradients: {0}
 UiStrings.Assets_ContentsOther,{0}：{1},{0}: {1}
@@ -934,12 +922,12 @@ UiStrings.Assets_Incompatible,無法安裝：{0},Can't install: {0}
 UiStrings.Assets_Install,安裝,Install
 UiStrings.Assets_InstallRemoteError,無法安裝已下載的套件：{0},Couldn't install the downloaded package: {0}
 UiStrings.Assets_InstalledColumn,已安裝版本,Installed version
-UiStrings.Assets_InstalledVersion,已安裝 {0},Installed {0}
 UiStrings.Assets_Kind,類型,Kind
 UiStrings.Assets_KindEffect,效果預設,Effect preset
 UiStrings.Assets_KindGradient,漸層,Gradient
 UiStrings.Assets_KindScript,腳本效果,Script effect
 UiStrings.Assets_KindShapeSet,形狀筆組,Shape pen set
+UiStrings.Assets_LastChecked,{0} 已檢查,checked {0}
 UiStrings.Assets_License,授權,License
 UiStrings.Assets_LinkLoading,正在載入從網站開啟的套件「{0}」…,Loading the package '{0}' opened from the website…
 UiStrings.Assets_LinkNotFound,從網站開啟的套件「{0}」不在線上清單中，可能已被隱藏或移除。若您已從網站下載，請用匯入來安裝。,"The package '{0}' opened from the website isn't in the online list. It may have been hidden or removed. If you downloaded it from the website, install it with Import."
@@ -966,10 +954,6 @@ UiStrings.Assets_Published,已發佈,Published
 UiStrings.Assets_PublishedVersion,已發佈 {0},Published {0}
 UiStrings.Assets_ReceivedGradientNote,收到的漸層（{0}）。儲存修改時會保留原件，並將副本存到我的資產。,A received gradient ({0}). Saving edits leaves the original as is and stores a copy in My Assets.
 UiStrings.Assets_Refresh,重新整理,Refresh
-UiStrings.Assets_RemoteLoading,正在載入線上清單…,Loading the online list…
-UiStrings.Assets_RemoteOffline,無法連線至線上清單，目前顯示 {0} 取得的清單。已安裝的資產仍可正常使用。（{1}）,"Couldn't reach the online list, so this is the list from {0}. Installed assets keep working. ({1})"
-UiStrings.Assets_RemoteOfflineEmpty,無法連線至線上清單。已安裝的資產仍可正常使用。（{0}）,Couldn't reach the online list. Installed assets keep working. ({0})
-UiStrings.Assets_RemoteStatus,資產 {0} 個 · {1} 取得的清單,{0} assets · list from {1}
 UiStrings.Assets_Rename,重新命名…,Rename…
 UiStrings.Assets_RestoreDefaultsDone,已重新安裝 {0} 個預設資產，並更新 {1} 個。,Reinstalled {0} default assets and updated {1}.
 UiStrings.Assets_RestoreDefaultsError,無法還原預設資產：{0},Couldn't restore the default assets: {0}
@@ -1009,14 +993,14 @@ UiStrings.Assets_StoreId,商店 ID,Store ID
 UiStrings.Assets_TabInstalled,已安裝,Installed
 UiStrings.Assets_TabStore,商店,Store
 UiStrings.Assets_TabUpdates,更新,Updates
-UiStrings.Assets_TabUpdatesCount,更新 ({0}),Updates ({0})
 UiStrings.Assets_Tags,標籤,Tags
 UiStrings.Assets_Title,資源管理員,Asset Manager
 UiStrings.Assets_UpdateAvailable,新版本 {0},New version {0}
+UiStrings.Assets_UpdateReplacesChanges,這是收到後修改過的資產。更新會以新版本取代你的修改。,You changed this asset after getting it. Updating replaces your changes with the new version.
 UiStrings.Assets_UpdateRow,已安裝 {0} → 新版本 {1},Installed {0} → new version {1}
+UiStrings.Assets_UpdateSkipsModified,已略過 {0} 個修改過的資產（請逐一更新）。,{0} changed asset(s) are skipped — update them one by one.
 UiStrings.Assets_UpdateTo,更新至 {0},Update to {0}
 UiStrings.Assets_Updated,已更新,Updated
-UiStrings.Assets_UpdatesNote,只有在您點擊時才會安裝新版本。已放入專案的效果和漸層不會改變，您修改過的資源在被取代前會先詢問。,"New versions are installed only when you click. Effects and gradients already in your projects don't change, and you're asked before an asset you changed is replaced."
 UiStrings.Assets_Version,版本,Version
 UiStrings.Assets_ViewLicense,檢視授權,View License
 UiStrings.Assets_WebPage,開啟網頁,Open Web Page
@@ -1151,6 +1135,7 @@ UiStrings.Chat_Help_Example7,像光從左上方照來一樣，加上兩階明暗
 UiStrings.Chat_Help_Example8,將畫布放大到 32×32，並把角色移到中央。,Enlarge the canvas to 32×32 and move the character to the center.
 UiStrings.Chat_Help_Example9,為角色加上 1 px 黑色外框，並在影格 3–4 加上白色受擊閃光。,Add a 1 px black outline to the character and a white hit flash on frames 3–4.
 UiStrings.Chat_Help_ExampleEffectMaker,用腳本製作受擊時閃紅光並碎裂四散的效果，並儲存到我的效果。,"Make a script effect that flashes red and scatters into pieces when hit, and save it to my effects."
+UiStrings.Chat_Help_ExampleSkinSet,為蕪菁、馬鈴薯、胡蘿蔔、小麥和南瓜製作 4 個階段的生長精靈圖：生長階段用影格，每種作物一個外觀。,"Make 4-stage growth sprites for turnip, potato, carrot, wheat and pumpkin: growth stages as frames, one skin per crop."
 UiStrings.Chat_Help_ExampleTip,放入訊息框,Put in the message box
 UiStrings.Chat_Help_ExamplesIntro,點選即可放入訊息框，編輯後再傳送。,"Click one to put it in the message box, then edit and send it."
 UiStrings.Chat_Help_ExamplesTitle,請求範例,Example requests
@@ -1209,10 +1194,8 @@ UiStrings.Chat_History_Favorite,我的最愛（置頂，不會自動刪除）,"F
 UiStrings.Chat_History_ImageTitle,（圖片）,(image)
 UiStrings.Chat_History_ImagesMarker,（{count} 張圖片）,({count} images)
 UiStrings.Chat_History_Meta,{date} · {model},{date} · {model}
-UiStrings.Chat_History_NoSession,已開啟過去的對話，但沒有可接續的工作階段，下一則訊息將開始新對話。,"Opened a past chat, but it has no session to continue, so the next message starts a new conversation."
 UiStrings.Chat_History_Open,開啟此對話（傳送的訊息會接續同一對話）,Open this chat (messages you send continue the same conversation)
 UiStrings.Chat_History_Opened,已開啟過去的對話。傳送的訊息會接續同一對話（當時的復原按鈕不會還原）。,Opened a past chat. Messages you send continue the same conversation (undo buttons from back then aren't restored).
-UiStrings.Chat_History_Recap,已開啟過去的對話。其最後一則訊息已移除，因此下一則訊息將以新工作階段傳送，並附上其餘對話的摘要。,"Opened a past chat. Its last message was removed, so the next message starts a new session and includes a recap of the remaining conversation."
 UiStrings.Chat_History_SaveFailed,無法儲存對話：{message},Couldn't save the chat: {message}
 UiStrings.Chat_History_StartHint,在下方輸入訊息即可開始新對話，或點選過去的對話以接續。,"Type a message below to start a new chat, or click a past chat to continue it."
 UiStrings.Chat_History_Title,過去的對話,Past chats
@@ -1960,6 +1943,9 @@ UiStrings.Gallery_Remove,從清單中移除,Remove from the list
 UiStrings.Gallery_Scale,縮放比例,Scale
 UiStrings.Gallery_ShareProject,同時分享可編輯的 .chickxel 檔案,Also share the editable .chickxel file
 UiStrings.Gallery_ShareProjectScripts,腳本效果的原始碼也會一併上傳。,The source code of script effects is uploaded too.
+UiStrings.Gallery_ShareAnimation,同時分享可編輯的動畫檔案 (.chickxel-anim),Also share the editable animation file (.chickxel-anim)
+UiStrings.Gallery_ShareAnimationTip,將此動畫檔案（.chickxel-anim，包含所有動畫）與圖片一起上傳。任何人都能從圖片頁面下載，並在 Chickxel 的動畫分頁中開啟和編輯。此電腦上的資料夾路徑（如匯出資料夾）會被移除。,"Uploads this animation file (.chickxel-anim, with all its animations) with the picture. Anyone can download it from the picture's page and open and edit it in Chickxel's Animation tab. Folder paths on this computer, such as the export folder, are removed."
+UiStrings.Gallery_AnimationTooLarge,動畫檔案 (.chickxel-anim) 大小為 {0:0.##} MB，超過 {1} MB 上限。請關閉檔案分享，只上傳圖片。,"The animation file (.chickxel-anim) is {0:0.##} MB, over the {1} MB limit. Turn off sharing the file to upload only the picture."
 UiStrings.Gallery_ShareProjectTip,將此專案的 .chickxel 檔案與圖片一起上傳。任何人都能從圖片頁面下載，並在 Chickxel 中開啟和編輯。此電腦上的資料夾路徑（如匯出資料夾）會被移除。若專案含有腳本效果，其原始碼也會包含在內，他人開啟檔案時會先詢問是否執行。,"Uploads this project's .chickxel file with the picture. Anyone can download it from the picture's page and open and edit it in Chickxel. Folder paths on this computer, such as the export folder, are removed. If the project has script effects, their source code is included, and people are asked before it runs when they open the file."
 UiStrings.Gallery_SignInLater,尚未登入。上傳時將進行登入。,Not signed in. You'll sign in when you upload.
 UiStrings.Gallery_SignedInUnknown,已登入。上傳時會確認帳號。,Signed in. The account is checked when you upload.
@@ -3418,7 +3404,6 @@ UiStrings.S_ChatWindow_CheckAsync_F75B2590E0,檢查中…,Checking…
 UiStrings.S_ChatWindow_CommandBox_05C2558491,複製,Copy
 UiStrings.S_ChatWindow_EndTurn_7EEAC40074,秒,s
 UiStrings.S_ChatWindow_EndTurn_D19A601695,已停止,Stopped
-UiStrings.S_ChatWindow_FillModels_B806D71CEE,{0} 模型（預設 = {1} 設定值）。變更將從下一則訊息起套用,{0} model (default = {1} setting). Changes apply from the next message
 UiStrings.S_ChatWindow_HookSession_365CF8E859,未知錯誤,Unknown error
 UiStrings.S_ChatWindow_HookSession_5674519D81,{0} 處理程序已結束（代碼 {1}）。,{0} process exited (code {1}).
 UiStrings.S_ChatWindow_HookSession_E1F3DD4697,錯誤：{0},Error: {0}
@@ -5522,7 +5507,7 @@ UiStrings.ShapePen_Group,形狀筆,Shape pen
 UiStrings.ShapePen_ImportFailed,以下檔案無法讀取為形狀筆集合：{names},These files couldn't be read as shape pen sets: {names}
 UiStrings.ShapePen_ImportSet,匯入集合…,Import sets…
 UiStrings.ShapePen_Imported,已匯入集合「{name}」（{count} 個形狀）,Imported the set '{name}' ({count} shapes)
-UiStrings.ShapePen_Info,以點按處為中心，蓋印所選集合的形狀（使用形狀本身的顏色與不透明度 — 透明像素保留下方內容，半透明像素會混合）。拖曳時每隔指定間距再蓋印一次（1 = 連續軌跡）；開啟最佳化間距時，每次蓋印會落在下一個形狀恰好接觸前一個而不重疊的位置。集合中有多個形狀時，依順序選取（隨機、依序或所選形狀）。對稱（蓋印會翻轉）、圖塊模式、選取範圍及在畫布外繪製皆與鉛筆相同，一筆即一個復原步驟。下一個形狀會顯示在游標下方。點按形狀格可選擇下一個形狀；可從選取範圍、目前儲存格或 PNG 檔案新增形狀（裁去透明邊框）。集合儲存在應用程式設定資料夾中。,"Stamps the selected set's shape centered where you click (the shape's own colors and opacity — transparent pixels leave what is below, semi-transparent ones blend). Dragging stamps again every spacing (1 = a continuous trail); with Optimized spacing each stamp lands where the next shape touches the previous one without overlapping. When the set has several shapes, the order picks them (random, in order, or the selected one). Symmetry (stamps flipped), tile mode, the selection and drawing outside the canvas work like the pencil, and one stroke is one undo step. The next shape shows under the cursor. Click a shape tile to choose the next shape; add shapes from the selection, the current cel or PNG files (the transparent border is trimmed). Sets are saved in the app settings folder."
+UiStrings.ShapePen_Info,以點按處為中心，蓋印所選集合的形狀（使用形狀本身的顏色與不透明度 — 透明像素保留下方內容，半透明像素會混合）。拖曳時每隔指定間距再蓋印一次（1 = 連續軌跡）；開啟最佳化間距時，每次蓋印會落在下一個形狀恰好接觸前一個而不重疊的位置。集合中有多個形狀時，每次蓋印會依設定的順序（隨機或依序）從選取的形狀（預設為全部 — 最前面的隨機格）中取下一個。對稱（蓋印會翻轉）、圖塊模式、選取範圍及在畫布外繪製皆與鉛筆相同，一筆即一個復原步驟。下一個形狀會顯示在游標下方。點按形狀格只使用該形狀，Ctrl+按一下（⌘）可選取多個；可從選取範圍、目前儲存格或 PNG 檔案新增形狀（裁去透明邊框）。集合儲存在應用程式設定資料夾中。,"Stamps the selected set's shape centered where you click (the shape's own colors and opacity — transparent pixels leave what is below, semi-transparent ones blend). Dragging stamps again every spacing (1 = a continuous trail); with Optimized spacing each stamp lands where the next shape touches the previous one without overlapping. When the set has several shapes, each stamp takes the next one from the picked shapes (all of them by default — the shuffle tile at the front) in the chosen order (random or in order). Symmetry (stamps flipped), tile mode, the selection and drawing outside the canvas work like the pencil, and one stroke is one undo step. The next shape shows under the cursor. Click a shape tile to use only that shape, or Ctrl+click (⌘) to pick several; add shapes from the selection, the current cel or PNG files (the transparent border is trimmed). Sets are saved in the app settings folder."
 UiStrings.ShapePen_ManageSets,管理集合…,Manage sets…
 UiStrings.ShapePen_ManageSetsTip,管理集合…：開啟資產管理員 › 已安裝 › 形狀筆並顯示所選集合。檢視你的集合與已接收的集合；可發佈到商店、匯出、匯入、複製到我的集合、在畫布上編輯，或從畫布建立新集合。,"Manage sets…: opens Asset Manager › Installed › Shape pen with the selected set. See your sets and received sets; publish to the store, export, import, copy to my sets, edit on canvas or make a new set from the canvas."
 UiStrings.ShapePen_NewSetHint,已建立新集合 — 請用「新增形狀」加入形狀,Created a new set — add shapes with Add shape
@@ -5532,11 +5517,11 @@ UiStrings.ShapePen_OptimizedSpacing,最佳化間距,Optimized spacing
 UiStrings.ShapePen_OptimizedSpacingTip,拖曳時，在下一個形狀不再與前一次蓋印重疊的位置蓋印，使蓋印沿拖曳方向相接而不重疊。以形狀的不透明像素計算（透明邊框不計），並使用實際的下一個形狀。開啟時不使用間距欄位。,"While dragging, stamps where the next shape no longer overlaps the previous stamp, so stamps touch along the drag without overlapping. Measured on the shapes' opaque pixels (transparent borders don't count), using the actual next shape. While on, the spacing box is not used."
 UiStrings.ShapePen_Order,順序,Order
 UiStrings.ShapePen_OrderRandom,隨機,Random
-UiStrings.ShapePen_OrderRandomTip,每次蓋印從集合中任選一個形狀（不會連續兩次相同）。每個集合分別記憶。,Each stamp picks any shape from the set (never the same one twice in a row). Remembered per set.
+UiStrings.ShapePen_OrderRandomTip,每次蓋印從選取的形狀中任選一個（不會連續兩次相同）。,Each stamp picks any of the picked shapes (never the same one twice in a row).
 UiStrings.ShapePen_OrderSelected,所選,Selected
 UiStrings.ShapePen_OrderSelectedTip,一律蓋印所選（醒目標示）的形狀格。每個集合分別記憶。,Always stamps the selected (highlighted) shape tile. Remembered per set.
 UiStrings.ShapePen_OrderSequential,依序,In order
-UiStrings.ShapePen_OrderSequentialTip,每次蓋印使用集合中的下一個形狀（最後一個之後回到第一個）。每個集合分別記憶。,Each stamp uses the set's next shape (after the last comes the first). Remembered per set.
+UiStrings.ShapePen_OrderSequentialTip,每次蓋印依集合順序使用下一個選取的形狀（最後一個之後回到第一個）。,Each stamp uses the next picked shape in set order (after the last comes the first).
 UiStrings.ShapePen_PngFailed,{name}：無法讀取 PNG — {error},{name}: couldn't read the PNG — {error}
 UiStrings.ShapePen_PngFilter,PNG 圖片,PNG images
 UiStrings.ShapePen_PngTitle,要新增為形狀的 PNG 檔案,PNG files to add as shapes
@@ -5550,7 +5535,7 @@ UiStrings.ShapePen_Set,集合,Set
 UiStrings.ShapePen_SetFileType,形狀筆集合,Shape pen set
 UiStrings.ShapePen_SetNamePrompt,集合名稱：,Set name:
 UiStrings.ShapePen_SetTip,選擇要蓋印的形狀集合（圖示為集合的第一個形狀）,Pick the shape set to stamp (the picture is the set's first shape)
-UiStrings.ShapePen_ShapeTip,點擊後下次蓋印此形狀 · 右鍵：刪除,Click to stamp this shape next · Right-click: delete
+UiStrings.ShapePen_ShapeTip,點擊：只使用此形狀 · Ctrl+按一下（Mac 上為 ⌘）：加入或移出選取的形狀 · 右鍵：刪除,Click to use only this shape · Ctrl+click (⌘ on Mac): add to or remove from the picked shapes · Right-click: delete
 UiStrings.ShapePen_Spacing,間距,Spacing
 UiStrings.ShapePen_SpacingTip,拖曳時每次蓋印之間的距離（px，1 以上）。設為 1 會在經過的每個像素上蓋印，形成連續的軌跡。開啟「最佳化間距」時不使用。,"Distance between stamps while dragging (px, 1 or more). 1 stamps on every pixel passed, leaving a continuous trail. Not used while Optimized spacing is on."
 UiStrings.ShapePen_Tint,以目前顏色著色,Tint with current color
@@ -8146,3 +8131,403 @@ UiStrings.Prefs_Perf_DiskUsage,目前已用 {size},Using {size} now
 UiStrings.Prefs_Perf_DiskClear,清空磁碟快取,Clear disk cache
 UiStrings.Prefs_Perf_DiskClearTip,刪除暫存資料夾中保存的所有影格。需要時會重新計算。,Deletes all frames kept in the temporary folder. They are computed again when needed.
 UiStrings.Prefs_Perf_DiskInfo,計算好的影格被擠出記憶體預算（記憶體的 1/4，最多 2 GB）時，不丟棄而是放到暫存資料夾，再次檢視時直接讀取而不重新計算。帶重效果的影格重新計算要幾百毫秒，讀取約 1 毫秒。超過容量時先刪最舊的，關閉應用程式時全部刪除。結果圖像相同。,"When computed frames are pushed out of the memory budget (a quarter of RAM, up to 2 GB), they are kept in the temporary folder instead of being discarded and read back instead of recomputed when you see them again. Recomputing a frame with heavy effects takes hundreds of ms; reading it takes about 1 ms. Over the size limit the oldest are deleted first, and everything is deleted when the app closes. The resulting images are the same."
+UiStrings.Workspace_Vfx,VFX（測試版）,VFX (Beta)
+UiStrings.Workspace_VfxTip,製作遊戲引擎用的粒子特效（火花、爆炸、魔法），並匯出到 Unity、Godot 或精靈表,"Make particle effects (sparks, explosions, magic) for game engines and export them to Unity, Godot or a sprite sheet"
+UiStrings.Vfx_Title,VFX（測試版）,VFX (Beta)
+UiStrings.Vfx_DefaultName,新 VFX,New VFX
+UiStrings.Vfx_NewName,VFX {number},VFX {number}
+UiStrings.Vfx_CopyName,{name} 副本,{name} copy
+UiStrings.Vfx_DefaultEmitter,火花,Sparks
+UiStrings.Vfx_EmitterName,發射器,Emitter
+UiStrings.Vfx_ListTitle,VFX 清單,VFX list
+UiStrings.Vfx_ListInfo,你的 VFX 和收到的 VFX。修改會在片刻後自動儲存。第一次修改收到的 VFX 時，原件保持不變，會複製成名為「名稱 副本」的你的 VFX 再修改。右鍵按一下一列可加入最愛、重新命名、在資源管理器中檢視等。,"Your VFX and received VFX. Edits are saved automatically after a moment. When you first edit a received VFX, the original stays as it is and you edit a copy of yours named ""name copy"". Right-click a row for favorite, rename, show in asset manager and more."
+UiStrings.Vfx_New,新增 VFX,New VFX
+UiStrings.Vfx_NewTip,新增一個含一個火花發射器的 VFX，並儲存到你的資源。,Creates a new VFX with one spark emitter and saves it to your assets.
+UiStrings.Vfx_Duplicate,複製,Duplicate
+UiStrings.Vfx_DuplicateTip,將目前的 VFX 另存為名為「名稱 副本」的新 VFX 並編輯它。,"Saves the current VFX as a new VFX of yours named ""name copy"" and edits it."
+UiStrings.Vfx_Duplicated,已建立副本。現在編輯的是副本。,Made a copy. You are now editing the copy.
+UiStrings.Vfx_Rename,重新命名,Rename
+UiStrings.Vfx_RenameTip,重新命名目前的 VFX（匯出時作為預設檔名）。,Renames the current VFX (it becomes the default file name when exporting).
+UiStrings.Vfx_Import,匯入,Import
+UiStrings.Vfx_ImportTip,匯入 VFX JSON 檔（.json）或資源套件（.chickxel-asset）並開啟。,Imports a VFX JSON file (.json) or an asset package (.chickxel-asset) and opens it.
+UiStrings.Vfx_ImportTitle,匯入 VFX,Import VFX
+UiStrings.Vfx_ImportFilter,VFX 檔案,VFX files
+UiStrings.Vfx_ImportNoVfx,資源套件已安裝，但其中沒有 VFX。,"The package was installed, but it contains no VFX."
+UiStrings.Vfx_ImportError,無法匯入 VFX：{reason},Couldn't import the VFX: {reason}
+UiStrings.Vfx_ImportWarnings,已匯入，有 {count} 個值被調整到允許範圍。,Imported with {count} values adjusted to the allowed range.
+UiStrings.Vfx_Publish,線上發佈,Publish online
+UiStrings.Vfx_PublishTip,儲存目前的 VFX 並開啟資源發佈視窗（在網站商店分享）。,Saves the current VFX and opens the asset publish window (share it on the website store).
+UiStrings.Vfx_Delete,刪除,Delete
+UiStrings.Vfx_DeleteTip,確認後刪除目前的 VFX 資源。,"Asks, then deletes the current VFX asset."
+UiStrings.Vfx_Open,開啟,Open
+UiStrings.Vfx_ReceivedNote,這是收到的 VFX。修改時原件保持不變，會複製成你的 VFX 再修改。,This is a received VFX. Editing it keeps the original and edits a copy of yours.
+UiStrings.Vfx_CopiedNote,已將收到的 VFX 複製為你的 VFX。原件未改變。,Copied the received VFX to your VFX. The original is unchanged.
+UiStrings.Vfx_Saved,已儲存「{name}」。,Saved '{name}'.
+UiStrings.Vfx_EmitterCount,{count} 個發射器,{count} emitters
+UiStrings.Vfx_EmittersTitle,發射器,Emitters
+UiStrings.Vfx_EmittersInfo,每個發射器是一組粒子（匯出為 Unity 的一個子 Particle System、Godot 的一個 GPUParticles2D 節點）。由上到下依序疊加繪製（先看繪製順序值），眼睛按鈕可開關。按兩下可重新命名。,"Each emitter is one group of particles (exported as one child Particle System in Unity, one GPUParticles2D node in Godot). They are layered top to bottom (the draw order value comes first); the eye button turns one on or off. Double-click to rename."
+UiStrings.Vfx_EmitterAdd,新增發射器,Add emitter
+UiStrings.Vfx_EmitterAddTip,在所選發射器後新增預設發射器（最多 16 個）。,Adds a default emitter after the selected one (up to 16).
+UiStrings.Vfx_EmitterDuplicate,複製發射器,Duplicate emitter
+UiStrings.Vfx_EmitterDuplicateTip,用相同設定再建立一個所選發射器。,Makes another emitter with the same settings as the selected one.
+UiStrings.Vfx_EmitterRename,重新命名發射器,Rename emitter
+UiStrings.Vfx_EmitterRenameTip,重新命名所選發射器（在引擎中作為子物件或節點名稱）。,Renames the selected emitter (it becomes the child object or node name in the engine).
+UiStrings.Vfx_EmitterUp,上移,Move up
+UiStrings.Vfx_EmitterUpTip,將所選發射器在清單中上移一位。,Moves the selected emitter one place up in the list.
+UiStrings.Vfx_EmitterDown,下移,Move down
+UiStrings.Vfx_EmitterDownTip,將所選發射器在清單中下移一位。,Moves the selected emitter one place down in the list.
+UiStrings.Vfx_EmitterDelete,刪除發射器,Delete emitter
+UiStrings.Vfx_EmitterDeleteTip,刪除所選發射器（可按 Ctrl+Z 復原）。,Removes the selected emitter (undo with Ctrl+Z).
+UiStrings.Vfx_EmitterEnabledTip,開關此發射器（關閉的發射器不參與預覽與匯出）。,Turns this emitter on or off (a disabled emitter is left out of the preview and exports).
+UiStrings.Vfx_SubTargetTag,子,sub
+UiStrings.Vfx_NoEmitter,沒有發射器。請用左下角的加號按鈕新增。,No emitters. Add one with the plus button at the bottom left.
+UiStrings.Vfx_PlayTip,播放 (Space),Play (Space)
+UiStrings.Vfx_PauseTip,暫停 (Space),Pause (Space)
+UiStrings.Vfx_RestartTip,從頭重新播放,Restart from the beginning
+UiStrings.Vfx_LoopViewTip,循環檢視：單次效果（關閉循環）結束後也會稍停再重新播放。,Loop view: one-shot effects (loop off) also replay after a short pause when they end.
+UiStrings.Vfx_ZoomTip,預覽縮放（也可用滾輪）,Preview zoom (also with the mouse wheel)
+UiStrings.Vfx_BackDark,深色,Dark
+UiStrings.Vfx_BackLight,淺色,Light
+UiStrings.Vfx_BackChecker,棋盤格,Checker
+UiStrings.Vfx_BackgroundTip,預覽背景（疊加混合的火花在深色背景上更明顯）,Preview background (additive sparks show best on dark)
+UiStrings.Vfx_GridTip,格線：每個像素/單位（引擎的 1 單位）一條線，藍線為原點,"Grid: a line every pixels-per-unit (one engine unit); the blue lines are the origin"
+UiStrings.Vfx_ResetPositionTip,將特效和檢視移回原點（復原拖曳）。,Moves the effect and the view back to the origin (undoes dragging).
+UiStrings.Vfx_ReferenceTip,參考圖：把繪製分頁文件的目前影格（合併可見圖層）放在特效位置（檢視角色身上的特效時）。,Reference image: places the current frame of the Draw tab's document (visible layers merged) at the effect position (to see an effect on a character).
+UiStrings.Vfx_ReferenceXTip,參考圖中心相對特效位置的水平偏移（px）,Horizontal offset of the reference image center from the effect position (px)
+UiStrings.Vfx_ReferenceYTip,參考圖中心相對特效位置的垂直偏移（px，向上為 +）,"Vertical offset of the reference image center from the effect position (px, up is +)"
+UiStrings.Vfx_PreviewInfo,預覽以 1 世界 px 畫 1 像素，再按整數倍放大。左鍵拖曳 = 移動特效（世界空間發射器會留下拖尾），中鍵或右鍵拖曳 = 平移檢視，滾輪 = 縮放。匯出後在引擎中的時間、方向、顏色、大小相同（運動幾乎相同）。,"The preview draws 1 world px as 1 pixel and scales it by a whole number. Left-drag moves the effect (world-space emitters leave a trail), middle- or right-drag pans the view, the wheel zooms. Exports aim to look the same in the engine: same timing, directions, colors and sizes, and nearly the same motion."
+UiStrings.Vfx_Readout,{count} 個粒子 · {time} 秒,{count} particles · {time} s
+UiStrings.Vfx_Export,匯出…,Export…
+UiStrings.Vfx_ExportTip,匯出為 Unity 預製物件、Godot 場景或精靈表。,"Exports to a Unity prefab, a Godot scene or a sprite sheet."
+UiStrings.Vfx_GroupEffect,特效,Effect
+UiStrings.Vfx_Name,名稱,Name
+UiStrings.Vfx_Duration,時長,Duration
+UiStrings.Vfx_DurationTip,一個週期的長度（秒）：持續發射的時間，也是爆發時間的基準,"Length of one cycle (seconds): how long rate emission runs, and the base for burst times"
+UiStrings.Vfx_Loop,循環,Loop
+UiStrings.Vfx_LoopTip,開啟時循環（火焰、光環、天氣），關閉時播放一次（爆炸、斬擊、受擊）,"On repeats (fire, aura, weather); off plays once (explosion, slash, hit)"
+UiStrings.Vfx_Ppu,像素/單位,Pixels per unit
+UiStrings.Vfx_PpuTip,引擎的 1 單位等於多少像素（與 Unity 精靈的 Pixels Per Unit 一致）,How many pixels one engine unit is (match your Unity sprites' Pixels Per Unit)
+UiStrings.Vfx_PpuInfo,所有數值以像素（px）為單位，向上為 +y。匯出到 Unity 時用此值換算為單位，Godot 直接使用像素。預覽格線間距也是此值。,"All values are in pixels (px) with +y up. Exporting to Unity converts them to units with this value; Godot uses pixels as they are. The preview grid uses this spacing too."
+UiStrings.Vfx_GroupEmitter,發射器,Emitter
+UiStrings.Vfx_Enabled,啟用,Enabled
+UiStrings.Vfx_Blend,混合,Blend
+UiStrings.Vfx_BlendAlpha,正常,Normal
+UiStrings.Vfx_BlendAdditive,疊加（發光）,Additive (glow)
+UiStrings.Vfx_BlendTip,正常 = 依透明度覆蓋，疊加 = 提亮，用於發光的火花和閃光,"Normal covers with alpha; additive brightens for glowing sparks and flashes"
+UiStrings.Vfx_Order,繪製順序,Draw order
+UiStrings.Vfx_OrderTip,數值越大越靠上繪製（Unity Order in Layer、Godot z_index）。,"Higher draws on top (Unity Order in Layer, Godot z_index)."
+UiStrings.Vfx_SubTargetNote,這是其他發射器的子發射器目標，因此不會自行發射，只在父粒子觸發時出現。,"This is another emitter's sub-emitter target, so it doesn't emit on its own; it only appears when parent particles trigger it."
+UiStrings.Vfx_GroupEmission,發射,Emission
+UiStrings.Vfx_Rate,發射速率,Rate
+UiStrings.Vfx_RateTip,特效時長內每秒發射的粒子數（0 = 僅爆發）,Particles emitted per second during the effect duration (0 = bursts only)
+UiStrings.Vfx_Bursts,爆發,Bursts
+UiStrings.Vfx_BurstTimeTip,每個週期內爆發的時間（秒）,When the burst fires within each cycle (seconds)
+UiStrings.Vfx_BurstCountTip,一次發射的數量,How many to emit at once
+UiStrings.Vfx_BurstRemoveTip,刪除此爆發,Remove this burst
+UiStrings.Vfx_BurstAdd,新增爆發,Add burst
+UiStrings.Vfx_BurstAddTip,新增在指定時間一次發射多個粒子的爆發（最多 16 個）。,Adds a burst that emits many particles at once at a set time (up to 16).
+UiStrings.Vfx_Max,最大粒子數,Max particles
+UiStrings.Vfx_MaxTip,同時存在的最大粒子數,Maximum number of particles alive at once
+UiStrings.Vfx_Delay,啟動延遲,Start delay
+UiStrings.Vfx_DelayTip,從特效開始到此發射器開始的時間（秒，循環時也只在第一次）,"Time from the effect start until this emitter starts (seconds; only once, even when looping)"
+UiStrings.Vfx_GroupLifetime,壽命與空間,Lifetime & space
+UiStrings.Vfx_Lifetime,壽命,Lifetime
+UiStrings.Vfx_LifetimeTip,單個粒子的存活時間（秒，若為範圍則每個粒子隨機取值）,"How long one particle lives (seconds; a range picks a random value per particle)"
+UiStrings.Vfx_WorldSpace,世界空間（留下拖尾）,World space (leaves a trail)
+UiStrings.Vfx_WorldSpaceInfo,開啟時粒子留在出生位置，移動特效時會像拖尾一樣留在後面（腳步揚塵、飛彈煙霧）。關閉時隨特效一起移動（光環、身上的火焰）。可在預覽中拖曳特效試試。,"When on, particles stay where they were born, so moving the effect leaves them behind like a trail (footstep dust, missile smoke). When off, they move with the effect (auras, fire on a body). Try dragging the effect in the preview."
+UiStrings.Vfx_GroupShape,形狀,Shape
+UiStrings.Vfx_ShapeKind,生成形狀,Spawn shape
+UiStrings.Vfx_ShapePoint,點,Point
+UiStrings.Vfx_ShapeCircle,圓,Circle
+UiStrings.Vfx_ShapeRing,圓環,Ring
+UiStrings.Vfx_ShapeBox,矩形,Box
+UiStrings.Vfx_ShapeLine,線,Line
+UiStrings.Vfx_Radius,半徑,Radius
+UiStrings.Vfx_Thickness,環帶厚度,Band thickness
+UiStrings.Vfx_ThicknessTip,相對半徑的環帶厚度（0% = 僅邊緣，100% = 整個圓面）,"Band thickness relative to the radius (0% = edge only, 100% = whole disc)"
+UiStrings.Vfx_Arc,弧度,Arc
+UiStrings.Vfx_ArcTip,圓或圓環的弧度（360° = 一整圈，從右側逆時針，起點由角度決定）,"Arc of the circle or ring (360° = full turn, counterclockwise from the right; the angle sets the start)"
+UiStrings.Vfx_BoxSize,大小,Size
+UiStrings.Vfx_LineLength,長度,Length
+UiStrings.Vfx_ShapeAngle,角度,Angle
+UiStrings.Vfx_ShapeAngleTip,形狀旋轉角度（°，逆時針為 +）：旋轉矩形或線；圓或圓環則為弧的起點,"Shape rotation (°, counterclockwise +): rotates a box or line; for a circle or ring it is where the arc starts"
+UiStrings.Vfx_Offset,偏移,Offset
+UiStrings.Vfx_OffsetTip,形狀中心相對特效原點的偏移（px，向上為 +y）,"Distance of the shape center from the effect origin (px, +y up)"
+UiStrings.Vfx_GroupVelocity,速度,Velocity
+UiStrings.Vfx_Direction,方向,Direction
+UiStrings.Vfx_DialTip,按一下或拖曳設定方向（0° = 右，90° = 上，Shift = 15° 一檔）。淺色扇形為擴散範圍。,"Click or drag to set the direction (0° = right, 90° = up, Shift = 15° steps). The faint wedge is the spread."
+UiStrings.Vfx_Spread,擴散,Spread
+UiStrings.Vfx_SpreadTip,向方向兩側擴散的角度（180° = 所有方向）,Angle to each side of the direction (180° = all directions)
+UiStrings.Vfx_Speed,速率,Speed
+UiStrings.Vfx_SpeedTip,沿方向的初始速率,Initial speed along the direction
+UiStrings.Vfx_RadialSpeed,徑向速率,Radial speed
+UiStrings.Vfx_RadialSpeedTip,從形狀中心向外的初始速率（負值 = 向內；爆炸向外，吸入向內）,"Initial speed outward from the shape center (negative = inward; explosions go out, suction goes in)"
+UiStrings.Vfx_GroupForces,力,Forces
+UiStrings.Vfx_Gravity,重力,Gravity
+UiStrings.Vfx_GravityTip,恆定加速度（px/s²）,Constant acceleration (px/s²)
+UiStrings.Vfx_GravityInfo,+y 向上，要讓粒子下落請把 y 設為負值（例如 −200）。煙和火把 y 設為正值會上升。,"+y is up, so use a negative y to make things fall (for example −200). A positive y makes smoke and fire rise."
+UiStrings.Vfx_RadialAccel,徑向加速,Radial accel
+UiStrings.Vfx_RadialAccelTip,遠離中心的加速度（負值 = 吸引）,Acceleration away from the center (negative = pulls in)
+UiStrings.Vfx_TangentialAccel,切向加速,Tangential accel
+UiStrings.Vfx_TangentialAccelTip,繞中心旋轉方向的加速度（+ = 逆時針；漩渦、旋風）,"Acceleration around the center (+ = counterclockwise; swirls, vortexes)"
+UiStrings.Vfx_Drag,阻力,Drag
+UiStrings.Vfx_DragTip,速度每秒乘以 e^(−值)（0 = 無，2~4 很快停下）。,"Speed shrinks by e^(−value) every second (0 = none; 2–4 stops quickly)."
+UiStrings.Vfx_Noise,雜訊,Noise
+UiStrings.Vfx_NoiseTip,雜訊強度（px/s，0 = 關閉；螢火蟲、塵埃、餘燼）,"Noise strength (px/s, 0 = off; fireflies, dust, embers)"
+UiStrings.Vfx_NoiseFrequency,頻率,Frequency
+UiStrings.Vfx_NoiseFrequencyTip,雜訊頻率（1/s，越大抖動越細）,"Noise frequency (1/s; higher jitters more finely)"
+UiStrings.Vfx_GroupRotationSize,旋轉與大小,Rotation & size
+UiStrings.Vfx_StartRotation,初始旋轉,Start rotation
+UiStrings.Vfx_Spin,旋轉速度,Spin
+UiStrings.Vfx_SpinTip,旋轉速度（°/s，+ = 逆時針）,"Spin speed (°/s, + = counterclockwise)"
+UiStrings.Vfx_Align,朝向運動方向,Align to velocity
+UiStrings.Vfx_AlignTip,開啟後圖像朝向運動方向（火花線、雨絲、箭矢），取代初始旋轉和旋轉速度。圖像的右側為前方。,"When on, the image faces where it moves (streaks, rain, arrows), instead of start rotation and spin. The image's right side is its front."
+UiStrings.Vfx_StartSize,初始大小,Start size
+UiStrings.Vfx_StartSizeTip,乘以圖像原始像素大小的倍率（1 = 原樣）,Multiplier of the image's own pixel size (1 = as is)
+UiStrings.Vfx_SizeOverLife,大小隨壽命,Size over life
+UiStrings.Vfx_CurveTop,上限,Top
+UiStrings.Vfx_CurveTopTip,曲線區域頂部的值（初始大小的幾倍）,Value at the top of the curve area (how many times the start size)
+UiStrings.Vfx_CurvePresets,形狀,Shapes
+UiStrings.Vfx_CurvePresetsTip,替換為常用曲線。,Replaces the curve with a common one.
+UiStrings.Vfx_CurveConstant,不變,Constant
+UiStrings.Vfx_CurveShrink,縮小,Shrink
+UiStrings.Vfx_CurveGrow,變大,Grow
+UiStrings.Vfx_CurvePop,彈出後消失,Pop and fade
+UiStrings.Vfx_CurvePulse,脈動,Pulse
+UiStrings.Vfx_CurveInfo,橫軸 = 壽命（左側出生 → 右側消失），縱軸 = 乘以初始大小的值。拖曳點，按兩下空白處新增點（最多 8 個），右鍵按一下中間點刪除。點之間以直線相連，並以相同曲線匯出到引擎。,"Horizontal = lifetime (left born → right dies), vertical = multiplier of the start size. Drag points, double-click empty space to add one (up to 8), right-click a middle point to remove it. Points are joined by straight lines and exported to engines as the same curve."
+UiStrings.Vfx_GroupColor,顏色,Color
+UiStrings.Vfx_StartColor,初始顏色,Start color
+UiStrings.Vfx_StartColorInfo,粒子出生時從此漸層的隨機位置取色（單色時兩個點設為同色）。與白色圖像相乘。,"When a particle is born it takes the color at a random point of this gradient (for a single color, give both stops the same color). It multiplies the white image."
+UiStrings.Vfx_ColorOverLife,顏色隨壽命,Color over life
+UiStrings.Vfx_ColorOverLifeInfo,從左（出生）到右（消失）期間乘以初始顏色的顏色。將最後的透明度設為 0 即可漸隱。,Color multiplied with the start color from left (born) to right (dies). Set the last alpha to 0 to fade out.
+UiStrings.Vfx_GradientInfo,按一下色帶下方的標記選擇該色標，左右拖曳移動位置。按兩下色帶新增色標（最多 8 個），右鍵刪除。按一下顏色框開啟可選透明度的顏色編輯器。,"Click a marker below the bar to select that stop, drag it sideways to move it. Double-click the bar to add a stop (up to 8), right-click to remove. Click the color box to open the color editor, alpha included."
+UiStrings.Vfx_GradientRemoveTip,刪除所選色標（至少保留 2 個）,Remove the selected stop (two always remain)
+UiStrings.Vfx_RangeMinTip,最小值（為單一值時最大值也隨之改變）,"Minimum (when it's a single value, the maximum follows)"
+UiStrings.Vfx_RangeMaxTip,最大值（每個粒子在最小與最大之間隨機取值）,Maximum (each particle picks a random value between min and max)
+UiStrings.Vfx_GroupTexture,貼圖,Texture
+UiStrings.Vfx_Texture,圖像,Image
+UiStrings.Vfx_TexturePickTip,按一下後從內建圖像和此 VFX 中加入的圖像中選擇（右鍵按一下加入的圖像可刪除）。,Click to choose from the built-in images and the images added to this VFX (right-click an added image to remove it).
+UiStrings.Vfx_TexturesBuiltin,內建（白色，顏色來自初始顏色）,"Built-in (white; color comes from the start color)"
+UiStrings.Vfx_TexturesOwn,此 VFX 的圖像,Images in this VFX
+UiStrings.Vfx_TexturesOwnEmpty,還沒有。請用下方按鈕從繪製文件或 PNG 加入。,None yet. Add one from the Draw document or a PNG with the buttons below.
+UiStrings.Vfx_TextureRemove,刪除此圖像,Remove this image
+UiStrings.Vfx_TextureFromLayer,目前圖層,Current layer
+UiStrings.Vfx_TextureFromLayerTip,把繪製分頁文件目前圖層、目前影格的圖像（只裁切繪製部分）加入此 VFX 並用於此發射器。用白色繪製粒子圖像即可用初始顏色著色。,Adds the current layer at the current frame of the Draw tab's document (cropped to what's drawn) to this VFX and uses it for this emitter. Draw particle images in white so the start color can tint them.
+UiStrings.Vfx_TextureFromFrames,文件影格,Document frames
+UiStrings.Vfx_TextureFromFramesTip,把繪製分頁文件的所有影格（合併可見圖層）作為動畫影格加入（全部按同一區域裁切，不會抖動）。影格播放方式在下方設定。,"Adds all frames of the Draw tab's document (visible layers merged) as animation frames, all cropped to the same area so they don't jitter. Set frame playback below."
+UiStrings.Vfx_TextureFromFile,從 PNG 加入圖像,Add image from PNG
+UiStrings.Vfx_TextureFromFileTip,把一個 PNG 檔加入此 VFX 並用於此發射器。,Adds one PNG file to this VFX and uses it for this emitter.
+UiStrings.Vfx_TextureNoDocument,繪製分頁中沒有開啟的文件。,No document is open in the Draw tab.
+UiStrings.Vfx_TextureEmpty,沒有已繪製的像素。,There are no drawn pixels.
+UiStrings.Vfx_TextureTooBig,圖像表太大（寬高最多 {max}px）。請畫小一些或減少影格數。,The image sheet is too large (up to {max}px wide and high). Draw smaller or use fewer frames.
+UiStrings.Vfx_TextureTooMany,一個 VFX 最多可包含 {max} 張圖像。請刪除不用的圖像。,A VFX can hold up to {max} images. Remove unused ones.
+UiStrings.Vfx_TextureLoadError,無法讀取圖像：{reason},Couldn't read the image: {reason}
+UiStrings.Vfx_FrameCount,{count} 影格,{count} frames
+UiStrings.Vfx_FrameMode,影格播放,Frame playback
+UiStrings.Vfx_FrameModeTip,圖像有多影格時的播放方式,How frames advance when the image has several
+UiStrings.Vfx_FrameOverLifetime,壽命內播放一次,Once over lifetime
+UiStrings.Vfx_FrameFps,按影格率循環,Loop at a frame rate
+UiStrings.Vfx_FrameRandom,隨機一影格,One random frame
+UiStrings.Vfx_FrameRate,影格率,Frame rate
+UiStrings.Vfx_GroupTrail,拖尾,Trail
+UiStrings.Vfx_TrailOn,繪製拖尾,Draw a trail
+UiStrings.Vfx_TrailTip,在粒子後方用線畫出經過的軌跡（流星、刀光）。顏色跟隨粒子顏色。,"Draws a line along where each particle has been (shooting stars, blade arcs). It uses the particle's color."
+UiStrings.Vfx_TrailLifetime,長度,Length
+UiStrings.Vfx_TrailLifetimeTip,拖尾長度（秒：追溯到這麼久之前的位置）,Trail length (seconds: back to where the particle was this long ago)
+UiStrings.Vfx_TrailWidth,寬度,Width
+UiStrings.Vfx_TrailWidthTip,拖尾寬度（頭部 px，向末端逐漸變細）,"Trail width (px at the head; it tapers toward the end)"
+UiStrings.Vfx_GroupSub,子發射器,Sub-emitter
+UiStrings.Vfx_SubTarget,觸發的發射器,Emitter to spawn
+UiStrings.Vfx_SubNone,無,None
+UiStrings.Vfx_SubInfo,此發射器的每個粒子都會觸發另一個發射器的粒子（煙火炸成火花、雨滴濺起）。目標發射器不會自行發射，只從這裡產生。只支援一層（目標不能再有自己的子發射器）。,"Each particle of this emitter spawns particles of another emitter (fireworks bursting into sparks, raindrops splashing). The target emitter doesn't emit on its own, only from here. Only one level is allowed (the target can't have its own sub-emitter)."
+UiStrings.Vfx_SubTrigger,時機,When
+UiStrings.Vfx_SubDeath,消失時,On death
+UiStrings.Vfx_SubBirth,出生時,On birth
+UiStrings.Vfx_SubCount,數量,Count
+UiStrings.Vfx_SubIsTargetNote,此發射器是其他發射器的目標，因此不能有子發射器。,"This emitter is another emitter's target, so it can't have a sub-emitter."
+UiStrings.Vfx_UnitSeconds,秒,s
+UiStrings.Vfx_UnitPerSecond,/秒,/s
+UiStrings.Vfx_UnitSpeed,px/s,px/s
+UiStrings.Vfx_UnitAccel,px/s²,px/s²
+UiStrings.Vfx_UnitDegPerSecond,°/s,°/s
+UiStrings.Vfx_UnitFps,fps,fps
+UiStrings.Vfx_ExportTitle,匯出 VFX,Export VFX
+UiStrings.Vfx_ExportButton,匯出,Export
+UiStrings.Vfx_ExportTarget,目標,Target
+UiStrings.Vfx_TargetUnity,Unity 預製物件,Unity prefab
+UiStrings.Vfx_TargetUnityInfo,寫入一個預製物件（.prefab），每個發射器對應一個 Particle System 子物件，並寫入材質和貼圖（點過濾，無壓縮）。重新匯出時 GUID 不變，場景中放置的預製物件連結會保留。資料夾必須位於 Unity 專案的 Assets 內。,"Writes a prefab (.prefab) with one Particle System child object per emitter, plus materials and textures (point filter, no compression). Re-exporting keeps the same GUIDs, so prefabs placed in scenes stay linked. The folder must be inside a Unity project's Assets."
+UiStrings.Vfx_TargetGodot,Godot 4 場景,Godot 4 scene
+UiStrings.Vfx_TargetGodotInfo,寫入一個場景（.tscn），每個發射器對應一個 GPUParticles2D 節點（ParticleProcessMaterial），並寫入 PNG 貼圖。若資料夾位於 Godot 專案（含 project.godot 的資料夾）內，則用 res:// 路徑參照。,"Writes a scene (.tscn) with one GPUParticles2D node (ParticleProcessMaterial) per emitter, plus PNG textures. If the folder is inside a Godot project (the folder with project.godot), references use res:// paths."
+UiStrings.Vfx_TargetSheet,精靈表,Sprite sheet
+UiStrings.Vfx_TargetSheetInfo,將特效烘焙為影格圖像，寫入一張精靈表 PNG 和一個 JSON（影格矩形、時長、軸心）。可在沒有粒子系統的引擎或工具中作為動畫使用。,"Bakes the effect into frame images and writes one sheet PNG plus a JSON (frame rectangles, durations, pivot). Use it as an animation in engines or tools without particle systems."
+UiStrings.Vfx_ExportLocation,位置,Location
+UiStrings.Vfx_ExportFolder,資料夾,Folder
+UiStrings.Vfx_ExportBrowse,選擇資料夾,Choose folder
+UiStrings.Vfx_UnityProject,Unity 專案…,Unity project…
+UiStrings.Vfx_UnityProjectTip,選擇 Unity Hub 中登錄的專案，匯出到其 Assets 資料夾（若其中有 VFX 資料夾則匯出到那裡）。,Pick a project registered in Unity Hub and export into its Assets folder (or its VFX folder if there is one).
+UiStrings.Vfx_GodotProject,Godot 專案,Godot project
+UiStrings.Vfx_GodotProjectTip,從 Godot 專案管理員的最近專案中選擇，並匯出到該資料夾。,Pick from the Godot project manager's recent projects and export into that folder.
+UiStrings.Vfx_GodotNoProjects,找不到最近的 Godot 專案,No recent Godot projects found
+UiStrings.Vfx_ExportName,檔名,File name
+UiStrings.Vfx_ExportFps,影格率,Frame rate
+UiStrings.Vfx_ExportFpsInfo,烘焙的每秒影格數。循環特效烘焙一個週期，單次特效烘焙到結束（最多 10 秒）。,"Frames per second to bake. Looping effects bake one cycle; one-shot effects bake until they end (up to 10 s)."
+UiStrings.Vfx_ExportFiles,將寫入的檔案,Files to write
+UiStrings.Vfx_ExportNoFolder,請選擇要匯出到的資料夾。,Choose a folder to export to.
+UiStrings.Vfx_ExportOverwrite,（覆寫）,(overwrite)
+UiStrings.Vfx_ExportNotUnity,此資料夾似乎不在 Unity 專案的 Assets 內。請匯出到 Assets 內，Unity 才能讀取檔案。,This folder doesn't seem to be inside a Unity project's Assets. Export inside Assets so Unity picks up the files.
+UiStrings.Vfx_ExportNotGodot,此資料夾上層沒有 project.godot，因此貼圖以相對路徑參照。匯出到 Godot 專案內則使用 res:// 路徑。,"There's no project.godot above this folder, so textures are linked with relative paths. Export inside a Godot project to use res:// paths."
+UiStrings.Vfx_ExportOpenFolder,匯出後開啟資料夾,Open the folder after exporting
+UiStrings.Vfx_ExportError,匯出失敗：{reason},Couldn't export: {reason}
+UiStrings.Vfx_ExportDone,已匯出 {count} 個檔案到 {folder},Exported {count} files to {folder}
+UiStrings.Vfx_AssetsFilter,VFX,VFX
+UiStrings.Vfx_AssetsKind,VFX,VFX
+UiStrings.Vfx_AssetsContents,VFX：{0} 個,VFX: {0}
+UiStrings.Vfx_AssetsEmitterCount,{0} 個發射器,{0} emitters
+UiStrings.Vfx_AssetsOpen,在 VFX 中開啟,Open in VFX
+UiStrings.Vfx_AssetsOpenTip,在「功能製作」分頁的 VFX 頁面中開啟此效果,Open this effect on the VFX page of the Maker tab
+UiStrings.VfxAi_Title,VFX AI,VFX AI
+UiStrings.VfxAi_ButtonTip,開啟或關閉右側的 AI 面板。描述想要的特效，AI 會在此分頁中製作特效，並一邊查看預覽一邊調整（與 AI 聊天使用相同的 Claude Code 或 Codex 登入）。,Opens or closes the AI panel on the right. Describe the effect you want and the AI builds it in this tab and refines it while looking at the preview (same Claude Code or Codex login as the AI chat).
+UiStrings.VfxAi_Intro,請描述想要的粒子特效（例如：適合 32px 角色的火焰爆炸、藍色魔法擊中、輕輕飄落的雪）。AI 會從預設或目前的特效開始，設定發射器、顏色和材質，並一邊查看預覽一邊調整。每次修改都是一步復原。匯出到 Unity、Godot 或精靈圖表請使用匯出按鈕。,"Describe the particle effect you want (for example: a fiery explosion for a 32px character, a blue magic hit, gently falling snow). The AI starts from a preset or the current effect, sets emitters, colors and textures, and refines them while looking at the preview. Each change is one undo step. Exporting to Unity, Godot or a sprite sheet is done with the Export button."
+UiStrings.VfxAi_Watermark,例如：小型擊中火花特效（Enter 傳送，Shift+Enter 換行）,"For example: a small hit spark effect (Enter to send, Shift+Enter for a new line)"
+UiStrings.VfxAi_AttachPreviewTip,附加一格特效預覽。,Attach a frame of the effect preview.
+UiStrings.VfxAi_NoPreview,特效還沒有可附加的畫面。,The effect shows nothing to attach yet.
+UiStrings.Ai_Vfx_Closed,VFX 分頁未開啟。請讓使用者開啟 VFX 分頁。,The VFX tab isn't open. Ask the user to open the VFX tab.
+UiStrings.Ai_Scope_VfxOnly,{tool}：VFX AI 中無法使用。它只能查看開啟的圖片並修改 VFX 分頁中的特效。,{tool}: not available in the VFX AI. It can only look at the open drawing and change the effect in the VFX tab.
+UiStrings.Ai_Vfx_Applied,已套用到 VFX 分頁：{name}（一步復原）。,Applied to the VFX tab: {name} (one undo step).
+UiStrings.Ai_Vfx_Picture,預覽條：{frames} 格（{times} 秒），由左至右，每格 {width}×{height}px，{zoom}。,"Preview strip: {frames} frames at {times} s, left to right, each {width}×{height} px, {zoom}."
+UiStrings.Ai_Vfx_Warnings,已調整：{list},Adjusted: {list}
+UiStrings.Ai_Vfx_NoEmitter,沒有名為「{name}」的發射器。發射器：{names},"There is no emitter named ""{name}"". Emitters: {names}"
+UiStrings.Ai_Vfx_NoPreset,沒有「{id}」預設。請查看 list_vfx_presets。,"There is no preset ""{id}"". See list_vfx_presets."
+UiStrings.Ai_Vfx_BadArgs,值錯誤：{detail},Wrong value: {detail}
+UiStrings.Ai_Vfx_TextureSet,已設定材質「{id}」（{width}×{height}px，{frames} 格），{zoom}。將發射器的 texture 設為此 id 即可使用。,"Texture ""{id}"" set ({width}×{height} px, {frames} frames), {zoom}. Set an emitter's texture to this id to use it."
+UiStrings.Vfx_GroupRibbon,飄帶,Ribbon
+UiStrings.Vfx_Kind,類型,Kind
+UiStrings.Vfx_KindParticles,粒子,Particles
+UiStrings.Vfx_KindRibbon,飄帶,Ribbon
+UiStrings.Vfx_KindTip,發射器類型：一群粒子，或把效果位置走過的路徑畫成帶狀的飄帶（揮劍軌跡、移動軌跡）。,"Emitter kind: a swarm of particles, or a ribbon that draws the path the effect position travelled as a band (sword-swing trails, movement streaks)."
+UiStrings.Vfx_KindInfo,飄帶只在效果移動時可見：在預覽上方選擇一種運動（揮砍、衝刺……）或在預覽中拖曳。在動畫分頁中它跟隨所附加的物件。匯出為 Trail Renderer（Unity）或 Line2D（Godot）。,"A ribbon shows only while the effect moves: pick a motion (Swing, Dash …) above the preview or drag in the preview. In the Animation tab it follows the object it is attached to. Exported as a Trail Renderer (Unity) or a Line2D (Godot)."
+UiStrings.Vfx_RibbonLength,長度,Length
+UiStrings.Vfx_RibbonLengthTip,飄帶長度（秒）：帶子一直延伸到這麼久之前效果所在的位置。,Ribbon length in seconds: the band reaches back to where the effect was this long ago.
+UiStrings.Vfx_RibbonWidth,寬度,Width
+UiStrings.Vfx_RibbonWidthTip,頭部寬度（px），向尾部逐漸變細到 0。,"Width at the head (px), tapering to 0 at the tail."
+UiStrings.Vfx_RibbonOffsetTip,從效果位置到飄帶經過的點（px，y 向上為 +）。隨效果一起旋轉——例如劍尖。,"From the effect position to the point the ribbon follows (px, +y up). Rotates with the effect — e.g. the blade tip."
+UiStrings.Vfx_RibbonWorldInfo,開啟：走過的路徑留在世界中形成拖尾（通常）。關閉：帶子隨效果一起移動。,On: the path stays in the world and forms a trail (usual). Off: the band moves along with the effect.
+UiStrings.Vfx_RibbonNote,顏色 = 初始顏色（第一個色標）× 隨壽命變化的顏色（頭 0 → 尾 1）。,Colour = start colour (its first key) × colour over life (head 0 → tail 1).
+UiStrings.Vfx_RateOverDistance,按距離發射,Rate over distance
+UiStrings.Vfx_RateOverDistanceTip,效果位置每移動 1px 發射的數量（與每秒發射相加）。,Particles emitted per pixel the effect position moves (added to the rate per second).
+UiStrings.Vfx_RateOverDistanceInfo,只在移動時發射——奔跑時的塵土、衝刺殘影。即使移動很快也會沿路徑均勻分布。Godot 沒有此功能，只按時間發射。,"Emits only while moving — dust when running, dash afterimages. Particles are spread evenly along the path even at high speed. Godot has no equivalent and emits over time only."
+UiStrings.Vfx_UnitPerPixel,/px,/px
+UiStrings.Vfx_Pivot,軸心,Pivot
+UiStrings.Vfx_PivotCentre,置中,Centre
+UiStrings.Vfx_PivotCentreTip,開啟：圖片正中為軸心。,On: the centre of the picture is the pivot.
+UiStrings.Vfx_PivotTip,圖片的軸心（從左上角起 px，y 向下為 +）：此點放在粒子位置上，圖片繞它旋轉。,"Pivot of the picture (px from the top-left, +y down): this point sits on the particle position and the picture rotates around it."
+UiStrings.Vfx_TextureActor,對象圖像（殘影）,Actor (afterimage)
+UiStrings.Vfx_TextureActorTip,每個粒子誕生時擷取效果所附物件的目前圖像——殘影。在動畫分頁中是物件的圖像；在這裡是參考圖（沒有時用替身角色）。,"Each particle captures the current picture of whatever the effect is attached to when it is born — afterimages. In the Animation tab that is the object's picture; here the reference image (or a stand-in character)."
+UiStrings.Vfx_TextureActorNote,引擎沒有對應功能，因此匯出到 Unity 和 Godot 時會略過此發射器。與按距離發射一起使用，移動時會留下殘影。,"Engines have no equivalent, so this emitter is left out of Unity and Godot exports. Combine it with rate over distance to leave afterimages while moving."
+UiStrings.Vfx_MotionNone,無運動,No motion
+UiStrings.Vfx_MotionSwing,揮砍,Swing
+UiStrings.Vfx_MotionDash,衝刺,Dash
+UiStrings.Vfx_MotionCircle,繞圈,Circle
+UiStrings.Vfx_MotionWalk,行走,Walk
+UiStrings.Vfx_MotionTip,運動預覽：讓效果位置沿固定路徑移動和旋轉，無需拖曳即可查看飄帶、按距離發射和殘影。參考圖（沒有時為替身角色）也一起移動。,"Motion preview: moves and turns the effect position along a set path so ribbons, rate over distance and afterimages show without dragging. The reference image (or a stand-in character) moves along."
+UiStrings.Vfx_ExportNotes,差異,Differences
+UiStrings.Vfx_ExportNote_ActorSkipped,發射器「{emitter}」使用對象圖像（殘影），引擎沒有對應功能，因此不匯出。,"Emitter '{emitter}' uses the actor picture (afterimage); engines have no equivalent, so it is not exported."
+UiStrings.Vfx_ExportNote_DistanceIgnored,「{emitter}」：Godot 沒有按距離發射，只按時間發射。,"'{emitter}': Godot has no emission by distance; it emits over time only."
+UiStrings.Vfx_ExportNote_DistanceForcesWorld,「{emitter}」：Unity 只在世界空間中按距離發射，因此此發射器已改為世界空間。,"'{emitter}': Unity emits by distance only in world space, so this emitter was switched to world space."
+UiStrings.Vfx_ExportNote_RibbonScript,飄帶「{emitter}」匯出為帶有記錄路徑小腳本的 Line2D。,Ribbon '{emitter}' is a Line2D with a small script inside the scene that records the path.
+UiStrings.Vfx_ExportNote_RibbonWorldOnly,飄帶「{emitter}」：即使關閉世界空間，Unity 的 TrailRenderer 也總會把軌跡留在世界中。,"Ribbon '{emitter}': Unity's TrailRenderer always leaves its path in the world, even with world space off."
+UiStrings.Vfx_ExportNote_BirthSubEmitterApprox,「{emitter}」：Godot 沒有誕生時子發射，已近似處理（子粒子不會聚在父粒子處）。,"'{emitter}': Godot has no on-birth sub-emitter, so it is approximated (children don't gather on their parent particle)."
+UiStrings.Vfx_ExportNote_TrailNeedsForward,「{emitter}」：粒子拖尾只在 Forward+ 或 Mobile 算繪器中顯示，並用帶子代替粒子圖像。,'{emitter}': particle trails show only in the Forward+ or Mobile renderer and replace the particle sprite with a band.
+UiStrings.Vfx_ExportNote_AnimationPlayerStarts,發射由 AnimationPlayer 啟動（自動播放）。在編輯器中請播放 AnimationPlayer 來預覽。,"Emission is started by the AnimationPlayer (autoplay). In the editor, play the AnimationPlayer to preview."
+UiStrings.Vfx_ExportNote_SheetActor,「{emitter}」：精靈表在沒有對象圖像的情況下烘焙，因此該殘影發射器不顯示任何內容。,"'{emitter}': the sheet is baked without an actor picture, so this afterimage emitter shows nothing."
+UiStrings.Vfx_ExportNote_SheetStill,「{emitter}」：精靈表在原地烘焙效果，因此不會出現飄帶和按距離發射（移動效果請在動畫分頁中使用）。,"'{emitter}': the sheet bakes the effect standing still, so ribbons and rate over distance do not appear (use moving effects in the Animation tab)."
+UiStrings.AnimFx_Vfx,VFX,VFX
+UiStrings.AnimFx_VfxTileTip,拖到物件上：效果 · Alt+拖曳或放到物件清單上：子物件,Drag onto an object: effect · Alt+drag or drop on the object list: child object
+UiStrings.AnimFx_VfxEmpty,還沒有 VFX。用上方的「製作 VFX」按鈕製作。,No VFX yet. Make one with the Make VFX button above.
+UiStrings.AnimFx_VfxOpenTab,製作 VFX,Make VFX
+UiStrings.AnimFx_VfxOpenTabTip,開啟「功能製作」分頁的 VFX 頁面來建立和編輯 VFX。儲存的 VFX 會顯示在這裡。,Opens the VFX page in the Maker tab to make and edit VFX. Saved VFX appear here.
+UiStrings.AnimFx_VfxInfo,你的 VFX 和收到的 VFX。拖到時間軸的物件列（從放下的影格開始）或舞台上的物件（從目前影格開始），即可作為該物件的效果加入：它會跟著物件，並在效果條的影格範圍內播放。按住 Alt 放下，或放到物件清單的列上，則作為該物件下的子 VFX 物件加入：它是位於物件樞紐點的獨立物件，有自己的關鍵影格，用「顯示」關鍵影格開始和停止發射。放到舞台空白處會在那裡加入 VFX 物件。按兩下可加到選取的物件上。劍的軌跡（飄帶發射器）、移動時的塵土（按距離發射）和殘影（對象圖像）兩種方式都能用。,"Your VFX and received VFX. Drag one onto an object row in the timeline (starts at the frame you drop on) or onto an object on the stage (starts at the current frame) to add it as an effect of that object: it follows the object and plays over the frames of the effect bar. Hold Alt while dropping, or drop onto a row of the object list, to add it as a child VFX object under that object instead: a separate object at the object's pivot with its own keys, whose Visible keys start and stop emission. Drop on an empty spot of the stage to add a VFX object there. Double-click adds it to the selected object. Sword trails (Ribbon emitters), dust while moving (rate over distance) and afterimages (Actor texture) work either way."
+UiStrings.AnimVfx_Info,來自 VFX 資源的粒子（副本儲存在動畫檔案中）。在影格範圍內發射；最後一格之後不再產生新粒子，剩下的逐漸消失（時間軸條上漸淡的尾巴）。飄帶發射器畫出劍的軌跡，按距離發射在物件移動時留下塵土，使用對象圖像的發射器留下物件的殘影。,"Particles from a VFX asset (a copy is saved in the animation file). Emission runs over the frame range; after the last frame no new particles appear and the rest fade out (the fading tail on the timeline bar). Ribbon emitters draw sword trails, rate over distance leaves dust while the object moves, and emitters using the Actor texture leave afterimages of the object."
+UiStrings.AnimVfx_ObjectGroup,VFX 物件,VFX object
+UiStrings.AnimVfx_ObjectInfo,VFX 物件在自身的位置和旋轉處發射粒子，並跟著父物件。只在顯示時發射：用「顯示」關鍵影格開始和停止發射（已發出的粒子會自行消失）。舞台上無法點選粒子來選取它——請在物件清單或時間軸中選取。使用對象圖像的發射器會留下父物件的殘影。,A VFX object emits its particles at its own position and rotation and follows its parent. It emits only while it is visible: use Visible keys to start and stop emission (particles already out fade on their own). Its particles can't be clicked on the stage — select it in the object list or the timeline. Emitters using the Actor texture leave afterimages of the parent object.
+UiStrings.AnimVfx_Offset,附著點,Attach point
+UiStrings.AnimVfx_OffsetTip,VFX 相對於物件樞紐點的位置（圖像像素，Y 向下）。也可以拖曳舞台上的橘色控點。,"Where the VFX sits, measured from the object's pivot in picture pixels (Y down). You can also drag the orange handle on the stage."
+UiStrings.AnimVfx_FollowRotation,跟隨旋轉,Follow rotation
+UiStrings.AnimVfx_FollowRotationTip,物件旋轉時 VFX 一起旋轉（方向、形狀和區域粒子）,"Turns the VFX with the object (directions, shapes and local particles)"
+UiStrings.AnimVfx_FrontTip,將粒子畫在物件圖像前面（關閉：後面）,Draws the particles in front of the object's picture (off: behind)
+UiStrings.AnimVfx_Seed,種子,Seed
+UiStrings.AnimVfx_SeedTip,改變粒子的隨機圖案,Changes the random pattern of the particles
+UiStrings.AnimVfx_Edit,在 VFX 頁面編輯,Edit on VFX page
+UiStrings.AnimVfx_EditTip,開啟此 VFX 來源的資源。在那裡儲存後，請按「從資源更新」。,"Opens the VFX asset this came from. After saving it there, press Update from asset."
+UiStrings.AnimVfx_Update,從資源更新,Update from asset
+UiStrings.AnimVfx_UpdateTip,將 VFX 資源的目前內容再次複製到此動畫,Copies the current version of the VFX asset into this animation again
+UiStrings.AnimVfx_NoAsset,來源 VFX 資源已不存在（此動畫中的副本仍可使用）。,The source VFX asset is gone (the copy in this animation still works).
+UiStrings.AnimVfx_ToObject,轉為子物件,Make child object
+UiStrings.AnimVfx_ToObjectTip,將此效果變為物件下的 VFX 物件（擁有自己的關鍵影格，影格範圍變為「顯示」關鍵影格）,"Turns this effect into a VFX object under the object (it gets its own keys; the frame range becomes Visible keys)"
+UiStrings.AnimVfx_ToEffect,轉為父物件的效果,Make effect of parent
+UiStrings.AnimVfx_ToEffectTip,將此 VFX 物件變為其父物件的效果（「顯示」關鍵影格變為影格範圍）,Turns this VFX object into an effect of its parent object (the Visible keys become the frame range)
+UiStrings.Anim_AddVfxObject,新增 VFX 物件,Add VFX object
+UiStrings.AiPicker_Tip,選擇 AI 和模型。在對話途中切換也會延續同一個對話。,Choose the AI and model. Switching mid-chat keeps the same conversation.
+UiStrings.AiPicker_Search,搜尋所有 AI 和模型…,Search all AIs and models…
+UiStrings.AiPicker_NoMatch,沒有符合的模型。,No matching models.
+UiStrings.AiPicker_Login,登入,Sign in
+UiStrings.AiPicker_Install,安裝說明,Install
+UiStrings.AiPicker_Connect,連線,Connect
+UiStrings.AiPicker_NeedLogin,登入 {name} 後即可選擇此 AI 的模型。,Sign in to {name} to choose its models.
+UiStrings.AiPicker_NeedCli,尚未安裝 {product}。,{product} isn't installed.
+UiStrings.AiPicker_NeedKey,新增 {name} API 金鑰或連線到其伺服器即可使用。,Add a {name} API key or connect to its server to use it.
+UiStrings.AiPicker_Effort,思考強度,Effort
+UiStrings.AiPicker_EffortTip,強度越高思考越久，回答可能更好，但速度較慢且用量較多。預設 = CLI 本身的設定。,"Higher effort thinks longer and may answer better, but is slower and uses more of your quota. Default = the CLI's own setting."
+UiStrings.AiEffort_Default,預設,Default
+UiStrings.AiEffort_Low,低,Low
+UiStrings.AiEffort_Medium,中,Medium
+UiStrings.AiEffort_High,高,High
+UiStrings.AiEffort_XHigh,極高,Extra high
+UiStrings.AiEffort_Max,最大,Max
+UiStrings.Chat_EffortChanged,思考強度：{level} — 從下一則訊息起套用。,Effort: {level} — applies from the next message.
+UiStrings.Chat_ProviderSwitched,已切換到 {name} · {model}。從下一則訊息起，此 AI 將接續目前為止的對話。,"Switched to {name} · {model}. From the next message, this AI continues the conversation so far."
+UiStrings.Chat_History_Handoff,已開啟過去的對話。{name} 尚無此對話的工作階段，因此下一則訊息將附上目前為止對話的摘要。,"Opened a past chat. {name} has no session for this chat yet, so the next message includes a recap of the conversation so far."
+UiStrings.Chat_BackToChat,返回對話,Back to chat
+UiStrings.Usage_Context,上下文已用 {percent}%（{used} / {total} 個權杖）,Context {percent}% used ({used} / {total} tokens)
+UiStrings.Usage_ContextUnknown,收到此對話的第一則回覆後會顯示上下文用量。,Context usage appears after the first reply in this chat.
+UiStrings.Usage_Limit,{name}限額已用 {percent}%,{name} limit {percent}% used
+UiStrings.Usage_LimitReset,（{time} 重設）," — resets {time}"
+UiStrings.Usage_Hours,{hours} 小時,{hours}-hour
+UiStrings.Usage_Weekly,每週,Weekly
+UiStrings.Anim_VfxNote_HiddenWithOwner,「{name}」：若在效果仍顯示時物件或父級被關閉，引擎會立即移除 VFX，包括粒子（Chickxel 只停止發射，剩餘粒子逐漸消失）。,"'{name}': if its object or a parent turns off while the effect is still showing, the engine removes the VFX at once, particles included (Chickxel only stops emission and lets the particles fade)."
+UiStrings.Anim_VfxNote_UnityPlayMode,VFX 以巢狀預製物放在物件下，由動畫片段開啟並停止發射。粒子只在播放模式中運動（在 Animation 視窗拖動時間時為靜止狀態）。,VFX go in as nested prefabs under their objects; the animation clip turns them on and stops their emission. Particles move only in Play mode (scrubbing the Animation window shows them still).
+UiStrings.Anim_VfxNote_GodotMethodTracks,VFX 以場景實例放在物件下，由 AnimationPlayer 的方法軌道啟動和停止。方法軌道只在動畫播放時執行，在編輯器中拖動時間時不執行。,"VFX go in as scene instances under their objects; method tracks of the AnimationPlayer start and stop them. Method tracks run only while the animation plays, not when scrubbing in the editor."
+UiStrings.Anim_VfxNote_DistanceAsTime,「{name}」/「{emitter}」：Godot 沒有依距離發射，因此依此動畫中的平均移動速度隨時間發射。,"'{name}' / '{emitter}': Godot has no emission by distance, so it emits over time at the rate its average movement in this animation gives."
+UiStrings.Vfx_ExportPixelTitle,像素版,Pixel version
+UiStrings.Vfx_ExportPixel,同時匯出像素版（逐格精靈）,Also export the pixel version (frame-by-frame sprites)
+UiStrings.Vfx_ExportPixelInfo,引擎中的粒子會平滑移動。像素版是像預覽一樣把效果烘焙成像素影格，寫出切分好的精靈表、動畫和可直接放置的物件（Unity 預製物 · Godot 場景），名稱以 _pixelart 結尾。適合要求像素完美的遊戲。依下方的影格率烘焙。,"Particles in the engine move smoothly. The pixel version is the effect baked into pixel frames just like the preview: a sliced sprite sheet, an animation and a ready-to-place object (Unity prefab · Godot scene), named with _pixelart at the end. Use it in pixel-perfect games. It is baked at the frame rate below."
+UiStrings.Vfx_PropNone,空手,Empty hands
+UiStrings.Vfx_PropShortSword,短劍,Short sword
+UiStrings.Vfx_PropSword,長劍,Long sword
+UiStrings.Vfx_PropKatana,武士刀,Katana
+UiStrings.Vfx_PropAxe,斧頭,Axe
+UiStrings.Vfx_PropSpear,長矛,Spear
+UiStrings.Vfx_PropStaff,魔法杖,Magic staff
+UiStrings.Vfx_PropTip,揮動時小雞手裡拿的東西：效果位置就是握把，並隨效果旋轉而轉動。預設長劍的劍尖離握把 13px，與劍痕預設的飄帶偏移一致。僅用於預覽，隨效果一起儲存。,"What the chick holds while swinging: the effect position is its grip and it turns with the effect rotation. The default long sword's tip is 13 px from the grip, matching the Sword Trail preset's ribbon offset. Only used for previews; saved with the effect."
+UiStrings.Vfx_MotionSpeedTip,運動速度（0.25～3 倍）：改變行走、揮動、衝刺和圓周的速度。小雞的步伐跟隨走過的距離，腳步始終合拍。僅用於預覽，隨效果一起儲存。,"Motion speed (0.25–3×): changes how fast the walk, swing, dash and circle go. The chick's steps follow the distance walked, so its feet stay in step. Only used for previews; saved with the effect."
+UiStrings.Anim_RecordOnTip,錄製中：在舞台或檢查器中變更的值會記錄為目前影格的關鍵影格。點擊停止錄製，改為設定初始狀態。,Recording: changes on the stage or in the inspector become keys at the current frame. Click to stop recording and set up the starting pose instead.
+UiStrings.Anim_RecordOffTip,未錄製：變更的值不建立關鍵影格，而是成為初始狀態（已有關鍵影格的值會讓整段動畫平移相同的量）。點擊開始錄製。,Not recording: changes set the starting pose without making keys (a value that already has keys moves its whole animation by the same amount). Click to record.
+UiStrings.VfxLook_ChickxelTip,Chickxel 外觀：依製作時的樣子顯示特效。,Chickxel look: shows the effect as you made it.
+UiStrings.VfxLook_UnityTip,Unity 外觀：依匯出到 Unity 的特效在 Unity（URP，線性色彩空間）中的樣子顯示。,"Unity look: shows the effect as the Unity export looks in Unity (URP, linear color space)."
+UiStrings.VfxLook_GodotTip,Godot 外觀：依匯出到 Godot 的特效在 Godot 4 中的樣子顯示。,Godot look: shows the effect as the Godot export looks in Godot 4.
+UiStrings.VfxLook_Info,同一個特效在不同引擎裡畫出來會略有不同。Unity 和 Godot 外觀會模仿匯出的特效在該引擎中的樣子：拖尾寬度的分布方式、會遺失的功能（殘影、Godot 的依距離發射）、爆發出現的影格、方框形狀的擴散，以及 Unity 的線性顏色混合（半透明更亮）等。各引擎的粒子亂數不同，所以只有風格、時機和形狀一致，而不是每個粒子都一樣。不影響匯出和精靈表烘焙。,"Each engine draws the same effect a little differently. The Unity and Godot looks imitate how the exported effect shows in that engine: how ribbon width spreads, features that drop out (afterimages, distance emission in Godot), the frame a burst appears on, how box shapes spread, and Unity's linear color blending (translucent parts look lighter). Particles use different random numbers in each engine, so only the style, timing and shapes match, not each particle. Exports and sprite sheets are not affected."
+UiStrings.Pixelate_RunStop,停止,Stop
+UiStrings.Pixelate_RunStopTip,停止目前正在執行的整理與最佳化，包括剩餘的預設。,"Stops the cleanup and optimizing that are running now, including the remaining presets."
+UiStrings.Anim_VfxModePixels,"像素影格（與 Chickxel 相同）","Pixel frames (same as Chickxel)"
+UiStrings.Anim_VfxModeParticles,"引擎粒子","Engine particles"
+UiStrings.Anim_VfxModeInfo,"像素影格：把 Chickxel 繪製的 VFX 依場景影格逐格原樣烘焙成一張張精靈，引擎中也顯示相同的像素（在 Unity 的 Animation 視窗或 Godot 編輯器中拖動時間時也是）。這些畫面固定於此動畫，無法在引擎中編輯 VFX。引擎粒子：把 VFX 轉換為引擎的粒子系統（Unity 的 Particle System、Trail Renderer，Godot 的 GPUParticles2D、Line2D）。可以在引擎中編輯且運動平滑，但外觀與 Chickxel 不同，粒子只在遊戲執行時運動。","Pixel frames: bakes each VFX exactly as Chickxel draws it, one sprite per scene frame, so the engine shows the same pixels (also when scrubbing the Unity Animation window or the Godot editor). The frames are fixed to this animation, so the VFX can't be edited in the engine. Engine particles: turns each VFX into the engine's particle systems (Unity Particle System and Trail Renderer, Godot GPUParticles2D and Line2D). You can edit it in the engine and it moves smoothly, but it looks different from Chickxel and particles move only while the game plays."
+UiStrings.ShapePen_AllShapes,所有形狀,All shapes
+UiStrings.ShapePen_AllShapesTip,使用集合中的所有形狀（預設）。點按形狀格只使用該形狀，Ctrl+按一下（Mac 上為 ⌘）可選取多個，不相鄰的也可以；之後蓋印會依設定的順序在選取的形狀中輪流使用。,"Uses every shape in the set (default). Click a shape tile to use only that shape, or Ctrl+click (⌘ on Mac) to pick several, even ones that are not next to each other; stamps then go through the picked shapes in the chosen order."
+UiStrings.AnimFx_Slash,斬擊軌跡,"Slash trail"
+UiStrings.AnimFx_Group,效果,Effect
+UiStrings.AnimFx_Color,顏色,Color
+UiStrings.AnimFx_Edge,邊緣色,"Edge color"
+UiStrings.AnimFx_Trail,軌跡長度,"Trail length"
+UiStrings.AnimFx_Inner,帶起點,"Band start"
+UiStrings.AnimFx_Dither,舊的部分間隔繪製,"Dither the old part"
+UiStrings.AnimFx_Pixel,按圖像像素繪製,"Paint in picture pixels"

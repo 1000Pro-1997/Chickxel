@@ -1,5 +1,6 @@
 using System.Globalization;
 using Chickxel.App.Localization;
+using Chickxel.Core.Animation;
 using Chickxel.Core.Community;
 using Chickxel.Core.IO;
 using Chickxel.Core.Model;
@@ -14,7 +15,8 @@ namespace Chickxel.App;
 /// 편집용 파일 공유·받기 허용, 제목·설명·태그, 계정. 같은 그림이 되는 줄(<see cref="GalleryUploadPlan"/>)은 막지 않고 목록 아래에 경고만 하며 올릴 때 뺀다.
 /// 오른쪽 미리보기는 올릴 그림을 차례로(PNG는 2초, GIF는 한 바퀴) 계속 돌려 보이고, 목록의 줄을 누르면 그 그림부터 보인다.
 /// 그림은 프레임 시트·GIF 내보내기와 같이 합성(레이어 효과·지금 착장, 숨긴 레이어 제외). 고르면 편집용 <c>.chickxel</c> 파일
-/// (이 컴퓨터의 경로를 뺀 것, <see cref="ProjectIO.SaveForSharing"/>)도 같이 올린다(기본은 끔).
+/// (이 컴퓨터의 경로를 뺀 것, <see cref="ProjectIO.SaveForSharing"/>)도 같이 올린다(기본은 끔). 애니메이션 탭에서 열면(<c>animation</c>) 처음 줄이
+/// 모든 프레임 GIF이고, 편집용 파일은 그 장면의 <c>.chickxel-anim</c>(<see cref="AnimSceneFile.ToSharingBytes"/>)이다.
 /// 로그인하지 않았으면 올릴 때 계정 창을 연다. 올리는 동안 진행 막대와 취소, 끝나면 브라우저로 그 그림 쪽을 열고 내 정보를 다시 받아
 /// 경험치·레벨이 올랐으면 알린다. 왼쪽 아래 "갤러리 보기"는 갤러리 쪽을 연다. 프로젝트는 바꾸지 않는다.
 /// </summary>
@@ -40,6 +42,8 @@ public sealed class GalleryUploadDialog : DialogBase
     /// <summary>창을 열 때의 프레임(고른 줄의 처음 프레임·태그).</summary>
     private readonly int _currentFrame;
     private readonly SpriteProject _project;
+    /// <summary>애니메이션 탭에서 열었으면 그 장면(사본 — 편집용 파일로 <c>.chickxel-anim</c>을 올림), 아니면 null.</summary>
+    private readonly AnimScene? _animation;
     private readonly List<UploadItem> _items = [];
     /// <summary>가운데 칸에서 고치는 줄.</summary>
     private int _selected;
@@ -95,17 +99,21 @@ public sealed class GalleryUploadDialog : DialogBase
         return Run(project, ctx.CurrentFrame, owner, selectedFrames);
     }
 
-    /// <summary>문서 <paramref name="project"/>를 올리는 창(애니메이션 탭이 그린 프레임처럼 탭에 없는 문서도). 올렸으면 true.</summary>
-    public static bool Run(SpriteProject project, int currentFrame, Window owner, IReadOnlyList<int>? selectedFrames = null)
+    /// <summary>
+    /// 문서 <paramref name="project"/>를 올리는 창(애니메이션 탭이 그린 프레임처럼 탭에 없는 문서도). <paramref name="animation"/>은 애니메이션 탭에서 열 때
+    /// 그 장면(처음 줄이 모든 프레임 GIF, 편집용 파일 공유는 <c>.chickxel-anim</c>). 올렸으면 true.
+    /// </summary>
+    public static bool Run(SpriteProject project, int currentFrame, Window owner, IReadOnlyList<int>? selectedFrames = null, AnimScene? animation = null)
     {
-        var dialog = new GalleryUploadDialog(project, currentFrame, selectedFrames ?? []);
+        var dialog = new GalleryUploadDialog(project, currentFrame, selectedFrames ?? [], animation);
         dialog.ShowDialog(owner);
         return dialog.Uploaded;
     }
 
-    private GalleryUploadDialog(SpriteProject project, int currentFrame, IReadOnlyList<int> selectedFrames) : base(UiStrings.Gallery_Title, UiStrings.Gallery_Upload)
+    private GalleryUploadDialog(SpriteProject project, int currentFrame, IReadOnlyList<int> selectedFrames, AnimScene? animation) : base(UiStrings.Gallery_Title, UiStrings.Gallery_Upload)
     {
         _project = project;
+        _animation = animation;
         _currentFrame = currentFrame;
         int frameCount = _project.Frames.Count;
         _selectedFrames = GalleryFrames.Select(_project, GalleryFrameMode.Selected, selected: selectedFrames);
@@ -148,7 +156,7 @@ public sealed class GalleryUploadDialog : DialogBase
             Watermark = UiStrings.Gallery_DescriptionHint,
         };
         _tags = new TextBox { Width = FieldWidth, Watermark = UiStrings.Gallery_TagsHint };
-        _shareProject = Ui.Check(UiStrings.Gallery_ShareProject);
+        _shareProject = Ui.Check(animation is null ? UiStrings.Gallery_ShareProject : UiStrings.Gallery_ShareAnimation);
         bool hasScripts = _project.ScriptsInUse().Count > 0;
         _scriptsNote = Note(UiStrings.Gallery_ShareProjectScripts);
         _scriptsNote.IsVisible = false;
@@ -176,7 +184,8 @@ public sealed class GalleryUploadDialog : DialogBase
                 Ui.Group(UiStrings.Gallery_Item, Ui.Stack(Ui.Row(_png, _frame), Ui.Row(_gif, Ui.InfoBadge(UiStrings.Gallery_RangeTip)), _rangePanel, _info))
                     .HelpAt("screen-gallery", anchor: "Picture:"),
                 Ui.Group(UiStrings.Gallery_Options, Ui.Stack(Ui.Row(Ui.Label(UiStrings.Gallery_Scale), _scale), _timingRow,
-                    Ui.Row(_shareProject, Ui.InfoBadge(UiStrings.Gallery_ShareProjectTip)).HelpAt("screen-gallery", anchor: "Sharing the editable file"),
+                    Ui.Row(_shareProject, Ui.InfoBadge(animation is null ? UiStrings.Gallery_ShareProjectTip : UiStrings.Gallery_ShareAnimationTip))
+                        .HelpAt("screen-gallery", anchor: "Sharing the editable file"),
                     _scriptsNote.HelpAt("screen-gallery", anchor: "Sharing the editable file"),
                     Ui.Row(_allowDownload, Ui.InfoBadge(UiStrings.Gallery_AllowDownloadTip)))).HelpAt("screen-gallery", anchor: "Picture:"),
                 Ui.Group(UiStrings.Gallery_Details, Ui.Stack(
@@ -258,8 +267,8 @@ public sealed class GalleryUploadDialog : DialogBase
             _effects = null;
         };
 
-        // 처음 목록: 지금 프레임 PNG 한 장
-        _items.Add(NewItem(CommunityArtType.Png));
+        // 처음 목록: 지금 프레임 PNG 한 장(애니메이션 탭에서 열었으면 모든 프레임 GIF)
+        _items.Add(NewItem(animation is not null && frameCount > 1 ? CommunityArtType.Gif : CommunityArtType.Png));
         Select(0);
         UpdateAccount();
     }
@@ -641,10 +650,10 @@ public sealed class GalleryUploadDialog : DialogBase
         var unique = _plan.Unique;
         int skipped = _plan.DuplicateCount;
         List<ArtUploadImage> images;
-        byte[]? projectFile;
+        byte[]? projectFile, animationFile;
         try
         {
-            (images, projectFile) = Encode(unique);
+            (images, projectFile, animationFile) = Encode(unique);
         }
         catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or IOException)
         {
@@ -673,7 +682,7 @@ public sealed class GalleryUploadDialog : DialogBase
         try
         {
             var before = AppCommunity.Client.User;
-            var upload = new ArtUpload(images, title, description, tags, projectFile, AllowDownload: _allowDownload.IsChecked == true);
+            var upload = new ArtUpload(images, title, description, tags, projectFile, AllowDownload: _allowDownload.IsChecked == true, Animation: animationFile);
             var art = await AppCommunity.Client.UploadArtAsync(upload, new Progress<double>(ReportProgress), cancel.Token);
             Uploaded = true;
             AppCommunity.Open(this, AppCommunity.Client.ArtPageUrl(art.Id));
@@ -728,13 +737,15 @@ public sealed class GalleryUploadDialog : DialogBase
     }
 
     /// <summary>
-    /// 올릴 줄 <paramref name="items"/>의 그림을 고른 배율(·GIF 속도)로 파일 바이트로, 공유를 골랐으면 편집용 <c>.chickxel</c> 바이트도 한 번 만든다
+    /// 올릴 줄 <paramref name="items"/>의 그림을 고른 배율(·GIF 속도)로 파일 바이트로, 공유를 골랐으면 편집용 파일 바이트도 한 번 만든다
+    /// (문서는 <c>.chickxel</c>, 애니메이션 탭에서 열었으면 <c>.chickxel-anim</c>)
     /// (작업 스레드, 오래 걸리면 덮개 — 그동안 프로젝트를 아무도 고치지 않으므로 모든 파일이 같은 상태를 담는다). 여러 그림이 쓰는 프레임은 한 번만 합성한다.
-    /// <c>.chickxel</c>이 한도를 넘거나 빈 그림(모든 프레임이 <see cref="PixelImage.IsBlank"/> — 새 캔버스를 그대로 올리려 함)이 있으면 그림은 만들지 않고 알린다.
+    /// 편집용 파일이 한도를 넘거나 빈 그림(모든 프레임이 <see cref="PixelImage.IsBlank"/> — 새 캔버스를 그대로 올리려 함)이 있으면 그림은 만들지 않고 알린다.
     /// </summary>
-    private (List<ArtUploadImage> Images, byte[]? Project) Encode(IReadOnlyList<int> items)
+    private (List<ArtUploadImage> Images, byte[]? Project, byte[]? Animation) Encode(IReadOnlyList<int> items)
     {
         var project = _project;
+        var animation = _animation;
         int scale = Scale;
         bool share = ShareProject;
         var timing = _timing.Timing;
@@ -742,8 +753,14 @@ public sealed class GalleryUploadDialog : DialogBase
         bool single = _items.Count == 1;
         return WorkOverlay.Run(this, UiStrings.Gallery_Encoding, progress =>
         {
-            byte[]? projectFile = null;
-            if (share)
+            byte[]? projectFile = null, animationFile = null;
+            if (share && animation is not null)
+            {
+                animationFile = AnimSceneFile.ToSharingBytes(animation);
+                if (animationFile.Length > CommunityRules.MaxAnimationBytes)
+                    throw new InvalidOperationException(F(UiStrings.Gallery_AnimationTooLarge, animationFile.Length / (1024.0 * 1024), CommunityRules.MaxAnimationBytes >> 20));
+            }
+            else if (share)
             {
                 using var file = new MemoryStream();
                 ProjectIO.SaveForSharing(project, file, progress);
@@ -788,7 +805,7 @@ public sealed class GalleryUploadDialog : DialogBase
                 }
                 images.Add(new ArtUploadImage(buffer.ToArray(), source.Type));
             }
-            return (images, projectFile);
+            return (images, projectFile, animationFile);
         });
     }
 

@@ -104,6 +104,15 @@ internal sealed class AnimationTimeline : Control
     private static readonly IBrush FxBarBrush = new SolidColorBrush(Color.FromArgb(150, 150, 110, 230));
     private static readonly IBrush FxTailBrush = new SolidColorBrush(Color.FromArgb(60, 150, 110, 230));
     private static readonly IBrush FxDropBrush = new SolidColorBrush(Color.FromArgb(60, 150, 110, 230));
+    /// <summary>VFX 효과 띠(주황)와 방출이 끝난 뒤 입자가 사라지는 꼬리(점점 옅게).</summary>
+    private static readonly IBrush VfxBarBrush = new SolidColorBrush(Color.FromArgb(160, 225, 130, 55));
+    private static readonly IBrush VfxTailBrush = new LinearGradientBrush
+    {
+        StartPoint = new RelativePoint(0, 0.5, RelativeUnit.Relative),
+        EndPoint = new RelativePoint(1, 0.5, RelativeUnit.Relative),
+        GradientStops = { new Avalonia.Media.GradientStop(Color.FromArgb(120, 225, 130, 55), 0), new Avalonia.Media.GradientStop(Color.FromArgb(0, 225, 130, 55), 1) },
+    };
+    private static readonly IBrush VfxSpanBrush = new SolidColorBrush(Color.FromArgb(55, 225, 130, 55));
     /// <summary>끄는 모양점: 오브젝트 id, 값, 구간 앞 키 프레임, 점 번호, 누를 때 점 자리. 처음 움직일 때 실행 취소 사본을 남겼는지.</summary>
     private (string ObjectId, AnimProperty Property, int Frame, int Index, AnimShapePoint Start)? _dragShape;
     private bool _shapeMoved;
@@ -402,6 +411,12 @@ internal sealed class AnimationTimeline : Control
                     // 키
                     using (g.PushClip(new Rect(NameWidth, y, Math.Max(0, w - NameWidth), RowHeight)))
                     {
+                        // VFX 오브젝트 줄: 처음 보이는 프레임부터 입자가 다 사라질 때까지 옅은 주황 띠(되풀이하며 늘 켜져 있으면 끝까지)
+                        if (p is null && o.IsVfx && scene.VfxSpan(o) is var (spanStart, spanEnd))
+                        {
+                            double x0 = FrameX(spanStart), x1 = double.IsInfinity(spanEnd) ? w : Math.Min(w, FrameX(0) + spanEnd * _frameWidth);
+                            if (x1 > x0) g.FillRectangle(VfxSpanBrush, new Rect(x0, y + 3, x1 - x0, RowHeight - 6), 3);
+                        }
                         var clipTrack = o.TrackOf(AnimProperty.Clip);
                         // 그림 애니메이션 줄: 키에서 다음 키(마지막은 한 번 다 틀 때)까지 주황 띠와 트는 것 이름
                         if (p == AnimProperty.Clip && clipTrack is not null)
@@ -1311,10 +1326,12 @@ internal sealed class AnimationTimeline : Control
         ClampScroll();
     }
 
-    /// <summary>효과 줄: 이름 칸(효과 이름), 켜진 프레임 띠와 그 뒤 궤적이 사라지는 꼬리(옅게), 고른 효과는 테두리.</summary>
+    /// <summary>효과 줄: 이름 칸(효과 이름), 켜진 프레임 띠와 그 뒤 궤적·입자가 사라지는 꼬리(옅게 — VFX는 점점 옅게), 고른 효과는 테두리.</summary>
     private void DrawEffectRow(DrawingContext g, AnimEffect fx, AnimObject o, double y, double w, int length)
     {
         bool selected = _ed.SelectedEffect?.Id == fx.Id;
+        bool vfx = fx.Kind == AnimEffectKind.Vfx;
+        string label = AnimationEditor.EffectLabel(fx);
         if (!GraphMode)
         {
             if (selected) g.FillRectangle(SelectedRow, new Rect(0, y, w, RowHeight));
@@ -1322,19 +1339,19 @@ internal sealed class AnimationTimeline : Control
             if (end < w) g.FillRectangle(PastEnd, new Rect(Math.Max(NameWidth, end), y, w - Math.Max(NameWidth, end), RowHeight));
             using (g.PushClip(new Rect(NameWidth, y, Math.Max(0, w - NameWidth), RowHeight)))
             {
-                double x0 = FrameX(fx.From), x1 = FrameX(fx.To + 1), tail = x1 + fx.Trail * _frameWidth;
-                g.FillRectangle(FxTailBrush, new Rect(x1, y + 5, Math.Max(0, tail - x1), RowHeight - 10), 2);
+                double x0 = FrameX(fx.From), x1 = FrameX(fx.To + 1), tail = x1 + fx.TailFrames(_ed.Scene.Fps) * _frameWidth;
+                if (tail > x1) g.FillRectangle(vfx ? VfxTailBrush : FxTailBrush, new Rect(x1, y + 5, tail - x1, RowHeight - 10), 2);
                 var bar = new Rect(x0 + 1, y + 3, Math.Max(2, x1 - x0 - 2), RowHeight - 6);
-                g.FillRectangle(fx.Enabled ? FxBarBrush : FxTailBrush, bar, 3);
+                g.FillRectangle(!fx.Enabled ? FxTailBrush : vfx ? VfxBarBrush : FxBarBrush, bar, 3);
                 if (selected) g.DrawRectangle(null, new Pen(SelectedKeyBrush, 1.5), bar, 3, 3);
-                AppTheme.DrawTextIn(g, AnimationEditor.EffectName(fx.Kind), new Rect(x0 + 6, y, Math.Max(1, bar.Width - 8), RowHeight), AppTheme.TextBrush, 10);
+                AppTheme.DrawTextIn(g, label, new Rect(x0 + 6, y, Math.Max(1, bar.Width - 8), RowHeight), AppTheme.TextBrush, 10);
             }
         }
         g.FillRectangle(AppTheme.PanelBrush, new Rect(0, y, NameWidth, RowHeight));
         if (selected) g.FillRectangle(SelectedRow, new Rect(0, y, NameWidth, RowHeight));
         double indent = Math.Min(6, _depth.GetValueOrDefault(o)) * 10;
-        VectorIcons.Draw(g, VectorIcon.Sparkles, new Rect(22 + indent, y + 4, 12, 12), 12, AppTheme.DimTextBrush, 1.5);
-        AppTheme.DrawTextIn(g, AnimationEditor.EffectName(fx.Kind), new Rect(38 + indent, y, Math.Max(1, NameWidth - 42 - indent), RowHeight), AppTheme.TextBrush, 11);
+        VectorIcons.Draw(g, vfx ? VectorIcon.Flame : VectorIcon.Sparkles, new Rect(22 + indent, y + 4, 12, 12), 12, AppTheme.DimTextBrush, 1.5);
+        AppTheme.DrawTextIn(g, label, new Rect(38 + indent, y, Math.Max(1, NameWidth - 42 - indent), RowHeight), AppTheme.TextBrush, 11);
     }
 
     /// <summary>효과 줄을 누름: 이름 칸 = 고르기(우클릭 = 메뉴), 띠 = 고르고 끌어 옮기기(끝을 잡으면 늘이기), 빈 곳 = 그 프레임으로.</summary>

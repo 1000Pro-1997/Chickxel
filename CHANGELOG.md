@@ -2,6 +2,15 @@
 
 When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This English file is the original; write the same section in Korean in `CHANGELOG.ko.md` with the same heading (`## vX.Y.Z (date)`). Optional `CHANGELOG.<language>.md` files use the same headings. Inside a section, give each change a one-line summary subheading (`### Subheading`) followed directly by two to five short bullet points (`- Sentence`). The release notes and the app's update window read these version sections, preferring the selected UI language and falling back to English.
 
+## v1.14.175-beta.1 (2026-12-26)
+
+### VFX (Beta)
+- Create particle effects in Maker and preview them live.
+- Use VFX in animations and export them to Unity or Godot as pixel frames or engine particles.
+
+### Known bugs
+- An error can occur when exporting VFX.
+
 ## v1.14.174 (2026-12-24)
 
 ### Heavy effects no longer freeze the app

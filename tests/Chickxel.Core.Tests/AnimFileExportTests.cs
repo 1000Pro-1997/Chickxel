@@ -61,6 +61,30 @@ public class AnimFileExportTests
     }
 
     [Fact]
+    public void EnginePreview_MovesBetweenPixelCells_WhileFileFramesSnap()
+    {
+        // 4칸을 3프레임(키 사이 이어 그려 15장)에 걸쳐 옮김: 픽셀 칸에 맞추면 자리가 5가지뿐, 엔진 미리보기는 장마다 다른 자리
+        var scene = TwoAnimations();
+        static int Left(PixelImage image)
+        {
+            for (int x = 0; x < image.Width; x++)
+                for (int y = 0; y < image.Height; y++)
+                    if (image[x, y].A > 0) return x;
+            return -1;
+        }
+        var snapped = AnimFileExport.Render(scene, 0)!;
+        var preview = AnimFileExport.RenderPreview(scene, 0, 800, 800, long.MaxValue)!;
+        Assert.Equal(snapped.FrameMs, preview.FrameMs);
+        int scale = preview.Images[0].Height / 4; // 2칸 + 위아래 여유 한 칸씩
+        Assert.True(scale > 1);
+        var steps = preview.Images.Take(16).Select(Left).ToList();
+        Assert.True(steps.Distinct().Count() > snapped.Images.Take(16).Select(Left).Distinct().Count());
+        Assert.True(steps.Zip(steps.Skip(1)).All(p => p.Second >= p.First), "keeps moving one way");
+        // 한도가 작으면 배율을 낮춤(그래도 1 이상)
+        Assert.Equal(4, AnimFileExport.RenderPreview(scene, 0, 800, 800, 1)!.Images[0].Height);
+    }
+
+    [Fact]
     public void OneAnimation_UsesThePlainName()
     {
         var scene = TwoAnimations();
@@ -70,12 +94,42 @@ public class AnimFileExportTests
     }
 
     [Fact]
+    public void GalleryUpload_RendersSmoothly_AndLowersTheRateInsteadOfDroppingFrames()
+    {
+        var scene = TwoAnimations();
+        scene.ExportInBetween = false; // 장면 설정과 상관없이 이어 그림
+        Assert.Equal(5, AnimFileExport.SmoothSteps(scene, 0, 1000));
+        var gif = AnimFileExport.Render(scene, 0, steps: AnimFileExport.SmoothSteps(scene, 0, 1000))!;
+        Assert.Equal((20, 20), (gif.Images.Count, gif.FrameMs));
+        // 한도(장 수)가 모자라면 초당 장 수를 낮춰 모든 프레임이 들어가게: 걷기 4프레임, 한도 10장 → 2장씩(8장, 50ms)
+        int steps = AnimFileExport.SmoothSteps(scene, 0, 10);
+        Assert.Equal(2, steps);
+        var capped = AnimFileExport.Render(scene, 0, steps: steps)!;
+        Assert.Equal((8, 50), (capped.Images.Count, capped.FrameMs));
+        // 한 장씩으로도 넘으면 1(뒤를 자르지 않음 — 올리기 창이 알림)
+        Assert.Equal(1, AnimFileExport.SmoothSteps(scene, 0, 3));
+    }
+
+    [Fact]
+    public void SharingBytes_KeepTheScene_WithoutLocalPaths()
+    {
+        var scene = TwoAnimations();
+        scene.Objects[0].Source = Path.Combine("C:", "Users", "me", "hero.chickxel");
+        scene.Exports.Add(new AnimExportEntry { Kind = AnimExportKind.Gif, Name = "hero", Folder = Path.Combine("C:", "Users", "me", "out") });
+        var shared = AnimSceneFile.FromJson(System.Text.Json.Nodes.JsonNode.Parse(AnimSceneFile.ToSharingBytes(scene))!);
+        Assert.Equal("hero.chickxel", shared.Objects[0].Source);
+        Assert.Null(Assert.Single(shared.Exports).Folder);
+        Assert.Equal(["Walk", "Attack / heavy"], shared.Actions.Select(a => a.Name));
+    }
+
+    [Fact]
     public void ExportList_IsSavedInTheFile_AndPicksItsAnimationsAndFolder()
     {
         using var dir = new TempDir();
         var scene = TwoAnimations();
         scene.Exports.Add(new AnimExportEntry { Kind = AnimExportKind.Apng, Name = "hero", Folder = "out", Actions = ["Attack / heavy"], OnSave = true });
         scene.Exports.Add(new AnimExportEntry { Kind = AnimExportKind.Godot, Name = "rig" });
+        scene.Exports.Add(new AnimExportEntry { Kind = AnimExportKind.Unity, Name = "rig", VfxMode = AnimVfxMode.Particles });
         var path = Path.Combine(dir.Path, "hero" + AnimSceneFile.Extension);
         AnimSceneFile.Save(scene, path);
         var loaded = AnimSceneFile.Load(path);
@@ -88,6 +142,11 @@ public class AnimFileExportTests
         Assert.Equal(AnimExportKind.Godot, loaded.Exports[1].Kind);
         Assert.Equal([0, 1], loaded.Exports[1].ActionIndices(loaded));
         Assert.All(loaded.Exports[1].OutputPaths(loaded, dir.Path), f => Assert.Equal(dir.Path, Path.GetDirectoryName(f)));
+        // VFX 방식: 고른 대로, 값이 없는 예전 줄은 픽셀 프레임
+        Assert.Equal([AnimVfxMode.Pixels, AnimVfxMode.Particles], loaded.Exports.Skip(1).Select(e => e.VfxMode));
+        var old = AnimSceneFile.ToJson(scene);
+        foreach (var e in old["exports"]!.AsArray()) e!.AsObject().Remove("vfx");
+        Assert.All(AnimSceneFile.FromJson(old).Exports, e => Assert.Equal(AnimVfxMode.Pixels, e.VfxMode));
 
         // 사본은 따로 고침(실행취소 스냅숏)
         var clone = loaded.Clone();

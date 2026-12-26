@@ -5,7 +5,7 @@ public enum AnimExportKind { Gif, Apng, FramePngs, Mp4, Unity, Godot }
 
 /// <summary>
 /// 애니메이션 파일의 내보내기 목록 한 줄(그리기 문서의 내보내기 목록처럼 파일에 담김): 형식, 이름(파일 이름 앞부분), 위치(애니메이션 파일 폴더 기준 —
-/// null이면 그 폴더, 상대 경로나 절대 경로), 내보낼 애니메이션(이름 — null이면 모두, 엔진은 늘 모두), 저장할 때 같이 만들지.
+/// null이면 그 폴더, 상대 경로나 절대 경로), 내보낼 애니메이션(이름 — null이면 모두, 엔진은 늘 모두), 저장할 때 같이 만들지, 엔진이면 VFX를 옮기는 방식.
 /// </summary>
 public sealed class AnimExportEntry
 {
@@ -15,6 +15,8 @@ public sealed class AnimExportEntry
     /// <summary>내보낼 애니메이션 이름들(null = 모두 — 나중에 더한 애니메이션도). 그림 파일 형식에서만 씀.</summary>
     public List<string>? Actions { get; set; }
     public bool OnSave { get; set; }
+    /// <summary>엔진 내보내기에서 VFX를 옮기는 방식(기본 픽셀 프레임 — 치킥셀에서 보이는 그대로, 값이 없는 예전 파일도). 그림 파일 형식에서는 쓰지 않음.</summary>
+    public AnimVfxMode VfxMode { get; set; } = AnimVfxMode.Pixels;
 
     public bool IsEngine => Kind is AnimExportKind.Unity or AnimExportKind.Godot;
 
@@ -29,7 +31,7 @@ public sealed class AnimExportEntry
         _ => AnimFileFormat.Gif,
     };
 
-    public AnimExportEntry Clone() => new() { Kind = Kind, Name = Name, Folder = Folder, Actions = Actions is null ? null : [.. Actions], OnSave = OnSave };
+    public AnimExportEntry Clone() => new() { Kind = Kind, Name = Name, Folder = Folder, Actions = Actions is null ? null : [.. Actions], OnSave = OnSave, VfxMode = VfxMode };
 
     /// <summary>쓸 폴더(<paramref name="baseDir"/> = 애니메이션 파일 폴더).</summary>
     public string ResolveFolder(string baseDir)
@@ -53,7 +55,7 @@ public sealed class AnimExportEntry
     public IReadOnlyList<string> OutputPaths(AnimScene scene, string baseDir)
     {
         var folder = ResolveFolder(baseDir);
-        if (IsEngine) return AnimEngineExport.OutputPaths(scene, folder, Name, Engine);
+        if (IsEngine) return AnimEngineExport.OutputPaths(scene, folder, Name, Engine, VfxMode);
         return [.. ActionIndices(scene).Select(i => AnimFileExport.OutputPath(scene, i, folder, Name, FileFormat))];
     }
 

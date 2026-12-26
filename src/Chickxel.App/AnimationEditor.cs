@@ -42,6 +42,8 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
     private readonly CheckBox _smooth = Ui.Check(UiStrings.Anim_Smooth, App.Settings.AnimSmoothPlayback);
     private readonly Dictionary<AnimTool, ToggleButton> _toolButtons = new();
     private readonly Button _play;
+    /// <summary>녹화 단추(<see cref="Recording"/>).</summary>
+    private readonly Button _record = new() { Padding = new Thickness(7, 5), Focusable = false, BorderThickness = new Thickness(1) };
     private readonly NumericUpDown _frameBox, _fps;
     /// <summary>프레임 하나 길이(초 — 1 ÷ 초당 프레임). 넣으면 가장 가까운 정수 초당 프레임으로 바뀌고 이 칸도 그 값에 맞춰짐.</summary>
     private readonly NumericUpDown _frameSeconds;
@@ -133,6 +135,8 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
         _stage = new AnimationStage(this);
         _timeline = new AnimationTimeline(this);
         _play = Ui.IconButton(VectorIcon.Play, UiStrings.Anim_Play, (_, _) => TogglePlay());
+        _record.Click += (_, _) => SetRecording(!Recording);
+        SetRecording(true);
         _loop = new ToggleButton { Content = new IconView(VectorIcon.Repeat) { Width = 14, Height = 14 }, Padding = new Thickness(5, 4), IsChecked = true, Focusable = false }
             .Tip(UiStrings.Anim_LoopTip);
         _smooth.Focusable = false;
@@ -186,6 +190,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
             {
                 BuildActionBar(),
                 Gap(),
+                _record,
                 Ui.IconButton(VectorIcon.SkipBack, UiStrings.Anim_First, (_, _) => SetFrame(0)),
                 Ui.IconButton(VectorIcon.ChevronLeft, UiStrings.Anim_PrevKey, (_, _) => JumpKey(-1)),
                 _play,
@@ -349,8 +354,8 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
             ("", _exportInBetween),
             ("", _exportInfo),
             ("", export)));
-        BuildEffectInspector(Rows);
-        var inspector = new StackPanel { Spacing = 2, Margin = new Thickness(6, 4, 8, 4), Children = { _effectPanel, _objectPanel, sceneBox, exportBox } };
+        BuildVfxInspector(Rows);
+        var inspector = new StackPanel { Spacing = 2, Margin = new Thickness(6, 4, 8, 4), Children = { _vfxEffectPanel, _objectPanel, sceneBox, exportBox } };
         Grid.SetIsSharedSizeScope(inspector, true);
         var right = new ScrollViewer { Content = inspector, Background = AppTheme.PanelBrush, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
 
@@ -402,10 +407,10 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
         AddRootHandler(DragDrop.DragOverEvent, (_, e) =>
         {
             e.Handled = true;
-            // 효과 칸에서 끈 효과: 타임라인 오브젝트 줄이나 무대 오브젝트에
-            if (_dragEffect is not null)
+            // 효과 칸에서 끈 VFX: 오브젝트 효과(Alt·계층 줄 = 자식 VFX 오브젝트)
+            if (_dragVfx is not null)
             {
-                e.DragEffects = EffectDragOver(e) ? DragDropEffects.Copy : DragDropEffects.None;
+                e.DragEffects = VfxDragOver(e) ? DragDropEffects.Copy : DragDropEffects.None;
                 return;
             }
             // 열린 문서 목록에서 끈 문서
@@ -423,14 +428,15 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
         {
             ClearDropPreview();
             _timeline.ShowEffectDrop(null);
+            _hierarchy.ShowVfxDrop(null);
         });
         AddRootHandler(DragDrop.DropEvent, (_, e) =>
         {
             e.Handled = true;
             ClearDropPreview();
-            if (_dragEffect is { } kind)
+            if (_dragVfx is { } vfx)
             {
-                EffectDrop(e, kind);
+                VfxDrop(e, vfx);
                 return;
             }
             // 무대에 놓으면 놓은 자리에, 다른 곳이면 무대 가운데
@@ -700,6 +706,13 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
             row.Children.Add(group);
         }
         var s = App.Settings;
+        // VFX 모습(Chickxel·Unity·Godot): 무대·미리보기의 VFX를 그 엔진으로 내보낸 모습으로(VFX 탭과 같은 설정 — 내보내기·그림으로 만들기와는 상관없음)
+        row.Children.Add(VfxLookPicker.Create(_ =>
+        {
+            _stage.InvalidateVisual();
+            _preview?.Invalidate();
+        }));
+        row.Children.Add(new Border { Width = 1, Height = 16, Margin = new Thickness(4, 0), Background = AppTheme.BorderBrush, VerticalAlignment = VerticalAlignment.Center });
         row.Children.Add(BuildBackdropToggle());
         row.Children.Add(new Border { Width = 1, Height = 16, Margin = new Thickness(4, 0), Background = AppTheme.BorderBrush, VerticalAlignment = VerticalAlignment.Center });
         Add(UiStrings.Anim_SnapMove, UiStrings.Anim_SnapMoveTip, UiStrings.Anim_SnapMoveTitle, "px", 0.01m, 1000, 2, [0.5m, 1, 2, 4, 8, 16],
@@ -1244,24 +1257,58 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
     }
 
     /// <summary>
-    /// 켜고 끈다(유니티 게임 오브젝트 켜기처럼 — 지금 프레임에 켜짐 키). <paramref name="o"/>가 고른 것 중 하나면 고른 것 모두를.
+    /// 켜고 끈다(유니티 게임 오브젝트 켜기처럼 — 녹화 중이면 지금 프레임에 켜짐 키, 아니면 처음 상태). <paramref name="o"/>가 고른 것 중 하나면 고른 것 모두를.
     /// </summary>
     internal void SetActive(AnimObject o, bool on)
     {
         var targets = IsSelected(o) ? SelectedObjects.ToList() : [o];
         Change(null, () =>
         {
-            foreach (var t in targets) t.Set(AnimProperty.Active, on ? 1 : 0, Frame);
+            foreach (var t in targets) Put(t, AnimProperty.Active, on ? 1 : 0);
         });
     }
 
-    /// <summary>값을 바꾼다(키가 있거나 녹화 중이면 지금 프레임에 키 — <see cref="AnimObject.Set"/>).</summary>
+    /// <summary>값을 바꾼다(<see cref="Put"/> — 녹화 중이면 지금 프레임에 키, 아니면 처음 상태).</summary>
     internal void SetValue(AnimObject o, AnimProperty p, float value, string? merge)
     {
         PushUndo(merge is null ? null : merge + o.Id);
-        o.Set(p, value, Frame);
+        Put(o, p, value);
         Edited();
     }
+
+    /// <summary>
+    /// 녹화(재생 줄의 빨간 원 단추 — 유니티 녹화처럼). 켜져 있으면 무대·인스펙터에서 바꾼 값이 지금 프레임의 키가 되고, 꺼져 있으면 키 없이 처음 상태를 바꾼다
+    /// (<see cref="AnimObject.SetUnrecorded"/>). 탭을 열 때마다 켜진 채로 시작한다.
+    /// </summary>
+    internal bool Recording { get; private set; } = true;
+
+    /// <summary>무대·인스펙터의 값 바꾸기 하나: 녹화 중이면 지금 프레임에 키, 아니면 처음 상태(움직임은 그만큼 같이 옮겨 모양 유지).</summary>
+    internal void Put(AnimObject o, AnimProperty p, float value)
+    {
+        if (Recording) o.Set(p, value, Frame);
+        else o.SetUnrecorded(p, value, Frame);
+    }
+
+    private void SetRecording(bool on)
+    {
+        Recording = on;
+        _record.Content = RecordMark(on);
+        if (on) _record.BorderBrush = RecordBrush;
+        else _record.ClearValue(BorderBrushProperty);
+        _record.Tip(on ? UiStrings.Anim_RecordOnTip : UiStrings.Anim_RecordOffTip);
+    }
+
+    private static readonly IBrush RecordBrush = new SolidColorBrush(Color.FromRgb(229, 72, 77));
+
+    /// <summary>녹화 단추 그림: 켜짐 = 빨간 동그라미, 꺼짐 = 회색 테두리 동그라미.</summary>
+    private static Control RecordMark(bool on) => new Avalonia.Controls.Shapes.Ellipse
+    {
+        Width = 12,
+        Height = 12,
+        Fill = on ? RecordBrush : null,
+        Stroke = on ? null : AppTheme.DimTextBrush,
+        StrokeThickness = 1.6,
+    };
 
     // ───────────── 인스펙터 값 기준(로컬·글로벌) ─────────────
 
@@ -1379,7 +1426,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
             return;
         }
         PushUndo("field:" + p + o.Id);
-        foreach (var (property, v) in changed) o.Set(property, v, Frame);
+        foreach (var (property, v) in changed) Put(o, property, v);
         Edited();
     }
 

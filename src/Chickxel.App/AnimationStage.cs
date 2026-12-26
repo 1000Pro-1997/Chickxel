@@ -25,6 +25,11 @@ internal sealed class AnimationStage : Control
     private static readonly IPen ChildPen = new Pen(new SolidColorBrush(Color.FromArgb(120, 86, 156, 214)), 1);
     private static readonly IPen SelectPen = new Pen(AppTheme.AccentBrush, 1.5);
     private static readonly IPen PivotPen = new Pen(Brushes.White, 1.5);
+    private static readonly IBrush VfxBrush = new SolidColorBrush(Color.FromRgb(240, 150, 70));
+    private static readonly IPen VfxPen = new Pen(VfxBrush, 1.5);
+    private static readonly IPen VfxLinkPen = new Pen(new SolidColorBrush(Color.FromArgb(160, 240, 150, 70)), 1, new DashStyle([3, 3], 0));
+    /// <summary>VFX 붙는 자리 손잡이를 잡는 거리(DIP).</summary>
+    private const double AttachGrip = 8;
 
     private readonly AnimationEditor _ed;
     /// <summary>오브젝트 그림의 비트맵(그림이 바뀌지 않으니 그림마다 한 번 만듦 — 장면에서 빠진 그림은 <see cref="PruneBitmaps"/>가 버림).</summary>
@@ -54,6 +59,9 @@ internal sealed class AnimationStage : Control
     private Vector _ux = new(1, 0), _uy = new(0, -1);
     /// <summary>돌리기를 누른 때 오브젝트 X축의 화면 방향(끄는 동안 처음 기준선으로 옅게 그림).</summary>
     private Vector _rotateStart = new(1, 0);
+    /// <summary>VFX 효과의 붙는 자리 손잡이를 끄는 중(그 효과 — 아니면 null), 마우스가 손잡이 위인지.</summary>
+    private AnimEffect? _attachDrag;
+    private bool _attachHover;
 
     public AnimationStage(AnimationEditor editor)
     {
@@ -110,7 +118,7 @@ internal sealed class AnimationStage : Control
         DrawBackdrop(g);
 
         // 장면: 그림마다 원근 변환(그림 픽셀 → 화면)을 걸어 비트맵을 가까운 픽셀로 그린다
-        _quads = AnimRenderer.Layout(scene, _ed.ViewFrame, View(1));
+        _quads = AnimRenderer.Layout(scene, _ed.ViewFrame, View(1), look: VfxLookPicker.Current);
         DrawQuads(g, _quads);
         DrawDropPreview(g, scene);
         PruneBitmaps(scene);
@@ -126,10 +134,13 @@ internal sealed class AnimationStage : Control
             }
             if (PivotScreen(sel) is { } p)
             {
+                // VFX 오브젝트: 원점(방출 자리)에 작은 표시 — 입자는 눌러 고를 수 없으니 계층·타임라인에서 고름
+                if (sel.IsVfx) DrawVfxOrigin(g, p);
                 var (ux, uy) = _editing ? (_ux, _uy) : HandleAxes(sel);
                 DrawGizmo(g, p, ux, uy);
             }
         }
+        if (_ed.SelectedVfxEffect is { } vfx && AttachScreen(vfx) is { } attach) DrawAttachHandle(g, vfx, attach);
         if (scene.Objects.Count == 0)
             AppTheme.DrawText(g, UiStrings.Anim_StageEmpty, new Avalonia.Point(12, 10), AppTheme.DimTextBrush, 12);
         else AppTheme.DrawText(g, UiStrings.Anim_StageHint, new Avalonia.Point(8, Bounds.Height - 20), AppTheme.DimTextBrush, 11);
@@ -242,6 +253,57 @@ internal sealed class AnimationStage : Control
     /// <summary>화면 점에 맨 앞으로 보이는 오브젝트(마지막으로 그린 모습 기준 — 효과는 빼고, 없으면 null).</summary>
     public AnimObject? ObjectAt(Avalonia.Point p) => AnimRenderer.HitTest(_quads, p.X, p.Y);
 
+    /// <summary>VFX 오브젝트 원점 표시: 피벗 둘레 주황 고리와 그 옆 불꽃 아이콘.</summary>
+    private static void DrawVfxOrigin(DrawingContext g, Avalonia.Point p)
+    {
+        g.DrawEllipse(null, VfxPen, p, 10, 10);
+        VectorIcons.Draw(g, VectorIcon.Flame, new Rect(p.X + 9, p.Y - 23, 14, 14), 14, VfxBrush, 1.8);
+    }
+
+    /// <summary>VFX 효과가 붙는 자리(주인 그림 피벗 + 붙는 자리, 주인 변형을 따름)의 화면 자리(주인이 없거나 카메라 뒤면 null).</summary>
+    private Avalonia.Point? AttachScreen(AnimEffect e)
+    {
+        var scene = _ed.Scene;
+        if (scene.Find(e.ObjectId) is not { } owner) return null;
+        var world = Vector3.Transform(new Vector3((float)(owner.PivotX + e.OffsetX), (float)(owner.PivotY + e.OffsetY), 0), scene.WorldMatrix(owner, _ed.ViewFrame));
+        return AnimRenderer.Project(scene, View(1), world, out var s) ? new Avalonia.Point(s.X, s.Y) : null;
+    }
+
+    /// <summary>붙는 자리 손잡이: 주인 피벗에서 점선, 주황 마름모(마우스를 올리거나 끌면 채움)와 불꽃 아이콘.</summary>
+    private void DrawAttachHandle(DrawingContext g, AnimEffect e, Avalonia.Point at)
+    {
+        if (_ed.Scene.Find(e.ObjectId) is { } owner && PivotScreen(owner) is { } pivot && (pivot - at) is var d && Math.Abs(d.X) + Math.Abs(d.Y) > 1)
+            g.DrawLine(VfxLinkPen, pivot, at);
+        var geo = new StreamGeometry();
+        using (var ctx = geo.Open())
+        {
+            ctx.BeginFigure(new Avalonia.Point(at.X, at.Y - 6), true);
+            ctx.LineTo(new Avalonia.Point(at.X + 6, at.Y));
+            ctx.LineTo(new Avalonia.Point(at.X, at.Y + 6));
+            ctx.LineTo(new Avalonia.Point(at.X - 6, at.Y));
+            ctx.EndFigure(true);
+        }
+        g.DrawGeometry(_attachHover || _attachDrag is not null ? VfxBrush : null, VfxPen, geo);
+        VectorIcons.Draw(g, VectorIcon.Flame, new Rect(at.X + 7, at.Y - 20, 12, 12), 12, VfxBrush, 1.8);
+    }
+
+    /// <summary>점이 고른 VFX 효과의 붙는 자리 손잡이 위인지.</summary>
+    private bool OnAttachHandle(Avalonia.Point p, out AnimEffect? effect)
+    {
+        effect = _ed.SelectedVfxEffect;
+        return effect is not null && AttachScreen(effect) is { } at && Math.Abs(at.X - p.X) + Math.Abs(at.Y - p.Y) <= AttachGrip;
+    }
+
+    /// <summary>화면 점을 VFX 효과 주인 그림의 붙는 자리(피벗 기준 그림 픽셀)로(장면 z = 0 평면에서 주인 변형을 되돌림 — 못 되돌리면 null).</summary>
+    private Vector? AttachOffsetAt(AnimEffect e, Avalonia.Point p)
+    {
+        var scene = _ed.Scene;
+        if (scene.Find(e.ObjectId) is not { } owner || !Matrix4x4.Invert(scene.WorldMatrix(owner, _ed.Frame), out var inverse)) return null;
+        var s = ScenePoint(p);
+        var local = Vector3.Transform(new Vector3((float)s.X, (float)s.Y, 0), inverse);
+        return new Vector(local.X - owner.PivotX, local.Y - owner.PivotY);
+    }
+
     /// <summary>화면 점의 장면 좌표(z = 0 평면 — 원근이어도 z = 0이면 그대로).</summary>
     public Vector ScenePoint(Avalonia.Point p)
     {
@@ -325,10 +387,13 @@ internal sealed class AnimationStage : Control
     /// <summary>마우스가 올라간 손잡이를 바꾸고(노랗게) 손잡이 모양 커서(<see cref="Gizmo.CursorFor"/>).</summary>
     private void UpdateHover(Avalonia.Point? at)
     {
-        var hover = at is { } p && _ed.Selected is { } o && PivotScreen(o) is { } pivot && HandleAxes(o) is var (ux, uy) ? HandleAt(pivot, p, ux, uy) : GizmoHandle.None;
-        if (hover == _hover) return;
+        // 붙는 자리 손잡이가 먼저(오브젝트 손잡이와 겹치면 손잡이를 잡음)
+        bool attach = at is { } a && OnAttachHandle(a, out _);
+        var hover = !attach && at is { } p && _ed.Selected is { } o && PivotScreen(o) is { } pivot && HandleAxes(o) is var (ux, uy) ? HandleAt(pivot, p, ux, uy) : GizmoHandle.None;
+        if (hover == _hover && attach == _attachHover) return;
         _hover = hover;
-        Cursor = Gizmo.CursorFor(hover) ?? Cursor.Default;
+        _attachHover = attach;
+        Cursor = attach ? new Cursor(StandardCursorType.SizeAll) : Gizmo.CursorFor(hover) ?? Cursor.Default;
         InvalidateVisual();
     }
 
@@ -353,6 +418,14 @@ internal sealed class AnimationStage : Control
         {
             _panning = true;
             _panStart = _pan;
+            e.Pointer.Capture(this);
+            e.Handled = true;
+            return;
+        }
+        // 고른 VFX 효과의 붙는 자리 손잡이(오브젝트 손잡이보다 먼저 — 끄는 동안 한 번만 실행취소 기록)
+        if (point.Properties.IsLeftButtonPressed && OnAttachHandle(_press, out var attach))
+        {
+            _attachDrag = attach;
             e.Pointer.Capture(this);
             e.Handled = true;
             return;
@@ -392,6 +465,13 @@ internal sealed class AnimationStage : Control
             InvalidateVisual();
             return;
         }
+        if (_attachDrag is { } dragged)
+        {
+            if (!_moved && Math.Abs(d.X) < 2 && Math.Abs(d.Y) < 2) return;
+            if (AttachOffsetAt(dragged, p) is { } offset) _ed.SetVfxOffset(dragged, offset.X, offset.Y, pushUndo: !_moved);
+            _moved = true;
+            return;
+        }
         if (!_editing)
         {
             UpdateHover(p);
@@ -418,8 +498,8 @@ internal sealed class AnimationStage : Control
             {
                 var along = Along(d, axis);
                 var delta = ParentDelta(along.X, along.Y);
-                o.Set(AnimProperty.PositionX, Snap(_startX + delta.X, snapMove, s.AnimSnapMoveStep, 2), frame);
-                o.Set(AnimProperty.PositionY, Snap(_startY + delta.Y, snapMove, s.AnimSnapMoveStep, 2), frame);
+                _ed.Put(o, AnimProperty.PositionX, Snap(_startX + delta.X, snapMove, s.AnimSnapMoveStep, 2));
+                _ed.Put(o, AnimProperty.PositionY, Snap(_startY + delta.Y, snapMove, s.AnimSnapMoveStep, 2));
                 break;
             }
             case AnimTool.Rotate when PivotScreen(o) is { } pivot:
@@ -429,7 +509,7 @@ internal sealed class AnimationStage : Control
                 if (deg > 180) deg -= 360;
                 else if (deg < -180) deg += 360;
                 // 스냅이면 간격 눈금에 맞춤(돌린 각도가 아니라 회전 값을 맞춰 눈금과 겹치게)
-                o.Set(AnimProperty.RotationZ, Snap(_startRot + deg, snapRotate, s.AnimSnapRotateStep, 1), frame);
+                _ed.Put(o, AnimProperty.RotationZ, Snap(_startRot + deg, snapRotate, s.AnimSnapRotateStep, 1));
                 break;
             }
             case AnimTool.Scale:
@@ -438,8 +518,8 @@ internal sealed class AnimationStage : Control
                 double ax = Dot(d, _ux), ay = Dot(d, _uy);
                 double fx = 1 + ax / 100, fy = 1 + ay / 100, both = 1 + (ax + ay) / 100;
                 if (_axis == Axis.None) fx = fy = both;
-                if (_axis != Axis.Y) o.Set(AnimProperty.ScaleX, ScaleValue(_startScaleX * fx, snapScale ? s.AnimSnapScaleStep : 0), frame);
-                if (_axis != Axis.X) o.Set(AnimProperty.ScaleY, ScaleValue(_startScaleY * fy, snapScale ? s.AnimSnapScaleStep : 0), frame);
+                if (_axis != Axis.Y) _ed.Put(o, AnimProperty.ScaleX, ScaleValue(_startScaleX * fx, snapScale ? s.AnimSnapScaleStep : 0));
+                if (_axis != Axis.X) _ed.Put(o, AnimProperty.ScaleY, ScaleValue(_startScaleY * fy, snapScale ? s.AnimSnapScaleStep : 0));
                 break;
             }
             case AnimTool.Pivot:
@@ -494,6 +574,7 @@ internal sealed class AnimationStage : Control
         // 피벗을 끌어 옮겼으면 넣어 온 문서 레이어에도(놓을 때 한 번)
         if (_editing && _ed.Tool == AnimTool.Pivot && _ed.Selected is { } moved) _ed.PushPivotToSource(moved);
         _panning = _editing = false;
+        _attachDrag = null;
         e.Pointer.Capture(null);
         UpdateHover(e.GetPosition(this));
     }

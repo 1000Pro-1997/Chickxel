@@ -544,6 +544,16 @@ public sealed partial class AssetStore
     }
 
     /// <summary>
+    /// VFX를 저장한다(<paramref name="id"/>가 VFX 에셋이면 그 자리의 값을 바꾸고 — 작성자·상점 연결은 그대로 — 아니면 새로 더함). 값은 지금 모습의 사본이다.
+    /// 에셋으로 쓸 수 없는 효과(<see cref="Vfx.VfxAssetFormat.Validate"/>)면 <see cref="InvalidDataException"/>.
+    /// </summary>
+    public AssetEntry SaveVfx(string? id, Vfx.VfxEffect effect)
+    {
+        Vfx.VfxAssetFormat.Validate(effect);
+        return SaveData(AssetKinds.Vfx, new Vfx.VfxAsset(id ?? "", effect.Clone()), favorite: null, scene: null, sceneChanges: false);
+    }
+
+    /// <summary>
     /// 모양 펜 세트를 저장한다(<paramref name="id"/>가 모양 펜 세트 에셋이면 그 자리의 값을 바꾸고 — 작성자·상점 연결은 그대로 — 아니면 새로 더함).
     /// 값은 세트의 지금 모습을 떠 둔 사본이다(<see cref="ShapeSetAsset.From"/>). 에셋으로 쓸 수 없는 세트(<see cref="ShapeSetAssetFormat.Validate"/>)면 <see cref="InvalidDataException"/>.
     /// </summary>
@@ -830,6 +840,7 @@ public sealed partial class AssetStore
         ShapeSetAsset shapes => new ShapeSetAsset(id, ShapeSetAssetFormat.Copy(shapes.Set, id)),
         BrushAsset brush => BrushAsset.From(brush.Preset, id),
         BrushTipAsset tip => tip with { Id = id },
+        Vfx.VfxAsset vfx => vfx with { Id = id },
         _ => data,
     };
 

@@ -2,6 +2,15 @@
 
 Bu dosya, CHANGELOG.md dosyasının (İngilizce asıl metin) aynı sürüm başlıklarını kullanan çevirisidir.
 
+## v1.14.175-beta.1 (2026-12-26)
+
+### VFX (beta)
+- Düzenleyicide parçacık efektleri oluşturun ve bunları canlı olarak önizleyin.
+- VFX efektlerini animasyonlara ekleyin ve piksel kareleri veya motor parçacıkları olarak Unity ya da Godot’a aktarın.
+
+### Bilinen hatalar
+- VFX dışa aktarılırken hata oluşabilir.
+
 ## v1.14.174 (2026-12-24)
 
 ### Ağır efektler artık uygulamayı dondurmuyor
