@@ -185,4 +185,113 @@
   <data name="RewardSlot_NameStyle" xml:space="preserve"><value>Name effect</value></data>
   <data name="Login_BrowserDone" xml:space="preserve"><value>You are signed in to Chickxel. You can close this window.</value></data>
   <data name="Login_BrowserFailed" xml:space="preserve"><value>Sign-in failed. Return to Chickxel and try again.</value></data>
+  <data name="Aseprite_InvalidFile" xml:space="preserve"><value>Not an Aseprite file, or its header is damaged.</value></data>
+  <data name="Aseprite_Truncated" xml:space="preserve"><value>The Aseprite file ends unexpectedly (it was not copied completely or is damaged).</value></data>
+  <data name="Aseprite_UnsupportedDepth" xml:space="preserve"><value>Unknown color depth in the Aseprite file: {depth} bits (only 32, 16 and 8 bits can be opened).</value></data>
+  <data name="Aseprite_InvalidSize" xml:space="preserve"><value>An Aseprite canvas of {width}×{height} cannot be opened (each side 1 to {max} px).</value></data>
+  <data name="Aseprite_NoFrames" xml:space="preserve"><value>The Aseprite file has no frames.</value></data>
+  <data name="Aseprite_InvalidFrame" xml:space="preserve"><value>The header of frame {frame} in the Aseprite file is damaged.</value></data>
+  <data name="Aseprite_InvalidChunk" xml:space="preserve"><value>Frame {frame} of the Aseprite file contains data whose length does not match.</value></data>
+  <data name="Aseprite_PaletteTooLarge" xml:space="preserve"><value>The Aseprite palette is too large: {count} colors (up to {max}).</value></data>
+  <data name="Aseprite_TooManyLayers" xml:space="preserve"><value>The Aseprite file has too many layers (up to {max}).</value></data>
+  <data name="Aseprite_TooDeep" xml:space="preserve"><value>The groups in the Aseprite file are nested too deeply (up to {max} levels).</value></data>
+  <data name="Aseprite_CelTooLarge" xml:space="preserve"><value>A cel or tile of {width}×{height} in the Aseprite file cannot be opened (each side up to {max} px).</value></data>
+  <data name="Aseprite_TooMuchData" xml:space="preserve"><value>The image data in the Aseprite file is too large (more than {limit} MB when unpacked).</value></data>
+  <data name="Aseprite_BadImageData" xml:space="preserve"><value>The image data of frame {frame} in the Aseprite file cannot be unpacked (the compressed data is damaged or incomplete).</value></data>
+  <data name="Aseprite_DocumentTooLarge" xml:space="preserve"><value>This Aseprite file is too large to turn into a document (canvas {width}×{height}, cel images total more than {limit} MB).</value></data>
+  <data name="Aseprite_Warn_Indexed" xml:space="preserve"><value>The indexed-color document was imported as RGBA colors (its {count}-color palette remains only in the pixels).</value></data>
+  <data name="Aseprite_Warn_BlendModes" xml:space="preserve"><value>{count} layer(s) with a blend mode were imported in Normal mode: {names}</value></data>
+  <data name="Aseprite_Warn_Tilemaps" xml:space="preserve"><value>{count} tilemap layer(s) were expanded into normal layer pixels (the tileset link is not kept).</value></data>
+  <data name="Aseprite_Warn_MissingTilesets" xml:space="preserve"><value>Tilemap layers left empty because the tileset image is not inside the file: {names}</value></data>
+  <data name="Aseprite_Warn_ReferenceLayers" xml:space="preserve"><value>{count} reference layer(s) were not imported.</value></data>
+  <data name="Aseprite_Warn_ZIndex" xml:space="preserve"><value>Cel z-index (per-frame draw order changes) was not imported. Layers are drawn in layer order.</value></data>
+  <data name="Aseprite_Warn_PingPongReverse" xml:space="preserve"><value>Ping-pong reverse tags were imported as ping-pong: {names}</value></data>
+  <data name="Aseprite_Warn_Repeats" xml:space="preserve"><value>Tag repeat counts were not imported (set to no loop): {names}</value></data>
+  <data name="Aseprite_Warn_Slices" xml:space="preserve"><value>{count} slice(s) were not imported.</value></data>
+  <data name="Aseprite_Warn_UserData" xml:space="preserve"><value>{count} user data text(s) were not imported.</value></data>
+  <data name="Aseprite_Warn_BrokenLinks" xml:space="preserve"><value>{count} linked cel(s) pointing to a missing cel were left empty.</value></data>
+  <data name="Aseprite_Warn_Unsupported" xml:space="preserve"><value>{count} layer(s) or cel(s) in a format this version does not know were not imported.</value></data>
+  <data name="Aseprite_Warn_PixelRatio" xml:space="preserve"><value>The pixel aspect ratio {width}:{height} was not imported (pixels are shown square).</value></data>
+  <data name="Aseprite_Warn_ColorProfile" xml:space="preserve"><value>The color profile (ICC or gamma) was not applied. Color values are used as written in the file.</value></data>
+  <data name="Aseprite_Warn_IndexedAlpha" xml:space="preserve"><value>Indexed documents cannot hold semi-transparent pixels, so {count} semi-transparent pixel(s) were made opaque (alpha 128 or more) or transparent.</value></data>
+  <data name="Aseprite_Warn_PaletteDuplicates" xml:space="preserve"><value>The document palette cannot hold the same color twice, so {count} duplicate palette entry(ies) were removed (later entries move up).</value></data>
+  <data name="Aseprite_Warn_GroupBlending" xml:space="preserve"><value>Blend-mode layers inside a group also blend with artwork outside the group (Aseprite blends them only within the group): {names}</value></data>
+  <data name="Aseprite_Warn_UserDataColors" xml:space="preserve"><value>{count} color(s) attached to the document, layers or cels (user data colors) were not imported.</value></data>
+  <data name="Aseprite_Warn_UserDataProperties" xml:space="preserve"><value>{count} user data properties table(s) (values used by extensions) were not imported.</value></data>
+  <data name="Psd_InvalidFile" xml:space="preserve"><value>This is not a PSD file.</value></data>
+  <data name="Psd_UnsupportedVersion" xml:space="preserve"><value>Unsupported PSD version: {version}</value></data>
+  <data name="Psd_Truncated" xml:space="preserve"><value>The PSD data ends unexpectedly.</value></data>
+  <data name="Psd_InvalidHeader" xml:space="preserve"><value>The PSD header is invalid.</value></data>
+  <data name="Psd_ImageTooLarge" xml:space="preserve"><value>The image is too large: {width}x{height} (up to {max} per side)</value></data>
+  <data name="Psd_UnsupportedColorMode" xml:space="preserve"><value>Unsupported PSD color mode: {mode}</value></data>
+  <data name="Psd_UnsupportedDepth" xml:space="preserve"><value>Unsupported PSD bit depth: {depth}</value></data>
+  <data name="Psd_TooManyLayers" xml:space="preserve"><value>Too many layers: {count} (up to {max})</value></data>
+  <data name="Psd_InvalidLayer" xml:space="preserve"><value>Layer record {index} is invalid.</value></data>
+  <data name="Psd_ChannelLength" xml:space="preserve"><value>The channel length of layer '{name}' does not match its image size.</value></data>
+  <data name="Psd_BadCompression" xml:space="preserve"><value>Unsupported PSD compression method: {value}</value></data>
+  <data name="Psd_BadRle" xml:space="preserve"><value>The RLE-compressed image data is invalid.</value></data>
+  <data name="Psd_BadZip" xml:space="preserve"><value>The ZIP-compressed image data is invalid.</value></data>
+  <data name="Psd_TooManyPixels" xml:space="preserve"><value>The layer images are too large: {pixels} pixels in total (up to {max})</value></data>
+  <data name="Psd_TooDeep" xml:space="preserve"><value>The groups in the PSD are nested too deeply (up to {max} levels).</value></data>
+  <data name="Psd_NoImage" xml:space="preserve"><value>The PSD has no image to read.</value></data>
+  <data name="Psd_WarnColorMode" xml:space="preserve"><value>{mode} colors were converted to RGB without a color profile. Colors and translucent blending may differ from the original.</value></data>
+  <data name="Psd_WarnDepth" xml:space="preserve"><value>{depth}-bit channels were reduced to 8 bits.</value></data>
+  <data name="Psd_WarnDepth32" xml:space="preserve"><value>32-bit (HDR) colors were reduced to 8 bits. Translucent blending may differ from the original.</value></data>
+  <data name="Psd_WarnClipping" xml:space="preserve"><value>{count} clipping-mask layer(s) were imported without clipping.</value></data>
+  <data name="Psd_WarnMasks" xml:space="preserve"><value>{count} layer mask(s) were not applied.</value></data>
+  <data name="Psd_WarnVectorMasks" xml:space="preserve"><value>{count} vector mask(s) were not applied.</value></data>
+  <data name="Psd_WarnEffects" xml:space="preserve"><value>{count} layer(s) with layer styles were imported without the styles.</value></data>
+  <data name="Psd_WarnAdjustments" xml:space="preserve"><value>{count} adjustment layer(s) were not imported.</value></data>
+  <data name="Psd_WarnNoPixels" xml:space="preserve"><value>{count} layer(s) without pixels (fill, shape, etc.) were not imported.</value></data>
+  <data name="Psd_WarnText" xml:space="preserve"><value>{count} text layer(s) were imported as pixels (the text cannot be edited).</value></data>
+  <data name="Psd_WarnSmartObjects" xml:space="preserve"><value>{count} smart object(s) were imported as pixels.</value></data>
+  <data name="Psd_WarnCropped" xml:space="preserve"><value>The far-outside parts of {count} layer(s) were cropped.</value></data>
+  <data name="Psd_WarnExtraChannels" xml:space="preserve"><value>{count} alpha/spot channel(s) were not imported.</value></data>
+  <data name="Psd_WarnTight" xml:space="preserve"><value>The document is large, so every layer was imported as a positioned layer (its own area size).</value></data>
+  <data name="Psd_WarnBlendSubstituted" xml:space="preserve"><value>{count} layer(s) use a blend mode that Chickxel doesn't have and were imported with the closest mode: {layers}</value></data>
+  <data name="Psd_WarnGroupBlending" xml:space="preserve"><value>Blend modes inside {count} group(s) may mix differently than in Photoshop: {layers}</value></data>
+  <data name="Psd_WarnVectorAsPixels" xml:space="preserve"><value>{count} vector mask(s) were imported as mask layers (pixels).</value></data>
+  <data name="Psd_WarnMaskDensity" xml:space="preserve"><value>The density of {count} layer mask(s) used together with a vector mask was not applied.</value></data>
+  <data name="Psd_WarnMaskFeather" xml:space="preserve"><value>The feather (edge blur) of {count} mask(s) was not applied.</value></data>
+  <data name="Psd_WarnMaskHidesAll" xml:space="preserve"><value>{count} layer(s) fully hidden by their mask were imported as hidden layers.</value></data>
+  <data name="EngineImport_UnknownFile" xml:space="preserve"><value>Not an engine animation file: {name}</value></data>
+  <data name="EngineImport_FileMissing" xml:space="preserve"><value>File not found: {name}</value></data>
+  <data name="EngineImport_FileTooLarge" xml:space="preserve"><value>The file is too large: {name}</value></data>
+  <data name="EngineImport_UnityNotText" xml:space="preserve"><value>Files that Unity saved in binary form can't be read: {name}. In Unity, set Project Settings &gt; Editor &gt; Asset Serialization to Force Text and save again.</value></data>
+  <data name="EngineImport_UnityUnreadable" xml:space="preserve"><value>Could not read the Unity file: {name}</value></data>
+  <data name="EngineImport_NoObjects" xml:space="preserve"><value>There are no objects: {name}</value></data>
+  <data name="EngineImport_NoClip" xml:space="preserve"><value>Not an animation clip: {name}</value></data>
+  <data name="EngineImport_TooManyObjects" xml:space="preserve"><value>There are too many objects, or the hierarchy is too deep.</value></data>
+  <data name="EngineImport_TooManyAnimations" xml:space="preserve"><value>There are too many animations.</value></data>
+  <data name="EngineImport_TooManyKeys" xml:space="preserve"><value>There are too many keys: {name}</value></data>
+  <data name="EngineImport_TooManyPictures" xml:space="preserve"><value>There are too many pictures, or they are too large.</value></data>
+  <data name="EngineImport_TooLong" xml:space="preserve"><value>The animation is too long.</value></data>
+  <data name="EngineImport_GodotSyntax" xml:space="preserve"><value>The Godot scene can't be read (line {line}).</value></data>
+  <data name="EngineImport_GodotNotScene" xml:space="preserve"><value>Not a Godot text scene (.tscn): {name}</value></data>
+  <data name="EngineImport_GodotOldFormat" xml:space="preserve"><value>Only scenes saved by Godot 4 can be opened: {name}</value></data>
+  <data name="EngineImport_GodotUnreadable" xml:space="preserve"><value>Could not read the Godot scene: {name}</value></data>
+  <data name="EngineImport_Warning_TextureMissing" xml:space="preserve"><value>Picture file not found, left empty: {name}</value></data>
+  <data name="EngineImport_Warning_TextureUnreadable" xml:space="preserve"><value>The file can't be read, left empty: {name}</value></data>
+  <data name="EngineImport_Warning_SpriteMissing" xml:space="preserve"><value>Sprite not found, left empty: {guid}</value></data>
+  <data name="EngineImport_Warning_PixelsPerUnit" xml:space="preserve"><value>Sprites with a different Pixels Per Unit ({from}) were resized to the scene's unit ({to}).</value></data>
+  <data name="EngineImport_Warning_Tint" xml:space="preserve"><value>Sprite color (tint) is not imported (opacity only).</value></data>
+  <data name="EngineImport_Warning_DrawMode" xml:space="preserve"><value>Sliced and Tiled draw modes are imported as plain sprites.</value></data>
+  <data name="EngineImport_Warning_NestedPrefab" xml:space="preserve"><value>Nested prefabs and scenes (VFX and so on) are skipped: {name}</value></data>
+  <data name="EngineImport_Warning_Particles" xml:space="preserve"><value>Particles and trails are skipped.</value></data>
+  <data name="EngineImport_Warning_Mesh" xml:space="preserve"><value>3D meshes are skipped.</value></data>
+  <data name="EngineImport_Warning_Skinning" xml:space="preserve"><value>Bone skinning (Sprite Skin) is skipped. Sprites are imported without deformation.</value></data>
+  <data name="EngineImport_Warning_OtherAnimators" xml:space="preserve"><value>There are several Animators. Only the first is imported: {name}</value></data>
+  <data name="EngineImport_Warning_BlendTree" xml:space="preserve"><value>Blend trees are imported as one animation per clip.</value></data>
+  <data name="EngineImport_Warning_Curve" xml:space="preserve"><value>Not imported: {name}</value></data>
+  <data name="EngineImport_Warning_Script" xml:space="preserve"><value>Curves on script properties are skipped.</value></data>
+  <data name="EngineImport_Warning_Humanoid" xml:space="preserve"><value>Humanoid animation is skipped.</value></data>
+  <data name="EngineImport_Warning_NoPrefab" xml:space="preserve"><value>No prefab using this clip was found, so only the objects named in the curves were created (starting pose and sprites come from the curves).</value></data>
+  <data name="EngineImport_Warning_ClipMissing" xml:space="preserve"><value>The clip can't be read and is skipped: {name}</value></data>
+  <data name="EngineImport_Warning_ObjectMissing" xml:space="preserve"><value>The object a curve points to doesn't exist, skipped: {path}</value></data>
+  <data name="EngineImport_Warning_NoAnimations" xml:space="preserve"><value>There is no animation, so only the objects were imported.</value></data>
+  <data name="EngineImport_Warning_OutsideProject" xml:space="preserve"><value>Files outside the project are not read: {path}</value></data>
+  <data name="EngineImport_Warning_Texture" xml:space="preserve"><value>Texture type not imported: {type}</value></data>
+  <data name="EngineImport_Warning_NodeType" xml:space="preserve"><value>Nodes that can't be drawn are imported as empty objects: {type}</value></data>
+  <data name="EngineImport_Warning_ExternalAnimations" xml:space="preserve"><value>Animations saved in files outside the scene are not imported.</value></data>
+  <data name="EngineImport_Warning_EventArguments" xml:space="preserve"><value>Only one text, integer or decimal argument of the event {name} is carried over (its other arguments are not imported).</value></data>
 </root>

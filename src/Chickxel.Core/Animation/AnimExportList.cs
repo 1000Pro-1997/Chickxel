@@ -15,8 +15,8 @@ public sealed class AnimExportEntry
     /// <summary>내보낼 애니메이션 이름들(null = 모두 — 나중에 더한 애니메이션도). 그림 파일 형식에서만 씀.</summary>
     public List<string>? Actions { get; set; }
     public bool OnSave { get; set; }
-    /// <summary>엔진 내보내기에서 VFX를 옮기는 방식(기본 픽셀 프레임 — 치킥셀에서 보이는 그대로, 값이 없는 예전 파일도). 그림 파일 형식에서는 쓰지 않음.</summary>
-    public AnimVfxMode VfxMode { get; set; } = AnimVfxMode.Pixels;
+    /// <summary>엔진 내보내기에서 VFX를 옮기는 방식(기본 치킥셀 런타임 — 엔진 안에서 치킥셀과 같게 돌림, 값이 없는 예전 파일도). 그림 파일 형식에서는 쓰지 않음.</summary>
+    public AnimVfxMode VfxMode { get; set; } = AnimVfxMode.Runtime;
 
     public bool IsEngine => Kind is AnimExportKind.Unity or AnimExportKind.Godot;
 

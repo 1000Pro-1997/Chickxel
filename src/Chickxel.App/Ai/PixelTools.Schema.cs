@@ -22,7 +22,9 @@ public sealed partial class PixelTools
             "(bottom to top; a layer's descendants are the layers directly below it, and children draw ABOVE their parent's own picture), canvasPivot {pivot (the canvas's own base pivot), framePivots, representative ({layer,name} " +
             "whose pivot is the canvas pivot, or null), effective {x,y,frame,px} (the export pivot of the current frame)}, " +
             "tags, current {frame,layer}, editScope (only when the user limited this turn to the current file: change only this document, never open or create other files), " +
-            "primary/secondary color, palette (only when the user limited drawing to palette colors), dirty flag, selection bounds, current folder. " +
+            "primary/secondary color, palette (only when the user limited drawing to palette colors), dirty flag, selection bounds, current folder, " +
+            "colorMode (\"rgb\" or \"indexed\") and documentPalette (the palette saved in the document, slot order, only when it has colors). In indexed color mode every pixel you draw is " +
+            "stored as the nearest documentPalette color (alpha below 128 becomes transparent, otherwise opaque), so pick colors from documentPalette. " +
             "Call this first. Works without an open project.",
             new JsonObject()),
         Tool("get_image",
@@ -175,14 +177,17 @@ public sealed partial class PixelTools
             "Add an empty normal layer on top of all layers; it becomes the current layer. Returns its index.",
             new JsonObject { ["name"] = Str("Layer name (default: automatic).") }),
         Tool("set_layer",
-            "Change a layer's name, visibility, opacity and/or pivot (any layer kind). pivot_x/pivot_y set the base pivot (frames without their own pivot), " +
-            "or with pivot_from_frame the pivot from that frame on. The export (canvas) pivot is set with set_canvas_pivot. One undo step.",
+            "Change a layer's name, visibility, opacity, blend mode, clipping, mask role and/or pivot (any layer kind). pivot_x/pivot_y set the base pivot " +
+            "(frames without their own pivot), or with pivot_from_frame the pivot from that frame on. The export (canvas) pivot is set with set_canvas_pivot. One undo step.",
             WithLayerPivotProps(new JsonObject
             {
                 ["layer"] = Int("Layer index (0 = bottom).", 0),
                 ["name"] = Str("New name."),
                 ["visible"] = Bool("Show or hide the layer."),
                 ["opacity"] = Int("Opacity 0-255.", 0, 255),
+                ["blend"] = Enum("Blend mode: how the layer (with its children) mixes with the picture below (default normal).", BlendNames),
+                ["clip"] = Bool("Clip to the layer below: show only where the nearest non-clipped sibling below (or the parent's own picture) is drawn."),
+                ["mask"] = Bool("Mask layer: not drawn; the sibling right below it shows only where this layer has opaque pixels."),
             }),
             "layer"),
         Tool("set_current",
@@ -366,7 +371,9 @@ public sealed partial class PixelTools
             "Save the open project to its file (and export the sheet if the project is set up to). Fails if it has never been saved.",
             new JsonObject()),
         Tool("open_file",
-            "Open a file in a new tab: a .chickxel project, a .png image, or another image/animation (JPG, BMP, GIF, WebP, APNG, ICO — one frame per image frame) " +
+            "Open a file in a new tab: a .chickxel project, a .png image, or another image/animation (JPG, BMP, GIF, WebP, APNG, ICO — one frame per image frame), " +
+            "an Aseprite document (.aseprite, .ase — layers, groups, linked cels, frame durations, tags, blend modes, the palette (indexed files open as indexed documents), " +
+            "slices (as regions) and layer/tag/slice user data are kept; the result lists what could not be kept, such as cel z-index) " +
             "or video (MP4, WebM, MOV, MKV, AVI; needs ffmpeg, default import settings) as a new unsaved document. Relative paths are resolved against the current folder.",
             new JsonObject { ["path"] = Str("File path.") },
             "path"),

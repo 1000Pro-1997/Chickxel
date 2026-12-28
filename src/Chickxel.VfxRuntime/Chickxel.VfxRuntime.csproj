@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    치킥셀 VFX 런타임: 게임 엔진 안에서 VFX를 치킥셀과 같게 돌리는 라이브러리(Unity 애니메이션 내보내기가 ChickxelVfx.cs와 함께 프로젝트에 넣음).
+    Chickxel.Core의 VFX 시뮬레이션 파일을 그대로 함께 컴파일한다(한 원본 — 같은 픽셀). 엔진(Unity Mono·IL2CPP)이 읽도록 .NET Standard 2.1,
+    .NET Standard 2.1에 없는 API(System.Text.Json·System.Drawing 등)는 여기 파일에서 쓰지 않는다. Chickxel.Core가 만든 DLL을 리소스로 품는다.
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>ChickxelVfxRuntime</AssemblyName>
+    <RootNamespace>Chickxel.Core.Vfx</RootNamespace>
+    <Deterministic>true</Deterministic>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- 엔진 런타임임을 나타냄(공유 파일은 조건부 컴파일을 쓰지 않지만 폴리필이 Core와 겹치지 않게). -->
+    <DefineConstants>$(DefineConstants);CHICKXEL_VFX_RUNTIME</DefineConstants>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Chickxel.Core\Model\Color32.cs" Link="Shared\Color32.cs" />
+    <Compile Include="..\Chickxel.Core\Vfx\VfxModel.cs" Link="Shared\VfxModel.cs" />
+    <Compile Include="..\Chickxel.Core\Vfx\VfxLook.cs" Link="Shared\VfxLook.cs" />
+    <Compile Include="..\Chickxel.Core\Vfx\VfxSimulation.cs" Link="Shared\VfxSimulation.cs" />
+    <Compile Include="..\Chickxel.Core\Vfx\VfxSimulation.Render.cs" Link="Shared\VfxSimulation.Render.cs" />
+    <Compile Include="..\Chickxel.Core\Vfx\VfxNoise.cs" Link="Shared\VfxNoise.cs" />
+    <Compile Include="..\Chickxel.Core\Vfx\VfxRandom.cs" Link="Shared\VfxRandom.cs" />
+    <Compile Include="..\Chickxel.Core\Vfx\VfxBuiltinTextures.cs" Link="Shared\VfxBuiltinTextures.cs" />
+    <Compile Include="..\Chickxel.Core\Vfx\VfxBinary.cs" Link="Shared\VfxBinary.cs" />
+    <Compile Include="..\Chickxel.Core\Vfx\VfxRuntime.cs" Link="Shared\VfxRuntime.cs" />
+  </ItemGroup>
+
+</Project>

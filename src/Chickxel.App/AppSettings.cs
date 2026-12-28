@@ -62,6 +62,8 @@ public sealed class AppSettings
     public Dictionary<string, VfxExportSetting> VfxExports { get; set; } = new();
     /// <summary>애니메이션 작업 화면에서 재생할 때 프레임 사이도 이어 그리는지(끄면 초당 프레임대로 한 칸씩 — 그림으로 만든 결과와 같음).</summary>
     public bool AnimSmoothPlayback { get; set; } = true;
+    /// <summary>애니메이션 작업 화면에서 재생할 때 소리 마커의 소리를 들려주는지(재생 줄의 스피커 단추).</summary>
+    public bool AnimEventSounds { get; set; } = true;
     /// <summary>애니메이션 작업 화면의 재생 줄·타임라인을 창 폭 전체로 넓혀 양옆 칸 아래까지 펼쳤는지.</summary>
     public bool AnimWideTimeline { get; set; }
     /// <summary>애니메이션 작업 화면 왼쪽 가져오기 칸(파일·열린 문서)을 펴 두었는지(도구 막대 맨 위 폴더 단추로 접고 폄 — 그리기 화면의 파일 칸처럼).</summary>
@@ -80,6 +82,11 @@ public sealed class AppSettings
     public string? AnimLastFile { get; set; }
     /// <summary>애니메이션 작업 화면 탭에 열려 있던 애니메이션 파일들(탭 차례 — 다음에 켜면 다시 엶).</summary>
     public List<string>? AnimOpenFiles { get; set; }
+    /// <summary>
+    /// 애니메이션 작업 화면에서 최근에 쓴 파일(오브젝트로 넣은 그림·문서, 열거나 저장한 애니메이션 파일 — 최근 것부터 <see cref="MaxRecent"/>개).
+    /// 가져오기 칸의 '최근 사용' 탭이 이 목록 다음에 <see cref="RecentFiles"/>를 이어 보인다.
+    /// </summary>
+    public List<string> AnimRecentFiles { get; set; } = new();
     /// <summary>애니메이션 인스펙터의 위치·회전·크기 값을 글로벌(장면 기준 — 부모 변형을 더함)로 보이고 고치는지(끄면 로컬 — 부모 기준 값).</summary>
     public bool AnimGlobalPosition { get; set; }
     public bool AnimGlobalRotation { get; set; }
@@ -125,6 +132,8 @@ public sealed class AppSettings
     public int Zoom { get; set; } = 8;
     public bool ShowPixelGrid { get; set; } = true;
     public bool ShowPivot { get; set; } = true;
+    /// <summary>캔버스에 영역(히트박스·액션 포인트) 보이기.</summary>
+    public bool ShowRegions { get; set; } = true;
     public bool ShowTileGrid { get; set; }
     public OutsideImageView OutsideView { get; set; } = OutsideImageView.Translucent;
     public bool TiledMode { get; set; }
@@ -404,6 +413,15 @@ public sealed class AppSettings
     /// <summary>초당 프레임 수(FPS 방식일 때).</summary>
     public int GifFps { get; set; } = Chickxel.Core.IO.GifTiming.DefaultFps;
 
+    // 타임랩스(그리는 과정 기록)
+    /// <summary>
+    /// 새 문서(새로 만들거나 그림 파일에서 연 문서)에서 그리는 과정을 기록할지. 문서마다 타임랩스 내보내기 창에서 켜고 끈다.
+    /// 기본 끔: 기록은 프로젝트 파일에 들어가 파일이 최대 16MB까지 커지고(깃 저장소·동기화 폴더의 .chickxel이 저장할 때마다 통째로 바뀜) 획마다 한 장을 찍는 일이 더해지므로, 쓰려는 사람이 켠다.
+    /// </summary>
+    public bool RecordTimelapse { get; set; }
+    /// <summary>타임랩스 내보내기 창에서 마지막으로 쓴 설정.</summary>
+    public TimelapseExportSettings TimelapseExport { get; set; } = new();
+
     // 팔레트 색으로 변환(마지막으로 쓴 값, 앱 전체)
     /// <summary>색 고르는 규칙.</summary>
     public Chickxel.Core.Edit.PaletteMatchRule PaletteConvertRule { get; set; }
@@ -475,6 +493,15 @@ public sealed class AppSettings
 
     [JsonIgnore]
     public TimeSpan AutoSaveDelay => TimeSpan.FromSeconds(Math.Clamp(AutoSaveIdleSeconds, MinAutoSaveDelay, MaxAutoSaveDelay));
+
+    /// <summary>
+    /// 복구 저장(기본 켬): 디스크에 프로젝트 파일이 없는 문서(저장한 적 없는 새 문서·아직 .chickxel이 없는 가져온 그림)를 편집이 멈출 때마다
+    /// 앱 설정 폴더에 따로 저장하고, 저장하지 않고 닫으면 <see cref="RecoveryKeepDays"/>일 동안 보관한다(<see cref="RecoveryKeeper"/>).
+    /// </summary>
+    public bool RecoverySave { get; set; } = true;
+    /// <summary>되살리지 않은 복구 저장 문서를 두는 기간(일). 0 = 제한 없음.</summary>
+    public int RecoveryKeepDays { get; set; } = Chickxel.Core.IO.RecoveryStore.DefaultKeepDays;
+    public const int MaxRecoveryKeepDays = 3650;
 
     // 업데이트
     /// <summary>시작할 때마다 새 버전을 자동으로 확인(배포판만, 새 버전이면 업데이트 창). 도움말 > 업데이트 확인은 이 설정과 관계없이 확인한다.</summary>
@@ -724,7 +751,7 @@ public sealed class AppSettings
     /// </summary>
     private static readonly HashSet<string> KeptOnReset =
     [
-        nameof(RecentFolders), nameof(RecentFiles), nameof(FavoriteFolders), nameof(FavoriteFiles), nameof(PixelateApplyCount), nameof(UsageSeconds), nameof(StarPromptShown),
+        nameof(RecentFolders), nameof(RecentFiles), nameof(AnimRecentFiles), nameof(FavoriteFolders), nameof(FavoriteFiles), nameof(PixelateApplyCount), nameof(UsageSeconds), nameof(StarPromptShown),
         nameof(LastFolder), nameof(OpenTabs),
         nameof(WindowX), nameof(WindowY), nameof(WindowWidth), nameof(WindowHeight), nameof(Maximized), nameof(FilesVisible), nameof(EffectListVisible), nameof(WorkspacesInWindow), nameof(EffectFavorites),
         nameof(LeftWidth), nameof(PaletteWidth), nameof(RightWidth), nameof(BottomHeight), nameof(BrowserTreeHeight), nameof(PreviewHeight), nameof(PixelModelLayout),

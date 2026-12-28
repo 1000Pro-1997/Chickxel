@@ -28,7 +28,7 @@ internal static class AnimationShots
     /// <paramref name="files"/> = 왼쪽 가져오기 칸을 펼칠지(끄면 가운데 칸이 넓어져 재생 줄이 한 줄에 들어감).
     /// <paramref name="preview"/> = 인스펙터 위 미리보기 칸을 펼칠지(끄면 제목 줄만 남아 인스펙터가 길어짐).
     /// </summary>
-    private static (MainForm Main, Window Ed, AnimScene Scene) Open(ShotKit k, string? select = "Weapon", int frame = 10, Action? settings = null, int height = 900, bool files = true, int timeline = 0, bool preview = true)
+    internal static (MainForm Main, Window Ed, AnimScene Scene) Open(ShotKit k, string? select = "Weapon", int frame = 10, Action? settings = null, int height = 900, bool files = true, int timeline = 0, bool preview = true)
     {
         var path = PartsSample.Build(k);
         App.Settings.FilesVisible = true;
@@ -55,13 +55,13 @@ internal static class AnimationShots
         return (main, ed, scene);
     }
 
-    private static AnimObject Obj(AnimScene scene, string name) => scene.Objects.First(o => o.Name == name);
+    internal static AnimObject Obj(AnimScene scene, string name) => scene.Objects.First(o => o.Name == name);
 
     /// <summary>
     /// 키: Character가 오른쪽으로 깡충(X 천천히 시작·멈춤, Y 위로 갔다 내려옴), Head 까딱, Weapon 휘두르기(지나쳤다 돌아옴).
     /// 이 키는 'attack' 애니메이션이고, 키 없는 'walk' 애니메이션이 하나 더 있다(파일 하나에 애니메이션 여럿).
     /// </summary>
-    private static void Keys(AnimScene scene)
+    internal static void Keys(AnimScene scene)
     {
         void Key(string name, AnimProperty p, AnimEase ease, params (int Frame, float Delta)[] keys)
         {
@@ -82,21 +82,21 @@ internal static class AnimationShots
         Key("Weapon", AnimProperty.RotationZ, AnimEase.BackOut, (0, 0), (8, 40), (16, -50), (24, 0));
     }
 
-    private static Control Stage(Window ed) => ShotKit.Get<Control>(ed, "_stage");
-    private static Control Timeline(Window ed) => ShotKit.Get<Control>(ed, "_timeline");
-    private static Control Hierarchy(Window ed) => ShotKit.Get<Control>(ed, "_hierarchy");
+    internal static Control Stage(Window ed) => ShotKit.Get<Control>(ed, "_stage");
+    internal static Control Timeline(Window ed) => ShotKit.Get<Control>(ed, "_timeline");
+    internal static Control Hierarchy(Window ed) => ShotKit.Get<Control>(ed, "_hierarchy");
 
     /// <summary>창 좌표 사각형 여럿을 모두 담는 사각형.</summary>
-    private static Rect Union(Visual top, params Control[] controls)
+    internal static Rect Union(Visual top, params Control[] controls)
         => controls.Select(c => ShotKit.Bounds(c, top)).Aggregate((a, b) => a.Union(b));
 
     /// <summary><paramref name="root"/> 안에서 글자가 <paramref name="text"/>인 단추(보이는 것).</summary>
-    private static Control ButtonWithText(Visual root, string text)
+    internal static Control ButtonWithText(Visual root, string text)
         => ShotKit.All<TextBlock>(root).First(t => t.Text == text && t.IsEffectivelyVisible)
             .GetVisualAncestors().OfType<Button>().First();
 
     /// <summary>애니메이션 화면 전체의 뿌리(단추 줄까지 — 본 창 탭 안에 넣은 내용).</summary>
-    private static Control Root(Window ed) => (Control)ShotKit.Get<Control>(ed, "_shell").Parent!;
+    internal static Control Root(Window ed) => (Control)ShotKit.Get<Control>(ed, "_shell").Parent!;
 
     /// <summary>계층 목록 <paramref name="o"/> 줄의 창 좌표(줄 차례 = 장면 나무 차례 — 모두 펼친 상태).</summary>
     private static Rect HierarchyRow(Window ed, MainForm main, AnimScene scene, AnimObject o)
@@ -147,15 +147,19 @@ internal static class AnimationShots
 
     // ───────────── 그림 넣기 ─────────────
 
-    /// <summary>가져오기 칸(열린 문서)과 계층 위 '그림 넣기' 메뉴: ① 파일 ② 애니메이션 ③ 열린 문서 ④ 넣기 ⑤ 새로 고침 ⑥ 그림 넣기.</summary>
+    /// <summary>
+    /// 가져오기 칸(열린 문서 탭)과 계층 위 '그림 넣기' 메뉴: ① 파일 ② 애니메이션 ③ 열린 문서 ④ 넣기 ⑤ 새로 고침 ⑥ 그림 넣기
+    /// (머리 탭의 넷째 '최근 사용'은 가이드 글을 고칠 때 번호를 더한다).
+    /// </summary>
     [Shot("animation-add")]
     public static void Add(ShotKit k)
     {
         var (main, ed, _) = Open(k, height: 600);
         var importPane = (DockPanel)ShotKit.Get<Control>(ed, "_importPane");
-        var head = (Panel)importPane.Children[0];
-        var toggles = head.Children.OfType<ToggleButton>().ToList();
-        k.Click(toggles[2]);
+        // 머리 탭(그림만): 파일 · 애니메이션 · 열린 문서 · 최근 사용
+        var kinds = ShotKit.All<Chickxel.App.TabStrip>(importPane).First();
+        var tabs = ((Panel)kinds.Child!).Children;
+        kinds.SelectedIndex = 2;
         var docList = ShotKit.Get<ListBox>(ed, "_docList");
         docList.SelectedIndex = 0;
         k.Settle(200);
@@ -168,7 +172,7 @@ internal static class AnimationShots
         var area = Union(main, importPane, hierarchyPane);
         k.Save(main, "animation-add", crop: area, marks:
         [
-            toggles[0], toggles[1], toggles[2], addDoc, refresh, add,
+            tabs[0], tabs[1], tabs[2], addDoc, refresh, add,
         ]);
     }
 

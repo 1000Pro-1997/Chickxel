@@ -2,6 +2,236 @@
 
 Bu dosya, CHANGELOG.md dosyasının (İngilizce asıl metin) aynı sürüm başlıklarını kullanan çevirisidir.
 
+## v1.14.176 (2026-12-28)
+
+### VFX: oyun motorları için parçacık efektleri yapın
+- Atölye sekmesinin yeni **VFX** sayfası (Efektler'in hemen ardında), Unity ve Godot'daki parçacık sistemleri gibi yayıcılardan oyun efektleri (patlama, isabet, kesik, ateş, iyileştirme, aura, hava durumu …) yapar ve siz değerleri değiştirirken canlı oynatır.
+- Her yayıcının yayma (hız, patlamalar, gecikme), ömür, doğma şekli, yön ve sürat, yerçekimi ve diğer kuvvetler, sürtünme, gürültü, dönüş, ömür boyunca boyut ve renk, parçacık resmi (yerleşik şekiller, geçerli katman, belgenin kareleri veya bir PNG; kare animasyonuyla), toplamalı parlama, iz ve alt yayıcı ayarları vardır.
+- **Dışa aktar** motorun kendi varlıklarını yazar: her yayıcı için bir Particle System içeren Unity prefab'ı, GPUParticles2D düğümleri içeren Godot 4 sahnesi ya da işlenmiş bir sprite sayfası. Yeniden dışa aktarınca dosyaların başvuruları korunur.
+- 30 varsayılan efekt (patlama, isabet kıvılcımları, ateş, iyileştirme, yağmur, kar …) alınmış VFX olarak VFX listesinde, Animasyon sekmesinin VFX bölmesinde ve Varlık Yöneticisi'nde hazır gelir. Birini düzenleyince kendi kopyanız kaydedilir; Varlık Yöneticisi'ndeki **Varsayılan VFX'leri geri yükle** silinenleri geri getirir. Önizlemeye bakarak efekt kuran ve ayarlayan bir AI paneli de var.
+- VFX'ler birer varlıktır: Varlık Yöneticisi'nde görünürler, dosya olarak paylaşılabilir veya çevrimiçi mağazada yayımlanabilirler.
+- Bir VFX'i Varlık Yöneticisi'nden veya Animasyon sekmesinden açınca o sayfaya gidersiniz. Atölye sekmesini kendi penceresine ayırınca VFX sayfası da kendi AI düğmesiyle birlikte gelir.
+
+![Atölye sekmesinin VFX sayfası](https://1000pro-1997.github.io/Chickxel/assets/changelog/vfx-page.png)
+
+### İzler, hareket efektleri ve artık görüntüler
+- Yeni **Şerit** yayıcıları efektin geçtiği yolu çizer (kılıç savurmaları, atılma çizgileri); **Mesafe başına** efekt hareket ettikçe yayar (koşu tozu, adım kıvılcımları); **Aktör (artık görüntü)** dokusu efektin bağlı olduğu nesnenin artık görüntülerini oluşturur.
+- VFX önizlemesi, bu efektleri sürüklemeden göstermek için efekti savurma, atılma, daire veya yürüme yolu boyunca hareket ettirebilir; varsayılan VFX'lerden Kılıç İzi, Atılma Artık Görüntüsü, Koşu Tozu, Büyü İzi ve Adım Kıvılcımları kendi yollarıyla açılır.
+- Önizleme karakteri artık Chickxel Village'ın varsayılan civcivi: bacaklarını oynatarak yürür, gittiği yöne bakar ve savurmada elinde bir silah tutar (kısa kılıç, uzun kılıç, katana, balta, mızrak veya büyü asası); iz, silahın ucundan çıkar. Artık görüntüler civcivi kopyalar. Bir hız denetimi (0.25–3×) yürümeyi, savurmayı, atılmayı ve daireyi yavaşlatır veya hızlandırır; ikisi de efektle birlikte kaydedilir.
+
+### Animasyon sekmesi: nesnelere VFX ekleyin
+- Animasyon sekmesinin efekt bölmesi VFX'lerinizi listeler: birini bir nesnenin üzerine bırakarak nesneyi izleyen bir efekt olarak ekleyin (bağlantı noktası, kare aralığı ve ön/arka seçimiyle) ya da Alt tuşunu basılı tutarak veya bir hiyerarşi satırına bırakarak kendi anahtarları olan bir alt VFX nesnesi ekleyin.
+- Bölme artık yalnızca VFX'leri listeler; Kesik izi efekti kaldırıldı. Onun yerine Kılıç İzi VFX'ini kullanın (varsayılan olarak silahın ucuna bağlanır). Var olan animasyon dosyalarındaki kesik izleri dosyayı açtığınızda atılır.
+- Bir animasyondaki VFX'ler onunla birlikte dışa aktarılır: GIF, APNG, kare PNG'leri ve MP4'e çizilir, Unity ve Godot'a ise sonraki iki bölümde anlatıldığı gibi gönderilir.
+
+![Animasyon sekmesinde oynayan VFX'li bir saldırı animasyonu](https://1000pro-1997.github.io/Chickxel/assets/changelog/anim-vfx.gif)
+
+### Unity: VFX'ler oyunda tam olarak Chickxel'deki gibi çalışır
+- Animasyonu Unity'ye dışa aktarmada yeni bir varsayılan VFX modu var: Chickxel çalışma zamanı. Chickxel'in kendi parçacık simülasyonu Unity'nin içinde çalışır ve VFX'i nesnenin gerçek hareketinden çizer; böylece bir VFX Unity'de hareket ederken Chickxel'de hareket ederkenki gibi görünür. İz ve şerit VFX'leri aynı piksellerle iz olarak kalır.
+- Chickxel, çalışma zamanını (ChickxelVfxRuntime.dll ve ChickxelVfx betiği) Unity projesine bir kez, Assets/Chickxel/VfxRuntime altına koyar ve her VFX için bir efekt dosyası (.bytes) yazar. Prefab'da her VFX, nesnesinin altında bir ChickxelVfx düğümüdür; animasyon klipleri onu başlatır ve yaymayı açıp kapatır.
+- Gerçek hareketi izlediği için VFX yalnızca dışa aktarılan klip sırasında değil, oyununuz nesneyi taşıdığında, döndürdüğünde veya ölçeklediğinde de tepki verir.
+- Artık görüntü yayıcıları da çalışır; sahibinin sprite'ını okudukları için Chickxel yazdığı atlasta Read/Write'ı açar.
+- Piksel kareleri ve Motor parçacıkları, dışa aktarma satırının VFX listesinde hâlâ seçilebilir. Godot'da henüz çalışma zamanı yoktur, piksel kareleri kullanılır.
+
+![Aynı animasyon Unity'de Chickxel çalışma zamanıyla çalışırken](https://1000pro-1997.github.io/Chickxel/assets/changelog/anim-vfx-unity.gif)
+
+![Oyun kodu karakteri hareket ettirirken Unity'de aynı animasyon](https://1000pro-1997.github.io/Chickxel/assets/changelog/anim-vfx-unity-move.gif)
+
+### Godot ve Unity: piksel kareleri olarak VFX ve Animasyon sekmesine daha yakın dışa aktarımlar
+- VFX'ler Unity ve Godot'a piksel kareleri olarak gidebilir: her VFX tam olarak Animasyon sekmesinin çizdiği gibi, sahne karesi başına bir sprite olarak işlenir; böylece piksel izleri pikselli kalır ve buz dikenleri gibi efektler Unity Animation penceresinde veya Godot düzenleyicisinde zamanı kaydırırken de görünür. Godot'da bu varsayılandır; Unity'de varsayılan Chickxel çalışma zamanı yerine dışa aktarma penceresinin VFX kutusundan "Piksel kareleri"ni seçin. "Motor parçacıkları" önceki parçacık sistemi dışa aktarımını korur (motorda düzenlenebilir ama farklı görünür).
+- Kameraya doğru itilen nesneler (Konum Z), Animasyon sekmesindeki gibi Unity ve Godot'da da önde çizilir; böylece kılıç ve izi artık gövdenin arkasında kalmaz. Godot'da sıra, animasyon sırasında değiştiğinde de Z'yi izler.
+- Bir animasyon boyunca aynı kalan ama başka yerde farklı olan resim etiketi, konum veya başka bir değer artık o animasyonda tutulur; böylece motor ilk animasyonun kılıç karesini veya önceki animasyondan kalan bir değeri göstermez.
+- Şerit izleri, silah yavaşladığında artık uçta yuvarlak bir nokta bırakmaz. Godot'da ayrıca Chickxel'deki gibi yaşa göre incelip solar ve artık bir kare geriden gelmez.
+- Unity klip anahtar zamanları tam olarak yazılır; Animation penceresinde bir kareye gidince bazen önceki karenin değil, o karenin sprite'ı görünür.
+
+![Aynı animasyon Godot 4'te piksel kareleri VFX'iyle çalışırken](https://1000pro-1997.github.io/Chickxel/assets/changelog/anim-vfx-godot.gif)
+
+### VFX'leri Unity veya Godot'un gösterdiği gibi görün
+- VFX önizlemesinin ve Animasyon sekmesinin üstündeki yeni Chickxel / Unity / Godot anahtarı, efektleri dışa aktarılan efektin o motorda göründüğü gibi gösterir. Ayar iki sekmede ortaktır; dışa aktarımlar ve sprite sayfaları etkilenmez.
+- Unity görünümü: şerit izleri yaşa göre değil uzunlukları boyunca incelir, karışım bir URP projesindeki gibi doğrusal renkte yapılır (yarı saydam kısımlar daha açık görünür), tek yöne bakan geniş şekiller dışa aktarılan parçacık sistemi gibi yayılır ve Animasyon sekmesi ilk karenin çizim sırasını korur.
+- Godot görünümü: mesafeye göre yayma VFX dışa aktarımlarında yoktur (animasyon dışa aktarımlarında sabit bir hıza çevrilir), parçacık izleri parçacık resminin yerini alır, sürtünme ve dışa doğru sürat dışa aktarılan sahnedeki gibi davranır.
+- İki motor görünümü de artık görüntü yayıcılarını gizler (motorlarda böyle bir özellik yoktur) ve bir patlamayı, 0 zamanı dahil, sırası gelen karede gösterir. Parçacıklar her motorda yine farklı rastgele sayılar kullanır; bu yüzden yalnızca stil, zamanlama ve şekiller eşleşir.
+
+### Animasyonu dışa aktarmada akıcı motor önizlemesi
+- Unity ve Godot dışa aktarımlarında, Animasyonu dışa aktar penceresindeki önizleme artık motorun oynattığı gibi oynar: sprite'lar her seferinde tam bir piksel atlamak yerine saniyede 50 kareyle piksel hücreleri arasında hareket eder, döner ve ölçeklenir.
+- GIF, PNG ve sprite sayfası dışa aktarımlarının önizlemesi yine tam olarak dosyaya yazılan kareleri gösterir.
+
+### VFX dışa aktarma piksel sürümünü de yazar ve hemen çalışır
+- Bir VFX'i Unity veya Godot'a dışa aktarmak artık varsayılan olarak **piksel sürümünü** de yazar: efekt, önizlemedeki gibi piksel karelerine işlenir; dilimlenmiş bir sprite sayfası, bir animasyon ve yerleştirmeye hazır bir nesne (SpriteRenderer ve Animator içeren Unity prefab'ı ya da Godot AnimatedSprite2D sahnesi) olarak gelir. Dosyalarının adı `_pixelart` ile biter.
+- Bunu dışa aktarma penceresindeki **Piksel sürümünü de dışa aktar** seçeneğiyle kapatabilir, kare hızını da orada ayarlayabilirsiniz. Parçacık dosyaları eskisi gibi yazılır.
+- İlk kullanımda dışa aktarma klasörü doldurulur: en son Unity projenizin Assets/VFX klasörü, en son Godot projenizin vfx klasörü ya da Documents/Chickxel/VFX. Bulunmayan bir klasör artık uyarı olarak gösterilir.
+- Dışa aktarma hedefini değiştirince artık bazen önceki hedefin dosya listesi kalmıyor.
+
+### Animasyon sekmesinde olay ve ses işaretçileri
+- Zaman çizelgesinin en üstünde bir olay satırı var. İşaretçi eklemek için boş bir yere çift tıklayın, sağ tık menüsünü veya oynatma çubuğundaki bayrak düğmesini kullanın; işaretçileri anahtarlar gibi sürükleyin, birkaçını seçip kopyalayın, yapıştırın veya silin (geri alınabilir).
+- Denetçi, seçili işaretçinin adını, değerini (metin, tam sayı veya ondalık), türünü (olay veya ses) ve ses dosyasını (WAV, OGG veya MP3) ayarlar.
+- Oynatma sırasında oynatma başı üzerlerinden geçerken işaretçiler yanar ve ses işaretçileri seslerini çalar. Oynatma çubuğundaki hoparlör düğmesi sesi kapatır (duyulabilen biçimler: Windows'ta WAV, macOS'ta WAV ve MP3, Linux'ta WAV ve OGG).
+- Unity'ye dışa aktarma, klibin Animation Event'lerini ve prefab'a bir alıcı betik `{name}Events.cs` yazar (her adı ve değeri EventFired ve onEvent üzerinden bildirir, ses işaretçilerini bir AudioSource ile çalar). Ses dosyaları dışa aktarma klasörüne kopyalanır.
+- Godot'a dışa aktarma, sahnenin kök düğümünün `anim_event(event_name, value)` sinyalini yaymasını sağlar; ses işaretçileri bir AudioStreamPlayer ses izi üzerinden çalar. GIF, APNG, PNG ve MP4 dışa aktarımları ne işaretçi ne de ses içerir.
+
+![Animasyon sekmesi zaman çizelgesinde olay ve ses işaretçileri](https://1000pro-1997.github.io/Chickxel/assets/changelog/anim-events.png)
+
+### Animasyon: Unity ve Godot animasyonlarını yeniden açın
+- Animasyon sekmesindeki **Motor dosyası aç**, bir Unity prefab'ının, klibinin veya controller'ının ya da bir Godot 4 sahnesinin (.tscn) animasyonunu yeni bir animasyon olarak açar. Dosyaya dosya tarayıcısında çift tıklamak veya dosyayı bırakmak da olur.
+- Nesne ağacını, konum, dönüş, ölçek, etkinlik ve opaklık anahtarlarını, sprite değişimlerini ve birden çok animasyonu getirir. Anahtarlar arasındaki biçim eşleşen yumuşatmaya, eşleşen yoksa elle ayarlanmış bir eğriye dönüşür.
+- Kliplerdeki Animation Event'ler ile Godot yöntem ve ses izleri olay ve ses işaretçileri olarak gelir. Chickxel'den dışa aktarılan dosyalar işaretçi adlarını, değerlerini ve ses dosyalarını geri alır; motorda oluşturulan olaylar işlev adlarını ve bir bağımsız değişkeni getirir.
+- Chickxel'den dışa aktarılan dosyalarda ve motorda yapılmış 2D prefab ve sahnelerde çalışır. Özgün dosyalar değiştirilmez; kaydedince bir Chickxel animasyon dosyası oluşur.
+- Parçacıklar, kemik kaplama, sprite renklendirmesi ve betik değerleri gibi taşınamayan şeyler atlanır ve bir kez listelenir. Piksel kareleri olarak dışa aktarılan VFX'ler, resim değiştiren düz bir nesne olarak geri gelir.
+
+### Animasyon: kayıt düğmesi
+- Oynatma çubuğunda kırmızı bir **Kayıt** düğmesi var; sekme açıldığında açıktır. Açıkken bir nesneyi sahnede veya denetçide taşımak, döndürmek veya ölçeklemek eskisi gibi geçerli kareye anahtar koyar.
+- Anahtar oluşturmadan başlangıç pozunu ayarlamak için kapatın: anahtarı olmayan değerlerin başlangıç değeri değişir, anahtarı olan değerler ise tüm animasyonlarını aynı miktarda kaydırır.
+
+### Animasyon sekmesinin içe aktarma bölmesi: Son kullanılanlar sekmesi ve simge sekmeler
+- İçe aktarma bölmesinin üstündeki düğmeler artık yalnızca simgeden oluşan sekmeler: Dosyalar, Animasyonlar, Açık belgeler ve yeni Son kullanılanlar. Adını ve ne yaptığını görmek için bir sekmenin üzerine gelin.
+- Son kullanılanlar, Animasyon sekmesinde eklediğiniz resim ve belgeleri, orada açtığınız veya kaydettiğiniz animasyon dosyalarını, ardından da Çizim ekranında son açılan dosyaları listeler.
+- Son kullanılanlar'da bir dosyayı açmak için çift tıklayın; nesne olarak eklemek için sahneye sürükleyin veya Ekle'ye basın.
+
+![Animasyon sekmesinin içe aktarma bölmesindeki Son kullanılanlar sekmesi](https://1000pro-1997.github.io/Chickxel/assets/changelog/anim-import-recent.png)
+
+### Animasyon sekmesinden galeriye yükleme: akıcı GIF ve animasyon dosyası
+- Animasyon sekmesinden galeriye yükleme artık tüm karelerin bir GIF'iyle başlar; anahtarlar arası saniyede en çok 50 kareyle akıcı çizilir. Uzun animasyonlar, her kare galerinin kare sınırına sığsın diye saniyede daha az kare kullanır.
+- **Düzenlenebilir animasyon dosyasını (.chickxel-anim) da paylaş** seçeneği, çizim dosyası yerine tüm animasyonlarıyla birlikte animasyon dosyasını yükler. Bu bilgisayardaki klasör yolları çıkarılır.
+- Resmin chickxel.com'daki sayfası, resmi (PNG/GIF) ve animasyon dosyasını ayrı indirmeler olarak sunar. Animasyon dosyasının kendi simgesi ve Chickxel'in Animasyon sekmesinde açıldığını belirten bir notu vardır.
+
+### Mağazada VFX: hareketli önizlemeler, mağaza düğmesiyle yayımlama
+- Bir VFX yayımlamak artık hareketli bir önizleme oluşturur: efekt bir kez (veya bir döngü) oynar, efektin bir önizleme hareketi veya artık görüntüsü varsa önizleme civciviyle birlikte (VFX sayfasındaki gibi) ve efektin tamamı sığacak şekilde çerçevelenir. Yerleşik VFX'ler bu önizlemelerle 1.0.3 sürümüne güncellendi.
+- Atölye sekmesinde (VFX sayfası dahil), hesabınızın yanındaki mağaza düğmesi üzerinde çalıştığınız şeyi (VFX, efekt, fırça şekli veya fırça) o ekranın kendi yayımla düğmesi gibi yayımlar. İpucu, neyi yükleyeceğini söyler.
+- Yayımlanacak bir şeyi olmayan araç sekmelerinde (Pikselden 3D'ye, 3D model, Piksele Dönüştür) ve geçerli öğe yayımlanamadığında düğme devre dışıdır.
+
+### Aseprite dosyalarını açın (.aseprite, .ase)
+- Aseprite içe aktarma (.aseprite, .ase): bir Aseprite belgesini Aç ile, sürükleyip bırakarak veya dosya tarayıcısından açmak; katmanları ve grupları, kare sürelerini, bağlı hücreleri, etiketleri (ad, aralık, yön, renk), görünürlüğü, kilitleri, opaklığı ve tuvalin dışına taşan hücreleri koruyan yeni bir belge oluşturur. Özgün dosyaya dokunulmaz; kaydedince yeni bir .chickxel dosyası yazılır.
+- 19 katman karışım modunun tümü, grupların karışım modu ve opaklığıyla birlikte korunur.
+- Dizinlenmiş belgeler dizinlenmiş belge olarak açılır; belge paleti dosyanın paletiyle yuva yuva eşleşir. RGBA belgesinin paleti belge paleti (bir renk listesi) olur. Gri tonlamalı belgeler RGBA'ya dönüştürülür, karo haritası katmanları piksellere düzleştirilir.
+- Dilimler bölgelere (hitbox'lara) dönüşür: ad, renk, kare başına konum ve boyut, 9 dilim merkezi, pivot ve kullanıcı verisi. Aseprite biçimli JSON dışa aktarınca özgün dosyadakiyle aynı dilimler yazılır. Katman ve etiket kullanıcı verisi de korunur.
+- Olduğu gibi içe aktarılamayan her şey (hücre z-index'i, referans katmanları, dizinlenmiş belgelerdeki yarı saydam pikseller, belgeye veya hücrelere eklenmiş kullanıcı verisi vb.) açtıktan hemen sonra bir kez listelenir.
+- Aseprite dosyaları dosya tarayıcısında ilk karenin küçük resmiyle (karışım modları dahil) görünür; Dosya bilgisi boyutlarını ve kare sayılarını gösterir. Birini tuvale bırakınca düzleştirilmiş görüntü katman olarak eklenir.
+
+![Katmanları ve etiketleriyle açılmış bir Aseprite dosyası](https://1000pro-1997.github.io/Chickxel/assets/changelog/aseprite-open.png)
+
+### Photoshop belgelerini açın (PSD)
+- Dosya > Aç, pencereye bırakma ve dosya tarayıcısı artık .psd ve .psb dosyalarını katmanları koruyan yeni bir belge olarak açar. Gruplar alt öğeleri olan katmanlara dönüşür; katman adları, görünürlük, opaklık ve tuvalin dışındaki çizimler olduğu gibi gelir.
+- Karışım modları (Çarp, Ekran ve Kaplama gibi 18 tanesi) katman karışım modlarına, kırpma maskeleri "Alttaki Katmana Kırp"a, katman maskeleri de gizledikleri katmanın hemen üstünde maske katmanlarına dönüşür (grup maskeleri, maske yoğunluğu ve devre dışı maskeler dahil). Chickxel'de olmayan karışım modları en yakın olanla değiştirilir ve etkilenen katmanlar listelenir.
+- Metin, akıllı nesne ve dolgu katmanları dosyada saklanan pikseller olarak içe aktarılır, ayar katmanları atlanır. Katman stilleri ve maske yumuşatma gibi olduğu gibi taşınamayan her şey açtıktan sonra bir kez listelenir.
+- RGB, gri tonlamalı, dizinlenmiş ve bitmap belgeler olduğu gibi okunur, 16 ve 32 bit kanallar 8 bite indirilir, CMYK ve Lab ise renk profili olmadan benzer renklere dönüştürülür.
+- Büyük belgeler açılırken ilerleme gösterir ve iptal edilebilir. Tuvalin bir kenarı en çok 16384 piksel olabilir.
+- Özgün PSD hiçbir zaman değiştirilmez. Kaydederken .chickxel dosyasının nereye konacağı sorulur.
+- Dosya tarayıcısı PSD küçük resimlerini gösterir; bir PSD'yi tuvale bırakınca düzleştirilmiş resim katman olarak eklenir.
+
+![Katmanlarıyla açılmış bir Photoshop belgesi](https://1000pro-1997.github.io/Chickxel/assets/changelog/psd-open.png)
+
+### Katman karışım modları, kırpma ve maske katmanları
+- Katman karışım modları: Çarp, Ekran, Kaplama, Koyulaştır, Açıklaştır, Renk Soldurma, Renk Yanması, Sert Işık, Yumuşak Işık, Fark, Dışlama, Ekle, Çıkar, Böl, Ton, Doygunluk, Renk ve Parlaklık. Birini "Karışım ve Opaklık…" penceresinden seçin (zaman çizelgesinde bir katman adına sağ tıklayın); siz seçtikçe tuval güncellenir. Alt öğeleri olan bir katman tüm alt ağacını tek seferde karıştırır.
+- Alttaki Katmana Kırp: bir katmanı yalnızca hemen altındaki katmanın çizili olduğu yerlerde gösterir (bir katman adına sağ tıklayın ya da Kare·Katman > Karışım, Kırpma, Maske). Art arda kırpılan katmanlar aynı tabanı paylaşır.
+- Maske katmanları: "Maske Ekle" seçili katmanın üstünde bir maske katmanı oluşturur; gizlemek için silin, göstermek için çizin. Herhangi bir katman "Maske Katmanı Olarak Kullan" ile de maskeye dönüştürülebilir; maskenin opaklığı gücüdür.
+- Katman satırları karışım, kırpma ve maske işaretlerini ve karışım modunun adını gösterir.
+- AI araçları bir katmanın karışım modunu, kırpmasını ve maske rolünü okuyup değiştirebilir (`get_document`, `set_layer`).
+- Katmanın "Opaklık…" penceresi artık "Karışım ve Opaklık…" adını taşıyor ve siz ayarlarken değişiklikleri tuvalde önizliyor (İptal geri alır).
+- Karışım modu, kırpma veya maske kullanan belgeler daha yeni bir dosya sürümüyle kaydedilir ve Chickxel'in önceki sürümlerinde açılmaz (bunları kullanmayan belgeler etkilenmez).
+
+![Karışım modu listesiyle Karışım ve Opaklık penceresi](https://1000pro-1997.github.io/Chickxel/assets/changelog/blend-modes.png)
+
+### Dizinlenmiş renk modu: bir palet rengini düzenleyin, çizim de değişsin
+- Düzen > Renk modu bir belgeyi dizinlenmiş renge çevirebilir. Çizim yalnızca belge paletindeki renklerle (en çok 256 renk) saklanır ve başka bir renkle çizince en yakın palet rengine oturur.
+- Rengini değiştirmek için renk panelinin üstündeki belge paletinde bir yuvaya çift tıklayın; onunla çizilmiş her şey tüm katman ve karelerde tek bir geri alma adımıyla değişir. Yuvaları yeniden sıralamak için sürükleyin.
+- Dönüştürürken paleti çizimin kendi renklerinden, azaltılmış bir renk sayısından veya uygulama paletlerinizden birinden seçin; isterseniz dither uygulayın.
+- Belge paleti dosyaya kaydedilir ve uygulama paletlerine ya da uygulama paletlerinden kopyalanabilir.
+
+![Dizinlenmiş renkli bir belgenin belge paleti](https://1000pro-1997.github.io/Chickxel/assets/changelog/indexed-color.png)
+
+### Palet temizleme
+- Her rengi kaç pikselin kullandığını görün, sonra kullanılmayan renkleri kaldırın, benzer renkleri birleştirin veya tona göre sıralayın (Düzen > Renk modu > Paleti temizle…).
+
+### Dizinlenmiş PNG dışa aktarma ve palet PNG'si içe aktarma
+- Dizinlenmiş belgeler sayfaları ve kare PNG'lerini 1, 2, 4 veya 8 bit dizinlenmiş (paletli) PNG olarak, yuva numaraları belge paletiyle eşleşecek şekilde dışa aktarır. Bunu dışa aktarma penceresinden kapatabilirsiniz.
+- GIF dışa aktarma, belge paletini genel palet olarak kullanır.
+- Paletli bir PNG açınca o paleti kullanan dizinlenmiş bir belge oluşur.
+
+### Hitbox'lar ve eylem noktaları (bölgeler)
+- Çizim belgeleri artık adlandırılmış bölgeler tutabilir: hitbox olarak kullanılacak kutular ve namlu ucu ya da el konumu gibi eylem noktası olarak kullanılacak noktalar. Yeni Bölge aracıyla, oluşturmak için boş tuvalde sürükleyin, taşımak için bölgeyi, yeniden boyutlandırmak için bir köşesini sürükleyin (piksellere oturur; bölgeler tuvalin dışında da durabilir).
+- Bir bölgenin şekli kare başına anahtarlarla belirlenir. Bir anahtar kendi karesinden sonraki anahtara kadar geçerlidir; "Bu kareden itibaren yok" ise bir hitbox'ın yalnızca saldırı karelerinde var olmasını sağlar. Kare eklediğinizde, taşıdığınızda veya çoğalttığınızda ve tuvali yeniden boyutlandırdığınızda, çevirdiğinizde veya döndürdüğünüzde bölgeler de buna uyar.
+- Kare·Katman > Bölgeler (hitbox'lar, eylem noktaları)… adı, türü, rengi, kullanıcı verisini ve koordinatları, ayrıca isteğe bağlı 9 dilim merkezini ve pivotu düzenleyen bir pencere açar. Zaman çizelgesi, seçili bölgenin anahtarı bulunan kareleri işaretler. Görünüm > Bölgeleri göster katmanı açıp kapatır.
+- Bölgeler, etiketler ve katmanlar kullanıcı verisi (oyun kodunuzun okuyacağı serbest metin) taşıyabilir.
+- Dışa aktarma: Aseprite biçimli JSON'da `meta.slices` ve etiket/katman `data` alanı, Unity prefab'larında tetikleyici BoxCollider2D nesneleri (klipler tarafından kare başına taşınır ve açılıp kapatılır) ve nokta nesneleri, Godot sahnelerinde gösterilen kareyi izleyen Area2D, CollisionShape2D ve Marker2D düğümleri.
+
+![Tuvalde bir hitbox ve bir eylem noktası ile Bölgeler penceresi](https://1000pro-1997.github.io/Chickxel/assets/changelog/regions.png)
+
+### Karo haritalarını Tiled, Unity ve Godot'a dışa aktarın
+- Dosya > Dışa aktar'da yeni bir motor seçeneği var: Tiled. Karo haritası katmanları, karo setleriyle (.tsj + karo sayfası PNG'si) birlikte bir Tiled JSON haritası (.tmj) olarak yazılır.
+- Unity veya Godot seçiliyken "Karo haritalarını da dışa aktar"ı açabilirsiniz. Unity'ye karo sayfası sprite'ları, karo varlıkları ve Grid ile Tilemap'ler içeren bir prefab; Godot'a (4.3 veya sonrası) bir TileSet kaynağı ve TileMapLayer düğümleri içeren bir sahne gider.
+- Çevirmeler ve döndürme, büyük karolar, animasyonlu karolar, serbest katlar, birden çok karo seti ve gizli ya da yarı saydam katlar aktarılır; böylece harita motorda Chickxel'deki gibi görünür.
+- Karo sayfası için karo boşluğu ve kenar uzatma, motorda karolar arasında dikiş görünmesini önler.
+- Karo seti yöneticisindeki "Karo setini dışa aktar…" harita olmadan yalnızca bir karo setini dışa aktarır.
+- Yeniden dışa aktarınca Unity guid'leri ve başvuruları korunur.
+- Otomatik karo kuralları ve çarpışma şekilleri dışa aktarılmaz (harita, ortaya çıkan karoları içerir).
+
+![Dışa aktarma penceresindeki karo haritası dışa aktarma seçenekleri](https://1000pro-1997.github.io/Chickxel/assets/changelog/tilemap-export.png)
+
+### Komut satırından dışa aktarma ve dönüştürme
+- Pencere açmadan terminalden, toplu iş dosyasından veya CI'dan dışa aktarın: `Chickxel export <file|folder>…`. Biçim verilmezse her projede kayıtlı dışa aktarma listesini oluşturur (uygulamada dışa aktarmayla aynı sonuç; karo haritası dışa aktarması açık olan satırlar için Tiled, Unity ve Godot karo haritası dosyaları dahil); `--format` (sheet, png, jpg, tga, bmp, atlas, frames, gif, apng, json, unity, godot, godot-scene, mp4) verilirse yalnızca o biçimi `--out` klasörüne yazar. `--scale`, `--tag`, `--frames`, `--recursive`, `--on-save`, `--dry-run`, `--quiet`, `--json` ve `--log` kullanılabilir; animasyon belgeleri (.chickxel-anim) de kabul edilir.
+- `Chickxel pixelate <image|folder>… --preset <name|file>` bir klasör dolusu görüntüyü tek bir Piksele Dönüştür hazır ayarıyla dönüştürür (PNG veya .chickxel). `--list-presets` adları gösterir, `--export-preset` ise bir hazır ayarı başka bir bilgisayarda kullanmak üzere dosyaya yazar. Süre sınırıyla otomatik iyileştirme yapan hazır ayarlar her çalıştırmada biraz farklı sonuç verebilir (`--list-presets` bunları işaretler); her seferinde aynı sonuç gerekiyorsa hazır ayar dosyasında `"Seconds"` değerini 0 yapın.
+- Çıkış kodları 0 (başarılı), 1 (bir şey başarısız oldu veya atlandı) ve 2'dir (yanlış kullanım). Kayıtlı dışa aktarma konumu proje klasörünün dışını gösteren satırlar yalnızca `--allow-outside` ile yazılır. `Chickxel --help` her kabuktan nasıl çalıştırılacağını açıklar.
+
+### Klasörü toplu dışa aktar
+- Dosya > Klasörü toplu dışa aktar…: bir klasördeki (isteğe bağlı olarak alt klasörlerindeki) projeleri bulur ve kayıtlı dışa aktarma listelerini tek seferde oluşturur. Her dosya kaç dışa aktarma satırı olduğunu gösterir; istediklerinizi seçip çalıştırın. İlerleme çubuğu, iptal, sonuç özeti ve hata listesi vardır.
+
+![Klasörü toplu dışa aktar penceresi](https://1000pro-1997.github.io/Chickxel/assets/changelog/batch-export.png)
+
+### Çizimin hızlandırılmış kaydı
+- Çizim sürecinizi kaydedin ve GIF, APNG veya MP4 olarak dışa aktarın (**Dosya > Hızlandırılmış Kaydı Dışa Aktar…**). Kayıt açıkken belge her değiştiğinde düzenlenen karenin bir görüntüsü saklanır; geri alınan işlemler videoya girmez.
+- Dışa aktarma penceresinde toplam uzunluğu (saniye) veya kare başına süreyi (ms), ölçeği, son karenin ne kadar tutulacağını ve arka planı (saydam veya bir renk) ayarlayın ve sonucu önizlemede denetleyin. MP4 için ffmpeg gerekir.
+- Kayıt, proje dosyasının (.chickxel) içine kaydedilir: en çok 4,000 görüntü ve 16 MB; bunun ötesinde eşit aralıklarla seyreltilir. Galeriye yüklenen düzenlenebilir dosyaya dahil edilmez.
+- Proje dosyalarını büyüttüğü için kayıt varsayılan olarak kapalıdır. Bir belge için dışa aktarma penceresinden (kaydını orada temizleyebilirsiniz de), tüm yeni belgeler için **Tercihler > Genel > Hızlandırılmış kayıt** bölümünden açın.
+
+![Hızlandırılmış Kaydı Dışa Aktar penceresi](https://1000pro-1997.github.io/Chickxel/assets/changelog/timelapse.png)
+
+### Hiç kaydedilmemiş belgeler kurtarma kopyası olarak saklanır
+- Henüz kaydetmediğiniz yeni belgeler ve henüz .chickxel olarak kaydedilmemiş içe aktarılan görüntüler artık düzenlemeye her ara verildiğinde uygulama ayarları klasörüne ayrıca kaydedilir. Uygulama beklenmedik biçimde kapanırsa (çökme, zorla kapatma, elektrik kesintisi), sonraki açılışta açık olan belgeleri geri yüklemeyi önerir.
+- Kaydetmeden kapattığınız belgeler de varsayılan olarak 7 gün saklanır. Bunları Dosya > Kurtarma kopyalarını görüntüle… ile geri yükleyin veya silin.
+- Geri yüklenen belgeler yeni, hiç kaydedilmemiş belgeler olarak açılır; siz nereye kaydedeceğinizi seçene kadar hiçbir dosyanın üzerine yazılmaz.
+- Bunu Tercihler > Genel > Kurtarma bölümünden kapatabilir veya saklama süresini değiştirebilirsiniz (varsayılan olarak açık).
+- Bir hata uygulamayı kapanmaya zorladığında o anda kaydettiği değiştirilmiş belgeler artık sonraki açılışta aynı pencerede görünür.
+
+![Kurtarma kopyaları penceresi](https://1000pro-1997.github.io/Chickxel/assets/changelog/recovery.png)
+
+### Şekil kalemi: birkaç şekil seçin, sonra rastgele veya sırayla
+- Şekil kutucukları, tüm şekiller için varsayılan olarak seçili gelen bir karıştırma kutucuğuyla başlar. Yalnızca birini kullanmak için bir şekle tıklayın; birkaçını, yan yana olmasalar bile, seçmek için Ctrl+tık (Mac'te ⌘) kullanın.
+- **Sıra** (Rastgele veya Sırayla) artık yalnızca seçilen şekiller arasından sonraki damganın nasıl seçileceğini belirler. Şekil kalemi için tek bir ayardır ve alınmış setlerle de çalışır; eski "Seçili" sırası kaldırıldı.
+
+### AI sohbeti: tüm AI'larda tek konuşma, yeni model seçici
+- AI ve model artık tek bir seçiciden seçiliyor: tüm modellerde arayın, solda bir AI, sağda modelini seçin ve akıl yürütme için **Efor** değerini (Claude ve Codex) alttaki kaydırıcıyla ayarlayın.
+- Seçici düğmesi AI'ı, modeli ve eforu gösterir (ör. "Claude Opus 4.8 Orta"); yanındaki halka, konuşma bağlamının ne kadarının kullanıldığına göre dolar. Token sayısını ve 5 saatlik ile haftalık kullanım sınırlarınızı (Claude ve Codex) görmek için üzerine gelin.
+- Sohbetin ortasında AI değiştirmek aynı konuşmayı sürdürür. Yeni AI henüz görmediklerinin bir özetini alır; geri dönünce o AI'ın kendi oturumu kaldığı yerden devam eder.
+- Oturum açmadığınız AI'lar seçicide modeller yerine bir **Oturum aç** (veya Kurulum / Bağlan) düğmesi gösterir.
+- Tüm AI'ların geçmiş sohbetleri, en son hangi AI ve modelin yanıt verdiğini gösteren tek bir listededir. Var olan sohbetler otomatik olarak birleştirilir.
+- Araç sekmelerindeki AI panelleri (Atölye, 3D model, VFX …) aynı seçiciyi kullanır.
+- Bu AI panelleri artık açık başlar. Birini kapatırsanız, yeniden açana kadar o aracı sonraki açışlarınızda kapalı kalır.
+
+![AI sohbetindeki AI ve model seçici](https://1000pro-1997.github.io/Chickxel/assets/changelog/ai-model-picker.png)
+
+### AI aynı türden çeşitleri kaplamalara koyar
+- AI, her biri dört büyüme aşaması olan beş ekin gibi aynı kareleri paylaşan tek türden bir dizi şey yaptığında, aşamaları bir kez kare olarak çizer ve her çeşidi kendi kaplamasına koyar; böylece zaman çizelgesi artık her çeşitle büyümez.
+- AI sohbeti yardımında yeni örnek istek: beş ekin için büyüme sprite'ları; aşamalar kare, her ekin bir kaplama.
+
+### Varlık Yöneticisi tek ekran, güncellemeler günde bir kez denetlenir
+- Varlık Yöneticisi'nin Yüklü, Mağaza ve Güncellemeler sekmeleri tek ekranda birleştirildi. Araç çubuğundaki Mağazaya göz at ile mağazayı web sitesinde gezin; web sitesindeki Chickxel'de aç, yalnızca o paketi içeren bir pencere açar; önizlemesini ve ayrıntılarını orada görür, oradan yüklersiniz. Yükledikten sonra varlık, Varlık Yöneticisi'nde seçilir.
+- Daha yeni sürümü olan varlıklar bunu satırlarında gösterir ve ayrıntılarda bir güncelleme düğmesi çıkar. Listenin üstündeki çubuk, Tümünü güncelle ile hepsini tek seferde yükler (ilerleme ve iptalle) ve aldıktan sonra değiştirdiğiniz varlıkları atlar.
+- Günlük denetimden sonra değiştirmediğiniz varlıkların yeni sürümlerini yüklemek için Otomatik güncelle'yi açın (varsayılan olarak kapalı); nelerin güncellendiği size bildirilir.
+- Güncellemeler kendiliğinden günde en çok bir kez denetlenir (açılışta, Varlık Yöneticisi açılırken, Atölye sekmesinde ve Efekt Oluşturucu'da). Hemen denetlemek için Güncellemeleri denetle'ye basın. Yeni bir şey yoksa denetim tek bir istekle biter.
+- Çevrimiçi mağazada bulunan yüklü varlıkların (alınmış, yerleşik veya sizin yayımladığınız) chickxel.com'daki sayfalarını açan bir **Web Sitesinde Aç** düğmesi vardır.
+
+### Yalnızca bazı karelere efekt eklemek yalnızca o kareleri yeniden hesaplar
+- Yalnızca bazı kareleri kapsayan bir efekti eklemek, değiştirmek veya kaldırmak artık tuvalde, zaman çizelgesi küçük resimlerinde ve efekt penceresi önizlemesinde yalnızca sonucu değişen kareleri yeniden hesaplar. Diğer kareler bitmiş resimlerini korur.
+- Art görüntü gibi başka kareleri çizen efektler, gördükleri bir efekt değiştiğinde yine her kareyi yeniden hesaplar. Yalnızca art görüntünün kendisini değiştirmek yalnızca onun karelerini yeniden hesaplar.
+
+### Piksele Dönüştür: Temizle düğmesi çalışan temizlemeyi durdurur
+- Bir temizleme veya iyileştirme çalışırken hazır ayar listesinin yanındaki yeşil Temizle düğmesi kırmızı bir Durdur düğmesine dönüşür; kalan hazır ayarlar dahil çalışmayı durdurmak için tıklayın.
+
+### Diğer düzeltmeler ve iyileştirmeler
+- AI sohbeti: sohbeti açınca, oturum denetimi bittikten sonra başlıkta "Denetleniyor…" yazısı ve devre dışı "Yeni sohbet" düğmesi artık kalmıyor. Başlık oturum açılmış hesabı gösterir ve "Yeni sohbet" geçmiş sohbetlerin listesini açar.
+- Unity .meta dosyasında eşleşmeyen bir köşeli ayraç bulunan bir resmi açmak artık bellek büyümeye devam ederken takılıp kalmıyor.
+- İmkânsız bir kare boyutu bildiren bir GIF artık beklenmeyen bir hata vermek yerine bozuk dosya olarak bildiriliyor.
+
 ## v1.14.175 (2026-12-26)
 
 ### VFX (beta)

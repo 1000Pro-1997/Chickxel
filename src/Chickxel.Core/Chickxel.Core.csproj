@@ -14,6 +14,21 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- 치킥셀 VFX 런타임(엔진 안 시뮬레이션 DLL, .NET Standard 2.1 — VFX 파일을 함께 컴파일): 먼저 만들되 참조하지 않고, 아래 EmbedVfxRuntime이 결과를 리소스로 품어
+         Unity 애니메이션 내보내기가 프로젝트에 넣는다(AnimEngineExport.VfxRuntime). 만들어진 DLL의 실제 경로는 OutputItemType으로 받는다 — 따로 경로를 물으면
+         솔루션 빌드(솔루션에 없는 참조는 기본 구성으로 만들어짐)·RID를 준 게시(참조에서는 RID가 빠짐)에서 만든 곳과 다른 폴더를 가리킨다. -->
+    <ProjectReference Include="..\Chickxel.VfxRuntime\Chickxel.VfxRuntime.csproj" ReferenceOutputAssembly="false" Private="false" OutputItemType="VfxRuntimeDll" />
+  </ItemGroup>
+
+  <!-- 참조를 만든 뒤(ResolveProjectReferences) 그 DLL을 리소스 목록에 더한다. -->
+  <Target Name="EmbedVfxRuntime" BeforeTargets="AssignTargetPaths;PrepareResourceNames" DependsOnTargets="ResolveProjectReferences">
+    <Error Condition="'@(VfxRuntimeDll)' == ''" Text="ChickxelVfxRuntime.dll을 만들지 못했습니다(src/Chickxel.VfxRuntime)." />
+    <ItemGroup>
+      <EmbeddedResource Include="@(VfxRuntimeDll)" LogicalName="Chickxel.Vfx.Runtime.ChickxelVfxRuntime.dll" WithCulture="false" />
+    </ItemGroup>
+  </Target>
+
+  <ItemGroup>
     <PackageReference Include="Jint" Version="4.17.0" />
     <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.13" />
     <PackageReference Include="Microsoft.CodeAnalysis.ResxSourceGenerator" Version="5.0.0-1.25277.114" PrivateAssets="all" />
@@ -50,6 +65,8 @@
     <EmbeddedResource Include="Vfx\Templates\UnityParticleSystem.yaml" LogicalName="Chickxel.Vfx.UnityParticleSystem.yaml" WithCulture="false" />
     <!-- VFX 미리보기 병아리: 치킥셀 마을의 기본 병아리 시트(16×14 칸 6×4 — VfxPreviewCharacter). -->
     <EmbeddedResource Include="Vfx\Assets\village-chick.png" LogicalName="Chickxel.Vfx.village-chick.png" WithCulture="false" />
+    <!-- 치킥셀 VFX 런타임의 Unity 스크립트 원문(ChickxelVfx 컴포넌트 — 런타임 DLL과 함께 프로젝트에 넣음). -->
+    <EmbeddedResource Include="Vfx\Runtime\ChickxelVfx.cs.txt" LogicalName="Chickxel.Vfx.Runtime.ChickxelVfx.cs" WithCulture="false" />
   </ItemGroup>
 
   <ItemGroup>

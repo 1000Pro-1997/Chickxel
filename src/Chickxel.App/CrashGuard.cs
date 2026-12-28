@@ -41,6 +41,12 @@ public static class CrashGuard
     /// <summary>앱이 끝나기 전에 비상 저장할 수정된 문서(지금 문서 + 메모리에 남겨 둔 문서). MainForm이 연결한다.</summary>
     public static Func<IEnumerable<SpriteProject>>? UnsavedProjects { get; set; }
 
+    /// <summary>
+    /// 비상 저장할 문서를 복구 저장 보관소에 쓴다(MainForm이 연결 — 다음에 켤 때 되살릴지 묻는다). 썼으면 true. 연결되지 않았거나 쓰지 못했으면
+    /// <see cref="RecoveryDirectory"/>에 파일로 따로 저장한다.
+    /// </summary>
+    public static Func<SpriteProject, bool>? RecoverySave { get; set; }
+
     private static readonly object Lock = new();
     private static readonly Queue<DateTime> Recent = new();
     private static bool _installed, _shuttingDown, _dialogOpen, _dialogBroken;
@@ -188,7 +194,8 @@ public static class CrashGuard
     }
 
     /// <summary>
-    /// 수정된 문서를 <see cref="RecoveryDirectory"/>에 따로 저장한다(원래 파일·수정 표시는 그대로). 프로젝트는 UI 스레드에서만 고치므로 UI 스레드에서
+    /// 수정된 문서를 복구 저장 보관소에 쓴다(<see cref="RecoverySave"/> — 다음에 켤 때 되살릴지 묻는다). 거기에 쓰지 못한 문서는
+    /// <see cref="RecoveryDirectory"/>에 파일로 따로 저장한다(원래 파일·수정 표시는 그대로). 프로젝트는 UI 스레드에서만 고치므로 UI 스레드에서
     /// 쓴다(다른 스레드면 UI 스레드가 지금 일을 마칠 때까지 잠깐 기다림). 실패하면 로그만.
     /// </summary>
     private static void EmergencySave()
@@ -200,6 +207,19 @@ public static class CrashGuard
             int n = 0;
             foreach (var p in source())
             {
+                try
+                {
+                    if (RecoverySave?.Invoke(p) == true)
+                    {
+                        Log(null, string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_CrashGuard_EmergencySave_3206D81AC2,$"{p.DisplayName} ({RecoveryDirectory})"));
+                        continue;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // 보관소에 쓰지 못했다: 아래에서 파일로 따로 저장한다
+                    Log(ex, string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_CrashGuard_EmergencySave_3B295813C9,p.DisplayName));
+                }
                 try
                 {
                     Directory.CreateDirectory(RecoveryDirectory);

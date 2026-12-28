@@ -2,6 +2,236 @@
 
 Ceci est une traduction de CHANGELOG.md (original en anglais) avec les mêmes titres de version.
 
+## v1.14.176 (2026-12-28)
+
+### VFX : créez des effets de particules pour les moteurs de jeu
+- La nouvelle page **VFX** de l'onglet Atelier (juste après Effets) crée des effets de jeu (explosions, impacts, coups d'épée, feu, soins, auras, météo …) à partir d'émetteurs, comme les systèmes de particules de Unity et de Godot, et les joue en direct pendant que vous modifiez les valeurs.
+- Chaque émetteur a son émission (taux, rafales, délai), sa durée de vie, sa forme d'apparition, sa direction et sa vitesse, la gravité et d'autres forces, le frottement, le bruit, la rotation, la taille et la couleur au fil de la vie, une image de particule (formes intégrées, calque actuel, images du document ou PNG, avec animation d'images), une lueur additive, des traînées et des sous-émetteurs.
+- **Exporter** écrit des assets natifs du moteur : un prefab Unity avec un Particle System par émetteur, une scène Godot 4 avec des nœuds GPUParticles2D, ou une feuille de sprites précalculée. Réexporter conserve les références des fichiers.
+- 30 effets par défaut (explosion, étincelles d'impact, feu, soin, pluie, neige …) sont intégrés comme VFX reçus dans la liste des VFX, le volet VFX de l'onglet Animation et le Gestionnaire d'assets. En modifier un enregistre votre propre copie ; **Restaurer les VFX par défaut** dans le Gestionnaire d'assets ramène ceux qui ont été supprimés. Un panneau IA construit et ajuste aussi les effets en regardant l'aperçu.
+- Les VFX sont des assets : ils apparaissent dans le Gestionnaire d'assets et peuvent être partagés sous forme de fichiers ou publiés sur la boutique en ligne.
+- Ouvrir un VFX depuis le Gestionnaire d'assets ou l'onglet Animation vous amène à cette page. Détacher l'onglet Atelier dans sa propre fenêtre emporte la page VFX, avec son propre bouton IA.
+
+![La page VFX de l'onglet Atelier](https://1000pro-1997.github.io/Chickxel/assets/changelog/vfx-page.png)
+
+### Traînées, effets de mouvement et images rémanentes
+- Les nouveaux émetteurs **Ruban** dessinent le chemin parcouru par l'effet (coups d'épée, traînées de ruée) ; **Taux par distance** émet à mesure que l'effet se déplace (poussière de course, étincelles de pas) ; l'image **Acteur (image rémanente)** crée des images rémanentes de l'objet auquel l'effet est attaché.
+- L'aperçu des VFX peut déplacer l'effet le long d'un trajet de coup, de ruée, de cercle ou de marche pour montrer ces effets sans faire glisser ; les VFX par défaut Traînée d'épée, Image rémanente de ruée, Poussière de course, Traînée magique et Étincelles de pas s'ouvrent avec leur trajet.
+- Le personnage de l'aperçu est désormais le poussin par défaut de Chickxel Village : il marche en bougeant les pattes et regarde dans le sens du déplacement, et pendant un coup il tient une arme à la main (épée courte, épée longue, katana, hache, lance ou bâton magique) avec la traînée à la pointe de la lame. Les images rémanentes copient le poussin. Un réglage de vitesse (0,25–3×) ralentit ou accélère la marche, le coup, la ruée et le cercle ; les deux sont enregistrés avec l'effet.
+
+### Onglet Animation : ajoutez des VFX aux objets
+- Le volet d'effets de l'onglet Animation liste vos VFX : déposez-en un sur un objet pour l'ajouter comme effet qui suit l'objet (avec un point d'attache, une plage d'images et devant/derrière), ou maintenez Alt ou déposez-le sur une ligne de la hiérarchie pour ajouter un objet VFX enfant avec ses propres clés.
+- Le volet ne liste plus que des VFX ; l'effet Traînée de coup a disparu. Utilisez à la place le VFX Traînée d'épée (il s'attache par défaut à la pointe de l'arme). Les traînées de coup des fichiers d'animation existants sont abandonnées à l'ouverture.
+- Les VFX d'une animation sont exportés avec elle : dessinés dans les GIF, APNG, PNG d'images et MP4, et envoyés vers Unity et Godot comme le décrivent les deux sections suivantes.
+
+![Une animation d'attaque avec VFX jouée dans l'onglet Animation](https://1000pro-1997.github.io/Chickxel/assets/changelog/anim-vfx.gif)
+
+### Unity : les VFX tournent dans le jeu exactement comme dans Chickxel
+- Exporter l'animation vers Unity a un nouveau mode VFX par défaut, Runtime Chickxel : la simulation de particules de Chickxel tourne dans Unity et dessine le VFX à partir du mouvement réel de l'objet, si bien qu'un VFX en mouvement a le même aspect dans Unity que dans Chickxel. Les VFX de traînée et de ruban restent des traînées, avec les mêmes pixels.
+- Chickxel place une fois le runtime (ChickxelVfxRuntime.dll et le script ChickxelVfx) dans le projet Unity, sous Assets/Chickxel/VfxRuntime, et écrit un fichier d'effet (.bytes) par VFX. Dans le prefab, chaque VFX est un nœud ChickxelVfx sous son objet ; les clips d'animation le démarrent et activent ou coupent l'émission.
+- Comme il suit le mouvement réel, un VFX réagit aussi quand votre jeu déplace, tourne ou met à l'échelle l'objet, et pas seulement pendant le clip exporté.
+- Les émetteurs d'images rémanentes fonctionnent aussi ; ils lisent le sprite du propriétaire, Chickxel active donc Read/Write pour l'atlas qu'il écrit.
+- Images en pixels et Particules du moteur restent disponibles dans la liste VFX de la ligne d'export. Godot n'a pas encore de runtime et reçoit des images en pixels.
+
+![La même animation dans Unity avec le Runtime Chickxel](https://1000pro-1997.github.io/Chickxel/assets/changelog/anim-vfx-unity.gif)
+
+![La même animation dans Unity pendant que le code du jeu déplace le personnage](https://1000pro-1997.github.io/Chickxel/assets/changelog/anim-vfx-unity-move.gif)
+
+### Godot et Unity : VFX en images de pixels, et exports plus proches de l'onglet Animation
+- Les VFX peuvent être envoyés vers Unity et Godot en images de pixels : chaque VFX est précalculé exactement comme l'onglet Animation le dessine, un sprite par image de la scène, si bien que les traînées en pixels restent pixelisées et que des effets comme les pics de glace s'affichent aussi quand vous parcourez la fenêtre Animation de Unity ou l'éditeur Godot. Godot l'obtient par défaut ; dans Unity, choisissez « Images en pixels » dans la liste VFX de la fenêtre d'export à la place du Runtime Chickxel par défaut. « Particules du moteur » garde l'ancien export en système de particules (modifiable dans le moteur, mais d'aspect différent).
+- Les objets rapprochés de la caméra (Position Z) sont dessinés devant dans Unity et Godot aussi, comme dans l'onglet Animation : une épée et sa traînée ne se cachent plus derrière le corps. Dans Godot, l'ordre suit également Z quand il change pendant une animation.
+- Un tag d'image, une position ou une autre valeur qui reste identique tout au long d'une animation mais diffère ailleurs est désormais conservé dans cette animation : le moteur n'affiche plus l'image d'épée de la première animation ni une valeur restée de l'animation précédente.
+- Les traînées en ruban ne laissent plus de point rond à la pointe quand l'arme ralentit. Dans Godot, elles s'affinent et s'estompent aussi avec l'âge comme dans Chickxel et n'ont plus une image de retard.
+- Les temps des clés des clips Unity sont écrits exactement : se placer sur une image dans la fenêtre Animation affiche le sprite de cette image et non, parfois, le précédent.
+
+![La même animation dans Godot 4 avec des VFX en images de pixels](https://1000pro-1997.github.io/Chickxel/assets/changelog/anim-vfx-godot.gif)
+
+### Voyez les VFX tels que Unity ou Godot les affichent
+- Un nouveau sélecteur Chickxel / Unity / Godot en haut de l'aperçu des VFX et de l'onglet Animation montre les effets tels que l'effet exporté apparaît dans ce moteur. Les deux onglets partagent le réglage ; les exports et les feuilles de sprites ne sont pas concernés.
+- Rendu Unity : les traînées en ruban s'affinent sur leur longueur et non avec l'âge, la fusion se fait en couleur linéaire comme dans un projet URP (les parties translucides paraissent plus claires), les formes larges orientées dans une direction s'étalent comme le système de particules exporté, et l'onglet Animation garde l'ordre de dessin de la première image.
+- Rendu Godot : l'émission par distance disparaît dans les exports de VFX (ou devient un taux constant dans les exports d'animation), les traînées de particules remplacent l'image de particule, et le frottement et la vitesse vers l'extérieur se comportent comme dans la scène exportée.
+- Les deux rendus de moteur masquent les émetteurs d'images rémanentes (les moteurs n'ont pas cette fonction) et affichent une rafale à l'image où elle est prévue, y compris au temps 0. Les particules utilisent toujours des nombres aléatoires différents dans chaque moteur : seuls le style, le rythme et les formes correspondent.
+
+### Aperçu fluide du moteur dans Exporter l'animation
+- Pour les exports Unity et Godot, l'aperçu de la fenêtre Exporter l'animation joue désormais comme le moteur : les sprites se déplacent, tournent et changent d'échelle entre les cases de pixels à 50 images par seconde au lieu de sauter d'un pixel entier à la fois.
+- Les exports GIF, PNG et feuille de sprites affichent toujours en aperçu exactement les images écrites dans le fichier.
+
+### L'export de VFX écrit aussi la version pixel et fonctionne tout de suite
+- Exporter un VFX vers Unity ou Godot écrit désormais aussi la **version pixel** par défaut : l'effet précalculé en images de pixels comme l'aperçu, sous forme de feuille de sprites découpée avec une animation et un objet prêt à placer (un prefab Unity avec SpriteRenderer et Animator, ou une scène Godot AnimatedSprite2D). Ses fichiers se terminent par `_pixelart`.
+- Désactivez-la avec **Exporter aussi la version pixel** dans la fenêtre d'export, où vous réglez aussi sa cadence. Les fichiers de particules sont écrits comme avant.
+- À la première utilisation, le dossier d'export est prérempli : Assets/VFX de votre projet Unity le plus récent, le dossier vfx de votre projet Godot le plus récent, ou Documents/Chickxel/VFX. Un dossier manquant est maintenant signalé par un avertissement.
+- Changer de cible d'export ne conserve plus parfois la liste de fichiers de la cible précédente.
+
+### Marqueurs d'événement et de son dans l'onglet Animation
+- La timeline a une ligne d'événements en haut. Double-cliquez sur un endroit vide, utilisez le menu clic droit ou le bouton drapeau de la barre de lecture pour ajouter un marqueur ; faites glisser les marqueurs comme des clés, et sélectionnez-en plusieurs pour les copier, les coller ou les supprimer (annulable).
+- L'inspecteur règle le nom du marqueur sélectionné, sa valeur (texte, entier ou décimal), son type (événement ou son) et son fichier son (WAV, OGG ou MP3).
+- Pendant la lecture, les marqueurs s'allument au passage de la tête de lecture et les marqueurs de son jouent leur son. Le bouton haut-parleur de la barre de lecture coupe le son (formats audibles : WAV sous Windows, WAV et MP3 sous macOS, WAV et OGG sous Linux).
+- L'export vers Unity écrit les Animation Events du clip et un script récepteur `{name}Events.cs` sur le prefab (il signale chaque nom et chaque valeur via EventFired et onEvent, et joue les marqueurs de son avec un AudioSource). Les fichiers son sont copiés dans le dossier d'export.
+- L'export vers Godot fait émettre au nœud racine de la scène le signal `anim_event(event_name, value)`, et les marqueurs de son sont joués par une piste audio AudioStreamPlayer. Les exports GIF, APNG, PNG et MP4 ne contiennent ni marqueurs ni son.
+
+![Marqueurs d'événement et de son sur la timeline de l'onglet Animation](https://1000pro-1997.github.io/Chickxel/assets/changelog/anim-events.png)
+
+### Animation : rouvrez les animations Unity et Godot
+- **Ouvrir un fichier de moteur** dans l'onglet Animation ouvre l'animation d'un prefab, d'un clip ou d'un contrôleur Unity, ou d'une scène Godot 4 (.tscn), comme nouvelle animation. Double-cliquer sur le fichier dans le navigateur de fichiers ou le déposer fonctionne aussi.
+- Sont repris l'arborescence des objets, les clés de position, de rotation, d'échelle, d'activation et d'opacité, les changements de sprite et les animations multiples. La forme entre les clés devient l'interpolation correspondante, ou une courbe ajustée à la main quand il n'y en a pas.
+- Les Animation Events des clips et les pistes de méthode et audio de Godot arrivent comme marqueurs d'événement et de son. Les fichiers exportés depuis Chickxel retrouvent leurs noms de marqueur, leurs valeurs et leurs fichiers son ; les événements créés dans le moteur apportent leur nom de fonction et un argument.
+- Fonctionne pour les fichiers exportés depuis Chickxel et pour les prefabs et scènes 2D créés dans le moteur. Les fichiers d'origine ne sont pas modifiés ; enregistrer crée un fichier d'animation Chickxel.
+- Ce qui ne peut pas être repris, comme les particules, le skinning par os, la teinte des sprites et les valeurs de script, est ignoré et listé une fois. Les VFX exportés en images de pixels reviennent comme un simple objet qui change d'image.
+
+### Animation : bouton d'enregistrement
+- La barre de lecture a un bouton rouge **Enregistrement**, activé à l'ouverture de l'onglet. Tant qu'il est activé, déplacer, tourner ou mettre à l'échelle un objet sur la scène ou dans l'inspecteur crée une clé à l'image actuelle, comme avant.
+- Désactivez-le pour préparer la pose de départ sans créer de clés : les valeurs sans clé changent leur valeur de départ, et les valeurs qui ont déjà des clés décalent toute leur animation d'autant.
+
+### Volet d'import de l'onglet Animation : onglet Récents et onglets à icônes
+- Les boutons au-dessus du volet d'import sont maintenant des onglets à icône seule : Fichiers, Animations, Documents ouverts et le nouveau Récents. Survolez un onglet pour voir son nom et ce qu'il fait.
+- Récents liste les images et documents que vous avez ajoutés dans l'onglet Animation et les fichiers d'animation que vous y avez ouverts ou enregistrés, suivis des fichiers ouverts récemment dans l'écran Dessin.
+- Dans Récents, double-cliquez sur un fichier pour l'ouvrir, ou faites-le glisser sur la scène ou appuyez sur Ajouter pour l'ajouter comme objet.
+
+![L'onglet Récents du volet d'import de l'onglet Animation](https://1000pro-1997.github.io/Chickxel/assets/changelog/anim-import-recent.png)
+
+### Envois vers la galerie depuis l'onglet Animation : GIF fluide et fichier d'animation
+- L'envoi vers la galerie depuis l'onglet Animation commence désormais par un GIF de toutes les images, dessiné de façon fluide entre les clés jusqu'à 50 images par seconde. Les longues animations utilisent moins d'images par seconde pour que tout tienne dans la limite d'images de la galerie.
+- **Partager aussi le fichier d'animation modifiable (.chickxel-anim)** envoie le fichier d'animation, avec toutes ses animations, à la place d'un fichier de dessin. Les chemins de dossiers de cet ordinateur sont retirés.
+- La page de l'image sur chickxel.com propose l'image (PNG/GIF) et le fichier d'animation en téléchargements séparés. Le fichier d'animation a sa propre icône et une note indiquant qu'il s'ouvre dans l'onglet Animation de Chickxel.
+
+### VFX dans la boutique : aperçus animés, publication avec le bouton de la boutique
+- Publier un VFX crée désormais un aperçu animé : l'effet est joué une fois (ou une boucle), avec le poussin d'aperçu quand l'effet a un mouvement d'aperçu ou une image rémanente (comme sur la page VFX), cadré pour que tout l'effet soit visible. Les VFX intégrés passent en version 1.0.3 avec ces aperçus.
+- Dans l'onglet Atelier (y compris sa page VFX), le bouton de la boutique à côté de votre compte publie ce sur quoi vous travaillez (le VFX, l'effet, la forme de pinceau ou le pinceau), comme le bouton de publication de cet écran. Son infobulle indique ce qu'il va envoyer.
+- Dans les onglets d'outils sans rien à publier (Pixel to 3D, Modèle 3D, Pixelate), et quand l'élément actuel ne peut pas être publié, le bouton est désactivé.
+
+### Ouvrez les fichiers Aseprite (.aseprite, .ase)
+- Import Aseprite (.aseprite, .ase) : ouvrir un document Aseprite depuis Ouvrir, par glisser-déposer ou depuis le navigateur de fichiers crée un nouveau document qui conserve les calques et les groupes, les durées d'image, les cels liés, les tags (nom, plage, direction, couleur), la visibilité, les verrous, l'opacité et les cels qui dépassent du canevas. Le fichier d'origine reste intact ; enregistrer écrit un nouveau fichier .chickxel.
+- Les 19 modes de fusion de calque sont tous conservés, ainsi que le mode de fusion et l'opacité des groupes.
+- Les documents indexés s'ouvrent comme documents indexés, la palette du document correspondant case pour case à la palette du fichier. La palette d'un document RGBA devient la palette du document (une liste de couleurs). Les documents en niveaux de gris sont convertis en RGBA, et les calques de tilemap sont aplatis en pixels.
+- Les slices deviennent des zones (hitbox) : nom, couleur, position et taille par image, centre 9-slice, pivot et données utilisateur. L'export JSON au format Aseprite écrit les mêmes slices que l'original. Les données utilisateur des calques et des tags sont conservées aussi.
+- Tout ce qui n'a pas pu être importé tel quel (z-index des cels, calques de référence, pixels semi-transparents des documents indexés, données utilisateur attachées au document ou aux cels, etc.) est listé une fois juste après l'ouverture.
+- Les fichiers Aseprite apparaissent dans le navigateur de fichiers avec une miniature de la première image (modes de fusion compris), et Détails affiche leur taille et leur nombre d'images. En déposer un sur le canevas ajoute l'image aplatie comme calque.
+
+![Un fichier Aseprite ouvert avec ses calques et ses tags](https://1000pro-1997.github.io/Chickxel/assets/changelog/aseprite-open.png)
+
+### Ouvrez les documents Photoshop (PSD)
+- Fichier > Ouvrir, le dépôt sur la fenêtre et le navigateur de fichiers ouvrent désormais les fichiers .psd et .psb comme nouveau document qui conserve les calques. Les groupes deviennent des calques avec enfants, et les noms de calque, la visibilité, l'opacité et le dessin hors du canevas sont repris tels quels.
+- Les modes de fusion (18 d'entre eux, comme Produit, Superposition et Incrustation) deviennent des modes de fusion de calque, les masques d'écrêtage deviennent « Écrêter sur le calque du dessous », et les masques de calque deviennent des calques de masque juste au-dessus du calque qu'ils masquent (masques de groupe, densité de masque et masques désactivés compris). Les modes de fusion que Chickxel n'a pas sont remplacés par le plus proche, et les calques concernés sont listés.
+- Les calques de texte, d'objet dynamique et de remplissage sont importés sous forme des pixels stockés dans le fichier, et les calques de réglage sont ignorés. Tout ce qui ne peut pas être repris tel quel, comme les styles de calque et le contour progressif des masques, est listé une fois après l'ouverture.
+- Les documents RVB, en niveaux de gris, indexés et bitmap sont lus tels quels, les couches 16 et 32 bits sont réduites à 8 bits, et CMJN et Lab sont convertis en couleurs proches sans profil de couleur.
+- Les grands documents affichent leur progression pendant l'ouverture et peuvent être annulés. Un côté du canevas peut atteindre 16384 pixels.
+- Le PSD d'origine n'est jamais modifié. L'enregistrement demande où placer le fichier .chickxel.
+- Le navigateur de fichiers affiche les miniatures des PSD, et déposer un PSD sur le canevas ajoute l'image aplatie comme calque.
+
+![Un document Photoshop ouvert avec ses calques](https://1000pro-1997.github.io/Chickxel/assets/changelog/psd-open.png)
+
+### Modes de fusion de calque, écrêtage et calques de masque
+- Modes de fusion de calque : Produit, Superposition, Incrustation, Obscurcir, Éclaircir, Densité couleur -, Densité couleur +, Lumière crue, Lumière tamisée, Différence, Exclusion, Addition, Soustraction, Division, Teinte, Saturation, Couleur et Luminosité. Choisissez-en un dans la fenêtre « Fusion et opacité… » (clic droit sur un nom de calque dans la timeline) et le canevas se met à jour pendant votre choix. Un calque avec enfants fusionne toute son arborescence d'un coup.
+- Écrêter sur le calque du dessous : n'affiche un calque que là où le calque juste en dessous est dessiné (clic droit sur un nom de calque, ou Frame·Calque > Fusion, écrêtage, masque). Des calques écrêtés consécutifs partagent la même base.
+- Calques de masque : « Ajouter un masque » crée un calque de masque au-dessus du calque sélectionné ; gommez pour masquer, dessinez pour révéler. N'importe quel calque peut aussi devenir un masque avec « Utiliser comme calque de masque », et l'opacité du masque est sa force.
+- Les lignes de calque affichent des repères de fusion, d'écrêtage et de masque ainsi que le nom du mode de fusion.
+- Les outils d'IA peuvent lire et modifier le mode de fusion, l'écrêtage et le rôle de masque d'un calque (`get_document`, `set_layer`).
+- La fenêtre « Opacité… » des calques devient « Fusion et opacité… » et prévisualise les changements sur le canevas pendant vos réglages (Annuler les rétablit).
+- Les documents qui utilisent des modes de fusion, l'écrêtage ou des masques sont enregistrés avec une version de fichier plus récente et ne s'ouvrent pas dans les versions antérieures de Chickxel (les documents qui ne les utilisent pas ne sont pas concernés).
+
+![La fenêtre Fusion et opacité avec la liste des modes de fusion](https://1000pro-1997.github.io/Chickxel/assets/changelog/blend-modes.png)
+
+### Mode couleurs indexées : modifiez une couleur de la palette et le dessin suit
+- Édition > Mode de couleur peut passer un document en couleurs indexées. Le dessin n'est stocké que dans la palette du document (jusqu'à 256 couleurs), et dessiner avec une autre couleur donne la couleur de palette la plus proche.
+- Double-cliquez sur une case de la palette du document en haut du panneau de couleurs pour changer sa couleur ; tout ce qui a été dessiné avec elle change sur tous les calques et toutes les images en une seule étape d'annulation. Faites glisser les cases pour les réordonner.
+- À la conversion, choisissez la palette parmi les couleurs du dessin, un nombre de couleurs réduit ou l'une de vos palettes de l'app, avec un tramage facultatif.
+- La palette du document est enregistrée dans le fichier et peut être copiée vers et depuis les palettes de l'app.
+
+![La palette du document d'un document en couleurs indexées](https://1000pro-1997.github.io/Chickxel/assets/changelog/indexed-color.png)
+
+### Nettoyage de la palette
+- Voyez combien de pixels utilisent chaque couleur, puis retirez les couleurs inutilisées, fusionnez les couleurs proches ou triez par teinte (Édition > Mode de couleur > Nettoyer la palette…).
+
+### Export PNG indexé et import de PNG à palette
+- Les documents indexés exportent les feuilles et les PNG d'images en PNG indexé (à palette) sur 1, 2, 4 ou 8 bits, avec des numéros de case identiques à ceux de la palette du document. Vous pouvez le désactiver dans la fenêtre d'export.
+- L'export GIF utilise la palette du document comme palette globale.
+- Ouvrir un PNG à palette crée un document indexé avec cette palette.
+
+### Hitbox et points d'action (zones)
+- Les documents de dessin peuvent désormais contenir des zones nommées : des boîtes à utiliser comme hitbox, et des points à utiliser comme points d'action, par exemple la bouche d'un canon ou la position d'une main. Avec le nouvel outil Zone, faites glisser dans un espace vide du canevas pour en créer une, faites-la glisser pour la déplacer, et faites glisser un coin pour la redimensionner (aimantation aux pixels ; les zones peuvent se trouver hors du canevas).
+- La forme d'une zone se règle par image avec des clés. Une clé vaut de son image jusqu'à la clé suivante, et « Aucune à partir de cette frame » permet à une hitbox de n'exister que sur les images d'attaque. Les zones suivent quand vous ajoutez, déplacez ou dupliquez des images, et quand vous redimensionnez, retournez ou faites pivoter le canevas.
+- Frame·Calque > Zones (hitbox, points d'action)… ouvre une fenêtre pour modifier le nom, le type, la couleur, les données utilisateur et les coordonnées, plus un centre 9-slice et un pivot facultatifs. La timeline marque les images qui portent une clé pour la zone sélectionnée. Affichage > Afficher les zones active ou désactive leur affichage.
+- Les zones, les tags et les calques peuvent porter des données utilisateur (texte libre que le code de votre jeu peut lire).
+- Export : `meta.slices` et `data` des tags et calques dans le JSON au format Aseprite, objets BoxCollider2D en trigger (déplacés et activés ou désactivés à chaque image par les clips) et objets point dans les prefabs Unity, et nœuds Area2D, CollisionShape2D et Marker2D qui suivent l'image affichée dans les scènes Godot.
+
+![Une hitbox et un point d'action sur le canevas avec la fenêtre Zones](https://1000pro-1997.github.io/Chickxel/assets/changelog/regions.png)
+
+### Exportez les tilemaps vers Tiled, Unity et Godot
+- Fichier > Exporter a un nouveau choix de moteur, Tiled. Les calques de tilemap sont écrits sous forme de carte JSON Tiled (.tmj) avec ses tilesets (.tsj + PNG de feuille de tuiles).
+- Avec Unity ou Godot sélectionné, vous pouvez activer « Exporter aussi les tilemaps ». Unity reçoit les sprites de la feuille de tuiles, des assets de tuile et un prefab avec une Grid et des Tilemaps ; Godot (4.3 ou plus récent) reçoit une ressource TileSet et une scène avec des nœuds TileMapLayer.
+- Les retournements et la rotation, les grandes tuiles, les tuiles animées, les étages libres, les tilesets multiples et les étages masqués ou translucides sont repris : la carte a le même aspect dans le moteur que dans Chickxel.
+- La marge entre tuiles et l'extrusion des bords de la feuille de tuiles évitent que des jointures apparaissent entre les tuiles dans le moteur.
+- « Exporter le tileset… » dans le gestionnaire de tilesets exporte seulement un tileset, sans carte.
+- Exporter à nouveau conserve les guid et les références Unity.
+- Les règles d'auto-tile et les formes de collision ne sont pas exportées (la carte contient les tuiles obtenues).
+
+![Les options d'export de tilemap dans la fenêtre Exporter](https://1000pro-1997.github.io/Chickxel/assets/changelog/tilemap-export.png)
+
+### Export et conversion en ligne de commande
+- Exportez sans ouvrir de fenêtre, depuis un terminal, un fichier batch ou une CI : `Chickxel export <file|folder>…`. Sans format, la commande produit la liste d'export enregistrée dans chaque projet (même résultat qu'un export dans l'app, y compris les fichiers de tilemap Tiled, Unity et Godot pour les lignes dont l'export de tilemap est activé) ; avec `--format` (sheet, png, jpg, tga, bmp, atlas, frames, gif, apng, json, unity, godot, godot-scene, mp4), elle écrit ce seul format dans le dossier `--out`. `--scale`, `--tag`, `--frames`, `--recursive`, `--on-save`, `--dry-run`, `--quiet`, `--json` et `--log` sont disponibles, et les documents d'animation (.chickxel-anim) sont acceptés aussi.
+- `Chickxel pixelate <image|folder>… --preset <name|file>` convertit un dossier d'images avec un préréglage Pixelate (PNG ou .chickxel). `--list-presets` affiche les noms et `--export-preset` écrit un préréglage dans un fichier pour l'utiliser sur un autre ordinateur. Les préréglages à optimisation automatique avec limite de temps peuvent donner des résultats légèrement différents d'une exécution à l'autre (`--list-presets` les signale) ; mettez `"Seconds"` à 0 dans le fichier de préréglage quand il vous faut le même résultat à chaque fois.
+- Les codes de sortie sont 0 (réussite), 1 (un élément a échoué ou a été ignoré) et 2 (mauvaise utilisation). Les lignes dont l'emplacement d'export enregistré pointe hors du dossier du projet ne sont écrites qu'avec `--allow-outside`. `Chickxel --help` explique comment lancer la commande depuis chaque shell.
+
+### Exporter un dossier par lot
+- Fichier > Exporter un dossier par lot… : trouve les projets d'un dossier (et, au choix, de ses sous-dossiers) et produit en une fois leurs listes d'export enregistrées. Chaque fichier indique son nombre de lignes d'export ; choisissez ceux que vous voulez et lancez, avec barre de progression, annulation, résumé du résultat et liste des échecs.
+
+![La fenêtre Exporter un dossier par lot](https://1000pro-1997.github.io/Chickxel/assets/changelog/batch-export.png)
+
+### Timelapse du dessin
+- Enregistrez votre processus de dessin et exportez-le en GIF, APNG ou MP4 (**Fichier > Exporter le timelapse…**). Quand l'enregistrement est activé, une capture de l'image en cours d'édition est conservée à chaque modification du document, et les actions annulées n'apparaissent pas dans la vidéo.
+- Dans la fenêtre d'export, réglez la durée totale (secondes) ou un temps par image (ms), l'échelle, la durée de maintien de la dernière image et l'arrière-plan (transparent ou une couleur), et vérifiez le résultat dans l'aperçu. Le MP4 nécessite ffmpeg.
+- L'enregistrement est stocké dans le fichier de projet (.chickxel) — jusqu'à 4 000 captures et 16 MB ; au-delà, il est éclairci régulièrement. Il n'est pas inclus dans le fichier modifiable envoyé vers la galerie.
+- L'enregistrement est désactivé par défaut, car il alourdit les fichiers de projet. Activez-le pour un document dans la fenêtre d'export (où vous pouvez aussi effacer son enregistrement), ou pour tous les nouveaux documents dans **Préférences > Général > Timelapse**.
+
+![La fenêtre Exporter le timelapse](https://1000pro-1997.github.io/Chickxel/assets/changelog/timelapse.png)
+
+### Les documents jamais enregistrés sont gardés en copies de récupération
+- Les nouveaux documents que vous n'avez pas encore enregistrés, et les images importées pas encore enregistrées en .chickxel, sont désormais sauvegardés à part dans le dossier des réglages de l'app dès que l'édition marque une pause. Si l'app se ferme de façon inattendue (plantage, arrêt forcé, coupure de courant), le démarrage suivant propose de restaurer les documents qui étaient ouverts.
+- Les documents que vous fermez sans enregistrer sont gardés aussi, pendant 7 jours par défaut. Restaurez-les ou supprimez-les dans Fichier > Afficher les copies de récupération….
+- Les documents restaurés s'ouvrent comme de nouveaux documents jamais enregistrés : aucun fichier n'est écrasé tant que vous n'avez pas choisi où enregistrer.
+- Désactivez la fonction ou changez la durée de conservation dans Préférences > Général > Récupération (activée par défaut).
+- Quand une erreur force l'app à quitter, les documents modifiés qu'elle sauvegarde à ce moment apparaissent maintenant dans la même fenêtre au démarrage suivant.
+
+![La fenêtre des copies de récupération](https://1000pro-1997.github.io/Chickxel/assets/changelog/recovery.png)
+
+### Stylo à formes : choisissez plusieurs formes, puis au hasard ou dans l'ordre
+- Les vignettes de formes commencent par une vignette de mélange pour toutes les formes, sélectionnée par défaut. Cliquez sur une forme pour n'utiliser que celle-là, ou Ctrl+clic (⌘ sur Mac) pour en choisir plusieurs, même non voisines.
+- **Ordre** (Aléatoire ou Dans l'ordre) décide désormais seulement comment le tampon suivant est choisi parmi les formes retenues. C'est un réglage unique du stylo à formes, qui fonctionne aussi avec les jeux reçus ; l'ancien ordre « Sélectionnée » a disparu.
+
+### Chat IA : une seule conversation pour toutes les IA, nouveau sélecteur de modèle
+- L'IA et le modèle se choisissent maintenant dans un seul sélecteur : recherchez dans tous les modèles, choisissez une IA à gauche et son modèle à droite, et réglez l'**Effort** de réflexion (Claude et Codex) avec le curseur du bas.
+- Le bouton du sélecteur affiche l'IA, le modèle et l'effort (par ex. « Claude Opus 4.8 Moyen »), et un anneau à côté se remplit selon la part du contexte de la conversation utilisée. Survolez-le pour voir le nombre de tokens et vos limites d'utilisation sur 5 heures et sur la semaine (Claude et Codex).
+- Changer d'IA en cours de discussion conserve la même conversation. La nouvelle IA reçoit un récapitulatif de ce qu'elle n'a pas encore vu, et revenir à la précédente reprend la session propre à cette IA.
+- Les IA auxquelles vous n'êtes pas connecté affichent dans le sélecteur un bouton **Se connecter** (ou Installer / Connecter) à la place des modèles.
+- Les discussions passées de toutes les IA sont dans une seule liste, qui indique quelle IA et quel modèle ont répondu en dernier. Les discussions existantes sont fusionnées automatiquement.
+- Les panneaux IA des onglets d'outils (Atelier, Modèle 3D, VFX …) utilisent le même sélecteur.
+- Ces panneaux IA s'ouvrent désormais au départ. Si vous en fermez un, il reste fermé à la prochaine ouverture de cet outil jusqu'à ce que vous le rouvriez.
+
+![Le sélecteur d'IA et de modèle dans le chat IA](https://1000pro-1997.github.io/Chickxel/assets/changelog/ai-model-picker.png)
+
+### L'IA range les variantes d'un même type dans des skins
+- Quand l'IA crée un ensemble d'éléments d'un même type qui partagent les mêmes images, par exemple cinq cultures avec quatre stades de croissance chacune, elle dessine les stades une fois comme images et place chaque variante dans son propre skin : la timeline ne s'allonge plus à chaque variante.
+- Nouvel exemple de demande dans l'aide du chat IA : des sprites de croissance pour cinq cultures, avec les stades en images et un skin par culture.
+
+### Le Gestionnaire d'assets tient en un seul écran, les mises à jour sont vérifiées une fois par jour
+- Les onglets Installés, Boutique et Mises à jour du Gestionnaire d'assets sont réunis en un seul écran. Parcourez la boutique sur le site web avec Parcourir la boutique dans la barre d'outils ; Ouvrir dans Chickxel sur le site ouvre une fenêtre avec ce seul paquet, où vous voyez son aperçu et ses détails et pouvez l'installer. Après l'installation, l'asset est sélectionné dans le Gestionnaire d'assets.
+- Les assets qui ont une version plus récente l'indiquent dans leur ligne et ont un bouton de mise à jour dans les détails. La barre au-dessus de la liste les installe tous d'un coup avec Tout mettre à jour (avec progression et annulation) et ignore les assets que vous avez modifiés après les avoir reçus.
+- Activez Mise à jour automatique (désactivée par défaut) pour installer, après la vérification quotidienne, les nouvelles versions des assets que vous n'avez pas modifiés ; vous êtes informé de ce qui a été mis à jour.
+- Les mises à jour sont vérifiées automatiquement au plus une fois par jour (au démarrage, à l'ouverture du Gestionnaire d'assets, et dans l'onglet Atelier et l'Effect Maker). Appuyez sur Rechercher des mises à jour pour vérifier tout de suite. S'il n'y a rien de nouveau, une vérification ne prend qu'une seule requête.
+- Les assets installés qui sont sur la boutique en ligne (reçus, intégrés ou publiés par vous) ont un bouton **Voir sur le site web** qui ouvre leur page sur chickxel.com.
+
+### Ajouter un effet à certaines images seulement ne recalcule que ces images
+- Ajouter, modifier ou retirer un effet qui ne couvre que certaines images ne recalcule plus que les images dont le résultat change, sur le canevas, dans les miniatures de la timeline et dans l'aperçu de la fenêtre d'effet. Les autres images gardent leur rendu déjà terminé.
+- Les effets qui dessinent d'autres images, comme Image rémanente, recalculent toujours toutes les images quand un effet qu'ils voient change. Modifier seulement l'image rémanente elle-même ne recalcule que ses images.
+
+### Pixelate : le bouton Nettoyer arrête un nettoyage en cours
+- Pendant un nettoyage ou une optimisation, le bouton vert Nettoyer à côté de la liste des préréglages devient un bouton rouge Arrêter ; cliquez dessus pour arrêter l'exécution, y compris les préréglages restants.
+
+### Autres corrections et améliorations
+- Chat IA : ouvrir le chat ne laisse plus « Vérification… » dans l'en-tête ni le bouton « Nouvelle discussion » désactivé une fois la vérification de connexion terminée. L'en-tête affiche le compte connecté, et « Nouvelle discussion » ouvre la liste des discussions passées.
+- Ouvrir une image dont le fichier .meta Unity contient un crochet non apparié ne bloque plus l'app pendant que la mémoire ne cesse de croître.
+- Un GIF qui déclare une taille d'image impossible est désormais signalé comme fichier endommagé au lieu de provoquer une erreur inattendue.
+
 ## v1.14.175 (2026-12-26)
 
 ### VFX (bêta)

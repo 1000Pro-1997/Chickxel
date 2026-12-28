@@ -163,9 +163,11 @@ public static class FfmpegTool
 
     /// <summary>
     /// 그린 프레임을 MP4(H.264) 영상으로 쓴다: 투명한 곳은 <paramref name="background"/>에 합성하고, 작은 그림은 짧은 변이 256픽셀이 되도록
-    /// 정수배로 픽셀 그대로 키운다(영상 재생기가 작은 영상을 흐리게 키우지 않게 — 가로·세로는 짝수로 맞춤). 실패하면 <see cref="IOException"/>(ffmpeg 오류 마지막 줄).
+    /// 정수배로 픽셀 그대로 키운다(영상 재생기가 작은 영상을 흐리게 키우지 않게 — 가로·세로는 짝수로 맞춤). <paramref name="scale"/>을 주면 그 배율로 키운다.
+    /// 실패하면 <see cref="IOException"/>(ffmpeg 오류 마지막 줄).
     /// </summary>
-    public static void WriteMp4(string ffmpeg, IReadOnlyList<PixelImage> frames, int frameMs, string path, Color32 background, CancellationToken token = default)
+    public static void WriteMp4(string ffmpeg, IReadOnlyList<PixelImage> frames, int frameMs, string path, Color32 background, CancellationToken token = default,
+        int? scale = null)
     {
         var temp = Path.Combine(Path.GetTempPath(), "chickxel-mp4-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(temp);
@@ -177,7 +179,7 @@ public static class FfmpegTool
                 PngIO.Save(GifWriter.Prepare(frames[i], background), Path.Combine(temp, $"f{i:00000}.png"));
             }
             int side = Math.Max(1, Math.Min(frames[0].Width, frames[0].Height));
-            int scale = Math.Max(1, (int)Math.Ceiling(256.0 / side));
+            scale ??= Math.Max(1, (int)Math.Ceiling(256.0 / side));
             using var p = Start(ffmpeg,
             [
                 "-hide_banner", "-loglevel", "error", "-y",

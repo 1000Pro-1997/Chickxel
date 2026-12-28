@@ -12,31 +12,37 @@ namespace Chickxel.Core.Model;
 // 셀을 고르는 함수(cels: 레이어, 프레임 번호 → 셀)는 스크립트 효과가 보는 다른 레이어(레이어 고르기 설정으로 고른 것)·다른 프레임 원본에도 같이 쓴다(보이기·걸러내기와 관계없이 그 레이어의 셀).
 public sealed partial class SpriteProject
 {
-    /// <summary>덩어리 순서표를 만드는 동안의 설정: 프레임, 보이는지(자기 보이기만 — 조상은 걸어 내려가며 거름), 그릴 자기 셀, 효과가 보는 셀, 자식 표, 안쪽(겹침 규칙)인지.</summary>
+    /// <summary>
+    /// 덩어리 순서표를 만드는 동안의 설정: 프레임, 보이는지(자기 보이기만 — 조상은 걸어 내려가며 거름), 그릴 자기 셀, 효과가 보는 셀, 자식 표, 안쪽(겹침 규칙)인지,
+    /// 효과 없이 그리는지(<paramref name="Raw"/>), 자기 그림을 거르는 중인지(<paramref name="Filtered"/> — 클리핑 바탕·마스크는 걸러도 모양은 쓴다).
+    /// </summary>
     private readonly record struct BlockPass(int Frame, Func<Layer, bool> Shows, Func<Layer, PixelImage?> CelOf, Func<Layer, int, PixelImage?> Cels,
-        Dictionary<Layer, List<Layer>> Children, bool Nested);
+        Dictionary<Layer, List<Layer>> Children, bool Nested, bool Raw = false, bool Filtered = false);
 
     /// <summary>
     /// 레이어 덩어리 하나를 <paramref name="steps"/>에 넣는다(안 보이면 자손째 뺌). 자식이 없으면 자기 셀(모든 효과·불투명도). 자식이 있으면 자기 셀(자기 셀 효과)과
-    /// 자식 덩어리들을, 자손까지 효과가 켜졌거나 불투명도 &lt; 255거나 <paramref name="forceComposite"/>면 덩어리 단계 하나로 합쳐 넣는다.
-    /// <paramref name="opacity"/>를 주면 그 레이어 불투명도 대신 쓴다.
+    /// 자식 덩어리들을, 자손까지 효과가 켜졌거나 불투명도 &lt; 255거나 블렌드 모드가 보통이 아니거나 <paramref name="forceComposite"/>면 덩어리 단계 하나로 합쳐 넣는다.
+    /// <paramref name="opacity"/>·<paramref name="blend"/>를 주면 그 레이어 불투명도·블렌드 모드 대신 쓰고, <paramref name="atop"/>이면 이미 그려진 자리 안에서만 그리는
+    /// 단계 하나로 넣는다(클리핑). 형제 사이의 클리핑·마스크 규칙은 <see cref="EmitStack"/>이 이 메서드를 불러 가며 입힌다.
     /// </summary>
-    private void EmitBlock(List<RenderStep> steps, Layer layer, BlockPass pass, bool forceComposite = false, byte? opacity = null)
+    private void EmitBlock(List<RenderStep> steps, Layer layer, BlockPass pass, bool forceComposite = false, byte? opacity = null,
+        LayerBlendMode? blend = null, bool atop = false)
     {
         if (!pass.Shows(layer)) return;
         byte alpha = opacity ?? layer.Opacity;
+        var mode = blend ?? layer.BlendMode;
         if (!pass.Children.TryGetValue(layer, out var kids))
         {
-            if (pass.CelOf(layer) is { } only) steps.Add(CelStepOf(layer, pass.Frame, only, alpha, pass.Cels, pass.Nested, layer.Effects));
+            if (pass.CelOf(layer) is { } only) steps.Add(OwnStepOf(layer, pass, only, alpha, layer.Effects, mode, atop));
             return;
         }
         var (own, subtree) = layer.SplitEffects();
         if (pass.Nested) subtree = LayerEffects.WithoutRenderedLayerReaders(subtree);
-        bool composite = forceComposite || alpha < 255 || LayerEffects.AnyActive(subtree, pass.Frame);
+        if (pass.Raw) subtree = [];
+        bool composite = forceComposite || alpha < 255 || mode != LayerBlendMode.Normal || atop || LayerEffects.AnyActive(subtree, pass.Frame);
         var target = composite ? new List<RenderStep>() : steps;
-        if (pass.CelOf(layer) is { } cel) target.Add(CelStepOf(layer, pass.Frame, cel, 255, pass.Cels, pass.Nested, own));
-        foreach (var kid in kids) EmitBlock(target, kid, pass);
-        if (composite && target.Count > 0) steps.Add(SubtreeStepOf(layer, target, subtree, pass.Frame, pass.Cels, alpha, pass.Nested));
+        EmitChildren(target, layer, pass.CelOf(layer) is { } cel ? OwnStepOf(layer, pass, cel, 255, own) : null, kids, pass);
+        if (composite && target.Count > 0) steps.Add(SubtreeStepOf(layer, target, subtree, pass.Frame, pass.Cels, alpha, pass.Nested, mode, atop));
     }
 
     /// <summary>
@@ -50,11 +56,14 @@ public sealed partial class SpriteProject
         return new RenderPlan(_width, _height, steps).Render();
     }
 
-    /// <summary>덩어리 단계: 안쪽 단계 <paramref name="inner"/>를 합친 그림에 자손까지 효과 <paramref name="effects"/>를 입혀 <paramref name="opacity"/>로.</summary>
+    /// <summary>
+    /// 덩어리 단계: 안쪽 단계 <paramref name="inner"/>를 합친 그림에 자손까지 효과 <paramref name="effects"/>를 입혀 <paramref name="opacity"/>·<paramref name="blend"/>로
+    /// (<paramref name="atop"/>이면 이미 그려진 자리 안에서만).
+    /// </summary>
     private BlockStep SubtreeStepOf(Layer layer, IReadOnlyList<RenderStep> inner, IReadOnlyList<LayerEffect> effects, int frameIndex,
-        Func<Layer, int, PixelImage?> cels, byte opacity, bool nested)
+        Func<Layer, int, PixelImage?> cels, byte opacity, bool nested, LayerBlendMode blend = LayerBlendMode.Normal, bool atop = false)
         => new(layer, inner, effects, frameIndex, _frames.Count, SubtreeEffectPivot(layer, frameIndex), SourcesOf(layer, effects, frameIndex, nested, subtree: true),
-            ScriptLayersOf(layer, frameIndex, effects, cels, nested, subtree: true), FrameTagFor(effects, frameIndex), opacity, _width, _height);
+            ScriptLayersOf(layer, frameIndex, effects, cels, nested, subtree: true), FrameTagFor(effects, frameIndex), opacity, _width, _height, blend, atop);
 
     /// <summary>
     /// 프레임 합성 순서표(<see cref="FlattenInto"/>와 같은 결과). <paramref name="layerFilter"/>·<paramref name="celMap"/>은 만드는 동안 부른다.
@@ -71,10 +80,9 @@ public sealed partial class SpriteProject
         }
         PixelImage? CelOf(Layer layer) => layerFilter is not null && !layerFilter(layer) ? null : Mapped(layer);
         Func<Layer, int, PixelImage?> cels = celMap is null ? DefaultCels : (layer, f) => f == frameIndex ? Mapped(layer) : RenderCel(layer, f);
-        var pass = new BlockPass(frameIndex, layer => includeHidden || layer.Visible, CelOf, cels, ChildMap(), false);
+        var pass = new BlockPass(frameIndex, layer => includeHidden || layer.Visible, CelOf, cels, ChildMap(), false, Filtered: layerFilter is not null);
         var steps = new List<RenderStep>();
-        foreach (var layer in _layers)
-            if (layer.Parent is null) EmitBlock(steps, layer, pass);
+        EmitRoots(steps, pass);
         return new RenderPlan(_width, _height, steps);
     }
 
@@ -101,8 +109,7 @@ public sealed partial class SpriteProject
         bool Shows(Layer layer) => layer.Visible && !(excluded is { Count: > 0 } && excluded.Contains(layer));
         var pass = new BlockPass(frameIndex, Shows, l => cels(l, frameIndex), cels, ChildMap(), false);
         var steps = new List<RenderStep>();
-        foreach (var layer in _layers)
-            if (layer.Parent is null) EmitBlock(steps, layer, pass);
+        EmitRoots(steps, pass);
         return new RenderPlan(_width, _height, steps);
     }
 
@@ -199,6 +206,7 @@ public sealed partial class SpriteProject
         var frame = _frames[frameIndex];
         if (withChildren && HasChildren(layer))
         {
+            if (DescendantsBlend(layer)) return PlanSubtreeRaw(layer, frameIndex, skin);
             var steps = new List<RenderStep>();
             var children = ChildMap();
             void Visit(Layer l, int alpha)
@@ -256,6 +264,7 @@ public sealed partial class SpriteProject
     /// </summary>
     public RenderPlan PlanFrameRaw(int frameIndex, Func<Layer, bool>? layerFilter = null)
     {
+        if (UsesLayerBlending) return PlanFrameRawBlended(frameIndex, layerFilter);
         var steps = new List<RenderStep>();
         var children = ChildMap();
         void Visit(Layer layer, int alpha)
@@ -274,11 +283,15 @@ public sealed partial class SpriteProject
         return new RenderPlan(_width, _height, steps);
     }
 
-    /// <summary>효과 없이 셀 하나를 제자리(자리 있는 레이어면 그 자리)에 <paramref name="opacity"/>로 그리는 단계.</summary>
-    private CelStep RawStep(Layer layer, int frameIndex, PixelImage cel, byte opacity)
+    /// <summary>
+    /// 효과 없이 셀 하나를 제자리(자리 있는 레이어면 그 자리)에 <paramref name="opacity"/>·<paramref name="blend"/>로 그리는 단계
+    /// (<paramref name="atop"/>이면 이미 그려진 자리 안에서만).
+    /// </summary>
+    private CelStep RawStep(Layer layer, int frameIndex, PixelImage cel, byte opacity, LayerBlendMode blend = LayerBlendMode.Normal, bool atop = false)
     {
         var at = layer.IsPart ? GetPartOffset(layer, frameIndex) : Point.Empty;
-        return new(layer, cel, [], frameIndex, _frames.Count, EffectPivot(layer, frameIndex), null, null, FrameTagFor([], frameIndex), opacity, at.X, at.Y);
+        return new(layer, cel, [], frameIndex, _frames.Count, EffectPivot(layer, frameIndex), null, null, FrameTagFor([], frameIndex), opacity, at.X, at.Y,
+            blend: blend, atop: atop);
     }
 
     /// <summary>
@@ -322,9 +335,9 @@ public sealed partial class SpriteProject
         cels ??= DefaultCels;
         var pass = new BlockPass(frameIndex, l => l.Visible, l => cels(l, frameIndex), cels, ChildMap(), nested);
         var steps = new List<RenderStep>();
-        if (cels(layer, frameIndex) is { } cel) steps.Add(CelStepOf(layer, frameIndex, cel, 255, cels, nested, OwnEffectsOf(layer)));
-        if (pass.Children.TryGetValue(layer, out var kids))
-            foreach (var kid in kids) EmitBlock(steps, kid, pass);
+        var own = cels(layer, frameIndex) is { } cel ? CelStepOf(layer, frameIndex, cel, 255, cels, nested, OwnEffectsOf(layer)) : null;
+        if (pass.Children.TryGetValue(layer, out var kids)) EmitChildren(steps, layer, own, kids, pass);
+        else if (own is not null) steps.Add(own);
         return new RenderPlan(_width, _height, steps);
     }
 
@@ -334,15 +347,16 @@ public sealed partial class SpriteProject
     /// <summary>
     /// 셀 하나를 자기 셀 효과(<paramref name="own"/>, null = <see cref="OwnEffectsOf"/>)까지 입혀 (자리 있는 레이어면 그 자리)에 합성하는 단계.
     /// <paramref name="cels"/>는 스크립트가 보는 다른 레이어·다른 프레임 셀, <paramref name="nested"/>면 다른 레이어를 효과까지 그리는 안쪽이라 다른 레이어를 효과까지 읽는 효과를 건너뛴다(겹침 규칙).
+    /// <paramref name="blend"/>·<paramref name="atop"/>은 얹는 방식(<see cref="CelStep"/>).
     /// </summary>
     private CelStep CelStepOf(Layer layer, int frameIndex, PixelImage cel, byte opacity, Func<Layer, int, PixelImage?> cels, bool nested = false,
-        IReadOnlyList<LayerEffect>? own = null)
+        IReadOnlyList<LayerEffect>? own = null, LayerBlendMode blend = LayerBlendMode.Normal, bool atop = false)
     {
         own ??= OwnEffectsOf(layer);
         var effects = WithHeldEnds(layer, nested ? LayerEffects.WithoutRenderedLayerReaders(own) : own, frameIndex, ActiveKey(layer), cels, nested);
         var at = layer.IsPart ? GetPartOffset(layer, frameIndex) : Point.Empty;
         return new CelStep(layer, cel, effects, frameIndex, _frames.Count, EffectPivot(layer, frameIndex), SourcesOf(layer, effects, frameIndex, nested),
-            ScriptLayersOf(layer, frameIndex, effects, cels, nested), FrameTagFor(effects, frameIndex), opacity, at.X, at.Y);
+            ScriptLayersOf(layer, frameIndex, effects, cels, nested), FrameTagFor(effects, frameIndex), opacity, at.X, at.Y, blend: blend, atop: atop);
     }
 
     /// <summary>
@@ -473,7 +487,7 @@ public sealed partial class SpriteProject
             {
                 var list = new List<RenderStep>();
                 var pass = new BlockPass(frameIndex, l => ReferenceEquals(l, neighbor) || l.Visible, l => cels(l, frameIndex), cels, ChildMap(), true);
-                EmitBlock(list, neighbor, pass, forceComposite: true, opacity: 255);
+                EmitBlock(list, neighbor, pass, forceComposite: true, opacity: 255, blend: LayerBlendMode.Normal);
                 step = list.Count > 0 ? list[0] : null;
             }
             return new LayerNeighbor(neighbor, frameIndex, null, Point.Empty, source, step);

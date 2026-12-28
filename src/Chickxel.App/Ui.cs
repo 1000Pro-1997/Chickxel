@@ -227,13 +227,22 @@ public static class Ui
         b.Padding = new Thickness(7, 4);
         b.HorizontalContentAlignment = HorizontalAlignment.Center;
         b.VerticalContentAlignment = VerticalAlignment.Center;
-        Avalonia.Automation.AutomationProperties.SetName(b, name);
-        TipTitles.AddOrUpdate(b, name);
-        return b.Tone(ToneOf(icon)).Tip(null);
+        return b.Named(name).Tone(ToneOf(icon)).Tip(null);
     }
 
-    /// <summary>기호만 있는 단추의 이름(<see cref="ActionButton"/> — 풍선 맨 위 굵은 줄).</summary>
+    /// <summary>기호만 있는 컨트롤의 이름(<see cref="Named{T}"/> — 풍선 맨 위 굵은 줄).</summary>
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Control, string> TipTitles = new();
+
+    /// <summary>
+    /// 기호만 있는 컨트롤(동작 단추·그림만 있는 탭)에 이름을 붙인다: 화면 읽기 이름이자 풍선 맨 위의 파란 굵은 줄.
+    /// 설명은 이 뒤에 <see cref="Tip{T}"/>로 붙인다(설명이 없어도 <c>Tip(null)</c>을 불러야 이름 풍선이 뜬다).
+    /// </summary>
+    public static T Named<T>(this T control, string name) where T : Control
+    {
+        Avalonia.Automation.AutomationProperties.SetName(control, name);
+        TipTitles.AddOrUpdate(control, name);
+        return control;
+    }
 
     /// <summary>풍선 내용: 파란 굵은 이름 줄 + (있으면) 보통 글씨 설명.</summary>
     private static Control TitledTip(string title, string? text)
@@ -498,7 +507,7 @@ public static class Ui
         VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
     };
 
-    /// <summary>도움말 풍선. 기호만 있는 단추(<see cref="ActionButton"/>)면 이름 줄(파란 굵은 글씨) 아래에 붙인다.</summary>
+    /// <summary>도움말 풍선. 이름을 붙인 기호만 있는 컨트롤(<see cref="Named{T}"/> — <see cref="ActionButton"/>·그림만 있는 탭)이면 이름 줄(파란 굵은 글씨) 아래에 붙인다.</summary>
     public static T Tip<T>(this T control, string? tip) where T : Control
     {
         string? text = tip is null ? null : Shortcut(tip);

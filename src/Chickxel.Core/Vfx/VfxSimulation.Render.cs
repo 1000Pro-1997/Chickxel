@@ -28,7 +28,7 @@ public sealed partial class VfxSimulation
     /// </summary>
     public void Render(PixelImage target, double viewCenterX, double viewCenterY, bool clear = true)
     {
-        ArgumentNullException.ThrowIfNull(target);
+        if (target is null) throw new ArgumentNullException(nameof(target));
         Sync();
         Prime();
         if (clear) target.Clear();
@@ -273,7 +273,7 @@ public sealed partial class VfxSimulation
     // ── 래스터
 
     /// <summary>1px보다 얇아지지 않게 한 크기(부호 = 뒤집기는 그대로).</summary>
-    private static double MinScale(double scale, int size) => Math.CopySign(Math.Max(Math.Abs(scale), 1.0 / size), scale);
+    private static double MinScale(double scale, int size) => (double.IsNegative(scale) ? -1 : 1) * Math.Max(Math.Abs(scale), 1.0 / size);
 
     /// <summary>
     /// 그림 사각형(중심점 기준, 크기·회전 적용)의 월드 범위(중심점에서의 거리, y 위 +). (c, s) = 회전의 cos·sin.

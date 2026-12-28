@@ -79,7 +79,12 @@ public static class AnimationExportWriter
     /// 이미 합성한 프레임(재생 순서)을 <paramref name="export"/>의 형식·설정으로 <paramref name="target"/>(파일 또는 폴더)에 쓰고 쓴 파일들을 돌려준다.
     /// 프레임마다 PNG는 <paramref name="framesBaseName"/>로 이름을 짓는다.
     /// </summary>
-    public static IReadOnlyList<string> Write(IReadOnlyList<GifFrame> frames, AnimationExport export, string target, string framesBaseName, WorkProgress? progress = null)
+    /// <param name="palette">
+    /// 인덱스 색 모드 문서의 팔레트(없으면 null): GIF는 이 팔레트를 전역 팔레트로 쓰고, 프레임마다 PNG는 <see cref="AnimationExport.IndexedPng"/>가 켜져 있으면
+    /// 인덱스 PNG로 쓴다(칸이 모자란 프레임은 RGBA — <see cref="ProjectExport.CheckIndexedPng"/>).
+    /// </param>
+    public static IReadOnlyList<string> Write(IReadOnlyList<GifFrame> frames, AnimationExport export, string target, string framesBaseName, WorkProgress? progress = null,
+        IReadOnlyList<Color32>? palette = null)
     {
         if (frames.Count == 0) return [];
         var dir = export.Format == AnimationExportFormat.FramePngs ? target : Path.GetDirectoryName(target);
@@ -87,7 +92,7 @@ public static class AnimationExportWriter
         switch (export.Format)
         {
             case AnimationExportFormat.Gif:
-                GifWriter.Save(frames, target, new GifOptions { Scale = export.Scale, PlayCount = export.PlayCount, Background = export.Background, Timing = export.Timing }, progress);
+                GifWriter.Save(frames, target, new GifOptions { Scale = export.Scale, PlayCount = export.PlayCount, Background = export.Background, Timing = export.Timing, Palette = palette }, progress);
                 return [target];
             case AnimationExportFormat.Apng:
             {
@@ -102,9 +107,10 @@ public static class AnimationExportWriter
                 var images = FinalImages(frames, export.Format, export.Background, export.Scale);
                 var paths = Enumerable.Range(0, frames.Count).Select(i => Path.Combine(target, FrameFileName(framesBaseName, i))).ToList();
                 using var stage = progress?.Begin(frames.Count);
+                var indexed = palette is not null && export.IndexedPng ? palette : null;
                 for (int i = 0; i < frames.Count; i++)
                 {
-                    PngIO.Save(images[frames[i].Image], paths[i]);
+                    SaveFramePng(images[frames[i].Image], paths[i], indexed);
                     stage?.Step(1);
                 }
                 return paths;
@@ -117,6 +123,10 @@ public static class AnimationExportWriter
     {
         if (!TryRange(project, export, out var tag) || project.Frames.Count == 0) return [];
         var frames = GifWriter.ProjectFrames(project, tag);
-        return Write(frames, export, ResolvePath(export, projectPath), FramesBaseName(project, tag, projectPath));
+        return Write(frames, export, ResolvePath(export, projectPath), FramesBaseName(project, tag, projectPath), palette: project.IsIndexed ? project.Palette : null);
     }
+
+    /// <summary>프레임 PNG 하나: <paramref name="indexedPalette"/>가 있으면 인덱스 PNG(칸이 모자라면 RGBA), 없으면 RGBA.</summary>
+    public static void SaveFramePng(PixelImage image, string path, IReadOnlyList<Color32>? indexedPalette)
+        => ImageWriter.Save(image, path, ExportImageFormat.Png, 90, null, indexedPalette);
 }

@@ -2,6 +2,236 @@
 
 When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This English file is the original; write the same section in Korean in `CHANGELOG.ko.md` with the same heading (`## vX.Y.Z (date)`). Optional `CHANGELOG.<language>.md` files use the same headings. Inside a section, give each change a one-line summary subheading (`### Subheading`) followed directly by two to five short bullet points (`- Sentence`). The release notes and the app's update window read these version sections, preferring the selected UI language and falling back to English.
 
+## v1.14.176 (2026-12-28)
+
+### VFX: make particle effects for game engines
+- The new **VFX** page of the Maker tab (right after Effects) makes game effects (explosions, hits, slashes, fire, heals, auras, weather …) from emitters, like the particle systems in Unity and Godot, and plays them live while you change values.
+- Each emitter has emission (rate, bursts, delay), lifetime, spawn shape, direction and speed, gravity and other forces, drag, noise, rotation, size and color over lifetime, a particle picture (built-in shapes, the current layer, the document's frames or a PNG, with frame animation), additive glow, trails and sub-emitters.
+- **Export** writes native engine assets: a Unity prefab with a Particle System per emitter, a Godot 4 scene with GPUParticles2D nodes, or a baked sprite sheet. Re-exporting keeps the files' references.
+- 30 default effects (explosion, hit sparks, fire, heal, rain, snow …) come built in as received VFX in the VFX list, the Animation tab's VFX pane and the Asset Manager. Editing one saves your own copy; **Restore default VFX** in the Asset Manager brings back deleted ones. There is also an AI panel that builds and adjusts effects while looking at the preview.
+- VFX are assets: they appear in the Asset Manager and can be shared as files or published to the online store.
+- Opening a VFX from the Asset Manager or the Animation tab takes you to that page. Popping the Maker tab out into its own window takes the VFX page along, with its own AI button.
+
+![The VFX page of the Maker tab](https://1000pro-1997.github.io/Chickxel/assets/changelog/vfx-page.png)
+
+### Trails, movement effects and afterimages
+- New **Ribbon** emitters draw the path the effect travels (sword swings, dash streaks); **Rate over distance** emits as the effect moves (running dust, footstep sparks); the **Actor (afterimage)** texture makes afterimages of the object the effect is attached to.
+- The VFX preview can move the effect along a swing, dash, circle or walk path to show these effects without dragging; the default VFX Sword Trail, Dash Afterimage, Run Dust, Magic Trail and Footstep Sparks open with their path.
+- The preview character is now the default chick from Chickxel Village: it walks with its legs moving and faces the way it travels, and in a swing it holds a weapon at the hand (short sword, long sword, katana, axe, spear or magic staff) with the trail on the blade tip. Afterimages copy the chick. A speed control (0.25–3×) makes the walk, swing, dash and circle slower or faster; both are saved with the effect.
+
+### Animation tab: add VFX to objects
+- The Animation tab's effects pane lists your VFX: drop one on an object to add it as an effect that follows the object (with an attach point, frame range and front/behind), or hold Alt or drop on a hierarchy row to add a child VFX object with its own keys.
+- The pane lists only VFX now; the Slash trail effect is gone. Use the Sword Trail VFX instead (it attaches to the weapon tip by default). Slash trails in existing animation files are dropped when you open them.
+- VFX in an animation are exported with it: drawn into GIF, APNG, frame PNGs and MP4, and sent to Unity and Godot as the next two sections describe.
+
+![An attack animation with VFX playing in the Animation tab](https://1000pro-1997.github.io/Chickxel/assets/changelog/anim-vfx.gif)
+
+### Unity: VFX run in the game exactly like in Chickxel
+- Export animation to Unity has a new default VFX mode, Chickxel runtime: Chickxel's own particle simulation runs inside Unity and draws the VFX from the object's real movement, so a VFX looks the same moving in Unity as it does moving in Chickxel. Trail and ribbon VFX stay trails, with the same pixels.
+- Chickxel puts the runtime (ChickxelVfxRuntime.dll and the ChickxelVfx script) into the Unity project once, under Assets/Chickxel/VfxRuntime, and writes one effect file (.bytes) per VFX. In the prefab each VFX is a ChickxelVfx node under its object; the animation clips start it and turn emission on and off.
+- Because it follows the actual movement, a VFX also reacts when your game moves, turns or scales the object, not only during the exported clip.
+- Afterimage emitters work too; they read the owner's sprite, so Chickxel turns on Read/Write for the atlas it writes.
+- Pixel frames and Engine particles are still available in the VFX list of the export row. Godot has no runtime yet and gets pixel frames.
+
+![The same animation running in Unity with the Chickxel runtime](https://1000pro-1997.github.io/Chickxel/assets/changelog/anim-vfx-unity.gif)
+
+![The same animation in Unity while game code moves the character](https://1000pro-1997.github.io/Chickxel/assets/changelog/anim-vfx-unity-move.gif)
+
+### Godot and Unity: VFX as pixel frames, and exports closer to the Animation tab
+- VFX can go to Unity and Godot as pixel frames: every VFX is baked exactly as the Animation tab draws it, one sprite per scene frame, so pixel trails stay pixelated and effects such as ice spikes also show when you scrub the Unity Animation window or the Godot editor. Godot gets this by default; in Unity, pick "Pixel frames" in the export window's VFX box instead of the default Chickxel runtime. "Engine particles" keeps the previous particle-system export (editable in the engine, but it looks different).
+- Objects pushed toward the camera (Position Z) are drawn in front in Unity and Godot too, like in the Animation tab, so a sword and its trail no longer hide behind the body. In Godot the order also follows Z when it changes during an animation.
+- A picture tag, position or other value that stays the same through one animation but differs elsewhere is now kept in that animation, so the engine no longer shows the first animation's sword frame or a value left over from the previous animation.
+- Ribbon trails no longer leave a round dot at the tip when the weapon slows down. In Godot they also thin and fade by age like in Chickxel and no longer lag one frame behind.
+- Unity clip key times are written exactly, so scrubbing the Animation window to a frame shows that frame's sprite instead of sometimes the previous one.
+
+![The same animation running in Godot 4 with pixel-frame VFX](https://1000pro-1997.github.io/Chickxel/assets/changelog/anim-vfx-godot.gif)
+
+### See VFX the way Unity or Godot shows them
+- A new Chickxel / Unity / Godot switch at the top of the VFX preview and the Animation tab shows effects the way the exported effect looks in that engine. Both tabs share the setting; exports and sprite sheets are not affected.
+- Unity look: ribbon trails thin out along their length instead of by age, blending is done in linear color like a URP project (translucent parts look lighter), wide shapes aimed one way spread like the exported particle system, and the Animation tab keeps the first frame's drawing order.
+- Godot look: distance emission is gone in VFX exports (or turned into a steady rate in animation exports), particle trails replace the particle picture, and drag and outward speed act like the exported scene.
+- Both engine looks hide afterimage emitters (engines have no such feature) and show a burst on the frame it is due, including time 0. Particles still use different random numbers in each engine, so only the style, timing and shapes match.
+
+### Smooth engine preview in Export animation
+- For Unity and Godot exports, the preview in the Export animation window now plays the way the engine does: sprites move, turn and scale between pixel cells at 50 frames per second instead of jumping a whole pixel at a time.
+- GIF, PNG and sprite sheet exports still preview exactly the frames written to the file.
+
+### VFX export also writes the pixel version and works right away
+- Exporting a VFX to Unity or Godot now also writes the **pixel version** by default: the effect baked into pixel frames like the preview, as a sliced sprite sheet with an animation and a ready-to-place object (a Unity prefab with SpriteRenderer and Animator, or a Godot AnimatedSprite2D scene). Its files end in `_pixelart`.
+- Turn it off with **Also export the pixel version** in the export window, where you also set its frame rate. The particle files are written as before.
+- On first use the export folder is filled in: Assets/VFX of your most recent Unity project, the vfx folder of your most recent Godot project, or Documents/Chickxel/VFX. A missing folder is now shown as a warning.
+- Switching the export target no longer sometimes keeps the previous target's file list.
+
+### Event and sound markers in the Animation tab
+- The timeline has an event row at the top. Double-click an empty spot, use the right-click menu or the flag button in the playback bar to add a marker; drag markers like keys, and select several to copy, paste or delete them (undoable).
+- The Inspector sets a selected marker's name, value (text, integer or decimal), kind (event or sound) and sound file (WAV, OGG or MP3).
+- During playback, markers light up as the playhead passes them and sound markers play their sound. The speaker button in the playback bar turns the sound off (formats you can hear: WAV on Windows, WAV and MP3 on macOS, WAV and OGG on Linux).
+- Exporting to Unity writes the clip's Animation Events and a receiver script `{name}Events.cs` on the prefab (it reports each name and value through EventFired and onEvent, and plays sound markers through an AudioSource). Sound files are copied into the export folder.
+- Exporting to Godot makes the scene's root node emit the `anim_event(event_name, value)` signal, and sound markers play through an AudioStreamPlayer audio track. GIF, APNG, PNG and MP4 exports contain neither markers nor sound.
+
+![Event and sound markers on the Animation tab timeline](https://1000pro-1997.github.io/Chickxel/assets/changelog/anim-events.png)
+
+### Animation: reopen Unity and Godot animations
+- **Open engine file** in the Animation tab opens the animation of a Unity prefab, clip or controller, or a Godot 4 scene (.tscn), as a new animation. Double-clicking the file in the file browser or dropping it works too.
+- Brings in the object tree, position, rotation, scale, active and opacity keys, sprite swaps and multiple animations. The shape between keys becomes the matching easing, or a hand-tuned curve when there is none.
+- Animation Events in clips and Godot method and audio tracks come in as event and sound markers. Files exported from Chickxel get their marker names, values and sound files back; events made in the engine bring their function name and one argument.
+- Works for files exported from Chickxel and for 2D prefabs and scenes made in the engine. The original files are not changed; saving makes a Chickxel animation file.
+- Things that cannot be carried over, such as particles, bone skinning, sprite tint and script values, are skipped and listed once. VFX exported as pixel frames come back as a plain object that swaps pictures.
+
+### Animation: record button
+- The playback bar has a red **Record** button, on when the tab opens. While it is on, moving, rotating or scaling an object on the stage or in the inspector keys the current frame, as before.
+- Turn it off to set up the starting pose without making keys: values without keys change their starting value, and values that already have keys move their whole animation by the same amount.
+
+### Animation tab import pane: Recent tab and icon tabs
+- The buttons above the import pane are now icon-only tabs: Files, Animations, Open documents and the new Recent. Hover a tab to see its name and what it does.
+- Recent lists the pictures and documents you added in the Animation tab and the animation files you opened or saved there, followed by files recently opened in the Draw screen.
+- In Recent, double-click a file to open it, or drag it onto the stage or press Add to add it as an object.
+
+![The Recent tab of the Animation tab's import pane](https://1000pro-1997.github.io/Chickxel/assets/changelog/anim-import-recent.png)
+
+### Gallery uploads from the Animation tab: smooth GIF and the animation file
+- Uploading to the gallery from the Animation tab now starts with a GIF of all frames, drawn smoothly between keys at up to 50 frames per second. Long animations use fewer frames per second so every frame fits the gallery's frame limit.
+- **Also share the editable animation file (.chickxel-anim)** uploads the animation file, with all its animations, instead of a drawing file. Folder paths on this computer are removed.
+- The picture's page on chickxel.com offers the picture (PNG/GIF) and the animation file as separate downloads. The animation file has its own icon and a note that it opens in Chickxel's Animation tab.
+
+### VFX in the store: animated previews, publish with the store button
+- Publishing a VFX now makes an animated preview: the effect plays once (or one loop), with the preview chick when the effect has a preview motion or an afterimage (as on the VFX page), framed so the whole effect fits. The built-in VFX are updated to version 1.0.3 with these previews.
+- In the Maker tab (including its VFX page), the store button next to your account publishes what you are working on (the VFX, effect, brush tip or brush), like that screen's own publish button. Its tooltip says what it will upload.
+- In tool tabs with nothing to publish (Pixel to 3D, 3D model, Pixelate), and when the current item can't be published, the button is turned off.
+
+### Open Aseprite files (.aseprite, .ase)
+- Aseprite import (.aseprite, .ase): opening an Aseprite document from Open, drag and drop or the file browser creates a new document that keeps layers and groups, frame durations, linked cels, tags (name, range, direction, color), visibility, locks, opacity and cels that extend past the canvas. The original file is left untouched; saving writes a new .chickxel file.
+- All 19 layer blend modes are kept, along with the blend mode and opacity of groups.
+- Indexed documents open as indexed documents, with the document palette matching the file's palette slot for slot. The palette of an RGBA document becomes the document palette (a color list). Grayscale documents are converted to RGBA, and tilemap layers are flattened to pixels.
+- Slices become regions (hitboxes): name, color, per-frame position and size, 9-slice center, pivot and user data. Exporting Aseprite-format JSON writes the same slices as the original. Layer and tag user data is kept too.
+- Anything that could not be imported as it is (cel z-index, reference layers, semi-transparent pixels in indexed documents, user data attached to the document or to cels and so on) is listed once right after opening.
+- Aseprite files appear in the file browser with a thumbnail of the first frame (blend modes included), and File info shows their size and frame count. Dropping one onto the canvas adds the flattened image as a layer.
+
+![An Aseprite file opened with its layers and tags](https://1000pro-1997.github.io/Chickxel/assets/changelog/aseprite-open.png)
+
+### Open Photoshop documents (PSD)
+- File > Open, dropping onto the window and the file browser now open .psd and .psb files as a new document that keeps the layers. Groups become layers with children, and layer names, visibility, opacity and artwork outside the canvas come over as they are.
+- Blend modes (18 of them, such as Multiply, Screen and Overlay) become layer blend modes, clipping masks become "Clip to Layer Below", and layer masks become mask layers right above the layer they hide (group masks, mask density and disabled masks included). Blend modes Chickxel doesn't have are replaced with the closest one, and the affected layers are listed.
+- Text, smart object and fill layers are imported as the pixels stored in the file, and adjustment layers are skipped. Anything that can't be carried over as is, such as layer styles and mask feathering, is listed once after opening.
+- RGB, grayscale, indexed and bitmap documents are read as they are, 16- and 32-bit channels are reduced to 8 bits, and CMYK and Lab are converted to similar colors without a color profile.
+- Large documents show progress while opening and can be cancelled. A canvas side can be up to 16384 pixels.
+- The original PSD is never changed. Saving asks where to put the .chickxel file.
+- The file browser shows PSD thumbnails, and dropping a PSD on the canvas adds the flattened picture as a layer.
+
+![A Photoshop document opened with its layers](https://1000pro-1997.github.io/Chickxel/assets/changelog/psd-open.png)
+
+### Layer blend modes, clipping and mask layers
+- Layer blend modes: Multiply, Screen, Overlay, Darken, Lighten, Color Dodge, Color Burn, Hard Light, Soft Light, Difference, Exclusion, Addition, Subtract, Divide, Hue, Saturation, Color and Luminosity. Pick one in the "Blending and Opacity…" window (right-click a layer name in the timeline) and the canvas updates as you choose. A layer with children blends its whole subtree at once.
+- Clip to Layer Below: shows a layer only where the layer right below it is drawn (right-click a layer name, or Frame·Layer > Blending, Clipping, Mask). Consecutive clipped layers share the same base.
+- Mask layers: "Add Mask" creates a mask layer above the selected layer; erase to hide, draw to reveal. Any layer can also be turned into a mask with "Use as Mask Layer", and the mask's opacity is its strength.
+- Layer rows show blend, clipping and mask marks and the blend mode name.
+- AI tools can read and change a layer's blend mode, clipping and mask role (`get_document`, `set_layer`).
+- The layer "Opacity…" window is now "Blending and Opacity…" and previews changes on the canvas while you adjust (Cancel reverts).
+- Documents that use blend modes, clipping or masks are saved with a newer file version and do not open in earlier versions of Chickxel (documents that don't use them are unaffected).
+
+![The Blending and Opacity window with the blend mode list](https://1000pro-1997.github.io/Chickxel/assets/changelog/blend-modes.png)
+
+### Indexed color mode: edit a palette color and the artwork follows
+- Edit > Color mode can switch a document to indexed color. The artwork is stored only in the document palette (up to 256 colors), and drawing with any other color snaps to the nearest palette color.
+- Double-click a slot in the document palette at the top of the color panel to change its color; everything drawn with it changes across all layers and frames in one undo step. Drag slots to reorder.
+- When converting, pick the palette from the artwork's own colors, a reduced color count, or one of your app palettes, with optional dithering.
+- The document palette is saved in the file and can be copied to and from app palettes.
+
+![The document palette of an indexed color document](https://1000pro-1997.github.io/Chickxel/assets/changelog/indexed-color.png)
+
+### Palette cleanup
+- See how many pixels use each color, then remove unused colors, merge similar colors or sort by hue (Edit > Color mode > Clean up palette…).
+
+### Indexed PNG export and palette PNG import
+- Indexed documents export sheets and frame PNGs as indexed (palette) PNG at 1, 2, 4 or 8 bits, with slot numbers matching the document palette. You can turn this off in the export window.
+- GIF export uses the document palette as the global palette.
+- Opening a palette PNG creates an indexed document with that palette.
+
+### Hitboxes and action points (regions)
+- Drawing documents can now hold named regions: boxes to use as hitboxes, and points to use as action points such as a muzzle or a hand position. With the new Region tool, drag empty canvas to make one, drag it to move it, and drag a corner to resize it (snaps to pixels; regions can sit outside the canvas).
+- A region's shape is set per frame with keys. A key holds from its frame until the next key, and "None from this frame" lets a hitbox exist on the attack frames only. Regions follow along when you add, move or duplicate frames, and when you resize, flip or rotate the canvas.
+- Frame·Layer > Regions (hitboxes, action points)… opens a window to edit the name, kind, color, user data and coordinates, plus an optional 9-slice center and pivot. The timeline marks the frames that hold a key for the selected region. View > Show regions turns the overlay on and off.
+- Regions, tags and layers can carry user data (free text for your game code to read).
+- Export: `meta.slices` and tag/layer `data` in Aseprite-format JSON, trigger BoxCollider2D objects (moved and switched on and off per frame by the clips) and point objects in Unity prefabs, and Area2D, CollisionShape2D and Marker2D nodes that follow the shown frame in Godot scenes.
+
+![A hitbox and an action point on the canvas with the Regions window](https://1000pro-1997.github.io/Chickxel/assets/changelog/regions.png)
+
+### Export tilemaps to Tiled, Unity and Godot
+- File > Export has a new engine choice, Tiled. Tilemap layers are written as a Tiled JSON map (.tmj) with tilesets (.tsj + tile sheet PNG).
+- With Unity or Godot selected you can turn on "Also export tilemaps". Unity gets tile sheet sprites, tile assets and a prefab with a Grid and Tilemaps; Godot (4.3 or later) gets a TileSet resource and a scene with TileMapLayer nodes.
+- Flips and rotation, large tiles, animated tiles, free floors, multiple tilesets, and hidden or translucent floors carry over, so the map looks the same in the engine as in Chickxel.
+- Tile padding and edge extrusion for the tile sheet keep seams from showing between tiles in the engine.
+- "Export tileset…" in the tileset manager exports just a tileset without a map.
+- Exporting again keeps Unity guids and references.
+- Auto tile rules and collision shapes are not exported (the map contains the resulting tiles).
+
+![Tilemap export options in the Export window](https://1000pro-1997.github.io/Chickxel/assets/changelog/tilemap-export.png)
+
+### Command-line export and conversion
+- Export without opening a window, from a terminal, batch file or CI: `Chickxel export <file|folder>…`. Without a format it makes the export list saved in each project (the same result as exporting in the app, including Tiled, Unity and Godot tilemap files for rows that have tilemap export turned on); with `--format` (sheet, png, jpg, tga, bmp, atlas, frames, gif, apng, json, unity, godot, godot-scene, mp4) it writes that one format into the `--out` folder. `--scale`, `--tag`, `--frames`, `--recursive`, `--on-save`, `--dry-run`, `--quiet`, `--json` and `--log` are available, and animation documents (.chickxel-anim) are accepted too.
+- `Chickxel pixelate <image|folder>… --preset <name|file>` converts a folder of images with one Pixelate preset (PNG or .chickxel). `--list-presets` shows the names and `--export-preset` writes a preset to a file for use on another computer. Auto-optimizing presets with a time limit can give slightly different results from run to run (`--list-presets` marks them); set `"Seconds"` to 0 in the preset file when you need the same result every time.
+- Exit codes are 0 (success), 1 (something failed or was skipped) and 2 (wrong usage). Rows whose saved export location points outside the project's folder are written only with `--allow-outside`. `Chickxel --help` explains how to run it from each shell.
+
+### Batch export folder
+- File > Batch export folder…: finds the projects in a folder (optionally its subfolders) and makes their saved export lists in one go. Each file shows how many export rows it has; pick the ones you want and run, with a progress bar, cancel, a result summary and a list of failures.
+
+![The Batch export folder window](https://1000pro-1997.github.io/Chickxel/assets/changelog/batch-export.png)
+
+### Drawing timelapse
+- Record your drawing process and export it as GIF, APNG or MP4 (**File > Export Timelapse…**). While recording is on, one shot of the frame being edited is kept each time the document changes, and undone actions are left out of the video.
+- In the export window, set the total length (seconds) or a time per frame (ms), the scale, how long to hold the last frame and the background (transparent or a color), and check the result in the preview. MP4 needs ffmpeg.
+- The recording is saved inside the project file (.chickxel) — up to 4,000 shots and 16 MB; beyond that it is thinned evenly. It is not included in the editable file uploaded to the gallery.
+- Recording is off by default because it makes project files larger. Turn it on for a document in the export window (where you can also clear its recording), or for all new documents in **Preferences > General > Timelapse**.
+
+![The Export Timelapse window](https://1000pro-1997.github.io/Chickxel/assets/changelog/timelapse.png)
+
+### Never-saved documents are kept as recovery copies
+- New documents you haven't saved yet, and imported images not yet saved as .chickxel, are now saved separately to the app settings folder whenever editing pauses. If the app closes unexpectedly (a crash, a forced quit, a power cut), the next start offers to restore the documents that were open.
+- Documents you close without saving are kept as well, for 7 days by default. Restore or delete them in File > View recovery copies….
+- Restored documents open as new, never-saved documents, so no file is overwritten until you choose where to save.
+- Turn it off or change the retention period in Preferences > General > Recovery (on by default).
+- When an error forces the app to quit, the modified documents it saves at that moment now show up in the same window on the next start.
+
+![The recovery copies window](https://1000pro-1997.github.io/Chickxel/assets/changelog/recovery.png)
+
+### Shape pen: pick several shapes, then random or in order
+- The shape tiles start with a shuffle tile for all shapes, selected by default. Click a shape to use only that one, or Ctrl+click (⌘ on Mac) to pick several, even ones that are not next to each other.
+- **Order** (Random or In order) now only decides how the next stamp is chosen among the picked shapes. It is one setting for the shape pen and works with received sets too; the old "Selected" order is gone.
+
+### AI chat: one conversation across all AIs, new model picker
+- The AI and model are now chosen in one picker: search all models, pick an AI on the left and its model on the right, and set the reasoning **Effort** (Claude and Codex) with the slider at the bottom.
+- The picker button shows the AI, model and effort (e.g. "Claude Opus 4.8 Medium"), and a ring next to it fills with how much of the conversation's context is used. Hover it for the token count and your 5-hour and weekly usage limits (Claude and Codex).
+- Switching the AI mid-chat keeps the same conversation. The new AI receives a recap of what it hasn't seen yet, and switching back resumes that AI's own session.
+- AIs you haven't signed in to show a **Sign in** (or Install / Connect) button in the picker instead of models.
+- Past chats from all AIs are in one list that shows which AI and model answered last. Existing chats are merged automatically.
+- The AI panels in the tool tabs (feature maker, 3D model, VFX …) use the same picker.
+- Those AI panels now start open. If you close one, it stays closed the next time you open that tool until you open it again.
+
+![The AI and model picker in the AI chat](https://1000pro-1997.github.io/Chickxel/assets/changelog/ai-model-picker.png)
+
+### AI puts same-kind variants in skins
+- When the AI makes a set of things of one kind that share the same frames, such as five crops with four growth stages each, it draws the stages once as frames and puts each variant in its own skin, so the timeline no longer grows with every variant.
+- New example request in the AI chat help: growth sprites for five crops, with stages as frames and one skin per crop.
+
+### Asset Manager is one screen, updates are checked once a day
+- The Installed, Store and Updates tabs of the Asset Manager are merged into one screen. Browse the store on the website with Browse store in the toolbar; Open in Chickxel on the website opens a window with just that package, where you see its preview and details and install it. After installing, the asset is selected in the Asset Manager.
+- Assets with a newer version show it in their row and get an update button in the details. The bar above the list installs them all at once with Update all (with progress and cancel) and skips assets you changed after getting them.
+- Turn on Auto-update (off by default) to install new versions of assets you haven't changed after the daily check; you are told what was updated.
+- Updates are checked by themselves at most once a day (on start, when opening the Asset Manager, and in the Maker tab and the Effect Maker). Press Check for updates to check right away. With nothing new, a check takes a single request.
+- Installed assets that are on the online store (received, built in, or published by you) have an **Open on Website** button that opens their page on chickxel.com.
+
+### Adding an effect to some frames only recomputes those frames
+- Adding, changing or removing an effect that covers only some frames now recomputes just the frames whose result changes, on the canvas, timeline thumbnails and in the effect window preview. Other frames keep their finished pictures.
+- Effects that draw other frames, such as Afterimage, still recompute every frame when an effect they see changes. Changing only the afterimage itself recomputes just its frames.
+
+### Pixelate: the Clean up button stops a running cleanup
+- While a cleanup or optimizing runs, the green Clean up button next to the preset list turns into a red Stop button; click it to stop the run, including the remaining presets.
+
+### Other fixes and improvements
+- AI chat: opening the chat no longer leaves "Checking…" in the header and the "New chat" button disabled after the sign-in check has finished. The header shows the signed-in account, and "New chat" opens the list of past chats.
+- Opening a picture whose Unity .meta file has an unmatched bracket no longer hangs while memory keeps growing.
+- A GIF that declares an impossible frame size is now reported as a damaged file instead of raising an unexpected error.
+
 ## v1.14.175 (2026-12-26)
 
 ### VFX (Beta)

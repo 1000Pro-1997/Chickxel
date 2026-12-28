@@ -13,7 +13,7 @@ public readonly record struct TileDraw(PlacedTile Tile, Rectangle Rect, PixelIma
 /// <item>위치: 바닥 묶음(층 차례 → 기준선) → 세운 것 묶음(기준선 → 층 차례 — 층과 상관없이 섞임) → 머리 위 묶음(층 차례 → 기준선). 같으면 왼쪽부터.</item>
 /// </list>
 /// </summary>
-public static class TileMapRenderer
+public static partial class TileMapRenderer
 {
     /// <summary>
     /// <paramref name="target"/>에 그린다(지우지 않음). <paramref name="targetOrigin"/> = target 왼쪽 위의 캔버스 좌표, <paramref name="gridOrigin"/> = 기준 원점의 캔버스 좌표.

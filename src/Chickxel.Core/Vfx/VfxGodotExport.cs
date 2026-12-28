@@ -369,7 +369,7 @@ public static partial class VfxGodotExport
         double delay = fx.Emitters.Where(e => e.Enabled).Select(e => e.Delay).DefaultIfEmpty(0).Max();
         double life = fx.Emitters.Where(e => e.Enabled).Select(e => e.Lifetime.Max).DefaultIfEmpty(0).Max();
         double seconds = Math.Min(20, delay + fx.Duration * (fx.Loop ? 2 : 1) + life);
-        var b = VfxSimulation.MeasureBounds(fx, 30, seconds);
+        var b = VfxSheetBake.MeasureBounds(fx, 30, seconds);
         if (b.IsEmpty) return (-16, -16, 32, 32);
         double padX = b.Width * 0.25 + 16, padY = b.Height * 0.25 + 16;
         return (b.MinX - padX, -b.MaxY - padY, b.Width + padX * 2, b.Height + padY * 2);

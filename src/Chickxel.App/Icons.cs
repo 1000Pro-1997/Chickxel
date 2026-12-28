@@ -36,6 +36,7 @@ public static class Icons
         [ToolKind.Brush] = "brush",
         [ToolKind.LassoFill] = "lasso_fill",
         [ToolKind.Smudge] = "smudge",
+        [ToolKind.Region] = "region",
     };
 
     private static readonly Dictionary<string, Bitmap> Cache = new();

@@ -526,4 +526,215 @@
   <data name="Model3D_Unreadable" xml:space="preserve"><value>Couldn't read the 3D model of "{layer}", so it opens as a picture-only layer: {error}</value><comment>layer = 레이어 이름, error = 오류 내용</comment></data>
   <data name="Script_InvalidTransform" xml:space="preserve"><value>transform must be a transform(t, ctx, s) function.</value></data>
   <data name="Script_InvalidTransformResult" xml:space="preserve"><value>transform must change t or return { position, rotation, scale }, each an object with numeric x, y and z.</value></data>
+  <data name="Blend_Change" xml:space="preserve"><value>Layer blending, clipping and mask</value></data>
+  <data name="Blend_AddMask" xml:space="preserve"><value>Add mask</value></data>
+  <data name="Blend_MaskLayerName" xml:space="preserve"><value>{layer} mask</value><comment>layer = 가릴 레이어 이름</comment></data>
+  <data name="Blend_NoMaskInAutoLayout" xml:space="preserve"><value>You can't add a mask inside a layer that arranges its children automatically. Turn off auto layout first.</value></data>
+  <data name="Indexed_ConvertToIndexed" xml:space="preserve"><value>Convert to indexed color</value></data>
+  <data name="Indexed_ConvertToRgba" xml:space="preserve"><value>Convert to RGB color</value></data>
+  <data name="Indexed_ChangeColor" xml:space="preserve"><value>Change palette color</value></data>
+  <data name="Indexed_AddColor" xml:space="preserve"><value>Add palette color</value></data>
+  <data name="Indexed_RemoveColor" xml:space="preserve"><value>Remove palette color</value></data>
+  <data name="Indexed_MoveColor" xml:space="preserve"><value>Reorder palette</value></data>
+  <data name="Indexed_SetPalette" xml:space="preserve"><value>Change document palette</value></data>
+  <data name="Indexed_MergeColors" xml:space="preserve"><value>Merge palette colors</value></data>
+  <data name="Indexed_RemoveUnused" xml:space="preserve"><value>Remove unused palette colors</value></data>
+  <data name="Indexed_PaletteFull" xml:space="preserve"><value>The document palette holds up to {max} colors.</value><comment>max = 최대 색 수</comment></data>
+  <data name="Indexed_DuplicateColor" xml:space="preserve"><value>That color is already in the document palette.</value></data>
+  <data name="Indexed_NeedOneColor" xml:space="preserve"><value>The document palette needs at least one color in indexed color mode.</value></data>
+  <data name="Indexed_PngNoRoom" xml:space="preserve"><value>A palette of {colors} colors plus a transparent entry exceeds 256 entries, so it cannot be written as an indexed PNG.</value><comment>colors = 팔레트 색 수</comment></data>
+  <data name="Cli_UnknownCommand" xml:space="preserve"><value>Unknown command: {name}</value></data>
+  <data name="Cli_UnknownOption" xml:space="preserve"><value>Unknown option: {option}</value></data>
+  <data name="Cli_MissingValue" xml:space="preserve"><value>{option} needs a value.</value></data>
+  <data name="Cli_NoValueExpected" xml:space="preserve"><value>{option} does not take a value.</value></data>
+  <data name="Cli_BadFormat" xml:space="preserve"><value>"{value}" is not a supported format. Formats: {formats}</value></data>
+  <data name="Cli_BadScale" xml:space="preserve"><value>Scale "{value}" is not valid (a whole number from 1 to {max}).</value></data>
+  <data name="Cli_BadFrames" xml:space="preserve"><value>Frame range "{value}" is not valid (for example 3-8; numbers start at 1).</value></data>
+  <data name="Cli_NoInputs" xml:space="preserve"><value>Give at least one file or folder.</value></data>
+  <data name="Cli_NeedsFormat" xml:space="preserve"><value>--scale, --tag and --frames need --format (without a format the saved export list runs as it is).</value></data>
+  <data name="Cli_OnSaveWithFormat" xml:space="preserve"><value>--on-save cannot be used with --format.</value></data>
+  <data name="Cli_TagAndFrames" xml:space="preserve"><value>--tag and --frames cannot be used together.</value></data>
+  <data name="Cli_NeedsPreset" xml:space="preserve"><value>Give --preset &lt;name|file&gt; (see the names with --list-presets).</value></data>
+  <data name="Cli_Error" xml:space="preserve"><value>Error: {message}</value></data>
+  <data name="Cli_SeeHelp" xml:space="preserve"><value>Usage: {command}</value></data>
+  <data name="Cli_LogFailed" xml:space="preserve"><value>Cannot create the log file "{path}": {error}</value></data>
+  <data name="Cli_NoFilesFound" xml:space="preserve"><value>No files to process were found (use --recursive to include subfolders).</value></data>
+  <data name="Cli_MissingInput" xml:space="preserve"><value>No such file or folder: {path}</value></data>
+  <data name="Cli_PresetOptimizes" xml:space="preserve"><value>(auto-optimize)</value></data>
+  <data name="Cli_PresetSaved" xml:space="preserve"><value>Preset written: {path}</value></data>
+  <data name="Cli_Error_NoPreset" xml:space="preserve"><value>Preset "{name}" was not found (see the names with --list-presets).</value></data>
+  <data name="Cli_Error_PresetUnreadable" xml:space="preserve"><value>Cannot read the preset "{name}": {error}</value></data>
+  <data name="Cli_Line_Output" xml:space="preserve"><value>-&gt; {path}</value></data>
+  <data name="Cli_Line_Warning" xml:space="preserve"><value>Note: {message}</value></data>
+  <data name="Cli_Line_Nothing" xml:space="preserve"><value>Nothing to export in this file; skipped (you can give a format with --format).</value></data>
+  <data name="Cli_Line_Skipped" xml:space="preserve"><value>Skipped: {path} ({reason})</value></data>
+  <data name="Cli_Line_Cancelled" xml:space="preserve"><value>Cancelled.</value></data>
+  <data name="Cli_Line_Failed" xml:space="preserve"><value>Failed: {message}</value></data>
+  <data name="Cli_Summary" xml:space="preserve"><value>Done: {ok} ok, {failed} failed, {nothing} with nothing to do, {files} files written, {skipped} files skipped</value></data>
+  <data name="Cli_Summary_DryRun" xml:space="preserve"><value>Dry run (nothing written): {ok} to process, {failed} failed, {nothing} with nothing to do, {files} files to write, {skipped} files to skip</value></data>
+  <data name="Cli_Error_NotExportable" xml:space="preserve"><value>Not an exportable file (.chickxel or .chickxel-anim).</value></data>
+  <data name="Cli_Skip_NoTag" xml:space="preserve"><value>range tag "{name}" no longer exists</value></data>
+  <data name="Cli_Skip_Outside" xml:space="preserve"><value>outside the base folder</value></data>
+  <data name="Cli_Hint_AllowOutside" xml:space="preserve"><value>Results skipped for pointing outside the base folder are written when you pass --allow-outside.</value></data>
+  <data name="Cli_Error_Collision" xml:space="preserve"><value>Another input in this run already makes this file: {name}</value></data>
+  <data name="Cli_Error_NoTag" xml:space="preserve"><value>There is no tag (animation) named "{name}". Available: {names}</value></data>
+  <data name="Cli_Error_FrameRange" xml:space="preserve"><value>Frame range {from}-{to} is beyond the number of frames ({count}).</value></data>
+  <data name="Cli_Error_Mp4NeedsAnimation" xml:space="preserve"><value>mp4 is only made from animation documents (.chickxel-anim).</value></data>
+  <data name="Cli_Error_NothingToExport" xml:space="preserve"><value>There is nothing to export.</value></data>
+  <data name="Cli_Error_FramesNotForAnimation" xml:space="preserve"><value>--frames cannot be used with animation documents (.chickxel-anim).</value></data>
+  <data name="Cli_Error_FormatNotForAnimation" xml:space="preserve"><value>Animation documents (.chickxel-anim) cannot be exported as {format} (gif, apng, frames, mp4, unity, godot).</value></data>
+  <data name="Cli_Error_TagNotForEngine" xml:space="preserve"><value>Game engine formats always export every animation, so --tag cannot be used.</value></data>
+  <data name="Cli_Error_NoFfmpeg" xml:space="preserve"><value>ffmpeg was not found, so MP4 cannot be made (put it on PATH or set its location in the app under Preferences &gt; Video).</value></data>
+  <data name="Cli_Warn_ActionSkipped" xml:space="preserve"><value>Animation "{name}" has nothing to draw or is too large; skipped.</value></data>
+  <data name="Cli_Warn_FramesTrimmed" xml:space="preserve"><value>Too many frames; only the first {used} of {total} were cleaned up.</value></data>
+  <data name="Cli_Error_UnreadableImage" xml:space="preserve"><value>The image could not be read.</value></data>
+  <data name="Cli_Error_NoSprite" xml:space="preserve"><value>Nothing to clean up was found in the image (everything was removed as background).</value></data>
+  <data name="Cli_Pixelate_Empty" xml:space="preserve"><value>The result is fully transparent.</value></data>
+  <data name="Cli_Pixelate_NearlyEmpty" xml:space="preserve"><value>The result covers only part of the source image (the cell size was detected wrongly).</value></data>
+  <data name="Cli_Pixelate_OneColor" xml:space="preserve"><value>The result has only one color.</value></data>
+  <data name="Cli_Pixelate_TooSmall" xml:space="preserve"><value>The result is too small.</value></data>
+  <data name="Cli_Error_WouldOverwriteSource" xml:space="preserve"><value>The result would overwrite the source file. Give another folder with --out.</value></data>
+  <data name="Cli_Help_Main" xml:space="preserve"><value>Chickxel {version} - export and convert without a window
+
+Usage:
+  {program} export &lt;file|folder&gt;... [options]
+      Exports projects (.chickxel) and animation documents (.chickxel-anim).
+  {program} pixelate &lt;image|folder&gt;... --preset &lt;name|file&gt; [options]
+      Converts images with a Pixelate preset.
+  {program} &lt;command&gt; --help   Help for one command
+  {program} --version          Version
+  When the first argument is not a command, the window opens as usual ([file], --open &lt;file&gt;, --open-folder &lt;folder&gt;).
+
+Options for every command:
+  -q, --quiet        Do not print progress (skipped and failed items are still printed).
+      --json         Print the result as one JSON document on standard output (skip and failure text goes to standard error).
+      --log &lt;file&gt;   Also write everything printed to that file (UTF-8, an existing file is replaced).
+
+Exit codes:
+  0   Everything succeeded (including files passed over because they have nothing to export)
+  1   Something failed or was skipped, a given path does not exist, or no files to process were found
+  2   Wrong usage (nothing was done)</value></data>
+  <data name="Cli_Help_Platforms" xml:space="preserve"><value>Running on each OS:
+  Windows   Chickxel.exe is a windowed program. Its text shows in the terminal it was started from, but some shells
+            do not wait for it to finish.
+    Batch files (.bat, .cmd), cmd /c
+        Run it as it is: the shell waits and %ERRORLEVEL% holds the exit code.
+    Typed directly at a cmd prompt
+        cmd does not wait: the prompt returns first and %ERRORLEVEL% does not change. Start it with start /wait:
+          start /wait "" Chickxel.exe export art
+          echo %ERRORLEVEL%
+        To send the text to a file, add /b (without /b, &gt; does not reach the file and the text shows in the terminal):
+          start /wait /b "" Chickxel.exe export art &gt; out.txt
+    PowerShell
+        Run directly, PowerShell does not wait and $LASTEXITCODE does not change. Pipe the output or use Start-Process:
+          .\Chickxel.exe export art | Out-Host; $LASTEXITCODE
+          $p = Start-Process .\Chickxel.exe -ArgumentList 'export','art' -Wait -PassThru -NoNewWindow; $p.ExitCode
+        Use a pipe for variables and files too ($t = .\Chickxel.exe ... and &gt; out.txt do not wait and stay empty):
+          $t = .\Chickxel.exe --version | Out-String
+          .\Chickxel.exe export art | Out-File out.txt
+    Git Bash
+        Run it as it is: bash waits and $? holds the exit code. Text sent to a pipe or file is UTF-8.
+    Redirecting output
+        In cmd, &gt; file and | program work as usual (text is in the console code page). At a cmd prompt | makes cmd wait,
+        but %ERRORLEVEL% is that of the last program. PowerShell's Out-File writes in PowerShell's own encoding
+        (UTF-16 in 5.1, UTF-8 in 7). When started without a terminal (shortcut, Task Scheduler), use --log &lt;file&gt;
+        to keep the text (UTF-8).
+  macOS     /Applications/Chickxel.app/Contents/MacOS/Chickxel.App export art
+  Linux     ./Chickxel export art</value></data>
+  <data name="Cli_Help_Export" xml:space="preserve"><value>Usage: {program} export &lt;file|folder&gt;... [options]
+
+Exports projects (.chickxel) and animation documents (.chickxel-anim) without a window. Give a folder to export every file in it.
+Files are only read (they are not saved, and old result files are not moved to the trash).
+
+Without --format
+  The export list saved in the file is made as it is: every row in the list of the app's Export window (image sheets, GIF, APNG,
+  PNG per frame, Unity, Godot and JSON files) with its saved name, location and settings. Files with an empty list are passed over.
+
+With --format &lt;format&gt;
+  Only that format is written, named after the file, to the --out folder (next to the file when omitted). The other sheet settings
+  such as layout, spacing and skins stay as saved.
+    sheet             Frame sheet (saved image format)
+    png jpg tga bmp   Frame sheet in that image format
+    atlas             Layer atlas (&lt;name&gt;_parts)
+    frames            PNG per frame (&lt;name&gt;_001.png ...)
+    gif apng          Animated image (loops forever, transparent background, original speed; the apng file is &lt;name&gt;.png)
+    json              Frame sheet + JSON data (Aseprite format)
+    unity             Sheet + .meta (with the layer atlas, Sprite Library, prefab and animations turned on in the project)
+    godot             Frame sheet + SpriteFrames (.tres); godot-scene also writes the AnimatedSprite2D scene (.tscn)
+    mp4               Animation documents only (needs ffmpeg)
+  Animation documents (.chickxel-anim) accept gif, apng, frames, mp4, unity and godot.
+
+Options:
+  -o, --out &lt;folder&gt;   Result folder. Folder inputs keep their subfolder structure. Without --format, saved relative paths and
+                       default names are resolved against this folder.
+  -f, --format &lt;format&gt;  {formats}
+      --scale &lt;N&gt;      Scale (sheets 1-16, gif/apng/frames 1-10, mp4 1-32). With --format.
+      --tag &lt;name&gt;     Only the frames of that tag (for animation documents, only the animation with that name). With --format.
+      --frames &lt;a-b&gt;   Only those frames (timeline numbers: from 1, end included). Projects only, with --format.
+                       For sheet formats this equals exporting a document that keeps only those frames (cell numbers follow the kept frames).
+  -r, --recursive      Include subfolders
+      --on-save        Only the rows of the saved list marked to be made when saving (what the app makes on save)
+      --allow-outside  Also write when a saved path points outside the base folder (the file's folder, or the --out folder).
+                       Otherwise such rows are not written; they are skipped and reported (exit code 1).
+      --dry-run        Write nothing; only show the files that would be made.
+
+When two files in one run would make the same result file, the later one is not written and is reported as failed.
+
+Examples:
+  {program} export hero.chickxel
+  {program} export Sprites --recursive --out build/sprites --format png --scale 2
+  {program} export hero.chickxel --format gif --tag walk --out out
+  {program} export Sprites -r --dry-run --json</value></data>
+  <data name="Cli_Help_Pixelate" xml:space="preserve"><value>Usage: {program} pixelate &lt;image|folder&gt;... --preset &lt;name|file&gt; [options]
+       {program} pixelate --list-presets
+
+Converts image files (PNG, JPG, BMP, GIF, WebP and so on) with one Pixelate preset. It is the same as choosing that preset in the
+Pixelate window and pressing Clean up (a preset that auto-optimizes runs the optimization and writes the highest-scoring result).
+Animated images are cleaned up frame by frame. Source files are not changed.
+
+Options:
+  -p, --preset &lt;name|file&gt;     Preset name (saved in the app, case-insensitive) or a preset JSON file
+      --list-presets           Show the preset names. Names in [brackets] are fixed names of built-in presets (usable with --preset in any language).
+      --export-preset &lt;file&gt;   Write the preset chosen with --preset to a JSON file (use it on another computer with --preset &lt;file&gt;).
+  -o, --out &lt;folder&gt;           Result folder (the "{folder}" folder next to the source when omitted). Folder inputs keep their subfolder structure.
+  -f, --format &lt;png|chickxel&gt;  png (default): &lt;name&gt;.png for one frame, &lt;name&gt;_001.png ... for several
+                               chickxel: project file &lt;name&gt;.chickxel (one frame each)
+  -r, --recursive              Include subfolders
+      --dry-run                Write nothing; only show the files that would be made (cleanup is not run, so PNG names assume one frame).
+
+When a result would overwrite its source file, that image is not written and is reported as failed. Images inside the result folder
+are not read as sources.
+
+Examples:
+  {program} pixelate art --preset "Default" --out pixel
+  {program} pixelate boss.png --preset my-preset.json --format chickxel</value></data>
+  <data name="Cli_Help_PixelateRepeat" xml:space="preserve"><value>When you need the same result every time:
+  An auto-optimizing preset with a time limit writes the best of the trials it managed to run in that time, so the same image
+  can come out slightly different from run to run (depending on how busy the computer is). --list-presets shows the time
+  limit of such presets.
+  For identical results use a preset that does not optimize, or a preset file without a time limit: write the preset with
+  --export-preset, change "Seconds" to 0 in that file and pass it with --preset &lt;file&gt;. It then ends by the number of
+  trials ("Trials") only, so the same image gives the same result (fewer trials finish sooner).</value></data>
+  <data name="Cli_PresetTimeLimit" xml:space="preserve"><value>({seconds} s time limit - results can differ between runs)</value></data>
+  <data name="TileExport_SheetTooLarge" xml:space="preserve"><value>The tile sheet of tileset "{name}" is too large (up to {max}px per side).</value><comment>name = 타일셋 이름, max = 한 변 한도(px)</comment></data>
+  <data name="TileExport_ObjectLayer" xml:space="preserve"><value>{floor} · objects</value><comment>floor = 층 이름</comment></data>
+  <data name="TileExport_GodotRange" xml:space="preserve"><value>Tiles on layer "{layer}" are outside the cell range of a Godot tilemap (-32768 to 32767).</value><comment>layer = 레이어 이름</comment></data>
+  <data name="TileExport_MapTooLarge" xml:space="preserve"><value>The tiles are too far apart, so the Tiled map would be too large ({width}×{height} cells; up to {max} cells in all).</value><comment>width·height = 맵의 칸 수, max = 최대 칸 수(Tiled 내보내기 오류).</comment></data>
+  <data name="Region_Add" xml:space="preserve"><value>Add region</value></data>
+  <data name="Region_Edit" xml:space="preserve"><value>Edit region</value></data>
+  <data name="Region_Delete" xml:space="preserve"><value>Delete region</value></data>
+  <data name="Region_Move" xml:space="preserve"><value>Reorder region</value></data>
+  <data name="Region_SetKey" xml:space="preserve"><value>Add region key</value></data>
+  <data name="Region_RemoveKey" xml:space="preserve"><value>Remove region key</value></data>
+  <data name="Region_Shape" xml:space="preserve"><value>Change region shape</value></data>
+  <data name="Region_UserData" xml:space="preserve"><value>User data</value></data>
+  <data name="Region_EmptyName" xml:space="preserve"><value>Region name is empty.</value></data>
+  <data name="Region_DuplicateName" xml:space="preserve"><value>A region with this name already exists: {name}</value></data>
+  <data name="Region_TooMany" xml:space="preserve"><value>A document can have up to {max} regions.</value></data>
+  <data name="Region_BadFileEntries" xml:space="preserve"><value>Removed {count} unreadable region entries from the file.</value></data>
+  <data name="AnimEvent_SoundMissing" xml:space="preserve"><value>Couldn't find the sound file of a sound marker: {path}</value><comment>path = 소리 파일 경로(애니메이션 엔진 내보내기 오류).</comment></data>
+  <data name="AnimEvent_SoundFormat" xml:space="preserve"><value>Sound markers can only use wav, ogg or mp3 files: {path}</value><comment>path = 소리 파일 경로(애니메이션 엔진 내보내기 오류).</comment></data>
+  <data name="AnimEvent_SoundTooLarge" xml:space="preserve"><value>The sound file of a sound marker is too large (up to {mb} MB): {path}</value><comment>path = 소리 파일 경로, mb = 최대 크기(MB)(애니메이션 엔진 내보내기 오류).</comment></data>
+  <data name="Timelapse_IndexUnreadable" xml:space="preserve"><value>Couldn't read the timelapse recording, so the file opens without it (the artwork is unchanged).</value></data>
+  <data name="Timelapse_ShotsSkipped" xml:space="preserve"><value>Skipped {count} unreadable shots in the timelapse recording.</value></data>
 </root>

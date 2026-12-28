@@ -9,7 +9,7 @@ namespace Chickxel.App;
 /// 알림 소리: 파일 없이 코드로 만든 짧은 소리 몇 가지(사인파 음 — 차임·딩·팝·방울·두 음·소나·종). 처음 쓸 때 16비트 모노 WAV로 만들어 두고
 /// Windows는 메모리에서 바로(winmm PlaySound), macOS는 임시 파일을 afplay로, Linux는 paplay·aplay로 비동기로 튼다. 못 틀면 조용히 넘어간다.
 /// </summary>
-internal static class NotificationSounds
+internal static partial class NotificationSounds
 {
     public const string None = "none", Default = "chime";
 
@@ -82,6 +82,12 @@ internal static class NotificationSounds
         Directory.CreateDirectory(dir);
         var file = Path.Combine(dir, id + ".wav");
         if (!File.Exists(file) || new FileInfo(file).Length != wav.Length) File.WriteAllBytes(file, wav);
+        StartPlayer(file)?.Dispose();
+    }
+
+    /// <summary>macOS·Linux: 소리 파일을 시스템 재생기(afplay, paplay·aplay)로 튼다. 띄운 프로세스(재생기가 없으면 null).</summary>
+    private static Process? StartPlayer(string file)
+    {
         string[] players = OperatingSystem.IsMacOS() ? ["/usr/bin/afplay"] : ["paplay", "aplay"];
         foreach (var player in players)
         {
@@ -89,14 +95,14 @@ internal static class NotificationSounds
             {
                 var start = new ProcessStartInfo(player) { UseShellExecute = false, CreateNoWindow = true };
                 start.ArgumentList.Add(file);
-                Process.Start(start)?.Dispose();
-                return;
+                return Process.Start(start);
             }
             catch (Win32Exception)
             {
                 // 이 재생기가 없으면 다음 것.
             }
         }
+        return null;
     }
 
     /// <summary>음들을 섞은 소리(−1~1, 가장 큰 값 0.7로 맞춤). 음마다 4ms 들어오고 끝 10ms는 0으로 줄여 딸깍 소리가 나지 않게.</summary>

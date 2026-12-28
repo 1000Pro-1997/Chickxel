@@ -2003,7 +2003,7 @@ public sealed partial class PixelModelDialog : DialogBase, IWorkspaceUndo
     }
 
     /// <summary>이 만들기의 도구 막대에 있는 도구(글씨·피벗·자르기는 면 캔버스에 쓰지 않음).</summary>
-    private static bool ToolAllowed(ToolKind tool) => tool is not (ToolKind.Text or ToolKind.Pivot or ToolKind.Slice);
+    private static bool ToolAllowed(ToolKind tool) => tool is not (ToolKind.Text or ToolKind.Pivot or ToolKind.Slice or ToolKind.Region);
 }
 
 /// <summary>'정면에서 이 면': 정면 그림을 흐리게 크게 보이고, 고른 면이 드러나는 칸을 파란 테두리로 표시한다.</summary>

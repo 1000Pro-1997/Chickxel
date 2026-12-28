@@ -93,6 +93,7 @@ public sealed class FileInfoDialog : DialogBase
         if (folder) return ReadFolder(path, token);
         if (kind == MediaKind.Project) return ReadProject(path, out _);
         if (kind == MediaKind.Model) return ReadModel(path);
+        if (MediaFormats.IsPsd(path)) return ReadPsd(path);
         // ffmpeg가 있어야 푸는 그림(AVIF·HEIC)은 직접 읽기가 못 세면 영상처럼 ffmpeg로 읽는다(썸네일과 같은 길).
         if (kind == MediaKind.Video || (MediaFormats.NeedsFfmpeg(path) && ImageUtil.CountFrames(path) == 0)) return ReadVideo(path, token);
         return ReadImage(path);
@@ -148,12 +149,18 @@ public sealed class FileInfoDialog : DialogBase
         }
     }
 
-    /// <summary>그림: 머리만 읽은 픽셀 크기(SkiaSharp 코덱 — 픽셀은 풀지 않음)와 프레임 수(<see cref="ImageUtil.CountFrames"/>).</summary>
+    /// <summary>그림: 머리만 읽은 픽셀 크기(SkiaSharp 코덱, Aseprite 문서는 <see cref="ImageUtil.ReadImageSize"/> — 픽셀은 풀지 않음)와 프레임 수(<see cref="ImageUtil.CountFrames"/>).</summary>
     private static List<(string, string)> ReadImage(string path)
     {
         int width, height;
-        using (var codec = SKCodec.Create(path))
+        if (AsepriteReader.IsAsepriteFile(path))
         {
+            if (ImageUtil.ReadImageSize(path) is not { } size) return [(UiStrings.FileInfo_Pixels, UiStrings.FileInfo_Unreadable)];
+            (width, height) = ((int)size.Width, (int)size.Height);
+        }
+        else
+        {
+            using var codec = SKCodec.Create(path);
             if (codec is null) return [(UiStrings.FileInfo_Pixels, UiStrings.FileInfo_Unreadable)];
             (width, height) = (codec.Info.Width, codec.Info.Height);
         }
@@ -161,6 +168,23 @@ public sealed class FileInfoDialog : DialogBase
         int frames = ImageUtil.CountFrames(path);
         if (frames > 1) rows.Add((UiStrings.FileInfo_Frames, Count(frames)));
         return rows;
+    }
+
+    /// <summary>Photoshop 문서: 크기와 레이어 수(그룹 포함 — 레이어가 없는 파일은 크기만).</summary>
+    private static List<(string, string)> ReadPsd(string path)
+    {
+        try
+        {
+            using var psd = PsdFile.Open(path);
+            var rows = new List<(string, string)> { (UiStrings.FileInfo_Pixels, PixelSize(psd.Width, psd.Height)) };
+            int layers = psd.Layers.Count(l => l.Section != PsdSection.GroupEnd);
+            if (layers > 0) rows.Add((UiStrings.FileInfo_Layers, Count(layers)));
+            return rows;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
+        {
+            return [(UiStrings.FileInfo_Pixels, UiStrings.FileInfo_Unreadable)];
+        }
     }
 
     /// <summary>3D 모델: 그릴 삼각형 수·재질 수·애니메이션 수(애니메이션이 있을 때만).</summary>

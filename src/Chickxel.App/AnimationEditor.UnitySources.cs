@@ -63,7 +63,7 @@ internal sealed partial class AnimationEditor
         }
         double ppu = scene.PixelsPerUnit > 0 ? scene.PixelsPerUnit : SpriteSettings.DefaultPixelsPerUnit;
         var unityRoot = UnityProjectLocator.FindProjectRoot(unityFolder);
-        AnimSourceSprites Collect() => AnimSourceSprites.Load(docs.SelectMany(d => UnityImages(d.Project, d.Path, unityRoot)), ppu);
+        AnimSourceSprites Collect() => AnimSourceSprites.Load(docs.SelectMany(d => AnimSourceSprites.UnityImages(d.Project, d.Path, unityRoot)), ppu);
         var found = Collect();
         sources = found;
         foreach (var d in docs)
@@ -105,26 +105,6 @@ internal sealed partial class AnimationEditor
     }
 
     /// <summary>
-    /// 문서가 Unity(<c>.meta</c>)로 내보내는 PNG 이미지 경로들(프로젝트 시트와 목록의 시트 줄 — 레이어 아틀라스와 프레임 시트, 아직 없는 파일도).
-    /// <paramref name="unityRoot"/>(애니메이션을 내보낼 Unity 프로젝트)와 다른 프로젝트에 있는 이미지는 뺀다.
-    /// </summary>
-    private static IEnumerable<string> UnityImages(SpriteProject project, string path, string? unityRoot)
-    {
-        var paths = new List<string>();
-        foreach (var sheet in project.Export.AllSheets)
-        {
-            if (sheet.Engine != ExportEngine.Unity || sheet.ImageFormat != ExportImageFormat.Png) continue;
-            using var _ = ProjectExport.UseSheet(sheet);
-            var (frames, parts) = ProjectExport.GetOutputPaths(project, path);
-            paths.AddRange(parts.Concat(frames).Where(p => SameUnityProject(p, unityRoot)));
-        }
-        return paths;
-    }
-
-    private static bool SameUnityProject(string path, string? unityRoot)
-        => string.Equals(UnityProjectLocator.FindProjectRoot(path), unityRoot, StringComparison.OrdinalIgnoreCase);
-
-    /// <summary>
     /// 원본 문서 하나의 계획(<see cref="SourceDoc"/>을 채움). 원본에서 다 찾으면 그대로 쓰는 파일만. 아니면 새 파일을 만들지 않고 이미 있는 내보내기
     /// (같은 Unity 프로젝트의 PNG 시트 — 레이어 아틀라스는 늘, 프레임 시트는 문서가 그림 한 장(레이어 하나·스킨 하나)일 때만)를 쓴다: Unity 시트는 다시 내보내고,
     /// 엔진이 없던 시트는 Unity로 바꾼다(같은 파일에 <c>.meta</c> — Unity가 만든 <c>.meta</c>의 guid는 지킴). 찾지 못한 오브젝트의 레이어·스킨을 어느 시트도 내보내지 않으면
@@ -136,7 +116,7 @@ internal sealed partial class AnimationEditor
         var project = d.Project;
         if (d.Missing.Count == 0)
         {
-            d.Reused.AddRange(UnityImages(project, d.Path, unityRoot).Where(File.Exists));
+            d.Reused.AddRange(AnimSourceSprites.UnityImages(project, d.Path, unityRoot).Where(File.Exists));
             return;
         }
         var needed = new List<(Layer Layer, Skin? Skin)>();
@@ -158,7 +138,7 @@ internal sealed partial class AnimationEditor
             using var _ = ProjectExport.UseSheet(sheet);
             var (frames, parts) = ProjectExport.GetOutputPaths(project, d.Path, assumePartContent: true);
             var files = parts.Concat(frames).ToList();
-            if (files.Count > 0 && files.All(p => SameUnityProject(p, unityRoot))) usable.Add((i, sheet, files));
+            if (files.Count > 0 && files.All(p => AnimSourceSprites.SameUnityProject(p, unityRoot))) usable.Add((i, sheet, files));
         }
         foreach (var (entry, sheet, files) in usable)
             d.Actions.Add(new SourceAction(sheet.Engine == ExportEngine.Unity ? SourceStep.Refresh : SourceStep.Convert, entry, sheet, files));

@@ -14,6 +14,8 @@ internal sealed partial class AnimationEditor
     {
         public AnimScene Scene = new();
         public string? Path;
+        /// <summary>엔진 파일에서 연 애니메이션의 이름(그 파일 이름 — 저장하기 전의 탭·저장 창 이름).</summary>
+        public string? ImportedName;
         public bool Dirty;
         public List<AnimScene> Undo = [], Redo = [];
         public string? SelectedId;
@@ -177,7 +179,7 @@ internal sealed partial class AnimationEditor
         for (int i = 0; i < _tabs.Count; i++)
         {
             var (path, dirty) = i == _activeTab ? (_path, _dirty) : (_tabs[i].Path, _tabs[i].Dirty);
-            string title = path is null ? UiStrings.Anim_Untitled : Path.GetFileNameWithoutExtension(path);
+            string title = path is null ? _tabs[i].ImportedName ?? UiStrings.Anim_Untitled : Path.GetFileNameWithoutExtension(path);
             infos.Add(new DocumentTabInfo(title, path ?? title, dirty));
         }
         _tabStrip.SetTabs(infos, _activeTab);

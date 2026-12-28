@@ -1,20 +1,5 @@
 namespace Chickxel.Core.Vfx;
 
-/// <summary>미리보기·굽기에서 효과를 움직여 보는 길(끌지 않아도 궤적·먼지·잔상이 보이게).</summary>
-public enum VfxMotion
-{
-    /// <summary>제자리.</summary>
-    None,
-    /// <summary>칼 휘두르기: 손 자리에서 칼 방향(회전)이 위 뒤 → 아래 앞으로 빠르게 돈다. 리본은 모양 옮김(칼 길이)으로 칼끝을 따른다.</summary>
-    Swing,
-    /// <summary>대시: 왼쪽에서 오른쪽으로 빠르게 미끄러졌다 멈춘다.</summary>
-    Dash,
-    /// <summary>원: 반시계로 계속 돈다(회전 = 나아가는 방향).</summary>
-    Circle,
-    /// <summary>걷기: 왼쪽에서 오른쪽으로 고르게 걷는다(병아리는 걸은 거리대로 다리를 움직임).</summary>
-    Walk,
-}
-
 /// <summary>
 /// <see cref="VfxMotion"/>의 길: 시간(초)마다 효과 자리(px, y 위 +)와 회전(°). 길은 <see cref="Period"/>초마다 되풀이되고,
 /// <see cref="Continuous"/>가 아니면 한 바퀴가 끝날 때 처음 자리로 곧바로 돌아간다(<see cref="Step"/>가 순간 이동으로 처리).
@@ -142,7 +127,7 @@ public static class VfxMotionPath
     public static void Step(VfxSimulation sim, VfxMotion kind, double size, double dt, double baseX = 0, double baseY = 0, double speed = 1,
         VfxPreviewProp? character = null)
     {
-        ArgumentNullException.ThrowIfNull(sim);
+        if (sim is null) throw new ArgumentNullException(nameof(sim));
         if (!(dt > 0) || !double.IsFinite(dt)) return;
         speed = ClampSpeed(speed);
         double period = Period(kind, speed);

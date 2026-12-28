@@ -26,6 +26,7 @@ internal sealed partial class AnimationEditor
     /// </summary>
     private string DefaultName()
     {
+        if (_tabs[_activeTab].ImportedName is { } imported) return imported;
         var tree = _scene.Tree();
         if (tree.Select(t => t.Object.Source).FirstOrDefault(s => !string.IsNullOrWhiteSpace(s)) is { } source)
             return Chickxel.Core.IO.FileNames.Stem(source);
@@ -145,17 +146,21 @@ internal sealed partial class AnimationEditor
         GalleryUploadDialog.Run(project, Math.Clamp(Frame * steps, 0, frames.Images.Count - 1), owner, animation: scene);
     }
 
-    /// <summary>애니메이션 파일을 탭으로 연다(파일 목록·파일 > 열기 — 이미 열려 있으면 그 탭으로). 열었으면 true.</summary>
+    /// <summary>
+    /// 애니메이션 파일을 탭으로 연다(파일 목록·파일 > 열기·최근 사용 — 이미 열려 있으면 그 탭으로). 열었으면 true이고 최근 사용 목록에 올린다.
+    /// </summary>
     internal bool OpenPath(string path)
     {
         if (TabOf(path) is { } open)
         {
             SwitchTab(open);
+            MarkRecent(path);
             return true;
         }
         try
         {
             OpenScene(AnimSceneFile.Load(path), path);
+            MarkRecent(path);
             return true;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or System.Text.Json.JsonException or FormatException)

@@ -130,6 +130,7 @@ public class AnimFileExportTests
         scene.Exports.Add(new AnimExportEntry { Kind = AnimExportKind.Apng, Name = "hero", Folder = "out", Actions = ["Attack / heavy"], OnSave = true });
         scene.Exports.Add(new AnimExportEntry { Kind = AnimExportKind.Godot, Name = "rig" });
         scene.Exports.Add(new AnimExportEntry { Kind = AnimExportKind.Unity, Name = "rig", VfxMode = AnimVfxMode.Particles });
+        scene.Exports.Add(new AnimExportEntry { Kind = AnimExportKind.Unity, Name = "baked", VfxMode = AnimVfxMode.Pixels });
         var path = Path.Combine(dir.Path, "hero" + AnimSceneFile.Extension);
         AnimSceneFile.Save(scene, path);
         var loaded = AnimSceneFile.Load(path);
@@ -142,11 +143,19 @@ public class AnimFileExportTests
         Assert.Equal(AnimExportKind.Godot, loaded.Exports[1].Kind);
         Assert.Equal([0, 1], loaded.Exports[1].ActionIndices(loaded));
         Assert.All(loaded.Exports[1].OutputPaths(loaded, dir.Path), f => Assert.Equal(dir.Path, Path.GetDirectoryName(f)));
-        // VFX 방식: 고른 대로, 값이 없는 예전 줄은 픽셀 프레임
-        Assert.Equal([AnimVfxMode.Pixels, AnimVfxMode.Particles], loaded.Exports.Skip(1).Select(e => e.VfxMode));
+        // VFX 방식: 고른 대로(고르지 않은 줄은 치킥셀 런타임)
+        AnimVfxMode[] chosen = [AnimVfxMode.Runtime, AnimVfxMode.Particles, AnimVfxMode.Pixels];
+        Assert.Equal(chosen, loaded.Exports.Skip(1).Select(e => e.VfxMode));
+        // 치킥셀 런타임이 생기기 전 파일("vfx" 키): 그때의 기본값이던 픽셀 프레임은 지금 기본값으로, 고른 엔진 파티클은 그대로. 값이 없는 줄도 기본값
         var old = AnimSceneFile.ToJson(scene);
-        foreach (var e in old["exports"]!.AsArray()) e!.AsObject().Remove("vfx");
-        Assert.All(AnimSceneFile.FromJson(old).Exports, e => Assert.Equal(AnimVfxMode.Pixels, e.VfxMode));
+        foreach (var e in old["exports"]!.AsArray())
+        {
+            var entry = e!.AsObject();
+            string? mode = (string?)entry["vfxMode"];
+            entry.Remove("vfxMode");
+            if (mode is nameof(AnimVfxMode.Particles) or nameof(AnimVfxMode.Pixels)) entry["vfx"] = mode;
+        }
+        Assert.Equal([AnimVfxMode.Runtime, AnimVfxMode.Particles, AnimVfxMode.Runtime], AnimSceneFile.FromJson(old).Exports.Skip(1).Select(e => e.VfxMode));
 
         // 사본은 따로 고침(실행취소 스냅숏)
         var clone = loaded.Clone();

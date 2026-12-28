@@ -15,7 +15,7 @@ namespace Chickxel.App;
 /// GIF는 투명이 알파 50% 문턱·프레임마다 256색이고, APNG·PNG는 색 수 제한 없이 알파를 그대로 쓴다(배경색을 고르면 그 위에 합성).
 /// 프로젝트는 바꾸지 않는다. 속도·반복·배경은 앱 설정(<see cref="AppSettings"/>)에 기억한다.
 /// </summary>
-public sealed class AnimationExportPart
+public sealed partial class AnimationExportPart
 {
     private const int MaxScale = 10;
     /// <summary>APNG 한 프레임의 가장 짧은 길이(ms) — 미리보기·GIF와 같은 최소(브라우저가 더 짧은 지연을 느리게 바꿈).</summary>
@@ -109,6 +109,7 @@ public sealed class AnimationExportPart
                 _timingGroup,
                 _loopGroup,
                 Section(UiStrings.S_GifExportDialog_GifExportDialog_7934F88ACA, Ui.Stack(_bgTransparent, Ui.Row(_bgColor, _color)), "Background"),
+                BuildIndexedGroup(),
             },
         };
         // 미리보기는 남는 자리를 채우고, 정보·결과는 그 아래.
@@ -177,6 +178,7 @@ public sealed class AnimationExportPart
         if (entry.Background is { } bg) _color.Color = bg.WithAlpha(255);
         (entry.Background is null ? _bgTransparent : _bgColor).IsChecked = true;
         _timing.Set(entry.Timing);
+        _indexedPng.IsChecked = entry.IndexedPng;
         _loading = false;
         _frames = null;
     }
@@ -190,6 +192,7 @@ public sealed class AnimationExportPart
         e.PlayCount = PlayCount;
         e.Background = BackgroundColor;
         e.Timing = _timing.Timing;
+        e.IndexedPng = _indexedPng.On();
         _project.IsDirty = true;
         EntryChanged?.Invoke();
     }
@@ -248,6 +251,7 @@ public sealed class AnimationExportPart
         _shown = true;
         bool frames = format == ExportFormat.Frames;
         _timingGroup.IsVisible = _loopGroup.IsVisible = !frames;
+        _indexedGroup.IsVisible = frames && _project.IsIndexed;
         _bgTransparent.Content = format == ExportFormat.Gif ? UiStrings.S_GifExportDialog_GifExportDialog_D4D8F12988 : UiStrings.Export_BgKeepAlpha;
         if (formatChanged) _result.IsVisible = false;
         if (_frames is null) RebuildFrames();
@@ -372,6 +376,7 @@ public sealed class AnimationExportPart
                 _info.Text = UiStrings.FormatExport_FramesInfo(width: width, height: height, count: frames.Count, first: FrameFileName(BaseName, 0));
                 break;
         }
+        _info.Text += IndexedInfo(frames);
     }
 
     /// <summary>초(소수 둘째 자리까지, 지금 언어 형식).</summary>
@@ -397,7 +402,7 @@ public sealed class AnimationExportPart
     {
         var folder = Path.GetDirectoryName(path);
         if (!string.IsNullOrEmpty(folder)) Directory.CreateDirectory(folder);
-        var options = new GifOptions { Scale = Scale, PlayCount = PlayCount, Background = BackgroundColor, Timing = _timing.Timing };
+        var options = new GifOptions { Scale = Scale, PlayCount = PlayCount, Background = BackgroundColor, Timing = _timing.Timing, Palette = GifDocumentPalette };
         GifInfo? written = null;
         if (!TryWrite(() => written = WorkOverlay.Run(_owner, UiStrings.Busy_GifSaving, progress => GifWriter.Save(frames, path, options, progress))) || written is not { } info) return;
         long bytes = new FileInfo(path).Length;
@@ -436,12 +441,13 @@ public sealed class AnimationExportPart
         if (existing.Count > 0 && Ui.Ask(_owner, UiStrings.FormatExport_Overwrite(count: existing.Count, first: Path.GetFileName(existing[0])),
                 UiStrings.Export_FormatFrames, MessageButtons.OKCancel, MessageIcon.Warning) != DialogResult.OK) return;
         var images = FinalImages(frames);
+        var palette = FramePngPalette;
         if (!TryWrite(() => WorkOverlay.Run(_owner, UiStrings.Busy_PngSaving, progress =>
             {
                 using var stage = progress.Begin(frames.Count);
                 for (int i = 0; i < frames.Count; i++)
                 {
-                    PngIO.Save(images[frames[i].Image], paths[i]);
+                    AnimationExportWriter.SaveFramePng(images[frames[i].Image], paths[i], palette);
                     stage.Step(1);
                 }
             }))) return;

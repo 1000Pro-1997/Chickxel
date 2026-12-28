@@ -2,19 +2,6 @@ using Chickxel.Core.Model;
 
 namespace Chickxel.Core.Vfx;
 
-/// <summary>미리보기 병아리가 휘두르기(<see cref="VfxMotion.Swing"/>) 때 손에 드는 소품(미리보기 전용 — 내보내기와 상관없음).</summary>
-public enum VfxPreviewProp
-{
-    /// <summary>빈손.</summary>
-    None,
-    ShortSword,
-    Sword,
-    Katana,
-    Axe,
-    Spear,
-    Staff,
-}
-
 /// <summary>
 /// 소품 그림(코드로 그린 작은 픽셀 아트, 16×14 마을 병아리에 맞춘 8~18px 길이). 그림은 날이 오른쪽(회전 0° = +x)을 향하고,
 /// 손에 쥐는 점(<see cref="VfxPropSprite.GripX"/>·<see cref="VfxPropSprite.GripY"/> — 돌리는 중심)과 그 점에서 끝 픽셀 가운데까지의 거리(<see cref="VfxPropSprite.Reach"/>)를 지닌다.
@@ -22,8 +9,8 @@ public enum VfxPreviewProp
 /// </summary>
 public static class VfxPreviewProps
 {
-    /// <summary>휘두르기의 기본 소품: 끝이 손에서 13px — 칼 궤적 프리셋의 리본 옮김(13px)과 같다.</summary>
-    public const VfxPreviewProp Default = VfxPreviewProp.Sword;
+    /// <summary>휘두르기의 기본 소품(<see cref="VfxEffect.DefaultPreviewProp"/>): 끝이 손에서 13px — 칼 궤적 프리셋의 리본 옮김(13px)과 같다.</summary>
+    public const VfxPreviewProp Default = VfxEffect.DefaultPreviewProp;
 
     private static readonly Dictionary<char, Color32> Palette = new()
     {

@@ -23,6 +23,8 @@ public sealed class PreferencesDialog : DialogBase
     private readonly TrashPolicyEditor _trash;
     private readonly CheckBox _autoSave;
     private readonly NumericUpDown _autoSaveDelay;
+    private readonly CheckBox _recoveryOn;
+    private readonly NumericUpDown _recoveryDays;
     private readonly CheckBox _updateCheck;
     private readonly CheckBox _discord, _usageStats;
     private readonly CheckBox _notify, _notifyWhenActive;
@@ -40,6 +42,7 @@ public sealed class PreferencesDialog : DialogBase
     private string? _refsFolder;
     private readonly TextBox _ffmpegBox;
     private readonly CheckBox _releaseMemory, _workersAuto, _diskCache;
+    private readonly CheckBox _recordTimelapse = Ui.Check(UiStrings.Timelapse_PrefsRecord, true);
     private readonly NumericUpDown _workers, _diskMb;
     /// <summary>키를 기다리는 명령과 방식(true = 바꾸기, false = 추가). 없으면 null.</summary>
     private (string Id, bool Replace)? _capture;
@@ -48,7 +51,7 @@ public sealed class PreferencesDialog : DialogBase
     /// <param name="history">남긴 실행취소 기록(지금 용량 표시·모두 지우기).</param>
     /// <param name="language">지금 화면 언어 코드.</param>
     public PreferencesDialog(string language, int undoSteps, bool historyEnabled, UndoHistoryPolicy historyPolicy, UndoHistoryKeeper history,
-        bool autoSave, int autoSaveDelay, TrashPolicy trashPolicy, bool updateCheck, bool discordPresence, bool usageStats,
+        bool autoSave, int autoSaveDelay, bool recoverySave, int recoveryKeepDays, TrashPolicy trashPolicy, bool updateCheck, bool discordPresence, bool usageStats,
         IReadOnlyList<ShortcutCommand> commands, IReadOnlyDictionary<string, List<KeyChord>> keys,
         string? referencesFolder, bool showReferenceExamples, string? ffmpegPath, Action<Window> showAiStatus,
         bool notify, string notifySound, bool notifyWhenActive)
@@ -112,7 +115,7 @@ public sealed class PreferencesDialog : DialogBase
         _discord = Ui.Check(UiStrings.Prefs_Discord_Show, discordPresence);
         _usageStats = Ui.Check(UiStrings.Prefs_Usage_Send, usageStats);
         const string languagePage = "language-change", makePage = "language-make";
-        // 묶음 상자: 위는 언어, 아래 왼쪽은 편집 기록(실행취소·기록), 오른쪽은 저장(자동 저장·휴지통)과 앱(업데이트·Discord·초기화).
+        // 묶음 상자: 위는 언어, 아래 왼쪽은 편집 기록(실행취소·기록), 오른쪽은 저장(자동 저장·복구 저장·휴지통)과 앱(업데이트·Discord·초기화).
         var languageGroup = Ui.Group(UiStrings.Language_Title, Ui.Stack(
             Ui.Row(Ui.Label(UiStrings.Language_Label), _language).HelpAt(languagePage, anchor: "Choose from the"),
             Ui.Row(
@@ -142,6 +145,16 @@ public sealed class PreferencesDialog : DialogBase
                 Wrap(Ui.Label(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_PreferencesDialog_PreferencesDialog_19CDB23584,AppSettings.DefaultAutoSaveDelay,AppSettings.MinAutoSaveDelay,AppSettings.MaxAutoSaveDelay)), 200))
                 .HelpAt("files-autosave", anchor: "Turning it on/off and the wait time"),
             autoSaveNote.HelpAt("files-autosave", anchor: "When it saves and when it doesn't"))).HelpAt("files-autosave", anchor: "Turning it on/off and the wait time");
+        // 복구 저장: 켜고 끄기(긴 설명은 정보박스) + 되살리지 않은 사본의 보관 기간(0 = 제한 없음).
+        _recoveryOn = Ui.Check(UiStrings.Recovery_Prefs_Enable, recoverySave);
+        _recoveryDays = Ui.Num(0, AppSettings.MaxRecoveryKeepDays, Math.Clamp(recoveryKeepDays, 0, AppSettings.MaxRecoveryKeepDays), 70)
+            .ZeroIsUnlimited(0, 1, 3, 7, 14, 30, 90, 365).RecentKey("recovery.days");
+        _recoveryDays.IsEnabled = recoverySave;
+        _recoveryOn.IsCheckedChanged += (_, _) => _recoveryDays.IsEnabled = _recoveryOn.On();
+        var recoveryGroup = Ui.Group(UiStrings.Recovery_Prefs_Title, Ui.Stack(
+            Ui.Row(_recoveryOn, Ui.InfoBadge(UiStrings.Recovery_Prefs_Info)),
+            Ui.Row(Ui.Label(UiStrings.S_PreferencesDialog_PreferencesDialog_566552BAB9), _recoveryDays,
+                Ui.Label(UiStrings.S_PreferencesDialog_PreferencesDialog_9D2E2327DF))));
         var trashGroup = Ui.Group(UiStrings.S_PreferencesDialog_PreferencesDialog_B57D05987F,
             _trash.HelpAt("screen-file-browser-trash", anchor: "Retention policy")).HelpAt("screen-file-browser-trash", anchor: "Retention policy");
         var updateGroup = Ui.Group(UiStrings.S_PreferencesDialog_PreferencesDialog_B4D135E19E, Ui.Stack(
@@ -153,8 +166,12 @@ public sealed class PreferencesDialog : DialogBase
             Ui.Row(Ui.Button(VectorIcon.Undo2, UiStrings.Prefs_ResetSettings_Button, (_, _) => RequestReset()),
                 Ui.InfoBadge(UiStrings.Prefs_ResetSettings_Info)).HelpAt(page, anchor: "Reset settings")).HelpAt(page, anchor: "Reset settings");
         var usageGroup = Ui.Group(UiStrings.Prefs_Usage_Title, Ui.Row(_usageStats, Ui.InfoBadge(UiStrings.Prefs_Usage_Info)).HelpAt(page)).HelpAt(page);
-        var leftColumn = Ui.Stack(undoGroup, historyGroup, discordGroup, resetGroup);
-        var rightColumn = Ui.Stack(autoSaveGroup, trashGroup, updateGroup, usageGroup);
+        var timelapseGroup = Ui.Group(UiStrings.Timelapse_Title, Ui.Row(_recordTimelapse, Ui.InfoBadge(UiStrings.FormatTimelapse_PrefsInfo(
+            shots: Chickxel.Core.Model.TimelapseRecorder.MaxShots.ToString("N0", System.Globalization.CultureInfo.CurrentCulture),
+            megabytes: Chickxel.Core.Model.TimelapseRecorder.MaxBytes >> 20))));
+        // 오른쪽 칸이 왼쪽보다 길어지지 않게 타임랩스 묶음은 왼쪽 칸에 둔다(창이 화면 높이를 넘지 않게)
+        var leftColumn = Ui.Stack(undoGroup, historyGroup, timelapseGroup, discordGroup, resetGroup);
+        var rightColumn = Ui.Stack(autoSaveGroup, recoveryGroup, trashGroup, updateGroup, usageGroup);
         var columns = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,Auto") };
         Grid.SetColumn(rightColumn, 1);
         columns.Children.Add(leftColumn);
@@ -449,9 +466,20 @@ public sealed class PreferencesDialog : DialogBase
 
     public int UndoSteps => (int)_undo.NumValue();
     public bool AutoSave => _autoSave.On();
+
+    /// <summary>새 문서에서 그리는 과정(타임랩스)을 기록할지.</summary>
+    public bool RecordTimelapse
+    {
+        get => _recordTimelapse.On();
+        set => _recordTimelapse.IsChecked = value;
+    }
+
     public bool UndoHistoryEnabled => _historyOn.On();
     public UndoHistoryPolicy UndoHistoryPolicy => new((int)_historyDays.NumValue(), (int)_historyMb.NumValue());
     public int AutoSaveIdleSeconds => (int)_autoSaveDelay.NumValue();
+    public bool RecoverySave => _recoveryOn.On();
+    /// <summary>되살리지 않은 복구 저장 문서의 보관 기간(일, 0 = 제한 없음).</summary>
+    public int RecoveryKeepDays => (int)_recoveryDays.NumValue();
     public TrashPolicy TrashPolicy => _trash.Policy;
     public bool UpdateCheck => _updateCheck.On();
     public bool DiscordPresence => _discord.On();

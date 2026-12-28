@@ -1188,7 +1188,7 @@ Alpha is kept and fully transparent pixels are unchanged. One undo step.</value>
   <data name="S_PixelTools_SetLayer_6917D3B1D2" xml:space="preserve"><value>{0}: layer {1} "{2}" — {3}, opacity {4}</value></data>
   <data name="S_PixelTools_SetLayer_A108A37060" xml:space="preserve"><value>{0}: layer {1} "{2}" — nothing changed</value></data>
   <data name="S_PixelTools_SetLayer_E13C63FCCD" xml:space="preserve"><value>visible</value></data>
-  <data name="S_PixelTools_SetLayer_F617978E39" xml:space="preserve"><value>At least one value to change (name, visible, opacity, pivot_x, pivot_y, clear_frame_pivots) is required</value></data>
+  <data name="S_PixelTools_SetLayer_F617978E39" xml:space="preserve"><value>At least one value to change (name, visible, opacity, blend, clip, mask, pivot_x, pivot_y, clear_frame_pivots) is required</value></data>
   <data name="S_PixelTools_SetPalette_72B3137A75" xml:space="preserve"><value>{0}: palette set to {1} colors</value></data>
   <data name="S_PixelTools_SetPalette_A5313A3F06" xml:space="preserve"><value>colors: must have 1~256 entries (got: {0})</value></data>
   <data name="S_PixelTools_SetPalette_FD99906145" xml:space="preserve"><value>colors[{0}]: color string required</value></data>
@@ -3659,6 +3659,26 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="Prefs_Usage_Title" xml:space="preserve"><value>Usage statistics</value></data>
   <data name="Prefs_Usage_Send" xml:space="preserve"><value>Send anonymous usage statistics</value></data>
   <data name="Prefs_Usage_Info" xml:space="preserve"><value>When on, the app sends chickxel.com every few minutes a random install ID made on first launch, the app version, OS type, UI language and the minutes the app was actually used. It shows how many people use Chickxel and how much, to improve the app. If you are signed in, the install is linked to your Chickxel account. No drawings, file names or document contents are sent. Turn it off to stop sending.</value></data>
+  <data name="Recovery_Menu" xml:space="preserve"><value>View recovery copies…</value></data>
+  <data name="Recovery_Title" xml:space="preserve"><value>Recovery copies</value></data>
+  <data name="Recovery_CrashedIntro" xml:space="preserve"><value>Chickxel closed unexpectedly. The unsaved documents that were open can be restored.</value></data>
+  <data name="Recovery_GroupCrashed" xml:space="preserve"><value>Open when the app closed unexpectedly</value></data>
+  <data name="Recovery_GroupClosed" xml:space="preserve"><value>Closed without saving</value></data>
+  <data name="Recovery_Empty" xml:space="preserve"><value>There are no recovery copies.</value></data>
+  <data name="Recovery_RowInfo" xml:space="preserve"><value>{width}×{height} · {frames} frames · {time}</value></data>
+  <data name="Recovery_RowOriginal" xml:space="preserve"><value>Original file: {path}</value></data>
+  <data name="Recovery_KeepNote" xml:space="preserve"><value>Restored documents open as new, never-saved documents. Copies you don't restore stay here for {days} days (Preferences &gt; General &gt; Recovery).</value></data>
+  <data name="Recovery_KeepNoteForever" xml:space="preserve"><value>Restored documents open as new, never-saved documents. Copies you don't restore stay here until you delete them (Preferences &gt; General &gt; Recovery).</value></data>
+  <data name="Recovery_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Recovery_DeleteTip" xml:space="preserve"><value>Deletes the recovery copies of the checked documents. This cannot be undone.</value></data>
+  <data name="Recovery_DeleteAsk" xml:space="preserve"><value>Delete {count} recovery copies? This cannot be undone.</value></data>
+  <data name="Recovery_Restored" xml:space="preserve"><value>Restored {count} recovery copies as new documents</value></data>
+  <data name="Recovery_Gone" xml:space="preserve"><value>{name}: already restored in another window, or deleted.</value></data>
+  <data name="Recovery_RestoreFailed" xml:space="preserve"><value>{name}: could not be restored — {error}</value></data>
+  <data name="Recovery_WriteFailed" xml:space="preserve"><value>Recovery save failed: {error}</value></data>
+  <data name="Recovery_Prefs_Title" xml:space="preserve"><value>Recovery</value></data>
+  <data name="Recovery_Prefs_Enable" xml:space="preserve"><value>Keep recovery copies of never-saved documents</value></data>
+  <data name="Recovery_Prefs_Info" xml:space="preserve"><value>Never-saved new documents, and imported images not yet saved as .chickxel, are saved separately to the app settings folder whenever editing pauses (autosave only covers files that were already saved). If the app closes unexpectedly, it offers to restore them the next time it starts. Documents closed without saving can also be restored from File &gt; View recovery copies… during the retention period; with a retention period of 0 they are kept until you delete them. Restored documents open as new, never-saved documents.</value></data>
   <data name="EffectMaker_Menu" xml:space="preserve"><value>Effect Maker…</value></data>
   <data name="EffectMaker_Title" xml:space="preserve"><value>Effect Maker</value></data>
   <data name="EffectMaker_TitleWith" xml:space="preserve"><value>Effect Maker - {0}</value></data>
@@ -3895,6 +3915,9 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="Anim_ExportResult" xml:space="preserve"><value>Exported: {0}</value></data>
   <data name="Anim_ImportAnimations" xml:space="preserve"><value>Animations</value></data>
   <data name="Anim_ImportAnimationsTip" xml:space="preserve"><value>Show only animation files (.chickxel-anim). Double-click one to open it here.</value></data>
+  <data name="Anim_ImportRecent" xml:space="preserve"><value>Recent</value></data>
+  <data name="Anim_ImportRecentTip" xml:space="preserve"><value>Recently used files: ones added or opened here, then ones opened in the Draw screen. Double-click to open; drag onto the stage or press 'Add' to add as an object.</value></data>
+  <data name="Anim_RecentEmpty" xml:space="preserve"><value>No recent files.</value></data>
   <data name="Anim_AllKeysRow" xml:space="preserve"><value>All</value></data>
   <data name="Anim_Untitled" xml:space="preserve"><value>New animation</value></data>
   <data name="Anim_NewTab" xml:space="preserve"><value>New animation (new tab)</value></data>
@@ -4039,6 +4062,19 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="Anim_SaveAs" xml:space="preserve"><value>Save as…</value></data>
   <data name="Anim_FileFilter" xml:space="preserve"><value>Chickxel animation</value></data>
   <data name="Anim_OpenFailed" xml:space="preserve"><value>Couldn't open the animation: {0}</value></data>
+  <data name="Anim_OpenEngine" xml:space="preserve"><value>Open engine file</value></data>
+  <data name="Anim_OpenEngineTip" xml:space="preserve"><value>Opens the animation of a Unity prefab or clip, or a Godot scene, as a new animation. The original files are not changed; saving makes a Chickxel animation file.</value></data>
+  <data name="Anim_OpenUnity" xml:space="preserve"><value>Open Unity animation…</value></data>
+  <data name="Anim_OpenGodot" xml:space="preserve"><value>Open Godot scene…</value></data>
+  <data name="Anim_UnityFilter" xml:space="preserve"><value>Unity prefab, clip, controller</value></data>
+  <data name="Anim_GodotFilter" xml:space="preserve"><value>Godot scene</value></data>
+  <data name="Anim_EngineFilter" xml:space="preserve"><value>Engine animation (Unity, Godot)</value></data>
+  <data name="Anim_EngineOpening" xml:space="preserve"><value>Opening {0}…</value></data>
+  <data name="Anim_EngineScanned" xml:space="preserve"><value>{0} files checked</value></data>
+  <data name="Anim_EngineNotes" xml:space="preserve"><value>Opened, but these were not imported.</value></data>
+  <data name="Anim_EngineNotesMore" xml:space="preserve"><value>… and {0} more</value></data>
+  <data name="Anim_EngineEvents" xml:space="preserve"><value>{0} animation events are not imported.</value></data>
+  <data name="FileBrowser_EngineBadge" xml:space="preserve"><value>Game engine animation (Unity, Godot) — opens in the Animation tab as a new animation</value></data>
   <data name="Anim_SaveFailed" xml:space="preserve"><value>Couldn't save the animation: {0}</value></data>
   <data name="Anim_UnsavedQuestion" xml:space="preserve"><value>The animation has unsaved changes. Save them?</value></data>
   <data name="Anim_StageEmpty" xml:space="preserve"><value>Add objects with 'Add image' on the left or by dropping image files.</value></data>
@@ -6384,9 +6420,9 @@ A canvas you leave empty (auto), or an empty row, follows another side face draw
   <data name="Prefs_Perf_DiskClear" xml:space="preserve"><value>Clear disk cache</value></data>
   <data name="Prefs_Perf_DiskClearTip" xml:space="preserve"><value>Deletes all frames kept in the temporary folder. They are computed again when needed.</value></data>
   <data name="Prefs_Perf_DiskInfo" xml:space="preserve"><value>When computed frames are pushed out of the memory budget (a quarter of RAM, up to 2 GB), they are kept in the temporary folder instead of being discarded and read back instead of recomputed when you see them again. Recomputing a frame with heavy effects takes hundreds of ms; reading it takes about 1 ms. Over the size limit the oldest are deleted first, and everything is deleted when the app closes. The resulting images are the same.</value></data>
-  <data name="Workspace_Vfx" xml:space="preserve"><value>VFX (Beta)</value></data>
+  <data name="Workspace_Vfx" xml:space="preserve"><value>VFX</value></data>
   <data name="Workspace_VfxTip" xml:space="preserve"><value>Make particle effects (sparks, explosions, magic) for game engines and export them to Unity, Godot or a sprite sheet</value></data>
-  <data name="Vfx_Title" xml:space="preserve"><value>VFX (Beta)</value></data>
+  <data name="Vfx_Title" xml:space="preserve"><value>VFX</value></data>
   <data name="Vfx_DefaultName" xml:space="preserve"><value>New VFX</value></data>
   <data name="Vfx_NewName" xml:space="preserve"><value>VFX {number}</value></data>
   <data name="Vfx_CopyName" xml:space="preserve"><value>{name} copy</value></data>
@@ -6772,8 +6808,12 @@ A canvas you leave empty (auto), or an empty row, follows another side face draw
   <data name="Pixelate_RunStop" xml:space="preserve"><value>Stop</value></data>
   <data name="Pixelate_RunStopTip" xml:space="preserve"><value>Stops the cleanup and optimizing that are running now, including the remaining presets.</value></data>
   <data name="Anim_VfxModePixels" xml:space="preserve"><value>Pixel frames (same as Chickxel)</value></data>
+  <data name="Anim_VfxModeRuntime" xml:space="preserve"><value>Chickxel runtime (runs in the engine, same as Chickxel)</value></data>
   <data name="Anim_VfxModeParticles" xml:space="preserve"><value>Engine particles</value></data>
-  <data name="Anim_VfxModeInfo" xml:space="preserve"><value>Pixel frames: bakes each VFX exactly as Chickxel draws it, one sprite per scene frame, so the engine shows the same pixels (also when scrubbing the Unity Animation window or the Godot editor). The frames are fixed to this animation, so the VFX can't be edited in the engine. Engine particles: turns each VFX into the engine's particle systems (Unity Particle System and Trail Renderer, Godot GPUParticles2D and Line2D). You can edit it in the engine and it moves smoothly, but it looks different from Chickxel and particles move only while the game plays.</value></data>
+  <data name="Anim_VfxNote_UnityRuntime" xml:space="preserve"><value>VFX go in as ChickxelVfx nodes under their objects; the animation clip starts them and controls emission. In Play mode they run exactly like Chickxel; scrubbing the Animation window forward shows an approximation (scrubbing back restarts). Translucent edges blend a little lighter when the project uses the linear color space.</value></data>
+  <data name="Anim_VfxNote_ActorReadable" xml:space="preserve"><value>'{name}' / '{emitter}': afterimage emitters need Read/Write enabled on the owner's sprite texture (Chickxel enables it on the atlas it writes).</value></data>
+  <data name="Anim_VfxNote_GodotNoRuntime" xml:space="preserve"><value>Godot has no Chickxel runtime yet, so VFX are exported as pixel frames (same as Chickxel).</value></data>
+  <data name="Anim_VfxModeInfo" xml:space="preserve"><value>Chickxel runtime: puts Chickxel's particle simulation (ChickxelVfxRuntime.dll) and the ChickxelVfx script into the Unity project once (Assets/Chickxel/VfxRuntime) and writes an effect file (.bytes) per VFX. While the game plays it draws the same pixels as Chickxel from the object's real motion, so moving in Chickxel and moving in Unity look the same (world-space trails and ribbons stay in place too). Godot has no runtime yet and gets pixel frames. Pixel frames: bakes each VFX exactly as Chickxel draws it, one sprite per scene frame, so the engine shows the same pixels (also when scrubbing the Unity Animation window or the Godot editor). The frames are fixed to this animation, so the VFX can't be edited in the engine. Engine particles: turns each VFX into the engine's particle systems (Unity Particle System and Trail Renderer, Godot GPUParticles2D and Line2D). You can edit it in the engine and it moves smoothly, but it looks different from Chickxel and particles move only while the game plays.</value></data>
   <data name="Assets_BrowseStore" xml:space="preserve"><value>Browse store</value></data>
   <data name="Assets_CheckUpdatesTip" xml:space="preserve"><value>Checks the store for new versions now. Otherwise the app checks by itself at most once a day.</value></data>
   <data name="Assets_LastChecked" xml:space="preserve"><value>checked {0}</value></data>
@@ -6784,6 +6824,294 @@ A canvas you leave empty (auto), or an empty row, follows another side face draw
   <data name="Assets_AutoUpdated" xml:space="preserve"><value>Assets updated automatically: {0}</value></data>
   <data name="ShapePen_AllShapes" xml:space="preserve"><value>All shapes</value></data>
   <data name="ShapePen_AllShapesTip" xml:space="preserve"><value>Uses every shape in the set (default). Click a shape tile to use only that shape, or Ctrl+click (⌘ on Mac) to pick several, even ones that are not next to each other; stamps then go through the picked shapes in the chosen order.</value></data>
+  <data name="Aseprite_FileFilter" xml:space="preserve"><value>Aseprite documents (ASEPRITE, ASE)</value></data>
+  <data name="Aseprite_Opened" xml:space="preserve"><value>Imported {name}: {layers} layers, {frames} frames, {tags} tags, {width}×{height}. The original is left as it is; saving writes a new .chickxel file.</value><comment>name = the Aseprite file name, layers/frames/tags = imported counts, width/height = canvas size in pixels.</comment></data>
+  <data name="Aseprite_WarningsTitle" xml:space="preserve"><value>Aseprite import</value></data>
+  <data name="Aseprite_Warnings" xml:space="preserve"><value>Some things in {name} could not be imported as they are.</value><comment>name = the Aseprite file name. The items follow on the lines below.</comment></data>
+  <data name="Blend_MenuGroup" xml:space="preserve"><value>Blending, Clipping, Mask</value></data>
+  <data name="Blend_MenuSettings" xml:space="preserve"><value>Blending and Opacity…</value></data>
+  <data name="Blend_MenuClip" xml:space="preserve"><value>Clip to Layer Below</value></data>
+  <data name="Blend_MenuMask" xml:space="preserve"><value>Use as Mask Layer</value></data>
+  <data name="Blend_MenuAddMask" xml:space="preserve"><value>Add Mask</value></data>
+  <data name="Blend_DialogTitle" xml:space="preserve"><value>Layer Blending and Opacity</value></data>
+  <data name="Blend_GroupBlend" xml:space="preserve"><value>Blending</value></data>
+  <data name="Blend_ModeLabel" xml:space="preserve"><value>Mode</value></data>
+  <data name="Blend_ModeInfo" xml:space="preserve"><value>How this layer (with its children, if it has any) mixes with the picture below. Normal covers it, Multiply darkens and Screen lightens. When a parent layer has lowered opacity or a mode other than Normal, its children mix only with the picture inside that parent.</value></data>
+  <data name="Blend_GroupClipMask" xml:space="preserve"><value>Clipping and mask</value></data>
+  <data name="Blend_ClipInfo" xml:space="preserve"><value>The layer shows only where the nearest non-clipped layer below it (the base) is drawn. Layers clipped in a row share the same base, and hiding the base hides them too. For the lowest child layer, the base is the parent layer's own picture.</value></data>
+  <data name="Blend_MaskCheck" xml:space="preserve"><value>Use as a mask layer</value></data>
+  <data name="Blend_MaskInfo" xml:space="preserve"><value>A mask layer is not drawn. It lets the layer right below it (with its children) show only where this layer is painted. Erased areas hide the layer and painted areas reveal it (the color doesn't matter). Opacity is the mask strength, and turning off the eye turns the mask off. Frames where the mask has no picture are not masked.</value></data>
+  <data name="Blend_MaskUnused" xml:space="preserve"><value>A mask layer doesn't use the blend mode or clipping, and its opacity is the mask strength.</value></data>
+  <data name="Blend_ClipNoBase" xml:space="preserve"><value>There is no layer below to clip to, so clipping has no effect here.</value></data>
+  <data name="Blend_MaskAdded" xml:space="preserve"><value>Added a mask layer above "{0}". Erased areas will be hidden.</value><comment>0 = 가릴 레이어 이름</comment></data>
+  <data name="Blend_Mode_Normal" xml:space="preserve"><value>Normal</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="Blend_Mode_Multiply" xml:space="preserve"><value>Multiply</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="Blend_Mode_Screen" xml:space="preserve"><value>Screen</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="Blend_Mode_Overlay" xml:space="preserve"><value>Overlay</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="Blend_Mode_Darken" xml:space="preserve"><value>Darken</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="Blend_Mode_Lighten" xml:space="preserve"><value>Lighten</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="Blend_Mode_ColorDodge" xml:space="preserve"><value>Color Dodge</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="Blend_Mode_ColorBurn" xml:space="preserve"><value>Color Burn</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="Blend_Mode_HardLight" xml:space="preserve"><value>Hard Light</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="Blend_Mode_SoftLight" xml:space="preserve"><value>Soft Light</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="Blend_Mode_Difference" xml:space="preserve"><value>Difference</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="Blend_Mode_Exclusion" xml:space="preserve"><value>Exclusion</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="Blend_Mode_Addition" xml:space="preserve"><value>Addition</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="Blend_Mode_Subtract" xml:space="preserve"><value>Subtract</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="Blend_Mode_Divide" xml:space="preserve"><value>Divide</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="Blend_Mode_Hue" xml:space="preserve"><value>Hue</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="Blend_Mode_Saturation" xml:space="preserve"><value>Saturation</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="Blend_Mode_Color" xml:space="preserve"><value>Color</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="Blend_Mode_Luminosity" xml:space="preserve"><value>Luminosity</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="DocPalette_Title" xml:space="preserve"><value>Document palette</value></data>
+  <data name="DocPalette_TitleIndexed" xml:space="preserve"><value>Document · Indexed</value></data>
+  <data name="DocPalette_TitleRgb" xml:space="preserve"><value>Document · RGB</value></data>
+  <data name="DocPalette_TitleTip" xml:space="preserve"><value>The palette saved in this document. In indexed color mode the artwork is stored only in these colors, and editing a slot recolors every pixel drawn with it across the document. Double-click a slot to edit its color; drag to reorder.</value></data>
+  <data name="DocPalette_MenuTip" xml:space="preserve"><value>Document palette menu</value></data>
+  <data name="DocPalette_SnapNote" xml:space="preserve"><value>{name}: draws as {result}</value></data>
+  <data name="DocPalette_SnapTransparent" xml:space="preserve"><value>transparent</value></data>
+  <data name="DocPalette_SnapSlot" xml:space="preserve"><value>{color} (slot {index})</value></data>
+  <data name="DocPalette_SnapTip" xml:space="preserve"><value>In indexed color mode you can only draw with the document palette. A color that is not in the palette becomes the nearest palette color when drawn, and a semi-transparent color becomes opaque or transparent at 50% opacity. To draw with the picked color as is, add it with "Add current color" in the document palette menu.</value></data>
+  <data name="DocPalette_SwatchTipUsed" xml:space="preserve"><value>Slot {index} · {color} · {count} px</value></data>
+  <data name="DocPalette_SwatchTip" xml:space="preserve"><value>Slot {index} · {color}</value></data>
+  <data name="DocPalette_FromApp" xml:space="preserve"><value>Copy from an app palette</value></data>
+  <data name="DocPalette_FromAppItem" xml:space="preserve"><value>{name} ({count} colors)</value></data>
+  <data name="DocPalette_EditColor" xml:space="preserve"><value>Edit the color of the primary color's slot…</value></data>
+  <data name="DocPalette_Cleanup" xml:space="preserve"><value>Clean up palette…</value></data>
+  <data name="DocPalette_CopyToApp" xml:space="preserve"><value>Copy to app palettes</value></data>
+  <data name="DocPalette_ToRgb" xml:space="preserve"><value>Convert to RGB color mode</value></data>
+  <data name="DocPalette_ToIndexed" xml:space="preserve"><value>Convert to indexed color mode…</value></data>
+  <data name="DocPalette_SortLabel" xml:space="preserve"><value>Sort document palette</value></data>
+  <data name="DocPalette_EditColorTitle" xml:space="preserve"><value>Color of slot {index}</value></data>
+  <data name="DocPalette_MergeAsk" xml:space="preserve"><value>{color} is already in slot {index}. Merge the two slots?
+The slot you were editing is removed, and pixels drawn with it take the color of slot {index}.</value></data>
+  <data name="DocPalette_TooMany" xml:space="preserve"><value>Palette "{name}" has {count} colors and cannot be used as the document palette (up to {max} colors).</value></data>
+  <data name="DocPalette_FromAppAsk" xml:space="preserve"><value>Replace the document palette with "{name}" ({count} colors)? Pixels whose color is not in the new palette become the nearest color.</value></data>
+  <data name="DocPalette_CopiedToApp" xml:space="preserve"><value>Copied the document palette ({count} colors) to the app palettes.</value></data>
+  <data name="DocPalette_NowRgb" xml:space="preserve"><value>Converted to RGB color mode. The document palette is kept.</value></data>
+  <data name="DocPalette_UseAppPalette" xml:space="preserve"><value>Use as document palette</value></data>
+  <data name="IndexedConvert_Title" xml:space="preserve"><value>Convert to indexed color mode</value></data>
+  <data name="IndexedConvert_Ok" xml:space="preserve"><value>Convert</value></data>
+  <data name="IndexedConvert_PaletteGroup" xml:space="preserve"><value>Palette</value></data>
+  <data name="IndexedConvert_Exact" xml:space="preserve"><value>Colors in the artwork as they are ({count} colors)</value></data>
+  <data name="IndexedConvert_ExactTooMany" xml:space="preserve"><value>Colors in the artwork as they are (unavailable: {count} colors, up to {max})</value></data>
+  <data name="IndexedConvert_ExactNone" xml:space="preserve"><value>Colors in the artwork as they are (the artwork is empty)</value></data>
+  <data name="IndexedConvert_Reduce" xml:space="preserve"><value>Reduce colors — color count</value></data>
+  <data name="IndexedConvert_Document" xml:space="preserve"><value>Document palette as it is ({count} colors)</value></data>
+  <data name="IndexedConvert_App" xml:space="preserve"><value>App palette</value></data>
+  <data name="IndexedConvert_Summary" xml:space="preserve"><value>{before} colors in the artwork → palette of {after} colors</value></data>
+  <data name="IndexedConvert_Info" xml:space="preserve"><value>In indexed color mode the artwork of every layer, frame and skin is stored only in the colors of the document palette. Colors that are not in the palette become the nearest color (a two-color pattern with dithering), and semi-transparent pixels become opaque or transparent at 50% opacity. From then on, editing a palette slot recolors every pixel drawn with it, and anything you draw is matched to the palette. Tiles of tilemap layers, layer effects and layer opacity are computed when drawn, so colors outside the palette can still appear. One undo step reverts the conversion.</value></data>
+  <data name="IndexedConvert_NoSource" xml:space="preserve"><value>There are no colors to use as a palette. Draw something or add colors to an app palette, then try again.</value></data>
+  <data name="IndexedConvert_Done" xml:space="preserve"><value>Converted to indexed color mode (palette of {count} colors).</value></data>
+  <data name="PaletteCleanup_Title" xml:space="preserve"><value>Clean up palette</value></data>
+  <data name="PaletteCleanup_ColorsGroup" xml:space="preserve"><value>Pixels used per color</value></data>
+  <data name="PaletteCleanup_Summary" xml:space="preserve"><value>{count} colors · {unused} unused</value></data>
+  <data name="PaletteCleanup_SummaryOther" xml:space="preserve"><value>{count} colors · {unused} unused · {other} px in colors outside the palette</value></data>
+  <data name="PaletteCleanup_RowUsed" xml:space="preserve"><value>{count} px</value></data>
+  <data name="PaletteCleanup_RowUnused" xml:space="preserve"><value>unused</value></data>
+  <data name="PaletteCleanup_CleanGroup" xml:space="preserve"><value>Clean up</value></data>
+  <data name="PaletteCleanup_RemoveUnused" xml:space="preserve"><value>Remove unused colors ({count})</value></data>
+  <data name="PaletteCleanup_RemoveUnusedTip" xml:space="preserve"><value>Removes slots that no cel uses. The artwork does not change.</value></data>
+  <data name="PaletteCleanup_MergeSimilar" xml:space="preserve"><value>Merge similar colors ({count})</value></data>
+  <data name="PaletteCleanup_Threshold" xml:space="preserve"><value>Threshold</value></data>
+  <data name="PaletteCleanup_MergeTip" xml:space="preserve"><value>Merges slots whose color difference (OKLab distance × 100) is at or below the threshold into an earlier slot. In indexed color mode, pixels drawn with a merged slot take the color of the slot that remains. 1–2 is a difference you can barely see; larger values merge colors that differ more. The number on the button is how many slots the current threshold removes.</value></data>
+  <data name="PaletteCleanup_Sort" xml:space="preserve"><value>Sort by hue</value></data>
+  <data name="PaletteCleanup_SortTip" xml:space="preserve"><value>Reorders slots by hue, then brightness (grays last). The artwork does not change, but slot numbers do.</value></data>
+  <data name="PaletteCleanup_Removed" xml:space="preserve"><value>Removed {count} unused slots.</value></data>
+  <data name="PaletteCleanup_Merged" xml:space="preserve"><value>Merged {count} slots.</value></data>
+  <data name="PaletteCleanup_Sorted" xml:space="preserve"><value>Sorted by hue.</value></data>
+  <data name="PaletteCleanup_Undo" xml:space="preserve"><value>Each action is one undo step.</value></data>
+  <data name="Export_IndexedPng" xml:space="preserve"><value>Write as indexed (palette) PNG</value></data>
+  <data name="Export_IndexedPngTip" xml:space="preserve"><value>Writes the document palette as the PNG palette. Slot numbers match the document palette (transparency is the last slot), and the bit depth is 1, 2, 4 or 8 to fit the color count. With "Export for tinting" on, an RGBA PNG is written instead.</value></data>
+  <data name="Export_IndexedPngSnapped" xml:space="preserve"><value>Indexed PNG: {count} pixels that are semi-transparent or in colors outside the palette are written as the nearest palette color (or transparent) — colors made by layer effects, opacity or tiles.</value></data>
+  <data name="Export_IndexedPngNoRoom" xml:space="preserve"><value>Indexed PNG: the palette has 256 colors, leaving no slot for transparency. Images with transparent pixels are written as RGBA PNG.</value></data>
+  <data name="Export_GifDocumentPalette" xml:space="preserve"><value>Indexed color mode: the document palette is used as the GIF global palette.</value></data>
+  <data name="Export_PngGroup" xml:space="preserve"><value>PNG</value></data>
+  <data name="BatchExport_Menu" xml:space="preserve"><value>Batch export folder…</value></data>
+  <data name="BatchExport_Title" xml:space="preserve"><value>Batch export folder</value></data>
+  <data name="BatchExport_Run" xml:space="preserve"><value>Export</value></data>
+  <data name="BatchExport_GroupFolder" xml:space="preserve"><value>Folder</value></data>
+  <data name="BatchExport_Browse" xml:space="preserve"><value>Browse for folder</value></data>
+  <data name="BatchExport_PickTitle" xml:space="preserve"><value>Choose the folder that holds the projects to export.</value></data>
+  <data name="BatchExport_Recursive" xml:space="preserve"><value>Include subfolders</value></data>
+  <data name="BatchExport_GroupFiles" xml:space="preserve"><value>Files found</value></data>
+  <data name="BatchExport_SelectAll" xml:space="preserve"><value>Select all</value></data>
+  <data name="BatchExport_SelectNone" xml:space="preserve"><value>Select none</value></data>
+  <data name="BatchExport_Count" xml:space="preserve"><value>{chosen} selected of {total} found</value></data>
+  <data name="BatchExport_PickFolderHint" xml:space="preserve"><value>Choose a folder to find the projects (.chickxel) and animation documents (.chickxel-anim) in it.</value></data>
+  <data name="BatchExport_NoFolder" xml:space="preserve"><value>There is no such folder.</value></data>
+  <data name="BatchExport_Scanning" xml:space="preserve"><value>Searching…</value></data>
+  <data name="BatchExport_NoneFound" xml:space="preserve"><value>This folder has no files to export.</value></data>
+  <data name="BatchExport_Rows" xml:space="preserve"><value>{count} export rows, {onSave} on save</value></data>
+  <data name="BatchExport_NoRows" xml:space="preserve"><value>No saved exports</value></data>
+  <data name="BatchExport_Unreadable" xml:space="preserve"><value>Cannot be read</value></data>
+  <data name="BatchExport_GroupOptions" xml:space="preserve"><value>Options</value></data>
+  <data name="BatchExport_OnSave" xml:space="preserve"><value>Only rows set to be made when saving</value></data>
+  <data name="BatchExport_Info" xml:space="preserve"><value>For every chosen file, all rows of its saved export list (the list in the Export window) are made with their saved names, locations and settings. Turn this on to make only the rows that are made when saving.
+
+Files are read from disk, so unsaved changes in open documents are not included. Project files are not changed, and old result files are not cleaned up.</value></data>
+  <data name="BatchExport_Outside" xml:space="preserve"><value>Also write rows that export outside the project's folder</value></data>
+  <data name="BatchExport_OutsideInfo" xml:space="preserve"><value>When off, rows whose saved location points outside the folder of that project file (a parent folder, another folder or another drive) are not written and are skipped. This keeps a project you received from overwriting files somewhere unexpected.
+
+Turn it on for your own projects that export elsewhere, such as into a Unity project folder.</value></data>
+  <data name="BatchExport_OutsideHint" xml:space="preserve"><value>Rows skipped for pointing outside the project's folder are written if you turn on 'Also write rows that export outside the project's folder' under Options and export again.</value></data>
+  <data name="BatchExport_GroupProgress" xml:space="preserve"><value>Progress</value></data>
+  <data name="BatchExport_Cancelling" xml:space="preserve"><value>Cancelling…</value></data>
+  <data name="BatchExport_Done" xml:space="preserve"><value>Done, {count} files</value></data>
+  <data name="BatchExport_DoneSkipped" xml:space="preserve"><value>{count} files, {skipped} skipped</value></data>
+  <data name="BatchExport_Failed" xml:space="preserve"><value>Failed</value></data>
+  <data name="BatchExport_Cancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="BatchExport_Nothing" xml:space="preserve"><value>Nothing to export</value></data>
+  <data name="Cli_PresetFileTooLarge" xml:space="preserve"><value>The preset file is too large (up to {mb} MB).</value></data>
+  <data name="Cli_PresetFileNotObject" xml:space="preserve"><value>This is not a preset JSON (it must be a preset object or a step settings object).</value></data>
+  <data name="Export_EngineTiled" xml:space="preserve"><value>Tiled (.tmj map + .tsj tilesets)</value></data>
+  <data name="Export_EngineTiledTip" xml:space="preserve"><value>Also writes the tilemap layers as a Tiled JSON map (.tmj) with tilesets (.tsj + tile sheet PNG). Grid floors become tile layers and free floors become tile objects on object layers; flips, rotation, animated tiles and large tiles carry over. Opens in Tiled 1.10 or later and in engines that read Tiled JSON (Phaser and others).</value></data>
+  <data name="Export_TilemapGroup" xml:space="preserve"><value>Tilemap</value></data>
+  <data name="Export_Tilemap" xml:space="preserve"><value>Also export tilemaps</value></data>
+  <data name="Export_TilemapUnityTip" xml:space="preserve"><value>Also writes the tilemap layers as a Unity Tilemap: tile sheet PNGs with sprites (.meta), a tile asset (.asset) per tileset, and a prefab (sheet name + _tilemap.prefab) with a Grid and one Tilemap per floor.</value></data>
+  <data name="Export_TilemapGodotTip" xml:space="preserve"><value>Also writes the tilemap layers as a Godot tilemap: tile sheet PNGs, a TileSet resource (sheet name + _tileset.tres) and a scene (sheet name + _tilemap.tscn) with one TileMapLayer per floor. Godot 4.3 or later.</value></data>
+  <data name="Export_TilemapNone" xml:space="preserve"><value>This document has no tilemap layer.</value></data>
+  <data name="Export_TilePadding" xml:space="preserve"><value>Tile padding</value></data>
+  <data name="Export_TileExtrude" xml:space="preserve"><value>Extrude edges</value></data>
+  <data name="Export_TileExtrudeTip" xml:space="preserve"><value>Fills the padding with the edge pixels of each tile instead of leaving it transparent, so no seams show between tiles when the engine scales the map or the camera moves.</value></data>
+  <data name="Export_TilePaddingInfo" xml:space="preserve"><value>Padding (px) kept around each tile on the tile sheet. If colors bleed from neighboring tiles when the engine scales the map or scrolls, set 1–2 px and turn on "Extrude edges". The sheet margin equals this value and the spacing between tiles is twice this value; both are written to the tileset file so the engine reads them. 0 packs tiles edge to edge.</value></data>
+  <data name="Export_TilemapUnityNote" xml:space="preserve"><value>Animated tiles are written as AnimatedTile from the 2D Tilemap Extras package. If the Unity project does not have that package, they are written as plain tiles showing the first image.</value></data>
+  <data name="Export_TilemapGodotNote" xml:space="preserve"><value>Opens in Godot 4.3 or later. Auto tile rules and collision shapes are not exported (the map contains the resulting tiles).</value></data>
+  <data name="Export_TilemapTiledNote" xml:space="preserve"><value>The image sheet is exported as usual. Auto tile rules and collision shapes are not exported (the map contains the resulting tiles).</value></data>
+  <data name="Export_TilemapMoreFiles" xml:space="preserve"><value>and {count} more</value><comment>count = 더 있는 파일 수</comment></data>
+  <data name="TilesetExport_Button" xml:space="preserve"><value>Export tileset…</value></data>
+  <data name="TilesetExport_ButtonTip" xml:space="preserve"><value>Exports just this tileset as Tiled, Godot or Unity tileset files (with tile sheet PNGs). To export maps too, turn on tilemap export in File &gt; Export.</value></data>
+  <data name="TilesetExport_Title" xml:space="preserve"><value>Export Tileset</value></data>
+  <data name="TilesetExport_Ok" xml:space="preserve"><value>Export</value></data>
+  <data name="TilesetExport_Format" xml:space="preserve"><value>Format</value></data>
+  <data name="TilesetExport_Tiled" xml:space="preserve"><value>Tiled tileset (.tsj)</value></data>
+  <data name="TilesetExport_TiledTip" xml:space="preserve"><value>Writes a Tiled JSON tileset (.tsj) for each tile sheet PNG. Tiles of different sizes go to separate sheets.</value></data>
+  <data name="TilesetExport_Godot" xml:space="preserve"><value>Godot TileSet (.tres)</value></data>
+  <data name="TilesetExport_GodotTip" xml:space="preserve"><value>Writes the tile sheet PNGs and one TileSet resource (.tres) that uses them. Godot 4.3 or later.</value></data>
+  <data name="TilesetExport_Unity" xml:space="preserve"><value>Unity tiles (.asset)</value></data>
+  <data name="TilesetExport_UnityTip" xml:space="preserve"><value>Writes the tile sheet PNGs with sprites (.meta) and a tile asset (.asset) holding a Tile for each tile. Choose a folder inside the Assets folder of a Unity project.</value></data>
+  <data name="TilesetExport_Sheet" xml:space="preserve"><value>Tile sheet</value></data>
+  <data name="TilesetExport_Folder" xml:space="preserve"><value>Destination folder</value></data>
+  <data name="TilesetExport_Browse" xml:space="preserve"><value>Choose folder…</value></data>
+  <data name="TilesetExport_NoFolder" xml:space="preserve"><value>Choose a folder.</value></data>
+  <data name="TilesetExport_Done" xml:space="preserve"><value>Exported {count} files.
+{folder}</value><comment>count = 파일 수, folder = 폴더 경로</comment></data>
+  <data name="Psd_FileFilter" xml:space="preserve"><value>Photoshop documents</value></data>
+  <data name="Psd_Opened" xml:space="preserve"><value>Opened {name}: {layers} layer(s), {width}×{height}</value></data>
+  <data name="Psd_WarningsIntro" xml:space="preserve"><value>Some content of {name} could not be imported as is.</value></data>
+  <data name="Region_WindowTitle" xml:space="preserve"><value>Regions</value></data>
+  <data name="Region_ListGroup" xml:space="preserve"><value>Region list</value></data>
+  <data name="Region_PropsGroup" xml:space="preserve"><value>Properties</value></data>
+  <data name="Region_FrameGroup" xml:space="preserve"><value>This frame ({0})</value></data>
+  <data name="Region_KindBox" xml:space="preserve"><value>Box</value></data>
+  <data name="Region_KindPoint" xml:space="preserve"><value>Point</value></data>
+  <data name="Region_AddBoxTip" xml:space="preserve"><value>Add a box region: a rectangle such as a hitbox. It starts with one key on this frame.</value></data>
+  <data name="Region_AddPointTip" xml:space="preserve"><value>Add a point region: an action point such as a muzzle or a hand. It starts with one key on this frame.</value></data>
+  <data name="Region_Delete" xml:space="preserve"><value>Delete region</value></data>
+  <data name="Region_DeleteTip" xml:space="preserve"><value>Deletes the selected region with its keys on every frame.</value></data>
+  <data name="Region_MoveUp" xml:space="preserve"><value>Move up</value></data>
+  <data name="Region_MoveDown" xml:space="preserve"><value>Move down</value></data>
+  <data name="Region_MoveTip" xml:space="preserve"><value>Changes the list order. Exported files list regions in this order.</value></data>
+  <data name="Region_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Region_Kind" xml:space="preserve"><value>Kind</value></data>
+  <data name="Region_Color" xml:space="preserve"><value>Color</value></data>
+  <data name="Region_ColorTip" xml:space="preserve"><value>The color drawn on the canvas. Also exported as color in Aseprite-format JSON and as the debug color in Godot scenes.</value></data>
+  <data name="Region_UserData" xml:space="preserve"><value>User data</value></data>
+  <data name="Region_UserDataTip" xml:space="preserve"><value>Free text for your game code to read (for example damage=3). Exported as data in Aseprite-format JSON.</value></data>
+  <data name="Region_Position" xml:space="preserve"><value>Position</value></data>
+  <data name="Region_Size" xml:space="preserve"><value>Size</value></data>
+  <data name="Region_Center" xml:space="preserve"><value>9-slice center</value></data>
+  <data name="Region_CenterTip" xml:space="preserve"><value>The stretching center when the box is used as a 9-slice. Set it as borders measured from the four sides (L, R, T, B). Exported as center in Aseprite-format JSON.</value></data>
+  <data name="Region_Pivot" xml:space="preserve"><value>Pivot</value></data>
+  <data name="Region_PivotTip" xml:space="preserve"><value>A reference point measured from the box's top-left corner. Exported as pivot in Aseprite-format JSON.</value></data>
+  <data name="Region_AddKey" xml:space="preserve"><value>Add key on this frame</value></data>
+  <data name="Region_AddKeyTip" xml:space="preserve"><value>Adds a key on this frame. A key's shape lasts until the next key, so after adding one, edits change the region from this frame on only.</value></data>
+  <data name="Region_RemoveKey" xml:space="preserve"><value>Remove key</value></data>
+  <data name="Region_RemoveKeyTip" xml:space="preserve"><value>Removes the key on this frame. From here the previous key's shape continues.</value></data>
+  <data name="Region_EmptyKey" xml:space="preserve"><value>None from this frame</value></data>
+  <data name="Region_EmptyKeyTip" xml:space="preserve"><value>Adds a 'none' key on this frame. The region is absent until the next key (a hitbox that exists only on attack frames, for example).</value></data>
+  <data name="Region_Keys" xml:space="preserve"><value>Frames with keys: {0}</value></data>
+  <data name="Region_KeysNone" xml:space="preserve"><value>No keys, so it appears on no frame.</value></data>
+  <data name="Region_Empty" xml:space="preserve"><value>No regions yet. Add one with the buttons below, or drag empty canvas space with the Region tool.</value></data>
+  <data name="Region_NoneSelected" xml:space="preserve"><value>No region selected. Click a region on the canvas, or drag empty space to make a new one.</value></data>
+  <data name="Region_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Region_StatusNone" xml:space="preserve"><value>Not on this frame</value></data>
+  <data name="Region_StatusPoint" xml:space="preserve"><value>Point ({0}, {1})</value></data>
+  <data name="Region_StatusBox" xml:space="preserve"><value>({0}, {1}) {2}×{3}</value></data>
+  <data name="Region_StatusKeyed" xml:space="preserve"><value>{0} · key</value></data>
+  <data name="Region_OptionsTitle" xml:space="preserve"><value>Region</value></data>
+  <data name="Region_OptionsInfo" xml:space="preserve"><value>Places hitboxes (boxes) and action points (points) per frame.
+· Drag empty space for a new region, drag a region to move it, drag a selected box's corners or sides to resize it (snaps to the pixel grid)
+· A key's shape lasts until the next key. To change the shape on another frame, add a key there first.
+· Arrow keys move the selected region by 1px (Shift 8px).
+· Export: meta.slices in Aseprite-format JSON, BoxCollider2D and empty objects in Unity prefabs, Area2D and Marker2D in Godot scenes</value></data>
+  <data name="Region_NewKind" xml:space="preserve"><value>New region</value></data>
+  <data name="Region_NewBoxTip" xml:space="preserve"><value>Dragging empty space makes a box region.</value></data>
+  <data name="Region_NewPointTip" xml:space="preserve"><value>Clicking empty space makes a point region.</value></data>
+  <data name="Region_OpenList" xml:space="preserve"><value>Region list…</value></data>
+  <data name="Region_OpenListTip" xml:space="preserve"><value>Opens the Regions window: edit name, kind, color, user data, and exact coordinates.</value></data>
+  <data name="UserData_LayerMenu" xml:space="preserve"><value>User data…</value></data>
+  <data name="UserData_LayerTitle" xml:space="preserve"><value>User data — {0}</value></data>
+  <data name="UserData_Prompt" xml:space="preserve"><value>Free text for your game code to read. Exported as data in Aseprite-format JSON; leave it empty to remove it.</value></data>
+  <data name="AnimEvent_Row" xml:space="preserve"><value>Events</value></data>
+  <data name="AnimEvent_Group" xml:space="preserve"><value>Event marker</value></data>
+  <data name="AnimEvent_Add" xml:space="preserve"><value>Add event marker</value></data>
+  <data name="AnimEvent_AddSound" xml:space="preserve"><value>Add sound marker…</value></data>
+  <data name="AnimEvent_AddTip" xml:space="preserve"><value>Adds an event marker at the current frame. When exported to Unity or Godot, the animation tells your game code the marker's name and value as it passes that frame. You can also double-click an empty spot of the event row at the top of the timeline, or right-click the row to add a sound marker.</value></data>
+  <data name="AnimEvent_SoundPreviewTip" xml:space="preserve"><value>Plays the sounds of sound markers during playback. When off, markers still light up but stay silent. The formats you can hear depend on the computer (WAV on Windows, WAV and MP3 on macOS, WAV and OGG on Linux).</value></data>
+  <data name="AnimEvent_Kind" xml:space="preserve"><value>Kind</value></data>
+  <data name="AnimEvent_KindEvent" xml:space="preserve"><value>Event</value></data>
+  <data name="AnimEvent_KindSound" xml:space="preserve"><value>Sound</value></data>
+  <data name="AnimEvent_Value" xml:space="preserve"><value>Value</value></data>
+  <data name="AnimEvent_ValueNone" xml:space="preserve"><value>None</value></data>
+  <data name="AnimEvent_ValueText" xml:space="preserve"><value>Text</value></data>
+  <data name="AnimEvent_ValueInt" xml:space="preserve"><value>Integer</value></data>
+  <data name="AnimEvent_ValueFloat" xml:space="preserve"><value>Decimal</value></data>
+  <data name="AnimEvent_Sound" xml:space="preserve"><value>Sound file</value></data>
+  <data name="AnimEvent_PickSound" xml:space="preserve"><value>Choose sound file</value></data>
+  <data name="AnimEvent_PickSoundTip" xml:space="preserve"><value>Choose a WAV, OGG or MP3 file. It is copied into the export folder when you export to Unity or Godot.</value></data>
+  <data name="AnimEvent_PlaySound" xml:space="preserve"><value>Play the sound</value></data>
+  <data name="AnimEvent_Delete" xml:space="preserve"><value>Delete markers</value></data>
+  <data name="AnimEvent_DeleteTip" xml:space="preserve"><value>Deletes the selected markers (same as the Delete key).</value></data>
+  <data name="AnimEvent_SelectAll" xml:space="preserve"><value>Select all markers</value></data>
+  <data name="AnimEvent_DeleteAll" xml:space="preserve"><value>Delete all markers</value></data>
+  <data name="AnimEvent_NameInfo" xml:space="preserve"><value>The name the game engine receives. Unity: the receiver script exported alongside gets a function with this name (characters other than letters, digits and underscores become underscores; names Unity uses itself, like Update, get a trailing underscore) and reports the name and value through EventFired and onEvent. Godot: the scene's root node emits the anim_event(event_name, value) signal with this name and value. A sound marker with an empty name only plays its sound; with a name it is also reported as an event.</value></data>
+  <data name="AnimEvent_Unnamed" xml:space="preserve"><value>(unnamed)</value></data>
+  <data name="AnimEvent_NoSound" xml:space="preserve"><value>(no sound file)</value></data>
+  <data name="AnimEvent_NoSoundNote" xml:space="preserve"><value>Choose a sound file, or this marker is not exported.</value></data>
+  <data name="AnimEvent_SoundMissing" xml:space="preserve"><value>The sound file can't be found. Exporting to Unity or Godot fails until you choose it again.</value></data>
+  <data name="AnimEvent_SoundFormat" xml:space="preserve"><value>This is not a format both Unity and Godot read (WAV, OGG, MP3), so it can't be exported.</value></data>
+  <data name="AnimEvent_NoPreview" xml:space="preserve"><value>This format can't be previewed on this computer. It is still exported as is.</value></data>
+  <data name="AnimEvent_NameMissing" xml:space="preserve"><value>An event without a name is not exported.</value></data>
+  <data name="Timelapse_Title" xml:space="preserve"><value>Timelapse</value></data>
+  <data name="Timelapse_PrefsRecord" xml:space="preserve"><value>Record a timelapse in new documents</value></data>
+  <data name="Timelapse_PrefsInfo" xml:space="preserve"><value>Records the drawing process in documents you create or open from an image file. Each time the document changes, one shot of the frame being edited is kept, and shots of undone actions are removed. The recording is saved inside the project file (.chickxel) — up to {shots} shots and {megabytes} MB; beyond that every other shot is dropped — and is not included in the editable file uploaded to the gallery. Export it as GIF, APNG or MP4 from File &gt; Export Timelapse…, where you can also turn recording on or off or clear it for each document. Project files you already saved record only after you turn it on there.</value></data>
+  <data name="Timelapse_ExportTitle" xml:space="preserve"><value>Export Timelapse</value></data>
+  <data name="Timelapse_RecordGroup" xml:space="preserve"><value>Recording</value></data>
+  <data name="Timelapse_RecordThis" xml:space="preserve"><value>Record this document's drawing process</value></data>
+  <data name="Timelapse_RecordInfo" xml:space="preserve"><value>While this is on, one shot of the frame being edited is kept each time the document changes (strokes, pasting, transforms, layer operations and so on). Nothing is kept when the picture stays the same, and undoing an action removes its shots (redo brings them back). The recording is saved inside the project file — up to {shots} shots and {megabytes} MB; beyond that every other shot is dropped and later shots are taken less often so the whole process stays evenly covered.</value></data>
+  <data name="Timelapse_Shots" xml:space="preserve"><value>{count} shots recorded · {size}</value></data>
+  <data name="Timelapse_Clear" xml:space="preserve"><value>Clear recording</value></data>
+  <data name="Timelapse_ClearTip" xml:space="preserve"><value>Deletes this document's whole timelapse recording. This can't be undone.</value></data>
+  <data name="Timelapse_ClearAsk" xml:space="preserve"><value>Delete this document's whole timelapse recording ({count} shots)? This can't be undone.</value></data>
+  <data name="Timelapse_SpeedGroup" xml:space="preserve"><value>Speed</value></data>
+  <data name="Timelapse_SpeedTotal" xml:space="preserve"><value>Total length</value></data>
+  <data name="Timelapse_SpeedEach" xml:space="preserve"><value>Per frame</value></data>
+  <data name="Timelapse_SpeedInfo" xml:space="preserve"><value>Total length: spreads the recorded shots evenly over that time (only some are used when there are many; the hold on the last frame is added separately). Per frame: shows every recorded shot for that long. A frame can't be shorter than {min} ms.</value></data>
+  <data name="Timelapse_Seconds" xml:space="preserve"><value>s</value></data>
+  <data name="Timelapse_Scale" xml:space="preserve"><value>Scale</value></data>
+  <data name="Timelapse_ScaleTip" xml:space="preserve"><value>How many pixels each art pixel becomes (enlarged pixel for pixel). The longer side of the result is limited to {max} px.</value></data>
+  <data name="Timelapse_Hold" xml:space="preserve"><value>Hold last frame</value></data>
+  <data name="Timelapse_HoldTip" xml:space="preserve"><value>How much longer the finished picture stays at the end</value></data>
+  <data name="Timelapse_Background" xml:space="preserve"><value>Background</value></data>
+  <data name="Timelapse_BgTransparent" xml:space="preserve"><value>Transparent</value></data>
+  <data name="Timelapse_BgColor" xml:space="preserve"><value>Color</value></data>
+  <data name="Timelapse_Mp4Info" xml:space="preserve"><value>MP4 is made with ffmpeg (set its path on the Video tab of Preferences, or install it). Video has no transparency, so the background color fills it.</value></data>
+  <data name="Timelapse_GifInfo" xml:space="preserve"><value>With a background color, a GIF stores only the part that changed in each frame, so the file is much smaller. A transparent background stores the whole picture in every frame.</value></data>
+  <data name="Timelapse_Summary" xml:space="preserve"><value>{frames} frames ({shots} shots recorded) · {width}×{height} px · {seconds} s</value></data>
+  <data name="Timelapse_Empty" xml:space="preserve"><value>Nothing is recorded yet. Turn recording on and draw to collect shots.</value></data>
+  <data name="Timelapse_Unreadable" xml:space="preserve"><value>{count} unreadable shots were replaced with the previous frame.</value></data>
+  <data name="Timelapse_Progress" xml:space="preserve"><value>Writing the timelapse…</value></data>
   <data name="AnimFx_Slash" xml:space="preserve"><value>Slash trail</value></data>
   <data name="AnimFx_Group" xml:space="preserve"><value>Effect</value></data>
   <data name="AnimFx_Color" xml:space="preserve"><value>Color</value></data>

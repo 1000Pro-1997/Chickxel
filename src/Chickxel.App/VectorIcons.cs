@@ -247,6 +247,16 @@ public enum VectorIcon
     Scale3d,
     /// <summary>불꽃(VFX 작업 화면 탭 — Lucide flame).</summary>
     Flame,
+    /// <summary>겹친 두 원(레이어 블렌드 모드 표시 — Lucide blend).</summary>
+    Blend,
+    /// <summary>아래로 꺾인 화살표(아래 레이어에 클리핑 표시 — Lucide corner-left-down).</summary>
+    CornerLeftDown,
+    /// <summary>네모 안의 원(마스크 레이어 표시 — 직접 그린 경로).</summary>
+    Mask,
+    /// <summary>깃발(애니메이션 이벤트 마커 — Lucide flag).</summary>
+    Flag,
+    /// <summary>스피커와 소리 물결(애니메이션 소리 마커·소리 들려주기 — Lucide volume-2).</summary>
+    Volume2,
 }
 
 public static class VectorIcons
@@ -647,6 +657,20 @@ public static class VectorIcons
         VectorIcon.Flame =>
         [
             "M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z",
+        ],
+        VectorIcon.Blend => [Circle(9, 9, 7), Circle(15, 15, 7)],
+        VectorIcon.CornerLeftDown => ["m14 15-5 5-5-5", "M20 4h-7a4 4 0 0 0-4 4v12"],
+        VectorIcon.Mask => ["M3 5h18v14H3z", Circle(12, 12, 4)],
+        VectorIcon.Flag =>
+        [
+            "M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z",
+            "M4 22v-7",
+        ],
+        VectorIcon.Volume2 =>
+        [
+            "M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z",
+            "M16 9a5 5 0 0 1 0 6",
+            "M19.364 18.364a9 9 0 0 0 0-12.728",
         ],
         _ => [],
     };

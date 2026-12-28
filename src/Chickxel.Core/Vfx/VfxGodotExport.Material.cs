@@ -137,14 +137,11 @@ public static partial class VfxGodotExport
     }
 
     /// <summary>
-    /// Godot 끌림 근사(Drag &gt; 0): <see cref="Damping"/> = 속력에서 초당 빼는 양(Drag × 가장 느린 처음 속력 — 그 파티클은 꼭 맞음),
-    /// 속력 한도 = <see cref="Fastest"/> × 곡선 + <see cref="Floor"/>(가속 ÷ Drag), 곡선은 수명 비율 t에 e^(−<see cref="Rate"/>·t)(Rate = Drag × 평균 수명).
-    /// 바깥 속력(radial_velocity_curve)도 같은 곡선으로 준다. 내보내기와 Godot 미리보기가 같이 쓴다.
+    /// Godot 끌림 근사(Drag &gt; 0, <see cref="VfxGodotDrag"/>): Damping = 속력에서 초당 빼는 양(Drag × 가장 느린 처음 속력 — 그 파티클은 꼭 맞음),
+    /// 속력 한도 = Fastest × 곡선 + Floor(가속 ÷ Drag), 곡선은 수명 비율 t에 e^(−Rate·t)(Rate = Drag × 평균 수명).
+    /// 바깥 속력(radial_velocity_curve)도 같은 곡선으로 준다. 내보내기와 Godot 미리보기가 같이 쓴다. <paramref name="radial"/> = Godot에 쓰는 바깥 속력(<see cref="RadialVelocity"/>).
     /// </summary>
-    internal readonly record struct GodotDrag(double Damping, double Fastest, double Floor, double Rate);
-
-    /// <summary><paramref name="radial"/> = Godot에 쓰는 바깥 속력(<see cref="RadialVelocity"/>).</summary>
-    internal static GodotDrag DragCurves(VfxEmitter e, VfxRange radial)
+    internal static VfxGodotDrag DragCurves(VfxEmitter e, VfxRange radial)
     {
         double lifeAvg = (e.Lifetime.Min + e.Lifetime.Max) / 2;
         double slowest = e.Speed.Min * e.Speed.Max <= 0 ? 0 : Math.Min(Math.Abs(e.Speed.Min), Math.Abs(e.Speed.Max));

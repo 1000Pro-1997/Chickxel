@@ -30,7 +30,8 @@ public static class ProjectFamily
         foreach (var f in files) listed.TryAdd(Path.GetFullPath(f), f);
         var taken = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-        bool IsChildKind(string full) => !projectSet.Contains(full) && MediaFormats.KindOf(full) is MediaKind.Image or MediaKind.Video;
+        // Photoshop 문서는 내보낸 결과가 아니라 원본이므로 묶음에 넣지 않는다.
+        bool IsChildKind(string full) => !projectSet.Contains(full) && MediaFormats.KindOf(full) is MediaKind.Image or MediaKind.Video && !MediaFormats.IsPsd(full);
 
         // 1) 등록된 내보내기(있는 것만)
         foreach (var (project, children) in result)

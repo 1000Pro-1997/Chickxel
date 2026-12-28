@@ -147,7 +147,7 @@ internal sealed class RenderRun
     private readonly IRenderObserver? _observer;
     private readonly int _total;
     private int _done;
-    private (PixelImage Image, int X, int Y, byte Opacity)? _inProgress;
+    private (PixelImage Image, int X, int Y, byte Opacity, LayerBlendMode Blend)? _inProgress;
     /// <summary>중간 그림을 만들 그림(관찰자에게 넘기고 다음 중간 그림에 다시 씀 — <see cref="IRenderObserver.Snapshot"/>).</summary>
     private PixelImage? _snapshot;
     /// <summary>덩어리 단계가 다 쓴 작업 그림(<see cref="Scratch"/>).</summary>
@@ -170,10 +170,10 @@ internal sealed class RenderRun
     public Layer? CheckpointLayer { get; }
 
     /// <summary>
-    /// 지금 계산 중인 그림(아직 바깥 결과에 합성 전)과 바깥 결과 기준 자리·불투명도. 중간 그림을 만들 때 위에 얹는다. null이면 없음.
+    /// 지금 계산 중인 그림(아직 바깥 결과에 합성 전)과 바깥 결과 기준 자리·불투명도·블렌드 모드. 중간 그림을 만들 때 위에 얹는다. null이면 없음.
     /// </summary>
-    public void SetInProgress(PixelImage? image, int x, int y, byte opacity)
-        => _inProgress = image is null ? null : (image, x, y, opacity);
+    public void SetInProgress(PixelImage? image, int x, int y, byte opacity, LayerBlendMode blend = LayerBlendMode.Normal)
+        => _inProgress = image is null ? null : (image, x, y, opacity, blend);
 
     /// <summary>작업 <paramref name="units"/>개를 끝냈다(관찰자에게 센 값 그대로 알림). 관찰자가 원하면 중간 그림을 넘긴다.</summary>
     public void Done(int units)
@@ -184,7 +184,7 @@ internal sealed class RenderRun
         if (!_observer.WantsSnapshot) return;
         var copy = _snapshot ??= new PixelImage(_root.Width, _root.Height);
         copy.CopyFrom(_root);
-        if (_inProgress is { } p) copy.Composite(p.Image, p.X, p.Y, p.Opacity);
+        if (_inProgress is { } p) copy.Composite(p.Image, p.X, p.Y, p.Opacity, p.Blend);
         _observer.Snapshot(copy);
     }
 
@@ -328,15 +328,17 @@ internal sealed class FrameSources
 /// <paramref name="clip"/>이면 합성 대신 셀 크기로 잘라 그대로 옮긴다(<see cref="LayerEffects.RenderClipped"/>와 같음 — 셀 썸네일).
 /// <paramref name="layers"/>는 스크립트 효과가 보는 배치·다른 레이어(없으면 null) — 그 내용은 열쇠에 들어간다. <paramref name="frameTag"/>는
 /// <c>ctx.frameTag</c>를 읽는 스크립트가 볼 태그 이름(<see cref="SpriteProject.FrameTagFor"/> — 읽는 효과가 없으면 "")으로 열쇠에 들어간다.
+/// <paramref name="blend"/>는 합성할 블렌드 모드, <paramref name="atop"/>이면 이미 그려진 자리 안에서만 그린다(클리핑 — <see cref="IsolatedStep"/> 안에서).
 /// </summary>
 internal sealed class CelStep(Layer layer, PixelImage cel, IReadOnlyList<LayerEffect> layerEffects, int frame, int frameCount, PointF pivot,
-    FrameSources? sources, ScriptLayerContext? layers, string frameTag, byte opacity, int x, int y, bool clip = false) : RenderStep
+    FrameSources? sources, ScriptLayerContext? layers, string frameTag, byte opacity, int x, int y, bool clip = false,
+    LayerBlendMode blend = LayerBlendMode.Normal, bool atop = false) : RenderStep
 {
     public override int Units { get; } = (clip ? 0 : 1) + ActiveUnits(layerEffects, frame);
 
     public override long Work { get; } = (long)cel.Width * cel.Height + EffectWork(layerEffects, frame, (long)cel.Width * cel.Height);
 
-    public override CacheKey Key { get; } = new(layer, cel, layerEffects, frame, frameCount, pivot, opacity, x, y, clip, layers?.Key, frameTag);
+    public override CacheKey Key { get; } = new(layer, cel, layerEffects, frame, frameCount, pivot, opacity, x, y, clip, layers?.Key, frameTag, blend, atop);
 
     public override bool RunsScripts { get; } = HasScripts(layerEffects, frame);
 
@@ -366,9 +368,9 @@ internal sealed class CelStep(Layer layer, PixelImage cel, IReadOnlyList<LayerEf
             padding = LayerEffects.Covering(padding, new Rectangle(px, py, cel.Width, cel.Height), new Size(target.Width, target.Height));
         Action<PixelImage>? show = present is not null
             ? _ => present()
-            : image => run.SetInProgress(image, px - padding.Left, py - padding.Top, opacity);
+            : image => run.SetInProgress(image, px - padding.Left, py - padding.Top, opacity, blend);
         var (result, dx, dy) = LayerEffects.Render(cel, effects, padding, run.Hooks(show, CheckpointScope(run), layer));
-        target.Composite(result, px + dx, py + dy, opacity);
+        target.Composite(result, px + dx, py + dy, opacity, blend, atop);
         if (present is null) run.SetInProgress(null, 0, 0, 0);
         else present();
         run.Done(1);
@@ -382,15 +384,17 @@ internal sealed class CelStep(Layer layer, PixelImage cel, IReadOnlyList<LayerEf
 /// 레이어 덩어리 합성: 덩어리 안 단계들(부모 자신의 그림 + 자식 덩어리들)을 효과 여백만큼 넓힌 캔버스에 먼저 합친 뒤 자손까지 효과(이 프레임 범위 안인 것)를 입혀
 /// 그 레이어 불투명도로 그린다(캔버스 밖은 잘림). 안쪽 단계가 또 덩어리일 수 있다(여러 단계 나무).
 /// <paramref name="layers"/>는 효과의 스크립트가 보는 배치·다른 레이어(없으면 null), <paramref name="frameTag"/>는 볼 태그 이름(<see cref="CelStep"/>과 같음).
+/// <paramref name="blend"/>·<paramref name="atop"/>은 합친 그림을 얹는 방식(<see cref="CelStep"/>과 같음).
 /// </summary>
 internal sealed class BlockStep(Layer group, IReadOnlyList<RenderStep> parts, IReadOnlyList<LayerEffect> groupEffects, int frame, int frameCount,
-    PointF pivot, FrameSources? sources, ScriptLayerContext? layers, string frameTag, byte opacity, int width, int height) : RenderStep
+    PointF pivot, FrameSources? sources, ScriptLayerContext? layers, string frameTag, byte opacity, int width, int height,
+    LayerBlendMode blend = LayerBlendMode.Normal, bool atop = false) : RenderStep
 {
     public override int Units { get; } = parts.Sum(p => p.Units) + ActiveUnits(groupEffects, frame) + 1;
 
     public override long Work { get; } = parts.Sum(p => p.Work) + EffectWork(groupEffects, frame, (long)width * height);
 
-    public override CacheKey Key { get; } = new([group, groupEffects, frame, frameCount, pivot, opacity, width, height, layers?.Key, frameTag,
+    public override CacheKey Key { get; } = new([group, groupEffects, frame, frameCount, pivot, opacity, width, height, layers?.Key, frameTag, blend, atop,
         .. parts.Select(p => (object?)p.Key)]);
 
     public override bool RunsScripts { get; } = HasScripts(groupEffects, frame) || parts.Any(p => p.RunsScripts);
@@ -403,7 +407,7 @@ internal sealed class BlockStep(Layer group, IReadOnlyList<RenderStep> parts, IR
         // 넓힌 캔버스는 이 실행 안에서 같은 크기의 다음 덩어리가 지우고 다시 쓴다(결과에 합성한 뒤 어디에도 남지 않음)
         var buffer = run.Scratch(width + pad.Left + pad.Right, height + pad.Top + pad.Bottom);
         int bx = ox - pad.Left, by = oy - pad.Top;
-        Action show = present ?? (() => run.SetInProgress(buffer, bx, by, opacity));
+        Action show = present ?? (() => run.SetInProgress(buffer, bx, by, opacity, blend));
         foreach (var part in parts)
         {
             run.Cancellation.ThrowIfCancellationRequested();
@@ -413,10 +417,65 @@ internal sealed class BlockStep(Layer group, IReadOnlyList<RenderStep> parts, IR
             ? new CacheKey("group", group, frame, layers?.Key, new CacheKey([.. parts.Select(p => (object?)p.Key)]))
             : null;
         LayerEffects.Apply(buffer, effects, new Rectangle(pad.Left, pad.Top, width, height), run.Hooks(_ => show(), scope, group));
-        target.Composite(buffer, bx, by, opacity);
+        target.Composite(buffer, bx, by, opacity, blend, atop);
         if (present is null) run.SetInProgress(null, 0, 0, 0);
         else present();
         run.Release(buffer);
         run.Done(1);
     }
 }
+
+/// <summary>
+/// 따로 모아 얹기(클리핑 묶음·마스크): 안쪽 단계 <paramref name="parts"/>를 캔버스 크기 그림에 먼저 합치고, <paramref name="masks"/>마다 그 단계들을 따로 그린 그림의
+/// 알파를 곱한 뒤(세기 = <see cref="MaskSource.Density"/>), 결과를 <paramref name="opacity"/>·<paramref name="blend"/>로 얹는다(<paramref name="atop"/>이면 이미 그려진 자리 안에서만).
+/// 클리핑 묶음은 바탕(불투명도 255·보통 모드로 그린 것) 위에 클리핑한 레이어들을 <c>atop</c>으로 넣은 단계 목록이다.
+/// </summary>
+internal sealed class IsolatedStep(Layer layer, IReadOnlyList<RenderStep> parts, IReadOnlyList<MaskSource>? masks, byte opacity, LayerBlendMode blend, bool atop,
+    int width, int height) : RenderStep
+{
+    private static IEnumerable<RenderStep> All(IReadOnlyList<RenderStep> parts, IReadOnlyList<MaskSource>? masks)
+        => masks is null ? parts : parts.Concat(masks.SelectMany(m => m.Steps));
+
+    public override int Units { get; } = All(parts, masks).Sum(p => p.Units) + 1;
+
+    public override long Work { get; } = All(parts, masks).Sum(p => p.Work) + (long)width * height * (1 + (masks?.Count ?? 0));
+
+    public override CacheKey Key { get; } = new([layer, "isolated", opacity, blend, atop, width, height, .. parts.Select(p => (object?)p.Key),
+        .. (masks ?? []).Select(m => (object?)new CacheKey([m.Density, .. m.Steps.Select(s => (object?)s.Key)]))]);
+
+    public override bool RunsScripts { get; } = All(parts, masks).Any(p => p.RunsScripts);
+
+    public override void Run(RenderRun run, PixelImage target, int ox, int oy, Action? present)
+    {
+        var buffer = run.Scratch(width, height);
+        Action show = present ?? (() => run.SetInProgress(buffer, ox, oy, opacity, blend));
+        foreach (var part in parts)
+        {
+            run.Cancellation.ThrowIfCancellationRequested();
+            part.Run(run, buffer, 0, 0, show);
+        }
+        if (masks is not null)
+            foreach (var mask in masks)
+            {
+                var shape = run.Scratch(width, height);
+                foreach (var step in mask.Steps)
+                {
+                    run.Cancellation.ThrowIfCancellationRequested();
+                    step.Run(run, shape, 0, 0, show);
+                }
+                if (!mask.EmptyPasses || !shape.IsRegionEmpty(shape.Bounds)) buffer.MultiplyAlpha(shape, 0, 0, mask.Density);
+                run.Release(shape);
+            }
+        target.Composite(buffer, ox, oy, opacity, blend, atop);
+        if (present is null) run.SetInProgress(null, 0, 0, 0);
+        else present();
+        run.Release(buffer);
+        run.Done(1);
+    }
+}
+
+/// <summary>
+/// 마스크 하나: 그 그림을 그리는 단계들(알파만 씀)과 세기(0~255 — <see cref="PixelImage.MultiplyAlpha"/>). <paramref name="EmptyPasses"/>면 그린 그림이
+/// 모두 투명할 때 가리지 않는다(그림 없는 마스크 레이어 — 클리핑 바탕의 모양으로 쓸 때는 false: 바탕이 비면 다 가려짐).
+/// </summary>
+internal sealed record MaskSource(IReadOnlyList<RenderStep> Steps, byte Density, bool EmptyPasses);

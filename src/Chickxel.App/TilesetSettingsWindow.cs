@@ -12,7 +12,7 @@ namespace Chickxel.App;
 /// 타일셋(이름·칸 크기·파일 저장·다시 읽기, PNG·지금 프레임에서 타일 가져오기), 보기(타일셋 패널의 층별 나누기·자동 타일에 쓴 타일 감추기·구성 보기·칸 크기).
 /// 고치는 것은 곧바로 타일셋에 쓰여 실행취소 한 단계씩이다(타일셋 패널과 같음). 그림 고치기는 창을 닫고 문서 탭으로 연다(<see cref="EditImageTile"/>).
 /// </summary>
-public sealed class TilesetSettingsWindow : DialogBase
+public sealed partial class TilesetSettingsWindow : DialogBase
 {
     /// <summary>처음 보일 페이지.</summary>
     public enum Page { Tiles, Floors, AutoTiles, Tileset, View }
@@ -169,7 +169,8 @@ public sealed class TilesetSettingsWindow : DialogBase
             _cellNote,
             Ui.Row(Ui.Label(UiStrings.Tileset_SortMode), _sortMode, Ui.InfoBadge(UiStrings.Tileset_SortModeInfo)),
             Ui.Row(Ui.Label(UiStrings.TilesetWin_File), _tsFile, Ui.InfoBadge(UiStrings.Tileset_NotSavedTip)),
-            Ui.Row(Ui.Button(VectorIcon.Save, UiStrings.Tileset_SaveFile, (_, _) => SaveFile()), _reload),
+            Ui.Row(Ui.Button(VectorIcon.Save, UiStrings.Tileset_SaveFile, (_, _) => SaveFile()), _reload,
+                Ui.Button(VectorIcon.Upload, UiStrings.TilesetExport_Button, (_, _) => ExportTileset()).Tip(UiStrings.TilesetExport_ButtonTip)),
             Ui.Row(Ui.Button(VectorIcon.Image, UiStrings.Tileset_ImportPng, (_, _) => ImportFromFile()),
                 Ui.Button(VectorIcon.Film, UiStrings.Tileset_ImportFrame, (_, _) => ImportFromFrame())));
 

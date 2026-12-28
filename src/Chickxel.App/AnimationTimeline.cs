@@ -20,7 +20,7 @@ internal readonly record struct KeyRef(string ObjectId, AnimProperty Property, i
 /// 휠: 이름 칸 = 위아래, 오른쪽 칸 = 옆으로(Shift = 위아래 — 그래프면 값 쪽으로 옮기기), Ctrl(⌘)+휠 = 프레임 칸 넓이(옆으로 확대),
 /// Alt+휠 = 그래프 세로 확대(마우스 아래 값이 그 자리에 남음 — 보이는 곡선을 바꾸면 다시 곡선에 맞춤).
 /// </summary>
-internal sealed class AnimationTimeline : Control
+internal sealed partial class AnimationTimeline : Control
 {
     private const double NameWidth = 170, RulerHeight = 22, RowHeight = 20, GraphPad = 14, Hit = 6;
     private static readonly IBrush RowBrush = new SolidColorBrush(Color.FromArgb(18, 255, 255, 255));
@@ -213,7 +213,9 @@ internal sealed class AnimationTimeline : Control
             if (o == _ed.Selected || o.Tracks.Values.Any(t => t.Keys.Count > 0) || effects.Any(e => e.ObjectId == o.Id))
                 for (var p = o; p is not null && keep.Add(p); p = scene.Find(p.ParentId)) { }
         var hidden = new HashSet<string>();
-        // 맨 위 '전체' 줄: 어느 오브젝트든 키가 있는 프레임
+        // 맨 위 이벤트 줄(늘 있음 — 빈 곳을 두 번 눌러 마커를 넣음)
+        _rows.Add((EventRow, null));
+        // 그 아래 '전체' 줄: 어느 오브젝트든 키가 있는 프레임
         if (scene.Objects.Any(o => o.Tracks.Values.Any(t => t.Keys.Count > 0))) _rows.Add((AllRow, null));
         foreach (var (o, depth) in tree)
         {
@@ -395,6 +397,11 @@ internal sealed class AnimationTimeline : Control
                 double y = RulerHeight + r * RowHeight - _scrollY;
                 if (y + RowHeight < RulerHeight || y > h) continue;
                 var (o, p) = _rows[r];
+                if (o == EventRow)
+                {
+                    DrawEventRow(g, y, w);
+                    continue;
+                }
                 if (_effectRows.TryGetValue(r, out var fx))
                 {
                     DrawEffectRow(g, fx, o, y, w, scene.Length);
@@ -470,8 +477,9 @@ internal sealed class AnimationTimeline : Control
                 }
             }
         }
-        if (_rows.Count == 0)
-            AppTheme.DrawText(g, UiStrings.Anim_TimelineEmpty, new Avalonia.Point(NameWidth + 10, RulerHeight + 8), AppTheme.DimTextBrush, 12);
+        // 이벤트 줄뿐이면(키·고른 오브젝트 없음) 그 아래에 안내
+        if (_rows.Count == 1)
+            AppTheme.DrawText(g, UiStrings.Anim_TimelineEmpty, new Avalonia.Point(NameWidth + 10, RulerHeight + RowHeight + 8 - _scrollY), AppTheme.DimTextBrush, 12);
         if (_box is { } box)
         {
             g.FillRectangle(BoxFill, box);
@@ -500,6 +508,7 @@ internal sealed class AnimationTimeline : Control
                 // 키가 하나라도 있는 프레임: 칸 아래에 작은 마름모
                 if (keyed.Contains(f)) DrawKey(g, KeyX(f), RulerHeight - 4, 6, AppTheme.AccentBrush, false);
             }
+            DrawEventTicks(g, first, last);
             // 지금 프레임
             double px = FrameX(_ed.Frame);
             g.FillRectangle(new SolidColorBrush(Color.FromArgb(70, 235, 64, 64)), new Rect(px, 0, _frameWidth, RulerHeight));
@@ -774,12 +783,22 @@ internal sealed class AnimationTimeline : Control
         if (r >= _rows.Count && p.X >= NameWidth && left)
         {
             e.Handled = true;
-            if (!add) _ed.SelectedKeys.Clear();
+            if (!add)
+            {
+                _ed.SelectedKeys.Clear();
+                _ed.SelectEvents([], false);
+            }
             BeginBox(e, p, add);
             return;
         }
         if (r < 0 || r >= _rows.Count) return;
         var (o, prop) = _rows[r];
+        if (o == EventRow)
+        {
+            e.Handled = true;
+            EventRowPressed(e, p, left, right, add);
+            return;
+        }
         if (_effectRows.TryGetValue(r, out var effect))
         {
             e.Handled = true;
@@ -858,6 +877,7 @@ internal sealed class AnimationTimeline : Control
         if (!add)
         {
             _ed.SelectedKeys.Clear();
+            _ed.SelectEvents([], false);
             if (o != AllRow) _ed.Select(o);
         }
         BeginBox(e, p, add);
@@ -1064,6 +1084,7 @@ internal sealed class AnimationTimeline : Control
         _drag = Drag.Box;
         _dragStart = start;
         _boxBase = add ? [.. _ed.SelectedKeys] : [];
+        _boxEventBase = add ? [.. _ed.SelectedEvents] : [];
         _box = null;
         e.Pointer.Capture(this);
         InvalidateVisual();
@@ -1095,6 +1116,7 @@ internal sealed class AnimationTimeline : Control
 
     private void SelectOnly(IEnumerable<KeyRef> keys)
     {
+        _ed.SelectEvents([], false);
         _ed.SelectedKeys.Clear();
         _ed.SelectedKeys.UnionWith(keys);
         _selectedPoint = null;
@@ -1115,6 +1137,7 @@ internal sealed class AnimationTimeline : Control
         _dragKeys = [];
         foreach (var k in _ed.SelectedKeys)
             if (scene.Find(k.ObjectId)?.TrackOf(k.Property)?.At(k.Frame) is { } key) _dragKeys.Add((k, key));
+        CaptureDragEvents();
         _drag = kind;
         _dragStart = start;
         _dragFrame = frame;
@@ -1192,6 +1215,7 @@ internal sealed class AnimationTimeline : Control
             _ed.SelectedKeys.Clear();
             _ed.SelectedKeys.UnionWith(_boxBase);
             _ed.SelectedKeys.UnionWith(KeysIn(_box.Value));
+            _ed.SelectEvents(_boxEventBase.Concat(EventsIn(_box.Value)));
             InvalidateVisual();
             return;
         }
@@ -1209,8 +1233,8 @@ internal sealed class AnimationTimeline : Control
         }
         if (frames == _dragDelta && value == _dragValue) return;
         // 옮길 자리에 다른 키가 있어 프레임을 못 옮기면 값만
-        if (_ed.PlaceKeys(_dragKeys, _dragDelta, frames, value, pushUndo: !_keyMoved)) _dragDelta = frames;
-        else if (value == _dragValue || !_ed.PlaceKeys(_dragKeys, _dragDelta, _dragDelta, value, pushUndo: !_keyMoved)) return;
+        if (_ed.PlaceKeysAndEvents(_dragKeys, _dragEvents, _dragDelta, frames, value, pushUndo: !_keyMoved)) _dragDelta = frames;
+        else if (value == _dragValue || !_ed.PlaceKeysAndEvents(_dragKeys, _dragEvents, _dragDelta, _dragDelta, value, pushUndo: !_keyMoved)) return;
         _dragValue = value;
         _keyMoved = true;
         _ed.SetFrame(_dragFrame + _dragDelta);
@@ -1386,7 +1410,7 @@ internal sealed class AnimationTimeline : Control
     internal (AnimObject Object, int Frame)? EffectDropTarget(Avalonia.Point p)
     {
         int r = RowAt(p.Y);
-        if (r < 0 || r >= _rows.Count || _rows[r].Object == AllRow) return null;
+        if (r < 0 || r >= _rows.Count || _rows[r].Object == AllRow || _rows[r].Object == EventRow) return null;
         return (_rows[r].Object, p.X >= NameWidth ? Math.Max(0, FrameAt(p.X)) : _ed.Frame);
     }
 

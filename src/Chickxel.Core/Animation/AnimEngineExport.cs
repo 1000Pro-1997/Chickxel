@@ -12,9 +12,14 @@ public enum AnimEngine
     Godot,
 }
 
-/// <summary>애니메이션 엔진 내보내기에서 VFX를 옮기는 방식.</summary>
+/// <summary>애니메이션 엔진 내보내기에서 VFX를 옮기는 방식(차례 = 내보내기 창의 목록 차례).</summary>
 public enum AnimVfxMode
 {
+    /// <summary>
+    /// 치킥셀 런타임(기본): 치킥셀의 파티클 시뮬레이션을 엔진 안에서 돌리는 스크립트·DLL을 넣어, 오브젝트의 실제 움직임으로 치킥셀과 같은 픽셀을 그린다
+    /// (Unity — <see cref="AnimEngineExport.UnityRuntimeFolder"/>; Godot는 아직 없어 픽셀 프레임으로 — <see cref="AnimEngineExport.EffectiveVfxMode"/>).
+    /// </summary>
+    Runtime,
     /// <summary>픽셀 프레임: 치킥셀이 장면 프레임마다 그린 그림 그대로 스프라이트로 구워 넣음(이 애니메이션에 묶임 — 엔진에서 고칠 수 없음).</summary>
     Pixels,
     /// <summary>엔진 파티클: VFX를 엔진의 파티클 시스템으로 옮김(엔진에서 고칠 수 있고 매끄럽지만 모습이 다름).</summary>
@@ -34,23 +39,31 @@ public static partial class AnimEngineExport
     /// 다른 VFX 방식(<paramref name="vfx"/>가 아닌 것)으로 써 두었던 VFX 파일은 지운다. 쓰지 못하면 <see cref="IOException"/>(권한 문제도 IOException으로 감쌈).
     /// </summary>
     /// <param name="sources">Unity: 원본 문서가 내보낸 스프라이트 — 그림이 같은 프레임은 그것을 가리키고(피벗이 다르면 SpriteRenderer를 자식으로 옮겨 맞춤), 나머지만 <c>{name}.png</c> 아틀라스에 모은다(모두 찾으면 아틀라스를 쓰지 않음).</param>
-    /// <param name="vfx">VFX를 옮기는 방식(픽셀 프레임 — <see cref="WritePixelVfx"/>, 엔진 파티클 — <see cref="WriteUnityVfx"/>·<see cref="WriteGodotVfx"/>).</param>
+    /// <param name="vfx">VFX를 옮기는 방식(치킥셀 런타임 — <see cref="WriteRuntimeVfx"/>, 픽셀 프레임 — <see cref="WritePixelVfx"/>, 엔진 파티클 — <see cref="WriteUnityVfx"/>·<see cref="WriteGodotVfx"/>).</param>
     public static IReadOnlyList<string> Export(AnimScene scene, string folder, string name, AnimEngine engine, AnimSourceSprites? sources = null,
-        AnimVfxMode vfx = AnimVfxMode.Pixels)
+        AnimVfxMode vfx = AnimVfxMode.Runtime)
     {
         name = name.Normalize(); // 파일 이름은 NFC(FileNames.Stem)
+        vfx = EffectiveVfxMode(engine, vfx);
         try
         {
             Directory.CreateDirectory(folder);
             var takes = Takes(scene, name);
+            var events = PlanEvents(scene, name, engine);
+            if (events is not null) CheckSounds(events);
             var written = OutputPaths(scene, folder, name, engine, vfx);
             if (engine == AnimEngine.Unity)
             {
-                var parts = vfx == AnimVfxMode.Pixels ? WritePixelVfx(scene, takes, folder, name, engine) : WriteUnityVfx(scene, folder, name);
-                if (!ExportUnity(takes, folder, name, sources, parts))
+                var parts = vfx switch
+                {
+                    AnimVfxMode.Runtime => WriteRuntimeVfx(scene, folder, name),
+                    AnimVfxMode.Pixels => WritePixelVfx(scene, takes, folder, name, engine),
+                    _ => WriteUnityVfx(scene, folder, name),
+                };
+                if (!ExportUnity(takes, folder, name, sources, parts, events))
                     written = [.. written.Where(p => !p.StartsWith(Path.Combine(folder, name + PngExtension), StringComparison.OrdinalIgnoreCase))];
             }
-            else ExportGodot(takes, folder, name, vfx == AnimVfxMode.Pixels ? WritePixelVfx(scene, takes, folder, name, engine) : WriteGodotVfx(scene, folder, name));
+            else ExportGodot(takes, folder, name, vfx == AnimVfxMode.Pixels ? WritePixelVfx(scene, takes, folder, name, engine) : WriteGodotVfx(scene, folder, name), events);
             DeleteOtherVfxMode(scene, folder, name, engine, vfx, written);
             return written;
         }
@@ -64,16 +77,22 @@ public static partial class AnimEngineExport
     /// <see cref="Export"/>가 쓸 파일 경로(덮어쓰기 확인용). Unity 클립은 애니메이션이 하나면 <c>{name}.anim</c>, 여럿이면 애니메이션마다
     /// <c>{name}_{애니메이션 이름}.anim</c>(<see cref="ClipFileNames"/>). VFX가 있으면 <c>{name}_VFX</c> 폴더의 VFX 파일까지(<paramref name="vfx"/> 방식대로).
     /// </summary>
-    public static IReadOnlyList<string> OutputPaths(AnimScene scene, string folder, string name, AnimEngine engine, AnimVfxMode vfx = AnimVfxMode.Pixels)
+    public static IReadOnlyList<string> OutputPaths(AnimScene scene, string folder, string name, AnimEngine engine, AnimVfxMode vfx = AnimVfxMode.Runtime)
     {
         name = name.Normalize();
+        vfx = EffectiveVfxMode(engine, vfx);
         string P(string file) => Path.Combine(folder, file);
-        if (engine == AnimEngine.Godot) return [P(name + PngExtension), P(name + ProjectExport.GodotSceneExtension), .. VfxOutputPaths(scene, folder, name, engine, vfx)];
+        if (engine == AnimEngine.Godot)
+            return [P(name + PngExtension), P(name + ProjectExport.GodotSceneExtension), .. VfxOutputPaths(scene, folder, name, engine, vfx), .. EventOutputPaths(scene, folder, name, engine)];
         var files = new List<string> { name + PngExtension, name + ProjectExport.PrefabExtension };
         files.AddRange(ClipFileNames(scene, name).Select(c => c + ProjectExport.ClipExtension));
         files.Add(name + ProjectExport.ControllerExtension);
-        return [.. files.SelectMany(f => new[] { P(f), UnityMeta.GetMetaPath(P(f)) }), .. VfxOutputPaths(scene, folder, name, engine, vfx)];
+        return [.. files.SelectMany(f => new[] { P(f), UnityMeta.GetMetaPath(P(f)) }), .. VfxOutputPaths(scene, folder, name, engine, vfx), .. EventOutputPaths(scene, folder, name, engine)];
     }
+
+    /// <summary>엔진이 실제로 쓰는 VFX 방식: 치킥셀 런타임은 Unity에만 있어 Godot는 픽셀 프레임으로.</summary>
+    public static AnimVfxMode EffectiveVfxMode(AnimEngine engine, AnimVfxMode vfx)
+        => engine == AnimEngine.Godot && vfx == AnimVfxMode.Runtime ? AnimVfxMode.Pixels : vfx;
 
     /// <summary>애니메이션마다 엔진에서 쓸 이름(비면 "Animation", 겹치면 숫자 — 목록 차례).</summary>
     private static List<string> ActionNames(AnimScene scene)
@@ -199,7 +218,12 @@ public static partial class AnimEngineExport
     {
         using var stream = new MemoryStream();
         PngIO.Save(image, stream);
-        var bytes = stream.ToArray();
+        WriteBytesIfChanged(stream.ToArray(), path);
+    }
+
+    /// <summary>파일을 내용이 다를 때만 쓴다(엔진이 다시 가져오지 않게).</summary>
+    private static void WriteBytesIfChanged(byte[] bytes, string path)
+    {
         if (File.Exists(path) && File.ReadAllBytes(path).AsSpan().SequenceEqual(bytes)) return;
         AtomicFile.Write(path, bytes);
     }

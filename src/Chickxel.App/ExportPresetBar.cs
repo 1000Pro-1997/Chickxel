@@ -94,6 +94,8 @@ public sealed class ExportPresetBar : StackPanel
             if (p.WriteAnimations) parts.Add(UiStrings.Export_UnityAnimations);
         }
         if (engine == ExportEngine.Godot && p.GodotScene) parts.Add(UiStrings.Export_GodotScene);
+        if (p.Tiled) parts.Add("Tiled");
+        if (p.ExportTilemap && engine is ExportEngine.Unity or ExportEngine.Godot) parts.Add(UiStrings.Export_Tilemap);
         if (p.PartsSheet is not null) parts.Add(UiStrings.S_ExportPresetBar_Describe_01183ED0E2);
         parts.Add(p.ImageFormat.ToString().ToUpperInvariant());
         return string.Join(" · ", parts);

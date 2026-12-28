@@ -65,7 +65,7 @@ jobs:
     timeout-minutes: 5
     steps:
       # 언어마다 웹훅 하나(영어만 꼭 있어야 함, 나머지는 시크릿이 있을 때만 보냄).
-      # 글 = 릴리스 설명(release.yml이 CHANGELOG.md·CHANGELOG.<언어>.md의 이 버전 절을 "## <언어 이름>" 아래에 모음)의 그 언어 소제목, 없으면 영어 소제목.
+      # 글 = 릴리스 설명(tools/release-notes.py가 CHANGELOG.md·CHANGELOG.<언어>.md의 이 버전 절을 "## <언어 이름>" 아래에 모음 — 길어서 넘친 언어는 소제목만)의 그 언어 소제목, 없으면 영어 소제목.
       - name: Send release details to Discord
         env:
           MESSAGE_ID: ${{ inputs.message_id }}
@@ -119,7 +119,7 @@ jobs:
               if label:
                   downloads.append("[" + label + "](" + asset["browser_download_url"] + ")")
 
-          # 릴리스 설명의 언어 절 머리(release.yml의 LANGS와 같은 이름) → 언어 코드. 첫 절(머리 없음)은 영어.
+          # 릴리스 설명의 언어 절 머리(tools/release-notes.py의 LANGS와 같은 이름) → 언어 코드. 첫 절(머리 없음)은 영어.
           SECTION_LANGS = {"english": "en", "한국어": "ko", "korean": "ko", "简体中文": "zh-Hans", "繁體中文": "zh-Hant",
                            "日本語": "ja", "español": "es", "português (brasil)": "pt-BR", "deutsch": "de",
                            "français": "fr", "русский": "ru", "türkçe": "tr",

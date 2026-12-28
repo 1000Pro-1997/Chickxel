@@ -776,6 +776,9 @@ UiStrings.Anim_ExportActionCount,"{0} 個動畫","{0} animation(s)"
 UiStrings.Anim_ExportResult,已匯出：{0},"Exported: {0}"
 UiStrings.Anim_ImportAnimations,動畫,Animations
 UiStrings.Anim_ImportAnimationsTip,只顯示動畫檔（.chickxel-anim）。按兩下即可在此開啟。,"Show only animation files (.chickxel-anim). Double-click one to open it here."
+UiStrings.Anim_ImportRecent,最近使用,Recent
+UiStrings.Anim_ImportRecentTip,最近使用的檔案：先是在此加入或開啟的檔案，接著是在繪圖畫面中開啟的檔案。按兩下即可開啟；拖曳到舞台上或按「加入」可加入為物件。,"Recently used files: ones added or opened here, then ones opened in the Draw screen. Double-click to open; drag onto the stage or press 'Add' to add as an object."
+UiStrings.Anim_RecentEmpty,沒有最近使用的檔案。,No recent files.
 UiStrings.Anim_AllKeysRow,全部,All
 UiStrings.Anim_Untitled,新動畫,"New animation"
 UiStrings.Anim_NewTab,新動畫（新分頁）,"New animation (new tab)"
@@ -3187,6 +3190,26 @@ UiStrings.RecipeParams_Settings,連結的設定,Linked settings
 UiStrings.RecipeParams_SettingsHint,選擇此值要一併變更的效果設定。一個參數只能連結同一類型的設定。,Pick the effect settings this value changes together. One parameter can only link settings of the same kind.
 UiStrings.RecipeParams_Title,預設集參數 - {0},Preset parameters - {0}
 UiStrings.RecipeParams_UsedBy,已連結至 {0},Linked to {0}
+UiStrings.Recovery_Menu,檢視回復副本…,View recovery copies…
+UiStrings.Recovery_Title,回復副本,Recovery copies
+UiStrings.Recovery_CrashedIntro,Chickxel 意外關閉了。可以還原當時開啟的未儲存文件。,Chickxel closed unexpectedly. The unsaved documents that were open can be restored.
+UiStrings.Recovery_GroupCrashed,App 意外關閉時開啟的文件,Open when the app closed unexpectedly
+UiStrings.Recovery_GroupClosed,未儲存就關閉的文件,Closed without saving
+UiStrings.Recovery_Empty,沒有回復副本。,There are no recovery copies.
+UiStrings.Recovery_RowInfo,{width}×{height} · 影格：{frames} · {time},{width}×{height} · {frames} frames · {time}
+UiStrings.Recovery_RowOriginal,原始檔案：{path},Original file: {path}
+UiStrings.Recovery_KeepNote,還原的文件會以從未儲存過的新文件開啟。未還原的副本會在這裡保留 {days} 天（偏好設定 > 一般 > 回復）。,"Restored documents open as new, never-saved documents. Copies you don't restore stay here for {days} days (Preferences > General > Recovery)."
+UiStrings.Recovery_KeepNoteForever,還原的文件會以從未儲存過的新文件開啟。未還原的副本會一直保留在這裡，直到你將其刪除（偏好設定 > 一般 > 回復）。,"Restored documents open as new, never-saved documents. Copies you don't restore stay here until you delete them (Preferences > General > Recovery)."
+UiStrings.Recovery_Delete,刪除,Delete
+UiStrings.Recovery_DeleteTip,刪除已勾選文件的回復副本。此操作無法復原。,Deletes the recovery copies of the checked documents. This cannot be undone.
+UiStrings.Recovery_DeleteAsk,要刪除 {count} 個回復副本嗎？此操作無法復原。,Delete {count} recovery copies? This cannot be undone.
+UiStrings.Recovery_Restored,已將 {count} 個回復副本還原為新文件,Restored {count} recovery copies as new documents
+UiStrings.Recovery_Gone,{name}：已在其他視窗中還原，或已被刪除。,"{name}: already restored in another window, or deleted."
+UiStrings.Recovery_RestoreFailed,{name}：無法還原 — {error},{name}: could not be restored — {error}
+UiStrings.Recovery_WriteFailed,儲存回復副本失敗：{error},Recovery save failed: {error}
+UiStrings.Recovery_Prefs_Title,回復,Recovery
+UiStrings.Recovery_Prefs_Enable,為從未儲存過的文件保留回復副本,Keep recovery copies of never-saved documents
+UiStrings.Recovery_Prefs_Info,從未儲存過的新文件，以及匯入後尚未儲存為 .chickxel 的影像，會在每次編輯暫停時另外儲存到 App 的設定資料夾（自動儲存只負責已儲存過的檔案）。如果 App 意外關閉，下次啟動時會詢問是否還原。未儲存就關閉的文件在保留期間內也可以透過 檔案 > 檢視回復副本… 還原；保留期間為 0 時會一直保留到你將其刪除。還原的文件會以從未儲存過的新文件開啟。,"Never-saved new documents, and imported images not yet saved as .chickxel, are saved separately to the app settings folder whenever editing pauses (autosave only covers files that were already saved). If the app closes unexpectedly, it offers to restore them the next time it starts. Documents closed without saving can also be restored from File > View recovery copies… during the retention period; with a retention period of 0 they are kept until you delete them. Restored documents open as new, never-saved documents."
 UiStrings.Refs_AddCanvas,新增目前畫布,Add current canvas
 UiStrings.Refs_AddCanvas_Tip,將開啟中的文件（可見圖層）加入為參考資料。若有多個影格，會保留動畫。,Adds the open document (visible layers) as a reference. With several frames the animation is kept.
 UiStrings.Refs_AddFiles,新增檔案…,Add files…
@@ -4388,7 +4411,7 @@ UiStrings.S_PixelTools_SetLayer_2CB582875D,隱藏,hidden
 UiStrings.S_PixelTools_SetLayer_6917D3B1D2,"{0}：layer {1} ""{2}"" — {3}，不透明度 {4}","{0}: layer {1} ""{2}"" — {3}, opacity {4}"
 UiStrings.S_PixelTools_SetLayer_A108A37060,{0}：圖層 {1}「{2}」— 沒有任何變更,"{0}: layer {1} ""{2}"" — nothing changed"
 UiStrings.S_PixelTools_SetLayer_E13C63FCCD,可見,visible
-UiStrings.S_PixelTools_SetLayer_F617978E39,至少需要一個要變更的值（name、visible、opacity、pivot_x、pivot_y、clear_frame_pivots）,"At least one value to change (name, visible, opacity, pivot_x, pivot_y, clear_frame_pivots) is required"
+UiStrings.S_PixelTools_SetLayer_F617978E39,至少需要一個要變更的值（name、visible、opacity、blend、clip、mask、pivot_x、pivot_y、clear_frame_pivots）,"At least one value to change (name, visible, opacity, blend, clip, mask, pivot_x, pivot_y, clear_frame_pivots) is required"
 UiStrings.S_PixelTools_SetPalette_72B3137A75,{0}：調色盤已設為 {1} 色,{0}: palette set to {1} colors
 UiStrings.S_PixelTools_SetPalette_A5313A3F06,colors：必須有 1~256 個項目（收到：{0}）,colors: must have 1~256 entries (got: {0})
 UiStrings.S_PixelTools_SetPalette_FD99906145,colors[{0}]：需要顏色字串,colors[{0}]: color string required
@@ -8131,9 +8154,9 @@ UiStrings.Prefs_Perf_DiskUsage,目前已用 {size},Using {size} now
 UiStrings.Prefs_Perf_DiskClear,清空磁碟快取,Clear disk cache
 UiStrings.Prefs_Perf_DiskClearTip,刪除暫存資料夾中保存的所有影格。需要時會重新計算。,Deletes all frames kept in the temporary folder. They are computed again when needed.
 UiStrings.Prefs_Perf_DiskInfo,計算好的影格被擠出記憶體預算（記憶體的 1/4，最多 2 GB）時，不丟棄而是放到暫存資料夾，再次檢視時直接讀取而不重新計算。帶重效果的影格重新計算要幾百毫秒，讀取約 1 毫秒。超過容量時先刪最舊的，關閉應用程式時全部刪除。結果圖像相同。,"When computed frames are pushed out of the memory budget (a quarter of RAM, up to 2 GB), they are kept in the temporary folder instead of being discarded and read back instead of recomputed when you see them again. Recomputing a frame with heavy effects takes hundreds of ms; reading it takes about 1 ms. Over the size limit the oldest are deleted first, and everything is deleted when the app closes. The resulting images are the same."
-UiStrings.Workspace_Vfx,VFX（測試版）,VFX (Beta)
+UiStrings.Workspace_Vfx,VFX,VFX
 UiStrings.Workspace_VfxTip,製作遊戲引擎用的粒子特效（火花、爆炸、魔法），並匯出到 Unity、Godot 或精靈表,"Make particle effects (sparks, explosions, magic) for game engines and export them to Unity, Godot or a sprite sheet"
-UiStrings.Vfx_Title,VFX（測試版）,VFX (Beta)
+UiStrings.Vfx_Title,VFX,VFX
 UiStrings.Vfx_DefaultName,新 VFX,New VFX
 UiStrings.Vfx_NewName,VFX {number},VFX {number}
 UiStrings.Vfx_CopyName,{name} 副本,{name} copy
@@ -8496,6 +8519,9 @@ UiStrings.Usage_Hours,{hours} 小時,{hours}-hour
 UiStrings.Usage_Weekly,每週,Weekly
 UiStrings.Anim_VfxNote_HiddenWithOwner,「{name}」：若在效果仍顯示時物件或父級被關閉，引擎會立即移除 VFX，包括粒子（Chickxel 只停止發射，剩餘粒子逐漸消失）。,"'{name}': if its object or a parent turns off while the effect is still showing, the engine removes the VFX at once, particles included (Chickxel only stops emission and lets the particles fade)."
 UiStrings.Anim_VfxNote_UnityPlayMode,VFX 以巢狀預製物放在物件下，由動畫片段開啟並停止發射。粒子只在播放模式中運動（在 Animation 視窗拖動時間時為靜止狀態）。,VFX go in as nested prefabs under their objects; the animation clip turns them on and stops their emission. Particles move only in Play mode (scrubbing the Animation window shows them still).
+"UiStrings.Anim_VfxNote_UnityRuntime","VFX 以 ChickxelVfx 節點放在物件下，由動畫剪輯決定開始與發射。在播放模式下與 Chickxel 完全一致；在 Animation 視窗往前拖曳時間只是近似顯示（往後拖曳則從頭開始）。專案使用線性色彩空間時，半透明邊緣會混合得稍亮。","VFX go in as ChickxelVfx nodes under their objects; the animation clip starts them and controls emission. In Play mode they run exactly like Chickxel; scrubbing the Animation window forward shows an approximation (scrubbing back restarts). Translucent edges blend a little lighter when the project uses the linear color space."
+"UiStrings.Anim_VfxNote_ActorReadable","'{name}' / '{emitter}'：殘影發射器需要在所屬精靈的紋理上啟用 Read/Write（Chickxel 寫出的圖集已啟用）。","'{name}' / '{emitter}': afterimage emitters need Read/Write enabled on the owner's sprite texture (Chickxel enables it on the atlas it writes)."
+"UiStrings.Anim_VfxNote_GodotNoRuntime","Godot 還沒有 Chickxel 執行階段，VFX 會匯出為像素影格（與 Chickxel 相同）。","Godot has no Chickxel runtime yet, so VFX are exported as pixel frames (same as Chickxel)."
 UiStrings.Anim_VfxNote_GodotMethodTracks,VFX 以場景實例放在物件下，由 AnimationPlayer 的方法軌道啟動和停止。方法軌道只在動畫播放時執行，在編輯器中拖動時間時不執行。,"VFX go in as scene instances under their objects; method tracks of the AnimationPlayer start and stop them. Method tracks run only while the animation plays, not when scrubbing in the editor."
 UiStrings.Anim_VfxNote_DistanceAsTime,「{name}」/「{emitter}」：Godot 沒有依距離發射，因此依此動畫中的平均移動速度隨時間發射。,"'{name}' / '{emitter}': Godot has no emission by distance, so it emits over time at the rate its average movement in this animation gives."
 UiStrings.Vfx_ExportPixelTitle,像素版,Pixel version
@@ -8520,9 +8546,768 @@ UiStrings.Pixelate_RunStop,停止,Stop
 UiStrings.Pixelate_RunStopTip,停止目前正在執行的整理與最佳化，包括剩餘的預設。,"Stops the cleanup and optimizing that are running now, including the remaining presets."
 UiStrings.Anim_VfxModePixels,"像素影格（與 Chickxel 相同）","Pixel frames (same as Chickxel)"
 UiStrings.Anim_VfxModeParticles,"引擎粒子","Engine particles"
-UiStrings.Anim_VfxModeInfo,"像素影格：把 Chickxel 繪製的 VFX 依場景影格逐格原樣烘焙成一張張精靈，引擎中也顯示相同的像素（在 Unity 的 Animation 視窗或 Godot 編輯器中拖動時間時也是）。這些畫面固定於此動畫，無法在引擎中編輯 VFX。引擎粒子：把 VFX 轉換為引擎的粒子系統（Unity 的 Particle System、Trail Renderer，Godot 的 GPUParticles2D、Line2D）。可以在引擎中編輯且運動平滑，但外觀與 Chickxel 不同，粒子只在遊戲執行時運動。","Pixel frames: bakes each VFX exactly as Chickxel draws it, one sprite per scene frame, so the engine shows the same pixels (also when scrubbing the Unity Animation window or the Godot editor). The frames are fixed to this animation, so the VFX can't be edited in the engine. Engine particles: turns each VFX into the engine's particle systems (Unity Particle System and Trail Renderer, Godot GPUParticles2D and Line2D). You can edit it in the engine and it moves smoothly, but it looks different from Chickxel and particles move only while the game plays."
+"UiStrings.Anim_VfxModeRuntime","Chickxel 執行階段（在引擎中執行，與 Chickxel 相同）","Chickxel runtime (runs in the engine, same as Chickxel)"
+"UiStrings.Anim_VfxModeInfo","Chickxel 執行階段：把 Chickxel 的粒子模擬（ChickxelVfxRuntime.dll）和 ChickxelVfx 指令碼放進 Unity 專案一次（Assets/Chickxel/VfxRuntime），並為每個 VFX 寫出效果檔（.bytes）。遊戲執行時依物件的實際移動繪製與 Chickxel 相同的像素，因此在 Chickxel 中移動和在 Unity 中移動看起來一樣（世界空間的拖尾與緞帶也會留在原地）。Godot 還沒有執行階段，會匯出為像素影格。像素影格：把 Chickxel 繪製的 VFX 依場景影格逐格原樣烘焙成一張張精靈，引擎中也顯示相同的像素（在 Unity 的 Animation 視窗或 Godot 編輯器中拖動時間時也是）。這些畫面固定於此動畫，無法在引擎中編輯 VFX。引擎粒子：把 VFX 轉換為引擎的粒子系統（Unity 的 Particle System、Trail Renderer，Godot 的 GPUParticles2D、Line2D）。可以在引擎中編輯且運動平滑，但外觀與 Chickxel 不同，粒子只在遊戲執行時運動。","Chickxel runtime: puts Chickxel's particle simulation (ChickxelVfxRuntime.dll) and the ChickxelVfx script into the Unity project once (Assets/Chickxel/VfxRuntime) and writes an effect file (.bytes) per VFX. While the game plays it draws the same pixels as Chickxel from the object's real motion, so moving in Chickxel and moving in Unity look the same (world-space trails and ribbons stay in place too). Godot has no runtime yet and gets pixel frames. Pixel frames: bakes each VFX exactly as Chickxel draws it, one sprite per scene frame, so the engine shows the same pixels (also when scrubbing the Unity Animation window or the Godot editor). The frames are fixed to this animation, so the VFX can't be edited in the engine. Engine particles: turns each VFX into the engine's particle systems (Unity Particle System and Trail Renderer, Godot GPUParticles2D and Line2D). You can edit it in the engine and it moves smoothly, but it looks different from Chickxel and particles move only while the game plays."
 UiStrings.ShapePen_AllShapes,所有形狀,All shapes
 UiStrings.ShapePen_AllShapesTip,使用集合中的所有形狀（預設）。點按形狀格只使用該形狀，Ctrl+按一下（Mac 上為 ⌘）可選取多個，不相鄰的也可以；之後蓋印會依設定的順序在選取的形狀中輪流使用。,"Uses every shape in the set (default). Click a shape tile to use only that shape, or Ctrl+click (⌘ on Mac) to pick several, even ones that are not next to each other; stamps then go through the picked shapes in the chosen order."
+UiStrings.Anim_OpenEngine,開啟引擎檔案,Open engine file
+UiStrings.Anim_OpenEngineTip,將 Unity 預製物件或片段、或是 Godot 場景的動畫開啟為新動畫。原始檔案不會變更；儲存時會產生 Chickxel 動畫檔案。,"Opens the animation of a Unity prefab or clip, or a Godot scene, as a new animation. The original files are not changed; saving makes a Chickxel animation file."
+UiStrings.Anim_OpenUnity,開啟 Unity 動畫…,Open Unity animation…
+UiStrings.Anim_OpenGodot,開啟 Godot 場景…,Open Godot scene…
+UiStrings.Anim_UnityFilter,Unity 預製物件、片段、Controller,"Unity prefab, clip, controller"
+UiStrings.Anim_GodotFilter,Godot 場景,Godot scene
+UiStrings.Anim_EngineFilter,引擎動畫（Unity、Godot）,"Engine animation (Unity, Godot)"
+UiStrings.Anim_EngineOpening,正在開啟 {0}…,Opening {0}…
+UiStrings.Anim_EngineScanned,已檢查 {0} 個檔案,{0} files checked
+UiStrings.Anim_EngineNotes,已開啟，但下列項目未匯入。,"Opened, but these were not imported."
+UiStrings.Anim_EngineNotesMore,…以及另外 {0} 項,… and {0} more
+UiStrings.Anim_EngineEvents,有 {0} 個動畫事件未匯入。,{0} animation events are not imported.
+UiStrings.FileBrowser_EngineBadge,遊戲引擎動畫（Unity、Godot）— 會在「動畫」分頁中開啟為新動畫,"Game engine animation (Unity, Godot) — opens in the Animation tab as a new animation"
+UiStrings.Aseprite_FileFilter,Aseprite 文件（ASEPRITE、ASE）,"Aseprite documents (ASEPRITE, ASE)"
+UiStrings.Aseprite_Opened,已匯入 {name}：{layers} 個圖層、{frames} 個影格、{tags} 個標籤，{width}×{height}。原始檔案維持原樣；儲存時會寫入新的 .chickxel 檔案。,"Imported {name}: {layers} layers, {frames} frames, {tags} tags, {width}×{height}. The original is left as it is; saving writes a new .chickxel file."
+UiStrings.Aseprite_WarningsTitle,Aseprite 匯入,Aseprite import
+UiStrings.Aseprite_Warnings,{name} 中有些內容無法原樣匯入。,Some things in {name} could not be imported as they are.
+UiStrings.Blend_MenuGroup,混合、剪裁、遮罩,"Blending, Clipping, Mask"
+UiStrings.Blend_MenuSettings,混合與不透明度…,Blending and Opacity…
+UiStrings.Blend_MenuClip,剪裁至下方圖層,Clip to Layer Below
+UiStrings.Blend_MenuMask,作為遮罩圖層,Use as Mask Layer
+UiStrings.Blend_MenuAddMask,加入遮罩,Add Mask
+UiStrings.Blend_DialogTitle,圖層混合與不透明度,Layer Blending and Opacity
+UiStrings.Blend_GroupBlend,混合,Blending
+UiStrings.Blend_ModeLabel,模式,Mode
+UiStrings.Blend_ModeInfo,此圖層（若有子圖層則連同子圖層）與下方圖像混合的方式。「正常」會蓋住下方，「色彩增值」會變暗，「濾色」會變亮。當父圖層降低了不透明度或使用「正常」以外的模式時，其子圖層只會與該父圖層內的圖像混合。,"How this layer (with its children, if it has any) mixes with the picture below. Normal covers it, Multiply darkens and Screen lightens. When a parent layer has lowered opacity or a mode other than Normal, its children mix only with the picture inside that parent."
+UiStrings.Blend_GroupClipMask,剪裁與遮罩,Clipping and mask
+UiStrings.Blend_ClipInfo,此圖層只會顯示在下方最近的未剪裁圖層（基底）有繪製內容的地方。連續剪裁的圖層共用同一個基底，隱藏基底時它們也會一併隱藏。對最底下的子圖層而言，基底是父圖層本身的圖像。,"The layer shows only where the nearest non-clipped layer below it (the base) is drawn. Layers clipped in a row share the same base, and hiding the base hides them too. For the lowest child layer, the base is the parent layer's own picture."
+UiStrings.Blend_MaskCheck,作為遮罩圖層,Use as a mask layer
+UiStrings.Blend_MaskInfo,遮罩圖層本身不會被繪製。它讓正下方的圖層（連同其子圖層）只在此圖層有塗繪的地方顯示。擦除的區域會隱藏該圖層，塗繪的區域則會顯示出來（顏色不影響）。不透明度即為遮罩強度，關閉眼睛圖示會關閉遮罩。遮罩沒有圖像的影格不會被遮罩。,"A mask layer is not drawn. It lets the layer right below it (with its children) show only where this layer is painted. Erased areas hide the layer and painted areas reveal it (the color doesn't matter). Opacity is the mask strength, and turning off the eye turns the mask off. Frames where the mask has no picture are not masked."
+UiStrings.Blend_MaskUnused,遮罩圖層不使用混合模式或剪裁，其不透明度即為遮罩強度。,"A mask layer doesn't use the blend mode or clipping, and its opacity is the mask strength."
+UiStrings.Blend_ClipNoBase,下方沒有可供剪裁的圖層，因此剪裁在這裡沒有作用。,"There is no layer below to clip to, so clipping has no effect here."
+UiStrings.Blend_MaskAdded,已在「{0}」上方加入遮罩圖層。擦除的區域將會被隱藏。,"Added a mask layer above ""{0}"". Erased areas will be hidden."
+UiStrings.Blend_Mode_Normal,正常,Normal
+UiStrings.Blend_Mode_Multiply,色彩增值,Multiply
+UiStrings.Blend_Mode_Screen,濾色,Screen
+UiStrings.Blend_Mode_Overlay,覆蓋,Overlay
+UiStrings.Blend_Mode_Darken,變暗,Darken
+UiStrings.Blend_Mode_Lighten,變亮,Lighten
+UiStrings.Blend_Mode_ColorDodge,加亮顏色,Color Dodge
+UiStrings.Blend_Mode_ColorBurn,加深顏色,Color Burn
+UiStrings.Blend_Mode_HardLight,實光,Hard Light
+UiStrings.Blend_Mode_SoftLight,柔光,Soft Light
+UiStrings.Blend_Mode_Difference,差異化,Difference
+UiStrings.Blend_Mode_Exclusion,排除,Exclusion
+UiStrings.Blend_Mode_Addition,相加,Addition
+UiStrings.Blend_Mode_Subtract,減去,Subtract
+UiStrings.Blend_Mode_Divide,分割,Divide
+UiStrings.Blend_Mode_Hue,色相,Hue
+UiStrings.Blend_Mode_Saturation,飽和度,Saturation
+UiStrings.Blend_Mode_Color,顏色,Color
+UiStrings.Blend_Mode_Luminosity,明度,Luminosity
+UiStrings.DocPalette_Title,文件調色盤,Document palette
+UiStrings.DocPalette_TitleIndexed,文件 · 索引色,Document · Indexed
+UiStrings.DocPalette_TitleRgb,文件 · RGB,Document · RGB
+UiStrings.DocPalette_TitleTip,儲存在此文件中的調色盤。在索引色模式下，作品只會以這些顏色儲存，編輯色格會讓整份文件中以該色格繪製的所有像素一起變色。按兩下色格可編輯其顏色；拖曳可重新排列。,"The palette saved in this document. In indexed color mode the artwork is stored only in these colors, and editing a slot recolors every pixel drawn with it across the document. Double-click a slot to edit its color; drag to reorder."
+UiStrings.DocPalette_MenuTip,文件調色盤選單,Document palette menu
+UiStrings.DocPalette_SnapNote,{name}：會畫成 {result},{name}: draws as {result}
+UiStrings.DocPalette_SnapTransparent,透明,transparent
+UiStrings.DocPalette_SnapSlot,{color}（色格 {index}）,{color} (slot {index})
+UiStrings.DocPalette_SnapTip,在索引色模式下只能使用文件調色盤來繪製。不在調色盤中的顏色，繪製時會變成最接近的調色盤顏色；半透明的顏色則以 50% 不透明度為界變成不透明或透明。若要以所選顏色原樣繪製，請用文件調色盤選單中的「加入目前顏色」將它加入。,"In indexed color mode you can only draw with the document palette. A color that is not in the palette becomes the nearest palette color when drawn, and a semi-transparent color becomes opaque or transparent at 50% opacity. To draw with the picked color as is, add it with ""Add current color"" in the document palette menu."
+UiStrings.DocPalette_SwatchTipUsed,色格 {index} · {color} · {count} px,Slot {index} · {color} · {count} px
+UiStrings.DocPalette_SwatchTip,色格 {index} · {color},Slot {index} · {color}
+UiStrings.DocPalette_FromApp,從應用程式調色盤複製,Copy from an app palette
+UiStrings.DocPalette_FromAppItem,{name}（{count} 色）,{name} ({count} colors)
+UiStrings.DocPalette_EditColor,編輯主要顏色所在色格的顏色…,Edit the color of the primary color's slot…
+UiStrings.DocPalette_Cleanup,整理調色盤…,Clean up palette…
+UiStrings.DocPalette_CopyToApp,複製到應用程式調色盤,Copy to app palettes
+UiStrings.DocPalette_ToRgb,轉換為 RGB 色彩模式,Convert to RGB color mode
+UiStrings.DocPalette_ToIndexed,轉換為索引色模式…,Convert to indexed color mode…
+UiStrings.DocPalette_SortLabel,排序文件調色盤,Sort document palette
+UiStrings.DocPalette_EditColorTitle,色格 {index} 的顏色,Color of slot {index}
+UiStrings.DocPalette_MergeAsk,"{color} 已經在色格 {index} 中。要合併這兩個色格嗎？
+您正在編輯的色格會被移除，以它繪製的像素會改用色格 {index} 的顏色。","{color} is already in slot {index}. Merge the two slots?
+The slot you were editing is removed, and pixels drawn with it take the color of slot {index}."
+UiStrings.DocPalette_TooMany,調色盤「{name}」有 {count} 色，無法作為文件調色盤（最多 {max} 色）。,"Palette ""{name}"" has {count} colors and cannot be used as the document palette (up to {max} colors)."
+UiStrings.DocPalette_FromAppAsk,要以「{name}」（{count} 色）取代文件調色盤嗎？顏色不在新調色盤中的像素會變成最接近的顏色。,"Replace the document palette with ""{name}"" ({count} colors)? Pixels whose color is not in the new palette become the nearest color."
+UiStrings.DocPalette_CopiedToApp,已將文件調色盤（{count} 色）複製到應用程式調色盤。,Copied the document palette ({count} colors) to the app palettes.
+UiStrings.DocPalette_NowRgb,已轉換為 RGB 色彩模式。文件調色盤會保留。,Converted to RGB color mode. The document palette is kept.
+UiStrings.DocPalette_UseAppPalette,作為文件調色盤,Use as document palette
+UiStrings.IndexedConvert_Title,轉換為索引色模式,Convert to indexed color mode
+UiStrings.IndexedConvert_Ok,轉換,Convert
+UiStrings.IndexedConvert_PaletteGroup,調色盤,Palette
+UiStrings.IndexedConvert_Exact,沿用作品中的顏色（{count} 色）,Colors in the artwork as they are ({count} colors)
+UiStrings.IndexedConvert_ExactTooMany,沿用作品中的顏色（無法使用：{count} 色，最多 {max} 色）,"Colors in the artwork as they are (unavailable: {count} colors, up to {max})"
+UiStrings.IndexedConvert_ExactNone,沿用作品中的顏色（作品是空的）,Colors in the artwork as they are (the artwork is empty)
+UiStrings.IndexedConvert_Reduce,減少顏色 — 顏色數,Reduce colors — color count
+UiStrings.IndexedConvert_Document,沿用文件調色盤（{count} 色）,Document palette as it is ({count} colors)
+UiStrings.IndexedConvert_App,應用程式調色盤,App palette
+UiStrings.IndexedConvert_Summary,作品中的 {before} 色 → {after} 色的調色盤,{before} colors in the artwork → palette of {after} colors
+UiStrings.IndexedConvert_Info,在索引色模式下，所有圖層、影格與造型的作品都只會以文件調色盤中的顏色儲存。不在調色盤中的顏色會變成最接近的顏色（使用遞色時為雙色圖樣），半透明像素則以 50% 不透明度為界變成不透明或透明。此後，編輯調色盤色格會讓以它繪製的所有像素一起變色，您繪製的任何內容也都會對應到調色盤。圖塊地圖圖層的圖塊、圖層效果與圖層不透明度是在繪製時計算的，因此仍可能出現調色盤以外的顏色。復原一次即可還原這次轉換。,"In indexed color mode the artwork of every layer, frame and skin is stored only in the colors of the document palette. Colors that are not in the palette become the nearest color (a two-color pattern with dithering), and semi-transparent pixels become opaque or transparent at 50% opacity. From then on, editing a palette slot recolors every pixel drawn with it, and anything you draw is matched to the palette. Tiles of tilemap layers, layer effects and layer opacity are computed when drawn, so colors outside the palette can still appear. One undo step reverts the conversion."
+UiStrings.IndexedConvert_NoSource,沒有可作為調色盤的顏色。請先畫點東西或在應用程式調色盤中加入顏色，然後再試一次。,"There are no colors to use as a palette. Draw something or add colors to an app palette, then try again."
+UiStrings.IndexedConvert_Done,已轉換為索引色模式（{count} 色的調色盤）。,Converted to indexed color mode (palette of {count} colors).
+UiStrings.PaletteCleanup_Title,整理調色盤,Clean up palette
+UiStrings.PaletteCleanup_ColorsGroup,各顏色使用的像素數,Pixels used per color
+UiStrings.PaletteCleanup_Summary,{count} 色 · {unused} 色未使用,{count} colors · {unused} unused
+UiStrings.PaletteCleanup_SummaryOther,{count} 色 · {unused} 色未使用 · {other} px 為調色盤以外的顏色,{count} colors · {unused} unused · {other} px in colors outside the palette
+UiStrings.PaletteCleanup_RowUsed,{count} px,{count} px
+UiStrings.PaletteCleanup_RowUnused,未使用,unused
+UiStrings.PaletteCleanup_CleanGroup,整理,Clean up
+UiStrings.PaletteCleanup_RemoveUnused,移除未使用的顏色（{count}）,Remove unused colors ({count})
+UiStrings.PaletteCleanup_RemoveUnusedTip,移除沒有任何圖格使用的色格。作品不會改變。,Removes slots that no cel uses. The artwork does not change.
+UiStrings.PaletteCleanup_MergeSimilar,合併相近的顏色（{count}）,Merge similar colors ({count})
+UiStrings.PaletteCleanup_Threshold,臨界值,Threshold
+UiStrings.PaletteCleanup_MergeTip,將色差（OKLab 距離 × 100）在臨界值以下的色格合併到較前面的色格。在索引色模式下，以被合併色格繪製的像素會改用保留下來的色格顏色。1–2 是幾乎看不出來的差異；數值越大，合併的顏色差異越大。按鈕上的數字是目前臨界值會移除的色格數。,"Merges slots whose color difference (OKLab distance × 100) is at or below the threshold into an earlier slot. In indexed color mode, pixels drawn with a merged slot take the color of the slot that remains. 1–2 is a difference you can barely see; larger values merge colors that differ more. The number on the button is how many slots the current threshold removes."
+UiStrings.PaletteCleanup_Sort,依色相排序,Sort by hue
+UiStrings.PaletteCleanup_SortTip,依色相、再依亮度重新排列色格（灰色排在最後）。作品不會改變，但色格編號會變。,"Reorders slots by hue, then brightness (grays last). The artwork does not change, but slot numbers do."
+UiStrings.PaletteCleanup_Removed,已移除 {count} 個未使用的色格。,Removed {count} unused slots.
+UiStrings.PaletteCleanup_Merged,已合併 {count} 個色格。,Merged {count} slots.
+UiStrings.PaletteCleanup_Sorted,已依色相排序。,Sorted by hue.
+UiStrings.PaletteCleanup_Undo,每個動作都是一個復原步驟。,Each action is one undo step.
+UiStrings.Export_IndexedPng,寫成索引色（調色盤）PNG,Write as indexed (palette) PNG
+UiStrings.Export_IndexedPngTip,將文件調色盤寫成 PNG 的調色盤。色格編號與文件調色盤一致（透明為最後一個色格），位元深度會依顏色數採用 1、2、4 或 8。開啟「匯出為著色用」時，會改為寫出 RGBA PNG。,"Writes the document palette as the PNG palette. Slot numbers match the document palette (transparency is the last slot), and the bit depth is 1, 2, 4 or 8 to fit the color count. With ""Export for tinting"" on, an RGBA PNG is written instead."
+UiStrings.Export_IndexedPngSnapped,索引色 PNG：有 {count} 個半透明或顏色在調色盤以外的像素，會寫成最接近的調色盤顏色（或透明）— 這些是圖層效果、不透明度或圖塊所產生的顏色。,"Indexed PNG: {count} pixels that are semi-transparent or in colors outside the palette are written as the nearest palette color (or transparent) — colors made by layer effects, opacity or tiles."
+UiStrings.Export_IndexedPngNoRoom,索引色 PNG：調色盤已有 256 色，沒有留給透明的色格。含有透明像素的圖片會寫成 RGBA PNG。,"Indexed PNG: the palette has 256 colors, leaving no slot for transparency. Images with transparent pixels are written as RGBA PNG."
+UiStrings.Export_GifDocumentPalette,索引色模式：文件調色盤會作為 GIF 的全域調色盤。,Indexed color mode: the document palette is used as the GIF global palette.
+UiStrings.Export_PngGroup,PNG,PNG
+UiStrings.BatchExport_Menu,批次匯出資料夾…,Batch export folder…
+UiStrings.BatchExport_Title,批次匯出資料夾,Batch export folder
+UiStrings.BatchExport_Run,匯出,Export
+UiStrings.BatchExport_GroupFolder,資料夾,Folder
+UiStrings.BatchExport_Browse,瀏覽資料夾,Browse for folder
+UiStrings.BatchExport_PickTitle,請選擇存放要匯出專案的資料夾。,Choose the folder that holds the projects to export.
+UiStrings.BatchExport_Recursive,包含子資料夾,Include subfolders
+UiStrings.BatchExport_GroupFiles,找到的檔案,Files found
+UiStrings.BatchExport_SelectAll,全選,Select all
+UiStrings.BatchExport_SelectNone,全部不選,Select none
+UiStrings.BatchExport_Count,找到 {total} 個，已選取 {chosen} 個,{chosen} selected of {total} found
+UiStrings.BatchExport_PickFolderHint,選擇資料夾後，會尋找其中的專案（.chickxel）與動畫文件（.chickxel-anim）。,Choose a folder to find the projects (.chickxel) and animation documents (.chickxel-anim) in it.
+UiStrings.BatchExport_NoFolder,沒有這個資料夾。,There is no such folder.
+UiStrings.BatchExport_Scanning,搜尋中…,Searching…
+UiStrings.BatchExport_NoneFound,這個資料夾中沒有可匯出的檔案。,This folder has no files to export.
+UiStrings.BatchExport_Rows,{count} 列匯出項目，其中 {onSave} 列在儲存時產生,"{count} export rows, {onSave} on save"
+UiStrings.BatchExport_NoRows,沒有已儲存的匯出項目,No saved exports
+UiStrings.BatchExport_Unreadable,無法讀取,Cannot be read
+UiStrings.BatchExport_GroupOptions,選項,Options
+UiStrings.BatchExport_OnSave,僅限設定為儲存時產生的列,Only rows set to be made when saving
+UiStrings.BatchExport_Info,"對每個選取的檔案，會以已儲存的名稱、位置與設定，產生其已儲存匯出清單（「匯出」視窗中的清單）的所有列。開啟此選項則只產生儲存時會產生的列。
+
+檔案是從磁碟讀取的，因此不包含已開啟文件中尚未儲存的變更。專案檔案不會變更，舊的結果檔案也不會被清理。","For every chosen file, all rows of its saved export list (the list in the Export window) are made with their saved names, locations and settings. Turn this on to make only the rows that are made when saving.
+
+Files are read from disk, so unsaved changes in open documents are not included. Project files are not changed, and old result files are not cleaned up."
+UiStrings.BatchExport_Outside,也寫出匯出到專案資料夾以外的列,Also write rows that export outside the project's folder
+UiStrings.BatchExport_OutsideInfo,"關閉時，已儲存位置指向該專案檔案所在資料夾以外（上層資料夾、其他資料夾或其他磁碟機）的列不會寫出，並會被略過。這可避免您收到的專案覆寫到意想不到位置的檔案。
+
+若是您自己的專案要匯出到別處（例如 Unity 專案資料夾），請開啟此選項。","When off, rows whose saved location points outside the folder of that project file (a parent folder, another folder or another drive) are not written and are skipped. This keeps a project you received from overwriting files somewhere unexpected.
+
+Turn it on for your own projects that export elsewhere, such as into a Unity project folder."
+UiStrings.BatchExport_OutsideHint,因指向專案資料夾以外而被略過的列，只要在「選項」下開啟「也寫出匯出到專案資料夾以外的列」並重新匯出，就會寫出。,Rows skipped for pointing outside the project's folder are written if you turn on 'Also write rows that export outside the project's folder' under Options and export again.
+UiStrings.BatchExport_GroupProgress,進度,Progress
+UiStrings.BatchExport_Cancelling,正在取消…,Cancelling…
+UiStrings.BatchExport_Done,完成，{count} 個檔案,"Done, {count} files"
+UiStrings.BatchExport_DoneSkipped,{count} 個檔案，略過 {skipped} 個,"{count} files, {skipped} skipped"
+UiStrings.BatchExport_Failed,失敗,Failed
+UiStrings.BatchExport_Cancelled,已取消,Cancelled
+UiStrings.BatchExport_Nothing,沒有可匯出的內容,Nothing to export
+UiStrings.Cli_PresetFileTooLarge,預設集檔案太大（最多 {mb} MB）。,The preset file is too large (up to {mb} MB).
+UiStrings.Cli_PresetFileNotObject,這不是預設集 JSON（必須是預設集物件或步驟設定物件）。,This is not a preset JSON (it must be a preset object or a step settings object).
+UiStrings.Export_EngineTiled,Tiled（.tmj 地圖 + .tsj 圖塊集）,Tiled (.tmj map + .tsj tilesets)
+UiStrings.Export_EngineTiledTip,同時將圖塊地圖圖層寫成 Tiled JSON 地圖（.tmj）與圖塊集（.tsj + 圖塊工作表 PNG）。格線樓層會成為圖塊圖層，自由樓層會成為物件圖層上的圖塊物件；翻轉、旋轉、動畫圖塊與大型圖塊都會保留。可在 Tiled 1.10 以上版本，以及能讀取 Tiled JSON 的引擎（Phaser 等）中開啟。,"Also writes the tilemap layers as a Tiled JSON map (.tmj) with tilesets (.tsj + tile sheet PNG). Grid floors become tile layers and free floors become tile objects on object layers; flips, rotation, animated tiles and large tiles carry over. Opens in Tiled 1.10 or later and in engines that read Tiled JSON (Phaser and others)."
+UiStrings.Export_TilemapGroup,圖塊地圖,Tilemap
+UiStrings.Export_Tilemap,同時匯出圖塊地圖,Also export tilemaps
+UiStrings.Export_TilemapUnityTip,同時將圖塊地圖圖層寫成 Unity Tilemap：含 Sprite（.meta）的圖塊工作表 PNG、每個圖塊集一個圖塊素材（.asset），以及一個含有 Grid 且每個樓層各一個 Tilemap 的預製物件（工作表名稱 + _tilemap.prefab）。,"Also writes the tilemap layers as a Unity Tilemap: tile sheet PNGs with sprites (.meta), a tile asset (.asset) per tileset, and a prefab (sheet name + _tilemap.prefab) with a Grid and one Tilemap per floor."
+UiStrings.Export_TilemapGodotTip,同時將圖塊地圖圖層寫成 Godot 圖塊地圖：圖塊工作表 PNG、TileSet 資源（工作表名稱 + _tileset.tres），以及每個樓層各一個 TileMapLayer 的場景（工作表名稱 + _tilemap.tscn）。需要 Godot 4.3 以上版本。,"Also writes the tilemap layers as a Godot tilemap: tile sheet PNGs, a TileSet resource (sheet name + _tileset.tres) and a scene (sheet name + _tilemap.tscn) with one TileMapLayer per floor. Godot 4.3 or later."
+UiStrings.Export_TilemapNone,此文件沒有圖塊地圖圖層。,This document has no tilemap layer.
+UiStrings.Export_TilePadding,圖塊邊距,Tile padding
+UiStrings.Export_TileExtrude,延伸邊緣,Extrude edges
+UiStrings.Export_TileExtrudeTip,以各圖塊的邊緣像素填滿邊距，而不是留成透明，如此在引擎縮放地圖或攝影機移動時，圖塊之間就不會出現接縫。,"Fills the padding with the edge pixels of each tile instead of leaving it transparent, so no seams show between tiles when the engine scales the map or the camera moves."
+UiStrings.Export_TilePaddingInfo,圖塊工作表上每個圖塊周圍保留的邊距（px）。若引擎縮放或捲動地圖時有相鄰圖塊的顏色滲入，請設為 1–2 px 並開啟「延伸邊緣」。工作表的外邊界等於此數值，圖塊之間的間距為此數值的兩倍；兩者都會寫入圖塊集檔案，供引擎讀取。0 表示圖塊彼此緊貼排列。,"Padding (px) kept around each tile on the tile sheet. If colors bleed from neighboring tiles when the engine scales the map or scrolls, set 1–2 px and turn on ""Extrude edges"". The sheet margin equals this value and the spacing between tiles is twice this value; both are written to the tileset file so the engine reads them. 0 packs tiles edge to edge."
+UiStrings.Export_TilemapUnityNote,動畫圖塊會寫成 2D Tilemap Extras 套件的 AnimatedTile。若 Unity 專案沒有該套件，則會寫成顯示第一張圖片的一般圖塊。,"Animated tiles are written as AnimatedTile from the 2D Tilemap Extras package. If the Unity project does not have that package, they are written as plain tiles showing the first image."
+UiStrings.Export_TilemapGodotNote,可在 Godot 4.3 以上版本開啟。自動圖塊規則與碰撞形狀不會匯出（地圖包含的是套用後的圖塊）。,Opens in Godot 4.3 or later. Auto tile rules and collision shapes are not exported (the map contains the resulting tiles).
+UiStrings.Export_TilemapTiledNote,圖片工作表會照常匯出。自動圖塊規則與碰撞形狀不會匯出（地圖包含的是套用後的圖塊）。,The image sheet is exported as usual. Auto tile rules and collision shapes are not exported (the map contains the resulting tiles).
+UiStrings.Export_TilemapMoreFiles,以及另外 {count} 個,and {count} more
+UiStrings.TilesetExport_Button,匯出圖塊集…,Export tileset…
+UiStrings.TilesetExport_ButtonTip,僅將此圖塊集匯出為 Tiled、Godot 或 Unity 圖塊集檔案（含圖塊工作表 PNG）。若也要匯出地圖，請在「檔案 > 匯出」中開啟圖塊地圖匯出。,"Exports just this tileset as Tiled, Godot or Unity tileset files (with tile sheet PNGs). To export maps too, turn on tilemap export in File > Export."
+UiStrings.TilesetExport_Title,匯出圖塊集,Export Tileset
+UiStrings.TilesetExport_Ok,匯出,Export
+UiStrings.TilesetExport_Format,格式,Format
+UiStrings.TilesetExport_Tiled,Tiled 圖塊集（.tsj）,Tiled tileset (.tsj)
+UiStrings.TilesetExport_TiledTip,為每張圖塊工作表 PNG 寫出一個 Tiled JSON 圖塊集（.tsj）。不同大小的圖塊會放在不同的工作表。,Writes a Tiled JSON tileset (.tsj) for each tile sheet PNG. Tiles of different sizes go to separate sheets.
+UiStrings.TilesetExport_Godot,Godot TileSet（.tres）,Godot TileSet (.tres)
+UiStrings.TilesetExport_GodotTip,寫出圖塊工作表 PNG，以及一個使用它們的 TileSet 資源（.tres）。需要 Godot 4.3 以上版本。,Writes the tile sheet PNGs and one TileSet resource (.tres) that uses them. Godot 4.3 or later.
+UiStrings.TilesetExport_Unity,Unity 圖塊（.asset）,Unity tiles (.asset)
+UiStrings.TilesetExport_UnityTip,寫出含 Sprite（.meta）的圖塊工作表 PNG，以及一個為每個圖塊各存一個 Tile 的圖塊素材（.asset）。請選擇 Unity 專案 Assets 資料夾內的資料夾。,Writes the tile sheet PNGs with sprites (.meta) and a tile asset (.asset) holding a Tile for each tile. Choose a folder inside the Assets folder of a Unity project.
+UiStrings.TilesetExport_Sheet,圖塊工作表,Tile sheet
+UiStrings.TilesetExport_Folder,目的地資料夾,Destination folder
+UiStrings.TilesetExport_Browse,選擇資料夾…,Choose folder…
+UiStrings.TilesetExport_NoFolder,請選擇資料夾。,Choose a folder.
+UiStrings.TilesetExport_Done,"已匯出 {count} 個檔案。
+{folder}","Exported {count} files.
+{folder}"
+UiStrings.Psd_FileFilter,Photoshop 文件,Photoshop documents
+UiStrings.Psd_Opened,已開啟 {name}：{layers} 個圖層，{width}×{height},"Opened {name}: {layers} layer(s), {width}×{height}"
+UiStrings.Psd_WarningsIntro,{name} 中有些內容無法原樣匯入。,Some content of {name} could not be imported as is.
+UiStrings.Region_WindowTitle,區域,Regions
+UiStrings.Region_ListGroup,區域清單,Region list
+UiStrings.Region_PropsGroup,屬性,Properties
+UiStrings.Region_FrameGroup,此影格（{0}）,This frame ({0})
+UiStrings.Region_KindBox,方框,Box
+UiStrings.Region_KindPoint,點,Point
+UiStrings.Region_AddBoxTip,加入方框區域：例如判定框之類的矩形。一開始會在此影格有一個關鍵格。,Add a box region: a rectangle such as a hitbox. It starts with one key on this frame.
+UiStrings.Region_AddPointTip,加入點區域：例如槍口或手部之類的動作點。一開始會在此影格有一個關鍵格。,Add a point region: an action point such as a muzzle or a hand. It starts with one key on this frame.
+UiStrings.Region_Delete,刪除區域,Delete region
+UiStrings.Region_DeleteTip,刪除所選區域，連同它在所有影格上的關鍵格。,Deletes the selected region with its keys on every frame.
+UiStrings.Region_MoveUp,上移,Move up
+UiStrings.Region_MoveDown,下移,Move down
+UiStrings.Region_MoveTip,變更清單順序。匯出的檔案會依此順序列出區域。,Changes the list order. Exported files list regions in this order.
+UiStrings.Region_Name,名稱,Name
+UiStrings.Region_Kind,類型,Kind
+UiStrings.Region_Color,顏色,Color
+UiStrings.Region_ColorTip,在畫布上顯示的顏色。也會匯出為 Aseprite 格式 JSON 的 color，以及 Godot 場景中的偵錯顏色。,The color drawn on the canvas. Also exported as color in Aseprite-format JSON and as the debug color in Godot scenes.
+UiStrings.Region_UserData,使用者資料,User data
+UiStrings.Region_UserDataTip,供您的遊戲程式碼讀取的自由文字（例如 damage=3）。會匯出為 Aseprite 格式 JSON 的 data。,Free text for your game code to read (for example damage=3). Exported as data in Aseprite-format JSON.
+UiStrings.Region_Position,位置,Position
+UiStrings.Region_Size,大小,Size
+UiStrings.Region_Center,九宮格中央,9-slice center
+UiStrings.Region_CenterTip,將方框作為九宮格（9-slice）使用時會延展的中央區域。以距離四邊（L、R、T、B）的邊框寬度來設定。會匯出為 Aseprite 格式 JSON 的 center。,"The stretching center when the box is used as a 9-slice. Set it as borders measured from the four sides (L, R, T, B). Exported as center in Aseprite-format JSON."
+UiStrings.Region_Pivot,樞紐點,Pivot
+UiStrings.Region_PivotTip,從方框左上角量起的參考點。會匯出為 Aseprite 格式 JSON 的 pivot。,A reference point measured from the box's top-left corner. Exported as pivot in Aseprite-format JSON.
+UiStrings.Region_AddKey,在此影格加入關鍵格,Add key on this frame
+UiStrings.Region_AddKeyTip,在此影格加入關鍵格。關鍵格的形狀會持續到下一個關鍵格為止，因此加入之後，編輯只會改變從此影格起的區域。,"Adds a key on this frame. A key's shape lasts until the next key, so after adding one, edits change the region from this frame on only."
+UiStrings.Region_RemoveKey,移除關鍵格,Remove key
+UiStrings.Region_RemoveKeyTip,移除此影格上的關鍵格。從這裡起會延續上一個關鍵格的形狀。,Removes the key on this frame. From here the previous key's shape continues.
+UiStrings.Region_EmptyKey,從此影格起無區域,None from this frame
+UiStrings.Region_EmptyKeyTip,在此影格加入「無」關鍵格。到下一個關鍵格之前，此區域都不存在（例如只存在於攻擊影格的判定框）。,"Adds a 'none' key on this frame. The region is absent until the next key (a hitbox that exists only on attack frames, for example)."
+UiStrings.Region_Keys,有關鍵格的影格：{0},Frames with keys: {0}
+UiStrings.Region_KeysNone,沒有關鍵格，因此不會出現在任何影格上。,"No keys, so it appears on no frame."
+UiStrings.Region_Empty,尚無區域。請用下方的按鈕加入，或使用「區域」工具在畫布的空白處拖曳。,"No regions yet. Add one with the buttons below, or drag empty canvas space with the Region tool."
+UiStrings.Region_NoneSelected,未選取區域。請按一下畫布上的區域，或在空白處拖曳以建立新區域。,"No region selected. Click a region on the canvas, or drag empty space to make a new one."
+UiStrings.Region_Close,關閉,Close
+UiStrings.Region_StatusNone,不在此影格上,Not on this frame
+UiStrings.Region_StatusPoint,"點（{0}, {1}）","Point ({0}, {1})"
+UiStrings.Region_StatusBox,"({0}, {1}) {2}×{3}","({0}, {1}) {2}×{3}"
+UiStrings.Region_StatusKeyed,{0} · 關鍵格,{0} · key
+UiStrings.Region_OptionsTitle,區域,Region
+UiStrings.Region_OptionsInfo,"逐影格放置判定框（方框）與動作點（點）。
+· 在空白處拖曳可建立新區域，拖曳區域可移動，拖曳所選方框的角或邊可調整大小（會貼齊像素格線）
+· 關鍵格的形狀會持續到下一個關鍵格為止。若要在其他影格改變形狀，請先在該影格加入關鍵格。
+· 方向鍵可將所選區域移動 1px（Shift 為 8px）。
+· 匯出：Aseprite 格式 JSON 的 meta.slices、Unity 預製物件的 BoxCollider2D 與空物件、Godot 場景的 Area2D 與 Marker2D","Places hitboxes (boxes) and action points (points) per frame.
+· Drag empty space for a new region, drag a region to move it, drag a selected box's corners or sides to resize it (snaps to the pixel grid)
+· A key's shape lasts until the next key. To change the shape on another frame, add a key there first.
+· Arrow keys move the selected region by 1px (Shift 8px).
+· Export: meta.slices in Aseprite-format JSON, BoxCollider2D and empty objects in Unity prefabs, Area2D and Marker2D in Godot scenes"
+UiStrings.Region_NewKind,新區域,New region
+UiStrings.Region_NewBoxTip,在空白處拖曳會建立方框區域。,Dragging empty space makes a box region.
+UiStrings.Region_NewPointTip,在空白處按一下會建立點區域。,Clicking empty space makes a point region.
+UiStrings.Region_OpenList,區域清單…,Region list…
+UiStrings.Region_OpenListTip,開啟「區域」視窗：編輯名稱、類型、顏色、使用者資料與精確座標。,"Opens the Regions window: edit name, kind, color, user data, and exact coordinates."
+UiStrings.UserData_LayerMenu,使用者資料…,User data…
+UiStrings.UserData_LayerTitle,使用者資料 — {0},User data — {0}
+UiStrings.UserData_Prompt,供您的遊戲程式碼讀取的自由文字。會匯出為 Aseprite 格式 JSON 的 data；留空即可移除。,"Free text for your game code to read. Exported as data in Aseprite-format JSON; leave it empty to remove it."
+UiStrings.AnimEvent_Row,事件,Events
+UiStrings.AnimEvent_Group,事件標記,Event marker
+UiStrings.AnimEvent_Add,加入事件標記,Add event marker
+UiStrings.AnimEvent_AddSound,加入音效標記…,Add sound marker…
+UiStrings.AnimEvent_AddTip,在目前影格加入事件標記。匯出至 Unity 或 Godot 後，動畫播放到該影格時，會將標記的名稱與數值告知您的遊戲程式碼。您也可以按兩下時間軸頂端事件列的空白處，或在該列按右鍵來加入音效標記。,"Adds an event marker at the current frame. When exported to Unity or Godot, the animation tells your game code the marker's name and value as it passes that frame. You can also double-click an empty spot of the event row at the top of the timeline, or right-click the row to add a sound marker."
+UiStrings.AnimEvent_SoundPreviewTip,播放時一併播放音效標記的聲音。關閉時，標記仍會亮起但不會發出聲音。能聽到的格式視電腦而定（Windows 為 WAV，macOS 為 WAV 與 MP3，Linux 為 WAV 與 OGG）。,"Plays the sounds of sound markers during playback. When off, markers still light up but stay silent. The formats you can hear depend on the computer (WAV on Windows, WAV and MP3 on macOS, WAV and OGG on Linux)."
+UiStrings.AnimEvent_Kind,類型,Kind
+UiStrings.AnimEvent_KindEvent,事件,Event
+UiStrings.AnimEvent_KindSound,音效,Sound
+UiStrings.AnimEvent_Value,數值,Value
+UiStrings.AnimEvent_ValueNone,無,None
+UiStrings.AnimEvent_ValueText,文字,Text
+UiStrings.AnimEvent_ValueInt,整數,Integer
+UiStrings.AnimEvent_ValueFloat,小數,Decimal
+UiStrings.AnimEvent_Sound,音效檔案,Sound file
+UiStrings.AnimEvent_PickSound,選擇音效檔案,Choose sound file
+UiStrings.AnimEvent_PickSoundTip,請選擇 WAV、OGG 或 MP3 檔案。匯出至 Unity 或 Godot 時，它會被複製到匯出資料夾。,"Choose a WAV, OGG or MP3 file. It is copied into the export folder when you export to Unity or Godot."
+UiStrings.AnimEvent_PlaySound,播放音效,Play the sound
+UiStrings.AnimEvent_Delete,刪除標記,Delete markers
+UiStrings.AnimEvent_DeleteTip,刪除所選的標記（與 Delete 鍵相同）。,Deletes the selected markers (same as the Delete key).
+UiStrings.AnimEvent_SelectAll,選取所有標記,Select all markers
+UiStrings.AnimEvent_DeleteAll,刪除所有標記,Delete all markers
+UiStrings.AnimEvent_NameInfo,"遊戲引擎收到的名稱。Unity：一併匯出的接收器指令碼會有一個同名的函式（字母、數字與底線以外的字元會變成底線；Update 等 Unity 自己使用的名稱則會在結尾加上底線），並透過 EventFired 與 onEvent 回報名稱與數值。Godot：場景的根節點會以此名稱與數值發出 anim_event(event_name, value) 訊號。名稱為空的音效標記只會播放音效；有名稱時也會作為事件回報。","The name the game engine receives. Unity: the receiver script exported alongside gets a function with this name (characters other than letters, digits and underscores become underscores; names Unity uses itself, like Update, get a trailing underscore) and reports the name and value through EventFired and onEvent. Godot: the scene's root node emits the anim_event(event_name, value) signal with this name and value. A sound marker with an empty name only plays its sound; with a name it is also reported as an event."
+UiStrings.AnimEvent_Unnamed,（未命名）,(unnamed)
+UiStrings.AnimEvent_NoSound,（無音效檔案）,(no sound file)
+UiStrings.AnimEvent_NoSoundNote,請選擇音效檔案，否則此標記不會匯出。,"Choose a sound file, or this marker is not exported."
+UiStrings.AnimEvent_SoundMissing,找不到音效檔案。在重新選擇之前，匯出至 Unity 或 Godot 會失敗。,The sound file can't be found. Exporting to Unity or Godot fails until you choose it again.
+UiStrings.AnimEvent_SoundFormat,這不是 Unity 與 Godot 都能讀取的格式（WAV、OGG、MP3），因此無法匯出。,"This is not a format both Unity and Godot read (WAV, OGG, MP3), so it can't be exported."
+UiStrings.AnimEvent_NoPreview,此格式無法在這台電腦上預覽，但仍會原樣匯出。,This format can't be previewed on this computer. It is still exported as is.
+UiStrings.AnimEvent_NameMissing,沒有名稱的事件不會匯出。,An event without a name is not exported.
+UiStrings.Timelapse_Title,縮時影片,Timelapse
+UiStrings.Timelapse_PrefsRecord,在新文件中錄製縮時影片,Record a timelapse in new documents
+UiStrings.Timelapse_PrefsInfo,在您新建或從圖片檔開啟的文件中錄製繪圖過程。每當文件變更時，會保留一張正在編輯之影格的畫面，被復原的動作所屬的畫面則會移除。錄製內容儲存在專案檔案（.chickxel）內 — 最多 {shots} 張、{megabytes} MB；超過時會每隔一張捨棄一張 — 且不會包含在上傳至藝廊的可編輯檔案中。可從「檔案 > 匯出縮時影片…」匯出為 GIF、APNG 或 MP4，也可以在那裡為每份文件開啟或關閉錄製，或清除錄製內容。您先前已儲存的專案檔案，要在那裡開啟後才會開始錄製。,"Records the drawing process in documents you create or open from an image file. Each time the document changes, one shot of the frame being edited is kept, and shots of undone actions are removed. The recording is saved inside the project file (.chickxel) — up to {shots} shots and {megabytes} MB; beyond that every other shot is dropped — and is not included in the editable file uploaded to the gallery. Export it as GIF, APNG or MP4 from File > Export Timelapse…, where you can also turn recording on or off or clear it for each document. Project files you already saved record only after you turn it on there."
+UiStrings.Timelapse_ExportTitle,匯出縮時影片,Export Timelapse
+UiStrings.Timelapse_RecordGroup,錄製,Recording
+UiStrings.Timelapse_RecordThis,錄製此文件的繪圖過程,Record this document's drawing process
+UiStrings.Timelapse_RecordInfo,開啟期間，每當文件變更（筆觸、貼上、變形、圖層操作等）時，會保留一張正在編輯之影格的畫面。圖像沒有變化時不會保留，復原動作會移除其畫面（重做會恢復）。錄製內容儲存在專案檔案內 — 最多 {shots} 張、{megabytes} MB；超過時會每隔一張捨棄一張，之後的畫面也會降低擷取頻率，讓整個過程維持平均涵蓋。,"While this is on, one shot of the frame being edited is kept each time the document changes (strokes, pasting, transforms, layer operations and so on). Nothing is kept when the picture stays the same, and undoing an action removes its shots (redo brings them back). The recording is saved inside the project file — up to {shots} shots and {megabytes} MB; beyond that every other shot is dropped and later shots are taken less often so the whole process stays evenly covered."
+UiStrings.Timelapse_Shots,已錄製 {count} 張 · {size},{count} shots recorded · {size}
+UiStrings.Timelapse_Clear,清除錄製內容,Clear recording
+UiStrings.Timelapse_ClearTip,刪除此文件的全部縮時錄製內容。此操作無法復原。,Deletes this document's whole timelapse recording. This can't be undone.
+UiStrings.Timelapse_ClearAsk,要刪除此文件的全部縮時錄製內容（{count} 張）嗎？此操作無法復原。,Delete this document's whole timelapse recording ({count} shots)? This can't be undone.
+UiStrings.Timelapse_SpeedGroup,速度,Speed
+UiStrings.Timelapse_SpeedTotal,總長度,Total length
+UiStrings.Timelapse_SpeedEach,每影格,Per frame
+UiStrings.Timelapse_SpeedInfo,總長度：將錄製的畫面平均分配在該時間內（張數很多時只會使用其中一部分；最後影格的停留時間另外加計）。每影格：每一張錄製的畫面都顯示這麼久。影格不能短於 {min} ms。,"Total length: spreads the recorded shots evenly over that time (only some are used when there are many; the hold on the last frame is added separately). Per frame: shows every recorded shot for that long. A frame can't be shorter than {min} ms."
+UiStrings.Timelapse_Seconds,秒,s
+UiStrings.Timelapse_Scale,縮放,Scale
+UiStrings.Timelapse_ScaleTip,每個作品像素要變成幾個像素（逐像素放大）。結果的長邊上限為 {max} px。,How many pixels each art pixel becomes (enlarged pixel for pixel). The longer side of the result is limited to {max} px.
+UiStrings.Timelapse_Hold,停留在最後影格,Hold last frame
+UiStrings.Timelapse_HoldTip,完成的圖像在結尾多停留多久,How much longer the finished picture stays at the end
+UiStrings.Timelapse_Background,背景,Background
+UiStrings.Timelapse_BgTransparent,透明,Transparent
+UiStrings.Timelapse_BgColor,顏色,Color
+UiStrings.Timelapse_Mp4Info,MP4 是以 ffmpeg 製作的（請在「偏好設定」的「影片」分頁設定其路徑，或安裝它）。影片沒有透明度，因此會以背景色填滿。,"MP4 is made with ffmpeg (set its path on the Video tab of Preferences, or install it). Video has no transparency, so the background color fills it."
+UiStrings.Timelapse_GifInfo,使用背景色時，GIF 只會儲存每個影格中有變化的部分，因此檔案會小很多。透明背景則會在每個影格儲存整張圖像。,"With a background color, a GIF stores only the part that changed in each frame, so the file is much smaller. A transparent background stores the whole picture in every frame."
+UiStrings.Timelapse_Summary,{frames} 個影格（已錄製 {shots} 張）· {width}×{height} px · {seconds} 秒,{frames} frames ({shots} shots recorded) · {width}×{height} px · {seconds} s
+UiStrings.Timelapse_Empty,尚未錄製任何內容。請開啟錄製並開始繪圖以累積畫面。,Nothing is recorded yet. Turn recording on and draw to collect shots.
+UiStrings.Timelapse_Unreadable,有 {count} 張無法讀取的畫面已以前一個影格取代。,{count} unreadable shots were replaced with the previous frame.
+UiStrings.Timelapse_Progress,正在寫出縮時影片…,Writing the timelapse…
+MainStrings.Menu_Edit_ColorMode,色彩模式,Color mode
+MainStrings.Menu_Edit_ColorMode_Rgb,RGB 色彩,RGB color
+MainStrings.Menu_Edit_ColorMode_Indexed,索引色…,Indexed color…
+MainStrings.Menu_Edit_ColorMode_Cleanup,整理調色盤…,Clean up palette…
+MainStrings.Tool_Region_Name,區域,Region
+MainStrings.Tool_Region_Hint,判定框與動作點：在空白處拖曳以建立方框或點，拖曳區域可移動，拖曳角可調整大小 · 按右鍵：關鍵格選單,"Hitboxes and action points: drag empty space to make a box or point, drag a region to move it or a corner to resize it · Right-click: key menu"
+MainStrings.Bar_Regions,區域,Regions
+MainStrings.Bar_RegionsTip,顯示區域：將此影格的判定框與動作點顯示為帶有名稱的彩色方框與點,Show regions: this frame's hitboxes and action points as colored boxes and points with their names
+MainStrings.Menu_View_ShowRegions,顯示區域,Show regions
+MainStrings.Menu_FrameLayer_Regions,區域（判定框、動作點）…,"Regions (hitboxes, action points)…"
+MainStrings.Timelapse_Menu,匯出縮時影片…,Export Timelapse…
+CoreStrings.Aseprite_InvalidFile,這不是 Aseprite 檔案，或其檔頭已損毀。,"Not an Aseprite file, or its header is damaged."
+CoreStrings.Aseprite_Truncated,Aseprite 檔案意外中斷（未完整複製或已損毀）。,The Aseprite file ends unexpectedly (it was not copied completely or is damaged).
+CoreStrings.Aseprite_UnsupportedDepth,Aseprite 檔案的色彩深度不明：{depth} 位元（只能開啟 32、16 與 8 位元）。,"Unknown color depth in the Aseprite file: {depth} bits (only 32, 16 and 8 bits can be opened)."
+CoreStrings.Aseprite_InvalidSize,無法開啟 {width}×{height} 的 Aseprite 畫布（每邊須為 1 到 {max} px）。,An Aseprite canvas of {width}×{height} cannot be opened (each side 1 to {max} px).
+CoreStrings.Aseprite_NoFrames,Aseprite 檔案沒有影格。,The Aseprite file has no frames.
+CoreStrings.Aseprite_InvalidFrame,Aseprite 檔案中影格 {frame} 的檔頭已損毀。,The header of frame {frame} in the Aseprite file is damaged.
+CoreStrings.Aseprite_InvalidChunk,Aseprite 檔案的影格 {frame} 含有長度不符的資料。,Frame {frame} of the Aseprite file contains data whose length does not match.
+CoreStrings.Aseprite_PaletteTooLarge,Aseprite 調色盤太大：{count} 色（最多 {max} 色）。,The Aseprite palette is too large: {count} colors (up to {max}).
+CoreStrings.Aseprite_TooManyLayers,Aseprite 檔案的圖層太多（最多 {max} 個）。,The Aseprite file has too many layers (up to {max}).
+CoreStrings.Aseprite_TooDeep,Aseprite 檔案中的群組巢狀層級太深（最多 {max} 層）。,The groups in the Aseprite file are nested too deeply (up to {max} levels).
+CoreStrings.Aseprite_CelTooLarge,無法開啟 Aseprite 檔案中 {width}×{height} 的圖格或圖塊（每邊最多 {max} px）。,A cel or tile of {width}×{height} in the Aseprite file cannot be opened (each side up to {max} px).
+CoreStrings.Aseprite_TooMuchData,Aseprite 檔案中的影像資料太大（解壓縮後超過 {limit} MB）。,The image data in the Aseprite file is too large (more than {limit} MB when unpacked).
+CoreStrings.Aseprite_BadImageData,無法解壓縮 Aseprite 檔案中影格 {frame} 的影像資料（壓縮資料已損毀或不完整）。,The image data of frame {frame} in the Aseprite file cannot be unpacked (the compressed data is damaged or incomplete).
+CoreStrings.Aseprite_DocumentTooLarge,此 Aseprite 檔案太大，無法轉成文件（畫布 {width}×{height}，圖格影像合計超過 {limit} MB）。,"This Aseprite file is too large to turn into a document (canvas {width}×{height}, cel images total more than {limit} MB)."
+CoreStrings.Aseprite_Warn_Indexed,索引色文件已以 RGBA 顏色匯入（其 {count} 色的調色盤只保留在像素中）。,The indexed-color document was imported as RGBA colors (its {count}-color palette remains only in the pixels).
+CoreStrings.Aseprite_Warn_BlendModes,有 {count} 個設有混合模式的圖層已以「正常」模式匯入：{names},{count} layer(s) with a blend mode were imported in Normal mode: {names}
+CoreStrings.Aseprite_Warn_Tilemaps,有 {count} 個圖塊地圖圖層已展開為一般圖層的像素（不保留與圖塊集的連結）。,{count} tilemap layer(s) were expanded into normal layer pixels (the tileset link is not kept).
+CoreStrings.Aseprite_Warn_MissingTilesets,因圖塊集影像不在檔案內而留空的圖塊地圖圖層：{names},Tilemap layers left empty because the tileset image is not inside the file: {names}
+CoreStrings.Aseprite_Warn_ReferenceLayers,有 {count} 個參考圖層未匯入。,{count} reference layer(s) were not imported.
+CoreStrings.Aseprite_Warn_ZIndex,圖格 z-index（逐影格的繪製順序變更）未匯入。圖層會依圖層順序繪製。,Cel z-index (per-frame draw order changes) was not imported. Layers are drawn in layer order.
+CoreStrings.Aseprite_Warn_PingPongReverse,反向來回標籤已以來回匯入：{names},Ping-pong reverse tags were imported as ping-pong: {names}
+CoreStrings.Aseprite_Warn_Repeats,標籤的重複次數未匯入（已設為不循環）：{names},Tag repeat counts were not imported (set to no loop): {names}
+CoreStrings.Aseprite_Warn_Slices,有 {count} 個切片未匯入。,{count} slice(s) were not imported.
+CoreStrings.Aseprite_Warn_UserData,有 {count} 筆使用者資料文字未匯入。,{count} user data text(s) were not imported.
+CoreStrings.Aseprite_Warn_BrokenLinks,有 {count} 個指向不存在圖格的連結圖格已留空。,{count} linked cel(s) pointing to a missing cel were left empty.
+CoreStrings.Aseprite_Warn_Unsupported,有 {count} 個圖層或圖格採用此版本不認得的格式，未匯入。,{count} layer(s) or cel(s) in a format this version does not know were not imported.
+CoreStrings.Aseprite_Warn_PixelRatio,像素長寬比 {width}:{height} 未匯入（像素會以正方形顯示）。,The pixel aspect ratio {width}:{height} was not imported (pixels are shown square).
+CoreStrings.Aseprite_Warn_ColorProfile,色彩描述檔（ICC 或 Gamma）未套用。顏色值會依檔案中所寫的直接使用。,The color profile (ICC or gamma) was not applied. Color values are used as written in the file.
+CoreStrings.Psd_InvalidFile,這不是 PSD 檔案。,This is not a PSD file.
+CoreStrings.Psd_UnsupportedVersion,不支援的 PSD 版本：{version},Unsupported PSD version: {version}
+CoreStrings.Psd_Truncated,PSD 資料意外中斷。,The PSD data ends unexpectedly.
+CoreStrings.Psd_InvalidHeader,PSD 檔頭無效。,The PSD header is invalid.
+CoreStrings.Psd_ImageTooLarge,影像太大：{width}x{height}（每邊最多 {max}）,The image is too large: {width}x{height} (up to {max} per side)
+CoreStrings.Psd_UnsupportedColorMode,不支援的 PSD 色彩模式：{mode},Unsupported PSD color mode: {mode}
+CoreStrings.Psd_UnsupportedDepth,不支援的 PSD 位元深度：{depth},Unsupported PSD bit depth: {depth}
+CoreStrings.Psd_TooManyLayers,圖層太多：{count}（最多 {max}）,Too many layers: {count} (up to {max})
+CoreStrings.Psd_InvalidLayer,圖層記錄 {index} 無效。,Layer record {index} is invalid.
+CoreStrings.Psd_ChannelLength,圖層「{name}」的色版長度與其影像大小不符。,The channel length of layer '{name}' does not match its image size.
+CoreStrings.Psd_BadCompression,不支援的 PSD 壓縮方式：{value},Unsupported PSD compression method: {value}
+CoreStrings.Psd_BadRle,RLE 壓縮的影像資料無效。,The RLE-compressed image data is invalid.
+CoreStrings.Psd_BadZip,ZIP 壓縮的影像資料無效。,The ZIP-compressed image data is invalid.
+CoreStrings.Psd_TooManyPixels,圖層影像太大：合計 {pixels} 像素（最多 {max}）,The layer images are too large: {pixels} pixels in total (up to {max})
+CoreStrings.Psd_NoImage,此 PSD 沒有可讀取的影像。,The PSD has no image to read.
+CoreStrings.Psd_WarnColorMode,{mode} 顏色已在沒有色彩描述檔的情況下轉換為 RGB。顏色與半透明混合可能與原始檔不同。,{mode} colors were converted to RGB without a color profile. Colors and translucent blending may differ from the original.
+CoreStrings.Psd_WarnDepth,{depth} 位元色版已降為 8 位元。,{depth}-bit channels were reduced to 8 bits.
+CoreStrings.Psd_WarnDepth32,32 位元（HDR）顏色已降為 8 位元。半透明混合可能與原始檔不同。,32-bit (HDR) colors were reduced to 8 bits. Translucent blending may differ from the original.
+CoreStrings.Psd_WarnClipping,有 {count} 個剪裁遮罩圖層已在不剪裁的情況下匯入。,{count} clipping-mask layer(s) were imported without clipping.
+CoreStrings.Psd_WarnMasks,有 {count} 個圖層遮罩未套用。,{count} layer mask(s) were not applied.
+CoreStrings.Psd_WarnVectorMasks,有 {count} 個向量遮罩未套用。,{count} vector mask(s) were not applied.
+CoreStrings.Psd_WarnEffects,有 {count} 個設有圖層樣式的圖層已在不含樣式的情況下匯入。,{count} layer(s) with layer styles were imported without the styles.
+CoreStrings.Psd_WarnAdjustments,有 {count} 個調整圖層未匯入。,{count} adjustment layer(s) were not imported.
+CoreStrings.Psd_WarnNoPixels,有 {count} 個沒有像素的圖層（填色、形狀等）未匯入。,"{count} layer(s) without pixels (fill, shape, etc.) were not imported."
+CoreStrings.Psd_WarnText,有 {count} 個文字圖層已以像素匯入（文字無法編輯）。,{count} text layer(s) were imported as pixels (the text cannot be edited).
+CoreStrings.Psd_WarnSmartObjects,有 {count} 個智慧型物件已以像素匯入。,{count} smart object(s) were imported as pixels.
+CoreStrings.Psd_WarnCropped,有 {count} 個圖層遠在畫布外的部分已被裁切。,The far-outside parts of {count} layer(s) were cropped.
+CoreStrings.Psd_WarnExtraChannels,有 {count} 個 Alpha／特別色色版未匯入。,{count} alpha/spot channel(s) were not imported.
+CoreStrings.Psd_WarnTight,文件很大，因此每個圖層都以定位圖層（各自的區域大小）匯入。,"The document is large, so every layer was imported as a positioned layer (its own area size)."
+CoreStrings.EngineImport_UnknownFile,不是引擎動畫檔案：{name},Not an engine animation file: {name}
+CoreStrings.EngineImport_FileMissing,找不到檔案：{name},File not found: {name}
+CoreStrings.EngineImport_FileTooLarge,檔案太大：{name},The file is too large: {name}
+CoreStrings.EngineImport_UnityNotText,無法讀取 Unity 以二進位形式儲存的檔案：{name}。請在 Unity 中將 Project Settings > Editor > Asset Serialization 設為 Force Text 後重新儲存。,"Files that Unity saved in binary form can't be read: {name}. In Unity, set Project Settings > Editor > Asset Serialization to Force Text and save again."
+CoreStrings.EngineImport_NoObjects,沒有任何物件：{name},There are no objects: {name}
+CoreStrings.EngineImport_NoClip,不是動畫片段：{name},Not an animation clip: {name}
+CoreStrings.EngineImport_TooManyObjects,物件太多，或階層太深。,"There are too many objects, or the hierarchy is too deep."
+CoreStrings.EngineImport_TooManyAnimations,動畫太多。,There are too many animations.
+CoreStrings.EngineImport_TooManyKeys,關鍵格太多：{name},There are too many keys: {name}
+CoreStrings.EngineImport_TooManyPictures,圖像太多，或是太大。,"There are too many pictures, or they are too large."
+CoreStrings.EngineImport_TooLong,動畫太長。,The animation is too long.
+CoreStrings.EngineImport_GodotSyntax,無法讀取 Godot 場景（第 {line} 行）。,The Godot scene can't be read (line {line}).
+CoreStrings.EngineImport_GodotNotScene,不是 Godot 文字場景（.tscn）：{name},Not a Godot text scene (.tscn): {name}
+CoreStrings.EngineImport_GodotOldFormat,只能開啟以 Godot 4 儲存的場景：{name},Only scenes saved by Godot 4 can be opened: {name}
+CoreStrings.EngineImport_Warning_TextureMissing,找不到圖像檔案，已留空：{name},"Picture file not found, left empty: {name}"
+CoreStrings.EngineImport_Warning_TextureUnreadable,無法讀取檔案，已留空：{name},"The file can't be read, left empty: {name}"
+CoreStrings.EngineImport_Warning_SpriteMissing,找不到 Sprite，已留空：{guid},"Sprite not found, left empty: {guid}"
+CoreStrings.EngineImport_Warning_PixelsPerUnit,Pixels Per Unit 不同（{from}）的 Sprite 已依場景的單位（{to}）調整大小。,Sprites with a different Pixels Per Unit ({from}) were resized to the scene's unit ({to}).
+CoreStrings.EngineImport_Warning_Tint,Sprite 顏色（著色）不會匯入（僅匯入不透明度）。,Sprite color (tint) is not imported (opacity only).
+CoreStrings.EngineImport_Warning_DrawMode,Sliced 與 Tiled 繪製模式會以一般 Sprite 匯入。,Sliced and Tiled draw modes are imported as plain sprites.
+CoreStrings.EngineImport_Warning_NestedPrefab,巢狀的預製物件與場景（VFX 等）已略過：{name},Nested prefabs and scenes (VFX and so on) are skipped: {name}
+CoreStrings.EngineImport_Warning_Particles,粒子與拖尾已略過。,Particles and trails are skipped.
+CoreStrings.EngineImport_Warning_Mesh,3D 網格已略過。,3D meshes are skipped.
+CoreStrings.EngineImport_Warning_Skinning,骨骼蒙皮（Sprite Skin）已略過。Sprite 會在不變形的情況下匯入。,Bone skinning (Sprite Skin) is skipped. Sprites are imported without deformation.
+CoreStrings.EngineImport_Warning_OtherAnimators,有多個 Animator。只匯入第一個：{name},There are several Animators. Only the first is imported: {name}
+CoreStrings.EngineImport_Warning_BlendTree,混合樹會以每個片段一個動畫的方式匯入。,Blend trees are imported as one animation per clip.
+CoreStrings.EngineImport_Warning_Curve,未匯入：{name},Not imported: {name}
+CoreStrings.EngineImport_Warning_Script,指令碼屬性上的曲線已略過。,Curves on script properties are skipped.
+CoreStrings.EngineImport_Warning_Humanoid,Humanoid 動畫已略過。,Humanoid animation is skipped.
+CoreStrings.EngineImport_Warning_NoPrefab,找不到使用此片段的預製物件，因此只建立了曲線中提到的物件（起始姿勢與 Sprite 取自曲線）。,"No prefab using this clip was found, so only the objects named in the curves were created (starting pose and sprites come from the curves)."
+CoreStrings.EngineImport_Warning_ClipMissing,無法讀取片段，已略過：{name},The clip can't be read and is skipped: {name}
+CoreStrings.EngineImport_Warning_ObjectMissing,曲線所指向的物件不存在，已略過：{path},"The object a curve points to doesn't exist, skipped: {path}"
+CoreStrings.EngineImport_Warning_NoAnimations,沒有動畫，因此只匯入了物件。,"There is no animation, so only the objects were imported."
+CoreStrings.EngineImport_Warning_OutsideProject,不會讀取專案以外的檔案：{path},Files outside the project are not read: {path}
+CoreStrings.EngineImport_Warning_Texture,未匯入的紋理類型：{type},Texture type not imported: {type}
+CoreStrings.EngineImport_Warning_NodeType,無法繪製的節點會以空物件匯入：{type},Nodes that can't be drawn are imported as empty objects: {type}
+CoreStrings.EngineImport_Warning_ExternalAnimations,儲存在場景外部檔案中的動畫不會匯入。,Animations saved in files outside the scene are not imported.
+DomainStrings.Blend_Change,圖層混合、剪裁與遮罩,"Layer blending, clipping and mask"
+DomainStrings.Blend_AddMask,加入遮罩,Add mask
+DomainStrings.Blend_MaskLayerName,{layer} 遮罩,{layer} mask
+DomainStrings.Blend_NoMaskInAutoLayout,無法在會自動排列子圖層的圖層內加入遮罩。請先關閉自動排列。,You can't add a mask inside a layer that arranges its children automatically. Turn off auto layout first.
+DomainStrings.Indexed_ConvertToIndexed,轉換為索引色,Convert to indexed color
+DomainStrings.Indexed_ConvertToRgba,轉換為 RGB 色彩,Convert to RGB color
+DomainStrings.Indexed_ChangeColor,變更調色盤顏色,Change palette color
+DomainStrings.Indexed_AddColor,加入調色盤顏色,Add palette color
+DomainStrings.Indexed_RemoveColor,移除調色盤顏色,Remove palette color
+DomainStrings.Indexed_MoveColor,重新排列調色盤,Reorder palette
+DomainStrings.Indexed_SetPalette,變更文件調色盤,Change document palette
+DomainStrings.Indexed_MergeColors,合併調色盤顏色,Merge palette colors
+DomainStrings.Indexed_RemoveUnused,移除未使用的調色盤顏色,Remove unused palette colors
+DomainStrings.Indexed_PaletteFull,文件調色盤最多可容納 {max} 色。,The document palette holds up to {max} colors.
+DomainStrings.Indexed_DuplicateColor,該顏色已經在文件調色盤中。,That color is already in the document palette.
+DomainStrings.Indexed_NeedOneColor,在索引色模式下，文件調色盤至少需要一個顏色。,The document palette needs at least one color in indexed color mode.
+DomainStrings.Indexed_PngNoRoom,{colors} 色的調色盤加上一個透明項目會超過 256 個項目，因此無法寫成索引色 PNG。,"A palette of {colors} colors plus a transparent entry exceeds 256 entries, so it cannot be written as an indexed PNG."
+DomainStrings.Cli_UnknownCommand,未知的命令：{name},Unknown command: {name}
+DomainStrings.Cli_UnknownOption,未知的選項：{option},Unknown option: {option}
+DomainStrings.Cli_MissingValue,{option} 需要一個值。,{option} needs a value.
+DomainStrings.Cli_NoValueExpected,{option} 不接受值。,{option} does not take a value.
+DomainStrings.Cli_BadFormat,「{value}」不是支援的格式。可用格式：{formats},"""{value}"" is not a supported format. Formats: {formats}"
+DomainStrings.Cli_BadScale,縮放「{value}」無效（須為 1 到 {max} 的整數）。,"Scale ""{value}"" is not valid (a whole number from 1 to {max})."
+DomainStrings.Cli_BadFrames,影格範圍「{value}」無效（例如 3-8；編號從 1 開始）。,"Frame range ""{value}"" is not valid (for example 3-8; numbers start at 1)."
+DomainStrings.Cli_NoInputs,請至少指定一個檔案或資料夾。,Give at least one file or folder.
+DomainStrings.Cli_NeedsFormat,--scale、--tag 與 --frames 需要搭配 --format（未指定格式時，會原樣執行已儲存的匯出清單）。,"--scale, --tag and --frames need --format (without a format the saved export list runs as it is)."
+DomainStrings.Cli_OnSaveWithFormat,--on-save 不能與 --format 一起使用。,--on-save cannot be used with --format.
+DomainStrings.Cli_TagAndFrames,--tag 與 --frames 不能一起使用。,--tag and --frames cannot be used together.
+DomainStrings.Cli_NeedsPreset,請指定 --preset <名稱|檔案>（可用 --list-presets 查看名稱）。,Give --preset <name|file> (see the names with --list-presets).
+DomainStrings.Cli_Error,錯誤：{message},Error: {message}
+DomainStrings.Cli_SeeHelp,用法：{command},Usage: {command}
+DomainStrings.Cli_LogFailed,無法建立記錄檔「{path}」：{error},"Cannot create the log file ""{path}"": {error}"
+DomainStrings.Cli_NoFilesFound,找不到要處理的檔案（使用 --recursive 可包含子資料夾）。,No files to process were found (use --recursive to include subfolders).
+DomainStrings.Cli_MissingInput,沒有這個檔案或資料夾：{path},No such file or folder: {path}
+DomainStrings.Cli_PresetOptimizes,（自動最佳化）,(auto-optimize)
+DomainStrings.Cli_PresetSaved,已寫出預設集：{path},Preset written: {path}
+DomainStrings.Cli_Error_NoPreset,找不到預設集「{name}」（可用 --list-presets 查看名稱）。,"Preset ""{name}"" was not found (see the names with --list-presets)."
+DomainStrings.Cli_Error_PresetUnreadable,無法讀取預設集「{name}」：{error},"Cannot read the preset ""{name}"": {error}"
+DomainStrings.Cli_Line_Output,-> {path},-> {path}
+DomainStrings.Cli_Line_Warning,注意：{message},Note: {message}
+DomainStrings.Cli_Line_Nothing,此檔案沒有可匯出的內容，已略過（可用 --format 指定格式）。,"Nothing to export in this file; skipped (you can give a format with --format)."
+DomainStrings.Cli_Line_Skipped,已略過：{path}（{reason}）,Skipped: {path} ({reason})
+DomainStrings.Cli_Line_Cancelled,已取消。,Cancelled.
+DomainStrings.Cli_Line_Failed,失敗：{message},Failed: {message}
+DomainStrings.Cli_Summary,完成：成功 {ok} 個、失敗 {failed} 個、無事可做 {nothing} 個、寫出 {files} 個檔案、略過 {skipped} 個檔案,"Done: {ok} ok, {failed} failed, {nothing} with nothing to do, {files} files written, {skipped} files skipped"
+DomainStrings.Cli_Summary_DryRun,試執行（未寫出任何內容）：待處理 {ok} 個、失敗 {failed} 個、無事可做 {nothing} 個、將寫出 {files} 個檔案、將略過 {skipped} 個檔案,"Dry run (nothing written): {ok} to process, {failed} failed, {nothing} with nothing to do, {files} files to write, {skipped} files to skip"
+DomainStrings.Cli_Error_NotExportable,不是可匯出的檔案（.chickxel 或 .chickxel-anim）。,Not an exportable file (.chickxel or .chickxel-anim).
+DomainStrings.Cli_Skip_NoTag,範圍標籤「{name}」已不存在,"range tag ""{name}"" no longer exists"
+DomainStrings.Cli_Skip_Outside,位於基準資料夾以外,outside the base folder
+DomainStrings.Cli_Hint_AllowOutside,因指向基準資料夾以外而被略過的結果，加上 --allow-outside 就會寫出。,Results skipped for pointing outside the base folder are written when you pass --allow-outside.
+DomainStrings.Cli_Error_Collision,這次執行中已有另一個輸入會產生此檔案：{name},Another input in this run already makes this file: {name}
+DomainStrings.Cli_Error_NoTag,沒有名為「{name}」的標籤（動畫）。可用的有：{names},"There is no tag (animation) named ""{name}"". Available: {names}"
+DomainStrings.Cli_Error_FrameRange,影格範圍 {from}-{to} 超出影格數（{count}）。,Frame range {from}-{to} is beyond the number of frames ({count}).
+DomainStrings.Cli_Error_Mp4NeedsAnimation,mp4 只能從動畫文件（.chickxel-anim）製作。,mp4 is only made from animation documents (.chickxel-anim).
+DomainStrings.Cli_Error_NothingToExport,沒有可匯出的內容。,There is nothing to export.
+DomainStrings.Cli_Error_FramesNotForAnimation,--frames 不能用於動畫文件（.chickxel-anim）。,--frames cannot be used with animation documents (.chickxel-anim).
+DomainStrings.Cli_Error_FormatNotForAnimation,動畫文件（.chickxel-anim）無法匯出為 {format}（可用 gif、apng、frames、mp4、unity、godot）。,"Animation documents (.chickxel-anim) cannot be exported as {format} (gif, apng, frames, mp4, unity, godot)."
+DomainStrings.Cli_Error_TagNotForEngine,遊戲引擎格式一律匯出所有動畫，因此不能使用 --tag。,"Game engine formats always export every animation, so --tag cannot be used."
+DomainStrings.Cli_Error_NoFfmpeg,找不到 ffmpeg，因此無法製作 MP4（請將它加入 PATH，或在應用程式的「偏好設定 > 影片」中設定其位置）。,"ffmpeg was not found, so MP4 cannot be made (put it on PATH or set its location in the app under Preferences > Video)."
+DomainStrings.Cli_Warn_ActionSkipped,動畫「{name}」沒有可繪製的內容或太大，已略過。,"Animation ""{name}"" has nothing to draw or is too large; skipped."
+DomainStrings.Cli_Warn_FramesTrimmed,影格太多；{total} 個中只整理了前 {used} 個。,"Too many frames; only the first {used} of {total} were cleaned up."
+DomainStrings.Cli_Error_UnreadableImage,無法讀取圖片。,The image could not be read.
+DomainStrings.Cli_Error_NoSprite,在圖片中找不到可整理的內容（全部都被當成背景移除了）。,Nothing to clean up was found in the image (everything was removed as background).
+DomainStrings.Cli_Pixelate_Empty,結果完全透明。,The result is fully transparent.
+DomainStrings.Cli_Pixelate_NearlyEmpty,結果只涵蓋來源圖片的一部分（格子大小偵測錯誤）。,The result covers only part of the source image (the cell size was detected wrongly).
+DomainStrings.Cli_Pixelate_OneColor,結果只有一種顏色。,The result has only one color.
+DomainStrings.Cli_Pixelate_TooSmall,結果太小。,The result is too small.
+DomainStrings.Cli_Error_WouldOverwriteSource,結果會覆寫來源檔案。請用 --out 指定其他資料夾。,The result would overwrite the source file. Give another folder with --out.
+DomainStrings.Cli_Help_Main,"Chickxel {version} - 不開啟視窗即可匯出與轉換
+
+用法：
+  {program} export <檔案|資料夾>... [選項]
+      匯出專案（.chickxel）與動畫文件（.chickxel-anim）。
+  {program} pixelate <圖片|資料夾>... --preset <名稱|檔案> [選項]
+      以「像素化」預設集轉換圖片。
+  {program} <命令> --help      單一命令的說明
+  {program} --version          版本
+  第一個引數不是命令時，會照常開啟視窗（[檔案]、--open <檔案>、--open-folder <資料夾>）。
+
+所有命令通用的選項：
+  -q, --quiet        不輸出進度（被略過與失敗的項目仍會輸出）。
+      --json         將結果以單一 JSON 文件輸出到標準輸出（略過與失敗的文字會送到標準錯誤）。
+      --log <檔案>   將所有輸出內容同時寫入該檔案（UTF-8，既有檔案會被取代）。
+
+結束代碼：
+  0   全部成功（包含因為沒有可匯出內容而跳過的檔案）
+  1   有項目失敗或被略過、指定的路徑不存在，或找不到要處理的檔案
+  2   用法錯誤（未執行任何動作）","Chickxel {version} - export and convert without a window
+
+Usage:
+  {program} export <file|folder>... [options]
+      Exports projects (.chickxel) and animation documents (.chickxel-anim).
+  {program} pixelate <image|folder>... --preset <name|file> [options]
+      Converts images with a Pixelate preset.
+  {program} <command> --help   Help for one command
+  {program} --version          Version
+  When the first argument is not a command, the window opens as usual ([file], --open <file>, --open-folder <folder>).
+
+Options for every command:
+  -q, --quiet        Do not print progress (skipped and failed items are still printed).
+      --json         Print the result as one JSON document on standard output (skip and failure text goes to standard error).
+      --log <file>   Also write everything printed to that file (UTF-8, an existing file is replaced).
+
+Exit codes:
+  0   Everything succeeded (including files passed over because they have nothing to export)
+  1   Something failed or was skipped, a given path does not exist, or no files to process were found
+  2   Wrong usage (nothing was done)"
+DomainStrings.Cli_Help_Platforms,"在各作業系統上執行：
+  Windows   Chickxel.exe 是視窗程式。它的文字會顯示在啟動它的終端機中，但有些殼層
+            不會等它執行完畢。
+    批次檔（.bat、.cmd）、cmd /c
+        直接執行即可：殼層會等待，%ERRORLEVEL% 會是結束代碼。
+    直接在 cmd 提示字元輸入
+        cmd 不會等待：提示字元會先回來，%ERRORLEVEL% 也不會改變。請用 start /wait 啟動：
+          start /wait """" Chickxel.exe export art
+          echo %ERRORLEVEL%
+        若要將文字送到檔案，請加上 /b（沒有 /b 時，> 不會寫到檔案，文字會顯示在終端機中）：
+          start /wait /b """" Chickxel.exe export art > out.txt
+    PowerShell
+        直接執行時，PowerShell 不會等待，$LASTEXITCODE 也不會改變。請以管線傳送輸出或使用 Start-Process：
+          .\Chickxel.exe export art | Out-Host; $LASTEXITCODE
+          $p = Start-Process .\Chickxel.exe -ArgumentList 'export','art' -Wait -PassThru -NoNewWindow; $p.ExitCode
+        變數與檔案也請使用管線（$t = .\Chickxel.exe ... 與 > out.txt 不會等待，結果會是空的）：
+          $t = .\Chickxel.exe --version | Out-String
+          .\Chickxel.exe export art | Out-File out.txt
+    Git Bash
+        直接執行即可：bash 會等待，$? 會是結束代碼。送到管線或檔案的文字為 UTF-8。
+    重新導向輸出
+        在 cmd 中，> 檔案 與 | 程式 可照常使用（文字採用主控台字碼頁）。在 cmd 提示字元中，| 會讓 cmd 等待，
+        但 %ERRORLEVEL% 是最後一個程式的值。PowerShell 的 Out-File 會以 PowerShell 自己的編碼寫入
+        （5.1 為 UTF-16，7 為 UTF-8）。在沒有終端機的情況下啟動時（捷徑、工作排程器），請使用 --log <檔案>
+        來保留文字（UTF-8）。
+  macOS     /Applications/Chickxel.app/Contents/MacOS/Chickxel.App export art
+  Linux     ./Chickxel export art","Running on each OS:
+  Windows   Chickxel.exe is a windowed program. Its text shows in the terminal it was started from, but some shells
+            do not wait for it to finish.
+    Batch files (.bat, .cmd), cmd /c
+        Run it as it is: the shell waits and %ERRORLEVEL% holds the exit code.
+    Typed directly at a cmd prompt
+        cmd does not wait: the prompt returns first and %ERRORLEVEL% does not change. Start it with start /wait:
+          start /wait """" Chickxel.exe export art
+          echo %ERRORLEVEL%
+        To send the text to a file, add /b (without /b, > does not reach the file and the text shows in the terminal):
+          start /wait /b """" Chickxel.exe export art > out.txt
+    PowerShell
+        Run directly, PowerShell does not wait and $LASTEXITCODE does not change. Pipe the output or use Start-Process:
+          .\Chickxel.exe export art | Out-Host; $LASTEXITCODE
+          $p = Start-Process .\Chickxel.exe -ArgumentList 'export','art' -Wait -PassThru -NoNewWindow; $p.ExitCode
+        Use a pipe for variables and files too ($t = .\Chickxel.exe ... and > out.txt do not wait and stay empty):
+          $t = .\Chickxel.exe --version | Out-String
+          .\Chickxel.exe export art | Out-File out.txt
+    Git Bash
+        Run it as it is: bash waits and $? holds the exit code. Text sent to a pipe or file is UTF-8.
+    Redirecting output
+        In cmd, > file and | program work as usual (text is in the console code page). At a cmd prompt | makes cmd wait,
+        but %ERRORLEVEL% is that of the last program. PowerShell's Out-File writes in PowerShell's own encoding
+        (UTF-16 in 5.1, UTF-8 in 7). When started without a terminal (shortcut, Task Scheduler), use --log <file>
+        to keep the text (UTF-8).
+  macOS     /Applications/Chickxel.app/Contents/MacOS/Chickxel.App export art
+  Linux     ./Chickxel export art"
+DomainStrings.Cli_Help_Export,"用法：{program} export <檔案|資料夾>... [選項]
+
+不開啟視窗即可匯出專案（.chickxel）與動畫文件（.chickxel-anim）。指定資料夾時會匯出其中的所有檔案。
+檔案只會被讀取（不會儲存，舊的結果檔案也不會移到垃圾桶）。
+
+未指定 --format 時
+  會原樣產生儲存在檔案中的匯出清單：應用程式「匯出」視窗清單中的每一列（圖片工作表、GIF、APNG、
+  逐影格 PNG、Unity、Godot 與 JSON 檔案），並使用其已儲存的名稱、位置與設定。清單為空的檔案會被跳過。
+
+指定 --format <格式> 時
+  只會寫出該格式，以檔案名稱命名，寫到 --out 資料夾（省略時寫在檔案旁邊）。排列、間距、造型等
+  其他工作表設定會維持已儲存的狀態。
+    sheet             影格工作表（已儲存的圖片格式）
+    png jpg tga bmp   該圖片格式的影格工作表
+    atlas             圖層圖集（<名稱>_parts）
+    frames            逐影格 PNG（<名稱>_001.png ...）
+    gif apng          動畫圖片（無限循環、透明背景、原始速度；apng 檔案為 <名稱>.png）
+    json              影格工作表 + JSON 資料（Aseprite 格式）
+    unity             工作表 + .meta（連同專案中已開啟的圖層圖集、Sprite Library、預製物件與動畫）
+    godot             影格工作表 + SpriteFrames（.tres）；godot-scene 還會寫出 AnimatedSprite2D 場景（.tscn）
+    mp4               僅限動畫文件（需要 ffmpeg）
+  動畫文件（.chickxel-anim）可使用 gif、apng、frames、mp4、unity 與 godot。
+
+選項：
+  -o, --out <資料夾>   結果資料夾。輸入資料夾時會保留其子資料夾結構。未指定 --format 時，已儲存的相對路徑與
+                       預設名稱會以此資料夾為基準解析。
+  -f, --format <格式>    {formats}
+      --scale <N>      縮放（工作表 1-16，gif/apng/frames 1-10，mp4 1-32）。搭配 --format 使用。
+      --tag <名稱>     僅該標籤的影格（動畫文件則僅該名稱的動畫）。搭配 --format 使用。
+      --frames <a-b>   僅這些影格（時間軸編號：從 1 開始，包含結尾）。僅限專案，搭配 --format 使用。
+                       對工作表格式而言，這等同於匯出只保留這些影格的文件（格子編號依保留的影格而定）。
+  -r, --recursive      包含子資料夾
+      --on-save        僅已儲存清單中標記為儲存時產生的列（即應用程式在儲存時產生的內容）
+      --allow-outside  已儲存的路徑指向基準資料夾（檔案所在資料夾，或 --out 資料夾）以外時也照樣寫出。
+                       否則這類列不會寫出；會被略過並回報（結束代碼 1）。
+      --dry-run        不寫出任何內容；只顯示將會產生的檔案。
+
+同一次執行中若有兩個檔案會產生相同的結果檔案，後者不會寫出，並會回報為失敗。
+
+範例：
+  {program} export hero.chickxel
+  {program} export Sprites --recursive --out build/sprites --format png --scale 2
+  {program} export hero.chickxel --format gif --tag walk --out out
+  {program} export Sprites -r --dry-run --json","Usage: {program} export <file|folder>... [options]
+
+Exports projects (.chickxel) and animation documents (.chickxel-anim) without a window. Give a folder to export every file in it.
+Files are only read (they are not saved, and old result files are not moved to the trash).
+
+Without --format
+  The export list saved in the file is made as it is: every row in the list of the app's Export window (image sheets, GIF, APNG,
+  PNG per frame, Unity, Godot and JSON files) with its saved name, location and settings. Files with an empty list are passed over.
+
+With --format <format>
+  Only that format is written, named after the file, to the --out folder (next to the file when omitted). The other sheet settings
+  such as layout, spacing and skins stay as saved.
+    sheet             Frame sheet (saved image format)
+    png jpg tga bmp   Frame sheet in that image format
+    atlas             Layer atlas (<name>_parts)
+    frames            PNG per frame (<name>_001.png ...)
+    gif apng          Animated image (loops forever, transparent background, original speed; the apng file is <name>.png)
+    json              Frame sheet + JSON data (Aseprite format)
+    unity             Sheet + .meta (with the layer atlas, Sprite Library, prefab and animations turned on in the project)
+    godot             Frame sheet + SpriteFrames (.tres); godot-scene also writes the AnimatedSprite2D scene (.tscn)
+    mp4               Animation documents only (needs ffmpeg)
+  Animation documents (.chickxel-anim) accept gif, apng, frames, mp4, unity and godot.
+
+Options:
+  -o, --out <folder>   Result folder. Folder inputs keep their subfolder structure. Without --format, saved relative paths and
+                       default names are resolved against this folder.
+  -f, --format <format>  {formats}
+      --scale <N>      Scale (sheets 1-16, gif/apng/frames 1-10, mp4 1-32). With --format.
+      --tag <name>     Only the frames of that tag (for animation documents, only the animation with that name). With --format.
+      --frames <a-b>   Only those frames (timeline numbers: from 1, end included). Projects only, with --format.
+                       For sheet formats this equals exporting a document that keeps only those frames (cell numbers follow the kept frames).
+  -r, --recursive      Include subfolders
+      --on-save        Only the rows of the saved list marked to be made when saving (what the app makes on save)
+      --allow-outside  Also write when a saved path points outside the base folder (the file's folder, or the --out folder).
+                       Otherwise such rows are not written; they are skipped and reported (exit code 1).
+      --dry-run        Write nothing; only show the files that would be made.
+
+When two files in one run would make the same result file, the later one is not written and is reported as failed.
+
+Examples:
+  {program} export hero.chickxel
+  {program} export Sprites --recursive --out build/sprites --format png --scale 2
+  {program} export hero.chickxel --format gif --tag walk --out out
+  {program} export Sprites -r --dry-run --json"
+DomainStrings.Cli_Help_Pixelate,"用法：{program} pixelate <圖片|資料夾>... --preset <名稱|檔案> [選項]
+      {program} pixelate --list-presets
+
+以一個「像素化」預設集轉換圖片檔案（PNG、JPG、BMP、GIF、WebP 等）。這等同於在「像素化」視窗中選擇該預設集
+並按下「整理」（會自動最佳化的預設集會執行最佳化，並寫出得分最高的結果）。
+動畫圖片會逐影格整理。來源檔案不會變更。
+
+選項：
+  -p, --preset <名稱|檔案>     預設集名稱（儲存在應用程式中，不分大小寫）或預設集 JSON 檔案
+      --list-presets           顯示預設集名稱。[方括號] 中的名稱是內建預設集的固定名稱（在任何語言下都可用於 --preset）。
+      --export-preset <檔案>   將 --preset 所選的預設集寫成 JSON 檔案（在其他電腦上以 --preset <檔案> 使用）。
+  -o, --out <資料夾>           結果資料夾（省略時為來源旁邊的「{folder}」資料夾）。輸入資料夾時會保留其子資料夾結構。
+  -f, --format <png|chickxel>  png（預設）：單一影格時為 <名稱>.png，多個影格時為 <名稱>_001.png ...
+                               chickxel：專案檔案 <名稱>.chickxel（每個影格一個）
+  -r, --recursive              包含子資料夾
+      --dry-run                不寫出任何內容；只顯示將會產生的檔案（不會執行整理，因此 PNG 名稱以單一影格為準）。
+
+結果會覆寫其來源檔案時，該圖片不會寫出，並會回報為失敗。結果資料夾內的圖片
+不會被當成來源讀取。
+
+範例：
+  {program} pixelate art --preset ""預設"" --out pixel
+  {program} pixelate boss.png --preset my-preset.json --format chickxel","Usage: {program} pixelate <image|folder>... --preset <name|file> [options]
+       {program} pixelate --list-presets
+
+Converts image files (PNG, JPG, BMP, GIF, WebP and so on) with one Pixelate preset. It is the same as choosing that preset in the
+Pixelate window and pressing Clean up (a preset that auto-optimizes runs the optimization and writes the highest-scoring result).
+Animated images are cleaned up frame by frame. Source files are not changed.
+
+Options:
+  -p, --preset <name|file>     Preset name (saved in the app, case-insensitive) or a preset JSON file
+      --list-presets           Show the preset names. Names in [brackets] are fixed names of built-in presets (usable with --preset in any language).
+      --export-preset <file>   Write the preset chosen with --preset to a JSON file (use it on another computer with --preset <file>).
+  -o, --out <folder>           Result folder (the ""{folder}"" folder next to the source when omitted). Folder inputs keep their subfolder structure.
+  -f, --format <png|chickxel>  png (default): <name>.png for one frame, <name>_001.png ... for several
+                               chickxel: project file <name>.chickxel (one frame each)
+  -r, --recursive              Include subfolders
+      --dry-run                Write nothing; only show the files that would be made (cleanup is not run, so PNG names assume one frame).
+
+When a result would overwrite its source file, that image is not written and is reported as failed. Images inside the result folder
+are not read as sources.
+
+Examples:
+  {program} pixelate art --preset ""Default"" --out pixel
+  {program} pixelate boss.png --preset my-preset.json --format chickxel"
+DomainStrings.TileExport_SheetTooLarge,圖塊集「{name}」的圖塊工作表太大（每邊最多 {max}px）。,"The tile sheet of tileset ""{name}"" is too large (up to {max}px per side)."
+DomainStrings.TileExport_ObjectLayer,{floor} · 物件,{floor} · objects
+DomainStrings.TileExport_GodotRange,圖層「{layer}」上的圖塊超出 Godot 圖塊地圖的格子範圍（-32768 到 32767）。,"Tiles on layer ""{layer}"" are outside the cell range of a Godot tilemap (-32768 to 32767)."
+DomainStrings.Region_Add,加入區域,Add region
+DomainStrings.Region_Edit,編輯區域,Edit region
+DomainStrings.Region_Delete,刪除區域,Delete region
+DomainStrings.Region_Move,重新排列區域,Reorder region
+DomainStrings.Region_SetKey,加入區域關鍵格,Add region key
+DomainStrings.Region_RemoveKey,移除區域關鍵格,Remove region key
+DomainStrings.Region_Shape,變更區域形狀,Change region shape
+DomainStrings.Region_UserData,使用者資料,User data
+DomainStrings.Region_EmptyName,區域名稱是空的。,Region name is empty.
+DomainStrings.Region_DuplicateName,已有同名的區域：{name},A region with this name already exists: {name}
+DomainStrings.Region_TooMany,一份文件最多可有 {max} 個區域。,A document can have up to {max} regions.
+DomainStrings.Region_BadFileEntries,已從檔案中移除 {count} 個無法讀取的區域項目。,Removed {count} unreadable region entries from the file.
+DomainStrings.AnimEvent_SoundMissing,找不到音效標記的音效檔案：{path},Couldn't find the sound file of a sound marker: {path}
+DomainStrings.AnimEvent_SoundFormat,音效標記只能使用 wav、ogg 或 mp3 檔案：{path},"Sound markers can only use wav, ogg or mp3 files: {path}"
+DomainStrings.Timelapse_IndexUnreadable,無法讀取縮時錄製內容，因此檔案會在不含它的情況下開啟（作品不受影響）。,"Couldn't read the timelapse recording, so the file opens without it (the artwork is unchanged)."
+DomainStrings.Timelapse_ShotsSkipped,已略過縮時錄製內容中 {count} 張無法讀取的畫面。,Skipped {count} unreadable shots in the timelapse recording.
+CoreStrings.Aseprite_Warn_IndexedAlpha,索引色文件無法容納半透明像素，因此有 {count} 個半透明像素已變成不透明（Alpha 128 以上）或透明。,"Indexed documents cannot hold semi-transparent pixels, so {count} semi-transparent pixel(s) were made opaque (alpha 128 or more) or transparent."
+CoreStrings.Aseprite_Warn_PaletteDuplicates,文件調色盤無法容納兩個相同的顏色，因此已移除 {count} 個重複的調色盤色格（其後的色格會往前遞補）。,"The document palette cannot hold the same color twice, so {count} duplicate palette entry(ies) were removed (later entries move up)."
+CoreStrings.Aseprite_Warn_GroupBlending,群組內設有混合模式的圖層也會與群組外的作品混合（Aseprite 只在群組內混合）：{names},Blend-mode layers inside a group also blend with artwork outside the group (Aseprite blends them only within the group): {names}
+CoreStrings.Aseprite_Warn_UserDataColors,有 {count} 個附加在文件、圖層或圖格上的顏色（使用者資料顏色）未匯入。,"{count} color(s) attached to the document, layers or cels (user data colors) were not imported."
+CoreStrings.Aseprite_Warn_UserDataProperties,有 {count} 個使用者資料屬性表（擴充功能使用的值）未匯入。,{count} user data properties table(s) (values used by extensions) were not imported.
+CoreStrings.Psd_WarnBlendSubstituted,有 {count} 個圖層使用 Chickxel 沒有的混合模式，已以最接近的模式匯入：{layers},{count} layer(s) use a blend mode that Chickxel doesn't have and were imported with the closest mode: {layers}
+CoreStrings.Psd_WarnGroupBlending,{count} 個群組內的混合模式，混合結果可能與 Photoshop 不同：{layers},Blend modes inside {count} group(s) may mix differently than in Photoshop: {layers}
+CoreStrings.Psd_WarnVectorAsPixels,有 {count} 個向量遮罩已以遮罩圖層（像素）匯入。,{count} vector mask(s) were imported as mask layers (pixels).
+CoreStrings.Psd_WarnMaskDensity,有 {count} 個與向量遮罩一起使用的圖層遮罩，其濃度未套用。,The density of {count} layer mask(s) used together with a vector mask was not applied.
+CoreStrings.Psd_WarnMaskFeather,有 {count} 個遮罩的羽化（邊緣模糊）未套用。,The feather (edge blur) of {count} mask(s) was not applied.
+CoreStrings.Psd_WarnMaskHidesAll,有 {count} 個被遮罩完全遮住的圖層已以隱藏圖層匯入。,{count} layer(s) fully hidden by their mask were imported as hidden layers.
+CoreStrings.EngineImport_UnityUnreadable,無法讀取 Unity 檔案：{name},Could not read the Unity file: {name}
+CoreStrings.EngineImport_Warning_EventArguments,事件 {name} 的引數只會保留文字、整數或小數其中一個（其餘引數不會匯入）。,"Only one text, integer or decimal argument of the event {name} is carried over (its other arguments are not imported)."
+DomainStrings.Cli_Help_PixelateRepeat,"需要每次都得到相同結果時：
+  設有時間限制的自動最佳化預設集，會寫出在該時間內完成的嘗試中最好的結果，因此同一張圖片
+  每次執行的結果可能略有不同（視電腦的忙碌程度而定）。--list-presets 會顯示這類預設集的
+  時間限制。
+  若需要完全相同的結果，請使用不做最佳化的預設集，或沒有時間限制的預設集檔案：以
+  --export-preset 寫出預設集，將該檔案中的 ""Seconds"" 改為 0，再以 --preset <檔案> 傳入。如此便只會依
+  嘗試次數（""Trials""）結束，因此同一張圖片會得到相同的結果（嘗試次數越少，越快結束）。","When you need the same result every time:
+  An auto-optimizing preset with a time limit writes the best of the trials it managed to run in that time, so the same image
+  can come out slightly different from run to run (depending on how busy the computer is). --list-presets shows the time
+  limit of such presets.
+  For identical results use a preset that does not optimize, or a preset file without a time limit: write the preset with
+  --export-preset, change ""Seconds"" to 0 in that file and pass it with --preset <file>. It then ends by the number of
+  trials (""Trials"") only, so the same image gives the same result (fewer trials finish sooner)."
+DomainStrings.Cli_PresetTimeLimit,（時間限制 {seconds} 秒 - 每次執行的結果可能不同）,({seconds} s time limit - results can differ between runs)
+CoreStrings.Psd_TooDeep,PSD 中的群組巢狀層級太深（最多 {max} 層）。,The groups in the PSD are nested too deeply (up to {max} levels).
+CoreStrings.EngineImport_GodotUnreadable,無法讀取 Godot 場景：{name},Could not read the Godot scene: {name}
+DomainStrings.TileExport_MapTooLarge,圖塊相距太遠，Tiled 地圖會過大（{width}×{height} 格，總共上限 {max} 格）。,"The tiles are too far apart, so the Tiled map would be too large ({width}×{height} cells; up to {max} cells in all)."
+DomainStrings.AnimEvent_SoundTooLarge,音效標記的音效檔案太大（上限 {mb} MB）：{path},The sound file of a sound marker is too large (up to {mb} MB): {path}
 UiStrings.AnimFx_Slash,斬擊軌跡,"Slash trail"
 UiStrings.AnimFx_Group,效果,Effect
 UiStrings.AnimFx_Color,顏色,Color

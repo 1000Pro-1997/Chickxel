@@ -2,6 +2,236 @@
 
 Tệp này là bản dịch của CHANGELOG.md (bản gốc tiếng Anh) và dùng cùng các tiêu đề phiên bản.
 
+## v1.14.176 (2026-12-28)
+
+### VFX: tạo hiệu ứng hạt cho game engine
+- Trang **VFX** mới của thẻ Xưởng chế tạo (ngay sau Hiệu ứng) tạo hiệu ứng game (nổ, trúng đòn, chém, lửa, hồi máu, hào quang, thời tiết …) từ các bộ phát, giống hệ thống hạt của Unity và Godot, và phát trực tiếp trong khi bạn đổi giá trị.
+- Mỗi bộ phát có phần phát (tốc độ phát, phát loạt, độ trễ), thời gian sống, hình dạng sinh, hướng và tốc độ, trọng lực và các lực khác, lực cản, nhiễu, xoay, kích thước và màu theo thời gian sống, hình của hạt (hình có sẵn, lớp hiện tại, khung hình của tài liệu hoặc PNG, có hoạt ảnh khung hình), phát sáng kiểu cộng, vệt và bộ phát phụ.
+- **Xuất** ghi tài nguyên gốc của engine: prefab Unity với một Particle System cho mỗi bộ phát, cảnh Godot 4 với các nút GPUParticles2D, hoặc sprite sheet đã nướng. Xuất lại vẫn giữ các tham chiếu của tệp.
+- 30 hiệu ứng mặc định (nổ, tia lửa trúng đòn, lửa, hồi máu, mưa, tuyết …) có sẵn dưới dạng VFX đã nhận trong danh sách VFX, ô VFX của thẻ Hoạt ảnh và Trình quản lý tài nguyên. Sửa một hiệu ứng sẽ lưu bản sao của riêng bạn; **Khôi phục VFX mặc định** trong Trình quản lý tài nguyên đưa lại những cái đã xóa. Ngoài ra còn có ô AI tạo và chỉnh hiệu ứng trong khi xem bản xem trước.
+- VFX là tài nguyên: chúng hiện trong Trình quản lý tài nguyên và có thể chia sẻ dưới dạng tệp hoặc đăng lên cửa hàng trực tuyến.
+- Mở một VFX từ Trình quản lý tài nguyên hoặc thẻ Hoạt ảnh sẽ đưa bạn tới trang đó. Tách thẻ Xưởng chế tạo ra cửa sổ riêng sẽ mang theo trang VFX, kèm nút AI riêng.
+
+![Trang VFX của thẻ Xưởng chế tạo](https://1000pro-1997.github.io/Chickxel/assets/changelog/vfx-page.png)
+
+### Vệt, hiệu ứng chuyển động và bóng mờ
+- Bộ phát **Dải** mới vẽ đường đi của hiệu ứng (đường vung kiếm, vệt lướt); **Phát theo quãng đường** phát khi hiệu ứng di chuyển (bụi khi chạy, tia lửa bước chân); họa tiết **Đối tượng (bóng mờ)** tạo bóng mờ của đối tượng mà hiệu ứng được gắn vào.
+- Bản xem trước VFX có thể di chuyển hiệu ứng theo đường vung, lướt, vòng tròn hoặc đi bộ để thấy các hiệu ứng này mà không cần kéo; các VFX mặc định Vệt kiếm, Bóng mờ khi lướt, Bụi chạy, Vệt phép thuật và Tia lửa bước chân mở ra kèm đường đi của chúng.
+- Nhân vật xem trước giờ là chú gà con mặc định của Làng Chickxel: nó bước đi với đôi chân chuyển động và quay mặt theo hướng đi, còn khi vung thì cầm vũ khí ở tay (kiếm ngắn, kiếm dài, katana, rìu, giáo hoặc gậy phép) với vệt ở mũi lưỡi. Bóng mờ sao chép chú gà con. Nút chỉnh tốc độ (0.25–3×) làm đi bộ, vung, lướt và vòng tròn chậm hoặc nhanh hơn; cả hai được lưu cùng hiệu ứng.
+
+### Thẻ Hoạt ảnh: thêm VFX vào đối tượng
+- Ô hiệu ứng của thẻ Hoạt ảnh liệt kê các VFX của bạn: thả một VFX lên đối tượng để thêm nó làm hiệu ứng đi theo đối tượng (có điểm gắn, khoảng khung hình và trước/sau), hoặc giữ Alt hay thả lên một hàng trong cây phân cấp để thêm đối tượng VFX con có khóa riêng.
+- Ô này giờ chỉ liệt kê VFX; hiệu ứng Vệt chém đã bị bỏ. Hãy dùng VFX Vệt kiếm thay thế (mặc định nó gắn vào mũi vũ khí). Vệt chém trong các tệp hoạt ảnh có sẵn sẽ bị bỏ khi bạn mở chúng.
+- VFX trong hoạt ảnh được xuất cùng với nó: được vẽ vào GIF, APNG, PNG từng khung hình và MP4, và được gửi sang Unity và Godot như hai mục tiếp theo mô tả.
+
+![Hoạt ảnh tấn công có VFX đang phát trong thẻ Hoạt ảnh](https://1000pro-1997.github.io/Chickxel/assets/changelog/anim-vfx.gif)
+
+### Unity: VFX chạy trong game giống hệt trong Chickxel
+- Xuất hoạt ảnh sang Unity có chế độ VFX mặc định mới, Runtime Chickxel: bộ mô phỏng hạt của chính Chickxel chạy bên trong Unity và vẽ VFX theo chuyển động thật của đối tượng, nên VFX khi di chuyển trong Unity trông giống như khi di chuyển trong Chickxel. VFX dạng vệt và dải vẫn là vệt, với cùng các pixel.
+- Chickxel đặt runtime (ChickxelVfxRuntime.dll và script ChickxelVfx) vào dự án Unity một lần, trong Assets/Chickxel/VfxRuntime, và ghi một tệp hiệu ứng (.bytes) cho mỗi VFX. Trong prefab, mỗi VFX là một nút ChickxelVfx nằm dưới đối tượng của nó; các clip hoạt ảnh khởi động nó và bật tắt việc phát.
+- Vì đi theo chuyển động thực tế, VFX cũng phản ứng khi game của bạn di chuyển, xoay hoặc đổi tỷ lệ đối tượng, không chỉ trong clip đã xuất.
+- Bộ phát bóng mờ cũng hoạt động; chúng đọc sprite của đối tượng chủ, nên Chickxel bật Read/Write cho atlas mà nó ghi.
+- Khung hình pixel và Hạt của engine vẫn có trong danh sách VFX của hàng xuất. Godot chưa có runtime và nhận khung hình pixel.
+
+![Cùng hoạt ảnh đó chạy trong Unity bằng Runtime Chickxel](https://1000pro-1997.github.io/Chickxel/assets/changelog/anim-vfx-unity.gif)
+
+![Cùng hoạt ảnh đó trong Unity khi mã trò chơi di chuyển nhân vật](https://1000pro-1997.github.io/Chickxel/assets/changelog/anim-vfx-unity-move.gif)
+
+### Godot và Unity: VFX dạng khung hình pixel, và bản xuất gần với thẻ Hoạt ảnh hơn
+- VFX có thể sang Unity và Godot dưới dạng khung hình pixel: mọi VFX được nướng đúng như thẻ Hoạt ảnh vẽ, một sprite cho mỗi khung hình của cảnh, nên vệt pixel vẫn giữ dạng pixel và các hiệu ứng như gai băng cũng hiện khi bạn tua trong cửa sổ Animation của Unity hoặc trình chỉnh sửa Godot. Godot mặc định dùng cách này; trong Unity, hãy chọn "Khung hình pixel" ở ô VFX của cửa sổ xuất thay cho Runtime Chickxel mặc định. "Hạt của engine" giữ kiểu xuất hệ thống hạt trước đây (sửa được trong engine, nhưng trông khác).
+- Đối tượng được đẩy về phía camera (Vị trí Z) cũng được vẽ ở phía trước trong Unity và Godot, giống trong thẻ Hoạt ảnh, nên thanh kiếm và vệt của nó không còn bị khuất sau thân. Trong Godot, thứ tự cũng theo Z khi nó thay đổi trong một hoạt ảnh.
+- Tag hình, vị trí hoặc giá trị khác giữ nguyên suốt một hoạt ảnh nhưng khác ở hoạt ảnh khác giờ được giữ trong hoạt ảnh đó, nên engine không còn hiện khung kiếm của hoạt ảnh đầu tiên hay giá trị sót lại từ hoạt ảnh trước.
+- Vệt dải không còn để lại chấm tròn ở mũi khi vũ khí chậm lại. Trong Godot, chúng cũng mảnh dần và mờ dần theo tuổi như trong Chickxel và không còn trễ một khung hình.
+- Thời điểm khóa của clip Unity được ghi chính xác, nên tua cửa sổ Animation tới một khung hình sẽ hiện sprite của khung hình đó thay vì đôi khi là khung trước.
+
+![Cùng hoạt ảnh đó chạy trong Godot 4 với VFX dạng khung hình pixel](https://1000pro-1997.github.io/Chickxel/assets/changelog/anim-vfx-godot.gif)
+
+### Xem VFX theo cách Unity hoặc Godot hiển thị
+- Nút chuyển Chickxel / Unity / Godot mới ở đầu bản xem trước VFX và thẻ Hoạt ảnh hiện hiệu ứng theo cách hiệu ứng đã xuất trông trong engine đó. Hai thẻ dùng chung cài đặt này; bản xuất và sprite sheet không bị ảnh hưởng.
+- Giao diện Unity: vệt dải mảnh dần theo chiều dài thay vì theo tuổi, hòa trộn được tính trong màu tuyến tính như dự án URP (phần bán trong suốt trông sáng hơn), hình dạng rộng hướng về một phía tỏa ra như hệ thống hạt đã xuất, và thẻ Hoạt ảnh giữ thứ tự vẽ của khung hình đầu tiên.
+- Giao diện Godot: phát theo quãng đường bị bỏ trong bản xuất VFX (hoặc chuyển thành tốc độ phát đều trong bản xuất hoạt ảnh), vệt hạt thay cho hình của hạt, còn lực cản và tốc độ hướng ra ngoài hoạt động như cảnh đã xuất.
+- Cả hai giao diện engine đều ẩn bộ phát bóng mờ (engine không có tính năng này) và hiện loạt phát đúng ở khung hình của nó, kể cả thời điểm 0. Hạt vẫn dùng số ngẫu nhiên khác nhau ở mỗi engine, nên chỉ có kiểu dáng, thời điểm và hình dạng là khớp.
+
+### Xem trước engine mượt trong Xuất hoạt ảnh
+- Với bản xuất Unity và Godot, bản xem trước trong cửa sổ Xuất hoạt ảnh giờ phát theo cách của engine: sprite di chuyển, xoay và đổi tỷ lệ giữa các ô pixel ở 50 khung hình mỗi giây thay vì nhảy cả một pixel mỗi lần.
+- Bản xuất GIF, PNG và sprite sheet vẫn xem trước đúng các khung hình được ghi vào tệp.
+
+### Xuất VFX cũng ghi phiên bản pixel và dùng được ngay
+- Xuất VFX sang Unity hoặc Godot giờ mặc định ghi thêm **phiên bản pixel**: hiệu ứng được nướng thành các khung hình pixel giống bản xem trước, dưới dạng sprite sheet đã cắt kèm một hoạt ảnh và một đối tượng sẵn sàng để đặt (prefab Unity có SpriteRenderer và Animator, hoặc cảnh AnimatedSprite2D của Godot). Tên các tệp của nó kết thúc bằng `_pixelart`.
+- Tắt nó bằng **Xuất cả phiên bản pixel** trong cửa sổ xuất, nơi bạn cũng đặt tốc độ khung hình của nó. Các tệp hạt vẫn được ghi như trước.
+- Ở lần dùng đầu tiên, thư mục xuất được điền sẵn: Assets/VFX của dự án Unity gần đây nhất, thư mục vfx của dự án Godot gần đây nhất, hoặc Documents/Chickxel/VFX. Thư mục không tồn tại giờ được hiện dưới dạng cảnh báo.
+- Chuyển đích xuất không còn đôi khi giữ danh sách tệp của đích trước.
+
+### Mốc sự kiện và âm thanh trong thẻ Hoạt ảnh
+- Dòng thời gian có một hàng sự kiện ở trên cùng. Nhấp đúp vào chỗ trống, dùng menu chuột phải hoặc nút lá cờ trên thanh phát để thêm mốc; kéo mốc như kéo khóa, và chọn nhiều mốc để sao chép, dán hoặc xóa (hoàn tác được).
+- Bảng thuộc tính đặt tên, giá trị (văn bản, số nguyên hoặc số thập phân), loại (sự kiện hoặc âm thanh) và tệp âm thanh (WAV, OGG hoặc MP3) của mốc đang chọn.
+- Khi phát, mốc sáng lên lúc đầu phát đi qua và mốc âm thanh phát âm thanh của nó. Nút loa trên thanh phát tắt âm thanh (định dạng nghe được: WAV trên Windows, WAV và MP3 trên macOS, WAV và OGG trên Linux).
+- Xuất sang Unity ghi các Animation Event của clip và một script nhận `{name}Events.cs` trên prefab (nó báo từng tên và giá trị qua EventFired và onEvent, và phát mốc âm thanh qua một AudioSource). Tệp âm thanh được sao chép vào thư mục xuất.
+- Xuất sang Godot làm nút gốc của cảnh phát tín hiệu `anim_event(event_name, value)`, và mốc âm thanh phát qua một track âm thanh AudioStreamPlayer. Bản xuất GIF, APNG, PNG và MP4 không chứa mốc lẫn âm thanh.
+
+![Mốc sự kiện và âm thanh trên dòng thời gian của thẻ Hoạt ảnh](https://1000pro-1997.github.io/Chickxel/assets/changelog/anim-events.png)
+
+### Hoạt ảnh: mở lại hoạt ảnh Unity và Godot
+- **Mở tệp engine** trong thẻ Hoạt ảnh mở hoạt ảnh của một prefab, clip hoặc controller Unity, hoặc một cảnh Godot 4 (.tscn), thành hoạt ảnh mới. Nhấp đúp tệp trong trình duyệt tệp hoặc thả tệp vào cũng được.
+- Đưa vào cây đối tượng, các khóa vị trí, xoay, tỷ lệ, bật/tắt và độ mờ đục, việc đổi sprite và nhiều hoạt ảnh. Hình dạng giữa các khóa trở thành kiểu chuyển động tương ứng, hoặc đường cong chỉnh tay khi không có kiểu nào khớp.
+- Animation Event trong clip cùng track method và track âm thanh của Godot được đưa vào thành mốc sự kiện và mốc âm thanh. Tệp xuất từ Chickxel lấy lại được tên mốc, giá trị và tệp âm thanh; sự kiện tạo trong engine mang theo tên hàm và một đối số.
+- Dùng được với tệp xuất từ Chickxel và với prefab, cảnh 2D tạo trong engine. Tệp gốc không bị thay đổi; khi lưu sẽ tạo một tệp hoạt ảnh Chickxel.
+- Những thứ không thể chuyển sang, như hạt, skinning bằng xương, màu nhuộm sprite và giá trị script, bị bỏ qua và được liệt kê một lần. VFX xuất dưới dạng khung hình pixel trở lại thành một đối tượng thường đổi hình.
+
+### Hoạt ảnh: nút ghi
+- Thanh phát có nút **Ghi** màu đỏ, được bật khi mở thẻ. Khi nó bật, di chuyển, xoay hoặc đổi tỷ lệ một đối tượng trên sân khấu hoặc trong bảng thuộc tính sẽ tạo khóa ở khung hình hiện tại, như trước đây.
+- Tắt nó để đặt tư thế ban đầu mà không tạo khóa: giá trị chưa có khóa sẽ đổi giá trị ban đầu, còn giá trị đã có khóa sẽ dời cả hoạt ảnh của nó một lượng như vậy.
+
+### Ô nhập của thẻ Hoạt ảnh: thẻ Gần đây và các thẻ biểu tượng
+- Các nút phía trên ô nhập giờ là các thẻ chỉ có biểu tượng: Tệp, Hoạt ảnh, Tài liệu đang mở và thẻ Gần đây mới. Rê chuột lên một thẻ để xem tên và công dụng của nó.
+- Gần đây liệt kê các hình và tài liệu bạn đã thêm trong thẻ Hoạt ảnh và các tệp hoạt ảnh bạn đã mở hoặc lưu ở đó, tiếp theo là các tệp mở gần đây trong màn hình Vẽ.
+- Trong Gần đây, nhấp đúp một tệp để mở, hoặc kéo nó vào sân khấu hay nhấn Thêm để thêm làm đối tượng.
+
+![Thẻ Gần đây trong ô nhập của thẻ Hoạt ảnh](https://1000pro-1997.github.io/Chickxel/assets/changelog/anim-import-recent.png)
+
+### Tải lên Thư viện từ thẻ Hoạt ảnh: GIF mượt và tệp hoạt ảnh
+- Tải lên Thư viện từ thẻ Hoạt ảnh giờ bắt đầu bằng một GIF của tất cả khung hình, được vẽ mượt giữa các khóa ở tối đa 50 khung hình mỗi giây. Hoạt ảnh dài dùng ít khung hình mỗi giây hơn để mọi khung hình vừa giới hạn khung hình của Thư viện.
+- **Chia sẻ kèm tệp hoạt ảnh có thể chỉnh sửa (.chickxel-anim)** tải lên tệp hoạt ảnh, cùng tất cả hoạt ảnh trong đó, thay cho tệp bản vẽ. Đường dẫn thư mục trên máy tính này được gỡ bỏ.
+- Trang của hình trên chickxel.com cung cấp hình (PNG/GIF) và tệp hoạt ảnh dưới dạng hai lượt tải riêng. Tệp hoạt ảnh có biểu tượng riêng và ghi chú rằng nó mở trong thẻ Hoạt ảnh của Chickxel.
+
+### VFX trong cửa hàng: bản xem trước động, đăng bằng nút cửa hàng
+- Đăng một VFX giờ tạo bản xem trước động: hiệu ứng phát một lần (hoặc một vòng lặp), kèm chú gà con xem trước khi hiệu ứng có chuyển động xem trước hoặc bóng mờ (như trên trang VFX), được căn khung để vừa toàn bộ hiệu ứng. Các VFX có sẵn được cập nhật lên phiên bản 1.0.3 với những bản xem trước này.
+- Trong thẻ Xưởng chế tạo (kể cả trang VFX của nó), nút cửa hàng cạnh tài khoản của bạn đăng thứ bạn đang làm (VFX, hiệu ứng, hình đầu cọ hoặc cọ), giống nút đăng riêng của màn hình đó. Chú thích của nút cho biết nó sẽ tải lên gì.
+- Trong các thẻ công cụ không có gì để đăng (Pixel sang 3D, Mô hình 3D, Pixel hóa), và khi mục hiện tại không thể đăng, nút này bị tắt.
+
+### Mở tệp Aseprite (.aseprite, .ase)
+- Nhập Aseprite (.aseprite, .ase): mở một tài liệu Aseprite từ Mở, kéo thả hoặc trình duyệt tệp sẽ tạo tài liệu mới giữ nguyên lớp và nhóm, thời lượng khung hình, cel liên kết, tag (tên, khoảng, hướng, màu), trạng thái hiển thị, khóa, độ mờ đục và các cel vượt ra ngoài khung vẽ. Tệp gốc được giữ nguyên; khi lưu sẽ ghi một tệp .chickxel mới.
+- Cả 19 chế độ hòa trộn của lớp đều được giữ, cùng chế độ hòa trộn và độ mờ đục của nhóm.
+- Tài liệu màu chỉ mục mở thành tài liệu màu chỉ mục, với bảng màu tài liệu khớp bảng màu của tệp theo từng ô. Bảng màu của tài liệu RGBA trở thành bảng màu tài liệu (một danh sách màu). Tài liệu thang xám được chuyển sang RGBA, và các lớp tilemap được làm phẳng thành pixel.
+- Slice trở thành vùng (hitbox): tên, màu, vị trí và kích thước theo từng khung hình, phần giữa 9-slice, điểm xoay và dữ liệu người dùng. Xuất JSON định dạng Aseprite ghi các slice giống bản gốc. Dữ liệu người dùng của lớp và tag cũng được giữ.
+- Những gì không thể nhập nguyên dạng (z-index của cel, lớp tham chiếu, pixel bán trong suốt trong tài liệu màu chỉ mục, dữ liệu người dùng gắn với tài liệu hoặc cel, v.v.) được liệt kê một lần ngay sau khi mở.
+- Tệp Aseprite hiện trong trình duyệt tệp với ảnh thu nhỏ của khung hình đầu tiên (gồm cả chế độ hòa trộn), và Thông tin tệp hiện kích thước và số khung hình của chúng. Thả một tệp lên khung vẽ sẽ thêm hình đã làm phẳng làm một lớp.
+
+![Tệp Aseprite được mở với nguyên lớp và tag](https://1000pro-1997.github.io/Chickxel/assets/changelog/aseprite-open.png)
+
+### Mở tài liệu Photoshop (PSD)
+- Tệp > Mở, thả vào cửa sổ và trình duyệt tệp giờ mở tệp .psd và .psb thành tài liệu mới giữ nguyên các lớp. Nhóm trở thành lớp có lớp con, còn tên lớp, trạng thái hiển thị, độ mờ đục và phần hình nằm ngoài khung vẽ được đưa sang nguyên vẹn.
+- Chế độ hòa trộn (18 chế độ, như Nhân, Màn hình và Phủ) trở thành chế độ hòa trộn của lớp, mặt nạ cắt trở thành "Cắt theo lớp bên dưới", và mặt nạ lớp trở thành lớp mặt nạ ngay phía trên lớp mà nó che (gồm cả mặt nạ nhóm, mật độ mặt nạ và mặt nạ bị tắt). Chế độ hòa trộn mà Chickxel không có được thay bằng chế độ gần nhất, và các lớp bị ảnh hưởng được liệt kê.
+- Lớp văn bản, smart object và lớp tô được nhập dưới dạng pixel lưu trong tệp, còn lớp điều chỉnh bị bỏ qua. Những gì không thể chuyển sang nguyên dạng, như kiểu lớp và độ mềm viền mặt nạ, được liệt kê một lần sau khi mở.
+- Tài liệu RGB, thang xám, màu chỉ mục và bitmap được đọc nguyên dạng, kênh 16 và 32 bit được giảm xuống 8 bit, còn CMYK và Lab được chuyển sang màu tương tự mà không dùng hồ sơ màu.
+- Tài liệu lớn hiện tiến độ khi mở và có thể hủy. Mỗi cạnh khung vẽ có thể dài tới 16384 pixel.
+- Tệp PSD gốc không bao giờ bị thay đổi. Khi lưu, ứng dụng hỏi nơi đặt tệp .chickxel.
+- Trình duyệt tệp hiện ảnh thu nhỏ của PSD, và thả một PSD lên khung vẽ sẽ thêm hình đã làm phẳng làm một lớp.
+
+![Tài liệu Photoshop được mở với nguyên các lớp](https://1000pro-1997.github.io/Chickxel/assets/changelog/psd-open.png)
+
+### Chế độ hòa trộn của lớp, cắt và lớp mặt nạ
+- Chế độ hòa trộn của lớp: Nhân, Màn hình, Phủ, Làm tối, Làm sáng, Làm sáng màu, Làm cháy màu, Ánh sáng mạnh, Ánh sáng dịu, Khác biệt, Loại trừ, Cộng, Trừ, Chia, Sắc độ, Độ bão hòa, Màu và Độ chói. Chọn một chế độ trong cửa sổ "Hòa trộn và độ mờ đục…" (nhấp chuột phải vào tên lớp trên dòng thời gian) và khung vẽ cập nhật ngay khi bạn chọn. Lớp có lớp con sẽ hòa trộn cả cây con của nó cùng lúc.
+- Cắt theo lớp bên dưới: chỉ hiện một lớp ở nơi lớp ngay bên dưới nó có hình (nhấp chuột phải vào tên lớp, hoặc Khung hình·Lớp > Hòa trộn, cắt, mặt nạ). Các lớp bị cắt liên tiếp dùng chung một lớp nền.
+- Lớp mặt nạ: "Thêm mặt nạ" tạo một lớp mặt nạ phía trên lớp đang chọn; xóa để ẩn, vẽ để hiện. Bất kỳ lớp nào cũng có thể chuyển thành mặt nạ bằng "Dùng làm lớp mặt nạ", và độ mờ đục của mặt nạ là độ mạnh của nó.
+- Hàng lớp hiện dấu hòa trộn, cắt và mặt nạ cùng tên chế độ hòa trộn.
+- Công cụ AI có thể đọc và đổi chế độ hòa trộn, trạng thái cắt và vai trò mặt nạ của lớp (`get_document`, `set_layer`).
+- Cửa sổ "Độ mờ đục…" của lớp giờ là "Hòa trộn và độ mờ đục…" và xem trước thay đổi trên khung vẽ trong khi bạn chỉnh (Hủy sẽ hoàn lại).
+- Tài liệu dùng chế độ hòa trộn, cắt hoặc mặt nạ được lưu với phiên bản tệp mới hơn và không mở được trong các phiên bản Chickxel cũ hơn (tài liệu không dùng chúng không bị ảnh hưởng).
+
+![Cửa sổ Hòa trộn và độ mờ đục với danh sách chế độ hòa trộn](https://1000pro-1997.github.io/Chickxel/assets/changelog/blend-modes.png)
+
+### Chế độ màu chỉ mục: sửa một màu trong bảng màu và hình vẽ đổi theo
+- Chỉnh sửa > Chế độ màu có thể chuyển tài liệu sang màu chỉ mục. Hình vẽ chỉ được lưu bằng bảng màu tài liệu (tối đa 256 màu), và vẽ bằng bất kỳ màu nào khác sẽ bắt về màu gần nhất trong bảng màu.
+- Nhấp đúp một ô trong bảng màu tài liệu ở đầu bảng màu sắc để đổi màu của nó; mọi thứ vẽ bằng màu đó thay đổi trên tất cả lớp và khung hình trong một bước hoàn tác. Kéo các ô để sắp xếp lại.
+- Khi chuyển đổi, chọn bảng màu từ chính các màu của hình vẽ, từ số màu đã giảm, hoặc từ một bảng màu ứng dụng của bạn, kèm dithering tùy chọn.
+- Bảng màu tài liệu được lưu trong tệp và có thể sao chép sang hoặc từ các bảng màu ứng dụng.
+
+![Bảng màu tài liệu của một tài liệu màu chỉ mục](https://1000pro-1997.github.io/Chickxel/assets/changelog/indexed-color.png)
+
+### Làm sạch bảng màu
+- Xem mỗi màu được bao nhiêu pixel dùng, rồi xóa màu không dùng, gộp các màu tương tự hoặc sắp xếp theo sắc độ (Chỉnh sửa > Chế độ màu > Làm sạch bảng màu…).
+
+### Xuất PNG chỉ mục và nhập PNG bảng màu
+- Tài liệu màu chỉ mục xuất sheet và PNG từng khung hình dưới dạng PNG chỉ mục (bảng màu) ở 1, 2, 4 hoặc 8 bit, với số ô khớp bảng màu tài liệu. Bạn có thể tắt việc này trong cửa sổ xuất.
+- Xuất GIF dùng bảng màu tài liệu làm bảng màu chung.
+- Mở một PNG bảng màu sẽ tạo tài liệu màu chỉ mục với bảng màu đó.
+
+### Hitbox và điểm hành động (vùng)
+- Tài liệu vẽ giờ có thể chứa các vùng có tên: hộp dùng làm hitbox, và điểm dùng làm điểm hành động như đầu nòng súng hoặc vị trí tay. Với công cụ Vùng mới, kéo trên chỗ trống của khung vẽ để tạo vùng, kéo vùng để di chuyển, và kéo một góc để đổi kích thước (bắt theo pixel; vùng có thể nằm ngoài khung vẽ).
+- Hình dạng của vùng được đặt theo từng khung hình bằng khóa. Một khóa giữ từ khung hình của nó đến khóa kế tiếp, và "Không có từ khung hình này" cho phép hitbox chỉ tồn tại ở các khung hình tấn công. Vùng đi theo khi bạn thêm, di chuyển hoặc nhân bản khung hình, và khi bạn đổi kích thước, lật hoặc xoay khung vẽ.
+- Khung hình·Lớp > Vùng (hitbox, điểm hành động)… mở cửa sổ để sửa tên, loại, màu, dữ liệu người dùng và tọa độ, cùng phần giữa 9-slice và điểm xoay tùy chọn. Dòng thời gian đánh dấu các khung hình có khóa của vùng đang chọn. Xem > Hiện vùng bật tắt lớp phủ.
+- Vùng, tag và lớp có thể mang dữ liệu người dùng (văn bản tự do để mã game của bạn đọc).
+- Xuất: `meta.slices` và `data` của tag/lớp trong JSON định dạng Aseprite, các đối tượng BoxCollider2D dạng trigger (được clip di chuyển và bật tắt theo từng khung hình) và đối tượng điểm trong prefab Unity, cùng các nút Area2D, CollisionShape2D và Marker2D đi theo khung hình đang hiện trong cảnh Godot.
+
+![Hitbox và điểm hành động trên khung vẽ cùng cửa sổ Vùng](https://1000pro-1997.github.io/Chickxel/assets/changelog/regions.png)
+
+### Xuất tilemap sang Tiled, Unity và Godot
+- Tệp > Xuất có lựa chọn engine mới, Tiled. Các lớp tilemap được ghi thành bản đồ JSON của Tiled (.tmj) kèm tileset (.tsj + PNG sheet ô).
+- Khi chọn Unity hoặc Godot, bạn có thể bật "Xuất cả tilemap". Unity nhận sprite của sheet ô, tài nguyên tile và một prefab có Grid và các Tilemap; Godot (4.3 trở lên) nhận một tài nguyên TileSet và một cảnh có các nút TileMapLayer.
+- Lật và xoay, ô lớn, ô động, tầng tự do, nhiều tileset, và tầng ẩn hoặc bán trong suốt đều được chuyển sang, nên bản đồ trong engine trông giống trong Chickxel.
+- Lề trong của ô và kéo dài mép cho sheet ô giúp không lộ đường nối giữa các ô trong engine.
+- "Xuất tileset…" trong trình quản lý tileset chỉ xuất một tileset mà không kèm bản đồ.
+- Xuất lại vẫn giữ guid và tham chiếu của Unity.
+- Quy tắc ô tự động và hình va chạm không được xuất (bản đồ chứa các ô kết quả).
+
+![Tùy chọn xuất tilemap trong cửa sổ Xuất](https://1000pro-1997.github.io/Chickxel/assets/changelog/tilemap-export.png)
+
+### Xuất và chuyển đổi bằng dòng lệnh
+- Xuất mà không cần mở cửa sổ, từ terminal, tệp batch hoặc CI: `Chickxel export <file|folder>…`. Không chỉ định định dạng thì nó tạo danh sách xuất đã lưu trong từng dự án (cùng kết quả như xuất trong ứng dụng, gồm cả tệp tilemap Tiled, Unity và Godot cho các hàng đã bật xuất tilemap); với `--format` (sheet, png, jpg, tga, bmp, atlas, frames, gif, apng, json, unity, godot, godot-scene, mp4) thì nó ghi riêng định dạng đó vào thư mục `--out`. Có sẵn `--scale`, `--tag`, `--frames`, `--recursive`, `--on-save`, `--dry-run`, `--quiet`, `--json` và `--log`, và tài liệu hoạt ảnh (.chickxel-anim) cũng được chấp nhận.
+- `Chickxel pixelate <image|folder>… --preset <name|file>` chuyển đổi cả thư mục ảnh bằng một thiết lập sẵn Pixel hóa (PNG hoặc .chickxel). `--list-presets` hiện các tên và `--export-preset` ghi một thiết lập sẵn ra tệp để dùng trên máy tính khác. Thiết lập sẵn tự tối ưu có giới hạn thời gian có thể cho kết quả hơi khác nhau giữa các lần chạy (`--list-presets` đánh dấu chúng); hãy đặt `"Seconds"` thành 0 trong tệp thiết lập sẵn khi bạn cần kết quả giống nhau mọi lần.
+- Mã thoát là 0 (thành công), 1 (có thứ thất bại hoặc bị bỏ qua) và 2 (dùng sai). Các hàng có vị trí xuất đã lưu trỏ ra ngoài thư mục dự án chỉ được ghi khi có `--allow-outside`. `Chickxel --help` giải thích cách chạy từ từng shell.
+
+### Xuất hàng loạt thư mục
+- Tệp > Xuất hàng loạt thư mục…: tìm các dự án trong một thư mục (tùy chọn cả thư mục con) và tạo các danh sách xuất đã lưu của chúng trong một lần. Mỗi tệp hiện số hàng xuất của nó; chọn những tệp bạn muốn rồi chạy, có thanh tiến độ, nút hủy, tóm tắt kết quả và danh sách lỗi.
+
+![Cửa sổ Xuất hàng loạt thư mục](https://1000pro-1997.github.io/Chickxel/assets/changelog/batch-export.png)
+
+### Timelapse quá trình vẽ
+- Ghi lại quá trình vẽ và xuất thành GIF, APNG hoặc MP4 (**Tệp > Xuất timelapse…**). Khi đang ghi, mỗi lần tài liệu thay đổi sẽ giữ lại một ảnh chụp của khung hình đang sửa, và các thao tác đã hoàn tác không có trong video.
+- Trong cửa sổ xuất, đặt tổng thời lượng (giây) hoặc thời gian mỗi khung hình (ms), tỷ lệ, thời gian giữ khung hình cuối và nền (trong suốt hoặc một màu), rồi kiểm tra kết quả ở bản xem trước. MP4 cần ffmpeg.
+- Bản ghi được lưu bên trong tệp dự án (.chickxel) — tối đa 4,000 ảnh chụp và 16 MB; vượt mức đó thì được tỉa thưa đều. Nó không nằm trong tệp có thể chỉnh sửa tải lên Thư viện.
+- Việc ghi mặc định tắt vì làm tệp dự án lớn hơn. Bật cho một tài liệu trong cửa sổ xuất (nơi bạn cũng có thể xóa bản ghi của nó), hoặc cho mọi tài liệu mới trong **Tùy chọn > Chung > Timelapse**.
+
+![Cửa sổ Xuất timelapse](https://1000pro-1997.github.io/Chickxel/assets/changelog/timelapse.png)
+
+### Tài liệu chưa từng lưu được giữ làm bản sao khôi phục
+- Tài liệu mới bạn chưa lưu, và ảnh đã nhập chưa lưu thành .chickxel, giờ được lưu riêng vào thư mục cài đặt của ứng dụng mỗi khi bạn ngừng sửa. Nếu ứng dụng đóng bất ngờ (sập, buộc thoát, mất điện), lần khởi động sau sẽ đề nghị khôi phục các tài liệu đang mở.
+- Tài liệu bạn đóng mà không lưu cũng được giữ, mặc định trong 7 ngày. Khôi phục hoặc xóa chúng trong Tệp > Xem bản sao khôi phục….
+- Tài liệu được khôi phục mở ra như tài liệu mới chưa từng lưu, nên không tệp nào bị ghi đè cho đến khi bạn chọn nơi lưu.
+- Tắt tính năng hoặc đổi thời gian lưu giữ trong Tùy chọn > Chung > Khôi phục (mặc định bật).
+- Khi một lỗi buộc ứng dụng phải thoát, các tài liệu đã sửa mà nó lưu lúc đó giờ hiện trong cùng cửa sổ này ở lần khởi động sau.
+
+![Cửa sổ Bản sao khôi phục](https://1000pro-1997.github.io/Chickxel/assets/changelog/recovery.png)
+
+### Bút hình dạng: chọn nhiều hình, rồi ngẫu nhiên hoặc theo thứ tự
+- Các ô hình bắt đầu bằng ô xáo trộn cho tất cả hình, được chọn mặc định. Nhấp một hình để chỉ dùng hình đó, hoặc Ctrl+nhấp (⌘ trên Mac) để chọn nhiều hình, kể cả những hình không nằm cạnh nhau.
+- **Thứ tự** (Ngẫu nhiên hoặc Theo thứ tự) giờ chỉ quyết định cách chọn con dấu kế tiếp trong số các hình đã chọn. Đây là một cài đặt chung cho bút hình dạng và cũng dùng được với các bộ đã nhận; thứ tự "Đã chọn" cũ đã bị bỏ.
+
+### Trò chuyện AI: một cuộc trò chuyện xuyên suốt mọi AI, bộ chọn mô hình mới
+- AI và mô hình giờ được chọn trong một bộ chọn: tìm kiếm tất cả mô hình, chọn AI ở bên trái và mô hình của nó ở bên phải, rồi đặt **Mức suy nghĩ** (Claude và Codex) bằng thanh trượt ở dưới cùng.
+- Nút của bộ chọn hiện AI, mô hình và mức suy nghĩ (ví dụ "Claude Opus 4.8 Trung bình"), và một vòng tròn bên cạnh đầy dần theo lượng ngữ cảnh của cuộc trò chuyện đã dùng. Rê chuột lên nó để xem số token và hạn mức sử dụng 5 giờ và hằng tuần của bạn (Claude và Codex).
+- Chuyển AI giữa chừng vẫn giữ nguyên cuộc trò chuyện. AI mới nhận bản tóm tắt những gì nó chưa thấy, và chuyển trở lại sẽ tiếp tục phiên riêng của AI đó.
+- Các AI bạn chưa đăng nhập hiện nút **Đăng nhập** (hoặc Cài đặt / Kết nối) trong bộ chọn thay cho các mô hình.
+- Các cuộc trò chuyện cũ của mọi AI nằm trong một danh sách cho biết AI và mô hình nào trả lời sau cùng. Các cuộc trò chuyện có sẵn được gộp tự động.
+- Các ô AI trong những thẻ công cụ (Xưởng chế tạo, Mô hình 3D, VFX …) dùng cùng bộ chọn này.
+- Các ô AI đó giờ mở sẵn. Nếu bạn đóng một ô, nó vẫn đóng ở lần sau bạn mở công cụ đó cho đến khi bạn mở lại.
+
+![Bộ chọn AI và mô hình trong trò chuyện AI](https://1000pro-1997.github.io/Chickxel/assets/changelog/ai-model-picker.png)
+
+### AI đặt các biến thể cùng loại vào skin
+- Khi AI tạo một bộ những thứ cùng loại dùng chung khung hình, chẳng hạn năm loại cây trồng với bốn giai đoạn lớn mỗi loại, nó vẽ các giai đoạn một lần làm khung hình và đặt mỗi biến thể vào skin riêng, nên dòng thời gian không còn dài thêm theo từng biến thể.
+- Yêu cầu mẫu mới trong phần trợ giúp của trò chuyện AI: sprite sinh trưởng cho năm loại cây trồng, với các giai đoạn là khung hình và mỗi loại cây một skin.
+
+### Trình quản lý tài nguyên gộp thành một màn hình, cập nhật được kiểm tra mỗi ngày một lần
+- Các thẻ Đã cài đặt, Cửa hàng và Cập nhật của Trình quản lý tài nguyên được gộp thành một màn hình. Duyệt cửa hàng trên trang web bằng Duyệt cửa hàng trên thanh công cụ; Mở trong Chickxel trên trang web mở một cửa sổ chỉ có gói đó, nơi bạn xem bản xem trước, chi tiết và cài đặt nó. Sau khi cài, tài nguyên được chọn trong Trình quản lý tài nguyên.
+- Tài nguyên có phiên bản mới hơn hiện điều đó ở hàng của chúng và có nút cập nhật trong phần chi tiết. Thanh phía trên danh sách cài tất cả cùng lúc bằng Cập nhật tất cả (có tiến độ và hủy) và bỏ qua những tài nguyên bạn đã sửa sau khi nhận.
+- Bật Tự động cập nhật (mặc định tắt) để cài phiên bản mới của các tài nguyên bạn chưa sửa sau lần kiểm tra hằng ngày; bạn sẽ được báo những gì đã cập nhật.
+- Cập nhật được tự kiểm tra tối đa mỗi ngày một lần (khi khởi động, khi mở Trình quản lý tài nguyên, và trong thẻ Xưởng chế tạo cùng Trình tạo hiệu ứng). Nhấn Kiểm tra cập nhật để kiểm tra ngay. Khi không có gì mới, một lần kiểm tra chỉ tốn một yêu cầu.
+- Tài nguyên đã cài có trên cửa hàng trực tuyến (đã nhận, có sẵn hoặc do bạn đăng) có nút **Mở trên trang web** mở trang của chúng trên chickxel.com.
+
+### Thêm hiệu ứng vào một số khung hình chỉ tính lại các khung hình đó
+- Thêm, đổi hoặc xóa một hiệu ứng chỉ phủ một số khung hình giờ chỉ tính lại những khung hình có kết quả thay đổi, trên khung vẽ, ảnh thu nhỏ của dòng thời gian và bản xem trước trong cửa sổ hiệu ứng. Các khung hình khác giữ hình đã tính xong.
+- Hiệu ứng vẽ các khung hình khác, như Bóng lưu ảnh, vẫn tính lại mọi khung hình khi một hiệu ứng mà chúng nhìn thấy thay đổi. Chỉ đổi riêng bóng lưu ảnh thì chỉ tính lại các khung hình của nó.
+
+### Pixel hóa: nút Làm sạch dừng lượt làm sạch đang chạy
+- Khi một lượt làm sạch hoặc tối ưu đang chạy, nút Làm sạch màu xanh lá cạnh danh sách thiết lập sẵn chuyển thành nút Dừng màu đỏ; nhấp vào để dừng lượt chạy, kể cả các thiết lập sẵn còn lại.
+
+### Các sửa lỗi và cải tiến khác
+- Trò chuyện AI: mở cuộc trò chuyện không còn để lại "Đang kiểm tra…" ở tiêu đề và nút "Cuộc trò chuyện mới" bị tắt sau khi việc kiểm tra đăng nhập đã xong. Tiêu đề hiện tài khoản đã đăng nhập, và "Cuộc trò chuyện mới" mở danh sách các cuộc trò chuyện cũ.
+- Mở một hình có tệp .meta của Unity chứa dấu ngoặc không khớp không còn bị treo trong khi bộ nhớ cứ tăng.
+- Một GIF khai báo kích thước khung hình bất khả thi giờ được báo là tệp hỏng thay vì gây ra lỗi không mong muốn.
+
 ## v1.14.175 (2026-12-26)
 
 ### VFX (beta)

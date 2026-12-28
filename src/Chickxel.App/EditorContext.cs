@@ -84,6 +84,8 @@ public enum ToolKind
     LassoFill,
     /// <summary>문지르기: 픽셀을 끄는 방향으로 밀거나(새 색 없음) 색을 섞어 펴 바른다.</summary>
     Smudge,
+    /// <summary>영역: 히트박스(상자)·액션 포인트(점)를 끌어 만들고 옮기고 크기를 바꾼다(문서의 영역 목록 — <see cref="Chickxel.Core.Model.Region"/>).</summary>
+    Region,
 }
 
 /// <summary>
@@ -824,6 +826,8 @@ public sealed partial class EditorContext : IDisposable
     private void RaiseCurrentChanged()
     {
         _layerMode = (IsModelSelected, IsTilemapSelected);
+        // 타임랩스는 편집 중인 프레임을 찍는다
+        if (Project is { } project) project.Timelapse.Frame = _frame;
         CurrentChanged?.Invoke(this, EventArgs.Empty);
     }
 
@@ -2188,9 +2192,10 @@ public sealed partial class EditorContext : IDisposable
 
     /// <summary>레이어 하나의 그리기에 영향을 주는 상태(이름·잠금 같은 것은 빠짐).</summary>
     private readonly record struct LayerRenderState(Layer Layer, LayerKind Kind, Layer? Parent, bool Visible, byte Opacity,
-        IReadOnlyList<LayerEffect> Effects, Point Offset, Size PartSize, Skin? Shown)
+        IReadOnlyList<LayerEffect> Effects, Point Offset, Size PartSize, Skin? Shown, LayerBlendMode Blend, bool Clip, bool Mask)
     {
-        public static LayerRenderState Of(Layer l) => new(l, l.Kind, l.Parent, l.Visible, l.Opacity, l.Effects, l.PartOffset, l.PartSize, l.ActiveSkin);
+        public static LayerRenderState Of(Layer l) => new(l, l.Kind, l.Parent, l.Visible, l.Opacity, l.Effects, l.PartOffset, l.PartSize, l.ActiveSkin,
+            l.BlendMode, l.ClipToBelow, l.IsMask);
 
         /// <summary>효과 목록 말고는 같은지.</summary>
         public bool SameExceptEffects(LayerRenderState other) => this with { Effects = other.Effects } == other;

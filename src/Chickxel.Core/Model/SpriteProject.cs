@@ -273,6 +273,7 @@ public sealed partial class SpriteProject
         foreach (var (layer, pivot) in src.LayerPivots) copy.LayerPivots[layer] = pivot;
         foreach (var (part, shift) in src.PartShifts) copy.PartShifts[part] = shift;
         foreach (var (layer, pose) in src.ModelPoses) copy.ModelPoses[layer] = pose;
+        copy.CopiedFrom = src;
         return copy;
     }
 
@@ -573,11 +574,13 @@ public sealed partial class SpriteProject
             _strokeOverflowChanged = false;
             _strokeOverflowBefore = null;
         }
+        bool conformed = ConformStroke(s);
         var patch = PixelPatch.Create(s.Before, s.Image);
         if (patch is null)
         {
             s.Image.CopyFrom(s.Before);
             if (s.Created) _cels.Remove(s.Key);
+            if (conformed) NotifyChanged(ProjectChange.Pixels, markDirty: false);
             return false;
         }
         History.Push(new CelStrokeCommand(this, label, s, patch));
@@ -630,11 +633,14 @@ public sealed partial class SpriteProject
         CommitOpenStrokes();
         _modelPreview = null;
         var before = Snapshot.Capture(this);
+        var regionFrames = RegionFrameOrder();
         _editDepth++;
         try
         {
             action();
+            FollowRegionFrames(regionFrames);
             change |= RelayoutChildren();
+            ConformEdit(before);
         }
         catch
         {
@@ -854,6 +860,11 @@ public sealed partial class SpriteProject
         if (upper.Kind != LayerKind.Normal || lower.Kind != LayerKind.Normal)
             throw new InvalidOperationException(DomainStrings.Project_CannotMergePartGroup);
         if (upper.SkinList.Count > 1 || lower.SkinList.Count > 1) throw new InvalidOperationException(DomainStrings.Project_CannotMergeSkins);
+        if (upper.IsMask)
+        {
+            MergeMaskDown(index);
+            return;
+        }
         Edit(DomainStrings.Project_MergeDown, ProjectChange.Layers | ProjectChange.Pixels, () =>
         {
             // 효과(잔상)가 위 레이어의 다른 프레임 셀을 볼 수 있으므로 셀을 바꾸기 전에 모두 그려 둔다. 셀이 없어도 글씨처럼 원본 없이 그리는 효과가 켜진 프레임은 빈 그림에 그린다.
@@ -872,7 +883,7 @@ public sealed partial class SpriteProject
                 var lowerKey = new CelKey(lower, key.Frame, null);
                 var bottom = _cels.GetValueOrDefault(lowerKey);
                 var merged = bottom?.Clone() ?? new PixelImage(_width, _height);
-                merged.Composite(image, dx, dy, upper.Opacity);
+                merged.Composite(image, dx, dy, upper.Opacity, upper.BlendMode, atop: ClipsOnto(upper, lower));
                 if (_overflow.TryGetValue(key, out var upperOverflow))
                 {
                     var (cel, overflow) = MergeOverflow(lowerKey, merged, upperOverflow, upper.Opacity);
@@ -1491,6 +1502,7 @@ public sealed partial class SpriteProject
             _width = width;
             _height = height;
             MapCanvasPivots(Map);
+            MapRegionRects(r => Rectangle.FromLTRB(MapX(r.Left), MapY(r.Top), MapX(r.Right), MapY(r.Bottom)));
             ShiftTilemaps(image.X, image.Y);
             // 프레임 칸 테두리: 그림 가장자리에서 같은 픽셀 수(그림 바깥 여백만큼 더하고, 캔버스 밖으로 잘린 만큼 뺌).
             if (sliced)
@@ -1631,6 +1643,7 @@ public sealed partial class SpriteProject
             _width = probe.Width;
             _height = probe.Height;
             MapCanvasPivots(pivotMap);
+            MapRegionRects(partRectMap);
         });
     }
 
@@ -1775,9 +1788,17 @@ public sealed partial class SpriteProject
         (Skin Skin, string Name)[]? Skins, Skin? ActiveSkin, IReadOnlyList<LayerEffect> Effects, GroupLayout? AutoLayout,
         TilemapData? Tiles, ModelObject? Model)
     {
+        /// <summary>블렌드 모드·클리핑·마스크(<see cref="Layer.HasBlending"/>).</summary>
+        public LayerBlendMode BlendMode { get; init; }
+        public bool ClipToBelow { get; init; }
+        public bool IsMask { get; init; }
+
         public static LayerState Of(Layer l) => new(l, l.Name, l.Visible, l.Locked, l.Opacity, l.Kind, l.Parent,
             l.PartSize, l.PartOffset, l.Pivot, l.PartBorder, l.PartSourceRect,
-            l.IsTilemap ? null : l.SkinList.Select(s => (s, s.Name)).ToArray(), l.ActiveSkin, l.Effects, l.AutoLayout, l.Tiles, l.Model);
+            l.IsTilemap ? null : l.SkinList.Select(s => (s, s.Name)).ToArray(), l.ActiveSkin, l.Effects, l.AutoLayout, l.Tiles, l.Model)
+        {
+            BlendMode = l.BlendMode, ClipToBelow = l.ClipToBelow, IsMask = l.IsMask,
+        };
 
         /// <summary>
         /// 상태를 되돌린다. 지금 스킨(착장)은 실행취소 대상이 아니므로 스킨 목록 구성이 같으면 지금 고른 스킨을 그대로 두고,
@@ -1789,6 +1810,9 @@ public sealed partial class SpriteProject
             Layer.Visible = Visible;
             Layer.Locked = Locked;
             Layer.Opacity = Opacity;
+            Layer.BlendMode = BlendMode;
+            Layer.ClipToBelow = ClipToBelow;
+            Layer.IsMask = IsMask;
             Layer.Kind = Kind;
             Layer.Parent = Parent;
             Layer.PartSize = PartSize;
@@ -1850,6 +1874,9 @@ public sealed partial class SpriteProject
                 _sprite = p.Sprite.Clone(),
                 _export = p.Export.Clone(),
                 _tilesets = p._tilesets.ToArray(),
+                _colorMode = p._colorMode,
+                _palette = p._palette,
+                _annotations = AnnotationState.Capture(p),
             };
         }
 
@@ -1901,6 +1928,8 @@ public sealed partial class SpriteProject
             p.Export.CopyFrom(_export);
             p._tilesets.Clear();
             foreach (var kv in _tilesets) p._tilesets[kv.Key] = kv.Value;
+            RestoreIndexed(p);
+            _annotations.Restore(p);
         }
 
         public ProjectChange SizeChange(Snapshot other)

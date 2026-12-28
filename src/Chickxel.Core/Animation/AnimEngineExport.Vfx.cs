@@ -15,6 +15,12 @@ public enum AnimVfxExportNoteKind
     HiddenWithOwner,
     /// <summary>Unity: 파티클은 플레이 모드에서만 움직인다(Animation 창에서 시간을 옮겨 보면 멈춘 모습).</summary>
     UnityPlayMode,
+    /// <summary>Unity 치킥셀 런타임: 플레이 모드에서 치킥셀과 같게 돌고, Animation 창에서는 시간을 앞으로 옮길 때만 대강 보인다(뒤로 옮기면 처음부터).</summary>
+    UnityRuntime,
+    /// <summary>Unity 치킥셀 런타임: 잔상 방출기(<see cref="AnimVfxExportNote.Vfx"/>의 방출기)는 주인 스프라이트 텍스처가 Read/Write여야 보인다.</summary>
+    ActorReadable,
+    /// <summary>Godot에는 아직 치킥셀 런타임이 없어 픽셀 프레임으로 내보낸다.</summary>
+    GodotNoRuntime,
     /// <summary>Godot: VFX를 켜고 끄는 것은 AnimationPlayer 메서드 트랙이라 재생할 때만 된다(편집기에서 시간을 옮겨 보면 안 됨).</summary>
     GodotMethodTracks,
     /// <summary>Godot: 거리 방출(<see cref="AnimVfxExportNote.Vfx"/>의 방출기)을 이 애니메이션에서 붙는 점이 움직인 평균 빠르기로 초당 방출로 바꿨다.</summary>
@@ -52,6 +58,8 @@ public static partial class AnimEngineExport
         public GodotVfxScene? Godot { get; set; }
         /// <summary>픽셀 프레임으로 구운 것(<see cref="AnimVfxMode.Pixels"/>일 때만).</summary>
         public VfxPixels? Pixels { get; set; }
+        /// <summary>치킥셀 런타임으로 쓴 것(<see cref="AnimVfxMode.Runtime"/>, Unity일 때만).</summary>
+        public VfxRuntimeAsset? Runtime { get; set; }
     }
 
     /// <summary>장면의 VFX들(VFX 오브젝트 → 애니메이션 차례대로 효과). 켜진 효과만, 주인이 있는 것만.</summary>
@@ -71,9 +79,17 @@ public static partial class AnimEngineExport
 
     private static string VfxFolder(string folder, string name) => Path.Combine(folder, name + VfxFolderSuffix);
 
-    /// <summary>VFX 파일 경로(Unity는 .meta까지): 엔진 파티클이면 VFX 내보내기 파일, 픽셀 프레임이면 VFX마다 아틀라스 PNG.</summary>
+    /// <summary>
+    /// VFX 파일 경로(Unity는 .meta까지): 치킥셀 런타임이면 런타임 한 벌과 VFX마다 효과 이진 파일, 엔진 파티클이면 VFX 내보내기 파일, 픽셀 프레임이면 VFX마다 아틀라스 PNG.
+    /// </summary>
     private static IEnumerable<string> VfxOutputPaths(AnimScene scene, string folder, string name, AnimEngine engine, AnimVfxMode mode)
     {
+        mode = EffectiveVfxMode(engine, mode);
+        if (mode == AnimVfxMode.Runtime)
+        {
+            foreach (var f in RuntimeOutputPaths(scene, folder, name)) yield return f;
+            yield break;
+        }
         var sub = VfxFolder(folder, name);
         foreach (var p in VfxParts(scene))
         {
@@ -96,17 +112,21 @@ public static partial class AnimEngineExport
 
     /// <summary>
     /// 다른 VFX 방식으로 써 두었던 VFX 파일(이번에 쓴 <paramref name="written"/>에 없는 것 — Unity <c>.meta</c>, Godot <c>.import</c>까지)을 지우고,
-    /// VFX 폴더가 비면 폴더(Unity는 폴더 <c>.meta</c>도)를 지운다.
+    /// VFX 폴더가 비면 폴더(Unity는 폴더 <c>.meta</c>도)를 지운다. 치킥셀 런타임 한 벌(다른 내보내기도 씀)은 두고 VFX 폴더의 효과 파일만 지운다.
     /// </summary>
     private static void DeleteOtherVfxMode(AnimScene scene, string folder, string name, AnimEngine engine, AnimVfxMode mode, IReadOnlyList<string> written)
     {
         var keep = new HashSet<string>(written, StringComparer.OrdinalIgnoreCase);
-        var other = mode == AnimVfxMode.Pixels ? AnimVfxMode.Particles : AnimVfxMode.Pixels;
-        foreach (var path in VfxOutputPaths(scene, folder, name, engine, other))
+        var runtime = UnityRuntimeFolder(folder);
+        foreach (var other in Enum.GetValues<AnimVfxMode>())
         {
-            if (keep.Contains(path)) continue;
-            File.Delete(path);
-            if (engine == AnimEngine.Godot) File.Delete(path + ".import");
+            if (EffectiveVfxMode(engine, other) == mode) continue;
+            foreach (var path in VfxOutputPaths(scene, folder, name, engine, other))
+            {
+                if (keep.Contains(path) || path.StartsWith(runtime, StringComparison.OrdinalIgnoreCase)) continue;
+                File.Delete(path);
+                if (engine == AnimEngine.Godot) File.Delete(path + ".import");
+            }
         }
         var sub = VfxFolder(folder, name);
         if (Directory.Exists(sub) && !Directory.EnumerateFileSystemEntries(sub).Any())
@@ -119,23 +139,37 @@ public static partial class AnimEngineExport
     /// <summary>
     /// 엔진으로 옮기며 VFX가 달라지는 점: VFX마다 엔진 내보내기 안내(Godot "AnimationPlayer가 켬"은 여기서는 애니메이션이 켜므로 뺌),
     /// 오브젝트·부모가 VFX가 남아 있는 동안 꺼지는 것, 미리 보는 법. VFX가 없거나 픽셀 프레임(<see cref="AnimVfxMode.Pixels"/> — 치킥셀 그대로)이면 빈 목록.
+    /// 치킥셀 런타임(<see cref="AnimVfxMode.Runtime"/>)은 잔상 방출기의 Read/Write 안내와 미리 보는 법(Godot는 아직 없어 픽셀 프레임으로 — 그 안내만).
     /// </summary>
-    public static IReadOnlyList<AnimVfxExportNote> VfxNotes(AnimScene scene, AnimEngine engine, AnimVfxMode mode = AnimVfxMode.Pixels)
+    public static IReadOnlyList<AnimVfxExportNote> VfxNotes(AnimScene scene, AnimEngine engine, AnimVfxMode mode = AnimVfxMode.Runtime)
     {
         var notes = new List<AnimVfxExportNote>();
-        if (mode == AnimVfxMode.Pixels) return notes;
         var parts = VfxParts(scene);
         if (parts.Count == 0) return notes;
-        foreach (var p in parts)
+        if (mode == AnimVfxMode.Runtime && engine == AnimEngine.Godot)
         {
-            var converted = engine == AnimEngine.Godot ? GodotEffect(scene, p).Converted : [];
-            foreach (var n in engine == AnimEngine.Godot ? VfxGodotExport.Notes(p.Fx) : VfxUnityExport.Notes(p.Fx))
-            {
-                if (n.Kind == VfxExportNoteKind.AnimationPlayerStarts) continue;
-                bool timed = n.Kind == VfxExportNoteKind.DistanceIgnored && converted.Contains(n.Emitter);
-                notes.Add(new AnimVfxExportNote(p.Label, timed ? AnimVfxExportNoteKind.DistanceAsTime : AnimVfxExportNoteKind.Vfx, n));
-            }
+            notes.Add(new AnimVfxExportNote("", AnimVfxExportNoteKind.GodotNoRuntime));
+            return notes;
         }
+        if (mode == AnimVfxMode.Pixels) return notes;
+        if (mode == AnimVfxMode.Runtime)
+        {
+            foreach (var p in parts)
+                foreach (var e in p.Fx.Emitters)
+                    if (e.Enabled && e.Texture == VfxBuiltinTextures.Actor)
+                        notes.Add(new AnimVfxExportNote(p.Label, AnimVfxExportNoteKind.ActorReadable, new VfxExportNote(VfxExportNoteKind.ActorSkipped, e.Name)));
+        }
+        else
+            foreach (var p in parts)
+            {
+                var converted = engine == AnimEngine.Godot ? GodotEffect(scene, p).Converted : [];
+                foreach (var n in engine == AnimEngine.Godot ? VfxGodotExport.Notes(p.Fx) : VfxUnityExport.Notes(p.Fx))
+                {
+                    if (n.Kind == VfxExportNoteKind.AnimationPlayerStarts) continue;
+                    bool timed = n.Kind == VfxExportNoteKind.DistanceIgnored && converted.Contains(n.Emitter);
+                    notes.Add(new AnimVfxExportNote(p.Label, timed ? AnimVfxExportNoteKind.DistanceAsTime : AnimVfxExportNoteKind.Vfx, n));
+                }
+            }
         var scenes = new Dictionary<int, AnimScene>();
         AnimScene Of(int action) => action == scene.ActiveAction || action < 0 ? scene
             : scenes.TryGetValue(action, out var s) ? s : scenes[action] = scene.WithAction(action);
@@ -146,7 +180,8 @@ public static partial class AnimEngineExport
                 : Enumerable.Range(0, scene.Actions.Count).Any(a => HiddenEarly(Of(a), p));
             if (hidden) notes.Add(new AnimVfxExportNote(p.Label, AnimVfxExportNoteKind.HiddenWithOwner));
         }
-        notes.Add(new AnimVfxExportNote("", engine == AnimEngine.Godot ? AnimVfxExportNoteKind.GodotMethodTracks : AnimVfxExportNoteKind.UnityPlayMode));
+        notes.Add(new AnimVfxExportNote("", mode == AnimVfxMode.Runtime ? AnimVfxExportNoteKind.UnityRuntime
+            : engine == AnimEngine.Godot ? AnimVfxExportNoteKind.GodotMethodTracks : AnimVfxExportNoteKind.UnityPlayMode));
         return notes;
     }
 

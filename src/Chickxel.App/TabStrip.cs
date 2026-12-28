@@ -113,8 +113,9 @@ public sealed class TabStrip : Border
     /// <summary>
     /// 탭 하나를 끝에 더한다(글자·그림 중 하나는 있어야 함). 돌려주는 값 = 탭 번호.
     /// <paramref name="iconAfter"/>면 그림이 글자 뒤의 작은 표시(예: 작업 중 점, <see cref="SetIconVisible"/>로 켜고 끔).
+    /// <paramref name="name"/>은 그림만 있는 탭의 이름(<see cref="Ui.Named{T}"/> — 풍선 맨 위 굵은 줄, <paramref name="tip"/>은 그 아래 설명).
     /// </summary>
-    public int Add(string? text, TabIconPainter? icon = null, string? tip = null, bool iconAfter = false)
+    public int Add(string? text, TabIconPainter? icon = null, string? tip = null, bool iconAfter = false, string? name = null)
     {
         if (text is null && icon is null) throw new ArgumentException(UiStrings.S_TabStrip_Add_0D472C8D06, nameof(text));
         int index = _tabs.Count;
@@ -169,12 +170,17 @@ public sealed class TabStrip : Border
         };
         box.PointerEntered += (_, _) => { _hover = index; UpdateVisuals(); };
         box.PointerExited += (_, _) => { if (_hover == index) _hover = -1; UpdateVisuals(); };
+        if (name is not null) box.Named(name);
         box.Tip(tip);
         _tabs.Add(new Tab(box, label, reserve, iconView));
         _row.Children.Add(box);
         UpdateVisuals();
         return index;
     }
+
+    /// <summary>선 아이콘만 있는 탭: <paramref name="name"/>은 풍선 맨 위 굵은 줄, <paramref name="tip"/>은 그 아래 설명. 돌려주는 값 = 탭 번호.</summary>
+    public int Add(VectorIcon icon, string name, string? tip = null)
+        => Add(null, (g, area, brush) => VectorIcons.Draw(g, icon, area, 14, brush), tip, name: name);
 
     /// <summary>탭 하나의 도움말 풍선(null = 탭 줄 전체 도움말을 씀).</summary>
     public TabStrip SetTip(int index, string? tip)

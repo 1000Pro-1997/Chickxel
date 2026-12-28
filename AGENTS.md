@@ -20,8 +20,18 @@
 
 - 새로 뜨는 창(대화상자·설정 창·묻는 상자)에서 Enter를 확인·적용·올리기·저장·닫기 같은 동작에 연결하지 않습니다. 사용자가 그 창에 따로 시킨 경우만 예외입니다.
   - `DialogBase`의 단추는 기본 단추(`IsDefault`)가 없고, 창을 열 때 결과 단추에 초점을 두지 않습니다. 동작은 단추를 눌러야만 일어나고 Esc는 취소입니다.
-  - 확인 단추 하나뿐인 알림 상자(`Ui.Info`·`Ui.Error` 등)만 Enter·Esc로 닫힙니다.
+  - 메시지 상자(`Ui.Ask`·`Ui.Info`·`Ui.Error` 등 — 예/아니요·확인/취소를 묻는 상자 포함)는 예외로, 확인(예)에 초점을 둬 **Enter = 확인(예), Esc = 취소(아니요)**입니다(사용자 요청).
   - 입력 칸 안의 Enter(숫자·이름 확정, 검색, 채팅 보내기)와 캔버스 모드의 Enter(변형 적용 등)는 이 규칙과 상관없습니다.
+
+## 한/영 입력
+
+- 글 입력란이 있는 화면을 새로 만들거나 고칠 때마다 그 칸에서 **한/영 전환과 한글 조합이 되는지** 확인합니다. 여러 번 되풀이된 문제입니다(VFX 탭 AI 칸 등).
+  - 확인: `dotnet build src/Chickxel.App -c Release` 뒤 `dotnet run --project tools/ImeCheck -- <탭 이름>`(실제 키보드·마우스를 보내므로 사용자가 작업 중이면 먼저 묻고 돌림). 못 돌리면 그 사실을 알립니다.
+- 안 되는 까닭(Windows, Avalonia 11.3)과 피하는 법:
+  - 입력란 포커스를 받은 뒤 그 창에 입력기 문맥이 없음 → `ImeRefresh`가 포커스를 다시 줘 되살림. 이 일과 Avalonia의 입력기 연결은 낮은 우선순위로 미뤄 도므로, **입력보다 높은 우선순위(`Render`·`Normal`·`Send`)로 계속 도는 타이머·반복 `Post`를 두지 않습니다**. 미리보기 재생 같은 상시 타이머는 기본 우선순위(`new DispatcherTimer()` = Background)로 둡니다.
+  - 포커스를 바깥 컨트롤(AutoCompleteBox 등)에 먼저 주면 입력기가 바깥 상자에 붙음 → 안쪽 `TextBox`에 바로 포커스를 줍니다(`InputDialog` 참고).
+  - 입력란(`TextBox`)에는 `InputMethod.SetIsInputMethodEnabled(…, false)`를 쓰지 않습니다(캔버스처럼 입력란이 아닌 컨트롤만 끄고, 글을 받을 때 켬).
+  - 루트 키 처리기(`AddRootHandler(KeyDownEvent, …)` 등)는 포커스가 `TextBox`면 키를 건드리지 않고 돌려보냅니다(`e.Handled`를 세우지 않음).
 
 ## 설정 항목은 묶음 상자로
 
@@ -83,7 +93,13 @@
 ## 업데이트 내역은 14개 언어로
 
 - 새 버전 절은 영어 `CHANGELOG.md`(원본)·한국어 `CHANGELOG.ko.md`에 쓰고, 같은 절을 `CHANGELOG.zh-Hans.md`·`CHANGELOG.zh-Hant.md`·`CHANGELOG.ja.md`·`CHANGELOG.es.md`·`CHANGELOG.pt-BR.md`·`CHANGELOG.de.md`·`CHANGELOG.fr.md`·`CHANGELOG.ru.md`·`CHANGELOG.tr.md`·`CHANGELOG.id.md`·`CHANGELOG.vi.md`·`CHANGELOG.th.md` 맨 위(설명 문장 아래)에도 번역해 더합니다. 버전 머리 `## vX.Y.Z (날짜)`와 `###`·`-` 형식은 그대로, 메뉴·단추 이름은 그 언어의 앱 번역(`src/Chickxel.App/Localization/Languages/<코드>.csv`)과 같은 글자로 씁니다.
-- 새 기능 움짤을 업데이트 내역에 넣으라고 하면 GuideShots 움짤(`ClipShots`)을 GIF로 `docs/assets/changelog/<이름>.gif`에 찍고, 그 기능 소제목의 세부 목록 아래(빈 줄 뒤)에 `![설명](https://1000pro-1997.github.io/Chickxel/assets/changelog/<이름>.gif)` 한 줄을 넣습니다. 14개 언어 모두 같은 주소로 넣고 설명만 그 언어로 씁니다(`check-changelogs.py`가 주소·파일을 봄). 릴리스 설명·앱 업데이트 창·디스코드 공지가 그 움짤을 보여 줍니다.
+- 새 기능 움짤을 업데이트 내역에 넣으라고 하면 GuideShots 움짤(`ClipShots`, 업데이트 내역에만 쓰는 것은 `ChangelogClips`)을 GIF로 `docs/assets/changelog/<이름>.gif`에 찍고, 그 기능 소제목의 세부 목록 아래(빈 줄 뒤)에 `![설명](https://1000pro-1997.github.io/Chickxel/assets/changelog/<이름>.gif)` 한 줄을 넣습니다. 14개 언어 모두 같은 주소로 넣고 설명만 그 언어로 씁니다(`check-changelogs.py`가 주소·파일을 봄). 릴리스 설명·앱 업데이트 창·디스코드 공지가 그 움짤을 보여 줍니다.
+
+## 예시 그림은 칙셀 병아리로
+
+- 업데이트 내역·가이드·홈페이지에 새로 넣는 예시 그림·움짤의 캐릭터는 대표 캐릭터인 칙셀 병아리(`docs/assets/mascot/` — 기본 `chick-original`과 기사·닌자·화가·팔레트 같은 변형)를 씁니다. 장면마다 **상황에 맞는 변형**을 고릅니다(공격 애니메이션 = 기사 병아리, 그리는 과정 = 연필·화가 병아리, 팔레트 = 팔레트 병아리 등).
+- 맞는 변형이 없으면 같은 화풍·팔레트(외곽선 #5A3D00 · 몸 #FFD84A · 부리·발 #FF8A2A)로 새로 만듭니다.
+- 칼 같은 소품은 다른 그림에서 가져오지 않고 병아리 화풍의 점 그림으로 직접 그립니다.
 
 ## 측정 결과 정리
 

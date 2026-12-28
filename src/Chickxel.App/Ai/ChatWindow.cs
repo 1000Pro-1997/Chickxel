@@ -451,6 +451,8 @@ public sealed partial class ChatWindow : Window
         if (_shutdown) return;
         _picker.Refresh();
         bool current = ReferenceEquals(link, CurrentLink);
+        // 머리줄은 지금 AI의 연결을 늘 따른다 — 확인 화면을 보던 AI가 쓸 수 있게 되어 아래에서 대화로 넘어갈 때도("확인 중…"과 꺼진 "새 대화"가 남지 않게).
+        if (current) RefreshHeader();
         if (link.Readiness == AiReadiness.Ready && ReferenceEquals(link, _setupShown))
         {
             if (!current)
@@ -462,11 +464,7 @@ public sealed partial class ChatWindow : Window
             }
             if (_opened) ShowChat();
         }
-        else if (current)
-        {
-            RefreshHeader();
-            if (_opened && link.Readiness != AiReadiness.Ready && ReferenceEquals(_body.Child, _conv.Root) && link.Readiness != AiReadiness.Checking) ShowCurrent();
-        }
+        else if (current && _opened && link.Readiness != AiReadiness.Ready && ReferenceEquals(_body.Child, _conv.Root) && link.Readiness != AiReadiness.Checking) ShowCurrent();
     }
 
     /// <summary>머리줄 상태 글·새 대화 단추를 지금 AI에 맞춘다(도움말 칸은 AI와 상관없이 늘 열 수 있다).</summary>

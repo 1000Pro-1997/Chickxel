@@ -39,7 +39,7 @@ public class AnimVfxExportTests
     };
 
     /// <summary>칼(효과 5~12프레임) + 자식 VFX 오브젝트 Boom(20프레임에 켜짐).</summary>
-    private static (AnimScene Scene, AnimObject Sword, AnimEffect Effect) Scene()
+    internal static (AnimScene Scene, AnimObject Sword, AnimEffect Effect) Scene()
     {
         var sword = new AnimObject { Name = "Sword", Frames = [new PixelImage(4, 1)], FrameDurations = [100] };
         sword.Frames[0].Set(0, 0, new Color32(255, 0, 0));
@@ -210,8 +210,8 @@ public class AnimVfxExportTests
         using var dir = new TempDir();
         var (scene, sword, effect) = Scene();
         var boom = scene.Objects[1];
-        var written = AnimEngineExport.Export(scene, dir.Path, "hero", AnimEngine.Unity);
-        Assert.Equal(written.Order(), AnimEngineExport.OutputPaths(scene, dir.Path, "hero", AnimEngine.Unity).Order());
+        var written = AnimEngineExport.Export(scene, dir.Path, "hero", AnimEngine.Unity, vfx: AnimVfxMode.Pixels);
+        Assert.Equal(written.Order(), AnimEngineExport.OutputPaths(scene, dir.Path, "hero", AnimEngine.Unity, AnimVfxMode.Pixels).Order());
         // VFX마다 아틀라스 한 장(+ 스프라이트 칸 .meta)만 — 파티클 프리팹은 없음
         var sheet = Path.Combine(dir.Path, "hero_VFX", "fx_" + effect.Id + "_frames.png");
         var boomSheet = Path.Combine(dir.Path, "hero_VFX", "obj_" + boom.Id + "_frames.png");
@@ -248,7 +248,7 @@ public class AnimVfxExportTests
         Assert.True(Regex.Matches(sprites, "time:").Count > 1);
 
         // 다시 내보내도 같은 guid·프리팹
-        AnimEngineExport.Export(scene, dir.Path, "hero", AnimEngine.Unity);
+        AnimEngineExport.Export(scene, dir.Path, "hero", AnimEngine.Unity, vfx: AnimVfxMode.Pixels);
         Assert.Equal(guid, UnityMeta.Read(UnityMeta.GetMetaPath(sheet)).Guid);
         Assert.Equal(prefab, File.ReadAllText(prefabPath));
     }
@@ -317,7 +317,7 @@ public class AnimVfxExportTests
         {
             var particles = AnimEngineExport.Export(scene, dir.Path, "hero", engine, vfx: Particles);
             Assert.Contains(Path.Combine(sub, "fx_" + effect.Id + (engine == AnimEngine.Unity ? ".prefab" : ".tscn")), particles);
-            var pixels = AnimEngineExport.Export(scene, dir.Path, "hero", engine);
+            var pixels = AnimEngineExport.Export(scene, dir.Path, "hero", engine, vfx: AnimVfxMode.Pixels);
             Assert.Equal(pixels.Where(p => p.StartsWith(sub, StringComparison.Ordinal)).Order(), Directory.GetFiles(sub).Order());
             particles = AnimEngineExport.Export(scene, dir.Path, "hero", engine, vfx: Particles);
             Assert.Equal(particles.Where(p => p.StartsWith(sub, StringComparison.Ordinal)).Order(), Directory.GetFiles(sub).Order());

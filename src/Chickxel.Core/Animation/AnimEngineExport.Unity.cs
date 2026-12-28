@@ -21,13 +21,15 @@ public static partial class AnimEngineExport
     private static bool UnityExact(AnimEase ease) => true;
 
     /// <summary>원본 스프라이트의 피벗이 오브젝트 피벗과 다를 때 SpriteRenderer를 옮겨 다는 자식 오브젝트 이름(겹치면 숫자).</summary>
-    private const string RendererChildName = "Sprite";
+    internal const string RendererChildName = "Sprite";
 
     /// <summary>Unity 에셋을 쓴다. 아틀라스 PNG(<c>{name}.png</c>)를 썼으면 true(모든 프레임이 원본 스프라이트를 쓰면 쓰지 않고 false).</summary>
-    /// <param name="vfx">써 둔 VFX: 엔진 파티클(<see cref="WriteUnityVfx"/>)은 주인 오브젝트의 맨 앞 자식 프리팹으로, 픽셀 프레임(<see cref="WritePixelVfx"/>)은
-    /// 맨 위 오브젝트 아래 SpriteRenderer 오브젝트로 넣는다.</param>
-    private static bool ExportUnity(List<Take> takes, string folder, string name, AnimSourceSprites? sources, List<VfxPart> vfx)
+    /// <param name="vfx">써 둔 VFX: 치킥셀 런타임(<see cref="WriteRuntimeVfx"/>)은 주인 오브젝트의 자식 노드(ChickxelVfx 컴포넌트)로, 엔진 파티클(<see cref="WriteUnityVfx"/>)은
+    /// 주인 오브젝트의 맨 앞 자식 프리팹으로, 픽셀 프레임(<see cref="WritePixelVfx"/>)은 맨 위 오브젝트 아래 SpriteRenderer 오브젝트로 넣는다.</param>
+    /// <param name="events">이벤트 마커 계획(<see cref="PlanEvents"/> — 없으면 null): 받는 스크립트·소리 파일을 쓰고 클립에 이벤트를, 프리팹 맨 위에 스크립트를 넣는다.</param>
+    private static bool ExportUnity(List<Take> takes, string folder, string name, AnimSourceSprites? sources, List<VfxPart> vfx, EventPlan? events = null)
     {
+        var eventAssets = events is null ? default : WriteUnityEvents(events, folder);
         // 프리팹 모습·스프라이트 단위는 첫 애니메이션(엔진의 기본 상태)으로
         var first = takes[0].Scene;
         double ppu = first.PixelsPerUnit > 0 ? first.PixelsPerUnit : SpriteSettings.DefaultPixelsPerUnit;
@@ -61,8 +63,9 @@ public static partial class AnimEngineExport
         // 칸을 넓혀(2 × 한쪽에 가장 많은 VFX 렌더러 + 1) 뒤 VFX · 그림 · 앞 VFX 차례로 둔다(VFX 오브젝트는 자기 칸의 앞쪽)
         var particles = vfx.Where(p => p.Unity is not null).ToList();
         var pixels = vfx.Where(p => p.Pixels is not null).ToList();
+        var runtime = vfx.Where(p => p.Runtime is not null).ToList();
         var usedNames = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
-        foreach (var p in particles)
+        foreach (var p in particles.Concat(runtime))
         {
             if (items.FirstOrDefault(i => i.Object.Id == p.OwnerId) is not { } owner) continue;
             if (!usedNames.TryGetValue(owner.Path, out var used))
@@ -74,13 +77,14 @@ public static partial class AnimEngineExport
         }
         var rootNames = new HashSet<string>(items.Where(i => i.Parent is null).Select(i => i.Name), StringComparer.Ordinal);
         foreach (var p in pixels) p.NodeName = ProjectExport.Unique(rootNames, PixelNodeName(p, ProjectExport.CleanSpriteName));
-        int reserve = pixels.Count > 0 ? PixelReserve(pixels) : particles.Count == 0 ? 0 : particles.Max(p => p.Unity!.Renderers.Count);
+        int reserve = pixels.Count > 0 ? PixelReserve(pixels) : runtime.Count > 0 ? PixelReserve(runtime) : particles.Count == 0 ? 0 : particles.Max(p => p.Unity!.Renderers.Count);
         int stride = 2 * reserve + 1;
         // 그리는 차례: 장면처럼 깊이(첫 애니메이션 0프레임의 세계 z — 카메라 쪽이 앞) 다음 계층 차례. Unity는 정렬 순서가 z보다 먼저라 순서에 담는다.
         var rank = items.OrderBy(i => DrawDepth(first, i.Object, 0)).ThenBy(i => i.Order).Select((i, n) => (i.Object.Id, n)).ToDictionary(x => x.Id, x => x.n);
         int SpriteOrder(Item item) => rank[item.Object.Id] * stride + reserve;
         int VfxOrder(VfxPart p, Item owner) => rank[owner.Object.Id] * stride + (p.Effect is { Front: false } ? 0 : reserve + 1);
         int PixelOrder(VfxPart p) => rank[p.OwnerId] * stride + PixelSlot(pixels, p, reserve);
+        int RuntimeOrder(VfxPart p) => rank[p.OwnerId] * stride + PixelSlot(runtime, p, reserve);
         var refs = new Dictionary<string, SpriteRef>();
         bool wroteAtlas = atlas.Sprites.Count > 0;
         if (wroteAtlas)
@@ -91,6 +95,8 @@ public static partial class AnimEngineExport
             doc.Sprite.Mode = SpriteMode.Multiple;
             doc.Sprite.PixelsPerUnit = (float)ppu;
             doc.Sprite.FilterMode = TextureFilter.Point;
+            // 치킥셀 런타임의 잔상 방출기는 주인 스프라이트 픽셀을 읽으므로 Read/Write를 켬
+            if (runtime.Any(UsesActor)) doc.Sprite.Readable = true;
             // 피벗: 잘라 낸 칸 기준 0~1, 아래 왼쪽 원점(칸 밖이어도 됨 — Unity Custom 피벗)
             foreach (var s in atlas.Sprites)
                 doc.Slices.Add(new Slice(s.Name, s.Rect, new Pivot(s.PivotX / s.Rect.Width, 1 - s.PivotY / s.Rect.Height)));
@@ -111,7 +117,8 @@ public static partial class AnimEngineExport
         for (int a = 0; a < takes.Count; a++)
         {
             var take = takes[a];
-            var clip = UnityClip(take, a, ppu, SpriteAt, RendererPath, particles, pixels, first, prefabItems);
+            var clip = UnityClip(take, a, ppu, SpriteAt, RendererPath, particles, pixels, runtime, first, prefabItems);
+            if (events is not null) clip = clip with { Events = UnityClipEvents(take, events, eventAssets.Sounds) };
             var clipPath = Path.Combine(folder, take.ClipFile + ProjectExport.ClipExtension);
             var clipGuid = UnityAssetWriter.EnsureMeta(clipPath, g => UnityAssetWriter.NativeMeta(g, 7400000));
             UnityAssetWriter.WriteIfChanged(clipPath, UnityAssetWriter.GenerateClip(clip));
@@ -142,6 +149,11 @@ public static partial class AnimEngineExport
                 alpha = 1;
             }
             var prefabs = particles.Where(p => p.OwnerId == o.Id).Select(p => UnityNested(p, first, ppu, VfxOrder(p, item))).ToList();
+            // 치킥셀 런타임 노드: 불투명도는 그림이 있는 가장 가까운 조상(자기 포함)의 SpriteRenderer, 잔상은 효과면 주인·VFX 오브젝트면 부모의 그림
+            long? RendererId(Item? of) => of is { Object.Frames.Count: > 0 } ? UnityAssetWriter.Id("renderer", RendererPath(of)) : null;
+            long? alphaFrom = item.SelfAndAncestors().Select(RendererId).FirstOrDefault(id => id is not null);
+            foreach (var p in runtime.Where(p => p.OwnerId == o.Id))
+                children.Add(UnityRuntimeNode(p, first, ppu, RuntimeOrder(p), alphaFrom, RendererId(p.Effect is null ? item.Parent : item)));
             return new UnityAssetWriter.Node(item.Name, NodeActiveAt(first, o, 0),
                 (float)(V(AnimProperty.PositionX) / ppu), (float)(-V(AnimProperty.PositionY) / ppu),
                 ownRenderer, sprite, SpriteOrder(item), children,
@@ -158,7 +170,7 @@ public static partial class AnimEngineExport
 
         var prefabPath = Path.Combine(folder, name + ProjectExport.PrefabExtension);
         UnityAssetWriter.EnsureMeta(prefabPath, UnityAssetWriter.PrefabMeta);
-        UnityAssetWriter.WriteIfChanged(prefabPath, UnityAssetWriter.GeneratePrefab(root, ProjectExport.SpriteMaterial(prefabPath), controllerGuid));
+        UnityAssetWriter.WriteIfChanged(prefabPath, UnityAssetWriter.GeneratePrefab(root, ProjectExport.SpriteMaterial(prefabPath), controllerGuid, eventAssets.Script));
         return wroteAtlas;
     }
 
@@ -174,12 +186,12 @@ public static partial class AnimEngineExport
 
     /// <summary>
     /// 애니메이션 하나의 클립: 위치·회전·크기 곡선, 알파, 스프라이트 바꾸기, 켜짐(그 애니메이션의 길이·되풀이), VFX(엔진 파티클 <paramref name="particles"/>·
-    /// 픽셀 프레임 <paramref name="pixels"/>). 알파·스프라이트는 <paramref name="rendererPath"/>(SpriteRenderer를 단 오브젝트 — 옮겨 단 자식이 있으면 그 자식)에 건다.
+    /// 픽셀 프레임 <paramref name="pixels"/>·치킥셀 런타임 <paramref name="runtime"/>). 알파·스프라이트는 <paramref name="rendererPath"/>(SpriteRenderer를 단 오브젝트 — 옮겨 단 자식이 있으면 그 자식)에 건다.
     /// 클립에 없는 값은 Animator(Write Defaults)가 프리팹 값(첫 애니메이션 0프레임 — <paramref name="prefab"/>: 오브젝트 id마다 첫 애니메이션의 항목)으로 되돌리므로,
     /// 이 애니메이션에서 움직이지 않아도 프리팹과 다른 값이면 고정 곡선으로 넣는다(애니메이션마다 다른 그림 태그·한 키로 정한 자리 등).
     /// </summary>
     private static UnityAssetWriter.Clip UnityClip(Take take, int action, double ppu, Func<AnimScene, AnimObject, int, SpriteRef?> spriteAt, Func<Item, string> rendererPath,
-        IReadOnlyList<VfxPart> particles, IReadOnlyList<VfxPart> pixels, AnimScene first, IReadOnlyDictionary<string, Item> prefab)
+        IReadOnlyList<VfxPart> particles, IReadOnlyList<VfxPart> pixels, IReadOnlyList<VfxPart> runtime, AnimScene first, IReadOnlyDictionary<string, Item> prefab)
     {
         var scene = take.Scene;
         double fps = Fps(scene);
@@ -231,6 +243,7 @@ public static partial class AnimEngineExport
             }
         }
         UnityVfxCurves(take, action, particles, vectors, floats);
+        UnityRuntimeCurves(take, action, runtime, floats);
         var positions = new List<UnityAssetWriter.PositionCurve>();
         UnityPixelCurves(take, action, pixels, ppu, sprites, positions, floats);
         return new UnityAssetWriter.Clip(take.Name, take.Loop, (float)fps, sprites, positions, (float)end, vectors, floats);

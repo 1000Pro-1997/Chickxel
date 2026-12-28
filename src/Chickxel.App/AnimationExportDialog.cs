@@ -38,8 +38,8 @@ internal sealed class AnimationExportDialog : DialogBase
     private readonly CheckBox _smoothEdges = Ui.Check(UiStrings.Anim_ExportSmooth, false).Tip(UiStrings.Anim_ExportSmoothTip);
     private readonly CheckBox _inBetween = Ui.Check(UiStrings.Anim_ExportInBetween, true).Tip(UiStrings.Anim_ExportInBetweenTip);
     private readonly Control _lookGroup;
-    /// <summary>엔진 줄의 VFX: 옮기는 방식(픽셀 프레임·엔진 파티클 — <see cref="AnimVfxMode"/> 차례)과 엔진 파티클로 옮기며 달라지는 점(VFX가 있는 엔진 줄만).</summary>
-    private readonly ComboBox _vfxMode = Ui.Combo(0, UiStrings.Anim_VfxModePixels, UiStrings.Anim_VfxModeParticles);
+    /// <summary>엔진 줄의 VFX: 옮기는 방식(치킥셀 런타임·픽셀 프레임·엔진 파티클 — <see cref="AnimVfxMode"/> 차례)과 엔진 파티클로 옮기며 달라지는 점(VFX가 있는 엔진 줄만).</summary>
+    private readonly ComboBox _vfxMode = Ui.Combo(0, UiStrings.Anim_VfxModeRuntime, UiStrings.Anim_VfxModePixels, UiStrings.Anim_VfxModeParticles);
     private readonly TextBlock _vfxNotes = new() { Foreground = AppTheme.DimTextBrush, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 0) };
     private readonly Control _vfxGroup;
     private readonly TextBlock _result = new() { Foreground = AppTheme.DimTextBrush, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis, MaxWidth = 620 };
@@ -375,6 +375,9 @@ internal sealed class AnimationExportDialog : DialogBase
                     => n.Name + ": " + t.Replace("{emitter}", v.Emitter, StringComparison.Ordinal),
                 AnimVfxExportNoteKind.HiddenWithOwner => UiStrings.FormatAnim_VfxNote_HiddenWithOwner(name: n.Name),
                 AnimVfxExportNoteKind.UnityPlayMode => UiStrings.Anim_VfxNote_UnityPlayMode,
+                AnimVfxExportNoteKind.UnityRuntime => UiStrings.Anim_VfxNote_UnityRuntime,
+                AnimVfxExportNoteKind.ActorReadable => UiStrings.FormatAnim_VfxNote_ActorReadable(name: n.Name, emitter: n.Vfx?.Emitter ?? ""),
+                AnimVfxExportNoteKind.GodotNoRuntime => UiStrings.Anim_VfxNote_GodotNoRuntime,
                 AnimVfxExportNoteKind.GodotMethodTracks => UiStrings.Anim_VfxNote_GodotMethodTracks,
                 AnimVfxExportNoteKind.DistanceAsTime => UiStrings.FormatAnim_VfxNote_DistanceAsTime(name: n.Name, emitter: n.Vfx?.Emitter ?? ""),
                 _ => null,

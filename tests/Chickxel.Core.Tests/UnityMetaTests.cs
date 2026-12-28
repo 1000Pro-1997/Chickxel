@@ -350,4 +350,46 @@ public class UnityMetaTests
         var loaded = ProjectIO.Load(ms, null).Sprite;
         Assert.Equal((TextureFilter.Bilinear, TextureCompressionChoice.HighQuality, 512, 80, 3), (loaded.FilterMode, loaded.Compression, loaded.MaxTextureSize, loaded.CompressionQuality, loaded.ExtrudeEdges));
     }
+
+    // ───────────── 망가진 메타(남이 준 파일 방어) ─────────────
+
+    private const string Guid32 = "0123456789abcdef0123456789abcdef";
+
+    /// <summary>
+    /// 흐름 괄호의 짝이 맞지 않는 메타(매핑 안의 <c>]</c>, 시퀀스 안의 <c>}</c>)도 읽기가 끝난다 — 그 글자에서 한 글자도 나아가지 못해 끝없이 돌며 메모리를 잡던 자리.
+    /// PNG 옆의 <c>.meta</c>는 그림을 열 때마다 읽는다.
+    /// </summary>
+    [Theory]
+    [InlineData("{x: 0, y:] 0.5, z: 0}")]
+    [InlineData("{x: 0.25, ] y: 0.5}")]
+    [InlineData("{]")]
+    [InlineData("[1, } 2]")]
+    [InlineData("[}")]
+    [InlineData("[{a: ]}, }]")]
+    public void Parse_MismatchedFlowBrackets_Finishes(string value)
+    {
+        var info = UnityMeta.Parse($"guid: {Guid32}\nTextureImporter:\n  spritePivot: {value}\n  spritePixelsToUnits: 32\n");
+        Assert.Equal(Guid32, info.Guid);
+        Assert.Equal(32f, info.PixelsPerUnit);
+    }
+
+    /// <summary>아주 깊이 겹친 메타는 스택을 넘치지 않고 값 없는 메타로 읽힌다(guid는 글에서 따로 찾음).</summary>
+    [Theory]
+    [InlineData("flow-sequence")]
+    [InlineData("flow-mapping")]
+    [InlineData("indent")]
+    [InlineData("sequence")]
+    public void Parse_NestedTooDeep_IsReadAsEmpty_NotAStackOverflow(string kind)
+    {
+        string body = kind switch
+        {
+            "flow-sequence" => "  userData: " + new string('[', 200_000) + "\n",
+            "flow-mapping" => "  userData: " + string.Concat(Enumerable.Repeat("{a: ", 100_000)) + "\n",
+            "indent" => string.Concat(Enumerable.Range(1, 3000).Select(i => new string(' ', i + 1) + "a:\n")),
+            _ => "  userData:\n  " + string.Concat(Enumerable.Repeat("- ", 50_000)) + "x\n",
+        };
+        var info = UnityMeta.Parse($"guid: {Guid32}\nTextureImporter:\n  spritePixelsToUnits: 32\n{body}");
+        Assert.Equal(Guid32, info.Guid);
+        Assert.Empty(info.Sprites);
+    }
 }

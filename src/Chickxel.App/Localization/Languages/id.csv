@@ -776,6 +776,9 @@ UiStrings.Anim_ExportActionCount,"{0} animasi","{0} animation(s)"
 UiStrings.Anim_ExportResult,"Diekspor: {0}","Exported: {0}"
 UiStrings.Anim_ImportAnimations,Animasi,Animations
 UiStrings.Anim_ImportAnimationsTip,"Hanya tampilkan file animasi (.chickxel-anim). Klik dua kali untuk membukanya di sini.","Show only animation files (.chickxel-anim). Double-click one to open it here."
+UiStrings.Anim_ImportRecent,Terbaru,Recent
+UiStrings.Anim_ImportRecentTip,"File yang baru digunakan: yang ditambahkan atau dibuka di sini, lalu yang dibuka di layar Gambar. Klik dua kali untuk membuka; seret ke panggung atau tekan 'Tambah' untuk menambahkannya sebagai objek.","Recently used files: ones added or opened here, then ones opened in the Draw screen. Double-click to open; drag onto the stage or press 'Add' to add as an object."
+UiStrings.Anim_RecentEmpty,Tidak ada file terbaru.,No recent files.
 UiStrings.Anim_AllKeysRow,Semua,All
 UiStrings.Anim_Untitled,"Animasi baru","New animation"
 UiStrings.Anim_NewTab,"Animasi baru (tab baru)","New animation (new tab)"
@@ -3149,6 +3152,26 @@ UiStrings.RecipeParams_Settings,Pengaturan tertaut,Linked settings
 UiStrings.RecipeParams_SettingsHint,Pilih pengaturan efek yang diubah bersama oleh nilai ini. Satu parameter hanya dapat menautkan pengaturan dengan jenis yang sama.,Pick the effect settings this value changes together. One parameter can only link settings of the same kind.
 UiStrings.RecipeParams_Title,Parameter preset - {0},Preset parameters - {0}
 UiStrings.RecipeParams_UsedBy,Tertaut ke {0},Linked to {0}
+UiStrings.Recovery_Menu,Lihat salinan pemulihan…,View recovery copies…
+UiStrings.Recovery_Title,Salinan pemulihan,Recovery copies
+UiStrings.Recovery_CrashedIntro,Chickxel tertutup secara tidak terduga. Dokumen belum disimpan yang sedang terbuka dapat dipulihkan.,Chickxel closed unexpectedly. The unsaved documents that were open can be restored.
+UiStrings.Recovery_GroupCrashed,Terbuka saat aplikasi tertutup secara tidak terduga,Open when the app closed unexpectedly
+UiStrings.Recovery_GroupClosed,Ditutup tanpa disimpan,Closed without saving
+UiStrings.Recovery_Empty,Tidak ada salinan pemulihan.,There are no recovery copies.
+UiStrings.Recovery_RowInfo,{width}×{height} · {frames} frame · {time},{width}×{height} · {frames} frames · {time}
+UiStrings.Recovery_RowOriginal,File asli: {path},Original file: {path}
+UiStrings.Recovery_KeepNote,Dokumen yang dipulihkan dibuka sebagai dokumen baru yang belum pernah disimpan. Salinan yang tidak dipulihkan tetap ada di sini selama {days} hari (Preferensi > Umum > Pemulihan).,"Restored documents open as new, never-saved documents. Copies you don't restore stay here for {days} days (Preferences > General > Recovery)."
+UiStrings.Recovery_KeepNoteForever,Dokumen yang dipulihkan dibuka sebagai dokumen baru yang belum pernah disimpan. Salinan yang tidak dipulihkan tetap ada di sini sampai Anda menghapusnya (Preferensi > Umum > Pemulihan).,"Restored documents open as new, never-saved documents. Copies you don't restore stay here until you delete them (Preferences > General > Recovery)."
+UiStrings.Recovery_Delete,Hapus,Delete
+UiStrings.Recovery_DeleteTip,Menghapus salinan pemulihan dari dokumen yang dicentang. Tindakan ini tidak dapat diurungkan.,Deletes the recovery copies of the checked documents. This cannot be undone.
+UiStrings.Recovery_DeleteAsk,Hapus {count} salinan pemulihan? Tindakan ini tidak dapat diurungkan.,Delete {count} recovery copies? This cannot be undone.
+UiStrings.Recovery_Restored,{count} salinan pemulihan dipulihkan sebagai dokumen baru,Restored {count} recovery copies as new documents
+UiStrings.Recovery_Gone,"{name}: sudah dipulihkan di jendela lain, atau sudah dihapus.","{name}: already restored in another window, or deleted."
+UiStrings.Recovery_RestoreFailed,{name}: tidak dapat dipulihkan — {error},{name}: could not be restored — {error}
+UiStrings.Recovery_WriteFailed,Gagal menyimpan salinan pemulihan: {error},Recovery save failed: {error}
+UiStrings.Recovery_Prefs_Title,Pemulihan,Recovery
+UiStrings.Recovery_Prefs_Enable,Simpan salinan pemulihan untuk dokumen yang belum pernah disimpan,Keep recovery copies of never-saved documents
+UiStrings.Recovery_Prefs_Info,"Dokumen baru yang belum pernah disimpan, dan gambar impor yang belum disimpan sebagai .chickxel, disimpan terpisah ke folder pengaturan aplikasi setiap kali pengeditan berhenti sejenak (simpan otomatis hanya berlaku untuk file yang sudah pernah disimpan). Jika aplikasi tertutup secara tidak terduga, aplikasi menawarkan untuk memulihkannya saat dibuka kembali. Dokumen yang ditutup tanpa disimpan juga dapat dipulihkan dari File > Lihat salinan pemulihan… selama masa simpan; dengan masa simpan 0, salinan disimpan sampai Anda menghapusnya. Dokumen yang dipulihkan dibuka sebagai dokumen baru yang belum pernah disimpan.","Never-saved new documents, and imported images not yet saved as .chickxel, are saved separately to the app settings folder whenever editing pauses (autosave only covers files that were already saved). If the app closes unexpectedly, it offers to restore them the next time it starts. Documents closed without saving can also be restored from File > View recovery copies… during the retention period; with a retention period of 0 they are kept until you delete them. Restored documents open as new, never-saved documents."
 UiStrings.Refs_AddCanvas,Tambahkan kanvas saat ini,Add current canvas
 UiStrings.Refs_AddCanvas_Tip,"Menambahkan dokumen yang terbuka (layer yang terlihat) sebagai referensi. Dengan beberapa frame, animasi tetap dipertahankan.",Adds the open document (visible layers) as a reference. With several frames the animation is kept.
 UiStrings.Refs_AddFiles,Tambah file…,Add files…
@@ -4350,7 +4373,7 @@ UiStrings.S_PixelTools_SetLayer_2CB582875D,tersembunyi,hidden
 UiStrings.S_PixelTools_SetLayer_6917D3B1D2,"{0}: layer {1} ""{2}"" — {3}, opasitas {4}","{0}: layer {1} ""{2}"" — {3}, opacity {4}"
 UiStrings.S_PixelTools_SetLayer_A108A37060,"{0}: layer {1} ""{2}"" — tidak ada yang berubah","{0}: layer {1} ""{2}"" — nothing changed"
 UiStrings.S_PixelTools_SetLayer_E13C63FCCD,terlihat,visible
-UiStrings.S_PixelTools_SetLayer_F617978E39,"Setidaknya satu nilai yang diubah (name, visible, opacity, pivot_x, pivot_y, clear_frame_pivots) wajib diisi","At least one value to change (name, visible, opacity, pivot_x, pivot_y, clear_frame_pivots) is required"
+UiStrings.S_PixelTools_SetLayer_F617978E39,"Setidaknya satu nilai yang diubah (name, visible, opacity, blend, clip, mask, pivot_x, pivot_y, clear_frame_pivots) wajib diisi","At least one value to change (name, visible, opacity, blend, clip, mask, pivot_x, pivot_y, clear_frame_pivots) is required"
 UiStrings.S_PixelTools_SetPalette_72B3137A75,{0}: palet diatur ke {1} warna,{0}: palette set to {1} colors
 UiStrings.S_PixelTools_SetPalette_A5313A3F06,colors: harus berisi 1~256 entri (didapat: {0}),colors: must have 1~256 entries (got: {0})
 UiStrings.S_PixelTools_SetPalette_FD99906145,colors[{0}]: string warna wajib diisi,colors[{0}]: color string required
@@ -8115,9 +8138,9 @@ UiStrings.Prefs_Perf_DiskUsage,Sedang memakai {size},Using {size} now
 UiStrings.Prefs_Perf_DiskClear,Kosongkan cache disk,Clear disk cache
 UiStrings.Prefs_Perf_DiskClearTip,Menghapus semua bingkai yang disimpan di folder sementara. Bingkai dihitung ulang saat diperlukan.,Deletes all frames kept in the temporary folder. They are computed again when needed.
 UiStrings.Prefs_Perf_DiskInfo,"Saat bingkai yang sudah dihitung terdorong keluar dari anggaran memori (seperempat RAM, maksimal 2 GB), bingkai disimpan di folder sementara alih-alih dibuang, lalu dibaca alih-alih dihitung ulang saat dilihat lagi. Menghitung ulang bingkai dengan efek berat butuh ratusan ms; membacanya sekitar 1 ms. Jika melebihi batas, yang terlama dihapus lebih dulu, dan semuanya dihapus saat aplikasi ditutup. Gambar hasilnya sama.","When computed frames are pushed out of the memory budget (a quarter of RAM, up to 2 GB), they are kept in the temporary folder instead of being discarded and read back instead of recomputed when you see them again. Recomputing a frame with heavy effects takes hundreds of ms; reading it takes about 1 ms. Over the size limit the oldest are deleted first, and everything is deleted when the app closes. The resulting images are the same."
-UiStrings.Workspace_Vfx,VFX (beta),VFX (Beta)
+UiStrings.Workspace_Vfx,VFX,VFX
 UiStrings.Workspace_VfxTip,"Buat efek partikel (percikan, ledakan, sihir) untuk game engine lalu ekspor ke Unity, Godot, atau sprite sheet","Make particle effects (sparks, explosions, magic) for game engines and export them to Unity, Godot or a sprite sheet"
-UiStrings.Vfx_Title,VFX (beta),VFX (Beta)
+UiStrings.Vfx_Title,VFX,VFX
 UiStrings.Vfx_DefaultName,VFX baru,New VFX
 UiStrings.Vfx_NewName,VFX {number},VFX {number}
 UiStrings.Vfx_CopyName,{name} salinan,{name} copy
@@ -8480,6 +8503,9 @@ UiStrings.Usage_Hours,{hours} jam,{hours}-hour
 UiStrings.Usage_Weekly,Mingguan,Weekly
 UiStrings.Anim_VfxNote_HiddenWithOwner,"'{name}': jika objek atau induknya dimatikan saat efek masih tampil, mesin langsung menghapus VFX beserta partikelnya (Chickxel hanya menghentikan emisi dan membiarkan partikel memudar).","'{name}': if its object or a parent turns off while the effect is still showing, the engine removes the VFX at once, particles included (Chickxel only stops emission and lets the particles fade)."
 UiStrings.Anim_VfxNote_UnityPlayMode,"VFX dimasukkan sebagai prefab bersarang di bawah objeknya; klip animasi menyalakannya dan menghentikan emisinya. Partikel hanya bergerak di mode Play (saat menggeser waktu di jendela Animation, partikel diam).",VFX go in as nested prefabs under their objects; the animation clip turns them on and stops their emission. Particles move only in Play mode (scrubbing the Animation window shows them still).
+"UiStrings.Anim_VfxNote_UnityRuntime","VFX masuk sebagai node ChickxelVfx di bawah objeknya; klip animasi memulainya dan mengatur emisi. Di mode Play berjalan persis seperti Chickxel; menggeser waktu ke depan di jendela Animation hanya menampilkan perkiraan (menggeser ke belakang memulai ulang). Tepi tembus pandang tercampur sedikit lebih terang jika proyek memakai ruang warna linear.","VFX go in as ChickxelVfx nodes under their objects; the animation clip starts them and controls emission. In Play mode they run exactly like Chickxel; scrubbing the Animation window forward shows an approximation (scrubbing back restarts). Translucent edges blend a little lighter when the project uses the linear color space."
+"UiStrings.Anim_VfxNote_ActorReadable","'{name}' / '{emitter}': emitter bayangan sisa memerlukan Read/Write aktif pada tekstur sprite pemiliknya (Chickxel mengaktifkannya pada atlas yang ditulisnya).","'{name}' / '{emitter}': afterimage emitters need Read/Write enabled on the owner's sprite texture (Chickxel enables it on the atlas it writes)."
+"UiStrings.Anim_VfxNote_GodotNoRuntime","Godot belum punya runtime Chickxel, jadi VFX diekspor sebagai frame piksel (sama seperti Chickxel).","Godot has no Chickxel runtime yet, so VFX are exported as pixel frames (same as Chickxel)."
 UiStrings.Anim_VfxNote_GodotMethodTracks,"VFX dimasukkan sebagai instans scene di bawah objeknya; track metode AnimationPlayer memulai dan menghentikannya. Track metode hanya berjalan saat animasi diputar, bukan saat menggeser waktu di editor.","VFX go in as scene instances under their objects; method tracks of the AnimationPlayer start and stop them. Method tracks run only while the animation plays, not when scrubbing in the editor."
 UiStrings.Anim_VfxNote_DistanceAsTime,"'{name}' / '{emitter}': Godot tidak punya emisi berdasarkan jarak, jadi emisi berdasarkan waktu dengan laju dari rata-rata gerakannya di animasi ini.","'{name}' / '{emitter}': Godot has no emission by distance, so it emits over time at the rate its average movement in this animation gives."
 UiStrings.Vfx_ExportPixelTitle,Versi piksel,Pixel version
@@ -8504,9 +8530,791 @@ UiStrings.Pixelate_RunStop,Hentikan,Stop
 UiStrings.Pixelate_RunStopTip,"Menghentikan pembersihan dan optimasi yang sedang berjalan, termasuk preset yang tersisa.","Stops the cleanup and optimizing that are running now, including the remaining presets."
 UiStrings.Anim_VfxModePixels,"Frame piksel (sama seperti Chickxel)","Pixel frames (same as Chickxel)"
 UiStrings.Anim_VfxModeParticles,"Partikel mesin","Engine particles"
-UiStrings.Anim_VfxModeInfo,"Frame piksel: memanggang setiap VFX persis seperti yang digambar Chickxel, satu sprite per frame adegan, sehingga mesin menampilkan piksel yang sama (juga saat menggeser waktu di jendela Animation Unity atau editor Godot). Frame terikat pada animasi ini, jadi VFX tidak bisa diedit di mesin. Partikel mesin: mengubah setiap VFX menjadi sistem partikel mesin (Particle System dan Trail Renderer di Unity, GPUParticles2D dan Line2D di Godot). Bisa diedit di mesin dan bergerak halus, tetapi tampilannya berbeda dari Chickxel dan partikel hanya bergerak saat game berjalan.","Pixel frames: bakes each VFX exactly as Chickxel draws it, one sprite per scene frame, so the engine shows the same pixels (also when scrubbing the Unity Animation window or the Godot editor). The frames are fixed to this animation, so the VFX can't be edited in the engine. Engine particles: turns each VFX into the engine's particle systems (Unity Particle System and Trail Renderer, Godot GPUParticles2D and Line2D). You can edit it in the engine and it moves smoothly, but it looks different from Chickxel and particles move only while the game plays."
+"UiStrings.Anim_VfxModeRuntime","Runtime Chickxel (berjalan di engine, sama seperti Chickxel)","Chickxel runtime (runs in the engine, same as Chickxel)"
+"UiStrings.Anim_VfxModeInfo","Runtime Chickxel: menaruh simulasi partikel Chickxel (ChickxelVfxRuntime.dll) dan skrip ChickxelVfx sekali di proyek Unity (Assets/Chickxel/VfxRuntime) dan menulis berkas efek (.bytes) per VFX. Saat game berjalan ia menggambar piksel yang sama dengan Chickxel dari gerakan nyata objek, jadi bergerak di Chickxel dan di Unity terlihat sama (jejak dan pita ruang dunia juga tetap di tempat). Godot belum punya runtime dan mendapat frame piksel. Frame piksel: memanggang setiap VFX persis seperti yang digambar Chickxel, satu sprite per frame adegan, sehingga mesin menampilkan piksel yang sama (juga saat menggeser waktu di jendela Animation Unity atau editor Godot). Frame terikat pada animasi ini, jadi VFX tidak bisa diedit di mesin. Partikel mesin: mengubah setiap VFX menjadi sistem partikel mesin (Particle System dan Trail Renderer di Unity, GPUParticles2D dan Line2D di Godot). Bisa diedit di mesin dan bergerak halus, tetapi tampilannya berbeda dari Chickxel dan partikel hanya bergerak saat game berjalan.","Chickxel runtime: puts Chickxel's particle simulation (ChickxelVfxRuntime.dll) and the ChickxelVfx script into the Unity project once (Assets/Chickxel/VfxRuntime) and writes an effect file (.bytes) per VFX. While the game plays it draws the same pixels as Chickxel from the object's real motion, so moving in Chickxel and moving in Unity look the same (world-space trails and ribbons stay in place too). Godot has no runtime yet and gets pixel frames. Pixel frames: bakes each VFX exactly as Chickxel draws it, one sprite per scene frame, so the engine shows the same pixels (also when scrubbing the Unity Animation window or the Godot editor). The frames are fixed to this animation, so the VFX can't be edited in the engine. Engine particles: turns each VFX into the engine's particle systems (Unity Particle System and Trail Renderer, Godot GPUParticles2D and Line2D). You can edit it in the engine and it moves smoothly, but it looks different from Chickxel and particles move only while the game plays."
 UiStrings.ShapePen_AllShapes,Semua bentuk,All shapes
 UiStrings.ShapePen_AllShapesTip,"Menggunakan semua bentuk dalam set (bawaan). Klik ubin bentuk untuk hanya memakai bentuk itu, atau Ctrl+klik (⌘ di Mac) untuk memilih beberapa, bahkan yang tidak bersebelahan; cap lalu bergiliran di antara bentuk yang dipilih sesuai urutan yang ditentukan.","Uses every shape in the set (default). Click a shape tile to use only that shape, or Ctrl+click (⌘ on Mac) to pick several, even ones that are not next to each other; stamps then go through the picked shapes in the chosen order."
+UiStrings.Anim_OpenEngine,Buka file mesin game,Open engine file
+UiStrings.Anim_OpenEngineTip,"Membuka animasi dari prefab atau klip Unity, atau adegan Godot, sebagai animasi baru. File asli tidak diubah; menyimpan akan membuat file animasi Chickxel.","Opens the animation of a Unity prefab or clip, or a Godot scene, as a new animation. The original files are not changed; saving makes a Chickxel animation file."
+UiStrings.Anim_OpenUnity,Buka animasi Unity…,Open Unity animation…
+UiStrings.Anim_OpenGodot,Buka adegan Godot…,Open Godot scene…
+UiStrings.Anim_UnityFilter,"Prefab, klip, controller Unity","Unity prefab, clip, controller"
+UiStrings.Anim_GodotFilter,Adegan Godot,Godot scene
+UiStrings.Anim_EngineFilter,"Animasi mesin game (Unity, Godot)","Engine animation (Unity, Godot)"
+UiStrings.Anim_EngineOpening,Membuka {0}…,Opening {0}…
+UiStrings.Anim_EngineScanned,{0} file diperiksa,{0} files checked
+UiStrings.Anim_EngineNotes,"Dibuka, tetapi yang berikut tidak diimpor.","Opened, but these were not imported."
+UiStrings.Anim_EngineNotesMore,… dan {0} lainnya,… and {0} more
+UiStrings.Anim_EngineEvents,{0} event animasi tidak diimpor.,{0} animation events are not imported.
+UiStrings.FileBrowser_EngineBadge,"Animasi mesin game (Unity, Godot) — dibuka di tab Animasi sebagai animasi baru","Game engine animation (Unity, Godot) — opens in the Animation tab as a new animation"
+UiStrings.Aseprite_FileFilter,"Dokumen Aseprite (ASEPRITE, ASE)","Aseprite documents (ASEPRITE, ASE)"
+UiStrings.Aseprite_Opened,"{name} diimpor: {layers} layer, {frames} frame, {tags} tag, {width}×{height}. File asli dibiarkan apa adanya; menyimpan akan menulis file .chickxel baru.","Imported {name}: {layers} layers, {frames} frames, {tags} tags, {width}×{height}. The original is left as it is; saving writes a new .chickxel file."
+UiStrings.Aseprite_WarningsTitle,Impor Aseprite,Aseprite import
+UiStrings.Aseprite_Warnings,Beberapa hal di {name} tidak dapat diimpor apa adanya.,Some things in {name} could not be imported as they are.
+UiStrings.Blend_MenuGroup,"Campur, Kliping, Mask","Blending, Clipping, Mask"
+UiStrings.Blend_MenuSettings,Campur dan Opasitas…,Blending and Opacity…
+UiStrings.Blend_MenuClip,Kliping ke Layer di Bawah,Clip to Layer Below
+UiStrings.Blend_MenuMask,Gunakan sebagai Layer Mask,Use as Mask Layer
+UiStrings.Blend_MenuAddMask,Tambah Mask,Add Mask
+UiStrings.Blend_DialogTitle,Campur dan Opasitas Layer,Layer Blending and Opacity
+UiStrings.Blend_GroupBlend,Campur,Blending
+UiStrings.Blend_ModeLabel,Mode,Mode
+UiStrings.Blend_ModeInfo,"Cara layer ini (beserta anak-anaknya, jika ada) bercampur dengan gambar di bawahnya. Normal menutupinya, Kali menggelapkan, dan Layar mencerahkan. Jika layer induk opasitasnya diturunkan atau modenya bukan Normal, anak-anaknya hanya bercampur dengan gambar di dalam induk tersebut.","How this layer (with its children, if it has any) mixes with the picture below. Normal covers it, Multiply darkens and Screen lightens. When a parent layer has lowered opacity or a mode other than Normal, its children mix only with the picture inside that parent."
+UiStrings.Blend_GroupClipMask,Kliping dan mask,Clipping and mask
+UiStrings.Blend_ClipInfo,"Layer hanya tampil di tempat layer tanpa kliping terdekat di bawahnya (dasar) digambar. Layer yang dikliping berurutan memakai dasar yang sama, dan menyembunyikan dasar ikut menyembunyikannya. Untuk layer anak terbawah, dasarnya adalah gambar layer induk itu sendiri.","The layer shows only where the nearest non-clipped layer below it (the base) is drawn. Layers clipped in a row share the same base, and hiding the base hides them too. For the lowest child layer, the base is the parent layer's own picture."
+UiStrings.Blend_MaskCheck,Gunakan sebagai layer mask,Use as a mask layer
+UiStrings.Blend_MaskInfo,"Layer mask tidak digambar. Layer ini membuat layer tepat di bawahnya (beserta anak-anaknya) hanya tampil di tempat layer ini diwarnai. Area yang dihapus menyembunyikan layer dan area yang diwarnai menampilkannya (warnanya tidak berpengaruh). Opasitas adalah kekuatan mask, dan mematikan ikon mata menonaktifkan mask. Frame tempat mask tidak memiliki gambar tidak terkena mask.","A mask layer is not drawn. It lets the layer right below it (with its children) show only where this layer is painted. Erased areas hide the layer and painted areas reveal it (the color doesn't matter). Opacity is the mask strength, and turning off the eye turns the mask off. Frames where the mask has no picture are not masked."
+UiStrings.Blend_MaskUnused,"Layer mask tidak memakai mode campur atau kliping, dan opasitasnya adalah kekuatan mask.","A mask layer doesn't use the blend mode or clipping, and its opacity is the mask strength."
+UiStrings.Blend_ClipNoBase,"Tidak ada layer di bawah untuk dijadikan dasar kliping, jadi kliping tidak berpengaruh di sini.","There is no layer below to clip to, so clipping has no effect here."
+UiStrings.Blend_MaskAdded,"Layer mask ditambahkan di atas ""{0}"". Area yang dihapus akan disembunyikan.","Added a mask layer above ""{0}"". Erased areas will be hidden."
+UiStrings.Blend_Mode_Normal,Normal,Normal
+UiStrings.Blend_Mode_Multiply,Kali,Multiply
+UiStrings.Blend_Mode_Screen,Layar,Screen
+UiStrings.Blend_Mode_Overlay,Overlay,Overlay
+UiStrings.Blend_Mode_Darken,Gelapkan,Darken
+UiStrings.Blend_Mode_Lighten,Terangkan,Lighten
+UiStrings.Blend_Mode_ColorDodge,Color Dodge,Color Dodge
+UiStrings.Blend_Mode_ColorBurn,Color Burn,Color Burn
+UiStrings.Blend_Mode_HardLight,Hard Light,Hard Light
+UiStrings.Blend_Mode_SoftLight,Soft Light,Soft Light
+UiStrings.Blend_Mode_Difference,Selisih,Difference
+UiStrings.Blend_Mode_Exclusion,Pengecualian,Exclusion
+UiStrings.Blend_Mode_Addition,Tambah,Addition
+UiStrings.Blend_Mode_Subtract,Kurangi,Subtract
+UiStrings.Blend_Mode_Divide,Bagi,Divide
+UiStrings.Blend_Mode_Hue,Rona,Hue
+UiStrings.Blend_Mode_Saturation,Saturasi,Saturation
+UiStrings.Blend_Mode_Color,Warna,Color
+UiStrings.Blend_Mode_Luminosity,Luminositas,Luminosity
+UiStrings.DocPalette_Title,Palet dokumen,Document palette
+UiStrings.DocPalette_TitleIndexed,Dokumen · Terindeks,Document · Indexed
+UiStrings.DocPalette_TitleRgb,Dokumen · RGB,Document · RGB
+UiStrings.DocPalette_TitleTip,"Palet yang disimpan di dokumen ini. Dalam mode warna terindeks, gambar hanya disimpan dengan warna-warna ini, dan mengedit slot mewarnai ulang setiap piksel yang digambar dengannya di seluruh dokumen. Klik dua kali slot untuk mengedit warnanya; seret untuk mengubah urutan.","The palette saved in this document. In indexed color mode the artwork is stored only in these colors, and editing a slot recolors every pixel drawn with it across the document. Double-click a slot to edit its color; drag to reorder."
+UiStrings.DocPalette_MenuTip,Menu palet dokumen,Document palette menu
+UiStrings.DocPalette_SnapNote,{name}: digambar sebagai {result},{name}: draws as {result}
+UiStrings.DocPalette_SnapTransparent,transparan,transparent
+UiStrings.DocPalette_SnapSlot,{color} (slot {index}),{color} (slot {index})
+UiStrings.DocPalette_SnapTip,"Dalam mode warna terindeks, Anda hanya dapat menggambar dengan palet dokumen. Warna yang tidak ada di palet menjadi warna palet terdekat saat digambar, dan warna semitransparan menjadi buram atau transparan dengan batas opasitas 50%. Untuk menggambar dengan warna pilihan apa adanya, tambahkan dengan ""Tambahkan warna saat ini"" di menu palet dokumen.","In indexed color mode you can only draw with the document palette. A color that is not in the palette becomes the nearest palette color when drawn, and a semi-transparent color becomes opaque or transparent at 50% opacity. To draw with the picked color as is, add it with ""Add current color"" in the document palette menu."
+UiStrings.DocPalette_SwatchTipUsed,Slot {index} · {color} · {count} px,Slot {index} · {color} · {count} px
+UiStrings.DocPalette_SwatchTip,Slot {index} · {color},Slot {index} · {color}
+UiStrings.DocPalette_FromApp,Salin dari palet aplikasi,Copy from an app palette
+UiStrings.DocPalette_FromAppItem,{name} ({count} warna),{name} ({count} colors)
+UiStrings.DocPalette_EditColor,Edit warna slot milik warna utama…,Edit the color of the primary color's slot…
+UiStrings.DocPalette_Cleanup,Rapikan palet…,Clean up palette…
+UiStrings.DocPalette_CopyToApp,Salin ke palet aplikasi,Copy to app palettes
+UiStrings.DocPalette_ToRgb,Konversi ke mode warna RGB,Convert to RGB color mode
+UiStrings.DocPalette_ToIndexed,Konversi ke mode warna terindeks…,Convert to indexed color mode…
+UiStrings.DocPalette_SortLabel,Urutkan palet dokumen,Sort document palette
+UiStrings.DocPalette_EditColorTitle,Warna slot {index},Color of slot {index}
+UiStrings.DocPalette_MergeAsk,"{color} sudah ada di slot {index}. Gabungkan kedua slot?
+Slot yang sedang Anda edit dihapus, dan piksel yang digambar dengannya mengambil warna slot {index}.","{color} is already in slot {index}. Merge the two slots?
+The slot you were editing is removed, and pixels drawn with it take the color of slot {index}."
+UiStrings.DocPalette_TooMany,"Palet ""{name}"" memiliki {count} warna dan tidak dapat dipakai sebagai palet dokumen (hingga {max} warna).","Palette ""{name}"" has {count} colors and cannot be used as the document palette (up to {max} colors)."
+UiStrings.DocPalette_FromAppAsk,"Ganti palet dokumen dengan ""{name}"" ({count} warna)? Piksel yang warnanya tidak ada di palet baru menjadi warna terdekat.","Replace the document palette with ""{name}"" ({count} colors)? Pixels whose color is not in the new palette become the nearest color."
+UiStrings.DocPalette_CopiedToApp,Palet dokumen ({count} warna) disalin ke palet aplikasi.,Copied the document palette ({count} colors) to the app palettes.
+UiStrings.DocPalette_NowRgb,Dikonversi ke mode warna RGB. Palet dokumen dipertahankan.,Converted to RGB color mode. The document palette is kept.
+UiStrings.DocPalette_UseAppPalette,Gunakan sebagai palet dokumen,Use as document palette
+UiStrings.IndexedConvert_Title,Konversi ke mode warna terindeks,Convert to indexed color mode
+UiStrings.IndexedConvert_Ok,Konversi,Convert
+UiStrings.IndexedConvert_PaletteGroup,Palet,Palette
+UiStrings.IndexedConvert_Exact,Warna di gambar apa adanya ({count} warna),Colors in the artwork as they are ({count} colors)
+UiStrings.IndexedConvert_ExactTooMany,"Warna di gambar apa adanya (tidak tersedia: {count} warna, hingga {max})","Colors in the artwork as they are (unavailable: {count} colors, up to {max})"
+UiStrings.IndexedConvert_ExactNone,Warna di gambar apa adanya (gambar kosong),Colors in the artwork as they are (the artwork is empty)
+UiStrings.IndexedConvert_Reduce,Kurangi warna — jumlah warna,Reduce colors — color count
+UiStrings.IndexedConvert_Document,Palet dokumen apa adanya ({count} warna),Document palette as it is ({count} colors)
+UiStrings.IndexedConvert_App,Palet aplikasi,App palette
+UiStrings.IndexedConvert_Summary,{before} warna di gambar → palet {after} warna,{before} colors in the artwork → palette of {after} colors
+UiStrings.IndexedConvert_Info,"Dalam mode warna terindeks, gambar di setiap layer, frame, dan skin hanya disimpan dengan warna palet dokumen. Warna yang tidak ada di palet menjadi warna terdekat (pola dua warna jika dithering aktif), dan piksel semitransparan menjadi buram atau transparan dengan batas opasitas 50%. Setelah itu, mengedit slot palet mewarnai ulang setiap piksel yang digambar dengannya, dan apa pun yang Anda gambar dicocokkan ke palet. Tile pada layer tilemap, efek layer, dan opasitas layer dihitung saat digambar, sehingga warna di luar palet masih dapat muncul. Satu langkah urungkan membatalkan konversi.","In indexed color mode the artwork of every layer, frame and skin is stored only in the colors of the document palette. Colors that are not in the palette become the nearest color (a two-color pattern with dithering), and semi-transparent pixels become opaque or transparent at 50% opacity. From then on, editing a palette slot recolors every pixel drawn with it, and anything you draw is matched to the palette. Tiles of tilemap layers, layer effects and layer opacity are computed when drawn, so colors outside the palette can still appear. One undo step reverts the conversion."
+UiStrings.IndexedConvert_NoSource,"Tidak ada warna untuk dipakai sebagai palet. Gambar sesuatu atau tambahkan warna ke palet aplikasi, lalu coba lagi.","There are no colors to use as a palette. Draw something or add colors to an app palette, then try again."
+UiStrings.IndexedConvert_Done,Dikonversi ke mode warna terindeks (palet {count} warna).,Converted to indexed color mode (palette of {count} colors).
+UiStrings.PaletteCleanup_Title,Rapikan palet,Clean up palette
+UiStrings.PaletteCleanup_ColorsGroup,Piksel terpakai per warna,Pixels used per color
+UiStrings.PaletteCleanup_Summary,{count} warna · {unused} tidak dipakai,{count} colors · {unused} unused
+UiStrings.PaletteCleanup_SummaryOther,{count} warna · {unused} tidak dipakai · {other} px dengan warna di luar palet,{count} colors · {unused} unused · {other} px in colors outside the palette
+UiStrings.PaletteCleanup_RowUsed,{count} px,{count} px
+UiStrings.PaletteCleanup_RowUnused,tidak dipakai,unused
+UiStrings.PaletteCleanup_CleanGroup,Rapikan,Clean up
+UiStrings.PaletteCleanup_RemoveUnused,Hapus warna yang tidak dipakai ({count}),Remove unused colors ({count})
+UiStrings.PaletteCleanup_RemoveUnusedTip,Menghapus slot yang tidak dipakai cel mana pun. Gambar tidak berubah.,Removes slots that no cel uses. The artwork does not change.
+UiStrings.PaletteCleanup_MergeSimilar,Gabungkan warna yang mirip ({count}),Merge similar colors ({count})
+UiStrings.PaletteCleanup_Threshold,Ambang,Threshold
+UiStrings.PaletteCleanup_MergeTip,"Menggabungkan slot yang selisih warnanya (jarak OKLab × 100) sama dengan atau di bawah ambang ke slot yang lebih awal. Dalam mode warna terindeks, piksel yang digambar dengan slot yang digabung mengambil warna slot yang tersisa. 1–2 adalah selisih yang nyaris tak terlihat; nilai lebih besar menggabungkan warna yang lebih berbeda. Angka pada tombol adalah jumlah slot yang dihapus oleh ambang saat ini.","Merges slots whose color difference (OKLab distance × 100) is at or below the threshold into an earlier slot. In indexed color mode, pixels drawn with a merged slot take the color of the slot that remains. 1–2 is a difference you can barely see; larger values merge colors that differ more. The number on the button is how many slots the current threshold removes."
+UiStrings.PaletteCleanup_Sort,Urutkan menurut rona,Sort by hue
+UiStrings.PaletteCleanup_SortTip,"Mengurutkan ulang slot menurut rona, lalu kecerahan (abu-abu di akhir). Gambar tidak berubah, tetapi nomor slot berubah.","Reorders slots by hue, then brightness (grays last). The artwork does not change, but slot numbers do."
+UiStrings.PaletteCleanup_Removed,{count} slot yang tidak dipakai dihapus.,Removed {count} unused slots.
+UiStrings.PaletteCleanup_Merged,{count} slot digabungkan.,Merged {count} slots.
+UiStrings.PaletteCleanup_Sorted,Diurutkan menurut rona.,Sorted by hue.
+UiStrings.PaletteCleanup_Undo,Setiap aksi adalah satu langkah urungkan.,Each action is one undo step.
+UiStrings.Export_IndexedPng,Tulis sebagai PNG terindeks (palet),Write as indexed (palette) PNG
+UiStrings.Export_IndexedPngTip,"Menulis palet dokumen sebagai palet PNG. Nomor slot sama dengan palet dokumen (transparansi adalah slot terakhir), dan kedalaman bit adalah 1, 2, 4, atau 8 sesuai jumlah warna. Jika ""Ekspor untuk pewarnaan"" aktif, yang ditulis adalah PNG RGBA.","Writes the document palette as the PNG palette. Slot numbers match the document palette (transparency is the last slot), and the bit depth is 1, 2, 4 or 8 to fit the color count. With ""Export for tinting"" on, an RGBA PNG is written instead."
+UiStrings.Export_IndexedPngSnapped,"PNG terindeks: {count} piksel yang semitransparan atau berwarna di luar palet ditulis sebagai warna palet terdekat (atau transparan) — warna yang dihasilkan efek layer, opasitas, atau tile.","Indexed PNG: {count} pixels that are semi-transparent or in colors outside the palette are written as the nearest palette color (or transparent) — colors made by layer effects, opacity or tiles."
+UiStrings.Export_IndexedPngNoRoom,"PNG terindeks: palet memiliki 256 warna, sehingga tidak ada slot untuk transparansi. Gambar dengan piksel transparan ditulis sebagai PNG RGBA.","Indexed PNG: the palette has 256 colors, leaving no slot for transparency. Images with transparent pixels are written as RGBA PNG."
+UiStrings.Export_GifDocumentPalette,Mode warna terindeks: palet dokumen dipakai sebagai palet global GIF.,Indexed color mode: the document palette is used as the GIF global palette.
+UiStrings.Export_PngGroup,PNG,PNG
+UiStrings.BatchExport_Menu,Ekspor folder sekaligus…,Batch export folder…
+UiStrings.BatchExport_Title,Ekspor folder sekaligus,Batch export folder
+UiStrings.BatchExport_Run,Ekspor,Export
+UiStrings.BatchExport_GroupFolder,Folder,Folder
+UiStrings.BatchExport_Browse,Cari folder,Browse for folder
+UiStrings.BatchExport_PickTitle,Pilih folder yang berisi proyek untuk diekspor.,Choose the folder that holds the projects to export.
+UiStrings.BatchExport_Recursive,Sertakan subfolder,Include subfolders
+UiStrings.BatchExport_GroupFiles,File yang ditemukan,Files found
+UiStrings.BatchExport_SelectAll,Pilih semua,Select all
+UiStrings.BatchExport_SelectNone,Batalkan semua pilihan,Select none
+UiStrings.BatchExport_Count,{chosen} dipilih dari {total} yang ditemukan,{chosen} selected of {total} found
+UiStrings.BatchExport_PickFolderHint,Pilih folder untuk mencari proyek (.chickxel) dan dokumen animasi (.chickxel-anim) di dalamnya.,Choose a folder to find the projects (.chickxel) and animation documents (.chickxel-anim) in it.
+UiStrings.BatchExport_NoFolder,Folder tersebut tidak ada.,There is no such folder.
+UiStrings.BatchExport_Scanning,Mencari…,Searching…
+UiStrings.BatchExport_NoneFound,Folder ini tidak memiliki file untuk diekspor.,This folder has no files to export.
+UiStrings.BatchExport_Rows,"{count} baris ekspor, {onSave} saat menyimpan","{count} export rows, {onSave} on save"
+UiStrings.BatchExport_NoRows,Tidak ada ekspor tersimpan,No saved exports
+UiStrings.BatchExport_Unreadable,Tidak dapat dibaca,Cannot be read
+UiStrings.BatchExport_GroupOptions,Opsi,Options
+UiStrings.BatchExport_OnSave,Hanya baris yang diatur untuk dibuat saat menyimpan,Only rows set to be made when saving
+UiStrings.BatchExport_Info,"Untuk setiap file yang dipilih, semua baris dari daftar ekspor tersimpannya (daftar di jendela Ekspor) dibuat dengan nama, lokasi, dan pengaturan yang tersimpan. Aktifkan opsi ini untuk hanya membuat baris yang dibuat saat menyimpan.
+
+File dibaca dari disk, jadi perubahan yang belum disimpan di dokumen terbuka tidak disertakan. File proyek tidak diubah, dan file hasil lama tidak dibersihkan.","For every chosen file, all rows of its saved export list (the list in the Export window) are made with their saved names, locations and settings. Turn this on to make only the rows that are made when saving.
+
+Files are read from disk, so unsaved changes in open documents are not included. Project files are not changed, and old result files are not cleaned up."
+UiStrings.BatchExport_Outside,Tulis juga baris yang mengekspor ke luar folder proyek,Also write rows that export outside the project's folder
+UiStrings.BatchExport_OutsideInfo,"Jika nonaktif, baris yang lokasi tersimpannya menunjuk ke luar folder file proyek tersebut (folder induk, folder lain, atau drive lain) tidak ditulis dan dilewati. Ini mencegah proyek yang Anda terima menimpa file di tempat yang tidak terduga.
+
+Aktifkan untuk proyek Anda sendiri yang mengekspor ke tempat lain, misalnya ke folder proyek Unity.","When off, rows whose saved location points outside the folder of that project file (a parent folder, another folder or another drive) are not written and are skipped. This keeps a project you received from overwriting files somewhere unexpected.
+
+Turn it on for your own projects that export elsewhere, such as into a Unity project folder."
+UiStrings.BatchExport_OutsideHint,Baris yang dilewati karena menunjuk ke luar folder proyek akan ditulis jika Anda mengaktifkan 'Tulis juga baris yang mengekspor ke luar folder proyek' di Opsi lalu mengekspor lagi.,Rows skipped for pointing outside the project's folder are written if you turn on 'Also write rows that export outside the project's folder' under Options and export again.
+UiStrings.BatchExport_GroupProgress,Progres,Progress
+UiStrings.BatchExport_Cancelling,Membatalkan…,Cancelling…
+UiStrings.BatchExport_Done,"Selesai, {count} file","Done, {count} files"
+UiStrings.BatchExport_DoneSkipped,"{count} file, {skipped} dilewati","{count} files, {skipped} skipped"
+UiStrings.BatchExport_Failed,Gagal,Failed
+UiStrings.BatchExport_Cancelled,Dibatalkan,Cancelled
+UiStrings.BatchExport_Nothing,Tidak ada yang diekspor,Nothing to export
+UiStrings.Cli_PresetFileTooLarge,File preset terlalu besar (hingga {mb} MB).,The preset file is too large (up to {mb} MB).
+UiStrings.Cli_PresetFileNotObject,Ini bukan JSON preset (harus berupa objek preset atau objek pengaturan langkah).,This is not a preset JSON (it must be a preset object or a step settings object).
+UiStrings.Export_EngineTiled,Tiled (peta .tmj + tileset .tsj),Tiled (.tmj map + .tsj tilesets)
+UiStrings.Export_EngineTiledTip,"Juga menulis layer tilemap sebagai peta JSON Tiled (.tmj) dengan tileset (.tsj + PNG lembar tile). Lantai berkisi menjadi layer tile dan lantai bebas menjadi objek tile pada layer objek; pembalikan, rotasi, tile beranimasi, dan tile besar ikut terbawa. Dapat dibuka di Tiled 1.10 atau lebih baru dan di mesin yang membaca JSON Tiled (Phaser dan lainnya).","Also writes the tilemap layers as a Tiled JSON map (.tmj) with tilesets (.tsj + tile sheet PNG). Grid floors become tile layers and free floors become tile objects on object layers; flips, rotation, animated tiles and large tiles carry over. Opens in Tiled 1.10 or later and in engines that read Tiled JSON (Phaser and others)."
+UiStrings.Export_TilemapGroup,Tilemap,Tilemap
+UiStrings.Export_Tilemap,Ekspor tilemap juga,Also export tilemaps
+UiStrings.Export_TilemapUnityTip,"Juga menulis layer tilemap sebagai Tilemap Unity: PNG lembar tile dengan sprite (.meta), satu aset tile (.asset) per tileset, dan prefab (nama lembar + _tilemap.prefab) berisi Grid dan satu Tilemap per lantai.","Also writes the tilemap layers as a Unity Tilemap: tile sheet PNGs with sprites (.meta), a tile asset (.asset) per tileset, and a prefab (sheet name + _tilemap.prefab) with a Grid and one Tilemap per floor."
+UiStrings.Export_TilemapGodotTip,"Juga menulis layer tilemap sebagai tilemap Godot: PNG lembar tile, resource TileSet (nama lembar + _tileset.tres), dan adegan (nama lembar + _tilemap.tscn) dengan satu TileMapLayer per lantai. Godot 4.3 atau lebih baru.","Also writes the tilemap layers as a Godot tilemap: tile sheet PNGs, a TileSet resource (sheet name + _tileset.tres) and a scene (sheet name + _tilemap.tscn) with one TileMapLayer per floor. Godot 4.3 or later."
+UiStrings.Export_TilemapNone,Dokumen ini tidak memiliki layer tilemap.,This document has no tilemap layer.
+UiStrings.Export_TilePadding,Jarak tepi tile,Tile padding
+UiStrings.Export_TileExtrude,Perluas tepi,Extrude edges
+UiStrings.Export_TileExtrudeTip,"Mengisi jarak tepi dengan piksel tepi setiap tile alih-alih membiarkannya transparan, sehingga tidak ada celah yang terlihat di antara tile saat mesin menskalakan peta atau kamera bergerak.","Fills the padding with the edge pixels of each tile instead of leaving it transparent, so no seams show between tiles when the engine scales the map or the camera moves."
+UiStrings.Export_TilePaddingInfo,"Jarak tepi (px) yang dipertahankan di sekeliling setiap tile pada lembar tile. Jika warna merembes dari tile tetangga saat mesin menskalakan peta atau menggulir, atur 1–2 px dan aktifkan ""Perluas tepi"". Margin lembar sama dengan nilai ini dan jarak antar-tile dua kali nilai ini; keduanya ditulis ke file tileset agar dibaca mesin. 0 merapatkan tile tanpa celah.","Padding (px) kept around each tile on the tile sheet. If colors bleed from neighboring tiles when the engine scales the map or scrolls, set 1–2 px and turn on ""Extrude edges"". The sheet margin equals this value and the spacing between tiles is twice this value; both are written to the tileset file so the engine reads them. 0 packs tiles edge to edge."
+UiStrings.Export_TilemapUnityNote,"Tile beranimasi ditulis sebagai AnimatedTile dari paket 2D Tilemap Extras. Jika proyek Unity tidak memiliki paket itu, tile ditulis sebagai tile biasa yang menampilkan gambar pertama.","Animated tiles are written as AnimatedTile from the 2D Tilemap Extras package. If the Unity project does not have that package, they are written as plain tiles showing the first image."
+UiStrings.Export_TilemapGodotNote,Dapat dibuka di Godot 4.3 atau lebih baru. Aturan tile otomatis dan bentuk tabrakan tidak diekspor (peta berisi tile hasilnya).,Opens in Godot 4.3 or later. Auto tile rules and collision shapes are not exported (the map contains the resulting tiles).
+UiStrings.Export_TilemapTiledNote,Lembar gambar diekspor seperti biasa. Aturan tile otomatis dan bentuk tabrakan tidak diekspor (peta berisi tile hasilnya).,The image sheet is exported as usual. Auto tile rules and collision shapes are not exported (the map contains the resulting tiles).
+UiStrings.Export_TilemapMoreFiles,dan {count} lainnya,and {count} more
+UiStrings.TilesetExport_Button,Ekspor tileset…,Export tileset…
+UiStrings.TilesetExport_ButtonTip,"Mengekspor tileset ini saja sebagai file tileset Tiled, Godot, atau Unity (dengan PNG lembar tile). Untuk mengekspor peta juga, aktifkan ekspor tilemap di File > Ekspor.","Exports just this tileset as Tiled, Godot or Unity tileset files (with tile sheet PNGs). To export maps too, turn on tilemap export in File > Export."
+UiStrings.TilesetExport_Title,Ekspor Tileset,Export Tileset
+UiStrings.TilesetExport_Ok,Ekspor,Export
+UiStrings.TilesetExport_Format,Format,Format
+UiStrings.TilesetExport_Tiled,Tileset Tiled (.tsj),Tiled tileset (.tsj)
+UiStrings.TilesetExport_TiledTip,Menulis tileset JSON Tiled (.tsj) untuk setiap PNG lembar tile. Tile dengan ukuran berbeda masuk ke lembar terpisah.,Writes a Tiled JSON tileset (.tsj) for each tile sheet PNG. Tiles of different sizes go to separate sheets.
+UiStrings.TilesetExport_Godot,TileSet Godot (.tres),Godot TileSet (.tres)
+UiStrings.TilesetExport_GodotTip,Menulis PNG lembar tile dan satu resource TileSet (.tres) yang memakainya. Godot 4.3 atau lebih baru.,Writes the tile sheet PNGs and one TileSet resource (.tres) that uses them. Godot 4.3 or later.
+UiStrings.TilesetExport_Unity,Tile Unity (.asset),Unity tiles (.asset)
+UiStrings.TilesetExport_UnityTip,Menulis PNG lembar tile dengan sprite (.meta) dan aset tile (.asset) berisi satu Tile untuk setiap tile. Pilih folder di dalam folder Assets proyek Unity.,Writes the tile sheet PNGs with sprites (.meta) and a tile asset (.asset) holding a Tile for each tile. Choose a folder inside the Assets folder of a Unity project.
+UiStrings.TilesetExport_Sheet,Lembar tile,Tile sheet
+UiStrings.TilesetExport_Folder,Folder tujuan,Destination folder
+UiStrings.TilesetExport_Browse,Pilih folder…,Choose folder…
+UiStrings.TilesetExport_NoFolder,Pilih folder.,Choose a folder.
+UiStrings.TilesetExport_Done,"{count} file diekspor.
+{folder}","Exported {count} files.
+{folder}"
+UiStrings.Psd_FileFilter,Dokumen Photoshop,Photoshop documents
+UiStrings.Psd_Opened,"{name} dibuka: {layers} layer, {width}×{height}","Opened {name}: {layers} layer(s), {width}×{height}"
+UiStrings.Psd_WarningsIntro,Sebagian isi {name} tidak dapat diimpor apa adanya.,Some content of {name} could not be imported as is.
+UiStrings.Region_WindowTitle,Wilayah,Regions
+UiStrings.Region_ListGroup,Daftar wilayah,Region list
+UiStrings.Region_PropsGroup,Properti,Properties
+UiStrings.Region_FrameGroup,Frame ini ({0}),This frame ({0})
+UiStrings.Region_KindBox,Kotak,Box
+UiStrings.Region_KindPoint,Titik,Point
+UiStrings.Region_AddBoxTip,Tambah wilayah kotak: persegi panjang seperti hitbox. Dimulai dengan satu kunci di frame ini.,Add a box region: a rectangle such as a hitbox. It starts with one key on this frame.
+UiStrings.Region_AddPointTip,Tambah wilayah titik: titik aksi seperti moncong senjata atau tangan. Dimulai dengan satu kunci di frame ini.,Add a point region: an action point such as a muzzle or a hand. It starts with one key on this frame.
+UiStrings.Region_Delete,Hapus wilayah,Delete region
+UiStrings.Region_DeleteTip,Menghapus wilayah yang dipilih beserta kuncinya di setiap frame.,Deletes the selected region with its keys on every frame.
+UiStrings.Region_MoveUp,Naikkan,Move up
+UiStrings.Region_MoveDown,Turunkan,Move down
+UiStrings.Region_MoveTip,Mengubah urutan daftar. File yang diekspor mencantumkan wilayah dalam urutan ini.,Changes the list order. Exported files list regions in this order.
+UiStrings.Region_Name,Nama,Name
+UiStrings.Region_Kind,Jenis,Kind
+UiStrings.Region_Color,Warna,Color
+UiStrings.Region_ColorTip,Warna yang digambar di kanvas. Juga diekspor sebagai color di JSON format Aseprite dan sebagai warna debug di adegan Godot.,The color drawn on the canvas. Also exported as color in Aseprite-format JSON and as the debug color in Godot scenes.
+UiStrings.Region_UserData,Data pengguna,User data
+UiStrings.Region_UserDataTip,Teks bebas untuk dibaca kode game Anda (misalnya damage=3). Diekspor sebagai data di JSON format Aseprite.,Free text for your game code to read (for example damage=3). Exported as data in Aseprite-format JSON.
+UiStrings.Region_Position,Posisi,Position
+UiStrings.Region_Size,Ukuran,Size
+UiStrings.Region_Center,Tengah 9-slice,9-slice center
+UiStrings.Region_CenterTip,"Bagian tengah yang meregang saat kotak dipakai sebagai 9-slice. Atur sebagai batas yang diukur dari keempat sisi (L, R, T, B). Diekspor sebagai center di JSON format Aseprite.","The stretching center when the box is used as a 9-slice. Set it as borders measured from the four sides (L, R, T, B). Exported as center in Aseprite-format JSON."
+UiStrings.Region_Pivot,Pivot,Pivot
+UiStrings.Region_PivotTip,Titik acuan yang diukur dari sudut kiri atas kotak. Diekspor sebagai pivot di JSON format Aseprite.,A reference point measured from the box's top-left corner. Exported as pivot in Aseprite-format JSON.
+UiStrings.Region_AddKey,Tambah kunci di frame ini,Add key on this frame
+UiStrings.Region_AddKeyTip,"Menambahkan kunci di frame ini. Bentuk sebuah kunci bertahan hingga kunci berikutnya, jadi setelah menambahkannya, pengeditan hanya mengubah wilayah mulai dari frame ini.","Adds a key on this frame. A key's shape lasts until the next key, so after adding one, edits change the region from this frame on only."
+UiStrings.Region_RemoveKey,Hapus kunci,Remove key
+UiStrings.Region_RemoveKeyTip,Menghapus kunci di frame ini. Dari sini bentuk kunci sebelumnya berlanjut.,Removes the key on this frame. From here the previous key's shape continues.
+UiStrings.Region_EmptyKey,Tidak ada mulai frame ini,None from this frame
+UiStrings.Region_EmptyKeyTip,Menambahkan kunci 'tidak ada' di frame ini. Wilayah tidak ada hingga kunci berikutnya (misalnya hitbox yang hanya ada di frame serangan).,"Adds a 'none' key on this frame. The region is absent until the next key (a hitbox that exists only on attack frames, for example)."
+UiStrings.Region_Keys,Frame dengan kunci: {0},Frames with keys: {0}
+UiStrings.Region_KeysNone,"Tidak ada kunci, jadi tidak muncul di frame mana pun.","No keys, so it appears on no frame."
+UiStrings.Region_Empty,"Belum ada wilayah. Tambahkan dengan tombol di bawah, atau seret area kosong kanvas dengan alat Wilayah.","No regions yet. Add one with the buttons below, or drag empty canvas space with the Region tool."
+UiStrings.Region_NoneSelected,"Tidak ada wilayah yang dipilih. Klik wilayah di kanvas, atau seret area kosong untuk membuat yang baru.","No region selected. Click a region on the canvas, or drag empty space to make a new one."
+UiStrings.Region_Close,Tutup,Close
+UiStrings.Region_StatusNone,Tidak ada di frame ini,Not on this frame
+UiStrings.Region_StatusPoint,"Titik ({0}, {1})","Point ({0}, {1})"
+UiStrings.Region_StatusBox,"({0}, {1}) {2}×{3}","({0}, {1}) {2}×{3}"
+UiStrings.Region_StatusKeyed,{0} · kunci,{0} · key
+UiStrings.Region_OptionsTitle,Wilayah,Region
+UiStrings.Region_OptionsInfo,"Menempatkan hitbox (kotak) dan titik aksi (titik) per frame.
+· Seret area kosong untuk wilayah baru, seret wilayah untuk memindahkannya, seret sudut atau sisi kotak yang dipilih untuk mengubah ukurannya (menempel ke kisi piksel)
+· Bentuk sebuah kunci bertahan hingga kunci berikutnya. Untuk mengubah bentuk di frame lain, tambahkan kunci di sana terlebih dahulu.
+· Tombol panah memindahkan wilayah yang dipilih sejauh 1px (Shift 8px).
+· Ekspor: meta.slices di JSON format Aseprite, BoxCollider2D dan objek kosong di prefab Unity, Area2D dan Marker2D di adegan Godot","Places hitboxes (boxes) and action points (points) per frame.
+· Drag empty space for a new region, drag a region to move it, drag a selected box's corners or sides to resize it (snaps to the pixel grid)
+· A key's shape lasts until the next key. To change the shape on another frame, add a key there first.
+· Arrow keys move the selected region by 1px (Shift 8px).
+· Export: meta.slices in Aseprite-format JSON, BoxCollider2D and empty objects in Unity prefabs, Area2D and Marker2D in Godot scenes"
+UiStrings.Region_NewKind,Wilayah baru,New region
+UiStrings.Region_NewBoxTip,Menyeret area kosong membuat wilayah kotak.,Dragging empty space makes a box region.
+UiStrings.Region_NewPointTip,Mengeklik area kosong membuat wilayah titik.,Clicking empty space makes a point region.
+UiStrings.Region_OpenList,Daftar wilayah…,Region list…
+UiStrings.Region_OpenListTip,"Membuka jendela Wilayah: edit nama, jenis, warna, data pengguna, dan koordinat persisnya.","Opens the Regions window: edit name, kind, color, user data, and exact coordinates."
+UiStrings.UserData_LayerMenu,Data pengguna…,User data…
+UiStrings.UserData_LayerTitle,Data pengguna — {0},User data — {0}
+UiStrings.UserData_Prompt,"Teks bebas untuk dibaca kode game Anda. Diekspor sebagai data di JSON format Aseprite; kosongkan untuk menghapusnya.","Free text for your game code to read. Exported as data in Aseprite-format JSON; leave it empty to remove it."
+UiStrings.AnimEvent_Row,Event,Events
+UiStrings.AnimEvent_Group,Penanda event,Event marker
+UiStrings.AnimEvent_Add,Tambah penanda event,Add event marker
+UiStrings.AnimEvent_AddSound,Tambah penanda suara…,Add sound marker…
+UiStrings.AnimEvent_AddTip,"Menambahkan penanda event di frame saat ini. Saat diekspor ke Unity atau Godot, animasi memberi tahu kode game Anda nama dan nilai penanda ketika melewati frame itu. Anda juga dapat mengeklik dua kali tempat kosong di baris event di bagian atas timeline, atau klik kanan baris itu untuk menambahkan penanda suara.","Adds an event marker at the current frame. When exported to Unity or Godot, the animation tells your game code the marker's name and value as it passes that frame. You can also double-click an empty spot of the event row at the top of the timeline, or right-click the row to add a sound marker."
+UiStrings.AnimEvent_SoundPreviewTip,"Memutar suara dari penanda suara selama pemutaran. Jika nonaktif, penanda tetap menyala tetapi tanpa suara. Format yang dapat didengar bergantung pada komputer (WAV di Windows, WAV dan MP3 di macOS, WAV dan OGG di Linux).","Plays the sounds of sound markers during playback. When off, markers still light up but stay silent. The formats you can hear depend on the computer (WAV on Windows, WAV and MP3 on macOS, WAV and OGG on Linux)."
+UiStrings.AnimEvent_Kind,Jenis,Kind
+UiStrings.AnimEvent_KindEvent,Event,Event
+UiStrings.AnimEvent_KindSound,Suara,Sound
+UiStrings.AnimEvent_Value,Nilai,Value
+UiStrings.AnimEvent_ValueNone,Tidak Ada,None
+UiStrings.AnimEvent_ValueText,Teks,Text
+UiStrings.AnimEvent_ValueInt,Bilangan bulat,Integer
+UiStrings.AnimEvent_ValueFloat,Desimal,Decimal
+UiStrings.AnimEvent_Sound,File suara,Sound file
+UiStrings.AnimEvent_PickSound,Pilih file suara,Choose sound file
+UiStrings.AnimEvent_PickSoundTip,"Pilih file WAV, OGG, atau MP3. File disalin ke folder ekspor saat Anda mengekspor ke Unity atau Godot.","Choose a WAV, OGG or MP3 file. It is copied into the export folder when you export to Unity or Godot."
+UiStrings.AnimEvent_PlaySound,Putar suara,Play the sound
+UiStrings.AnimEvent_Delete,Hapus penanda,Delete markers
+UiStrings.AnimEvent_DeleteTip,Menghapus penanda yang dipilih (sama seperti tombol Delete).,Deletes the selected markers (same as the Delete key).
+UiStrings.AnimEvent_SelectAll,Pilih semua penanda,Select all markers
+UiStrings.AnimEvent_DeleteAll,Hapus semua penanda,Delete all markers
+UiStrings.AnimEvent_NameInfo,"Nama yang diterima mesin game. Unity: skrip penerima yang ikut diekspor mendapat fungsi dengan nama ini (karakter selain huruf, angka, dan garis bawah menjadi garis bawah; nama yang dipakai Unity sendiri, seperti Update, diberi garis bawah di akhir) dan melaporkan nama serta nilainya melalui EventFired dan onEvent. Godot: node akar adegan memancarkan sinyal anim_event(event_name, value) dengan nama dan nilai ini. Penanda suara dengan nama kosong hanya memutar suaranya; jika bernama, penanda juga dilaporkan sebagai event.","The name the game engine receives. Unity: the receiver script exported alongside gets a function with this name (characters other than letters, digits and underscores become underscores; names Unity uses itself, like Update, get a trailing underscore) and reports the name and value through EventFired and onEvent. Godot: the scene's root node emits the anim_event(event_name, value) signal with this name and value. A sound marker with an empty name only plays its sound; with a name it is also reported as an event."
+UiStrings.AnimEvent_Unnamed,(tanpa nama),(unnamed)
+UiStrings.AnimEvent_NoSound,(tanpa file suara),(no sound file)
+UiStrings.AnimEvent_NoSoundNote,"Pilih file suara, atau penanda ini tidak diekspor.","Choose a sound file, or this marker is not exported."
+UiStrings.AnimEvent_SoundMissing,File suara tidak dapat ditemukan. Ekspor ke Unity atau Godot gagal sampai Anda memilihnya lagi.,The sound file can't be found. Exporting to Unity or Godot fails until you choose it again.
+UiStrings.AnimEvent_SoundFormat,"Ini bukan format yang dibaca oleh Unity dan Godot sekaligus (WAV, OGG, MP3), jadi tidak dapat diekspor.","This is not a format both Unity and Godot read (WAV, OGG, MP3), so it can't be exported."
+UiStrings.AnimEvent_NoPreview,Format ini tidak dapat dipratinjau di komputer ini. Tetap diekspor apa adanya.,This format can't be previewed on this computer. It is still exported as is.
+UiStrings.AnimEvent_NameMissing,Event tanpa nama tidak diekspor.,An event without a name is not exported.
+UiStrings.Timelapse_Title,Timelapse,Timelapse
+UiStrings.Timelapse_PrefsRecord,Rekam timelapse di dokumen baru,Record a timelapse in new documents
+UiStrings.Timelapse_PrefsInfo,"Merekam proses menggambar di dokumen yang Anda buat atau buka dari file gambar. Setiap kali dokumen berubah, satu cuplikan dari frame yang sedang diedit disimpan, dan cuplikan dari aksi yang diurungkan dihapus. Rekaman disimpan di dalam file proyek (.chickxel) — hingga {shots} cuplikan dan {megabytes} MB; di atas itu setiap cuplikan kedua dibuang — dan tidak disertakan dalam file yang dapat diedit yang diunggah ke galeri. Ekspor sebagai GIF, APNG, atau MP4 dari File > Ekspor Timelapse…, tempat Anda juga dapat mengaktifkan atau menonaktifkan perekaman atau menghapusnya untuk setiap dokumen. File proyek yang sudah Anda simpan baru merekam setelah Anda mengaktifkannya di sana.","Records the drawing process in documents you create or open from an image file. Each time the document changes, one shot of the frame being edited is kept, and shots of undone actions are removed. The recording is saved inside the project file (.chickxel) — up to {shots} shots and {megabytes} MB; beyond that every other shot is dropped — and is not included in the editable file uploaded to the gallery. Export it as GIF, APNG or MP4 from File > Export Timelapse…, where you can also turn recording on or off or clear it for each document. Project files you already saved record only after you turn it on there."
+UiStrings.Timelapse_ExportTitle,Ekspor Timelapse,Export Timelapse
+UiStrings.Timelapse_RecordGroup,Perekaman,Recording
+UiStrings.Timelapse_RecordThis,Rekam proses menggambar dokumen ini,Record this document's drawing process
+UiStrings.Timelapse_RecordInfo,"Selama ini aktif, satu cuplikan dari frame yang sedang diedit disimpan setiap kali dokumen berubah (goresan, penempelan, transformasi, operasi layer, dan sebagainya). Tidak ada yang disimpan jika gambar tetap sama, dan mengurungkan aksi menghapus cuplikannya (mengulangi akan mengembalikannya). Rekaman disimpan di dalam file proyek — hingga {shots} cuplikan dan {megabytes} MB; di atas itu setiap cuplikan kedua dibuang dan cuplikan berikutnya diambil lebih jarang agar seluruh proses tetap tercakup merata.","While this is on, one shot of the frame being edited is kept each time the document changes (strokes, pasting, transforms, layer operations and so on). Nothing is kept when the picture stays the same, and undoing an action removes its shots (redo brings them back). The recording is saved inside the project file — up to {shots} shots and {megabytes} MB; beyond that every other shot is dropped and later shots are taken less often so the whole process stays evenly covered."
+UiStrings.Timelapse_Shots,{count} cuplikan direkam · {size},{count} shots recorded · {size}
+UiStrings.Timelapse_Clear,Hapus rekaman,Clear recording
+UiStrings.Timelapse_ClearTip,Menghapus seluruh rekaman timelapse dokumen ini. Ini tidak dapat diurungkan.,Deletes this document's whole timelapse recording. This can't be undone.
+UiStrings.Timelapse_ClearAsk,Hapus seluruh rekaman timelapse dokumen ini ({count} cuplikan)? Ini tidak dapat diurungkan.,Delete this document's whole timelapse recording ({count} shots)? This can't be undone.
+UiStrings.Timelapse_SpeedGroup,Kecepatan,Speed
+UiStrings.Timelapse_SpeedTotal,Panjang total,Total length
+UiStrings.Timelapse_SpeedEach,Per frame,Per frame
+UiStrings.Timelapse_SpeedInfo,"Panjang total: menyebar cuplikan yang direkam secara merata sepanjang waktu itu (hanya sebagian yang dipakai jika jumlahnya banyak; jeda di frame terakhir ditambahkan terpisah). Per frame: menampilkan setiap cuplikan yang direkam selama waktu itu. Sebuah frame tidak boleh lebih pendek dari {min} ms.","Total length: spreads the recorded shots evenly over that time (only some are used when there are many; the hold on the last frame is added separately). Per frame: shows every recorded shot for that long. A frame can't be shorter than {min} ms."
+UiStrings.Timelapse_Seconds,dtk,s
+UiStrings.Timelapse_Scale,Skala,Scale
+UiStrings.Timelapse_ScaleTip,Menjadi berapa piksel setiap piksel gambar (diperbesar piksel demi piksel). Sisi terpanjang hasil dibatasi hingga {max} px.,How many pixels each art pixel becomes (enlarged pixel for pixel). The longer side of the result is limited to {max} px.
+UiStrings.Timelapse_Hold,Tahan frame terakhir,Hold last frame
+UiStrings.Timelapse_HoldTip,Berapa lama lagi gambar yang sudah jadi ditampilkan di akhir,How much longer the finished picture stays at the end
+UiStrings.Timelapse_Background,Latar Belakang,Background
+UiStrings.Timelapse_BgTransparent,Transparan,Transparent
+UiStrings.Timelapse_BgColor,Warna,Color
+UiStrings.Timelapse_Mp4Info,"MP4 dibuat dengan ffmpeg (atur path-nya di tab Video pada Preferensi, atau instal). Video tidak memiliki transparansi, jadi diisi dengan warna latar.","MP4 is made with ffmpeg (set its path on the Video tab of Preferences, or install it). Video has no transparency, so the background color fills it."
+UiStrings.Timelapse_GifInfo,"Dengan warna latar, GIF hanya menyimpan bagian yang berubah di setiap frame, sehingga file jauh lebih kecil. Latar belakang transparan menyimpan seluruh gambar di setiap frame.","With a background color, a GIF stores only the part that changed in each frame, so the file is much smaller. A transparent background stores the whole picture in every frame."
+UiStrings.Timelapse_Summary,{frames} frame ({shots} cuplikan direkam) · {width}×{height} px · {seconds} dtk,{frames} frames ({shots} shots recorded) · {width}×{height} px · {seconds} s
+UiStrings.Timelapse_Empty,Belum ada yang direkam. Aktifkan perekaman lalu menggambar untuk mengumpulkan cuplikan.,Nothing is recorded yet. Turn recording on and draw to collect shots.
+UiStrings.Timelapse_Unreadable,{count} cuplikan yang tidak terbaca diganti dengan frame sebelumnya.,{count} unreadable shots were replaced with the previous frame.
+UiStrings.Timelapse_Progress,Menulis timelapse…,Writing the timelapse…
+MainStrings.Menu_Edit_ColorMode,Mode warna,Color mode
+MainStrings.Menu_Edit_ColorMode_Rgb,Warna RGB,RGB color
+MainStrings.Menu_Edit_ColorMode_Indexed,Warna terindeks…,Indexed color…
+MainStrings.Menu_Edit_ColorMode_Cleanup,Rapikan palet…,Clean up palette…
+MainStrings.Tool_Region_Name,Wilayah,Region
+MainStrings.Tool_Region_Hint,"Hitbox dan titik aksi: seret area kosong untuk membuat kotak atau titik, seret wilayah untuk memindahkannya atau sudut untuk mengubah ukurannya · Klik kanan: menu kunci","Hitboxes and action points: drag empty space to make a box or point, drag a region to move it or a corner to resize it · Right-click: key menu"
+MainStrings.Bar_Regions,Wilayah,Regions
+MainStrings.Bar_RegionsTip,Tampilkan wilayah: hitbox dan titik aksi frame ini sebagai kotak dan titik berwarna beserta namanya,Show regions: this frame's hitboxes and action points as colored boxes and points with their names
+MainStrings.Menu_View_ShowRegions,Tampilkan wilayah,Show regions
+MainStrings.Menu_FrameLayer_Regions,"Wilayah (hitbox, titik aksi)…","Regions (hitboxes, action points)…"
+MainStrings.Timelapse_Menu,Ekspor Timelapse…,Export Timelapse…
+CoreStrings.Aseprite_InvalidFile,"Bukan file Aseprite, atau header-nya rusak.","Not an Aseprite file, or its header is damaged."
+CoreStrings.Aseprite_Truncated,File Aseprite berakhir secara tidak terduga (tidak tersalin lengkap atau rusak).,The Aseprite file ends unexpectedly (it was not copied completely or is damaged).
+CoreStrings.Aseprite_UnsupportedDepth,"Kedalaman warna di file Aseprite tidak dikenal: {depth} bit (hanya 32, 16, dan 8 bit yang dapat dibuka).","Unknown color depth in the Aseprite file: {depth} bits (only 32, 16 and 8 bits can be opened)."
+CoreStrings.Aseprite_InvalidSize,Kanvas Aseprite berukuran {width}×{height} tidak dapat dibuka (setiap sisi 1 hingga {max} px).,An Aseprite canvas of {width}×{height} cannot be opened (each side 1 to {max} px).
+CoreStrings.Aseprite_NoFrames,File Aseprite tidak memiliki frame.,The Aseprite file has no frames.
+CoreStrings.Aseprite_InvalidFrame,Header frame {frame} di file Aseprite rusak.,The header of frame {frame} in the Aseprite file is damaged.
+CoreStrings.Aseprite_InvalidChunk,Frame {frame} di file Aseprite berisi data yang panjangnya tidak cocok.,Frame {frame} of the Aseprite file contains data whose length does not match.
+CoreStrings.Aseprite_PaletteTooLarge,Palet Aseprite terlalu besar: {count} warna (hingga {max}).,The Aseprite palette is too large: {count} colors (up to {max}).
+CoreStrings.Aseprite_TooManyLayers,File Aseprite memiliki terlalu banyak layer (hingga {max}).,The Aseprite file has too many layers (up to {max}).
+CoreStrings.Aseprite_TooDeep,Grup di file Aseprite bersarang terlalu dalam (hingga {max} tingkat).,The groups in the Aseprite file are nested too deeply (up to {max} levels).
+CoreStrings.Aseprite_CelTooLarge,Cel atau tile berukuran {width}×{height} di file Aseprite tidak dapat dibuka (setiap sisi hingga {max} px).,A cel or tile of {width}×{height} in the Aseprite file cannot be opened (each side up to {max} px).
+CoreStrings.Aseprite_TooMuchData,Data gambar di file Aseprite terlalu besar (lebih dari {limit} MB setelah diekstrak).,The image data in the Aseprite file is too large (more than {limit} MB when unpacked).
+CoreStrings.Aseprite_BadImageData,Data gambar frame {frame} di file Aseprite tidak dapat diekstrak (data terkompresi rusak atau tidak lengkap).,The image data of frame {frame} in the Aseprite file cannot be unpacked (the compressed data is damaged or incomplete).
+CoreStrings.Aseprite_DocumentTooLarge,"File Aseprite ini terlalu besar untuk dijadikan dokumen (kanvas {width}×{height}, total gambar cel lebih dari {limit} MB).","This Aseprite file is too large to turn into a document (canvas {width}×{height}, cel images total more than {limit} MB)."
+CoreStrings.Aseprite_Warn_Indexed,Dokumen warna terindeks diimpor sebagai warna RGBA (palet {count} warnanya hanya tersisa di piksel).,The indexed-color document was imported as RGBA colors (its {count}-color palette remains only in the pixels).
+CoreStrings.Aseprite_Warn_BlendModes,{count} layer dengan mode campur diimpor dalam mode Normal: {names},{count} layer(s) with a blend mode were imported in Normal mode: {names}
+CoreStrings.Aseprite_Warn_Tilemaps,{count} layer tilemap dibentangkan menjadi piksel layer biasa (tautan tileset tidak dipertahankan).,{count} tilemap layer(s) were expanded into normal layer pixels (the tileset link is not kept).
+CoreStrings.Aseprite_Warn_MissingTilesets,Layer tilemap dibiarkan kosong karena gambar tileset tidak ada di dalam file: {names},Tilemap layers left empty because the tileset image is not inside the file: {names}
+CoreStrings.Aseprite_Warn_ReferenceLayers,{count} layer referensi tidak diimpor.,{count} reference layer(s) were not imported.
+CoreStrings.Aseprite_Warn_ZIndex,z-index cel (perubahan urutan gambar per frame) tidak diimpor. Layer digambar sesuai urutan layer.,Cel z-index (per-frame draw order changes) was not imported. Layers are drawn in layer order.
+CoreStrings.Aseprite_Warn_PingPongReverse,Tag bolak-balik terbalik diimpor sebagai bolak-balik: {names},Ping-pong reverse tags were imported as ping-pong: {names}
+CoreStrings.Aseprite_Warn_Repeats,Jumlah pengulangan tag tidak diimpor (diatur tanpa pengulangan): {names},Tag repeat counts were not imported (set to no loop): {names}
+CoreStrings.Aseprite_Warn_Slices,{count} slice tidak diimpor.,{count} slice(s) were not imported.
+CoreStrings.Aseprite_Warn_UserData,{count} teks data pengguna tidak diimpor.,{count} user data text(s) were not imported.
+CoreStrings.Aseprite_Warn_BrokenLinks,{count} cel tertaut yang menunjuk ke cel yang tidak ada dibiarkan kosong.,{count} linked cel(s) pointing to a missing cel were left empty.
+CoreStrings.Aseprite_Warn_Unsupported,{count} layer atau cel dalam format yang tidak dikenal versi ini tidak diimpor.,{count} layer(s) or cel(s) in a format this version does not know were not imported.
+CoreStrings.Aseprite_Warn_PixelRatio,Rasio aspek piksel {width}:{height} tidak diimpor (piksel ditampilkan persegi).,The pixel aspect ratio {width}:{height} was not imported (pixels are shown square).
+CoreStrings.Aseprite_Warn_ColorProfile,Profil warna (ICC atau gamma) tidak diterapkan. Nilai warna dipakai seperti tertulis di file.,The color profile (ICC or gamma) was not applied. Color values are used as written in the file.
+CoreStrings.Psd_InvalidFile,Ini bukan file PSD.,This is not a PSD file.
+CoreStrings.Psd_UnsupportedVersion,Versi PSD tidak didukung: {version},Unsupported PSD version: {version}
+CoreStrings.Psd_Truncated,Data PSD berakhir secara tidak terduga.,The PSD data ends unexpectedly.
+CoreStrings.Psd_InvalidHeader,Header PSD tidak valid.,The PSD header is invalid.
+CoreStrings.Psd_ImageTooLarge,Gambar terlalu besar: {width}x{height} (hingga {max} per sisi),The image is too large: {width}x{height} (up to {max} per side)
+CoreStrings.Psd_UnsupportedColorMode,Mode warna PSD tidak didukung: {mode},Unsupported PSD color mode: {mode}
+CoreStrings.Psd_UnsupportedDepth,Kedalaman bit PSD tidak didukung: {depth},Unsupported PSD bit depth: {depth}
+CoreStrings.Psd_TooManyLayers,Terlalu banyak layer: {count} (hingga {max}),Too many layers: {count} (up to {max})
+CoreStrings.Psd_InvalidLayer,Rekaman layer {index} tidak valid.,Layer record {index} is invalid.
+CoreStrings.Psd_ChannelLength,Panjang kanal layer '{name}' tidak cocok dengan ukuran gambarnya.,The channel length of layer '{name}' does not match its image size.
+CoreStrings.Psd_BadCompression,Metode kompresi PSD tidak didukung: {value},Unsupported PSD compression method: {value}
+CoreStrings.Psd_BadRle,Data gambar terkompresi RLE tidak valid.,The RLE-compressed image data is invalid.
+CoreStrings.Psd_BadZip,Data gambar terkompresi ZIP tidak valid.,The ZIP-compressed image data is invalid.
+CoreStrings.Psd_TooManyPixels,Gambar layer terlalu besar: total {pixels} piksel (hingga {max}),The layer images are too large: {pixels} pixels in total (up to {max})
+CoreStrings.Psd_NoImage,PSD tidak memiliki gambar untuk dibaca.,The PSD has no image to read.
+CoreStrings.Psd_WarnColorMode,Warna {mode} dikonversi ke RGB tanpa profil warna. Warna dan pencampuran semitransparan mungkin berbeda dari aslinya.,{mode} colors were converted to RGB without a color profile. Colors and translucent blending may differ from the original.
+CoreStrings.Psd_WarnDepth,Kanal {depth} bit dikurangi menjadi 8 bit.,{depth}-bit channels were reduced to 8 bits.
+CoreStrings.Psd_WarnDepth32,Warna 32 bit (HDR) dikurangi menjadi 8 bit. Pencampuran semitransparan mungkin berbeda dari aslinya.,32-bit (HDR) colors were reduced to 8 bits. Translucent blending may differ from the original.
+CoreStrings.Psd_WarnClipping,{count} layer clipping mask diimpor tanpa kliping.,{count} clipping-mask layer(s) were imported without clipping.
+CoreStrings.Psd_WarnMasks,{count} layer mask tidak diterapkan.,{count} layer mask(s) were not applied.
+CoreStrings.Psd_WarnVectorMasks,{count} mask vektor tidak diterapkan.,{count} vector mask(s) were not applied.
+CoreStrings.Psd_WarnEffects,{count} layer dengan gaya layer diimpor tanpa gayanya.,{count} layer(s) with layer styles were imported without the styles.
+CoreStrings.Psd_WarnAdjustments,{count} layer penyesuaian tidak diimpor.,{count} adjustment layer(s) were not imported.
+CoreStrings.Psd_WarnNoPixels,"{count} layer tanpa piksel (isian, bentuk, dll.) tidak diimpor.","{count} layer(s) without pixels (fill, shape, etc.) were not imported."
+CoreStrings.Psd_WarnText,{count} layer teks diimpor sebagai piksel (teks tidak dapat diedit).,{count} text layer(s) were imported as pixels (the text cannot be edited).
+CoreStrings.Psd_WarnSmartObjects,{count} smart object diimpor sebagai piksel.,{count} smart object(s) were imported as pixels.
+CoreStrings.Psd_WarnCropped,Bagian yang jauh di luar kanvas dari {count} layer dipangkas.,The far-outside parts of {count} layer(s) were cropped.
+CoreStrings.Psd_WarnExtraChannels,{count} kanal alfa/spot tidak diimpor.,{count} alpha/spot channel(s) were not imported.
+CoreStrings.Psd_WarnTight,"Dokumen berukuran besar, jadi setiap layer diimpor sebagai layer berposisi (dengan ukuran areanya sendiri).","The document is large, so every layer was imported as a positioned layer (its own area size)."
+CoreStrings.EngineImport_UnknownFile,Bukan file animasi mesin game: {name},Not an engine animation file: {name}
+CoreStrings.EngineImport_FileMissing,File tidak ditemukan: {name},File not found: {name}
+CoreStrings.EngineImport_FileTooLarge,File terlalu besar: {name},The file is too large: {name}
+CoreStrings.EngineImport_UnityNotText,"File yang disimpan Unity dalam bentuk biner tidak dapat dibaca: {name}. Di Unity, atur Project Settings > Editor > Asset Serialization ke Force Text lalu simpan lagi.","Files that Unity saved in binary form can't be read: {name}. In Unity, set Project Settings > Editor > Asset Serialization to Force Text and save again."
+CoreStrings.EngineImport_NoObjects,Tidak ada objek: {name},There are no objects: {name}
+CoreStrings.EngineImport_NoClip,Bukan klip animasi: {name},Not an animation clip: {name}
+CoreStrings.EngineImport_TooManyObjects,"Terlalu banyak objek, atau hierarkinya terlalu dalam.","There are too many objects, or the hierarchy is too deep."
+CoreStrings.EngineImport_TooManyAnimations,Terlalu banyak animasi.,There are too many animations.
+CoreStrings.EngineImport_TooManyKeys,Terlalu banyak kunci: {name},There are too many keys: {name}
+CoreStrings.EngineImport_TooManyPictures,"Terlalu banyak gambar, atau ukurannya terlalu besar.","There are too many pictures, or they are too large."
+CoreStrings.EngineImport_TooLong,Animasi terlalu panjang.,The animation is too long.
+CoreStrings.EngineImport_GodotSyntax,Adegan Godot tidak dapat dibaca (baris {line}).,The Godot scene can't be read (line {line}).
+CoreStrings.EngineImport_GodotNotScene,Bukan adegan teks Godot (.tscn): {name},Not a Godot text scene (.tscn): {name}
+CoreStrings.EngineImport_GodotOldFormat,Hanya adegan yang disimpan oleh Godot 4 yang dapat dibuka: {name},Only scenes saved by Godot 4 can be opened: {name}
+CoreStrings.EngineImport_Warning_TextureMissing,"File gambar tidak ditemukan, dibiarkan kosong: {name}","Picture file not found, left empty: {name}"
+CoreStrings.EngineImport_Warning_TextureUnreadable,"File tidak dapat dibaca, dibiarkan kosong: {name}","The file can't be read, left empty: {name}"
+CoreStrings.EngineImport_Warning_SpriteMissing,"Sprite tidak ditemukan, dibiarkan kosong: {guid}","Sprite not found, left empty: {guid}"
+CoreStrings.EngineImport_Warning_PixelsPerUnit,Sprite dengan Pixels Per Unit berbeda ({from}) diubah ukurannya ke unit adegan ({to}).,Sprites with a different Pixels Per Unit ({from}) were resized to the scene's unit ({to}).
+CoreStrings.EngineImport_Warning_Tint,Warna sprite (tint) tidak diimpor (hanya opasitas).,Sprite color (tint) is not imported (opacity only).
+CoreStrings.EngineImport_Warning_DrawMode,Mode gambar Sliced dan Tiled diimpor sebagai sprite biasa.,Sliced and Tiled draw modes are imported as plain sprites.
+CoreStrings.EngineImport_Warning_NestedPrefab,Prefab dan adegan bersarang (VFX dan sebagainya) dilewati: {name},Nested prefabs and scenes (VFX and so on) are skipped: {name}
+CoreStrings.EngineImport_Warning_Particles,Partikel dan jejak dilewati.,Particles and trails are skipped.
+CoreStrings.EngineImport_Warning_Mesh,Mesh 3D dilewati.,3D meshes are skipped.
+CoreStrings.EngineImport_Warning_Skinning,Skinning tulang (Sprite Skin) dilewati. Sprite diimpor tanpa deformasi.,Bone skinning (Sprite Skin) is skipped. Sprites are imported without deformation.
+CoreStrings.EngineImport_Warning_OtherAnimators,Ada beberapa Animator. Hanya yang pertama diimpor: {name},There are several Animators. Only the first is imported: {name}
+CoreStrings.EngineImport_Warning_BlendTree,Blend tree diimpor sebagai satu animasi per klip.,Blend trees are imported as one animation per clip.
+CoreStrings.EngineImport_Warning_Curve,Tidak diimpor: {name},Not imported: {name}
+CoreStrings.EngineImport_Warning_Script,Kurva pada properti skrip dilewati.,Curves on script properties are skipped.
+CoreStrings.EngineImport_Warning_Humanoid,Animasi humanoid dilewati.,Humanoid animation is skipped.
+CoreStrings.EngineImport_Warning_NoPrefab,"Tidak ditemukan prefab yang memakai klip ini, jadi hanya objek yang disebut di kurva yang dibuat (pose awal dan sprite berasal dari kurva).","No prefab using this clip was found, so only the objects named in the curves were created (starting pose and sprites come from the curves)."
+CoreStrings.EngineImport_Warning_ClipMissing,Klip tidak dapat dibaca dan dilewati: {name},The clip can't be read and is skipped: {name}
+CoreStrings.EngineImport_Warning_ObjectMissing,"Objek yang ditunjuk kurva tidak ada, dilewati: {path}","The object a curve points to doesn't exist, skipped: {path}"
+CoreStrings.EngineImport_Warning_NoAnimations,"Tidak ada animasi, jadi hanya objek yang diimpor.","There is no animation, so only the objects were imported."
+CoreStrings.EngineImport_Warning_OutsideProject,File di luar proyek tidak dibaca: {path},Files outside the project are not read: {path}
+CoreStrings.EngineImport_Warning_Texture,Jenis tekstur tidak diimpor: {type},Texture type not imported: {type}
+CoreStrings.EngineImport_Warning_NodeType,Node yang tidak dapat digambar diimpor sebagai objek kosong: {type},Nodes that can't be drawn are imported as empty objects: {type}
+CoreStrings.EngineImport_Warning_ExternalAnimations,Animasi yang disimpan di file di luar adegan tidak diimpor.,Animations saved in files outside the scene are not imported.
+DomainStrings.Blend_Change,"Campur, kliping, dan mask layer","Layer blending, clipping and mask"
+DomainStrings.Blend_AddMask,Tambah mask,Add mask
+DomainStrings.Blend_MaskLayerName,Mask {layer},{layer} mask
+DomainStrings.Blend_NoMaskInAutoLayout,Anda tidak dapat menambahkan mask di dalam layer yang menata anak-anaknya secara otomatis. Nonaktifkan tata letak otomatis terlebih dahulu.,You can't add a mask inside a layer that arranges its children automatically. Turn off auto layout first.
+DomainStrings.Indexed_ConvertToIndexed,Konversi ke warna terindeks,Convert to indexed color
+DomainStrings.Indexed_ConvertToRgba,Konversi ke warna RGB,Convert to RGB color
+DomainStrings.Indexed_ChangeColor,Ubah warna palet,Change palette color
+DomainStrings.Indexed_AddColor,Tambah warna palet,Add palette color
+DomainStrings.Indexed_RemoveColor,Hapus warna palet,Remove palette color
+DomainStrings.Indexed_MoveColor,Ubah urutan palet,Reorder palette
+DomainStrings.Indexed_SetPalette,Ubah palet dokumen,Change document palette
+DomainStrings.Indexed_MergeColors,Gabungkan warna palet,Merge palette colors
+DomainStrings.Indexed_RemoveUnused,Hapus warna palet yang tidak dipakai,Remove unused palette colors
+DomainStrings.Indexed_PaletteFull,Palet dokumen memuat hingga {max} warna.,The document palette holds up to {max} colors.
+DomainStrings.Indexed_DuplicateColor,Warna itu sudah ada di palet dokumen.,That color is already in the document palette.
+DomainStrings.Indexed_NeedOneColor,Palet dokumen memerlukan setidaknya satu warna dalam mode warna terindeks.,The document palette needs at least one color in indexed color mode.
+DomainStrings.Indexed_PngNoRoom,"Palet {colors} warna ditambah satu entri transparan melebihi 256 entri, sehingga tidak dapat ditulis sebagai PNG terindeks.","A palette of {colors} colors plus a transparent entry exceeds 256 entries, so it cannot be written as an indexed PNG."
+DomainStrings.Cli_UnknownCommand,Perintah tidak dikenal: {name},Unknown command: {name}
+DomainStrings.Cli_UnknownOption,Opsi tidak dikenal: {option},Unknown option: {option}
+DomainStrings.Cli_MissingValue,{option} memerlukan nilai.,{option} needs a value.
+DomainStrings.Cli_NoValueExpected,{option} tidak menerima nilai.,{option} does not take a value.
+DomainStrings.Cli_BadFormat,"""{value}"" bukan format yang didukung. Format: {formats}","""{value}"" is not a supported format. Formats: {formats}"
+DomainStrings.Cli_BadScale,"Skala ""{value}"" tidak valid (bilangan bulat dari 1 hingga {max}).","Scale ""{value}"" is not valid (a whole number from 1 to {max})."
+DomainStrings.Cli_BadFrames,"Rentang frame ""{value}"" tidak valid (misalnya 3-8; nomor dimulai dari 1).","Frame range ""{value}"" is not valid (for example 3-8; numbers start at 1)."
+DomainStrings.Cli_NoInputs,Berikan setidaknya satu file atau folder.,Give at least one file or folder.
+DomainStrings.Cli_NeedsFormat,"--scale, --tag, dan --frames memerlukan --format (tanpa format, daftar ekspor tersimpan dijalankan apa adanya).","--scale, --tag and --frames need --format (without a format the saved export list runs as it is)."
+DomainStrings.Cli_OnSaveWithFormat,--on-save tidak dapat dipakai bersama --format.,--on-save cannot be used with --format.
+DomainStrings.Cli_TagAndFrames,--tag dan --frames tidak dapat dipakai bersamaan.,--tag and --frames cannot be used together.
+DomainStrings.Cli_NeedsPreset,Berikan --preset <nama|file> (lihat nama-namanya dengan --list-presets).,Give --preset <name|file> (see the names with --list-presets).
+DomainStrings.Cli_Error,Kesalahan: {message},Error: {message}
+DomainStrings.Cli_SeeHelp,Penggunaan: {command},Usage: {command}
+DomainStrings.Cli_LogFailed,"Tidak dapat membuat file log ""{path}"": {error}","Cannot create the log file ""{path}"": {error}"
+DomainStrings.Cli_NoFilesFound,Tidak ada file untuk diproses yang ditemukan (gunakan --recursive untuk menyertakan subfolder).,No files to process were found (use --recursive to include subfolders).
+DomainStrings.Cli_MissingInput,File atau folder tidak ada: {path},No such file or folder: {path}
+DomainStrings.Cli_PresetOptimizes,(optimasi otomatis),(auto-optimize)
+DomainStrings.Cli_PresetSaved,Preset ditulis: {path},Preset written: {path}
+DomainStrings.Cli_Error_NoPreset,"Preset ""{name}"" tidak ditemukan (lihat nama-namanya dengan --list-presets).","Preset ""{name}"" was not found (see the names with --list-presets)."
+DomainStrings.Cli_Error_PresetUnreadable,"Tidak dapat membaca preset ""{name}"": {error}","Cannot read the preset ""{name}"": {error}"
+DomainStrings.Cli_Line_Output,-> {path},-> {path}
+DomainStrings.Cli_Line_Warning,Catatan: {message},Note: {message}
+DomainStrings.Cli_Line_Nothing,"Tidak ada yang diekspor di file ini; dilewati (Anda dapat memberi format dengan --format).","Nothing to export in this file; skipped (you can give a format with --format)."
+DomainStrings.Cli_Line_Skipped,Dilewati: {path} ({reason}),Skipped: {path} ({reason})
+DomainStrings.Cli_Line_Cancelled,Dibatalkan.,Cancelled.
+DomainStrings.Cli_Line_Failed,Gagal: {message},Failed: {message}
+DomainStrings.Cli_Summary,"Selesai: {ok} berhasil, {failed} gagal, {nothing} tanpa pekerjaan, {files} file ditulis, {skipped} file dilewati","Done: {ok} ok, {failed} failed, {nothing} with nothing to do, {files} files written, {skipped} files skipped"
+DomainStrings.Cli_Summary_DryRun,"Uji coba (tidak ada yang ditulis): {ok} akan diproses, {failed} gagal, {nothing} tanpa pekerjaan, {files} file akan ditulis, {skipped} file akan dilewati","Dry run (nothing written): {ok} to process, {failed} failed, {nothing} with nothing to do, {files} files to write, {skipped} files to skip"
+DomainStrings.Cli_Error_NotExportable,Bukan file yang dapat diekspor (.chickxel atau .chickxel-anim).,Not an exportable file (.chickxel or .chickxel-anim).
+DomainStrings.Cli_Skip_NoTag,"tag rentang ""{name}"" sudah tidak ada","range tag ""{name}"" no longer exists"
+DomainStrings.Cli_Skip_Outside,di luar folder dasar,outside the base folder
+DomainStrings.Cli_Hint_AllowOutside,Hasil yang dilewati karena menunjuk ke luar folder dasar akan ditulis jika Anda memberikan --allow-outside.,Results skipped for pointing outside the base folder are written when you pass --allow-outside.
+DomainStrings.Cli_Error_Collision,Masukan lain dalam eksekusi ini sudah membuat file ini: {name},Another input in this run already makes this file: {name}
+DomainStrings.Cli_Error_NoTag,"Tidak ada tag (animasi) bernama ""{name}"". Tersedia: {names}","There is no tag (animation) named ""{name}"". Available: {names}"
+DomainStrings.Cli_Error_FrameRange,Rentang frame {from}-{to} melebihi jumlah frame ({count}).,Frame range {from}-{to} is beyond the number of frames ({count}).
+DomainStrings.Cli_Error_Mp4NeedsAnimation,mp4 hanya dibuat dari dokumen animasi (.chickxel-anim).,mp4 is only made from animation documents (.chickxel-anim).
+DomainStrings.Cli_Error_NothingToExport,Tidak ada yang dapat diekspor.,There is nothing to export.
+DomainStrings.Cli_Error_FramesNotForAnimation,--frames tidak dapat dipakai dengan dokumen animasi (.chickxel-anim).,--frames cannot be used with animation documents (.chickxel-anim).
+DomainStrings.Cli_Error_FormatNotForAnimation,"Dokumen animasi (.chickxel-anim) tidak dapat diekspor sebagai {format} (gif, apng, frames, mp4, unity, godot).","Animation documents (.chickxel-anim) cannot be exported as {format} (gif, apng, frames, mp4, unity, godot)."
+DomainStrings.Cli_Error_TagNotForEngine,"Format mesin game selalu mengekspor semua animasi, jadi --tag tidak dapat dipakai.","Game engine formats always export every animation, so --tag cannot be used."
+DomainStrings.Cli_Error_NoFfmpeg,"ffmpeg tidak ditemukan, jadi MP4 tidak dapat dibuat (letakkan di PATH atau atur lokasinya di aplikasi pada Preferensi > Video).","ffmpeg was not found, so MP4 cannot be made (put it on PATH or set its location in the app under Preferences > Video)."
+DomainStrings.Cli_Warn_ActionSkipped,"Animasi ""{name}"" tidak memiliki apa pun untuk digambar atau terlalu besar; dilewati.","Animation ""{name}"" has nothing to draw or is too large; skipped."
+DomainStrings.Cli_Warn_FramesTrimmed,"Terlalu banyak frame; hanya {used} pertama dari {total} yang dirapikan.","Too many frames; only the first {used} of {total} were cleaned up."
+DomainStrings.Cli_Error_UnreadableImage,Gambar tidak dapat dibaca.,The image could not be read.
+DomainStrings.Cli_Error_NoSprite,Tidak ada yang dapat dirapikan di gambar (semuanya dihapus sebagai latar belakang).,Nothing to clean up was found in the image (everything was removed as background).
+DomainStrings.Cli_Pixelate_Empty,Hasilnya transparan sepenuhnya.,The result is fully transparent.
+DomainStrings.Cli_Pixelate_NearlyEmpty,Hasilnya hanya mencakup sebagian gambar sumber (ukuran sel terdeteksi salah).,The result covers only part of the source image (the cell size was detected wrongly).
+DomainStrings.Cli_Pixelate_OneColor,Hasilnya hanya memiliki satu warna.,The result has only one color.
+DomainStrings.Cli_Pixelate_TooSmall,Hasilnya terlalu kecil.,The result is too small.
+DomainStrings.Cli_Error_WouldOverwriteSource,Hasil akan menimpa file sumber. Berikan folder lain dengan --out.,The result would overwrite the source file. Give another folder with --out.
+DomainStrings.Cli_Help_Main,"Chickxel {version} - ekspor dan konversi tanpa jendela
+
+Penggunaan:
+  {program} export <file|folder>... [opsi]
+      Mengekspor proyek (.chickxel) dan dokumen animasi (.chickxel-anim).
+  {program} pixelate <gambar|folder>... --preset <nama|file> [opsi]
+      Mengonversi gambar dengan preset Pikselkan.
+  {program} <perintah> --help  Bantuan untuk satu perintah
+  {program} --version          Versi
+  Jika argumen pertama bukan perintah, jendela dibuka seperti biasa ([file], --open <file>, --open-folder <folder>).
+
+Opsi untuk semua perintah:
+  -q, --quiet        Tidak mencetak progres (item yang dilewati dan gagal tetap dicetak).
+      --json         Mencetak hasil sebagai satu dokumen JSON ke keluaran standar (teks lewati dan gagal ke kesalahan standar).
+      --log <file>   Juga menulis semua yang dicetak ke file itu (UTF-8, file yang sudah ada ditimpa).
+
+Kode keluar:
+  0   Semua berhasil (termasuk file yang dilewatkan karena tidak ada yang diekspor)
+  1   Ada yang gagal atau dilewati, path yang diberikan tidak ada, atau tidak ada file untuk diproses
+  2   Penggunaan salah (tidak ada yang dilakukan)","Chickxel {version} - export and convert without a window
+
+Usage:
+  {program} export <file|folder>... [options]
+      Exports projects (.chickxel) and animation documents (.chickxel-anim).
+  {program} pixelate <image|folder>... --preset <name|file> [options]
+      Converts images with a Pixelate preset.
+  {program} <command> --help   Help for one command
+  {program} --version          Version
+  When the first argument is not a command, the window opens as usual ([file], --open <file>, --open-folder <folder>).
+
+Options for every command:
+  -q, --quiet        Do not print progress (skipped and failed items are still printed).
+      --json         Print the result as one JSON document on standard output (skip and failure text goes to standard error).
+      --log <file>   Also write everything printed to that file (UTF-8, an existing file is replaced).
+
+Exit codes:
+  0   Everything succeeded (including files passed over because they have nothing to export)
+  1   Something failed or was skipped, a given path does not exist, or no files to process were found
+  2   Wrong usage (nothing was done)"
+DomainStrings.Cli_Help_Platforms,"Menjalankan di tiap OS:
+  Windows   Chickxel.exe adalah program berjendela. Teksnya tampil di terminal tempat ia dijalankan, tetapi sebagian shell
+            tidak menunggunya selesai.
+    File batch (.bat, .cmd), cmd /c
+        Jalankan apa adanya: shell menunggu dan %ERRORLEVEL% berisi kode keluar.
+    Diketik langsung di prompt cmd
+        cmd tidak menunggu: prompt kembali lebih dulu dan %ERRORLEVEL% tidak berubah. Jalankan dengan start /wait:
+          start /wait """" Chickxel.exe export art
+          echo %ERRORLEVEL%
+        Untuk mengirim teks ke file, tambahkan /b (tanpa /b, > tidak sampai ke file dan teks tampil di terminal):
+          start /wait /b """" Chickxel.exe export art > out.txt
+    PowerShell
+        Jika dijalankan langsung, PowerShell tidak menunggu dan $LASTEXITCODE tidak berubah. Pipa-kan keluaran atau pakai Start-Process:
+          .\Chickxel.exe export art | Out-Host; $LASTEXITCODE
+          $p = Start-Process .\Chickxel.exe -ArgumentList 'export','art' -Wait -PassThru -NoNewWindow; $p.ExitCode
+        Gunakan pipa juga untuk variabel dan file ($t = .\Chickxel.exe ... dan > out.txt tidak menunggu dan tetap kosong):
+          $t = .\Chickxel.exe --version | Out-String
+          .\Chickxel.exe export art | Out-File out.txt
+    Git Bash
+        Jalankan apa adanya: bash menunggu dan $? berisi kode keluar. Teks yang dikirim ke pipa atau file berformat UTF-8.
+    Mengalihkan keluaran
+        Di cmd, > file dan | program bekerja seperti biasa (teks memakai code page konsol). Di prompt cmd, | membuat cmd menunggu,
+        tetapi %ERRORLEVEL% adalah milik program terakhir. Out-File di PowerShell menulis dengan encoding PowerShell sendiri
+        (UTF-16 di 5.1, UTF-8 di 7). Jika dijalankan tanpa terminal (pintasan, Task Scheduler), gunakan --log <file>
+        untuk menyimpan teksnya (UTF-8).
+  macOS     /Applications/Chickxel.app/Contents/MacOS/Chickxel.App export art
+  Linux     ./Chickxel export art","Running on each OS:
+  Windows   Chickxel.exe is a windowed program. Its text shows in the terminal it was started from, but some shells
+            do not wait for it to finish.
+    Batch files (.bat, .cmd), cmd /c
+        Run it as it is: the shell waits and %ERRORLEVEL% holds the exit code.
+    Typed directly at a cmd prompt
+        cmd does not wait: the prompt returns first and %ERRORLEVEL% does not change. Start it with start /wait:
+          start /wait """" Chickxel.exe export art
+          echo %ERRORLEVEL%
+        To send the text to a file, add /b (without /b, > does not reach the file and the text shows in the terminal):
+          start /wait /b """" Chickxel.exe export art > out.txt
+    PowerShell
+        Run directly, PowerShell does not wait and $LASTEXITCODE does not change. Pipe the output or use Start-Process:
+          .\Chickxel.exe export art | Out-Host; $LASTEXITCODE
+          $p = Start-Process .\Chickxel.exe -ArgumentList 'export','art' -Wait -PassThru -NoNewWindow; $p.ExitCode
+        Use a pipe for variables and files too ($t = .\Chickxel.exe ... and > out.txt do not wait and stay empty):
+          $t = .\Chickxel.exe --version | Out-String
+          .\Chickxel.exe export art | Out-File out.txt
+    Git Bash
+        Run it as it is: bash waits and $? holds the exit code. Text sent to a pipe or file is UTF-8.
+    Redirecting output
+        In cmd, > file and | program work as usual (text is in the console code page). At a cmd prompt | makes cmd wait,
+        but %ERRORLEVEL% is that of the last program. PowerShell's Out-File writes in PowerShell's own encoding
+        (UTF-16 in 5.1, UTF-8 in 7). When started without a terminal (shortcut, Task Scheduler), use --log <file>
+        to keep the text (UTF-8).
+  macOS     /Applications/Chickxel.app/Contents/MacOS/Chickxel.App export art
+  Linux     ./Chickxel export art"
+DomainStrings.Cli_Help_Export,"Penggunaan: {program} export <file|folder>... [opsi]
+
+Mengekspor proyek (.chickxel) dan dokumen animasi (.chickxel-anim) tanpa jendela. Berikan folder untuk mengekspor semua file di dalamnya.
+File hanya dibaca (tidak disimpan, dan file hasil lama tidak dipindahkan ke tempat sampah).
+
+Tanpa --format
+  Daftar ekspor yang tersimpan di file dibuat apa adanya: setiap baris dalam daftar di jendela Ekspor aplikasi (lembar gambar, GIF, APNG,
+  PNG per frame, file Unity, Godot, dan JSON) dengan nama, lokasi, dan pengaturan tersimpannya. File dengan daftar kosong dilewatkan.
+
+Dengan --format <format>
+  Hanya format itu yang ditulis, dinamai sesuai file, ke folder --out (di samping file jika tidak diberikan). Pengaturan lembar lainnya
+  seperti tata letak, jarak, dan skin tetap seperti tersimpan.
+    sheet             Lembar frame (format gambar tersimpan)
+    png jpg tga bmp   Lembar frame dalam format gambar itu
+    atlas             Atlas layer (<nama>_parts)
+    frames            PNG per frame (<nama>_001.png ...)
+    gif apng          Gambar beranimasi (berulang selamanya, latar transparan, kecepatan asli; file apng bernama <nama>.png)
+    json              Lembar frame + data JSON (format Aseprite)
+    unity             Lembar + .meta (dengan atlas layer, Sprite Library, prefab, dan animasi yang diaktifkan di proyek)
+    godot             Lembar frame + SpriteFrames (.tres); godot-scene juga menulis adegan AnimatedSprite2D (.tscn)
+    mp4               Hanya dokumen animasi (memerlukan ffmpeg)
+  Dokumen animasi (.chickxel-anim) menerima gif, apng, frames, mp4, unity, dan godot.
+
+Opsi:
+  -o, --out <folder>   Folder hasil. Masukan folder mempertahankan struktur subfoldernya. Tanpa --format, path relatif tersimpan dan
+                       nama bawaan ditentukan terhadap folder ini.
+  -f, --format <format>  {formats}
+      --scale <N>      Skala (lembar 1-16, gif/apng/frames 1-10, mp4 1-32). Dengan --format.
+      --tag <nama>     Hanya frame dari tag itu (untuk dokumen animasi, hanya animasi dengan nama itu). Dengan --format.
+      --frames <a-b>   Hanya frame tersebut (nomor timeline: dari 1, akhir disertakan). Hanya proyek, dengan --format.
+                       Untuk format lembar, ini sama dengan mengekspor dokumen yang hanya berisi frame itu (nomor sel mengikuti frame yang tersisa).
+  -r, --recursive      Sertakan subfolder
+      --on-save        Hanya baris dari daftar tersimpan yang ditandai untuk dibuat saat menyimpan (yang dibuat aplikasi saat menyimpan)
+      --allow-outside  Juga menulis jika path tersimpan menunjuk ke luar folder dasar (folder file, atau folder --out).
+                       Jika tidak, baris seperti itu tidak ditulis; dilewati dan dilaporkan (kode keluar 1).
+      --dry-run        Tidak menulis apa pun; hanya menampilkan file yang akan dibuat.
+
+Jika dua file dalam satu eksekusi akan membuat file hasil yang sama, yang belakangan tidak ditulis dan dilaporkan gagal.
+
+Contoh:
+  {program} export hero.chickxel
+  {program} export Sprites --recursive --out build/sprites --format png --scale 2
+  {program} export hero.chickxel --format gif --tag walk --out out
+  {program} export Sprites -r --dry-run --json","Usage: {program} export <file|folder>... [options]
+
+Exports projects (.chickxel) and animation documents (.chickxel-anim) without a window. Give a folder to export every file in it.
+Files are only read (they are not saved, and old result files are not moved to the trash).
+
+Without --format
+  The export list saved in the file is made as it is: every row in the list of the app's Export window (image sheets, GIF, APNG,
+  PNG per frame, Unity, Godot and JSON files) with its saved name, location and settings. Files with an empty list are passed over.
+
+With --format <format>
+  Only that format is written, named after the file, to the --out folder (next to the file when omitted). The other sheet settings
+  such as layout, spacing and skins stay as saved.
+    sheet             Frame sheet (saved image format)
+    png jpg tga bmp   Frame sheet in that image format
+    atlas             Layer atlas (<name>_parts)
+    frames            PNG per frame (<name>_001.png ...)
+    gif apng          Animated image (loops forever, transparent background, original speed; the apng file is <name>.png)
+    json              Frame sheet + JSON data (Aseprite format)
+    unity             Sheet + .meta (with the layer atlas, Sprite Library, prefab and animations turned on in the project)
+    godot             Frame sheet + SpriteFrames (.tres); godot-scene also writes the AnimatedSprite2D scene (.tscn)
+    mp4               Animation documents only (needs ffmpeg)
+  Animation documents (.chickxel-anim) accept gif, apng, frames, mp4, unity and godot.
+
+Options:
+  -o, --out <folder>   Result folder. Folder inputs keep their subfolder structure. Without --format, saved relative paths and
+                       default names are resolved against this folder.
+  -f, --format <format>  {formats}
+      --scale <N>      Scale (sheets 1-16, gif/apng/frames 1-10, mp4 1-32). With --format.
+      --tag <name>     Only the frames of that tag (for animation documents, only the animation with that name). With --format.
+      --frames <a-b>   Only those frames (timeline numbers: from 1, end included). Projects only, with --format.
+                       For sheet formats this equals exporting a document that keeps only those frames (cell numbers follow the kept frames).
+  -r, --recursive      Include subfolders
+      --on-save        Only the rows of the saved list marked to be made when saving (what the app makes on save)
+      --allow-outside  Also write when a saved path points outside the base folder (the file's folder, or the --out folder).
+                       Otherwise such rows are not written; they are skipped and reported (exit code 1).
+      --dry-run        Write nothing; only show the files that would be made.
+
+When two files in one run would make the same result file, the later one is not written and is reported as failed.
+
+Examples:
+  {program} export hero.chickxel
+  {program} export Sprites --recursive --out build/sprites --format png --scale 2
+  {program} export hero.chickxel --format gif --tag walk --out out
+  {program} export Sprites -r --dry-run --json"
+DomainStrings.Cli_Help_Pixelate,"Penggunaan: {program} pixelate <gambar|folder>... --preset <nama|file> [opsi]
+            {program} pixelate --list-presets
+
+Mengonversi file gambar (PNG, JPG, BMP, GIF, WebP, dan sebagainya) dengan satu preset Pikselkan. Ini sama dengan memilih preset itu di
+jendela Pikselkan lalu menekan Rapikan (preset dengan optimasi otomatis menjalankan optimasi dan menulis hasil berskor tertinggi).
+Gambar beranimasi dirapikan frame demi frame. File sumber tidak diubah.
+
+Opsi:
+  -p, --preset <nama|file>     Nama preset (tersimpan di aplikasi, tidak peka huruf besar-kecil) atau file JSON preset
+      --list-presets           Menampilkan nama preset. Nama dalam [kurung siku] adalah nama tetap preset bawaan (dapat dipakai dengan --preset dalam bahasa apa pun).
+      --export-preset <file>   Menulis preset yang dipilih dengan --preset ke file JSON (pakai di komputer lain dengan --preset <file>).
+  -o, --out <folder>           Folder hasil (folder ""{folder}"" di samping sumber jika tidak diberikan). Masukan folder mempertahankan struktur subfoldernya.
+  -f, --format <png|chickxel>  png (bawaan): <nama>.png untuk satu frame, <nama>_001.png ... untuk beberapa
+                               chickxel: file proyek <nama>.chickxel (masing-masing satu frame)
+  -r, --recursive              Sertakan subfolder
+      --dry-run                Tidak menulis apa pun; hanya menampilkan file yang akan dibuat (perapian tidak dijalankan, jadi nama PNG mengandaikan satu frame).
+
+Jika hasil akan menimpa file sumbernya, gambar itu tidak ditulis dan dilaporkan gagal. Gambar di dalam folder hasil
+tidak dibaca sebagai sumber.
+
+Contoh:
+  {program} pixelate art --preset ""Bawaan"" --out pixel
+  {program} pixelate boss.png --preset my-preset.json --format chickxel","Usage: {program} pixelate <image|folder>... --preset <name|file> [options]
+       {program} pixelate --list-presets
+
+Converts image files (PNG, JPG, BMP, GIF, WebP and so on) with one Pixelate preset. It is the same as choosing that preset in the
+Pixelate window and pressing Clean up (a preset that auto-optimizes runs the optimization and writes the highest-scoring result).
+Animated images are cleaned up frame by frame. Source files are not changed.
+
+Options:
+  -p, --preset <name|file>     Preset name (saved in the app, case-insensitive) or a preset JSON file
+      --list-presets           Show the preset names. Names in [brackets] are fixed names of built-in presets (usable with --preset in any language).
+      --export-preset <file>   Write the preset chosen with --preset to a JSON file (use it on another computer with --preset <file>).
+  -o, --out <folder>           Result folder (the ""{folder}"" folder next to the source when omitted). Folder inputs keep their subfolder structure.
+  -f, --format <png|chickxel>  png (default): <name>.png for one frame, <name>_001.png ... for several
+                               chickxel: project file <name>.chickxel (one frame each)
+  -r, --recursive              Include subfolders
+      --dry-run                Write nothing; only show the files that would be made (cleanup is not run, so PNG names assume one frame).
+
+When a result would overwrite its source file, that image is not written and is reported as failed. Images inside the result folder
+are not read as sources.
+
+Examples:
+  {program} pixelate art --preset ""Default"" --out pixel
+  {program} pixelate boss.png --preset my-preset.json --format chickxel"
+DomainStrings.TileExport_SheetTooLarge,"Lembar tile dari tileset ""{name}"" terlalu besar (hingga {max}px per sisi).","The tile sheet of tileset ""{name}"" is too large (up to {max}px per side)."
+DomainStrings.TileExport_ObjectLayer,{floor} · objek,{floor} · objects
+DomainStrings.TileExport_GodotRange,"Tile pada layer ""{layer}"" berada di luar rentang sel tilemap Godot (-32768 hingga 32767).","Tiles on layer ""{layer}"" are outside the cell range of a Godot tilemap (-32768 to 32767)."
+DomainStrings.Region_Add,Tambah wilayah,Add region
+DomainStrings.Region_Edit,Edit wilayah,Edit region
+DomainStrings.Region_Delete,Hapus wilayah,Delete region
+DomainStrings.Region_Move,Ubah urutan wilayah,Reorder region
+DomainStrings.Region_SetKey,Tambah kunci wilayah,Add region key
+DomainStrings.Region_RemoveKey,Hapus kunci wilayah,Remove region key
+DomainStrings.Region_Shape,Ubah bentuk wilayah,Change region shape
+DomainStrings.Region_UserData,Data pengguna,User data
+DomainStrings.Region_EmptyName,Nama wilayah kosong.,Region name is empty.
+DomainStrings.Region_DuplicateName,Wilayah dengan nama ini sudah ada: {name},A region with this name already exists: {name}
+DomainStrings.Region_TooMany,Sebuah dokumen dapat memiliki hingga {max} wilayah.,A document can have up to {max} regions.
+DomainStrings.Region_BadFileEntries,{count} entri wilayah yang tidak terbaca dihapus dari file.,Removed {count} unreadable region entries from the file.
+DomainStrings.AnimEvent_SoundMissing,File suara dari penanda suara tidak ditemukan: {path},Couldn't find the sound file of a sound marker: {path}
+DomainStrings.AnimEvent_SoundFormat,"Penanda suara hanya dapat memakai file wav, ogg, atau mp3: {path}","Sound markers can only use wav, ogg or mp3 files: {path}"
+DomainStrings.Timelapse_IndexUnreadable,"Rekaman timelapse tidak dapat dibaca, jadi file dibuka tanpa rekaman (gambar tidak berubah).","Couldn't read the timelapse recording, so the file opens without it (the artwork is unchanged)."
+DomainStrings.Timelapse_ShotsSkipped,{count} cuplikan yang tidak terbaca di rekaman timelapse dilewati.,Skipped {count} unreadable shots in the timelapse recording.
+UiStrings.Anim_UnitySourceIntro,"Saat mengekspor ke Unity, gambar menunjuk ke sprite yang diekspor file sumber. Beberapa gambar belum ditemukan di sumber. Pilih apakah akan mengekspornya dari file sumber atau mengumpulkannya di sisi animasi.","When exporting to Unity, the pictures point at the sprites the source files export. Some pictures are not found in the sources yet. Choose whether to export them from the source files or gather them on the animation's side."
+UiStrings.Anim_UnitySourceExportGroup,Jika Anda memilih Ekspor ke sumber,If you choose Export to sources
+UiStrings.Anim_UnitySourceGatherGroup,Jika Anda memilih Kumpulkan di sini,If you choose Gather here
+UiStrings.Anim_UnitySourceReusedGroup,File sumber yang dipakai apa adanya,Source files used as they are
+UiStrings.Anim_UnitySourceExport,Ekspor ke sumber,Export to sources
+UiStrings.Anim_UnitySourceGather,Kumpulkan di sini,Gather here
+UiStrings.Anim_UnitySourceRefresh,Ekspor ulang,Export again
+UiStrings.Anim_UnitySourceRefreshText,"{0} — ditulis ulang dari gambar sumber saat ini, ke file yang sama.","{0} — written again from the current source picture, same file."
+UiStrings.Anim_UnitySourceConvert,Beralih ke Unity,Switch to Unity
+UiStrings.Anim_UnitySourceConvertText,"{0} — file gambar tetap; mesin ekspor ini menjadi Unity dan .meta ditulis di sampingnya (guid yang diberikan Unity dipertahankan).","{0} — the image file stays; this export's engine becomes Unity and a .meta is written next to it (the guid Unity gave it is kept)."
+UiStrings.Anim_UnitySourceWiden,Tambah layer dan skin,Add layers and skins
+UiStrings.Anim_UnitySourceWidenText,"{0} — setiap layer dan skin yang tidak disertakan atlas layer ini ditambahkan, lalu ditulis ulang.","{0} — every layer and skin this layer atlas left out is added, and it is written again."
+UiStrings.Anim_UnitySourceCreate,Buat,Create
+UiStrings.Anim_UnitySourceCreateText,"{0} — tidak ada ekspor yang dapat dipakai, jadi atlas layer baru dibuat dan satu baris ditambahkan ke daftar ekspor sumber.","{0} — there is no export to use, so a new layer atlas is made and a line is added to the source's export list."
+UiStrings.Anim_UnitySourceDiffers,Berbeda dari sumber,Differs from source
+UiStrings.Anim_UnitySourceDiffersText,"{0} — gambar berbeda dari file sumber (sumber atau animasi telah diedit), jadi tidak dapat ditemukan di sana.","{0} — the picture differs from the source file (the source or the animation was edited), so it cannot be found there."
+UiStrings.Anim_UnitySourceSave,File sumber,Source file
+UiStrings.Anim_UnitySourceSaveFile,Ekspor yang diubah disimpan di file sumber.,The changed export is saved in the source file.
+UiStrings.Anim_UnitySourceSaveOpen,"Dokumen sedang terbuka, jadi dibiarkan dalam keadaan diubah. Simpan sendiri.","The document is open, so it is left modified. Save it yourself."
+UiStrings.Anim_UnitySourceGatherKeep,File sumber tidak diubah.,The source files are not changed.
+UiStrings.Anim_UnitySourceAtlas,Atlas animasi,Animation's atlas
+UiStrings.Anim_UnitySourceAtlasNone,{0} tidak dibuat.,{0} is not created.
+UiStrings.Anim_UnitySourceAtlasSome,Dikumpulkan ke {0}: {1},Gathered into {0}: {1}
+CoreStrings.Aseprite_Warn_IndexedAlpha,"Dokumen terindeks tidak dapat memuat piksel semitransparan, jadi {count} piksel semitransparan dijadikan buram (alfa 128 atau lebih) atau transparan.","Indexed documents cannot hold semi-transparent pixels, so {count} semi-transparent pixel(s) were made opaque (alpha 128 or more) or transparent."
+CoreStrings.Aseprite_Warn_PaletteDuplicates,"Palet dokumen tidak dapat memuat warna yang sama dua kali, jadi {count} slot palet duplikat dihapus (slot berikutnya bergeser naik).","The document palette cannot hold the same color twice, so {count} duplicate palette entry(ies) were removed (later entries move up)."
+CoreStrings.Aseprite_Warn_GroupBlending,Layer dengan mode campur di dalam grup juga bercampur dengan gambar di luar grup (Aseprite hanya mencampurnya di dalam grup): {names},Blend-mode layers inside a group also blend with artwork outside the group (Aseprite blends them only within the group): {names}
+CoreStrings.Aseprite_Warn_UserDataColors,"{count} warna yang dilekatkan pada dokumen, layer, atau cel (warna data pengguna) tidak diimpor.","{count} color(s) attached to the document, layers or cels (user data colors) were not imported."
+CoreStrings.Aseprite_Warn_UserDataProperties,{count} tabel properti data pengguna (nilai yang dipakai ekstensi) tidak diimpor.,{count} user data properties table(s) (values used by extensions) were not imported.
+CoreStrings.Psd_WarnBlendSubstituted,{count} layer memakai mode campur yang tidak dimiliki Chickxel dan diimpor dengan mode terdekat: {layers},{count} layer(s) use a blend mode that Chickxel doesn't have and were imported with the closest mode: {layers}
+CoreStrings.Psd_WarnGroupBlending,Mode campur di dalam {count} grup mungkin bercampur secara berbeda dari di Photoshop: {layers},Blend modes inside {count} group(s) may mix differently than in Photoshop: {layers}
+CoreStrings.Psd_WarnVectorAsPixels,{count} mask vektor diimpor sebagai layer mask (piksel).,{count} vector mask(s) were imported as mask layers (pixels).
+CoreStrings.Psd_WarnMaskDensity,Kepadatan {count} layer mask yang dipakai bersama mask vektor tidak diterapkan.,The density of {count} layer mask(s) used together with a vector mask was not applied.
+CoreStrings.Psd_WarnMaskFeather,Feather (pengaburan tepi) pada {count} mask tidak diterapkan.,The feather (edge blur) of {count} mask(s) was not applied.
+CoreStrings.Psd_WarnMaskHidesAll,{count} layer yang sepenuhnya tertutup oleh mask-nya diimpor sebagai layer tersembunyi.,{count} layer(s) fully hidden by their mask were imported as hidden layers.
+CoreStrings.EngineImport_UnityUnreadable,Tidak dapat membaca file Unity: {name},Could not read the Unity file: {name}
+CoreStrings.EngineImport_Warning_EventArguments,"Hanya satu argumen teks, bilangan bulat, atau desimal dari event {name} yang dibawa (argumen lainnya tidak diimpor).","Only one text, integer or decimal argument of the event {name} is carried over (its other arguments are not imported)."
+DomainStrings.Cli_Help_PixelateRepeat,"Saat Anda memerlukan hasil yang sama setiap kali:
+  Preset optimasi otomatis yang punya batas waktu menulis hasil terbaik dari percobaan yang sempat dijalankan dalam waktu itu,
+  jadi gambar yang sama bisa keluar sedikit berbeda dari satu proses ke proses lain (tergantung sibuknya komputer).
+  --list-presets menampilkan batas waktu preset semacam itu.
+  Untuk hasil yang identik, pakai preset yang tidak mengoptimasi, atau file preset tanpa batas waktu: tulis preset dengan
+  --export-preset, ubah ""Seconds"" menjadi 0 di file itu, lalu berikan dengan --preset <file>. Proses lalu berakhir hanya
+  menurut jumlah percobaan (""Trials""), jadi gambar yang sama memberi hasil yang sama (percobaan lebih sedikit, lebih cepat selesai).","When you need the same result every time:
+  An auto-optimizing preset with a time limit writes the best of the trials it managed to run in that time, so the same image
+  can come out slightly different from run to run (depending on how busy the computer is). --list-presets shows the time
+  limit of such presets.
+  For identical results use a preset that does not optimize, or a preset file without a time limit: write the preset with
+  --export-preset, change ""Seconds"" to 0 in that file and pass it with --preset <file>. It then ends by the number of
+  trials (""Trials"") only, so the same image gives the same result (fewer trials finish sooner)."
+DomainStrings.Cli_PresetTimeLimit,(batas waktu {seconds} dtk - hasil bisa berbeda tiap dijalankan),({seconds} s time limit - results can differ between runs)
+CoreStrings.Psd_TooDeep,Grup di PSD bersarang terlalu dalam (hingga {max} tingkat).,The groups in the PSD are nested too deeply (up to {max} levels).
+CoreStrings.EngineImport_GodotUnreadable,Tidak dapat membaca adegan Godot: {name},Could not read the Godot scene: {name}
+DomainStrings.TileExport_MapTooLarge,"Tile terlalu berjauhan sehingga peta Tiled akan terlalu besar ({width}×{height} sel; hingga {max} sel seluruhnya).","The tiles are too far apart, so the Tiled map would be too large ({width}×{height} cells; up to {max} cells in all)."
+DomainStrings.AnimEvent_SoundTooLarge,File suara dari penanda suara terlalu besar (hingga {mb} MB): {path},The sound file of a sound marker is too large (up to {mb} MB): {path}
 UiStrings.AnimFx_Slash,"Jejak tebasan","Slash trail"
 UiStrings.AnimFx_Group,Efek,Effect
 UiStrings.AnimFx_Color,Warna,Color

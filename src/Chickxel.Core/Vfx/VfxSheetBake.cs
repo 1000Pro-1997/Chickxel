@@ -65,6 +65,26 @@ public static class VfxSheetBake
         return Math.Max(VfxSimulation.MaxSubstep, Math.Min(sim.Time, MaxAutoSeconds));
     }
 
+    /// <summary>
+    /// 처음부터 <paramref name="seconds"/>초 동안 <paramref name="fps"/>로 돌리며 그려지는 파티클 사각형을 모두 합친 범위(월드 px, 효과 위치 (0,0)).
+    /// <paramref name="seconds"/> ≤ 0이면 자동 길이(<see cref="AutoSeconds"/>).
+    /// </summary>
+    public static VfxBounds MeasureBounds(VfxEffect fx, double fps, double seconds)
+    {
+        ArgumentNullException.ThrowIfNull(fx);
+        fps = double.IsFinite(fps) ? Math.Clamp(fps, 1, 240) : 30;
+        if (!(seconds > 0)) seconds = AutoSeconds(fx);
+        var sim = new VfxSimulation(fx);
+        var b = VfxBounds.Empty;
+        int frames = (int)Math.Ceiling(Math.Min(seconds, 600) * fps - 1e-9);
+        for (int i = 0; i < frames; i++)
+        {
+            sim.Step(1 / fps);
+            b = b.Union(sim.Bounds());
+        }
+        return b;
+    }
+
     public static VfxBakeResult Bake(VfxEffect fx, VfxBakeOptions o)
     {
         ArgumentNullException.ThrowIfNull(fx);

@@ -1061,14 +1061,6 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
         _ctx.Structural(() => p.SetLayerProperties(index, name: p.UniqueLayerName(name)));
     }
 
-    private void SetLayerOpacity(int index)
-    {
-        if (P is not { } p) return;
-        var dialog = new LayerOpacityDialog(p.Layers[index].Opacity);
-        if (dialog.ShowDialog(this) != DialogResult.OK || dialog.Opacity255 == p.Layers[index].Opacity) return;
-        _ctx.Structural(() => p.SetLayerProperties(index, opacity: dialog.Opacity255));
-    }
-
     /// <summary>
     /// 레이어 효과 대화상자(고치는 동안 캔버스에 바로 보이고, 확인 = 실행취소 한 단계, 취소 = 되돌림). <paramref name="focus"/>: 처음 고를 효과 번호(-1 = 첫 효과).
     /// </summary>
@@ -1231,6 +1223,7 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
             {
                 tag = p.AddTag(dlg.TagName, dlg.From, dlg.To, dlg.Direction, dlg.Loop);
                 p.SetTag(p.Tags.ToList().IndexOf(tag), color: dlg.TagColor);
+                p.SetTagUserData(p.Tags.ToList().IndexOf(tag), dlg.UserData);
             }));
             _ctx.SelectedTag = tag;
         }
@@ -1249,7 +1242,11 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
         if (dlg.ShowDialog(this) != DialogResult.OK) return;
         try
         {
-            _ctx.Structural(() => p.SetTag(index, dlg.TagName, dlg.From, dlg.To, dlg.Direction, dlg.Loop, dlg.TagColor));
+            _ctx.Structural(() => p.Edit(Chickxel.Core.Localization.DomainStrings.Project_EditTag, ProjectChange.Tags, () =>
+            {
+                p.SetTag(index, dlg.TagName, dlg.From, dlg.To, dlg.Direction, dlg.Loop, dlg.TagColor);
+                p.SetTagUserData(index, dlg.UserData);
+            }));
         }
         catch (ArgumentException ex)
         {
@@ -1413,10 +1410,11 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
             SelectionHeader(),
             new Separator(),
             Item(UiStrings.S_TimelinePanel_ShowLayerMenu_89E0EF3AE5, BeginRenameLayer),
-            Item(UiStrings.S_TimelinePanel_ShowLayerMenu_D344F8CCE8, () => SetLayerOpacity(index)),
+            Item(UiStrings.Blend_MenuSettings, () => EditLayerBlending(index)),
             Item(layer.Effects.Count > 0 ? string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_TimelinePanel_ShowLayerMenu_4C4B49E76B,layer.Effects.Count) : UiStrings.S_TimelinePanel_ShowLayerMenu_C11C7262F2, () => EditLayerEffects(index)),
         };
         if (layer.Effects.Count > 0) items.Add(Item(layer.EffectsCollapsed ? UiStrings.S_TimelinePanel_ShowLayerMenu_BD012C50E0 : UiStrings.S_TimelinePanel_ShowLayerMenu_15B443F2B3, () => ToggleEffectRows(index)));
+        items.AddRange(BlendMenuItems(p, index));
         items.AddRange(
         [
             Item(UiStrings.S_TimelinePanel_ShowLayerMenu_E46DC4274C, () => ToggleLayer(index, false)),
@@ -1460,6 +1458,7 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
         }
         items.Add(new Separator());
         items.Add(PivotLayerItem(p, layer));
+        items.Add(UserDataItem(p, index));
         items.Add(new Separator());
         // 새로 만들기는 한 묶음으로: 레이어·빈 레이어(이 레이어 바로 위, 같은 부모)·타일맵 레이어·자식 레이어(이 레이어의 맨 위 자식)
         var create = new List<Control>
@@ -2917,8 +2916,8 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
             return NameX + IndentOf(depth) + DepthMarkW(depth) + (layer.IsModel ? ModelIconW : 0);
         }
 
-        /// <summary>이름 칸에 보이는 레이어 이름(불투명도가 255가 아니면 % 붙임).</summary>
-        private static string LayerTitle(Layer layer) => layer.Name + (layer.Opacity < 255 ? $" ({layer.Opacity * 100 / 255}%)" : "");
+        /// <summary>이름 칸에 보이는 레이어 이름(블렌드 모드가 보통이 아니거나 불투명도가 255가 아니면 괄호로 붙임).</summary>
+        private static string LayerTitle(Layer layer) => layer.Name + LayerBlendUi.TitleSuffix(layer);
 
         /// <summary>레이어 크기 글자("16×16")와 그 폭(이름 칸 맨 오른쪽).</summary>
         private static (string Text, int W) PartSizeText(Layer part)
@@ -3478,6 +3477,7 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
                     if (HeaderPivotMark(f))
                         VectorIcons.Draw(g, VectorIcon.Diamond, new Rect(x + CellW / 2.0 - 4, TagH + 19, 8, 8), 7, PivotBrush, filled: true);
                 }
+                DrawRegionKeyMark(g, p, f, x);
                 if (f == _playing)
                 {
                     // 재생 중인 열 네모의 윗부분(아래쪽은 셀 쪽에서 이어 그린다).
@@ -3649,6 +3649,7 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
                         g.DrawRectangle(ChipAccentBrush, null, new Rect(fx.X + 1, y + (CellH - Math.Min(16, CellH - 6)) / 2, fx.W - 2, Math.Min(16, CellH - 6)), 3, 3);
                     Text(g, "fx", new Rect(fx.X, y, fx.W, CellH), layer.HasActiveEffects ? AppTheme.AccentBrush : AppTheme.DimTextBrush, small: true, bold: true, center: true);
                 }
+                nameX += DrawBlendMarks(g, p, layer, nameX, y, shown);
                 if (ReferenceEquals(p.PivotLayer, layer))
                 {
                     // 캔버스 피벗 대표 레이어: 이름 앞에 작은 왕관
@@ -5219,6 +5220,8 @@ public sealed class TagDialog : DialogBase
     private readonly ComboBox _direction;
     private readonly CheckBox _loop;
     private readonly ColorField _color;
+    /// <summary>사용자 데이터(게임 코드가 읽을 글, 여러 줄).</summary>
+    private readonly TextBox _data;
 
     public TagDialog(SpriteProject project, AnimationTag? tag, int from, int to) : base(tag is null ? UiStrings.S_TimelinePanel_TagDialog_723CE1A597 : UiStrings.S_TimelinePanel_TagDialog_74D5D76F0D)
     {
@@ -5240,6 +5243,10 @@ public sealed class TagDialog : DialogBase
         Body.Children.Add(Ui.Row(Ui.Label(UiStrings.S_TimelinePanel_TagDialog_0F6A4740E4), _from, Ui.Label("~"), _to).HelpAt(page, anchor: "Frames"));
         Body.Children.Add(Ui.Row(Ui.Label(UiStrings.S_TimelinePanel_TagDialog_94754AAEF6), _direction, _loop.HelpAt(page, anchor: "Loop")).HelpAt(page, anchor: "Direction"));
         Body.Children.Add(Ui.Row(Ui.Label(UiStrings.S_TimelinePanel_TagDialog_6A8F38ED94), _color).HelpAt(page, anchor: "Color"));
+        _data = new TextBox { Text = tag?.UserData ?? "", Width = 200, Height = 52, Margin = new Thickness(3), AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, MaxLength = Region.MaxUserDataLength }
+            .Tip(UiStrings.Region_UserDataTip);
+        Body.Children.Add(Ui.Label(UiStrings.Region_UserData));
+        Body.Children.Add(_data);
         OkButton.Click += (_, _) =>
         {
             if (TagName.Length == 0) { Ui.Error(this, UiStrings.S_TimelinePanel_TagDialog_84CC38ACF3); DialogResult = DialogResult.None; return; }
@@ -5259,4 +5266,5 @@ public sealed class TagDialog : DialogBase
     public TagDirection Direction => (TagDirection)_direction.SelectedIndex;
     public bool Loop => _loop.On();
     public Color32 TagColor => _color.Color;
+    public string UserData => _data.Text ?? "";
 }

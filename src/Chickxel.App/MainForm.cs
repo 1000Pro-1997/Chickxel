@@ -52,6 +52,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         (ToolKind.ReplaceBrush, "색 바꾸기 브러시", MainStrings.Tool_ReplaceBrush_Name, "C", MainStrings.Tool_ReplaceBrush_Hint),
         (ToolKind.Pivot, "피벗", MainStrings.Tool_Pivot_Name, "K", MainStrings.Tool_Pivot_Hint),
         (ToolKind.Slice, "9-slice", "9-slice", "S", MainStrings.Ui_035),
+        (ToolKind.Region, "영역", MainStrings.Tool_Region_Name, "", MainStrings.Tool_Region_Hint),
     ];
 
     /// <summary>
@@ -64,6 +65,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         [ToolKind.Shape], [ToolKind.Text],
         [ToolKind.Select, ToolKind.EllipseSelect, ToolKind.Lasso, ToolKind.MagicWand],
         [ToolKind.Move], [ToolKind.Dodge, ToolKind.Smudge], [ToolKind.Dither], [ToolKind.ReplaceBrush], [ToolKind.Pivot], [ToolKind.Slice],
+        [ToolKind.Region],
     ];
 
     /// <summary>도구 막대 칸(<see cref="ToolSlots"/>)에서 <paramref name="keep"/>인 도구만 남긴 칸들(빈 칸은 뺌) — 다른 창의 작은 도구 막대가 쓴다.</summary>
@@ -547,6 +549,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         right.Children.Add(_cbTileView);
         _cbTileCells.IsVisible = _cbTileAnim.IsVisible = _cbTileView.IsVisible = false;
         _cbPivot = Toggle(right, MainStrings.Ui_047, MainStrings.Ui_048, () => SetShowPivot(!_canvas.ShowPivot));
+        _cbRegions = Toggle(right, MainStrings.Bar_Regions, MainStrings.Bar_RegionsTip, () => SetShowRegions(!_canvas.ShowRegions));
         _cbOnion = Toggle(right, MainStrings.Ui_049, MainStrings.Ui_050, () => _ctx.OnionSkin = !_ctx.OnionSkin);
         _cbFocus = Toggle(right, UiStrings.FocusLayer_Bar, UiStrings.FocusLayer_Tip, ToggleFocusLayer);
         _cbEffects = Toggle(right, MainStrings.Ui_CanvasEffects, MainStrings.Ui_CanvasEffectsTip, ToggleCanvasEffects);
@@ -728,10 +731,13 @@ public sealed partial class MainForm : Window, Ai.IAiHost
             DocCmd("다른 이름으로 저장…", MainStrings.Menu_File_SaveAs_073, () => SaveByCommand(SaveAs()), "Ctrl+Shift+S", KeyScope.Global, (Key.S, Ctrl | Shift)),
             _miRevert = Cmd("저장한 내용으로 되돌리기", MainStrings.Menu_File_Command_075, RevertToSaved),
             DocCmd("내보내기…", MainStrings.Menu_File_OpenExportDialog_077, OpenExportDialog, "Ctrl+E", KeyScope.Global, (Key.E, Ctrl)),
+            Cmd("폴더 일괄 내보내기…", UiStrings.BatchExport_Menu, ShowBatchExport),
+            DocCmd("타임랩스 내보내기…", MainStrings.Timelapse_Menu, ExportTimelapse),
             WithIcon(DocCmd("갤러리에 올리기…", UiStrings.Gallery_Menu, UploadToGallery), VectorIcon.Upload),
             DocCmd("닫기", MainStrings.Menu_File_CloseProject_081, CloseActiveTab, "Ctrl+W", KeyScope.Global, (Key.W, Ctrl)),
             new Separator(),
             WithIcon(Cmd("앱 휴지통 보기…", UiStrings.S_FileBrowserPanel_ListMenu_5FC61831E6, () => _browser.ShowTrash()), VectorIcon.Trash),
+            Cmd("복구 저장 문서 보기…", UiStrings.Recovery_Menu, () => ShowRecovery()),
             Cmd("시작 화면", MainStrings.Menu_File_Command_083, ShowStart),
             // 끝내기 단축키는 OS가 처리한다(Windows Alt+F4, macOS 앱 메뉴의 ⌘Q).
             Cmd("끝내기", MainStrings.Menu_File_Close_085, Close, Platform.IsMac ? "Ctrl+Q" : "Alt+F4"));
@@ -769,6 +775,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
             PixelDocCmd("레이어 크기…", MainStrings.Menu_Edit_BeginLayerResize, BeginLayerTransform, "Alt+Shift+C", KeyScope.NotInText, (Key.C, Alt | Shift)),
             DocCmd("캔버스 전체 좌우 뒤집기(모든 프레임)", MainStrings.Menu_Edit_Structural_123, () => _ctx.Structural(() => _ctx.Project!.FlipCanvasHorizontal())),
             DocCmd("캔버스 전체 상하 뒤집기(모든 프레임)", MainStrings.Menu_Edit_Structural_125, () => _ctx.Structural(() => _ctx.Project!.FlipCanvasVertical())),
+            BuildColorModeMenu(),
             PixelDocCmd("이미지에서 팔레트 만들기", MainStrings.Menu_Edit_Command_127, _colors.PaletteFromImage),
             PixelDocCmd("팔레트 색으로 변환…", MainStrings.Menu_Edit_Command_129, _colors.ConvertImageToActivePalette),
             new Separator(),
@@ -861,6 +868,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
             // 파일 탐색기에 포커스가 있으면 F2는 탐색기의 파일 이름 바꾸기가 받는다(창의 미리 받기가 먼저 돌아 레이어 이름 바꾸기가 가로채지 않게).
             DocKeyCmd("레이어 이름 바꾸기", MainStrings.Menu_FrameLayer_BeginRenameLayer_188, _timeline.BeginRenameLayer,
                 () => { if (_browser.IsKeyboardFocusWithin) return false; _timeline.BeginRenameLayer(); return true; }, "F2", KeyScope.NotInText, (Key.F2, NoMods)),
+            BuildBlendMenu(),
             DocCmd("이전 스킨(현재 그룹)", MainStrings.Menu_FrameLayer_StepSkin_190, () => StepSkin(-1), "Alt+[", KeyScope.NotInText, (Key.OemOpenBrackets, Alt)),
             DocCmd("다음 스킨(현재 그룹)", MainStrings.Menu_FrameLayer_StepSkin_192, () => StepSkin(1), "Alt+]", KeyScope.NotInText, (Key.OemCloseBrackets, Alt)),
             DocCmd("스킨 관리…", MainStrings.Menu_FrameLayer_OpenSkinManager_194, () => _timeline.OpenSkinManager(null)),
@@ -871,6 +879,8 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         // ←→ = 이전·다음 프레임(글자 입력란 밖이면 어디서든 — 팔레트 등을 만진 뒤에도). ArrowStepFrame이 타임라인 표·캔버스 옮기기 모드를 가른다.
         foreach (var (k, delta, name, display) in new[] { (Key.Left, -1, "이전 프레임(방향키)", MainStrings.Shortcut_StepFrameArrowPrevious), (Key.Right, 1, "다음 프레임(방향키)", MainStrings.Shortcut_StepFrameArrowNext) })
             Bind("프레임·레이어", name, MainStrings.ShortcutCategory_FrameLayer, display, KeyScope.NotInText, () => ArrowStepFrame(delta), (k, NoMods));
+
+        AddRegionCommands(view, frame);
 
         // 도구: 선택 도구 넷은 "선택" 아래, 그리기 옵션과 브러시 명령은 "그리기 옵션" 아래에 넣어 메뉴를 짧게 둔다.
         var tools = TopMenu("도구(_T)", MainStrings.Menu_Tools);
@@ -1179,6 +1189,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         // 실행취소 기록이 바뀔 때마다(편집·실행취소·다시 실행, 문서 바꿈) 자동 저장 타이머를 처음부터 다시 잰다.
         _ctx.UndoChanged += (_, _) => { UpdateUndoItems(); RestartAutoSave(); _thumbRefresh.Restart(); };
         _autoSave.Tick += (_, _) => AutoSaveTick();
+        InitRecovery();
         _ctx.ToolChanged += (_, _) => UpdateToolUi();
         _ctx.ToolOptionsChanged += (_, _) => UpdateToolUi();
         _ctx.OnionSkinChanged += (_, _) => UpdateToolUi();
@@ -1337,6 +1348,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         _timeline.Thumbnails = s.TimelineThumbnails;
         _canvas.ShowPixelGrid = s.ShowPixelGrid;
         _canvas.ShowPivot = s.ShowPivot;
+        _canvas.ShowRegions = s.ShowRegions;
         _canvas.ShowTileGrid = s.ShowTileGrid;
         _canvas.OutsideView = s.OutsideView;
         _ctx.TileListByFloor = s.TileListByFloor;
@@ -1481,6 +1493,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         RestoreSession();
         _startupLoaded = true;
         if (_args.OpenFile is not null) OpenFile(_args.OpenFile);
+        StartRecovery();
         // 에셋 저장소를 열어 첫 실행의 예전 프리셋 migration을 끝내고, 손상된 상태 파일이 있으면 한 번 알린다.
         Dispatcher.UIThread.Post(() => AppAssets.ShowProblems(this), DispatcherPriority.Background);
         // 상점 업데이트 확인: 마지막 확인에서 하루가 지났을 때만 백그라운드로(자동 업데이트가 켜져 있으면 그 뒤 설치하고 알림 — StoreUpdates).
@@ -1599,6 +1612,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         s.Zoom = _canvas.Zoom;
         s.ShowPixelGrid = _canvas.ShowPixelGrid;
         s.ShowPivot = _canvas.ShowPivot;
+        s.ShowRegions = _canvas.ShowRegions;
         s.ShowTileGrid = _canvas.ShowTileGrid;
         s.OutsideView = _canvas.OutsideView;
         s.TileListByFloor = _ctx.TileListByFloor;
@@ -2055,6 +2069,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         _cbTiled.IsChecked = _miTiled.IsChecked = _canvas.TiledMode;
         _cbOutside.Refresh();
         _cbPivot.IsChecked = _miPivot.IsChecked = _canvas.ShowPivot;
+        SyncRegionView();
         _cbOnion.IsChecked = _miOnion.IsChecked = _ctx.OnionSkin;
         _cbFocus.IsChecked = _miFocus.IsChecked = _canvas.FocusLayer;
         _cbEffects.IsChecked = _miEffects.IsChecked = _ctx.CanvasEffects;
@@ -2295,10 +2310,12 @@ public sealed partial class MainForm : Window, Ai.IAiHost
     private async void ShowPreferences()
     {
         var dlg = new PreferencesDialog(_settings.Language ?? UiLanguage.Current, _settings.UndoSteps, _settings.UndoHistoryEnabled, _settings.UndoHistoryPolicy, _history,
-            _settings.AutoSave, _settings.AutoSaveIdleSeconds, _settings.TrashPolicy, _settings.UpdateCheck, _settings.DiscordPresence, _settings.UsageStats,
+            _settings.AutoSave, _settings.AutoSaveIdleSeconds, _settings.RecoverySave, _settings.RecoveryKeepDays,
+            _settings.TrashPolicy, _settings.UpdateCheck, _settings.DiscordPresence, _settings.UsageStats,
             _commands.Select(c => c.Info).ToList(), _commands.ToDictionary(c => c.Info.Id, c => c.Keys.ToList()),
             _settings.ReferencesFolder, _settings.ReferencesShowExamples, _settings.FfmpegPath, OpenAiStatus,
             _settings.NotifyEnabled, _settings.NotifySound, _settings.NotifyWhenActive);
+        dlg.RecordTimelapse = _settings.RecordTimelapse;
         var result = dlg.ShowDialog(this);
         if (dlg.ResetRequested)
         {
@@ -2323,6 +2340,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         _settings.UpdateCheck = dlg.UpdateCheck;
         _settings.DiscordPresence = dlg.DiscordPresence;
         _settings.UsageStats = dlg.UsageStats;
+        _settings.RecordTimelapse = dlg.RecordTimelapse;
         _settings.NotifyEnabled = dlg.Notify;
         _settings.NotifySound = dlg.NotifySound;
         _settings.NotifyWhenActive = dlg.NotifyWhenActive;
@@ -2337,6 +2355,9 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         _settings.AutoSave = dlg.AutoSave;
         _settings.AutoSaveIdleSeconds = dlg.AutoSaveIdleSeconds;
         if (!_settings.AutoSave) _autoSave.Stop();
+        _settings.RecoverySave = dlg.RecoverySave;
+        _settings.RecoveryKeepDays = dlg.RecoveryKeepDays;
+        ApplyRecoverySettings();
         _ctx.UndoCapacity = dlg.UndoSteps;
         _browser.Trash.Purge(dlg.TrashPolicy);
         // 참고 자료 폴더를 바꾸면 다음에 쓸 때 새 폴더를 연다(열린 자료 창은 닫음).
@@ -2690,6 +2711,12 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         {
             OpenWorkspace(Workspace.Animation);
             return WorkspaceTool(Workspace.Animation) is AnimationEditor animation && animation.OpenPath(full);
+        }
+        // 게임 엔진의 애니메이션 파일(Unity 프리팹·클립, Godot 씬)도 애니메이션 탭에서 새 애니메이션으로 연다
+        if (Chickxel.Core.Animation.AnimEngineImport.IsEngineFile(full))
+        {
+            OpenWorkspace(Workspace.Animation);
+            return WorkspaceTool(Workspace.Animation) is AnimationEditor engineHost && engineHost.OpenEnginePath(full);
         }
         var target = !SpriteProject.IsProjectFile(full) && ProjectImport.FindProjectForImage(full, App.PathCipher) is { } owner
             ? owner
@@ -3238,8 +3265,11 @@ public sealed partial class MainForm : Window, Ai.IAiHost
     /// <summary>파일 목록에서 이름을 바꿈: 열린 문서들의 경로(프로젝트 파일 또는 가져온 PNG)를 따라 바꾼다.</summary>
     private void OnFileRenamed(string oldPath, string newPath)
     {
-        int i = _settings.RecentFiles.FindIndex(p => string.Equals(p, oldPath, StringComparison.OrdinalIgnoreCase));
-        if (i >= 0) _settings.RecentFiles[i] = newPath;
+        foreach (var recent in new[] { _settings.RecentFiles, _settings.AnimRecentFiles })
+        {
+            int i = recent.FindIndex(p => string.Equals(p, oldPath, StringComparison.OrdinalIgnoreCase));
+            if (i >= 0) recent[i] = newPath;
+        }
         foreach (var doc in OpenDocs)
         {
             var source = doc.SourcePath;
@@ -3278,6 +3308,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
     private void OnFileDeleted(string path)
     {
         _settings.RecentFiles.RemoveAll(p => string.Equals(p, path, StringComparison.OrdinalIgnoreCase));
+        _settings.AnimRecentFiles.RemoveAll(p => string.Equals(p, path, StringComparison.OrdinalIgnoreCase));
         _history.Deleted(path);
         foreach (var doc in OpenDocs.Where(d => d.Matches(path)))
         {
@@ -3779,6 +3810,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         split.ExportedFiles = p.ExportedFiles;
         split.Path = p.Path;
         split.History.Clear();
+        split.Timelapse.CopyFrom(p.Timelapse);
         split.IsDirty = true;
         if (CurrentDoc is { } current) ReplaceProject(current, split, keepView: false);
         ShowMessage(MainStrings.FormatMessage_393(count: split.Frames.Count, width: split.Width, height: split.Height));

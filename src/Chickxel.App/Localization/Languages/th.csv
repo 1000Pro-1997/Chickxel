@@ -776,6 +776,9 @@ UiStrings.Anim_ExportActionCount,"แอนิเมชัน {0} รายก�
 UiStrings.Anim_ExportResult,"ส่งออกแล้ว: {0}","Exported: {0}"
 UiStrings.Anim_ImportAnimations,แอนิเมชัน,Animations
 UiStrings.Anim_ImportAnimationsTip,"แสดงเฉพาะไฟล์แอนิเมชัน (.chickxel-anim) ดับเบิลคลิกเพื่อเปิดที่นี่","Show only animation files (.chickxel-anim). Double-click one to open it here."
+UiStrings.Anim_ImportRecent,ล่าสุด,Recent
+UiStrings.Anim_ImportRecentTip,ไฟล์ที่ใช้ล่าสุด: ไฟล์ที่เพิ่มหรือเปิดที่นี่ ตามด้วยไฟล์ที่เปิดในหน้าจอวาด ดับเบิลคลิกเพื่อเปิด ลากไปที่เวทีหรือกด 'เพิ่ม' เพื่อเพิ่มเป็นวัตถุ,"Recently used files: ones added or opened here, then ones opened in the Draw screen. Double-click to open; drag onto the stage or press 'Add' to add as an object."
+UiStrings.Anim_RecentEmpty,ไม่มีไฟล์ล่าสุด,No recent files.
 UiStrings.Anim_AllKeysRow,ทั้งหมด,All
 UiStrings.Anim_Untitled,แอนิเมชันใหม่,"New animation"
 UiStrings.Anim_NewTab,"แอนิเมชันใหม่ (แท็บใหม่)","New animation (new tab)"
@@ -3149,6 +3152,26 @@ UiStrings.RecipeParams_Settings,การตั้งค่าที่เชื
 UiStrings.RecipeParams_SettingsHint,เลือกการตั้งค่าเอฟเฟกต์ที่ค่านี้เปลี่ยนไปพร้อมกัน พารามิเตอร์หนึ่งเชื่อมโยงได้เฉพาะการตั้งค่าชนิดเดียวกัน,Pick the effect settings this value changes together. One parameter can only link settings of the same kind.
 UiStrings.RecipeParams_Title,พารามิเตอร์พรีเซ็ต - {0},Preset parameters - {0}
 UiStrings.RecipeParams_UsedBy,เชื่อมโยงกับ {0},Linked to {0}
+UiStrings.Recovery_Menu,ดูสำเนากู้คืน…,View recovery copies…
+UiStrings.Recovery_Title,สำเนากู้คืน,Recovery copies
+UiStrings.Recovery_CrashedIntro,Chickxel ปิดลงโดยไม่คาดคิด สามารถกู้คืนเอกสารที่ยังไม่ได้บันทึกซึ่งเปิดอยู่ในตอนนั้นได้,Chickxel closed unexpectedly. The unsaved documents that were open can be restored.
+UiStrings.Recovery_GroupCrashed,เปิดอยู่ตอนที่แอปปิดลงโดยไม่คาดคิด,Open when the app closed unexpectedly
+UiStrings.Recovery_GroupClosed,ปิดโดยไม่ได้บันทึก,Closed without saving
+UiStrings.Recovery_Empty,ไม่มีสำเนากู้คืน,There are no recovery copies.
+UiStrings.Recovery_RowInfo,{width}×{height} · {frames} เฟรม · {time},{width}×{height} · {frames} frames · {time}
+UiStrings.Recovery_RowOriginal,ไฟล์ต้นฉบับ: {path},Original file: {path}
+UiStrings.Recovery_KeepNote,เอกสารที่กู้คืนจะเปิดเป็นเอกสารใหม่ที่ยังไม่เคยบันทึก สำเนาที่ไม่ได้กู้คืนจะอยู่ที่นี่ {days} วัน (ค่ากำหนด > ทั่วไป > การกู้คืน),"Restored documents open as new, never-saved documents. Copies you don't restore stay here for {days} days (Preferences > General > Recovery)."
+UiStrings.Recovery_KeepNoteForever,เอกสารที่กู้คืนจะเปิดเป็นเอกสารใหม่ที่ยังไม่เคยบันทึก สำเนาที่ไม่ได้กู้คืนจะอยู่ที่นี่จนกว่าคุณจะลบ (ค่ากำหนด > ทั่วไป > การกู้คืน),"Restored documents open as new, never-saved documents. Copies you don't restore stay here until you delete them (Preferences > General > Recovery)."
+UiStrings.Recovery_Delete,ลบ,Delete
+UiStrings.Recovery_DeleteTip,ลบสำเนากู้คืนของเอกสารที่ทำเครื่องหมายไว้ การดำเนินการนี้ไม่สามารถเลิกทำได้,Deletes the recovery copies of the checked documents. This cannot be undone.
+UiStrings.Recovery_DeleteAsk,ลบสำเนากู้คืน {count} รายการหรือไม่ การดำเนินการนี้ไม่สามารถเลิกทำได้,Delete {count} recovery copies? This cannot be undone.
+UiStrings.Recovery_Restored,กู้คืนสำเนากู้คืน {count} รายการเป็นเอกสารใหม่แล้ว,Restored {count} recovery copies as new documents
+UiStrings.Recovery_Gone,{name}: ถูกกู้คืนในหน้าต่างอื่นแล้ว หรือถูกลบไปแล้ว,"{name}: already restored in another window, or deleted."
+UiStrings.Recovery_RestoreFailed,{name}: กู้คืนไม่ได้ — {error},{name}: could not be restored — {error}
+UiStrings.Recovery_WriteFailed,บันทึกสำเนากู้คืนไม่สำเร็จ: {error},Recovery save failed: {error}
+UiStrings.Recovery_Prefs_Title,การกู้คืน,Recovery
+UiStrings.Recovery_Prefs_Enable,เก็บสำเนากู้คืนของเอกสารที่ยังไม่เคยบันทึก,Keep recovery copies of never-saved documents
+UiStrings.Recovery_Prefs_Info,เอกสารใหม่ที่ยังไม่เคยบันทึก และรูปภาพที่นำเข้าซึ่งยังไม่ได้บันทึกเป็น .chickxel จะถูกบันทึกแยกไว้ในโฟลเดอร์การตั้งค่าของแอปทุกครั้งที่หยุดแก้ไขชั่วครู่ (การบันทึกอัตโนมัติครอบคลุมเฉพาะไฟล์ที่เคยบันทึกแล้ว) หากแอปปิดลงโดยไม่คาดคิด แอปจะถามว่าจะกู้คืนหรือไม่เมื่อเปิดครั้งถัดไป เอกสารที่ปิดโดยไม่ได้บันทึกก็สามารถกู้คืนได้จาก ไฟล์ > ดูสำเนากู้คืน… ภายในระยะเวลาเก็บรักษา หากตั้งระยะเวลาเป็น 0 จะเก็บไว้จนกว่าคุณจะลบ เอกสารที่กู้คืนจะเปิดเป็นเอกสารใหม่ที่ยังไม่เคยบันทึก,"Never-saved new documents, and imported images not yet saved as .chickxel, are saved separately to the app settings folder whenever editing pauses (autosave only covers files that were already saved). If the app closes unexpectedly, it offers to restore them the next time it starts. Documents closed without saving can also be restored from File > View recovery copies… during the retention period; with a retention period of 0 they are kept until you delete them. Restored documents open as new, never-saved documents."
 UiStrings.Refs_AddCanvas,เพิ่มแคนวาสปัจจุบัน,Add current canvas
 UiStrings.Refs_AddCanvas_Tip,เพิ่มเอกสารที่เปิดอยู่ (เลเยอร์ที่มองเห็น) เป็นภาพอ้างอิง หากมีหลายเฟรมจะเก็บแอนิเมชันไว้,Adds the open document (visible layers) as a reference. With several frames the animation is kept.
 UiStrings.Refs_AddFiles,เพิ่มไฟล์…,Add files…
@@ -4350,7 +4373,7 @@ UiStrings.S_PixelTools_SetLayer_2CB582875D,ซ่อน,hidden
 UiStrings.S_PixelTools_SetLayer_6917D3B1D2,"{0}: เลเยอร์ {1} ""{2}"" — {3}, ความทึบ {4}","{0}: layer {1} ""{2}"" — {3}, opacity {4}"
 UiStrings.S_PixelTools_SetLayer_A108A37060,"{0}: เลเยอร์ {1} ""{2}"" — ไม่มีการเปลี่ยนแปลง","{0}: layer {1} ""{2}"" — nothing changed"
 UiStrings.S_PixelTools_SetLayer_E13C63FCCD,มองเห็น,visible
-UiStrings.S_PixelTools_SetLayer_F617978E39,"ต้องระบุค่าที่จะเปลี่ยนอย่างน้อยหนึ่งค่า (name, visible, opacity, pivot_x, pivot_y, clear_frame_pivots)","At least one value to change (name, visible, opacity, pivot_x, pivot_y, clear_frame_pivots) is required"
+UiStrings.S_PixelTools_SetLayer_F617978E39,"ต้องระบุค่าที่จะเปลี่ยนอย่างน้อยหนึ่งค่า (name, visible, opacity, blend, clip, mask, pivot_x, pivot_y, clear_frame_pivots)","At least one value to change (name, visible, opacity, blend, clip, mask, pivot_x, pivot_y, clear_frame_pivots) is required"
 UiStrings.S_PixelTools_SetPalette_72B3137A75,{0}: ตั้งจานสีเป็น {1} สี,{0}: palette set to {1} colors
 UiStrings.S_PixelTools_SetPalette_A5313A3F06,colors: ต้องมี 1~256 รายการ (ได้รับ: {0}),colors: must have 1~256 entries (got: {0})
 UiStrings.S_PixelTools_SetPalette_FD99906145,colors[{0}]: ต้องเป็นสตริงสี,colors[{0}]: color string required
@@ -8115,9 +8138,9 @@ UiStrings.Prefs_Perf_DiskUsage,ตอนนี้ใช้ {size},Using {size} n
 UiStrings.Prefs_Perf_DiskClear,ล้างแคชบนดิสก์,Clear disk cache
 UiStrings.Prefs_Perf_DiskClearTip,ลบเฟรมทั้งหมดที่เก็บไว้ในโฟลเดอร์ชั่วคราว จะคำนวณใหม่เมื่อต้องใช้,Deletes all frames kept in the temporary folder. They are computed again when needed.
 UiStrings.Prefs_Perf_DiskInfo,เมื่อเฟรมที่คำนวณแล้วถูกดันออกจากงบหน่วยความจำ (หนึ่งในสี่ของ RAM สูงสุด 2 GB) จะเก็บไว้ในโฟลเดอร์ชั่วคราวแทนการทิ้ง และเมื่อกลับมาดูอีกจะอ่านขึ้นมาแทนการคำนวณใหม่ การคำนวณเฟรมที่มีเอฟเฟกต์หนักใหม่ใช้เวลาหลายร้อย ms แต่การอ่านใช้ราว 1 ms หากเกินขนาดที่กำหนดจะลบรายการเก่าที่สุดก่อน และจะลบทั้งหมดเมื่อปิดแอป ภาพผลลัพธ์เหมือนเดิม,"When computed frames are pushed out of the memory budget (a quarter of RAM, up to 2 GB), they are kept in the temporary folder instead of being discarded and read back instead of recomputed when you see them again. Recomputing a frame with heavy effects takes hundreds of ms; reading it takes about 1 ms. Over the size limit the oldest are deleted first, and everything is deleted when the app closes. The resulting images are the same."
-UiStrings.Workspace_Vfx,VFX (เบต้า),VFX (Beta)
+UiStrings.Workspace_Vfx,VFX,VFX
 UiStrings.Workspace_VfxTip,"สร้างเอฟเฟกต์อนุภาค (ประกายไฟ ระเบิด เวทมนตร์) สำหรับเกมเอนจิน แล้วส่งออกเป็น Unity, Godot หรือสไปรต์ชีต","Make particle effects (sparks, explosions, magic) for game engines and export them to Unity, Godot or a sprite sheet"
-UiStrings.Vfx_Title,VFX (เบต้า),VFX (Beta)
+UiStrings.Vfx_Title,VFX,VFX
 UiStrings.Vfx_DefaultName,VFX ใหม่,New VFX
 UiStrings.Vfx_NewName,VFX {number},VFX {number}
 UiStrings.Vfx_CopyName,{name} สำเนา,{name} copy
@@ -8480,6 +8503,9 @@ UiStrings.Usage_Hours,{hours} ชั่วโมง,{hours}-hour
 UiStrings.Usage_Weekly,รายสัปดาห์,Weekly
 UiStrings.Anim_VfxNote_HiddenWithOwner,'{name}': หากออบเจกต์หรือพาเรนต์ถูกปิดขณะที่เอฟเฟกต์ยังแสดงอยู่ เอนจินจะลบ VFX ทันทีรวมทั้งอนุภาค (Chickxel แค่หยุดปล่อยและปล่อยให้อนุภาคจางหายไป),"'{name}': if its object or a parent turns off while the effect is still showing, the engine removes the VFX at once, particles included (Chickxel only stops emission and lets the particles fade)."
 UiStrings.Anim_VfxNote_UnityPlayMode,VFX จะถูกใส่เป็นพรีแฟบซ้อนใต้ออบเจกต์ คลิปแอนิเมชันจะเปิดและหยุดการปล่อย อนุภาคจะเคลื่อนที่เฉพาะในโหมด Play (เลื่อนเวลาในหน้าต่าง Animation จะเห็นนิ่ง),VFX go in as nested prefabs under their objects; the animation clip turns them on and stops their emission. Particles move only in Play mode (scrubbing the Animation window shows them still).
+"UiStrings.Anim_VfxNote_UnityRuntime","VFX จะเข้าไปเป็นโหนด ChickxelVfx ใต้วัตถุ โดยคลิปแอนิเมชันเป็นตัวเริ่มและควบคุมการปล่อย ในโหมด Play จะทำงานเหมือน Chickxel ทุกประการ ส่วนการลากเวลาไปข้างหน้าในหน้าต่าง Animation จะแสดงแบบประมาณ (ลากถอยหลังจะเริ่มใหม่) ขอบกึ่งโปร่งใสจะผสมสว่างขึ้นเล็กน้อยถ้าโปรเจกต์ใช้ปริภูมิสีเชิงเส้น","VFX go in as ChickxelVfx nodes under their objects; the animation clip starts them and controls emission. In Play mode they run exactly like Chickxel; scrubbing the Animation window forward shows an approximation (scrubbing back restarts). Translucent edges blend a little lighter when the project uses the linear color space."
+"UiStrings.Anim_VfxNote_ActorReadable","'{name}' / '{emitter}': ตัวปล่อยภาพติดตาต้องเปิด Read/Write บนเท็กซ์เจอร์สไปรต์ของเจ้าของ (Chickxel เปิดให้ในแอตลาสที่เขียนออกมา)","'{name}' / '{emitter}': afterimage emitters need Read/Write enabled on the owner's sprite texture (Chickxel enables it on the atlas it writes)."
+"UiStrings.Anim_VfxNote_GodotNoRuntime","Godot ยังไม่มีรันไทม์ Chickxel จึงส่งออก VFX เป็นเฟรมพิกเซล (เหมือน Chickxel)","Godot has no Chickxel runtime yet, so VFX are exported as pixel frames (same as Chickxel)."
 UiStrings.Anim_VfxNote_GodotMethodTracks,VFX จะถูกใส่เป็นอินสแตนซ์ของซีนใต้ออบเจกต์ แทร็กเมธอดของ AnimationPlayer จะเริ่มและหยุด แทร็กเมธอดทำงานเฉพาะตอนเล่นแอนิเมชัน ไม่ทำงานตอนเลื่อนเวลาในเอดิเตอร์,"VFX go in as scene instances under their objects; method tracks of the AnimationPlayer start and stop them. Method tracks run only while the animation plays, not when scrubbing in the editor."
 UiStrings.Anim_VfxNote_DistanceAsTime,'{name}' / '{emitter}': Godot ไม่มีการปล่อยตามระยะทาง จึงปล่อยตามเวลาด้วยอัตราจากความเร็วเฉลี่ยของการเคลื่อนที่ในแอนิเมชันนี้,"'{name}' / '{emitter}': Godot has no emission by distance, so it emits over time at the rate its average movement in this animation gives."
 UiStrings.Vfx_ExportPixelTitle,เวอร์ชันพิกเซล,Pixel version
@@ -8504,9 +8530,791 @@ UiStrings.Pixelate_RunStop,หยุด,Stop
 UiStrings.Pixelate_RunStopTip,หยุดการจัดระเบียบและการปรับให้เหมาะที่กำลังทำงาน รวมถึงพรีเซ็ตที่เหลือ,"Stops the cleanup and optimizing that are running now, including the remaining presets."
 UiStrings.Anim_VfxModePixels,"เฟรมพิกเซล (เหมือนใน Chickxel)","Pixel frames (same as Chickxel)"
 UiStrings.Anim_VfxModeParticles,"อนุภาคของเอนจิน","Engine particles"
-UiStrings.Anim_VfxModeInfo,"เฟรมพิกเซล: อบ VFX แต่ละอันตามที่ Chickxel วาดทุกประการ หนึ่งสไปรต์ต่อหนึ่งเฟรมของฉาก เอนจินจึงแสดงพิกเซลเดียวกัน (รวมถึงตอนเลื่อนเวลาในหน้าต่าง Animation ของ Unity หรือในตัวแก้ไข Godot) เฟรมผูกกับแอนิเมชันนี้ จึงแก้ไข VFX ในเอนจินไม่ได้ อนุภาคของเอนจิน: แปลง VFX แต่ละอันเป็นระบบอนุภาคของเอนจิน (Particle System และ Trail Renderer ใน Unity, GPUParticles2D และ Line2D ใน Godot) แก้ไขในเอนจินได้และเคลื่อนไหวลื่นไหล แต่หน้าตาต่างจาก Chickxel และอนุภาคจะเคลื่อนไหวเฉพาะตอนเกมทำงาน","Pixel frames: bakes each VFX exactly as Chickxel draws it, one sprite per scene frame, so the engine shows the same pixels (also when scrubbing the Unity Animation window or the Godot editor). The frames are fixed to this animation, so the VFX can't be edited in the engine. Engine particles: turns each VFX into the engine's particle systems (Unity Particle System and Trail Renderer, Godot GPUParticles2D and Line2D). You can edit it in the engine and it moves smoothly, but it looks different from Chickxel and particles move only while the game plays."
+"UiStrings.Anim_VfxModeRuntime","รันไทม์ Chickxel (ทำงานในเอนจิน เหมือน Chickxel)","Chickxel runtime (runs in the engine, same as Chickxel)"
+"UiStrings.Anim_VfxModeInfo","รันไทม์ Chickxel: ใส่การจำลองอนุภาคของ Chickxel (ChickxelVfxRuntime.dll) และสคริปต์ ChickxelVfx ลงในโปรเจกต์ Unity ครั้งเดียว (Assets/Chickxel/VfxRuntime) และเขียนไฟล์เอฟเฟกต์ (.bytes) ต่อ VFX ขณะเกมทำงานจะวาดพิกเซลเหมือน Chickxel จากการเคลื่อนไหวจริงของวัตถุ การเคลื่อนไหวใน Chickxel และใน Unity จึงดูเหมือนกัน (หางและริบบิ้นในพื้นที่โลกก็อยู่กับที่ด้วย) Godot ยังไม่มีรันไทม์จึงส่งออกเป็นเฟรมพิกเซล เฟรมพิกเซล: อบ VFX แต่ละอันตามที่ Chickxel วาดทุกประการ หนึ่งสไปรต์ต่อหนึ่งเฟรมของฉาก เอนจินจึงแสดงพิกเซลเดียวกัน (รวมถึงตอนเลื่อนเวลาในหน้าต่าง Animation ของ Unity หรือในตัวแก้ไข Godot) เฟรมผูกกับแอนิเมชันนี้ จึงแก้ไข VFX ในเอนจินไม่ได้ อนุภาคของเอนจิน: แปลง VFX แต่ละอันเป็นระบบอนุภาคของเอนจิน (Particle System และ Trail Renderer ใน Unity, GPUParticles2D และ Line2D ใน Godot) แก้ไขในเอนจินได้และเคลื่อนไหวลื่นไหล แต่หน้าตาต่างจาก Chickxel และอนุภาคจะเคลื่อนไหวเฉพาะตอนเกมทำงาน","Chickxel runtime: puts Chickxel's particle simulation (ChickxelVfxRuntime.dll) and the ChickxelVfx script into the Unity project once (Assets/Chickxel/VfxRuntime) and writes an effect file (.bytes) per VFX. While the game plays it draws the same pixels as Chickxel from the object's real motion, so moving in Chickxel and moving in Unity look the same (world-space trails and ribbons stay in place too). Godot has no runtime yet and gets pixel frames. Pixel frames: bakes each VFX exactly as Chickxel draws it, one sprite per scene frame, so the engine shows the same pixels (also when scrubbing the Unity Animation window or the Godot editor). The frames are fixed to this animation, so the VFX can't be edited in the engine. Engine particles: turns each VFX into the engine's particle systems (Unity Particle System and Trail Renderer, Godot GPUParticles2D and Line2D). You can edit it in the engine and it moves smoothly, but it looks different from Chickxel and particles move only while the game plays."
 UiStrings.ShapePen_AllShapes,รูปทรงทั้งหมด,All shapes
 UiStrings.ShapePen_AllShapesTip,ใช้รูปทรงทุกรูปในชุด (ค่าเริ่มต้น) คลิกไทล์รูปทรงเพื่อใช้เฉพาะรูปนั้น หรือ Ctrl+คลิก (⌘ บน Mac) เพื่อเลือกหลายรูป แม้จะไม่อยู่ติดกันก็ได้ จากนั้นการประทับจะวนใช้รูปทรงที่เลือกไว้ตามลำดับที่กำหนด,"Uses every shape in the set (default). Click a shape tile to use only that shape, or Ctrl+click (⌘ on Mac) to pick several, even ones that are not next to each other; stamps then go through the picked shapes in the chosen order."
+UiStrings.Anim_OpenEngine,เปิดไฟล์เอนจิน,Open engine file
+UiStrings.Anim_OpenEngineTip,เปิดแอนิเมชันของ Prefab หรือคลิปของ Unity หรือฉากของ Godot เป็นแอนิเมชันใหม่ ไฟล์ต้นฉบับจะไม่ถูกเปลี่ยน เมื่อบันทึกจะได้ไฟล์แอนิเมชัน Chickxel,"Opens the animation of a Unity prefab or clip, or a Godot scene, as a new animation. The original files are not changed; saving makes a Chickxel animation file."
+UiStrings.Anim_OpenUnity,เปิดแอนิเมชัน Unity…,Open Unity animation…
+UiStrings.Anim_OpenGodot,เปิดฉาก Godot…,Open Godot scene…
+UiStrings.Anim_UnityFilter,"Prefab, คลิป, Controller ของ Unity","Unity prefab, clip, controller"
+UiStrings.Anim_GodotFilter,ฉาก Godot,Godot scene
+UiStrings.Anim_EngineFilter,"แอนิเมชันของเอนจิน (Unity, Godot)","Engine animation (Unity, Godot)"
+UiStrings.Anim_EngineOpening,กำลังเปิด {0}…,Opening {0}…
+UiStrings.Anim_EngineScanned,ตรวจแล้ว {0} ไฟล์,{0} files checked
+UiStrings.Anim_EngineNotes,เปิดแล้ว แต่ไม่ได้นำเข้ารายการต่อไปนี้,"Opened, but these were not imported."
+UiStrings.Anim_EngineNotesMore,… และอีก {0} รายการ,… and {0} more
+UiStrings.Anim_EngineEvents,ไม่นำเข้าอีเวนต์แอนิเมชัน {0} รายการ,{0} animation events are not imported.
+UiStrings.FileBrowser_EngineBadge,"แอนิเมชันของเกมเอนจิน (Unity, Godot) — เปิดในแท็บแอนิเมชันเป็นแอนิเมชันใหม่","Game engine animation (Unity, Godot) — opens in the Animation tab as a new animation"
+UiStrings.Aseprite_FileFilter,"เอกสาร Aseprite (ASEPRITE, ASE)","Aseprite documents (ASEPRITE, ASE)"
+UiStrings.Aseprite_Opened,"นำเข้า {name} แล้ว: {layers} เลเยอร์, {frames} เฟรม, {tags} แท็ก, {width}×{height} ต้นฉบับคงไว้ตามเดิม เมื่อบันทึกจะเขียนเป็นไฟล์ .chickxel ใหม่","Imported {name}: {layers} layers, {frames} frames, {tags} tags, {width}×{height}. The original is left as it is; saving writes a new .chickxel file."
+UiStrings.Aseprite_WarningsTitle,นำเข้า Aseprite,Aseprite import
+UiStrings.Aseprite_Warnings,บางอย่างใน {name} นำเข้าตามเดิมไม่ได้,Some things in {name} could not be imported as they are.
+UiStrings.Blend_MenuGroup,"การผสม, คลิป, มาสก์","Blending, Clipping, Mask"
+UiStrings.Blend_MenuSettings,การผสมและความทึบ…,Blending and Opacity…
+UiStrings.Blend_MenuClip,คลิปกับเลเยอร์ด้านล่าง,Clip to Layer Below
+UiStrings.Blend_MenuMask,ใช้เป็นเลเยอร์มาสก์,Use as Mask Layer
+UiStrings.Blend_MenuAddMask,เพิ่มมาสก์,Add Mask
+UiStrings.Blend_DialogTitle,การผสมและความทึบของเลเยอร์,Layer Blending and Opacity
+UiStrings.Blend_GroupBlend,การผสม,Blending
+UiStrings.Blend_ModeLabel,โหมด,Mode
+UiStrings.Blend_ModeInfo,วิธีที่เลเยอร์นี้ (รวมเลเยอร์ลูกถ้ามี) ผสมกับภาพด้านล่าง ปกติจะทับภาพด้านล่าง คูณทำให้มืดลง และสกรีนทำให้สว่างขึ้น เมื่อเลเยอร์แม่ลดความทึบหรือใช้โหมดอื่นที่ไม่ใช่ปกติ เลเยอร์ลูกจะผสมกับภาพภายในเลเยอร์แม่นั้นเท่านั้น,"How this layer (with its children, if it has any) mixes with the picture below. Normal covers it, Multiply darkens and Screen lightens. When a parent layer has lowered opacity or a mode other than Normal, its children mix only with the picture inside that parent."
+UiStrings.Blend_GroupClipMask,คลิปและมาสก์,Clipping and mask
+UiStrings.Blend_ClipInfo,เลเยอร์จะแสดงเฉพาะบริเวณที่เลเยอร์ที่ไม่ได้คลิปซึ่งอยู่ใกล้ที่สุดด้านล่าง (ฐาน) มีภาพวาดอยู่ เลเยอร์ที่คลิปต่อเนื่องกันจะใช้ฐานเดียวกัน และเมื่อซ่อนฐานก็จะถูกซ่อนไปด้วย สำหรับเลเยอร์ลูกล่างสุด ฐานคือภาพของเลเยอร์แม่เอง,"The layer shows only where the nearest non-clipped layer below it (the base) is drawn. Layers clipped in a row share the same base, and hiding the base hides them too. For the lowest child layer, the base is the parent layer's own picture."
+UiStrings.Blend_MaskCheck,ใช้เป็นเลเยอร์มาสก์,Use as a mask layer
+UiStrings.Blend_MaskInfo,เลเยอร์มาสก์จะไม่ถูกวาด แต่ทำให้เลเยอร์ที่อยู่ถัดลงไป (รวมเลเยอร์ลูก) แสดงเฉพาะบริเวณที่ระบายไว้บนเลเยอร์นี้ บริเวณที่ลบออกจะซ่อนเลเยอร์ และบริเวณที่ระบายจะเผยเลเยอร์ (สีใดก็ได้) ความทึบคือความแรงของมาสก์ และการปิดรูปตาจะปิดมาสก์ เฟรมที่มาสก์ไม่มีภาพจะไม่ถูกมาสก์,"A mask layer is not drawn. It lets the layer right below it (with its children) show only where this layer is painted. Erased areas hide the layer and painted areas reveal it (the color doesn't matter). Opacity is the mask strength, and turning off the eye turns the mask off. Frames where the mask has no picture are not masked."
+UiStrings.Blend_MaskUnused,เลเยอร์มาสก์ไม่ใช้โหมดผสมและการคลิป และความทึบของเลเยอร์คือความแรงของมาสก์,"A mask layer doesn't use the blend mode or clipping, and its opacity is the mask strength."
+UiStrings.Blend_ClipNoBase,ไม่มีเลเยอร์ด้านล่างให้คลิป การคลิปจึงไม่มีผลที่นี่,"There is no layer below to clip to, so clipping has no effect here."
+UiStrings.Blend_MaskAdded,"เพิ่มเลเยอร์มาสก์เหนือ ""{0}"" แล้ว บริเวณที่ลบออกจะถูกซ่อน","Added a mask layer above ""{0}"". Erased areas will be hidden."
+UiStrings.Blend_Mode_Normal,ปกติ,Normal
+UiStrings.Blend_Mode_Multiply,คูณ,Multiply
+UiStrings.Blend_Mode_Screen,สกรีน,Screen
+UiStrings.Blend_Mode_Overlay,โอเวอร์เลย์,Overlay
+UiStrings.Blend_Mode_Darken,ทำให้มืดลง,Darken
+UiStrings.Blend_Mode_Lighten,ทำให้สว่างขึ้น,Lighten
+UiStrings.Blend_Mode_ColorDodge,คัลเลอร์ดอดจ์,Color Dodge
+UiStrings.Blend_Mode_ColorBurn,คัลเลอร์เบิร์น,Color Burn
+UiStrings.Blend_Mode_HardLight,ฮาร์ดไลต์,Hard Light
+UiStrings.Blend_Mode_SoftLight,ซอฟต์ไลต์,Soft Light
+UiStrings.Blend_Mode_Difference,ผลต่าง,Difference
+UiStrings.Blend_Mode_Exclusion,ตัดออก,Exclusion
+UiStrings.Blend_Mode_Addition,บวก,Addition
+UiStrings.Blend_Mode_Subtract,ลบออก,Subtract
+UiStrings.Blend_Mode_Divide,หาร,Divide
+UiStrings.Blend_Mode_Hue,ฮิว,Hue
+UiStrings.Blend_Mode_Saturation,ความอิ่มตัว,Saturation
+UiStrings.Blend_Mode_Color,สี,Color
+UiStrings.Blend_Mode_Luminosity,ความส่องสว่าง,Luminosity
+UiStrings.DocPalette_Title,จานสีเอกสาร,Document palette
+UiStrings.DocPalette_TitleIndexed,จานสีเอกสาร · สีแบบดัชนี,Document · Indexed
+UiStrings.DocPalette_TitleRgb,จานสีเอกสาร · RGB,Document · RGB
+UiStrings.DocPalette_TitleTip,จานสีที่บันทึกไว้ในเอกสารนี้ ในโหมดสีแบบดัชนี ภาพจะถูกเก็บด้วยสีเหล่านี้เท่านั้น และเมื่อแก้ไขสีของช่อง ทุกพิกเซลที่วาดด้วยช่องนั้นทั่วทั้งเอกสารจะเปลี่ยนสีตาม ดับเบิลคลิกช่องเพื่อแก้ไขสี ลากเพื่อเรียงลำดับใหม่,"The palette saved in this document. In indexed color mode the artwork is stored only in these colors, and editing a slot recolors every pixel drawn with it across the document. Double-click a slot to edit its color; drag to reorder."
+UiStrings.DocPalette_MenuTip,เมนูจานสีเอกสาร,Document palette menu
+UiStrings.DocPalette_SnapNote,{name}: เมื่อวาดจะเป็น {result},{name}: draws as {result}
+UiStrings.DocPalette_SnapTransparent,โปร่งใส,transparent
+UiStrings.DocPalette_SnapSlot,{color} (ช่อง {index}),{color} (slot {index})
+UiStrings.DocPalette_SnapTip,"ในโหมดสีแบบดัชนี คุณวาดได้ด้วยสีในจานสีเอกสารเท่านั้น สีที่ไม่อยู่ในจานสีจะกลายเป็นสีในจานสีที่ใกล้ที่สุดเมื่อวาด และสีกึ่งโปร่งใสจะกลายเป็นทึบหรือโปร่งใสโดยแบ่งที่ความทึบ 50% หากต้องการวาดด้วยสีที่เลือกตามเดิม ให้เพิ่มสีนั้นด้วย ""เพิ่มสีปัจจุบัน"" ในเมนูจานสีเอกสาร","In indexed color mode you can only draw with the document palette. A color that is not in the palette becomes the nearest palette color when drawn, and a semi-transparent color becomes opaque or transparent at 50% opacity. To draw with the picked color as is, add it with ""Add current color"" in the document palette menu."
+UiStrings.DocPalette_SwatchTipUsed,ช่อง {index} · {color} · {count} px,Slot {index} · {color} · {count} px
+UiStrings.DocPalette_SwatchTip,ช่อง {index} · {color},Slot {index} · {color}
+UiStrings.DocPalette_FromApp,คัดลอกจากจานสีของแอป,Copy from an app palette
+UiStrings.DocPalette_FromAppItem,{name} ({count} สี),{name} ({count} colors)
+UiStrings.DocPalette_EditColor,แก้ไขสีของช่องสีหลัก…,Edit the color of the primary color's slot…
+UiStrings.DocPalette_Cleanup,จัดระเบียบจานสี…,Clean up palette…
+UiStrings.DocPalette_CopyToApp,คัดลอกไปยังจานสีของแอป,Copy to app palettes
+UiStrings.DocPalette_ToRgb,แปลงเป็นโหมดสี RGB,Convert to RGB color mode
+UiStrings.DocPalette_ToIndexed,แปลงเป็นโหมดสีแบบดัชนี…,Convert to indexed color mode…
+UiStrings.DocPalette_SortLabel,เรียงลำดับจานสีเอกสาร,Sort document palette
+UiStrings.DocPalette_EditColorTitle,สีของช่อง {index},Color of slot {index}
+UiStrings.DocPalette_MergeAsk,"{color} มีอยู่แล้วในช่อง {index} รวมสองช่องนี้หรือไม่
+ช่องที่กำลังแก้ไขจะถูกลบ และพิกเซลที่วาดด้วยช่องนั้นจะใช้สีของช่อง {index}","{color} is already in slot {index}. Merge the two slots?
+The slot you were editing is removed, and pixels drawn with it take the color of slot {index}."
+UiStrings.DocPalette_TooMany,"จานสี ""{name}"" มี {count} สี จึงใช้เป็นจานสีเอกสารไม่ได้ (สูงสุด {max} สี)","Palette ""{name}"" has {count} colors and cannot be used as the document palette (up to {max} colors)."
+UiStrings.DocPalette_FromAppAsk,"แทนที่จานสีเอกสารด้วย ""{name}"" ({count} สี) หรือไม่ พิกเซลที่มีสีไม่อยู่ในจานสีใหม่จะกลายเป็นสีที่ใกล้ที่สุด","Replace the document palette with ""{name}"" ({count} colors)? Pixels whose color is not in the new palette become the nearest color."
+UiStrings.DocPalette_CopiedToApp,คัดลอกจานสีเอกสาร ({count} สี) ไปยังจานสีของแอปแล้ว,Copied the document palette ({count} colors) to the app palettes.
+UiStrings.DocPalette_NowRgb,แปลงเป็นโหมดสี RGB แล้ว จานสีเอกสารยังคงอยู่,Converted to RGB color mode. The document palette is kept.
+UiStrings.DocPalette_UseAppPalette,ใช้เป็นจานสีเอกสาร,Use as document palette
+UiStrings.IndexedConvert_Title,แปลงเป็นโหมดสีแบบดัชนี,Convert to indexed color mode
+UiStrings.IndexedConvert_Ok,แปลง,Convert
+UiStrings.IndexedConvert_PaletteGroup,จานสี,Palette
+UiStrings.IndexedConvert_Exact,สีในภาพตามเดิม ({count} สี),Colors in the artwork as they are ({count} colors)
+UiStrings.IndexedConvert_ExactTooMany,สีในภาพตามเดิม (ใช้ไม่ได้: มี {count} สี สูงสุด {max}),"Colors in the artwork as they are (unavailable: {count} colors, up to {max})"
+UiStrings.IndexedConvert_ExactNone,สีในภาพตามเดิม (ภาพว่างเปล่า),Colors in the artwork as they are (the artwork is empty)
+UiStrings.IndexedConvert_Reduce,ลดสี — จำนวนสี,Reduce colors — color count
+UiStrings.IndexedConvert_Document,จานสีเอกสารตามเดิม ({count} สี),Document palette as it is ({count} colors)
+UiStrings.IndexedConvert_App,จานสีของแอป,App palette
+UiStrings.IndexedConvert_Summary,สีในภาพ {before} สี → จานสี {after} สี,{before} colors in the artwork → palette of {after} colors
+UiStrings.IndexedConvert_Info,ในโหมดสีแบบดัชนี ภาพของทุกเลเยอร์ เฟรม และสกินจะถูกเก็บด้วยสีในจานสีเอกสารเท่านั้น สีที่ไม่อยู่ในจานสีจะกลายเป็นสีที่ใกล้ที่สุด (เป็นลายสองสีเมื่อใช้ดิทเทอริง) และพิกเซลกึ่งโปร่งใสจะกลายเป็นทึบหรือโปร่งใสโดยแบ่งที่ความทึบ 50% หลังจากนั้น การแก้ไขช่องในจานสีจะเปลี่ยนสีทุกพิกเซลที่วาดด้วยช่องนั้น และทุกอย่างที่คุณวาดจะถูกปรับให้ตรงกับจานสี ไทล์ของเลเยอร์ไทล์แมป เอฟเฟกต์เลเยอร์ และความทึบของเลเยอร์จะคำนวณตอนวาด จึงยังอาจมีสีนอกจานสีปรากฏได้ การเลิกทำหนึ่งขั้นจะย้อนการแปลงกลับ,"In indexed color mode the artwork of every layer, frame and skin is stored only in the colors of the document palette. Colors that are not in the palette become the nearest color (a two-color pattern with dithering), and semi-transparent pixels become opaque or transparent at 50% opacity. From then on, editing a palette slot recolors every pixel drawn with it, and anything you draw is matched to the palette. Tiles of tilemap layers, layer effects and layer opacity are computed when drawn, so colors outside the palette can still appear. One undo step reverts the conversion."
+UiStrings.IndexedConvert_NoSource,ไม่มีสีที่จะใช้เป็นจานสี วาดอะไรบางอย่างหรือเพิ่มสีลงในจานสีของแอป แล้วลองอีกครั้ง,"There are no colors to use as a palette. Draw something or add colors to an app palette, then try again."
+UiStrings.IndexedConvert_Done,แปลงเป็นโหมดสีแบบดัชนีแล้ว (จานสี {count} สี),Converted to indexed color mode (palette of {count} colors).
+UiStrings.PaletteCleanup_Title,จัดระเบียบจานสี,Clean up palette
+UiStrings.PaletteCleanup_ColorsGroup,จำนวนพิกเซลที่ใช้ต่อสี,Pixels used per color
+UiStrings.PaletteCleanup_Summary,{count} สี · ไม่ได้ใช้ {unused},{count} colors · {unused} unused
+UiStrings.PaletteCleanup_SummaryOther,{count} สี · ไม่ได้ใช้ {unused} · {other} px เป็นสีนอกจานสี,{count} colors · {unused} unused · {other} px in colors outside the palette
+UiStrings.PaletteCleanup_RowUsed,{count} px,{count} px
+UiStrings.PaletteCleanup_RowUnused,ไม่ได้ใช้,unused
+UiStrings.PaletteCleanup_CleanGroup,จัดระเบียบ,Clean up
+UiStrings.PaletteCleanup_RemoveUnused,ลบสีที่ไม่ได้ใช้ ({count}),Remove unused colors ({count})
+UiStrings.PaletteCleanup_RemoveUnusedTip,ลบช่องที่ไม่มีเซลใดใช้ ภาพจะไม่เปลี่ยน,Removes slots that no cel uses. The artwork does not change.
+UiStrings.PaletteCleanup_MergeSimilar,รวมสีที่คล้ายกัน ({count}),Merge similar colors ({count})
+UiStrings.PaletteCleanup_Threshold,เกณฑ์,Threshold
+UiStrings.PaletteCleanup_MergeTip,รวมช่องที่มีความต่างของสี (ระยะ OKLab × 100) ไม่เกินเกณฑ์เข้ากับช่องที่อยู่ก่อนหน้า ในโหมดสีแบบดัชนี พิกเซลที่วาดด้วยช่องที่ถูกรวมจะใช้สีของช่องที่เหลืออยู่ 1–2 คือความต่างที่แทบมองไม่เห็น ค่ายิ่งมากยิ่งรวมสีที่ต่างกันมากขึ้น ตัวเลขบนปุ่มคือจำนวนช่องที่จะถูกลบด้วยเกณฑ์ปัจจุบัน,"Merges slots whose color difference (OKLab distance × 100) is at or below the threshold into an earlier slot. In indexed color mode, pixels drawn with a merged slot take the color of the slot that remains. 1–2 is a difference you can barely see; larger values merge colors that differ more. The number on the button is how many slots the current threshold removes."
+UiStrings.PaletteCleanup_Sort,เรียงตามฮิว,Sort by hue
+UiStrings.PaletteCleanup_SortTip,เรียงช่องใหม่ตามฮิว แล้วตามความสว่าง (สีเทาอยู่ท้ายสุด) ภาพจะไม่เปลี่ยน แต่หมายเลขช่องจะเปลี่ยน,"Reorders slots by hue, then brightness (grays last). The artwork does not change, but slot numbers do."
+UiStrings.PaletteCleanup_Removed,ลบช่องที่ไม่ได้ใช้ {count} ช่องแล้ว,Removed {count} unused slots.
+UiStrings.PaletteCleanup_Merged,รวม {count} ช่องแล้ว,Merged {count} slots.
+UiStrings.PaletteCleanup_Sorted,เรียงตามฮิวแล้ว,Sorted by hue.
+UiStrings.PaletteCleanup_Undo,แต่ละการทำงานนับเป็นการเลิกทำหนึ่งขั้น,Each action is one undo step.
+UiStrings.Export_IndexedPng,เขียนเป็น PNG แบบดัชนี (จานสี),Write as indexed (palette) PNG
+UiStrings.Export_IndexedPngTip,"เขียนจานสีเอกสารเป็นจานสีของ PNG หมายเลขช่องตรงกับจานสีเอกสาร (ความโปร่งใสคือช่องสุดท้าย) และความลึกบิตเป็น 1, 2, 4 หรือ 8 ตามจำนวนสี เมื่อเปิด ""ส่งออกสำหรับย้อมสี"" จะเขียนเป็น PNG แบบ RGBA แทน","Writes the document palette as the PNG palette. Slot numbers match the document palette (transparency is the last slot), and the bit depth is 1, 2, 4 or 8 to fit the color count. With ""Export for tinting"" on, an RGBA PNG is written instead."
+UiStrings.Export_IndexedPngSnapped,PNG แบบดัชนี: {count} พิกเซลที่กึ่งโปร่งใสหรือมีสีนอกจานสีจะถูกเขียนเป็นสีในจานสีที่ใกล้ที่สุด (หรือโปร่งใส) — สีที่เกิดจากเอฟเฟกต์เลเยอร์ ความทึบ หรือไทล์,"Indexed PNG: {count} pixels that are semi-transparent or in colors outside the palette are written as the nearest palette color (or transparent) — colors made by layer effects, opacity or tiles."
+UiStrings.Export_IndexedPngNoRoom,PNG แบบดัชนี: จานสีมี 256 สี จึงไม่เหลือช่องสำหรับความโปร่งใส ภาพที่มีพิกเซลโปร่งใสจะถูกเขียนเป็น PNG แบบ RGBA,"Indexed PNG: the palette has 256 colors, leaving no slot for transparency. Images with transparent pixels are written as RGBA PNG."
+UiStrings.Export_GifDocumentPalette,โหมดสีแบบดัชนี: ใช้จานสีเอกสารเป็นจานสีส่วนกลางของ GIF,Indexed color mode: the document palette is used as the GIF global palette.
+UiStrings.Export_PngGroup,PNG,PNG
+UiStrings.BatchExport_Menu,ส่งออกทั้งโฟลเดอร์…,Batch export folder…
+UiStrings.BatchExport_Title,ส่งออกทั้งโฟลเดอร์,Batch export folder
+UiStrings.BatchExport_Run,ส่งออก,Export
+UiStrings.BatchExport_GroupFolder,โฟลเดอร์,Folder
+UiStrings.BatchExport_Browse,เรียกดูโฟลเดอร์,Browse for folder
+UiStrings.BatchExport_PickTitle,เลือกโฟลเดอร์ที่มีโปรเจกต์ที่จะส่งออก,Choose the folder that holds the projects to export.
+UiStrings.BatchExport_Recursive,รวมโฟลเดอร์ย่อย,Include subfolders
+UiStrings.BatchExport_GroupFiles,ไฟล์ที่พบ,Files found
+UiStrings.BatchExport_SelectAll,เลือกทั้งหมด,Select all
+UiStrings.BatchExport_SelectNone,ไม่เลือกเลย,Select none
+UiStrings.BatchExport_Count,เลือก {chosen} จากที่พบ {total},{chosen} selected of {total} found
+UiStrings.BatchExport_PickFolderHint,เลือกโฟลเดอร์เพื่อค้นหาโปรเจกต์ (.chickxel) และเอกสารแอนิเมชัน (.chickxel-anim) ในนั้น,Choose a folder to find the projects (.chickxel) and animation documents (.chickxel-anim) in it.
+UiStrings.BatchExport_NoFolder,ไม่มีโฟลเดอร์ดังกล่าว,There is no such folder.
+UiStrings.BatchExport_Scanning,กำลังค้นหา…,Searching…
+UiStrings.BatchExport_NoneFound,โฟลเดอร์นี้ไม่มีไฟล์ที่จะส่งออก,This folder has no files to export.
+UiStrings.BatchExport_Rows,"ส่งออก {count} แถว, เมื่อบันทึก {onSave} แถว","{count} export rows, {onSave} on save"
+UiStrings.BatchExport_NoRows,ไม่มีการส่งออกที่บันทึกไว้,No saved exports
+UiStrings.BatchExport_Unreadable,อ่านไม่ได้,Cannot be read
+UiStrings.BatchExport_GroupOptions,ตัวเลือก,Options
+UiStrings.BatchExport_OnSave,เฉพาะแถวที่ตั้งให้สร้างเมื่อบันทึก,Only rows set to be made when saving
+UiStrings.BatchExport_Info,"สำหรับไฟล์ที่เลือกแต่ละไฟล์ จะสร้างทุกแถวในรายการส่งออกที่บันทึกไว้ (รายการในหน้าต่างส่งออก) ด้วยชื่อ ตำแหน่ง และการตั้งค่าที่บันทึกไว้ เปิดตัวเลือกนี้เพื่อสร้างเฉพาะแถวที่สร้างเมื่อบันทึก
+
+ไฟล์จะถูกอ่านจากดิสก์ การเปลี่ยนแปลงที่ยังไม่ได้บันทึกในเอกสารที่เปิดอยู่จึงไม่รวมอยู่ด้วย ไฟล์โปรเจกต์จะไม่ถูกเปลี่ยน และไฟล์ผลลัพธ์เก่าจะไม่ถูกล้าง","For every chosen file, all rows of its saved export list (the list in the Export window) are made with their saved names, locations and settings. Turn this on to make only the rows that are made when saving.
+
+Files are read from disk, so unsaved changes in open documents are not included. Project files are not changed, and old result files are not cleaned up."
+UiStrings.BatchExport_Outside,เขียนแถวที่ส่งออกไปนอกโฟลเดอร์ของโปรเจกต์ด้วย,Also write rows that export outside the project's folder
+UiStrings.BatchExport_OutsideInfo,"เมื่อปิด แถวที่ตำแหน่งที่บันทึกไว้ชี้ไปนอกโฟลเดอร์ของไฟล์โปรเจกต์นั้น (โฟลเดอร์แม่ โฟลเดอร์อื่น หรือไดรฟ์อื่น) จะไม่ถูกเขียนและจะถูกข้าม เพื่อป้องกันไม่ให้โปรเจกต์ที่ได้รับมาเขียนทับไฟล์ในที่ที่ไม่คาดคิด
+
+เปิดสำหรับโปรเจกต์ของคุณเองที่ส่งออกไปที่อื่น เช่น ไปยังโฟลเดอร์โปรเจกต์ Unity","When off, rows whose saved location points outside the folder of that project file (a parent folder, another folder or another drive) are not written and are skipped. This keeps a project you received from overwriting files somewhere unexpected.
+
+Turn it on for your own projects that export elsewhere, such as into a Unity project folder."
+UiStrings.BatchExport_OutsideHint,แถวที่ถูกข้ามเพราะชี้ไปนอกโฟลเดอร์ของโปรเจกต์จะถูกเขียนเมื่อคุณเปิด 'เขียนแถวที่ส่งออกไปนอกโฟลเดอร์ของโปรเจกต์ด้วย' ในตัวเลือกแล้วส่งออกอีกครั้ง,Rows skipped for pointing outside the project's folder are written if you turn on 'Also write rows that export outside the project's folder' under Options and export again.
+UiStrings.BatchExport_GroupProgress,ความคืบหน้า,Progress
+UiStrings.BatchExport_Cancelling,กำลังยกเลิก…,Cancelling…
+UiStrings.BatchExport_Done,"เสร็จสิ้น, {count} ไฟล์","Done, {count} files"
+UiStrings.BatchExport_DoneSkipped,"{count} ไฟล์, ข้าม {skipped}","{count} files, {skipped} skipped"
+UiStrings.BatchExport_Failed,ล้มเหลว,Failed
+UiStrings.BatchExport_Cancelled,ยกเลิกแล้ว,Cancelled
+UiStrings.BatchExport_Nothing,ไม่มีอะไรให้ส่งออก,Nothing to export
+UiStrings.Cli_PresetFileTooLarge,ไฟล์พรีเซ็ตใหญ่เกินไป (สูงสุด {mb} MB),The preset file is too large (up to {mb} MB).
+UiStrings.Cli_PresetFileNotObject,นี่ไม่ใช่ JSON ของพรีเซ็ต (ต้องเป็นออบเจกต์พรีเซ็ตหรือออบเจกต์การตั้งค่าขั้นตอน),This is not a preset JSON (it must be a preset object or a step settings object).
+UiStrings.Export_EngineTiled,Tiled (แผนที่ .tmj + ชุดไทล์ .tsj),Tiled (.tmj map + .tsj tilesets)
+UiStrings.Export_EngineTiledTip,เขียนเลเยอร์ไทล์แมปเป็นแผนที่ JSON ของ Tiled (.tmj) พร้อมชุดไทล์ (.tsj + PNG ชีตไทล์) ด้วย ชั้นแบบตารางจะเป็นเลเยอร์ไทล์ และชั้นแบบอิสระจะเป็นวัตถุไทล์บนเลเยอร์วัตถุ การพลิก การหมุน ไทล์แอนิเมชัน และไทล์ขนาดใหญ่จะถูกส่งต่อไปด้วย เปิดได้ใน Tiled 1.10 ขึ้นไปและในเอนจินที่อ่าน JSON ของ Tiled (Phaser และอื่นๆ),"Also writes the tilemap layers as a Tiled JSON map (.tmj) with tilesets (.tsj + tile sheet PNG). Grid floors become tile layers and free floors become tile objects on object layers; flips, rotation, animated tiles and large tiles carry over. Opens in Tiled 1.10 or later and in engines that read Tiled JSON (Phaser and others)."
+UiStrings.Export_TilemapGroup,ไทล์แมป,Tilemap
+UiStrings.Export_Tilemap,ส่งออกไทล์แมปด้วย,Also export tilemaps
+UiStrings.Export_TilemapUnityTip,"เขียนเลเยอร์ไทล์แมปเป็น Tilemap ของ Unity ด้วย: PNG ชีตไทล์พร้อมสไปรต์ (.meta), แอสเซทไทล์ (.asset) ต่อชุดไทล์ และ Prefab (ชื่อชีต + _tilemap.prefab) ที่มี Grid และ Tilemap หนึ่งตัวต่อชั้น","Also writes the tilemap layers as a Unity Tilemap: tile sheet PNGs with sprites (.meta), a tile asset (.asset) per tileset, and a prefab (sheet name + _tilemap.prefab) with a Grid and one Tilemap per floor."
+UiStrings.Export_TilemapGodotTip,"เขียนเลเยอร์ไทล์แมปเป็นไทล์แมปของ Godot ด้วย: PNG ชีตไทล์, รีซอร์ส TileSet (ชื่อชีต + _tileset.tres) และฉาก (ชื่อชีต + _tilemap.tscn) ที่มี TileMapLayer หนึ่งตัวต่อชั้น Godot 4.3 ขึ้นไป","Also writes the tilemap layers as a Godot tilemap: tile sheet PNGs, a TileSet resource (sheet name + _tileset.tres) and a scene (sheet name + _tilemap.tscn) with one TileMapLayer per floor. Godot 4.3 or later."
+UiStrings.Export_TilemapNone,เอกสารนี้ไม่มีเลเยอร์ไทล์แมป,This document has no tilemap layer.
+UiStrings.Export_TilePadding,ระยะขอบไทล์,Tile padding
+UiStrings.Export_TileExtrude,ยืดขอบ,Extrude edges
+UiStrings.Export_TileExtrudeTip,เติมระยะขอบด้วยพิกเซลขอบของแต่ละไทล์แทนการปล่อยให้โปร่งใส จึงไม่เห็นรอยต่อระหว่างไทล์เมื่อเอนจินปรับสเกลแผนที่หรือกล้องเคลื่อนที่,"Fills the padding with the edge pixels of each tile instead of leaving it transparent, so no seams show between tiles when the engine scales the map or the camera moves."
+UiStrings.Export_TilePaddingInfo,"ระยะขอบ (px) ที่เว้นไว้รอบแต่ละไทล์บนชีตไทล์ หากสีจากไทล์ข้างเคียงซึมเข้ามาเมื่อเอนจินปรับสเกลแผนที่หรือเลื่อนหน้าจอ ให้ตั้งเป็น 1–2 px แล้วเปิด ""ยืดขอบ"" ระยะขอบนอกของชีตเท่ากับค่านี้ และระยะห่างระหว่างไทล์เป็นสองเท่าของค่านี้ ทั้งสองค่าจะถูกเขียนลงในไฟล์ชุดไทล์เพื่อให้เอนจินอ่านได้ 0 จะเรียงไทล์ชิดขอบกัน","Padding (px) kept around each tile on the tile sheet. If colors bleed from neighboring tiles when the engine scales the map or scrolls, set 1–2 px and turn on ""Extrude edges"". The sheet margin equals this value and the spacing between tiles is twice this value; both are written to the tileset file so the engine reads them. 0 packs tiles edge to edge."
+UiStrings.Export_TilemapUnityNote,ไทล์แอนิเมชันจะถูกเขียนเป็น AnimatedTile จากแพ็กเกจ 2D Tilemap Extras หากโปรเจกต์ Unity ไม่มีแพ็กเกจนั้น จะถูกเขียนเป็นไทล์ธรรมดาที่แสดงภาพแรก,"Animated tiles are written as AnimatedTile from the 2D Tilemap Extras package. If the Unity project does not have that package, they are written as plain tiles showing the first image."
+UiStrings.Export_TilemapGodotNote,เปิดได้ใน Godot 4.3 ขึ้นไป ไม่ส่งออกกฎไทล์อัตโนมัติและรูปทรงการชน (แผนที่มีไทล์ที่เป็นผลลัพธ์แล้ว),Opens in Godot 4.3 or later. Auto tile rules and collision shapes are not exported (the map contains the resulting tiles).
+UiStrings.Export_TilemapTiledNote,ชีตภาพจะถูกส่งออกตามปกติ ไม่ส่งออกกฎไทล์อัตโนมัติและรูปทรงการชน (แผนที่มีไทล์ที่เป็นผลลัพธ์แล้ว),The image sheet is exported as usual. Auto tile rules and collision shapes are not exported (the map contains the resulting tiles).
+UiStrings.Export_TilemapMoreFiles,และอีก {count} ไฟล์,and {count} more
+UiStrings.TilesetExport_Button,ส่งออกชุดไทล์…,Export tileset…
+UiStrings.TilesetExport_ButtonTip,"ส่งออกเฉพาะชุดไทล์นี้เป็นไฟล์ชุดไทล์ของ Tiled, Godot หรือ Unity (พร้อม PNG ชีตไทล์) หากต้องการส่งออกแผนที่ด้วย ให้เปิดการส่งออกไทล์แมปใน ไฟล์ > ส่งออก","Exports just this tileset as Tiled, Godot or Unity tileset files (with tile sheet PNGs). To export maps too, turn on tilemap export in File > Export."
+UiStrings.TilesetExport_Title,ส่งออกชุดไทล์,Export Tileset
+UiStrings.TilesetExport_Ok,ส่งออก,Export
+UiStrings.TilesetExport_Format,รูปแบบ,Format
+UiStrings.TilesetExport_Tiled,ชุดไทล์ Tiled (.tsj),Tiled tileset (.tsj)
+UiStrings.TilesetExport_TiledTip,เขียนชุดไทล์ JSON ของ Tiled (.tsj) สำหรับ PNG ชีตไทล์แต่ละไฟล์ ไทล์ที่มีขนาดต่างกันจะแยกไปอยู่คนละชีต,Writes a Tiled JSON tileset (.tsj) for each tile sheet PNG. Tiles of different sizes go to separate sheets.
+UiStrings.TilesetExport_Godot,TileSet ของ Godot (.tres),Godot TileSet (.tres)
+UiStrings.TilesetExport_GodotTip,เขียน PNG ชีตไทล์และรีซอร์ส TileSet (.tres) หนึ่งไฟล์ที่ใช้ชีตเหล่านั้น Godot 4.3 ขึ้นไป,Writes the tile sheet PNGs and one TileSet resource (.tres) that uses them. Godot 4.3 or later.
+UiStrings.TilesetExport_Unity,ไทล์ Unity (.asset),Unity tiles (.asset)
+UiStrings.TilesetExport_UnityTip,เขียน PNG ชีตไทล์พร้อมสไปรต์ (.meta) และแอสเซทไทล์ (.asset) ที่มี Tile สำหรับแต่ละไทล์ เลือกโฟลเดอร์ภายในโฟลเดอร์ Assets ของโปรเจกต์ Unity,Writes the tile sheet PNGs with sprites (.meta) and a tile asset (.asset) holding a Tile for each tile. Choose a folder inside the Assets folder of a Unity project.
+UiStrings.TilesetExport_Sheet,ชีตไทล์,Tile sheet
+UiStrings.TilesetExport_Folder,โฟลเดอร์ปลายทาง,Destination folder
+UiStrings.TilesetExport_Browse,เลือกโฟลเดอร์…,Choose folder…
+UiStrings.TilesetExport_NoFolder,เลือกโฟลเดอร์,Choose a folder.
+UiStrings.TilesetExport_Done,"ส่งออก {count} ไฟล์แล้ว
+{folder}","Exported {count} files.
+{folder}"
+UiStrings.Psd_FileFilter,เอกสาร Photoshop,Photoshop documents
+UiStrings.Psd_Opened,"เปิด {name} แล้ว: {layers} เลเยอร์, {width}×{height}","Opened {name}: {layers} layer(s), {width}×{height}"
+UiStrings.Psd_WarningsIntro,เนื้อหาบางส่วนของ {name} นำเข้าตามเดิมไม่ได้,Some content of {name} could not be imported as is.
+UiStrings.Region_WindowTitle,รีเจียน,Regions
+UiStrings.Region_ListGroup,รายการรีเจียน,Region list
+UiStrings.Region_PropsGroup,คุณสมบัติ,Properties
+UiStrings.Region_FrameGroup,เฟรมนี้ ({0}),This frame ({0})
+UiStrings.Region_KindBox,กล่อง,Box
+UiStrings.Region_KindPoint,จุด,Point
+UiStrings.Region_AddBoxTip,เพิ่มรีเจียนแบบกล่อง: สี่เหลี่ยมอย่างเช่นฮิตบ็อกซ์ เริ่มต้นด้วยคีย์หนึ่งตัวที่เฟรมนี้,Add a box region: a rectangle such as a hitbox. It starts with one key on this frame.
+UiStrings.Region_AddPointTip,เพิ่มรีเจียนแบบจุด: แอ็กชันพอยต์อย่างเช่นปากกระบอกปืนหรือมือ เริ่มต้นด้วยคีย์หนึ่งตัวที่เฟรมนี้,Add a point region: an action point such as a muzzle or a hand. It starts with one key on this frame.
+UiStrings.Region_Delete,ลบรีเจียน,Delete region
+UiStrings.Region_DeleteTip,ลบรีเจียนที่เลือกพร้อมคีย์ในทุกเฟรม,Deletes the selected region with its keys on every frame.
+UiStrings.Region_MoveUp,ย้ายขึ้น,Move up
+UiStrings.Region_MoveDown,ย้ายลง,Move down
+UiStrings.Region_MoveTip,เปลี่ยนลำดับในรายการ ไฟล์ที่ส่งออกจะแสดงรีเจียนตามลำดับนี้,Changes the list order. Exported files list regions in this order.
+UiStrings.Region_Name,ชื่อ,Name
+UiStrings.Region_Kind,ประเภท,Kind
+UiStrings.Region_Color,สี,Color
+UiStrings.Region_ColorTip,สีที่วาดบนแคนวาส และส่งออกเป็น color ใน JSON รูปแบบ Aseprite และเป็นสีดีบักในฉาก Godot ด้วย,The color drawn on the canvas. Also exported as color in Aseprite-format JSON and as the debug color in Godot scenes.
+UiStrings.Region_UserData,ข้อมูลผู้ใช้,User data
+UiStrings.Region_UserDataTip,ข้อความอิสระให้โค้ดเกมของคุณอ่าน (เช่น damage=3) ส่งออกเป็น data ใน JSON รูปแบบ Aseprite,Free text for your game code to read (for example damage=3). Exported as data in Aseprite-format JSON.
+UiStrings.Region_Position,ตำแหน่ง,Position
+UiStrings.Region_Size,ขนาด,Size
+UiStrings.Region_Center,ส่วนกลาง 9-slice,9-slice center
+UiStrings.Region_CenterTip,"ส่วนกลางที่ยืดได้เมื่อใช้กล่องเป็น 9-slice กำหนดเป็นขอบที่วัดจากสี่ด้าน (L, R, T, B) ส่งออกเป็น center ใน JSON รูปแบบ Aseprite","The stretching center when the box is used as a 9-slice. Set it as borders measured from the four sides (L, R, T, B). Exported as center in Aseprite-format JSON."
+UiStrings.Region_Pivot,จุดหมุน,Pivot
+UiStrings.Region_PivotTip,จุดอ้างอิงที่วัดจากมุมซ้ายบนของกล่อง ส่งออกเป็น pivot ใน JSON รูปแบบ Aseprite,A reference point measured from the box's top-left corner. Exported as pivot in Aseprite-format JSON.
+UiStrings.Region_AddKey,เพิ่มคีย์ที่เฟรมนี้,Add key on this frame
+UiStrings.Region_AddKeyTip,เพิ่มคีย์ที่เฟรมนี้ รูปทรงของคีย์จะคงอยู่จนถึงคีย์ถัดไป ดังนั้นหลังเพิ่มคีย์แล้ว การแก้ไขจะเปลี่ยนรีเจียนตั้งแต่เฟรมนี้เป็นต้นไปเท่านั้น,"Adds a key on this frame. A key's shape lasts until the next key, so after adding one, edits change the region from this frame on only."
+UiStrings.Region_RemoveKey,ลบคีย์,Remove key
+UiStrings.Region_RemoveKeyTip,ลบคีย์ที่เฟรมนี้ จากตรงนี้รูปทรงของคีย์ก่อนหน้าจะต่อเนื่องไป,Removes the key on this frame. From here the previous key's shape continues.
+UiStrings.Region_EmptyKey,ไม่มีตั้งแต่เฟรมนี้,None from this frame
+UiStrings.Region_EmptyKeyTip,เพิ่มคีย์ 'ไม่มี' ที่เฟรมนี้ รีเจียนจะไม่มีอยู่จนถึงคีย์ถัดไป (เช่น ฮิตบ็อกซ์ที่มีเฉพาะในเฟรมโจมตี),"Adds a 'none' key on this frame. The region is absent until the next key (a hitbox that exists only on attack frames, for example)."
+UiStrings.Region_Keys,เฟรมที่มีคีย์: {0},Frames with keys: {0}
+UiStrings.Region_KeysNone,ไม่มีคีย์ จึงไม่ปรากฏในเฟรมใดเลย,"No keys, so it appears on no frame."
+UiStrings.Region_Empty,ยังไม่มีรีเจียน เพิ่มด้วยปุ่มด้านล่าง หรือลากบนที่ว่างของแคนวาสด้วยเครื่องมือรีเจียน,"No regions yet. Add one with the buttons below, or drag empty canvas space with the Region tool."
+UiStrings.Region_NoneSelected,ไม่ได้เลือกรีเจียน คลิกรีเจียนบนแคนวาส หรือลากบนที่ว่างเพื่อสร้างใหม่,"No region selected. Click a region on the canvas, or drag empty space to make a new one."
+UiStrings.Region_Close,ปิด,Close
+UiStrings.Region_StatusNone,ไม่มีในเฟรมนี้,Not on this frame
+UiStrings.Region_StatusPoint,"จุด ({0}, {1})","Point ({0}, {1})"
+UiStrings.Region_StatusBox,"({0}, {1}) {2}×{3}","({0}, {1}) {2}×{3}"
+UiStrings.Region_StatusKeyed,{0} · คีย์,{0} · key
+UiStrings.Region_OptionsTitle,รีเจียน,Region
+UiStrings.Region_OptionsInfo,"วางฮิตบ็อกซ์ (กล่อง) และแอ็กชันพอยต์ (จุด) ในแต่ละเฟรม
+· ลากบนที่ว่างเพื่อสร้างรีเจียนใหม่ ลากรีเจียนเพื่อย้าย ลากมุมหรือด้านของกล่องที่เลือกเพื่อปรับขนาด (สแนปกับเส้นตารางพิกเซล)
+· รูปทรงของคีย์จะคงอยู่จนถึงคีย์ถัดไป หากต้องการเปลี่ยนรูปทรงในเฟรมอื่น ให้เพิ่มคีย์ที่เฟรมนั้นก่อน
+· ปุ่มลูกศรย้ายรีเจียนที่เลือกทีละ 1px (Shift 8px)
+· ส่งออก: meta.slices ใน JSON รูปแบบ Aseprite, BoxCollider2D และวัตถุว่างใน Prefab ของ Unity, Area2D และ Marker2D ในฉาก Godot","Places hitboxes (boxes) and action points (points) per frame.
+· Drag empty space for a new region, drag a region to move it, drag a selected box's corners or sides to resize it (snaps to the pixel grid)
+· A key's shape lasts until the next key. To change the shape on another frame, add a key there first.
+· Arrow keys move the selected region by 1px (Shift 8px).
+· Export: meta.slices in Aseprite-format JSON, BoxCollider2D and empty objects in Unity prefabs, Area2D and Marker2D in Godot scenes"
+UiStrings.Region_NewKind,รีเจียนใหม่,New region
+UiStrings.Region_NewBoxTip,ลากบนที่ว่างเพื่อสร้างรีเจียนแบบกล่อง,Dragging empty space makes a box region.
+UiStrings.Region_NewPointTip,คลิกบนที่ว่างเพื่อสร้างรีเจียนแบบจุด,Clicking empty space makes a point region.
+UiStrings.Region_OpenList,รายการรีเจียน…,Region list…
+UiStrings.Region_OpenListTip,เปิดหน้าต่างรีเจียน: แก้ไขชื่อ ประเภท สี ข้อมูลผู้ใช้ และพิกัดที่แน่นอน,"Opens the Regions window: edit name, kind, color, user data, and exact coordinates."
+UiStrings.UserData_LayerMenu,ข้อมูลผู้ใช้…,User data…
+UiStrings.UserData_LayerTitle,ข้อมูลผู้ใช้ — {0},User data — {0}
+UiStrings.UserData_Prompt,ข้อความอิสระให้โค้ดเกมของคุณอ่าน ส่งออกเป็น data ใน JSON รูปแบบ Aseprite เว้นว่างไว้เพื่อลบออก,"Free text for your game code to read. Exported as data in Aseprite-format JSON; leave it empty to remove it."
+UiStrings.AnimEvent_Row,อีเวนต์,Events
+UiStrings.AnimEvent_Group,มาร์กเกอร์อีเวนต์,Event marker
+UiStrings.AnimEvent_Add,เพิ่มมาร์กเกอร์อีเวนต์,Add event marker
+UiStrings.AnimEvent_AddSound,เพิ่มมาร์กเกอร์เสียง…,Add sound marker…
+UiStrings.AnimEvent_AddTip,เพิ่มมาร์กเกอร์อีเวนต์ที่เฟรมปัจจุบัน เมื่อส่งออกไปยัง Unity หรือ Godot แอนิเมชันจะแจ้งชื่อและค่าของมาร์กเกอร์ให้โค้ดเกมของคุณทราบเมื่อเล่นผ่านเฟรมนั้น คุณยังดับเบิลคลิกที่ว่างในแถวอีเวนต์ด้านบนสุดของไทม์ไลน์ หรือคลิกขวาที่แถวนั้นเพื่อเพิ่มมาร์กเกอร์เสียงได้ด้วย,"Adds an event marker at the current frame. When exported to Unity or Godot, the animation tells your game code the marker's name and value as it passes that frame. You can also double-click an empty spot of the event row at the top of the timeline, or right-click the row to add a sound marker."
+UiStrings.AnimEvent_SoundPreviewTip,"เล่นเสียงของมาร์กเกอร์เสียงระหว่างการเล่น เมื่อปิด มาร์กเกอร์ยังสว่างขึ้นแต่ไม่มีเสียง รูปแบบที่ฟังได้ขึ้นอยู่กับคอมพิวเตอร์ (WAV บน Windows, WAV และ MP3 บน macOS, WAV และ OGG บน Linux)","Plays the sounds of sound markers during playback. When off, markers still light up but stay silent. The formats you can hear depend on the computer (WAV on Windows, WAV and MP3 on macOS, WAV and OGG on Linux)."
+UiStrings.AnimEvent_Kind,ประเภท,Kind
+UiStrings.AnimEvent_KindEvent,อีเวนต์,Event
+UiStrings.AnimEvent_KindSound,เสียง,Sound
+UiStrings.AnimEvent_Value,ค่า,Value
+UiStrings.AnimEvent_ValueNone,ไม่มี,None
+UiStrings.AnimEvent_ValueText,ข้อความ,Text
+UiStrings.AnimEvent_ValueInt,จำนวนเต็ม,Integer
+UiStrings.AnimEvent_ValueFloat,ทศนิยม,Decimal
+UiStrings.AnimEvent_Sound,ไฟล์เสียง,Sound file
+UiStrings.AnimEvent_PickSound,เลือกไฟล์เสียง,Choose sound file
+UiStrings.AnimEvent_PickSoundTip,"เลือกไฟล์ WAV, OGG หรือ MP3 ไฟล์จะถูกคัดลอกไปยังโฟลเดอร์ส่งออกเมื่อคุณส่งออกไปยัง Unity หรือ Godot","Choose a WAV, OGG or MP3 file. It is copied into the export folder when you export to Unity or Godot."
+UiStrings.AnimEvent_PlaySound,เล่นเสียง,Play the sound
+UiStrings.AnimEvent_Delete,ลบมาร์กเกอร์,Delete markers
+UiStrings.AnimEvent_DeleteTip,ลบมาร์กเกอร์ที่เลือก (เหมือนกับปุ่ม Delete),Deletes the selected markers (same as the Delete key).
+UiStrings.AnimEvent_SelectAll,เลือกมาร์กเกอร์ทั้งหมด,Select all markers
+UiStrings.AnimEvent_DeleteAll,ลบมาร์กเกอร์ทั้งหมด,Delete all markers
+UiStrings.AnimEvent_NameInfo,"ชื่อที่เกมเอนจินได้รับ Unity: สคริปต์ตัวรับที่ส่งออกไปด้วยจะมีฟังก์ชันชื่อนี้ (อักขระที่ไม่ใช่ตัวอักษร ตัวเลข และขีดล่างจะกลายเป็นขีดล่าง ชื่อที่ Unity ใช้เอง เช่น Update จะมีขีดล่างต่อท้าย) และแจ้งชื่อกับค่าผ่าน EventFired และ onEvent Godot: โหนดรากของฉากจะส่งสัญญาณ anim_event(event_name, value) พร้อมชื่อและค่านี้ มาร์กเกอร์เสียงที่เว้นชื่อว่างไว้จะเล่นเสียงเท่านั้น หากมีชื่อจะแจ้งเป็นอีเวนต์ด้วย","The name the game engine receives. Unity: the receiver script exported alongside gets a function with this name (characters other than letters, digits and underscores become underscores; names Unity uses itself, like Update, get a trailing underscore) and reports the name and value through EventFired and onEvent. Godot: the scene's root node emits the anim_event(event_name, value) signal with this name and value. A sound marker with an empty name only plays its sound; with a name it is also reported as an event."
+UiStrings.AnimEvent_Unnamed,(ไม่มีชื่อ),(unnamed)
+UiStrings.AnimEvent_NoSound,(ไม่มีไฟล์เสียง),(no sound file)
+UiStrings.AnimEvent_NoSoundNote,เลือกไฟล์เสียง มิฉะนั้นมาร์กเกอร์นี้จะไม่ถูกส่งออก,"Choose a sound file, or this marker is not exported."
+UiStrings.AnimEvent_SoundMissing,ไม่พบไฟล์เสียง การส่งออกไปยัง Unity หรือ Godot จะล้มเหลวจนกว่าคุณจะเลือกไฟล์อีกครั้ง,The sound file can't be found. Exporting to Unity or Godot fails until you choose it again.
+UiStrings.AnimEvent_SoundFormat,"นี่ไม่ใช่รูปแบบที่ทั้ง Unity และ Godot อ่านได้ (WAV, OGG, MP3) จึงส่งออกไม่ได้","This is not a format both Unity and Godot read (WAV, OGG, MP3), so it can't be exported."
+UiStrings.AnimEvent_NoPreview,รูปแบบนี้ฟังตัวอย่างบนคอมพิวเตอร์เครื่องนี้ไม่ได้ แต่ยังคงส่งออกตามเดิม,This format can't be previewed on this computer. It is still exported as is.
+UiStrings.AnimEvent_NameMissing,อีเวนต์ที่ไม่มีชื่อจะไม่ถูกส่งออก,An event without a name is not exported.
+UiStrings.Timelapse_Title,ไทม์แลปส์,Timelapse
+UiStrings.Timelapse_PrefsRecord,บันทึกไทม์แลปส์ในเอกสารใหม่,Record a timelapse in new documents
+UiStrings.Timelapse_PrefsInfo,"บันทึกขั้นตอนการวาดในเอกสารที่คุณสร้างใหม่หรือเปิดจากไฟล์ภาพ ทุกครั้งที่เอกสารเปลี่ยน จะเก็บช็อตของเฟรมที่กำลังแก้ไขไว้หนึ่งช็อต และช็อตของการทำงานที่เลิกทำจะถูกลบออก การบันทึกจะถูกเก็บไว้ในไฟล์โปรเจกต์ (.chickxel) — สูงสุด {shots} ช็อตและ {megabytes} MB หากเกินจะตัดออกช็อตเว้นช็อต — และไม่รวมอยู่ในไฟล์ที่แก้ไขได้ซึ่งอัปโหลดไปยังแกลเลอรี ส่งออกเป็น GIF, APNG หรือ MP4 ได้จาก ไฟล์ > ส่งออกไทม์แลปส์… ซึ่งคุณยังเปิดหรือปิดการบันทึก หรือล้างการบันทึกของแต่ละเอกสารได้ด้วย ไฟล์โปรเจกต์ที่บันทึกไว้แล้วจะบันทึกก็ต่อเมื่อคุณเปิดใช้จากที่นั่น","Records the drawing process in documents you create or open from an image file. Each time the document changes, one shot of the frame being edited is kept, and shots of undone actions are removed. The recording is saved inside the project file (.chickxel) — up to {shots} shots and {megabytes} MB; beyond that every other shot is dropped — and is not included in the editable file uploaded to the gallery. Export it as GIF, APNG or MP4 from File > Export Timelapse…, where you can also turn recording on or off or clear it for each document. Project files you already saved record only after you turn it on there."
+UiStrings.Timelapse_ExportTitle,ส่งออกไทม์แลปส์,Export Timelapse
+UiStrings.Timelapse_RecordGroup,การบันทึก,Recording
+UiStrings.Timelapse_RecordThis,บันทึกขั้นตอนการวาดของเอกสารนี้,Record this document's drawing process
+UiStrings.Timelapse_RecordInfo,ขณะเปิดอยู่ จะเก็บช็อตของเฟรมที่กำลังแก้ไขไว้หนึ่งช็อตทุกครั้งที่เอกสารเปลี่ยน (ลากเส้น วาง แปลงรูป การทำงานกับเลเยอร์ และอื่นๆ) หากภาพไม่เปลี่ยนจะไม่เก็บ และการเลิกทำจะลบช็อตของการทำงานนั้น (ทำซ้ำจะนำกลับมา) การบันทึกจะถูกเก็บไว้ในไฟล์โปรเจกต์ — สูงสุด {shots} ช็อตและ {megabytes} MB หากเกินจะตัดออกช็อตเว้นช็อต และช็อตหลังจากนั้นจะถ่ายถี่น้อยลงเพื่อให้ครอบคลุมทั้งขั้นตอนอย่างสม่ำเสมอ,"While this is on, one shot of the frame being edited is kept each time the document changes (strokes, pasting, transforms, layer operations and so on). Nothing is kept when the picture stays the same, and undoing an action removes its shots (redo brings them back). The recording is saved inside the project file — up to {shots} shots and {megabytes} MB; beyond that every other shot is dropped and later shots are taken less often so the whole process stays evenly covered."
+UiStrings.Timelapse_Shots,บันทึกแล้ว {count} ช็อต · {size},{count} shots recorded · {size}
+UiStrings.Timelapse_Clear,ล้างการบันทึก,Clear recording
+UiStrings.Timelapse_ClearTip,ลบการบันทึกไทม์แลปส์ทั้งหมดของเอกสารนี้ ไม่สามารถเลิกทำได้,Deletes this document's whole timelapse recording. This can't be undone.
+UiStrings.Timelapse_ClearAsk,ลบการบันทึกไทม์แลปส์ทั้งหมดของเอกสารนี้ ({count} ช็อต) หรือไม่ ไม่สามารถเลิกทำได้,Delete this document's whole timelapse recording ({count} shots)? This can't be undone.
+UiStrings.Timelapse_SpeedGroup,ความเร็ว,Speed
+UiStrings.Timelapse_SpeedTotal,ความยาวรวม,Total length
+UiStrings.Timelapse_SpeedEach,ต่อเฟรม,Per frame
+UiStrings.Timelapse_SpeedInfo,ความยาวรวม: กระจายช็อตที่บันทึกไว้ให้เท่ากันตลอดเวลานั้น (หากมีมากจะใช้เพียงบางช็อต การค้างเฟรมสุดท้ายจะบวกเพิ่มต่างหาก) ต่อเฟรม: แสดงทุกช็อตที่บันทึกไว้เป็นเวลาเท่านั้น เฟรมหนึ่งจะสั้นกว่า {min} ms ไม่ได้,"Total length: spreads the recorded shots evenly over that time (only some are used when there are many; the hold on the last frame is added separately). Per frame: shows every recorded shot for that long. A frame can't be shorter than {min} ms."
+UiStrings.Timelapse_Seconds,วิ,s
+UiStrings.Timelapse_Scale,สเกล,Scale
+UiStrings.Timelapse_ScaleTip,พิกเซลของภาพหนึ่งพิกเซลจะกลายเป็นกี่พิกเซล (ขยายแบบพิกเซลต่อพิกเซล) ด้านยาวของผลลัพธ์จำกัดไว้ที่ {max} px,How many pixels each art pixel becomes (enlarged pixel for pixel). The longer side of the result is limited to {max} px.
+UiStrings.Timelapse_Hold,ค้างเฟรมสุดท้าย,Hold last frame
+UiStrings.Timelapse_HoldTip,ระยะเวลาที่ภาพที่วาดเสร็จแล้วแสดงค้างไว้ตอนท้าย,How much longer the finished picture stays at the end
+UiStrings.Timelapse_Background,พื้นหลัง,Background
+UiStrings.Timelapse_BgTransparent,โปร่งใส,Transparent
+UiStrings.Timelapse_BgColor,สี,Color
+UiStrings.Timelapse_Mp4Info,MP4 สร้างด้วย ffmpeg (ตั้งพาธในแท็บวิดีโอของค่ากำหนด หรือติดตั้ง ffmpeg) วิดีโอไม่มีความโปร่งใส จึงเติมด้วยสีพื้นหลัง,"MP4 is made with ffmpeg (set its path on the Video tab of Preferences, or install it). Video has no transparency, so the background color fills it."
+UiStrings.Timelapse_GifInfo,เมื่อมีสีพื้นหลัง GIF จะเก็บเฉพาะส่วนที่เปลี่ยนในแต่ละเฟรม ไฟล์จึงเล็กลงมาก พื้นหลังโปร่งใสจะเก็บทั้งภาพในทุกเฟรม,"With a background color, a GIF stores only the part that changed in each frame, so the file is much smaller. A transparent background stores the whole picture in every frame."
+UiStrings.Timelapse_Summary,{frames} เฟรม (บันทึกไว้ {shots} ช็อต) · {width}×{height} px · {seconds} วิ,{frames} frames ({shots} shots recorded) · {width}×{height} px · {seconds} s
+UiStrings.Timelapse_Empty,ยังไม่มีการบันทึก เปิดการบันทึกแล้ววาดเพื่อสะสมช็อต,Nothing is recorded yet. Turn recording on and draw to collect shots.
+UiStrings.Timelapse_Unreadable,ช็อตที่อ่านไม่ได้ {count} ช็อตถูกแทนที่ด้วยเฟรมก่อนหน้า,{count} unreadable shots were replaced with the previous frame.
+UiStrings.Timelapse_Progress,กำลังเขียนไทม์แลปส์…,Writing the timelapse…
+MainStrings.Menu_Edit_ColorMode,โหมดสี,Color mode
+MainStrings.Menu_Edit_ColorMode_Rgb,สี RGB,RGB color
+MainStrings.Menu_Edit_ColorMode_Indexed,สีแบบดัชนี…,Indexed color…
+MainStrings.Menu_Edit_ColorMode_Cleanup,จัดระเบียบจานสี…,Clean up palette…
+MainStrings.Tool_Region_Name,รีเจียน,Region
+MainStrings.Tool_Region_Hint,ฮิตบ็อกซ์และแอ็กชันพอยต์: ลากบนที่ว่างเพื่อสร้างกล่องหรือจุด ลากรีเจียนเพื่อย้าย หรือลากมุมเพื่อปรับขนาด · คลิกขวา: เมนูคีย์,"Hitboxes and action points: drag empty space to make a box or point, drag a region to move it or a corner to resize it · Right-click: key menu"
+MainStrings.Bar_Regions,รีเจียน,Regions
+MainStrings.Bar_RegionsTip,แสดงรีเจียน: ฮิตบ็อกซ์และแอ็กชันพอยต์ของเฟรมนี้เป็นกล่องและจุดสีพร้อมชื่อ,Show regions: this frame's hitboxes and action points as colored boxes and points with their names
+MainStrings.Menu_View_ShowRegions,แสดงรีเจียน,Show regions
+MainStrings.Menu_FrameLayer_Regions,"รีเจียน (ฮิตบ็อกซ์, แอ็กชันพอยต์)…","Regions (hitboxes, action points)…"
+MainStrings.Timelapse_Menu,ส่งออกไทม์แลปส์…,Export Timelapse…
+CoreStrings.Aseprite_InvalidFile,ไม่ใช่ไฟล์ Aseprite หรือส่วนหัวของไฟล์เสียหาย,"Not an Aseprite file, or its header is damaged."
+CoreStrings.Aseprite_Truncated,ไฟล์ Aseprite สิ้นสุดก่อนที่ควร (คัดลอกไม่ครบหรือเสียหาย),The Aseprite file ends unexpectedly (it was not copied completely or is damaged).
+CoreStrings.Aseprite_UnsupportedDepth,"ไม่รู้จักความลึกสีในไฟล์ Aseprite: {depth} บิต (เปิดได้เฉพาะ 32, 16 และ 8 บิต)","Unknown color depth in the Aseprite file: {depth} bits (only 32, 16 and 8 bits can be opened)."
+CoreStrings.Aseprite_InvalidSize,เปิดแคนวาส Aseprite ขนาด {width}×{height} ไม่ได้ (แต่ละด้าน 1 ถึง {max} px),An Aseprite canvas of {width}×{height} cannot be opened (each side 1 to {max} px).
+CoreStrings.Aseprite_NoFrames,ไฟล์ Aseprite ไม่มีเฟรม,The Aseprite file has no frames.
+CoreStrings.Aseprite_InvalidFrame,ส่วนหัวของเฟรม {frame} ในไฟล์ Aseprite เสียหาย,The header of frame {frame} in the Aseprite file is damaged.
+CoreStrings.Aseprite_InvalidChunk,เฟรม {frame} ของไฟล์ Aseprite มีข้อมูลที่ความยาวไม่ตรงกัน,Frame {frame} of the Aseprite file contains data whose length does not match.
+CoreStrings.Aseprite_PaletteTooLarge,จานสี Aseprite ใหญ่เกินไป: {count} สี (สูงสุด {max}),The Aseprite palette is too large: {count} colors (up to {max}).
+CoreStrings.Aseprite_TooManyLayers,ไฟล์ Aseprite มีเลเยอร์มากเกินไป (สูงสุด {max}),The Aseprite file has too many layers (up to {max}).
+CoreStrings.Aseprite_TooDeep,กลุ่มในไฟล์ Aseprite ซ้อนกันลึกเกินไป (สูงสุด {max} ระดับ),The groups in the Aseprite file are nested too deeply (up to {max} levels).
+CoreStrings.Aseprite_CelTooLarge,เปิดเซลหรือไทล์ขนาด {width}×{height} ในไฟล์ Aseprite ไม่ได้ (แต่ละด้านสูงสุด {max} px),A cel or tile of {width}×{height} in the Aseprite file cannot be opened (each side up to {max} px).
+CoreStrings.Aseprite_TooMuchData,ข้อมูลภาพในไฟล์ Aseprite ใหญ่เกินไป (เกิน {limit} MB เมื่อคลายการบีบอัด),The image data in the Aseprite file is too large (more than {limit} MB when unpacked).
+CoreStrings.Aseprite_BadImageData,คลายข้อมูลภาพของเฟรม {frame} ในไฟล์ Aseprite ไม่ได้ (ข้อมูลที่บีบอัดเสียหายหรือไม่ครบ),The image data of frame {frame} in the Aseprite file cannot be unpacked (the compressed data is damaged or incomplete).
+CoreStrings.Aseprite_DocumentTooLarge,"ไฟล์ Aseprite นี้ใหญ่เกินกว่าจะแปลงเป็นเอกสาร (แคนวาส {width}×{height}, ภาพของเซลรวมกันเกิน {limit} MB)","This Aseprite file is too large to turn into a document (canvas {width}×{height}, cel images total more than {limit} MB)."
+CoreStrings.Aseprite_Warn_Indexed,นำเข้าเอกสารสีแบบดัชนีเป็นสี RGBA (จานสี {count} สีของเอกสารเหลืออยู่ในพิกเซลเท่านั้น),The indexed-color document was imported as RGBA colors (its {count}-color palette remains only in the pixels).
+CoreStrings.Aseprite_Warn_BlendModes,นำเข้า {count} เลเยอร์ที่ใช้โหมดผสมเป็นโหมดปกติ: {names},{count} layer(s) with a blend mode were imported in Normal mode: {names}
+CoreStrings.Aseprite_Warn_Tilemaps,ขยายเลเยอร์ไทล์แมป {count} เลเยอร์เป็นพิกเซลของเลเยอร์ธรรมดา (ไม่เก็บการเชื่อมโยงกับชุดไทล์),{count} tilemap layer(s) were expanded into normal layer pixels (the tileset link is not kept).
+CoreStrings.Aseprite_Warn_MissingTilesets,เลเยอร์ไทล์แมปที่ปล่อยว่างเพราะภาพชุดไทล์ไม่อยู่ในไฟล์: {names},Tilemap layers left empty because the tileset image is not inside the file: {names}
+CoreStrings.Aseprite_Warn_ReferenceLayers,ไม่ได้นำเข้าเลเยอร์อ้างอิง {count} เลเยอร์,{count} reference layer(s) were not imported.
+CoreStrings.Aseprite_Warn_ZIndex,ไม่ได้นำเข้า z-index ของเซล (การเปลี่ยนลำดับการวาดรายเฟรม) เลเยอร์จะวาดตามลำดับเลเยอร์,Cel z-index (per-frame draw order changes) was not imported. Layers are drawn in layer order.
+CoreStrings.Aseprite_Warn_PingPongReverse,นำเข้าแท็กไป-กลับแบบย้อนกลับเป็นไป-กลับ: {names},Ping-pong reverse tags were imported as ping-pong: {names}
+CoreStrings.Aseprite_Warn_Repeats,ไม่ได้นำเข้าจำนวนครั้งที่เล่นซ้ำของแท็ก (ตั้งเป็นไม่วนซ้ำ): {names},Tag repeat counts were not imported (set to no loop): {names}
+CoreStrings.Aseprite_Warn_Slices,ไม่ได้นำเข้าสไลซ์ {count} รายการ,{count} slice(s) were not imported.
+CoreStrings.Aseprite_Warn_UserData,ไม่ได้นำเข้าข้อความข้อมูลผู้ใช้ {count} รายการ,{count} user data text(s) were not imported.
+CoreStrings.Aseprite_Warn_BrokenLinks,เซลที่ลิงก์ {count} เซลซึ่งชี้ไปยังเซลที่ไม่มีอยู่ถูกปล่อยว่าง,{count} linked cel(s) pointing to a missing cel were left empty.
+CoreStrings.Aseprite_Warn_Unsupported,ไม่ได้นำเข้าเลเยอร์หรือเซล {count} รายการที่อยู่ในรูปแบบซึ่งเวอร์ชันนี้ไม่รู้จัก,{count} layer(s) or cel(s) in a format this version does not know were not imported.
+CoreStrings.Aseprite_Warn_PixelRatio,ไม่ได้นำเข้าอัตราส่วนพิกเซล {width}:{height} (พิกเซลแสดงเป็นสี่เหลี่ยมจัตุรัส),The pixel aspect ratio {width}:{height} was not imported (pixels are shown square).
+CoreStrings.Aseprite_Warn_ColorProfile,ไม่ได้ใช้โปรไฟล์สี (ICC หรือแกมมา) ค่าสีใช้ตามที่เขียนไว้ในไฟล์,The color profile (ICC or gamma) was not applied. Color values are used as written in the file.
+CoreStrings.Psd_InvalidFile,นี่ไม่ใช่ไฟล์ PSD,This is not a PSD file.
+CoreStrings.Psd_UnsupportedVersion,ไม่รองรับ PSD เวอร์ชันนี้: {version},Unsupported PSD version: {version}
+CoreStrings.Psd_Truncated,ข้อมูล PSD สิ้นสุดก่อนที่ควร,The PSD data ends unexpectedly.
+CoreStrings.Psd_InvalidHeader,ส่วนหัวของ PSD ไม่ถูกต้อง,The PSD header is invalid.
+CoreStrings.Psd_ImageTooLarge,ภาพใหญ่เกินไป: {width}x{height} (สูงสุด {max} ต่อด้าน),The image is too large: {width}x{height} (up to {max} per side)
+CoreStrings.Psd_UnsupportedColorMode,ไม่รองรับโหมดสีของ PSD: {mode},Unsupported PSD color mode: {mode}
+CoreStrings.Psd_UnsupportedDepth,ไม่รองรับความลึกบิตของ PSD: {depth},Unsupported PSD bit depth: {depth}
+CoreStrings.Psd_TooManyLayers,เลเยอร์มากเกินไป: {count} (สูงสุด {max}),Too many layers: {count} (up to {max})
+CoreStrings.Psd_InvalidLayer,ระเบียนเลเยอร์ {index} ไม่ถูกต้อง,Layer record {index} is invalid.
+CoreStrings.Psd_ChannelLength,ความยาวแชนเนลของเลเยอร์ '{name}' ไม่ตรงกับขนาดภาพ,The channel length of layer '{name}' does not match its image size.
+CoreStrings.Psd_BadCompression,ไม่รองรับวิธีบีบอัดของ PSD: {value},Unsupported PSD compression method: {value}
+CoreStrings.Psd_BadRle,ข้อมูลภาพที่บีบอัดแบบ RLE ไม่ถูกต้อง,The RLE-compressed image data is invalid.
+CoreStrings.Psd_BadZip,ข้อมูลภาพที่บีบอัดแบบ ZIP ไม่ถูกต้อง,The ZIP-compressed image data is invalid.
+CoreStrings.Psd_TooManyPixels,ภาพของเลเยอร์ใหญ่เกินไป: รวม {pixels} พิกเซล (สูงสุด {max}),The layer images are too large: {pixels} pixels in total (up to {max})
+CoreStrings.Psd_NoImage,PSD ไม่มีภาพให้อ่าน,The PSD has no image to read.
+CoreStrings.Psd_WarnColorMode,แปลงสี {mode} เป็น RGB โดยไม่ใช้โปรไฟล์สี สีและการผสมส่วนที่โปร่งแสงอาจต่างจากต้นฉบับ,{mode} colors were converted to RGB without a color profile. Colors and translucent blending may differ from the original.
+CoreStrings.Psd_WarnDepth,ลดแชนเนล {depth} บิตเป็น 8 บิต,{depth}-bit channels were reduced to 8 bits.
+CoreStrings.Psd_WarnDepth32,ลดสี 32 บิต (HDR) เป็น 8 บิต การผสมส่วนที่โปร่งแสงอาจต่างจากต้นฉบับ,32-bit (HDR) colors were reduced to 8 bits. Translucent blending may differ from the original.
+CoreStrings.Psd_WarnClipping,นำเข้าเลเยอร์คลิปปิงมาสก์ {count} เลเยอร์โดยไม่คลิป,{count} clipping-mask layer(s) were imported without clipping.
+CoreStrings.Psd_WarnMasks,ไม่ได้ใช้เลเยอร์มาสก์ {count} รายการ,{count} layer mask(s) were not applied.
+CoreStrings.Psd_WarnVectorMasks,ไม่ได้ใช้เวกเตอร์มาสก์ {count} รายการ,{count} vector mask(s) were not applied.
+CoreStrings.Psd_WarnEffects,นำเข้า {count} เลเยอร์ที่มีสไตล์เลเยอร์โดยไม่มีสไตล์,{count} layer(s) with layer styles were imported without the styles.
+CoreStrings.Psd_WarnAdjustments,ไม่ได้นำเข้าเลเยอร์ปรับแต่ง {count} เลเยอร์,{count} adjustment layer(s) were not imported.
+CoreStrings.Psd_WarnNoPixels,ไม่ได้นำเข้า {count} เลเยอร์ที่ไม่มีพิกเซล (เติมสี รูปทรง ฯลฯ),"{count} layer(s) without pixels (fill, shape, etc.) were not imported."
+CoreStrings.Psd_WarnText,นำเข้าเลเยอร์ข้อความ {count} เลเยอร์เป็นพิกเซล (แก้ไขข้อความไม่ได้),{count} text layer(s) were imported as pixels (the text cannot be edited).
+CoreStrings.Psd_WarnSmartObjects,นำเข้าสมาร์ตออบเจกต์ {count} รายการเป็นพิกเซล,{count} smart object(s) were imported as pixels.
+CoreStrings.Psd_WarnCropped,ตัดส่วนที่อยู่นอกแคนวาสออกไปไกลของ {count} เลเยอร์,The far-outside parts of {count} layer(s) were cropped.
+CoreStrings.Psd_WarnExtraChannels,ไม่ได้นำเข้าแชนเนลอัลฟา/สปอต {count} แชนเนล,{count} alpha/spot channel(s) were not imported.
+CoreStrings.Psd_WarnTight,เอกสารมีขนาดใหญ่ จึงนำเข้าทุกเลเยอร์เป็นเลเยอร์ที่มีตำแหน่ง (ขนาดเท่าพื้นที่ของตัวเอง),"The document is large, so every layer was imported as a positioned layer (its own area size)."
+CoreStrings.EngineImport_UnknownFile,ไม่ใช่ไฟล์แอนิเมชันของเอนจิน: {name},Not an engine animation file: {name}
+CoreStrings.EngineImport_FileMissing,ไม่พบไฟล์: {name},File not found: {name}
+CoreStrings.EngineImport_FileTooLarge,ไฟล์ใหญ่เกินไป: {name},The file is too large: {name}
+CoreStrings.EngineImport_UnityNotText,อ่านไฟล์ที่ Unity บันทึกในรูปแบบไบนารีไม่ได้: {name} ใน Unity ให้ตั้ง Project Settings > Editor > Asset Serialization เป็น Force Text แล้วบันทึกอีกครั้ง,"Files that Unity saved in binary form can't be read: {name}. In Unity, set Project Settings > Editor > Asset Serialization to Force Text and save again."
+CoreStrings.EngineImport_NoObjects,ไม่มีวัตถุ: {name},There are no objects: {name}
+CoreStrings.EngineImport_NoClip,ไม่ใช่คลิปแอนิเมชัน: {name},Not an animation clip: {name}
+CoreStrings.EngineImport_TooManyObjects,มีวัตถุมากเกินไป หรือลำดับชั้นลึกเกินไป,"There are too many objects, or the hierarchy is too deep."
+CoreStrings.EngineImport_TooManyAnimations,มีแอนิเมชันมากเกินไป,There are too many animations.
+CoreStrings.EngineImport_TooManyKeys,มีคีย์มากเกินไป: {name},There are too many keys: {name}
+CoreStrings.EngineImport_TooManyPictures,มีภาพมากเกินไป หรือภาพใหญ่เกินไป,"There are too many pictures, or they are too large."
+CoreStrings.EngineImport_TooLong,แอนิเมชันยาวเกินไป,The animation is too long.
+CoreStrings.EngineImport_GodotSyntax,อ่านฉาก Godot ไม่ได้ (บรรทัด {line}),The Godot scene can't be read (line {line}).
+CoreStrings.EngineImport_GodotNotScene,ไม่ใช่ฉากแบบข้อความของ Godot (.tscn): {name},Not a Godot text scene (.tscn): {name}
+CoreStrings.EngineImport_GodotOldFormat,เปิดได้เฉพาะฉากที่บันทึกด้วย Godot 4: {name},Only scenes saved by Godot 4 can be opened: {name}
+CoreStrings.EngineImport_Warning_TextureMissing,ไม่พบไฟล์ภาพ จึงปล่อยว่าง: {name},"Picture file not found, left empty: {name}"
+CoreStrings.EngineImport_Warning_TextureUnreadable,อ่านไฟล์ไม่ได้ จึงปล่อยว่าง: {name},"The file can't be read, left empty: {name}"
+CoreStrings.EngineImport_Warning_SpriteMissing,ไม่พบสไปรต์ จึงปล่อยว่าง: {guid},"Sprite not found, left empty: {guid}"
+CoreStrings.EngineImport_Warning_PixelsPerUnit,สไปรต์ที่มี Pixels Per Unit ต่างกัน ({from}) ถูกปรับขนาดตามหน่วยของฉาก ({to}),Sprites with a different Pixels Per Unit ({from}) were resized to the scene's unit ({to}).
+CoreStrings.EngineImport_Warning_Tint,ไม่นำเข้าสีของสไปรต์ (การย้อมสี) (เฉพาะความทึบ),Sprite color (tint) is not imported (opacity only).
+CoreStrings.EngineImport_Warning_DrawMode,โหมดวาด Sliced และ Tiled จะนำเข้าเป็นสไปรต์ธรรมดา,Sliced and Tiled draw modes are imported as plain sprites.
+CoreStrings.EngineImport_Warning_NestedPrefab,ข้าม Prefab และฉากที่ซ้อนอยู่ (VFX และอื่นๆ): {name},Nested prefabs and scenes (VFX and so on) are skipped: {name}
+CoreStrings.EngineImport_Warning_Particles,ข้ามอนุภาคและเทรล,Particles and trails are skipped.
+CoreStrings.EngineImport_Warning_Mesh,ข้ามเมช 3D,3D meshes are skipped.
+CoreStrings.EngineImport_Warning_Skinning,ข้ามการสกินนิงด้วยกระดูก (Sprite Skin) สไปรต์จะนำเข้าโดยไม่มีการบิดรูป,Bone skinning (Sprite Skin) is skipped. Sprites are imported without deformation.
+CoreStrings.EngineImport_Warning_OtherAnimators,มี Animator หลายตัว นำเข้าเฉพาะตัวแรก: {name},There are several Animators. Only the first is imported: {name}
+CoreStrings.EngineImport_Warning_BlendTree,เบลนด์ทรีจะนำเข้าเป็นหนึ่งแอนิเมชันต่อคลิป,Blend trees are imported as one animation per clip.
+CoreStrings.EngineImport_Warning_Curve,ไม่ได้นำเข้า: {name},Not imported: {name}
+CoreStrings.EngineImport_Warning_Script,ข้ามเส้นโค้งของคุณสมบัติสคริปต์,Curves on script properties are skipped.
+CoreStrings.EngineImport_Warning_Humanoid,ข้ามแอนิเมชัน Humanoid,Humanoid animation is skipped.
+CoreStrings.EngineImport_Warning_NoPrefab,ไม่พบ Prefab ที่ใช้คลิปนี้ จึงสร้างเฉพาะวัตถุที่ระบุชื่อในเส้นโค้ง (ท่าเริ่มต้นและสไปรต์มาจากเส้นโค้ง),"No prefab using this clip was found, so only the objects named in the curves were created (starting pose and sprites come from the curves)."
+CoreStrings.EngineImport_Warning_ClipMissing,อ่านคลิปไม่ได้ จึงข้าม: {name},The clip can't be read and is skipped: {name}
+CoreStrings.EngineImport_Warning_ObjectMissing,ไม่มีวัตถุที่เส้นโค้งชี้ถึง จึงข้าม: {path},"The object a curve points to doesn't exist, skipped: {path}"
+CoreStrings.EngineImport_Warning_NoAnimations,ไม่มีแอนิเมชัน จึงนำเข้าเฉพาะวัตถุ,"There is no animation, so only the objects were imported."
+CoreStrings.EngineImport_Warning_OutsideProject,ไม่อ่านไฟล์ที่อยู่นอกโปรเจกต์: {path},Files outside the project are not read: {path}
+CoreStrings.EngineImport_Warning_Texture,ไม่ได้นำเข้าเทกซ์เจอร์ประเภท: {type},Texture type not imported: {type}
+CoreStrings.EngineImport_Warning_NodeType,โหนดที่วาดไม่ได้จะนำเข้าเป็นวัตถุว่าง: {type},Nodes that can't be drawn are imported as empty objects: {type}
+CoreStrings.EngineImport_Warning_ExternalAnimations,ไม่นำเข้าแอนิเมชันที่บันทึกไว้ในไฟล์นอกฉาก,Animations saved in files outside the scene are not imported.
+DomainStrings.Blend_Change,การผสม คลิป และมาสก์ของเลเยอร์,"Layer blending, clipping and mask"
+DomainStrings.Blend_AddMask,เพิ่มมาสก์,Add mask
+DomainStrings.Blend_MaskLayerName,มาสก์ {layer},{layer} mask
+DomainStrings.Blend_NoMaskInAutoLayout,เพิ่มมาสก์ภายในเลเยอร์ที่จัดเรียงเลเยอร์ลูกอัตโนมัติไม่ได้ ปิดเลย์เอาต์อัตโนมัติก่อน,You can't add a mask inside a layer that arranges its children automatically. Turn off auto layout first.
+DomainStrings.Indexed_ConvertToIndexed,แปลงเป็นสีแบบดัชนี,Convert to indexed color
+DomainStrings.Indexed_ConvertToRgba,แปลงเป็นสี RGB,Convert to RGB color
+DomainStrings.Indexed_ChangeColor,เปลี่ยนสีในจานสี,Change palette color
+DomainStrings.Indexed_AddColor,เพิ่มสีในจานสี,Add palette color
+DomainStrings.Indexed_RemoveColor,ลบสีในจานสี,Remove palette color
+DomainStrings.Indexed_MoveColor,เรียงลำดับจานสีใหม่,Reorder palette
+DomainStrings.Indexed_SetPalette,เปลี่ยนจานสีเอกสาร,Change document palette
+DomainStrings.Indexed_MergeColors,รวมสีในจานสี,Merge palette colors
+DomainStrings.Indexed_RemoveUnused,ลบสีในจานสีที่ไม่ได้ใช้,Remove unused palette colors
+DomainStrings.Indexed_PaletteFull,จานสีเอกสารมีได้สูงสุด {max} สี,The document palette holds up to {max} colors.
+DomainStrings.Indexed_DuplicateColor,สีนั้นมีอยู่ในจานสีเอกสารแล้ว,That color is already in the document palette.
+DomainStrings.Indexed_NeedOneColor,ในโหมดสีแบบดัชนี จานสีเอกสารต้องมีอย่างน้อยหนึ่งสี,The document palette needs at least one color in indexed color mode.
+DomainStrings.Indexed_PngNoRoom,จานสี {colors} สีรวมกับช่องโปร่งใสจะเกิน 256 ช่อง จึงเขียนเป็น PNG แบบดัชนีไม่ได้,"A palette of {colors} colors plus a transparent entry exceeds 256 entries, so it cannot be written as an indexed PNG."
+DomainStrings.Cli_UnknownCommand,ไม่รู้จักคำสั่ง: {name},Unknown command: {name}
+DomainStrings.Cli_UnknownOption,ไม่รู้จักตัวเลือก: {option},Unknown option: {option}
+DomainStrings.Cli_MissingValue,{option} ต้องมีค่า,{option} needs a value.
+DomainStrings.Cli_NoValueExpected,{option} ไม่รับค่า,{option} does not take a value.
+DomainStrings.Cli_BadFormat,"""{value}"" ไม่ใช่รูปแบบที่รองรับ รูปแบบ: {formats}","""{value}"" is not a supported format. Formats: {formats}"
+DomainStrings.Cli_BadScale,"สเกล ""{value}"" ไม่ถูกต้อง (จำนวนเต็มตั้งแต่ 1 ถึง {max})","Scale ""{value}"" is not valid (a whole number from 1 to {max})."
+DomainStrings.Cli_BadFrames,"ช่วงเฟรม ""{value}"" ไม่ถูกต้อง (เช่น 3-8 หมายเลขเริ่มที่ 1)","Frame range ""{value}"" is not valid (for example 3-8; numbers start at 1)."
+DomainStrings.Cli_NoInputs,ระบุไฟล์หรือโฟลเดอร์อย่างน้อยหนึ่งรายการ,Give at least one file or folder.
+DomainStrings.Cli_NeedsFormat,"--scale, --tag และ --frames ต้องใช้กับ --format (หากไม่ระบุรูปแบบ จะรันรายการส่งออกที่บันทึกไว้ตามเดิม)","--scale, --tag and --frames need --format (without a format the saved export list runs as it is)."
+DomainStrings.Cli_OnSaveWithFormat,ใช้ --on-save ร่วมกับ --format ไม่ได้,--on-save cannot be used with --format.
+DomainStrings.Cli_TagAndFrames,ใช้ --tag และ --frames ร่วมกันไม่ได้,--tag and --frames cannot be used together.
+DomainStrings.Cli_NeedsPreset,ระบุ --preset <ชื่อ|ไฟล์> (ดูชื่อได้ด้วย --list-presets),Give --preset <name|file> (see the names with --list-presets).
+DomainStrings.Cli_Error,ข้อผิดพลาด: {message},Error: {message}
+DomainStrings.Cli_SeeHelp,วิธีใช้: {command},Usage: {command}
+DomainStrings.Cli_LogFailed,"สร้างไฟล์บันทึก ""{path}"" ไม่ได้: {error}","Cannot create the log file ""{path}"": {error}"
+DomainStrings.Cli_NoFilesFound,ไม่พบไฟล์ที่จะประมวลผล (ใช้ --recursive เพื่อรวมโฟลเดอร์ย่อย),No files to process were found (use --recursive to include subfolders).
+DomainStrings.Cli_MissingInput,ไม่มีไฟล์หรือโฟลเดอร์นี้: {path},No such file or folder: {path}
+DomainStrings.Cli_PresetOptimizes,(ปรับให้เหมาะสมอัตโนมัติ),(auto-optimize)
+DomainStrings.Cli_PresetSaved,เขียนพรีเซ็ตแล้ว: {path},Preset written: {path}
+DomainStrings.Cli_Error_NoPreset,"ไม่พบพรีเซ็ต ""{name}"" (ดูชื่อได้ด้วย --list-presets)","Preset ""{name}"" was not found (see the names with --list-presets)."
+DomainStrings.Cli_Error_PresetUnreadable,"อ่านพรีเซ็ต ""{name}"" ไม่ได้: {error}","Cannot read the preset ""{name}"": {error}"
+DomainStrings.Cli_Line_Output,-> {path},-> {path}
+DomainStrings.Cli_Line_Warning,หมายเหตุ: {message},Note: {message}
+DomainStrings.Cli_Line_Nothing,ไฟล์นี้ไม่มีอะไรให้ส่งออก จึงข้าม (ระบุรูปแบบได้ด้วย --format),"Nothing to export in this file; skipped (you can give a format with --format)."
+DomainStrings.Cli_Line_Skipped,ข้าม: {path} ({reason}),Skipped: {path} ({reason})
+DomainStrings.Cli_Line_Cancelled,ยกเลิกแล้ว,Cancelled.
+DomainStrings.Cli_Line_Failed,ล้มเหลว: {message},Failed: {message}
+DomainStrings.Cli_Summary,"เสร็จสิ้น: สำเร็จ {ok}, ล้มเหลว {failed}, ไม่มีอะไรต้องทำ {nothing}, เขียน {files} ไฟล์, ข้าม {skipped} ไฟล์","Done: {ok} ok, {failed} failed, {nothing} with nothing to do, {files} files written, {skipped} files skipped"
+DomainStrings.Cli_Summary_DryRun,"ทดลองรัน (ไม่เขียนอะไร): จะประมวลผล {ok}, ล้มเหลว {failed}, ไม่มีอะไรต้องทำ {nothing}, จะเขียน {files} ไฟล์, จะข้าม {skipped} ไฟล์","Dry run (nothing written): {ok} to process, {failed} failed, {nothing} with nothing to do, {files} files to write, {skipped} files to skip"
+DomainStrings.Cli_Error_NotExportable,ไม่ใช่ไฟล์ที่ส่งออกได้ (.chickxel หรือ .chickxel-anim),Not an exportable file (.chickxel or .chickxel-anim).
+DomainStrings.Cli_Skip_NoTag,"แท็กช่วง ""{name}"" ไม่มีอยู่แล้ว","range tag ""{name}"" no longer exists"
+DomainStrings.Cli_Skip_Outside,อยู่นอกโฟลเดอร์ฐาน,outside the base folder
+DomainStrings.Cli_Hint_AllowOutside,ผลลัพธ์ที่ถูกข้ามเพราะชี้ไปนอกโฟลเดอร์ฐานจะถูกเขียนเมื่อระบุ --allow-outside,Results skipped for pointing outside the base folder are written when you pass --allow-outside.
+DomainStrings.Cli_Error_Collision,อินพุตอื่นในการรันครั้งนี้สร้างไฟล์นี้อยู่แล้ว: {name},Another input in this run already makes this file: {name}
+DomainStrings.Cli_Error_NoTag,"ไม่มีแท็ก (แอนิเมชัน) ชื่อ ""{name}"" ที่มีอยู่: {names}","There is no tag (animation) named ""{name}"". Available: {names}"
+DomainStrings.Cli_Error_FrameRange,ช่วงเฟรม {from}-{to} เกินจำนวนเฟรม ({count}),Frame range {from}-{to} is beyond the number of frames ({count}).
+DomainStrings.Cli_Error_Mp4NeedsAnimation,mp4 สร้างได้จากเอกสารแอนิเมชัน (.chickxel-anim) เท่านั้น,mp4 is only made from animation documents (.chickxel-anim).
+DomainStrings.Cli_Error_NothingToExport,ไม่มีอะไรให้ส่งออก,There is nothing to export.
+DomainStrings.Cli_Error_FramesNotForAnimation,ใช้ --frames กับเอกสารแอนิเมชัน (.chickxel-anim) ไม่ได้,--frames cannot be used with animation documents (.chickxel-anim).
+DomainStrings.Cli_Error_FormatNotForAnimation,"ส่งออกเอกสารแอนิเมชัน (.chickxel-anim) เป็น {format} ไม่ได้ (gif, apng, frames, mp4, unity, godot)","Animation documents (.chickxel-anim) cannot be exported as {format} (gif, apng, frames, mp4, unity, godot)."
+DomainStrings.Cli_Error_TagNotForEngine,รูปแบบเกมเอนจินจะส่งออกทุกแอนิเมชันเสมอ จึงใช้ --tag ไม่ได้,"Game engine formats always export every animation, so --tag cannot be used."
+DomainStrings.Cli_Error_NoFfmpeg,ไม่พบ ffmpeg จึงสร้าง MP4 ไม่ได้ (ใส่ไว้ใน PATH หรือตั้งตำแหน่งในแอปที่ ค่ากำหนด > วิดีโอ),"ffmpeg was not found, so MP4 cannot be made (put it on PATH or set its location in the app under Preferences > Video)."
+DomainStrings.Cli_Warn_ActionSkipped,"แอนิเมชัน ""{name}"" ไม่มีอะไรให้วาดหรือใหญ่เกินไป จึงข้าม","Animation ""{name}"" has nothing to draw or is too large; skipped."
+DomainStrings.Cli_Warn_FramesTrimmed,เฟรมมากเกินไป ทำความสะอาดเฉพาะ {used} เฟรมแรกจาก {total} เฟรม,"Too many frames; only the first {used} of {total} were cleaned up."
+DomainStrings.Cli_Error_UnreadableImage,อ่านภาพไม่ได้,The image could not be read.
+DomainStrings.Cli_Error_NoSprite,ไม่พบสิ่งที่จะทำความสะอาดในภาพ (ทุกอย่างถูกลบเป็นพื้นหลัง),Nothing to clean up was found in the image (everything was removed as background).
+DomainStrings.Cli_Pixelate_Empty,ผลลัพธ์โปร่งใสทั้งหมด,The result is fully transparent.
+DomainStrings.Cli_Pixelate_NearlyEmpty,ผลลัพธ์ครอบคลุมเพียงบางส่วนของภาพต้นฉบับ (ตรวจหาขนาดเซลล์ผิด),The result covers only part of the source image (the cell size was detected wrongly).
+DomainStrings.Cli_Pixelate_OneColor,ผลลัพธ์มีเพียงสีเดียว,The result has only one color.
+DomainStrings.Cli_Pixelate_TooSmall,ผลลัพธ์เล็กเกินไป,The result is too small.
+DomainStrings.Cli_Error_WouldOverwriteSource,ผลลัพธ์จะเขียนทับไฟล์ต้นฉบับ ระบุโฟลเดอร์อื่นด้วย --out,The result would overwrite the source file. Give another folder with --out.
+DomainStrings.TileExport_SheetTooLarge,"ชีตไทล์ของชุดไทล์ ""{name}"" ใหญ่เกินไป (สูงสุด {max}px ต่อด้าน)","The tile sheet of tileset ""{name}"" is too large (up to {max}px per side)."
+DomainStrings.TileExport_ObjectLayer,{floor} · วัตถุ,{floor} · objects
+DomainStrings.TileExport_GodotRange,"ไทล์บนเลเยอร์ ""{layer}"" อยู่นอกช่วงเซลล์ของไทล์แมป Godot (-32768 ถึง 32767)","Tiles on layer ""{layer}"" are outside the cell range of a Godot tilemap (-32768 to 32767)."
+DomainStrings.Region_Add,เพิ่มรีเจียน,Add region
+DomainStrings.Region_Edit,แก้ไขรีเจียน,Edit region
+DomainStrings.Region_Delete,ลบรีเจียน,Delete region
+DomainStrings.Region_Move,เรียงลำดับรีเจียนใหม่,Reorder region
+DomainStrings.Region_SetKey,เพิ่มคีย์รีเจียน,Add region key
+DomainStrings.Region_RemoveKey,ลบคีย์รีเจียน,Remove region key
+DomainStrings.Region_Shape,เปลี่ยนรูปทรงรีเจียน,Change region shape
+DomainStrings.Region_UserData,ข้อมูลผู้ใช้,User data
+DomainStrings.Region_EmptyName,ชื่อรีเจียนว่างอยู่,Region name is empty.
+DomainStrings.Region_DuplicateName,มีรีเจียนชื่อนี้อยู่แล้ว: {name},A region with this name already exists: {name}
+DomainStrings.Region_TooMany,เอกสารหนึ่งมีรีเจียนได้สูงสุด {max} รายการ,A document can have up to {max} regions.
+DomainStrings.Region_BadFileEntries,ลบรายการรีเจียนที่อ่านไม่ได้ {count} รายการออกจากไฟล์แล้ว,Removed {count} unreadable region entries from the file.
+DomainStrings.AnimEvent_SoundMissing,ไม่พบไฟล์เสียงของมาร์กเกอร์เสียง: {path},Couldn't find the sound file of a sound marker: {path}
+DomainStrings.AnimEvent_SoundFormat,"มาร์กเกอร์เสียงใช้ได้เฉพาะไฟล์ wav, ogg หรือ mp3: {path}","Sound markers can only use wav, ogg or mp3 files: {path}"
+DomainStrings.Timelapse_IndexUnreadable,อ่านการบันทึกไทม์แลปส์ไม่ได้ จึงเปิดไฟล์โดยไม่มีการบันทึกนั้น (ภาพไม่เปลี่ยนแปลง),"Couldn't read the timelapse recording, so the file opens without it (the artwork is unchanged)."
+DomainStrings.Timelapse_ShotsSkipped,ข้ามช็อตที่อ่านไม่ได้ {count} ช็อตในการบันทึกไทม์แลปส์,Skipped {count} unreadable shots in the timelapse recording.
+UiStrings.Anim_UnitySourceIntro,เมื่อส่งออกไปยัง Unity ภาพจะชี้ไปยังสไปรต์ที่ไฟล์ต้นฉบับส่งออก ยังมีบางภาพที่ไม่พบในต้นฉบับ เลือกว่าจะส่งออกจากไฟล์ต้นฉบับ หรือรวบรวมไว้ฝั่งแอนิเมชัน,"When exporting to Unity, the pictures point at the sprites the source files export. Some pictures are not found in the sources yet. Choose whether to export them from the source files or gather them on the animation's side."
+UiStrings.Anim_UnitySourceExportGroup,หากเลือก ส่งออกไปยังต้นฉบับ,If you choose Export to sources
+UiStrings.Anim_UnitySourceGatherGroup,หากเลือก รวบรวมที่นี่,If you choose Gather here
+UiStrings.Anim_UnitySourceReusedGroup,ไฟล์ต้นฉบับที่ใช้ตามเดิม,Source files used as they are
+UiStrings.Anim_UnitySourceExport,ส่งออกไปยังต้นฉบับ,Export to sources
+UiStrings.Anim_UnitySourceGather,รวบรวมที่นี่,Gather here
+UiStrings.Anim_UnitySourceRefresh,ส่งออกอีกครั้ง,Export again
+UiStrings.Anim_UnitySourceRefreshText,{0} — เขียนใหม่จากภาพต้นฉบับปัจจุบันลงในไฟล์เดิม,"{0} — written again from the current source picture, same file."
+UiStrings.Anim_UnitySourceConvert,สลับเป็น Unity,Switch to Unity
+UiStrings.Anim_UnitySourceConvertText,{0} — ไฟล์ภาพยังคงอยู่ เอนจินของการส่งออกนี้จะเป็น Unity และเขียน .meta ไว้ข้างๆ (คง guid ที่ Unity กำหนดให้ไว้),"{0} — the image file stays; this export's engine becomes Unity and a .meta is written next to it (the guid Unity gave it is kept)."
+UiStrings.Anim_UnitySourceWiden,เพิ่มเลเยอร์และสกิน,Add layers and skins
+UiStrings.Anim_UnitySourceWidenText,{0} — เพิ่มทุกเลเยอร์และสกินที่แอตลาสเลเยอร์นี้ไม่ได้รวมไว้ แล้วเขียนใหม่,"{0} — every layer and skin this layer atlas left out is added, and it is written again."
+UiStrings.Anim_UnitySourceCreate,สร้าง,Create
+UiStrings.Anim_UnitySourceCreateText,{0} — ไม่มีการส่งออกที่ใช้ได้ จึงสร้างแอตลาสเลเยอร์ใหม่และเพิ่มหนึ่งแถวในรายการส่งออกของต้นฉบับ,"{0} — there is no export to use, so a new layer atlas is made and a line is added to the source's export list."
+UiStrings.Anim_UnitySourceDiffers,ต่างจากต้นฉบับ,Differs from source
+UiStrings.Anim_UnitySourceDiffersText,{0} — ภาพต่างจากไฟล์ต้นฉบับ (ต้นฉบับหรือแอนิเมชันถูกแก้ไข) จึงหาในต้นฉบับไม่พบ,"{0} — the picture differs from the source file (the source or the animation was edited), so it cannot be found there."
+UiStrings.Anim_UnitySourceSave,ไฟล์ต้นฉบับ,Source file
+UiStrings.Anim_UnitySourceSaveFile,การส่งออกที่เปลี่ยนจะถูกบันทึกในไฟล์ต้นฉบับ,The changed export is saved in the source file.
+UiStrings.Anim_UnitySourceSaveOpen,เอกสารเปิดอยู่ จึงปล่อยไว้ในสถานะแก้ไขแล้ว โปรดบันทึกด้วยตนเอง,"The document is open, so it is left modified. Save it yourself."
+UiStrings.Anim_UnitySourceGatherKeep,ไฟล์ต้นฉบับจะไม่ถูกเปลี่ยน,The source files are not changed.
+UiStrings.Anim_UnitySourceAtlas,แอตลาสของแอนิเมชัน,Animation's atlas
+UiStrings.Anim_UnitySourceAtlasNone,ไม่สร้าง {0},{0} is not created.
+UiStrings.Anim_UnitySourceAtlasSome,รวบรวมไว้ใน {0}: {1},Gathered into {0}: {1}
+DomainStrings.Cli_Help_Main,"Chickxel {version} - ส่งออกและแปลงโดยไม่เปิดหน้าต่าง
+
+วิธีใช้:
+  {program} export <ไฟล์|โฟลเดอร์>... [ตัวเลือก]
+      ส่งออกโปรเจกต์ (.chickxel) และเอกสารแอนิเมชัน (.chickxel-anim)
+  {program} pixelate <ภาพ|โฟลเดอร์>... --preset <ชื่อ|ไฟล์> [ตัวเลือก]
+      แปลงภาพด้วยพรีเซ็ตทำเป็นพิกเซล
+  {program} <คำสั่ง> --help   ความช่วยเหลือของคำสั่งหนึ่ง
+  {program} --version          เวอร์ชัน
+  เมื่ออาร์กิวเมนต์แรกไม่ใช่คำสั่ง หน้าต่างจะเปิดตามปกติ ([ไฟล์], --open <ไฟล์>, --open-folder <โฟลเดอร์>)
+
+ตัวเลือกสำหรับทุกคำสั่ง:
+  -q, --quiet        ไม่พิมพ์ความคืบหน้า (รายการที่ข้ามและล้มเหลวยังคงพิมพ์)
+      --json         พิมพ์ผลลัพธ์เป็นเอกสาร JSON หนึ่งชุดทาง standard output (ข้อความข้ามและล้มเหลวไปที่ standard error)
+      --log <ไฟล์>   เขียนทุกอย่างที่พิมพ์ลงไฟล์นั้นด้วย (UTF-8 ไฟล์ที่มีอยู่จะถูกแทนที่)
+
+รหัสออก:
+  0   ทุกอย่างสำเร็จ (รวมไฟล์ที่ผ่านไปเพราะไม่มีอะไรให้ส่งออก)
+  1   มีบางอย่างล้มเหลวหรือถูกข้าม พาธที่ระบุไม่มีอยู่ หรือไม่พบไฟล์ที่จะประมวลผล
+  2   ใช้งานไม่ถูกต้อง (ไม่ได้ทำอะไร)","Chickxel {version} - export and convert without a window
+
+Usage:
+  {program} export <file|folder>... [options]
+      Exports projects (.chickxel) and animation documents (.chickxel-anim).
+  {program} pixelate <image|folder>... --preset <name|file> [options]
+      Converts images with a Pixelate preset.
+  {program} <command> --help   Help for one command
+  {program} --version          Version
+  When the first argument is not a command, the window opens as usual ([file], --open <file>, --open-folder <folder>).
+
+Options for every command:
+  -q, --quiet        Do not print progress (skipped and failed items are still printed).
+      --json         Print the result as one JSON document on standard output (skip and failure text goes to standard error).
+      --log <file>   Also write everything printed to that file (UTF-8, an existing file is replaced).
+
+Exit codes:
+  0   Everything succeeded (including files passed over because they have nothing to export)
+  1   Something failed or was skipped, a given path does not exist, or no files to process were found
+  2   Wrong usage (nothing was done)"
+DomainStrings.Cli_Help_Platforms,"การรันบนแต่ละ OS:
+  Windows   Chickxel.exe เป็นโปรแกรมแบบหน้าต่าง ข้อความจะแสดงในเทอร์มินัลที่เริ่มโปรแกรม แต่เชลล์บางตัว
+            ไม่รอให้โปรแกรมทำงานเสร็จ
+    ไฟล์แบตช์ (.bat, .cmd), cmd /c
+        รันได้ตามเดิม: เชลล์จะรอ และ %ERRORLEVEL% เก็บรหัสออก
+    พิมพ์โดยตรงที่พรอมต์ cmd
+        cmd ไม่รอ: พรอมต์กลับมาก่อนและ %ERRORLEVEL% ไม่เปลี่ยน ให้เริ่มด้วย start /wait:
+          start /wait """" Chickxel.exe export art
+          echo %ERRORLEVEL%
+        หากต้องการส่งข้อความลงไฟล์ ให้เพิ่ม /b (ถ้าไม่มี /b, > จะไม่ถึงไฟล์และข้อความแสดงในเทอร์มินัล):
+          start /wait /b """" Chickxel.exe export art > out.txt
+    PowerShell
+        เมื่อรันโดยตรง PowerShell ไม่รอและ $LASTEXITCODE ไม่เปลี่ยน ให้ไพป์เอาต์พุตหรือใช้ Start-Process:
+          .\Chickxel.exe export art | Out-Host; $LASTEXITCODE
+          $p = Start-Process .\Chickxel.exe -ArgumentList 'export','art' -Wait -PassThru -NoNewWindow; $p.ExitCode
+        ใช้ไพป์กับตัวแปรและไฟล์ด้วย ($t = .\Chickxel.exe ... และ > out.txt ไม่รอและจะว่างเปล่า):
+          $t = .\Chickxel.exe --version | Out-String
+          .\Chickxel.exe export art | Out-File out.txt
+    Git Bash
+        รันได้ตามเดิม: bash จะรอ และ $? เก็บรหัสออก ข้อความที่ส่งไปยังไพป์หรือไฟล์เป็น UTF-8
+    การเปลี่ยนทิศทางเอาต์พุต
+        ใน cmd, > ไฟล์ และ | โปรแกรม ทำงานตามปกติ (ข้อความอยู่ในโค้ดเพจของคอนโซล) ที่พรอมต์ cmd, | ทำให้ cmd รอ
+        แต่ %ERRORLEVEL% เป็นของโปรแกรมสุดท้าย Out-File ของ PowerShell เขียนด้วยการเข้ารหัสของ PowerShell เอง
+        (UTF-16 ใน 5.1, UTF-8 ใน 7) เมื่อเริ่มโดยไม่มีเทอร์มินัล (ทางลัด, Task Scheduler) ให้ใช้ --log <ไฟล์>
+        เพื่อเก็บข้อความไว้ (UTF-8)
+  macOS     /Applications/Chickxel.app/Contents/MacOS/Chickxel.App export art
+  Linux     ./Chickxel export art","Running on each OS:
+  Windows   Chickxel.exe is a windowed program. Its text shows in the terminal it was started from, but some shells
+            do not wait for it to finish.
+    Batch files (.bat, .cmd), cmd /c
+        Run it as it is: the shell waits and %ERRORLEVEL% holds the exit code.
+    Typed directly at a cmd prompt
+        cmd does not wait: the prompt returns first and %ERRORLEVEL% does not change. Start it with start /wait:
+          start /wait """" Chickxel.exe export art
+          echo %ERRORLEVEL%
+        To send the text to a file, add /b (without /b, > does not reach the file and the text shows in the terminal):
+          start /wait /b """" Chickxel.exe export art > out.txt
+    PowerShell
+        Run directly, PowerShell does not wait and $LASTEXITCODE does not change. Pipe the output or use Start-Process:
+          .\Chickxel.exe export art | Out-Host; $LASTEXITCODE
+          $p = Start-Process .\Chickxel.exe -ArgumentList 'export','art' -Wait -PassThru -NoNewWindow; $p.ExitCode
+        Use a pipe for variables and files too ($t = .\Chickxel.exe ... and > out.txt do not wait and stay empty):
+          $t = .\Chickxel.exe --version | Out-String
+          .\Chickxel.exe export art | Out-File out.txt
+    Git Bash
+        Run it as it is: bash waits and $? holds the exit code. Text sent to a pipe or file is UTF-8.
+    Redirecting output
+        In cmd, > file and | program work as usual (text is in the console code page). At a cmd prompt | makes cmd wait,
+        but %ERRORLEVEL% is that of the last program. PowerShell's Out-File writes in PowerShell's own encoding
+        (UTF-16 in 5.1, UTF-8 in 7). When started without a terminal (shortcut, Task Scheduler), use --log <file>
+        to keep the text (UTF-8).
+  macOS     /Applications/Chickxel.app/Contents/MacOS/Chickxel.App export art
+  Linux     ./Chickxel export art"
+DomainStrings.Cli_Help_Export,"วิธีใช้: {program} export <ไฟล์|โฟลเดอร์>... [ตัวเลือก]
+
+ส่งออกโปรเจกต์ (.chickxel) และเอกสารแอนิเมชัน (.chickxel-anim) โดยไม่เปิดหน้าต่าง ระบุโฟลเดอร์เพื่อส่งออกทุกไฟล์ในนั้น
+ไฟล์จะถูกอ่านเท่านั้น (ไม่ถูกบันทึก และไฟล์ผลลัพธ์เก่าไม่ถูกย้ายไปถังขยะ)
+
+เมื่อไม่มี --format
+  สร้างรายการส่งออกที่บันทึกไว้ในไฟล์ตามเดิม: ทุกแถวในรายการของหน้าต่างส่งออกของแอป (ชีตภาพ, GIF, APNG,
+  PNG ต่อเฟรม, ไฟล์ Unity, Godot และ JSON) ด้วยชื่อ ตำแหน่ง และการตั้งค่าที่บันทึกไว้ ไฟล์ที่รายการว่างจะถูกผ่านไป
+
+เมื่อมี --format <รูปแบบ>
+  เขียนเฉพาะรูปแบบนั้น ตั้งชื่อตามไฟล์ ลงในโฟลเดอร์ --out (ข้างไฟล์เมื่อไม่ระบุ) การตั้งค่าชีตอื่นๆ
+  เช่น เลย์เอาต์ ระยะห่าง และสกิน คงตามที่บันทึกไว้
+    sheet             ชีตเฟรม (รูปแบบภาพที่บันทึกไว้)
+    png jpg tga bmp   ชีตเฟรมในรูปแบบภาพนั้น
+    atlas             แอตลาสเลเยอร์ (<ชื่อ>_parts)
+    frames            PNG ต่อเฟรม (<ชื่อ>_001.png ...)
+    gif apng          ภาพเคลื่อนไหว (วนซ้ำไม่สิ้นสุด พื้นหลังโปร่งใส ความเร็วเดิม; ไฟล์ apng คือ <ชื่อ>.png)
+    json              ชีตเฟรม + ข้อมูล JSON (รูปแบบ Aseprite)
+    unity             ชีต + .meta (พร้อมแอตลาสเลเยอร์, Sprite Library, Prefab และแอนิเมชันที่เปิดไว้ในโปรเจกต์)
+    godot             ชีตเฟรม + SpriteFrames (.tres); godot-scene เขียนฉาก AnimatedSprite2D (.tscn) ด้วย
+    mp4               เฉพาะเอกสารแอนิเมชัน (ต้องมี ffmpeg)
+  เอกสารแอนิเมชัน (.chickxel-anim) รับ gif, apng, frames, mp4, unity และ godot
+
+ตัวเลือก:
+  -o, --out <โฟลเดอร์>   โฟลเดอร์ผลลัพธ์ อินพุตแบบโฟลเดอร์จะคงโครงสร้างโฟลเดอร์ย่อย เมื่อไม่มี --format พาธสัมพัทธ์ที่บันทึกไว้
+                       และชื่อเริ่มต้นจะอ้างอิงจากโฟลเดอร์นี้
+  -f, --format <รูปแบบ>  {formats}
+      --scale <N>      สเกล (ชีต 1-16, gif/apng/frames 1-10, mp4 1-32) ใช้กับ --format
+      --tag <ชื่อ>     เฉพาะเฟรมของแท็กนั้น (สำหรับเอกสารแอนิเมชัน เฉพาะแอนิเมชันชื่อนั้น) ใช้กับ --format
+      --frames <a-b>   เฉพาะเฟรมเหล่านั้น (หมายเลขไทม์ไลน์: เริ่มจาก 1 รวมตัวท้าย) เฉพาะโปรเจกต์ ใช้กับ --format
+                       สำหรับรูปแบบชีต จะเท่ากับการส่งออกเอกสารที่เก็บเฉพาะเฟรมเหล่านั้น (หมายเลขเซลล์ตามเฟรมที่เก็บไว้)
+  -r, --recursive      รวมโฟลเดอร์ย่อย
+      --on-save        เฉพาะแถวในรายการที่บันทึกไว้ซึ่งตั้งให้สร้างเมื่อบันทึก (สิ่งที่แอปสร้างเมื่อบันทึก)
+      --allow-outside  เขียนด้วยแม้พาธที่บันทึกไว้ชี้ไปนอกโฟลเดอร์ฐาน (โฟลเดอร์ของไฟล์ หรือโฟลเดอร์ --out)
+                       มิฉะนั้นแถวดังกล่าวจะไม่ถูกเขียน แต่จะถูกข้ามและรายงาน (รหัสออก 1)
+      --dry-run        ไม่เขียนอะไร แสดงเฉพาะไฟล์ที่จะถูกสร้าง
+
+เมื่อสองไฟล์ในการรันเดียวกันจะสร้างไฟล์ผลลัพธ์เดียวกัน ไฟล์หลังจะไม่ถูกเขียนและรายงานว่าล้มเหลว
+
+ตัวอย่าง:
+  {program} export hero.chickxel
+  {program} export Sprites --recursive --out build/sprites --format png --scale 2
+  {program} export hero.chickxel --format gif --tag walk --out out
+  {program} export Sprites -r --dry-run --json","Usage: {program} export <file|folder>... [options]
+
+Exports projects (.chickxel) and animation documents (.chickxel-anim) without a window. Give a folder to export every file in it.
+Files are only read (they are not saved, and old result files are not moved to the trash).
+
+Without --format
+  The export list saved in the file is made as it is: every row in the list of the app's Export window (image sheets, GIF, APNG,
+  PNG per frame, Unity, Godot and JSON files) with its saved name, location and settings. Files with an empty list are passed over.
+
+With --format <format>
+  Only that format is written, named after the file, to the --out folder (next to the file when omitted). The other sheet settings
+  such as layout, spacing and skins stay as saved.
+    sheet             Frame sheet (saved image format)
+    png jpg tga bmp   Frame sheet in that image format
+    atlas             Layer atlas (<name>_parts)
+    frames            PNG per frame (<name>_001.png ...)
+    gif apng          Animated image (loops forever, transparent background, original speed; the apng file is <name>.png)
+    json              Frame sheet + JSON data (Aseprite format)
+    unity             Sheet + .meta (with the layer atlas, Sprite Library, prefab and animations turned on in the project)
+    godot             Frame sheet + SpriteFrames (.tres); godot-scene also writes the AnimatedSprite2D scene (.tscn)
+    mp4               Animation documents only (needs ffmpeg)
+  Animation documents (.chickxel-anim) accept gif, apng, frames, mp4, unity and godot.
+
+Options:
+  -o, --out <folder>   Result folder. Folder inputs keep their subfolder structure. Without --format, saved relative paths and
+                       default names are resolved against this folder.
+  -f, --format <format>  {formats}
+      --scale <N>      Scale (sheets 1-16, gif/apng/frames 1-10, mp4 1-32). With --format.
+      --tag <name>     Only the frames of that tag (for animation documents, only the animation with that name). With --format.
+      --frames <a-b>   Only those frames (timeline numbers: from 1, end included). Projects only, with --format.
+                       For sheet formats this equals exporting a document that keeps only those frames (cell numbers follow the kept frames).
+  -r, --recursive      Include subfolders
+      --on-save        Only the rows of the saved list marked to be made when saving (what the app makes on save)
+      --allow-outside  Also write when a saved path points outside the base folder (the file's folder, or the --out folder).
+                       Otherwise such rows are not written; they are skipped and reported (exit code 1).
+      --dry-run        Write nothing; only show the files that would be made.
+
+When two files in one run would make the same result file, the later one is not written and is reported as failed.
+
+Examples:
+  {program} export hero.chickxel
+  {program} export Sprites --recursive --out build/sprites --format png --scale 2
+  {program} export hero.chickxel --format gif --tag walk --out out
+  {program} export Sprites -r --dry-run --json"
+DomainStrings.Cli_Help_Pixelate,"วิธีใช้: {program} pixelate <ภาพ|โฟลเดอร์>... --preset <ชื่อ|ไฟล์> [ตัวเลือก]
+       {program} pixelate --list-presets
+
+แปลงไฟล์ภาพ (PNG, JPG, BMP, GIF, WebP และอื่นๆ) ด้วยพรีเซ็ตทำเป็นพิกเซลหนึ่งชุด เหมือนกับการเลือกพรีเซ็ตนั้นในหน้าต่าง
+ทำเป็นพิกเซลแล้วกดทำความสะอาด (พรีเซ็ตที่ปรับให้เหมาะสมอัตโนมัติจะรันการปรับและเขียนผลลัพธ์ที่ได้คะแนนสูงสุด)
+ภาพเคลื่อนไหวจะถูกทำความสะอาดทีละเฟรม ไฟล์ต้นฉบับจะไม่ถูกเปลี่ยน
+
+ตัวเลือก:
+  -p, --preset <ชื่อ|ไฟล์>     ชื่อพรีเซ็ต (ที่บันทึกในแอป ไม่แยกตัวพิมพ์เล็ก-ใหญ่) หรือไฟล์ JSON ของพรีเซ็ต
+      --list-presets           แสดงชื่อพรีเซ็ต ชื่อใน [วงเล็บ] คือชื่อคงที่ของพรีเซ็ตในตัว (ใช้กับ --preset ได้ในทุกภาษา)
+      --export-preset <ไฟล์>   เขียนพรีเซ็ตที่เลือกด้วย --preset ลงไฟล์ JSON (ใช้บนคอมพิวเตอร์เครื่องอื่นด้วย --preset <ไฟล์>)
+  -o, --out <โฟลเดอร์>           โฟลเดอร์ผลลัพธ์ (โฟลเดอร์ ""{folder}"" ข้างต้นฉบับเมื่อไม่ระบุ) อินพุตแบบโฟลเดอร์จะคงโครงสร้างโฟลเดอร์ย่อย
+  -f, --format <png|chickxel>  png (ค่าเริ่มต้น): <ชื่อ>.png สำหรับหนึ่งเฟรม, <ชื่อ>_001.png ... สำหรับหลายเฟรม
+                               chickxel: ไฟล์โปรเจกต์ <ชื่อ>.chickxel (ไฟล์ละหนึ่งเฟรม)
+  -r, --recursive              รวมโฟลเดอร์ย่อย
+      --dry-run                ไม่เขียนอะไร แสดงเฉพาะไฟล์ที่จะถูกสร้าง (ไม่รันการทำความสะอาด ชื่อ PNG จึงถือว่ามีหนึ่งเฟรม)
+
+เมื่อผลลัพธ์จะเขียนทับไฟล์ต้นฉบับ ภาพนั้นจะไม่ถูกเขียนและรายงานว่าล้มเหลว ภาพที่อยู่ในโฟลเดอร์ผลลัพธ์
+จะไม่ถูกอ่านเป็นต้นฉบับ
+
+ตัวอย่าง:
+  {program} pixelate art --preset ""Default"" --out pixel
+  {program} pixelate boss.png --preset my-preset.json --format chickxel","Usage: {program} pixelate <image|folder>... --preset <name|file> [options]
+       {program} pixelate --list-presets
+
+Converts image files (PNG, JPG, BMP, GIF, WebP and so on) with one Pixelate preset. It is the same as choosing that preset in the
+Pixelate window and pressing Clean up (a preset that auto-optimizes runs the optimization and writes the highest-scoring result).
+Animated images are cleaned up frame by frame. Source files are not changed.
+
+Options:
+  -p, --preset <name|file>     Preset name (saved in the app, case-insensitive) or a preset JSON file
+      --list-presets           Show the preset names. Names in [brackets] are fixed names of built-in presets (usable with --preset in any language).
+      --export-preset <file>   Write the preset chosen with --preset to a JSON file (use it on another computer with --preset <file>).
+  -o, --out <folder>           Result folder (the ""{folder}"" folder next to the source when omitted). Folder inputs keep their subfolder structure.
+  -f, --format <png|chickxel>  png (default): <name>.png for one frame, <name>_001.png ... for several
+                               chickxel: project file <name>.chickxel (one frame each)
+  -r, --recursive              Include subfolders
+      --dry-run                Write nothing; only show the files that would be made (cleanup is not run, so PNG names assume one frame).
+
+When a result would overwrite its source file, that image is not written and is reported as failed. Images inside the result folder
+are not read as sources.
+
+Examples:
+  {program} pixelate art --preset ""Default"" --out pixel
+  {program} pixelate boss.png --preset my-preset.json --format chickxel"
+CoreStrings.Aseprite_Warn_IndexedAlpha,เอกสารสีแบบดัชนีมีพิกเซลกึ่งโปร่งใสไม่ได้ จึงเปลี่ยนพิกเซลกึ่งโปร่งใส {count} พิกเซลเป็นทึบ (อัลฟา 128 ขึ้นไป) หรือโปร่งใส,"Indexed documents cannot hold semi-transparent pixels, so {count} semi-transparent pixel(s) were made opaque (alpha 128 or more) or transparent."
+CoreStrings.Aseprite_Warn_PaletteDuplicates,จานสีเอกสารมีสีเดียวกันซ้ำสองครั้งไม่ได้ จึงลบช่องจานสีที่ซ้ำกัน {count} ช่อง (ช่องถัดไปจะเลื่อนขึ้นมา),"The document palette cannot hold the same color twice, so {count} duplicate palette entry(ies) were removed (later entries move up)."
+CoreStrings.Aseprite_Warn_GroupBlending,เลเยอร์ที่ใช้โหมดผสมในกลุ่มจะผสมกับภาพนอกกลุ่มด้วย (Aseprite ผสมเฉพาะภายในกลุ่ม): {names},Blend-mode layers inside a group also blend with artwork outside the group (Aseprite blends them only within the group): {names}
+CoreStrings.Aseprite_Warn_UserDataColors,ไม่ได้นำเข้าสี {count} รายการที่แนบกับเอกสาร เลเยอร์ หรือเซล (สีของข้อมูลผู้ใช้),"{count} color(s) attached to the document, layers or cels (user data colors) were not imported."
+CoreStrings.Aseprite_Warn_UserDataProperties,ไม่ได้นำเข้าตารางคุณสมบัติของข้อมูลผู้ใช้ {count} รายการ (ค่าที่ส่วนขยายใช้),{count} user data properties table(s) (values used by extensions) were not imported.
+CoreStrings.Psd_WarnBlendSubstituted,{count} เลเยอร์ใช้โหมดผสมที่ Chickxel ไม่มี จึงนำเข้าด้วยโหมดที่ใกล้เคียงที่สุด: {layers},{count} layer(s) use a blend mode that Chickxel doesn't have and were imported with the closest mode: {layers}
+CoreStrings.Psd_WarnGroupBlending,โหมดผสมภายใน {count} กลุ่มอาจผสมต่างจากใน Photoshop: {layers},Blend modes inside {count} group(s) may mix differently than in Photoshop: {layers}
+CoreStrings.Psd_WarnVectorAsPixels,นำเข้าเวกเตอร์มาสก์ {count} รายการเป็นเลเยอร์มาสก์ (พิกเซล),{count} vector mask(s) were imported as mask layers (pixels).
+CoreStrings.Psd_WarnMaskDensity,ไม่ได้ใช้ความหนาแน่นของเลเยอร์มาสก์ {count} รายการที่ใช้ร่วมกับเวกเตอร์มาสก์,The density of {count} layer mask(s) used together with a vector mask was not applied.
+CoreStrings.Psd_WarnMaskFeather,ไม่ได้ใช้เฟเธอร์ (การเบลอขอบ) ของมาสก์ {count} รายการ,The feather (edge blur) of {count} mask(s) was not applied.
+CoreStrings.Psd_WarnMaskHidesAll,นำเข้า {count} เลเยอร์ที่ถูกมาสก์ของตัวเองซ่อนทั้งหมดเป็นเลเยอร์ที่ซ่อนอยู่,{count} layer(s) fully hidden by their mask were imported as hidden layers.
+CoreStrings.EngineImport_UnityUnreadable,อ่านไฟล์ Unity ไม่ได้: {name},Could not read the Unity file: {name}
+CoreStrings.EngineImport_Warning_EventArguments,อาร์กิวเมนต์ของอีเวนต์ {name} จะถูกนำมาเพียงหนึ่งค่าที่เป็นข้อความ จำนวนเต็ม หรือทศนิยม (ไม่นำเข้าอาร์กิวเมนต์อื่น),"Only one text, integer or decimal argument of the event {name} is carried over (its other arguments are not imported)."
+DomainStrings.Cli_Help_PixelateRepeat,"เมื่อต้องการผลลัพธ์เดิมทุกครั้ง:
+  พรีเซ็ตที่ปรับให้เหมาะสมอัตโนมัติและมีเวลาจำกัดจะเขียนผลที่ดีที่สุดจากการลองที่รันทันในเวลานั้น ภาพเดียวกันจึงอาจได้ผลต่างกัน
+  เล็กน้อยในแต่ละครั้งที่รัน (ขึ้นกับว่าคอมพิวเตอร์ทำงานหนักแค่ไหน) --list-presets จะแสดงเวลาจำกัด
+  ของพรีเซ็ตเหล่านั้น
+  หากต้องการผลลัพธ์ที่เหมือนกันทุกครั้ง ให้ใช้พรีเซ็ตที่ไม่ปรับให้เหมาะสม หรือไฟล์พรีเซ็ตที่ไม่มีเวลาจำกัด: เขียนพรีเซ็ตด้วย
+  --export-preset แก้ ""Seconds"" เป็น 0 ในไฟล์นั้น แล้วส่งด้วย --preset <ไฟล์> จากนั้นจะจบตามจำนวนครั้งที่ลอง
+  (""Trials"") เท่านั้น ภาพเดียวกันจึงได้ผลลัพธ์เดียวกัน (ลองน้อยครั้งลงก็เสร็จเร็วขึ้น)","When you need the same result every time:
+  An auto-optimizing preset with a time limit writes the best of the trials it managed to run in that time, so the same image
+  can come out slightly different from run to run (depending on how busy the computer is). --list-presets shows the time
+  limit of such presets.
+  For identical results use a preset that does not optimize, or a preset file without a time limit: write the preset with
+  --export-preset, change ""Seconds"" to 0 in that file and pass it with --preset <file>. It then ends by the number of
+  trials (""Trials"") only, so the same image gives the same result (fewer trials finish sooner)."
+DomainStrings.Cli_PresetTimeLimit,(เวลาจำกัด {seconds} วินาที - ผลลัพธ์อาจต่างกันในแต่ละครั้งที่รัน),({seconds} s time limit - results can differ between runs)
+CoreStrings.Psd_TooDeep,กลุ่มใน PSD ซ้อนกันลึกเกินไป (สูงสุด {max} ระดับ),The groups in the PSD are nested too deeply (up to {max} levels).
+CoreStrings.EngineImport_GodotUnreadable,อ่านฉาก Godot ไม่ได้: {name},Could not read the Godot scene: {name}
+DomainStrings.TileExport_MapTooLarge,ไทล์อยู่ห่างกันเกินไป แผนที่ Tiled จึงจะใหญ่เกินไป ({width}×{height} ช่อง รวมสูงสุด {max} ช่อง),"The tiles are too far apart, so the Tiled map would be too large ({width}×{height} cells; up to {max} cells in all)."
+DomainStrings.AnimEvent_SoundTooLarge,ไฟล์เสียงของมาร์กเกอร์เสียงใหญ่เกินไป (สูงสุด {mb} MB): {path},The sound file of a sound marker is too large (up to {mb} MB): {path}
 UiStrings.AnimFx_Slash,รอยฟัน,"Slash trail"
 UiStrings.AnimFx_Group,เอฟเฟกต์,Effect
 UiStrings.AnimFx_Color,สี,Color

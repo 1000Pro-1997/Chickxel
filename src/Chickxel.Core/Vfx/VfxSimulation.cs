@@ -75,7 +75,7 @@ public sealed partial class VfxSimulation
 
     public VfxSimulation(VfxEffect effect, int seed = 1)
     {
-        ArgumentNullException.ThrowIfNull(effect);
+        if (effect is null) throw new ArgumentNullException(nameof(effect));
         _effect = effect;
         Seed = seed;
         Sync();
@@ -87,7 +87,7 @@ public sealed partial class VfxSimulation
         get => _effect;
         set
         {
-            ArgumentNullException.ThrowIfNull(value);
+            if (value is null) throw new ArgumentNullException(nameof(value));
             _effect = value;
             Sync();
         }
@@ -152,18 +152,25 @@ public sealed partial class VfxSimulation
         get => _look;
         set
         {
+            if (value != VfxLook.Chickxel && LookRules is null) throw new InvalidOperationException("엔진 모습 규칙(VfxSimulation.LookRules)이 없습니다");
             _look = value;
             LinearBlending = value == VfxLook.Unity;
             if (Time == 0) _primed = false;
         }
     }
 
+    /// <summary>
+    /// 엔진 모습(<see cref="VfxLook.Unity"/>·<see cref="VfxLook.Godot"/>)이 시뮬레이션에 끼어드는 규칙 — 앱(Chickxel.Core)이 내보내기 코드로 준다(<c>VfxLookRules</c>).
+    /// 엔진 안에서 도는 런타임(ChickxelVfxRuntime — 이 파일을 그대로 함께 컴파일)에는 없어 치킥셀 모습만 쓴다.
+    /// </summary>
+    public static IVfxLookRules? LookRules { get; set; }
+
     /// <summary>섞기를 선형 색 공간에서 한다(Unity URP 기본 — 반투명·더하기가 sRGB 섞기보다 밝게 보임).</summary>
     public bool LinearBlending { get; set; }
 
     /// <summary>
     /// Godot 모습에서 방출기마다 붙는 점이 움직인 평균 빠르기(px/초): 애니메이션 Godot 내보내기처럼 거리 방출을 초당 방출로 바꾼다
-    /// (<see cref="VfxGodotExport.DistanceTimeRate"/>). 없으면 VFX 탭 Godot 내보내기처럼 거리 방출이 없다.
+    /// (<see cref="IVfxLookRules.GodotDistanceTimeRate"/>). 없으면 VFX 탭 Godot 내보내기처럼 거리 방출이 없다.
     /// </summary>
     public Func<VfxEmitter, double>? DistanceSpeed { get; set; }
 
@@ -256,7 +263,7 @@ public sealed partial class VfxSimulation
     /// </summary>
     public static double TailSeconds(VfxEffect fx)
     {
-        ArgumentNullException.ThrowIfNull(fx);
+        if (fx is null) throw new ArgumentNullException(nameof(fx));
         double tail = 0;
         foreach (var e in fx.Emitters)
         {
@@ -280,25 +287,6 @@ public sealed partial class VfxSimulation
         return Math.Max(1e-3, Math.Max(a, b));
     }
 
-    /// <summary>
-    /// 처음부터 <paramref name="seconds"/>초 동안 <paramref name="fps"/>로 돌리며 그려지는 파티클 사각형을 모두 합친 범위(월드 px, 효과 위치 (0,0)).
-    /// <paramref name="seconds"/> ≤ 0이면 굽기의 자동 길이(<see cref="VfxSheetBake.AutoSeconds"/>).
-    /// </summary>
-    public static VfxBounds MeasureBounds(VfxEffect fx, double fps, double seconds)
-    {
-        ArgumentNullException.ThrowIfNull(fx);
-        fps = double.IsFinite(fps) ? Math.Clamp(fps, 1, 240) : 30;
-        if (!(seconds > 0)) seconds = VfxSheetBake.AutoSeconds(fx);
-        var sim = new VfxSimulation(fx);
-        var b = VfxBounds.Empty;
-        int frames = (int)Math.Ceiling(Math.Min(seconds, 600) * fps - 1e-9);
-        for (int i = 0; i < frames; i++)
-        {
-            sim.Step(1 / fps);
-            b = b.Union(sim.Bounds());
-        }
-        return b;
-    }
 
     // ── 방출기 상태
 
@@ -317,7 +305,7 @@ public sealed partial class VfxSimulation
         public bool IsTarget;
         public double NoiseOffsetX, NoiseOffsetY;
         /// <summary>Godot 모습의 끌림 근사(끌림이 있을 때만 — 내보내기와 같은 값).</summary>
-        public VfxGodotExport.GodotDrag? GodotDrag;
+        public VfxGodotDrag? GodotDrag;
 
         // 꼬리: 칸마다 TrailCap개 고리 버퍼(자리·나이)
         public int TrailCap;
@@ -359,10 +347,13 @@ public sealed partial class VfxSimulation
 
     /// <summary>저장 좌표가 월드인지: Unity 모습은 Unity가 월드로 시뮬레이션하는 방출기(리본·거리 방출 — 내보내기와 같은 규칙)도 월드.</summary>
     private bool WorldOf(VfxEmitter e)
-        => _look == VfxLook.Unity ? VfxUnityExport.SimulatesInWorld(e, IsTarget(_effect, e)) : e.WorldSpace;
+        => _look == VfxLook.Unity ? Rules.UnitySimulatesInWorld(e, IsTarget(_effect, e)) : e.WorldSpace;
 
     /// <summary>이 모습에서 보이는(방출하는) 방출기인지: 엔진 모습은 엔진으로 내보내는 방출기만(잔상 방출기는 빠짐).</summary>
-    private bool Shown(EmitterState s) => _look == VfxLook.Chickxel || VfxExportShared.Exported(s.Emitter);
+    private bool Shown(EmitterState s) => _look == VfxLook.Chickxel || Rules.Exported(s.Emitter);
+
+    /// <summary>엔진 모습의 규칙(<see cref="LookRules"/>) — 엔진 모습에서만 부르므로 없으면 잘못 쓴 것.</summary>
+    private static IVfxLookRules Rules => LookRules ?? throw new InvalidOperationException("엔진 모습 규칙(VfxSimulation.LookRules)이 없습니다");
 
     /// <summary>
     /// 엔진 모습: 엔진은 0초 순간 방출을 첫 프레임에 그리므로, 아직 걷지 않았으면(시간 0) 0초 순간 방출을 효과의 처음 자리에서 미리 낸다
@@ -431,9 +422,7 @@ public sealed partial class VfxSimulation
     {
         var e = s.Emitter;
         s.IsActor = e.Texture == VfxBuiltinTextures.Actor;
-        s.GodotDrag = _look == VfxLook.Godot && Fin(e.Drag) > 0
-            ? VfxGodotExport.DragCurves(e, VfxGodotExport.RadialVelocity(e, e.Shape, s.IsTarget))
-            : null;
+        s.GodotDrag = _look == VfxLook.Godot && Fin(e.Drag) > 0 ? Rules.GodotDrag(e, s.IsTarget) : null;
         if (!e.Enabled)
         {
             if (s.Count > 0)
@@ -677,8 +666,8 @@ public sealed partial class VfxSimulation
         if (_look == VfxLook.Godot)
         {
             // Godot 내보내기처럼: 거리 방출은 없고(애니메이션은 붙는 점의 평균 빠르기로 초당 방출로 바꿈), 초당 방출은 최대 수로 막음
-            if (rod > 0 && double.IsFinite(rod) && DistanceSpeed is { } speedOf) rate = VfxGodotExport.DistanceTimeRate(e, speedOf(e));
-            rate = VfxGodotExport.SourceRate(e, rate);
+            if (rod > 0 && double.IsFinite(rod) && DistanceSpeed is { } speedOf) rate = Rules.GodotDistanceTimeRate(e, speedOf(e));
+            rate = Rules.GodotSourceRate(e, rate);
             rod = 0;
         }
         // Unity는 처음 프레임에 방출기가 움직인 빠르기를 아직 몰라 거리 방출이 없다(실측 — 그만큼 늦게 시작)
@@ -809,27 +798,27 @@ public sealed partial class VfxSimulation
             // 내보낸 Unity 시스템이 하는 대로(VfxUnityExport.Motion): 넓은 모양 + 한쪽 방향 = 사각형 분포의 방향 속도, 모든 방향 상자 = 긴 변 선 + 원 안 흔들기,
             // 모든 방향의 바깥 속력 = 늘 바깥으로 미는 Velocity over Lifetime
             double u1 = rng.NextDouble(), u2 = rng.NextDouble(), u3 = rng.NextDouble();
-            var motion = VfxUnityExport.MotionOf(e);
-            if (motion == VfxUnityExport.Motion.Cone)
+            var motion = Rules.UnityMotion(e);
+            if (motion == VfxUnityMotion.Cone)
             {
-                var (x0, x1, y0, y1) = VfxUnityExport.ConeVelocityBox(e);
+                var (x0, x1, y0, y1) = Rules.UnityConeVelocityBox(e);
                 (p.Vx, p.Vy) = Rotate(x0 + (x1 - x0) * dirU, y0 + (y1 - y0) * u1, (Fin(e.Direction) + frameRot) * (Math.PI / 180));
             }
-            else if (motion == VfxUnityExport.Motion.Omni && sh.Kind == VfxShapeKind.Box)
+            else if (motion == VfxUnityMotion.Omni && sh.Kind == VfxShapeKind.Box)
             {
-                var (half, jitter, turn) = VfxUnityExport.OmniBoxLine(sh);
+                var (half, jitter, turn) = Rules.UnityOmniBoxLine(sh);
                 double ja = u2 * 2 * Math.PI, jr = jitter * Math.Sqrt(u3);
                 (lx, ly) = Rotate((u1 * 2 - 1) * half + Math.Cos(ja) * jr, Math.Sin(ja) * jr, (Fin(sh.Angle) + turn + frameRot) * (Math.PI / 180));
                 p.X = bx + cx + lx;
                 p.Y = by + cy + ly;
             }
-            persistent = motion == VfxUnityExport.Motion.Omni;
+            persistent = motion == VfxUnityMotion.Omni;
         }
         else if (_look == VfxLook.Godot)
         {
             // Godot radial_velocity: 늘 바깥으로 밂(점 모양·하위 방출 대상은 없음)
             persistent = true;
-            if (VfxGodotExport.RadialVelocity(e, sh, noRadial) is { Min: 0, Max: 0 }) radial = 0;
+            if (Rules.GodotRadialVelocityIsZero(e, sh, noRadial)) radial = 0;
         }
         if (noRadial) radial = 0;
         double len = Math.Sqrt(lx * lx + ly * ly);

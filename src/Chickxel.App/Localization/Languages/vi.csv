@@ -776,6 +776,9 @@ UiStrings.Anim_ExportActionCount,"{0} hoạt ảnh","{0} animation(s)"
 UiStrings.Anim_ExportResult,"Đã xuất: {0}","Exported: {0}"
 UiStrings.Anim_ImportAnimations,"Hoạt ảnh",Animations
 UiStrings.Anim_ImportAnimationsTip,"Chỉ hiện tệp hoạt ảnh (.chickxel-anim). Nhấp đúp để mở tại đây.","Show only animation files (.chickxel-anim). Double-click one to open it here."
+UiStrings.Anim_ImportRecent,Gần đây,Recent
+UiStrings.Anim_ImportRecentTip,"Các tệp dùng gần đây: tệp đã thêm hoặc mở tại đây, sau đó là tệp đã mở trong màn hình Vẽ. Nhấp đúp để mở; kéo vào sân khấu hoặc nhấn 'Thêm' để thêm làm đối tượng.","Recently used files: ones added or opened here, then ones opened in the Draw screen. Double-click to open; drag onto the stage or press 'Add' to add as an object."
+UiStrings.Anim_RecentEmpty,Không có tệp gần đây.,No recent files.
 UiStrings.Anim_AllKeysRow,"Tất cả",All
 UiStrings.Anim_Untitled,"Hoạt ảnh mới","New animation"
 UiStrings.Anim_NewTab,"Hoạt ảnh mới (tab mới)","New animation (new tab)"
@@ -3149,6 +3152,26 @@ UiStrings.RecipeParams_Settings,Cài đặt liên kết,Linked settings
 UiStrings.RecipeParams_SettingsHint,Chọn các cài đặt hiệu ứng mà giá trị này thay đổi cùng lúc. Một tham số chỉ có thể liên kết các cài đặt cùng loại.,Pick the effect settings this value changes together. One parameter can only link settings of the same kind.
 UiStrings.RecipeParams_Title,Tham số thiết lập sẵn - {0},Preset parameters - {0}
 UiStrings.RecipeParams_UsedBy,Liên kết với {0},Linked to {0}
+UiStrings.Recovery_Menu,Xem bản sao khôi phục…,View recovery copies…
+UiStrings.Recovery_Title,Bản sao khôi phục,Recovery copies
+UiStrings.Recovery_CrashedIntro,Chickxel đã đóng đột ngột. Có thể khôi phục các tài liệu chưa lưu đang mở lúc đó.,Chickxel closed unexpectedly. The unsaved documents that were open can be restored.
+UiStrings.Recovery_GroupCrashed,Đang mở khi ứng dụng đóng đột ngột,Open when the app closed unexpectedly
+UiStrings.Recovery_GroupClosed,Đã đóng mà không lưu,Closed without saving
+UiStrings.Recovery_Empty,Không có bản sao khôi phục nào.,There are no recovery copies.
+UiStrings.Recovery_RowInfo,{width}×{height} · {frames} khung hình · {time},{width}×{height} · {frames} frames · {time}
+UiStrings.Recovery_RowOriginal,Tệp gốc: {path},Original file: {path}
+UiStrings.Recovery_KeepNote,Tài liệu được khôi phục sẽ mở dưới dạng tài liệu mới chưa từng lưu. Các bản sao không khôi phục sẽ ở lại đây trong {days} ngày (Tùy chọn > Chung > Khôi phục).,"Restored documents open as new, never-saved documents. Copies you don't restore stay here for {days} days (Preferences > General > Recovery)."
+UiStrings.Recovery_KeepNoteForever,Tài liệu được khôi phục sẽ mở dưới dạng tài liệu mới chưa từng lưu. Các bản sao không khôi phục sẽ ở lại đây cho đến khi bạn xóa (Tùy chọn > Chung > Khôi phục).,"Restored documents open as new, never-saved documents. Copies you don't restore stay here until you delete them (Preferences > General > Recovery)."
+UiStrings.Recovery_Delete,Xóa,Delete
+UiStrings.Recovery_DeleteTip,Xóa bản sao khôi phục của các tài liệu đã đánh dấu. Không thể hoàn tác thao tác này.,Deletes the recovery copies of the checked documents. This cannot be undone.
+UiStrings.Recovery_DeleteAsk,Xóa {count} bản sao khôi phục? Không thể hoàn tác thao tác này.,Delete {count} recovery copies? This cannot be undone.
+UiStrings.Recovery_Restored,Đã khôi phục {count} bản sao khôi phục thành tài liệu mới,Restored {count} recovery copies as new documents
+UiStrings.Recovery_Gone,{name}: đã được khôi phục ở cửa sổ khác hoặc đã bị xóa.,"{name}: already restored in another window, or deleted."
+UiStrings.Recovery_RestoreFailed,{name}: không thể khôi phục — {error},{name}: could not be restored — {error}
+UiStrings.Recovery_WriteFailed,Không lưu được bản sao khôi phục: {error},Recovery save failed: {error}
+UiStrings.Recovery_Prefs_Title,Khôi phục,Recovery
+UiStrings.Recovery_Prefs_Enable,Giữ bản sao khôi phục của tài liệu chưa từng lưu,Keep recovery copies of never-saved documents
+UiStrings.Recovery_Prefs_Info,"Tài liệu mới chưa từng lưu và hình ảnh đã nhập nhưng chưa lưu thành .chickxel sẽ được lưu riêng vào thư mục cài đặt của ứng dụng mỗi khi việc chỉnh sửa tạm dừng (tự động lưu chỉ áp dụng cho tệp đã lưu trước đó). Nếu ứng dụng đóng đột ngột, lần mở tiếp theo ứng dụng sẽ đề nghị khôi phục chúng. Tài liệu đã đóng mà không lưu cũng có thể được khôi phục từ Tệp > Xem bản sao khôi phục… trong thời gian lưu giữ; nếu thời gian lưu giữ là 0, chúng được giữ cho đến khi bạn xóa. Tài liệu được khôi phục sẽ mở dưới dạng tài liệu mới chưa từng lưu.","Never-saved new documents, and imported images not yet saved as .chickxel, are saved separately to the app settings folder whenever editing pauses (autosave only covers files that were already saved). If the app closes unexpectedly, it offers to restore them the next time it starts. Documents closed without saving can also be restored from File > View recovery copies… during the retention period; with a retention period of 0 they are kept until you delete them. Restored documents open as new, never-saved documents."
 UiStrings.Refs_AddCanvas,Thêm canvas hiện tại,Add current canvas
 UiStrings.Refs_AddCanvas_Tip,"Thêm tài liệu đang mở (các lớp hiển thị) làm tham chiếu. Nếu có nhiều khung hình, hoạt ảnh được giữ lại.",Adds the open document (visible layers) as a reference. With several frames the animation is kept.
 UiStrings.Refs_AddFiles,Thêm tệp…,Add files…
@@ -4350,7 +4373,7 @@ UiStrings.S_PixelTools_SetLayer_2CB582875D,ẩn,hidden
 UiStrings.S_PixelTools_SetLayer_6917D3B1D2,"{0}: lớp {1} ""{2}"" — {3}, độ mờ đục {4}","{0}: layer {1} ""{2}"" — {3}, opacity {4}"
 UiStrings.S_PixelTools_SetLayer_A108A37060,"{0}: lớp {1} ""{2}"" — không có thay đổi","{0}: layer {1} ""{2}"" — nothing changed"
 UiStrings.S_PixelTools_SetLayer_E13C63FCCD,hiển thị,visible
-UiStrings.S_PixelTools_SetLayer_F617978E39,"Cần ít nhất một giá trị để thay đổi (name, visible, opacity, pivot_x, pivot_y, clear_frame_pivots)","At least one value to change (name, visible, opacity, pivot_x, pivot_y, clear_frame_pivots) is required"
+UiStrings.S_PixelTools_SetLayer_F617978E39,"Cần ít nhất một giá trị để thay đổi (name, visible, opacity, blend, clip, mask, pivot_x, pivot_y, clear_frame_pivots)","At least one value to change (name, visible, opacity, blend, clip, mask, pivot_x, pivot_y, clear_frame_pivots) is required"
 UiStrings.S_PixelTools_SetPalette_72B3137A75,{0}: đã đặt bảng màu thành {1} màu,{0}: palette set to {1} colors
 UiStrings.S_PixelTools_SetPalette_A5313A3F06,colors: phải có 1~256 mục (nhận được: {0}),colors: must have 1~256 entries (got: {0})
 UiStrings.S_PixelTools_SetPalette_FD99906145,colors[{0}]: cần chuỗi màu,colors[{0}]: color string required
@@ -8115,9 +8138,9 @@ UiStrings.Prefs_Perf_DiskUsage,Đang dùng {size},Using {size} now
 UiStrings.Prefs_Perf_DiskClear,Xóa bộ nhớ đệm trên đĩa,Clear disk cache
 UiStrings.Prefs_Perf_DiskClearTip,Xóa mọi khung hình được giữ trong thư mục tạm. Chúng sẽ được tính lại khi cần.,Deletes all frames kept in the temporary folder. They are computed again when needed.
 UiStrings.Prefs_Perf_DiskInfo,"Khi các khung hình đã tính bị đẩy ra khỏi ngân sách bộ nhớ (một phần tư RAM, tối đa 2 GB), chúng được giữ trong thư mục tạm thay vì bị bỏ, và khi xem lại sẽ được đọc lên thay vì tính lại. Tính lại một khung hình có hiệu ứng nặng mất hàng trăm ms; đọc lên chỉ khoảng 1 ms. Vượt quá giới hạn thì xóa cái cũ nhất trước, và xóa hết khi đóng ứng dụng. Ảnh kết quả vẫn giống nhau.","When computed frames are pushed out of the memory budget (a quarter of RAM, up to 2 GB), they are kept in the temporary folder instead of being discarded and read back instead of recomputed when you see them again. Recomputing a frame with heavy effects takes hundreds of ms; reading it takes about 1 ms. Over the size limit the oldest are deleted first, and everything is deleted when the app closes. The resulting images are the same."
-UiStrings.Workspace_Vfx,VFX (beta),VFX (Beta)
+UiStrings.Workspace_Vfx,VFX,VFX
 UiStrings.Workspace_VfxTip,"Tạo hiệu ứng hạt (tia lửa, vụ nổ, phép thuật) cho game engine và xuất sang Unity, Godot hoặc sprite sheet","Make particle effects (sparks, explosions, magic) for game engines and export them to Unity, Godot or a sprite sheet"
-UiStrings.Vfx_Title,VFX (beta),VFX (Beta)
+UiStrings.Vfx_Title,VFX,VFX
 UiStrings.Vfx_DefaultName,VFX mới,New VFX
 UiStrings.Vfx_NewName,VFX {number},VFX {number}
 UiStrings.Vfx_CopyName,{name} bản sao,{name} copy
@@ -8480,6 +8503,9 @@ UiStrings.Usage_Hours,{hours} giờ,{hours}-hour
 UiStrings.Usage_Weekly,Hằng tuần,Weekly
 UiStrings.Anim_VfxNote_HiddenWithOwner,"'{name}': nếu đối tượng hoặc cha bị tắt khi hiệu ứng vẫn đang hiện, engine sẽ xóa VFX ngay, kể cả hạt (Chickxel chỉ dừng phát và để các hạt mờ dần).","'{name}': if its object or a parent turns off while the effect is still showing, the engine removes the VFX at once, particles included (Chickxel only stops emission and lets the particles fade)."
 UiStrings.Anim_VfxNote_UnityPlayMode,VFX được thêm dưới dạng prefab lồng nhau bên dưới đối tượng; clip hoạt ảnh bật chúng và dừng phát. Hạt chỉ chuyển động ở chế độ Play (kéo thời gian trong cửa sổ Animation thì hạt đứng yên).,VFX go in as nested prefabs under their objects; the animation clip turns them on and stops their emission. Particles move only in Play mode (scrubbing the Animation window shows them still).
+"UiStrings.Anim_VfxNote_UnityRuntime","VFX được đặt làm node ChickxelVfx dưới đối tượng; clip hoạt ảnh khởi động chúng và điều khiển phát hạt. Ở chế độ Play chúng chạy đúng như Chickxel; kéo thời gian tiến trong cửa sổ Animation chỉ hiển thị gần đúng (kéo lùi sẽ bắt đầu lại). Viền bán trong suốt sẽ pha sáng hơn một chút nếu dự án dùng không gian màu tuyến tính.","VFX go in as ChickxelVfx nodes under their objects; the animation clip starts them and controls emission. In Play mode they run exactly like Chickxel; scrubbing the Animation window forward shows an approximation (scrubbing back restarts). Translucent edges blend a little lighter when the project uses the linear color space."
+"UiStrings.Anim_VfxNote_ActorReadable","'{name}' / '{emitter}': bộ phát tàn ảnh cần bật Read/Write trên texture sprite của chủ sở hữu (Chickxel bật sẵn trên atlas mà nó ghi).","'{name}' / '{emitter}': afterimage emitters need Read/Write enabled on the owner's sprite texture (Chickxel enables it on the atlas it writes)."
+"UiStrings.Anim_VfxNote_GodotNoRuntime","Godot chưa có runtime Chickxel nên VFX được xuất thành khung pixel (giống Chickxel).","Godot has no Chickxel runtime yet, so VFX are exported as pixel frames (same as Chickxel)."
 UiStrings.Anim_VfxNote_GodotMethodTracks,"VFX được thêm dưới dạng instance scene bên dưới đối tượng; các track phương thức của AnimationPlayer bắt đầu và dừng chúng. Track phương thức chỉ chạy khi hoạt ảnh phát, không chạy khi kéo thời gian trong editor.","VFX go in as scene instances under their objects; method tracks of the AnimationPlayer start and stop them. Method tracks run only while the animation plays, not when scrubbing in the editor."
 UiStrings.Anim_VfxNote_DistanceAsTime,"'{name}' / '{emitter}': Godot không có phát theo quãng đường, nên phát theo thời gian với tốc độ tính từ chuyển động trung bình trong hoạt ảnh này.","'{name}' / '{emitter}': Godot has no emission by distance, so it emits over time at the rate its average movement in this animation gives."
 UiStrings.Vfx_ExportPixelTitle,Phiên bản pixel,Pixel version
@@ -8504,9 +8530,791 @@ UiStrings.Pixelate_RunStop,Dừng,Stop
 UiStrings.Pixelate_RunStopTip,"Dừng việc dọn và tối ưu đang chạy, kể cả các mẫu thiết lập còn lại.","Stops the cleanup and optimizing that are running now, including the remaining presets."
 UiStrings.Anim_VfxModePixels,"Khung hình pixel (giống Chickxel)","Pixel frames (same as Chickxel)"
 UiStrings.Anim_VfxModeParticles,"Hạt của engine","Engine particles"
-UiStrings.Anim_VfxModeInfo,"Khung hình pixel: nướng từng VFX đúng như Chickxel vẽ, mỗi khung của cảnh một sprite, nên engine hiển thị đúng các pixel đó (cả khi kéo thời gian trong cửa sổ Animation của Unity hay trình chỉnh sửa Godot). Các khung gắn với hoạt ảnh này nên không thể chỉnh VFX trong engine. Hạt của engine: chuyển từng VFX thành hệ thống hạt của engine (Particle System và Trail Renderer trong Unity, GPUParticles2D và Line2D trong Godot). Có thể chỉnh trong engine và chuyển động mượt, nhưng trông khác Chickxel và hạt chỉ chuyển động khi trò chơi đang chạy.","Pixel frames: bakes each VFX exactly as Chickxel draws it, one sprite per scene frame, so the engine shows the same pixels (also when scrubbing the Unity Animation window or the Godot editor). The frames are fixed to this animation, so the VFX can't be edited in the engine. Engine particles: turns each VFX into the engine's particle systems (Unity Particle System and Trail Renderer, Godot GPUParticles2D and Line2D). You can edit it in the engine and it moves smoothly, but it looks different from Chickxel and particles move only while the game plays."
+"UiStrings.Anim_VfxModeRuntime","Runtime Chickxel (chạy trong engine, giống Chickxel)","Chickxel runtime (runs in the engine, same as Chickxel)"
+"UiStrings.Anim_VfxModeInfo","Runtime Chickxel: đặt mô phỏng hạt của Chickxel (ChickxelVfxRuntime.dll) và script ChickxelVfx vào dự án Unity một lần (Assets/Chickxel/VfxRuntime) và ghi một tệp hiệu ứng (.bytes) cho mỗi VFX. Khi game chạy, nó vẽ đúng các pixel như Chickxel từ chuyển động thật của đối tượng, nên di chuyển trong Chickxel và trong Unity trông giống nhau (vệt và dải trong không gian thế giới cũng ở nguyên chỗ). Godot chưa có runtime nên xuất thành khung pixel. Khung hình pixel: nướng từng VFX đúng như Chickxel vẽ, mỗi khung của cảnh một sprite, nên engine hiển thị đúng các pixel đó (cả khi kéo thời gian trong cửa sổ Animation của Unity hay trình chỉnh sửa Godot). Các khung gắn với hoạt ảnh này nên không thể chỉnh VFX trong engine. Hạt của engine: chuyển từng VFX thành hệ thống hạt của engine (Particle System và Trail Renderer trong Unity, GPUParticles2D và Line2D trong Godot). Có thể chỉnh trong engine và chuyển động mượt, nhưng trông khác Chickxel và hạt chỉ chuyển động khi trò chơi đang chạy.","Chickxel runtime: puts Chickxel's particle simulation (ChickxelVfxRuntime.dll) and the ChickxelVfx script into the Unity project once (Assets/Chickxel/VfxRuntime) and writes an effect file (.bytes) per VFX. While the game plays it draws the same pixels as Chickxel from the object's real motion, so moving in Chickxel and moving in Unity look the same (world-space trails and ribbons stay in place too). Godot has no runtime yet and gets pixel frames. Pixel frames: bakes each VFX exactly as Chickxel draws it, one sprite per scene frame, so the engine shows the same pixels (also when scrubbing the Unity Animation window or the Godot editor). The frames are fixed to this animation, so the VFX can't be edited in the engine. Engine particles: turns each VFX into the engine's particle systems (Unity Particle System and Trail Renderer, Godot GPUParticles2D and Line2D). You can edit it in the engine and it moves smoothly, but it looks different from Chickxel and particles move only while the game plays."
 UiStrings.ShapePen_AllShapes,Tất cả hình dạng,All shapes
 UiStrings.ShapePen_AllShapesTip,"Dùng mọi hình dạng trong bộ (mặc định). Nhấp vào một ô hình dạng để chỉ dùng hình đó, hoặc Ctrl+nhấp (⌘ trên Mac) để chọn nhiều hình, kể cả những hình không nằm cạnh nhau; khi đó các dấu sẽ lần lượt dùng các hình đã chọn theo thứ tự đã định.","Uses every shape in the set (default). Click a shape tile to use only that shape, or Ctrl+click (⌘ on Mac) to pick several, even ones that are not next to each other; stamps then go through the picked shapes in the chosen order."
+UiStrings.Anim_OpenEngine,Mở tệp engine,Open engine file
+UiStrings.Anim_OpenEngineTip,"Mở hoạt ảnh của prefab hoặc clip Unity, hoặc của scene Godot, thành một hoạt ảnh mới. Các tệp gốc không bị thay đổi; khi lưu sẽ tạo tệp hoạt ảnh Chickxel.","Opens the animation of a Unity prefab or clip, or a Godot scene, as a new animation. The original files are not changed; saving makes a Chickxel animation file."
+UiStrings.Anim_OpenUnity,Mở hoạt ảnh Unity…,Open Unity animation…
+UiStrings.Anim_OpenGodot,Mở scene Godot…,Open Godot scene…
+UiStrings.Anim_UnityFilter,"Prefab, clip, controller Unity","Unity prefab, clip, controller"
+UiStrings.Anim_GodotFilter,Scene Godot,Godot scene
+UiStrings.Anim_EngineFilter,"Hoạt ảnh engine (Unity, Godot)","Engine animation (Unity, Godot)"
+UiStrings.Anim_EngineOpening,Đang mở {0}…,Opening {0}…
+UiStrings.Anim_EngineScanned,Đã kiểm tra {0} tệp,{0} files checked
+UiStrings.Anim_EngineNotes,"Đã mở, nhưng những mục sau không được nhập.","Opened, but these were not imported."
+UiStrings.Anim_EngineNotesMore,… và {0} mục nữa,… and {0} more
+UiStrings.Anim_EngineEvents,{0} sự kiện hoạt ảnh không được nhập.,{0} animation events are not imported.
+UiStrings.FileBrowser_EngineBadge,"Hoạt ảnh game engine (Unity, Godot) — mở trong thẻ Hoạt ảnh thành một hoạt ảnh mới","Game engine animation (Unity, Godot) — opens in the Animation tab as a new animation"
+UiStrings.Aseprite_FileFilter,"Tài liệu Aseprite (ASEPRITE, ASE)","Aseprite documents (ASEPRITE, ASE)"
+UiStrings.Aseprite_Opened,"Đã nhập {name}: {layers} lớp, {frames} khung hình, {tags} thẻ, {width}×{height}. Tệp gốc được giữ nguyên; khi lưu sẽ ghi một tệp .chickxel mới.","Imported {name}: {layers} layers, {frames} frames, {tags} tags, {width}×{height}. The original is left as it is; saving writes a new .chickxel file."
+UiStrings.Aseprite_WarningsTitle,Nhập Aseprite,Aseprite import
+UiStrings.Aseprite_Warnings,Một số nội dung trong {name} không thể nhập nguyên trạng.,Some things in {name} could not be imported as they are.
+UiStrings.Blend_MenuGroup,"Hòa trộn, cắt, mặt nạ","Blending, Clipping, Mask"
+UiStrings.Blend_MenuSettings,Hòa trộn và độ mờ đục…,Blending and Opacity…
+UiStrings.Blend_MenuClip,Cắt theo lớp bên dưới,Clip to Layer Below
+UiStrings.Blend_MenuMask,Dùng làm lớp mặt nạ,Use as Mask Layer
+UiStrings.Blend_MenuAddMask,Thêm mặt nạ,Add Mask
+UiStrings.Blend_DialogTitle,Hòa trộn và độ mờ đục của lớp,Layer Blending and Opacity
+UiStrings.Blend_GroupBlend,Hòa trộn,Blending
+UiStrings.Blend_ModeLabel,Chế độ,Mode
+UiStrings.Blend_ModeInfo,"Cách lớp này (cùng các lớp con, nếu có) hòa trộn với hình bên dưới. Bình thường thì che phủ, Nhân làm tối và Màn hình làm sáng. Khi lớp cha có độ mờ đục giảm hoặc chế độ khác Bình thường, các lớp con chỉ hòa trộn với hình bên trong lớp cha đó.","How this layer (with its children, if it has any) mixes with the picture below. Normal covers it, Multiply darkens and Screen lightens. When a parent layer has lowered opacity or a mode other than Normal, its children mix only with the picture inside that parent."
+UiStrings.Blend_GroupClipMask,Cắt và mặt nạ,Clipping and mask
+UiStrings.Blend_ClipInfo,"Lớp chỉ hiện ở những chỗ mà lớp không bị cắt gần nhất bên dưới nó (lớp nền cắt) có hình vẽ. Các lớp được cắt liên tiếp dùng chung một lớp nền cắt, và ẩn lớp nền cắt cũng ẩn chúng. Với lớp con thấp nhất, nền cắt là hình của chính lớp cha.","The layer shows only where the nearest non-clipped layer below it (the base) is drawn. Layers clipped in a row share the same base, and hiding the base hides them too. For the lowest child layer, the base is the parent layer's own picture."
+UiStrings.Blend_MaskCheck,Dùng làm lớp mặt nạ,Use as a mask layer
+UiStrings.Blend_MaskInfo,"Lớp mặt nạ không được vẽ ra. Nó khiến lớp ngay bên dưới (cùng các lớp con) chỉ hiện ở những chỗ lớp này được tô. Vùng đã xóa sẽ che lớp và vùng đã tô sẽ làm lộ lớp (màu gì cũng được). Độ mờ đục là cường độ mặt nạ, và tắt biểu tượng con mắt sẽ tắt mặt nạ. Những khung hình mà mặt nạ không có hình thì không bị che.","A mask layer is not drawn. It lets the layer right below it (with its children) show only where this layer is painted. Erased areas hide the layer and painted areas reveal it (the color doesn't matter). Opacity is the mask strength, and turning off the eye turns the mask off. Frames where the mask has no picture are not masked."
+UiStrings.Blend_MaskUnused,"Lớp mặt nạ không dùng chế độ hòa trộn hay cắt, và độ mờ đục của nó là cường độ mặt nạ.","A mask layer doesn't use the blend mode or clipping, and its opacity is the mask strength."
+UiStrings.Blend_ClipNoBase,"Không có lớp nào bên dưới để cắt theo, nên việc cắt không có tác dụng ở đây.","There is no layer below to clip to, so clipping has no effect here."
+UiStrings.Blend_MaskAdded,"Đã thêm lớp mặt nạ phía trên ""{0}"". Vùng đã xóa sẽ bị ẩn.","Added a mask layer above ""{0}"". Erased areas will be hidden."
+UiStrings.Blend_Mode_Normal,Bình thường,Normal
+UiStrings.Blend_Mode_Multiply,Nhân,Multiply
+UiStrings.Blend_Mode_Screen,Màn hình,Screen
+UiStrings.Blend_Mode_Overlay,Phủ,Overlay
+UiStrings.Blend_Mode_Darken,Làm tối,Darken
+UiStrings.Blend_Mode_Lighten,Làm sáng,Lighten
+UiStrings.Blend_Mode_ColorDodge,Làm sáng màu,Color Dodge
+UiStrings.Blend_Mode_ColorBurn,Làm cháy màu,Color Burn
+UiStrings.Blend_Mode_HardLight,Ánh sáng mạnh,Hard Light
+UiStrings.Blend_Mode_SoftLight,Ánh sáng dịu,Soft Light
+UiStrings.Blend_Mode_Difference,Khác biệt,Difference
+UiStrings.Blend_Mode_Exclusion,Loại trừ,Exclusion
+UiStrings.Blend_Mode_Addition,Cộng,Addition
+UiStrings.Blend_Mode_Subtract,Trừ,Subtract
+UiStrings.Blend_Mode_Divide,Chia,Divide
+UiStrings.Blend_Mode_Hue,Sắc độ,Hue
+UiStrings.Blend_Mode_Saturation,Độ bão hòa,Saturation
+UiStrings.Blend_Mode_Color,Màu,Color
+UiStrings.Blend_Mode_Luminosity,Độ chói,Luminosity
+UiStrings.DocPalette_Title,Bảng màu tài liệu,Document palette
+UiStrings.DocPalette_TitleIndexed,Tài liệu · Chỉ mục,Document · Indexed
+UiStrings.DocPalette_TitleRgb,Tài liệu · RGB,Document · RGB
+UiStrings.DocPalette_TitleTip,"Bảng màu được lưu trong tài liệu này. Ở chế độ màu chỉ mục, hình vẽ chỉ được lưu bằng các màu này, và sửa một ô màu sẽ đổi màu mọi điểm ảnh vẽ bằng ô đó trong toàn tài liệu. Nhấp đúp vào một ô để sửa màu; kéo để sắp xếp lại.","The palette saved in this document. In indexed color mode the artwork is stored only in these colors, and editing a slot recolors every pixel drawn with it across the document. Double-click a slot to edit its color; drag to reorder."
+UiStrings.DocPalette_MenuTip,Menu bảng màu tài liệu,Document palette menu
+UiStrings.DocPalette_SnapNote,{name}: được vẽ thành {result},{name}: draws as {result}
+UiStrings.DocPalette_SnapTransparent,trong suốt,transparent
+UiStrings.DocPalette_SnapSlot,{color} (ô {index}),{color} (slot {index})
+UiStrings.DocPalette_SnapTip,"Ở chế độ màu chỉ mục, bạn chỉ có thể vẽ bằng bảng màu tài liệu. Màu không có trong bảng màu sẽ thành màu bảng màu gần nhất khi vẽ, và màu bán trong suốt sẽ thành đục hoặc trong suốt theo ngưỡng độ mờ đục 50%. Để vẽ bằng đúng màu đã chọn, hãy thêm màu đó bằng ""Thêm màu hiện tại"" trong menu bảng màu tài liệu.","In indexed color mode you can only draw with the document palette. A color that is not in the palette becomes the nearest palette color when drawn, and a semi-transparent color becomes opaque or transparent at 50% opacity. To draw with the picked color as is, add it with ""Add current color"" in the document palette menu."
+UiStrings.DocPalette_SwatchTipUsed,Ô {index} · {color} · {count} px,Slot {index} · {color} · {count} px
+UiStrings.DocPalette_SwatchTip,Ô {index} · {color},Slot {index} · {color}
+UiStrings.DocPalette_FromApp,Sao chép từ bảng màu của ứng dụng,Copy from an app palette
+UiStrings.DocPalette_FromAppItem,{name} ({count} màu),{name} ({count} colors)
+UiStrings.DocPalette_EditColor,Sửa màu của ô chứa màu chính…,Edit the color of the primary color's slot…
+UiStrings.DocPalette_Cleanup,Làm sạch bảng màu…,Clean up palette…
+UiStrings.DocPalette_CopyToApp,Sao chép sang bảng màu của ứng dụng,Copy to app palettes
+UiStrings.DocPalette_ToRgb,Chuyển sang chế độ màu RGB,Convert to RGB color mode
+UiStrings.DocPalette_ToIndexed,Chuyển sang chế độ màu chỉ mục…,Convert to indexed color mode…
+UiStrings.DocPalette_SortLabel,Sắp xếp bảng màu tài liệu,Sort document palette
+UiStrings.DocPalette_EditColorTitle,Màu của ô {index},Color of slot {index}
+UiStrings.DocPalette_MergeAsk,"{color} đã có ở ô {index}. Gộp hai ô lại?
+Ô bạn đang sửa sẽ bị xóa, và các điểm ảnh vẽ bằng ô đó sẽ nhận màu của ô {index}.","{color} is already in slot {index}. Merge the two slots?
+The slot you were editing is removed, and pixels drawn with it take the color of slot {index}."
+UiStrings.DocPalette_TooMany,"Bảng màu ""{name}"" có {count} màu nên không thể dùng làm bảng màu tài liệu (tối đa {max} màu).","Palette ""{name}"" has {count} colors and cannot be used as the document palette (up to {max} colors)."
+UiStrings.DocPalette_FromAppAsk,"Thay bảng màu tài liệu bằng ""{name}"" ({count} màu)? Các điểm ảnh có màu không nằm trong bảng màu mới sẽ thành màu gần nhất.","Replace the document palette with ""{name}"" ({count} colors)? Pixels whose color is not in the new palette become the nearest color."
+UiStrings.DocPalette_CopiedToApp,Đã sao chép bảng màu tài liệu ({count} màu) sang bảng màu của ứng dụng.,Copied the document palette ({count} colors) to the app palettes.
+UiStrings.DocPalette_NowRgb,Đã chuyển sang chế độ màu RGB. Bảng màu tài liệu được giữ lại.,Converted to RGB color mode. The document palette is kept.
+UiStrings.DocPalette_UseAppPalette,Dùng làm bảng màu tài liệu,Use as document palette
+UiStrings.IndexedConvert_Title,Chuyển sang chế độ màu chỉ mục,Convert to indexed color mode
+UiStrings.IndexedConvert_Ok,Chuyển đổi,Convert
+UiStrings.IndexedConvert_PaletteGroup,Bảng màu,Palette
+UiStrings.IndexedConvert_Exact,Giữ nguyên các màu trong hình vẽ ({count} màu),Colors in the artwork as they are ({count} colors)
+UiStrings.IndexedConvert_ExactTooMany,"Giữ nguyên các màu trong hình vẽ (không dùng được: {count} màu, tối đa {max})","Colors in the artwork as they are (unavailable: {count} colors, up to {max})"
+UiStrings.IndexedConvert_ExactNone,Giữ nguyên các màu trong hình vẽ (hình vẽ đang trống),Colors in the artwork as they are (the artwork is empty)
+UiStrings.IndexedConvert_Reduce,Giảm màu — số màu,Reduce colors — color count
+UiStrings.IndexedConvert_Document,Giữ nguyên bảng màu tài liệu ({count} màu),Document palette as it is ({count} colors)
+UiStrings.IndexedConvert_App,Bảng màu của ứng dụng,App palette
+UiStrings.IndexedConvert_Summary,{before} màu trong hình vẽ → bảng màu {after} màu,{before} colors in the artwork → palette of {after} colors
+UiStrings.IndexedConvert_Info,"Ở chế độ màu chỉ mục, hình vẽ của mọi lớp, khung hình và skin chỉ được lưu bằng các màu của bảng màu tài liệu. Màu không có trong bảng màu sẽ thành màu gần nhất (với dithering thì thành họa tiết hai màu), và điểm ảnh bán trong suốt sẽ thành đục hoặc trong suốt theo ngưỡng độ mờ đục 50%. Từ đó trở đi, sửa một ô của bảng màu sẽ đổi màu mọi điểm ảnh vẽ bằng ô đó, và mọi thứ bạn vẽ đều được khớp theo bảng màu. Ô của lớp tilemap, hiệu ứng lớp và độ mờ đục của lớp được tính khi vẽ ra, nên vẫn có thể xuất hiện màu ngoài bảng màu. Một bước hoàn tác sẽ đảo ngược việc chuyển đổi.","In indexed color mode the artwork of every layer, frame and skin is stored only in the colors of the document palette. Colors that are not in the palette become the nearest color (a two-color pattern with dithering), and semi-transparent pixels become opaque or transparent at 50% opacity. From then on, editing a palette slot recolors every pixel drawn with it, and anything you draw is matched to the palette. Tiles of tilemap layers, layer effects and layer opacity are computed when drawn, so colors outside the palette can still appear. One undo step reverts the conversion."
+UiStrings.IndexedConvert_NoSource,Không có màu nào để dùng làm bảng màu. Hãy vẽ gì đó hoặc thêm màu vào một bảng màu của ứng dụng rồi thử lại.,"There are no colors to use as a palette. Draw something or add colors to an app palette, then try again."
+UiStrings.IndexedConvert_Done,Đã chuyển sang chế độ màu chỉ mục (bảng màu {count} màu).,Converted to indexed color mode (palette of {count} colors).
+UiStrings.PaletteCleanup_Title,Làm sạch bảng màu,Clean up palette
+UiStrings.PaletteCleanup_ColorsGroup,Số điểm ảnh dùng mỗi màu,Pixels used per color
+UiStrings.PaletteCleanup_Summary,{count} màu · {unused} chưa dùng,{count} colors · {unused} unused
+UiStrings.PaletteCleanup_SummaryOther,{count} màu · {unused} chưa dùng · {other} px có màu ngoài bảng màu,{count} colors · {unused} unused · {other} px in colors outside the palette
+UiStrings.PaletteCleanup_RowUsed,{count} px,{count} px
+UiStrings.PaletteCleanup_RowUnused,chưa dùng,unused
+UiStrings.PaletteCleanup_CleanGroup,Làm sạch,Clean up
+UiStrings.PaletteCleanup_RemoveUnused,Xóa màu chưa dùng ({count}),Remove unused colors ({count})
+UiStrings.PaletteCleanup_RemoveUnusedTip,Xóa các ô mà không cel nào dùng. Hình vẽ không thay đổi.,Removes slots that no cel uses. The artwork does not change.
+UiStrings.PaletteCleanup_MergeSimilar,Gộp màu tương tự ({count}),Merge similar colors ({count})
+UiStrings.PaletteCleanup_Threshold,Ngưỡng,Threshold
+UiStrings.PaletteCleanup_MergeTip,"Gộp các ô có độ chênh màu (khoảng cách OKLab × 100) không vượt quá ngưỡng vào một ô đứng trước. Ở chế độ màu chỉ mục, điểm ảnh vẽ bằng ô bị gộp sẽ nhận màu của ô còn lại. 1–2 là mức chênh gần như không nhìn thấy; giá trị càng lớn thì gộp cả những màu khác nhau nhiều hơn. Con số trên nút là số ô mà ngưỡng hiện tại sẽ xóa.","Merges slots whose color difference (OKLab distance × 100) is at or below the threshold into an earlier slot. In indexed color mode, pixels drawn with a merged slot take the color of the slot that remains. 1–2 is a difference you can barely see; larger values merge colors that differ more. The number on the button is how many slots the current threshold removes."
+UiStrings.PaletteCleanup_Sort,Sắp xếp theo sắc độ,Sort by hue
+UiStrings.PaletteCleanup_SortTip,"Sắp xếp lại các ô theo sắc độ, rồi đến độ sáng (màu xám ở cuối). Hình vẽ không thay đổi, nhưng số thứ tự ô thì có.","Reorders slots by hue, then brightness (grays last). The artwork does not change, but slot numbers do."
+UiStrings.PaletteCleanup_Removed,Đã xóa {count} ô chưa dùng.,Removed {count} unused slots.
+UiStrings.PaletteCleanup_Merged,Đã gộp {count} ô.,Merged {count} slots.
+UiStrings.PaletteCleanup_Sorted,Đã sắp xếp theo sắc độ.,Sorted by hue.
+UiStrings.PaletteCleanup_Undo,Mỗi thao tác là một bước hoàn tác.,Each action is one undo step.
+UiStrings.Export_IndexedPng,Ghi thành PNG chỉ mục (bảng màu),Write as indexed (palette) PNG
+UiStrings.Export_IndexedPngTip,"Ghi bảng màu tài liệu làm bảng màu của PNG. Số thứ tự ô khớp với bảng màu tài liệu (màu trong suốt là ô cuối cùng), và độ sâu bit là 1, 2, 4 hoặc 8 tùy theo số màu. Khi bật ""Xuất để nhuộm màu"", tệp được ghi thành PNG RGBA.","Writes the document palette as the PNG palette. Slot numbers match the document palette (transparency is the last slot), and the bit depth is 1, 2, 4 or 8 to fit the color count. With ""Export for tinting"" on, an RGBA PNG is written instead."
+UiStrings.Export_IndexedPngSnapped,"PNG chỉ mục: {count} điểm ảnh bán trong suốt hoặc có màu ngoài bảng màu được ghi thành màu bảng màu gần nhất (hoặc trong suốt) — đó là màu do hiệu ứng lớp, độ mờ đục hoặc ô tạo ra.","Indexed PNG: {count} pixels that are semi-transparent or in colors outside the palette are written as the nearest palette color (or transparent) — colors made by layer effects, opacity or tiles."
+UiStrings.Export_IndexedPngNoRoom,PNG chỉ mục: bảng màu có 256 màu nên không còn ô nào cho màu trong suốt. Hình ảnh có điểm ảnh trong suốt được ghi thành PNG RGBA.,"Indexed PNG: the palette has 256 colors, leaving no slot for transparency. Images with transparent pixels are written as RGBA PNG."
+UiStrings.Export_GifDocumentPalette,Chế độ màu chỉ mục: bảng màu tài liệu được dùng làm bảng màu chung của GIF.,Indexed color mode: the document palette is used as the GIF global palette.
+UiStrings.Export_PngGroup,PNG,PNG
+UiStrings.BatchExport_Menu,Xuất hàng loạt thư mục…,Batch export folder…
+UiStrings.BatchExport_Title,Xuất hàng loạt thư mục,Batch export folder
+UiStrings.BatchExport_Run,Xuất,Export
+UiStrings.BatchExport_GroupFolder,Thư mục,Folder
+UiStrings.BatchExport_Browse,Chọn thư mục,Browse for folder
+UiStrings.BatchExport_PickTitle,Chọn thư mục chứa các dự án cần xuất.,Choose the folder that holds the projects to export.
+UiStrings.BatchExport_Recursive,Bao gồm thư mục con,Include subfolders
+UiStrings.BatchExport_GroupFiles,Tệp tìm thấy,Files found
+UiStrings.BatchExport_SelectAll,Chọn tất cả,Select all
+UiStrings.BatchExport_SelectNone,Bỏ chọn tất cả,Select none
+UiStrings.BatchExport_Count,Đã chọn {chosen} trong {total} tệp tìm thấy,{chosen} selected of {total} found
+UiStrings.BatchExport_PickFolderHint,Chọn một thư mục để tìm các dự án (.chickxel) và tài liệu hoạt ảnh (.chickxel-anim) trong đó.,Choose a folder to find the projects (.chickxel) and animation documents (.chickxel-anim) in it.
+UiStrings.BatchExport_NoFolder,Không có thư mục này.,There is no such folder.
+UiStrings.BatchExport_Scanning,Đang tìm…,Searching…
+UiStrings.BatchExport_NoneFound,Thư mục này không có tệp nào để xuất.,This folder has no files to export.
+UiStrings.BatchExport_Rows,"{count} hàng xuất, {onSave} hàng khi lưu","{count} export rows, {onSave} on save"
+UiStrings.BatchExport_NoRows,Không có mục xuất đã lưu,No saved exports
+UiStrings.BatchExport_Unreadable,Không đọc được,Cannot be read
+UiStrings.BatchExport_GroupOptions,Tùy chọn,Options
+UiStrings.BatchExport_OnSave,Chỉ các hàng được đặt để tạo khi lưu,Only rows set to be made when saving
+UiStrings.BatchExport_Info,"Với mỗi tệp đã chọn, mọi hàng trong danh sách xuất đã lưu của tệp (danh sách trong cửa sổ Xuất) được tạo với tên, vị trí và cài đặt đã lưu. Bật mục này để chỉ tạo các hàng được tạo khi lưu.
+
+Tệp được đọc từ đĩa, nên thay đổi chưa lưu trong các tài liệu đang mở không được tính. Tệp dự án không bị thay đổi, và các tệp kết quả cũ không được dọn dẹp.","For every chosen file, all rows of its saved export list (the list in the Export window) are made with their saved names, locations and settings. Turn this on to make only the rows that are made when saving.
+
+Files are read from disk, so unsaved changes in open documents are not included. Project files are not changed, and old result files are not cleaned up."
+UiStrings.BatchExport_Outside,Ghi cả các hàng xuất ra ngoài thư mục của dự án,Also write rows that export outside the project's folder
+UiStrings.BatchExport_OutsideInfo,"Khi tắt, các hàng có vị trí đã lưu trỏ ra ngoài thư mục của tệp dự án đó (thư mục cha, thư mục khác hoặc ổ đĩa khác) sẽ không được ghi và bị bỏ qua. Nhờ vậy một dự án bạn nhận được sẽ không ghi đè lên tệp ở nơi không ngờ tới.
+
+Hãy bật cho các dự án của chính bạn có xuất ra nơi khác, chẳng hạn vào thư mục dự án Unity.","When off, rows whose saved location points outside the folder of that project file (a parent folder, another folder or another drive) are not written and are skipped. This keeps a project you received from overwriting files somewhere unexpected.
+
+Turn it on for your own projects that export elsewhere, such as into a Unity project folder."
+UiStrings.BatchExport_OutsideHint,Các hàng bị bỏ qua vì trỏ ra ngoài thư mục của dự án sẽ được ghi nếu bạn bật 'Ghi cả các hàng xuất ra ngoài thư mục của dự án' trong Tùy chọn rồi xuất lại.,Rows skipped for pointing outside the project's folder are written if you turn on 'Also write rows that export outside the project's folder' under Options and export again.
+UiStrings.BatchExport_GroupProgress,Tiến độ,Progress
+UiStrings.BatchExport_Cancelling,Đang hủy…,Cancelling…
+UiStrings.BatchExport_Done,"Xong, {count} tệp","Done, {count} files"
+UiStrings.BatchExport_DoneSkipped,"{count} tệp, bỏ qua {skipped}","{count} files, {skipped} skipped"
+UiStrings.BatchExport_Failed,Thất bại,Failed
+UiStrings.BatchExport_Cancelled,Đã hủy,Cancelled
+UiStrings.BatchExport_Nothing,Không có gì để xuất,Nothing to export
+UiStrings.Cli_PresetFileTooLarge,Tệp thiết lập sẵn quá lớn (tối đa {mb} MB).,The preset file is too large (up to {mb} MB).
+UiStrings.Cli_PresetFileNotObject,Đây không phải JSON thiết lập sẵn (phải là một đối tượng thiết lập sẵn hoặc đối tượng cài đặt bước).,This is not a preset JSON (it must be a preset object or a step settings object).
+UiStrings.Export_EngineTiled,Tiled (bản đồ .tmj + tileset .tsj),Tiled (.tmj map + .tsj tilesets)
+UiStrings.Export_EngineTiledTip,"Ghi thêm các lớp tilemap thành bản đồ JSON của Tiled (.tmj) kèm tileset (.tsj + PNG sheet ô). Tầng dạng lưới thành lớp ô, còn tầng tự do thành các đối tượng ô trên lớp đối tượng; lật, xoay, ô hoạt ảnh và ô lớn đều được giữ. Mở được trong Tiled 1.10 trở lên và trong các engine đọc JSON của Tiled (Phaser và các engine khác).","Also writes the tilemap layers as a Tiled JSON map (.tmj) with tilesets (.tsj + tile sheet PNG). Grid floors become tile layers and free floors become tile objects on object layers; flips, rotation, animated tiles and large tiles carry over. Opens in Tiled 1.10 or later and in engines that read Tiled JSON (Phaser and others)."
+UiStrings.Export_TilemapGroup,Tilemap,Tilemap
+UiStrings.Export_Tilemap,Xuất cả tilemap,Also export tilemaps
+UiStrings.Export_TilemapUnityTip,"Ghi thêm các lớp tilemap thành Tilemap của Unity: các PNG sheet ô kèm sprite (.meta), một tài nguyên ô (.asset) cho mỗi tileset, và một prefab (tên sheet + _tilemap.prefab) có một Grid và mỗi tầng một Tilemap.","Also writes the tilemap layers as a Unity Tilemap: tile sheet PNGs with sprites (.meta), a tile asset (.asset) per tileset, and a prefab (sheet name + _tilemap.prefab) with a Grid and one Tilemap per floor."
+UiStrings.Export_TilemapGodotTip,"Ghi thêm các lớp tilemap thành tilemap của Godot: các PNG sheet ô, một tài nguyên TileSet (tên sheet + _tileset.tres) và một scene (tên sheet + _tilemap.tscn) với mỗi tầng một TileMapLayer. Godot 4.3 trở lên.","Also writes the tilemap layers as a Godot tilemap: tile sheet PNGs, a TileSet resource (sheet name + _tileset.tres) and a scene (sheet name + _tilemap.tscn) with one TileMapLayer per floor. Godot 4.3 or later."
+UiStrings.Export_TilemapNone,Tài liệu này không có lớp tilemap nào.,This document has no tilemap layer.
+UiStrings.Export_TilePadding,Lề trong của ô,Tile padding
+UiStrings.Export_TileExtrude,Kéo dài mép,Extrude edges
+UiStrings.Export_TileExtrudeTip,"Lấp phần lề trong bằng các điểm ảnh ở mép của từng ô thay vì để trong suốt, để không lộ đường nối giữa các ô khi engine phóng to thu nhỏ bản đồ hoặc camera di chuyển.","Fills the padding with the edge pixels of each tile instead of leaving it transparent, so no seams show between tiles when the engine scales the map or the camera moves."
+UiStrings.Export_TilePaddingInfo,"Lề trong (px) chừa quanh mỗi ô trên sheet ô. Nếu màu từ các ô bên cạnh bị lem sang khi engine phóng to thu nhỏ hoặc cuộn bản đồ, hãy đặt 1–2 px và bật ""Kéo dài mép"". Lề của sheet bằng giá trị này và khoảng cách giữa các ô gấp đôi giá trị này; cả hai được ghi vào tệp tileset để engine đọc. 0 thì xếp các ô sát mép nhau.","Padding (px) kept around each tile on the tile sheet. If colors bleed from neighboring tiles when the engine scales the map or scrolls, set 1–2 px and turn on ""Extrude edges"". The sheet margin equals this value and the spacing between tiles is twice this value; both are written to the tileset file so the engine reads them. 0 packs tiles edge to edge."
+UiStrings.Export_TilemapUnityNote,"Ô hoạt ảnh được ghi thành AnimatedTile của gói 2D Tilemap Extras. Nếu dự án Unity không có gói đó, chúng được ghi thành ô thường hiển thị hình đầu tiên.","Animated tiles are written as AnimatedTile from the 2D Tilemap Extras package. If the Unity project does not have that package, they are written as plain tiles showing the first image."
+UiStrings.Export_TilemapGodotNote,Mở được trong Godot 4.3 trở lên. Quy tắc ô tự động và hình dạng va chạm không được xuất (bản đồ chứa các ô kết quả).,Opens in Godot 4.3 or later. Auto tile rules and collision shapes are not exported (the map contains the resulting tiles).
+UiStrings.Export_TilemapTiledNote,Sheet hình ảnh được xuất như thường lệ. Quy tắc ô tự động và hình dạng va chạm không được xuất (bản đồ chứa các ô kết quả).,The image sheet is exported as usual. Auto tile rules and collision shapes are not exported (the map contains the resulting tiles).
+UiStrings.Export_TilemapMoreFiles,và {count} tệp nữa,and {count} more
+UiStrings.TilesetExport_Button,Xuất tileset…,Export tileset…
+UiStrings.TilesetExport_ButtonTip,"Chỉ xuất tileset này thành các tệp tileset của Tiled, Godot hoặc Unity (kèm PNG sheet ô). Để xuất cả bản đồ, hãy bật xuất tilemap trong Tệp > Xuất.","Exports just this tileset as Tiled, Godot or Unity tileset files (with tile sheet PNGs). To export maps too, turn on tilemap export in File > Export."
+UiStrings.TilesetExport_Title,Xuất tileset,Export Tileset
+UiStrings.TilesetExport_Ok,Xuất,Export
+UiStrings.TilesetExport_Format,Định dạng,Format
+UiStrings.TilesetExport_Tiled,Tileset Tiled (.tsj),Tiled tileset (.tsj)
+UiStrings.TilesetExport_TiledTip,Ghi một tileset JSON của Tiled (.tsj) cho mỗi PNG sheet ô. Các ô có kích thước khác nhau được đưa vào sheet riêng.,Writes a Tiled JSON tileset (.tsj) for each tile sheet PNG. Tiles of different sizes go to separate sheets.
+UiStrings.TilesetExport_Godot,TileSet Godot (.tres),Godot TileSet (.tres)
+UiStrings.TilesetExport_GodotTip,Ghi các PNG sheet ô và một tài nguyên TileSet (.tres) dùng chúng. Godot 4.3 trở lên.,Writes the tile sheet PNGs and one TileSet resource (.tres) that uses them. Godot 4.3 or later.
+UiStrings.TilesetExport_Unity,Ô Unity (.asset),Unity tiles (.asset)
+UiStrings.TilesetExport_UnityTip,Ghi các PNG sheet ô kèm sprite (.meta) và một tài nguyên ô (.asset) chứa một Tile cho mỗi ô. Hãy chọn một thư mục bên trong thư mục Assets của dự án Unity.,Writes the tile sheet PNGs with sprites (.meta) and a tile asset (.asset) holding a Tile for each tile. Choose a folder inside the Assets folder of a Unity project.
+UiStrings.TilesetExport_Sheet,Sheet ô,Tile sheet
+UiStrings.TilesetExport_Folder,Thư mục đích,Destination folder
+UiStrings.TilesetExport_Browse,Chọn thư mục…,Choose folder…
+UiStrings.TilesetExport_NoFolder,Hãy chọn một thư mục.,Choose a folder.
+UiStrings.TilesetExport_Done,"Đã xuất {count} tệp.
+{folder}","Exported {count} files.
+{folder}"
+UiStrings.Psd_FileFilter,Tài liệu Photoshop,Photoshop documents
+UiStrings.Psd_Opened,"Đã mở {name}: {layers} lớp, {width}×{height}","Opened {name}: {layers} layer(s), {width}×{height}"
+UiStrings.Psd_WarningsIntro,Một số nội dung của {name} không thể nhập nguyên trạng.,Some content of {name} could not be imported as is.
+UiStrings.Region_WindowTitle,Vùng,Regions
+UiStrings.Region_ListGroup,Danh sách vùng,Region list
+UiStrings.Region_PropsGroup,Thuộc tính,Properties
+UiStrings.Region_FrameGroup,Khung hình này ({0}),This frame ({0})
+UiStrings.Region_KindBox,Hộp,Box
+UiStrings.Region_KindPoint,Điểm,Point
+UiStrings.Region_AddBoxTip,"Thêm vùng hộp: một hình chữ nhật, chẳng hạn hitbox. Vùng bắt đầu với một khóa ở khung hình này.",Add a box region: a rectangle such as a hitbox. It starts with one key on this frame.
+UiStrings.Region_AddPointTip,"Thêm vùng điểm: một điểm hành động, chẳng hạn đầu nòng súng hoặc bàn tay. Vùng bắt đầu với một khóa ở khung hình này.",Add a point region: an action point such as a muzzle or a hand. It starts with one key on this frame.
+UiStrings.Region_Delete,Xóa vùng,Delete region
+UiStrings.Region_DeleteTip,Xóa vùng đã chọn cùng các khóa của nó ở mọi khung hình.,Deletes the selected region with its keys on every frame.
+UiStrings.Region_MoveUp,Chuyển lên,Move up
+UiStrings.Region_MoveDown,Chuyển xuống,Move down
+UiStrings.Region_MoveTip,Đổi thứ tự trong danh sách. Tệp xuất liệt kê các vùng theo thứ tự này.,Changes the list order. Exported files list regions in this order.
+UiStrings.Region_Name,Tên,Name
+UiStrings.Region_Kind,Loại,Kind
+UiStrings.Region_Color,Màu,Color
+UiStrings.Region_ColorTip,Màu được vẽ trên canvas. Cũng được xuất thành color trong JSON định dạng Aseprite và thành màu gỡ lỗi trong scene Godot.,The color drawn on the canvas. Also exported as color in Aseprite-format JSON and as the debug color in Godot scenes.
+UiStrings.Region_UserData,Dữ liệu người dùng,User data
+UiStrings.Region_UserDataTip,Văn bản tự do để mã game của bạn đọc (ví dụ damage=3). Được xuất thành data trong JSON định dạng Aseprite.,Free text for your game code to read (for example damage=3). Exported as data in Aseprite-format JSON.
+UiStrings.Region_Position,Vị trí,Position
+UiStrings.Region_Size,Kích thước,Size
+UiStrings.Region_Center,Phần giữa 9-slice,9-slice center
+UiStrings.Region_CenterTip,"Phần giữa co giãn khi hộp được dùng làm 9-slice. Đặt bằng các viền đo từ bốn cạnh (L, R, T, B). Được xuất thành center trong JSON định dạng Aseprite.","The stretching center when the box is used as a 9-slice. Set it as borders measured from the four sides (L, R, T, B). Exported as center in Aseprite-format JSON."
+UiStrings.Region_Pivot,Điểm xoay,Pivot
+UiStrings.Region_PivotTip,Điểm tham chiếu đo từ góc trên bên trái của hộp. Được xuất thành pivot trong JSON định dạng Aseprite.,A reference point measured from the box's top-left corner. Exported as pivot in Aseprite-format JSON.
+UiStrings.Region_AddKey,Thêm khóa ở khung hình này,Add key on this frame
+UiStrings.Region_AddKeyTip,"Thêm một khóa ở khung hình này. Hình dạng của một khóa kéo dài đến khóa kế tiếp, nên sau khi thêm, các chỉnh sửa chỉ thay đổi vùng từ khung hình này trở đi.","Adds a key on this frame. A key's shape lasts until the next key, so after adding one, edits change the region from this frame on only."
+UiStrings.Region_RemoveKey,Xóa khóa,Remove key
+UiStrings.Region_RemoveKeyTip,Xóa khóa ở khung hình này. Từ đây hình dạng của khóa trước đó sẽ tiếp tục.,Removes the key on this frame. From here the previous key's shape continues.
+UiStrings.Region_EmptyKey,Không có từ khung hình này,None from this frame
+UiStrings.Region_EmptyKeyTip,Thêm một khóa 'không có' ở khung hình này. Vùng sẽ vắng mặt cho đến khóa kế tiếp (ví dụ hitbox chỉ tồn tại ở các khung hình tấn công).,"Adds a 'none' key on this frame. The region is absent until the next key (a hitbox that exists only on attack frames, for example)."
+UiStrings.Region_Keys,Khung hình có khóa: {0},Frames with keys: {0}
+UiStrings.Region_KeysNone,"Không có khóa nào, nên vùng không xuất hiện ở khung hình nào.","No keys, so it appears on no frame."
+UiStrings.Region_Empty,"Chưa có vùng nào. Thêm bằng các nút bên dưới, hoặc kéo trên chỗ trống của canvas bằng công cụ Vùng.","No regions yet. Add one with the buttons below, or drag empty canvas space with the Region tool."
+UiStrings.Region_NoneSelected,"Chưa chọn vùng nào. Nhấp vào một vùng trên canvas, hoặc kéo trên chỗ trống để tạo vùng mới.","No region selected. Click a region on the canvas, or drag empty space to make a new one."
+UiStrings.Region_Close,Đóng,Close
+UiStrings.Region_StatusNone,Không có ở khung hình này,Not on this frame
+UiStrings.Region_StatusPoint,"Điểm ({0}, {1})","Point ({0}, {1})"
+UiStrings.Region_StatusBox,"({0}, {1}) {2}×{3}","({0}, {1}) {2}×{3}"
+UiStrings.Region_StatusKeyed,{0} · khóa,{0} · key
+UiStrings.Region_OptionsTitle,Vùng,Region
+UiStrings.Region_OptionsInfo,"Đặt hitbox (hộp) và điểm hành động (điểm) theo từng khung hình.
+· Kéo trên chỗ trống để tạo vùng mới, kéo một vùng để di chuyển, kéo góc hoặc cạnh của hộp đã chọn để đổi kích thước (bắt dính vào lưới điểm ảnh)
+· Hình dạng của một khóa kéo dài đến khóa kế tiếp. Để đổi hình dạng ở khung hình khác, hãy thêm khóa ở đó trước.
+· Phím mũi tên di chuyển vùng đã chọn 1px (Shift 8px).
+· Xuất: meta.slices trong JSON định dạng Aseprite, BoxCollider2D và đối tượng rỗng trong prefab Unity, Area2D và Marker2D trong scene Godot","Places hitboxes (boxes) and action points (points) per frame.
+· Drag empty space for a new region, drag a region to move it, drag a selected box's corners or sides to resize it (snaps to the pixel grid)
+· A key's shape lasts until the next key. To change the shape on another frame, add a key there first.
+· Arrow keys move the selected region by 1px (Shift 8px).
+· Export: meta.slices in Aseprite-format JSON, BoxCollider2D and empty objects in Unity prefabs, Area2D and Marker2D in Godot scenes"
+UiStrings.Region_NewKind,Vùng mới,New region
+UiStrings.Region_NewBoxTip,Kéo trên chỗ trống sẽ tạo vùng hộp.,Dragging empty space makes a box region.
+UiStrings.Region_NewPointTip,Nhấp vào chỗ trống sẽ tạo vùng điểm.,Clicking empty space makes a point region.
+UiStrings.Region_OpenList,Danh sách vùng…,Region list…
+UiStrings.Region_OpenListTip,"Mở cửa sổ Vùng: sửa tên, loại, màu, dữ liệu người dùng và tọa độ chính xác.","Opens the Regions window: edit name, kind, color, user data, and exact coordinates."
+UiStrings.UserData_LayerMenu,Dữ liệu người dùng…,User data…
+UiStrings.UserData_LayerTitle,Dữ liệu người dùng — {0},User data — {0}
+UiStrings.UserData_Prompt,"Văn bản tự do để mã game của bạn đọc. Được xuất thành data trong JSON định dạng Aseprite; để trống để xóa.","Free text for your game code to read. Exported as data in Aseprite-format JSON; leave it empty to remove it."
+UiStrings.AnimEvent_Row,Sự kiện,Events
+UiStrings.AnimEvent_Group,Mốc sự kiện,Event marker
+UiStrings.AnimEvent_Add,Thêm mốc sự kiện,Add event marker
+UiStrings.AnimEvent_AddSound,Thêm mốc âm thanh…,Add sound marker…
+UiStrings.AnimEvent_AddTip,"Thêm một mốc sự kiện ở khung hình hiện tại. Khi xuất sang Unity hoặc Godot, hoạt ảnh sẽ báo cho mã game của bạn tên và giá trị của mốc khi chạy qua khung hình đó. Bạn cũng có thể nhấp đúp vào chỗ trống trên hàng sự kiện ở đầu dòng thời gian, hoặc nhấp chuột phải vào hàng đó để thêm mốc âm thanh.","Adds an event marker at the current frame. When exported to Unity or Godot, the animation tells your game code the marker's name and value as it passes that frame. You can also double-click an empty spot of the event row at the top of the timeline, or right-click the row to add a sound marker."
+UiStrings.AnimEvent_SoundPreviewTip,"Phát âm thanh của các mốc âm thanh trong khi phát lại. Khi tắt, các mốc vẫn sáng lên nhưng không phát tiếng. Định dạng nghe được tùy vào máy tính (WAV trên Windows, WAV và MP3 trên macOS, WAV và OGG trên Linux).","Plays the sounds of sound markers during playback. When off, markers still light up but stay silent. The formats you can hear depend on the computer (WAV on Windows, WAV and MP3 on macOS, WAV and OGG on Linux)."
+UiStrings.AnimEvent_Kind,Loại,Kind
+UiStrings.AnimEvent_KindEvent,Sự kiện,Event
+UiStrings.AnimEvent_KindSound,Âm thanh,Sound
+UiStrings.AnimEvent_Value,Giá trị,Value
+UiStrings.AnimEvent_ValueNone,Không,None
+UiStrings.AnimEvent_ValueText,Văn bản,Text
+UiStrings.AnimEvent_ValueInt,Số nguyên,Integer
+UiStrings.AnimEvent_ValueFloat,Số thập phân,Decimal
+UiStrings.AnimEvent_Sound,Tệp âm thanh,Sound file
+UiStrings.AnimEvent_PickSound,Chọn tệp âm thanh,Choose sound file
+UiStrings.AnimEvent_PickSoundTip,"Chọn một tệp WAV, OGG hoặc MP3. Tệp được sao chép vào thư mục xuất khi bạn xuất sang Unity hoặc Godot.","Choose a WAV, OGG or MP3 file. It is copied into the export folder when you export to Unity or Godot."
+UiStrings.AnimEvent_PlaySound,Phát âm thanh,Play the sound
+UiStrings.AnimEvent_Delete,Xóa mốc,Delete markers
+UiStrings.AnimEvent_DeleteTip,Xóa các mốc đã chọn (giống phím Delete).,Deletes the selected markers (same as the Delete key).
+UiStrings.AnimEvent_SelectAll,Chọn tất cả mốc,Select all markers
+UiStrings.AnimEvent_DeleteAll,Xóa tất cả mốc,Delete all markers
+UiStrings.AnimEvent_NameInfo,"Tên mà game engine nhận được. Unity: script nhận sự kiện được xuất kèm sẽ có một hàm mang tên này (ký tự không phải chữ cái, chữ số hay dấu gạch dưới sẽ thành dấu gạch dưới; tên mà Unity tự dùng, như Update, được thêm dấu gạch dưới ở cuối) và báo tên cùng giá trị qua EventFired và onEvent. Godot: nút gốc của scene phát tín hiệu anim_event(event_name, value) với tên và giá trị này. Mốc âm thanh để trống tên thì chỉ phát âm thanh; có tên thì còn được báo như một sự kiện.","The name the game engine receives. Unity: the receiver script exported alongside gets a function with this name (characters other than letters, digits and underscores become underscores; names Unity uses itself, like Update, get a trailing underscore) and reports the name and value through EventFired and onEvent. Godot: the scene's root node emits the anim_event(event_name, value) signal with this name and value. A sound marker with an empty name only plays its sound; with a name it is also reported as an event."
+UiStrings.AnimEvent_Unnamed,(chưa đặt tên),(unnamed)
+UiStrings.AnimEvent_NoSound,(không có tệp âm thanh),(no sound file)
+UiStrings.AnimEvent_NoSoundNote,"Hãy chọn một tệp âm thanh, nếu không mốc này sẽ không được xuất.","Choose a sound file, or this marker is not exported."
+UiStrings.AnimEvent_SoundMissing,Không tìm thấy tệp âm thanh. Xuất sang Unity hoặc Godot sẽ thất bại cho đến khi bạn chọn lại.,The sound file can't be found. Exporting to Unity or Godot fails until you choose it again.
+UiStrings.AnimEvent_SoundFormat,"Đây không phải định dạng mà cả Unity lẫn Godot đều đọc được (WAV, OGG, MP3), nên không thể xuất.","This is not a format both Unity and Godot read (WAV, OGG, MP3), so it can't be exported."
+UiStrings.AnimEvent_NoPreview,Không thể nghe thử định dạng này trên máy tính này. Tệp vẫn được xuất nguyên trạng.,This format can't be previewed on this computer. It is still exported as is.
+UiStrings.AnimEvent_NameMissing,Sự kiện không có tên sẽ không được xuất.,An event without a name is not exported.
+UiStrings.Timelapse_Title,Timelapse,Timelapse
+UiStrings.Timelapse_PrefsRecord,Ghi timelapse trong tài liệu mới,Record a timelapse in new documents
+UiStrings.Timelapse_PrefsInfo,"Ghi lại quá trình vẽ trong các tài liệu bạn tạo mới hoặc mở từ tệp hình ảnh. Mỗi lần tài liệu thay đổi, một ảnh chụp của khung hình đang sửa được giữ lại, và ảnh chụp của các thao tác đã hoàn tác sẽ bị loại. Bản ghi được lưu bên trong tệp dự án (.chickxel) — tối đa {shots} ảnh chụp và {megabytes} MB; vượt quá thì cứ cách một ảnh lại bỏ một ảnh — và không nằm trong tệp chỉnh sửa được tải lên thư viện. Xuất thành GIF, APNG hoặc MP4 từ Tệp > Xuất timelapse…, ở đó bạn cũng có thể bật tắt việc ghi hoặc xóa bản ghi cho từng tài liệu. Các tệp dự án bạn đã lưu từ trước chỉ ghi sau khi bạn bật ở đó.","Records the drawing process in documents you create or open from an image file. Each time the document changes, one shot of the frame being edited is kept, and shots of undone actions are removed. The recording is saved inside the project file (.chickxel) — up to {shots} shots and {megabytes} MB; beyond that every other shot is dropped — and is not included in the editable file uploaded to the gallery. Export it as GIF, APNG or MP4 from File > Export Timelapse…, where you can also turn recording on or off or clear it for each document. Project files you already saved record only after you turn it on there."
+UiStrings.Timelapse_ExportTitle,Xuất timelapse,Export Timelapse
+UiStrings.Timelapse_RecordGroup,Ghi,Recording
+UiStrings.Timelapse_RecordThis,Ghi lại quá trình vẽ của tài liệu này,Record this document's drawing process
+UiStrings.Timelapse_RecordInfo,"Khi bật, một ảnh chụp của khung hình đang sửa được giữ lại mỗi lần tài liệu thay đổi (nét vẽ, dán, biến đổi, thao tác với lớp, v.v.). Không giữ gì khi hình không đổi, và hoàn tác một thao tác sẽ loại các ảnh chụp của nó (làm lại sẽ đưa chúng trở lại). Bản ghi được lưu bên trong tệp dự án — tối đa {shots} ảnh chụp và {megabytes} MB; vượt quá thì cứ cách một ảnh lại bỏ một ảnh và các ảnh sau được chụp thưa hơn để toàn bộ quá trình vẫn được ghi đều.","While this is on, one shot of the frame being edited is kept each time the document changes (strokes, pasting, transforms, layer operations and so on). Nothing is kept when the picture stays the same, and undoing an action removes its shots (redo brings them back). The recording is saved inside the project file — up to {shots} shots and {megabytes} MB; beyond that every other shot is dropped and later shots are taken less often so the whole process stays evenly covered."
+UiStrings.Timelapse_Shots,Đã ghi {count} ảnh chụp · {size},{count} shots recorded · {size}
+UiStrings.Timelapse_Clear,Xóa bản ghi,Clear recording
+UiStrings.Timelapse_ClearTip,Xóa toàn bộ bản ghi timelapse của tài liệu này. Không thể hoàn tác.,Deletes this document's whole timelapse recording. This can't be undone.
+UiStrings.Timelapse_ClearAsk,Xóa toàn bộ bản ghi timelapse của tài liệu này ({count} ảnh chụp)? Không thể hoàn tác.,Delete this document's whole timelapse recording ({count} shots)? This can't be undone.
+UiStrings.Timelapse_SpeedGroup,Tốc độ,Speed
+UiStrings.Timelapse_SpeedTotal,Tổng độ dài,Total length
+UiStrings.Timelapse_SpeedEach,Mỗi khung hình,Per frame
+UiStrings.Timelapse_SpeedInfo,"Tổng độ dài: dàn đều các ảnh chụp đã ghi trong khoảng thời gian đó (khi có nhiều thì chỉ dùng một phần; thời gian giữ khung hình cuối được cộng riêng). Mỗi khung hình: hiển thị mọi ảnh chụp đã ghi trong khoảng thời gian đó. Một khung hình không thể ngắn hơn {min} ms.","Total length: spreads the recorded shots evenly over that time (only some are used when there are many; the hold on the last frame is added separately). Per frame: shows every recorded shot for that long. A frame can't be shorter than {min} ms."
+UiStrings.Timelapse_Seconds,s,s
+UiStrings.Timelapse_Scale,Tỷ lệ,Scale
+UiStrings.Timelapse_ScaleTip,Mỗi điểm ảnh của hình vẽ thành bao nhiêu điểm ảnh (phóng to nguyên từng điểm ảnh). Cạnh dài hơn của kết quả bị giới hạn ở {max} px.,How many pixels each art pixel becomes (enlarged pixel for pixel). The longer side of the result is limited to {max} px.
+UiStrings.Timelapse_Hold,Giữ khung hình cuối,Hold last frame
+UiStrings.Timelapse_HoldTip,Hình hoàn chỉnh được giữ thêm bao lâu ở cuối,How much longer the finished picture stays at the end
+UiStrings.Timelapse_Background,Nền,Background
+UiStrings.Timelapse_BgTransparent,Trong suốt,Transparent
+UiStrings.Timelapse_BgColor,Màu,Color
+UiStrings.Timelapse_Mp4Info,"MP4 được tạo bằng ffmpeg (đặt đường dẫn của nó trong thẻ Video của Tùy chọn, hoặc cài đặt nó). Video không có độ trong suốt, nên màu nền sẽ lấp vào.","MP4 is made with ffmpeg (set its path on the Video tab of Preferences, or install it). Video has no transparency, so the background color fills it."
+UiStrings.Timelapse_GifInfo,"Khi có màu nền, GIF chỉ lưu phần thay đổi trong mỗi khung hình nên tệp nhỏ hơn nhiều. Nền trong suốt thì lưu toàn bộ hình trong mọi khung hình.","With a background color, a GIF stores only the part that changed in each frame, so the file is much smaller. A transparent background stores the whole picture in every frame."
+UiStrings.Timelapse_Summary,{frames} khung hình (đã ghi {shots} ảnh chụp) · {width}×{height} px · {seconds} s,{frames} frames ({shots} shots recorded) · {width}×{height} px · {seconds} s
+UiStrings.Timelapse_Empty,Chưa ghi được gì. Hãy bật ghi rồi vẽ để thu ảnh chụp.,Nothing is recorded yet. Turn recording on and draw to collect shots.
+UiStrings.Timelapse_Unreadable,{count} ảnh chụp không đọc được đã được thay bằng khung hình trước đó.,{count} unreadable shots were replaced with the previous frame.
+UiStrings.Timelapse_Progress,Đang ghi timelapse…,Writing the timelapse…
+MainStrings.Menu_Edit_ColorMode,Chế độ màu,Color mode
+MainStrings.Menu_Edit_ColorMode_Rgb,Màu RGB,RGB color
+MainStrings.Menu_Edit_ColorMode_Indexed,Màu chỉ mục…,Indexed color…
+MainStrings.Menu_Edit_ColorMode_Cleanup,Làm sạch bảng màu…,Clean up palette…
+MainStrings.Tool_Region_Name,Vùng,Region
+MainStrings.Tool_Region_Hint,"Hitbox và điểm hành động: kéo trên chỗ trống để tạo hộp hoặc điểm, kéo một vùng để di chuyển hoặc kéo góc để đổi kích thước · Nhấp chuột phải: menu khóa","Hitboxes and action points: drag empty space to make a box or point, drag a region to move it or a corner to resize it · Right-click: key menu"
+MainStrings.Bar_Regions,Vùng,Regions
+MainStrings.Bar_RegionsTip,Hiện vùng: hitbox và điểm hành động của khung hình này dưới dạng hộp và điểm có màu kèm tên,Show regions: this frame's hitboxes and action points as colored boxes and points with their names
+MainStrings.Menu_View_ShowRegions,Hiện vùng,Show regions
+MainStrings.Menu_FrameLayer_Regions,"Vùng (hitbox, điểm hành động)…","Regions (hitboxes, action points)…"
+MainStrings.Timelapse_Menu,Xuất timelapse…,Export Timelapse…
+CoreStrings.Aseprite_InvalidFile,"Không phải tệp Aseprite, hoặc phần đầu tệp bị hỏng.","Not an Aseprite file, or its header is damaged."
+CoreStrings.Aseprite_Truncated,Tệp Aseprite kết thúc bất ngờ (chưa được sao chép đầy đủ hoặc bị hỏng).,The Aseprite file ends unexpectedly (it was not copied completely or is damaged).
+CoreStrings.Aseprite_UnsupportedDepth,"Độ sâu màu không rõ trong tệp Aseprite: {depth} bit (chỉ mở được 32, 16 và 8 bit).","Unknown color depth in the Aseprite file: {depth} bits (only 32, 16 and 8 bits can be opened)."
+CoreStrings.Aseprite_InvalidSize,Không thể mở canvas Aseprite {width}×{height} (mỗi cạnh từ 1 đến {max} px).,An Aseprite canvas of {width}×{height} cannot be opened (each side 1 to {max} px).
+CoreStrings.Aseprite_NoFrames,Tệp Aseprite không có khung hình nào.,The Aseprite file has no frames.
+CoreStrings.Aseprite_InvalidFrame,Phần đầu của khung hình {frame} trong tệp Aseprite bị hỏng.,The header of frame {frame} in the Aseprite file is damaged.
+CoreStrings.Aseprite_InvalidChunk,Khung hình {frame} của tệp Aseprite chứa dữ liệu có độ dài không khớp.,Frame {frame} of the Aseprite file contains data whose length does not match.
+CoreStrings.Aseprite_PaletteTooLarge,Bảng màu Aseprite quá lớn: {count} màu (tối đa {max}).,The Aseprite palette is too large: {count} colors (up to {max}).
+CoreStrings.Aseprite_TooManyLayers,Tệp Aseprite có quá nhiều lớp (tối đa {max}).,The Aseprite file has too many layers (up to {max}).
+CoreStrings.Aseprite_TooDeep,Các nhóm trong tệp Aseprite lồng nhau quá sâu (tối đa {max} cấp).,The groups in the Aseprite file are nested too deeply (up to {max} levels).
+CoreStrings.Aseprite_CelTooLarge,Không thể mở cel hoặc ô {width}×{height} trong tệp Aseprite (mỗi cạnh tối đa {max} px).,A cel or tile of {width}×{height} in the Aseprite file cannot be opened (each side up to {max} px).
+CoreStrings.Aseprite_TooMuchData,Dữ liệu hình ảnh trong tệp Aseprite quá lớn (hơn {limit} MB khi giải nén).,The image data in the Aseprite file is too large (more than {limit} MB when unpacked).
+CoreStrings.Aseprite_BadImageData,Không thể giải nén dữ liệu hình ảnh của khung hình {frame} trong tệp Aseprite (dữ liệu nén bị hỏng hoặc không đầy đủ).,The image data of frame {frame} in the Aseprite file cannot be unpacked (the compressed data is damaged or incomplete).
+CoreStrings.Aseprite_DocumentTooLarge,"Tệp Aseprite này quá lớn để chuyển thành tài liệu (canvas {width}×{height}, tổng hình ảnh cel hơn {limit} MB).","This Aseprite file is too large to turn into a document (canvas {width}×{height}, cel images total more than {limit} MB)."
+CoreStrings.Aseprite_Warn_Indexed,Tài liệu màu chỉ mục đã được nhập thành màu RGBA (bảng màu {count} màu của nó chỉ còn lại trong các điểm ảnh).,The indexed-color document was imported as RGBA colors (its {count}-color palette remains only in the pixels).
+CoreStrings.Aseprite_Warn_BlendModes,{count} lớp có chế độ hòa trộn đã được nhập ở chế độ Bình thường: {names},{count} layer(s) with a blend mode were imported in Normal mode: {names}
+CoreStrings.Aseprite_Warn_Tilemaps,{count} lớp tilemap đã được trải thành điểm ảnh của lớp thường (liên kết với tileset không được giữ).,{count} tilemap layer(s) were expanded into normal layer pixels (the tileset link is not kept).
+CoreStrings.Aseprite_Warn_MissingTilesets,Các lớp tilemap bị để trống vì hình ảnh tileset không nằm trong tệp: {names},Tilemap layers left empty because the tileset image is not inside the file: {names}
+CoreStrings.Aseprite_Warn_ReferenceLayers,{count} lớp tham chiếu không được nhập.,{count} reference layer(s) were not imported.
+CoreStrings.Aseprite_Warn_ZIndex,Z-index của cel (thay đổi thứ tự vẽ theo từng khung hình) không được nhập. Các lớp được vẽ theo thứ tự lớp.,Cel z-index (per-frame draw order changes) was not imported. Layers are drawn in layer order.
+CoreStrings.Aseprite_Warn_PingPongReverse,Các thẻ qua lại đảo ngược đã được nhập thành qua lại: {names},Ping-pong reverse tags were imported as ping-pong: {names}
+CoreStrings.Aseprite_Warn_Repeats,Số lần lặp của thẻ không được nhập (đặt thành không lặp): {names},Tag repeat counts were not imported (set to no loop): {names}
+CoreStrings.Aseprite_Warn_Slices,{count} slice không được nhập.,{count} slice(s) were not imported.
+CoreStrings.Aseprite_Warn_UserData,{count} văn bản dữ liệu người dùng không được nhập.,{count} user data text(s) were not imported.
+CoreStrings.Aseprite_Warn_BrokenLinks,{count} cel liên kết trỏ đến cel không tồn tại đã bị để trống.,{count} linked cel(s) pointing to a missing cel were left empty.
+CoreStrings.Aseprite_Warn_Unsupported,{count} lớp hoặc cel ở định dạng mà phiên bản này không biết đã không được nhập.,{count} layer(s) or cel(s) in a format this version does not know were not imported.
+CoreStrings.Aseprite_Warn_PixelRatio,Tỷ lệ khung điểm ảnh {width}:{height} không được nhập (điểm ảnh được hiển thị vuông).,The pixel aspect ratio {width}:{height} was not imported (pixels are shown square).
+CoreStrings.Aseprite_Warn_ColorProfile,Hồ sơ màu (ICC hoặc gamma) không được áp dụng. Giá trị màu được dùng đúng như ghi trong tệp.,The color profile (ICC or gamma) was not applied. Color values are used as written in the file.
+CoreStrings.Psd_InvalidFile,Đây không phải tệp PSD.,This is not a PSD file.
+CoreStrings.Psd_UnsupportedVersion,Phiên bản PSD không được hỗ trợ: {version},Unsupported PSD version: {version}
+CoreStrings.Psd_Truncated,Dữ liệu PSD kết thúc bất ngờ.,The PSD data ends unexpectedly.
+CoreStrings.Psd_InvalidHeader,Phần đầu PSD không hợp lệ.,The PSD header is invalid.
+CoreStrings.Psd_ImageTooLarge,Hình ảnh quá lớn: {width}x{height} (tối đa {max} mỗi cạnh),The image is too large: {width}x{height} (up to {max} per side)
+CoreStrings.Psd_UnsupportedColorMode,Chế độ màu PSD không được hỗ trợ: {mode},Unsupported PSD color mode: {mode}
+CoreStrings.Psd_UnsupportedDepth,Độ sâu bit PSD không được hỗ trợ: {depth},Unsupported PSD bit depth: {depth}
+CoreStrings.Psd_TooManyLayers,Quá nhiều lớp: {count} (tối đa {max}),Too many layers: {count} (up to {max})
+CoreStrings.Psd_InvalidLayer,Bản ghi lớp {index} không hợp lệ.,Layer record {index} is invalid.
+CoreStrings.Psd_ChannelLength,Độ dài kênh của lớp '{name}' không khớp với kích thước hình ảnh của nó.,The channel length of layer '{name}' does not match its image size.
+CoreStrings.Psd_BadCompression,Phương thức nén PSD không được hỗ trợ: {value},Unsupported PSD compression method: {value}
+CoreStrings.Psd_BadRle,Dữ liệu hình ảnh nén RLE không hợp lệ.,The RLE-compressed image data is invalid.
+CoreStrings.Psd_BadZip,Dữ liệu hình ảnh nén ZIP không hợp lệ.,The ZIP-compressed image data is invalid.
+CoreStrings.Psd_TooManyPixels,Hình ảnh của các lớp quá lớn: tổng cộng {pixels} điểm ảnh (tối đa {max}),The layer images are too large: {pixels} pixels in total (up to {max})
+CoreStrings.Psd_NoImage,PSD không có hình ảnh nào để đọc.,The PSD has no image to read.
+CoreStrings.Psd_WarnColorMode,Màu {mode} đã được chuyển sang RGB mà không có hồ sơ màu. Màu và việc hòa trộn bán trong suốt có thể khác với bản gốc.,{mode} colors were converted to RGB without a color profile. Colors and translucent blending may differ from the original.
+CoreStrings.Psd_WarnDepth,Các kênh {depth} bit đã được giảm xuống 8 bit.,{depth}-bit channels were reduced to 8 bits.
+CoreStrings.Psd_WarnDepth32,Màu 32 bit (HDR) đã được giảm xuống 8 bit. Việc hòa trộn bán trong suốt có thể khác với bản gốc.,32-bit (HDR) colors were reduced to 8 bits. Translucent blending may differ from the original.
+CoreStrings.Psd_WarnClipping,{count} lớp mặt nạ cắt đã được nhập mà không cắt.,{count} clipping-mask layer(s) were imported without clipping.
+CoreStrings.Psd_WarnMasks,{count} mặt nạ lớp không được áp dụng.,{count} layer mask(s) were not applied.
+CoreStrings.Psd_WarnVectorMasks,{count} mặt nạ vector không được áp dụng.,{count} vector mask(s) were not applied.
+CoreStrings.Psd_WarnEffects,{count} lớp có kiểu lớp đã được nhập mà không kèm kiểu.,{count} layer(s) with layer styles were imported without the styles.
+CoreStrings.Psd_WarnAdjustments,{count} lớp điều chỉnh không được nhập.,{count} adjustment layer(s) were not imported.
+CoreStrings.Psd_WarnNoPixels,"{count} lớp không có điểm ảnh (tô, hình dạng, v.v.) không được nhập.","{count} layer(s) without pixels (fill, shape, etc.) were not imported."
+CoreStrings.Psd_WarnText,{count} lớp văn bản đã được nhập thành điểm ảnh (không thể sửa văn bản).,{count} text layer(s) were imported as pixels (the text cannot be edited).
+CoreStrings.Psd_WarnSmartObjects,{count} đối tượng thông minh đã được nhập thành điểm ảnh.,{count} smart object(s) were imported as pixels.
+CoreStrings.Psd_WarnCropped,Phần nằm quá xa bên ngoài của {count} lớp đã bị cắt bỏ.,The far-outside parts of {count} layer(s) were cropped.
+CoreStrings.Psd_WarnExtraChannels,{count} kênh alpha/màu đốm không được nhập.,{count} alpha/spot channel(s) were not imported.
+CoreStrings.Psd_WarnTight,"Tài liệu lớn, nên mọi lớp đã được nhập thành lớp có vị trí (kích thước theo vùng riêng của lớp).","The document is large, so every layer was imported as a positioned layer (its own area size)."
+CoreStrings.EngineImport_UnknownFile,Không phải tệp hoạt ảnh engine: {name},Not an engine animation file: {name}
+CoreStrings.EngineImport_FileMissing,Không tìm thấy tệp: {name},File not found: {name}
+CoreStrings.EngineImport_FileTooLarge,Tệp quá lớn: {name},The file is too large: {name}
+CoreStrings.EngineImport_UnityNotText,"Không đọc được tệp mà Unity lưu ở dạng nhị phân: {name}. Trong Unity, hãy đặt Project Settings > Editor > Asset Serialization thành Force Text rồi lưu lại.","Files that Unity saved in binary form can't be read: {name}. In Unity, set Project Settings > Editor > Asset Serialization to Force Text and save again."
+CoreStrings.EngineImport_NoObjects,Không có đối tượng nào: {name},There are no objects: {name}
+CoreStrings.EngineImport_NoClip,Không phải clip hoạt ảnh: {name},Not an animation clip: {name}
+CoreStrings.EngineImport_TooManyObjects,"Có quá nhiều đối tượng, hoặc cây phân cấp quá sâu.","There are too many objects, or the hierarchy is too deep."
+CoreStrings.EngineImport_TooManyAnimations,Có quá nhiều hoạt ảnh.,There are too many animations.
+CoreStrings.EngineImport_TooManyKeys,Có quá nhiều khóa: {name},There are too many keys: {name}
+CoreStrings.EngineImport_TooManyPictures,"Có quá nhiều hình, hoặc hình quá lớn.","There are too many pictures, or they are too large."
+CoreStrings.EngineImport_TooLong,Hoạt ảnh quá dài.,The animation is too long.
+CoreStrings.EngineImport_GodotSyntax,Không đọc được scene Godot (dòng {line}).,The Godot scene can't be read (line {line}).
+CoreStrings.EngineImport_GodotNotScene,Không phải scene dạng văn bản của Godot (.tscn): {name},Not a Godot text scene (.tscn): {name}
+CoreStrings.EngineImport_GodotOldFormat,Chỉ mở được scene do Godot 4 lưu: {name},Only scenes saved by Godot 4 can be opened: {name}
+CoreStrings.EngineImport_Warning_TextureMissing,"Không tìm thấy tệp hình, để trống: {name}","Picture file not found, left empty: {name}"
+CoreStrings.EngineImport_Warning_TextureUnreadable,"Không đọc được tệp, để trống: {name}","The file can't be read, left empty: {name}"
+CoreStrings.EngineImport_Warning_SpriteMissing,"Không tìm thấy sprite, để trống: {guid}","Sprite not found, left empty: {guid}"
+CoreStrings.EngineImport_Warning_PixelsPerUnit,Các sprite có Pixels Per Unit khác ({from}) đã được đổi kích thước theo đơn vị của scene ({to}).,Sprites with a different Pixels Per Unit ({from}) were resized to the scene's unit ({to}).
+CoreStrings.EngineImport_Warning_Tint,Màu sprite (tint) không được nhập (chỉ nhập độ mờ đục).,Sprite color (tint) is not imported (opacity only).
+CoreStrings.EngineImport_Warning_DrawMode,Chế độ vẽ Sliced và Tiled được nhập thành sprite thường.,Sliced and Tiled draw modes are imported as plain sprites.
+CoreStrings.EngineImport_Warning_NestedPrefab,"Prefab và scene lồng nhau (VFX, v.v.) bị bỏ qua: {name}",Nested prefabs and scenes (VFX and so on) are skipped: {name}
+CoreStrings.EngineImport_Warning_Particles,Hạt và vệt bị bỏ qua.,Particles and trails are skipped.
+CoreStrings.EngineImport_Warning_Mesh,Lưới 3D bị bỏ qua.,3D meshes are skipped.
+CoreStrings.EngineImport_Warning_Skinning,Skinning bằng xương (Sprite Skin) bị bỏ qua. Sprite được nhập mà không biến dạng.,Bone skinning (Sprite Skin) is skipped. Sprites are imported without deformation.
+CoreStrings.EngineImport_Warning_OtherAnimators,Có nhiều Animator. Chỉ nhập cái đầu tiên: {name},There are several Animators. Only the first is imported: {name}
+CoreStrings.EngineImport_Warning_BlendTree,Blend tree được nhập thành mỗi clip một hoạt ảnh.,Blend trees are imported as one animation per clip.
+CoreStrings.EngineImport_Warning_Curve,Không được nhập: {name},Not imported: {name}
+CoreStrings.EngineImport_Warning_Script,Đường cong trên thuộc tính của script bị bỏ qua.,Curves on script properties are skipped.
+CoreStrings.EngineImport_Warning_Humanoid,Hoạt ảnh Humanoid bị bỏ qua.,Humanoid animation is skipped.
+CoreStrings.EngineImport_Warning_NoPrefab,"Không tìm thấy prefab nào dùng clip này, nên chỉ tạo các đối tượng có tên trong đường cong (tư thế ban đầu và sprite lấy từ đường cong).","No prefab using this clip was found, so only the objects named in the curves were created (starting pose and sprites come from the curves)."
+CoreStrings.EngineImport_Warning_ClipMissing,Không đọc được clip nên bỏ qua: {name},The clip can't be read and is skipped: {name}
+CoreStrings.EngineImport_Warning_ObjectMissing,"Đối tượng mà đường cong trỏ tới không tồn tại, bỏ qua: {path}","The object a curve points to doesn't exist, skipped: {path}"
+CoreStrings.EngineImport_Warning_NoAnimations,"Không có hoạt ảnh nào, nên chỉ nhập các đối tượng.","There is no animation, so only the objects were imported."
+CoreStrings.EngineImport_Warning_OutsideProject,Tệp ngoài dự án không được đọc: {path},Files outside the project are not read: {path}
+CoreStrings.EngineImport_Warning_Texture,Loại texture không được nhập: {type},Texture type not imported: {type}
+CoreStrings.EngineImport_Warning_NodeType,Các nút không vẽ được sẽ được nhập thành đối tượng rỗng: {type},Nodes that can't be drawn are imported as empty objects: {type}
+CoreStrings.EngineImport_Warning_ExternalAnimations,Hoạt ảnh lưu trong tệp ngoài scene không được nhập.,Animations saved in files outside the scene are not imported.
+DomainStrings.Blend_Change,"Hòa trộn, cắt và mặt nạ của lớp","Layer blending, clipping and mask"
+DomainStrings.Blend_AddMask,Thêm mặt nạ,Add mask
+DomainStrings.Blend_MaskLayerName,Mặt nạ {layer},{layer} mask
+DomainStrings.Blend_NoMaskInAutoLayout,Không thể thêm mặt nạ bên trong lớp tự động sắp xếp các lớp con. Hãy tắt bố cục tự động trước.,You can't add a mask inside a layer that arranges its children automatically. Turn off auto layout first.
+DomainStrings.Indexed_ConvertToIndexed,Chuyển sang màu chỉ mục,Convert to indexed color
+DomainStrings.Indexed_ConvertToRgba,Chuyển sang màu RGB,Convert to RGB color
+DomainStrings.Indexed_ChangeColor,Đổi màu bảng màu,Change palette color
+DomainStrings.Indexed_AddColor,Thêm màu bảng màu,Add palette color
+DomainStrings.Indexed_RemoveColor,Xóa màu bảng màu,Remove palette color
+DomainStrings.Indexed_MoveColor,Sắp xếp lại bảng màu,Reorder palette
+DomainStrings.Indexed_SetPalette,Đổi bảng màu tài liệu,Change document palette
+DomainStrings.Indexed_MergeColors,Gộp màu bảng màu,Merge palette colors
+DomainStrings.Indexed_RemoveUnused,Xóa màu bảng màu chưa dùng,Remove unused palette colors
+DomainStrings.Indexed_PaletteFull,Bảng màu tài liệu chứa tối đa {max} màu.,The document palette holds up to {max} colors.
+DomainStrings.Indexed_DuplicateColor,Màu đó đã có trong bảng màu tài liệu.,That color is already in the document palette.
+DomainStrings.Indexed_NeedOneColor,"Ở chế độ màu chỉ mục, bảng màu tài liệu cần ít nhất một màu.",The document palette needs at least one color in indexed color mode.
+DomainStrings.Indexed_PngNoRoom,"Bảng màu {colors} màu cộng thêm một mục trong suốt vượt quá 256 mục, nên không thể ghi thành PNG chỉ mục.","A palette of {colors} colors plus a transparent entry exceeds 256 entries, so it cannot be written as an indexed PNG."
+DomainStrings.TileExport_SheetTooLarge,"Sheet ô của tileset ""{name}"" quá lớn (tối đa {max}px mỗi cạnh).","The tile sheet of tileset ""{name}"" is too large (up to {max}px per side)."
+DomainStrings.TileExport_ObjectLayer,{floor} · đối tượng,{floor} · objects
+DomainStrings.TileExport_GodotRange,"Các ô trên lớp ""{layer}"" nằm ngoài phạm vi ô của tilemap Godot (-32768 đến 32767).","Tiles on layer ""{layer}"" are outside the cell range of a Godot tilemap (-32768 to 32767)."
+DomainStrings.Region_Add,Thêm vùng,Add region
+DomainStrings.Region_Edit,Sửa vùng,Edit region
+DomainStrings.Region_Delete,Xóa vùng,Delete region
+DomainStrings.Region_Move,Sắp xếp lại vùng,Reorder region
+DomainStrings.Region_SetKey,Thêm khóa vùng,Add region key
+DomainStrings.Region_RemoveKey,Xóa khóa vùng,Remove region key
+DomainStrings.Region_Shape,Đổi hình dạng vùng,Change region shape
+DomainStrings.Region_UserData,Dữ liệu người dùng,User data
+DomainStrings.Region_EmptyName,Tên vùng đang trống.,Region name is empty.
+DomainStrings.Region_DuplicateName,Đã có vùng mang tên này: {name},A region with this name already exists: {name}
+DomainStrings.Region_TooMany,Một tài liệu có thể có tối đa {max} vùng.,A document can have up to {max} regions.
+DomainStrings.Region_BadFileEntries,Đã loại {count} mục vùng không đọc được khỏi tệp.,Removed {count} unreadable region entries from the file.
+DomainStrings.AnimEvent_SoundMissing,Không tìm thấy tệp âm thanh của một mốc âm thanh: {path},Couldn't find the sound file of a sound marker: {path}
+DomainStrings.AnimEvent_SoundFormat,"Mốc âm thanh chỉ dùng được tệp wav, ogg hoặc mp3: {path}","Sound markers can only use wav, ogg or mp3 files: {path}"
+DomainStrings.Timelapse_IndexUnreadable,"Không đọc được bản ghi timelapse, nên tệp được mở mà không có nó (hình vẽ không thay đổi).","Couldn't read the timelapse recording, so the file opens without it (the artwork is unchanged)."
+DomainStrings.Timelapse_ShotsSkipped,Đã bỏ qua {count} ảnh chụp không đọc được trong bản ghi timelapse.,Skipped {count} unreadable shots in the timelapse recording.
+UiStrings.Anim_UnitySourceIntro,"Khi xuất sang Unity, các hình trỏ tới sprite do tệp nguồn xuất ra. Một số hình chưa tìm thấy trong các tệp nguồn. Hãy chọn xuất chúng từ tệp nguồn hay gom chúng về phía hoạt ảnh.","When exporting to Unity, the pictures point at the sprites the source files export. Some pictures are not found in the sources yet. Choose whether to export them from the source files or gather them on the animation's side."
+UiStrings.Anim_UnitySourceExportGroup,Nếu bạn chọn Xuất vào nguồn,If you choose Export to sources
+UiStrings.Anim_UnitySourceGatherGroup,Nếu bạn chọn Gom về đây,If you choose Gather here
+UiStrings.Anim_UnitySourceReusedGroup,Tệp nguồn được dùng nguyên trạng,Source files used as they are
+UiStrings.Anim_UnitySourceExport,Xuất vào nguồn,Export to sources
+UiStrings.Anim_UnitySourceGather,Gom về đây,Gather here
+UiStrings.Anim_UnitySourceRefresh,Xuất lại,Export again
+UiStrings.Anim_UnitySourceRefreshText,"{0} — được ghi lại từ hình nguồn hiện tại, cùng tệp.","{0} — written again from the current source picture, same file."
+UiStrings.Anim_UnitySourceConvert,Chuyển sang Unity,Switch to Unity
+UiStrings.Anim_UnitySourceConvertText,"{0} — tệp hình ảnh được giữ; engine của mục xuất này thành Unity và một .meta được ghi bên cạnh (guid Unity đã cấp được giữ nguyên).","{0} — the image file stays; this export's engine becomes Unity and a .meta is written next to it (the guid Unity gave it is kept)."
+UiStrings.Anim_UnitySourceWiden,Thêm lớp và skin,Add layers and skins
+UiStrings.Anim_UnitySourceWidenText,"{0} — mọi lớp và skin mà atlas lớp này bỏ sót được thêm vào, rồi atlas được ghi lại.","{0} — every layer and skin this layer atlas left out is added, and it is written again."
+UiStrings.Anim_UnitySourceCreate,Tạo,Create
+UiStrings.Anim_UnitySourceCreateText,"{0} — không có mục xuất nào dùng được, nên một atlas lớp mới được tạo và một dòng được thêm vào danh sách xuất của nguồn.","{0} — there is no export to use, so a new layer atlas is made and a line is added to the source's export list."
+UiStrings.Anim_UnitySourceDiffers,Khác với nguồn,Differs from source
+UiStrings.Anim_UnitySourceDiffersText,"{0} — hình khác với tệp nguồn (nguồn hoặc hoạt ảnh đã bị sửa), nên không tìm thấy ở đó.","{0} — the picture differs from the source file (the source or the animation was edited), so it cannot be found there."
+UiStrings.Anim_UnitySourceSave,Tệp nguồn,Source file
+UiStrings.Anim_UnitySourceSaveFile,Mục xuất đã thay đổi được lưu vào tệp nguồn.,The changed export is saved in the source file.
+UiStrings.Anim_UnitySourceSaveOpen,Tài liệu đang mở nên được để ở trạng thái đã sửa. Hãy tự lưu.,"The document is open, so it is left modified. Save it yourself."
+UiStrings.Anim_UnitySourceGatherKeep,Các tệp nguồn không bị thay đổi.,The source files are not changed.
+UiStrings.Anim_UnitySourceAtlas,Atlas của hoạt ảnh,Animation's atlas
+UiStrings.Anim_UnitySourceAtlasNone,{0} không được tạo.,{0} is not created.
+UiStrings.Anim_UnitySourceAtlasSome,Đã gom vào {0}: {1},Gathered into {0}: {1}
+DomainStrings.Cli_UnknownCommand,Lệnh không rõ: {name},Unknown command: {name}
+DomainStrings.Cli_UnknownOption,Tùy chọn không rõ: {option},Unknown option: {option}
+DomainStrings.Cli_MissingValue,{option} cần một giá trị.,{option} needs a value.
+DomainStrings.Cli_NoValueExpected,{option} không nhận giá trị.,{option} does not take a value.
+DomainStrings.Cli_BadFormat,"""{value}"" không phải định dạng được hỗ trợ. Định dạng: {formats}","""{value}"" is not a supported format. Formats: {formats}"
+DomainStrings.Cli_BadScale,"Tỷ lệ ""{value}"" không hợp lệ (số nguyên từ 1 đến {max}).","Scale ""{value}"" is not valid (a whole number from 1 to {max})."
+DomainStrings.Cli_BadFrames,"Phạm vi khung hình ""{value}"" không hợp lệ (ví dụ 3-8; số bắt đầu từ 1).","Frame range ""{value}"" is not valid (for example 3-8; numbers start at 1)."
+DomainStrings.Cli_NoInputs,Hãy đưa ít nhất một tệp hoặc thư mục.,Give at least one file or folder.
+DomainStrings.Cli_NeedsFormat,"--scale, --tag và --frames cần --format (không có định dạng thì danh sách xuất đã lưu được chạy nguyên trạng).","--scale, --tag and --frames need --format (without a format the saved export list runs as it is)."
+DomainStrings.Cli_OnSaveWithFormat,--on-save không dùng được cùng --format.,--on-save cannot be used with --format.
+DomainStrings.Cli_TagAndFrames,--tag và --frames không dùng được cùng nhau.,--tag and --frames cannot be used together.
+DomainStrings.Cli_NeedsPreset,Hãy đưa --preset <tên|tệp> (xem các tên bằng --list-presets).,Give --preset <name|file> (see the names with --list-presets).
+DomainStrings.Cli_Error,Lỗi: {message},Error: {message}
+DomainStrings.Cli_SeeHelp,Cách dùng: {command},Usage: {command}
+DomainStrings.Cli_LogFailed,"Không thể tạo tệp nhật ký ""{path}"": {error}","Cannot create the log file ""{path}"": {error}"
+DomainStrings.Cli_NoFilesFound,Không tìm thấy tệp nào để xử lý (dùng --recursive để bao gồm thư mục con).,No files to process were found (use --recursive to include subfolders).
+DomainStrings.Cli_MissingInput,Không có tệp hoặc thư mục này: {path},No such file or folder: {path}
+DomainStrings.Cli_PresetOptimizes,(tự động tối ưu),(auto-optimize)
+DomainStrings.Cli_PresetSaved,Đã ghi thiết lập sẵn: {path},Preset written: {path}
+DomainStrings.Cli_Error_NoPreset,"Không tìm thấy thiết lập sẵn ""{name}"" (xem các tên bằng --list-presets).","Preset ""{name}"" was not found (see the names with --list-presets)."
+DomainStrings.Cli_Error_PresetUnreadable,"Không thể đọc thiết lập sẵn ""{name}"": {error}","Cannot read the preset ""{name}"": {error}"
+DomainStrings.Cli_Line_Output,-> {path},-> {path}
+DomainStrings.Cli_Line_Warning,Lưu ý: {message},Note: {message}
+DomainStrings.Cli_Line_Nothing,"Tệp này không có gì để xuất; đã bỏ qua (có thể chỉ định định dạng bằng --format).","Nothing to export in this file; skipped (you can give a format with --format)."
+DomainStrings.Cli_Line_Skipped,Đã bỏ qua: {path} ({reason}),Skipped: {path} ({reason})
+DomainStrings.Cli_Line_Cancelled,Đã hủy.,Cancelled.
+DomainStrings.Cli_Line_Failed,Thất bại: {message},Failed: {message}
+DomainStrings.Cli_Summary,"Xong: {ok} thành công, {failed} thất bại, {nothing} không có gì để làm, {files} tệp đã ghi, {skipped} tệp bị bỏ qua","Done: {ok} ok, {failed} failed, {nothing} with nothing to do, {files} files written, {skipped} files skipped"
+DomainStrings.Cli_Summary_DryRun,"Chạy thử (không ghi gì): {ok} cần xử lý, {failed} thất bại, {nothing} không có gì để làm, {files} tệp sẽ ghi, {skipped} tệp sẽ bỏ qua","Dry run (nothing written): {ok} to process, {failed} failed, {nothing} with nothing to do, {files} files to write, {skipped} files to skip"
+DomainStrings.Cli_Error_NotExportable,Không phải tệp xuất được (.chickxel hoặc .chickxel-anim).,Not an exportable file (.chickxel or .chickxel-anim).
+DomainStrings.Cli_Skip_NoTag,"thẻ phạm vi ""{name}"" không còn tồn tại","range tag ""{name}"" no longer exists"
+DomainStrings.Cli_Skip_Outside,nằm ngoài thư mục gốc,outside the base folder
+DomainStrings.Cli_Hint_AllowOutside,Các kết quả bị bỏ qua vì trỏ ra ngoài thư mục gốc sẽ được ghi khi bạn truyền --allow-outside.,Results skipped for pointing outside the base folder are written when you pass --allow-outside.
+DomainStrings.Cli_Error_Collision,Một đầu vào khác trong lần chạy này đã tạo tệp này: {name},Another input in this run already makes this file: {name}
+DomainStrings.Cli_Error_NoTag,"Không có thẻ (hoạt ảnh) nào tên ""{name}"". Hiện có: {names}","There is no tag (animation) named ""{name}"". Available: {names}"
+DomainStrings.Cli_Error_FrameRange,Phạm vi khung hình {from}-{to} vượt quá số khung hình ({count}).,Frame range {from}-{to} is beyond the number of frames ({count}).
+DomainStrings.Cli_Error_Mp4NeedsAnimation,mp4 chỉ được tạo từ tài liệu hoạt ảnh (.chickxel-anim).,mp4 is only made from animation documents (.chickxel-anim).
+DomainStrings.Cli_Error_NothingToExport,Không có gì để xuất.,There is nothing to export.
+DomainStrings.Cli_Error_FramesNotForAnimation,--frames không dùng được với tài liệu hoạt ảnh (.chickxel-anim).,--frames cannot be used with animation documents (.chickxel-anim).
+DomainStrings.Cli_Error_FormatNotForAnimation,"Tài liệu hoạt ảnh (.chickxel-anim) không thể xuất thành {format} (gif, apng, frames, mp4, unity, godot).","Animation documents (.chickxel-anim) cannot be exported as {format} (gif, apng, frames, mp4, unity, godot)."
+DomainStrings.Cli_Error_TagNotForEngine,"Định dạng game engine luôn xuất mọi hoạt ảnh, nên không dùng được --tag.","Game engine formats always export every animation, so --tag cannot be used."
+DomainStrings.Cli_Error_NoFfmpeg,Không tìm thấy ffmpeg nên không thể tạo MP4 (đặt nó vào PATH hoặc chỉ định vị trí trong ứng dụng ở Tùy chọn > Video).,"ffmpeg was not found, so MP4 cannot be made (put it on PATH or set its location in the app under Preferences > Video)."
+DomainStrings.Cli_Warn_ActionSkipped,"Hoạt ảnh ""{name}"" không có gì để vẽ hoặc quá lớn; đã bỏ qua.","Animation ""{name}"" has nothing to draw or is too large; skipped."
+DomainStrings.Cli_Warn_FramesTrimmed,"Quá nhiều khung hình; chỉ làm sạch {used} khung hình đầu trong {total}.","Too many frames; only the first {used} of {total} were cleaned up."
+DomainStrings.Cli_Error_UnreadableImage,Không đọc được hình ảnh.,The image could not be read.
+DomainStrings.Cli_Error_NoSprite,Không tìm thấy gì để làm sạch trong hình ảnh (mọi thứ đã bị loại như nền).,Nothing to clean up was found in the image (everything was removed as background).
+DomainStrings.Cli_Pixelate_Empty,Kết quả hoàn toàn trong suốt.,The result is fully transparent.
+DomainStrings.Cli_Pixelate_NearlyEmpty,Kết quả chỉ phủ một phần hình ảnh nguồn (kích thước ô bị phát hiện sai).,The result covers only part of the source image (the cell size was detected wrongly).
+DomainStrings.Cli_Pixelate_OneColor,Kết quả chỉ có một màu.,The result has only one color.
+DomainStrings.Cli_Pixelate_TooSmall,Kết quả quá nhỏ.,The result is too small.
+DomainStrings.Cli_Error_WouldOverwriteSource,Kết quả sẽ ghi đè lên tệp nguồn. Hãy chỉ định thư mục khác bằng --out.,The result would overwrite the source file. Give another folder with --out.
+DomainStrings.Cli_Help_Main,"Chickxel {version} - xuất và chuyển đổi không cần cửa sổ
+
+Cách dùng:
+  {program} export <tệp|thư mục>... [tùy chọn]
+      Xuất dự án (.chickxel) và tài liệu hoạt ảnh (.chickxel-anim).
+  {program} pixelate <ảnh|thư mục>... --preset <tên|tệp> [tùy chọn]
+      Chuyển đổi hình ảnh bằng một thiết lập sẵn Pixel hóa.
+  {program} <lệnh> --help      Trợ giúp cho một lệnh
+  {program} --version          Phiên bản
+  Khi đối số đầu tiên không phải lệnh, cửa sổ mở như thường lệ ([tệp], --open <tệp>, --open-folder <thư mục>).
+
+Tùy chọn cho mọi lệnh:
+  -q, --quiet        Không in tiến độ (mục bị bỏ qua và thất bại vẫn được in).
+      --json         In kết quả thành một tài liệu JSON ra đầu ra chuẩn (nội dung bỏ qua và thất bại ra lỗi chuẩn).
+      --log <tệp>    Ghi thêm mọi thứ đã in vào tệp đó (UTF-8, tệp đã có sẽ bị thay thế).
+
+Mã thoát:
+  0   Mọi thứ thành công (kể cả các tệp được cho qua vì không có gì để xuất)
+  1   Có mục thất bại hoặc bị bỏ qua, đường dẫn đã cho không tồn tại, hoặc không tìm thấy tệp nào để xử lý
+  2   Dùng sai cách (không làm gì cả)","Chickxel {version} - export and convert without a window
+
+Usage:
+  {program} export <file|folder>... [options]
+      Exports projects (.chickxel) and animation documents (.chickxel-anim).
+  {program} pixelate <image|folder>... --preset <name|file> [options]
+      Converts images with a Pixelate preset.
+  {program} <command> --help   Help for one command
+  {program} --version          Version
+  When the first argument is not a command, the window opens as usual ([file], --open <file>, --open-folder <folder>).
+
+Options for every command:
+  -q, --quiet        Do not print progress (skipped and failed items are still printed).
+      --json         Print the result as one JSON document on standard output (skip and failure text goes to standard error).
+      --log <file>   Also write everything printed to that file (UTF-8, an existing file is replaced).
+
+Exit codes:
+  0   Everything succeeded (including files passed over because they have nothing to export)
+  1   Something failed or was skipped, a given path does not exist, or no files to process were found
+  2   Wrong usage (nothing was done)"
+DomainStrings.Cli_Help_Platforms,"Chạy trên từng hệ điều hành:
+  Windows   Chickxel.exe là chương trình có cửa sổ. Văn bản của nó hiện trong terminal đã khởi chạy nó, nhưng một số shell
+            không đợi nó kết thúc.
+    Tệp batch (.bat, .cmd), cmd /c
+        Chạy nguyên trạng: shell sẽ đợi và %ERRORLEVEL% chứa mã thoát.
+    Gõ trực tiếp tại dấu nhắc cmd
+        cmd không đợi: dấu nhắc trở lại trước và %ERRORLEVEL% không đổi. Hãy khởi chạy bằng start /wait:
+          start /wait """" Chickxel.exe export art
+          echo %ERRORLEVEL%
+        Để gửi văn bản vào tệp, thêm /b (không có /b thì > không tới tệp và văn bản hiện trong terminal):
+          start /wait /b """" Chickxel.exe export art > out.txt
+    PowerShell
+        Chạy trực tiếp thì PowerShell không đợi và $LASTEXITCODE không đổi. Hãy pipe đầu ra hoặc dùng Start-Process:
+          .\Chickxel.exe export art | Out-Host; $LASTEXITCODE
+          $p = Start-Process .\Chickxel.exe -ArgumentList 'export','art' -Wait -PassThru -NoNewWindow; $p.ExitCode
+        Dùng pipe cả cho biến và tệp ($t = .\Chickxel.exe ... và > out.txt không đợi và sẽ rỗng):
+          $t = .\Chickxel.exe --version | Out-String
+          .\Chickxel.exe export art | Out-File out.txt
+    Git Bash
+        Chạy nguyên trạng: bash sẽ đợi và $? chứa mã thoát. Văn bản gửi vào pipe hoặc tệp là UTF-8.
+    Chuyển hướng đầu ra
+        Trong cmd, > tệp và | chương trình hoạt động như thường (văn bản theo bảng mã của console). Tại dấu nhắc cmd,
+        | khiến cmd đợi, nhưng %ERRORLEVEL% là của chương trình cuối. Out-File của PowerShell ghi bằng mã hóa riêng
+        của PowerShell (UTF-16 ở 5.1, UTF-8 ở 7). Khi khởi chạy không có terminal (lối tắt, Task Scheduler),
+        dùng --log <tệp> để giữ văn bản (UTF-8).
+  macOS     /Applications/Chickxel.app/Contents/MacOS/Chickxel.App export art
+  Linux     ./Chickxel export art","Running on each OS:
+  Windows   Chickxel.exe is a windowed program. Its text shows in the terminal it was started from, but some shells
+            do not wait for it to finish.
+    Batch files (.bat, .cmd), cmd /c
+        Run it as it is: the shell waits and %ERRORLEVEL% holds the exit code.
+    Typed directly at a cmd prompt
+        cmd does not wait: the prompt returns first and %ERRORLEVEL% does not change. Start it with start /wait:
+          start /wait """" Chickxel.exe export art
+          echo %ERRORLEVEL%
+        To send the text to a file, add /b (without /b, > does not reach the file and the text shows in the terminal):
+          start /wait /b """" Chickxel.exe export art > out.txt
+    PowerShell
+        Run directly, PowerShell does not wait and $LASTEXITCODE does not change. Pipe the output or use Start-Process:
+          .\Chickxel.exe export art | Out-Host; $LASTEXITCODE
+          $p = Start-Process .\Chickxel.exe -ArgumentList 'export','art' -Wait -PassThru -NoNewWindow; $p.ExitCode
+        Use a pipe for variables and files too ($t = .\Chickxel.exe ... and > out.txt do not wait and stay empty):
+          $t = .\Chickxel.exe --version | Out-String
+          .\Chickxel.exe export art | Out-File out.txt
+    Git Bash
+        Run it as it is: bash waits and $? holds the exit code. Text sent to a pipe or file is UTF-8.
+    Redirecting output
+        In cmd, > file and | program work as usual (text is in the console code page). At a cmd prompt | makes cmd wait,
+        but %ERRORLEVEL% is that of the last program. PowerShell's Out-File writes in PowerShell's own encoding
+        (UTF-16 in 5.1, UTF-8 in 7). When started without a terminal (shortcut, Task Scheduler), use --log <file>
+        to keep the text (UTF-8).
+  macOS     /Applications/Chickxel.app/Contents/MacOS/Chickxel.App export art
+  Linux     ./Chickxel export art"
+DomainStrings.Cli_Help_Export,"Cách dùng: {program} export <tệp|thư mục>... [tùy chọn]
+
+Xuất dự án (.chickxel) và tài liệu hoạt ảnh (.chickxel-anim) không cần cửa sổ. Đưa một thư mục để xuất mọi tệp trong đó.
+Tệp chỉ được đọc (không được lưu, và các tệp kết quả cũ không bị chuyển vào thùng rác).
+
+Không có --format
+  Danh sách xuất lưu trong tệp được tạo nguyên trạng: mọi hàng trong danh sách của cửa sổ Xuất (sheet hình ảnh, GIF, APNG,
+  PNG theo khung hình, Unity, Godot và tệp JSON) với tên, vị trí và cài đặt đã lưu. Tệp có danh sách rỗng được cho qua.
+
+Có --format <định dạng>
+  Chỉ ghi định dạng đó, đặt tên theo tệp, vào thư mục --out (cạnh tệp khi bỏ trống). Các cài đặt sheet khác
+  như bố cục, khoảng cách và skin được giữ như đã lưu.
+    sheet             Sheet khung hình (định dạng hình ảnh đã lưu)
+    png jpg tga bmp   Sheet khung hình ở định dạng hình ảnh đó
+    atlas             Atlas lớp (<tên>_parts)
+    frames            PNG theo khung hình (<tên>_001.png ...)
+    gif apng          Ảnh động (lặp liên tục, nền trong suốt, tốc độ gốc; tệp apng là <tên>.png)
+    json              Sheet khung hình + dữ liệu JSON (định dạng Aseprite)
+    unity             Sheet + .meta (kèm atlas lớp, Sprite Library, prefab và hoạt ảnh đã bật trong dự án)
+    godot             Sheet khung hình + SpriteFrames (.tres); godot-scene ghi thêm scene AnimatedSprite2D (.tscn)
+    mp4               Chỉ tài liệu hoạt ảnh (cần ffmpeg)
+  Tài liệu hoạt ảnh (.chickxel-anim) nhận gif, apng, frames, mp4, unity và godot.
+
+Tùy chọn:
+  -o, --out <thư mục>  Thư mục kết quả. Đầu vào là thư mục thì giữ cấu trúc thư mục con. Không có --format, đường dẫn
+                       tương đối và tên mặc định đã lưu được tính theo thư mục này.
+  -f, --format <định dạng>  {formats}
+      --scale <N>      Tỷ lệ (sheet 1-16, gif/apng/frames 1-10, mp4 1-32). Dùng với --format.
+      --tag <tên>      Chỉ các khung hình của thẻ đó (với tài liệu hoạt ảnh, chỉ hoạt ảnh có tên đó). Dùng với --format.
+      --frames <a-b>   Chỉ các khung hình đó (số trên dòng thời gian: từ 1, gồm cả cuối). Chỉ dự án, dùng với --format.
+                       Với định dạng sheet, giống như xuất tài liệu chỉ giữ các khung hình đó (số ô theo khung hình được giữ).
+  -r, --recursive      Bao gồm thư mục con
+      --on-save        Chỉ các hàng của danh sách đã lưu được đánh dấu tạo khi lưu (những gì ứng dụng tạo khi lưu)
+      --allow-outside  Ghi cả khi đường dẫn đã lưu trỏ ra ngoài thư mục gốc (thư mục của tệp, hoặc thư mục --out).
+                       Nếu không, các hàng đó không được ghi; chúng bị bỏ qua và được báo (mã thoát 1).
+      --dry-run        Không ghi gì; chỉ hiện các tệp sẽ được tạo.
+
+Khi hai tệp trong một lần chạy tạo cùng một tệp kết quả, tệp sau không được ghi và được báo là thất bại.
+
+Ví dụ:
+  {program} export hero.chickxel
+  {program} export Sprites --recursive --out build/sprites --format png --scale 2
+  {program} export hero.chickxel --format gif --tag walk --out out
+  {program} export Sprites -r --dry-run --json","Usage: {program} export <file|folder>... [options]
+
+Exports projects (.chickxel) and animation documents (.chickxel-anim) without a window. Give a folder to export every file in it.
+Files are only read (they are not saved, and old result files are not moved to the trash).
+
+Without --format
+  The export list saved in the file is made as it is: every row in the list of the app's Export window (image sheets, GIF, APNG,
+  PNG per frame, Unity, Godot and JSON files) with its saved name, location and settings. Files with an empty list are passed over.
+
+With --format <format>
+  Only that format is written, named after the file, to the --out folder (next to the file when omitted). The other sheet settings
+  such as layout, spacing and skins stay as saved.
+    sheet             Frame sheet (saved image format)
+    png jpg tga bmp   Frame sheet in that image format
+    atlas             Layer atlas (<name>_parts)
+    frames            PNG per frame (<name>_001.png ...)
+    gif apng          Animated image (loops forever, transparent background, original speed; the apng file is <name>.png)
+    json              Frame sheet + JSON data (Aseprite format)
+    unity             Sheet + .meta (with the layer atlas, Sprite Library, prefab and animations turned on in the project)
+    godot             Frame sheet + SpriteFrames (.tres); godot-scene also writes the AnimatedSprite2D scene (.tscn)
+    mp4               Animation documents only (needs ffmpeg)
+  Animation documents (.chickxel-anim) accept gif, apng, frames, mp4, unity and godot.
+
+Options:
+  -o, --out <folder>   Result folder. Folder inputs keep their subfolder structure. Without --format, saved relative paths and
+                       default names are resolved against this folder.
+  -f, --format <format>  {formats}
+      --scale <N>      Scale (sheets 1-16, gif/apng/frames 1-10, mp4 1-32). With --format.
+      --tag <name>     Only the frames of that tag (for animation documents, only the animation with that name). With --format.
+      --frames <a-b>   Only those frames (timeline numbers: from 1, end included). Projects only, with --format.
+                       For sheet formats this equals exporting a document that keeps only those frames (cell numbers follow the kept frames).
+  -r, --recursive      Include subfolders
+      --on-save        Only the rows of the saved list marked to be made when saving (what the app makes on save)
+      --allow-outside  Also write when a saved path points outside the base folder (the file's folder, or the --out folder).
+                       Otherwise such rows are not written; they are skipped and reported (exit code 1).
+      --dry-run        Write nothing; only show the files that would be made.
+
+When two files in one run would make the same result file, the later one is not written and is reported as failed.
+
+Examples:
+  {program} export hero.chickxel
+  {program} export Sprites --recursive --out build/sprites --format png --scale 2
+  {program} export hero.chickxel --format gif --tag walk --out out
+  {program} export Sprites -r --dry-run --json"
+DomainStrings.Cli_Help_Pixelate,"Cách dùng: {program} pixelate <ảnh|thư mục>... --preset <tên|tệp> [tùy chọn]
+           {program} pixelate --list-presets
+
+Chuyển đổi tệp hình ảnh (PNG, JPG, BMP, GIF, WebP, v.v.) bằng một thiết lập sẵn Pixel hóa. Giống như chọn thiết lập sẵn đó
+trong cửa sổ Pixel hóa rồi nhấn Làm sạch (thiết lập sẵn tự động tối ưu sẽ chạy tối ưu và ghi kết quả có điểm cao nhất).
+Ảnh động được làm sạch từng khung hình. Tệp nguồn không bị thay đổi.
+
+Tùy chọn:
+  -p, --preset <tên|tệp>       Tên thiết lập sẵn (lưu trong ứng dụng, không phân biệt hoa thường) hoặc tệp JSON thiết lập sẵn
+      --list-presets           Hiện tên các thiết lập sẵn. Tên trong [ngoặc vuông] là tên cố định của thiết lập sẵn có sẵn (dùng được với --preset ở mọi ngôn ngữ).
+      --export-preset <tệp>    Ghi thiết lập sẵn chọn bằng --preset ra tệp JSON (dùng trên máy tính khác với --preset <tệp>).
+  -o, --out <thư mục>          Thư mục kết quả (thư mục ""{folder}"" cạnh tệp nguồn khi bỏ trống). Đầu vào là thư mục thì giữ cấu trúc thư mục con.
+  -f, --format <png|chickxel>  png (mặc định): <tên>.png cho một khung hình, <tên>_001.png ... cho nhiều khung hình
+                               chickxel: tệp dự án <tên>.chickxel (mỗi tệp một khung hình)
+  -r, --recursive              Bao gồm thư mục con
+      --dry-run                Không ghi gì; chỉ hiện các tệp sẽ được tạo (không chạy làm sạch, nên tên PNG giả định một khung hình).
+
+Khi kết quả sẽ ghi đè lên tệp nguồn của nó, hình ảnh đó không được ghi và được báo là thất bại. Hình ảnh trong thư mục kết quả
+không được đọc làm nguồn.
+
+Ví dụ:
+  {program} pixelate art --preset ""Default"" --out pixel
+  {program} pixelate boss.png --preset my-preset.json --format chickxel","Usage: {program} pixelate <image|folder>... --preset <name|file> [options]
+       {program} pixelate --list-presets
+
+Converts image files (PNG, JPG, BMP, GIF, WebP and so on) with one Pixelate preset. It is the same as choosing that preset in the
+Pixelate window and pressing Clean up (a preset that auto-optimizes runs the optimization and writes the highest-scoring result).
+Animated images are cleaned up frame by frame. Source files are not changed.
+
+Options:
+  -p, --preset <name|file>     Preset name (saved in the app, case-insensitive) or a preset JSON file
+      --list-presets           Show the preset names. Names in [brackets] are fixed names of built-in presets (usable with --preset in any language).
+      --export-preset <file>   Write the preset chosen with --preset to a JSON file (use it on another computer with --preset <file>).
+  -o, --out <folder>           Result folder (the ""{folder}"" folder next to the source when omitted). Folder inputs keep their subfolder structure.
+  -f, --format <png|chickxel>  png (default): <name>.png for one frame, <name>_001.png ... for several
+                               chickxel: project file <name>.chickxel (one frame each)
+  -r, --recursive              Include subfolders
+      --dry-run                Write nothing; only show the files that would be made (cleanup is not run, so PNG names assume one frame).
+
+When a result would overwrite its source file, that image is not written and is reported as failed. Images inside the result folder
+are not read as sources.
+
+Examples:
+  {program} pixelate art --preset ""Default"" --out pixel
+  {program} pixelate boss.png --preset my-preset.json --format chickxel"
+CoreStrings.Aseprite_Warn_IndexedAlpha,"Tài liệu chỉ mục không thể chứa điểm ảnh bán trong suốt, nên {count} điểm ảnh bán trong suốt đã được chuyển thành đục (alpha từ 128 trở lên) hoặc trong suốt.","Indexed documents cannot hold semi-transparent pixels, so {count} semi-transparent pixel(s) were made opaque (alpha 128 or more) or transparent."
+CoreStrings.Aseprite_Warn_PaletteDuplicates,"Bảng màu tài liệu không thể chứa cùng một màu hai lần, nên {count} ô bảng màu trùng lặp đã bị xóa (các ô phía sau dồn lên).","The document palette cannot hold the same color twice, so {count} duplicate palette entry(ies) were removed (later entries move up)."
+CoreStrings.Aseprite_Warn_GroupBlending,Các lớp có chế độ hòa trộn trong một nhóm cũng hòa trộn với hình vẽ bên ngoài nhóm (Aseprite chỉ hòa trộn chúng trong nhóm): {names},Blend-mode layers inside a group also blend with artwork outside the group (Aseprite blends them only within the group): {names}
+CoreStrings.Aseprite_Warn_UserDataColors,"{count} màu gắn với tài liệu, lớp hoặc cel (màu dữ liệu người dùng) không được nhập.","{count} color(s) attached to the document, layers or cels (user data colors) were not imported."
+CoreStrings.Aseprite_Warn_UserDataProperties,{count} bảng thuộc tính dữ liệu người dùng (giá trị do tiện ích mở rộng dùng) không được nhập.,{count} user data properties table(s) (values used by extensions) were not imported.
+CoreStrings.Psd_WarnBlendSubstituted,{count} lớp dùng chế độ hòa trộn mà Chickxel không có và đã được nhập bằng chế độ gần nhất: {layers},{count} layer(s) use a blend mode that Chickxel doesn't have and were imported with the closest mode: {layers}
+CoreStrings.Psd_WarnGroupBlending,Chế độ hòa trộn bên trong {count} nhóm có thể hòa trộn khác với Photoshop: {layers},Blend modes inside {count} group(s) may mix differently than in Photoshop: {layers}
+CoreStrings.Psd_WarnVectorAsPixels,{count} mặt nạ vector đã được nhập thành lớp mặt nạ (điểm ảnh).,{count} vector mask(s) were imported as mask layers (pixels).
+CoreStrings.Psd_WarnMaskDensity,Mật độ của {count} mặt nạ lớp dùng cùng mặt nạ vector không được áp dụng.,The density of {count} layer mask(s) used together with a vector mask was not applied.
+CoreStrings.Psd_WarnMaskFeather,Độ làm mềm cạnh (làm mờ viền) của {count} mặt nạ không được áp dụng.,The feather (edge blur) of {count} mask(s) was not applied.
+CoreStrings.Psd_WarnMaskHidesAll,{count} lớp bị mặt nạ của chính nó che hoàn toàn đã được nhập thành lớp ẩn.,{count} layer(s) fully hidden by their mask were imported as hidden layers.
+CoreStrings.EngineImport_UnityUnreadable,Không đọc được tệp Unity: {name},Could not read the Unity file: {name}
+CoreStrings.EngineImport_Warning_EventArguments,"Chỉ một đối số dạng văn bản, số nguyên hoặc số thập phân của sự kiện {name} được chuyển sang (các đối số khác không được nhập).","Only one text, integer or decimal argument of the event {name} is carried over (its other arguments are not imported)."
+DomainStrings.Cli_Help_PixelateRepeat,"Khi bạn cần kết quả giống nhau mỗi lần:
+  Thiết lập sẵn tự động tối ưu có giới hạn thời gian sẽ ghi kết quả tốt nhất trong các lần thử chạy kịp trong thời gian đó, nên
+  cùng một ảnh có thể cho kết quả hơi khác nhau giữa các lần chạy (tùy máy tính bận đến đâu). --list-presets hiện giới hạn
+  thời gian của các thiết lập sẵn như vậy.
+  Để có kết quả y hệt, hãy dùng thiết lập sẵn không tối ưu, hoặc tệp thiết lập sẵn không có giới hạn thời gian: ghi thiết lập
+  sẵn bằng --export-preset, đổi ""Seconds"" thành 0 trong tệp đó rồi truyền bằng --preset <tệp>. Khi đó nó chỉ kết thúc theo
+  số lần thử (""Trials""), nên cùng một ảnh cho cùng một kết quả (ít lần thử hơn thì xong sớm hơn).","When you need the same result every time:
+  An auto-optimizing preset with a time limit writes the best of the trials it managed to run in that time, so the same image
+  can come out slightly different from run to run (depending on how busy the computer is). --list-presets shows the time
+  limit of such presets.
+  For identical results use a preset that does not optimize, or a preset file without a time limit: write the preset with
+  --export-preset, change ""Seconds"" to 0 in that file and pass it with --preset <file>. It then ends by the number of
+  trials (""Trials"") only, so the same image gives the same result (fewer trials finish sooner)."
+DomainStrings.Cli_PresetTimeLimit,(giới hạn thời gian {seconds} s - kết quả có thể khác nhau giữa các lần chạy),({seconds} s time limit - results can differ between runs)
+CoreStrings.Psd_TooDeep,Các nhóm trong PSD lồng nhau quá sâu (tối đa {max} cấp).,The groups in the PSD are nested too deeply (up to {max} levels).
+CoreStrings.EngineImport_GodotUnreadable,Không đọc được scene Godot: {name},Could not read the Godot scene: {name}
+DomainStrings.TileExport_MapTooLarge,"Các ô nằm quá xa nhau nên bản đồ Tiled sẽ quá lớn ({width}×{height} ô; tổng cộng tối đa {max} ô).","The tiles are too far apart, so the Tiled map would be too large ({width}×{height} cells; up to {max} cells in all)."
+DomainStrings.AnimEvent_SoundTooLarge,Tệp âm thanh của một mốc âm thanh quá lớn (tối đa {mb} MB): {path},The sound file of a sound marker is too large (up to {mb} MB): {path}
 UiStrings.AnimFx_Slash,"Vệt chém","Slash trail"
 UiStrings.AnimFx_Group,"Hiệu ứng",Effect
 UiStrings.AnimFx_Color,Màu,Color

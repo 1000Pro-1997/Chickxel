@@ -335,11 +335,41 @@ public sealed class VfxTexture
     }
 }
 
+/// <summary>미리보기·굽기에서 효과를 움직여 보는 길(끌지 않아도 궤적·먼지·잔상이 보이게).</summary>
+public enum VfxMotion
+{
+    /// <summary>제자리.</summary>
+    None,
+    /// <summary>칼 휘두르기: 손 자리에서 칼 방향(회전)이 위 뒤 → 아래 앞으로 빠르게 돈다. 리본은 모양 옮김(칼 길이)으로 칼끝을 따른다.</summary>
+    Swing,
+    /// <summary>대시: 왼쪽에서 오른쪽으로 빠르게 미끄러졌다 멈춘다.</summary>
+    Dash,
+    /// <summary>원: 반시계로 계속 돈다(회전 = 나아가는 방향).</summary>
+    Circle,
+    /// <summary>걷기: 왼쪽에서 오른쪽으로 고르게 걷는다(병아리는 걸은 거리대로 다리를 움직임).</summary>
+    Walk,
+}
+
+/// <summary>미리보기 병아리가 휘두르기(<see cref="VfxMotion.Swing"/>) 때 손에 드는 소품(미리보기 전용 — 내보내기와 상관없음, 그림은 <c>VfxPreviewProps</c>).</summary>
+public enum VfxPreviewProp
+{
+    /// <summary>빈손.</summary>
+    None,
+    ShortSword,
+    Sword,
+    Katana,
+    Axe,
+    Spear,
+    Staff,
+}
+
 /// <summary>VFX 하나: 방출기들(겹쳐 그림)과 그 그림들, 길이·반복, 내보낼 때의 픽셀/유닛.</summary>
 public sealed class VfxEffect
 {
     public const int MaxEmitters = 16;
     public const int MaxTextures = 32;
+    /// <summary>휘두르기 미리보기의 기본 소품.</summary>
+    public const VfxPreviewProp DefaultPreviewProp = VfxPreviewProp.Sword;
 
     public string Name { get; set; } = "VFX";
     /// <summary>한 바퀴 길이(초): 방출기가 초당 방출을 하는 시간이자 순간 방출 시각의 기준.</summary>
@@ -353,7 +383,7 @@ public sealed class VfxEffect
     /// <summary>미리보기 움직임의 빠르기(배, <see cref="VfxMotionPath.MinSpeed"/>~<see cref="VfxMotionPath.MaxSpeed"/>) — 미리보기 전용.</summary>
     public double PreviewSpeed { get; set; } = 1;
     /// <summary>휘두르기 미리보기에서 병아리가 드는 소품 — 미리보기 전용.</summary>
-    public VfxPreviewProp PreviewProp { get; set; } = VfxPreviewProps.Default;
+    public VfxPreviewProp PreviewProp { get; set; } = DefaultPreviewProp;
     public List<VfxEmitter> Emitters { get; set; } = [];
     public List<VfxTexture> Textures { get; set; } = [];
 

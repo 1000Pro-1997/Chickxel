@@ -184,6 +184,7 @@ public static partial class ProjectExport
             root = new UnityAssetWriter.Node(CleanSpriteName(baseName), true, 0, 0, true, SpriteAt(firstFrame), 0, []);
             tracks.Add(new RigTrack("", SpriteAt, _ => PointF.Empty));
         }
+        var regions = AddUnityRegions(project, ref root, firstFrame, single: rig == UnityRig.Frames && project.Sprite.Mode == SpriteMode.Single);
 
         // ── 클립·Controller ──
         string? controllerGuid = null;
@@ -194,6 +195,7 @@ public static partial class ProjectExport
             {
                 var frames = tag?.GetPlaybackOrder() ?? Enumerable.Range(0, project.Frames.Count).ToList();
                 var clip = BuildClip(project, name, tag?.Loop ?? true, frames, tracks, root);
+                clip = WithRegionCurves(project, clip, frames, regions);
                 var path = Path.Combine(folder, name + ClipExtension);
                 var guid = UnityAssetWriter.EnsureMeta(path, g => UnityAssetWriter.NativeMeta(g, 7400000));
                 UnityAssetWriter.WriteIfChanged(path, UnityAssetWriter.GenerateClip(clip));

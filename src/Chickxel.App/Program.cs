@@ -7,6 +7,7 @@ namespace Chickxel.App;
 /// 명령줄 인수: <c>--open-folder &lt;폴더&gt;</c>, <c>--open &lt;파일&gt;</c>(.chickxel/.png). 경로만 주면 --open과 같다.
 /// <c>chickxel://asset/…</c> 주소나 <c>.chickxel-asset</c> 파일, <c>.chickxel</c> 파일은 <see cref="Activation"/>으로 받는다.
 /// <c>--mcp</c> 하나만 주면 창을 띄우지 않고 외부 AI 연결 다리(<see cref="Ai.McpBridge"/>)로 돈다.
+/// 첫 인자가 <c>export</c>·<c>pixelate</c>·<c>--help</c>·<c>--version</c>이면 창 없이 그 명령을 돌린다(<see cref="CommandLine"/>).
 /// </summary>
 public sealed record StartupArgs(string? OpenFolder, string? OpenFile, Activation? Activation = null)
 {
@@ -131,6 +132,8 @@ static class Program
     [STAThread]
     static int Main(string[] args)
     {
+        // 창 없이 도는 명령(export·pixelate·--help·--version): 켜져 있는 창에 넘기지 않고 여기서 끝낸다.
+        if (CommandLine.IsCommand(args)) return CommandLine.Run(args);
         // 다른 AI 앱이 띄우는 외부 AI 연결 다리: 창·폴더 정리 없이 화면 언어만 맞추고 stdio를 켜져 있는 Chickxel로 넘긴다.
         if (args is ["--mcp"])
         {
@@ -155,7 +158,7 @@ static class Program
     /// 문구를 읽기 전에(창·정적 필드보다 먼저) 설정을 읽고 화면 언어를 정한다. 처음 켤 때(또는 고른 언어의 CSV를 지웠으면) 컴퓨터 언어로 고른다.
     /// 설정을 읽는 동안 만드는 문구(예전 형식을 옮길 때의 이름)도 한국어 기본 리소스로 떨어지지 않게, 읽기 전에 컴퓨터 언어로 먼저 정해 둔다.
     /// </summary>
-    private static void ApplyLanguage()
+    internal static void ApplyLanguage()
     {
         var languages = Localization.UiLanguage.Available();
         var detected = Localization.UiLanguage.Detect(Localization.UiLanguage.SystemCulture, languages);

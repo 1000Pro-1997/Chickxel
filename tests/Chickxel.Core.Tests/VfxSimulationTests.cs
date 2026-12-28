@@ -274,7 +274,7 @@ public class VfxSimulationTests
         Assert.Equal(0, r.Frames[0][1, 1].A);
         Assert.Equal(1000, Enumerable.Range(0, 10).Sum(r.FrameDurationMs));
 
-        var b = VfxSimulation.MeasureBounds(fx, 10, 0);
+        var b = VfxSheetBake.MeasureBounds(fx, 10, 0);
         Assert.Equal(new VfxBounds(-2, -2, 2, 2), b);
     }
 

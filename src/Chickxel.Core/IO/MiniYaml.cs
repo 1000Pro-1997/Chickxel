@@ -41,6 +41,7 @@ internal sealed class YamlMapping : YamlNode
 /// Unity 메타/에셋 파일에 쓰이는 YAML 부분 집합 파서: 들여쓰기 블록 매핑·시퀀스(키와 같은 들여쓰기의 "- " 포함),
 /// 흐름 매핑/시퀀스(<c>{x: 0, y: 1}</c>, <c>[]</c>), 작은따옴표·큰따옴표 문자열, 일반 스칼라.
 /// 앵커·태그·여러 줄 블록 스칼라는 다루지 않는다(문서 머리 <c>---</c>, <c>%</c> 지시어는 건너뜀).
+/// 겹침이 <see cref="MaxDepth"/>단계를 넘으면 <see cref="InvalidDataException"/>(겹친 만큼 되부르므로 — 남이 준 파일이 스택을 넘치지 않게).
 /// </summary>
 internal static class MiniYaml
 {
@@ -49,6 +50,11 @@ internal static class MiniYaml
         public int Indent = indent;
         public string Text = text;
     }
+
+    /// <summary>
+    /// 블록(들여쓰기 — 한 단계에 매핑·같은 들여쓰기의 시퀀스·항목으로 셋까지 셈)과 흐름 괄호를 합친 겹침 한도. Unity 파일은 서른 안팎이다.
+    /// </summary>
+    private const int MaxDepth = 256;
 
     public static YamlNode Parse(string text)
     {
@@ -65,15 +71,18 @@ internal static class MiniYaml
         }
         if (lines.Count == 0) return new YamlMapping();
         int pos = 0;
-        return ParseBlock(lines, ref pos, lines[0].Indent);
+        return ParseBlock(lines, ref pos, lines[0].Indent, 0);
     }
 
     private static bool IsSequenceItem(string text) => text == "-" || text.StartsWith("- ", StringComparison.Ordinal);
 
-    private static YamlNode ParseBlock(List<Line> lines, ref int pos, int indent)
-        => IsSequenceItem(lines[pos].Text) ? ParseSequence(lines, ref pos, indent) : ParseMapping(lines, ref pos, indent);
+    private static YamlNode ParseBlock(List<Line> lines, ref int pos, int indent, int depth)
+    {
+        if (depth > MaxDepth) throw new InvalidDataException();
+        return IsSequenceItem(lines[pos].Text) ? ParseSequence(lines, ref pos, indent, depth) : ParseMapping(lines, ref pos, indent, depth);
+    }
 
-    private static YamlSequence ParseSequence(List<Line> lines, ref int pos, int indent)
+    private static YamlSequence ParseSequence(List<Line> lines, ref int pos, int indent, int depth)
     {
         var seq = new YamlSequence();
         while (pos < lines.Count && lines[pos].Indent == indent && IsSequenceItem(lines[pos].Text))
@@ -84,7 +93,7 @@ internal static class MiniYaml
             {
                 pos++;
                 seq.Items.Add(pos < lines.Count && lines[pos].Indent > indent
-                    ? ParseBlock(lines, ref pos, lines[pos].Indent)
+                    ? ParseBlock(lines, ref pos, lines[pos].Indent, depth + 1)
                     : new YamlScalar(""));
                 continue;
             }
@@ -93,16 +102,16 @@ internal static class MiniYaml
                 // "- key: value" → 항목 내용을 "- " 뒤 들여쓰기로 옮겨 블록으로 다시 읽는다.
                 line.Indent = indent + (line.Text.Length - rest.Length);
                 line.Text = rest;
-                seq.Items.Add(ParseBlock(lines, ref pos, line.Indent));
+                seq.Items.Add(ParseBlock(lines, ref pos, line.Indent, depth + 1));
                 continue;
             }
             pos++;
-            seq.Items.Add(ParseInline(rest));
+            seq.Items.Add(ParseInline(rest, depth + 1));
         }
         return seq;
     }
 
-    private static YamlMapping ParseMapping(List<Line> lines, ref int pos, int indent)
+    private static YamlMapping ParseMapping(List<Line> lines, ref int pos, int indent, int depth)
     {
         var map = new YamlMapping();
         while (pos < lines.Count && lines[pos].Indent == indent && !IsSequenceItem(lines[pos].Text))
@@ -120,11 +129,11 @@ internal static class MiniYaml
             pos++;
             YamlNode value;
             if (valueText.Length > 0)
-                value = ParseInline(valueText);
+                value = ParseInline(valueText, depth + 1);
             else if (pos < lines.Count && lines[pos].Indent > indent)
-                value = ParseBlock(lines, ref pos, lines[pos].Indent);
+                value = ParseBlock(lines, ref pos, lines[pos].Indent, depth + 1);
             else if (pos < lines.Count && lines[pos].Indent == indent && IsSequenceItem(lines[pos].Text))
-                value = ParseSequence(lines, ref pos, indent);
+                value = ParseSequence(lines, ref pos, indent, depth + 1);
             else
                 value = new YamlScalar("");
             map.Entries.Add(new(key, value));
@@ -171,18 +180,19 @@ internal static class MiniYaml
         return -1;
     }
 
-    private static YamlNode ParseInline(string text)
+    private static YamlNode ParseInline(string text, int depth)
     {
         if (text[0] is '{' or '[')
         {
             int pos = 0;
-            return ParseFlow(text, ref pos);
+            return ParseFlow(text, ref pos, depth);
         }
         return new YamlScalar(Unquote(text));
     }
 
-    private static YamlNode ParseFlow(string text, ref int pos)
+    private static YamlNode ParseFlow(string text, ref int pos, int depth)
     {
+        if (depth > MaxDepth) throw new InvalidDataException();
         SkipSpaces(text, ref pos);
         if (pos >= text.Length) return new YamlScalar("");
         char c = text[pos];
@@ -195,14 +205,15 @@ internal static class MiniYaml
                 SkipSpaces(text, ref pos);
                 if (pos >= text.Length) break;
                 if (text[pos] == '}') { pos++; break; }
-                if (text[pos] == ',') { pos++; continue; }
+                // 짝이 맞지 않는 ']'도 건너뛴다(그 자리에서는 키도 값도 한 글자도 읽지 못해 끝없이 돈다).
+                if (text[pos] is ',' or ']') { pos++; continue; }
                 var key = ReadFlowScalar(text, ref pos, isKey: true);
                 SkipSpaces(text, ref pos);
                 YamlNode value = new YamlScalar("");
                 if (pos < text.Length && text[pos] == ':')
                 {
                     pos++;
-                    value = ParseFlow(text, ref pos);
+                    value = ParseFlow(text, ref pos, depth + 1);
                 }
                 map.Entries.Add(new(key, value));
             }
@@ -217,8 +228,8 @@ internal static class MiniYaml
                 SkipSpaces(text, ref pos);
                 if (pos >= text.Length) break;
                 if (text[pos] == ']') { pos++; break; }
-                if (text[pos] == ',') { pos++; continue; }
-                seq.Items.Add(ParseFlow(text, ref pos));
+                if (text[pos] is ',' or '}') { pos++; continue; }
+                seq.Items.Add(ParseFlow(text, ref pos, depth + 1));
             }
             return seq;
         }
@@ -284,19 +295,21 @@ internal static class MiniYaml
 
     /// <summary>
     /// YAML 일반 스칼라로 쓰기 안전하면 그대로, 아니면 작은따옴표로 감싼다(Unity 직렬화와 같은 방식).
+    /// 제어 문자와 YAML이 줄바꿈으로 읽는 문자(U+0085·U+2028·U+2029)가 있으면 큰따옴표 안에 이스케이프로 적는다 — 값이 다음 줄의 키로 읽히지 않게.
     /// </summary>
     public static string QuoteIfNeeded(string value)
     {
         if (value.Length == 0) return "''";
+        bool escapes = value.Any(NeedsEscape);
         bool needs = value[0] is ' ' or '-' or '?' or ':' or ',' or '[' or ']' or '{' or '}' or '#' or '&' or '*'
                          or '!' or '|' or '>' or '\'' or '"' or '%' or '@' or '`'
                      || value[^1] == ' '
                      || value.Contains(": ", StringComparison.Ordinal)
                      || value.EndsWith(':')
                      || value.Contains(" #", StringComparison.Ordinal)
-                     || value.Any(ch => ch < ' ');
+                     || escapes;
         if (!needs) return value;
-        if (value.Any(ch => ch < ' '))
+        if (escapes)
         {
             var sb = new StringBuilder("\"");
             foreach (var ch in value)
@@ -309,7 +322,7 @@ internal static class MiniYaml
                     case '\t': sb.Append("\\t"); break;
                     case '\r': sb.Append("\\r"); break;
                     default:
-                        if (ch < ' ') sb.Append($"\\u{(int)ch:X4}");
+                        if (NeedsEscape(ch)) sb.Append($"\\u{(int)ch:X4}");
                         else sb.Append(ch);
                         break;
                 }
@@ -318,4 +331,7 @@ internal static class MiniYaml
         }
         return "'" + value.Replace("'", "''") + "'";
     }
+
+    /// <summary>일반·작은따옴표 스칼라에 그대로 두면 안 되는 문자: 제어 문자와 YAML 1.1의 줄바꿈 문자(NEL·줄 구분·문단 구분).</summary>
+    private static bool NeedsEscape(char ch) => ch < ' ' || ch is '\u0085' or '\u2028' or '\u2029';
 }

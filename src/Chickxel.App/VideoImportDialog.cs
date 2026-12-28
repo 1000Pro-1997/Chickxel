@@ -151,15 +151,15 @@ public sealed class ProgressDialog<T> : DialogBase where T : class
 
     /// <summary>
     /// 작업을 돌리며 진행을 보인다(<paramref name="total"/> = 예상 단계 수 — 0이면 진행을 모름, 진행 보고 = 끝낸 단계 수).
-    /// 끝나면 결과, 취소하면 null. 작업이 던진 예외는 그대로 다시 던진다.
+    /// 끝나면 결과, 취소하면 null. 작업이 던진 예외는 그대로 다시 던진다. <paramref name="status"/>가 있으면 진행 글을 그것으로 만든다(전체를 모르는 작업 — 끝낸 수만).
     /// </summary>
-    public static T? Run(Visual? owner, string title, string message, int total, Func<IProgress<int>, CancellationToken, T> work)
+    public static T? Run(Visual? owner, string title, string message, int total, Func<IProgress<int>, CancellationToken, T> work, Func<int, string>? status = null)
     {
         var dlg = new ProgressDialog<T>(title, message, total);
         var progress = new Progress<int>(n =>
         {
             dlg._bar.Value = Math.Min(n, dlg._total);
-            dlg._text.Text = UiStrings.FormatVideo_Progress(done: n, total: dlg._total);
+            dlg._text.Text = status?.Invoke(n) ?? UiStrings.FormatVideo_Progress(done: n, total: dlg._total);
         });
         dlg.Opened += (_, _) => Task.Run(() =>
         {

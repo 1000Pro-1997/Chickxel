@@ -140,7 +140,7 @@ public class AnimEngineExportTests
     /// <summary>
     /// 24fps 48프레임(마지막 키 47): Body(그림 2프레임 100ms씩, 불투명도 키) 아래 Arm(위치·회전 키 — 회전은 EaseOut), 그림 없는 Handle, 이름이 겹치는 두 번째 Body.
     /// </summary>
-    private static AnimScene Scene()
+    internal static AnimScene Scene()
     {
         var red = new PixelImage(3, 2);
         red.Clear(Red);

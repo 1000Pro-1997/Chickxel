@@ -660,7 +660,7 @@ public sealed record AnimSkin(string Name, IReadOnlyList<PixelImage> Frames);
 /// 오브젝트·계층·기본값은 모든 애니메이션이 함께 쓰고, 키(<see cref="AnimObject.Tracks"/>)만 애니메이션마다 다르다.
 /// 고른 애니메이션(<see cref="AnimScene.Action"/>)의 키는 오브젝트에 들어 있고, 나머지는 여기에 맡겨 둔다(<see cref="AnimScene.SelectAction"/>가 바꿔 넣음).
 /// </summary>
-public sealed class AnimAction
+public sealed partial class AnimAction
 {
     /// <summary>이름(비면 화면에서 기본 이름으로 보임 — 예전 파일의 하나뿐인 애니메이션).</summary>
     public string Name { get; set; } = "";
@@ -679,6 +679,7 @@ public sealed class AnimAction
         Name = Name,
         Loop = Loop,
         Effects = [.. Effects.Select(e => e.Clone())],
+        Events = [.. Events.Select(e => e.Clone())],
         Stored = Stored?.ToDictionary(o => o.Key, o => o.Value.ToDictionary(t => t.Key, t => t.Value.Clone())),
     };
 }
@@ -712,6 +713,8 @@ public sealed class AnimScene
             // VFX 오브젝트는 방출이 끝난 뒤(한 번 효과의 길이 또는 꺼진 뒤) 파티클이 사라질 때까지
             foreach (var o in Objects)
                 if (VfxSpan(o) is { End: var end } && double.IsFinite(end)) last = Math.Max(last, (int)Math.Ceiling(end - 1e-9) - 1);
+            // 이벤트 마커가 마지막 키 뒤에 있으면 거기까지(엔진에서 그 마커가 불리게)
+            last = Math.Max(last, Action.LastEventFrame);
             if (last >= 0) return last + 1;
             int cycle = 1;
             foreach (var o in Objects)
@@ -797,6 +800,7 @@ public sealed class AnimScene
                 var tracks = o.Tracks.Where(t => t.Value.Keys.Count > 0).ToDictionary(t => t.Key, t => t.Value.Clone());
                 if (tracks.Count > 0) action.Stored![o.Id] = tracks;
             }
+        if (copyCurrent) action.Events.AddRange(Action.Events.Select(e => e.Copy()));
         Actions.Add(action);
         return Actions.Count - 1;
     }
@@ -1021,7 +1025,7 @@ public sealed class AnimScene
         => Matrix4x4.CreateRotationX(degrees.X * Deg) * Matrix4x4.CreateRotationY(degrees.Y * Deg) * Matrix4x4.CreateRotationZ(degrees.Z * Deg);
 
     /// <summary><see cref="Rotation"/>을 거꾸로: 회전 행렬 → 도(X → Y → Z). Y가 ±90°에 걸리면 X를 0으로.</summary>
-    private static Vector3 Euler(Matrix4x4 m)
+    internal static Vector3 Euler(Matrix4x4 m)
     {
         float y = MathF.Asin(Math.Clamp(-m.M13, -1f, 1f));
         float x, z;

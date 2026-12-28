@@ -2,6 +2,236 @@
 
 File ini adalah terjemahan dari CHANGELOG.md (teks asli berbahasa Inggris) yang menggunakan judul versi yang sama.
 
+## v1.14.176 (2026-12-28)
+
+### VFX: buat efek partikel untuk mesin game
+- Halaman **VFX** baru di tab Bengkel (tepat setelah Efek) membuat efek game (ledakan, pukulan, tebasan, api, penyembuhan, aura, cuaca …) dari emitor, seperti sistem partikel di Unity dan Godot, dan memutarnya langsung saat Anda mengubah nilai.
+- Tiap emitor punya emisi (laju, semburan, jeda), masa hidup, bentuk kemunculan, arah dan kecepatan, gravitasi dan gaya lain, hambatan, noise, rotasi, ukuran dan warna sepanjang masa hidup, gambar partikel (bentuk bawaan, layer saat ini, frame dokumen, atau PNG, dengan animasi frame), pendar aditif, jejak, dan sub-emitor.
+- **Ekspor** menulis aset asli mesin game: prefab Unity dengan satu Particle System per emitor, scene Godot 4 dengan node GPUParticles2D, atau sprite sheet yang sudah dipanggang. Mengekspor ulang mempertahankan referensi file.
+- 30 efek bawaan (ledakan, percikan pukulan, api, penyembuhan, hujan, salju …) tersedia sebagai VFX yang diterima di daftar VFX, panel VFX tab Animasi, dan Manajer Aset. Mengedit salah satunya menyimpan salinan milik Anda; **Pulihkan VFX bawaan** di Manajer Aset mengembalikan yang dihapus. Ada juga panel AI yang membuat dan menyetel efek sambil melihat pratinjau.
+- VFX adalah aset: muncul di Manajer Aset dan bisa dibagikan sebagai file atau diterbitkan ke toko daring.
+- Membuka VFX dari Manajer Aset atau tab Animasi membawa Anda ke halaman itu. Melepaskan tab Bengkel ke jendela sendiri ikut membawa halaman VFX, lengkap dengan tombol AI-nya.
+
+![Halaman VFX di tab Bengkel](https://1000pro-1997.github.io/Chickxel/assets/changelog/vfx-page.png)
+
+### Jejak, efek gerakan, dan bayangan sisa
+- Emitor **Pita** baru menggambar jalur yang dilalui efek (ayunan pedang, garis lesatan); **Laju per jarak** memancar saat efek bergerak (debu lari, percikan langkah); tekstur **Aktor (bayangan sisa)** membuat bayangan sisa dari objek tempat efek dipasang.
+- Pratinjau VFX bisa menggerakkan efek di jalur ayun, lesat, lingkaran, atau jalan untuk memperlihatkan efek ini tanpa menyeret; VFX bawaan Sword Trail, Dash Afterimage, Run Dust, Magic Trail, dan Footstep Sparks terbuka dengan jalurnya.
+- Karakter pratinjau kini anak ayam bawaan dari Chickxel Village: ia berjalan dengan kaki bergerak dan menghadap arah geraknya, dan saat mengayun ia memegang senjata di tangan (pedang pendek, pedang panjang, katana, kapak, tombak, atau tongkat sihir) dengan jejak di ujung bilah. Bayangan sisa menyalin anak ayam itu. Pengatur kecepatan (0.25–3×) memperlambat atau mempercepat jalan, ayunan, lesatan, dan lingkaran; keduanya disimpan bersama efek.
+
+### Tab Animasi: tambahkan VFX ke objek
+- Panel efek tab Animasi menampilkan VFX Anda: lepas salah satunya ke objek untuk menambahkannya sebagai efek yang mengikuti objek (dengan titik pasang, rentang frame, dan depan/belakang), atau tahan Alt atau lepas ke baris hierarki untuk menambahkan objek VFX anak dengan kuncinya sendiri.
+- Panel itu kini hanya menampilkan VFX; efek jejak tebasan sudah dihapus. Pakai VFX Sword Trail sebagai gantinya (secara bawaan menempel di ujung senjata). Jejak tebasan di file animasi yang sudah ada dibuang saat dibuka.
+- VFX dalam animasi ikut diekspor: digambar ke GIF, APNG, PNG frame, dan MP4, serta dikirim ke Unity dan Godot seperti dijelaskan di dua bagian berikut.
+
+![Animasi serangan dengan VFX yang diputar di tab Animasi](https://1000pro-1997.github.io/Chickxel/assets/changelog/anim-vfx.gif)
+
+### Unity: VFX berjalan di game persis seperti di Chickxel
+- Ekspor animasi ke Unity punya mode VFX bawaan yang baru, Runtime Chickxel: simulasi partikel Chickxel sendiri berjalan di dalam Unity dan menggambar VFX dari gerakan objek yang sebenarnya, sehingga VFX yang bergerak di Unity terlihat sama seperti saat bergerak di Chickxel. VFX jejak dan pita tetap berupa jejak, dengan piksel yang sama.
+- Chickxel menaruh runtime (ChickxelVfxRuntime.dll dan skrip ChickxelVfx) sekali ke proyek Unity, di Assets/Chickxel/VfxRuntime, dan menulis satu file efek (.bytes) per VFX. Di prefab, tiap VFX adalah node ChickxelVfx di bawah objeknya; klip animasi memulainya serta menyalakan dan mematikan emisi.
+- Karena mengikuti gerakan yang sebenarnya, VFX juga bereaksi saat game Anda memindahkan, memutar, atau menskalakan objek, bukan hanya selama klip yang diekspor.
+- Emitor bayangan sisa juga berfungsi; emitor ini membaca sprite pemiliknya, jadi Chickxel menyalakan Read/Write untuk atlas yang ditulisnya.
+- Frame piksel dan Partikel mesin masih tersedia di daftar VFX pada baris ekspor. Godot belum punya runtime dan mendapat frame piksel.
+
+![Animasi yang sama berjalan di Unity dengan Runtime Chickxel](https://1000pro-1997.github.io/Chickxel/assets/changelog/anim-vfx-unity.gif)
+
+![Animasi yang sama di Unity saat kode game menggerakkan karakter](https://1000pro-1997.github.io/Chickxel/assets/changelog/anim-vfx-unity-move.gif)
+
+### Godot dan Unity: VFX sebagai frame piksel, dan ekspor yang lebih mirip tab Animasi
+- VFX bisa dikirim ke Unity dan Godot sebagai frame piksel: setiap VFX dipanggang persis seperti yang digambar tab Animasi, satu sprite per frame scene, sehingga jejak piksel tetap berpiksel dan efek seperti duri es juga tampil saat Anda menggeser jendela Animation Unity atau editor Godot. Godot mendapatkannya secara bawaan; di Unity, pilih "Frame piksel" di kotak VFX jendela ekspor sebagai ganti Runtime Chickxel bawaan. "Partikel mesin" mempertahankan ekspor sistem partikel sebelumnya (bisa diedit di mesin game, tetapi tampilannya berbeda).
+- Objek yang didorong ke arah kamera (Posisi Z) juga digambar di depan di Unity dan Godot, seperti di tab Animasi, sehingga pedang dan jejaknya tidak lagi tersembunyi di belakang badan. Di Godot urutannya juga mengikuti Z saat berubah di tengah animasi.
+- Tag gambar, posisi, atau nilai lain yang tetap sama sepanjang satu animasi tetapi berbeda di animasi lain kini disimpan di animasi itu, sehingga mesin game tidak lagi menampilkan frame pedang dari animasi pertama atau nilai yang tersisa dari animasi sebelumnya.
+- Jejak pita tidak lagi meninggalkan titik bulat di ujung saat senjata melambat. Di Godot jejak ini juga menipis dan memudar menurut usia seperti di Chickxel dan tidak lagi tertinggal satu frame.
+- Waktu kunci klip Unity ditulis dengan tepat, sehingga menggeser jendela Animation ke suatu frame menampilkan sprite frame itu, bukan sesekali sprite frame sebelumnya.
+
+![Animasi yang sama berjalan di Godot 4 dengan VFX frame piksel](https://1000pro-1997.github.io/Chickxel/assets/changelog/anim-vfx-godot.gif)
+
+### Lihat VFX seperti yang ditampilkan Unity atau Godot
+- Sakelar Chickxel / Unity / Godot baru di bagian atas pratinjau VFX dan tab Animasi menampilkan efek seperti tampilan efek yang diekspor di mesin itu. Kedua tab berbagi pengaturan ini; ekspor dan sprite sheet tidak terpengaruh.
+- Tampilan Unity: jejak pita menipis sepanjang panjangnya alih-alih menurut usia, pencampuran dilakukan dalam warna linear seperti proyek URP (bagian tembus pandang terlihat lebih terang), bentuk lebar yang diarahkan ke satu arah menyebar seperti sistem partikel yang diekspor, dan tab Animasi mempertahankan urutan gambar frame pertama.
+- Tampilan Godot: emisi per jarak hilang di ekspor VFX (atau diubah menjadi laju tetap di ekspor animasi), jejak partikel menggantikan gambar partikel, dan hambatan serta kecepatan ke luar bekerja seperti scene yang diekspor.
+- Kedua tampilan mesin menyembunyikan emitor bayangan sisa (mesin game tidak punya fitur itu) dan menampilkan semburan pada frame jatuh temponya, termasuk waktu 0. Partikel tetap memakai angka acak yang berbeda di tiap mesin, jadi hanya gaya, waktu, dan bentuknya yang cocok.
+
+### Pratinjau mesin yang mulus di Ekspor animasi
+- Untuk ekspor Unity dan Godot, pratinjau di jendela Ekspor animasi kini diputar seperti di mesin game: sprite bergerak, berputar, dan berubah skala di antara sel piksel pada 50 frame per detik alih-alih melompat satu piksel penuh sekaligus.
+- Ekspor GIF, PNG, dan sprite sheet tetap mempratinjau persis frame yang ditulis ke file.
+
+### Ekspor VFX juga menulis versi piksel dan langsung siap dipakai
+- Mengekspor VFX ke Unity atau Godot kini secara bawaan juga menulis **versi piksel**: efek yang dipanggang menjadi frame piksel seperti pratinjau, berupa sprite sheet yang sudah dipotong dengan animasi dan objek siap pasang (prefab Unity dengan SpriteRenderer dan Animator, atau scene AnimatedSprite2D Godot). Nama filenya berakhiran `_pixelart`.
+- Matikan dengan **Ekspor juga versi piksel** di jendela ekspor, tempat Anda juga mengatur laju framenya. File partikel ditulis seperti sebelumnya.
+- Pada pemakaian pertama, folder ekspor sudah terisi: Assets/VFX dari proyek Unity terbaru Anda, folder vfx dari proyek Godot terbaru Anda, atau Documents/Chickxel/VFX. Folder yang tidak ada kini ditampilkan sebagai peringatan.
+- Mengganti target ekspor tidak lagi sesekali mempertahankan daftar file target sebelumnya.
+
+### Penanda event dan suara di tab Animasi
+- Timeline punya baris event di bagian atas. Klik dua kali tempat kosong, pakai menu klik kanan, atau tombol bendera di bilah pemutaran untuk menambah penanda; seret penanda seperti kunci, dan pilih beberapa untuk menyalin, menempel, atau menghapusnya (bisa diurungkan).
+- Inspektur mengatur nama, nilai (teks, bilangan bulat, atau desimal), jenis (event atau suara), dan file suara (WAV, OGG, atau MP3) penanda yang dipilih.
+- Saat pemutaran, penanda menyala ketika dilewati kepala putar dan penanda suara memutar suaranya. Tombol pengeras suara di bilah pemutaran mematikan suara (format yang bisa didengar: WAV di Windows, WAV dan MP3 di macOS, WAV dan OGG di Linux).
+- Mengekspor ke Unity menulis Animation Events klip dan skrip penerima `{name}Events.cs` pada prefab (melaporkan tiap nama dan nilai lewat EventFired dan onEvent, serta memutar penanda suara lewat AudioSource). File suara disalin ke folder ekspor.
+- Mengekspor ke Godot membuat node akar scene memancarkan sinyal `anim_event(event_name, value)`, dan penanda suara diputar lewat track audio AudioStreamPlayer. Ekspor GIF, APNG, PNG, dan MP4 tidak memuat penanda maupun suara.
+
+![Penanda event dan suara di timeline tab Animasi](https://1000pro-1997.github.io/Chickxel/assets/changelog/anim-events.png)
+
+### Animasi: buka kembali animasi Unity dan Godot
+- **Buka file mesin game** di tab Animasi membuka animasi dari prefab, klip, atau controller Unity, atau scene Godot 4 (.tscn), sebagai animasi baru. Mengeklik dua kali file itu di peramban file atau melepasnya juga bisa.
+- Yang dibawa masuk: pohon objek, kunci posisi, rotasi, skala, aktif, dan opasitas, pergantian sprite, serta beberapa animasi sekaligus. Bentuk di antara kunci menjadi easing yang cocok, atau kurva yang disetel manual jika tidak ada yang cocok.
+- Animation Events di klip serta track metode dan audio Godot masuk sebagai penanda event dan suara. File yang diekspor dari Chickxel mendapatkan kembali nama penanda, nilai, dan file suaranya; event yang dibuat di mesin game membawa nama fungsi dan satu argumennya.
+- Berfungsi untuk file yang diekspor dari Chickxel maupun prefab dan scene 2D yang dibuat di mesin game. File asli tidak diubah; menyimpan akan membuat file animasi Chickxel.
+- Hal yang tidak bisa dibawa, seperti partikel, skinning tulang, tint sprite, dan nilai skrip, dilewati dan didaftar sekali. VFX yang diekspor sebagai frame piksel kembali sebagai objek biasa yang berganti gambar.
+
+### Animasi: tombol rekam
+- Bilah pemutaran punya tombol **Rekam** merah, yang menyala saat tab dibuka. Selama menyala, memindahkan, memutar, atau menskalakan objek di panggung atau di inspektur membuat kunci di frame saat ini, seperti sebelumnya.
+- Matikan untuk mengatur pose awal tanpa membuat kunci: nilai tanpa kunci mengubah nilai awalnya, dan nilai yang sudah punya kunci menggeser seluruh animasinya sebesar perubahan itu.
+
+### Panel impor tab Animasi: tab Terbaru dan tab ikon
+- Tombol di atas panel impor kini berupa tab ikon saja: File, Animasi, Dokumen terbuka, dan Terbaru yang baru. Arahkan kursor ke tab untuk melihat nama dan fungsinya.
+- Terbaru menampilkan gambar dan dokumen yang Anda tambahkan di tab Animasi serta file animasi yang Anda buka atau simpan di sana, diikuti file yang baru dibuka di layar Gambar.
+- Di Terbaru, klik dua kali file untuk membukanya, atau seret ke panggung atau tekan Tambah untuk menambahkannya sebagai objek.
+
+![Tab Terbaru di panel impor tab Animasi](https://1000pro-1997.github.io/Chickxel/assets/changelog/anim-import-recent.png)
+
+### Unggahan galeri dari tab Animasi: GIF mulus dan file animasinya
+- Mengunggah ke galeri dari tab Animasi kini dimulai dengan GIF semua frame, digambar mulus di antara kunci hingga 50 frame per detik. Animasi panjang memakai frame per detik lebih sedikit agar semua frame muat dalam batas frame galeri.
+- **Bagikan juga file animasi yang dapat diedit (.chickxel-anim)** mengunggah file animasi, beserta semua animasinya, sebagai ganti file gambar. Jalur folder di komputer ini dihapus.
+- Halaman gambar itu di chickxel.com menawarkan gambar (PNG/GIF) dan file animasi sebagai unduhan terpisah. File animasi punya ikon sendiri dan catatan bahwa file itu dibuka di tab Animasi Chickxel.
+
+### VFX di toko: pratinjau beranimasi, terbitkan dengan tombol toko
+- Menerbitkan VFX kini membuat pratinjau beranimasi: efek diputar sekali (atau satu putaran ulang), bersama anak ayam pratinjau jika efek punya gerakan pratinjau atau bayangan sisa (seperti di halaman VFX), dibingkai agar seluruh efek muat. VFX bawaan diperbarui ke versi 1.0.3 dengan pratinjau ini.
+- Di tab Bengkel (termasuk halaman VFX-nya), tombol toko di samping akun Anda menerbitkan apa yang sedang Anda kerjakan (VFX, efek, bentuk kuas, atau kuas), seperti tombol terbitkan milik layar itu sendiri. Tooltipnya menyebutkan apa yang akan diunggah.
+- Di tab alat yang tidak punya apa pun untuk diterbitkan (Piksel ke 3D, Model 3D, Pikselkan), dan saat item saat ini tidak bisa diterbitkan, tombol itu dinonaktifkan.
+
+### Buka file Aseprite (.aseprite, .ase)
+- Impor Aseprite (.aseprite, .ase): membuka dokumen Aseprite dari Buka, seret dan lepas, atau peramban file membuat dokumen baru yang mempertahankan layer dan grup, durasi frame, cel tertaut, tag (nama, rentang, arah, warna), visibilitas, kunci, opasitas, dan cel yang melewati kanvas. File asli tidak disentuh; menyimpan akan menulis file .chickxel baru.
+- Semua 19 mode campur layer dipertahankan, begitu pula mode campur dan opasitas grup.
+- Dokumen terindeks dibuka sebagai dokumen terindeks, dengan palet dokumen yang cocok slot demi slot dengan palet file. Palet dokumen RGBA menjadi palet dokumen (daftar warna). Dokumen skala abu-abu dikonversi ke RGBA, dan layer tilemap diratakan menjadi piksel.
+- Slice menjadi wilayah (hitbox): nama, warna, posisi dan ukuran per frame, bagian tengah 9-slice, pivot, dan data pengguna. Mengekspor JSON format Aseprite menulis slice yang sama dengan aslinya. Data pengguna layer dan tag juga dipertahankan.
+- Apa pun yang tidak bisa diimpor apa adanya (z-index cel, layer referensi, piksel semitransparan di dokumen terindeks, data pengguna yang melekat pada dokumen atau cel, dan sebagainya) didaftar sekali tepat setelah dibuka.
+- File Aseprite muncul di peramban file dengan thumbnail frame pertama (termasuk mode campur), dan Info file menampilkan ukuran serta jumlah framenya. Melepas file itu ke kanvas menambahkan gambar yang diratakan sebagai layer.
+
+![File Aseprite yang dibuka beserta layer dan tagnya](https://1000pro-1997.github.io/Chickxel/assets/changelog/aseprite-open.png)
+
+### Buka dokumen Photoshop (PSD)
+- File > Buka, melepas ke jendela, dan peramban file kini membuka file .psd dan .psb sebagai dokumen baru yang mempertahankan layernya. Grup menjadi layer dengan anak, dan nama layer, visibilitas, opasitas, serta gambar di luar kanvas masuk apa adanya.
+- Mode campur (18 di antaranya, seperti Kali, Layar, dan Overlay) menjadi mode campur layer, clipping mask menjadi "Kliping ke Layer di Bawah", dan mask layer menjadi layer mask tepat di atas layer yang disembunyikannya (termasuk mask grup, kepadatan mask, dan mask yang dinonaktifkan). Mode campur yang tidak dimiliki Chickxel diganti dengan yang paling mirip, dan layer yang terpengaruh didaftar.
+- Layer teks, smart object, dan isian diimpor sebagai piksel yang tersimpan di file, dan layer penyesuaian dilewati. Apa pun yang tidak bisa dibawa apa adanya, seperti gaya layer dan feather mask, didaftar sekali setelah dibuka.
+- Dokumen RGB, skala abu-abu, terindeks, dan bitmap dibaca apa adanya, kanal 16 dan 32 bit dikurangi menjadi 8 bit, dan CMYK serta Lab dikonversi ke warna yang mirip tanpa profil warna.
+- Dokumen besar menampilkan kemajuan saat dibuka dan bisa dibatalkan. Satu sisi kanvas bisa mencapai 16384 piksel.
+- PSD asli tidak pernah diubah. Saat menyimpan, Anda ditanya di mana file .chickxel akan ditaruh.
+- Peramban file menampilkan thumbnail PSD, dan melepas PSD ke kanvas menambahkan gambar yang diratakan sebagai layer.
+
+![Dokumen Photoshop yang dibuka beserta layernya](https://1000pro-1997.github.io/Chickxel/assets/changelog/psd-open.png)
+
+### Mode campur layer, kliping, dan layer mask
+- Mode campur layer: Kali, Layar, Overlay, Gelapkan, Terangkan, Color Dodge, Color Burn, Hard Light, Soft Light, Selisih, Pengecualian, Tambah, Kurangi, Bagi, Rona, Saturasi, Warna, dan Luminositas. Pilih salah satunya di jendela "Campur dan Opasitas…" (klik kanan nama layer di timeline) dan kanvas diperbarui saat Anda memilih. Layer yang punya anak mencampur seluruh subpohonnya sekaligus.
+- Kliping ke Layer di Bawah: menampilkan layer hanya di tempat layer tepat di bawahnya digambar (klik kanan nama layer, atau Frame·Layer > Campur, Kliping, Mask). Layer yang dikliping berurutan memakai dasar yang sama.
+- Layer mask: "Tambah Mask" membuat layer mask di atas layer yang dipilih; hapus untuk menyembunyikan, gambar untuk menampilkan. Layer apa pun juga bisa dijadikan mask dengan "Gunakan sebagai Layer Mask", dan opasitas mask adalah kekuatannya.
+- Baris layer menampilkan tanda campur, kliping, dan mask serta nama mode campurnya.
+- Alat AI bisa membaca dan mengubah mode campur, kliping, dan peran mask sebuah layer (`get_document`, `set_layer`).
+- Jendela "Opasitas…" layer kini menjadi "Campur dan Opasitas…" dan mempratinjau perubahan di kanvas saat Anda menyetel (Batal mengembalikannya).
+- Dokumen yang memakai mode campur, kliping, atau mask disimpan dengan versi file yang lebih baru dan tidak bisa dibuka di versi Chickxel sebelumnya (dokumen yang tidak memakainya tidak terpengaruh).
+
+![Jendela Campur dan Opasitas dengan daftar mode campur](https://1000pro-1997.github.io/Chickxel/assets/changelog/blend-modes.png)
+
+### Mode warna terindeks: ubah satu warna palet dan gambarnya ikut berubah
+- Edit > Mode warna bisa mengalihkan dokumen ke warna terindeks. Gambar disimpan hanya dengan palet dokumen (hingga 256 warna), dan menggambar dengan warna lain akan dialihkan ke warna palet terdekat.
+- Klik dua kali slot di palet dokumen di bagian atas panel warna untuk mengubah warnanya; semua yang digambar dengan warna itu berubah di semua layer dan frame dalam satu langkah urungkan. Seret slot untuk mengubah urutannya.
+- Saat mengonversi, pilih palet dari warna gambar itu sendiri, jumlah warna yang dikurangi, atau salah satu palet aplikasi Anda, dengan dithering opsional.
+- Palet dokumen disimpan di dalam file dan bisa disalin ke dan dari palet aplikasi.
+
+![Palet dokumen pada dokumen warna terindeks](https://1000pro-1997.github.io/Chickxel/assets/changelog/indexed-color.png)
+
+### Merapikan palet
+- Lihat berapa piksel yang memakai tiap warna, lalu hapus warna yang tidak terpakai, gabungkan warna yang mirip, atau urutkan menurut rona (Edit > Mode warna > Rapikan palet…).
+
+### Ekspor PNG terindeks dan impor PNG berpalet
+- Dokumen terindeks mengekspor sheet dan PNG frame sebagai PNG terindeks (palet) pada 1, 2, 4, atau 8 bit, dengan nomor slot yang sama dengan palet dokumen. Anda bisa mematikannya di jendela ekspor.
+- Ekspor GIF memakai palet dokumen sebagai palet global.
+- Membuka PNG berpalet membuat dokumen terindeks dengan palet itu.
+
+### Hitbox dan titik aksi (wilayah)
+- Dokumen gambar kini bisa memuat wilayah bernama: kotak untuk dipakai sebagai hitbox, dan titik untuk dipakai sebagai titik aksi seperti moncong senjata atau posisi tangan. Dengan alat Wilayah yang baru, seret kanvas kosong untuk membuatnya, seret wilayah untuk memindahkannya, dan seret sudut untuk mengubah ukurannya (menempel ke piksel; wilayah boleh berada di luar kanvas).
+- Bentuk wilayah diatur per frame dengan kunci. Sebuah kunci berlaku dari framenya sampai kunci berikutnya, dan "Tidak ada mulai frame ini" memungkinkan hitbox hanya ada di frame serangan. Wilayah ikut menyesuaikan saat Anda menambah, memindahkan, atau menduplikat frame, dan saat Anda mengubah ukuran, membalik, atau memutar kanvas.
+- Frame·Layer > Wilayah (hitbox, titik aksi)… membuka jendela untuk mengedit nama, jenis, warna, data pengguna, dan koordinat, ditambah bagian tengah 9-slice dan pivot opsional. Timeline menandai frame yang punya kunci untuk wilayah yang dipilih. Tampilan > Tampilkan wilayah menyalakan dan mematikan overlay.
+- Wilayah, tag, dan layer bisa membawa data pengguna (teks bebas untuk dibaca kode game Anda).
+- Ekspor: `meta.slices` dan `data` tag/layer di JSON format Aseprite, objek BoxCollider2D trigger (dipindahkan serta dinyalakan dan dimatikan per frame oleh klip) dan objek titik di prefab Unity, serta node Area2D, CollisionShape2D, dan Marker2D yang mengikuti frame yang ditampilkan di scene Godot.
+
+![Hitbox dan titik aksi di kanvas dengan jendela Wilayah](https://1000pro-1997.github.io/Chickxel/assets/changelog/regions.png)
+
+### Ekspor tilemap ke Tiled, Unity, dan Godot
+- File > Ekspor punya pilihan mesin baru, Tiled. Layer tilemap ditulis sebagai peta JSON Tiled (.tmj) dengan tileset (.tsj + PNG lembar ubin).
+- Dengan Unity atau Godot terpilih, Anda bisa menyalakan "Ekspor tilemap juga". Unity mendapat sprite lembar ubin, aset ubin, dan prefab dengan Grid dan Tilemap; Godot (4.3 atau lebih baru) mendapat resource TileSet dan scene dengan node TileMapLayer.
+- Pembalikan dan rotasi, ubin besar, ubin beranimasi, lantai bebas, beberapa tileset, serta lantai tersembunyi atau tembus pandang ikut terbawa, sehingga peta terlihat sama di mesin game seperti di Chickxel.
+- Padding ubin dan ekstrusi tepi pada lembar ubin mencegah sambungan terlihat di antara ubin di mesin game.
+- "Ekspor tileset…" di pengelola tileset mengekspor tileset saja tanpa peta.
+- Mengekspor lagi mempertahankan guid dan referensi Unity.
+- Aturan ubin otomatis dan bentuk tabrakan tidak diekspor (peta berisi ubin hasilnya).
+
+![Opsi ekspor tilemap di jendela Ekspor](https://1000pro-1997.github.io/Chickxel/assets/changelog/tilemap-export.png)
+
+### Ekspor dan konversi lewat baris perintah
+- Ekspor tanpa membuka jendela, dari terminal, file batch, atau CI: `Chickxel export <file|folder>…`. Tanpa format, perintah ini membuat daftar ekspor yang tersimpan di tiap proyek (hasilnya sama dengan mengekspor di aplikasi, termasuk file tilemap Tiled, Unity, dan Godot untuk baris yang ekspor tilemapnya menyala); dengan `--format` (sheet, png, jpg, tga, bmp, atlas, frames, gif, apng, json, unity, godot, godot-scene, mp4) perintah ini menulis satu format itu ke folder `--out`. Tersedia `--scale`, `--tag`, `--frames`, `--recursive`, `--on-save`, `--dry-run`, `--quiet`, `--json`, dan `--log`, dan dokumen animasi (.chickxel-anim) juga diterima.
+- `Chickxel pixelate <image|folder>… --preset <name|file>` mengonversi satu folder gambar dengan satu preset Pikselkan (PNG atau .chickxel). `--list-presets` menampilkan nama-namanya dan `--export-preset` menulis preset ke file untuk dipakai di komputer lain. Preset optimasi otomatis yang punya batas waktu bisa memberi hasil yang sedikit berbeda di tiap proses (`--list-presets` menandainya); atur `"Seconds"` ke 0 di file preset jika Anda butuh hasil yang selalu sama.
+- Kode keluar adalah 0 (berhasil), 1 (ada yang gagal atau dilewati), dan 2 (pemakaian salah). Baris yang lokasi ekspor tersimpannya menunjuk ke luar folder proyek hanya ditulis dengan `--allow-outside`. `Chickxel --help` menjelaskan cara menjalankannya dari tiap shell.
+
+### Ekspor folder sekaligus
+- File > Ekspor folder sekaligus…: mencari proyek di sebuah folder (opsional beserta subfoldernya) dan membuat daftar ekspor tersimpannya sekaligus. Tiap file menampilkan jumlah baris ekspornya; pilih yang Anda mau lalu jalankan, dengan bilah kemajuan, pembatalan, ringkasan hasil, dan daftar kegagalan.
+
+![Jendela Ekspor folder sekaligus](https://1000pro-1997.github.io/Chickxel/assets/changelog/batch-export.png)
+
+### Timelapse menggambar
+- Rekam proses menggambar Anda dan ekspor sebagai GIF, APNG, atau MP4 (**File > Ekspor Timelapse…**). Selama perekaman menyala, satu cuplikan dari frame yang sedang diedit disimpan setiap kali dokumen berubah, dan tindakan yang diurungkan tidak masuk ke video.
+- Di jendela ekspor, atur panjang total (detik) atau waktu per frame (ms), skala, lama menahan frame terakhir, dan latar belakang (transparan atau warna), lalu periksa hasilnya di pratinjau. MP4 memerlukan ffmpeg.
+- Rekaman disimpan di dalam file proyek (.chickxel), hingga 4.000 cuplikan dan 16 MB; lebih dari itu rekaman dijarangkan secara merata. Rekaman tidak disertakan dalam file yang dapat diedit yang diunggah ke galeri.
+- Perekaman mati secara bawaan karena membuat file proyek lebih besar. Nyalakan untuk satu dokumen di jendela ekspor (tempat Anda juga bisa menghapus rekamannya), atau untuk semua dokumen baru di **Preferensi > Umum > Timelapse**.
+
+![Jendela Ekspor Timelapse](https://1000pro-1997.github.io/Chickxel/assets/changelog/timelapse.png)
+
+### Dokumen yang belum pernah disimpan dijaga sebagai salinan pemulihan
+- Dokumen baru yang belum Anda simpan, dan gambar impor yang belum disimpan sebagai .chickxel, kini disimpan terpisah ke folder pengaturan aplikasi setiap kali pengeditan berhenti sejenak. Jika aplikasi tertutup secara tidak terduga (crash, penutupan paksa, listrik padam), saat dijalankan berikutnya aplikasi menawarkan untuk memulihkan dokumen yang sedang terbuka.
+- Dokumen yang Anda tutup tanpa disimpan juga dijaga, selama 7 hari secara bawaan. Pulihkan atau hapus di File > Lihat salinan pemulihan….
+- Dokumen yang dipulihkan dibuka sebagai dokumen baru yang belum pernah disimpan, jadi tidak ada file yang ditimpa sampai Anda memilih tempat menyimpan.
+- Matikan atau ubah masa simpannya di Preferensi > Umum > Pemulihan (menyala secara bawaan).
+- Saat sebuah galat memaksa aplikasi keluar, dokumen berubah yang disimpannya pada saat itu kini muncul di jendela yang sama saat dijalankan berikutnya.
+
+![Jendela salinan pemulihan](https://1000pro-1997.github.io/Chickxel/assets/changelog/recovery.png)
+
+### Pena Bentuk: pilih beberapa bentuk, lalu acak atau berurutan
+- Ubin bentuk diawali ubin acak untuk semua bentuk, yang terpilih secara bawaan. Klik satu bentuk untuk memakai hanya bentuk itu, atau Ctrl+klik (⌘ di Mac) untuk memilih beberapa, bahkan yang tidak bersebelahan.
+- **Urutan** (Acak atau Berurutan) kini hanya menentukan cara cap berikutnya dipilih di antara bentuk yang dipilih. Ini satu pengaturan untuk Pena Bentuk dan juga berlaku untuk set yang diterima; urutan "Terpilih" yang lama sudah dihapus.
+
+### Obrolan AI: satu percakapan untuk semua AI, pemilih model baru
+- AI dan model kini dipilih di satu pemilih: cari semua model, pilih AI di kiri dan modelnya di kanan, dan atur **Upaya** penalaran (Claude dan Codex) dengan penggeser di bawah.
+- Tombol pemilih menampilkan AI, model, dan upaya (mis. "Claude Opus 4.8 Sedang"), dan cincin di sampingnya terisi sesuai seberapa banyak konteks percakapan yang terpakai. Arahkan kursor ke sana untuk melihat jumlah token serta batas pemakaian 5 jam dan mingguan Anda (Claude dan Codex).
+- Mengganti AI di tengah obrolan mempertahankan percakapan yang sama. AI yang baru menerima ringkasan dari apa yang belum dilihatnya, dan beralih kembali melanjutkan sesi milik AI itu sendiri.
+- AI yang belum Anda masuki menampilkan tombol **Login** (atau Instal / Hubungkan) di pemilih sebagai ganti model.
+- Obrolan lama dari semua AI ada di satu daftar yang menunjukkan AI dan model mana yang terakhir menjawab. Obrolan yang sudah ada digabung secara otomatis.
+- Panel AI di tab alat (pembuat fitur, Model 3D, VFX …) memakai pemilih yang sama.
+- Panel AI itu kini terbuka sejak awal. Jika Anda menutupnya, panel tetap tertutup saat alat itu dibuka lagi sampai Anda membukanya kembali.
+
+![Pemilih AI dan model di obrolan AI](https://1000pro-1997.github.io/Chickxel/assets/changelog/ai-model-picker.png)
+
+### AI menaruh varian sejenis ke dalam skin
+- Saat AI membuat sekumpulan benda sejenis yang memakai frame yang sama, misalnya lima tanaman dengan masing-masing empat tahap pertumbuhan, AI menggambar tahapnya sekali sebagai frame dan menaruh tiap varian di skin sendiri, sehingga timeline tidak lagi bertambah panjang untuk setiap varian.
+- Contoh permintaan baru di bantuan obrolan AI: sprite pertumbuhan untuk lima tanaman, dengan tahap sebagai frame dan satu skin per tanaman.
+
+### Manajer Aset menjadi satu layar, pembaruan diperiksa sekali sehari
+- Tab Terinstal, Toko, dan Pembaruan di Manajer Aset digabung menjadi satu layar. Jelajahi toko di situs web dengan Jelajahi toko di bilah alat; Open in Chickxel di situs web membuka jendela berisi paket itu saja, tempat Anda melihat pratinjau dan detailnya lalu menginstalnya. Setelah diinstal, aset itu terpilih di Manajer Aset.
+- Aset yang punya versi lebih baru menampilkannya di barisnya dan mendapat tombol perbarui di detailnya. Bilah di atas daftar menginstal semuanya sekaligus dengan Perbarui semua (dengan kemajuan dan pembatalan) dan melewati aset yang Anda ubah setelah mendapatkannya.
+- Nyalakan Perbarui otomatis (mati secara bawaan) untuk menginstal versi baru aset yang belum Anda ubah setelah pemeriksaan harian; Anda diberi tahu apa saja yang diperbarui.
+- Pembaruan diperiksa sendiri paling banyak sekali sehari (saat aplikasi dijalankan, saat membuka Manajer Aset, serta di tab Bengkel dan Pembuat Efek). Tekan Periksa pembaruan untuk memeriksa saat itu juga. Jika tidak ada yang baru, pemeriksaan hanya butuh satu permintaan.
+- Aset terinstal yang ada di toko daring (diterima, bawaan, atau Anda terbitkan) punya tombol **Buka di Situs Web** yang membuka halamannya di chickxel.com.
+
+### Menambahkan efek ke sebagian frame hanya menghitung ulang frame itu
+- Menambah, mengubah, atau menghapus efek yang hanya mencakup sebagian frame kini hanya menghitung ulang frame yang hasilnya berubah, di kanvas, thumbnail timeline, dan pratinjau jendela efek. Frame lain mempertahankan gambar jadinya.
+- Efek yang menggambar frame lain, seperti Bayangan sisa, tetap menghitung ulang semua frame saat efek yang dilihatnya berubah. Mengubah bayangan sisa itu sendiri saja hanya menghitung ulang framenya.
+
+### Pikselkan: tombol Rapikan menghentikan perapian yang sedang berjalan
+- Selama perapian atau optimasi berjalan, tombol Rapikan hijau di samping daftar preset berubah menjadi tombol Hentikan merah; klik untuk menghentikan proses, termasuk preset yang tersisa.
+
+### Perbaikan dan peningkatan lainnya
+- Obrolan AI: membuka obrolan tidak lagi meninggalkan "Memeriksa…" di kepala panel dan tombol "Obrolan baru" nonaktif setelah pemeriksaan masuk selesai. Kepala panel menampilkan akun yang masuk, dan "Obrolan baru" membuka daftar obrolan lama.
+- Membuka gambar yang file .meta Unity-nya punya kurung tanpa pasangan tidak lagi macet sementara memori terus membengkak.
+- GIF yang menyatakan ukuran frame yang mustahil kini dilaporkan sebagai file rusak alih-alih memunculkan galat tak terduga.
+
 ## v1.14.175 (2026-12-26)
 
 ### VFX (beta)

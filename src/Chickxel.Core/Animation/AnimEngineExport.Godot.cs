@@ -13,6 +13,9 @@ public static partial class AnimEngineExport
 {
     private const string AnimationPlayerName = "AnimationPlayer";
 
+    /// <summary>아틀라스 텍스처의 리소스 id(가져올 때 치킥셀이 내보낸 씬인지 이것으로 알아봄 — <see cref="AnimEngineImport"/>).</summary>
+    internal const string GodotAtlasId = "1_atlas";
+
     /// <summary>값 트랙으로 옮기는 속성: 노드 속성 경로와 곱할 수.</summary>
     private static readonly (AnimProperty Property, string Path, double Scale)[] GodotProperties =
     [
@@ -25,9 +28,11 @@ public static partial class AnimEngineExport
 
     /// <param name="vfx">써 둔 VFX: 엔진 파티클(<see cref="WriteGodotVfx"/>)은 주인 노드의 맨 앞 자식 씬 인스턴스로, 픽셀 프레임(<see cref="WritePixelVfx"/>)은
     /// 맨 위 노드 아래 Sprite2D로 넣는다.</param>
-    private static void ExportGodot(List<Take> takes, string folder, string name, List<VfxPart> vfx)
+    /// <param name="events">이벤트 마커 계획(<see cref="PlanEvents"/> — 없으면 null): 받는 스크립트를 맨 위 노드에 달고 메서드·오디오 트랙을 넣는다.</param>
+    private static void ExportGodot(List<Take> takes, string folder, string name, List<VfxPart> vfx, EventPlan? events = null)
     {
-        foreach (var take in takes) take.Items = BuildTree(take.Scene, GodotName, AnimationPlayerName);
+        bool sounds = events is { Sounds.Count: > 0 };
+        foreach (var take in takes) take.Items = BuildTree(take.Scene, GodotName, sounds ? [AnimationPlayerName, GodotSoundPlayerName] : [AnimationPlayerName]);
         var atlas = AnimAtlas.Build(takes.SelectMany(t => t.Items).Select(i => i.Object), pivotInKey: false);
         var png = Path.Combine(folder, name + PngExtension);
         var tscn = Path.Combine(folder, name + ProjectExport.GodotSceneExtension);
@@ -45,16 +50,18 @@ public static partial class AnimEngineExport
             p.NodeName = ProjectExport.Unique(used, p.Effect is null ? "VFX" : GodotName(p.Fx.Name));
         }
         var rootNames = new HashSet<string>(takes[0].Items.Where(i => i.Parent is null).Select(i => i.Name).Append(AnimationPlayerName), StringComparer.Ordinal);
+        if (sounds) rootNames.Add(GodotSoundPlayerName);
         foreach (var p in pixels) p.NodeName = ProjectExport.Unique(rootNames, PixelNodeName(p, GodotName));
 
         var sb = new StringBuilder();
         sb.Append(CultureInfo.InvariantCulture,
-            $"[gd_scene load_steps={atlas.Sprites.Count + takes.Count + vfx.Count + pixels.Sum(p => p.Pixels!.Rects.Count) + 3} format=3]\n\n");
-        sb.Append(CultureInfo.InvariantCulture, $"[ext_resource type=\"Texture2D\" path={ProjectExport.GodotString(ProjectExport.GodotPath(tscn, png))} id=\"1_atlas\"]\n");
+            $"[gd_scene load_steps={atlas.Sprites.Count + takes.Count + vfx.Count + pixels.Sum(p => p.Pixels!.Rects.Count) + 3 + (events is null ? 0 : 1 + events.Sounds.Count)} format=3]\n\n");
+        sb.Append(CultureInfo.InvariantCulture, $"[ext_resource type=\"Texture2D\" path={ProjectExport.GodotString(ProjectExport.GodotPath(tscn, png))} id=\"{GodotAtlasId}\"]\n");
         for (int i = 0; i < vfx.Count; i++)
             sb.Append(vfx[i].Pixels is { } px
                 ? $"[ext_resource type=\"Texture2D\" path={ProjectExport.GodotString(ProjectExport.GodotPath(tscn, px.Png))} id=\"{VfxResourceId(i)}\"]\n"
                 : $"[ext_resource type=\"PackedScene\" path={ProjectExport.GodotString(ProjectExport.GodotPath(tscn, vfx[i].Godot!.Path))} id=\"{VfxResourceId(i)}\"]\n");
+        if (events is not null) WriteGodotEvents(sb, events, folder, tscn);
         sb.Append('\n');
         for (int i = 0; i < atlas.Sprites.Count; i++)
         {
@@ -105,7 +112,7 @@ public static partial class AnimEngineExport
             sb.Append("length = ").Append(Num(length / fps)).Append('\n');
             sb.Append("loop_mode = ").Append(take.Loop ? '1' : '0').Append('\n');
             sb.Append("step = ").Append(Num(1 / fps)).Append('\n');
-            sb.Append(GodotTracks(take, a, channels[a].Where(c => touched.Contains(c.Path)), particles)).Append('\n');
+            sb.Append(GodotTracks(take, a, channels[a].Where(c => touched.Contains(c.Path)), particles, events)).Append('\n');
         }
         sb.Append("[sub_resource type=\"AnimationLibrary\" id=\"AnimationLibrary_1\"]\n");
         sb.Append("_data = {\n")
@@ -165,8 +172,11 @@ public static partial class AnimEngineExport
 
         // 맨 위: 픽셀 그대로(Nearest — 자식이 물려받음)
         sb.Append(CultureInfo.InvariantCulture, $"[node name={ProjectExport.GodotString(GodotName(name))} type=\"Node2D\"]\n");
-        sb.Append("texture_filter = 1\n\n");
+        sb.Append("texture_filter = 1\n");
+        if (events is not null) sb.Append(CultureInfo.InvariantCulture, $"script = ExtResource(\"{GodotEventScriptId}\")\n");
+        sb.Append('\n');
         sb.Append(nodes);
+        if (sounds) sb.Append(CultureInfo.InvariantCulture, $"[node name=\"{GodotSoundPlayerName}\" type=\"AudioStreamPlayer\" parent=\".\"]\n\n");
         sb.Append(CultureInfo.InvariantCulture, $"[node name=\"{AnimationPlayerName}\" type=\"AnimationPlayer\" parent=\".\"]\n");
         sb.Append("libraries = {\n\"\": SubResource(\"AnimationLibrary_1\")\n}\n");
         sb.Append("autoplay = ").Append(ProjectExport.GodotString(animationNames[0])).Append('\n');
@@ -251,7 +261,7 @@ public static partial class AnimEngineExport
     }
 
     /// <summary>애니메이션 하나의 트랙들(<paramref name="channels"/> — 쓸 노드 값들, VFX 때).</summary>
-    private static StringBuilder GodotTracks(Take take, int action, IEnumerable<GodotChannel> channels, IReadOnlyList<VfxPart> vfx)
+    private static StringBuilder GodotTracks(Take take, int action, IEnumerable<GodotChannel> channels, IReadOnlyList<VfxPart> vfx, EventPlan? events = null)
     {
         var tracks = new StringBuilder();
         int trackCount = 0;
@@ -291,8 +301,26 @@ public static partial class AnimEngineExport
             tracks.Append("}\n");
             trackCount++;
         }
+        // 오디오 트랙(소리 마커): 소리 노드에 (시각, 소리 파일)
+        void Audio(string path, IReadOnlyList<(double Time, string Stream)> keys)
+        {
+            if (keys.Count == 0) return;
+            tracks.Append(T("type")).Append(" = \"audio\"\n");
+            tracks.Append(T("imported")).Append(" = false\n");
+            tracks.Append(T("enabled")).Append(" = true\n");
+            tracks.Append(T("path")).Append(" = NodePath(").Append(ProjectExport.GodotString(path)).Append(")\n");
+            tracks.Append(T("interp")).Append(" = 1\n");
+            tracks.Append(T("loop_wrap")).Append(" = true\n");
+            tracks.Append(T("keys")).Append(" = {\n");
+            tracks.Append("\"clips\": [").AppendJoin(", ", keys.Select(k => $"{{\n\"end_offset\": 0.0,\n\"start_offset\": 0.0,\n\"stream\": {k.Stream}\n}}")).Append("],\n");
+            tracks.Append("\"times\": PackedFloat32Array(").AppendJoin(", ", keys.Select(k => Num(k.Time))).Append(")\n");
+            tracks.Append("}\n");
+            tracks.Append(T("use_blend")).Append(" = true\n");
+            trackCount++;
+        }
         foreach (var c in channels) Track(c.Path, c.Update, c.Keys);
         GodotVfxTracks(take, action, vfx, Track, Method);
+        if (events is not null) GodotEventTracks(take, events, Method, Audio);
         return tracks;
     }
 

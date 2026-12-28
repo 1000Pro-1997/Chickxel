@@ -30,7 +30,8 @@ public sealed partial class SpriteProject
             foreach (var child in ChildrenOf(layer))
             {
                 var inner = Own(child);
-                if (child.Visible) order.AddRange(inner);
+                // 마스크 레이어는 덩어리에 그려지지 않으므로 효과가 바꾼 픽셀을 받지 않는다(자기 그림만)
+                if (child.Visible && !child.IsMask) order.AddRange(inner);
             }
             var effects = subtreeOf(layer);
             if (order.Count > 1 && LayerEffects.AnyEnabled(effects) && SubtreeEffectsAt(layer, effects, frameIndex) is { Count: > 0 } at)

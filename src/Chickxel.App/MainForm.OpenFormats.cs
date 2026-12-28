@@ -26,7 +26,10 @@ public sealed partial class MainForm
             new FileFilter(MainStrings.Open_FilterSupported, MediaFormats.Patterns([.. MediaFormats.AllExtensions, Chickxel.Core.Animation.AnimSceneFile.Extension])),
             new FileFilter(MainStrings.Ui_292, MediaFormats.Patterns(SpriteProject.FileExtensions)),
             new FileFilter(Localization.UiStrings.Anim_FileFilter, "*" + Chickxel.Core.Animation.AnimSceneFile.Extension),
+            new FileFilter(Localization.UiStrings.Aseprite_FileFilter, MediaFormats.Patterns(MediaFormats.AsepriteExtensions)),
+            new FileFilter(Localization.UiStrings.Anim_EngineFilter, MediaFormats.Patterns(Chickxel.Core.Animation.AnimEngineImport.AllExtensions)),
             new FileFilter(MainStrings.Open_FilterImages, MediaFormats.Patterns(MediaFormats.ImageExtensions)),
+            new FileFilter(UiStrings.Psd_FileFilter, MediaFormats.Patterns(MediaFormats.PsdExtensions)),
             new FileFilter(MainStrings.Open_FilterAnimations, MediaFormats.Patterns(MediaFormats.AnimationExtensions)),
             new FileFilter(MainStrings.Open_FilterVideos, MediaFormats.Patterns(MediaFormats.VideoExtensions)),
             new FileFilter(MainStrings.Open_FilterModels, MediaFormats.Patterns(MediaFormats.ModelExtensions)),
@@ -57,7 +60,7 @@ public sealed partial class MainForm
 
     /// <summary>끌어 온 파일 중 열 수 있는 것(프로젝트·그림·영상).</summary>
     private static List<string> OpenableFiles(IDataTransfer data)
-        => data.TryGetFiles()?.Select(f => f.TryGetLocalPath()).OfType<string>().Where(p => MediaFormats.KindOf(p) != MediaKind.None).ToList() ?? [];
+        => data.TryGetFiles()?.Select(f => f.TryGetLocalPath()).OfType<string>().Where(p => MediaFormats.KindOf(p) != MediaKind.None || Chickxel.Core.Animation.AnimEngineImport.IsEngineFile(p)).ToList() ?? [];
 
     private void OnWindowDragOver(object? sender, DragEventArgs e)
     {
@@ -117,6 +120,10 @@ public sealed partial class MainForm
             _settings.RecentFiles.Remove(full);
             return false;
         }
+        // Aseprite 문서는 한 장으로 펴지 않고 레이어·프레임·태그를 보존한 새 문서로(MainForm.Aseprite.cs)
+        if (AsepriteReader.IsAsepriteFile(full)) return OpenAsepriteFile(full, interactive, out message);
+        // Photoshop 문서는 프레임으로 풀지 않고 레이어를 보존한 새 문서로(MainForm.Psd.cs).
+        if (MediaFormats.IsPsd(full)) return OpenPsdFile(full, interactive, out message);
         if (DecodeMedia(this, full, interactive, out message, out bool cancelled) is not { } anim)
         {
             if (!cancelled && interactive) Ui.Error(this, message);
